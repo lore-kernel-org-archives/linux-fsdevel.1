@@ -1,62 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.127
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795880992;
-	b=bMq9GecI28ttAvNwyYNhdT0nam6TaUxJOPiIjY1zB17MX/Y2EzpOa8NlyZABO0Gvj04O
-	 bQYyLxyVtA9jKJo56m7f+nn8mkIlQGOdUw1kEtlqwr36JAxTKoScJ90y/sjevb+eiViCv
-	 Z69fh5RSy44SXwcoMBOW0mrAj+dGGLwCl/qUceXEKXN6quxFDkFNXoy1KHdTKcvweeysu
-	 7wj9SESSbsPnCDZiMJQTSAIsQYkuc2DRfXlnu93joR8Y6ZBJ+vlqNN8uvxIWfQlmWs5rl
-	 shH4VOtVsgjg9t9N8jGvBC3gdw5krF3jvMDBCA0rWqqB3uhJAwFynJXvhBcjrlZej/w==
+	t=1795888509;
+	b=XDcziySZIYiwubZ3w11XV5HrUzCzyr0t81sqmQV/BBHcExL4QGuKVH4INJOqQdwS2JsS
+	 2CLJeSKzFuKctmgtwHv2jcdLk7jf2mLQcqa8E/B4oWTbG4OvE4CF7YwE4g2G2IIgfz+sf
+	 nloEVeR5BefoiGPErnpF+yyyePWMqb0qiUT4OChehgyYW6QxY6+BRSiTB4PReqcHasbdn
+	 j4B14SsJx1OhCpJIfagPnd3vQ6YESZvcU5Hn7MoVPmGVMz84rPcNRXp/BbmB323tAG7nP
+	 2VWV9U0IOAZHn6eCd4TNTCv0PBBgGb3EWIFOYqeFNZUAbiamv/RIZINao9EiU7S/qnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795880992;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3tDHcCr13zYeauyEYlS1W+adMoKlAGX2HKcZrR7frLk=;
-	b=l3b+n4GtfCM761pdt/v8lDS7oSVktVelBBeHhuDEr/AjRHdkKMQ3E/cQL+Q/LMXuSFcC
-	 XaRPm5xsF8Bv9AWPBUDvfSFVoktVkYrxbwAOLFt2jrta3sua3TMkuPpMcZGod9p6GQPF2
-	 b46pTzeVOCeLG8z3lyBrvxumpsUocHoPgeW7CoPbFdo04B9W/pp9T57xj2rYRYGGrB/9I
-	 joBRLB1e/0tu/d/IsUTpGYTYWIIjpeoXCSkyI9bEPefg5kTjHdXxarvjYJMjxyRltAALH
-	 Fxdmq0hpfoEfxr050ylxXV4URMqCPc+ujrUAIxOsfcrKfG0Im4TmHaNTlitswigKyMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795888509;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=diPCJctt28WKiNtraULbGiIzJdaRnPUyrGlCnKZMbGQ=;
+	b=mObbIfqBCZqY1aOKAqCQxk6aOJtnvQS/FNTBPTstklR7AIcRGo3kIn46Lzg2N9HLeO+Y
+	 4kU7cRxzPAwJw1t3oF8oLradFPZ/1reRy8c9VbSwEeKNwVttV7ftvRpnJ6dj9p1Ts1HiV
+	 vzai0wTIVub7Gssf8ICRvl+mcYcRVKnjbzcrFHkNcnJLTR/LhiKKWocoZFDSw9nHKA1Fm
+	 38n34KJkIzkL4f/fz293udScc4a6wSN20Dhnd3LAY1ia6b4NXuKQ3OuGoOkE1OidOo/4J
+	 QsLI59170cuC9BO5iOMILbC/Az9zn1nL6ZS13ZXZN3ZtQ1/wTN9mMqAripGmFrceJeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eO2HPSA0;
-	arc=none smtp.remote-ip=91.218.175.127
-Received: from mta0.migadu.com (out-127.mta0.migadu.com [91.218.175.127])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4RKCAgd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4B16606A31F
-	for <linux-fsdevel@vger.kernel.org>; Sat, 28 Nov 2026 15:49:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4B16606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1AE88606A323;
+	Sat, 28 Nov 2026 17:55:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eO2HPSA0
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=x/SfbLT+C+46sgDmsdu/nt9Gx03sWMPSsDca01XiedE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795880989; v=1; x=1796485789;
- b=eO2HPSA0D3vRqQrjQukuDAFkG4KVFL+qKB14HiqwS1dbt5qW3xeHA16u/Q03+UM94UnZxOQ6
- JWLQUoTKns6/0GmyFPF28bvfmsf8uZ9JB7LtOVuoM8+bIWvNOP3RRBNAvPxWKeXgGKuuVYBWBG/
- 6KTWNvi7pV/zqyYc/slnqtbQ=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 05e75da0e92dddfb;
-	Sat, 28 Nov 2026 15:49:49 +0000
-X-Mizu-Trace-ID: 05e75da0e92dddfb
-X-Migadu-Flow: FLOW_OUT
-Date: Sat, 28 Nov 2026 15:49:48 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: ndokutovich@gmail.com
-CC: brauner@kernel.org, jack@suse.cz, jlayton@kernel.org,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, viro@zeniv.linux.org.uk
-Subject: Re: [PATCH 0/2] listns(): validate the reserved spare2 field
-In-Reply-To: <2DE3E250-2C87-4816-B96F-CD951F02BD6E@linux.dev>
-References: <2DE3E250-2C87-4816-B96F-CD951F02BD6E@linux.dev>
-Message-ID: <B26886EB-B8B6-4892-B1A0-8893AA79343E@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4RKCAgd
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E340C1F00898;
+	Sat, 28 Nov 2026 17:55:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795888508;
+	bh=diPCJctt28WKiNtraULbGiIzJdaRnPUyrGlCnKZMbGQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=E4RKCAgdvAEPsLkv1go0Ewse7BOnAd67hKljyOA1cezEp2CIKw+DZFQ4K44qMULqj
+	 Klrv1XecPHZ+Ku1tRMwfOHYLjpTYMPkDbC5K6GNmcu2yRVN/M9iVeiCGGtlupgxzth
+	 0oTvOGIS8MUxX1Dm5hdP2pAFGbOwPZe6DyWnLt4mcbJeyyUbL38y4XswdlFI4Tqhl+
+	 h/UZIOyMhlLLkj5imqj0U35X01YbEvTM8tWcYUIL2midmsPlno+DGq+3OchTN1rema
+	 LPYqELdNo/7On7s7lK35L5WGa62oWAwZtQ0wldj3B+zYllZm9DrDjDFxgBrTx3n18q
+	 29zfNg2NPDmSg==
+Date: Sat, 28 Nov 2026 19:55:04 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, Jan Kara <jack@suse.cz>,
+	Jeff Layton <jlayton@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v7 00/26] userland: Userland containers
+Message-ID: <awsVeNYhLWEhZYId@kernel.org>
+References: <20261122193539.3334213-1-jarkko@kernel.org>
+ <awYJnFNt9kkBqj59@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -66,60 +80,29 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awYJnFNt9kkBqj59@kernel.org>
 
-On 28 November 2026 15:44:07 GMT, Bradley Morgan <bradley.morgan@linux.dev>
-wrote:
->On 28 November 2026 14:06:21 GMT, Nikolai Dokutovich
-><ndokutovich@gmail.com> wrote:
->>copy_ns_id_req() rejects a non-zero @spare but not @spare2, although
->>struct ns_id_req documents both as reserved.  Validate @spare2 the same
->>way, and extend the error-case selftest to cover it instead of only
->>@spare.
->>
->>Nikolai Dokutovich (2):
->>  nstree: reject a non-zero spare2 in the listns() request
->>  selftests/namespaces: check that listns() rejects a non-zero spare2
->
->Had a nice read through, thanks for the tests, for the whole series, let's
->put,
->
->Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
->
->Also, a nice question, since I tend to be a bit ^Winsane^W
->
->Is this bug a edge case? Most bugs found nowadays in the kernel are edge
->cases, but they would still need to be merged, because again, it's still a
->case that can be reached.
->
->My question to you, is could this bug be actually reached? Like, would a
->future caller set spare2 as non zero? would the driver maintainer for
->example be silly enough to set non zero spare2, probably knowing the
->consequences (if they understood the code), well, if they didn't, it'd be
->their problem, no?
+On Wed, Nov 25, 2026 at 12:03:08AM +0200, Jarkko Sakkinen wrote:
+> 1. Rebased RFC v7 patches with refined LSM support and fixes to the
+>    known issues as of today:
+>    https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/log/?h=userland
+> 2. SystemD patches:
+>    https://github.com/jarkkojs/systemd/commits/userland/
 
-Aw I was wrong, sorry, the function is called thru tests and as a syscall.
-Apologies for the wrongness :(
+Bubblewrap: https://github.com/jarkkojs/bubblewrap/commits/userland
 
-R-B stands.
+README.md update explains all this:
 
->
->I had a look at some callers, mostly selftests, and they all patch up this
->correctly, so this wouldn't be reachable RIGHT now. I added my tag because
->we will have to account for the future callers silliness (adding non zero
->spare2)...
->
->
->
->>
->> kernel/nstree.c                                  |  2 +-
->> tools/testing/selftests/namespaces/listns_test.c | 11 +++++++++++
->> 2 files changed, 12 insertions(+), 1 deletion(-)
->>
->>
->
->--- Thanks!
+	When supported by the running kernel, bubblewrap opportunistically uses
+	userns_set_idmap() to configure user namespace ID mappings and
+	userland_open() with CLONE_INTO_USERLAND to populate the sandbox mount
+	namespace directly without pivot_root(), falling back to
+	/proc/<pid>/{uid_map,setgroups,gid_map} and classic namespace cloning
+	otherwise.
 
---- Thanks!
+Podman ought to be similar wiring as SystemD so that does not have as
+much demonstrative value (but would be equally trivial to accomplish).
+
+Br, Jarkko
