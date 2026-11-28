@@ -1,78 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795898341;
-	b=iTkXqoSiLOo3y7Yx9aflp/HFE6bDxNK540BANuI3Ck9OjGxHISoFMGfeKuXl/BfdXKLl
-	 rgVdYIUUeBaDyiucSUyY4KBEIHYKgtHaP6R3DeQrpVK47wTaSzIe+a8+hC9sQp5jh2Pqj
-	 MTEFRZY72sWTxq6mb8QvQUfvcrhM1bim+1qET6sNjU7Y07dKYuFu71aVRoFW39G2kkiob
-	 JBlEid+J1Vbh1ujt/Ab4QS3bSWg9GauMGYrIvQWvk4WosSU/Wg/VOQkM0GMstv5LneGri
-	 qWs1O9xbJdwvASxPKoRMXIyzp49W/VKjl5CqiNBRLLE5RN+vGjI8sJu3deWzbdzkZ1w==
+	t=1795905653;
+	b=AyhRSikjA0vaha1Axl3xjQvQXaUtVortmTfkppKEi5GtjcHD9eFq6IjOMe0HyZjQFW03
+	 P3+rDloUH6PxWFQW9XkL1bGlB1TDg6OtNwARBlw7a4gWlY0P5t1IV99XNERjH7NZq4z3g
+	 +YPPr2crwZaqTf1dO2fyrqrLVEnpYtOGhG48IsMlfiizsRXXLZHqltRyxIJPo3Rk4XRTI
+	 g03NW+5YH7JxJ0OlYvLar3+sEYCyyExlw8HiL0eIOPeUU1RJEoWdrEk8uwyKpgVNroQbt
+	 Xy0PidADMtxfy3qHnbiCuirA0H9HH4x9O7xDc5pOpIYvQvcs+L0KDKbZlVQYWDdutpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795898341;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GUpnZhSUEaoZZtF21GELcWIJKyXD9PubmbWdvhBhFVs=;
-	b=vNtcv1Vn7VwPzrw21jtMxZbZ0yY2KSTQKzS6fS9DEq5+qBeEfQ75H9K7PfCEM9gkOcUS
-	 BHKm0otLhCDumAJxQzxdmMu/bg9KI31K9GjC30dQ54h95xTif74ao+9LBQrhz99UIBaxe
-	 Ek1ejK3atF7AIDV7EHZw5ACtSoNMvUePXAzbm+fOUjDu/aIYUJLcgDEa6Aajc9l7nXy9o
-	 WbU9Czye54Gyfshqh/9TaCcfIniABdRbCOObdHDNf10nqvnYS6Ni39Z+3LCFp2DT/zSRE
-	 5dYBC4dKPHBTn7k6GDOb6MB+HGMxAmSCELHtygV2wmy4cVdHQ2Og2QQ7XeMbujQG6ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795905653;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=t9xP0Mi9XvTSIs1ss562fs7B3bBkh4ZrZKjl/c5hhz0=;
+	b=Rxs+SKEmw1QH9nrGCREQ4zINFcvqzO/YkIWIaru2nnEuomizRanZ7BU9MGn265FESgHP
+	 Knitsgm+A+arlDuCal2TUQMftxOA5hycU1EFdc4hDglbTBE5IZhj1okYPXhH5E2TSq8Kt
+	 2dRGDiCTGSrDFejMosHOXv6q8mlWDB61TFr4zLZqUhfotbmNOgVcpbQUPwL6Ay8iv2mUn
+	 4y7G1gyVHNe8ufICllkjq0mJhnPznf2cqyl2t+0uILZe8bgmpKYwJOxYYY4VBZZfV8fFS
+	 PXQXkBhqKO20KbRECu8it2/6spnbnvCwJAPa+v/ofqDC+LXEeXRuuWv+BdCiwjYyNYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqE0KswP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZfbzwTx/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A6890606A31C;
-	Sat, 28 Nov 2026 20:39:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 706A8606A31C;
+	Sat, 28 Nov 2026 22:40:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqE0KswP
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7B9941F000C1;
-	Sat, 28 Nov 2026 20:39:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfbzwTx/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EC8B1F000C1;
+	Sat, 28 Nov 2026 22:40:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795898341;
-	bh=GUpnZhSUEaoZZtF21GELcWIJKyXD9PubmbWdvhBhFVs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AqE0KswPPPjxNTLA3Xf0ncqxNX42I99y2HzsWS9dmqN8f3E01TwlVpaYLHRRgb/JI
-	 mFx1+aEnJrUYDiW2YdRbCruH8cBHCes4U3Cq9gdUq4idVEY9l6TemZr+M6blBugM86
-	 wEBhXt2H6NdQRthvGkEfvH1zwBxhCbWoF5mMyO+cRm0+HYRBMIYr2q4bvZ3kSx9Pwa
-	 wI1nJ2ffOxnfYB6Anl2a+0lwOgKFyrhLEaWKeCq/CnYY2VMD5fAmBjZ5D/BQAOFepx
-	 j8ayR/peCwFX80sSYRQujuCFsEKUKlqVqPerlNMZgAxUovN6Q45n3pqoD+cRoUV757
-	 XHha9MnA+mnXw==
-Date: Sat, 28 Nov 2026 22:38:57 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, Jan Kara <jack@suse.cz>,
-	Jeff Layton <jlayton@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v7 00/26] userland: Userland containers
-Message-ID: <aws74ZoYgKwql5q7@kernel.org>
-References: <20261122193539.3334213-1-jarkko@kernel.org>
- <awYJnFNt9kkBqj59@kernel.org>
- <awsVeNYhLWEhZYId@kernel.org>
- <awsvKemo8ZZQGu7e@kernel.org>
+	s=k20260515; t=1795905653;
+	bh=t9xP0Mi9XvTSIs1ss562fs7B3bBkh4ZrZKjl/c5hhz0=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=ZfbzwTx/klLQRdqZk/fWUbzXwlokhiT/ChaZQygaoUY1abZ5BYVXZajoVM4dck64x
+	 5OQjVw/rOd0xHxW7NiDFgsBUEjtu4sre6GwczyDviVUbCy0jXibaBkH2iGNtppqgMO
+	 y4H2fdGnpBbTAf0EsEi3Vh0l5T6pVwBbCGLDZLjEOkYBgN+lfpdSa9IAaJV99jXIcj
+	 6R63OLKgnlR9FO8WbqN6/x2BQ5u66FJJejlRh3SJDUaBBpvQu46f/EVD1YagPnMenD
+	 Sd/1jKiaA/sYCaCdJc4K/RByJctVtsDihiYaHAi734vjFCvj5kssVBLjDSRJ+6N+B1
+	 69OHbOYKlaUDw==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Karl Mehltretter <kmehltretter@gmail.com>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, peterz@infradead.org,
+ linux-kernel@vger.kernel.org, mingo@redhat.com, juri.lelli@redhat.com,
+ vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, paulmck@kernel.org, boqun@kernel.org,
+ shuah@kernel.org, kees@kernel.org, viro@zeniv.linux.org.uk,
+ brauner@kernel.org, jack@suse.cz, oleg@redhat.com, bestswngs@gmail.com,
+ xmei5@asu.edu, xujiakai24@mails.ucas.ac.cn, linux-mm@kvack.org,
+ linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, Dominik
+ Maier <dmnk@google.com>
+Subject: Re: [PATCH 00/17] sched/mmcid: fixes for execve, mode switches and
+ affinity
+In-Reply-To: <20261128192202.93895-1-kmehltretter@gmail.com>
+References: <cover.1794932121.git.mathieu.desnoyers@efficios.com>
+ <87bj79s11m.ffs@fw13> <20261128192202.93895-1-kmehltretter@gmail.com>
+Date: Sat, 28 Nov 2026 23:40:49 +0100
+Message-ID: <875wxgshou.ffs@fw13>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -82,57 +68,41 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awsvKemo8ZZQGu7e@kernel.org>
+Content-Type: text/plain
 
-On Sat, Nov 28, 2026 at 09:44:46PM +0200, Jarkko Sakkinen wrote:
-> On Sat, Nov 28, 2026 at 07:55:08PM +0200, Jarkko Sakkinen wrote:
-> > On Wed, Nov 25, 2026 at 12:03:08AM +0200, Jarkko Sakkinen wrote:
-> > > 1. Rebased RFC v7 patches with refined LSM support and fixes to the
-> > >    known issues as of today:
-> > >    https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/log/?h=userland
-> > > 2. SystemD patches:
-> > >    https://github.com/jarkkojs/systemd/commits/userland/
-> > 
-> > Bubblewrap: https://github.com/jarkkojs/bubblewrap/commits/userland
-> > 
-> > README.md update explains all this:
-> > 
-> > 	When supported by the running kernel, bubblewrap opportunistically uses
-> > 	userns_set_idmap() to configure user namespace ID mappings and
-> > 	userland_open() with CLONE_INTO_USERLAND to populate the sandbox mount
-> > 	namespace directly without pivot_root(), falling back to
-> > 	/proc/<pid>/{uid_map,setgroups,gid_map} and classic namespace cloning
-> > 	otherwise.
-> > 
-> > Podman ought to be similar wiring as SystemD so that does not have as
-> > much demonstrative value (but would be equally trivial to accomplish).
-> 
-> README.md update for Podman:
-> 
-> 	On Linux kernels supporting `userns_set_idmap(2)` and
-> 	`userland_open(2)`, Podman opportunistically configures user namespace
-> 	ID mappings via `userns_set_idmap(2)` (falling back to
-> 	`/proc/<pid>/{setgroups,uid_map,gid_map}` otherwise) and provides a
-> 	built-in `userland` runtime (`--runtime=userland`, also used
-> 	opportunistically for default pod infra containers with private user
-> 	namespaces) that populates detached mount namespaces and spawns
-> 	container processes directly via `CLONE_INTO_USERLAND` without an
-> 	embryonic init process.
-> 
-> https://github.com/jarkkojs/podman/commits/userland/
+On Sat, Nov 28 2026 at 20:22, Karl Mehltretter wrote:
+> On Sat, 28 Nov 2026 11:28:05 +0100, Thomas Gleixner wrote:
+>> +	/*
+>> +	 * Reactivating MM CID is only required for the success case. The
+>> +	 * exec()'ing task deactivates MM CID after bprm->point_of_no_return has
+>> +	 * been set true, so any failure after that point will prevent the task
+>> +	 * from going back to user space.
+>> +	 */
+>>  	sched_mm_cid_after_execve(current);
+>
+> That doesn't hold under ptrace.
+>
+> bprm_execve() uses force_fatal_sig(SIGSEGV), so a tracer can suppress the
+> SIGSEGV with PTRACE_CONT(pid, 0) and let the task return to user space with
+> mm_cid.active == 0 and mm_cid == MM_CID_UNSET.
+>
+> I reproduced this on tip/sched/core (arm64 KVM, RT and !RT). A traced
+> child unregisters its rseq area and calls execve() on a static ELF with
+> an invalid e_entry, which fails in load_elf_binary() after
+> begin_new_exec() has already run. 
+>
+> The tracer catches SIGSEGV, sets PC to the mapped _start, and continues with
+> signal 0. The child then registers a new rseq area and reads mm_cid:
 
-You can clearly build an engineering practice for integration,
-given that they all follow the same pattern and do not fight
-with the old world.
+TBH, I hate ptrace and the completely made up use cases which come with it.
 
-These features clearly so signs of life so at least some of
-the feasible qualities should be part of Cells at minimum.
+I'll think about that tomorrow with brain awake, but I really want to
+avoid all these corner case conditionals and the re-initialization. This
+code has already grown too many warts again...
 
-That said, these features would WFM as they are. They cover
-the job. Not perfect but at least with ~2000 LOC there's a target
-fix instead having targets scattered everywhere in the kernel
-tree.
+Thanks,
 
-Br, Jarkko
+        tglx
+
+
+
