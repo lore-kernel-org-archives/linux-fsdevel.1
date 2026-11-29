@@ -1,99 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795987662;
-	b=XFK4IxAcQ009DBvzf4gaMraR2Kp3KxxloKaYxKUf7u66eRO4Vt3MNGRPTPziPrNutRLq
-	 0zM2EwT40LowsuAnMkbQ5KhkUGuSVDGAo7bvq7GkYzL3zws2AaCJYuQn/i9PGMWhHc4Pe
-	 tccG85ZtpyUdj6XDIoocI/Pe9Q5qnFZENN8hxHLnIf0wm3Pdrhb6eUUUt2JAxBWfP373m
-	 6+z5uCh8Md/1ldOMjzV7pP/PgiFZmWk0D+GmnmCBHjQieOHfJisSWXFZoP2Qu98tXzqE0
-	 NDrfKMH3looQMDNGaH+EwwLNrQgpZFA4tDIshalkmCWYEnCD9B9nAXrMRevfTWvjwDw==
+	t=1795987665;
+	b=fy0CsWckUdhcTFtKi048CObPvnUgf1NvmrQgOvLLvbFPHgEGdxN9Ek6rSjY5FVbxwte1
+	 iGX97T2nieLbBky2uackJo2Z3wLmnbrRK5ngkv0W/lVV1heXksSs6IMYqMHRos6pRp6On
+	 AnGjPl6K2rgWRNiKBjrjbyfdrEMmbXbY+4L4Ekn4tBBMmxD/vdXKEUcrZQp7XP926mgKj
+	 FQ/0WoiPY5iaB5kZc6k7IGAv4zClsBYRdVBB1aJ9UVlSOsaRm1RpiNwcacID/cqNxP5UM
+	 wFyBAS+BRwyPr9gxnx0xVt0NtgUxgnylpX+/1mVqkIwVyIsqi/hsbo4lVSDDPtuHlkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795987662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795987665;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TeIi09Y+/HFn+YPw4tgVG9g8NYvFZFGltbgTxwwi4Zo=;
-	b=q+mNaXxKsJghnnDVltIjnkpp5GUER6zG3TLJ04bItFJjgSjFmGPagwtiYPaeebJm22aU
-	 yjxMofZMMZ4RdpjsC+GkPzPKqEjD0YzmDRgvNbNc9d79pI7+4NYJF3bxUYUtkGF+W6Fvd
-	 0F9OvIZoslFMbQk2OAANb0+9O9uIoksBMGS/X9XTdv32EO6BCKzzvQpoiDDv6j/YhQ+vX
-	 po5SQ1h4Lgk4GAC5JpdilL1m6f7dnPMhx5rKWZJPZwAyK32XbkndHdHBb43C1dNC4/jOu
-	 dtQn181w90ljLBB61RXABeiIA5RinRB9lIP35RRowCCtKnSXUHCIYzkW0b6nncW9l1A==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=o/t/0vOTfQke3VZjGdsG5gFXl3A1Ci3/GF7SQb4B+j4=;
+	b=rMdi62KJd3lSfC5VBYvLPSKwzsI4T34aSWCwwqecvsTzFpK7F+M3nJjoHViimAorl7/1
+	 iISin6cp5hQpx8i8aSjpwNoarPuYICVCRRmIXplTy1hW/VsV/jZXExRnBIu1pPWkEFLmw
+	 mvXrsE1wldSRzGG4uIP1T+Xw7lChBynK81LG87753OCjaqSBG/D8kWuJB+kP+KVGDr9Pj
+	 /sSkU1/rDYl/Z2+yayKM1bzwJ0EE+oAhoAItlRNd9Bz32NCgL1RqlUV/p28e7BVEDceza
+	 E4HrNR8MMnCHih6gFa/wyu41r6ebj+i4wkYUVznG/LkBvEbi6n0tCXYeieI8bZPTqOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gMfl4o00;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WKzzUt37;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E60CE606A33F
-	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 21:27:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E60CE606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5094E606A688
+	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 21:27:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5094E606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gMfl4o00
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so88321935e9.2
-        for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 13:27:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WKzzUt37
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so5788256f8f.3
+        for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 13:27:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795987660; x=1796592460; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TeIi09Y+/HFn+YPw4tgVG9g8NYvFZFGltbgTxwwi4Zo=;
-        b=gMfl4o001l8Xj27ZGpImcLERIkn/DxlwkLWMFxYs+LCA25mjkox6atb8gp5rthnn9E
-         Sp5SB31b7wHlHdavspGgAN5ZQle9zqEThyRi3uaVHqwXqh/DO+raC560VGiWXwcj5D0m
-         AHiahSM2PALauzmeaTYxJrBDlDqC/57nXTduoGG9rIuUCpeHHgpoZNaB9RJV6R2F9xA3
-         y1pHHU7RJO8Z23tMyzPNCiaXObKMSpPo5zAiCtSnbDTBUkMUgOJS8KiEREQIpKwoMscq
-         AMXqxOQLUv2oh6fwIEhPvrvxOboXlMXiE39GhW7n7xl8EPMwHs7wbfIVYNA7XF5o2eE1
-         8I7g==
+        d=gmail.com; s=20260707; t=1795987664; x=1796592464; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=o/t/0vOTfQke3VZjGdsG5gFXl3A1Ci3/GF7SQb4B+j4=;
+        b=WKzzUt37EEDW4ntqs3/qGjJ6+56wNMbvS5jVnM2/4bSWnMSZn04CfZIbhZOdUT+fLh
+         X1lGMv4vaSUVLAsRnhR+4fPcA9qtjmqMrO54H9SMwgKMga6zxJLznt0uWvVJ4RRGUg5s
+         9sFBEvD8Sk1LSe+aSB3TeoFnVgxMbMaMFoiRUhadVTn0deChBXSPDN7lz1go6ngIAM2L
+         NTXKVCSFu2arTw+MFQHElgRfNcaJpOyd7AHlCzs0qQ7fr6KG78VldtmDzPYc85ofHqyV
+         J/MsKnTlgTkpGDidEQLHenui70+1vqD8y9PveEVokGhq+hUVc5zcounGGmwoOvYe5snu
+         mkVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795987660; x=1796592460;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TeIi09Y+/HFn+YPw4tgVG9g8NYvFZFGltbgTxwwi4Zo=;
-        b=p3sGUuAhvggnMlCSHNQA0FHFrleURVMPaRPWuCuGvfnuFIH23x4K/OchFQRr50gdCP
-         w/WCsd4o5e9BCGkHbahrjNKIu6WvA9fed0HawAMTx7tD35qXJu8+5I5tOGHyueeKl+5O
-         KBZqAFXlu2wLsv3hshuS4dByptyoIKhmZXfLI6dzJXDED3HAz5juaZhBLvKjQW1rAp7j
-         J84d1NR9lu6xDqtP4wMNafy4yRkUH6FciSOMQyC3T06h/XY3eQ55ld3PteYVBk0HI7SI
-         Jz3UGSClCBUZ7nM4PkkmVj3Mul+3GvwQPOO9hDDtlSp1ROf4VEeH4Pb6EBx09knMNydf
-         VYpw==
-X-Forwarded-Encrypted: i=1; AL+hErGdVTkyiX5DhkCDMKOaEiTC42Q75UHSg8t2JJljijmJzmAsmXzrdUjoLpJ/937kuJ319YX8IU7zS6zaI7oC@vger.kernel.org
-X-Gm-Message-State: APuU4Z/34u3vD2YuAlVt8JlpYTU8hyAlJGayAxalCppz/xP8l4zDvhzB
-	5duXctZR5NDhvIh4C2WckSR9OZu2qaAAemoUe0eL21myIXLQSn3cKQIz
-X-Gm-Gg: AZFdTZfIP1WQ1CFV4Or7NIajUN+tXXmINtu8rk52JwPPd4vaUCH1xJRUtcvX1ylOjok
-	Xt/NMluTx8OUZrmfXoboqs0vrc9kNzUCpC3mdKdZ/dwjTy0uH9oFIIjEHRpbTjUPz2KjizLbjTd
-	h2e4lqYypRMqNsx7JHK+lBrgpAUqVDH/xQQgN/zqFXgXYMYG8z61gSpRJcWXK4psGA2HlHENVs6
-	M6IXYPmr5TAfaVkl0t0IsAoeeH2LBuNt1gEoZddWCac5WZemlNKBkTL/R1AjwV00Y6l0Lkq16uG
-	h1BbnKDMzFZeCPHjupD4AI0Xrd6MDQLV4/7sy3kfRCwiDtKZ3WBktxaZVtGWEAZs6kIngNAMVQt
-	W/nsV3Xqj0t1IyuAKIMCUHOA8ZVx0WLnyTOZGNTt0xmfslJbt+4/JgIcpghRi7draLHW6eqQEOP
-	aNUufjzWtI49Te+hA615p23j4+DLOIPG2zGVvhWBqEPRJbPgQRrZ7/YDAQVSpOo0tozhK3eR8e/
-	u9zJmkm4DFmoZzg02sJ/2x+txMMNlBP8SJfoVzq3nR/QJ7L1t+AbDhe2vZ37pT1NKKwfWtURf+p
-	C0pgaZ5pb3M6Oke70iSHEiCdk+SnssdZr+Y9EIgjmMiYfdvgn5zUrAvZIzCoMHaPkpg7GYuC5uP
-	DSWGP9C9U+zixDQ==
-X-Received: by 2002:a05:600c:1911:b0:4a2:150f:1607 with SMTP id 5b1f17b1804b1-4bb8880a584mr630784215e9.13.1795987660133;
-        Sun, 29 Nov 2026 13:27:40 -0800 (PST)
-Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm61090172f8f.48.2026.11.29.13.27.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 13:27:39 -0800 (PST)
-From: David Carlier <devnexen@gmail.com>
-To: Christian Brauner <brauner@kernel.org>,
-	Shuah Khan <shuah@kernel.org>
-Cc: Oleg Nesterov <oleg@redhat.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	David Carlier <devnexen@gmail.com>
-Subject: [RFC PATCH 2/2] selftests/pidfd: test PIDFD_GETFD_NO_SELF
-Date: Sun, 29 Nov 2026 21:27:32 +0000
-Message-ID: <20261129212732.805592-3-devnexen@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261129212732.805592-1-devnexen@gmail.com>
-References: <20261129212732.805592-1-devnexen@gmail.com>
+        d=1e100.net; s=20260707; t=1795987664; x=1796592464;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=o/t/0vOTfQke3VZjGdsG5gFXl3A1Ci3/GF7SQb4B+j4=;
+        b=iOhI+SXB7p4chtGLY7ZynOpKnwY3d1dmAP1MGgQswgkQ+3piYiYd3sGWpiaGm1Z+C5
+         o/Lp0pVv6lFVXFdA+ZhIoj3qcJwz/jmzLK0Hd5BwMlktRIxaY3GfxUTf3LvnWzoVufNx
+         HX2yxFjtqtgn7MOaXDV+xHCVas7YBpVxyVaLLDFWNcmkWdYFSmA8L1aUmfkJC4+ze7GG
+         8EZ9jcAclQoCclW40bJhkiARpFM66TReoqtIpIZfVLbzyqRQgTmPwg0E9JtMvw6TpO9+
+         /+gNU//aGK9pJgn00U59Os/13/0pyIsQch0qvubJZo2W2EfnMTW/c9vzDOWqavz7Cfu9
+         yi/g==
+X-Forwarded-Encrypted: i=1; AL+hErEO1mC6Gq2ubxJhdBhzAX9e2fMvI5brSTLgMS7umLlJp5LW9N5xhq9vfnXu8W48Ajdr2kd1wGoyVTIMoZIx@vger.kernel.org
+X-Gm-Message-State: APuU4Z+mQz5RFLrFmxHG5LvihcnVj2St+uf0AhEdzkYvot+qwLbxekjy
+	ZJhnz6hvrCyOcnZudhgzflY87+0Qh/1xwWdZklBt3CXpgwoGQHcJPqs8
+X-Gm-Gg: AZFdTZe8pkYvfHC7bPlLQUJe7u0BK9gyDYg+HOQPI2ZcwaPlo1sGqpCgAenizmVvOnf
+	BwX3WRJwTrxOU7He3PnMToByG8Fp117TjKjpmOtPQXWa1bs6MUh/KqsUCbJFKxUQG7+sG1hEUrl
+	znim2WCQaI0ErDPt+dDm6I4sF8UF4ehhipKPEdnZ2AxHHf3AUhlK4grK8eXd3MYoXz9HGhAk6Au
+	8zO7NOm4GkWx8Jmdj5WlsYFTvgy7KqXyydgm6uGocb2CFgupOL8ABr/2D/Ua8fs16Bv0Ng85508
+	1Nxh0qBOdiq+r1UNFCRYiZSPmm2ciuJ7dPBlCO28kjWYOr/Ihz0lKRbOjAOHWWzAXbnEZrqaVBT
+	Pf5EgcPi3k+r5rm0ZNwX8VG9qOb0vVgK4njlWYBin/UPNMPmfVYmN0c/47Q5UTdBAxJoDG08F+r
+	lzaUFdJ8Ax9MfR8LCqltQcJ2DkVCO9p5ZMHtDsHiSBYdByOVOYVmsPwW+kR7LPw5dkOYDzSPkSR
+	zgFw1gJBBuWcymrZ4RtcnQur/aiVLR44BDMmHRDH3D7sp3pFdIePmxmKWNOUjvQc4k6atxsiiEC
+	qoWceJ9lw827yTtjgc5/z4eG
+X-Received: by 2002:a05:6000:26ca:b0:4a7:1fca:e52b with SMTP id ffacd0b85a97d-4abb0e469damr64381801f8f.19.1795987663566;
+        Sun, 29 Nov 2026 13:27:43 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm69370543f8f.24.2026.11.29.13.27.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 13:27:43 -0800 (PST)
+Message-ID: <2057c2e3-a564-4703-ab24-f3b90c5ce3a6@gmail.com>
+Date: Sun, 29 Nov 2026 22:27:39 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -103,235 +92,101 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
+ kmalloc_nolock()
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Check that pidfd_getfd() with PIDFD_GETFD_NO_SELF fails with ELOOP for
-the caller's own process, for a sibling thread and for a CLONE_FILES
-child, and that it succeeds for a forked child and for a CLONE_FILES
-child once it has unshared its file descriptor table.
+On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
+> kmalloc_nolock() must not wait for locks, including seqlocks.
+> get_from_any_partial() therefore skips read_mems_allowed_begin() if
+> spinning is not allowed.
+> 
+> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
+> mempolicy_slab_node() calls interleave_nodes() or
+> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
+> since commit 274519ed414b ("mm/mempolicy: protect task interleave
+> functions with tsk->mems_allowed_seq"). The same applies to
+> apply_strict_numa_policy() with slab_strict_numa.
+> 
+> Consequently, a BPF program that allocates using kmalloc_nolock() within
+> the write section of that seqcount, for example in
+> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
+> the seqcount can then even sleep in atomic context.
+> 
+> Let's fix it by passing whether spinning is allowed to
+> mempolicy_slab_node(), simply using the local node for interleave
+> policies if disallowed.
+> 
+> While not perfect, it shouldn't matter in practice, is in line with
+> !in_task() handling, and slab interleaving is best-effort either way,
+> unless slab_strict_numa is set.
+> 
+> This has low urgency, as it requires a BPF program to allocate with
+> kmalloc_nolock() while the task's mems_allowed are being updated.
+> 
+> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-The existing flags_set test passed 1 as an invalid flag value. That is
-now PIDFD_GETFD_NO_SELF, so pass the remaining bits instead.
+LGTM:
 
-Signed-off-by: David Carlier <devnexen@gmail.com>
----
- tools/testing/selftests/pidfd/pidfd.h         |   4 +
- .../selftests/pidfd/pidfd_getfd_test.c        | 177 +++++++++++++++++-
- 2 files changed, 180 insertions(+), 1 deletion(-)
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-diff --git a/tools/testing/selftests/pidfd/pidfd.h b/tools/testing/selftests/pidfd/pidfd.h
-index cf146d327334..001d616218cf 100644
---- a/tools/testing/selftests/pidfd/pidfd.h
-+++ b/tools/testing/selftests/pidfd/pidfd.h
-@@ -196,6 +196,10 @@
- #define PIDFD_THREAD O_EXCL
- #endif
- 
-+#ifndef PIDFD_GETFD_NO_SELF
-+#define PIDFD_GETFD_NO_SELF (1UL << 0) /* Fail if target shares caller's fd table */
-+#endif
-+
- struct pidfd_info {
- 	__u64 mask;
- 	__u64 cgroupid;
-diff --git a/tools/testing/selftests/pidfd/pidfd_getfd_test.c b/tools/testing/selftests/pidfd/pidfd_getfd_test.c
-index ea45b37001b0..2c858a70a50b 100644
---- a/tools/testing/selftests/pidfd/pidfd_getfd_test.c
-+++ b/tools/testing/selftests/pidfd/pidfd_getfd_test.c
-@@ -6,6 +6,7 @@
- #include <limits.h>
- #include <linux/types.h>
- #include <poll.h>
-+#include <pthread.h>
- #include <sched.h>
- #include <signal.h>
- #include <stdio.h>
-@@ -237,10 +238,184 @@ TEST_F(child, test_unknown_fd)
- 
- TEST(flags_set)
- {
--	ASSERT_EQ(-1, sys_pidfd_getfd(0, 0, 1));
-+	ASSERT_EQ(-1, sys_pidfd_getfd(0, 0, (int)~PIDFD_GETFD_NO_SELF));
- 	EXPECT_EQ(errno, EINVAL);
- }
- 
-+/*
-+ * A kernel that does not know PIDFD_GETFD_NO_SELF rejects it with EINVAL
-+ * before looking at the pidfd.
-+ */
-+static bool no_self_supported(void)
-+{
-+	return !(sys_pidfd_getfd(-1, 0, PIDFD_GETFD_NO_SELF) < 0 &&
-+		 errno == EINVAL);
-+}
-+
-+TEST_F(child, no_self_other_process)
-+{
-+	int fd;
-+
-+	if (!no_self_supported())
-+		SKIP(return, "PIDFD_GETFD_NO_SELF not supported");
-+
-+	/* A forked child has its own fd table, so the flag does not apply. */
-+	fd = sys_pidfd_getfd(self->pidfd, self->remote_fd, PIDFD_GETFD_NO_SELF);
-+	ASSERT_GE(fd, 0);
-+
-+	close(fd);
-+}
-+
-+TEST(no_self_own_process)
-+{
-+	int pidfd, memfd, fd;
-+
-+	if (!no_self_supported())
-+		SKIP(return, "PIDFD_GETFD_NO_SELF not supported");
-+
-+	memfd = sys_memfd_create("test", 0);
-+	ASSERT_GE(memfd, 0);
-+
-+	pidfd = sys_pidfd_open(getpid(), 0);
-+	ASSERT_GE(pidfd, 0);
-+
-+	errno = 0;
-+	EXPECT_EQ(-1, sys_pidfd_getfd(pidfd, memfd, PIDFD_GETFD_NO_SELF));
-+	EXPECT_EQ(ELOOP, errno);
-+
-+	/* Without the flag the caller can still duplicate its own fd. */
-+	fd = sys_pidfd_getfd(pidfd, memfd, 0);
-+	EXPECT_GE(fd, 0);
-+	if (fd >= 0)
-+		close(fd);
-+
-+	close(pidfd);
-+	close(memfd);
-+}
-+
-+struct no_self_thread_args {
-+	int tid_fd;
-+	int wait_fd;
-+};
-+
-+static void *no_self_thread_fn(void *data)
-+{
-+	struct no_self_thread_args *args = data;
-+	pid_t tid = syscall(__NR_gettid);
-+	char c;
-+
-+	if (write(args->tid_fd, &tid, sizeof(tid)) != sizeof(tid))
-+		return NULL;
-+
-+	/* Stay alive until the main thread is done with our pidfd. */
-+	if (read(args->wait_fd, &c, 1) < 0)
-+		return NULL;
-+
-+	return NULL;
-+}
-+
-+TEST(no_self_thread)
-+{
-+	struct no_self_thread_args args;
-+	int tid_pipe[2], wait_pipe[2];
-+	int pidfd, fd, err;
-+	pthread_t thread;
-+	pid_t tid;
-+
-+	if (!no_self_supported())
-+		SKIP(return, "PIDFD_GETFD_NO_SELF not supported");
-+
-+	ASSERT_EQ(0, pipe(tid_pipe));
-+	ASSERT_EQ(0, pipe(wait_pipe));
-+	args.tid_fd = tid_pipe[1];
-+	args.wait_fd = wait_pipe[0];
-+
-+	ASSERT_EQ(0, pthread_create(&thread, NULL, no_self_thread_fn, &args));
-+	ASSERT_EQ(sizeof(tid), read(tid_pipe[0], &tid, sizeof(tid)));
-+
-+	pidfd = sys_pidfd_open(tid, PIDFD_THREAD);
-+	ASSERT_GE(pidfd, 0);
-+
-+	/* A thread shares the fd table of the caller. */
-+	errno = 0;
-+	fd = sys_pidfd_getfd(pidfd, wait_pipe[0], PIDFD_GETFD_NO_SELF);
-+	err = errno;
-+
-+	ASSERT_EQ(1, write(wait_pipe[1], "X", 1));
-+	ASSERT_EQ(0, pthread_join(thread, NULL));
-+
-+	EXPECT_EQ(-1, fd);
-+	EXPECT_EQ(ELOOP, err);
-+
-+	close(pidfd);
-+}
-+
-+static int no_self_clone_files_child(int sk)
-+{
-+	char c;
-+
-+	if (prctl(PR_SET_PDEATHSIG, SIGKILL))
-+		return -1;
-+
-+	/* The fd table is shared with the parent: do not close anything. */
-+	while (recv(sk, &c, 1, 0) == 1) {
-+		if (c == 'X')
-+			return 0;
-+		if (c != 'U' || unshare(CLONE_FILES))
-+			return -1;
-+		if (send(sk, &c, 1, 0) != 1)
-+			return -1;
-+	}
-+
-+	return -1;
-+}
-+
-+TEST(no_self_clone_files)
-+{
-+	int sk_pair[2], pidfd, memfd, fd;
-+	pid_t pid;
-+	char c;
-+
-+	if (!no_self_supported())
-+		SKIP(return, "PIDFD_GETFD_NO_SELF not supported");
-+
-+	ASSERT_EQ(0, socketpair(PF_LOCAL, SOCK_SEQPACKET, 0, sk_pair));
-+
-+	memfd = sys_memfd_create("test", 0);
-+	ASSERT_GE(memfd, 0);
-+
-+	pid = create_child(&pidfd, CLONE_FILES);
-+	ASSERT_GE(pid, 0);
-+
-+	if (pid == 0) {
-+		if (no_self_clone_files_child(sk_pair[1]))
-+			_exit(EXIT_FAILURE);
-+		_exit(EXIT_SUCCESS);
-+	}
-+
-+	/* A different process, but it shares the fd table of the caller. */
-+	errno = 0;
-+	EXPECT_EQ(-1, sys_pidfd_getfd(pidfd, memfd, PIDFD_GETFD_NO_SELF));
-+	EXPECT_EQ(ELOOP, errno);
-+
-+	/* Once the child has unshared its fd table it is a valid target. */
-+	ASSERT_EQ(1, send(sk_pair[0], "U", 1, 0));
-+	ASSERT_EQ(1, recv(sk_pair[0], &c, 1, 0));
-+
-+	fd = sys_pidfd_getfd(pidfd, memfd, PIDFD_GETFD_NO_SELF);
-+	EXPECT_GE(fd, 0);
-+	if (fd >= 0)
-+		close(fd);
-+
-+	ASSERT_EQ(1, send(sk_pair[0], "X", 1, 0));
-+	EXPECT_EQ(0, wait_for_pid(pid));
-+
-+	close(pidfd);
-+	close(memfd);
-+	close(sk_pair[0]);
-+	close(sk_pair[1]);
-+}
-+
- TEST_F(child, no_strange_EBADF)
- {
- 	struct pollfd fds;
 -- 
-2.55.0
-
+cheers,
+jose a. p-a
