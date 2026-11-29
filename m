@@ -1,88 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795984388;
-	b=fRauJohh6CbRhg4vaQhABDfpG2jxxaUXvhMgmfq25FHYJrEiDMYfYy8I1N8MLrCzfsF2
-	 bV/zfKb4FKkDmQQIs+agnqdv6fhfl8xm9LmzPhJ+2bHVLibd+SsYg5BjlxyV8vjFhKZ63
-	 cl3IV9SXl1s1epeL1KYEBOBkzI2D8J2u7J91zFtj0KFsQHokwMf1gULsDXjGflygZQukC
-	 rpUTWpA0w8dOLjt+Yx2VS5va/ZFbWjc5De6ZjxZZTfrVM5ANzZgEHQSs3zTdCctLBMdHp
-	 vdF/UWUEOw4CCF2ngjZtNy+KGt0llsWsEW91azE23dcx6rwByxujJIcHogJrfp81XkQ==
+	t=1795984881;
+	b=K8gaiJp+jm0gC2VgZ7YenvFU6di4H8SZyNDkuaunQgpTYzZ6ZioJWu5dLcUSiywQ3qTT
+	 n+3rCMfgoqmlIkQkctEpWUZmq/V/yQ1koy3zRWsnBJqCJwkTWZmfK0uNhPw2/IrhkJOkE
+	 GDOKsSxeDToCY07cNWdEndLyK6LKYqFpraCpx3NkHW+H9K4Q95iLj0vI/sW1ZPJgkgiu5
+	 SXd/30LDUzwx5ZsIBoAGhT9PKjFHUu0QgKYCHgIha1FRbySYYcSpJS0/mV7VIsJkXhr2n
+	 3QC2ZNVPB+vypQP0KphpzmJFBVA7fVv7WF/kOyCTQRfIwwInwG2yxwPDMkkyrmuDcSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795984388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795984881;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=4k0uZBXd6h1HrgiDdv3UL7fM8P3iQFAgbzHSgHs7TKg=;
-	b=NtAhNHhaM8OVuzJdF/TQ0K8T/uacVTNGeLnJJ0ylQc7LOXfzonHOampkYMcrh/ziPxYp
-	 UDMYsE+zx6vUfVoF16BK7d+P7Xk16o2iqUocTa8Fj4+G9A8zkZvINEH58I5toN24v5+Yj
-	 s3SVCK2h/2C0G9A5Fz8T8g5sF+oiajPWOGcAUIuzInRn1biXU/MQnM2wkOIFEMgFvy4UB
-	 VB/DAuvSyxa0Y0Qd5TiV35bZ0cFYK2eotr6CuXxu3WqPTmOaLQWuxvgukm/U9RmDl7i0p
-	 bh37M/2UKD9u+xVhTM1SYxnucr2sAOI3wOIaf58MQWCnJXRS5I7BlUrzuBb8FWSIMNA==
+	bh=w8XdXS0ZQeqoY1FOiYsXmmoui0VIdIdhn7QsfPJFtnY=;
+	b=H40pftuSITffR9ku3tA2rSC0jG+LdKsaipn9oqL7knksajnFy2wFRGxjhbK5L7N5NmQZ
+	 Gvf/6FjYsPA2J/y8FWXd7B+QuFlblAe1m4SQ64bjYWfYRhHQnpf2fZtNk9ZFTuJYg38tY
+	 xwJWxxd0461aHT7Q/GN9sclnr0lE8g55/L01eK/lJ7Hutq0D/XHc3LfZHeaReoKOyxKQu
+	 QVEBffaOtf9/B2RkwdY4xSnAsYtkJmn8Qrkaavq4VV+mKHE84YPOicMUQZv/xHu1uFLx5
+	 F7luDCYELE432PVOGgp2zSh0hxsKOagJxQ9or1wjEfPvJGjepTZ9sOW4PGUW8B0+y3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="e1Zg/tsk";
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f9Vt9Hhm;
 	arc=none smtp.remote-ip=209.85.221.47
 Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F4B6606A327
-	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 20:33:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F4B6606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32EB2606A32A
+	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 20:41:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32EB2606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e1Zg/tsk
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a357b1c649so5551475f8f.3
-        for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 12:33:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f9Vt9Hhm
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso369946f8f.3
+        for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 12:41:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795984386; x=1796589186; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795984879; x=1796589679; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4k0uZBXd6h1HrgiDdv3UL7fM8P3iQFAgbzHSgHs7TKg=;
-        b=e1Zg/tskqHurzixCYh59DIeikjGq/20gtlyrNkXdQmBiaNCVe3Vcxd+rRCUMEzLB+x
-         b5K/jVon+bLSLMRPe55DthtomOUXukca/XCssct5ELUzGhqDUkq0H5xyQAVKYmmGQNEb
-         IOqpErET+qbZAo1bS7reMGCgSiRfEVA5eucn/SmYHRHUm5EKK7JWzAJwihqelemBeIa2
-         d8pnWgHv2zTlNXZJaTtumuAvf3zUJgFdQwai0c3L2EHp4gCTaQJTD1goKEGSdqDjhFNg
-         9+w8i4bICd+SzgLkNyo+/rTmicYh16GDfsGL0wScWBT+Hvz5jlZjiuhABUsusY1P5CZE
-         UBEQ==
+        bh=w8XdXS0ZQeqoY1FOiYsXmmoui0VIdIdhn7QsfPJFtnY=;
+        b=f9Vt9HhmSq28pAy3OwEOryZOlyZLkfG4SyXfJiK260XAZAIzloPrl3SFd4uw7Dpfg+
+         Z98YWUjDuir++x8WPN2dbmwsD0fNu9+HTCy+RHGdg6o0Qdfm941eHlGshpuskNU2O2Ow
+         8oP9M/zGo0qYqQTbL8BiHxr9ztvJDrMCJeVransxGAr7m7w+Ye0kic6w+fisrONytDsh
+         VpvRSpD1P/YRQpEb71znEXIHgJMZEB9wCScRrGxWP9y3gOZhF3EMh24PTl5PwJDz1Kmn
+         HOcwH/VsSaw3nVg1cljJ4L/LdCO2ucGIWIRr51rgPYoPv/T11Oq+2rkYMcRiM1hTOilz
+         Bp/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795984386; x=1796589186;
+        d=1e100.net; s=20260707; t=1795984879; x=1796589679;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4k0uZBXd6h1HrgiDdv3UL7fM8P3iQFAgbzHSgHs7TKg=;
-        b=FpWlilff9I0brxFHp60MRzi0JBbOojjCJzVaEUYxP4kyhymr62jiTPaYDtmfh1Cuv1
-         IFLzDVyhylY46K+uOiPtYEirKZ+gctEHRQgwKT0qMVyN9hp4G99TxUrnIX2jRtcsFL0N
-         2v+V4N0hhNT7oxzLA0rSMtu8+5wKQinBe4LwjD8rFM3jqmU6Rzh2tUNvxC9O8AhbCAf/
-         bA3oSnuP9GxqCiQ+HsupuDm1TmQa2rFLYEzQsqBJS0pbOy7BKhSiXwM/EBWXlcGyZSZB
-         uIJkNh66tP/ltqlb8D9UWWpNV52CCaKV1mlFRPYMrlwaOkBtVFq7TVve1ZAH7yAIj9lg
-         +2EA==
-X-Forwarded-Encrypted: i=1; AL+hErHLAxeNAjGlFqmmxPkzH0ey9qK9p27PIkBbxypWo7TdeTAQCBIV2nEiTS/g41Tw6m4MHeC6Pv/TbGb9gV1I@vger.kernel.org
-X-Gm-Message-State: APuU4Z8vx7RvZfP5X9TIFB58x3MUsOI59jFS7gkB48VG9f8+SDgYbUEr
-	yY78dkop/mzAIIYwEwFPqwPDpFo1ix0z/BPQHou3DJxbqvAVaMW75Ybs
-X-Gm-Gg: AZFdTZfaAAYpocC1Ty+MAZ+BAhZZI1dphpuhOnbt3apMkgg4X5nnGCMZHWPJvCpyzrc
-	/SVuTS4mSltLhf2+7D9DIUXtW1zy5j6i8Veo+50FjipyBcW3dvx1EID/RmTFaGN0XWr22qz0f+B
-	EccNbzzexwBG5fYGeYVItZFJo1pj4YA92ypn5H/ey4SLJlf9+d2P8oVZh0tIBK9QYRP26EpqTEw
-	GN99mP6B07GsCSvu73neYmh8GApx0R5gx4LP3eiXN20EQvAYpe/Wf+8uFv6QULMklG+g24Ah5R0
-	u2yfg8fFZhKsJhZIQCSbxLSZnjXtE66fzuBo7Zvqj4QOpGJqjBuQy0wS3v4gkZCQS/GB+20PmYL
-	onuUCjg+IV6nZtO6xl+n5p1KzKS/viWPZshIcfsetf/32bJE6oXZ1lXcuP+WM701/KGN8t9dNrP
-	eoC6ymzCIJr58tY3o2XQxw1vw/RsAHL4pH6fZXG1Xl6q9Z4iADo0pepwaXknSIQea/GfKFsSCdb
-	ExOnCSzDpC8BX9scqxBggasNxiR1rfP0KLPqwViCegSLF8bwwgrhpg+yvT5im8htyDZ6NujEXAR
-	OKfShkAzy4AP0ing+MVmaPbS
-X-Received: by 2002:a05:6000:2883:b0:4a4:39bb:970d with SMTP id ffacd0b85a97d-4abab02c469mr59645294f8f.2.1795984385748;
-        Sun, 29 Nov 2026 12:33:05 -0800 (PST)
+        bh=w8XdXS0ZQeqoY1FOiYsXmmoui0VIdIdhn7QsfPJFtnY=;
+        b=CiTaO6lcOA0FsEKWpXCAov7YsodXBWKAj/dnrZ2QTlD3zpJf0O4nAPkdn3gO5NG3W7
+         LTfmxG3/qQcW5LK/gxYHEFIWXPdVkEkzfxcxTZez2HrZLDfcTdsQxprqIiFtH3dolbmW
+         /ynbXLmynfxFrvMpccUQaQvSyjISDV15zhsl1pzC/TbrosooO1bf2YyOW8VBhgjCaF81
+         /lJCzA07cVdRF96tey1kekplH6IwKB9v3JrWJOoZzYWhZYkSDTibaZB+9GGBIGl/oeuo
+         DrW6mnsrS/h/thw7DfygAjAQS2RtcxjX0QMMVXIlFwlCQx7Ad1fzyNcRSScyCx2nSiA8
+         Wvjw==
+X-Forwarded-Encrypted: i=1; AL+hErFcZLfywTTnFyLZ2MFFvHXSo68qm3HQoK1vWKM/Gjd/2XEZg8QkIfGFG4Ic+aKfyQKyPBBSCT/ShqOKvk18@vger.kernel.org
+X-Gm-Message-State: APuU4Z8JBu1qKslvIt6PKjq11SLXezxyit9KJ1Lzc2935QpU4QvNmLho
+	9jlNP2ecxeAmGzuNS9DyIRHGb3Px9sGJJFUU3Bdd7HspPnhwDcG92k0j
+X-Gm-Gg: AZFdTZd+eA+z4aKgbvBeJc79/+EOjLe1E7EWigQm7jwIqHeU94OQlF4DXAbmyHz+e4h
+	SdHI0bMlo3GRklrJykH8zjcLAOTygyLODPYunXDxEWw61Ez06qBFYPU/JSISiOdA1ck0WbWUfBN
+	FNLuQf2aSLpa0SYF66c5mY9GvLS1tZgSJYZwB9qiwDoDsVITHrzzpZHJMIl+1SsDbIJ9ZdYSJQu
+	dXbsRtvnd+GFnE2/DzaLmpJwgWamC+WlUARIhjnDsPX6vsfYKpicxoCSI/z3EehymkXcx86x7Kt
+	DjP2IWs/okcCIWNEzOeFugm+80HTf5isL6aPQJadI04xQ0Ud3ngQTJgJ7QjEH7cuR7ImEfeumwN
+	aW7aaiwv3EFQKd3rF2joiWhHklGWLfmYN05TupDxyrGC0I25FWVU/earKyLnjrHO+lqldoiW0kw
+	XtkT0vkb9K0KAWtsbsjZuxtZzVxRRlVD5aKDVDcTBL8DmvfYAX17pX+mwAEBwNDaVkO7HI2xqM0
+	cV+B5ug3xybt6W6WuQ4R8rYJjB4XaP4ijWCqnfrwIGst2xqM8XGwB5zhCVko0CgIkE/fVhEYbf/
+	NgUJ/yzg4eapEH7sxhkhl7NB
+X-Received: by 2002:a5d:5888:0:b0:48c:4a62:9af7 with SMTP id ffacd0b85a97d-4abb70d6148mr54471697f8f.28.1795984879213;
+        Sun, 29 Nov 2026 12:41:19 -0800 (PST)
 Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf685asm62177808f8f.20.2026.11.29.12.33.01
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bc8ce06sm57584924f8f.47.2026.11.29.12.41.15
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 12:33:04 -0800 (PST)
-Message-ID: <15179680-6b0f-48a4-8100-ba63a0e58927@gmail.com>
-Date: Sun, 29 Nov 2026 21:33:00 +0100
+        Sun, 29 Nov 2026 12:41:18 -0800 (PST)
+Message-ID: <4db79aac-b8bd-4dcc-ab19-9008eeb8fb74@gmail.com>
+Date: Sun, 29 Nov 2026 21:41:14 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -93,8 +93,8 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 14/32] mm/huge_memory: split huge zero PMDs on unshare
- faults
+Subject: Re: [PATCH 15/32] mm/huge_memory: don't map huge PFN entries if the
+ arch restricts PFNs
 To: "David Hildenbrand (Arm)" <david@kernel.org>,
  Hugh Dickins <hughd@google.com>, Baolin Wang
  <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
@@ -141,43 +141,71 @@ To: "David Hildenbrand (Arm)" <david@kernel.org>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-14-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-15-f66094116801@kernel.org>
 Content-Language: en-US
 From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261129-fixes_core_3-v1-14-f66094116801@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-15-f66094116801@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
-> FAULT_FLAG_UNSHARE breaks COW without making the mapping writable.
-> Unlike FAULT_FLAG_WRITE, it must leave write protection in place so
-> that a later write still faults.
+> change_huge_pmd() and change_huge_pud() temporarily invalidate huge
+> entries, for example during mprotect(). The invalidated entry is not
+> present, but still contains the PFN.
 > 
-> A read-only long-term pin can trigger an unshare fault on a huge zero
-> PMD. do_huge_zero_wp_pmd() treats it as a write fault: it marks the
-> replacement THP dirty, makes it writable if the VMA allows writes, and
-> drops any UFFD write protection.
+> On x86 with L1TF, we invert the PFN of a not-present entry, which for a
+> PFN at or above l1tf_pfn_limit() points into the lower half of the
+> physical address space, where RAM might be. That's why
+> pfn_modify_allowed() forbids such entries for unprivileged users. But
+> we never check it when mapping huge PFN entries.
 > 
-> Consequently, a later write no longer faults, which, for example,
-> bypasses UFFD write protection.
+> This was not a problem as long as only DAX used huge PFN mappings,
+> where all PFNs have a memory map. But vfio-pci now maps BARs, which can
+> be at or above the limit, with huge entries.
 > 
-> Let's fix it by returning VM_FAULT_FALLBACK for unshare faults, so the
-> caller splits the PMD. The PTE fault path already handles unsharing
-> while keeping the mapping read-only and preserving UFFD write protection
-> and soft-dirty state.
+> Consequently, an unprivileged user with access to such a BAR can make us
+> temporarily create not-present entries that point at RAM, which is what
+> the L1TF mitigation is supposed to prevent.
 > 
-> This has low urgency, as it requires a read-only long-term pin of a huge
-> zero PMD. No need to CC stable.
+> Let's fix it by not mapping huge PFN entries at all in
+> vmf_insert_pfn_pmd() and vmf_insert_pfn_pud() if the architecture
+> restricts PFN modifications, and fall back to PTEs instead. We clear
+> PTEs instead of invalidating them when modifying them, and mprotect()
+> already checks for PROT_NONE PTEs.
 > 
-> Fixes: 1ced09e0331f ("mm: allocate THP on hugezeropage wp-fault")
+> This only affects old CPUs that suffer from L1TF; not worth optimizing
+> for.
+> 
+> This has low urgency, as it requires a CPU affected by L1TF and access
+> to a vfio-pci device.
+> 
+> Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
+> Cc: stable@vger.kernel.org
 > Reported-by: Chris Mason <mason@kernel.org>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+>  mm/huge_memory.c | 14 ++++++++++++++
+>  1 file changed, 14 insertions(+)
+> 
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index 0b4834f843c73..38b16333d3987 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -1732,6 +1732,13 @@ vm_fault_t vmf_insert_pfn_pmd(struct vm_fault *vmf, unsigned long pfn,
+>  	if (unlikely(is_huge_zero_pfn(pfn)))
+>  		return VM_FAULT_SIGBUS;
+>  
+> +	/*
+> +	 * Disallow huge mappings if we cannot reliably temporarily invalidate
+> +	 * them later.
+> +	 */
+> +	if (arch_has_pfn_modify_check())
+> +		return VM_FAULT_FALLBACK;
 
-LGTM:
-
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+if I'm not wrong, that only checks the CPU, not the PFN, so
+drm_gem_shmem RAM pages lose the PMD mappings too. is that okay?
 
 -- 
 cheers,
