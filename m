@@ -1,94 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795960393;
-	b=A0pzOOP2Bt66X6g/C0lGkhTyxu9jgw99j2gMFzgopYBUHB4/a7OuWre+sEoIfJWz77zY
-	 8t4G8pmJb5TqNCqkPAb5Jyx/Fl+e1+nDYd/jvRJYQBhF31Y6PwZH4jo1n2cDtOPUyypZD
-	 lmzmEZaa7Iux6/lNKl7VW9k3ubEgcBnBMDJJXR0HlJMH6jPLvKPmquKeheyj/YkR+Z8Hz
-	 t0pRvGBMaO59fx8FQNeAtlfgBk9yvoH4VvXVJ+C1A/OJZv6Rx1CLdRtGxFInWHL2t44s7
-	 /ha4FbCbc/Nk5vbiIQKi4ysXa+1s5n9J+X4U+VqPM6uuWsUDfAMv87sLsluUrrodKlw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795960393;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795960642;
+	b=cAHj8YO3v/8HR2pyD2WeWXC3Xxts38jsN7r9177Lbaltv9sQThj3Xw6fNeZXvq0t7QCg
+	 JunMKN0HZwighycEuj7Z2C127D503busr/+xcsuyPu5kZmIk3hk6CiC2NkxzNlR/euTch
+	 R3pMNtcClBRYpjjnqKJ+AjPbZ5XxrgdVsDdfY25ReKHd6+qEEPLZtrWO8/dRQ0Q/U7HQR
+	 NIBVeQ9padvbIKFDFfYgUKJr0ZdZC3HdR5OLdDHkOmO2OeO+aR4s6zPrfd5e5dXPHZtW2
+	 OjdKgggoTVlaJWNl6Ow3uHfi0bHoI4ZgoQXew24gtx4f7VuYTSGCMevaHQ1735FoEvA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795960642;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Hd886ewhcIGblN5lqGEujwhE7FiCd/dwRdIaN1TtJ+U=;
-	b=Rg9nvUTAny94RjnSKRBB1mF/Y3sJSA9CsIl5ZeCpptMqfIYtcI6cELgEDneB1eux2wxN
-	 yj2JXM2WTalzYpUN8BwLqug6RKhdOlO5PzRDdZV6rx4CRSjleCLfu6R87Ucif3di1ejyg
-	 hJ3fmBlMneyEdgwV8z2pE5znrq8TS8z28Fzn0NkwVnju2sJ9sJn63ubkq93HYn3wOT7A0
-	 K2Nfiamwl0dKA4Nr1s6oWI9hV73fdF1efVWKCYS2FUxX2KQaaVdb3fYhdX+mbQibiAcHu
-	 EKSJcw9zFOnT7FGp1xgffNV7iju0hB1GWog4TgxOnXqYvK1VwqSimhVIl8e0a5kwbzg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=q+zaHmaY;
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=HJsl7e0YnWCTeV5rS8milg4a40CL+IpzAZCckGsC1+M=;
+	b=zQfkf05yOjOzEipqUwbAVtQBogdNeCk515ZwMqYuEvyLOwEPNRCYN3gEGFuYHOPYjgck
+	 lV+ET/KeJbiGgTEAyE8lkMesU5INrpE585gY1xGe3KoAIuho0Cu+B1Ik9h3Xb1gKi36Eh
+	 hkWwNXYSJLux5dTFUGj/WK6Ld2+yqVJUOYOARwmugCE+4O3vTDzR1ux8JJ/oXK9FrACCI
+	 a+agPKdM16AQyluJE79+hdkxvsoNl6+Ww7y82r6wl0oup0o5dvyy00crjibG9+vt/4gat
+	 KQWUokoWGI5rV8DBWG0aLunOLHiJmU9/W0sD+TLYYIkmm//7jcqF11q/2pB3/8/Kp/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ULRfkc/y";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EA49606A31C
-	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 13:53:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EA49606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 935B1606A32A
+	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 13:57:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 935B1606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=q+zaHmaY
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94961d90b79so973810185a.3
-        for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 05:53:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ULRfkc/y
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so14379210a12.2
+        for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 05:57:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795960641; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cyPthhV269JhOx9OEEabaVSmUds5BK0hZSofjPMlooWuljOBl8U9yMP4FztFIWilCZ
+         SZzc/43E/ZLcRV6DXe1MKPkr++V+DjWR9l+wRhmfjQ3zvi2KL7DmczHJr2B4N04S1L5a
+         MqZltFd8xhmQbY5bA3UgMhVez835Ovo0OIJJX/AguYQbIZ/abUqLneLgZQuwyZrRYyYI
+         2zejyXOmU/uj1yl9YPWCLF21Ip8JaKPYXCX1LHtc8ZLY366qgnzfHL0fFuAM4qV5Q7P2
+         97xT3t8XyKk1ZeT62qwbw2TiasoEnfh6CJQ/KnEddpSW98yOfJYlpmyzeJsOXD/zuk91
+         byRw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=HJsl7e0YnWCTeV5rS8milg4a40CL+IpzAZCckGsC1+M=;
+        fh=s5d0WM5LfWF6th7CgR7eKUGbyOp4O3Fh4nHxGn0b/Rk=;
+        b=W+8AeoTCI5plbvpRUtOtUm+H6Ux7G+0w9qvOOO5Kc4OmDrI7qKexvkpe8kWQxqSABt
+         a93gTPbvQCv7nRC/6vRyJZKyAIMGmt9OxKgvFWMFrt0xXYCeWZnvz7pmgI+DcdICNKCS
+         fFw9JX7EccGBBBihPKL/LEWahzp/aTNVUlLyfRLWDF1RRUCnt2o/AkIQNp82S2TuaUW8
+         MWAfVWWVeXJoU/VOeeL2XJbOcgOgQ39IWU2dA8ezflvsC9vHnbuX0mYorj0C8pLTGHdO
+         KadfLXuFYdKY1ToX6oXvWIHGp/XrEWdbTAK3pWc+cvqbd6WLaE4tI3vzDqSs9SAmib0q
+         4jRw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1795960391; x=1796565191; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Hd886ewhcIGblN5lqGEujwhE7FiCd/dwRdIaN1TtJ+U=;
-        b=q+zaHmaYUIMPtW3upcg7wmbfS3lVAmL1L1FI1nfth92IjE7ffPBvAAlvpqjQH1tf2w
-         7r68uLKyeoJR4z7aOfdlrkjv6lFUyXmBsFzQJ3KI1vh4vy/mapekVHV3YT7twPbg6/A/
-         eJEaXleFoYJaDpyDn27PXVXPRG/LZjQQ1AxZ8Pm17AO9T+TlXJJazTajLfCaMUz6DUeM
-         on8PTlwv+SAZ3pyapMNfw85UEcyOjDrBs9mQhmMgvjVOcH7ZeJk+FIC7BuydXVIQnrD2
-         /qu5QIUh7TgAiS0CNlKEQqM7JBpxrqx36RHvoTkIq+IvM7e90c6Y65zJpreouKme9jzC
-         Bd4g==
+        d=gmail.com; s=20260707; t=1795960641; x=1796565441; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HJsl7e0YnWCTeV5rS8milg4a40CL+IpzAZCckGsC1+M=;
+        b=ULRfkc/yprt4cPizXPbn1+ZF5m7dAmXQunO1IIdgDwsPt/S1SYTjKCiD9OMAmWs/6A
+         nUNtRA9hOikNr+LIzTjxV+pJ+xaV0ys4pUQ0etPaB6lSW97JOdgDedaH/qRhi5Qg+Ps8
+         KLLEpaJlCZukRUdLq9jjYLwHAxt7xIpnGD+2SCi8HDQZadOGBf8mQFkz0pdOtT+i1nR3
+         j0P0RPcDcxjPrKhbvxjj0QnzvfGHnSYNjkydWiwyysdkNhAe12qj+nGo+qrQLO2XGCae
+         +sHM+q/ORGibk8SoVX8YNtiBMyKRr3JfQ+i6nIfatF9JKQnI3lnQMDS7oQNmnsZfHQ2j
+         2dtQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795960391; x=1796565191;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Hd886ewhcIGblN5lqGEujwhE7FiCd/dwRdIaN1TtJ+U=;
-        b=cZcmI4TGsQkttn6HqiRlkYJA1RJzhuxyG5qcT4Vrp7m+LSGHr0GsZg7F7jUB++bKJu
-         P5pJYMujgSOr7w2yJiM883fGnmBC9an3Jo2avYJ32xuPmBaEs+4wJlSLRxYmaVvuy3FV
-         roY8pPMe5vEGMVb+uV4N41jewVKG0W5mt4cwbr6evj+nbovV0LJmv6I5vJ1WbeCs7AmI
-         o6ifAanBfnvkRx0umr3jyWzxq1bXKKaq8nUZcJExx2jLBkHreEZt4ENhpS3jJfERpnRj
-         WvFskjdcVaq2sml47xeNHKBLItqkiqZakbLsH1dKsHqNlojKV2D1hwarl6wCFkJLNlyK
-         Qa3Q==
-X-Forwarded-Encrypted: i=1; AL+hErEothWwDjNTnA4wcUpREmbDN4Rk3MhWzBnFqMhpoYplk1FJ9668vNRXcR4m5G6tCq2A7znGzGvQWyZGIDAW@vger.kernel.org
-X-Gm-Message-State: APuU4Z+P1mi8ZKqpSfCeC2U2h6q1U7E1N/mHNA1AwG7MhVjbd0bY+dGQ
-	oWyFjuQvrisDQslgza2x5sCeoVQP9JQ6lMPkPbehwpa5IqokCIhXGpB3N2XCA8IcCP8=
-X-Gm-Gg: AZFdTZf0DJsXqtNTtL2LDD/lKz5HNZciNXMOeon7YBO+9xd3BrWgnK9TxQJapCRma6H
-	MCuLKQQtj+OE5w22d4HW9yohuitLBIrQ5i0EWpT1JNHc+OwcnRqkYDTEjI5BaI7A3Pk5Bq+Dtvx
-	qLIf6yBbNZhgSsKnd/IM6U8Rtyy1u2SxSpY/KI34scIsR/1c0pkFDZuVWb58PmgqlQLMHtMlNu4
-	/3A/bOd3lqdkYzWSnhkZCjid12TjeiJopxMwNB6vNvdu/OZCMAGWmv0dvhByMBNQ9nahMv6VLyX
-	3EE1QaKXPQLKFT9wOvdYL/AehlaU2X6kFyyD4ErETwNgvY9+ppJFuFbO+F6TjKj/59ESZ4BNjLv
-	uGAiSSZQ0Hn0Pvi6oY3iTOPmiKITnQbNjV+pbcfJa5KZu2jhAu9TSugikdncLojb3TPFnliNCqa
-	RVvYqLUlXD5TPeP1waIWSxc86bVBj7uvoBlEH4BCVKHsXsHyQS6lHFsHO248cH9jPPNcLQVJmAS
-	RYoi71cEu5aRmHYY9fI0i1lmc1hdYEQ+RUBMzMcbmXMCYqJBP33TOfpbZjH449xBOFt1oEb61uJ
-	MoFR2FscWFcBjYxq5qTwmYOfU6MU8V1UtpUdWyA6TTAZZ9HLmqKKPhQzq6BVAzQEcbCHn63PPoH
-	CIr8=
-X-Received: by 2002:a05:620a:4146:b0:949:6841:60d4 with SMTP id af79cd13be357-949ba95e5eamr5414257185a.24.1795960391365;
-        Sun, 29 Nov 2026 05:53:11 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:3c29:a645:a023:b4a7])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949ca6a0693sm2064327785a.20.2026.11.29.05.53.10
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 05:53:11 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Namjae Jeon <linkinjeon@kernel.org>,
-	Sungjong Seo <sj1557.seo@samsung.com>
-Cc: Yuezhang Mo <yuezhang.mo@sony.com>,
-	exfat@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] exfat: reject cluster counts above the exFAT maximum
-Date: Sun, 29 Nov 2026 08:53:09 -0500
-Message-ID: <20261129135309.80871-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1795960641; x=1796565441;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HJsl7e0YnWCTeV5rS8milg4a40CL+IpzAZCckGsC1+M=;
+        b=Qg+hG+T56T5Y/mlhnZpUA/62gvVZ1FW6u2Hp1qNhfRPnoCYijWKW0MxAJ2MjFphKnb
+         QqsKGSf35oFE4PFfb8K7rENDpxt2dguKiyfFGNQuyofATaw1HrbttQnX15T/aDB0Nx/g
+         8rK7z+C2BQTXfMDxvpRnTqcvbYvcNaEhRBohged8udKPYTNOfE/J888CIEhr/ir0u3hb
+         bwXeROvYsNYeceAPfCeoOTgUsuSHrmsWB7L6qvs7de9BYTdr+czC7K2vIovWOcjSbeIi
+         PV6pf5pNGXUW72x+Kn3hU0ApRBRtBuntKvjDqomU/lNL16eEAW8Yk0FV1zc9II37pvzI
+         /agQ==
+X-Forwarded-Encrypted: i=1; AL+hErGO+7tprINVAymQLfkbB7H9yneGIm6AWRLCaWm2DC0z939e9Q2oObnH8R5+SJwV/qcqfVsjIMoM4wK1ydA7@vger.kernel.org
+X-Gm-Message-State: APuU4Z/dibnaQAXgpCP5U5Fw9OHM4bDNLqLi09CArKJwK0R6dItbwoja
+	tGqPp+0hkQVttzOoSNmHWVGD4TvKOv6E4yJlHzKVH5hReZ+mK8SpTh/OzCS2Arwjfa4tSevJ2yI
+	gw9GRSYQNcYfdcL6JaymxkkIjjLGo+YI=
+X-Gm-Gg: AZFdTZcdXRkqt7Q3AAaeKJpKb4rr6zNj3rUftzP5R9eGetIgKkpGoN214rGixmLxlLx
+	ABgAVxcWBcYTsNlcnMcKpA7PJ9nj6GoslS1s6FeC40BwMdh58GKCHZYfykLhdT2NXfr0Spsm2oG
+	AgpagPaW5WfTu2y3n6ZRgQ0oVuSxPabkJfPeWEMZX2NVScVcLD8lbIh7I9WIwDDDvo6JlcAtyFE
+	Z/aquL1s6hVemV/mZ1dPS66doFIk9iCG4CLZs55oXID5C0OyVQ55vGHLX5I3Z/P1l/RAlE7H1W+
+	LrYr1Q7Tk0ku66/Izog/3E1AshJWr9pab2pHQtmNJXd0WOllyzwITW825Kn/LbrS1/oRlDtDdx+
+	cLwrxQMcsbbqvClrFAep0lNIpP9HiL+P66pvd62ZWpBlJ9SNoL9B0TkuFcLNtPWTUaRJQyQ==
+X-Received: by 2002:a05:6402:1cc3:b0:6b8:7816:8735 with SMTP id
+ 4fb4d7f45d1cf-6ba37cc09f1mr20377394a12.3.1795960640584; Sun, 29 Nov 2026
+ 05:57:20 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -98,70 +104,144 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261129024233.2361718-3-koray.fra@gmail.com> <20261129131024.92875-1-lauri.gates@gmail.com>
+In-Reply-To: <20261129131024.92875-1-lauri.gates@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sun, 29 Nov 2026 14:57:09 +0100
+X-Gm-Features: Aa3M54oCMbgFN2NfTgTyoNApo8YYPTVG3vsoCrBfZWsG7k91DlDQfzcMcW86CyM
+Message-ID: <CAOQ4uxjP+RoLg15gnijBUE666fvK3WJW+-=GgVOjZSSMSwuyRw@mail.gmail.com>
+Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
+To: Lauri Gates <lauri.gates@gmail.com>
+Cc: koraynilay <koray.fra@gmail.com>, Namjae Jeon <linkinjeon@kernel.org>, 
+	Hyunchul Lee <hyc.lee@gmail.com>, Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, linux-btrfs@vger.kernel.org, 
+	linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, ntfs@lists.linux.dev, 
+	linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+On Sun, Nov 29, 2026 at 2:10=E2=80=AFPM Lauri Gates <lauri.gates@gmail.com>=
+ wrote:
+>
+> On Sun, Nov 29, 2026 at 03:42:30AM +0100, koraynilay wrote:
+> > +     if (fa->flags_valid) {
+> > +             /*
+> > +              * Assume that if the filesystem supports masks it suppor=
+ts its
+> > +              * writable FS_*_FL flags via FS_XFLAG_* and fsx_xflags_r=
+w_mask.
+> > +              */
+> > +             changed =3D fa->flags ^ old_ma->flags;
+> > +             if (changed & ~xflags_to_flags(old_ma->fsx_xflags_rw_mask=
+))
+> > +                     return -EOPNOTSUPP;
+>
+> I would like to ask for a change here before v4: let FS_IOC_SETFLAGS
+> keep working for flags that the rw mask cannot express, instead of
+> failing with EOPNOTSUPP. A sketch and the reason follow; would you take
+> something like it?
+>
+> I ran into this assumption while putting the may-share flag from the
+> FIEMAP thread [1] on top of v3, in a series I have not posted yet. The
+> flag is read-only, so it is reported through fa_xflags_ro_mask, which
+> the VFS fills only when the filesystem sets has_masks. My series
+> therefore sets has_masks for ocfs2 as well as xfs. On ocfs2 that broke
+> FS_IOC_SETFLAGS for six flags it accepts today. Five have no FS_XFLAG_*
+> counterpart: SECRM, UNRM and NOTAIL on files, DIRSYNC and TOPDIR on
+> directories. The sixth is COMPR, whose xflag from 3/5 is read-only, so
+> it can never be in fsx_xflags_rw_mask. Each set failed with EOPNOTSUPP
+> (QEMU, v7.4-rc1 plus v3 1-3 and my series); without my series all six
+> work.
+>
+> ocfs2 is only the first case. Of the filesystems in v3 only ntfs sets
+> has_masks, but ext4 (DIRSYNC, TOPDIR, JOURNAL_DATA, EXTENTS) and btrfs
+> (DIRSYNC, NOCOW) have the same kind of flags, so neither could set it
+> without losing chattr for them. COMPR on btrfs is the case Amir asked to
+> footnote in 5/5 as "RW only via SETFLAGS": with masks, chattr +c would
+> fail the same way, and the footnote would no longer be true. With the
+> fallback below it stays true. FS_IOC_FSSETXATTR is not affected, since
+> it has never been able to set these flags.
+>
+> The sketch, against v3 2/5: when an FS_IOC_SETFLAGS call changes a flag
+> that the rw mask cannot express, give the filesystem the full
+> read-modify-write request it got before masks. The check quoted above
+> can then never fire, so the sketch removes it:
+>
+> --- a/fs/file_attr.c
+> +++ b/fs/file_attr.c
+> @@ static int fileattr_set_rmw_to_mask(struct file_kattr *fa,
+>         if (fa->flags_valid) {
+> -               /*
+> -                * Assume that if the filesystem supports masks it suppor=
+ts its
+> -                * writable FS_*_FL flags via FS_XFLAG_* and fsx_xflags_r=
+w_mask.
+> -                */
+> -               changed =3D fa->flags ^ old_ma->flags;
+> -               if (changed & ~xflags_to_flags(old_ma->fsx_xflags_rw_mask=
+))
+> -                       return -EOPNOTSUPP;
+> -
+> -               changed =3D flags_to_xflags(changed);
+> +               changed =3D flags_to_xflags(fa->flags ^ old_ma->flags);
+>         } else { /* if (fa->fsx_valid) */
+> @@ static int fileattr_set_convert(struct file_kattr *fa,
+> -       if (old_ma->has_masks)
+> +       /*
+> +        * A masked request names only flags with an FS_XFLAG_* counterpa=
+rt.
+> +        * FS_IOC_SETFLAGS changing any other flag (e.g. FS_DIRSYNC_FL) g=
+ets
+> +        * the full request below, which the filesystem handled before ma=
+sks.
+> +        */
+> +       if (old_ma->has_masks &&
+> +           !(fa->flags_valid && ((fa->flags ^ old_ma->flags) &
+> +                                 ~xflags_to_flags(old_ma->fsx_xflags_rw_=
+mask))))
+>                 return fileattr_set_rmw_to_mask(fa, old_ma);
+>
+> With it, all six ocfs2 flags set and clear again, and nothing else in my
+> xfs, ocfs2 and overlayfs checks changes. The cost is in the contract: a
+> filesystem that sets has_masks must still accept a full, unmasked
+> request from FS_IOC_SETFLAGS. Every ->fileattr_set() does today, because
+> has_masks on set is new in this series, but the documentation in 5/5
+> would need to say so. The other way I can see is to keep the masked
+> request and pass the unmapped FS_*_FL changes beside it, which needs a
+> second mask. That seems like more API than the case needs, so I would go
+> with the fallback.
 
-exfat_read_boot_sector() adds the two reserved clusters to the on-disk
-ClusterCount without a range check, so a ClusterCount of 0xffffffff
-wraps num_clusters to 1, and the FAT length check that follows uses the
-wrapped value. With a crafted 64 MiB image, a read-only mount got as
-far as the allocation bitmap size check, which reported a required size
-of 536870912 bytes, before failing.
+I didn't look at the sketch, but I agree with the request, it makes a lot
+of sense and for the context of FS_XFLAG_BTIME, it will also allow simpler
+conversion for all the filesystems that only want to advertise read-only bt=
+ime.
 
-Reject a ClusterCount above EXFAT_MAX_NUM_CLUSTER before adding the
-reserved clusters. This changes behavior for images with a
-ClusterCount above that limit: the mount is now rejected at boot-sector
-validation.
+w.r.t describing capabilities, we need at least three different properties
+instead of the single has_masks:
+- filesystem can report masks in get
+- filesystem can accept masks in set
+- caller has specified masks (AT_FILEATTR_MASKS)
 
-Tested in an arm64 QEMU guest with KASAN: the crafted image now fails
-with "bogus cluster count", and an ordinary image mounts with and
-without the patch.
+The single has_masks in v3 is probably the root cause of most of the
+reported v3 overlayfs bugs.
 
-The issue was found by Claude running Quality Playbook, an LLM-driven
-code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
-Claude Opus 5.5, and both were reviewed by me.
+With those properties, I think it is simpler than your sketch:
+ocfs2 can advertise read-only flags in get without accepting masks
+in set, so its legacy requests are passed as is.
 
-Fixes: 719c1e182916 ("exfat: add super block operations")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
----
-A reproducer is available on request.
+The long term goal is for all fs methods to be converted to deal only
+with the canonical masked format, so they don't need to carry legacy
+code and all conversions will be done in the vfs.  A fs should accept
+masks in set only when all its writable flags can be expressed with xflags,
+which may require adding new xflags first (e.g. DIRSYNC).
 
- fs/exfat/super.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/fs/exfat/super.c b/fs/exfat/super.c
-index 4943cef977418..762ebd14cb43a 100644
---- a/fs/exfat/super.c
-+++ b/fs/exfat/super.c
-@@ -444,6 +444,7 @@ static int exfat_read_boot_sector(struct super_block *sb)
- {
- 	struct boot_sector *p_boot;
- 	struct exfat_sb_info *sbi = EXFAT_SB(sb);
-+	u32 clu_count;
- 
- 	/* set block size to read super block */
- 	if (!sb_min_blocksize(sb, 512)) {
-@@ -514,9 +515,13 @@ static int exfat_read_boot_sector(struct super_block *sb)
- 	sbi->data_start_sector = le32_to_cpu(p_boot->clu_offset);
- 	sbi->data_start_bytes = sbi->data_start_sector << p_boot->sect_size_bits;
- 	sbi->num_sectors = le64_to_cpu(p_boot->vol_length);
-+	clu_count = le32_to_cpu(p_boot->clu_count);
-+	if (clu_count > EXFAT_MAX_NUM_CLUSTER) {
-+		exfat_err(sb, "bogus cluster count : %u", clu_count);
-+		return -EINVAL;
-+	}
- 	/* because the cluster index starts with 2 */
--	sbi->num_clusters = le32_to_cpu(p_boot->clu_count) +
--		EXFAT_RESERVED_CLUSTERS;
-+	sbi->num_clusters = clu_count + EXFAT_RESERVED_CLUSTERS;
- 
- 	sbi->root_dir = le32_to_cpu(p_boot->root_cluster);
- 	sbi->dentries_per_clu_bits = sbi->cluster_size_bits - DENTRY_SIZE_BITS;
-
-base-commit: bb13fcd7f4385fdf64340e5561a26bd951bc3d78
--- 
-2.53.0
-
+Thanks,
+Amir.
