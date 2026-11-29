@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795988057;
-	b=XSXX/yO5+sGkPOtSopLxxxMghNsKYrrVZ3N1kqybUb67Nk0NhJEQKKOU9rzVPmS/rnZt
-	 I5AGYaeTshqmsFR1IxOQwvO59OH21lOdB3FLhvixTWmAr8r1lcB28/yHf+tn1tDZ5Pr+a
-	 EtHYlqb8BoXPJpK7KRRbh4uXtOoDhWKdgihnUFD/VMJAZSpqnp11tJpyHHA8FrSRs2iK4
-	 OjPQMWUgyUHyah9eAVS2rMcrSaIDEiO3fOky3q8BX4mbTAVD9t2NOXmYPnkDsykC7WfAi
-	 ahn4GqefsR5B8N7Q2838Hka1y9qY8qX6ukC+NctYoU82D+bJ88fF4O5lx7mMcBTpn4w==
+	t=1795988068;
+	b=mZcsDqY1X4SmhJwFI8ukCniI3nigIWtVKgdH5bvUGtVVOWaKpzBCd5PS4NgfLC9qrqMu
+	 IuVz/3g7gIWOXTFT9t4/lrmQE1eZt7wOpIwO3co3t8YM3YwcIfHJjyP3r26OunODU/uM8
+	 GolRkZW9yW56ldRbHOWQphpHDLAqoYG7URmhtBIDbfKIZpz/r5HQ8uaeAGz2hT83Mxaqe
+	 ot7IJPeW/YMtrDqJP/XAEVaN+ComzXeO5TKcp/gnp6ZsMwUbyadiSdP/bRlxCFWUpGoqY
+	 0Ng845mNtNsaWRQbLRP9kmPzhzNbI788mwBxwZO/+9kH2hV0fi0X/A7WKd+ADIy7pCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795988057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795988068;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:Reply-To:MIME-Version:Content-Transfer-Encoding;
-	bh=YlcCPgCkOSVDYgxmDrPsEurjzPzuSiC4XasFv2lUeYo=;
-	b=RvyDUg8kL3idWmSQ5SjQqMMg/rbAHuhH7GyPOX7qC6QFAeVBYWtgvNsc+hTuPsqzNB0n
-	 MCst6rRonjjWEHEer/vHTe8Myt6i/wNJo3ZvrYYlJoznfcn5Tyx4KpUwSp6wYpl/7FPfL
-	 gzg8/gwwj45nR0YNOrmlQEHKRiau4Rl50lh7Hz0icme4fH41tFPLERuBY/cl3cNre+r9l
-	 vvg9qmyY4oMRyVZ0qc6axs9AMZabT02NyVqnJJI5fR0mYqsw8pouMWEE2LB6/0jR8IxOC
-	 ti//sv3vH6vZIwfrvzKyV5cIsCyG4mFmu5fkF4h6RX7L1Cpgt2Rd8tr2IWaWQ2dStRA==
+	bh=KNrcdHCfm14DJrbhG1komA79M+E2ZYc6lhc4nAj7Du8=;
+	b=uICWxUwtpRYX0k4H8Ps47HfDkmDjimva6AYVG+n10A6cXVg3mEJx027i96+U3jj3/cga
+	 FsFWwNhNUsuFE0wqb9kfjvJpBsP2snyXVVZgBQiB/27UDeC7ey8igwQ03UpAFrrnEjdBN
+	 I60fed4JAiA/d+T8MtG+RY90Z6FI0YcoJuBRr6TgwXaXKc6ooXEiK0ZywQcdZE5AvncJb
+	 uSec+jQOCj+A24YuOA8q7wi5YPpJYE0Q1bWxB2aoqyeVUR0ZQetbSWqJQoT+dsa7ZfsfR
+	 LXFFTPhMhaiL6jH8tSZGJJA0N7/nityXUvD0UnTtvXw4DUhJfiqCt48iT/j+Dk69yPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ownmail.net;
 	spf=pass smtp.mailfrom=ownmail.net;
-	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=TRIdCTAT;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=IYTQVemk;
-	arc=none smtp.remote-ip=202.12.124.155
-Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
+	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=kSkKwMVP;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=zdfO03tg;
+	arc=none smtp.remote-ip=103.168.172.146
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 893EB606A325
-	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 21:34:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 893EB606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37917606A325
+	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 21:34:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37917606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ownmail.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ownmail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=TRIdCTAT;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=IYTQVemk
+	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=kSkKwMVP;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=zdfO03tg
 Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id F35A07A0506
-	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 16:34:16 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Sun, 29 Nov 2026 16:34:17 -0500
+	by mailfout.phl.internal (Postfix) with ESMTP id 7B4C3EC0A2E
+	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 16:34:26 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Sun, 29 Nov 2026 16:34:26 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ownmail.net; h=
 	cc:cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1795988056;
-	 x=1796074456; bh=YlcCPgCkOSVDYgxmDrPsEurjzPzuSiC4XasFv2lUeYo=; b=
-	TRIdCTATGVWch+x/bhsyy9ZP0do4s2AXmwarQ5bNM0K8xVngUEbasgbIK4jbLxJx
-	8wizxadzDejFtQH7c6+wUI1DZsyqKEVOwrfpTqs7TNiKMFLnV+MK6tSOZmOBxWBb
-	kT+q8fz+ZDmi1CWEP44+BURck34l+1t+KUCrVBjVCMgandY1w3LOlDYzUBruv8WK
-	uCbwVMT5egIQPXuR/vojazschQUOIHqCUo4JJ4wPyaEYPV+Y3+aIlmAVo6X0R+cj
-	gW1cikyYJAg/yzXmCgQuaMJN6Xh8v96H4hB8ePgWlOirLsaOFJib2YU+5stem3jQ
-	4Q2X+pJUfJOM46nSVbxGew==
+	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1795988066;
+	 x=1796074466; bh=KNrcdHCfm14DJrbhG1komA79M+E2ZYc6lhc4nAj7Du8=; b=
+	kSkKwMVPbddojJHKqKVTWm5wf52takjH/t4I/7sXubNuaOP/VA2WXGUQxB/y66wy
+	lUZk4zvqzJc4pETJQtEhp4S/GZLPqE6tja3ALT2iyy9XFzVoLA6dkh7MHIHvdeIw
+	AtQpXxY7rkx5cTig9yQex3EL2YipLc19B0MeepBvKyhJPNg3Mq60VioDQlXTHW4Y
+	zJHdQJkhHsl2vd8fLXV7+tof8MnmCMtnj2XWiQxwx4z+rweQIux3Y2IAoowyJIUK
+	7BndfIlLv3w9uLONAUf++UoZS2HIgDUQ7M9z0nkZy8gXFugdqGZuZtrr+s+Y8BfJ
+	ocLTTHi0Sh/pc2KmBQc4yg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1795988056; x=1796074456; bh=Y
-	lcCPgCkOSVDYgxmDrPsEurjzPzuSiC4XasFv2lUeYo=; b=IYTQVemkuKZvlReJ7
-	rmzo9ts+fCovST6Mcg4cCU/VnZ3TDHga/EPI6YKD4Meg0KVKgCx954EOdfvelYg7
-	bREatZiRbxb1/McTuPco83m5K4wxShFJrGhJUX60TNIoXnELBYf7yUoCfdVa5xJ6
-	gbwDltAZ95amLKhXWtYteKYWMFNYbxAeGCymuuvczcki0Ehqf50BSIczdTH/lEpf
-	h8VurICsVPGLNklyQ6kA0DupuPeZ/UL7PKxGcoBBwiRaG4v9AuuHiBUk/q5wqepi
-	XxNXfvRmENdI3fT4Nr5to4VBi7PSLn7fcQZ0/4ZBhacoJs2+HdJqZ2EKCglj4vyt
-	smXSg==
+	:x-me-sender:x-sasl-enc; s=fm3; t=1795988066; x=1796074466; bh=K
+	NrcdHCfm14DJrbhG1komA79M+E2ZYc6lhc4nAj7Du8=; b=zdfO03tgBrtIY2W1/
+	f+hylnXNpKGlw2ynl1M+4Dio1rRwOMjXCG4FtauQXSVXtIKlt5GjY2XwZUZOWLqW
+	nMJHVBrbvCMK+ueftF2P0RwO+567XrZXHcXVhrY2rD8Bi+fbWrzcSb80cExqKMkO
+	R8WNBzjhQSVcyqwdhEdX+zmGZFEy1EFnkSmRsylZpRN52LDGc5wWGfeVKGKAUVUI
+	r5aylKaQOjgqPuqKwm90Iu0Qdhn33QaCktR92VSgBaPp7Qp4zWqcTJA52wJz89Q7
+	lgaS07oLP/ncZ/zXOqWMZTxakdTZACbDNhp31t4Xrbb3FmNQa5wkQ5AcNUj8c1xW
+	pNA0A==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=ownmail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795988056; d=ownmail.net;
+DKIM2-Signature: i=1; m=1; t=1795988066; d=ownmail.net;
 	mf=PG5laWxiQG93bm1haWwubmV0Pg==;
 	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:pngSb5zNmnWh3Z0IoyzekJmUO7H0OXP5YHRVVxcDvcTFUG6
-	WEJRdpUt8wg5ydqSzbjeC6AFN0tu2xsmPDsPUUMtwpXpXOIdg4U6gBsKJItvqKDB
-	Kw9PbpIjJnE4Rzr6YKl1Y4rOVkz9OK8Ne5qjeOcNIS3cHXw1QxQ6x3q9Jfa6WUtK
-	iojuoNHr83uJHayVin9S9bXTIcAsxJLn5kXP5JGZwvFPIMcOlsUtxtjRPNWSVLS8
-	GSs1ukDYkfmWvNhYI6uLP9mJpokcQBfPQFGsJyBdlnT6zS83JmYd2AmA5mxna8m7
-	ijEje9vBcykKY6FlTweVRtUWjJIRSEj9x1yJBGw==;
+	s=fm3:rsa-sha256:hKh1idI9tZd9317+L/rX93gzu0geRtimIJrZTO/c7L9BzjW
+	OrS6YBMGqDaf6hvVYjcdCWJJBxwApLapA4al8tkJUW5VcG1iqhnYqN4QPFW6vH6G
+	mPhBGwi9ppMQ0lg0QCn027/byC406KiEThLXhGh8CohXi5VwfTNbtIM7eYcWbUSt
+	oHyjUhDbb0by902qnptGbPOMsgQGyruseev3xPGEYfKBNvzfu8hWGASjUPhRJKzk
+	h4gznuvOl0uJa7ESgolmnOa/evBA3GPppsWb8QKx3We9EK7Mqik3P/BuVArzfoyN
+	d8TU5ETbzOUYUSJaCbDKs2kZSyBqP6R97yfnEcA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,reply-to,subject,
 	to;
-Message-Instance: m=1; h=sha256:jzo0Fc54zaBhYOlKKtnN8IBAy1xel0wIr1V7by6EaSQ=:/So+TD8GEFpoDZq0kD5i7u1s9U6sGzv/KDBT2jugs2w=;
-X-ME-Sender: <xms:WJoMa0PGAPwSXwwf28cH5SlkiQk3CS08ihqan1k3D0z9CzwFP6hJeA>
-    <xme:WJoMax76G_PzjqmMDbVpnY65JD2t9g7_d1yISEuO2MyN3qy1eC6S2xBXb06Xrd3_L
-    D2f7bebVqyaNUcn80RwHKEer4rftgLYVn7RksJk-uwFWD9cNw>
-X-ME-Received: <xmr:WJoMawXFN--qhexvi4llJFO781sbgOuh-NIcEucTYYgmPGlKMsGVd_rT-ZzFhI0e8836W2zV0DlLJY4ICRCNavZKnVjWAsM>
-X-ME-Proxy-Cause: dmFkZTGfp+6UBLGiiDzhhvWZmQgOIh1cOq5mJlXMIt9t8f7mgPkw9O54UqDYx8m+G8xM/o
-    Glp6CyspmZznXyFFGTCiv0+krGDh55+K3LA9NTcd2lLQv7PKNzaQhv27TLlWxE8jja9yt/
-    eWlUFkLA5Mr6taIlfz0dk/M2LK2EBEcXYVypLDPkiTTWLeGvj4LSG0FLNy+RdJxiQyRXZn
-    Wtdviy/lwLA5MUDNqsONoZ0BA3L1qr3jXexL1MpEbyY/vX4FIEohn710ZVd5tExKi7b4rL
-    GDdjuLOQekOyngfsMy6xhvW4PC8qoH2NEz/5pIsvLOSQuF+h6FUmbTSUtapjYLQKLuF1n5
-    /33b5cAD/THrXws96Td4Gl3MrSvwkjmEqGyj0MmhhxZLtQe6+22rXphwhyywg1LEpcIEaM
-    yqCxZz8yK7mp15xDAcQHIHhzzOJyZPJ6sMonNvndLaspoWCsv8Wxflk9t9X5wQ+kkrB3kx
-    sICpjy/J3vDtgnMlxrgdyeWqI6zpxyne+0ZRw99h0j8sjiDgOnPt13WmMXxfNHdpHVms8D
-    owqmjTfr+IgiXrbAY7laeaq7MuX5ZtdHnt/JDDup7PlA3b7wZHQjlKt0aHtQza1VA04bmy
-    iWKkm1phhzyAYRApzZywxUTS6vl7XYeSKwTbt9ZftmPUw32jpn5aYR6B3wAA
-X-ME-Proxy: <xmx:WJoMaz2ZExFd2Yh6-iUoOVso5IewIUUHSvJljmd8siJXlFuNtoezbQ>
-    <xmx:WJoMa3MBoCVT2dqxZ1jF4JVhb82RqKQ18F9PiA3rI8XmN6vrcFsDQQ>
-    <xmx:WJoMa23HQ1MQCNetcXFN-gSTg51e5BazHrjqMmnIPeQPl4Y55J0rdA>
-    <xmx:WJoMa-0f0OrLbiBB7wEcf5rMjtou5h3cGYubVLsqsaYIRUkd8Y8y2Q>
-    <xmx:WJoMa_YcAaDQTU62pVrhz2fBAlKBinqK39o2fxmKUYuBJHUzU3XKcqbd>
+Message-Instance: m=1; h=sha256:oZ9f+scYcs4dcauq+w4Q1FA8mszthNXkW9GDOZl/acA=:bFBfI8GnacQux3O2LkePojOx10ZxSgp3Dhp6BtNWGrU=;
+X-ME-Sender: <xms:YpoMaxCoASN3WKc4zfTZfiDQOu9FRi-OYYVtW4aJvO9ewg5XH2XjHQ>
+    <xme:YpoMa2dMVkh-AoDpi7V9IClvt5K9hWW2ofnPQQS3Sj_uF3By-v81MowCPvpr9Fd2b
+    cpq9foZZoz-3py2-S8YEoo1FBaOJ3nRGAC_6w6EtVbQaABnYQ>
+X-ME-Received: <xmr:YpoMaxpkRsjQF6EGeG33-b1QmtxTWIQPgdZJd-Qf2-q4B-7RaCppto76hZe8bQtAKii6OFVMARR71EPhKD1xRPmeWu5BVE0>
+X-ME-Proxy-Cause: dmFkZTGhmM94DfFDAMGW5xTa5DrMlhKr/ITi6fZ+vS6QfwNqtAl8XLhO25uQWYKhqXs3uR
+    2IZmIDwMlTmPhMex4OKip8GD7MB/Y9TjJjkbe3lH/wQ5xmr0TPniuyOaHFsfD47s7oPd8R
+    AP0nYNFljugaz2eqOAkbHsjvFvB9S5MdU7tmBsgaV0Ps7+EL4SSbWRnTKMvPK2NWl+FEnA
+    KCArVxzRIlgBn++dAKHQOFLvWxzi5okhr6U71O1ckANpd5h8yd8x5FymcvSvtgX7zMKsMt
+    MKSw92k+Ls2TIhffLspEPAZ2NtebaxlbWMWITu2zgAJR2Ovt6eSL7VBpKwyG4E2LWdNuXo
+    35LWNvK6CYnSSZU2AmfUSjU3EZUIGT7BEKAdq82gXxApwmqi7AYVW4pQPUaHYzoHd7B+OO
+    kRQFNhb7zfTjSZobQGJ/ljyxOUkGwRudQpF8sOaSZm4MQSrnigHtMKfP3j/XagtEiqNQTD
+    UrC83q/n7ySFfTMWFFKsUUD3wYEE+vtJ4Eb0mkT4rODRWln2LtEJ9HrVWm+GS0XvO50Pdc
+    itBWcMs8UsuTHFB6nX27uXuJGpYmjqGOv07Q+WX7k/Z3dQqnE/Xu9GM82yOFFEr/d3EBwj
+    0AtxkwcMnnoyZFoq+QdtbOJrDdjFiuro9bYcEpCcgBAl22G02m5SLEC9UCUg
+X-ME-Proxy: <xmx:YpoMay4zlny7XqpMIAzavHqBu4BaTCZCTA-KyVEmnIAUnozrz5jvAw>
+    <xmx:YpoMaxATtirKpiDj_J5GrMIPwV-RqEBZ9XeRmsXYn8_qqA9H5wrnJg>
+    <xmx:YpoMa0ZVOLTso89_WoYODTq3nVU9yPKuZhhJUx4BEyihNAANvtmAlA>
+    <xmx:YpoMa1J7bdzulwo7m4X9jn8HRg8wovK9X4sws_F1iVvxRhAsT6_NHA>
+    <xmx:YpoMaygOi0VC3bgOcyFxRsyCdbT905QhZrwUiClt_2rVlunsva5NKQBv>
 Feedback-ID: i9d664b8f:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 16:34:11 -0500 (EST)
+ 29 Nov 2026 16:34:21 -0500 (EST)
 From: NeilBrown <neilb@ownmail.net>
 To: Alexander Viro <viro@zeniv.linux.org.uk>,
 	Christian Brauner <brauner@kernel.org>
@@ -125,9 +125,9 @@ Cc: David Howells <dhowells@redhat.com>,
 	linux-fsdevel@vger.kernel.org,
 	linux-um@lists.infradead.org,
 	linux-afs@lists.infradead.org
-Subject: [PATCH v4 6/8] afs: use d_duplicate()
-Date: Mon, 30 Nov 2026 08:21:42 +1100
-Message-ID: <20261129213259.2837044-7-neilb@ownmail.net>
+Subject: [PATCH v4 7/8] procfs: drop parent lock for d_alloc_parallel() in iterate_shared()
+Date: Mon, 30 Nov 2026 08:21:43 +1100
+Message-ID: <20261129213259.2837044-8-neilb@ownmail.net>
 X-Mailer: git-send-email 2.50.0.107.gf914562f5916.dirty
 In-Reply-To: <20261129213259.2837044-1-neilb@ownmail.net>
 References: <20261129213259.2837044-1-neilb@ownmail.net>
@@ -145,50 +145,152 @@ Content-Transfer-Encoding: 8bit
 
 From: NeilBrown <neil@brown.name>
 
-To prepare for d_alloc_parallel() being permitted without a directory
-lock, use d_duplicate() when duplicating a dentry in order to perform a
-silly-rename.  This creates on in-lookup dentry which will contine to block
-concurrent lookups after the original dentry is silly-renamed, and until
-the final rename happens.
+When procfs finds a name during iterate_shared() that isn't in the
+dcache it *must* add it so that it can have a stable inode number to
+report (inodes are only accessible via the dcache in procfs).
 
-As the resulting dentry is in-lookup, we need to call d_lookup_done()
-before d_put().
+It uses d_alloc_parallel().  A planned change to locking will make it
+unsafe to call d_alloc_parallel() while holding the directory lock.
+
+Other filesystems which prime the dcache in iterate_shared() use
+d_alloc_trylock() which is safe but can fail if it races with ->lookup.
+As procfs cannot handle failure we need something different.
+
+procfs doesn't *need* the parent to be locked.  There are no shared data
+structures accessed that don't have their own locking.  So it is safe to
+drop and re-take the parent lock.
+
+So unlock the parent and use lookup_noperm_unlocked() to find
+child dentry, whether in dcache or via a call to ->lookup.
+
+By doing this, procfs effectively delegates locking decisions to
+lookup_noperm_unlocked(), which will be changed when the planned locking
+changes happen.
+
+A consequence of this is that when a child isn't in the dcache, more
+work is done.  ->lookup has to parse the name and find the details -
+details which proc_fill_cache or proc_sys_fill_cache already have.
+This should be a modest cost, and after the locking changes are made we
+could restore the current behaviour if needed.
+
+Other code that drops and retakes the lock in iterate_shared() needs to
+be careful to check S_DEAD which could be set while the lock is
+dropped.  This is not needed in procfs as the flag is never set.
+
+Note that in the case of an error from lookup_noperm_unlocked(),
+proc_fill_cache() will return the name with inaccurate ino/type details
+while proc_sys_fill_cache will above the readdir.  This is a
+pre-existing difference of long standing which I have chosen to leave
+as-is.  I doubt it is of any consequence.
 
 Signed-off-by: NeilBrown <neil@brown.name>
 ---
- fs/afs/dir.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ fs/proc/base.c        | 29 +++++++++--------------------
+ fs/proc/proc_sysctl.c | 42 ++++++++++++++----------------------------
+ 2 files changed, 23 insertions(+), 48 deletions(-)
 
-diff --git a/fs/afs/dir.c b/fs/afs/dir.c
-index aa0d83f7ecf1..b40e02143224 100644
---- a/fs/afs/dir.c
-+++ b/fs/afs/dir.c
-@@ -2069,7 +2069,10 @@ static void afs_rename_put(struct afs_operation *op)
- 	store_release_wake_up(&op->dentry->d_flags,
- 			      op->dentry->d_flags &~ DCACHE_BLOCKED);
- 	spin_unlock(&op->dentry->d_lock);
--	dput(op->rename.tmp);
-+	if (op->rename.tmp) {
-+		d_lookup_done(op->rename.tmp);
-+		dput(op->rename.tmp);
-+	}
+diff --git a/fs/proc/base.c b/fs/proc/base.c
+index 7685660c3624..14bcfaea0ac9 100644
+--- a/fs/proc/base.c
++++ b/fs/proc/base.c
+@@ -2106,31 +2106,20 @@ bool proc_fill_cache(struct file *file, struct dir_context *ctx,
+ 	unsigned type = DT_UNKNOWN;
+ 	ino_t ino = 1;
+ 
+-	child = try_lookup_noperm(&qname, dir);
++	inode_unlock_shared(dir->d_inode);
++
++	child = lookup_noperm_unlocked(&qname, dir);
++
+ 	if (IS_ERR(child))
+ 		goto end_instantiate;
+-
+-	if (!child) {
+-		child = d_alloc_parallel(dir, &qname);
+-		if (IS_ERR(child))
+-			goto end_instantiate;
+-		if (d_in_lookup(child)) {
+-			struct dentry *res;
+-			res = instantiate(child, task, ptr);
+-			d_lookup_done(child);
+-			if (unlikely(res)) {
+-				dput(child);
+-				child = res;
+-				if (IS_ERR(child))
+-					goto end_instantiate;
+-			}
+-		}
++	if (d_really_is_positive(child)) {
++		inode = d_inode(child);
++		ino = inode->i_ino;
++		type = inode->i_mode >> 12;
+ 	}
+-	inode = d_inode(child);
+-	ino = inode->i_ino;
+-	type = inode->i_mode >> 12;
+ 	dput(child);
+ end_instantiate:
++	inode_lock_shared(dir->d_inode);
+ 	return dir_emit(ctx, name, len, ino, type);
  }
  
- static const struct afs_operation_ops afs_rename_operation = {
-@@ -2199,10 +2202,10 @@ static int afs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
- 			if (d_count(new_dentry) > 2) {
- 				spin_unlock(&new_dentry->d_lock);
- 				/* copy the target dentry's name */
--				op->rename.tmp = d_alloc(new_dentry->d_parent,
--							 &new_dentry->d_name);
--				if (!op->rename.tmp) {
-+				op->rename.tmp = d_duplicate(new_dentry);
-+				if (IS_ERR(op->rename.tmp)) {
- 					afs_op_nomem(op);
-+					op->rename.tmp = NULL;
- 					goto error;
- 				}
+diff --git a/fs/proc/proc_sysctl.c b/fs/proc/proc_sysctl.c
+index eeebf813668e..37b96ec31fbe 100644
+--- a/fs/proc/proc_sysctl.c
++++ b/fs/proc/proc_sysctl.c
+@@ -687,38 +687,24 @@ static bool proc_sys_fill_cache(struct file *file,
+ 	struct inode *inode;
+ 	struct qstr qname;
+ 	ino_t ino = 0;
++	bool ret = false;
+ 	unsigned type = DT_UNKNOWN;
  
+-	qname.name = table->procname;
+-	qname.len  = strlen(table->procname);
+-	qname.hash = full_name_hash(dir, qname.name, qname.len);
+-
+-	child = d_lookup(dir, &qname);
+-	if (!child) {
+-		child = d_alloc_parallel(dir, &qname);
+-		if (IS_ERR(child))
+-			return false;
+-		if (d_in_lookup(child)) {
+-			struct dentry *res;
+-			inode = proc_sys_make_inode(dir->d_sb, head, table);
+-			res = d_splice_alias_ops(inode, child,
+-						 &proc_sys_dentry_operations);
+-			d_lookup_done(child);
+-			if (unlikely(res)) {
+-				dput(child);
+-
+-				if (IS_ERR(res))
+-					return false;
+-
+-				child = res;
+-			}
+-		}
++	qname = QSTR(table->procname);
++	inode_unlock_shared(dir->d_inode);
++	child = lookup_noperm_unlocked(&qname, dir);
++	if (IS_ERR(child))
++		goto out;
++	if (d_really_is_positive(child)) {
++		inode = d_inode(child);
++		ino  = inode->i_ino;
++		type = inode->i_mode >> 12;
+ 	}
+-	inode = d_inode(child);
+-	ino  = inode->i_ino;
+-	type = inode->i_mode >> 12;
+ 	dput(child);
+-	return dir_emit(ctx, qname.name, qname.len, ino, type);
++	ret = dir_emit(ctx, qname.name, qname.len, ino, type);
++out:
++	inode_lock_shared(dir->d_inode);
++	return ret;
+ }
+ 
+ static bool proc_sys_link_fill_cache(struct file *file,
 -- 
 2.50.0.107.gf914562f5916.dirty
 
