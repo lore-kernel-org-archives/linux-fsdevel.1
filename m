@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795948350;
-	b=O1PYUGdl17FKhmHvW9tFLMypgKt4PjoHJmzFSVlxIOn01ip9537SVPz4QjALPJlXfWfq
-	 zihXz+MXdXIhiAUPibyacbJqOWHwI1Cw9hLK3kRY5bx5NRdYF3HAa+YGIZyotkDO4FBPk
-	 SY3lsy/O6e5YVt93Nj0KR+N9xPzJYJEJYKmBgDdFbUSmyA9jZj92OGmZhrzdSyfr9elaD
-	 ge1AIdejzAjHbPSoi5aYvWY8hOVxHQFWxCEi9se84fQHTp15OUkVDYhVjcwCK7l/8CkxK
-	 950e2ZSEMz7XUUMYGAvE+zzKaZaAMqMBseGKoN1iUZZzsg6sWaiaZutklI8XJroGU+w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795948350;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=fpQN0fVt6qUqgvG962YtFlNmhmKnIGjYY/K6Y2l+MWg=;
-	b=YvOzUKqlhSeJqeVB0LarqanWT2Om7rEP+wK+db28qLiVlY0/6gYGeVzQQEvtGkxNLOEF
-	 +JWrOXKWhvAaMxP8a/i/N02i3dSJbZv6Ydc2EIPgWD4ZzGd7qw2qC2T361z5FLukewqUU
-	 RjQAuqKEPS/4KPA63MFFui3sWy9mEhxq0Ep6KLqMC6mhgwIbLvNmIUMMhc1PqhcqteqWc
-	 hwpCimY+sbGWyftE0QcSAPaTrPWelA1KcNbl8v366+x2oHelIEx0jZv3q22zGnarHT8dy
-	 X4nVyoMcvSoSIsY3/IrjG6ju+7LHEJS/1XcaFlpHVnODaVRl8lTWjJnnOf+jxAQSbow==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azErJuvO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795951975;
+	b=1NriQLP8UBLJdvRCI4CyVFOAOka4a8d2V8BqA7US3roKP5hYCCiE4Ckk9nelWV+k4ccT
+	 +DPlO9zURmQn2+LHKT+gOs6G56vB6z3bfNx9rvHqkFZa9xmjohZgTYCLFAYCOCIW/ZV3b
+	 xKsl40+/gzaBxeCaF0a5Xnb1VGLk0EZl67oKPpBFa9ynajyrHgIs64Z2MABaRJbsDHUav
+	 R9Pm4lzO3pB29up16qRg5MoJw3QdGV39fYQx2J8HnBo47sTaTcf4L5bG35k0K3ulUxe4n
+	 Qk2PElaxRHoTNuoBo3hyk7o4EUWsU0I6bi+pGVp7KUJqgcyWWaUXr/QQdAv/PrO0pFw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795951975;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=yRVx0BhzWtiPXsPrpv9jze0qyuPUlI97whcPYGsQrPo=;
+	b=rzoBCe4tJuSWSCZaWGyUaM9cPoBfcYwnXYL7EoFDr2O9jNGIJsQPunnOHLamxhVB3AkQ
+	 ceYQhEirHozaqI46TrGpFFuxPB9tl0WBYfW8chw+/lqnG3kLX1JqM+ZnTGVmCsEf1Cfrg
+	 IklUKiiyzfLmvaKVZpE5yM91X7o9XSmuMsa5nbexPlEwHc73NZ6iUpuRgl1uJnQC9Lww8
+	 jL9pFbcCtUmk4dWyc2Q6BEDhc14r1a4nsbAX/Lr9SF1LjhWb6/WbcFlSxufbMeRTQA5yW
+	 mK5N31XqLCFZcHdllmS+t6624kWLLa3U4i3sIRaAEYqyknaAeSkPBYU+SxW43Y2hTLA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MHJWVx1C;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37724606A31C;
-	Sun, 29 Nov 2026 10:32:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D11A4606A32E
+	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 11:32:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D11A4606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azErJuvO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1955F1F00896;
-	Sun, 29 Nov 2026 10:32:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795948349;
-	bh=fpQN0fVt6qUqgvG962YtFlNmhmKnIGjYY/K6Y2l+MWg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=azErJuvOZUdqG2Z791EZHO5nDvTgOXqCxnMw+WfLz4jwsLa1qfMWdLEx4CsWUuaO5
-	 XwFpMuRuk3TcsfTlaSuLw1bn9MFbHR2gbBQoP0cmLuzZ3cTarwovSsL4yyjOuW5YnL
-	 1/R5Yola3Edfw4+ioohBaeRbzhY9IxQz6U9P1mOE9ZSQf5n4A8Rs1txJBb4Nr3CMub
-	 F5ETgCdczW+epmokMG9GERAWQwj2Yuhl191nmIJQLylxioUZ+cWNinrONwZlDe45zT
-	 yGJ2d8EKk9NaTIS82XTIrKXjNyWZyeCJg7imkmJNdstXk5E43nVJumdtOB9nrc/F+j
-	 TK4xyhToNK20A==
-Message-ID: <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
-Date: Sun, 29 Nov 2026 11:32:20 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MHJWVx1C
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b8a52db5f9so11504775a12.3
+        for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 03:32:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795951972; cv=none;
+        d=google.com; s=arc-20260327;
+        b=qi9jwbVn2EwMXFZ/PiVeCPRepci5Bq9egka5NoWwUyGPoJojH5DFi33utEvz067u2B
+         oWfz3uGu7AS9XIv025IastWlqZYdA/RShAbHBpONWvpmyfCZcnY5zeoyKjXpuW/gXhaA
+         wW5c9gqR7yBCotSJckvCvb/rJ0ZZyQV8dZEJ8qisbNEqKSwnR7aew2f+cY+tlcfy++9q
+         Czn30uQ3HWDnxpcRQ4n02aYsWdKOuW4golh4AKWS/Wx59JDvD8jb6+RYtOVCXwFJ5UMR
+         A/kVOhIPe0t8XZNXd4oStiyIz+jwCrpEI9uuTp/7wMMVAW77wo188qIiZnN3OAGsAU28
+         R06A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=yRVx0BhzWtiPXsPrpv9jze0qyuPUlI97whcPYGsQrPo=;
+        fh=yRDB6g50FsvRkVCubVsWRDV656SkZdmwmNUpLR+yFh0=;
+        b=jz1ctIpM7366FcF4BmNJI9V0GucfSW4HEVuDyXohFtl5Qzz4dmy/j/ayu3zsnc5EHF
+         zF1UiXZZdifue534ZMdMtdvfTADpuoDz2qugR3FyaPlwDcpUFlJ05KYzB0B8doH6W59e
+         C30fKXBVuwfmNcyjt+N08+FD3O0fMnN/LArqcjvQA6lDoEPXpLdnYes2G3lxrs7fPlxY
+         88lLnZ+Nb3cCZzbpBYPhRDCN9Pbu6uN6PhsfDe6PkEEvS5x1S//omF3Fva73VVaVxdRa
+         4IfKIlmT/t2R3/EuGe1CnsFzLbzcPM96LSWlVu3LPRPkQKtxv8XsoFsLxdAqMiayeB3R
+         F77A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795951972; x=1796556772; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yRVx0BhzWtiPXsPrpv9jze0qyuPUlI97whcPYGsQrPo=;
+        b=MHJWVx1C/5m1EtHJmsOJ8tV6dAB1uu262pnTg1Os/Xz+R2wwfGEzXVsSSgilaCyqxE
+         u/VRaOkYQS8TxtVdTsbJo/LrjyuiyOCxyfe998YXxBL/GKjUcMZUD9BXJZOgkQfkgb4f
+         h132C4sR4oOt+pgGSnaxsEJXwQaBQQ82TQN3epYUoDww5f/nzDHP5xcv5g0qRCV1YNxr
+         YqDauY/q3Wg4jTejHU0CggLG7XBdMP+24k+JekXJCV6opp4uL+qTQi3BR1qP3GGMyAi7
+         Swl297Cv9nXJvRQCfVYPkMpCV+pdTOyUCoZH2BedRUTXSQ924hzflL90Obv7fs5rMtFu
+         +ksg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795951972; x=1796556772;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yRVx0BhzWtiPXsPrpv9jze0qyuPUlI97whcPYGsQrPo=;
+        b=uI8BOdaQetkB0OIEJLPM/DAlXGSEQ4RmR5/Q7A6hq2mJZ096xRNr5ehkESlrazeW6v
+         gvQZBI7SicmWaO3e5cnQJTsqt5GmXXRQSz1s0t2UV1rZV4efTdPBa56a8bZNglZNK7x5
+         Px0xOo+srq8Sfc6++n/a6zpFULqy/gVkCvr+ruh/SQ0tNPdjgv0Q4B+1QOGT9T7tlaeN
+         j6QTpxbYu7T8qzIHRX8DK2bzUCDl8eM4jFTz8ESbnIYh/nitAWKaR6emMWqfy1WHShez
+         ZhBWjcHFQ5xIHBpLFcWfaksK+9262emjDCmYUvV1FzJ1NlJ5c1BhWGKn2Qcydlk31asy
+         gZLQ==
+X-Forwarded-Encrypted: i=1; AL+hErE6SG52YORHNIumAuKpTPIo342DrFe5ouOurq+08+1vH36tFTRsaUchA69DiFpbOBB7KYf84QeVJ2EEB4Kx@vger.kernel.org
+X-Gm-Message-State: APuU4Z+3uMC7sLEETafmGfUnz0NWC2navA4SVWzSbUskJC/9QF5hZJrK
+	Td9ras0RE28f7J33DY4vRSudAa4mJKvDY3IjZe0KlL0/WYwyA89DZTpZb7ZLjUVgw3Jgq0/lAvX
+	ypwPp9zTSfEQjER2O1gNfan/n6/J7N/s=
+X-Gm-Gg: AZFdTZcN2ABX0x3tIBJ5PO9XkAmG6lRUussmRyd4Doz0t1q4tz/teQimwRkPFe6hAlL
+	Ah5UOUTlK1gl9Mw9Ycr8FG3zvyi5OAcMW3WzAHdElcIC3ru+OMQivzoleWVPqI6pVK1EM+Hgyy2
+	ZRNaP1noR0JEC+NY+rZ9FGUvrJmqzHKP3p54l9LyT5xoE6tgYJZdKR/VejB2FwzrZywXUqLB8Ve
+	aFN+S1Tg5Q1OwU2Iy/AhQTGouOjJWvKEMiOsDr8ZN+Z3hLvPBzIzeqE2jSL12RQ8hZV8v2+VSBW
+	BQm7cJkWau1myNf7y3VnlVPNYPx8RWKF18Xgcjc05koVrCvPjYuPPoAGg8vy8mjJTK1XZY0NrO6
+	m70Ac95Yav4jKY2EesTrX+HSwfrZPBsl4LKfMFdomGdhU+aal6rsbzP+GK3wzPp4oq/ABpg==
+X-Received: by 2002:a05:6402:51cd:b0:6ba:447c:5b72 with SMTP id
+ 4fb4d7f45d1cf-6ba447c66f8mr23430214a12.38.1795951971464; Sun, 29 Nov 2026
+ 03:32:51 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -51,195 +104,945 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iov_iter: Fix direct I/O across compatible device pgmaps
-To: Naman Jain <namjain@linux.microsoft.com>, Christoph Hellwig <hch@lst.de>,
- Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Oscar Salvador <osalvador@suse.de>, Logan Gunthorpe
- <logang@deltatee.com>, Leon Romanovsky <leon@kernel.org>,
- Keith Busch <kbusch@kernel.org>, linux-block@vger.kernel.org,
- linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-References: <20261126053433.88531-1-namjain@linux.microsoft.com>
- <5cc60faa-002c-4c96-97e3-46d3002718c9@kernel.org>
- <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261129024233.2361718-1-koray.fra@gmail.com> <20261129024233.2361718-6-koray.fra@gmail.com>
+In-Reply-To: <20261129024233.2361718-6-koray.fra@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sun, 29 Nov 2026 12:32:39 +0100
+X-Gm-Features: Aa3M54pPccEX98V1AJQUbIUnKKOoCTmvlEkALebu55vGaU9IE2-xVPYyeh0ZNM4
+Message-ID: <CAOQ4uxgGdmxYX8kYmPbsJPVdwT9pKQTEfa+fCv_5i-ef6XGjXg@mail.gmail.com>
+Subject: Re: [PATCH v3 5/5] docs: add fileattr API documentation
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 11/27/26 05:05, Naman Jain wrote:
-> 
-> 
-> On 11/26/2026 6:42 PM, David Hildenbrand (Arm) wrote:
->> On 11/26/26 06:34, Naman Jain wrote:
->>> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
->>> in a single bio") made bio_add_page() reject pages from different
->>> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
->>> with compatible DMA mapping requirements.
->>>
->>> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
->>> compatible zone device pages") allows these pages in separate bvecs.
->>> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
->>> prevents physically contiguous bvecs from different pgmaps from being
->>> merged into one segment.
->>>
->>> But direct I/O now fills a bio using iov_iter_extract_bvecs(), which
->>> retained the original restriction and bypasses bio_add_page().
->>> For a non-atomic request handled by a single bio, only the data before
->>> the pgmap boundary is submitted. The rest is not transferred, and the
->>> request completes with fewer bytes than requested.
->>>
->>> Fix this by moving zone_device_pages_compatible() from blk.h to
->>> memremap.h and using it in iov_iter_extract_bvecs(). This allows
->>> compatible pages to be added as separate bvecs without relaxing the
->>> same-pgmap requirement for PCI P2PDMA.
->>>
->>> Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers in a single bio")
->>> Cc: stable@vger.kernel.org
->>> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
->>> ---
->>>   block/blk.h              | 19 -------------------
->>>   include/linux/memremap.h | 19 +++++++++++++++++++
->>>   lib/iov_iter.c           |  3 ++-
->>>   3 files changed, 21 insertions(+), 20 deletions(-)
->>>
->>> diff --git a/block/blk.h b/block/blk.h
->>> index 50abfd9328861..460c064f1d1b0 100644
->>> --- a/block/blk.h
->>> +++ b/block/blk.h
->>> @@ -142,25 +142,6 @@ static inline bool biovec_phys_mergeable(struct request_queue *q,
->>>   	return true;
->>>   }
->>>   
->>> -/*
->>> - * Check if two pages from potentially different zone device pgmaps can
->>> - * coexist as separate bvec entries in the same bio.
->>> - *
->>> - * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
->>> - * state from the first segment and applies it to all subsequent segments, so
->>> - * P2PDMA pages from different pgmaps must not be mixed in the same bio.
->>> - *
->>> - * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
->>> - * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
->>> - */
->>> -static inline bool zone_device_pages_compatible(const struct page *a,
->>> -						const struct page *b)
->>> -{
->>> -	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
->>> -		return zone_device_pages_have_same_pgmap(a, b);
->>> -	return true;
->>> -}
->>> -
->>>   static inline bool __bvec_gap_to_prev(const struct queue_limits *lim,
->>>   		struct bio_vec *bprv, unsigned int offset)
->>>   {
->>> diff --git a/include/linux/memremap.h b/include/linux/memremap.h
->>> index c8a4979d4c780..a1d447a847990 100644
->>> --- a/include/linux/memremap.h
->>> +++ b/include/linux/memremap.h
->>> @@ -202,6 +202,25 @@ static inline bool is_pci_p2pdma_page(const struct page *page)
->>>   		folio_is_pci_p2pdma(page_folio(page));
->>>   }
->>>   
->>> +/*
->>> + * Check if two pages from potentially different zone device pgmaps can
->>> + * coexist as separate bvec entries in the same bio.
->>> + *
->>> + * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
->>> + * state from the first segment and applies it to all subsequent segments, so
->>> + * P2PDMA pages from different pgmaps must not be mixed in the same bio.
->>> + *
->>> + * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
->>> + * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
->>> + */
->>>
->>
->> Can you convert this to proper kernel doc while at it?
->>
->> Also this should all be working on folios instead of pages. But that will need a
->> zone_device_folios_have_same_pgmap() so we can defer it, not suitable for this fix.
->>
-> 
-> IIUC, you want me to change this comment to kernel doc, something like this.
-> 
-> /**
->   * zone_device_pages_compatible() - Check if pages can share a bio
->   * @a: First page
->   * @b: Second page
+On Sun, Nov 29, 2026 at 3:43=E2=80=AFAM koraynilay <koray.fra@gmail.com> wr=
+ote:
+>
+> Add documentation for the fileattr API.
+>
+> Signed-off-by: koraynilay <koray.fra@gmail.com>
+> ---
+>  Documentation/filesystems/fileattr.rst | 530 +++++++++++++++++++++++++
+>  Documentation/filesystems/index.rst    |   1 +
+>  Documentation/filesystems/vfs.rst      |  19 +-
+>  include/uapi/linux/fs.h                |  28 +-
+>  4 files changed, 568 insertions(+), 10 deletions(-)
+>  create mode 100644 Documentation/filesystems/fileattr.rst
+>
+> diff --git a/Documentation/filesystems/fileattr.rst b/Documentation/files=
+ystems/fileattr.rst
+> new file mode 100644
+> index 000000000000..9e3515dc4517
+> --- /dev/null
+> +++ b/Documentation/filesystems/fileattr.rst
+> @@ -0,0 +1,530 @@
+> +.. SPDX-License-Identifier: GPL-2.0
+> +
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> +Fileattr API
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> +
+> +Overview
+> +=3D=3D=3D=3D=3D=3D=3D=3D
+> +
+> +The fileattr API provides a modern way (instead of the older
+> +``FS_IOC_[GS]ETFLAGS`` and ``FS_IOC_FS[GS]ETXATTR`` ioctls) to query and=
+ modify inode
+> +flags (like immutable and append-only).
+> +
+
+This is nice!
+Much easier to review the UAPI this way.
+
+I would add something about the terminology "file attributes" which was a s=
+ource
+of confusion and bikeshedding and the relation to other UAPIs:
+
+The "file attributes" that this document refers to are structured file
+attributes
+much like the inode information advertised by stat(2) and statx(2).
+statx(2) even advertises some of the file attributes described in this docu=
+ment:
+   File attributes
+       The stx_attributes field contains a set of ORed flags that
+indicate additional attributes of the file.
+
+The file attributes described in this document could be described as an
+extension to the standard inode attributes of a POSIX filesystem inode.
+However, "extended attributes" terminology is already used for describing
+the unstructured string key/blob value inode attributes of the
+[gs]etxattr() api,
+which are something completely different.
+
+> +Userspace API
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> +
+> +System Call Interface
+> +---------------------
+> +
+> +::
+> +
+> +    #include <linux/fcntl.h>
+> +    #include <linux/fs.h>
+> +    #include <sys/syscall.h>
+> +    #include <unistd.h>
+> +
+> +    long syscall(SYS_file_getattr, int dfd, const char *filename,
+> +                 struct file_attr *attr, size_t usize,
+> +                 unsigned int at_flags);
+> +
+> +    long syscall(SYS_file_setattr, int dfd, const char *filename,
+> +                 struct file_attr *attr, size_t usize,
+> +                 unsigned int at_flags);
+> +
+> +Since C library wrappers don't exist yet, file_getattr() and
+> +file_setattr() need to be called using :manpage:`syscall(2)`.
+> +
+> +Parameters
+> +----------
+> +
+> +``dfd``
+> +    Directory file descriptor for relative path lookups, ``AT_FDCWD`` fo=
+r the
+> +    current working directory, or the target file descriptor when used w=
+ith
+> +    ``AT_EMPTY_PATH``.
+> +
+> +``filename``
+> +    Target pathname (relative to ``dfd`` when not absolute).
+> +
+> +``attr``
+> +    Pointer to a struct file_attr buffer.
+> +
+> +``usize``
+> +    Size of the buffer pointed to by ``attr``, in bytes.
+> +
+> +``at_flags``
+> +    Bitwise OR of control flags:
+> +
+> +    - ``AT_FILEATTR_MASKS``: Enable mask semantics (as detailed in :ref:=
+`Masks <masks>`).
+> +    - ``AT_SYMLINK_NOFOLLOW``: Do not follow symbolic links, operate on =
+the
+> +      link itself.
+> +    - ``AT_EMPTY_PATH``: If ``filename`` is an empty string (``""`` or
+> +      ``NULL``), operate directly on ``dfd``.
+> +
+> +
+> +The struct file_attr Structure
+> +------------------------------
+> +
+> +.. kernel-doc:: include/uapi/linux/fs.h
+> +   :identifiers: file_attr
+> +
+> +.. _masks:
+> +
+> +Masks
+> +=3D=3D=3D=3D=3D
+> +
+> +In 7.X, the fileattr API introduced ``_masks`` fields (``fa_xflags_rw_ma=
+sk``
+
+The "in 7.x" language is inspired by man-pages, but it has no place here
+because this document lives in the same repo as the code.
+
+I think you should mention the versions V0 V1 somewhere in the doc and
+then you can refer to them instead of saying 7.x or when describing a flag
+which applies only to V1 (PROJID).
+
+> +and ``fa_xflags_ro_mask``), to enable usage of this API without having t=
+o do a
+> +Read-Modify-Write cycle like ``FS_IOC_SETFLAGS`` and ``FS_IOC_FSSETXATTR=
+``
+> +require.
+> +
+> +To use this feature ``AT_FILEATTR_MASKS`` needs to be set in the
+> +``at_flags`` argument of the syscall, otherwise the normal behaviour is =
+kept.
+> +
+> +.. note::
+> +   Currently most filesystems don't support masks, but this only has a v=
+isible
+> +   effect with file_getattr(), since file_setattr() is handled internall=
+y.
+
+I understand it, but don't think it is clear to readers what this note mean=
+s.
+
+Also please avoid text that will go stale as "Currently most filesystems"
+Use language that is not dependent on how many fs are converted.
+
+Nore to bot: this doc should not go stale/incorrect while filesystems
+are converted and support for more flags added in the future.
+
+> +
+> +On file_getattr()
+> +-----------------
+> +
+> +- If the filesystem supports mask reporting, file_getattr() populates
+> +  ``fa_xflags_rw_mask`` with all xflags it supports modifying on this in=
+ode,
+> +  and ``fa_xflags_ro_mask`` with all read-only xflags it supports report=
+ing.
+> +- If the filesystem does not support masks, file_getattr() sets to ``0``
+> +  both ``fa_xflags_rw_mask`` and ``fa_xflags_ro_mask``.
+> +
+> +.. caution::
+> +
+> +   Passing the result of file_getattr() directly into file_setattr()
+> +   like this::
+> +
+> +       file_getattr(file1, &fa, ..., AT_FILEATTR_MASKS);
+> +       file_setattr(file2, &fa, ..., AT_FILEATTR_MASKS);
+> +
+> +   does not always work as-is because of the different semantics of
+> +   ``fa_xflags_rw_mask`` on get vs set:
+> +
+> +   - on filesystems without mask support, file_getattr() returns
+> +     ``fa_xflags_rw_mask =3D 0``, turning file_setattr() into a no-op (b=
+ecause of
+> +     the meaning of ``fa_xflags_rw_mask``);
+> +   - on filesystems with mask support, file_getattr() returns all suppor=
+ted
+> +     writable xflags in ``fa_xflags_rw_mask``, so file_setattr() sets al=
+l of
+> +     them on ``file2``, which could fail if ``file2`` is on a different
+> +     filesystem that supports a different subset of xflags.
+
+This sounds like a caution for regressing sync/backup workloads
+with the new UAPI, but isn't it the same with the old UAPI when
+file2 is on an fs that does not accept a flag that file1 advertizes?
+
+I anything, the new UAPI improves the situation by making it
+transparent and testable for the sync/backup program and allows
+the program to make intelligent decisions based on the advertized
+information in the masks.
+
+So the caution should be framed as change of behavior for
+backup/sync - instead of silently dropping unsupported flags,
+the new apis may reject them and provide the reason to the program
+so that it can handle the situation correctly.
+
+> +
+> +On file_setattr()
+> +-----------------
+> +
+> +- Userspace populates ``fa_xflags_rw_mask`` with the xflags it wishes to
+> +  change. If ``fa_xflags_rw_mask`` is ``0``, VFS treats it as a no-op, c=
+hecking
+> +  only inode permissions and if the filesystem supports the fileattr API=
+.
+> +- Any valid flag outside ``fa_xflags_rw_mask`` is ignored and left unmod=
+ified.
+> +- For boolean attributes:
+> +
+> +  - Setting the xflag bit in both ``fa_xflags_rw_mask`` and ``fa_xflags`=
+`
+> +    enables the feature.
+> +  - Setting the bit in ``fa_xflags_rw_mask`` and clearing the bit in
+> +    ``fa_xflags`` disables the feature.
+> +
+> +- For value attributes (``FS_XFLAG_PROJID``, ``FS_XFLAG_EXTSIZE``,
+> +  ``FS_XFLAG_EXTSZINHERIT``, ``FS_XFLAG_COWEXTSIZE``):
+
+Phrase as generic rule with examples so doc won't go stale when adding
+new value fields.
+
+> +
+> +  - Setting the flag bit in both ``fa_xflags_rw_mask`` and ``fa_xflags``=
+ sets
+> +    the attribute from the corresponding struct field.
+> +  - Setting the flag bit in ``fa_xflags_rw_mask`` and clearing the bit i=
+n
+> +    ``fa_xflags`` unsets/clears the attribute (resetting the value to 0)=
+.
+> +
+> +- Validation and capability rules:
+> +
+> +  - If the filesystem supports masks, requesting modification of any fla=
+g not advertised in
+> +    the filesystem's writable mask fails with ``-EOPNOTSUPP``.
+> +  - If the filesystem does not support masks, requesting any flag outsid=
+e
+> +    ``((FS_XFLAGS_MASK & ~FS_XFLAG_RDONLY_MASK) | FS_XFLAG_PROJID)`` fai=
+ls
+
+Sorry this is too ugly to live.
+Need to do something about this.
+Nobody can understand and follow this PROJID exemption
+it needs to be better abstracted.
+
+> +    with ``-EOPNOTSUPP``.
+> +
+> +Usage Examples
+> +--------------
+> +
+> +Setting normal boolean flags::
+> +
+> +    struct file_attr fa =3D {
+> +        .fa_xflags         =3D FS_XFLAG_NOATIME | FS_XFLAG_NODUMP,
+> +        .fa_xflags_rw_mask =3D FS_XFLAG_NOATIME | FS_XFLAG_NODUMP,
+> +    };
+> +    syscall(SYS_file_setattr, dfd, path, &fa, sizeof(fa), AT_FILEATTR_MA=
+SKS);
+> +
+> +Clearing both flags in one call::
+> +
+> +    struct file_attr fa =3D {
+> +        .fa_xflags         =3D 0,
+> +        .fa_xflags_rw_mask =3D FS_XFLAG_NOATIME | FS_XFLAG_NODUMP,
+> +    };
+> +    syscall(SYS_file_setattr, dfd, path, &fa, sizeof(fa), AT_FILEATTR_MA=
+SKS);
+> +
+> +Setting one flag while clearing another::
+> +
+> +    struct file_attr fa =3D {
+> +        .fa_xflags         =3D FS_XFLAG_NOATIME,
+> +        .fa_xflags_rw_mask =3D FS_XFLAG_NOATIME | FS_XFLAG_NODUMP,
+> +    };
+> +    syscall(SYS_file_setattr, dfd, path, &fa, sizeof(fa), AT_FILEATTR_MA=
+SKS);
+> +
+> +Setting a value flag (``FS_XFLAG_PROJID``)::
+> +
+> +    struct file_attr fa =3D {
+> +        .fa_xflags         =3D FS_XFLAG_PROJID,
+> +        .fa_xflags_rw_mask =3D FS_XFLAG_PROJID,
+> +        .fa_projid         =3D 67,
+> +    };
+> +    syscall(SYS_file_setattr, dfd, path, &fa, sizeof(fa), AT_FILEATTR_MA=
+SKS);
+> +
+> +Clearing/unsetting a value flag (``FS_XFLAG_PROJID``)::
+> +
+> +    struct file_attr fa =3D {
+> +        .fa_xflags         =3D 0,
+> +        .fa_xflags_rw_mask =3D FS_XFLAG_PROJID,
+> +    };
+> +    syscall(SYS_file_setattr, dfd, path, &fa, sizeof(fa), AT_FILEATTR_MA=
+SKS);
+> +
+> +.. note::
+> +   Here, there is no need to also set ``fa.fa_projid =3D 0`` since the a=
+bove
+> +   code already means "unset".
+
+I still very much dislike this.
+Yes, it is elegant and consistent, but humans sometimes
+have expectations from apis which are different than documentation
+and this becomes a source of bugs.
+
+I ask again, what do we lose by requiring fa.fa_projid =3D 0
+along with clearing FS_XFLAG_PROJID?
+
+We can always relax it later if the need arises and in the meanwhile
+we make sure that all programs do not reset projid by mistake.
+This is a bug so easy to write by mistake or by using a stale copy of
+the constant FS_XFLAGS_MASK in a program, which copied it
+from the kernel headers.
+
+People do not read the fine print of documentation and man pages
+when writing software!
+
+> +
+> +.. _fileattr_flags:
+> +
+> +Flag Reference
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> +
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| Flag Macro                     | Hex Value  | Mode   | Description and=
+ Constraints                           |
+> ++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D+=3D=3D=3D=
+=3D=3D=3D=3D=3D+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D+
+> +| ``FS_XFLAG_REALTIME``          | 0x00000001 | RW     | Realtime volume=
+ storage (XFS).                        |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_PREALLOC``          | 0x00000002 | RO     | File has preall=
+ocated extents.                        |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_IMMUTABLE``         | 0x00000008 | RW     | Inode cannot be=
+ modified. Requires                    |
+> +|                                |            |        | ``CAP_LINUX_IMM=
+UTABLE``.                              |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_APPEND``            | 0x00000010 | RW     | All writes appe=
+nd only. Requires                      |
+> +|                                |            |        | ``CAP_LINUX_IMM=
+UTABLE``.                              |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_SYNC``              | 0x00000020 | RW     | File writes are=
+ synchronous.                          |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_NOATIME``           | 0x00000040 | RW     | Do not update i=
+node access time (atime).              |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_NODUMP``            | 0x00000080 | RW     | Exclude file fr=
+om dump/backup utilities.              |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_RTINHERIT``         | 0x00000100 | RW     | Inherit realtim=
+e bit on newly created files           |
+> +|                                |            |        | (directories on=
+ly).                                   |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_PROJINHERIT``       | 0x00000200 | RW     | Inherit project=
+ ID on newly created files             |
+> +|                                |            |        | (directories on=
+ly).                                   |
+> +|                                |            |        | Updates require=
+ ``init_user_ns``.                     |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_NOSYMLINKS``        | 0x00000400 | RW     | Disallow creati=
+on of symlinks (directories only).     |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_EXTSIZE``           | 0x00000800 | RW     | Extent size all=
+ocator hint (regular files only).      |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_EXTSZINHERIT``      | 0x00001000 | RW     | Inherit extent =
+size allocator hint                    |
+> +|                                |            |        | (directories on=
+ly).                                   |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_NODEFRAG``          | 0x00002000 | RW     | Disable filesys=
+tem defragmentation for file.          |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_FILESTREAM``        | 0x00004000 | RW     | Enable filestre=
+am allocator (directories only; XFS).  |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_DAX``               | 0x00008000 | RW     | Direct Access (=
+DAX) I/O (regular files and            |
+> +|                                |            |        | directories onl=
+y); mutually exclusive with            |
+> +|                                |            |        | ``FS_XFLAG_VERI=
+TY``.                                  |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_COWEXTSIZE``        | 0x00010000 | RW     | Copy-on-Write e=
+xtent size allocator hint              |
+> +|                                |            |        | (regular files =
+and directories only).                 |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_VERITY``            | 0x00020000 | RO     | fs-verity enabl=
+ed, read-only (set via verity ioctl).  |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_CASEFOLD``          | 0x00040000 | RO/RW  | Case-insensitiv=
+e lookups.                             |
+
+RO/RW not very clear. Maybe a footnote RO/RW[*] for RW only via SETFLAGS
+
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_CASENONPRESERVING`` | 0x00080000 | RO     | Case not preser=
+ved in directory lookups.              |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_PROJID``            | 0x00100000 | RW     | Project ID valu=
+e flag (Linux >=3D 7.X).                 |
+
+No 7.x please, V1 or something
+
+> +|                                |            |        | Updates require=
+ ``init_user_ns``.                     |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_COMPR``             | 0x00200000 | RO/RW  | Compressed file=
+ flag.                                 |
+
+Same RO/RW[*]
+
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_ENCRYPT``           | 0x00400000 | RO     | Encrypted file =
+flag (fscrypt). Read-only.             |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +| ``FS_XFLAG_HASATTR``           | 0x80000000 | RO     | Inode has exten=
+ded attributes. Read-only.             |
+> ++--------------------------------+------------+--------+----------------=
+---------------------------------------+
+> +
+> +
+> +Behaviour without ``AT_FILEATTR_MASKS``
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> +
+> +When not using ``AT_FILEATTR_MASKS``, file_getattr() and
+> +file_setattr() behave in the same way as :manpage:`ioctl_xfs_fsgetxattr(=
+2)`
+> +and :manpage:`ioctl_xfs_fssetxattr(2)` respectively.
+> +
+> +In-Kernel Filesystem Interface
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D
+> +
+> +Filesystem Operations
+> +---------------------
+> +
+> +Filesystems wanting to implement this API, need to set the ``fileattr_ge=
+t`` and
+> +``fileattr_set`` functions in ``struct inode_operations``:
+> +
+> +.. code-block:: c
+> +
+> +    struct inode_operations {
+> +        ...
+> +        int (*fileattr_get)(struct dentry *dentry, struct file_kattr *fa=
+);
+> +        int (*fileattr_set)(const struct mnt_idmap *idmap, struct dentry=
+ *dentry,
+> +                            struct file_kattr *fa);
+> +        ...
+> +    };
+> +
+> +Internal Structure: struct file_kattr
+> +-------------------------------------
+> +
+> +Defined in ``<linux/fileattr.h>``:
+> +
+> +.. code-block:: c
+> +
+> +    struct file_kattr {
+> +        u32  flags;              /* FS_*_FL legacy flags */
+> +        u32  fsx_xflags;         /* FS_XFLAG_* modern flags */
+> +        u32  fsx_xflags_rw_mask; /* Supported writable flags (get) / fla=
+gs to set (set) */
+> +        u32  fsx_xflags_ro_mask; /* Supported read-only flags (get) */
+> +        u32  fsx_extsize;        /* Extent size hint */
+> +        u32  fsx_nextents;       /* Extent count */
+> +        u32  fsx_projid;         /* Project ID */
+> +        u32  fsx_cowextsize;     /* CoW extent size hint */
+> +        bool flags_valid:1;      /* Legacy flags valid */
+> +        bool fsx_valid:1;        /* Modern xflags valid */
+> +        bool has_masks:1;        /* Mask API supported */
+> +    };
+> +
+> +Fields of struct file_kattr have the same semantics as their user-facing
+> +counterparts in struct file_attr above.
+> +In addition, struct file_kattr has:
+> +
+> +``flags``
+> +    Bit mask of the ``FS_*_FL`` flags, used by ``FS_IOC_GETFLAGS`` and `=
+`FS_IOC_SETFLAGS``.
+> +
+> +``flags_valid`` / ``fsx_valid``
+> +    Selector indicating whether the field to be used is ``flags`` or
+> +    ``fsx_xflags``. They should be treated as mutually exclusive.
+> +
+> +``has_masks``
+> +    Selector indicating whether the filesystem (on get) or request (on s=
+et)
+> +    uses the mask API.
+
+Probably better as Kerneldoc in the patch itself.
+
+> +
+> +VFS Helpers
+> +-----------
+> +
+> +When implementing ``->fileattr_get()``, filesystems can populate
+> +struct file_kattr using either fileattr_fill_xflags() or
+> +fileattr_fill_flags()::
+> +
+> +    void fileattr_fill_xflags(struct file_kattr *fa, u32 xflags);
+> +
+> +    void fileattr_fill_flags(struct file_kattr *fa, u32 flags);
+> +
+> +fileattr_fill_xflags() sets ``fa->fsx_valid`` to ``true``,
+> +copies ``xflags`` into ``fa->fsx_xflags`` and translates the passed
+> +``FS_XFLAG_*`` xflags to their corresponding ``FS_*_FL`` flags into
+> +``fa->flags``.
+> +
+> +fileattr_fill_flags() sets ``fa->flags_valid`` to ``true``, copies ``fla=
+gs``
+> +into ``fa->flags`` and translates the passed ``FS_*_FL`` flags to their
+> +corresponding ``FS_XFLAG_*`` xflags into ``fa->fsx_xflags``.
+> +
+> +The table below lists all ``FS_*_FL`` and ``FS_XFLAG_*`` flags and their
+> +corresponding translations:
+> +
+> ++------------------------+--------------------------------+
+> +| ``FS_*_FL``            | ``FS_XFLAG_*``                 |
+> ++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D+
+> +| ``FS_IMMUTABLE_FL``    | ``FS_XFLAG_IMMUTABLE``         |
+> ++------------------------+--------------------------------+
+> +| ``FS_APPEND_FL``       | ``FS_XFLAG_APPEND``            |
+> ++------------------------+--------------------------------+
+> +| ``FS_SYNC_FL``         | ``FS_XFLAG_SYNC``              |
+> ++------------------------+--------------------------------+
+> +| ``FS_NOATIME_FL``      | ``FS_XFLAG_NOATIME``           |
+> ++------------------------+--------------------------------+
+> +| ``FS_NODUMP_FL``       | ``FS_XFLAG_NODUMP``            |
+> ++------------------------+--------------------------------+
+> +| ``FS_DAX_FL``          | ``FS_XFLAG_DAX``               |
+> ++------------------------+--------------------------------+
+> +| ``FS_PROJINHERIT_FL``  | ``FS_XFLAG_PROJINHERIT``       |
+> ++------------------------+--------------------------------+
+> +| ``FS_VERITY_FL``       | ``FS_XFLAG_VERITY``            |
+> ++------------------------+--------------------------------+
+> +| ``FS_CASEFOLD_FL``     | ``FS_XFLAG_CASEFOLD``          |
+> ++------------------------+--------------------------------+
+> +| ``FS_COMPR_FL``        | ``FS_XFLAG_COMPR``             |
+> ++------------------------+--------------------------------+
+> +| ``FS_ENCRYPT_FL``      | ``FS_XFLAG_ENCRYPT``           |
+> ++------------------------+--------------------------------+
+> +| ``FS_SECRM_FL``        |                                |
+> ++------------------------+--------------------------------+
+> +| ``FS_UNRM_FL``         |                                |
+> ++------------------------+--------------------------------+
+> +| ``FS_DIRTY_FL``        |                                |
+> ++------------------------+--------------------------------+
+> +| ``FS_COMPRBLK_FL``     |                                |
+> ++------------------------+--------------------------------+
+> +| ``FS_NOCOMP_FL``       |                                |
+> ++------------------------+--------------------------------+
+> +| ``FS_BTREE_FL`` /      |                                |
+> +| ``FS_INDEX_FL``        |                                |
+> ++------------------------+--------------------------------+
+> +| ``FS_IMAGIC_FL``       |                                |
+> ++------------------------+--------------------------------+
+> +| ``FS_JOURNAL_DATA_FL`` |                                |
+> ++------------------------+--------------------------------+
+> +| ``FS_NOTAIL_FL``       |                                |
+> ++------------------------+--------------------------------+
+> +| ``FS_DIRSYNC_FL``      |                                |
+> ++------------------------+--------------------------------+
+> +| ``FS_TOPDIR_FL``       |                                |
+> ++------------------------+--------------------------------+
+> +| ``FS_HUGE_FILE_FL``    |                                |
+> ++------------------------+--------------------------------+
+> +| ``FS_EXTENT_FL``       |                                |
+> ++------------------------+--------------------------------+
+> +| ``FS_EA_INODE_FL``     |                                |
+> ++------------------------+--------------------------------+
+> +| ``FS_EOFBLOCKS_FL``    |                                |
+> ++------------------------+--------------------------------+
+> +| ``FS_NOCOW_FL``        |                                |
+> ++------------------------+--------------------------------+
+> +| ``FS_INLINE_DATA_FL``  |                                |
+> ++------------------------+--------------------------------+
+> +| ``FS_RESERVED_FL``     |                                |
+> ++------------------------+--------------------------------+
+> +|                        | ``FS_XFLAG_REALTIME``          |
+> ++------------------------+--------------------------------+
+> +|                        | ``FS_XFLAG_PREALLOC``          |
+> ++------------------------+--------------------------------+
+> +|                        | ``FS_XFLAG_RTINHERIT``         |
+> ++------------------------+--------------------------------+
+> +|                        | ``FS_XFLAG_NOSYMLINKS``        |
+> ++------------------------+--------------------------------+
+> +|                        | ``FS_XFLAG_EXTSIZE``           |
+> ++------------------------+--------------------------------+
+> +|                        | ``FS_XFLAG_EXTSZINHERIT``      |
+> ++------------------------+--------------------------------+
+> +|                        | ``FS_XFLAG_NODEFRAG``          |
+> ++------------------------+--------------------------------+
+> +|                        | ``FS_XFLAG_FILESTREAM``        |
+> ++------------------------+--------------------------------+
+> +|                        | ``FS_XFLAG_COWEXTSIZE``        |
+> ++------------------------+--------------------------------+
+> +|                        | ``FS_XFLAG_CASENONPRESERVING`` |
+> ++------------------------+--------------------------------+
+> +|                        | ``FS_XFLAG_PROJID``            |
+> ++------------------------+--------------------------------+
+> +|                        | ``FS_XFLAG_HASATTR``           |
+> ++------------------------+--------------------------------+
+
+Come on! This is writing the code in the doc.
+
+This document should tell the high level story of why those converters
+exist and when and why they should be used by vfs and/or
+filesystems.
+
+The documentation of each helper interface belongs in Kerneldoc
+not here.
+
+
+> +
+> +Drivers that only support ``FS_*_FL`` flags can check for unsupported
+> +extended attributes in ``->fileattr_set()`` using fileattr_has_fsx()::
+> +
+> +    bool fileattr_has_fsx(const struct file_kattr *fa);
+> +
+> +fileattr_has_fsx() returns ``true`` if ``fa->fsx_valid`` is set with any
+> +xflags outside ``FS_XFLAG_COMMON`` or with non-zero ``fsx_extsize``,
+> +``fsx_projid``, or ``fsx_cowextsize``.
+> +
+> +VFS Translation Helpers
+> +-----------------------
+> +
+> +With fileattr_set_convert(), the VFS bridges differing
+> +caller and driver capabilities automatically using the inode's current
+> +attributes retrieved via vfs_fileattr_get():
+> +
+> +- fileattr_set_rmw_to_mask(): Converts Read-Modify-Write requests
+> +  (``FS_IOC_SETFLAGS``, ``FS_IOC_FSSETXATTR``, or file_setattr() without
+> +  ``AT_FILEATTR_MASKS``) to a request with masks when targeting a filesy=
+stem
+> +  that supports them. It does RMW itself, computing which flags and valu=
+e
+> +  attributes changed, then populates ``fa->fsx_xflags`` and
+> +  ``fa->fsx_xflags_rw_mask`` accordingly.
+> +- fileattr_set_mask_to_rmw(): Converts masked requests (file_setattr() w=
+ith
+> +  ``AT_FILEATTR_MASKS``) to Read-Modify-Write format when targeting a
+> +  filesystem that doesn't support masks. It rejects changes to read-only=
+ or
+> +  unsupported flags and then merges the new values with the current ones=
+,
+> +  preserving unchanged flags and clearing the masks.
+> +- flags_to_xflags() / xflags_to_flags(): Convert between ``FS_XFLAG_*`` =
+xflags
+> +  and ``FS_*_FL`` flags using fileattr_fill_xflags() and fileattr_fill_f=
+lags()
+> +  and returning only the new bitmask.
+> +
+
+This is a hard read, try to simplify if you can, less interface, more high
+level maybe. not sure.
+
+> +Mask-Aware Driver Example
+> +-------------------------
+> +
+> +An example of a filesystem that supports masks can be found in ``fs/ntfs=
+/file.c``.
+> +
+> +Locking
+> +-------
+> +
+> +- vfs_fileattr_set() takes inode_lock(),
+
+> a vfs_fileattr_set_locked() will be
+> +  added for cases where inode lock is already held.
+
+This is an odd thing to write in the context of this doc.
+
+> +
+> +Permissions
+> +-----------
+> +
+> +- Inode ownership or ``CAP_FOWNER`` in the owning user namespace is requ=
+ired.
+> +- Modifying ``FS_XFLAG_IMMUTABLE`` or ``FS_XFLAG_APPEND`` requires
+> +  ``CAP_LINUX_IMMUTABLE`` in the initial user namespace.
+> +- Modifying ``FS_XFLAG_PROJID`` (when ``fsx_projid`` changes) or
+> +  ``FS_XFLAG_PROJINHERIT`` requires the caller to reside in the initial =
+user
+> +  namespace.
+> +
+> +Error Codes
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> +
+> +``-EINVAL``
+> +    Invalid structure size, ``AT_FILEATTR_MASKS`` passed with non-mask s=
+truct,
+> +    non-zero masks passed to file_setattr() without ``AT_FILEATTR_MASKS`=
+`,
+> +    unknown flags in ``at_flags``, unknown bits in ``fa_xflags`` or
+> +    ``fa_xflags_rw_mask`` (including ``FS_XFLAG_PROJID`` without
+> +    ``AT_FILEATTR_MASKS``),
+
+We must get rid of this exemption somehow.
+It's unreadable.
+Possibly with V1/V0 phrasing.
+
+> invalid inode type for ``FS_XFLAG_EXTSIZE`` /
+> +    ``FS_XFLAG_EXTSZINHERIT`` / ``FS_XFLAG_COWEXTSIZE`` / ``FS_XFLAG_DAX=
+``,
+
+Note to bot: keep it general with examples. no need to bloat the doc
+with a list of all the relevant flags in current code.
+
+> +    incompatible attribute combinations (e.g. DAX on
+> +    fs-verity), invalid project ID or
+> +    changing ``FS_XFLAG_PROJID`` / ``FS_XFLAG_PROJINHERIT`` outside
+> +    the host namespace.
+> +
+> +``-EOPNOTSUPP``
+> +    The filesystem does not implement ``fileattr`` operations for this i=
+node,
+> +    or userspace requested modification of an attribute not writable by =
+the
+> +    filesystem.
+> +
+> +``-EPERM``
+> +    Insufficient permissions (missing ``CAP_FOWNER``, missing
+> +    ``CAP_LINUX_IMMUTABLE``, filesystem-enforced immutability constraint=
+s).
+> +
+> +``-EROFS``
+> +    Target inode resides on a read-only mount or filesystem.
+> +
+> +``-ENOKEY``
+> +    Required encryption key is unavailable (e.g. enabling ``FS_XFLAG_CAS=
+EFOLD``
+> +    on an encrypted directory without its key).
+> +
+> +``-E2BIG``
+> +    ``usize`` exceeds ``PAGE_SIZE``, or trailing bytes in ``attr`` are n=
+on-zero
+> +    when ``usize > FILE_ATTR_SIZE_LATEST`` on file_setattr().
+> +
+> +``-EBADF``
+> +    ``dfd`` is not a valid file descriptor.
+> +
+> +``-EFAULT``
+> +    Invalid user memory pointer (including ``filename =3D=3D NULL`` with=
+out
+> +    ``AT_EMPTY_PATH``).
+> +
+> +``-ENOENT``
+> +    Target file does not exist, or empty path without ``AT_EMPTY_PATH``.
+> +
+> +``-EACCES`` / ``-ENOTDIR`` / ``-ELOOP`` / ``-ENAMETOOLONG``
+> +    Pathname resolution errors.
+
+This is not supposed to be a man page and this duplicates information
+not specific
+to the new UAPI and not new.
+
+Only the new EINVAL/EOPNOTSUPP related to this patch set are relevant
+in this doc.
+
+> diff --git a/Documentation/filesystems/index.rst b/Documentation/filesyst=
+ems/index.rst
+> index a556084c8858..71a1ae852e5b 100644
+> --- a/Documentation/filesystems/index.rst
+> +++ b/Documentation/filesystems/index.rst
+> @@ -28,6 +28,7 @@ algorithms work.
+>     dnotify
+>     fiemap
+>     files
+> +   fileattr
+>     locks
+>     mmap_prepare
+>     multigrain-ts
+> diff --git a/Documentation/filesystems/vfs.rst b/Documentation/filesystem=
+s/vfs.rst
+> index 00fbcd549f15..e222d5025fe4 100644
+> --- a/Documentation/filesystems/vfs.rst
+> +++ b/Documentation/filesystems/vfs.rst
+> @@ -621,16 +621,19 @@ otherwise noted.
+>         the end.
+>
+>  ``fileattr_get``
+> -       called on ioctl(FS_IOC_GETFLAGS) and ioctl(FS_IOC_FSGETXATTR) to
+> -       retrieve miscellaneous file flags and attributes.  Also called
+> -       before the relevant SET operation to check what is being changed
+> -       (in this case with i_rwsem locked exclusive).  If unset, then
+> -       fall back to f_op->ioctl().
+> +       called on ioctl(FS_IOC_GETFLAGS), ioctl(FS_IOC_FSGETXATTR) and
+> +       file_getattr(2) to retrieve miscellaneous file flags and attribut=
+es
+> +       (see Documentation/filesystems/fileattr.rst).  Also called before=
+ the
+> +       relevant SET operation to check what is being changed (in this ca=
+se
+> +       with i_rwsem locked exclusive).  If unset, then fall back to
+> +       f_op->ioctl().
+>
+>  ``fileattr_set``
+> -       called on ioctl(FS_IOC_SETFLAGS) and ioctl(FS_IOC_FSSETXATTR) to
+> -       change miscellaneous file flags and attributes.  Callers hold
+> -       i_rwsem exclusive.  If unset, then fall back to f_op->ioctl().
+> +       called on ioctl(FS_IOC_SETFLAGS), ioctl(FS_IOC_FSSETXATTR) and
+> +       file_setattr(2) to change miscellaneous file flags and attributes=
+ (see
+> +       Documentation/filesystems/fileattr.rst).  Callers hold i_rwsem
+> +       exclusive.  If unset, then fall back to f_op->ioctl().
+> +
+>  ``get_offset_ctx``
+>         called to get the offset context for a directory inode. A
+>          filesystem must define this operation to use
+> diff --git a/include/uapi/linux/fs.h b/include/uapi/linux/fs.h
+> index c1c487d07d29..5a58e1029bf8 100644
+> --- a/include/uapi/linux/fs.h
+> +++ b/include/uapi/linux/fs.h
+> @@ -225,9 +225,33 @@ struct fsxattr {
+>         unsigned char   fsx_pad[8];
+>  };
+>
+> -/*
+> - * Variable size structure for file_[sg]et_attr().
+> +/**
+> + * struct file_attr - Variable size structure for file_getattr() / file_=
+setattr().
+> + * @fa_xflags: Bit mask of zero or more FS_XFLAG_* file attribute flags =
+to be
+> + *             set/unset (in) or currently enabled (out) on the inode. S=
+ee
+> + *             :ref:`Flag Reference <fileattr_flags>` for a list of flag=
+s.
+> + * @fa_extsize: Extent size allocator hint in bytes, value of the
+> + *              FS_XFLAG_EXTSIZE/FS_XFLAG_EXTSZINHERIT xflag. This value
+> + *              suggests a preferred extent size for new allocations. (i=
+n/out)
+> + * @fa_nextents: Number of data extents in the file, read-only. Filled i=
+n by
+> + *               file_getattr(2) and ignored by file_setattr(2). (out)
+> + * @fa_projid: Project identifier, value of FS_XFLAG_PROJID. Used by quo=
+ta
+> + *             systems quotactl(2) to group related files. (in/out)
+> + * @fa_cowextsize: Copy-on-Write (CoW) extent size hint in bytes, value =
+of
+> + *                 FS_XFLAG_COWEXTSIZE. This value suggests a preferred =
+extent
+> + *                 size for CoW operations. (in/out)
+> + * @fa_xflags_rw_mask: Bit mask of writeable xflags supported by the fil=
+esystem
+> + *                     (out). Bit mask of xflags that need to be set to =
+their
+> + *                     corresponding on/off state in @fa_xflags and, if =
+present,
+> + *                     to their @fa_* value (in) ("flags that userspace =
+wants
+> + *                     to change"). See :ref:`Masks <masks>` for details=
+.
+> + * @fa_xflags_ro_mask: Bit mask of read-only xflags supported by the fil=
+esystem
+> + *                     (out). See :ref:`Masks <masks>` for details.
 >   *
->   * Check if two pages from potentially different zone device pgmaps can
->   * coexist as separate bvec entries in the same bio.
->   *
->   * The block DMA iterator (blk_dma_map_iter_start()) caches the P2PDMA
->   * mapping state from the first segment and applies it to all subsequent
->   * segments, so P2PDMA pages from different pgmaps must not be mixed in
->   * the same bio.
->   *
->   * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys()
->   * path as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
->   *
->   * Return: %true if the pages can coexist as separate bvec entries in the
->   * same bio, otherwise %false.
->   */
-> 
-> I can do that in next version. Thanks.
+> + * Note: @fa_xflags_rw_mask and @fa_xflags_ro_mask need the
+> + * ``AT_FILEATTR_MASKS`` at_flag to be used.
+> + */
+> +/*
 
+Keep this with the code patch.
 
-Yeah, can we rename the function while moving it? in bio.h the "bio" context was
-quite clear. In memremap.h it's a bit weird.
-
-If this is all about bios, I'd squeeze that into the filename and make it
-clearer for *what* they are compatible.
-
-
--- 
-Cheers,
-
-David
+Thanks,
+Amir.
