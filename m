@@ -1,87 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795924036;
-	b=Cdioj5guI4JvrGDsRRp9t3wDDET6YxeSTEwnp47jLO7SQK98jNQ/rLH1eOVapOQzQcMY
-	 kucwUqZ/fpw78WHeMJJDQ+Lri71XM4gIxyzoRz+05WTDYl3qVPjSWp2jDKZB33hFuxu1G
-	 ZAMGJtuDp4p25Lv2aZp03C6K7wDscVfnbfArlE+OEOZ/8I1p01/iPpSokmdxV6IU3az1z
-	 Tsr1SiFNRp3g7osD8DO4DZGENMlXcRg4ekMFCX10X20HH9VUoumap7SRDHiRjzSbDSuc9
-	 6xntzAZMtSmsrtz9bb7pcqJ2y9wrNQXecowSqwPQ3dE7AoFTGHy/+TsJx4D3sXxO6wQ==
+	t=1795928180;
+	b=ClaElkXJ0wNrCgT5S3XlZ2ydrAlzTy5r/utcKs81F7iDdYXf7XNSE7sPFJ4eP5DvF1ZB
+	 XEmMQ9vZ1rqg1D8Ec4f0BVXkdWLqbogDoMgUqUbmunFiTrXoUFRsCPAGiQn2GNkPYLsPY
+	 0X8aUHp1qjZgNiaGBtgu9PMFOqDSMMAR4OtrfxesWrT7ktHfakIcDILZWayQGOMJ2MWun
+	 QC0UpjT/iWlwONEUL9UhE3eBScQ8tlj3d524EhbBUEurLv+H63CIvJYCH6HwOJ6cVTFAK
+	 edTFIdXAZEHEE1VbJRA1GtzuREMRxOISiCFef9LM7hHJm7W+yPN6z0wcjF4WfC6taJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795924036;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Subject:Date:
-	 Message-Id:References:Cc:In-Reply-To:To:X-Mailer;
-	bh=Ca1X6VywfCvk1li3V6ke6Pf0RbPTkwrTfdZkMZ7+bSM=;
-	b=BlJhKbYenLGbhHRc64H39L2VHuFSxM7A4tsv9KfJAQVsZcgSftvOfdk4I8F9AP38ZWRE
-	 VUgYZuiowzLRd5tLFqYnNKp9VUCV6cLUcCfTxDFGhwH+YWW1rqxakZhpj9MS7TyeY9cxo
-	 4Q9BUMoiziodHVXs5HUEJYHJiARCl1SHe4pTZDw6X/NJkm3iSIcEE6CS7TYoMp65ZkH/l
-	 7ZhxX9nUHUa9j0mbyp4PQQGboOOa9rmRkT3m9meX6BmwyBQCVosc9ZcSCHvJXhODObd/K
-	 CvS/FfWMncX/rslC3UMVj4xjIEJmdOTAkNHt+dUIWGImeKyaMCYDMmvsjj1YtFNFRfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795928180;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-MIME-Autoconverted:Content-Type;
+	bh=W84AKdVJf1e00TxPnWPxmXQtPErxsZgtzSzSqAOOdJU=;
+	b=vEWl2rUmKw0+MGgI5C1Z1vT7BKqKEObeK+8OBy20intRqJlY6fGlhqW++yNscE7Ini3y
+	 joQH3nuU2aD0VvVr/PEIRGXGIJ+hV7vztbop/5XhoezxmMaWcJb7UO0OBxOh0rl3kvyRZ
+	 4p8J0cz9b1/aUaxTjNH8oxk7wTA3MBkk3XQJ3jOa2h5exNw29Z2hM4aZ1VDeKGWQt38Uq
+	 rRf1C/KBpUH3KKfbe93FykIW6WNAh9P43eA4AIBPZHfz8xC8yFQ6GMxDHT55vyPZxvNM+
+	 URI7+mVg6uMpOGX08Fyxd0v7vO450xA8SMt5PCt0MZwA39QbOegSluvIfV5uWwt/iAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amacapital.net;
-	spf=pass smtp.mailfrom=amacapital.net;
-	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Y985qc9Q;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=iMnVrp0T;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=t9dvOMNd;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E01DC60A3828
-	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 03:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E01DC60A3828
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C030606A336
+	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 04:56:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C030606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Y985qc9Q
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-380c28f9e35so10233878eec.1
-        for <linux-fsdevel@vger.kernel.org>; Sat, 28 Nov 2026 19:47:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1795924035; x=1796528835; darn=vger.kernel.org;
-        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
-         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ca1X6VywfCvk1li3V6ke6Pf0RbPTkwrTfdZkMZ7+bSM=;
-        b=Y985qc9QTsi8XQicxRoAvwDdcVKtLkvwPYn4bwnvAMrsQmGdzWP9mJPn8gaVedqOSs
-         PquTBFP5XiZcx86C27/EeOvy7yW8PQ52IKi63EHQoXbeuzok26hmkuNrk5sUsNzIVgff
-         65y0jkYqvBh6TO5KY7Tv2ANCvYUmMs2+rELYGBH/klsN6yv5nY4318CTs+1k0SZCfWVX
-         VXd61LhxgVB8GgzLdfdkIj8JqcovwHW2YFrEhdjy4Bx+IYyp8I3mvSLULsxlyHbHxfqU
-         4Nq3egg4glmJZMkQ3KZpTsUYOQVuKgGF5f/jXLTHJh97C4S285npHVPeRqyET/1wpHZu
-         z4Hg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795924035; x=1796528835;
-        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
-         :from:content-transfer-encoding:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ca1X6VywfCvk1li3V6ke6Pf0RbPTkwrTfdZkMZ7+bSM=;
-        b=paNXu+GUVdZ4CVL0bZICzhL74hcuznLk6TTu4o5zJy9srJeh1bB9Rm/gnjXDJD29QZ
-         jIWPSM9PvuNyIz6V7efmcbjsFn+BhGVdpP+/aFLw3KY7fTBFpCB6/ebmEjlvNizRZxmw
-         lw+tpI/NSNLrKQxux0lArorlvKCifT38BYapuTk9x7IAe/ClkZAwNa6EjlIOyYnbhw+d
-         2Fpr+ZQSyjiB2v/FFFbRkfKhERYZmmiQvGfFqK+E45Ux4yo1nHbTXNMzRVv7Q+pbIv0X
-         mdH9zRJF/yDCcMzrOMChIs3em4yVaglGjwiQ/CNMxPvUu1tfc05lB0gMUgwWLzoKLQRf
-         R2Xw==
-X-Forwarded-Encrypted: i=1; AL+hErHyIrcR5zyh58dGxrTjybvki6dFJ/Pgn2DX/ex7Zws9blV+wwOhgtr3DRFUON5fu5W5VAepIFAJbNGXNET2@vger.kernel.org
-X-Gm-Message-State: APuU4Z+YUJI5HO2N/28E8Lr4/2jJb+/eD+qbK8G+tAZF/MuiDofa5MCc
-	XMf4+/uM6lVbwNh1sErgQ9TM+aGTGvA2t6fbgajt/vAk+lhtEUSXJn/i0tm8/77mPw==
-X-Gm-Gg: AZFdTZehBh7GXNNg82o32GFU3/aumkWnd6XPla/TSHAewk2UHl+n8oHWVqaXL6svhZN
-	owpad/dGqm+Rf4rruH2VaxYO0+rA885vfNbkoC7eagHwjKaOi0Eb1qFsdldvifCy9C+tyGnJsyu
-	jUH7F2Cs0qRcVRZge6SjoaQlwaVmy4iacatoTjUb/B/RwW25TevpZvrWErwDw2QPEFMCrnyh/Pn
-	rHQFXGB+893dHvsp2t/1vqGBeQGwqxi8Mv33cgSgHJBwG3D/W9/jVJPV5fISuw3EFsmmeroyFJR
-	VP0aNdsGvVXGVU1F9JzSdN6wnmXgoilB/IUX1+/0dypAzOJhq+dpUCwLDDBQvwgcpHKTb53JSwF
-	CbpgkYM07IDGEU0p2BdFDYZ9aPiiKIw/C0U4XtLO9/l64QDDTlLQ6PCEmw7fYN5rbcZaimgeDiz
-	yvQGaMqu3QDd5NpdgNWRVoIzeJ4xSh/7/WxMA7j75gQdPBKXcqoczJ0Ho2Z70zhwE4UhHHqyUUG
-	UBCCXl1Ktv0IUxEzS3V9OR2NpfDwD0krRsXm2XrUTErLxy5ai+zLeNGp5mEFVkRDnL78k12XT/d
-	h/CG+FmwQbH68L9g7R0HicbrDAEC06cwJxHhD3TaJjfmfBc=
-X-Received: by 2002:a05:7300:1911:b0:386:ea18:7868 with SMTP id 5a478bee46e88-386ea187930mr10680511eec.2.1795924034991;
-        Sat, 28 Nov 2026 19:47:14 -0800 (PST)
-Received: from smtpclient.apple ([76.14.8.147])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm91276018eec.6.2026.11.28.19.47.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 19:47:14 -0800 (PST)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Andy Lutomirski <luto@amacapital.net>
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=iMnVrp0T;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=t9dvOMNd
+DKIM-Signature: a=rsa-sha256; b=iMnVrp0T20YaLh3QhtSnt2SAR/zDt7WmhPvTGMvmUbiRudaAO6yYQL5S9UAcX342eMGyQy7+X7nQaCQAUSyzvjL32VZgxLHltgnA3jqPqZ/Srrawn2Q0mzxrcfljH6/g46RXUUz5Ng1eG43T8hxt7Js3s+EaeMIRCX56Oe20IdvBxVwWcOG4AJl2Et/UfDNMZylRSBgA8me+OiHd3GbVCRq0B+5wBj8fu0H+jRuwQzkCJ4rnRZ2FGxbIRYUv6QXGm0UXonLcnGL5RVJO5mdDwyESfyKUBMiDGbk0ALOiVQVuch1ZSO+QmaVxBhdIRJwTN0tOV1LT3nP7BnPLOgbp8Q==; s=purelymail3; d=atomlin.com; v=1; bh=W84AKdVJf1e00TxPnWPxmXQtPErxsZgtzSzSqAOOdJU=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=t9dvOMNdSrcb0+W75fTKMtvzNRCJbl5/1wWptvGbEJyBtiC0Alnes6n8Xh72b1Z3UhwHZ65fnDoJUJl1VCGua6+cMDHk2Hx8G+37b+lQxwEYZyeCpZWhBdW9QQA6e7Ss9v/9NFWS8BafC3e14cvunU6BtdJxKu4Ou+zD1yEZ6R43E4X7GbNX0bZRxF4LS7ast6P7LRwWsk0HpaLQWsqNp8jvhXaNIsbx4U9cQWEXebd7PAhFEMaiC+StMYVYy1LOvb0d+VSSNRY8ymcCln4545WeccO4Na89Efg789OwTTCJP5HHjEFKSkSvL+qJFKzDkMfv/VB/XkhHOWzOkqR6MQ==; s=purelymail3; d=purelymail.com; v=1; bh=W84AKdVJf1e00TxPnWPxmXQtPErxsZgtzSzSqAOOdJU=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-fsdevel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -527146303;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Sun, 29 Nov 2026 04:54:41 +0000 (UTC)
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: axboe@kernel.dk,
+	tglx@kernel.org,
+	aacraid@microsemi.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org,
+	frederic@kernel.org,
+	bigeasy@linutronix.de,
+	gmaglione@redhat.com,
+	vgoyal@redhat.com,
+	stefanha@redhat.com,
+	miklos@szeredi.hu
+Cc: atomlin@atomlin.com,
+	dwagner@suse.de,
+	eperezma@redhat.com,
+	tom.leiming@gmail.com,
+	ionut.nechita@windriver.com,
+	corbet@lwn.net,
+	vincent.guittot@linaro.org,
+	mingo@redhat.com,
+	peterz@infradead.org,
+	radu@rendec.net,
+	akpm@linux-foundation.org,
+	steve@abita.co,
+	sean@ashe.io,
+	chjohnst@gmail.com,
+	neelx@suse.com,
+	mproche@gmail.com,
+	nick.lange@gmail.com,
+	marco.crivellari@suse.com,
+	rishil1999@outlook.com,
+	linux-doc@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	fuse-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v17 04/10] sched/isolation: Prevent out-of-bounds read in isolcpus= boot parameter parser
+Date: Sat, 28 Nov 2026 23:54:28 -0500
+Message-ID: <20261129045436.255364-5-atomlin@atomlin.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261129045436.255364-1-atomlin@atomlin.com>
+References: <20261129045436.255364-1-atomlin@atomlin.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -90,37 +96,60 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH v12] exfat: add EXFAT_IOC_COMBINE to append a file's clusters to another
-Date: Sat, 28 Nov 2026 19:47:02 -0800
-Message-Id: <6D1D35CB-7F92-4C56-A691-3D2F67B2597F@amacapital.net>
-References: <20261127183351.952174-1-shaopei_1012@163.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
- Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>,
- exfat@lists.linux.dev, linux-fsdevel@vger.kernel.org,
- linux-api@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, Matthew Wilcox <willy@infradead.org>
-In-Reply-To: <20261127183351.952174-1-shaopei_1012@163.com>
-To: Shaopei Zhu <shaopei_1012@163.com>
-X-Mailer: iPhone Mail (24A446)
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
 
+The "isolcpus=3D" boot parameter parser in housekeeping_isolcpus_setup()
+contains an out-of-bounds memory read bug when handling unterminated
+flags.
 
+When parsing the boot parameter string, the logic expects flags to be
+comma-separated. If a user passes an unrecognised or legitimate flag
+at the very end of the string without a trailing comma (e.g.,
+"isolcpus=3Dunknown"), the strict strncmp() checks will fail.
 
-> On Nov 27, 2026, at 10:35=E2=80=AFAM, Shaopei Zhu <shaopei_1012@163.com> w=
-rote:
->=20
+The execution then falls through to a fallback for loop designed to
+skip the unknown sub-parameter. This inner loop consumes characters until
+it encounters either a comma or the NULL terminator ('\0'). When the loop
+terminates due to hitting the end of the string, the str pointer rests
+exactly on the NULL terminator.
 
->=20
-> exFAT has a single size and valid_size per file, so clusters can only
-> be appended at a cluster boundary of a fully initialized file.  The
-> destination is therefore first zero-filled up to the end of its last
-> cluster with exfat_extend_valid_size(), leaving a zero-filled gap
-> between the original and the appended data when its size is not
-> cluster aligned.  This keeps stale on-disk data out of the file and is
-> documented in the uapi header. =20
+However, immediately following this inner loop, the code unconditionally
+executes str++. This advances the pointer past the end of the string
+and into uninitialised memory. The outer while (isalpha(*str)) loop
+subsequently evaluates this out-of-bounds memory. If the adjacent byte
+happens to be alphabetical, the parser will continue reading garbage
+data, potentially leading to undefined behavior or boot anomalies.
 
-This is weird behavior from an otherwise fairly reasonable API. How about re=
-jecting a request that would require inserting zeros into the middle of the r=
-esulting file instead of automatically inserting zeros?
+Fix this by adding a bounds check immediately before the pointer
+increment. This ensures the parsing loop cleanly terminates when
+reaching the end of the boot parameter string.
 
-=E2=80=94Andy=
+Fixes: 3662daf023500 ("sched/isolation: Allow "isolcpus=3D" to skip unknown=
+ sub-parameters")
+Cc: stable@vger.kernel.org
+Reviewed-by: Valentin Schneider <vschneid@redhat.com>
+Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+---
+ kernel/sched/isolation.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/kernel/sched/isolation.c b/kernel/sched/isolation.c
+index c0c8b8862cbd..9198f6dbdadb 100644
+--- a/kernel/sched/isolation.c
++++ b/kernel/sched/isolation.c
+@@ -380,6 +380,8 @@ static int __init housekeeping_isolcpus_setup(char *str=
+)
+ =09=09}
+=20
+ =09=09pr_info("isolcpus: Skipped unknown flag %.*s\n", len, par);
++=09=09if (!*str)
++=09=09=09break;
+ =09=09str++;
+ =09}
+=20
+--=20
+2.55.0
+
