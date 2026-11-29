@@ -1,97 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795916465;
-	b=nHpD0NEDzzNjwvt0U/HH5clyluPhZK0qHMNkeOI41nF8nlCRd2GBbb8dLZFKB9zZpLH5
-	 r4LkLh1po4H1fjjMw/T1PP0ZjptCtdCMYJ9++mJxYuPkykAYNmeQiheDaiLymvd0rGEGj
-	 54sHOB9lSLsT1pEMxB7D2GUN6eTxv0LilxPvm6lo5c99izucGjO4myrPzYNeu30T6Nq1u
-	 yamuSysyTovVud+4fMLxYogN9RgNdwtGm8K3TEV/6FMNW88IAQERm37/jcq3rJ89ApdDn
-	 NqCeP8Ao+scLnlp6YYuUS8v97y4Agegp44MOpdwF4SXH0Zm+rT9HNHtoG4zFbcsRe+w==
+	t=1795916467;
+	b=wDIwpQWApAM6kYP2xtgmyH9Pg6IQdYymJE4ni6UkG3i5GaX8RJlOxN9j4Fwy9orr/WtV
+	 1OzUJOfyEk3XCbq4QBp8EuR2KjyZeNGhvpreQMqbgEgMDkJ4giZsDc5SoGmqMDQMyDCD6
+	 IJBtL34t6i5D82QVFYbvTcl+XaOPpbfIJhPKuTJxI3DwVxRINcmjGnZVFbd4Ewv32stQ1
+	 HGT+FNWLVqI2GD9Vf36Xaurrf+bz2fh625aawycar3yP5Uq2eLZ5YWggN5GxE/k+6QvAb
+	 k4tniGY16SOc/SpCNvKi5tKAYjTosjQV/CpOaBVRf8thGxa+NtluiQadXOFzGdpW8JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795916465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795916467;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=siIK00OFKZAieSP9W1E6xIqyTZ+EBK84xeBvPccINV8=;
-	b=K21gGB1n4tvR1f2xNpz8KRk96M1004brNgBR6GJd/INJQdyYlb+cg9Wv1/V+Zh+3NIS7
-	 AsMbdA6tfDNOObSZUiqt+tGqUTpyeM1EP2s4IladolBMUnqq10N295tpAwUlgoLr8qYev
-	 IpvRqM2/RPxir/OKxa3wo0pWhu5lwwfMbG73K6jVE7QkTaqf0ReZcLA+cUc1bRcbnh57a
-	 Vvcb890e4k0NE4Gi37UfP20GSG2bc2HQ/ouN5gmCAg7DQJ6b8HPcrBxv6jUdJ/33aAx2W
-	 SEOxR5+MO1J4vi+3Jon8sHwFYAIHz2RBO3OPUiikPfBoRBEaIWfLABCQsEeHBb1Hc7g==
+	bh=qIVcFHeGl+MOCJLzcAxsH9pbtIY85hp60HmMt8JZG3Y=;
+	b=Tv23EeVdkp4tFxWkBkAAmHqxSfBos8r8YT3e9ui44IXVqUQ/4Z9hGI9cRPN1X2IwNDo0
+	 o67cPyrcj3B8Pak841E1h/I5ICWh7DRvurUavNssoo1Si+PFqSvdO/Zx8Uur4erkhBrA/
+	 klo5MYvGaOrGu4jMeXfCHttj40/ohR9v/19WvAGOxObYMiVLXeaiWniwsOU0kbgbdZ2wR
+	 +j73LkTQlVUu64NNmJaywtav+tnuV517X4M0CYGmnDLazYyQV45zQWdIDRbffJi3QKkTd
+	 GWCdBrzOa5bq7XTwxhAO2mjfcA3beyzhDBGkL81cH9YE1orB65W1CTt5HHd3exTOz7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cysdU2IJ;
-	arc=none smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=umbC3FB6;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDDF5606A323
-	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 01:41:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDDF5606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86CC7606A32D
+	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 01:41:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86CC7606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cysdU2IJ
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55c48582654so103952941cf.0
-        for <linux-fsdevel@vger.kernel.org>; Sat, 28 Nov 2026 17:41:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=umbC3FB6
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-949680e6d82so967490785a.2
+        for <linux-fsdevel@vger.kernel.org>; Sat, 28 Nov 2026 17:41:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795916464; x=1796521264; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795916466; x=1796521266; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=siIK00OFKZAieSP9W1E6xIqyTZ+EBK84xeBvPccINV8=;
-        b=cysdU2IJKQTgbuyyh22Hx9/bWnU7qiZhbx+ZmPrKlWqbuZC2lhPgI/7RT7G0W1Juw9
-         WaHMgClec8lyd315JlgroOCo1sKzrgldR30IJ+Amj+R4vgFmW5vIPtoUMAK/mXYssFth
-         Nq6kQ+YWxZCb1k/FC3XiPaTcA7mEKtekfOfiDTg3gy9ZjwG0w0L0WxGisna1crqK4Ii/
-         wXlCyZrP1it4ghHslcZZCZNX1hCYE7WsWEpxX7jtMWKmRrAyscDCAewxCv+GWfjCafDF
-         8Op9zgSmIMjHP8vyVEHLA+ZaDLZ5MtRngJvGPTmhxLX6Nbc0E5wdbvz0paK5LseEtKIc
-         ed1w==
+        bh=qIVcFHeGl+MOCJLzcAxsH9pbtIY85hp60HmMt8JZG3Y=;
+        b=umbC3FB6yB9dvYFg2PDRu+kEavPixCOVOI3y46PkaURQ7sCr2i/C2TwVZQkGyKgG9o
+         cSZ7a7WgKCR6z/UKuJRxU1sR51UuI68beLY1WcV4+axck9tIZpAXjSFGh521FbjwBR+V
+         V1JRPHSDy9+oJe/PuMa8ftQjhANHC6uQLbEgimyy2KetyUgvhciKm5tSEUTQwO5JOiYc
+         t728QUSIZLWEHz/tdXjoG7PQ4eQunYzUcCPYRIHYog6F4ebouV3RibJyHMS7n0M6ur+0
+         EViq0Sn+YCBTG6/JbvaQXoqhbuSid7U/XDzfx3GIWQT0UsNKPOwGBElUbxkzzET8nQxf
+         cFvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795916464; x=1796521264;
+        d=1e100.net; s=20260707; t=1795916466; x=1796521266;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=siIK00OFKZAieSP9W1E6xIqyTZ+EBK84xeBvPccINV8=;
-        b=cnDPta35YaJkD2ZV+pnUlF83LTxd6F85o5s2VONb7woBvLsofxAjVPIqS09VXGirNZ
-         j7f3rIPSFr1spmeeTEVbWNLODUaMLjrV9OxuJ+kNm/QQQlPQpTr8HJNXrJT3/p1PlIAX
-         MTDJhRCEMvlmX54JCrqsh4hbVfHy0UXiAlW+BYwx4MXoPsuMd7nXJb9zpg0kbNABQ5Kw
-         rf6tejEA7DR+A0Kh1ezyAyA4uU3gMF/KFu9GyXhkYqz5i+/RQiGTNeWf7yzzL2rCmHvY
-         YBn8fRZLa7iqe9VKo3jLevlemqPr0xg/QdIND8tcoLERAvI/gN5bLnr4B5njPEQ4RRk0
-         RVAw==
-X-Forwarded-Encrypted: i=1; AL+hErF2Hs1mXbJiNfkV3v6QaNTbRkxlEYURUUO7GaFdLpPgrNTcx5UQYvm5qknJsXAOXpK11+zjjS2jySIjY3U0@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ZwVS+77Wl49Tb5Fx7o/I1TdRtfMgugCZb9rwL7H9WOqwzLI7r
-	A9ta1rWxo/Br4oJ1+dbR+MJACQfI8f/6JAK5pjTBxDynwU/Jv+x2Rxw5
-X-Gm-Gg: AZFdTZcV8PEErsYzkPqTWwBYzPI6BpdlkrqD0IoIol2W69CypLkuBaGkj2gNFcaqEDZ
-	Q8CsC04Sl5u/Y+EE1F7XtTbQp+V0NLQIMcX4AC2gxP5jLjoKMEco1bGQD0o8c8L+EiIFzAyrik6
-	vyEfKio67AmX512vLLvGT4GTAYYgJnoUYV2OX8x91cy7zYceNiSHCEJzOzUoxtR4Jl9do2s/2J7
-	A3hWyvgnG7e6w79D2UYYsQl8aL86UyFKDGYjq9tvMIQ17TnUBYK6tCZSIV2qgeJeFB4neDVYmhs
-	iN9VXz6eU2QHPaIOgENXvFuEbrlJyHLB/hnO8i+JVEtuW8TTr7WtsOvIe/tl9s2fT9rUWFxq000
-	aGAYxBBlGp7HwnsCIRwJK366MrvUDZcdvNtUJyQabfRZ7tGYVqwZt2wPrfafk8Zi+6mNLcimMDS
-	4uRjAxqc7Sj9dNjAUAuWytptSSmOZ59AIUd9S67unARPSaTx+ds+RoQWfOyloM1baoi2wAuTJ4t
-	xJ4bS2V51+goggOqIkuC6rwb7NvoQqOhgam5ac0dyMkjlrG1TfPDzb/a4zIpzi+sXDhnTvBNPwM
-	FbR+3dq4UbnogteLilUEBIR1/GxecRuFngHKU/61xxtkHxEhRLzMXiyM0XeurzxKs/K24cqRX1/
-	IeXJl
-X-Received: by 2002:a05:622a:64f:b0:536:c00a:b7a2 with SMTP id d75a77b69052e-55d76ae7fbcmr557907181cf.46.1795916463766;
-        Sat, 28 Nov 2026 17:41:03 -0800 (PST)
+        bh=qIVcFHeGl+MOCJLzcAxsH9pbtIY85hp60HmMt8JZG3Y=;
+        b=hgCmU4IXUhVtTzGfulJkukS2ATfs+OfALns9JL5Ey0WhD3tiX19wXooFZzdrGotVHP
+         3SN2Ih6bpwIGkYqFcj1kzw4JDdnC7kiGt8Jpa3WzXDb6MRHLkfM6Is2gP+JTZHDW1opO
+         bXmMAtZBPeYLDN2cum4BF37rhzUCiSXn/8g2U2pUghpHrhtvY+kIupc7jO+xF1+1ZNZy
+         FrT5+e0bVVUrd3RCxJDyU6ur+xfjYV+fZG64hXWmAFoeWF5YyyC/YOiOEYy0fjaUZu3K
+         CDmEwnq/wOQzpv03TD6OV6lbqULqtsnugZ4cpAwWaYq+6y2tLMmt4P4i4pWcB1y34al4
+         m1/A==
+X-Forwarded-Encrypted: i=1; AL+hErE87nWR2BmWgQeaQhWF/NNuFQbNcZIHIXqEVCaQvfrTXOOKAYXI5CxJta0GhCRJ5kUoo1kIe/OR6JcW9d4g@vger.kernel.org
+X-Gm-Message-State: APuU4Z90lVavAD82z5MPvXzdLNNNs0q7qcxt+sjKEniEarWum0Gi/FJR
+	b30kNNlRixOHCnokmxBTOdK1vMqGCMzDC8XylozgjJmR1zdTCxrW6vXM
+X-Gm-Gg: AZFdTZcvF9yj/dZZW64zWFSlqDqGzxUGdG9QFESSIHudEkYTzF+1kGMN0JbCq64+3tT
+	TQ4XnqXFllV/JbjBtbqkgTmT9U/2rLiG4rp71HGO6jkfNsSaNYzX/je2a5xumLcLFyLb0JUXCKC
+	b4ijJ/sqy0DiUbGl0BavOrJUG7hkeINKkZmK+kMj0tm/6SSzMjtMibsqmSUupkNZpVfUc9wzTiP
+	w53xuuyIm0sU7ifzhY+tXV+M0W44EEPK9/+ESJF2w9PCegbTvU76f6PvIoamk4vuoIOEvGA1Z4O
+	51DCJAjTiQRog6T5QjFwPGFogqmlnBGbR5tX9IGhduxiq+50s8YZnJJzJ6lF+iM+xJFQpV3oT1B
+	87eACl8X1XMTEyzXQnZQJYrfVBpl8agVRbp2uAaB3gz/0ZBMOLHA1P2B4UVVZmfaHkU6PdOGAig
+	pUnfuEP9FaHl4sHZOjryivpdZEMRou4we4GA1JD0pJZDWk/rZhLi2+/dGQHbPhhZHYx6wFID9kv
+	tGMnAFrJeJKB1MS5TMqGNOMFk4Uq0xUiYcpanFtqKAsjxVQeksUEE9ZH160X8xSyUh18SJmklOR
+	REzUxGj6WkRbdaa8cR739Lfcb/EsBr+r346QlVetqAK2fcey0k0QzJsOcCs0eQylBCSj6pon1Sm
+	ACvev
+X-Received: by 2002:a05:620a:1301:b0:949:3c50:12e with SMTP id af79cd13be357-949ba80e816mr5307892485a.12.1795916466455;
+        Sat, 28 Nov 2026 17:41:06 -0800 (PST)
 Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d784517casm243533161cf.3.2026.11.28.17.41.02
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb34d427sm2160447885a.9.2026.11.28.17.41.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 17:41:03 -0800 (PST)
+        Sat, 28 Nov 2026 17:41:06 -0800 (PST)
 From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: Kees Cook <kees@kernel.org>,
-	Christian Brauner <brauner@kernel.org>
-Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <cel@kernel.org>,
-	Alexander Aring <alex.aring@gmail.com>,
-	linux-api@vger.kernel.org,
+To: Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>
+Cc: Amir Goldstein <amir73il@gmail.com>,
 	linux-fsdevel@vger.kernel.org,
+	linux-nfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: [PATCH] uapi/fcntl: fix the syscall name in the AT_EXECVE_CHECK comment
-Date: Sun, 29 Nov 2026 04:41:01 +0300
-Message-ID: <20261129014101.57272-1-ndokutovich@gmail.com>
+Subject: [PATCH] exportfs: name open_by_handle_at(2) in the kernel-doc
+Date: Sun, 29 Nov 2026 04:41:04 +0300
+Message-ID: <20261129014104.57284-1-ndokutovich@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -104,33 +101,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The comment calls AT_EXECVE_CHECK a flag for execveat2(2), but no
-execveat2(2) system call exists.  The flag belongs to execveat(2): the
-commit that added it is titled "exec: Add a new AT_EXECVE_CHECK flag to
-execveat(2)" (a5874fde3c08), and fs/exec.c, security/ and samples/ all
-name execveat(2).
-
-The header is installed for userspace, so a wrong name sends readers
-looking for a system call that is not there.
+The comment on struct export_operations mentions open_by_handle(2), but
+the system call is open_by_handle_at(2).  The same comment block already
+uses the right name for @permission and @open, and so does the commit
+that introduced this line (a39162f77f49).
 
 Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 ---
- include/uapi/linux/fcntl.h | 2 +-
+ include/linux/exportfs.h | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/uapi/linux/fcntl.h b/include/uapi/linux/fcntl.h
-index e43e3de3e9ee..faa63d0b60d2 100644
---- a/include/uapi/linux/fcntl.h
-+++ b/include/uapi/linux/fcntl.h
-@@ -187,7 +187,7 @@ struct delegation {
- #define AT_HANDLE_MNT_ID_UNIQUE	0x001	/* Return the u64 unique mount ID. */
- #define AT_HANDLE_CONNECTABLE	0x002	/* Request a connectable file handle */
- 
--/* Flags for execveat2(2). */
-+/* Flags for execveat(2). */
- #define AT_EXECVE_CHECK		0x10000	/* Only perform a check if execution
- 					   would be allowed. */
- 
+diff --git a/include/linux/exportfs.h b/include/linux/exportfs.h
+index c835bc64f4fa..78fb7d7a2363 100644
+--- a/include/linux/exportfs.h
++++ b/include/linux/exportfs.h
+@@ -199,7 +199,7 @@ struct handle_to_path_ctx {
+  * @get_parent:     find the parent of a given directory
+  * @commit_metadata: commit metadata changes to stable storage
+  *
+- * Methods for open_by_handle(2) syscall with special kernel file systems:
++ * Methods for open_by_handle_at(2) syscall with special kernel file systems:
+  * @permission:     custom permission for opening a file by handle
+  * @open:           custom open routine for opening file by handle
+  *
 -- 
 2.43.0
 
