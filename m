@@ -1,96 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795916476;
-	b=rbg4FlHhRFPkv/VnkLkxAEaWWwfZoX41kpUDuTK+VvJNzcnxg5fKDX3ZC1SeqQiNI8d2
-	 7Rwk5pSiJgTDrxTp6ziDliiDnPRNorma2D6tpZ1F8kNKru1K0Fl8mMSrwawtu4eOPXzVT
-	 TyUoqelluc9ZXRxCcfys+Wcd1LQZVOpKFnWcGP+/LkJS9sK0dddXMHUojXQWNUVnWLeOC
-	 AamXP9QrSYLbv+QkingOi978dEuu2rkfjQoRQLUbuvT66LxdZ/+z4L5mIbYkAlQEF8c5w
-	 jOkyDd8fGCPvFwYfOyKCEHUpMlKJeRAfshvAg2P7IZyGnCB+iedqLUnIellOJ7hYejA==
+	t=1795916490;
+	b=zTHthJerMIn/4Tyn1RoDp0H9wf8ydPBbGBWLw4qkDnv/fT52/v9aOk9+YZ2cMgPj4FKF
+	 Vb1/eVo+g2KVf64JnKdkRr9fOqJI9ieZchESLy5ajx9yTy1hImFdPNAP5wUHscMR3W+Oc
+	 3ejil/pU2WT8K6ZQYYsWqvgXxYEjIGVYworO81BoNegEqeLUb4Z+nNLRnUXbqfqL54VTO
+	 prkt4is0HmXa9TXnskA9JFaax1hBaTsRMOZVT9xEOGAZ7CrOInr3OTAAkUoSkWucW9QyA
+	 UklZI22vf0N5xDRhU/hsGvBpfxX1+Ll5/gF/KPM+1xdHNFMRqPVm3gSxxpGCuVI9JSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795916476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795916490;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=0zwwAGLhKoVqdvjwQeoltNKnbHV0DMQ7mOMabWk6sng=;
-	b=kVZdiLGMtWokY2QAUJS24BwdZ4B19xT/k2g54gx4xgSfNjOw9dW5CtiOuYPxjEWEtdkP
-	 IAYTROUR3EgZVWBE81ZcBeeAXUhma8Bp8+sS4qwZcP2JV2OIn0l7dsLFKByWQwth//Vte
-	 ddq2MtfWwkyoDFW3cWxfeTZiw2ksh2n7Uo5AWZscB26dRImNb0R7TMvUdAboLLibe/IPm
-	 39FCc5ccMYcU+trfbsihgj99PMj8D/ags44fNVSP4DXniYe2zObbjgXtHU/aXfXM3193/
-	 ojulHE22JTBnQ8dmkX8xGv1uJKkcrtA4PyKuHHPFSLAOhwt8QW++GbenARQNz3/ixdw==
+	bh=DgJKiJ90pgmu/dGPYD5URv0yZ71aPUA5/BOulyoiX8Q=;
+	b=cQsuEiM5xmdSXk4M9Mgh8cjIPeaerO9txWdMzeBVO+93/dc8NZmv2f53P1TPeGJ4Sd/9
+	 4d3ePkBfuroA7TfBic92FdQMl7z8Q9vB/Hq9uZClDFyLUqk9mjK7nRrwSb/tKxBOgqDUY
+	 UOALoEOYTgeEposhtGFnp9vSsA/WEMYcl2Ypyk2QM5cpnPVfmrCVuFgqapttvPOZC1aXQ
+	 pMQnrifwxYkG4Soh12Js/LW2XWBQfO4q6NhJCyJZwEzEMHFTe+O2X5lpBBrXMGi19VFz7
+	 KUol8Owb5cPkB8Yx/JQNUcim5qGAHOr0nYry2/pvqgZDdJv5a6fu5jibDG9flqbUxNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ABIjRcot;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MJ1xVER2;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 875A8606A683
-	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 01:41:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 875A8606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22342606A69B
+	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 01:41:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22342606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ABIjRcot
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-93f3c616c84so719594385a.1
-        for <linux-fsdevel@vger.kernel.org>; Sat, 28 Nov 2026 17:41:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MJ1xVER2
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-949680e6d83so853070385a.3
+        for <linux-fsdevel@vger.kernel.org>; Sat, 28 Nov 2026 17:41:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795916475; x=1796521275; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795916489; x=1796521289; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0zwwAGLhKoVqdvjwQeoltNKnbHV0DMQ7mOMabWk6sng=;
-        b=ABIjRcotmqV2HvCpRDSTCWf/yBpO2a+90YF88DNdr5O07BAYqKOsxLETomLzCD8pp3
-         0fuRHXZt2hYnBidy0gg4JOWoL5nhC3b2ww6H9tX+tRpYrShBsrzzNRgB2YOhu8CpIP07
-         jkyTox834M0cHff1vR1EKxkZlqfbJ3FTcfx1SOIynpKkLSFHllpL7JA30svborM1x8Mx
-         xkKkPndVukX01PrzhK1Olo+jeMDHY9zT/35465BmnyEWCZv+MOXfaLGcdOeCyxsN0/es
-         qzb/Kt1yXMuEvMeqlh+voNR+/ECph26qQvv1uJKAUcfsuaigWTFj1StwC4O21fjTROnH
-         TYqw==
+        bh=DgJKiJ90pgmu/dGPYD5URv0yZ71aPUA5/BOulyoiX8Q=;
+        b=MJ1xVER29eU+dCxVNTRMoA8ttQY1WSr1lvAMavXs0qLJJLjv+NqAKlLaWYii/xYsEI
+         uDYqYBu7LOwc2iI33Z6aD4j4DfKOH7jDyXK643CdLyy9Z15BjaVb20oQHoCRjumGHb2O
+         3sb7kOrzBsq4YZ7q1KW/430wFytSuuu1x0fd54ysuXBxxSWzw4/bCDvzc0ZEtGHcC/WA
+         Zu8SJF8r84JXWkkFlhRUxOUIES3A1qx3lR5f2fasOf9SxUVOqWCoKrD51ZZWf+wZJ7T1
+         LDTB54Vks6u+cSoU1AFVf6KuUHyS9V8E5miyC8oJWyUWW/bbM9991mTKc4oUPxP2D8D+
+         2wUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795916475; x=1796521275;
+        d=1e100.net; s=20260707; t=1795916489; x=1796521289;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0zwwAGLhKoVqdvjwQeoltNKnbHV0DMQ7mOMabWk6sng=;
-        b=VkXtKsioRULb73gg7yYxR/972AxGIMzwT6WA2ENSdbMz4lYCbFFlgSRHORASofKVuB
-         V7/FfrSDRreBVLUGQCMi7Z6diJuGVcOS94RcGCb1GfaVKj4mel3KOAX/R141+IfhqyCV
-         nFibf+jN21BSnNOFMcHMfdiKcaQ/6eTaqQ/Gr1n53AmP9BHEUEDAU7LHeUM2X8FJ506m
-         haOuPO4BSclYnnPmbEWgVFkj6PEQlopVYzy3Dm7SK/vJx8l3EcfXRxEeyQ+/usJBg3Fp
-         m/OldWHcunM15n7BNY4j+CdWSWzXswsjHvtwdatfuInRDn1zMPG9V77j910YV4fbS53w
-         0yHw==
-X-Forwarded-Encrypted: i=1; AL+hErGTvCnxOcWqztw7ErROmoQoPOPetAvoy9cgFxAJnWdFatzcrwtl5gdQoFob1sA3mn9ElltxCH597WW5w8/T@vger.kernel.org
-X-Gm-Message-State: APuU4Z+LlzsK8208KyHGrXY11yZ5aJ+GPqUNgSM8jOTrmKhiiGjQWtaH
-	rZ1Hse4VVLiZtoLTCKcIG0hiH0BRwu+Z/1cWIwHEArdbOXOZSDt6EuIz
-X-Gm-Gg: AZFdTZcFwErnuaWJ6a8EYh46fektuNB5Bj896D9t3z2hBsT3cxy0N4+LXb75K01btGV
-	nJMD9iVhf9x3V/v68hphmZOf3E/wer3+w1izqIiJmElq0Yeqd6YF/1DFsf+RXYxezS6t/5b9UmX
-	gRlPYI4Leo3VVBdpVz7qfi2zFUZaHn6gxfovnS3VWDb0uGZPnXnL0Vpj6cCf/gXZpCYYRZFMspG
-	gflVlpLh1e/7NCXyhkOMIcz8chpbMPkOziEuX79RPdNY6jkns1S//Rbx6BTXEpthml14CDUQh8E
-	t0aaHREdR0wk+Phq8UcjDR5QuX3lpqo35t+JjThicz815gkwALzs8prPWaserpWCbWsRQuoZLi2
-	zGmqKX7yQZRDQ1sGG47dN2co/skD4nZmjCgO3hdg4JHJFny6sat/VxwwgCTJlRknEErYhVLQkCk
-	wsq571HTzrF2h11MIe4sbLFYP4+uT01mgcJg2njnCZsG/ouMl7agiiTrjAaJSbmZPrvBG5EqpT1
-	fX9HELUW2Gp4y24gz2R+zTZgjTvKGMl3EqLIAS43NEWGcjeKObeVmUS1ZZnWZiQDTx3j8XSoPOR
-	iVKZeKcTm3zmS6hO6wZw+EbEADPMs/RWnrmFehHv4krlV999aV8EXUr1IZtN/WKQ0SrLOcPifAa
-	3NEtf
-X-Received: by 2002:a05:620a:17a2:b0:949:6170:b78c with SMTP id af79cd13be357-949ba9addbbmr5236024885a.39.1795916475510;
-        Sat, 28 Nov 2026 17:41:15 -0800 (PST)
+        bh=DgJKiJ90pgmu/dGPYD5URv0yZ71aPUA5/BOulyoiX8Q=;
+        b=ySPDCgRYAv3ESc2RUNLaHTrjbIZw2ABQN3/bZ0mmLuGmPauebXGGfdHGLdPZ5YXaRz
+         OxRBmCmjCpK5+n3U+imE1d80JFx6pRhU7BvmKRXpuKFp0Yv+eXG1KeGgNysQ19IFAH4I
+         SWjxiJx8rZKeUMg8mEi5Zbc/BUxQKTxQMu+VXdxDw0emSGAXVqBohekflecbsk+3DQ/u
+         81VF/tzxxqjJVJGyp/HLSJUsUY5MMe6Ih4Ek4+XBt04c9L4c7NsGgTBDT9bXOf1PiwD8
+         vpBm/hXxBxqs3avwMu9QrYovdukfRDlKt7XmIaZv/sHrwwATnquGS1EIw4nFAS4vU65H
+         QJLg==
+X-Forwarded-Encrypted: i=1; AL+hErEoBb0hSWXSqgohb9ZOGtt3v6RK0zm8j7eDYbJqZuix62hbUF6AY+zEdcvMMGE6iIKyekyh10wYxiqhkIbJ@vger.kernel.org
+X-Gm-Message-State: APuU4Z8JxJJaWme330fS1jqrJiJnJUNm2zSTkWav+hRzndIFiCa2Z7FC
+	79WuyfY8aQbUdBOFnrU7Twks7yAKiDg2uzpNI6gV/1zNy5l2Yo+eBK3E
+X-Gm-Gg: AZFdTZefqzY4Jc+CHb3duKR9EsCVvOUz3vyRGhAPOS4XrxA1WNB8ty+XV0x/+253N3c
+	8ElHnh+7RT9tmCpO1s6tFXC1rhzOeZLTTtuCXSbelf26pszMl2TdMmXsWDoJNFQhp+kJwjtJdyD
+	IcNGoyo0JHcCkGNJ73PXMI5FZTj32XY+HR8pyWAs2xq4lJbAdcCWzVeIzrS/ArmP/YEOUOLcyae
+	tkByuoA9IOQMXLy9bbPSQlhn0VKz2TbHIBeNXQcESXjxntH03DPjq1BGy/WdPbDswsDfHbDgw5/
+	PqGm8ckIgJyJgV9q4dNtIY/vZCjO67BkGfg1Y8lRJgSkBUd+ufFHiG2iE8RgYSk/bBYXH12wWbd
+	up/q4bljJw/h7nf12c1ltrlBJ7FJNaeYqdy1SWslyb1vF9aHNY09kJCoytXE9J2g8G/RHLvVmZb
+	rjU1vl67i31nJO9IcdrIOYasw5nfaNxhkzW25O3bYRfjXeBEVxr3nfdFmv6VNOePqx9s3iP/Ou6
+	/jGwfs0zYTkk/0cSv2ZggFRCDpYHPsKpbcvFR4yba5TE076guR9dNZltCxQWszSAt1KE+XPLNM9
+	clg8EBRLAgUm/gUnUMX2Tcmaw3QaEVxyWGs4leywORZREYrnxEtna0t0Farn2k6hMnQMFZPUdGO
+	zetrf
+X-Received: by 2002:a05:620a:2988:b0:93e:c12c:f11f with SMTP id af79cd13be357-949bab3a1edmr5338186585a.75.1795916488983;
+        Sat, 28 Nov 2026 17:41:28 -0800 (PST)
 Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949ca846322sm2016757685a.34.2026.11.28.17.41.14
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a2806dsm251415066d6.45.2026.11.28.17.41.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 17:41:15 -0800 (PST)
+        Sat, 28 Nov 2026 17:41:28 -0800 (PST)
 From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: David Howells <dhowells@redhat.com>,
-	Paulo Alcantara <pc@manguebit.org>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	netfs@lists.linux.dev,
+To: Christian Brauner <brauner@kernel.org>
+Cc: NeilBrown <neil@brown.name>,
 	linux-fsdevel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: [PATCH] cachefiles: drop the remaining histogram documentation
-Date: Sun, 29 Nov 2026 04:41:13 +0300
-Message-ID: <20261129014113.57320-1-ndokutovich@gmail.com>
+Subject: [PATCH] namei: drop the stale parent parameter from the end_removing kernel-doc
+Date: Sun, 29 Nov 2026 04:41:26 +0300
+Message-ID: <20261129014126.57380-1-ndokutovich@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -103,71 +99,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-CONFIG_CACHEFILES_HISTOGRAM and /proc/fs/cachefiles/histogram were
-removed together with the histogram code, but the document still
-describes both in a "Statistical Information" section and lists that
-section in its contents.
+end_removing() takes only @child; there is no @parent argument.  The
+child returned by start_removing() already carries what the function
+needs.
 
-Fixes: 6ae9bd8bb037 ("fscache, cachefiles: Remove the histogram stuff")
 Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 ---
- .../filesystems/caching/cachefiles.rst        | 36 -------------------
- 1 file changed, 36 deletions(-)
+ include/linux/namei.h | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/Documentation/filesystems/caching/cachefiles.rst b/Documentation/filesystems/caching/cachefiles.rst
-index adfb7d079027..8c3c84350a16 100644
---- a/Documentation/filesystems/caching/cachefiles.rst
-+++ b/Documentation/filesystems/caching/cachefiles.rst
-@@ -24,8 +24,6 @@ Cache on Already Mounted Filesystem
- 
-  (*) A note on security.
- 
-- (*) Statistical information.
--
-  (*) Debugging.
- 
- 
-@@ -423,40 +421,6 @@ for CacheFiles to run in a context of a specific security label, or to create
- files and directories with another security label.
- 
- 
--Statistical Information
--=======================
--
--If FS-Cache is compiled with the following option enabled::
--
--	CONFIG_CACHEFILES_HISTOGRAM=y
--
--then it will gather certain statistics and display them through a proc file.
--
-- /proc/fs/cachefiles/histogram
--
--     ::
--
--	cat /proc/fs/cachefiles/histogram
--	JIFS  SECS  LOOKUPS   MKDIRS    CREATES
--	===== ===== ========= ========= =========
--
--     This shows the breakdown of the number of times each amount of time
--     between 0 jiffies and HZ-1 jiffies a variety of tasks took to run.  The
--     columns are as follows:
--
--	=======		=======================================================
--	COLUMN		TIME MEASUREMENT
--	=======		=======================================================
--	LOOKUPS		Length of time to perform a lookup on the backing fs
--	MKDIRS		Length of time to perform a mkdir on the backing fs
--	CREATES		Length of time to perform a create on the backing fs
--	=======		=======================================================
--
--     Each row shows the number of events that took a particular range of times.
--     Each step is 1 jiffy in size.  The JIFS column indicates the particular
--     jiffy range covered, and the SECS field the equivalent number of seconds.
--
--
- Debugging
- =========
- 
+diff --git a/include/linux/namei.h b/include/linux/namei.h
+index c4436e5c2ba6..09868fda71ab 100644
+--- a/include/linux/namei.h
++++ b/include/linux/namei.h
+@@ -146,7 +146,6 @@ static inline struct dentry *end_creating_keep(struct dentry *child)
+ /**
+  * end_removing - finish action started with start_removing
+  * @child:  dentry returned by start_removing()
+- * @parent: dentry given to start_removing()
+  *
+  * Unlock and release the child.
+  *
 -- 
 2.43.0
 
