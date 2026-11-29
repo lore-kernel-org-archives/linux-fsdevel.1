@@ -1,48 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795947121;
-	b=Fij0LL9n/0sODe4CN0DT5EjUCzYxykTIqHbjk1vq77EpazFz4IkqHK/ScT+ExyLzgori
-	 0+oLQFRexsFnLpDTPNXWrZgAwfUDCDcpJ+o+cWs4bAD6v5SSmP/rOMbOV7vrk7rwU1Fmc
-	 XkJKnyCgnvpZxD3ZMGmJp+IDdHuDUUtvc02LudfuGk8WLn7gHaCm357Uj569E6Fk+EgoN
-	 Ro6Mz+nCsFj4p5HMphqq1NrBYidq7P+70WUdXTPtioYYHD/JphyWlJ8ic7zCZ8izELRSQ
-	 0RFEInJ3gPyFRYgYskM3zCyAyNthPvk29a0shoeaIuXcgKx6dgMOgrhCi7KR1LF6emg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795947121;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=fCR6fS/9Y7qQo9I0JsECFDTPN4KqQMkt1bgO0Jnpov8=;
-	b=UIqr5rX0bbGK8Bp3dAJQKi82Tlf6J8x8M5WfYo6hRXMUq3Nc73SA+8FIYoQIQhyZKJZv
-	 OcQA230OMy5hja23hd0Q1iw1Y0DDqvsFS/FH0Si5dXKrd3+3K34bu2VAdHZ6XbxgBk2vE
-	 oXp28PB8Rke1PIcJkwluZckY7gZnQBPEAKInk4kAFK38eNovH2rk8U8YAKO4a8wjPt6Wk
-	 9BmBDYTI/lBuXzbtcM+Y/lWiBKuiL7Rs0HZWHo0iNkzgrp71bCRzxQnihzU3tUpCQ6PcG
-	 mQMd0fsvY4P5mxTGn5N1vTHjzmuTOfF6oWA0xBAIzb+qWX2fHCweupOAYLpPA0qo86Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ss5R7G5Z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795947132;
+	b=Q+jOl0qkuHo2MdGJYbU/Bg9amfC/bybKCHet155pb7kesOMjYZ2cAXs7h15PE8PP7ZPq
+	 d0qTwLKc5m30iIEXSMvI+qwXzJcpVU5jnHUGa+XO4z47U3zF026uqUHa77c96XzYFU76t
+	 OAR5fBbj8ar5izdTOavpznFyvqOPBX8oGCVDmuXIeotUfNQGABoMFenPf6p8QvMYPKlyZ
+	 DI23bM/1MMRCI48wGzhZrOImLTTg6eDOPi1kKzkcke03RoURin+w6k++961EWl8ixoaeu
+	 C0weHovj3iTTCJ4O0q6gvTkbBt+v88sPObK2MwclbeWa6u6ROXQ8ZLbPhLAwplNmE2A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795947132;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=dtcpntOEZTD6/xOY23+Rd6pHpBM4NzcJKTWtfYKiF5M=;
+	b=hfxMcsJVehlZAHorWq2aI0YQSLt2BwQlCPHMbelI/ZSgB35jA4EkMH0RsP1dbcjvxcoW
+	 lW0+wQmZ2bSeKfYXvzT81TEldQT21FFMq8/b1NPd+PRDIWU5lioepZwhLk2fmu7MyQwFa
+	 Qfho/l0bANtTKkn4yDiujZoqz6nLG3txSInHP005Z6dCI243zx/v11GrLU6UYL7j3b4jG
+	 ZMzSZy7nGKwt6JrhwDwflk6bj124f4oUTLX2jaQQWyQNeYQSJ2u33ym5rduTX4FRZ+O3i
+	 NwSDZZkQMPwYxvSdYm3njQTrwcKylVz5ePyhZ7WDZWZc6LXb2E4A7mZz7dPH3Q3Q7zA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ost049hh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B1CD606A31C;
-	Sun, 29 Nov 2026 10:12:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43BA2606A336
+	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 10:12:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43BA2606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ss5R7G5Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDF411F000C1;
-	Sun, 29 Nov 2026 10:11:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795947120;
-	bh=fCR6fS/9Y7qQo9I0JsECFDTPN4KqQMkt1bgO0Jnpov8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Ss5R7G5ZROnXEVKVYTdlI36XLTia5qQb4MnpQHHeGjO5Ev5wLHwfSSG/FIU30+SpT
-	 wU0TpAsBWzeIwrDZ2r2S4nYCn0fszXDx7nUp3SzneTygXBv/Orzne63HOnuwoXmWXX
-	 QnA2JFYOiOvGW2rKIsH0aitlWOqkZ8XI4Dv/p6o9tNomuqUB4hZsDhphDZVRQL1YQs
-	 XYZgbRaZ6OIy7eo+IK/px8V7gSqN96lm4ixJOCF5eu3pGMlsxj/vOd4PdUNRfZkc8Z
-	 kiUcTqGn1q/mdFBOPTOc891PMmFNbR8NBGLJrSWWljxGv/rQIa+8y1/6OGa932aK+A
-	 BzCDH95kIczOQ==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 11:06:47 +0100
-Subject: [PATCH 16/32] mm/memory: don't clear a PUD leaf as bad in a zap
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ost049hh
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8786bb305so11250703a12.0
+        for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 02:12:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795947130; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YkiiUJJ+ElgHxNxjLtu8M03R54f2Tgj9iW02cYVcs16r0ikIPn7WpvnescmklwUreW
+         TBzYGif30Ws4rjMW2w3TaHuSaWIWLUEexeOXviN9K2OhACHR5u5QHZNNrkf0hNHpRjAk
+         98U7SuRizn12AaiSI9zDBnuWMltk20RVxi6ld4UiKiIZrnGJcEos9ttWwaXtxPgzwJDc
+         9HQjhnhxhyzCZ0URbQnF/tJIEMMmoBbSQtxgLu8q3FpI3zVr8iE0LQR/jUu4ODU98vSJ
+         TyY0CE9x6XAEsgxKk499dYUpzCNX98M5YWEV4bXEDB7+gCQaV2kUrHqEni/Tptpc4LBv
+         XAaQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=dtcpntOEZTD6/xOY23+Rd6pHpBM4NzcJKTWtfYKiF5M=;
+        fh=smmi6OkAbvLCEGXFrUrPeyfPDRQsMhpBEUEMfgkJ8a0=;
+        b=GCB2uc8xkua8KTt8nJSQZkBRRA6brnEzX6goBZdCf6SdbyI/maBPFPhN8FICx1v+w3
+         XtOtZ+K/t3FYwY0BC0nOh9ZhBEHfeKzcC9D4/R47QCmDekKGtmf6Hil7mTUTunR6JXU6
+         fBbLQOsx/nyzES6mOVY0JlUOQ8EDdrVOcLMbwPr27DKMrXH+CsP29PLa9OXlwmz8UaT9
+         D/kF/odwJQUWhKtc0ew2oNvWiiuC53lK+H0E1MNT+x/fVoN09Xirsojt9hHxd75QXhTO
+         FzZo6Prqka5BHvikX0OKa2773HTcJ+fbdcG8Gt30ZcMr0FTLrQFqccecS6JNXbdunVij
+         EGAQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795947130; x=1796551930; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dtcpntOEZTD6/xOY23+Rd6pHpBM4NzcJKTWtfYKiF5M=;
+        b=Ost049hh13Y7XUgV0vy3aUjTIBqEWCQNgQ2Dl0Kj5KPCjPMb/KJGSxERdTG05lYb16
+         PUCVV6TSnH1kskNR8faj/V2QqZ3dFTsMmyOxqI5gg5AcAwskWWfmDhufqbILI9xhEjf1
+         LnSgy24vjUiOto6iNxIui6MTSMtLoJfNwVrrMt1+5s9NvFTSoeC72NVPptYIA9UdmJD2
+         7XBQF2HdF3Op8ZpgTKR3hvhniBVMOQmHH4Ees+qLHx4gRVRVR23PWOEOILa5oLfH4Nv7
+         ibwMvX+wd+9E4gyRa1dY9ITQppOPxb9b4htFNSvOLxvqpkW/1t1jyeJhDwBQYnUK/Z1t
+         4xcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795947130; x=1796551930;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dtcpntOEZTD6/xOY23+Rd6pHpBM4NzcJKTWtfYKiF5M=;
+        b=qtY2zYGWlFOKPtaduParFPPbMZI8nu7IGdE1fR5FsF4RymOXu9ayP4MFasmpXk4xug
+         +bfJZOMu9T92GHthCtkLdtYQ0llNtHBbz4vt9sPky36du8pC1yRIxMPmZpQwvPr5c1Wl
+         m43yuxHjC2+62bg1YTWbH0OVWFT3f8MqKQPhHIBOWARp1UmpKYGc4M98RUd1xxoKX1+T
+         TBx169Blxc52RhQBjJ9/LIJNuwV5xqFjN2d27RoeegChXrDAoW/08uZtGYp4c7UcC8Zf
+         gT8DGMU3PnikxmD1ouT3bqQOUjjHvewBID9qR46ifi2Wisly0NulBrhvl+cHbYh3OhVd
+         bpJA==
+X-Forwarded-Encrypted: i=1; AL+hErG6p3akfJniChRMshr2fhrJOfrcSTLmgH3asgJ/ceuImJkNDKiwg5D/AeL633jXnF3Eogj2SgVXzXWoHxIM@vger.kernel.org
+X-Gm-Message-State: APuU4Z8QkYhdHicxsObWFzWkT3kdw4kgVmij2oA0catbDF21yQYx5Vwl
+	QOTs3WgeDnExlF+q815nX6OjgmAIf1BK6243fqgQand2WW11fdaVhu3WqLOhi+gDEiCeD03vkY/
+	KvNqYBW+vpOegBsl8HERPKpGnc3dE24s=
+X-Gm-Gg: AZFdTZd8wY5DkKRQfs/xji2K/M4I3333DXMe7ArhY+sm/4ZFKVP9BBc0kfjxNko0j2k
+	MGbf1roG97HFc6DJ6BglFCOvcXbM5sHJW+lAhlmxXNlSNWwpfiQQ5uW+bH/B7D2xcClf2Y3J1xZ
+	o1Y6L5cLNTSCpN8IXfWL1BOVxvsx6eP/mnroRgSvAGfZFMVHoiCzGDuW15T1/c2zBFIq3AywQ60
+	jd8dtK3ppLLaycbPf6aakKt3JtosGganflNBnxTjJSaVjyvF0Snfndxrb74sVE0wzYX887d+vgU
+	3YgoQz4GYrpz8FP5b152jkO78E4VqJavIvOj7xLYedENmGumR0ubPHkabR8SLnAsvthvU8OPT9F
+	UNkS/gRVZV/uoLXP3fzfWy4TxfnhQOYnBolAnZBUjWAuG46RlDmORue/qtCx1hXJbjQ5wliu7j+
+	nexOxKfMQGCeXL+UYn
+X-Received: by 2002:a05:6402:1e92:b0:6b5:87b1:ba05 with SMTP id
+ 4fb4d7f45d1cf-6ba37ed95c8mr20726566a12.39.1795947130192; Sun, 29 Nov 2026
+ 02:12:10 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,152 +105,170 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes_core_3-v1-16-f66094116801@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
-In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
-To: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
- Chris Mason <mason@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3153; i=david@kernel.org;
- h=from:subject:message-id; bh=tw6Hu2YOA/LjUWBgVDflzZMkDhW1sm1csIu0xTFNfb0=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+ruS8hdUGu3be1sk91aT4xWMGgs1nUqebJ/w9O9O
- aIVXnGyHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEzE/hAjw6v6+1uWad1SefLY
- bKny/B9vWiyLI19L/wvyOb5y/5/Fl6IZ/gd8+3D3xLqa645vCuR/dp4/Ia/6Y1fN/sfnJsR3/RT
- +q8IGAA==
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+References: <20261129024233.2361718-1-koray.fra@gmail.com> <20261129024233.2361718-4-koray.fra@gmail.com>
+In-Reply-To: <20261129024233.2361718-4-koray.fra@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sun, 29 Nov 2026 11:11:58 +0100
+X-Gm-Features: Aa3M54pBYVC0O8SwhUgrGPIzNG-WkF9MnzZAINXdFdqCd93ragdZFmkN5O2wwNI
+Message-ID: <CAOQ4uxhizfmELpBDVN2d8J_yABXTrvZEAAVPatixVj99cH_LMQ@mail.gmail.com>
+Subject: Re: [PATCH v3 3/5] vfs: add COMPR/ENCRYPT xflags from FS_COMPR_FL/FS_ENCRYPT_FL
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-A zap can race with a page fault that installs a PUD leaf, for example
-with device-dax or VFIO huge pfnmaps: MADV_DONTNEED only holds the VMA
-lock in read mode, and unmap_mapping_range() only the i_mmap_rwsem in
-read mode.
+On Sun, Nov 29, 2026 at 3:43=E2=80=AFAM koraynilay <koray.fra@gmail.com> wr=
+ote:
+>
 
-zap_pud_range() reads the PUD entry multiple times without holding the
-PUD lock. If it first observes an empty entry, but a concurrent fault
-installs a leaf before pud_none_or_clear_bad(), pud_bad() will be true
-for the leaf, and pud_clear_bad() will clear it:
+"vfs: add COMPR/ENCRYPT xflags from FS_COMPR_FL/FS_ENCRYPT_FL"
 
-    zap_pud_range()                   __handle_mm_fault()
-    ===============                   ===================
-    pud_trans_huge(*pud) is false
-                                      create_huge_pud()
-                                        insert_pud()
-                                          set_pud_at()
-    pud_none_or_clear_bad()
-      pud_bad(*pud) is true
-      pud_clear_bad()
+This is not the best description of this change.
 
-Consequently, this leaves a stale TLB entry behind, leaks the folio
-reference, etc. Worse, a concurrent zap_huge_pud() or __split_huge_pud()
-can then read the cleared entry, and drop the mapcount and a reference
-of an unrelated folio.
+A better description would be
 
-Let's fix it by reading the PUD entry once, and by reading it again only
-after we split the leaf or failed to zap it. Skip a PUD leaf just like an
-empty entry.
+"vfs: advertise COMPR/ENCRYPT xflags in file_getattr()"
 
-Note that, in contrast to zap_pmd_range(), there is no need to retry if
-we find a PUD leaf after we split the leaf or failed to zap it: there is
-no collapse that could move mapped PTEs into a PUD leaf, so such a leaf
-was installed by a concurrent fault.
+Which is exactly the behavior change that I asked you to spell out.
+You spelled it out in the cover letter, but not here.
 
-Keep falling through after splitting a PUD leaf, so we would zap any
-page table that a split might install in the future.
+The commit message should also mention FS_IOC_FSGETXATTR
+but for brevity the subject above is enough.
 
-This has medium urgency, as it can result in a use-after-free, but
-requires PUD mappings, such as device-dax or VFIO huge pfnmaps.
+> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT to be used in the vfs
+> _masks API upgrade for fs/ntfs ([1] and newer versions).
+>
+> Following the FS_XFLAG_CASEFOLD example, put FS_XFLAG_COMPR in
+> FS_XFLAG_RDONLY_MASK but not in FS_XFLAG_COMMON, since it's read-write
+> for some filesystems and read-only for others, to avoid breaking
+> existing filesystems.
 
-Fixes: a00cc7d9dd93 ("mm, x86: add support for PUD-sized transparent hugepages")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- mm/memory.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+This sentence is very hard to understand, because it is missing some
+important information.
+The CASEFOLD flag (and now COMPR) is only read-write via the legacy
+SETFLAGS ioctl and read-only via the xflag apis.
+Also in your documentation patch, you list them as RO/RW which does not
+fully convey this meaning.
+Don't forget why you started this patch set - BTIME is also going to be RO
+on some fs and RW on others, but in a very different category than those tw=
+o.
 
-diff --git a/mm/memory.c b/mm/memory.c
-index dfa307a9228c1..1bc450cc359ca 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -2144,21 +2144,27 @@ static inline unsigned long zap_pud_range(struct mmu_gather *tlb,
- 				unsigned long addr, unsigned long end,
- 				struct zap_details *details)
- {
--	pud_t *pud;
-+	pud_t *pud, pudval;
- 	unsigned long next;
- 
- 	pud = pud_offset(p4d, addr);
- 	do {
- 		next = pud_addr_end(addr, end);
--		if (pud_trans_huge(*pud)) {
-+		pudval = pudp_get(pud);
-+		if (pud_trans_huge(pudval)) {
- 			if (next - addr != HPAGE_PUD_SIZE)
- 				split_huge_pud(vma, pud, addr);
- 			else if (zap_huge_pud(tlb, vma, pud, addr))
- 				goto next;
-+			pudval = pudp_get(pud);
- 			/* fall through */
- 		}
--		if (pud_none_or_clear_bad(pud))
-+		if (pud_none(pudval) || pud_trans_huge(pudval))
- 			continue;
-+		if (unlikely(pud_bad(pudval))) {
-+			pud_clear_bad(pud);
-+			continue;
-+		}
- 		next = zap_pmd_range(tlb, vma, pud, addr, next, details);
- next:
- 		cond_resched();
+>
+> Following the FS_XFLAG_VERITY example, put FS_XFLAG_ENCRYPT in
+> FS_XFLAG_RDONLY_MASK and in FS_XFLAG_COMMON, since it's read-only for
+> all filesystems.
 
--- 
-2.56.1
+... in all the uapi flavors.
 
+>
+> Also update vfs fileattr_fill_* helpers to convert these two flags as
+> well.
+
+That's backwards. It's not the "Also" it's the main dish, as my comment
+about the patch subject implies.
+There is no "Also" in this patch - it does one thing.
+
+Thanks,
+Amir.
+
+>
+> Link: https://lore.kernel.org/20261122000856.536902-1-koray.fra@gmail.com=
+/ [1]
+> Assisted-by: Gemini:3.8-flash-high antigravity-cli-1.5.11
+> Signed-off-by: koraynilay <koray.fra@gmail.com>
+> ---
+>  fs/file_attr.c           | 8 ++++++++
+>  include/linux/fileattr.h | 7 ++++---
+>  include/uapi/linux/fs.h  | 2 ++
+>  3 files changed, 14 insertions(+), 3 deletions(-)
+>
+> diff --git a/fs/file_attr.c b/fs/file_attr.c
+> index 5d3834f4405b..314d779e41d6 100644
+> --- a/fs/file_attr.c
+> +++ b/fs/file_attr.c
+> @@ -39,6 +39,10 @@ void fileattr_fill_xflags(struct file_kattr *fa, u32 x=
+flags)
+>                 fa->flags |=3D FS_VERITY_FL;
+>         if (fa->fsx_xflags & FS_XFLAG_CASEFOLD)
+>                 fa->flags |=3D FS_CASEFOLD_FL;
+> +       if (fa->fsx_xflags & FS_XFLAG_COMPR)
+> +               fa->flags |=3D FS_COMPR_FL;
+> +       if (fa->fsx_xflags & FS_XFLAG_ENCRYPT)
+> +               fa->flags |=3D FS_ENCRYPT_FL;
+>  }
+>  EXPORT_SYMBOL(fileattr_fill_xflags);
+>
+> @@ -71,6 +75,10 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 fl=
+ags)
+>                 fa->fsx_xflags |=3D FS_XFLAG_VERITY;
+>         if (fa->flags & FS_CASEFOLD_FL)
+>                 fa->fsx_xflags |=3D FS_XFLAG_CASEFOLD;
+> +       if (fa->flags & FS_COMPR_FL)
+> +               fa->fsx_xflags |=3D FS_XFLAG_COMPR;
+> +       if (fa->flags & FS_ENCRYPT_FL)
+> +               fa->fsx_xflags |=3D FS_XFLAG_ENCRYPT;
+>  }
+>  EXPORT_SYMBOL(fileattr_fill_flags);
+>
+> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
+> index fb158269b4ea..9a8de4190133 100644
+> --- a/include/linux/fileattr.h
+> +++ b/include/linux/fileattr.h
+> @@ -12,17 +12,18 @@
+>  #define FS_COMMON_FL \
+>         (FS_SYNC_FL | FS_IMMUTABLE_FL | FS_APPEND_FL | \
+>          FS_NODUMP_FL | FS_NOATIME_FL | FS_DAX_FL | \
+> -        FS_PROJINHERIT_FL | FS_VERITY_FL)
+> +        FS_PROJINHERIT_FL | FS_VERITY_FL | FS_ENCRYPT_FL)
+>
+>  #define FS_XFLAG_COMMON \
+>         (FS_XFLAG_SYNC | FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | \
+>          FS_XFLAG_NODUMP | FS_XFLAG_NOATIME | FS_XFLAG_DAX | \
+> -        FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY)
+> +        FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY | FS_XFLAG_ENCRYPT)
+>
+>  /* Read-only inode flags */
+>  #define FS_XFLAG_RDONLY_MASK \
+>         (FS_XFLAG_PREALLOC | FS_XFLAG_HASATTR | FS_XFLAG_VERITY | \
+> -        FS_XFLAG_CASEFOLD | FS_XFLAG_CASENONPRESERVING)
+> +        FS_XFLAG_CASEFOLD | FS_XFLAG_CASENONPRESERVING | FS_XFLAG_ENCRYP=
+T | \
+> +        FS_XFLAG_COMPR)
+>
+
+The addition of FS_XFLAG_CASEFOLD in FS_XFLAG_RDONLY_MASK and not
+in FS_XFLAG_COMMON left the code in a very fragile undocumented state which
+took me personally a lot of time to figure out.
+
+Let's please document the meaning of these macros better.
+I propose something like:
+
+/*
+ * FS_COMMON_FL/FS_XFLAG_COMMON are preserved through RMW
+ * cycle via either uapi flavor.
+ * They may NOT include flags which are read-write via one api flavor and
+ * read-only in another (e.g. CASEFOLD, COMPR).
+ */
+#define FS_XFLAG_COMMON \
+...
+
+/*
+ * Read-only xflags via FS_IOC_FS[GS]ETXATTR and file_[gs]etattr().
+ * The respective flags may be read-write via the FS_IOC_SETFLAGS ioctl.
+*/
+#define FS_XFLAG_RDONLY_MASK \
+
+Thanks,
+Amir.
