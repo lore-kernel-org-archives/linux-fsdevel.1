@@ -1,75 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795935668;
-	b=gNIpQMLPw0HHLdaBHbbu+ViHiVmhHIoaKP56hz+/sNSLYuas6iVAVoCXqTDVIWyFagrq
-	 HnPG19SMhC7xTMjVD3Ee5PEmH2f/MkPTtaFOKFY1gDtTUU4l1Xrp8Y5dowNW1WskWQDOg
-	 apE0KnIOXgInSbEOnPD5j7HqDPyjz5jnZQVhvsZ2I0xsfulZwOH3UIsx760Eo3YtT5mOd
-	 tKDxOLjUYykmys05A/cNUaxOoaG47PG3WqEmo9lb+iyiExSKxIhbb4zIWVRfmaa+RyXj+
-	 8aQuJqLgS9tH1fdoItq7MoWkxX0Iku2dPuoPQiw0nQPgMDR8Oe0d2FivZImZj4yr8VA==
+	t=1795936858;
+	b=JhGtjiqcnygMGAMru1s3FJxtRRFU04+nBWw4t1DKaQIif2gGZQ5yxK2E2ssQw5CjvXM3
+	 rZAyM/qFcuoJwgCD7rRsa8R1Hyocfhq26PHKcraJEO0//g/etnbcIHhIw//r0wnsoM+Nk
+	 VTKiihqEi3AvN3JHUl+AHDJ+814LdDQcW9+fn/XiL8ubyXgpzv5Pj9rPTdYsGRrwbR1Td
+	 tlZSPbu8N/ii9xna2MA51kBvH3CMHpkETKUDY0inqVMO7iCkn8mfsJ8Kpl+Z2aBEIie2K
+	 F2I9VHB7Ne7TWIzXgZVZ8wHQrxpMa46v7Mr3G4u1AwFua+g3z/iqQ5v+iLseqVR3cMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795935668;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=/nxyLlhLJ93kL9oTFhm5f7fN9ls36IONQQMZokb3wCA=;
-	b=5f860dPtOZqELEgK83qT3nUMvGWepFpm2rHRUiVMcRDekKg1GBI+xmvrqr9PE11+bsrr
-	 hXBZz9VXFBFwE5ydMTyEdMuAKIoRSnWOC4i3dsk+ffCU3CrHXPKD/QlGgu0gDdw8L6RRO
-	 NSjjI/3tpc47j6pNfSJ4ncZe2TN76jvpoRDfZ9DZx/rQJJ5PdU/XkqZGninbdxvVhPRUc
-	 CJwQ565xIR7fCziVsAfAJmYh2TfyfK77C95p6vt6f9e3DjVEtbVL/U9uly772PMVum/kF
-	 4vcl89p10BwjUlqBDp86X9Uf1HmZ/M/yxGHpalSvNcl02rgd5cN6r9c7fY9vT3LOh/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795936858;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mBQh+e1bwU0w0SpOEQ92eksAZ4nIhfqFIEMqWO2haU8=;
+	b=S+XHXFC8c+Lw7CXfc78ZyJ+iGwM6KlxBCl/NFCYhWPFdxdM+cHWoD0nhHhogVDO8LxXe
+	 bevQodCpRguHKYao0TP3Rs0scYJBF1hrc5CzfCmW3ipaphKRlpd8Z2Jo39Bw8AYKUnwLZ
+	 J8Ae6TNTvEtGCYu1lu/Q7R6XT56TiglNDjqwAWGJDCGEQ54syeUo4ovyogO8Yv8J5UmOq
+	 Wj5PD0R8hOpRfTD5SW+hbY/982eF1zSoWVXbRZjGmx2E7bn1WXWuAivU7GrR909UTYTDb
+	 fV+MTwa9FdtdgH+bdBARAh9YweEaHUAs7x7CNw4pau17vJQ7ysZFZDt5vE5srFbXIKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=EIljq6UY;
-	arc=none smtp.remote-ip=162.62.57.87
-Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com [162.62.57.87])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="tC7axsF/";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A697C606A31C
-	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 07:01:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A697C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31523606A31C;
+	Sun, 29 Nov 2026 07:20:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31523606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=EIljq6UY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795935661; bh=/nxyLlhLJ93kL9oTFhm5f7fN9ls36IONQQMZokb3wCA=;
-	h=From:To:Cc:Subject:Date;
-	b=EIljq6UY8WCa60PJZDEuGEx2rAzvucLMKrOMMKcPCxdrGCRLRRHnCV0CmzJbtTlnO
-	 OiJ7jeg2udDr54cF1z2zYTDSdBjWnilLPPVWkDI+2HnUjxmE5pSOtVCefTkLNcgLFb
-	 zodzjMCMAXuHpUCtjOSaakAPrtTkD+rCQF9FNndM=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id 3B38EA4; Sun, 29 Nov 2026 15:00:59 +0800
-X-QQ-mid: xmsmtpt1795935659ti120defk
-Message-ID: <tencent_26261313EE14D2462CBFF2E64D2AB8226208@qq.com>
-X-QQ-XMAILINFO: MH5d/PVfwqP9TVmtJ4Lzf6vmHcombwcVwGep5kavS2trDFo6NWfoM0fnukLdrX
-	 aW27GKXlQmBCJ1QJIDY9RhmWXQJCac9bH13TyRqyhRG2Tt4tlobJtIhmik1k7F3NHlhaBROt3I37
-	 jCAzRt+jaie2LJ/kPKSqATtEmliY+FXqNIXPCGgM/WG3xhpE+jsXbuZ6D/DNcw1vGV7NoUv1R+ZE
-	 a7kGhWs2BvxlrtuOY8jKgnnVRcBWx4gSQ+MyXCcL6p4Er8tlFm0BWHYusu6+kxbI4pDti7TEdZgl
-	 uFTml+5VEf2GiicPz0ztvPtbCXOeDFQukI6nhNyXe7k0OJZhv97vwfVL1OcxXfbQsXJr11tqxIgj
-	 GEI3ZBKv38UM7B6pioSwva12LbgzYkY1QaN7T1Q+n8PWDr0Z6EVaBvzP5nmnkQSxMxO81g5xxWmc
-	 RbBXr88EDdh3IYCEKB4PQ0L/EnCpTKZK53jjJ2mq6ulFKmO4nE+GEsszS4wMfmEmk4sBWI1V1zmM
-	 YEhpDWbS1uCQlXyUTl2fhomm/PC+GvldnmjODs1vUu3T2SWApnNeMUi+qokPTWlQFU9Q3hrEVe4B
-	 lrTzgZfOFgHZ55mXeKDIjyfuEzgbU4w9mbJCsqOxUPOTHf1RvsDhRMtJwVgvQOsKZ488yF6hYUnF
-	 I7xSQUlz1hOH7gOMg3CYAOeWjz/QZCBeActF0h+JALJZHkedvDuMujkK4gzlqCwMOv8msccQI18q
-	 1KGwfOqco8sHKpkRpPEa1WQgr0ctzScM87wV8SocSYO0HJiPmFXsQX0/+y9OCM59ff4aUph5dmCa
-	 3obUd2Y6DGIu323j1I3Z24wMWY0dI6FSWHygDeOCriYE9Pw4r5t7Frkh5FNVoWpUr6QXwf1hATP7
-	 d7zGMRogFaOJ/5893FdFIt1sa8eszzX8BOs3TMCEfc8n/uACyxdsLGcin+9yy7qhLTQ1NnZwdPE7
-	 rAP4DTdm1vzI+WpUPxOT7wo2flT3PmCAhjk3t4MwRIEJLGi6tXtwIAXE34gzo2X9ge+KNecgmPu6
-	 mwAKXTUjZxstgk+rb6BPghXe40ai+bTEnrKgb141ybIfI4/rozXb3J9m7Amcs=
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Shuai Liu <847807867@qq.com>
-To: willy@infradead.org,
-	linux-fsdevel@vger.kernel.org
-Cc: linux-mm@kvack.org,
-	elver@google.com,
-	syzbot+cc64b6bdf649b54047e0@syzkaller.appspotmail.com,
-	Shuai Liu <847807867@qq.com>
-Subject: [PATCH] xarray: add READ_ONCE() in xas_find_chunk()
-Date: Sun, 29 Nov 2026 15:01:00 +0800
-X-OQ-MSGID: <20261129070100.1012888-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tC7axsF/
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=mBQh+e1bwU0w0SpOEQ92eksAZ4nIhfqFIEMqWO2haU8=; b=tC7axsF/9SK/Ie1yj4gRx90MP6
+	Y1xHSeJ0YZM5JW8cCuLw5DyA+3Sp7+sEtasGkgaNumRP9HpDjwOozL/vUUppquUMzpHM/iU1emDnr
+	FTzqAWztdzzYlnonAtUpeRQeg3fnG323C2inBnGCDQAdtVHSOPnIzbYsQUwW/KXl5XqwhTbIdHJc1
+	jZqsm0wUFqFHDxWqoUPQXY5tHj2P+oxVfQSKonuitT94tW0kTpnRIs+bQX7dR6RS6jqFaAGmBps3g
+	SsuWAfxHbc/cXIiC6dx65fHsLWghCMEz6uABKiUuxl1cTAgn1NcKQMv5ZaHA4OiQJ9c7vP4GnhcjI
+	PpWDrY1A==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXZDO-00000001eKu-2KI5;
+	Sun, 29 Nov 2026 07:20:50 +0000
+Message-ID: <9c23d5cc-b306-4233-b03a-839daab3b1ae@infradead.org>
+Date: Sat, 28 Nov 2026 23:20:49 -0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -79,60 +58,93 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] cachefiles: drop the remaining histogram documentation
+To: Nikolai Dokutovich <ndokutovich@gmail.com>,
+ David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>
+Cc: Jonathan Corbet <corbet@lwn.net>, netfs@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261129014113.57320-1-ndokutovich@gmail.com>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <20261129014113.57320-1-ndokutovich@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-xas_find_chunk() reads xa_node->marks with a plain dereference while
-concurrent xa_set_mark()/xa_clear_mark() writers use non-atomic
-__test_and_set_bit()/__test_and_clear_bit() under xa_lock. RCU readers
-in xa_find() -> xas_find_marked() -> xas_find_chunk() call this without
-xa_lock, so the plain read races with the locked non-atomic write.
 
-KCSAN flags this as a data race, and Marco Elver notes the failure
-scenario is worse than benign: the compiler can hoist *addr into a
-register on the reader. When a concurrent writer later clears a mark
-bit, the cached stale value causes xas_find_chunk() to keep returning
-the cleared offset. xas_find_marked() then loops forever looking for
-an entry at that offset under rcu_read_lock().
 
-Load the marks word once via READ_ONCE(*addr) into a local variable,
-then do all bit operations on that snapshot. This silences KCSAN,
-forces a fresh load on each call, and prevents the compiler from
-caching the stale value across iterations.
+On 11/28/26 5:41 PM, Nikolai Dokutovich wrote:
+> CONFIG_CACHEFILES_HISTOGRAM and /proc/fs/cachefiles/histogram were
+> removed together with the histogram code, but the document still
+> describes both in a "Statistical Information" section and lists that
+> section in its contents.
+> 
+> Fixes: 6ae9bd8bb037 ("fscache, cachefiles: Remove the histogram stuff")
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 
-Reported-by: syzbot+cc64b6bdf649b54047e0@syzkaller.appspotmail.com
-Signed-off-by: Shuai Liu <847807867@qq.com>
----
- include/linux/xarray.h | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+LGTM. Thanks.
 
-diff --git a/include/linux/xarray.h b/include/linux/xarray.h
-index be850174e802e..8c898b846bde8 100644
---- a/include/linux/xarray.h
-+++ b/include/linux/xarray.h
-@@ -1744,19 +1744,21 @@ static inline unsigned int xas_find_chunk(struct xa_state *xas, bool advance,
- {
- 	unsigned long *addr = xas->xa_node->marks[(__force unsigned)mark];
- 	unsigned int offset = xas->xa_offset;
-+	unsigned long marks;
- 
- 	if (advance)
- 		offset++;
-+	marks = READ_ONCE(*addr);
- 	if (XA_CHUNK_SIZE == BITS_PER_LONG) {
- 		if (offset < XA_CHUNK_SIZE) {
--			unsigned long data = *addr & (~0UL << offset);
-+			unsigned long data = marks & (~0UL << offset);
- 			if (data)
- 				return __ffs(data);
- 		}
- 		return XA_CHUNK_SIZE;
- 	}
- 
--	return find_next_bit(addr, XA_CHUNK_SIZE, offset);
-+	return find_next_bit(&marks, XA_CHUNK_SIZE, offset);
- }
- 
- /**
+Acked-by: Randy Dunlap <rdunlap@infradead.org>
+
+> ---
+>  .../filesystems/caching/cachefiles.rst        | 36 -------------------
+>  1 file changed, 36 deletions(-)
+> 
+> diff --git a/Documentation/filesystems/caching/cachefiles.rst b/Documentation/filesystems/caching/cachefiles.rst
+> index adfb7d079027..8c3c84350a16 100644
+> --- a/Documentation/filesystems/caching/cachefiles.rst
+> +++ b/Documentation/filesystems/caching/cachefiles.rst
+> @@ -24,8 +24,6 @@ Cache on Already Mounted Filesystem
+>  
+>   (*) A note on security.
+>  
+> - (*) Statistical information.
+> -
+>   (*) Debugging.
+>  
+>  
+> @@ -423,40 +421,6 @@ for CacheFiles to run in a context of a specific security label, or to create
+>  files and directories with another security label.
+>  
+>  
+> -Statistical Information
+> -=======================
+> -
+> -If FS-Cache is compiled with the following option enabled::
+> -
+> -	CONFIG_CACHEFILES_HISTOGRAM=y
+> -
+> -then it will gather certain statistics and display them through a proc file.
+> -
+> - /proc/fs/cachefiles/histogram
+> -
+> -     ::
+> -
+> -	cat /proc/fs/cachefiles/histogram
+> -	JIFS  SECS  LOOKUPS   MKDIRS    CREATES
+> -	===== ===== ========= ========= =========
+> -
+> -     This shows the breakdown of the number of times each amount of time
+> -     between 0 jiffies and HZ-1 jiffies a variety of tasks took to run.  The
+> -     columns are as follows:
+> -
+> -	=======		=======================================================
+> -	COLUMN		TIME MEASUREMENT
+> -	=======		=======================================================
+> -	LOOKUPS		Length of time to perform a lookup on the backing fs
+> -	MKDIRS		Length of time to perform a mkdir on the backing fs
+> -	CREATES		Length of time to perform a create on the backing fs
+> -	=======		=======================================================
+> -
+> -     Each row shows the number of events that took a particular range of times.
+> -     Each step is 1 jiffy in size.  The JIFS column indicates the particular
+> -     jiffy range covered, and the SECS field the equivalent number of seconds.
+> -
+> -
+>  Debugging
+>  =========
+>  
+
 -- 
-2.43.0
-
+~Randy
