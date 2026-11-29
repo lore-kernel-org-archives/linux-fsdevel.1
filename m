@@ -1,65 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795988923;
-	b=QynU09divn1upp8pix8GmSSTo0Sv+PdmlCFW/gEfdToF2LpQaUvgfsTF+NpAVUYEsKGu
-	 mY33mUNDFk8jm+nu/NFfhoR1fsbdUoJBCcocG88OEV5TgTO+uN+hgjyLwbLjoIJgzWavZ
-	 t4CNPow51DW1K9E2fAZ8QQ2uQ9/gWHnaGzYowRwmgofSRGXjD90J939V4gMIWVz12gq6h
-	 skn68Fffs4T8HGXAUco5M9XAe2A1YZ8XLq87zC+BKvWvCKxlvEuBKwNXtFZ3oOlXymxTa
-	 JIvs0eo3aBwMY0hjmHOK/AuSBkTsVxrrw46dRd0fqsZsVgw58vCkGZ7jMDcihwkwTOg==
+	t=1795989296;
+	b=RjHO3RJQeTz00epz6sHKtcCffLWwnJuB18yZetKM7pamXJvP6b90IOso5U78k+658vBi
+	 yTH9Oo6G9zsgz8m4YXIGKy3VCIFhv4bLt/it9sKle6llgy9laZVwVY+yIFoI319gw3+TF
+	 2Ok9OxEV3AwVzp3qU9pjQUreqjReBOksRACCkXRugpBT8RaddB4jm2g/Qo3U0Re/XpbC0
+	 rhXKou2r2gYVKERR+sbbUxL0HgCr9EM7dVVyocj4KkOOIkQAsCGqTZNgI+oHnbJuA9Rli
+	 Ri5nF2qemKe0mwFwNmzWve3vAnYNO2xveImClKD6mvapUABpaOisIVBqOhU+vz9iMDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795988923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795989296;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
 	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=FI7o+YDw9VEwJPQxodXexoEIMHwyfGOJNi7bQ1lq5So=;
-	b=1mK/y+waxAOKq3Jn6gI4yoOXoY42SBnBXw6HUDjK4RVSbFVbRtHjlZG0Cu0bw0/OftEM
-	 HqlitjA1Y+oXQ8creWvoCMwUx9nMKbKOVrDwe9OIIKCArfs5SuoY2OydMkaH8LDO5Kxkj
-	 k0FQqcziNVZamoCK6yMTihc3mvZu6vDlD9Kr0k6f4apeCpQ2dReIU1c3vkbIVo0Z/Bal8
-	 axj8cibO/G9YHU3NaehrYO8OFLILtS5MxOHs39/reV2o6O3727P4IBdrUoBvBB0FSy2HB
-	 pqkw8L7sB9/cI+r/I1BmAeeTcP7f5A0MRzwGnsE795/PLDGc8saCbwawg8Dl4oedaNA==
+	bh=9wwrdzHOW/M73yv/zu6upM0fqX7cP9g+FY9W6o4CDnw=;
+	b=L4/LykifEIy7KpDCbnZ7r1PD+OrPedJ5hdFlk/7GUtJPLn8UDEb7n0Qm6jdfSB/IERPG
+	 fCh+1gcakxw6I4Gd+pHuYlybgGz1/iCgHUKyDYWt6nX2jgMIuLi2mPUU9pjrUIC9fvAsh
+	 5TlCjvjauAbHhjeZkBUwUfirhB7vZ6jxll88CDh/Rhns89ul1Age+3fAGqNA+KZOm2xNO
+	 gBgXo6vc/3cggj8y3aQhRzqlclPBXBgs0cHHrpFjUsDDgIIXMqFcnwlEbjt5Uq1a2u2Q1
+	 NI96AdS2U8BE9bzc2buypG4XGK9Qt2h+8HbK8hspAUFfatwGAaPVZZISR2vaTsm+X0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cWqX24wo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X0cI/Wl+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E36C606A31C;
-	Sun, 29 Nov 2026 21:48:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B9D606A31C;
+	Sun, 29 Nov 2026 21:54:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cWqX24wo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA5591F0089C;
-	Sun, 29 Nov 2026 21:48:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0cI/Wl+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4EE1F000C1;
+	Sun, 29 Nov 2026 21:54:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795988922;
-	bh=FI7o+YDw9VEwJPQxodXexoEIMHwyfGOJNi7bQ1lq5So=;
+	s=k20260515; t=1795989296;
+	bh=9wwrdzHOW/M73yv/zu6upM0fqX7cP9g+FY9W6o4CDnw=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=cWqX24wo0OxQmsIIW+JLmdvSOdhVLyS4UOHUx0OcRywqV5s9aYXcaNeTkPOzo85F2
-	 GrY5+B6beqpVCZqSLFPcUuN9YQAAtyJlUwclRRehW7u3xONPZbtIbF12uUhK57KDXl
-	 uqjmvlrU9Wb8TPbAjnT+AmQSLIoBKJWIX2ybBwwsgm3GLyC3LjSj/98YtiRoZpE5OG
-	 8enbxMNdOl8GjuMiAXjv2TMoDW8VXxjNQp8OcFN5zV/iPaI7jollJvB9zwkJYNAxeu
-	 cYhpZYKo1krfizXIvZNBfpwvBpaEYmCRcZppD8m0lSe4UO4V/rPfALldX1rnahI9kP
-	 ZhyiY9AJcHwiA==
+	b=X0cI/Wl+FkG2dnWkNZWpuGWsKe5etMrPEJ/eCmHJ9Fq3rRdS94+mxh+WFOnQfIG+k
+	 WT/0QwjQuEHOBIKlT1KwzqY6R1XfEom3NEVhOGTRKrlFvPFdKFDVVrcYCw1/bY55Sc
+	 0ufWRR6tp1o48YxxvQgQrtQp3etproTqSvY86jd6e9CybFD2iZXFSAEyDBKyAOY4KF
+	 v7tRPvdpMxBYy0rqUwJ64TyEHQodZkjvSozdxQt5VL0J0+6BgOvAaN+COBqXwabyKL
+	 fzm1gnk4qwznvfKoFmAJ0xIQM0o9gYDwZhK5ZG4VV5IPPxfNKUb2S8yO/SZgdCSEod
+	 79gawhRMdnSpg==
 From: Thomas Gleixner <tglx@kernel.org>
-To: Karl Mehltretter <kmehltretter@gmail.com>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, peterz@infradead.org,
- linux-kernel@vger.kernel.org, mingo@redhat.com, juri.lelli@redhat.com,
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, peterz@infradead.org
+Cc: linux-kernel@vger.kernel.org, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, mingo@redhat.com, juri.lelli@redhat.com,
  vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
  bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
  kprateek.nayak@amd.com, paulmck@kernel.org, boqun@kernel.org,
  shuah@kernel.org, kees@kernel.org, viro@zeniv.linux.org.uk,
  brauner@kernel.org, jack@suse.cz, oleg@redhat.com, bestswngs@gmail.com,
  xmei5@asu.edu, xujiakai24@mails.ucas.ac.cn, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, Dominik
- Maier <dmnk@google.com>
-Subject: Re: [PATCH 00/17] sched/mmcid: fixes for execve, mode switches and
- affinity
-In-Reply-To: <875wxgshou.ffs@fw13>
+ linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH 02/17] sched/mmcid: Give no concurrency ID to user workers
+In-Reply-To: <11039c504295ef6ee0eef55981993d8f5d1f40ce.1794932121.git.mathieu.desnoyers@efficios.com>
 References: <cover.1794932121.git.mathieu.desnoyers@efficios.com>
- <87bj79s11m.ffs@fw13> <20261128192202.93895-1-kmehltretter@gmail.com>
- <875wxgshou.ffs@fw13>
-Date: Sun, 29 Nov 2026 22:48:39 +0100
-Message-ID: <8733sjs408.ffs@fw13>
+ <11039c504295ef6ee0eef55981993d8f5d1f40ce.1794932121.git.mathieu.desnoyers@efficios.com>
+Date: Sun, 29 Nov 2026 22:54:52 +0100
+Message-ID: <87y0abqp5f.ffs@fw13>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -71,235 +68,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-On Sat, Nov 28 2026 at 23:40, Thomas Gleixner wrote:
-> On Sat, Nov 28 2026 at 20:22, Karl Mehltretter wrote:
->> On Sat, 28 Nov 2026 11:28:05 +0100, Thomas Gleixner wrote:
->>> +	/*
->>> +	 * Reactivating MM CID is only required for the success case. The
->>> +	 * exec()'ing task deactivates MM CID after bprm->point_of_no_return has
->>> +	 * been set true, so any failure after that point will prevent the task
->>> +	 * from going back to user space.
->>> +	 */
->>>  	sched_mm_cid_after_execve(current);
->>
->> That doesn't hold under ptrace.
->>
->> bprm_execve() uses force_fatal_sig(SIGSEGV), so a tracer can suppress the
->> SIGSEGV with PTRACE_CONT(pid, 0) and let the task return to user space with
->> mm_cid.active == 0 and mm_cid == MM_CID_UNSET.
->>
->> I reproduced this on tip/sched/core (arm64 KVM, RT and !RT). A traced
->> child unregisters its rseq area and calls execve() on a static ELF with
->> an invalid e_entry, which fails in load_elf_binary() after
->> begin_new_exec() has already run. 
->>
->> The tracer catches SIGSEGV, sets PC to the mapped _start, and continues with
->> signal 0. The child then registers a new rseq area and reads mm_cid:
+On Tue, Nov 17 2026 at 11:17, Mathieu Desnoyers wrote:
+
+> The workers of io_uring and vhost are PF_USER_WORKER tasks. They are
+> threads of the process they work for, created with CLONE_VM. They only
+> run kernel code: copy_process() gives them a kernel function that ends
+> in do_exit(). They never return to user space and have no rseq area.
 >
-> TBH, I hate ptrace and the completely made up use cases which come with it.
+> sched_mm_cid_fork() still makes them users of the CIDs of the mm, like
+> every task with an mm. A worker takes a CID whenever it runs. It also
+> counts as a user for max_cids and for the switch to per CPU mode.
 >
-> I'll think about that tomorrow with brain awake, but I really want to
-> avoid all these corner case conditionals and the re-initialization. This
-> code has already grown too many warts again...
+> Nothing reports the CID of a worker. But it is one CID fewer for the
+> threads of the process, which then get larger ones. The added users can
+> also switch the mm to per CPU mode. A process with io_uring workers
+> would then read mm_cid values at or above its number of threads. This
+> was found by reading the code, and has no test.
+>
+> Fix this by not making a user worker a user of the CIDs. Kernel threads
+> are already left out, as they have no mm.
+>
+> Fixes: af7f588d8f73 ("sched: Introduce per-memory-map concurrency ID")
 
-I found a solution which avoids all the extra handling for a running
-task re-joining an in-use MM/MMCID. Though that still requires
-re-initialization for the stupid ptrace corner case, but that's now
-confined to the after execve() path.
-
-Patch below.
-
-> - execve_test case 1 (07/17): fails on baseline (0x80000000), passes on
->   all four configs with your patch.
-> - execve_test case 2 (08/17): fails on 2 vCPUs (mm_cid 1 on CPU 1).
-
-That test is modeled to test Mathiue's implementation details, which are
-different from what I did.
-
-My approach is to move the sched_mm_cid_before_execve() invocation
-_after_ de_thread() to avoid the whole 'running task rejoins an active
-MM/MMCID' handling mess in sched_mm_cid_fork().
-
-That means that if execve() fails _before_ that point then nothing
-changes, which causes this test case to fail and according to the ad hoc
-trace_printk()'s I added that's the case.
-
-Avoiding all the 'running task joins active mm::mm_cid' hackery in
-sched_mm_cid_frok() is definitely preferred and testing for correctness
-of that is not rocket science either.
-
-> - execve_test case 3 (17/17): fails on !RT baseline, skips on all four
->   configs with your patch.
-> - exec_affinity_test case 2 (12/17): still fails on 4 vCPUs.
-
-This does not address the affinity related issues as I clearly said in
-the previous mail, but I have a different solution for that too which
-I'll send out in reply to this mail.
+That's not a fix. That's an optimization and has zero impact on
+correctness.
 
 Thanks,
 
         tglx
----
---- a/fs/exec.c
-+++ b/fs/exec.c
-@@ -1171,6 +1171,19 @@ int begin_new_exec(struct linux_binprm *
- 	 */
- 	posixtimer_exec();
- 
-+	/*
-+	 * Remove the task from the MM CID management which is associated to the
-+	 * original MM. This is done here to avoid leaving and rejoining the MM
-+	 * CID management _before_ all threads of the the process have been
-+	 * terrminated. Doing it here guarantees that the MM has only the
-+	 * current task left.
-+	 *
-+	 * That means independent of a failure/success re-joining the MM MMCID
-+	 * mechanism is guaranteed to be uncontended independent whether this
-+	 * task managed to swap MMs in exec_mmap() or not.
-+	 */
-+	sched_mm_cid_before_execve(current);
-+
- 	/* see the comment in check_unsafe_exec() */
- 	current->fs->in_exec = 0;
- 
-@@ -1853,7 +1866,6 @@ static int bprm_execve(struct linux_binp
- 	 */
- 	check_unsafe_exec(bprm);
- 	current->in_execve = 1;
--	sched_mm_cid_before_execve(current);
- 
- 	sched_exec();
- 
-@@ -1866,7 +1878,7 @@ static int bprm_execve(struct linux_binp
- 	if (retval < 0)
- 		goto out;
- 
--	sched_mm_cid_after_execve(current);
-+	sched_mm_cid_after_execve(current, true);
- 	rseq_execve(current);
- 	/* execve succeeded */
- 	current->in_execve = 0;
-@@ -1885,7 +1897,8 @@ static int bprm_execve(struct linux_binp
- 	if (bprm->point_of_no_return && !fatal_signal_pending(current))
- 		force_fatal_sig(SIGSEGV);
- 
--	sched_mm_cid_after_execve(current);
-+	/* Indicate whether the MM has been switched already */
-+	sched_mm_cid_after_execve(current, !bprm->mm);
- 	rseq_force_update();
- 	current->in_execve = 0;
- 
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -2357,7 +2357,7 @@ static __always_inline void alloc_tag_re
- /* Avoids recursive inclusion hell */
- #ifdef CONFIG_SCHED_MM_CID
- void sched_mm_cid_before_execve(struct task_struct *t);
--void sched_mm_cid_after_execve(struct task_struct *t);
-+void sched_mm_cid_after_execve(struct task_struct *t, bool new_mm);
- void sched_mm_cid_exit(struct task_struct *t);
- static __always_inline int task_mm_cid(struct task_struct *t)
- {
-@@ -2365,7 +2365,7 @@ static __always_inline int task_mm_cid(s
- }
- #else
- static inline void sched_mm_cid_before_execve(struct task_struct *t) { }
--static inline void sched_mm_cid_after_execve(struct task_struct *t) { }
-+static inline void sched_mm_cid_after_execve(struct task_struct *t, bool new_mm) { }
- static inline void sched_mm_cid_exit(struct task_struct *t) { }
- static __always_inline int task_mm_cid(struct task_struct *t)
- {
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -11048,7 +11048,7 @@ static void sched_mm_cid_fork(struct tas
- 		if (!mm->mm_cid.users) {
- 			sched_mm_cid_add_user(t, mm);
- 			t->mm_cid.cid = mm_get_cid(mm);
--			/* Required for execve() */
-+			/* Required for execve() as the task is running */
- 			pcp->cid = t->mm_cid.cid;
- 			return;
- 		}
-@@ -11146,10 +11146,12 @@ void sched_mm_cid_exit(struct task_struc
- 		}
- 		/* Last user */
- 		scoped_guard(raw_spinlock_irq, &mm->mm_cid.lock) {
--			/* Required across execve() */
--			if (t == current)
--				mm_cid_transit_to_task(t, this_cpu_ptr(mm->mm_cid.pcpu));
--			/* Ignore mode change. There is nothing to do. */
-+			/*
-+			 * Ignore mode change. There is nothing to do as the MM
-+			 * is going away in the common case. A potential execve()
-+			 * failure which requires to re-join the MM's MM CID
-+			 * handles a stale transit in sched_mm_cid_after_execve().
-+			 */
- 			sched_mm_cid_remove_user(t);
- 		}
- 	}
-@@ -11166,17 +11168,60 @@ void sched_mm_cid_exit(struct task_struc
- 	cancel_work_sync(&mm->mm_cid.work);
- }
- 
--/* Deactivate MM CID allocation across execve() */
-+/* Deactivate MM CID allocation across execve() switching the MM */
- void sched_mm_cid_before_execve(struct task_struct *t)
- {
- 	sched_mm_cid_exit(t);
- }
- 
-+static void sched_mm_cid_cleanup_execve(struct task_struct *t, struct mm_struct *mm)
-+{
-+	WARN_ON_ONCE(mm->mm_cid.mode & MM_CID_ONCPU);
-+	mm->mm_cid.mode = 0;
-+
-+	unsigned int cpu;
-+
-+	for_each_possible_cpu(cpu)
-+		per_cpu(mm->mm_cid.pcpu->cid, cpu) = 0;
-+
-+	bitmap_zero(mm_cidmask(mm), num_possible_cpus());
-+	mm->mm_cid.nr_cpus_allowed = t->nr_cpus_allowed;
-+	cpumask_copy(mm_cpus_allowed(mm), &t->cpus_mask);
-+}
-+
- /* Reactivate MM CID after execve() */
--void sched_mm_cid_after_execve(struct task_struct *t)
-+void sched_mm_cid_after_execve(struct task_struct *t, bool new_mm)
- {
--	if (t->mm)
--		sched_mm_cid_fork(t);
-+	if (!t->mm)
-+		return;
-+
-+	/*
-+	 * If the MM has been swapped, nothing to do because t::mm::mm_cid is
-+	 * freshly initialized.
-+	 */
-+	if (unlikely(!new_mm)) {
-+		/*
-+		 * If the task is still active then the failure happened before
-+		 * sched_mm_cid_before_execve() had been invoked. Nothing to do.
-+		 */
-+		if (t->mm_cid.active)
-+			return;
-+		/*
-+		 * The failure happend after sched_mm_cid_before_execve() and
-+		 * before swapping the MM. MM CID might be in transit mode as
-+		 * sched_mm_cid_exit() did not do a transfer because @t was the
-+		 * last user. In that rare case cleanup the stale state.
-+		 *
-+		 * Note: The only reason to do this is because PTRACE might
-+		 * override the fatal signal which would be sent due to such a
-+		 * failure. Otherwise this whole non-sensical exercise would be
-+		 * not required at all.
-+		 */
-+		if (unlikely(t->mm->mm_cid.mode))
-+			sched_mm_cid_cleanup_execve(t, t->mm);
-+	}
-+
-+	sched_mm_cid_fork(t);
- }
- 
- static void mm_cid_work_fn(struct work_struct *work)
 
