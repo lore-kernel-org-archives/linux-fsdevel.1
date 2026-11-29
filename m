@@ -1,100 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795944741;
-	b=XNHwK+uxwr5it6l2D2QguV2Y1CgcvvG5WF/jVRmv0lyvaK34nhqZMb9JY3pAPrQeJ/Un
-	 rFPfM4ii795ZML6L4gedqKM7xnVGLcIjUBP5DPzrTHCB18GGpI7vY9qsTnwCbL3a/WiIS
-	 YAXK0oKfS0VHZnFO8kek6QoKlsT1ZuRB6ToSZX7A91EBpgS6zP/8fh9VNUHZqRc8XyBjz
-	 yhylVq1XQ/Ic3bHEGOtbRjddyq6Es2OfQiBAo1Iwu+NHd+nSKVrvFtDRtlrqXL0E56HRX
-	 Lm2/qAl1xJqFzqbZgsuGhoL8QQXVGY/ZXCFYnLVGbQwlJQlG1LTepDVdkVobzpuWBSg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795944741;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=JcdJNFembJ5RQykv8+h1lvwK16EEtElbEo7/FtONi0s=;
-	b=c0a0vGvNBt0f14w3WbW0KcAzlZcSE2+KjI1HG9SgRL4a/H3Q2VKuMIuz6PMsA4x/dTTO
-	 GrLnYgpw91+DuA/1kyt3ADKzJS4odlnnU/HtFY2rOqW0l86uReom54JakVEOmtHIGb3gv
-	 OWWH3HQWHwck6JipqlgYh6nG/V+0x9OjwIq3lYncX6WxV27v5kHpQedXAYppxBjZoSfoh
-	 0ONZ3ElDNEEc8IpU16Dj/rgJbEnb14uQIG/0Lt8iVjQ9tEHC8fdbIJJ0wlf+tiNRf5l4E
-	 6FfmdtWoZmpSnbl9pOUlGf8xPc+qXnLd8ptw7+ujyTyceuujVQ1BCRIzSNm2jpKwWwQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0yAfXi16;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795946819;
+	b=b97MYlJJuZWUsfdAhCnbaAbWgWaRRRRg7OGXv/dM5FAQ5imGEJCEWCSGgk03Cjsoew5t
+	 NHvUvwDLm5r2JPyFlol5F54ieBorPb8lLjYf94kH4k2xkZpbyEDXDUEqtk+ZXa7eNwrk+
+	 DPaGINsiqqIu7VP415OYfbgcSJB7nTjApSMdhsGp95zvUgsSmNFa+3yxywxje2gceMOfs
+	 3z2xJouC4Ek0zX06zVwR5j3UMd9Eo0oOIfojxkejxFmNU0ViuUEJS6wkzcMi+JOERQR8z
+	 hrfLnIx40J139KD85c2YKZssxeDh9jl0xqcpBK9ywCZTQKnR2TT6anFmjWkGmMnFvWQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795946819;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=tWc/ojtw/lqba+p1HFkB5nw0PVFE3YMbyhy8tBarzpc=;
+	b=BLDeFoZwJE+1Coc+6MMh1Sn121Glmb6mjQi6ziU9lPV9dnJLR1CvrbVW+sNxv8Nwq6i8
+	 3sZ3QWOL5JGozrG3uhnD/oJqDjqcknlIXb0pURmGHhQkz/xXQj+YqMhv9SVK1CA9DidCl
+	 lXobMs/SwN1g3PO7DP/XBXF1u0mGe92Cv3U19s13QTcODDAHspQIL0PufaUE9IaEvO6/9
+	 NMpGl01gakA1W64Lkjg+ZJ8NuAuHiMd8TPQzy/cI/oOb6BhgPL5TbUMx5amNPL8w/1+G8
+	 AfwZZNEibTNXajo/ts0K1FlENMctIO26FDpacXfhPdI5bMlmi+7s1lLjWk+vQVOv7Gw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+ia5mW5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37CD2606A327
-	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 09:32:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37CD2606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF6E606A31C;
+	Sun, 29 Nov 2026 10:06:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0yAfXi16
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso12491242a12.1
-        for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 01:32:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795944739; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dx1gn63At9Xo053YuHsl3Y41IuDhR8oN2J8w1E4OIk5MYzLFLHLtIia6bdDXBJZsx9
-         ai0gmr++4PjQz0Y6AYTwPdsoc06TuW0JLacP2acprriUl7corSUrV0Sz4Mm7ALSACnPS
-         p3ri2Xv9T5kelO2TFY/n1jEy/P75UPhgsHG0H2pOeHLyXT0ug2IqPTGRVwjbQlCxhtqG
-         zS5EzMe90OHe7Jk7mj6/vmt2IcFEgcGindkunODB9CtOsMpUoOy423e8FUA41c4MOAc4
-         93X5KlmcAC2XSJ2NpkSYSQiQBU8RKxQbFYhk4L4gD8eIXGa5KuIltugzIKrfybqGwiI9
-         Y7kQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=JcdJNFembJ5RQykv8+h1lvwK16EEtElbEo7/FtONi0s=;
-        fh=01Gp/ARpXDvQ/0/E1JN3B2zQdMToa7ERWZJD1hog808=;
-        b=BwHrARBQcIqL2PF7LlBY4JhmjBVEDqK9BoR6H4Z6jUVtUYlFajJvilVDO7ESm8Tae3
-         yc2X11ev9uSbYlMIf5Zh0PZGNBox9Eeb65tAav4Z9IH5i7+Spc2odM/FqJpdEQdm+cQc
-         CfaJkVU2eEhwqWiUpEHG1+Th7GBP39ZBbFVxDBnmttlGiY7AIMW3+HoLit08o+R+vJc3
-         G6GMSygRmZsrPpJXjKEbankrZ+QOmAfRCls8n5euWdN+582CUvsCqFE29fPANmYuNTvg
-         cPDGP/l5oUlgrHG94yJi6RP2W4BUVJxGToxybi15465DxnYPh2eU8xh51Fl/GnQNLnwZ
-         URcw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795944739; x=1796549539; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JcdJNFembJ5RQykv8+h1lvwK16EEtElbEo7/FtONi0s=;
-        b=0yAfXi16T0ip+wm5cU+rlwO3cHNLBwQR66WcFvCCNQbtePnArYC/ryROh/Mtd/a35o
-         5cAy8hhQowvwgmETs85FnSGdtOGk6YJjl3DLBUa6yzBpwKUGG/Zp9oWZ3Y7Ln7SZI0Ni
-         goIA+HhxrkbRW7sceC3/zirPbq0l21xQPnk8mGxkMC/NRfq7mINBdMVi29Ss9wjO5pHp
-         tlXg1PlRyeuzMj6V/apEvsDrGDIhnPovhfnB10mXRcMfDP81bUIbB5qMU99QyU1KgSHQ
-         Q64pirAkhhgJlydpWoT+u7wTgU6ceaKqTcCt1LdlwOp71+vPwSSo2IpDc+4cecATsJAa
-         PtbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795944739; x=1796549539;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JcdJNFembJ5RQykv8+h1lvwK16EEtElbEo7/FtONi0s=;
-        b=2YSuJrRPY+XtTiU39P00t6etwxnM6qT9LwF8Gbg+/RPQejrTC3h0oXmNT9iS5+JLR0
-         ouyfw3ufUJ8kP8Z8/oNhtLh6IJZJWcEJI0TyJV0YQ0mkLUTb8s/8bNTDj1Xh4QcWk7rd
-         5JXCyD5np59iyJlJtSYrYwNgjys/EfQyksj7c/zzu8cR0zTuMXpl4UCuKakfKph80iHt
-         Jm7M/6zoTTjLtqaWb8W9oeJ6E3ni1kfEPjQwRB/zxhSpo8d+dwbkhWKBEw/TbLTNE3uX
-         AjRhCUAnK2InUe3pnkHxNsgyMnArn0oPkwv+6Eie2Yeedb3k8sz/2Rd0shmR0KVvcnuR
-         PIhg==
-X-Forwarded-Encrypted: i=1; AL+hErFSQ8/ZjQoYk/eKuzG25gS7XH1TdZ8If6tQ7/go7Dn4xQb584+F36+sMZnfRp+Ljasv7x66jTuTAhngYnC8@vger.kernel.org
-X-Gm-Message-State: APuU4Z9gZ07sovI4DhDbyZHDSBpzzSqgRx9C6p9TzpA8pgOzc26jZwCP
-	jMiBveCbzK7U3v7mj+FP8eMYxAmEzAnjjiebUJ0BxMlh9F6It6MuwXS0KOJ8dVvcrqysiGCp9/X
-	75DFPbWnsKXB3imokRtUBAX0usfbbu1c=
-X-Gm-Gg: AZFdTZeKwAnX5Ym+1sXEDrTyzXx/0Mi1QvlSysFy6WOjp8VVhsCW3j15nQ77p8QNZbe
-	eC9GUNfOYtYJ3pFEH3DX90PKp3e/cQFr37hIm7EHWSvq4tT6w1UevEe29wfRZMiGxgcDXeGk5/F
-	EXaVQ4KU+i//VUrIDevbtVuJXGAzuM7RAm9NY0TMwATfRIT5coiMIbZmMuyoItuf71RUfYAcdI1
-	WtvYxXcIsojpqOjKuKkl7unn4wpk7qO7Oi5onrZNrSOnAABfZVU62okohhfz8EdXiR5PkliQczU
-	u0V5h5+ZIZTKpUo/DSu5yZEB4LFZ2ZvvATeTGaKdVG1uLNvP4+id80SW4DHHfT6VlQzYGY00FdZ
-	hx4X4stOeLAyh5z2ybJfBSkN7iqQP3ZIl4fmWUftuZTOiKY/UkDCFnp+808Rhjrr+8+GGNA==
-X-Received: by 2002:a05:6402:274d:b0:6ba:92c3:fef7 with SMTP id
- 4fb4d7f45d1cf-6ba92c4088cmr18422681a12.19.1795944739176; Sun, 29 Nov 2026
- 01:32:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+ia5mW5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 690F11F00899;
+	Sun, 29 Nov 2026 10:06:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795946818;
+	bh=tWc/ojtw/lqba+p1HFkB5nw0PVFE3YMbyhy8tBarzpc=;
+	h=From:Subject:Date:To:Cc;
+	b=J+ia5mW5otAU7MyPzod8/bA5dsLr5kr8wByQpFjIfLb2268Yo+FhqRv5a3RlkMukL
+	 zC38WNh+daOhPhTmBotadGioCH2Chry0ySzZknhVZSSdZHNkHqp0htTHLxr6pLiuz1
+	 zo7DwyQ9Zb96DFyGyHH/5A8fWSWyUdXDzfDE3mqcYQl0ckXYriyPhwvvzSCySSAeFx
+	 GX3w/ae3qqcE2YC7SSGSz3VP21v3jQsA2Ar8FIcn9ATI8yzKPy8nHi5YZ50t+XHWqa
+	 uFUVOlQc5m9t+hUnzBhXtPAS+eih0G2zlhVHuG3vqAsJUjgQc+IOjXpk2KjNSRUOPd
+	 VQL3Fa6fSqA6g==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: [PATCH 00/32] mm: various (urgent?) fixes, part 3
+Date: Sun, 29 Nov 2026 11:06:31 +0100
+Message-Id: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -104,145 +53,188 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129024233.2361718-1-koray.fra@gmail.com> <20261129024233.2361718-2-koray.fra@gmail.com>
-In-Reply-To: <20261129024233.2361718-2-koray.fra@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Sun, 29 Nov 2026 10:32:07 +0100
-X-Gm-Features: Aa3M54qP_LFyaLbWuE0O3zIQY2ZkbusFexbBIXydIUzSLaQcutdYWVb6KlphxuM
-Message-ID: <CAOQ4uxip52JtwALanExgK6Z0H=LTgKq-6fhw7w5c1DuY4NvRfg@mail.gmail.com>
-Subject: Re: [PATCH v3 1/5] vfs: use goto out on error in vfs_fileattr_set()
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQqDMBBG4asM/9pAJqUKuYqIpMm0nS5UMioF8
+ e6l7fLxwTtgUlUMkQ5U2dV0nhCJG0J+pukhTgsiIfjQMrN3d32LjXmuMl5c5znlcC1t6QIawlL
+ l54jUD/+27faSvH4fOM8PETI3DnAAAAA=
+X-Change-ID: 20261110-fixes_core_3-701ac25d6d72
+To: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
+ Oleg Nesterov <oleg@redhat.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5601; i=david@kernel.org;
+ h=from:subject:message-id; bh=RkWNuf9kjvb3RhG8rxHT33CNZ/Egi2UyQmrt5tqJe70=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f2rPSJocO+dmy22Vq5GFH5nfZh/LjnziMym4TaGpU
+ 3olV6dFRwkLgxgHg6yYIktQ8H2Dly/X1Va78THDzGFlAhnCwMUpABP5HMzI0DdJTyJr2wGW6CN1
+ X39cMhc1SHvz/t7S0kOVL1REs1uF1jJ8j58Ze/vg4t8TpNY2n9sxVfsR54YTmpa6a1m1HISVNk1
+ kAQA=
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-On Sun, Nov 29, 2026 at 3:43=E2=80=AFAM koraynilay <koray.fra@gmail.com> wr=
-ote:
->
-> Switch from using if (!err) { ... } to the cleaner if (err) goto out;
-> in the main body of vfs_fileattr_set().
->
-> Signed-off-by: koraynilay <koray.fra@gmail.com>
-> Reviewed-by: Andrey Albershteyn <aalbersh@kernel.org>
+Hi,
 
-Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+this is actually part 3. I didn't indicate part 2 properly, and it
+caused confusion for people monitoring these fixes :)
 
-A note about RVB/S-o-b order.
-This is not a rule and not universally followed practice, but for me
-S-o-b is signing the entire contact of the commit body and commit
-message above the S-o-b which includes the RVB collected by you.
+So, here is another set of fixes for core MM that I will pick up once
+reviewed. This time it's mostly shmem, khugepaged and some nasty, nasty
+KSM things.
 
-If this was a standalone patch and Christian would be picking it up
-to vfs tree based on our RVB, the history records will show
-S-o-b: koraynilay
-RVB: aalbersh
-RVB: amir73il
-S-o-b: brauner
+Mostly AI-reported fixes, with some fixes found while redoing some of
+them properly.
 
-But if you posted v4 first and Christian would pick the series later
-history records would show
+1 fix has high urgency, 12 have medium urgency and 19 have low urgency.
 
-RVB: aalbersh
-RVB: amir73il
-S-o-b: koraynilay
-S-o-b: brauner
+The last patch is not a fix; for a while I thought it would be one. It's
+all confusing. But it's a reasonable locking consistency change in
+migration code.
 
-I think this is a more accurate representation of the change record.
+The really critical ones IMHO are:
 
-This is definitely not critical at all, but since you are developing your
-developer SKILLs, I thought this was worth mentioning.
+- "mm/khugepaged: check the VMA before walking page tables when
+   collapsing" (high)
+- "mm/ksm: copy KSM folios at swap-in without VM_MERGEABLE" (medium)
+- "mm/ksm: don't convert a shared anon folio into a KSM folio" (medium)
+- "mm/memory: don't clear a PUD leaf as bad in a zap" (medium)
+- "mm/migrate_device: don't collect KSM folios" (medium)
 
-And also if it was not clear:
-- You never need to post another revision of a patch set if all that
-  changed in RVBs. This is something that the maintainers pick up when
-  applying the patch set
-- Please take care to carry RVBs yourself in following revisions, as
-  a sign for reviewers that nothing has changed since their last review
-- Please do NOT remove RVB for minor changes!
-  This rule requires judgement and common sense and the definition of
-  "minor changes" may very well depend on the reviewer, so if unsure
-  you can ask, or better yet remove RVB and write in notes after ---
-  what changed since vX, so the re-review becomes less of a burden
+I might pick these early to send them to Linus before the merge window.
+OTOH, the merge window is just around the corner ... and the KSM things
+require systems with KSM enabled.
 
-Thanks,
-Amir.
+Most fixes are fairly simple, but I consider the following more involved
+and would appreciate some extra careful eyes:
 
-> ---
->  fs/file_attr.c | 45 +++++++++++++++++++++++----------------------
->  1 file changed, 23 insertions(+), 22 deletions(-)
->
-> diff --git a/fs/file_attr.c b/fs/file_attr.c
-> index 833e03810b24..40d6518f1d8e 100644
-> --- a/fs/file_attr.c
-> +++ b/fs/file_attr.c
-> @@ -285,30 +285,31 @@ int vfs_fileattr_set(const struct mnt_idmap *idmap,=
- struct dentry *dentry,
->
->         inode_lock(inode);
->         err =3D vfs_fileattr_get(dentry, &old_ma);
-> -       if (!err) {
-> -               /* initialize missing bits from old_ma */
-> -               if (fa->flags_valid) {
-> -                       fa->fsx_xflags |=3D old_ma.fsx_xflags & ~FS_XFLAG=
-_COMMON;
-> -                       fa->fsx_extsize =3D old_ma.fsx_extsize;
-> -                       fa->fsx_nextents =3D old_ma.fsx_nextents;
-> -                       fa->fsx_projid =3D old_ma.fsx_projid;
-> -                       fa->fsx_cowextsize =3D old_ma.fsx_cowextsize;
-> -               } else {
-> -                       fa->flags |=3D old_ma.flags & ~FS_COMMON_FL;
-> -               }
-> -
-> -               err =3D fileattr_set_prepare(inode, &old_ma, fa);
-> -               if (err)
-> -                       goto out;
-> -               err =3D security_inode_file_setattr(dentry, fa);
-> -               if (err)
-> -                       goto out;
-> -               err =3D inode->i_op->fileattr_set(idmap, dentry, fa);
-> -               if (err)
-> -                       goto out;
-> -               fsnotify_xattr(dentry);
-> +       if (err)
-> +               goto out;
-> +
-> +       /* initialize missing bits from old_ma */
-> +       if (fa->flags_valid) {
-> +               fa->fsx_xflags |=3D old_ma.fsx_xflags & ~FS_XFLAG_COMMON;
-> +               fa->fsx_extsize =3D old_ma.fsx_extsize;
-> +               fa->fsx_nextents =3D old_ma.fsx_nextents;
-> +               fa->fsx_projid =3D old_ma.fsx_projid;
-> +               fa->fsx_cowextsize =3D old_ma.fsx_cowextsize;
-> +       } else {
-> +               fa->flags |=3D old_ma.flags & ~FS_COMMON_FL;
->         }
->
-> +       err =3D fileattr_set_prepare(inode, &old_ma, fa);
-> +       if (err)
-> +               goto out;
-> +       err =3D security_inode_file_setattr(dentry, fa);
-> +       if (err)
-> +               goto out;
-> +       err =3D inode->i_op->fileattr_set(idmap, dentry, fa);
-> +       if (err)
-> +               goto out;
-> +       fsnotify_xattr(dentry);
-> +
->  out:
->         inode_unlock(inode);
->         return err;
-> --
-> 2.56.0
->
+- "mm/ksm: don't convert a shared anon folio into a KSM folio"
+- "mm: taint device sections before setting subsections valid"
+- "mm/khugepaged: check for uffd outside the i_pages lock"
+
+And I am not 100% sure about the following uffd one. It closes a hole
+where UFFDIO_COPY, UFFDIO_ZEROPAGE and UFFDIO_CONTINUE behave differently
+than page faults while a hole is punched. But I don't see a more elegant
+solution than just letting these ioctls fail with -EAGAIN, and I am not
+sure about the real impact of the bug and the change:
+
+- "mm/shmem: reject userfaultfd fills during hole punch"
+
+This is based on mm-core/for-next. I did a bunch of testing (selftests,
+some targeted reproducers/tests), but more testing will be highly
+appreciated.
+
+Again, thanks to everyone helping out with moving the flood of fixes
+forward :)
+
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+---
+Chris Mason (10):
+      mm/khugepaged: flush file after unlocking folios in collapse_file()
+      mm/khugepaged: store new folio before adding it to LRU
+      mm/khugepaged: check PMD support with the folios locked
+      mm/memory: drop the swap device ref before do_wp_page()
+      mm/migrate_device: don't collect secretmem pages
+      mm/mempolicy: check access under exec_update_lock
+      mm/mempolicy: reject an empty set of allowed nodes
+      mm/ksm: look up the folio again in cmp_and_merge_page()
+      mm/ksm: copy KSM folios at swap-in without VM_MERGEABLE
+      mm/migrate_device: don't collect KSM folios
+
+David Hildenbrand (Arm) (22):
+      mm/shmem: count only the swapped pages in the requested range
+      mm/shmem: don't skip parts of a split swap entry when punching holes
+      mm/shmem: reject userfaultfd fills during hole punch
+      mm/shmem: fix commit limit bypass with very large shmem sizes
+      mm/shmem: don't pin inodes with eviction held off in the huge shrinker
+      mm/shmem: seal the size of SysV and shared anon files
+      mm/khugepaged: check the VMA before walking page tables when collapsing
+      mm/khugepaged: check for uffd outside the i_pages lock
+      mm/khugepaged: don't wait for userfaultfd
+      mm/khugepaged: stop MADV_COLLAPSE on a fatal signal
+      mm/huge_memory: split huge zero PMDs on unshare faults
+      mm/huge_memory: don't map huge PFN entries if the arch restricts PFNs
+      mm/memory: don't clear a PUD leaf as bad in a zap
+      mm: consistently check MMF_UNSTABLE when populating in CoW mappings
+      mm/gup: check for fatal signals in memfd_pin_folios()
+      mm/migrate_device: mark folios leaving device memory dirty
+      mm: taint device sections before setting subsections valid
+      mm/mempolicy: don't wait for mems_allowed_seq in kmalloc_nolock()
+      mm/ksm: don't convert a shared anon folio into a KSM folio
+      mm/ksm: use a migration counter to detect KSM folio migration
+      mm/migrate: fix KSM oddity by checking expected refcount without mappings
+      mm/migrate: use consistent folio locking logic
+
+ include/linux/mempolicy.h |   2 +-
+ include/linux/mm.h        |  62 ++++++++++++--------
+ include/linux/mmzone.h    |   9 +++
+ include/linux/oom.h       |  48 ++++++++++++----
+ include/linux/shmem_fs.h  |  11 ++++
+ ipc/shm.c                 |   2 +
+ mm/filemap.c              |   9 +++
+ mm/gup.c                  |   5 ++
+ mm/huge_memory.c          |  34 ++++++++++-
+ mm/khugepaged.c           | 124 ++++++++++++++++++++++++++--------------
+ mm/ksm.c                  | 143 ++++++++++++++++++++++++++++++++++++----------
+ mm/memory.c               |  46 ++++++++++-----
+ mm/memory_hotplug.c       |  34 +++--------
+ mm/mempolicy.c            |  38 ++++++++----
+ mm/migrate.c              |  73 ++++++++++++-----------
+ mm/migrate_device.c       |  34 ++++++++++-
+ mm/rmap.c                 |   6 +-
+ mm/shmem.c                |  97 ++++++++++++++++++++++++++-----
+ mm/slub.c                 |  15 +++--
+ mm/sparse-vmemmap.c       |  39 +++++++++----
+ mm/userfaultfd.c          |  37 ++++++++++++
+ 21 files changed, 635 insertions(+), 233 deletions(-)
+---
+base-commit: c6f53520f32302ea64cbcfd7cc25a31081e34548
+change-id: 20261110-fixes_core_3-701ac25d6d72
+
+Best regards,
+--  
+David Hildenbrand (Arm) <david@kernel.org>
+
