@@ -1,144 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795929397;
-	b=2qAB7e4NYNyKzuD3iZYhzvUJF7/+AHLjxSaLbeDYxO3k/UvoNCkLWDKXOEG4Md4sCYEf
-	 cmb4/N9WAoyHfdOcoF1mF8ArR3LzmPD12FuVsMH5YCo9ZOt4iUvcdmdoZ1JWIrXvv89Qy
-	 NtteyOEOt+cuoEhRa5ZzBHgDZp8vZt8SCYhySIazaF8o0CfbOvOm+y1+ExYMhpgajdLjz
-	 XYgJF4W5wHhWrLUTNTY7VS/3w5VxNVtUYUZwZXmeh2hvTiB7Q1FkA6priZQLuawJHtllg
-	 Xf9NPcuh6LIoRnacVTHyLKvwDQsPlEW/lqeEaiGdSn15cKCsJd5YSrV/yRke28mRRxQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795929397;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=L2DZT68uAihI9/8StpIcHM/fogAanbAqNF1vpefgI/I=;
-	b=M2nFsN9/oGTUxpoDUe+YhrLsR6pNNyRYHfqWIUMxDeeOsRuFnlvqtMdsjOqHcJpbvsdP
-	 kbiJZ1Q9jQfkKRDVQi7BFje66H9lhh/KrWXgyOHQfnEHkkD41YdRhOYCo05HDjt3oIL0E
-	 eB9iz3obAZ/lrTTFnygX5ORG93slSSz4sN7zyF9jj0xZu38YAp58VUfFW/Am8n8VJk3rO
-	 EBEVz1HYMv6vXcqQmNyLaJlpphkVrRrV43Ny/sjg4nC1Iv2F6jqALTSpTMtOUNcKbLCHV
-	 phWhHec7wvl8wkmWSMhoiI/X4vw7ur6B1lCy5VfK4CsLIFatlz0kG5fRtEDc1ue7KjQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=mGWt0Be+;
-	arc=none smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795930722;
+	b=f8o4xl3KeRKnLgrR6ZGsYb+fnC9I6j0LZUJdWm1efT/wrGUI5KXV2wueNLxYOHC9VokW
+	 gI2zv3RZpVPaKNMAmcFn01r1FY3ICoY5T622tnGsQT1z90ovGCgBKzB2I17iWuZfIuJpU
+	 pj5CxfeQtMs/WMfc5bHpNqOEkgzfDbUYs0PTyc5FSkPmy4CXBwaz2bEWdllCCX5WOeKn6
+	 fQRJsmoyy/7rQungK7gqmLzG73x1vLdLT2iGKVXfrGR6sE/JEaAz/YBzL8Ul0C5p2tWc0
+	 zpbZ1cgBgsYjDbKyks28Pidw85RaJ+ffmiHRXkbaFvj6LOWTQSE17jDFceEn40QXoDQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795930722;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:In-Reply-To:References:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=/GSd5sYbZBMRWy5521eiSHCiqv3Csr6co0jP6ue7xdg=;
+	b=rtZaLdQ6sDEW2MiNR4EHiUEkre2R8KScMfM1ey2tpzsJxi/z4Sc5Rh7Csev4hQ42oOe5
+	 LzIsEyG0adfDGVOWGOpCrhIudb8t+JzbQ5O42MVknZ/VH6Trk3Iy7lROOMwNep/ofmL3v
+	 3jf3ZvgMXnYSCmsQIyJL8/0EH5NW6Wf5pygSqp+TRjthrzTPa4tctLSkDSjBMK09ocOhp
+	 uVOns3pHt10ggLvgnYX1aXbLI7KlEGxWJE+7A/zURxwhFPWLyFr654R+sXbt/oTK0Zn66
+	 IEJRnpzzS/EyRxeU2BY/hp1628RrjKw+olo2QVex9eUq80rUYJQur7kNUtBkmWKLnWg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bug9U7tN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E14E606A31C;
+	Sun, 29 Nov 2026 05:38:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bug9U7tN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795930721;
+	b=1mYubUrhNJRnadrRPmhYj8UygBps1GOFXDPHN/w5mH3cl03Euin4EOhTGoQDXVIXulKd
+	 lx/CFMyjdWrc5UY1/aMvjjjZujPSORTwWoUlqFzZOiveEYp6Hd12g8nLna5yoyJsCOXdv
+	 vESsD7sPs2255n6E7Zmq3nh+h68EtoP/lo957PRDSJ4wrG+ht6dwkWd0W1hU6tEPXmHBZ
+	 +GeOcXmEZ22+JzrkjdlePKtk/S1QYkdJx3ixWoXbzCjDCwxTsZliN7qmVA7N/bQJ+LuhT
+	 5UCTpdtAdBuXkCjKgjjzHAWBn/TYk6YjV/hue9QpBFv1a94dKfpbSGVszMGexfHV/ow==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795930721;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:
+	 In-Reply-To:References:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=/GSd5sYbZBMRWy5521eiSHCiqv3Csr6co0jP6ue7xdg=;
+	b=PQSbTUHMroOpbFcHInxBFGYNoRVEfspyb6tFKZx+I+lrlJsLCufUPbJaSlU45wuS3/KU
+	 ijz2Wws1peeHeD+kjHn9ZXqdiRIcXosfnWf3XkcyFFlF3f0AznkGQudKdo0D8E2HOFIBf
+	 AHNPf3NwRqv05rNjxzONOSJsS+rWj8BAmMfuIM+xKCIsDBOo4H1/GpX4kEdmDyC09kTL2
+	 Tntx6yKDBXrUSyTvCCUZuLTpLTPMPSxRJn8emrWA82jjChRbhRzo5/CAOMFQNlc1hRVx3
+	 8sZjF3tAjtx9zW56Ttb9j7eaOkSjk8lP3KtMLRRs8Lc+dcdg5xXMghau7U/ge83cbPw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F95606A329
-	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 05:16:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36F95606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=mGWt0Be+
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4d07494b0so98806077b3.0
-        for <linux-fsdevel@vger.kernel.org>; Sat, 28 Nov 2026 21:16:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1795929395; x=1796534195; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=L2DZT68uAihI9/8StpIcHM/fogAanbAqNF1vpefgI/I=;
-        b=mGWt0Be+ah338qt/qOVZAmCzV4dx2CZtYtMAP0/Uvp1F5hgWzVtZD/24mjrYMKWGMb
-         6Sh3zILXEm75LJkwU0pfA2RGfqWCJMe30lW2adRCY6ep/F3K+aeMb0B6FROX/wZoTqMm
-         mwLL8ITpuALmwjpmFfwuBRSO85rSb8VEV/quI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795929395; x=1796534195;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L2DZT68uAihI9/8StpIcHM/fogAanbAqNF1vpefgI/I=;
-        b=GgsNt3fK7TmrX9v/fFjyy+fIR/wA47apWNIphy2RyWMcYakPawbYu/TvHFqnwX64RV
-         S0SDdRZXSWhDZvu/uMIUGyEpm33gG0wp6KXn7mxcE48VjwLW+b5rv8Ns6wHIVliEAsHu
-         WxENGWtK/RtM80BCYgZKd67DGvJLFO3lFreVWr3VIiG6ABe7sc58jbK0+51mxoxLkdYz
-         Gp68CTyxv+eo+9RSUC4IhjFhcqLoizHFUQHsGVRj2Uka6mg8cOfiqyXfFPL6Sh4qxrx1
-         q4uB6DEyucKL+nEtymS6ViJ4WphtE5GbLMt+CRy1Cj1OUioSQR/mxKQpO60rN39bJkw0
-         AU8w==
-X-Forwarded-Encrypted: i=1; AL+hErHLnB0jRfaLz+Ui/zVx0DTL/hwGKa44yFhNj9yeDCKv/vLi6Czq10KghoB3st2MsJOIHuQ7BRAbgXPlxX2o@vger.kernel.org
-X-Gm-Message-State: APuU4Z+KGl1z7qitCH7b3yK/c5CBxj4CbwYcmrBNX+3qOENI7stv5Gug
-	3fbTKgT9eymcNXmmrB0XD33z+N8kduDdo8xvuNUKl/J2H7YQ4a63Yce9Zq3yKV1PCrw=
-X-Gm-Gg: AZFdTZdapUZF/LEl5MUuY/77K1G88fm6QUww/dz4pNdrValnIR/SvPWlht8mLqNUQCw
-	fFz8Ad6wFxdxuGxYNQNVie3MIeiYCC/wdnOUUtVR3EWZ/g9aiFoHkdX8ESuUpU+7kL6LxQbrWFK
-	CjhdA/+QE1VViU3J0vsqG5KiovV5PgC5OQsvB9sXAap3OMQIfr2XdEiwKkY552PoF3TTANY7nFa
-	ZiAmFNHHrOZLCos4HPxkYNa0ou4poxu4PuTANxzzMwnuT1ji754iDMVFveYJtmkROoTvZT4h20N
-	VFdWuYOgEwBM2LcYtF3FrAEC6Bawi3nASJEIaIEGg8CeXAvKPO5eVBJW4tgSaGYN3y/2TH/Xo2B
-	JTCJDlyN00mgs2VlL+KLDZ2OalTyx3Wf45fK2mDk2lfIaa0VnjsovzdZ0Rje1nBURe5B2Y/nl4s
-	eRIz5VaHkWib4iA/wgL1oAvB0IAH1VPjCYAAlfYtpM7mGW9g19/mTfsQxJ3v7NQbR/a/THCYvKp
-	5NJoLuQJi9qoNGi1f/YVcf8Sj3PdPEea4Ag4+w0bUWXYhp0H9RNKrrKzAdY9CQ94AcoNIpfgqTf
-	whaR2W/ok2N0Ib/FrhB9kIggAKIQhbbD16OljDef5RW8/SX4DIdLTiEPLqoO4ROeKFipK+VGUun
-	tjgv1wci/kffKGfjrZvxYacWrTgmhQqtN9TD/GK8vFcBEUJaHAsx6R7JCdIpv63gZLhWKbVVC0m
-	6xFYQU8iZvSPlglIn5ElGyqcbaJh8JWaMobzaA/vJ8v74PCs2P6OoiXb25FdYdgQGOAWyxJyWTO
-	mLuVZ89/wwlo2xBz1y9KNA=
-X-Received: by 2002:a05:690c:9986:b0:8b4:c8f1:666f with SMTP id 00721157ae682-8b52047a8a1mr106267807b3.17.1795929395170;
-        Sat, 28 Nov 2026 21:16:35 -0800 (PST)
-Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5203325adsm114089737b3.37.2026.11.28.21.16.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 21:16:33 -0800 (PST)
-Date: Sat, 28 Nov 2026 21:16:29 -0800
-From: Chris Down <chris@chrisdown.name>
-To: "Harry Yoo (Meta)" <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Suren Baghdasaryan <surenb@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>,
-	Roman Gushchin <roman.gushchin@linux.dev>, Hao Li <hao.li@linux.dev>,
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>,
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>,
-	Matthew Wilcox <willy@infradead.org>, linux-fsdevel@vger.kernel.org,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org,
-	Kees Cook <kees@kernel.org>, David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
-	linux-security-module@vger.kernel.org, Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Eric Dumazet <edumazet@kernel.org>, maple-tree@lists.infradead.org,
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-	Jason Xing <kerneljasonxing@gmail.com>,
-	Willem de Bruijn <willemb@google.com>, Mina Almasry <almasrymina@google.com>,
-	=?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org, Niklas Schnelle <schnelle@linux.ibm.com>,
-	Matthew Rosato <mjrosato@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, iommu@lists.linux.dev,
-	linux-s390@vger.kernel.org, linux-sunxi@lists.linux.dev,
-	linux-um@lists.infradead.org, cgroups@vger.kernel.org
-Subject: Re: [PATCH slab/for-next v2 00/14] mm/slab: mandate SLAB_MAY_ACCOUNT
-	for __GFP_ACCOUNT allocations to avoid wasting memory for slab metadata
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
-Message-ID: <awu1LR649K_1PMrJ@chrisdown.name>
+	by smtp.kernel.org (Postfix) with ESMTPS id 4F8B71F00899;
+	Sun, 29 Nov 2026 05:38:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795930721;
+	bh=/GSd5sYbZBMRWy5521eiSHCiqv3Csr6co0jP6ue7xdg=;
+	h=From:Date:Subject:In-Reply-To:References:To:Cc:Reply-To;
+	b=bug9U7tN/R1Afbv4PknJM0Aloc20wPzFXJBIe/5mugNvH7R888N0jdJlQ06kyBpo0
+	 Kjs+zgUYXbohKnXzHfwUKBA22dKP/YkFHUBqm4gKXgCcWyiSjrsjb4ZMR0iNYOUtMh
+	 weYs8W7QxRCjchrObRzo9KaiKeDucfYXSkrEqfcZ8ScJ1p0QJAChG8zF560N5yTJ94
+	 TmLr+nK8MO0reHXLonUlW/nTd+G3lvJjelcTnUkwQAdzPvPgf1KFvkY4ZLbVFf9teK
+	 9MZDm1NGidN4aNYghAmOpInyTSuW6w7PvsVFnBS4Q+sfQj6J0mbGQN2DH6gB0oGmn9
+	 pjL+hz+o32Krg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A5F8D4E349;
+	Sun, 29 Nov 2026 05:38:24 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sun, 29 Nov 2026 05:31:12 +0000
+Subject: [PATCH 6.6.y] fs: don't silently unmount busy mounts
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -148,38 +83,310 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261129-mount-66-v1-1-1ae5787f1784@certik.com>
+X-B4-Tracking: v=1; b=H4sIAJ+4C2sC/zWMQQ7CIBAAv9Ls2a0FIo1+xXgAulqMgmGp0TT9u
+ 2DT40wmMwNT8sRwamZI9PbsYyggdg240YQboR8Kg+ykFkIe8RmnkFFrJKU6Iw+96g1ByV+Jrv7
+ zX51Bt7r9wmXVPNk7uVw3NbSGCW0ywY1VMYUhx/jA6vfbHpblB6uDxCecAAAA
+X-Change-ID: 20261129-mount-66-e330a25737ae
+In-Reply-To: <2026101215-sniff-providing-9de9@gregkh>
+References: <2026101215-sniff-providing-9de9@gregkh>
+To: stable@vger.kernel.org
+Cc: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795930271; l=10224;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=qwF5ppMxWNAE3e6Kc+gHQZ+nJXyuT4Md0eHstMnp6Yw=;
+ b=bLXY6EJNSaPUKg1uNa9bz+WtRAUoZ24az6irufwKzoXKdA+fk1FlK2wfh9qBTCuGtHbI1lN/B
+ rAedl/HnoYQAx+5u+y12lk1u/14xQ4Wj5CX+47mmGwyApJoKZY6I+9x
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-Hi Harry,
+From: Christian Brauner <brauner@kernel.org>
 
-Harry Yoo (Meta) writes:
->While I tried to make sure the sweep is exhaustive, there can be a
->missing conversion. However that is not a correctness problem:
->the objects are just no longer charged to memcgs. Patch 13 adds
->VM_WARN_ON_ONCE in __memcg_slab_post_alloc_hook() to catch such a
->missing conversion.
+commit 6857e209015f95be7a8f19a9cd5dac345b9b9859 upstream.
 
-This series looks good, thank you. But in terms of documentation, I
-think we are a little bit light on where the SLAB_MAY_ACCOUNT
-requirement is written down. Right now it's only written next to
-SLAB_MAY_ACCOUNT in slab.h, but with that it's likely that people
-adding __GFP_ACCOUNT won't see it. Could you also perhaps put it in
-the __GFP_ACCOUNT comment in gfp_types.h and in
-Documentation/core-api/memory-allocation.rst, which both still describe
-__GFP_ACCOUNT as enough on its own? The comment above kmem_cache_charge()
-also still says that only KMALLOC_NORMAL objects are skipped, so that
-could be fixed in patch 14 as well.
+The propagate_mount_busy() helper exists to decide whether a synchronous
+can suceed. It does that by looking at the copies of the victims in the
+mounts its parent propagates to. One of those functions from propagation
+hell.
 
-I wouldn't block on that, but it would be good to improve this. I've
-looked through these and am happy with them, and have tested where
-possible so you can add:
+It skips a copy that has child mounts except for the case of a single
+child mount covering the copy's root. That algorithm used to be exact.
+It isn't anymore.
 
-Reviewed-by: Chris Down <chris@chrisdown.name>
+Originally only childless copies were unmounted during propagation.
+And 1064f874abc0 ("mnt: Tuck mounts under others instead of creating
+shadow/side mounts.") ended up adding covered mounts to both sides in
+one go.
 
-For patches 1, 13 and 14:
+Along came 99b19d16471e ("mnt: In propgate_umount handle visiting mounts
+in any order") and that started to unmount more than before:
 
-Tested-by: Chris Down <chris@chrisdown.name>
+[1]: A copy of a mount is unmounted when each of its children is either
+     its overmount or a copy of the victim itself. In the former case
+     the overmount gets reparented. In the latter case the copy of the
+     victim will end up being unmounted.
 
-Chris
+So propagate_umount() ended up being rewritten without adjusting
+propagate_mount_busy(). And currently propagate_mount_busy() doesn't
+look at copies of the victim that have two or more children nor a single
+child that is not the overmount.
+
+So any such copy in [1] is not checked for
+references. The result is that a synchronous unmount succeeds, pulling
+out a mount that is still in use.
+
+A container can run into this with its own mounts. The host shares a
+tree with the container and the host has a mount in that tree:
+
+  mount -t tmpfs none /mnt
+  mount --make-shared /mnt
+  mount -t tmpfs none /mnt/a
+
+The container's /mnt is a slave copy of the host mount. The container
+now takes a detached copy of the tree and mounts that copy beneath its
+propagated copy of /mnt/a and keeps the file descriptor to the tree
+open:
+
+  unshare -m --propagation unchanged
+  mount --make-rslave /
+  fd = open_tree(AT_FDCWD, "/mnt", OPEN_TREE_CLONE | AT_RECURSIVE)
+  move_mount(fd, "", AT_FDCWD, "/mnt/a", MOVE_MOUNT_BENEATH)
+
+  grep /mnt /proc/self/mountinfo
+  775 355 ... /mnt ...     master:646
+  777 775 ... /mnt/a ...   master:646
+  776 777 ... /mnt/a ...   master:647
+  778 777 ... /mnt/a/a ... master:647
+
+The now attached tree (777) is now mounted beneath the container's copy
+of /mnt/a. That's also where the host mount sits (as seen from the host
+mount namespace). So the propagated copy (776) of the host's mount is on
+top of its root and the copy of that (778) is inside it. Now the host
+runs:
+
+  umount /mnt/a
+
+and it succeeds. The moved tree tree and the copy inside of it are gone
+from the container. Now only the propagated copy is left and it got
+reparented to where it was before:
+
+  grep /mnt /proc/self/mountinfo
+  775 355 ... /mnt ... master:646
+  776 775 ... /mnt/a ...
+
+But the file descriptor still refers to the moved tree. So a synchronous
+umount detached a mount that is still in use.
+
+Teach propagate_mount_busy() the same checks that propagate_umount()
+does. It now checks for a single victim mount without children
+for which it can assume that MNT_LOCKED is cleared on every copy like
+propagate_umount() does. The copies form chains. IOW, when a copy itself
+receives propagation from the victim's parent then the mount at the same
+mountpoint inside that copy is a copy as well. Whether a mount receives
+propagation from the victim's can simply be checked by walking its
+masters. Walk each chain once from its top so we are sure that nested
+copies stay linear. Check every reference once of every copy that gets
+unmounted.
+
+Link: https://patch.msgid.link/20260923-work-mount-fixes-v1-5-f424cf8d3242@kernel.org
+Fixes: 99b19d16471e ("mnt: In propgate_umount handle visiting mounts in any order")
+Cc: stable@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ adapted to 6.6.y: identify overmounts by their root mountpoint ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+6.6 has no m->overmount, so this follows the 6.12.y backport
+97c9ca40b67e: overmounts are found by comparing the child's mountpoint
+with the parent's root, the refcount check counts the allowed children
+that pin the parent, and the now unused find_topper() goes away. I
+also dropped the comment lines that name trim_one(), trim_ancestors(),
+handle_locked() and Documentation/filesystems/propagate_umount.txt,
+since 6.6 has none of them.
+
+Tested on v6.6.163: W=1 build of fs/pnode.o, base vs patched, no new
+warnings. In a KVM guest, the existing mount propagation selftest fails
+its busy-copy check on base and passes with the patch. A manual test
+with a shared peer showed umount refused while a file on the peer was
+open, and propagated once it was closed. Only the single-peer case was
+exercised.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+---
+ fs/pnode.c | 117 ++++++++++++++++++++++++++++++++++++++++++++-----------------
+ 1 file changed, 85 insertions(+), 32 deletions(-)
+
+diff --git a/fs/pnode.c b/fs/pnode.c
+index e4d0340393d5..daf19052d60f 100644
+--- a/fs/pnode.c
++++ b/fs/pnode.c
+@@ -331,21 +331,6 @@ int propagate_mnt(struct mount *dest_mnt, struct mountpoint *dest_mp,
+ 	return ret;
+ }
+ 
+-static struct mount *find_topper(struct mount *mnt)
+-{
+-	/* If there is exactly one mount covering mnt completely return it. */
+-	struct mount *child;
+-
+-	if (!list_is_singular(&mnt->mnt_mounts))
+-		return NULL;
+-
+-	child = list_first_entry(&mnt->mnt_mounts, struct mount, mnt_child);
+-	if (child->mnt_mountpoint != mnt->mnt.mnt_root)
+-		return NULL;
+-
+-	return child;
+-}
+-
+ /*
+  * return true if the refcount is greater than count
+  */
+@@ -394,20 +379,95 @@ bool propagation_would_overmount(const struct mount *from,
+ 	return false;
+ }
+ 
++/* Does @m receive propagation from @parent? */
++static bool receives_from(struct mount *m, struct mount *parent)
++{
++	if (m == parent)
++		return false;
++	for (; m; m = m->mnt_master)
++		if (m == parent || peers(m, parent))
++			return true;
++	return false;
++}
++
++/*
++ * Does @m receive propagation from the victim's parent as well? If so, then
++ * the mount at the victim's mountpoint inside of @m is a umount candidate as
++ * well. So it's the next candidate in the chain. Otherwise the chain ends at
++ * @m.
++ */
++static struct mount *next_candidate(struct mount *m, struct mount *victim)
++{
++	if (!receives_from(m, victim->mnt_parent))
++		return NULL;
++	return __lookup_mnt(&m->mnt, victim->mnt_mountpoint);
++}
++
++/*
++ * Would propagate_umount() pull out a mount of the chain of candidates that
++ * starts at @c, and does that mount have references beyond its own?
++ *
++ * A copy of the victim gets unmounted when each of its children is
++ * the next candidate in the chain or its overmount, unless the next
++ * unmount candidate is not its overmount and some unmount candidate further
++ * down has a child outside the chain.
++ */
++static bool chain_busy(struct mount *c, struct mount *victim)
++{
++	struct mount *m, *n, *next, *deepest = NULL;
++	bool above;
++
++	/* the deepest candidate with a child outside the chain */
++	for (m = c; m; m = next) {
++		next = next_candidate(m, victim);
++		list_for_each_entry(n, &m->mnt_mounts, mnt_child) {
++			if (n != next && n != victim) {
++				deepest = m;
++				break;
++			}
++		}
++	}
++
++	above = deepest != NULL;	/* @deepest is at or below @m */
++	for (m = c; m; m = next) {
++		bool goes = true;
++		int count = 1;
++
++		next = next_candidate(m, victim);
++		list_for_each_entry(n, &m->mnt_mounts, mnt_child) {
++			if (n != next && n->mnt_mountpoint != m->mnt.mnt_root &&
++			    n != victim) {
++				goes = false;
++				break;
++			}
++			count++;
++		}
++		if (goes && next && next->mnt_mountpoint != m->mnt.mnt_root &&
++		    above && m != deepest)
++			goes = false;
++		if (m == deepest)
++			above = false;
++		if (goes && do_refcount_check(m, count))
++			return true;
++	}
++	return false;
++}
++
+ /*
+  * check if the mount 'mnt' can be unmounted successfully.
+  * @mnt: the mount to be checked for unmount
+  * NOTE: unmounting 'mnt' would naturally propagate to all
+  * other mounts its parent propagates to.
+- * Check if any of these mounts that **do not have submounts**
+- * have more references than 'refcnt'. If so return busy.
++ * Check if any of the mounts that propagate_umount() would pull out
++ * along with it have more references than their own. If so return busy.
+  *
+  * vfsmount lock must be held for write
+  */
+ int propagate_mount_busy(struct mount *mnt, int refcnt)
+ {
+-	struct mount *m, *child, *topper;
+ 	struct mount *parent = mnt->mnt_parent;
++	struct dentry *mp = mnt->mnt_mountpoint;
++	struct mount *m;
+ 
+ 	if (mnt == parent)
+ 		return do_refcount_check(mnt, refcnt);
+@@ -420,23 +480,16 @@ int propagate_mount_busy(struct mount *mnt, int refcnt)
+ 	if (!list_empty(&mnt->mnt_mounts) || do_refcount_check(mnt, refcnt))
+ 		return 1;
+ 
++	/* the candidates are the mounts at @mp below the receivers */
+ 	for (m = propagation_next(parent, parent); m;
+-	     		m = propagation_next(m, parent)) {
+-		int count = 1;
+-		child = __lookup_mnt(&m->mnt, mnt->mnt_mountpoint);
+-		if (!child)
+-			continue;
++	     m = propagation_next(m, parent)) {
++		struct mount *c = __lookup_mnt(&m->mnt, mp);
+ 
+-		/* Is there exactly one mount on the child that covers
+-		 * it completely whose reference should be ignored?
+-		 */
+-		topper = find_topper(child);
+-		if (topper)
+-			count += 1;
+-		else if (!list_empty(&child->mnt_mounts))
++		/* each chain once, from its top: skip receivers that are candidates */
++		if (!c || (mnt_has_parent(m) && m->mnt_mountpoint == mp &&
++			   receives_from(m->mnt_parent, parent)))
+ 			continue;
+-
+-		if (do_refcount_check(child, count))
++		if (chain_busy(c, mnt))
+ 			return 1;
+ 	}
+ 	return 0;
+
+---
+base-commit: e2bb30811e063ce0db964484357973b855b06572
+change-id: 20261129-mount-66-e330a25737ae
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
+
