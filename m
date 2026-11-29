@@ -1,79 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795914273;
-	b=Tudu01bx4P9yLrYJrhMj+oAamsU18VN4OByJVkVRF6FDDWpNyFLX75WAjESimsY9r+j3
-	 Ib7U+pdBvUuH+q41W8q8Xx7SpOnCPW+OaNHUR99MdMWpUoyHiEMIM43qGTnTZVDWPbDE/
-	 NX7hVgH1tj+s3xhExeHc47FuuSVjDrmAjYM69ft1UBuKBVkYnOSv8nyoXJNX34lAPDKIq
-	 ibmroKWcpjJYpK2oqufVPE3IxO0ysR6EgDmQDRRjw4iHbEh5GL5BkNI+Vg4Kl3whx41+8
-	 f+xLDeIDW0DZssSxjel1w6JgyUxETrwu/mKNGPbHaWlCAhhN/FfMqks5uUZxZGBPDHQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795914273;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XW2aZb/JtG7+nMVoYaIbx+kHvttmjPrsyvZAx27g5LA=;
-	b=1W4/PAfuGvZuE9PCLvl7pFcKkTkjfzep0rnFZMKkA2+Zh4Fd4f/v/QOi0kk4u4g39vh4
-	 1yIkE7FtcqDnks8vxf/yjQt4LLdIbTuFBbAtQt2JeF8fNDcBNy6+AIplHJv2b6f0p0uDv
-	 d1ttFxNcBQQSULKN4fWfntYpnEewMgLFqOTBnIryWnfNP1ttrbSZM5Tc55UF48tiuUGrl
-	 BSEb/IdS4HvswCcQk2YqkiJhBrKPPo66bc+2VYSJku5GgGvCqwnVG1CaVilZlohjBU137
-	 TVCNEx3Nelf2TjiwZrEj13OC7nXShoWXoNZfGgGNP2nm5du+IvxeZxm5Pb56avAxdDw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GFa/LxXp";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE4A606A31C;
-	Sun, 29 Nov 2026 01:04:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFa/LxXp
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795914272;
-	b=NV/0nwbG1Tk6rs28GpE/twC84wnHZ1OyYjmGc6YNOJoRxIdTHp8W2ceVH8pWRuoxwumr
-	 FwPeNXo5RdsrEWVButAsP77vKkOqnpp70BSNfPkml6jR5WUkCg91SOZsMsEJ+b/o3emzL
-	 pQ0KXYq7QvUNPwpK995AH2z2sJQwXqwzWI1Z2NvjQhKnPBi9vvvdDi2Mcl2NcKu2Evs8G
-	 f81sv6kTWw9p/PRyEXGBHXfhjAUCx80bWGLXQpzkh5nRv08iFkP2AkDJJza9yt+OgLeNY
-	 1UZNlk+CRMTl5m7iTNI0NIIx8U+vTlJMLZiwr0gU7M55wfdfEWvhpTDV3vp3W80oHEw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795914272;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XW2aZb/JtG7+nMVoYaIbx+kHvttmjPrsyvZAx27g5LA=;
-	b=Wz8Bve9ZJ6gPNyrY6XegGoEHx6iQkHYTc+AHOkMqTuVThxECTdzPlS3NDbuB99xVir54
-	 uNtqCOnGh3lHtxB5xcffGnm1uRPJbXizfvKfdSg6iSrMFEhr9SipifemytvpL6At3WdhZ
-	 /Wg7FpqbQ7JVcGmmo5vlot0bij7fRemxtHoikJVzlPACSysyZG+qIOLw/1O2GKDgvzLbY
-	 GzUs2roglVzGzV9l+nUH564gJwuYE3IgVU3whvgY4e0hCO2huObSkrIfXIKJIahcajr05
-	 IVOS3YS8gS0RvIgNGcbUnW3BryND1vqHoGvlMQrnStZJc2D6gKDhNt/1uValB+QfVXA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795916465;
+	b=nHpD0NEDzzNjwvt0U/HH5clyluPhZK0qHMNkeOI41nF8nlCRd2GBbb8dLZFKB9zZpLH5
+	 r4LkLh1po4H1fjjMw/T1PP0ZjptCtdCMYJ9++mJxYuPkykAYNmeQiheDaiLymvd0rGEGj
+	 54sHOB9lSLsT1pEMxB7D2GUN6eTxv0LilxPvm6lo5c99izucGjO4myrPzYNeu30T6Nq1u
+	 yamuSysyTovVud+4fMLxYogN9RgNdwtGm8K3TEV/6FMNW88IAQERm37/jcq3rJ89ApdDn
+	 NqCeP8Ao+scLnlp6YYuUS8v97y4Agegp44MOpdwF4SXH0Zm+rT9HNHtoG4zFbcsRe+w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795916465;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=siIK00OFKZAieSP9W1E6xIqyTZ+EBK84xeBvPccINV8=;
+	b=K21gGB1n4tvR1f2xNpz8KRk96M1004brNgBR6GJd/INJQdyYlb+cg9Wv1/V+Zh+3NIS7
+	 AsMbdA6tfDNOObSZUiqt+tGqUTpyeM1EP2s4IladolBMUnqq10N295tpAwUlgoLr8qYev
+	 IpvRqM2/RPxir/OKxa3wo0pWhu5lwwfMbG73K6jVE7QkTaqf0ReZcLA+cUc1bRcbnh57a
+	 Vvcb890e4k0NE4Gi37UfP20GSG2bc2HQ/ouN5gmCAg7DQJ6b8HPcrBxv6jUdJ/33aAx2W
+	 SEOxR5+MO1J4vi+3Jon8sHwFYAIHz2RBO3OPUiikPfBoRBEaIWfLABCQsEeHBb1Hc7g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cysdU2IJ;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A2DD51F000C1;
-	Sun, 29 Nov 2026 01:04:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795914272;
-	bh=XW2aZb/JtG7+nMVoYaIbx+kHvttmjPrsyvZAx27g5LA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=GFa/LxXpq8AAXCw+f8H2AYx8n2caq92ZcKSKLqYQbR5p3boXj7D3/1yiQxHIEh7z6
-	 gU0ENMUHudyDvNSn0zD36EQikb4NvBHlyYCiz+5yi6BfMaBphYgAZ5+aVXfBd8rd4/
-	 kVC4ocClDZD98hWZq1X7C7OUPS3yCf7415lvrBon3xIA/hEwmzVM4licNKyA0g0ZLb
-	 NQGaK/p+/0zWCrbM8oFdl3vuyPjFcIQ4o0KjE2lDDXmXrb2C5E8AOXsAYnS8jM47r2
-	 wfddJ4SCBdwEHdb2+NzBSI19Qoy/x0H+TA5cdL6/LuHaNId1KInl70ohDexnIqCYh1
-	 hNVvHppEB3Oeg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F3AFD4E2DD;
-	Sun, 29 Nov 2026 01:04:30 +0000 (UTC)
-From: MacchaCat via B4 Relay <devnull+macchacat.pm.me@kernel.org>
-Date: Sun, 29 Nov 2026 10:02:18 +0900
-Subject: [PATCH RFC] configfs: don't lock the root inode in
- configfs_depend_item_unlocked()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDDF5606A323
+	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 01:41:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDDF5606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cysdU2IJ
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55c48582654so103952941cf.0
+        for <linux-fsdevel@vger.kernel.org>; Sat, 28 Nov 2026 17:41:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795916464; x=1796521264; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=siIK00OFKZAieSP9W1E6xIqyTZ+EBK84xeBvPccINV8=;
+        b=cysdU2IJKQTgbuyyh22Hx9/bWnU7qiZhbx+ZmPrKlWqbuZC2lhPgI/7RT7G0W1Juw9
+         WaHMgClec8lyd315JlgroOCo1sKzrgldR30IJ+Amj+R4vgFmW5vIPtoUMAK/mXYssFth
+         Nq6kQ+YWxZCb1k/FC3XiPaTcA7mEKtekfOfiDTg3gy9ZjwG0w0L0WxGisna1crqK4Ii/
+         wXlCyZrP1it4ghHslcZZCZNX1hCYE7WsWEpxX7jtMWKmRrAyscDCAewxCv+GWfjCafDF
+         8Op9zgSmIMjHP8vyVEHLA+ZaDLZ5MtRngJvGPTmhxLX6Nbc0E5wdbvz0paK5LseEtKIc
+         ed1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795916464; x=1796521264;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=siIK00OFKZAieSP9W1E6xIqyTZ+EBK84xeBvPccINV8=;
+        b=cnDPta35YaJkD2ZV+pnUlF83LTxd6F85o5s2VONb7woBvLsofxAjVPIqS09VXGirNZ
+         j7f3rIPSFr1spmeeTEVbWNLODUaMLjrV9OxuJ+kNm/QQQlPQpTr8HJNXrJT3/p1PlIAX
+         MTDJhRCEMvlmX54JCrqsh4hbVfHy0UXiAlW+BYwx4MXoPsuMd7nXJb9zpg0kbNABQ5Kw
+         rf6tejEA7DR+A0Kh1ezyAyA4uU3gMF/KFu9GyXhkYqz5i+/RQiGTNeWf7yzzL2rCmHvY
+         YBn8fRZLa7iqe9VKo3jLevlemqPr0xg/QdIND8tcoLERAvI/gN5bLnr4B5njPEQ4RRk0
+         RVAw==
+X-Forwarded-Encrypted: i=1; AL+hErF2Hs1mXbJiNfkV3v6QaNTbRkxlEYURUUO7GaFdLpPgrNTcx5UQYvm5qknJsXAOXpK11+zjjS2jySIjY3U0@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZwVS+77Wl49Tb5Fx7o/I1TdRtfMgugCZb9rwL7H9WOqwzLI7r
+	A9ta1rWxo/Br4oJ1+dbR+MJACQfI8f/6JAK5pjTBxDynwU/Jv+x2Rxw5
+X-Gm-Gg: AZFdTZcV8PEErsYzkPqTWwBYzPI6BpdlkrqD0IoIol2W69CypLkuBaGkj2gNFcaqEDZ
+	Q8CsC04Sl5u/Y+EE1F7XtTbQp+V0NLQIMcX4AC2gxP5jLjoKMEco1bGQD0o8c8L+EiIFzAyrik6
+	vyEfKio67AmX512vLLvGT4GTAYYgJnoUYV2OX8x91cy7zYceNiSHCEJzOzUoxtR4Jl9do2s/2J7
+	A3hWyvgnG7e6w79D2UYYsQl8aL86UyFKDGYjq9tvMIQ17TnUBYK6tCZSIV2qgeJeFB4neDVYmhs
+	iN9VXz6eU2QHPaIOgENXvFuEbrlJyHLB/hnO8i+JVEtuW8TTr7WtsOvIe/tl9s2fT9rUWFxq000
+	aGAYxBBlGp7HwnsCIRwJK366MrvUDZcdvNtUJyQabfRZ7tGYVqwZt2wPrfafk8Zi+6mNLcimMDS
+	4uRjAxqc7Sj9dNjAUAuWytptSSmOZ59AIUd9S67unARPSaTx+ds+RoQWfOyloM1baoi2wAuTJ4t
+	xJ4bS2V51+goggOqIkuC6rwb7NvoQqOhgam5ac0dyMkjlrG1TfPDzb/a4zIpzi+sXDhnTvBNPwM
+	FbR+3dq4UbnogteLilUEBIR1/GxecRuFngHKU/61xxtkHxEhRLzMXiyM0XeurzxKs/K24cqRX1/
+	IeXJl
+X-Received: by 2002:a05:622a:64f:b0:536:c00a:b7a2 with SMTP id d75a77b69052e-55d76ae7fbcmr557907181cf.46.1795916463766;
+        Sat, 28 Nov 2026 17:41:03 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d784517casm243533161cf.3.2026.11.28.17.41.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 17:41:03 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: Kees Cook <kees@kernel.org>,
+	Christian Brauner <brauner@kernel.org>
+Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <cel@kernel.org>,
+	Alexander Aring <alex.aring@gmail.com>,
+	linux-api@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Nikolai Dokutovich <ndokutovich@gmail.com>
+Subject: [PATCH] uapi/fcntl: fix the syscall name in the AT_EXECVE_CHECK comment
+Date: Sun, 29 Nov 2026 04:41:01 +0300
+Message-ID: <20261129014101.57272-1-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -83,400 +102,35 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-configfs-depend-root-lock-v1-1-92d4b678e372@pm.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCMBAAv1L27IIJGKpXwQd4FQ9tdreuSrYkt
- QilfzfqcQZmFiiclQscmgUyz1rUUgW3aSDeujQwKlUGv/XBOb/HaEl0kILEIyfCbDbh0+IDd6H
- tWwoSPAnUfsws+v69L3A+HeH6l+XV3zlO3yus6wd0fLc7ggAAAA==
-X-Change-ID: 20261129-configfs-depend-root-lock-568b8d6f62df
-To: Breno Leitao <leitao@debian.org>
-Cc: Andreas Hindborg <a.hindborg@kernel.org>, 
- Slawomir Stepien <sst@poczta.fm>, William Chuang <founder@logarcheon.com>, 
- Roy <rongh7426@gmail.com>, linux-fsdevel@vger.kernel.org, 
- linux-usb@vger.kernel.org, target-devel@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- syzbot+8c0a48f6c8357c9da819@syzkaller.appspotmail.com, 
- MacchaCat <macchacat@pm.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795914137; l=15953;
- i=macchacat@pm.me; s=arch214; h=from:subject:message-id;
- bh=vwMbShwMn+8OeRKt7R+AmNhD9hamfrwWANON68dhiS8=;
- b=Z84VnHNf/jGM8E+SxQAibjFbJaivN0mCWL1uGPLxqmEHpFIdGqD04p8UQopZsrEcyDHGbfJX5
- tIZ0sv8B9VBAEAQwTommWThyO8wMG80RW7l0dElbIUwqtubmqMoKFYp
-X-Developer-Key: i=macchacat@pm.me; a=ed25519;
- pk=r6NpNWPLq1yPUwtaO/MpNl2rZY3S0JrA2xPu9HXWuac=
-X-Endpoint-Received: by B4 Relay for macchacat@pm.me/arch214 with
- auth_id=1683
-X-Original-From: MacchaCat <macchacat@pm.me>
-Reply-To: macchacat@pm.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: MacchaCat <macchacat@pm.me>
+The comment calls AT_EXECVE_CHECK a flag for execveat2(2), but no
+execveat2(2) system call exists.  The flag belongs to execveat(2): the
+commit that added it is titled "exec: Add a new AT_EXECVE_CHECK flag to
+execveat(2)" (a5874fde3c08), and fs/exec.c, security/ and samples/ all
+name execveat(2).
 
-configfs_depend_item_unlocked() is meant to be called from configfs
-callbacks. Directory operation callbacks such as ->make_group() run
-with a directory inode locked by the VFS. When the target item lives in
-another subsystem, configfs_depend_item_unlocked() additionally locks
-the configfs root inode, so that the target subsystem cannot be
-unregistered while it is looked up and the dependency is taken.
+The header is installed for userspace, so a wrong name sends readers
+looking for a system call that is not there.
 
-From such a callback, that nests the root inode lock inside a directory
-inode lock. A rename() whose two parent directories are the configfs
-root and a directory below it nests them the other way round:
-lock_rename() locks both parents before the last components are looked
-up and before vfs_rename() gets to fail, and lock_two_directories()
-locks the ancestor first. f_tcm runs into this on mkdir of
-target/usb_gadget/<wwn>/tpgt_N: configfs_mkdir() calls the
-->make_group() callback, target_fabric_make_tpg(), with the VFS still
-holding the <wwn> directory lock, and its usbg_make_tpg() depends on the
-tcm function instance under usb_gadget/:
-
-  mkdir(.../naa.X/tpgt_1)                rename(".../config/a",
-                                                ".../naa.X/a")
-  inode_lock(naa.X)        [VFS]
-                                         lock_two_directories()
-                                           inode_lock(root)
-                                           inode_lock(naa.X)
-  usbg_make_tpg()
-    configfs_depend_item_unlocked()
-      inode_lock(root)
-
-Sashiko pointed this inversion out in review, and William Chuang
-reproduced the hang: one process looping over mkdir/rmdir of tpgt_1 and
-another looping over rename() attempts like the one above (the source
-does not even exist) both hang within about a second. Giving the root
-inode its own lockdep class makes lockdep stop reporting the cycle, but
-the deadlock is still there. With that class split applied, the same
-two loops stop after the first mkdir of tpgt_1, lockdep reports
-nothing, and only the hung task detector notices:
-
-  INFO: task rename_vs_mkdir:92 blocked for more than 30 seconds.
-   down_write+0x1ae/0x1e0
-   configfs_depend_item_unlocked+0xd8/0x5c0
-   usbg_make_tpg+0x1f5/0x650
-   target_fabric_make_tpg+0xa6/0x7f0
-   configfs_mkdir+0x4ea/0xfe0
-   vfs_mkdir+0x2b7/0x920
-  INFO: task rename_vs_mkdir:93 blocked for more than 30 seconds.
-   down_write_nested+0x1bd/0x1f0
-   lock_two_directories+0x186/0x330
-   __start_renaming+0xff/0x4e0
-   filename_renameat2+0x5bf/0x920
-
-The root inode lock is not needed for what it protects here.
-Subsystem directories are added to and removed from the root's
-s_children under configfs_dirent_lock. A subsystem's dirent carries
-CONFIGFS_USET_CREATING until configfs_register_subsystem() has attached
-it, and configfs_unregister_subsystem() marks the subsystem's fragment
-dead before it takes the root inode lock, and later gives the dirent
-CONFIGFS_USET_DROPPING in configfs_detach_prep() under
-configfs_dirent_lock. So look the target subsystem up, check that it is
-neither being registered nor being unregistered, and take the
-dependency, all in one configfs_dirent_lock section, and don't take the
-root inode lock at all.
-
-The one s_type update of a subsystem dirent that was only covered by
-the root inode lock, setting CONFIGFS_USET_DIR in
-configfs_attach_group(), happens after the dirent is already on the
-root's s_children, so move it under configfs_dirent_lock too. frag_dead
-is now read without frag_sem here, so write it with WRITE_ONCE() in
-configfs_unregister_subsystem().
-
-A depend that used to wait for a concurrent register of the target
-subsystem now fails with -ENOENT while the subsystem is not on the
-root's s_children yet or still marked CONFIGFS_USET_CREATING; once
-configfs_dir_set_ready() has cleared that, it goes on to the usual scan
-for the target. One that races with unregister fails with -ENOENT once
-it observes the fragment marked dead or the dirent marked
-CONFIGFS_USET_DROPPING. As before, unregister marks the fragment dead
-before it takes the root inode lock.
-configfs_unregister_subsystem() still does not look at
-s_dependent_count; that is unchanged.
-
-The same-subsystem case and configfs_depend_item() are unchanged.
-
-Claude Opus 5.5 (Claude Code) was used to analyse the problem and to
-write the code, this changelog and the test programs. The result was
-reviewed by me and cross-checked with GPT-6.2-Sol and Gemini 4 Carbon.
-
-Fixes: d79d75b5c518 ("fs: configfs: Add unlocked version of configfs_depend_item()")
-Reported-by: William Chuang <founder@logarcheon.com>
-Closes: https://lore.kernel.org/all/20261117150358.8149-1-founder@logarcheon.com/
-Reported-by: syzbot+8c0a48f6c8357c9da819@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=8c0a48f6c8357c9da819
-Signed-off-by: MacchaCat <macchacat@pm.me>
+Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 ---
-RFC because it changes how a cross-subsystem depend synchronizes with
-subsystem (un)registration, and because of the lockdep-class commit
-below.
+ include/uapi/linux/fcntl.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Breno: "configfs: give the root inode its own lockdep class"
-(https://patch.msgid.link/20261022134443.1122318-2-sst@poczta.fm) is
-queued in configfs-next. Its changelog says that no holder of the root
-inode lock waits for a directory inode lock held by a depend caller;
-for the rename path above, though, lock_two_directories() can hold the
-root inode lock while waiting for the descendant's inode lock, and with
-the class split applied lockdep no longer reports that hang. With this
-patch the root inode lock is no longer taken under a directory inode
-lock on this path, so the class split is not needed for it either. If
-this approach looks right, would you consider dropping the queued class
-split? I tested this patch both on configfs-next and on configfs-next
-with that commit reverted, with the same pass/fail results.
-
-Testing (QEMU/KVM via virtme-ng, x86_64, PROVE_LOCKING + KASAN + hung
-task detector at 30s). "Without the patch" is mainline 946d9ed1aa02 and
-next-20261127; "with" is configfs-next 2e0fad9d2eae plus this patch:
-- 60s loop of mkdir/rmdir of target/usb_gadget/naa.X/tpgt_1 against a
-  loop of rename("/sys/kernel/config/nonexistent",
-  ".../naa.X/nonexistent"): without the patch both loops stop (on
-  mainline after 5 successful mkdirs, within the first second; on
-  next-20261127 after the first one) and the hung task detector fires
-  twice; with the patch, 5616 successful mkdirs and 17070 rename()
-  calls (5328 and 21653 with the class split reverted), no lockdep,
-  hung task or KASAN reports. rmdir of functions/tcm.usb0 still fails
-  with -EBUSY while tpgt_1 exists, and succeeds after it is removed.
-- syzbot C reproducers for 8c0a48f6c8357c9da819 (uvc_func_allow_link)
-  and 300213c2b5b55c0244f4 (uvcg_extension_bm_controls_store): lockdep
-  report on mainline, none with the patch (also with the class commit
-  reverted). I did not add tags for the latter, since usb-next already
-  breaks that cycle on the UVC side with commit a3f3e1390f47 ("usb:
-  gadget: uvc: remove su_mutex from configfs _show/_store callbacks",
-  https://patch.msgid.link/20261119161742.758715-1-timo.joannin@gmail.com).
-- tools/testing/selftests/filesystems/configfs: 25/25.
-- Not tested: a depend racing with configfs_register_subsystem() or
-  configfs_unregister_subsystem() of the target subsystem.
-
-Not in this patch, but found while looking at this:
-- configfs_depend_item() takes the root inode lock the same way, and at
-  least vhost-scsi can call it with a mutex held that its ->make_group()
-  takes under a directory inode lock: vhost_scsi_set_endpoint() holds
-  vhost_scsi_mutex across target_depend_item(), and
-  vhost_scsi_make_tpg() takes vhost_scsi_mutex on mkdir of
-  target/vhost/<wwn>/tpgt_N with the <wwn> directory locked. Together
-  with an analogous rename() whose destination parent is
-  target/vhost/<wwn>, that looks like a three-task cycle. I have only
-  checked this by reading the code, not reproduced it. If this approach
-  is acceptable I can send the same change for configfs_depend_item() as
-  a follow-up.
-- configfs_depend_item_unlocked() still walks target->ci_group up to the
-  root without any lock, as before; and the comment in f_tcm's
-  usbg_make_tpg() about the root inode lock becomes stale with this
-  patch.
----
- fs/configfs/dir.c | 124 ++++++++++++++++++++++++++++++++----------------------
- 1 file changed, 74 insertions(+), 50 deletions(-)
-
-diff --git a/fs/configfs/dir.c b/fs/configfs/dir.c
-index c4f570686bd2..d9e08d5e02df 100644
---- a/fs/configfs/dir.c
-+++ b/fs/configfs/dir.c
-@@ -907,7 +907,9 @@ static int configfs_attach_group(struct config_item *item,
- 	ret = configfs_attach_item(item, dentry, frag);
- 	if (!ret) {
- 		sd = dentry->d_fsdata;
-+		spin_lock(&configfs_dirent_lock);
- 		sd->s_type |= CONFIGFS_USET_DIR;
-+		spin_unlock(&configfs_dirent_lock);
+diff --git a/include/uapi/linux/fcntl.h b/include/uapi/linux/fcntl.h
+index e43e3de3e9ee..faa63d0b60d2 100644
+--- a/include/uapi/linux/fcntl.h
++++ b/include/uapi/linux/fcntl.h
+@@ -187,7 +187,7 @@ struct delegation {
+ #define AT_HANDLE_MNT_ID_UNIQUE	0x001	/* Return the u64 unique mount ID. */
+ #define AT_HANDLE_CONNECTABLE	0x002	/* Request a connectable file handle */
  
- 		/*
- 		 * FYI, we're faking mkdir in populate_groups()
-@@ -1103,17 +1105,19 @@ static int configfs_depend_prep(struct configfs_dirent *sd,
- 	return ret;
- }
+-/* Flags for execveat2(2). */
++/* Flags for execveat(2). */
+ #define AT_EXECVE_CHECK		0x10000	/* Only perform a check if execution
+ 					   would be allowed. */
  
--static int configfs_do_depend_item(struct configfs_dirent *subsys_sd,
--				   struct config_item *target)
-+/* Caller must hold configfs_dirent_lock. */
-+static int __configfs_do_depend_item(struct configfs_dirent *subsys_sd,
-+				     struct config_item *target)
- {
- 	struct configfs_dirent *p;
- 	int ret;
- 
--	spin_lock(&configfs_dirent_lock);
-+	lockdep_assert_held(&configfs_dirent_lock);
-+
- 	/* Scan the tree, return 0 if found */
- 	ret = configfs_depend_prep(subsys_sd, target);
- 	if (ret)
--		goto out_unlock_dirent_lock;
-+		return ret;
- 
- 	/*
- 	 * We are sure that the item is not about to be removed by rmdir(), and
-@@ -1122,27 +1126,46 @@ static int configfs_do_depend_item(struct configfs_dirent *subsys_sd,
- 	p = target->ci_dentry->d_fsdata;
- 	p->s_dependent_count += 1;
- 
--out_unlock_dirent_lock:
-+	return 0;
-+}
-+
-+static int configfs_do_depend_item(struct configfs_dirent *subsys_sd,
-+				   struct config_item *target)
-+{
-+	int ret;
-+
-+	spin_lock(&configfs_dirent_lock);
-+	ret = __configfs_do_depend_item(subsys_sd, target);
- 	spin_unlock(&configfs_dirent_lock);
- 
- 	return ret;
- }
- 
--static inline struct configfs_dirent *
--configfs_find_subsys_dentry(struct configfs_dirent *root_sd,
--			    struct config_item *subsys_item)
-+static struct configfs_dirent *
-+__configfs_find_subsys_dentry(struct configfs_dirent *root_sd,
-+			      struct config_item *subsys_item)
- {
- 	struct configfs_dirent *p;
--	struct configfs_dirent *ret = NULL;
- 
--	spin_lock(&configfs_dirent_lock);
-+	lockdep_assert_held(&configfs_dirent_lock);
-+
- 	list_for_each_entry(p, &root_sd->s_children, s_sibling) {
- 		if (p->s_type & CONFIGFS_DIR &&
--		    p->s_element == subsys_item) {
--			ret = p;
--			break;
--		}
-+		    p->s_element == subsys_item)
-+			return p;
- 	}
-+
-+	return NULL;
-+}
-+
-+static struct configfs_dirent *
-+configfs_find_subsys_dentry(struct configfs_dirent *root_sd,
-+			    struct config_item *subsys_item)
-+{
-+	struct configfs_dirent *ret;
-+
-+	spin_lock(&configfs_dirent_lock);
-+	ret = __configfs_find_subsys_dentry(root_sd, subsys_item);
- 	spin_unlock(&configfs_dirent_lock);
- 
- 	return ret;
-@@ -1224,19 +1247,26 @@ EXPORT_SYMBOL(configfs_undepend_item);
- 
- /*
-  * caller_subsys is a caller's subsystem not target's. This is used to
-- * determine if we should lock root and check subsys or not. When we are
-- * in the same subsystem as our target there is no need to do locking as
-- * we know that subsys is valid and is not unregistered during this function
-- * as we are called from callback of one of his children and VFS holds a lock
-- * on some inode. Otherwise we have to lock our root to  ensure that target's
-- * subsystem it is not unregistered during this function.
-+ * determine if we have to check that the target's subsystem is still
-+ * registered. When we are in the same subsystem as our target there is no
-+ * need to, as we know that subsys is valid and is not unregistered during
-+ * this function as we are called from callback of one of his children and
-+ * VFS holds a lock on some inode.
-+ *
-+ * Otherwise the target's subsystem is looked up and the dependency is taken
-+ * in one configfs_dirent_lock section, so the subsystem cannot be unlinked
-+ * from the root in between. This must not take the root inode lock: the
-+ * caller may be a directory operation callback such as ->make_group(), which
-+ * runs with a directory inode locked by VFS, and a rename() between the root
-+ * and a directory below it locks the root inode first (see
-+ * lock_two_directories()), so that would be an ABBA deadlock.
-  */
- int configfs_depend_item_unlocked(struct configfs_subsystem *caller_subsys,
- 				  struct config_item *target)
- {
- 	struct configfs_subsystem *target_subsys;
-+	struct configfs_dirent *subsys_sd, *root_sd;
- 	struct config_group *root, *parent;
--	struct configfs_dirent *subsys_sd;
- 	int ret = -ENOENT;
- 
- 	/* Disallow this function for configfs root */
-@@ -1260,43 +1290,36 @@ int configfs_depend_item_unlocked(struct configfs_subsystem *caller_subsys,
- 		root = parent;
- 	} else {
- 		target_subsys = parent->cg_subsys;
--		/* Find a cofnigfs root as we may need it for locking */
-+		/* Find the configfs root to look the subsystem up from */
- 		for (root = parent; !configfs_is_root(&root->cg_item);
- 		     root = root->cg_item.ci_group)
- 			;
- 	}
- 
--	if (target_subsys != caller_subsys) {
--		/*
--		 * We are in other configfs subsystem, so we have to do
--		 * additional locking to prevent other subsystem from being
--		 * unregistered
--		 */
--		inode_lock(d_inode(root->cg_item.ci_dentry));
--
--		/*
--		 * As we are trying to depend item from other subsystem
--		 * we have to check if this subsystem is still registered
--		 */
--		subsys_sd = configfs_find_subsys_dentry(
--				root->cg_item.ci_dentry->d_fsdata,
--				&target_subsys->su_group.cg_item);
--		if (!subsys_sd)
--			goto out_root_unlock;
--	} else {
-+	if (target_subsys == caller_subsys) {
- 		subsys_sd = target_subsys->su_group.cg_item.ci_dentry->d_fsdata;
-+		return configfs_do_depend_item(subsys_sd, target);
- 	}
- 
--	/* Now we can execute core of depend item */
--	ret = configfs_do_depend_item(subsys_sd, target);
-+	/*
-+	 * The target is in another subsystem: check that it is still
-+	 * registered, and not being registered or unregistered, and take the
-+	 * dependency without dropping configfs_dirent_lock in between.
-+	 * configfs_unregister_subsystem() marks the subsystem's fragment dead
-+	 * before it takes the root inode lock, and the dirent
-+	 * CONFIGFS_USET_DROPPING later.
-+	 */
-+	root_sd = root->cg_item.ci_dentry->d_fsdata;
- 
--	if (target_subsys != caller_subsys)
--out_root_unlock:
--		/*
--		 * We were called from subsystem other than our target so we
--		 * took some locks so now it's time to release them
--		 */
--		inode_unlock(d_inode(root->cg_item.ci_dentry));
-+	spin_lock(&configfs_dirent_lock);
-+	subsys_sd = __configfs_find_subsys_dentry(root_sd,
-+						  &target_subsys->su_group.cg_item);
-+	if (subsys_sd &&
-+	    !(subsys_sd->s_type & (CONFIGFS_USET_CREATING |
-+				   CONFIGFS_USET_DROPPING)) &&
-+	    !READ_ONCE(subsys_sd->s_frag->frag_dead))
-+		ret = __configfs_do_depend_item(subsys_sd, target);
-+	spin_unlock(&configfs_dirent_lock);
- 
- 	return ret;
- }
-@@ -1963,7 +1986,8 @@ void configfs_unregister_subsystem(struct configfs_subsystem *subsys)
- 	}
- 
- 	down_write(&frag->frag_sem);
--	frag->frag_dead = true;
-+	/* Read locklessly by configfs_depend_item_unlocked() */
-+	WRITE_ONCE(frag->frag_dead, true);
- 	up_write(&frag->frag_sem);
- 
- 	inode_lock_nested(d_inode(root),
-
----
-base-commit: 2e0fad9d2eaec7d4ce24ecb087d7f58ed9ad57e2
-change-id: 20261129-configfs-depend-root-lock-568b8d6f62df
-
-Best regards,
---  
-MacchaCat <macchacat@pm.me>
-
+-- 
+2.43.0
 
