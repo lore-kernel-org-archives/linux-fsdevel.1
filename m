@@ -1,83 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795958631;
-	b=YfRoZIeUSrCRkJXpVcbh7AvSkGp4O1n8x4R6YiHJoklsDWHAS0l8vtyNzIPC4OYTOxCd
-	 D3IPp0Uq/goTM3PKsr9ENZWWJbFe2AJ5YheUXsvqL9M/oKPx8ZWisoMe0i0+MYFJqgZZz
-	 n1g0f0G8hLDQpupg4a/wROBoWaTm8sUIWagIwNYsSzKgv6k1/AR290VbOwaIFA/aosvri
-	 LjejvIGQXkfByMLihgCzEqTOKmq4hnJvPP3U5AC/WqYdpkIqRCvFTTXrFIGngJJxptTN3
-	 J3lHsIqOsMAVSPZWndqdipxzw0Bb8pttdYrdVFVL2sxRFAjg4jn4D3Gnp53uJJ0njhg==
+	t=1795960393;
+	b=A0pzOOP2Bt66X6g/C0lGkhTyxu9jgw99j2gMFzgopYBUHB4/a7OuWre+sEoIfJWz77zY
+	 8t4G8pmJb5TqNCqkPAb5Jyx/Fl+e1+nDYd/jvRJYQBhF31Y6PwZH4jo1n2cDtOPUyypZD
+	 lmzmEZaa7Iux6/lNKl7VW9k3ubEgcBnBMDJJXR0HlJMH6jPLvKPmquKeheyj/YkR+Z8Hz
+	 t0pRvGBMaO59fx8FQNeAtlfgBk9yvoH4VvXVJ+C1A/OJZv6Rx1CLdRtGxFInWHL2t44s7
+	 /ha4FbCbc/Nk5vbiIQKi4ysXa+1s5n9J+X4U+VqPM6uuWsUDfAMv87sLsluUrrodKlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795958631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795960393;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=UYyubKbkGKqhzIw6voszTOYbdoDf2fzW+U0HJ6tVmJE=;
-	b=s8iYUFIGrL11ba1FbIlmqNfTegG9TMK4HupxsiH4mRyb8gK20MtwW5FrL0p5YZPeJfEE
-	 Lo4+25DV34Upa4N4WZsoOTleAROMLOsnn+x8CDBjDxQE77f8muqLLY1kfXd3OZmo7a9OS
-	 Er419kDkF/1+Yy6a0w2M6Xu4U2v6+0ySe2oCIlbOuI8jloX3dUbkwJVrCuUGZWJQJ9sQn
-	 f+cjnb0KP5xc6WCT7Z4w18WY6C2GVOkWfw7R9Tc53um209qcFiAEBxjAc64E5H/tMWHxW
-	 XdehHHgoYmxbjv3VGJp+AnDG2fcrkS2skCTg3XKOp+u7zuNxq0Jww8ULzbiFB7uVR8Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Hd886ewhcIGblN5lqGEujwhE7FiCd/dwRdIaN1TtJ+U=;
+	b=Rg9nvUTAny94RjnSKRBB1mF/Y3sJSA9CsIl5ZeCpptMqfIYtcI6cELgEDneB1eux2wxN
+	 yj2JXM2WTalzYpUN8BwLqug6RKhdOlO5PzRDdZV6rx4CRSjleCLfu6R87Ucif3di1ejyg
+	 hJ3fmBlMneyEdgwV8z2pE5znrq8TS8z28Fzn0NkwVnju2sJ9sJn63ubkq93HYn3wOT7A0
+	 K2Nfiamwl0dKA4Nr1s6oWI9hV73fdF1efVWKCYS2FUxX2KQaaVdb3fYhdX+mbQibiAcHu
+	 EKSJcw9zFOnT7FGp1xgffNV7iju0hB1GWog4TgxOnXqYvK1VwqSimhVIl8e0a5kwbzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=01GDs+ZT;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=q+zaHmaY;
+	arc=none smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 699C9606A329
-	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 13:23:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 699C9606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EA49606A31C
+	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 13:53:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EA49606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=01GDs+ZT
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a3e706b5dfso5986864f8f.2
-        for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 05:23:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=q+zaHmaY
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94961d90b79so973810185a.3
+        for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 05:53:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795958629; x=1796563429; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=UYyubKbkGKqhzIw6voszTOYbdoDf2fzW+U0HJ6tVmJE=;
-        b=01GDs+ZTc3kDIrASsSG0zGqq6bC9w64t6d9euqyTBW0C/1CB5F+b/DIe00M3Ajfcm/
-         7us4WUCsqQOZfXJHgRQMgCod5J8V8f2EHSaBbcUTVqc0CVxZSQ/wOTHQRN/TC5v9czXJ
-         XGRpXEra/VkrYaS3fdk75qeECT1q1PJViNX/8JgNIYjmD/Btcsoj+is8JVr4MSXXITcI
-         gOhp5jxFAVVpqlf24Wd6k0fpC5SGvGXbmsA/F2pWnQA5GO0b2J3N6xd9QVcu7fqxY6pQ
-         qvZyMBKfTZmUWsCZXGL42km96SjmkO7WuQdyJjkP1mnuSB94ieKwuPA1/PdyImyxBu3M
-         j2dw==
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1795960391; x=1796565191; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Hd886ewhcIGblN5lqGEujwhE7FiCd/dwRdIaN1TtJ+U=;
+        b=q+zaHmaYUIMPtW3upcg7wmbfS3lVAmL1L1FI1nfth92IjE7ffPBvAAlvpqjQH1tf2w
+         7r68uLKyeoJR4z7aOfdlrkjv6lFUyXmBsFzQJ3KI1vh4vy/mapekVHV3YT7twPbg6/A/
+         eJEaXleFoYJaDpyDn27PXVXPRG/LZjQQ1AxZ8Pm17AO9T+TlXJJazTajLfCaMUz6DUeM
+         on8PTlwv+SAZ3pyapMNfw85UEcyOjDrBs9mQhmMgvjVOcH7ZeJk+FIC7BuydXVIQnrD2
+         /qu5QIUh7TgAiS0CNlKEQqM7JBpxrqx36RHvoTkIq+IvM7e90c6Y65zJpreouKme9jzC
+         Bd4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795958629; x=1796563429;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=UYyubKbkGKqhzIw6voszTOYbdoDf2fzW+U0HJ6tVmJE=;
-        b=1aFeOI2TMs/m/1VAIAdlbhxrLMKcHx2X0F1t8hW5U1MDqkpfvshEd3/UOkjxortlfJ
-         o/c2acwfH9Pd5PvnmoNAX0lV9sNVgaP30cMycago24tDBrE4RegjjEt4tLwQUbHGjgEW
-         xPkMalw6nYl9LCs3H2WaDiaBqvEgknWpPFCCAjM6zSAfdFyDniru0ZWnP4OP7BULdKUh
-         e+OA2ZGKlVIK0FsgOi5VhSvQrhBRp1yGfn1mkCKmjz2aRGUjTqukFlIOu37QyIqZRi/N
-         PxQ2ADCO5ltOs4M3fIOU+ry16eqpi8DFfNqsdNbava3kWkZ+Dbtg5VlF6Uz4N0RuC753
-         kb2A==
-X-Forwarded-Encrypted: i=1; AL+hErEB/drORsVhbU8KQ1Z2O+iWWbU3bKiYow6X9BwI47Frqb0OWZwrguUV2xSUBNMw1hFkQNUijcCk/QGOxTHY@vger.kernel.org
-X-Gm-Message-State: APuU4Z8W8WgMWvtfN5PzWouiJajPnHjVe/pDRoFZJrn7n737aRb5ynKk
-	xZRWyIq+w036GU8y5vGcO6WAev3/AvSDASaQaYsZ+L3Is603G8utZ5FV
-X-Gm-Gg: AZFdTZe6+yU42poWJF9CLPN9sJAM4Q7XrleAyGvNpxKicj4fqsUovyXbYd8JAQ5zomm
-	e7j4wTTxI3lvBLmdQxgWfc1TF3KO2jN1PjT/EzEzgZJIbQFlCem9cOfWcX7aA4XwwxihL56Fi2V
-	2rBzVUZ/B/jLdYtGuM6FK9j+qAOXUbw3BGWuzfuiRNzFm073OG4WVQ6qs/lYZlxEX8PKTjIITy0
-	aJucelTwCCG0/lodUZEbWs6WvvZsQTf8vUcjAOsknKuRxExejTbMAN/VUSnyS/JHC7geSq7uJ3p
-	3LemMbsEPqG8QDvuDJaS8rxyKnufGjnUa3yERN/zadKABPLxZ0MDCIvyRD6nuUWB0NlW31Vl1fk
-	tgo2t9NzR0WNWTVzIW9ZXWqLwnka3vGI1X01XHrC/hVIRy1Lpj0619XNlsRkOfzn7QIvN6H94az
-	EI6TQUozwtGSue4r/Y6u68zvT70D+KXI/EvypNXqdV1RhwDs3Dw8Ffqjhb5Rh/ChxMcSy5MmTy4
-	VnTREzTDzsoMBlQCkJ8oiegAzwX4YBMYnMSXZBhn2wqritVHFX3Ct/3H/l06PRCUu0xafhtmRXq
-	/Nja7IMliz7fEE+LaACCwLAG5w==
-X-Received: by 2002:a5d:5e85:0:b0:492:b5d9:f627 with SMTP id ffacd0b85a97d-4abb6eed70bmr52894425f8f.46.1795958628541;
-        Sun, 29 Nov 2026 05:23:48 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm64290957f8f.59.2026.11.29.05.23.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 05:23:47 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795960391; x=1796565191;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Hd886ewhcIGblN5lqGEujwhE7FiCd/dwRdIaN1TtJ+U=;
+        b=cZcmI4TGsQkttn6HqiRlkYJA1RJzhuxyG5qcT4Vrp7m+LSGHr0GsZg7F7jUB++bKJu
+         P5pJYMujgSOr7w2yJiM883fGnmBC9an3Jo2avYJ32xuPmBaEs+4wJlSLRxYmaVvuy3FV
+         roY8pPMe5vEGMVb+uV4N41jewVKG0W5mt4cwbr6evj+nbovV0LJmv6I5vJ1WbeCs7AmI
+         o6ifAanBfnvkRx0umr3jyWzxq1bXKKaq8nUZcJExx2jLBkHreEZt4ENhpS3jJfERpnRj
+         WvFskjdcVaq2sml47xeNHKBLItqkiqZakbLsH1dKsHqNlojKV2D1hwarl6wCFkJLNlyK
+         Qa3Q==
+X-Forwarded-Encrypted: i=1; AL+hErEothWwDjNTnA4wcUpREmbDN4Rk3MhWzBnFqMhpoYplk1FJ9668vNRXcR4m5G6tCq2A7znGzGvQWyZGIDAW@vger.kernel.org
+X-Gm-Message-State: APuU4Z+P1mi8ZKqpSfCeC2U2h6q1U7E1N/mHNA1AwG7MhVjbd0bY+dGQ
+	oWyFjuQvrisDQslgza2x5sCeoVQP9JQ6lMPkPbehwpa5IqokCIhXGpB3N2XCA8IcCP8=
+X-Gm-Gg: AZFdTZf0DJsXqtNTtL2LDD/lKz5HNZciNXMOeon7YBO+9xd3BrWgnK9TxQJapCRma6H
+	MCuLKQQtj+OE5w22d4HW9yohuitLBIrQ5i0EWpT1JNHc+OwcnRqkYDTEjI5BaI7A3Pk5Bq+Dtvx
+	qLIf6yBbNZhgSsKnd/IM6U8Rtyy1u2SxSpY/KI34scIsR/1c0pkFDZuVWb58PmgqlQLMHtMlNu4
+	/3A/bOd3lqdkYzWSnhkZCjid12TjeiJopxMwNB6vNvdu/OZCMAGWmv0dvhByMBNQ9nahMv6VLyX
+	3EE1QaKXPQLKFT9wOvdYL/AehlaU2X6kFyyD4ErETwNgvY9+ppJFuFbO+F6TjKj/59ESZ4BNjLv
+	uGAiSSZQ0Hn0Pvi6oY3iTOPmiKITnQbNjV+pbcfJa5KZu2jhAu9TSugikdncLojb3TPFnliNCqa
+	RVvYqLUlXD5TPeP1waIWSxc86bVBj7uvoBlEH4BCVKHsXsHyQS6lHFsHO248cH9jPPNcLQVJmAS
+	RYoi71cEu5aRmHYY9fI0i1lmc1hdYEQ+RUBMzMcbmXMCYqJBP33TOfpbZjH449xBOFt1oEb61uJ
+	MoFR2FscWFcBjYxq5qTwmYOfU6MU8V1UtpUdWyA6TTAZZ9HLmqKKPhQzq6BVAzQEcbCHn63PPoH
+	CIr8=
+X-Received: by 2002:a05:620a:4146:b0:949:6841:60d4 with SMTP id af79cd13be357-949ba95e5eamr5414257185a.24.1795960391365;
+        Sun, 29 Nov 2026 05:53:11 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:3c29:a645:a023:b4a7])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949ca6a0693sm2064327785a.20.2026.11.29.05.53.10
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 05:53:11 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Namjae Jeon <linkinjeon@kernel.org>,
+	Sungjong Seo <sj1557.seo@samsung.com>
+Cc: Yuezhang Mo <yuezhang.mo@sony.com>,
+	exfat@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] exfat: reject cluster counts above the exFAT maximum
+Date: Sun, 29 Nov 2026 08:53:09 -0500
+Message-ID: <20261129135309.80871-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -86,184 +97,71 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=43ec91f6d9d32f89167321fcd311b2ce8f798f39d9b40e0d4aefb9c514c2;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Sun, 29 Nov 2026 14:23:46 +0100
-Message-Id: <DN7Q76TPTKBC.1P3H8EP9407PO@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v3 1/5] vfs: use goto out on error in vfs_fileattr_set()
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261129024233.2361718-1-koray.fra@gmail.com>
- <20261129024233.2361718-2-koray.fra@gmail.com>
- <CAOQ4uxip52JtwALanExgK6Z0H=LTgKq-6fhw7w5c1DuY4NvRfg@mail.gmail.com>
-In-Reply-To: <CAOQ4uxip52JtwALanExgK6Z0H=LTgKq-6fhw7w5c1DuY4NvRfg@mail.gmail.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
---43ec91f6d9d32f89167321fcd311b2ce8f798f39d9b40e0d4aefb9c514c2
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-On Sun Nov 29, 2026 at 10:32 AM CET, Amir Goldstein wrote:
-> On Sun, Nov 29, 2026 at 3:43=E2=80=AFAM koraynilay <koray.fra@gmail.com> =
-wrote:
->>
->> Switch from using if (!err) { ... } to the cleaner if (err) goto out;
->> in the main body of vfs_fileattr_set().
->>
->> Signed-off-by: koraynilay <koray.fra@gmail.com>
->> Reviewed-by: Andrey Albershteyn <aalbersh@kernel.org>
->
-> Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+exfat_read_boot_sector() adds the two reserved clusters to the on-disk
+ClusterCount without a range check, so a ClusterCount of 0xffffffff
+wraps num_clusters to 1, and the FAT length check that follows uses the
+wrapped value. With a crafted 64 MiB image, a read-only mount got as
+far as the allocation bitmap size check, which reported a required size
+of 536870912 bytes, before failing.
 
-Thanks.
+Reject a ClusterCount above EXFAT_MAX_NUM_CLUSTER before adding the
+reserved clusters. This changes behavior for images with a
+ClusterCount above that limit: the mount is now rejected at boot-sector
+validation.
 
-> A note about RVB/S-o-b order.
-> This is not a rule and not universally followed practice, but for me
-> S-o-b is signing the entire contact of the commit body and commit
-> message above the S-o-b which includes the RVB collected by you.
->
-> If this was a standalone patch and Christian would be picking it up
-> to vfs tree based on our RVB, the history records will show
-> S-o-b: koraynilay
-> RVB: aalbersh
-> RVB: amir73il
-> S-o-b: brauner
->
-> But if you posted v4 first and Christian would pick the series later
-> history records would show
->
-> RVB: aalbersh
-> RVB: amir73il
-> S-o-b: koraynilay
-> S-o-b: brauner
->
-> I think this is a more accurate representation of the change record.
+Tested in an arm64 QEMU guest with KASAN: the crafted image now fails
+with "bogus cluster count", and an ordinary image mounts with and
+without the patch.
 
-That makes sense, I was indeed unsure on how to order them.
+The issue was found by Claude running Quality Playbook, an LLM-driven
+code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
+Claude Opus 5.5, and both were reviewed by me.
 
-> This is definitely not critical at all, but since you are developing your
-> developer SKILLs, I thought this was worth mentioning.
->
-> And also if it was not clear:
-> - You never need to post another revision of a patch set if all that
->   changed in RVBs. This is something that the maintainers pick up when
->   applying the patch set
-> - Please take care to carry RVBs yourself in following revisions, as
->   a sign for reviewers that nothing has changed since their last review
-(Added yours now on my tree so I don't forget ahah)
-> - Please do NOT remove RVB for minor changes!
->   This rule requires judgement and common sense and the definition of
->   "minor changes" may very well depend on the reviewer, so if unsure
->   you can ask, or better yet remove RVB and write in notes after ---
->   what changed since vX, so the re-review becomes less of a burden
+Fixes: 719c1e182916 ("exfat: add super block operations")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+A reproducer is available on request.
 
-Thanks.
+ fs/exfat/super.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-koraynilay
+diff --git a/fs/exfat/super.c b/fs/exfat/super.c
+index 4943cef977418..762ebd14cb43a 100644
+--- a/fs/exfat/super.c
++++ b/fs/exfat/super.c
+@@ -444,6 +444,7 @@ static int exfat_read_boot_sector(struct super_block *sb)
+ {
+ 	struct boot_sector *p_boot;
+ 	struct exfat_sb_info *sbi = EXFAT_SB(sb);
++	u32 clu_count;
+ 
+ 	/* set block size to read super block */
+ 	if (!sb_min_blocksize(sb, 512)) {
+@@ -514,9 +515,13 @@ static int exfat_read_boot_sector(struct super_block *sb)
+ 	sbi->data_start_sector = le32_to_cpu(p_boot->clu_offset);
+ 	sbi->data_start_bytes = sbi->data_start_sector << p_boot->sect_size_bits;
+ 	sbi->num_sectors = le64_to_cpu(p_boot->vol_length);
++	clu_count = le32_to_cpu(p_boot->clu_count);
++	if (clu_count > EXFAT_MAX_NUM_CLUSTER) {
++		exfat_err(sb, "bogus cluster count : %u", clu_count);
++		return -EINVAL;
++	}
+ 	/* because the cluster index starts with 2 */
+-	sbi->num_clusters = le32_to_cpu(p_boot->clu_count) +
+-		EXFAT_RESERVED_CLUSTERS;
++	sbi->num_clusters = clu_count + EXFAT_RESERVED_CLUSTERS;
+ 
+ 	sbi->root_dir = le32_to_cpu(p_boot->root_cluster);
+ 	sbi->dentries_per_clu_bits = sbi->cluster_size_bits - DENTRY_SIZE_BITS;
 
-> Thanks,
-> Amir.
->
->> ---
->>  fs/file_attr.c | 45 +++++++++++++++++++++++----------------------
->>  1 file changed, 23 insertions(+), 22 deletions(-)
->>
->> diff --git a/fs/file_attr.c b/fs/file_attr.c
->> index 833e03810b24..40d6518f1d8e 100644
->> --- a/fs/file_attr.c
->> +++ b/fs/file_attr.c
->> @@ -285,30 +285,31 @@ int vfs_fileattr_set(const struct mnt_idmap *idmap=
-, struct dentry *dentry,
->>
->>         inode_lock(inode);
->>         err =3D vfs_fileattr_get(dentry, &old_ma);
->> -       if (!err) {
->> -               /* initialize missing bits from old_ma */
->> -               if (fa->flags_valid) {
->> -                       fa->fsx_xflags |=3D old_ma.fsx_xflags & ~FS_XFLA=
-G_COMMON;
->> -                       fa->fsx_extsize =3D old_ma.fsx_extsize;
->> -                       fa->fsx_nextents =3D old_ma.fsx_nextents;
->> -                       fa->fsx_projid =3D old_ma.fsx_projid;
->> -                       fa->fsx_cowextsize =3D old_ma.fsx_cowextsize;
->> -               } else {
->> -                       fa->flags |=3D old_ma.flags & ~FS_COMMON_FL;
->> -               }
->> -
->> -               err =3D fileattr_set_prepare(inode, &old_ma, fa);
->> -               if (err)
->> -                       goto out;
->> -               err =3D security_inode_file_setattr(dentry, fa);
->> -               if (err)
->> -                       goto out;
->> -               err =3D inode->i_op->fileattr_set(idmap, dentry, fa);
->> -               if (err)
->> -                       goto out;
->> -               fsnotify_xattr(dentry);
->> +       if (err)
->> +               goto out;
->> +
->> +       /* initialize missing bits from old_ma */
->> +       if (fa->flags_valid) {
->> +               fa->fsx_xflags |=3D old_ma.fsx_xflags & ~FS_XFLAG_COMMON=
-;
->> +               fa->fsx_extsize =3D old_ma.fsx_extsize;
->> +               fa->fsx_nextents =3D old_ma.fsx_nextents;
->> +               fa->fsx_projid =3D old_ma.fsx_projid;
->> +               fa->fsx_cowextsize =3D old_ma.fsx_cowextsize;
->> +       } else {
->> +               fa->flags |=3D old_ma.flags & ~FS_COMMON_FL;
->>         }
->>
->> +       err =3D fileattr_set_prepare(inode, &old_ma, fa);
->> +       if (err)
->> +               goto out;
->> +       err =3D security_inode_file_setattr(dentry, fa);
->> +       if (err)
->> +               goto out;
->> +       err =3D inode->i_op->fileattr_set(idmap, dentry, fa);
->> +       if (err)
->> +               goto out;
->> +       fsnotify_xattr(dentry);
->> +
->>  out:
->>         inode_unlock(inode);
->>         return err;
->> --
->> 2.56.0
->>
+base-commit: bb13fcd7f4385fdf64340e5561a26bd951bc3d78
+-- 
+2.53.0
 
-
-
---43ec91f6d9d32f89167321fcd311b2ce8f798f39d9b40e0d4aefb9c514c2
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCawwnYgAKCRDmj22qf5IG
-XC2lAQC8sjO2+3RVrVwxqXBqYPDycPhJJOs76ftrtj8C7kYhOgD+N22fSHi8SL/+
-/WVxi1icq8/+B1DM2RWVmn9v6Ryzlgw=
-=wsyt
------END PGP SIGNATURE-----
-
---43ec91f6d9d32f89167321fcd311b2ce8f798f39d9b40e0d4aefb9c514c2--
