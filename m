@@ -1,106 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795992854;
-	b=XArVRp/CtexHFylznQSYqVtb2FlYwKFPdMO7mzCkmJjxAFV9RFXJ7Qd0glydTeFzLJpb
-	 FmBfq+JdBR8D1n6R5jwJdMTswRa7CLgiDCYu29/y6yLmfboJKmikX6k+SFgB7KJGbFcUz
-	 rX2lYqljHZxiUeUjWDXV0cza6g14pdNWB94Aks3IcE71nDo4LWBY6UUR8+Uy6Lx0cRYVx
-	 YHY+21/EzwdwFxB/JET8PXqlAGpBw8z82V5Y6B6qoKlbdEmhpcCmqLP2ED6f6qZlanzWJ
-	 3VLGBZSDGgFNLb3qK56SG039Xp2GGHPz3RoDkk/G+/XSn9foxgOcBEhD2UAQ09yYGTQ==
+	t=1795996202;
+	b=4aG0a7gKxmZA2g4fGpmrnkO2DWQp/XCfKKep3T8fQrjWRnGcE3CPp50omnXZWeVof77O
+	 hBnzTliWJPXpgbuWtd2r9tUBA1++BweLDlHmBosO6i+VdoN+vv3sopwRSG7aKD3N0eUed
+	 QTDsc4O34IebwvYXA7fDArjYxumClOMvv0UBrfCg1W/7BO4tUfbRBsbgzS+Y6T4Wma7E/
+	 GbJya4vu1OC5wQSb2Szz+KfX6L/8xAWCknSUOVpnGbPA9lxwLdknA7TxP/alQUccGgffs
+	 EquGkvrnglsLsjojPkSjPuSi/Zv8vo/hWPddUHSykzS9W4t5W79ws3Y5nwmcE3zSr4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795992854;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795996202;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=AEbVtc13Scdvx4MIT3/b3Az4jy3aY7nc7oIYdFx6Cic=;
-	b=dXKJdx/0bMiP46wmOF2IVdJNEbhtJs+egxOMRn4JI4h6lM8xL8jBMIVPo1h1oDT96SZu
-	 iooPH25o3+NoxcKA+3zSlM1xUoN0KDWZEI/fc0U7Sj4O2BaZBmWcogSVJP1kPrMnmmfEj
-	 opy8P6v13gjBrD9w0TsLFiTsqkfbPw1zIP5vaIE+OQsKhqABMVT0BBUPs8WtwroPfl6CT
-	 RqKJlG8d3blOS1RKaRa+CFjERbTp21fklCLAyctnr7QzTruM0XkrNlZ83Ur8SarMedyDs
-	 RgzvjZC46d5QZqMQ5ykczqZQhU9YoRw+Ho2IhBP15zAkSPHiW+iLYawLHnyQB81Ihpg==
+	bh=dIpL4r1UBYpBMjjyYcTcAM+3ffAk7M5AShaRWOIzg4M=;
+	b=Ez53b6BUbMmtSpUOpjIVAoIIgxQn5/r5JC3NGfB5s+jdWU3PvNr0WxdDn/e0rp909vaV
+	 sunCRfpiFJVAFkB1/PInRThSK7oDWPstTINl28888R3KV954IK63H1JxVT2DcYHmVfeeM
+	 c5EyEaTw7dtUuK+fxtiNRS0NYiqf0o4U56+InoAK4wQ5lzzYmrafQmxBdDgEaSSyNr1Qr
+	 AqqYBcuPOfEiNpYWRU9XmGJfCANS9EV0g3x6m3FdFxLyFn52NlPFBGYehdRjYjAkFWIMk
+	 qUQr8SJEnF/bNJ/+RE2H3sspGT3qNUbICT6yWdfxFaFsCZo2QcenW33N36Z9/58eHLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BZ9O2CXT;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=joshtriplett.org;
+	spf=pass smtp.mailfrom=joshtriplett.org;
+	dkim=pass header.d=joshtriplett.org header.i=@joshtriplett.org header.a=rsa-sha256 header.s=fm3 header.b=MkWxEooU;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=e3DS4urt;
+	arc=none smtp.remote-ip=202.12.124.156
+Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3062B606A327
-	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 22:54:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3062B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DE7606A329
+	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 23:50:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72DE7606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joshtriplett.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=joshtriplett.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BZ9O2CXT
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so65784235e9.0
-        for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 14:54:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795992852; x=1796597652; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AEbVtc13Scdvx4MIT3/b3Az4jy3aY7nc7oIYdFx6Cic=;
-        b=BZ9O2CXT+iaKtnkcOotg+4cRm1WnyuBo46FGPjldaVfmyHNkkhM37OyCDHm0FrxUU4
-         wkpuymtVaTAHF3Q+yK6aiG7RTn+c73XIvVPWL7TTmJbbaswrxHKW04N74x2Pt5HypFBp
-         PISRaPFufT3p7OPpj1x/8nyEIHEw64xfpQFXqzhzwL2MoCz/kXDb3Det/sbMx6OWvQTJ
-         ghRVRnhHVkuy+ScsMY5uBgvf/N6uKYgVfrMHgg5+22i0h6axEHjjJfx+/SB4VILHOImD
-         mU9bvVpOuQV+xlYX/M8CiuOKLSAoH1isiw6hV19wwjOCHdz+kZ9lUFq7e+kC2rgKKeAX
-         vO0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795992852; x=1796597652;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AEbVtc13Scdvx4MIT3/b3Az4jy3aY7nc7oIYdFx6Cic=;
-        b=0j3VQzg165GyL5A+A6g4zjP7ri2dAR/RW8YGj7KcH8FKOpY644kxJ5WZIw9u2cDSmj
-         KmV0GyLuR1F/1os2/sGTW0wzgL9In4nLPaxL7kKINJbmo3fxUJirHfuPKbUv7ZJXZLO+
-         zMUqyfAacU8S8o1cv5NRlUoVCMX7Gj1/aatwhPaR0WOihtxaUJz+nrJDb1LE9oqUAFO6
-         9bIB76/Sdhu9b7Cvc0nSj65qYaM9UhVvvJ4tPgXprovV+WhJnOmq6B8cuXavEvPlx2O7
-         LFpdzcIXidI1Di8QVvOwI7XPPNK+0YfP9ABmechn23L76KQqF7Itc7sfbGN1zibki3fn
-         qo3w==
-X-Forwarded-Encrypted: i=1; AL+hErHpNJzaEQMtKrxdHBYr+f1y+5C4I/2HGwQiRftX4jDwCTQR9AJGLdVTiL+aP4Z6ON9JSjSUbSG+eQPAkVlF@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/5jNaTFD5EqgqhEc/GvjGtvj0unORhLP0WZ6it6J+iah60gtm
-	ofSRpAqNHHJygA4GJ/aoxCzfxUm/N/5lZueoMcrgEnxr8w3IHzqEE+9v
-X-Gm-Gg: AZFdTZcDetFG3XIjxVrStUTinMPS3wjDfFwCo+uOkEiMTzR7zELJ3QkJmaKItMEmCAX
-	n7Ir7wKlAv4W2AT0VtiHL2StuMDvDaSkTIrJDAgZpl9DyXIHgp61jtmHXhAFNoEJ+jgxzo0hLAy
-	PFZ6MxuY7rgAeK7P8DdypLIBSV638fx5OlENzu2a3tQO6u3QkURO9AVB7XafYNTUn3hbxuA80xu
-	+bxTiJJ+nGczB2QAoDE35zNaaTR6rYYPcuyErjvKh3EdI74vrpJg6vUDxDl428cArDymw2FNiu3
-	AvqlU4PXG2Kex4qPNniw8UiIMJ3+pyD0vyx/rcb0Kz8il0M3rCAouYDH/hsXlXptZmt8kmyJ089
-	d8fvS8hf6D1hOWUqQGU5A34amFaLfI4wy0B1lEjS3d/hJn2GcPL1eciWHxeIvc0JMOmEzFnuo4l
-	/Usrzm99qUUAWsvk5se6GDA68CkSQb/ZH0Z00aUZXvlrfszZlLeW72cfVzDUwxYq94jQqFptM0K
-	zO6Ch7vVUrZu1jfpuLAe/rrHsVHdikGPDwWDZm6d3i6HzqABD6dZ1LDRFtxBjvarwMRlYOF9O4X
-	15zpTAg147Prq83evMlazuEB0phYfA1PW8lrmaigBdr3VVvZv17bGCKjgqax3/nMbizyTXELa+U
-	13hqPp0dsNEtUfX7bofZP28xDjuf6ewjkOUYHEvsfywCHfpCMXxf9NvCFFoJnZwH+oAVC5nom89
-	XIcBVGNY3ueOFW1JsLvdTUprrBwfQUJg==
-X-Received: by 2002:a05:600c:848d:b0:4bb:694e:496c with SMTP id 5b1f17b1804b1-4bb88810b39mr670657395e9.22.1795992852270;
-        Sun, 29 Nov 2026 14:54:12 -0800 (PST)
-Received: from unknown748F3CBA5068 (dynamic-2a02-3100-a047-bb01-803a-be9e-8fb5-20e9.310.pool.telefonica.de. [2a02:3100:a047:bb01:803a:be9e:8fb5:20e9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc184d8dcsm61855325e9.1.2026.11.29.14.54.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 14:54:11 -0800 (PST)
-Date: Sun, 29 Nov 2026 23:54:10 +0100
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	peterz@infradead.org, linux-kernel@vger.kernel.org, mingo@redhat.com, 
-	juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com, 
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
-	kprateek.nayak@amd.com, paulmck@kernel.org, boqun@kernel.org, shuah@kernel.org, 
-	kees@kernel.org, viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz, 
-	oleg@redhat.com, bestswngs@gmail.com, xmei5@asu.edu, xujiakai24@mails.ucas.ac.cn, 
-	linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	Dominik Maier <dmnk@google.com>
-Subject: Re: [PATCH 00/17] sched/mmcid: fixes for execve, mode switches and
- affinity
-Message-ID: <awyrCYBrJS-CuBE8@gmail.com>
-References: <cover.1794932121.git.mathieu.desnoyers@efficios.com>
- <87bj79s11m.ffs@fw13>
- <20261128192202.93895-1-kmehltretter@gmail.com>
- <875wxgshou.ffs@fw13>
- <8733sjs408.ffs@fw13>
+	dkim=pass (2048-bit key, unprotected) header.d=joshtriplett.org header.i=@joshtriplett.org header.a=rsa-sha256 header.s=fm3 header.b=MkWxEooU;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=e3DS4urt
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id B0BA27A050C
+	for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 18:50:00 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Sun, 29 Nov 2026 18:50:00 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	joshtriplett.org; h=cc:cc:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1795996199;
+	 x=1796082599; bh=dIpL4r1UBYpBMjjyYcTcAM+3ffAk7M5AShaRWOIzg4M=; b=
+	MkWxEooUJkx07WLjOogern74hcyYIexFBXWP/eEcInTQYxz78WMHhb3KqzKGVvxz
+	8RkVKL2lXejt7V0F9FZk2zCxC9gGgTqc6ukJHdoYs1WdwGG99O4sYcdSi3On5M1W
+	C42A4+B4ulmhFhTZLSPZNZ/Q4Ab9lS5coI/8kioqP2+Dc9J5lX5ZurnjLvx05QnQ
+	MuAnjAgGViHKqjRqt8w0O8++jzA2fWEhI2i3B/y2vLl0n3egj4881GM8w+6jr11x
+	wEc0DIdHc1ZJxT/qU5gRbiRXblqsKv/WJn9LHIcNglt6lfPn5lJ2yVRBl4L8GJpm
+	w34VvwVX9DToCkSPU6rFuA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1795996199; x=1796082599; bh=dIpL4r1UBYpBMjjyYcTcAM+3ffAk7M5ASha
+	RWOIzg4M=; b=e3DS4urtmIdLdyFd3s2C57al67zccOluqcz1sP1esz2b6ZsVb4B
+	BkHyFDvwBfgvFJ8EgLg3JGzj5hrtQzUDLMlAjAJ7WidJcpbmNM7FO2gq55lD89gf
+	Ze9JNuLit/NbA5dPxQuGRusbk/PJyHt/BCJ6BFhBV7o0nJ8ZZLcTPaZSMq1Uwx6G
+	vs78i2P95zEU5b7csDzmFzpCZcglKumf0ERp42sQvVmiitsqYTZlaVzwsWZPAkFs
+	mBQXKJrr6Zul9s2eIg6ZEGVJPp2hqW0WIAEw3zWBo5VCGB3eol2iurkcgTzNLpHT
+	xCKlzRf1bfKHxR5QwPVFWKsCdyeBPdRO/Qw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=joshtriplett.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1795996199; d=joshtriplett.org;
+	mf=PGpvc2hAam9zaHRyaXBsZXR0Lm9yZz4=;
+	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm3:rsa-sha256:bo+LixRnnP9d13Qfc9CPZ/Tyw4cv+XYWSFc4l39HoyDJ+SO
+	++Ynpy/Ch+mnkOefDM/6WVS+S23uOIvLxShY6pZ0Gnj7Yg13WNVMVruqPrxsLFLO
+	e267/l07p6zkGopAi/oskllh0Hfm2tzYG1fQX2lUmpONMshj4cB58VAfBT7JIWif
+	sBj3SHRGGaVjSi+axb5RWErXQXli+0kowigKKbzvYJiKgBXEQqSp5D1SZuARhYOr
+	4R9Ro0UPCyxNMev7wvZZPbfZlYyecynZZpmuwSNndUcYfSD2i/L39mBnm9fq/fCL
+	yTPLYjn4VF0pNVoEHHHxqeez38sfGRXfEtIGHhw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:jhQ1GDIn6cb6ai1yVG+UFSj1pCtog1Zu9YhNrGwyeCU=:gw0YkQgLIIRRknGKtYKk7oTlw2U2PQoKY4nMrWsjJb8=;
+X-ME-Sender: <xms:J7oMa117O-YRWviWBpyLssAxHMT2iACEGTZsgCDF0vCSwOHWrl5mKQ>
+    <xme:J7oMa2J0MirxgbrXnHTvEKUEz7mCNRnuERDLnFjvij35xY2mv93ivSBFAZy0jXCNM
+    rd9_5x_m7Hp4Ewo4ZOtZhXLC0SvpsQlqriPbUiohlheO4OebgEsF_aI>
+X-ME-Received: <xmr:J7oMa1z1PQbKErXoP9F82PUCAqrsJfUGsLDzXUHm5xHmsciIP0DmFVKOfQ>
+X-ME-Proxy-Cause: dmFkZTEc9e55/8yAdcBjoA4Amau8vfvOrYqfoAwShvA9SWwp2lqfNbvio0uc2XWTs5XTU5
+    mqVlBiSTGpQol1ZIuwCnIB0vAG/ysaWVhRO4QUofCxEM6rKf6JTxdxdbdTF4akryTFdO3R
+    0H4mCZ2om9Ikz20DTZz2QgGDLkQFR6+lgqWS9BI0SEUTYkARzFEjWKiMCgHfsCXbY0S4NA
+    7QRc/5pXBl3PeP1Djz00AIRr4hcfQIQ/kp1FBucK2jYyaTLBc+j9q+P5InHOpb6/w3IePk
+    cKIV0piRPvt9/xv93N0Yok55nJFLbV/PVgho0S044dEYY7m3W4n+WvAxpupZZoMgTo6cOD
+    G9Xxsir+g0dFBgJ+cOZ8zmvLcwFWW1kWueSorUiDYmet5Psgfrzk5K+lXRryFxKZoY88QY
+    ycNvzWZswNpFNFYl6X/DPAq7MVO0f57h42TBial/ow8gmqaF2Yyw8aWolMxERc2SpU5xSR
+    RMHLth/jo7ITppQQkXHt+m5a7KmO3PnezdHHXUAfmlzWuPDTCwQmVG84xr6kMQU6dy6nlA
+    dsJZdY2eetI5vyGEt2UBfwthY3JkSBV3okqhq4Wf0gHuTKXYvEBAO1glosvHVvU7tHOumY
+    buFO+fdX2FfNlqoWQSmB8bpyZpGIoP8LfTVlPxBvvj295J97aDqYyfJTRoTA
+X-ME-Proxy: <xmx:J7oMa0UbC9rZM8aY-hU9ZEE0akuti1Vg8InrLoWfDPCupxxrl7kXFw>
+    <xmx:J7oMa1hYY15BDiwEqrdFLQh9GUDKDo92-kJj_9CXZI2r6KNNEu0VSQ>
+    <xmx:J7oMa0DLtKdDE_b2PLTk98poO6PqR-ZM17G6Iyfr0VuH1tJRa2csoA>
+    <xmx:J7oMa7uY1N0yF-LrrLj0Fa65rkclO0Qrvv2Z3ZfzzFcIujIH77BizQ>
+    <xmx:J7oMa3xFtEWWktw0MJIFnXtYuyIVStBwpHLieZODo1EUXntmnTbbFOAx>
+Feedback-ID: i83e94755:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 29 Nov 2026 18:49:58 -0500 (EST)
+Date: Sun, 29 Nov 2026 15:49:58 -0800
+From: Josh Triplett <josh@joshtriplett.org>
+To: David Carlier <devnexen@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [RFC PATCH 0/2] pidfd: add PIDFD_GETFD_NO_SELF
+Message-ID: <awy6Jmb_focbBy8n@localhost>
+References: <20261129212732.805592-1-devnexen@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -112,78 +125,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <8733sjs408.ffs@fw13>
+In-Reply-To: <20261129212732.805592-1-devnexen@gmail.com>
 
-On Sun, Nov 29, 2026 at 10:48:39PM +0100, Thomas Gleixner wrote:
-> +	/*
-> +	 * Remove the task from the MM CID management which is associated to the
-> +	 * original MM. This is done here to avoid leaving and rejoining the MM
-> +	 * CID management _before_ all threads of the the process have been
-> +	 * terrminated. Doing it here guarantees that the MM has only the
-> +	 * current task left.
-> +	 *
+On Sun, Nov 29, 2026 at 09:27:30PM +0000, David Carlier wrote:
+> pidfd_getfd() on a task that shares the caller's fd table duplicates one
+> of the caller's own descriptors. This is the only case that forces a
+> pidfd_getfd() wrapper in the Rust standard library to be unsafe [1].
+> 
+> Add PIDFD_GETFD_NO_SELF, which makes pidfd_getfd() fail with ELOOP when
+> the target shares the caller's fd table: the caller, its threads, or a
+> CLONE_FILES task that has not unshared. The check is on the fd table
+> rather than the thread group. A tgid comparison in userspace misses
+> CLONE_FILES, and kcmp(KCMP_FILES) depends on CONFIG_KCMP.
+> 
+> ELOOP is open to change. It only has to differ from EINVAL so that
+> userspace can tell an old kernel from a refused target.
+> 
+> Suggested by Josh Triplett.
 
-vfork() and CLONE_VM without CLONE_THREAD breaks that assumption:
-de_thread() only terminates threads in the same thread group, not other
-tasks sharing the MM.
+Thank you. This looks reasonable to me, and I don't think it's otherwise
+possible race-free in userspace without kcmp.
 
-When execve() fails in a CLONE_VM child before the MM switch,
-sched_mm_cid_cleanup_execve() modifies the shared MM locklessly while
-the parent's threads are still active. Allocation-failure injection on
-x86 KVM hits:
+The other option would be to *only* reject a pidfd that refers to the
+current process, and allow one referring to another process that happens
+to share the fd table. However, I think the behavior in this patch
+series is more useful.
 
-  WARNING: kernel/sched/core.c:11198 at sched_mm_cid_after_execve+0x309/0x3a0
+Reviewed-by: Josh Triplett <josh@joshtriplett.org>
 
-Could both hooks move into exec_mmap() instead?
-
-Leave the old MM after mm_exit_exec_release() and join the new one after
-mmap_read_unlock(). The only failures in between are killable lock
-waits, which require a pending SIGKILL, so the old MM never needs to be
-rejoined. This removes new_mm and sched_mm_cid_cleanup_execve(), and
-avoids holding the locks across irq_work_sync() and cancel_work_sync().
-
-Thanks,
-Karl
----
---- a/fs/exec.c
-+++ b/fs/exec.c
-@@ -857,6 +857,7 @@ static int exec_mmap(struct linux_binprm *bprm)
- 	old_mm = current->mm;
- 	/* Clean up futexes and release the mm */
- 	mm_exit_exec_release(tsk, old_mm);
-+	sched_mm_cid_before_execve(tsk);
- 
- 	ret = down_write_killable(&tsk->signal->exec_update_lock);
- 	if (ret)
-@@ -909,6 +910,7 @@ static int exec_mmap(struct linux_binprm *bprm)
- 		mmdrop_lazy_tlb(active_mm);
- 	}
- 	futex_exec_done(tsk);
-+	sched_mm_cid_after_execve(tsk);
- 	return 0;
- }
- 
-@@ -1853,7 +1855,6 @@ static int bprm_execve(struct linux_binprm *bprm)
- 	 */
- 	check_unsafe_exec(bprm);
- 	current->in_execve = 1;
--	sched_mm_cid_before_execve(current);
- 
- 	sched_exec();
- 
-@@ -1866,7 +1867,6 @@ static int bprm_execve(struct linux_binprm *bprm)
- 	if (retval < 0)
- 		goto out;
- 
--	sched_mm_cid_after_execve(current);
- 	rseq_execve(current);
- 	/* execve succeeded */
- 	current->in_execve = 0;
-@@ -1885,7 +1885,6 @@ static int bprm_execve(struct linux_binprm *bprm)
- 	if (bprm->point_of_no_return && !fatal_signal_pending(current))
- 		force_fatal_sig(SIGSEGV);
- 
--	sched_mm_cid_after_execve(current);
- 	rseq_force_update();
- 	current->in_execve = 0;
- 
+> [1] https://github.com/rust-lang/libs-team/issues/939
