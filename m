@@ -1,127 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796008958;
-	b=fPBeNCxco/eYdHq+b05G7PO1C0XsVIng9tWkihj9K9cZdlT1fQ/1v+7lOSNaVwgLeUsk
-	 f70LmZyLM+yMvTg7uRisG8DeFavoqBXGaMFI7c7t9Ucqt9gcp37zkQoPDUhSBWTLryjrt
-	 O2I7oG4eJLN07lQnYgaweE3AYMYjfizN8jtqJSt/dYROyVoFAB9c/5L5hdVyAG7vzn3R+
-	 Fxxsah8cdyV6O7M6AAu2fjbUUOfYJdIZzsTLd2fXvuy7LNZaMrcEc/0OkCjweKrloof8k
-	 TZnJtvvyKDJEM9ZVfFUILFUBF6hGFqAW/mzbtmBEhaEuhUH58KC2wDT3rXtj8Lk+70Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008958;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
-	b=P8USoaIYKfiOpt5l1e7HrjPWKxRh+ehnVIINqz40Hc6sS64r118hknE2HBHnhziyoMz0
-	 g7+DBVboaI4PZIs7YmhdlVuvEvU0HolH1JGf+/3pOjHx3O/6xKsqAgaPBvvapct1g3R4V
-	 HrjtkQqW7K93p26y8EmFKv03Z8aGSuVRpuY2tU0b7CPfrz7ihpWMLVbKsXHVora4baoR/
-	 1QYauIFMtr7hDNmYXz2ljz04oqML3cWAuFa/vbGf42m2atij5PgVhQjZD4odtdd9PX/H+
-	 GgIO7nNMONElwEZRBCzk04Shqr10Zw1jKU8br5kw9FBNnI93BiVUatcyJd59u1TS1sA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrKttf7x;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.26
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796010123;
+	b=u5GMUyQflYTb6CrIaKudaEQEVj4n1+AY3BzorFHDbWOW+UTW0VAQtWq/dQ4Tp+2MjFqD
+	 bPbTANnxxA+B5VxBz1cxGr4UPkB7iTIM91w6BUIuPBCkVMMZcDlh1JwXvmv9pnR61sY/E
+	 XLIMLY8UU4B4sSu4MGJSMa8QvwW4XiyMbiL4+3xzU69q3Apzyy3xCWXT1b91FNDm1Zg8w
+	 0G/ZbQ1sngDyqzZpF1UE75kJiXu2j+S7XLSbm4ObDF0VBB9W/6xJrY/4W4dHz60Hhhk1a
+	 lrg5QNhz6IE7EwW+EKxjWFZ/JwZn2nb0tKqSJMEFJnfD9+zVUwfnNbLsv8Gwo7yhcXA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010123;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
+	 From:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cW55AfI99IE9f3b/aDmiTJJ4QbqXlifSktZWwU2vaRo=;
+	b=X0rbGaqu267hPP4Gq0v79FOJ2RSltVU2aQavYDN09qiv0f8Z2PNAgIsaT3RdPAFA9lA5
+	 YdKk+0RCN4PuyiYS778+gzxnbBy5BvfNEHUkymw6Qc8cdMzSFR1dt497v6vtMCBPM6tMu
+	 xP815cZArBBfOWLFiyPn5Afqw6tpcvn5kWHuOh69dwUC/3xL5jZwPYL6R2BRBQUpzQa1w
+	 QQKukunaCNMGo1bL8o8Lr2Ti5oYZQWLjqycxVpxkHXVjjy1fNg4ybmQXmZpQUBcpBlh3+
+	 dmWvccTbeVMq1evADjV5B15yY8JgJOgaYhF3ajtvJ441y5BhgozxirWGe/9A9DASZDw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="rojTD/O7";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.26
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011026.outbound.protection.outlook.com [40.107.208.26])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87ECA606A329
-	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 03:22:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87ECA606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FC4F606A325;
+	Mon, 30 Nov 2026 03:42:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FC4F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrKttf7x
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so6278840f8f.2
-        for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 19:22:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796008957; x=1796613757; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
-        b=jrKttf7x7cV9JNzjDfywxC/Rxt+m+NNhjdiX212Q/Col9lgWHqnjZftI/BG45OeT42
-         5gZpip5kpTiDaxFwLSo4spHDdCIKd6vFqHjTw4Ggg10+3GQGfJkPk63zBjgfjMvTZoA5
-         tsYGoldVCvE1PrWCX5vzDHVorvXPJc/7C7L994PExWlG/5CuLyshfG4CPnXa0YaD3PN2
-         UhaJFfZ81dfe1PRmd4SsWRomrbnX68ucaZsdFRFmaSqZ2Q3p+cj//6ZSUoxlbZm5rDKv
-         r1qQnRzBcFEhI2YdoO6sOqHJ2CxwKu5sRlBqfvLtVX5YEwUaDxQ8xMjogFJNYUMVoips
-         YpuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796008957; x=1796613757;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
-        b=xfZ2+jUg/185+a1draxpH8/SZn4dhEHoAwdbBfvnbRYaVOANHfIARIRdewwiODja9V
-         d32CIFv/LvvQRCQ3Kx0i979kS68gpes5qcxxYPrsgckLQXoihOzkZUwqaNnCOkCJDEQ+
-         oD3rOvk8P0plWe2HNT3S3d6RDdJCgC3olNEd25mAc767M6zoYT7hzWG8Avn1/2diZ/NF
-         i/7VDJ7r+36fUcvJ1eG10vkchZwf3A8MS6Cpnk1aI2iAvddxKdnpWXyrYygt94dKpAVC
-         DhXYByMI9UhhrYuuRzy7QyhWGwYSMI56E6AGSM2ow5QhmqjaHnLbeDWz40q9jJ5yFpn+
-         3/Ug==
-X-Forwarded-Encrypted: i=1; AL+hErHd3R2nxW0Qz9l/Nnghpncz/anXmZIxLOmzbrGxXMxTsbwsrW4fLjRMBX8J7RweQhBTeilya7+GJuatC6CX@vger.kernel.org
-X-Gm-Message-State: APuU4Z/9k33e21Jl0QdaNVuQGrkmVAiwqmU14Bp+zDeIgdZx+WVDoA/U
-	yqe8CpjYgMVjLYJxZrT5fVf/Cl6vw4s4rSu11xMbmC1ZDM/UzDslnahG
-X-Gm-Gg: AZFdTZfafKGn2tP6LbqvWbBKDSinw16DEy4Ppx67hSXExqBdJveUdlqIiW+SKhpQtse
-	Ujm+zZZ+yJV+vECnNKQ0ErWSgqn+pF0TDJf3hmZpS2qDQSqi7RgC8QJDl6Xgz01WNPB39M5v6CN
-	NJ1IySVXy7lpRBGYekTx5cXyQcX7ijnD2HW9DHxk0JRmoXcuCNY8NFJWOYfy5CpM8PlFByPPbtF
-	1c683QbD5HyL8yWnewkw3VZS35St8rKYPwUT4HPV9Ip8BpaLPJrD413pF7QqoZEnMq7SAY0rDvp
-	D2TMvjYUP+1JWtDG/xf2XGF+q4U7cqHnTnDmswzHYSWxpmI9NJsYUxGmQFSn8zjev5a5Qm7mFj0
-	aNJPcyUL2HbzdjxXM96SPG6HEvqV10ls2eLWUyQQYiLMdbzsiFf58ZEDSK8ctj9vqAMOYRbeiK2
-	sQcs1+zFbpj4IZA9THfS0bR6koArJ8byEradszN3kfcUC3zWHbo6iaOQHdTOSdqi0muy/UO4yfS
-	G2GSYQxcca4/EIQ5de6YfA7/fjHiAnZmBXfypVpWQkE+WQ+h6o8I+bj3b6O7lKF7OXPbEMLDppZ
-	2sbl1b+dC02CDXiGBYRc3l4e8A==
-X-Received: by 2002:a05:600c:4f10:b0:4a1:88de:9e8b with SMTP id 5b1f17b1804b1-4bb88807909mr712482085e9.5.1796008956584;
-        Sun, 29 Nov 2026 19:22:36 -0800 (PST)
-Received: from localhost ([212.73.77.104])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb884911e3sm1102537545e9.6.2026.11.29.19.22.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 19:22:36 -0800 (PST)
-From: Askar Safin <safinaskar@gmail.com>
-To: jarkko@kernel.org
-Cc: aleksa@amutable.com,
-	alex@amutable.com,
-	alexei.starovoitov@gmail.com,
-	arnd@arndb.de,
-	bpf@vger.kernel.org,
-	brauner@kernel.org,
-	containers@lists.linux.dev,
-	corbet@lwn.net,
-	dhowells@redhat.com,
-	ebiggers@kernel.org,
-	giuseppe@scrivano.org,
-	hughd@google.com,
-	jack@suse.cz,
-	jlayton@kernel.org,
-	josef@toxicpanda.com,
-	kees@kernel.org,
-	kpsingh@kernel.org,
-	lennart@poettering.net,
-	linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	luto@amacapital.net,
-	neal@gompa.dev,
-	oleg@redhat.com,
-	paul@paul-moore.com,
-	ptikhomirov@virtuozzo.com,
-	safinaskar@gmail.com,
-	sergeh@kernel.org,
-	skhan@linuxfoundation.org,
-	viro@zeniv.linux.org.uk,
-	zygmunt.krynicki@canonical.com
-Subject: Re: [RFC PATCH v7 00/26] userland: Userland containers
-Date: Mon, 30 Nov 2026 06:22:22 +0300
-Message-ID: <20261130032222.3688140-1-safinaskar@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <awqkft-e6Tbj7dbJ@kernel.org>
-References: <awqkft-e6Tbj7dbJ@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=rojTD/O7
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=uNeySNzyju0i9ZFNFJSxc+bSuDmaSgB5w7GSg0GK51BLhixpR+5Im8fP01z8bORX0UpRAq84m3GKdd/tKZLXBK9YlEt2fR7Mh5HLpX+j/yMwb4czvLm0S47HMo5NVJAWiTMWWMjusQKDO2BMZ9KrijJ8/ZGiS2dg51KD79lSbZlvpcVDKIQM31tRtTbpM0UT4nge3m5nom/0KkC3gM0YLJ386CJHL/imJ/QUzTVS+whdMoeWB0H1hv9+eZd5oe4CNVc+ZfRkjv6wmQ78X9acsXYUs9ukyrGyCDiyR81R7Xj97LGvNL11bdMg6oeH6ClnKalI0kPtPWtNK0YEW0i64Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cW55AfI99IE9f3b/aDmiTJJ4QbqXlifSktZWwU2vaRo=;
+ b=ruO9LWdGvQNKMWmktlCyzZRy/XTC/PdCBmFh1Hb3mIuiDqLVKJJSRBdHkdQ2QkvC/HAUBB7O1hhPGfAd9NyIcHBMB3UK0DawtYLYnxI/A/cjk/Iwtwr80IegVMrScswTM5YisM5sV2T5fTWvPdy2ypSuGbWyC5UplwJz0od9H8rsr8RR0ZouWG2eGBS6bDzE5R7UOfHqLcZNvaJ5q0zWzffHUECsSLdfaqkDiXtrhQlb+o3LnEryaUlyP7c4bOjF2pXSQmpKe17TvaUraQrk/YKlCJfOIzAbJ2CtyeO6tur69B3Wjaa3+I2MFMSRtEQirJ1KPZpZOuzrzHdLAl1N6A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cW55AfI99IE9f3b/aDmiTJJ4QbqXlifSktZWwU2vaRo=;
+ b=rojTD/O74Zx0sMo222IFHaeVWsKqZECgLA5JFo7pVzszsogt89SF6czV0Mjwx0xfwp5DCd707rXddVyqM4H2SKsa/nUfNHZPVQM/dVoUYqtGzxpSmjx4xOeRkExidtQK6iVW8XwNGfGS8GTX0AocqHUXJ8smeE+VB6vs//rnL1KQ67H4/QULAeg+MTH2AZ50tImWue+hUiMgQv1kJX6nAe0fpBBZDJ0RRiJXydnViIRQm48EhjpSr4SoXTnssJJtb6vid2/gpfKOz/oQfmERfP0D3bQkoAT4TzWfiXtELZOTxvOAp/2Y89+GbhjRxqrYUzk3T11SL1tHRcXRoi0BZg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by CY8PR12MB7340.namprd12.prod.outlook.com (2603:10b6:930:50::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 03:41:55 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 03:41:55 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 29 Nov 2026 22:41:53 -0500
+Message-Id: <DN88G7VDHS58.126NH3KZN5OMN@nvidia.com>
+Subject: Re: [PATCH 01/32] mm/shmem: count only the swapped pages in the
+ requested range
+Cc: <linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>,
+ <linux-fsdevel@vger.kernel.org>, <linux-cxl@vger.kernel.org>,
+ <linux-rt-devel@lists.linux.dev>, "SJ Park" <sj@kernel.org>, "Chris Mason"
+ <mason@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, "Hugh Dickins"
+ <hughd@google.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Mike Rapoport" <rppt@kernel.org>,
+ "Peter Xu" <peterx@redhat.com>, "Michal Hocko" <mhocko@suse.com>, "Kiryl
+ Shutsemau" <kas@kernel.org>, "Manfred Spraul" <manfred@colorfullife.com>,
+ "Davidlohr Bueso" <dave@stgolabs.net>, "Cyrill Gorcunov"
+ <gorcunov@gmail.com>, "Liam R. Howlett" <liam@infradead.org>, "Nico Pache"
+ <nico.pache@linux.dev>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev Jain"
+ <dev.jain@arm.com>, "Barry Song" <baohua@kernel.org>, "Lance Yang"
+ <lance.yang@linux.dev>, "Usama Arif" <usama.arif@linux.dev>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Rik van Riel" <riel@surriel.com>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Harry Yoo" <harry@kernel.org>, "Jann Horn"
+ <jannh@google.com>, "Yang Shi" <shy828301@gmail.com>, "Zach O'Keefe"
+ <zokeefe@google.com>, "Song Liu" <song@kernel.org>, "David Stevens"
+ <stevensd@chromium.org>, "Kefeng Wang" <wangkefeng.wang@huawei.com>, "Alex
+ Williamson" <alex@shazbot.org>, "Suren Baghdasaryan" <surenb@google.com>,
+ "Dave Jiang" <dave.jiang@intel.com>, "Matthew Wilcox"
+ <willy@infradead.org>, "Miaohe Lin" <linmiaohe@huawei.com>, "David
+ Rientjes" <rientjes@google.com>, "Shakeel Butt" <shakeel.butt@linux.dev>,
+ "Jan Kara" <jack@suse.cz>, "Mel Gorman" <mgorman@suse.de>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "John Hubbard" <jhubbard@nvidia.com>, "Gerd
+ Hoffmann" <kraxel@redhat.com>, "Vivek Kasireddy"
+ <vivek.kasireddy@intel.com>, "Dave Airlie" <airlied@redhat.com>, "Matthew
+ Brost" <matthew.brost@intel.com>, "Joshua Hahn" <joshua.hahnjy@gmail.com>,
+ "Byungchul Park" <byungchul@sk.com>, "Gregory Price" <gourry@gourry.net>,
+ "Ying Huang" <ying.huang@linux.alibaba.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Hagen Paul Pfeifer" <hagen@jauu.net>, "James
+ Bottomley" <James.Bottomley@HansenPartnership.com>, "Felix Kuehling"
+ <Felix.Kuehling@amd.com>, "Alex Sierra" <alex.sierra@amd.com>, "Balbir
+ Singh" <balbirs@nvidia.com>, "Kairui Song" <kasong@tencent.com>, "Qi Zheng"
+ <qi.zheng@linux.dev>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
+ Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He"
+ <baoquan.he@linux.dev>, "Oscar Salvador" <osalvador@suse.de>, "Muchun Song"
+ <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Rakie Kim"
+ <rakie.kim@sk.com>, "Hao Li" <hao.li@linux.dev>, "Christoph Lameter"
+ <cl@gentwo.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Sebastian
+ Andrzej Siewior" <bigeasy@linutronix.de>, "Clark Williams"
+ <clrkwllms@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Alexei
+ Starovoitov" <ast@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
+ Zhou" <chengming.zhou@linux.dev>, "Shivank Garg" <shivankg@amd.com>
+From: "Zi Yan" <ziy@nvidia.com>
+X-Mailer: aerc 0.22.0
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-1-f66094116801@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-1-f66094116801@kernel.org>
+X-ClientProxiedBy: IA4P221CA0005.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:208:559::10) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -131,150 +139,125 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|CY8PR12MB7340:EE_
+X-MS-Office365-Filtering-Correlation-Id: e9d07e29-aa1a-4772-b110-08df4e93e12a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|921020|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	2X7Pc6Q2IW3ZmtiiKXpSXqY+JQgUbC4S6hYzmMCMa+VPK4JtAUfZMTTBEKt6R7W7IHaVdjF/S0wTTFlSYRQhQDfcl9YORn33rk1U0CmGP3njKfXKvc3vZ/3tXTzZ+MbKCJcKNoiTAqhSCHVN4ZPKcKPOTyS9EQQpW3cl5Iwmb2z6wUSZLQA50OzoaIfTCZ+vExdK+XuelA8+4YoY1UjUbf8S5C+ry1TL1W+fXIevJ6wt/mf50q6xT8v2gCX5MnUF1ATBX8EKXiXQNrGZ2tgp/PbALD/AQkbxgl5mijDXpxobv90t9AtVShCaGAfCG7+qnYrJtialpHJdGH8b8OMK08UVfL1lS2gxMg6M7rxb4RDsNxq5+K1Kr9D6dA9LbOBe1l986Wk4UYs+O7Zt6BVc1fGl3Kv2vHYIB1Txx46c5hNMmEB2k1ere3kuYMQXX9J36IQhSDoAGQz7d31b6yZBD49AnJWqQSlIiGt8hYkDRNGeCU6KoQMwvltrSWe8FaE1+Mi+WeRZCOzCdfufEBdhc2A6YMPNASW1YrgTitxESDUwZOH73jlPxJ0HpaXGV0KTB78uWGlKCFwd8NX8nniVqbiNE+aQnZfK46A9beoBMxH+OM1Gr86X9xMcgOPXMlMZT1H64TN8aIFAyfgH2Hq0E1iXBF5p3TOKI0GRRlhSLW9uZki5xnp8qUP8GT/e6YzSzvm5l/7uaTmZClaIeRmIuw==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(921020)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?SVliYWNjeGtxVmJjV1NuVEVIYzNmNkhzbFVacDZodFZIczhYYzZwUXVxL0tp?=
+ =?utf-8?B?WURHT21aZm9vMmhGdzViMXgyR0c4aEpaSWdDNk5nT0RQeGtCbndDdFhqYzYv?=
+ =?utf-8?B?OUdoVnhqY2Q0emNiK25QdFI2YzJ4TGM0Mzh0SUpubC9OTkdlcENCRTF6TUxl?=
+ =?utf-8?B?dVRNZldKZ3k1T0VQT3VLWWQ0bFFlYkZBeGVuOGpoVWcrNHZncExuYm9ocmNY?=
+ =?utf-8?B?MjRKVDZVbFZtSEJPQUJjWXF6S1J0bXRuRUM3WS9pQzJFTmtoNndIeGVUTTlz?=
+ =?utf-8?B?SmhqRW5lQVVwbU5HWFpSeGJ4WGxGUDlWa001WjRQYnZjaVJyOHhUS2RaS29q?=
+ =?utf-8?B?S2pwZ0dENjliT0o0bGhzTGQzaUJEWHU3ZEZISWR5WEJvRjRNMUg4R2RhdTRk?=
+ =?utf-8?B?amxvZlR5d1k0S0Jva1JtSGE4dnlFZk55SmRIb3hvMGRLRmNxSi9BMFpXYlRB?=
+ =?utf-8?B?UjBscUJkdVNwQ3MrZ2lVQnFPaUJWMmt2SVFVNGFXNi90eHI5a01ETEwyM3p4?=
+ =?utf-8?B?dGw5ZzVScTdCS2lBNGs5TTRaQzRmS1pjQlJGRGVZa1ZHT25uOHFSQUFibERq?=
+ =?utf-8?B?MHZvMXM4SEI2K3Q3dGR6OXl2SUhZc2FmNXh6enViTGk5WU9LT0hLNitnSUdl?=
+ =?utf-8?B?SWJSNS9tT3FnRWJXeVA5QXQ3TVZONkUrTlNQZjNtbW1tMUdjeTU2ZUxVaG1n?=
+ =?utf-8?B?UEZtT1JQQVVJUmt1QkRRRWRqTExDM2piaDVEaVdNdmlGT011RjNSK1huZ2l1?=
+ =?utf-8?B?MUxURFdYd0J1eE9EaHR6STJVUitLTGZFZnZPT1RGYVRjb1VBOThKcHRGNXlN?=
+ =?utf-8?B?TEt4Z3VwNU9jZnhrcmV6UjlLczlCZjRzV0NIMFNOUEhxRzdKQTZMYTV2Q0hE?=
+ =?utf-8?B?SDlIQnZ6MzNuZExUd0c5OGc4THl4RzRaazRvL3A4YUdjenlFTGJjd1dFaGty?=
+ =?utf-8?B?ekwrT3F6NWtwa0czeDIxSVBCTk5kSXFZcUJzREhYbE1aa1pEUFlXdUlJTlpM?=
+ =?utf-8?B?UmN4Tm5BbE14VkMxMGxKOTZkaU0vbXA5TmtieXJOVUJzYzkrOURqMXh3aURo?=
+ =?utf-8?B?Y3N1L1E5ZlRYdlJmcDkvVmQrUFRSN0RYUlBuQllRNHhGbUpMWTVDV3dxQnd1?=
+ =?utf-8?B?TTBUT3FwUTBXTWwyN3RtdkQ2eWlKTDB2WHNGRG03SlJUT1p4TVo5czg2N0lh?=
+ =?utf-8?B?cmxMRmNzdElFL0IzMXAveEFDTGlMOHlCVzhQRUFGRTZ5bGcrd2Y1eldsK0dB?=
+ =?utf-8?B?YmI3WjlXV1lSRmFVYk1SdnBiZWRIa0M1TXA4WmxQeldrL0ROdEE1eFBDRFhB?=
+ =?utf-8?B?RFpDMVNXVUNFcFcySFhtY0t1dm51a2dtakE2TXhBTTBJSEQxTmRrcXdaSEJu?=
+ =?utf-8?B?RDV3Rjl2Z2hYcGhpc2hNTzJSaTRhVXpVemxaZkF6NXdVY2x0RFNDdTlkZnJW?=
+ =?utf-8?B?K1R2Qk0wSkdmbmZjQmx3eEVONkNXaFltZGZZbEozd1IyUVFIWEVCTFM3RGJY?=
+ =?utf-8?B?di9vZThJZ1VrNkp5cFhwUUUrbFpmQ3NSRzQ5ZXN6ZlNXSnRXZkM5bXhSQTlk?=
+ =?utf-8?B?RzF6SzB0Mzk3MEVuV05IZnBHRFZoNnNoOUxDRkJNWmFUdFFYSFEvUGhiY2pH?=
+ =?utf-8?B?bnFwZG9lMG54dlppS3lmZFU4Ni9LWUsvUnlLT2wxT01JWUpuMmM2MWZjNXVP?=
+ =?utf-8?B?dTVVQitCaStFOFVNdGFWR1B1Wk9kV21wRUNLU3VlR3UzQnNITlVtYWNTZHg0?=
+ =?utf-8?B?RWFNM1RSemJ5MlgxM01PanZja1BuM3c5cEhBaXpaL0VodjE3SGVQcXg4SVBP?=
+ =?utf-8?B?cDBFNWJvQUkzR1UrMytkK2VJcTc0K0M2em5IL2ZIdVJ3VUlOSkxZV1ZOMHZu?=
+ =?utf-8?B?V2dleWlqbVlQTE1xSStFeEhTeFNhNDh6dGF6ck94elpUaVF3N2JxcVBIdHAy?=
+ =?utf-8?B?eUVnTHBRNjhiK25Sb3hBVXZGNCt3dmxnWTVRVGRtY1FrVFh4aHF2R28wcFZO?=
+ =?utf-8?B?S1VDK2tKY0ZJYVlXUnYvbitsbm1KUk50TXA4c25Oc2JMVExHNEVQSkRQT04v?=
+ =?utf-8?B?QVlNNUVCQnZjZmpEcVozL3ZmZXhXUGdXbzdJQUdGRW12KzBjVVlTWWVjckxL?=
+ =?utf-8?B?RmVzM0Jlc3pYVE5aR2F6KzNoVGpIb2pCYVFjbFFSRWJQRmk4YitFNERib2RF?=
+ =?utf-8?B?alpiRHI2THh5ZElXVmpOeUJDYXpvZjFIMncwMmpPb3V1YUl6cTkxMnVpM3BJ?=
+ =?utf-8?B?OXBmRlozOTJGYk5hRDNQQmh3UmdydVU3K3h4cVpZYlYvMVRMUzJVZnYwUmNE?=
+ =?utf-8?Q?0rnaoQmEfQVm07FFEY?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e9d07e29-aa1a-4772-b110-08df4e93e12a
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 03:41:55.6452
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: LuYrk5pZZMIS23zt4XRHQiDDR9yaZiYUg7AA2L82Uan7Z3V5pjU7CStv9NwpgcEF
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7340
 
-Jarkko Sakkinen <jarkko@kernel.org>:
-> We all have things that I like but let's talk about facts instead.
-
-Let me clarify: I don't mean that we necessary need to have
-embyotic state. I meant that we should not have time window, when
-we execute code of container manager and in the same time we are
-already inside container. This can be achieved by different ways, such
-as embryotic state or (somehow) by atomic fork+exec.
-
-Every time I say I like embryotic state I really mean that I want
-any kind of mechanism, which prevents that window.
-
-When I first learned about fork+exec in UNIX, I thought that this is
-very ugly design. Later I learned that this is needed to adjust
-state before exec, for example, opening and closing descriptors, etc.
-
-So I started to believe that fork+exec is clever design.
-
-But then I have read "A fork() in the road"
-( https://www.microsoft.com/en-us/research/wp-content/uploads/2019/04/fork-hotos19.pdf )
-(disclaimer: this article comes from Microsoft)
-and I changed my opinion.
-
-Now I again believe that fork+exec is bad design. This is UNIX legacy.
-
-Proper design should be what authors of this article proposing. Here is
-text from that article:
-
-> While a spawnlike API is preferred for most instances of starting a new
-> program, for full generality it requires a flag, parameter, or
-> helper function controlling every possible aspect of process
-> state. It is infeasible for a single OS API to give complete
-> control over the initial state of a new process. In Unix today,
-> the only fallback for advanced use-cases remains code executed after fork, but clean-slate designs [e.g., 40, 43] have
-> demonstrated an alternative model where system calls that
-> modify per-process state are not constrained to merely the
-> current process, but rather can manipulate any process to
-> which the caller has access. This yields the flexibility and
-> orthogonality of the fork/exec model, without most of its
-> drawbacks: a new process starts as an empty address space,
-> and an advanced user may manipulate it in a piecemeal fashion, populating its address-space and kernel context prior to
-> execution, without needing to clone the parent nor run code
-> in the context of the child. ExOS [43] implemented fork in
-> user-mode atop such a primitive. Retrofitting cross-process
-> APIs into Unix seems at first glance challenging, but may
-> also be productive for future research.
-
-I totally agree with this. And this is exactly what Bacik proposes.
-
-Note: I don't mean that I agree with Bacik's design fully.
-I just want to point out that I agree with his embryo design.
-I also have a lot of objections to his patchset, you can see my answers to
-his patchset.
-
-Bacik wrote in cover letter (about existing containers):
-> and a task can be half way between two sets of
-> namespaces at any given moment, which is where a depressing number of
-> our bugs come from.
-
-He meant here set of namespaces of container manager and set of namespaces
-of container itself.
-
-And I agree. We should not have that half-state. And this is why
-we should have embryotic state.
-
-There already were a lot of attempts to finally fix fork+exec. Namely:
-- https://lwn.net/Articles/908268/ (Introducing io_uring_spawn)
-- https://lore.kernel.org/all/20241209234316.4132786-1-krisman@suse.de/
-- https://lore.kernel.org/all/20260528095235.2491226-1-me@linux.beauty/
-- https://lore.kernel.org/all/cover.1784204592.git.me@linux.beauty/
-
-> CVE-2019-5736 was also not a sibling process racing the pre-execve
-> window: it happened inside execve() itself via binfmt_script resolving
-> container-controlled #!/proc/self/exe.
-
-Okay, my mistake here.
-
-> CLONE_INTO_USERLAND rejects CLONE_VM, CLONE_FILES, CLONE_FS, and
-> CLONE_SIGHAND, keeps exec_state->user_ns in the caller's outer user
-> namespace, and resets exec_state->dumpable to suid_dumpable (0) when
-> installing userland->user_ns. Until execve(), ptrace_may_access() checks
-> CAP_SYS_PTRACE against the outer user_ns, so processes inside the
-> userland cannot ptrace the child or access /proc/<pid>/{exe,mem,fd}.
-
-All this sounds like kludges, instead of proper design, i. e. embryos.
-
-> I mean just saying but wwanting an embryonic task state in Linux is
-> backwards architecturally for any possible topic.
-
-We should break free from UNIX legacy.
-
-Please, read this: https://prog21.dadgum.com/74.html .
-Especially this part:
-
-> Enough time has passed since the silly days of crazed Linux advocacy
-> that I'm comfortable pointing out the three reasons Unix makes sense:
+On Sun Nov 29, 2026 at 5:06 AM EST, David Hildenbrand (Arm) wrote:
+> shmem_partial_swap_usage() counts whole swap entries even when only part
+> of an entry falls within the requested range. Further, when a walk
+> starts inside a large entry, xas_pause() can resume beyond its end and
+> skip subsequent entries.
 >
-> 1. It works.
-> 2. It's reliable.
-> 3. It stays constant.
+> Consequently, we can overcount "Swap" in /proc/<pid>/smaps and
+> smaps_rollup, especially for private writable mappings where the
+> function can be called once per empty PTE, but we can also undercount
+> it.
 >
-> But don't--do not--ever, make the mistake of those benefits being a reason
-> to use Unix as a basis for your technical or design aesthetic. <...>
-> Use Unix-like systems because of the three benefits above, and
-> simultaneously realize that it's a crusty old system from a bygone era.
-> If you put it up on a pedestal as a thing of beauty, you lose all hope
-> of breaking away from a sadly outdated programmer aesthetic.
-
-Next.
-
-> The build phase on struct userland (USERLAND_INIT, before any task
-> exists) lets clone3(CLONE_INTO_USERLAND) stay an atomic copy_process()
-> step and execve() stay as it is.
+> Let's fix it by clamping each entry to the remaining range and advancing
+> "start" to avoid counting pages twice, and by using xas_set() to resume
+> at the first uncounted index after cond_resched_rcu().
 >
-> It fully lives in the *pre-existing syscall paths*".
+> This has low urgency, as it only affects the "Swap" statistics in
+> /proc/<pid>/smaps and smaps_rollup. No need to CC stable.
+>
+> Fixes: 50f381eccefd ("mm: shmem: extend shmem_partial_swap_usage() to sup=
+port large folio swap")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+>  mm/shmem.c | 24 +++++++++++++++++++++---
+>  1 file changed, 21 insertions(+), 3 deletions(-)
+>
+<snip>
 
-Did you actually read Bacik's patchset? Know your enemy! :)
+>  		if (need_resched()) {
+> -			xas_pause(&xas);
+> +			/* Resume at the first index that is not counted yet. */
+> +			xas_set(&xas, start);
+>  			cond_resched_rcu();
+>  		}
+>  	}
 
-His changes to clone and exec codepaths are susprisiongly small, too.
-"copy_process" stays. Changes to "copy_process" are minimal.
+This part reminds me of Lorenzo's fix to filemap_cachestat()[1]. But
+there is no fix for racing with collapse/split like [2], doing
+xas_set(&xas, start) regardless need_resched(). It is about smaps, so
+maybe it is tolerable.
 
-In his patchset we first do full-blown kernel_clone. The most
-significant change is that new process has no (userspace) MM.
-But it has kernel stack and can execute kernel code.
-New task immediately starts executing kernel code (just as kernel
-threads usually do). Then it calls kernel_execve and executes userspace
-binary. Everything is very similar to user-mode-helpers.
 
-So effectively (in Bacik's patchset) we keep usual fork and exec code paths. We just do not
-execute parent userspace code between fork and exec.
+[1] https://lore.kernel.org/all/20261111-mason-migrate-et-al-fixes-v1-2-3d2=
+454362e8d@kernel.org/
+[2] https://lore.kernel.org/all/20261111-mason-migrate-et-al-fixes-v1-3-3d2=
+454362e8d@kernel.org/
 
-Also, "It fully lives in the *pre-existing syscall paths*" is not
-necessary something good. We should not be afraid of making big changes.
+After the patch, the xarray walk code looks very similar to
+the filemap_cachestat() one. So
 
-Also, I just asked Claude about your fork and exec implementation,
-and it found a bug in your exec design:
+Reviewed-by: Zi Yan <ziy@nvidia.com>
 
-> One exception: if the process has no read permission on the binary,
-> would_dump() [during execve] moves bprm->user_ns up through parent namespaces
-> until it reaches one that is privileged over the file.
-> In that case exec_state->user_ns after exec can still be an outer namespace,
-> and dumpable stays at suid_dumpable.
+Later, we might want to come up with a common helper for them.
 
--- 
-Askar Safin
+--=20
+Best Regards,
+Yan, Zi
+
