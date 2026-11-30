@@ -1,54 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048185;
-	b=dAOD1GIjKAuz8Fb1O0V2N8VzBweKW2s/b6+YiEuF8Vdv3E9Zw2Tt5VcPlnv+sJMejP6o
-	 QguraASrAOaPHNm3XTdijEttO9wJ9SGhhqA7qiXyJ6cEtjuIRAIAn+Wy2OBW/fNtw0JIk
-	 gl4QPH3zFeOT0iblxdCydKpHIVgDHuLeGuT7amXblH3XkBWa5EkakKx3PzALc/rzStJDY
-	 G8KmjuVgC0xxS5d9V6v1FmNwSpO1xpavT2owWprazwk/qppKh6KgOWbPgy7WC6HyNpayd
-	 /3hdVuyTgNLPjsY6uIosGizBSPyvxPMdVyHP7lSgDvElDBEaD4zku82EzHsMHsHdZlg==
+	t=1796048435;
+	b=raP4GNPKcCgGxIai4vsAdzJs34axzcK/fK/l9Q9TeOVOvc5W110U/SGPjDO36fVZ5Xvv
+	 YWIA3zhbRkQzvPpn9nQyu/cAuaF76xT1Pw3iHw6sjTtMJEsb/EQfXrWWe798onq2NkChl
+	 Ky0iS3pLy81r5+mjlKjBQWcpgR0rxIzCX8guKj1x5gSo5ndlNjbFfgDkEgNX8ZerLDgCo
+	 hu8dS22y2Giz7xnbFkVjiseIsGJm0F98GsLHcdXJj+MdLjtg8B0Clm19xUppQNfOpFHRj
+	 fsaywNU5EgRKk5N2GWTJoCK1klxzbZv9PbIn/yKxdBieJ2mNQpZP9yFGh8VGb3vz9wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048185;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=VihrkhNlqC4AdHtPmWcKs+Nb8ujHu/eqXaVGoUktiE8=;
-	b=T2cuh8nbDkPI780dScjuE9l9zm0p5bYIz4V/A3kDYbTRJXyzjcUTM4c18OodxL23YRoL
-	 hUDtC5zrNSdwO8IdHdpfbkY+04MGkw4ll3J5y9JhL1CC9MQlzYbxmoeHuXqwnSq9Ev1BL
-	 BdBltjYluR6IYRpx0nm/sks3Y2I7FlpgF4Pl+5bmcnVkKha0mkGnmDaGovP5hxXFB11xa
-	 anNXHDqPzt2JNOMNksUOu6m3Tk2NxAubzpqigvlG2hccfXFDQaEiDafYJVdNK9caIfZjk
-	 EI9dtdwE8SxBxRYXKmQcy/b8le8FfxXUU7sIIiqsOvXsYNBwL9SEWobztqLKIU+MG2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048435;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9TarlZ99nQ5Hy5pYw8hwe/JGpK7QURPk7bm55qLC3eY=;
+	b=4lLZBpv7yyy4Qj9ygDvIwVQ1aw9OqhRt+VHBA+vkJMi3jttjY90o5W7+B2mWXoAsqB4Y
+	 Ra06x1YwJvALIEHnNREljXbr0gvq3sxjJ2HSM7bILzn0RSnEZ3vEHEF8cNN5IgG5HAN6u
+	 49UDKuvju3UZaaUAXy5hYNUgEsszUYaavp/4J0pB6FWTshntPeguOHR3lyy7IsiTOxU5b
+	 T9zTx86IyKMa+V/9oYZDqBdTR/XJlojICOFsIYJYCGpGI9Odl8HdAR3PdnzQzX6/VQHla
+	 7Nr35tgLVWcSY3MpI3aeX/kQXJ+5tcNLMhu9zjkCq+K5m0MvweEguag52NNQXG5fSjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.161.72
-Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvczYcgA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8569A606A327
-	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 14:16:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8569A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71b793871dcso5468716eaf.2
-        for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 06:16:24 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796048183; x=1796652983;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=VihrkhNlqC4AdHtPmWcKs+Nb8ujHu/eqXaVGoUktiE8=;
-        b=F0ZctgLEkLlWVHg9MQTne/LSqAQMo69AtzJZD4tfiC0tO+6mwNqhXQIQ8H99H61Gft
-         Ym9qgbKVbhbHO1/kmH2xU7oix4wvOrxOVuxRgexoKMKqJH4L1hVBSM9lNAo0wr5mHfkV
-         9d8XLLzA4DyjF76kDLMc+6xaJPe04S4xnlOzRMZR78LugosGWRWAP/DkhTRwI1hTuJhc
-         kyM1D/Ov2ERdNdDDCdfp0vlRGzQ+H6Ot6TNanau/aCGH22KzxXzDTCft/AQ01AbhVwty
-         b729Wfyaxfi9kQPTI0Z7J6LXte5y7DKIjYExJmj94+cMhwxMGrw5Ovt6IYkgxv4YiBth
-         W26Q==
-X-Forwarded-Encrypted: i=1; AL+hErG4SYxLcHSYC6e9seBITa8VG8GHfe+RGWQvDfOYWJcMNU1hki16e0YTTFLGpSbA6WA78b4MNRKj2pID4aw5@vger.kernel.org
-X-Gm-Message-State: APuU4Z99rxiaK2d7lMHdN2Ha7H/ksrejzs0plzm4+jDB+c1SSr84Wsfd
-	TfZX9622NZC6syBgW7gMJhtdmwIAeqxfx40l6Jff/fVFrDkRKNG6niJWtZeWBcMOQNBYogn3v6N
-	aMGLA/tplVktSjSF6K73upEBSGT3FwdG4GOujmo9mqGSj2gzIMFmq1NkxzN4=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4997606A320;
+	Mon, 30 Nov 2026 14:20:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvczYcgA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C88821F0092A;
+	Mon, 30 Nov 2026 14:20:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796048434;
+	bh=9TarlZ99nQ5Hy5pYw8hwe/JGpK7QURPk7bm55qLC3eY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UvczYcgAwuMhr2jCVfAUgdaXaeCl3I9QWl2ovKokNd4YWrsJO9HeXpeMPY+ZepJNm
+	 zj8ZsdHQx2uZm8/KrqXAlgVPlNG+4oGhyWZ8Gz32Mv0CULnl9P/p3olh7AOChuNIyl
+	 0Tr4Z2Glf3SGzysmT3GrN+K9AUSrUN8bvdOngkFxk5OvO7OeZ9fuYwN6xqy2OupkFE
+	 fdVaA0nYzUztoxSkzqTZmWGJ5LigOrUYVyaVCElTf2HCW4sYzbTda1+C0P35fhdLau
+	 8rjPyCB14f4l8fBM6p73aKGR8HzwzgaJ4+pRArRIfswenH5uKFuIhntnOjq4WJ1DMW
+	 qTlUdnhds3APQ==
+Date: Mon, 30 Nov 2026 14:20:23 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
+	David Rheinsberg <david@readahead.eu>, Hugh Dickins <hughd@google.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	David Hildenbrand <david@kernel.org>, Jann Horn <jannh@google.com>, Alex Shi <alexs@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Pedro Falcato <pfalcato@suse.de>, 
+	David Rientjes <rientjes@google.com>, Rik van Riel <riel@redhat.com>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	=?utf-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, Arnd Bergmann <arnd@arndb.de>, 
+	Stephen Rothwell <sfr@canb.auug.org.au>, Muhammad Usama Anjum <usama.anjum@arm.com>, 
+	codalist@coda.cs.cmu.edu, linux-mm@kvack.org, Andrei Vagin <avagin@gmail.com>, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH 1/4] coda: never point a file's f_mapping at a
+ container's mapping
+Message-ID: <aw2EjGyP_g-VGVGf@gremlin>
+References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org>
+ <20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org>
+ <20261127124428.f1f66c6244d3e5c2811f56de@linux-foundation.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -58,107 +70,117 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:f026:b0:716:c0d5:2cfb with SMTP id
- 006d021491bc7-71b39298da1mr26818950eaf.6.1796048183241; Mon, 30 Nov 2026
- 06:16:23 -0800 (PST)
-Date: Mon, 30 Nov 2026 06:16:23 -0800
-In-Reply-To: <20261125034543.4084039-1-neilb@ownmail.net>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0d8537.3ba11d86.1c9c77.000f.GAE@google.com>
-Subject: [syzbot ci] Re: multiple-filesystems: prepare for changes to VFS locking
-From: syzbot ci <syzbot+ci3daedbf6bd424b1a@syzkaller.appspotmail.com>
-To: amir73il@gmail.com, anton.ivanov@cambridgegreys.com, brauner@kernel.org, 
-	coda@cs.cmu.edu, codalist@coda.cs.cmu.edu, dhowells@redhat.com, jack@suse.cz, 
-	jaharkes@cs.cmu.edu, jlayton@kernel.org, johannes@sipsolutions.net, 
-	linux-afs@lists.infradead.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-um@lists.infradead.org, 
-	marc.dionne@auristor.com, neilb@ownmail.net, richard@nod.at, 
-	viro@zeniv.linux.org.uk
-Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127124428.f1f66c6244d3e5c2811f56de@linux-foundation.org>
 
-syzbot ci has tested the following series
+On Fri, Nov 27, 2026 at 12:44:28PM -0800, Andrew Morton wrote:
+> On Fri, 27 Nov 2026 19:45:40 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+>
+> > Coda file systems stack differently from other stacked file systems.
+> >
+> > On mmap(), coda_file_mmap() switches both the Coda inode's i_mapping and
+> > the Coda file's f_mapping for the mapping of the container file. This
+> > causes two problems.
+> >
+> > Firstly, the container file may not remain pinned, at which point this may
+> > result in a dangling reference in coda_file->f_mapping, and so a
+> > use-after-free in mmap() or lseek().
+> >
+> > This can happen when you open the same inode across two files, mmap()'ing
+> > in one, which assigns the i_mapping, and open()'ing another, which assigns
+> > that i_mapping to the file's f_mapping, if the cache manager gave the two
+> > files different containers. Each file pins only its own container.
+>
+> Yeah, I hit this while getting
+> tools/testing/selftests/mm/memory-failure.c to work on all Linux
+> filesystems.
+>
+> > --- a/fs/coda/file.c
+> > +++ b/fs/coda/file.c
+> > @@ -182,7 +182,6 @@ coda_file_mmap(struct file *coda_file, struct vm_area_struct *vma)
+> >
+> >  	cii = ITOC(coda_inode);
+> >  	spin_lock(&cii->c_lock);
+> > -	coda_file->f_mapping = host_file->f_mapping;
+> >  	if (coda_inode->i_mapping == &coda_inode->i_data)
+> >  		coda_inode->i_mapping = host_inode->i_mapping;
+> >
+>
+> I had this change.
+>
+> > @@ -248,6 +247,19 @@ int coda_open(struct inode *coda_inode, struct file *coda_file)
+> >
+> >  	host_file->f_flags |= coda_file->f_flags & (O_APPEND | O_SYNC);
+> >
+> > +	/*
+> > +	 * On mmap coda_inode->i_mapping is updated to point at the mapping of
+> > +	 * the mmap()'d file's container, and do_dentry_open() propagates that
+> > +	 * to coda_file->f_mapping.
+> > +	 *
+> > +	 * However coda_file's container may differ, in which case the lifetime
+> > +	 * of that mapping may not match that of coda_file.
+> > +	 *
+> > +	 * To avoid a dangling pointer, reassign the mapping to the canonical
+> > +	 * one.
+> > +	 */
+> > +	coda_file->f_mapping = &coda_inode->i_data;
+> > +
+> >  	cfi->cfi_magic = CODA_MAGIC;
+> >  	cfi->cfi_mapcount = 0;
+> >  	cfi->cfi_container = host_file;
+>
+> But not this one.
+>
+> Is it truly needed, or is it a future-safe defensive thing?
 
-[v3] multiple-filesystems: prepare for changes to VFS locking
-https://lore.kernel.org/all/20261125034543.4084039-1-neilb@ownmail.net
-* [PATCH v3 01/11] coda: don't d_drop() early.
-* [PATCH v3 02/11] hostfs: don't d_drop() before d_splice_alias() in hostfs_mkdir()
-* [PATCH v3 03/11] afs: don't unhash/rehash dentries during unlink/rename
-* [PATCH v3 04/11] afs: use d_splice_alias() in afs_vnode_new_inode()
-* [PATCH v3 05/11] afs: use d_alloc_trylock in afs_sillyrename()
-* [PATCH v3 06/11] afs: use d_duplicate()
-* [PATCH v3 07/11] Revert "VFS: Add LOOKUP_SHARED flag."
-* [PATCH v3 08/11] VFS: use d_alloc_parallel() in lookup_one_qstr_excl().
-* [PATCH v3 09/11] VFS: drop parent lock across d_alloc_parallel() in d_add_ci()
-* [PATCH v3 10/11] procfs: drop parent lock for d_alloc_parallel() in iterate_shared()
-* [PATCH v3 11/11] afs: lookup_atsys to drop and reclaim lock.
+It's absolutely needed, yes. mmap does:
 
-and found the following issue:
-WARNING in __d_instantiate
+  	if (coda_inode->i_mapping == &coda_inode->i_data)
+  		coda_inode->i_mapping = host_inode->i_mapping;
 
-Full report is available here:
-https://ci.syzbot.org/series/40059ff9-f889-41eb-a302-2ab5cd7cd35d
+And do_dentry_open() does:
 
-***
+	f->f_mapping = inode->i_mapping;
 
-WARNING in __d_instantiate
+So removing the coda_file->f_mapping assignment there doesn't save you. It only
+addresses things at the point of mmap not open().
 
-tree:      axboe
-URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux.git
-base:      4843f6873f7c4835e62f2c73ba0fd538e57a2f22
-arch:      amd64
-compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/1d6773c5-8ff3-4a0a-b3eb-badd244c6084/config
-syz repro: https://ci.syzbot.org/findings/f0199f29-199e-4349-9992-9ba3c3f1f339/syz_repro
+So you can still end up with a dangling pointer.
 
-EXT4-fs (loop0): mounted filesystem 00000000-0000-0000-0000-000000000000 r/w with ordered data mode. Quota mode: journalled.
-fscrypt: AES-256-CBC-CTS using implementation "cts-cbc-aes-lib"
-------------[ cut here ]------------
-d_in_lookup(dentry)
-WARNING: fs/dcache.c:2261 at __d_instantiate+0x3f4/0x700 fs/dcache.c:2261, CPU#0: syz.0.17/5910
-Modules linked in:
-CPU: 0 UID: 0 PID: 5910 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-RIP: 0010:__d_instantiate+0x3f4/0x700 fs/dcache.c:2261
-Code: 03 41 80 f6 01 41 0f b6 ce c1 e1 0d 09 c1 89 0b 48 83 c4 10 5b 41 5c 41 5d 41 5e 41 5f 5d e9 13 0b b2 09 cc e8 ed f8 6c ff 90 <0f> 0b 90 e9 7f fd ff ff e8 df f8 6c ff 41 81 cc 00 00 01 00 e9 34
-RSP: 0018:ffffc90003ae7bc0 EFLAGS: 00010293
-RAX: ffffffff825c4293 RBX: ffff888118881a00 RCX: ffff88816df90000
-RDX: 0000000000000000 RSI: 0000000001000000 RDI: 0000000000000000
-RBP: 0000000001000000 R08: 0000000000000003 R09: 0000000000000004
-R10: dffffc0000000000 R11: fffff5200075cf70 R12: 0000000000100000
-R13: dffffc0000000000 R14: ffff88811e3341b0 R15: ffff88811e3341b4
-FS:  00007ffa59ce46c0(0000) GS:ffff88818bdec000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 0000000000000000 CR3: 0000000118096000 CR4: 00000000000006f0
-Call Trace:
- <TASK>
- d_instantiate_new+0x8c/0x270 fs/dcache.c:2319
- ext4_mkdir+0x92a/0xce0 fs/ext4/namei.c:3048
- vfs_mkdir+0x452/0x6d0 fs/namei.c:5443
- filename_mkdirat+0x284/0x5b0 fs/namei.c:5476
- __do_sys_mkdirat fs/namei.c:5497 [inline]
- __se_sys_mkdirat+0x35/0x150 fs/namei.c:5494
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7ffa58da89c7
-Code: 00 66 90 48 89 f2 b9 00 01 00 00 48 89 fe bf 9c ff ff ff e9 db f7 ff ff 66 2e 0f 1f 84 00 00 00 00 00 90 b8 02 01 00 00 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007ffa59ce3e58 EFLAGS: 00000246 ORIG_RAX: 0000000000000102
-RAX: ffffffffffffffda RBX: 00007ffa59ce3ee0 RCX: 00007ffa58da89c7
-RDX: 00000000000001ff RSI: 0000200000003740 RDI: 00000000ffffff9c
-RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000200000003740
-R13: 00007ffa59ce3ea0 R14: 0000000000000000 R15: 0000000000000000
- </TASK>
+The fundamental issue here is that state with 1 lifetime (container
+mapping) is being tied to an inode with a separate lifetime.
 
+And there's nothing holding a reference or expressing the dependency, meaning
+you get a dangling pointer if the container manager does something insane.
 
-***
+(BTW I actually merged 2 AI patches into one for this fix, the original
+solutions were kinda horrible, this makes it into one cohesive change).
 
-If these findings have caused you to resend the series or submit a
-separate fix, please add the following tag to your commit message:
-  Tested-by: syzbot@syzkaller.appspotmail.com
+>
+> If the latter, Tested-by-me:.  If the former, Mostly-tested-by:me.
+> Either way, Acked-by:me.
 
----
-This report is generated by a bot. It may contain errors.
-syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+Thanks!
+
+To make David's life easier (I assume he's taking?):
+
+Acked-by: Andrew Morton <akpm@linux-foundation.org>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+
+>
+>
+> It's always seemed a big wart that file->f_mapping even exists.  We
+> should get that via file->f_inode->i_mapping!  But you-know-what tells
+> me that "/dev/mem sets the opened file's f_mapping to the shared
+> I/O-memory mapping; /proc/bus/pci does the same.  Their f_inode still
+> identifies the device or proc entry" so sigh.
+>
+
+Yeah anything that is changing state like that like this is very sketchy. And we
+definitely shouldn't have allowed it.
+
+Or an mmap hook with a pointer to key kernel state...
+
+--
+Cheers, Lorenzo
