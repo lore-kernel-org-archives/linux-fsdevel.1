@@ -1,101 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031253;
-	b=xI+qDukRWJrYYN8oicrNXU45e0eAclSfJEttkCP8WQD5e14CPEU3X4SMFOyGRG0LGXuA
-	 +mxlsMQCqsFL6lStJ6U0afJOorecLFeRuJltCz+MuKmNiFcf+6eu89XEeYsz/2Bo7rvqz
-	 QyBT97LEobR58XipyyAMJttILvId/OgH0YhScNtmpCp/hIMTbudoYJk/beumDpG9Xe6Uv
-	 0BAeGx6oFWD2vZB/lRdza7mPGErcg6RvIKm76QAWi8myKTA9GPFkumAgsAM+CP8rkZ012
-	 rgQcOSn/TITKPNb5y9wNnlfoVBJPsrieKzXJmUSt4x13z1x42w+b2/hEswfVgrR/ZNA==
+	t=1796031479;
+	b=pI4upicf5N0BweIhzyoLI3w8VoNRWNio2nFDaZfqkGUSEcn3LSqbGGWbILCUgZDtDaBz
+	 kTNV0jHKO262pUyF+6qHzpDyNc/OZpdAUouB1x63ZXETduqKTZFkH8/+/vgrWUgrezgA9
+	 n3BIq/Ngr6yjYufF7zWXzr5H4L6J7zk1LITW7bl2tYynenBiUiSTpS8zb7Ff9ilVT6//X
+	 /JyLo3juOgGKs1OBi4iIDzg4FRYdzCzMja5CI+AGEf0vUZcrps4Whky330qZV/0gUMJyU
+	 w3t1tIFkVQWq/ofY5sh5W6L1uGwvhTR1M6crMTOJSsTEnXvAgTt9hBlfns/lJ/cF5xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031253;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yubjUdLOAnwdmV61T2shqD6JhRlcZKnvENY68gG8MI0=;
-	b=kh3gV7+DS5dq1C5ivI+zjQx/zZ1Qd4IQZxx4s0mhZB8ZnWLca4BkwyRhVtKpZ0f9RRCS
-	 ad3mYbRxCAayX7VMHa5CBRJU18wj7W4A7y7zStIxZT1y8BjJzAP/yMdGBViVcTMh1KAmS
-	 Z1DlrYQXU8OkxY0vI0TrnjsGmO0yVaLFjQ4Wn5TNyM6O5VsaXA2SjaKbt2lT1dUHL64n2
-	 LflgVTQXt6c9YdWifxLxK8JxKCnipDlIX9f4/BUMHM81ZnYBzNFMzmW02SR8Nl7hdCDUy
-	 Wnqdjy5HfeXbxdK5TxZDFguBhvVtqHEVp5DZ3RIbBe/I6SRVQCdSHrQVmqxGqiAdKMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031479;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=FVsPhMSAfYCJz9gpwQBfCADPWUZoCfv249TDp11Sao0=;
+	b=3FPIhrNhzI9TAhSHsoNPS0ZUkpoes844TwGz6CMHa1PO+X1gUtpQD3pjQdqTgvvcOuev
+	 cBptJTmZ5Gj6BRmLcEXz+E8PXVM1Eyw/X/wnCtfAsi/X3PDhKYbXDPv6WJpdlCAKHeUhw
+	 EAcx0CILIJVoz6jN2SfFl2aHw7+s6BBEXU1jSzpTVcpR1M/Hlj7vh26pmY9gzXbHT8VJ+
+	 A7VpElNif+Hk3l05ZzaCuPeD7aZd8zuPAKzMkHQ7/OcGOMJkcxTkRHhyZ7eg8N3z10aS0
+	 8tY3gNigib1jaHaHFXbR+lUzAb6B3Rpc+mcDl/FvrKjlz6+pl/Nh4CwVQUlcWXwUFSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BvrdIeuV;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jM/cm+jb";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3212D606A682
-	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 09:34:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3212D606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E67D8606A31C;
+	Mon, 30 Nov 2026 09:37:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BvrdIeuV
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cc751eddf25so6263931a12.3
-        for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 01:34:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796031251; x=1796636051; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yubjUdLOAnwdmV61T2shqD6JhRlcZKnvENY68gG8MI0=;
-        b=BvrdIeuVLzjWM6pFE52v1m16wA4Mo2gkZEP+ygvcHGYy0X9SwqLe3h2xe2ZOp0bRwI
-         yRAP2hoL+P32K9eAyd50Mh659BLcFZ0sadVxHa/iGK0ZJ8lxos1huY08CvzZCgJRoStB
-         LLcQx9iTRiHl3Z43qpE06/Kt34KRwZvJ0Ix+TIMxV49vhB+rpd61OiChWZXJ2Vw4o6pm
-         4wLaN59Rn5riOEDe7x4L/bmylFJtzazUXmXaT/llOApqtFj4FrWBgkncYcHW4hGhSd3G
-         Gzrln9omMcWWI3D8VFhrlQAiymYbz3kNqWP28QXI2LuvpEiTyd5IP7z4xkFe7IU8VJgw
-         oZaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796031251; x=1796636051;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yubjUdLOAnwdmV61T2shqD6JhRlcZKnvENY68gG8MI0=;
-        b=SjbIib6fcBInYnJyqCECZCgtui3zbDbU4yhV8RM/RhgzkMIhEzpycuD+OOp0grAVq6
-         Wskg353jGqrnkqBDrmz2sMWIksxtm57jD0NnWuZQgjTR7jnqIzPA3TOaOfcMuF1+8J11
-         eaGHrVJjNXhbB7Bl/8SK7AuRIUMnqru0puEZQkiygpprGS1C5WBBhhHd62d9pkNqhjN9
-         BRFznReJJnqVz3acmmqfuD8OMCdvT8UnCB9SdT7sSRx3ygdKukFM/zTr8q+i1kfe8TPf
-         iBkO399EmD6JYSBzmokgkJCezpIpMwZjoUsaDgwls0+tk8Plvq0OKdUA+4umRYjAV0nr
-         XX9g==
-X-Forwarded-Encrypted: i=1; AL+hErFB+0td1QNmWjS5pu7awOnoE3bZDG8KETN/G0t6qXPM2E4bWza7WOh5wOdjrN2f+BVbpg2wXVVw6VeCmJGI@vger.kernel.org
-X-Gm-Message-State: APuU4Z+q3yGyuSlAz2tH7IX7gydof8qvtlZmZeKar9KtGlgeiFRGPJKj
-	CGkt1RSfKWc3hTIV+hj2RQGqT1lki4zFOWA6qQvWuJgvmFxPyrhQD7So
-X-Gm-Gg: AZFdTZcrQhWG6+OUty25H3uO9adv5PfHRLZB6pjRf5wBy3sMEP81+xPPtkavgRHBWQF
-	yRaPGOoBKnbCbX0X7XYBqOCuRqC3+yWHLLvXCiIkBR/MRZEv3OLMoitkAdC2jar1S3svx3rugJa
-	UhUx7R4xDik4MG6SYfNt+81usGlOh5Suj7Zpd7yJQLRfuO9Wl0BtV6SrE/OP9q4W/7RPCKaOt5A
-	92i4TOoBqQ3coCk6RarknvkSzVeSugtTBhDGPGSZZuZdQIBsgF+Xn9L0ntFYdm44xYv/SuBfUNZ
-	p2Vzjh0AUaGgRSOGsrxsergQiowJT7plq/FrTe7z1/hR/TYYO60BXBP88I0XSMk7Vb0u4H7+X3O
-	GoYDN0oj4hxjbGPL6P8GpIE1UTozs7MnPm6kWSoyvm276Sc8lWr9SdXi1QhF2Y68ydi/+z0a2P4
-	Ej/Oc3B24swgz9MY7C3lShns+bK1SfVyjvbfgcImtf8nE4AoiYOq9PHEPQ/oXPWvatXC7Oyd+6N
-	AhWuXNO0VQ2E01DAR9SZf1Yms6yu4n/cKhrMJr/UcFkI+AMcyWTiZ2xzz3mEcd5ZoTyI0DKCxIV
-	d/+vdWsOzyzP/Wt6YmcPETtH/Tq4RDV8tuzyOsc49JoMfwxV/EdM9hMu/crOXTb1cze2ysxePD8
-	i+mtPO2Y=
-X-Received: by 2002:a17:90b:4a4f:b0:3ab:1e1c:837f with SMTP id 98e67ed59e1d1-3b41c93542dmr33519285a91.47.1796031250465;
-        Mon, 30 Nov 2026 01:34:10 -0800 (PST)
-Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40578dca0sm54953442a91.2.2026.11.30.01.34.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 01:34:09 -0800 (PST)
-From: Lin Tzu Yang <rongh7426@gmail.com>
-To: Haruka Amakawa <macchacat@pm.me>
-Cc: Breno Leitao <leitao@debian.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Slawomir Stepien <sst@poczta.fm>,
-	William Chuang <founder@logarcheon.com>,
-	linux-fsdevel@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	target-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC v3] configfs: don't lock the root inode in configfs_depend_item_unlocked()
-Date: Mon, 30 Nov 2026 17:34:05 +0800
-Message-ID: <20261130093405.837082-1-rongh7426@gmail.com>
-X-Mailer: git-send-email 2.51.1.windows.1
-In-Reply-To: <20261129-configfs-depend-root-lock-v3-1-82417fbbaba0@pm.me>
-References: <20261129-configfs-depend-root-lock-v3-1-82417fbbaba0@pm.me>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jM/cm+jb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDB2D1F00897;
+	Mon, 30 Nov 2026 09:37:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796031478;
+	bh=FVsPhMSAfYCJz9gpwQBfCADPWUZoCfv249TDp11Sao0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jM/cm+jb3wB14gEe0PR8mv1/7lwYYZWZZ54sDP4vEYm9GgbNlfQr4HZovULsPM8Tj
+	 FAjizJ+bgdjm/xFbYC/jS9E19N1uK5vtbrRyqivMVd09IXS0zS418M33UdJmo+OqMm
+	 WNxJS2uKrM/+3bFiDGKAl0CicrprrqVn7kUzIAMXi4cLImBkGHHZmfdMRWrAarUu4i
+	 KuJAEzaPaWNjyWjbNGHrHCf6pky537J330ZJ145s969bEMDr/DMXFrXSeKq+tx/du2
+	 0JhtSK4H47+jrZp08rNmtePp4MaolL1GxuCUs7uA7QrGm798l1Fqsod5gcjE2DGfpC
+	 oQ8ehBjm4JDHw==
+Date: Mon, 30 Nov 2026 10:37:55 +0100
+From: Frederic Weisbecker <frederic@kernel.org>
+To: Aaron Tomlin <atomlin@atomlin.com>
+Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com,
+	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
+	bigeasy@linutronix.de, gmaglione@redhat.com, vgoyal@redhat.com,
+	stefanha@redhat.com, miklos@szeredi.hu, dwagner@suse.de,
+	eperezma@redhat.com, tom.leiming@gmail.com,
+	ionut.nechita@windriver.com, corbet@lwn.net,
+	vincent.guittot@linaro.org, mingo@redhat.com, peterz@infradead.org,
+	radu@rendec.net, akpm@linux-foundation.org, steve@abita.co,
+	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com,
+	nick.lange@gmail.com, marco.crivellari@suse.com,
+	rishil1999@outlook.com, linux-doc@vger.kernel.org,
+	linux-block@vger.kernel.org, linux-scsi@vger.kernel.org,
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v17 00/10] blk: honor isolcpus configuration
+Message-ID: <aw1D87cdKwLJ3TMR@localhost.localdomain>
+References: <20261129045436.255364-1-atomlin@atomlin.com>
+ <awykFNkhWy57QU3Y@pavilion.home>
+ <cwley3vulqpkw6fkukv3dgxs7dhhfzfcorsn4mcf5csygksde4@6ns64rongjge>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -105,28 +71,107 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <cwley3vulqpkw6fkukv3dgxs7dhhfzfcorsn4mcf5csygksde4@6ns64rongjge>
 
-On Sun, Nov 29, 2026 at 09:56:21PM +0900, Haruka Amakawa wrote:
-> - Not tested: a depend racing with configfs_register_subsystem() or
->   configfs_unregister_subsystem() of the target subsystem.
+Le Sun, Nov 29, 2026 at 09:52:16PM -0500, Aaron Tomlin a écrit :
+> On Sun, Nov 29, 2026 at 11:15:48PM +0100, Frederic Weisbecker wrote:
+> > Le Sat, Nov 28, 2026 at 11:54:24PM -0500, Aaron Tomlin a écrit :
+> > > Hi Thomas, Jens, Sebastian, Frederic,
+> > > 
+> > > This is version 17 of the series enabling multiqueue devices and managed
+> > > interrupts to adhere to CPU isolation constraints. The series has been
+> > > rebased on v7.4-rc1-3893-g946d9ed1aa02.
+> > > 
+> > > Background and Problem
+> > > ======================
+> > > 
+> > > Modern multiqueue storage controllers (e.g. NVMe devices) typically
+> > > allocate one hardware queue and interrupt vector per possible CPU. When
+> > > CPU isolation is requested via "isolcpus=managed_irq", vector spreading in
+> > > irq_create_affinity_masks() still distributes vectors across all possible
+> > > CPUs, relying on irq_do_set_affinity() to strip isolated CPUs afterwards.
+> > > However, that filtering only works when a vector's affinity mask contains
+> > > both housekeeping and isolated CPUs. When per-CPU queues are allocated,
+> > > isolated CPUs receive dedicated vectors whose masks contain no housekeeping
+> > > CPUs; irq_do_set_affinity() then falls back to the unfiltered mask, leaving
+> > > completion interrupts for I/O submitted on isolated CPUs targeted directly
+> > > at those isolated cores.
+> > > 
+> > > Proposed solution and architecture
+> > > ==================================
+> > > 
+> > > Rather than introducing a separate "isolcpus=" sub-parameter as explored in
+> > > earlier iterations, this series fixes "isolcpus=managed_irq"
+> > > (HK_TYPE_MANAGED_IRQ) directly in place across the CPU grouping library,
+> > > generic IRQ affinity allocator, block layer, and virtio-fs:
+> > > 
+> > >         1.  Bounded topological CPU grouping
+> > > 
+> > >             lib/group_cpus introduces group_mask_cpus_evenly(), a bounded
+> > >             counterpart to group_cpus_evenly() that confines NUMA and CPU
+> > >             locality grouping strictly to a caller-supplied cpumask while
+> > >             preserving two-stage (present-first, non-present second)
+> > >             spreading for CPU hotplug safety.
+> > > 
+> > >         2.  Managed and reserved IRQ affinity confinement
+> > > 
+> > >             The genirq/affinity subsystem queries
+> > >             housekeeping_cpumask(HK_TYPE_MANAGED_IRQ) directly and passes
+> > >             it to group_mask_cpus_evenly(), restricting managed interrupt
+> > >             vector calculation and distribution exclusively to housekeeping
+> > >             CPUs. Unmanaged pre and post vectors (e.g. NVMe admin or device
+> > >             configuration queues) are also confined to housekeeping CPUs by
+> > >             default via irq_set_reserved_mask(), while remaining unmanaged
+> > >             so user space can adjust their affinity after probe.
+> > > 
+> > >         3.  Block layer and virtio-fs queue mapping
+> > > 
+> > >             Both blk-mq and virtio-fs bound their queue counts to the
+> > >             HK_TYPE_MANAGED_IRQ housekeeping CPU mask and map housekeeping
+> > >             CPUs to hardware/request queues first. Any remaining possible
+> > >             CPUs (including isolated CPUs) are then distributed evenly
+> > >             across the active housekeeping-backed queues, allowing tasks on
+> > >             isolated CPUs to submit I/O while completion interrupts fire
+> > >             exclusively on housekeeping cores.
+> > > 
+> > >         4.  CPU hotplug protection
+> > > 
+> > >             To prevent I/O stalls, the block layer rejects hotplug requests
+> > >             that attempt to offline the last online housekeeping CPU
+> > >             serving a hardware context (hctx) while any isolated CPU mapped
+> > >             to that hctx remains online (with system suspend and
+> > >             hibernation exempted via cpuhp_tasks_frozen).
+> > > 
+> > > Please let me know your thoughts.
+> > 
+> > I don't get all the details but I like the idea. Also I like that
+> > this is enhancing managed_irq instead of introducing yet another flag.
+> > 
+> > Acked-by: Frederic Weisbecker <frederic@kernel.org>
+> > 
+> > Thanks!
+> 
+> Hi Frederic,
+> 
+> Thank you.
+> 
+> Please note that the next iteration will include a few localised
+> corner-case fixes in blk-mq and genirq (i.e. patches 5, 6, 8, and 10)
+> caught by Sashiko AI review, with no changes to the overall
+> isolcpus=managed_irq design.
 
-I ran the same tests on arm64 (QEMU/KVM on a Raspberry Pi 5,
-PROVE_LOCKING + KASAN, hung task timeout 30s), configfs-next
-2e0fad9d2eae with and without this patch.
+Ok, feel free to keep my ack then.
 
-Without the patch, the tpgt_1 mkdir/rmdir loop against the rename()
-loop stops after the first mkdir. lockdep says nothing, and after 30s
-the hung task detector reports both tasks, one in
-configfs_depend_item_unlocked() and one in lock_two_directories().
+Thanks, and sorry to react so late on that patchset...
 
-With the patch, 60 seconds gives 2468 mkdirs and 4414 rename() calls,
-and there are no lockdep, hung task, KASAN or WARNING reports.
-rmdir of functions/tcm.usb0 still returns -EBUSY while tpgt_1 exists
-and works after it is removed. The configfs selftest passes 25/25,
-and the syzbot reproducer for 8c0a48f6c8357c9da819 runs with no
-lockdep report.
+> 
+> Kind regards,
+> -- 
+> Aaron Tomlin
 
-I did not test the register/unregister race either.
-
-Tested-by: Lin Tzu Yang <rongh7426@gmail.com>
+-- 
+Frederic Weisbecker
+SUSE Labs
