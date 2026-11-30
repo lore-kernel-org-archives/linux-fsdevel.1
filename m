@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796043522;
-	b=eYBFmZD4fu4p2eGcphlky9m10n9k4E8KBZsY9/ZbNakJpTcgXnj+xzU0ukXhWIoEyQic
-	 BiThu0LOncbTi1X88EY2HRPnGg6htUlApi/NA1jLvxuGb1iv5z9bKrPEY4r0HMkPpJxpR
-	 eNVYbX5UYe40GcSTOlAUIKLlRnvscbLKecmAD7eMj6ZTV42oYtL/Dt01DBWlr9rH4xWoJ
-	 U3jagCMqAX3RHYTGSL6X+IBV3E4S7/kv8eVzdVf0t0ABjz/yJ/gLJAb71+PNAmpD3zzPh
-	 A1O/NDWPJP5xg/wy5tLG7RaPdYBjv/oRrD9J8gGt2ykpk6t6sMmB0E4bvrO8KhA4bqg==
+	t=1796043518;
+	b=Oblbzxm/fA72TZhW/DTBJjmoghw6qtIjxQea47Jjg3JGONF+h1n3+ut8xwEOKrOjGcWe
+	 cKiUrSyJCmuRdco2TiRdsXvNKa71Vj0i0JI9Nj7Rm+EqXqAvltszdputRMvD9b+VMcWD2
+	 bn1MgnrNUvOqi4CN0r0oNOaHzYa4BIlXtR4ToNo6ZCHwGPOxAV0U3RkiYAKkOquk2gBR7
+	 DCqldg+i/WVSm9oaVZLJHSyMNyFFHImyJbFBpe0shr0d/z9IgpANCeqjFnyVdTBYkmeo+
+	 pVe4a3C46RP7NeLUxa3uCckOheC46nPKSVQunEwKWXjfZqp5DSKiixUjoWm3xG1CzPA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043518;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8FaH88GHzj8Uf7kGlq6Jar+piphhkgFDF2tjnXJ01yE=;
-	b=uHLJVjW6AUXmBqREVIdZdewh+whIEdalsWsoPOz7IHBo3SJLWbYcjNzA/p23MKM0oB8d
-	 i+pBMkCG9zjk4zc3Pa2qf5eiUFwQZIA1972jfRlB0hog0PW0420Z73E//JwQNA6oOiZMI
-	 ouTEPY9QvZr0HXCtGix6A2+LPkbzNjXRli8zUZa77xQC9G4SQSk54swxjGP9U0M0tcWSX
-	 M5s6E96Cbl7Vm4VR+qIRl2g61MgNeBmjM3GY0Pt/GyD0/Qy+Ci5FYNUbYwtv7JdGrrhTy
-	 gawEzUuA6Scs1GJrLoM9QNrPzFg8wLZNDKgidecTwHCfOOfdHEUtCShS3WJx6p0aahw==
+	bh=6VUYhWg6ViBeUt5AyWgVTXW/Sv21J/rjxUa8V17TRyo=;
+	b=zoOBuupjkvWswTMSOLJ5Om+61bI8JLdjXlhKm1BDZUFMUfMzPn2buoXRiDxaqzqd/7b0
+	 DjgI8ila9h7ZmNvQvwnyPviDJhnWyLjx9cs0eJdq+GuxmVOl26LdCFWpiZNgT9C5zwy5K
+	 RIymYOQY1aRbIDv/M+rdtZC5DDJk9IpLsPAjaav1o9p/umfG115+cqI+2XZVx6AvhVRYe
+	 PSRqaAbQE5j6K3dG0yL/NeXSE7/Al2b5kjHTyWboiyYu3lDQ5jBcYjhT9Ul1HDewkT0r8
+	 QoW8Nf1IjLorJN9yi9i6TUWy7jmJuWg55hsePiJAuRcQkSIRS9hI4Q5tHErQFffEfTQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cyPNjtvF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4KFNjSA;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5256606A68D;
-	Mon, 30 Nov 2026 12:58:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46412606A687;
+	Mon, 30 Nov 2026 12:58:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cyPNjtvF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4KFNjSA
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796043521;
-	b=yPvKJPOeywhvZnQTN0GyQtnVUr31ahj+ixfV8IRqVf44fOLHC7aVOflrJVfQZcaLBBQn
-	 T8ZrSUCzZ5y6HAypSbOf4lhMK11W8pnx7b5GAfNu9Hl9r7H+Unhs99+HcdehwBCIedF19
-	 9GZwDeDyOuHODTC+oK041Emcgqgq0aNbGb2d0VzHKBbViaBFbm6raUyHTHzo8RRX+Nnj2
-	 R70wsjFnSNEXSu/VM7GB1cKGte6f4fEvsFta7OUJ4b02DZWKU52id6V2Ebb1+4c3gj3Or
-	 yZQNFXI+VwToKZXieXkbh8Rr10l7mNgyZLN6lbh3z//rzn3gXIrZz4Mm8ael21Lz4Hg==
+	t=1796043517;
+	b=spurUlVJ8Az9qEBBjVpT6eiqdGS/mWA83ml4webPHStz2Bg+4fsGW1wMwChPiJiKOqk2
+	 g15Hc4mpFb0dyJu2Ie/9HAWrU8QZtkYCN45wbRZUI+ttqp3NtG9sxOa2AObHwMQWAzhbQ
+	 kYcNGIIyUYHiZhB8UfXSruz/KPtfPep6Dd3N0air5K+XnL0MvKLfxRmVX6Q+g+xTVgTXw
+	 JZTHQ/OmXdwqGzDmLVY+Nnjr/YnT76z15aZB2l1FeErQG7vyuKVGaquR8mwW8xXZEY7TD
+	 7tBoNOYPj1bsgnPMPpElHg6ldW69uP1hIXO6PpsCh+7mQAHC37+wYG2cmCFE1CukAhg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796043521;
+	c=relaxed/relaxed; t=1796043517;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8FaH88GHzj8Uf7kGlq6Jar+piphhkgFDF2tjnXJ01yE=;
-	b=WrLa3v0og3CbfdXbe+xCNosV3O1Hbqmid+aB8nCC1TN4IODb6AQ2XuHrGr55EOMzhjnH
-	 210axd0P6l0KWVuLCNZSfmvu+Iwm4RvZgMs0pHxTS++QMVI0uhI88+9Zwt11I62Op7zDg
-	 2WTdFQ1LnDNM+UPTUJVqbEJA3jXwfMbQYLyf686BSdnaY1nZOwXTM5Hk4iJWpHPAE0JIU
-	 uubUchA82apmO27okEbwhEgJwDM2q32a5Xm8sS9YOln3re47e7skyoUaTNGtkGTjokoG8
-	 V1/imgD9Nl+goB88Wf0mPbi30q00iOorr6SBilWCYFS8HzuCQeRTAsltwJqpBs98BrQ==
+	bh=6VUYhWg6ViBeUt5AyWgVTXW/Sv21J/rjxUa8V17TRyo=;
+	b=KkTTlNehKqr5K+XcjuxiCYSOOa6YKLVxiHz9WUFm4VWQ2oqHDIuHcBf++UWNl44DWZOq
+	 H4++3DhN7e3KX3SuzisFYV8c8PQCqOzyAUhTJrvPLR75Egf7tqwwqIJkgdBG5Zst5YaiB
+	 94ppiejgdZAUbedC4WWyYrTLt2Cw5+hibhtpTRCRPRRiW/lQRZ72eI39TJteEmS6HHiNG
+	 X96mTfck7+TpVhwmoos1HqYXLuqFSJQ+P8SLvjNRayfkw/rHbes1HmeW28RsHuHgLJ72s
+	 Cxw2s2mn5J624vTNVY2XWc9WYXUxkhh1VBX2ga+3E4e3f6ANpnUbfMTjRafQsWGrSQw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5E7851F008A0;
+	by smtp.kernel.org (Postfix) with ESMTPS id 402661F00919;
 	Mon, 30 Nov 2026 12:58:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796043521;
-	bh=8FaH88GHzj8Uf7kGlq6Jar+piphhkgFDF2tjnXJ01yE=;
+	s=k20260515; t=1796043517;
+	bh=6VUYhWg6ViBeUt5AyWgVTXW/Sv21J/rjxUa8V17TRyo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cyPNjtvFUEau7b+cB1+OMFwBDSPawORQUjd+w3LUi3XQBqFj0uPH0sqDavndGhluG
-	 1V1ev2biyx3toePlHNIakmEHPL9v555FHCzy2nVUDiZvF0hwqxhw52g6YfxyiwWvsK
-	 MyWGSrEmCFZlS6nivOt5Gh4KUWdokm9KVB0tYHWdQLiE1Eo+DHu7ku4cAGei8c0WsE
-	 AX7kwcWuFFIUV6aZPQfVJIKAhy0JBQJfUjltGrzY1TJ/l8XdVkeYOauf/q5cLqP63f
-	 420rKOZ9v/EtqBUlye4R8EH//FRP0T+XDdD6lPovZyCjDJc5wlVOnSzH+gDeAKC31d
-	 Rf57R3YzphbZg==
+	b=K4KFNjSAyL9FnnlxgaQ1VxIO7YdDuySifeTOhcBnZV4sZ9rrLvTa0o39ytXTLGWR7
+	 ovoUJXh3bo3m7jqJSb/qosPP2gHBkJRzjvAjR9VaRaB6410O4EjE6Cu8fkDGr3KIiB
+	 w7LdncPmHSuT+ztbpvZmh8lZVB5RwSE+XPSPegVXG2hTaW1IygmLJuuQEomvI84ofD
+	 RooWekjjjzuvsFqGgPttu6mwHXosrxoF9ir2iRTjbUcOMiGdxlPFfc5LJ9ZEpl47de
+	 j/fuGw5K9ugNxkY3lEtW9QLZ4dZPDoWblhAnilXVPwlNcZEcv7DvDNMuQnEPNVO+zC
+	 bRF/TqytPp4rA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DF1304E85C;
+	by lkml.kernel.org (Postfix) with ESMTP id BAF564E858;
 	Mon, 30 Nov 2026 12:58:26 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Mon, 30 Nov 2026 13:58:25 +0100
-Subject: [PATCH v3 02/11] iomap: add a helper to mark a range of a folio
- dirty
+Date: Mon, 30 Nov 2026 13:58:24 +0100
+Subject: [PATCH v3 01/11] iomap: punch out a run of clean blocks in one
+ call
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-b4-ntfs-delalloc-fixes-v3-2-874d34a6f1fe@proton.me>
+Message-Id: <20261130-b4-ntfs-delalloc-fixes-v3-1-874d34a6f1fe@proton.me>
 References: <20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me>
 In-Reply-To: <20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me>
 To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
@@ -95,13 +95,13 @@ Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>,
  linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
  stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3685;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2270;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=kVEf2BHXyJlkjr75kU2M/ab5XEp5CAH6JK3ScQM9xjg=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzeog88VSEB3xQ0s96LBghfUF3+LeQp8xRh/SzW91teF
- P+rOZLRUcrCIMbFICumyNLx/0aIT8i3T8vitPpg5rAygQxh4OIUgIkoWDH891U2j/F/rZF7QaKn
- qHup2SL3vxoTO7fyJr23KZxjc1K/hZHhN9O3K0U/qu7kV/xyWyv6Rosze66t+iUbocyqTKaq8NV
- sAA==
+ bh=z+t625oBzNmoK37OeXIqS/dGLd/ss59a6nfEOJp02Y0=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzeog+O5e2xzv/vntL/nHFba7qnWKPMstoVO0T9mNbta
+ VZZpCvaUcrCIMbFICumyNLx/0aIT8i3T8vitPpg5rAygQxh4OIUgIlYbGZk2L3s+n2x+2umJTbI
+ G+5mfqp7jmeZ2eKznPlsR7mFancf7GdkmDz78EKT75pb+wynlTsUpBerXra4t+V2xI971bHGTn1
+ 9LAA=
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
@@ -112,89 +112,58 @@ Content-Transfer-Encoding: 7bit
 
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-A filesystem that allocates in units larger than a block may need
-writeback to write blocks that a buffered write did not copy into.  ntfs
-reserves whole clusters for delayed allocation, and after a short copy
-into a cluster that was a hole, writeback must also write the rest of
-that cluster, or the cluster shows its old contents on the disk there.
-folio_mark_dirty() marks every block of the folio dirty, so the delalloc
-release that follows no longer finds the clean blocks of the clusters
-the write did not reach and keeps them reserved: with 1 KiB and 2 KiB
-clusters, writeback then allocates a cluster that holds no data.
+iomap_write_delalloc_ifs_punch() calls ->punch() once for every clean
+block of a dirty folio.  A file system that reserves delayed allocation
+space in units larger than a block can release a unit only when one call
+covers it whole.  ntfs reserves whole clusters and uses 512 byte blocks,
+so with 1 KiB clusters a buffered write into a hole that fails after
+zeroing the first cluster of a 4 KiB folio leaves the other three
+clusters of that folio reserved, and writeback later allocates them.
 
-Add iomap_dirty_folio_range(), which marks the folio and only the blocks
-covering a byte range dirty.  It and iomap_dirty_folio() share one
-internal helper; iomap_dirty_folio() keeps passing the mapping it is
-given, as ->dirty_folio may be called without the folio lock.
+Pass each run of contiguous clean blocks to ->punch() in one call.  XFS
+and ext4 punch any range they are given, so for them this only means
+fewer calls.
 
-"ntfs: zero the rest of a new cluster after a short buffered write"
+"ntfs: punch out the delalloc reservation of a failed buffered write"
 later in this series needs this, so it goes to stable with it.
 
 Cc: stable@vger.kernel.org
 Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- fs/iomap/buffered-io.c | 32 ++++++++++++++++++++++++++------
- include/linux/iomap.h  |  1 +
- 2 files changed, 27 insertions(+), 6 deletions(-)
+ fs/iomap/buffered-io.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
 diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-index b6dd56f1bd..6fb783808f 100644
+index 25915c0f5e..b6dd56f1bd 100644
 --- a/fs/iomap/buffered-io.c
 +++ b/fs/iomap/buffered-io.c
-@@ -847,15 +847,35 @@ void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
- }
- EXPORT_SYMBOL_GPL(iomap_invalidate_folio);
- 
--bool iomap_dirty_folio(struct address_space *mapping, struct folio *folio)
-+static bool __iomap_dirty_folio_range(struct address_space *mapping,
-+		struct folio *folio, size_t off, size_t len)
- {
--	struct inode *inode = mapping->host;
--	size_t len = folio_size(folio);
--
--	ifs_alloc(inode, folio, 0);
--	iomap_set_range_dirty(folio, 0, len);
-+	ifs_alloc(mapping->host, folio, 0);
-+	iomap_set_range_dirty(folio, off, len);
- 	return filemap_dirty_folio(mapping, folio);
- }
+@@ -1364,6 +1364,9 @@ static void iomap_write_delalloc_ifs_punch(struct inode *inode,
+ 	 * blocks within a folio which are marked uptodate
+ 	 * but not dirty. In that case it is necessary to punch
+ 	 * out such blocks to avoid leaking any delalloc blocks.
++	 * Pass each run of clean blocks in one call: a file system
++	 * that reserves space in units larger than a block can only
++	 * release a unit that it sees whole.
+ 	 */
+ 	ifs = folio->private;
+ 	if (!ifs)
+@@ -1374,9 +1377,13 @@ static void iomap_write_delalloc_ifs_punch(struct inode *inode,
+ 	last_blk = offset_in_folio(folio, last_byte) >> blkbits;
+ 	while ((first_blk = ifs_next_clean_block(folio, first_blk, last_blk))
+ 		       <= last_blk) {
+-		punch(inode, folio_pos(folio) + (first_blk << blkbits),
+-				1 << blkbits, iomap);
+-		first_blk++;
++		loff_t pos = folio_pos(folio) + (first_blk << blkbits);
++		unsigned int next_blk;
 +
-+/**
-+ * iomap_dirty_folio_range - mark a range of a folio dirty
-+ * @folio: the locked, uptodate folio
-+ * @off: byte offset of the range in @folio
-+ * @len: length of the range in bytes
-+ *
-+ * Mark the blocks that cover [@off, @off + @len) and @folio dirty, but none
-+ * of the other blocks of @folio, so that writeback writes only those blocks.
-+ *
-+ * Return: true if @folio was clean before, as filemap_dirty_folio() does.
-+ */
-+bool iomap_dirty_folio_range(struct folio *folio, size_t off, size_t len)
-+{
-+	return __iomap_dirty_folio_range(folio->mapping, folio, off, len);
-+}
-+EXPORT_SYMBOL_GPL(iomap_dirty_folio_range);
-+
-+bool iomap_dirty_folio(struct address_space *mapping, struct folio *folio)
-+{
-+	return __iomap_dirty_folio_range(mapping, folio, 0, folio_size(folio));
-+}
- EXPORT_SYMBOL_GPL(iomap_dirty_folio);
++		next_blk = ifs_next_dirty_block(folio, first_blk + 1, last_blk);
++		punch(inode, pos, (loff_t)(next_blk - first_blk) << blkbits,
++		      iomap);
++		first_blk = next_blk;
+ 	}
+ }
  
- static void
-diff --git a/include/linux/iomap.h b/include/linux/iomap.h
-index 78a1b7603a..f80da4d8ff 100644
---- a/include/linux/iomap.h
-+++ b/include/linux/iomap.h
-@@ -445,6 +445,7 @@ struct folio *iomap_get_folio(struct iomap_iter *iter, loff_t pos, size_t len);
- bool iomap_release_folio(struct folio *folio, gfp_t gfp_flags);
- void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len);
- bool iomap_dirty_folio(struct address_space *mapping, struct folio *folio);
-+bool iomap_dirty_folio_range(struct folio *folio, size_t off, size_t len);
- void iomap_folio_mark_uptodate(struct folio *folio);
- int iomap_file_unshare(struct inode *inode, loff_t pos, loff_t len,
- 		iomap_iter_next_fn next,
 
 -- 
 2.56.1
