@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062328;
-	b=kToRyF4h770+JbYm/T3Lfba54+zfZxHRHUqhW+FWkC5vUqlcaoKE913eqhsp0s9LEgZ2
-	 KIjEBCGYbU7mbzleBJ2iNmplIU0m1PpIqW+My00PWkNF7rGJ4ztyR/WyJSvFut2vIr3cZ
-	 sz652JnaCx/3NU+xeVvZiwMprOtOAjpY29Qpr4oVsoyJXWnO1QwZp0HfKfChlKI8AbuUu
-	 Ezp+n+Fs2sfT9KytREY9NHr/FAle0OQwOAEUAL2Xb6NZsHAPZd+kjCXvL6PXUxf9SweF+
-	 z4hwQqo9Pw06aYX/Wbw1Te8xl+OYOz6Qxb4pSAj7HgTLP1JzPWbDvxVi9WAkUhT52vQ==
+	t=1796062448;
+	b=SERC2N8bVyq3AS1OdWlXpbx/S5n0uitX2uLytzIxdBF5Ml61fGoiMT9R0bGFqK+nydQu
+	 E6P1/Krnm/068xx3zKJc7HtuApgFa9hMFSfyfe0yJC0kDnLRwo69ElSXpKRb05cE3nsu2
+	 s5HELvuvKinuRqqIu1lprXPp5wbJnD6+hJuUjtz4BLCNJ0G+sjkWBCJqwbOJw4li/G1cw
+	 1Mq5MAoQWre2HaIaRsoYCZRAKFeeKWWnup9G2UlMGGmfTbC2npKr3RI21Y1PcUY6pwJwx
+	 l4xkGqg5sKHIKl4xe3woMBK49alreay4pBLaZbiQTL2/qwFmYPxaDhywdHgCB4FmxRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062328;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062448;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
 	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=cDA9KFxYrkVUtNueBT0ZhF3RHSpVtb9q1qDnDNHyEh4=;
-	b=S1briTu2N90xigtZ8J6dbE7handaC+ZrTXZmm0UX7e40esaaUcOQagjMt1gXlAGKSxRN
-	 3KZ+GEYKmH6W/xTqfAICszJm8tK55q1CUyPWYLdtpqxJUzhTUl910VlHX3At2w8e45bHn
-	 HpNvXHKJ3FPc3umMz50sIE0yuHLm9iY93+/lhee7f7ihpi1vvBB0htY8Na+8CmQzk6LzH
-	 0wXegaJ7RUo3gCtbA9aXUqKm4JRv1/ZriddS1NYmBiUnMwkq76S6igfG4nLe51vxG6oq2
-	 FYIdg5CS6RWsDXhCndYzWgi844P/VWci9QrlhR9Jkm3BaQnYVd9NLT3ISvMTao/4lQg==
+	bh=vJIYckdDX3+h/32Lg6ZgofafJlFz0D8myHQvf+tGp8I=;
+	b=m9ADXulqwcDZ5WNksKHS+Bm2RFCg3bHsgBjcKe2L9Sn51sO9A7ndMPbmXSNogwHZBiOz
+	 UOto4MB5QwA36rjl3Jv1rZx4soQy3WnzlMpdOCbI8CtKRAU+xueC8ijDYniCSogc3fnpH
+	 eR6xvx8biU99WNxaYpoCq3NrBQx0FzO/vrxKv22m5+2bTNHZtJI7CY05CrD2D7iR6yhyJ
+	 Pkcoya8wV7dlZJXGnl/FYUwl/Q9flWF4E6VeGYgKCnTL0rJ2uzLIRiuNpEX61J8Eq9XSY
+	 3fwQgE1be3LI1vy+2osr+dFb/bkfOK5ekf9EoeH7VDP8NC/LiFjLEHmn68bONf9BowA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=b66pywA5;
-	arc=none smtp.remote-ip=209.85.221.174
-Received: from mail-vk1-f174.google.com (mail-vk1-f174.google.com [209.85.221.174])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=ZnepTiZn;
+	arc=none smtp.remote-ip=209.85.219.42
+Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31195606A320
-	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 18:12:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31195606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC79606A33E
+	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 18:14:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC79606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=b66pywA5
-Received: by mail-vk1-f174.google.com with SMTP id 71dfb90a1353d-5ec690faf85so3804008e0c.0
-        for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 10:12:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=ZnepTiZn
+Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-9214032a2fdso91295006d6.0
+        for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 10:14:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796062327; x=1796667127; darn=vger.kernel.org;
+        d=gourry.net; s=google; t=1796062447; x=1796667247; darn=vger.kernel.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=cDA9KFxYrkVUtNueBT0ZhF3RHSpVtb9q1qDnDNHyEh4=;
-        b=b66pywA58jJFlyDUrvCn6B4f0Eqj7t9VmrV633zEKhgwzBAtk01Lc4/I+Kp6gtt7jU
-         zcNTEQ9/jKmH7Iv1wuybyq8GI58UaGVbpwqlwPOdYCCzsi0nkfh70zLFAOvurlP1NQBc
-         J9p8IaJbGWVA/Wx2jpI2lFMh67n6ir7B7z1btykdexT+c5wNXUISYiiQhF8aVwROL3oV
-         0nfz8WXpgxD+lSxA9f0EbgCYQzT1OpFrIswZjrIQJcHk1B8eDY1uYaBZGIWA+L7221PM
-         uw93GtpXPSel4KLyvgUrcGt+j+RexgvDmN4IlYmFE9GB8QOmeGjAGSOuJbD2Ufp5lyrj
-         3WZw==
+        bh=vJIYckdDX3+h/32Lg6ZgofafJlFz0D8myHQvf+tGp8I=;
+        b=ZnepTiZnZ1XTJfHfmMfonDmnK8HSdprGzm+sY+dn0BMotiBDqpuWo91yI6j7ztOxGN
+         cB/z1ZFlYnUvLaQOYhxcqV0F/0vpeVTEfc/2nZZcRdSplqIQ7XhL0KywNntPCo4za58A
+         vV+YOvtFluIvZfejp+dqItLm8qAEiQ619Ga9ElGccrAKYerD1LTOiiESuYGxvjSvgyft
+         NF8DLx/5vXLmnebaPwBvgVYKYFPeLgqP6v42QX3WAkfc1FpIG9ddGNYUr18/Prul0gBn
+         YColCb4L6GqqnAOyhi+ZU3lniVeGPzqN0dSDb9APl+Fy0+L2Ak66a8aVe66PDtdMGCfm
+         Fcsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796062327; x=1796667127;
+        d=1e100.net; s=20260707; t=1796062447; x=1796667247;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cDA9KFxYrkVUtNueBT0ZhF3RHSpVtb9q1qDnDNHyEh4=;
-        b=mSSORPLUUdjT+iuvgBYjFvBEM5CVYUYrg9ILi+dHpdGw8z+fBFFR/F8Vum5s94r7Sh
-         sauTV77Wdw0dPmg3N0wRAAGzAaHeD0wX5K3GkMlmiFqdieBfXCVj6z6624z0ZlUSXwAL
-         oV4mkFJ4fKW3JVOfiU/sMINdzhY+yExa6EQ+lOhkGOceLXPWLvszxkXxbWsXFXmn11vy
-         eXONg8KImaCrQ9+fPJrcDUI0VQSNcpGBT/aXPu7t8slkt8Wgil7qtzekhH1iH+AJmxwe
-         2ReudOKlOormkumiIyiR2+ut41LRtox/Bt1/GGkOMKXzq63elZ9qYe5msGOgaBI44zGv
-         KB5Q==
-X-Forwarded-Encrypted: i=1; AL+hErHniz2VcvKPddaFzP0DjXYMzPzS9BE6qSx5r1a2NGxWtps+9ihrQiQdknO5+VP5GepU/zwzdrYVihbLV8r0@vger.kernel.org
-X-Gm-Message-State: APuU4Z96oJxStfzMlG5AXcGm8+tvnhctGsja4TFWkWxs+z7S5zrJ1HRt
-	fCGOv2NFPcsamhDEAW14BGWaUsyudxnqquNDknSKXgBO31jN3rhY4HT+Ml8hVnJifas=
-X-Gm-Gg: AZFdTZfpVvOtSRLAhAGZhqwgJek1BMghOMerWAQIRehQs8V0M2p15rexqk64Wh8ll4H
-	QmuAspwPETxtx0yErzcPUs2Q6gpMA3+Q7vnIb2vsYyObv618Qm++dS0c79GHALFHuPc0det6YCh
-	M1p5PyrvB1uKgYHpkEuQXjsDlavOkKm+lZd0TMQavRV1DlD97XVc5Y+PX3JTDeBaqfcWHq8T0tW
-	jSxGXRkqd4IxaDUUOTtf1BL8J15/UJiEQj9wSDggeXQKqddi/3s4gkc/BC5c1OOXP3YPiwsoWkV
-	W7oq3Rue+pN6UtypBd6WrMSeroNgYT4WKp9DoZfguwOpDELptw/LH7z2JkOvqlN9NB4AD45KkFT
-	IbcrOI3XL7GFCPSF42yyIHYN17oH9pKADvQberVmmwXcV+FuSDwpR2SewRauxAXe+cfP9MDJYMk
-	8AXy7kMNjnneMQEBtuNFnZX1kcBORET1siHP3D5Ob6Z/8xe1kVPfGOtG4QA1nO4oWgvEj+zRhRF
-	VmWdJMH064Y2WdQTRvMJE8rUYU4mg6/XWPrg+xQtmsuK7xoRTDGHnEZEMAxX3WtNd79EsxBpIZl
-	7VlQqCXmUo+2X+X49Qn2PMERDOmIGJQL+Wr/64aNU0I5uX41/QXfObt8XCFAxBiB784gb/J5G6X
-	wgyuV/rc=
-X-Received: by 2002:a05:6122:552:b0:5ce:d56f:efac with SMTP id 71dfb90a1353d-5ee8af6ef4bmr22545321e0c.21.1796062326379;
-        Mon, 30 Nov 2026 10:12:06 -0800 (PST)
+        bh=vJIYckdDX3+h/32Lg6ZgofafJlFz0D8myHQvf+tGp8I=;
+        b=jaeeDa7N2D9Csq6cjTiR6AbMKZTNziex/4vHInGDYDT/GlmpinqA/QP5F4bSOQna8Z
+         k0y6ueb2lfpXE5guDS4CJgAm/aKK7jffSFfunmwBrl5Vri/d8cU60nWuwgahClF9JuJD
+         xZTbX1tJmz+gwcOVydUyjWz9W73QOST5kh3E6zvWGXYKVm2cnYqXE8gsFBDaCdF/df5J
+         +cGIeGVLGk/H2P26jaIxu87V3UabVf/NlwO2/Ce8gDGu4vseIeNh+oiyneF12A2jIbxl
+         tRtNEJs/CZ4jwM2ZDbCDUDfQuB7Bv6JXfQ3cpCWNOD8WlF/egVkobDexlleVwBvdZ8Gh
+         0Hxg==
+X-Forwarded-Encrypted: i=1; AL+hErFtAufpmQcq/PpyERbUtMF4J/JxN9zMJfvb5JhhXqCKmOx+hoM1o0L98EfJmkuAYhy993r12RMJWPDbhNMX@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Ug5Tkdm7tCrjvQBAhMBZRzKfj40Ujpp7s7o7cN7BNcfOiFDWO
+	pFoFDPlwPh4aqWCQZw1yanMuhamYqDb0Vkl7eJ+kHJBy8aACNRQcWJa+qRMZTyStUAI=
+X-Gm-Gg: AZFdTZc6Ly/hOaxoW65wnGobVuTmDkViUAK3778nYTjAFWOdHunLyxiNeqHoBO/oonu
+	SAw3d/BTWDimpKPsO+8988JHRCxw7MxwDZi7paFfs4cZzUYlp7hdt5IHb+2NySz0tV0YWPB3RMP
+	tmBKmFrIPxkfRwJzJjIuvgYsX+kmocCpTsgxh1FRf/TbKUKzVUT56BkvJwzGspvCpczfuJVgRGY
+	IMHuZ4gy8+BmjoUu+pVcpJFsLzOQyZGefQHnk4u2icmRVIp0/riCmoVckVyID0YEbOh+q7SFOqF
+	BUak0+tAHQDDTVmNtuup6yHOTIQMOzcPAcEGt8TXMk4Gx4ig6ghdzhLAVeGHHVroI2qB5gqqESw
+	Oau/zYAgqJpCLyZNAOJmzQ/zpPSwIYZl1oh+iigInaO4EB7xKcEq14PO1PvlW9ytL0bn5hqyGDi
+	BN2cQa04AlA6mAk4VJ/E0AsqBfRAOBdeplYv/IrizhpTDWP6HKYuV687Et+9EIYUBFqc0pQMsNh
+	6sEQoP6mOtBYbg6cdbthgRe/OM1mWf6Dkze4EosXg/3vema26BMW5DJJVzZYL19b+9837QYqw5S
+	MCJV115I+udNTfCjN1IkWhnH4oY1GnL/pSuQMNr3PoUeLGyLAmxMpeCYS7yvN9CruS48UPhAyJG
+	nyOiQntDokXd2Ffb826/44lCbVrudAA==
+X-Received: by 2002:a05:6214:8622:b0:921:7b03:3fa2 with SMTP id 6a1803df08f44-9217b0344e2mr331996596d6.55.1796062446965;
+        Mon, 30 Nov 2026 10:14:06 -0800 (PST)
 Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d78880604sm289690801cf.24.2026.11.30.10.12.03
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134bfe82dsm298696636d6.0.2026.11.30.10.14.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:12:05 -0800 (PST)
+        Mon, 30 Nov 2026 10:14:06 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -91,8 +91,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
- kmalloc_nolock()
+Subject: Re: [PATCH 23/32] mm/mempolicy: check access under
+ exec_update_lock
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Hugh Dickins <hughd@google.com>, 
@@ -140,47 +140,56 @@ Cc: Hugh Dickins <hughd@google.com>,
  linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-In-Reply-To: <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+ Chris Mason <mason@kernel.org>, Oleg Nesterov <oleg@redhat.com>
+In-Reply-To: <20261129-fixes_core_3-v1-23-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
-Date: Mon, 30 Nov 2026 13:12:03 -0500
-Message-Id: <179606232333.412063.9827468608746549903.b4-reply@b4>
+ <20261129-fixes_core_3-v1-23-f66094116801@kernel.org>
+Date: Mon, 30 Nov 2026 13:14:04 -0500
+Message-Id: <179606244459.412063.15223256711330589043.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
 On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> kmalloc_nolock() must not wait for locks, including seqlocks.
-> get_from_any_partial() therefore skips read_mems_allowed_begin() if
-> spinning is not allowed.
+> From: Chris Mason <mason@kernel.org>
 > 
-> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
-> mempolicy_slab_node() calls interleave_nodes() or
-> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
-> since commit 274519ed414b ("mm/mempolicy: protect task interleave
-> functions with tsk->mems_allowed_seq"). The same applies to
-> apply_strict_numa_policy() with slab_strict_numa.
+> The access check in migrate_pages() can race with concurrent execve(): if
+> the target task execs a setuid binary, migrate_pages() can migrate the
+> pages of the new mm, which the checks would otherwise deny. The impact
+> is limited, but we should just handle it consistently.
 > 
-> Consequently, a BPF program that allocates using kmalloc_nolock() within
-> the write section of that seqcount, for example in
-> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
-> the seqcount can then even sleep in atomic context.
+> kernel_migrate_pages() calls ptrace_may_access() on the target and takes
+> its mm with get_task_mm() later, so the credentials that the check sees
+> have to belong to that mm. execve() replaces the mm in exec_mmap() and
+> the credentials in commit_creds(), and holds signal->exec_update_lock
+> for writing across both.
 > 
-> Let's fix it by passing whether spinning is allowed to
-> mempolicy_slab_node(), simply using the local node for interleave
-> policies if disallowed.
+> Let's fix it by holding the target's exec_update_lock for reading until
+> we have grabbed the mm, as move_pages() does ever since
+> commit 13f77972b94c ("mm/migrate: find_mm_struct: fix race between
+> security checks and suid exec").
 > 
-> While not perfect, it shouldn't matter in practice, is in line with
-> !in_task() handling, and slab interleaving is best-effort either way,
-> unless slab_strict_numa is set.
->
+> Regarding dropping the RCU read lock earlier, as explained by Oleg:
+> 
+>   "kernel_migrate_pages() calls ptrace_may_access() under rcu_read_lock()
+>   for no reason. This is a leftover from before the commit 313674661925
+>   ("Unify migrate_pages and move_pages access checks"), where
+>   rcu_read_lock() was needed to protect __task_cred(task).
+> 
+>   So we can drop the RCU lock right after get_task_struct()."
+> 
+> Waiting for concurrent execve() is not really relevant, and move_pages()
+> already does the same.
+> 
+> This has low urgency, as the impact is limited. No need to CC stable.
+> 
+> Fixes: 313674661925 ("Unify migrate_pages and move_pages access checks")
+> Reported-by: Oleg Nesterov <oleg@redhat.com>
+> Closes: https://lore.kernel.org/r/ahMt6xyUNnacZU8-@redhat.com
+> Suggested-by: Oleg Nesterov <oleg@redhat.com>
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: simplify description and comment ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Should we just blanket ignore mempolicy when spinning is not allowed?
-If another mempolicy gets added later we have moles to whack.
-
-I think then this just becomes a slub.c-only change where we ignore
-mempolicy is spinning isn't allowed and always prefer local.
-
-That also makes the behavior consistent - no-spin = no policy.
+Acked-by: Gregory Price (Meta) <gourry@gourry.net>
 
 -- 
 ~Gregory
