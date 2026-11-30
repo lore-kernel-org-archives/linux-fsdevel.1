@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035196;
-	b=bqOmmXu/cMT3cEiHMHZR2snYEzvvoFDO86CZf+WXyL+zhhQ0zLS3IchLtX6acZ5rInBk
-	 dQpPHBQPuHW2kaeoIZWuacgwOaGMrqZpglkThEatE+2rEImEQd9QMo4XNuQF1kvtVDi1S
-	 3nXqhoqXhoCaHZgoKKJLfQln9mTMK8zpvJh9YxDQYfqg+XkTt+JM2XWmZmJ/PH5HQsv6S
-	 hLy7GqEouBpNnpnkDPKzLr+2hMaawBi9CuOIYBoatC+F7Dxc7yxW7jRBVa/ljqqocAZiA
-	 TalUz2Hce41dHWWOPPoHO6VVlJO81K28ABSX/KytzuJzXHJPaHUQoO8pgUXHfEwpPzg==
+	t=1796035759;
+	b=nYnCfZ5/A55B/p3r1oUXUT5DrQ1vnh8MV2dw6Rkilu87tc8ULHN1pq6srfg4pnta9P2L
+	 +fEpcRtWCd1Xn1dACu2xO+oeNvCaczs48CdR5gzrCIkZgXFvDzDnXrqVYki0yruIgoQOe
+	 uCjJ1k2HVhHKbY38PbsUaQ6ukn8YR0DD+slxxNZZ/cvhJzGiPTUlIfYafkgPMhZ6gUu3M
+	 6zG55f6PNeu3EK8xckALHBj9Mn9KmhIzwIg+/iFr5m3D50mA4bI0FDJvlUA4R2oeoBBJG
+	 NOU2E4jyz2JoyU6jgx4TBumBVDct7wGEbWlsEVM5q1vCktEYlF/lsvTHu0yc4XmK+4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035759;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=+vMrnjKfiDn6SlEgajKTXMFVekHEmGc1axDEo8Ewt/4=;
-	b=yWa01Q2gIWpiETT2+gLgyllFB6W3O6ToqWVS2881YgqhhcKlF5YtVXWQTwTR1ymzGGOY
-	 T5wIhgxtZ9eiDWWX+Ab73xUY7NVhS7ZyZ8cN0u+SI9Gu1cXERbwEOp+FJdHSUG+09olam
-	 HGxhR0AdWb927qmVjr3gqAqkO5Nh+TK/odvDolSqtYEkbE+p+mBWueTbOIWGi94XHkHbg
-	 Q75fe8QP8G3Rgt4ziHltTKpKtOgEVcpOeorNkJraE8EC+Qieta9Cv6frAZFAsFJYxU1QD
-	 nazqph/T6PxCn5QTv4q6vR+xxqtJHFY4O0U43UU6Q9yXOgZrbZ6yTEAbIFQGFjv+5PA==
+	bh=DVbiFRfna/ueuT+4nZ61Z392D/f34D5CorQWS6Qpgt4=;
+	b=EGEED6+m1W5m+qpxnHYCiRFY474WoxT4LtTcjR0aXfJQQnRn5gLiUjQq9nFLE0jVzkNY
+	 aHIrkFdzpI/nBeUBqqdcCXSmjcrloZBLweaa3TtfvJoZT/F0+dAFWaH4TdTHGOb+vBFom
+	 e8GzMxfDf0J8FjbPvBtiZDYEKrWcKAOayLAnM1hK5F704eAB40cmOA5WGt3XdrQGQYnVI
+	 LrnKhAuew3eZ+LOD7Zl+64VHFvNA5loET4nOEy0z9hahJ1WHHYJfMLRwJ3vwfzxbysVLU
+	 p4DwzmfnO/u1De3eExLW4jAMTZsSmljHwL7MIep0oFIs5Dm0Q6F7iNrRkidCEz0yWUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejwfhOxd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjgQky2W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0018C606A31C;
-	Mon, 30 Nov 2026 10:39:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31894606A329
+	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 10:49:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejwfhOxd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A792B1F00897;
-	Mon, 30 Nov 2026 10:39:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjgQky2W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3D011F00899;
+	Mon, 30 Nov 2026 10:49:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796035195;
-	bh=+vMrnjKfiDn6SlEgajKTXMFVekHEmGc1axDEo8Ewt/4=;
+	s=k20260515; t=1796035758;
+	bh=DVbiFRfna/ueuT+4nZ61Z392D/f34D5CorQWS6Qpgt4=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ejwfhOxd7AXFOOLaAYS/VTLGvCId1rWx1rZKl7eRO+wbS2U9CUfQ+R5JG+TnZClo8
-	 s1cZhwWqST5wXYjBAoYqRJ5zPTjWEtIsv1JonLZSX/8fZXDoU8k1svEQhv5x0b3smo
-	 yI9GUsAEJecXQZR7YU6lbKUNL8PZQqlzK6eznwA1D6WjSBH+U/L2cOYO9UsWTwmtxi
-	 +inZgAsRr461skY7ZQNEMs0rXI/XAUuWEYTrabO1EVf66ywZvlkhxxLW+BCFBRKlSf
-	 8vqhj7d5oYm7IhjI9UFUcSRknLwf4UAmCfxa5b/1sb/oejzTNeWvTuaBmhb+HhlQUD
-	 XACNrA4FsTs3Q==
-Message-ID: <fe03a116-276d-4871-9a0e-fa4e47f4ff53@kernel.org>
-Date: Mon, 30 Nov 2026 11:39:45 +0100
+	b=PjgQky2Wqf93ejr5mY6nHFndNFlW5wq5Zg2fspbQkL0ZkhwSdAyyUtrZYVDfhOtPI
+	 hG43etj5KFwLFoGyyXI/sW2TpO91PsJFo/Cnf0tVib5YB/zYs0RlIaWf9mNOeNtPl0
+	 3T7avMHE2Nppkc/a3GhYp88ZLpsK3w4t0TaMlrm7sOWMZTDDHLCM28Jc6t/jN6kZZ+
+	 m5WMMF+tpPgggYm6vtzMye03ERsBlBX3JZAD4Cklz48FbLGkoqxnDWrxrs3hoTbgfd
+	 ZZLXa77frHM7n8jfqPSjFqDUm1un4k8vjsgzCpCjZ5fiWGZRCirszWTP+NeRKokylp
+	 KiAhP5Cv3xCqw==
+Message-ID: <c45c8b8c-0ccc-4e0e-898f-039f84fe1e56@kernel.org>
+Date: Mon, 30 Nov 2026 11:49:07 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,24 +52,23 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v1 0/4] mm: port MADV_VOLATILE and MADV_NONVOLATILE to
- v7.3-rc1
-To: Hirotaka Yamagata <hiro@pisnp.net>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Chris Li <chrisl@kernel.org>,
- Kairui Song <kasong@tencent.com>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
- cgroups@vger.kernel.org, John Stultz <jstultz@google.com>,
- Minchan Kim <minchan@kernel.org>,
- Alexandre Marciano Gimenez <raging@google.com>,
- Tatsuyuki Ishi <ishitatsuyuki@google.com>
-References: <20261130083407.2669584-1-hiro@pisnp.net>
+Subject: Re: [PATCH v2 0/3] mm: don't allocate page tables with the folio
+ locked
+To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Zach O'Keefe
+ <zokeefe@google.com>, Hugh Dickins <hughd@google.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Dev Jain <dev.jain@arm.com>
+Cc: "Liam R. Howlett" <liam@infradead.org>, Nico Pache
+ <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ linux-mm@kvack.org, Matthew Wilcox <willy@infradead.org>,
+ Jan Kara <jack@suse.cz>, Johannes Weiner <hannes@cmpxchg.org>,
+ Rik van Riel <riel@surriel.com>, Song Liu <songliubraving@fb.com>,
+ linux-fsdevel@vger.kernel.org
+References: <20261127091344.113688-1-azpijr@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -116,38 +115,29 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261130083407.2669584-1-hiro@pisnp.net>
+In-Reply-To: <20261127091344.113688-1-azpijr@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 09:34, Hirotaka Yamagata wrote:
-
-Hi,
-
-> This RFC series revives and modernizes the volatile ranges patchset
-> originally proposed by John Stultz and Minchan Kim [1].
+On 11/27/26 10:12, Jose A. Perez de Azpillaga wrote:
+> David asked for the remaining places that allocate with __GFP_FS while
+> holding a folio lock [1]. The fault path and khugepaged still allocate
+> page tables that way.
 > 
-> Volatile ranges allow userspace caches holding regenerable data (such as
-> decoded image bitmaps or other private caches) to mark private anonymous
-> memory as safe for the kernel to discard under memory pressure,
-> bypassing swap. Such ranges are marked via madvise(MADV_VOLATILE).
-> Before reusing the buffer, userspace calls madvise(MADV_NONVOLATILE),
-> which unmarks the range and returns 1 if any pages in the range were
-> purged while volatile (or 0 if all pages remained intact).
-
-We have MAP_DROPPABLE nowadays, I don't think we want more of that.
-
+> Patch 1 allocates the deposit table in do_set_pmd() in a NOFS scope.
+> Patch 2 does the same for the tables set_huge_pmd() allocates.
+> Patch 3 makes finish_fault() retry the fault instead of allocating when
+> the page table went away after __do_fault() checked the PMD.
 > 
-> Unlike MADV_FREE, which silently zero-fills dropped pages on re-access,
-> calling MADV_NONVOLATILE before reuse gives userspace deterministic
-> notification of whether cached data was lost without having to touch
-> every page.
+> Tested on x86_64 and on ppc64le with the hash MMU in QEMU.
 
-We do have userfaultfd missing faults + rwp (read-write-protection). Can't we
-build something based on that instead?
+While doing some digging over the weekend, I think we have another case where we
+allocate with the folio lock held: shmem_replace_folio().
 
-We currently disable uffd with MAP_DROPPABLE, but maybe there could be a use
-case for it. Of course, you can also build it based on MADV_FREE instead.
+I think the calling code can make the decision (shmem_should_replace_folio)
+without holding the folio lock.
+
+Can you take care of that as well? Can do separately from this series.
 
 -- 
 Cheers,
