@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035876;
-	b=t7KZ2CTed0hynAkY11sjvOFhp3SgBbC7r0ycOFpwZd2btZ5LMJeMEp3wBguD1mV3RhK9
-	 E/2g09InG4GclBDWw4fWLY4xu9V14tHDzrV37SJuuDoyaA+jXIXWXhjNZRcfiCv7zxczr
-	 xhFZ0xCqQv8pAaaNWJGj2NZtxfjbZD3xMXtS2itn0pdq1nL468evHIDPdmbSHDgiKWySv
-	 E+c7wZiytw02OjmVeDs7CILACX85HYQnYQla9vNbtH2GpgMSA8+j7Au1MuV+AzwyXMHht
-	 gyM2PHqTAsZ5he0YrmZMLdwtkfwT17TpyVWXm/aiQoAH6z1TZIBKs0hEe2wGzdu7MGg==
+	t=1796035920;
+	b=YeZqmJmQH23cI+fg/6yvSKCGIrgMMKaT1glUHPRaPCu3s4cgxsmfvH5UrVMk7z4bUzBC
+	 MYio24Eh0uqbobI0IvnzU60fBTU0R63OmylWw5b3OyS+s1SE7+QyJ3T4Cio7jdZNvv9a4
+	 BR/uroUZK6s9tPYkP63YS6AQLyhI1Z+eenfi3+aNzvsT8vExe4EUamRZIS/AK2IHx0xBD
+	 G8rK/LX+QFHJ1v9Aor1AMeAUXnw40UqLRV+/w0bAjuPKNsVHIJ6zFfddZ7jIUAWIZP//d
+	 vQ+kJwmRrwFhKK3wC/Le34Qn84O/YfewRZL49LuN2wgsWUvtsSBAPxHyl+kBaEwA1rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035876;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035920;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=LAdx8Rd+91Ewv2z16xb9KWiMt40o2WvxjWyR9VPOmnA=;
-	b=d8gcSUYyw/O/9UFbp9sl49fu3d45PQhJzd00Bh+7rSbo2+gtq+Zs8h6MmvlR+WRurbuC
-	 ei08l1rE62PCmT7byQxayXpylDRZZgD6sYOUjmqLJsRADzLavqTpvgDzf8LszI8TiSUak
-	 /n5ibmpX1GI+OEyYkN1YpdKufIqN1MiRxCxYIuA6ND7lRikhCCAfMKotfwxu1xlGOeBXH
-	 08nIjpKmB0sSjaMuXNfD5a1fAmEtHwCRRQgbda4iynYH1mojxri399ygHETjD11PVi6xR
-	 mmqTJw5XiVWwQpaM8QqwBrfWmsyn+NeUoypmIFhKkDHqsLwW6X83/4rBCwYT/Wdp/Fg==
+	bh=zsYJNvjy/fDR/9Q7+cJbYIH3bs5op2WwPps50fNlUB8=;
+	b=hFfRIDWtFUpuVvYCHQ/ztyeuclniwX5OE31kOgMrIUNdUmChkBzx9Qlk2xCA01J+szL/
+	 aPFsWromWy3RKndaEbLPSJC3p6BNUiu4iS/sKJI3y8ebChCNo0Q5qq9VIDyvZsyuciB9s
+	 gm2Mg2ZGj/kaGeXE/Lb5gEgoRXNMPYXqXRbk8/iMmgoaz8mmjKCs7gnPwXY6v7huv16ke
+	 YmeEt66Q8MszSepb/k5SDp+yvanv4hBBjrzfelPR7mBt026V8IvXeF3w7d0e4SlM7QLrV
+	 G5pW9oJ8BleZ1Ah50WJvez9tOJqcM0sHZFEOGNVKGPKa9LOHhuL8As5tjK/f26sqjNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DA658hZW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N31PZKCd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C52AD606A325;
-	Mon, 30 Nov 2026 10:51:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE73606A320
+	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 10:51:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DA658hZW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7B9A1F0092B;
-	Mon, 30 Nov 2026 10:51:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N31PZKCd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3608D1F00896;
+	Mon, 30 Nov 2026 10:51:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796035875;
-	bh=LAdx8Rd+91Ewv2z16xb9KWiMt40o2WvxjWyR9VPOmnA=;
+	s=k20260515; t=1796035919;
+	bh=zsYJNvjy/fDR/9Q7+cJbYIH3bs5op2WwPps50fNlUB8=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=DA658hZWoWsFAPbZT9FmaP6+xPOj49Gr81/agtoiOVZ1F8MlHI6CpH2usKQjl7PNB
-	 Z+HhZWaA7aY6ZC004LPL2YQlwtS2loIb4fnNah/OfxTaGUVichGQf+M3a8IKX+mu9e
-	 xVeesx3yasgrDCf1BWItsdyY1hHSZQ7qSjvkkFZWcXGdsDVC8HCL3swv4XXH71ZXW3
-	 N9KkKX19nbeLFcL8pyARsYEi9W3x03gQzBNjOcsZSQCsL+KO2kg1XnXMYf/ktA0eEu
-	 ZHmWZzVexU6USfEus35z+6sjrOpe/tCRrYxTvxbVZ45V4wzFkUIQj0nJQoA/emRAuN
-	 yOuyAx3MoKAag==
-Message-ID: <8826337f-c30a-4453-9894-1b0d532fe94a@kernel.org>
-Date: Mon, 30 Nov 2026 11:51:04 +0100
+	b=N31PZKCdbI0r6NoVyo4rx6jQdl9/kx0u9akiD772AXJSRzrBnKLnLbUCZVLITzagQ
+	 y1RzBVB4H5WgH3/bTUa7YjqBZBCzqAM08iFXqI9hZtBHDy53GaV/sKBKT8uUj+Ew23
+	 YbL7fQLLSBzOdCtfcqimYcf9KifhQk5N/xxQPAIMzeFOsvXAZN8sAB2967OB1qQXVE
+	 QFkllK+OtINzc70ew7MV98PzuQVsGr6rD1qDRnW2sq3RkGjLgVm7Cj1Jqa1exBR0I+
+	 bHU+d5PNUkJQOhL5yOY43aYWVAEoZBgT6BAQjgMU6JsEh7eaI6LvKS/7sIcBmu3JUV
+	 9/8bp0c1r6Vzg==
+Message-ID: <a3a17a9f-713d-4e0d-bbd6-211358ef1a0c@kernel.org>
+Date: Mon, 30 Nov 2026 11:51:49 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] mm/memory: don't allocate in finish_fault() with
- the folio locked
+Subject: Re: [PATCH v2 0/3] mm: don't allocate page tables with the folio
+ locked
 To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
  Andrew Morton <akpm@linux-foundation.org>, Zach O'Keefe
  <zokeefe@google.com>, Hugh Dickins <hughd@google.com>,
@@ -67,9 +67,8 @@ Cc: "Liam R. Howlett" <liam@infradead.org>, Nico Pache
  linux-mm@kvack.org, Matthew Wilcox <willy@infradead.org>,
  Jan Kara <jack@suse.cz>, Johannes Weiner <hannes@cmpxchg.org>,
  Rik van Riel <riel@surriel.com>, Song Liu <songliubraving@fb.com>,
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+ linux-fsdevel@vger.kernel.org
 References: <20261127091344.113688-1-azpijr@gmail.com>
- <20261127091344.113688-4-azpijr@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -116,34 +115,25 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261127091344.113688-4-azpijr@gmail.com>
+In-Reply-To: <20261127091344.113688-1-azpijr@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 11/27/26 10:12, Jose A. Perez de Azpillaga wrote:
-> __do_fault() preallocates a page table only when the PMD is empty, so
-> that finish_fault() does not have to allocate one with the folio locked.
+> David asked for the remaining places that allocate with __GFP_FS while
+> holding a folio lock [1]. The fault path and khugepaged still allocate
+> page tables that way.
 > 
-> Since retract_page_tables() no longer takes the mmap and VMA locks, the
-> page table can be removed while the fault waits in ->fault().
-> finish_fault() then finds an empty PMD without a preallocated table, and
-> calls pte_alloc() with the folio locked.
+> Patch 1 allocates the deposit table in do_set_pmd() in a NOFS scope.
+> Patch 2 does the same for the tables set_huge_pmd() allocates.
+> Patch 3 makes finish_fault() retry the fault instead of allocating when
+> the page table went away after __do_fault() checked the PMD.
 > 
-> Allocating with __GFP_FS while holding a folio lock can deadlock in
-> reclaim, for example the memcg reclaim deadlock on cgroup v1 described
-> in commit 63f3655f9501 ("mm, memcg: fix reclaim deadlock with
-> writeback").
+> Tested on x86_64 and on ppc64le with the hash MMU in QEMU.
 > 
-> If the folio can't be mapped with a PMD, return VM_FAULT_NOPAGE instead,
-> as we already do when pte_offset_map_lock() fails. The retried fault
-> preallocates the page table before locking the folio.
-> 
-> Fixes: 1d65b771bc08 ("mm/khugepaged: retract_page_tables() without mmap or vma lock")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-> ---
+> [1] https://lore.kernel.org/66e5f9e3-17d4-4635-8919-c67ed562f9f0@kernel.org
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Thanks, I'll wait a bit more and then apply it.
 
 -- 
 Cheers,
