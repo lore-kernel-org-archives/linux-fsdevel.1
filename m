@@ -1,67 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047384;
-	b=AZOE/XOWPpKrAnu6cOpvwevPjZSvWRYHoOaZbBU4ihS91r8nNXB+JhP2KZYnGPcT6m0s
-	 EfX8MADEozs2NXwX1tNo7lngBo5eb2eq0NCaABSomN3GoT+st7zAdQHrkcM336aaM/9zi
-	 9I0lBCtubRRD24hs8bHJQzU0Vx03IRPPMM16a4G9sz9L21Cf87grXjdNnA9Z3t1ibwjnh
-	 ZrgpCOLKpvk/AG+cqx+YOPx6xJh+UcbAjkkjAOpsqxIZO4vGJR4757/UQumquvlTWcIjd
-	 YhoLG028lCPXE5QQnMUpVUkj9BK8v7nlt7QKBwjVpVuivXeV9vpSkucxpJ59adZSXRw==
+	t=1796047508;
+	b=nZ1t9vbvpnaTsvVPx/AwDp0X0mNcu2sIooHx0b/hmHiyiM9K/2ensQbTwadT1BhxyVIm
+	 8C52n8WdsVvrHPhYJaKQXerdkNhUhQqo9lKNuwHlAcP177+0ikIV864Vy9ZeCtNLeeVjX
+	 H0XGSlY+9yGYl1aUecYq2XONF0lTgRh/AYkaI1E0IqVuEpwxUk0gyVfVCUPkqN4jp0Z4l
+	 DMS/NuzWaqfI2GLwrwPFannUdSJgSBKZHK3joFHPTCe68kVAxEsYBiCWZUYPh689OIXlk
+	 B7izyr7beJeOPRUlC+gSO8gGN6IicyOrWHVNH3bo9TRK9BAXyQ6VYmULDo10i6qUp2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047384;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eD/z512KJFkMdwLb1AtuS/dZaxt/Oxg7ARIUduFvD9M=;
-	b=4nMPVuIq6Lw8jdnnj0ws4oYaLjQLOaBpYEDDyyuzHW+w4A1AQa52imlfCrFazuNJglkA
-	 9xayAL4tb3eqeq9Ytj7E+Wpvs3PWeJsg2cgh33Y8XzygmvAOPit0ljWDZqFKzL762MPUq
-	 vrLZvTuoCsyRy+37bPaaYYC0K8Qwqfe2KZoVc7FxVUZDVb7NA3QxbDegCZR8wXwR/k9Yx
-	 Pj7B/i1Sl9HruzYIw1PFGv9uc0WZDM4qjbbmMmU0v1wheDESzIdxkMIgKC57IAMjwGynL
-	 5XIuk47oF/nHAaIqw6HtJNS0e9j2tB6AWnNxCSg7/GhHwl7xHwuh8oa3mSiraw9PDFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047508;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=wh4ODn0u4icVG1w40D4ZkgCvYLXcbaKPOaZSkKyNXzc=;
+	b=OaxjYqEsjVV/2Pm9kHWLDrKPS4k4gG/pj5+2VGrcZ2eAG40L0VPzTiGRTICWf93z/9L5
+	 Fh9vSR8Bp+d3pS0qavmmXdkDN4aqDe7fipama6VkIHsaWXpgRkXfFBFtyhVc1byEKgN0d
+	 fNYk9mSxH/6ZBjdCQr+Pqr9lLdTFI24O1FUlKy7nA5fPUtp1c9I7IVGfnAMgdPLKUnoII
+	 XeQv9p8TuAMeKSyLnOmiyCBRDd9tOACPrHH5Rsf3Up+5/t7lxFFaJYhLIvcqSq3DFjr02
+	 pxmL9ne4F6o2ivMHqRl60xoNDzO7wSPykH0DgZT1u90duWDRKxKkBU0gBrtzxJ3+drg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnM6XU7n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7aR393E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1009606A320;
-	Mon, 30 Nov 2026 14:03:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D0C8606A329;
+	Mon, 30 Nov 2026 14:05:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnM6XU7n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19A731F00932;
-	Mon, 30 Nov 2026 14:02:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7aR393E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 833181F008A0;
+	Mon, 30 Nov 2026 14:05:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047384;
-	bh=eD/z512KJFkMdwLb1AtuS/dZaxt/Oxg7ARIUduFvD9M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZnM6XU7nIcPSbkjzEdHIVHmOqndZ+ePCRS8sT8POK1brKgPFnmZ/y+chaC10JTkEI
-	 fhqMMbWxqjOra4HTP7K1OWQr2ZQnv8gTbiSHQNGNOCppxQw7sz6tbsbshBwtyiKkI2
-	 GX7x6gLIRn25bG27GBhFg0eHHNkimonmiGGBrgyQ68FuMK75iK9L1oqxAwfesTp2L5
-	 orrAyaql1Nuz8T44LafkKUzQTvh1QPUkDGcLuEtRbryQB7Knz+tfbq9WrMTHx6Yyr5
-	 Ap1TUsYBw8UN/YmZTBA+dYkVS0dBysagvM2+fs7+BxS8h84JIWLNQnhV9YF4vsiWRa
-	 Wa2WlU/0zpsKw==
-Date: Mon, 30 Nov 2026 14:02:53 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Pedro Falcato <pfalcato@suse.de>
-Cc: Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
-	Andrew Morton <akpm@linux-foundation.org>, David Rheinsberg <david@readahead.eu>, 
-	Hugh Dickins <hughd@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, David Hildenbrand <david@kernel.org>, 
-	Jann Horn <jannh@google.com>, Alex Shi <alexs@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, David Rientjes <rientjes@google.com>, 
-	Rik van Riel <riel@redhat.com>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?utf-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, Arnd Bergmann <arnd@arndb.de>, 
-	Stephen Rothwell <sfr@canb.auug.org.au>, Muhammad Usama Anjum <usama.anjum@arm.com>, 
-	codalist@coda.cs.cmu.edu, linux-mm@kvack.org, Andrei Vagin <avagin@gmail.com>, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 2/4] mm/madvise: don't declare OOM for MADV_WILLNEED
- swapin
-Message-ID: <aw2B8a_ySO7OE9xp@gremlin>
-References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org>
- <20261127-mlock-madvise-mprotect-ai-fixes-v1-2-e46b2b1eb435@kernel.org>
- <awn_JzICZBkxK8Qn@pedro-suse.tail5790ac.ts.net>
+	s=k20260515; t=1796047507;
+	bh=wh4ODn0u4icVG1w40D4ZkgCvYLXcbaKPOaZSkKyNXzc=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=M7aR393EMKFjxkRU0vhgEIlkhdwAaKGM9Ndp700Tf8at/XW7CFmoeP53wYZAFFaAZ
+	 QODh1Jg0PPKaVPKek9y0DpvUaa1FOuaNc35h36Lk7+bF6eY2ZnCeK5njfP91uUQRZi
+	 BSPMarDgC/NBGIKb7eWRf+qpYgbngu3NqIUoO1P5r1JvfW3+TPKipOhrh5CyvOa4Vc
+	 /XAlVAPlkAp1hkPeInFIXtJAs1ByVC7kuxKwZSYvHxBZBvAm+JsOX/82krLG2Y+lHZ
+	 AUCrFz58MR1qJmrS5qmtkulwYFaBUbeS//wu3J42POlL3BIgdmzEsPfDrXNIyWNS5d
+	 LbXmo5kjItt4Q==
+From: Christian Brauner <brauner@kernel.org>
+To: Andreas Gruenbacher <agruenba@redhat.com>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20260722151023.1308069-1-agruenba@redhat.com>
+References: <20260722151023.1308069-1-agruenba@redhat.com>
+Subject: Re: [PATCH v2] xattrat: accept empty O_PATH file descriptors
+Message-Id: <20261130-wehgetan-gebracht-glasbruch-8b0072439605@brauner>
+Date: Mon, 30 Nov 2026 15:05:04 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -71,69 +58,39 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awn_JzICZBkxK8Qn@pedro-suse.tail5790ac.ts.net>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-04696
 
-On Fri, Nov 27, 2026 at 10:14:39PM +0000, Pedro Falcato wrote:
-> On Fri, Nov 27, 2026 at 07:45:41PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > From: Chris Mason <mason@kernel.org>
-> >
-> > MADV_WILLNEED on memory in swap can OOM kill a task when the memcg that
-> > the swap entries are charged to is at its limit.
-> >
-> > The hint is only a prefetch, so it has to give up on a page when memory
-> > is short. But swapin_walk_pmd_entry() and shmem_swapin_range() call
-> > read_swap_cache_async() with GFP_HIGHUSER_MOVABLE and with the gfp mask
-> > of the mapping, so the allocation and the memcg charge can both go as
-> > far as the OOM killer.
-> >
-> > The charge goes to the memcg of the swap entry, which need not be the
-> > caller's.
-> >
-> > The fix used here is to allocate with the gfp mask of readahead, and to
-> > flush the block plug when a page fails. madvise_do_behavior() plugs the
-> > whole walk, so the swap writes of reclaim can sit in that plug. Their
-> > folios stay under writeback, and with no retries the rest of the range
-> > can fail as well.
->
-> How about we don't do that? Something something separation of concerns.
-> If we want this functionality (and we very well might), I would suggest
-> we do this in reclaim code itself. Something like
->
-> blk_finish_plug_or_flush().
->
-> Because I really don't want to set the precedent of making every direct reclaim
-> caller aware of block plugs.
->
-> Either that, or we let it fail.
->
+On Wed, 22 Jul 2026 17:10:22 +0200, Andreas Gruenbacher wrote:
+> Christian,
+> 
+> here's an updated patch for making the *xattrat() system calls accept
+> O_PATH file descriptors.
+> 
+> Compared to the previous version (see the discussion at [*]), this
+> version adds a fd_maybe_raw cleanup class that uses either fdget() or
+> fdget_raw() depending on which kinds of file descriptors are acceptable.
+> That's still a but ugly, but all the alternatives I could come up with
+> are much worse.
+> 
+> [...]
 
-I think that's follow-up stuff in general!
+Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.misc branch should appear in linux-next soon.
 
-The block plug stuff is pretty grim overall...
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-> >
-> > The hint can now skip pages when memory is short, whether in a memcg at
-> > its limit or on the system as a whole, since neither the allocation nor
-> > the memcg charge is retried any longer.
-> >
-> > This applies in particular where reclaim has to write to swap to make
-> > room. Skipped pages stay in swap until a fault reads them.
-> >
-> > Fixes: 4c6355b25e8b ("mm: memcontrol: charge swapin pages on instantiation")
-> > Signed-off-by: Chris Mason <mason@kernel.org>
-> > [ ljs: commit message tweak ]
-> > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
->
-> Aside from the above:
-> Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
-Thanks!
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
 
->
-> --
-> Pedro
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.misc
 
---
-Cheers, Lorenzo
+[1/1] xattrat: accept empty O_PATH file descriptors
+      https://git.kernel.org/vfs/vfs/c/b2199d941c5d
+
