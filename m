@@ -1,84 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796021383;
-	b=4i2MHfxxLnoYB3nhMc8Wkf2jXmZSgaa0HUsrSxiD0hbtY9ocLyBq9ZEgq/8YzlVpzyBY
-	 xYi/8+D6Af7tEy0sF/LNXo4kGvBDYSEsWpZ2MWMgaR24dqmhtFhfdTLPMnXIv4a2+t+F5
-	 BP46YbiV/CAI6pNOgB1BbtVAhVSS6cCC2saceeMaroAMAcVKkIgneGJ20EVwpN9hjOXqP
-	 Nv3TNfOAYkHRzgUqYqvR6IB2xosEDnP/stgpQInClD9hRjCBzLyM2wUKuhqR5ceFShFry
-	 My9MafaGMSmjjKKUjq6SXwlqawAlYjLNTNDlWYDjPZAcNKp8si9w3/LX9tF4wN9nkYw==
+	t=1796021787;
+	b=FqpCVA2tv84Neq+5WxcqexJuzQGOGZF46gLLilXUISpkhjKz62zQUlT7vRXYyqPRQ58k
+	 u/PfSaKYBRB7BmLAMP22Z7txJWUVHZMxNN2KO49lXmwG+2msOapvV8Pf6YvpHCrj8BOPg
+	 YCG5bH7xL82Ngu9+LY61hAmaKwiFZLxCbPHGEVU4AI7t2Ty2rYJQn+bimYGwJuHxHAlXf
+	 vg/kvvYTDIvMw+zQTGUbVHsVwdy4ZuLylTA8TGTbwVc88jsKv5byvcRX9SgAYIO95MDUO
+	 no2VgRoQ0GyzsT2DQnmkz4TF+IfuUdrB7Vf1KM+ff0uCuEML+pctL5ODlMeE9suylZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796021383;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=me6cUwZMahzLVUZtAVBh+ekQk73FxSCx517SFoyRBAw=;
-	b=epLRIHxfb16tvvcfipPvQjBH2D/2ZgnYsz7AKg0hnGHAwx9QnHaX3YJ6+aJ1F9lDrHm8
-	 HFYQcNoCWzfRvL486PRe88jLDdQ+A1XXo7UN+APvGcDVrbMyRh4kaKsXSshbcAQbNzE5T
-	 g7YN/k5nVthI2h35rvOO0OopXQVSPOOpwqtrUYiZ4dOC/f3piyeVw1zfbH3XaZ8A21GiL
-	 N/RSE9iPlxmbMPoHhST96s2fRrGV8ZXUoVs4kT+lCNWjCxTOl+Akx6+UZWf9mi6ouxFBU
-	 mlu/WgYjzmgEpC38Bae09P3lpOgj8RMs0uMi6dSqlnb2tLVZ8vxjUrwQDs2MCsbzPZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796021787;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=JJ2hJXxjCnRvip9JBpoToeaz8+kzdiTDBmJb6rzgAbk=;
+	b=SOx464k4vPj5KrwTQQhBx5zBqyeqYgbhREdfaTTl9Nhh4z0ypdHbTrcvpvgcjkTxTyM0
+	 yz2h+dHDY0GvO3p7O7rGx7UfOaiWO8KjulFrFJLnPWAnMpeeaE1QEDnNJChhey1kyItXF
+	 3aCFBKPK+H1atqF6SbLx8lcbPmDCKh4fI2cBF03usYQDHieCfqe1xKVmgnAQRylxYBy3I
+	 Phrq9yrZwwaREWDSmMcExP1guxAGsApbU4VqGfXXnQIE4sOhXooEMuEIr6U1cva3IK+Cl
+	 hovaD80FMms6dGROrggEYDw+yuvUMEoRTVpZ8L6QGw5R00Z0PqdfI4hewJVmh+FhcXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8QbQvXg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=E4IW+biH;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BB1CD606A31C;
-	Mon, 30 Nov 2026 06:49:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23067606A31C;
+	Mon, 30 Nov 2026 06:56:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23067606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8QbQvXg
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2F53B1F00897;
-	Mon, 30 Nov 2026 06:49:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796021381;
-	bh=me6cUwZMahzLVUZtAVBh+ekQk73FxSCx517SFoyRBAw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=C8QbQvXggG+3nAhSgt9Bx3SGoY9HbAbrccaURiZ3zj6rrLUUhBl7T4X7z7/sjgnpq
-	 Ql6u7F7To46IH3U7rsyC9jH2cLFcoVvbMSnEnYdoKj1x3fXaPIpGSMxQR9RcF3G3Om
-	 ruyw3bjo6ZReA/h1pKFdUW7lfaPkBp28oQorEsp8rnV2TFGwEZmf2NKnVkl2r2yhIC
-	 k8Ttf3hmaXm1YCs5u/jYFA3Pg32bJuZUEwigowP4Z+0Vesz0oLW1f5JZRTyoaWXXHD
-	 15YLig/yCPTzIs0rIwEXWrN/k/4fITQUnVAgPmYEIOhsLp9NhimFx8y9Fe/bHwuBm2
-	 3Sm9qkGVi18qw==
-Date: Mon, 30 Nov 2026 08:49:38 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
-Message-ID: <aw0cgk4LT71qxZj1@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-29-jarkko@kernel.org>
- <awzSm7-0rV-fR9bx@kernel.org>
- <awzh6QL5y30wmTHr@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=E4IW+biH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=JJ
+	2hJXxjCnRvip9JBpoToeaz8+kzdiTDBmJb6rzgAbk=; b=E4IW+biH9RxuDk67ET
+	cNCm88OHrs3qFluknVo+PQMgiEMm7v5xgE9ddacK6eNoPl8biX7QFhqSeH58riFR
+	/b/HfbMlajHH9YumSBqZWmFBSvN7O0T5Wi8d1ojYBVxjhe7Kh1Cqi8OyDHfKsndI
+	RQdwlEt9fogWPM3ONLwZjP+U8=
+Received: from shaos.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDXX5wJHg1rC+W_LQ--.8542S2;
+	Mon, 30 Nov 2026 14:56:10 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: slava@dubeyko.com
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] hfs: reject empty nodes in forward record traversal
+Date: Mon, 30 Nov 2026 06:56:09 +0000
+Message-Id: <20261130065609.2165939-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -88,109 +61,129 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awzh6QL5y30wmTHr@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDXX5wJHg1rC+W_LQ--.8542S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3WFy8Cw1UCr1rWry8Xr4Utwb_yoW7Aw4Dpr
+	90k3Z5Krs0ka15Jw1vgFyjqF1fZF95J39rW34DZw47uFZIkan7ur1xK345ZF4UJF4kW3yF
+	yr10v3WrWw4kXaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jzsjUUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8QqntWsNHgr8cwAA3U
 
-On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
-> > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
-> > > Verify the userland_open() control object, namespace sharing,
-> > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
-> > > and userns_set_idmap() uAPI and security invariants across privileged,
-> > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
-> > > 
-> > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > 
-> > 
-> > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
-> > 
-> > 	$ make
-> > 	  make help                 Show this help
-> > 	  make list                 List available defconfigs
-> > 	  make download             Prime the download cache
-> > 	  make sdk                  Build and cache SDK toolchains
-> > 	  make configure            Force <BOARD> configuration
-> > 	  make savedefconfig        Save minimal <BOARD> defconfig
-> > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
-> > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
-> > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
-> > 	  make ssh                  Open an SSH session to <BOARD>
-> > 	  make burn                 Write existing image to DEVICE (does not build)
-> > 	  make clean                Remove build artifacts
-> > 	  make clean-sdk            Remove cached SDK toolchains
-> > 	  make lint                 Run linters
-> > 
-> > "userland" target builds a a hybrid ISO containing a bootc/composefs
-> > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
-> > and Podman. My kernel testing suite has developed into  a Silverblue'ish
-> > environment because I needed something like that for testing lockdown
-> > hibernate patches.
-> > 
-> > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
-> > BOARD=tpmdd_amd64" running the kselftest:
-> > 
-> > 	TAP version 13
-> > 	1..1
-> > 	kselftest: Running tests in userland
-> > 	# timeout set to 45
-> > 	# selftests: userland: test_smoke.sh
-> > 	# TAP version 13
-> > 	# 1..17
-> > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
-> > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
-> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
-> > 	# ok 5 UserlandUapiTest.test_create_flags
-> > 	# ok 6 UserlandUapiTest.test_get_nsfd
-> > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
-> > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
-> > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
-> > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
-> > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
-> > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
-> > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
-> > 	# ok 13 UserlandUapiTest.test_share_nsfd
-> > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
-> > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
-> > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
-> > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
-> > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
-> > 	ok 1 selftests: userland: test_smoke.sh
-> > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> > 
-> > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
-> > 
-> > Generally I plan to make it model based stochastic test with seed
-> > printed at start so that failures can be replayed.
-> > 
-> > I've used model based testing lately very successfully in my Landstrip
-> > stateless parametric agent sandbox (compatible with Anthtropic's policy
-> > format): https://github.com/landstrip/landstrip
-> > 
-> > It feels like right way to go so that the syscall interface can be
-> > actually stressed.
-> 
-> It's also "crypto-ready" architecture. I.e. given that entities are
-> inspired by confidential computing workloads, there's a clean staging
-> phase, and that provides integration points for having cryptograhic
-> measurement, if that is ever wanted. Obviously, that would be still
-> non-trivial problem but architecture is doing best effort on helping
-> to resolve it.
+Hello,
 
-This could be useful actually in lockdown-hibernate. It could have
-more zeroing host OS state mode as long as boostrap can decrypt
-the container after powering up back from S4.
+A malformed classic HFS catalog can contain an empty leaf whose `next`
+link points to itself.  When `getdents64()` advances from the root
+folder-thread record to that leaf, `hfs_brec_goto()` subtracts zero
+records and repeats the transition indefinitely.  The task stays in
+kernel context with the catalog B-tree lock held and does not exit after
+`SIGKILL`.
 
-Unconsidered idea, and partly off-topic but had to write this down
-as lockdown-hibernate is active review process.
+The image mounts read-only.  The issue requires a privileged mount of an
+attacker-supplied HFS image and causes a local availability denial of
+service.  It does not demonstrate memory corruption, information
+disclosure, or privilege escalation.
 
-I.e., possibly in addition to PCR 5 trampoline, it should have
-"container mode".
+On the patched kernel, the first `getdents64()` returns the 48 bytes for
+`.` and `..`; the next call returns `-EIO` promptly.  The close control,
+which changes only the empty leaf's `next` field from 2 to 0, returns the
+dot entries and exits normally.
 
-Br, Jarkko
+A related public report discusses malformed records in the separate
+HFS+ driver and its unlink/writeback path.  This reproducer is in the
+classic HFS driver and the `readdir` path:
+https://lkml.iu.edu/2606.3/02410.html
+
+Tested source revision:
+HEAD commit:    7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+source version: Linux 7.4.0-rc4
+compiler:       gcc 11.4.0, GNU ld 2.38
+QEMU:           6.2.0, x86-64 TCG
+
+Vulnerable console output:
+https://gist.githubusercontent.com/shaos26/06dc92e4840aef9766cd82b8c644fe16/raw/a1b616ee6d82742ae58cfe2ec23405550f49e257/vulnerable-cycle-console.txt
+Control console output:
+https://gist.githubusercontent.com/shaos26/06dc92e4840aef9766cd82b8c644fe16/raw/066ea9864657394d6d6e728c68ccd3315ffc088a/vulnerable-control-console.txt
+Patched console output:
+https://gist.githubusercontent.com/shaos26/06dc92e4840aef9766cd82b8c644fe16/raw/948aa7bd9c9a9a4b3964bfd1fab61544b6a3f401/fixed-two-call-console.txt
+Kernel config:
+https://gist.githubusercontent.com/shaos26/06dc92e4840aef9766cd82b8c644fe16/raw/664d72f164fe325e8cc97119c3d592692e9c3357/kernel-config.txt
+Reproducer:
+https://gist.githubusercontent.com/shaos26/06dc92e4840aef9766cd82b8c644fe16/raw/cca14b4b603fe8b0f12e72d2819f4bc02ff7be80/poc.c
+Image builder:
+https://gist.githubusercontent.com/shaos26/06dc92e4840aef9766cd82b8c644fe16/raw/b858d02dc8c97a5b324771bd134f1c0b2603b3c2/make_image.py
+Init script:
+https://gist.githubusercontent.com/shaos26/06dc92e4840aef9766cd82b8c644fe16/raw/b7dd3708e4a4b753e9de8941b4b2d1ce38afd934/init
+Initramfs builder:
+https://gist.githubusercontent.com/shaos26/06dc92e4840aef9766cd82b8c644fe16/raw/fb2c2fb32fac59b77f7bb3ee9c23fe0d02ebb097/build_initramfs.sh
+QEMU runner:
+https://gist.githubusercontent.com/shaos26/06dc92e4840aef9766cd82b8c644fe16/raw/44e5decf5788b8e73da0fe4d01cf70f41f6289b2/run_qemu.sh
+Fixed-kernel check:
+https://gist.githubusercontent.com/shaos26/06dc92e4840aef9766cd82b8c644fe16/raw/18041ca2ebe658179b5de4e97e6e0d62c4ed75d6/fixed-check.c
+Patch file:
+https://gist.githubusercontent.com/shaos26/06dc92e4840aef9766cd82b8c644fe16/raw/80c76dd1dea20d6ed3f8c67d2e64ec042e880535/fix.patch
+
+The Gist also contains the fixed-kernel positive and control logs.  To
+reproduce, run:
+
+    work=$(mktemp -d /tmp/hfs-leaf.XXXXXX)
+    cd "$work"
+    gist_id=06dc92e4840aef9766cd82b8c644fe16
+    gist_revision=e7630526685aa318b25a981ea5044014607f1521
+    gist_base=https://gist.githubusercontent.com/shaos26
+    gist=$gist_base/$gist_id/raw/$gist_revision
+    for file in kernel-config.txt poc.c fixed-check.c make_image.py \
+        init build_initramfs.sh run_qemu.sh fix.patch; do
+        curl -fL "$gist/$file" -o "$file"
+    done
+    git clone \
+        https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+    cd linux
+    git checkout 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+    mkdir build
+    cp ../kernel-config.txt build/.config
+    make O=build olddefconfig
+    make O=build -j"$(nproc)" bzImage
+    cd ..
+    python3 make_image.py cycle.img cycle
+    python3 make_image.py control.img control
+    sh ./build_initramfs.sh "$PWD/rootfs" "$PWD/initramfs.cpio.gz"
+    sh ./run_qemu.sh linux/build/arch/x86/boot/bzImage \
+        initramfs.cpio.gz cycle.img cycle.log
+    sh ./run_qemu.sh linux/build/arch/x86/boot/bzImage \
+        initramfs.cpio.gz control.img control.log
+
+To test the fix, run `git apply --check ../fix.patch` and `git apply
+../fix.patch` from the Linux source directory, rebuild, then rerun the
+cycle image.  For the second-call check, build the initramfs with
+`POC_SRC="$PWD/fixed-check.c"`.
+
+Reject an invalid record cursor before following the next leaf link:
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+ fs/hfs/bfind.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/fs/hfs/bfind.c b/fs/hfs/bfind.c
+index d56e47bdc517d..c0af468651674 100644
+--- a/fs/hfs/bfind.c
++++ b/fs/hfs/bfind.c
+@@ -211,6 +211,11 @@ int hfs_brec_goto(struct hfs_find_data *fd, int cnt)
+ 		fd->record -= cnt;
+ 	} else {
+ 		while (cnt >= bnode->num_recs - fd->record) {
++			if (unlikely(fd->record >= bnode->num_recs)) {
++				res = -EIO;
++				goto out;
++			}
++
+ 			cnt -= bnode->num_recs - fd->record;
+ 			fd->record = 0;
+ 			idx = bnode->next;
+-- 
+2.34.1
+
+Thanks,
+Shawn
+
