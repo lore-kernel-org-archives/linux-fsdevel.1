@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036236;
-	b=LI/+XoJ7ZlnWs2oj5FEZNjK/lM2QdTlEQYxFCHyqRO0SraUPYd1X1ZwhpCM1a2vysVFd
-	 Ge3KocNqx51keJ5kYHdcdP3/W6eMV2dDyKtxLrZH+HyRTAdBwHAJcw3dO3QCsJCzBu83y
-	 A7x3x0yey+0V+y7w6+dsufGM5IcndWESpBOaDTypIKiTx9OWxnD6S+bVmi0VHrIqlrkDD
-	 v53N4x07/N0xj2vPdBjPh0ebCWjPFVsStBtDcujI6sdHbCjTUrPemxFRNevSyxI9Ss+LJ
-	 npLDBmKxxeZ9Kz7fU669jh58wfQ5aPhSMoXuTsQGSuDvs1KNA3rt8QeLTDRog8o2KcA==
+	t=1796036695;
+	b=M2qBt1WtIsqq8asSbYGnEEsSURc44U3tfvwiOklMh0dMjG7WsTlBDAu/xigjNmx3qZQf
+	 9rfp3mEXAjP8FSLq6jnFfbwRR7ehLhU0TD20Ny04DorKRr0bB5vyvj7xMPXTUE6I50hB3
+	 WlCaotikRrMnSWpfkdaKGCg7De7h8jJlN2pdB6Zxys3+qHuDQmfmPBdOt2rsh+ZzMmPma
+	 UrvUpUcKokKfH1KHBWsFLHK1fzLWJueXvuL+WE9NoxGnnDCLfNRBduE27yevPkBZYjFjQ
+	 1kViPH6+wT7++9l8I4AY2RPuyVgPIKkhOZdsegtOxPZ+3BkT7wv2z4YgvYy8MXhkP7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036695;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=GNEdx8Hh/4jTJiSYxBN5oyPbOlpD33GJW+usAUyt3Jg=;
-	b=qrALrc4XXzGUkh+xP5V0zRNY1OWj0Dc7pvYIj6Cgf1GSapr0SOpblayo8M5MqSzKSAqC
-	 b/nHkoLV80K606VPrOZT/qJ9IyqrfALrT5/LMx/c1whUbpIq8lT4MlZjHcylY38O72Nyq
-	 vqY8eCl8zCdPdF0Jo5FUSJ7SSNKFKd8DkPVwUgnSWHoNdvSV+xVQAL012+vgyyLZ9l7W6
-	 tgghiSz6f9rm5/CpPmgT0xEPURk6IH5ru4McwwXNZBaBHrxf1XRB86kabwj0yb5BmtKKx
-	 L2IiZYkhh6nAeMvvGmMX5VU16W3M0gI8OeicjG6tanFdQhpT3iwN8ijxNVmBSv/4U5g==
+	bh=NhKrQau7iMfEyTphI7b2bspA6nwlbp5Cg5Xb+Z53DAc=;
+	b=Od/MAlw0wees01GdL65jVEZuYUIJJz+8Bvg+vBYkBA46p0bE2wvaQiYrKageHaT6WIiK
+	 fBdQOKhSeQt/hs4WHe6Z0N37Yz6/vztiSheJOZEHC3vY35j39sWaTbZ+6FVpkpVmZeC0/
+	 VNxFYoGpTP8MJ5c7m0LPL+vYjE+cJM5LmMw3V8QgPEYHgX5r24nJEm6/t3+E2+ZyCYUVl
+	 Vg4uBLRi2I8gbSeB5UDwR1WzP0tqc2DRCWqVzrUzwSqphgw/QgtWLjYfL6ZaRxBe0LZpe
+	 mp2X/kmc+8zzOqePihbzvKIKw32wl+9NItSJbEUv1SplEJt+5e3fIwpzCiqLeKkA8YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HLyBmKL7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KsAxvsL9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11257606A32C;
-	Mon, 30 Nov 2026 10:57:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6652606A31C;
+	Mon, 30 Nov 2026 11:04:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HLyBmKL7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BA8B1F00939;
-	Mon, 30 Nov 2026 10:57:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KsAxvsL9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C25D31F00896;
+	Mon, 30 Nov 2026 11:04:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036235;
-	bh=GNEdx8Hh/4jTJiSYxBN5oyPbOlpD33GJW+usAUyt3Jg=;
+	s=k20260515; t=1796036695;
+	bh=NhKrQau7iMfEyTphI7b2bspA6nwlbp5Cg5Xb+Z53DAc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=HLyBmKL7ahk6JRUDptFuhIxphlMBDcIBee/+DqA6wgHNE1BkxG4mKc7DkmjOZCAuM
-	 PeMZlx2uKoHCV/JUAvt2y2kMIT3w4h1i8dHAIXjsB7R27r7kO1RaXnm2iQNeDEwV0u
-	 k7DyarbFM6OVaJQKFLkg5TcAnTJT1ZPekpXEEIyF200wvsXDaWTzXjpfHISjxVuRBT
-	 cuDbPAWVwE+NFcLwsug5nqVSDZUcAYrQ+roALZIeWnU1VjY88rQl0HQhBp2DYrnaG6
-	 4z69wc/EjCdh0s1/50kQT6/ygRoayVZdxuHoRI7BucKwntdUTP7FJWRENG/gXQsJOv
-	 Cw9Lh70URZKAQ==
-Message-ID: <69909d41-2221-41ef-9f49-915cd69f654b@kernel.org>
-Date: Mon, 30 Nov 2026 11:57:07 +0100
+	b=KsAxvsL9DlUO8LZDRcmwxaYv3OuhyKgcOI9mTsULQyflBnN8jnchyUsjRE6h5jpbJ
+	 AnxoKW45/bGbwxof/EqKi2yaOLSyC38nubbOGvITVZ8OATWaXCCO2dLSUtg2RGr3Nh
+	 csFee31sz4IuFHe+i+BIiJa0smarNV7AcLIvRL0e7BWxJwV5PDDsqJAAkLFoW9DNC9
+	 uni3mQTAxPq0BnAK6gfESCXWWXpDdk9t8YOW5b332VLuOiIxz5S4/jNWF9a+I4Q+iL
+	 Sw4B0PdkxasSoshmZrLKpBTLwU5Mnu3x2BgPFLdqrbkVTFS5iHn374SqExPfKpfuzI
+	 jGjYzYb1lcKVQ==
+Message-ID: <957202f6-f0f1-4855-8a7f-7e554abacccc@kernel.org>
+Date: Mon, 30 Nov 2026 12:04:35 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,20 +52,46 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iov_iter: Fix direct I/O across compatible device pgmaps
-To: Naman Jain <namjain@linux.microsoft.com>, Christoph Hellwig <hch@lst.de>,
- Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Oscar Salvador <osalvador@suse.de>, Logan Gunthorpe
- <logang@deltatee.com>, Leon Romanovsky <leon@kernel.org>,
- Keith Busch <kbusch@kernel.org>, linux-block@vger.kernel.org,
- linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-References: <20261126053433.88531-1-namjain@linux.microsoft.com>
- <5cc60faa-002c-4c96-97e3-46d3002718c9@kernel.org>
- <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com>
- <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
- <20488a10-37a1-44a6-986d-e92dca87dd01@linux.microsoft.com>
+Subject: Re: [PATCH 00/21] mm/hugetlb: various fixes (2)
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Hongfu Li <lihongfu@kylinos.cn>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Mike Kravetz <mike.kravetz@oracle.com>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie
+ <airlied@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Gerd Hoffmann <kraxel@redhat.com>, Mike Rapoport <rppt@kernel.org>,
+ Mel Gorman <mel@csn.ul.ie>, Dave McCracken <dave.mccracken@oracle.com>,
+ Andy Whitcroft <apw@shadowen.org>, Adam Litke <agl@us.ibm.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Lance Yang <lance.yang@linux.dev>, James Houghton <jthoughton@google.com>,
+ Yang Shi <shy828301@gmail.com>, Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Wanpeng Li
+ <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>,
+ Kenneth W Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>,
+ Michal Hocko <mhocko@suse.com>, David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Michal Hocko <mhocko@suse.cz>,
+ "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>,
+ KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>,
+ "Kirill A. Shutemov" <kirill@shutemov.name>,
+ Sasha Levin <sasha.levin@oracle.com>, Guillaume Morin
+ <guillaume@morinfr.org>, Wanpeng Li <liwp.linux@gmail.com>,
+ linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Andrew Morton <akpm@osdl.org>, linux-doc@vger.kernel.org,
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
+ <20261129185204.20f65fa57874e1243cddff42@linux-foundation.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -112,54 +138,54 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20488a10-37a1-44a6-986d-e92dca87dd01@linux.microsoft.com>
+In-Reply-To: <20261129185204.20f65fa57874e1243cddff42@linux-foundation.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 05:44, Naman Jain wrote:
+On 11/30/26 03:52, Andrew Morton wrote:
+> On Wed, 25 Nov 2026 23:32:58 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
 > 
+>> Hi,
+>>
+>> some more hugetlb fixes,
 > 
-> On 11/29/2026 4:02 PM, David Hildenbrand (Arm) wrote:
->> On 11/27/26 05:05, Naman Jain wrote:
->>>
->>>
->>>
->>> IIUC, you want me to change this comment to kernel doc, something like this.
->>>
->>> /**
->>>    * zone_device_pages_compatible() - Check if pages can share a bio
->>>    * @a: First page
->>>    * @b: Second page
->>>    *
->>>    * Check if two pages from potentially different zone device pgmaps can
->>>    * coexist as separate bvec entries in the same bio.
->>>    *
->>>    * The block DMA iterator (blk_dma_map_iter_start()) caches the P2PDMA
->>>    * mapping state from the first segment and applies it to all subsequent
->>>    * segments, so P2PDMA pages from different pgmaps must not be mixed in
->>>    * the same bio.
->>>    *
->>>    * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys()
->>>    * path as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
->>>    *
->>>    * Return: %true if the pages can coexist as separate bvec entries in the
->>>    * same bio, otherwise %false.
->>>    */
->>>
->>> I can do that in next version. Thanks.
->>
->>
->> Yeah, can we rename the function while moving it? in bio.h the "bio" context was
->> quite clear. In memremap.h it's a bit weird.
->>
->> If this is all about bios, I'd squeeze that into the filename and make it
->> clearer for *what* they are compatible.
->>
-> 
-> zone_device_pages_bio_compatible() is an alternative. Please let me know
-> if this looks good.
+> What's a "fix"?
 
-Yeah, something like that is clearer.
+Fixes only come in bulk nowadays ;)
+
+> 
+>> this time not as horrible and confusing stuff as
+>> last time:
+>>
+>>  - Patch #1: a hotfix for v7.4
+>>  - Patch #2 - #18: a bunch of non-urgent fixes
+>>  - Patch #19 - #20: two related improvements
+>>  - Patch #21: an RFC for a hugetlb cgroup fix
+> 
+> I queued #1 as a 7.4-rcX hotfix and presented the rest as a 20 patch
+> next-merge-window thing.
+
+Ack, that's what I had in mind.
+
+> 
+>> I think patch #21 is the right thing to do, but I am not really a cgroup
+>> expert.
+> 
+> I added a note-to-self to ping cgroup peeps.
+
+Pinged off-list just now as well.
+
+We should drop the RFC label in the unlikely scenario that this doesn't need a
+resend.
+
+> 
+>> Patch #19 deserves a closer look from our VMA locking experts :)
+> 
+> you know who you are.  Added a note for this also.
+
+Also pinged some off-list.
+
+Thanks!
 
 -- 
 Cheers,
