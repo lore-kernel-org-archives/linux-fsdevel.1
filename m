@@ -1,53 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053693;
-	b=gvl8EnUhfA5zkkknkyxFWZhSHoFiCxiW6cgm9K/AJk/z6TG8yLguYGc0jYjqQmZq2I42
-	 k3TxNVobd1leBR0SejF2WKtlPMQKxIlg8l6OImjTW4hWe3cUvSDxSYkr1ciPiBhTs8/Ve
-	 LopyZAgnr79/ufy0P2m5qez+w+EX6/OV1O7RZ4KDCrp0doIsVSSapJ68xNavcMcPO+l+p
-	 K2KfCsLxOkgPmkVJnorEQwgcVyLPcfKPcfYI0CapUTxtB1vswH60+MccomuB/uqBqT6Ok
-	 RiDwoVC380BdvjD50D5JhSspDa3gcwCDLQxXGxV7xJoQNh7z+knzNjOnbmqYdo62r1A==
+	t=1796053841;
+	b=v4SdiO8+A95Xft/9HBLYS/D1SgneUXgpg6Ucr5DNhNlEnBWwjzzlEcG0SvGV5LsF2YnD
+	 4d6twj/rZq9Vx9Si8UHXARCfA00cZC4lChcFQMbMmTxYhY+/iCdXj84Ha1RgcndmUWoGa
+	 SUWnTdwOWYOa+KJyvCyALCEwD1575mAxaY3TGrSwgz+Vvpo5+gIoKHSnFGqO4u+LKtbxW
+	 fEdLE+4vUEstQy7lsfFsTkgIJeS9Y/KMbBLdPnaBPgm3P9Ri9FKnY3ZNOSYfhpf7HzTg2
+	 +KfKP32RR7DmaL+qrR1gUfHHjKquTvL1hJ1jjDKEUnDcCg454DMxSYsTr65PUWbDgCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053693;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=H7lb2jdEGITsxBDY4c70WjeSgja6MdoM01ivDmC+Yb4=;
-	b=ENMQFI9xAzROUV0Boz/5boYn9BboieO7Uatpu+vhp3pR6hrlWYSrXwsam178vugS2xq7
-	 UcMQGswJJeYybmh+nD2THyC9kSSpSY+WsWWHXGhYLxp2ktCSBtKfHYeIvRYpKXR2L44TP
-	 BJSQPGky7lnhvRJpOlaavthZlUw37WoZNeFPA+y4ktaeKksoQe4uDul0TqONuLA5DByXO
-	 Wkb5MHM4Wkx9042hiTrAJmbOtNLPfa/AZii5kHWptKjKqDDPyFCKjO4x2IaPq35O5inxY
-	 q9XWGuLr2Qm1BNrkurj0zoBKT3F3vrMPci8ORy4tfJo4PTFSnsz8Ah5uswbrDkTMq6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053841;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Kt3B84TV6bKuD6FqLQQb6wp2LbkXRZXaGphLScEBfO4=;
+	b=fGRindX4oZCuPA/9bEPnlexEYfgCZGX9NIWx4X7Rz6E/1K+mP7M03nJDK2k7vUoPvyOw
+	 P2wdqNnBzCLt/2QVMtN0sAm8yVtt3zNMniLHad8T2riu3d3IBlsgV4FtR3XKw1t8f4pi9
+	 NqRxCAhpF4sYqLuMyw+33ymHGjRT+MS9CihfaPp/cpNlcJLTuUWTNuLnO58N+5r8i8C30
+	 rWjZ2wdaExcfvnt4YdTbuSPVX9LwQEB5fHg22oiqENnC8khVgPquXeZM/52YRco47Vbyg
+	 OzPdCoZlvU6FwHrp/fNW3vPl5pyDn1Q9/SX4ZsRqOXJrc8MEZ7norx0EGZfHPHtwcbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxa287Dl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nvd4sjsk;
+	arc=none smtp.remote-ip=95.215.58.149
+Received: from mta1.migadu.com (out-149.mta1.migadu.com [95.215.58.149])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910AE606A320;
-	Mon, 30 Nov 2026 15:48:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C742606A327
+	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 15:50:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C742606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxa287Dl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA7691F000C1;
-	Mon, 30 Nov 2026 15:48:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796053693;
-	bh=H7lb2jdEGITsxBDY4c70WjeSgja6MdoM01ivDmC+Yb4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bxa287DlwhUAXqpoIv/q0vaDdy8f51CsVI/Z3HPY1gsDNP9GqkkMYOmrL4zOMJJh6
-	 uYmlNf9g8DiQzfbKTw0Pmp99jm6Nb9ZXQesJbgLVqGXj5S657fDevSC+cKeKEUNqm6
-	 F48AIZwckL07KByPtwDchXL4N13aPikvR/lcXKLmxITZ/id4Q+fXRUHvES8EcqcvNi
-	 H4d1E1vJDCUTrh8ZYIpb8TVvLXIiFhX5BJTBrxbq4R6zZJo9A2UDP4b6J+W6G9WxRO
-	 LCUewVYR2mzS8i82LJmpXXGo9S2jheGudBoivFiqGQF2KdBOcbGzgrvMOYJa+XcncV
-	 a2IZS2NFi9v5g==
-Date: Mon, 30 Nov 2026 16:48:09 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Andreas Gruenbacher <agruenba@redhat.com>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] xattrat: accept empty O_PATH file descriptors
-Message-ID: <20261130-freimachen-viereck-belehren-7de30b4bc205@brauner>
-References: <20260722151023.1308069-1-agruenba@redhat.com>
- <20261130-wehgetan-gebracht-glasbruch-8b0072439605@brauner>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nvd4sjsk
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=POauNUXAv6YdtJXhPCDs+AihGD2bDalWL7JE6plq/mk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796053837; v=1; x=1796658637;
+ b=nvd4sjsk1lCVqE/IJdw/TeqSYCrQyMMqt0DfdSU8s7d+Mk5F273KXPs3JSPv0SyXoD26w1es
+ 68+XTazxdKTCT/GHqliO9gZd4lD7nvP9U38/hyUK857rwNjGjU+DFVzjeqHeRRkVu04vLWiaQ/S
+ zDTz82uGqrVXczP4FZGGkYug=
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id acb3b2cd8139d837;
+	Mon, 30 Nov 2026 15:50:35 +0000
+X-Mizu-Trace-ID: acb3b2cd8139d837
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 30 Nov 2026 15:50:35 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: devnexen@gmail.com
+CC: brauner@kernel.org, josh@joshtriplett.org, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ oleg@redhat.com, shuah@kernel.org
+Subject: Re: [RFC PATCH 0/2] pidfd: add PIDFD_GETFD_NO_SELF
+In-Reply-To: <20261129212732.805592-1-devnexen@gmail.com>
+Message-ID: <417D9E47-9FE7-452B-8F62-55A8B67F020D@linux.dev>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -57,27 +64,47 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261130-wehgetan-gebracht-glasbruch-8b0072439605@brauner>
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 03:05:04PM +0100, Christian Brauner wrote:
-> On Wed, 22 Jul 2026 17:10:22 +0200, Andreas Gruenbacher wrote:
-> > Christian,
-> > 
-> > here's an updated patch for making the *xattrat() system calls accept
-> > O_PATH file descriptors.
-> > 
-> > Compared to the previous version (see the discussion at [*]), this
-> > version adds a fd_maybe_raw cleanup class that uses either fdget() or
-> > fdget_raw() depending on which kinds of file descriptors are acceptable.
-> > That's still a but ugly, but all the alternatives I could come up with
-> > are much worse.
-> > 
-> > [...]
-> 
-> Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
-> Patches in the vfs-7.5.misc branch should appear in linux-next soon.
+On 29 November 2026 21:27:30 GMT, David Carlier <devnexen@gmail.com> wrote:
+>pidfd_getfd() on a task that shares the caller's fd table duplicates one
+>of the caller's own descriptors. This is the only case that forces a
+>pidfd_getfd() wrapper in the Rust standard library to be unsafe [1].
+>
+>Add PIDFD_GETFD_NO_SELF, which makes pidfd_getfd() fail with ELOOP when
+>the target shares the caller's fd table: the caller, its threads, or a
+>CLONE_FILES task that has not unshared. The check is on the fd table
+>rather than the thread group. A tgid comparison in userspace misses
+>CLONE_FILES, and kcmp(KCMP_FILES) depends on CONFIG_KCMP.
+>
+>ELOOP is open to change. It only has to differ from EINVAL so that
+>userspace can tell an old kernel from a refused target.
+>
+>Suggested by Josh Triplett. Tested on vfs.all (7.4-rc4) in a VM with
+>the added selftests. An LLM helped with the analysis and generated the
+>selftests.
 
-Actually I found a AT_FDCWD bug and to fix that we need to split some
-stuff up so maybe we can even elide the new class.
+Looks ok, thanks
+
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+
+
+>[1] https://github.com/rust-lang/libs-team/issues/939
+>
+>David Carlier (2):
+>  pidfd: add PIDFD_GETFD_NO_SELF to pidfd_getfd()
+>  selftests/pidfd: test PIDFD_GETFD_NO_SELF
+>
+> include/uapi/linux/pidfd.h                    |   3 +
+> kernel/pid.c                                  |  29 ++-
+> tools/testing/selftests/pidfd/pidfd.h         |   4 +
+> .../selftests/pidfd/pidfd_getfd_test.c        | 177 +++++++++++++++++-
+> 4 files changed, 205 insertions(+), 8 deletions(-)
+>
+>
+>base-commit: 84fb6f8a1ba91eee3ffe6aa519686fce851a0e42
+>
+
+--- Thanks!
