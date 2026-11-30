@@ -1,75 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001842;
-	b=GEAOgS7S1NLyV/oJFheJKNbtj+kohyUaPFo38xtZT+IABAia7kbSX1H1WHOs3Yzsb/Ot
-	 PWjAlbFKFjjaeVMHW06hzPcchpPNmmq3miYl3/+/GiOaLoujgyL8HrwTygSIHZV36+43r
-	 xg3oO39NF0vIyHHxeSXnKbV/zjI3FEpyopJ+QEeKVuvkSawLZPoUfadVEj1q15lNllxNo
-	 CTO4XU/n9UOVXTyGRDAVt9wF2DEfCCrQyjwhTfYUQqw4h5DThbGT/8aQhPSkU9454Ouxj
-	 FTHk0kfOWzyPa6J6ILPzvmv4RgHC/ZfZtzQnTEwdop5dYdvH+r5LXjsZ5LAaCePX6DQ==
+	t=1796002463;
+	b=vvlzGFDa0DBrgulDQpvBiRPq9cNut2Nr3pGzfShjMJbIFA98jKDMcY1xSXABFYvQ/W29
+	 262OOUTkbOBxf+3BWPfYQ+/7uY36xM5BbZ3/J66tiWKaRzRrVQ7QhlE0fj08SH228yhZc
+	 gGRXirebr6HKkeVw2dztFB7dH8PzGStqPjsxImueGRE1AXtNdubRnPRAhMLzuY8OrftsS
+	 KiXCLvQ9ONHm7EH4y88mRVDt/gjl4pEQ8Uj9PF9p3zP/BmoHs0XshRtN+Tv9LpZZUSPTe
+	 3iGLg5KP+bvCxRdH9u4Cp5am4niYUjITZU9PSjKjnRzpYglfVtnWyI6kQwEL7eVVZTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001842;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=krk9h7pt6iHtpmvHA/L1FOayaEekEooRHyyg1iZ1mwg=;
-	b=sBlKYCjVHUd1R8huUx7+rt3X01pDz2dtKnfB6WqKwvjJd2C+jJdU4RshRzEaOhAmwWSh
-	 Z9jqmjVuIoMg5oDuhd0sO2YsR/6fCq7WwAygWzWjlBqeYd8FhWiGunuCJ4MaRNsQUYLUb
-	 EtNCZla3TcIxR46+hW7cb95MRrrtdXsqHACMtCuaJCMHqqvPv0Vud2k5eDmE2b0qkp0/0
-	 XQY2zVbqzhz8C9dLehDCgyi3mrypBKvsTObYJiXaJVXwDSvl25HOuZWLNrIX2Ivbpl3Tu
-	 ipNX+mYSnYtoSJF9+7PBC/hgHADGX7/XZ1JH//kvDJo24uwveUSQ+iJCGEWANtxG9MA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796002463;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8XDQRKofvYnIuzDE9r6+QPnl1uR379mj6LaRdV3Et1s=;
+	b=EXfctJ1BynPqm2GRAe35XJjOVXpZ8jDsaGnk+kOfH+t3vpwJsFFCw5t5JozcOPxpklAM
+	 VhUJCkmtdiqZUieWTuK2gYFkAMNphFTLP1Pu8OWGnpGaFhHExpRqYJtFcMrWsQtVReey5
+	 a2ce6RrjmcrDpQor+ZHBZH+Oe9WYZym1TGP0Jzz4l7Z38SnO5W+ELmS6/edBgBtkrQNia
+	 KsQvY/oLjTvLyheVLcLuOUqWl7E9cgrUGsx4TOMMjiCeQ9nNSIn4SVrgzaX0l0NVg7aO0
+	 40l8hJbE/dLWQQqK+K3CgMhvukK60FP2SXf0QfLaL0eMgSKURwffIcC6g2ISP4+JflQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mjTAVFo7;
-	arc=none smtp.remote-ip=209.85.210.198
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW90xlaV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A84560A2628
-	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 01:24:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A84560A2628
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8DDEE606A31C;
+	Mon, 30 Nov 2026 01:34:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mjTAVFo7
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8b691cf0eeaso11406973b3a.1
-        for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 17:24:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796001841; x=1796606641; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=krk9h7pt6iHtpmvHA/L1FOayaEekEooRHyyg1iZ1mwg=;
-        b=mjTAVFo7LIUJwEfyMYx4GwLvFZYkBxuO8IecxLJSOj1G4Lp64Tljugtq6E7OWV++ma
-         VIeGXIm+zOuaK8kVJT6WuuY7kOD5AhnULfmpDImIqT4MnfH2Ea4ADmOyBRCRXZizP2BD
-         AYBpGMwpgPzGo6WjKuUQq3zcufdKxSXbeqTEPJ1oj5Izyvl/gDsAgaMP/eSlgo/XAoGi
-         OLwxl0K21RcA5oJlM6J1Zl3P1PsdmDBcQ9/dWj/qXLEnSmTsoefm6fFswTawEOX+q4XI
-         QuPr8bYSLgUUf8Js4ZEhBLWHPePmR5FZfqA/kZAOnvFXFA0UV6v9AMMBMVVorD/26aMN
-         17RQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796001841; x=1796606641;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=krk9h7pt6iHtpmvHA/L1FOayaEekEooRHyyg1iZ1mwg=;
-        b=RqI4RmsjoNjUIeU9a6OuPod02pAkeBGJTYN7l3zi2Xjj47X8ApFgG0jyv4VWArUOMF
-         a8imLYqMB+vkm1iBuGhi364Y5cG1XyyNLcLKBT/jVL0PdfgG6ph98Ny7rI4YaZGesYfl
-         FGSFZ16d/b6+nZrrjXXlaabdcRajxTeFDrP5cOHIfDC29qIW0bmADMNTMhDfsixudFPw
-         YRhAoCpjniZhIpTgrZ65XDBjxS+5X23Oitghr5lUCKXs3HKR/j2asXKFSk6Fu+UqwZn4
-         sfS0qz7hBsJcea0VR23y94FrY/RXHVwX5y4VN5zKC3P18Qn+XcDchqaALpOmJ57TJcwM
-         WPNQ==
-X-Forwarded-Encrypted: i=1; AL+hErFi2WPFzBSd8+tsndQvMhMVoilA1Y7W17LSCydUk9gZqczFJoYJia8Mw7gE+3bgNcTvJhBTiS3n/iKqxrlq@vger.kernel.org
-X-Gm-Message-State: APuU4Z90z567hS27S4f6PP7+nRcBxA9N3PuVjTolq9e8zpkapDnPkNkr
-	GZz8wWpzSLHNbSETy4H68jHby1mbdH7kp7jBUVo0ls0/c+oknLioniid0l+HcCUcVhYGzVBkY10
-	P3mgNktVDsgQbh1QbENnircglow==
-X-Received: from pfei7-n1.prod.google.com ([2002:a05:6a00:c047:10b0:89f:4f8e:282d])
- (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:4d8f:b0:870:c2db:da2c with SMTP id d2e1a72fcca58-8d7141cf1d8mr2735985b3a.25.1796001840462;
- Sun, 29 Nov 2026 17:24:00 -0800 (PST)
-Date: Mon, 30 Nov 2026 01:23:54 +0000
-In-Reply-To: <20261130012354.1894611-1-souravpanda@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW90xlaV
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6A6641F000C1;
+	Mon, 30 Nov 2026 01:34:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796002463;
+	bh=8XDQRKofvYnIuzDE9r6+QPnl1uR379mj6LaRdV3Et1s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fW90xlaVyN+rXlamS4dWQmJb3odi0cL+rHTqlnEuVGfm8T5OSH31bbfAgRhU3Cf+t
+	 MQQT0RV5Rk2DogNVLEnRcvLXU16s1JKVLC+DF1L1twvNhjnyYzzZDo1qcTxV4ROC/3
+	 3VSuvDWo7FKWilqS00Ys2oE1i+gFpH3nk4c+oQ2qkWrph8S9LvZl8kDNLJXTAjjS/d
+	 8XkB3kJOtHyhtvEep5t8rY55QcW1NEG7mOV4VTnIWik0v19XHvT7H6yDEXTpWwFjHI
+	 lrtHFPCJH7Slz4bJML0uRMWUbTtlQbfw0niVWs1gNCk0pupZI0FnrM0/w6p+67ILbW
+	 3wJlQQaw1etzA==
+Date: Mon, 30 Nov 2026 03:34:19 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
+Message-ID: <awzSm7-0rV-fR9bx@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
+ <20261128235808.2369970-29-jarkko@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -78,321 +85,91 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130012354.1894611-1-souravpanda@google.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130012354.1894611-6-souravpanda@google.com>
-Subject: [RFC PATCH 5/5] selftests/dax: add devdax_discard tests
-From: Sourav Panda <souravpanda@google.com>
-To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
-	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org
-Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, 
-	shuah@kernel.org, david@kernel.org, souravpanda@google.com, 
-	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128235808.2369970-29-jarkko@kernel.org>
 
-Add a kselftest for hole punching on device-dax.  It needs a device
-whose provider supports discard and skips otherwise.  DAXDEV selects the
-device and defaults to /dev/dax0.0.
+On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
+> Verify the userland_open() control object, namespace sharing,
+> mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
+> and userns_set_idmap() uAPI and security invariants across privileged,
+> unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-The test checks that bad arguments are rejected (unaligned or
-out-of-range offsets and lengths, and modes other than PUNCH_HOLE |
-KEEP_SIZE), that mmap() refuses an offset that is not aligned to the
-device, that fallocate() and madvise(MADV_REMOVE) zero exactly the
-requested range and leave its neighbours alone, and that data survives
-close() and munmap().
 
-Signed-off-by: Sourav Panda <souravpanda@google.com>
----
- tools/testing/selftests/dax/.gitignore       |   2 +
- tools/testing/selftests/dax/Makefile         |   3 +-
- tools/testing/selftests/dax/devdax_discard.c | 250 +++++++++++++++++++
- 3 files changed, 254 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/dax/.gitignore
- create mode 100644 tools/testing/selftests/dax/devdax_discard.c
+At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
 
-diff --git a/tools/testing/selftests/dax/.gitignore b/tools/testing/selftests/dax/.gitignore
-new file mode 100644
-index 0000000000000..33e329fbff967
---- /dev/null
-+++ b/tools/testing/selftests/dax/.gitignore
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+devdax_discard
-diff --git a/tools/testing/selftests/dax/Makefile b/tools/testing/selftests/dax/Makefile
-index 25a4f3d73a5ba..e218839319319 100644
---- a/tools/testing/selftests/dax/Makefile
-+++ b/tools/testing/selftests/dax/Makefile
-@@ -1,6 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0
--all:
-+CFLAGS += -Wall -O2 $(KHDR_INCLUDES)
- 
- TEST_PROGS := dax-kmem-hotplug.sh
-+TEST_GEN_PROGS := devdax_discard
- 
- include ../lib.mk
-diff --git a/tools/testing/selftests/dax/devdax_discard.c b/tools/testing/selftests/dax/devdax_discard.c
-new file mode 100644
-index 0000000000000..4fae31b186d8d
---- /dev/null
-+++ b/tools/testing/selftests/dax/devdax_discard.c
-@@ -0,0 +1,250 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Selftests for device-dax fallocate() discard (drivers/dax/device.c).
-+ *
-+ * Requires a discard-capable device-dax instance (for example, a virtio-pmem
-+ * backed device-dax instance with VIRTIO_PMEM_F_DISCARD negotiated).  Select
-+ * the device via DAXDEV=/dev/daxX.Y (default /dev/dax0.0); the tests skip
-+ * when the device is absent or reports discard_granularity == 0.
-+ *
-+ * Semantics under test:
-+ *   fallocate(fd, PUNCH_HOLE|KEEP_SIZE, off, len)  discard
-+ *   madvise(MADV_REMOVE)                           discard through a mapping
-+ *   close() / munmap()                             preserves data (PMEM)
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <linux/falloc.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/stat.h>
-+#include <sys/sysmacros.h>
-+#include <unistd.h>
-+
-+#include "../kselftest_harness.h"
-+
-+#define DEFAULT_DAXDEV	"/dev/dax0.0"
-+#define DISCARD		(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE)
-+
-+static const char *daxdev(void)
-+{
-+	const char *p = getenv("DAXDEV");
-+
-+	return p && *p ? p : DEFAULT_DAXDEV;
-+}
-+
-+static int sysfs_read(int fd, const char *attr, char *buf, size_t len)
-+{
-+	struct stat st;
-+	char path[256];
-+	ssize_t n;
-+	int sfd;
-+
-+	if (fstat(fd, &st) || !S_ISCHR(st.st_mode))
-+		return -1;
-+	snprintf(path, sizeof(path), "/sys/dev/char/%u:%u/%s",
-+		 major(st.st_rdev), minor(st.st_rdev), attr);
-+	sfd = open(path, O_RDONLY);
-+	if (sfd < 0)
-+		return -1;
-+	n = read(sfd, buf, len - 1);
-+	close(sfd);
-+	if (n < 0)
-+		return -1;
-+	buf[n] = '\0';
-+	return 0;
-+}
-+
-+static long long sysfs_num(int fd, const char *attr)
-+{
-+	char buf[64];
-+
-+	if (sysfs_read(fd, attr, buf, sizeof(buf)))
-+		return -1;
-+	return strtoll(buf, NULL, 0);
-+}
-+
-+static int open_dev(void)
-+{
-+	return open(daxdev(), O_RDWR | O_CLOEXEC);
-+}
-+
-+static int all_bytes(const unsigned char *p, size_t len, unsigned char v)
-+{
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+	size_t i;
-+
-+	for (i = 0; i < len; i += page)
-+		if (p[i] != v || p[i + page - 1] != v)
-+			return 0;
-+	return 1;
-+}
-+
-+FIXTURE(dax)
-+{
-+	int fd;
-+	size_t size;		/* device size */
-+	size_t align;		/* device mapping alignment */
-+	size_t granularity;	/* provider discard granularity */
-+	size_t region;		/* test window: >= align and >= 4 * granularity */
-+};
-+
-+FIXTURE_SETUP(dax)
-+{
-+	long long gran, sz, al;
-+
-+	self->fd = open_dev();
-+	if (self->fd < 0)
-+		SKIP(return, "cannot open %s: %s", daxdev(), strerror(errno));
-+	gran = sysfs_num(self->fd, "discard_granularity");
-+	if (gran <= 0)
-+		SKIP(return, "%s: discard_granularity <= 0", daxdev());
-+	sz = sysfs_num(self->fd, "size");
-+	al = sysfs_num(self->fd, "align");
-+	ASSERT_GT(sz, 0LL);
-+	ASSERT_GT(al, 0LL);
-+	self->granularity = (size_t)gran;
-+	self->size = (size_t)sz;
-+	self->align = (size_t)al;
-+	self->region = self->align > 4 * self->granularity ?
-+		       self->align : 4 * self->granularity;
-+	if (self->region % self->align)
-+		self->region = ((self->region + self->align - 1) /
-+				self->align) * self->align;
-+	ASSERT_LE(self->region, self->size);
-+}
-+
-+FIXTURE_TEARDOWN(dax)
-+{
-+	if (self->fd >= 0) {
-+		close(self->fd);
-+		self->fd = -1;
-+	}
-+}
-+
-+TEST_F(dax, invalid_arguments)
-+{
-+	size_t g = self->granularity;
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+
-+	EXPECT_EQ(fallocate(self->fd, 0, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+	if (g > page) {
-+		EXPECT_EQ(fallocate(self->fd, DISCARD, page, g), -1);
-+		EXPECT_EQ(errno, EINVAL);
-+		EXPECT_EQ(fallocate(self->fd, DISCARD, 0, g + page), -1);
-+		EXPECT_EQ(errno, EINVAL);
-+	}
-+	EXPECT_EQ(fallocate(self->fd, DISCARD, self->size, g), -1);
-+	EXPECT_EQ(errno, EINVAL);
-+	EXPECT_EQ(fallocate(self->fd, DISCARD, self->size - g, 2 * g), -1);
-+	EXPECT_EQ(errno, EINVAL);
-+	EXPECT_EQ(fallocate(self->fd, FALLOC_FL_ZERO_RANGE, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+	EXPECT_EQ(fallocate(self->fd, FALLOC_FL_PUNCH_HOLE, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+}
-+
-+TEST_F(dax, mmap_rejects_unaligned_offset)
-+{
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+	void *res, *hint, *p;
-+
-+	if (self->align <= page || self->size < self->align + self->granularity)
-+		SKIP(return, "device align/size too small for unaligned offset test");
-+
-+	/* Obtain an align-aligned VA hint without relying on kernel placement. */
-+	res = mmap(NULL, 2 * self->align, PROT_NONE,
-+		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(res, MAP_FAILED);
-+	hint = (void *)(((uintptr_t)res + self->align - 1) &
-+			~(self->align - 1));
-+	ASSERT_EQ(munmap(res, 2 * self->align), 0);
-+
-+	/* Page-aligned but sub-align offset must fail even with aligned VA. */
-+	p = mmap(hint, self->align, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, page);
-+	EXPECT_EQ(p, MAP_FAILED);
-+	EXPECT_EQ(errno, EINVAL);
-+	if (p != MAP_FAILED)
-+		munmap(p, self->align);
-+
-+	/*
-+	 * On align > granularity (e.g. 1 GiB align with 2 MiB discard),
-+	 * a granularity-aligned offset is still unaligned for the device's
-+	 * compound folio size and must fail.
-+	 */
-+	if (self->align > self->granularity) {
-+		p = mmap(hint, self->align, PROT_READ | PROT_WRITE, MAP_SHARED,
-+			 self->fd, self->granularity);
-+		EXPECT_EQ(p, MAP_FAILED);
-+		EXPECT_EQ(errno, EINVAL);
-+		if (p != MAP_FAILED)
-+			munmap(p, self->align);
-+	}
-+}
-+
-+TEST_F(dax, discard_reads_zero)
-+{
-+	size_t g = self->granularity;
-+	unsigned char *p;
-+
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+
-+	memset(p, 0xa5, 3 * g);
-+	ASSERT_TRUE(all_bytes(p, 3 * g, 0xa5));
-+
-+	/* explicit discard of the first granularity unit */
-+	ASSERT_EQ(fallocate(self->fd, DISCARD, 0, g), 0);
-+	EXPECT_TRUE(all_bytes(p, g, 0));
-+	EXPECT_TRUE(all_bytes(p + g, 2 * g, 0xa5));
-+
-+	/* madvise(MADV_REMOVE) of the second unit goes through the same path */
-+	ASSERT_EQ(madvise(p + g, g, MADV_REMOVE), 0);
-+	EXPECT_TRUE(all_bytes(p + g, g, 0));
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0xa5));
-+
-+	/* the discarded range is still usable afterwards */
-+	memset(p, 0x3c, g);
-+	EXPECT_TRUE(all_bytes(p, g, 0x3c));
-+
-+	EXPECT_EQ(munmap(p, self->region), 0);
-+}
-+
-+TEST_F(dax, close_preserves_data)
-+{
-+	size_t g = self->granularity;
-+	unsigned char *p;
-+	int fd2;
-+
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+	memset(p + 2 * g, 0xee, g);
-+
-+	ASSERT_EQ(munmap(p, self->region), 0);
-+	ASSERT_EQ(close(self->fd), 0);
-+	self->fd = -1;
-+
-+	/* Reopening must observe previously written data until discarded. */
-+	fd2 = open_dev();
-+	ASSERT_GE(fd2, 0);
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED, fd2,
-+		 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0xee));
-+
-+	/* Clean up with an explicit discard. */
-+	EXPECT_EQ(fallocate(fd2, DISCARD, 2 * g, g), 0);
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0));
-+	EXPECT_EQ(munmap(p, self->region), 0);
-+	EXPECT_EQ(close(fd2), 0);
-+}
-+
-+TEST_HARNESS_MAIN
--- 
-2.56.1.839.g22a8290db9-goog
+	$ make
+	  make help                 Show this help
+	  make list                 List available defconfigs
+	  make download             Prime the download cache
+	  make sdk                  Build and cache SDK toolchains
+	  make configure            Force <BOARD> configuration
+	  make savedefconfig        Save minimal <BOARD> defconfig
+	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
+	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
+	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
+	  make ssh                  Open an SSH session to <BOARD>
+	  make burn                 Write existing image to DEVICE (does not build)
+	  make clean                Remove build artifacts
+	  make clean-sdk            Remove cached SDK toolchains
+	  make lint                 Run linters
 
+"userland" target builds a a hybrid ISO containing a bootc/composefs
+based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
+and Podman. My kernel testing suite has developed into  a Silverblue'ish
+environment because I needed something like that for testing lockdown
+hibernate patches.
+
+Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
+BOARD=tpmdd_amd64" running the kselftest:
+
+	TAP version 13
+	1..1
+	kselftest: Running tests in userland
+	# timeout set to 45
+	# selftests: userland: test_smoke.sh
+	# TAP version 13
+	# 1..17
+	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
+	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
+	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
+	# ok 5 UserlandUapiTest.test_create_flags
+	# ok 6 UserlandUapiTest.test_get_nsfd
+	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
+	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
+	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
+	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
+	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
+	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
+	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
+	# ok 13 UserlandUapiTest.test_share_nsfd
+	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
+	# ok 15 UserlandUapiTest.test_userns_set_idmap
+	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
+	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
+	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
+	ok 1 selftests: userland: test_smoke.sh
+	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+
+Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
+
+Generally I plan to make it model based stochastic test with seed
+printed at start so that failures can be replayed.
+
+I've used model based testing lately very successfully in my Landstrip
+stateless parametric agent sandbox (compatible with Anthtropic's policy
+format): https://github.com/landstrip/landstrip
+
+It feels like right way to go so that the syscall interface can be
+actually stressed.
+
+Br, Jarkko
