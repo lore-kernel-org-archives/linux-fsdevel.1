@@ -1,100 +1,163 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796054034;
-	b=I4Sn6LhaoSvwRBtyW5Jah+E1lZL7+dao6rIuise0gCiVoMWkfejwBTx8riLmkq70Jz4D
-	 ItGjklDq/q696guf68BOyPlJ1MX4fKRFi68P7OrBtXAtMLCBX6F4knmo1F4rkOe5N3Di6
-	 V7VPY8DN7XkqhAZ5jMzVZBcEW2mACMMY/LO29KQKOeF0rEdyiLZaBxj6AtkphpvsjXQ4X
-	 6bakCC4yCB0pafD6Uuh/LIm+W8gHtiJ9+LIndxkUJiALdDx/hevwiEJ0yROl4GVjQ/ytT
-	 XPoiQ5zO8UBfB93pmtagZBTCnFLu64n0jwxRfLDqhiGQ1pVOsJjjcsDUORdnV2Qz1JA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054034;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796054127;
+	b=BdpiGN/5HJDdQmWmE0co9FSn3fBIsGE9OjSVTWmEbgyTw5igKy87fdC5EC39/muKCVbM
+	 MNPb8G60v/fVO8kPPNx5VTWvaWilo7znuc5gguj4bzyhivt0e58C9eNR7hDuwE/N07YYJ
+	 EV/fHw6SyN0OhzSzNn4VK1HUdoDsnl/7DQuVo4VhHaMhLhoOT9LBQlF4vrSXyQmBh0fdn
+	 9tsON2Dd94b78QgXcinYFMkpnNVEVRuisiI0bPKAfriNZZVeY/iukrvN1jB+/EXTX1RCQ
+	 hSjSdXB1a1CS9nke2bSOW5JpJ3AXOfSZeAc5ywIDx3Z1WCf4+MRwuJkDCHCFx0Ch/dw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054127;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9wqjxWIF86Kgc3IGdpyHJ3Fjn+WmiMh90U0/D3AskCU=;
-	b=2iexPx45ZrwwMIvAWwg/WkHV2CU7efGN5p9Xnk4DsEWN08/DLJC2jbTOsSTzaH6jNDTA
-	 uF5xgUDoa/MoZCq9jVy2JYu826nSTZDHeZ5N1Po1yri3zEkWA/RyvhoPifiUmlAVBl5z0
-	 Yn2gvkY4YLEO85cIyc+PymBXlzLAKzgbbjZE/uw8PoDxeIt7x7GxPraEMZmK9emnWcYs9
-	 by3b6+NYWFlzi3u2RwXwEb41w0buGQ1KkVPSa75lmRs6uiS0fc1aD6KUpLVWRI4mYwv4A
-	 yOCyxW0OGpihCdOCSku14DaTC8kvdCvwvVUeyjP5mhmj0e9cGxFOyVvHsZXWnmM+ClQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=RFtCN3hBbgYmHbKXPMbh4xn9UudSR2VF5rq3RIzp7Y4=;
+	b=syKJPGHMku6+Bgggve1JWmZIbMsdW8jcgKZftjiZe4VRiLajK7dviB60frbO9LxshpfP
+	 0KpvcS/laIE9uYBf/+1xDlwo6ynqndH5pkrbrmIGSWQ/8BSai3XOuuiFdzmXojT/051MB
+	 MLCLk2wo85BrgJrU1dgHXfUCimldrRg2jLrTO+rJCj7V2UVYya5nVSoW2gIqWPQMDoNw1
+	 RRih+Z90ElP3RgH2jp4rWajMUJeLobNA88ekkxQzacv2/qe8Ce8MQbCpcsinukZSfinUx
+	 MujRV/AVCPJefjLjF2401DPD57w60hMNJdIZhWULbRF5SHcKuSq9AHDtbs60l6yP5TQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIDQFfvR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Af1GyG/v";
+	arc=none smtp.remote-ip=209.85.161.54
+Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 999DB606A32C
-	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 15:53:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 999DB606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 976F8606A320
+	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 15:55:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 976F8606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIDQFfvR
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6a642495d81so16594943a12.2
-        for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 07:53:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796054032; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JjfE35sQ5+6eACysOVIrdjEkmBDlkTeyWQoHtN35cxFm6l8ngngqPj9phrvj8S0lx3
-         HEnEzgw917G3WWzPq7B72LmJSfxpOPL3EbNzoaxL2/aRnXOcJHcGxbx1PyMnJ7o6iryw
-         v8YxgKWtSD1514WTI5OcLEDJjOjXOGhQ5Htg/X/inuxJhZ2yyg6Jav6eFaeDHLKWvkby
-         mpUpBQ+6gDlJMu/Fb9520QVxhM2qBgtNWDdoB9e/SSg2MC8+0wlSS3peqBXlmmC9VBgi
-         VBhOyEXVgulKGLsP/jgBOpVfnOGHe78SwfBjgBILtWPj1GSZe5e1Jvu7dPdPxcYpQLzb
-         5xcg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9wqjxWIF86Kgc3IGdpyHJ3Fjn+WmiMh90U0/D3AskCU=;
-        fh=zOOhqC4ZwSoQo3RAz273dkePwApqtwc3RRc5OYDbpDE=;
-        b=C18tVAM7h0B0t+9UfhKGTYKrncvtZQizvBeuKKB8dh0E72AAb/EfUPVVRemB3vHhGY
-         kpKG/i1olw0IX0zj29q4nTWKOvldpy94ZtjAyoWdEZceLBSEJESH7Mxm9YW8OVaIZMFp
-         Mda2m1th2GdmMxfbnu+Oh2StmmDoPsHvSgzmwO0xA4C57/TpfOxGQo6S3Wo7dlYVGryn
-         uZ6+Mge3y/duiSi7ftp/Q5456ZDra0Rjor6jONan1KoJgssyFiJyJOM1lvH4KT3nLQMF
-         gYnlADL2X1hjHX4Cz9JRzPIcjLmChR7/PVgc8kb9skfFSKqaI3Nlsk+/aUzf210O+D+e
-         eI5Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Af1GyG/v
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-70bf1671c21so6056754eaf.1
+        for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 07:55:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796054032; x=1796658832; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9wqjxWIF86Kgc3IGdpyHJ3Fjn+WmiMh90U0/D3AskCU=;
-        b=zIDQFfvRh/0b71CLfZ5Ocsll2OKXTRl+F4p9kveBpQITRRnablNcGuQt3qNiZorozo
-         EhM5uiFtvYQT5PhVkDqlc3ZqjOdaA9dY72XDDxBF3OwVS6OahtLXoWECW7BZp6oq39bq
-         8S64QOq97G5hCjn6UT2CWF4zseR7coroEVvgefD4bq+3MZK5HUKq1zYXtB1Zi3ypGlol
-         1xQqon9APloQKa3MsdJC7ooLGbpaQWs0JmGFOQGxwSKS15+1InTlRx+XR7aw7aogkNqn
-         A2knGDtc4t3S/KQ+hebcZJZioatGLzuNTjif1GoUipuJlROGMSG/SYflWHjWXL25sw90
-         kfPw==
+        d=gmail.com; s=20260707; t=1796054124; x=1796658924; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RFtCN3hBbgYmHbKXPMbh4xn9UudSR2VF5rq3RIzp7Y4=;
+        b=Af1GyG/v1xn/UaIaGPx7yxAiVymkEMryb2quf/bO0AddcsUizyJJ5vTSwfE7PdbTMW
+         DJu4u53lQUrax32RkXkneRLosNlVrcz3d/Aw0CmEVmj2OAV8XHt2Xm8ozXiX2Ao6f+0p
+         fndCIAz0on9ji6SP4GEoZ+nixYXT6+VjUrqFEW8gbSYH2UQtZQMUvMVjt9eDai9XGsYm
+         Y2yV0KtXIsdxDih+mpmNiju2ExACscs3RmBG6I9t4Tz2EjP7BXaU/whyRYCSYSwKG2M8
+         7COq7EFekNMv4Eov1vsR0j0Dz2wqNW/NrXLFVsC+oYH7TiNKQJosr8GeU0c0fPzvbLXu
+         TqAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054032; x=1796658832;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9wqjxWIF86Kgc3IGdpyHJ3Fjn+WmiMh90U0/D3AskCU=;
-        b=WUKyciP8R1ywlAvVU+2ltbX4gTnreKX0j9s0X93EgGp4lOQWY1QeEdykT7dN9tXu+m
-         pNcoMqOxAK7eugo0yGGbm7+KewCQG2GS2EEVKw9cpY+AZKUvuAYibXVpOoNweeeKisZU
-         f9FpvkRw2r2G+frwJvLz9NIFU/yZow5Du+y/nlSDBEoNxt6D3WSCaR/6VcHfi/ePPEER
-         q4jm7i9qoGX1vo/mXl4MDD+uoHKjG0DP7sIBs69kbCWk9293zgnrfFppy5yBG57MZchY
-         ARsbZM4TCXoasSTYuN3IOFFXXy9mIqPi/+iq1RU6vKwBTh3GH52lpqB+5YAGZxW1q7uQ
-         C4yg==
-X-Forwarded-Encrypted: i=1; AL+hErGfblWmSBRoqa5Eerav8kVWi5T/9Rg2sUg4WKgWGyUInsmVVciVsFMl+O3HhymDEnR3vASvXxFt3USGwFfr@vger.kernel.org
-X-Gm-Message-State: APuU4Z9+iZJq+dGQT/pAyJiUr4BQZ6LDVi1qI52EBCwvdgs6iQzfyS6C
-	lRX5r3yPqgXDisO4ViOWqUzzQf13O8HQdqWvnZwRTKgxRxmOLxGI8O2Tu1LFjsWly8jS9NRVHBU
-	RUt5d2e5OEpQXfQ62bqgOh3BkgtpH3ctar+SA3ynu2Q==
-X-Gm-Gg: AZFdTZecvokakPzKozNQq/eC/jbHu+14mSpYFj0CfbGyz6ycqUuj9u515eT5jp70xHr
-	fzaCwOShh0exDfH6LiyHCxxhNNFVbUWBi7svHjaRzW+5N+rUCS3WnRnvmPh+jbSjhW1RiNe+Jx0
-	EOZoxtKBaY6rzCL8Mt9DGFOeAqGcCSExTv5s5GZOgf9lnpPS4kmwuMYX1ebPj9JQO5hpLPYLgwf
-	OlnabSeG38FQ/8pzIM55Ewwq59R5wdcB39w2Aqjy1y6bBK83IMRwL3wMSJ9RCdUkATxk+BvvLax
-	4Efy0HZupVgmA0k4NwyF9EQOOeeODCYgYoXfFvIOTb18RP0RyofbvgDqk//KItdlDQKJ9/pzd6m
-	2vv8GRSisYIGvKjr+wACSPxqI3Z2yAg5qct4D0xbWwKC4zeBmPxUy1JOCBo/AJBLbSOhpeg==
-X-Received: by 2002:a05:6402:5d96:b0:6b7:8ace:4be0 with SMTP id
- 4fb4d7f45d1cf-6ba37d1839emr16781739a12.15.1796054031740; Mon, 30 Nov 2026
- 07:53:51 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796054124; x=1796658924;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=RFtCN3hBbgYmHbKXPMbh4xn9UudSR2VF5rq3RIzp7Y4=;
+        b=ti/gd7eF07ART8FDgog8bFg3jNHDy1QD9b6QhaWUaMqkN0GdBNRG5Y3+kejxr4cVNp
+         YO7hr1YhFnufIdp3R7VXqbZDPhQutwce7uJNK4QX71Uvg/xv7SqWZDo+7enkFMEYYXVQ
+         o/GtIpRVLBnWmg/gY8zd80KYC/2NjOCG1BAL6lMhDp+29oSF2d6P2ltvqW8iafcy/ZGb
+         z+m7h//Xyv3SV2WCMS7uyGnpq6bdF7CMy6V5fEUE2ZsqeAqow1aXHA0VW0PvxQ62/ijQ
+         05v74W+AqH210YxtrujA9gG1mat8Y1SZctt6YcaT1AhL/kBVIgGZXdaooVGelCUOhsen
+         0xxQ==
+X-Forwarded-Encrypted: i=1; AL+hErG8MmU0/jkMphMxPr/RBkd1biyGW8AHZzvPnTCOOOzvBbnIuCpdPPXQOptYIdo9BopuOlH+2/9juZzoY/Fe@vger.kernel.org
+X-Gm-Message-State: APuU4Z8H9xgJwy8d4JKQy4fqvvPHkcb4fs+YgQygWiq1/5WFl0DoFoMT
+	HfUSXOV0DBI5UaROCsXQC3mE4gRK2vID0MrhtfLqK4AoJSLlGymyZ17T
+X-Gm-Gg: AZFdTZdgwjB1Fal5rd1ozTWnv200bGk9sJJTc5b5THEBcYPa2/JR0CNYe7pK5gEIpga
+	odvIBFAhQ18mq4nAEA0ugElrTVSpOF8pTodQ8jKfPDRUVpxVAKJSbJ8jFfgoKHfGR0eJJw3oU/x
+	/cgf5lmRJgfdOZMRC1ApD+5CzAmIU2nouWyYmYtuXmAzylsI8TmodK0zFFLpJelOUGCKj4CIgck
+	tsg9JncHZ99Xk8awRAUp2MhDMjFtiFt1uB1sfG2IHJjObI+T1fleqe5z61nb/3fPYGXaJA/NlGA
+	fKSIrH7LcXLmVl5p3VLIYv+fNSze5jT6YIwKtdYAlRdUnt/LZ7pPQciDKVFlHRHwde8M1qkw7S0
+	in1LkTkyffhLoqgG2K+Zx/QuNmDHtcOlX0Glsm556WB5ieet0yJ0KSIUjihaab8Od4iCKpUMEVC
+	pdgWpbBE3HDoJgUD96YEFi+qwU+4NEXu8R39hwgTIlwOR1yKGNJN4YGK1efGso9aD5Ph74rkmhB
+	VJgnItOeUE5ckNuqV3x3TQOxFkkMPy5MGFl2mj5PA2osiIVf6MFCWJxIvKpnhaKEx+RIwYU8EM2
+	m0nu9iw+CSaE6UT4ow5dD28oN9DO3zhaF6tMsaI09HHmc8UJuIk9O8F/yZ8d
+X-Received: by 2002:a05:6820:441a:b0:6da:9dae:a2a with SMTP id 006d021491bc7-71b39571fdbmr26894275eaf.55.1796054124419;
+        Mon, 30 Nov 2026 07:55:24 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:44::])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b380c6815sm22645860eaf.12.2026.11.30.07.55.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 07:55:24 -0800 (PST)
+Date: Mon, 30 Nov 2026 07:55:23 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
+	Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
+	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
+	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
+ kmalloc_nolock()
+Message-ID: <aw2cCGYgk7XnIbv8@devbig011.atn3.facebook.com>
+Mail-Followup-To: "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Hugh Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
+	Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>, 
+	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
+	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
+	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -104,360 +167,164 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129024233.2361718-1-koray.fra@gmail.com> <20261129024233.2361718-3-koray.fra@gmail.com>
- <CAOQ4uxi_c-8Yu=X2xGow-Z0pnT0z5Qg6ioGg+hJtiz+jVakG8Q@mail.gmail.com>
- <DN80U8EGA94O.3CSQDV5GXEV75@gmail.com> <CAOQ4uxhb3bfsctKMtNZMEx35ofBw6rzsLP8SiX27TroscuQeTw@mail.gmail.com>
- <DN8I9NR5BOCA.2HY15ESL5G31P@gmail.com> <DN8IDPJTPASJ.26LBOB3ISEKXT@gmail.com>
-In-Reply-To: <DN8IDPJTPASJ.26LBOB3ISEKXT@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Mon, 30 Nov 2026 16:53:39 +0100
-X-Gm-Features: Aa3M54rS4dwQyuMK2_zGmINahDrH_9YdmbACJxlFshig9z_SRPMuOSXLI6jz84I
-Message-ID: <CAOQ4uxjaUDL3psCOP0Lekrr-RoLL1j3g15OZNUWPaZ0EAo_YbQ@mail.gmail.com>
-Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
 
-On Mon, Nov 30, 2026 at 12:28=E2=80=AFPM koraynilay <koray.fra@gmail.com> w=
-rote:
->
-> On Mon Nov 30, 2026 at 12:23 PM CET, koraynilay wrote:
-> > On Mon Nov 30, 2026 at 1:00 AM CET, Amir Goldstein wrote:
-> >> On Sun, Nov 29, 2026 at 10:44=E2=80=AFPM koraynilay <koray.fra@gmail.c=
-om> wrote:
-> >>>
-> >>> On Sun Nov 29, 2026 at 3:23 PM CET, Amir Goldstein wrote:
-> >>> > On Sun, Nov 29, 2026 at 3:43=E2=80=AFAM koraynilay <koray.fra@gmail=
-.com> wrote:
-> >>> >>
-> >>> >> Add read-write and read-only masks to the fileattr API to let
-> >>> >> filesystems advertise their support for specific xflags, like
-> >>> >> statx.stx_attributes_mask, and to let userspace specify only which
-> >>> >> xflags it wants to change without needing a RMW cycle.
-> >>> >>
-> >>> >> The masks have the following semantics:
-> >>> >> - read-write mask:
-> >>> >>   * for filesystems: advertise which xflags they support changing
-> >>> >>   * for userspace:   specify which xflags it wants to modify
-> >>> >> - read-only mask:
-> >>> >>   * for filesystems: advertise which xflags they support only read=
-ing
-> >>> >>   * for userspace:   ignored
-> >>> >>
-> >>> >> And they should be filled according to the following:
-> >>> >> - GET:
-> >>> >>   each filesystem that wants to implement this new API fills the m=
-asks
-> >>> >>   according to its supported read-write and read-only xflags,
-> >>> >>   then:
-> >>> >>   * for boolean xflags: it fills fsx_xflags with the current on-di=
-sk value;
-> >>> >>   * for value xflags: it sets the xflag bit to 1 in fsx_xflags and=
- the
-> >>> >>     xflag value in the struct field;
-> >>> >> - SET:
-> >>> >>   userspace fills the rw_mask with the bits of the xflags it wants=
- to
-> >>> >>   change, then:
-> >>> >>   * for boolean xflags: it provides the xflag value as a bit in fa=
-_xflags;
-> >>> >>   * for value xflags: it sets the xflag bit to 1 in fa_xflags and =
-then
-> >>> >>     provides the value in the struct field; if the xflag bit is se=
-t to 0
-> >>> >>     instead, this informs the kernel to unset/clear that value.
-> >>> >>
-> >>> >> To achieve this, add fa_xflags_rw_mask and fa_xflags_ro_mask to st=
-ruct
-> >>> >> file_attr, both __u64 to match fa_xflags' size, and bump
-> >>> >> FILE_ATTR_SIZE_LATEST to FILE_ATTR_SIZE_VER1.
-> >>> >>
-> >>> >> Add AT_FILEATTR_MASKS at_flags option that userspace needs to pass
-> >>> >> (with usize >=3D FILE_ATTR_SIZE_VER1) in order to be able to use m=
-asks,
-> >>> >> otherwise normal RMW semantics are used.
-> >>> >>
-> >>> >> Add equivalent masks and a has_masks selector to struct file_kattr=
-, set
-> >>> >> according to AT_FILEATTR_MASKS, so we can know when a user of this=
- API
-> >>> >> (userspace or filesystem) supports them.
-> >>> >>
-> >>> >> If AT_FILEATTR_MASKS is not specified:
-> >>> >> - on GET: set fa_xflags_rw_mask and fa_xflags_ro_mask to 0 and str=
-ip new
-> >>> >>   xflags added in or after VER1, so older programs doing RMW don't=
- pass
-> >>> >>   them back on SET;
-> >>> >> - on SET: reject the operation with -EINVAL if fa_xflags_rw_mask o=
-r
-> >>> >>   fa_xflags_ro_mask is non-zero; if they're zero, convert the inpu=
-t as
-> >>> >>   necessary for masks filesystem or do normal RMW for non-masks
-> >>> >>   filesystems.
-> >>> >>
-> >>> >> If AT_FILEATTR_MASKS is specified:
-> >>> >> - on GET: if the filesystem supports masks, they will be filled,
-> >>> >>   otherwise they will be zero, either way return the full struct;
-> >>> >> - on SET: with fa_xflags_rw_mask =3D 0, return early as a no-op af=
-ter
-> >>> >>   permission and support checks; if it's non-zero, convert the inp=
-ut as
-> >>> >>   necessary for non-masks filesystems or pass the input directly t=
-o the
-> >>> >>   filesystem if it supports masks.
-> >>> >>
-> >>> >> To make both non-masks and masks programs interact correctly with =
-both
-> >>> >> non-masks and masks filesystems, add:
-> >>> >> - xflags_to_flags() / flags_to_xflags(): use fileattr_fill_*() to
-> >>> >>   convert FS_XFLAG_* xflags to their FS_*_FL flag counterpart and
-> >>> >>   vice-versa, returning only the converted bitmask;
-> >>> >> - fileattr_set_mask_to_rmw() / fileattr_set_rmw_to_mask(): convert
-> >>> >>   between non-masks read-modify-write API and masks API.
-> >>> >>
-> >>> >> Furthermore, add the missing FS_XFLAG_PROJID xflag, to allow users=
-pace
-> >>> >> to set the Project ID using file_[gs]etattr() by leveraging the ne=
-w
-> >>> >> masks. In order to prevent FS_IOC_FSSETXATTR from accepting
-> >>> >> FS_XFLAG_PROJID, add FS_FILE_ATTR_XFLAGS_MASK (superset of
-> >>> >> FS_XFLAGS_MASK) to support new xflags and use it to validate/clamp=
- both
-> >>> >> the {fa,fsx}_xflags fields and the masks.
-> >>> >>
-> >>> >> Finally, move FILE_ATTR_SIZE_* constants from the user-facing
-> >>> >> include/uapi/linux/fs.h to the internal include/linux/fileattr.h.
-> >>> >>
-> >>> >> Assisted-by: Gemini:3.8-flash Gemini:4-hydrogen antigravity-cli-1.=
-5
-> >>> >> Signed-off-by: koraynilay <koray.fra@gmail.com>
-> >>> >> ---
-> >> ...
-> >>> >> +/*
-> >>> >> + * Convert RMW input format without masks, coming from userspace,=
- to input
-> >>> >> + * format with masks, for filesystems that already support masks.
-> >>> >> + */
-> >>> >
-> >>> > Sorry I am not fond of this terminology as well
-> >>> > It's not like the new API cannot be used RMW style.
-> >>> > I suggest to stick with plain boring converter names like
-> >>> > fileattr_set_v0_to_v1() similar to FS_XFLAGS_VER[01]_MASK
-> >>> > comment below.
-> >>>
-> >>> I really don't like v0_to_v1 or similar, because it's not informative=
- on
-> >>> what it's doing IMO.
-> >>>
-> >>
-> >> Fair enough.
-> >>
-> >>> > It's not like the new API cannot be used RMW style.
-> >>>
-> >>> If the new API is used RMW style, it will still have masks tho, so if
-> >>> userspace does a read-modify-write cycle using masks, the semantics o=
-f
-> >>> the action would change from "I read the old file, I'll change only w=
-hat
-> >>> I want, then I'll persist the changes" to "I read the old file; now I
-> >>> want to write all the flags and each needs to have this value".
-> >>>
-> >>> In my mind at least.
-> >>>
-> >>
-> >> I could not understand why _set_rmw_to_mask() is a good
-> >> representation of what it is doing.
-> >>
-> >> Please see this code for example and say if it reads better:
-> >>
-> >>         if (fa->use_masks && !old_ma->accepts_masks)
-> >>                 return fileattr_set_apply_masks(fa, old_ma);
-> >>
-> >>         if (!fa->use_masks && old_ma->accepts_masks)
-> >>                 return fileattr_set_derive_masks(fa, old_ma);
-> >>
-> >
-> > You mean mask_to_rmw =3D apply_masks and rmw_to_mask =3D derive_masks r=
-ight?
+On Sun, Nov 29, 2026 at 11:06:56AM +0100, David Hildenbrand (Arm) wrote:
+> kmalloc_nolock() must not wait for locks, including seqlocks.
+> get_from_any_partial() therefore skips read_mems_allowed_begin() if
+> spinning is not allowed.
+> 
+> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
+> mempolicy_slab_node() calls interleave_nodes() or
+> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
+> since commit 274519ed414b ("mm/mempolicy: protect task interleave
+> functions with tsk->mems_allowed_seq"). The same applies to
+> apply_strict_numa_policy() with slab_strict_numa.
+> 
+> Consequently, a BPF program that allocates using kmalloc_nolock() within
+> the write section of that seqcount, for example in
+> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
+> the seqcount can then even sleep in atomic context.
+> 
+> Let's fix it by passing whether spinning is allowed to
+> mempolicy_slab_node(), simply using the local node for interleave
+> policies if disallowed.
+> 
+> While not perfect, it shouldn't matter in practice, is in line with
+> !in_task() handling, and slab interleaving is best-effort either way,
+> unless slab_strict_numa is set.
 
-Right. you can only apply masks if you have them
-but you can derive the masks from other bits if you don't.
+In general this one looks good to me but I just want to note that below,
+we turn the strict slab_strict_numa into a best-effort case when
+spinning is not allowed. Maybe something that is worth documenting?
 
-> >
-> > Considering it wasn't as immediate to me which corresponded to which,
-> > I'm not sure ahah.
-> > Once I understood which is which though (since the ifs are also inverte=
-d
-> > I think) I can see why you thought of apply (derive is more explicit).
->
-> And I forgot to give another possible example:
->
-> fileattr_set_to_masks();
-> fileattr_set_from_masks();
->
-> which is not the best but it's clear enough I think.
+Otherwise, LGTM:
+Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
 
-Fine by me. _masks was always the clear part.
-It's the _rmw part that I had a problem with.
-Let's see:
-
-     if (!fs_has_masks)
-                return fileattr_set_from_masks(fa, old_ma);
-
-     if (fs_has_masks)
-               return fileattr_set_to_masks(fa, old_ma);
-
-Right? not the best, but fine by me.
-
->
-> > btw my current code uses get_only_mask, so it's more explicit that
-> > filesystem that fully switch to masks keep that as false:
-> >
-> > @@ -389,15 +391,17 @@ static int fileattr_set_mask_to_rmw(struct file_k=
-attr *fa,
-> >  static int fileattr_set_convert(struct file_kattr *fa,
-> >                               const struct file_kattr *old_ma)
-> >  {
-> > +     bool fs_has_masks =3D old_ma->has_masks && !old_ma->get_only_mask=
-s;
-> > +
-> >       if (fa->has_masks) {
-> > -             if (!old_ma->has_masks)
-> > +             if (!fs_has_masks)
-> >                       return fileattr_set_mask_to_rmw(fa, old_ma);
-> >
-> >               /* Both have masks, pass the request through. */
-> >               return 0;
-> >       }
-> >
-> > -     if (old_ma->has_masks)
-> > +     if (fs_has_masks)
-> >               return fileattr_set_rmw_to_mask(fa, old_ma);
-> >
-> >       fa->fsx_xflags_rw_mask =3D 0;
-> > diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
-> > index 9a8de4190133..1c24de0ded1c 100644
-> > --- a/include/linux/fileattr.h
-> > +++ b/include/linux/fileattr.h
-> > @@ -64,7 +64,13 @@ struct file_kattr {
-> >       /* selectors: */
-> >       bool    flags_valid:1;
-> >       bool    fsx_valid:1;
-> > -     bool    has_masks:1;
-> > +     bool    has_masks:1;    /* struct has valid masks */
-> > +     bool    use_masks:1;    /* equivalent to AT_FILEATTR_MASKS but fo=
-r
-> > +                                in-kernel calls (set, only in) */
-> > +     bool    get_only_masks:1;/* Temporary. Filesystem doesn't actuall=
-y
-
-If we want to be more honest I would say Transitional: ...
-
-> > +                                 support masks yet, but wants to suppo=
-rt
-> > +                                 read-only / get-only xflags like
-> > +                                 MAYSHAREEXTENT or BTIME */
-
-First of all, documenting future flags here is a bit questionable
-but I think you can skip the example.
-
-Also, it is not really about read-only xflags, those exist already
-it's about the xflags_ro_mask, so maybe
-"Transitional: filesystem doesn't support xflags_rw_mask for set
-but does support xflags_ro_mask for get"?
-
-
-> >>> >> +/* Flags only for fa_ fields */
-> >>> >> +#define FS_FILE_ATTR_XFLAGS_MASK \
-> >>> >> +       (FS_XFLAGS_MASK | FS_XFLAG_PROJID)
-> >>> >
-> >>> > I think these two similarly named constants will be confusing
-> >>> > for coders and reviewers and the special-casing of PROJID is
-> >>> > a pain for documentation.
-> >>> >
-> >>> > How about FS_XFLAGS_VER[01]_MASK?
-> >>> > Do not define FS_XFLAGS_MASK so each macro
-> >>> > user will need to be converted to use the correct macro.
-> >>> >
-> >>> > Using alias FS_XFLAGS_LATEST_MASK could read nicely
-> >>> > in some common helpers, e.g.:
-> >>> >
-> >>> >         fa->fsx_xflags &=3D FS_XFLAGS_LATEST_MASK;
-> >>> >         return 0;
-> >>> >
-> >>> > explicit VER1 could read nicer in other helpers, e.g.
-> >>> >
-> >>> >         u64 mask =3D fa->has_masks ? FS_XFLAGS_VER1_MASK : FS_XFLAG=
-S_VER0_MASK;
-> >>>
-> >>> Hmm, I don't think I like this approach too much, since right now my
-> >>> thinking for FS_XFLAGS_MASK is
-> >>>
-> >>> "mask of only the already existing xflags + any xflag being added fro=
-m
-> >>> the FS_*_FL counterpart"
-> >>>
-> >>> while FS_FILE_ATTR_XFLAGS_MASK is
-> >>>
-> >>> "FS_XFLAGS_MASK + all the future xflags that will be added (like
-> >>> MAYSHARE and BTIME)"
-> >>
-> >> Ok, but "only the already existing xflags" is a cyclic definition
-> >> or it depends on a specific point in time or uapi version/flavor.
-> >> How can this documentation avoid from going stale?
-> >> I am open to seeing what you come up with.
-> >
-> > Oh that is just my interpretation, with "currently" I meant right now,
-> > november 2026, not also in the future.
-> >
-> >>
-> >> I suggest FS_XFLAGS_FSXATTR_MASK for the flags supported via the
-> >> old ioctl api and v0 and FS_XFLAGS_FILE_ATTR_MASK for the flags suppor=
-ted
-> >> (now and future) via the latest syscall api.
-> >
-> > Oh yes that's a good idea, tho it would also need to be documented that
-> > it can be expanded with FS_*_FL counterparts.
-> >
-
-Sure. If we manage to document the macros in a clear manner
-then all is good.
-
-> >>>
-> >>> For PROJID, personally it could also just be put in FS_XFLAGS_MASK, m=
-y
-> >>> concern is that it may break programs, even tho fsx_xflags is already
-> >>> expected to grow (as per your 276e136bff7e ("fs: prepare for extendin=
-g
-> >>> file_get/setattr()")).
-> >>>
-> >>
-> >> I am too concerned that this would break programs.
-> >
-> > Hmm, I'll ask the robot a bit about solutions to this, but...
-> > what about adding an exception for PROJID that it must never be set in
-> > fsx_xflags and only used in rw_mask (so for chattr -p)?
-> >
-
-I don't think this is the answer. Let's see what the bot has to offer.
-
-Isn't PROJID in FS_XFLAGS_FILE_ATTR_MASK, but not in
-FS_XFLAGS_FSXATTR_MASK?
-Is there more to it than that?
-
-Thanks,
-Amir.
+> This has low urgency, as it requires a BPF program to allocate with
+> kmalloc_nolock() while the task's mems_allowed are being updated.
+> 
+> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+>  include/linux/mempolicy.h |  2 +-
+>  mm/mempolicy.c            |  8 +++++++-
+>  mm/slub.c                 | 15 +++++++++------
+>  3 files changed, 17 insertions(+), 8 deletions(-)
+> 
+> diff --git a/include/linux/mempolicy.h b/include/linux/mempolicy.h
+> index 828e7de6dee73..93ad83fe25a81 100644
+> --- a/include/linux/mempolicy.h
+> +++ b/include/linux/mempolicy.h
+> @@ -147,7 +147,7 @@ extern int huge_node(struct vm_area_struct *vma,
+>  extern bool init_nodemask_of_mempolicy(nodemask_t *mask);
+>  extern bool mempolicy_in_oom_domain(struct task_struct *tsk,
+>  				const nodemask_t *mask);
+> -extern unsigned int mempolicy_slab_node(void);
+> +extern unsigned int mempolicy_slab_node(bool allow_spin);
+>  
+>  extern enum zone_type policy_zone;
+>  
+> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+> index 746fd0a137515..c93a278d840b3 100644
+> --- a/mm/mempolicy.c
+> +++ b/mm/mempolicy.c
+> @@ -2236,7 +2236,7 @@ static unsigned int interleave_nodes(struct mempolicy *policy)
+>   * Depending on the memory policy provide a node from which to allocate the
+>   * next slab entry.
+>   */
+> -unsigned int mempolicy_slab_node(void)
+> +unsigned int mempolicy_slab_node(bool allow_spin)
+>  {
+>  	struct mempolicy *policy;
+>  	int node = numa_mem_id();
+> @@ -2253,9 +2253,15 @@ unsigned int mempolicy_slab_node(void)
+>  		return first_node(policy->nodes);
+>  
+>  	case MPOL_INTERLEAVE:
+> +		/* We'd have to spin on tsk->mems_allowed_seq. */
+> +		if (!allow_spin)
+> +			return node;
+>  		return interleave_nodes(policy);
+>  
+>  	case MPOL_WEIGHTED_INTERLEAVE:
+> +		/* We'd have to spin on tsk->mems_allowed_seq. */
+> +		if (!allow_spin)
+> +			return node;
+>  		return weighted_interleave_nodes(policy);
+>  
+>  	case MPOL_BIND:
+> diff --git a/mm/slub.c b/mm/slub.c
+> index 5c33d12470601..f970f1e5a9e6a 100644
+> --- a/mm/slub.c
+> +++ b/mm/slub.c
+> @@ -4027,7 +4027,8 @@ static void *get_from_any_partial(struct kmem_cache *s, gfp_t gfp_flags,
+>  		if (allow_spin)
+>  			cpuset_mems_cookie = read_mems_allowed_begin();
+>  
+> -		zonelist = node_zonelist(mempolicy_slab_node(), gfp_flags);
+> +		zonelist = node_zonelist(mempolicy_slab_node(allow_spin),
+> +					 gfp_flags);
+>  		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
+>  			struct kmem_cache_node *n;
+>  
+> @@ -4640,12 +4641,14 @@ static void *___slab_alloc(struct kmem_cache *s, gfp_t gfpflags, int node,
+>  	return object;
+>  }
+>  
+> -static __always_inline int apply_strict_numa_policy(int node)
+> +static __always_inline int apply_strict_numa_policy(int node,
+> +		unsigned int alloc_flags)
+>  {
+>  #ifdef CONFIG_NUMA
+>  	if (static_branch_unlikely(&strict_numa) &&
+>  			node == NUMA_NO_NODE) {
+>  
+> +		const bool allow_spin = alloc_flags_allow_spinning(alloc_flags);
+>  		struct mempolicy *mpol = current->mempolicy;
+>  
+>  		if (mpol) {
+> @@ -4658,7 +4661,7 @@ static __always_inline int apply_strict_numa_policy(int node)
+>  			 */
+>  			if (mpol->mode != MPOL_BIND ||
+>  					!node_isset(numa_mem_id(), mpol->nodes))
+> -				node = mempolicy_slab_node();
+> +				node = mempolicy_slab_node(allow_spin);
+>  		}
+>  	}
+>  #endif
+> @@ -5016,7 +5019,7 @@ static __fastpath_inline void *slab_alloc_node(struct kmem_cache *s,
+>  	if (unlikely(object))
+>  		goto out;
+>  
+> -	node = apply_strict_numa_policy(node);
+> +	node = apply_strict_numa_policy(node, ac->alloc_flags);
+>  
+>  	object = alloc_from_pcs(s, gfpflags, ac->alloc_flags, node);
+>  
+> @@ -5577,7 +5580,7 @@ static void *__kmalloc_nolock_noprof(DECL_TOKEN_PARAMS(size, token), gfp_t gfp_f
+>  	if (!can_spin_trylock())
+>  		return NULL;
+>  
+> -	node = apply_strict_numa_policy(node);
+> +	node = apply_strict_numa_policy(node, ac->alloc_flags);
+>  
+>  retry:
+>  	if (unlikely(size > KMALLOC_MAX_CACHE_SIZE))
+> @@ -7481,7 +7484,7 @@ __refill_objects_any(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min
+>  
+>  	do {
+>  		cpuset_mems_cookie = read_mems_allowed_begin();
+> -		zonelist = node_zonelist(mempolicy_slab_node(), gfp);
+> +		zonelist = node_zonelist(mempolicy_slab_node(/* allow_spin */ true), gfp);
+>  		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
+>  			struct kmem_cache_node *n;
+>  			unsigned int r;
+> 
+> -- 
+> 2.56.1
+> 
