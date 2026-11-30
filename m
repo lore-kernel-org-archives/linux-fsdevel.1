@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041789;
-	b=Eb8/wnAp0ifCFHgvO3H+31yX1bWecRJWV0TAdlwqG99LIvy+KjHjS5/cSm+1kJ8pYXZ0
-	 tCyUZ0p25RGWGLsZi8VwvlwalnyrFsDqmgucy5MGTA7QBtY06VwAFl7spUDcPzIA5rj5U
-	 kYqE26rcJh5oeDvl7A1TTQTbGedtV3H16Kg8LuUPYixsZOcNQUHaDkRpIYlNInnQHUwJI
-	 VHsRFvCBMy5tz0IwDw0A5m7lzgCi77sSmI80QXSYRPQ5XtxGF7KH5sWUpIZPIBGBWyWmw
-	 ghYcvbSMeUwCMNMF+8UcsMOheh5/vBEMeeEChGyWnVDE3uhx3UQMasA87/9SWJkvE+Q==
+	t=1796041841;
+	b=eVk3VfiB9/sw5lgFeMzgBBbCaMDguTfrwZOrWOhv4bn1wmh0zMApWrJ6T29M8nArXtR6
+	 SgUVkd5aUiis1AjygLh2evi1Y7dcmOimYFczPhAuOYG4VNzFzcJ+UKlrBR5H3Ep5bwP1p
+	 9Dtev4et55SyvBamtISNpB6jIju7Ba/tgTV+ZVfJq2auCKG6oOjJWWp19vYj/2DLLKgNh
+	 cqpo0uMIqVcwTrZbOuiqWqlvlJ0q5/iRC6m9UZ8fak7q+0LtNeuniresqkD0iSk83VFun
+	 GM6HNH96Sm5pH9Ua5qNxc6NZ30rbrYXyL6OkfPaLPd02CpUMSzeZ/8GagWwJqQPMS7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041841;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=sJHwwRhDmVYSYgqBLE3TNLU3wz+OqiexUiUfd7aubOY=;
-	b=UQqcdbU2qder5FTUCcpjHM+mAZDLMYsKF5kMMi/5X4PV9Addid2QNE79MNEEStayJNr5
-	 vtwK3LSbABcpBqE9hpZWIdsseWH9UjR0Zl0+wV5swcodWfRuajdyJsM6dSMJKLV8Oe6y9
-	 //9VPJ3hb6SaPqYXefD2aVS1CcDwBsmWtiRjbkcKsVwaBbKgVztaZuW38BEcOlJMa6nIZ
-	 Ff9++CsOqkyE+BBuvZzpkNhu9zV0weTvHAI8MpDVljnYUrGaDCpRY2qJNuQmRCkXXb71W
-	 vc+0GwFYu6SAEV5GH4bgwUcvhaMHheZURM3FPg1E2ie7JhgcP/ZXIl265m9nJ63QV7A==
+	bh=1cjk+4D6/DaqwN37SQjzgr8qUSV1Zihuk8RTh084MDI=;
+	b=ZevD3ecC6dTmXNfoDgq/k4ou31pg3pz+8yEwEaI4XX36pAB3SLqaF+KEALyguJzknAMb
+	 LbN0lC4fiy8iSyUPwU2HaTLILloeV7IlN1k/3uWVjTMGXxVqUSSjSfBLlR1dSAyVGgvaF
+	 xxTit1O1U9+eDOjffzyg63hD/QpEfGPt+8g3swf4XycB5a9N4kYLSOVqSUxJaMhueKWQl
+	 SPInr5972xR7ZY4WYjfOAloIoEh/GLisOs71nzD0l1odPzPJpyRfuZeNdD1BO4eqssbvQ
+	 geyrOBRLnqw0ndZ0Ivy31kmYlbg3SIJEj1sVppoknSz5EiEnHwbidaQ52aEGFpCW3iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acNH+qAK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTJM9cZx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64C29606A320;
-	Mon, 30 Nov 2026 12:29:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7661606A31C;
+	Mon, 30 Nov 2026 12:30:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acNH+qAK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF041F00897;
-	Mon, 30 Nov 2026 12:29:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTJM9cZx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5BB31F000C1;
+	Mon, 30 Nov 2026 12:30:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796041788;
-	bh=sJHwwRhDmVYSYgqBLE3TNLU3wz+OqiexUiUfd7aubOY=;
+	s=k20260515; t=1796041841;
+	bh=1cjk+4D6/DaqwN37SQjzgr8qUSV1Zihuk8RTh084MDI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=acNH+qAKenoh/wSzImK7L9hYFrcHmqGz08K/Ah1+MA1+QKJ+upywcm5gNV2DLUq3i
-	 Pk1p2Vh+pXMomuUtMxLKGAl7dMHFZfSeL0oB+oLAhn7rQo7jokwpHWw68KZ3Z6mSMK
-	 j/3RYP6yXrKwgLDpSiqxVM1e2HHraEqiMa3q8VyMNUAe4P8ngmw0J+Av3noC2kHVXs
-	 3a/YgXO6dWD3WbCH+8YgxUcpHVFaCI3kczWSciQjPGW9IaM3Koc/VgJ6nmsykR3iBT
-	 mJGTmFURVxjCkB/YYeITwXcMIFsLPrZye+EdlFVnKIguOWcKGpCCJozkWcRnFvotM2
-	 bdk/53KLHLJAQ==
-Message-ID: <ec30fd2c-0140-4cf6-bc7e-e65dcb7f8896@kernel.org>
-Date: Mon, 30 Nov 2026 13:29:35 +0100
+	b=dTJM9cZx6bhEp90EANqA/sWI2fi56YVvVQZ6zJ0DqbJqi6OzVGrWMpTFgpggTJwlk
+	 NAs3SSPzs1p6AWOYqcEMetzLm+SftjlVUk1hvzr1cnqC89RcGiJ5+RS1ke9f+xAivS
+	 YQ/+l0tRDB43Sm9s1KCK9yy036rNYMyOE0B9DUC9MLlw/7gEZQEtFHaBqyQD1GJwMw
+	 CBqoEhaEEJZGLnjb8Nli1IdP3KK/pYJIVPe8xnaIAe5KAJeyCK+MuTFvsd4Y9xFV+r
+	 oknfNmxazb1DOaZ7dhZ54V6vNqEkJwAZvY+fEhLxZGCa90PEq5ukAF8vKprFftKR6F
+	 JBLMcvwY/OzSg==
+Message-ID: <245d204c-dd94-4ca9-8676-d277c212806c@kernel.org>
+Date: Mon, 30 Nov 2026 13:30:28 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] fs/proc/task_mmu: write-protect only with ptrace
- attach
+Subject: Re: [PATCH 2/4] mm/madvise: don't declare OOM for MADV_WILLNEED
+ swapin
 To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Jan Harkes
  <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu,
  Andrew Morton <akpm@linux-foundation.org>,
@@ -74,7 +74,7 @@ Cc: codalist@coda.cs.cmu.edu, linux-mm@kvack.org,
  linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
  Chris Mason <mason@kernel.org>
 References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org>
- <20261127-mlock-madvise-mprotect-ai-fixes-v1-4-e46b2b1eb435@kernel.org>
+ <20261127-mlock-madvise-mprotect-ai-fixes-v1-2-e46b2b1eb435@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -121,39 +121,80 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261127-mlock-madvise-mprotect-ai-fixes-v1-4-e46b2b1eb435@kernel.org>
+In-Reply-To: <20261127-mlock-madvise-mprotect-ai-fixes-v1-2-e46b2b1eb435@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 11/27/26 20:45, Lorenzo Stoakes (ARM) wrote:
-> The abomination known as PM_SCAN_WP_MATCHING, which makes PAGEMAP_SCAN not
-> scan but mutate for eldritch uffd-wp purposes, also lacks a permission
-> check when scanning the mm of another process.
+> From: Chris Mason <mason@kernel.org>
 > 
-> It defaults to PTRACE_MODE_READ, which is insufficient for this accursed
-> operation.
+> MADV_WILLNEED on memory in swap can OOM kill a task when the memcg that
+> the swap entries are charged to is at its limit.
 > 
-> Therefore actually check for permissions correctly, and also make sure the
-> mm is as expected when doing so.
-> 
-> As it stands, a task may currently manipulate page tables of the remote
-> process, write-protecting uffd-wp marked pages, allocating page tables and
-> splitting THP, and invoking MMU notifiers as needed.
-> 
-> The check is made at the time of the ioctl against its caller, as
-> lock_trace() does for other /proc files, rather than at open.
-> 
-> A tracker which passes READ but not ATTACH on another process now gets
-> EACCES for PM_SCAN_WP_MATCHING, whether it opened the pagemap file itself
-> or was handed the descriptor.
-> 
-> Also update the pagemap documentation to reflect the change.
-> 
-> Fixes: 52526ca7fdb9 ("fs/proc/task_mmu: implement IOCTL to get and optionally clear info about PTEs")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> The hint is only a prefetch, so it has to give up on a page when memory
+> is short. But swapin_walk_pmd_entry() and shmem_swapin_range() call
+> read_swap_cache_async() with GFP_HIGHUSER_MOVABLE and with the gfp mask
+> of the mapping, so the allocation and the memcg charge can both go as
+> far as the OOM killer.
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+A lot of the "can trigger OOM killer" AI reports are utter garbage. But this
+here seems like something reasonable to do.
+
+> 
+> The charge goes to the memcg of the swap entry, which need not be the
+> caller's.
+> 
+> The fix used here is to allocate with the gfp mask of readahead, and to
+> flush the block plug when a page fails. madvise_do_behavior() plugs the
+> whole walk, so the swap writes of reclaim can sit in that plug. Their
+> folios stay under writeback, and with no retries the rest of the range
+> can fail as well.
+> 
+> The hint can now skip pages when memory is short, whether in a memcg at
+> its limit or on the system as a whole, since neither the allocation nor
+> the memcg charge is retried any longer.
+> 
+> This applies in particular where reclaim has to write to swap to make
+> room. Skipped pages stay in swap until a fault reads them.
+> 
+> Fixes: 4c6355b25e8b ("mm: memcontrol: charge swapin pages on instantiation")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ ljs: commit message tweak ]
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> ---
+>  mm/madvise.c | 19 ++++++++++++++-----
+>  1 file changed, 14 insertions(+), 5 deletions(-)
+> 
+> diff --git a/mm/madvise.c b/mm/madvise.c
+> index ebb4ce7daf6c..8b56f7aea935 100644
+> --- a/mm/madvise.c
+> +++ b/mm/madvise.c
+> @@ -196,6 +196,8 @@ static int madvise_update_vma(vm_flags_t new_flags,
+>  static int swapin_walk_pmd_entry(pmd_t *pmd, unsigned long start,
+>  		unsigned long end, struct mm_walk *walk)
+>  {
+> +	/* Only a prefetch, as in readahead_gfp_mask() */
+> +	const gfp_t gfp = GFP_HIGHUSER_MOVABLE | __GFP_NORETRY | __GFP_NOWARN;
+>  	struct vm_area_struct *vma = walk->private;
+>  	struct swap_io_ctx ctx = {};
+>  	pte_t *ptep = NULL;
+> @@ -221,10 +223,13 @@ static int swapin_walk_pmd_entry(pmd_t *pmd, unsigned long start,
+>  		pte_unmap_unlock(ptep, ptl);
+>  		ptep = NULL;
+>  
+> -		folio = read_swap_cache_async(&ctx, entry, GFP_HIGHUSER_MOVABLE,
+> -					vma, addr);
+> -		if (folio)
+> +		folio = read_swap_cache_async(&ctx, entry, gfp, vma, addr);
+> +		if (folio) {
+>  			folio_put(folio);
+> +		} else {
+> +			/* Reclaim queues its swap writes in our plug */
+> +			blk_flush_plug(current->plug, false);
+
+No idea about that magic. Let's hope it doesn't cause harm :)
+
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 
 -- 
 Cheers,
