@@ -1,48 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044965;
-	b=ahrGLhBSYT1VSUZ2bDl1WzNkW9+NgjFxfXqQ8Qzb23+v2WmjeHX0w5BEGXeTIVWZEomO
-	 BFSSYKn9RYCinkx90EkJZTVXdjTadiskkQXUa4+riBEjh4pKEf8duIzuX312N4JQiZM9c
-	 Z3yeV6yKZCMvCOz0vkrvDJPrTKzbYgoCan0vfTgDBo+YYgYgNTonVHvEET0tJSD9Dq4NH
-	 MhikmXdg2QVX3mc4P1DiZOwCHMNhKLJok3kVHNqV0fxxYyumlDqhMyZ0BgdORMKrq8bCk
-	 XdS1xlpZe4R3RuTubpuytEbWczbW9fAFPy0dtQsxuCaQBtymZDfhW31EVM2hRJmbF3g==
+	t=1796045225;
+	b=GdE6UhQn7pFHBV1buDY068G5mFrvWuw7B4Hro5wytMjKF6gmuIxzvg7Hrds7XM/yEm5P
+	 PpDUvAb0cA37RNmwFo16OEVkVpttf6cqCs45YBxhaCr87ACUqpSrn1WZrjtv7ZGDpf2GO
+	 faj8wKPoWdNZtwVTuNkwxbxWu1y2zHsFtyCJTMVm7ztV7qxl9UVz/AXh3ESbTo9JdGpof
+	 hdJP72XPu7LWHqDEJUFz8piXq+o6PFs4STXOOnB50BJYFYnmM5nSbCBdPsBzM8ucRzTMg
+	 YLFR0cXrc7Ujt4plFBbbWuvvF6S/pPmQkULxzZj726wlVeVsBNNMlCWmvatZ2zS+x5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044965;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Yhci3mM5GY8nSviGN2dNKe9Z3mhIsq/7vplKLl79Egg=;
-	b=S/wG0NFMdIQ2o9U3qMtwpuVFVknBCB56MSE5kzZHCnOCSNcuC+2rZanWY2hRmu0wWLP+
-	 TvNhdaoTdkKU+VD3a1dcABGUpzr4X4gH8FMsaj+5ZINnXIRM2PTvyhc+EdguRqHIYZp7Q
-	 GznoZsL891sq/3sfYRdEqWo77FNt02QjYyCZKx6F9dzJZjPheMfOfTxQ8X8/2C5mUkJhb
-	 Qj1pri2xpk5oqEjjRv9bOFKcCSK9fnkQkC2oGez2/9iPPDLaJN6T/p1iEZM45tk2W5voj
-	 6lC7IuEnquJYA2R/wvSfNjfU9PKAW8LLgsSFv9nBjtkGQgXsyLmICQTCgLqEVXs94IQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045225;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cTHV2saN7uLld3h1c7S5YfHR901rXFMIgH7LHKkHmcM=;
+	b=n+dFZ8BB/jlElTdorix9IiYgY90M0hDqW1k0xjjWYq0pyvzn514qeN03DN7Dk+d6dnNe
+	 BfxRyPl3rGbpVOvPCnlGdGT6g8a6OvccEair8FV+mEfcZX9c4kZVzPThYnapMbxNsv7Rt
+	 8Xn4vs7GzUAlmS+gnux30Bkw1kVwTCt+Jdcynkde2b/xfFabWob3dnHKTDH0SYICUl+/g
+	 C5CDQs92A2wFJjZY9B8XvM04omwsqNdxXLeYbouTwgCj4mnTCCeCP3bGfN1KwQGK6/OED
+	 vAzh3hpbUvWE5wyoRFTe741bYRv4+lDaY6ESecyPUfh8FT+GCdnKNsREIMAFJYPFztw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DMdpYLHw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YkH7jD/O";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC179606A32C;
-	Mon, 30 Nov 2026 13:22:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70888606A31C;
+	Mon, 30 Nov 2026 13:27:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DMdpYLHw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB6A51F00919;
-	Mon, 30 Nov 2026 13:22:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkH7jD/O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41E1E1F000C1;
+	Mon, 30 Nov 2026 13:27:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796044965;
-	bh=Yhci3mM5GY8nSviGN2dNKe9Z3mhIsq/7vplKLl79Egg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=DMdpYLHwgViNeFnX9NP0YBygidpMn6+Xh5n6DPNOSU0xhdjWDrhvmCJKB/+pkkCsr
-	 GAzGAymegBduW9R+p/Yh7BkiddLhmbpDTXJ3hdUAadjbngRh+3GRP3ypI9REgms6hX
-	 j3jC7PkmmX99x9RbgcsiWEotRTUFO5KB4QP6vdgiayoWO3C+T4n24uvn7hkHrO8mW5
-	 14J8ElDGf4QqiozewsObFB/cNqQUgJllPaFiFgsuXQhQLZ9PFcYlThHU/qd/LJs27z
-	 QlpTbXR2dWeo43xA/BtbS8FsJsBPlbnwzsiPDmys8yxjfFqc/i3LEYmlkzp3Zll73c
-	 QHWk31/HkZS0g==
-From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 30 Nov 2026 14:22:16 +0100
-Subject: [PATCH 4/4] ext4: don't fail FS_IOC_FSSETXATTR after applying it
+	s=k20260515; t=1796045224;
+	bh=cTHV2saN7uLld3h1c7S5YfHR901rXFMIgH7LHKkHmcM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YkH7jD/O33RA6Xj6fF8uHseiX44nvR76XcqoZ99L2zwRcc2RB3gwnpsQesm8TofbJ
+	 ZNcCKfwVYKrs0c9NK59bRRIzFymk1OdOUfEu7cMMoIlZmH4f6XDVAr2OoZWAqqIcJN
+	 kqwQQB2PCpuJTngYiKvyS0lluL/7rbLoGj99qBPjxIqXAMScv5rxdHopSGV5jUyUvg
+	 XNF/6KJJGTo2kK+1wFTuQF48fpzZ7xbfbXXQUQc4lXw7OcNWs8QHmfYdj6lAr1f3q8
+	 TIwjGkGQYXajpzF44lTDGKWSbKxx1TpdU0eaFTRi0ju2N0EhZeZkpjZrUS81UMN2+B
+	 QOx8QIGEDDpCw==
+Date: Mon, 30 Nov 2026 13:27:02 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Salvatore Dipietro <dipiets@amazon.it>
+Cc: linux-kernel@vger.kernel.org, hch@infradead.org, abuehaze@amazon.com, 
+	akpm@linux-foundation.org, alisaidi@amazon.com, blakgeof@amazon.com, brauner@kernel.org, 
+	dgc@kernel.org, dipietro.salvatore@gmail.com, djwong@kernel.org, 
+	hannes@cmpxchg.org, jackmanb@google.com, linux-fsdevel@vger.kernel.org, 
+	linux-mm@kvack.org, linux-xfs@vger.kernel.org, mhocko@suse.com, 
+	ritesh.list@gmail.com, rvvandan@amazon.com, stable@vger.kernel.org, surenb@google.com, 
+	vbabka@kernel.org, willy@infradead.org, ziy@nvidia.com, 
+	David Hildenbrand <david@redhat.com>, Christoph Hellwig <hch@lst.de>, Dmitry Ilvokhin <d@ilvokhin.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, usama.arif@linux.dev, kas@kernel.org
+Subject: Re: [PATCH v6] mm/page_alloc: avoid direct reclaim and compaction
+ for costly __GFP_NORETRY allocations
+Message-ID: <aw12ZA6QugnWNSnX@thinkstation>
+References: <20261001082152.2879289-1-dipiets@amazon.it>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,327 +64,161 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-work-ext4-setflags_migrate-v1-4-80f1875cfadc@kernel.org>
-References: <20261130-work-ext4-setflags_migrate-v1-0-80f1875cfadc@kernel.org>
-In-Reply-To: <20261130-work-ext4-setflags_migrate-v1-0-80f1875cfadc@kernel.org>
-To: Theodore Ts'o <tytso@mit.edu>, Jan Kara <jack@suse.cz>, 
- linux-ext4@vger.kernel.org
-Cc: linux-fsdevel@vger.kernel.org, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-04696
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9476; i=brauner@kernel.org;
- h=from:subject:message-id; bh=mFnsaKvjMK1Z6UkfJw0TQYAJs1/QNqIx6ZLTNOn7edE=;
- b=owGbwMvMwCU28Zj0gdSKO4sYT6slMWTzVkyX31PwstFzdmjK5l++U/dYpB5mVBGX+vsmlMUho
- Llja0xsRykLgxgXg6yYIotDu0m43HKeis1GmRowc1iZQIYwcHEKwERMpzD8U25IW+8TaTvtZoxW
- 9aOtPd+WlwvdO/ruyMV77C8i307s287wz+7rKoFf7FXLYnx1tbW+pjREOrpltgTqRASZqVcFa6x
- mBgA=
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261001082152.2879289-1-dipiets@amazon.it>
 
-ext4_fileattr_set() writes the flags and the ctime in
-ext4_ioctl_setflags() and only afterwards calls ext4_ioctl_setproject()
-which can still refuse the new project ID. It returns EOPNOTSUPP if the
-filesystem doesn't have the project feature and __dquot_transfer()
-returns EDQUOT if the inode doesn't fit under the hard limit of the new
-project. In both cases FS_IOC_FSSETXATTR fails with the flags and the
-ctime already changed. Asking for a new project ID alone still bumps the
-ctime before failing.
+On Thu, Oct 01, 2026 at 08:21:51AM +0000, Salvatore Dipietro wrote:
+> Commit 5d8edfb900d5 ("iomap: Copy larger chunks from userspace")
+> introduced high-order folio allocations in the iomap buffered write
+> path.  When memory is fragmented, each failed costly-order allocation
+> enters __alloc_pages_slowpath() which runs direct reclaim, direct
+> compaction and drain_all_pages(), causing a 0.38x throughput drop on
+> PostgreSQL pgbench (simple-update) with 1024 clients on a 96-vCPU arm64
+> system.
+> 
+> The root issue is that direct reclaim and direct compaction are too
+> expensive for hot allocation paths that have fallbacks to smaller
+> allocations.  __filemap_get_folio_mpol() already marks higher-order
+> allocations with __GFP_NORETRY | __GFP_NOWARN, signalling that the
+> caller can handle failure.  However, the page allocator still enters the
+> full blocking slowpath for costly orders with __GFP_NORETRY, which is
+> unnecessarily aggressive when the caller will simply retry at a lower
+> order.
+> 
+> For costly-order allocations with __GFP_NORETRY, clear
+> __GFP_DIRECT_RECLAIM at the very start of the slowpath, before
+> can_direct_reclaim, can_compact and the nofail checks are evaluated.
+> This makes the entire slowpath treat the request as non-blocking: no
+> direct reclaim, no direct compaction and no drain_all_pages() IPI
+> across every CPU.  Reclaim and compaction move to the background
+> instead: kswapd is still woken for reclaim, and it wakes kcompactd for
+> defragmentation.  The system keeps its long-term health while the
+> latency-critical direct allocation path no longer stalls.
+> 
+> Allocations that also request __GFP_THISNODE are exempted.  That flag
+> pairing identifies the local-node-first THP attempt issued by
+> alloc_pages_mpol() (mempolicy.c), which relies on direct compaction to
+> form transparent huge pages.
+> 
+> Clearing __GFP_DIRECT_RECLAIM makes these allocations reach the
+> !can_direct_reclaim bailout, which since commit 4c0ed883e051
+> ("mm/page_alloc: fix defrag_mode for non-reclaimable allocations") drops
+> ALLOC_NOFRAGMENT and retries instead of failing when defrag_mode is on.
+> With vm.defrag_mode=1 a __GFP_NORETRY allocation could therefore succeed
+> by fragmenting another migratetype's pageblock.  That is the wrong trade
+> for a caller that has already communicated it can handle failure and has
+> a cheap lower-order fallback, so exclude __GFP_NORETRY from the
+> relaxation.  The exclusion is not restricted to costly orders: any
+> __GFP_NORETRY caller has said it can cope with failure, so failing is
+> preferable to fragmenting for all of them.
+> 
+> Test environment:
+>   Hardware:  AWS EC2 m8g.24xlarge (96 vCPU, arm64)
+>              12x 1TB IO2 32000 IOPS RAID0 XFS
+>   OS:        AL2023
+>   Kernel:    v7.3-rc1
+>   Database:  PostgreSQL 18.4
+>   Workload:  pgbench simple-update, 1024 clients, 96 threads, 1200s
+> 
+> Results (average of 3 runs, TPS):
+> 
+>   Config                                       Avg TPS   % vs baseline
+>   v7.3-rc1 baseline (vm.defrag_mode=0)          58,602               -
+>   v7.3-rc1 + this patch (vm.defrag_mode=0)     157,246         +168.3%
+>   v7.3-rc1 baseline (vm.defrag_mode=1)         109,012               -
+>   v7.3-rc1 + this patch (vm.defrag_mode=1)     157,778          +44.7%
+> 
+> Link: https://lore.kernel.org/all/20260403193535.9970-1-dipiets@amazon.it/T/#t [v1]
+> Link: https://lore.kernel.org/linux-mm/20260420161404.642-1-dipiets@amazon.it/T/#u [v2]
+> Link: https://lore.kernel.org/all/20260710143437.12379-1-dipiets@amazon.it/T/#u [v3]
+> Link: https://lore.kernel.org/all/20260904115629.3993331-1-dipiets@amazon.it/T/#u [v4]
+> Link: https://lore.kernel.org/all/20260911142102.2294202-1-dipiets@amazon.it/T/#u [v5]
+> Fixes: 5d8edfb900d5 ("iomap: Copy larger chunks from userspace")
+> Cc: stable@vger.kernel.org
+> Cc: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Vlastimil Babka <vbabka@kernel.org>
+> Cc: David Hildenbrand <david@redhat.com>
+> Cc: Michal Hocko <mhocko@suse.com>
+> Cc: Johannes Weiner <hannes@cmpxchg.org>
+> Cc: Matthew Wilcox <willy@infradead.org>
+> Cc: Christoph Hellwig <hch@lst.de>
+> Cc: Dave Chinner <dgc@kernel.org>
+> Cc: Ritesh Harjani <ritesh.list@gmail.com>
+> Cc: Zi Yan <ziy@nvidia.com>
+> Cc: Dmitry Ilvokhin <d@ilvokhin.com>
+> Cc: linux-mm@kvack.org
+> Cc: linux-fsdevel@vger.kernel.org
+> Cc: linux-xfs@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+> Acked-by: Zi Yan <ziy@nvidia.com>
+> Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+> Reviewed-by: Christoph Hellwig <hch@lst.de>
+> Signed-off-by: Salvatore Dipietro <dipiets@amazon.it>
+> ---
 
-Check the project ID together with the flags before anything is written
-and change it in the same handle as the flags. dquot_initialize() and
-making room for i_projid in the inode still happen before the handle is
-started. The quota transfer runs first in the handle so a refused
-transfer leaves the inode alone. The project ID and the flags are now
-written in a single handle instead of two.
+Hi, just wondering...
 
-A project ID change never comes together with a conversion or a journal
-mode switch. FS_IOC_FSSETXATTR can't ask for either because the vfs
-fills in the flags it doesn't know about from the inode and
-FS_IOC_SETFLAGS passes the current project ID.
+>  mm/page_alloc.c | 21 ++++++++++++++++++---
+>  1 file changed, 18 insertions(+), 3 deletions(-)
+> 
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index 12fac9084c48..64d09964ca77 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -4784,10 +4784,10 @@ static inline struct page *
+>  __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+>  						struct alloc_context *ac)
+>  {
+> -	bool can_direct_reclaim = gfp_mask & __GFP_DIRECT_RECLAIM;
+> -	bool can_compact = can_direct_reclaim && gfp_compaction_allowed(gfp_mask);
+> -	bool nofail = gfp_mask & __GFP_NOFAIL;
+>  	const bool costly_order = order > PAGE_ALLOC_COSTLY_ORDER;
+> +	bool can_direct_reclaim;
+> +	bool can_compact;
+> +	bool nofail;
+>  	struct page *page = NULL;
+>  	unsigned int alloc_flags;
+>  	unsigned long did_some_progress;
+> @@ -4802,6 +4802,18 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+>  	bool can_retry_reserves = true;
+>  	unsigned long alloc_start_time = jiffies;
+>  
+> +	/*
+> +	 * Costly __GFP_NORETRY callers have a cheap fallback, so don't stall
+> +	 * them in reclaim or compaction. __GFP_THISNODE callers are exempt.
+> +	 */
+> +	if (costly_order && (gfp_mask & __GFP_NORETRY) &&
+> +	    !(gfp_mask & __GFP_THISNODE))
+> +		gfp_mask &= ~__GFP_DIRECT_RECLAIM;
 
-Note that the quota file check in ext4_ioctl_setproject() goes away
-because ext4_ioctl_check_setflags() already refuses any change to a
-quota file. The check for 128 byte inodes now only applies if the
-project ID actually changes. Without CONFIG_QUOTA nothing changes in
-practice because ext4 doesn't mount a filesystem with the quota or
-project feature read-write there.
+Does this apply when the order is not costly but reclaim_compact_order
+is promoted to a costly order by defrag_mode?
 
-Fixes: 9b7365fc1c82 ("ext4: add FS_IOC_FSSETXATTR/FS_IOC_FSGETXATTR interface support")
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- fs/ext4/ioctl.c | 209 ++++++++++++++++++++++++++++----------------------------
- 1 file changed, 106 insertions(+), 103 deletions(-)
-
-diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-index d341e5dbda108..552ae3505971c 100644
---- a/fs/ext4/ioctl.c
-+++ b/fs/ext4/ioctl.c
-@@ -629,12 +629,94 @@ static int ext4_ioctl_check_setflags(struct inode *inode, unsigned int flags)
- 	return 0;
- }
- 
--static int ext4_ioctl_setflags(struct inode *inode,
--			       unsigned int flags)
-+#ifdef CONFIG_QUOTA
-+/* Make room for the project ID before the handle is started. */
-+static int ext4_ioctl_prepare_setproject(struct inode *inode)
-+{
-+	struct super_block *sb = inode->i_sb;
-+	struct ext4_inode_info *ei = EXT4_I(inode);
-+	struct ext4_inode *raw_inode;
-+	struct ext4_iloc iloc;
-+	int err;
-+
-+	err = dquot_initialize(inode);
-+	if (err)
-+		return err;
-+
-+	err = ext4_get_inode_loc(inode, &iloc);
-+	if (err)
-+		return err;
-+
-+	raw_inode = ext4_raw_inode(&iloc);
-+	if (!EXT4_FITS_IN_INODE(raw_inode, ei, i_projid))
-+		return ext4_expand_extra_isize(inode,
-+					       EXT4_SB(sb)->s_want_extra_isize,
-+					       &iloc);
-+	brelse(iloc.bh);
-+	return 0;
-+}
-+
-+/* Move the inode reserved in the running handle into the project @kprojid. */
-+static int ext4_ioctl_setproject(struct inode *inode, kprojid_t kprojid)
-+{
-+	struct dquot *transfer_to[MAXQUOTAS] = { };
-+	int err;
-+
-+	transfer_to[PRJQUOTA] = dqget(inode->i_sb, make_kqid_projid(kprojid));
-+	if (!IS_ERR(transfer_to[PRJQUOTA])) {
-+
-+		/* __dquot_transfer() calls back ext4_get_inode_usage() which
-+		 * counts xattr inode references.
-+		 */
-+		down_read(&EXT4_I(inode)->xattr_sem);
-+		err = __dquot_transfer(inode, transfer_to);
-+		up_read(&EXT4_I(inode)->xattr_sem);
-+		dqput(transfer_to[PRJQUOTA]);
-+		if (err)
-+			return err;
-+	}
-+
-+	EXT4_I(inode)->i_projid = kprojid;
-+	return 0;
-+}
-+#else
-+static int ext4_ioctl_prepare_setproject(struct inode *inode)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int ext4_ioctl_setproject(struct inode *inode, kprojid_t kprojid)
-+{
-+	return -EOPNOTSUPP;
-+}
-+#endif
-+
-+/* Refuse a project ID change before anything is written. */
-+static int ext4_ioctl_check_setproject(struct inode *inode, __u32 projid)
-+{
-+	struct super_block *sb = inode->i_sb;
-+
-+	if (projid_eq(make_kprojid(&init_user_ns, (projid_t)projid),
-+		      EXT4_I(inode)->i_projid))
-+		return 0;
-+
-+	if (!IS_ENABLED(CONFIG_QUOTA) || !ext4_has_feature_project(sb))
-+		return -EOPNOTSUPP;
-+
-+	if (EXT4_INODE_SIZE(sb) <= EXT4_GOOD_OLD_INODE_SIZE)
-+		return -EOPNOTSUPP;
-+
-+	return 0;
-+}
-+
-+static int ext4_ioctl_setflags(struct inode *inode, unsigned int flags,
-+			       __u32 projid)
- {
- 	struct ext4_inode_info *ei = EXT4_I(inode);
-+	kprojid_t kprojid = make_kprojid(&init_user_ns, (projid_t)projid);
-+	bool set_prj = !projid_eq(kprojid, ei->i_projid);
- 	handle_t *handle = NULL;
--	int err, rc, alloc_ctx = 0;
-+	int err, rc, credits = 1, alloc_ctx = 0;
- 	struct ext4_iloc iloc;
- 	unsigned int oldflags = ei->i_flags, mask, i;
- 	struct super_block *sb = inode->i_sb;
-@@ -645,8 +727,9 @@ static int ext4_ioctl_setflags(struct inode *inode,
- 	 * a refused conversion to block mapping only fails the call if nothing
- 	 * else was asked for.
- 	 */
--	others = (flags ^ oldflags) & EXT4_FL_USER_MODIFIABLE &
--		 ~EXT4_EXTENTS_FL;
-+	others = set_prj ||
-+		 ((flags ^ oldflags) & EXT4_FL_USER_MODIFIABLE &
-+		  ~EXT4_EXTENTS_FL);
- 
- 	/* Convert to extents first so that a refusal changes nothing. */
- 	if (!(oldflags & EXT4_EXTENTS_FL) && (flags & EXT4_EXTENTS_FL)) {
-@@ -672,6 +755,15 @@ static int ext4_ioctl_setflags(struct inode *inode,
- 			goto flags_out;
- 	}
- 
-+	/* The project ID changes in the same handle as the flags. */
-+	if (set_prj) {
-+		err = ext4_ioctl_prepare_setproject(inode);
-+		if (err)
-+			goto flags_out;
-+		credits = EXT4_QUOTA_INIT_BLOCKS(sb) +
-+			  EXT4_QUOTA_DEL_BLOCKS(sb) + 3;
-+	}
-+
- 	/*
- 	 * Wait for all pending directio and then flush all the dirty pages
- 	 * for this file.  The flush marks all the pages readonly, so any
-@@ -689,7 +781,7 @@ static int ext4_ioctl_setflags(struct inode *inode,
- 	if (to_ind)
- 		alloc_ctx = ext4_writepages_down_write(sb);
- 
--	handle = ext4_journal_start(inode, EXT4_HT_INODE, 1);
-+	handle = ext4_journal_start(inode, EXT4_HT_INODE, credits);
- 	if (IS_ERR(handle)) {
- 		err = PTR_ERR(handle);
- 		goto out_unlock;
-@@ -700,6 +792,12 @@ static int ext4_ioctl_setflags(struct inode *inode,
- 	if (err)
- 		goto flags_err;
- 
-+	if (set_prj) {
-+		err = ext4_ioctl_setproject(inode, kprojid);
-+		if (err)
-+			goto out_dirty;
-+	}
-+
- 	if (to_ind) {
- 		err = ext4_ind_migrate(handle, inode);
- 		if (err == -EOPNOTSUPP && others)
-@@ -739,101 +837,6 @@ static int ext4_ioctl_setflags(struct inode *inode,
- 	return err;
- }
- 
--#ifdef CONFIG_QUOTA
--static int ext4_ioctl_setproject(struct inode *inode, __u32 projid)
--{
--	struct super_block *sb = inode->i_sb;
--	struct ext4_inode_info *ei = EXT4_I(inode);
--	int err, rc;
--	handle_t *handle;
--	kprojid_t kprojid;
--	struct ext4_iloc iloc;
--	struct ext4_inode *raw_inode;
--	struct dquot *transfer_to[MAXQUOTAS] = { };
--
--	if (!ext4_has_feature_project(sb)) {
--		if (projid != EXT4_DEF_PROJID)
--			return -EOPNOTSUPP;
--		else
--			return 0;
--	}
--
--	if (EXT4_INODE_SIZE(sb) <= EXT4_GOOD_OLD_INODE_SIZE)
--		return -EOPNOTSUPP;
--
--	kprojid = make_kprojid(&init_user_ns, (projid_t)projid);
--
--	if (projid_eq(kprojid, EXT4_I(inode)->i_projid))
--		return 0;
--
--	err = -EPERM;
--	/* Is it quota file? Do not allow user to mess with it */
--	if (ext4_is_quota_file(inode))
--		return err;
--
--	err = dquot_initialize(inode);
--	if (err)
--		return err;
--
--	err = ext4_get_inode_loc(inode, &iloc);
--	if (err)
--		return err;
--
--	raw_inode = ext4_raw_inode(&iloc);
--	if (!EXT4_FITS_IN_INODE(raw_inode, ei, i_projid)) {
--		err = ext4_expand_extra_isize(inode,
--					      EXT4_SB(sb)->s_want_extra_isize,
--					      &iloc);
--		if (err)
--			return err;
--	} else {
--		brelse(iloc.bh);
--	}
--
--	handle = ext4_journal_start(inode, EXT4_HT_QUOTA,
--		EXT4_QUOTA_INIT_BLOCKS(sb) +
--		EXT4_QUOTA_DEL_BLOCKS(sb) + 3);
--	if (IS_ERR(handle))
--		return PTR_ERR(handle);
--
--	err = ext4_reserve_inode_write(handle, inode, &iloc);
--	if (err)
--		goto out_stop;
--
--	transfer_to[PRJQUOTA] = dqget(sb, make_kqid_projid(kprojid));
--	if (!IS_ERR(transfer_to[PRJQUOTA])) {
--
--		/* __dquot_transfer() calls back ext4_get_inode_usage() which
--		 * counts xattr inode references.
--		 */
--		down_read(&EXT4_I(inode)->xattr_sem);
--		err = __dquot_transfer(inode, transfer_to);
--		up_read(&EXT4_I(inode)->xattr_sem);
--		dqput(transfer_to[PRJQUOTA]);
--		if (err)
--			goto out_dirty;
--	}
--
--	EXT4_I(inode)->i_projid = kprojid;
--	inode_set_ctime_current(inode);
--	inode_inc_iversion(inode);
--out_dirty:
--	rc = ext4_mark_iloc_dirty(handle, inode, &iloc);
--	if (!err)
--		err = rc;
--out_stop:
--	ext4_journal_stop(handle);
--	return err;
--}
--#else
--static int ext4_ioctl_setproject(struct inode *inode, __u32 projid)
--{
--	if (projid != EXT4_DEF_PROJID)
--		return -EOPNOTSUPP;
--	return 0;
--}
--#endif
--
- int ext4_force_shutdown(struct super_block *sb, u32 flags)
- {
- 	struct ext4_sb_info *sbi = EXT4_SB(sb);
-@@ -1060,10 +1063,10 @@ int ext4_fileattr_set(const struct mnt_idmap *idmap,
- 	err = ext4_ioctl_check_setflags(inode, flags);
- 	if (err)
- 		goto out;
--	err = ext4_ioctl_setflags(inode, flags);
-+	err = ext4_ioctl_check_setproject(inode, fa->fsx_projid);
- 	if (err)
- 		goto out;
--	err = ext4_ioctl_setproject(inode, fa->fsx_projid);
-+	err = ext4_ioctl_setflags(inode, flags, fa->fsx_projid);
- out:
- 	return err;
- }
+> +	can_direct_reclaim = gfp_mask & __GFP_DIRECT_RECLAIM;
+> +	can_compact = can_direct_reclaim && gfp_compaction_allowed(gfp_mask);
+> +	nofail = gfp_mask & __GFP_NOFAIL;
+> +
+>  	if (unlikely(nofail)) {
+>  		/*
+>  		 * Also we don't support __GFP_NOFAIL without __GFP_DIRECT_RECLAIM,
+> @@ -4918,8 +4930,11 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+>  		 * Reclaim/compaction cannot run, so defrag_mode's strategy
+>  		 * of enforcing ALLOC_NOFRAGMENT cannot be fulfilled. Allow
+>  		 * fallbacks rather than failing the allocation outright.
+> +		 * Not for __GFP_NORETRY: those have a cheap lower order
+> +		 * fallback, so failing beats fragmenting.
+>  		 */
+>  		if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT) &&
+> +		    !(gfp_mask & __GFP_NORETRY) &&
+>  		    (gfp_mask & __GFP_KSWAPD_RECLAIM)) {
+>  			alloc_flags &= ~ALLOC_NOFRAGMENT;
+>  			goto retry;
+> 
+> base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
+> -- 
 
 -- 
-2.53.0
-
+Cheers,
+Harry / Hyeonggon
