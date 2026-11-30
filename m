@@ -1,87 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040863;
-	b=TO+dx/yeaYp1SRKx/71xwyfYr9OIQ1rvoFGam54oV0UhXKCvZgs/txC+3laEjVgefvcJ
-	 kXE9v73NZPMarCN0vlPElq/q+O09+m9HlQ4T48mFWAfrjZnufIPvtbtMTTlEF+xVIbsBk
-	 E5WK5tr1/KE2nojJS0XpX50htFW76RJx1U0LszKd2yLeZ9l89H/rP+spOx1p/4EKYxqvg
-	 UUovqUFRtUW5kEW0GxZssoApqTaPSXJ0uwYoo9MslAT0tMaE4tvMClTBBXNyrXKJGV5Hw
-	 H+lHG1uy+O2p9Ra4WMlDmnd2WfOGudh2e2X1tkj/ExbqUTMEJEmkRonlI4J+WvNsrPg==
+	t=1796041419;
+	b=xjTJdrRkrzrv0Tmu57sby06KDTEFFKkVZgBwsRAtVa3/w02iwIbfn4/WWVf+vJQRF2RA
+	 QSQfKCE5jnYVZ2/8I+A2w1RiQIgqN+mK1aGaAY23zjqFeGSsMwxLtpVeNDnH2LoGP4Aiu
+	 989vhBaYfmADN5MdzJHgN+ra/7AszvTkTn7y8t83SzSLef/ncRLVbc2pDZiVqy8k1JhFo
+	 46H3uLCeLOfAOfFEPjCWU3C9PkD1Uyxqbq5+ODH4CbuFQCM5VzUwAnGqNy3O0NpsQjqAu
+	 mwUTmi/yy/yjpYYh/tytYl8cadHHPEKkoXwxlYTEAIj9bKEnPSwz+EYBeLvzN+D2nyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040863;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=emIpb712CX4AH+szvCOuwgms8R5xjDtOHTFrCx2OIBM=;
-	b=t8bAmr0PgA5IcOx+I+IWsiNuFULahuImbfktpC+CXzDNTHF3EUF7qAU0fEzia5HX4HR4
-	 wuPhdJT2F6UA5kI7lIE2fDcICVWPMILY6sc1ri8qgd2iQJGjUCZNO0Reaw5Z+kH4UeHMy
-	 rxQ/aRNNNwQTUCSpPHkUGWHd5y3j+08R6aDvTSIW/RizQHB2fmcunNS+XlVFV/Jrm956R
-	 3h4bzv8GKkK7SuLpG1FVPBl55GgXAV7gZEthyFRvE0U9zR4ngka3o7LBmEdhxFGsty6gs
-	 MesADXNV9sjh558jGnT8YGl7/S72dTxKUFuauYx7VdZDvIR/WXRuX1kQ/XU/AcZotGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041419;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=uhTkP8Y0xwEDf9aWFIQ6RHiQRvp4I+XwgzD10ZIg1bs=;
+	b=QiGIr/SBVWWUFvb584ShY0eGP/KGdOxBwzXZaDumLcSPUY48dzJC/UyfODk3y12BHLuT
+	 7Nx5DMjrPGd11fN/+LYIrxt7se89dA/BWhz9Uc3LQUacKGZ1HZyRDhbwsQaj4Whi2Xoku
+	 s0azWWNlqHO1kygUvzSYNmleCOpCWaeOc62K6iFWPBVE0CuxXEzV/uU5wjTxx3IzSmZ2a
+	 2BgtDg3bQcPo18UeUiyI8EHLGgcSOH8Tuq2bjYvQtWRgqng6hGcvGmXYCIjSo0+RZEYW+
+	 4k6AtBsNXtyJhZWPbx+C9u8NwqnTEvQIj9SSjpfNvVt0SsT1NTF5l1tFV2E4r17PRbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RF7GNolb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zgA4lbo4;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 55F10606A332;
-	Mon, 30 Nov 2026 12:14:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 507A0606A320
+	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 12:23:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 507A0606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RF7GNolb
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1F5011F00897;
-	Mon, 30 Nov 2026 12:14:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796040862;
-	bh=emIpb712CX4AH+szvCOuwgms8R5xjDtOHTFrCx2OIBM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RF7GNolbAI4/pp9wlXROoUhPzxCXnmdZG9y68k1n86gH/ViRaqQfHrFTi6eMqUXmC
-	 xaIEybA9CPdMj4zN5zsOljjJ9I648OEcif8fXC0yyLv1Mbm0L87N2TQ//sSqB5u1Vw
-	 wW0NSrowRLgIoTBU9wt6nwD0XErajyefLeCS3A3dQMgZ+4NfJv0dNr/G/8ji3Yw2wo
-	 5s6KFkRXCHxyx+vAnWG6KlKEfh4aowVtdGioGuTiSmq8S9w0ITpABwTj/vtC+jtoJA
-	 mL5RrOnifldSDlkVFsKowuHPUcwD58dpiA4KtkZc3etzGWvp3cauMD4eYyUsc8ohOF
-	 xZLzDEfnsTxgg==
-Date: Mon, 30 Nov 2026 14:14:18 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
-Message-ID: <aw1omhddq3c-_gtM@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-29-jarkko@kernel.org>
- <awzSm7-0rV-fR9bx@kernel.org>
- <awzh6QL5y30wmTHr@kernel.org>
- <aw0cgk4LT71qxZj1@kernel.org>
- <aw0fSTHHo9vMYyEH@kernel.org>
- <aw1Ltw6fvcuDX2sq@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zgA4lbo4
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso95750815e9.0
+        for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 04:23:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796041417; x=1796646217; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uhTkP8Y0xwEDf9aWFIQ6RHiQRvp4I+XwgzD10ZIg1bs=;
+        b=zgA4lbo4ONYbaV69FNP24L9+PMPCmo2Uadz9cfK5/dhRDMXIlxGVqYZduV2UFQw+xl
+         5b0AkS6Hq2gAHPpOS9sdUAVbSEd2rq+Qv7sJVAEAut1l6B99+SRnUawGwWdnSuVvIYhL
+         ILPpVu3wql6O19eB07V/ut/YjRLbH8xISku7e6Q4c0Cbf2DUwugMzRLTjPFyCZ9rOOQB
+         GbxLJgi2RajuZ4SHwk/HqXY9qduyP3JK7naSx7xpP1Tm5X2euu+9IxeMgw9pSCnnLaek
+         b5m6vm94ZqH+7Q1g4z7QzwNqq6PETrik9XwfrC9WkV0f8rpNKIWWnEALgSdkANmlHwhc
+         UhOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796041417; x=1796646217;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uhTkP8Y0xwEDf9aWFIQ6RHiQRvp4I+XwgzD10ZIg1bs=;
+        b=2N0zWl3nBZjY5nQeBMT3PtAxJQ7OaBapb8Eg51rTFksEG0cLCLd465R5G/Lzqo+GrE
+         UO5wMi3G8l0vaZgT4hmxK1N5vw5mnZKrApuPJ//22932OQkte60cU2txg6ItTyPXvU4y
+         QZuIMjMZqORLLgLjbdAJmOhvZAeRXlMdeyf9u6U4vhjWpmVDkDHhsq2hjBIGpNlB0bUT
+         05k6yIfDJzNsYkAkptsnzvQ4tT3CVESihVgNYsxTcytJsrvuTv/C0gsLGudRUKDxDLJF
+         xpY2PgvI5gVyEy7AjvtRQohuaMvnYKutaykmbbCS3jc78wi8WtuA60e4x79jUIAXHwaJ
+         biWQ==
+X-Forwarded-Encrypted: i=1; AL+hErEmZmvBlfar3zApstkONn4Bs69zvrRaS1GnGnSYBtZHX9+AiU9hrUB4+WtG+Oa1c9UB6DJ8BpMvXE319i7O@vger.kernel.org
+X-Gm-Message-State: APuU4Z8hna+2NJsekcXYMPSfrLdIoao+ihhey2ay2/FUbgmxxlH+24Px
+	S69S1LV4WeRBPwa9S3hxUUV/rG95Cg4uSpok7EL4d/yvwTvhgRvGO0Dq
+X-Gm-Gg: AZFdTZdbbO6AMskun3iFEZ/F3/OtA0f+dzeqH1ulbK++g6OsrFjuiTGvf1mQ/DQj2Pj
+	hMlTk1eRJGsmkbjNSN6bUQhVfxpA1bj+ssW4EEd7dRG7msImM+NufgvjtvDXVHuIttzkqa3GQtM
+	khya8Tt2P6X0UdhTLCHKQfDCSaZ++pu9cIbLQezlNXP+EkDBPcITQM61twmhA5O5Ix0qvqb9Pwm
+	SDMBRcangumgBx4FYaT7TABBAEHsE5U0YTn8MjMPSKGPn4ys93V8cyMcDGvMCaUz2ogAMQJeiYY
+	07Rz5EGF+7wNlBiexiXuDsIcD+FNIzxHL5Th7F5XdUsv1JeW2UWrNFx9uJOEoayUtPYNZh6IPc6
+	swyrMnvOrP3KdgiD5mC/04nntUfOHQKAIR9+aRQLq81jH4hhH0PmlftGfBYgu3EpsFbAofMsNan
+	4n2IYdfxOTFLJazRz5ub5GWMK7aCd6ZisIwwUAM9MwoqtXc6qVJV0lRVbMsR42DntU1wL0hRbWA
+	zG4hoax73chVSSp1zaCHwxVaajqR+MCqosM8zggRP84WV0DIZFQXxaWCBKFsuOtDJUlhGLd40n7
+	yWwmwj4JORFy3LYfnp8Szk6rtgyRDYGZWHOlt7mldHM+fmAmEYreaVku0MF2DWql9SACKM7JzMy
+	TyzXeCLo=
+X-Received: by 2002:a05:600c:848a:b0:4bb:6626:5a25 with SMTP id 5b1f17b1804b1-4bb88813462mr563480835e9.20.1796041416278;
+        Mon, 30 Nov 2026 04:23:36 -0800 (PST)
+Received: from localhost (bl20-90-91.dsl.telepac.pt. [2.81.90.91])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884865a2sm968877905e9.3.2026.11.30.04.23.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 04:23:35 -0800 (PST)
+From: =?UTF-8?q?V=C3=ADtor=20Hugo=20Silva?= <vitorhg20080@gmail.com>
+To: linux-riscv@lists.infradead.org
+Cc: linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	jack@suse.cz,
+	kees@kernel.org,
+	david@kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	=?UTF-8?q?V=C3=ADtor=20Hugo=20Silva?= <vitorhg20080@gmail.com>
+Subject: [PATCH RFC v3] riscv: Synchronize instructions written to ESP32-P4 PSRAM
+Date: Mon, 30 Nov 2026 12:23:28 +0000
+Message-ID: <20261130122328.280061-1-vitorhg20080@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127221346.197911-1-vitorhg20080@gmail.com>
+References: <20261127221346.197911-1-vitorhg20080@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -91,393 +111,631 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw1Ltw6fvcuDX2sq@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 12:11:08PM +0200, Jarkko Sakkinen wrote:
-> On Mon, Nov 30, 2026 at 09:01:34AM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Nov 30, 2026 at 08:49:42AM +0200, Jarkko Sakkinen wrote:
-> > > On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
-> > > > On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
-> > > > > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
-> > > > > > Verify the userland_open() control object, namespace sharing,
-> > > > > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
-> > > > > > and userns_set_idmap() uAPI and security invariants across privileged,
-> > > > > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
-> > > > > > 
-> > > > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > > > > 
-> > > > > 
-> > > > > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
-> > > > > 
-> > > > > 	$ make
-> > > > > 	  make help                 Show this help
-> > > > > 	  make list                 List available defconfigs
-> > > > > 	  make download             Prime the download cache
-> > > > > 	  make sdk                  Build and cache SDK toolchains
-> > > > > 	  make configure            Force <BOARD> configuration
-> > > > > 	  make savedefconfig        Save minimal <BOARD> defconfig
-> > > > > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
-> > > > > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
-> > > > > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
-> > > > > 	  make ssh                  Open an SSH session to <BOARD>
-> > > > > 	  make burn                 Write existing image to DEVICE (does not build)
-> > > > > 	  make clean                Remove build artifacts
-> > > > > 	  make clean-sdk            Remove cached SDK toolchains
-> > > > > 	  make lint                 Run linters
-> > > > > 
-> > > > > "userland" target builds a a hybrid ISO containing a bootc/composefs
-> > > > > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
-> > > > > and Podman. My kernel testing suite has developed into  a Silverblue'ish
-> > > > > environment because I needed something like that for testing lockdown
-> > > > > hibernate patches.
-> > > > > 
-> > > > > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
-> > > > > BOARD=tpmdd_amd64" running the kselftest:
-> > > > > 
-> > > > > 	TAP version 13
-> > > > > 	1..1
-> > > > > 	kselftest: Running tests in userland
-> > > > > 	# timeout set to 45
-> > > > > 	# selftests: userland: test_smoke.sh
-> > > > > 	# TAP version 13
-> > > > > 	# 1..17
-> > > > > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
-> > > > > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
-> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
-> > > > > 	# ok 5 UserlandUapiTest.test_create_flags
-> > > > > 	# ok 6 UserlandUapiTest.test_get_nsfd
-> > > > > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
-> > > > > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
-> > > > > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
-> > > > > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
-> > > > > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
-> > > > > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
-> > > > > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
-> > > > > 	# ok 13 UserlandUapiTest.test_share_nsfd
-> > > > > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
-> > > > > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
-> > > > > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
-> > > > > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
-> > > > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> > > > > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
-> > > > > 	ok 1 selftests: userland: test_smoke.sh
-> > > > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> > > > > 
-> > > > > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
-> > > > > 
-> > > > > Generally I plan to make it model based stochastic test with seed
-> > > > > printed at start so that failures can be replayed.
-> > > > > 
-> > > > > I've used model based testing lately very successfully in my Landstrip
-> > > > > stateless parametric agent sandbox (compatible with Anthtropic's policy
-> > > > > format): https://github.com/landstrip/landstrip
-> > > > > 
-> > > > > It feels like right way to go so that the syscall interface can be
-> > > > > actually stressed.
-> > > > 
-> > > > It's also "crypto-ready" architecture. I.e. given that entities are
-> > > > inspired by confidential computing workloads, there's a clean staging
-> > > > phase, and that provides integration points for having cryptograhic
-> > > > measurement, if that is ever wanted. Obviously, that would be still
-> > > > non-trivial problem but architecture is doing best effort on helping
-> > > > to resolve it.
-> > > 
-> > > This could be useful actually in lockdown-hibernate. It could have
-> > > more zeroing host OS state mode as long as boostrap can decrypt
-> > > the container after powering up back from S4.
-> > > 
-> > > Unconsidered idea, and partly off-topic but had to write this down
-> > > as lockdown-hibernate is active review process.
-> > > 
-> > > I.e., possibly in addition to PCR 5 trampoline, it should have
-> > > "container mode".
-> > 
-> > In container-S4-wakeup the same trampoline would be used but I'm
-> > thinking could you only sign a critical portion of the RAM and
-> > forget rest and wake up rest of the state from a container.
-> > 
-> > Might be a bad idea but highlights how important it would be for a
-> > container abstraction to be relatively opaque object so that other
-> > things like authentication and power management have also room for
-> > consideration.
-> > 
-> > I think where the design is going wrong all the time is to consider this
-> > as Linux namespaces feature while container is actually more like "soft
-> > arch" and the feature that I've been doing can be imagined as "soft
-> > kexec".
-> 
-> I have now rudimentary model-based test. Initially it just generates a
-> test case per category but before I push this I'll make it generate a
-> bunch of test cases per category; each randomized per run.
-> 
-> I also pixel-perfected Cells-emulator quite a lot and it is much more
-> comparable than the one in this patch set. These obviously exercise
-> also kselftest/cells/userland stack. The test is now in fact in good
-> shape enough that it would be easy to to make it even cross patch
-> set compatible.
-> 
-> Example output:
-> 
-> 	TAP version 13
-> 	1..1
-> 	# timeout set to 120
-> 	# selftests: userland: test_smoke.sh
-> 	# TAP version 13
-> 	# 1..6
-> 	# # seed 0xdeac25bb4153280d (replay: USERLAND_SEED=0xdeac25bb4153280d)
-> 	# ok 1 reproduce 
-> 	# ok 2 lifecycle 
-> 	# ok 3 idmap 
-> 	# ok 4 mounts 
-> 	# ok 5 cells 
-> 	# # landlock: Landlock not enabled
-> 	# ok 6 landlock # SKIP
-> 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> 	# # Totals: pass:5 fail:0 xfail:0 xpass:0 skip:1 error:0
-> 	ok 1 selftests: userland: test_smoke.sh
-> 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+On ESP32-P4, loads can observe updated instruction bytes in the data
+cache while instruction fetch still sees stale bytes. During boot,
+runtime constant patching can then use an invalid address.
 
-Perhaps this should be named as userns_* something i.e. from
-userland_open to userns_something() (userns_container()?). It's userns
-subsystem "enough" feature so that I don't think it really even needs a
-subsystem. Subsystem partitioning has not been considered much yet.
+Write back L1D and L2 for the affected PSRAM range, invalidate L1I
+and issue fence.i. Use 32 KiB chunks so interrupts can run between
+chunks. Bound polling per command and stop issuing commands after a
+timeout. Treat failure to synchronize patched kernel text as fatal
+and exclude the synchronization helpers from kprobes.
 
-I just had a well-though solution for the long-running problem,
-and wanted to address that. MAINTAINERS exists in the patch set
-only because the current partitioning enforces to do so.
+Use checked synchronization for executable loading, signal return
+trampolines, the first executable NOMMU mapping of a region and
+growth of the NOMMU program break. A failed mmap synchronization
+discards the new mapping. A failed brk synchronization returns the
+current break.
 
-I wanted to address that because I'm not seeking for "influential power"
-willingly or eagerly.
+On ESP32-P4, honor nonempty intervals in riscv_flush_icache(). Check
+that the requested interval is covered by the calling process's
+mappings under mmap_lock. Return -EINVAL for reversed intervals and
+-EFAULT for gaps. Propagate cache synchronization errors. Keep the
+existing whole-cache flush for empty intervals.
 
-I look at different things in Linux, and namespaces is more alien world
-to me. Sometimes it helps to look at alien topics because it enforced me
-to play flipper with the sequencing to see what happens, what works and
-what does not.
+An earlier board test reproduced stale instructions after fence.i
+alone. On the Waveshare ESP32-P4-Module-DEV-KIT, a userspace probe
+received SIGILL at the first instruction written to an executable
+mapping with the published v1 patch. With v2, the same probe executes
+modified instructions after riscv_flush_icache() with flags 0 and
+LOCAL. It also checks return values for unmapped, reversed and empty
+ranges and invalid flags. The board boots to a shell, runs bFLT
+programs and delivers SIGUSR1 to the shell.
 
-Informal reasoning is a great thing, isn't it? :-)
+The syscall also builds with ESP32-P4 support disabled in an RV32
+NOMMU configuration.
 
-And I absolutely had to do all the wiring and Python-Cells because it
-would be ultimately stupid (or trolling) to put out something like this
-if you are not bullet proof on what you're saying about your work. Or
-alternatively, be wrong but from honest grounds.
+Detect the ESP32-P4 from the root Device Tree compatible before jump
+label initialization. Use that result to gate access to the cache
+controller and ESP32-P4 range handling in riscv_flush_icache().
 
-I extended tests to 16 per category (and will enable landlock):
+Perform PSRAM synchronization in flush_icache_range() so callers such
+as KGDB and the module loader get the required cache maintenance.
+Synchronize the two instructions of an RV32 runtime constant together.
+Keep checked error handling for userspace.
 
-	TAP version 13
-	1..1
-	# timeout set to 120
-	# selftests: userland: test_smoke.sh
-	# TAP version 13
-	# 1..192
-	# # seed 0x7c037cb17bfb774a (replay: USERLAND_SEED=0x7c037cb17bfb774a)
-	# ok 1 reproduce.00 
-	# ok 2 reproduce.01 
-	# ok 3 reproduce.02 
-	# ok 4 reproduce.03 
-	# ok 5 reproduce.04 
-	# ok 6 reproduce.05 
-	# ok 7 reproduce.06 
-	# ok 8 reproduce.07 
-	# ok 9 reproduce.08 
-	# ok 10 reproduce.09 
-	# ok 11 reproduce.10 
-	# ok 12 reproduce.11 
-	# ok 13 reproduce.12 
-	# ok 14 reproduce.13 
-	# ok 15 reproduce.14 
-	# ok 16 reproduce.15 
-	# ok 17 reproduce.16 
-	# ok 18 reproduce.17 
-	# ok 19 reproduce.18 
-	# ok 20 reproduce.19 
-	# ok 21 reproduce.20 
-	# ok 22 reproduce.21 
-	# ok 23 reproduce.22 
-	# ok 24 reproduce.23 
-	# ok 25 reproduce.24 
-	# ok 26 reproduce.25 
-	# ok 27 reproduce.26 
-	# ok 28 reproduce.27 
-	# ok 29 reproduce.28 
-	# ok 30 reproduce.29 
-	# ok 31 reproduce.30 
-	# ok 32 reproduce.31 
-	# ok 33 lifecycle.00 
-	# ok 34 lifecycle.01 
-	# ok 35 lifecycle.02 
-	# ok 36 lifecycle.03 
-	# ok 37 lifecycle.04 
-	# ok 38 lifecycle.05 
-	# ok 39 lifecycle.06 
-	# ok 40 lifecycle.07 
-	# ok 41 lifecycle.08 
-	# ok 42 lifecycle.09 
-	# ok 43 lifecycle.10 
-	# ok 44 lifecycle.11 
-	# ok 45 lifecycle.12 
-	# ok 46 lifecycle.13 
-	# ok 47 lifecycle.14 
-	# ok 48 lifecycle.15 
-	# ok 49 lifecycle.16 
-	# ok 50 lifecycle.17 
-	# ok 51 lifecycle.18 
-	# ok 52 lifecycle.19 
-	# ok 53 lifecycle.20 
-	# ok 54 lifecycle.21 
-	# ok 55 lifecycle.22 
-	# ok 56 lifecycle.23 
-	# ok 57 lifecycle.24 
-	# ok 58 lifecycle.25 
-	# ok 59 lifecycle.26 
-	# ok 60 lifecycle.27 
-	# ok 61 lifecycle.28 
-	# ok 62 lifecycle.29 
-	# ok 63 lifecycle.30 
-	# ok 64 lifecycle.31 
-	# ok 65 idmap.00 
-	# ok 66 idmap.01 
-	# ok 67 idmap.02 
-	# ok 68 idmap.03 
-	# ok 69 idmap.04 
-	# ok 70 idmap.05 
-	# ok 71 idmap.06 
-	# ok 72 idmap.07 
-	# ok 73 idmap.08 
-	# ok 74 idmap.09 
-	# ok 75 idmap.10 
-	# ok 76 idmap.11 
-	# ok 77 idmap.12 
-	# ok 78 idmap.13 
-	# ok 79 idmap.14 
-	# ok 80 idmap.15 
-	# ok 81 idmap.16 
-	# ok 82 idmap.17 
-	# ok 83 idmap.18 
-	# ok 84 idmap.19 
-	# ok 85 idmap.20 
-	# ok 86 idmap.21 
-	# ok 87 idmap.22 
-	# ok 88 idmap.23 
-	# ok 89 idmap.24 
-	# ok 90 idmap.25 
-	# ok 91 idmap.26 
-	# ok 92 idmap.27 
-	# ok 93 idmap.28 
-	# ok 94 idmap.29 
-	# ok 95 idmap.30 
-	# ok 96 idmap.31 
-	# ok 97 mounts.00 
-	# ok 98 mounts.01 
-	# ok 99 mounts.02 
-	# ok 100 mounts.03 
-	# ok 101 mounts.04 
-	# ok 102 mounts.05 
-	# ok 103 mounts.06 
-	# ok 104 mounts.07 
-	# ok 105 mounts.08 
-	# ok 106 mounts.09 
-	# ok 107 mounts.10 
-	# ok 108 mounts.11 
-	# ok 109 mounts.12 
-	# ok 110 mounts.13 
-	# ok 111 mounts.14 
-	# ok 112 mounts.15 
-	# ok 113 mounts.16 
-	# ok 114 mounts.17 
-	# ok 115 mounts.18 
-	# ok 116 mounts.19 
-	# ok 117 mounts.20 
-	# ok 118 mounts.21 
-	# ok 119 mounts.22 
-	# ok 120 mounts.23 
-	# ok 121 mounts.24 
-	# ok 122 mounts.25 
-	# ok 123 mounts.26 
-	# ok 124 mounts.27 
-	# ok 125 mounts.28 
-	# ok 126 mounts.29 
-	# ok 127 mounts.30 
-	# ok 128 mounts.31 
-	# ok 129 cells.00 
-	# ok 130 cells.01 
-	# ok 131 cells.02 
-	# ok 132 cells.03 
-	# ok 133 cells.04 
-	# ok 134 cells.05 
-	# ok 135 cells.06 
-	# ok 136 cells.07 
-	# ok 137 cells.08 
-	# ok 138 cells.09 
-	# ok 139 cells.10 
-	# ok 140 cells.11 
-	# ok 141 cells.12 
-	# ok 142 cells.13 
-	# ok 143 cells.14 
-	# ok 144 cells.15 
-	# ok 145 cells.16 
-	# ok 146 cells.17 
-	# ok 147 cells.18 
-	# ok 148 cells.19 
-	# ok 149 cells.20 
-	# ok 150 cells.21 
-	# ok 151 cells.22 
-	# ok 152 cells.23 
-	# ok 153 cells.24 
-	# ok 154 cells.25 
-	# ok 155 cells.26 
-	# ok 156 cells.27 
-	# ok 157 cells.28 
-	# ok 158 cells.29 
-	# ok 159 cells.30 
-	# ok 160 cells.31 
-	# # landlock: Landlock not enabled
-	# ok 161 landlock.00 # SKIP
-	# ok 162 landlock.01 # SKIP
-	# ok 163 landlock.02 # SKIP
-	# ok 164 landlock.03 # SKIP
-	# ok 165 landlock.04 # SKIP
-	# ok 166 landlock.05 # SKIP
-	# ok 167 landlock.06 # SKIP
-	# ok 168 landlock.07 # SKIP
-	# ok 169 landlock.08 # SKIP
-	# ok 170 landlock.09 # SKIP
-	# ok 171 landlock.10 # SKIP
-	# ok 172 landlock.11 # SKIP
-	# ok 173 landlock.12 # SKIP
-	# ok 174 landlock.13 # SKIP
-	# ok 175 landlock.14 # SKIP
-	# ok 176 landlock.15 # SKIP
-	# ok 177 landlock.16 # SKIP
-	# ok 178 landlock.17 # SKIP
-	# ok 179 landlock.18 # SKIP
-	# ok 180 landlock.19 # SKIP
-	# ok 181 landlock.20 # SKIP
-	# ok 182 landlock.21 # SKIP
-	# ok 183 landlock.22 # SKIP
-	# ok 184 landlock.23 # SKIP
-	# ok 185 landlock.24 # SKIP
-	# ok 186 landlock.25 # SKIP
-	# ok 187 landlock.26 # SKIP
-	# ok 188 landlock.27 # SKIP
-	# ok 189 landlock.28 # SKIP
-	# ok 190 landlock.29 # SKIP
-	# ok 191 landlock.30 # SKIP
-	# ok 192 landlock.31 # SKIP
-	# # 32 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-	# # Totals: pass:160 fail:0 xfail:0 xpass:0 skip:32 error:0
-	ok 1 selftests: userland: test_smoke.sh
-	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+AI assisted with the cache paths and the test preparation.
 
-Not yet pushed. I think it could generate a test name just for the
-output based on the sequence.
+Link: https://docs.espressif.com/projects/esp-idf/en/stable/esp32p4/api-reference/system/mm_sync.html
+Signed-off-by: Vítor Hugo Silva <vitorhg20080@gmail.com>
+---
+Changes in v3:
+- Detect the running SoC before enabling ESP32-P4 cache synchronization
+  and syscall range handling.
+- Synchronize PSRAM from flush_icache_range() and batch the RV32
+  runtime constant instruction pair.
+- Boot-tested v3 on the Waveshare ESP32-P4-Module-DEV-KIT. The shell
+  handled SIGUSR1 and the same userspace icache probe passed.
 
-Just wanted to address maintainer part. Nope. Not that interested.
+v2: https://lore.kernel.org/r/20261127221346.197911-1-vitorhg20080@gmail.com
 
-Br, Jarkko
+ arch/riscv/include/asm/cacheflush.h    |  13 ++-
+ arch/riscv/include/asm/runtime-const.h |  17 ++-
+ arch/riscv/kernel/patch.c              |  22 +++-
+ arch/riscv/kernel/setup.c              |   5 +
+ arch/riscv/kernel/signal.c             |   6 +-
+ arch/riscv/kernel/sys_riscv.c          |  43 +++++++-
+ arch/riscv/mm/cacheflush.c             | 137 +++++++++++++++++++++++++
+ fs/binfmt_flat.c                       |   6 +-
+ fs/exec.c                              |  10 +-
+ include/linux/cacheflush.h             |   7 ++
+ mm/nommu.c                             |  31 +++---
+ 11 files changed, 265 insertions(+), 32 deletions(-)
+
+diff --git a/arch/riscv/include/asm/cacheflush.h b/arch/riscv/include/asm/cacheflush.h
+index c2b0a2928f06..b87b06292606 100644
+--- a/arch/riscv/include/asm/cacheflush.h
++++ b/arch/riscv/include/asm/cacheflush.h
+@@ -75,15 +75,26 @@ void flush_icache_mm(struct mm_struct *mm, bool local);
+ 
+ #endif /* CONFIG_SMP */
+ 
++#define flush_icache_range flush_icache_range
++#ifdef CONFIG_RISCV_ESP32P4_CLIC
++extern bool riscv_esp32p4_cache_enabled;
++
++void flush_icache_range(unsigned long start, unsigned long end);
++int esp32p4_sync_user_text(unsigned long start, unsigned long end);
++
++#define flush_icache_user_range_checked esp32p4_sync_user_text
++#else
++#define riscv_esp32p4_cache_enabled false
++
+ /*
+  * RISC-V doesn't have an instruction to flush parts of the instruction cache,
+  * so instead we just flush the whole thing.
+  */
+-#define flush_icache_range flush_icache_range
+ static inline void flush_icache_range(unsigned long start, unsigned long end)
+ {
+ 	flush_icache_all();
+ }
++#endif
+ 
+ extern unsigned int riscv_cbom_block_size;
+ extern unsigned int riscv_cboz_block_size;
+diff --git a/arch/riscv/include/asm/runtime-const.h b/arch/riscv/include/asm/runtime-const.h
+index ce2008bb5227..7000ced5d758 100644
+--- a/arch/riscv/include/asm/runtime-const.h
++++ b/arch/riscv/include/asm/runtime-const.h
+@@ -190,8 +190,7 @@
+ 
+ static inline void __runtime_fixup_caches(void *where, unsigned int insns)
+ {
+-	/* On riscv there are currently only cache-wide flushes so va is ignored. */
+-	__always_unused uintptr_t va = (uintptr_t)where;
++	uintptr_t va = (uintptr_t)where;
+ 
+ 	flush_icache_range(va, va + 4 * insns);
+ }
+@@ -243,8 +242,15 @@ static inline void __runtime_fixup_32(__le16 *lui_parcel, __le16 *addi_parcel, u
+ 	addi_res = cpu_to_le32(addi_insn);
+ 	lui_res = cpu_to_le32(lui_insn);
+ 	mutex_lock(&text_mutex);
+-	patch_insn_write(addi_parcel, &addi_res, sizeof(addi_res));
+-	patch_insn_write(lui_parcel, &lui_res, sizeof(lui_res));
++	if (IS_ENABLED(CONFIG_32BIT) && riscv_esp32p4_cache_enabled) {
++		/* The RV32 pair is contiguous and can share one cache sync. */
++		__le32 insns[] = { lui_res, addi_res };
++
++		patch_text_nosync(lui_parcel, insns, sizeof(insns));
++	} else {
++		patch_insn_write(addi_parcel, &addi_res, sizeof(addi_res));
++		patch_insn_write(lui_parcel, &lui_res, sizeof(lui_res));
++	}
+ 	mutex_unlock(&text_mutex);
+ }
+ 
+@@ -252,7 +258,8 @@ static inline void __runtime_fixup_ptr(void *where, unsigned long val)
+ {
+ #ifdef CONFIG_32BIT
+ 		__runtime_fixup_32(where, where + 4, val);
+-		__runtime_fixup_caches(where, 2);
++			if (!riscv_esp32p4_cache_enabled)
++				__runtime_fixup_caches(where, 2);
+ #else
+ 		__runtime_fixup_32(where, where + 8, val);
+ 		__runtime_fixup_32(where + 4, where + 12, val >> 32);
+diff --git a/arch/riscv/kernel/patch.c b/arch/riscv/kernel/patch.c
+index 2b5adf01c550..a10b91a445c9 100644
+--- a/arch/riscv/kernel/patch.c
++++ b/arch/riscv/kernel/patch.c
+@@ -208,14 +208,15 @@ int patch_text_set_nosync(void *addr, u8 c, size_t len)
+ 	int ret;
+ 
+ 	ret = patch_insn_set(addr, c, len);
+-	if (!ret)
+-		flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
++	if (ret)
++		return ret;
+ 
+-	return ret;
++	flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
++	return 0;
+ }
+ NOKPROBE_SYMBOL(patch_text_set_nosync);
+ 
+-int patch_insn_write(void *addr, const void *insn, size_t len)
++static int patch_insn_copy(void *addr, const void *insn, size_t len)
+ {
+ 	size_t size;
+ 	int ret;
+@@ -237,13 +238,24 @@ int patch_insn_write(void *addr, const void *insn, size_t len)
+ 
+ 	return 0;
+ }
++NOKPROBE_SYMBOL(patch_insn_copy);
++
++int patch_insn_write(void *addr, const void *insn, size_t len)
++{
++	int ret = patch_insn_copy(addr, insn, len);
++
++	if (!ret && riscv_esp32p4_cache_enabled)
++		flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
++
++	return ret;
++}
+ NOKPROBE_SYMBOL(patch_insn_write);
+ 
+ int patch_text_nosync(void *addr, const void *insns, size_t len)
+ {
+ 	int ret;
+ 
+-	ret = patch_insn_write(addr, insns, len);
++	ret = patch_insn_copy(addr, insns, len);
+ 	if (!ret)
+ 		flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
+ 
+diff --git a/arch/riscv/kernel/setup.c b/arch/riscv/kernel/setup.c
+index d79f99b86033..f99c8dc33601 100644
+--- a/arch/riscv/kernel/setup.c
++++ b/arch/riscv/kernel/setup.c
+@@ -258,6 +258,11 @@ static void __init parse_dtb(void)
+ 	if (early_init_dt_scan(dtb_early_va, dtb_early_pa)) {
+ 		const char *name = of_flat_dt_get_machine_name();
+ 
++#ifdef CONFIG_RISCV_ESP32P4_CLIC
++		/* Identify the cache hardware before jump label patching. */
++		riscv_esp32p4_cache_enabled =
++			of_flat_dt_is_compatible(of_get_flat_dt_root(), "esp,esp32p4");
++#endif
+ 		if (name) {
+ 			pr_info("Machine model: %s\n", name);
+ 			dump_stack_set_arch_desc("%s (DT)", name);
+diff --git a/arch/riscv/kernel/signal.c b/arch/riscv/kernel/signal.c
+index 59784dc117e4..05266d7c1466 100644
+--- a/arch/riscv/kernel/signal.c
++++ b/arch/riscv/kernel/signal.c
+@@ -7,6 +7,7 @@
+  */
+ 
+ #include <linux/compat.h>
++#include <linux/cacheflush.h>
+ #include <linux/signal.h>
+ #include <linux/uaccess.h>
+ #include <linux/syscalls.h>
+@@ -21,7 +22,6 @@
+ #include <asm/switch_to.h>
+ #include <asm/vector.h>
+ #include <asm/csr.h>
+-#include <asm/cacheflush.h>
+ #include <asm/usercfi.h>
+ 
+ unsigned long signal_minsigstksz __ro_after_init;
+@@ -453,7 +453,9 @@ static int setup_rt_frame(struct ksignal *ksig, sigset_t *set,
+ 
+ 	addr = (unsigned long)&frame->sigreturn_code;
+ 	/* Make sure the two instructions are pushed to icache. */
+-	flush_icache_range(addr, addr + sizeof(frame->sigreturn_code));
++	err = flush_icache_user_range_checked(addr, addr + sizeof(frame->sigreturn_code));
++	if (err)
++		return err;
+ 
+ 	regs->ra = addr;
+ #endif /* CONFIG_MMU */
+diff --git a/arch/riscv/kernel/sys_riscv.c b/arch/riscv/kernel/sys_riscv.c
+index 22fc9b3268be..36bdfdedf116 100644
+--- a/arch/riscv/kernel/sys_riscv.c
++++ b/arch/riscv/kernel/sys_riscv.c
+@@ -5,8 +5,9 @@
+  * Copyright (C) 2017 SiFive
+  */
+ 
++#include <linux/cacheflush.h>
++#include <linux/mm.h>
+ #include <linux/syscalls.h>
+-#include <asm/cacheflush.h>
+ #include <asm-generic/mman-common.h>
+ 
+ static long riscv_sys_mmap(unsigned long addr, unsigned long len,
+@@ -52,6 +53,33 @@ SYSCALL_DEFINE6(mmap2, unsigned long, addr, unsigned long, len,
+ }
+ #endif
+ 
++#ifdef CONFIG_RISCV_ESP32P4_CLIC
++static int esp32p4_flush_icache_mapped_range(unsigned long start,
++					   unsigned long end)
++{
++	struct mm_struct *mm = current->mm;
++	struct vm_area_struct *vma;
++	unsigned long covered = start;
++	int ret = -EFAULT;
++
++	VMA_ITERATOR(vmi, mm, start);
++
++	mmap_read_lock(mm);
++	for_each_vma_range(vmi, vma, end) {
++		if (vma->vm_start > covered)
++			break;
++		covered = vma->vm_end;
++		if (covered >= end) {
++			ret = flush_icache_user_range_checked(start, end);
++			break;
++		}
++	}
++	mmap_read_unlock(mm);
++
++	return ret;
++}
++#endif
++
+ /*
+  * Allows the instruction cache to be flushed from userspace.  Despite RISC-V
+  * having a direct 'fence.i' instruction available to userspace (which we
+@@ -63,8 +91,8 @@ SYSCALL_DEFINE6(mmap2, unsigned long, addr, unsigned long, len,
+  *
+  * sys_riscv_flush_icache() is defined to flush the instruction cache over an
+  * address range, with the flush applying to either all threads or just the
+- * caller.  We don't currently do anything with the address range, that's just
+- * in there for forwards compatibility.
++ * caller. The generic implementation uses a whole-cache flush. ESP32-P4
++ * also synchronizes mapped PSRAM in the requested range.
+  */
+ SYSCALL_DEFINE3(riscv_flush_icache, uintptr_t, start, uintptr_t, end,
+ 	uintptr_t, flags)
+@@ -73,6 +101,15 @@ SYSCALL_DEFINE3(riscv_flush_icache, uintptr_t, start, uintptr_t, end,
+ 	if (unlikely(flags & ~SYS_RISCV_FLUSH_ICACHE_ALL))
+ 		return -EINVAL;
+ 
++#ifdef CONFIG_RISCV_ESP32P4_CLIC
++	if (riscv_esp32p4_cache_enabled) {
++		if (end < start)
++			return -EINVAL;
++		if (end > start)
++			return esp32p4_flush_icache_mapped_range(start, end);
++	}
++#endif
++
+ 	flush_icache_mm(current->mm, flags & SYS_RISCV_FLUSH_ICACHE_LOCAL);
+ 
+ 	return 0;
+diff --git a/arch/riscv/mm/cacheflush.c b/arch/riscv/mm/cacheflush.c
+index f8ead7cb7c7d..b8cebf188210 100644
+--- a/arch/riscv/mm/cacheflush.c
++++ b/arch/riscv/mm/cacheflush.c
+@@ -4,10 +4,147 @@
+  */
+ 
+ #include <linux/acpi.h>
++#include <linux/align.h>
++#include <linux/export.h>
++#include <linux/io.h>
++#include <linux/irqflags.h>
+ #include <linux/of.h>
++#include <linux/panic.h>
+ #include <linux/prctl.h>
++#include <linux/sizes.h>
+ #include <asm/acpi.h>
+ #include <asm/cacheflush.h>
++#include <asm/kprobes.h>
++
++#ifdef CONFIG_RISCV_ESP32P4_CLIC
++bool riscv_esp32p4_cache_enabled __ro_after_init;
++
++#define ESP32P4_CACHE_BASE		0x3ff10000
++#define ESP32P4_CACHE_SYNC_CTRL		0x98
++#define ESP32P4_CACHE_SYNC_MAP		0x9c
++#define ESP32P4_CACHE_SYNC_ADDR		0xa0
++#define ESP32P4_CACHE_SYNC_SIZE		0xa4
++
++#define ESP32P4_CACHE_INVALIDATE	BIT(0)
++#define ESP32P4_CACHE_WRITEBACK		BIT(2)
++#define ESP32P4_CACHE_SYNC_DONE		BIT(4)
++#define ESP32P4_CACHE_SYNC_MAX_POLLS	1000000
++
++#define ESP32P4_CACHE_L1_I0		BIT(0)
++#define ESP32P4_CACHE_L1_D		BIT(4)
++#define ESP32P4_CACHE_L2		BIT(5)
++
++#define ESP32P4_PSRAM_START		0x48000000UL
++#define ESP32P4_PSRAM_END		0x4c000000UL
++#define ESP32P4_CACHE_MAX_LINE		128
++
++static int esp32p4_cache_sync(u32 map, u32 start, u32 size, u32 op,
++			       unsigned int count)
++{
++	/* The caller holds local IRQs disabled on the single supported hart. */
++	static bool sync_failed;
++	void __iomem *base = (void __iomem *)ESP32P4_CACHE_BASE;
++	unsigned int polls;
++
++	if (sync_failed)
++		return -EIO;
++
++	writel(map, base + ESP32P4_CACHE_SYNC_MAP);
++	writel(start, base + ESP32P4_CACHE_SYNC_ADDR);
++	writel(size, base + ESP32P4_CACHE_SYNC_SIZE);
++
++	while (count--) {
++		writel(op, base + ESP32P4_CACHE_SYNC_CTRL);
++		/* Order the sync command before reading its completion status. */
++		mb();
++		for (polls = 0; polls < ESP32P4_CACHE_SYNC_MAX_POLLS; polls++) {
++			if (readl(base + ESP32P4_CACHE_SYNC_CTRL) & ESP32P4_CACHE_SYNC_DONE)
++				break;
++			cpu_relax();
++		}
++		if (polls == ESP32P4_CACHE_SYNC_MAX_POLLS) {
++			sync_failed = true;
++			return -ETIMEDOUT;
++		}
++	}
++
++	return 0;
++}
++NOKPROBE_SYMBOL(esp32p4_cache_sync);
++
++static int esp32p4_cache_writeback(u32 start, u32 size)
++{
++	int ret;
++
++	/* Repeat writeback to avoid losing a sync with conflicting writes. */
++	ret = esp32p4_cache_sync(ESP32P4_CACHE_L1_D, start, size, ESP32P4_CACHE_WRITEBACK, 2);
++	if (ret)
++		return ret;
++
++	return esp32p4_cache_sync(ESP32P4_CACHE_L2, start, size, ESP32P4_CACHE_WRITEBACK, 2);
++}
++NOKPROBE_SYMBOL(esp32p4_cache_writeback);
++
++static int esp32p4_sync_text(unsigned long start, unsigned long end, bool fatal)
++{
++	unsigned long flags;
++
++	if (!riscv_esp32p4_cache_enabled)
++		return 0;
++
++	start = max(start, ESP32P4_PSRAM_START);
++	end = min(end, ESP32P4_PSRAM_END);
++	if (start >= end)
++		return 0;
++
++	start = ALIGN_DOWN(start, ESP32P4_CACHE_MAX_LINE);
++	end = ALIGN(end, ESP32P4_CACHE_MAX_LINE);
++
++	/* Allow interrupts between chunks if they were enabled on entry. */
++	while (start < end) {
++		u32 size = min_t(u32, end - start, SZ_32K);
++		int ret;
++
++		local_irq_save(flags);
++		ret = esp32p4_cache_writeback(start, size);
++		if (!ret)
++			ret = esp32p4_cache_sync(ESP32P4_CACHE_L1_I0, start, size,
++						 ESP32P4_CACHE_INVALIDATE, 1);
++		if (ret) {
++			if (fatal)
++				panic("ESP32-P4 text cache sync failed: %d\n", ret);
++			local_irq_restore(flags);
++			return ret;
++		}
++
++		local_flush_icache_all();
++		local_irq_restore(flags);
++		start += size;
++	}
++
++	return 0;
++}
++NOKPROBE_SYMBOL(esp32p4_sync_text);
++
++void flush_icache_range(unsigned long start, unsigned long end)
++{
++	esp32p4_sync_text(start, end, true);
++	flush_icache_all();
++}
++EXPORT_SYMBOL(flush_icache_range);
++NOKPROBE_SYMBOL(flush_icache_range);
++
++int esp32p4_sync_user_text(unsigned long start, unsigned long end)
++{
++	int ret = esp32p4_sync_text(start, end, false);
++
++	if (!ret)
++		flush_icache_all();
++
++	return ret;
++}
++NOKPROBE_SYMBOL(esp32p4_sync_user_text);
++#endif
+ 
+ #ifdef CONFIG_SMP
+ 
+diff --git a/fs/binfmt_flat.c b/fs/binfmt_flat.c
+index b5b5ca1a44f7..890a81d805dc 100644
+--- a/fs/binfmt_flat.c
++++ b/fs/binfmt_flat.c
+@@ -32,6 +32,7 @@
+ #include <linux/user.h>
+ #include <linux/slab.h>
+ #include <linux/binfmts.h>
++#include <linux/cacheflush.h>
+ #include <linux/personality.h>
+ #include <linux/init.h>
+ #include <linux/flat.h>
+@@ -40,7 +41,6 @@
+ 
+ #include <asm/byteorder.h>
+ #include <linux/unaligned.h>
+-#include <asm/cacheflush.h>
+ #include <asm/page.h>
+ #include <asm/flat.h>
+ 
+@@ -830,7 +830,9 @@ static int load_flat_file(struct linux_binprm *bprm,
+ #endif /* CONFIG_BINFMT_FLAT_OLD */
+ 	}
+ 
+-	flush_icache_user_range(start_code, end_code);
++	ret = flush_icache_user_range_checked(start_code, end_code);
++	if (ret)
++		return ret;
+ 
+ 	/* zero the BSS,  BRK and stack areas */
+ 	if (clear_user((void __user *)(datapos + data_len), bss_len +
+diff --git a/fs/exec.c b/fs/exec.c
+index 8d2b14e1d455..9066d2bebd1a 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -23,6 +23,7 @@
+  * formats.
+  */
+ 
++#include <linux/cacheflush.h>
+ #include <linux/kernel_read_file.h>
+ #include <linux/slab.h>
+ #include <linux/file.h>
+@@ -827,8 +828,13 @@ EXPORT_SYMBOL(open_exec);
+ ssize_t read_code(struct file *file, unsigned long addr, loff_t pos, size_t len)
+ {
+ 	ssize_t res = vfs_read(file, (void __user *)addr, len, &pos);
+-	if (res > 0)
+-		flush_icache_user_range(addr, addr + len);
++
++	if (res > 0) {
++		int ret = flush_icache_user_range_checked(addr, addr + len);
++
++		if (ret)
++			return ret;
++	}
+ 	return res;
+ }
+ EXPORT_SYMBOL(read_code);
+diff --git a/include/linux/cacheflush.h b/include/linux/cacheflush.h
+index 55f297b2c23f..6a7d6f425737 100644
+--- a/include/linux/cacheflush.h
++++ b/include/linux/cacheflush.h
+@@ -26,4 +26,11 @@ static inline void flush_icache_pages(struct vm_area_struct *vma,
+ 
+ #define flush_icache_page(vma, page)	flush_icache_pages(vma, page, 1)
+ 
++#ifndef flush_icache_user_range_checked
++#define flush_icache_user_range_checked(start, end) ({	\
++	flush_icache_user_range((start), (end));		\
++	0;						\
++})
++#endif
++
+ #endif /* _LINUX_CACHEFLUSH_H */
+diff --git a/mm/nommu.c b/mm/nommu.c
+index 6c6f95329674..f310d1e29f09 100644
+--- a/mm/nommu.c
++++ b/mm/nommu.c
+@@ -16,6 +16,7 @@
+ 
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
++#include <linux/cacheflush.h>
+ #include <linux/export.h>
+ #include <linux/mm.h>
+ #include <linux/sched/mm.h>
+@@ -395,10 +396,9 @@ SYSCALL_DEFINE1(brk, unsigned long, brk)
+ 		return brk;
+ 	}
+ 
+-	/*
+-	 * Ok, looks good - let it rip.
+-	 */
+-	flush_icache_user_range(mm->brk, brk);
++	if (flush_icache_user_range_checked(mm->brk, brk))
++		return mm->brk;
++
+ 	return mm->brk = brk;
+ }
+ 
+@@ -1193,7 +1193,7 @@ unsigned long do_mmap(struct file *file,
+ 	/* okay... we have a mapping; now we have to register it */
+ 	result = vma->vm_start;
+ 
+-	current->mm->total_vm += len >> PAGE_SHIFT;
++
+ 
+ share:
+ 	BUG_ON(!vma->vm_region);
+@@ -1201,6 +1201,19 @@ unsigned long do_mmap(struct file *file,
+ 	if (vma_iter_prealloc(&vmi, vma))
+ 		goto error_vma_iter_prealloc;
+ 
++	/* Flush the region before publishing its first executable mapping. */
++	if (vma->vm_flags & VM_EXEC && !region->vm_icache_flushed) {
++		ret = flush_icache_user_range_checked(region->vm_start,
++						      region->vm_end);
++		if (ret)
++			goto error_free_mapped;
++
++		region->vm_icache_flushed = true;
++	}
++
++	if (region->vm_usage == 1)
++		current->mm->total_vm += len >> PAGE_SHIFT;
++
+ 	add_nommu_region(region);
+ 
+ 	setup_vma_to_mm(vma, current->mm);
+@@ -1208,13 +1221,6 @@ unsigned long do_mmap(struct file *file,
+ 	/* add the VMA to the tree */
+ 	vma_iter_store_new(&vmi, vma);
+ 
+-	/* we flush the region from the icache only when the first executable
+-	 * mapping of it is made  */
+-	if (vma->vm_flags & VM_EXEC && !region->vm_icache_flushed) {
+-		flush_icache_user_range(region->vm_start, region->vm_end);
+-		region->vm_icache_flushed = true;
+-	}
+-
+ 	up_write(&nommu_region_sem);
+ 
+ 	return result;
+@@ -1250,6 +1256,7 @@ unsigned long do_mmap(struct file *file,
+ 	show_mem();
+ 	ret = -ENOMEM;
+ 
++error_free_mapped:
+ 	/* in case that the region is allocated via do_mmap_private() */
+ 	if ((region->vm_usage == 1) && (region->vm_flags & VM_MAPPED_COPY))
+ 		free_page_series(region->vm_start, region->vm_top);
+-- 
+2.56.1
+
