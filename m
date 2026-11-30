@@ -1,79 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796043537;
-	b=gzjtGBRaGZBVlDH7elHtHwyi6mc0ZCu1CIN+RDOiEddwqeXDXQUKMoqEkTpXVr21M6ZP
-	 tGE06TCJjjBDm3K/V5mpBrIPFQrqkg8EJnQdkxoCWgL9Rbjpy1N7BT/fBb3OaNadB2YcX
-	 rKzJybfOgZ4Hm5z1nuSsuP6GRpqXh5YjuKEQCz5awh+B25teLRILmHHi2vUXtnY+xdGSv
-	 Tjq9XqcyXg98ONQzqrRXd+E0XfYX+jmQzxjqIU5zuDmU/6U8qAVM7lv7mnb27m2Rch84Q
-	 0JXRUDc+70Ww+pHHaYTc7G8ptV/LrCiZnpGJsD5tTguYg0UiYmR1WXa++OMDiwpu9gA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043537;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KHm35yLPen/ruk+NfNAysUuDWgQiwWCzkZGApBWHO5E=;
-	b=4CQYsnLEPXhzFWTC6HfgLmLEctVNC/odpZiIqHY1o9qKR6sG1MyLfuzos5AsrXXzwDkd
-	 rClwaXrXKxmtZJ6OS8HcQrCcPPBX3Bg0UxoXB+IOEU459mWZGd7zf5x3iZTmn08XN459R
-	 GlzKIg1VotD13puVPSO42Md28B5f3O8vQWe/zq97UckEoWx4Ad6vL3eIrvmbc+VNONjR3
-	 kFh2f4sAh+ptFVpxi+sYynIC3ZSrzw43d5YcBTQFAQ9na0iQcU7eQP3vSkz/mxSGx7ZL3
-	 LT6ByteFiCgKA2biOYwUcZ9M8nLrIAbPIv4AhxH5R1Ce6H0gUgMItSAS6zPNFBYLuhg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byBWO9s8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EECD60A3804;
-	Mon, 30 Nov 2026 12:58:57 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byBWO9s8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796043536;
-	b=o3v51nKrYZLDOr18u81fRdpP5lInMiSJ1hPETD5dtIbxdA7EphW0fs1zxNvXsnz2hTST
-	 yZP3C+rSHgyJS7JtJJdAOgF1oZYBUba/GpB60jUpdGdI3j7pndkCfODsLnAPjYnOaSZoR
-	 0/sVsgIhJycPJQ+dMoWBVkD86vynu2WTIrKdRupgBh735TUwH2mb0a/MzgrQruQevcRPg
-	 RnZCnlI2oMmf6MVS4jl+SoDd644RqISAUSFN/gZp8BhSREzxbZDbQ6uqUtJ6m9cADRQld
-	 9hyqsZCG1mKfK1qvJt0yo3tAsz1jSvMRVeDOurrI2OR2uHS+t7DuoAhUqRpXEil20ZQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796043536;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KHm35yLPen/ruk+NfNAysUuDWgQiwWCzkZGApBWHO5E=;
-	b=1mDYzHc+Yd7V51Zd9t4t6esTYvBqz6IcOKVo2LcrslZzQ2f9yMYBHYKslvSP5DWOECfI
-	 2u2vmkwvzTtbxrN3IYvp+F7q6ZVybzlM+i5LJyUB6Nlz7uSXmaYjvqUaoHUKq/96juUi+
-	 tVN9berW3PyXJmBCZDWX5NFwTLVL+SNovlSGyOcW1WpB1GzkRLLCx6MWuyzHLD5OTkSpP
-	 Y7KjqElh1PkFbaASjPBrztNIRpQMKutEtLbYWAwMoiypM1WtRMsUdMNXJwWv1rB8zDK4f
-	 3kc5OaFGamn3hELohHP7yG1pVsa7+171886yJvbiq/3A8FY/GaVk5StyvTj9nJzHKLg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796043876;
+	b=mZ5F/KPD80aN4lbhL+sm6y9qLM05TOxPwxIbkuA0wkm+uMlwk3cOdt/9rMn2K5ED2Lsh
+	 s6Jb5BUGKJqLeV+U8xpQHVOGS/HPUHPHqOc1OeHQKUsxzdkXinPjW9iRhWrpEYIcS1PHF
+	 5pRYNLpC5dwRbhTEs5eAwec3s43H861+v2iTdOOpmzNPvDacqduJTPoHgDQO7RnJ4ApZB
+	 dWdLQmqy+XUaRVK4dR63Fut/OJFpLuZrYL9UMsK6vA7IeD70w60PI6Z/FZ72yXRLlzNzR
+	 E0AuvOvZ2n69PcrVca/jVXJcGM28otrsnF+FoTQV2nH1vjc524yxNXEsesT5cS2k/YA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043876;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=0CTwDL92CZrHYE3x/rpEJfew28P+yxbgrJucTcv3CNI=;
+	b=iyec6ql+EFg3z/i+X5IBAa0rZHm1dzxEBZ7Va1CwLmZfMoHIwFnjGCKYFXNkEdCTKzub
+	 K1JWghoLwka3e3ePQyL8ju1ghwfnoxsmj8+2tLtBm4WNID3ibLJOoPc0VjBnjGb3Bmo1L
+	 G6JRlVB1Xo/7k8MgvUBYbFW4rUgfds3zSjwQcER33yPFkmJBsMKilAobfrh7Z0cXT4/wZ
+	 msC5QyMtMcQc3dmSijiCsWEBj8XUfzfXlR/S+seD0OX8bka7dInnekV7UifhyVPsz4PBR
+	 ns8rjhdcILYiJg2Hv6N4l6lKRFDhSktKLBj7Sy650mqd41d5wgLYMwdW0gezRPGFE7g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PutVLLKy;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LmOD54rE;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PutVLLKy;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LmOD54rE;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1088C1F00923;
-	Mon, 30 Nov 2026 12:58:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796043536;
-	bh=KHm35yLPen/ruk+NfNAysUuDWgQiwWCzkZGApBWHO5E=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=byBWO9s8vTw8q2dDhFgH4SUuvfy4pN0PZNAM4rpb2L+Lf88fmXtHY3TDW9OtVaMg3
-	 heHYyFc2hpSlOysNyby46bR2wd/T6kyEqlpz7NAMGmNmia6OHXUXQWZaIAq5ztZMqU
-	 t7JGJ2Y+Hkp1zN2GNrhhDsUJHO82QU0I8ABua/ZFTyGErbLAqyKXeSlV8KCCzoOT8d
-	 322gZ0HhB4cKpZpH6f+Plw3aBiB14MF7rMJiXyH6YRAHGj4qFE2TjpnspeZ/ZE5Fl1
-	 4RsVNRR5tIzqqTamsTj8VlHZNvNsnP0Hq4cYEdvrDzxb9EPOb+Ud3urBSWqzVLjTLj
-	 zK3QCg647dmmw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0DE024E87C;
-	Mon, 30 Nov 2026 12:58:28 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Mon, 30 Nov 2026 13:58:33 +0100
-Subject: [PATCH v3 10/11] ntfs: zero the rest of a new cluster after a
- short buffered write
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8BE606A320;
+	Mon, 30 Nov 2026 13:04:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF8BE606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PutVLLKy;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LmOD54rE;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PutVLLKy;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LmOD54rE
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 0C3CE1F78E;
+	Mon, 30 Nov 2026 13:04:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796043874; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0CTwDL92CZrHYE3x/rpEJfew28P+yxbgrJucTcv3CNI=;
+	b=PutVLLKyJMfd7HaBL2Z4EQ21ZC5lDJ+ZNu5MkT8sXcGoU3EDKN0JbI0uUiq9YAvkCfD35N
+	QC8EXrL6Yb7yI9mVovgRmUqThwx2a6LvcV7I2FqdjpJ5Gt+cB1FfizQxpPKwgKV+pHSQuK
+	pjQ14G4MvKpRMVLxzzHqI0h8lmscKBs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796043874;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0CTwDL92CZrHYE3x/rpEJfew28P+yxbgrJucTcv3CNI=;
+	b=LmOD54rEA4drKO9KOSe5zeSMUsaCDQTmQG/fdZDg9zDOUFDTYMGYiE6XGBRY2aALLzGEv9
+	05OTAj608d2iqJDg==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796043874; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0CTwDL92CZrHYE3x/rpEJfew28P+yxbgrJucTcv3CNI=;
+	b=PutVLLKyJMfd7HaBL2Z4EQ21ZC5lDJ+ZNu5MkT8sXcGoU3EDKN0JbI0uUiq9YAvkCfD35N
+	QC8EXrL6Yb7yI9mVovgRmUqThwx2a6LvcV7I2FqdjpJ5Gt+cB1FfizQxpPKwgKV+pHSQuK
+	pjQ14G4MvKpRMVLxzzHqI0h8lmscKBs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796043874;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0CTwDL92CZrHYE3x/rpEJfew28P+yxbgrJucTcv3CNI=;
+	b=LmOD54rEA4drKO9KOSe5zeSMUsaCDQTmQG/fdZDg9zDOUFDTYMGYiE6XGBRY2aALLzGEv9
+	05OTAj608d2iqJDg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7E7BF13326;
+	Mon, 30 Nov 2026 13:04:33 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id PkHYFmF0DWsPOQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 30 Nov 2026 13:04:33 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id A112A51364; Mon, 30 Nov 2026 14:04:32 +0100 (CET)
+Date: Mon, 30 Nov 2026 14:04:32 +0100
+From: Jan Kara <jack@suse.cz>
+To: Nikolai Dokutovich <ndokutovich@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] nstree: reject a non-zero spare2 in the listns()
+ request
+Message-ID: <mmyuy4iex3dclthazjkgfrsyodo6qai2gmac6a6323xsnk7wzr@ot23bi3f2dy5>
+References: <20261128140623.19-1-ndokutovich@gmail.com>
+ <20261128140623.19-2-ndokutovich@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -83,255 +112,75 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-b4-ntfs-delalloc-fixes-v3-10-874d34a6f1fe@proton.me>
-References: <20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me>
-In-Reply-To: <20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me>
-To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Baolin Liu <liubaolin12138@163.com>
-Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
- "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8448;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=Suy0TdC3K0sbN2qnqApRQjoBLBv/muIV4lpD2zt49E0=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzeoo+zizaLdGUZc6w+1HLRfuWNfy/+zWcpyi7ZO+uk6
- PujAY8UO0pZGMS4GGTFFFk6/t8I8Qn59mlZnFYfzBxWJpAhDFycAjCRXwKMDCeORk3iWrHmkMln
- p6Y3r/da5nZcdmiYzH9ln9uGjzIu/NMZGTZcET5S/E9N3dOr8fWGazaRjqoNtcnh66cUxdyYuTt
- yCx8A
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128140623.19-2-ndokutovich@gmail.com>
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-12.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RCVD_COUNT_THREE(0.00)[3];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[8];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_TLS_LAST(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.cz:email,suse.com:email]
+X-Spam-Score: -12.80
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+On Sat 28-11-26 17:06:22, Nikolai Dokutovich wrote:
+> struct ns_id_req documents @spare2 as reserved, and copy_ns_id_req()
+> already rejects a non-zero @spare.  Reject a non-zero @spare2 the same
+> way so that both reserved fields are validated consistently and the
+> field can be given a meaning later without having to keep accepting
+> callers that filled it with arbitrary bits.
+> 
+> This makes kernels that already have listns() reject a value they used
+> to accept; no valid caller has a reason to set the field.
+> 
+> Fixes: 76b6f5dfb3fd ("nstree: add listns()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 
-ntfs_write_simple_iomap_begin_non_resident() turns the holes a buffered
-write covers into LCN_DELALLOC runs, and zeroes in the page cache only
-the parts of the first and last cluster that the write will not cover.
-When the copy from user space stops inside a cluster (the source buffer
-runs into an unmapped page, or a fatal signal), only the bytes copied
-are dirty.  Writeback allocates the whole cluster and writes the dirty
-blocks, and the rest of the cluster keeps what the reused clusters held
-before.  Below initialized_size, for example a write into a hole of a
-sparse file, reads return that old data.
+Looks good. Feel free to add:
 
-Reproducer: fill a file, fsync, truncate it to 0 and back up, write the
-last byte, then pwrite() 2.5 clusters at a cluster boundary from a
-buffer whose readable part ends 5096 bytes in: the write returns 5096,
-and after fsync and drop_caches the rest of the second cluster (4 KiB
-clusters) or of the first (64 KiB clusters) reads back the old file
-contents.
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-Mark the mappings that ->iomap_begin() made out of a hole, and on a
-short copy make writeback write the rest of the cluster the copy stopped
-in, before the unused delalloc clusters after it are punched out: under
-the invalidate lock, the blocks of that range in folios already in the
-page cache are marked dirty as they are, with iomap_dirty_folio_range()
-(they hold the zeroes __iomap_write_begin() put there, or data an mmap
-write added meanwhile, which must not be lost), and the rest of the
-range is zeroed while it is still delalloc (once a write fault or
-writeback has allocated it, an mmap write's data may have left the page
-cache; a follow-up series makes both zero a partly written cluster on
-the disk before mapping it).  The other blocks of those folios stay
-clean, so the punch still releases the clusters the write did not reach.
-When the writer has a fatal signal pending, iomap_zero_range() refuses
-to run in its context (-EINTR), so the zeroing is done from a worker
-then.
+								Honza
 
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
- fs/ntfs/iomap.c | 141 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 141 insertions(+)
-
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index fd94d4b34f..928ccb685a 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -5,6 +5,7 @@
-  * Copyright (c) 2025 LG Electronics Co., Ltd.
-  */
- 
-+#include <linux/workqueue.h>
- #include <linux/writeback.h>
- 
- #include "attrib.h"
-@@ -12,6 +13,9 @@
- #include "ntfs.h"
- #include "iomap.h"
- 
-+/* iomap->flags: ->iomap_begin() turned a hole into this delalloc mapping */
-+#define NTFS_IOMAP_F_WAS_HOLE		IOMAP_F_PRIVATE
-+
- static void ntfs_iomap_put_folio_non_resident(struct inode *inode, loff_t pos,
- 					      unsigned int len, struct folio *folio)
- {
-@@ -481,6 +485,9 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
- 		if (lcn <= LCN_HOLE) {
- 			loff_t end = offset + length;
- 
-+			/* The whole mapping was a hole before this write. */
-+			iomap->flags |= NTFS_IOMAP_F_WAS_HOLE;
-+
- 			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
- 					end < ni->initialized_size)) {
- 				loff_t z_start, z_end;
-@@ -800,11 +807,145 @@ static void __ntfs_write_delalloc_release(struct inode *inode, loff_t pos,
- 				     ntfs_write_delalloc_punch);
- }
- 
-+struct ntfs_zero_work {
-+	struct work_struct work;
-+	struct inode *inode;
-+	loff_t pos;
-+	loff_t len;
-+	int err;
-+};
-+
-+static void ntfs_zero_range_workfn(struct work_struct *work)
-+{
-+	struct ntfs_zero_work *zw = container_of(work, struct ntfs_zero_work,
-+						 work);
-+
-+	zw->err = iomap_zero_range(zw->inode, zw->pos, zw->len, NULL,
-+				   ntfs_seek_iomap_next, &ntfs_iomap_folio_ops,
-+				   NULL);
-+}
-+
-+/*
-+ * Like ntfs_zero_range(), but also for a writer that has a fatal signal
-+ * pending: iomap_zero_range() then gives up with -EINTR, and a write cut
-+ * short by SIGKILL is one whose cluster tail must still be zeroed.  Zero
-+ * from a worker in that case, which has no signal to see; the caller's
-+ * invalidate lock still keeps page faults out of the range.
-+ */
-+static int ntfs_zero_range_unkillable(struct inode *inode, loff_t pos,
-+				      loff_t len)
-+{
-+	struct ntfs_zero_work zw = { .inode = inode, .pos = pos, .len = len };
-+
-+	int err;
-+
-+	if (!fatal_signal_pending(current)) {
-+		err = ntfs_zero_range(inode, pos, len);
-+		/* the signal may also come while it zeroes */
-+		if (err != -EINTR || !fatal_signal_pending(current))
-+			return err;
-+	}
-+
-+	lockdep_assert_held_write(&inode->i_mapping->invalidate_lock);
-+	INIT_WORK_ONSTACK(&zw.work, ntfs_zero_range_workfn);
-+	queue_work(system_unbound_wq, &zw.work);
-+	flush_work(&zw.work);
-+	destroy_work_on_stack(&zw.work);
-+	return zw.err;
-+}
-+
-+/* True if the cluster at byte @pos is still a delalloc run. */
-+static bool ntfs_pos_is_delalloc(struct inode *inode, loff_t pos)
-+{
-+	struct ntfs_inode *ni = NTFS_I(inode);
-+	s64 vcn = ntfs_bytes_to_cluster(ni->vol, pos);
-+	struct runlist_element *rl;
-+	s64 lcn;
-+
-+	down_read(&ni->runlist.lock);
-+	rl = __ntfs_attr_find_vcn_nolock(&ni->runlist, vcn);
-+	lcn = IS_ERR(rl) ? LCN_EINVAL : ntfs_rl_vcn_to_lcn(rl, vcn);
-+	up_read(&ni->runlist.lock);
-+	return lcn == LCN_DELALLOC;
-+}
-+
-+/*
-+ * Make writeback write all of [start, end), the rest of a cluster that was a
-+ * hole and that a short buffered write filled only in part.  Folios in the
-+ * page cache keep their contents (the zeroes __iomap_write_begin() put
-+ * there, or data an mmap write added meanwhile), and only their blocks in
-+ * the range are dirtied: other clean blocks of the folio may be holes, or
-+ * delalloc clusters the write did not reach, which the caller punches out.
-+ * The rest of the range is zeroed only while the cluster is still delalloc:
-+ * once a write fault or writeback has allocated it, what an mmap write put
-+ * there since may be on the disk only, and zeroing the page cache would
-+ * overwrite it.  The caller holds the invalidate lock.
-+ */
-+static int ntfs_dirty_cluster_tail(struct inode *inode, loff_t start,
-+				   loff_t end)
-+{
-+	struct folio *folio;
-+	loff_t next;
-+	int err = 0;
-+
-+	lockdep_assert_held_write(&inode->i_mapping->invalidate_lock);
-+	while (!err && start < end) {
-+		folio = filemap_lock_folio(inode->i_mapping,
-+					   start >> PAGE_SHIFT);
-+		if (IS_ERR(folio)) {
-+			next = min_t(loff_t, round_up(start + 1, PAGE_SIZE),
-+				     end);
-+			if (ntfs_pos_is_delalloc(inode, start))
-+				err = ntfs_zero_range_unkillable(inode, start,
-+								 next - start);
-+		} else {
-+			bool uptodate = folio_test_uptodate(folio);
-+			size_t off = offset_in_folio(folio, start);
-+
-+			next = min_t(loff_t, folio_pos(folio) +
-+				     folio_size(folio), end);
-+			if (uptodate)
-+				iomap_dirty_folio_range(folio, off,
-+							next - start);
-+			folio_unlock(folio);
-+			folio_put(folio);
-+			if (!uptodate && ntfs_pos_is_delalloc(inode, start))
-+				err = ntfs_zero_range_unkillable(inode, start,
-+								 next - start);
-+		}
-+		start = next;
-+	}
-+	return err;
-+}
-+
- static void ntfs_write_delalloc_release(struct inode *inode, loff_t pos,
- 					loff_t length, ssize_t written,
- 					unsigned int flags, struct iomap *iomap)
- {
-+	struct ntfs_volume *vol = NTFS_I(inode)->vol;
-+
- 	filemap_invalidate_lock(inode->i_mapping);
-+	/*
-+	 * A copy that stopped inside a cluster which was a hole leaves the
-+	 * rest of that cluster neither written nor zeroed, but writeback
-+	 * allocates the whole cluster and writes only the dirty blocks, so
-+	 * the old contents of the cluster would show through.
-+	 */
-+	if (written && iomap->flags & NTFS_IOMAP_F_WAS_HOLE) {
-+		loff_t start = pos + written;
-+		loff_t end = min_t(loff_t, round_up(start, vol->cluster_size),
-+				   i_size_read(inode));
-+		int err = 0;
-+
-+		if (end > start)
-+			err = ntfs_dirty_cluster_tail(inode, start, end);
-+		if (err) {
-+			ntfs_error(vol->sb,
-+				   "Failed to zero [%lld, %lld) of inode 0x%llx after a short write: %d",
-+				   start, end, NTFS_I(inode)->mft_no, err);
-+			NVolSetErrors(vol);
-+		}
-+	}
- 	__ntfs_write_delalloc_release(inode, pos, length, written, flags,
- 				      iomap);
- 	filemap_invalidate_unlock(inode->i_mapping);
-
+> ---
+>  kernel/nstree.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/kernel/nstree.c b/kernel/nstree.c
+> index 44e07d0fa8e5..ba5743dd4f17 100644
+> --- a/kernel/nstree.c
+> +++ b/kernel/nstree.c
+> @@ -437,7 +437,7 @@ static int copy_ns_id_req(const struct ns_id_req __user *req,
+>  	ret = copy_struct_from_user(kreq, sizeof(*kreq), req, usize);
+>  	if (ret)
+>  		return ret;
+> -	if (kreq->spare != 0)
+> +	if (kreq->spare != 0 || kreq->spare2 != 0)
+>  		return -EINVAL;
+>  	if (kreq->ns_type & ~NS_ALL)
+>  		return -EOPNOTSUPP;
+> -- 
+> 2.43.0
+> 
 -- 
-2.56.1
-
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
