@@ -1,100 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796032484;
-	b=4/MnP3CGDBgRpwA6t73oNoxTsQiVW9rD4z1hmV98AOfHKZlndhvOT4mYkQgBESAqsMUK
-	 0fQbnciVkybjHZMiPL7jXr20ugQkUkhaETjFPGxKmvvMqNSN+2cK7s/Hv4rZP0yahNK2t
-	 V5y+oi7D2piUhhSgeRQTF8do/MidNFbBHcXsOSeb4ktvElLagX2Jtw88t0+OUda9fGaiP
-	 YqYu9D2sp9L/gVA0zoyYxhuZVfS0XK09+rSMQyvkPGRBNh/oYSY0G3WWIRTzq7s/uInrE
-	 lkDqiPVRkhZUvqT8b1Davf+KgFk0U/JpiPzIig8EIq4pY8v+Z6Gy1t9sUygrliqLrjQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032484;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=VIb43apiDL2r6/WJQuYyM5geG/wf0iik606v9jzBTIE=;
-	b=ibZyn0Qt1rVskFbG4C8KuIQiCovNisBRZbsgu4uCzPeEqGwHJIIV5HzuEmCO9pe8T38a
-	 Aiu6E+HyQ9Bir0ln3QD36mippZ3uUvDHBYMBR7LpPu8u6pZcX7bHwizBV0oV/6XEUSHvY
-	 vT9JnL06amED0XuCdpJs2TljH2cifaMFcI/ZyseayLvspuhahf6AjVeohdbvc2R/adTBQ
-	 JIg5LVPpv/CvsVwMm1zVJ0egtlvd8h+desLPlqQcdshhyi26YNglgrnr3dLJGDZTYg/YU
-	 kcJ5sb2HgO8FUcX1v9B6BpMYZwz7mLJY3iwb1+UQFFyQnAPWF+9nh1Yrfo4tLytBQ5A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QbBxi/KM";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
-Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796033468;
+	b=TmWMQVilpGV9jdh6cVcPUuBM0Df+sz8A2qndWk0l1Ot8QQ3JuuLZjPR42bOsw8toZuon
+	 0Q8dyIBceSrM5jbRqaWsFMRYoRjxDw7dJC1PXpOsHZNSrZhYgcNYKqLkuJf+gazTJPp95
+	 0Fgi0qJgtZDYq405RCLPh45aYrRnT4M5wcX30r2WwAjGQqm4Mp4kp79il3C5GaxJAEGpG
+	 e5b/zDLgYBSwywqU27OtV6+1BH9K9vWREvEM78ItVesCtuHvwzu2XNpDN/lsciHG+rVor
+	 ZUhQGie+TGSYqlSimBaDkK7YNMVzvE8h6aOjNUu81RJpmQR7PeaqVnfVDE3L7pa5QHw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033468;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zAgG/+yspsokeAfWiv2bYM5arPE+3xOuj36WClXPxpI=;
+	b=ebYDr8M0kIBNCpeOXMOZ9idLmFbPq+bJzLGodMTx3g9rmefrdG7iJo1XaXM9uGQNRemV
+	 QvMJZzmA68gK3qtuN5scu7LfG/pp0MqekfFW+ICJufrwgmLmMEmxk1hBBLjrKSt7yFFYD
+	 xTYhm3y15oYbdR2WyPTffVA3tFGIukDQy6cCYqiSthkAxbXIUK0BwJbHiZgkFbZaVlLkX
+	 v+z/3NG3VXIAr9a93HH0ceDb98IPuNShEKwmyv6SMHuVzB9M3FixoTArS1qFXo9pyVPlx
+	 g8N/c+H9PGl+pRRjTDQ+Dw+K9EKv05U4D8lOvTOmnfYe2aILV1TTOSNNEIiB9w7G1Og==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YzQyjGV/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 627A0606A331
-	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 09:54:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 627A0606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C739C606A320;
+	Mon, 30 Nov 2026 10:11:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QbBxi/KM
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3597019ceso58218e87.1
-        for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 01:54:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796032481; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OsoAL01W/0r7BX3IrJoIAV7edMbnxU09s4wLcHh1kJNQ89SPS8ABPLXsqq40JXRC3J
-         b4R1YV8vDOl/iwkI9CQCoBes3w76k6OryTW3NDXdZRq6X8JD2R9ocS/VyDGzhfvMgzyK
-         of6ZmROahdvXIKCWCQdhdwlba5cyGUZcpkCuTRkFkszzUNa1ouJ1EgxtkF6DrU+o20dt
-         fHrDr3MdScclhm3HyJRKAuh60VriOXWl6zdImfLauVstSfr3Ka6Vy1ATOuewL26S4CvQ
-         cCFoOlvtckDrpZkUOUS858CMXHtvUc8f87S0aa3UvwxRvL0RbucAmx3w93ydvCwkfRi4
-         Zt+Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=VIb43apiDL2r6/WJQuYyM5geG/wf0iik606v9jzBTIE=;
-        fh=sjqw25mPH83d9MVlXstK7AHAk0WkmaC270K9rZjmbPM=;
-        b=q1eIJYL+PLRMmpot40lQxAlAr9rsMgOzBFJCVB2smRf1q6hE7p8O6puecDvOCZNC1m
-         UxO9bMIWw86Ms2LUKQd0toibx7B5oN80AHNOoH9/Y/dp8DXsG2/TMnIxZThBgGIaxb8s
-         P7vELV/CFHeCFq6rJMZ9Q3EoLYhuqX3pj9RjBnvDf1PbasSaYUDjTvfn3Z0A8HnVp4ie
-         YR7zf2rQ4liZfjM3NZemvqh+AdoZifIo/lynA4UMe1ZExkZP6O48oOD14yDTYK5jwvQX
-         VJ+jKwob1ioGFnlLvN1EaXP8CEycCRvnG22JEOhmVpKz5duw5eEaLW3OZJmV0RrFoOXk
-         NFsw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796032481; x=1796637281; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VIb43apiDL2r6/WJQuYyM5geG/wf0iik606v9jzBTIE=;
-        b=QbBxi/KMZ7zvxVxWBksH9vsC0zKB0eM1YGdTVI5jYcMRFuIZK/Kmhpmf12dwB/91c3
-         StlU+6A1J+fzxg9VrqQI3E56BAX0PhDCBq6A0Sy4FFlNCVaH3Zhs4VQOYT5Ae/5G+8iR
-         cKuUWHbyjX3L2F1u6Y/xIrsbla6dVoTTTjSwltoqpFq4BgDscrVoKBfSlHgpxjP8NFVQ
-         4o1pHVaF3UuAk27tegogWUwWN8ajfcTHxwmBNS0PZD2hWP9uwKYy95ytQZzNwk9p5iHi
-         qs7BjE05P9ijbZnh0FiHv0FKDq42l73GSwSjr54P9U0ym2hQN+5sDCI1TuAxhRmSYbQi
-         Fxeg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796032481; x=1796637281;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=VIb43apiDL2r6/WJQuYyM5geG/wf0iik606v9jzBTIE=;
-        b=yQcShEiC1l9I8Rc1/kPNurpwEuB7nea4X1JUkvSj2TsuJBFJLSUo41yUIut5zH2qT9
-         6dnJS6hpBJzpDaX23gpXDkrBGIOJyN0aekTWW8hE1GidSZxiy6Jpu2Ov3RgJkSZkYRIo
-         7nkswg0oyi8vTj467BiXiqX3VRB22lJZnf9/8iP9Va3X8x2166SLiKuE+ge7MSBiCmMf
-         8Up4JnAas0B9LXxmT2LUdXhjH2IpNzQ4FtUm6xxy1IHHFrehflE8xyVrq9BskkeR7/Ip
-         uWC6XNG6S8zKUGX/+YpegQu23dYF1uFqMehlGk66Rg1Nx9kG3XnkQHmSPjjkys47OHru
-         vxGw==
-X-Forwarded-Encrypted: i=1; AL+hErFGIbuAkqjdZfIS5nu094vJWvVr90niZxfUcQOQWJjrAGsqzBZ2luxPhIqk5WwlfdHJpKQeHQ2ZyHbsuiVP@vger.kernel.org
-X-Gm-Message-State: APuU4Z9jmP58FFf3A8vbCxI+Hgkd9zehKmXVy0n5sHHXAMOQu2oeKXNV
-	3XaeCEiNi05+vk77axlJdp+KnsHR9ns7JQLBtovdYX46l33MCDTiWTxfhFXhAgqGTFMS4932fV6
-	aKwJGl/WXsmwYoahkOWrIjJqa7G4R4wM=
-X-Gm-Gg: AZFdTZerhZP16Q1yYDgA99uxXNJN1n5G9B1kQtm4PWNvGiuYg6g+SDz8yY5KFvMeeDZ
-	519ZbnS4T2XcY1b0DmBO/H4Zyq0I0oGYVTDi6+bSss/7Ha9V5RJoziSIj8i1yoE4KaqlKMyevcX
-	s1G+1LmSBAkTtQgVcT/8q+e+846iabhlAlFgafCk/5Jl4sajSzyB+GdvWrcfG9vtydafYHZ9LN4
-	pkweIk3LUEJo533Eah9nRTlLjev3tdpr9r1CUwofm0eS8zUvttf8aUHLfvNjbX7JCV3svqj8Avo
-	k6PPEPzvZGTbguQfRnamP3J4oR3W4pmCd9+UcBHSDB/O8huKQzHzeMO13+bDFxMXTTFbOefKXn0
-	LYHekPL9Nm3lGdTktyMSOabbfALZWCm3/rM93rxsOxeArukJW4A==
-X-Received: by 2002:a05:6512:304a:b0:5c1:57b9:90d3 with SMTP id
- 2adb3069b0e04-5c1bc6d29ffmr10959812e87.1.1796032481283; Mon, 30 Nov 2026
- 01:54:41 -0800 (PST)
-Received: from 847330351114 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 30 Nov 2026 09:54:40 +0000
-From: Mohan Karthik <hi.mohankarthik@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzQyjGV/
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 69FEB1F00934;
+	Mon, 30 Nov 2026 10:11:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796033467;
+	bh=zAgG/+yspsokeAfWiv2bYM5arPE+3xOuj36WClXPxpI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YzQyjGV/d94RasbwJKgzxbULUjRFtkiFzfnjfA/6AhU9674Q0yv6Riqy/WsKzomR+
+	 L9tmzXwJtZQ8HzQd1oEsXE/UgrkWzFogqkheUQo7sXdI+wLF/BzrlakaXJUcrCBDO2
+	 KXvnac24OyXJh5z8T5KQ9FrUlN1WUY1DeRjAk4NZnVEeirh0W9iJLA87nxGz91EB5c
+	 hXNvE3aTm+t2QqUWcAF3DzOPqjo+O/lL3Fzc2rhWzWGl3zgtBqSNNdo04Ri9oSdcYi
+	 Kzy086/CmfrwygTjvE9uIx16GTyDLjzL3EdLLcvhv/z8d5Bge4udaeyg5cM3JJU1vX
+	 gJYK3nFNEHTGQ==
+Date: Mon, 30 Nov 2026 12:11:03 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
+Message-ID: <aw1Ltw6fvcuDX2sq@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
+ <20261128235808.2369970-29-jarkko@kernel.org>
+ <awzSm7-0rV-fR9bx@kernel.org>
+ <awzh6QL5y30wmTHr@kernel.org>
+ <aw0cgk4LT71qxZj1@kernel.org>
+ <aw0fSTHHo9vMYyEH@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -104,107 +90,158 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 30 Nov 2026 09:54:40 +0000
-X-Gm-Features: Aa3M54pS6sjgeWiucX7_ryylwzZ1Dk1xJQqrtmeDOCnUzGMid8tG5SWpPwC6aOE
-Message-ID: <CAGmQNxM7hEo3Ys+qO68sfKribLd6=tjPRoSBomuVpZnzU6fd3w@mail.gmail.com>
-Subject: [PATCH] fs/ntfs3: do not rewind readdir() when opened mid-stream
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw0fSTHHo9vMYyEH@kernel.org>
 
-From: Mohan Karthik <hi@mohankarthik.dev>
+On Mon, Nov 30, 2026 at 09:01:34AM +0200, Jarkko Sakkinen wrote:
+> On Mon, Nov 30, 2026 at 08:49:42AM +0200, Jarkko Sakkinen wrote:
+> > On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
+> > > On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
+> > > > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
+> > > > > Verify the userland_open() control object, namespace sharing,
+> > > > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
+> > > > > and userns_set_idmap() uAPI and security invariants across privileged,
+> > > > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
+> > > > > 
+> > > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> > > > 
+> > > > 
+> > > > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
+> > > > 
+> > > > 	$ make
+> > > > 	  make help                 Show this help
+> > > > 	  make list                 List available defconfigs
+> > > > 	  make download             Prime the download cache
+> > > > 	  make sdk                  Build and cache SDK toolchains
+> > > > 	  make configure            Force <BOARD> configuration
+> > > > 	  make savedefconfig        Save minimal <BOARD> defconfig
+> > > > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
+> > > > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
+> > > > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
+> > > > 	  make ssh                  Open an SSH session to <BOARD>
+> > > > 	  make burn                 Write existing image to DEVICE (does not build)
+> > > > 	  make clean                Remove build artifacts
+> > > > 	  make clean-sdk            Remove cached SDK toolchains
+> > > > 	  make lint                 Run linters
+> > > > 
+> > > > "userland" target builds a a hybrid ISO containing a bootc/composefs
+> > > > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
+> > > > and Podman. My kernel testing suite has developed into  a Silverblue'ish
+> > > > environment because I needed something like that for testing lockdown
+> > > > hibernate patches.
+> > > > 
+> > > > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
+> > > > BOARD=tpmdd_amd64" running the kselftest:
+> > > > 
+> > > > 	TAP version 13
+> > > > 	1..1
+> > > > 	kselftest: Running tests in userland
+> > > > 	# timeout set to 45
+> > > > 	# selftests: userland: test_smoke.sh
+> > > > 	# TAP version 13
+> > > > 	# 1..17
+> > > > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
+> > > > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
+> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
+> > > > 	# ok 5 UserlandUapiTest.test_create_flags
+> > > > 	# ok 6 UserlandUapiTest.test_get_nsfd
+> > > > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
+> > > > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
+> > > > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
+> > > > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
+> > > > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
+> > > > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
+> > > > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
+> > > > 	# ok 13 UserlandUapiTest.test_share_nsfd
+> > > > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
+> > > > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
+> > > > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
+> > > > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
+> > > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+> > > > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
+> > > > 	ok 1 selftests: userland: test_smoke.sh
+> > > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+> > > > 
+> > > > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
+> > > > 
+> > > > Generally I plan to make it model based stochastic test with seed
+> > > > printed at start so that failures can be replayed.
+> > > > 
+> > > > I've used model based testing lately very successfully in my Landstrip
+> > > > stateless parametric agent sandbox (compatible with Anthtropic's policy
+> > > > format): https://github.com/landstrip/landstrip
+> > > > 
+> > > > It feels like right way to go so that the syscall interface can be
+> > > > actually stressed.
+> > > 
+> > > It's also "crypto-ready" architecture. I.e. given that entities are
+> > > inspired by confidential computing workloads, there's a clean staging
+> > > phase, and that provides integration points for having cryptograhic
+> > > measurement, if that is ever wanted. Obviously, that would be still
+> > > non-trivial problem but architecture is doing best effort on helping
+> > > to resolve it.
+> > 
+> > This could be useful actually in lockdown-hibernate. It could have
+> > more zeroing host OS state mode as long as boostrap can decrypt
+> > the container after powering up back from S4.
+> > 
+> > Unconsidered idea, and partly off-topic but had to write this down
+> > as lockdown-hibernate is active review process.
+> > 
+> > I.e., possibly in addition to PCR 5 trampoline, it should have
+> > "container mode".
+> 
+> In container-S4-wakeup the same trampoline would be used but I'm
+> thinking could you only sign a critical portion of the RAM and
+> forget rest and wake up rest of the state from a container.
+> 
+> Might be a bad idea but highlights how important it would be for a
+> container abstraction to be relatively opaque object so that other
+> things like authentication and power management have also room for
+> consideration.
+> 
+> I think where the design is going wrong all the time is to consider this
+> as Linux namespaces feature while container is actually more like "soft
+> arch" and the feature that I've been doing can be imagined as "soft
+> kexec".
 
-Commit dffc7f2f177b ("fs/ntfs3: allow readdir() to finish after directory
-mutations without rewinddir()") stores (void *)ni->dir.version in
-file->private_data when ntfs_readdir() starts at pos == 0, and rewinds
-ctx->pos to 3 at pos >= eod if file->private_data no longer matches
-ni->dir.version.
+I have now rudimentary model-based test. Initially it just generates a
+test case per category but before I push this I'll make it generate a
+bunch of test cases per category; each randomized per run.
 
-This assumes the same struct file began enumeration at pos == 0.
-However, nfsd_readdir_open() opens a fresh struct file (with
-file->private_data == NULL) per NFS READDIR/READDIRPLUS RPC and seeks
-to the client's resume cookie via vfs_llseek(..., SEEK_SET).  On
-continuation RPCs (cookie > 0), ntfs_readdir() skips the if (!pos)
-initialization and leaves file->private_data as NULL.  When
-nfsd_readdir_next() calls iterate_dir() again at pos >= eod to probe
-for EOF on any directory with ni->dir.version != 0, NULL mismatches
-(void *)ni->dir.version and ntfs_readdir() spuriously rewinds to
-pos = 3.  Over NFSv3/NFSv4, this produces 2x-3x duplicate directory
-entries or readdir loop aborts, breaking strict clients such as restic.
+I also pixel-perfected Cells-emulator quite a lot and it is much more
+comparable than the one in this patch set. These obviously exercise
+also kselftest/cells/userland stack. The test is now in fact in good
+shape enough that it would be easy to to make it even cross patch
+set compatible.
 
-Encode the saved version with bit 0 set via ntfs_dir_ver_cookie() so
-every recorded version, including 0, is non-NULL, and treat
-!file->private_data at pos >= eod as an unmodified/mid-stream walk
-that returns 0 without rewinding.  Callers that start at pos == 0 or
-call rewinddir() (such as opendir()/unlink() loops in bonnie++) still
-record a non-NULL cookie and rewind across mutations as before, while
-mid-stream nfsd_readdir() and seekdir()/lseek() callers finish cleanly.
+Example output:
 
-Reproducer: export an ntfs3 directory over NFSv3/NFSv4, create enough
-entries that enumeration spans multiple READDIR RPCs (making
-ni->dir.version non-zero), and read the directory from an NFS client;
-or locally open that directory, lseek() to a non-zero dirent d_off,
-and read with getdents64() until EOF.
+	TAP version 13
+	1..1
+	# timeout set to 120
+	# selftests: userland: test_smoke.sh
+	# TAP version 13
+	# 1..6
+	# # seed 0xdeac25bb4153280d (replay: USERLAND_SEED=0xdeac25bb4153280d)
+	# ok 1 reproduce 
+	# ok 2 lifecycle 
+	# ok 3 idmap 
+	# ok 4 mounts 
+	# ok 5 cells 
+	# # landlock: Landlock not enabled
+	# ok 6 landlock # SKIP
+	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+	# # Totals: pass:5 fail:0 xfail:0 xpass:0 skip:1 error:0
+	ok 1 selftests: userland: test_smoke.sh
+	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
 
-Fixes: dffc7f2f177b ("fs/ntfs3: allow readdir() to finish after
-directory mutations without rewinddir()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mohan Karthik <hi@mohankarthik.dev>
----
- fs/ntfs3/dir.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+Yep, it's again landlock ;-)
 
-diff --git a/fs/ntfs3/dir.c b/fs/ntfs3/dir.c
-index 7ee1a5d..e8b65fb 100644
---- a/fs/ntfs3/dir.c
-+++ b/fs/ntfs3/dir.c
-@@ -448,6 +448,16 @@ static int ntfs_read_hdr(struct ntfs_sb_info
-*sbi, struct ntfs_inode *ni,
- 	}
- }
-
-+/*
-+ * Tag dir.version with bit 0 set so any saved version (including 0) is
-+ * non-NULL; NULL means ntfs_readdir() never started at pos == 0 on this
-+ * struct file (e.g. seekdir() or nfsd_readdir() resuming mid-stream).
-+ */
-+static inline void *ntfs_dir_ver_cookie(size_t ver)
-+{
-+	return (void *)(((unsigned long)ver << 1) | 1UL);
-+}
-+
- /*
-  * ntfs_readdir - file_operations::iterate_shared
-  *
-@@ -479,12 +489,14 @@ static int ntfs_readdir(struct file *file,
-struct dir_context *ctx)
- 		 * ni->dir.version increments each directory change.
- 		 * Save the initial value of ni->dir.version.
- 		 */
--		file->private_data = (void *)ni->dir.version;
-+		file->private_data = ntfs_dir_ver_cookie(ni->dir.version);
- 	}
-
- 	if (pos >= eod) {
--		if (file->private_data == (void *)ni->dir.version) {
--			/* No changes since first readdir. */
-+		void *cookie = ntfs_dir_ver_cookie(ni->dir.version);
-+
-+		if (!file->private_data || file->private_data == cookie) {
-+			/* Unchanged or opened mid-stream. */
- 			return 0;
- 		}
-
-@@ -521,7 +533,7 @@ static int ntfs_readdir(struct file *file, struct
-dir_context *ctx)
- 		 * https://web.archive.org/web/20220122122948/https:/support.apple.com/kb/TA21420?locale=en_US
- 		 */
- 		ctx->pos = pos = 3;
--		file->private_data = (void *)ni->dir.version;
-+		file->private_data = cookie;
- 	}
-
- 	if (!dir_emit_dots(file, ctx))
--- 
-2.54.0
+Br, Jarkko
