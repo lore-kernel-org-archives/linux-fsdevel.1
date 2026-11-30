@@ -1,93 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079917;
-	b=BKaCyRUo+U4nwwod2dkL90+1IAFKM36rKfS+Umx/t9T/2PnDhx30+jVbtO5E3N25cfIh
-	 oOIIJ0MmPIZN5cGnjImWH7M307uW3x9eTMokmaNZrbI4x+7UJJ6lhD4lrIuPFI3IUs5jq
-	 Bu44zrW7X1KLmI8IE+Wf8N3exHrElRRkiPBgotxlJm+3VFg3wB9nDywkJJmDYK5QacdE8
-	 7I1vRu0bLek3cqeg6Oz/tcfJ6Cn3EAcRu53w+T25Q0aRUPOXDveP1SInROPTmzA23gmAu
-	 qjPIMLeYF3E5ARqpUlT4hhRcUgViIi4bT/pPpfAH/Tv80vLibvFg5kCYjhtYEmilIdA==
+	t=1796079924;
+	b=l/yTvsgUPZYiXgo9F8NkO1hZ2m2Em1coufT8DtUflyREBfwc09bsqhij7+aH0tRUXYzf
+	 thyaZ6L7VvBXXjD5yVrz+/rxbrn500d3qD8/HgB4wdCwEJ82+yuEfzjZCNdBbflqr8rtb
+	 uiJ3Ffpd6Uo0njofyzp4mHl7IIc6uQkaAFTu6OozG5VlD6QQ3Ub8HQQ3eII4U7ERxLAjT
+	 KKbRjBqB3dUBDttjGVlSierTALbURF3hG/Zoq0/5ZO5+e3dOluYeEqiCNu8P4/rkPLpnR
+	 SUwDRcVNIuHtTniFbQ1tKjcppeZYaVodxwtJqbX/kv5QsrUeuHQnpUuZAZUMLOvlgAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079917;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted:Content-Type;
-	bh=BG2GnYZnfc6+M80EpRrsLCneoX1zIIavm7gj1W6ofrQ=;
-	b=pzcUeoy8SuTk0+pp2BEo2WeBqJNdQueak5/3U9sDYlcL3HcddO745DYeYL0tvcUntaKs
-	 Rw5QcV/LjMdzKgY44B+53lwYyw3faOhRxsFwRtLnR7zpxAs6q4KoCgBpSGNQpq/kdjD3l
-	 7jwEgCVd1KVyHdyFUUDUdcPmyEDnv3GhropS14O9xamdqH4QCVOAfEZ8PmiI8sORWfWX1
-	 hfWwxVoYHY2QpobBKU7mtcqbW8ppHLMAXwzVzdpMaL2k64dCtLTpMvVKfIpUPh1Raz9gh
-	 T82ytPHOQ7rSKTwyeKaXWinrQCGpzfdcom84zFaFK+/V3670frgSfb7GbjN1MW4FniA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079924;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:
+	 References:In-Reply-To;
+	bh=8e1xWTlEg4W3kq7Qcea55rx8JiARuOkXGQlFzp6tNyk=;
+	b=vr+SDctGdptwwbIANBLoZWcPuMbUjvVZ1MXAliRuqxkRsJiAzlJxQM1CIit+DuMzUjnS
+	 ctJbY9NpsPc4IGT0osENcCPkqBL4oNlH0aoV2rVE46v3PwwLDn1NVScb5CSMEYT20kbnK
+	 PFGYM+dQn1Lotl6J7f/rPpAAkruygCbwQSdPa9IEf12uLMobewk0Y7tsKZgcHKIha8FnL
+	 +TuakINVHWNRb5zN4L68twMoP40q5vHQktCft2O3Hpxx/Tc1BiVmpwwsVSgVzaYsfflU3
+	 CAz4FEnYjGK0cV2Iur4MKOcRWJyfZHDvy86tBIIXsKJr6XeTk/aAvr0QtBpIVIX76/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b="H/ac1HsC";
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b="eQd/ZwU0";
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APgpPzIw;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D2C606A329
-	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 23:05:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D2C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E004606A330
+	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 23:05:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E004606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=H/ac1HsC;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=eQd/ZwU0
-DKIM-Signature: a=rsa-sha256; b=H/ac1HsC+OVqadsatbGQTMg8fxOfaF+R4dfKZDghg2fDvuv1b1/dblHG8HJfLmKw9Ka4kPs4+0+tyqz1Cc/NVYwC9Wk8Fz8kBKsQOgjBQxPbKMoJGqwk4eFQzA+0JKg5Ih8Oht1aDKOVZ/DzfZm6LbVUUvVd1n9qiLVTNvEcJMJi4C+4wjNS1MU9FbV5SS7ZtZN5usTrbhrOBhuCfH6FPIOjKm7qE2RU8cizPGDAc3Z5Lmo9586/clOLVM7g8lciaTrj9ngz5CjFfS9mC9WXkKB2p8iF6KNJ3aNEXECQ1ZgIA1EJFwm/fJvF2GYwAhZR6Oxt+kdKDxnzaZm45oXp+w==; s=purelymail3; d=atomlin.com; v=1; bh=ZpRZ1pNxD+PJm9+5A1rscWLY9l1BondQsNcSVyZZtRo=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=eQd/ZwU0qRZOn+0/z2/xWRFpvhFRHPrIZdFNujqSXLi7Re8bO8j/YYOMWx69hx9aMh+WbwsBgU8BhKJ4KSSTZTu6wSsh8M/yR97qUiQ55fBzm2Tx7vnMwPAZO1b1P3SVJC9JH6UsBllArEWE5n1zK/OV2bqABOpuOJVK4c06Rj7gnjUy54dCKtvADAHdTlH0bwOokM3/vWP/LVUkRWru6S5IwYlnTgNL3ADZs0NOqmDtOTvbCmCPOwQY6CpK5y9rof22yrFTeaItkDHaWCra9CAdza9Xd+0AdZq1tDwuVT/I6NQgKM5x1fxI+IUtu/LauU8Dj56ss4U/xM7o56IeTw==; s=purelymail3; d=purelymail.com; v=1; bh=ZpRZ1pNxD+PJm9+5A1rscWLY9l1BondQsNcSVyZZtRo=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-fsdevel@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 309984621;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 30 Nov 2026 23:03:44 +0000 (UTC)
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: axboe@kernel.dk,
-	tglx@kernel.org,
-	aacraid@microsemi.com,
-	James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org,
-	frederic@kernel.org,
-	bigeasy@linutronix.de,
-	gmaglione@redhat.com,
-	vgoyal@redhat.com,
-	stefanha@redhat.com,
-	miklos@szeredi.hu
-Cc: atomlin@atomlin.com,
-	dwagner@suse.de,
-	eperezma@redhat.com,
-	tom.leiming@gmail.com,
-	ionut.nechita@windriver.com,
-	corbet@lwn.net,
-	vincent.guittot@linaro.org,
-	mingo@redhat.com,
-	peterz@infradead.org,
-	radu@rendec.net,
-	akpm@linux-foundation.org,
-	steve@abita.co,
-	sean@ashe.io,
-	chjohnst@gmail.com,
-	neelx@suse.com,
-	mproche@gmail.com,
-	nick.lange@gmail.com,
-	marco.crivellari@suse.com,
-	rishil1999@outlook.com,
-	linux-doc@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	fuse-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v18 7/9] genirq/affinity: Restrict managed IRQ affinity to housekeeping CPUs
-Date: Mon, 30 Nov 2026 18:03:38 -0500
-Message-ID: <20261130230343.377682-2-atomlin@atomlin.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261130212830.373057-1-atomlin@atomlin.com>
-References: <20261130212830.373057-1-atomlin@atomlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APgpPzIw
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so6028780f8f.0
+        for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 15:05:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796079923; x=1796684723; darn=vger.kernel.org;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=8e1xWTlEg4W3kq7Qcea55rx8JiARuOkXGQlFzp6tNyk=;
+        b=APgpPzIwc9lymnSAhYbegyrSSHYkBKh9HmAgHdfGNoQydZsZz+KoSnk0TysfSqNyjX
+         klESfG2i8zav7uk8yyhYlTLCJxcRW2sIXdzLAqrWgRTKJaRRWK3/cZVA5W1Jx2Qb8oDD
+         pyth8l1IM5nk0b0vGA+zULScD3PxMMlFqGvAvC8cvKeKZLKSFcnS14vCNcElV/FlihQ5
+         T8Swjglb3kLbuyVvkwsgpb09Q326pLlMuIZDMFT9+b014A+q+b2l8CfQIag97/0fD11P
+         7qQcfX/B57UBF9zWgkaYhBB8uA+Z8G/RC6NzNdvnxXj6Xsxgvf5+0b5H00ec2n3hy2jf
+         qb1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796079923; x=1796684723;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8e1xWTlEg4W3kq7Qcea55rx8JiARuOkXGQlFzp6tNyk=;
+        b=Bp+kRZPEKFwNbGTdVbmyNmfOEQWeU1fGFgVHsEyFN3YRsLBKlE06dvDCtEhyFr7Up8
+         RoHMh9+bndluXA/N4nSEJYTJIcQgq1+P2PQ0vNih3t1G/RZwb036s/1Gd93AcyrePeg6
+         nCr0kULlE77B25Pl1CClRPHrcVDatwPuaYJxu2o4PyhsKciKB4QV2anS0KxJ8q3PVXrD
+         CtEMHyTnhknWdqsQWhkcDsjhtLg7FKMmfssjwgqP98EtxxOJz8qWxJgGCJs/L7dlhLkS
+         vP6Z9xaRDIUl1EDg4UJmVtdrutwq2KdfSiLq2zsYKVW7DONyqODymJmdRaKi66iF6PAe
+         Ws2w==
+X-Forwarded-Encrypted: i=1; AL+hErHNLQ5gvCwlJb4EsFg7vtYCy1cudPWqy/ZQS0tbsofbyc1Fe/tCrHbJiG0PZvEFnOZFbslw01FmugStdOXo@vger.kernel.org
+X-Gm-Message-State: APuU4Z+2Msiq9YFOrP/Jxo+2dQTQXF21/M07BhIp4pYHlyInrqj60+aI
+	g+gdU2+ERSA4zTdUoRMlXYmbrrI7/ZlTBcx7DlSD5mUA/YlQKsFYOJHn
+X-Gm-Gg: AZFdTZdPKPBrS2yxR/moYfb84kKfUCNKV3YEXDwdQGu2/mSsHfzQJx5dySUFF/jvgiP
+	hKKpk4kZMF6p4pvtJqcPIavmUhb0LpRRfrNmR+ygVOw42AAE3L+Wa5NCNPUJQMHnJfVl58rGX5p
+	oW06vZhXB+cJb8qw65kqEnzA+bNSq79l4SV+yfdLk9SYX/oD/LA/dLxPtNNLfj0wFw6x/gpNUfr
+	WuUNucp9uAfn1/BBy/R+JC8kR03uap6Ll/loOXZGjvcVhnE676K4s0RPO37aIu2VB2ebCWUBk5g
+	5YV6qvQrnfFGITS+9t+yjuPaW9oOuYq4qFm/khgOymXwVVaZ2zog4Maf956HtepT3bjMB+eYHZn
+	9i7RLwW5wDdkr612h7eoiTe1m/1yvygboh09LGexOspB5UhV3BQW8b2JVRvmBP7njiRgedAgc2v
+	SfrFQxXhAQhGlIRgaQowvaMHY4AKXY7mr0V+kFgkjJD3zDL3lqGMA7KOhn0HoSe9cfvYoZRC7Lr
+	TcEWrWsArJeWRG4BqC4ok/SIGmpV2ayqqZ9zN/huavQUDICCflOh3L+x1ClgmQZEkljnz1jNnNQ
+	c2AcMq/Box5ABS81brVKrvZu1g==
+X-Received: by 2002:a05:6000:2886:b0:4af:9172:3238 with SMTP id ffacd0b85a97d-4af917234abmr66925301f8f.43.1796079922666;
+        Mon, 30 Nov 2026 15:05:22 -0800 (PST)
+Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67f281sm64217562f8f.22.2026.11.30.15.05.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 15:05:21 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -96,146 +86,255 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=32fe4cacfd6502b9f1573240d1121a46ffe0bc047f8b98fa581cbfd9df21;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Tue, 01 Dec 2026 00:05:17 +0100
+Message-Id: <DN8X6ZGF78ZH.1OHQO5COG7NC7@gmail.com>
+To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
+ <koray.fra@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
+ <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
+ <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
+ <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
+ Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
+ Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
+ <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
+ <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
+From: "koraynilay" <koray.fra@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261129024233.2361718-1-koray.fra@gmail.com>
+ <20261129024233.2361718-3-koray.fra@gmail.com>
+ <CAOQ4uxi_c-8Yu=X2xGow-Z0pnT0z5Qg6ioGg+hJtiz+jVakG8Q@mail.gmail.com>
+ <DN80U8EGA94O.3CSQDV5GXEV75@gmail.com>
+ <CAOQ4uxhb3bfsctKMtNZMEx35ofBw6rzsLP8SiX27TroscuQeTw@mail.gmail.com>
+ <DN8I9NR5BOCA.2HY15ESL5G31P@gmail.com>
+ <DN8IDPJTPASJ.26LBOB3ISEKXT@gmail.com>
+ <CAOQ4uxjaUDL3psCOP0Lekrr-RoLL1j3g15OZNUWPaZ0EAo_YbQ@mail.gmail.com>
+ <DN8PW80456E4.2VGKHJYNQRGJX@gmail.com>
+ <CAOQ4uxg-WYz6zu8LZbVrgBfS7rJx0hMeX9tZkLQ=WnYznjfOkA@mail.gmail.com>
+ <DN8V29K4KGG4.DIS2Z9VGT34B@gmail.com>
+ <CAOQ4uxjjRWmUuSVP8fx3H+=QBY_x789eXBg1N8EotJF8_V-dSQ@mail.gmail.com>
+In-Reply-To: <CAOQ4uxjjRWmUuSVP8fx3H+=QBY_x789eXBg1N8EotJF8_V-dSQ@mail.gmail.com>
+
+--32fe4cacfd6502b9f1573240d1121a46ffe0bc047f8b98fa581cbfd9df21
 Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 Content-Type: text/plain; charset=UTF-8
 
-At present, the managed interrupt spreading algorithm distributes vectors
-across all available CPUs within a given node or system. On systems
-employing CPU isolation (e.g. "isolcpus=3Dmanaged_irq"), this behaviour
-defeats the primary purpose of isolation by routing hardware interrupts
-(such as NVMe completion queues) directly to isolated cores.
+On Mon Nov 30, 2026 at 11:54 PM CET, Amir Goldstein wrote:
+> On Mon, Nov 30, 2026 at 10:25=E2=80=AFPM koraynilay <koray.fra@gmail.com>=
+ wrote:
+>>
+> ...
+>
+>> > This is exactly what I was looking for.
+>> > PROJID is only singled out in one place (here) when defining the macro
+>> > and a comment above the macro explains why.
+>> > From this point on the macro describes a trait, which has a very clear
+>> > meaning, without mentioning any specific flag.
+>> >
+>> > Good job, bot ;)
+>>
+>> Yes, though, when trying to change the current code to use it, I'm not
+>> liking the name too much, since it seems like it's a subset of
+>> FS_XFLAGS_FSXATTR_MASK, while it's actually not, since
+>> FS_XFLAGS_FSXATTR_MASK does not include PROJID.
+>>
+>
+> IDK, you can try _[GS]ET_MASK
+> it's a more accurate description.
 
-Update irq_create_affinity_masks() to respect the housekeeping CPU mask.
-By passing the HK_TYPE_MANAGED_IRQ mask directly to the topological
-distribution function (group_mask_cpus_evenly()), we ensure that managed
-interrupts are kept strictly off isolated CPUs.
+Right, I'll with that as well.
 
-This patch additionally addresses the architectural constraints of
-restricted vector distribution:
+>> >> Also, could we change FS_XFLAGS_FSXATTR_MASK to FS_XFLAGS_FSXATTR? (a=
+nd
+>> >> so also FS_XFLAGS_FSXATTR_RW)
+>> >
+>> > This reduces readability considerably IMO.
+>> > There needs to be a clear separation between the
+>> > flag macros and the flag collection macros (traits if you will).
+>>
+>> Hmm, fair, I proposed this change because the names are getting a bit
+>> long and formatting the code is harder, also they have FLAG*S* that can
+>> indicate it's a collection, but that's easily missable (and indeed, I
+>> can never remember if it's FS_XFLAG_MASK or FS_XFLAGS_MASK, one more
+>> reason removing the _MASK may be beneficial, at least to me lol).
+>>
+>> >> And I'd also change FS_FILE_ATTR_XFLAGS_MASK to maybe only
+>> >> FS_FILE_ATTR_MASK, so it's not too long.
+>> >
+>> > Losing the FS_XFLAGS_ prefix is not good IMO.
+>> > I did want to offer a change to FS_XFLAGS_FILEATTR_MASK
+>> > to be consistent with the rest of the collection/trait macros.
+>>
+>> Hmm, right, FS_XFLAGS_FILEATTR_MASK does indeed look better, though it
+>> is getting a bit hard to distinguish between them when they have such a
+>> long prefix.
+>>
+>> FS_*_FL are easier to read.
+>> Actually, could we maybe do something like FSX_ as prefix, if the FS_
+>> prefix is not that important?
+>
+> It's not that important, but..
+>
+>>
+>> FSX_IMMUTABLE
+>
+> This is in the uapi and changing them in kernel will be a lot of churn
 
-    1.  Vector limits and multi-set scaling
+Yeah, I remembered that after sending the email lol.
 
-        Updated irq_calc_affinity_vectors() to bound the maximum number
-        of allocated vectors to the weight of the housekeeping mask for
-        single-set drivers. For drivers providing a calc_sets()
-        callback, vector calculations continue to scale with the
-        driver's requested set sizes (maxvec - resv), preventing
-        unnecessary queue contention across distinct functional sets
-        while irq_create_affinity_masks() guarantees that all allocated
-        vectors remain strictly restricted to housekeeping CPUs.
+>> FSX_PROJID
+>>
+>> FSX_RDONLY_MASK
+>> FSX_FSXATTR_MASK
+>> FSX_FILEATTR_MASK
+>
+> Those are fine by me
 
-    2.  Multi-set alignment and leak prevention
+Nice, then I'll switch to them if the patch wouldn't be too large.
 
-        When isolation constraints result in fewer available masks than
-        requested vectors for a given set, the remaining vector slots
-        wrap across the generated housekeeping masks. This preserves the
-        per-set vector offset alignment while keeping each excess vector
-        scoped to a single housekeeping group rather than falling back
-        to irq_default_affinity or overwriting all housekeeping queue
-        mappings with the full mask.
+>>
+>> or if FS_ is important:
+>>
+>> FS_FSX_IMMUTABLE
+>> FS_FSX_PROJID
+>
+> Those not for same reason
+>
+>>
+>> FS_FSX_RDONLY_MASK
+>> FS_FSX_FSXATTR_MASK
+>> FS_FSX_FILEATTR_MASK
+>
+> Those fine
+>
+>>
+>> or maybe?
+>>
+>> FS_XFL_IMMUTABLE
+>> FS_XFL_PROJID
+>>
+>> FS_XFL_RDONLY_MASK
+>> FS_XFL_FSXATTR_MASK
+>> FS_XFL_FILEATTR_MASK
+>
+> Those are worse than all of the above IMO
+>
+>>
+>> or something else that is shorter, idk.
+>>
+>> >>
+>> >> And at this point, we should consider all _MASKs to be frozen and onl=
+y
+>> >> expand FS_FILE_ATTR_MASK, with the exception of converterd FS_*_FL
+>> >> flags.
+>> >
+>> > This is something that we can definitely document as a guideline -
+>> > use the latest v1 syscall uapi for new flags, with the exception of
+>> > xflags for existing FS_*_FL flags.
+>>
+>> Yes.
+>>
+>> > However, a filesystem can only report a new flag after it has opted in=
+to
+>> > masks,
+>>
+>> Report as RW or as RO?
+>>
+>> Since for RO reporting it doesn't need to, it just needs to do that for
+>> get (and actually, only for the wanted xflag, it probably doesn't even
+>> need to report all its xflags in rw/ro masks apart from e.g. MAYSHARE...
+>> or maybe not even in the masks, since on the set path vfs treats it as a
+>> "legacy RMW"/VER0 filesystem).
+>>
+>
+> Whatever guideline you write - if it makes sense its good,
 
-    3.  Minimum vector safety net
+Fair.
 
-        To prevent fatal -ENOSPC device probe aborts on heavily isolated
-        systems (where the housekeeping CPU count might be lower than a
-        device's structural minimum), the final vector calculation is
-        safeguarded to never drop below minvec. Queues will safely share
-        the available housekeeping CPUs instead of failing the probe.
+>> > so if a new flag requires converting many filesystems,
+>> > it may not be realistic to maintain the freeze rule.
+>> >
+>> > Hopefully, the work on the may-share flag came just at the right time
+>> > to allow for the ro_mask exception, so observing the guideline for
+>> > new read-only flags seems doable.
+>>
+>> Yes, MAYSHARE for testing read-only, BTIME for testing read-write (and
+>> read-only).
+>>
+>> >
+>> >>
+>> >> so:
+>> >>
+>> >> FS_XFLAGS_FSXATTR would have the ones that are in right now + all new
+>> >> FS_*_FL converted ones (same for RDONLY and COMMON, etc)
+>> >>
+>> >> FS_FILE_ATTR_MASK would have all FS_XFLAGS_FSXATTR + all new ones
+>> >> (MAYSHARE, BTIME, ...).
+>> >>
+>> >
+>> > Yes, it sounds like we are converging :)
+>>
+>> Yes, though that has been my thinking since the first time I wrote
+>> "FS_FILE_ATTR_MASK" for the ptime patch :D
+>>
+>
+> Yeh this is a tough one
+> and this is before the patch set got review from a wider audience...
+> I praise your perseverance.
 
-    4.  Zero overhead
+I really just want ptime or settable btime, lmao.
 
-        The housekeeping mask is conditionally assigned via a direct
-        pointer, completely avoiding temporary mask allocations (e.g.
-        alloc_cpumask_var) and bitwise operations when CPU isolation is
-        disabled. This guarantees zero performance or memory overhead
-        for standard configurations.
+>
+>> >> > Isn't PROJID in FS_XFLAGS_FILE_ATTR_MASK, but not in
+>> >> > FS_XFLAGS_FSXATTR_MASK?
+>> >> > Is there more to it than that?
+>> >>
+>> >> Currently it's set like this, and there shouldn't be anything more to
+>> >> it.
+>> >>
+>> >
+>> > Nice. Looking forward to v4.
+>> > I hope I have some time to rest before, but probably not :)
+>>
+>> I should take >=3D 1 breaks too instead of working on this when I'm not
+>> doing other stuff, but I already know I won't :)
+>>
+>
+> Maybe if there is AI outage you can rest :D
 
-Tested-by: Ionut Nechita <ionut.nechita@windriver.com>
-Acked-by: Frederic Weisbecker <frederic@kernel.org>
-Acked-by: Marco Crivellari <marco.crivellari@suse.com>
-Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
----
- kernel/irq/affinity.c | 28 +++++++++++++++++++++-------
- 1 file changed, 21 insertions(+), 7 deletions(-)
+I actually finished my normal tokens and using some API credits I got
+for free right now, so maybe I'll take it as an excuse :)
 
-diff --git a/kernel/irq/affinity.c b/kernel/irq/affinity.c
-index 78f2418a8925..27d86b837f9d 100644
---- a/kernel/irq/affinity.c
-+++ b/kernel/irq/affinity.c
-@@ -8,6 +8,7 @@
- #include <linux/slab.h>
- #include <linux/cpu.h>
- #include <linux/group_cpus.h>
-+#include <linux/sched/isolation.h>
-=20
- static void default_calc_sets(struct irq_affinity *affd, unsigned int affv=
-ecs)
- {
-@@ -25,8 +26,10 @@ static void default_calc_sets(struct irq_affinity *affd,=
- unsigned int affvecs)
- struct irq_affinity_desc *
- irq_create_affinity_masks(unsigned int nvecs, struct irq_affinity *affd)
- {
--=09unsigned int affvecs, curvec, usedvecs, i;
-+=09unsigned int affvecs, curvec, usedvecs, i, j;
- =09struct irq_affinity_desc *masks =3D NULL;
-+=09const struct cpumask *hk_mask =3D housekeeping_cpumask(HK_TYPE_MANAGED_=
-IRQ);
-+=09bool hk_enabled =3D housekeeping_enabled(HK_TYPE_MANAGED_IRQ);
-=20
- =09/*
- =09 * Determine the number of vectors which need interrupt affinities
-@@ -70,19 +73,28 @@ irq_create_affinity_masks(unsigned int nvecs, struct ir=
-q_affinity *affd)
- =09 */
- =09for (i =3D 0, usedvecs =3D 0; i < affd->nr_sets; i++) {
- =09=09unsigned int nr_masks, this_vecs =3D affd->set_size[i];
--=09=09struct cpumask *result =3D group_cpus_evenly(this_vecs, &nr_masks);
-+=09=09struct cpumask *result;
-+=09=09const struct cpumask *mask;
-=20
-+=09=09if (hk_enabled)
-+=09=09=09mask =3D hk_mask;
-+=09=09else
-+=09=09=09mask =3D cpu_possible_mask;
-+
-+=09=09result =3D group_mask_cpus_evenly(this_vecs, mask,
-+=09=09=09=09=09=09&nr_masks);
- =09=09if (!result) {
- =09=09=09kfree(masks);
- =09=09=09return NULL;
- =09=09}
-+=09=09for (j =3D 0; j < this_vecs; j++)
-+=09=09=09cpumask_copy(&masks[curvec + j].mask,
-+=09=09=09=09     &result[j % nr_masks]);
-=20
--=09=09for (int j =3D 0; j < nr_masks; j++)
--=09=09=09cpumask_copy(&masks[curvec + j].mask, &result[j]);
- =09=09kfree(result);
-=20
--=09=09curvec +=3D nr_masks;
--=09=09usedvecs +=3D nr_masks;
-+=09=09curvec +=3D this_vecs;
-+=09=09usedvecs +=3D this_vecs;
- =09}
-=20
- =09/* Fill out vectors at the end that don't need affinity */
-@@ -117,8 +129,10 @@ unsigned int irq_calc_affinity_vectors(unsigned int mi=
-nvec, unsigned int maxvec,
-=20
- =09if (affd->calc_sets)
- =09=09set_vecs =3D maxvec - resv;
-+=09else if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ))
-+=09=09set_vecs =3D cpumask_weight(housekeeping_cpumask(HK_TYPE_MANAGED_IRQ=
-));
- =09else
- =09=09set_vecs =3D cpumask_weight(cpu_possible_mask);
-=20
--=09return resv + min(set_vecs, maxvec - resv);
-+=09return max(minvec, resv + min(set_vecs, maxvec - resv));
- }
---=20
-2.55.0
+Thanks,
+koraynilay
 
+> Thanks,
+> Amir.
+
+
+
+--32fe4cacfd6502b9f1573240d1121a46ffe0bc047f8b98fa581cbfd9df21
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaw4BLQAKCRDmj22qf5IG
+XGNAAP9cipNNRkl3b/wt+ge30TBRtIK5YY3b3z4HCKmRWC8WTAD/UvanMWjh+T/4
+XSm+6I9afpFy5E8Q14Ai7nGOOWZkrg4=
+=bPVy
+-----END PGP SIGNATURE-----
+
+--32fe4cacfd6502b9f1573240d1121a46ffe0bc047f8b98fa581cbfd9df21--
