@@ -1,112 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046945;
-	b=O8l/NMgNLHa3k+GPZhUHJkgZtPkyMC9yh0MU/eJ/v/acdf28amIgis5iPDhFGD2DOwLO
-	 LEqS6XnbGXz9uAID05NPHVS/HTITOEBrdxcn13gMJaQaNhO3qr7oeNdWOJo+BuOZAAebl
-	 WmYFKBz0gAaLOUNu4DqbC5Oe74QYmeIpp+QL2sSqLuljSTJdWQ7FVLxfXgbAHVz+8X4Yr
-	 etrEjGTgg8WlSr4Snrb4aXDhofQQCdX+lGodso+1cHmW5vi1fpE6SdiYJSyliDpEljHM/
-	 I3vgne8j1ST2gmHVOZs33S72NOgxZVsobUfibKph9v/Ny5YVEyS7YcQ5w15zjBTEe6g==
+	t=1796047384;
+	b=AZOE/XOWPpKrAnu6cOpvwevPjZSvWRYHoOaZbBU4ihS91r8nNXB+JhP2KZYnGPcT6m0s
+	 EfX8MADEozs2NXwX1tNo7lngBo5eb2eq0NCaABSomN3GoT+st7zAdQHrkcM336aaM/9zi
+	 9I0lBCtubRRD24hs8bHJQzU0Vx03IRPPMM16a4G9sz9L21Cf87grXjdNnA9Z3t1ibwjnh
+	 ZrgpCOLKpvk/AG+cqx+YOPx6xJh+UcbAjkkjAOpsqxIZO4vGJR4757/UQumquvlTWcIjd
+	 YhoLG028lCPXE5QQnMUpVUkj9BK8v7nlt7QKBwjVpVuivXeV9vpSkucxpJ59adZSXRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046945;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
-	b=atIVGaD90tQCUIvXzc1OXANGV45P6HcPiPoR+PpP+ehf6CcXifP4KJZgxXaB7w9A4W0K
-	 xaOWmDWIsOScoo+7qLPeRK72TInC+gd1fzaJ9hsV1tev86IDBqV5kGGdtW7Y60iPtVhs9
-	 nrkESuuKRhcUBJHLf9aOs+YXCTQ3ZNyT/2TVYn5RtSp+OWKAbghp41hlGwcGL79zWmlJ0
-	 8sLS9JOrHOF3KjEzbruFBMMtPbpR/aBDS7ttP/nLwc5321vjKD4cK/0R1a4QjYNJ7G2nU
-	 35xeEA5aZPB36hn3WHvGkUpsf/GVVbYO5/nVDTCWGctTJBg6ovl0w4aqMulJ0ocdORA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047384;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=eD/z512KJFkMdwLb1AtuS/dZaxt/Oxg7ARIUduFvD9M=;
+	b=4nMPVuIq6Lw8jdnnj0ws4oYaLjQLOaBpYEDDyyuzHW+w4A1AQa52imlfCrFazuNJglkA
+	 9xayAL4tb3eqeq9Ytj7E+Wpvs3PWeJsg2cgh33Y8XzygmvAOPit0ljWDZqFKzL762MPUq
+	 vrLZvTuoCsyRy+37bPaaYYC0K8Qwqfe2KZoVc7FxVUZDVb7NA3QxbDegCZR8wXwR/k9Yx
+	 Pj7B/i1Sl9HruzYIw1PFGv9uc0WZDM4qjbbmMmU0v1wheDESzIdxkMIgKC57IAMjwGynL
+	 5XIuk47oF/nHAaIqw6HtJNS0e9j2tB6AWnNxCSg7/GhHwl7xHwuh8oa3mSiraw9PDFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=j6Phc9ld;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=hKlKhec4;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ns65GQRc;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=u4v691iw;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnM6XU7n;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEA8606A31C;
-	Mon, 30 Nov 2026 13:55:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFEA8606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1009606A320;
+	Mon, 30 Nov 2026 14:03:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=j6Phc9ld;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=hKlKhec4;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ns65GQRc;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=u4v691iw
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id D036C22856;
-	Mon, 30 Nov 2026 13:55:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796046943; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
-	b=j6Phc9ldfy1hHNOO3qZXkSA0XPf/KqOUvKnDcCptPNOH4m4e826WAHJofVfMPr5EtGH4ez
-	ooCC0zljzzxjoiSUl81ocJGiCoqrXNvXK+EKzr5k8VmXbsm1pM27/84UbFSq/xiBUFQUPe
-	OPg8vJ9ZMxNh8O3YkXubfvzi3NrWNP8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796046943;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
-	b=hKlKhec4udbNVrC5aryc4a6FxbULQ5aR5/rnDH1sSZk5TMeYqgdv9nosRUqfC/KyDktz9P
-	gCGyqxMw8kfZcwCQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796046941; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
-	b=ns65GQRcLFyWuX8qrEzSauh5wkBOcFu1/kJyihLPLcSQYgXG9AdcmxVbzhDIhEXu8meJzP
-	G7WYw1qTAnwC3g4rjoBJMoxFs2aiBrpIs2pVAsSOGAILjCLeOpHkOLCHdCw387U8hoEdw9
-	8+l52C2nYTTdIVlCRRbZGxIYujRhrqc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796046941;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
-	b=u4v691iwICChY2u6UAKv1tPXle8Ant4gFDhxoTFzOVyX+S2SsFsXoWF7mj2zMWEXnkTvLj
-	Zd0yu62md2RjWaAQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 64FA513408;
-	Mon, 30 Nov 2026 13:55:41 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id d09UD12ADWvRbgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 30 Nov 2026 13:55:41 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 67D345138C; Mon, 30 Nov 2026 14:55:40 +0100 (CET)
-Date: Mon, 30 Nov 2026 14:55:40 +0100
-From: Jan Kara <jack@suse.cz>
-To: Sourav Panda <souravpanda@google.com>
-Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
-	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, brauner@kernel.org, 
-	iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, shuah@kernel.org, 
-	david@kernel.org, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 3/5] vfs: allow fallocate() on character devices
- implementing ->fallocate()
-Message-ID: <n46owf63uad6fg6bk5c7c4vgshp53lef4axpffr2u25zzq34rw@ktwndrysdldi>
-References: <20261130012354.1894611-1-souravpanda@google.com>
- <20261130012354.1894611-4-souravpanda@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnM6XU7n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19A731F00932;
+	Mon, 30 Nov 2026 14:02:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796047384;
+	bh=eD/z512KJFkMdwLb1AtuS/dZaxt/Oxg7ARIUduFvD9M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZnM6XU7nIcPSbkjzEdHIVHmOqndZ+ePCRS8sT8POK1brKgPFnmZ/y+chaC10JTkEI
+	 fhqMMbWxqjOra4HTP7K1OWQr2ZQnv8gTbiSHQNGNOCppxQw7sz6tbsbshBwtyiKkI2
+	 GX7x6gLIRn25bG27GBhFg0eHHNkimonmiGGBrgyQ68FuMK75iK9L1oqxAwfesTp2L5
+	 orrAyaql1Nuz8T44LafkKUzQTvh1QPUkDGcLuEtRbryQB7Knz+tfbq9WrMTHx6Yyr5
+	 Ap1TUsYBw8UN/YmZTBA+dYkVS0dBysagvM2+fs7+BxS8h84JIWLNQnhV9YF4vsiWRa
+	 Wa2WlU/0zpsKw==
+Date: Mon, 30 Nov 2026 14:02:53 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Pedro Falcato <pfalcato@suse.de>
+Cc: Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
+	Andrew Morton <akpm@linux-foundation.org>, David Rheinsberg <david@readahead.eu>, 
+	Hugh Dickins <hughd@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, David Hildenbrand <david@kernel.org>, 
+	Jann Horn <jannh@google.com>, Alex Shi <alexs@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, David Rientjes <rientjes@google.com>, 
+	Rik van Riel <riel@redhat.com>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	=?utf-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, Arnd Bergmann <arnd@arndb.de>, 
+	Stephen Rothwell <sfr@canb.auug.org.au>, Muhammad Usama Anjum <usama.anjum@arm.com>, 
+	codalist@coda.cs.cmu.edu, linux-mm@kvack.org, Andrei Vagin <avagin@gmail.com>, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH 2/4] mm/madvise: don't declare OOM for MADV_WILLNEED
+ swapin
+Message-ID: <aw2B8a_ySO7OE9xp@gremlin>
+References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org>
+ <20261127-mlock-madvise-mprotect-ai-fixes-v1-2-e46b2b1eb435@kernel.org>
+ <awn_JzICZBkxK8Qn@pedro-suse.tail5790ac.ts.net>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -118,83 +73,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130012354.1894611-4-souravpanda@google.com>
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_LAST(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCPT_COUNT_TWELVE(0.00)[23];
-	RCVD_COUNT_THREE(0.00)[3];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	FREEMAIL_CC(0.00)[kernel.org,intel.com,gmail.com,redhat.com,zeniv.linux.org.uk,suse.cz,linux.alibaba.com,lists.linux.dev,vger.kernel.org,kvack.org];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -11.30
+In-Reply-To: <awn_JzICZBkxK8Qn@pedro-suse.tail5790ac.ts.net>
 
-On Mon 30-11-26 01:23:52, Sourav Panda wrote:
-> vfs_fallocate() returns -ENODEV for anything that is not a regular file
-> or a block device, before it looks at f_op->fallocate.  Let a character
-> device through when its driver implements ->fallocate().  All other
-> character devices keep returning -ENODEV, and since no character device
-> in the tree implements ->fallocate() today, nothing changes for existing
-> drivers.
-> 
-> The first user is device-dax, in a later patch, where punching a hole
-> releases device memory.  An ioctl could do that too, but
-> madvise(MADV_REMOVE) is implemented by calling vfs_fallocate() with
-> FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE on the mapped file.  Going
-> through ->fallocate() lets an allocator release part of a device-dax
-> mapping with the madvise() call it already uses for shmem.
-> 
-> The permission and sanity checks in vfs_fallocate() are unchanged and
-> still run before the driver is called.
-> 
-> Signed-off-by: Sourav Panda <souravpanda@google.com>
-> ---
->  fs/open.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/open.c b/fs/open.c
-> index bb484b07390ac..0f31caf9e7597 100644
-> --- a/fs/open.c
-> +++ b/fs/open.c
-> @@ -321,7 +321,13 @@ int vfs_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
->  	if (S_ISDIR(inode->i_mode))
->  		return -EISDIR;
->  
-> -	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))
-> +	/*
-> +	 * Character devices that implement ->fallocate() (device-dax uses it
-> +	 * for discard, see drivers/dax/device.c) are allowed through; all other
-> +	 * character devices keep -ENODEV.
-> +	 */
-> +	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
-> +	    !(S_ISCHR(inode->i_mode) && file->f_op->fallocate))
+On Fri, Nov 27, 2026 at 10:14:39PM +0000, Pedro Falcato wrote:
+> On Fri, Nov 27, 2026 at 07:45:41PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > From: Chris Mason <mason@kernel.org>
+> >
+> > MADV_WILLNEED on memory in swap can OOM kill a task when the memcg that
+> > the swap entries are charged to is at its limit.
+> >
+> > The hint is only a prefetch, so it has to give up on a page when memory
+> > is short. But swapin_walk_pmd_entry() and shmem_swapin_range() call
+> > read_swap_cache_async() with GFP_HIGHUSER_MOVABLE and with the gfp mask
+> > of the mapping, so the allocation and the memcg charge can both go as
+> > far as the OOM killer.
+> >
+> > The charge goes to the memcg of the swap entry, which need not be the
+> > caller's.
+> >
+> > The fix used here is to allocate with the gfp mask of readahead, and to
+> > flush the block plug when a page fails. madvise_do_behavior() plugs the
+> > whole walk, so the swap writes of reclaim can sit in that plug. Their
+> > folios stay under writeback, and with no retries the rest of the range
+> > can fail as well.
+>
+> How about we don't do that? Something something separation of concerns.
+> If we want this functionality (and we very well might), I would suggest
+> we do this in reclaim code itself. Something like
+>
+> blk_finish_plug_or_flush().
+>
+> Because I really don't want to set the precedent of making every direct reclaim
+> caller aware of block plugs.
+>
+> Either that, or we let it fail.
+>
 
-I think you can just add S_ISCHR() check here. If ->fallocate isn't set,
-we'll return EOPNOTSUPP a few conditions below. Yes, the error would change
-from ENODEV to EOPNOTSUPP but I don't think that really matters and if
-we're going to support fallocate() for char devices, then better keep it
-consistent with e.g. block devices.
+I think that's follow-up stuff in general!
 
-								Honza
+The block plug stuff is pretty grim overall...
 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+> >
+> > The hint can now skip pages when memory is short, whether in a memcg at
+> > its limit or on the system as a whole, since neither the allocation nor
+> > the memcg charge is retried any longer.
+> >
+> > This applies in particular where reclaim has to write to swap to make
+> > room. Skipped pages stay in swap until a fault reads them.
+> >
+> > Fixes: 4c6355b25e8b ("mm: memcontrol: charge swapin pages on instantiation")
+> > Signed-off-by: Chris Mason <mason@kernel.org>
+> > [ ljs: commit message tweak ]
+> > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+>
+> Aside from the above:
+> Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+
+Thanks!
+
+>
+> --
+> Pedro
+
+--
+Cheers, Lorenzo
