@@ -1,95 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796024856;
-	b=mC+YWEIUzfu0oCV/2hsL3SQvu7Jckx/WRImnq+omhTFMww+Q4JyKVsrr6a8pdqK6Hy6n
-	 bzLAiwH31fFt8c2kzPhUU2uxrK7PjlwJ4SS8mhBqIbnnV8WEcmVf2Yop88tr7rntwYJVJ
-	 rtZVnuxjJcFKkuxs02BfAxmP+nCKQzQtwdjJG9+ckSSoIg7x5B0JFln0xdhvIiMG0Oxdy
-	 lIMlHLrQDX4iGz7iMgnGCpS3jLtp/YekSSsxy5GOoxGklP+GZj88NT0ouJw56ZQpprKel
-	 Iqdv+HsIjNTI6Yz7J4YGOMEKuQNG/WRcxmHxBXF+OcrmJ1LXSQcOlyvl94TixH+bCJQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024856;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=1flkrq4et9lyeX7jf21imbjpt7LViw+hdO3fVIwQ4ZY=;
-	b=xJle1bXQGc2N5VUXA2JS2dIeHeGMxLnifckBkjHomrd+3QcfrmkxLRVAfWsmpA4lpp4k
-	 LwVFbFFcAMcZXOpPGXmeVekkrI0tvQu7mnvxjlxiF1gSA6ww7IM3RFMS7sDJNjJboxWXl
-	 VGfBEo8t0WBJVitVhbuID5TGB9R4M00GVkRuIR5LlP7moXD6RMje2FDKIg9ZwGAo5uToW
-	 6l4yn/N5by7EYxgn8YRXOdEFUzfopritl6BuaLOqwM1DUuhTYaBpdwLJ3s8Fr/5gq8jUX
-	 nNijm5jlRI6khWSpmG/JAb4VfxX3o4yC0L92Jv7FFjr7HXLSRczwcotk3LRhgzeKe6w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1nlPPfI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796024916;
+	b=Zo+oprWa+oAhwGzXbzpqEyotDA8BN+6mrrzycDZCLWZTA2dHy5ceTFoJqkr3asaDFcII
+	 ZEq9l06gMBHQ5OvvKm+5K11maWutecLCKXM8yeXdcDoQiXhGIgjlLICIdgvHXR2SjBIwu
+	 9k48DIBxmQzXYY1AzM3tAtx+OGe/5mzYcflQmsO//O63BJVKwEwuZ9wiXtlmH85aJsYYG
+	 ZNNgZ6LQVc3I0BAe1Bba5d7c/J5BcBnLC67W5fpxVvPhPFfID0jhPy/u1W/52F/30yna9
+	 aXydTgTC50dMmaYFA1KWGJipfnEhuLJLus/LcQvf0jE0iKt6ZDFTvP7lu9BSryiSQqA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024916;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=MZJFWx7WTcppz8FSHHV0U4LNgCHLiyXR4iYDkAfjt7k=;
+	b=bXT4GO1I+QP8Y9arw9P/C/k3RVPs8Ge3zQVJ5zUrVlmRfCYy72cTjEerBqVAR5LIwv2h
+	 tkpyRZRCaUp31JQYqUd8H9j5Mdo2JNRzSo5uOYFy8RwDHnPZzNIVtrpbpLTDYeGXhxM/l
+	 E5dWsxj71LjZUKAAZVH+6U+pCuRmzXDPO+nCtEM7Yu5ndFXwEEncyTEbuM3l9ignwGIoS
+	 xQn5lVBDgmQgSjd/ZekVAJcDysoea3lVFWrBsQ0x8ZTzobpH39mpuLTK/J4/QawGez2c8
+	 w5Bv2IHW800jJcvJRU7pqRf9RrYMnhdY1nEw/XH0/QkT3RxY78W5XRnk6tacdr3PDLQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qVuJPyjR;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A7E606A320
-	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 07:47:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0A7E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B70D606A68C;
+	Mon, 30 Nov 2026 07:48:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B70D606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1nlPPfI
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-71ad047710aso6361168eaf.3
-        for <linux-fsdevel@vger.kernel.org>; Sun, 29 Nov 2026 23:47:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796024855; cv=none;
-        d=google.com; s=arc-20260327;
-        b=c9pUnaip9fOA45JHzvwCGeIL+KK1BQz0MrsVFSs0UZfHP9Nsc3jW5cZuWSyFGLDAZ5
-         b6CDY436kzcyon2nBCdLkMqvgxY855PPizOWgu9R2YPQSYIdtuzB8TlC/EQop0HvoJsR
-         tR42E0RjTFqqL4xCnQHrYr7gup7LX3ciB/abutGKQzz0xrqjvYuVlPUJ1clgwM9Ckglj
-         qKa+cm+3UcBd4y0JUkd5AaPv17Zp+HqkLUyENKlVfpF7LMfv4KgivJTf61kX8/vvQDWd
-         MPWayy6eNRUaVETSGaRqgOfJY8veG2FiHtYrS4HoztkB/oZQNmarsNu2FT/DT19B/G9P
-         oJOQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=1flkrq4et9lyeX7jf21imbjpt7LViw+hdO3fVIwQ4ZY=;
-        fh=w+9cldnM+qGe5JpvMYDF8pTSyDOAnbobSV82qnSPAfQ=;
-        b=HvFKsFe5ZWizakIbsAncq1zc1Rchh78HGEjvqtj61S8n+L/vYCorKAuo7CUxrO66ra
-         KTPcZgmOHg3gOAGYz2uq71VttI36EyfP2exCf5I1m9wpYW6Oo0ibf2efoxU+d/K0yQlZ
-         AfF1x0lzT5RnHTqdQgYrCWtMo4OFDMNfL84JKFe0l86bIJ2UJo5bRPXJIDEt2oA/14fc
-         00v8234MVE0lLGgToTYrZEa3hjRN6Z3FUMs/+QqqsXMilRN0X6Vvn1aK4xwH9tT+aPWN
-         VWDzc+iUI5hI1VrJOFKLJez2M/yfZjNI6KKlZ8t8QAZ7FR+iiWuTPsg7cJ1PovH2sWmD
-         dYsg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796024855; x=1796629655; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1flkrq4et9lyeX7jf21imbjpt7LViw+hdO3fVIwQ4ZY=;
-        b=M1nlPPfI7A5nhgUrcRKlTH36//6qWLm+EuMOxvAjufDGbkpBAi6YoCn+LHh8rKqXD4
-         uMReWKFRjsfuN/2lS9dk9Yh452iBKwcGSnbRu+R4iFRxumZLw/EiV79EfbXRHbLElVyK
-         l/14wBNPqVpfdMTt4pGrvBc61+5Ud6Yd+dvU8wKvLrPR1Qw7/npsodc/bXnkC0paDwzv
-         JwKNNQEGuI6N7DfzYGZNCzjXSYEKHRrX5hbzjFVo26E8S6Rcqaj0ZmTnY3ECZLugns1c
-         iAXENuDdlA1Yu9RyXx1jucekiUaDCAC00V1Oia/i8dbMPRiLU4DtOU1TF4ADDfnWZXQI
-         CYFw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796024855; x=1796629655;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=1flkrq4et9lyeX7jf21imbjpt7LViw+hdO3fVIwQ4ZY=;
-        b=DXjEIs2kg4/nktFTWn2H35pidNFQnI4Av0YIRLmwxXYLIaVx7ny2WHvI4MZAj9y4NX
-         H78ivRu48nHpylxdK0+zz0EEOvKPUnbnRLEYQFBZqRBe2oHsjAO1t4MSNv1gzIGBdJjo
-         33HW550zwC3KkXcCJrhcHPDLLgLzTO1T9eCpzONfo4e+cgaDWI7hJSlyZ9vEeY2mpf2o
-         miBvCpkNs71tjBrO48mNql6Ap/AGsSGmj/7l/ZPaLANAenK8H/rNveCOIbAzc4jkcBGr
-         ilnO/jUAI23Chug8A5I+o3OQxp9+YavCraAOpJYBreLkH9O8v/qPDkoHgL3CqQhPIRQu
-         SoxQ==
-X-Gm-Message-State: APuU4Z/xQoiFYjWKx73kJevpvbvHz2KEmzj1SYXPI0BC7wNSqAV2J6Qw
-	+LdPw3r/dDQKdCOlO9RthlikwrYY46/eodBPUFfvGM0lYQMgGz4ydMQs7clltb3AIgjXcV58jfM
-	SY5fy4pzzyjPFGXmCX3JH2PoqrANAcsY=
-X-Gm-Gg: AZFdTZctBmpEo9NEscPeKY7c6eCCYpjZvLKGXhflAw/Nt7IPmo0u6chu6Z1mKktlrw9
-	aHKkdVIMqkFm3hv1Lkp1vsAPHWti8h9qa1PlqkhUOp/Q2mXPsLigX0cP6hOZBXvpjCNqm0l+wX1
-	7ZXBPYhprbo27ClPFvaxBxiaQpkLgv8vKf6EPYKMyIZafvihjmnZGasYkDO5TPZgTYG3Um25ar0
-	ahxSJLFS9BQYYcdkKFrChqPMopLy/H3MJcx+FwknkSCpDjkRrx/+Kz7qiMc9k3OVHNihoEy6QZb
-	17ke3mciVt94JGGMVFINib+WoP4oVdhsoC/qwd01lUTXvHj4/ZaQk/Q9hE1sE/Py6r8c3dZE+xq
-	Aj18Y8Ax/8sLUwMP26r7f8juWJjNZxlTEFuRxZaR5sysLB9anbF65NNtY5vkIX/aBSM3h
-X-Received: by 2002:a05:6820:338c:10b0:71a:e4a8:beaa with SMTP id
- 006d021491bc7-71b395d8614mr20437837eaf.77.1796024854672; Sun, 29 Nov 2026
- 23:47:34 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qVuJPyjR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=MZ
+	JFWx7WTcppz8FSHHV0U4LNgCHLiyXR4iYDkAfjt7k=; b=qVuJPyjR1TuaTUQ1X7
+	qGVHfvTHpzbOt1L1agMKFr99OfA9PfxzmJfMLK9otaVswCUr0Uijw3UlzKbzIawf
+	22fM7/g4zeJ2ZsP9UHXeQ35ZXXc69DEHUvoA8g7D1j0k9h79KTvID4d8xPbfE5rx
+	Ma6YLSwWD5heBvA5Te5bpo8A0=
+Received: from shaos.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3_+tAKg1r9PGrMA--.3871S2;
+	Mon, 30 Nov 2026 15:48:17 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: slava@dubeyko.com
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] hfsplus: reorder complete combining runs for dentry keys
+Date: Mon, 30 Nov 2026 07:48:16 +0000
+Message-Id: <20261130074816.2537284-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <0e5898598e12940f4b33aebccabb6bd3a42565f2.camel@dubeyko.com>
+References: <20261126160720.3007837-1-shawnq1@163.com> <0e5898598e12940f4b33aebccabb6bd3a42565f2.camel@dubeyko.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -99,310 +64,186 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Forest Huang <foresthuang3@gmail.com>
-Date: Mon, 30 Nov 2026 15:47:02 +0800
-X-Gm-Features: Aa3M54p6X3UaOJMQZGLC7q9qn3p_QcVKE_hRiN9Szhyjm-crIFdZstocAyFArTg
-Message-ID: <CA+_=DuQ1TnUum1jwK-WTOekUc+hxDDetOrjRGSpGSZrbsRbW3g@mail.gmail.com>
-Subject: [PATCH] affs: bound directory hash-chain walks
-To: David Sterba <dsterba@suse.com>
-Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3_+tAKg1r9PGrMA--.3871S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtryfKFyUAFWDXF45Kw18uFg_yoW3JrWkpF
+	Wvqa13Kr4rWFnF934fWr4xXr90vwn3JFW5trs3Kr4rZa1UJF18tF4jka4UuFWDXrWkXrW5
+	C3WYy3W7uan0gFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jc0edUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8gG4xmsNKkFZMgAA3r
 
 Hello,
 
-affs_find_entry() follows the on-disk hash_chain field in an unbounded
-for (;;) loop.  A crafted AFFS image whose bucket entry points at a
-header block with hash_chain equal to its own block number makes a
-lookup of an absent name repeat forever in kernel mode.  The task
-stays in state R and consumes CPU; the loop holds the directory
-i_hash_lock, so a second lookup of the same name blocks behind it.
-The test config has CONFIG_SOFTLOCKUP_DETECTOR disabled, so watchdog
-escalation was not tested.
+Thanks for reviewing the patch and reporting the frame-size warnings.
 
-The trigger is a crafted 64 KiB AFFS image mounted read-only; stat()
-of an absent name enters the loop.  A close control with
-hash_chain == 0 returns ENOENT immediately, and a matching-name image
-resolves the entry.  Mounting the image requires the privilege to
-mount a filesystem; this is a local denial of service, not privilege
-escalation or memory corruption.
+The iterator still reorders a complete combining run. The refill routine is
+now kept out of the caller's stack frame, and the KUnit test allocates its
+two stored Unicode strings with KUnit-managed memory.
 
-The same unbounded hash-chain walk exists in affs_insert_hash(),
-affs_remove_hash(), and the chain loop in affs_readdir().  This patch
-bounds all four hash-chain walkers.
+Two equivalent UTF-8 spellings with a 33-mark run could produce different
+dentry hashes and comparisons, although HFS+ stores them in the same
+canonical order. The regression test checks hashes, comparison, and stored
+Unicode forms.
 
-A valid AFFS hash chain is acyclic and uses distinct blocks in the
-s_partition_size - s_reserved range, and the directory header block
-cannot be a node in its own chain.  A walk that visits that many nodes
-is therefore corrupt.  affs_hash_chain_max() returns that bound; each
-walker returns -EIO when the bound is exhausted.  affs_find_entry()
-keeps the existing NULL/ENOENT result for an empty bucket, and
-affs_readdir() keeps the remaining count in struct affs_dir_data so it
-survives across calls.
+Tested on:
+Tested source:  v7.3-23903-g7cd8495c0f162
+compiler:       gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+QEMU:           QEMU emulator version 6.2.0
 
+The x86-64 bzImage build completed with CONFIG_FRAME_WARN=1280 and
+KCFLAGS=-Wframe-larger-than=1280. GCC reports stack usage of 1136 bytes in
+hfsplus_compare_dentry(), 64 bytes in the refill routine, and 256 bytes in
+the KUnit test. The hfsplus_unicode suite passed all 35 tests. The QEMU
+reproducer found the alternate 33-mark spelling immediately after creation
+(POS_BAD_AFTER_CREATE=1); the 31-mark control also passed. The unchanged
+positive-only reproducer exits 1 on the fixed kernel after printing
+ORACLE: NOT CONFIRMED. POS_BAD_AFTER_CREATE=1 confirms the alternate
+spelling is found before remount, as expected for the fix. The reproducer
+and image inputs are unchanged from v1.
 
-HEAD commit:    8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
-git tree:       fe970b05333fb8e41da21e9e289f652abcc7cba7
-source version: Linux 7.4.0-rc4
-compiler:       gcc 11.4.0, GNU ld 2.38
-QEMU:           6.2.0, x86-64 TCG
-
-Console output:
-https://gist.githubusercontent.com/ForestHYS/3e8e00523f1bf2658cbf06ff51a3952d/raw/e74177a1c18e952a00900a1e2ea55e9b1ec92fe0/console-output.txt
-Kernel config:
-https://gist.githubusercontent.com/ForestHYS/3e8e00523f1bf2658cbf06ff51a3952d/raw/e74177a1c18e952a00900a1e2ea55e9b1ec92fe0/kernel-config.txt
-PoC source:
-https://gist.githubusercontent.com/ForestHYS/3e8e00523f1bf2658cbf06ff51a3952d/raw/e74177a1c18e952a00900a1e2ea55e9b1ec92fe0/poc.c
-Init harness:
-https://gist.githubusercontent.com/ForestHYS/3e8e00523f1bf2658cbf06ff51a3952d/raw/e74177a1c18e952a00900a1e2ea55e9b1ec92fe0/init.c
-Lookup-bound fixed-kernel console:
-https://gist.githubusercontent.com/ForestHYS/3e8e00523f1bf2658cbf06ff51a3952d/raw/e74177a1c18e952a00900a1e2ea55e9b1ec92fe0/fixed-console-output.txt
-
-To reproduce, build the test kernel from the commit above with the
-attached config:
-
-    mkdir -p build
-    cp kernel-config.txt build/.config
-    make O=build olddefconfig
-    make O=build -j"$(nproc)" bzImage
-
-Compile the PoC and the PID 1 wrapper, then create an initramfs:
-
-    gcc -static -O2 -Wall -Wextra -Werror -o affs-poc poc.c
-    gcc -static -O2 -Wall -Wextra -o init init.c
-    mkdir -p rootfs/dev rootfs/proc rootfs/tmp rootfs/mnt/affs
-    cp affs-poc init rootfs/
-    chmod 0755 rootfs/init rootfs/affs-poc
-    (cd rootfs && find . -print0 | cpio --null -o -H newc | \
-        gzip -9) > initramfs.cpio.gz
-
-Boot the guest:
-
-    qemu-system-x86_64 -machine q35 -cpu max -smp 2 -m 2048 \
-        -kernel build/arch/x86/boot/bzImage \
-        -initrd initramfs.cpio.gz \
-        -append 'console=ttyS0 loglevel=7 rdinit=/init panic=1 oops=panic' \
-        -nographic -no-reboot -monitor none -display none
-
-The PoC creates the image in guest RAM and mounts it through
-/dev/loop0.  The default run is the cyclic lookup.  For the close
-controls, add an empty /mode-terminate or /mode-match file to the
-initramfs root before packing it.
-
-On the unmodified kernel the positive run stayed in state R with stime
-growing from 100 to 302 to 605 ticks; SIGKILL did not stop the lookup,
-and the SysRq NMI backtrace shows affs_lookup.
-
-With this patch thensame cyclic image returned: the lookup child was a
-zombie with stime
-unchanged (POSITIVE_FAIL), and the terminating and matching-name
-controls passed (CONTROL_PASS and MATCH_PASS).
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: ForestHYS <foresthuang3@gmail.com>
+Fixes: bbe5ebcbc006 ("hfsplus: canonicalize decomposed catalog names like fsck_hfs expects")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
+Changes in v2:
+- Keep the refill routine in a separate stack frame to reduce stack usage.
+- Allocate the full-size KUnit Unicode buffers dynamically.
 
-Validation: scripts/checkpatch.pl --no-tree --strict reports no errors
-or warnings, and git apply --check succeeds.  The patched kernel was
-built and booted in QEMU; the cyclic image returned and the terminating
-and matching-name controls passed.  The insert/remove/readdir paths
-were similar and thus not separately exercised.
+ fs/hfsplus/unicode.c      | 19 +++++-------
+ fs/hfsplus/unicode_test.c | 73 +++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 80 insertions(+), 12 deletions(-)
 
-diff --git a/fs/affs/affs.h b/fs/affs/affs.h
-index 64c5bae92..8662f9a07 100644
---- a/fs/affs/affs.h
-+++ b/fs/affs/affs.h
-@@ -225,6 +225,16 @@ static inline bool affs_validblock(struct
-super_block *sb, int block)
-        block < AFFS_SB(sb)->s_partition_size);
+diff --git a/fs/hfsplus/unicode.c b/fs/hfsplus/unicode.c
+index 59b8788a69a9e..840a115609aa0 100644
+--- a/fs/hfsplus/unicode.c
++++ b/fs/hfsplus/unicode.c
+@@ -577,21 +577,15 @@ int hfsplus_asc2uni(struct super_block *sb,
+ EXPORT_SYMBOL_IF_KUNIT(hfsplus_asc2uni);
+ 
+ /*
+- * Maximum length of a single maximal run of nonzero-combining-class code
+- * units that hfsplus_decompose_iter_next() below will canonically
+- * reorder. Every code unit with combining class 0 starts a new run, so
+- * this only bounds how many *consecutive* combining marks between two
+- * base characters get sorted - real text, and even deliberately
+- * adversarial "Zalgo" text, essentially never approaches this. Keeping
+- * it small means hfsplus_hash_dentry() and hfsplus_compare_dentry() only
+- * ever need a tiny amount of lookahead state, rather than buffering an
+- * entire (up to 255-unit) name.
++ * A maximal combining run can contain every code unit in an HFS+ catalog
++ * name. Keep the iterator limit aligned with the name limit so it can
++ * reorder the complete run like hfsplus_decompose_str().
+  */
+-#define HFSPLUS_CCC_RUN_MAX 32
++#define HFSPLUS_CCC_RUN_MAX HFSPLUS_MAX_STRLEN
+ 
+ /*
+  * Iterator that produces the canonically-ordered, decomposed code units
+- * of a Linux name one at a time, without materializing the whole name.
++ * of a Linux name one combining run at a time.
+  * hfsplus_hash_dentry() and hfsplus_compare_dentry() use this so that
+  * hashing and comparison always agree with what hfsplus_asc2uni() would
+  * actually store, while still comparing lazily (stopping at the first
+@@ -630,7 +624,8 @@ static void hfsplus_decompose_iter_init(struct hfsplus_decompose_iter *it,
+  * we know the class of the first unit it produces, so decoding it is
+  * speculative until that's decided.
+  */
+-static bool hfsplus_decompose_iter_refill(struct hfsplus_decompose_iter *it)
++static noinline_for_stack bool
++hfsplus_decompose_iter_refill(struct hfsplus_decompose_iter *it)
+ {
+ 	it->run_pos = 0;
+ 	it->run_len = 0;
+diff --git a/fs/hfsplus/unicode_test.c b/fs/hfsplus/unicode_test.c
+index a683c6d5fc221..9a50e3fcb7764 100644
+--- a/fs/hfsplus/unicode_test.c
++++ b/fs/hfsplus/unicode_test.c
+@@ -1479,6 +1479,78 @@ static void hfsplus_hash_dentry_combining_reorder_test(struct kunit *test)
+ 	free_mock_sb(mock_sb);
  }
-
-+/*
-+ * A valid directory hash chain is acyclic and uses distinct blocks in the
-+ * s_partition_size - s_reserved range, so a chain that visits this many
-+ * nodes is corrupt.
-+ */
-+static inline int affs_hash_chain_max(struct super_block *sb)
+ 
++static void hfsplus_dentry_combining_reorder_long_test(struct kunit *test)
 +{
-+ return AFFS_SB(sb)->s_partition_size - AFFS_SB(sb)->s_reserved;
++	static const char acute[] = "\xcc\x81";
++	static const char dot_below[] = "\xcc\x96";
++	enum { NR_ACUTE = 32, NAME_LEN = 1 + (NR_ACUTE + 1) * 2 + 1 };
++	char acute_first[NAME_LEN], dot_first[NAME_LEN];
++	struct hfsplus_unistr *stored1, *stored2;
++	struct test_mock_sb *mock_sb;
++	struct qstr str1, str2;
++	char *p;
++	int i, result;
++
++	mock_sb = setup_mock_sb();
++	KUNIT_ASSERT_NOT_NULL(test, mock_sb);
++
++	stored1 = kunit_kzalloc(test, sizeof(*stored1), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, stored1);
++	stored2 = kunit_kzalloc(test, sizeof(*stored2), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, stored2);
++
++	setup_mock_dentry(&mock_sb->sb);
++	mock_sb->nls.char2uni = test_char2uni_utf8;
++
++	p = acute_first;
++	*p++ = 'e';
++	for (i = 0; i < NR_ACUTE; i++) {
++		memcpy(p, acute, sizeof(acute) - 1);
++		p += sizeof(acute) - 1;
++	}
++	memcpy(p, dot_below, sizeof(dot_below) - 1);
++	p += sizeof(dot_below) - 1;
++	*p = '\0';
++
++	p = dot_first;
++	*p++ = 'e';
++	memcpy(p, dot_below, sizeof(dot_below) - 1);
++	p += sizeof(dot_below) - 1;
++	for (i = 0; i < NR_ACUTE; i++) {
++		memcpy(p, acute, sizeof(acute) - 1);
++		p += sizeof(acute) - 1;
++	}
++	*p = '\0';
++
++	create_qstr(&str1, acute_first);
++	create_qstr(&str2, dot_first);
++	result = hfsplus_hash_dentry(&test_dentry, &str1);
++	KUNIT_ASSERT_EQ(test, 0, result);
++	result = hfsplus_hash_dentry(&test_dentry, &str2);
++	KUNIT_ASSERT_EQ(test, 0, result);
++	KUNIT_EXPECT_EQ(test, str1.hash, str2.hash);
++
++	KUNIT_EXPECT_EQ(test, 0,
++			hfsplus_compare_dentry(&test_dentry, str1.len,
++					       str1.name, &str2));
++
++	result = hfsplus_asc2uni(&mock_sb->sb, stored1, HFSPLUS_MAX_STRLEN,
++				 str1.name, str1.len, HFS_REGULAR_NAME);
++	KUNIT_ASSERT_EQ(test, 0, result);
++	result = hfsplus_asc2uni(&mock_sb->sb, stored2, HFSPLUS_MAX_STRLEN,
++				 str2.name, str2.len, HFS_REGULAR_NAME);
++	KUNIT_ASSERT_EQ(test, 0, result);
++	KUNIT_EXPECT_EQ(test, be16_to_cpu(stored1->length),
++			be16_to_cpu(stored2->length));
++	KUNIT_EXPECT_EQ(test, 34, be16_to_cpu(stored1->length));
++	KUNIT_EXPECT_EQ(test,
++			memcmp(stored1->unicode, stored2->unicode,
++			       be16_to_cpu(stored1->length) * sizeof(stored1->unicode[0])),
++			0);
++
++	free_mock_sb(mock_sb);
 +}
 +
- static inline struct buffer_head *
- affs_bread(struct super_block *sb, int block)
+ /* Test hfsplus_compare_dentry basic functionality */
+ static void hfsplus_compare_dentry_basic_test(struct kunit *test)
  {
-diff --git a/fs/affs/amigaffs.c b/fs/affs/amigaffs.c
-index affa20d2b..e4f0dc6f8 100644
---- a/fs/affs/amigaffs.c
-+++ b/fs/affs/amigaffs.c
-@@ -29,6 +29,7 @@ affs_insert_hash(struct inode *dir, struct buffer_head *bh)
-  struct buffer_head *dir_bh;
-  u32 ino, hash_ino;
-  int offset;
-+ int limit;
+@@ -1880,6 +1952,7 @@ static struct kunit_case hfsplus_unicode_test_cases[] = {
+ 	KUNIT_CASE(hfsplus_hash_dentry_consistency_test),
+ 	KUNIT_CASE(hfsplus_hash_dentry_edge_cases_test),
+ 	KUNIT_CASE(hfsplus_hash_dentry_combining_reorder_test),
++	KUNIT_CASE(hfsplus_dentry_combining_reorder_long_test),
+ 	KUNIT_CASE(hfsplus_compare_dentry_basic_test),
+ 	KUNIT_CASE(hfsplus_compare_dentry_casefold_test),
+ 	KUNIT_CASE(hfsplus_compare_dentry_special_chars_test),
+-- 
+2.34.1
 
-  ino = bh->b_blocknr;
-  offset = affs_hash_name(sb, AFFS_TAIL(sb, bh)->name + 1,
-AFFS_TAIL(sb, bh)->name[0]);
-@@ -40,7 +41,12 @@ affs_insert_hash(struct inode *dir, struct buffer_head *bh)
-  return -EIO;
-
-  hash_ino = be32_to_cpu(AFFS_HEAD(dir_bh)->table[offset]);
-+ limit = affs_hash_chain_max(sb);
-  while (hash_ino) {
-+ if (--limit <= 0) {
-+ affs_brelse(dir_bh);
-+ return -EIO;
-+ }
-  affs_brelse(dir_bh);
-  dir_bh = affs_bread(sb, hash_ino);
-  if (!dir_bh)
-@@ -79,6 +85,7 @@ affs_remove_hash(struct inode *dir, struct
-buffer_head *rem_bh)
-  u32 rem_ino, hash_ino;
-  __be32 ino;
-  int offset, retval;
-+ int limit;
-
-  sb = dir->i_sb;
-  rem_ino = rem_bh->b_blocknr;
-@@ -92,6 +99,7 @@ affs_remove_hash(struct inode *dir, struct
-buffer_head *rem_bh)
-
-  retval = -ENOENT;
-  hash_ino = be32_to_cpu(AFFS_HEAD(bh)->table[offset]);
-+ limit = affs_hash_chain_max(sb);
-  while (hash_ino) {
-  if (hash_ino == rem_ino) {
-  ino = AFFS_TAIL(sb, rem_bh)->hash_chain;
-@@ -105,6 +113,10 @@ affs_remove_hash(struct inode *dir, struct
-buffer_head *rem_bh)
-  retval = 0;
-  break;
-  }
-+ if (--limit <= 0) {
-+ affs_brelse(bh);
-+ return -EIO;
-+ }
-  affs_brelse(bh);
-  bh = affs_bread(sb, hash_ino);
-  if (!bh)
-diff --git a/fs/affs/dir.c b/fs/affs/dir.c
-index d2b897ebb..bee86528e 100644
---- a/fs/affs/dir.c
-+++ b/fs/affs/dir.c
-@@ -21,6 +21,7 @@
- struct affs_dir_data {
-  unsigned long ino;
-  u64 cookie;
-+ int chain_remaining;
- };
-
- static int affs_readdir(struct file *, struct dir_context *);
-@@ -89,6 +90,7 @@ affs_readdir(struct file *file, struct dir_context *ctx)
-  int chain_pos;
-  u32 ino;
-  int error = 0;
-+ int limit;
-
-  pr_debug("%s(ino=%llu,f_pos=%llx)\n", __func__, inode->i_ino, ctx->pos);
-
-@@ -99,6 +101,7 @@ affs_readdir(struct file *file, struct dir_context *ctx)
-  }
-
-  affs_lock_dir(inode);
-+ limit = affs_hash_chain_max(sb);
-  chain_pos = (ctx->pos - 2) & 0xffff;
-  hash_pos  = (ctx->pos - 2) >> 16;
-  if (chain_pos == 0xffff) {
-@@ -123,7 +126,15 @@ affs_readdir(struct file *file, struct dir_context *ctx)
-  goto done;
-
-  ino = be32_to_cpu(AFFS_HEAD(dir_bh)->table[hash_pos]);
-+ data->chain_remaining = limit;
-  for (i = 0; ino && i < chain_pos; i++) {
-+ if (data->chain_remaining <= 0) {
-+ affs_error(sb, "readdir",
-+   "hash chain cycle in directory %llu",
-+   inode->i_ino);
-+ error = -EIO;
-+ goto out_brelse_dir;
-+ }
-  fh_bh = affs_bread(sb, ino);
-  if (!fh_bh) {
-  affs_error(sb, "readdir","Cannot read block %d", i);
-@@ -133,6 +144,7 @@ affs_readdir(struct file *file, struct dir_context *ctx)
-  ino = be32_to_cpu(AFFS_TAIL(sb, fh_bh)->hash_chain);
-  affs_brelse(fh_bh);
-  fh_bh = NULL;
-+ data->chain_remaining--;
-  }
-  if (ino)
-  goto inside;
-@@ -143,8 +155,16 @@ affs_readdir(struct file *file, struct dir_context *ctx)
-  if (!ino)
-  continue;
-  ctx->pos = (hash_pos << 16) + 2;
-+ data->chain_remaining = limit;
- inside:
-  do {
-+ if (data->chain_remaining <= 0) {
-+ affs_error(sb, "readdir",
-+   "hash chain cycle in directory %llu",
-+   inode->i_ino);
-+ error = -EIO;
-+ goto out_brelse_dir;
-+ }
-  fh_bh = affs_bread(sb, ino);
-  if (!fh_bh) {
-  affs_error(sb, "readdir",
-@@ -164,6 +184,7 @@ affs_readdir(struct file *file, struct dir_context *ctx)
-  ino = be32_to_cpu(AFFS_TAIL(sb, fh_bh)->hash_chain);
-  affs_brelse(fh_bh);
-  fh_bh = NULL;
-+ data->chain_remaining--;
-  } while (ino);
-  }
- done:
-diff --git a/fs/affs/namei.c b/fs/affs/namei.c
-index 2e32899a3..cea5ce2fa 100644
---- a/fs/affs/namei.c
-+++ b/fs/affs/namei.c
-@@ -173,6 +173,7 @@ affs_find_entry(struct inode *dir, struct dentry *dentry)
-  struct buffer_head *bh;
-  toupper_t fn = affs_get_toupper(sb);
-  u32 key;
-+ int limit;
-
-  pr_debug("%s(\"%pd\")\n", __func__, dentry);
-
-@@ -181,11 +182,14 @@ affs_find_entry(struct inode *dir, struct dentry *dentry)
-  return ERR_PTR(-EIO);
-
-  key = be32_to_cpu(AFFS_HEAD(bh)->table[affs_hash_name(sb,
-dentry->d_name.name, dentry->d_name.len)]);
-+ limit = affs_hash_chain_max(sb);
-
-- for (;;) {
-+ while (key) {
-+ if (--limit <= 0) {
-+ affs_brelse(bh);
-+ return ERR_PTR(-EIO);
-+ }
-  affs_brelse(bh);
-- if (key == 0)
-- return NULL;
-  bh = affs_bread(sb, key);
-  if (!bh)
-  return ERR_PTR(-EIO);
-@@ -193,6 +197,8 @@ affs_find_entry(struct inode *dir, struct dentry *dentry)
-  return bh;
-  key = be32_to_cpu(AFFS_TAIL(sb, bh)->hash_chain);
-  }
-+ affs_brelse(bh);
-+ return NULL;
- }
-
- struct dentry *
-
-Thanks,
-
-Forest Huang
