@@ -1,83 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074150;
-	b=Za5LFFofhP24AU512MGU9KZu2pXVEC99qNsBwqpU/bA/Xsd2H0Y/7F/hM7XPZmAhYECQ
-	 bsn4wsUFEZVEyYjG1ZJPmY7B9RDv7L7wI8NRoN7x0sYWfDkDFGLWeD3ZSuIE6HQySpEcw
-	 jRNOk/8Glot+QmnaOjmcpBpA03akx725U/f/mURGhJt9sERK6MODMpWeukZE39OO3vj2c
-	 ERdsempLeXnINb2PKAPu5RLF2q3wzQW07kx5rz+5QlY6GVHGgUlkj6TfCuMFxllIH9gvO
-	 vFdjPaz3fHwIoH/N20j4skgy3CQMBEcNqubsOcz+xX4ICKFEIjjGIKmn81d+xO4wUcQ==
+	t=1796074192;
+	b=3e1pXc83BNlDBv5aJPBKReMzd12nTbHKaQM6rJTmgWMkuHwYC21YQXznTE7A6qrgCrPn
+	 IA4XjfgMjeRUTw4/HbLVRRCy3xWrYasFSQW97tjxr8EB/l6/+Pf4tVpAuV2jt1fmdsjUi
+	 EJKFAnrTjqkkuxZfXl2keUReDMrVXEInABOMLQ091Zf+1faZAvGqoizoYf/eKWFkpy8tR
+	 N2SC/SEKM9qL4UzZ7VvYmhPxFlN38/XO9oFi2vuh81IqqvNnX5sl12+/xy2LWUl9IPTKl
+	 pr63x6bSGkYfeD7vOMiIqpdaFYfzWedWDrlDHorCjwrJ7Ps+2/XxfIs9n3JrBFrfeyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074150;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=7Z54FGg7Vgv08wW7TsR96vhuUbm3tfi6jfh0StT1PCU=;
-	b=s6lgcGmwX9VS68yaJ9FbDgxDZqWb1PYO73gd3v0DaF9yD3X8U770r/QgCeBLHIJE+pUm
-	 Hi5AY+p84nnh8q0+DrDq9A+X39kbr4iZrPU5UtiKSQT33tNm6repJPB2Uv5F6sdowKh5c
-	 vGDTFqgVSTz7oNGK9uB6x6nAw09OAgEeR4s0oV4TTkyRp7xa9F8zCUx+v30QLtLgGDYIy
-	 WfUr90C1/6CMCniP87gROB4i2fuW8vKV/hmLOpjNMrQmvWeWtX4V371gRCgur9/Ty0ZBL
-	 /uHD6dr8YC8AOzgpD4lH4L4QLC15V3WQlLC5HvbvWHpUnU8DcL/72farFiZS2H8vRYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074192;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-MIME-Autoconverted:Content-Type;
+	bh=YaLWt27T2PgYVQ73cl6oNJ8uRpnErinjLGTzmtiQJpI=;
+	b=oDUJjk/WRGGFw4LDnIkodDigdP9BU03HyPlOaGdDHNdRQZZ6gAT0C8uF6i7nUftdzUKt
+	 soOUPFEmFO4Ysu7o/LbQaXlS5iG8uBIsCkXl6xqd2uO6/yEtUd632tT+HtuKvHbkdgTQI
+	 IG50oycuns97Udu3xvdcLmT6Dg4EMIo0g0Di/K9RKdgI3xlw/OeWjiGTL1+U2UnK8jhKm
+	 9HKfJIZw0F73K14xNj0x9R6JPJVl+uEW+KBxxb0MZDFAbDzlGZoMnbJokJOaVuDPX8gH/
+	 0Yr1ygKGjqwnfK9gFYnqowXDrMExtNDLAdIr1gsx4d8XTclxnNcphFO+4OFNT9kGezw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vL3QiY2A;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b="B/N1aFs+";
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=lzy3Kb4G;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5800F606A320
-	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 21:29:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5800F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE4C1606A327
+	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 21:29:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE4C1606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vL3QiY2A
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso58404965e9.0
-        for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 13:29:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796074149; x=1796678949; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=7Z54FGg7Vgv08wW7TsR96vhuUbm3tfi6jfh0StT1PCU=;
-        b=vL3QiY2AxHL9YR9wwUlfnQVA9AyEcIMv0uTf9wtEDq/S7+0z8CWX7iSjbeGYr7ga78
-         ZooX6dSjxCwqMzy6BDOL40gAhGgITHWjl7ihNCn257VDb5ohjlPrmx4JRjVJLWxiPWuG
-         bFs4UJp7P4ji8c1LY1r0apCdoFOYV7qSMvANIl6xQCWwYVpF2nc9Y8BcwXOABb8sjM2w
-         S9YpKeLN90X+sXIrJW8UG6DCTsSwyJ7U0ZZjsPpbk/gIMSs+PP/nfH2VJqtuX0zmMlQL
-         M7ndhmbWh93cAaXEjGoumyS5Hkl9qsqQRhY5vrXsrAfA5QB+LtOzn/t049aqEIvzGK1t
-         X5qg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796074149; x=1796678949;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7Z54FGg7Vgv08wW7TsR96vhuUbm3tfi6jfh0StT1PCU=;
-        b=qmYLcaeXr7j1JNOW2TE+WWNuaT258rl6YqJS826lsC+29XZ/Imr48NSzS74Y0089Mp
-         I62RpjQB2hbB8Ntw7mCi8emfMWZi1VTO2MV8qRhvQQ3QRPBq+L0qtESAi+nmE+LX1YwD
-         n6GiYGW9OeBiLXkx9BwvlmpjqYN+FFtW4hGnk1BwLY7ktHyz1ETKF7SCk4L3hsB10jBt
-         kB/eRGcqBj9j4tgzTS0TEL06Y0NPf4O0Qf5o+N/dlXV5ZTg9WqXGMbHkenEFZ6hXZd81
-         tHsNrKLwmrEN+uDPmliNcK32p1b2TmErRvpn4f5WDEky+ZVpKge8olpFM1MUjL6geFfN
-         ADDQ==
-X-Forwarded-Encrypted: i=1; AL+hErGAjNyVzc0dbF+pHUP2efzwR4c5rMAdt01h5aJ2ZgQE7vnqSBGeC0MaNR59Tv1ohzzg8Fx5VyxTHVmP7y1Q@vger.kernel.org
-X-Gm-Message-State: APuU4Z9NmF+vmjQPlTOyI93bTpBWa7K310QXfHgDbraoUubITsvHGoaF
-	OTvS8LjbfeiiaLwAwocOZCtCf+D/60GFMJqwgug5uLcfRQAz9WkWzOu3
-X-Gm-Gg: AZFdTZfpw9+w2MrL8/v1MrIFXUEmBuyhC2VF/4ZZyc/1+FsY1Lh+Bpm51f/3qlagbeR
-	n7jSDXfIV5qCTyVLIPUBeEpXiS8qFDhf4krAyJPh4cTg6SxemiaUa3X0Wfdy8F5w9JeevCDLbip
-	92ucwy6cZEcp+SGLO3Z6yLtmu8svPzkPpSXmXLb3dNbi0MBE+wKjbDkExKGuHN8H+qGvgSxanph
-	/e+5Dsjhxt319Tdw38vlM5UGfKlCLevfMUP2vduIEatGWfQJhWgtVFBWkNsoRv8zBcjMUInZS+u
-	dAmOHiys+nYfAGlaZHtHvpgzcl2YuP9rE7Z3au1uhs6gezSkNUaSXVKTeBvDSva2zQQFdVzq9cZ
-	awoOfG/49oyxF4Ri94P4b39DuSSDdKe7ypoGAWhDxWw0Vq2xM/dwP1t7iOk0R/gt/Oj2E7nD8x9
-	NxmtW7cqGDJqTEuzaedexjloOauBZKXDSQ5BhnRPEqOhR+fQ+p1hEY7Z+8gi5rug0reUSVkDDWV
-	/Q+bZ59OVyk1qDBteASRl9kpQmpSeL7DR6RpDB8mkeH33wjmpWOxi8UMkPiNPI2wsmVj5oQFIuB
-	JDirJkLkQgNUfw0mPJGiD1I8yQ==
-X-Received: by 2002:a05:600c:3ba3:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bb88813444mr801113905e9.27.1796074148515;
-        Mon, 30 Nov 2026 13:29:08 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853368d3sm926170925e9.1.2026.11.30.13.29.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 13:29:07 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=B/N1aFs+;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=lzy3Kb4G
+DKIM-Signature: a=rsa-sha256; b=B/N1aFs+75N829/XzKqQruiT6sMcL7lLhqTgFdQsIXggoUWaehN1aXYIlZR4ymO8i8v/Nf0tRy+z3zNK02FDsqv5S3hfqaXnNHrWPRiLhYIwfiWzH8fYo/MWNuuLWmU0tqK5lgxYn2pRiNqG42vdLyg7x+JfzBWT8BYlykUSwDliNAlK3M0QObox99q2Ru7gUFtAwCe91fqEzLahzykkybzwukonK4qGEqR1DN9F6SzFv4uKvK393iyxhJPp0WVgVzqsXQDitEqK99SE3OHc6NR5p5fjbJGO0AFYKQ04LohF48jouaX5WrBeS71V5i0blBAVhdU2RqARP4GkH/YXpw==; s=purelymail3; d=atomlin.com; v=1; bh=A4Tzv7ACu47itgwHEmUbbrjsiZ4oZrrQHhmFMjgwjP0=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=lzy3Kb4GPYOU1BSEy8DNzXCRUvQAoVGMtXN462SJlXMSVf7edUU9LRFcqa8hv68maTRqg2mrv2WpAgt1CCT0NCgzAnfP129uM+Q9ncZZD7j3F9XQTuElL8RJcWmZ09QY/HgLMj66mFKXULnN0HmVbUWK3V9jGyYhp47kvas3tyH9yGcEiitTz0zQPGMavPDKyNJpZ1MszVnW9oXaMe8I4AHEWXHdctnYflJDcWjZoE7WxRG61MDiVxz2Xw09Yl/gRd59tn+cf9GKlJw8KIqxGvI8rk8TALaxsuvHwz2KLkNxDNBdeH0TeuLl37cZo7EaLtDkct2N7KC1YNaGYFG2Lw==; s=purelymail3; d=purelymail.com; v=1; bh=A4Tzv7ACu47itgwHEmUbbrjsiZ4oZrrQHhmFMjgwjP0=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-fsdevel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 364770897;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Mon, 30 Nov 2026 21:28:33 +0000 (UTC)
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: axboe@kernel.dk,
+	tglx@kernel.org,
+	aacraid@microsemi.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org,
+	frederic@kernel.org,
+	bigeasy@linutronix.de,
+	gmaglione@redhat.com,
+	vgoyal@redhat.com,
+	stefanha@redhat.com,
+	miklos@szeredi.hu
+Cc: atomlin@atomlin.com,
+	dwagner@suse.de,
+	eperezma@redhat.com,
+	tom.leiming@gmail.com,
+	ionut.nechita@windriver.com,
+	corbet@lwn.net,
+	vincent.guittot@linaro.org,
+	mingo@redhat.com,
+	peterz@infradead.org,
+	radu@rendec.net,
+	akpm@linux-foundation.org,
+	steve@abita.co,
+	sean@ashe.io,
+	chjohnst@gmail.com,
+	neelx@suse.com,
+	mproche@gmail.com,
+	nick.lange@gmail.com,
+	marco.crivellari@suse.com,
+	rishil1999@outlook.com,
+	linux-doc@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	fuse-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v18 3/9] lib/group_cpus: Add group_mask_cpus_evenly()
+Date: Mon, 30 Nov 2026 16:28:06 -0500
+Message-ID: <20261130212830.373057-4-atomlin@atomlin.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261130212830.373057-1-atomlin@atomlin.com>
+References: <20261130212830.373057-1-atomlin@atomlin.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -86,249 +96,219 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=eefc83f33b94c9ec17a59381db65d891745fb0197d21a109a97cd9920e45;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Mon, 30 Nov 2026 22:29:06 +0100
-Message-Id: <DN8V5C2BTUDM.3U916QR7M5WVR@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
-From: "koraynilay" <koray.fra@gmail.com>
-To: "koraynilay" <koray.fra@gmail.com>, "Amir Goldstein"
- <amir73il@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261129024233.2361718-1-koray.fra@gmail.com>
- <20261129024233.2361718-3-koray.fra@gmail.com>
- <CAOQ4uxi_c-8Yu=X2xGow-Z0pnT0z5Qg6ioGg+hJtiz+jVakG8Q@mail.gmail.com>
- <DN80U8EGA94O.3CSQDV5GXEV75@gmail.com>
- <CAOQ4uxhb3bfsctKMtNZMEx35ofBw6rzsLP8SiX27TroscuQeTw@mail.gmail.com>
- <DN8I9NR5BOCA.2HY15ESL5G31P@gmail.com>
- <DN8IDPJTPASJ.26LBOB3ISEKXT@gmail.com>
- <CAOQ4uxjaUDL3psCOP0Lekrr-RoLL1j3g15OZNUWPaZ0EAo_YbQ@mail.gmail.com>
- <DN8PW80456E4.2VGKHJYNQRGJX@gmail.com>
- <CAOQ4uxg-WYz6zu8LZbVrgBfS7rJx0hMeX9tZkLQ=WnYznjfOkA@mail.gmail.com>
- <DN8V29K4KGG4.DIS2Z9VGT34B@gmail.com>
-In-Reply-To: <DN8V29K4KGG4.DIS2Z9VGT34B@gmail.com>
-
---eefc83f33b94c9ec17a59381db65d891745fb0197d21a109a97cd9920e45
+MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 Content-Type: text/plain; charset=UTF-8
 
-On Mon Nov 30, 2026 at 10:25 PM CET, koraynilay wrote:
-> On Mon Nov 30, 2026 at 10:04 PM CET, Amir Goldstein wrote:
->> On Mon, Nov 30, 2026 at 6:22=E2=80=AFPM koraynilay <koray.fra@gmail.com>=
- wrote:
->>>
->> ...
->>> >> >>>
->>> >> >>> For PROJID, personally it could also just be put in FS_XFLAGS_MA=
-SK, my
->>> >> >>> concern is that it may break programs, even tho fsx_xflags is al=
-ready
->>> >> >>> expected to grow (as per your 276e136bff7e ("fs: prepare for ext=
-ending
->>> >> >>> file_get/setattr()")).
->>> >> >>>
->>> >> >>
->>> >> >> I am too concerned that this would break programs.
->>> >> >
->>> >> > Hmm, I'll ask the robot a bit about solutions to this, but...
->>> >> > what about adding an exception for PROJID that it must never be se=
-t in
->>> >> > fsx_xflags and only used in rw_mask (so for chattr -p)?
->>> >> >
->>> >
->>> > I don't think this is the answer. Let's see what the bot has to offer=
-.
->>>
->>> So the bot said that keeping PROJID outside of FS_FILE_ATTR_XFLAGS_MASK
->>
->> Don't you mean the other way around?
->>
->> PROJID is in FS_FILE_ATTR_XFLAGS_MASK and not in
->> FS_XFLAGS_FSXATTR_MASK?
->
-> Ah yes, typo.
->
->>> is the best solution, and suggested adding
->>>
->>> #define FS_XFLAGS_FSXATTR_RW_MASK \
->>>         ((FS_XFLAGS_FSXATTR_MASK & ~FS_XFLAG_RDONLY_MASK) | FS_XFLAG_PR=
-OJID)
->>>
->>> to be used in the code/docs.
->>> I'm not sure this is the best, but it would simplify reading the code.
->>>
->>
->> This is exactly what I was looking for.
->> PROJID is only singled out in one place (here) when defining the macro
->> and a comment above the macro explains why.
->> From this point on the macro describes a trait, which has a very clear
->> meaning, without mentioning any specific flag.
->>
->> Good job, bot ;)
->
-> Yes, though, when trying to change the current code to use it, I'm not
-> liking the name too much, since it seems like it's a subset of
-> FS_XFLAGS_FSXATTR_MASK, while it's actually not, since
-> FS_XFLAGS_FSXATTR_MASK does not include PROJID.
+From: Daniel Wagner <wagi@kernel.org>
 
-Another option for FS_XFLAGS_FSXATTR_RW_MASK is FS_XFLAGS_NOMASK_RW,
-which I like a bit more but I'm not sure.
+This commit introduces group_mask_cpus_evenly(), which allows callers to
+distribute a specific CPU mask evenly across groups. It serves as a bounded
+version of group_cpus_evenly().
 
-(Forgot in the previous reply)
+While group_cpus_evenly() operates on the global cpu_possible_mask,
+group_mask_cpus_evenly() confines the distribution strictly within the
+boundaries of the caller-provided mask. It preserves the kernel's native
+two-stage spreading logic, first prioritising CPUs that are physically
+present (cpu_present_mask) to prevent I/O starvation, and then distributing
+any remaining vectors to non-present CPUs to maintain hotplug safety.
 
->>> Also, could we change FS_XFLAGS_FSXATTR_MASK to FS_XFLAGS_FSXATTR? (and
->>> so also FS_XFLAGS_FSXATTR_RW)
->>
->> This reduces readability considerably IMO.
->> There needs to be a clear separation between the
->> flag macros and the flag collection macros (traits if you will).
->
-> Hmm, fair, I proposed this change because the names are getting a bit
-> long and formatting the code is harder, also they have FLAG*S* that can
-> indicate it's a collection, but that's easily missable (and indeed, I
-> can never remember if it's FS_XFLAG_MASK or FS_XFLAGS_MASK, one more
-> reason removing the _MASK may be beneficial, at least to me lol).
->
->>> And I'd also change FS_FILE_ATTR_XFLAGS_MASK to maybe only
->>> FS_FILE_ATTR_MASK, so it's not too long.
->>
->> Losing the FS_XFLAGS_ prefix is not good IMO.
->> I did want to offer a change to FS_XFLAGS_FILEATTR_MASK
->> to be consistent with the rest of the collection/trait macros.
->
-> Hmm, right, FS_XFLAGS_FILEATTR_MASK does indeed look better, though it
-> is getting a bit hard to distinguish between them when they have such a
-> long prefix.
->
-> FS_*_FL are easier to read.
-> Actually, could we maybe do something like FSX_ as prefix, if the FS_
-> prefix is not that important?
->
-> FSX_IMMUTABLE
-> FSX_PROJID
->
-> FSX_RDONLY_MASK
-> FSX_FSXATTR_MASK
-> FSX_FILEATTR_MASK
->
-> or if FS_ is important:
->
-> FS_FSX_IMMUTABLE
-> FS_FSX_PROJID
->
-> FS_FSX_RDONLY_MASK
-> FS_FSX_FSXATTR_MASK
-> FS_FSX_FILEATTR_MASK
->
-> or maybe?
->
-> FS_XFL_IMMUTABLE
-> FS_XFL_PROJID
->
-> FS_XFL_RDONLY_MASK
-> FS_XFL_FSXATTR_MASK
-> FS_XFL_FILEATTR_MASK
->
-> or something else that is shorter, idk.
->
->>>
->>> And at this point, we should consider all _MASKs to be frozen and only
->>> expand FS_FILE_ATTR_MASK, with the exception of converterd FS_*_FL
->>> flags.
->>
->> This is something that we can definitely document as a guideline -
->> use the latest v1 syscall uapi for new flags, with the exception of
->> xflags for existing FS_*_FL flags.
->
-> Yes.
->
->> However, a filesystem can only report a new flag after it has opted into
->> masks,
->
-> Report as RW or as RO?
->
-> Since for RO reporting it doesn't need to, it just needs to do that for
-> get (and actually, only for the wanted xflag, it probably doesn't even
-> need to report all its xflags in rw/ro masks apart from e.g. MAYSHARE...
-> or maybe not even in the masks, since on the set path vfs treats it as a
-> "legacy RMW"/VER0 filesystem).
->
->> so if a new flag requires converting many filesystems,
->> it may not be realistic to maintain the freeze rule.
->>
->> Hopefully, the work on the may-share flag came just at the right time
->> to allow for the ro_mask exception, so observing the guideline for
->> new read-only flags seems doable.
->
-> Yes, MAYSHARE for testing read-only, BTIME for testing read-write (and
-> read-only).
->
->>
->>>
->>> so:
->>>
->>> FS_XFLAGS_FSXATTR would have the ones that are in right now + all new
->>> FS_*_FL converted ones (same for RDONLY and COMMON, etc)
->>>
->>> FS_FILE_ATTR_MASK would have all FS_XFLAGS_FSXATTR + all new ones
->>> (MAYSHARE, BTIME, ...).
->>>
->>
->> Yes, it sounds like we are converging :)
->
-> Yes, though that has been my thinking since the first time I wrote
-> "FS_FILE_ATTR_MASK" for the ptime patch :D
->
->>> > Isn't PROJID in FS_XFLAGS_FILE_ATTR_MASK, but not in
->>> > FS_XFLAGS_FSXATTR_MASK?
->>> > Is there more to it than that?
->>>
->>> Currently it's set like this, and there shouldn't be anything more to
->>> it.
->>>
->>
->> Nice. Looking forward to v4.
->> I hope I have some time to rest before, but probably not :)
->
-> I should take >=3D 1 breaks too instead of working on this when I'm not
-> doing other stuff, but I already know I won't :)
->
-> Thanks,
-> koraynilay
->
->> Thanks,
->> Amir.
+Signed-off-by: Daniel Wagner <wagi@kernel.org>
+Reviewed-by: Hannes Reinecke <hare@suse.de>
+Acked-by: Frederic Weisbecker <frederic@kernel.org>
+Acked-by: Marco Crivellari <marco.crivellari@suse.com>
+Co-developed-by: Aaron Tomlin <atomlin@atomlin.com>
+Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+---
+ include/linux/group_cpus.h |  3 ++
+ lib/group_cpus.c           | 97 ++++++++++++++++++++++++++------------
+ 2 files changed, 69 insertions(+), 31 deletions(-)
 
+diff --git a/include/linux/group_cpus.h b/include/linux/group_cpus.h
+index 9d4e5ab6c314..defab4123a82 100644
+--- a/include/linux/group_cpus.h
++++ b/include/linux/group_cpus.h
+@@ -10,5 +10,8 @@
+ #include <linux/cpu.h>
+=20
+ struct cpumask *group_cpus_evenly(unsigned int numgrps, unsigned int *numm=
+asks);
++struct cpumask *group_mask_cpus_evenly(unsigned int numgrps,
++=09=09=09=09       const struct cpumask *mask,
++=09=09=09=09       unsigned int *nummasks);
+=20
+ #endif
+diff --git a/lib/group_cpus.c b/lib/group_cpus.c
+index b8d54398f88a..5f0d93a9e3c6 100644
+--- a/lib/group_cpus.c
++++ b/lib/group_cpus.c
+@@ -467,27 +467,30 @@ static int __group_cpus_evenly(unsigned int startgrp,=
+ unsigned int numgrps,
+ }
+=20
+ /**
+- * group_cpus_evenly - Group all CPUs evenly per NUMA/CPU locality
+- * @numgrps: number of groups
++ * group_mask_cpus_evenly - Group all CPUs evenly per NUMA/CPU locality
++ * @numgrps: number of cpumasks to create
++ * @mask: CPUs to consider for the grouping
+  * @nummasks: number of initialized cpumasks
+  *
+- * Return: cpumask array if successful, NULL otherwise. And each element
+- * includes CPUs assigned to this group. nummasks contains the number
+- * of initialized masks which can be less than numgrps.
++ * Return: cpumask array if successful, NULL otherwise. Only the CPUs
++ * marked in the mask will be considered for the grouping. And each
++ * element includes CPUs assigned to this group. nummasks contains the
++ * number of initialized masks which can be less than numgrps.
+  *
+  * Try to put close CPUs from viewpoint of CPU and NUMA locality into
+- * same group, and run two-stage grouping:
+- *=091) allocate present CPUs on these groups evenly first
+- *=092) allocate other possible CPUs on these groups evenly
++ * the same group.
+  *
+- * We guarantee in the resulted grouping that all CPUs are covered, and
+- * no same CPU is assigned to multiple groups
++ * We guarantee in the resulting grouping that all CPUs specified in the
++ * provided mask are covered, and no same CPU is assigned to multiple
++ * groups.
+  */
+-struct cpumask *group_cpus_evenly(unsigned int numgrps, unsigned int *numm=
+asks)
++struct cpumask *group_mask_cpus_evenly(unsigned int numgrps,
++=09=09=09=09       const struct cpumask *mask,
++=09=09=09=09       unsigned int *nummasks)
+ {
+ =09unsigned int curgrp =3D 0, nr_present =3D 0, nr_others =3D 0;
+ =09cpumask_var_t *node_to_cpumask;
+-=09cpumask_var_t nmsk, npresmsk;
++=09cpumask_var_t nmsk, local_mask, npresmsk;
+ =09int ret =3D -ENOMEM;
+ =09struct cpumask *masks =3D NULL;
+=20
+@@ -497,9 +500,12 @@ struct cpumask *group_cpus_evenly(unsigned int numgrps=
+, unsigned int *nummasks)
+ =09if (!zalloc_cpumask_var(&nmsk, GFP_KERNEL))
+ =09=09return NULL;
+=20
+-=09if (!zalloc_cpumask_var(&npresmsk, GFP_KERNEL))
++=09if (!zalloc_cpumask_var(&local_mask, GFP_KERNEL))
+ =09=09goto fail_nmsk;
+=20
++=09if (!zalloc_cpumask_var(&npresmsk, GFP_KERNEL))
++=09=09goto fail_local_mask;
++
+ =09node_to_cpumask =3D alloc_node_to_cpumask();
+ =09if (!node_to_cpumask)
+ =09=09goto fail_npresmsk;
+@@ -511,20 +517,19 @@ struct cpumask *group_cpus_evenly(unsigned int numgrp=
+s, unsigned int *nummasks)
+ =09build_node_to_cpumask(node_to_cpumask);
+=20
+ =09/*
+-=09 * Make a local cache of 'cpu_present_mask', so the two stages
+-=09 * spread can observe consistent 'cpu_present_mask' without holding
+-=09 * cpu hotplug lock, then we can reduce deadlock risk with cpu
+-=09 * hotplug code.
+-=09 *
+-=09 * Here CPU hotplug may happen when reading `cpu_present_mask`, and
+-=09 * we can live with the case because it only affects that hotplug
+-=09 * CPU is handled in the 1st or 2nd stage, and either way is correct
+-=09 * from API user viewpoint since 2-stage spread is sort of
+-=09 * optimization.
++=09 * Create a stable snapshot of the mask. The grouping algorithm
++=09 * requires the CPU count to remain constant across its multiple
++=09 * passes. This prevents allocation failures if the caller passes a
++=09 * dynamic mask (e.g., cpu_online_mask) that changes concurrently.
+ =09 */
+-=09cpumask_copy(npresmsk, data_race(cpu_present_mask));
++=09cpumask_copy(local_mask, mask);
+=20
+-=09/* grouping present CPUs first */
++=09/*
++=09 * Grouping present CPUs first. We intersect the provided mask with
++=09 * cpu_present_mask to ensure that we prioritise physically
++=09 * available CPUs for the initial distribution.
++=09 */
++=09cpumask_and(npresmsk, local_mask, cpu_present_mask);
+ =09ret =3D __group_cpus_evenly(curgrp, numgrps, node_to_cpumask,
+ =09=09=09=09  npresmsk, nmsk, masks);
+ =09if (ret < 0)
+@@ -532,34 +537,64 @@ struct cpumask *group_cpus_evenly(unsigned int numgrp=
+s, unsigned int *nummasks)
+ =09nr_present =3D ret;
+=20
+ =09/*
+-=09 * Allocate non present CPUs starting from the next group to be
++=09 * Allocate non-present CPUs starting from the next group to be
+ =09 * handled. If the grouping of present CPUs already exhausted the
+-=09 * group space, assign the non present CPUs to the already
++=09 * group space, assign the non-present CPUs to the already
+ =09 * allocated out groups.
+ =09 */
+ =09if (nr_present >=3D numgrps)
+ =09=09curgrp =3D 0;
+ =09else
+ =09=09curgrp =3D nr_present;
+-=09cpumask_andnot(npresmsk, cpu_possible_mask, npresmsk);
++=09cpumask_andnot(npresmsk, local_mask, npresmsk);
+ =09ret =3D __group_cpus_evenly(curgrp, numgrps, node_to_cpumask,
+ =09=09=09=09  npresmsk, nmsk, masks);
+ =09if (ret >=3D 0)
+ =09=09nr_others =3D ret;
+=20
+- fail_node_to_cpumask:
++fail_node_to_cpumask:
+ =09free_node_to_cpumask(node_to_cpumask);
+=20
+- fail_npresmsk:
++fail_npresmsk:
+ =09free_cpumask_var(npresmsk);
+=20
+- fail_nmsk:
++fail_local_mask:
++=09free_cpumask_var(local_mask);
++
++fail_nmsk:
+ =09free_cpumask_var(nmsk);
+ =09if (ret < 0) {
+ =09=09kfree(masks);
+ =09=09return NULL;
+ =09}
+ =09*nummasks =3D min(nr_present + nr_others, numgrps);
++=09if (*nummasks =3D=3D 0) {
++=09=09kfree(masks);
++=09=09return NULL;
++=09}
+ =09return masks;
+ }
++EXPORT_SYMBOL_GPL(group_mask_cpus_evenly);
++
++/**
++ * group_cpus_evenly - Group all CPUs evenly per NUMA/CPU locality
++ * @numgrps: number of groups
++ * @nummasks: number of initialized cpumasks
++ *
++ * Return: cpumask array if successful, NULL otherwise. And each element
++ * includes CPUs assigned to this group. nummasks contains the number
++ * of initialized masks which can be less than numgrps.
++ *
++ * Try to put close CPUs from viewpoint of CPU and NUMA locality into
++ * same group, and run two-stage grouping:
++ *=091) allocate present CPUs on these groups evenly first
++ *=092) allocate other possible CPUs on these groups evenly
++ *
++ * We guarantee in the resulted grouping that all CPUs are covered, and
++ * no same CPU is assigned to multiple groups
++ */
++struct cpumask *group_cpus_evenly(unsigned int numgrps, unsigned int *numm=
+asks)
++{
++=09return group_mask_cpus_evenly(numgrps, cpu_possible_mask, nummasks);
++}
+ EXPORT_SYMBOL_GPL(group_cpus_evenly);
+--=20
+2.55.0
 
-
---eefc83f33b94c9ec17a59381db65d891745fb0197d21a109a97cd9920e45
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaw3qogAKCRDmj22qf5IG
-XKMFAQCApmbZqRCwqzmssimx7W7pTZHNLWr7DfklwGGbAJgp/wEAiGxhiVoyvy36
-kqrx8lOtNLegl0QO8MSdiwNGd1O2OA0=
-=lVx8
------END PGP SIGNATURE-----
-
---eefc83f33b94c9ec17a59381db65d891745fb0197d21a109a97cd9920e45--
