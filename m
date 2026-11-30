@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035759;
-	b=nYnCfZ5/A55B/p3r1oUXUT5DrQ1vnh8MV2dw6Rkilu87tc8ULHN1pq6srfg4pnta9P2L
-	 +fEpcRtWCd1Xn1dACu2xO+oeNvCaczs48CdR5gzrCIkZgXFvDzDnXrqVYki0yruIgoQOe
-	 uCjJ1k2HVhHKbY38PbsUaQ6ukn8YR0DD+slxxNZZ/cvhJzGiPTUlIfYafkgPMhZ6gUu3M
-	 6zG55f6PNeu3EK8xckALHBj9Mn9KmhIzwIg+/iFr5m3D50mA4bI0FDJvlUA4R2oeoBBJG
-	 NOU2E4jyz2JoyU6jgx4TBumBVDct7wGEbWlsEVM5q1vCktEYlF/lsvTHu0yc4XmK+4w==
+	t=1796035801;
+	b=0qqDI0FhCb30MnpC9WURSorY+ctXDQrxIujAwMNgKEhvCNVKJKXeSVJ3ZviWzNhoO5xu
+	 NiBDin37ukuPJNa4E/DkMhFgOnJkXYJJ4Lqcbwb4Crb6r3whi5uwRckEc47UyjdcMcn3x
+	 QamR0iKIBHGn1VZNhwpM6QLWFKMDpVldytB1HJmfVLqjik5aY/hcsat7EMb+gRl8ULcLM
+	 0FyXBknyu/krQjA+EWy9Kz+rO/FMjQneAvB9BTsT47HdmtIYu6NJ93CuFI4T1X0lfigKH
+	 JzJi9KIrAuN0XSGAxDdMb+WafTIYc+r8PN02MqkTm3aELmcaadQPoMnukNlNactBkTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035801;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=DVbiFRfna/ueuT+4nZ61Z392D/f34D5CorQWS6Qpgt4=;
-	b=EGEED6+m1W5m+qpxnHYCiRFY474WoxT4LtTcjR0aXfJQQnRn5gLiUjQq9nFLE0jVzkNY
-	 aHIrkFdzpI/nBeUBqqdcCXSmjcrloZBLweaa3TtfvJoZT/F0+dAFWaH4TdTHGOb+vBFom
-	 e8GzMxfDf0J8FjbPvBtiZDYEKrWcKAOayLAnM1hK5F704eAB40cmOA5WGt3XdrQGQYnVI
-	 LrnKhAuew3eZ+LOD7Zl+64VHFvNA5loET4nOEy0z9hahJ1WHHYJfMLRwJ3vwfzxbysVLU
-	 p4DwzmfnO/u1De3eExLW4jAMTZsSmljHwL7MIep0oFIs5Dm0Q6F7iNrRkidCEz0yWUA==
+	bh=fGfMxlJ9v7yurlHH/b93RRS8h6Eu87KMzvmXqr6fPuo=;
+	b=bRkzT4Z38IkQB77CXjGI3RPnRtG9CcAIb45DPu904T/b7Iz3CyoHkC4cdp11lyK8WLEk
+	 oWcPM+jjnHisilhQuVF5dytoRPOAR6EXZEAQJr4O+sMsYfMiKRrA2/XiZas2vqKVgfzue
+	 QQem0k8MvcQ8TO0joytPp/NxECSk+kxnvPeD3oqelXJcD21aQLoJA9OiYsFcG8WQ6LPEZ
+	 WeS4liIZvN1hyOx92PghfZJBAIcPiVkMYNpJ3/O1vusr3F3MFMsZNw0L8H9WgJiGp6CxJ
+	 J36pMhcTraweRN/s6ADe/+/BbbaXN1Ov1RzTg9PYAe6+H1DlcuumcHPValZ1oLNPc4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjgQky2W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O0MSdSX8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31894606A329
-	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 10:49:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842ED606A339;
+	Mon, 30 Nov 2026 10:50:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjgQky2W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3D011F00899;
-	Mon, 30 Nov 2026 10:49:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O0MSdSX8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 078451F00898;
+	Mon, 30 Nov 2026 10:49:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796035758;
-	bh=DVbiFRfna/ueuT+4nZ61Z392D/f34D5CorQWS6Qpgt4=;
+	s=k20260515; t=1796035801;
+	bh=fGfMxlJ9v7yurlHH/b93RRS8h6Eu87KMzvmXqr6fPuo=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PjgQky2Wqf93ejr5mY6nHFndNFlW5wq5Zg2fspbQkL0ZkhwSdAyyUtrZYVDfhOtPI
-	 hG43etj5KFwLFoGyyXI/sW2TpO91PsJFo/Cnf0tVib5YB/zYs0RlIaWf9mNOeNtPl0
-	 3T7avMHE2Nppkc/a3GhYp88ZLpsK3w4t0TaMlrm7sOWMZTDDHLCM28Jc6t/jN6kZZ+
-	 m5WMMF+tpPgggYm6vtzMye03ERsBlBX3JZAD4Cklz48FbLGkoqxnDWrxrs3hoTbgfd
-	 ZZLXa77frHM7n8jfqPSjFqDUm1un4k8vjsgzCpCjZ5fiWGZRCirszWTP+NeRKokylp
-	 KiAhP5Cv3xCqw==
-Message-ID: <c45c8b8c-0ccc-4e0e-898f-039f84fe1e56@kernel.org>
-Date: Mon, 30 Nov 2026 11:49:07 +0100
+	b=O0MSdSX8RJbSsCYF4hE1Sw82veTeHBUcxn6fdgM+7pEAJEQOvWaGo20nMppMGt/KF
+	 is1upUk6bd0ou+oBP1cfvHigRu6gRM5AmJQe91eAGr5ekmDJ2UEt/riwUua6umvd2M
+	 I9jFjQxlya/O4T5L14r4DFrNLK4EqiizXks/8SiUfw9bfVCrv5KLtp+5Fstn/QA8Mc
+	 kN8WcNVZdltdqeQ4nK+okbVYS/yd7/pvBmvdQ97+VUJnaeLl55D92HSq3MJKqHBYjY
+	 +rqF5wAHexYx2DsVRRS4BKxxSlk2Q6oHnY6uxd8Qk7RDRhRspUpv1mUXhU7+5R8g43
+	 fcfkeiAzjkf9g==
+Message-ID: <57509747-f762-4ca9-84ee-1ec96b43243a@kernel.org>
+Date: Mon, 30 Nov 2026 11:49:49 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/3] mm: don't allocate page tables with the folio
- locked
+Subject: Re: [PATCH v2 1/3] mm/memory: allocate the deposit page table with
+ NOFS in do_set_pmd()
 To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
  Andrew Morton <akpm@linux-foundation.org>, Zach O'Keefe
  <zokeefe@google.com>, Hugh Dickins <hughd@google.com>,
@@ -67,8 +67,9 @@ Cc: "Liam R. Howlett" <liam@infradead.org>, Nico Pache
  linux-mm@kvack.org, Matthew Wilcox <willy@infradead.org>,
  Jan Kara <jack@suse.cz>, Johannes Weiner <hannes@cmpxchg.org>,
  Rik van Riel <riel@surriel.com>, Song Liu <songliubraving@fb.com>,
- linux-fsdevel@vger.kernel.org
+ linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
 References: <20261127091344.113688-1-azpijr@gmail.com>
+ <20261127091344.113688-2-azpijr@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -115,29 +116,34 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261127091344.113688-1-azpijr@gmail.com>
+In-Reply-To: <20261127091344.113688-2-azpijr@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 11/27/26 10:12, Jose A. Perez de Azpillaga wrote:
-> David asked for the remaining places that allocate with __GFP_FS while
-> holding a folio lock [1]. The fault path and khugepaged still allocate
-> page tables that way.
+> On ppc64 with the hash MMU, do_set_pmd() allocates the page table to
+> deposit when the caller did not preallocate one. Both callers that let
+> it allocate hold the folio lock: set_huge_pmd() in khugepaged never
+> preallocates, and finish_fault() has no preallocated table when the
+> page table was removed after __do_fault() checked the PMD.
 > 
-> Patch 1 allocates the deposit table in do_set_pmd() in a NOFS scope.
-> Patch 2 does the same for the tables set_huge_pmd() allocates.
-> Patch 3 makes finish_fault() retry the fault instead of allocating when
-> the page table went away after __do_fault() checked the PMD.
+> Allocating with __GFP_FS while holding a folio lock can deadlock in
+> reclaim, for example the memcg reclaim deadlock on cgroup v1 described
+> in commit 63f3655f9501 ("mm, memcg: fix reclaim deadlock with
+> writeback").
 > 
-> Tested on x86_64 and on ppc64le with the hash MMU in QEMU.
+> pte_alloc_one() takes no gfp flags, so allocate the table in a NOFS
+> scope.
+> 
+> Fixes: 34488399fa08 ("mm/madvise: add file and shmem support to MADV_COLLAPSE")
+> Fixes: 1d65b771bc08 ("mm/khugepaged: retract_page_tables() without mmap or vma lock")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> ---
 
-While doing some digging over the weekend, I think we have another case where we
-allocate with the folio lock held: shmem_replace_folio().
 
-I think the calling code can make the decision (shmem_should_replace_folio)
-without holding the folio lock.
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Can you take care of that as well? Can do separately from this series.
 
 -- 
 Cheers,
