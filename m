@@ -1,131 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796071122;
-	b=eS4G2MM4BMyYJ0ak9oTqE9U1078grS3BmiVgCfCnuOxI9VqFRosAUHq5FcGe4Lhtj+0p
-	 sqqMV91/DpwLGjHWzvRetGn8PHt+JSYI6QJf2mXwpytKuTi+bxCYMMbtF0CJprbYnokY6
-	 7pcq/u+RbEFfzXxWSAsb0YxkB18zZ3fHyQD7cVCxRHuaVeZn7PE5wdo/7IozPS0V5Jryj
-	 24xL3eNA4Xb2J0C4rAWxEvbuJoIDgAHfiesKmC306fV6uz8BFOzMsXbxy8np3by1rx09+
-	 s29e+Xf2auj5b7wTbf7FRP8kdmtHIKDO/TQkD+kHEwjACeEpDKdbk/eTjjSNaUIYdhg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796071122;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796072687;
+	b=k/R55dk5lPOtkTPryF5ws2ghh/U4C6dHDX6laYjI7tGGkVDwVilfKIrGlUUJsoTzIP7w
+	 +/1Eb0X/LT/zYxvOdv03uKF8vaT8j+WDy0bNjZr6ge/GTKxHzSs8Hip7xtxtP2HHW2umx
+	 R5hT6QdtDV15uJgP0vc1VGYr756qNWl2xoXD1HZxwr4k2uhiNlBiMR7ourCZMUtb5JZqe
+	 D3fVj0WI/9p9ham7FJXpy04FVSVJZLeVD9PfSczS4C5kGTP5Hlqeg5ZirqN/r0bJNHGgO
+	 ufd0/G2sy4JFS43xV4LAPu89uTyGwucAIMusvV6mXsEQhzi9sLyMwQeoBqFO/FDtUhA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796072687;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=VA5F91oqujVlKuDc8RMsvGCDLCRv87oa7Y2SFdOHFm4=;
-	b=u3SzP+Pn19QBQ7xKwTH1/YtdNfUVKBEuHgS1AOMzPfviFFE3iIT6WWghbbQGJWGppvVe
-	 wRuJceFdf0+3zd7iB+k7SE4vrYC3hVY+Rx9GRL7A1VLL6VvNVkVDV5ifgdMxbwSx3YNJc
-	 8OzWiVkmQEjDQ7z1N+5PMyhwkXHIZ/jM5DKwj19uuNZd8eqd/BciPpV0KK/Dpm3aPzbTl
-	 h66t2hI/BhwbaVTlzsCdI5hhKlOuIKOb9fgLRLUOhXFHXbdshC65+7zEy7L3JDswM6jk7
-	 lSnADte2n1g425DpWNuMV3uUJrKJ6PUBSaQK04Aig1P7LlTuKY1cjP9ea2vWLZRE4ig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IENJW7mM;
-	arc=none smtp.remote-ip=74.125.224.52
-Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Jr5ZTV74xxpdP+cgdC97dO1ONHRJmgjcxaje/hqOZkQ=;
+	b=QZ/d9iyJqwdbU0GTHHLjTkCoKAMkXbwsTCsQ6hSqUUUq+99+b+hPtAogSKHf1DUz4j0M
+	 vh3uSI52Fhq68DawzcC470DWImBzAGb3x8Tp3zko4HNzSj58uwrKZf50c4PHIFDAP2qJh
+	 ViKiX6vZH86MFHF/dMNBOD6JcazhWs7SDjLVR5QPeNOlNg50hQZnKMvD3isapIcWBhtTj
+	 l8a5GDecbngdxGm9QcudiAnQB2umaJ0LZn+uSoC86beyX7fvqBzVrrvJLSVlfr3Zj1rgc
+	 0y/Iw4HLlCfxpY3t7if67t37sF5majQHz7UiVRBS7UkdqQyKPrjBBKLd60vaRPurkpw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O4jrY7ya;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE39606A320
-	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 20:38:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EE39606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D390606A330
+	for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 21:04:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D390606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IENJW7mM
-Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-67c24619b19so537699d50.2
-        for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 12:38:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O4jrY7ya
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b596afb4c5so13050306a12.1
+        for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 13:04:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796072685; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ol9FuuH9UjItuEIV/OQ9H3mwkZI/ncIWXGBVd1FND5/4BV3GXC0wYxgBAnNOFUEoq+
+         vEj240LlTzwEgqR6ork3unlzC2fhOkopfvAg0wt10q05Bqv43ev9CvK3Ky+81+g5lMx2
+         XgVJ3TtMGb2SwRBs7YZGzJLIACXrrNLIkFV/5Nn2Gsb82wE4zRlI1aKvBEuMID+lTp56
+         q9jp6qExflBphX0qqO9Q5Se0cLUyN1BUeYsG7w75RUeDWKrfqCq0dqvmQL96Y/BVzrWO
+         YKUo/xVnhvbeVpiQOKXSKYqY4bPQOnfxLQ8USFMPM9C3ApOSkDckcfQ5WFdq6vB85fq3
+         r/Sw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Jr5ZTV74xxpdP+cgdC97dO1ONHRJmgjcxaje/hqOZkQ=;
+        fh=ULw5unXRVB5sLzXKcvQSIw/5aF/4p6W3+VJoyQ1BXBk=;
+        b=l1xH8Z5YCsZo7t3TrVLUq3UtoaDD19tbv8Ec9mHWLXkEF7Nd3Q91ftwEVO7gZt39KU
+         CKF5ehrnbjcpvdrE812F30f5KsJVwclFXMFWeGxrOnhE/FrRz2WXNTcv/yYggNiCMkxk
+         f0tQMgQTXUc7MRypBNrSxcRyDg3X8JeONWLzPKG/0rMJ0YrNrRBI13Jx9EW4T/3WS+63
+         tLIvfgXvPFzwAceYwFA6uaDEXXXR+Nm+MNwi1abBmqfVJC++esTWUzZe7zzqir336hzf
+         AnzLvYkmjQKGysUS2WoQ9iVIVtxc382cpllFCpCD59IF6KtrYQtoDwsiO6fcURRKtHbI
+         7wWA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796071120; x=1796675920; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VA5F91oqujVlKuDc8RMsvGCDLCRv87oa7Y2SFdOHFm4=;
-        b=IENJW7mMJHuqSly6YeJuIQvg3sTzGCfZS9+ZDrc8ILtGbjlxS60dyvO/O791JsGBvi
-         fjEjYVG8j2ugrnQcVBnh77F3sdCmVj1zrevRU3lOr2sgRIYGUylyjzCYZLuzeZGY0+JV
-         +XL4ffBpPY9zhLkC+k1rXHf8jDZrrmSre32A5e31J8j5WvkMxh3aXWu3JoIZIPTo7dIk
-         DRCqq+nrrZsqaJmcRbBKayj1lcKVAbChgMwrn69YbEiPHUCGNSjQ/RRiIV6pXWNEvXZ5
-         0V6sr60inrvzF22gMZEo7R+/zefl19H1tdgzlpXicd1Cf3t0MaEjl1uRZZI7aM7+WPwX
-         6nqQ==
+        d=gmail.com; s=20260707; t=1796072685; x=1796677485; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Jr5ZTV74xxpdP+cgdC97dO1ONHRJmgjcxaje/hqOZkQ=;
+        b=O4jrY7yakYszGdUx/W6hxVuUlKfdK+OJQFN+ndvpzBnHGuzuvMf8GrxPGDCl3TOJ4N
+         0Mdq3m070WUPt+V+eTl8/KLQDJpTx6AOilTDKerzvUZ0K3+ZpCHW9sVftRsjiA6o4naz
+         iLuh58jFe9C/CJT+thVL0YGMTsA6SNHt9lNQGaW8zKKVM04JMiJBTKHa4lPRIGtKuHSE
+         RkvcrtBhiv4CLPFW/Z1mH6ttHfT4xu4+S/mHjhzms8EbWcthR2TaNkcU2+oZQVgtMRmg
+         yQmeMNVAV80/raPi/XR19ZI3d8tK+AC2kN9N5pBOSdCb30/OeILMcYQl/TMd9DS6u3jm
+         +4mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796071120; x=1796675920;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=VA5F91oqujVlKuDc8RMsvGCDLCRv87oa7Y2SFdOHFm4=;
-        b=0BRiGlVW6gvFWLOr7Yu7S4imNt6KMjp2587c/zI04cicntxVMSKcWN2lXEHuvPUmmJ
-         l5E7eeguj5OVATgMnN2PXHvAyTtcalBRbE+O5ay2a0q55c87trP/WlRx8M05Nw8y4D+3
-         07GEsdYy7l9qPsZbnBgBgtnBhB3TDftzaZoxm2ta/ir4fFZ0cLDTlnTFRhMKXCKcGPVh
-         U5uhLI0f0dCqb5yXO/9tNGz3/njyVp0T5TJGYaqzi7srnYBiGxet4ZKK4iveGS8r8w3H
-         2N5XzRH6p3mCmDVFezXryL66nbJzPyuE4ftIcFPzkLhVyZgpVopASNy3rKeWNQmcnlxf
-         BIaw==
-X-Forwarded-Encrypted: i=1; AL+hErEndO5rJjc/kvkWodQR/krw528hXuNiZvirRfI7+iP0eqlQUVcRJWOE8NAo8NpxVBt8jj5vTP0vQSQWXwJ8@vger.kernel.org
-X-Gm-Message-State: APuU4Z+K73NPtspQVUjn2OJ0NWbtBUaPjAz7IySjNyVALM4Ith/HvFMh
-	deRr4BySX53KsLlillRqlwbB13aHYUXl2TqMr/cE9DnIIQOn9IJYnsmpj0whAuOInYU=
-X-Gm-Gg: AZFdTZdrkGpER5nR9ZhzlL0YeL5LXiFaUGA/4niABBuNzi5YodifyUf4TfbHlGdHq6d
-	k6joAc3KM2Vl0Ugb1AevCpEPsRAPOXtJizk4+FDy32oNUY8XTNIAF3IF4Q+lijJOKg3WY1ummFc
-	XU7Mxx/jS3YDVMlrWegEUwdyjr/vhI99ecUXrZNqFJSNHr4TJjJnsmkfM/8UIF3ebasp2eNswfX
-	i+HnDTQhUprbkDMyDXyvOZZWo0QWaAoyFcUmI7J52ZpBJ4F0/5n+B/gqOHe/sqld+QquP63iz1m
-	LMEU+sWAq4nLenI0qz5RGFMlzrC7VmW0aJ7SjKi5jAbZq/MO/sHuKUEvHH+Pka5f9u9nsHSWfuM
-	NcV4R7HJe6NuKvCjuaNlmT+JfGozSW7U8fk2rTYpt6gz/pjT62dX8jyIEulmgpuk895nhOhLoip
-	UvtS3OZ0gAgZt1+Rbd8vaPVfjE1WFVinAhyFtCDcaA8cJYjyEYCow2oQ/QuweUotzcYetI0w56N
-	qcSbvbGwlo3abxoXqVqYj/UNxWVbguL/BD/ot96oZAehcH3DhPOkHT8VBbcXfSnyLfPKwL7G01X
-	gkP0t8W7jOKRvfBg2HcCUqPjVrUPiaRrKxFD4Ac27duixp1oE8gCfcjdwp472A90k488QJ71LjG
-	ZuiugZ7ZSuqr0XEeK5KQOK3BMu5Qjm4YINF6mSHNBReTUsejFNPIZhCeAtp7A+h4SwEpJJqg=
-X-Received: by 2002:a05:690e:440f:b0:67d:b6d4:444 with SMTP id 956f58d0204a3-67df4410b8emr12191305d50.34.1796071120212;
-        Mon, 30 Nov 2026 12:38:40 -0800 (PST)
-Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:2180:2437:3f85:6ff6])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df33b7502sm15787468d50.20.2026.11.30.12.38.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 12:38:39 -0800 (PST)
-Message-ID: <26bf2beb0e958385812405d43eed469333f31b94.camel@dubeyko.com>
-Subject: Re: [PATCH] hfsplus: bound B-tree map node traversal
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: shaos <shawnq1@163.com>
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li
-	 <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Mon, 30 Nov 2026 12:38:38 -0800
-In-Reply-To: <20261128082828.3075144-1-shawnq1@163.com>
-References: <20261128082828.3075144-1-shawnq1@163.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+        d=1e100.net; s=20260707; t=1796072685; x=1796677485;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Jr5ZTV74xxpdP+cgdC97dO1ONHRJmgjcxaje/hqOZkQ=;
+        b=kdP7iE7/Y+1xaLl88Dw+Ac46NAJ+Mz2sKwJv2I3SQk6uMItwmUEK0TLZT3x5H85eEm
+         W04X04QqUxyVtx8znTX4HcavrGmtIQXiPmHLF+qxrFXWtI686nWklAa6fpSR1wPR0zk9
+         bgPSL/v2iCJWGRpXpfmmRJrmVtZZ2hEP5P6fxq3Sc0YkmcDI1SowdwTsGoU+/F5anfWc
+         RonUSIsr68BLzIZ/lXezBL05RtG/aoD1NQnBnRmF05vofgpijZLwAIACgk0OObz7/MkG
+         JZ6ZHeb+XkRlygWahlX2mErhJmoCMRWynIHlAHkuA8mc8nZ1oQvivPFxNawotZBY8uJJ
+         vcGQ==
+X-Forwarded-Encrypted: i=1; AL+hErGgfZMeJQGKB+LnaaGfwCAbGeYFT7aO7ZE6ltfUmQZYQbZZqCgkUF0B8MdnFiwK17xccaE1AqKaD+Vp8Cfe@vger.kernel.org
+X-Gm-Message-State: APuU4Z+klXUr+6lydD/TXl7LgyaCTwejvtxH8LpIFBt4GwcXpo3uEvo3
+	Wfp633oZixYT7MlkUAQ2SFON6v0pDoZzx90Z9QRGlk3/EDklLHxiiPyl+9L8xtiMCTjomFFbuf+
+	VDAR8gATB/QdjahUkYjOXSXC6QcyfA2Y=
+X-Gm-Gg: AZFdTZc4TKTH6JeReXlRSVp98XIQ4m3Io9XGNiWJ1oOh6nSV3ZC7AwyxEiY1FnrYaYC
+	2zo/orDxUAj5M1b0EjiefMK9bTTwz2TcFJhHpDmQEBJ8Fcmq/cCd/Zw/bj5WeE0f/GmXEdSbo05
+	0BTyPYed66GapJXuVy1Kt7/Oc2dQczYd0GMZLDk78lFboUD137mnVlg4r9R2GYN/lpklID1Zni6
+	CcYOpehamuWOgIo+4miCjDGEsTb/94ayvebsGpZan+ZfmipQbrCuBy07Acb/SkEPe71xDG4HdhE
+	8SzxO+S+9mN4VFRjR7ruAPdntj/Yz37Xx0vAVjcdund7Ssm3oggPNJHGVFU8dcZ/9t49VtR61w/
+	l3kqf6zs8nuE6iLAeRHyKDG5BowY6c+u2RQUQmew9LH9P6PXtHbtPZjr8MZhD3NZoGTQoGQ==
+X-Received: by 2002:a05:6402:42c7:b0:6ba:bdfe:e46e with SMTP id
+ 4fb4d7f45d1cf-6babdfee623mr17967235a12.44.1796072685313; Mon, 30 Nov 2026
+ 13:04:45 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -135,156 +104,137 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261129024233.2361718-1-koray.fra@gmail.com> <20261129024233.2361718-3-koray.fra@gmail.com>
+ <CAOQ4uxi_c-8Yu=X2xGow-Z0pnT0z5Qg6ioGg+hJtiz+jVakG8Q@mail.gmail.com>
+ <DN80U8EGA94O.3CSQDV5GXEV75@gmail.com> <CAOQ4uxhb3bfsctKMtNZMEx35ofBw6rzsLP8SiX27TroscuQeTw@mail.gmail.com>
+ <DN8I9NR5BOCA.2HY15ESL5G31P@gmail.com> <DN8IDPJTPASJ.26LBOB3ISEKXT@gmail.com>
+ <CAOQ4uxjaUDL3psCOP0Lekrr-RoLL1j3g15OZNUWPaZ0EAo_YbQ@mail.gmail.com> <DN8PW80456E4.2VGKHJYNQRGJX@gmail.com>
+In-Reply-To: <DN8PW80456E4.2VGKHJYNQRGJX@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Mon, 30 Nov 2026 22:04:33 +0100
+X-Gm-Features: Aa3M54oM4FVK_jlgEZpzwsMu3Hf5id-wXwtWl2sRd7yfV_963rQO7N_K2Z5jRbI
+Message-ID: <CAOQ4uxg-WYz6zu8LZbVrgBfS7rJx0hMeX9tZkLQ=WnYznjfOkA@mail.gmail.com>
+Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 2026-11-28 at 08:28 +0000, shaos wrote:
-> Hello,
->=20
-> hfs_bmap_alloc() follows the next pointer of each B-tree map node
-> without
-> checking for a cycle or an upper bound.=C2=A0 A crafted HFS+ image can
-> make a
-> full map node point to itself.=C2=A0 Mounting the image then loops in the
-> allocation-map scan and consumes CPU; the mount task remains alive
-> after
-> SIGKILL.
->=20
-> The reproducer creates the image and tests a self-cycle, a non-cyclic
-> full map, and a normal map.=C2=A0 The cycle hung in two vulnerable runs.=
-=C2=A0
-> The
-> non-cyclic full-map fixture returned -ENOMEM when it reached node
-> 8192,
-> without hanging; the normal-map control mounted successfully.=C2=A0 With
-> this
-> patch, mounting the cycle returns -EIO promptly, and the normal-map
-> control still mounts successfully.
->=20
-> The issue requires a privileged writable mount of a crafted HFS+
-> image.
-> It demonstrates a local denial of service, not memory corruption or
-> privilege escalation.
->=20
-> Tested source revision:
-> HEAD commit:=C2=A0=C2=A0=C2=A0 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
-> git tree:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 fe970b05333fb8e41da21e9e289=
-f652abcc7cba7
-> source version: Linux 7.4.0-rc4
-> compiler:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 gcc (Ubuntu 11.4.0-1ubuntu1=
-~22.04.3) 11.4.0,
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0 GNU ld 2.38
->=20
-> console output:
-> https://gist.githubusercontent.com/shaos26/9280cbfdae1690b6b20c86bfe0c8db=
-8e/raw/131205d3de25b8c5fe42864362c6e2e1009f90a1/console-output.txt
-> kernel config:
-> https://gist.githubusercontent.com/shaos26/9280cbfdae1690b6b20c86bfe0c8db=
-8e/raw/d63b446bf570fc993d04b3ffeae979b3db4a6eec/kernel-config.txt
-> reproducer:
-> https://gist.githubusercontent.com/shaos26/9280cbfdae1690b6b20c86bfe0c8db=
-8e/raw/d734030b8907670c9aefd748bd6663d894d828a2/poc.c
-> initramfs init:
-> https://gist.githubusercontent.com/shaos26/9280cbfdae1690b6b20c86bfe0c8db=
-8e/raw/ce28f3f2f53dce541ad5cb7f5b110a378af9e2e6/init
-> patched-kernel config:
-> https://gist.githubusercontent.com/shaos26/9280cbfdae1690b6b20c86bfe0c8db=
-8e/raw/d204ab19c4a8824c83293b94741f80cc0fa52b0a/patched-kernel-config.txt
->=20
-> Build the kernel at the tested revision with the attached
-> configuration.
-> Build poc.c statically, place it at /poc in a minimal initramfs, and
-> use
-> the supplied init script as /init.=C2=A0 The initramfs needs a static
-> BusyBox
-> at /bin/busybox.=C2=A0 Run the cycle case with:
->=20
-> =C2=A0=C2=A0=C2=A0 gcc -O2 -Wall -Wextra -static -o poc poc.c
-> =C2=A0=C2=A0=C2=A0 mkdir -p rootfs/bin
-> =C2=A0=C2=A0=C2=A0 cp poc rootfs/poc
-> =C2=A0=C2=A0=C2=A0 cp init rootfs/init
-> =C2=A0=C2=A0=C2=A0 cp <static-busybox> rootfs/bin/busybox
-> =C2=A0=C2=A0=C2=A0 chmod 0755 rootfs/init rootfs/poc rootfs/bin/busybox
-> =C2=A0=C2=A0=C2=A0 (cd rootfs && find . -print0 | cpio --null -o -H newc)=
- |
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 gzip -9 > initramfs.cpio.gz
->=20
-> =C2=A0=C2=A0=C2=A0 qemu-system-x86_64 -m 2G -smp 2 \
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 -kernel <linux-tree>/arch/x86/=
-boot/bzImage \
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 -initrd initramfs.cpio.gz \
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 -append 'console=3DttyS0 rdini=
-t=3D/init pocmode=3Dcycle
-> lsm=3Dlandlock' \
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 -nographic -monitor none -no-r=
-eboot
->=20
-> The init script runs /poc with the value of pocmode.=C2=A0 Repeat with
-> pocmode=3Dnormal for the successful mount control.=C2=A0 The no-cycle
-> fixture
-> is also available as pocmode=3Dnocycle.
->=20
-> Bound traversal by both the B-tree header's node count and the number
-> of
-> complete nodes that fit in the tree file.=C2=A0 This prevents a malformed
-> header from permitting an unbounded walk:
->=20
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Signed-off-by: shaos <shawnq1@163.com>
-> ---
-> =C2=A0fs/hfsplus/btree.c | 13 ++++++++++++-
-> =C2=A01 file changed, 12 insertions(+), 1 deletion(-)
->=20
-> diff --git a/fs/hfsplus/btree.c b/fs/hfsplus/btree.c
-> index bd4dbdbc8f98c..7aff41420c098 100644
-> --- a/fs/hfsplus/btree.c
-> +++ b/fs/hfsplus/btree.c
-> @@ -534,6 +534,7 @@ struct hfs_bnode *hfs_bmap_alloc(struct hfs_btree
-> *tree)
-> =C2=A0	struct hfs_bmap_ctx ctx;
-> =C2=A0	struct page *page;
-> =C2=A0	u32 nidx, idx;
-> +	u32 max_nodes, nodes_seen =3D 1;
-> =C2=A0	u8 *data, byte, m;
-> =C2=A0	int i, res;
-> =C2=A0
-> @@ -543,6 +544,9 @@ struct hfs_bnode *hfs_bmap_alloc(struct hfs_btree
-> *tree)
-> =C2=A0	if (res)
-> =C2=A0		return ERR_PTR(res);
-> =C2=A0
-> +	max_nodes =3D min_t(u64, tree->node_count,
-> +			=C2=A0 tree->inode->i_size >> tree-
-> >node_size_shift);
-> +
-> =C2=A0	nidx =3D 0;
-> =C2=A0	node =3D hfs_bnode_find(tree, nidx);
-> =C2=A0	if (IS_ERR(node))
-> @@ -592,8 +596,15 @@ struct hfs_bnode *hfs_bmap_alloc(struct
-> hfs_btree *tree)
-> =C2=A0			hfs_dbg("create new bmap node\n");
-> =C2=A0			next_node =3D hfs_bmap_new_bmap(node, idx);
-> =C2=A0			hfs_btree_write(tree);
-> -		} else
-> +		} else {
-> +			if (nodes_seen >=3D max_nodes) {
-> +				pr_err("invalid btree map node
-> chain\n");
-> +				hfs_bnode_put(node);
-> +				return ERR_PTR(-EIO);
-> +			}
-> +			nodes_seen++;
-> =C2=A0			next_node =3D hfs_bnode_find(tree, nidx);
-> +		}
-> =C2=A0		hfs_bnode_put(node);
-> =C2=A0		if (IS_ERR(next_node))
-> =C2=A0			return next_node;
+On Mon, Nov 30, 2026 at 6:22=E2=80=AFPM koraynilay <koray.fra@gmail.com> wr=
+ote:
+>
+...
+> >> >>>
+> >> >>> For PROJID, personally it could also just be put in FS_XFLAGS_MASK=
+, my
+> >> >>> concern is that it may break programs, even tho fsx_xflags is alre=
+ady
+> >> >>> expected to grow (as per your 276e136bff7e ("fs: prepare for exten=
+ding
+> >> >>> file_get/setattr()")).
+> >> >>>
+> >> >>
+> >> >> I am too concerned that this would break programs.
+> >> >
+> >> > Hmm, I'll ask the robot a bit about solutions to this, but...
+> >> > what about adding an exception for PROJID that it must never be set =
+in
+> >> > fsx_xflags and only used in rw_mask (so for chattr -p)?
+> >> >
+> >
+> > I don't think this is the answer. Let's see what the bot has to offer.
+>
+> So the bot said that keeping PROJID outside of FS_FILE_ATTR_XFLAGS_MASK
 
-If we have a corrupted HFS+ volume (Allocation File corruption here),
-then we should check this during the volume mount. This fix has the
-wrong place. If volume corrupted, then we cannon operate with the
-volume. We should mount the corrupted volume in RO mode or reject to
-mount it for the case of severe corruption and to recommend to run fsck
-tool.
+Don't you mean the other way around?
+
+PROJID is in FS_FILE_ATTR_XFLAGS_MASK and not in
+FS_XFLAGS_FSXATTR_MASK?
+
+> is the best solution, and suggested adding
+>
+> #define FS_XFLAGS_FSXATTR_RW_MASK \
+>         ((FS_XFLAGS_FSXATTR_MASK & ~FS_XFLAG_RDONLY_MASK) | FS_XFLAG_PROJ=
+ID)
+>
+> to be used in the code/docs.
+> I'm not sure this is the best, but it would simplify reading the code.
+>
+
+This is exactly what I was looking for.
+PROJID is only singled out in one place (here) when defining the macro
+and a comment above the macro explains why.
+From this point on the macro describes a trait, which has a very clear
+meaning, without mentioning any specific flag.
+
+Good job, bot ;)
+
+> Also, could we change FS_XFLAGS_FSXATTR_MASK to FS_XFLAGS_FSXATTR? (and
+> so also FS_XFLAGS_FSXATTR_RW)
+
+This reduces readability considerably IMO.
+There needs to be a clear separation between the
+flag macros and the flag collection macros (traits if you will).
+
+> And I'd also change FS_FILE_ATTR_XFLAGS_MASK to maybe only
+> FS_FILE_ATTR_MASK, so it's not too long.
+
+Losing the FS_XFLAGS_ prefix is not good IMO.
+I did want to offer a change to FS_XFLAGS_FILEATTR_MASK
+to be consistent with the rest of the collection/trait macros.
+
+>
+> And at this point, we should consider all _MASKs to be frozen and only
+> expand FS_FILE_ATTR_MASK, with the exception of converterd FS_*_FL
+> flags.
+
+This is something that we can definitely document as a guideline -
+use the latest v1 syscall uapi for new flags, with the exception of
+xflags for existing FS_*_FL flags.
+
+However, a filesystem can only report a new flag after it has opted into
+masks, so if a new flag requires converting many filesystems,
+it may not be realistic to maintain the freeze rule.
+
+Hopefully, the work on the may-share flag came just at the right time
+to allow for the ro_mask exception, so observing the guideline for
+new read-only flags seems doable.
+
+
+>
+> so:
+>
+> FS_XFLAGS_FSXATTR would have the ones that are in right now + all new
+> FS_*_FL converted ones (same for RDONLY and COMMON, etc)
+>
+> FS_FILE_ATTR_MASK would have all FS_XFLAGS_FSXATTR + all new ones
+> (MAYSHARE, BTIME, ...).
+>
+
+Yes, it sounds like we are converging :)
+
+> > Isn't PROJID in FS_XFLAGS_FILE_ATTR_MASK, but not in
+> > FS_XFLAGS_FSXATTR_MASK?
+> > Is there more to it than that?
+>
+> Currently it's set like this, and there shouldn't be anything more to
+> it.
+>
+
+Nice. Looking forward to v4.
+I hope I have some time to rest before, but probably not :)
 
 Thanks,
-Slava.
+Amir.
