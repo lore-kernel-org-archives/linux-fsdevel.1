@@ -1,114 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046414;
-	b=eVWk737iaB5NL599OWhCXr4QdUu9GxV22D7tviFrSj9cAiKzdPcfmM2ZL+Axnu78SHeK
-	 0a5msvUW9nx2zG8NCiNMXbBsPXF9+vrGdR+7hEhiju0nZ9l8JbhpadOOiZtMoL97fN8xA
-	 MCSXcOjIiPX1/U/9swrMlbyk4TqmKUSnZUokbTz/rNUA9VvUOLlS+JjOLYnZjBu0ZKEE4
-	 kT0mztZEz5jkYwJuPvq8hhLsHddj6i7HL9PGV0OcCjgveNnCWKaC3xQ8ItnVGr7oJkAiw
-	 JXcw1vOMkZ4ImtfLoEXhZBMjjKGP2WsLbkIZ0hYZEJjPLkvRxPRcNLT8yuQBi5V8Paw==
+	t=1796046945;
+	b=O8l/NMgNLHa3k+GPZhUHJkgZtPkyMC9yh0MU/eJ/v/acdf28amIgis5iPDhFGD2DOwLO
+	 LEqS6XnbGXz9uAID05NPHVS/HTITOEBrdxcn13gMJaQaNhO3qr7oeNdWOJo+BuOZAAebl
+	 WmYFKBz0gAaLOUNu4DqbC5Oe74QYmeIpp+QL2sSqLuljSTJdWQ7FVLxfXgbAHVz+8X4Yr
+	 etrEjGTgg8WlSr4Snrb4aXDhofQQCdX+lGodso+1cHmW5vi1fpE6SdiYJSyliDpEljHM/
+	 I3vgne8j1ST2gmHVOZs33S72NOgxZVsobUfibKph9v/Ny5YVEyS7YcQ5w15zjBTEe6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046945;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
-	bh=geK5T5F9WstrZupjs5SbU8bYE9q5RH8s3NfrX7EmPvM=;
-	b=L7GbHH0ElVK5YTad4XzBSjuqbtE2zLFMU1HnJjJQUufuepmiWnuL7cc3VX81aVTzvp+U
-	 Dr+m2yTrJpMG0CpoF942UW3s5hX8U5d6pHgvJFhkE5z8mXAr06N4Dp0XKVYxINbEZqqTo
-	 A1PNshEWISis4KDf8Qs6JchvUiLSzgGr93egqmvJ4w1K2jRpB8CTqtXwmJIavsrOjFG7z
-	 GrkIOwtSFwYuLvoYSmRjVdAvhJ6C4JL2rlhkFUel7xd01sGnItXc2NvE7tA2F6lL0KBTe
-	 SqJu+pOaWSq8VI5bO/LgtXaPjfCwrjinfoep1VeePOt83M3fjvQW/R3lQeXqyNqSjbw==
+	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
+	b=atIVGaD90tQCUIvXzc1OXANGV45P6HcPiPoR+PpP+ehf6CcXifP4KJZgxXaB7w9A4W0K
+	 xaOWmDWIsOScoo+7qLPeRK72TInC+gd1fzaJ9hsV1tev86IDBqV5kGGdtW7Y60iPtVhs9
+	 nrkESuuKRhcUBJHLf9aOs+YXCTQ3ZNyT/2TVYn5RtSp+OWKAbghp41hlGwcGL79zWmlJ0
+	 8sLS9JOrHOF3KjEzbruFBMMtPbpR/aBDS7ttP/nLwc5321vjKD4cK/0R1a4QjYNJ7G2nU
+	 35xeEA5aZPB36hn3WHvGkUpsf/GVVbYO5/nVDTCWGctTJBg6ovl0w4aqMulJ0ocdORA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=suse.cz;
 	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=zNuFmdcF;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KuvIp8ye;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=r6F0wEfu;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=QQNFBqHI;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=j6Phc9ld;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=hKlKhec4;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ns65GQRc;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=u4v691iw;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CFA3606A337;
-	Mon, 30 Nov 2026 13:46:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CFA3606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEA8606A31C;
+	Mon, 30 Nov 2026 13:55:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFEA8606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=zNuFmdcF;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KuvIp8ye;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=r6F0wEfu;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=QQNFBqHI
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=j6Phc9ld;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=hKlKhec4;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ns65GQRc;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=u4v691iw
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 7496E1F786;
-	Mon, 30 Nov 2026 13:46:50 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id D036C22856;
+	Mon, 30 Nov 2026 13:55:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796046411; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796046943; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=geK5T5F9WstrZupjs5SbU8bYE9q5RH8s3NfrX7EmPvM=;
-	b=zNuFmdcFBpkFi5JqvmqgiZBqgeaVMs75wcnHBiUzr7gvJVuLX7wKKI4QdQSjVN8rUlKSFn
-	ZA8ZTwxJkHA4h8Lhg5P0Zsh400CgwL/nIr5MhGSidJC6UpI2AtazzzpTXIq5jFYO5vRK9I
-	cjYByHf7a0ENd0uh7Bf/jvaK6qWTr7A=
+	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
+	b=j6Phc9ldfy1hHNOO3qZXkSA0XPf/KqOUvKnDcCptPNOH4m4e826WAHJofVfMPr5EtGH4ez
+	ooCC0zljzzxjoiSUl81ocJGiCoqrXNvXK+EKzr5k8VmXbsm1pM27/84UbFSq/xiBUFQUPe
+	OPg8vJ9ZMxNh8O3YkXubfvzi3NrWNP8=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796046411;
+	s=susede2_ed25519; t=1796046943;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=geK5T5F9WstrZupjs5SbU8bYE9q5RH8s3NfrX7EmPvM=;
-	b=KuvIp8yeqnsuTwrDJm6md5N/qxMy1ExJRpiRe+Sc6NnjhyydI2RopWMmBeIo1P7J7l/7+F
-	X6KIT6CdsASc9kDQ==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=r6F0wEfu;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=QQNFBqHI
+	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
+	b=hKlKhec4udbNVrC5aryc4a6FxbULQ5aR5/rnDH1sSZk5TMeYqgdv9nosRUqfC/KyDktz9P
+	gCGyqxMw8kfZcwCQ==
+Authentication-Results: smtp-out1.suse.de;
+	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796046410; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796046941; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=geK5T5F9WstrZupjs5SbU8bYE9q5RH8s3NfrX7EmPvM=;
-	b=r6F0wEfua35x1oOxJzVKp+vH6O3ougXnpxlYiY/bruilJPiwNFkirYRBjxi1g497YpEwwO
-	SGQW/ZCEN2KdzveOjgbLs1F3tldjvLMQblUlum22tDPLPXPmwqwVC5nSc0fT00QSTpl7RV
-	dkH92oecKhGQa6e2RPwRWo/+JoXgfkM=
+	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
+	b=ns65GQRcLFyWuX8qrEzSauh5wkBOcFu1/kJyihLPLcSQYgXG9AdcmxVbzhDIhEXu8meJzP
+	G7WYw1qTAnwC3g4rjoBJMoxFs2aiBrpIs2pVAsSOGAILjCLeOpHkOLCHdCw387U8hoEdw9
+	8+l52C2nYTTdIVlCRRbZGxIYujRhrqc=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796046410;
+	s=susede2_ed25519; t=1796046941;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=geK5T5F9WstrZupjs5SbU8bYE9q5RH8s3NfrX7EmPvM=;
-	b=QQNFBqHIOc5rupN+DuupyT9UM7S5gOiT/ba4xWTyL5AkwkUVFWnvT6T6JBrdPyIyXwmB86
-	p/dKWqNHRyGe8zAg==
+	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
+	b=u4v691iwICChY2u6UAKv1tPXle8Ant4gFDhxoTFzOVyX+S2SsFsXoWF7mj2zMWEXnkTvLj
+	Zd0yu62md2RjWaAQ==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3A0D313408;
-	Mon, 30 Nov 2026 13:46:50 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 64FA513408;
+	Mon, 30 Nov 2026 13:55:41 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 1MsIBkp+DWv/ZQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 30 Nov 2026 13:46:50 +0000
+	id d09UD12ADWvRbgAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 30 Nov 2026 13:55:41 +0000
 Received: by quack.suse.cz (Postfix, from userid 1000)
-	id A88C651385; Mon, 30 Nov 2026 14:46:45 +0100 (CET)
-Date: Mon, 30 Nov 2026 14:46:45 +0100
+	id 67D345138C; Mon, 30 Nov 2026 14:55:40 +0100 (CET)
+Date: Mon, 30 Nov 2026 14:55:40 +0100
 From: Jan Kara <jack@suse.cz>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
-	Jan Kara <jack@suse.cz>, Andrew Morton <akpm@linux-foundation.org>, 
-	Ying Huang <huang.ying.caritas@gmail.com>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	ZhangPeng <zhangpeng362@huawei.com>, Hannes Reinecke <hare@suse.de>, 
-	Christian Brauner <brauner@kernel.org>, Luis Chamberlain <mcgrof@kernel.org>, 
-	John Garry <john.garry@linux.dev>, Zhang Yi <yi.zhang@huawei.com>, Baokun Li <libaokun1@huawei.com>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, Theodore Ts'o <tytso@mit.edu>, linux-fsdevel@vger.kernel.org, 
-	linux-mm@kvack.org, Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] mm/filemap: update the folio order range atomically
-Message-ID: <w6wjmsp36ouwkvre6ma52zsoe6f2vbli72ib6v7iqruwyfx3mv@wwcvaky6o45n>
-References: <20261129-filemap_fixes-v1-0-1546675e3c97@kernel.org>
- <20261129-filemap_fixes-v1-2-1546675e3c97@kernel.org>
+To: Sourav Panda <souravpanda@google.com>
+Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
+	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, brauner@kernel.org, 
+	iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, shuah@kernel.org, 
+	david@kernel.org, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 3/5] vfs: allow fallocate() on character devices
+ implementing ->fallocate()
+Message-ID: <n46owf63uad6fg6bk5c7c4vgshp53lef4axpffr2u25zzq34rw@ktwndrysdldi>
+References: <20261130012354.1894611-1-souravpanda@google.com>
+ <20261130012354.1894611-4-souravpanda@google.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -120,130 +118,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261129-filemap_fixes-v1-2-1546675e3c97@kernel.org>
-X-Rspamd-Queue-Id: 7496E1F786
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
+In-Reply-To: <20261130012354.1894611-4-souravpanda@google.com>
 X-Spam-Flag: NO
-X-Spamd-Result: default: False [-11.51 / 50.00];
+X-Spam-Level: 
+X-Spamd-Result: default: False [-11.30 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
 	SUSPICIOUS_RECIPS(1.50)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
 	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
 	RCVD_TLS_LAST(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_COUNT_THREE(0.00)[3];
-	RCPT_COUNT_TWELVE(0.00)[19];
 	MIME_TRACE(0.00)[0:+];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCPT_COUNT_TWELVE(0.00)[23];
+	RCVD_COUNT_THREE(0.00)[3];
 	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	FREEMAIL_CC(0.00)[infradead.org,suse.cz,linux-foundation.org,gmail.com,huawei.com,suse.de,kernel.org,linux.dev,linux.ibm.com,mit.edu,vger.kernel.org,kvack.org];
-	DWL_DNSWL_BLOCKED(0.00)[suse.cz:dkim];
+	FREEMAIL_CC(0.00)[kernel.org,intel.com,gmail.com,redhat.com,zeniv.linux.org.uk,suse.cz,linux.alibaba.com,lists.linux.dev,vger.kernel.org,kvack.org];
 	FROM_EQ_ENVFROM(0.00)[];
 	FROM_HAS_DN(0.00)[];
 	TO_DN_SOME(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
 	TAGGED_RCPT(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
 	MISSING_XM_UA(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,suse.cz:email,suse.com:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -11.51
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -11.30
 
-On Sun 29-11-26 10:05:10, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
+On Mon 30-11-26 01:23:52, Sourav Panda wrote:
+> vfs_fallocate() returns -ENODEV for anything that is not a regular file
+> or a block device, before it looks at f_op->fallocate.  Let a character
+> device through when its driver implements ->fallocate().  All other
+> character devices keep returning -ENODEV, and since no character device
+> in the tree implements ->fallocate() today, nothing changes for existing
+> drivers.
 > 
-> mapping_set_folio_order_range() updates mapping->flags with a plain load
-> and store, assuming that nobody can modify the flags concurrently.
-> However, set_blocksize() and ext4_change_inode_journal_flag() call it on
-> active inodes, and none of their locks protects from concurrent
-> mm_take_all_locks():
+> The first user is device-dax, in a later patch, where punching a hole
+> releases device memory.  An ioctl could do that too, but
+> madvise(MADV_REMOVE) is implemented by calling vfs_fallocate() with
+> FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE on the mapped file.  Going
+> through ->fallocate() lets an allocator release part of a device-dax
+> mapping with the madvise() call it already uses for shmem.
 > 
->     set_blocksize()               mm_take_all_locks()
->     ===============               ===================
->     load mapping->flags
->                                   test_and_set_bit(AS_MM_ALL_LOCKS)
->                                   down_write(i_mmap_rwsem)
->     store mapping->flags
->                                   mm_drop_all_locks()
->                                     bit is clear, no up_write()
+> The permission and sanity checks in vfs_fallocate() are unchanged and
+> still run before the driver is called.
 > 
-> Consequently, we can lose concurrent setting/clearing of AS_MM_ALL_LOCKS,
-> resulting in i_mmap_rwsem staying write-locked forever or being released
-> by another task.
+> Signed-off-by: Sourav Panda <souravpanda@google.com>
+> ---
+>  fs/open.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
 > 
-> Let's fix it by updating the order bits atomically, and document what
-> callers on an active inode still have to ensure.
-> 
-> This has medium urgency, as an unsuspecting admin can trigger it,
-> leaving i_mmap_rwsem locked forever.
-> 
-> Fixes: 3c20917120ce ("block/bdev: enable large folio support for large logical block sizes")
-> Fixes: 58fd191f99f3 ("ext4: make data=journal support large block size")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: adjust comment and description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> diff --git a/fs/open.c b/fs/open.c
+> index bb484b07390ac..0f31caf9e7597 100644
+> --- a/fs/open.c
+> +++ b/fs/open.c
+> @@ -321,7 +321,13 @@ int vfs_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
+>  	if (S_ISDIR(inode->i_mode))
+>  		return -EISDIR;
+>  
+> -	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))
+> +	/*
+> +	 * Character devices that implement ->fallocate() (device-dax uses it
+> +	 * for discard, see drivers/dax/device.c) are allowed through; all other
+> +	 * character devices keep -ENODEV.
+> +	 */
+> +	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
+> +	    !(S_ISCHR(inode->i_mode) && file->f_op->fallocate))
 
-Yeah, I wanted to do this for a while but didn't get to it. Feel free to
-add:
-
-Reviewed-by: Jan Kara <jack@suse.cz>
+I think you can just add S_ISCHR() check here. If ->fallocate isn't set,
+we'll return EOPNOTSUPP a few conditions below. Yes, the error would change
+from ENODEV to EOPNOTSUPP but I don't think that really matters and if
+we're going to support fallocate() for char devices, then better keep it
+consistent with e.g. block devices.
 
 								Honza
 
-> ---
->  include/linux/pagemap.h | 11 +++++------
->  1 file changed, 5 insertions(+), 6 deletions(-)
-> 
-> diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
-> index 73af18a373670..0363ce1b1e5ab 100644
-> --- a/include/linux/pagemap.h
-> +++ b/include/linux/pagemap.h
-> @@ -411,8 +411,8 @@ static inline size_t mapping_max_folio_size_supported(void)
->   * something the core cannot know).
->   * Do not tune it based on, eg, i_size.
->   *
-> - * Context: This should not be called while the inode is active as it
-> - * is non-atomic.
-> + * Context: Safe to be called while the inode is active. However, the page
-> + * cache must be empty and must be kept empty while setting the order range.
->   */
->  static inline void mapping_set_folio_order_range(struct address_space *mapping,
->  						 unsigned int min,
-> @@ -430,8 +430,8 @@ static inline void mapping_set_folio_order_range(struct address_space *mapping,
->  	if (max < min)
->  		max = min;
->  
-> -	mapping->flags = (mapping->flags & ~AS_FOLIO_ORDER_MASK) |
-> -		(min << AS_FOLIO_ORDER_MIN) | (max << AS_FOLIO_ORDER_MAX);
-> +	set_mask_bits(&mapping->flags, AS_FOLIO_ORDER_MASK,
-> +		      (min << AS_FOLIO_ORDER_MIN) | (max << AS_FOLIO_ORDER_MAX));
->  }
->  
->  static inline void mapping_set_folio_min_order(struct address_space *mapping,
-> @@ -448,8 +448,7 @@ static inline void mapping_set_folio_min_order(struct address_space *mapping,
->   * indicate that the VFS can use large folios to cache the contents of
->   * the file.
->   *
-> - * Context: This should not be called while the inode is active as it
-> - * is non-atomic.
-> + * Context: See mapping_set_folio_order_range().
->   */
->  static inline void mapping_set_large_folios(struct address_space *mapping)
->  {
-> 
-> -- 
-> 2.56.1
-> 
 -- 
 Jan Kara <jack@suse.com>
 SUSE Labs, CR
