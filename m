@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041724;
-	b=FMFsI7d7UhidAAbwwpT0kkCHIAioY/Tee10tY2za/oqv3lFVxC+yzkBLqGzWB4uFxpLk
-	 ENBaxo9L4vOiidXYydst8UtMZ3MoI9BMsoNRRflLbwIgr8DWPRcpgGP9QSTPR60aF6Lsk
-	 HLomhko6IT+K5CDPtqUMhgK30OR5dn/vlBZHuJzQUUIIRGDwi0j719/mpaDwpfSpbWYf6
-	 2LsVPPe1VrpRVowBt7ii5Zk/rvDtLT7hk0UPf6Xzi137VDTR4gMz5s3/H/efJLSzzWOEC
-	 apD85BTlUJvvuwvaYQpeeZtrkcn7Y4spDGmAQixCceYIxqVKjesUbsb0rE8/ilG4kpA==
+	t=1796041789;
+	b=Eb8/wnAp0ifCFHgvO3H+31yX1bWecRJWV0TAdlwqG99LIvy+KjHjS5/cSm+1kJ8pYXZ0
+	 tCyUZ0p25RGWGLsZi8VwvlwalnyrFsDqmgucy5MGTA7QBtY06VwAFl7spUDcPzIA5rj5U
+	 kYqE26rcJh5oeDvl7A1TTQTbGedtV3H16Kg8LuUPYixsZOcNQUHaDkRpIYlNInnQHUwJI
+	 VHsRFvCBMy5tz0IwDw0A5m7lzgCi77sSmI80QXSYRPQ5XtxGF7KH5sWUpIZPIBGBWyWmw
+	 ghYcvbSMeUwCMNMF+8UcsMOheh5/vBEMeeEChGyWnVDE3uhx3UQMasA87/9SWJkvE+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041724;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041789;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=PDEaG3CvakDmh3LXMkErVEoqjqb7PsNaA66o7/m4zGE=;
-	b=Xw81nB0rIDE+iYSn0+ihw4DGeUHsZxbOofN4O6lY7U8w8cWaW92KiHiMTGGAhvZc7iZF
-	 elOkGHEkjcM2lhWsUlKXvE8qEEV6eABVdOsGlCEqCJZ8tU+KOIz/yEnpj4DDVhitSsJTO
-	 pU+HudtWUHZazEOxuTm3wiuFyYWtcbOCMAyT4hKhmLTog7tvo+lkjXQwU4cpz4bh5oQ9D
-	 AXH3c7hPaOLv5z2109GpNyZDnJmvxznULflskdV2F0yswqcAhSkaDAMgcQN2hopxgoIfh
-	 41B1AI4a1zjz9ynwgQxsro+vzHowWEdsTib7FuGGGwsx6+0mbkJwcHwQrdr/nNvvuIw==
+	bh=sJHwwRhDmVYSYgqBLE3TNLU3wz+OqiexUiUfd7aubOY=;
+	b=UQqcdbU2qder5FTUCcpjHM+mAZDLMYsKF5kMMi/5X4PV9Addid2QNE79MNEEStayJNr5
+	 vtwK3LSbABcpBqE9hpZWIdsseWH9UjR0Zl0+wV5swcodWfRuajdyJsM6dSMJKLV8Oe6y9
+	 //9VPJ3hb6SaPqYXefD2aVS1CcDwBsmWtiRjbkcKsVwaBbKgVztaZuW38BEcOlJMa6nIZ
+	 Ff9++CsOqkyE+BBuvZzpkNhu9zV0weTvHAI8MpDVljnYUrGaDCpRY2qJNuQmRCkXXb71W
+	 vc+0GwFYu6SAEV5GH4bgwUcvhaMHheZURM3FPg1E2ie7JhgcP/ZXIl265m9nJ63QV7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVJicwf3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acNH+qAK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0008606A31C;
-	Mon, 30 Nov 2026 12:28:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64C29606A320;
+	Mon, 30 Nov 2026 12:29:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVJicwf3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25F481F000C1;
-	Mon, 30 Nov 2026 12:28:34 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acNH+qAK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF041F00897;
+	Mon, 30 Nov 2026 12:29:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796041724;
-	bh=PDEaG3CvakDmh3LXMkErVEoqjqb7PsNaA66o7/m4zGE=;
+	s=k20260515; t=1796041788;
+	bh=sJHwwRhDmVYSYgqBLE3TNLU3wz+OqiexUiUfd7aubOY=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=SVJicwf3zY2qPmWprxqxDilPWM7J5/mGrYa8EqQO8YugfHBFg1gtSGqWq15Z72IGu
-	 L3+98XXSM2ePeNzd20CrybEJ43nX2JzYls5mXRZfcT17eage9+Lyjuz2x9YOs58jtL
-	 tC6MYfR/dkwAB7Pc5f9gRnIS5C14GeHQHMolPYwgVxUOY4J3q1RTPBl3NnkP6QiSAk
-	 Dn8T1yEy65no+Itv1KLUjurlit0IweyyncA0KKe6rkwKOoXkK78eWcnZHuhIKT2FaE
-	 KzeSBzhD1nYh+VrSo7Ob8ORArgOmM4Yk4fZj1IcIwKDFdsGL+8B8nhJbTbqnDlErzj
-	 pi9Blm1Gsl6NA==
-Message-ID: <fd74f7c0-df00-4a4d-88ff-524498cec916@kernel.org>
-Date: Mon, 30 Nov 2026 13:28:30 +0100
+	b=acNH+qAKenoh/wSzImK7L9hYFrcHmqGz08K/Ah1+MA1+QKJ+upywcm5gNV2DLUq3i
+	 Pk1p2Vh+pXMomuUtMxLKGAl7dMHFZfSeL0oB+oLAhn7rQo7jokwpHWw68KZ3Z6mSMK
+	 j/3RYP6yXrKwgLDpSiqxVM1e2HHraEqiMa3q8VyMNUAe4P8ngmw0J+Av3noC2kHVXs
+	 3a/YgXO6dWD3WbCH+8YgxUcpHVFaCI3kczWSciQjPGW9IaM3Koc/VgJ6nmsykR3iBT
+	 mJGTmFURVxjCkB/YYeITwXcMIFsLPrZye+EdlFVnKIguOWcKGpCCJozkWcRnFvotM2
+	 bdk/53KLHLJAQ==
+Message-ID: <ec30fd2c-0140-4cf6-bc7e-e65dcb7f8896@kernel.org>
+Date: Mon, 30 Nov 2026 13:29:35 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,7 +52,8 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] mm/mprotect: fix unpaired notifier start at address 0
+Subject: Re: [PATCH 4/4] fs/proc/task_mmu: write-protect only with ptrace
+ attach
 To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Jan Harkes
  <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu,
  Andrew Morton <akpm@linux-foundation.org>,
@@ -73,7 +74,7 @@ Cc: codalist@coda.cs.cmu.edu, linux-mm@kvack.org,
  linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
  Chris Mason <mason@kernel.org>
 References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org>
- <20261127-mlock-madvise-mprotect-ai-fixes-v1-3-e46b2b1eb435@kernel.org>
+ <20261127-mlock-madvise-mprotect-ai-fixes-v1-4-e46b2b1eb435@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -120,27 +121,37 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261127-mlock-madvise-mprotect-ai-fixes-v1-3-e46b2b1eb435@kernel.org>
+In-Reply-To: <20261127-mlock-madvise-mprotect-ai-fixes-v1-4-e46b2b1eb435@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 11/27/26 20:45, Lorenzo Stoakes (ARM) wrote:
-> From: Chris Mason <mason@kernel.org>
+> The abomination known as PM_SCAN_WP_MATCHING, which makes PAGEMAP_SCAN not
+> scan but mutate for eldritch uffd-wp purposes, also lacks a permission
+> check when scanning the mm of another process.
 > 
-> A protection change on a VMA that starts at address 0 can leave an MMU
-> notifier invalidation open forever.
+> It defaults to PTRACE_MODE_READ, which is insufficient for this accursed
+> operation.
 > 
-> Waiters for its end, such as kvm_swap_active_memslots() and
-> mmu_interval_read_begin(), then sleep uninterruptibly and never wake up.
+> Therefore actually check for permissions correctly, and also make sure the
+> mm is as expected when doing so.
 > 
-> Fix by using a boolean value to track this instead of the start address of
-> the range.
+> As it stands, a task may currently manipulate page tables of the remote
+> process, write-protecting uffd-wp marked pages, allocating page tables and
+> splitting THP, and invoking MMU notifiers as needed.
 > 
-> Fixes: a5338093bfb4 ("mm: move mmu notifier call from change_protection to change_pmd_range")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ ljs: commit msg tweak ]
+> The check is made at the time of the ioctl against its caller, as
+> lock_trace() does for other /proc files, rather than at open.
+> 
+> A tracker which passes READ but not ATTACH on another process now gets
+> EACCES for PM_SCAN_WP_MATCHING, whether it opened the pagemap file itself
+> or was handed the descriptor.
+> 
+> Also update the pagemap documentation to reflect the change.
+> 
+> Fixes: 52526ca7fdb9 ("fs/proc/task_mmu: implement IOCTL to get and optionally clear info about PTEs")
+> Reported-by: Chris Mason <mason@kernel.org>
 > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> ---
 
 Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
