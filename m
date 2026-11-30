@@ -1,62 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.212.243.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027766;
-	b=OKA5DdmiEy1Cr4BEVrv0+2C/Pb9PbehimE2jJ5cfjW3Ynzu7ycrCIMlXqyvSlicmk79C
-	 OEWrhDwbYZYy2YVxkLn5bcwRnn9287TFy+pLR2qoQ7u0kRZM/olcfbVR7bEYO1w6M+HNQ
-	 pB4X7G36/Oaqjh0vVV6sMruJFqhIHZ8D7rHtNv4mX3dT9WNiGAEqiYbNIJS7cPzhI7vFm
-	 vqVtvHuGyRy2aDYTsI7iyUgqqwUFzcvQeownRDU8OxPehqKLsi4taiDOEq2kaA5AR3vXK
-	 ADczbrpUp7yh51JL5GWLlm5ga97UBh7Oxkx7wB29BNpkKz4OM3TLDi33KJMbEujRjDw==
+	t=1796027763;
+	b=JysiRl25XmUwU9foSpNvgrZGhpFsu7BcCuJFcVxo5enhBGR1yszY3pb26ovABCqkBY4h
+	 +XSlJ9j1q3RjsL1OVTTD50KmS/qWj+fsoXQWLQhfGNcz7eEQTxQTQ8BJ68Blrqu4HzuSZ
+	 /44vBcrr5W/EXxCipJpeK8c8GEPTa8z0Vk+6dFlNSj7tuuTHJqKQKAzgWpJeKGJ1cvbsX
+	 uXxdQ3HulnjooPCVxpNbflL3PcpME7DQSC2NexxsaWopEOnilTddpABITqSSoL5lNhh5/
+	 xs9RqbUhgGTu6hIusfMvEoXa6dlfRR1B0w6n+XXtbXhcGKNox9IiY3VDS6SfqtolMJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027766;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=wN7Z2hspARhLmGFl0sLXrQd5IlVUK3UB6GkpR0EyvK0=;
-	b=S7Fd5degni8jl6I2XLFju7CvowGLDg7of7WDGglCFKQLYEFTiknDnWr7KIUFEu4TzcbZ
-	 ibnZapas66TyrQmbuBEaY7+Mh3zi/z1OHVCo8/Agzo28yHm7EOQaPCXAVOSDqsEqVTswi
-	 /k+mxj2WwG9fw/d3Mup+8Us15iAL5zzs1xTxFLNOAc8zGu1lQkrYLKFaEA2xjhRE4S63S
-	 9utjQRt1H1qz1a0jUXjmnld/66JjOD97dSuXu9BUzm+UKI6B53V9OdrxUSMv88bm5Z9/S
-	 L6/cl40d0E4G7LxjcqIVOCyhkc0z/i6XCtlv33zO0JwTpK+cquGo02Z6qU3UZc6eVug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027763;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Anti-Virus-Server:X-Virus-Status;
+	bh=BhdQrSlYysgjwqdDJyxMqhgDO1CC+yKA9l3ZKmWEBdI=;
+	b=emiayRQ61AoYO6IYegEPscsuBBrUx9tZWP+kl6O/z0PA5s86y+2tpj2fBFrEurCn1bI2
+	 F6FwcgTExt7tZsvoIS+gZEISqVtDsxBXQoNfffrwZzseHB+yiZD9ZMkNMkAo501XogMkp
+	 RI90E/qc7Z+z5jfZvSG16XpywxOFiIEfhk7HOWEh7k+oOW5UbIiF1q8lsuwFfitmEB6qj
+	 zG+jjwPcWFlAXBxX44iZI3OtoH8TCegfhoi2oG1Xk9exhlSa1GI/LdNkK6apTNLZE0Mfw
+	 5bCAb0OkiVYSTuH0PYj3AoTfxw9sPF1HCxNDCblNbs2Fcuze8TTcxJiQai8eVwI1Fyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qr3638sS;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=pisnp.net;
+	spf=pass smtp.mailfrom=pisnp.net;
+	dkim=pass header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=iF+0w0TU;
+	arc=none smtp.remote-ip=49.212.243.145
+Received: from www3605.sakura.ne.jp (www3605.sakura.ne.jp [49.212.243.145])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F61060A261C;
-	Mon, 30 Nov 2026 08:36:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F61060A261C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FD2B606A327;
+	Mon, 30 Nov 2026 08:36:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FD2B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pisnp.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pisnp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qr3638sS
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=wN7Z2hspARhLmGFl0sLXrQd5IlVUK3UB6GkpR0EyvK0=; b=qr3638sSESGT4er+pQbZetPsoj
-	GAD/eXoJnaqoAnalIrMnhZ2iitXooHAH35Vm2D/ZZoz9a5MeLGYhuZQxnXCihkVxQK/oZK82lsMOB
-	IdAXDk7DKMTt+yuifNvCvoapvVatonaQM1UVwXgaUMXrvrtFYytIChAuwHj879cQCSJiujY6BXDNv
-	wxNxwDZRkTHgcwb591Sdvo6rNXD9f4mRC6FShY7nrnksqiU8ycKcvOB5USZ9Cat9ly7spA2CE2RGL
-	LbWXRDUkMouC1hw+SGelSJUV0/n+zuTmCkc3PVdQjtnnYMAMA02ma15IF0oSGD+Y1BE809GVeCLdD
-	dpSk84rQ==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwrk-00000003mYD-31u0;
-	Mon, 30 Nov 2026 08:36:04 +0000
-Date: Mon, 30 Nov 2026 00:36:04 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Ville Baillie <ville@vmb-tech.com>
-Cc: "axboe@kernel.dk" <axboe@kernel.dk>,
-	"linux-block@vger.kernel.org" <linux-block@vger.kernel.org>,
-	"bvanassche@acm.org" <bvanassche@acm.org>,
-	Christian Brauner <christian@brauner.io>,
-	linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH v2] loop: retry short writes
-Message-ID: <aw01dLsDzqvY8wkp@infradead.org>
-References: <20261129111351.2240027-1-ville@vmb-tech.com>
+	dkim=pass (2048-bit key) header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=iF+0w0TU
+Received: from www3605.sakura.ne.jp (localhost [127.0.0.1])
+	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTP id 6AU8Yqbc026366;
+	Mon, 30 Nov 2026 17:34:52 +0900 (JST)
+	(envelope-from hiro@pisnp.net)
+Received: from hirotakay.c.googlers.com.com (57.134.185.35.bc.googleusercontent.com [35.185.134.57])
+	(authenticated bits=0)
+	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6AU8YbfP026202
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
+	Mon, 30 Nov 2026 17:34:51 +0900 (JST)
+	(envelope-from hiro@pisnp.net)
+DKIM-Signature: a=rsa-sha256; bh=BhdQrSlYysgjwqdDJyxMqhgDO1CC+yKA9l3ZKmWEBdI=;
+        c=relaxed/relaxed; d=pisnp.net;
+        h=From:Message-ID:To:Subject:Date;
+        s=rs20260908; t=1796027692; v=1;
+        b=iF+0w0TUsnMFiUy3GEtNDrXTaRiVG4m6/wD+bFDDmOBT19aLq7a8G0aEoYP8d19A
+         wW8bdlaCQ2hTqoPee5HwtIUvqnpNBAs3FzELb+vfyb/kdvBY1aVem3SQCAtpI+m5
+         OEsLTAv8TJYNwU0leWwd/JHAoP3MQNLSnbSxzo/YxwX/SCQllAHSXXpxYtCjXK//
+         ExXZURDIV5E8jUQg514jn45j5DK1DbxeAexbVU1YJw9AFMtdFhgNmA8tv330Py1y
+         Jo2f/VoYAMNgPAtSbaBouYv7SDXuMLYw7u0aaV/i6JBkw640Pc33ia7Vol9busNv
+         DTdbrZdsOqfpRMKcOzmrVQ==
+From: Hirotaka Yamagata <hiro@pisnp.net>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
+        Lorenzo Stoakes <ljs@kernel.org>, David Hildenbrand <david@kernel.org>,
+        Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
+        Steven Rostedt <rostedt@goodmis.org>,
+        Masami Hiramatsu <mhiramat@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+        Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+        Roman Gushchin <roman.gushchin@linux.dev>,
+        Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org,
+        linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+        linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
+        cgroups@vger.kernel.org, John Stultz <jstultz@google.com>,
+        Minchan Kim <minchan@kernel.org>,
+        Alexandre Marciano Gimenez <raging@google.com>,
+        Tatsuyuki Ishi <ishitatsuyuki@google.com>
+Subject: [RFC PATCH v1 2/4] mm: add PTE_MARKER_PURGED and TTU_PURGE for purged volatile pages
+Date: Mon, 30 Nov 2026 17:34:05 +0900
+Message-ID: <20261130083407.2669584-3-hiro@pisnp.net>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+In-Reply-To: <20261130083407.2669584-1-hiro@pisnp.net>
+References: <20261130083407.2669584-1-hiro@pisnp.net>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -66,132 +83,238 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129111351.2240027-1-ville@vmb-tech.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Content-Transfer-Encoding: 8bit
+X-Anti-Virus-Server: fsav114.rs.sakura.ne.jp
+X-Virus-Status: clean
 
-On Sun, Nov 29, 2026 at 11:14:16AM +0000, Ville Baillie wrote:
-> The loop driver can receive short writes, but the current implementation
-> treats these as successful, potentially resulting in silent data loss.
+When a volatile anonymous page is discarded under memory pressure, the
+page table must record that the page was purged so that:
+1. Accessing the purged address while still volatile raises SIGBUS.
+2. A subsequent MADV_NONVOLATILE call can detect that data in the range
+   was discarded, clear the marker, and notify userspace.
 
-Receive short writes sound like the come from above.  Please reword
-this sentence to state the problem more clearly.
+Introduce PTE_MARKER_PURGED (BIT(3)) using the PTE marker infrastructure
+and wire up its lifecycle across core mm paths:
+- Deliver VM_FAULT_SIGBUS in handle_pte_marker() when faulting on a
+  PTE_MARKER_PURGED entry.
+- Preserve PTE_MARKER_PURGED across fork() in copy_pte_marker() and
+  ignore it during mprotect() in change_softleaf_pte().
+- Drop PTE_MARKER_PURGED unconditionally in zap_nonpresent_ptes() on
+  munmap() or MADV_DONTNEED.
+- Add TTU_PURGE to enum ttu_flags so try_to_unmap_one() installs a
+  PTE_MARKER_PURGED entry when unmapping a purged volatile page; like
+  swap-out, it backs off when an anon-exclusive page may be pinned.
+- Make khugepaged and MADV_COLLAPSE skip PTE markers (other than
+  uffd-wp) at scan time, so that collapse does not try to swap in purged
+  markers.
 
-> This can occur when the backing file limits the amount of data accepted
-> by a single write. For example, kernfs binary attributes limit writes to
-> PAGE_SIZE in kernfs_fop_write_iter().
-> 
-> This was observed after upgrading a vendor kernel from 6.6 to 6.18,
-> writes greater than PAGE_SIZE to a sysfs backed loop device would
-> silently fail, with only the first PAGE_SIZE bytes reaching the backing
-> file.
+Cc: John Stultz <jstultz@google.com>
+Cc: Minchan Kim <minchan@kernel.org>
+Cc: Alexandre Marciano Gimenez <raging@google.com>
+Cc: Tatsuyuki Ishi <ishitatsuyuki@google.com>
+Signed-off-by: Hirotaka Yamagata <hiro@pisnp.net>
+---
+ include/linux/leafops.h   | 14 ++++++++++++++
+ include/linux/mm_inline.h |  5 +++--
+ include/linux/rmap.h      |  1 +
+ include/linux/swapops.h   | 18 +++++++++++++++++-
+ mm/khugepaged.c           | 17 +++++++++++++++++
+ mm/memory.c               |  5 +++++
+ mm/mprotect.c             |  6 ++++--
+ mm/rmap.c                 | 14 ++++++++++++++
+ 8 files changed, 75 insertions(+), 5 deletions(-)
 
-Christian has an outstanding series to prohibit use of the loop driver
-on pseudo file systems.  Adding him so that you can explain this use
-case to him.
-
-> - Tested patch on x86-64 with kernel 9437ee8b6cf6 in a QEMU guest. Then
->   tested that f2fed441c69b fails without the patch, but parent passes.
-> - Tested on aarch64 target that first highlighted the bug, this patch
->   was applied on a 6.18 vendor kernel.
-> - Retested all of the above for v2.
-
-Btw, if we end up supporting loop on sysfs in the long run, we probably
-want a testcase in blktests to exercise this.
-
-> +	if (cmd->ret == blk_rq_bytes(rq) ||
-> +	    (req_op(rq) != REQ_OP_READ && req_op(rq) != REQ_OP_WRITE))
-> +		goto end_io;
-
-This now has a branch and goto for the regular fast path, and
-in general a very odd structure of the function.  See my alternative
-suggestion with a helper for slow path below.
-
-> +		if (WARN_ON_ONCE(cmd->ret > blk_rq_bytes(rq)) ||
-> +		    !IS_ALIGNED(cmd->ret, SECTOR_SIZE)) {
-> +			ret = BLK_STS_IOERR;
-> +			goto end_io;
-> +		}
-
-This also needs the zeroing of the remaining data for reads.
-
-diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index a3325ceab484..0df56683fbd8 100644
---- a/drivers/block/loop.c
-+++ b/drivers/block/loop.c
-@@ -282,38 +282,54 @@ static int lo_req_flush(struct loop_device *lo, struct request *rq)
- 	return ret;
+diff --git a/include/linux/leafops.h b/include/linux/leafops.h
+index 4c1476ae3234..1408c1086c71 100644
+--- a/include/linux/leafops.h
++++ b/include/linux/leafops.h
+@@ -464,6 +464,20 @@ static inline bool softleaf_is_guard_marker(softleaf_t entry)
+ 	return softleaf_to_marker(entry) & PTE_MARKER_GUARD;
  }
  
--static void lo_complete_rq(struct request *rq)
-+/*
-+ * Short read or write - if we got some data, advance our request and retry it.
-+ * If we got no data, end the rest with EIO.
++/**
++ * softleaf_is_purged_marker() - Is this leaf entry a purged marker?
++ * @entry: Leaf entry.
++ *
++ * Returns: true if the leaf entry is a purged marker, otherwise false.
 + */
-+static void lo_handle_short_io(struct request *rq)
- {
- 	struct loop_cmd *cmd = blk_mq_rq_to_pdu(rq);
--	blk_status_t ret = BLK_STS_OK;
- 
--	if (cmd->ret < 0 || cmd->ret == blk_rq_bytes(rq) ||
--	    req_op(rq) != REQ_OP_READ) {
--		if (cmd->ret < 0)
--			ret = errno_to_blk_status(cmd->ret);
--		goto end_io;
--	}
-+	if (!cmd->ret)
-+		goto fail;
-+	if (WARN_ON_ONCE(cmd->ret > blk_rq_bytes(rq)))
-+		goto fail;
-+	if (WARN_ON_ONCE(!IS_ALIGNED(cmd->ret, SECTOR_SIZE)))
-+		goto fail;
- 
--	/*
--	 * Short READ - if we got some data, advance our request and
--	 * retry it. If we got no data, end the rest with EIO.
--	 */
--	if (cmd->ret) {
--		blk_update_request(rq, BLK_STS_OK, cmd->ret);
--		cmd->ret = 0;
--		blk_mq_requeue_request(rq, true);
--	} else {
-+	blk_update_request(rq, BLK_STS_OK, cmd->ret);
-+	cmd->ret = 0;
-+	blk_mq_requeue_request(rq, true);
-+	return;
-+
-+fail:
-+	if (req_op(rq) == REQ_OP_READ) {
- 		struct bio *bio = rq->bio;
- 
- 		while (bio) {
- 			zero_fill_bio(bio);
- 			bio = bio->bi_next;
- 		}
-+	}
-+	blk_mq_end_request(rq, BLK_STS_IOERR);
-+}
- 
--		ret = BLK_STS_IOERR;
--end_io:
--		blk_mq_end_request(rq, ret);
-+static void lo_complete_rq(struct request *rq)
++static inline bool softleaf_is_purged_marker(softleaf_t entry)
 +{
-+	struct loop_cmd *cmd = blk_mq_rq_to_pdu(rq);
++	if (!softleaf_is_marker(entry))
++		return false;
 +
-+	if (cmd->ret < 0) {
-+		blk_mq_end_request(rq, errno_to_blk_status(cmd->ret));
-+		return;
- 	}
++	return softleaf_to_marker(entry) & PTE_MARKER_PURGED;
++}
 +
-+	if (cmd->ret != blk_rq_bytes(rq) &&
-+	    (req_op(rq) == REQ_OP_READ || req_op(rq) == REQ_OP_WRITE)) {
-+		lo_handle_short_io(rq);
-+		return;
-+	}
-+
-+	blk_mq_end_request(rq, BLK_STS_OK);
+ /**
+  * softleaf_is_uffd_wp_marker() - Is this leaf entry a userfautlfd write protect
+  * marker?
+diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+index 621c8653d8f7..f9ec2defc7b2 100644
+--- a/include/linux/mm_inline.h
++++ b/include/linux/mm_inline.h
+@@ -556,8 +556,9 @@ static inline pte_marker copy_pte_marker(
+ 		softleaf_t entry, struct vm_area_struct *dst_vma)
+ {
+ 	const pte_marker srcm = softleaf_to_marker(entry);
+-	/* Always copy error entries. */
+-	pte_marker dstm = srcm & (PTE_MARKER_POISONED | PTE_MARKER_GUARD);
++	/* Always copy error and purged entries. */
++	pte_marker dstm = srcm & (PTE_MARKER_POISONED | PTE_MARKER_GUARD |
++				  PTE_MARKER_PURGED);
+ 
+ 	/* Only copy PTE markers if UFFD register matches. */
+ 	if ((srcm & PTE_MARKER_UFFD_WP) && userfaultfd_wp(dst_vma))
+diff --git a/include/linux/rmap.h b/include/linux/rmap.h
+index 0b332770abee..88b69a2dce96 100644
+--- a/include/linux/rmap.h
++++ b/include/linux/rmap.h
+@@ -102,6 +102,7 @@ enum ttu_flags {
+ 					 * do a final flush if necessary */
+ 	TTU_RMAP_LOCKED		= 0x80,	/* do not grab rmap lock:
+ 					 * caller holds it */
++	TTU_PURGE		= 0x100, /* convert pte to purged marker entry */
+ };
+ 
+ #ifdef CONFIG_MMU
+diff --git a/include/linux/swapops.h b/include/linux/swapops.h
+index e7d0d529f3e0..1aa2baaed49e 100644
+--- a/include/linux/swapops.h
++++ b/include/linux/swapops.h
+@@ -298,7 +298,13 @@ typedef unsigned long pte_marker;
+  * PROT_NONE, rather than if they were a memory hole or equivalent.
+  */
+ #define  PTE_MARKER_GUARD			BIT(2)
+-#define  PTE_MARKER_MASK			(BIT(3) - 1)
++/*
++ * Indicates that a volatile anonymous page mapped by this PTE was purged
++ * under memory pressure. MADV_NONVOLATILE clears it and reports the purge;
++ * see handle_pte_marker() for faults before MADV_NONVOLATILE.
++ */
++#define  PTE_MARKER_PURGED			BIT(3)
++#define  PTE_MARKER_MASK			(BIT(4) - 1)
+ 
+ static inline swp_entry_t make_pte_marker_entry(pte_marker marker)
+ {
+@@ -320,6 +326,16 @@ static inline swp_entry_t make_guard_swp_entry(void)
+ 	return make_pte_marker_entry(PTE_MARKER_GUARD);
  }
  
- static void lo_rw_aio_do_completion(struct loop_cmd *cmd)
++static inline swp_entry_t make_purged_swp_entry(void)
++{
++	return make_pte_marker_entry(PTE_MARKER_PURGED);
++}
++
++static inline pte_t make_purged_entry(void)
++{
++	return make_pte_marker(PTE_MARKER_PURGED);
++}
++
+ struct page_vma_mapped_walk;
+ 
+ #ifdef CONFIG_ARCH_HAS_PMD_SOFTLEAVES
+diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+index 11ff98d55c76..24cb60230746 100644
+--- a/mm/khugepaged.c
++++ b/mm/khugepaged.c
+@@ -1200,6 +1200,14 @@ static enum scan_result __collapse_huge_page_swapin(struct mm_struct *mm,
+ 		    pte_present(vmf.orig_pte))
+ 			continue;
+ 
++		/* Installed since the scan, see collapse_scan_pmd(). */
++		if (pte_is_marker(vmf.orig_pte)) {
++			pte_unmap(pte);
++			mmap_read_unlock(mm);
++			result = SCAN_PTE_NON_PRESENT;
++			goto out;
++		}
++
+ 		/*
+ 		 * TODO: Support swapin without leading to further mTHP
+ 		 * collapses. Currently bringing in new pages via swapin may
+@@ -1667,6 +1675,15 @@ static enum scan_result collapse_scan_pmd(struct mm_struct *mm,
+ 			continue;
+ 		}
+ 		if (!pte_present(pteval)) {
++			/*
++			 * Markers such as purged or guard markers do not map a
++			 * page that could be swapped in; faulting on them only
++			 * raises a signal. uffd-wp markers are handled below.
++			 */
++			if (pte_is_marker(pteval) && !pte_is_uffd_wp_marker(pteval)) {
++				result = SCAN_PTE_NON_PRESENT;
++				goto out_unmap;
++			}
+ 			if (++unmapped > max_ptes_swap) {
+ 				result = SCAN_EXCEED_SWAP_PTE;
+ 				count_collapse_event(HPAGE_PMD_ORDER, THP_SCAN_EXCEED_SWAP_PTE,
+diff --git a/mm/memory.c b/mm/memory.c
+index 8b0c2c735d3d..eecb84bf76a6 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -1919,6 +1919,8 @@ static inline int zap_nonpresent_ptes(struct mmu_gather *tlb,
+ 		 */
+ 		if (!zap_drop_markers(details))
+ 			return 1;
++	} else if (softleaf_is_purged_marker(entry)) {
++		/* Unlike guard markers, purged markers are always dropped. */
+ 	} else if (softleaf_is_hwpoison(entry) ||
+ 		   softleaf_is_poison_marker(entry)) {
+ 		if (!should_zap_cows(details))
+@@ -4736,6 +4738,9 @@ static vm_fault_t handle_pte_marker(struct vm_fault *vmf)
+ 	if (marker & PTE_MARKER_GUARD)
+ 		return VM_FAULT_SIGSEGV;
+ 
++	if (marker & PTE_MARKER_PURGED)
++		return VM_FAULT_SIGBUS;
++
+ 	if (softleaf_is_uffd_wp_marker(entry))
+ 		return pte_marker_handle_uffd_wp(vmf);
+ 
+diff --git a/mm/mprotect.c b/mm/mprotect.c
+index 2888ee638d87..7e725c9ce215 100644
+--- a/mm/mprotect.c
++++ b/mm/mprotect.c
+@@ -247,10 +247,12 @@ static long change_softleaf_pte(struct vm_area_struct *vma,
+ 		/*
+ 		 * Ignore error swap entries unconditionally,
+ 		 * because any access should sigbus/sigsegv
+-		 * anyway.
++		 * anyway.  Purged markers carry no protection
++		 * information.
+ 		 */
+ 		if (softleaf_is_poison_marker(entry) ||
+-		    softleaf_is_guard_marker(entry))
++		    softleaf_is_guard_marker(entry) ||
++		    softleaf_is_purged_marker(entry))
+ 			return 0;
+ 		/*
+ 		 * If this is uffd-wp pte marker and we'd like
+diff --git a/mm/rmap.c b/mm/rmap.c
+index d1819fd69938..a3273a9a7d22 100644
+--- a/mm/rmap.c
++++ b/mm/rmap.c
+@@ -2359,6 +2359,20 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+ 			pteval = swp_entry_to_pte(make_hwpoison_entry(page));
+ 			dec_mm_counter(mm, mm_counter(folio));
+ 			set_pte_at(mm, address, pvmw.pte, pteval);
++		} else if (flags & TTU_PURGE) {
++			/*
++			 * Like swap-out, back off if the page may be pinned.
++			 * See folio_try_share_anon_rmap(): clear PTE first.
++			 */
++			if (PageAnonExclusive(page) &&
++			    folio_try_share_anon_rmap_pte(folio, page)) {
++				set_ptes(mm, address, pvmw.pte, pteval, nr_pages);
++				goto walk_abort;
++			}
++			pteval = make_purged_entry();
++			dec_mm_counter(mm, mm_counter(folio));
++			set_pte_at(mm, address, pvmw.pte, pteval);
++
+ 		} else if (likely(pte_present(pteval)) && pte_unused(pteval) &&
+ 			   !userfaultfd_armed(vma)) {
+ 			/*
+-- 
+2.56.1.839.g22a8290db9-goog
+
