@@ -1,85 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133615;
-	b=eTuIQjQl//FJMRXS/l9orgccbhuCJzSv0V9NB1GjgJ2/vq60jP5urGuXtqoJTQEJvcCB
-	 nU25ehwvXxLee/HPMpSntecFn3GjgeC8+Sfhq1sElbg0QtKQRXcqF7XRbJLTn/829PyIc
-	 vvp9TA1YKlKnIZC2bpjPy7ur+e3JUckfFOD3pn+XVOwBLcJas4RSluv3bwueSCehQRXch
-	 CrxW9vFR+3KofpafXNqBuvV3+aOH/eIoOz4DL3T7mDjyPX+ssofN45yOS75gYlEQW47ow
-	 50FWNGEZHsPAPNkB35ZiOsWDc1Psz0PW0f+wUR1i/ecPp8oOT9mY/OauGSOqBu3qgiA==
+	t=1796134719;
+	b=EtjKiw0tv4sRBCdu0YtmS5xXUqqF8MAG9sBmJ0/jKXf+g1nFNA5h3Ntw/NWJdBtIHO5o
+	 Vs+PlG7qrcoFYAkMRt+ScNZlHN3mvDbOCtjVA587AHYWdPMlNTL9O8cCEt3l/l/qLsv9n
+	 WBPQsgq+UM6xPMfCZZOt3WQTTvTYYH2pc2OJhR2fTZ0UuVjEkX209qOWEdnOXWF8ZKH/4
+	 Hn5UAaxHQUKwcevbtFuvjyFChS+6A2J4wX+2eAloycIxCKzdGzlfoqlJCYefyZ6am/mMC
+	 Wa7PwW0Qn3iqDIEV3XUvpnJk8tV7njM6m3I+J1p6wbyVptdAShBf07l0k/IHzWsd+hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133615;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=vGRS+4r7C3Hrw61zIFjNq2OhNW/g7Qgcqb4g01Mvvww=;
-	b=WTcM8tdJ7o4fwRCwsXPyGRzj1lCAwfPhKHUU+4Vm7Zhc22NFXDEr3cOGdUUAogFGrR/F
-	 cm31lP4q0emkFMkwXvENpBsuDwwk9HdbhiIdi9M7bLL03JS4VeGFbE05HWYfDtZ3Xyy2/
-	 JXk4crYmrHqPCYZEEKhEOzdb0jqCsmrm4r9PI6mXr6kF6vieJ7qGMLPDH9QIqhKU57ZIC
-	 wqcCHjsp9ihKx0Cr55qk62YCpFde0k71lSYaZqp4hGxNU6F8qpTRM2u5ER0L5/iP+4mKB
-	 lLgecKIhVAODbNV0qd7pegCpyC7rXJZn8UjJiP1v/F0FgPwqugifMrqk8WcfjTRevYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134719;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=47IKpSsu94u4P7D0PlgnKkchb/vaWeBstDGS9BF8Qdw=;
+	b=ZIjF/CbvSEa9ZEgPOXjLK5LyK6imr0N4BGzWOFY5sfdMXCLOJVsABxbBPssH51UnaqPS
+	 PEAK73lbyO3KXADG85W3o3dQTsG2WoPTTs/uFGdeaSEEekurRrXjZ+XpSfizVo4UVpEOg
+	 RQ3HxUOyzbXVE81EVRJTM4MyN4RLerXv4V8aeLMucjfY1J6j6WFjqbcUmeWDP+XZy3W2W
+	 Edey4TInMpRIPRigrI33RTusaOEuPGdM1FwgXemiAu0OG0A7ZrSotAEP3hiyfIydv1nzb
+	 aZNFkgdMxI+AC4CU0WtV5zblIz790ynufRuS+AcWumAukCmp5IXiTZyrs8geOg4vhmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=HOYu06gT;
-	arc=none smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=a0QcqgGC;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CA20606A320
-	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 14:00:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CA20606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F970606A31A;
+	Tue,  1 Dec 2026 14:18:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F970606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=HOYu06gT
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94959217274so1193369285a.0
-        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 06:00:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796133614; x=1796738414; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=vGRS+4r7C3Hrw61zIFjNq2OhNW/g7Qgcqb4g01Mvvww=;
-        b=HOYu06gTwDq+Q6SRACqbyqnHBt7345+A7iHcfx+b078mTVIAun/2Qk4d3/VPstyyi3
-         kiyW2OXt+/S6BQd20npmd9a4/Oh8bzFQ9uD8jv1dzvtKZx66OWsRHMGh410iLKlgUoON
-         S2YhKFcVABGJYtM+enhLrRDJEWDlGmhGm1jCooTx3Q+7dEUULQxWj1semgd1Xp5OL1XO
-         wFI1fDCYgFD/GqL2mjvGTcZWkQFc653M+ah26vqVEEdvrS4tucXqmo6UWciyMWYsdLj0
-         eysHnNFHWgEOKW586aqxajZ3gUyu0ZOsqUlFaLEMUm48EMLN618sz1fvnsXsQBsKfsNy
-         bdVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796133614; x=1796738414;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vGRS+4r7C3Hrw61zIFjNq2OhNW/g7Qgcqb4g01Mvvww=;
-        b=JU9qrbur8YVicvdjjtuWMhjigl31uqWxXVYQMVc2AxBGX+dT6ea3S5d729pWzfZ68R
-         DZ0UQxg07ZRnEoKDMRlW623iSyrFBtSOyGnFW2Y5I1Yc7kt9MaszvG/KJyk+WcIztrY8
-         23NCN6oBC2TanqeHgUpumfKt5bDReoTgTE27AT2nPXrEBU5NvY7+0iWko28mn5ioDFJJ
-         lfC+VLouptdL9btaJ9xK0TXcILGPx165Hve0zvsa1JTm2sqbxTeiT8tYLcNWdK6M82pm
-         MrbYJXvnQ3DT0I5i4ylNmXn+6o1GCZGhV/Iu3uTwUD2ZahNwXxPt1x2WWElX1ESFUOhp
-         IaXA==
-X-Forwarded-Encrypted: i=1; AL+hErHEB1zCqKvUyCfgFUD6WfKeDK3g8sbin0BuhmVlGL08Yet8EFNcbeDHika+9hsbUJaC6rSAJM3oSyejqWbk@vger.kernel.org
-X-Gm-Message-State: APuU4Z9PGvJRy33efujLCVFmEXyX7JBq0StkS6aLgWsYzFF6MYDvnyYN
-	mrCOO3VUc3GAQvqiGeI03xntNcLUJXfiVACQyzIKfhbz1mPISQxIAFKh4DJCz45NmGM=
-X-Gm-Gg: AZFdTZeqLR9ljPXkzVrPskGuu0Jb2dLpMQ8zc/4i7/94SjvWqbDPiK2/lMX4PmtWBgy
-	wmyPV9s1HfcA0iYE3Mu/9YacrjmUfjbCl9g8nzZoN+NcMZ0ojfWaL2Pezwa0ftAQ65ztKg0HACK
-	ejOQ+PNIPUhpJvKJL2SEnSj/dCbZuBIgYNA0/JK+IymYep0tInzEnQoBWGc+Sz6q7J23MtF3sEf
-	CbyHX5MY36nv53YydfJV1LoltJbsdf4vbrSex6txk9cBl4vKnP6BAcP/yi+7yvyY8d3QL5zLZNN
-	wmmSPDHvmXvAPueUrUjN7KqduHORs2KTWn8ed64GHJvJvpjJpKWZq5ZGMlziDsNne5aDpt11X+A
-	BZdqPevhuYqtt9Vdse90RhIYj5fR9eh5igOE2wnNTbSFYw1n3elkpv6wSGCYmAZqtUrCTTp3qWa
-	L68wFsjvfY076rVPA9PCSdIA+YLE1lGHhadbyqSHS9HI2No7zn2AH82uj6YfwP74LlDBkD/+9FX
-	W1UTZODWVk3xl1UlUDfyGAtCvDWBYWiQMIbP6CNQORhZziqv3Nfb8RhgCe/w3FtlstD6t0y+Y5+
-	P8Oeralzp3Gk5nr+KISa/SNTnjCq6f5qgXvXDvj9QOkSPk2pamtgENOUyIWpd3LVzXtlmghMtn5
-	utZiElJY=
-X-Received: by 2002:a05:620a:4492:b0:944:14f9:8ef5 with SMTP id af79cd13be357-949bab1290fmr6686616985a.59.1796133611048;
-        Tue, 01 Dec 2026 06:00:11 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a536b891asm231625485a.9.2026.12.01.06.00.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:00:10 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=a0QcqgGC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID; bh=47IKpSsu94u4P7D
+	0PlgnKkchb/vaWeBstDGS9BF8Qdw=; b=a0QcqgGCFb0LWEv4AvIqsdnSeYTJxtF
+	xiaSkqk8dK3um7cAXmTYsVrVDogI6nvi8dEY87t7NVX9rsN9SspNrqPCODNeCSb/
+	OsyBAoPJAFpar3VsWUHYYNe9iRvrmYpwOdYTGCB5qcgzFRuxc1RtHIwtJnArVT3B
+	4DPhiRJInroc=
+From: Shawn Shao <shawnq1@163.com>
+To: Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] hfsplus: reorder complete combining runs for dentry keys
+In-Reply-To: <16d041e4b01dc83a82168696742c731710f4db69.camel@dubeyko.com>
+References: <20261126160720.3007837-1-shawnq1@163.com>
+	<20261130074816.2537284-1-shawnq1@163.com>
+	<16d041e4b01dc83a82168696742c731710f4db69.camel@dubeyko.com>
+Date: Tue, 01 Dec 2026 14:18:15 -0000
+Message-ID:
+ <179613469562.187341.17619275012718061046.1796134695.7-1-shawnq1@163.com>
+X-CM-TRANSID:PigvCgB3nS4n1w5rXnmRJQ--.9687S8
+X-Coremail-Antispam: 1Uf129KBjvJXoW3CrW3tF4UJr4kCrWkWw47CFg_yoWDtr48pF
+	W0q3Wakrn5GFsru34xWr48Xr9Ivwn3AF4UtryDWrW09w4DJ3W8Jrs2k34Uur4DXr4kXFW8
+	C3WYy3W7Wan8XFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j3vtXUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwtebGsO1yslXAAA3W
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -88,99 +66,244 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
- kmalloc_nolock()
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
- "Gregory Price (Meta)" <gourry@gourry.net>, Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
- Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, 
- Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-In-Reply-To: <5f6a8c3c-1bd3-48ff-bfd2-acaff2ed477c@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
- <179606232333.412063.9827468608746549903.b4-reply@b4>
- <658d4809-6d38-4c0e-b432-bb9ae8dd0c08@kernel.org>
- <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
- <5f6a8c3c-1bd3-48ff-bfd2-acaff2ed477c@kernel.org>
-Date: Tue, 01 Dec 2026 09:00:08 -0500
-Message-Id: <179613360848.412063.4518613320510841501.b4-reply@b4>
-X-Mailer: b4 0.17-dev
 
-On 2026-12-01 12:58 +0100, David Hildenbrand (Arm) wrote:
-> On 12/1/26 12:44, Vlastimil Babka (SUSE) wrote:
-> > On 12/1/26 10:39 AM, David Hildenbrand (Arm) wrote:> On 11/30/26 19:12,
-> > Gregory Price (Meta) wrote:
-> >>>
-> >>> Should we just blanket ignore mempolicy when spinning is not allowed?
-> >>> If another mempolicy gets added later we have moles to whack.
-> >>
-> >> Yes, that's what we get for merging half-baked things like kmalloc_nolock().
-> >>>
-> >>> I think then this just becomes a slub.c-only change where we ignore
-> >>> mempolicy is spinning isn't allowed and always prefer local.
-> >>>
-> >>> That also makes the behavior consistent - no-spin = no policy.
-> >>
-> >> I'm not sure if that's preferable. @Vlastimil, @Harry what are your thoughts on
-> >> this?
-> > 
-> > I think it's fine. kmalloc_nolock() are usually bpf allocations from
-> > tracepoints/probes that do their own thing not related to the main code
-> > and its policies. Preferring local makes more sense for them anyway? And
-> > if they get remote allocations, the bpf programs will just be a bit slower?
-> 
-> Cool, could one of you take care of handling this in slab code then? Would be
-> appreciated :)
-> 
+Hello,
 
-still recombobulating from the holiday, but yeah I can.  Vlastimil let
-me know if you've already poked at it.
+Thanks for asking for a clearer explanation. HFSPLUS_MAX_STRLEN is the
+maximum number of UTF-16 code units in an HFS+ catalog name. The catalog
+conversion decomposes and canonically reorders names within this bound.
+Dentry hashing and comparison must use the same ordering for every name
+that the catalog conversion accepts.
 
+The iterator's 32-unit limit splits a longer combining run. If a later
+mark has a lower combining class than marks in the earlier chunk, it
+cannot be moved before those marks. Two spellings that convert to the
+same catalog key can then get different dentry hashes or compare unequal.
+Using HFSPLUS_MAX_STRLEN lets the iterator reorder any run within the
+accepted catalog-name limit; it does not increase that limit.
+
+The KUnit test uses two spellings that differ only in the order of a
+33-mark combining run. `hfsplus_asc2uni()` stores both as the same
+canonical key, so hashing and dentry comparison must also treat them as
+equal. With the old 32-unit limit, the iterator sorts the run in two
+pieces and the test catches the resulting hash/comparison mismatch.
+This exercises the exact boundary that caused the bug without needing a
+mounted image.
+The QEMU reproducer also checks the lookup behavior before and after the
+change.
+
+Tested source:
+HEAD commit:    d536283b12c4597f8fc8cc65a034edb8753a9880
+Git tree:      7399834a6b1da5c9c4c420886536a105b63eff89
+Source:        HFS for-next, Linux 7.4.0-rc1
+Compiler:      gcc 11.4.0, GNU ld 2.38
+QEMU:          6.2.0, x86-64 TCG
+
+Reproducer and test results:
+https://gist.github.com/shaos26/73b61181ce48283492d2a10f69bb11eb
+
+console output:
+https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/console-output.txt
+kernel configuration:
+https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/kernel-config.txt
+userspace reproducer:
+https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/poc.c
+HFS+ image builder:
+https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/make_hfsplus.c
+initramfs init:
+https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/init
+initramfs builder:
+https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/build-initramfs.sh
+QEMU runner:
+https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/run-qemu.sh
+KUnit configuration:
+https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/kunit-config.txt
+KUnit results:
+https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/kunit-results.txt
+
+Build the HFS for-next tree at the tested revision and run the baseline:
+
+    git clone \
+        https://git.kernel.org/pub/scm/linux/kernel/git/vdubeyko/hfs.git linux
+    cd linux
+    git checkout d536283b12c4597f8fc8cc65a034edb8753a9880
+    mkdir build
+    cp ../kernel-config.txt build/.config
+    make O=build olddefconfig
+    make O=build -j"$(nproc)" bzImage
+    cd ..
+    gcc -O2 -Wall -Wextra -Werror -o make_hfsplus make_hfsplus.c
+    ./make_hfsplus hfsplus.img
+    sh ./build-initramfs.sh initramfs.cpio.gz
+    sh ./run-qemu.sh linux/build/arch/x86/boot/bzImage \
+        initramfs.cpio.gz hfsplus.img baseline.log vulnerable
+
+The baseline reports POS_BAD_AFTER_CREATE=0 and
+POS_BAD_AFTER_REMOUNT=1; the 31-mark control resolves immediately.
+After applying the patch below and rebuilding, run:
+
+    sh ./run-qemu.sh linux/build/arch/x86/boot/bzImage \
+        initramfs.cpio.gz hfsplus.img fixed.log fixed
+
+The fixed run reports POS_BAD_AFTER_CREATE=1 and the fixed oracle passes.
+The x86-64 build also completed with CONFIG_FRAME_WARN=1280 and
+KCFLAGS=-Wframe-larger-than=1280 without frame-size warnings. Run the
+KUnit regression suite with:
+
+    cd linux
+    python3 tools/testing/kunit/kunit.py run \
+        --build_dir=build-kunit --kunitconfig=../kunit-config.txt \
+        --jobs="$(nproc)" hfsplus_unicode --summary
+
+The hfsplus_unicode suite passed all 36 tests.
+
+Changes in v3:
+- Explain why the iterator limit follows HFSPLUS_MAX_STRLEN.
+- Base the patch on the HFS for-next tree and use its renamed KUnit file.
+- Make the reproducer report separate vulnerable and fixed oracles.
+
+Fixes: bbe5ebcbc006 ("hfsplus: canonicalize decomposed catalog names like fsck_hfs expects")
+Thanks,
+Shawn Shao
+
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+ fs/hfsplus/hfsplus_unicode_test.c | 73 +++++++++++++++++++++++++++++++++++++++
+ fs/hfsplus/unicode.c              | 19 +++++------
+ 2 files changed, 80 insertions(+), 12 deletions(-)
+
+diff --git a/fs/hfsplus/hfsplus_unicode_test.c b/fs/hfsplus/hfsplus_unicode_test.c
+index cb237a40c..80ba1d499 100644
+--- a/fs/hfsplus/hfsplus_unicode_test.c
++++ b/fs/hfsplus/hfsplus_unicode_test.c
+@@ -1533,6 +1533,78 @@ static void hfsplus_hash_dentry_combining_reorder_test(struct kunit *test)
+ 	free_mock_sb(mock_sb);
+ }
+ 
++static void hfsplus_dentry_combining_reorder_long_test(struct kunit *test)
++{
++	static const char acute[] = "\xcc\x81";
++	static const char dot_below[] = "\xcc\x96";
++	enum { NR_ACUTE = 32, NAME_LEN = 1 + (NR_ACUTE + 1) * 2 + 1 };
++	char acute_first[NAME_LEN], dot_first[NAME_LEN];
++	struct hfsplus_unistr *stored1, *stored2;
++	struct test_mock_sb *mock_sb;
++	struct qstr str1, str2;
++	char *p;
++	int i, result;
++
++	mock_sb = setup_mock_sb();
++	KUNIT_ASSERT_NOT_NULL(test, mock_sb);
++
++	stored1 = kunit_kzalloc(test, sizeof(*stored1), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, stored1);
++	stored2 = kunit_kzalloc(test, sizeof(*stored2), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, stored2);
++
++	setup_mock_dentry(&mock_sb->sb);
++	mock_sb->nls.char2uni = test_char2uni_utf8;
++
++	p = acute_first;
++	*p++ = 'e';
++	for (i = 0; i < NR_ACUTE; i++) {
++		memcpy(p, acute, sizeof(acute) - 1);
++		p += sizeof(acute) - 1;
++	}
++	memcpy(p, dot_below, sizeof(dot_below) - 1);
++	p += sizeof(dot_below) - 1;
++	*p = '\0';
++
++	p = dot_first;
++	*p++ = 'e';
++	memcpy(p, dot_below, sizeof(dot_below) - 1);
++	p += sizeof(dot_below) - 1;
++	for (i = 0; i < NR_ACUTE; i++) {
++		memcpy(p, acute, sizeof(acute) - 1);
++		p += sizeof(acute) - 1;
++	}
++	*p = '\0';
++
++	create_qstr(&str1, acute_first);
++	create_qstr(&str2, dot_first);
++	result = hfsplus_hash_dentry(&test_dentry, &str1);
++	KUNIT_ASSERT_EQ(test, 0, result);
++	result = hfsplus_hash_dentry(&test_dentry, &str2);
++	KUNIT_ASSERT_EQ(test, 0, result);
++	KUNIT_EXPECT_EQ(test, str1.hash, str2.hash);
++
++	KUNIT_EXPECT_EQ(test, 0,
++			hfsplus_compare_dentry(&test_dentry, str1.len,
++					       str1.name, &str2));
++
++	result = hfsplus_asc2uni(&mock_sb->sb, stored1, HFSPLUS_MAX_STRLEN,
++				 str1.name, str1.len, HFS_REGULAR_NAME);
++	KUNIT_ASSERT_EQ(test, 0, result);
++	result = hfsplus_asc2uni(&mock_sb->sb, stored2, HFSPLUS_MAX_STRLEN,
++				 str2.name, str2.len, HFS_REGULAR_NAME);
++	KUNIT_ASSERT_EQ(test, 0, result);
++	KUNIT_EXPECT_EQ(test, be16_to_cpu(stored1->length),
++			be16_to_cpu(stored2->length));
++	KUNIT_EXPECT_EQ(test, 34, be16_to_cpu(stored1->length));
++	KUNIT_EXPECT_EQ(test,
++			memcmp(stored1->unicode, stored2->unicode,
++			       be16_to_cpu(stored1->length) * sizeof(stored1->unicode[0])),
++			0);
++
++	free_mock_sb(mock_sb);
++}
++
+ /* Test hfsplus_compare_dentry basic functionality */
+ static void hfsplus_compare_dentry_basic_test(struct kunit *test)
+ {
+@@ -1935,6 +2007,7 @@ static struct kunit_case hfsplus_unicode_test_cases[] = {
+ 	KUNIT_CASE(hfsplus_hash_dentry_consistency_test),
+ 	KUNIT_CASE(hfsplus_hash_dentry_edge_cases_test),
+ 	KUNIT_CASE(hfsplus_hash_dentry_combining_reorder_test),
++	KUNIT_CASE(hfsplus_dentry_combining_reorder_long_test),
+ 	KUNIT_CASE(hfsplus_compare_dentry_basic_test),
+ 	KUNIT_CASE(hfsplus_compare_dentry_casefold_test),
+ 	KUNIT_CASE(hfsplus_compare_dentry_special_chars_test),
+diff --git a/fs/hfsplus/unicode.c b/fs/hfsplus/unicode.c
+index 59b8788a6..840a11560 100644
+--- a/fs/hfsplus/unicode.c
++++ b/fs/hfsplus/unicode.c
+@@ -577,21 +577,15 @@ int hfsplus_asc2uni(struct super_block *sb,
+ EXPORT_SYMBOL_IF_KUNIT(hfsplus_asc2uni);
+ 
+ /*
+- * Maximum length of a single maximal run of nonzero-combining-class code
+- * units that hfsplus_decompose_iter_next() below will canonically
+- * reorder. Every code unit with combining class 0 starts a new run, so
+- * this only bounds how many *consecutive* combining marks between two
+- * base characters get sorted - real text, and even deliberately
+- * adversarial "Zalgo" text, essentially never approaches this. Keeping
+- * it small means hfsplus_hash_dentry() and hfsplus_compare_dentry() only
+- * ever need a tiny amount of lookahead state, rather than buffering an
+- * entire (up to 255-unit) name.
++ * A maximal combining run can contain every code unit in an HFS+ catalog
++ * name. Keep the iterator limit aligned with the name limit so it can
++ * reorder the complete run like hfsplus_decompose_str().
+  */
+-#define HFSPLUS_CCC_RUN_MAX 32
++#define HFSPLUS_CCC_RUN_MAX HFSPLUS_MAX_STRLEN
+ 
+ /*
+  * Iterator that produces the canonically-ordered, decomposed code units
+- * of a Linux name one at a time, without materializing the whole name.
++ * of a Linux name one combining run at a time.
+  * hfsplus_hash_dentry() and hfsplus_compare_dentry() use this so that
+  * hashing and comparison always agree with what hfsplus_asc2uni() would
+  * actually store, while still comparing lazily (stopping at the first
+@@ -630,7 +624,8 @@ static void hfsplus_decompose_iter_init(struct hfsplus_decompose_iter *it,
+  * we know the class of the first unit it produces, so decoding it is
+  * speculative until that's decided.
+  */
+-static bool hfsplus_decompose_iter_refill(struct hfsplus_decompose_iter *it)
++static noinline_for_stack bool
++hfsplus_decompose_iter_refill(struct hfsplus_decompose_iter *it)
+ {
+ 	it->run_pos = 0;
+ 	it->run_len = 0;
 -- 
-~Gregory
+2.34.1
 
