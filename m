@@ -1,81 +1,102 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796135737;
-	b=24fQYFQNRW6N0WJbH8UhH2JPBtiB2zpRuqA8p4KqC5ly33TMVkwCzAMIeltJYBhG3I5F
-	 Ij8rPQtH88Yq6asJqzHifRl65D9+cq/e+dyOH2g1xJqfyXpMCNl+92DoZQaUTCZQPXgZo
-	 vB7vOAojnk3Uf5dWv9HCSLMKGrkCxJm8jQbfFE5cSgkGoW5xq/q4RusBo95M/Nlczrm/T
-	 XkOaYPQzcOwGH6FQmCuBY5Oa0up/hd9fCY5KsUkqAm2uJ1H3ChPwqfTd6SoQHDZFieJsZ
-	 Vhar7bGZa7zcMg0p+LPXuh5IwaVJOjHT4z/3N60URIp4I4bkdc+4Q6sknhSU7dAX1gg==
+	b=uQgm766qF/sF/k9RR3MIwoIEFpcZs7/Um1MoCiPOXmvp05W03oBh1CxllENd7ogwnONy
+	 i4Eq7TarKtBEh0yFmwG8FkLRVtOg/8drPYBSAWi7SZqhu9SRbXwO3nFfeL1sj4Xdek8cw
+	 LhPxJG2bBdWb6OheCjiMJsKmV+BMkCmoo6JGMexScG5XXyzmmnqOyaNkuvEKz9XvxiLtC
+	 ltxdJAUdO00Zh2lhbfLz0fYzmOzHe0AlCPxlwIyITjfdluT10REaat/xod+5UcPkJfvmb
+	 jYdyeYVn0N8OtZZrNMhREGVkJFBjMyMMTDqr0nZ/QrWHhxW3c4T9/6AA6KCFM/adV4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796135737;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding:X-Rspamd-Server:
-	 X-Spamd-Result:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Rspamd-Queue-Id:X-Rspamd-Pre-Result:X-Rspamd-Action;
-	bh=W98QQqP7ASgnzwPsxKXTW4CZYNgtBKy4qUee8d8Hib4=;
-	b=hb3tf7HpOQ5a5io0amX71LuR3tDiGIE7LLEqZTEcULJ0a8CJQ/v/LzSWrnvq2SmUrc8A
-	 seGErTxaiJbdQIwJq6tP3EgE06n9XF6deGcVo1kj5WhWPQdBn8S9IXaHXbs6Eq47MGItG
-	 Ti6Z1KloU55q1jGq+G2aYO8n34AunF9zNzf2b2rrR2X73ADGJu6BTdwf240pZqHJb5DJR
-	 ryc08UHhtHEms+aLYFJK5uKnZ4t7afGf03EgrmTyZ3aZoJhBOYIYcWijbI6G3Lbr/DKtw
-	 Be5qhY37h52BlEW4oMP8px0nrXNBPWpWnPC+cQwfHAzfEwdXnR7XaZRdw2hMI9rgTgQ==
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=ZP3COtzHvYwYfvsIp+zerRdf0Ak7o3q8QSW42XwXnSY=;
+	b=b25Eh7M/LIJ3If/gorh7MmV08sjJQbw535Pwa5Z0VcYe3BkLlZLXbkH/RnUTOEKXmnsr
+	 y2KjVsT4Xt5yMlJ+QfpE0o/dhPPmACRXqYDzoRq43CdRw28bY2EKFigi3XvITQYn3qmMh
+	 Ea+wn5287EuMNvDJ6u27M3gmaqSee/+213g/jaZJb6AIvAdMnAJYvekkuBk4xCSuZslFg
+	 iyqcgc3xpblR+mMHW7Is6D2aQV9BoZDOT264lUqlW2TqTo2u5J/Lp0kVM/uMBkwIuP8qz
+	 s4OzgaXSHJ6n6+egr0BaAHdMAJ87RXURuCayz7yG+Sl68C2lTY3GvRH6uAy1x0dPX3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=suse.cz;
 	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=LrjROdq1;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=3cGDdhqr;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cprQy9So;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=G3WNp2oH;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cprQy9So;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=G3WNp2oH;
 	arc=none smtp.remote-ip=195.135.223.130
 Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B25E8606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE32C606A33B
 	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 14:35:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B25E8606A339
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE32C606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=LrjROdq1;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=3cGDdhqr
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cprQy9So;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=G3WNp2oH;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cprQy9So;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=G3WNp2oH
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 3FC27222AB;
-	Tue,  1 Dec 2026 14:35:34 +0000 (UTC)
-Authentication-Results: smtp-out1.suse.de;
-	none
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 27A1D222AD;
+	Tue,  1 Dec 2026 14:35:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796135734; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796135735; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=W98QQqP7ASgnzwPsxKXTW4CZYNgtBKy4qUee8d8Hib4=;
-	b=LrjROdq1BI9D/+RX3SLQHQrQUArqkiL7u6R40i0lngAXVT97YNR6EeV84HxJi5mEuVhsOz
-	gVmooP9TO9X6faukPGS54vUrRUJ6n7CljpDs19acBXHf4ToR7A2Z/ABvsuxjV4zaj4jhRZ
-	S+8tK0bySF4Xq17M/U5NaiOJmD2tVeA=
+	bh=ZP3COtzHvYwYfvsIp+zerRdf0Ak7o3q8QSW42XwXnSY=;
+	b=cprQy9So2A3Iqf1oFRCBwLHgmQlvAyhttW9Ds0pAWSGFMDPyHXtdgXRBd4TnHqLlkKg87u
+	Ldb2cftPawOMHpS7cuTp4TSTY8lVnV9ChnpbsL3jk6eJLtBVcUAhj1zSpM4melx595yq7f
+	rs2VxKYTJVGQWVGZgjI0SaMvjs4ricQ=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796135734;
+	s=susede2_ed25519; t=1796135735;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=W98QQqP7ASgnzwPsxKXTW4CZYNgtBKy4qUee8d8Hib4=;
-	b=3cGDdhqrkknGXMj+okui4BWf/ABkZnMeYM9XpjWyMam2t9NzmRPX/AoNvmskSTBU/Acs4Y
-	/jcnImTQD2JJflBw==
+	bh=ZP3COtzHvYwYfvsIp+zerRdf0Ak7o3q8QSW42XwXnSY=;
+	b=G3WNp2oHKL9lrkzp4fJqKdPDXIW2NNT8vIFT6fKv7vT/Fqm3lFgF9V44DglTGDuhPBpcjD
+	/TaYVGLpkSRpE6Aw==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796135735; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ZP3COtzHvYwYfvsIp+zerRdf0Ak7o3q8QSW42XwXnSY=;
+	b=cprQy9So2A3Iqf1oFRCBwLHgmQlvAyhttW9Ds0pAWSGFMDPyHXtdgXRBd4TnHqLlkKg87u
+	Ldb2cftPawOMHpS7cuTp4TSTY8lVnV9ChnpbsL3jk6eJLtBVcUAhj1zSpM4melx595yq7f
+	rs2VxKYTJVGQWVGZgjI0SaMvjs4ricQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796135735;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ZP3COtzHvYwYfvsIp+zerRdf0Ak7o3q8QSW42XwXnSY=;
+	b=G3WNp2oHKL9lrkzp4fJqKdPDXIW2NNT8vIFT6fKv7vT/Fqm3lFgF9V44DglTGDuhPBpcjD
+	/TaYVGLpkSRpE6Aw==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C1463136AF;
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E5F6A136E7;
 	Tue,  1 Dec 2026 14:35:33 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 4C6gKDXbDmv4VAAAD6G6ig
+	id 2hiNLTXbDmv9VAAAD6G6ig
 	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 14:35:33 +0000
 Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 12CE751541; Tue, 01 Dec 2026 15:35:33 +0100 (CET)
+	id 1D6CC51545; Tue, 01 Dec 2026 15:35:33 +0100 (CET)
 From: Jan Kara <jack@suse.cz>
 To: Christian Brauner <brauner@kernel.org>
 Cc: <linux-fsdevel@vger.kernel.org>,
@@ -84,9 +105,9 @@ Cc: <linux-fsdevel@vger.kernel.org>,
 	Mikhail Rudenko <xyzzy@yandex-team.ru>,
 	Andreas Gruenbacher <agruenba@redhat.com>,
 	Jan Kara <jack@suse.cz>
-Subject: [PATCH v5 3/8] fs: Avoid inode dirtying on last iput
-Date: Tue,  1 Dec 2026 15:35:05 +0100
-Message-ID: <20261201143522.483168-11-jack@suse.cz>
+Subject: [PATCH v5 5/8] fs: Defer reclaim of unlinked inodes
+Date: Tue,  1 Dec 2026 15:35:07 +0100
+Message-ID: <20261201143522.483168-13-jack@suse.cz>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201105733.18997-1-jack@suse.cz>
 References: <20261201105733.18997-1-jack@suse.cz>
@@ -99,199 +120,76 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5938; i=jack@suse.cz; h=from:subject; bh=b5ATDAUL2DnMt4mVA79E341Vv9j2YUj4n5ZffHTQins=; b=owEBbQGS/pANAwAIAZydqgc/ZEDZAcsmYgBrDtss/+K6KpvxQIIVJ9qJc3qjyihZU1ib1Kx6t tEat+2JIOGJATMEAAEIAB0WIQSrWdEr1p4yirVVKBycnaoHP2RA2QUCaw7bLAAKCRCcnaoHP2RA 2YW7B/43oFez1MrCviGjLgo+FVrpjLU3yz2EdbqojIMcNuSJLuCp1Bw7xFJDmmtFjr1M1Tc9pOO s7Jq/mqSQc7SvK5xWIAbS2ARsyrJnXTornbdFoWnAeUsnYHdnal8UsQzlbXuD5+ra31dPbU0Yqd hNpHSJk6FbWStxWHNcU8tacqJxwZa8rvgwkq0Vsv3LQH3+J7m09LNkxbMxNepZzJiHABkVYgKdx jMRcCVCJ22rT0cnIeQOLih+JHjdmhi2qge469hytOS18WUyYkikTVDODX31ujGOh8pvWgAaOWyV q4E19sOZvCgVU26URFictcvBpZ0yocoOuSI683LCFiTlaKVk
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1687; i=jack@suse.cz; h=from:subject; bh=M1QJmdQ2z5tKLcy8gX51kXMe7jJRwVOjaKMqP43STeg=; b=kA0DAAgBnJ2qBz9kQNkByyZiAGsO2y6h+BMmMOqLgP2kyr7dUNgeoAPEDzg7bXeKLHbCLQSeY IkBMwQAAQgAHRYhBKtZ0SvWnjKKtVUoHJydqgc/ZEDZBQJrDtsuAAoJEJydqgc/ZEDZ12UH/3AL AJDksdNSWLODXEtTRFLMQy9CrweAtq/yz0O7VeFDXGnvGOQebYDiildPEl1FkSMDsGzTXB3IkKI WeDYPB2NeM7PjSzkWhQKC2VMW+SshRTkcB3um11Ty29O2ADubFCR24PJRk/sKzSceJmiAfwICur MDtVu/a99v0X9OAoW/Megnv9iQRQyAqAYb1aasEHL7IidT05qHSTmHJ4SkAvA+c85TvIO09b15y 9vgDlLC4itxVnrVGlgqCbRK72blKwnXDMw01+77bgc05GMyIWpHcM0fPvONUnYPdg9vfIrxvHJN AlyFQxDqXItT30PBT0+S68SaYnyqHjw6v146WwM=
 X-Developer-Key: i=jack@suse.cz; a=openpgp; fpr=93C6099A142276A28BBE35D815BC833443038D8C
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-4.00 / 50.00];
-	REPLY(-4.00)[]
-X-Spam-Flag: NO
-X-Spam-Score: -4.00
+X-Spamd-Result: default: False [-15.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	REPLY(-4.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-0.983];
+	MIME_GOOD(-0.10)[text/plain];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_TLS_LAST(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.cz:email]
+X-Spam-Score: -15.80
 X-Spam-Level: 
-X-Rspamd-Queue-Id: 3FC27222AB
-X-Rspamd-Pre-Result: action=no action;
-	module=replies;
-	Message is reply to one we originated
-X-Rspamd-Action: no action
+X-Spam-Flag: NO
 
-When inode has dirtied timestamps, we currently call sync_lazytime() on
-last iput. This is done because inode with any dirty bit set is not
-inserted into LRU and dirty timestamps expire only after many (12 by
-default) hours so these inodes would be sitting outside of LRU aging for
-a really long time. However this can result in doing IO and consequently
-GFP_NOFAIL allocations from dentry reclaim making MM complain. Sample
-trace for ext4 is:
-
-prune_dcache_sb
-shrink_dentry_list
-__dentry_kill
-iput
-sync_lazytime
-__mark_inode_dirty
-ext4_dirty_inode
-__ext4_mark_inode_dirty
-ext4_reserve_inode_write
-ext4_get_inode_loc
-bdev_getblk
-__filemap_get_folio_mpol
-
-Avoid this dirtying on last iput by reshuffling unused inodes to the
-beginning of b_dirty_time list and clobbering dirtied_time_when instead
-so that they get written during next periodic writeback.
+Sometimes it can happen that reclaim of some slab object drops the last
+reference of an inode that is already unlinked. The frequently reported
+case of this is a reclaim of overlayfs inode dropping the last reference
+of an inode on upper filesystem. Because the inode is unlinked, evict()
+will delete it which generally requires writing to the filesystem and
+memory allocations - not good from kswapd or even direct reclaim. Defer
+inode reclaim of unlinked inodes to a workqueue when the last inode
+reference is dropped from a reclaim path.
 
 Signed-off-by: Jan Kara <jack@suse.cz>
 ---
- fs/fs-writeback.c | 68 ++++++++++++++++++++++++++++++++++++++++++++---
- fs/inode.c        | 15 +++++------
- fs/internal.h     |  1 +
- 3 files changed, 72 insertions(+), 12 deletions(-)
+ fs/inode.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-index ec65ec6e48e7..44f68a8c146f 100644
---- a/fs/fs-writeback.c
-+++ b/fs/fs-writeback.c
-@@ -1541,6 +1541,24 @@ void sb_clear_inode_writeback(struct inode *inode)
- 	}
- }
- 
-+static void inode_add_dirtytime_head(struct inode *inode,
-+				      struct bdi_writeback *wb)
-+{
-+	unsigned long new_time;
-+
-+	new_time = jiffies - dirtytime_expire_interval * HZ;
-+	if (!list_empty(&wb->b_dirty_time)) {
-+		struct inode *first = wb_inode(wb->b_dirty_time.prev);
-+		unsigned long first_time = READ_ONCE(first->dirtied_time_when);
-+
-+		if (time_before(first_time, new_time))
-+			new_time = first_time;
-+	}
-+	inode->dirtied_when = new_time;
-+	inode->dirtied_time_when = new_time;
-+	list_move_tail(&inode->i_io_list, &wb->b_dirty_time);
-+}
-+
- static void move_to_dirtytime_locked(struct inode *inode,
- 				     struct bdi_writeback *wb)
- {
-@@ -1854,8 +1872,7 @@ static void requeue_inode(struct inode *inode, struct bdi_writeback *wb,
- 		 */
- 		redirty_tail_locked(inode, wb);
- 	} else if (inode_state_read(inode) & I_DIRTY_TIME) {
--		inode->dirtied_when = jiffies;
--		inode_io_list_move_locked(inode, wb, &wb->b_dirty_time);
-+		move_to_dirtytime_locked(inode, wb);
- 		inode_state_clear(inode, I_SYNC_QUEUED);
- 	} else {
- 		/* The inode is clean. Remove from writeback lists. */
-@@ -2096,8 +2113,7 @@ static int writeback_single_inode(struct inode *inode,
- 			inode_cgwb_move_to_attached(inode, wb);
- 		else if (!(istate & I_SYNC_QUEUED) && !(istate & I_DIRTY)) {
- 			WARN_ON_ONCE(!(istate & I_DIRTY_TIME));
--			inode->dirtied_when = jiffies;
--			inode_io_list_move_locked(inode, wb, &wb->b_dirty_time);
-+			move_to_dirtytime_locked(inode, wb);
- 		}
- 	}
- 
-@@ -2986,6 +3002,50 @@ void __mark_inode_dirty(struct inode *inode, int flags)
- }
- EXPORT_SYMBOL(__mark_inode_dirty);
- 
-+/*
-+ * If inode has dirty timestamps to write out, make sure flush worker writes
-+ * them out during its next periodic writeback writeout.
-+ */
-+void queue_dirtytime_writeback(struct inode *inode)
-+{
-+	struct bdi_writeback *wb;
-+	unsigned int i_state;
-+
-+	lockdep_assert_held(&inode->i_lock);
-+
-+	wb = locked_inode_to_wb_and_lock_list(inode);
-+	spin_lock(&inode->i_lock);
-+	i_state = inode_state_read(inode);
-+	/* Written back while we dropped i_lock? */
-+	if (!(i_state & I_DIRTY_TIME))
-+		goto out_wb_lock;
-+
-+	/*
-+	 * If the inode is dirty, next writeback will come soon so we don't
-+	 * need to do anything. If it is under writeback, we cannot touch dirty
-+	 * lists now so we handle moving the inode after writeback is complete.
-+	 */
-+	if (i_state & (I_SYNC_QUEUED | I_SYNC | I_DIRTY)) {
-+		/*
-+		 * Clobber dirtied_time_when so that timestamps get synced on
-+		 * next inode writeback.
-+		 */
-+		inode->dirtied_time_when = jiffies -
-+						dirtytime_expire_interval * HZ;
-+		goto out_wb_lock;
-+	}
-+
-+	/*
-+	 * Move inode to the beginning of dirty queue so that it gets written
-+	 * out during the next periodic writeback.
-+	 */
-+	inode_add_dirtytime_head(inode, wb);
-+	/* Wake up flush worker to ensure timely flush of the inode */
-+	wb_wakeup_delayed(wb);
-+out_wb_lock:
-+	spin_unlock(&wb->list_lock);
-+}
-+
- /*
-  * The @s_sync_lock is used to serialise concurrent sync operations
-  * to avoid lock contention problems with concurrent wait_sb_inodes() calls.
 diff --git a/fs/inode.c b/fs/inode.c
-index bf9403c32188..a9f757fba23b 100644
+index 5713e18229e0..e6af38faa964 100644
 --- a/fs/inode.c
 +++ b/fs/inode.c
-@@ -2051,7 +2051,6 @@ void iput(struct inode *inode)
- 	if (unlikely(!inode))
- 		return;
+@@ -2240,6 +2240,23 @@ static void iput_final(struct inode *inode)
+ 	inode_lru_list_del(inode);
+ 	spin_unlock(&inode->i_lock);
  
--retry:
- 	lockdep_assert_not_held(&inode->i_lock);
- 	VFS_BUG_ON_INODE(inode_state_read_once(inode) & (I_FREEING | I_CLEAR), inode);
- 	/*
-@@ -2064,14 +2063,14 @@ void iput(struct inode *inode)
- 	if (atomic_add_unless(&inode->i_count, -1, 1))
- 		return;
- 
--	if (inode->i_nlink && sync_lazytime(inode))
--		goto retry;
--
- 	spin_lock(&inode->i_lock);
--	if (unlikely((inode_state_read(inode) & I_DIRTY_TIME) && inode->i_nlink)) {
--		spin_unlock(&inode->i_lock);
--		goto retry;
--	}
 +	/*
-+	 * If inode has timestamp updates pending, queue flushing them now as
-+	 * otherwise the dirtiness could be preventing the inode from entering
-+	 * LRU for hours.
++	 * Are we going to delete this inode while in reclaim path? Likely
++	 * reclaim of some object (e.g. overlayfs inode) ended up dropping the
++	 * last reference to an already deleted inode. Offload the eviction as
++	 * it's likely to require memory allocations and block on IO. Since
++	 * this eviction was triggered by a reclaim of unrelated object, the
++	 * inode is already outliving the operation that originally deleted it
++	 * (unlink, file close...). A slightly longer delay thus should not be
++	 * observable by userspace.
 +	 */
-+	if (inode->i_nlink && inode_state_read(inode) & I_DIRTY_TIME)
-+		queue_dirtytime_writeback(inode);
++	if (current->flags & PF_MEMALLOC && !inode->i_nlink) {
++		LIST_HEAD(defer);
++
++		list_add(&inode->i_lru, &defer);
++		queue_deferred_reclaim(sb, 1, &defer);
++		return;
++	}
+ 	evict(inode);
+ }
  
- 	if (!atomic_dec_and_test(&inode->i_count)) {
- 		spin_unlock(&inode->i_lock);
-diff --git a/fs/internal.h b/fs/internal.h
-index 9580afef293e..855a80f4b879 100644
---- a/fs/internal.h
-+++ b/fs/internal.h
-@@ -222,6 +222,7 @@ bool in_group_or_capable(const struct mnt_idmap *idmap,
-  */
- long get_nr_dirty_inodes(void);
- bool sync_lazytime(struct inode *inode);
-+void queue_dirtytime_writeback(struct inode *inode);
- 
- /*
-  * dcache.c
 -- 
 2.53.0
 
