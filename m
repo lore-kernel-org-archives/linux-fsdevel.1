@@ -1,47 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.108.82.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796125493;
-	b=lyXOxKkTAUWBQecMuhKTaENCJlmXntu6d9adrxLPlicCrkpAg8mC1ey53KK36D9cpPWo
-	 ZZHl8R0oli3D7mIPcxy/HpEn0psNAxa9xgr6opZ6uHmm1tEQAnOyZ4lu5LR+0bSgLdhsn
-	 5sZXa5+ClBCg3cmdoUeTjXUOk02nVMOZ1tXpAGBcjhHQixcO+vtbD/OAIGJXOFeKihPP4
-	 ZBAdKWNJudMU2v5+8on0RfeHPuBHWP98PORdajrE514hk1R7HPR/CkSsQv/sQWsHA7vhf
-	 oVDUyb6FnL+Pgn/7BwQOt0HfWd8/PHM/5PsA8x6PLKoxslDC+GDwOwYmK/ssp/pASfw==
+	t=1796125861;
+	b=m+iFZLMA0BuL0qC4vMVoKmbM4nv0tXslzNQWKdqtUt+kSCUfg8tgflWGcInUoqLsi0F6
+	 M0PM8lxqo3swf04VrBzr8Mj6+Wk0Ri4tLeuMMxGtccymGcYpcx8yZg7dJiGJbYgKIJmje
+	 HIvvgjvq/vrX6hV3095yoBTRBYs5vTUEA5dSDUF3HY9YN5WH7pC+OMmpngMQWfVnwDZs+
+	 UpEhbiDNC/rZZhdVSx1BB5wBGlr+CnEPWz38sDEB3M9nFaqR9dhuK0hW80ba8mmt40RDQ
+	 w9gJxJrGvKOanK+NY2LjaO+SNz9hM0unEwncauxy/GmW7a7KmSpKjmPFrRkNzv2BCtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796125493;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=V/rmGIwFV9kBO/oGjyplk4w/+RvsuQc1pX2Sj2BVAjQ=;
-	b=jr7RhP8SisWDjxol+/hWxIqzw6rYS5/iKmM4qO4tkY4OLwoyWtw9aUVRGeBkvgz3TGhV
-	 DJ1d7BrSuIrGil6EX4ld5LDQhd/GM2nvNFW2FiepDbzSBSg1+pa+qnTBJOzp9ZPSapmtT
-	 glo4OFyPJtQC/jw7fRt8VBu4vyb7tR/RRAqL2rSXbOqari/bioe4416+HXNLAEq9TesSW
-	 VfV+N7Hm+knTfkF2sTTbL4m0rWHsTtg10/HrUwp8LWV+S2DR+ITacBXMXoBUoPXE4o3WA
-	 9nWxmca8CBl4UIPOXMytDUbvPbVMySkR0vtmrLEYa3hgLnyBO313BIP8yH5uCVt21SQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796125861;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:
+	 Subject:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=z7/Xe324EH8Z2QwkTvNQ+hpokJTYC+UTMoSC2Oq7mcM=;
+	b=Nk0UriqbjtTb4SleyovKJz9FGx3sioOuiB4ILaSoAeLWar6NHM3SQanPWOurg3XvtJvt
+	 EKyGIg2Dn3PIaCkZvWPJ/7zgJtBnsmLae8z2xVHfsDfzONemybJ7FpZKUv/+CHYC2SkmW
+	 cuE1gP52zucOrZpNpNH6mTp3tmZweH5GZmZ+QXUgATEzHwWdZ6nYAnIgu9fetp7lxkDvu
+	 neHSdEMp6j/k1SxKhLFlOU8AiLk7ddlYlz3nHRUn4yPrgBeatST0u74+NjBZkJ+3XlzlK
+	 fgQyagmKRDny/rf/fBFb0pTZvILtZbQoI6qtQmS6+HpYjZ4hIboloEvdieqGJUHOUVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MegYCNN7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=massivetech.ru;
+	spf=pass smtp.mailfrom=massivetech.ru;
+	dkim=pass header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=sKapRT6e;
+	arc=none smtp.remote-ip=89.108.82.222
+Received: from mail.shopvds.ru (mail.shopvds.ru [89.108.82.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E22BC606A31A;
-	Tue,  1 Dec 2026 11:44:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B92606A31A;
+	Tue,  1 Dec 2026 11:50:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8B92606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=massivetech.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=massivetech.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MegYCNN7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 259D21F00897;
-	Tue,  1 Dec 2026 11:44:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796125492;
-	bh=V/rmGIwFV9kBO/oGjyplk4w/+RvsuQc1pX2Sj2BVAjQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=MegYCNN79O6002EwwN2LLtlcLY4swQZAWNpkFZivxmoBWgOUA3sIzKyb04Kw4gCVS
-	 WFvMYka0bsa1DaPps1F+5ewBSOrK8u3/OQuibP89Vgibf5plt8nR503c2eIgWBPZm+
-	 c6ZNOTTkDKQT/NYKyiatpuMfChualYMNQKMrP/q48i15QH1U3m+aPaAbFP6aBqsc6I
-	 Ogyd7pnn0V7PGssapUTtJAhMxaFnjhSnwJdutomm4Y0USg04vw/tfNloRKDjGuWqFZ
-	 sMxQuMngEyOS6hUY7tHOAMK7cW0dvdYsgVVSbjf9q5lK4+QA/xWhd/gTjqaNMuYLkr
-	 EcbH/B2RjCILg==
-Message-ID: <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
-Date: Tue, 1 Dec 2026 12:44:35 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=sKapRT6e
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=massivetech.ru; s=dkim; h=Content-Transfer-Encoding:Content-Type:
+	MIME-Version:References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=z7/Xe324EH8Z2QwkTvNQ+hpokJTYC+UTMoSC2Oq7mcM=; b=sKapRT6eNVtBY0gCN/8HMiRelO
+	9iZ2ShUiwUiAiac4aI32oZG+dT0CkHsHJIJdPjdbjFlOo0xQXI/wDVFvd99LE2kPgVLBOyzQAczLO
+	g5cwXhZZPo8MD0bZlnOsTcqDlCAsldlSbAvUqkhk8rLQ9KH9PJqEZKDhtlhFMuJLGVIezGAtKSBF5
+	RbisXBiXLtH0EeIqa5+jbtOhcCY91W/RjfRVox8a218JBfzkC0wEyiEa48t/vpcSHRGSf4pCz7hGv
+	H0qUo3EFpIjxHgS9aA48dRq4y1XkUlr9VTYnsKuP6hrhSTQgMv/vfl5HZzgd4mZSO22u79aC99Iqc
+	UtDC5ygg==;
+Received: from root by panel.shopvds.ru with local (Exim 4.97)
+	(envelope-from <info@massivetech.ru>)
+	id 1xYMNf-0000000EVLO-2lHM;
+	Tue, 01 Dec 2026 14:50:43 +0300
+Date: Tue, 01 Dec 2026 14:50:43 +0300
+Message-ID: <179612584364.3457081.15142720814992093613@massivetech.ru>
+From: Konstantin Adzer <info@massivetech.ru>
+To: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>
+Cc: Jan Kara <jack@suse.cz>, Mateusz Guzik <mjguzik@gmail.com>, "Theodore Ts'o" <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, Amir Goldstein <amir73il@gmail.com>, Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, linux-fsdevel@vger.kernel.org, linux-ext4@vger.kernel.org, linux-nfs@vger.kernel.org
+Subject: Re: iget_locked() reports -ENOMEM for an inode that is being created
+In-Reply-To: <20261201-advent-fahrkarte-zierlich-b5b73df9e312@brauner>
+References: <CAF-fXycihpLa15gOKJqx0OcXtv657e-Hr2Da97i-3=BdxCacQw@mail.gmail.com> <20261201-advent-fahrkarte-zierlich-b5b73df9e312@brauner>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -51,109 +66,142 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
- kmalloc_nolock()
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
- Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
- Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- SJ Park <sj@kernel.org>, stable@vger.kernel.org,
- Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
- <179606232333.412063.9827468608746549903.b4-reply@b4>
- <658d4809-6d38-4c0e-b432-bb9ae8dd0c08@kernel.org>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Content-Language: en-US
-In-Reply-To: <658d4809-6d38-4c0e-b432-bb9ae8dd0c08@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/1/26 10:39 AM, David Hildenbrand (Arm) wrote:> On 11/30/26 19:12,
-Gregory Price (Meta) wrote:
->> On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
->>> kmalloc_nolock() must not wait for locks, including seqlocks.
->>> get_from_any_partial() therefore skips read_mems_allowed_begin() if
->>> spinning is not allowed.
->>>
->>> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
->>> mempolicy_slab_node() calls interleave_nodes() or
->>> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
->>> since commit 274519ed414b ("mm/mempolicy: protect task interleave
->>> functions with tsk->mems_allowed_seq"). The same applies to
->>> apply_strict_numa_policy() with slab_strict_numa.
->>>
->>> Consequently, a BPF program that allocates using kmalloc_nolock() within
->>> the write section of that seqcount, for example in
->>> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
->>> the seqcount can then even sleep in atomic context.
->>>
->>> Let's fix it by passing whether spinning is allowed to
->>> mempolicy_slab_node(), simply using the local node for interleave
->>> policies if disallowed.
->>>
->>> While not perfect, it shouldn't matter in practice, is in line with
->>> !in_task() handling, and slab interleaving is best-effort either way,
->>> unless slab_strict_numa is set.
->>>
->>
->> Should we just blanket ignore mempolicy when spinning is not allowed?
->> If another mempolicy gets added later we have moles to whack.
-> 
-> Yes, that's what we get for merging half-baked things like kmalloc_nolock().
->>
->> I think then this just becomes a slub.c-only change where we ignore
->> mempolicy is spinning isn't allowed and always prefer local.
->>
->> That also makes the behavior consistent - no-spin = no policy.
-> 
-> I'm not sure if that's preferable. @Vlastimil, @Harry what are your thoughts on
-> this?
+On Tue, Dec 01, 2026 at 12:17:13PM +0100, Christian Brauner wrote:
+> On Fri, Nov 27, 2026 at 10:06:46PM +0300, Константин Адзер wrote:
+> > (January 2014). Would you take such a conversion, or would you rather
+> > handle I_CREATING differently?
+>
+> Sounds ok. Your mail never made it to the lists because it was sent as
+> HTML. Please use plain text.
 
-I think it's fine. kmalloc_nolock() are usually bpf allocations from
-tracepoints/probes that do their own thing not related to the main code
-and its policies. Preferring local makes more sense for them anyway? And
-if they get remote allocations, the bpf programs will just be a bit slower?
+Thanks, and sorry for the HTML. Resending the original report below as
+plain text from my work address, so that it reaches the lists. I will
+prepare the ERR_PTR conversion and send it as a series.
 
+open_by_handle_at() on ext4 fails with ENOMEM when the handle points
+to a deleted file whose inode number is being reused by a file under
+creation at that moment. Memory is not short; the expected error is
+ESTALE.
 
+We hit it in a fanotify (FAN_REPORT_FID) scanner that opens event
+files with open_by_handle_at(): a share of events for short-lived
+files fails with ENOMEM, while bpftrace shows no failed alloc_inode().
+
+The path, unchanged in v7.4-rc4:
+
+  ext4_fh_to_dentry()
+    ext4_nfs_get_inode()
+      __ext4_iget(..., EXT4_IGET_HANDLE)
+        iget_locked()
+          find_inode_fast()  -> ERR_PTR(-ESTALE), I_CREATING is set
+        iget_locked()        -> NULL
+      __ext4_iget()          -> ERR_PTR(-ENOMEM)
+
+find_inode() and find_inode_fast() return ERR_PTR(-ESTALE) for an
+I_CREATING inode, but iget_locked(), iget5_locked(),
+iget5_locked_rcu() and inode_insert5() turn it into NULL, which
+callers can only read as -ENOMEM. Commit c2b6d621c4ff ("new
+primitive: discard_new_inode()") left this for later:
+
+  iget_locked() treats finding an I_CREATING inode as failure
+  (-ESTALE, once we sort out the error propagation).
+
+Every filesystem that creates inodes with insert_inode_locked() or
+insert_inode_locked4() and looks them up by number through these
+helpers follows the same path; I have tested only ext4. nfsd keeps
+-ENOMEM from exportfs_decode_fh_raw(), so an NFS client gets a
+jukebox/DELAY error and retries instead of getting a stale handle.
+Lustre has hit the same ENOMEM in ldiskfs (LU-15754).
+
+Reproducer, run as root on an empty ext4 directory:
+
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <signal.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/wait.h>
+#include <time.h>
+#include <unistd.h>
+
+int main(int argc, char **argv)
+{
+	long estale = 0, enomem = 0, other = 0, opened = 0;
+	struct file_handle *fh;
+	int mount_id, mfd, fd;
+	time_t end;
+	pid_t pid;
+
+	if (argc != 3) {
+		fprintf(stderr, "usage: %s DIR SECONDS\n", argv[0]);
+		return 2;
+	}
+	if (chdir(argv[1]))
+		return perror("chdir"), 1;
+
+	fh = malloc(sizeof(*fh) + MAX_HANDLE_SZ);
+	fh->handle_bytes = MAX_HANDLE_SZ;
+	fd = open("f", O_CREAT | O_EXCL | O_WRONLY, 0600);
+	if (fd < 0 || name_to_handle_at(AT_FDCWD, "f", fh, &mount_id, 0))
+		return perror("name_to_handle_at"), 1;
+	close(fd);
+	unlink("f");
+
+	mfd = open(".", O_RDONLY | O_DIRECTORY);
+	pid = fork();
+	if (!pid) {
+		for (;;) {
+			fd = open("f", O_CREAT | O_EXCL | O_WRONLY, 0600);
+			if (fd >= 0)
+				close(fd);
+			unlink("f");
+		}
+	}
+
+	end = time(NULL) + atoi(argv[2]);
+	while (time(NULL) < end) {
+		fd = open_by_handle_at(mfd, fh, O_RDONLY);
+		if (fd >= 0) {
+			opened++;
+			close(fd);
+		} else if (errno == ESTALE) {
+			estale++;
+		} else if (errno == ENOMEM) {
+			enomem++;
+		} else {
+			other++;
+		}
+	}
+	kill(pid, SIGKILL);
+	waitpid(pid, NULL, 0);
+	printf("ESTALE %ld ENOMEM %ld other %ld opened %ld\n",
+	       estale, enomem, other, opened);
+	return enomem != 0;
+}
+
+Ubuntu 7.0.0-43-generic, fresh ext4 on a 64M loop device, 10 seconds:
+
+  ESTALE 3046044 ENOMEM 424556 other 0 opened 0
+
+Not done: I have not run a mainline kernel, and I am not sending a
+fix. A proper fix makes iget_locked(), iget5_locked(),
+iget5_locked_rcu() and inode_insert5() return ERR_PTR() and converts
+their callers: 62 call sites in 42 filesystems and drivers/dax, plus
+insert_inode_locked4(), which calls iput() on the result of
+inode_insert5(). Al suggested ERR_PTR-returning iget variants in his
+reply to "[PATCH] befs: iget_locked() doesn't return an ERR_PTR"
+(January 2014). Would you take such a conversion, or would you rather
+handle I_CREATING differently? Mateusz's "buggered I_CREATING
+implementation?" thread (September 2025) proposes I_DISCARDED for the
+same code.
+
+This report was prepared with an AI assistant (Claude Code, model
+claude-opus-5-5): it traced the path with bpftrace from the ENOMEM
+errors in our scanner logs, wrote and ran the reproducer and drafted
+this mail.
+
+Thanks
