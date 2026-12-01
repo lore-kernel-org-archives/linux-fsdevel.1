@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130281;
-	b=wKfmL0ZcqShgxAZG70nLjNd/HluO2P6K/I5UsqCvBIWqCyZ4Paw89VAL4AJH8uV91hWK
-	 x3pn6dM+5u+OJnIBLZUL47C2Rd7OGMT5owg36TqCzSazTepxSLSz1pQ2/ImBYwes9b231
-	 EY603T/FJCTpUwwIM0LpZoQ5FRz5SK2MVFPxwVgSuFV5AqG9H4F3hNeyBJRBxMTMRMYI/
-	 hM9xOnRg5lk+/EPE8AnhcCObl7g3GvAJuDu3vw0O64y7j9EaaGSnrdwvpawyfruV2qW7i
-	 NU5G6ui3u0AHXP+I9gyuuJt3nfD/NTTycobJNh7VD5s6Gt+WVLea12g9c4CjeI25TuQ==
+	t=1796130433;
+	b=MPcVw6i7TYOUrw8dP3952HMBYxC2NUtJQjzJLP/AUQ5SHkeStlkF5qpM8WxFTKS91NNf
+	 jAs1CK7Eg2xDgRwa92azsmRf/Lz6HfkwNi/9UHOBDXlzkPqMbev4cxK8qQMpyNnzRfd74
+	 Hk8DchAtfUQ/wRZFvnYuhfAYMFIGdtG73eoWuEji1QykG7Ywr4nej6HH5bMKr4xpzTvXQ
+	 vEX9Rc0RyhxM0xbtni0+q2W9oXwyYU613+gwvaubB7F+Q6vdAj9t4n1Ma1Z/EFUlVXRy/
+	 ZLmWjdsdMNH1oxUk4g+f9W6UD3wDvx+s9a8CNrMro9tnL8jf7H7FXjBybQdlgW/aimw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130433;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=a8brNt6J592fQxJL66jhX/99kb7xszgRG7OdDtO6vvk=;
-	b=r8SKC9i6Ss+y1Or3r7ina03U9r4E7r4N//7aa9Sn5CYPOJw/x0gFCtQJ0SKPbNxcxuE1
-	 nELukI2KI2r+G9vJRzHvuQGPpTpwCkrForXcUAov94fXv7DZzrmriQ0jTTGc6SnwMHhx6
-	 f2f8VmC7sJVdbbYh6Ij4HXVFVKtMAgD1vsEPpLgrZvkilqJw/ZFuIv0aOPaXmCStduGvW
-	 P8gjO5tX9IuE/LYgWzs6T4ba2lKnR3jbC7hHxpMOn8VRR4wM3GWICJg0ZMGlGp5iJPtqx
-	 HkItyMdi3l0PxouYXM+l6lGNGe7hVhoGRB0avzVwN0nmzzFN0+Ws8YJAP4R7XzUMt0A==
+	bh=Jj0MJjo/+u0sZ44kCIRdAtX50vmg2ucsN1ccS0MrJOs=;
+	b=iHjoDzcYuo9AOX80eEe+D0jMPDqgYw6azBksAesS0KS2ia2cXVemKMSNjtxvx9JLSIPx
+	 QGKUeguHDfVA6Tq8WXxYShXKWjEylpKM5i2qCF3eJ+rnEysVaAJlrtkFcynAPdJuh7r/K
+	 S/vgzkRPGNC1H3Er4+pesRW/3MM5T/tS//MtxAfd38Bg7nUlYXcCPojXJ7+Z9xN48P5Xt
+	 tBS6JKgUVwUBOmiCcn0HChf8U6w+nhqtw8eUeaRJP88pZKVKz/u4EF6nrADNnqZe0XWHK
+	 dHsSZRb+OqnBCHG4RZGPos61rZBmv8g9YYoWMcGxdxVB0teW3clo4MCobs2c27JA8jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y4m7ODKr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eXnfaa4z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C761606A320;
-	Tue,  1 Dec 2026 13:04:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5650A606A32C;
+	Tue,  1 Dec 2026 13:07:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y4m7ODKr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9CCD1F00919;
-	Tue,  1 Dec 2026 13:04:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eXnfaa4z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F7E11F00893;
+	Tue,  1 Dec 2026 13:07:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796130281;
-	bh=a8brNt6J592fQxJL66jhX/99kb7xszgRG7OdDtO6vvk=;
+	s=k20260515; t=1796130433;
+	bh=Jj0MJjo/+u0sZ44kCIRdAtX50vmg2ucsN1ccS0MrJOs=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Y4m7ODKrmY1pY9l4qlpMy6jomi84jLtKrJGl5Vbjj2NJg5QY0amVWMDcU4lHSrcPs
-	 SV5QUdm/HL7p85Y0pjwilDe5thI7TNQL9GpnmOPGbpnYEZtTJaVjj73HXL4Ew4YGf6
-	 9WLdQKvoUKqEX4rirRsuhuvvo9hxZ3Biqgc7WxOFRuZa4//sgVeP1bKrWWntXLmGml
-	 5Nzod2sHGf6sLtQN7vPc3TTTcKGC+Zm8how8p8ifQX3ytp0mA1wqU1SYNkql07qJ8i
-	 NbWtoP7az7/ByXiuurD7gQ84Ah5W+qLcjUO/gcifPWm/z6Zj/5OJSGSj/iP54F4+Fi
-	 00O0C7pI5QruQ==
+	b=eXnfaa4zz5geIvtXyOVO/O48yVdfRwNq6C/PIMDKb5VfQPF527sFO6TmXSxtjzxJT
+	 3yYu6JIiZ7aJhLIffoCgrHM4hwha2Z08/BBALXa3mNjjyz8D1VPruOXFvFy/LQ2U6N
+	 1cQeC/Rdk5C9bfBtlPhHFxCs17vmOdkGCcxZBJQJl6N8tG2ekivSwnbv7HTEP3NAWs
+	 hTFuvyqUCF0HxwTTjemwQb9Bm1/aml4In722lqhTl4mXceXKVAXn/Ki6IAiiQTP6HT
+	 gNjy6AbaJJBQZbFQeUA5OtzOr7ThWir9nHEkZvWRTCsIofiExArBNtM5iMRyCdHWEr
+	 PXxdEApLX3Tsw==
 From: Christian Brauner <brauner@kernel.org>
-To: Jens Axboe <axboe@kernel.dk>, Hannes Reinecke <hare@suse.de>, 
- Pankaj Raghav <p.raghav@samsung.com>, 
- Johannes Thumshirn <johannes.thumshirn@wdc.com>, 
- Breno Leitao <leitao@debian.org>
-Cc: Luis Chamberlain <mcgrof@kernel.org>, 
- Christoph Hellwig <hch@infradead.org>, linux-xfs@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- kernel-team@meta.com
-In-Reply-To: <20261120-iomap-bdev-isize-v2-1-f25cc668fbc1@debian.org>
-References: <20261120-iomap-bdev-isize-v2-1-f25cc668fbc1@debian.org>
-Subject: Re: [PATCH v2] iomap: don't update i_size of block devices on
- buffered write
-Message-Id: <20261201-zugefallen-dreikampf-aphorismen-256d675170b7@brauner>
-Date: Tue, 01 Dec 2026 14:04:36 +0100
+To: Alexander Viro <viro@zeniv.linux.org.uk>, 
+ koraynilay <koray.fra@gmail.com>
+Cc: Jan Kara <jack@suse.cz>, Edward Adam Davis <eadavis@qq.com>, 
+ Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org
+In-Reply-To: <20261124150108.189282-1-koray.fra@gmail.com>
+References: <20261124150108.189282-1-koray.fra@gmail.com>
+Subject: Re: [PATCH] vfs: fix file_getattr hint to request xflags
+Message-Id: <20261201-giebel-bildlich-wochen-839a9ec9c871@brauner>
+Date: Tue, 01 Dec 2026 14:07:09 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -68,18 +64,13 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-04696
 
-On Fri, 20 Nov 2026 12:24:39 -0800, Breno Leitao wrote:
-> We are seeing this warning on an arm64 linux-next host while the ublk
-> selftests run (stress_01 deletes the ublk disks under fio buffered
-> writes):
+On Tue, 24 Nov 2026 16:01:08 +0100, koraynilay wrote:
+> When using a FUSE mount over an underlying filesystem that supports
+> xflags, querying them from userspace with file_getattr() strips them
+> because file_getattr sets flags_valid = true so FUSE uses
+> FS_IOC_GETFLAGS instead of FS_IOC_FSGETXATTR.
 > 
->   WARNING: mm/truncate.c:902 at pagecache_isize_extended+0x37c/0x490, CPU#40: iou-wrk-3496756/3497370
->   Call trace:
->    pagecache_isize_extended+0x37c/0x490 (P)
->    iomap_file_buffered_write+0x38c/0x5d0
->    blkdev_buffered_write+0xcc/0x138
->    blkdev_write_iter+0x32c/0x4e0
->    io_write+0x77c/0xff8
+> Fix it by setting fsx_valid = true instead.
 > 
 > [...]
 
@@ -98,6 +89,6 @@ trailer updates or similar. If in doubt, please check the listed branch.
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
 branch: vfs.fixes
 
-[1/1] iomap: don't update i_size of block devices on buffered write
-      https://git.kernel.org/vfs/vfs/c/dfd4ce60416c
+[1/1] vfs: fix file_getattr hint to request xflags
+      https://git.kernel.org/vfs/vfs/c/35258949f900
 
