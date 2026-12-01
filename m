@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.71.154.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.71.153.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796099726;
-	b=FPT9yBfMWSbZ3nHzdj9zOKjtHc+DP031c6F+kt+v+fTO0RKhuaFP1hOw3ZfZE5ydo9wo
-	 BSYDtzAFWQ+jlyyQFsSvpomcqHf1cf+HRdOO5aauaGUM3SpLAHB1xTPVHBlW5FJYafKuh
-	 loRph7aD+/7LtDr2CSM5e5D+vJJE+3HqkzXTUHS0GFceD6Wfd6+ILy7c+5+te/D+eYsMN
-	 hYEQlzsbyt5JHTXMyBXzET1iJTpIqASCbfVzb2TG9mc90PN/Np+c0RBeT2IbeKVjX+SwV
-	 A5L20NsszriPs+nXyxlWBDI6Zx6410yrg1of5IJPjBWsiHVaW0Dc1E9qF4f5zEcRtcw==
+	t=1796099849;
+	b=IlgxM0sLlRMgeHPaGhRGxYoOsCSeyE2Wg/naw5RX6Rajz3j5phRIRm8DwyRq4/g7F9mS
+	 BYYp1TM1JNTw0rtTvYvOeRnRAfT5kRKZDQzK0+pqCB5H4MejlhLxxvyeZSxpPA+D1KB+U
+	 mYkFq8zuIX4Ns7mnetR1u7kTDDkobflI3CfwmvgLh4hy4TM2VW+6GwvIYAPjtVydO0vrU
+	 WzUlq+ulvqDhTOB+gn+xaCPtGtidc974F7a1n6QGGmb+yvCCFhY1ubgY2trKioL6eanVj
+	 XG+AzazHJoH8eiaOLH6f3RCmioLXh4Q2XPtUV7LClidvP7d0MofZ2hZhTp7rX1xXtdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796099726;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099849;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 IronPort-SDR:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 WDCIronportException:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5N8XZlsddkvjfezUVBdCVdXzbiappGlssDSrRuAQVOk=;
-	b=WEFAFwk9DeVWD3PMkDfrK+9XZv+ex4B0fHn4mz84QZuA75jumQTgBHHQiJxnDxtq8ieU
-	 wtSrI6iVzGyO2FIe4gH3vA+8qhEGJFuqq+297dziXqT7uXR1iniC9cSV/Dqw+v0eFXweS
-	 ym3mhgSCIzdR7URhLS0ZDYxQB9DzYcAIfXzy1RVKW2vNy/+bgeoJNAapgUNLArEXQxQHA
-	 SrzSb/D8eU5oGrQG7PpHLWb8twB1N7D6CsS31rIGCozr0Hz33/qRASBPXSemGpxTMKorT
-	 fsXHRHIGF0LTOyreR+sYEVdBxh6zHOMm2i7QRGn8pREcjknR2WsDdKTGcPEQq2jaX7w==
+	bh=60koYsy7OfEoTRg0jJfnASiJ4VB64+d8UTf6zCOQssM=;
+	b=m/vFmElaMSX0s3UUZMAGdg6iBz+vYM5qkVxw9G854lYgK1lIlezSyeho4F5Yf8HaMM3t
+	 78vt+idFqa/anW4ai3uvZle9GgPg2/sXMbk97JlxJi7fpqr+P09MxcOHbLT2X2imXlGrK
+	 IILQT1OrQugQAoiB01BDxHAXK5R/TNUL/iHZ87gNliQfa25psdza1XebVKv2D+jzuTxJe
+	 sbB9xwvo2iY32l2dp8tikQQuIBfhJGeYuqNxiJlfSeMFf0BdeaYOkM6j5+kuhK7NbHUi2
+	 9l6vuVftDfzgyDSg7YJhE+yytDr3oPURiUsgSDZzMwATpN0DVplQ5ehxQ1owUTY5chw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wdc.com;
 	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=iRXXFYIc;
-	arc=none smtp.remote-ip=216.71.154.42
-Received: from esa4.hgst.iphmx.com (esa4.hgst.iphmx.com [216.71.154.42])
+	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=ovSUNUiM;
+	arc=none smtp.remote-ip=216.71.153.141
+Received: from esa3.hgst.iphmx.com (esa3.hgst.iphmx.com [216.71.153.141])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 797FA606A684;
-	Tue,  1 Dec 2026 04:35:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 797FA606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 990B4606A31A;
+	Tue,  1 Dec 2026 04:37:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 990B4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=iRXXFYIc
+	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=ovSUNUiM
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
   d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1796099725; x=1827635725;
+  t=1796099848; x=1827635848;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=aqWz13iNBXLaUJA3+1OAktUQwrN9gtMQz8of3vD/pbQ=;
-  b=iRXXFYIc6Kn5RIoup+sdeQvqnCbfyleOyCnXwzO5CFFOB6PotjtnITkX
-   n698S0PhnuFECoFvdzmpQr8vhAqG3ibH+ADgirw8sUUBEL/Itq6r+CyLf
-   swuv37WMWo2X8l4l2IgWnyorJkfoJaQFYhhG1gbBTbQqJ/11SyH5OaQ4T
-   Tslu3+CRXVzegTXZla8W/juDkjwSTppAGUuGIqSvUl+2svs032B9HqhjR
-   A6vFPOPS2gejOPUwx0JU0wcw1/Pw42kCuc1Je9E8xcRcYmQlRC1VLf0tl
-   86B17wyr/l5YVGZD1+yViFADsvdxQVh707Zk/pOvhvbNZVzSw6AFzwfh0
-   Q==;
-X-CSE-ConnectionGUID: vXjjMIqfQdS8TfdkRJ3CeA==
-X-CSE-MsgGUID: hYVsOmqTT060ZtIuSIeQUg==
+  bh=yqoQHLkL65gFSq9psZ5o+YfyFZbF0af6WHypNRFcm0A=;
+  b=ovSUNUiMuyvs3e5F1MhwIGD5cjfu9DRHyFUZvRz7F1MjVH8FiuqLAZVT
+   +R4umliqx+8ytZcbtTg+Yg7YE8B08Vi5nfW6na1EG6UuHy+LI78ppuHU6
+   7fTNPIkU8V4Xh2k06GwWq1qa8DtYPvW5/qu9afd1ZJCBf5ecfTVgtbBuY
+   dGUWmphOhpPna2hVGmfjKSsp+Dfoc/Few+vkRq2kRiwwaSZI9lBAMoAzF
+   nebq70kyGlC7q6W5RiPXrbhpEoWsjC/enNDj/k3S0xavkzWiJByeyG169
+   VKpNyDkVctwOYoFMQQ1OnTTtjsKC80Mjj0gUWpNSZ7gzxFbZHOfWSeTxo
+   w==;
+X-CSE-ConnectionGUID: C4KgoMo8TP6W8k0gsZbbiA==
+X-CSE-MsgGUID: QRm9j3f3S16Ze+HM61bouw==
 X-IronPort-AV: E=Sophos;i="6.27,244,1786982400"; 
-   d="scan'208";a="157926340"
-Received: from h199-255-45-15.hgst.com (HELO uls-op-esad3-o.wdc.com) ([199.255.45.15])
-  by ob1.hgst.iphmx.com with ESMTP; 01 Dec 2026 12:35:25 +0800
-X-CSE-ConnectionGUID: zThJbR3URU67bKR1YdO/4Q==
-X-CSE-MsgGUID: 7BxD1zPiS6Khz5Cbu10NaA==
-IronPort-SDR: 6b0e4e8d_yuWiNqKpuPWUkABcAlCouz4QwcIFSJ0gwJ8wAvyZhzDsXdt
- BdSE6qBeLkRdzRTaK/wbeJO7hliW68qQBs7VViQ==
+   d="scan'208";a="162168326"
+Received: from uls-op-cesaip02.wdc.com (HELO uls-op-esad2-o.wdc.com) ([199.255.45.15])
+  by ob1.hgst.iphmx.com with ESMTP; 01 Dec 2026 12:37:28 +0800
+X-CSE-ConnectionGUID: w0qw3El6QXWPmThAtdfdag==
+X-CSE-MsgGUID: d5cvX4yhTiSLGTZrup2K+A==
+IronPort-SDR: 6b0e4f07_1MpPM9LP9CiDTrT9uU3fLl5xYqmiaw4g3NFJHWsRC0gBNKp
+ k8hkU3EZfnrG7WKQFwimUB51BfLsm0bTAPb5aYQ==
 Received: from uls-op-esai2-o.wdc.com ([10.248.3.38])
-  by uls-op-esad3-o.wdc.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 30 Nov 2026 20:35:25 -0800
-X-CSE-ConnectionGUID: nXf/G8HhTiO6Dokhtw617Q==
-X-CSE-MsgGUID: q20kx/IiT7CHipalgsIcXw==
+  by uls-op-esad2-o.wdc.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 30 Nov 2026 20:37:27 -0800
+X-CSE-ConnectionGUID: OJQYuYhQSI6RFMR+pCeNmg==
+X-CSE-MsgGUID: dFfels03QIGtbNLoC41UMw==
 WDCIronportException: Internal
 Received: from wdap-zlpaht3eun.ad.shared (HELO naota-xeon) ([10.224.105.143])
-  by uls-op-esai2-o.wdc.com with ESMTP; 30 Nov 2026 20:35:23 -0800
+  by uls-op-esai2-o.wdc.com with ESMTP; 30 Nov 2026 20:37:25 -0800
 From: Naohiro Aota <naohiro.aota@wdc.com>
 To: viro@zeniv.linux.org.uk,
 	brauner@kernel.org,
@@ -83,9 +83,9 @@ Cc: ast@kernel.org,
 	Anuj Gupta <anuj20.g@samsung.com>,
 	Kanchan Joshi <joshi.k@samsung.com>,
 	Naohiro Aota <naohiro.aota@wdc.com>
-Subject: [PATCH 4/6] xfs: add ioctls to select a BPF data placement policy
-Date: Tue,  1 Dec 2026 13:34:50 +0900
-Message-ID: <20261201043452.3866039-5-naohiro.aota@wdc.com>
+Subject: [PATCH 1/2] fs_dp: let a policy pick a write stream
+Date: Tue,  1 Dec 2026 13:37:06 +0900
+Message-ID: <20261201043707.3869201-1-naohiro.aota@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201043452.3866039-1-naohiro.aota@wdc.com>
 References: <20261201043452.3866039-1-naohiro.aota@wdc.com>
@@ -100,193 +100,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Introduce XFS_IOC_SET_DP_OPS and XFS_IOC_GET_DP_OPS to select a BPF data
-placement policy for a file system. XFS_IOC_SET_DP_OPS makes the file
-system use the policy of that name, or stop using one if the name is empty.
-XFS_IOC_GET_DP_OPS returns the name of the policy in use. Setting a policy
-requires CAP_SYS_ADMIN.
+An unmodified application cannot use write streams: a stream is
+reserved through FS_IOC_WRITE_STREAM_ALLOC, which needs CAP_SYS_ADMIN,
+and has to be set on each file with FS_IOC_WRITE_STREAM_SET.
 
-struct xfs_dp_ops_name carries a flags field for future extension.
-XFS_IOC_GET_DP_OPS is _IOWR so that it can read the flags in. The ioctls
-must be issued on the root directory of the file system for now. This
-leaves room for per-directory or per-project-ID policies later.
+Let a data placement policy assign them instead. file_open() picks a
+stream by setting fs_dp_file_open_res.write_stream to a slot number.
+Which stream a slot names is up to the filesystem, which binds a set of
+streams along with the policy: streams belong to a filesystem, while one
+policy can be bound to several filesystems.
 
-The file system holds a reference on the policy via fs_dp_ops_get(), so it
-keeps working until the file system stops using it or is unmounted, even if
-the struct_ops is unregistered in the meantime.
+As for the hint, write_stream holds the file's current stream on entry,
+so that a policy that leaves it alone keeps it. A file can also be on a
+stream that is not bound with the policy, set through
+FS_IOC_WRITE_STREAM_SET; that is FS_DP_WRITE_STREAM_OTHER, which is not
+a slot a policy can pick. A file on no stream has
+FS_DP_WRITE_STREAM_NONE. A stream and a write lifetime hint are
+exclusive, so a policy may set one or the other.
 
 Signed-off-by: Naohiro Aota <naohiro.aota@wdc.com>
 ---
- fs/xfs/libxfs/xfs_fs.h | 14 ++++++++++
- fs/xfs/xfs_bpf.c       | 63 ++++++++++++++++++++++++++++++++++++++++++
- fs/xfs/xfs_bpf.h       | 10 +++++++
- fs/xfs/xfs_ioctl.c     |  6 ++++
- 4 files changed, 93 insertions(+)
+ fs/fs_dp.c            | 14 ++++++++++++--
+ include/linux/fs_dp.h | 12 ++++++++++++
+ 2 files changed, 24 insertions(+), 2 deletions(-)
 
-diff --git a/fs/xfs/libxfs/xfs_fs.h b/fs/xfs/libxfs/xfs_fs.h
-index 185f09f327c0..a6c05ce9bc6d 100644
---- a/fs/xfs/libxfs/xfs_fs.h
-+++ b/fs/xfs/libxfs/xfs_fs.h
-@@ -1191,6 +1191,18 @@ struct xfs_verify_media {
+diff --git a/fs/fs_dp.c b/fs/fs_dp.c
+index 5b0aba2c182a..41bf58884457 100644
+--- a/fs/fs_dp.c
++++ b/fs/fs_dp.c
+@@ -46,9 +46,18 @@ static int bpf_fs_dp_btf_struct_access(struct bpf_verifier_log *log,
+ 	if (t != res_type)
+ 		return -EACCES;
  
- #define XFS_VERIFY_MEDIA_FLAGS	(XFS_VERIFY_MEDIA_REPORT)
+-	if (off != offsetof(struct fs_dp_file_open_res, i_write_hint) ||
+-	    size != sizeof_field(struct fs_dp_file_open_res, i_write_hint))
++	switch (off) {
++	case offsetof(struct fs_dp_file_open_res, i_write_hint):
++		if (size != sizeof_field(struct fs_dp_file_open_res, i_write_hint))
++			return -EACCES;
++		break;
++	case offsetof(struct fs_dp_file_open_res, write_stream):
++		if (size != sizeof_field(struct fs_dp_file_open_res, write_stream))
++			return -EACCES;
++		break;
++	default:
+ 		return -EACCES;
++	}
  
-+#define XFS_DP_OPS_NAME_MAX	16
-+
-+/*
-+ * Name of a BPF data placement policy, i.e. a registered struct fs_dp_ops
-+ * struct_ops, for XFS_IOC_{SET,GET}_DP_OPS.
-+ */
-+struct xfs_dp_ops_name {
-+	char	name[XFS_DP_OPS_NAME_MAX];	/* NUL-terminated */
-+	__u32	flags;				/* XFS_DP_OPS_F_* */
-+	__u32	pad[3];				/* zero */
-+};
-+
- /*
-  * ioctl commands that are used by Linux filesystems
-  */
-@@ -1234,6 +1246,8 @@ struct xfs_verify_media {
- #define XFS_IOC_HEALTH_FD_ON_MONITORED_FS \
- 				_IOW ('X', 69, struct xfs_health_file_on_monitored_fs)
- #define XFS_IOC_VERIFY_MEDIA	_IOWR('X', 70, struct xfs_verify_media)
-+#define XFS_IOC_SET_DP_OPS	_IOW ('X', 71, struct xfs_dp_ops_name)
-+#define XFS_IOC_GET_DP_OPS	_IOWR('X', 72, struct xfs_dp_ops_name)
+ 	return SCALAR_VALUE;
+ }
+@@ -61,6 +70,7 @@ static const struct bpf_verifier_ops bpf_fs_dp_verifier_ops = {
  
- /*
-  * ioctl commands that replace IRIX syssgi()'s
-diff --git a/fs/xfs/xfs_bpf.c b/fs/xfs/xfs_bpf.c
-index 0e7ef40d98d9..71f7e3a463e3 100644
---- a/fs/xfs/xfs_bpf.c
-+++ b/fs/xfs/xfs_bpf.c
-@@ -3,9 +3,12 @@
-  * Copyright (C) 2025 Western Digital Corporation or its affiliates.
-  */
- 
-+#include <linux/capability.h>
- #include <linux/fs.h>
- #include <linux/fileattr.h>
- #include <linux/fs_dp.h>
-+#include <linux/string.h>
-+#include <linux/uaccess.h>
- 
- #include "xfs_platform.h"
- #include "xfs_shared.h"
-@@ -72,6 +75,66 @@ xfs_bpf_file_open(
- 	WRITE_ONCE(inode->i_write_hint, res.i_write_hint);
+ static int bpf_fs_dp_init(struct btf *btf)
+ {
++	BTF_TYPE_EMIT_ENUM(FS_DP_WRITE_STREAM_OTHER);
+ 	return 0;
  }
  
-+int
-+xfs_ioc_set_dp_ops(
-+	struct file		*filp,
-+	void __user		*arg)
-+{
-+	struct xfs_mount	*mp = XFS_M(file_inode(filp)->i_sb);
-+	struct xfs_dp_ops_name	dn;
-+	struct fs_dp_ops	*ops = NULL;
+diff --git a/include/linux/fs_dp.h b/include/linux/fs_dp.h
+index e3a65dedd940..9304365646c1 100644
+--- a/include/linux/fs_dp.h
++++ b/include/linux/fs_dp.h
+@@ -18,6 +18,13 @@ struct file_kattr;
+ /* Result a data placement policy returns from its file_open() callback. */
+ struct fs_dp_file_open_res {
+ 	enum rw_hint i_write_hint;
++	u16 write_stream;
++};
 +
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+	if (copy_from_user(&dn, arg, sizeof(dn)))
-+		return -EFAULT;
-+	/* No flags defined yet; reject non-zero for forward compatibility. */
-+	if (dn.flags ||
-+	    memchr_inv(dn.pad, 0, sizeof(dn.pad)) ||
-+	    !memchr(dn.name, 0, sizeof(dn.name)))
-+		return -EINVAL;
-+	/* Only for the whole file system, via its root directory. */
-+	if (filp->f_path.dentry != mp->m_super->s_root)
-+		return -EINVAL;
-+
-+	if (dn.name[0]) {
-+		ops = fs_dp_ops_get(dn.name);
-+		if (!ops)
-+			return -ENOENT;
-+	}
-+	xfs_dp_ops_set(mp, ops);
-+	return 0;
-+}
-+
-+int
-+xfs_ioc_get_dp_ops(
-+	struct file		*filp,
-+	void __user		*arg)
-+{
-+	struct xfs_mount	*mp = XFS_M(file_inode(filp)->i_sb);
-+	struct xfs_dp_ops_name	dn;
-+	struct fs_dp_ops	*ops;
-+
-+	if (copy_from_user(&dn, arg, sizeof(dn)))
-+		return -EFAULT;
-+	/* No flags defined yet; reject non-zero for forward compatibility. */
-+	if (dn.flags || memchr_inv(dn.pad, 0, sizeof(dn.pad)))
-+		return -EINVAL;
-+	if (filp->f_path.dentry != mp->m_super->s_root)
-+		return -EINVAL;
-+
-+	memset(dn.name, 0, sizeof(dn.name));
-+	rcu_read_lock();
-+	ops = rcu_dereference(mp->m_dp_ops);
-+	if (ops)
-+		strscpy(dn.name, ops->name);
-+	rcu_read_unlock();
-+
-+	if (copy_to_user(arg, &dn, sizeof(dn)))
-+		return -EFAULT;
-+	return 0;
-+}
-+
- /* Stop using the data placement ops when unmounting. */
- void
- xfs_bpf_unmount(
-diff --git a/fs/xfs/xfs_bpf.h b/fs/xfs/xfs_bpf.h
-index 1dd7f179f75d..52a6ae8f4952 100644
---- a/fs/xfs/xfs_bpf.h
-+++ b/fs/xfs/xfs_bpf.h
-@@ -13,9 +13,19 @@ struct xfs_mount;
- void xfs_bpf_file_open(
- 	struct inode *inode,
- 	struct file *file);
-+int xfs_ioc_set_dp_ops(struct file *filp, void __user *arg);
-+int xfs_ioc_get_dp_ops(struct file *filp, void __user *arg);
- void xfs_bpf_unmount(struct xfs_mount *mp);
- #else
- static inline void xfs_bpf_file_open(struct inode *inode, struct file *file) { }
-+static inline int xfs_ioc_set_dp_ops(struct file *filp, void __user *arg)
-+{
-+	return -EOPNOTSUPP;
-+}
-+static inline int xfs_ioc_get_dp_ops(struct file *filp, void __user *arg)
-+{
-+	return -EOPNOTSUPP;
-+}
- static inline void xfs_bpf_unmount(struct xfs_mount *mp) { }
- #endif
++/* write_stream values other than a slot */
++enum {
++	FS_DP_WRITE_STREAM_NONE = (u16)-1,	/* not on a write stream */
++	FS_DP_WRITE_STREAM_OTHER = (u16)-2,	/* on a stream not bound */
+ };
  
-diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
-index c76e36dadf95..40c6380e5129 100644
---- a/fs/xfs/xfs_ioctl.c
-+++ b/fs/xfs/xfs_ioctl.c
-@@ -46,6 +46,7 @@
- #include "xfs_verify_media.h"
- #include "xfs_zone_priv.h"
- #include "xfs_zone_alloc.h"
-+#include "xfs_bpf.h"
- 
- #include <linux/mount.h>
- #include <linux/fileattr.h>
-@@ -1590,6 +1591,11 @@ xfs_file_ioctl(
- 	case XFS_IOC_VERIFY_MEDIA:
- 		return xfs_ioc_verify_media(filp, arg);
- 
-+	case XFS_IOC_SET_DP_OPS:
-+		return xfs_ioc_set_dp_ops(filp, arg);
-+	case XFS_IOC_GET_DP_OPS:
-+		return xfs_ioc_get_dp_ops(filp, arg);
-+
- 	default:
- 		return -ENOTTY;
- 	}
+ /*
+@@ -31,6 +38,11 @@ struct fs_dp_file_open_res {
+  * @parent_ino is the inode number of the parent directory.
+  * @fa carries the file's attributes (project ID, xflags, ...) and may be NULL
+  * if the filesystem does not provide them.
++ * @res holds the file's current placement on entry: its write lifetime hint,
++ * and as write_stream the slot of its write stream among those the filesystem
++ * bound along with the policy, FS_DP_WRITE_STREAM_OTHER if it is on another
++ * one, or FS_DP_WRITE_STREAM_NONE. A policy may set a hint or a bound stream,
++ * not both.
+  */
+ struct fs_dp_ops {
+ 	char name[FS_DP_OPS_NAME_MAX];
 -- 
 2.56.1
 
