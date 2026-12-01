@@ -1,101 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796145429;
-	b=LTh8gBbqWkf19ikc+LqmNXFlx3ot29gAUBel4IHvMxBNGamUYmmozbjbMTHmSp2elqbA
-	 XiktFlrsnXirJP5k5H3HqGvHYKNpHCwrTm9JGSI3y/jeWctZADlPc25JYuvCIxhPlMrdf
-	 VGERpeRUbFzb2M0+lOXxH6aU7TxyxrJ+R7cp1LDYE6dHsQ2cFzroSN3WhWT/QobMG8yuC
-	 vvEw6IIObRA2aQgwBK997Uwbn1Pob8ZTS/OZrSnseyn735TTRTpiDlLili+mE3gX47GwS
-	 K0GKAcPDxTtt2QodNhf6iQg0TFXpd0guhareVfxZzhIgtxo51+eWDfOSQ9xM3Jg5q5Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145429;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=d25of67WiqfBoysIVfLhhMfDlhfLxFSHPIbTo1ijQ4Y=;
-	b=Gf2DCo9auA+t+oyRc6i+ziYrdB1krG9x4GqxtO2JmoBH4WZtxXMhCJ+g2B6HLAc5YzUE
-	 vyktUlv1einSoWYgcUUn6jTRCGAJ0EL2mznvo+h4CNM5Wj7PPp76PngpAvsWY1jxQKaFw
-	 xkBRP2e/bisx4XmT+kfqhOnJed6XU0Rxw5K/Ycg4Wl661+HSjud4Nx/0Ili9EPNlzfWtA
-	 UbXmZwqG4YiwisO4OCXGMfzwhM+ySRE3oZIYoXIjagV3vg/DqtAYOi96y4VnYFu61Tuhc
-	 XIqX0o6Z+AsNw2Y906CZrGILC8EgYlNxadhr4HjpF3zMlFJPZc/8bGOoF/coHUX37Sw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OPIjXFwS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796145611;
+	b=yedoCDWezODYnhgYv/9pWdwVkjytftx5JvQN7WTKbrJzNSQhhHxT1AKAq8LZ0mIl2w81
+	 hL51kAFZbTdYtW3+su6I60gQg0C+1zmao2VIJ+FeeZ02b8k9/NCA6S6iPOLKPEDU9bzPn
+	 6YfDqgDIIJ3qvbHv86ZjwYOAxByblq8nOMMqbkXsH75T7pNYvJL8dddLeF5KBib5zYEkQ
+	 uPQEdktf7nGlUFcV9NZ6SEvOqXWtVwYBaxhSPiPhvM6USPrZ6yrdCGrEu4eyhJmaozy0y
+	 fBfU04prEBjqjnHLoE5Z4oMm403QLB8rs//z8T18MWGdo7Bh6MOwLR1A11DfyaODm3A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145611;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=9WJ8uCqZDH35ivqvLe4wCVytk82GnNryG6+wBjELq0I=;
+	b=dNihmdhsOzphKe0pn7V9y8krNS2r6zNTXHGh9wtvui29B4vVbmx3YDSgL7n6vT1iYJPu
+	 aW/IWF5Mp/Tsf1KpOo/sPxx6ccCXj/nmg1DkHnJQ7VBj7qsRuMnM52WASRWGK4XYcZKQ+
+	 WM85eHJBMtrgL6N04CD9n/0eJGLsd57/TUBS6fLS4IYQsUv/38PhcNbopuFT52z9eMxBN
+	 FeBIjhFXe2BIkwqnvMvCVnkHWXPRqrOkwJClf/y6NKo/QClTeZtGsHO/FIx3wQ3O8zZWv
+	 cIwW0q/oWhLIyhsYOpcZRa3ea9eruHzX2TI2RsNQDgkaaJbSEHu7F8LY1DFm3USt9LA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gc226y7i;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF910606A322
-	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 17:17:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF910606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2043F606A31A
+	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 17:20:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OPIjXFwS
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55df91cf1e0so586901cf.0
-        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 09:17:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796145428; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eql7lC1xV70d0Wel4JymFVvJj8Vey66XvTREL/vsKcP9MlZL9MsEtgmfwI7W+ZTgKa
-         OOA1+TDLqfZYO9oYmILX2dsKnUp5jjs0I5Z4deQ+ZNXpDIw7mzp6ADwxPgLPt9VNUis3
-         ji0w8THf3HBUDgQqdfdFM8sFd5I3GyHgMLGViIgNUh2rJHKSRibZ05ORaEYvQkrSjlTO
-         KAC4CVtHaLF0oCk+sdcLyB0XYgEviyj047J/5phQosbni3LXr76vtzprQYX6egkKgFzk
-         +sYFg3LrmLfXwhDTTXxVmXweoRTe+w+UmGvpGUtrsSC0w63S1z0CDVfv9FURFKW3r1B5
-         QPcw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=d25of67WiqfBoysIVfLhhMfDlhfLxFSHPIbTo1ijQ4Y=;
-        fh=Ka1nU86P6hcbifrD8t+oQ0leAblRlofzk4vtxRRt73Q=;
-        b=QzSivval7z8NUQ7M1eHMFI2OGZv4a81rZMQdHFxi0B9EF9EGoZFPf0YnJK4NaVDb0n
-         LBk2HjzgEfkDVcw+Liofgq0JRY8LWiClSvniNbMpo53pvEwbcmGwRGSSZ4tQXW7u7LAE
-         G+ciyBUhfCdVl4CM60L7JPCWRbNO4QjSRwhx46avjwo7V+bPJ+DxWcIsWS5XKXOjUn+i
-         KEy6wWwyg4LYUHQupRlKdRYWSK7gQmWrIT5n/AwURJMYTemC02Ww1MUu/ZXBOMTmWq1r
-         3ZxNYzP5qdn9riMAMAOMHgnQYacekjAEQkFFHJxDSphfOlTWm8DoZkfKr3hNQE7YsYGP
-         0G/g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796145428; x=1796750228; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=d25of67WiqfBoysIVfLhhMfDlhfLxFSHPIbTo1ijQ4Y=;
-        b=OPIjXFwSJCRVF6J5oypftuBhZR7TDEcUg2ehG53B9zvz/aRg4MTJSpYjZZ9OJID6MW
-         pDmauqQmhy9Eo4J50YVlTHb2y2LCzQr9cf9kh2bEf7HF/D5YAaml4TTQixzBSRxfGNPF
-         RqlXEBuE+D3tCI7iCdmmrpUZqFgSVcn6VQK9JzlJk1NqaEpxKGYarJ19yUW7/Ahf+bbF
-         RRt+/aZiBpXioj1G7S58fl0EofAd1vHhEj4Xau/jSM77fHfxl4EIQEnkE6mhnJVkANEW
-         o5ABWnnfMOo6iozqjyGCjzyWqhe0yfjKd5OIeVf27LrYlf7t/vxawtDSWJlUCTLPYDFX
-         IDXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796145428; x=1796750228;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d25of67WiqfBoysIVfLhhMfDlhfLxFSHPIbTo1ijQ4Y=;
-        b=0O+mDCgpWyK/QCjEUZktI9/XsKIBx2Vk8TsYCL6txePMxqDcFU04oRbqgpUnOo7lDt
-         63NMpNZYGT5ItqUf/b63MnM7cx1PoVSYScMK+qS/9YjasG3Y2fAXQn36LabGLC62uLHf
-         YLr7x147Qb0Q69PUzqgSd9xybsxvmuT+0BEczZQa3L+gKw/I7/2A3CLARQOPA6SdIO41
-         ZJuT9M9GeShHS8jd6LvTcN/aZazS/UZGgRN5ER1qsrTSuUuTY2uzzgiN1kr7xqv++ggf
-         TBhDrFezkiY6xocy5Axv8ulswMIgLR+W8wZpCYV2rnUkcIM63DySgcvrndx1ZHUF8mXf
-         r21w==
-X-Forwarded-Encrypted: i=1; AL+hErHWM1z952/rUQhjIKSugsvIfC7+2OJyKg9A7/NiJZHpwrk6erav4me0TXjICCxPxQg8YFaBP+eZC1tpqw6F@vger.kernel.org
-X-Gm-Message-State: APuU4Z8sp+db2lCebtqMWLFA1tYsemPEU1c1cMPe+ttcAnrq6jkm9mJo
-	Cy/ghE39rE3m4xMy3mZAiAWLWMVv5jgvSL8hQWyIwUZjIE5bs0bbEzDLeaR5jmHWBHqh19gnre4
-	EZXxrMqMkuKqBPRaVpKl+IscnUlQ+/Ob08I5jz/rI
-X-Gm-Gg: AZFdTZdW0RWOffw7AkpYRLh8wKPL/07z9YM+fOeTufCpHzS2LSu9a6IYyWzICHxm0Ck
-	R4Nt3IDTt6DWeGKd31W5SoP/Zxi/CeC0fp6darej5tkpu64XsSWx03CUaonRVlMMqkGRHqBfqD9
-	DDgpZ6etyX2dd3y5xamiA2EP5r98BHO0+R0h2xhTHK3Dv7omQ7+OwIiZ/H5ixEYPcbPjQ721tRX
-	IMld5oxYCEsHaErhf8GjfXS+If4wtqqjF4nfS4BtvvclfICXC7D5HS7VBVpyYWWyjhdlOJODB+t
-	1wVgrAIm8l2nFLEUk1R+aX1a/lecXYfzr1o4ub4JLTy3eFZqSLufl6Zfh/EvLt+p6P08MpO99NY
-	Olxe+RJKvFQpdgXrL5lChehBVrsGSLFKsuAUb3AgVZ4qtJVObOmp2i5AbYVit1L9CsljFdrCSCj
-	3H/4y1/bmW1f9eC46nmrCRXNnX9RI=
-X-Received: by 2002:a05:622a:5a12:b0:536:6ea4:e6a0 with SMTP id
- d75a77b69052e-55d89047302mr91707591cf.11.1796145426922; Tue, 01 Dec 2026
- 09:17:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gc226y7i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F20211F00893;
+	Tue,  1 Dec 2026 17:20:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796145610;
+	bh=9WJ8uCqZDH35ivqvLe4wCVytk82GnNryG6+wBjELq0I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Gc226y7iZ+CcUyD7SyT79RFcxj8jYCdEugP+o2BnqbzGxrQl4KQKNGhcD3jXc+YLb
+	 a1iB2WitdTUCg3u2K/r8LUo5U90agZ7VDyIdzd02AlSDt1JK8QIphKkxRdNfsvAati
+	 lpyIEkWvURkcMgNUSt9c6mxkYAZ8eeC2yDZXBw23hiooyrOnIicfgDwkpSJ1/yi8wD
+	 4EiPA32a5J7kOMzQMEYR8wJSITmzpwswsb16BuHpYoc3T+kZPaERXrRcLDOvs6IGgh
+	 MNS0kOC05lO12p5/6FEjSm6pD6vIR721I2qLyJuM3I/RMlC98Hz/sj1xfHm8kAtDPo
+	 iDi5S17KzaspQ==
+Message-ID: <408cb5f5-7497-4318-b7a5-fb3dbc707a53@kernel.org>
+Date: Tue, 1 Dec 2026 18:19:59 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -105,120 +51,121 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
- <20261125-hugetlb_fixes_2-v1-19-db27fd2f71a8@kernel.org> <aw7zsnRt4sNq3Hqn@gremlin>
-In-Reply-To: <aw7zsnRt4sNq3Hqn@gremlin>
-From: Suren Baghdasaryan <surenb@google.com>
-Date: Tue, 1 Dec 2026 09:16:55 -0800
-X-Gm-Features: Aa3M54q8stYaf1zURRXPIc7b_mjEd3--d91YFfVCQpQZXibta2aCovH9nUGwFmg
-Message-ID: <CAJuCfpFr5_9XSwjbNdovgpPqBgE9C1tcvE38ayZv7iQQHywnYQ@mail.gmail.com>
-Subject: Re: [PATCH 19/21] mm/hugetlb: use the VMA lock to stabilize flags for
- PMD sharing
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, Andrew Morton <akpm@linux-foundation.org>, 
-	Jinmeng Zhou <jinmengzhou22@gmail.com>, Hongfu Li <lihongfu@kylinos.cn>, 
-	Andrea Arcangeli <aarcange@redhat.com>, Mike Kravetz <mike.kravetz@oracle.com>, 
-	Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>, 
-	Vivek Kasireddy <vivek.kasireddy@intel.com>, Gerd Hoffmann <kraxel@redhat.com>, 
-	Mike Rapoport <rppt@kernel.org>, Mel Gorman <mel@csn.ul.ie>, 
-	Dave McCracken <dave.mccracken@oracle.com>, Andy Whitcroft <apw@shadowen.org>, 
-	Adam Litke <agl@us.ibm.com>, Rik van Riel <riel@surriel.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-	Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, 
-	James Houghton <jthoughton@google.com>, Yang Shi <shy828301@gmail.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Byungchul Park <byungchul@sk.com>, Alistair Popple <apopple@nvidia.com>, 
-	Wanpeng Li <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>, 
-	Kenneth W Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>, 
-	Michal Hocko <mhocko@suse.com>, David Rientjes <rientjes@google.com>, Joern Engel <joern@logfs.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Michal Hocko <mhocko@suse.cz>, 
-	"Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>, 
-	KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>, 
-	"Kirill A. Shutemov" <kirill@shutemov.name>, Sasha Levin <sasha.levin@oracle.com>, 
-	Guillaume Morin <guillaume@morinfr.org>, Wanpeng Li <liwp.linux@gmail.com>, linux-mm@kvack.org, 
-	Jason Gunthorpe <jgg@ziepe.ca>, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	Andrew Morton <akpm@osdl.org>, linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 04/10] powerpc: kvm: allow flexible PAGE_OFFSET
+To: Arnd Bergmann <arnd@arndb.de>, Arnd Bergmann <arnd@kernel.org>,
+ linux-mm@kvack.org, Crystal Wood <crwood@redhat.com>,
+ Alexander Graf <graf@amazon.com>
+Cc: Andreas Larsson <andreas@gaisler.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ "David Hildenbrand (Red Hat)" <david@kernel.org>,
+ "H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>,
+ Jason Gunthorpe <jgg@nvidia.com>, Linus Walleij <linusw@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Lucas Stach <l.stach@pengutronix.de>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Malin Jonsson <malin.jonsson@est.tech>, Matthew Wilcox
+ <willy@infradead.org>, Michael Ellerman <mpe@ellerman.id.au>,
+ Michal Simek <monstr@monstr.eu>, Mike Rapoport <rppt@kernel.org>,
+ Nicholas Piggin <npiggin@gmail.com>, Nishanth Menon <nm@ti.com>,
+ Richard Weinberger <richard@nod.at>, Russell King <linux@armlinux.org.uk>,
+ Thomas Gleixner <tglx@linutronix.de>, linux-arm-kernel@lists.infradead.org,
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, x86@kernel.org
+References: <20261116124832.662455-1-arnd@kernel.org>
+ <20261116124832.662455-5-arnd@kernel.org>
+ <afebfaf5-f3ee-4234-875d-e5ebf1ee64fd@kernel.org>
+ <83495d02-4e09-40f0-94fe-e57a1e73d1a3@app.fastmail.com>
+ <14e28b99-12dc-4000-a704-8b46cfeb3c0f@kernel.org>
+ <93593ec2-0f7e-43a9-9166-dee90a9cd2c3@app.fastmail.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <93593ec2-0f7e-43a9-9166-dee90a9cd2c3@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 1, 2026 at 8:51=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel.or=
-g> wrote:
->
-> On Wed, Nov 25, 2026 at 11:33:17PM +0100, David Hildenbrand (Arm) wrote:
-> > huge_pmd_share() currently only shares the page tables of another VMA i=
-f
-> > it can read-lock the mmap lock of the corresponding mm. That refuses
-> > sharing whenever that mm is write-locked or if the mmap lock is
-> > contended.
->
-> Is this much of a problem really? I'm not sure this change is really wort=
-h
-> it?
->
-> >
-> > mprotect() holds the VMA write lock while changing the flags and the
-> > page table entries, so let's read-lock only that VMA instead. As we hol=
-d
-> > i_mmap_rwsem, that VMA remains part of its mm and cannot go away.
->
-> Ugh lord :)
->
-> >
-> > Add vma_trylock_read(), a variant of vma_start_read(), that does not
-> > require being called with the RCU read lock held, and will also not dro=
-p
-> > it itself.
->
-> (As discussed off-list)
->
-> Hmm you're not adding a variant on vma_start_read(), you're creating a
-> completely distinct API for obtaining a VMA read lock, without a fallback=
-.
->
-> And one that relies upon the caller getting things right re: dependent
-> locks.
->
-> And given what we've seen in BPF recently, it turns out people already fi=
-nd
-> ways to open-code things to be broken so I fear what they might do with
-> this.
->
-> Also note that all VMA read locks are trylocks (yes I know a lot of the A=
-PI
-> stuff here is a mess :)
 
-Right, it does not block on contention, it is designed to be used in a
-fastpath with a fallback that would block.
 
->
-> Right now lock_vma_under_rcu() is the way (TM) to get a VMA lock without =
-an
-> mmap lock already held. For now I'd like to maintain it as that.
+Le 17/11/2026 à 16:41, Arnd Bergmann a écrit :
+> On Tue, Nov 17, 2026, at 16:11, Christophe Leroy (CS GROUP) wrote:
+>> Le 16/11/2026 à 23:54, Arnd Bergmann a écrit :
+>>> On Mon, Nov 16, 2026, at 14:38, Christophe Leroy (CS GROUP) wrote:
+>>>> Le 16/11/2026 à 13:48, Arnd Bergmann a écrit :
+>>>
+>>> --- a/arch/powerpc/kvm/book3s_32_sr.S
+>>> +++ b/arch/powerpc/kvm/book3s_32_sr.S
+>>> @@ -107,14 +107,12 @@
+>>>           KVM_LOAD_BAT(2, r9, r10, r11)
+>>>           KVM_LOAD_BAT(3, r9, r10, r11)
+>>>    
+>>> -       /* Restore Segment Registers */
+>>> -
+>>> -       /* 0xc - 0xf */
+>>> -
+>>> -        li      r0, 4
+>>> +       /* Restore Segment Registers, assumes PAGE_OFFSET is segment aligned */
+>>> +        li      r0, (0x100000000 - PAGE_OFFSET) >> 28
+>>
+>> Fine, thank should work allthough I would have used 0x10 - (PAGE_OFFSET
+>>   >> 28)
+>>
+>>>            mtctr   r0
+>>> -       LOAD_REG_IMMEDIATE(r3, 0x20000000 | (0x111 * 0xc))
+>>> -        lis     r4, 0xc000
+>>> +       LOAD_REG_IMMEDIATE(r3, 0x20000000 | (0x111 * (PAGE_OFFSET >> 28)))
+>>
+>> Maybe an opportunity to replace 0x20000000 by SR_KP
+> 
+> Ok, changed both.
+> 
+>>>>> @@ -115,7 +115,8 @@ static u32 get_host_mas0(unsigned long eaddr)
+>>>>>     	mtspr(SPRN_MAS6, 0);
+>>>>>     	mas4 = mfspr(SPRN_MAS4);
+>>>>>     	mtspr(SPRN_MAS4, mas4 & ~MAS4_TLBSEL_MASK);
+>>>>> -	asm volatile("tlbsx 0, %0" : : "b" (eaddr & ~CONFIG_PAGE_OFFSET));
+>>>>> +	asm volatile("tlbsx 0, %0" :
+>>>>> +		: "b" (eaddr & (rounddown_pow_of_two(PAGE_OFFSET)-1)));
+>>>>
+>>>> I think this is not valid.
+>>>>
+>>>> With PAGE_OFFSET equal to 0xc0000000,
+>>>>
+>>>> Before:
+>>>>
+>>>> eaddr & 0x3fffffff
+>>>>
+>>>> Now:
+>>>>
+>>>> eaddr & (0x80000000 - 1) = eaddr & 0x7fffffff
+>>>
+>>> I'm probably still misunderstanding the intention of this code then,
+>>> my reading of the comment was that both 0x3fffffff and 0x7fffffff
+>>> would be valid choices here as both are below PAGE_OFFSET and
+>>> large enough to alias the correct set.
+>>>
+>>> What are the actual requirements for the mask?
+>>
+>> I'm also struggling to understand this so I might be wrong. My
+>> understanding at the moment is that here we are looking for the physical
+>> address matching that effective addr in order to find the 1:1 MMU
+>> mapping. The particularity of booke is that you cannot turn off the MMU,
+>> so to simulate MMU off you have to have a MMU translation to translate
+>> logical address 0 to physical address 0.
+>>
+>> Therefore IIUC the correct calculation should be (eaddr - PAGE_OFFSET)
+> 
+> AIU that would be wrong for PAGE_OFFSET=0x70000000 if eaddr>0xf0000000
+> is a valid argument here, as that would still point into the linear
+> lowmem map. I've added Crystal and Alex to Cc with their current
+> work emails, maybe one of them knows.
 
-Completely agree.
-This patch does not introduce a new trylock functionality. It just
-exposes an internal function, namely vma_start_read() to the outside
-world.
+Didn't see any feedback from them. What is the way forward ?
 
-Sorry but NACK.
+By the way, it reminded me an additional issue, see 
+https://github.com/linuxppc/issues/issues/334
 
->
-> So overall can we drop this patch? It doesn't seem critical and hugetlb
-> screwing itself over by being built as a series of hacks-on-hacks seems
-> like a hugetlb problem :)
->
-> This seems like a perf optimisation rather than a bug fix so I think it's
-> safe too.
->
-> (Also not really all that worried about making PMD page table sharing les=
-s
-> likely, that is a cursed broken thing in itself :P)
->
-> --
-> Cheers, Lorenzo
+In addition to the hard-coding of 0xc0000000, there is also a problem 
+with perm bits, especially SR_NX which should be set on all kernel 
+segments except the one containing MODULES_VADDR/MODULES_END with 
+STRICT_KERNEL_RWX is set.
+
+Christophe
