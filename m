@@ -1,128 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094754;
-	b=FOTuUHIa1z9REti76p913znHfOdjdkhc7jyWDRUFnyTP0sDZXKQ4dcfCJ8eUPnkSUIsy
-	 V7Lh94O0OLAKalJnxmlhQ5BRTy+wr/40d8sbBI9455LlbZ9OuQO/JIRoE32DkjUclgDy0
-	 Myi+L7qOXni6mMygpc6n3bG5F1gFDPKmY0Xx/qv/By+k1Zg+b06Gf1NpA6AKtcEFWnwMy
-	 oE4bGYRMRkMDcvFxi5lVDw2w5AomAK4FIZOQa1WWlhmA+txw8NPlrjUg3nVKIp40x6mb0
-	 r3ojtlm/6vmpYEPmN7leQZOQbT6kwJjCy/9T8oOaZO3L1UZgArPTD3DcMa0UQJu7WHQ==
+	t=1796096989;
+	b=efIkqJ6k0P9e3BuWkeHe+QNdKnAmsOPETDlxDpDdYNDgm2WD9CMVq7lH1i8EMXKOyzpy
+	 cFN0gWotWbuKtvog2Fps83XbNR6lJQ75ucQysqIvPTTxqy7Q1vil5bJosXBoQdjXduMlm
+	 DYj+MMC5VeRNc2obEVozPzz56Ziu/6tgpntQ3MgQuGAa/o5o/qR1lgPEbZNtU213AV8rJ
+	 i2YEsTsrEsfQ4oVPv7ADoDWv99oG000DEYaAkpEnoH81yw+Op6AA+BzU/VO7LhACYAUPT
+	 S7KE+ayfcZhrCTOvKQ38n/FB3YrATx9hzFpZibW2uIaItqJUvvfyHJ3DDH7ppbRHZvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094754;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=nbcMXYM/F/M6nbn7I5hxoxTNIhkT2lz0KbbNX71fUiM=;
-	b=CUGeVRHb5su+pXYs1UUIecH8b9/PFESDFSA6gluvzMgXygIQMhiEyutuN/KhsdbYRwXw
-	 yVkKUEa7yl0dgSIWrbElinB3+FLVqtDxzq30cG/axhPyK4RtnasD0q3LyR4wgTb2UQXD4
-	 3yFGxWDMHsvoKqP0jXfUre/JVNHBP9/TZe7EuPeJSbxp4i/zl6prl076Y1ufJ5d1w/Y1i
-	 O933bxkzCpvlJsEZF5TC86u4vA8CoIJPsx7h/w23KuaNsfKwr7LDr+128mNbEeW2Cfo21
-	 cxR+nYeTkWisotC6sfEk1Hmf9Xv3O7xy0ZkgFfsl1IEH1iaFp5ZL7XuO3FbLxftwxFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796096989;
+	h=DMARC-Filter:DKIM-Signature:Subject:X-Original-From:Content-Type:To:
+	 Date:Message-Id:Cc:Content-Transfer-Encoding:X-Lms-Return-Path:From:
+	 Mime-Version:X-Mailer;
+	bh=H4PuDjTfRj3m5rqcjYhHk9SdHiTAengFnKMKVyludas=;
+	b=bj9vebiODIrlWpSUJx9RGkNQfxKzrfb4+qdPJUxLyE7lAr8X+4y9mfLgG6yMObbHyeXN
+	 0yppLJUXawubYddL+6LlADw29RDmRXl4Ya2HvBWD9EIkXkwf9pZ3hs7ZsrlYO/TInyq3B
+	 LBJx1wUY8RDIF/pasQ+dbIGizdtN4u8yPD4bExTvhmLa/0+H1am2YJyUgKCg0cIK1ufBs
+	 lJVNmBigqeNNk8RaPT4S2GKtXQkJGa+Kazdd01dGdTHmpuLRrFqIDJtNTQgFJV7KZL2Of
+	 a3GTa+ce4IwAGnL2qvPzMT2HgENfamGdVZSK7i95MzjYkVgRo5m0rBi0IA0Gq3hDWtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAyiewPR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=OWR1+7zk;
+	arc=none smtp.remote-ip=209.127.231.114
+Received: from va-2-114.ptr.blmpb.com (va-2-114.ptr.blmpb.com [209.127.231.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3EE26606A692;
-	Tue,  1 Dec 2026 03:12:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB1B606A32A
+	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 03:49:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EB1B606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAyiewPR
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1E53D1F00A17;
-	Tue,  1 Dec 2026 03:12:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094753;
-	bh=nbcMXYM/F/M6nbn7I5hxoxTNIhkT2lz0KbbNX71fUiM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FAyiewPRGaW0Se9mWo7RdeTgTQtH/Qc5ngX5wjSuJvxr9ELEs7ZKkwlWbc6sF4D76
-	 QgzRMPDLXsC0Isep/LCXfuaEaX/6Vp267l9iiJQUosHr5DMcCxAyENBF7Xex7lanDC
-	 3TUuKC4L+MIEhqHGV12MLdJMKl27Q4l0R1sp6u2nrLuoEP1mx/TOd9LSBtW8MFh4lZ
-	 KFv/DjAnNILaNF7O74ycmw7UaDKYUtk4mAu+xcXng7idAU9sF7xxYXW6Y5quPKNrcy
-	 i1A8ghDwWyluzus3zB6/LgS2vAKamlm2CH/cZOYrw0QsAY5YCY3BUvN5Hd1VuPklz5
-	 fAAm1i++9A4iQ==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	bpf@vger.kernel.org,
-	containers@lists.linux.dev,
-	linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>,
-	James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>,
-	Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
-Date: Tue,  1 Dec 2026 05:10:01 +0200
-Message-ID: <20261201031002.593830-30-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
-References: <20261201031002.593830-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=OWR1+7zk
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796096982; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=H4PuDjTfRj3m5rqcjYhHk9SdHiTAengFnKMKVyludas=;
+ b=OWR1+7zkHUNtwfxGE7hGowP/LTnsqlbdfYZHyT1yyCDyz4BK+hzZIPjpcOCbDYHPUhXOkY
+ 44rFjw+behSk7Lp0FtvK2dOpZI5ePjeJfo35paHPkektdfDTGVqc/LHKfXaHBRS3cToeHo
+ ukaqSHAJgk0hTCwk63BnjcRlw9vo210bu3APdMHRGPkxH0Inwm9SnKdWGzx6eMkjcUeCLP
+ ERHg2940q5Pry0wsPKlMcuOYbTUBnuL+52EtTBdjyYEQHJ+o/CcvRwyKL5BeIwwshggIH8
+ T5D0I3U2RjAGpjKjFc07KQY27McJq6xZlNY+O3LFlzlpnWV1TWV57fX6Ccy9Aw==
+Subject: [PATCH] iomap: disable I/O polling when direct I/O must wait
+X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+To: "Christian Brauner" <brauner@kernel.org>
+Date: Tue,  1 Dec 2026 03:49:22 +0000
+Message-Id: <20261201034922.203226-1-changfengnan@bytedance.com>
+Cc: "Ming Lei" <ming.lei@redhat.com>, "Christoph Hellwig" <hch@lst.de>, 
+	"Darrick J . Wong" <djwong@kernel.org>, <linux-xfs@vger.kernel.org>, 
+	<linux-fsdevel@vger.kernel.org>, <linux-ext4@vger.kernel.org>, 
+	"Fengnan Chang" <changfengnan@bytedance.com>
+Content-Transfer-Encoding: 7bit
+X-Lms-Return-Path: <lba+26b0e43d5+d20a5e+vger.kernel.org+changfengnan@bytedance.com>
+From: "Fengnan Chang" <changfengnan@bytedance.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -131,39 +64,53 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.39.5
 
-Record maintainership and mailing list routing for nsexecs across
-their uAPI headers, core implementation, documentation, and selftests.
+With IOMAP_DIO_FORCE_WAIT, __iomap_dio_rw() waits for the bios of an
+asynchronous kiocb in the submission path. That wait does not poll, and
+the caller, such as io_uring, cannot poll before __iomap_dio_rw()
+returns.
 
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Such writes usually do not poll, because a mapping that needs
+completion work clears IOCB_HIPRI. But IOCB_HIPRI is only cleared once
+that mapping is reached, and a bio for an earlier mapping may already
+have been submitted as polled.
+
+For example, an ext4 unaligned write that covers a written block
+followed by an unwritten block needs sub-block zeroing, so ext4 passes
+IOMAP_DIO_FORCE_WAIT. The bio for the written block is submitted as
+polled, and the task then waits for it without polling. On a poll
+queue the write stalls until the request times out; NVMe then reaps
+the completion from its timeout handler, after 30 seconds by default.
+
+Like synchronous kiocbs, do not poll the bios if the caller will wait
+for them: clear IOCB_HIPRI before submitting any bio.
+
+Reproduced with an io_uring IOPOLL write of 4 KiB at offset 2 KiB to
+such an ext4 file on a null_blk device with poll queues: the write
+failed with -ETIMEDOUT after the request timeout. With this change it
+completes and reads back correctly.
+
+Fixes: 9650b453a3d4 ("block: ignore RWF_HIPRI hint for sync dio")
+Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
 ---
- MAINTAINERS | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ fs/iomap/direct-io.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index c72a281a8167..9a856e611796 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -19976,6 +19976,17 @@ S:	Maintained
- F:	Documentation/core-api/symbol-namespaces.rst
- F:	scripts/nsdeps
+diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+index f00b0841fdd08..1326cb0af0d32 100644
+--- a/fs/iomap/direct-io.c
++++ b/fs/iomap/direct-io.c
+@@ -733,6 +733,9 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+ 	dio->submit.iter = iter;
+ 	dio->submit.waiter = current;
  
-+NSEXEC
-+M:	David Howells <dhowells@redhat.com>
-+M:	Jarkko Sakkinen <jarkko@kernel.org>
-+L:	linux-fsdevel@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/userspace-api/nsexec.rst
-+F:	include/linux/nsexec.h
-+F:	include/uapi/linux/nsexec.h
-+F:	kernel/nsexec.c
-+F:	tools/testing/selftests/nsexec/
++	if (wait_for_completion)
++		iocb->ki_flags &= ~IOCB_HIPRI;
 +
- NTB AMD DRIVER
- M:	Basavaraj Natikar <Basavaraj.Natikar@amd.com>
- M:	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+ 	if (iocb->ki_flags & IOCB_NOWAIT)
+ 		iomi.flags |= IOMAP_NOWAIT;
+ 
 -- 
-2.47.3
-
+2.39.5
