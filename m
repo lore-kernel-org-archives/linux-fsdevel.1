@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147038;
-	b=QxRpZ2UPRNo/FsVFovf7u0t+B3ly1cKW1TjrxO8v/8FBmpIf6T9beZX/G9NblShpoKUi
-	 MlkIZYJ0MwA7fcJ4ZjZs5KSrJQ2hATrmsR+HcpTtlfmWSxD3IKnUuOYlYmOmJrSnXXyX+
-	 EQA4BtBNKotr+FIXbKUhBmls/UxAZvSbZ1tJcZdS6d84tjSx4QGnrnyRFZtb3T6epjdLD
-	 oXp8Zqo7dTr4T17aB/K1me04yjnt6TKflnOKqL3DrnNBj7YlnZOmiisyiY8sONqOoq1Zd
-	 e8qnKhTZlpcWCoSE3CcmtTANL2mmZPoyMOSJQnni4T7uejReFO44sNuxM0xewRzmZWA==
+	t=1796147041;
+	b=bWCoCOh29a/ZtK0V8+xeIc9wzazLH9PTtExrhYic+qBSjWHRAQuifNcgdpnD+z3Fvgtc
+	 kBCF3CuQdScMoYVQQCWeaANeLjsoTuBdjk3Ny8HkpkzdX54Lv36/8vmY9KwEbBdALclhc
+	 5zCTC1PIpGIpEIxo6JqDTodGWjXAqOTlIK9sUiNxN0ceoFVw2md5XkJzZXr668tGlWqst
+	 Idki8oe+h3B6Bg3yeezFPeiwEtcmfeoQfZ/ei5jQn9qX4y46yPPe7Mfm4u/EZlb8fFlD3
+	 FWJBwcriubJCad6bXrjLlwHYCEwhh8qnfXijm0OQIMIhR2tVVo/dqxGuOy8SFHiqQHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147041;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=q/2pQoeSXIThvDPDH+yH5+zdtb7GUfIhyna4xnXmd6Y=;
-	b=rulB7ZrYqo1SSZ4vRZXaEB82Qgh+JIWYt/9BWmTvsnPJGO4IsmEeCm2in6H4BGCPzVf3
-	 lclAWANfRzYjSWVQDPyC6zDvw9WBs0ErWRk+vqZS/EnUd1vD1j/zHlzBGMUopbHwWmb/j
-	 ps5jOu2b5SBVkUuyixpn1ba2dIz4CEJPEi3i7bmmK9rVQDhfa+O0cV92tPJ/RD48dtICE
-	 h0XUW+SoMPrXNwXeEqKWryIg7a49PlTT0m31MEOIYdq6hKn3Y52flh2YQcgCqW5h3YBYE
-	 R9WXolWKEoG1zkJqV+blNd6OAI1PGsnLa8XBKlvaNyGN/sH86ynIgqJXX6eI8hVN81g==
+	bh=uaa2NMQ2eDzs9xulL0hf7B9YwznHuo7jD6SC8e63kKc=;
+	b=2WsjOMKBVTeS/7AxIjvpK1yiG3OjQRqaGEZGECXwlfCRawwJh31SGwBndTjxl6PK0GEr
+	 xaSBM/Kl0Kqevu6x+OOvzhtEPCxKEod6tS+l54rzXJtw6jKIFdXjOKRS3wYSwD0B5NB6i
+	 F8vEUOE1fDPZ/1ZVjVo3jl9zmBMBTKfKHLmO+798Q2jBY4hcX+S/+3fpgrwqhzp+ybnfw
+	 Fn2YUFRx/edzDKGqHfnEjzIvvj4ffMvxJmzCAjZCNdkcVKAhFutfMyE4dTWtYXusb3vdP
+	 1zycsAlnPC7rN4FbRjw3p5sOSDbbTkv3/3kdv35q6AhoWCa7X88KYEGpnkRjs4M8VJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=modal.com;
 	spf=pass smtp.mailfrom=modal.com;
-	dkim=pass header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=HIAmZRba;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	dkim=pass header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=ZWs19OQB;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 155A0606A688
-	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 17:43:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 155A0606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717CD606A32A
+	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 17:44:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 717CD606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=modal.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=modal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=HIAmZRba
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-949dcf80821so842194585a.0
-        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 09:43:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=ZWs19OQB
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-93f2f2edb19so992513485a.0
+        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 09:44:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=modal.com; s=google; t=1796147037; x=1796751837; darn=vger.kernel.org;
+        d=modal.com; s=google; t=1796147039; x=1796751839; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=q/2pQoeSXIThvDPDH+yH5+zdtb7GUfIhyna4xnXmd6Y=;
-        b=HIAmZRbavCsRX7/bAiD+SGpgHK7tuCsbNEDkdBJKKwiB34/ftl1EfaC1z9Cb/zGmeb
-         XcmvFUC2fGV9vEJ7WGhVFp9yM447gfqJBnT/pPJnKeMC1hgAMzuAyZf6d8h62wymjz3m
-         HThe5YDNdOW7Ms+ntKu6U+Zp8cBrlS9LuqJJkwZg9RM5p+H94l+U44a+UlvlD5KKpEwa
-         bArU5Rx3I6hIrLoG91kUItnlunjPAHG50kBzJkmsOb/bkbTik+oZYDFkhpKMVhbG9oj2
-         SABKQD5tmX21XjwaCPW1yS5FhWp9jvCI1S+mudfEuqCWwLRJ/FUlH6eWkzXc+o1WNhS2
-         EHTQ==
+        bh=uaa2NMQ2eDzs9xulL0hf7B9YwznHuo7jD6SC8e63kKc=;
+        b=ZWs19OQBF48YecvzbxC7nThFNitc06jNIm1Qh2SAGz29WLgj8uWEnEOOzzNpj1OaFY
+         AUyKHFBRhmGcBLDq5lEczGjEcTjEr8NDH7lI6+6aMp2TRzy5E0ogmg/XPeSAZSkk91Ue
+         2u6HI8tIZJ3Ezhhn+i27Bz5VU8q6ua9IkKb3SA+LZ78Cr+0EGeSH3PmM4cf5BTyeONXk
+         McnxDZGHpzlkC1PMwNJkpbkQtHf1tp3Lus3bdk4u1/5SCA6HEwhBnQhxEP2XyNHM5C91
+         asNLB9WSVmzIk01ziJ+yhrsF43C/wW/Th+ck5ojyjaKTtJZOISCrYMbvYxWtjc4tpmkn
+         6CeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796147037; x=1796751837;
+        d=1e100.net; s=20260707; t=1796147039; x=1796751839;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q/2pQoeSXIThvDPDH+yH5+zdtb7GUfIhyna4xnXmd6Y=;
-        b=gDJubHYGgojNqvM9T3zDTX+tzO7UtAL5jXKTTZG1luCSa1PQ29XoUc2IXTSqFFECIZ
-         O/zlGyRosgzj+Mlys3o58MawnySVxYd3Q7nL08wOjjit0hrVgIe6l4jpmEU25+n6IhKe
-         irpdCjHpvqNup7SPOq29/zgDiTm7QRh/iL6aZdtME3Vt3vWp45oM++RzoCdvj4O9ReN9
-         LgvJd4QrZTJvNCxiNMsGliGQPoe8AqO2lzYN4rrODpR1+8bFS61aGtJwbaA2+bBcIOiX
-         mqwR1VaZ0+D2HUBpHDs/GKLNXYKHEELhDw0AYu5ghLYD1t/zBSOFA+tW5poTyZN4Elp7
-         L9RA==
-X-Forwarded-Encrypted: i=1; AL+hErGmYP4Zgv7VC6Es+/OD2DhdwdF+6Xx3GfI2Szo1eD8dEZ0n6wLCw+s2Mf6AgfrGbFg+1IwQYVxd9oHsA6ag@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ItZzPYmxKgXi3gUq6y8xKocFjGd9AEmd44oHz81KDUftG3jAd
-	IJCbtFMzf1GJ0xx+iCu24HKTp2Qn7pTdFZ7a32g19HOWuOJtm11mY/PYVt7coNSgDLA=
-X-Gm-Gg: AZFdTZevmyHFPBTIP9fzMUEvr0rgbMWqbAp0TJy7m8DCM8pQm0B8xab6+h3K+VJD905
-	xah21tFfBlvz979OFPkB7DqTki2NwA1idnxFMLh/OgRdopp8yD11VEY3zaLASFFPpN5JIk3GSW1
-	G9VHnmbIKVMEucjrbXjyIqFCNPNztOgVQz9wEz9OMLjc6wvp4tn0tQmfOF26wspvf8sYYgl8iUc
-	FQTYKLY2O4JmYzTo7+s9S4VywrXajgImLKgLD5VN+qNEkBmDxSFPSJOB6/E7IVcAZsdz360KuIF
-	rVgiCzcVETMDrEZldHgmTeHEw4KRJVovaUvgiP8oEgfVsV/68ay4YJiTdORV8SiPfdQ/0oTbKw4
-	Rt4wi5ku/xBytVQEqDDd7iHyB9zTdjGKF/WoHWGYJ17wmepxqPlWqvBszKoTuAW22OssSbLEVCy
-	aulV6+bs8o+sUFwyCbQWBf5ptoYCsqtYTafwA/gHkDqZb1KnnY4BxUGhimIWxroIoaibe/HDmj+
-	KOmVNtdy8i+aXvPRCQ8pj/dQWe5BgE9mt3Np5x9Mh/HvQpAESpOTSuDw9+PVjYHotY69Lhv7OxE
-	wsOPSKHYTZlDCfkKtJyS9/t2VEe90VxgPELmGSc7mI7o79UNvsviQ/ls3VdYGiqEiesUZ7kRa7g
-	JOSOBem+bkDi73WdtLw==
-X-Received: by 2002:a05:620a:460d:b0:93f:4d4e:ff6b with SMTP id af79cd13be357-949ba81a543mr6791660585a.12.1796147036948;
-        Tue, 01 Dec 2026 09:43:56 -0800 (PST)
+        bh=uaa2NMQ2eDzs9xulL0hf7B9YwznHuo7jD6SC8e63kKc=;
+        b=PD90OtaQcfJua9zDH2gofOgHDfTH0odSoBW6lqS3HtYL1pnhqghEr2/5NIu5Qoeh0Z
+         2s3SQmRHv8sETTH39UB7XXrfgWmopYnUdwUdMX7uoin3J6xDYsuadi0iQTuJaLCf8nMj
+         SvJ0oN8L8t7yvzweHpjvKlxxePjo5gsmJtRgggiMxH5L03rWsjHeu4l+HBLOHqofXUFA
+         4AH+NkqQqJPztMrzdIjOdXlpW2UIS/Jw1B5MXZndjDEdy5m2SWbTku+HfwYs8zJOPe0D
+         P7nsNpldRv9NHfiWPm++QVqQs6D/ZRITe1WRdhCOq43Zas38d+eWQu5hTjv+wfx+v95d
+         8jtw==
+X-Forwarded-Encrypted: i=1; AL+hErHmgRjCKugJ8O7J3n2yGdDpwh0xo1QwdI7pmk+ElsUJI45+vUO0/LHoTFkfyhvDEbDFUOeMvVzCo/H/x6Yl@vger.kernel.org
+X-Gm-Message-State: APuU4Z9oWgMgGd6t1lq2ypBLu+thwLIK4NqFJJb9IeD0Y6scIVvSLIsY
+	/HV71Yt7JgJQL4PqeCPJaEUUZ3qKXq8pF/twJXKvMuK2yRngX6Cl2/9sQQlSbBKsLnZ37eLIOwM
+	Yq39BUPhtMQ==
+X-Gm-Gg: AZFdTZdTf1EYAC715IT1vFe86TBtzFC71wz55pYaWk0M8QlfMYEYkAfNui07TJEbdt2
+	618t1RH4kOiyJx+aR8r9Tp22jSqWTq+3r/bGsFwzdLdLA4QUIzuMu6R2ERcf7M8wUKZNYuJaxdc
+	gwD/CqXF7yxb7d7ODSmwGV2UKUUVHMx/rgMC8MCv/WcumkH5k1ZJ9A0Abgsrnf1hz5Nw3deiWzC
+	oicy58kmClzTgb4alOvGlZwh/buK3rh+38bVDa4oDzkBSFoIfmrrWQVtUVKlnzQ3hBAppvPYS2y
+	jRlI6OBMoiFEsPqkO07AN1f15EZS1VugEHQzadsPYp/dr/qAGpQwVFcZdVPBzrkI0JqkOWN7VMG
+	960SW/QWtqwIcBbOeXJiGh4rJnmjrFRPRjE3eJonkpphI/Rk4WmoL+5NPE1oDvZWePxidtvpaop
+	7hjK6nuP42B0SiRSjHoN/ggKhMj22p0cYItRM1HJCNFMRTUP1IZV8A4a7P5m4wNAhsni6ow6+WR
+	XkB+P5yvEd68vN06j1R1IgcunTCkJFLCT0PlxHmMuNa0NXtNpukXsXKVa4mgReOVuiquuHSJziy
+	5getVJVb6vq4YVwoUfiprp3rZoNilaQ2pu8SVLFkqtcfZ3IZhtfnH9KO7Clh0lx0DZJTFa9h9RD
+	nVK4VZrvtpnbndbL7MQ==
+X-Received: by 2002:a05:620a:371d:b0:93f:3e39:efa1 with SMTP id af79cd13be357-949ba9c6d0fmr7332731385a.23.1796147039085;
+        Tue, 01 Dec 2026 09:43:59 -0800 (PST)
 Received: from devbox-amit-63ec.ec2.internal (ec2-44-214-141-241.compute-1.amazonaws.com. [44.214.141.241])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a017cfb46sm1840863585a.28.2026.12.01.09.43.56
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a017cfb46sm1840863585a.28.2026.12.01.09.43.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 09:43:56 -0800 (PST)
+        Tue, 01 Dec 2026 09:43:58 -0800 (PST)
 From: Amit Prasad <amit@modal.com>
 To: djbw@kernel.org,
 	brauner@kernel.org,
@@ -89,11 +90,10 @@ Cc: jack@suse.cz,
 	alison.schofield@intel.com,
 	nvdimm@lists.linux.dev,
 	linux-fsdevel@vger.kernel.org,
-	Amit Prasad <amit@modal.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] fsdax: check the mapped length for all dax_iomap_direct_access() callers
-Date: Tue,  1 Dec 2026 17:43:23 +0000
-Message-ID: <20261201174324.5991-2-amit@modal.com>
+	Amit Prasad <amit@modal.com>
+Subject: [PATCH 2/2] fsdax: iterate over short dax_direct_access() ranges
+Date: Tue,  1 Dec 2026 17:43:24 +0000
+Message-ID: <20261201174324.5991-3-amit@modal.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261201174324.5991-1-amit@modal.com>
 References: <20261201174324.5991-1-amit@modal.com>
@@ -108,78 +108,214 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dax_direct_access() may map fewer pages than asked for, e.g. when a
-device-mapper target ends the range early. dax_iomap_direct_access()
-checks the length only for callers that also ask for a pfn, so the
-dax_iomap_copy_around(), dax_unshare_iter(), and
-dax_range_compare_iter() methods may use memory outside the device's
-returned range. Additionally, dax_iomap_iter() passes
-dax_iomap_copy_around() the remaining length of the write instead of the
-length the device mapped.
+After the previous patch, unshare, copy-on-write writes and dedupe fail
+with an error when their range crosses a point where the device ends a
+mapped range. Handle such ranges iteratively in pieces instead.
 
-Thus, unshare, dedupe, and copy-on-write writes which cross these
-boundaries can read/write to out-of-range data and corrupt it.
-
-Check the length in dax_iomap_direct_access() for every caller, and
-limit the length that dax_iomap_iter() passes to dax_iomap_copy_around()
-to the mapped range, so that these out-of-range operations fail with an
-error instead.
+Add dax_iomap_kaddr(), which maps a byte range of an iomap and returns
+the number of bytes mapped. Use it in a new helper,
+dax_iomap_copy_from(), which copies the copy-on-write source for
+dax_iomap_copy_around() one mapped range at a time. In each step,
+unshare and compare now handle only as many bytes as both the source and
+the destination map; the iomap iterator continues with the rest.
 
 Authored with the use of an AI coding assistant (Claude Opus 5.5).
 
-Fixes: e28cd3e50f30 ("fsdax: output address in dax_iomap_pfn() and rename it")
-Fixes: ff17b8df224b ("fsdax: introduce dax_iomap_cow_copy()")
-Cc: stable@vger.kernel.org
 Signed-off-by: Amit Prasad <amit@modal.com>
 ---
- fs/dax.c | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ fs/dax.c | 101 +++++++++++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 75 insertions(+), 26 deletions(-)
 
 diff --git a/fs/dax.c b/fs/dax.c
-index 9d161d7ef3ef..0bb029e6a1eb 100644
+index 0bb029e6a1eb..6da37f952e6a 100644
 --- a/fs/dax.c
 +++ b/fs/dax.c
-@@ -1281,11 +1281,13 @@ static int dax_iomap_direct_access(const struct iomap *iomap, loff_t pos,
- 		rc = length;
+@@ -1303,6 +1303,57 @@ static int dax_iomap_direct_access(const struct iomap *iomap, loff_t pos,
+ 	return rc;
+ }
+ 
++/*
++ * Map @size bytes at @pos of @iomap at *@kaddr, under dax_read_lock().  Return
++ * how many of those bytes are mapped, which may be fewer than @size.
++ */
++static long dax_iomap_kaddr(const struct iomap *iomap, loff_t pos, size_t size,
++		void **kaddr)
++{
++	size_t off = offset_in_page(pos);
++	long nr = dax_direct_access(iomap->dax_dev, dax_iomap_pgoff(iomap, pos),
++			PHYS_PFN(ALIGN(off + size, PAGE_SIZE)), DAX_ACCESS,
++			kaddr, NULL);
++
++	if (nr < 0)
++		return nr;
++	*kaddr += off;
++	return min_t(size_t, PFN_PHYS(nr) - off, size);
++}
++
++/*
++ * Copy @len bytes at @pos of @srcmap to @dst.
++ *
++ * One dax_direct_access() call can map fewer bytes than asked for, because
++ * the device may end the range early.  So copy in as many steps as it takes to
++ * cover @len.
++ */
++static int dax_iomap_copy_from(const struct iomap *srcmap, loff_t pos,
++		void *dst, size_t len)
++{
++	int id = dax_read_lock();
++	int ret = 0;
++
++	while (len) {
++		void *saddr;
++		long n = dax_iomap_kaddr(srcmap, pos, len, &saddr);
++
++		if (n < 0) {
++			ret = dax_mem2blk_err(n);
++			break;
++		}
++		if (copy_mc_to_kernel(dst, saddr, n)) {
++			ret = -EIO;
++			break;
++		}
++		pos += n;
++		dst += n;
++		len -= n;
++	}
++	dax_read_unlock(id);
++	return ret;
++}
++
+ /**
+  * dax_iomap_copy_around - Prepare for an unaligned write to a shared/cow page
+  * by copying the data before and after the range to be written.
+@@ -1332,20 +1383,13 @@ static int dax_iomap_copy_around(loff_t pos, uint64_t length, size_t align_size,
+ 	/* zero the edges if srcmap is a HOLE or IOMAP_UNWRITTEN */
+ 	bool zero_edge = srcmap->flags & IOMAP_F_SHARED ||
+ 			 srcmap->type == IOMAP_UNWRITTEN;
+-	void *saddr = NULL;
+ 	int ret = 0;
+ 
+-	if (!zero_edge) {
+-		ret = dax_iomap_direct_access(srcmap, pos, size, &saddr, NULL);
+-		if (ret)
+-			return dax_mem2blk_err(ret);
+-	}
+-
+ 	if (copy_all) {
+ 		if (zero_edge)
+ 			memset(daddr, 0, size);
+ 		else
+-			ret = copy_mc_to_kernel(daddr, saddr, length);
++			ret = dax_iomap_copy_from(srcmap, pos, daddr, length);
  		goto out;
  	}
--	if (!pfnp)
--		goto out_check_addr;
- 	rc = -EINVAL;
- 	if (PFN_PHYS(length) < size)
- 		goto out;
-+	if (!pfnp) {
-+		rc = 0;
-+		goto out_check_addr;
-+	}
- 	if (*pfnp & (PHYS_PFN(size)-1))
- 		goto out;
  
-@@ -1688,18 +1690,19 @@ static int dax_iomap_iter(struct iomap_iter *iomi, struct iov_iter *iter)
- 			break;
- 		}
- 
-+		map_len = PFN_PHYS(map_len);
-+		map_len -= offset;
-+		if (map_len > end - pos)
-+			map_len = end - pos;
-+
- 		if (cow) {
--			ret = dax_iomap_copy_around(pos, length, PAGE_SIZE,
-+			ret = dax_iomap_copy_around(pos, map_len, PAGE_SIZE,
- 						    srcmap, kaddr);
+@@ -1354,9 +1398,10 @@ static int dax_iomap_copy_around(loff_t pos, uint64_t length, size_t align_size,
+ 		if (zero_edge)
+ 			memset(daddr, 0, head_off);
+ 		else {
+-			ret = copy_mc_to_kernel(daddr, saddr, head_off);
++			ret = dax_iomap_copy_from(srcmap, pos - head_off, daddr,
++						  head_off);
  			if (ret)
- 				break;
+-				return -EIO;
++				return ret;
  		}
+ 	}
  
--		map_len = PFN_PHYS(map_len);
- 		kaddr += offset;
--		map_len -= offset;
--		if (map_len > end - pos)
--			map_len = end - pos;
+@@ -1368,16 +1413,16 @@ static int dax_iomap_copy_around(loff_t pos, uint64_t length, size_t align_size,
+ 		if (zero_edge)
+ 			memset(daddr + tail_off, 0, tail_len);
+ 		else {
+-			ret = copy_mc_to_kernel(daddr + tail_off,
+-						saddr + tail_off, tail_len);
++			ret = dax_iomap_copy_from(srcmap, end, daddr + tail_off,
++						  tail_len);
+ 			if (ret)
+-				return -EIO;
++				return ret;
+ 		}
+ 	}
+ out:
+ 	if (zero_edge)
+ 		dax_flush(srcmap->dax_dev, daddr, size);
+-	return ret ? -EIO : 0;
++	return ret;
+ }
  
- 		if (recovery)
- 			xfer = dax_recovery_write(dax_dev, pgoff, kaddr,
+ /*
+@@ -1443,6 +1488,7 @@ static int dax_unshare_iter(struct iomap_iter *iter)
+ 	u32 mod;
+ 	int id = 0;
+ 	s64 ret;
++	u64 len;
+ 	void *daddr = NULL, *saddr = NULL;
+ 
+ 	if (!iomap_want_unshare_iter(iter))
+@@ -1468,21 +1514,25 @@ static int dax_unshare_iter(struct iomap_iter *iter)
+ 				      (copy_pos + copy_len - 1) >> PAGE_SHIFT);
+ 
+ 	id = dax_read_lock();
+-	ret = dax_iomap_direct_access(iomap, copy_pos, copy_len, &daddr, NULL);
++	ret = dax_iomap_kaddr(iomap, copy_pos, copy_len, &daddr);
+ 	if (ret < 0)
+ 		goto out_unlock;
+ 
+-	ret = dax_iomap_direct_access(srcmap, copy_pos, copy_len, &saddr, NULL);
++	/* Copy what both devices map; the iterator maps the rest. */
++	ret = dax_iomap_kaddr(srcmap, copy_pos, ret, &saddr);
+ 	if (ret < 0)
+ 		goto out_unlock;
+ 
+-	if (copy_mc_to_kernel(daddr, saddr, copy_len) != 0)
++	len = ret;
++	if (copy_mc_to_kernel(daddr, saddr, len) != 0)
+ 		ret = -EIO;
+ 
+ out_unlock:
+ 	dax_read_unlock(id);
+ 	if (ret < 0)
+ 		return dax_mem2blk_err(ret);
++	if (len < copy_len)
++		return iomap_iter_advance(iter, copy_pos + len - iter->pos);
+ 	return iomap_iter_advance_full(iter);
+ }
+ 
+@@ -2194,7 +2244,7 @@ static int dax_range_compare_iter(struct iomap_iter *it_src,
+ 	const struct iomap *dmap = &it_dest->iomap;
+ 	loff_t pos1 = it_src->pos, pos2 = it_dest->pos;
+ 	void *saddr, *daddr;
+-	size_t size1, size2;
++	long n;
+ 	int id, ret;
+ 
+ 	len = min(len, min(smap->length, dmap->length));
+@@ -2210,18 +2260,17 @@ static int dax_range_compare_iter(struct iomap_iter *it_src,
+ 	}
+ 
+ 	id = dax_read_lock();
+-	size1 = ALIGN(len + offset_in_page(pos1), PAGE_SIZE);
+-	ret = dax_iomap_direct_access(smap, pos1, size1, &saddr, NULL);
+-	if (ret < 0)
++	n = dax_iomap_kaddr(smap, pos1, len, &saddr);
++	if (n < 0)
+ 		goto out_unlock;
+ 
+-	size2 = ALIGN(len + offset_in_page(pos2), PAGE_SIZE);
+-	ret = dax_iomap_direct_access(dmap, pos2, size2, &daddr, NULL);
+-	if (ret < 0)
++	/* Compare what both devices map; the iterators map the rest. */
++	n = dax_iomap_kaddr(dmap, pos2, n, &daddr);
++	if (n < 0)
+ 		goto out_unlock;
+ 
+-	*same = !memcmp(saddr + offset_in_page(pos1),
+-			daddr + offset_in_page(pos2), len);
++	len = n;
++	*same = !memcmp(saddr, daddr, len);
+ 	if (!*same)
+ 		len = 0;
+ 	dax_read_unlock(id);
 -- 
 2.54.0
 
