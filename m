@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129280;
-	b=ilPuq7lnAXPorJjpuaS7X4LePgVfG2t2EGROyIleDflCpq9t/zXsAZubEo2GoY3FjpON
-	 FSjjBLrQWOBXhN+HOPqfo55thIJkL+R6iv8Li7kdasMExmlk6658txOunJ+1LsLGY6DAo
-	 hp1C88KW2EH2Gww/bY2dhg8gRZQYpS2OQ6jyEvQNT/4Gb0A9qeqR/XWLwu+mk0/gXY9cu
-	 ydZTW0hXSQ5gBcoleNfNM1+dpxEZ/QHZAEsiMkBEBmsLhFP/GUFm/TA9U1S5k6DrL0XMZ
-	 9gZ2OkWE4X3+UECb2ugih1e2Jj72KITxupp2cial2CSItWWbSUA7naGM2J55gQCZBQw==
+	t=1796129356;
+	b=hWE9/U+b+qjRlEqf5ZVqtRbHCbOsYvzb4hvYpUcJWhXsnYVyd4wtANHffNl3fotUGD95
+	 y7arHZym3rrQLTVa2f+lqbcfnbCX4sNakH8NpR0DjoXZA/sYLiNyWV2xjRWJ+Sn522Ce5
+	 jCczO6CvI9N9st2UCaHAldcQiavp6t2SIKkwls2hifrA6VT/U8j9oFQ8QxDD4pTtvlwnx
+	 kiNbu0JZBZxLUYmePO0egAY+YMlEITBA4QKr4Ixpw0EBUYs7V/kmgjaq0QYFzCmJusaOh
+	 +ltRMadu4sl8KZ3hNhUP9o9TJadS5a3A/htPaNoNrGMZA3LMdW60dOLWWXxGqtqjBzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129356;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=qSRYW8Y0RJgHMuYmlcjPTlWIESBywsg41Y6ccVSVxEs=;
-	b=HgbQM7e/YG0xP/TzuMnEx/DC9adHd9Ue7TQuKPsmJzxwH467qYtuvCxpMzfxcUJMXomN
-	 ppv6KBSTMCShB3xnX3g99tyAjsIc+JbuovSl1u86efh7FEd84QrClwVtJef60ESi5wy/O
-	 R5M+eBqPC6QJFVIxbZzXR/cZBG2ebe9FtaqMa574e7pwnKQfY+Q1Fk9Gdt3xqSUzgz5NW
-	 yYbJf3s+Wf1vVDSaNGZMNwd+q+lD8Alva352eOVJZ2RHsdI8hm5STLO2ifjXRR7bEogq8
-	 +e7xN3ly3eOdNNznWcIhI4hNz3ymP+7KLOfrwSxhZk5NgdrLDbFqu+MzuYeMgNMqWxQ==
+	bh=K7vPsZzAvcpDAC44g7/mfnvt5Sq1IYLeeJTSP5hdNj8=;
+	b=xvwZGPlTfckKvUFEkpaQQPCMYCRL1zsZ3v9e4i2hLKJveb6FcVQZvcPjqlrxkTxNjBQ4
+	 COqFWlJQ1kcBHsdXSzXGZ0kFvQ1Sa9w4Y95FyPBFMFwYyZEn/HD0EHxDmI3hDQmjsHJIO
+	 3AC3aL8xb4mLEczXFLORiKS8IBV0hs7k8vjWKeQIGKiQmUOTK8RghdU9T6ROfYL8w0S3/
+	 wUQ1qTknUZIvOzHRcD2RU8H5Z98A9D/scDOYMjGnPTVD2QIeRrPcWKQk8W5Bx/sGgVZFx
+	 UbiVEKYV3NXVs/TKqs7zI04kanueDeqB02qz4tAYEQLIkSZAtj4abtbadN0AFvdUpnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vbqqvs+V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLtqtQsN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 091BC606A320
-	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 12:47:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23E7F606A31A
+	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 12:49:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vbqqvs+V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8DDA1F00893;
-	Tue,  1 Dec 2026 12:47:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLtqtQsN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F7881F0089A;
+	Tue,  1 Dec 2026 12:49:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796129279;
-	bh=qSRYW8Y0RJgHMuYmlcjPTlWIESBywsg41Y6ccVSVxEs=;
+	s=k20260515; t=1796129355;
+	bh=K7vPsZzAvcpDAC44g7/mfnvt5Sq1IYLeeJTSP5hdNj8=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Vbqqvs+VV/C9YfGOw8dJ5cnV6ntcxMVjBiAz6ShJChL0TXUhjwMnU4tIZQgxl20yk
-	 J1FRZtnaM+0g4rxW1TaNh6DytodspuCXzUv9T0Pjzrp+3/80oN5t7YGJP9yMGSJNpM
-	 D5IqUzZHqIp+/jkuoospK3Htt41pBha8vFyGUmsQESTp6LX0K0txLY3Wt9fA7ttTm+
-	 Qe6EJ1/B7KrberU2JqvUZ6U8DJmIPkt3hsc/Ime50T+vYl9y+MesCnsefboy85OvOF
-	 zD17P6NfXIttH8ZF568p9TZJ658UWnKXG2w1mYgq3yiiXVlxzpOQE7JQvSJ2ZUO3pH
-	 TxxZZmpX94ezw==
+	b=LLtqtQsN/tegL9VYHDaTk/19PCL3uiyyqCxaV0F/RDvsmD1bsbtgc+5H+vw7ItLSL
+	 pMhc4tRbju/xkOIGNO6luEoletRxJpEaCRf+OTkRCZiwmvOkJjBpJpWJBroLfsIWH+
+	 bfW23NY8l+FUhmqL2BPQAGnpggBySxa3K2dm01v4qjvhK6dBq5HPFoKbGYRfHFoJYs
+	 P9a5axgI1BN+Hi6DksE8kqrCeRu+/CwUK8EgXM5rINxrOg5r5evDD52EDq5Tak0D/R
+	 b7AoUHDzhypunJ8V9DNpI1FIUNesTfyd15b6JrYe+SxPQCuSw2T2SY0G3vUX/+9UjS
+	 PkvjG3E6NT6oA==
 From: David Hildenbrand <david@kernel.org>
 To: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
  Andrew Morton <akpm@linux-foundation.org>, 
@@ -61,8 +61,8 @@ In-Reply-To: <20261201115332.88194-1-azpijr@gmail.com>
 References: <20261201115332.88194-1-azpijr@gmail.com>
 Subject: Re: (subset) [PATCH v3 0/3] mm: don't allocate page tables with
  the folio locked
-Message-Id: <179612927164.21369.2577887215549705002.b4-ty@b4>
-Date: Tue, 01 Dec 2026 13:47:51 +0100
+Message-Id: <179612934784.21600.7678025931820477340.b4-ty@b4>
+Date: Tue, 01 Dec 2026 13:49:07 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -91,7 +91,7 @@ On Tue, 01 Dec 2026 12:53:18 +0100, Jose A. Perez de Azpillaga wrote:
 Applied, thanks!
 
 tree: mm/core.git
-branch: thp-7.5.misc
+branch: core-7.5.misc
 
 Applied patches will appear soon in mm-next, followed by linux-next.
 
@@ -106,8 +106,10 @@ Note that commit hashes shown below are subject to change due to rebase,
 trailer updates or similar. Further, this is not a guarantee that the
 patches will go upstream. If in doubt, please check the listed branch.
 
-[2/3] mm/khugepaged: allocate page tables with NOFS in set_huge_pmd()
-      https://git.kernel.org/mm/core/c/5e61c548
+[1/3] mm/memory: allocate the deposit page table with NOFS in do_set_pmd()
+      https://git.kernel.org/mm/core/c/d1e37409
+[3/3] mm/memory: don't allocate in finish_fault() with the folio locked
+      https://git.kernel.org/mm/core/c/72b22043
 
 -- 
 Cheers,
