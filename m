@@ -1,54 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796081079;
-	b=MvXg1Q54PfA+6BiK4cj2D1RToaP8K8PK7AfkftZcItFbzpeXc+fltcplXnxlKr646UFm
-	 u112QpGQhkAU70eneR4nuI+iGEvATGZ9DaYijJUuYbx96NplInlGlIYRuoe1+bSBJpBfL
-	 osHsfIaFaG2bHphPPfin93d6f3ODejcMXEY5Rh+vHfgsM2+w8SLrROyEJDIXUG4lSEOq+
-	 CdZIiWgY92Smd8LaCb3KNf83S442CHrmioGIT4ZXzDU0wPleG/jDjRkDq451lbUFEzf1y
-	 atQUSJnqjdDXuir7MmFeBn11iVUhWJgaCh6+wzS+GPdu8uv251uUtwGYRjJ0JfERCFg==
+	t=1796091350;
+	b=NOaZeq5FwAr1/yOtWC+lu6jO/kGI2poH7ldrJ1hDoCi1c4wkVNPZjaQwXFxv8hJQG6w/
+	 SJK55bVH2gXq0BCjRCGHRSbc75sMfj+yQsAOMWesWF2oy0/v875j72knDouj6+XbvVMuw
+	 eOko4G4UUYxT+l4lrjdgLu+5508oHXf8LgZHcDBINg7c7LH3XwHCePNnIT7niR425SYts
+	 q+VwsbH7E2Pq4qkqKunjBpLnsbTkfU8Veggt3DmWy3RGAEK9cxo2MoBOcX7p132RbP1kr
+	 ywkC7AzsaOEsv9h6+buegWiIXTtCO8BXgsOU60gWIblsnQos3KYTYDD653Z+lcgYdqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796081079;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zRBfKxGBk5jO4Qh+3d8OUeihElXJaRA0Tt3EmWf5qV0=;
-	b=suWYgxdv53ngk2f9bV9jZT8q8eRzqZ9KZ8yF3i8t31E+ktHlq3CQeplulmX1f76b5ddC
-	 gxHt6rN0l2xoCYDmbPCb/h3OdDQhamWOI0TA6Sa6gsAtYjBjqC+P5mtUK9TH1UACRDVzF
-	 4zYZx4aQdAn47F4M78e939cAztWEo5ktZOblVrlE/bj7HKK+2UXGC7GwtvaQngCfiAafu
-	 vEZUJs/lm4q6H7ntvek6xLJyH3WGr5hb2Xf3DWdMHQHhEf4Z5XDGpqccSX2XbdBwmiCHk
-	 ItLfixH7tPQc4bEm8RnMc0NUcUFXb8dfMlYaxxRNwWNWAjDae++t+YS4ZgWeeHZf1LQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796091350;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sSqN9omRvq3C/Pu4tzNw1nN+ww2B0UjZS83Vv9CwTbQ=;
+	b=trD+3DZ51/+5kCUQjzGG4evjvIlHChDHj02AGE4VOU1jj1kSR9YVdb3BYuQQOSTBIowe
+	 /vLEBWVZYS8mBOqDqKLJEtZ12U9Y67QmMC+/LzzpZmY1W+Ky/GxXrSbKbAHfGEwaH3iYF
+	 EZ98Cp50NMzt9a//XlMLNitPnY2Vu2pRJlfGAoqg6pvBlNhIh5UJfXErZ2WxGUIMZn4KO
+	 Odz2/mMohw2l1x1eyA6XWARRde2iK+x/bg+flHaHAGXeYBrX+QOPBAdSecHOhGMMWoKqc
+	 KioaBp9BIiok8pU8ADaddAK0IezzHtucds+AmuFr7dRjsrsjOlPIzIdchXpLarcii3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LzKjtbmf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=QY+8Xx5R;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=rS22kk9a;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 080BB606A325;
-	Mon, 30 Nov 2026 23:24:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A079606A32A
+	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 02:15:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A079606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LzKjtbmf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E2241F00898;
-	Mon, 30 Nov 2026 23:24:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796081078;
-	bh=zRBfKxGBk5jO4Qh+3d8OUeihElXJaRA0Tt3EmWf5qV0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=LzKjtbmfIkcQNCfnlED/fbZnIX/2l4x7VtNX7M91lFX8IBH/qexv8rad31qirqLxG
-	 bgqNjWXn7QGgSTerDVLJugv0QeGdsN7gU3if13S4xLD2uGe4+z8v5YoBLvvmhkzLEp
-	 khQI8I65Hf0y/w14TNYyeg60MCqKkIjZwLjn+n4g=
-Date: Mon, 30 Nov 2026 15:24:37 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Carol L Soto <csoto@nvidia.com>
-Cc: willy@infradead.org, jack@suse.cz, linux-fsdevel@vger.kernel.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, John Hubbard
- <jhubbard@nvidia.com>
-Subject: Re: [PATCH] mm/filemap: bring a folio uptodate if all blocks below
- EOF are uptodate
-Message-Id: <20261130152437.b31acd84e6baabe58d23eb9e@linux-foundation.org>
-In-Reply-To: <20261130181703.836051-1-csoto@nvidia.com>
-References: <20261130181703.836051-1-csoto@nvidia.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=QY+8Xx5R;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=rS22kk9a
+DKIM-Signature: a=rsa-sha256; b=QY+8Xx5RiocnTY2NwdZcaPAMfsh396QLhquEk30kEkMRqEoGmzJqnSauwYNpqSETgJrEpYF1/EP7VrOIGvc8Ef3+VPxqfhn1NltS7xp6tj2uIxx9Vq1WybCxVcJIxhSWl4Ph0WfqrJwc8I0e5kMabte3R/fASP6OIkUfODJ8OT0EqpJwg8QGPKpM3lpK0e8nX1DIu97KQzN+6QnwHEIX4BipEH3qSydwet8u1C5k2UNEIzHqonpk/ooe0i7eAQIHFT9077HXolRUwhDblLPjPaNqWLEdkmT9d/A12nDoguEcJdGVPDg9tijX7htb6a3chNAsxTi0sumcbsOI9sEOxg==; s=purelymail3; d=atomlin.com; v=1; bh=w83YM2pPeiGuQcKCQpQDlsfSF95Z6QxqgDnqWxXMrlY=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=rS22kk9aTe1iVkUar/RLGDsMmYy7mOQjI41LHoNhPClW+KKeOibwnxBRrl5T6Bo8Px8+zox2BCZucBCUNEXR081bxNRHRnYEKRP1nGNCjsyaVILwtu4TpCqwE/AbQfNoBlsgKikhNdUi5+PNxV26t/tFkD4tCMuoQJ6N3RrHCimuDpO27egWjkBlR91ZYsoZWvMgyp39iXNJp93elMt43o63XZ4moBUsoPN1vUZRS3gShDC92zUrIVvc+Ce3ccqoRpU0Oxbve2PA8cuTUAHsXeiipssAnUcJKS+fkAEU114zKAobD/BlqnlOvbGlaGI7LqRnRbYa+DN8pZUXUL0Cgw==; s=purelymail3; d=purelymail.com; v=1; bh=w83YM2pPeiGuQcKCQpQDlsfSF95Z6QxqgDnqWxXMrlY=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-fsdevel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1021576464;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Tue, 01 Dec 2026 02:14:42 +0000 (UTC)
+Date: Mon, 30 Nov 2026 21:14:41 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com, 
+	James.Bottomley@hansenpartnership.com, mkp@kernel.org, frederic@kernel.org, bigeasy@linutronix.de, 
+	gmaglione@redhat.com, vgoyal@redhat.com, stefanha@redhat.com, miklos@szeredi.hu
+Cc: dwagner@suse.de, eperezma@redhat.com, tom.leiming@gmail.com, 
+	ionut.nechita@windriver.com, corbet@lwn.net, vincent.guittot@linaro.org, mingo@redhat.com, 
+	peterz@infradead.org, radu@rendec.net, akpm@linux-foundation.org, steve@abita.co, 
+	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com, 
+	nick.lange@gmail.com, marco.crivellari@suse.com, rishil1999@outlook.com, 
+	linux-doc@vger.kernel.org, linux-block@vger.kernel.org, linux-scsi@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v18 6/9] virtio-fs: honour isolcpus=managed_irq in queue
+ mapping
+Message-ID: <b2hkyu4rpiu5fbfj5tszdgoe47ftctf3r7ofw3tfue7ryzs2bw@zcethwiccnih>
+References: <20261130212830.373057-1-atomlin@atomlin.com>
+ <20261130230343.377682-1-atomlin@atomlin.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -57,150 +69,45 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261130230343.377682-1-atomlin@atomlin.com>
 
-On Mon, 30 Nov 2026 10:17:03 -0800 Carol L Soto <csoto@nvidia.com> wrote:
-
-> When a filesystem block is smaller than a folio, a write that ends
-> before the last block of a new folio leaves the folio partially
-> uptodate. The write marks its own blocks uptodate and leaves PG_uptodate
-> clear. With 64 KiB pages and 4 KiB blocks, a 1280-byte write to a new
-> file is such a write.
-
-So the write which makes all blocks which are inside EOF uptodate
-doesn't bring the whole folio uptodate because the parts which are
-outside EOF haven't been zeroed?
-
-> A read of that folio takes the folio lock and checks the blocks in the
-> range that the caller asked for. If one of those blocks is not uptodate,
-> the read calls ->read_folio(), which brings the whole folio uptodate.
-> If, on the other hand, all of those blocks are uptodate, then the read
-> copies its data and leaves PG_uptodate clear.
-
-But does that read zero out the outside-EOF page contents?  Seems not.
-
-> For the 1280-byte file, an
-> 8 KiB request is the first case and a 1280-byte request is the second.
+On Mon, Nov 30, 2026 at 06:03:37PM -0500, Aaron Tomlin wrote:
+> Since commit df28040c7f24 ("virtio_fs: store actual queue index in
+> mq_map"), fs->mq_map is zero-initialised to 0 (VQ_HIPRIO, the
+> forget-only virtqueue) while virtio_fs_map_queues() populates entries
+> only for CPUs in get_vq_affinity(). When isolcpus=managed_irq restricts
+> managed interrupt affinity to housekeeping CPUs, isolated CPUs remain at
+> VQ_HIPRIO; requests submitted from them are treated as forget objects by
+> virtio_fs_hiprio_done_work() and freed via kfree() without calling
+> fuse_request_end(), corrupting slab state and hanging the caller.
 > 
-> A reader whose requests are all in the second case never brings the
-> folio uptodate, so every one of its reads takes the folio lock.
-> Concurrent readers of a small, newly written file therefore end up being
-> serialized on the folio lock.
+> Cap fs->num_request_queues to the HK_TYPE_MANAGED_IRQ housekeeping CPU
+> count when enabled (or num_possible_cpus() otherwise), use
+> group_mask_cpus_evenly() in the software fallback path, and spread any
+> unmapped possible CPUs across active request queues so every possible
+> CPU maps to a valid VQ_REQUEST queue.
 > 
-> Fix this by making a blocking read bring the folio uptodate in the
-> second case as well. If every block of the folio below EOF is uptodate,
-> the read calls ->read_folio(), as in the first case. The call does not
-> issue any I/O for the blocks below EOF, because they are already
-> uptodate. The filesystem zeroes each block beyond EOF,
+> Acked-by: Frederic Weisbecker <frederic@kernel.org>
+> Acked-by: Marco Crivellari <marco.crivellari@suse.com>
+> Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+> ---
+>  fs/fuse/virtio_fs.c | 99 ++++++++++++++++++++++++++++++++++-----------
+>  1 file changed, 76 insertions(+), 23 deletions(-)
 
-ah, there it is.
+Hi German, Vivek, Stefan, Miklos,
 
-> or reads a block
-> that holds fsverity metadata, and sets PG_uptodate. Every later read
-> then finds PG_uptodate set, so it does not take the folio lock.
-> 
-> The read path calls ->read_folio() and does not zero the folio itself,
-> because only the filesystem knows whether a block beyond EOF is zero.
-> The filesystem also keeps an uptodate state for each block, and iomap
-> requires that state to agree with PG_uptodate.
-> 
-> A read with IOCB_NOWAIT, IOCB_NOIO or IOCB_WAITQ set is not allowed to
-> start I/O and wait for it to complete. A ->read_folio() call may do
-> both, so the read path never makes that call for such a read. The fix
-> keeps that rule, so such a read still takes the folio lock, as before.
-> 
-> The fix provides a 4.32x speed-up for the test case, which runs 48 nginx
-> workers on one 1280-byte file. The test ran on v7.4-rc1, on arm64 with
-> 64 KiB pages and ext4 with 4 KiB blocks: three nginx instances of 16
-> workers each served the file over HTTPS to 16 wrk threads per instance.
-> Each figure is the median of three 90-second runs, in million requests
-> per second:
-> 
->     How the file was created                Before    After
->     1280-byte write                          1.255    5.417
->     1280-byte write, fsync, FADV_DONTNEED    5.041    5.169
->     64 KiB write, truncate to 1280 bytes     5.369    4.949
-> 
-> In the last two rows, the reads never find a partially uptodate folio,
-> so the fix does not apply.
+Sashiko AI [1] suggested that the "Fixes:" tag should be applied for commit
+df28040c7f24 ("virtio_fs: store actual queue index in mq_map").
 
-OK.  Seems a rare case - is any real workload known to be affected?
+If you feel the above and stable backport are appropriate, could these tags
+be folded in when applying or would you prefer that I send a v19 with them
+included?
 
-> --- a/mm/filemap.c
-> +++ b/mm/filemap.c
-> @@ -2535,8 +2535,10 @@ static int filemap_read_folio(struct file *file, filler_t filler,
->  
->  static bool filemap_range_uptodate(struct address_space *mapping,
->  		loff_t pos, size_t count, struct folio *folio,
-> -		bool need_uptodate)
-> +		bool need_uptodate, bool can_read)
->  {
-> +	loff_t isize;
-> +
->  	if (folio_test_uptodate(folio))
->  		return true;
->  	/* pipes can't handle partially uptodate pages */
-> @@ -2557,6 +2559,18 @@ static bool filemap_range_uptodate(struct address_space *mapping,
->  	if (pos == 0 && count >= folio_size(folio))
->  		return false;
->  
-> +	/*
-> +	 * If only blocks beyond i_size are not uptodate, have a caller that can
-> +	 * read the folio bring it uptodate, so that later reads do not have to
-> +	 * take the lock.
-> +	 */
+[1]: https://lore.kernel.org/all/sashiko-outbox-242218@kernel.org/
 
-"a caller that can read the folio" is a head-scratcher.  How about 
-
-/*
- * If all blocks below i_size are uptodate, complete the folio now
- * so later reads need not take the folio lock.
- */
-
-> +	isize = i_size_read(mapping->host);
-> +	if (can_read && isize > folio_pos(folio) &&
-> +	    isize < folio_next_pos(folio) &&
-> +	    mapping->a_ops->is_partially_uptodate(folio, 0,
-> +						  isize - folio_pos(folio)))
-> +		return false;
-> +
->  	return mapping->a_ops->is_partially_uptodate(folio, pos, count);
->  }
->  
-> @@ -2564,6 +2578,8 @@ static int filemap_update_page(struct kiocb *iocb,
->  		struct address_space *mapping, size_t count,
->  		struct folio *folio, bool need_uptodate)
->  {
-> +	bool can_read = !(iocb->ki_flags &
-> +			  (IOCB_NOIO | IOCB_NOWAIT | IOCB_WAITQ));
->  	int error;
-
-nit: 
-
-	bool can_read;
-	int error;
-
-	can_read = !(iocb->ki_flags & (IOCB_NOIO | IOCB_NOWAIT | IOCB_WAITQ));
-
-avoids the 80-col party tricks and creates a convenient place for adding
-an explanatory comment (not that I think one is needed in this case).
-
->  	if (iocb->ki_flags & IOCB_NOWAIT) {
-> @@ -2597,11 +2613,11 @@ static int filemap_update_page(struct kiocb *iocb,
->  
->  	error = 0;
->  	if (filemap_range_uptodate(mapping, iocb->ki_pos, count, folio,
-> -				   need_uptodate))
-> +				   need_uptodate, can_read))
->  		goto unlock;
->  
->  	error = -EAGAIN;
-> -	if (iocb->ki_flags & (IOCB_NOIO | IOCB_NOWAIT | IOCB_WAITQ))
-> +	if (!can_read)
->  		goto unlock;
->  
->  	error = filemap_read_folio(iocb->ki_filp, mapping->a_ops->read_folio,
-> -- 
-> 2.56.1
+Kind regards,
+-- 
+Aaron Tomlin
