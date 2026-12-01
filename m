@@ -1,227 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141372;
-	b=A/w6guHEd9WR/cBKK8lYr41nqEXbZtFBcK6yQYVaqlbbdK0caVTKzpb7b8LV3RLCPJ71
-	 NcVmf3LuZmmetfSh3qjmRMR3/dwZg7JOFVjOU60b8KcamGjB3UAjpK7lQj3aJerlTI4DC
-	 +Z6C4dhDdknSf1t4lg+jG3kiIqn10FJMJyzE7FCiUfVUWWXi2ZfcSk9HXAFXqwQvlo1Mx
-	 kcyj8GMex/SgnrR5lscEgw0okd8LFcToOHi209eGnmBe5ZtSEhJxK9Cmrv4OI8f+jZXTZ
-	 j19KnLEc/EBaoAJAf2tv4b3Qz/+WqIy+8/H1a2SgRSTJA9CAMGZAyW5JD1iclYAHwhQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141372;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MMOd9xb92tLoxvL6HAjaXaVJp7PZ8PX3kLDNd7KmqKc=;
-	b=dJ5UJk+ec26mjJxtGZAz6D0fdkkWHLGEi4ao5DmSJ0eLu5dkMtJAfYagATwmP4SbKlrW
-	 1dw6wQhCPzRAjVS6MGWB2Apk8ooyI+RAjPVhjXNbioj+V4hj8YCPJmppV0uETYhn7TWv3
-	 Ap2NdQ7PxjudlR3I3WVZEiAz3R4LlP4WllgdSWkDHavMaSnh3O1qVv2sp8B5TSmPa3FHS
-	 EP6kRlZ8A6lfAvzFjhn90LU9Z2zOo3h7CmQ1NLw5Ubzqn2o7GNc9+ib7mXfGlLC0ihn9U
-	 eBAgEncuuGh/OxfVIJVUKMY+9v3lHnQttNF+e6BjK//yxGM1n+jYT1i7hJx8v6PoEtQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cs.cmu.edu;
-	spf=pass smtp.mailfrom=andrew.cmu.edu;
-	dkim=pass header.d=cs.cmu.edu header.i=@cs.cmu.edu header.a=rsa-sha256 header.s=google-2021 header.b="HdzInz/M";
-	arc=none smtp.remote-ip=209.85.222.177
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796141542;
+	b=XP2HwB7Ikh08iTZ4egbPxCPi5+05mf0IaFu2Ew259DpTP8FlAOj+72F80TXB8x/IpSPL
+	 uuWznfFMDmavwIiWlRJE2UgHVofYLlfgXYqPKT/e3kLPj+q0eSCatkmWsj/VnOJbDpYsU
+	 AXM6vry2Adfvmb+YmXK2pcQvVS2NVwXTYJVlhHot0jNwJTrnItFfjFfNJQKL9MhjWezq8
+	 QzFQEbGGSdr33jmP4lWyVYeJWP/tdxVLOt+FqMN2BAAC3hTGYlO7V5AyZfntZ2CDhuYkb
+	 4vZf6IoZ6gmpsFeEfRKObOoWNI0fAa56wH5Ospx0P33zsu2QvjiW//5DBpYVFoNhsBw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141542;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LANClyG8I9ykflJKHoFLgr24YRDvvlFgEKkSnEtc38M=;
+	b=AlK9mU18h64oDDVsLZamFc+bKCBXaeFro4+0+5uXomcRjO3lSxB8mx+JngH2TfcIky/g
+	 tLQ5x3xxQ9nb+IqZH3P9TkSup0bSw+1EpBxdHOGe4DqYcRFRWnxjSg/i78hGeE7EPrgM0
+	 s07JH+aor3bVBFxQklo56LxX92e4Q6ew/js1z+jsttgBeJ8cilVIrTCXXX5ZyYcDSk6km
+	 3te3SBUn6laaJ40oPMMN1vDPXOl9/z/avA2MSmiqk8HJUKKwsupuwvk9TgGLD7PJdVXlx
+	 2UUVO+5PAyOCplEJKDZ1VNrfwj6IfnAFT6QnNbUWERbqb4wpJBv2B1Sy9lqTZ2Rj3Rw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwKTbu2x;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B827A606A31A;
+	Tue,  1 Dec 2026 16:12:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwKTbu2x
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796141542;
+	b=PwRAscBE6r8KTFmXYlA7wtdf+8BPFRt4ALG8Y/iOfZHZT/J4aA+0IzRkrdShlNqf6fba
+	 3a9D9A8tEouD2A8lQRRyUjPiDDugn9RrKvxX1/R5buQg5xMFH+YqDUhkkKCIzzz8yelxX
+	 QCYYMsFYkdPkScUQ7HFCqdIOvYee1wSiaifG/gxDJKxzE9LVok5w70SxiQJBJlSU0wmNU
+	 Ft4aozhcuDgrj5vGo696YlfX6RArh7jRAE9D7vOVniewnTCeBtQKpVLjpmwemblCj4etJ
+	 D8QP8u/jEuCu1/BUxUo4J6UB6g8D1Fqg9Yo7CpuxwixKHwXDJApvnI9dJbgMQExhIjQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796141542;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LANClyG8I9ykflJKHoFLgr24YRDvvlFgEKkSnEtc38M=;
+	b=bD/erm60haZ6rJ9s18uFrF1GweH/1Hip9qsfsQt4eAhYpFWDCQiBkWLa5YX20vWC/7n+
+	 fZu/4K7qnCtCEpj6gZaStL38qDbsDZUP5f1GhUJ/5dm1ssluF0WOWWvOzDp86kA5ooxaR
+	 gZBgN62bZWMJhgPIkW6T3kyuVSfceULYRV+8Ogt6jpGakF2JgZzk/YyngLKK/llIDkxU9
+	 7RMtCKwkVvwd285gDZQGp0ioFFTS9TNDhwKQQ2eVwxpfouhmsX52XtFRy8DhTwvgDby9T
+	 9y8Wk7HD0p0bJWr4zxqL69xgfG5VxfiAQetqMkPF3wm3K3UObL6z7Q64BFCRpghlHvA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D96606A322
-	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 16:09:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4D96606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.cmu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrew.cmu.edu
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cs.cmu.edu header.i=@cs.cmu.edu header.a=rsa-sha256 header.s=google-2021 header.b=HdzInz/M
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-93f2f2edb19so985006585a.0
-        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 08:09:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cs.cmu.edu; s=google-2021; t=1796141369; x=1796746169; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MMOd9xb92tLoxvL6HAjaXaVJp7PZ8PX3kLDNd7KmqKc=;
-        b=HdzInz/M8T6drG1Y3AxHPVeue+JSWJeKUg9xuUCU4KBWt0smboarftEfPXaB/PYbyT
-         6+hkWVIKj+B2ioUttITnMN5Xh+WePmLvRqYSyN0vMRHlfucpps7thxJNqPDDNZGgD3ys
-         m7R2J63RlErey4xkS8tjoW8TpWPmIE5XHR+Pc7wnSBE43HxllgFDYe0TMUtw4uptq6Zm
-         +DaBcBhPTcRKhntoC0F8qyCgjbGkBHg4CJwr2napRSHWVNMutkGffOXK2BvpskY+DxSS
-         TwwJ6H0IKEegbrTDLqmbDfAUKHtCt/6k4oFF8eq5lC1feYXfm8tO7MxATiOc+1eYpO9s
-         Ao8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141369; x=1796746169;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=MMOd9xb92tLoxvL6HAjaXaVJp7PZ8PX3kLDNd7KmqKc=;
-        b=zHK4lOdf+e9KxE+5Rczlm/WgisbTlqkC4p7DbNOLomopfCg6ahi9ukwLKKH8IZY1XJ
-         lhGXmhnwCUF1vJFBkstvs3KfogqP97PKVW+WG7rwc3CYUGPuC1yTca8Cootk76cU1GUf
-         JNgUQofGOV2Y6qlbtkODkY3l1JmnhV+IHXz13cPgRDCDqMUGM5qAqwDTbCyX2DBzoxRB
-         B6hpjWFh5ycZUYU+uFTAvTdAJMddDPqiMAh3or5mxng8AmqH+2X8jVyCU/hwHBM7ne8m
-         Qs96VvNAFe7nH/EletQiZUJUd324J8UP64KLZJEKB8zUuznBvfMyw57jfGcGG7t7bE/x
-         ihAA==
-X-Forwarded-Encrypted: i=1; AL+hErHKpz5PN7MUxXEL37FHa4DRvcwNoB2bOqKJti79BJmj40QKBC8wN4ykxrE67Es0+uiAUVCMgrz4upPjX11I@vger.kernel.org
-X-Gm-Message-State: APuU4Z+VV0zOVe1NZ/31hFcmNJ0OKnNL3F2uVes//g8WvxbckCfxMMHn
-	MdDgIxopc4mEi0gf9bSuNXtfsLmYUMkMHS/3zOVZHeY9bsZTrFm6UyYQhMynsdOyhQ==
-X-Gm-Gg: AZFdTZfrFfNburZtChTOzs3K7DbJ22b4aST5QDJ91ADjjn4TlaU7zJXkN5KrLP8sGqg
-	kgWaffdp6TedBzm4ThlWB4PoiieziQJ38NQH/5zgXVUt2ZDFyr9q7z3p/QPmmZh/6i1H03wrkU4
-	+VSFXxVgTEPQ12/6FwrlVDc9sGzdcU/Eq1Cul5BGEEalhOwwlqATbI/YMOR6Qq6323IuH7UBCUE
-	LIhgUpfpeuN+Z8R0qAeGKJd4Bzc8NNsa+J+ZTUdIlvNj/8wMJnRWtQLOMbvm+OQaujFPwl/ybK6
-	PmVNjLvm5UKszrlvuWz5e+QngfnTWrSsbeVhYK+7Nf45uu4cIU3kcUiRo5nSqO+1MXZFf8hMQdA
-	luO+UUedBIL2WHvYaeOHdVPhTRZMWyjt+d+sHC7FluWATbohvtqtplIzwr0V7824uuzBDaTIyXl
-	7Mvv8ppJX9v0Sp/b44uvEAJPBMsdk/WCJck0jSYnZDoo6yDVTjdjQoocfvjGxsPzcZ8fwyCKhbi
-	+uoixm1WiTVoLnKXPuWk8BcA5/ek/4Gz4QSCsKneCCfNxOkOM8+oNX1RVrm7gW2XMTYAonEyJSw
-	u8vDlUd7/Rctj++lH8MI+dMkPsRXMCHt96C6FCF4n9JPWFRt
-X-Received: by 2002:a05:620a:46a3:b0:93e:84e5:3c66 with SMTP id af79cd13be357-949bab0e65fmr7451719985a.40.1796141368393;
-        Tue, 01 Dec 2026 08:09:28 -0800 (PST)
-Received: from cs.cmu.edu (tempest.elijah.cs.cmu.edu. [128.2.210.10])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb41c105sm2887919985a.39.2026.12.01.08.09.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:09:27 -0800 (PST)
-Date: Tue, 1 Dec 2026 11:09:17 -0500
-From: Jan Harkes <jaharkes@cs.cmu.edu>
-To: Konstantin Adzer <info@massivetech.ru>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Dan Williams <djbw@kernel.org>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Eric Van Hensbergen <ericvh@kernel.org>,
-	Latchesar Ionkov <lucho@ionkov.net>,
-	Dominique Martinet <asmadeus@codewreck.org>,
-	Christian Schoenebeck <linux_oss@crudebyte.com>,
-	David Sterba <dsterba@suse.com>,
-	David Howells <dhowells@redhat.com>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Luis de Bethencourt <luisbg@kernel.org>,
-	Salah Triki <salah.triki@gmail.com>, Chris Mason <mason@kernel.org>,
-	Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	Nicolas Pitre <nico@fluxnic.net>, Tyler Hicks <code@tyhicks.com>,
-	Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
-	Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>,
-	Sandeep Dhavale <dhavale@google.com>,
-	Hongbo Li <hongbohbli@tencent.com>,
-	Chunhai Guo <guochunhai@vivo.com>, Jan Kara <jack@suse.cz>,
-	Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Andreas Gruenbacher <agruenba@redhat.com>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Yangtao Li <frank.li@vivo.com>, Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Dave Kleikamp <shaggy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Heming Zhao <heming.zhao@suse.com>,
-	Mike Marshall <hubcap@omnibond.com>,
-	Martin Brandenburg <martin@omnibond.com>,
-	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Phillip Lougher <phillip@squashfs.org.uk>,
-	Zhihao Cheng <chengzhihao1@huawei.com>,
-	Jori Koolstra <jkoolstra@xs4all.nl>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Naohiro Aota <naohiro.aota@wdc.com>,
-	Johannes Thumshirn <jth@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/3] fs: return ERR_PTR() from iget_locked() and friends
-Message-ID: <20261201160025.lhxmopbtoo25pjil@cs.cmu.edu>
-Mail-Followup-To: Konstantin Adzer <info@massivetech.ru>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Dan Williams <djbw@kernel.org>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Eric Van Hensbergen <ericvh@kernel.org>,
-	Latchesar Ionkov <lucho@ionkov.net>,
-	Dominique Martinet <asmadeus@codewreck.org>,
-	Christian Schoenebeck <linux_oss@crudebyte.com>,
-	David Sterba <dsterba@suse.com>,
-	David Howells <dhowells@redhat.com>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Luis de Bethencourt <luisbg@kernel.org>,
-	Salah Triki <salah.triki@gmail.com>, Chris Mason <mason@kernel.org>,
-	Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	Nicolas Pitre <nico@fluxnic.net>, Tyler Hicks <code@tyhicks.com>,
-	Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
-	Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>,
-	Sandeep Dhavale <dhavale@google.com>,
-	Hongbo Li <hongbohbli@tencent.com>,
-	Chunhai Guo <guochunhai@vivo.com>, Jan Kara <jack@suse.cz>,
-	Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Andreas Gruenbacher <agruenba@redhat.com>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Yangtao Li <frank.li@vivo.com>, Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Dave Kleikamp <shaggy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Heming Zhao <heming.zhao@suse.com>,
-	Mike Marshall <hubcap@omnibond.com>,
-	Martin Brandenburg <martin@omnibond.com>,
-	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Phillip Lougher <phillip@squashfs.org.uk>,
-	Zhihao Cheng <chengzhihao1@huawei.com>,
-	Jori Koolstra <jkoolstra@xs4all.nl>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Naohiro Aota <naohiro.aota@wdc.com>,
-	Johannes Thumshirn <jth@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <cover.1796132090.git.info@massivetech.ru>
+	by smtp.kernel.org (Postfix) with ESMTPS id EE6AF1F000C1;
+	Tue,  1 Dec 2026 16:12:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796141542;
+	bh=LANClyG8I9ykflJKHoFLgr24YRDvvlFgEKkSnEtc38M=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=DwKTbu2x7JDwcxeHvZ0aQHlinwl6CisET7vR2jEVsbR+akt6Zkn+D5W4cArhVjiNI
+	 zKb576mGWTv/83/15kXvAY1FpO5qDMqQ9grHbUhlHLCGLTMBiIhNuj+R9a/8Tv5A5f
+	 iQctiCBL+Ey2yFBhlrMkleHTQztZ/HF6xX0ReeIXzQhB/2ALs5tO/j1GNaSV5KMUOW
+	 QENZ1nNkcIH9HvKPeDoMW0FDEFVXWKMgbiMJdeP7HggoJydUSiMT46vJ4+dmYToSR5
+	 YB/RuPlmY00stP1QoN1q4uSOnbVwY16DMCOl2oMKTkpkhmPghzkpP047u1vJbhABc3
+	 oOqR6RgBV5ZqA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 761824EE9A;
+	Tue,  1 Dec 2026 16:12:19 +0000 (UTC)
+From: Justin Oberdorf via B4 Relay <devnull+joberdorf.ddn.com@kernel.org>
+Date: Tue, 01 Dec 2026 11:12:18 -0500
+Subject: [PATCH] fuse: io-uring: end the request of a pending send on abort
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -231,28 +82,282 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796132090.git.info@massivetech.ru>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-fuse-uring-abort-pending-send-v1-1-3386615f48c3@ddn.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTsJ7aKxXsW4gPYHx0UhM9SYE
+ O5u0dXLt3k7GVRgdOt2UrzFZCkN7tJReg5lBktuJt/74HzveKoGripl5mFcdOMVJZ+yVs4pRBc
+ RryEnao9VMcnn978//rY6vpC2c0rH8QX+dy6VgQAAAA==
+X-Change-ID: 20261201-fuse-uring-abort-pending-send-dc6919e986dc
+To: Bernd Schubert <bernd@bsbernd.com>, 
+ Joanne Koong <joannelkoong@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
+ Pavel Begunkov <asml.silence@gmail.com>, Luis Henriques <luis@igalia.com>
+Cc: Miklos Szeredi <mszeredi@redhat.com>, 
+ Bernd Schubert <bschubert@ddn.com>, fuse-devel@lists.linux.dev, 
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Justin Oberdorf <joberdorf@ddn.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141539; l=9850;
+ i=joberdorf@ddn.com; s=20261201; h=from:subject:message-id;
+ bh=M0Zf7jdrGNwDkIzMSPBXrsgRtCgPBfzP8SWSXlkW5y0=;
+ b=dGUslD4AU4wgRne44s76K1f2HPSeIISaoGlkn0W3mNTbL+9v7LhZ+AMcRoHGQ2aPuszo+0ZMv
+ Cl8s/7TSKlWDZQAujtf0WdtXV3dAHf1p4Gg5FR0+kP4zTqRodAe/pYC
+X-Developer-Key: i=joberdorf@ddn.com; a=ed25519;
+ pk=OHc7Su6VhkuLCfrOiCyRlRtlCwAhd27REBDw2juhdE0=
+X-Endpoint-Received: by B4 Relay for joberdorf@ddn.com/20261201 with
+ auth_id=1713
+X-Original-From: Justin Oberdorf <joberdorf@ddn.com>
+Reply-To: joberdorf@ddn.com
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 04:34:50PM +0300, Konstantin Adzer wrote:
-> iget_locked(), iget5_locked(), iget5_locked_rcu() and inode_insert5()
-> return NULL for a failed allocation and also for an inode under
-> creation, which find_inode() and find_inode_fast() report as -ESTALE.
-> Callers read NULL as -ENOMEM. As reported in [1], open_by_handle_at() on
-> ext4 then fails with ENOMEM, and nfsd returns a jukebox/DELAY error, for
-> the handle of a deleted inode whose number is being reused. Following
-> the discussion in [2], this series makes the helpers return ERR_PTR().
-> 
-> Patches 1 and 2 make fuse_iget() and hfs_iget() return ERR_PTR(), so
-> that patch 3 can convert the four helpers and all their callers at once.
+From: Justin Oberdorf <joberdorf@ddn.com>
 
-(I had to remove a bunch of addresses from the CC list because Google
-was not allowing me to send my response to 'too many recipients'. sorry
-to anyone who got excluded)
+When a request is queued through io-uring and a ring entry is available,
+fuse_uring_queue_fuse_req() (and fuse_uring_queue_bq_req()) assigns the
+request to the entry and dispatches the send as task work in the server's
+task (fuse_uring_dispatch_ent -> io_uring_cmd_complete_in_task). Until that
+task work runs, the entry sits on ent_w_req_queue and the request is on no
+list at all (fuse_uring_add_req_to_ring_ent() detaches it; it is hashed
+into fpq->processing only by fuse_uring_send()).
 
-I don't like this change because this is an API used by external file
-system modules and they are expecting a NULL instead of an ERR_PTR.
+A stopped server never runs that task work: SIGSTOP, a frozen cgroup, a
+debugger. That is exactly the server the request timeout is there for, and
+fuse_uring_request_expired() does see the entry (ent_list_request_expired()
+on ent_w_req_queue) and aborts the connection. But the abort ends nothing
+for it: fuse_uring_abort_end_requests() ends only fuse_req_queue and
+fuse_uring_teardown_entries() handles only ent_in_userspace and
+ent_avail_queue. The caller stays in request_wait_answer() until the server
+is continued or killed, and fuse_uring_async_stop_queues() logs
+" ent-req-queue ... state=3" every 50 ms meanwhile. An idle server has
+every entry available, so this is the common shape of a frozen server, and
+the request timeout is ineffective for it. With FUSE_HAS_SYNCFS the caller
+is sync(2): one stopped server pins every host-wide sync in D state. The
+classic /dev/fuse transport leaves such a request on fiq->pending, which
+the abort ends.
 
-Jan
+Reproducer, with libfuse 3.18's example/passthrough_ll (its io-uring
+queues run in the multi-threaded loop) and the timeout from the sysctl, so
+no server option is involved:
+
+  echo 10 > /proc/sys/fs/fuse/default_request_timeout
+  passthrough_ll -f -o io_uring -o source=/some/dir /mnt/x &
+  cat /mnt/x/file          # the ring serves
+  kill -STOP $!
+  stat /mnt/x/file         # from another shell
+
+v7.4-rc5: the stat hangs; from 5 s after the abort the kernel logs
+" ent-req-queue ring=... state=3" every 50 ms; kill -CONT (or -KILL)
+frees it - 45 s later in the run traced here. ftrace of that run:
+fuse_uring_queue_fuse_req from stat on CPU 5, fuse_chan_abort from the
+timeout work 15 s later, and the queue-5 thread's
+fuse_uring_send_in_task only after SIGCONT. With this patch the stat
+returns ECONNABORTED 15 s after it was issued (the timeout plus one check
+period), the server still stopped. Our own server, which negotiates the
+timeout at INIT, showed the same with sync(2) as the caller.
+
+Fix it in two halves that hand the entry over under the queue lock:
+
+ - Entries dispatched to task work get a state of their own,
+   FRRS_FUSE_REQ_PENDING_SEND, set under the queue lock by the two
+   dispatching paths. The synchronous send in
+   fuse_uring_get_next_fuse_req() keeps FRRS_FUSE_REQ: it copies at once in
+   the server's own syscall.
+
+ - fuse_uring_abort_end_requests() detaches and ends the requests of every
+   FRRS_FUSE_REQ_PENDING_SEND entry (fuse_dev_end_requests(), as for
+   fuse_req_queue). The entries stay for their task work.
+
+ - fuse_uring_send_in_task() takes the queue lock first: on a live queue it
+   claims the entry (state FRRS_FUSE_REQ) and proceeds as before; on a
+   stopped queue, or on cancel, it releases the entry the way the cancel
+   branch did, ending the request only if the abort has not.
+
+ent_list_request_expired() tolerates an entry whose request the abort took
+(a concurrent fusectl abort can race the timeout check there).
+
+The entry's cmd still completes only when its task work runs, so
+fuse_uring_wait_stopped_queues() keeps its semantics: killing the stopped
+server is what releases the ring, as before.
+
+Fixes: c2c9af9a0b13 ("fuse: Allow to queue fg requests through io-uring")
+Cc: stable@vger.kernel.org
+Signed-off-by: Justin Oberdorf <joberdorf@ddn.com>
+---
+Single patch; the description is in the commit message.
+---
+ fs/fuse/dev_uring.c   | 89 ++++++++++++++++++++++++++++++++++++++++++---------
+ fs/fuse/dev_uring_i.h |  6 ++++
+ 2 files changed, 80 insertions(+), 15 deletions(-)
+
+diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
+index 460776cd69cd..874ea0c2a561 100644
+--- a/fs/fuse/dev_uring.c
++++ b/fs/fuse/dev_uring.c
+@@ -194,6 +194,40 @@ static void fuse_uring_abort_end_queue_requests(struct fuse_ring_queue *queue)
+ 	fuse_dev_end_requests(&req_list);
+ }
+ 
++/*
++ * End the requests of entries whose send is still pending as task work in
++ * the server's task (fuse_uring_dispatch_ent). That task work does not run
++ * while the server is stopped (SIGSTOP, a frozen cgroup) - exactly the case
++ * the request timeout aborts the connection for - and nothing else would end
++ * these requests: they are on no list, only reachable through their entry.
++ * The entries stay for their task work, which finds the queue stopped and
++ * releases them (fuse_uring_send_in_task).
++ */
++static void fuse_uring_abort_end_pending_send_requests(struct fuse_ring_queue *queue)
++{
++	struct fuse_ring_ent *ent;
++	struct fuse_req *req;
++	LIST_HEAD(req_list);
++
++	spin_lock(&queue->lock);
++	list_for_each_entry(ent, &queue->ent_w_req_queue, list) {
++		if (ent->state != FRRS_FUSE_REQ_PENDING_SEND)
++			continue;
++
++		req = ent->fuse_req;
++		if (WARN_ON_ONCE(!req))
++			continue;
++
++		ent->fuse_req = NULL;
++		/* detached since fuse_uring_add_req_to_ring_ent() */
++		list_add_tail(&req->list, &req_list);
++	}
++	spin_unlock(&queue->lock);
++
++	/* must not hold queue lock to avoid order issues with fi->lock */
++	fuse_dev_end_requests(&req_list);
++}
++
+ void fuse_uring_abort_end_requests(struct fuse_ring *ring)
+ {
+ 	int qid;
+@@ -213,6 +247,7 @@ void fuse_uring_abort_end_requests(struct fuse_ring *ring)
+ 		spin_unlock(&fch->bg_lock);
+ 		spin_unlock(&queue->lock);
+ 		fuse_uring_abort_end_queue_requests(queue);
++		fuse_uring_abort_end_pending_send_requests(queue);
+ 	}
+ }
+ 
+@@ -225,7 +260,10 @@ static bool ent_list_request_expired(struct fuse_chan *fch, struct list_head *li
+ 	if (!ent)
+ 		return false;
+ 
++	/* NULL once an abort ended the request of a pending send */
+ 	req = ent->fuse_req;
++	if (!req)
++		return false;
+ 
+ 	return time_is_before_jiffies(req->create_time +
+ 				      fch->timeout.req_timeout);
+@@ -1745,9 +1783,19 @@ static void fuse_uring_send_in_task(struct io_tw_req tw_req, io_tw_token_t tw)
+ 	struct io_uring_cmd *cmd = io_uring_cmd_from_tw(tw_req);
+ 	struct fuse_ring_ent *ent = uring_cmd_to_ring_ent(cmd);
+ 	struct fuse_ring_queue *queue = ent->queue;
++	struct fuse_req *req;
+ 	int err;
+ 
+-	if (!tw.cancel) {
++	spin_lock(&queue->lock);
++	WARN_ON_ONCE(ent->state != FRRS_FUSE_REQ_PENDING_SEND);
++	if (!tw.cancel && !queue->stopped) {
++		/*
++		 * Claim the entry: from here on an abort leaves it and its
++		 * request to this path (fuse_uring_abort_end_pending_send_requests).
++		 */
++		ent->state = FRRS_FUSE_REQ;
++		spin_unlock(&queue->lock);
++
+ 		err = fuse_uring_prepare_send(ent, ent->fuse_req, issue_flags);
+ 		if (err) {
+ 			if (!fuse_uring_get_next_fuse_req(ent, queue,
+@@ -1756,21 +1804,28 @@ static void fuse_uring_send_in_task(struct io_tw_req tw_req, io_tw_token_t tw)
+ 			err = 0;
+ 		}
+ 		fuse_uring_send(ent, cmd, err, issue_flags);
+-	} else {
+-		err = -ECANCELED;
+-
+-		spin_lock(&queue->lock);
+-		list_del_init(&ent->list);
+-		fuse_uring_recycle_buffer(ent);
+-		spin_unlock(&queue->lock);
+-
+-		io_uring_cmd_done(cmd, err, issue_flags);
+-
+-		fuse_uring_req_end(ent, ent->fuse_req, err, issue_flags);
+-		kfree(ent);
+-		if (atomic_dec_and_test(&queue->ring->queue_refs))
+-			wake_up_all(&queue->ring->stop_waitq);
++		return;
+ 	}
++
++	/*
++	 * The task is dying (cancel) or the connection got aborted before the
++	 * send ran: release the entry. The abort may have ended the request
++	 * already (fuse_req is NULL then); end it here otherwise.
++	 */
++	err = tw.cancel ? -ECANCELED : -ENOTCONN;
++	req = ent->fuse_req;
++	list_del_init(&ent->list);
++	fuse_uring_recycle_buffer(ent);
++	spin_unlock(&queue->lock);
++
++	io_uring_cmd_done(cmd, err, issue_flags);
++
++	if (req)
++		fuse_uring_req_end(ent, req, tw.cancel ? err : -ECONNABORTED,
++				   issue_flags);
++	kfree(ent);
++	if (atomic_dec_and_test(&queue->ring->queue_refs))
++		wake_up_all(&queue->ring->stop_waitq);
+ }
+ 
+ static struct fuse_ring_queue *fuse_uring_task_to_queue(struct fuse_ring *ring)
+@@ -1831,6 +1886,8 @@ void fuse_uring_queue_fuse_req(struct fuse_iqueue *fiq, struct fuse_req *req)
+ 	}
+ 
+ 	fuse_uring_add_req_to_ring_ent(ent, req);
++	/* sent by the server's task work; an abort before that ends the req */
++	ent->state = FRRS_FUSE_REQ_PENDING_SEND;
+ 	spin_unlock(&queue->lock);
+ 	fuse_uring_dispatch_ent(ent);
+ 	return;
+@@ -1882,6 +1939,8 @@ bool fuse_uring_queue_bq_req(struct fuse_req *req)
+ 				       list);
+ 	if (ent && req && !fuse_uring_prep_buffer(ent, req)) {
+ 		fuse_uring_add_req_to_ring_ent(ent, req);
++		/* sent by the server's task work; an abort before that ends the req */
++		ent->state = FRRS_FUSE_REQ_PENDING_SEND;
+ 		spin_unlock(&queue->lock);
+ 		fuse_uring_dispatch_ent(ent);
+ 	} else {
+diff --git a/fs/fuse/dev_uring_i.h b/fs/fuse/dev_uring_i.h
+index 263d0f8b9714..95c182d5087b 100644
+--- a/fs/fuse/dev_uring_i.h
++++ b/fs/fuse/dev_uring_i.h
+@@ -28,6 +28,12 @@ enum fuse_ring_req_state {
+ 	/* The ring entry got assigned a fuse req */
+ 	FRRS_FUSE_REQ,
+ 
++	/*
++	 * The ring entry got assigned a fuse req and the send is pending as
++	 * task work in the server's task (fuse_uring_dispatch_ent)
++	 */
++	FRRS_FUSE_REQ_PENDING_SEND,
++
+ 	/* The ring entry is in or on the way to user space */
+ 	FRRS_USERSPACE,
+ 
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261201-fuse-uring-abort-pending-send-dc6919e986dc
+
+Best regards,
+--  
+Justin Oberdorf <joberdorf@ddn.com>
+
 
