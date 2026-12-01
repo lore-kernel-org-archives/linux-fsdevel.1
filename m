@@ -1,80 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143868;
-	b=jJJYcldrzAp7WGkcf6RCda/VS3ilWl66xsZARkk12jpyr9kMfvgYYNQhirsJLq/laK8E
-	 cTzHaqkd0zPoWxqPtNOZQkpoFj4TD/deIga0okEt3UYCdUvVa3ljElAhfQfxLNCxa1sGN
-	 vIGKIUYFYw3q+aQRU/DUqf+Q0CxkF67rbwkushbmOi71+RLXTYST8LtIYHq4u1C0fBSO8
-	 KYR7mwxP6DIrrw4ai+xo/He/YcKPbGC82R16wQYG3wTdPdPLSqwr4DmL8z9zRvun5R7HH
-	 ipQOtiZWWVkc59E1cgiAFccsRREBXqCOeyog0zKwf9n+TJphb5FJKtvUsWReJKaE47g==
+	t=1796144041;
+	b=MZO1vx89y6+slmWHRx8O3yY9W9CshuvDjkoUjxkmBdWDqo9lOmehf2NssnDGrh6739X9
+	 RCS1QOO1nDBKDrRprnJLuwxNp7OpXbEtPABj/at7kVCdFv02pnH22PqbSCRL5gi7QknMW
+	 lJazmoaituMmNC7C8yAR99thS1uF1iKOv3amcOUQOMh/Md2ll1PTqz2Ma3I1jOtlyu8mN
+	 zAcX+WXQOAZFJiWaSH9AOMeASTGrPJaCH9PaybDHdHJKuWtENVviGe1MNtAUXiJR5w+sZ
+	 1RU9Mi4H/jzqeFPDBpFIrSfOjNtsqqvS0V+KG3+sANKnPdyDRooAahb/JveALn5ppkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143868;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=r5unxtt2h6rr3rG0oZgON/vsAIw+9JRnvSsCJDMSD6c=;
-	b=vyDv/LsgU+E5UyuGNGAtdw57LP8jmdaqj/mw3I/8h2SmbOfWhVG9QejfdIsKDBo17RwM
-	 3Z3jDmllukcBrucTpsLVy4oQduKVKNc5CQUKBClXscn7/PbXp1CeeUgRdPkX+GLkS8286
-	 E9VD+7ylNfQMy0obCh5KT55bhBKS/K9PjUxPfCaCjCsi2LXUv2euDRsMOmFL16n1oqC2N
-	 Rebo3AcHKfIXJnujRVC1m29FYvd/d/0p2D+JhPshbBE78gjhLcv3MXJ1CLKlcad7rVQG+
-	 D8z9N9RVCF/8cb4Bww9ZNzXb+L0bV87z8Et+rDWqLkJD1c1EWTf5CchYhJN9+4sRh1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144041;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
+	 Content-Type:X-Sendblock-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:
+	 X-CMS-RootMailID:References;
+	bh=oyhhSpZmJz7wVQVYLorLUka4dm3swAvBNM6pIQUwD8I=;
+	b=QiwjKkn2EGLtiyHVzeoCEsVOslMO1jsGxf5OThd95e8MBzHPc2NDYt6NoTyOw9jTmcIB
+	 0Waie4ngxSRub537Os9ktnddJwaPrg6mHBM5pFRrueLcT7X7i6Yzan4APNx+1HzKzsY34
+	 +f+Ovc9NS28xKO0+EzDYUNhlz2uuXVrvJUsvk5kAcNisgS9vbn2GELaZ02G151fJyJE5G
+	 xpWRKZ5EZa1OewW2x5OxoLnkUk+MQmtl6eFkuHsSrlZw8nlEF1SfaaOebOxCOfrwJPztO
+	 RYsCzg86Gk/g1gfJtgyNJpdeCIhvwGWIHhoRxxzlbpLdUV89hOyS/95fHlNJUFYSFew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VS2IdoEi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="htLZ/ffE";
+	arc=none smtp.remote-ip=203.254.224.34
+Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E972A606A32C;
-	Tue,  1 Dec 2026 16:51:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFFE7606A329;
+	Tue,  1 Dec 2026 16:53:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFFE7606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VS2IdoEi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E1351F000C1;
-	Tue,  1 Dec 2026 16:50:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796143867;
-	bh=r5unxtt2h6rr3rG0oZgON/vsAIw+9JRnvSsCJDMSD6c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VS2IdoEiEG0KLswXz6tEe2NE2xsC6rZVHzLLC7jAF4JmXxL+KOmpj+bPO7kTw1CLl
-	 p0TE1LItFrI0QL0r/oZXFCsTasSEqfebvMVo6UeFH3iipSI/itp12eLohfnEiEjOFo
-	 IQt+cnXbYqEsd55KDOJg+nMB8oxm931uOUa/hM+DblF7ecnZcDJdMVPuXy34j91G8L
-	 tWMaiFJAm0dmHrDUixqYP9ZjOJTo8z/M00nvot+sf/XXveypubFtphRHGks8uSNXhk
-	 CwpLTBDYEv5nMVp//2V13cafjo06QMZHCi4Wjby79uO7KgcAaoXNDkwdwogLxdvikN
-	 G6DZAGAeE4/Tg==
-Date: Tue, 1 Dec 2026 16:50:51 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, Andrew Morton <akpm@linux-foundation.org>, 
-	Jinmeng Zhou <jinmengzhou22@gmail.com>, Hongfu Li <lihongfu@kylinos.cn>, 
-	Andrea Arcangeli <aarcange@redhat.com>, Mike Kravetz <mike.kravetz@oracle.com>, 
-	Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>, 
-	Vivek Kasireddy <vivek.kasireddy@intel.com>, Gerd Hoffmann <kraxel@redhat.com>, 
-	Mike Rapoport <rppt@kernel.org>, Mel Gorman <mel@csn.ul.ie>, 
-	Dave McCracken <dave.mccracken@oracle.com>, Andy Whitcroft <apw@shadowen.org>, Adam Litke <agl@us.ibm.com>, 
-	Rik van Riel <riel@surriel.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
-	Lance Yang <lance.yang@linux.dev>, James Houghton <jthoughton@google.com>, 
-	Yang Shi <shy828301@gmail.com>, Suren Baghdasaryan <surenb@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-	Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
-	Alistair Popple <apopple@nvidia.com>, Wanpeng Li <liwanp@linux.vnet.ibm.com>, 
-	Andi Kleen <ak@linux.intel.com>, Kenneth W Chen <kenneth.w.chen@intel.com>, 
-	Hugh Dickins <hugh@veritas.com>, Michal Hocko <mhocko@suse.com>, 
-	David Rientjes <rientjes@google.com>, Joern Engel <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Michal Hocko <mhocko@suse.cz>, "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>, 
-	KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>, "Kirill A. Shutemov" <kirill@shutemov.name>, 
-	Sasha Levin <sasha.levin@oracle.com>, Guillaume Morin <guillaume@morinfr.org>, 
-	Wanpeng Li <liwp.linux@gmail.com>, linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Andrew Morton <akpm@osdl.org>, 
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH 19/21] mm/hugetlb: use the VMA lock to stabilize flags
- for PMD sharing
-Message-ID: <aw7zsnRt4sNq3Hqn@gremlin>
-References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
- <20261125-hugetlb_fixes_2-v1-19-db27fd2f71a8@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=htLZ/ffE
+Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
+	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261201165351epoutp04c74a823f14cb1350cf38ed9f9f7efd0b~tL3sC8J332520125201epoutp04K;
+	Tue,  1 Dec 2026 16:53:51 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261201165351epoutp04c74a823f14cb1350cf38ed9f9f7efd0b~tL3sC8J332520125201epoutp04K
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796144031;
+	bh=oyhhSpZmJz7wVQVYLorLUka4dm3swAvBNM6pIQUwD8I=;
+	h=From:To:Cc:Subject:Date:References:From;
+	b=htLZ/ffElFMDXHfiDUo8m3TCuyxx1H1bAtAW0Ksy68nL2Slc3ejVSX+xnRdX8yOR4
+	 eJTF6ti5Fvz4a1wNSEbmLIJZVeOwYBdo2K19cxJVcJ/vyc2HNTxjWkmwJmONR5IzIB
+	 x+jOwHycBsrYFgZ0lsjoPqaKF6CCZt88LSgEs464=
+Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
+	epcas5p3.samsung.com (KnoxPortal) with ESMTPS id
+	20261201165350epcas5p3d6da7dfba381a1b889e1198c2e11cfb6~tL3q9SIQQ2010620106epcas5p3f;
+	Tue,  1 Dec 2026 16:53:50 +0000 (GMT)
+Received: from epcas5p4.samsung.com (unknown [182.195.38.94]) by
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jf6RK66pKz6B9m5; Tue,  1 Dec
+	2026 16:53:49 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1~tLJyIklpg0902409024epcas5p2E;
+	Tue,  1 Dec 2026 16:01:17 +0000 (GMT)
+Received: from green245.samsungds.net (unknown [107.99.41.245]) by
+	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261201160112epsmtip17358ed1035e877bc7b340b9a380cb16a~tLJuKPjkx0935309353epsmtip17;
+	Tue,  1 Dec 2026 16:01:12 +0000 (GMT)
+From: Nitesh Shetty <nj.shetty@samsung.com>
+To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
+	<djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+	<skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Jens
+	Axboe <axboe@kernel.dk>, Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Alexander
+	Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Dan Williams
+	<djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, "Theodore Ts'o"
+	<tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li
+	<libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh
+ Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
+	Carlos Maiolino <cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>
+Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Nitesh Shetty
+	<nj.shetty@samsung.com>, linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-block@vger.kernel.org,
+	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org, nvdimm@lists.linux.dev,
+	linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
+Subject: [RFC PATCH v3 00/13] fs: dma-buf direct I/O for XFS and ext4
+Date: Tue,  1 Dec 2026 21:29:20 +0530
+Message-Id: <20261201155938.3028275-1-nj.shetty@samsung.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -84,58 +92,85 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-hugetlb_fixes_2-v1-19-db27fd2f71a8@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+cpgsPolicy: CPGSC10-542,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1
+References: <CGME20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1@epcas5p2.samsung.com>
 
-On Wed, Nov 25, 2026 at 11:33:17PM +0100, David Hildenbrand (Arm) wrote:
-> huge_pmd_share() currently only shares the page tables of another VMA if
-> it can read-lock the mmap lock of the corresponding mm. That refuses
-> sharing whenever that mm is write-locked or if the mmap lock is
-> contended.
+This series extends io_uring dma-buf registered buffers from block
+devices to direct I/O on XFS and ext4 files.
+It combines the XFS [1] and ext4 [3] series and builds on Pavel's work
+to share a registration across files [2].
 
-Is this much of a problem really? I'm not sure this change is really worth
-it?
+A new dma_buf_io_tag() file operation returns a tag for the device a
+file does I/O to, or 0 if it can't do dma-buf I/O.
+One registration serves all files with the same tag.
+Block devices use the disk sequence number.
+ext4 and XFS use the tag of the device holding the file's data, namely
+s_bdev for ext4, and the data or realtime device for XFS.
 
->
-> mprotect() holds the VMA write lock while changing the flags and the
-> page table entries, so let's read-lock only that VMA instead. As we hold
-> i_mmap_rwsem, that VMA remains part of its mm and cannot go away.
+Paths that copy data through the CPU refuse dma-buf iterators, namely
+buffered fallbacks, DAX, holes inside the file, inline data, bounce
+buffers, the blk-crypto fallback and integrity metadata.
 
-Ugh lord :)
+Changes since [1], [2] and [3]:
+- Merge the XFS and ext4 series.
+- Replace the struct file field of [2] and FMODE_CAN_DMABUF_IO of [3]
+  with a dma_buf_io_tag() file operation.
+- Refuse I/O to another device with the tag, instead of one context
+  per device.
+- Use the disk sequence number as the block device tag instead of the
+  gendisk pointer.
+- Step over holes past EOF in iomap (Yun Wang).
 
->
-> Add vma_trylock_read(), a variant of vma_start_read(), that does not
-> require being called with the RCU read lock held, and will also not drop
-> it itself.
+[1] https://lore.kernel.org/linux-xfs/20261016091919.971295-1-anuj1072538@gmail.com/
+[2] https://lore.kernel.org/all/7165ab453cc680276b88f47f9ae89bc4967543cd.1793751001.git.asml.silence@gmail.com/
+[3] https://lore.kernel.org/all/20261113070621.273953-1-mengmeng.zhao@linux.dev/
 
-(As discussed off-list)
+Mengmeng Zhao (4):
+  iomap: don't ask for a buffered fallback for dma-buf iterators
+  blk-crypto: refuse dma-buf bios in the fallback path
+  dax: refuse dma-buf iterators in dax_iomap_rw()
+  ext4: support dma-buf registered buffers for direct I/O
 
-Hmm you're not adding a variant on vma_start_read(), you're creating a
-completely distinct API for obtaining a VMA read lock, without a fallback.
+Nitesh Shetty (6):
+  block: factor out bdev_init_dma_buf_io_ctx()
+  dma-buf-io: add tags to share a context between files
+  block: set dma-buf-io tag for block files
+  dma-buf-io: require O_DIRECT and a tag in dma_buf_io_ctx_create()
+  iomap: add dma-buf direct I/O guards
+  xfs: support dma-buf registered buffers for direct I/O
 
-And one that relies upon the caller getting things right re: dependent
-locks.
+Pavel Begunkov (3):
+  io_uring: add data to dma-buf conversion helpers
+  io_uring/dma-buf: switch to tag file filtering
+  io_uring/dma-buf: get rid of struct io_buf_dma
 
-And given what we've seen in BPF recently, it turns out people already find
-ways to open-code things to be broken so I fear what they might do with
-this.
+ .../filesystems/iomap/operations.rst          |  3 ++
+ block/bdev.c                                  | 28 +++++++++++
+ block/blk-crypto.c                            |  8 +++
+ block/fops.c                                  | 16 +++---
+ drivers/dma-buf/dma-buf-io.c                  | 16 ++++--
+ fs/dax.c                                      |  4 ++
+ fs/ext4/ext4.h                                | 10 ++++
+ fs/ext4/file.c                                | 45 +++++++++++++++--
+ fs/iomap/direct-io.c                          | 49 +++++++++++++++++--
+ fs/xfs/xfs_file.c                             | 40 +++++++++++++++
+ include/linux/blkdev.h                        | 18 +++++++
+ include/linux/dma-buf-io.h                    | 19 +++++++
+ include/linux/fs.h                            |  1 +
+ io_uring/dma-buf.c                            | 19 ++-----
+ io_uring/dma-buf.h                            | 24 +++++----
+ 15 files changed, 257 insertions(+), 43 deletions(-)
 
-Also note that all VMA read locks are trylocks (yes I know a lot of the API
-stuff here is a mess :)
 
-Right now lock_vma_under_rcu() is the way (TM) to get a VMA lock without an
-mmap lock already held. For now I'd like to maintain it as that.
+base-commit: 71da94f340e4edf35a3995f38d47bc754aeb6819
+-- 
+2.47.3
 
-So overall can we drop this patch? It doesn't seem critical and hugetlb
-screwing itself over by being built as a series of hacks-on-hacks seems
-like a hugetlb problem :)
-
-This seems like a perf optimisation rather than a bug fix so I think it's
-safe too.
-
-(Also not really all that worried about making PMD page table sharing less
-likely, that is a cursed broken thing in itself :P)
-
---
-Cheers, Lorenzo
