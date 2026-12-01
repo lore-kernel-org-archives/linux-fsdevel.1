@@ -1,87 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796114923;
-	b=ql6Ouu6Va4FQVyGZ4muEN6Ofx5U8AmioCorygmw/5sPOAnI6YXjlxP86DZoXJn2ZTMQH
-	 vwLTnAVo1ZIOa3O7d6Lgxc4nK8OAMnv+lzCCTmRLOXa3brfkfZlWilvNx1JAFLkL9UqDJ
-	 eZC+gVDoyYyg7jD0AfARTxyYeW0amVM/pzSGtPs8oPcM9pFQPcPfkU7s7kIY3qZSWjnA/
-	 jF0DK9RN1nR3y+eHSHkhjSlPL1T0nqmtG9VIaiG/MrJGsB64Si2Oj8Awb6vLgRnmlB3LZ
-	 ObZu6vYOrW7JjYdCPfr87GM5oLPeA+irrTnFJoQeDxDivFgt20zBT3Znu2iYRWhFFQw==
+	t=1796115601;
+	b=zveOqMqAG+RLxv9vmSPOtmZdQ2VuESOG5jLIjFCKf4T9ZrIA/srRU1E0PPNmBgfycsEA
+	 V018xTzNniuFWnvXu4RxSDNaAAKtxBS8f/fMHtD7Y7LspEpeKd6Qt6AGP6GfSdgFtgMQi
+	 04gaBJwKq74QKn6mDVy67JZzYK0Z4PqvYfi+4IItu3RJPHcjL4LJPefbWpX2+jI7vTo3o
+	 FyCFtHpQmN6CmmXcLnrGqJcQX41iLPtjfE/Ogje3SlTNxJBO7wXnfGxwVLuu3YhQgAZIl
+	 CUibs1bc8kMev41xfAceyVzQBhiYg+rpYa59zMh3OqV/xJHkVVez8uaBSJz+LjUGA2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114923;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=BTP9QBZ2fh+8BoARD9rzdXWGKe2kI739N9ER6+oAs18=;
-	b=lEKu/Pfo15pFVzypXy7IpMk1E/B4g4iIwAlUvPds6ToXxm7w/+FhOTjVTCUs1fxtzLLU
-	 S5knH3GjsXVUR8bbHKwlOrWyatmcj6I73dYMF0gR3i0nEhLLKHgbyrq5s+Qh9cLyFPpBt
-	 g8YxSCYxIX2GZKhLCLwzcfqs05mHotI5HpIli+c7Gw3qEk0AC7JP22zpwaqbB2IIhX1WM
-	 2rk/9i9CsMuyU5wXmSLASCu73D/Vvb7s/H9wfD3VoLmUxmrJDNflJrADQn4CLCIrGrrqO
-	 S3Hh+9EoDiVs+J78/Vpvqq7UIn9XpE3geufl5yLWw6B+jfcbUmODskYdzWYGNZNOzZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115601;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=2M8Mah/duElVEOcWX4Tcs/86kVaA74PB6l/46hCYTeg=;
+	b=0RO2vmoEEIWm7dRXBvd6NHR9yO3bIAgs62CvKWtN7C8Toi38XPdzQckqru17uW0yF7ks
+	 FYXPpO97lS4QHs1uy2mgTXrAu733O3MogaSyWuY0Dexsvpgcv7pPj6F8Q+XNLxgOzr2cA
+	 DCM23iSxUMUlk5P5UFysjpc6ZepLcBHMTQbrfOM5qK3jkGjcMAR9LloiKMzwagXWvX/Yp
+	 pWRAfcHWaAUUdE6QBo6DPfS+QPBL3FIAcQ27H2VylZ28dBvI9MUBCOXkkNqKHYEZmgfyQ
+	 5V24FwY/P/ZQaWqfqIuLFgnUqgpZNUU7vkf0F1cdeHnj8fpyXqZblyHbmZnWHfv0GQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+	dmarc=fail header.from=black-desk.cn;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FrMIfGBF;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	arc=none smtp.remote-ip=209.85.167.41
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C50F1606A327
-	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 08:48:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C50F1606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA28606A327
+	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 09:00:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EA28606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=black-desk.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FrMIfGBF
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8c20d68c83fso6481954b3a.0
-        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 00:48:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796114922; x=1796719722; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=BTP9QBZ2fh+8BoARD9rzdXWGKe2kI739N9ER6+oAs18=;
-        b=FrMIfGBFfyAoq9YmnnQaweiIehNISOUZlNJOFv5pI/7oMrOnL62992Hlpu4Baj98WK
-         oHUAUxH6R7WDGQQlRWH0/CWPwG+c4H1/se6vvZAa6pBnGeI13mhxHSF9V1nEm8AX/dFl
-         DFzIXgcUnDS+QSxwtWBKTQ1isN/PUmxsuXquoAygocwxQNmCTUacv9ILji7bZC84t16k
-         DHi56P0O366GoNHuvmw0TLG81FvnbfpDngfpyo9qYSS/3A+XoY9Ql+gk8X+ocBpEAklV
-         RJ8I/HE8TSevbgSzK0WY0ErrSFe12Pvm8OfB6J+M1jcf7YAwgJV8FgyXfOZ1oJqWMK0k
-         71eQ==
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso10963074e87.0
+        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 01:00:01 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796114922; x=1796719722;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BTP9QBZ2fh+8BoARD9rzdXWGKe2kI739N9ER6+oAs18=;
-        b=kMo1r/kaVsxM8LjBv8l6aQRGpViRTbEthbPHLZWYeb1zOyTvIew5oVJFZeUbfnskrN
-         Kav/JkIQJNQsHP4oXEq+zJVE92DYWn5GHjCp0DVshEGLQ8POliEdb8xdSGfSW4haNQHv
-         /3qRB6dH+mSqjlqRFx3T4u81c4hLdOzLCwqkBj1v87K/d7grDZSFrkya+h/b3pAAKm36
-         Gzi7xJEnGGo+4BCOpUImblvrZrNvaVD5MKNA7aacb8DnsB7H+RVMdKN8mSGnrmUgfgVk
-         x0SL77oP2DgZmrEQAGW4HyvbBL9zN3vmOORM/wpqme3xa64ZjvJNwH0wFBvjILlFAJEw
-         U6Hg==
-X-Forwarded-Encrypted: i=1; AL+hErH/z2FvY6UBRYkmLtkSxCL0q/U/KgV/gLsDAHuKKBY70DGus9VQpT7/hfzoy0eleIbTu2g9UFED/QOcH4Ot@vger.kernel.org
-X-Gm-Message-State: APuU4Z8AOKxy8n8OK5w74peVYVLULjT7QgdUKIPiUIELDGKthyASt/S9
-	mRXAb0ccPtaKYPbuKmLjujbjEalYi4xlB8cljqArPpax/KJXRN5G//z2
-X-Gm-Gg: AZFdTZe3+wwHzLi3rny3XI8J1nKf5kAeOeHg8HfrgxTVIWkqE+526AWb1aNUhqqLQ/D
-	aLB09IAiWjwNfOaqWBgoPSx/BoXgkM4XVWcFA5jZhFUzqSp/yuBHdLqfhrWtLA6doptNBRzzHvr
-	edW2jafm8ze1cAgIfc69FFzqsTF3cJuLGHlBRayEi7PUdBhR3b9t2Tn90lzgDA6Jf/jmruAlnZZ
-	jT6KB97do5bfxR86I0Q8w3ubqZIJOAUnYLJHnjgAVLV0UcAxzgmN+EqMN1bmp+hM/IWAfTl/TCw
-	2Ou4FE4R5NnFvgcEKjg2hDIeEsl5LkYDcLUiX3flLrNsGurEjatVwkWV56qnKvJE2iSWha8oaJW
-	xbnNKHIX95lNyVF/s/EvMYZOqPLJwS49eMUoWX0K6l64Hij0GzvSB4m1YFTtowhHLJckz0+B4xL
-	Y+EM7F3CGLbiDqQOXPaGb6ubtDnFdWl1gWTsaq8Y/5H2lvZ1IPMZEYYFdmgxG6wWQAqRyYs+B/h
-	Bsr4dv6EG3MuwLq/qwcHlBa+I7Ye//+CbwbrFgHGWXbtV7KZn7GMq1chjgX9aWslaaR6l+1aZOU
-	j7CbYtKoOIPn35+kXW08o2Nyq4XpN2nRDW7U11q+58nSpdv6ZlF/zVdXCeOgF8bix8FSYnIYj3+
-	4XYqXmexthSHddlM=
-X-Received: by 2002:a05:6a21:4383:b0:3fe:feae:d0e5 with SMTP id adf61e73a8af0-400aeff58a8mr30231897637.51.1796114921820;
-        Tue, 01 Dec 2026 00:48:41 -0800 (PST)
-Received: from [10.255.0.229] (34.224.142.34.bc.googleusercontent.com. [34.142.224.34])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cea748csm18967189a12.4.2026.12.01.00.48.38
+        d=1e100.net; s=20260707; t=1796115600; x=1796720400;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2M8Mah/duElVEOcWX4Tcs/86kVaA74PB6l/46hCYTeg=;
+        b=UMz8nVgfhrCq/47mcdtcaDqQGhhgKd5wIEz5FtFCoo+kmeuYOQ8sVzOfk0rHXMEVIw
+         UY5F/OFUQ49nRMgQ+wxtVdyWgdPamNNZbrcuwSdt6DS+SgKIPuk0i6z10bUr0PmPQnEZ
+         4RTL28qsCsR8OtZyUQEbAmrIJ9P4+3DNdbLn1nAkNqYWTZuAoe5JbSK8dMAciT89ByTH
+         6Hwf6T6s2oYYu22tI2Lw5dQQ4EDKA+xE+vJBxegAgRnur222Xy2zKIAENE7oKTblASiL
+         RSdTFyQYiquOm2w36kL+zFyrI3uoPEDenHUJoAt/c46dPUKbH2dvGQT+yEZ92eXeQRHO
+         FN0Q==
+X-Forwarded-Encrypted: i=1; AL+hErEe/7l2oZgxMzsfAQBfwguf68mi3NcFXdP8Vatf2C7My+mBM0J8lWOFjBXNn4edgx6fXrvfQoJYAeMFt94U@vger.kernel.org
+X-Gm-Message-State: APuU4Z+PABSWkU3Sh1/P+j+pP4DSHOdcmww26JdJQW7+A7mOahuuAA+G
+	XDkG0Wx29DHyyph1LMfaUECeTD1ffI3vTYU8Wfw2O7uOkxNbIduhn5FYaD/5mhEb1t8=
+X-Gm-Gg: AZFdTZdfIAmABV7gF5+bpzKqXDVvEi76HnY0xhnMJ+cBx+m2+0CvrHwOd8HrChCQPav
+	7qOEe1bBMN8IPrXP3c/y2vbX0Up6WWlpYFXZoUJHCDrRcVXW6e96gu/d1n8uODXZgS+3W7Bx5xg
+	Lr8UWAmZ4uqEEV9+Gnue648527a8/KhieX1ScevESZGEUXOstn7PCL5Zm3q4RaCRdk7/UiS3SuF
+	kDJuglinkEZuDYq1d+VMGU+4L5spMNEOsANVsJhKwkqmNJm5hBbb6GGsX+nblovCjB1TX7P6JNV
+	zl/v8+h4e2k+07sAQ6ld7OpKKU0U8ygCtw3Y6AVePX7bCzaZn5thneVEf/J+2u75/fJV9rWhNU+
+	cU3SmJ7sld/Xtxk6HuDfFsXMdu/qzuGs5/klK9DWgH6kqd8r7QR67zjctK42gPetRAbyPXBT88M
+	z8vvJNA/Lbnsf3/wgalJBY1gS3drJF1Kc6rYTnfSYs1HCjAQvuTFWZkWzeMlQAqnNZHyTU4Ziql
+	n4QiGp+h7RFgvtn3DC+Yd5L4u4ry5Faai4buPV2veZ47h3OtbDV+xzVzyrimM0D06ysi3g+ccKI
+	69fC33Zao4UreFX1yEhFyssy1Hvhn9WmvDnVoqFICvimfmHE3+3vPfKiwc3SBvJFlrPkR0fvQCg
+	o6vHPo8u+6x8tYGi/26iVb68Ka47UntWGVTY/z1Az3A==
+X-Received: by 2002:a05:6512:3e1a:b0:5c1:6071:76f3 with SMTP id 2adb3069b0e04-5c1bc87315amr10726897e87.34.1796115599510;
+        Tue, 01 Dec 2026 00:59:59 -0800 (PST)
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com. [209.85.208.170])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c358637380sm1179005e87.63.2026.12.01.00.59.57
+        for <linux-fsdevel@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 00:48:41 -0800 (PST)
-Message-ID: <1c2ff9ad-243e-4ebc-8f3d-aa2d1f21f09d@gmail.com>
-Date: Tue, 1 Dec 2026 16:48:35 +0800
+        Tue, 01 Dec 2026 00:59:58 -0800 (PST)
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3ae0d0b9db2so107888051fa.1
+        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 00:59:57 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFpGNoAg8RVR3jjiietHdtzYhjRhzDQaSZ6sDrKx73LjGrCVKRPMwmq8DeFIH1jCN8obco09fw/N0BYrWh5@vger.kernel.org
+X-Received: by 2002:a05:6512:39cf:b0:5c0:1796:686 with SMTP id
+ 2adb3069b0e04-5c1bc716f16mr12214402e87.4.1796115597712; Tue, 01 Dec 2026
+ 00:59:57 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -91,55 +81,64 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iomap: disable I/O polling when direct I/O must wait
-To: Christoph Hellwig <hch@lst.de>, Fengnan Chang <changfengnan@bytedance.com>
-Cc: Christian Brauner <brauner@kernel.org>,
- "Darrick J . Wong" <djwong@kernel.org>, linux-xfs@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-ext4@vger.kernel.org,
- tom.leiming@gmail.com
-References: <20261201034922.203226-1-changfengnan@bytedance.com>
- <20261201080800.GA26780@lst.de>
-From: Fengnan Chang <fengnanchang@gmail.com>
-In-Reply-To: <20261201080800.GA26780@lst.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261126045222.20770-1-dennylin0707@gmail.com>
+In-Reply-To: <20261126045222.20770-1-dennylin0707@gmail.com>
+From: Chen Linxuan <me@black-desk.cn>
+Date: Tue, 1 Dec 2026 16:59:45 +0800
+X-Gmail-Original-Message-ID: <CAC1kPDNf6CYcwJkQKtP2Rd3xy2MwCz9G-z6ay_GEXAOLK1iO8w@mail.gmail.com>
+X-Gm-Features: Aa3M54p8dT4jgCghKKUmMkiBfS8u04tMz7KCSZg5-748QmnKhYd-ttX5MKjJBUQ
+Message-ID: <CAC1kPDNf6CYcwJkQKtP2Rd3xy2MwCz9G-z6ay_GEXAOLK1iO8w@mail.gmail.com>
+Subject: Re: [PATCH] proc: also check the opener's capability for
+ oom_score_adj and oom_adj
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: akpm@linux-foundation.org, brauner@kernel.org, adobriyan@gmail.com, 
+	jannh@google.com, oleg@redhat.com, jack@suse.cz, sforshee@kernel.org, 
+	me@black-desk.cn, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+On Thu, Nov 26, 2026 at 04:52:22AM +0000, Hungyu Lin wrote:
+> __set_oom_adj() checks CAP_SYS_RESOURCE against the task that calls
+> write(). A task without the capability can open its own
+> /proc/<pid>/oom_score_adj or /proc/<pid>/oom_adj and have a privileged
+> process write to that file descriptor, for example a set-user-ID
+> program that inherits it as standard output. The write then lowers the
+> value below oom_score_adj_min, down to OOM_SCORE_ADJ_MIN, which the
+> opener is not allowed to do.
+>
+> Require the capability from the opener of the file as well as from the
+> writer: check file_ns_capable() in addition to capable().
 
+LGTM. A few additional comments below.
 
-在 01/12/26 16:08, Christoph Hellwig 写道:
-> On Tue, Dec 01, 2026 at 03:49:22AM +0000, Fengnan Chang wrote:
->> With IOMAP_DIO_FORCE_WAIT, __iomap_dio_rw() waits for the bios of an
->> asynchronous kiocb in the submission path. That wait does not poll, and
->> the caller, such as io_uring, cannot poll before __iomap_dio_rw()
->> returns.
->>
->> Such writes usually do not poll, because a mapping that needs
->> completion work clears IOCB_HIPRI. But IOCB_HIPRI is only cleared once
->> that mapping is reached, and a bio for an earlier mapping may already
->> have been submitted as polled.
->>
->> For example, an ext4 unaligned write that covers a written block
->> followed by an unwritten block needs sub-block zeroing, so ext4 passes
->> IOMAP_DIO_FORCE_WAIT. The bio for the written block is submitted as
->> polled, and the task then waits for it without polling. On a poll
->> queue the write stalls until the request times out; NVMe then reaps
->> the completion from its timeout handler, after 30 seconds by default.
->>
->> Like synchronous kiocbs, do not poll the bios if the caller will wait
->> for them: clear IOCB_HIPRI before submitting any bio.
->>
->> Reproduced with an io_uring IOPOLL write of 4 KiB at offset 2 KiB to
->> such an ext4 file on a null_blk device with poll queues: the write
->> failed with -ETIMEDOUT after the request timeout. With this change it
->> completes and reads back correctly.
-> 
-> Looks good:
-> 
-> Reviewed-by: Christoph Hellwig <hch@lst.de>
-> 
-> I've seen you've also posted various other polling fixes.  Any chance
-> you could try to wire up your tests in blktests or xfstests so that we
-> get test coverage for these cases?
+On Thu, Nov 26, 2026 at 11:50:54AM +0100, Oleg Nesterov wrote:
+> do we really need to keep the old capable(CAP_SYS_RESOURCE) check?
+>
+> If a privileged opener of /proc/<pid>/oom_score_adj passes fd to
+> to unprivileged writer, we probably don't care?
 
-Sure, I'll do it later.
+I agree with keeping the writer-side check: a permission check should not be
+relaxed without a detailed justification. Checking both the opener and the
+writer is an existing pattern in the kernel (uid_map/gid_map), and it is also
+what Documentation/security/credentials.rst, "Open File Credentials", asks
+for. So I'd suggest keeping it for now; if there is a use case for removing
+it, that can be discussed in a separate patch.
+
+> program that inherits it as standard output.
+
+For later readers who wonder how this can happen in practice, sudo's
+-S -p is a ready-made example (the prompt is written to stderr, before
+authentication).
+
+And there are also a few existing instances of the same pattern:
+
+- /proc/<pid>/timerslack_ns: the reach is even wider than
+  oom_score_adj; any process can be the target. The fix is the same: add
+  file_ns_capable(file, __task_cred(p)->user_ns, CAP_SYS_NICE).
+
+- /proc/<pid>/make-it-fail (proc_fault_inject_write,
+  fs/proc/base.c:1409): the same writer-only capable(CAP_SYS_RESOURCE);
+  there should be no security impact, but it could be fixed along the
+  way for consistency.
+
+--
+Chen Linxuan
