@@ -1,101 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796101012;
-	b=qm+Va6a2Xe9oGufhWQUrVhAQtNzRLWo22KqP3SiF0Mda0hBj3ESuGDexLUXKyycs1jHP
-	 K+gfqtORQ14rtG73s6YWgTR1KDnBDUrxD96V1DNU18o2vQl+/w/GrsyAOg5oN5xlJ1ij9
-	 lN2Lv/x0PJ5rlPshyuIFLwcNuHXXkc9BBB71qvpEuKw6Zi9NSssH7/2F7s3Ta3pz9QyPS
-	 EyoCkkTimiajFgGj1RLpo5BB5mLtb+IBZzLLtk1Ll/rA9xy2gD2YuiezGyJbYIIowfT5c
-	 vHbO2vE8PN8aCKfuUybEiwrVPWmlfPChcIRfXTg1bPs7wahPuhUQh7tAgIKK85SoAUQ==
+	t=1796105370;
+	b=gQz6bpgpAMMC8HrgJr84VXnRl/ryTYxaUkvlkfIqHWAXxl56kosrnsOSLiHEeWm9/mE2
+	 f+qOlGILjY/+V2AaJYer/cDXceVTqrWle5ivhewOvEQUiUxhUwHmbyjfY9TH4GD+S0UMg
+	 M3M284pKpD2aIPV5kjSs8cjIP6CGxTILqZA+Pj+9fFPEZ4KRLtx+eDLybvswoN4KjIjr0
+	 aGQvMtLfAbcBsJvIcit9SSpUq+TPd3+KkhCN8P70CIUaJj52DUzdwfzJO/OYN4fYhpX3T
+	 DgBS/0IvNfU0/YnBGMoAh18+QnXtZxztYCWlpEvpCHdVDdxoW8WPzqVoE3LFQPQJjjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796101012;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=FGKT9ChZb7WhrEMVqsSmd5I4ABpOcbDEQWGXPM/PImc=;
-	b=cEZSxBsHoGL7OQ213KiSETDKYOnzH3D4KW8dzTIZ3+j9m/M9Ack5bVbUxYnWDQa1U0kD
-	 i0Sa/hS3inqmK9LUAOkPkOIEDpqMjsuuHaxKJ+OS9Y+znfUkcqYuYpD5/44mFnbR6ovqQ
-	 SQsWLW6ADMhbWgSx1Rs9BbatOW3bMf8kitMranu4Gj6r2kmvtiOQ+Glgw3W/4i2GcOtu3
-	 ly5YLUVcE6RuyMnTJOWNOnleJO0gmRmbtDdUZbD+9NQ1tJj4s5i0wp2h7YBhH9h8hKgn5
-	 pUOU5cfasWeTFPgrC2kWek0md+UIQwprmzRBX04pGO7ro8AA7N4yrCVh6OJxSHRSPAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796105370;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Hed9Klg5bi/24/98PM+CUDr+oGCjn44DqJ70Q831Dr0=;
+	b=PxgN4m8YazelIgps5dORBePlE3SL8ep6KhP8udcNcS/XWTbvx+gIkwHPg7IJbWa8U/vQ
+	 G5O+k+Kna1A46Vz2YzAX16fMnc6NHfkET7RD+/iBAulPBqsg4h7UFRH4RP8yU7NYYCnsD
+	 FgEEUc13bDjqlD8vVDrh+PAAhH7TnYL2b6NW18YfOfH/PgIB2elvmncf3U3Zn3dZH4GXW
+	 OEhcMmtSlhv7/Sxk+0zw7dluxx406/Fvw6BlpkVdw/w9mxw54XboTOjnMMfl5D2B8x8NA
+	 50juvYFuRib6VwOKNKtHdb+sMlLDTE4ff+AuQvYf744Q40iGPDKfbVLe5SONwPNcHFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ZF+M/dy3";
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="b/oOydx1";
+	arc=none smtp.remote-ip=115.124.30.111
+Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B39D606A320
-	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 04:56:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B39D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E42606A31A
+	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 06:09:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03E42606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZF+M/dy3
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8d2d4cdb478so1900700b3a.1
-        for <linux-fsdevel@vger.kernel.org>; Mon, 30 Nov 2026 20:56:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796101012; x=1796705812; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FGKT9ChZb7WhrEMVqsSmd5I4ABpOcbDEQWGXPM/PImc=;
-        b=ZF+M/dy3tQiw2azZ2HSWNEHhs/bWiWjH7h9l1DK16FndfOJeITq91p8TDNxZCYe1dH
-         Vb60s1S2aq0hXwZtxifJMwOB9C4mnftu6JKtvvDHRLo3Wy3BxsrgYbe9goXqFFPUO/GN
-         0jVMDiqK+IESkbrYw3+d9fINQAWdC8OiUF8C3viKIeq9qBFpeuTXfFLGp6HBRA+bFtI3
-         T8iylJx3D/Rh7RuxzP0srrrz4P0N9C85s9U2XIg0WRHjXBO2cUK9rGcz1Depbc8ACoX7
-         rvqHUsqgqlFwRzmYVIz6zff/YphRuaT7eE6N/ZLOp1pDHtQsf9+8ZthrFp9qH1wkk/bQ
-         7/lQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796101012; x=1796705812;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FGKT9ChZb7WhrEMVqsSmd5I4ABpOcbDEQWGXPM/PImc=;
-        b=ezsJ0Hv9dptjB0+zCwRrn/FgWwarONVqZU1XtSrJLnhWCWR3B54PdnU9tVt3SC2Kkm
-         kgZ6ve/agNReSVeRmn4X8t/qxo7GoiVp6bonMfs+1I9+ZvygVKp/7hXGPq0Ih8ODSANW
-         flnwpqEM7L/eEK7J+/5eyhXrxEqcyyfArymAtDDeX2e0qNU4vdX87x8T+CVPNTvdlNuW
-         tQ54DMqcVpbK5oDZjo03NTBh0swbydL2GgZegpYgLXJvYFhYPxOZ+6vtToYqtL8iPIqi
-         /e5QXoP8JnH6kQBPwrnExHfj0wn9nl2vlqu32em7CuVVVNcedmLu678U/P94jwSM7fFZ
-         gGqg==
-X-Forwarded-Encrypted: i=1; AL+hErHQYnDtU5CWSySrYgA0vaWjh1Ua7Z2RyxMo5LLc5DrHZ/nL1sBpE/RkeotmpKv4C5oMvNaDupfA2RbRxiAi@vger.kernel.org
-X-Gm-Message-State: APuU4Z+VatNxKZoJs14q8IGGFeuM7enZcfhLaGl616xrM0lulTOfIXH6
-	+qlS/9YXXs/6boFpHzC3VR6Ndur2XQMDbmJN4A7zFT8k7m+STK0wLBX7
-X-Gm-Gg: AZFdTZf3XU+l6duD1zqiJViZMV2AR18uTdG73LQcACe4Xk9/9tnskTzKC1qonIQSrh5
-	fAIsEdTz9DDkRE9a/ejLDK9lSlVtaFe2sNQeCYhJIuMEqEY0myXdzDb45269wyxhreQ0a6ZY47t
-	yAK3PlOgLHpj89gzbmMBKFjPJU2oasTIOkFRqESQK8D1gahEfm0U4ZPczUZuZNa5M8QYUSDetlw
-	rQra7AH8qBW8ctTX2/L4U/mv324CBgZPG30OIUp0+897NP01k9sre8B035YGPNMnCmvSWBjSKSI
-	xCyMHX4UoyIFUdE4Q/xskfSCwbjo2WXdlpe/0Q5UHfrsDlC6C6PZceKeUvANsTezPt0mG7yz+wW
-	6ekUndJOCzXNaYrX36dioA7N2j4qpD73lRqay2IGFN0q6Q4xhqYjaT/ySLRK3UJXObp9/TUVm58
-	0m8+iXcQmA6o0ZFMigQK2/5d/JrlwUL1UOkjDF+qDe7UtOECwWsY1OI7iuCVArY/FAE7bLhdUNw
-	19nJmQ96TtENdtMgHNrj2+u56anr/K1czh23yEJrel44veDBtvpfoidgU1YD8Xlpu3UgzDcBxp/
-	jxxE7SnuI3wE3jI/tKoNg0OgSiRKA0DfSeFVn4tU5FOSqmPD1b4elQLQBmSiwa3h65ZZbC8i4Jl
-	RJ1O7tuZDlKqENRafjCvU7P1kAgz4aN793Zo=
-X-Received: by 2002:a05:6a00:2e12:b0:886:d769:615 with SMTP id d2e1a72fcca58-8c8794b8e3emr32168247b3a.1.1796101011365;
-        Mon, 30 Nov 2026 20:56:51 -0800 (PST)
-Received: from localhost ([153.61.198.244])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87353b333sm18822170b3a.40.2026.11.30.20.56.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 20:56:50 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 04:56:50 +0000
-Message-Id: <DN94O5A0VHG4.20DQ0YGD1VAAA@gmail.com>
-Cc: <djwong@kernel.org>, <dgc@kernel.org>, <jack@suse.cz>,
- <linux-xfs@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <dlemoal@kernel.org>, "Hans Holmberg" <hans.holmberg@wdc.com>, "Anuj Gupta"
- <anuj20.g@samsung.com>, "Kanchan Joshi" <joshi.k@samsung.com>
-Subject: Re: [PATCH 0/6] xfs: BPF data placement policy for zoned file
- systems
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Naohiro Aota" <naohiro.aota@wdc.com>, <viro@zeniv.linux.org.uk>,
- <brauner@kernel.org>, <cem@kernel.org>, <hch@lst.de>
-In-Reply-To: <20261201043452.3866039-1-naohiro.aota@wdc.com>
-References: <20261201043452.3866039-1-naohiro.aota@wdc.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=b/oOydx1
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796105364; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=Hed9Klg5bi/24/98PM+CUDr+oGCjn44DqJ70Q831Dr0=;
+	b=b/oOydx11pIaoyxl9Ru8N5MaDIjDn/ZFSxz2W8HX5icHj7QLRnrvL/xw3sWW+OeEIIEE9q2zhmeaiqjs7k38YbIh48jVBFwkaGuMaFjxUDsHs8UCPOkFfrzjMj0DzZEZccsCIPzOOkcs5TXl2u8RJ/ERd4+/6u6GLvcYr1QgJwQ=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XFugUho_1796105362;
+Received: from 30.74.144.135(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XFugUho_1796105362 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 14:09:23 +0800
+Message-ID: <e93cc765-8194-4b5f-848e-738ff935b17e@linux.alibaba.com>
+Date: Tue, 1 Dec 2026 14:09:21 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -105,98 +53,62 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-On Mon, Nov 30, 2026 at 08:34 PM Naohiro Aota <naohiro.aota@wdc.com> wrote:
-> We can help GC by setting the file's lifetime hint, as zoned XFS
-> separates file data into zones by the hint. But most applications do
-> not set the hint, and changing the application code itself is often not
-> realistic.
->
-> This series adds a struct_ops, fs_dp_ops, whose file_open callback picks
-> the hint when a file is opened, e.g. based on its name, path, or project
-> ID.
-
-You waited since ALPSS to send this?
-Sorry, but the whole thing is an overkill if 'hint' is the only goal. 
-Here is a much simpler alternative:
-
-  struct key {
-          u64 dev;
-          u64 dir;
-  };
-
-  struct {
-          __uint(type, BPF_MAP_TYPE_HASH);
-          __uint(max_entries, 1024);
-          __type(key, struct key);
-          __type(value, u64);
-  } hints SEC(".maps");
-
-  SEC("lsm/file_open")
-  int BPF_PROG(set_hint, struct file *file)
-  {
-          struct dentry *dentry = file->f_path.dentry;
-          struct key key = {
-                  .dev = dentry->d_sb->s_dev,
-                  .dir = dentry->d_parent->d_inode->i_ino,
-          };
-          u64 *hint;
-
-          if (!(file->f_mode & FMODE_WRITE))
-                  return 0;
-          hint = bpf_map_lookup_elem(&hints, &key);
-          if (hint)
-                  bpf_file_set_write_hint(file, *hint);
-          return 0;
-  }
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] shmem: do not inherit FS_CASEFOLD_FL onto
+ non-directories
+To: Tao Cui <cui.tao@linux.dev>, hughd@google.com, david@kernel.org,
+ akpm@linux-foundation.org
+Cc: linux-mm@kvack.org, andrealmeid@igalia.com, krisman@suse.de,
+ linux-fsdevel@vger.kernel.org, Tao Cui <cuitao@kylinos.cn>
+References: <20261123051629.2547645-1-cui.tao@linux.dev>
+ <20261123051629.2547645-2-cui.tao@linux.dev>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261123051629.2547645-2-cui.tao@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
 
-and the kernel bit:
 
-diff --git a/fs/bpf_fs_kfuncs.c b/fs/bpf_fs_kfuncs.c
-index 35ccd98..937c278 100644
---- a/fs/bpf_fs_kfuncs.c
-+++ b/fs/bpf_fs_kfuncs.c
-@@ -498,6 +498,24 @@ __bpf_kfunc struct inode *bpf_real_data_inode(struct file *file)
- 	return d_real_inode(file_dentry(file));
- }
+On 11/23/26 1:16 PM, Tao Cui wrote:
+> From: Tao Cui <cuitao@kylinos.cn>
+> 
+> __shmem_get_inode() copies the parent's SHMEM_FL_INHERITED flags,
+> which include FS_CASEFOLD_FL, onto every new inode and ignores the
+> -ENOTDIR that shmem_set_inode_flags() returns for non-directories.
+> A regular file created in a casefold directory therefore reports a
+> phantom F flag via FS_IOC_GETFLAGS, and chattr, which writes the
+> full reported set back, then fails with ENOTDIR on every flag
+> change while dropping NOATIME/NODUMP from the same request.
+> 
+> ext4 and f2fs mask inherited flags by file type; mask
+> FS_CASEFOLD_FL for non-directory inodes here too.
+> 
+> Fixes: 5cd9aecbc72c ("tmpfs: Add flag FS_CASEFOLD_FL support for tmpfs dirs")
+> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+> ---
 
-+/**
-+ * bpf_file_set_write_hint - set the write lifetime hint of a file's inode
-+ * @file: file to set the hint on
-+ * @hint: one of RWH_WRITE_LIFE_*
-+ *
-+ * The in-kernel equivalent of fcntl(F_SET_RW_HINT).
-+ *
-+ * Return: 0 on success, -EINVAL if @hint is not a valid hint.
-+ */
-+__bpf_kfunc int bpf_file_set_write_hint(struct file *file, u64 hint)
-+{
-+	if (hint >= WRITE_LIFE_HINT_NR)
-+		return -EINVAL;
-+
-+	WRITE_ONCE(file_inode(file)->i_write_hint, hint);
-+	return 0;
-+}
-+
- __bpf_kfunc_end_defs();
+Changes look good to me with one nit.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba>
 
- BTF_KFUNCS_START(bpf_fs_kfunc_set_ids)
-@@ -509,6 +527,7 @@ BTF_ID_FLAGS(func, bpf_get_file_xattr, KF_SLEEPABLE)
- BTF_ID_FLAGS(func, bpf_set_dentry_xattr, KF_SLEEPABLE)
- BTF_ID_FLAGS(func, bpf_remove_dentry_xattr, KF_SLEEPABLE)
- BTF_ID_FLAGS(func, bpf_real_data_inode, KF_SLEEPABLE | KF_RET_NULL)
-+BTF_ID_FLAGS(func, bpf_file_set_write_hint)
- BTF_ID_FLAGS(func, bpf_inode_init_xattr)
- #ifdef CONFIG_NET
- BTF_ID_FLAGS(func, bpf_sock_read_xattr, KF_RCU)
-@@ -519,6 +538,7 @@ BTF_KFUNCS_END(bpf_fs_kfunc_set_ids)
- BTF_SET_START(bpf_fs_kfunc_lsm_only_ids)
- BTF_ID(func, bpf_set_dentry_xattr)
- BTF_ID(func, bpf_remove_dentry_xattr)
-+BTF_ID(func, bpf_file_set_write_hint)
- BTF_SET_END(bpf_fs_kfunc_lsm_only_ids)
+>   mm/shmem.c | 7 +++++++
+>   1 file changed, 7 insertions(+)
+> 
+> diff --git a/mm/shmem.c b/mm/shmem.c
+> index 1ecda28178e3..46e30b1f5ab8 100644
+> --- a/mm/shmem.c
+> +++ b/mm/shmem.c
+> @@ -3321,6 +3321,13 @@ static struct inode *__shmem_get_inode(const struct mnt_idmap *idmap,
+>   	info->i_crtime = inode_get_mtime(inode);
+>   	info->fsflags = (dir == NULL) ? 0 :
+>   		SHMEM_I(dir)->fsflags & SHMEM_FL_INHERITED;
+> +	/*
+> +	 * FS_CASEFOLD_FL is directory-only; mask it for non-directories
+> +	 * like ext4_mask_flags()/f2fs_mask_flags() do, or the
+> +	 * shmem_set_inode_flags() call below fails with -ENOTDIR.
+> +	 */
 
- BTF_ID_LIST_SINGLE(bpf_inode_init_xattr_ids, func, bpf_inode_init_xattr)
+The comment seems verbose and can be simplified as
 
-pw-bot: cr
+/* Only directories inherit the casefold flag. */
+
+?
