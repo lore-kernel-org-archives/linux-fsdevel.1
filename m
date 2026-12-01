@@ -1,65 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122249;
-	b=aKyJs0Y2klvBVN7G5/4lCAnuYGyT9vdXBSPZo9fBqux8DC4iw324uExSiOmgTGtIKW9G
-	 k1ObxJIMBJm1xjNZ7CEGJuWFD5YZ11q4z+PnG6qiN/6u5/rIH6UhTvSEaIwt+f+3amuQw
-	 v/i7S/aKEn4H0Y1HYGoHjxE8e6yMFwC3jQo/Ly56TN9ute1+n682jvdENaBn/p6w+NTNF
-	 cBTpvp+gUp/ZNIBtxHB28Ab7Irw6z9edBktmcfjBG4Tz4aG4uNhOKaYehFUc9IESh7+Nt
-	 J9d38vEHeJU/2OSEL/vX16FtYl3L8d79/c3E+vgmSbJ7KDgVvcIEYIamCygcON2HWXg==
+	t=1796122651;
+	b=olov4UdJZ9MqoUWON74rO+57C9yt/jvMMX3F632RPL0kCPPD7bbcItWh3t1z65h4egZM
+	 etPHDm9Q3uIZaLDbgYfhsP8i7GoBVitWukPuNcPwsPLDTwOO1ImxxuRuynD1o3XPoc6IB
+	 tp0SNe38Mvr31XO7yN/987p4aLjuoHXQiU2iZk4jpgsYbcYT4DhpCeb56QFdz95LwdRLl
+	 6ERcW5B6kcypVp3asRsTv9L/JQkPCydbvsfCFItDoCHWLq6zo2dMzFEx/Sw30TM/xAGfI
+	 vE0CS7ODNVxlsHWpDPCDYYIgt5JMPc9cEHUyOqUxn22mxj7CfaVATWtu+t95aEdS3lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122249;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122651;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wPYbguI3jZPjAO4HQJ3wvdwsflQVCrxLK6IUq2RyYq8=;
-	b=b1K0TPDRNIPNhIKTN+M58lPzx9aNf7+fFnp73RKlOau2MtdkWEykUyEFRwqg89YIy2g8
-	 hzQfUQFEHm3KU+YHAkPCuRLA9hjnqjbDJVw6lfCZesFgpzQn2VAPrHWtOXQ0u8nBRMNcP
-	 dRSABEr7atMZranhSjIH4E7a1haHOs/YwX35eSjlspNiIlutcokF9kVRGA7BgBgWTMR59
-	 wtP9edDxAfK1fkfBrZnIZ5wLYWnh2bHbZ5RXEY3vUtVvGC2GQ+P/8nw5u+5CvnVEXOqNi
-	 +oBheOZjBqgsot79NaD1sNPXm6XRehl/Yi9v0/JuavRxll4f1hohAlRWBpPJs+KgVLA==
+	bh=5Avv/oh1IURpEXF9VxrCrv1t1WcVOt7tLGWfpGa5VrY=;
+	b=DgcV4Cj/dGOV4uJRtEl0JPwlnoV5OeaiVoSni+ltXO9t34mbOgDJ6W00aLLyL2V6IY5j
+	 L1VDYHRgi9O2tzEOJXWyN3c/Ity7pp7KMpfYKs2Ri4Q/CpnZh7ecgNoaVSTx2yxTLQkWD
+	 z513UShCBBA57T9XicPtnxNBIxRzChk88xAWtp5bWSFEOj+yjoHniIhW9KGlElD96oHYn
+	 YkI5xQNiMeJZVXYHyllLr9o0CWDv/fNwaeZh7uQRUX4ASVXEBJ7l0zckfEbNECG5awiU0
+	 61s7Ri9jieYmMtXuE9pcdb/OqOerVuFbZtykoQ18sDvPPcJeqQHLyAjkM/0GOZ6E9/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADap3rgZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eq95jnRp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10898606A32F;
-	Tue,  1 Dec 2026 10:50:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CAD9606A33A;
+	Tue,  1 Dec 2026 10:57:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADap3rgZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BB561F00898;
-	Tue,  1 Dec 2026 10:50:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eq95jnRp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 953DF1F00898;
+	Tue,  1 Dec 2026 10:57:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122248;
-	bh=wPYbguI3jZPjAO4HQJ3wvdwsflQVCrxLK6IUq2RyYq8=;
+	s=k20260515; t=1796122650;
+	bh=5Avv/oh1IURpEXF9VxrCrv1t1WcVOt7tLGWfpGa5VrY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ADap3rgZaHN1KH+EB/nSW/MMLPUGwWyP0RqAvmEMGjOmnmBCFExjZBXu7PDbhqhJE
-	 T7vnABVyVf8pvt5loeAbgxdE4QZ0Wrdz+2QkDKE4JjUXuhvjr6kMrNV3vdc0H4yrFu
-	 yjpy4oSQuF56XwjK5am5ZO1HVywwp4qvMt9rwpdOqw0fPiaesmyfj52r0cVNsXpXgz
-	 k8vliDXO2rkksbLa5yKapio3IGyvmYZRh7+VED3AW4B1dVV9dAjdZhUOK8lxNbOoki
-	 vTblVjT0bRV28x+ED4FHr2B2KkVc0SIg0VkEyaYkAaQccGs7kpDKuA3826VH/+EOtx
-	 upHAwH2ehWjrQ==
-Date: Tue, 1 Dec 2026 10:50:37 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
-	Andrew Morton <akpm@linux-foundation.org>, David Rheinsberg <david@readahead.eu>, 
-	Hugh Dickins <hughd@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, David Hildenbrand <david@kernel.org>, 
-	Jann Horn <jannh@google.com>, Alex Shi <alexs@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Pedro Falcato <pfalcato@suse.de>, 
-	David Rientjes <rientjes@google.com>, Rik van Riel <riel@redhat.com>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?utf-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, Arnd Bergmann <arnd@arndb.de>, 
-	Stephen Rothwell <sfr@canb.auug.org.au>, Muhammad Usama Anjum <usama.anjum@arm.com>
-Cc: codalist@coda.cs.cmu.edu, linux-mm@kvack.org, 
-	Andrei Vagin <avagin@gmail.com>, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 1/4] coda: never point a file's f_mapping at a
- container's mapping
-Message-ID: <aw6mQyI1XWAuPHG_@gremlin>
-References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org>
- <20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org>
+	b=Eq95jnRpAAjmPDdDNC5R1idKl/afmzxD0qwWIgvyLAR6phJKe//x3ApS+RTnX1+Kw
+	 QAyFpiBmZi9Mz25N8jbLMMBSPgF4hfDyTCS4e2oxxnOfVwQPJK9gqKmy9GC9cMu4UA
+	 KT2ZsSsv7bZ88HQ7zrHbPu/7pe01+H+QB309+Q63BACw9hRzIc8gxxPqF88gOQf3fj
+	 Ac75wylRM1HLxl8Pgi08W5qxfQV5N6xMojsST+gR2fMln3W3ww4RzrMe4hKt3vkUeO
+	 EphPHLj7NK1834VhY31oIyRPWT52XB7f67XAgEZI+R5a0P794u012mFZN718VQTHbf
+	 3Zmo1ep+YH36w==
+Date: Tue, 1 Dec 2026 11:57:26 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Abhishek Khade <abhishekkhade69@gmail.com>, bpf@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org
+Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, 
+	viro@zeniv.linux.org.uk, jack@suse.cz, linux-kernel@vger.kernel.org
+Subject: Re: [RFC] bpf: Is an open-coded bpf_iter_mount kfunc wanted?
+Message-ID: <20261201-datteln-umbesetzen-rundlich-4291926d5a8f@brauner>
+References: <CANspbQrVUG8h5ZWBW6croG=+VnDoseeJvPwid=gYazA4aKRjOQ@mail.gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -69,16 +57,23 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org>
+In-Reply-To: <CANspbQrVUG8h5ZWBW6croG=+VnDoseeJvPwid=gYazA4aKRjOQ@mail.gmail.com>
 
-Jan - can I leave this patch with you to figure out and either take through your
-tree or if you feel an alternative solution is better to handle yourself?
+On Fri, Nov 27, 2026 at 03:43:32PM +0530, Abhishek Khade wrote:
+> If an open-coded sleepable iterator (taking namespace_sem during step
+> lookup and returning a trusted struct vfsmount * or struct path) would
+> be useful for BPF LSM / tracing use cases, I would be happy to work on
+> an RFC patch and selftests. If bpf_probe_read_kernel() or userspace
+> listmount() is preferred instead, please let me know.
 
-We can take the remaining 3/4 in mm.
+It's not something I'm willing to entertain just yet. Either the
+iterator holds namespace_sem across steps and a BPF program gets to sit
+on a global mount lock for as long as it likes, or it drops the lock
+between steps and then there's no stable position in the tree and the
+mounts you hand out can go away under you.
 
-Thanks!
-
---
-Cheers, Lorenzo
+Walking the mounts of a mount namespace is what listmount() and
+statmount() are for. They give stable mount ids and it's possible to
+resume from any of them.
