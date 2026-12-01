@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123839;
-	b=le2UWGsGcvc7zKckfZJ/PjHb0CGF/lOUmrBY6cHH6FsRCGzag1j8x9N0NTj0k0YIa3SO
-	 T/+uOE6XoOjGG6MvmvYf653FnN1BAaO5F49LKZ/MzkWwOfE1Oeg46mkyuh1WI8Y8wAU8h
-	 b9JGzBK0e/etQdzxMH1H633n5sclmYOgpGQRyhJ4Q0Micks8N3t/ky3SineYbxTOS4Jbs
-	 uWm7fGJn7vOHxCElI4ORal+zAQyxgV6iHnDrkhjZHlGG4WX+ceBRV4J+Oe967S1a9Ed+r
-	 PCxWqf8+Y/XR+QkWLX0OD7I9d4ilQV9NPNY/a9NseRNV0qtqp3liYE51Yg92tWsyZMw==
+	t=1796124346;
+	b=uiN7F9d9oQ3h4iVrExHPFpalbwDbt964qJePM2ljsFIKRBDJXIWJqvgvKyr9MaGV1JXX
+	 Vrv0qcoj/heizu4IqexfYMr3TzssvQX9T3EoM+Az3WhlpKaq7KSH8ztEyXlJMN7c6VAgx
+	 WOYMZee47cJM/wFqmZ5JjYOoecfjGV8jBV8KHJemJj3TlA1OMaj8z5g0aZX8B2i5mBx8z
+	 ielLilFVurDRLIr61SYTAVwf8sWUs2ZN8PHlBGS9uk+ya80rfVGPBouFUOhbaFTdDb4v2
+	 yyRxrvLKTa/VLp9EJXCLkcZVMVyAIq2nxJWtfuBSqJwI9gK3+t84/F6qnQIjJUKzSRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124346;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=s1p+hqN0vF9X3ujvO9+6xM5Ot0qfySw4FasEc0kbPIU=;
-	b=3M3ddCyfKs5rWkL2gCeybTYjTkPvvvxZbeUrwLSZt1P9rJCdkdJ9TWRo2UvCmXEr5I/M
-	 y1MCcGJCO4YDV+rwMMlYfFYQBgBKLFzQWl2YA3vALbOy2PUy3Ot0as2vomLskkJvvTEdk
-	 Q28yZd/2k9ZEINcdqvzZQ3aNtfti0D3q0lmQcrc/lgmxjjMalHbs0EIT8mbp26yH1klqA
-	 TTO6Rl7XsDMbgg7HD4/f9JRDD2Lc79cEjD7pHw5Dj4ICRpgGVvBta0/u21YpWEfeFG96T
-	 WzQkmPREHpdGJ7abwbbuzXosjjb6f+1xKZG8K5D3DWEn/yqsHUP6Vod6vmugL3z7d+Q==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2Pv5c4lhAbT9Y9IOmvtfFqTeOKx1wF/sKq7P5XipGGY=;
+	b=0MsbVnuMP1z3c+/iWkjG/rY97g96qSbhU5iVR3tw8SAOvCrWZKGxlmT/tVz9/LNP4dSj
+	 lBg6U7mryTX9JlunRhNqBOpRA9+9GanU253441MNfsL1groZpJNfWsUTV7O+BCsu1kaCh
+	 0MA45EcnPihbDUAv1qS39DsbrlC21e9NYrAvnBsOuOyaTJTFqoJ8WjmoO3+EwneDjXTMb
+	 WS8hZBcfVlrlsQWTwH3I9tD8ImSdVl+hfC//UGgpPIMpbGFLZUjd4klXatQbTwvhPSSKu
+	 IiTxod+g9tNrGTFiv2dzQdI7+lJdFDLXXkvTUUWJY+zSwjSc9qnCKjr9NT9M15h71eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3cWGpj4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8AYrdfY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE46C606A320;
-	Tue,  1 Dec 2026 11:17:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE519606A329;
+	Tue,  1 Dec 2026 11:25:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3cWGpj4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADC141F000C1;
-	Tue,  1 Dec 2026 11:17:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8AYrdfY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97AF31F0089A;
+	Tue,  1 Dec 2026 11:25:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796123838;
-	bh=s1p+hqN0vF9X3ujvO9+6xM5Ot0qfySw4FasEc0kbPIU=;
+	s=k20260515; t=1796124346;
+	bh=2Pv5c4lhAbT9Y9IOmvtfFqTeOKx1wF/sKq7P5XipGGY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m3cWGpj4aekCXWXhkLe5Lm2rhwKptD8zmUqk2QGzGOaDSdKxl0QJ0cvpFc9LyTqQ6
-	 b/CVaA7hEUXmEaGH6Fb8m0sFRgPPzxq5QTwC2iK6L1VOs0k1y+GWAtWXEdE/ptO9Xs
-	 Cl8GcgGCq010rMmFh0ts5oyBD2OZ/CaJ20ttut7V94nKkhWiZpz6rqObAPIm+H9b18
-	 5q8V3HRIgnnTjndhIaUoebzi46M+o/sQ8jy+d2iYSV9JVq4D48vGC+s45IC+03JL/q
-	 NSur6IlSX0GPXAqbHJr/S49lHt+ux+Q2kQfkGlzPWP0NYzGfTII5V2LRIM5GIGwzBP
-	 zW5QmzJFTDXAw==
-Date: Tue, 1 Dec 2026 12:17:13 +0100
+	b=j8AYrdfYl8dyDBf37l4eCwjh2cQ1FRHsaTrDnpYEl/nGlJ2OH+db5m8dPtzNfUDbl
+	 crR5YUh0Q4qzjY4i5rCwWm541RcJ7zAs22dwj/5VdN6S3uOx+ermjQnYimmPxLs79i
+	 RdyntLczFbKFi+uQh4gRmjjcnUhWwvwKBF1ySU4inmOzuUXnY6Im+rLqARFEePyK/H
+	 tSboP2h8ZztCtXEKMU3eS9XqOWf8yEGK0zkmdjUljkQ3vbikmaKnVMzjP1xQ4eljuR
+	 sb42YsVAQtTHJSYDxI3tUVk2n0gzdiVDh5vbnaFBxvjoNgf2maQSid0+4utSRMvpIX
+	 7aFkJk37CnJJg==
+Date: Tue, 1 Dec 2026 12:25:42 +0100
 From: Christian Brauner <brauner@kernel.org>
-To: =?utf-8?B?0JrQvtC90YHRgtCw0L3RgtC40L0g0JDQtNC30LXRgA==?= <adzerki@gmail.com>, 
-	viro@zeniv.linux.org.uk
-Cc: Jan Kara <jack@suse.cz>, Mateusz Guzik <mjguzik@gmail.com>, 
-	Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, 
-	Amir Goldstein <amir73il@gmail.com>, Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
-	linux-fsdevel@vger.kernel.org, linux-ext4@vger.kernel.org, linux-nfs@vger.kernel.org
-Subject: Re: iget_locked() reports -ENOMEM for an inode that is being created
-Message-ID: <20261201-advent-fahrkarte-zierlich-b5b73df9e312@brauner>
-References: <CAF-fXycihpLa15gOKJqx0OcXtv657e-Hr2Da97i-3=BdxCacQw@mail.gmail.com>
+To: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
+Cc: dhowells@redhat.com, jack@suse.cz, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, netfs@lists.linux.dev
+Subject: Re: cachefiles: cache objects get created on a frozen cache
+ filesystem
+Message-ID: <20261201-gebinde-kurzreisen-machwerk-7c9ac263203c@brauner>
+References: <20261114-hingen-unannehmbar-gelage-7397ef6d8e33@brauner>
+ <20261128184841.4728-1-drifabdelmalekmohamedsaid@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -62,12 +60,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAF-fXycihpLa15gOKJqx0OcXtv657e-Hr2Da97i-3=BdxCacQw@mail.gmail.com>
+In-Reply-To: <20261128184841.4728-1-drifabdelmalekmohamedsaid@gmail.com>
 
-On Fri, Nov 27, 2026 at 10:06:46PM +0300, Константин Адзер wrote:
-> (January 2014). Would you take such a conversion, or would you rather
-> handle I_CREATING differently?
+On Sat, Nov 28, 2026 at 07:48:40PM +0100, Drif Abdelmalek Mohamed Said wrote:
+> Hello everyone, I'd like to take this one unless one of you is already working
+> on it.
 
-Sounds ok. Your mail never made it to the lists because it was sent as
-HTML. Please use plain text.
+Sounds fine. It's the same pattern as for ecryptfs and as the xattr
+helpers already do since 80887f316729: take mnt_want_write(cache->mnt)
+before the parent's inode lock and drop it after. The call sites I know
+of are:
+
+- kernel_tmpfile_open() in cachefiles_create_tmpfile()
+- vfs_mkdir() in cachefiles_get_directory()
+- vfs_rename() in cachefiles_bury_object()
+- vfs_unlink() in cachefiles_unlink()
+- vfs_link() in cachefiles_commit_tmpfile()
+
+Please double check that there aren't any others.
