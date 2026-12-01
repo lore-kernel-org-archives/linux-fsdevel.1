@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796141542;
-	b=XP2HwB7Ikh08iTZ4egbPxCPi5+05mf0IaFu2Ew259DpTP8FlAOj+72F80TXB8x/IpSPL
-	 uuWznfFMDmavwIiWlRJE2UgHVofYLlfgXYqPKT/e3kLPj+q0eSCatkmWsj/VnOJbDpYsU
-	 AXM6vry2Adfvmb+YmXK2pcQvVS2NVwXTYJVlhHot0jNwJTrnItFfjFfNJQKL9MhjWezq8
-	 QzFQEbGGSdr33jmP4lWyVYeJWP/tdxVLOt+FqMN2BAAC3hTGYlO7V5AyZfntZ2CDhuYkb
-	 4vZf6IoZ6gmpsFeEfRKObOoWNI0fAa56wH5Ospx0P33zsu2QvjiW//5DBpYVFoNhsBw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141542;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LANClyG8I9ykflJKHoFLgr24YRDvvlFgEKkSnEtc38M=;
-	b=AlK9mU18h64oDDVsLZamFc+bKCBXaeFro4+0+5uXomcRjO3lSxB8mx+JngH2TfcIky/g
-	 tLQ5x3xxQ9nb+IqZH3P9TkSup0bSw+1EpBxdHOGe4DqYcRFRWnxjSg/i78hGeE7EPrgM0
-	 s07JH+aor3bVBFxQklo56LxX92e4Q6ew/js1z+jsttgBeJ8cilVIrTCXXX5ZyYcDSk6km
-	 3te3SBUn6laaJ40oPMMN1vDPXOl9/z/avA2MSmiqk8HJUKKwsupuwvk9TgGLD7PJdVXlx
-	 2UUVO+5PAyOCplEJKDZ1VNrfwj6IfnAFT6QnNbUWERbqb4wpJBv2B1Sy9lqTZ2Rj3Rw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwKTbu2x;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B827A606A31A;
-	Tue,  1 Dec 2026 16:12:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwKTbu2x
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796141542;
-	b=PwRAscBE6r8KTFmXYlA7wtdf+8BPFRt4ALG8Y/iOfZHZT/J4aA+0IzRkrdShlNqf6fba
-	 3a9D9A8tEouD2A8lQRRyUjPiDDugn9RrKvxX1/R5buQg5xMFH+YqDUhkkKCIzzz8yelxX
-	 QCYYMsFYkdPkScUQ7HFCqdIOvYee1wSiaifG/gxDJKxzE9LVok5w70SxiQJBJlSU0wmNU
-	 Ft4aozhcuDgrj5vGo696YlfX6RArh7jRAE9D7vOVniewnTCeBtQKpVLjpmwemblCj4etJ
-	 D8QP8u/jEuCu1/BUxUo4J6UB6g8D1Fqg9Yo7CpuxwixKHwXDJApvnI9dJbgMQExhIjQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796141542;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LANClyG8I9ykflJKHoFLgr24YRDvvlFgEKkSnEtc38M=;
-	b=bD/erm60haZ6rJ9s18uFrF1GweH/1Hip9qsfsQt4eAhYpFWDCQiBkWLa5YX20vWC/7n+
-	 fZu/4K7qnCtCEpj6gZaStL38qDbsDZUP5f1GhUJ/5dm1ssluF0WOWWvOzDp86kA5ooxaR
-	 gZBgN62bZWMJhgPIkW6T3kyuVSfceULYRV+8Ogt6jpGakF2JgZzk/YyngLKK/llIDkxU9
-	 7RMtCKwkVvwd285gDZQGp0ioFFTS9TNDhwKQQ2eVwxpfouhmsX52XtFRy8DhTwvgDby9T
-	 9y8Wk7HD0p0bJWr4zxqL69xgfG5VxfiAQetqMkPF3wm3K3UObL6z7Q64BFCRpghlHvA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796142417;
+	b=O2rcKo33JYUZbdxMI4IhM44xXMNN2KHYeFmAQMEG8P7jpHDh0eivsp89FIUWqWt8gzHv
+	 y2isg2HDV+ulmYLRI4BVaSlK12rK1tecA3WO4y0s3kg5go/TZlIZR/vtdOwsE7awjYIeC
+	 zqIK8QKUxS1uYdPRegHWCtvkarVFUpa3ETRUdr5mQZ2VU7S+XkWHIUezOjSprsfN2lMpF
+	 SE+1DPVq9pf0+W7J0XrfFlXcMAINuzbd3qTo/0PHsOG85iZeGJbyPZbyh3m5vWPd6mw7v
+	 5fgElcTOs73lxiWlTRwtB8pB8+e6/352FnVAvPOl9b0fxS7oK2OtbweHwWz1cGx5xRw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142417;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=wizu3QMBFDGPULlL5fglWg3tqsGyeCiGnyiO999Xu3Y=;
+	b=10FHcHXdpL9T8aUY5Mijky5/xV7fSEQu9RHot5jNY9DX3Qj5Lds9N102GWZ7rpaRYfqK
+	 POohbixnCWdPCcWzs5tyJZe4LvV/6QLyAukbZN+fM/0NKeVcuqZr5+prxFst8MRixz/GW
+	 aCScrlgvMN+qE9tLAsFh5it2smHaJkKru4c44Xu1K0iAj+ozRWtItdat2pD2V+OrcB7O7
+	 H+AsCwAnoW+niXKnuosctcK5Oimkz4EyfciQUNnALHRyt1cn8cb9NKnj79kQ5am5Uxa+i
+	 J8arcix03sKGccR9Mg7/b9e2N9+wyTrn2JvERL90XHVp/GZ1uOFB0x5rmKlr6yYSXOQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A6iCfDxt;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EE6AF1F000C1;
-	Tue,  1 Dec 2026 16:12:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796141542;
-	bh=LANClyG8I9ykflJKHoFLgr24YRDvvlFgEKkSnEtc38M=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=DwKTbu2x7JDwcxeHvZ0aQHlinwl6CisET7vR2jEVsbR+akt6Zkn+D5W4cArhVjiNI
-	 zKb576mGWTv/83/15kXvAY1FpO5qDMqQ9grHbUhlHLCGLTMBiIhNuj+R9a/8Tv5A5f
-	 iQctiCBL+Ey2yFBhlrMkleHTQztZ/HF6xX0ReeIXzQhB/2ALs5tO/j1GNaSV5KMUOW
-	 QENZ1nNkcIH9HvKPeDoMW0FDEFVXWKMgbiMJdeP7HggoJydUSiMT46vJ4+dmYToSR5
-	 YB/RuPlmY00stP1QoN1q4uSOnbVwY16DMCOl2oMKTkpkhmPghzkpP047u1vJbhABc3
-	 oOqR6RgBV5ZqA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 761824EE9A;
-	Tue,  1 Dec 2026 16:12:19 +0000 (UTC)
-From: Justin Oberdorf via B4 Relay <devnull+joberdorf.ddn.com@kernel.org>
-Date: Tue, 01 Dec 2026 11:12:18 -0500
-Subject: [PATCH] fuse: io-uring: end the request of a pending send on abort
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9392E606A68D
+	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 16:26:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9392E606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A6iCfDxt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796142415;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wizu3QMBFDGPULlL5fglWg3tqsGyeCiGnyiO999Xu3Y=;
+	b=A6iCfDxtnYAqiekx0O34gmWIMyvkeX1yHT4pBvdp1Kn2LDqSfkc1tH6X4b9iY1BPvSFH1H
+	UE6RvH35IaCVgwpV1ABH7sHEf4sHfUtnLPmu5ThgWeDgKQad53cW0aI3awG+eEp5uZrP3x
+	+O7mrBzgQkaWQwD+aGsKCkFdtVauU9Y=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-34-7bGJilM1M8m_j09HkRDqSw-1; Tue,
+ 1 Dec 2026 16:26:49 +0000
+X-MC-Unique: 7bGJilM1M8m_j09HkRDqSw-1
+X-Mimecast-MFC-AGG-ID: 7bGJilM1M8m_j09HkRDqSw_1796142407
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 31CA8180AE8F;
+	Tue,  1 Dec 2026 16:26:08 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 82C1630002FA;
+	Tue,  1 Dec 2026 16:26:05 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Tue,  1 Dec 2026 17:26:07 +0100 (CET)
+Date: Tue, 1 Dec 2026 17:26:04 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chen Linxuan <me@black-desk.cn>
+Cc: Hungyu Lin <dennylin0707@gmail.com>, akpm@linux-foundation.org,
+	brauner@kernel.org, adobriyan@gmail.com, jannh@google.com,
+	jack@suse.cz, sforshee@kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] proc: also check the opener's capability for
+ oom_score_adj and oom_adj
+Message-ID: <aw71HPqPl1uTB02M@redhat.com>
+References: <20261126045222.20770-1-dennylin0707@gmail.com>
+ <CAC1kPDNf6CYcwJkQKtP2Rd3xy2MwCz9G-z6ay_GEXAOLK1iO8w@mail.gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -82,282 +82,75 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-fuse-uring-abort-pending-send-v1-1-3386615f48c3@ddn.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTsJ7aKxXsW4gPYHx0UhM9SYE
- O5u0dXLt3k7GVRgdOt2UrzFZCkN7tJReg5lBktuJt/74HzveKoGripl5mFcdOMVJZ+yVs4pRBc
- RryEnao9VMcnn978//rY6vpC2c0rH8QX+dy6VgQAAAA==
-X-Change-ID: 20261201-fuse-uring-abort-pending-send-dc6919e986dc
-To: Bernd Schubert <bernd@bsbernd.com>, 
- Joanne Koong <joannelkoong@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
- Pavel Begunkov <asml.silence@gmail.com>, Luis Henriques <luis@igalia.com>
-Cc: Miklos Szeredi <mszeredi@redhat.com>, 
- Bernd Schubert <bschubert@ddn.com>, fuse-devel@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Justin Oberdorf <joberdorf@ddn.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141539; l=9850;
- i=joberdorf@ddn.com; s=20261201; h=from:subject:message-id;
- bh=M0Zf7jdrGNwDkIzMSPBXrsgRtCgPBfzP8SWSXlkW5y0=;
- b=dGUslD4AU4wgRne44s76K1f2HPSeIISaoGlkn0W3mNTbL+9v7LhZ+AMcRoHGQ2aPuszo+0ZMv
- Cl8s/7TSKlWDZQAujtf0WdtXV3dAHf1p4Gg5FR0+kP4zTqRodAe/pYC
-X-Developer-Key: i=joberdorf@ddn.com; a=ed25519;
- pk=OHc7Su6VhkuLCfrOiCyRlRtlCwAhd27REBDw2juhdE0=
-X-Endpoint-Received: by B4 Relay for joberdorf@ddn.com/20261201 with
- auth_id=1713
-X-Original-From: Justin Oberdorf <joberdorf@ddn.com>
-Reply-To: joberdorf@ddn.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAC1kPDNf6CYcwJkQKtP2Rd3xy2MwCz9G-z6ay_GEXAOLK1iO8w@mail.gmail.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-From: Justin Oberdorf <joberdorf@ddn.com>
+Damn ;) let me apologise first, I'am afraid my comments just added
+the unnecessary noise to this thread.
 
-When a request is queued through io-uring and a ring entry is available,
-fuse_uring_queue_fuse_req() (and fuse_uring_queue_bq_req()) assigns the
-request to the entry and dispatches the send as task work in the server's
-task (fuse_uring_dispatch_ent -> io_uring_cmd_complete_in_task). Until that
-task work runs, the entry sits on ent_w_req_queue and the request is on no
-list at all (fuse_uring_add_req_to_ring_ent() detaches it; it is hashed
-into fpq->processing only by fuse_uring_send()).
+But don't worry, I am going to add even more noise, please see below.
 
-A stopped server never runs that task work: SIGSTOP, a frozen cgroup, a
-debugger. That is exactly the server the request timeout is there for, and
-fuse_uring_request_expired() does see the entry (ent_list_request_expired()
-on ent_w_req_queue) and aborts the connection. But the abort ends nothing
-for it: fuse_uring_abort_end_requests() ends only fuse_req_queue and
-fuse_uring_teardown_entries() handles only ent_in_userspace and
-ent_avail_queue. The caller stays in request_wait_answer() until the server
-is continued or killed, and fuse_uring_async_stop_queues() logs
-" ent-req-queue ... state=3" every 50 ms meanwhile. An idle server has
-every entry available, so this is the common shape of a frozen server, and
-the request timeout is ineffective for it. With FUSE_HAS_SYNCFS the caller
-is sync(2): one stopped server pins every host-wide sync in D state. The
-classic /dev/fuse transport leaves such a request on fiq->pending, which
-the abort ends.
+On 12/01, Chen Linxuan wrote:
+>
+> LGTM. A few additional comments below.
 
-Reproducer, with libfuse 3.18's example/passthrough_ll (its io-uring
-queues run in the multi-threaded loop) and the timeout from the sysctl, so
-no server option is involved:
+Same here, please see below.
 
-  echo 10 > /proc/sys/fs/fuse/default_request_timeout
-  passthrough_ll -f -o io_uring -o source=/some/dir /mnt/x &
-  cat /mnt/x/file          # the ring serves
-  kill -STOP $!
-  stat /mnt/x/file         # from another shell
+> On Thu, Nov 26, 2026 at 11:50:54AM +0100, Oleg Nesterov wrote:
+> > do we really need to keep the old capable(CAP_SYS_RESOURCE) check?
+> >
+> > If a privileged opener of /proc/<pid>/oom_score_adj passes fd to
+> > to unprivileged writer, we probably don't care?
+>
+> I agree with keeping the writer-side check: a permission check should not be
+> relaxed without a detailed justification.
 
-v7.4-rc5: the stat hangs; from 5 s after the abort the kernel logs
-" ent-req-queue ring=... state=3" every 50 ms; kill -CONT (or -KILL)
-frees it - 45 s later in the run traced here. ftrace of that run:
-fuse_uring_queue_fuse_req from stat on CPU 5, fuse_chan_abort from the
-timeout work 15 s later, and the queue-5 thread's
-fuse_uring_send_in_task only after SIGCONT. With this patch the stat
-returns ECONNABORTED 15 s after it was issued (the timeout plus one check
-period), the server still stopped. Our own server, which negotiates the
-timeout at INIT, showed the same with sync(2) as the caller.
+OK, agreed. In case it wasn't clear let me repeat: I didn't really try to argue,
+I just tried to understand this patch.
 
-Fix it in two halves that hand the entry over under the queue lock:
+Oh. Now let me also repeat that I don't really understand this code, so you
+can safely ignore me.
 
- - Entries dispatched to task work get a state of their own,
-   FRRS_FUSE_REQ_PENDING_SEND, set under the queue lock by the two
-   dispatching paths. The synchronous send in
-   fuse_uring_get_next_fuse_req() keeps FRRS_FUSE_REQ: it copies at once in
-   the server's own syscall.
+-------------------------------------------------------------------------------
+That said...
 
- - fuse_uring_abort_end_requests() detaches and ends the requests of every
-   FRRS_FUSE_REQ_PENDING_SEND entry (fuse_dev_end_requests(), as for
-   fuse_req_queue). The entries stay for their task work.
+So. To simplify, lets forget about "legacy", ->vfork_done, and CAP_OPT_NOAUDIT.
+And about this patch for the moment. In essence we have
 
- - fuse_uring_send_in_task() takes the queue lock first: on a live queue it
-   claims the entry (state FRRS_FUSE_REQ) and proceeds as before; on a
-   stopped queue, or on cancel, it releases the entry the way the cancel
-   branch did, ending the request only if the abort has not.
+	if (oom_adj < oom_score_adj_min && !CAP_SYS_RESOURCE)	// CHECK 1
+		return -EACCES;
 
-ent_list_request_expired() tolerates an entry whose request the abort took
-(a concurrent fusectl abort can race the timeout check there).
+	oom_score_adj = oom_adj;	// unconditional if CHECK 1 passes
 
-The entry's cmd still completes only when its task work runs, so
-fuse_uring_wait_stopped_queues() keeps its semantics: killing the stopped
-server is what releases the ring, as before.
+	if (CAP_SYS_RESOURCE)					// CHECK 2
+		oom_score_adj_min = oom_adj;
 
-Fixes: c2c9af9a0b13 ("fuse: Allow to queue fg requests through io-uring")
-Cc: stable@vger.kernel.org
-Signed-off-by: Justin Oberdorf <joberdorf@ddn.com>
----
-Single patch; the description is in the commit message.
----
- fs/fuse/dev_uring.c   | 89 ++++++++++++++++++++++++++++++++++++++++++---------
- fs/fuse/dev_uring_i.h |  6 ++++
- 2 files changed, 80 insertions(+), 15 deletions(-)
+This already looks messy to me, but perhaps this is because I don't really
+understand this logic.
 
-diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
-index 460776cd69cd..874ea0c2a561 100644
---- a/fs/fuse/dev_uring.c
-+++ b/fs/fuse/dev_uring.c
-@@ -194,6 +194,40 @@ static void fuse_uring_abort_end_queue_requests(struct fuse_ring_queue *queue)
- 	fuse_dev_end_requests(&req_list);
- }
- 
-+/*
-+ * End the requests of entries whose send is still pending as task work in
-+ * the server's task (fuse_uring_dispatch_ent). That task work does not run
-+ * while the server is stopped (SIGSTOP, a frozen cgroup) - exactly the case
-+ * the request timeout aborts the connection for - and nothing else would end
-+ * these requests: they are on no list, only reachable through their entry.
-+ * The entries stay for their task work, which finds the queue stopped and
-+ * releases them (fuse_uring_send_in_task).
-+ */
-+static void fuse_uring_abort_end_pending_send_requests(struct fuse_ring_queue *queue)
-+{
-+	struct fuse_ring_ent *ent;
-+	struct fuse_req *req;
-+	LIST_HEAD(req_list);
-+
-+	spin_lock(&queue->lock);
-+	list_for_each_entry(ent, &queue->ent_w_req_queue, list) {
-+		if (ent->state != FRRS_FUSE_REQ_PENDING_SEND)
-+			continue;
-+
-+		req = ent->fuse_req;
-+		if (WARN_ON_ONCE(!req))
-+			continue;
-+
-+		ent->fuse_req = NULL;
-+		/* detached since fuse_uring_add_req_to_ring_ent() */
-+		list_add_tail(&req->list, &req_list);
-+	}
-+	spin_unlock(&queue->lock);
-+
-+	/* must not hold queue lock to avoid order issues with fi->lock */
-+	fuse_dev_end_requests(&req_list);
-+}
-+
- void fuse_uring_abort_end_requests(struct fuse_ring *ring)
- {
- 	int qid;
-@@ -213,6 +247,7 @@ void fuse_uring_abort_end_requests(struct fuse_ring *ring)
- 		spin_unlock(&fch->bg_lock);
- 		spin_unlock(&queue->lock);
- 		fuse_uring_abort_end_queue_requests(queue);
-+		fuse_uring_abort_end_pending_send_requests(queue);
- 	}
- }
- 
-@@ -225,7 +260,10 @@ static bool ent_list_request_expired(struct fuse_chan *fch, struct list_head *li
- 	if (!ent)
- 		return false;
- 
-+	/* NULL once an abort ended the request of a pending send */
- 	req = ent->fuse_req;
-+	if (!req)
-+		return false;
- 
- 	return time_is_before_jiffies(req->create_time +
- 				      fch->timeout.req_timeout);
-@@ -1745,9 +1783,19 @@ static void fuse_uring_send_in_task(struct io_tw_req tw_req, io_tw_token_t tw)
- 	struct io_uring_cmd *cmd = io_uring_cmd_from_tw(tw_req);
- 	struct fuse_ring_ent *ent = uring_cmd_to_ring_ent(cmd);
- 	struct fuse_ring_queue *queue = ent->queue;
-+	struct fuse_req *req;
- 	int err;
- 
--	if (!tw.cancel) {
-+	spin_lock(&queue->lock);
-+	WARN_ON_ONCE(ent->state != FRRS_FUSE_REQ_PENDING_SEND);
-+	if (!tw.cancel && !queue->stopped) {
-+		/*
-+		 * Claim the entry: from here on an abort leaves it and its
-+		 * request to this path (fuse_uring_abort_end_pending_send_requests).
-+		 */
-+		ent->state = FRRS_FUSE_REQ;
-+		spin_unlock(&queue->lock);
-+
- 		err = fuse_uring_prepare_send(ent, ent->fuse_req, issue_flags);
- 		if (err) {
- 			if (!fuse_uring_get_next_fuse_req(ent, queue,
-@@ -1756,21 +1804,28 @@ static void fuse_uring_send_in_task(struct io_tw_req tw_req, io_tw_token_t tw)
- 			err = 0;
- 		}
- 		fuse_uring_send(ent, cmd, err, issue_flags);
--	} else {
--		err = -ECANCELED;
--
--		spin_lock(&queue->lock);
--		list_del_init(&ent->list);
--		fuse_uring_recycle_buffer(ent);
--		spin_unlock(&queue->lock);
--
--		io_uring_cmd_done(cmd, err, issue_flags);
--
--		fuse_uring_req_end(ent, ent->fuse_req, err, issue_flags);
--		kfree(ent);
--		if (atomic_dec_and_test(&queue->ring->queue_refs))
--			wake_up_all(&queue->ring->stop_waitq);
-+		return;
- 	}
-+
-+	/*
-+	 * The task is dying (cancel) or the connection got aborted before the
-+	 * send ran: release the entry. The abort may have ended the request
-+	 * already (fuse_req is NULL then); end it here otherwise.
-+	 */
-+	err = tw.cancel ? -ECANCELED : -ENOTCONN;
-+	req = ent->fuse_req;
-+	list_del_init(&ent->list);
-+	fuse_uring_recycle_buffer(ent);
-+	spin_unlock(&queue->lock);
-+
-+	io_uring_cmd_done(cmd, err, issue_flags);
-+
-+	if (req)
-+		fuse_uring_req_end(ent, req, tw.cancel ? err : -ECONNABORTED,
-+				   issue_flags);
-+	kfree(ent);
-+	if (atomic_dec_and_test(&queue->ring->queue_refs))
-+		wake_up_all(&queue->ring->stop_waitq);
- }
- 
- static struct fuse_ring_queue *fuse_uring_task_to_queue(struct fuse_ring *ring)
-@@ -1831,6 +1886,8 @@ void fuse_uring_queue_fuse_req(struct fuse_iqueue *fiq, struct fuse_req *req)
- 	}
- 
- 	fuse_uring_add_req_to_ring_ent(ent, req);
-+	/* sent by the server's task work; an abort before that ends the req */
-+	ent->state = FRRS_FUSE_REQ_PENDING_SEND;
- 	spin_unlock(&queue->lock);
- 	fuse_uring_dispatch_ent(ent);
- 	return;
-@@ -1882,6 +1939,8 @@ bool fuse_uring_queue_bq_req(struct fuse_req *req)
- 				       list);
- 	if (ent && req && !fuse_uring_prep_buffer(ent, req)) {
- 		fuse_uring_add_req_to_ring_ent(ent, req);
-+		/* sent by the server's task work; an abort before that ends the req */
-+		ent->state = FRRS_FUSE_REQ_PENDING_SEND;
- 		spin_unlock(&queue->lock);
- 		fuse_uring_dispatch_ent(ent);
- 	} else {
-diff --git a/fs/fuse/dev_uring_i.h b/fs/fuse/dev_uring_i.h
-index 263d0f8b9714..95c182d5087b 100644
---- a/fs/fuse/dev_uring_i.h
-+++ b/fs/fuse/dev_uring_i.h
-@@ -28,6 +28,12 @@ enum fuse_ring_req_state {
- 	/* The ring entry got assigned a fuse req */
- 	FRRS_FUSE_REQ,
- 
-+	/*
-+	 * The ring entry got assigned a fuse req and the send is pending as
-+	 * task work in the server's task (fuse_uring_dispatch_ent)
-+	 */
-+	FRRS_FUSE_REQ_PENDING_SEND,
-+
- 	/* The ring entry is in or on the way to user space */
- 	FRRS_USERSPACE,
- 
+Now lets recall that this patch adds file_ns_capable() into CHECK 1, but not
+into CHECK 2.
 
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261201-fuse-uring-abort-pending-send-dc6919e986dc
+Now. Lets suppose a task T has oom_score_adj = oom_score_adj_min = 0. This task
+does "setuid-app-which-writes-500-to-stdout > /proc/<getpid()>/oom_score_adj".
 
-Best regards,
---  
-Justin Oberdorf <joberdorf@ddn.com>
+CHECK 1 is skipped. CHECK 2 passes (app is setuid), oom_score_adj_min is raised
+to 500. Now, T can't lower oom_score_adj back to 0.
 
+Compare that with the case when T writes "500" directly: oom_score_adj becomes
+500, but oom_score_adj_min is still 0. And in this case T still can lower its
+oom_score_adj to 0.
+
+
+That is why I tried to suggest to unify / factor out CAP_SYS_RESOURCE checks
+(again, let's ignore the possible noise from audit). I mean, suppose we add
+
+	bool xxx = CAP_SYS_RESOURCE && file_ns_capable(CAP_SYS_RESOURCE);
+
+at the start and change __set_oom_adj() to use it consistently. In this case CHECK 1
+and 2 will agree at least in the scenario above: oom_score_adj_min will be 0.
+
+Oleg.
 
