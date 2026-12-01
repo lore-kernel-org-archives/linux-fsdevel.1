@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126904;
-	b=HwVBhxbE+O4g/FEPc1S/US9NPeY28Q5NRQfFAvQyGVn/4SfhzOqDdfbrALHgOhWL2l2h
-	 czO+iR7IYZMovTIvbAyr6jsMdqOTwJkA/PR20/WgoODo6EEQp569MAjtfrarFP/dX6zGJ
-	 iNrObOw2T4g97knaYLxt6ydxARhcVgcoxlaS7jTGgnLfGqDlxxd8kgxjUUpLlnw9c6cmX
-	 5lwIuoEoyKbELa4SMSMzvAmlUwhYpDd9OTI2TiD8/DcD2G9iZIFjmvmA7VXAPZYDX7+8X
-	 Deww07r5YDVlw1KzdyL2d0dLOf7sUfuk1hVeuBI60fR/tRWZuRPlRWx28nV/NUhwuPA==
+	t=1796128255;
+	b=WP1CQ67mMrO79aQPCZO//bvvxiypchhRFd6AmRVQOfKUd+nxsd+HVPIiL53GkRvCn2DF
+	 U2/tZg9Kc8xl7mYwhj0aJSp6jeEaWgjQ0DQhEJZZ8vYFCWGXidVhY2bTkIuhY2F8B2N1U
+	 TwyV0yr5KyBvCK+zzbEZF6PyCxvT7iifUu6MswNuBSn5hQtaD5WAcvNYZevI+MucvqZBy
+	 DZ6q5x/ggM1DJhj+sBN2HiAgDKgVZgRtqGs/KdQkQoHMWGcl1glEn5CVog716t1nrIwob
+	 LTu7Rg0Xpre0wI4784+rWe+6EHuUizswTB1h5zwnQRzK8St1DMEK5Vi7582gda3ng4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126904;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=zy+4PjrXvRTqWIqMEZPOsz7oh/L2kVsxrKmhHT+L2FA=;
-	b=jPX/Eo1+7e2sIkTOHBsxG1yhBAE7iKjXgmsdVs2ix44ihhuIUmdPjyj/o9bsOlO4mkmv
-	 8ZqK4wTh1HU+XeRX+/xty1R1bG/ypoNKMiM1BHSIKatcd2rUKhx9YTEgafxchCquWBzq/
-	 ru3Jdn7CwTKTjuHdRDHnkOr5diTHA6xyV6ibTo+WfF7p07K4JDCVFHSlJjkknNN+DXmNq
-	 GV7H/JA83Vd+n6h+/Xbie0C4MKXkyDIGOk+3wkDJUEA+NJU7Ah3o4qtV022Pm0ipY0IwH
-	 7PbEpaD01zkIt95k9uBxsS7O3jraTHPcYn2AnfdGQXhCsHih/RuCMhkB120bvt34pqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128255;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bysfblIXKzpbTemuPD/dHXiZo1tVuzlHxR4QwVi8gR4=;
+	b=jhQfsS6RHJnLov8JVE23JJ9qZdaIq+2E84W9rh0kMUC5/TkBqCc/FOMabNV2BKc/5jwd
+	 NY6KNk5TeITZRckMd0NR7SdyJChERqsKqZW++4mgNdlOWShkYCRkprx9YJBVSrIjE3yDg
+	 nQbdVSQDTWA6ylHduihiJE1GMNnFNLhXKvv//UXPJ16QdKXZUXfzNRlY1IwsKJGTYsfss
+	 s+LtuPNeIBQgmhIkazTyyH/Feoxi3SvUfbP/abrjH71x5ncnf0Set+aNE+y9h5/X+oySS
+	 2RO+1jXvXtBs2zNSue22+dtfmqHuVOIPs+YJfAkEQPCJcZEFwykBoMtJTQUz56qTU9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Tpv5ZSfT;
-	arc=none smtp.remote-ip=95.215.58.178
-Received: from mta1.migadu.com (out-178.mta1.migadu.com [95.215.58.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUBkc6ij;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BE3606A320
-	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 12:08:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11BE3606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30BF7606A32C;
+	Tue,  1 Dec 2026 12:30:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Tpv5ZSfT
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zy+4PjrXvRTqWIqMEZPOsz7oh/L2kVsxrKmhHT+L2FA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796126901; v=1; x=1796731701;
- b=Tpv5ZSfTQYfVgumL4fropECrh1I8TvKIPvG83eytKXHvuYrpgccq9Pnjr4+TMFBjQxN2Sn4P
- TRFoMBRoPOgPLc1zfT71wbUeiVpY2JpFYwhZarTrixAV68pTRgt8yeLTBsot3J4POSMcbokXaPV
- 1yzpb/2aPy44S8EGtqPR3vNo=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4524d661c07dba2b;
-	Tue, 01 Dec 2026 12:08:20 +0000
-X-Mizu-Trace-ID: 4524d661c07dba2b
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUBkc6ij
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 757DE1F00898;
+	Tue,  1 Dec 2026 12:30:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796128255;
+	bh=bysfblIXKzpbTemuPD/dHXiZo1tVuzlHxR4QwVi8gR4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dUBkc6ijGgDEHMVeECxeGwDnkbjOqPs2yqmdYYLhHOM+Lh9tCFQDb1KK7go01+qrR
+	 s+bUFGwQo3T+ASvSOH0cjCtJxeaca+2++zpGwfuuzZ99V2Ppmj/YnxuIDl/HPl/eyY
+	 UmyjaSg05F1RzJs9M11HF3dB+wawtZ5rWgBkCUQNOs/yVk78/anaWmtuytJZ14o8YD
+	 hHwecaFH8Q8hGc5kwgS7wnp4IxqjPtmDvGw1F7AK10bJOB28MlAjAz/Nsnbx4hHzYd
+	 /rxGVRpS2QgKhqWv2siw5DZk//cz5KGRgm6IUTQzvvxfMZETeASHJ7Djkzn5wFEG+4
+	 6QcxhifuyKOZw==
+Date: Tue, 1 Dec 2026 13:30:50 +0100
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Niklas =?utf-8?Q?Hamb=C3=BCchen?= <mail@nh2.me>, 
+	linux-man@vger.kernel.org, linux-api@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>
+Subject: Re: man 2 unshare: UNSHARE_EMPTY_MNTNS
+Message-ID: <aw6z_swma_wh6fOa@devuan>
+References: <64fb02fd-0ffa-4311-bf21-a3211e9d599e@nh2.me>
+ <av-DinDzrAeN_1mU@devuan>
+ <20261127-rundlich-geldkassette-farbaufnahme-62856c08c80b@brauner>
+ <awl-h1Kdc61JccWC@devuan>
+ <20261201-mehrweg-seeufer-kureinrichtung-5ddf3fd1111e@brauner>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -57,119 +60,81 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 07/21] hugetlbfs: don't zero poisoned pages in a hole
- punch
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261125-hugetlb_fixes_2-v1-7-db27fd2f71a8@kernel.org>
-Date: Tue, 1 Dec 2026 20:07:46 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@suse.de>,
- Andrew Morton <akpm@linux-foundation.org>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>,
- Hongfu Li <lihongfu@kylinos.cn>,
- Andrea Arcangeli <aarcange@redhat.com>,
- Mike Kravetz <mike.kravetz@oracle.com>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Dave Airlie <airlied@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Gerd Hoffmann <kraxel@redhat.com>,
- Mike Rapoport <rppt@kernel.org>,
- Mel Gorman <mel@csn.ul.ie>,
- Dave McCracken <dave.mccracken@oracle.com>,
- Andy Whitcroft <apw@shadowen.org>,
- Adam Litke <agl@us.ibm.com>,
- Lorenzo Stoakes <ljs@kernel.org>,
- Rik van Riel <riel@surriel.com>,
- "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>,
- Lance Yang <lance.yang@linux.dev>,
- James Houghton <jthoughton@google.com>,
- Yang Shi <shy828301@gmail.com>,
- Suren Baghdasaryan <surenb@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>,
- Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>,
- Wanpeng Li <liwanp@linux.vnet.ibm.com>,
- Andi Kleen <ak@linux.intel.com>,
- Kenneth W Chen <kenneth.w.chen@intel.com>,
- Hugh Dickins <hugh@veritas.com>,
- Michal Hocko <mhocko@suse.com>,
- David Rientjes <rientjes@google.com>,
- Joern Engel <joern@logfs.org>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Michal Hocko <mhocko@suse.cz>,
- "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>,
- KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>,
- "Kirill A. Shutemov" <kirill@shutemov.name>,
- Sasha Levin <sasha.levin@oracle.com>,
- Guillaume Morin <guillaume@morinfr.org>,
- Wanpeng Li <liwp.linux@gmail.com>,
- linux-mm@kvack.org,
- Jason Gunthorpe <jgg@ziepe.ca>,
- linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org,
- Andrew Morton <akpm@osdl.org>,
- linux-doc@vger.kernel.org,
- stable@vger.kernel.org,
- Chris Mason <mason@kernel.org>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="jkj7cj2kf4j4tsv7"
+Content-Disposition: inline
+In-Reply-To: <20261201-mehrweg-seeufer-kureinrichtung-5ddf3fd1111e@brauner>
+
+
+--jkj7cj2kf4j4tsv7
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <97F45CC1-8AAC-44F6-8EB2-33BA4822FF20@linux.dev>
-References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
- <20261125-hugetlb_fixes_2-v1-7-db27fd2f71a8@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Niklas =?utf-8?Q?Hamb=C3=BCchen?= <mail@nh2.me>, 
+	linux-man@vger.kernel.org, linux-api@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>
+Subject: Re: man 2 unshare: UNSHARE_EMPTY_MNTNS
+Message-ID: <aw6z_swma_wh6fOa@devuan>
+References: <64fb02fd-0ffa-4311-bf21-a3211e9d599e@nh2.me>
+ <av-DinDzrAeN_1mU@devuan>
+ <20261127-rundlich-geldkassette-farbaufnahme-62856c08c80b@brauner>
+ <awl-h1Kdc61JccWC@devuan>
+ <20261201-mehrweg-seeufer-kureinrichtung-5ddf3fd1111e@brauner>
+MIME-Version: 1.0
+In-Reply-To: <20261201-mehrweg-seeufer-kureinrichtung-5ddf3fd1111e@brauner>
+
+Hi Christian,
+
+> Date: 2026-12-01 12:02:18+0100
+> From: Christian Brauner <brauner@kernel.org>
+>
+> On Fri, Nov 27, 2026 at 02:08:04PM +0100, Alejandro Colomar wrote:
+> > Would it make sense to create new UNSHARE_* flags for all the existing
+> > CLONE_* flags that make sense in unshare(2)?  That would avoid some
+> > possible confusion.
+>=20
+> Sounds ok
+
+Thanks!
+
+> albeit a bit silly since they're just aliases for the same
+
+I'd say s/silly/redundant/.
+
+> bits but it makes unshare(2) read consistently.
+
+Indeed, consistency feels more important than redundancy.
+It'll simplify documentation, and reduce chances of making mistakes.
+I'll send a patch adding them.
 
 
+Have a lovely day!
+Alex
 
-> On Nov 26, 2026, at 06:33, David Hildenbrand (Arm) <david@kernel.org> =
-wrote:
->=20
-> Since commit 8625147cafaa ("hugetlbfs: don't delete error page from
-> pagecache"), a poisoned hugetlb folio stays in the page cache, and we
-> must not access its poisoned pages.
->=20
-> However, hugetlbfs_zero_partial_page() zeroes the partial folio of an
-> unaligned hole punch without checking for poison, which can cause
-> issues like machine-checks.
->=20
-> Let's fix it by simply not zeroing poisoned folios. We don't really =
-care
-> about their content: the folio can no longer be mapped, and read() =
-only
-> returns data up to the first poisoned page.
->=20
-> Only zeroing the pages that are not poisoned would need more thought, =
-as
-> we cannot reliably identify the poisoned pages; that is future work.
->=20
-> Note that a folio that gets poisoned concurrently, after we checked =
-it,
-> can still be zeroed, and sync'ing with memory failure handling is also
-> left as future work.
->=20
-> This has low urgency, as it requires a hole punch on a poisoned folio.
->=20
-> Fixes: 8625147cafaa ("hugetlbfs: don't delete error page from =
-pagecache")
-> Cc: <stable@vger.kernel.org>
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+--=20
+<https://www.alejandro-colomar.es>
 
-Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+--jkj7cj2kf4j4tsv7
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Thanks.
+-----BEGIN PGP SIGNATURE-----
 
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsOvfoACgkQ64mZXMKQ
+wqlfKxAAoJ1Yd0aUhAYnRWlLkREP5ZCb68PbUTE9ub+/Jp/y1uYJ71GaCy5vjHIo
+06lboJPfXP1BjbyF20lZY+dNwbB5uHUxcGkc7b0VAfQVpjCZQCOVPGVm7gV4aBgh
+r/9HaeisZPihuxgxGFfIACAsYx6SQL+n6o707Vzkxo0oT/9WCMS2BBizf6fCb+FM
++eJoUMogykLRrRxrS0PpyHmAjQ/XH2b1Tt4hPepVkxdfRxOfTplRxqbgDiqkSfu2
+RpcPTt82oPPMLDemGXVBDNSGchTLHyIQM6FTw0t0Ila0eq77IU70NR/yKnquSBhE
+dL5/B7PVzBCuqp3IC33itnamduVJL5yvtM/cxD9OzrIJKjV6k3PyiVAAd7w7hMrS
+7CdwZ7hEqBmZpqLLvsyujf32tzj9DJ4AtXHlmZhk+iBI3+AmE5B6nwXT2O1eiP7j
+89GUl43SJHwiPnDI3P4Vei/j50Kry+/GNCWdKgYVRh71wXiO6ET2AdAkL+IPwds0
+GV9r650iWB1PjGTelvwv1eHPHB7PjJZL4/4gdzoORtAiOdMqRXm/9OMgf5kvAs5d
+3pbCDEU/Lyp6ujeMbIj0Ij3nU9jiZIrTHtGz3kCF5a2cJxCmg52CLd+pOOf0sRAP
+nnRCOvYKhw1Qbh1eeK4pQTvY3S+ewMwgpiuIJaDU05YUZq7Blow=
+=4naE
+-----END PGP SIGNATURE-----
+
+--jkj7cj2kf4j4tsv7--
