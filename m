@@ -1,58 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796135737;
-	b=RBgIIatveuCtdRS8cWzG0ikeMM7OjRvXGSzIfpo2AvgL8fGVJXXFXdQf4xprL5p4tuRm
-	 6x3xn3hP2EEhOpBrRwpaBNvBYBxr1g7dueoF8z8F3DsDXWExDFjkep1Z16RtRVnbDVmm5
-	 qQtJt5lBLCj3LxtYxc1lSDB+fveeq8dU6WELQAarZ2sq/U6V23EpofSrt0G0bqflUJofu
-	 IrbygVD0AjOoF/IncTMiC58gE8FunlSH+yLOl9Y1SbsvruhwT6ttx6nABfFpc0/+uTL2O
-	 LhU1G0bII+4QdwDAkeEZHn+UmTJl43QmrIQouf80EOQ88dXEYMQfgZiNnGMlYIGNSAA==
+	b=SCmdTfVU7BreIYc0as/5iRxGXTI+CZA2qDU5yFeRWUXIdKdhQMjHl8K17Q3Yv1E0Xfvt
+	 8wXmOCfqeROCItFNWnfj9LUV1O2iv8YZoBVwwsPNybQ7w8EUGT/j9vbeUb4h8RO+boEtB
+	 h5zLoyIGggeTl1CLHPC6iqeHibU1p0N6G7O2kiyno2OKY1LvZzM6bFyxRrCBAUTBeSO18
+	 eUgRiFwdiQ7StDIOL8mFQ/ELTd7HnQEvT82dFH5xsvRt2ZwW9O1iiomIVu6vTX7hBr99t
+	 1tC/hW+Ipy1FwruuxKy/OgK1uZi9XDDsN31uEX67BPeBgpCcEnqAJYY8Uq8hYX+Z2kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796135737;
-	h=DMARC-Filter:Received:Received:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding:
-	 X-Rspamd-Pre-Result:X-Rspamd-Server:X-Spamd-Result:X-Spam-Flag:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Rspamd-Pre-Result:
-	 X-Rspamd-Action;
-	bh=VqHNRpMmBb6Bj8xpyW6r4He0IHjzmwjAY09SSNXVEvQ=;
-	b=HuaL0xR54tA29NfbQIaY7yRHUwARsHxqBRZpXmrtvcM0aShIcjxFV5mrxxLx17JekUyX
-	 NUAAcvUoF4M1eUkC3GEgI3OWHFQArbJnrfxuUJNH7YHaknCK4ZRfai7LQG/BvtGi9dHPF
-	 4ZhKclS96zhNTpZlygt0Yzm8jQL86MviPxGO/stlZ2g7xOJlqX5b9y2HFbD7pU+nCAx6k
-	 cla9WVk4sgwofXZIP+LuMvC1mBKkh2mdS1jGyCL6eiz8oMhgwVM8ofEM6IE0cMaDiVXyz
-	 IfTOOwpZJC8YHjTvUN3Q7j+m1IcSuWROn0wYWPyam17R8Q4e9oljqrlMiqyrI9pVYmw==
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:
+	 X-Spam-Level:X-Spam-Flag;
+	bh=1lajEFPbZglF/YQ0on/3zxKjvkfAmvhLd4bUIOjXAB0=;
+	b=GasuKuH9VumcSoi9vA6Ozaf3alrPWCM1sTOGAuZ+SQVlu41Asn6V+/+Lf1pSzlULe/Qt
+	 sABGMDzpJhg8rz+z83HqZwXkyZlfsh6ORqG127jTYVsMrvvUOSeg71bvrp/+n9bPQRedI
+	 vbpUsQxMTLNKmMLyFNi4wleOu3F273Ac27U5a0hn1B2MuZFKvpkFQ3eXjuWDcpNlZ6Ngx
+	 fyajnOM5SPICrOU5H+sk9C3B9OSTFtCizsA6DsaDwNh1Zl1af7GeX6WRVgN1T1c1H7DsD
+	 7wB0jM0PSn3ElLjAKwA6UmvJxNDvcHSUNfy0AUPDBrEFniRqY2Z0oYXICF58KE+7FyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=suse.cz;
 	spf=pass smtp.mailfrom=suse.cz;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=JhTazfwQ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=kGgTKb3L;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=balG3TCR;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=tWr6akCT;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2465606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2590606A338
 	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 14:35:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2465606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2590606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=JhTazfwQ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=kGgTKb3L;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=balG3TCR;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=tWr6akCT
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 4D9DC1F790;
-	Tue,  1 Dec 2026 14:35:35 +0000 (UTC)
-Authentication-Results: smtp-out2.suse.de;
+	by smtp-out1.suse.de (Postfix) with ESMTPS id A63FA222AA;
+	Tue,  1 Dec 2026 14:35:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796135734; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=1lajEFPbZglF/YQ0on/3zxKjvkfAmvhLd4bUIOjXAB0=;
+	b=JhTazfwQs0mK1T+k8BhEItHMVbSBs/gMmXLmYhLM2tVqSaBEMsoRv+FRBxNNITvfaN3N5b
+	dKztX4UgkaJ3kIl9XTvC1TNDBB/POM2+eNSLp7bJrtoJSmsKvUbwU7giChdS5ZIWkZzU8d
+	JQ7aTaa3WZTUSQ6dmZPnnYQr0cZlDfo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796135734;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=1lajEFPbZglF/YQ0on/3zxKjvkfAmvhLd4bUIOjXAB0=;
+	b=kGgTKb3L96B4GQfqCWDG7ix/h5AYm9aPfBLGssi5eFYck8uvyqJlFY23otnkb/zAVyschl
+	mW5xzJ+APaHtnXCA==
+Authentication-Results: smtp-out1.suse.de;
 	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796135733; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=1lajEFPbZglF/YQ0on/3zxKjvkfAmvhLd4bUIOjXAB0=;
+	b=balG3TCR0NeIzW8foDWqYl4eQnbW8kCX7rhpQ+bYOkWesNcG0pYYd4RQ4xvIT7uZUV9hA4
+	EohVTIik8aZKAH0zslyS/ooFcyNbyohyjqjXVlkBRyCC4jeTJ8zI4FuE7sE28RSOPvftjS
+	Mpymxq/jFlElOvnVOvfW1Wq7SDL8srA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796135733;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=1lajEFPbZglF/YQ0on/3zxKjvkfAmvhLd4bUIOjXAB0=;
+	b=tWr6akCTpVvWUZza8z0DuvzSERstl4MiX53oQ5h+eaEM9EOHesi0O7VFKzC7fDhmCwHKFZ
+	USoEER5/pbO0OnAA==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1C7DE137C1;
-	Tue,  1 Dec 2026 14:35:34 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 72EDC134E9;
+	Tue,  1 Dec 2026 14:35:33 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id rOleODXbDmsHVQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 14:35:34 +0000
+	id nVMEFDXbDmvxVAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 14:35:33 +0000
 Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 2EDE65154B; Tue, 01 Dec 2026 15:35:33 +0100 (CET)
+	id 0375C5153B; Tue, 01 Dec 2026 15:35:32 +0100 (CET)
 From: Jan Kara <jack@suse.cz>
 To: Christian Brauner <brauner@kernel.org>
 Cc: <linux-fsdevel@vger.kernel.org>,
@@ -61,12 +97,10 @@ Cc: <linux-fsdevel@vger.kernel.org>,
 	Mikhail Rudenko <xyzzy@yandex-team.ru>,
 	Andreas Gruenbacher <agruenba@redhat.com>,
 	Jan Kara <jack@suse.cz>
-Subject: [PATCH v5 8/8] ext4: Defer inode reclaim if it has preallocations
-Date: Tue,  1 Dec 2026 15:35:10 +0100
-Message-ID: <20261201143522.483168-16-jack@suse.cz>
+Subject: [PATCH v5 0/8] fs: Deferred inode reclaim
+Date: Tue,  1 Dec 2026 15:35:02 +0100
+Message-ID: <20261201105733.18997-1-jack@suse.cz>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201105733.18997-1-jack@suse.cz>
-References: <20261201105733.18997-1-jack@suse.cz>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -76,81 +110,124 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2241; i=jack@suse.cz; h=from:subject; bh=5d0bhwSlVwQ2moUUqSxh3fmdkgNHJa3u6plV1bhKRNk=; b=owEBbQGS/pANAwAIAZydqgc/ZEDZAcsmYgBrDtswxLIOrynhOetNAORZ//kv7Z/0JZmP5nrti l805u8MRcKJATMEAAEIAB0WIQSrWdEr1p4yirVVKBycnaoHP2RA2QUCaw7bMAAKCRCcnaoHP2RA 2XuiCADqM1dFD4jvfGQEHEPTl7LHzQJuS7OIgSKeQSjIw2abnqZ8f/kO4CcWYKgqxBuR+B7yaj1 fr87J0dwmYFJrjCf6A9rZ0eopAGiGEu4FM0v0SPjJK92ZoeT5Mc1Jayh42iJ8xopDim8oRzdnBz CKzBgyW11RGVbtkdsIM79S5dLEJy88i7nFTmOhagvgP7+RQ3fbpEhzySPCC4ZwTkE3puiPuxnGq 7dq5Puk2e7JODH+QczCnc0e0iLj8lq3cyvfxu7zCUoJSaNLT4V2oQQB1b381NwJ//76wphTPPNg ZjBk0CgYOaeiIhwR3UpvShI8pyoL94qk72ip02yXKwbIkyIo
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5107; i=jack@suse.cz; h=from:subject:message-id; bh=ltb0X/POX2cFR6pjjUJklFMr3awvObJ8EDusmL7AOSQ=; b=owEBbQGS/pANAwAIAZydqgc/ZEDZAcsmYgBrDtsWFsRRGT1ni8GNVghC8I32Q6bky8MoAvtoA Hbb/SDeLlqJATMEAAEIAB0WIQSrWdEr1p4yirVVKBycnaoHP2RA2QUCaw7bFgAKCRCcnaoHP2RA 2W9kCACF/a1ShhC//tibnUDe4aHvA1YKOFTdUQ/PUveL8d/4oqcbAReg3/Drr1J4KGFOv78pa9T W2DtQennNv38iiaZfuQdV46jxK+iZzP0qxoAREcqKwSOPQxiVTuyCOSSChV4JI/zPNstYt4JK91 FH4SM0DGyGF9HBWraqKZ0Gmx7rCZ/Ph/75InNbBJgNkJwRsfa0+/613rshVmUALyOn9ppLas6Jl 2JAnnfTy2uflWjr4G3GxTKAp71RQrHgaMxudCK0OycFhL8URpJQpntBUrlKxP3ep7PPq7z77+e3 ipPBA49NoHcogeDctuEnD4ozT5SIriuii02iDbdGNw0zsuzT
 X-Developer-Key: i=jack@suse.cz; a=openpgp; fpr=93C6099A142276A28BBE35D815BC833443038D8C
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Pre-Result: action=no action;
-	module=replies;
-	Message is reply to one we originated
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-4.00 / 50.00];
-	REPLY(-4.00)[]
-X-Spam-Flag: NO
-X-Spam-Score: -4.00
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_COUNT_THREE(0.00)[3];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -11.80
 X-Spam-Level: 
-X-Rspamd-Queue-Id: 4D9DC1F790
-X-Rspamd-Pre-Result: action=no action;
-	module=replies;
-	Message is reply to one we originated
-X-Rspamd-Action: no action
+X-Spam-Flag: NO
 
-When we have to free preallocations during inode eviction, we need to
-load block bitmaps and run transaction to modify them. This takes time
-and also requires GFP_NOFAIL allocations. Mark inodes with preallocated
-blocks as needing offloading of inode reclaim to a workqueue so that we
-don't block reclaim for long and potentially deadlock MM subsystem.
+Hello,
 
-We do the marking in ext4_mb_regular_allocator() to reliably catch all
-the cases adding preallocated blocks to the inode and additionally when
-adding delay allocated blocks (which will very likely result in
-preallocated blocks in the future) so that deferred reclaim throttling
-has a chance of throttling tasks generating the work.
+here is the fifth revision of my patches implementing deferred inode reclaim
+to deal with MM warnings due to GFP_NOFAIL allocations from reclaim paths. This
+happens because to reclaim some inodes, filesystems have to do IO including
+complex operations using journalling and forward progress of these depends on
+successful memory allocations (which is impossible to guarantee from reclaim
+context).
 
-Signed-off-by: Jan Kara <jack@suse.cz>
----
- fs/ext4/inode.c   | 9 ++++++++-
- fs/ext4/mballoc.c | 7 +++++++
- 2 files changed, 15 insertions(+), 1 deletion(-)
+There is one notable change since v4 - I've dropped the patch implementing
+protection of deferred inode reclaim from filesystem freezing. The reasons for
+that are:
 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index e3129353d4ed..efc2f8ebe7ba 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -2113,8 +2113,15 @@ static int ext4_da_map_blocks(struct inode *inode, struct ext4_map_blocks *map)
- 
- 	map->m_flags |= EXT4_MAP_DELAYED | EXT4_MAP_NEW;
- 	retval = ext4_insert_delayed_blocks(inode, map->m_lblk, map->m_len);
--	if (!retval)
-+	if (!retval) {
- 		map->m_seq = READ_ONCE(EXT4_I(inode)->i_es_seq);
-+		/*
-+		 * Inode will likely have preallocations which are hard to
-+		 * reclaim. Mark is for deferred reclaim early so that deferred
-+		 * reclaim throttling hits the task causing the work.
-+		 */
-+		mark_inode_reclaim_deferred(inode);
-+	}
- 	up_write(&EXT4_I(inode)->i_data_sem);
- 
- 	return retval;
-diff --git a/fs/ext4/mballoc.c b/fs/ext4/mballoc.c
-index a15285224cdf..d138c4b697b3 100644
---- a/fs/ext4/mballoc.c
-+++ b/fs/ext4/mballoc.c
-@@ -3113,6 +3113,13 @@ ext4_mb_regular_allocator(struct ext4_allocation_context *ac)
- 	if (ac->ac_prefetch_nr)
- 		ext4_mb_prefetch_fini(sb, ac->ac_prefetch_grp, ac->ac_prefetch_nr);
- 
-+	/*
-+	 * Freeing preallocations requires loading bitmaps and running
-+	 * transactions. Defer inode reclaim to a workqueue.
-+	 */
-+	if (!RB_EMPTY_ROOT(&EXT4_I(ac->ac_inode)->i_prealloc_node))
-+		mark_inode_reclaim_deferred(ac->ac_inode);
-+
- 	return err;
- }
- 
--- 
-2.53.0
+1) Inode reclaim can hang on frozen fs now the same way as with deferred inode
+reclaim. So far nobody complained about kswapd being blocked like that and
+blocking deferred inode reclaim worker is going to have even lower impact on
+the system. So this apparently isn't a practical problem today.
 
+2) Such blocking of inode eviction on frozen fs is rare (the only scenario I'm
+aware of is overlayfs dropping last reference of unlinked inode on lower
+fs from its ->evict method).
+
+3) Protecting inode deferred inode reclaim from freezing (and blocking on
+frozen fs) would introduce much more visible stalls in reclaim on frozen fs
+with possible (userspace) deadlocks when somebody wants to read inode under
+reclaim back into memory.
+
+The patches have survived full fstests run on ext4 when marking all loaded ext4
+inodes for deferred reclaim to stress the deferred reclaim paths. I have also
+tested (when marking all inodes for deferred reclaim) the patches by creating a
+memcg with 128m memory limit and then scanning from 10 processes 1m inodes in
+total which heavily exercises deferred inode reclaim paths. This also verified
+efficiency of throttling of marking of inodes for deferred reclaim. Basically
+we cannot guarantee any particular limit on the number of inodes queued for
+deferred reclaim as that is bound only by their number in memory and memory
+pressure. But as the number of queued inodes grows, the tasks creating them get
+slowed down so eventually some equilibrium is hit. In my VM this was at ~10k
+inodes (only slightly above the 8k limit when throttling kicks in) but this all
+very much depends on the reclaim pressure, speed of deferred reclaim etc. so I
+don't think this is some representative number.
+
+The first patch is a pure fix for a problem I've hit when running fstests, the
+second patch fixes queueing of inodes with only timestamps dirty into writeback
+lists. The third patch deals with lazy timestamp updates which I've decided to
+handle better directly inside the writeback infrastructure instead of deferring
+reclaim. The remaining patches implement the inode reclaim deferal. Ext4 use of
+deferred inode reclaim is there mostly as a demonstration. Other filesystems
+need to determine which inodes need deferred reclaim and mark them as such
+which generally requires good internal knowledge of the filesystem. I'm hoping
+that once the infrastructure is there, fs developers prompted by MM warnings
+will start using it :). I know for a fact that besides ext4 e.g. gfs2 wants to
+use this infrastructure.
+
+								Honza
+
+Changes since v4:
+* Fix whitespace damage
+* Avoid pointless schedule on 0 delays in throttle_inode_deferred_reclaim()
+* Added fix for redirty_tail_locked() and process_inode_switch_wbs() to move
+  inode to b_dirty_time list of only timestamps are dirty
+* Waking of workes now takes into account total number of queued inodes, not
+  just the immedialy queued batch so that more workers are woken up for a
+  storm of single-inode additions.
+* Removed freeze protection of reclaim workers
+
+Changes since v3:
+* Improve logic to expedite writeback of I_DIRTY_TIME inodes to handle also
+  the case when inode is dirty or under writeback
+* Defer reclaim of I_METADATA_WRITEBACK inodes
+* Handle kernel workers when throttling deferred inode reclaim
+* Fix memory leak in throttling code
+* Fix synchronization between superblock teardown and deferred inode reclaim
+* Fix synchronization between superblock freezing and deferred inode reclaim
+
+Changes since v2:
+* Some cleanups and simplifications from Andreas Grunbacher
+* Fixed couple of bugs pointed out by Sashiko
+* Added support for auto-deferring eviction from iput() when inode has 0 link
+  count and we are in reclaim path
+* Added protection of deferred reclaim from filesystem freezing
+* Throttling now doesn't happen directly in mark_inode_reclaim_deferred() but
+  on exit to userspace
+
+Changes since v1:
+* Multiple workers to reclaim deferred inodes, related to that I've
+  moved lists of deferred inodes from per-sb to global ones
+* Added missed lazytime sync fix
+
+Previous versions:
+Link: http://lore.kernel.org/r/20260429174850.18223-1-jack@suse.cz # v1
+Link: http://lore.kernel.org/r/20260911081309.14137-1-jack@suse.cz # v2
+Link: http://lore.kernel.org/r/20261009133253.20102-1-jack@suse.cz # v3
+Link: http://lore.kernel.org/r/20261124113450.3451-1-jack@suse.cz # v4
+Link: http://lore.kernel.org/r/20261201105048.19293-1-jack@suse.cz # v4
