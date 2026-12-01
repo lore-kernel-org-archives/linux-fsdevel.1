@@ -1,62 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134720;
-	b=UQuxMRGxXVjV5QF1ljqneah/RQZ+znyb3xeZOSz6EoDwCYfEK1BgFLLM/46bnSuSatPK
-	 fp7Eyvx7e2DYxs5yDSppNhpGGNpu7zRj/GERRUrmSqd2TgrF+bPYmJtBr5bJEZviei3Ou
-	 xE6CpsmWcNfEwNbxJclm1Q9qstgI5uA/t3j+gWzt+bQYLrQ59uyRdcoF6lELoBRX+DPOQ
-	 kO/c0uAPdgZ/7DZ3wg/hOxwO3mOnJwKJyuAconnsNl4cIBosLzhCvfOeBbFbc1oxUpeUm
-	 Fauc4M5uvMBWRaDo8RvWs7HmcWKZIuN8vpb5iEbKaimZnAQUOnEhTjfBRcq1yWmIatw==
+	t=1796134911;
+	b=vnF6pOGozVQ61l2sttDt/p6FMi0qWAjFrQwXpRLraXzgaJiMT4ykZrgnyYnVibRzeFj2
+	 1LuI7C0wwF+ff/qX+rFiLDHp4j8UtJzQ1PNwFLfUR4uqsD1nFDprJXKbILmbLf3i0HOzJ
+	 xAwWl9+jgDPFAESmhzqgI6bNMHmf8/YL+jjaJ/IrosRplFc7cdrGobRqqQ08X6ayRoF21
+	 yojZVPmHJ50QEiZE77qCaIKV7ip5xQPAFsqDCaBzPDdiEbXFOwovLTdP28I7dwReRpndt
+	 UPHRHwxyaLp0Jh9alUki45q+ccewkelxEaQcFJ5RCXGHytq5wjas8ahUWeg8WubPDFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134720;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=tJUQ1tYTPFLrSYWH4ZbPtyRet2SBeMwzw2zvSMVcA3g=;
-	b=s3XPN/4vWoWKvr9xhrBQO26xMZhtpeI4eXSXZuPoHuf8SmdxZie25PYF/xO+MDknUVPZ
-	 7lJEfJPRwjEWd7iXqXItTnNeCyWOGCB7akhdPKHU0H38EC0p5vqexkEseQk40vs8hyJH1
-	 h5huL/Y1C4SP5xsa9QARrK2wzMehCVe76IWn3fJmSXLvnJbOSGcZhREqrEBysV6nd5YHy
-	 whjWVkgeP+iqVA5cH7ZsXS6brnTi6Dx4S+0MFvcCHGvAN3h9JlB33K8AQgD8+A7QaxTTY
-	 kn6f/9aWbGKd28KdOwU7zKnerOSaLmykhTtE4Af1mY/wlgLlQzSQ29nEJ28Wl+R/xkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134911;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
+	b=GCc5FXfhdLXwLrcdbRszmILm8px8fnSeCdmfPUebZze1THbSFe5Szy7Puc4PWr9I9+wn
+	 lAgQ3YW8FtMWo4Kb5Xmgto0ZxUnMz+gO3mCi44RSw8wKUz5t3iRrgGzZ/ImQcSDLdVK1R
+	 M+Qbyd3rbsyEEyC6YZMzJ86dTfXxv+kOrYpWAPhLq1aG/hHW5MgqOgWV8556TuRqMLcpd
+	 5MqHf2Ute/0Ony9VzNR2TQE0/sI2xMvbQ3BP173Faj2v8OmsLcWGwxE4Jkzlw1AOdu/VQ
+	 s0IL9dMiwPwn5rqo3AsvYRfvUK3m8ZpqujllOC67JLdrrOtyYIB1ctlOfWnSRSzwByw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nTVEBn5A;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cZeKa597;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=La5OGaJm;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cZeKa597;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=La5OGaJm;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E670F606A327;
-	Tue,  1 Dec 2026 14:18:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E670F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F48606A320;
+	Tue,  1 Dec 2026 14:21:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65F48606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nTVEBn5A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID; bh=tJUQ1tYTPFLrSYW
-	H4ZbPtyRet2SBeMwzw2zvSMVcA3g=; b=nTVEBn5A9Bx8DAVteQQqxMWpznCWzeM
-	/vQ3h6dX3dQGIP50Op2OPS8HNgw/FcaKBmj2Y8Y5USONME7c5brDM3wk69+sFjGR
-	+LDCX16GgqANu3AELc76Vfb2pwpcGMqVuQtxvCO39Prs9Ql3MlsqItB0lo59OizZ
-	Iz6ATX97Hse0=
-From: Shawn Shao <shawnq1@163.com>
-To: Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Yangtao Li <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] hfs: validate B-tree record cursor before arithmetic
-In-Reply-To: <fcb208044e60bbeb29eb8a6f7eeb137fd83227b.camel@dubeyko.com>
-References: <20261130065609.2165939-1-shawnq1@163.com>
-	<fcb208044e60bbeb29eb8a6f7eeb137fd83227b.camel@dubeyko.com>
-Date: Tue, 01 Dec 2026 14:18:15 -0000
-Message-ID:
- <179613469562.187341.11056225505429771913.1796134695.5-1-shawnq1@163.com>
-X-CM-TRANSID:PigvCgB3nS4n1w5rXnmRJQ--.9687S6
-X-Coremail-Antispam: 1Uf129KBjvJXoWxuF18urWkXr1kCrWDGF1ftFb_yoW5ZFW3pF
-	yayFWDXr4vyrn3CrnrtrWUZr97JFWFkwsrXFn7C3sxJrZ2vr1fGF1Fg3yjvF15Grs5X3sY
-	9ry5Xr90kry7ta7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j-nYrUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwtebGsO1yslTQAA3H
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cZeKa597;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=La5OGaJm;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cZeKa597;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=La5OGaJm
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 854042228D;
+	Tue,  1 Dec 2026 14:21:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796134909; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
+	b=cZeKa597oJT8SBK4Q9FVzOiksVul23pYkOP/2zH2H7Jd2TrXMF5gxYRGr0uOxZLDyLsJVY
+	O/hK3wVwKgQFdGNp875EDyZa74hxQd4oHMDYTbOly/FVdcZDEdi7girVYGcQK4SX+741gn
+	VfbjEy1TwCyMcn6n2IvitxFklS+pdjc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796134909;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
+	b=La5OGaJm32vN60GrtwgIHPXHbB8g5DOxvHXx83rtmi5+yz9rKK5OQvTHzVkLASJQdvm7aY
+	TejYR1tCRuymKsCw==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796134909; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
+	b=cZeKa597oJT8SBK4Q9FVzOiksVul23pYkOP/2zH2H7Jd2TrXMF5gxYRGr0uOxZLDyLsJVY
+	O/hK3wVwKgQFdGNp875EDyZa74hxQd4oHMDYTbOly/FVdcZDEdi7girVYGcQK4SX+741gn
+	VfbjEy1TwCyMcn6n2IvitxFklS+pdjc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796134909;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
+	b=La5OGaJm32vN60GrtwgIHPXHbB8g5DOxvHXx83rtmi5+yz9rKK5OQvTHzVkLASJQdvm7aY
+	TejYR1tCRuymKsCw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5A516134E9;
+	Tue,  1 Dec 2026 14:21:49 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id yB/iDf3XDmtRRwAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 14:21:49 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id D212351533; Tue, 01 Dec 2026 15:21:44 +0100 (CET)
+Date: Tue, 1 Dec 2026 15:21:44 +0100
+From: Jan Kara <jack@suse.cz>
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, 
+	Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev, Mike Marshall <hubcap@omnibond.com>, 
+	Martin Brandenburg <martin@omnibond.com>, devel@lists.orangefs.org, Dave Kleikamp <shaggy@kernel.org>, 
+	jfs-discussion@lists.sourceforge.net, Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org, 
+	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
+	linux-afs@lists.infradead.org, Miklos Szeredi <miklos@szeredi.hu>, fuse-devel@lists.linux.dev, 
+	linux-block@vger.kernel.org, Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+	linux-nfs@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>, 
+	Jaegeuk Kim <jaegeuk@kernel.org>, linux-fscrypt@vger.kernel.org, Jan Kara <jack@suse.cz>
+Subject: Re: [PATCH v3 0/13] fs: Various I_DIRTY_* state handling fixes
+Message-ID: <dm257r2kyljya5gvan334iievzvfdh5pk7zjjr7r6lv5yqh7ip@tt6ti5afh7tp>
+References: <20261123085601.21199-1-jack@suse.cz>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -65,123 +115,69 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261123085601.21199-1-jack@suse.cz>
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-12.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	ARC_NA(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[24];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_DN_SOME(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email]
+X-Spam-Score: -12.80
 
-Hello Slava,
+Hi Christian!
 
-You are right that the v1 check was too late: the loop condition had
-already subtracted the record cursor before validating it. This version
-checks the record count and cursor before the arithmetic in both traversal
-directions. It preserves the -1 cursor used when forward traversal starts
-before the first record and avoids an unsigned comparison when moving
-backward from that cursor.
+Can you please pick up this series? Only drop patch 13/13 because that does
+more harm than good but otherwise this looks ready to go... Thanks!
 
-The cycle image now returns 48 bytes for `.` and `..` on the first
-`getdents64()` call, then returns `-EIO` on the second call. The control
-image, which changes only the empty leaf's `next` link to zero, returns the
-dot entries and then `-ENOENT` promptly.
+								Honza
 
-Tested on Linux 7.4-rc4, commit
-7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046, tree
-194227446ae61b4971eea1b7bed06856fe3cc477, with gcc 11.4.0 and QEMU 6.2.0.
-The x86-64 bzImage build completed. The initramfs, kernel configuration,
-updated patch, and console logs are collected here:
-https://gist.github.com/shaos26/06dc92e4840aef9766cd82b8c644fe16
-
-Changes in v2:
-- Check the record cursor before arithmetic in both traversal directions.
-- Preserve the initial -1 cursor for forward traversal and handle it without
-  unsigned arithmetic in the backward path.
-- Widen the negative count before negating it.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Thanks,
-Shawn Shao
-
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
-diff --git a/fs/hfs/bfind.c b/fs/hfs/bfind.c
-index d56e47bdc517d..92dab12dff40a 100644
---- a/fs/hfs/bfind.c
-+++ b/fs/hfs/bfind.c
-@@ -185,16 +185,34 @@ int hfs_brec_goto(struct hfs_find_data *fd, int cnt)
- 	struct hfs_btree *tree;
- 	struct hfs_bnode *bnode;
- 	int idx, res = 0;
-+	u32 move;
- 	u16 off, len, keylen;
- 
- 	bnode = fd->bnode;
- 	tree = bnode->tree;
- 
- 	if (cnt < 0) {
--		cnt = -cnt;
--		while (cnt > fd->record) {
--			cnt -= fd->record + 1;
--			fd->record = bnode->num_recs - 1;
-+		move = -(s64)cnt;
-+		for (;;) {
-+			if (unlikely(!bnode->num_recs)) {
-+				if (fd->record != -1 && fd->record != 0) {
-+					res = -EIO;
-+					goto out;
-+				}
-+				res = bnode->prev ? -EIO : -ENOENT;
-+				goto out;
-+			}
-+			if (unlikely(fd->record < -1 ||
-+				     fd->record >= bnode->num_recs)) {
-+				res = -EIO;
-+				goto out;
-+			}
-+			if (fd->record >= 0 && move <= (u32)fd->record) {
-+				fd->record -= move;
-+				break;
-+			}
-+			if (fd->record >= 0)
-+				move -= fd->record + 1;
- 			idx = bnode->prev;
- 			if (!idx) {
- 				res = -ENOENT;
-@@ -207,11 +225,30 @@ int hfs_brec_goto(struct hfs_find_data *fd, int cnt)
- 				bnode = NULL;
- 				goto out;
- 			}
-+			fd->record = bnode->num_recs - 1;
- 		}
--		fd->record -= cnt;
- 	} else {
--		while (cnt >= bnode->num_recs - fd->record) {
--			cnt -= bnode->num_recs - fd->record;
-+		move = cnt;
-+		for (;;) {
-+			if (unlikely(!bnode->num_recs)) {
-+				if (fd->record != -1 && fd->record != 0) {
-+					res = -EIO;
-+					goto out;
-+				}
-+				res = bnode->next ? -EIO : -ENOENT;
-+				goto out;
-+			}
-+			if (unlikely(fd->record < -1 ||
-+				     fd->record >= bnode->num_recs ||
-+				     (fd->record == -1 && !move))) {
-+				res = -EIO;
-+				goto out;
-+			}
-+			if (move < bnode->num_recs - fd->record) {
-+				fd->record += move;
-+				break;
-+			}
-+			move -= bnode->num_recs - fd->record;
- 			fd->record = 0;
- 			idx = bnode->next;
- 			if (!idx) {
-@@ -226,7 +263,6 @@ int hfs_brec_goto(struct hfs_find_data *fd, int cnt)
- 				goto out;
- 			}
- 		}
--		fd->record += cnt;
- 	}
- 
- 	len = hfs_brec_lenoff(bnode, fd->record, &off);
-
+On Mon 23-11-26 10:00:35, Jan Kara wrote:
+> Hello,
+> 
+> this series is a result of my audit of I_DIRTY_* state handling fixes. Over the
+> years some pointless code or code with smaller or larger bugs has accumulated
+> in filesystems around handling of inode dirty state. In particular testing
+> for I_DIRTY_PAGES is very subtle (and racy without holding i_lock), some places
+> forget that I_DIRTY_TIME also means inode has dirty metadata etc. So this
+> patch set removes direct checks of dirtiness state from filesystems and either
+> change them to directly testing PAGECACHE_TAG_DIRTY or to a helper function
+> which performs appropriate dirtiness check reliably. I think this has gathered
+> enough feedback to enter VFS tree now.
+> 
+> Changes since v2:
+> * Added Reviewed-by tags
+> * Improved commit messages
+> 
+> Changes since v1:
+> * Fixed orangefs checking of inode dirtiness
+> * Added Reviewed-by & Acked-by tags
+> * Added Fixes tags
+> * Made gfs2_fsync() conversion more bug-to-bug compatible
+> 
+> 
+> 								Honza
+> Previous versions:
+> Link: http://lore.kernel.org/r/20261113083336.15152-1-jack@suse.cz # v1
+> Link: http://lore.kernel.org/r/20261116171044.6938-1-jack@suse.cz # v2
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
