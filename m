@@ -1,47 +1,136 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145611;
-	b=yedoCDWezODYnhgYv/9pWdwVkjytftx5JvQN7WTKbrJzNSQhhHxT1AKAq8LZ0mIl2w81
-	 hL51kAFZbTdYtW3+su6I60gQg0C+1zmao2VIJ+FeeZ02b8k9/NCA6S6iPOLKPEDU9bzPn
-	 6YfDqgDIIJ3qvbHv86ZjwYOAxByblq8nOMMqbkXsH75T7pNYvJL8dddLeF5KBib5zYEkQ
-	 uPQEdktf7nGlUFcV9NZ6SEvOqXWtVwYBaxhSPiPhvM6USPrZ6yrdCGrEu4eyhJmaozy0y
-	 fBfU04prEBjqjnHLoE5Z4oMm403QLB8rs//z8T18MWGdo7Bh6MOwLR1A11DfyaODm3A==
+	t=1796146013;
+	b=s05BFlJMYqbfvpQ85rZg8YCygOlmH6RxDJXkM0gmS0lzIjYH4om3DnEw+qlztwNdcPjZ
+	 +MxzXQAVo84bC7oetgb84uoGHd5XEYAa4Wws8ZxFjkujs+4o8pT4BaAWfImBPJHe7bnTK
+	 e25We5ax6GemEOEr97gb9ArGeOQJWm4RG+7GbTdJhIjYOw6eWTEgTGsqrMXaAjoWtPxgb
+	 KfmufCGZ8SC8qpA7jCx2J+w9iMOWa1GsjVobS6T35bD9o1xOsvMAPTiNCIRLQ5bKSKlMU
+	 wDucS0XTxJvDv1f9xgHWIzXzrJJVleUy5WCqIntnQhom+yZ7wgGp9jZJIEjtADLO2iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145611;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9WJ8uCqZDH35ivqvLe4wCVytk82GnNryG6+wBjELq0I=;
-	b=dNihmdhsOzphKe0pn7V9y8krNS2r6zNTXHGh9wtvui29B4vVbmx3YDSgL7n6vT1iYJPu
-	 aW/IWF5Mp/Tsf1KpOo/sPxx6ccCXj/nmg1DkHnJQ7VBj7qsRuMnM52WASRWGK4XYcZKQ+
-	 WM85eHJBMtrgL6N04CD9n/0eJGLsd57/TUBS6fLS4IYQsUv/38PhcNbopuFT52z9eMxBN
-	 FeBIjhFXe2BIkwqnvMvCVnkHWXPRqrOkwJClf/y6NKo/QClTeZtGsHO/FIx3wQ3O8zZWv
-	 cIwW0q/oWhLIyhsYOpcZRa3ea9eruHzX2TI2RsNQDgkaaJbSEHu7F8LY1DFm3USt9LA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146013;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=/CXfX9rzQUZK/pqZ7tuN5xVaZ/gYTWBlrDHuxd9UjCQ=;
+	b=GKDkeGgxunoUINzyO1pmeBTUy2G3Oti0jp3FX7pBfsGCb1xUjo4QAe4MqSXIP+yrmeA2
+	 F2V9ue2Rxk+vwSKlIJl/8z3OIBOPGhJuvWKNue1Wv30vtFquPWpG24QrjKOIGJDgljC2t
+	 lDn17AYmlbhCB5kBJOTcvl/elquhSIHaP4bMTifc4qIwaRpXnbBEGgwbbEiyN7ESfKg4y
+	 JaKHBqlG3tekE7hJix2QhSQOEriMyspx2lYvoEXg8oHx0xIRVk5ArSZMNcOvKZ8sVNGtA
+	 N65j6wjemBCXkb/ma0eAjYMvhzMZjKyh/64/gKS4/Aml4xAo+at6NB90MQAsXlWfDbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gc226y7i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9xwCqMA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2043F606A31A
-	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 17:20:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19181606A31A;
+	Tue,  1 Dec 2026 17:26:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gc226y7i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F20211F00893;
-	Tue,  1 Dec 2026 17:20:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9xwCqMA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B33D1F00898;
+	Tue,  1 Dec 2026 17:26:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796145610;
-	bh=9WJ8uCqZDH35ivqvLe4wCVytk82GnNryG6+wBjELq0I=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Gc226y7iZ+CcUyD7SyT79RFcxj8jYCdEugP+o2BnqbzGxrQl4KQKNGhcD3jXc+YLb
-	 a1iB2WitdTUCg3u2K/r8LUo5U90agZ7VDyIdzd02AlSDt1JK8QIphKkxRdNfsvAati
-	 lpyIEkWvURkcMgNUSt9c6mxkYAZ8eeC2yDZXBw23hiooyrOnIicfgDwkpSJ1/yi8wD
-	 4EiPA32a5J7kOMzQMEYR8wJSITmzpwswsb16BuHpYoc3T+kZPaERXrRcLDOvs6IGgh
-	 MNS0kOC05lO12p5/6FEjSm6pD6vIR721I2qLyJuM3I/RMlC98Hz/sj1xfHm8kAtDPo
-	 iDi5S17KzaspQ==
-Message-ID: <408cb5f5-7497-4318-b7a5-fb3dbc707a53@kernel.org>
-Date: Tue, 1 Dec 2026 18:19:59 +0100
+	s=k20260515; t=1796146012;
+	bh=/CXfX9rzQUZK/pqZ7tuN5xVaZ/gYTWBlrDHuxd9UjCQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=E9xwCqMA3tSbxD/f3y05Ri7IpXYviW1fIU3O3RxngT8Gkr8bB7H3r9N6cstd/lxq4
+	 RiQEmrLSTYB8/eVDOBNZ2AfI/IhhJfuw7RoNekkGSsYuxf948xnWgvkfsWct5a9qWy
+	 pYAGWJ1eSAx2Gz9uahJ+jBPA/Y476Ysd1q0hgeCoMwxajzEQAqNmK70tASWSuc31fj
+	 D7kHB3+/PYVNDvgMUe7+EDIBrGBsZ+cx05/JGUuJn1rxp0LgL7L9GY6UEZLKNmvONB
+	 hr18rXk3bYeZHQ9k5Hu8I/EQYHX+pI02Q34YqqATvlU/K2O76xZeJmmdvUvpJYgeNF
+	 n3Bdl7xtBLykg==
+Message-ID: <0396b8d697479e51688a5bcd3be5edfd88593e4f.camel@kernel.org>
+Subject: Re: [RFC PATCH] filelock: trace the conflicting lock when a request
+ is refused or deferred
+From: Jeff Layton <jlayton@kernel.org>
+To: Tianyi Chen <hi@tychen.cc>, Chuck Lever <cel@kernel.org>
+Cc: Alexander Aring <alex.aring@gmail.com>, Steven Rostedt
+ <rostedt@goodmis.org>,  Masami Hiramatsu <mhiramat@kernel.org>, Mathieu
+ Desnoyers <mathieu.desnoyers@efficios.com>, Christian Brauner	
+ <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ linux-fsdevel@vger.kernel.org, 	linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 12:26:49 -0500
+In-Reply-To: <20261201163611.467129-1-hi@tychen.cc>
+References: <20261201163611.467129-1-hi@tychen.cc>
+Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
+ keydata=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
+ QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -51,121 +140,154 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 04/10] powerpc: kvm: allow flexible PAGE_OFFSET
-To: Arnd Bergmann <arnd@arndb.de>, Arnd Bergmann <arnd@kernel.org>,
- linux-mm@kvack.org, Crystal Wood <crwood@redhat.com>,
- Alexander Graf <graf@amazon.com>
-Cc: Andreas Larsson <andreas@gaisler.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- "David Hildenbrand (Red Hat)" <david@kernel.org>,
- "H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>,
- Jason Gunthorpe <jgg@nvidia.com>, Linus Walleij <linusw@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Lucas Stach <l.stach@pengutronix.de>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Malin Jonsson <malin.jonsson@est.tech>, Matthew Wilcox
- <willy@infradead.org>, Michael Ellerman <mpe@ellerman.id.au>,
- Michal Simek <monstr@monstr.eu>, Mike Rapoport <rppt@kernel.org>,
- Nicholas Piggin <npiggin@gmail.com>, Nishanth Menon <nm@ti.com>,
- Richard Weinberger <richard@nod.at>, Russell King <linux@armlinux.org.uk>,
- Thomas Gleixner <tglx@linutronix.de>, linux-arm-kernel@lists.infradead.org,
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, x86@kernel.org
-References: <20261116124832.662455-1-arnd@kernel.org>
- <20261116124832.662455-5-arnd@kernel.org>
- <afebfaf5-f3ee-4234-875d-e5ebf1ee64fd@kernel.org>
- <83495d02-4e09-40f0-94fe-e57a1e73d1a3@app.fastmail.com>
- <14e28b99-12dc-4000-a704-8b46cfeb3c0f@kernel.org>
- <93593ec2-0f7e-43a9-9166-dee90a9cd2c3@app.fastmail.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <93593ec2-0f7e-43a9-9166-dee90a9cd2c3@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
+On Wed, 2026-12-02 at 01:36 +0900, Tianyi Chen wrote:
+> A SQLite writer retrying F_SETLK never joins the kernel wait queue.
+> When a frozen process held the conflicting lock in my test, the writer
+> got EAGAIN but /proc/locks showed no waiter. The new event identified
+> the blocker on byte 120. A later F_GETLK can only describe a conflict
+> at query time, not the one that caused the refusal.
+>=20
+> Trace the request and conflicting lock together while fs/locks.c still
+> holds the file-lock context lock. This also records blocking requests
+> that are deferred and POSIX deadlock refusals; it does not change lock
+> or freezer policy. For OFD and flock locks, blocker_pid is the recorded
+> PID, not the identity of every task that can release the lock.
+>=20
+> This patch was developed with coding-assistant help.
+>=20
+> Signed-off-by: Tianyi Chen <hi@tychen.cc>
+> ---
+>=20
+> Would you prefer to limit this event to non-blocking refusals?
+>=20
+> Built and tested on mainline 19cc08c1a6a6 in one KVM boot (no dmesg
+> warnings): no event on uncontended acquisition and release; the expected
+> conflicts appeared for POSIX, OFD and flock refusals, deferred POSIX
+> and flock requests, a POSIX deadlock, and the frozen SQLite writer case.
+>=20
+>  fs/locks.c                      | 16 +++++++---
+>  include/trace/events/filelock.h | 55 +++++++++++++++++++++++++++++++++
+>  2 files changed, 66 insertions(+), 5 deletions(-)
+>=20
+> diff --git a/fs/locks.c b/fs/locks.c
+> index 6e4ff7fce..5c3ab48c3 100644
+> --- a/fs/locks.c
+> +++ b/fs/locks.c
+> @@ -1178,10 +1178,12 @@ static int flock_lock_inode(struct inode *inode, =
+struct file_lock *request)
+>  		if (!flock_locks_conflict(&request->c, &fl->c))
+>  			continue;
+>  		error =3D -EAGAIN;
+> -		if (!(request->c.flc_flags & FL_SLEEP))
+> -			goto out;
+> -		error =3D FILE_LOCK_DEFERRED;
+> -		locks_insert_block(&fl->c, &request->c, flock_locks_conflict);
+> +		if (request->c.flc_flags & FL_SLEEP) {
+> +			error =3D FILE_LOCK_DEFERRED;
+> +			locks_insert_block(&fl->c, &request->c,
+> +					   flock_locks_conflict);
+> +		}
+> +		trace_filelock_conflict(inode, request, fl, error);
+>  		goto out;
+>  	}
+>  	if (request->c.flc_flags & FL_ACCESS)
+> @@ -1260,8 +1262,11 @@ static int posix_lock_inode(struct inode *inode, s=
+truct file_lock *request,
+>  			if (conflock)
+>  				locks_copy_conflock(conflock, fl);
+>  			error =3D -EAGAIN;
+> -			if (!(request->c.flc_flags & FL_SLEEP))
+> +			if (!(request->c.flc_flags & FL_SLEEP)) {
+> +				trace_filelock_conflict(inode, request, fl,
+> +							error);
+>  				goto out;
+> +			}
+>  			/*
+>  			 * Deadlock detection and insertion into the blocked
+>  			 * locks list must be done while holding the same lock!
+> @@ -1279,6 +1284,7 @@ static int posix_lock_inode(struct inode *inode, st=
+ruct file_lock *request,
+>  						     posix_locks_conflict);
+>  			}
+>  			spin_unlock(&blocked_lock_lock);
+> +			trace_filelock_conflict(inode, request, fl, error);
+>  			goto out;
+>  		}
+>  	}
+> diff --git a/include/trace/events/filelock.h b/include/trace/events/filel=
+ock.h
+> index f11284be0..93a1f064b 100644
+> --- a/include/trace/events/filelock.h
+> +++ b/include/trace/events/filelock.h
+> @@ -120,6 +120,61 @@ DEFINE_EVENT(filelock_lock, flock_lock_inode,
+>  		TP_PROTO(struct inode *inode, struct file_lock *fl, int ret),
+>  		TP_ARGS(inode, fl, ret));
+> =20
+> +TRACE_EVENT(filelock_conflict,
+> +	TP_PROTO(struct inode *inode, struct file_lock *req,
+> +		 struct file_lock *blocker, int ret),
+> +
+> +	TP_ARGS(inode, req, blocker, ret),
+> +
+> +	TP_STRUCT__entry(
+> +		__field(u64, i_ino)
+> +		__field(loff_t, req_start)
+> +		__field(loff_t, req_end)
+> +		__field(loff_t, blocker_start)
+> +		__field(loff_t, blocker_end)
+> +		__field(fl_owner_t, req_owner)
+> +		__field(fl_owner_t, blocker_owner)
+> +		__field(dev_t, s_dev)
+> +		__field(pid_t, req_pid)
+> +		__field(pid_t, blocker_pid)
+> +		__field(unsigned int, req_flags)
+> +		__field(unsigned int, blocker_flags)
+> +		__field(int, ret)
+> +		__field(unsigned char, req_type)
+> +		__field(unsigned char, blocker_type)
+> +	),
+> +
+> +	TP_fast_assign(
+> +		__entry->s_dev =3D inode->i_sb->s_dev;
+> +		__entry->i_ino =3D inode->i_ino;
+> +		__entry->req_owner =3D req->c.flc_owner;
+> +		__entry->req_pid =3D req->c.flc_pid;
+> +		__entry->req_flags =3D req->c.flc_flags;
+> +		__entry->req_type =3D req->c.flc_type;
+> +		__entry->req_start =3D req->fl_start;
+> +		__entry->req_end =3D req->fl_end;
+> +		__entry->blocker_owner =3D blocker->c.flc_owner;
+> +		__entry->blocker_pid =3D blocker->c.flc_pid;
+> +		__entry->blocker_flags =3D blocker->c.flc_flags;
+> +		__entry->blocker_type =3D blocker->c.flc_type;
+> +		__entry->blocker_start =3D blocker->fl_start;
+> +		__entry->blocker_end =3D blocker->fl_end;
+> +		__entry->ret =3D ret;
+> +	),
+> +
+> +	TP_printk("dev=3D0x%x:0x%x ino=3D0x%llx req_owner=3D%p req_pid=3D%d req=
+_flags=3D%s req_type=3D%s req_start=3D%lld req_end=3D%lld blocker_owner=3D%=
+p blocker_pid=3D%d blocker_flags=3D%s blocker_type=3D%s blocker_start=3D%ll=
+d blocker_end=3D%lld ret=3D%d",
+> +		MAJOR(__entry->s_dev), MINOR(__entry->s_dev), __entry->i_ino,
+> +		__entry->req_owner, __entry->req_pid,
+> +		show_fl_flags(__entry->req_flags),
+> +		show_fl_type(__entry->req_type),
+> +		__entry->req_start, __entry->req_end,
+> +		__entry->blocker_owner, __entry->blocker_pid,
+> +		show_fl_flags(__entry->blocker_flags),
+> +		show_fl_type(__entry->blocker_type),
+> +		__entry->blocker_start, __entry->blocker_end,
+> +		__entry->ret)
+> +);
+> +
+>  #define show_lease_break_flags(val)					\
+>  	__print_flags(val, "|",						\
+>  		{ LEASE_BREAK_LEASE,		"LEASE" },		\
+>=20
+> base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
 
+Looks reasonable
 
-Le 17/11/2026 à 16:41, Arnd Bergmann a écrit :
-> On Tue, Nov 17, 2026, at 16:11, Christophe Leroy (CS GROUP) wrote:
->> Le 16/11/2026 à 23:54, Arnd Bergmann a écrit :
->>> On Mon, Nov 16, 2026, at 14:38, Christophe Leroy (CS GROUP) wrote:
->>>> Le 16/11/2026 à 13:48, Arnd Bergmann a écrit :
->>>
->>> --- a/arch/powerpc/kvm/book3s_32_sr.S
->>> +++ b/arch/powerpc/kvm/book3s_32_sr.S
->>> @@ -107,14 +107,12 @@
->>>           KVM_LOAD_BAT(2, r9, r10, r11)
->>>           KVM_LOAD_BAT(3, r9, r10, r11)
->>>    
->>> -       /* Restore Segment Registers */
->>> -
->>> -       /* 0xc - 0xf */
->>> -
->>> -        li      r0, 4
->>> +       /* Restore Segment Registers, assumes PAGE_OFFSET is segment aligned */
->>> +        li      r0, (0x100000000 - PAGE_OFFSET) >> 28
->>
->> Fine, thank should work allthough I would have used 0x10 - (PAGE_OFFSET
->>   >> 28)
->>
->>>            mtctr   r0
->>> -       LOAD_REG_IMMEDIATE(r3, 0x20000000 | (0x111 * 0xc))
->>> -        lis     r4, 0xc000
->>> +       LOAD_REG_IMMEDIATE(r3, 0x20000000 | (0x111 * (PAGE_OFFSET >> 28)))
->>
->> Maybe an opportunity to replace 0x20000000 by SR_KP
-> 
-> Ok, changed both.
-> 
->>>>> @@ -115,7 +115,8 @@ static u32 get_host_mas0(unsigned long eaddr)
->>>>>     	mtspr(SPRN_MAS6, 0);
->>>>>     	mas4 = mfspr(SPRN_MAS4);
->>>>>     	mtspr(SPRN_MAS4, mas4 & ~MAS4_TLBSEL_MASK);
->>>>> -	asm volatile("tlbsx 0, %0" : : "b" (eaddr & ~CONFIG_PAGE_OFFSET));
->>>>> +	asm volatile("tlbsx 0, %0" :
->>>>> +		: "b" (eaddr & (rounddown_pow_of_two(PAGE_OFFSET)-1)));
->>>>
->>>> I think this is not valid.
->>>>
->>>> With PAGE_OFFSET equal to 0xc0000000,
->>>>
->>>> Before:
->>>>
->>>> eaddr & 0x3fffffff
->>>>
->>>> Now:
->>>>
->>>> eaddr & (0x80000000 - 1) = eaddr & 0x7fffffff
->>>
->>> I'm probably still misunderstanding the intention of this code then,
->>> my reading of the comment was that both 0x3fffffff and 0x7fffffff
->>> would be valid choices here as both are below PAGE_OFFSET and
->>> large enough to alias the correct set.
->>>
->>> What are the actual requirements for the mask?
->>
->> I'm also struggling to understand this so I might be wrong. My
->> understanding at the moment is that here we are looking for the physical
->> address matching that effective addr in order to find the 1:1 MMU
->> mapping. The particularity of booke is that you cannot turn off the MMU,
->> so to simulate MMU off you have to have a MMU translation to translate
->> logical address 0 to physical address 0.
->>
->> Therefore IIUC the correct calculation should be (eaddr - PAGE_OFFSET)
-> 
-> AIU that would be wrong for PAGE_OFFSET=0x70000000 if eaddr>0xf0000000
-> is a valid argument here, as that would still point into the linear
-> lowmem map. I've added Crystal and Alex to Cc with their current
-> work emails, maybe one of them knows.
-
-Didn't see any feedback from them. What is the way forward ?
-
-By the way, it reminded me an additional issue, see 
-https://github.com/linuxppc/issues/issues/334
-
-In addition to the hard-coding of 0xc0000000, there is also a problem 
-with perm bits, especially SR_NX which should be set on all kernel 
-segments except the one containing MODULES_VADDR/MODULES_END with 
-STRICT_KERNEL_RWX is set.
-
-Christophe
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
