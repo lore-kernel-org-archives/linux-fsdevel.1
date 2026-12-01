@@ -1,65 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796125939;
-	b=v4fRYtIfLkc77cQFDrRGesLm7EZEVf7F/wmgHwfQi3tDYB2wkwf0EplI/K7CR93IiOwT
-	 2qskY3YpM3sMSsvAEjjKfQaPafgAahc/m/CHuK7DFURnfiRU1X+/nSbrEALw6CyG6ZwIg
-	 l8tjIkp/75o6aB0Dm2Q0lbDZmGAj7Rur44t1Iw0a/26HElyaSAdtd1eurtc7bNH9XcxUk
-	 S3LCJG/2j0e49dGanYTlAOvT4b6mmSMhNeaE3N+lTZkRycxNZyD4VXGZMxLsPiVJD668u
-	 E4vUicgjVQd4KWRWcjoTTZAS1ycMovYxvcqKs4ZZTPlAExY5XLZehwAM9gMZoscXyiw==
+	t=1796126019;
+	b=r3x5oykflC3Y36vH4A+6aFVjd+TKpufHKkUMFe2A9OxxA+2u9SFYZcX7wjH+pYiHiPvu
+	 mIuPjjpEJAeZGKemBfPsTXm8ZK9PEm9CbZjtX75+8zt0oU1iEgl/KiC5gnPRf+5phijek
+	 9fFm7L5Wd2YqgOQYeGSzc0Bj9surcqa1Etf4fEkxDzeybu27xcdk9BoT9XMyf5iEOa+pJ
+	 Fmj75wsvtjT15/uSTr6O4aWWrG/wUf2GirbDS3j0WQwGEYLyTCaxojHmvS6gbsz5TIXbz
+	 Hm0B+W8z3+HKHDCtL3GbL+KbV7qbnoeg4mq+RMlcZvaDgy19K2OGfdL3uRvjuv6HjaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796125939;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QAs3b5EY/6sYuaIqRuWJ5bfdRxKHZl4xQRjAxjbkJoI=;
-	b=opYyXnfAPZ9u2sSVjHmWTUZ7UDiJM8651DBUaSoru86yM6RlHjLGn0JJGpr3OwdfDEq8
-	 K3qjW4VM3Wd+Hay+cZEVw/fJaA7ie2s0OrlranCUJeVjm5b57+ovrVIeP5lb8gPkxxg0B
-	 ll1Be8PE0Fc0yxZ6w80YnmMC7vuydxihHNVwJhfOajmgoh+eI5OMthikgFktAYqDtKuEu
-	 eI77qx9wE2Kxy58RZ6zLIrK56URXZfRz6W9xwnh8tDuxNpbjpIJpWuLS8oTGbYvxbQarU
-	 9ntLn7QJeD1Y0SQDRNdbpx+5q9sNWpJ7QNXYzYwmWzdOShJoD1b5JzRDfC/zzUb/88w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126019;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=12DNwWtBr+4dQqIYdnBm2VjCqgsAdj2uSvISpF4ym9A=;
+	b=MC50JyAhawTk/86VLAru6GASmqdExYYne4+mT7DCUTY7PEBj7EBg/bhvb3gSBpLKm37X
+	 vySWNh7+fJgnh2mMYrgOboGdbJTAe4DO9bknAN6v27a5AcMRjfja1v+4Rj5STtUMMjenh
+	 aGDttPMMPdlK1sWDIJs4jyHYtP80+rtndFMvtEEg2Eao6fXmiQMfPBdmm/2k1nviyQEJX
+	 muHRm25wm/1J9UplNKYWK0L+jH86yLA2mLT1d//cKywfDHBLBYkfCgNf/jAZARljgJeOq
+	 1Z7OhtmIaiK1C3poSX4wcpd0oNDx9K/6HEKNsn5jO8TmAv9kjN1oQugzVoSEg+CTSwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcFRa1ag;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="UJF/RqNj";
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 500DF606A31A;
-	Tue,  1 Dec 2026 11:52:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93C9F606A31A
+	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 11:53:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93C9F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcFRa1ag
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1D01F00893;
-	Tue,  1 Dec 2026 11:52:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796125939;
-	bh=QAs3b5EY/6sYuaIqRuWJ5bfdRxKHZl4xQRjAxjbkJoI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KcFRa1agwz1aX3UoLGJdvlEy1tNexav80PiDk/h+EuCPcOgTUbuDqfupQA9DR9Fra
-	 9lHgvOMxyHrzXwl04Izlrq2fg+UfchVerLltZ8o2OJ7UtKodmSsd0KiqKyxwrpj9Al
-	 6ZFPUtyw0UD3ooLdvjLX1pVgcvo/A+TP2wQq9LtXlXxUpInP8H06+Vl+bz48twotHR
-	 78LlqAOdSLRU1VP/dY7dT5huLmMbJ17X9ZNbdwyisumudf232hCrvUse2iONid3lpf
-	 Dc6VR+BQX5QILYGQq8xrN8cYFR6g2NPeHraPJr9Q2TVQSAv/qG6LevUTLDoP3z1bRN
-	 ugL1yeAV8PjrA==
-Date: Tue, 1 Dec 2026 12:52:09 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Andy Lutomirski <luto@amacapital.net>, selinux@vger.kernel.org, 
-	apparmor@lists.ubuntu.com
-Cc: Andy Lutomirski <luto@kernel.org>, 
-	"Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Singh KP <kpsingh@kernel.org>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, Linux API <linux-api@vger.kernel.org>, 
-	containers@lists.linux.dev, keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, 
-	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-Message-ID: <20261201-raufen-belieben-seegurke-8f2da01d79b0@brauner>
-References: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UJF/RqNj
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso5392256f8f.1
+        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 03:53:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796126017; x=1796730817; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=12DNwWtBr+4dQqIYdnBm2VjCqgsAdj2uSvISpF4ym9A=;
+        b=UJF/RqNjfbMBp+ty7C3+PuOpO7jzqgQf30fBs94gYDLl3pbpzbanNokvg+xNrIUe2d
+         ne3ZjE3aGso23L/Wk/ZM7m1eji1kXlsPIlCkuM/DcgsHcR76vC6dxdULZvz+mtk3CcS6
+         DHncDscEaULZ1hGEojFqtSoBNIXiJmqGH1yC+sReS5ePmuOTdyHLRD+xokWiP9p7u2OC
+         hJmmNJTCZta1bOGWfHnne9YVzXMCSDHFuwQ2HW/YOQwxMn9Ura0RtjxUN+MLbalRobMO
+         LXFcdwfJHK8YtiY0l40YJpvQu8hG+nuuVyvsip1ChotPLfAVk5YU5WLElpoChlO1DZ4s
+         15Ig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796126017; x=1796730817;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=12DNwWtBr+4dQqIYdnBm2VjCqgsAdj2uSvISpF4ym9A=;
+        b=HrIRoK55H2GIPtG6VEmUpnAiUybNZnbY4XvO+VZf02NAlcnUJVj6BpLEAFO/XUzPWR
+         9WGnt6nUUUkImTYKAxASoeyefajtzzjmq1DXFIas3Y//fpzkM4nqhJyEJwfqlrLfDUMd
+         Y/tWVbsFxZ8msly3mXZGmXAPEAyAKwpnzE7/lhldRn/qSnHQnLeQrwH14Rs1R5MPAqNa
+         07kBfekjctNPQTOzd8vvchqaS2DAgzIy/YLnlC6QBv/SgDkBOhInnuOxhdVgfU45Hogv
+         W8vLQxRXbG8xdRSzyr8AbmL8cd6mbSzpXhnT9HxZ9oGkyLoUL1ir6GXqwBnb2Xty6LD6
+         xLIA==
+X-Forwarded-Encrypted: i=1; AL+hErF9nkAzsSc2zi/pdFGCEDdCmwj9AC4f/Lkt/VCLvn0qm1axLMgBa7pxegzCzt18ZjS2dueXce9aYO4Nddlb@vger.kernel.org
+X-Gm-Message-State: APuU4Z/OZxMJql5c0a+gaYoq15Y4brytbMDhVJiVD8NoNquEN0AmsQ4O
+	HCjK0NpkkiVlVAxIWInc6UIzdTZ1xaSCkE+xCQiCunl40Ygonlc+YrN3
+X-Gm-Gg: AZFdTZf+oyAh5JnGM3NbBX63MV3K49PxVuVyyeGf/Np9Q8l0k8PQRUapR5L59nN1xmw
+	GcWMA+PvJCM79ZjnNIph/yLhZMvUrmHg9jdeAB/a2eRYXhGuBJbtAqZVXNFLUMCUSRgvJDhmQHk
+	Yr0/GAQg02bfSylc+aiXK5RyD4LQNY60kWQEXcuSJgbovia18ChEVF0dDuSC4tvK8Ny/KlgFu6J
+	waNyYQthOtqGs11bCky0W9ucDlTSYOYa38mcwyD6WvVGUyNmCID0Zqab7KihYKR5IWzmSs/as/W
+	17FpMkaiNmnfgAlkojh2xCld/I9Ds93BixqCYDm34Resy/GpWdaj8fUQ70IuHo0FWllPLLgSRLh
+	gk612t633Y7QvZF2oZwFLrIhZCx+81418o2QfNgJzvZ9f3H9Rej3t8nAqiVYRPR82uyjJSbrBT0
+	fzzn3RMXcZJjTPndaQ820A9jtnSB0XeMxiwrKevtMgnFLm2tsRXAPdoMyaJ19Pi7UwBm4iLKlWM
+	8iG/aqhnEeigC9g4KluAc+2q0dxYJg6C7GosfO0TaTuZaCxcIYZnzvQRcWUCNarHEtcAQbabv6n
+	nGcEYdVDH+3OwHqMJS/eaC30eXu3UAt6BhjCYp2Dp1M013rUcFaQfn57+1qEUqGpkqg=
+X-Received: by 2002:a05:6000:184a:b0:48d:fd4d:7fbe with SMTP id ffacd0b85a97d-4abad6a42f2mr80275988f8f.2.1796126016550;
+        Tue, 01 Dec 2026 03:53:36 -0800 (PST)
+Received: from nobara ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb41f4sm68042085f8f.7.2026.12.01.03.53.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 03:53:36 -0800 (PST)
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+To: David Hildenbrand <david@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Zach O'Keefe" <zokeefe@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: "Liam R. Howlett" <liam@infradead.org>,
+	Nico Pache <nico.pache@linux.dev>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Dev Jain <dev.jain@arm.com>,
+	Barry Song <baohua@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	linux-mm@kvack.org,
+	Matthew Wilcox <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Rik van Riel <riel@surriel.com>,
+	Song Liu <songliubraving@fb.com>,
+	linux-fsdevel@vger.kernel.org,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: [PATCH v3 0/3] mm: don't allocate page tables with the folio locked
+Date: Tue,  1 Dec 2026 12:53:18 +0100
+Message-ID: <20261201115332.88194-1-azpijr@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -69,18 +117,50 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 11:31:23AM -0800, Andy Lutomirski wrote:
-> We add a new LSM hook clear_nnp.  The logic that one may only use it
-> when unsharing userns goes outside LSM (because there is nothing in
-> the hook that indicates that userns is being unshared, so it can't go
-> in commoncap).  Apparmor implements it by only allowing unconfined
-> tasks to do it (and apparmor devs are welcome to change this policy if
-> it becomes useful).  selinux adds an actual new policy
-> PROCESS2__CLEAR_NNP.
+David asked for the remaining places that allocate with __GFP_FS while
+holding a folio lock [1]. The fault path and khugepaged still allocate
+page tables that way.
 
-Sounds decent. It's fine to add the hooks later.
-Send that soon if you can. That doesn't need to hold up the other stuff.
+Patch 1 allocates the deposit table in do_set_pmd() in a NOFS scope.
+Patch 2 does the same for the tables set_huge_pmd() allocates.
+Patch 3 makes finish_fault() retry the fault instead of allocating when
+the page table went away after __do_fault() checked the PMD.
+
+Tested on x86_64 and on ppc64le with the hash MMU in QEMU.
+
+[1] https://lore.kernel.org/66e5f9e3-17d4-4635-8919-c67ed562f9f0@kernel.org
+
+Changes in v3:
+- 1/3, 2/3: rename nofs_flags to flags, one-line comments (Lorenzo)
+- 3/3: new finish_fault() comment, best-effort note at the
+  __do_fault() preallocation, NOPAGE retry in the changelog (Lorenzo)
+- shorter changelogs, memcg v1 example only in 1/3 (Lorenzo)
+- collect tags
+
+Changes in v2:
+- use NOFS in do_set_pmd() and set_huge_pmd() instead of preallocating
+  in khugepaged and dropping the allocation from do_set_pmd() (David)
+- finish_fault(): return VM_FAULT_NOPAGE after trying do_set_pmd()
+  (David)
+- drop patch 4
+- rebase on mm/core.git for-next
+
+v2: https://lore.kernel.org/20261127091344.113688-1-azpijr@gmail.com
+v1: https://lore.kernel.org/20261125100058.15200-1-azpijr@gmail.com
+
+Jose A. Perez de Azpillaga (3):
+  mm/memory: allocate the deposit page table with NOFS in do_set_pmd()
+  mm/khugepaged: allocate page tables with NOFS in set_huge_pmd()
+  mm/memory: don't allocate in finish_fault() with the folio locked
+
+ mm/khugepaged.c | 13 +++++++------
+ mm/memory.c     | 19 +++++++++++++++----
+ 2 files changed, 22 insertions(+), 10 deletions(-)
+
+
+base-commit: 89b4b2b15b2063e1bf593e609c3c63313b7ff160
+-- 
+2.56.1
+
