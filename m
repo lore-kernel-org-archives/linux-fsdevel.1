@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118174;
-	b=O3O9yfj9MBWfxcrWOITuEKnC1XTG4WfhhkEZ+XI3ji2si7Tr+P6sZJbUneNLhmIPDNHQ
-	 2/Zut4JW4EjM0BFdAl9jpn53iJaCpFBjQcm/OSXU97uphUCJAG66y8o51V5Ou8+3iiYTM
-	 tw13a6wd/fEP4NxkHz5Rk6w/H2u3jzyG67+26felpr/jP3u491m7TTsVZ8kLNx2k2+epz
-	 SSthrxxt47a7UIJ2NDBnoAox2IX0fd3Z6HsAI3kdlQlTNDIgdSRkNmxHa00HFWvLoVrDL
-	 2Qv4TrXT/+nTzFZoxUmJ989JXs363WACvjvVT1PmINPp6F4R6TAAM5Di4AEusOGrNnA==
+	t=1796118179;
+	b=gCJNiH2xE2459rb+Qjh+qND0GMx+dX0IcOCS1z3RKQNE6Uy1XABUHi8r20uciToqUfkN
+	 K+nDc1rJNTu/6FT6zb/govihz8Bd640nvpj30qowQiI+waI+Y322JGAvlrdRUDGxVyWga
+	 8rgBi40rBXkYKHNtfrk1+8zNtAwcMtBiwW6c3kM38QmSdU3FSP1pzz10uE3mre5VKjnHC
+	 TSJhnS4qth2GrkWaxrpsMptS1sFtuqU5xMKAw3HKezHdY52ZJGF7q1qVXCQHv7iLaJTrj
+	 LbSRXJdBWqM/YGDEgQ404p4c+aCo7QLdZC75tX2XdLCSS7/IcWsZOWEiVHSPpRWZ/Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118174;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118179;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=22wx0SK86i3Dqs7SdK7q/6ZJXoE8UGiPHlQRmbZhJUA=;
-	b=azLS+y5JMexmr5P7PQceTlQLs4w/OdCQcBnWMy3dEDXCWga3Dv6b9jC+sELQXSqXaKkJ
-	 Q6EsbEnDzehQai9d8YaXcbgQg0wCcXE8/+PFmBjDgSKDhLXiWr/CH9vO0FtdJz/T6RceF
-	 G1oWSz+JLBUBvs1JXYEAGQ2yUMC1ydMsKj5d6esJv9emHzocS5ZUJvhPMKL8ubsKgGFrS
-	 /795KeOYZRyDu0PeAD08MnhwSecQkcpxt1SSi63ZTO4C2J5ADSqxgnFDXjS6jSh8Y3lW+
-	 ZQukzCSVnOxLMh0oXRdYJADZ60T8zzZj0DeUvbQbrwkmoAkV06OoWwHavSG5rNS+R3g==
+	bh=fqlXMHoqfKST8R6RxWhvnVIOAK/NH5xiLBCyGHz4y+Q=;
+	b=B8L64q2jTxyUwSVz2WFzR/3F1Llw1OAx1XR3WNfzEdYx7JwZxJ+ipOLLVX6Vwd2No+IR
+	 SIf+HB2sWM8XIgkgp/kG6pLLgPqFlYzU1QzaMubZgGe1A5AobeksaZeje5F4d2EslS4U0
+	 7XN4sPdGoYw2nbkZrdHT7ebVEmlpChWO5Yj0k2drmANkQR8vrbA+VDU2asfepbAE4DUxC
+	 p9LWmBpB4r8TjmUvqmu0/6JeZaDJurtTl6mG1Ic2FMw9dD2C5lJ/fFOWtSIYUwvr7racq
+	 CRo10veB1TPyEyrERrQH4JpNzbm4HewvjAUMWHmoGR2s0bi6wVxq6pfzv7xz7OWyu7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mvjy21KN;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TjUvaDI5;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A50606A681
-	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 09:42:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25A50606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1AB9606A33D
+	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 09:42:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1AB9606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mvjy21KN
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386ab9ab619so17294933eec.1
-        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 01:42:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TjUvaDI5
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38190551625so21691057eec.1
+        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 01:42:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796118173; x=1796722973; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796118177; x=1796722977; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=22wx0SK86i3Dqs7SdK7q/6ZJXoE8UGiPHlQRmbZhJUA=;
-        b=Mvjy21KN53uPoNiKmZsCW+RsNZv9TjnztwLExC/JwvrJP+HvhZtihbk+TwNBE9jLaO
-         y4lnwSu+4eDoR3qVmdOBlICpmmLIFHw+BTB08fs3k6pmkvlzuMIHK0aB1hSm2Hu3p0Nr
-         wk+dZKvlJCS7KeT4nM6RK5HkgN21EJAiraFDeGISd1KjK+/HeK12pLR6zKJ+rAvNMtCD
-         Cs178jXa3+Zj4yEAKOSi0Spcm1T9uw9C67LKWTovHU4weDw4bn2mK7IK+nciixS6c6K6
-         9HaumnvkNELfhbYhJYxOYsj57/4Sq8oUum/659idyWubJhCkZL1DWRRJbGDJc539mNfR
-         2c1g==
+        bh=fqlXMHoqfKST8R6RxWhvnVIOAK/NH5xiLBCyGHz4y+Q=;
+        b=TjUvaDI5oeeMKkjZX9ywso6nnLyj51ZK53uqy23913Q7yMN71d+rTkAsUhqfcaaDMm
+         fxz7hVxTO6+FdQCN44aIa0b/9vnw15m689aAyqleoZbPjGagSDkzjP5xKU4QT9ABh7V/
+         q1+lQiu38VGyzmw6fc0nSDot1Ci5/8ypzC69t6mhQg0K+ZryvVUum0u1qLcY5qO57hUG
+         5eL6MWCX0cAf7SSLXV1KkBfeySguadyC1fxs5Cg7dQ1WbS32W4obhbqcmULFuhVvjBRd
+         JBj6lu1Z1ota0bsCc87Pc9mO8oYXbI5LYBtVV2lH4e05h0j9/1xqP1BICwtj40m/+5Hl
+         7hBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796118173; x=1796722973;
+        d=1e100.net; s=20260707; t=1796118177; x=1796722977;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=22wx0SK86i3Dqs7SdK7q/6ZJXoE8UGiPHlQRmbZhJUA=;
-        b=Kv5AMOKQ4YXSNtYMg9smASqCRLlAOV4hcUdaahXH8v8AeumQcDmC/c4DjeWdFZKQTK
-         TXzCEv7OnXMMKxAjHHLGkNNTCe/Le62cZJUoFx571YGFVT+P0UYtFiQumgrYzTaIA/f9
-         B22UExcnr7/Wj3+iENnhoPmkix0ddNOuIO7a/Z0q7jnFGv6mcGcN3jp87g5bYeKdtGvE
-         nd0EG3HYwHeM574+t0GDP8G9VrEieUvqcw77hsNmrQTPnDXootWdLoNDw1sy9WbDqZhQ
-         1nNQ5kzLbljCoMIfdk8n7NZG4imf7fWRc4kW6OdmiLmbFgGJrzq1MzyS2DbBVIn98DAp
-         X7fw==
-X-Gm-Message-State: APuU4Z+vY2cKu0r1UARCzF1rq5tKNR9On/cN0KTX3b+HRNxKq1UKiShB
-	0Y1L5vRsv7k9pJOfdw8hdFGOg7eP0W9OF7kRDymE/UJ94ZPpZWxbcEKJ
-X-Gm-Gg: AZFdTZcr5fA2N5i2f1eZ6UYzh/Zh71M9B4TozQ8X5ROYN033pWGI2AvrrgMBT8XHQ1O
-	hDxgYBqYBsacVAVXjoK0NUzuXt0sK0tUU+8ytkJyYVgo1A+3e9o9jKHcOcQ6/xzUKKg/akJaMZQ
-	oNXNRBHXw4iJ5NqAYLFj5z2GjoBh4zcRaKkuUt0oOievW37ocQrWSq3davP8Wa3iiEcYXs7+rXz
-	uKY6vsU2MgeX2QiKAVYwOFys7Ld3lfthJMNwxHp0eC7EchyRT3NQvQAr0sfXIna9m3/ZHqRlt5v
-	/IvSG0OPK92ZCdRsd9gRROxJBCjJmskTUS0slh3D8uwAAKbVy5r8rZiDYOfEr0/A+5GwYdReGSO
-	C2LFC2yf+TZuQpNkirfH41ZR25nkup2AhIjGauU95nFPq36owQVOdsbq8BA2GXgZgJ2JzlHic+p
-	5/+A6NbBDx09jZJDebLnx5QM+MaQqyza+2k5QBs/Q8jat+lO0sRWDQn8pF1oC8AegHdrSOCddEg
-	RPG8cTXYr65b2LaglGK4Os/TcMzDENJpc8k08M0EI42LL+PDDTYgm+1TAoWjEy1Cdn/WXbsjd0C
-	UA3+34TTufDlEpdO7dSh3/M8xBjLnYtsZJH8+tJ3x/grQIaZmiCHrvAZ6Ici6Sb1YpH0TOm8245
-	ygOm+cU3s9Eht83Fw43uOyPDvdozC
-X-Received: by 2002:a05:7300:de44:b0:375:c5e1:931d with SMTP id 5a478bee46e88-3857073ebabmr35750387eec.25.1796118173127;
-        Tue, 01 Dec 2026 01:42:53 -0800 (PST)
+        bh=fqlXMHoqfKST8R6RxWhvnVIOAK/NH5xiLBCyGHz4y+Q=;
+        b=yCO+K+1IhnRgrr0IY4MDeBlPmQ1T5e6CrkE2R/hkn5kD8HTUBbGyXK12MIHePE7v22
+         B4nhXWHKJ8wOi2C6oYbc/qoj/urCIuGEm9qfDq6LaobjIt5zWbepxXVH28fRwKdXvPZy
+         TWt+/BTojCPzKjvH2IowfiCKDIFbQkHlBlF1FwVUtnLu+7VXssmt+J1yJHDFtnNYtMTF
+         ju6rsob7UloFUWOTu4nGNrsgZT78VqpRUSFTGGLSRPLHCCQesrxTvg7oc/IWen4HfFzm
+         tqbbSNwyDSHHIjZer8gTYMl6H5r9LW8xossOU5huVItLkTcNriKdYtpW+4Tt3lz/LQEi
+         6J0g==
+X-Gm-Message-State: APuU4Z9zLZy6k9jbEt1x0vCgguD8j17kaA2ncYY/Bf0ejPJsUA/Vqnbp
+	p6fXJLnbdciwDwVfO1RwGVdtSxbSzOWgOLCnVzw0tlEGsjXSZimBaVoB
+X-Gm-Gg: AZFdTZfhwtk0pMLYVU3sNHnggO5MMBsQHoNQOM2gYZAvNHxRAXFdi3cWKXXx4kc7Kh6
+	x4b7XrhpJnbogv6ZsTb5mW5/vZqZI4MJtMgvN167bH+V1sAlnhvoYMbDVrBl/oLtynrnDz9IM3X
+	cn0DdzWYCbiM4Ep2xBbRX5to1P48Vw4ZZ4SU2u9cMj+zcM/QIo+8BpftiTTjfXhSyqoqweZR0QD
+	phUNyFL5A1itwFWV3nQdZ5SlfnnRYkh4tL6up2NM/PlAeFqX5swh+c0DDCCjA47fYEzY43sV9dT
+	1J69A3dUvSFQ92lZmp9iJtjm060slrBdXOxzb8Pn2Whwwktge7ReQuAGtIZ1fgD9usifvu1c4KJ
+	ztCtaV8JLKXm2lQ19hh6Clp3wF3K4iVLHwVbwcXauS/2wGvUWj10tv3adme6mogIfT1xBIOywOq
+	+byHq7vtU/xOqeHvTo2Eg2/XDwME+c3ZuSFWzI/tbgLn9l6SsEYVv7tgPlm1GQ33sf+BlWjTAVt
+	sA6c506b7TMvJ1Q3ygygPOyy/8AZhL39NqC/WeWEiESdHGqPhJAzRfLhz6SfMPJGrVt27Ba6e1N
+	dzT2ljasGuMCp43Af1PKBgCIPhgiKFQRWVjAyi7bQukY2Hnp/cibGLQz5ODOE5SWSSZVXcoTnv1
+	1FwxxfXD3t2GNrCJkXkgp+YGh3ADT
+X-Received: by 2002:a05:693c:39cc:b0:386:48c1:6c5e with SMTP id 5a478bee46e88-38648c1719dmr32733643eec.37.1796118176876;
+        Tue, 01 Dec 2026 01:42:56 -0800 (PST)
 Received: from localhost.localdomain ([2601:646:4300:d042:f49c:45c4:c676:a80f])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm49138495eec.2.2026.12.01.01.42.51
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm49138495eec.2.2026.12.01.01.42.55
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 01:42:52 -0800 (PST)
+        Tue, 01 Dec 2026 01:42:56 -0800 (PST)
 From: Ozgun Kultekin <ozgunkultekin@gmail.com>
 To: slava@dubeyko.com,
 	glaubitz@physik.fu-berlin.de,
@@ -90,9 +90,9 @@ Cc: linux-fsdevel@vger.kernel.org,
 	brauner@kernel.org,
 	cengiz.can@canonical.com,
 	Ozgun Kultekin <ozgunkultekin@gmail.com>
-Subject: [PATCH v5 1/3] hfsplus: pass the key buffer size to hfs_bnode_read_key()
-Date: Tue,  1 Dec 2026 01:42:44 -0800
-Message-ID: <20261201094246.80197-2-ozgunkultekin@gmail.com>
+Subject: [PATCH v5 3/3] hfs/hfsplus: name the node descriptor size and the first record offset
+Date: Tue,  1 Dec 2026 01:42:46 -0800
+Message-ID: <20261201094246.80197-4-ozgunkultekin@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261201094246.80197-1-ozgunkultekin@gmail.com>
 References: <20261127045416.1160-1-ozgunkultekin@gmail.com>
@@ -108,192 +108,529 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hfs_bnode_read_key() reads the key length of leaf records (and of all
-records of variable-key and attributes trees) from disk and only checks
-it against sizeof(hfsplus_btree_key), 518 bytes. The destination is
-always one of the two key buffers hfs_find_init() allocates, each
-tree->max_key_len + 2 bytes long: max_key_len in the b-tree header
-record does not count the __be16 key_len field, as hfs_btree_open()
-checks (HFSPLUS_EXT_KEYLEN - sizeof(u16) and so on). For the extents
-tree max_key_len is fixed at 10, so the whole allocation is 24 bytes and
-a crafted leaf key writes up to 516 bytes from the image into
-kmalloc-32. The error path clears 518 bytes of the same buffer.
+Both drivers spell the size of struct hfs_bnode_desc, which is also the
+offset of record 0 in a node, in several ways: the literal 14 in brec.c
+and btree.c, a local node_desc_size in hfs_bnode_split() of both
+drivers, local desc_size variables in hfsplus_fs.h, and
+sizeof(struct hfs_bnode_desc) in bnode.c, btree.c and hfsplus/xattr.c.
 
-hfs_brec_insert() reaches this with a key that was never validated:
-when the tree root is 0 it reads the key of record 0 of the leaf it
-inserts into, and after a split it reads the first key of the new node.
-A read-write mount that extends the catalog, or an append to a file
-whose extents spill into the extents tree, is enough.
+Add two names next to the structure: HFS_BNODE_DESC_SIZE for the size
+and HFS_BNODE_FIRST_REC_OFF for the offset of record 0, and use them
+everywhere. In hfs_btree_inc_height() keep the offset of the child
+pointer in a local variable and write its length as sizeof(cnid)
+instead of 4. Align the conditions next to the changed lines.
 
-Do not let hfs_bnode_read_key() assume the size of the buffer. Store
-the capacity of each key buffer in struct hfs_find_data as key_capacity
-in hfs_find_init(), allocate the two buffers from it, and pass it to
-every hfs_bnode_read_key() call. Keys longer than the buffer are
-rejected as before, and the error path clears only the buffer.
+No functional change.
 
-The allocation size does not change: max_key_len * 2 + 4 is now
-key_capacity * 2, where key_capacity is max_key_len plus the size of the
-key_len field. key_capacity goes after bnode, where it pairs with
-record, so struct hfs_find_data stays 56 bytes on 64-bit.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Fixes: bb5e07cb9277 ("hfs/hfsplus: fix slab-out-of-bounds in hfs_bnode_read_key")
-Reported-by: Guikun Yang <yangguikun19@qq.com>
-Closes: https://lore.kernel.org/all/tencent_F85118A9AFDF9B230D4E8FA672510A3E2F08@qq.com/
 Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: stable@vger.kernel.org
 Signed-off-by: Ozgun Kultekin <ozgunkultekin@gmail.com>
 ---
 
 Notes:
-    v5: search_key and key stay in one allocation, now written as
-        key_capacity * 2 with a comment, and the size of key_len is a local
-        constant; HFS_FIND_KEY_BUFS and HFSPLUS_KEY_LEN_SIZE are gone.
-        Rebased on the hfs tree for-next branch. As suggested by
-        Viacheslav.
-    v4: https://lore.kernel.org/all/20261127045416.1160-2-ozgunkultekin@gmail.com/
-    v3: https://lore.kernel.org/all/20261119005943.37851-3-ozgunkultekin@gmail.com/
-    v2: https://lore.kernel.org/all/20261118013337.67813-1-ozgunkultekin@gmail.com/
-    v1: https://lore.kernel.org/all/20261114043522.48764-1-ozgunkultekin@gmail.com/
+    v5: rebased on the hfs tree for-next branch; hfs_bnode_split() in hfs
+        now has the node_desc_size local from "hfs: fix orphaned b-tree
+        node in hfs_bnode_split()", converted like the hfsplus one.
+        map_node_bits in hfsplus/xattr.c reordered to
+        (node_size - ...) * 8, as suggested by Viacheslav.
+    v4: https://lore.kernel.org/all/20261127045416.1160-4-ozgunkultekin@gmail.com/
+    v3: https://lore.kernel.org/all/20261119005943.37851-2-ozgunkultekin@gmail.com/
 
- fs/hfsplus/bfind.c      | 11 +++++++++--
- fs/hfsplus/bnode.c      |  7 ++++---
- fs/hfsplus/brec.c       | 12 ++++++++----
- fs/hfsplus/hfsplus_fs.h | 11 +++++++----
- 4 files changed, 28 insertions(+), 13 deletions(-)
+ fs/hfs/bnode.c             |  2 +-
+ fs/hfs/brec.c              | 47 ++++++++++++++++++--------------
+ fs/hfs/btree.c             |  9 ++++---
+ fs/hfsplus/bnode.c         |  2 +-
+ fs/hfsplus/brec.c          | 55 +++++++++++++++++++++-----------------
+ fs/hfsplus/btree.c         |  9 ++++---
+ fs/hfsplus/hfsplus_fs.h    |  8 +++---
+ fs/hfsplus/xattr.c         |  8 +++---
+ include/linux/hfs_common.h |  6 +++++
+ 9 files changed, 83 insertions(+), 63 deletions(-)
 
-diff --git a/fs/hfsplus/bfind.c b/fs/hfsplus/bfind.c
-index ca9813f58a..657f22df1a 100644
---- a/fs/hfsplus/bfind.c
-+++ b/fs/hfsplus/bfind.c
-@@ -14,16 +14,23 @@
+diff --git a/fs/hfs/bnode.c b/fs/hfs/bnode.c
+index f2781afea7..f976e4092a 100644
+--- a/fs/hfs/bnode.c
++++ b/fs/hfs/bnode.c
+@@ -429,7 +429,7 @@ struct hfs_bnode *hfs_bnode_find(struct hfs_btree *tree, u32 num)
  
- int hfs_find_init(struct hfs_btree *tree, struct hfs_find_data *fd)
- {
-+	const size_t key_len_size = sizeof_field(hfsplus_btree_key, key_len);
- 	void *ptr;
- 
- 	fd->tree = tree;
- 	fd->bnode = NULL;
- 	hfs_find_result_init(fd);
--	ptr = kzalloc(tree->max_key_len * 2 + 4, GFP_KERNEL);
-+	/*
-+	 * max_key_len does not count the key_len field at the start of
-+	 * every key, so each key buffer needs max_key_len + key_len_size
-+	 * bytes. search_key and key share one allocation of two buffers.
-+	 */
-+	fd->key_capacity = tree->max_key_len + key_len_size;
-+	ptr = kzalloc(fd->key_capacity * 2, GFP_KERNEL);
- 	if (!ptr)
- 		return -ENOMEM;
- 	fd->search_key = ptr;
--	fd->key = ptr + tree->max_key_len + 2;
-+	fd->key = ptr + fd->key_capacity;
- 	hfs_dbg("cnid %d, caller %ps\n",
- 		tree->cnid, __builtin_return_address(0));
- 	mutex_lock_nested(&tree->tree_lock,
-diff --git a/fs/hfsplus/bnode.c b/fs/hfsplus/bnode.c
-index 3a1a1fa6f2..144348bdbf 100644
---- a/fs/hfsplus/bnode.c
-+++ b/fs/hfsplus/bnode.c
-@@ -71,7 +71,8 @@ u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32 off)
- 	return data;
- }
- 
--void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off)
-+void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
-+			u32 key_capacity)
- {
- 	struct hfs_btree *tree;
- 	u32 key_len;
-@@ -84,8 +85,8 @@ void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off)
- 	else
- 		key_len = tree->max_key_len + 2;
- 
--	if (key_len > sizeof(hfsplus_btree_key) || key_len < 1) {
--		memset(key, 0, sizeof(hfsplus_btree_key));
-+	if (key_len > key_capacity || key_len < 1) {
-+		memset(key, 0, key_capacity);
- 		pr_err("hfsplus: Invalid key length: %u\n", key_len);
- 		return;
- 	}
-diff --git a/fs/hfsplus/brec.c b/fs/hfsplus/brec.c
-index f416e562d4..c9fb6873ac 100644
---- a/fs/hfsplus/brec.c
-+++ b/fs/hfsplus/brec.c
-@@ -148,7 +148,8 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
- 	 * at the start of the node and it is not the new node
- 	 */
- 	if (!rec && new_node != node) {
--		hfs_bnode_read_key(node, fd->search_key, data_off + size);
-+		hfs_bnode_read_key(node, fd->search_key, data_off + size,
-+				   fd->key_capacity);
- 		hfs_brec_update_parent(fd);
- 	}
- 
-@@ -166,7 +167,8 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
+ 	rec_off = tree->node_size - 2;
+ 	off = hfs_bnode_read_u16(node, rec_off);
+-	if (off != sizeof(struct hfs_bnode_desc))
++	if (off != HFS_BNODE_FIRST_REC_OFF)
+ 		goto node_error;
+ 	for (i = 1; i <= node->num_recs; off = next_off, i++) {
+ 		rec_off -= 2;
+diff --git a/fs/hfs/brec.c b/fs/hfs/brec.c
+index 15520b2b15..d6ba3722ec 100644
+--- a/fs/hfs/brec.c
++++ b/fs/hfs/brec.c
+@@ -157,8 +157,8 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
  		entry_len = sizeof(cnid);
  
  		/* get index key */
--		hfs_bnode_read_key(new_node, fd->search_key, 14);
-+		hfs_bnode_read_key(new_node, fd->search_key, 14,
-+				   fd->key_capacity);
- 		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
+-		hfs_bnode_read_key(new_node, fd->search_key, 14,
+-				   fd->key_capacity);
++		hfs_bnode_read_key(new_node, fd->search_key,
++				   HFS_BNODE_FIRST_REC_OFF, fd->key_capacity);
+ 		__hfs_brec_find(fd->bnode, fd);
  
  		hfs_bnode_put(new_node);
-@@ -464,7 +466,8 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+@@ -257,7 +257,6 @@ static struct hfs_bnode *hfs_bnode_split(struct hfs_find_data *fd)
+ 	int num_recs, new_rec_off, new_off, old_rec_off;
+ 	int data_start, data_end, size;
+ 	size_t rec_off_tbl_size;
+-	size_t node_desc_size = sizeof(struct hfs_bnode_desc);
+ 	size_t rec_size = sizeof(__be16);
+ 
+ 	tree = fd->tree;
+@@ -287,7 +286,7 @@ static struct hfs_bnode *hfs_bnode_split(struct hfs_find_data *fd)
+ 
+ 	rec_off_tbl_size = node->num_recs * rec_size;
+ 	size = tree->node_size / 2;
+-	size -= node_desc_size;
++	size -= HFS_BNODE_DESC_SIZE;
+ 	size -= rec_off_tbl_size;
+ 	old_rec_off = tree->node_size - (2 * rec_size);
+ 
+@@ -319,14 +318,14 @@ static struct hfs_bnode *hfs_bnode_split(struct hfs_find_data *fd)
+ 		hfs_bnode_get(new_node);
+ 		fd->bnode = new_node;
+ 		fd->record -= num_recs;
+-		fd->keyoffset -= data_start - node_desc_size;
+-		fd->entryoffset -= data_start - node_desc_size;
++		fd->keyoffset -= data_start - HFS_BNODE_FIRST_REC_OFF;
++		fd->entryoffset -= data_start - HFS_BNODE_FIRST_REC_OFF;
+ 	}
+ 	new_node->num_recs = node->num_recs - num_recs;
+ 	node->num_recs = num_recs;
+ 
+ 	new_rec_off = tree->node_size - rec_size;
+-	new_off = node_desc_size;
++	new_off = HFS_BNODE_FIRST_REC_OFF;
+ 	size = data_start - new_off;
+ 	num_recs = new_node->num_recs;
+ 	data_end = data_start;
+@@ -339,8 +338,8 @@ static struct hfs_bnode *hfs_bnode_split(struct hfs_find_data *fd)
+ 		num_recs--;
+ 	}
+ 	hfs_bnode_write_u16(new_node, new_rec_off, new_off);
+-	hfs_bnode_copy(new_node, node_desc_size,
+-			node, data_start, data_end - data_start);
++	hfs_bnode_copy(new_node, HFS_BNODE_FIRST_REC_OFF,
++		       node, data_start, data_end - data_start);
+ 
+ 	/* update new bnode header */
+ 	node_desc.next = cpu_to_be32(new_node->next);
+@@ -404,7 +403,8 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 
+ 	/* size difference between old and new key */
+ 	if (tree->attributes & HFS_TREE_VARIDXKEYS)
+-		newkeylen = (hfs_bnode_read_u8(node, 14) | 1) + 1;
++		newkeylen =
++			(hfs_bnode_read_u8(node, HFS_BNODE_FIRST_REC_OFF) | 1) + 1;
+ 	else
+ 		fd->keylength = newkeylen = tree->max_key_len + 1;
+ 	hfs_dbg("rec %d, keylength %d, newkeylen %d\n",
+@@ -443,7 +443,8 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 	hfs_bnode_move(parent, start_off + diff, start_off,
+ 		       end_off - start_off);
+ skip:
+-	hfs_bnode_copy(parent, fd->keyoffset, node, 14, newkeylen);
++	hfs_bnode_copy(parent, fd->keyoffset, node, HFS_BNODE_FIRST_REC_OFF,
++		       newkeylen);
+ 	if (!(tree->attributes & HFS_TREE_VARIDXKEYS))
+ 		hfs_bnode_write_u8(parent, fd->keyoffset, newkeylen - 1);
+ 	hfs_bnode_dump(parent);
+@@ -460,8 +461,8 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
  		}
  		fd->bnode = hfs_bnode_find(tree, new_node->parent);
  		/* create index key and entry */
--		hfs_bnode_read_key(new_node, fd->search_key, 14);
-+		hfs_bnode_read_key(new_node, fd->search_key, 14,
-+				   fd->key_capacity);
+-		hfs_bnode_read_key(new_node, fd->search_key, 14,
+-				   fd->key_capacity);
++		hfs_bnode_read_key(new_node, fd->search_key,
++				   HFS_BNODE_FIRST_REC_OFF, fd->key_capacity);
  		cnid = cpu_to_be32(new_node->this);
  
- 		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
-@@ -476,7 +479,8 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 		__hfs_brec_find(fd->bnode, fd);
+@@ -473,7 +474,8 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
  			if (new_node == node)
  				goto out;
  			/* restore search_key */
--			hfs_bnode_read_key(node, fd->search_key, 14);
-+			hfs_bnode_read_key(node, fd->search_key, 14,
-+					   fd->key_capacity);
+-			hfs_bnode_read_key(node, fd->search_key, 14,
++			hfs_bnode_read_key(node, fd->search_key,
++					   HFS_BNODE_FIRST_REC_OFF,
+ 					   fd->key_capacity);
  		}
  		new_node = NULL;
+@@ -491,6 +493,7 @@ static int hfs_btree_inc_height(struct hfs_btree *tree)
+ 	struct hfs_bnode *node, *new_node;
+ 	struct hfs_bnode_desc node_desc;
+ 	int key_size, rec;
++	u32 cnid_off;
+ 	__be32 cnid;
+ 
+ 	node = NULL;
+@@ -528,28 +531,32 @@ static int hfs_btree_inc_height(struct hfs_btree *tree)
+ 	hfs_bnode_write(new_node, &node_desc, 0, sizeof(node_desc));
+ 
+ 	rec = tree->node_size - 2;
+-	hfs_bnode_write_u16(new_node, rec, 14);
++	hfs_bnode_write_u16(new_node, rec, HFS_BNODE_FIRST_REC_OFF);
+ 
+ 	if (node) {
+ 		/* insert old root idx into new root */
+ 		node->parent = tree->root;
+ 		if (node->type == HFS_NODE_LEAF ||
+ 		    tree->attributes & HFS_TREE_VARIDXKEYS)
+-			key_size = hfs_bnode_read_u8(node, 14) + 1;
++			key_size =
++				hfs_bnode_read_u8(node, HFS_BNODE_FIRST_REC_OFF) + 1;
+ 		else
+ 			key_size = tree->max_key_len + 1;
+-		hfs_bnode_copy(new_node, 14, node, 14, key_size);
++		hfs_bnode_copy(new_node, HFS_BNODE_FIRST_REC_OFF,
++			       node, HFS_BNODE_FIRST_REC_OFF, key_size);
+ 
+ 		if (!(tree->attributes & HFS_TREE_VARIDXKEYS)) {
+ 			key_size = tree->max_key_len + 1;
+-			hfs_bnode_write_u8(new_node, 14, tree->max_key_len);
++			hfs_bnode_write_u8(new_node, HFS_BNODE_FIRST_REC_OFF,
++					   tree->max_key_len);
+ 		}
+ 		key_size = (key_size + 1) & -2;
+ 		cnid = cpu_to_be32(node->this);
+-		hfs_bnode_write(new_node, &cnid, 14 + key_size, 4);
++		cnid_off = HFS_BNODE_FIRST_REC_OFF + key_size;
++		hfs_bnode_write(new_node, &cnid, cnid_off, sizeof(cnid));
+ 
+ 		rec -= 2;
+-		hfs_bnode_write_u16(new_node, rec, 14 + key_size + 4);
++		hfs_bnode_write_u16(new_node, rec, cnid_off + sizeof(cnid));
+ 
+ 		hfs_bnode_put(node);
  	}
+diff --git a/fs/hfs/btree.c b/fs/hfs/btree.c
+index f070384031..c3cd94f219 100644
+--- a/fs/hfs/btree.c
++++ b/fs/hfs/btree.c
+@@ -216,7 +216,7 @@ struct hfs_btree *hfs_btree_open(struct super_block *sb, u32 id, btree_keycmp ke
+ 
+ 	/* Load the header */
+ 	head = (struct hfs_btree_header_rec *)(kmap_local_folio(folio, 0) +
+-					       sizeof(struct hfs_bnode_desc));
++					       HFS_BNODE_FIRST_REC_OFF);
+ 	tree->root = be32_to_cpu(head->root);
+ 	tree->leaf_count = be32_to_cpu(head->leaf_count);
+ 	tree->leaf_head = be32_to_cpu(head->leaf_head);
+@@ -312,7 +312,7 @@ void hfs_btree_write(struct hfs_btree *tree)
+ 	/* Load the header */
+ 	page = node->page[0];
+ 	head = (struct hfs_btree_header_rec *)(kmap_local_page(page) +
+-					       sizeof(struct hfs_bnode_desc));
++					       HFS_BNODE_FIRST_REC_OFF);
+ 
+ 	head->root = cpu_to_be32(tree->root);
+ 	head->leaf_count = cpu_to_be32(tree->leaf_count);
+@@ -356,8 +356,9 @@ static struct hfs_bnode *hfs_bmap_new_bmap(struct hfs_bnode *prev, u32 idx)
+ 	desc.num_recs = cpu_to_be16(1);
+ 	desc.reserved = 0;
+ 	hfs_bnode_write(node, &desc, 0, sizeof(desc));
+-	hfs_bnode_write_u16(node, 14, 0x8000);
+-	hfs_bnode_write_u16(node, tree->node_size - 2, 14);
++	hfs_bnode_write_u16(node, HFS_BNODE_FIRST_REC_OFF, 0x8000);
++	hfs_bnode_write_u16(node, tree->node_size - 2,
++			    HFS_BNODE_FIRST_REC_OFF);
+ 	hfs_bnode_write_u16(node, tree->node_size - 4, tree->node_size - 6);
+ 
+ 	return node;
+diff --git a/fs/hfsplus/bnode.c b/fs/hfsplus/bnode.c
+index 144348bdbf..d91714e97b 100644
+--- a/fs/hfsplus/bnode.c
++++ b/fs/hfsplus/bnode.c
+@@ -592,7 +592,7 @@ struct hfs_bnode *hfs_bnode_find(struct hfs_btree *tree, u32 num)
+ 
+ 	rec_off = tree->node_size - 2;
+ 	off = hfs_bnode_read_u16(node, rec_off);
+-	if (off != sizeof(struct hfs_bnode_desc))
++	if (off != HFS_BNODE_FIRST_REC_OFF)
+ 		goto node_error;
+ 	for (i = 1; i <= node->num_recs; off = next_off, i++) {
+ 		rec_off -= 2;
+diff --git a/fs/hfsplus/brec.c b/fs/hfsplus/brec.c
+index c9fb6873ac..c56ca7a852 100644
+--- a/fs/hfsplus/brec.c
++++ b/fs/hfsplus/brec.c
+@@ -167,8 +167,8 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
+ 		entry_len = sizeof(cnid);
+ 
+ 		/* get index key */
+-		hfs_bnode_read_key(new_node, fd->search_key, 14,
+-				   fd->key_capacity);
++		hfs_bnode_read_key(new_node, fd->search_key,
++				   HFS_BNODE_FIRST_REC_OFF, fd->key_capacity);
+ 		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
+ 
+ 		hfs_bnode_put(new_node);
+@@ -260,7 +260,6 @@ static struct hfs_bnode *hfs_bnode_split(struct hfs_find_data *fd)
+ 	int num_recs, new_rec_off, new_off, old_rec_off;
+ 	int data_start, data_end, size;
+ 	size_t rec_off_tbl_size;
+-	size_t node_desc_size = sizeof(struct hfs_bnode_desc);
+ 	size_t rec_size = sizeof(__be16);
+ 
+ 	tree = fd->tree;
+@@ -290,7 +289,7 @@ static struct hfs_bnode *hfs_bnode_split(struct hfs_find_data *fd)
+ 
+ 	rec_off_tbl_size = node->num_recs * rec_size;
+ 	size = tree->node_size / 2;
+-	size -= node_desc_size;
++	size -= HFS_BNODE_DESC_SIZE;
+ 	size -= rec_off_tbl_size;
+ 	old_rec_off = tree->node_size - (2 * rec_size);
+ 
+@@ -322,14 +321,14 @@ static struct hfs_bnode *hfs_bnode_split(struct hfs_find_data *fd)
+ 		hfs_bnode_get(new_node);
+ 		fd->bnode = new_node;
+ 		fd->record -= num_recs;
+-		fd->keyoffset -= data_start - node_desc_size;
+-		fd->entryoffset -= data_start - node_desc_size;
++		fd->keyoffset -= data_start - HFS_BNODE_FIRST_REC_OFF;
++		fd->entryoffset -= data_start - HFS_BNODE_FIRST_REC_OFF;
+ 	}
+ 	new_node->num_recs = node->num_recs - num_recs;
+ 	node->num_recs = num_recs;
+ 
+ 	new_rec_off = tree->node_size - rec_size;
+-	new_off = node_desc_size;
++	new_off = HFS_BNODE_FIRST_REC_OFF;
+ 	size = data_start - new_off;
+ 	num_recs = new_node->num_recs;
+ 	data_end = data_start;
+@@ -342,8 +341,8 @@ static struct hfs_bnode *hfs_bnode_split(struct hfs_find_data *fd)
+ 		num_recs--;
+ 	}
+ 	hfs_bnode_write_u16(new_node, new_rec_off, new_off);
+-	hfs_bnode_copy(new_node, node_desc_size,
+-			node, data_start, data_end - data_start);
++	hfs_bnode_copy(new_node, HFS_BNODE_FIRST_REC_OFF,
++		       node, data_start, data_end - data_start);
+ 
+ 	/* update new bnode header */
+ 	node_desc.next = cpu_to_be32(new_node->next);
+@@ -410,8 +409,9 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 
+ 	/* size difference between old and new key */
+ 	if ((tree->attributes & HFS_TREE_VARIDXKEYS) ||
+-				(tree->cnid == HFSPLUS_ATTR_CNID))
+-		newkeylen = hfs_bnode_read_u16(node, 14) + 2;
++	    (tree->cnid == HFSPLUS_ATTR_CNID))
++		newkeylen =
++			hfs_bnode_read_u16(node, HFS_BNODE_FIRST_REC_OFF) + 2;
+ 	else
+ 		fd->keylength = newkeylen = tree->max_key_len + 2;
+ 	hfs_dbg("rec %d, keylength %d, newkeylen %d\n",
+@@ -451,7 +451,8 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 	hfs_bnode_move(parent, start_off + diff, start_off,
+ 		       end_off - start_off);
+ skip:
+-	hfs_bnode_copy(parent, fd->keyoffset, node, 14, newkeylen);
++	hfs_bnode_copy(parent, fd->keyoffset, node, HFS_BNODE_FIRST_REC_OFF,
++		       newkeylen);
+ 	hfs_bnode_dump(parent);
+ 
+ 	hfs_bnode_put(node);
+@@ -466,8 +467,8 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 		}
+ 		fd->bnode = hfs_bnode_find(tree, new_node->parent);
+ 		/* create index key and entry */
+-		hfs_bnode_read_key(new_node, fd->search_key, 14,
+-				   fd->key_capacity);
++		hfs_bnode_read_key(new_node, fd->search_key,
++				   HFS_BNODE_FIRST_REC_OFF, fd->key_capacity);
+ 		cnid = cpu_to_be32(new_node->this);
+ 
+ 		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
+@@ -479,7 +480,8 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 			if (new_node == node)
+ 				goto out;
+ 			/* restore search_key */
+-			hfs_bnode_read_key(node, fd->search_key, 14,
++			hfs_bnode_read_key(node, fd->search_key,
++					   HFS_BNODE_FIRST_REC_OFF,
+ 					   fd->key_capacity);
+ 		}
+ 		new_node = NULL;
+@@ -497,6 +499,7 @@ static int hfs_btree_inc_height(struct hfs_btree *tree)
+ 	struct hfs_bnode *node, *new_node;
+ 	struct hfs_bnode_desc node_desc;
+ 	int key_size, rec;
++	u32 cnid_off;
+ 	__be32 cnid;
+ 
+ 	node = NULL;
+@@ -534,29 +537,33 @@ static int hfs_btree_inc_height(struct hfs_btree *tree)
+ 	hfs_bnode_write(new_node, &node_desc, 0, sizeof(node_desc));
+ 
+ 	rec = tree->node_size - 2;
+-	hfs_bnode_write_u16(new_node, rec, 14);
++	hfs_bnode_write_u16(new_node, rec, HFS_BNODE_FIRST_REC_OFF);
+ 
+ 	if (node) {
+ 		/* insert old root idx into new root */
+ 		node->parent = tree->root;
+ 		if (node->type == HFS_NODE_LEAF ||
+-				tree->attributes & HFS_TREE_VARIDXKEYS ||
+-				tree->cnid == HFSPLUS_ATTR_CNID)
+-			key_size = hfs_bnode_read_u16(node, 14) + 2;
++		    tree->attributes & HFS_TREE_VARIDXKEYS ||
++		    tree->cnid == HFSPLUS_ATTR_CNID)
++			key_size =
++				hfs_bnode_read_u16(node, HFS_BNODE_FIRST_REC_OFF) + 2;
+ 		else
+ 			key_size = tree->max_key_len + 2;
+-		hfs_bnode_copy(new_node, 14, node, 14, key_size);
++		hfs_bnode_copy(new_node, HFS_BNODE_FIRST_REC_OFF,
++			       node, HFS_BNODE_FIRST_REC_OFF, key_size);
+ 
+ 		if (!(tree->attributes & HFS_TREE_VARIDXKEYS) &&
+-				(tree->cnid != HFSPLUS_ATTR_CNID)) {
++		    (tree->cnid != HFSPLUS_ATTR_CNID)) {
+ 			key_size = tree->max_key_len + 2;
+-			hfs_bnode_write_u16(new_node, 14, tree->max_key_len);
++			hfs_bnode_write_u16(new_node, HFS_BNODE_FIRST_REC_OFF,
++					    tree->max_key_len);
+ 		}
+ 		cnid = cpu_to_be32(node->this);
+-		hfs_bnode_write(new_node, &cnid, 14 + key_size, 4);
++		cnid_off = HFS_BNODE_FIRST_REC_OFF + key_size;
++		hfs_bnode_write(new_node, &cnid, cnid_off, sizeof(cnid));
+ 
+ 		rec -= 2;
+-		hfs_bnode_write_u16(new_node, rec, 14 + key_size + 4);
++		hfs_bnode_write_u16(new_node, rec, cnid_off + sizeof(cnid));
+ 
+ 		hfs_bnode_put(node);
+ 	}
+diff --git a/fs/hfsplus/btree.c b/fs/hfsplus/btree.c
+index 0a9b32d5c5..c42f655e71 100644
+--- a/fs/hfsplus/btree.c
++++ b/fs/hfsplus/btree.c
+@@ -322,7 +322,7 @@ struct hfs_btree *hfs_btree_open(struct super_block *sb, u32 id)
+ 
+ 	/* Load the header */
+ 	head = (struct hfs_btree_header_rec *)(kmap_local_page(page) +
+-		sizeof(struct hfs_bnode_desc));
++		HFS_BNODE_FIRST_REC_OFF);
+ 	tree->root = be32_to_cpu(head->root);
+ 	tree->leaf_count = be32_to_cpu(head->leaf_count);
+ 	tree->leaf_head = be32_to_cpu(head->leaf_head);
+@@ -454,7 +454,7 @@ int hfs_btree_write(struct hfs_btree *tree)
+ 	/* Load the header */
+ 	page = node->page[0];
+ 	head = (struct hfs_btree_header_rec *)(kmap_local_page(page) +
+-		sizeof(struct hfs_bnode_desc));
++		HFS_BNODE_FIRST_REC_OFF);
+ 
+ 	head->root = cpu_to_be32(tree->root);
+ 	head->leaf_count = cpu_to_be32(tree->leaf_count);
+@@ -497,8 +497,9 @@ static struct hfs_bnode *hfs_bmap_new_bmap(struct hfs_bnode *prev, u32 idx)
+ 	desc.num_recs = cpu_to_be16(1);
+ 	desc.reserved = 0;
+ 	hfs_bnode_write(node, &desc, 0, sizeof(desc));
+-	hfs_bnode_write_u16(node, 14, 0x8000);
+-	hfs_bnode_write_u16(node, tree->node_size - 2, 14);
++	hfs_bnode_write_u16(node, HFS_BNODE_FIRST_REC_OFF, 0x8000);
++	hfs_bnode_write_u16(node, tree->node_size - 2,
++			    HFS_BNODE_FIRST_REC_OFF);
+ 	hfs_bnode_write_u16(node, tree->node_size - 4, tree->node_size - 6);
+ 
+ 	return node;
 diff --git a/fs/hfsplus/hfsplus_fs.h b/fs/hfsplus/hfsplus_fs.h
-index dd8f717943..3d33f2df0b 100644
+index 3d33f2df0b..43062f056f 100644
 --- a/fs/hfsplus/hfsplus_fs.h
 +++ b/fs/hfsplus/hfsplus_fs.h
-@@ -286,13 +286,15 @@ static inline void hfsplus_mark_inode_dirty(struct inode *inode,
- }
+@@ -659,16 +659,15 @@ bool hfs_bnode_num_recs_invalid(struct hfs_bnode *node)
+ 	u32 table_size;
+ 	u32 area_size;
+ 	u32 rec_size = sizeof(__be16);
+-	u32 desc_size = sizeof(struct hfs_bnode_desc);
  
- struct hfs_find_data {
--	/* filled by caller */
-+	/* set by hfs_find_init() */
- 	hfsplus_btree_key *search_key;
- 	hfsplus_btree_key *key;
--	/* filled by find */
- 	struct hfs_btree *tree;
-+	/* filled by find */
- 	struct hfs_bnode *bnode;
--	/* filled by findrec */
-+	/* set by hfs_find_init(): size of each of search_key and key */
-+	u32 key_capacity;
-+	/* filled by findrec, reset by hfs_find_result_init() */
- 	int record;
- 	int keyoffset, keylength;
- 	int entryoffset, entrylength;
-@@ -403,7 +405,8 @@ void hfs_bmap_free(struct hfs_bnode *node);
- void hfs_bnode_read(struct hfs_bnode *node, void *buf, u32 off, u32 len);
- u16 hfs_bnode_read_u16(struct hfs_bnode *node, u32 off);
- u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32 off);
--void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off);
-+void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
-+			u32 key_capacity);
- void hfs_bnode_write(struct hfs_bnode *node, void *buf, u32 off, u32 len);
- void hfs_bnode_write_u16(struct hfs_bnode *node, u32 off, u16 data);
- void hfs_bnode_clear(struct hfs_bnode *node, u32 off, u32 len);
+ 	if (!node || !node->tree)
+ 		return true;
+ 
+ 	node_size = node->tree->node_size;
+-	if (node_size < desc_size)
++	if (node_size < HFS_BNODE_DESC_SIZE)
+ 		return true;
+ 
+-	area_size = node_size - desc_size;
++	area_size = node_size - HFS_BNODE_DESC_SIZE;
+ 	table_size = ((u32)node->num_recs + 1) * rec_size;
+ 
+ 	return table_size > area_size;
+@@ -691,12 +690,11 @@ bool hfs_brec_offsets_invalid(struct hfs_bnode *node, u16 off, u16 next_off)
+ 	u32 table_size;
+ 	u32 table_start;
+ 	u32 rec_size = sizeof(__be16);
+-	u32 desc_size = sizeof(struct hfs_bnode_desc);
+ 
+ 	if (!node || !node->tree)
+ 		return true;
+ 
+-	if (off < desc_size || (off & 1))
++	if (off < HFS_BNODE_FIRST_REC_OFF || (off & 1))
+ 		return true;
+ 
+ 	if (next_off <= off ||
+diff --git a/fs/hfsplus/xattr.c b/fs/hfsplus/xattr.c
+index 3aeca4d177..37e04fa253 100644
+--- a/fs/hfsplus/xattr.c
++++ b/fs/hfsplus/xattr.c
+@@ -80,7 +80,7 @@ static u32 hfsplus_init_header_node(struct inode *attr_file,
+ 	desc = (struct hfs_bnode_desc *)buf;
+ 	desc->type = HFS_NODE_HEADER;
+ 	desc->num_recs = cpu_to_be16(HFSPLUS_BTREE_HDR_NODE_RECS_COUNT);
+-	offset = sizeof(struct hfs_bnode_desc);
++	offset = HFS_BNODE_FIRST_REC_OFF;
+ 	*--rec_offsets = cpu_to_be16(offset);
+ 
+ 	head = (struct hfs_btree_header_rec *)(buf + offset);
+@@ -102,8 +102,8 @@ static u32 hfsplus_init_header_node(struct inode *attr_file,
+ 		u32 map_node_bits;
+ 
+ 		desc->next = cpu_to_be32(be32_to_cpu(head->leaf_tail) + 1);
+-		map_node_bits = 8 * (node_size - sizeof(struct hfs_bnode_desc) -
+-					(2 * sizeof(u16)) - 2);
++		map_node_bits = (node_size - HFS_BNODE_DESC_SIZE -
++				 (sizeof(u16) * 2) - 2) * 8;
+ 		map_nodes = (be32_to_cpu(head->node_count) -
+ 				hdr_node_map_rec_bits +
+ 				(map_node_bits - 1)) / map_node_bits;
+@@ -163,7 +163,7 @@ static void hfsplus_init_map_node(u8 *buf, u16 node_size, u32 next_node)
+ 	rec_offsets = (__be16 *)(buf + node_size);
+ 
+ 	/* record #1 */
+-	offset = sizeof(struct hfs_bnode_desc);
++	offset = HFS_BNODE_FIRST_REC_OFF;
+ 	*--rec_offsets = cpu_to_be16(offset);
+ 
+ 	/* record #2 */
+diff --git a/include/linux/hfs_common.h b/include/linux/hfs_common.h
+index eb119a1c56..10324627f9 100644
+--- a/include/linux/hfs_common.h
++++ b/include/linux/hfs_common.h
+@@ -495,6 +495,12 @@ struct hfs_bnode_desc {
+ 	u16 reserved;
+ } __packed;
+ 
++/* Size of the node descriptor at the start of every node */
++#define HFS_BNODE_DESC_SIZE	sizeof(struct hfs_bnode_desc)
++
++/* Offset of record 0, which follows the node descriptor */
++#define HFS_BNODE_FIRST_REC_OFF	HFS_BNODE_DESC_SIZE
++
+ /* HFS/HFS+ BTree node types */
+ #define HFS_NODE_INDEX	0x00	/* An internal (index) node */
+ #define HFS_NODE_HEADER	0x01	/* The tree header node (node 0) */
 -- 
 2.39.5
 
