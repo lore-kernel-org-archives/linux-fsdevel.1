@@ -1,90 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130817;
-	b=aafvRgkMg9McdKCJzLeZBwIig9AXNluTc1D9TXdJ64R5LXWqzh9hK9dp+mkRv+iM50fn
-	 OtY6kS5v5In2U9kc36qi7QhPmPdQf2bHFbRDHp4douByG60aZUraI2qBZX5SosQEYGT3S
-	 LrIu5PDW9/LXNcMb75faIWdaikbOdzg3RdwtRbp+6lAElmjhAz5btt4Gi4auByVdQUNDP
-	 5liAZRUaGy+aAbmOvM0pK5pEKSLU3TeUV+8+9UQPZrqJq8Kvz3rnEE10Lea8l6BJprBeA
-	 nkgjYbga3iyIEmnZjDymGwGi+5i5CWt4wTwYJmulUYxgfa5hCmX42N+MpeIlDMElgig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130817;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Sp4sMOFqQUFagF+Bi1pp54gQV01aozy4WkCWsCaGo7A=;
-	b=qlQ1p995ekZDPmRt1xwNP1L+tLB0PQjNb+Jq7Z3zU8WOydGu4QypcenXdciJUopP0Iqe
-	 nRIiP5JNw8u5LpjcrcQk4xZw6YcF8itn5HDAjA6+Hg68ra6wd3moc0k6HVku0A1MfpOq8
-	 fTFgW8RbDqRGCdvGctW93V8503iDTPPpXxFARxNMEMVUH1RvksEdJ8qzl2jqTgbbVIp0n
-	 M9NzADYDnfjLOk+c+Ogoht7ZlWImekAJ6Tz+ss3FSESlXD/QbBf25NpvnLeooxMjMOM7k
-	 ndIpfo7kCZzt+ZmEZ+4loEdqrk2okwZ5BFeAEz5XoLyUtO6EkVg6fMvUm+FpTV6rxWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQbMCtBb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796130945;
+	b=Wb1rs3nFDGAKdjRuSaTFLyx7W8+7PJcpqHHXWC9Xr2zr2Y+uwD/sTv6Q/XCu/eqJvuvP
+	 HhkpXDLidkgu/sbA6HBf/j4BHZSoj9PTcz9UaPSpqatv77GSsDg93BqYYaclmDAg6WRwF
+	 AcywWbwTUrymgcwmCYlMLhwGycFsLOm5KsTCzzPcyCGBePVhEgUDblXOfmlE/9xdUTlsM
+	 ht9QDwGYh1rMwhrYQ/8U2nmBEmzK358pvB+S5AM8lPAVhWYICK3keONwb+h6ZCe6sAgD7
+	 sGHNIhyzVHuxQAEB0JiDupNB118EHsaYQa1h4q5uEKBXj+NeRf7LJW60Oveg2pLEhsQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130945;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Llj4acfXZHZMmDkixnim323Bej6+8YiFMRJzXbaLHpM=;
+	b=N7Lz0ZB9q7FQ9mhyFfGfNbQ4FAltzIe7Ruznu8KqWNw9QzuLAwLonTN2kdCPIhNSgtIw
+	 v11Q/JaeJ3++M968xqlpf7eeXfRsAgm38N+RSimjIBdHPgvOfL0GLLi7N/3KMNjXfdUnq
+	 PugMotSwSzSjcqAbT0mvs5gX1W0xp16BCSz21WxlQb1MBWSm91h0ZEH+jF8LJ5IuIo9oA
+	 gq8wY0jvwigUlbPmUZDWri2WJCExW/mIExErt4jUQSdjvNpsJSfNdxJ+ZyPEozksYN6wq
+	 jrkgOMNr4o2uW7LLVGJGrn7XskO1C47na5Xoulz5lJxlyUC3psdJ0HeA5/zzKeEhDGQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=omnibond.com;
+	spf=pass smtp.mailfrom=omnibond.com;
+	dkim=pass header.d=omnibond.com header.i=@omnibond.com header.a=rsa-sha256 header.s=google header.b=bGyAbcTb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A2A606A329;
-	Tue,  1 Dec 2026 13:13:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 315E9606A325
+	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 13:15:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 315E9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=omnibond.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=omnibond.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQbMCtBb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F4B11F0092A;
-	Tue,  1 Dec 2026 13:13:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796130816;
-	bh=Sp4sMOFqQUFagF+Bi1pp54gQV01aozy4WkCWsCaGo7A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mQbMCtBb7D4RvqDBNCwD63Oua5t2QwjCoBpiRdN6qgkIyn4yDN7+vEIOfheksNZpa
-	 YKuJM+GT6bDJMMMX3JD2scB2fze4HNf6tQGkEF3OejNHfitdn58MAC6Idpel+gyb0I
-	 Jbp4oinGHI4OikNqRG2jfqYVIkNirBgJpYPwcUhrwlBWNnid4eOYQBWfZDY9H7Siuc
-	 tSSkpSpGp+e5QfPKM7eJZ4m/grp02MaD3PGsdpqQEipJu2lxl7WLWpNOs9iADz8vFV
-	 +Pk7Jt06JOy1xbIvW8YzIibNehWgQqp4cYwpZOOakfzU8A++w1AFOcEygjDBN6lHqL
-	 lXasgKuvi15uQ==
-Date: Tue, 1 Dec 2026 13:13:34 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	"Gregory Price (Meta)" <gourry@gourry.net>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
-	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, Jann Horn <jannh@google.com>, 
-	Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
-	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
-	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
- kmalloc_nolock()
-Message-ID: <aw7BfOwVJ0ghUIHT@minisforum>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
- <179606232333.412063.9827468608746549903.b4-reply@b4>
- <658d4809-6d38-4c0e-b432-bb9ae8dd0c08@kernel.org>
- <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=omnibond.com header.i=@omnibond.com header.a=rsa-sha256 header.s=google header.b=bGyAbcTb
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f0464dd6b6so71557825ad.1
+        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 05:15:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796130944; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NsM75jdX4FFTd4p7yovVEYSAIoxMFMkJqf21Dd39TG/QyqvshT5VxZiI6NKrd5r4W1
+         iHNfU2o6oD0xCFmYhhtkXUoIV28gfeSEn3PDgfpSfV0IbhBca6Qhi2IRXapxwYIEfXfb
+         qKcNtRuEVuJqMOdpvz7QsWgPmTNXyrwNvtm73U/wWcsHfog0jaiaLOuZH/ia2ZBaGxmz
+         5dFkADx4YygyTJIU7Lc2hHCIQJ+sCvOhkknYcnKeC7r+7OdutoDqsMoP1RagPx9J+Ja5
+         vK2VhnsZNCramAwU3IS4IApB/LoJnP7j04wK6x85HdkfstN2Pi1vm7ffzW/x7RnrHbir
+         HkHw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Llj4acfXZHZMmDkixnim323Bej6+8YiFMRJzXbaLHpM=;
+        fh=Ay74WOkxgfDcxeK//kSNcnjN6QwzOTZsGKYUuEDc8UA=;
+        b=EtFsmif9t4p5i+sOJSZC/Cou6n44eZE8ZaFXMSnGgt8ldUAHjHhMDwP4Dzh4/5wo/6
+         SOp9Sx4viskr0VUzSYOYCOD2pcoVP9KDyt3BoZ26uDhJ6mMXOF4GhVTS1FJiwaqoVwTY
+         OpnvfMudXhoQFIoYrFFUnraFoH79Nw5kXcg8anLyBlif9op2o2+fTL1XnWSZSJSk/0O5
+         FH2VCdS4pXhVPkgT8NiZ4vhMF5/gHNPlWuHpHkJDKP+mPkmcSjMzdOSOHSAP7DUQbCpb
+         YNduVkVgq9I6tUIXheT/7pElQL4+p5VRnuDAHblpSn37+An7BPg/ZspAH0qIQndIrhWg
+         5k8A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=omnibond.com; s=google; t=1796130944; x=1796735744; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Llj4acfXZHZMmDkixnim323Bej6+8YiFMRJzXbaLHpM=;
+        b=bGyAbcTb5ubx7NyuySTBx4rkYWZbNUiCWTXmkaSW/YXpZKrXAUD+uy+K+f9sPD0QfG
+         d/mD9ecM1fDJWrgbl8ndWnvaYeWqJIpW+79pl59cgzhCGA5G4tM+v/2GuAucx0euOmsL
+         fsK4y4FM05JYUTN5qbRBOW+mWodLSQRWOtRZM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796130944; x=1796735744;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Llj4acfXZHZMmDkixnim323Bej6+8YiFMRJzXbaLHpM=;
+        b=oip3r1LaldYqzv5PjaSJoX2B5hD8smkIiriiahQjLpPY2SWgc9JxnBHK+brNXOFIy2
+         9NcBLaFS3q3NSReTM3Gzrp9KnWvY4e+zJYnKYc8Bjb9BsyzzOck6KJwoVZVXSMQHXKku
+         YW6BGnpWKCrkf9/ZAakLjOPrOE6HBkUok49V1posq0yXWQRXHrTLNTXn2oXavI+e1MQT
+         yqzIvykWGJXx3ZEeUOEAGMyj/JGDzxi5XJNLxYHmxL3sqg/FJ/D/WpQsXYr9Tag/BLw1
+         T3TrgHBO40JwcF3pT393tM1jwJyL3D7ue4M9yVI414tdk1BaQWjOKY8bu1quU6n8H64h
+         1o5g==
+X-Gm-Message-State: APuU4Z84s/MTlh7HWyGuHsUu3t2KzCa/q8JJowl4jV3TSHDsUtJh4Xy2
+	FXqi04J1R2GBOvhbK9epdQ/ljj2GOygTrPZVjjopOswPdfiK4N8Jz3zVftyu1T5WpJKtCkCNGW3
+	/pNh526JlZULVyN/K/yhh9NyI0w5rE5AynDYMRb2h
+X-Gm-Gg: AZFdTZeHDIUS1cUBg2rJNd7JI8q/MBYh/Z91z66OE0r+OVE8RjNlms6e35J45fQSyQE
+	pX8Qq9GPTtujm+2NxMSoeVw8wJzmC6HfswGX9S7QBOH7y6KR1vUwSMvSWTcWyCVndv6nKANHeIS
+	xlHwNplOs5ZAZwRH0KwQtGL5Abocdot+czETUmmyJxCuLMl2RhLK9EWdzJYi7K0TrRXiOFmQDti
+	J8u5EEI/au7DWTEWi7IltfdkrTdunnjvxVbjbNo3eKkS2r4/DCuTBn0VQTAMfVXExMlqwm6C/CO
+	y8bMW1y2ZGnFApNiZxTSRbJrNJJD/gJUPN+eOKpEsDf6Wz6icuKUmrYIHcnuKCBsdSYvQ1zN4Dy
+	55MkV2TFPqXbiQDRx6EL+YjREkzP6RJhRR8YnpdEEgfwEGGjM
+X-Received: by 2002:a17:902:d2c6:b0:2ef:f312:b842 with SMTP id
+ d9443c01a7336-2f03f1b426emr381962955ad.46.1796130943583; Tue, 01 Dec 2026
+ 05:15:43 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -94,64 +100,109 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
+References: <20261123085601.21199-1-jack@suse.cz> <20261123090040.19006-16-jack@suse.cz>
+In-Reply-To: <20261123090040.19006-16-jack@suse.cz>
+From: Mike Marshall <hubcap@omnibond.com>
+Date: Tue, 1 Dec 2026 08:15:32 -0500
+X-Gm-Features: Aa3M54rRMcpe8rcDCgTk4ZTqMwzBjRh1IFoioEl9-BBDrbHkysPUhJXm7FNG19Y
+Message-ID: <CAOg9mSTYL2F044ONUfy1Rszr4V6O5BU=qqH8jbaE6MsA3pYVkQ@mail.gmail.com>
+Subject: Re: [PATCH v3 03/13] orangefs: Check PAGECACHE_TAG_DIRTY instead of
+ I_DIRTY_PAGES inode state
+To: Jan Kara <jack@suse.cz>
+Cc: linux-fsdevel <linux-fsdevel@vger.kernel.org>, Mike Marshall <hubcap@omnibond.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 01, 2026 at 12:44:35PM +0100, Vlastimil Babka (SUSE) wrote:
-> On 12/1/26 10:39 AM, David Hildenbrand (Arm) wrote:> On 11/30/26 19:12,
-> Gregory Price (Meta) wrote:
-> >> On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> >>> kmalloc_nolock() must not wait for locks, including seqlocks.
-> >>> get_from_any_partial() therefore skips read_mems_allowed_begin() if
-> >>> spinning is not allowed.
-> >>>
-> >>> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
-> >>> mempolicy_slab_node() calls interleave_nodes() or
-> >>> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
-> >>> since commit 274519ed414b ("mm/mempolicy: protect task interleave
-> >>> functions with tsk->mems_allowed_seq"). The same applies to
-> >>> apply_strict_numa_policy() with slab_strict_numa.
-> >>>
-> >>> Consequently, a BPF program that allocates using kmalloc_nolock() within
-> >>> the write section of that seqcount, for example in
-> >>> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
-> >>> the seqcount can then even sleep in atomic context.
-> >>>
-> >>> Let's fix it by passing whether spinning is allowed to
-> >>> mempolicy_slab_node(), simply using the local node for interleave
-> >>> policies if disallowed.
-> >>>
-> >>> While not perfect, it shouldn't matter in practice, is in line with
-> >>> !in_task() handling, and slab interleaving is best-effort either way,
-> >>> unless slab_strict_numa is set.
-> >>>
-> >>
-> >> Should we just blanket ignore mempolicy when spinning is not allowed?
-> >> If another mempolicy gets added later we have moles to whack.
-> > 
-> > Yes, that's what we get for merging half-baked things like kmalloc_nolock().
-> >>
-> >> I think then this just becomes a slub.c-only change where we ignore
-> >> mempolicy is spinning isn't allowed and always prefer local.
-> >>
-> >> That also makes the behavior consistent - no-spin = no policy.
-> > 
-> > I'm not sure if that's preferable. @Vlastimil, @Harry what are your thoughts on
-> > this?
-> 
-> I think it's fine. kmalloc_nolock() are usually bpf allocations from
-> tracepoints/probes that do their own thing not related to the main code
-> and its policies.
+I added this to yesterday's xfstests run - no problems...
 
-I don't have a good answer to "should BPF programs follow the task's
-mempolicy or have their own memplicy".
+-Mike
 
-But I think it's fine. We've never properly supported mempolicy in
-kmalloc_nolock() anyway to avoid deadlock. And at this stage it doesn't
-make much sense to try too hard to enforce mempolicy when we have a
-bigger problem of allocating memory reliably :)
-
--- 
-Cheers,
-Harry / Hyeonggon
+On Mon, Nov 23, 2026 at 4:00=E2=80=AFAM Jan Kara <jack@suse.cz> wrote:
+>
+> PAGECACHE_TAG_DIRTY is the authoritative source of dirty folios present
+> in the mapping. Use that instead of looking at I_DIRTY_PAGES inode state
+> which can get stale for example when folios are written directly with
+> filemap_fdatawrite(), which is how orangefs_flush() and orangefs_fsync()
+> write the mapping. So a getattr keeps serving the cached inode after the =
+folios are clean.
+>
+> The dirty tag alone is not enough. folio_start_writeback() clears it
+> and sets PAGECACHE_TAG_WRITEBACK before wait_for_direct_io() sends the
+> write. OrangeFS writepages does not return until that call finishes, so
+> I_DIRTY_PAGES still covers the round trip today. A getattr that looks
+> only at the dirty tag stores the server's old size while the write is
+> in flight. orangefs_writepage_locked() then reads that size and shortens
+> the write.
+>
+> Hold the cached attributes while either tag is set.
+>
+> Signed-off-by: Jan Kara <jack@suse.cz>
+> ---
+>  fs/orangefs/orangefs-utils.c | 20 +++++++++++++++++---
+>  1 file changed, 17 insertions(+), 3 deletions(-)
+>
+> diff --git a/fs/orangefs/orangefs-utils.c b/fs/orangefs/orangefs-utils.c
+> index 9ab1119ebd28..241b10858b31 100644
+> --- a/fs/orangefs/orangefs-utils.c
+> +++ b/fs/orangefs/orangefs-utils.c
+> @@ -233,6 +233,20 @@ static int orangefs_inode_is_stale(struct inode *ino=
+de,
+>         return 0;
+>  }
+>
+> +/*
+> + * Dirty and writeback tags, not I_DIRTY_PAGES. filemap_fdatawrite()
+> + * leaves that flag set after the folios are clean. folio_start_writebac=
+k()
+> + * clears the dirty tag before wait_for_direct_io() returns, so the
+> + * writeback tag is what covers the server write.
+> + */
+> +static bool orangefs_writeback_pending(struct inode *inode)
+> +{
+> +       struct address_space *mapping =3D inode->i_mapping;
+> +
+> +       return mapping_tagged(mapping, PAGECACHE_TAG_DIRTY) ||
+> +               mapping_tagged(mapping, PAGECACHE_TAG_WRITEBACK);
+> +}
+> +
+>  int orangefs_inode_getattr(struct inode *inode, int flags)
+>  {
+>         struct orangefs_inode_s *orangefs_inode =3D ORANGEFS_I(inode);
+> @@ -247,7 +261,7 @@ int orangefs_inode_getattr(struct inode *inode, int f=
+lags)
+>         spin_lock(&inode->i_lock);
+>         /* Must have all the attributes in the mask and be within cache t=
+ime. */
+>         if ((!flags && time_before(jiffies, orangefs_inode->getattr_time)=
+) ||
+> -           orangefs_inode->attr_valid || inode_state_read(inode) & I_DIR=
+TY_PAGES) {
+> +           orangefs_inode->attr_valid || orangefs_writeback_pending(inod=
+e)) {
+>                 if (orangefs_inode->attr_valid) {
+>                         spin_unlock(&inode->i_lock);
+>                         write_inode_now(inode, 1);
+> @@ -281,13 +295,13 @@ int orangefs_inode_getattr(struct inode *inode, int=
+ flags)
+>         spin_lock(&inode->i_lock);
+>         /* Must have all the attributes in the mask and be within cache t=
+ime. */
+>         if ((!flags && time_before(jiffies, orangefs_inode->getattr_time)=
+) ||
+> -           orangefs_inode->attr_valid || inode_state_read(inode) & I_DIR=
+TY_PAGES) {
+> +           orangefs_inode->attr_valid || orangefs_writeback_pending(inod=
+e)) {
+>                 if (orangefs_inode->attr_valid) {
+>                         spin_unlock(&inode->i_lock);
+>                         write_inode_now(inode, 1);
+>                         goto again2;
+>                 }
+> -               if (inode_state_read(inode) & I_DIRTY_PAGES) {
+> +               if (orangefs_writeback_pending(inode)) {
+>                         ret =3D 0;
+>                         goto out_unlock;
+>                 }
+> --
+> 2.53.0
+>
