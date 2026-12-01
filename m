@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130433;
-	b=MPcVw6i7TYOUrw8dP3952HMBYxC2NUtJQjzJLP/AUQ5SHkeStlkF5qpM8WxFTKS91NNf
-	 jAs1CK7Eg2xDgRwa92azsmRf/Lz6HfkwNi/9UHOBDXlzkPqMbev4cxK8qQMpyNnzRfd74
-	 Hk8DchAtfUQ/wRZFvnYuhfAYMFIGdtG73eoWuEji1QykG7Ywr4nej6HH5bMKr4xpzTvXQ
-	 vEX9Rc0RyhxM0xbtni0+q2W9oXwyYU613+gwvaubB7F+Q6vdAj9t4n1Ma1Z/EFUlVXRy/
-	 ZLmWjdsdMNH1oxUk4g+f9W6UD3wDvx+s9a8CNrMro9tnL8jf7H7FXjBybQdlgW/aimw==
+	t=1796130542;
+	b=By+rTrp9FVDKomSdxwtSl3B+J7w8BhHN01V+Ud+iVV8+U5hXEwgxDIfF67BiIzjFvLGU
+	 8JLjdy9WpiIVNAo7kkNKWi4SYQzKN10XP5lbnuI0bCCJ40h8GGDm6ZA7RtTa+8vG5SFV9
+	 0G9ddRS3tjYvmDDt87xJtScImC+4sMka8yi5oZHAEbhxfvpIQoDcxz+SHdazkWJx2+QX5
+	 SdS2ozZ9xNHaJ29NFqxYKT6wTFJ00KhSAAk/gCS5yjePdrk/DSNOAUha9cfuKttEHwnuf
+	 RfThFOgkxZmBnpjf6hq0sUtw3GQcCEVYHPtkRXeFcmCDwNScPA8SWjP+2tjJocGVf2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130542;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=Jj0MJjo/+u0sZ44kCIRdAtX50vmg2ucsN1ccS0MrJOs=;
-	b=iHjoDzcYuo9AOX80eEe+D0jMPDqgYw6azBksAesS0KS2ia2cXVemKMSNjtxvx9JLSIPx
-	 QGKUeguHDfVA6Tq8WXxYShXKWjEylpKM5i2qCF3eJ+rnEysVaAJlrtkFcynAPdJuh7r/K
-	 S/vgzkRPGNC1H3Er4+pesRW/3MM5T/tS//MtxAfd38Bg7nUlYXcCPojXJ7+Z9xN48P5Xt
-	 tBS6JKgUVwUBOmiCcn0HChf8U6w+nhqtw8eUeaRJP88pZKVKz/u4EF6nrADNnqZe0XWHK
-	 dHsSZRb+OqnBCHG4RZGPos61rZBmv8g9YYoWMcGxdxVB0teW3clo4MCobs2c27JA8jA==
+	bh=17VCT99V56c81O7hCTkphcrri8MRY3X0hXCK/cGKZ/4=;
+	b=hy9TYGihRfwURdYNiRozhgjSJqzOOtkQ7t/1aiEzI1RTVVEMTHlsvGPMv9Msv3Lo6NgO
+	 cpIYduG3Z1jo0NUxXcGxlV/lG0RZkWK2qZiEumpY007suJM07nAzxRaXQbpfOrjcQBfnN
+	 7UPsk+PC7dTzc+P5bCoCxxYZLiK48EKwVpX02KSUJDWlwAxel2fROYfuDYNetgP1Sxvsm
+	 hFTw5LviGkvN7EYmERiutWGvtpQuOsTxtzfMO6cMT7uZtSz5btmAS5tjsodTxBLhkrbFI
+	 5WsM5i4aCxIoBqzGp6sWJYfpgIeVGz3DTULFaVKhDRX1NYH2NRdtuFgESIMX9854Lug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eXnfaa4z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nmv85HM4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5650A606A32C;
-	Tue,  1 Dec 2026 13:07:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF124606A31A;
+	Tue,  1 Dec 2026 13:09:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eXnfaa4z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F7E11F00893;
-	Tue,  1 Dec 2026 13:07:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nmv85HM4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0F91F00899;
+	Tue,  1 Dec 2026 13:09:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796130433;
-	bh=Jj0MJjo/+u0sZ44kCIRdAtX50vmg2ucsN1ccS0MrJOs=;
+	s=k20260515; t=1796130542;
+	bh=17VCT99V56c81O7hCTkphcrri8MRY3X0hXCK/cGKZ/4=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=eXnfaa4zz5geIvtXyOVO/O48yVdfRwNq6C/PIMDKb5VfQPF527sFO6TmXSxtjzxJT
-	 3yYu6JIiZ7aJhLIffoCgrHM4hwha2Z08/BBALXa3mNjjyz8D1VPruOXFvFy/LQ2U6N
-	 1cQeC/Rdk5C9bfBtlPhHFxCs17vmOdkGCcxZBJQJl6N8tG2ekivSwnbv7HTEP3NAWs
-	 hTFuvyqUCF0HxwTTjemwQb9Bm1/aml4In722lqhTl4mXceXKVAXn/Ki6IAiiQTP6HT
-	 gNjy6AbaJJBQZbFQeUA5OtzOr7ThWir9nHEkZvWRTCsIofiExArBNtM5iMRyCdHWEr
-	 PXxdEApLX3Tsw==
+	b=Nmv85HM4w4e9pUuhev0v2WG7MIPzXGqIunfljbv6zbYFgtNy2BKGH/qQmsOfw6xsU
+	 QGyW8ECAOTP0qc4jsqn+jYFx8mmzxqiR//2msCTmI5uBdIf60VSuhXQQECxmFMPZQ5
+	 xUvLYGs59V91QgkxeN+q9X1fVAvLbjWA7tIClkOsLwXzlmbj6BO0Bf5E2pKSKaRse1
+	 rWTUsccIBLc+GAeahnWCfdwXqh8Giywg/UmVaemVrbcyFH5h4Q6nYK03dWh7nHenfN
+	 wxWO6QcdKj2IxF9Iz80Y8Rc0dYkB4OauHw0IcbNtLAjwZhOQqpIzOSeKZlVriRbyql
+	 5ShTa98S4o2sA==
 From: Christian Brauner <brauner@kernel.org>
-To: Alexander Viro <viro@zeniv.linux.org.uk>, 
- koraynilay <koray.fra@gmail.com>
-Cc: Jan Kara <jack@suse.cz>, Edward Adam Davis <eadavis@qq.com>, 
- Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org
-In-Reply-To: <20261124150108.189282-1-koray.fra@gmail.com>
-References: <20261124150108.189282-1-koray.fra@gmail.com>
-Subject: Re: [PATCH] vfs: fix file_getattr hint to request xflags
-Message-Id: <20261201-giebel-bildlich-wochen-839a9ec9c871@brauner>
-Date: Tue, 01 Dec 2026 14:07:09 +0100
+To: Ding Feng <dingf3ng@gmail.com>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ Ian Kent <raven@themaw.net>, Jeff Layton <jlayton@kernel.org>, 
+ Kyuwon Cho <kyuwoncho18@gmail.com>, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261125-statmount-retry-v2-1-dingf3ng@gmail.com>
+References: <20261125-statmount-retry-v2-1-dingf3ng@gmail.com>
+Subject: Re: [PATCH v2] statmount: retry an overflowed seq buffer before
+ any other check
+Message-Id: <20261201-vermocht-links-schmolzen-82bea945aaf8@brauner>
+Date: Tue, 01 Dec 2026 14:08:58 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -64,13 +65,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-04696
 
-On Tue, 24 Nov 2026 16:01:08 +0100, koraynilay wrote:
-> When using a FUSE mount over an underlying filesystem that supports
-> xflags, querying them from userspace with file_getattr() strips them
-> because file_getattr sets flags_valid = true so FUSE uses
-> FS_IOC_GETFLAGS instead of FS_IOC_FSGETXATTR.
+On Thu, 26 Nov 2026 01:13:48 +0800, Ding Feng wrote:
+> statmount_string() checks whether the seq_file overflowed only after
+> two earlier returns, and both can hide the overflow.
 > 
-> Fix it by setting fsx_valid = true instead.
+> The size check runs first. After an overflow, seq->count equals
+> seq->size, so every buffer of up to sizeof(struct statmount) +
+> seq->size bytes gets -EOVERFLOW, and the retry with a larger seq buffer
+> never runs. The result can still fit in such a buffer.
+> statmount_mnt_root() and statmount_sb_source() write escaped strings
+> and unescape them in place, so the escaped form can overflow the
+> 3 * PATH_MAX seq buffer while the final string is much shorter. A bind
+> mount whose root is a 3765-byte path of spaces needs a 4.3 KiB buffer,
+> but STATMOUNT_MNT_ROOT fails with -EOVERFLOW for every buffer up to
+> 12800 bytes and succeeds from 12801.
 > 
 > [...]
 
@@ -89,6 +97,6 @@ trailer updates or similar. If in doubt, please check the listed branch.
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
 branch: vfs.fixes
 
-[1/1] vfs: fix file_getattr hint to request xflags
-      https://git.kernel.org/vfs/vfs/c/35258949f900
+[1/1] statmount: retry an overflowed seq buffer before any other check
+      https://git.kernel.org/vfs/vfs/c/d9a8b561f8d3
 
