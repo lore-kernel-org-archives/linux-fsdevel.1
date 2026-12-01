@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126025;
-	b=rTm05QyuQ7san4Yj2gIFrOpaonioHhonLN2IXZ4LKnS+urc4EkmCdt5sMLXjG3PJlUzJ
-	 acoIUO2zbNLl7DrA9/yKXbNaSkWJprNZwG4yxNjFkPTtdxzvLkujQScAYLytwTNViRRpY
-	 TW7V3v9aOqcIFjOdLy9YddxGwd6k4Xr9vz0miZaykgk2haedDHnEeraORdcYH18QZlHi7
-	 0PDxhaTWilG3mJIge1Mq2mE8EF72hPteJCBbZdlv36RtlENKyJqf9wLhN/xlm3fB7Jfjy
-	 qiR60z7EPPSqU2Ue7n02s4JdO8jgI5LsH60YE4aGjlVo1hWAY8JpaoDVh9zZo9PYeGA==
+	t=1796126028;
+	b=kf7ae5SzDavpY2WQMzR2+s4ukPZ5znGh1gGG13+5p+p6y3JNlBW2AbWKvVo9zvSrYEhb
+	 LqzTiw24HPyZcg4alj1sI5IAy6/vhh1/5SFPmsrTNmkvwnoJYTyuC02JTl4pqV6glGpBg
+	 tf8rNhJnIacmscTJcCsOuHX9wjTm9GSGVVvWEK4gIM0iMAJwjYa6riX+1I3JiMId7O8YU
+	 ExThnCTsKXpv8m+AFITphGGOfq13seEE859M506aDYmlaGP+S8DJYweHT5mX5reFbQbHI
+	 HiY/yQH5N1iQvgCi+txDNcvtNWunGcamXk4jqLvHmnpqAVmlVqpt7ptnEEhZt1vt/bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126028;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6/mQszcsScWe1VAB1dOzq06IF2cleGbNvSwDxHXK3E4=;
-	b=fSMUjoqddwGbgUXy0sJl6hgLhHVFHbIsF7Uyuct0/TNi7ek7fj0KpH/is/ZBv6HGmbcP
-	 9uvXDVTu0mE+oRuQjvzpNPCDZUhgXWKGr4uH8c2ARdekgpBJ/i3qZSJxmbrHvZUdPnxZl
-	 uBDyNgIYWNDoPeefMmEZtfh5gPZzmmHDrrhIlsKQ0k/U5bCxVX45oF+IyQ+XA3w5gXrtW
-	 A8nlOb/rMiLxZokuvUqxWubsfJrXUubEngUnHKoJ1EtZUJR2qw9zBfyjisKeAsQ2ZLPuN
-	 XS7+4BCSAStEGn9GLWF2Etkel5FrlnVrW5xPqsjH8R9Vm5m9ZWFS+k1iAW+YP7A/ECw==
+	bh=gnehWVq6hR6Jp/JweY5xLj78JtLI1FYbR99TEX3bGyE=;
+	b=t1T4dU4gry84AHZNWsJYg85H1D7k29EYZt1swwaXgvQ7Z8w9BXQHkGmtdzrU8UeToEsO
+	 5zO5Qkw3KnTgQSDevdmvBuOI/exiJT6oZ1wOqWF/zNJqDV7P34XiGfIDbBbrb795QpJi2
+	 /xIwfwcDR7Q1SI3rdf3OYFtQNiJse4HZHlHnzuQcvWRYhxLH734ilHCr+9nozXvcCQsAa
+	 kPttzEox5gRLjpCh6I0qBeBnv2tMjLaWtIt2Bgkm0vGXBai2+poD8lDuqulpsf9PaxwCg
+	 9Z/7bv3B/9zkDMrl01X0ixi/Wh/fr+zPrPBeOTF/HrvxeFGYTrXZtguG9jffJKReuDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rBBT6Jn1;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p8wmaCCW;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3D2606A32F
-	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 11:53:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C3D2606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B775606A325
+	for <linux-fsdevel@vger.kernel.org>; Tue,  1 Dec 2026 11:53:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B775606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rBBT6Jn1
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-49d05d51553so80203305e9.2
-        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 03:53:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p8wmaCCW
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-48e3b22e971so6012300f8f.0
+        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 03:53:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796126023; x=1796730823; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796126026; x=1796730826; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6/mQszcsScWe1VAB1dOzq06IF2cleGbNvSwDxHXK3E4=;
-        b=rBBT6Jn1S7R53A+3kOZRN62aSSlth1BecuuU+BCFxeadUU/C6M0G0dAyJm5C3WtqAl
-         GUYkrT+rXKt2zF6cxNea8E4SrL4KhnKuNM836uyXZmImR4VvpZyO9fdNha4guta7+G5U
-         sLHPyho2MARFEgAxY7D6hZ5/+CWlqufF0k3OSaoQv6qXXS4F0TFcn7QwzkyHJSZjM8xN
-         AY/iz+8f0pT/LHrsfoBsiUSUqpxR4UV+Q7uwbKwx4HE37WwDtue1wmQ+jznvfXVwAQRM
-         YdrerGa7eJqiUnt7AjeQDpvJRJlwT8bPox9Kv7KojP/izlt48COZWI8QwMpwsRnrwnHs
-         sfbg==
+        bh=gnehWVq6hR6Jp/JweY5xLj78JtLI1FYbR99TEX3bGyE=;
+        b=p8wmaCCW0x+97y9odsBwrFyZNICV52Prh5g6RHGEmECMnmFCoRG9NWYoFIX8/c/DfE
+         KfmOke3gki3F/Zr61JwlW9l3kYfL2iPIpNX7rKYQVj2bUZIqIr17cKwMe87t1IoOp82P
+         uKBrhB9s8L+DGAyvH0cKNkB8sI1sPR+NIPzr0t7oPB1TJF0L3RT4sSjA/57uKKOKIIZJ
+         Dmeksur724rPi7PlpQ3HHqiUI2X0+ZUA82xgkFpuOtRmevMjLa9D4IvOVz2g34LZ28hW
+         D8aYqalgWk50mHFQzSDSX+alSw7ml54kvDL9K7QD8be0jBaN250xeM2d1v+FrJGK0CWk
+         kKHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796126023; x=1796730823;
+        d=1e100.net; s=20260707; t=1796126026; x=1796730826;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6/mQszcsScWe1VAB1dOzq06IF2cleGbNvSwDxHXK3E4=;
-        b=vTaOxP6eVLBPjhtQczPEVLvp0qsB/Qiyd+DPyNra/yBXPnkWsY3Kdqw11VBfO+yD43
-         K7LK3eUVagrj1JhVFa/e0SzUvp3ls5dr9QQPWsXJp0CNcKVG5YAgYfRgZOJbFY/txYv2
-         Ekn7dGrib1q9KXrmQWZCG424fdS57RN6T+XiNMjKMQ7rOEDSfH3LwCqIq9BjfX56EI38
-         kzGz0La+WsIYPqEl+EWs4KONXd+osdN96U+pU3ZzCSF4caQG1YbnQYsnxl9PEjvvDRsT
-         GGYnvENETRyqINDWaJ1t6NESITbY86PCOrO6CrbSMS0uWd0gvFQZbDk2LVPCGzCSloDc
-         Tg/A==
-X-Forwarded-Encrypted: i=1; AL+hErGpjnYs+fIapMt715M3NZ+dcQOJ+DYx2O0HTalkXS7kTqey2enBUGCIgfOCbBiyEMRX/Q3Z+KOIvqG/txRN@vger.kernel.org
-X-Gm-Message-State: APuU4Z8GZljpX0zy8BAhD0QUdqQ4Kdj9djEyte2U2GPZ4b0GTVhYa+NF
-	s7NS/m+NGZeozo4J04sS3JFss8pVEDPva1K7278AL4ZS+C3HWRQqpS2q
-X-Gm-Gg: AZFdTZfH6lYgEL/Epv1shxUdEt/Fq9rGpOX9OsIadvHn34D7RwvAaWO7SKWNAPHG/4C
-	iOr3tCSZFPJsMiGV496wTKgln6gR+/nNiikSC+Ket6DzDpFzsNO+jKy3YrkVInNesdUKHLP54Cj
-	NsHrpGUZlwHAa+nRWj+TU6dTp9sDqJXzWFe6tX44Rm1kvqQtqNJVJgW6ibP2re4BHkUZMi6CMwJ
-	J4WXZUA0vqTg736QlvXD/Wrxk1PswKq1TR0ZzWavNXRiyKT6K52hoqQoPG9olTIBjMgssAZNGok
-	8N+pM+gPM24UQEs+kFeGrmyuo3ZYGHy1KuS4ACtPV8zpCT0MbxJ319Y8N0InMfdbnGrlsnVp94D
-	2ylBaQCVBMkaND1xbkvf/k2qV83RDAd1Glwj71wjK1A47ecA0lLU9TVvpjFsTS1z4M7M6UXfemG
-	Sde9PFynKeKa5rNXhCzHurHPojaJk+z1gb+ejeSBoJk8T7OCdFCuYyV4nEhNvDYyvX78qf3t7d9
-	KKOUju0J7p/nl4jd6Bx02xbkiFaQuWSaV1GQfQe1fcfqkw4aFobQ8/XByl5n5F2+THkQIWbu1RB
-	BgfV8ahGJNdYqy0cvsWiujKXw7JbyCeCqNwHD0EyUp4rxEKtrmDkhB/3t52Nq/L8IY0=
-X-Received: by 2002:a05:600c:4584:b0:4bb:6c71:b269 with SMTP id 5b1f17b1804b1-4bb8881fbd2mr736303325e9.28.1796126023044;
-        Tue, 01 Dec 2026 03:53:43 -0800 (PST)
+        bh=gnehWVq6hR6Jp/JweY5xLj78JtLI1FYbR99TEX3bGyE=;
+        b=ObJj69LPQ1/ULg5HT+GW2szqmpJsHOt+tFn+U00OwW5qH2ZiuK2dLL843ZOKBcUjv2
+         DLx7wFVTfxWh2S42o2yrLKsZpVWu8T7qIfPl4gEdBvMrNb056kt9rn6fBtSll4WLDLb+
+         gypJhwUcytvEldAt7Uf+nRqoKWUWL2erO8vT1Ntxr46PDJaRwpE4ZCjFo8VYysL4JwZ4
+         gUeQwpE+fl/3t86HYhd3L8djoTjP+nV/iq09AQ+UtOHGc0grN9izVXuhu1zAObBlYW8D
+         ZoagbqG4/gXMMduBOEOA3HZ7NT52Co5nNFUkh/lY0oNMtjCwTm0OiZcjDAYDagCouCTt
+         k/AQ==
+X-Forwarded-Encrypted: i=1; AL+hErGcTsRp3j/+gBbGx+A5dVr5W4sdI1ZaxsAOhggxOGluxLRJtBryRGB26SexVmMHxGHmscf2FRbXfk31OnUT@vger.kernel.org
+X-Gm-Message-State: APuU4Z/IxTt6XIYD3ML4d2cpcO8FF/4wCm3sbTL70tdwm8i742NNwCfh
+	F8dHFtsrbbC7L/hrHnG+TRnE1m8hrlPcwtJj77IT3msdCPpACx7vLgus
+X-Gm-Gg: AZFdTZdTb8JZ74IF8P+Gw62pihiOw8RiHAzA9qKm60yfvq6mQ3fGxJ4wZh69P3IzoWx
+	8SlsSjRc44deyxnVujF6t86iFC7X+vHcyB5dqO+hG7Fq02nO3ITnoiUwawM/6MlTVh/XbSYAb5b
+	pNSM2DlYo8lJ2eegQugWXQA7ab1Cv90J2DeD5DuVKSq8EmsxaAlWRqRszwi6IAHjoIyulZd7xR5
+	2FsqqTM37fjH3oHUtamhpmxJHre9nTAJNPVNMSMdwvmbRGP7C4tXa65oWTBb7kl/f8yG5GvZWVw
+	iKVofuvOYXlIVO5gvexMXcRJc038/6guOMsCdj5GHpSCP5fc76UDIUzrYgszstsZaTMzIWeo2pz
+	894eJK6aQez/JfEyu9GWxl64UoNGdETQ4FQJ+xFFjIQHfDnIBYavTiBJcdpgUJMqQCH7dh8CweC
+	+VE5Np1vhK604Fan0mvD3voxkCP3IwjZiES6s318VUQGpH349RUuuyGHDFjOMGXtvW71wOy+X6n
+	5gg2K5XeayDyWaMVinfK9ggQollpObXksMED5m63D+8dLtrizZOq53TxeKpP7w9fL8NuAwoC7ZI
+	RIM709ApyqqAzzWt3ROfXd7dYeXAyhCmFg1f9DYo9Wh0FQ==
+X-Received: by 2002:a05:6000:470c:b0:491:ed89:a38f with SMTP id ffacd0b85a97d-4abb04b0a94mr67958322f8f.23.1796126026283;
+        Tue, 01 Dec 2026 03:53:46 -0800 (PST)
 Received: from nobara ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb41f4sm68042085f8f.7.2026.12.01.03.53.41
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb41f4sm68042085f8f.7.2026.12.01.03.53.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 03:53:42 -0800 (PST)
+        Tue, 01 Dec 2026 03:53:45 -0800 (PST)
 From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
 To: David Hildenbrand <david@kernel.org>,
 	Zi Yan <ziy@nvidia.com>,
@@ -85,8 +85,7 @@ To: David Hildenbrand <david@kernel.org>,
 	"Zach O'Keefe" <zokeefe@google.com>,
 	Hugh Dickins <hughd@google.com>,
 	Lorenzo Stoakes <ljs@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Kiryl Shutsemau <kas@kernel.org>
+	Baolin Wang <baolin.wang@linux.alibaba.com>
 Cc: "Liam R. Howlett" <liam@infradead.org>,
 	Nico Pache <nico.pache@linux.dev>,
 	Ryan Roberts <ryan.roberts@arm.com>,
@@ -94,6 +93,7 @@ Cc: "Liam R. Howlett" <liam@infradead.org>,
 	Barry Song <baohua@kernel.org>,
 	Lance Yang <lance.yang@linux.dev>,
 	Usama Arif <usama.arif@linux.dev>,
+	Kiryl Shutsemau <kas@kernel.org>,
 	Vlastimil Babka <vbabka@kernel.org>,
 	Mike Rapoport <rppt@kernel.org>,
 	Michal Hocko <mhocko@suse.com>,
@@ -106,9 +106,9 @@ Cc: "Liam R. Howlett" <liam@infradead.org>,
 	linux-fsdevel@vger.kernel.org,
 	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v3 2/3] mm/khugepaged: allocate page tables with NOFS in set_huge_pmd()
-Date: Tue,  1 Dec 2026 12:53:20 +0100
-Message-ID: <20261201115332.88194-3-azpijr@gmail.com>
+Subject: [PATCH v3 3/3] mm/memory: don't allocate in finish_fault() with the folio locked
+Date: Tue,  1 Dec 2026 12:53:21 +0100
+Message-ID: <20261201115332.88194-4-azpijr@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201115332.88194-1-azpijr@gmail.com>
 References: <20261201115332.88194-1-azpijr@gmail.com>
@@ -123,63 +123,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-try_collapse_pte_mapped_thp() calls set_huge_pmd() with the folio
-locked. When there is no PMD table, set_huge_pmd() allocates the
-missing p4d/pud/pmd tables there.
+__do_fault() tries to avoid page table allocation in finish_fault() by
+pre-allocating one if the PMD is empty.
 
-Allocating with __GFP_FS while holding a folio lock can deadlock in
-reclaim, so allocate these page tables in a NOFS scope.
+However, it is no longer safe to assume that a page table found here
+(thus avoiding pre-allocation) remains in place, since
+retract_page_tables() no longer takes the mmap and VMA locks. If the
+table is retracted, finish_fault() allocates one with the folio locked,
+which can deadlock in reclaim.
 
-Fixes: f8a01513f574 ("mm/khugepaged: do not fail collapse_pte_mapped_thp() on SCAN_PMD_NULL")
+If the folio can't be mapped with a PMD, return VM_FAULT_NOPAGE instead,
+as we already do when pte_offset_map_lock() fails. The retry
+preallocates the page table, so it only loops if the table is retracted
+again every time.
+
+Fixes: 1d65b771bc08 ("mm/khugepaged: retract_page_tables() without mmap or vma lock")
 Cc: stable@vger.kernel.org
 Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
 Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 ---
 Changes in v3:
-- rename nofs_flags to flags, one-line comment (Lorenzo)
-- drop the memcg v1 example from the changelog (Lorenzo)
+- take Lorenzo's finish_fault() comment
+- note at the __do_fault() preallocation that it is best-effort
+  (Lorenzo)
+- reword the changelog opener, mention the NOPAGE retry, drop the
+  memcg v1 example (Lorenzo)
 
 Changes in v2:
-- allocate in a NOFS scope instead of before locking the folio (David)
-- the deposit table is handled in do_set_pmd() now
-- new subject, was "mm/khugepaged: allocate page tables before locking
-  the folio"
+- return VM_FAULT_NOPAGE after trying do_set_pmd() (David)
+- drop the ppc64 sentence, do_set_pmd() is handled on its own now
 
-v2: https://lore.kernel.org/20261127091344.113688-3-azpijr@gmail.com
-v1: https://lore.kernel.org/20261125100058.15200-2-azpijr@gmail.com
+v2: https://lore.kernel.org/20261127091344.113688-4-azpijr@gmail.com
+v1: https://lore.kernel.org/20261125100058.15200-3-azpijr@gmail.com
 
- mm/khugepaged.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ mm/memory.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index 93d4a6f159e8..d7fd5e471783 100644
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -1839,14 +1839,15 @@ static enum scan_result set_huge_pmd(struct vm_area_struct *vma, unsigned long a
- 	mmap_assert_locked(vma->vm_mm);
+diff --git a/mm/memory.c b/mm/memory.c
+index aab038740a8c..4f4a11bca741 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -5701,6 +5701,8 @@ static vm_fault_t __do_fault(struct vm_fault *vmf)
+ 	 *				folio_set_writeback(B)
+ 	 *				folio_unlock(B)
+ 	 *				# flush A, B to clear the writeback
++	 *
++	 * Best-effort: the page table can be retracted after this check.
+ 	 */
+ 	if (pmd_none(*vmf->pmd) && !vmf->prealloc_pte) {
+ 		vmf->prealloc_pte = pte_alloc_one(vma->vm_mm);
+@@ -5997,10 +5999,14 @@ vm_fault_t finish_fault(struct vm_fault *vmf)
+ 				return ret;
+ 		}
  
- 	if (!pmdp) {
-+		unsigned int flags;
-+
-+		/* Folio is locked, so avoid deadlock against concurrent reclaim */
-+		flags = memalloc_nofs_save();
- 		pgdp = pgd_offset(mm, addr);
- 		p4dp = p4d_alloc(mm, pgdp, addr);
--		if (!p4dp)
--			return SCAN_FAIL;
--		pudp = pud_alloc(mm, p4dp, addr);
--		if (!pudp)
--			return SCAN_FAIL;
--		pmdp = pmd_alloc(mm, pudp, addr);
-+		pudp = p4dp ? pud_alloc(mm, p4dp, addr) : NULL;
-+		pmdp = pudp ? pmd_alloc(mm, pudp, addr) : NULL;
-+		memalloc_nofs_restore(flags);
- 		if (!pmdp)
- 			return SCAN_FAIL;
+-		if (vmf->prealloc_pte)
+-			pmd_install(vma->vm_mm, vmf->pmd, &vmf->prealloc_pte);
+-		else if (unlikely(pte_alloc(vma->vm_mm, vmf->pmd)))
+-			return VM_FAULT_OOM;
++		/*
++		 * Page table retraction can happen after we decided there was
++		 * no need to prealloc and the folio is locked, so to avoid
++		 * deadlock against concurrent reclaim, just retry the fault.
++		 */
++		if (!vmf->prealloc_pte)
++			return VM_FAULT_NOPAGE;
++		pmd_install(vma->vm_mm, vmf->pmd, &vmf->prealloc_pte);
  	}
+ 
+ 	nr_pages = folio_nr_pages(folio);
 -- 
 2.56.1
 
