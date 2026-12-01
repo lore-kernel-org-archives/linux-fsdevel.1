@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130092;
-	b=XcX6LRAiUlyIYSJS94N3xcGEB1k8EwPqSkvVlVUFoOpOI61mvLT8+V/SMhyxLq1UO7n0
-	 xqVdHQ8CKFQ11DodFGyoOUPEkRV3c5B3LzwaJebqEAM5AF+IIoCh5LeHHN5Nitiz/jerY
-	 RCxz+6EvVWF7AgIRVIBLbxQHfMgeN9JZTw854LRniAj2qz6LtutKfiep9P4kkNOF7P2Ba
-	 7JDgFtFqEelkUcakWHfwSd9A5ejIvpTtTL7Kbqkpw25MStaiN2DSPYpEWI2stcLyqhDgg
-	 AxpYd7bMvgFrrU7T9JpQnRctiU4Dhi8v8iq1Vwq+AO9+hHhNUVJHOlUl1DhEfYtCarA==
+	t=1796130281;
+	b=wKfmL0ZcqShgxAZG70nLjNd/HluO2P6K/I5UsqCvBIWqCyZ4Paw89VAL4AJH8uV91hWK
+	 x3pn6dM+5u+OJnIBLZUL47C2Rd7OGMT5owg36TqCzSazTepxSLSz1pQ2/ImBYwes9b231
+	 EY603T/FJCTpUwwIM0LpZoQ5FRz5SK2MVFPxwVgSuFV5AqG9H4F3hNeyBJRBxMTMRMYI/
+	 hM9xOnRg5lk+/EPE8AnhcCObl7g3GvAJuDu3vw0O64y7j9EaaGSnrdwvpawyfruV2qW7i
+	 NU5G6ui3u0AHXP+I9gyuuJt3nfD/NTTycobJNh7VD5s6Gt+WVLea12g9c4CjeI25TuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130281;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=7WP4cSzSKiQUrIWuHBDAMP/Aa2KB8RsIz3XT2gZMiDg=;
-	b=aBmPwojff/AQRp9P3O0/4SQOYZ7HB+s9hkiiqH41Op3lcT3g/iCpGFCqwlcteqOX9bIU
-	 qUloMMnS4H2r6hlXoZCYQ3AXyIPu0dtEqxRWOPbCky/9+8jaxzM1SW8dL1ptHArLtM2pY
-	 sqXU2oCoPZZ6ANWvyfhsqAL+5FajQLR3v2tKiynrlLk9J4KieLenGVnQbjTjXSjEtGCb9
-	 sZ+elIz+lzWn0ipvt59GsnyT0X4075qUWPpoo/nq6o8FJnm32Lsp2L5no5T3KYwpII8qH
-	 etvCcvZxduUCZOPk1eR5+7F9lWxFfzPyD4wnCMrAE0guDq7vQZr1egiG9JSqvMC+GIA==
+	bh=a8brNt6J592fQxJL66jhX/99kb7xszgRG7OdDtO6vvk=;
+	b=r8SKC9i6Ss+y1Or3r7ina03U9r4E7r4N//7aa9Sn5CYPOJw/x0gFCtQJ0SKPbNxcxuE1
+	 nELukI2KI2r+G9vJRzHvuQGPpTpwCkrForXcUAov94fXv7DZzrmriQ0jTTGc6SnwMHhx6
+	 f2f8VmC7sJVdbbYh6Ij4HXVFVKtMAgD1vsEPpLgrZvkilqJw/ZFuIv0aOPaXmCStduGvW
+	 P8gjO5tX9IuE/LYgWzs6T4ba2lKnR3jbC7hHxpMOn8VRR4wM3GWICJg0ZMGlGp5iJPtqx
+	 HkItyMdi3l0PxouYXM+l6lGNGe7hVhoGRB0avzVwN0nmzzFN0+Ws8YJAP4R7XzUMt0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n2xXfo/b";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y4m7ODKr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8686E606A31A;
-	Tue,  1 Dec 2026 13:01:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C761606A320;
+	Tue,  1 Dec 2026 13:04:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2xXfo/b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CD031F000C1;
-	Tue,  1 Dec 2026 13:01:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y4m7ODKr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9CCD1F00919;
+	Tue,  1 Dec 2026 13:04:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796130092;
-	bh=7WP4cSzSKiQUrIWuHBDAMP/Aa2KB8RsIz3XT2gZMiDg=;
+	s=k20260515; t=1796130281;
+	bh=a8brNt6J592fQxJL66jhX/99kb7xszgRG7OdDtO6vvk=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=n2xXfo/bGo9FdRyCBFzLzo1rx1EYkRbXdDf59wicaX4uTkX7qTXzsWEBgrG8ntnUy
-	 71EN19QvC2/Ny9XjWuyKn3MiyE9je5lIuxePvBVux07OF6hFjcRtEsfuRnOlIp0CNC
-	 h9sd8heVlgsBl6YjhiGfJdHZvL0GMQQiHtXs5QFfAQSm88d4vKr054aJkBUIlt0XjA
-	 XavV7zYR0iF38wbdSKjbwGFNnYsgQ6rHzcl1Q7sR2I0hjyWUHejUcAJSk4KUFbeFx7
-	 smGy5/Rckl2HOdlqyePT1SBeEH86MMS9hUDVd1JFotHeas1FnyF0c4wZgGxpYuEgnW
-	 LK8alIv6Jfeow==
+	b=Y4m7ODKrmY1pY9l4qlpMy6jomi84jLtKrJGl5Vbjj2NJg5QY0amVWMDcU4lHSrcPs
+	 SV5QUdm/HL7p85Y0pjwilDe5thI7TNQL9GpnmOPGbpnYEZtTJaVjj73HXL4Ew4YGf6
+	 9WLdQKvoUKqEX4rirRsuhuvvo9hxZ3Biqgc7WxOFRuZa4//sgVeP1bKrWWntXLmGml
+	 5Nzod2sHGf6sLtQN7vPc3TTTcKGC+Zm8how8p8ifQX3ytp0mA1wqU1SYNkql07qJ8i
+	 NbWtoP7az7/ByXiuurD7gQ84Ah5W+qLcjUO/gcifPWm/z6Zj/5OJSGSj/iP54F4+Fi
+	 00O0C7pI5QruQ==
 From: Christian Brauner <brauner@kernel.org>
-To: John Johansen <john.johansen@canonical.com>, 
- Georgia Garcia <georgia.garcia@canonical.com>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, 
- Shi Lecun <shilc2025@mail.sustech.edu.cn>
-Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
- "Serge E. Hallyn" <serge@hallyn.com>, 
- Seth Arnold <seth.arnold@canonical.com>, Jeff Layton <jlayton@kernel.org>, 
- Chuck Lever <cel@kernel.org>, Alexander Aring <alex.aring@gmail.com>, 
- Jan Kara <jack@suse.cz>, apparmor@lists.ubuntu.com, 
- linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Fengwei Zhang <zhangfw@sustech.edu.cn>, 
- Josef Bacik <josef@toxicpanda.com>
-In-Reply-To: <54EBCABD3ACBF0A5+9d780112081161e2f99fe501c2c38f1614a68a42.1795434950.git.shilc2025@mail.sustech.edu.cn>
-References: <54EBCABD3ACBF0A5+9d780112081161e2f99fe501c2c38f1614a68a42.1795434950.git.shilc2025@mail.sustech.edu.cn>
-Subject: Re: [PATCH v2 1/2] fcntl: recheck signal permissions before
- falling back to SIGIO
-Message-Id: <20261201-sumpf-einchecken-bankdaten-cdd126a2422f@brauner>
-Date: Tue, 01 Dec 2026 14:01:25 +0100
+To: Jens Axboe <axboe@kernel.dk>, Hannes Reinecke <hare@suse.de>, 
+ Pankaj Raghav <p.raghav@samsung.com>, 
+ Johannes Thumshirn <johannes.thumshirn@wdc.com>, 
+ Breno Leitao <leitao@debian.org>
+Cc: Luis Chamberlain <mcgrof@kernel.org>, 
+ Christoph Hellwig <hch@infradead.org>, linux-xfs@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ kernel-team@meta.com
+In-Reply-To: <20261120-iomap-bdev-isize-v2-1-f25cc668fbc1@debian.org>
+References: <20261120-iomap-bdev-isize-v2-1-f25cc668fbc1@debian.org>
+Subject: Re: [PATCH v2] iomap: don't update i_size of block devices on
+ buffered write
+Message-Id: <20261201-zugefallen-dreikampf-aphorismen-256d675170b7@brauner>
+Date: Tue, 01 Dec 2026 14:04:36 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -72,21 +68,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-04696
 
-On Mon, 23 Nov 2026 20:13:38 +0800, Shi Lecun wrote:
-> F_SETSIG allows a file owner to request a signal other than SIGIO.
-> send_sigio_to_task() checks permission for the configured signal, but
-> if queuing fails, it falls back to SIGIO without checking permission
-> for the fallback. An LSM can grant different permissions for the two
-> signals.
+On Fri, 20 Nov 2026 12:24:39 -0800, Breno Leitao wrote:
+> We are seeing this warning on an arm64 linux-next host while the ublk
+> selftests run (stress_01 deletes the ublk disks under fio buffered
+> writes):
 > 
-> Recheck permission before falling back from a different signal to
-> SIGIO. Keep the existing behavior when SIGIO itself has already been
-> checked.
+>   WARNING: mm/truncate.c:902 at pagecache_isize_extended+0x37c/0x490, CPU#40: iou-wrk-3496756/3497370
+>   Call trace:
+>    pagecache_isize_extended+0x37c/0x490 (P)
+>    iomap_file_buffered_write+0x38c/0x5d0
+>    blkdev_buffered_write+0xcc/0x138
+>    blkdev_write_iter+0x32c/0x4e0
+>    io_write+0x77c/0xff8
 > 
 > [...]
 
-Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.misc branch should appear in linux-next soon.
+Applied to the vfs.fixes branch of the vfs/vfs.git tree.
+Patches in the vfs.fixes branch should appear in linux-next soon.
 
 Please report any outstanding bugs that were missed during review in a
 new review to the original patch series allowing us to drop it.
@@ -98,10 +96,8 @@ Note that commit hashes shown below are subject to change due to rebase,
 trailer updates or similar. If in doubt, please check the listed branch.
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.misc
+branch: vfs.fixes
 
-[1/2] fcntl: recheck signal permissions before falling back to SIGIO
-      https://git.kernel.org/vfs/vfs/c/4e330af637fa
-[2/2] apparmor: mediate file-generated signals
-      https://git.kernel.org/vfs/vfs/c/3b7dbbe4a564
+[1/1] iomap: don't update i_size of block devices on buffered write
+      https://git.kernel.org/vfs/vfs/c/dfd4ce60416c
 
