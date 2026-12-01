@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122651;
-	b=olov4UdJZ9MqoUWON74rO+57C9yt/jvMMX3F632RPL0kCPPD7bbcItWh3t1z65h4egZM
-	 etPHDm9Q3uIZaLDbgYfhsP8i7GoBVitWukPuNcPwsPLDTwOO1ImxxuRuynD1o3XPoc6IB
-	 tp0SNe38Mvr31XO7yN/987p4aLjuoHXQiU2iZk4jpgsYbcYT4DhpCeb56QFdz95LwdRLl
-	 6ERcW5B6kcypVp3asRsTv9L/JQkPCydbvsfCFItDoCHWLq6zo2dMzFEx/Sw30TM/xAGfI
-	 vE0CS7ODNVxlsHWpDPCDYYIgt5JMPc9cEHUyOqUxn22mxj7CfaVATWtu+t95aEdS3lw==
+	t=1796122942;
+	b=YVI82PExh/togQ7fqN8nFGYhWAKaWCD3LBZqZ0Uv3hvIo1xsYvqsivAB3lmQeUdel9Kd
+	 NNl/uUfdciZ+U8zyTgQPTfjQvuWCZdRyRbVZ+cjcSYAS0PhQLW2bHpib3ZjD3FqqfXpu+
+	 CPgpGqWG5uojjDP3UGb5vE7FvV7fLxivwxuGhb9n6bRsDYGfLskZqCJl/rvGYGVFLwpfW
+	 ti8ThmR6pRcZoO0K3VDGfv5WH7YcXM2spnXLVvcT7W+iKknm+2+tcrulJONBPXnJ80Nvl
+	 UHYxudCIlOjP8XI1HkdtScViXcPJz5OqL1uX/lHrFAUZgho9tiCdgce9P3Tj6U/d1lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122651;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122942;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5Avv/oh1IURpEXF9VxrCrv1t1WcVOt7tLGWfpGa5VrY=;
-	b=DgcV4Cj/dGOV4uJRtEl0JPwlnoV5OeaiVoSni+ltXO9t34mbOgDJ6W00aLLyL2V6IY5j
-	 L1VDYHRgi9O2tzEOJXWyN3c/Ity7pp7KMpfYKs2Ri4Q/CpnZh7ecgNoaVSTx2yxTLQkWD
-	 z513UShCBBA57T9XicPtnxNBIxRzChk88xAWtp5bWSFEOj+yjoHniIhW9KGlElD96oHYn
-	 YkI5xQNiMeJZVXYHyllLr9o0CWDv/fNwaeZh7uQRUX4ASVXEBJ7l0zckfEbNECG5awiU0
-	 61s7Ri9jieYmMtXuE9pcdb/OqOerVuFbZtykoQ18sDvPPcJeqQHLyAjkM/0GOZ6E9/Q==
+	bh=P68hXHrB6yAgSprxa71GSSccTC0waULKha4pRKfHwhA=;
+	b=aLe6xLeohutI6qQHFz/KCQMvw3yYI+8BBFWtCNx3b0xj1Kz6JkHBT+OrlG3YhO66S9K4
+	 XjnWP3p+JF7NaSuI6QDsdAOiaVq8LRKXPu1KmHSjDPbci6gYRqUQRIhPAHC6l6RvK4SMW
+	 /5IrY9hipXDZn3Q89qpHRWOyJs71CqIsGE3U+6gN7+Q/rrfF9OBaW5EnKYCCgr0gRSLCH
+	 p2zvyQZsn8D1LVRJWSGH701w4KPR8LcyHINktkxH+TISfzmyJlJ1C66DL21Bb0fUyikFJ
+	 f2+pcrjn+uLc7ZZLmrh2RM9vxhfGsYZ/XPVo6kPAQJ77QsXEe9CgJCtqNUcb2r26Vsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eq95jnRp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f/iQo52Z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CAD9606A33A;
-	Tue,  1 Dec 2026 10:57:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B395B606A327;
+	Tue,  1 Dec 2026 11:02:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eq95jnRp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 953DF1F00898;
-	Tue,  1 Dec 2026 10:57:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f/iQo52Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 793971F0089F;
+	Tue,  1 Dec 2026 11:02:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122650;
-	bh=5Avv/oh1IURpEXF9VxrCrv1t1WcVOt7tLGWfpGa5VrY=;
+	s=k20260515; t=1796122942;
+	bh=P68hXHrB6yAgSprxa71GSSccTC0waULKha4pRKfHwhA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Eq95jnRpAAjmPDdDNC5R1idKl/afmzxD0qwWIgvyLAR6phJKe//x3ApS+RTnX1+Kw
-	 QAyFpiBmZi9Mz25N8jbLMMBSPgF4hfDyTCS4e2oxxnOfVwQPJK9gqKmy9GC9cMu4UA
-	 KT2ZsSsv7bZ88HQ7zrHbPu/7pe01+H+QB309+Q63BACw9hRzIc8gxxPqF88gOQf3fj
-	 Ac75wylRM1HLxl8Pgi08W5qxfQV5N6xMojsST+gR2fMln3W3ww4RzrMe4hKt3vkUeO
-	 EphPHLj7NK1834VhY31oIyRPWT52XB7f67XAgEZI+R5a0P794u012mFZN718VQTHbf
-	 3Zmo1ep+YH36w==
-Date: Tue, 1 Dec 2026 11:57:26 +0100
+	b=f/iQo52ZTj5xnADBnh+6HzN50RWe/at7EclHWbybm9klNJMFfREifEFFgx8F0aUla
+	 0VeVMi5qNBnmh/S+6kxuZ1a6HtrEJFUQ4AGgsdsiFIdFKUQ2DVjU0c9swoQw2NVxuk
+	 bLxmnB6SN9GHFb9leMPr1ieUs9jNmQJQ5PNK0pBktpnw7FPyKNgyI9H1IWJcFd6NYM
+	 tcvZX/th2FI7rheXW+ZpbqL+wlreonNFgd1jZ6kJGwhmmFnd2M+MKlSIBkenzMVhx/
+	 eSPJpPUsOXl1TyiX2Qg5Cd6qIEAkHeT/IMCY8QHoaVH/XyEwbc/+HQckoq5EGhQFMp
+	 VNJMWTmMpTj6g==
+Date: Tue, 1 Dec 2026 12:02:18 +0100
 From: Christian Brauner <brauner@kernel.org>
-To: Abhishek Khade <abhishekkhade69@gmail.com>, bpf@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org
-Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, 
-	viro@zeniv.linux.org.uk, jack@suse.cz, linux-kernel@vger.kernel.org
-Subject: Re: [RFC] bpf: Is an open-coded bpf_iter_mount kfunc wanted?
-Message-ID: <20261201-datteln-umbesetzen-rundlich-4291926d5a8f@brauner>
-References: <CANspbQrVUG8h5ZWBW6croG=+VnDoseeJvPwid=gYazA4aKRjOQ@mail.gmail.com>
+To: Alejandro Colomar <alx+linux-man@kernel.org>
+Cc: Niklas =?utf-8?Q?Hamb=C3=BCchen?= <mail@nh2.me>, 
+	linux-man@vger.kernel.org, linux-api@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>
+Subject: Re: man 2 unshare: UNSHARE_EMPTY_MNTNS
+Message-ID: <20261201-mehrweg-seeufer-kureinrichtung-5ddf3fd1111e@brauner>
+References: <64fb02fd-0ffa-4311-bf21-a3211e9d599e@nh2.me>
+ <av-DinDzrAeN_1mU@devuan>
+ <20261127-rundlich-geldkassette-farbaufnahme-62856c08c80b@brauner>
+ <awl-h1Kdc61JccWC@devuan>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -59,21 +62,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CANspbQrVUG8h5ZWBW6croG=+VnDoseeJvPwid=gYazA4aKRjOQ@mail.gmail.com>
+In-Reply-To: <awl-h1Kdc61JccWC@devuan>
 
-On Fri, Nov 27, 2026 at 03:43:32PM +0530, Abhishek Khade wrote:
-> If an open-coded sleepable iterator (taking namespace_sem during step
-> lookup and returning a trusted struct vfsmount * or struct path) would
-> be useful for BPF LSM / tracing use cases, I would be happy to work on
-> an RFC patch and selftests. If bpf_probe_read_kernel() or userspace
-> listmount() is preferred instead, please let me know.
+On Fri, Nov 27, 2026 at 02:08:04PM +0100, Alejandro Colomar wrote:
+> Would it make sense to create new UNSHARE_* flags for all the existing
+> CLONE_* flags that make sense in unshare(2)?  That would avoid some
+> possible confusion.
 
-It's not something I'm willing to entertain just yet. Either the
-iterator holds namespace_sem across steps and a BPF program gets to sit
-on a global mount lock for as long as it likes, or it drops the lock
-between steps and then there's no stable position in the tree and the
-mounts you hand out can go away under you.
+Sounds ok albeit a bit silly since they're just aliases for the same
+bits but it makes unshare(2) read consistently.
 
-Walking the mounts of a mount namespace is what listmount() and
-statmount() are for. They give stable mount ids and it's possible to
-resume from any of them.
+-- 
