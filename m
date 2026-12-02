@@ -1,87 +1,136 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171287;
-	b=DRIhY2+0Yalv5gnSttZSOVd7w3X4POOTfCTv6S2D+OgOfC6eKXU6fqjIpYWMPUumbck1
-	 1PNLrdNUWLLxhEumnJuBtA8ENtNpxZWEMu5OhH0H/du5mlqpMQAjFcEjF66p0x7W9LsDJ
-	 ndtpxTYVzOJ2bSzBW+3olMioYQuBr2480HoTsibJOnn+pXVXTjfPQl9Pl/xDfzlnG5oHO
-	 6VmbcHzVbJSThlTBElj1fvmdysbJT2KvXzlmRulkxmt8t4+NNXtj93qht4h9P+0h9o1XZ
-	 ztlhHtDS1niOzKY1NiDTWMXukWEtwrzASCorG4yXDWknFIeoytKl4+AaFXyzLJGrVWQ==
+	t=1796171882;
+	b=EK072HU335w7sZG3G7pW6XGjzP8jopdQnv0ippODHIFMMwbAXhJ8nta0jNGHQlHCgXas
+	 pZDssViWsWWgMMDtaUaty83vHGfOP8jZpreiuc+BF8fG2CvQMjOSaJzbTvPh0gSe0SyVW
+	 +atwTv35Fgc/sK4PGXgC8YzKw98+bwMvrNhehmmzDajZnWJzvbwHmkZYcg4mb1suKGxGq
+	 ZXgzVhoQJ2eGtLRXnu1BP6McuZZpTuQpstphxUN5zhpc74iMC9dzJShuW6tTSwZafN0mc
+	 ZdEyUZbYEs8IYqkENGpC0XbAHw90b+05X2rgG2e1Nxl/85fhtxoTo50VupcA38BdV0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171287;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=EBy4YVeiBS3nQ5gaiqi5Nqd9guXfffKr9fIIBgOcYww=;
-	b=jEteeWVIOMPS/2KN9wBPj+6JDfq1sZ+sCTLynKthPoM2uQHe4jneJtunqv3lQMoLlzQB
-	 ISmHxEjWZ+eP+7j0JkCvnhScJ/QcA9YigyAGmagWDImGfsvALaszLtNJ+6tszKXROjLAM
-	 vJ0k98mebhr0q0e22pH9H1pzM3PVymDnyq3N/Pt6HfBA2AbwYRBRWi89ufRYL/moLrTNW
-	 T7gTM5p81oHOxitFnnWIj5uSd3egKwIkWrhznJ6CbS3wKXEyQHCxWzVawDrq1IHKRQAai
-	 PFNaXOevBHi5GPOYA7sECt3AoXTOHnblKLdbJypF4Cur7GuVf1jOhU3By40ZwTfVx3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171882;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=vPb4gTPoBIBjnrXcd1tX+v8Fx9vD9KB5g44sWXnfp2Y=;
+	b=JN+UPxKyHtC7yhVd63huMJ6KBbVaQ2roCaNJ8dHohXBEMcHjOfx4WyR6xcKJDcGGsRhf
+	 j5qVmHgjvuOF5f6lglF09Bn32AMo+Gd30t72ST6Juy8E4C8KEAiPBTGxg5UCuqFXsOEBA
+	 4qsmOx+wfugLXwbIhnh5sirVyovpRUVDtoRg8keN4qDauZtzUstUR/ORWvY1WIx7am3dL
+	 D0um8fkcXRYVV/Y3uFwzeQR8Xgd7FHFyQQKC+K5FZorGw5djdIT/I+SwPII8lAE1c+XxM
+	 W9h7/i2IcpJVs4QRtlkPdhj20pVfqDMoMugcZIyb3C5xNJ+hxA8ZuuE/gxx9UwTTIJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gn14Rtkt;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="JDfz6/Ly";
+	arc=none smtp.remote-ip=209.85.128.177
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C9C606A327;
-	Wed,  2 Dec 2026 00:28:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35C9C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B53AC606A320
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 00:38:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B53AC606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gn14Rtkt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796171286;
-	bh=EBy4YVeiBS3nQ5gaiqi5Nqd9guXfffKr9fIIBgOcYww=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=gn14Rtktzdcp/Mii7/lA64IUb46KARvaJZ4562pX5n0eo1YRLoj1nO7kuHRwo3xTz
-	 hDDy1Cqophuq7ZCpeLTTR57d8a+wopVfAc7371JtYjBMWhxo70/pB8juIG4fbriRSg
-	 EpUtIBF2LRjmy1qlhtNQc1z7f+6Ou7HmaOnY3qIGesqejiX7GN4szhxlg/D+phyr7a
-	 /+/PtE+XZy1UhCvKmxPqNsWNbg5mtO1zVX19lzJihnUoa2RcZCnAsdvRFIMCydmT1O
-	 yCsRFSXPYNWaiWkfvCN2xhXGHTkAJsIfMIjt/6Y8vb5aqUK48A/CyTQ8dqY3dd9E6f
-	 hXvXv/KOkkF1Q==
-Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfJWV0HD5zYkJ;
-	Tue, 01 Dec 2026 19:28:06 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: tglx@kernel.org,
-	peterz@infradead.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	mingo@redhat.com,
-	juri.lelli@redhat.com,
-	vincent.guittot@linaro.org,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	paulmck@kernel.org,
-	boqun@kernel.org,
-	shuah@kernel.org,
-	kees@kernel.org,
-	viro@zeniv.linux.org.uk,
-	brauner@kernel.org,
-	jack@suse.cz,
-	oleg@redhat.com,
-	bestswngs@gmail.com,
-	xmei5@asu.edu,
-	xujiakai24@mails.ucas.ac.cn,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	kmehltretter@gmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH v2 02/13] sched/mmcid: Add the allowed CPUs of each joining task to the mm
-Date: Tue,  1 Dec 2026 19:27:50 -0500
-Message-ID: <2028d140af6c087af493dc576315e0c1d5904936.1796169827.git.mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
-References: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JDfz6/Ly
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b5981c4834so47930037b3.2
+        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 16:38:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796171879; x=1796776679; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vPb4gTPoBIBjnrXcd1tX+v8Fx9vD9KB5g44sWXnfp2Y=;
+        b=JDfz6/LyYqsuRCoH/R2fZmZkZDv8Z7xNFK0Fdh1aCNJUyuxYFBC99HKcg7lgwTyR0P
+         T8qB+V/zzCSKXCNmUXbME7ghdXmCAOFCZHke6jlQpKBP2kGUyA7DaeWsLUduCQvpzp3j
+         LV3/jQEg9FT0nLT83cnPHcd3E7TZlKxoY5TxJUj3MlXkohKgyQIYlD5FA1dbYUJSpy+D
+         riUBMZF+PfPMg/ezjtGR/tdjbJoOdwW0J4Bd5U5OyukMttX7zgymCtOiW58LeyuNby7c
+         dZZTDEuvebAuGDka2WETGYyxwK2wsNSHccDxeArEOVEk4qwdZ/qi3ioSSCJ6PpZ9UE3M
+         mffA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796171879; x=1796776679;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vPb4gTPoBIBjnrXcd1tX+v8Fx9vD9KB5g44sWXnfp2Y=;
+        b=FE2RBLFz2Va5E0NIwUK0xJbuTgBfAmIacNBBoQm85kZSGhB6yacKqanS6jrzRmIrhS
+         P+c+nlefjeLv7Qj1weMXJ5U/NpE72ngpstCV6TaaAIlih/QTyvSqHYmfJ3vJCjLC7iiP
+         8axtkoVgWc1LTJh+Huzr9LtYRndG/N8iyg/Fqh2i4R0rkPOKszg4bHAaeoUrQJCzmN+h
+         i9FusweDEI+kDJzdkjvLzjiD5kUzv7NSEyvOnEXht2r2QT/7D/+HlkHIUF9bFrUeuCi2
+         iNobEfCGfj3Qa15a6K49ZeP6u4nNLrA6bP5egZTl2Q+rt8L6/ObLra23G/u9rtwAi6/V
+         LMkA==
+X-Forwarded-Encrypted: i=1; AL+hErFB2jKahtYqGOwb1ofk90AzpMzD1LdtTke2keiSx/YpdOBtLtnCLS/EqlhQccmBfD9sj+YgGh0vDZX37bv+@vger.kernel.org
+X-Gm-Message-State: APuU4Z8TZPAuLJVGs23B/9cFSv98qkMsSKB0c7kG7O9tU0NORl2i+Y/b
+	Jc13wKe9WZfPbn7bwjNzM5Xpn+tL77hKKhlxiSeL/nahRy7Zhg/0Itjiqi/EGZaUGBCB7ED/cP2
+	Hx+CadIY=
+X-Gm-Gg: AZFdTZcZ3ehN7Nme9hWUHU5FTIUtrgW+FLgHFTeGvQeN0ZnLk6DJZxpUaykSAeUgGsR
+	GkV7PH3yow3/nfTjkYbr72463q5uBUNVuLVPQKj40igMXlwOV92q3DwGiBHkWpM4Oi7RUWGIzCI
+	OuHJ61HgEIdQTc/en1R1muuTvHGKlH5bE1Ij9lpCohJDXvnpNwf82qAeZYIPXNCJXHsX15mZ/x0
+	lWF40p+06lB2GEaP5DdelRdbZEDgkZXJ+/ea+Wly9bzHOJXcjQol++NabCPR2hcnHLHiMMVLeqa
+	lONPq2lMsozu48B8FoiznZohMlx8LqsjA3uGIjUAHyW0VdyrLkIlxZl9RYADQL0dP04cmSe0IFd
+	z0jvEuG4LBZ/6N4vLNtyX3IShAPtqrcnJxRYtKGR41ZFrwFCuyyydl84eunqtqeSh55R9QyyqXw
+	ydqqWY4n3k3k74ehVE+pkyih7a7XdhU6v2C8WU165+TAVWdpkdF1D8tQ9sh7RX+HkFTV93kNoI4
+	CCthnn65HztW0VS2nBd3XMJur+dNwssqG6HJxwThn1QYX5eoLfd4jz1zK6fhZYHDh2PfxtBGKso
+	sL0kmo9aHzR6RGF7uv3bw1pG/1Qbyv4db2KiVPF82D/v1VeDGC9j27UnlmztQy1gkSXx560eCAj
+	pQj3ISlGhJhVVGRy1J/8JXWNiiF5fdwQEv7v0bV10ZXyNwGh8G7v5QDtjQRp2VQ+YesaCgA==
+X-Received: by 2002:a05:690c:74c4:b0:8b4:cc58:78da with SMTP id 00721157ae682-8b52046bffamr161374457b3.24.1796171879398;
+        Tue, 01 Dec 2026 16:37:59 -0800 (PST)
+Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:f726:86c4:c7ef:c27])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5203325adsm151749407b3.37.2026.12.01.16.37.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 16:37:58 -0800 (PST)
+Message-ID: <4d40982a598dff9bc50fccbaee34a313fb896fb0.camel@dubeyko.com>
+Subject: Re: [PATCH v3] hfsplus: reorder complete combining runs for dentry
+ keys
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Shawn Shao <shawnq1@163.com>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li
+	 <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 16:37:57 -0800
+In-Reply-To: <179613469562.187341.17619275012718061046.1796134695.7-1-shawnq1@163.com>
+References: <20261126160720.3007837-1-shawnq1@163.com>
+		<20261130074816.2537284-1-shawnq1@163.com>
+		<16d041e4b01dc83a82168696742c731710f4db69.camel@dubeyko.com>
+	 <179613469562.187341.17619275012718061046.1796134695.7-1-shawnq1@163.com>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=mQINBGgaTLYBEADaJc/WqWTeunGetXyyGJ5Za7b23M/ozuDCWCp+yWUa2GqQKH40dxRIR
+ zshgOmAue7t9RQJU9lxZ4ZHWbi1Hzz85+0omefEdAKFmxTO6+CYV0g/sapU0wPJws3sC2Pbda9/eJ
+ ZcvScAX2n/PlhpTnzJKf3JkHh3nM1ACO3jzSe2/muSQJvqMLG2D71ccekr1RyUh8V+OZdrPtfkDam
+ V6GOT6IvyE+d+55fzmo20nJKecvbyvdikWwZvjjCENsG9qOf3TcCJ9DDYwjyYe1To8b+mQM9nHcxp
+ jUsUuH074BhISFwt99/htZdSgp4csiGeXr8f9BEotRB6+kjMBHaiJ6B7BIlDmlffyR4f3oR/5hxgy
+ dvIxMocqyc03xVyM6tA4ZrshKkwDgZIFEKkx37ec22ZJczNwGywKQW2TGXUTZVbdooiG4tXbRBLxe
+ ga/NTZ52ZdEkSxAUGw/l0y0InTtdDIWvfUT+WXtQcEPRBE6HHhoeFehLzWL/o7w5Hog+0hXhNjqte
+ fzKpI2fWmYzoIb6ueNmE/8sP9fWXo6Av9m8B5hRvF/hVWfEysr/2LSqN+xjt9NEbg8WNRMLy/Y0MS
+ p5fgf9pmGF78waFiBvgZIQNuQnHrM+0BmYOhR0JKoHjt7r5wLyNiKFc8b7xXndyCDYfniO3ljbr0j
+ tXWRGxx4to6FwARAQABtCpWaWFjaGVzbGF2IER1YmV5a28gPFNsYXZhLkR1YmV5a29AaWJtLmNvbT
+ 6JAlQEEwEKAD4WIQRVwwtrZ87KC0La2wQ5XNnC34RAdQUCaBpd7AIbAQUJA8JnAAULCQgHAgYVCgk
+ ICwIEFgIDAQIeAQIXgAAKCRA5XNnC34RAdYjFEACiWBEybMt1xjRbEgaZ3UP5i2bSwayDwYDvgWW5
+ EbRP7JcqOcZ2vkJwrK3gsqC3FKpjOPh7ecE0I4vrabH1Qobe2N8B2Y396z24mGnkTBbb16Uz3PC93
+ nFN1BA0wuOjlr1/oOTy5gBY563vybhnXPfSEUcXRd28jI7z8tRyzXh2tL8ZLdv1u4vQ8E0O7lVJ55
+ p9yGxbwgb5vXU4T2irqRKLxRvU80rZIXoEM7zLf5r7RaRxgwjTKdu6rYMUOfoyEQQZTD4Xg9YE/X8
+ pZzcbYFs4IlscyK6cXU0pjwr2ssjearOLLDJ7ygvfOiOuCZL+6zHRunLwq2JH/RmwuLVmWWSbgosZ
+ D6c5+wu6DxV15y7zZaR3NFPOR5ErpCFUorKzBO1nA4dwOAbNym9OGkhRgLAyxwpea0V0ZlStfp0kf
+ VaSZYo7PXd8Bbtyjali0niBjPpEVZdgtVUpBlPr97jBYZ+L5GF3hd6WJFbEYgj+5Af7CUjbX9DHwe
+ GQ/tdXWRnJHRzorxzjOS3003ddRnPtQDDN3Z/XzdAZwQAs0RqqXrTeeJrLppFUbAP+HZTyOLVJcAA
+ lVQROoq8PbM3ZKIaOygjj6Yw0emJi1D9OsN2UKjoe4W185vamFWX4Ba41jmCPrYJWAWHfAMjjkInI
+ Pg7RLGs8FiwxfcpkILP0YbVWHiNAabQmVmlhY2hlc2xhdiBEdWJleWtvIDxzbGF2YUBkdWJleWtvL
+ mNvbT6JAlcEEwEKAEECGwEFCQPCZwAFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AWIQRVwwtrZ87KC0
+ La2wQ5XNnC34RAdQUCaBpeTwIZAQAKCRA5XNnC34RAdew7D/48vw8dfTLcVjp4j6qUH9rOuXp5A2b
+ jCEPeI0oOwRdqkyiGzUfUprHM48owvvye5u1mUZnKp8BWDDsjX4ddmhdloY0+6ecRAG73xlWMFKVK
+ 4P5XGnHU9A2JOtRhnOWQfPTgFhy69BSYyOeG3e5J+xPyUUBeHajbMVPKnD10NMCx8Ux1D2bv8OWbv
+ 3DvpUNx9D46UhBmkwIfrQWBkr0OGD2AXFfPqo08c3jcJMOAEc2vBI08Fij9o1gHwP2suFaG0X6jUN
+ sy6KPOKg7TVMXtMzxNsKGyFxC1pG7lv+oaEBT6TJSVs/pm71ZrOezQANRzvBeXNUixWienTdAEG8a
+ x4uOf3EF5WvYUhDiY8XBJyRv2ZnKJmBxZ3jPStadSuh3Bmo4mNgRVpFXrfb7h8oJC1l1WGdJa9aWi
+ xUedku0/nH+nZMTqrtWYkXoLxaMswVM5S4f3pYKd7VlHxtlZiQ95RqQd5uWYcEN6xaSvAO3Cs4Co8
+ D6etTHtKPcx1+d0x6BvkBvqNJ5yCiuzPPnKE6E0ss52KKvQt3injPyfe8ffofbW4s2nlEL1s0DoBv
+ JslCebuQ6+Orb/Sl6zictIsv3XMq3jGFeZcDg2hXzngOC255+b0Z/To7jINTxYQot8jCOJQOLplxc
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -91,226 +140,330 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-max_cids, the CID range of an mm, depends on the number of CPUs its
-tasks may run on. The mm keeps the union of the allowed CPUs of its
-tasks. This set only grows. mm_init_cid() copies the allowed CPUs of
-one task into a new mm. A task becomes a user of the mm when it joins
-it in sched_mm_cid_fork(). Later affinity changes reach the mm through
-mm_update_cpus_allowed(). Since
-commit b0c3d51b54f8 ("sched/mmcid: Provide precomputed maximal value"),
-it does nothing for an mm with no user.
+On Tue, 2026-12-01 at 14:18 +0000, Shawn Shao wrote:
+> Hello,
+>=20
+> Thanks for asking for a clearer explanation. HFSPLUS_MAX_STRLEN is
 
-So a change made between the copy and the join is lost. In this
-sequence, task C runs on CPU 0 only and calls execve(). Its parent P
-widens the affinity of C to CPUs 0-63:
+Please, send it as formal patch.
 
-  P (parent)                             C (in execve())
-                                         exec_mmap()
-                                           tsk->mm = new mm
-                                           mm_init_cid(new mm, C)
-                                             allowed CPUs of mm = 0
-                                             nr_cpus_allowed = 1
-  sched_setaffinity(C, CPUs 0-63)
-    set_cpus_allowed_common()
-      C->cpus_mask = CPUs 0-63
-      mm_update_cpus_allowed(new mm)
-        mm_cid.users == 0: return
-                                         sched_mm_cid_after_execve()
-                                           sched_mm_cid_fork()
-                                             mm_cid.users = 1
-                                             nr_cpus_allowed stays 1
+> the
+> maximum number of UTF-16 code units in an HFS+ catalog name. The
+> catalog
+> conversion decomposes and canonically reorders names within this
+> bound.
+> Dentry hashing and comparison must use the same ordering for every
+> name
+> that the catalog conversion accepts.
+>=20
+> The iterator's 32-unit limit splits a longer combining run. If a
+> later
+> mark has a lower combining class than marks in the earlier chunk, it
+> cannot be moved before those marks. Two spellings that convert to the
+> same catalog key can then get different dentry hashes or compare
+> unequal.
+> Using HFSPLUS_MAX_STRLEN lets the iterator reorder any run within the
+> accepted catalog-name limit; it does not increase that limit.
 
-max_cids and pcpu_thrs of the new mm then derive from one allowed CPU.
-So the mm switches to per CPU mode as soon as it has two threads. It
-switches back only below pcpu_thrs users, which is 1, so it stays in
-per CPU mode. There, each CPU keeps the CID it took. The CIDs stay
-below the number of possible CPUs, but they are no longer compact.
-Per-CID data in user space then spreads over more memory. In testing on
-a 64-CPU guest, C ran one thread per CPU, then stopped all but two.
-They read mm_cid 1 and 63, instead of values below 2.
+OK. I think that bug takes place. But I cannot accept the fix.
 
-A fork() child has the same window, between dup_mm() and
-sched_mm_cid_fork(). clone3() with CLONE_INTO_CGROUP into a cpuset with
-more CPUs hits it: cpuset_fork() changes the affinity of the child
-there. In testing on tip sched/urgent, a process in a cpuset of two
-CPUs created a child this way, into a cpuset of all CPUs. The child ran
-one thread per CPU, then stopped all but two. In 43 of 80 attempts on
-guests with 4 to 64 CPUs, one of the two read an mm_cid of 2 or more.
-A child created by a parent already in the cpuset of all CPUs never
-did.
+The run[] grows from 64 to 510 bytes per iterator.
+hfsplus_compare_dentry() keeps two iterators (it1, it2) on its stack,
+so it needs about 1.1 KB. It runs as ->d_compare in RCU path walk,
+often deep in the call stack.
 
-Fix this by starting a new mm with no allowed CPUs. Each task adds its
-own in sched_mm_cid_add_user() when it joins. The new mm of execve()
-comes from mm_alloc(), which already calls mm_init_cid(). So
-exec_mmap() no longer calls it.
+Canonical reordering is a stable sort by combining class. A long run
+can be produced in order without buffering it: remember where the run
+starts in the input, then for each class present, in ascending order,
+rescan the run and emit the marks of that class. That uses constant
+memory and only costs anything for these pathological runs. A simpler
+alternative: keep the 32-unit fast path and, when a run overflows,
+decompose the whole name in a slow path. It has to work without
+sleeping in RCU walk; on failure it can return -ECHILD from a non-RCU
+context, or the reorder can be bounded some other way.
 
-When the join widens the mm in per CPU mode, it also recomputes
-pcpu_thrs, as mm_update_cpus_allowed() does. Otherwise a race leaves a
-stale threshold. An affinity change can store the new CPUs of a task
-just before the task joins. The join adds them to the mm. The update
-then finds nothing to add, and returns before its own recompute. The
-mm would stay in per CPU mode too long. A Spin model of the CID
-management found this race.
+Please, rework the patch.
 
-With this change, mm_cid_exec_affinity_test of this series passes on
-guests with 4 to 64 CPUs. In the clone3() test above, no attempt read
-an mm_cid of 2 or more, with this patch alone on tip sched/urgent.
+Thanks,
+Slava.
 
-"sched/mmcid: Serialize joins and exits with affinity changes by
-pi_lock" relies on this change. It no longer updates the mm of a task
-that has not joined yet, so the join must add the CPUs of the task.
-
-Fixes: b0c3d51b54f8 ("sched/mmcid: Provide precomputed maximal value")
-Suggested-by: Thomas Gleixner <tglx@kernel.org>
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
----
- fs/exec.c                |  1 -
- include/linux/mm_types.h |  5 ++--
- kernel/sched/core.c      | 52 ++++++++++++++++++++++++++++++----------
- 3 files changed, 42 insertions(+), 16 deletions(-)
-
-diff --git a/fs/exec.c b/fs/exec.c
-index d188f014871d..20dea1509726 100644
---- a/fs/exec.c
-+++ b/fs/exec.c
-@@ -892,7 +892,6 @@ static int exec_mmap(struct linux_binprm *bprm)
- 	tsk->active_mm = mm;
- 	tsk->mm = mm;
- 	sched_cache_exec_mmap(tsk, mm);
--	mm_init_cid(mm, tsk);
- 	exec_state = task_exec_state_replace(tsk, exec_state);
- 	/*
- 	 * This prevents preemption while active_mm is being loaded and
-diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
-index 1ed35d258d2e..dd2ecb900c45 100644
---- a/include/linux/mm_types.h
-+++ b/include/linux/mm_types.h
-@@ -1624,14 +1624,14 @@ static inline unsigned long *mm_cidmask(struct mm_struct *mm)
- 	return (unsigned long *)cid_bitmap;
- }
- 
--void mm_init_cid(struct mm_struct *mm, struct task_struct *p);
-+void mm_init_cid(struct mm_struct *mm);
- 
- static inline int mm_alloc_cid_noprof(struct mm_struct *mm, struct task_struct *p)
- {
- 	mm->mm_cid.pcpu = alloc_percpu_noprof(struct mm_cid_pcpu);
- 	if (!mm->mm_cid.pcpu)
- 		return -ENOMEM;
--	mm_init_cid(mm, p);
-+	mm_init_cid(mm);
- 	return 0;
- }
- # define mm_alloc_cid(...)	alloc_hooks(mm_alloc_cid_noprof(__VA_ARGS__))
-@@ -1651,7 +1651,6 @@ static inline unsigned int mm_cid_size(void)
- /* Use 2 * NR_CPUS as worse case for static allocation. */
- # define MM_CID_STATIC_SIZE	(2 * sizeof(cpumask_t))
- #else /* CONFIG_SCHED_MM_CID */
--static inline void mm_init_cid(struct mm_struct *mm, struct task_struct *p) { }
- static inline int mm_alloc_cid(struct mm_struct *mm, struct task_struct *p) { return 0; }
- static inline void mm_destroy_cid(struct mm_struct *mm) { }
- static inline unsigned int mm_cid_size(void)
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 3ad27670d67f..80239800c566 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -10889,26 +10889,45 @@ static bool mm_update_max_cids(struct mm_struct *mm)
- 	return true;
- }
- 
--static inline void mm_update_cpus_allowed(struct mm_struct *mm, const struct cpumask *affmsk)
-+/*
-+ * Add @affmsk to the allowed CPUs of @mm. Return true if the set grew.
-+ * Called from mm_update_cpus_allowed() on an affinity change, and from
-+ * sched_mm_cid_add_user() when a task joins the MM CID management.
-+ */
-+static inline bool __mm_update_cpus_allowed(struct mm_struct *mm, const struct cpumask *affmsk)
- {
--	struct cpumask *mm_allowed;
--	struct mm_mm_cid *mc;
-+	struct cpumask *mm_allowed = mm_cpus_allowed(mm);
-+	struct mm_mm_cid *mc = &mm->mm_cid;
- 	unsigned int weight;
- 
--	if (!mm || !READ_ONCE(mm->mm_cid.users))
--		return;
-+	lockdep_assert_held(&mc->lock);
-+
- 	/*
- 	 * mm::mm_cid::mm_cpus_allowed is the superset of each threads
- 	 * allowed CPUs mask which means it can only grow.
- 	 */
--	mc = &mm->mm_cid;
--	guard(raw_spinlock)(&mc->lock);
--	mm_allowed = mm_cpus_allowed(mm);
- 	weight = cpumask_weighted_or(mm_allowed, mm_allowed, affmsk);
- 	if (weight == mc->nr_cpus_allowed)
--		return;
-+		return false;
- 
- 	WRITE_ONCE(mc->nr_cpus_allowed, weight);
-+	return true;
-+}
-+
-+static inline void mm_update_cpus_allowed(struct mm_struct *mm, const struct cpumask *affmsk)
-+{
-+	struct mm_mm_cid *mc;
-+
-+	if (!mm || !READ_ONCE(mm->mm_cid.users))
-+		return;
-+
-+	mc = &mm->mm_cid;
-+	guard(raw_spinlock)(&mc->lock);
-+
-+	/* Apply the update and check whether deferred work if required */
-+	if (!__mm_update_cpus_allowed(mm, affmsk))
-+		return;
-+
- 	__mm_update_max_cids(mc);
- 	if (!cid_on_cpu(mc->mode))
- 		return;
-@@ -11035,6 +11054,15 @@ static void mm_cid_fixup_tasks_to_cpus(void)
- static bool sched_mm_cid_add_user(struct task_struct *t, struct mm_struct *mm)
- {
- 	lockdep_assert_held(&mm->mm_cid.lock);
-+	/*
-+	 * Update allowed CPUs to take any affinity change, which happened
-+	 * before sched_mm_cid_fork() acquired the locks, into account.
-+	 * In per CPU mode, also recompute pcpu_thrs for the wider set, as
-+	 * mm_update_cpus_allowed() does.
-+	 */
-+	if (__mm_update_cpus_allowed(mm, &t->cpus_mask) &&
-+	    cid_on_cpu(mm->mm_cid.mode))
-+		mm->mm_cid.pcpu_thrs = mm_cid_calc_pcpu_thrs(&mm->mm_cid);
- 
- 	t->mm_cid.active = 1;
- 	hlist_add_head(&t->mm_cid.node, &mm->mm_cid.user_list);
-@@ -11226,11 +11254,11 @@ static void mm_cid_irq_work(struct irq_work *work)
- 	schedule_work(&mm->mm_cid.work);
- }
- 
--void mm_init_cid(struct mm_struct *mm, struct task_struct *p)
-+void mm_init_cid(struct mm_struct *mm)
- {
- 	mm->mm_cid.max_cids = 0;
- 	mm->mm_cid.mode = 0;
--	mm->mm_cid.nr_cpus_allowed = p->nr_cpus_allowed;
-+	mm->mm_cid.nr_cpus_allowed = 0;
- 	mm->mm_cid.users = 0;
- 	mm->mm_cid.pcpu_thrs = 0;
- 	mm->mm_cid.update_deferred = 0;
-@@ -11239,7 +11267,7 @@ void mm_init_cid(struct mm_struct *mm, struct task_struct *p)
- 	mm->mm_cid.irq_work = IRQ_WORK_INIT_HARD(mm_cid_irq_work);
- 	INIT_WORK(&mm->mm_cid.work, mm_cid_work_fn);
- 	INIT_HLIST_HEAD(&mm->mm_cid.user_list);
--	cpumask_copy(mm_cpus_allowed(mm), &p->cpus_mask);
-+	cpumask_clear(mm_cpus_allowed(mm));
- 	bitmap_zero(mm_cidmask(mm), num_possible_cpus());
- }
- #else /* CONFIG_SCHED_MM_CID */
--- 
-2.47.3
-
+>=20
+> The KUnit test uses two spellings that differ only in the order of a
+> 33-mark combining run. `hfsplus_asc2uni()` stores both as the same
+> canonical key, so hashing and dentry comparison must also treat them
+> as
+> equal. With the old 32-unit limit, the iterator sorts the run in two
+> pieces and the test catches the resulting hash/comparison mismatch.
+> This exercises the exact boundary that caused the bug without needing
+> a
+> mounted image.
+> The QEMU reproducer also checks the lookup behavior before and after
+> the
+> change.
+>=20
+> Tested source:
+> HEAD commit:=C2=A0=C2=A0=C2=A0 d536283b12c4597f8fc8cc65a034edb8753a9880
+> Git tree:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 7399834a6b1da5c9c4c420886536a105b=
+63eff89
+> Source:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 HFS for-next, Linux 7.4=
+.0-rc1
+> Compiler:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 gcc 11.4.0, GNU ld 2.38
+> QEMU:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 6.2.0, x86-64=
+ TCG
+>=20
+> Reproducer and test results:
+> https://gist.github.com/shaos26/73b61181ce48283492d2a10f69bb11eb
+>=20
+> console output:
+> https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11=
+eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/console-output.txt
+> kernel configuration:
+> https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11=
+eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/kernel-config.txt
+> userspace reproducer:
+> https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11=
+eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/poc.c
+> HFS+ image builder:
+> https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11=
+eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/make_hfsplus.c
+> initramfs init:
+> https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11=
+eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/init
+> initramfs builder:
+> https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11=
+eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/build-initramfs.sh
+> QEMU runner:
+> https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11=
+eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/run-qemu.sh
+> KUnit configuration:
+> https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11=
+eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/kunit-config.txt
+> KUnit results:
+> https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11=
+eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/kunit-results.txt
+>=20
+> Build the HFS for-next tree at the tested revision and run the
+> baseline:
+>=20
+> =C2=A0=C2=A0=C2=A0 git clone \
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0
+> https://git.kernel.org/pub/scm/linux/kernel/git/vdubeyko/hfs.git=C2=A0lin=
+u
+> x
+> =C2=A0=C2=A0=C2=A0 cd linux
+> =C2=A0=C2=A0=C2=A0 git checkout d536283b12c4597f8fc8cc65a034edb8753a9880
+> =C2=A0=C2=A0=C2=A0 mkdir build
+> =C2=A0=C2=A0=C2=A0 cp ../kernel-config.txt build/.config
+> =C2=A0=C2=A0=C2=A0 make O=3Dbuild olddefconfig
+> =C2=A0=C2=A0=C2=A0 make O=3Dbuild -j"$(nproc)" bzImage
+> =C2=A0=C2=A0=C2=A0 cd ..
+> =C2=A0=C2=A0=C2=A0 gcc -O2 -Wall -Wextra -Werror -o make_hfsplus make_hfs=
+plus.c
+> =C2=A0=C2=A0=C2=A0 ./make_hfsplus hfsplus.img
+> =C2=A0=C2=A0=C2=A0 sh ./build-initramfs.sh initramfs.cpio.gz
+> =C2=A0=C2=A0=C2=A0 sh ./run-qemu.sh linux/build/arch/x86/boot/bzImage \
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 initramfs.cpio.gz hfsplus.img =
+baseline.log vulnerable
+>=20
+> The baseline reports POS_BAD_AFTER_CREATE=3D0 and
+> POS_BAD_AFTER_REMOUNT=3D1; the 31-mark control resolves immediately.
+> After applying the patch below and rebuilding, run:
+>=20
+> =C2=A0=C2=A0=C2=A0 sh ./run-qemu.sh linux/build/arch/x86/boot/bzImage \
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 initramfs.cpio.gz hfsplus.img =
+fixed.log fixed
+>=20
+> The fixed run reports POS_BAD_AFTER_CREATE=3D1 and the fixed oracle
+> passes.
+> The x86-64 build also completed with CONFIG_FRAME_WARN=3D1280 and
+> KCFLAGS=3D-Wframe-larger-than=3D1280 without frame-size warnings. Run the
+> KUnit regression suite with:
+>=20
+> =C2=A0=C2=A0=C2=A0 cd linux
+> =C2=A0=C2=A0=C2=A0 python3 tools/testing/kunit/kunit.py run \
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 --build_dir=3Dbuild-kunit --ku=
+nitconfig=3D../kunit-config.txt \
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 --jobs=3D"$(nproc)" hfsplus_un=
+icode --summary
+>=20
+> The hfsplus_unicode suite passed all 36 tests.
+>=20
+> Changes in v3:
+> - Explain why the iterator limit follows HFSPLUS_MAX_STRLEN.
+> - Base the patch on the HFS for-next tree and use its renamed KUnit
+> file.
+> - Make the reproducer report separate vulnerable and fixed oracles.
+>=20
+> Fixes: bbe5ebcbc006 ("hfsplus: canonicalize decomposed catalog names
+> like fsck_hfs expects")
+> Thanks,
+> Shawn Shao
+>=20
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+> ---
+> =C2=A0fs/hfsplus/hfsplus_unicode_test.c | 73
+> +++++++++++++++++++++++++++++++++++++++
+> =C2=A0fs/hfsplus/unicode.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 19 +++++------
+> =C2=A02 files changed, 80 insertions(+), 12 deletions(-)
+>=20
+> diff --git a/fs/hfsplus/hfsplus_unicode_test.c
+> b/fs/hfsplus/hfsplus_unicode_test.c
+> index cb237a40c..80ba1d499 100644
+> --- a/fs/hfsplus/hfsplus_unicode_test.c
+> +++ b/fs/hfsplus/hfsplus_unicode_test.c
+> @@ -1533,6 +1533,78 @@ static void
+> hfsplus_hash_dentry_combining_reorder_test(struct kunit *test)
+> =C2=A0	free_mock_sb(mock_sb);
+> =C2=A0}
+> =C2=A0
+> +static void hfsplus_dentry_combining_reorder_long_test(struct kunit
+> *test)
+> +{
+> +	static const char acute[] =3D "\xcc\x81";
+> +	static const char dot_below[] =3D "\xcc\x96";
+> +	enum { NR_ACUTE =3D 32, NAME_LEN =3D 1 + (NR_ACUTE + 1) * 2 + 1
+> };
+> +	char acute_first[NAME_LEN], dot_first[NAME_LEN];
+> +	struct hfsplus_unistr *stored1, *stored2;
+> +	struct test_mock_sb *mock_sb;
+> +	struct qstr str1, str2;
+> +	char *p;
+> +	int i, result;
+> +
+> +	mock_sb =3D setup_mock_sb();
+> +	KUNIT_ASSERT_NOT_NULL(test, mock_sb);
+> +
+> +	stored1 =3D kunit_kzalloc(test, sizeof(*stored1), GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, stored1);
+> +	stored2 =3D kunit_kzalloc(test, sizeof(*stored2), GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, stored2);
+> +
+> +	setup_mock_dentry(&mock_sb->sb);
+> +	mock_sb->nls.char2uni =3D test_char2uni_utf8;
+> +
+> +	p =3D acute_first;
+> +	*p++ =3D 'e';
+> +	for (i =3D 0; i < NR_ACUTE; i++) {
+> +		memcpy(p, acute, sizeof(acute) - 1);
+> +		p +=3D sizeof(acute) - 1;
+> +	}
+> +	memcpy(p, dot_below, sizeof(dot_below) - 1);
+> +	p +=3D sizeof(dot_below) - 1;
+> +	*p =3D '\0';
+> +
+> +	p =3D dot_first;
+> +	*p++ =3D 'e';
+> +	memcpy(p, dot_below, sizeof(dot_below) - 1);
+> +	p +=3D sizeof(dot_below) - 1;
+> +	for (i =3D 0; i < NR_ACUTE; i++) {
+> +		memcpy(p, acute, sizeof(acute) - 1);
+> +		p +=3D sizeof(acute) - 1;
+> +	}
+> +	*p =3D '\0';
+> +
+> +	create_qstr(&str1, acute_first);
+> +	create_qstr(&str2, dot_first);
+> +	result =3D hfsplus_hash_dentry(&test_dentry, &str1);
+> +	KUNIT_ASSERT_EQ(test, 0, result);
+> +	result =3D hfsplus_hash_dentry(&test_dentry, &str2);
+> +	KUNIT_ASSERT_EQ(test, 0, result);
+> +	KUNIT_EXPECT_EQ(test, str1.hash, str2.hash);
+> +
+> +	KUNIT_EXPECT_EQ(test, 0,
+> +			hfsplus_compare_dentry(&test_dentry,
+> str1.len,
+> +					=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 str1.name, &str2));
+> +
+> +	result =3D hfsplus_asc2uni(&mock_sb->sb, stored1,
+> HFSPLUS_MAX_STRLEN,
+> +				 str1.name, str1.len,
+> HFS_REGULAR_NAME);
+> +	KUNIT_ASSERT_EQ(test, 0, result);
+> +	result =3D hfsplus_asc2uni(&mock_sb->sb, stored2,
+> HFSPLUS_MAX_STRLEN,
+> +				 str2.name, str2.len,
+> HFS_REGULAR_NAME);
+> +	KUNIT_ASSERT_EQ(test, 0, result);
+> +	KUNIT_EXPECT_EQ(test, be16_to_cpu(stored1->length),
+> +			be16_to_cpu(stored2->length));
+> +	KUNIT_EXPECT_EQ(test, 34, be16_to_cpu(stored1->length));
+> +	KUNIT_EXPECT_EQ(test,
+> +			memcmp(stored1->unicode, stored2->unicode,
+> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 be16_to_cpu(stored1->length) *
+> sizeof(stored1->unicode[0])),
+> +			0);
+> +
+> +	free_mock_sb(mock_sb);
+> +}
+> +
+> =C2=A0/* Test hfsplus_compare_dentry basic functionality */
+> =C2=A0static void hfsplus_compare_dentry_basic_test(struct kunit *test)
+> =C2=A0{
+> @@ -1935,6 +2007,7 @@ static struct kunit_case
+> hfsplus_unicode_test_cases[] =3D {
+> =C2=A0	KUNIT_CASE(hfsplus_hash_dentry_consistency_test),
+> =C2=A0	KUNIT_CASE(hfsplus_hash_dentry_edge_cases_test),
+> =C2=A0	KUNIT_CASE(hfsplus_hash_dentry_combining_reorder_test),
+> +	KUNIT_CASE(hfsplus_dentry_combining_reorder_long_test),
+> =C2=A0	KUNIT_CASE(hfsplus_compare_dentry_basic_test),
+> =C2=A0	KUNIT_CASE(hfsplus_compare_dentry_casefold_test),
+> =C2=A0	KUNIT_CASE(hfsplus_compare_dentry_special_chars_test),
+> diff --git a/fs/hfsplus/unicode.c b/fs/hfsplus/unicode.c
+> index 59b8788a6..840a11560 100644
+> --- a/fs/hfsplus/unicode.c
+> +++ b/fs/hfsplus/unicode.c
+> @@ -577,21 +577,15 @@ int hfsplus_asc2uni(struct super_block *sb,
+> =C2=A0EXPORT_SYMBOL_IF_KUNIT(hfsplus_asc2uni);
+> =C2=A0
+> =C2=A0/*
+> - * Maximum length of a single maximal run of nonzero-combining-class
+> code
+> - * units that hfsplus_decompose_iter_next() below will canonically
+> - * reorder. Every code unit with combining class 0 starts a new run,
+> so
+> - * this only bounds how many *consecutive* combining marks between
+> two
+> - * base characters get sorted - real text, and even deliberately
+> - * adversarial "Zalgo" text, essentially never approaches this.
+> Keeping
+> - * it small means hfsplus_hash_dentry() and hfsplus_compare_dentry()
+> only
+> - * ever need a tiny amount of lookahead state, rather than buffering
+> an
+> - * entire (up to 255-unit) name.
+> + * A maximal combining run can contain every code unit in an HFS+
+> catalog
+> + * name. Keep the iterator limit aligned with the name limit so it
+> can
+> + * reorder the complete run like hfsplus_decompose_str().
+> =C2=A0 */
+> -#define HFSPLUS_CCC_RUN_MAX 32
+> +#define HFSPLUS_CCC_RUN_MAX HFSPLUS_MAX_STRLEN
+> =C2=A0
+> =C2=A0/*
+> =C2=A0 * Iterator that produces the canonically-ordered, decomposed code
+> units
+> - * of a Linux name one at a time, without materializing the whole
+> name.
+> + * of a Linux name one combining run at a time.
+> =C2=A0 * hfsplus_hash_dentry() and hfsplus_compare_dentry() use this so
+> that
+> =C2=A0 * hashing and comparison always agree with what hfsplus_asc2uni()
+> would
+> =C2=A0 * actually store, while still comparing lazily (stopping at the
+> first
+> @@ -630,7 +624,8 @@ static void hfsplus_decompose_iter_init(struct
+> hfsplus_decompose_iter *it,
+> =C2=A0 * we know the class of the first unit it produces, so decoding it
+> is
+> =C2=A0 * speculative until that's decided.
+> =C2=A0 */
+> -static bool hfsplus_decompose_iter_refill(struct
+> hfsplus_decompose_iter *it)
+> +static noinline_for_stack bool
+> +hfsplus_decompose_iter_refill(struct hfsplus_decompose_iter *it)
+> =C2=A0{
+> =C2=A0	it->run_pos =3D 0;
+> =C2=A0	it->run_len =3D 0;
