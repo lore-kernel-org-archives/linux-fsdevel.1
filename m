@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796171289;
-	b=f2DRCdeY3Evy/ADBTnnF3vIB5wMg4TMzfqiaaka9VLO87bsijadklQcFZO8a/i6L1JK0
-	 HUyxSE1eYAAwsEgpayWhL5HysYKkFBvdLiaC6e/TB714JL/MpYUNe4itP46J9DQci3sjK
-	 Wv11XrngI5y/MnFhVXLIL2YLb2rQxuxzmD7NFRga4EXTpd7OAyDs/CUzapxvYkU+y5ZAY
-	 B+hTJ9syyG9QjKETp9bDU8SSYcZ091qbtSF2CnK9S7nRTuGcpw7eRCKBwIUgc99selvtX
-	 5gliChRil1NrnK1gYnsxBFy/r0IFYiYiGJCFhaek1gU7Srrz3wwA6BTXor9kKBS+o0Q==
+	b=K+WxqyhnXzD5r9HM2JL/rpDYuq0HnkQIkLmqTW0zEzpn4AkPNYlmGWdpSOnXjrXlS+ln
+	 DptNIhvxMctYuyc3KuoQCYem8u4XKo9SKDXLJbtwHajiyFPEpyR/lPoCfptqgutbBwSn0
+	 dztCy9k5RR9ydrEnNQH55YSzJjI4yDA0f8ZdlJpQmogJ7XZbgjJ0ey084Wj5PmG/u9TAH
+	 OMf3uyODzDM0Fv7a6T5SfZZNySM0kY16FHIa7O9BZvfsoHBW0Lg+T5GwQsRvnxpwdq1/T
+	 guUmCa7A5xiwwHg1z+PSbn0hXw10qHS+kCErPV2tzCh4GkroH+x16RJcK7DiuJr32Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796171289;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Yjt1QX8v4ZuNml06lzrC30kCOCINW4cBmpAWM7iN3jQ=;
-	b=oiLRf2e5PLSKcJS5rA0XbNzRftFfe1FpvHLOO191ej9nwECqUYxDAjekWUtbxrUvZDeH
-	 J+/1gmtbxKu5sRi2Hfp4kdHjHtCMe6l/7OufEKR6sZiryeDAKqIKzP/EAAZmtbNdYKztO
-	 mZHU6r9Jn+sxG2Ho/nuxPNDKC+GBncWENfuj+uNUeTUKnjtaQZ2jLrMvTt8q11K0Ny9qs
-	 i8Fo2x3ePaNz0kbhWSZK2mq+WwPDgBzb+TdJElW7L8Ol2C9bax1SuIb71uPcW5Q/+Se4w
-	 1SSi4ZsIt0FQxGVR5s/qcL+HBxaaQSIhuRc/5WTUxYDFaAL/GekTJuF+eltQHkCR5Aw==
+	bh=gnF+p0z7XKxCK+qmjHVxgVyNX4JIWXbRHgCMyvXJQp4=;
+	b=FFnFHdPUBDhZN/OnG3/+Y5KWcmzmMGfBs591G1fgaYrrH6Z7YcigRMzqLrh3o/OV5N9G
+	 PiCAjY3LOAa6AcburbC4sapk8aDSND3SuX+NKdPUc9J7kmk5SqGPAJdWLs9ScIjH3S4NR
+	 h8HV09i31isQ67J5exBPKoLcwvmslosrTIPDmLBk0wieNcBtUkL/2J5h+nwlX3z/Vcp4t
+	 0K/CB2g4w5PMqcSeCHi0Nh7BBLEh/DqyhSdFUSuv2AYDFmdnRyS1B/4VSdHIuT7i50cdt
+	 /HhvZL0dPicAUxGNEavRASVTTiFc436aLnyw+EEi0j+hgSWWXAquZvrnV5Y24xy1wOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=w3yo99ei;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=qX+3g4sy;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDAE7606A69D;
-	Wed,  2 Dec 2026 00:28:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDAE7606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E0F7606A6A7;
+	Wed,  2 Dec 2026 00:28:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E0F7606A6A7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=w3yo99ei
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=qX+3g4sy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1796171288;
-	bh=Yjt1QX8v4ZuNml06lzrC30kCOCINW4cBmpAWM7iN3jQ=;
+	bh=gnF+p0z7XKxCK+qmjHVxgVyNX4JIWXbRHgCMyvXJQp4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=w3yo99eivHAVRg1KYXjwM+kq4xBua2GpWXnqTbV+hUnOs8rl9CQwHPT+y9Uje0+ZK
-	 9icPLKUVhFTMqqkKCRxGYfXaGo1CLjnLKCbQd4QOW+4U9Tf6oN7nIcfDgmgXGYjVr1
-	 4M9KjrCZU61qF5xmg6llcxn4QazGXTytEckKBOrGr1TF0I/XX6IQAUyHOqf0iPWafz
-	 6EpW+wsV4k7E352AlkWpoYSlxjxKyqCtY+Q2cFhAnYMmI58N8vqE9Kx2idfetV07i3
-	 HBdf+2aYpMz6DVRmtfxfuuXp/TsnpPtvKt0OZLfwv0+0LOKB6Uih6k0Bq5zgvk1sya
-	 mfkxc+RpUgp8Q==
+	b=qX+3g4syfP/DPGh845trF7/Hv2NgVja4DnGiThnFcogjydHTOfiF1jVVYokcv/nMz
+	 RcCZYrhWhjcgCtCpJD+r6VoLtVuk5PpRnRpOVVN3o3VwucEXMv6Z8JAFZNvryRQw7L
+	 lPVpU0y5399pxuFUPFqRGCeAClLbV13dfeIDZUcNISW54oy8nfDUrPhuU4t0pOjuwt
+	 iY8eahLgx3HTecS9cO2rLG00zt/C1w10dGqFohE752+BhEtV2xT4pSmCh79mZ2e5iB
+	 IRY2IvE1xlig3Lv1B+L/fr9cbKMvdaq5JO5ltKH5NPppaa9Ozki9V0awuBWcA6xm19
+	 dgrmszaGwO5Gg==
 Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfJWW6M8DzYyp;
-	Tue, 01 Dec 2026 19:28:07 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfJWX1CL0zYkK;
+	Tue, 01 Dec 2026 19:28:08 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: tglx@kernel.org,
 	peterz@infradead.org
@@ -75,9 +75,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	kmehltretter@gmail.com
-Subject: [PATCH v2 07/13] selftests/rseq: Test the upper bound of the concurrency IDs
-Date: Tue,  1 Dec 2026 19:27:55 -0500
-Message-ID: <2af58501b3ea3eae3dc82162d9ecba60debd1984.1796169827.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v2 08/13] selftests/rseq: Test an affinity change by another process during execve
+Date: Tue,  1 Dec 2026 19:27:56 -0500
+Message-ID: <6c24a904f79b1dcc0696488e3c91314de623b6a6.1796169827.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
@@ -92,419 +92,338 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-User space sizes its per-CID data by the number of possible CPUs. The
-kernel keeps each mm_cid below that number. mm_cid_transition_test
-checks this bound with rounds of 1 to 16 threads. On all the CPUs of
-a large machine, they never outnumber the CPUs.
+The number of concurrency IDs of an mm follows the CPUs its threads
+are allowed on. Another process can widen the affinity of a task while
+the task is in execve(). The new mm must then include the new CPUs, or
+its IDs are no longer compact. No test checks this.
 
-The kernel also aims at compact IDs. It tries to keep the IDs below
-max_cids:
+On tip sched/urgent, the change is lost when it lands between
+mm_init_cid() and the join of the new mm. In this sequence, the parent
+is the test process and the child is single-threaded. CPU 0 and CPU 1
+stand for the first two CPUs the test may use.
 
-  opt_cids = min(threads, allowed CPUs)
-  max_cids = min(opt_cids + opt_cids / 4, possible CPUs)
+  parent                              child
+  ------                              -----
+  sched_setaffinity(self, CPU 0)
+  fork()
+                                      (allowed on CPU 0 only)
+  sched_setaffinity(self, CPU 1)
+                                      execve()
+                                        bprm_execve()
+                                          ... exec_mmap()
+                                                mm_init_cid(new mm)
+                                                  nr_cpus_allowed = 1
+  sched_setaffinity(child, all CPUs)
+    set_cpus_allowed_common()
+      mm_update_cpus_allowed(new mm)
+        users == 0: return
+                                          sched_mm_cid_after_execve()
+                                            sched_mm_cid_fork()
+                                              users = 1
 
-Add mm_cid_bound_test. It runs a process on 2 CPUs, on 4 CPUs and on
-all allowed CPUs. The process grows from one thread to twice its
-CPUs plus two, then shrinks back to one. After each step, every thread
-visits every CPU of the process and reads its mm_cid there. The
-largest value must stay below the number of possible CPUs.
+The new mm keeps one allowed CPU, so max_cids is 1. Two threads then
+switch it to per CPU mode, and it does not switch back. Each CPU keeps
+the CID it took.
 
-The test prints the largest value of each step. It notes the steps
-where this value reaches max_cids or min(threads, allowed CPUs). These
-notes do not make it fail.
+Add mm_cid_exec_affinity_test. It runs this sequence up to 60 times, with a
+different delay before the parent widens the affinity. The new program
+runs one thread per CPU, then keeps two. Both must read an mm_cid below
+2. The header comment of the test has the details. A first case allows
+all CPUs from the start. It passes on tip sched/urgent and with each
+kernel patch of this series. Both cases are skipped with fewer than 4
+CPUs.
 
-The test passes on guests with 2 to 64 CPUs, on tip sched/urgent and
-after each kernel patch of this series. The 4-CPU case is skipped on
-smaller guests.
+The second case fails on tip sched/urgent, on every guest with 4 to 64
+CPUs. On the 64-CPU guest:
 
-With 64 possible CPUs, some steps get a note while the process
-shrinks. Two of them, from a run with the four kernel patches:
+  mm_cid 1 and 63 with 2 threads, largest spinner mm_cid 63 with 64 threads
+  # attempt 4, 148 us delay before the affinity change
+  not ok 2 affinity widened by another process during execve
 
-  #   35 threads on 64 CPUs: largest mm_cid 63 on CPU 62, max_cids 43, min(threads, CPUs) 35, reaches min(threads, CPUs), reaches max_cids
-  #   20 threads on 64 CPUs: largest mm_cid 24 on CPU 63, max_cids 25, min(threads, CPUs) 20, reaches min(threads, CPUs)
-
-Their causes differ:
-- At 35 threads, the mm is in per CPU mode. Every CPU ran a thread,
-  so every CPU owns an ID. The mm leaves that mode below pcpu_thrs:
-  32 threads here.
-- At 20 threads, the mm is in per task mode. A thread keeps its ID
-  while the ID is below max_cids.
+With "sched/mmcid: Move the execve() hooks into exec_mmap()" alone, the
+case still fails at times: on one 16-CPU guest in each of three runs.
+That patch moves sched_mm_cid_after_execve() into exec_mmap(), a few
+lines after mm_init_cid(). The change can still land in between. The
+case passes on every guest after "sched/mmcid: Add the allowed CPUs of
+each joining task to the mm".
 
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 ---
  tools/testing/selftests/rseq/.gitignore       |   1 +
- tools/testing/selftests/rseq/Makefile         |   3 +-
- .../selftests/rseq/mm_cid_bound_test.c        | 355 ++++++++++++++++++
- 3 files changed, 358 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/rseq/mm_cid_bound_test.c
+ tools/testing/selftests/rseq/Makefile         |   2 +-
+ .../rseq/mm_cid_exec_affinity_test.c          | 288 ++++++++++++++++++
+ 3 files changed, 290 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/rseq/mm_cid_exec_affinity_test.c
 
 diff --git a/tools/testing/selftests/rseq/.gitignore b/tools/testing/selftests/rseq/.gitignore
-index e8afb37121d7..ff63ada38d5f 100644
+index ff63ada38d5f..4c02ff8dccca 100644
 --- a/tools/testing/selftests/rseq/.gitignore
 +++ b/tools/testing/selftests/rseq/.gitignore
-@@ -9,6 +9,7 @@ param_test_compare_twice
- param_test_mm_cid
- param_test_mm_cid_benchmark
- param_test_mm_cid_compare_twice
-+mm_cid_bound_test
+@@ -12,6 +12,7 @@ param_test_mm_cid_compare_twice
+ mm_cid_bound_test
  mm_cid_execve_test
  mm_cid_transition_test
++mm_cid_exec_affinity_test
  syscall_errors_test
+ slice_test
+ legacy_check
 diff --git a/tools/testing/selftests/rseq/Makefile b/tools/testing/selftests/rseq/Makefile
-index ac32d6af3b99..b643ce9cb585 100644
+index b643ce9cb585..006e2e281ca8 100644
 --- a/tools/testing/selftests/rseq/Makefile
 +++ b/tools/testing/selftests/rseq/Makefile
-@@ -20,7 +20,8 @@ OVERRIDE_TARGETS = 1
- 
+@@ -21,7 +21,7 @@ OVERRIDE_TARGETS = 1
  TEST_GEN_PROGS = basic_test basic_percpu_ops_test basic_percpu_ops_mm_cid_test \
  		 param_test_benchmark param_test_mm_cid_benchmark \
--		 mm_cid_execve_test mm_cid_transition_test
-+		 mm_cid_execve_test mm_cid_transition_test \
-+		 mm_cid_bound_test
+ 		 mm_cid_execve_test mm_cid_transition_test \
+-		 mm_cid_bound_test
++		 mm_cid_bound_test mm_cid_exec_affinity_test
  
  TEST_GEN_PROGS_EXTENDED = librseq.so \
  	param_test \
-diff --git a/tools/testing/selftests/rseq/mm_cid_bound_test.c b/tools/testing/selftests/rseq/mm_cid_bound_test.c
+diff --git a/tools/testing/selftests/rseq/mm_cid_exec_affinity_test.c b/tools/testing/selftests/rseq/mm_cid_exec_affinity_test.c
 new file mode 100644
-index 000000000000..4cb011b490f8
+index 000000000000..3aa82f141df4
 --- /dev/null
-+++ b/tools/testing/selftests/rseq/mm_cid_bound_test.c
-@@ -0,0 +1,355 @@
++++ b/tools/testing/selftests/rseq/mm_cid_exec_affinity_test.c
+@@ -0,0 +1,288 @@
 +// SPDX-License-Identifier: LGPL-2.1
 +/*
-+ * The upper bound of the concurrency IDs while the thread count changes.
++ * The concurrency IDs after another process widens the affinity of a task
++ * during its execve(2).
 + *
-+ * A process grows to more threads than it has CPUs, then shrinks back to
-+ * one thread. After each step every thread visits every allowed CPU and
-+ * reads its mm_cid there. The largest value must stay below the number of
-+ * possible CPUs. That is the upper bound of an mm_cid, and it sizes the
-+ * per-CID data of user space.
++ * The kernel sizes the ID range of an mm from the CPUs which its threads
++ * are allowed on. A task in execve(2) cannot change its own affinity, but
++ * another task can. The new mm must count the CPUs of that change.
 + *
-+ * The kernel also aims at compact IDs. Its target is max_cids:
++ * A child allowed on one CPU runs this test again with execve(2). The
++ * parent runs on another CPU. It widens the affinity of the child to all
++ * CPUs after a delay, which starts when the child is about to call
++ * execve(2). The delay differs on each attempt, so that some changes land
++ * during the execve(2).
 + *
-+ *     opt_cids = min(threads, allowed CPUs)
-+ *     max_cids = min(opt_cids + opt_cids / 4, possible CPUs)
++ * The new program waits until it is allowed on all CPUs. It runs one
++ * thread per CPU: the main thread and spinners. It lets them spread. Then
++ * it stops all spinners but the one with the largest mm_cid. A thread
++ * whose mm_cid is not below max_cids takes a free one below it when it is
++ * scheduled in. With two threads, max_cids is 2, so both must read an
++ * mm_cid below 2. If the new mm missed the change, it counts one CPU and
++ * stays in per CPU mode. The kept spinner can then keep its large mm_cid.
++ * A first case runs the same program with all CPUs allowed from the
++ * start.
 + *
-+ * The slack above opt_cids gives the switch between the two ownership
-+ * modes some hysteresis. Threads that come and go near the limit then do
-+ * not cause a costly mode switch each time.
-+ *
-+ * The test prints the steps where the largest mm_cid reaches max_cids,
-+ * or reaches min(threads, allowed CPUs). These notes do not make it fail.
-+ *
-+ * The steps cross both ownership modes of the kernel. The tasks own the
-+ * IDs at first. The CPUs own them once there are more threads than
-+ * max_cids. The tasks own them again once the thread count drops below a
-+ * threshold.
-+ *
-+ * The number of IDs follows the union of the allowed CPUs of the threads,
-+ * which only grows. The affinity is therefore narrowed before the fork(2)
-+ * that creates the process under test.
++ * The new program does not change its own affinity. Such a change would
++ * add its CPUs to the mm, and hide a lost change.
 + */
 +
 +#define _GNU_SOURCE
 +#include <errno.h>
++#include <fcntl.h>
 +#include <pthread.h>
 +#include <sched.h>
-+#include <stdbool.h>
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
 +#include <sys/wait.h>
++#include <time.h>
 +#include <unistd.h>
 +
 +#include "rseq.h"
 +#include "kselftest.h"
 +
-+#define MAX_THREADS	1024
-+#define MAX_STEPS	64
++#define MIN_CPUS	4
++#define MAX_SPINNERS	64
++#define ATTEMPTS	60
++#define MAX_DELAY_US	1500
++#define SPREAD_US	50000
++#define SETTLE_US	50000
++#define WIDE_WAIT_US	5000000
 +
-+/*
-+ * Exit status of the process under test: a mask of the bound and of the
-+ * targets exceeded.
-+ */
-+#define OVER_POSSIBLE	1
-+#define OVER_MAX_CIDS	2
-+#define OVER_STRICT	4
-+#define CHILD_ERROR	64
++#define CHILD_PASS	0
++#define CHILD_FAIL	1
++#define CHILD_ERROR	2
 +
-+struct worker {
++struct spinner {
 +	pthread_t	thread;
++	unsigned int	cid;
 +	int		stop;
-+	unsigned int	ack;
-+	unsigned int	max_cid;
-+	int		max_cpu;
 +};
 +
-+static struct worker workers[MAX_THREADS];
-+static unsigned int epoch;
-+static cpu_set_t allowed;
-+static int nr_allowed;
-+static int nr_possible;
++static struct spinner spinners[MAX_SPINNERS];
++static int nap;
 +
-+/* Visit each allowed CPU and record the largest mm_cid read there. */
-+static void tour(struct worker *w)
++static void *spinner_fn(void *arg)
 +{
-+	cpu_set_t one;
-+	int cpu;
-+
-+	w->max_cid = 0;
-+	w->max_cpu = -1;
-+	for (cpu = 0; cpu < CPU_SETSIZE; cpu++) {
-+		unsigned int cid;
-+
-+		if (!CPU_ISSET(cpu, &allowed))
-+			continue;
-+		CPU_ZERO(&one);
-+		CPU_SET(cpu, &one);
-+		if (sched_setaffinity(0, sizeof(one), &one))
-+			continue;
-+		cid = rseq_current_mm_cid();
-+		if (cid >= w->max_cid) {
-+			w->max_cid = cid;
-+			w->max_cpu = cpu;
-+		}
-+	}
-+	if (sched_setaffinity(0, sizeof(allowed), &allowed)) {
-+		fprintf(stderr, "sched_setaffinity: %s\n", strerror(errno));
-+		abort();
-+	}
-+}
-+
-+static void *worker_fn(void *arg)
-+{
-+	struct worker *w = arg;
-+	unsigned int seen = RSEQ_READ_ONCE(w->ack);
++	struct spinner *s = arg;
 +
 +	if (rseq_register_current_thread())
 +		abort();
-+	while (!RSEQ_READ_ONCE(w->stop)) {
-+		unsigned int e = RSEQ_READ_ONCE(epoch);
-+
-+		if (e == seen) {
-+			usleep(200);
-+			continue;
-+		}
-+		tour(w);
-+		seen = e;
-+		/* Publish max_cid and max_cpu to measure(). */
-+		rseq_smp_store_release(&w->ack, e);
++	while (!RSEQ_READ_ONCE(s->stop)) {
++		RSEQ_WRITE_ONCE(s->cid, rseq_current_mm_cid());
++		/* Sleep, so that the next read follows a schedule in. */
++		if (RSEQ_READ_ONCE(nap))
++			usleep(1000);
 +	}
 +	rseq_unregister_current_thread();
 +	return NULL;
 +}
 +
-+/* Run one tour on every thread. Return the largest mm_cid, and its CPU. */
-+static unsigned int measure(int nr_workers, int *cpu)
-+{
-+	unsigned int e = RSEQ_READ_ONCE(epoch) + 1;
-+	unsigned int max_cid;
-+	struct worker self;
-+	int i;
-+
-+	RSEQ_WRITE_ONCE(epoch, e);
-+	tour(&self);
-+	max_cid = self.max_cid;
-+	*cpu = self.max_cpu;
-+	for (i = 0; i < nr_workers; i++) {
-+		while (rseq_smp_load_acquire(&workers[i].ack) != e)
-+			usleep(200);
-+		if (workers[i].max_cid > max_cid) {
-+			max_cid = workers[i].max_cid;
-+			*cpu = workers[i].max_cpu;
-+		}
-+	}
-+	return max_cid;
-+}
-+
-+/*
-+ * Create or join threads to reach @target. Return 0, or the error number
-+ * after reporting it.
-+ */
-+static int set_workers(int *nr_workers, int target)
++/* Stop @s and join it. Return 0, or -1 after reporting a join error. */
++static int stop_spinner(struct spinner *s)
 +{
 +	int err;
 +
-+	while (*nr_workers < target) {
-+		struct worker *w = &workers[*nr_workers];
-+
-+		w->stop = 0;
-+		w->ack = RSEQ_READ_ONCE(epoch);
-+		err = pthread_create(&w->thread, NULL, worker_fn, w);
-+		if (err) {
-+			fprintf(stderr, "pthread_create: %s\n", strerror(err));
-+			return err;
-+		}
-+		(*nr_workers)++;
-+	}
-+	while (*nr_workers > target) {
-+		struct worker *w = &workers[*nr_workers - 1];
-+
-+		RSEQ_WRITE_ONCE(w->stop, 1);
-+		err = pthread_join(w->thread, NULL);
-+		if (err) {
-+			fprintf(stderr, "pthread_join: %s\n", strerror(err));
-+			return err;
-+		}
-+		(*nr_workers)--;
++	RSEQ_WRITE_ONCE(s->stop, 1);
++	err = pthread_join(s->thread, NULL);
++	if (err) {
++		fprintf(stderr, "pthread_join: %s\n", strerror(err));
++		return -1;
 +	}
 +	return 0;
 +}
 +
-+static unsigned int min_u(unsigned int a, unsigned int b)
++/*
++ * The program under test, after the execve(2). Wait for @want allowed
++ * CPUs, then check the IDs of two threads. Return a CHILD_* status.
++ */
++static int check_main(int want)
 +{
-+	return a < b ? a : b;
-+}
++	unsigned int spread_cid = 0, cid, own;
++	int nr = want < MAX_SPINNERS ? want : MAX_SPINNERS;
++	int i, err, started = 0, keep = 0, waited = 0, failed = 0;
++	cpu_set_t mask;
 +
-+/* The process under test. Return a mask of the OVER_* values. */
-+static int run_child(const int *steps, int nr_steps)
-+{
-+	int nr_workers = 0, ret = 0, i;
-+
-+	if (sched_getaffinity(0, sizeof(allowed), &allowed))
++	for (;;) {
++		if (sched_getaffinity(0, sizeof(mask), &mask))
++			return CHILD_ERROR;
++		if (CPU_COUNT(&mask) == want)
++			break;
++		if (waited >= WIDE_WAIT_US) {
++			fprintf(stderr, "allowed on %d CPUs, expected %d\n",
++				CPU_COUNT(&mask), want);
++			return CHILD_ERROR;
++		}
++		usleep(100);
++		waited += 100;
++	}
++	if (rseq_register_current_thread())
 +		return CHILD_ERROR;
-+	nr_allowed = CPU_COUNT(&allowed);
 +
-+	for (i = 0; i < nr_steps; i++) {
-+		unsigned int threads = steps[i], opt, max_cids, strict, cid;
-+		int cpu, over = 0, err;
-+
-+		err = set_workers(&nr_workers, threads - 1);
++	/* One thread per CPU, this one included. */
++	for (i = 0; i < nr - 1; i++) {
++		err = pthread_create(&spinners[i].thread, NULL, spinner_fn, &spinners[i]);
 +		if (err) {
-+			ret |= CHILD_ERROR;
++			fprintf(stderr, "pthread_create: %s\n", strerror(err));
 +			break;
 +		}
-+		/* The first tour lets every thread schedule on every CPU. */
-+		measure(nr_workers, &cpu);
-+		cid = measure(nr_workers, &cpu);
-+
-+		opt = min_u(threads, nr_allowed);
-+		strict = opt;
-+		max_cids = min_u(opt + opt / 4, nr_possible);
-+		if (cid >= (unsigned int)nr_possible)
-+			over |= OVER_POSSIBLE;
-+		if (cid >= max_cids)
-+			over |= OVER_MAX_CIDS;
-+		if (cid >= strict)
-+			over |= OVER_STRICT;
-+		ksft_print_msg(
-+			"%4u threads on %d CPUs: largest mm_cid %u on CPU %d, max_cids %u, min(threads, CPUs) %u%s%s%s\n",
-+			       threads, nr_allowed, cid, cpu, max_cids, strict,
-+			       over & OVER_STRICT ? ", reaches min(threads, CPUs)" : "",
-+			       over & OVER_MAX_CIDS ? ", reaches max_cids" : "",
-+			       over & OVER_POSSIBLE ? ", at or above the possible CPUs" : "");
-+		ret |= over;
++		started++;
 +	}
-+	if (set_workers(&nr_workers, 0))
-+		ret |= CHILD_ERROR;
-+	return ret;
-+}
++	if (started)
++		usleep(SPREAD_US);
 +
-+/* Keep the first @nr CPUs of @src in @dst. */
-+static int narrow_cpus(cpu_set_t *dst, const cpu_set_t *src, int nr)
-+{
-+	int cpu, taken = 0;
-+
-+	CPU_ZERO(dst);
-+	for (cpu = 0; cpu < CPU_SETSIZE && taken < nr; cpu++) {
-+		if (!CPU_ISSET(cpu, src))
-+			continue;
-+		CPU_SET(cpu, dst);
-+		taken++;
-+	}
-+	return taken;
-+}
-+
-+static int read_nr_possible(void)
-+{
-+	int first, last, total = 0;
-+	char sep;
-+	FILE *f;
-+
-+	f = fopen("/sys/devices/system/cpu/possible", "r");
-+	if (!f)
-+		return -1;
-+	/* A list of ranges: "0-63" or "0,2-5". */
-+	while (fscanf(f, "%d", &first) == 1) {
-+		last = first;
-+		sep = '\n';
-+		if (fscanf(f, "%c", &sep) == 1 && sep == '-') {
-+			if (fscanf(f, "%d", &last) != 1)
-+				break;
-+			if (fscanf(f, "%c", &sep) != 1)
-+				sep = '\n';
++	/* Keep the thread with the largest mm_cid. */
++	for (i = 0; i < started; i++) {
++		cid = RSEQ_READ_ONCE(spinners[i].cid);
++		if (cid >= spread_cid) {
++			spread_cid = cid;
++			keep = i;
 +		}
-+		total += last - first + 1;
-+		if (sep != ',')
-+			break;
 +	}
-+	fclose(f);
-+	return total;
++	for (i = 0; i < started; i++) {
++		if (i != keep && stop_spinner(&spinners[i]))
++			failed = 1;
++	}
++	if (failed || started < nr - 1) {
++		if (started)
++			stop_spinner(&spinners[keep]);
++		return CHILD_ERROR;
++	}
++
++	RSEQ_WRITE_ONCE(nap, 1);
++	usleep(SETTLE_US);
++	cid = RSEQ_READ_ONCE(spinners[keep].cid);
++	own = rseq_current_mm_cid();
++	if (stop_spinner(&spinners[keep]))
++		return CHILD_ERROR;
++
++	if (cid >= 2 || own >= 2) {
++		fprintf(stderr,
++			"mm_cid %u and %u with 2 threads, largest spinner mm_cid %u with %d threads\n",
++			own, cid, spread_cid, nr);
++		return CHILD_FAIL;
++	}
++	return CHILD_PASS;
 +}
 +
-+/* Thread counts from 1 up to twice the CPUs plus two, and back to 1. */
-+static int make_steps(int *steps, int cpus)
++static void busy_wait_us(int us)
 +{
-+	int top = 2 * cpus + 2, stride = 1, n = 0, t;
++	struct timespec start, now;
 +
-+	if (top > MAX_THREADS)
-+		top = MAX_THREADS;
-+	/* Every count on a small set of CPUs, a fraction on a large one. */
-+	while (2 * (top / stride) + 1 > MAX_STEPS)
-+		stride++;
-+	for (t = 1; t < top; t += stride)
-+		steps[n++] = t;
-+	steps[n++] = top;
-+	for (t = top - stride; t > 1; t -= stride)
-+		steps[n++] = t;
-+	steps[n++] = 1;
-+	return n;
++	clock_gettime(CLOCK_MONOTONIC, &start);
++	do {
++		clock_gettime(CLOCK_MONOTONIC, &now);
++	} while ((now.tv_sec - start.tv_sec) * 1000000L +
++		 (now.tv_nsec - start.tv_nsec) / 1000 < us);
 +}
 +
-+static void test_ramp(const cpu_set_t *all, int cpus, const char *name)
++/*
++ * Run the program under test in a new process that starts on the CPUs in
++ * @start. Widen its affinity to @all after @delay_us, unless @delay_us is
++ * negative. Run on the CPUs in @beside meanwhile. Return a CHILD_* status.
++ */
++static int run_attempt(const cpu_set_t *start, const cpu_set_t *beside,
++		       const cpu_set_t *all, int delay_us)
 +{
-+	int steps[MAX_STEPS + 2], nr_steps, status = 0;
-+	cpu_set_t narrow;
++	char want[16], arg0[] = "mm_cid_exec_affinity_test", arg1[] = "check";
++	char *const av[] = { arg0, arg1, want, NULL };
++	int go[2], status = 0;
 +	pid_t child;
++	char c = 0;
 +
-+	if (narrow_cpus(&narrow, all, cpus) < cpus) {
-+		ksft_test_result_skip("%s: below the possible CPUs\n", name);
-+		return;
-+	}
-+	nr_steps = make_steps(steps, cpus);
-+
-+	/* Narrowed before the fork(2): the union of allowed CPUs only grows. */
-+	if (sched_setaffinity(0, sizeof(narrow), &narrow))
++	snprintf(want, sizeof(want), "%d", CPU_COUNT(all));
++	if (pipe2(go, O_CLOEXEC))
++		ksft_exit_fail_msg("pipe2: %s\n", strerror(errno));
++	if (sched_setaffinity(0, sizeof(*start), start))
 +		ksft_exit_fail_msg("sched_setaffinity: %s\n", strerror(errno));
 +	child = fork();
-+	if (!child)
-+		_exit(run_child(steps, nr_steps));
++	if (!child) {
++		if (write(go[1], &c, 1) != 1)
++			_exit(CHILD_ERROR);
++		execv("/proc/self/exe", av);
++		_exit(CHILD_ERROR);
++	}
 +	if (child < 0)
 +		ksft_exit_fail_msg("fork: %s\n", strerror(errno));
++	/* On the CPU of the child, the change would wait for its execve(2). */
++	if (sched_setaffinity(0, sizeof(*beside), beside))
++		ksft_exit_fail_msg("sched_setaffinity: %s\n", strerror(errno));
++	close(go[1]);
++	if (read(go[0], &c, 1) == 1 && delay_us >= 0) {
++		busy_wait_us(delay_us);
++		/* The child is in execve(2), or about to enter or leave it. */
++		if (sched_setaffinity(child, sizeof(*all), all))
++			ksft_print_msg("sched_setaffinity on the child: %s\n", strerror(errno));
++	}
++	close(go[0]);
 +	if (sched_setaffinity(0, sizeof(*all), all))
 +		ksft_exit_fail_msg("sched_setaffinity: %s\n", strerror(errno));
 +	if (waitpid(child, &status, 0) != child)
 +		ksft_exit_fail_msg("waitpid: %s\n", strerror(errno));
-+	if (!WIFEXITED(status) || (WEXITSTATUS(status) & CHILD_ERROR))
-+		ksft_exit_fail_msg("the process under test failed to run\n");
-+
-+	status = WEXITSTATUS(status);
-+	/* The targets are reported. Only the bound decides the result. */
-+	if (status & OVER_MAX_CIDS)
-+		ksft_print_msg("%s: some steps reach max_cids\n", name);
-+	if (status & OVER_STRICT)
-+		ksft_print_msg("%s: some steps reach min(threads, CPUs)\n", name);
-+	ksft_test_result(!(status & OVER_POSSIBLE),
-+			 "%s: below the possible CPUs\n", name);
++	if (!WIFEXITED(status))
++		ksft_exit_fail_msg("the process under test was killed by signal %d\n",
++				   WTERMSIG(status));
++	return WEXITSTATUS(status);
 +}
 +
-+int main(void)
++int main(int argc, char **argv)
 +{
-+	cpu_set_t all;
-+	int nr_all;
++	cpu_set_t all, one, beside;
++	int status, i, cpu;
++
++	if (argc == 3 && !strcmp(argv[1], "check"))
++		return check_main(atoi(argv[2]));
 +
 +	ksft_print_header();
-+	ksft_set_plan(3);
++	ksft_set_plan(2);
 +
 +	if (!rseq_available())
 +		ksft_exit_skip("rseq is unavailable\n");
@@ -514,15 +433,45 @@ index 000000000000..4cb011b490f8
 +		ksft_exit_skip("the rseq mm_cid field is unavailable\n");
 +	if (sched_getaffinity(0, sizeof(all), &all))
 +		ksft_exit_fail_msg("sched_getaffinity: %s\n", strerror(errno));
-+	nr_possible = read_nr_possible();
-+	if (nr_possible <= 0)
-+		ksft_exit_skip("cannot read the possible CPUs\n");
-+	nr_all = CPU_COUNT(&all);
-+	ksft_print_msg("%d possible CPUs, %d allowed\n", nr_possible, nr_all);
++	if (CPU_COUNT(&all) < MIN_CPUS) {
++		ksft_test_result_skip("all CPUs allowed before execve: fewer than %d CPUs\n",
++				      MIN_CPUS);
++		ksft_test_result_skip("affinity widened during execve: fewer than %d CPUs\n",
++				      MIN_CPUS);
++		ksft_finished();
++	}
 +
-+	test_ramp(&all, 2, "2 CPUs");
-+	test_ramp(&all, 4, "4 CPUs");
-+	test_ramp(&all, nr_all, "all CPUs");
++	/* The child starts on the first CPU, the parent runs on the second. */
++	CPU_ZERO(&one);
++	CPU_ZERO(&beside);
++	for (cpu = 0; cpu < CPU_SETSIZE; cpu++) {
++		if (!CPU_ISSET(cpu, &all))
++			continue;
++		if (!CPU_COUNT(&one)) {
++			CPU_SET(cpu, &one);
++		} else {
++			CPU_SET(cpu, &beside);
++			break;
++		}
++	}
++
++	status = run_attempt(&all, &all, &all, -1);
++	if (status == CHILD_ERROR)
++		ksft_exit_fail_msg("the process under test failed to run\n");
++	ksft_test_result(status == CHILD_PASS, "all CPUs allowed before execve\n");
++
++	for (i = 0; i < ATTEMPTS; i++) {
++		status = run_attempt(&one, &beside, &all, (i * 37) % MAX_DELAY_US);
++		if (status == CHILD_ERROR)
++			ksft_exit_fail_msg("the process under test failed to run\n");
++		if (status != CHILD_PASS) {
++			ksft_print_msg("attempt %d, %d us delay before the affinity change\n",
++				       i, (i * 37) % MAX_DELAY_US);
++			break;
++		}
++	}
++	ksft_test_result(status == CHILD_PASS,
++			 "affinity widened by another process during execve\n");
 +	ksft_finished();
 +}
 -- 
