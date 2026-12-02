@@ -1,86 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247968;
-	b=YQNcPbOlH/YZEajmzm24TmxNR7R9RibNJ13koktpGefgiPlUAVKhljsgwrFknx/XXJQu
-	 GKykeEFzhkYuMOYXN7PLq1Z7pIY6KyKofFytrwOKpGiXwwVEBApl947NE7gdaWYKclnDR
-	 LMntIuyr/jrBC55Rb6ohmDsFHifN1ZIaX8DElMXKP/kGVCo6awcyzsKkSyPZ8fUz5VaC8
-	 oPBIU5pFDzBokT+qwsp1nGHyhMqoPp+wJJY9NxUDsrJXzPUTq0njLet6SJNvdFQtamaVu
-	 +O97mxl2b6z7cljv8lTnQB0SFMm4QzxcXNH/ynQtuhgu0Lrlg7J5MyD+pjW2GbcrCzg==
+	t=1796248260;
+	b=O8UFiQddDNUIcgU6qiQBnDpdKBaKM+5+2PkPpXe7Aag2lyWuryuoKJrZDvDMIJxLYZkA
+	 pZTV7MMAOVtbT9G3RXw3QoBZZmvvm/xMdYnpy56JMGML4kMEKGG2o/RuAcuQTCRI5hpv5
+	 nTgrFy3a0e4sPvj2LIEy6U9dB/OqUIr6EYvquV8sTi6SJPdgaC/sYtzc+PcPto7yxL1N4
+	 vdA0NsOCauFVkSUUAJn6OvHyjv5V4st0ZsImjpq5021XCixeIS5MEaHGEEuK8kE32RjvB
+	 ++z1vnUannOQSu+io063e8wbzCzRf2Zn+iMh5aOiI859J05tRbEzmx7XEdnaKmhpnYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796248260;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
 	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=A/Lces7IEqJ7arehs5Fc5P0KWk+upxz+uNZBPSu4qZY=;
-	b=oxDqZeRw2/nXnIKhC90Uns4Ek90iz7Ypm4iSCA8FOZDI6+uEh36bMrYvfsqYN0G/QfQn
-	 Y+fORxFSboGFjt/eQqANXZh8lItvFyH39Grm9gk2rE1JG8UbGIiGfDXaSyfiOvDZP919U
-	 8wrO36jwT7dN1uweFSaWAUcmbeRjwi8PPbixsOmEehcNv7Yyhi2Hom/WV+xu+CqvcXtqj
-	 eWeTiFbz6ddgqa96qMtw7r1hLAyGkc97V7nmXtxPom2CCRh//3Y3fjf6mJhWg2G1Z4aN3
-	 QYDP9htkObI+cyTr8V2by3bDS3XArH+Y9z8wAeWTqncDEde9Hm/4S8QQ0Y9vpBQNrCg==
+	bh=0IN4u5/L7Uu348bkajahQo9XFVLsBj8Ts4vo7NScfvs=;
+	b=JFkUEqH5gZJWkktI35NdXIBxH9nJcluHPXDyxNXLmG4JuRmLmdbByhIat+n0f17YWHT/
+	 wwi/a7K2y7yHi91O8Km/D1TDJId2wxizaXqDvU7bRQMUn42boFdjhWEGx7Ls26sxYNJRn
+	 b4dH03MOVbf4CcaxSuF3cdc4zYeWpMjh2L+EWLV2PAqpyLfJgu1aY7O0UirwgYseSSGBf
+	 J/vvalLmMKP/gpa0NkYZCO8TPV93O/n6wWKUo0DGorCFuy8+4IWOhp7BpXI6URiKBw91e
+	 eJDusNMc4113faf/SfaMoU1Uqa2j0lVtrZPBMc1wAoSoPq1Bb5Dt9/bypqZ1mZ6v4rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=GaZvl8PP;
-	arc=none smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=tA20zSAm;
+	arc=none smtp.remote-ip=209.85.219.46
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B18606A32C
-	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 21:46:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66B18606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7173F606A32D
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 21:50:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7173F606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=GaZvl8PP
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55d03bfd477so149310091cf.1
-        for <linux-fsdevel@vger.kernel.org>; Wed, 02 Dec 2026 13:46:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=tA20zSAm
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-9214032a2fdso114129336d6.0
+        for <linux-fsdevel@vger.kernel.org>; Wed, 02 Dec 2026 13:50:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796247966; x=1796852766; darn=vger.kernel.org;
+        d=gourry.net; s=google; t=1796248258; x=1796853058; darn=vger.kernel.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=A/Lces7IEqJ7arehs5Fc5P0KWk+upxz+uNZBPSu4qZY=;
-        b=GaZvl8PPxF7G2f1WSONKQKv6YmJjq6rBvvGtE583XSxVyO6NeU3uWXXNbhFIZVOBGl
-         u+EnlIzJVYQ/Tm4mZ0ogbbWx4MppBIou+yGUp+Q6sbttJKyum+kU39FzukLcv44OPoOu
-         LSIhZzJIJLr0RqciXHBTmVOP1DFLXouVUntgwDt1PVOos1wFsMQl0+t5gk0zcPXgCAWm
-         CPmR9jZ2Mo7Aql4uPrzjxgv6arKvsTdmA1FxVOwmF5iM/XC5rdRN18CDqzwcddGHnq6F
-         sZiPz+rgBzVPmzm9UBfDxHFQNUwrrUVH2bilpvsyCKYsMk5Q9QuJesRiGJSvXd5FHrqO
-         pQbA==
+        bh=0IN4u5/L7Uu348bkajahQo9XFVLsBj8Ts4vo7NScfvs=;
+        b=tA20zSAmOSPyk23DjE+5pwGgheeMTvIPIB83k+S75BLA/VlRS/HqXUrxbjZyeILcoc
+         thHnR4S2uFe1E2K65EWDReIL1Ns7+5vZXCvLr5UYa5kdhxi5pV5EY5Dt5hQcTz4P6btx
+         CCvkMutofJhVTIRsVS+ML8XEFG6Gl4rrOwzhFOMGhG/iM6S4Mnn2Fz1L+HedhExhTCmI
+         jgYBjZAj4O3tYvRWFoyPNTskzizyPkLYygjEFaeL4VULyuM7nZT4UtTHPNDoGxkV4IAc
+         JHZfgdM40YfMMxb+8T+tBlOsJVkdcZthoTC+9zjOi9r0ok0rHbHfCQWHORGtcVVXk1fc
+         jr/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796247966; x=1796852766;
+        d=1e100.net; s=20260707; t=1796248258; x=1796853058;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=A/Lces7IEqJ7arehs5Fc5P0KWk+upxz+uNZBPSu4qZY=;
-        b=sF7lSeP1u0YMb8ZOO3G3yLPYm5nEdDjur9IkkA/cGhfeHwKHRHPviIRH+xKoqp3sil
-         6rAaokaXEkps7VGHdgJAgU+7Wt38SxZgxj3VHI1LzE9xPgSOnE7zWyREKo0xfwsF+MyD
-         N5xE912XoSR06j+je2ZEESEvrgeWz246u2Txa/jN9wTvKaa5PO5X8UUVVY0224It6JwE
-         zvo4uagkDVxk9kxDbSGkmGrQr4AXJn25yNgh0uJWd1mOg8AbU3osf0PE3ICHLNpUANET
-         Z4m7zhOzHSRz1KAx0K+9XebhoV3aqiBDBSAf/AS4dY6g4Nu2mTwB0y9ZSwmGmRbwvBM6
-         6wPg==
-X-Forwarded-Encrypted: i=1; AL+hErF/DSTVMbQNZMRJN7beQcjimESo+7HcnkfbAh9OmKb6ittVIfaBdcSj+LivPJ7cIMkAkZSc8fidsXQJnevI@vger.kernel.org
-X-Gm-Message-State: APuU4Z8qIgonmdlHMvp1tFTPmaGlPAQfUoxrtdbI6uYjazUArabQru6k
-	dvyZCd9PkXojjQcGW3tYESA5spx8t11f3juE+mXSAqi/5DNHJb8BnuX7FewY/YkPme/91xiuae5
-	Yl69P
-X-Gm-Gg: AZFdTZcULFQJQdivfqU3qhAM4X99LfrqdoM3d07pX4djcWC7Lj37t/rsJ57Pr7OjxvT
-	6PysxGkTaeuiMBnMS46npauKg+cgjJOE7X6Yjfa8m4IAnQw3cgjQhSJzWwyq8ZFP77bBjak6SFw
-	rp3aVBlYpegKFenPQJ4cdOe256IcGcKan6J6QQMc2nr30+diLOrIARyOcjHhwzIMYA2R2B9oQFy
-	vaEz9CUGMF3quIFADAlUu8JQBq6OLMXedHU4jUyNQZ8x6ruPD3O+O0jOQ9f06MMo+4pMA6rYTDh
-	8P+BjLgXObOy59KBmZLrGd3NhM/sN2PFkxClwCpYRK56uuuz3mQtTQu10R55xxXJP5df02O1Tfc
-	FjDk9kn+rNjzLhYnH2Sy5vDax3cGRC1e3uVZ/2UKIUZkuXHnHBXvdgSjzgVwuE+r7lKuKTKBuoa
-	CHCXUAB3BHbCzaEGg3eCfPNOr3OSOhA9lJTPviyRm0bBft0tzwVDvqd1NdjvOKFZRu58PbH+GDn
-	1BOFZJ/WZXMSo0G/duUc7T5XhqthZKJoIiwLwbw4SvaSr5nfkO13HENfRU4HpQjblSRE6GO2lnA
-	u7ZjX37cZn9zaipOtLFT5NKg4Tm5CwRksYnPAmv2a0PBR10/3N56u3A/p/ZqSO4J0Z4YGy9CNVz
-	siP8+T5/ZrIhI/99fRMHntj37e5ok
-X-Received: by 2002:a05:622a:413:b0:55d:3721:873c with SMTP id d75a77b69052e-55d76a65140mr770899481cf.34.1796247966133;
-        Wed, 02 Dec 2026 13:46:06 -0800 (PST)
+        bh=0IN4u5/L7Uu348bkajahQo9XFVLsBj8Ts4vo7NScfvs=;
+        b=XycDIqkf1y/TW9/ruDBbeh/2+9MIe9PeOmG1wnWU+cXo916wp2gPbpvkcmJI5tGqKx
+         rgk7L06RNZQjMOKD1Km1Am5SXDwsdoXsCG6eppGRU0dYjoMzIHlreSO1zXI9rnWO/Ebm
+         HyWKZ2EeIg4ywKnqXVQrBeGKZAYic99ZUt9od9stxiQPXySwesCsvoSyViUmKh3Duxlw
+         IgirTrxPECTCn0e49XbQxT0f4+9GnxliCO83fDinU8UQSA22oVSu2aaz6Kz6PcgHA+i0
+         PxLvPS7dh+770ombrzWZHjSvTkipWG9PuSZCaB9NKaSSPoVJTn5TiTupddFifRPNo9J6
+         /4MA==
+X-Forwarded-Encrypted: i=1; AL+hErGD04JST3E41tPJF4hArZwDHrTLxOGFMA6iAEH1zkQHK7wDiY7e6bLTJmXt2lVNpT6SXm8Vb9AXdbefDbMh@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Q2yeDL89oes+IKsomIiTtmfkkmmdp5LjMloOqII4gnmM38wce
+	9CDYk92ExV7fcNqc/8V5ZJX8G33bOYz9n9l1rG+6w2zuE8MZUtlLF4ylEwHP2/YA3Eg=
+X-Gm-Gg: AZFdTZeH7I/BRdzyp6osVmLSQpaAQrH9yk/RxUjBw34we6dVj+2prTROuOAEThE24nO
+	MQGVNnnuhIiQv/nARxSEZBINYgdw0PPkuzQmMHOMYbqTO1C+XjI5K9ZWH3wBGSseuBA1GuRs44x
+	NMJSPeTBLQp/IBxVxP3J+UbsXJUvVuF7eCHopOm7awNlENUEXvnblBfdkV1z7gdrmKjX/ICbqJ5
+	/C+VpMDfM9dGH3vPw4XbkqRtWawERopiO6Jiktchzn0rnADoz5Ce2aGauxsIOPqnCpq5g3J+vqA
+	QbBbcqiyfOXFyWiwmxLhxr9wkXPL3N/sQ/s5xHsn2QzmQHAyO63eG91JKG+3f5i8TxA2bR1cTL3
+	BVnNKOKXZR2ZuI4zX4MB2MuJnFn+31uv6bIFG/VWSGyhzmhNUQnRnVSPVTBoftIbBurFr/20gZF
+	HglF4sF8SL0oirUjXvATx6PQHYXGGRSrQd9uXNfDZjpLsdfyHCe7ruKOEPDPWV++/hxlznkIry2
+	VwG98B4H8xt0CYIWyOAp1kedXqcSQ5Idt+AeeKL0JaiVzIggJWBKwNm2n1kG66MY/TmGMCH8OGE
+	4s1P9Ns1mTU3sSohie3+36UbeT/aNZKRmctsWdRc3t69qTdW/RvSKg7+UyRRpsJXHeM/LW8A/lF
+	np2W8bro=
+X-Received: by 2002:a05:6214:8622:b0:921:7b03:3fa2 with SMTP id 6a1803df08f44-9217b0344e2mr468044586d6.55.1796248258347;
+        Wed, 02 Dec 2026 13:50:58 -0800 (PST)
 Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55dbcddc13csm203336191cf.19.2026.12.02.13.46.04
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b0b10sm364754306d6.10.2026.12.02.13.50.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:46:05 -0800 (PST)
+        Wed, 02 Dec 2026 13:50:57 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -92,8 +91,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 18/32] mm: consistently check MMF_UNSTABLE when
- populating in CoW mappings
+Subject: Re: [PATCH 26/32] mm/ksm: look up the folio again in
+ cmp_and_merge_page()
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Hugh Dickins <hughd@google.com>, 
@@ -141,61 +140,41 @@ Cc: Hugh Dickins <hughd@google.com>,
  linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- Chris Mason <mason@kernel.org>
-In-Reply-To: <20261129-fixes_core_3-v1-18-f66094116801@kernel.org>
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+In-Reply-To: <20261129-fixes_core_3-v1-26-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-18-f66094116801@kernel.org>
-Date: Wed, 02 Dec 2026 16:46:03 -0500
-Message-Id: <179624796382.2841792.15919708104381848890.b4-reply@b4>
+ <20261129-fixes_core_3-v1-26-f66094116801@kernel.org>
+Date: Wed, 02 Dec 2026 16:50:56 -0500
+Message-Id: <179624825614.2841792.5165852931013364924.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
 On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> The OOM reaper and process_mrelease() zap private mappings of a target
-> MM, including CoW'ed anonymous folios. Re-populating these page table
-> entries is bad: it will look like a memory corruption to anybody still
-> accessing the MM. For example, a read fault could map a pagecache folio
-> where the process previously mapped a CoW'ed anon folio.
+> From: Chris Mason <mason@kernel.org>
 > 
-> We must consistently disallow populating page table entries in CoW
-> mappings if MMF_UNSTABLE is set, and we must check under the page table
-> lock.
+> try_to_merge_two_pages() gets a page (not a folio) passed and can end
+> up splitting a large folio in try_to_merge_one_page().
 > 
-> We are still missing checks when populating empty page table entries
-> in CoW mappings in:
-> - filemap_map_pages() (fault-around)
-> - do_set_pmd() (fault-around, MADV_COLLAPSE)
-> - the vmf_insert_*() helpers (fs DAX, drivers)
-> - UFFDIO_COPY, UFFDIO_ZEROPAGE, UFFDIO_CONTINUE and UFFDIO_MOVE
+> However, cmp_and_merge_page() does not look up the page's folio again
+> after possibly splitting it, but compares the stale folio against
+> tree_folio since commit a35d8872dae7 ("mm: remove PageTransCompound()").
 > 
-> Let's fix it by adding these checks. To avoid duplicating code, add
-> vma_may_populate_pgtable() and document it properly. Also extend the
-> documentation of check_stable_address_space().
+> Consequently, we can end up locking a folio we hold no reference on and
+> never unlocking it, but unlocking another folio that someone else might
+> have locked instead.
 > 
-> Also fix the check in finish_fault(), which must really happen under the
-> page table lock to handle races with the OOM reaping correctly.
+> Let's fix it by looking up the folio after calling
+> try_to_merge_two_pages().
 > 
-> After reaping, populating page table entries in CoW mappings now
-> consistently fails (e.g., with SIGBUS or -EFAULT).
+> This has medium urgency, as ksmd can leave a folio locked.
 > 
-> At some point we should probably consistently just use
-> vma_may_populate_pgtable() when populating; also, we can think about
-> checking for the existence of an anon_vma instead of checking for CoW
-> mappings. We should also make __oom_reap_task_mm() check for
-> vma_is_cow_mapping() instead.
-> 
-> This has low urgency, as the target MM is about to go away anyway. No
-> need to CC stable.
-> 
-> Fixes: aac453635549 ("mm, oom: introduce oom reaper")
-> Reported-by: Chris Mason <mason@kernel.org>
+> Fixes: a35d8872dae7 ("mm: remove PageTransCompound()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: simplify comment and description ]
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-used uffd + a child locked in inode-lock wait and reproduced
-this pretty trivially.
-
-the new hooks everywhere seem regretable, but I don't see an obvious
-choice that deals with it - and we're effectively spewing random data
-with this bug so bleh...
+was able to prove and observe the folio changing with a race
+and showed this fixed it.
 
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
