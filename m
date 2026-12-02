@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202605;
-	b=pkNqpusq4dt3NoY5n/ky1Av+LXRQdDNdUn6xz9nZ9MgUw6YmOjejF64kJtSRvpLy2A9a
-	 lFo31lzuN5rdyKC1yfrb5pCRYG1iK3Vnzro6lr/0wE97A25YszuEt6YUvHaoeLBgUlVDK
-	 t+oj1pjh3mAeBLoxQayjGPqjVhdw1z0cfJRabDqC6ya6toMW8Jcgc/4GFkyupThxtLnkk
-	 ThLy8h7/tmAiQfKiyMOaL5/AbFBRof7KWX/cK14kX3TquVUy5uyR0imXssMH+UZkDEM1H
-	 lj61507/erVradpdcd6qBuNrhcSFMLnmiD5/kqFXq3PtBnogNDtJgkt6ITZiFXiHkqA==
+	t=1796202720;
+	b=UGJxidrqG0h0uVoSdhyXZcj0duJ4Q/gMiomvaU7M6kRQR8GS+BBiZLgPY/H6Yd776zb3
+	 SdbP9BvfqpoGQw9zlzi1LtmQs+5IuLV2I+5ctNMuTqRXU+jk/ZXk1wo1PRHRh02t00L/j
+	 e4BIxTKjfG20GlbwWaUQRvMtpHKInWNz+U5TfdxBCdgY9PyE2ZzQDLIdrTKb+VV+3TnbT
+	 ugv8mm30+nQbITIdrbKYb23dQMrOYI3fxmkUDgFaXah7M4Iyct/Dye9KK1kHGHA5aD2ez
+	 Eotx60rSqbRTfBOQjVylJkJ6g6CtjUO4YXxz7q1q6gs1SSIlZJzKGiOhO2xWj7wOLRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202605;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=oz9p4VCIJWcEUPsZjj8g8XVO/iLHfTT3r95oNn2rZrI=;
-	b=RfLLpUIpZ7WRiWInOFQF1tpuW4uCFjs+qQl2/xXlQX587B2SDDk/tEF4ffxUQSW1iQFd
-	 Zr/8Bha9vtGVpgBYSiVnZ+Src+a59ZXk5xxGYveHhR9vd2/7VU5jrXXENPoA3nNrz7nQA
-	 2uykYVqhiziPHzS7y0RjRdmHopUp8voxSo2OdtWxrI7UpNtwJ9qY1eUh52OpIeRPOodTj
-	 SqDHI2jbvCXt/iC6QJ2zk1U0LYmKYzSULtwgnzlcTrTgcFNChvSZ2Vktsq37+n9LyCDaP
-	 E59xdlcOP42aUQ2ccQSsw15x3UneDdCftzL/dDdLzMDMlZwWzZiV1eRhGGTjUbpYQQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202720;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=1D2ESOHzlpJGDXUDsKaAj9nPgMT9qXckwXe6uJA4EIU=;
+	b=23Fkg0xIZI2MtTUhWXqC2j5f/mj5X+jKNWTDWyzaeT/5zMI6oNdkEU45PDAzplBOLxhR
+	 JFW7d7GPc5ruzSSTQaQktEn1LsJw6hJzB5Ev0H3QBq2rk0ZpCt+T2LoSszWLe88JGEyeP
+	 8FZ6zO4hqriVWILH/lWdM20cGMQ+Pn8cdgZ1n0SJ00BnatCM6WcUU4RsO0HKEXG15LyFH
+	 h0MbOMdJ2yFLCAM3ZOUVWkAlDJEKE0FaYYot3O1gJp9rTF3OWciKAmZgNoEW8EOrozbwm
+	 57FgIpeCnSfNi29s83aP+jRU6SPbstu3nj2wtuYR0r+G9bbX/1ov1bdUAgx/GnyML9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="E4n/bxXx";
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvrTKRfS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6D4606A31A
-	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 09:10:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF6D4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6A4606A338;
+	Wed,  2 Dec 2026 09:12:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=E4n/bxXx
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5127c7abd5so1951464266b.3
-        for <linux-fsdevel@vger.kernel.org>; Wed, 02 Dec 2026 01:10:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796202603; x=1796807403; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=oz9p4VCIJWcEUPsZjj8g8XVO/iLHfTT3r95oNn2rZrI=;
-        b=E4n/bxXxMFqwHT5S8Rv3A3LuzgEeS4Vp/IHDB1KCYKYa2iawQzcO0+yIyKotWo/gFa
-         Es6Zz9iA4ig697W1d5u518XeJ+AvWW4yjd5U1ggG/i3sHb5qAXkiIOEjFQTvcb1VYvdq
-         8jS0WWZWLQP6Dmlx4h4xH+fcdyWlo9C958X60ki1tvIxjdQBxsfBcEfzZNGfU7Uj0Lyi
-         7IN+/5CiNjTrmoIDcNenawGRhlOUFS21/ufnZhAG+UCnQCHyilP4LatQcjRC676wSO+n
-         dlD1zgjEL/WA6BLeMQxq87aGYG8f8blXgnjYacAphqLevg8o7DEpaBwJiiBCbP+CsjTk
-         Av8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796202603; x=1796807403;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oz9p4VCIJWcEUPsZjj8g8XVO/iLHfTT3r95oNn2rZrI=;
-        b=JyCleHcU2lfRH2lZIbbC+/D11+0oPyIEue+ePVMYfOwaXQAdmo+p00lDqeme6QMpqb
-         uHAfLpm3Z5nmWo94H2UGBw3PiDs8foQNTXSlzpGXFMLnRf4UyY2J+pvW9a3P+e11ABEV
-         FzZfG2yKscJv2jvrtRk08Fm/vVPCxLJDtPXngbH/GOvsEUyl4+PMc2Z6UoBDRYAg01Vz
-         /W9uM5KuYC3UoutbLrIKdNit4Giz0ZEeliEBQBf+8xwOPaybBiXDh78k461xyvC5FJbo
-         AjjSfaKJ85s1+DTGLGQoj4XslwmXJR2ij05rrgtGrYUk8a+thttFKMv0a9vUboxfYl0d
-         oatg==
-X-Forwarded-Encrypted: i=1; AL+hErGKTYsgVqIOZhtPPSjql0fvjkC/I6/6jDrfmbaRAmH5Cv9rt1pTHk7tbcu4KBHQGqpUZPSlPgRJK/1WkMEH@vger.kernel.org
-X-Gm-Message-State: APuU4Z9c+avX5LP2PkHXHNCrXKtMMPIfhJlq1dcbhIzF8ot4+Vk8Pu43
-	iC8J6yKwqddv67L6nXQe9zdx7a+KF39L3e6wrRqHkXdf2IOFNici5ADIfIy+l3f2Lcgx
-X-Gm-Gg: AZFdTZcAL+tPFH02Gauf6s17n3bdZ9to/4BiKgEHQ3QLxLNIH1kcdQbaj+nyk4c6Y+q
-	hoXd1s3xNBAMlywIm58CvLGLm0CJ8AfVYjKjvPf59QaUtPK+HkC8PM53c4+NHP2mvrs1i6OjD6Z
-	UJhavKl+wOXudBEbR6suWOlF/7Oz+chaqVKN2UqmEjNcKk2HbCc3NbPcN3Bbsex8ueNCmkmfpf9
-	TfXZ9STZvZ7cr6T3oj4rxyb4X6ceceCFSWS8EkmT6h1VgnHb5ARD7YuP6tPbYC7vCVQUJ+/+TiX
-	Op6/qKep9TJ1NF7Ewh4StPC8BnwwG0uTOU8jOS4Cp9toCnXi0YzRd4cBMj6nXVvauhmjhPfRjcz
-	fU0qDTlDbccDMF3MxGPi6BZeZ+Ms5eNoPe00aePqj9+SyPglVxPBcKdS2YIOz2fqJaSxNv99+JG
-	IJ21oXKOO6Mw6y8YDCWwCBFYykdCGycbUVrdQ55YSMuDMWaWVtyPj8WsTHUXBQ+Eiv6nC+pdlsE
-	arP2+Uhyr0gtfz2vSnL8BYd0leMPCkhH65jSYeyMEkKKt/zjCpWpBt3UfCQ1LSoJW3jj900TQVj
-	EFKrfpNaU5uJp06fbVLY7sEU/oKWFfdElYRJwqQTn//RpalXZd1s1j2deCWvH/c+RA==
-X-Received: by 2002:a17:906:6954:b0:c25:504a:1e25 with SMTP id a640c23a62f3a-c513a5ebc65mr2496612666b.13.1796202603083;
-        Wed, 02 Dec 2026 01:10:03 -0800 (PST)
-Received: from [10.0.0.233] (tmo-084-240.customers.d1-online.com. [80.187.84.240])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b01e242sm1286561966b.82.2026.12.02.01.10.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:10:02 -0800 (PST)
-Message-ID: <7a6173cc3cce42a100b202dfbc50587134ceafdb.camel@amutable.com>
-Subject: Re: [PATCH 0/4] namespaces: close two ways out of a chroot
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org
-Cc: Jann Horn <jannh@google.com>, Josef Bacik <josef@toxicpanda.com>, Serge
- Hallyn <sergeh@kernel.org>, linux-kernel@vger.kernel.org, Alexander Viro
- <viro@zeniv.linux.org.uk>,  Jan Kara <jack@suse.cz>,
- stable@vger.kernel.org, Ozan =?UTF-8?Q?A=C4=9Fdepe?= "(NullSecurityX)"	
- <agdepeozan@gmail.com>, Forest Huang <foresthuang3@gmail.com>
-Date: Wed, 02 Dec 2026 10:10:01 +0100
-In-Reply-To: <20261201-work-mount-empty_mntns_chroot-v1-0-070c96c234bc@kernel.org>
-References: 
-	<20261201-work-mount-empty_mntns_chroot-v1-0-070c96c234bc@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvrTKRfS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C26D91F000C1;
+	Wed,  2 Dec 2026 09:11:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796202720;
+	bh=1D2ESOHzlpJGDXUDsKaAj9nPgMT9qXckwXe6uJA4EIU=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=mvrTKRfS5h5UonQmj1rXdFXreYjfsLU/l0Jyk2vXQlT/Jh74deJ0ovdbbS7N2w4Kh
+	 1F9ZIJMpjRRpZJXGfQFJLoaOWoHfRqMq0zleeEqcA8utyiZmZe3WxTxosphgLRnq/b
+	 z9uCZcSD4yLA2fWwOJPImVT1dYVTviIsNm5KQD9hcts/rqmZy+RqPLamt7CsLgKzn1
+	 TAuQSwWAPpaby0dVchz0CXPEuAekXhzbyZMLAyxbhj/1ZPsxRs39NuZdySnwvPqdDh
+	 T0tk1zyGAYdR0dqfoQbjrl6+/uyQC6Nnajgp1bNsKx1lJoU7iLqfKxrJj/2XSXPGtN
+	 N6z63rO2jpw9w==
+From: Christian Brauner <brauner@kernel.org>
+To: linux-fsdevel@vger.kernel.org, patches@lists.linux.dev, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>, 
+ linux-block@vger.kernel.org, netfs@lists.linux.dev, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ linux-doc@vger.kernel.org
+In-Reply-To: <20261130214518.505775-1-rdunlap@infradead.org>
+References: <20261130214518.505775-1-rdunlap@infradead.org>
+Subject: Re: [PATCH] iov_iter: fix bvecq documentation warnings
+Message-Id: <20261202-kneipen-hierdurch-satzung-b767badd7532@brauner>
+Date: Wed, 02 Dec 2026 10:11:55 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -104,76 +61,39 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-04696
 
-On Tue, 2026-12-01 at 13:37 +0100, Christian Brauner wrote:
-> CLONE_EMPTY_MNTNS lets a chrooted caller with only CAP_SYS_ADMIN
-> reset
-> its root to the empty root of a new mount namespace. That doesn't
-> make
-> any files reachable but afterwards the caller isn't chrooted anymore
-> and
-> can create user namespaces again. setns() requires CAP_SYS_CHROOT for
-> the same thing. So require it here as well if the caller is chrooted.
->=20
-> Ozan pointed out that joining a user namespace never got the chroot
-> restriction that creating one has. A chrooted task without any
-> capabilities can setns() into a user namespace owned by its uid that
-> some unchrooted process created and chroot() its way out. That one is
-> a
-> lot older. Refuse it unless the caller has CAP_SYS_CHROOT in its
-> current
-> user namespace, i.e., unless it could chroot() its way out anyway.
->=20
-> A task without CAP_SYS_CHROOT that setns()es into a user namespace
-> from
-> inside a chroot gets EPERM now. Creating one there already fails so I
-> don't expect anyone to rely on that.
->=20
-> Both come with selftests.
->=20
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+On Mon, 30 Nov 2026 13:45:18 -0800, Randy Dunlap wrote:
+> Use "@flags" to refer to the flags parameters. Avoid "*flags" since that
+> causes warnings.
+> 
+> Clarify the Return: results for success or failure.
+> 
+> Fixes these warnings:
+> Documentation/core-api/bvecq:259: fs/netfs/bvecq.c:65: WARNING: Inline emphasis start-string without end-string. [docutils]
+> Documentation/core-api/bvecq:259: fs/netfs/bvecq.c:138: WARNING: Inline emphasis start-string without end-string. [docutils]
+> Documentation/core-api/bvecq:259: fs/netfs/bvecq.c:143: WARNING: Inline emphasis start-string without end-string. [docutils]
+> Documentation/core-api/bvecq:259: fs/netfs/bvecq.c:195: WARNING: Inline emphasis start-string without end-string. [docutils]
+> 
+> [...]
 
-LGTM
+Applied to the vfs-7.5.netfs branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.netfs branch should appear in linux-next soon.
 
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-> ---
-> Christian Brauner (4):
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 user: don't let a chrooted task join a use=
-r namespace
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mount: don't let an empty mount namespace =
-undo a chroot
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 selftests/namespaces: test joining a user =
-namespace from a
-> chroot
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 selftests/filesystems: test empty mount na=
-mespaces from a
-> chroot
->=20
-> =C2=A0fs/namespace.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 9 ++
-> =C2=A0kernel/user_namespace.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 9 ++
-> =C2=A0.../empty_mntns/clone3_empty_mntns_test.c=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 36 ++++++
-> =C2=A0.../filesystems/empty_mntns/empty_mntns.h=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 18 +++
-> =C2=A0.../filesystems/empty_mntns/empty_mntns_test.c=C2=A0=C2=A0=C2=A0=C2=
-=A0 |=C2=A0 85
-> ++++++++++++++
-> =C2=A0.../selftests/filesystems/failfs/failfs_test.c=C2=A0=C2=A0=C2=A0=C2=
-=A0 |=C2=A0 38 +++++++
-> =C2=A0tools/testing/selftests/namespaces/.gitignore=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0 |=C2=A0=C2=A0 1 +
-> =C2=A0tools/testing/selftests/namespaces/Makefile=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 4 +-
-> =C2=A0.../selftests/namespaces/userns_chroot_test.c=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0 | 124
-> +++++++++++++++++++++
-> =C2=A09 files changed, 323 insertions(+), 1 deletion(-)
-> ---
-> base-commit: a63f17c4cacafcc9ff8c88651b42cd62b936d729
-> change-id: 20261201-work-mount-empty_mntns_chroot-7372785b88f6
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.netfs
+
+[1/1] iov_iter: fix bvecq documentation warnings
+      https://git.kernel.org/vfs/vfs/c/1dba15fc01ef
+
