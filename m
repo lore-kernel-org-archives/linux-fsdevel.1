@@ -1,64 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200250;
-	b=TeRKja/TQnwWStheXdQuzuTnHOEMQmDVBOca5ESwpPLHbYB/yor8YkGU7eYAdHZFIPzC
-	 AwP4lMlcgINPHidRS/vy5dmtnUXkWFzD6b9VvBkjjQ47hbaj0kRcQFdR3V7StDbPwMaH7
-	 f1vUpqAT+5TGHIltjFRVKD5t9u14sjWpAtwnYKcTvJXTvZDWDYQq988DrhMnx2KHraufu
-	 coPwcc2DUiwGbcvPwpTrQ3GbLHRf2r9aUGGdLDKQr+C+WYlAwkiIAqUiGkJyUH8eNKjey
-	 26cUYVHq6UxoeteK7ZuahD1Tj02QcQFbNRL0UEmER42XdZc1MN+EWLzcJVNCfmo/c9w==
+	t=1796200326;
+	b=Adnx6AWRFhmnSIlh7YCtRMAyr7aayqeX/AcZ5HW56PyTYmxAldoOOExFOmfGBH+5+5J4
+	 yZw5xPu7UGFRWgE3i+NDCKgH9PnbvUcJ7KTc5Q0GTUPHFLnEcHLfxDQvJFTP/UiLGsdpn
+	 bo+99hk9PVfjvwKJ60bF2GbAXaXVg6JwxPL3Q2236zjOQNyCMaxIFBuQnrwC9/3csX0yS
+	 qVSXxL8pY474tU0Mke2ArFbn4O3MwzwBQNglCdxLnRy0eTBZodtrKTcF6c3d1q/d6Z2Xr
+	 Wh86WA/Qr49sv+2+kvocKIGKmnBCQLBw/CLo2HQWw7vzVn9wCGc+JqSp9f8DkDoeN5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200250;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=f7oM8ppR7a19BnQF7ecB+QIh78AD+JTEg9GfOb6XMbw=;
-	b=zMaMLXV0bb0DHf870FuJbcUChTp3IXpEHaTL+EzILQS53jNm4HLRhCkraOSxaKesMeZb
-	 XwT64+1CgyCbs4h7QM0qJ2PiQCGRFdlCRf2UshHZxiLl0mIJtyzCmhG5ZZBbW0JEV7+5f
-	 yl6Rfi+k2t8EZPWl2OO2JmwYfCfIHS1nfhRy6YmJ/IdJ8EMGjV+Szyn1zEhFBZb1MGGzy
-	 TFMMT0iuXJF3ktpv/6vRuLNBfglQ4coeAIaMVVQGNbfk+2g0h3xrl3AzmMANLJaTiHBl7
-	 ymcyuRDYC7ZFYwn0ZeBRt2pTAiKyYOtC3fhwqNWPl8DzkSAM9t1xgqwC7QbJVrN53ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200326;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=vJF2nULP1HV2KdgZZN4783ExZJRHxtgruPatlGfKziE=;
+	b=HA3cXi22Me+ethCasWuFN8EmrSWrw47spxmig4VwZXKELkZLnfuJrF5btSjLgXR+SR6i
+	 7NIPjCOLprFmFZmIei7yHDHkmb4EnX+Xc1MTcaRVAM9XvOJ02DeLsKAWiuI9kVPLSfsUu
+	 IR8OYfgL7jHPezhUuuNRVMwIixtQiqGlaX2bmniBJ0dDJ39yKcCWNJk0cvgQ2Ec/mkFeg
+	 rVRJmISP4dA+2qySbJJ2Wit3LB/kKv8VJy5oSUGgN2lasqvzPYIZGA6pwMxWPWb1xDpH5
+	 tqY5rVTnaVuphlxR/oxNrYq99iEIABp35Wt7qhhGxB6n2dJGKGHav6bjonJodE48eWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8f37uJT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ixnA3bTG;
+	arc=none smtp.remote-ip=115.124.30.131
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4443606A322;
-	Wed,  2 Dec 2026 08:30:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABF97606A323;
+	Wed,  2 Dec 2026 08:32:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABF97606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8f37uJT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3C2B1F00893;
-	Wed,  2 Dec 2026 08:30:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796200250;
-	bh=f7oM8ppR7a19BnQF7ecB+QIh78AD+JTEg9GfOb6XMbw=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=W8f37uJTyxw5BY2lI8U/SECWMxpRAi6ZuIc3VRfSs+otm50dEt41O7hYlChtj6bUW
-	 zozPAKKXht6gJQ7XT9wWprSME08hXNeVDUD963rPS6+0kp0OknhPP3JTh46FH6U1UY
-	 UUi9YsJ0B1os0tjycbBivTlRpH9t21yzs9ow9nCsSd/5QAcGW+iSWvF/Wta0RlM8jF
-	 EQ6H1bGR5mg0B21uJXJCBPpPsGeYKLe4HR8U+Qv4xPrpoYeYKHNrs1awNdeSbuKc1y
-	 tNyR6K2IYxl81YuEeAmNup6AasSMDfeLDrP3yZb4tM9GA7zJ7DerNl9lWO2Fb2erhz
-	 nO9/eMVZgQSzA==
-From: Christian Brauner <brauner@kernel.org>
-To: Jan Kara <jack@suse.cz>
-Cc: linux-fsdevel@vger.kernel.org, 
- Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev, 
- Mike Marshall <hubcap@omnibond.com>, 
- Martin Brandenburg <martin@omnibond.com>, devel@lists.orangefs.org, 
- Dave Kleikamp <shaggy@kernel.org>, jfs-discussion@lists.sourceforge.net, 
- Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org, 
- David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
- linux-afs@lists.infradead.org, Miklos Szeredi <miklos@szeredi.hu>, 
- fuse-devel@lists.linux.dev, linux-block@vger.kernel.org, 
- Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
- linux-nfs@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>, 
- Jaegeuk Kim <jaegeuk@kernel.org>, linux-fscrypt@vger.kernel.org
-In-Reply-To: <20261123085601.21199-1-jack@suse.cz>
-References: <20261123085601.21199-1-jack@suse.cz>
-Subject: Re: [PATCH v3 0/13] fs: Various I_DIRTY_* state handling fixes
-Message-Id: <20261202-korallen-unabsehbar-helft-97c2e9bd4c9c@brauner>
-Date: Wed, 02 Dec 2026 09:30:42 +0100
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ixnA3bTG
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796200322; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=vJF2nULP1HV2KdgZZN4783ExZJRHxtgruPatlGfKziE=;
+	b=ixnA3bTGOBoKyrcKsKLpzcfl0oAVJiYCPq60JWIgvP2Xs/C1tCmVaC8GqL89PJpHpXQSFVniPS9OX6oKq3Z/PUpF2eeGyu7+RqonckDx/SmKzCe/E9ihar+7r7H44aQKwY4/VfIn7quQpb0LI1ZssNhdoI2T/aesFPZ3XEQriwg=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R921e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XG8XEoq_1796200313;
+Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG8XEoq_1796200313 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 16:31:57 +0800
+Message-ID: <bd785a68-6240-4649-8ac9-86f7a4c601b0@linux.alibaba.com>
+Date: Wed, 2 Dec 2026 16:31:52 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -68,62 +53,94 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 04/32] mm/shmem: fix commit limit bypass with very large
+ shmem sizes
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-04696
 
-On Mon, 23 Nov 2026 10:00:35 +0100, Jan Kara wrote:
-> this series is a result of my audit of I_DIRTY_* state handling fixes. Over the
-> years some pointless code or code with smaller or larger bugs has accumulated
-> in filesystems around handling of inode dirty state. In particular testing
-> for I_DIRTY_PAGES is very subtle (and racy without holding i_lock), some places
-> forget that I_DIRTY_TIME also means inode has dirty metadata etc. So this
-> patch set removes direct checks of dirtiness state from filesystems and either
-> change them to directly testing PAGECACHE_TAG_DIRTY or to a helper function
-> which performs appropriate dirtiness check reliably. I think this has gathered
-> enough feedback to enter VFS tree now.
+
+
+On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
+> VM_ACCT() uses PAGE_ALIGN() on a loff_t, a signed type, which overflows
+> for sizes in the last page up to LLONG_MAX (MAX_LFS_FILESIZE on 64-bit).
 > 
-> [...]
+> With the default shmmax and shmall, userspace can trigger this through
+> shmget(IPC_PRIVATE, LLONG_MAX, IPC_CREAT).
+> 
+> Consequently, the resulting negative count makes __vm_enough_memory()
+> succeed and lowers vm_committed_as such that it will go negative. This
+> effectively disables the commit limit with vm.overcommit_memory = 2 for
+> as long as the shmem file exists.
+> 
+> Let's fix it by avoiding PAGE_ALIGN() and just using DIV_ROUND_UP_POW2(),
+> which cannot overflow. We now reject such problematic sizes with ENOMEM,
+> like any other size above the limit.
+> 
+> On 32-bit, VM_ACCT() can still return numbers that don't fit into
+> the long that __vm_enough_memory() consumes. However, only ftruncate()
+> to 8 TiB or more, through an fd obtained via /proc/$PID/map_files for a
+> shared anonymous mapping, can trigger that, which requires CAP_SYS_ADMIN
+> or CAP_CHECKPOINT_RESTORE. So we'll leave that alone for now.
+> 
+> This has low urgency, as it only affects systems with
+> vm.overcommit_memory = 2.
+> 
+> Fixes: 09cbfeaf1a5a ("mm, fs: get rid of PAGE_CACHE_* and page_cache_{get,release} macros")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
 
-Applied to the vfs-7.5.writeback branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.writeback branch should appear in linux-next soon.
-
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
-
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.writeback
-
-[01/13] bdev: Drop pointless loop from blkdev_flush_mapping()
-        https://git.kernel.org/vfs/vfs/c/ad65f26a4d9d
-[02/13] xfs: Drop pointless I_DIRTY_PAGES check in xfs_can_free_cowblocks()
-        https://git.kernel.org/vfs/vfs/c/7fd3a7d32e05
-[03/13] orangefs: Check PAGECACHE_TAG_DIRTY instead of I_DIRTY_PAGES inode state
-        https://git.kernel.org/vfs/vfs/c/966cc230ee14
-[04/13] fs: Provide inode_is_dirty() helper
-        https://git.kernel.org/vfs/vfs/c/f0a63a136559
-[05/13] jfs: Use inode_is_dirty() in jfs_fsync()
-        https://git.kernel.org/vfs/vfs/c/8a9e30dfe67f
-[06/13] gfs2: Avoid racy dirtiness check in gfs2_fsync()
-        https://git.kernel.org/vfs/vfs/c/f39090624122
-[07/13] fuse: Use inode_is_dirty() check in fuse_evict_inode()
-        https://git.kernel.org/vfs/vfs/c/a28313a320a9
-[08/13] fs: Provide inode_or_folios_dirty() helper
-        https://git.kernel.org/vfs/vfs/c/a97fc22490cb
-[09/13] gfs2: Fix dirtiness checks in gfs2_write_inode() and evict_linked_inode()
-        https://git.kernel.org/vfs/vfs/c/bf75fbb61590
-[10/13] afs: Use inode_or_folios_dirty() in afs_evict_inode()
-        https://git.kernel.org/vfs/vfs/c/d7119953e3ad
-[11/13] nfsd: Use inode_or_folios_dirty() for dirtiness check in wait_for_concurrent_writes()
-        https://git.kernel.org/vfs/vfs/c/2033323e6063
-[12/13] fscrypt: Use inode_or_folios_dirty() instead of explicit state check
-        https://git.kernel.org/vfs/vfs/c/42d96db8d6da
-[13/13] fs: Use inode_or_folios_dirty() in __inode_lru_list_add()
-        https://git.kernel.org/vfs/vfs/c/ed23fd396ee9
-
+LGTM.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
