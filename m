@@ -1,135 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.36
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796230848;
-	b=DE81OyBK1qi2Sts0v/Zxvt7bHUXKOxcjbaN3xYsTYS4GvdycYpnp3lFlsT976Iv0QSyA
-	 8af4Seh/1qP+/8VWT6xz5bkMt4Yx1PpRJM2QR4Pg8eRLSFyPkvwcAVp9aLUTd5BajUjwv
-	 yP5+9bPLvmbUTUjVM9tiPfWwH2k4CGiOkKiNxuXgVsbLDiTvFkXt30a8wuuZz6TleHe6q
-	 bBaVKNUwgF185SS5j8gMUr6A6Wb8wKuBn4BFzy58mg3g9czhUR06YTjNVqNJNfODSyZpU
-	 wwjAiINV7VT9W7PJaQh+/HdAq8L1/SUcigKxe0Y3QcuW1pYuQQS8ULuh/8+3GbJICnQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230848;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
-	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=3poVoxeKrht2M0d7QxHG+U3FE+GYZwaVg3BbKZdky+I=;
-	b=rlNWjwAQHUjEuI31d6GgbLGrPEVaGvO53JrRziDyp+IZxL8KmpAQRezqZT/co1XCzM6i
-	 ZZs4mQUq2rPb0zAgcvl79WHUgnE7v22E336F8dNWv3Vv6lYJ744PLcO6Z4vMzh/oli/MZ
-	 cIzOYpyaFGFLmfOEp3enj3d0RrXWUGbpmHuAcSDvpObwTTo59NH1UCaS2mGpFNER/KezQ
-	 JEbi4/S8VheFP6psJ/sHLVelotVO0RvBS/UwWAcj+hBQFnibtpN8onQ/7n2f5KIuDFuc4
-	 z0yi1KJLRT2Ag507AKyu6u59crmDYeBGB3u6ExL1hb2D2WKBWzK0caj/UbwiJeYdUxw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="YoBIfO/j";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.36
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011036.outbound.protection.outlook.com [52.101.52.36])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.186
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796230958;
+	b=hSiCU56I8Yg4/iLiRnkkEpoLbd+sRuXEfdfOJFYTMd7h9/wpQ9nX64bmwh4WLpmwC09j
+	 NQf/S5pVGPlmEqATV5wn/DN6EFxKzaFp01WY1xXYAtXuJk9QCnAugV1kLP/dutUu9jD16
+	 RYWjNNUeBPCiBk/hrblVpT4iyIKnrG7PWDidk5EahcUNIBmGaOkH9UD5oGNlOfbyRybnL
+	 28iHkGYCYP0gbilqNwxB2AILqD/lLEyrPKSFvcStbqeMrsB+//B+x/dtiVSvcz/ohl5Pe
+	 LTch93UgIyiXu9bHL1hyIXs8V1BzAXCb1qDRTuw5+tmQ1nfUcbaYIMgQytMsY/kak4g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230958;
+	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
+	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:Cc:
+	 Message-ID:In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
+	bh=QYrbrmkH6Z5lm7Hn4Irq4PaG9Z39v78PylmR7WpT+Uo=;
+	b=odroxPLCffiJCAqmuicTAaR9cS1tDvse1pEtma4MlWso/sD6ck1K4l7LhLluzIndSohs
+	 ZyXSmCv3djji8SmtHmjoQjgmEYyZwQMzkhJnLLUpUPo0YnRYSn2ltUOVArF/W49buUiR6
+	 +3Q4yECPmMziAWVW4D4CqjcuOd0oDSh1jc5rQwM2OI/HQhcJr+mXi07DbtTsKznJUWhaj
+	 4rktzzdBVM5mMQ09NifHzhIEHL0T+4EvCb4x2wSJtbwq1QgK9DUz9DPtgPv7MoqpsikoH
+	 oTR/FgTSNrgS0a9lUGwZe3NlCKYEWjxtp4yR4cWNRaX5Z14MrbpkasDd/n5TVBWurSA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=xs4all.nl;
+	spf=pass smtp.mailfrom=xs4all.nl;
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=fQTQ1Wxx;
+	arc=none smtp.remote-ip=195.121.94.186
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.186])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B89B2606A31A;
-	Wed,  2 Dec 2026 17:00:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B89B2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B7DF606A325
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 17:02:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B7DF606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YoBIfO/j
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=l5rCtyzRCQyjSRy7p5TvEDx3qaVHlT2mafAPjkftU3v7M9wF6awajCBIJEAHhtCAxCa3QKC7fQWtAsKuSXoIHDgS8N2cEEAVU8E9+kSty91xZ9Ighc5ebsMRg9rHwTdFyXXuyaiyFU0714Af6bpezvM8Nkf/2fWHmjMZgkjWr+gp2Zh7qmmIOquQF9MR/1d9uu3lw+Of57tb6aesn7/c0/IbXpJqon4aWT2QApEVb+4KNwFp+sVJBo9T8JiziRWc4po5BVa/46CYIj5uxLJIZeGA2zvBqi4HyyP/rNtCaXaFv40IyM/K51/SL8yEE5gS5KdmyY2pQwDJ9nZlDipeRQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3poVoxeKrht2M0d7QxHG+U3FE+GYZwaVg3BbKZdky+I=;
- b=pSU1LekvYM4L401toZaeMn1UpADj1+5JRiBvJivLI6NIOmr8bonMARYbljbxRdFrngy38ZQefT742jOt8uDJJJ/v514bLoS1ElGn8BcC75CwjBJvPg7DHzHwuSJquNHXkYhCZcrBRBdC40yctr6qB1/eC6PPe26kwjBnu4TALMd29F47wvnYxV9cT/seOaG9XFMcWQwMzGrEILlbCvEXgxvLYgrd98jietlUjZDwBVYWevyl6kBqm1Bq4Z7RvgToK1KX9wpL3TakXno96QIsFZ2hx/NH2uxsQ/+NZW/UE9coGzE5E3v0NmIjW/It+MHUq8rxc/CX5NifYYcbl/w9RQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3poVoxeKrht2M0d7QxHG+U3FE+GYZwaVg3BbKZdky+I=;
- b=YoBIfO/j3Cg63q7ViMsnVVgeJvfe55aez+Pi18JY7VFejn9/CUS8TD5MbpX3SXvZrdAEMV0KBd42axI6Z+El7vhRe4bC+Nboc/zxabTiaqmSR1gvdAnB+z+mzcXijQ8YqNc3urRRnMy7Lbh1MZ7rqQrk86F3/3kf1Bp9WhPmsQAlSl8uz64r9fsBBrWsNCO27QATcW8Us8UKrLXDD8ZPJY6OOYOMuMJnwO5Af1tBz0+VHFXDsS3aNBIAhwH2jpVmdDGLfXSRcp4VrZkbJxy5+r91YLdG5DKcY02x4TF+SvpxnmaLT0Unh/XE1qBaLonk9xV7K+Q1rqlXV+O/uvkJTg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
- by DSAPR12MB520039.namprd12.prod.outlook.com (2603:10b6:8:518::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 17:00:34 +0000
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
- 17:00:34 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 12:00:30 -0500
-Message-Id: <DNAEORLU5NJT.356GC2XF1PXLG@nvidia.com>
-Cc: <linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>,
- <linux-fsdevel@vger.kernel.org>, <linux-cxl@vger.kernel.org>,
- <linux-rt-devel@lists.linux.dev>, "SJ Park" <sj@kernel.org>,
- <stable@vger.kernel.org>, "Chris Mason" <mason@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>, "Hugh Dickins"
- <hughd@google.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Mike Rapoport" <rppt@kernel.org>,
- "Peter Xu" <peterx@redhat.com>, "Michal Hocko" <mhocko@suse.com>, "Kiryl
- Shutsemau" <kas@kernel.org>, "Manfred Spraul" <manfred@colorfullife.com>,
- "Davidlohr Bueso" <dave@stgolabs.net>, "Cyrill Gorcunov"
- <gorcunov@gmail.com>, "Liam R. Howlett" <liam@infradead.org>, "Nico Pache"
- <nico.pache@linux.dev>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev Jain"
- <dev.jain@arm.com>, "Barry Song" <baohua@kernel.org>, "Lance Yang"
- <lance.yang@linux.dev>, "Usama Arif" <usama.arif@linux.dev>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Rik van Riel" <riel@surriel.com>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Harry Yoo" <harry@kernel.org>, "Jann Horn"
- <jannh@google.com>, "Yang Shi" <shy828301@gmail.com>, "Zach O'Keefe"
- <zokeefe@google.com>, "Song Liu" <song@kernel.org>, "David Stevens"
- <stevensd@chromium.org>, "Kefeng Wang" <wangkefeng.wang@huawei.com>, "Alex
- Williamson" <alex@shazbot.org>, "Suren Baghdasaryan" <surenb@google.com>,
- "Dave Jiang" <dave.jiang@intel.com>, "Matthew Wilcox"
- <willy@infradead.org>, "Miaohe Lin" <linmiaohe@huawei.com>, "David
- Rientjes" <rientjes@google.com>, "Shakeel Butt" <shakeel.butt@linux.dev>,
- "Jan Kara" <jack@suse.cz>, "Mel Gorman" <mgorman@suse.de>, "Jason
- Gunthorpe" <jgg@ziepe.ca>, "John Hubbard" <jhubbard@nvidia.com>, "Gerd
- Hoffmann" <kraxel@redhat.com>, "Vivek Kasireddy"
- <vivek.kasireddy@intel.com>, "Dave Airlie" <airlied@redhat.com>, "Matthew
- Brost" <matthew.brost@intel.com>, "Joshua Hahn" <joshua.hahnjy@gmail.com>,
- "Byungchul Park" <byungchul@sk.com>, "Gregory Price" <gourry@gourry.net>,
- "Ying Huang" <ying.huang@linux.alibaba.com>, "Alistair Popple"
- <apopple@nvidia.com>, "Hagen Paul Pfeifer" <hagen@jauu.net>, "James
- Bottomley" <James.Bottomley@HansenPartnership.com>, "Felix Kuehling"
- <Felix.Kuehling@amd.com>, "Alex Sierra" <alex.sierra@amd.com>, "Balbir
- Singh" <balbirs@nvidia.com>, "Kairui Song" <kasong@tencent.com>, "Qi Zheng"
- <qi.zheng@linux.dev>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
- Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He"
- <baoquan.he@linux.dev>, "Oscar Salvador" <osalvador@suse.de>, "Muchun Song"
- <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Rakie Kim"
- <rakie.kim@sk.com>, "Hao Li" <hao.li@linux.dev>, "Christoph Lameter"
- <cl@gentwo.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Sebastian
- Andrzej Siewior" <bigeasy@linutronix.de>, "Clark Williams"
- <clrkwllms@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Alexei
- Starovoitov" <ast@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
- Zhou" <chengming.zhou@linux.dev>, "Shivank Garg" <shivankg@amd.com>
-From: "Zi Yan" <ziy@nvidia.com>
-Subject: Re: [PATCH 30/32] mm/migrate: fix KSM oddity by checking expected
- refcount without mappings
-X-Mailer: aerc 0.22.0
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-30-f66094116801@kernel.org>
-In-Reply-To: <20261129-fixes_core_3-v1-30-f66094116801@kernel.org>
-X-ClientProxiedBy: YQZPR01CA0061.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:88::22) To IA0PR12MB8374.namprd12.prod.outlook.com
- (2603:10b6:208:40e::7)
+	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=fQTQ1Wxx
+X-KPN-MessageId: 2bd274c7-ee72-11f1-b88c-00505699b430
+Received: from mta.kpnmail.nl (unknown [10.31.161.189])
+	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
+	id 2bd274c7-ee72-11f1-b88c-00505699b430;
+	Wed, 02 Dec 2026 18:02:35 +0100 (CET)
+Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.190])
+	by mta.kpnmail.nl (Halon) with ESMTP
+	id 2bd10abd-ee72-11f1-b7ab-0050569981f5;
+	Wed, 02 Dec 2026 18:02:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xs4all.nl; s=xs4all01;
+	h=content-type:mime-version:subject:message-id:to:from:date;
+	bh=QYrbrmkH6Z5lm7Hn4Irq4PaG9Z39v78PylmR7WpT+Uo=;
+	b=fQTQ1WxxT5AUd6GLcYrCIO8au1hC9WVOy3vxVXZYoPOgzRd7c8IrJhTlcJ/EXapuIVoH60LYwkVjZ
+	 cHcRof/BbtO5MEw+N6kb/dkOfu9crkDugUjV/IoK/vZf/CCl5W4LKVRFmKlVQ1dsCllgmab8VaoC9y
+	 MZDpWl8h+ubstwGnSbvwIB/3aWCpKxIR5mOpl5U5ECYqX+NeMU8sc0T3mxuzI+/zldlkePnaQ7QIBB
+	 iAu3waz6ke4gKaQVbSgCDfWC7q2Z2jsOuBWlRHcS6fi3FLru45hQQ5GBjast7epEUVR6xZYv13M8rJ
+	 Ht0qFVXk63RRpb1xmLFkxMzVUyun7eQ==
+X-KPN-MID: 33|H538QPT1TGZj9qSRmrwhUYoGNsZiIvGmjvF/PBooQnXc5G6FyQtBQRxIq13DzLO
+ gYGDrm/lMwnNn0g5/RMUWWg==
+X-CMASSUN: 33|rciqdbgYEjelff6OWFFGcT2uVERpK4w/TEiGqEsLr0kar0zJzTwKvcDHbdd1uar
+ S0y/XzjJwMuvDz3orFZKHpA==
+X-KPN-VerifiedSender: Yes
+Received: from cpxoxapps-mh07 (cpxoxapps-mh07.personalcloud.so.kpn.org [10.128.135.213])
+	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
+	id 2bc1261b-ee72-11f1-94bb-005056995d6c;
+	Wed, 02 Dec 2026 18:02:35 +0100 (CET)
+Date: Wed, 2 Dec 2026 18:02:35 +0100 (CET)
+From: Jori Koolstra <jkoolstra@xs4all.nl>
+To: Shakeel Butt <shakeel.butt@linux.dev>,
+	Christian Brauner <brauner@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Tejun Heo <tj@kernel.org>, Ian Kent <raven@themaw.net>,
+	"T . J . Mercier" <tjmercier@google.com>,
+	Meta kernel team <kernel-team@meta.com>,
+	linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Message-ID: <999416285.3598292.1796230955292@kpc.webmail.kpnmail.nl>
+In-Reply-To: <20261118220154.2965621-3-shakeel.butt@linux.dev>
+References: <20261118220154.2965621-1-shakeel.butt@linux.dev>
+ <20261118220154.2965621-3-shakeel.butt@linux.dev>
+Subject: Re: [PATCH 2/6] kernfs: don't copy times and link count into the
+ inode on refresh
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -139,242 +86,148 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|DSAPR12MB520039:EE_
-X-MS-Office365-Filtering-Correlation-Id: 08b632cc-982a-4e89-9a21-08df5095c7ec
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|22082099003|921020|10067099003|56012099006|261102123227099003|261028144727099003|261021121427099003|261021123027099003|261026121527099003|261022075727099003|261022105027099003|261026140227099003|261009223027099003|5023799004|11063799006|4143699003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	f4+jk+S83zqNAvBCNXWHeJThDtzXfSueDiPA4W9SB5S8i/Xz0ZMUoJItUnA4McftrDiauz9N2qTiC2KMKGrvrxDYIoETKWE/Zuh4RhvkgnDVTOrU/E0cWAzKUtOOqw3ERBDfyCVw179tmbaAd36EQiERzIJB4zVm7iPOq9O95uXLtqF/9NrKUO6BBRHUaovJ7dyHaLm8Zx6DXS57mmSLQu4bHT/xx0EIWDEiciRXLLTu2rgqOGYQC+IsMg87gk/8YIz7BpTb7c7d8XvVv05Mh4ybZlYHnYJjWXtCDkA4wlw7uIXR74zwiFI7HS7qSIggBcB9R+Ai9goli62mSRzCey8M08ByRIp9HfNMGA56uVbTFYxM287y4xD7Fc/iwOPbgzJXHq41F8arS+wZKkFoa5M2yZn02/aTB6NjsR3YSMEZshcQACeG6LpHRl06mOSIMRjaYxNCmkeb0tzYvwSyZ5b1omBm//HRnNluFYeJtbBiuM5kqSax2RcWmOte/+DXdLzadE95N5+ewvc9eWzixJfoxfaqVbqf0ARd/P1WmlFjYCjc+loGPIbANDJgqXHhPbpoFzlrPBS8HNL73z5KUVHInhObTwo8Dl8KTTu0SFevdCL7DMYGSJkJpWO85VZHRH0+Ihjf41GjLeu3n0K691IcwtTwPWcgCRN9cdKN4U+IAFhqFJiXS7jmNZrqFzW4WRQ3L9qKpHSwMDZWpu6ZwA==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(22082099003)(921020)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261021121427099003)(261021123027099003)(261026121527099003)(261022075727099003)(261022105027099003)(261026140227099003)(261009223027099003)(5023799004)(11063799006)(4143699003)(18002099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bzNoN0JUWXdDaUR5dnlLWUFlTEMwN3o2RUVJL290STJtbG9RRktQclA4RFJP?=
- =?utf-8?B?blJ4SzRiS1ZBRWlHTE9QTnpCYUdXWVV0eUZxQ0NlZlBucXdra2ErbTZUeGla?=
- =?utf-8?B?ZXFISGZsTHVXZktrYlAwYU9XYXlYc1d0MEM3TFo1Qjczc1BZSGx6Ymxtc25Z?=
- =?utf-8?B?TGNXaS9INDZWZFRCcURCaDlrdVk5bnV5eWNSelo4YU9yWHJJc2RUNUloaElF?=
- =?utf-8?B?dXlMUmVMUVV5Q2xUYVBKVmFRQ05HNXVTNDEreERncFdyZzlPL1c1WVY5eWRX?=
- =?utf-8?B?Nmg2dVdJZjhXdElKSmNGa09ycTVMTHFUbzhIa1BEQTladVdrTEFiLy9SZU01?=
- =?utf-8?B?K3dFNFo1NkF6V0xpbmJkZVVnZmZ6NnorNEttT3RPMXBIMExYYjM1a1FCbHJ5?=
- =?utf-8?B?VDJSb2ZnYVFHMnRUMFhSZ0Y3aUpHaVFRUmd6a1FaOUswUEJQTGFtWWdGUVlR?=
- =?utf-8?B?elZBcjNkeitHSmpaL0FlK1Z5ZWl6c2tqbzFlVUFoNDIvSndsbVFjVU9uQ1JY?=
- =?utf-8?B?bnNIcXcyQXdXZE5RM3NIRE5GZUQwZzF0R3Eya2RKTHEyRDEwVi96SmxwMTdG?=
- =?utf-8?B?cTNxY0VWTDlCWWtHcnBWU2pTUXF6OWlKbGt0OE9nemg1MFpqRFdQeXNsTlRR?=
- =?utf-8?B?Z3dxRWsxMmdDbkd1STNCMFFZTFNVbmsyc09nSmorcGdmM0wxY2dZVDRGMFND?=
- =?utf-8?B?YUpMc2xkcE9UbGtsdkFmQnJFKzNGK2FQSDVBdTRZRW9VdDJSTlE3bW9Yb3BT?=
- =?utf-8?B?L0ZLTkJNMWwzeGZtVHVwcVJZaXo1ZC9wL0xHY1IyZDJmZFE4SjN5c0EyTEo5?=
- =?utf-8?B?SjkydGtZRFdUOUtFMVJOQmFKTklTb2JpV1oySTZXSmZtU0RUa2tKbWppcUt3?=
- =?utf-8?B?NEpzczBMU3pxblNTeTdGUW1qWDcrUlZDclJiSGVlMHJnWlh1VjFaZEZ6T291?=
- =?utf-8?B?cmFnMG53ZzJGb21SZGJLRjJlZVo3M3dhb2pmVTg3OEJwUVF3c2UxbVRQRUsz?=
- =?utf-8?B?UFMwaUgxMFlnc3ZlQ010MHRDQUI0dTZ5SlpLYU1oNngrNWI0dVc5OHExL2Y3?=
- =?utf-8?B?Nm5sKzd5WHUwY2dWMXZqb1ZUMWlEMlphV3pIOTJiUlpVUi9lV2tOMDJKdjJw?=
- =?utf-8?B?WVdnR3pIMGlWUmJuUjREZUxUYWk0OU9Ra3pEdnZvNm5nUEdEOEo0RS9XQXB0?=
- =?utf-8?B?QlZRa2IrWllMZkRnQ2RBdmdOSFFzSkR4bVVtN092aXluZ2IxZzFVTFRSc0J2?=
- =?utf-8?B?THlyNFJOUmFpbFVwSE4zT1o5WkVWOEYvdmh4a1ZNMDJQd2p4OEdJNU5taXJo?=
- =?utf-8?B?OTNXOE0vRkpQSnpSZ3p2dThxN3JjTjBHM0lUeFBkbDNvS3UrTlc5ZXA4WTR2?=
- =?utf-8?B?dmZ6a0VGUEcrTDVMYW13bkp0Q2tRaWRvSGJZZXo2MmNHSDNXWVBpZ1VIazNW?=
- =?utf-8?B?Rk5GM2lwdkFmdW5Ib2NETWtQYndCTFJQY3ptTmZUZWVCRE9tQkFxQTFXbDBJ?=
- =?utf-8?B?YXVQR1lsZ0Z1cG5zQzlMTzdnT1FtR1gwZzI0ekwybU10aHFtUzI0akRWS1Q4?=
- =?utf-8?B?NEQwMlI0RVNBOXBKUmlTNlRYZEt4cktyd045dWFzcnpwcFBxYjZyWUV1UEFU?=
- =?utf-8?B?c0lxcFFzMmJCLzVjM3dCSGJjY2x4Y282V0s5ZWdxUTh0NWlyc1BLS0p0eDUv?=
- =?utf-8?B?N0QxSSs4SUk2Q0Y0OTlWZSthWEtqMXNYUkkvTTVKRURlRTJPY09sVUMzMFZX?=
- =?utf-8?B?RURSU1EyaEZPamlSYkxwSU5yZDdFelJJbWFMMnR3S1NkRnZMeG5KUmRpZHQy?=
- =?utf-8?B?cTZISVBjVldId21vcldFUmNxNHNsTjBTZ1c2WXJSWFRhb0dDMGJ6d1lYTDJP?=
- =?utf-8?B?cEg5ck4yK1BjVXhNTWpUcmFwTUhLbzJ4eVJGZll5WGszZmRPcTFHMkxOdk9O?=
- =?utf-8?B?ZlYxNFJ0QTRKTjFSY3VtTFZWcklMTktGaGM3NUJ0TTliQXArUWk1cVhKdjlJ?=
- =?utf-8?B?elY2OHpQZDFqMit4ZmZSd3NIZGV1bHd6SksyekhTampXaEIrSVl3NUlzaks5?=
- =?utf-8?B?aFMwSUY3TXJCeWcwZ08zRFBlQk5pb091VHQrYVpTS3NGa3FoUk8yVmhaaDQy?=
- =?utf-8?B?eFB3STZGWkFqbmxCWTRjWWo0U3VCQVZFWGZtRVowMmZNKzhQOWtmdmxHQjZZ?=
- =?utf-8?B?aUs0Tk5kbHpNVGUwbDBvYTE2RkN0WnN2OUZmb2s0Rlc5eHdEb01mQjFLa2E0?=
- =?utf-8?B?RjBhUExnbVlYdzFVMVJWenBjT081MlptakQ4bU1HSWZWSlVuaEZ4ZFJUV3N3?=
- =?utf-8?Q?QuZcEkRcwYLVm/t7DE?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 08b632cc-982a-4e89-9a21-08df5095c7ec
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 17:00:34.5789
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: m6fHlVb5KQ7AyfL4aKWytu1SaaZoX+C5ZkuuipmkKEjhGPyVc5u3uLe7Vr0bEvIg
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSAPR12MB520039
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
 
-On Sun Nov 29, 2026 at 5:07 AM EST, David Hildenbrand (Arm) wrote:
-> KSM can add page table mappings to an unmapped folio while it is locked
-> and getting migrated. While that is completely inconsistent with
 
-The first sentence is confusing, since I read it as if KSM adds mappings
-while holding the folio lock.
-
-How about ?
-
-KSM can add page table mappings to a folio that the migration code has
-locked and unmapped.
-
-> everything else in MM and should be reworked, changing that is a bigger
-> task.
->
-> When ksmd establishes a new page table mapping, it holds a reference on
-> the KSM folio from stable_tree_search() to stable_tree_append(), and
-> relies on migration to back off due to the raised reference. However,
-> __migrate_folio() considers the mapcount as well, assuming that it is
-> simply 0. A mapping that goes away after the mapcount is read and before
-> the refcount is read can hide ksmd's reference:
->
->                                          refcount  mapcount
->     unmapped, held by migration and ksmd        2         0
->     replace_page()                              3         1
->       expected_count =3D mapcount + 1 =3D 2
->     write fault, COW                            2         0
->       folio_ref_count() =3D=3D expected_count
->
-> Consequently, folio_migrate_ksm() clears the stable node of the old
-> folio, crashing ksmd when dereferencing a NULL pointer.
->
-> Let's fix it for now by not considering page table mappings in
-> __migrate_folio().
->
-> This has medium urgency, as ksmd can crash due to a NULL pointer
-> dereference, although the race should be very hard to hit.
->
-> Fixes: 86ebd50224c0 ("mm: add folio_expected_ref_count() for reference co=
-unt calculation")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Op 18-11-2026 23:01 CET schreef Shakeel Butt <shakeel.butt@linux.dev>:
+> 
+>  
+> Every permission check and getattr copies a node's times, if it has
+> iattrs, and a directory's link count into the shared inode.  Since the
+> previous patch, getattr reports both from the node, and permission
+> checks use only the mode, owner and group.  The only other users of a
+> kernfs inode's times are the mmap write fault and the atime update,
+> which just update the inode's copy.  The inode's link count matters
+> only to the IN_DELETE_SELF check, which needs 0 once __kernfs_remove()
+> clears it.
+> 
+> Copy only the mode, owner and group, which also takes work off every
+> permission check.  Set a directory's link count when its inode is set
+> up.  Every caller that sets up a directory inode holds kernfs_rwsem,
+> and __kernfs_remove() holds it for writing while it clears the count,
+> so the two cannot race.  Assert that, and note in the kernfs_get_inode()
+> comment that it is not for directories; its one user outside kernfs,
+> cgroup_may_write(), gets a file.
+> 
+> getattr fell back to the inode's link count for a directory being
+> removed.  That count is no longer kept up to date, so report 0 instead:
+> KERNFS_REMOVING is never cleared, and lookups already fail.
+> 
+> Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 > ---
->  include/linux/mm.h | 62 ++++++++++++++++++++++++++++++++++--------------=
-------
->  mm/migrate.c       |  2 +-
->  2 files changed, 40 insertions(+), 24 deletions(-)
->
-> diff --git a/include/linux/mm.h b/include/linux/mm.h
-> index d09173a94e9cd..a8cb634a227d3 100644
-> --- a/include/linux/mm.h
-> +++ b/include/linux/mm.h
-> @@ -3212,6 +3212,42 @@ static inline bool folio_maybe_mapped_shared(struc=
-t folio *folio)
->  	return test_bit(FOLIO_MM_IDS_SHARED_BITNUM, &folio->_mm_ids);
+>  fs/kernfs/inode.c | 32 ++++++++++++++++++--------------
+>  1 file changed, 18 insertions(+), 14 deletions(-)
+> 
+> diff --git a/fs/kernfs/inode.c b/fs/kernfs/inode.c
+> index 3616161a56cb..2d8da8b4e7da 100644
+> --- a/fs/kernfs/inode.c
+> +++ b/fs/kernfs/inode.c
+> @@ -157,27 +157,23 @@ static inline void set_inode_attr(struct inode *inode,
+>  {
+>  	inode->i_uid = attrs->ia_uid;
+>  	inode->i_gid = attrs->ia_gid;
+> -	inode_set_atime_to_ts(inode, attrs->ia_atime);
+> -	inode_set_mtime_to_ts(inode, attrs->ia_mtime);
+> -	inode_set_ctime_to_ts(inode, attrs->ia_ctime);
 >  }
-> =20
-> +/**
-> + * folio_expected_unmapped_ref_count - expected refcount ignoring page t=
-able
-> + *				       mappings
-> + * @folio: the folio
-> + *
-> + * Like folio_expected_ref_count(), but without references from page tab=
-le
-> + * mappings: any page table mapping will be detected as an unexpected re=
-ference.
-> + *
-> + * Returns: the expected folio refcount, excluding page table mappings.
-> + */
-> +static inline int folio_expected_unmapped_ref_count(const struct folio *=
-folio)
-> +{
-> +	const int order =3D folio_order(folio);
-> +	int ref_count =3D 0;
-> +
-> +	if (WARN_ON_ONCE(page_has_type(&folio->page) && !folio_test_hugetlb(fol=
-io)))
-> +		return 0;
-> +
-> +	/* One reference per page from the swapcache. */
-> +	ref_count +=3D folio_test_swapcache(folio) << order;
-> +
-> +	if (!folio_test_anon(folio)) {
-> +		/*
-> +		 * One reference per page from the pagecache.
-> +		 * Use data_race() since folio might not be locked.
-> +		 */
-> +		ref_count +=3D !!data_race(folio->mapping) << order;
-> +		/*
-> +		 * One reference from filesystem private data.
-> +		 */
-> +		ref_count +=3D folio_has_attached_private(folio);
-> +	}
-> +
-> +	return ref_count;
-> +}
-> +
->  /**
->   * folio_expected_ref_count - calculate the expected folio refcount
->   * @folio: the folio
-> @@ -3226,7 +3262,8 @@ static inline bool folio_maybe_mapped_shared(struct=
- folio *folio)
->   * the LRU cache does not apply.
->   *
->   * Calling this function on an unmapped folio -- !folio_mapped() -- that=
- is
-> - * locked will return a stable result.
-> + * locked will return a stable result, unless it is a KSM folio: KSM can=
- map
-> + * these without the folio lock.
->   *
->   * Calling this function on a mapped folio will not result in a stable r=
-esult,
->   * because nothing stops additional page table mappings from coming (e.g=
-.,
-> @@ -3247,29 +3284,8 @@ static inline bool folio_maybe_mapped_shared(struc=
-t folio *folio)
+>  
+>  /*
+> - * Get the link count of a directory: its subdirectories plus two.
+> - * Return false for other nodes and for a directory being removed.
+> + * Get a directory's link count: its subdirectories plus two, or 0 once
+> + * its removal has started.  Return false for other nodes.
 >   */
->  static inline int folio_expected_ref_count(const struct folio *folio)
+>  static bool kernfs_dir_nlink(struct kernfs_node *kn, unsigned int *nlink)
 >  {
-> -	const int order =3D folio_order(folio);
-> -	int ref_count =3D 0;
-> -
-> -	if (WARN_ON_ONCE(page_has_type(&folio->page) && !folio_test_hugetlb(fol=
-io)))
-> -		return 0;
-> -
-> -	/* One reference per page from the swapcache. */
-> -	ref_count +=3D folio_test_swapcache(folio) << order;
-> -
-> -	if (!folio_test_anon(folio)) {
-> -		/*
-> -		 * One reference per page from the pagecache.
-> -		 * Use data_race() since folio might not be locked.
-> -		 */
-> -		ref_count +=3D !!data_race(folio->mapping) << order;
-> -		/*
-> -		 * One reference from filesystem private data.
-> -		 */
-> -		ref_count +=3D folio_has_attached_private(folio);
-> -	}
-> -
->  	/* One reference per page table mapping. */
-> -	return ref_count + folio_mapcount(folio);
-> +	return folio_expected_unmapped_ref_count(folio) + folio_mapcount(folio)=
-;
+> -	if (kernfs_type(kn) != KERNFS_DIR || (kn->flags & KERNFS_REMOVING))
+> +	if (kernfs_type(kn) != KERNFS_DIR)
+>  		return false;
+> -	*nlink = kn->dir.subdirs + 2;
+> +	*nlink = (kn->flags & KERNFS_REMOVING) ? 0 : kn->dir.subdirs + 2;
+>  	return true;
 >  }
-> =20
->  #ifndef HAVE_ARCH_MAKE_FOLIO_ACCESSIBLE
-> diff --git a/mm/migrate.c b/mm/migrate.c
-> index bae9b801d7fb2..fbe12c4cd8abd 100644
-> --- a/mm/migrate.c
-> +++ b/mm/migrate.c
-> @@ -914,7 +914,7 @@ static int __migrate_folio(struct address_space *mapp=
-ing, struct folio *dst,
->  			   struct folio *src, void *src_private,
->  			   enum migrate_mode mode)
+>  
+>  static void kernfs_refresh_inode(struct kernfs_node *kn, struct inode *inode)
 >  {
-> -	int rc, expected_count =3D folio_expected_ref_count(src) + 1;
-> +	int rc, expected_count =3D folio_expected_unmapped_ref_count(src) + 1;
-> =20
->  	/* Check whether src does not have extra refs before we do more work */
->  	if (folio_ref_count(src) !=3D expected_count)
+>  	struct kernfs_iattrs *attrs;
+> -	unsigned int nlink;
+>  
+>  	inode->i_mode = kn->mode;
+>  	attrs = kernfs_iattrs_noalloc(kn);
+> @@ -187,9 +183,6 @@ static void kernfs_refresh_inode(struct kernfs_node *kn, struct inode *inode)
+>  		 * persistent copy in kernfs_node.
+>  		 */
+>  		set_inode_attr(inode, attrs);
+> -
+> -	if (kernfs_dir_nlink(kn, &nlink))
+> -		set_nlink(inode, nlink);
+>  }
+>  
+>  int kernfs_iop_getattr(const struct mnt_idmap *idmap,
+> @@ -207,8 +200,8 @@ int kernfs_iop_getattr(const struct mnt_idmap *idmap,
+>  	generic_fillattr(&nop_mnt_idmap, request_mask, inode, stat);
+>  
+>  	/*
+> -	 * Other refreshes may store older times or link counts in the
+> -	 * inode at the same time.  Report the values from the node.
+> +	 * The inode's times and link count are not kept up to date.
+> +	 * Report them from the node.
+>  	 */
+>  	attrs = kernfs_iattrs_noalloc(kn);
+>  	if (attrs) {
+> @@ -225,6 +218,8 @@ int kernfs_iop_getattr(const struct mnt_idmap *idmap,
+>  
+>  static void kernfs_init_inode(struct kernfs_node *kn, struct inode *inode)
+>  {
+> +	unsigned int nlink;
+> +
+>  	kernfs_get(kn);
+>  	inode->i_private = kn;
+>  	inode->i_mapping->a_ops = &ram_aops;
+> @@ -238,6 +233,14 @@ static void kernfs_init_inode(struct kernfs_node *kn, struct inode *inode)
+>  	/* initialize inode according to type */
+>  	switch (kernfs_type(kn)) {
+>  	case KERNFS_DIR:
+> +		/*
+> +		 * The link count is set only here; getattr reports it from
+> +		 * the node.  Holding kernfs_rwsem keeps this from racing
+> +		 * with __kernfs_remove() clearing it.
+> +		 */
+> +		lockdep_assert_held(&kernfs_root(kn)->kernfs_rwsem);
+> +		if (kernfs_dir_nlink(kn, &nlink))
+> +			set_nlink(inode, nlink);
 
-Sigh, another special case to clean up later. Anyway,
+This actual i_nlink value is not intended to mean anything anymore right? It should
+just set the i_nlink > 0. The current code would suggest to me that somehow there's
+an attempt to keep the i_nlink value to mean something, unlike the comment says.
+I think there is only one other user of kernfs_dir_nlink(), so you could then also
+get rid of that function and set some special value here.
 
-Reviewed-by: Zi Yan <ziy@nvidia.com>
+Also, the kerneldoc of kernfs_add_one() (fs/kernfs/dir.c:818) still says:
 
+    This function increments nlink of the parent's inode if @kn is a directory
 
---=20
-Best Regards,
-Yan, Zi
+as well.
 
+It's a bit of a nit, so anyway:
+
+Reviewed-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
+
+>  		inode->i_op = &kernfs_dir_iops;
+>  		inode->i_fop = &kernfs_dir_fops;
+>  		if (kn->flags & KERNFS_EMPTY_DIR)
+> @@ -267,7 +270,8 @@ static void kernfs_init_inode(struct kernfs_node *kn, struct inode *inode)
+>   *	locked.
+>   *
+>   *	Locking:
+> - *	Kernel thread context (may sleep).
+> + *	Kernel thread context (may sleep).  Not for directories: kernfs
+> + *	sets up their inodes itself, with kernfs_rwsem held.
+>   *
+>   *	Return:
+>   *	Pointer to allocated inode on success, %NULL on failure.
+> -- 
+> 2.53.1-Meta
