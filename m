@@ -1,66 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796185761;
-	b=2xhPYDF8Fgdd4/oFtj5YHYI03eSyGLkR7qio5An4YjywKRKWKAZyADdkaL14sItOLeJp
-	 CQ1bwB9NtAkaX19BH7b+dqPTsFSg6eQCbpayjrcKZv4anwSC5qE8q7FWIx5SDdu+trNYA
-	 J1fbm7DwGm3RgeGSzu1JJPr6iJBV085znK/s8pkMD0c1kKXofbOvLfWWnZWPRkkeEiXYU
-	 TW6xIm0gRFoO8F55roVj69rV93uUIgZL0iLQq7kp9MAu3vSiGzf+TbPiH3xAMKm+z8KKS
-	 dseBBsxGuVf5QgS+DlJiwGxbyuUFctnqOb1TwvpTIRzUXIuxO1UlNd9K8ZmLpHd5yxw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796185761;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=KAmSWFH+vSLGewvRHIJrbWxj/RtkNq397Z5PEpM+gVA=;
-	b=uh9Vv74oEJxeiwGzqQlEFubCMejnlirjkniJN+g/nfpR2Ps+MIbUWySsj/oFvtHKGkF0
-	 dna6jCRFyWpPY/2f0/YGPW/B25/AOoKE8koiwkd0VJfQ/Mjh43aWDefYjGANPPp5Pe1BI
-	 sUmhRJTEsvIL+JLCdkCXMHBuOxe2ImXynwiUUfktIglfwGbme1Gr5jIaxOJ9Iv3jhy5fE
-	 a9sPcu8HtQWR7Fib5uGItcrdGD+JhIG+Db3N/zZblCHeAZd6sQm3l4wbvCopCXNjolcci
-	 Ee2KjphQB/dithdei6myD1o+RBEhY7pJz69pgBrvXgOtjsdPq0u3CB9+pnXNB+32Big==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=MAb8+x04;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.16
-Received: from sender5-op-o16.zoho.com (sender5-op-o16.zoho.com [165.173.182.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34BAE606A31A;
-	Wed,  2 Dec 2026 04:29:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34BAE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796188743;
+	b=TU3R2uWb74njRTamsvbcWyc5U9R5hHEMEBSpevVSvV4o6/rWg3C7xHfy3a4o0VtVHIir
+	 fwWobJToEpqc7jrNXzcgVo1nT1ac5tPH7Nm9E1dZsUQr/hVc7hCA1pT2Uw5kVm4cAgk/D
+	 9Gocq8P1aDDYjDpINuzOcSQL9MXQ6kIbpmm+s7bzY8EemauztvTHZFN54m+uNY+LdNHY7
+	 7QQYwDR4tAZoo+VEUrampPIdNuwhWdg13hy2wbp2PsYnk8+AjjMn6eoqD/lg4ewfsoMco
+	 BB7uHBdqUNup/d0Q2AT7wMWHzFyoEX28xzzYWoFU0zizqVmNbfjnultdP28f6vvq23w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796188743;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=NJQmqdHuUdDhDr0frRGhOW1roy4JICMoYUMvJ3jtmB0=;
+	b=QEOTaXdZNgpstyfInsiTLzNbKucA2eOx3/5voSQaukfIZwZrm/AtsPdUqtUV0/0C7IBX
+	 ONcycHNkaY1Fm0gFfcGxy9ZxQmVKI5Ddwxe8UDS2DA3h5BEe9C44l4gX1UE9+MfjMv8VG
+	 nkBS6d0aHeI2CFtTGiKvEKwEYRVFrQBFqVLDCDylUJAK+Ir8g14Iwn15M/7LOPn2GJsZP
+	 KBBCzx1zWax9WweAM3Opvvsn5+KiXSd2MjzODa3OEL+AWwe/daTZ+s0EWZEzmCGvfIV22
+	 juIOw8iBsp8wmfYsnBOG5PQxnHuYx4RWZZlh6dvHTtHTHIm6SKAowmA8kHOxy+lclAg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bP6UTyuX;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C0A2606A322;
+	Wed,  2 Dec 2026 05:19:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C0A2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=MAb8+x04
-ARC-Seal: i=1; a=rsa-sha256; t=1796185743; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=nkidJf6ApnSqRBB5osjb+UvmcUcQFjKus1LzpBKkF13qH4P6+DiBR2H+loMtxQA6dGwscU6IJLzrU61E/E3OmRkP+/1GVu28avw1GmCqIzeNR8UQ6Sev77oVztCgot155MOMT64uPE89dt4v+yr7S0UnqOBd8f+gzGZNgNT28do=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796185743; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=KAmSWFH+vSLGewvRHIJrbWxj/RtkNq397Z5PEpM+gVA=; 
-	b=j/TLZ+lyFIJII6WeZDFWS70ZJc1Izb9ng5Kq7tdhhA8+jtrSEOJkZli0x35hXemTpUQ4RHKhJ4FfBjhOiq7pp5cUvi0Sf6bExdDgvEc0TXnbZ93N/conjEoU1Xj8djN/S7hqfl6kjSGbowtJhn2V9C48qtPjWmzZ9/teNdC/Ziw=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=MAb8+x04ctIJqT0bfAijvDWsR2GGoYo0d8HeFRQO4LeRVSJUXCVvHbplY0kRsdAr8EOoosZeU8myiYQqX9sQLIP3Ga1Scg7pmGijwNA90+mZgYwfuUveNZSz61Qu3w5ajAd42EzgsMZi/d3UrtTRv1dzp7EYBtCLOqjTIQQ5S/s=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=KAmSWFH+vSLGewvRHIJrbWxj/RtkNq397Z5PEpM+gVA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796185739767856.7764878667625;
-	Tue, 1 Dec 2026 20:28:59 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>
-Cc: Nurullah Morshed <nurullah@morshed.eu>,
-	Dave Wysochanski <dwysocha@redhat.com>,
-	David Howells <dhowells@redhat.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	linux-nfs@vger.kernel.org,
-	netfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH] NFS: count all bytes of a retried READ in netfs reads
-Date: Tue,  1 Dec 2026 20:28:57 -0800
-Message-ID: <20261202042857.29113-1-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bP6UTyuX
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 321531682;
+	Tue,  1 Dec 2026 21:18:58 -0800 (PST)
+Received: from [10.164.148.53] (MacBook-Pro-3.blr.arm.com [10.164.148.53])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id F01723F632;
+	Tue,  1 Dec 2026 21:18:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796188741; bh=ZnnpoR5Ggt1GFRvs2Q6LMkFAidHEex8WkhFDMrHDdGw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=bP6UTyuX3DRJ7rsWzmqM5gN7jbsZlfuDYtIO6+v9yVBB3S8CUHufs2WrVYAGFC+6k
+	 1kAOug1ZYhCOc4iTEwNkE4iYLz1j0+8MuFobG5f6QDg+bpeL8UgleECL4Zf+2K40Of
+	 Lgs+lQEfk1aGP/Px/MvY4ZWkpD33WEipDZ4vU2L4=
+Message-ID: <adf6227a-cd3b-4e08-9aab-a321b4de215b@arm.com>
+Date: Wed, 2 Dec 2026 10:48:34 +0530
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -70,59 +53,156 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 07/32] mm/khugepaged: check the VMA before walking page
+ tables when collapsing
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
+ Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
+ Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
+Content-Language: en-US
+From: Dev Jain <dev.jain@arm.com>
+In-Reply-To: <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-A file read with fsc from a server that sends short READ replies can
-come back with its end zeroed. No error is returned.
 
-nfs_readpage_retry() resends the rest of a short READ on the same
-header and resets res.count. Commit 000dbe0bec05 ("NFS: Convert
-buffered read paths to use netfs when fscache is enabled") added
-nfs_netfs_read_completion(). It adds only the last reply to the bytes
-transferred.
 
-Add hdr->good_bytes instead. nfs_read_completion() already uses it as
-the number of valid bytes in the header.
+On 29/11/26 3:36 pm, David Hildenbrand (Arm) wrote:
+> MADV_COLLAPSE and khugepaged can end up traversing page tables of a VMA
+> through find_pmd_or_thp_or_none() before verifying that the VMA is still
+> as expected.
+> 
+> Calling find_pmd_or_thp_or_none() on a mapping with PUDs
+> (hugetlb/dax/PFNMAP) is invalid, as it treats every present PUD entry as
+> a pointer to a PMD table.
+> 
+> Consequently, we can end up interpreting the memory mapped by a PUD leaf
+> as a PMD table.
+> 
+> Let's fix it by performing the thp_vma_allowable_order() check before
+> the page table walk.
+> 
+> Further, let's also make find_pmd_or_thp_or_none() harder to get wrong
+> by rejecting any pgd/p4d/pud leaves.
+> 
+> This has high urgency, as unprivileged users can trigger it, although
+> getting relevant PUD mappings (e.g., hugetlb) should be rather uncommon
+> in most setups.
+> 
+> Fixes: 58ac9a8993a1 ("mm/khugepaged: attempt to map file/shmem-backed pte-mapped THPs by pmds")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
 
-Fixes: 000dbe0bec05 ("NFS: Convert buffered read paths to use netfs when fscache is enabled")
-Cc: stable@vger.kernel.org # 6.4+
-Reported-by: Nurullah Morshed <nurullah@morshed.eu>
-Closes: https://lore.kernel.org/r/YQBP288MB016467ACB8048B62A153F00CBB642@YQBP288MB0164.CANP288.PROD.OUTLOOK.COM
-Signed-off-by: Laveesh Bansal <laveeshb@laveeshbansal.com>
----
-Notes:
+So for retract_page_tables(), when we use the struct address_space to traverse
+the VMAs, we cannot get a hugetlb or DAX VMA.
 
-I tested on arm64 and x86_64 (QEMU) with KASAN and lockdep:
+But for the case described here, vma_lookup() can perhaps get a completely new
+VMA.
 
- - Changed nfsd to cap READ replies at 32 KiB.
- - Read 100 files with known MD5s over NFSv3 with fsc.
-    - Without the patch: 77 files on arm64 and 70 on x86_64
-      came back with a zeroed tail.
-    - With the patch: 0 files on either arch showed the issue.
- - Same result with NFSv4 and with random reply sizes.
+Reviewed-by: Dev Jain <dev.jain@arm.com>
 
-I used an LLM for the research, the test runs and the first
-draft of this patch. I did the final changes and review myself.
 
- fs/nfs/fscache.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/fs/nfs/fscache.c b/fs/nfs/fscache.c
-index 9b7fdad4a9201..8108e53addb8f 100644
---- a/fs/nfs/fscache.c
-+++ b/fs/nfs/fscache.c
-@@ -374,7 +374,7 @@ void nfs_netfs_read_completion(struct nfs_pgio_header *hdr)
- 	if (hdr->error)
- 		netfs->error = hdr->error;
- 	else
--		atomic64_add(hdr->res.count, &netfs->transferred);
-+		atomic64_add(hdr->good_bytes, &netfs->transferred);
- 
- 	nfs_netfs_put(netfs);
- 	hdr->netfs = NULL;
-
-base-commit: 3e19991734326332c736e24c9b47b2cffb8f9e42
--- 
-2.43.0
+>  mm/khugepaged.c | 10 +++++-----
+>  mm/rmap.c       |  6 +++---
+>  2 files changed, 8 insertions(+), 8 deletions(-)
+> 
+> diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+> index 93d4a6f159e81..b133c378dac72 100644
+> --- a/mm/khugepaged.c
+> +++ b/mm/khugepaged.c
+> @@ -1894,11 +1894,6 @@ static enum scan_result try_collapse_pte_mapped_thp(struct mm_struct *mm, unsign
+>  	    !range_in_vma(vma, haddr, haddr + HPAGE_PMD_SIZE))
+>  		return SCAN_VMA_CHECK;
+>  
+> -	/* Fast check before locking page if already PMD-mapped */
+> -	result = find_pmd_or_thp_or_none(mm, haddr, &pmd);
+> -	if (result == SCAN_PMD_MAPPED)
+> -		return result;
+> -
+>  	/*
+>  	 * If we are here, we've succeeded in replacing all the native pages
+>  	 * in the page cache with a single hugepage. If a mm were to fault-in
+> @@ -1909,6 +1904,11 @@ static enum scan_result try_collapse_pte_mapped_thp(struct mm_struct *mm, unsign
+>  	if (!thp_vma_allowable_order(vma, vma->vm_flags, TVA_FORCED_COLLAPSE, PMD_ORDER))
+>  		return SCAN_VMA_CHECK;
+>  
+> +	/* Quick check if already PMD-mapped before locking the folio. */
+> +	result = find_pmd_or_thp_or_none(mm, haddr, &pmd);
+> +	if (result == SCAN_PMD_MAPPED)
+> +		return result;
+> +
+>  	/*
+>  	 * Keep pmd pgtable while the uffd bit is in use; see comment in
+>  	 * retract_page_tables().
+> diff --git a/mm/rmap.c b/mm/rmap.c
+> index 81a97b94ca4b9..e7e2a0df1780b 100644
+> --- a/mm/rmap.c
+> +++ b/mm/rmap.c
+> @@ -883,15 +883,15 @@ pmd_t *mm_find_pmd(struct mm_struct *mm, unsigned long address)
+>  	pmd_t *pmd = NULL;
+>  
+>  	pgd = pgd_offset(mm, address);
+> -	if (!pgd_present(*pgd))
+> +	if (!pgd_present(*pgd) || pgd_leaf(*pgd))
+>  		goto out;
+>  
+>  	p4d = p4d_offset(pgd, address);
+> -	if (!p4d_present(*p4d))
+> +	if (!p4d_present(*p4d) || p4d_leaf(*p4d))
+>  		goto out;
+>  
+>  	pud = pud_offset(p4d, address);
+> -	if (!pud_present(*pud))
+> +	if (!pud_present(*pud) || pud_leaf(*pud))
+>  		goto out;
+>  
+>  	pmd = pmd_offset(pud, address);
+> 
 
