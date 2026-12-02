@@ -1,76 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.191
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796172766;
-	b=NTb89eVh0ZlIseTePVgfqzxNEfKta3qVgenF1EQxgUu4e9Grd0h71egqAUEiNr3wIvO1
-	 Jk9jYO7fo39IA/CQ3QaR/Lb9L7v9o+7mw3rOWradoCBUL15COUtR+RZkEwyARciopMQ/S
-	 sTKUVomY6okY2kvqMUSDuLK8WFehJPBLO5vz68zx5yHQLRP+8NgX5ibVqCbKuXPy4Gru5
-	 MjKIJsy3bjF4kHXybXKW/aR+OeEy1u4ZTEP8OlB4yWuZPO0ec/0XpqYZdWCJ9jbT7NYjJ
-	 s0j2djcPIHcpqePZTJAByUo0CSgDNpb8E3HscY+90bHiAN1A5+hJBTh90T73CHGnXDA==
+	t=1796173157;
+	b=OVYqeFV/lMm/SAqjQmuyXY2Prhd9AB+h7hugX4F33FIoUyYPts3X94NNlueZDvUALuN3
+	 zSUUAkImQGkq0jyL2Asc2uR4yykFU8eDs4mZKxBV8et5odDJJAtkYND634IrX3rmuHFBO
+	 U9INg7RQpNmQBcL44GFl5wzzF9NyRGv7PHK+JEaPBGYNlqG/xTXqPKmu2+ZXrfQrJFv1B
+	 R9pN0gASqnk0357Ab4o4HylKGpec/mQHYnC0KlE5/d8LMPMpGMiKs4TByEbNSLk4XkuRS
+	 D7LT/OpHbw9ofRfN6Kt4yY4GGxeIaVHG9NhFa2GUijMwcp7gb/ZSxYJYS3D8g4d/uPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796172766;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=e0+8IBnN1IPlA7sxYirWWfwXP7gYQf4ksZAbHdb8rSM=;
-	b=x+wF1ew1xZmNtLpyTm94SnTiIVYgEV6z/2EEUdPviO+FRYAlDjpsmHGm4STJWooVE+um
-	 m3CARdl9yvo3q6tTROV4VZ20w/+Ixp/T02YsW1TYhQCCpDKakWGNCKu+9m8/Cce+YriN8
-	 3fnR6ByMduqcLqRsSqGB41+pxEjlFOXEFnPMK/Q0bGkCfrcJ0CjAbD3zjGMMdi/Qy7ibB
-	 Kt/nzVXqLwqevRp/NWF2M2VncqCi15t/PwfHzLx8yTfPXyzLq9CdQmu5froWcqhHPTG0K
-	 zk1SpAoPKCmQbwSPT10uUCtemWyXFh1gS/g/MkCKtNvKf2WBgNbhJ1BEjVSuO0UPLtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796173157;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=u6FdmzH4QaZAtZoodFPCGE2q13MF6kmQ9eET0oLW3po=;
+	b=AZm/zmBkpO6g2xvAa5rPaXKZlU3QySHXoWxPAUft3hnmkI/XhvwkOcbXRCIW7bDxrutP
+	 0U3zLfgbwFB/YJc961DL1yi+MSF3o4YOUCLYkGhv/UwqyTG93gGH55hdQdlkbUajoobdo
+	 BVMd08viimFQnlnSfZiuo7X0OagG2HxaiEvhc2XzGSeG5bLhJbVH9RfgsgDXj70MbSyCt
+	 QwM2NMsD3HO6v+UTSuAqZ/uURDP16vkKXM49O//qHoeFoP/ChrU+T5BrBWBkh15pW3mQL
+	 bKBpXFCS4fQdQKLWBYRpRV4dcuYuVAcObwCnZhPgIL4mGa/kxwVahvh+niT54YuzCsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xvHYUkzC;
-	arc=none smtp.remote-ip=203.205.221.191
-Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com [203.205.221.191])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPjkBxoR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E6CB606A31A;
-	Wed,  2 Dec 2026 00:52:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E6CB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FC03606A31A;
+	Wed,  2 Dec 2026 00:59:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xvHYUkzC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796172755; bh=e0+8IBnN1IPlA7sxYirWWfwXP7gYQf4ksZAbHdb8rSM=;
-	h=From:To:Cc:Subject:Date;
-	b=xvHYUkzCLzTogIG4BI2uj8o8zQ0ymERg1BTQpWHhB/fGA7S+CZtp5rkiNcZBByV4L
-	 z7pP3VXgo59L7zgFoL4kP7LkZUPWBBDS/99AL5tvkrBR8O3LxeGwSdIiie9mCOs7ft
-	 uXZfRE7+M+wbFw2NISnHcG1MHfdQ+n/S2D+WLBD4=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id D21118A3; Wed, 02 Dec 2026 08:52:33 +0800
-X-QQ-mid: xmsmtpt1796172753t51vvbyfz
-Message-ID: <tencent_3040B83162C313DDEEB5D2112CF0F2F34D08@qq.com>
-X-QQ-XMAILINFO: OVFdYp27KdlJQepeg5Rz9wmxcnQpbwwx3L3GNOTFJZthj1gDEniHnV0Zfa8VnZ
-	 o6A/L7iKOCdHGP7pBOqFMoOBy+A7NpPEN9ZKVJCYt/XqL8G65eCZlvuY+rKby+NTJd49UBdsNTR1
-	 fuIC8xEVtGSjyg3q/ZT4pdvFHRQQAKPavZuFtx03QsFzKqFC6LXwUjAVY47nkDpEX7Sku4ybt6XZ
-	 8xnXGOHuUvZfP01oL89A58ZiQV3k5WEY9dKJzyYcpdz3PO71PgzyzO8Yyc8jakWEL/EC2v6bH6pj
-	 1z+CXcJhYf/jgTrKS8UK8on7q6t3hRFoX/HlaRO+Va+yy5fvqMvKto8SYFSmIV0l2ldbmtxHGTYw
-	 7GqthZWWB46RCmz9LbopYhNbs+OWo7nYB2n8xMnUcEI+m+Oh8nQi1RjZx/E6kQtUB9JHd4P+WJi/
-	 s90I9KB2gujTUs+uyhA+6KAqTdD8wd/94af6qnFfKHwIT9EoVysJF1UCo7fWYAFtOqjz4wpamy1c
-	 cuPYfV+YWH1rcOQ5Nty3X08+ENDCW7uL8OQJF7thDISEyOISa5C1AZWXZhKVs+6TvFjeh7Y5Gu0Z
-	 E3WvDX0/HCOgng1Ydg15SK3ioJAaOfqzcQzcns3nL4uNoHgrSR72RVbgljweM1VXvDAoJCWHH5g6
-	 retJp8Il8Cuy0OXNw05nsaLQN+45alFVfIKLUttWD4/PQcpa6w9qWRtH7dDpA9RKFEY8gis31vum
-	 bx+uJYyrpO4kN5Sbwc4Niibi2sQ0CafvBfP/+26EWtjXDrWpD/jB72MxJ3Eke0OXNOQ1+DMkPS8p
-	 1AvoBjiIanybSFlqdZuUbvKS1zoH2WNCH+FYU7wgzxe0wCW22hcrnFO10D5kzZFFXvJ3CC9duqMU
-	 18oQF8PGBHkysPTD+dHmaLCVrPSom3sdyGrQtN5RkVWMD3Mmuw4EAj4330O6b9qgvUahQQnX3yEN
-	 9ZFfb9mEFAjF4oqeRZJ2sznmt31atZzqHqK/NpZNutJ6T5IHKcKwoMm5TH1e+B/YtpwQY+29UuKu
-	 qUyDnyti2xUqPz1LizAzg08vQt8OZ5YSsPNqLlTzmq3oVnFlGhIha1nmO0GDLwCy/eQefM4g==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Shuai Liu <847807867@qq.com>
-To: linux-ext4@vger.kernel.org
-Cc: tytso@mit.edu,
-	jack@suse.cz,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com,
-	Shuai Liu <847807867@qq.com>
-Subject: [PATCH v2] ext4: fix NULL s_encoding after runtime tune_sb enables casefold
-Date: Wed,  2 Dec 2026 08:52:32 +0800
-X-OQ-MSGID: <20261202005232.2461785-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPjkBxoR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E2641F000C1;
+	Wed,  2 Dec 2026 00:59:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796173157;
+	bh=u6FdmzH4QaZAtZoodFPCGE2q13MF6kmQ9eET0oLW3po=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=PPjkBxoRnqFX3dPoKc0RJ+o7nEXT6rlJ2EfElPG2KlShgq7faa5ZQfE/uxpiuz8KC
+	 F5hbcltrj01R2F0I6iYtbHB6yxbQKg+nPR4/DIS3KgobLBQPGzM3EJT5uAyNjh6DLt
+	 XP1Q9qhQdWwKYrTYhFqIZN6+uAi9R9f0dERL/0B9M6W4yONPke/J8yFGqjmD4f6VxV
+	 cMX2wd19JsmSbBlrORVNC24LH3sFp3kFP2Frjs2zpRtdvak+sCxEnNmHwLSCAnheY/
+	 P0vjN76sMQ6CoMex7uOYHgt90TjGMwj7TjIj3DUk+72p/G5SCvaymYHhmZ2+qBREBu
+	 6J/R6sD4xNubQ==
+Content-Type: multipart/mixed; boundary="===============2901454638864950353=="
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -80,233 +49,121 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Message-Id: <bf9eae04e0794041d3636b815e35f95a712aa39360d46a30baa1543e7aa13850@mail.kernel.org>
+In-Reply-To: <20261202001344.2721429-21-wusamuel@google.com>
+References: <20261202001344.2721429-21-wusamuel@google.com>
+Subject: Re: [PATCH bpf-next v4 09/10] libbpf: Resolve typeless ksyms via KALLSYMS_QUERY_BY_NAME ioctl
+From: bot+bpf-ci@kernel.org
+To: wusamuel@google.com,corbet@lwn.net,skhan@linuxfoundation.org,rdunlap@infradead.org,ast@kernel.org,daniel@iogearbox.net,john.fastabend@gmail.com,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,mcgrof@kernel.org,petr.pavlu@suse.com,da.gomez@kernel.org,samitolvanen@google.com,atomlin@atomlin.com,viro@zeniv.linux.org.uk,brauner@kernel.org,jack@suse.cz,nathan@kernel.org,ndesaulniers@google.com,morbo@google.com,justinstitt@google.com
+Cc: david.laight.linux@gmail.com,akpm@linux-foundation.org,pmladek@suse.com,wusamuel@google.com,kernel-team@android.com,linux-kernel@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-doc@vger.kernel.org,bpf@vger.kernel.org,linux-modules@vger.kernel.org,linux-kselftest@vger.kernel.org,llvm@lists.linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed,  2 Dec 2026 00:59:13 +0000 (UTC)
 
-When EXT4_IOC_SET_TUNE_SB_PARAM is used at runtime to enable the
-CASEFOLD incompat feature, ext4_validate_tune_sb_params() auto-sets
-encoding parameters (defaulting to UTF8_12_1), and ext4_sb_setparams()
-updates the on-disk superblock and the in-memory sbi->s_es copy.
-However, ext4_ioctl_set_tune_sb() never calls ext4_encoding_init()
-to actually load sb->s_encoding.
+--===============2901454638864950353==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-This leaves sb->s_encoding as NULL while ext4_has_feature_casefold()
-returns true. A subsequent FS_IOC_SETFLAGS setting FS_CASEFOLD_FL on
-a directory succeeds (the tune_sb validation passes), and any lookup
-in that directory calls ext4_match() or ext4_fname_setup_ci_filename()
-which invoke utf8_casefold() or generic_ci_match() with a NULL um
-pointer.
+> libbpf: Resolve typeless ksyms via KALLSYMS_QUERY_BY_NAME ioctl
 
-Reproducer trace from syzbot:
-  mount(ext4) → EXT4_IOC_SET_TUNE_SB_PARAM(enables casefold) →
-  mkdir → FS_IOC_SETFLAGS(FS_CASEFOLD_FL) → open triggers lookup →
-  utf8_casefold(NULL, ...) → utf8nlookup+0x39 NULL ptr deref → GPF
+TL;DR: Dropping the old 'd'-only restriction on ".llvm." matches may make some
+typeless ksym externs fail with -ENOTUNIQ or bind new addresses on ThinLTO
+kernels. Standalone libbpf builds may also lack the linux/fs.h definitions.
 
-The v1 fix called ext4_encoding_init() after tune_sb and added
-defensive NULL checks in ext4_fname_setup_ci_filename() and
-ext4fs_dirhash(). Sashiko AI review found five additional issues;
-this v2 addresses them all:
+> diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+> --- a/tools/lib/bpf/libbpf.c
+> +++ b/tools/lib/bpf/libbpf.c
+> @@ -31,6 +31,7 @@
+>  #include <linux/bpf.h>
+>  #include <linux/btf.h>
+>  #include <linux/filter.h>
+> +#include <linux/fs.h>
+>  #include <linux/limits.h>
 
-1. ext4_match() was missed in v1 — it calls generic_ci_match() which
-   dereferences sb->s_encoding directly. Add a NULL guard there and
-   use READ_ONCE() on the s_encoding reads in ext4_match() and
-   ext4_fname_setup_ci_filename().
+This isn't a bug, but libbpf.c now depends on KALLSYMS_QUERY_BY_NAME,
+KALLSYMS_QUERY_NAME_PREFIX, struct kallsyms_query_by_name and struct
+kallsyms_query_sym coming from <linux/fs.h>.
 
-2. ext4_encoding_init() was called after mnt_drop_write_file(),
-   leaving a window where sb feature flags said casefold but
-   sb->s_encoding was still NULL. Move the call before the drop.
+The in-tree build is fine since tools/include/uapi is used.  The
+stand-alone build from the mirror would pick up the system <linux/fs.h>,
+and with a header older than this series libbpf.c would fail to compile.
 
-3. The s_encoding/s_encoding_flags assignments in
-   ext4_encoding_init() were not ordered, so a concurrent reader
-   could see a mismatched pair. Use WRITE_ONCE() with flags
-   published first to guarantee either-both-old or both-new.
+libbpf.c usually guards constants from headers it does not carry with
+fallbacks, for example #ifndef BPF_FS_MAGIC and #ifndef MFD_CLOEXEC.
+Should local definitions be added here, or should the commit message
+state that the mirror must start shipping linux/fs.h (and the
+linux/mount.h and linux/fscrypt.h it includes)?
 
-4. ext4fs_dirhash() read s_encoding twice without READ_ONCE.
-   Consolidate into a single READ_ONCE() + use the local variable.
+[ ... ]
 
-5. Missing Fixes trailer for the commit that introduced tune_sb.
+> +static int query_ksym_by_name(int fd, struct extern_desc *ext, bool lto_prefix)
+> +{
+[ ... ]
+> +	if (lto_prefix) {
+> +		n = snprintf(prefix_buf, sizeof(prefix_buf), "%s.llvm.", ext->name);
+> +		if (n < 0 || n >= sizeof(prefix_buf))
+> +			return 0;
+> +		q.query_name = ptr_to_u64(prefix_buf);
+> +	}
+> +
+> +	while (!ioctl(fd, KALLSYMS_QUERY_BY_NAME, &q)) {
+> +		if (!ext->is_set) {
+> +			ext->is_set = true;
+> +			ext->ksym.addr = sym.sym_addr;
+> +			pr_debug("extern (ksym) '%s': set to 0x%llx\n", ext->name, ext->ksym.addr);
+> +		} else if (sym.sym_addr != ext->ksym.addr) {
+> +			pr_warn("extern (ksym) '%s': resolution is ambiguous: 0x%llx or 0x%llx\n",
+> +				ext->name, ext->ksym.addr, (unsigned long long)sym.sym_addr);
+> +			return -ENOTUNIQ;
+> +		}
+> +		q.pos++;
+> +	}
 
-Also call generic_set_sb_d_ops() after encoding_init so that newly
-created dentries get case-insensitive VFS dcache lookups. Existing
-dentries keep their original d_op (a pre-existing limitation of
-runtime casefold enablement).
+Was dropping the 'd' restriction on the "<name>.llvm." match intended?
 
-The ext4_encoding_init() stub was previously defined as static inline in
-super.c for CONFIG_UNICODE=n. Move the stub declaration into ext4.h so it
-is available to callers in other translation units.
+The text parser this replaces only did that for 'd' (static data)
+symbols:
 
-Fixes: 04a91570ac67 ("ext4: implemet new ioctls to set and get superblock parameters")
-Link: https://syzbot.org/bug?extid=68178aa1e39c8606392e
-Reported-by: syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
-Closes: https://syzbot.org/bug?extid=68178aa1e39c8606392e
-Signed-off-by: Shuai Liu <847807867@qq.com>
+	res = strstr(sym_name, ".llvm.");
+	if (sym_type == 'd' && res)
+		ext = find_extern_by_name_with_len(obj, sym_name, res - sym_name);
+	else
+		ext = find_extern_by_name(obj, sym_name);
+
+That restriction came from c56e59776f46 ("libbpf: Handle
+<orig_name>.llvm.<hash> symbol properly").  KALLSYMS_QUERY_BY_NAME does
+not filter by type and struct kallsyms_query_sym does not return the
+type, so the old rule cannot be kept.  The commit message ("exact names,
+plus "<name>.llvm." prefix matches") does not mention this.
+
+On Clang ThinLTO kernels, promoted static functions, bss and rodata
+appear as 't'/'b'/'r' foo.llvm.<hash>, which gives two visible changes.
+
+First, suppose there is an exact global symbol foo (type 'T') and an
+unrelated static foo.llvm.<hash> of type 't', 'b' or 'r' at another
+address.  The old code resolved extern foo uniquely.  Now the exact
+lookup sets ext->ksym.addr, the prefix lookup finds a different address
+and returns -ENOTUNIQ, and bpf_object__resolve_typeless_ksyms() skips
+the text fallback for -ENOTUNIQ.  Can this make
+bpf_object__resolve_externs() return -EINVAL for an object that loaded
+before?
+
+Second, a weak typeless extern that used to stay 0, because only a
+non-'d' foo.llvm.<hash> existed, now binds to that symbol's address.
+Does this change `if (&foo)` style feature checks?
+
+Also, the ambiguity message prints ext->name rather than the symbol that
+matched, so the user sees "'foo': resolution is ambiguous" without
+knowing which foo.llvm.<hash> caused it.  The old message printed
+sym_name.  Should the matched name be reported?
+
+If the 'd' restriction was dropped intentionally, should the changelog
+say so and explain why ambiguity against non-data .llvm. symbols should
+fail the load?
+
+
 ---
- fs/ext4/ext4.h  |  6 ++++++
- fs/ext4/hash.c  |  3 ++-
- fs/ext4/ioctl.c | 27 +++++++++++++++++++++++++++
- fs/ext4/namei.c |  6 +++++-
- fs/ext4/super.c | 18 +++++++++---------
- 5 files changed, 49 insertions(+), 11 deletions(-)
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index dc2c181337a16..1425ad717442b 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -2958,6 +2958,7 @@ extern unsigned ext4_free_clusters_after_init(struct super_block *sb,
- ext4_fsblk_t ext4_inode_to_goal_block(struct inode *);
- 
- #if IS_ENABLED(CONFIG_UNICODE)
-+extern int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es);
- extern int ext4_fname_setup_ci_filename(struct inode *dir,
- 					const struct qstr *iname,
- 					struct ext4_filename *fname);
-@@ -2968,6 +2969,11 @@ static inline void ext4_fname_free_ci_filename(struct ext4_filename *fname)
- 	fname->cf_name.name = NULL;
- }
- #else
-+static inline int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es)
-+{
-+	return 0;
-+}
-+
- static inline int ext4_fname_setup_ci_filename(struct inode *dir,
- 					       const struct qstr *iname,
- 					       struct ext4_filename *fname)
-diff --git a/fs/ext4/hash.c b/fs/ext4/hash.c
-index 978bd92da0ad3..59c40b313d267 100644
---- a/fs/ext4/hash.c
-+++ b/fs/ext4/hash.c
-@@ -315,12 +315,13 @@ int ext4fs_dirhash(const struct inode *dir, const char *name, int len,
- 		   struct dx_hash_info *hinfo)
- {
- #if IS_ENABLED(CONFIG_UNICODE)
--	const struct unicode_map *um = dir->i_sb->s_encoding;
-+	const struct unicode_map *um = READ_ONCE(dir->i_sb->s_encoding);
- 	int r, dlen;
- 	unsigned char *buff;
- 	struct qstr qstr = {.name = name, .len = len };
- 
- 	if (len && IS_CASEFOLDED(dir) &&
-+	   um &&
- 	   (!IS_ENCRYPTED(dir) || fscrypt_has_encryption_key(dir))) {
- 		buff = kzalloc(PATH_MAX, GFP_KERNEL);
- 		if (!buff)
-diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-index 83630cd40712c..b661a6bea2ff1 100644
---- a/fs/ext4/ioctl.c
-+++ b/fs/ext4/ioctl.c
-@@ -1555,6 +1555,33 @@ static int ext4_ioctl_set_tune_sb(struct file *filp,
- 		return ret;
- 
- 	ret = ext4_update_superblocks_fn(sb, ext4_sb_setparams, &params);
-+
-+	if (ret == 0) {
-+		int enc_ret;
-+
-+		/*
-+		 * Call ext4_encoding_init() before mnt_drop_write_file()
-+		 * so that the in-memory s_encoding is established while
-+		 * we still hold the write barrier.  This prevents the
-+		 * window where ext4_has_feature_casefold() returns true
-+		 * but sb->s_encoding is still NULL.
-+		 */
-+		enc_ret = ext4_encoding_init(sb, sbi->s_es);
-+		if (enc_ret < 0)
-+			ext4_msg(sb, KERN_WARNING,
-+				 "runtime tune_sb: encoding_init failed (%d)",
-+				 enc_ret);
-+
-+		/*
-+		 * After runtime casefold enablement, switch the default
-+		 * dentry operations so that newly created dentries
-+		 * perform case-insensitive VFS dcache lookups.
-+		 */
-+		if (IS_ENABLED(CONFIG_UNICODE) &&
-+		    ext4_has_feature_casefold(sb))
-+			generic_set_sb_d_ops(sb);
-+	}
-+
- 	mnt_drop_write_file(filp);
- 
- 	if (params.set_flags & EXT4_TUNE_FL_DEF_HASH_ALG)
-diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
-index b2753daad49f4..0daa6a4bba30d 100644
---- a/fs/ext4/namei.c
-+++ b/fs/ext4/namei.c
-@@ -1211,9 +1211,12 @@ int ext4_fname_setup_ci_filename(struct inode *dir, const struct qstr *iname,
- 	struct qstr *cf_name = &name->cf_name;
- 	unsigned char *buf;
- 	struct dx_hash_info *hinfo = &name->hinfo;
-+	const struct unicode_map *um;
- 	int len;
- 
-+	um = READ_ONCE(dir->i_sb->s_encoding);
- 	if (!IS_CASEFOLDED(dir) ||
-+	    !um ||
- 	    (IS_ENCRYPTED(dir) && !fscrypt_has_encryption_key(dir))) {
- 		cf_name->name = NULL;
- 		return 0;
-@@ -1223,7 +1226,7 @@ int ext4_fname_setup_ci_filename(struct inode *dir, const struct qstr *iname,
- 	if (!buf)
- 		return -ENOMEM;
- 
--	len = utf8_casefold(dir->i_sb->s_encoding, iname, buf, EXT4_NAME_LEN);
-+	len = utf8_casefold(um, iname, buf, EXT4_NAME_LEN);
- 	if (len <= 0) {
- 		kfree(buf);
- 		buf = NULL;
-@@ -1266,6 +1269,7 @@ static bool ext4_match(struct inode *parent,
- 
- #if IS_ENABLED(CONFIG_UNICODE)
- 	if (IS_CASEFOLDED(parent) &&
-+	    READ_ONCE(parent->i_sb->s_encoding) &&
- 	    (!IS_ENCRYPTED(parent) || fscrypt_has_encryption_key(parent))) {
- 		/*
- 		 * Just checking IS_ENCRYPTED(parent) below is not
-diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 880f664d6c04b..8e466a7c14e5b 100644
---- a/fs/ext4/super.c
-+++ b/fs/ext4/super.c
-@@ -4737,13 +4737,14 @@ static int ext4_inode_info_init(struct super_block *sb,
- }
- 
- #if IS_ENABLED(CONFIG_UNICODE)
--static int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es)
-+int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es)
- {
- 	const struct ext4_sb_encodings *encoding_info;
- 	struct unicode_map *encoding;
- 	__u16 encoding_flags = le16_to_cpu(es->s_encoding_flags);
- 
--	if (!ext4_has_feature_casefold(sb) || sb->s_encoding)
-+	if (!ext4_has_feature_casefold(sb) ||
-+	    READ_ONCE(sb->s_encoding))
- 		return 0;
- 
- 	encoding_info = ext4_sb_read_encoding(es);
-@@ -4772,16 +4773,15 @@ static int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *e
- 		unicode_rev(encoding_info->version),
- 		encoding_flags);
- 
--	sb->s_encoding = encoding;
--	sb->s_encoding_flags = encoding_flags;
-+	/*
-+	 * Publish s_encoding_flags before s_encoding so that concurrent
-+	 * readers either see both old values or both new values.
-+	 */
-+	WRITE_ONCE(sb->s_encoding_flags, encoding_flags);
-+	WRITE_ONCE(sb->s_encoding, encoding);
- 
- 	return 0;
- }
--#else
--static inline int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es)
--{
--	return 0;
--}
- #endif
- 
- static int ext4_init_metadata_csum(struct super_block *sb, struct ext4_super_block *es)
--- 
-2.43.0
-
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46779970959
+--===============2901454638864950353==--
