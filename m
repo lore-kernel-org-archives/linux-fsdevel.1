@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218306;
-	b=DHOadA2t9YSFHEAPVztbW9lliICWIkG2Vi1yG5Tek1cF8u/Z7lbnlkhL2ph5qU6SEwA1
-	 R4WC+sPfbbeJAx439TX2F91HYU8CZSSsDC+ijewH6732gWZMRJwoTWE+tpfWQ1dvWWHvA
-	 0DzJ+c0jkQoB6XkU8Y9Jeac+VBcpLEHnksKve1taWk4Gi6jilJDui/p/VLjF9JewP0dft
-	 ZcQjir/xCwzgbjwINU6YNfjsinXrQE5bBCYqhTR7F/WOnrOQQfvWI3tGGJr5++fJR/yKd
-	 H/CMuEBrL8RueC3YUYMcCSayVTfzrMDzVKTEfxopJZnD44CMbssqQ6URS/A+yvE3Rhg==
+	t=1796218400;
+	b=kiJa1g8o5hDb/60QXyQzSBqMTUMGuWBs7mUuMUT+rDu8jgKQNm/lGv0gj1vYUh6GveDV
+	 hILOI4C1yHgeyVzXprrnHNgZycuV+hM4zqD8wcFCnvaNYTjtnrvMwWsJ+jKzjEzSeLSiw
+	 u6GFacwW++LAbnsV3Cij/dyvhde5eeG3lTt4yLzQTh3BV3LJe+SWD+nNl39HgGMSmzW48
+	 UxdMExuCEvKRQYZwyeGJ/CMRRmmfGpMK72oRSAnSvn0e2Odk/W7U3H4DIhmOtl/POTonh
+	 aVPxMqKkejrKvtpKdSGk80mTSfTrFUyuMy0PaJnXHB3Ncc7TIf8wmhB3q38pj2dzFbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218306;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4d7tewAAe/LQjBb3eDa5F8IKd8qUwpQKpnYKSO6ZvbA=;
-	b=LpeF9munt36EvwB4lRilp61m4+OW/SkZCw4SIoU3giShtmTa4lb22f0hpEO0HilD38DE
-	 cTcgxewZ3jxI6Bypj599KtZKFAX2wPpv11YtZQSLoBpUG7ADwezLbH/dYskWFNQ9tZ5MJ
-	 qzjdu8uH9hq2rCKxe/AOVjTLc1zRqr8LdkzSoV/xerdKKhtmbCmGvJLBQT5xhPLG6oKWZ
-	 SXM2cd7ybPdZW5wn9t1R/HAd7vTHtVfEw0u9EEuCwgcAN0otznuWtxZZt+nA4krz2P8BM
-	 rYPMfh0GVYZPUHvySoaoTnVrjEYphCCnumWtQuDCC+PX/aZ0D4wQsuSs+knNFUoGDcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796218400;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=WeM1VafyU081F26uQua432FKgi3xVR7OO1ip5I2sLf4=;
+	b=uFnBLWBLo1+Dq16vpa8hwneGTGaBcO15mHBqc2mod7RQva9Z43fK+ZpukihUNNjBFMh6
+	 1XS+QuaFtfF4Vcd5Mx/9mGe36k4omLIUdH6POzk8cGNOPAO4bpvu01lmdJmxL8junYhVO
+	 /GAKdz0aOUyJYWIHiYua2t1B4gIF1NNmaw63LLGBjDRQOCQafmer0exVTEYz0+ngxDS5V
+	 fnTysDmW2x643+ATGQyuL0Kp5W8BgUJphBSbMmuL1Oa5LdXwY3KzBKrEGnEZPMNEtyqxb
+	 BJCCoFIXbEVp/XNZXEK8fVsMJvH/gSZ0vPkWPjsFvV5GVFRZ7qwDECohnQqBsSeHF5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1J4VV6O;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=s9+loznD;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D4F3606A31A;
-	Wed,  2 Dec 2026 13:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D17E606A31A;
+	Wed,  2 Dec 2026 13:33:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D17E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1J4VV6O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54A5C1F00919;
-	Wed,  2 Dec 2026 13:31:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796218305;
-	bh=4d7tewAAe/LQjBb3eDa5F8IKd8qUwpQKpnYKSO6ZvbA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=o1J4VV6OoOiYa4SNy/NKHG4rOX4jYznfRM2u9YRE9faTomvZUkjtYQnNisnrI2PBk
-	 usGRe1OGdZoKIzt38BM6IwODLPG+ABmzYbtmTHC7Um5TusddtM18/dmMy64HPbUBbg
-	 zcxLfp7iA5AjM/zNAPHZyp5a+Kd7jEw47MR9v0ZAD4fr6h7lw9SW+vXYFgC9XMlaiP
-	 DNJ4UjBNDZI/7Mt7gkoUDg2wQj3U8BIqRcu6sgpZ66julcP4uovSp0hQjklFDUkadA
-	 Cejm2z1NLPOpDRTULwfwe0OBnJ8CJnnUxZka8FpteabFXL4NhZcCAdYUqHqcu6pUru
-	 Ff61F1IfCRalg==
-Date: Wed, 2 Dec 2026 14:31:26 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Hugh Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
-	Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>, 
-	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
-	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
-	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
-	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
-	SJ Park <sj@kernel.org>, stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 06/32] mm/shmem: seal the size of SysV and shared anon
- files
-Message-ID: <20261202-demotiviert-zugunsten-lehrstellen-2e48f254f079@brauner>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=s9+loznD
+Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 0CD5D12032B;
+	Wed,  2 Dec 2026 13:33:14 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id 744D620011;
+	Wed,  2 Dec 2026 13:33:00 +0000 (UTC)
+Date: Wed, 2 Dec 2026 08:32:59 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: James Houghton <jthoughton@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro
+ <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, Sean
+ Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, David
+ Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo
+ Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, x86@kernel.org, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Paul Walmsley
+ <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
+ <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>, Chris
+ Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen
+ <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>,
+ David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko
+ <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
+ Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, Matt Bobrowski
+ <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, Arnaldo
+ Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
+ linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+Subject: Re: [PATCH v2 07/12] tracing: Don't read user memory without an mm
+Message-ID: <20261202083259.6a20484c@gandalf.local.home>
+In-Reply-To: <20261202023920.595207-8-jthoughton@google.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+	<20261202023920.595207-8-jthoughton@google.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -92,15 +83,47 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 744D620011
+X-Stat-Signature: wzugs7xuad5kfzjkauh7wfc94fk64ioe
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19MRORN6/8+1a4i4bqG8fwkcD3Xf0wZPEw=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=WeM1VafyU081F26uQua432FKgi3xVR7OO1ip5I2sLf4=; b=s9+loznDyGSJ9jaNFlatjjsk4X99OuMMP6j4/NUNAqYSoYAvLTmTbjavJu/QbqaLTmiKz5dXbyVBM+WcK1qEpOy8SYcQmdCeRwYG2CnQRGs6CknrmIzpb6VgMp2qm9NKVMKQZGPdmrNW+2/pdTlEwMF5RaEAOsB5yA13TSXSuMs=
+X-HE-Tag: 1796218380-486511
+X-HE-Meta: U2FsdGVkX1+mbVAGsuSbuB06S6ngxVQulKjCKCWIPlVBs0cDG38L9kzvXJaw12Qa5x+nqtumE00qPr35US20Xi9Fm72HsobkBMSUudPBic2t5cMrDBDDNr1X2nJb26PFtEvREJtZD5f5lYZEnRmlZ9JtVsOHNHjt2HQ9f0U9wSmHjxNhuVEqLSXMrwS1ckMYno/8VIs8JIMDk4wdL/sLx9Y8N/wdXy54q8UpAkcrtcsqR19uSJ2wEgIuu+NeJJucGMkZT1b3TFIo99qsKKE+cThxwmNJ/m8h1YFqmHbltlywUlhafVRQZz7UkMkrF+nDOZA/JeA84DOIsWAtJTFkVP2ON4YuN42y
 
-On Sun, Nov 29, 2026 at 11:06:37AM +0100, David Hildenbrand (Arm) wrote:
-> Fixes: 640708a2cff7 ("procfs: introduce the /proc/<pid>/map_files/ directory")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
+On Wed,  2 Dec 2026 02:39:14 +0000
+James Houghton <jthoughton@google.com> wrote:
 
-Acked-by: Christian Brauner <brauner@kernel.org>
+>  #ifdef CONFIG_ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
+> -		if ((unsigned long)str_val < TASK_SIZE)
+> -			ret = strncpy_from_user_nofault(str_field, (const void __user *)str_val, STR_VAR_LEN_MAX);
+> -		else
+> +		if ((unsigned long)str_val < TASK_SIZE) {
+> +			/*
+> +			 * Synthetic events may fire in any context, including
+> +			 * kernel threads, which have no user memory to read.
+> +			 */
+> +			if (unlikely(!current->mm))
+> +				ret = -EFAULT;
+> +			else
+> +				ret = strncpy_from_user_nofault(str_field,
+> +						(const void __user *)str_val,
+> +						STR_VAR_LEN_MAX);
+> +		} else
+>  #endif
+
+Instead of adding all these crazy checks, and then we need to play
+whack-a-mole when we add a new one that triggers the warning, can't you add
+a helper function for this?
+
+	strncpy_from_user_trace_nofault()?
+
+Where it can be used by places that do not care if there's an current->mm or not.
+
+If you are reading user space for tracing purposes, it may be done from a
+kernel thread too, and that's not a bug. It should simply return -EFAULT.
+
+-- Steve
