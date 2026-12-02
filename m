@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236923;
-	b=vm9aKObwWlQ9ikPvE5uNwvXdOr0Mcs1L8tPFawyIHkTc3DTiFyeQ1leVe5zDI0lozuq4
-	 GQWUr+ZzzdT0zt51FkXZUkC0ASGRsj1QaVb26MkxXKC7Xw+n5cP6W08TMMF3gyID57bIp
-	 8fej6+VygTw48sr6RdbL8IoqRL2IJar9IR+ACz2NiNUjHTZ2klul0LYdchStVwwCS73k7
-	 KmTM/WlzGafjXXl61C4nCWUrtmcX2blEUEKbPbYMr21xVAvWS1B/xphyaCVREtd3XodgD
-	 aGSxPuxLy7O23qjU//bGYqFfEmOp2eGh3UbPsbcCF5WFD7TMm8+KXnLjFejgUEqSiyg==
+	t=1796237298;
+	b=3pUtqAQgU/IvurCgbusBlwvQeNg2HcqhZa/3d8JmPP4iNkc/YMYoq+ZfaAVz+iLsJHO7
+	 RirwnDwnCNzeGDSnfeaZvvgZhkctNWYgld+RBft4XhiRSa+OTcV97+VqoaAOM+PXBW38M
+	 QTV7Dd2om/yqebV7sGrJa4MLvpMbK7YtblLigGgmFG2NLkRGK3qXjk0pR0UmWEi1TvkBo
+	 vWxZOKDQk6pswuuFmhvxaSbNlhoJwaaent4GjfuFU+kXMarbcZ2h1iZZ1ezTlwGKJhK04
+	 qYWevg7/mwa3EoDdCCjLBShIWhZx4I6zlqg8L0ac/z8ZCQ1CwAitFZPZa/O6UKjaCdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237298;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=SMiMLR4A1RiuplKT3gLQ23d1/Svv1Su66wcOxoD5jJs=;
-	b=g4ecPdn381YOXFHMXbWIyQLbJtt+j2wYcZQpsnHepvPv/XrP2QlTW3pg0pekipFTzSUE
-	 BuMf+bqkLPrbkEmjVY7mUHWfpPyO8Xl5GNMwW1w9Gn6uXqKWBifBbdoakFQbhmLtkm7pA
-	 uCw9eHr5HQgP0eVQhoTCF3ndOrHHtzm/30qKKhgFxZ4mxLocZ6c05dc4+QN6Y5EZPK0VB
-	 jYtDWK2kiRfvvuUDtMUgwSdngqX7nlMrpS7phYy+GIBhxFikiZpAspJG4HktBjHqXtlCE
-	 dDWcW09dLRwp/q7kDF02+t7NUbpRNse2tup1WD1QZC+8WuwztuSC1r5nwEWHpXOqEhg==
+	bh=BvafHnhmH8963AUEGMJZqkT5kpMWzVSY0YjdlGb3pCU=;
+	b=eLb+xWOVNey8fDSwmfchXFprkzLsocR0upknfsTimqwt92BnDIVxjCy13Y1K5mWxUxp4
+	 WC/j2pxxrQfcmmNK9EWBuI3nGpb0UnTDQXtD774AwJYodXC1Ojoq7fmeJ+4vBZMUobRe6
+	 v9wszAvS4w9tQuMiTnu/s/1pBgsAcHEES82wY/kIbsAJ2gZY5a0GZzVXRYz2jQKnc9SIC
+	 l725Hk1UpzIS0vBS54TIAR0+8cjuLR00SdaAnd4hZv8hhLNsDe16DKtUsE8qt02majG3M
+	 iQcpoEN/BywDqk+D6sMQvnLefWkvD0aj5wZTZe3LfTa6addvSqwXJQ5KuEtF1Ob81xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DC126Eax;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOnyTvg4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E85BA60A5BE7;
-	Wed,  2 Dec 2026 18:42:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F166606A695;
+	Wed,  2 Dec 2026 18:48:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DC126Eax
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1FAC1F00893;
-	Wed,  2 Dec 2026 18:41:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOnyTvg4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FF101F000C1;
+	Wed,  2 Dec 2026 18:48:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796236922;
-	bh=SMiMLR4A1RiuplKT3gLQ23d1/Svv1Su66wcOxoD5jJs=;
+	s=k20260515; t=1796237297;
+	bh=BvafHnhmH8963AUEGMJZqkT5kpMWzVSY0YjdlGb3pCU=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=DC126EaxV+LVU0+5sS4XQ4eCJuE1/qmcXypbspeM5wDv6l51khoyX3Q1njpHZjBrx
-	 WXOTod9rflcUfKO1IkwQUx4X17d++sWnTmcmBnKN722NWhF/P68Q4fGmBZiLcMbNcr
-	 MFJydea7VpzxpQqbFhRED55BkDDUBuk3t/NCOxhFBXPQCriXLZrNaigvzhzg1mVSkr
-	 I9Rc9NSIgQ2k1Rcj9SFtPGhh3RDldKMJe83j99OsyJcmWJX8aQB+5H+uW1amlzH0HJ
-	 1cJV3iAUQ5SsHN6f0GhvXfB7Rf+6JGVIgWiHZnonaQT/H8y5/hrDI/6gBOH9Ao5wI5
-	 r5fBjrNzo9ZjQ==
-Message-ID: <84375aa4-d7d6-476b-9d21-a4fd8d7ee36b@kernel.org>
-Date: Wed, 2 Dec 2026 19:41:41 +0100
+	b=BOnyTvg4wllYXnG0tzUIVYxlgvZiCvRSsS9vb0ApM8ocxgm0wjSC3WelQP1odLJOy
+	 KWEg94ANCFAi60Luq+j/Z4fqpgmfv2S23M5AZhhI2WrdwWjLA4vc+Y59yKaJPPN5d3
+	 wK9h7qf3k+wQqm+L9ILYY4aPKk+S+2ioa5Y8fYvuZTIsMdVd7U8etR9xYcw/qpd4cl
+	 gJgBinNRTh8f8l89CQBssXoIhj4VJScOv1e/+tf/fFCXx9PPvfEVPknCHdmGSwyqUu
+	 8Ah9ekMCYdDNn5oTsPO3R2ANxQDjuqsWRuZA26AzBz78O04aaZvgKN6vjnnyT2ORCg
+	 u9ou5jlrsrBMA==
+Message-ID: <576f3ba9-cba0-4f5b-8b01-24de4fa356a9@kernel.org>
+Date: Wed, 2 Dec 2026 19:47:59 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,56 +52,47 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 30/32] mm/migrate: fix KSM oddity by checking expected
- refcount without mappings
-To: Zi Yan <ziy@nvidia.com>, Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
- Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
+Subject: Re: [PATCH 21/21] RFC: mm/hugetlb_cgroup: charge faults to mm->owner
+To: Hongfu Li <hongfu.li@linux.dev>, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Andrew Morton
+ <akpm@linux-foundation.org>, Jinmeng Zhou <jinmengzhou22@gmail.com>,
+ Hongfu Li <lihongfu@kylinos.cn>, Andrea Arcangeli <aarcange@redhat.com>,
+ Mike Kravetz <mike.kravetz@oracle.com>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie
+ <airlied@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Gerd Hoffmann <kraxel@redhat.com>, Mike Rapoport <rppt@kernel.org>,
+ Mel Gorman <mel@csn.ul.ie>, Dave McCracken <dave.mccracken@oracle.com>,
+ Andy Whitcroft <apw@shadowen.org>, Adam Litke <agl@us.ibm.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
  Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
- Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
- Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-30-f66094116801@kernel.org>
- <DNAEORLU5NJT.356GC2XF1PXLG@nvidia.com>
+ Lance Yang <lance.yang@linux.dev>, James Houghton <jthoughton@google.com>,
+ Yang Shi <shy828301@gmail.com>, Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Wanpeng Li
+ <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>,
+ Kenneth W Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>,
+ Michal Hocko <mhocko@suse.com>, David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Michal Hocko <mhocko@suse.cz>,
+ "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>,
+ KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>,
+ "Kirill A. Shutemov" <kirill@shutemov.name>,
+ Sasha Levin <sasha.levin@oracle.com>, Guillaume Morin
+ <guillaume@morinfr.org>, Wanpeng Li <liwp.linux@gmail.com>
+Cc: linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Andrew Morton <akpm@osdl.org>, linux-doc@vger.kernel.org,
+ Chris Mason <mason@kernel.org>
+References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
+ <20261125-hugetlb_fixes_2-v1-21-db27fd2f71a8@kernel.org>
+ <2557ed4c-6ce6-4ca0-ac4a-14be90cb5288@linux.dev>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -148,44 +139,62 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <DNAEORLU5NJT.356GC2XF1PXLG@nvidia.com>
+In-Reply-To: <2557ed4c-6ce6-4ca0-ac4a-14be90cb5288@linux.dev>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/2/26 18:00, Zi Yan wrote:
-> On Sun Nov 29, 2026 at 5:07 AM EST, David Hildenbrand (Arm) wrote:
->> KSM can add page table mappings to an unmapped folio while it is locked
->> and getting migrated. While that is completely inconsistent with
+> Hi David,>
+
+Hi!
+
+> hugetlb_cgroup_from_mm() falls back to current for mm == NULL, while
+> get_mem_cgroup_from_mm() uses current->mm. Should
+> hugetlb_cgroup_from_mm() follow memcg and use current->mm->owner when
+> current->mm is non-NULL, and fall back to current otherwise? Something
+> like this:
+
+That sounds like making it more consistent, which should be the right thing to do.
+
 > 
-> The first sentence is confusing, since I read it as if KSM adds mappings
-> while holding the folio lock.
+> --- a/mm/hugetlb_cgroup.c
+> +++ b/mm/hugetlb_cgroup.c
+> @@ -287,6 +287,8 @@ static struct hugetlb_cgroup 
+> *hugetlb_cgroup_from_mm(struct mm_struct *mm)
+>   #ifdef CONFIG_MEMCG
+>       /* Like memcg, charge the owner of the mm we allocate for. */
+> +    if (!mm)
+> +        mm = current->mm;
+>       if (mm)
+>           task = rcu_dereference(mm->owner);
+>   #endif
 > 
-> How about ?
+
+Ack, I'll fold that in.
+
+>> +
+>>   static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+>> -					  struct hugetlb_cgroup **ptr,
+>> -					  bool rsvd)
+>> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr, bool rsvd)
+>>   {
+>>   	int ret = 0;
+>>   	struct page_counter *counter;
+>> @@ -293,7 +304,12 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+>>   		goto done;
+>>   again:
+>>   	rcu_read_lock();
+>> -	h_cg = hugetlb_cgroup_from_task(current);
+>> +	h_cg = hugetlb_cgroup_from_mm(mm);
 > 
-> KSM can add page table mappings to a folio that the migration code has
-> locked and unmapped.
+> hugetlb_reserve_pages() has a vma but passes NULL, so the reservation
+> is charged to current instead of mm->owner. Would it make sense to
+> charge it to mm->owner as well? Something like this:
 
-Yes, much better.
+I think with the above applied, that is no longer required. (current->mm ==
+vma->vm_mm AFAIKS)
 
-[...]
+But below is clearer, so I'll fold that in as well, thanks!
 
->> +++ b/mm/migrate.c
->> @@ -914,7 +914,7 @@ static int __migrate_folio(struct address_space *mapping, struct folio *dst,
->>  			   struct folio *src, void *src_private,
->>  			   enum migrate_mode mode)
->>  {
->> -	int rc, expected_count = folio_expected_ref_count(src) + 1;
->> +	int rc, expected_count = folio_expected_unmapped_ref_count(src) + 1;
->>  
->>  	/* Check whether src does not have extra refs before we do more work */
->>  	if (folio_ref_count(src) != expected_count)
-> 
-> Sigh, another special case to clean up later. Anyway,
-
-Yeah, KSM should just take proper locks. I played with that but it turned too
-ugly for a quick fix.
-
-Thanks!
 
 -- 
 Cheers,
