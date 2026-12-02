@@ -1,127 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796251650;
-	b=T+piDd4/s9g06pkHZceXU7ex2FGw/SXNsY30gCNjs2Qj+oEQy/GVc+g5IzVrU11R9HJV
-	 cAb2Qyyw6FRJAsqL1wq6pBWvPL33dDvWIvvIM1UOzOiVRPqvwp6NcuziBUHIrvD/f2zwc
-	 CtaYz0Nb+gH3JjPViWrjEIMXvmwahrl1DM2apDPhBKqt4O7eNv4xUajDe+OZx4FUWyXPh
-	 OTsQjqOPaLlvNWF/AR3Tg18DMjGIS2XgGEqbNWPIHApZNi1Sq20njJgv/5oZC02Oy6Hk5
-	 4Js1EHHO9/nidGU3evto53sXRU9cz94vdODU0XUrBKZ8PGSapSQ9QQqxsMMvPuuQMtA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796251650;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=R7ZV+1YBpzMHm238b0xFAJYgBhQirtM2fcCHc7657hA=;
-	b=DitEqq/h4N12Pf5Pi0h4NSAXnpw84qqxViZUt7Y37f0/tM3DKu+jycS4XRcDk4DiSo7L
-	 5RjqpYgdt4GqCAukp5xx7HxQNXxjAMLKV/FiOgyrna5H7Hd99VVDXR06gV9ZEE/szrK1l
-	 AZEYts7wCGHfotdWHjQaLLwdM3j691q1X1lxhzIp8WFzXKpsjFj+yhah+EHRGE35lluYc
-	 Z17c/8hM4ioojXuuvXzcCvbDKFRa7vLUbgg1bzbi3hiI39frBBVoud7j0o+ld6FE9P19m
-	 G32YpVN0/bnVJk0AgFT5PLmjdpxiPYuVoj2Z4EG4VYmdj62atmljGoVYR4K8itUrGTA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="ZLATZV/o";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.48
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010048.outbound.protection.outlook.com [52.101.85.48])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796252774;
+	b=uT+5Ax1o4TsrQ6m0+huLWkvjXL4d/hJs4UhDdxMvzayAait4349fXYYevuApQjfVTOGx
+	 DMx/J6zFJRdlLjuwXsLJp9EglJKKtOJonYqVR6cMqDtMT7YrMyBTwNIfuprzJdm73sm8v
+	 SfKEpncEAKcbB5wUmoe3ihQ+k8WRhgDONgwaeVnQdC/WQBP2VkEME2Qz6cWPpMkfoL3xN
+	 VCGcJz1YUaDtsR0ueiEoSp3TtNuOckOXl1lOzuDgNu3H+9yEAvlUHPA6T4f1YrRMLM8EK
+	 2pwklPzuIgolB2DJ85vNnt6zoX+HBvVPShHuvDJqlBCBA/iga2tiAdJcu0Vt9rSez3g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796252774;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=k111TxlRXpJkaBe5sRMhjn6YnqDs29tU5B6BDdKq8SA=;
+	b=4Ezej5DhV0+JSKmxlGTgKZqpYZ8do/Ou6ZvtHKaVuiKN7jATwjiryOkAnP0EDyzL5tsb
+	 oHCMAPo3jE3ff2u99s5F502S7TfZ72oA5hcgEIRejyiEdKofxKZJKG2TaE8BQjc7Jl2mF
+	 aNwp3UCCy62KJ1FizaDbD5nYS7gFoKyz6PGH4zzJEHmchu/MjvALf5jtV3XOEXQNizgG8
+	 snp3bPoHYVukDUhiKjXlqlS71NFsD4TkGdM8oe6Wgl2i58N3A/JDUxD8mXfbiGiQA40gA
+	 1kn7CjyJyHPBkv8S14j8Zg/HaC9qUWbDephZFyCTtM9l2ofBpEGM68WoxMgM7WznooA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hammerspace.com;
+	spf=pass smtp.mailfrom=hammerspace.com;
+	dkim=pass header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b="I17f8h/G";
+	arc=none smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF10606A32C;
-	Wed,  2 Dec 2026 22:47:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFF10606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 569B8606A322
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 23:06:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 569B8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hammerspace.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hammerspace.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZLATZV/o
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vtnXEkf2d93KFsgzziI6JaTdrlCllSE4PoS8+EDUveIBnDmG/SMHZTU1ca6srtI0gay/DVL6vsJj39HGFuSuRpwHqo/G16MpO9PgruJ2siQUIGKZlm+AJQlojEYNv5HlHt4vP2wWkPM0K/knuOdlBEQrSZB8ogAb4fl6gMBF6wSsLAuTh4xQ8PTpapM99rtf25gQnlbxuI7MJICezlD80HkOdDdafNa2RwuKRqgoY7tQARN2omQRbBIR4oDBnTLHGnMF2+Ttd1LkddJkcnQVeG4y8yQW8FkCH9nlHy6Y4dDyxWazGA9NYiR8hc0yaCh5UrbjK8mf4sdZFNfO2z337Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=R7ZV+1YBpzMHm238b0xFAJYgBhQirtM2fcCHc7657hA=;
- b=iqg22MIbdabsxE5vkx0kZR7u5uZh5S155ObIGyMcV8cSNl7tYrDYdU80xd3AUIrxBO6EyTaNWXPQkTQGCWOgWBcnfnWut5vFKgWEDsJDaaSpMngVmsawbC+Kj3sBw9+v3/56j0nyIkJR5tYcque8eHiX1UwLoGoKhXrGqoFXxgTONWCLooNev3aVSZJoBtDwH+uKTc2CVR78qHwwQuxTMP9gCBRyCgATMwnn7Ub1Hs94cOvl3+k5qpelXwU2RJqHdH3jV6y/6RfDlZC3my4dagG6zvqAcdwpYmbVhlaqkaIz2Rqc1sZF5r9tTUjgqIyaAEInP6tDuAvb9I5I4buILQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=R7ZV+1YBpzMHm238b0xFAJYgBhQirtM2fcCHc7657hA=;
- b=ZLATZV/oVKItZL/W0O0btX7rRtT/+CdcuoOWeU7MvEdH3ccbP7HwiEJUpmvivLKZYeQ9uBqG9gAMSYWaefbZ6VxDA2ww84mr4Xz3+S5jILPLDfaRj2Ohbe1Ipg7ACxBmPr4LYgFmPlUEm+4/wAiYBsGuPceJcl7DVTYUHnjUiBse50XhRmBYZHsUTunwwgVbhCXD2P40erZuu1retaEaQEMXxQdoEBwtDazqszxyWT9MdggIkLQzysIoV7W2wGTbOX634YJhLtkQ8VSEiPrNy6XaJi4oNvVMMJYz6omBrjxZN6bok2FQwKlztl5RCdqN05NFQfPMuviLFKRCiuiM0g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SA3PR12MB598757.namprd12.prod.outlook.com
- (2603:10b6:806:52d::14) by DM6PR12MB4076.namprd12.prod.outlook.com
- (2603:10b6:5:213::15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 22:47:15 +0000
-Received: from SA3PR12MB598757.namprd12.prod.outlook.com
- ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
- ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 22:47:13 +0000
-Date: Thu, 3 Dec 2026 09:47:09 +1100
-From: Alistair Popple <apopple@nvidia.com>
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Hugh Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
-	Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>, 
-	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
-	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
-	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
-	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH 31/32] mm/migrate_device: don't collect KSM folios
-Message-ID: <axCdU7KHh05VNBnw@nvdebian.thelocal>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-31-f66094116801@kernel.org>
- <179624853710.2841792.14507225594659927444.b4-reply@b4>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179624853710.2841792.14507225594659927444.b4-reply@b4>
-X-ClientProxiedBy: SY6PR01CA0020.ausprd01.prod.outlook.com
- (2603:10c6:10:eb::7) To SA3PR12MB598757.namprd12.prod.outlook.com
- (2603:10b6:806:52d::14)
+	dkim=pass (2048-bit key, unprotected) header.d=hammerspace.com header.i=@hammerspace.com header.a=rsa-sha256 header.s=google header.b=I17f8h/G
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-91ebf4cd218so119690686d6.3
+        for <linux-fsdevel@vger.kernel.org>; Wed, 02 Dec 2026 15:06:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=hammerspace.com; s=google; t=1796252773; x=1796857573; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=k111TxlRXpJkaBe5sRMhjn6YnqDs29tU5B6BDdKq8SA=;
+        b=I17f8h/GlZVj9EAmCiOttdP1U9kg2BdJmIH4ghouo7Ll/bzB7775zS9oYi/mR9X/+C
+         mJa3hC+k7cAJnsAieAQnZ2ghzdlSeEOZbH4omptL1GeY9BKuBAt+kuy+Gln9rzthNXmJ
+         aj5hWZlXSOzt0y7P4McU3deJaUWNd9+x8435Hiuq4A4E/FCtMoK/Lkyk4uZ6nH+xlNGZ
+         HzRRMe+juChj4RCcg0vyqnsd+ZMOdK3nA0NYvRMXSS3eb3Z1E8KDEb7MoKgI6KvUiEmi
+         pV2oZgYOQMOK0smU7ixQWIoMDufklmp7DtHeGOltHecN92hj6hI5QsamvuDRjHFpSYVR
+         bnbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796252773; x=1796857573;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=k111TxlRXpJkaBe5sRMhjn6YnqDs29tU5B6BDdKq8SA=;
+        b=Y8fK463t9LRd+Ea+ABtoOEp+tBQSXo+B1s84VgC+nRSmXSqg8PBuPhx7B/pnfeGIX7
+         DzaFIAmxzk8NGQ8H2XEpj5JuRiIyj8maJOmDJj+UByQQHkgMJlNqRyNbvUO6tcI96LUh
+         0b2t7PmAn3x5ioCEDm080pAByaDWVnyIFe7ooTqlQa9Nz3uhS2ZXMQRtvtA6xHgpEhGs
+         j7azuqvf9JpMQVdzrBGqloa5DoaWfl4JxT86PFGkIfSQRSjdroFiLQDKsMmPPD9pDx/i
+         VAcGoMYHogcW2SHcQp/qCDrWmu0Jz4XQg12BefgY7OTPoToIH2d3gK05fpC7SOT3BUTW
+         mZ1w==
+X-Forwarded-Encrypted: i=1; AL+hErF7go8+ajNFDZiF/XZdnUdszzyAbHpynahTZDSiAuCOC8R472GRa7zxR7HHLAbozwjF41oSjN/96Y307cN3@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ITIeqpbE/gm5HLNAXv+pVAv9K7KF3WZT5Gv+h1Gpl+6zs6A+R
+	rLG+GUTY3eRV163R5zg+7nrD7lifZ6faf9gVUmJNY2u6BblWLzJ2ibE9AW7CJeXlbWY=
+X-Gm-Gg: AZFdTZfn5y6cRST03mgohu3QD/fcrDDt0ZY2XACK7lFHfzLhGzVzqYipyfwf4dWr7W8
+	kTqkY1+Y7kzkcJQ5Ze43MwKJ2q7WfcvxwCiGmROaTKoNfcxkPknzdTPXTJJ615L5cjTe2dIQKpy
+	9nkhpScgp50ipzIfvVT0I2zrV4suTSaa+UaOEtG7UWSkB1T2ttY2ZxleKIvG9YQazQS5tPnsvoI
+	TUS7cTFtU815iEZTxwRrkXsrft2/z/MgK7ELXhIswP7rif+jv4cHPiwUf8c5rUkGKHDuHzIukQU
+	I5b2cMlNcVHFFU72Oj2bSgV9ogzaTaNqXpZ8ncdua3WR3jRb2Xo7ndMovRaE7dnDz3dDiK/0AaH
+	X671RIhxNnn9ob0hQx0T6r6mm/vs9D0KJlmzn13GiTRIP1KSDYQnAJ4RtronMZEk+pPXhUHpwIR
+	/cb9BtgqPaes/IlT2ibxJbDDN7sXOGpBHSVVf1Wl2pxKfC/n3CV+r5Sqfme+CbYuO2QCcaJhxLG
+	z9Kryh+4iLycpdFm6E2mCiLbXbpwumFUAtBh8Wus4SeIAHG99fohdREpJBYKD1DeCpS3F9nkGXr
+	vk1/Zz2EEqvCcW6qnt7c9qyhTcStmSbD+16UGIJE6myQCJbSyc3b/W53zNFSG7ZN0vTgGmxpy3X
+	0hZMBen+6wFheWvc67YtFlVTVylBXLBRifeiBSw==
+X-Received: by 2002:a05:6214:2522:b0:921:156f:7d5a with SMTP id 6a1803df08f44-92134af6b50mr775358416d6.41.1796252772924;
+        Wed, 02 Dec 2026 15:06:12 -0800 (PST)
+Received: from localhost (pool-68-160-167-46.bstnma.fios.verizon.net. [68.160.167.46])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9217efd0637sm206315496d6.42.2026.12.02.15.06.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 15:06:12 -0800 (PST)
+Sender: Mike Snitzer <mike.snitzer@hammerspace.com>
+From: Mike Snitzer <snitzer@hammerspace.com>
+X-Google-Original-From: Mike Snitzer <snitzer@kernel.org>
+Date: Wed, 2 Dec 2026 18:06:10 -0500
+To: Jan Kara <jack@suse.cz>, Matthew Wilcox <willy@infradead.org>,
+	Christian Brauner <brauner@kernel.org>
+Cc: linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>,
+	linux-nfs@vger.kernel.org
+Subject: Re: [PATCH v12 0/7] mm, iomap, NFSD: stop DONTCACHE writes reading
+ back shared pages
+Message-ID: <axCkYqYo0E4DzscV@hammerspace.com>
+References: <20261112190911.84702-1-snitzer@kernel.org>
+ <iushs6l3mjqkq65srej4gevaf2oeazy5j5miaipy6yxscetzjd@d4ti4qgbhman>
+ <avtr9YaUNyjGHk4h@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -131,108 +104,118 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|DM6PR12MB4076:EE_
-X-MS-Office365-Filtering-Correlation-Id: 63739b79-e47f-4b29-5f54-08df50c63521
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|7416014|376014|366016|6133799003|4143699003|22082099003|18002099003|56012099006|10067099003|11063799006|261026121527099003|261028144727099003|261026140227099003|261021121427099003|261009223027099003|261022105027099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	XBqsNYg1nvqqfEsLTVNQoVx4H2o3nEw2j4Xuy2W+2qTRGUoCST1FjO+McWl8yG9izFKEXrWuLFCusBFYmyfg8m99OgNTrG6uK+XdwNM+nFqChcLE+nopaNiPtmDwHxTer9MHWpfyDeLTP28C7FHP1VNjYtHnOarI7tJz4uv99+Kex6jBGYleAzxkKPWXUwG5BceggiUHdmRE3OJidnX0Ha4UaefpEUBdp9bYw59gcKS/R7gwPpzXkFedaOCJ3si8bKrBur+/cpla8uursLtgivXMc4ZXexMB8IsJE7jwAcVDNRMhRNIocfbhmpE4CyqjBdIDmtJZzZe9n1p/Jc1Eosh2xOuBPyqFEpGlbeF+0/C1iE4LcKo4D/MsMnu0tnS926pUB6+Prg+W5zlvk7yMnCRDkuvjBIM61IVtPk4QEoaQSSwpnQ/r1brj8BOE+l9BYD7idtYUFFPWdkFO9Zxnke5jq/e8/FqdoWyh1zbDaNH2GYGXP5HAMdqfTFGhJUXqMTkF0vhBUTo2YZolXaT0Q+zFnehXflsnnE6bhw7y7XKOHe4v7jGNjKDhGghoItNGQEgtPSWKqus6GnviPF7PSd4so3iOOYZV12OiM5wzK0QpHsg47Nsr6FV1GQ5TMP2GYWJYPQSDjCzz24vgueyhe8OdlI/Oy7nCL23KG2lw4pA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR12MB598757.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(7416014)(376014)(366016)(6133799003)(4143699003)(22082099003)(18002099003)(56012099006)(10067099003)(11063799006)(261026121527099003)(261028144727099003)(261026140227099003)(261021121427099003)(261009223027099003)(261022105027099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?26ABXZsvJQNt4S8q4R5kWANmIYhzA54ULtbwx4ZeOP1WZp1op6BSYjNaWkgI?=
- =?us-ascii?Q?IckeHW3iF9wzEWw7SR95JQB3uwOTD99ZP1HZMGn7B6hRzf5y2ELm3q2nlYgM?=
- =?us-ascii?Q?OeHdlNDYAB5Y0wCcmuWJUJKEn+7yYrtkiV2TKS8o6hluzbWDjrAzZdY/1+kQ?=
- =?us-ascii?Q?PUnK/bmLpHmCvGXBKtwaYWLoyJFIhywnTPr7LwL5uYEm1ed6C9puMTAKyL08?=
- =?us-ascii?Q?xf0z2dxT2j//rfEyZ4e+yd8wsLKfZ0yce4FTbXuVaWLbdC3wbr3zm/olxNIy?=
- =?us-ascii?Q?wSC5IxXU4+NsY8xwlgYrkx4c4hdQHelTUC4C0qIJGthNlgeSQdabyAxqO1Zm?=
- =?us-ascii?Q?1JrUCKwvJI6mQ+RACWqX84T/LpUpOnOy6HLCbjhqrSiKPb8Ds8qGq3SnXap7?=
- =?us-ascii?Q?DmoUhy5fxA0qht7AB+n3x1znN6ErN5ukVjW2NtaXPbZ6/LTEIY50Kq3zETG6?=
- =?us-ascii?Q?oY17V1TK4wmJpSxzentBc8BWs+QH9a8jNaE1HTiLotFYpmt72hTwmh9yulIb?=
- =?us-ascii?Q?PxEmpJ/862MwzeCxgbz7tZ2Ta9L8pPUtD+Y6H6KT9i2/WJlUj9uvZFhV1K8t?=
- =?us-ascii?Q?1SJBIiM0odUwYGPWXJwLzouF8POFEwYwr+N3aKVuApH2S/lZHaaWSmD+O+NJ?=
- =?us-ascii?Q?ALk9pagK71Wca7yj/TwQ1wj8Hsbv2jITQkLpNUZESHd0hFHg5ctM5hNEKTm4?=
- =?us-ascii?Q?F3Wc0HVUvddB/qfqg0WmCWTIgxG1MzJJg/b/+8QkodUHsHv72mRI9USCTI3/?=
- =?us-ascii?Q?JrOBnohqhM4Se0rq5k95dfL5u4rh9LlT8zLz/573dNdQPaT15A8rRJ1Khpjl?=
- =?us-ascii?Q?ElV/d7IQ9gshB5f5Lf+A2nF6tRMMdoT8XcFVbbdnSTISvHhYyNLxIR6C2VzM?=
- =?us-ascii?Q?oL+WPKxb3exXlCaBum8HQOMu9xKukOTpk/AjxD32IdLu40nSzIQwXwH72pB2?=
- =?us-ascii?Q?GBvPfyWnGOXzT1Ppbpk++g5aJvoZCUG41xYIYPxZKejHvfLoPzHSgTu56A4X?=
- =?us-ascii?Q?eeDOQPO9WooTyzCW7cPXr8XMUQvvKUgYvDhPqflSYpNtT1ymfwpCAwWFIhfq?=
- =?us-ascii?Q?Aaq1wFCssjI6mHpeYQC1NUHFxhoFtQE9C5lZpW1PEmufGX6ROgWsiIs5s+sG?=
- =?us-ascii?Q?4XWB3ROfVZbgIcq6V4eETi+SxXXMdUQI5LMZVF2OF/pYadPSQWVZzUXDA9Mz?=
- =?us-ascii?Q?2L3rxSOWGI2V0AMor/iRk1mf7lFwSsXNocR28+PgYw+Sn9LLkN0p9JVJuzTt?=
- =?us-ascii?Q?NBgEqsPPQHZDcKjiTeSA0m5EsQ/0TEydyzSY/GzIv/dXpKv84xPGicy7Yj3D?=
- =?us-ascii?Q?7KK4XNpg3li9BqpRSYIbHB6jQ1TJJmzyeSu4dzchVpB602sZJWcA1oNth3FV?=
- =?us-ascii?Q?I2a15ETqH8OUMCZlCs+e8ZEB2wi7/k4Dkmh1oIOsW8oeNTXbGIGftNIZXsVS?=
- =?us-ascii?Q?FKYllZF10LhJdxF898NqzUBpOQa3G0yM4oo8KpPB9F9roGxI/X+PJp4gOFcG?=
- =?us-ascii?Q?UOiRSsWsBmlJsZtPT7W3Uzh7pQZXlaRlZXoeSKi1QXyHvu8faYY0wupGpqAg?=
- =?us-ascii?Q?/5oMNZZaXJZM7Pbc2FwSHWos3cywoIUcs1/pZKmGn2rJDniMRbfBqoJPH4s7?=
- =?us-ascii?Q?arti+L+CzMChAq4iOcn8TqDI40CGLFVG+US93FDfwWfIn50IDD0xpQ2x8NzF?=
- =?us-ascii?Q?PZKnqoUF9Q9yLCmD7T6GLTc4X6Phnku6bsLCg2EE4MInv/k6GqVsPf88lHGL?=
- =?us-ascii?Q?DiOQ7sk9pw=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 63739b79-e47f-4b29-5f54-08df50c63521
-X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB598757.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 22:47:13.7401
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: oM8ZfyJNDMtdOJGP8+6qJunOUMHEw1O2N6gKyT2rr9PsM4FfjPmpCvAL3I4vzSJQi5SXZIOK5x/INwd8dEH/kQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4076
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <avtr9YaUNyjGHk4h@kernel.org>
 
-On 2026-12-03 at 08:55 +1100, "Gregory Price (Meta)" <gourry@gourry.net> wrote...
-> On 2026-11-29 11:07 +0100, David Hildenbrand (Arm) wrote:
-> > From: Chris Mason <mason@kernel.org>
-> > 
-> > KSM can add page table mappings to a KSM folio without holding the folio
-> > lock, and only makes them visible to rmap walks afterwards, when adding
-> > the rmap_item to the stable node in stable_tree_append().
-> > 
-> > migrate_vma_collect_pmd() finds such a fresh mapping through its page
-> > table walk, locks the folio and replaces the PTE by a migration entry.
-> > 
-> > But when restoring the migration entries, remove_migration_ptes() relies
-> > on an rmap walk, and rmap_walk_ksm() might not yet find that PTE:
-> > 
-> >     ksmd                            migrate_vma_setup()
-> >     ====                            ===================
-> >     try_to_merge_with_ksm_page()
-> >       replace_page()
-> >         PTE maps kfolio
-> >                                     migrate_vma_collect_pmd()
-> >                                       folio_trylock(kfolio)
-> >                                       PTE = migration entry
-> >                                     migrate_device_unmap()
-> >                                       remove_migration_ptes()
-> >                                         rmap_walk_ksm() misses it
-> >                                       folio_unlock(kfolio)
-> >     folio_lock(kfolio)
-> >     stable_tree_append()
-> > 
-> > Consequently, we can leave a stale migration entry behind. If migration
-> > succeeded, the migration entry will refer to the freed source folio, and
-> > waiting on that migration entry will trigger a use-after-free.
-> > 
-> > Let's fix it by not collecting KSM folios in migrate_vma_collect_pmd().
-> > 
-> > This has medium urgency, as it can result in a use-after-free, but might
-> > be hard to trigger in practice.
+Hi again!
 
-I think in practice it would be quite difficult to trigger. Waiting on a
-migration entry only requires a struct folio, so it doesn't matter that the
-source folio is in the free state. It would require the memory to be hot
-unplugged while the stale migration entry was present to free the struct folio
-itself to get a UAF.
+I would appreciate it if you (or others) might revisit this to see if
+the constrained nature of these changes soften concerns about
+complexity.
 
-Not impossible of course, and the fix seems correct regardless - migration is
-always allowed to fail. So:
+On Mon, Nov 16, 2026 at 03:47:49PM -0500, Mike Snitzer wrote:
+> On Mon, Nov 16, 2026 at 12:02:20PM +0100, Jan Kara wrote:
+> > Hi!
+> > 
+> > On Thu 12-11-26 14:09:03, Mike Snitzer wrote:
+> > > An RWF_DONTCACHE write is buffered IO: its data goes through the page
+> > > cache, and writeback drops each folio once the folio is written back.
+> > > A write that starts or ends inside a folio covers that folio only
+> > > partially.  Usually another write covers the rest of the folio.  If
+> > > writeback drops the folio before the other write writes its part, the
+> > > other write must first read the folio back from disk.  32 threads
+> > > writing interleaved records to one XFS file, 4 KiB pages, before and
+> > > after 5/7:
+> > > 
+> > >   record  pwritev2() flags          4 KiB device       MiB/s
+> > >   bytes                             reads per write
+> > >                                     before   after     before  after
+> > >   47008   RWF_DONTCACHE             0.97     0.0005    831     2281
+> > >   47008   RWF_DONTCACHE|RWF_DSYNC   0.99     0.0005    601     1227
+> > >   6000    RWF_DONTCACHE             0.97     0.0001    121      488
+> > >   6000    RWF_DONTCACHE|RWF_DSYNC   0.99     0.0002     90      206
+> > > 
+> > > 47008 bytes is the transfer size of IO500's ior-hard, in which each
+> > > rank writes interleaved records to one shared file.  Any record size
+> > > that is not a multiple of the page size has the same problem.  6000
+> > > bytes is a second example.
+> > 
+> > OK, I understand the problem but frankly I hate the complexity this
+> > introduces. Patches 1-3 are good improvements, patch 4 is OK but 5 & 6 look
+> > too complex for too niche usecase to me. I didn't really pay attention to
+> > previous revisions of this patch set so I'm sorry if this was discussed but
+> > can't we just make iomap for unaligned RWF_DONTCACHE write ask for
+> > minimum-sized folios for the partial edges without FGP_DONTCACHE and
+> > use FGP_DONTCACHE only for folios fully within write? That will also solve
+> > the problem with the following write having to read again from the disk and
+> > it will be much simpler. Sure the edge folios will not be dropped after IO
+> > completion which may have smaller or larger effect (depending on the
+> > overall write size) but I'd say that's the cost of userspace making life
+> > hard for the kernel :-p
+> 
+> Thanks for looking, Jan.
+> 
+> On complexity: 5/7 and 6/7 add almost nothing to the fast path.  The
+> new code runs only at a partial edge.  Aligned IO, and IO that is not
+> RWF_DONTCACHE, pays for it with a few flag tests:
+> 
+> - IO that is not RWF_DONTCACHE (buffered, direct, reads): every new
+>   branch is behind IOMAP_DONTCACHE or FGP_DONTCACHE.  The cost is one
+>   flag test in the found-folio path of __filemap_get_folio(), one when
+>   a folio is created, and one per write call in
+>   iomap_file_buffered_write().
+> - An aligned RWF_DONTCACHE write: iomap_get_folio() tests whether the
+>   folio is partially covered, which is a mask and two compares per
+>   folio.  The test is false, so FGP_DONTCACHE_EDGE is not set, and the
+>   folio is created and marked dropbehind as before.
 
-Reviewed-by: Alistair Popple <apopple@nvidia.com>
+These ^ are the tests that minimally impact common code.
 
- - Alistair 
+These are no impact:
+
+> - No new locks, atomics, allocations, page flags or per-file state.
+>   The state of an edge is the uptodate state that the folio already
+>   has.  Writeback and reads do not change.
+> - folio_dontcache_edge_written() and the two 6/7 helpers run only at a
+>   partial edge, or for a caller that asks for IOCB_DONTCACHE_DEFER
+>   (NFSD).
+
+Merely documented these ^ to show they don't impact common code.
+
+> So the complexity is all in the misaligned case, which needs it.  I'd
+> argue that if the kernel (MM) can handle userspace making life hard it
+> should, within reason.  I think my patchset nicely isolates the
+> complexity to userspace that makes life difficult.
+> 
+> The first part of what you describe is what 5/7 already does.  iomap
+> asks for a minimum-sized folio at each partial edge, and a new edge
+> folio is not marked dropbehind.  5/7 adds one more step: the write that
+> completes an edge marks it, so the writeback that cleans it drops it.
+> 
+> Without that step, every edge stays cached until reclaim.  For this
+> workload, that is a large part of what the writes put in the page
+> cache:
+> 
+> - With 4 KiB pages, each record leaves about one page cached.  Through
+>   LOCALIO with cached edges, 8.6% of the data stayed resident with
+>   47008-byte records, and 66% with 6000-byte records.  When the write
+>   that completes an edge drops it, 0% stayed resident.
+> - With 64 KiB pages, a 47008-byte record never covers a whole folio.
+>   So no folio is ever marked, and RWF_DONTCACHE caches as much as a
+>   normal buffered write.
+> - Jon Flynn measured cached edges through NFSD on four pNFS data servers
+>   with ior-hard.  The page cache grew by 622 GiB in a 318 s write phase.
+>   With this series it grew by 2.9 GiB.
+> 
+> So for this misaligned workload, cached edges keep from 9% to all of the
+> written data in the page cache, depending on the record size and the
+> page size. The reads stop, but the page cache fills until reclaim runs.
+> 
+> 6/7 does not change what is cached.  A caller that syncs its own write
+> (NFSD, for a FILE_SYNC WRITE) uses it to mark the shared folios after
+> its sync.  Without it, each segment wakes the DONTCACHE writeback kick
+> for pages that the sync then writes.
+
+Thanks,
+Mike
