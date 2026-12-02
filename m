@@ -1,47 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210639;
-	b=5cY0aOii4wKcBt6PUkBfgBgfREMiphewvtJ3l0eC0FpBL/n9lDyHY7a6Mpc6ubT13cF4
-	 ec+awpRNHNo3qYCa8v0T1GfaiU9H1Y0Xcx3Tu7yeWB0Za0hPdR1dtOmb4T7EqijyFI/86
-	 wPoi+9jYZ52AdOkP4nPKNglzCPUc8WVsxzgGDAkv3BlRjXUBrEX5boU19DtSQh9Px2CkX
-	 0mcEd6pktASr47p4Jljy7lOh7Z6F92Ys4c2bG6k367fYaoVRzL2T05DurHn6bM3wDswav
-	 exSPzlNHhqMTH5sTge8Po/9pvGPTdkmnxb5ePuxVY410geppka22gz40zQW/lKZ+PVA==
+	t=1796210764;
+	b=CV7B1Kzxvxj8scj6cxC7vtgfCGa5+7idLC3QB3VXlMZvF6AXknl9h6Kko6ZsxKCdEWtJ
+	 CpaPvqHh1dx1pSAvMR4cQCfhWeScv2oN9umrzgTAKj7p8zoIHqNlCp9r/wvNIhHv6HZVo
+	 Oid1nemweNOQ2jTCS29hanZJuEzi4Le7dyINwZQRScngVBxRkIFtImAuExKXCpyYrLY4O
+	 kWJEmzLaAUNSyZbEUs39M6cM8UOeShgpY05SX10+AjyTy7VjWKKF9p51DVwuq5jM2QGQG
+	 zKQaICFEQRWjpsSYUJDGd2sojjCGQVV9IwXGnZuxwBOOPkt+A/Wsl5/S3DfUYP1LItQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210639;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NjVI2ke+bXvNtZFfYS2LyhKKwy0iTo12zvjzcWjo7iw=;
-	b=kDKpabxylj6lrnKcRs9fQn4B6AFub9oL+HJIKGfVorccdbKywrBYeFfMjIr8nZzx6vE1
-	 ytp++3wd2hCVbsLkM4/ztWglOJ+ylIhC9O/1SZDxzeaFbWUE3NfgPEuFhhxSmBW8BCxpy
-	 3XRfBNmSJ9mFEi+udd3MF66GyTAfrFNzEwyaw7sZ6mJPUDfeFG+JGk3cwoY+zGmRypWTP
-	 4YfOeXdqyQLooNBBT8NTZQ05RPSSKaccmvEnaJekAKwN7M5vXqz6oc12TK7Dxh3HgfPGj
-	 GPEAmVmp5Zx7Egl6M4c2vx32DIBonoe0kp3y6gb6PNNkWckgEPZdOFrtG0kCZhilClw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210764;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=x4baiFFQZ+PMdJLcB/Dp8uFfMRQCVbl8S2ui6Rs/Kxc=;
+	b=A5S23DasrhIK3XyBPVgM0Phs7PXrk4+HUYL7TK0mRChXToOow7tWLkqBwFOC2I6CNZ7G
+	 O010mAMDjoGfZLeBvJQvsnULdiH/6ehmFkSB944zdqR7mkqMfKIkUAEL+TWABvVQgw3n3
+	 ewFmCRwRgpL6AP/ikOB4BQw0rk/PwxT7jkSzbrjNOpv1wkYyaimFDiWMruHFEGjoABz6i
+	 yb28txlCKZ4HWa1277Mna/EvvVh53Alj1o8hzXg/9VZX5ib2RnL82xDRWR+9Hljk0gEh+
+	 7tjda/iRKmvvsBVv20DJqr0GrRe7+I+nLwO5yuWO6M8dj52PcuLnbogGmpv4Cc0qDbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2ZjiqCN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=q9WlRqZk;
+	arc=none smtp.remote-ip=115.124.30.110
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F22C606A322
-	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 11:23:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA6BB606A322;
+	Wed,  2 Dec 2026 11:26:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA6BB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2ZjiqCN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97DA31F000C1;
-	Wed,  2 Dec 2026 11:23:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796210638;
-	bh=NjVI2ke+bXvNtZFfYS2LyhKKwy0iTo12zvjzcWjo7iw=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=e2ZjiqCNH8KfJWRtXzzRsZxTmR1ba71lsjKJ1soSSiF/2+NKL2a/F/AZ2Y8QfEhv8
-	 9Rzh/zpwIv0mE/m4NlzwNsxv46M8aicPtJPj6DdQCiMlgiSZV1SRqyXn7Tvzl0q1kx
-	 K3J3J432o5CGcLGvqRvxrULK8YcGMtK/POFUsda7V5aWBLd/IVbg8FthistknG8oTK
-	 CQvGkROniMWgXDpLm7ThbTWXt1ljY4OCKjtldPoEkBQaS3xUaW0De4Uf6qbePofAAg
-	 vWyXvcNE2i2bX7jk49JLnXgihqst9I53flBRd1tYc0r+tMBUhoQbyKts/QDN+3gjz9
-	 HXEs4JaLE6jhA==
-Message-ID: <407b3c89-7dff-4a3a-b2a0-ea6f70c5be5c@kernel.org>
-Date: Wed, 2 Dec 2026 19:23:56 +0800
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=q9WlRqZk
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796210755; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=x4baiFFQZ+PMdJLcB/Dp8uFfMRQCVbl8S2ui6Rs/Kxc=;
+	b=q9WlRqZk6dVCM7ico1oRBRQpuoil2pLpfHynaczP2qFcU555gxuG5kK2JoATvNzsBZ7EJJlYfrQEZzoT57a7Ws186YrcbMAHjutJROpvIRrjMZ0c3/6JMCTEvz795LXcwzIuNK2DttlsYnUXOTP0uKULYXOg56ZwnDCVHYb7v6o=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam011083073210;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=82;SR=0;TI=SMTPD_---0XG9kMbG_1796210747;
+Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG9kMbG_1796210747 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 19:25:50 +0800
+Message-ID: <d8254720-b966-48ac-b9f9-3e5c75a609aa@linux.alibaba.com>
+Date: Wed, 2 Dec 2026 19:25:47 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,59 +54,99 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, linux-erofs@lists.ozlabs.org,
- linux-fsdevel@vger.kernel.org, shengyong1@xiaomi.com,
- yangyongpeng@xiaomi.com, qiwenjie@xiaomi.com
-Subject: Re: [PATCH] erofs: enable buffered RWF_DONTCACHE reads
-To: Wenjie Qi <qwjhust@gmail.com>, xiang@kernel.org
-References: <b168501806b41e3f0be15efec4b54b371d8dd4e1.1795059802.git.qiwenjie@xiaomi.com>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <b168501806b41e3f0be15efec4b54b371d8dd4e1.1795059802.git.qiwenjie@xiaomi.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH 03/32] mm/shmem: reject userfaultfd fills during hole
+ punch
+To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+ "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins
+ <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-3-f66094116801@kernel.org>
+ <5172b365-1e9f-45ee-a091-c5692c80b940@gmail.com>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <5172b365-1e9f-45ee-a091-c5692c80b940@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 11/19/26 11:52, Wenjie Qi wrote:
-> From: Wenjie Qi <qiwenjie@xiaomi.com>
-> 
-> EROFS uses filemap_read() for buffered reads, including the inode-sharing
-> path, which preserves request flags when cloning the kiocb.
-> 
-> Advertise FOP_DONTCACHE in both file operation tables so preadv2() callers
-> can request that newly instantiated file-cache folios be dropped after
-> consumption. This is useful for one-pass reads that need not retain data
-> in the page cache.
-> 
-> For compressed reads, retain trailing readmore and propagate dropbehind
-> to the single-folio neighbor lookup. Readahead expansion already marks
-> new folios through readahead_control. Suppress prefix readmore so it
-> cannot refill pages already consumed and evicted. Ordinary readmore is
-> unchanged.
-> 
-> Tested sequential reads of 1-GiB files with 1-MiB requests on NVMe-backed
-> LZ4 and Zstd EROFS images in x86-64 QEMU/KVM with two vCPUs and 2 GiB RAM.
-> Each reader ran with memory.max=255852544 (244 MiB) and
-> memory.swap.max=0. Normal and dontcache ran in ten paired rounds per
-> layout, alternating their order and using a fresh guest for each run.
-> 
-> Results are arithmetic means of ten runs. Memory values average the
-> run-level time-weighted memory.current means. Percentage changes are
-> relative to normal reads:
-> 
->                     MiB/s                  Mean memory, MiB
->  Layout   normal/dontcache  change    normal/dontcache  change
->  LZ4      2513.57/6350.61  +152.65%      169.53/17.39   -89.74%
->  Zstd     2535.57/4066.49   +60.38%      179.01/18.17   -89.85%
-> 
-> In this test, dontcache reduced average cgroup memory by about 90%,
-> left no consumed file pages resident and recorded no memcg reclaim
-> scans or steals. Both layouts were faster in all ten pairs. This
-> offers a smaller cache footprint for one-pass reads on memory-constrained
-> systems.
-> 
-> Signed-off-by: Wenjie Qi <qiwenjie@xiaomi.com>
-> Signed-off-by: Sheng Yong <shengyong1@xiaomi.com>
-> Reviewed-by: Yongpeng Yang <yangyongpeng@xiaomi.com>
-Reviewed-by: Chao Yu <chao@kernel.org>
 
-Thanks,
+
+On 11/30/26 3:47 AM, Jose A. Perez de Azpillaga wrote:
+> On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
+>> While punching a shmem/tmpfs hole, regular page faults in the range wait
+>> for the hole punch to finish, but UFFDIO_COPY, UFFDIO_ZEROPAGE and
+>> UFFDIO_CONTINUE keep mapping pages into it. The hole punch must then
+>> repeatedly walk the file's VMAs to unmap these pages, while holding
+>> i_rwsem.
+>>
+>> Consequently, punching a hole can become very slow if userfaultfd keeps
+>> filling the range, blocking other writers. Any user that can read the
+>> file can trigger that through a MAP_PRIVATE mapping and UFFDIO_CONTINUE.
+>>
+>> Let's fix it by making UFFDIO_COPY, UFFDIO_ZEROPAGE and UFFDIO_CONTINUE
+>> return -EAGAIN when faults in the range are blocked, so user space can
+>> retry, instead of waiting in the uffd code.
+>>
+> 
+> the -EAGAIN approach looks good to me.
+> 
+> [snip]
+> 
+>> +/* Disallow placing folios while hole-punch or a pin scan is in progress. */
+>> +static bool __shmem_faults_blocked(struct inode *inode, pgoff_t pgoff)
+> 
+> to me this reads weird. I would drop the pin scan part, since only the
+> hole punch sets ->waitq.
+
++1.
+
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+
+> otherwise LGTM:
+> 
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+
+
+
