@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230705;
-	b=zFjp1jJCzXQckC8ZJc7YJJGaBIJHH2nKi3hV2+1A6ADWvIhP/bMuK1FO7xLlwRrfMQw5
-	 T63nPKqLNFgnE5NHWSvx7z8JxervstAhnEmAS07IPBZa+vPVtYhJgzdJgY0zXeR5F29MI
-	 6+stnieA4zdBZkmXmCJt4hbNpBu5HJgAGqxSqddH4cek7Mybr5WuNyBPEjqTWcZBKyxIL
-	 lE6tZHHiWQZK0OFXDD8LI87r8hBVVh9OyqFIcucP/lH5ATchj8jqNXKpDPhhLSFDW+Jb6
-	 TNOd3v8sg+VGb4zPAmx65d8eMin2oIV1MakgEFsvFyrS8p8O4pP/ZbrnZWrK6375L+w==
+	t=1796230716;
+	b=Lx+N0Rk/6NbArOTFWHaHWiAvtQEJicFuVMdMluOcd9XGah4oPUndEUesIhrNmDhnBeAU
+	 B9psLz7gQOV3f0NSGg0khXaWaxRhNkB6MEzj/mJj0xxhvCsGr0xjS/Ntr66VmKN0Y4HUo
+	 G2qgTZjtVvZe1tBc6OQ+4YVVYonGHAZWC76YO/yKYs618LWeO35dQhvj59vQgBpUF4B+q
+	 /b1qy8JYaSvzbNm8x394Dzp1domWIj4crrGlRQIITjPELPfCxSN9M7yjBC4g2wsp8LAAj
+	 JgstqbdDOy6p7IxIdDtksXCeYMNhTtdqzi2J+EN1sA9sVa6P7rdHOp9Q6v0Pqo2HvWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230716;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DtQWq7KfSamqvC6Cl+KjTEX8Y2e2WcJp4OGo/9mHqXw=;
-	b=vT+/sEAhv4XuS4fh9jjeTDEWad6ufLfmvRqZUMcY655SK0lS+jq/RB8YW1UCoDorSxjH
-	 RegPt1z1qGLM9I1n/51UIBZVj38d/jVN50C3jnF+IMSwYxTXAD2xujlJERhrMqtzGXmtm
-	 YeKzOczhy7F7Rxu2g+MSEJTJmmQUVKXxX1TN09EFygTLrg1X1iIF/6SocC9hA3cGZ5jhy
-	 Fxq/tDQ+wYohuG5EfzFxSeg4Ry0/PoHMqrPZdifydU3l7IxI5vAL559odtxoVkWCymAEo
-	 AeYQAehrzaDEFXiX70iR61udVJmLBn4Duk4fLIg+OM6Ln/Q+PhfsYyZs5rHVd8TYoiQ==
+	bh=h5gLrgw/6N1aLNJHircGtagzUssbJ+Rlq5SBJ0+C5+0=;
+	b=ZYFhvUKFBl7BqTxI0+GjG2s0aLo/IFwmaRNNThuW+iCnXLss5NvCfsVRhO3yQZ4nxubi
+	 VONYGT9/tPe6NMWlhjun0zmZwR3gd52CmFHMu/VVYgV7My9I9pJlsts4Zne2oXKQ3Spqk
+	 4+sMBtCaiGu3OHQeysGHKnyKUMMC82ovS9GAPwhBhF55kg7y7+yO9itMSt14UdEmJuGYM
+	 GgCXlbu7z0f8Ucl0UtfFlbPDosFmnO3z4dA2R65LYSfCkLnoDcM8C2ut+FvhhStzJiGnC
+	 9HRb5MtxDjdh9VAD4KFkS4VH0APNEkIx4NGK9daMb7RVNUePGBtaZR2il7/tr16MXPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYmVEeyh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IB0lOzea;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38180606A31A;
-	Wed,  2 Dec 2026 16:58:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47512606A31A;
+	Wed,  2 Dec 2026 16:58:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYmVEeyh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB7791F00896;
-	Wed,  2 Dec 2026 16:58:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IB0lOzea
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBD3F1F00A15;
+	Wed,  2 Dec 2026 16:58:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796230704;
-	bh=DtQWq7KfSamqvC6Cl+KjTEX8Y2e2WcJp4OGo/9mHqXw=;
+	s=k20260515; t=1796230715;
+	bh=h5gLrgw/6N1aLNJHircGtagzUssbJ+Rlq5SBJ0+C5+0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NYmVEeyhjASbFLu40Oh4MsSfclRWyRpQthAOcMB+BXajv8pGy/VS7bu31myYPcgD4
-	 x7UoON8WQhDVnzaZLs+pFiHn/PB260tYS5ZH8aK40pAXG6cVy5NOHn0eppa5i3G3hM
-	 aexGIqZHmACCdQK+G/hEyMk9gu6lDQebDZ3g1xgZ/s5kN/epXLSWiWSlB+waCkdedg
-	 8WIKoBT9wkCGAmnWvqqf/F7JMCrk0CT+gNGuqJiAdUjOMLtC22gQkg45j9aqb6icGd
-	 1NQz2PfNpNmzO+sQkgpXntEbO0f/BJAFH5bGBpkE0agl8uiD6a4V/phSKf+VN3Zqru
-	 prNE1Mi2VImjg==
+	b=IB0lOzeaYItY8uh9iP9ubpf4YLprsOF6RaIpHDuKZ/Z2jA+0QcqG4vNssz5unk/KG
+	 Yanz5V2u1WVJN+tS5tJ3wCWrsqtCFJnSwcx+9uJihP5EkI3XfEvNuA2rJEb4tVzNfK
+	 At3XzhW5JKpJTREfsnp5S7PV1DCbngRN6q/jCwXX3q4yjF8HDrDHsJ0xNf9mj2+M1h
+	 fdvLpiybeWF8PauHCt0AwoSLJhuUuL/Q1PXWrQeenjfoVe5ixfwFVKbqhULPEcBEVY
+	 vm1ELXgorPKMe0JZfTony7fsWqvif24sMr5sgQWeg0ubJ6OsPJH3o8a4BLJGWTb8oP
+	 ak0bGStZCKCwQ==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -53,9 +53,9 @@ Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
 	david@fromorbit.com,
 	"Darrick J. Wong" <djwong@kernel.org>
-Subject: [PATCH v20 12/23] xfs: don't report dio_mem_align and dio_offset_align for fsverity files
-Date: Wed,  2 Dec 2026 17:56:42 +0100
-Message-ID: <20261202165653.767961-13-aalbersh@kernel.org>
+Subject: [PATCH v20 15/23] xfs: add XFS_BMAPI_UNWRITTEN to unmap unwritten extents in __xfs_bunmapi()
+Date: Wed,  2 Dec 2026 17:56:45 +0100
+Message-ID: <20261202165653.767961-16-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261202165653.767961-1-aalbersh@kernel.org>
 References: <20261202165653.767961-1-aalbersh@kernel.org>
@@ -70,54 +70,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Sashiko.dev reported that while fsverity files falls back to the
-buffered IO for Direct I/O, they should not report non-zero values in
-dio_mem_align and dio_offset_align, meaning it's not supported.
-
-The STATX_DIOALIGN | STATX_DIO_READ_ALIGN flags are used to explicitly
-report if DIO is supported or not. They can not indicate that fallback
-to the buffered IO is used in this case. The zero alignment values also
-mean that DIO is not supported on this file, see statx(2).
+The __xfs_bunmapi() is used to remove all extents past EOF. Add
+XFS_BMAPI_UNWRITTEN to remove only unwritten extents, while leaving
+written ones in place. This will be used in following patch to clean up
+unwritten extents on fsverity inodes.
 
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
-Acked-by: Eric Biggers <ebiggers@kernel.org>
 Reviewed-by: "Darrick J. Wong" <djwong@kernel.org>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- fs/xfs/xfs_iops.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ fs/xfs/libxfs/xfs_bmap.c | 22 +++++++++++++++++++++-
+ fs/xfs/libxfs/xfs_bmap.h |  6 +++++-
+ 2 files changed, 26 insertions(+), 2 deletions(-)
 
-diff --git a/fs/xfs/xfs_iops.c b/fs/xfs/xfs_iops.c
-index bb9c1da6c852..23ec065c5001 100644
---- a/fs/xfs/xfs_iops.c
-+++ b/fs/xfs/xfs_iops.c
-@@ -35,6 +35,7 @@
- #include <linux/security.h>
- #include <linux/iversion.h>
- #include <linux/fiemap.h>
-+#include <linux/fsverity.h>
+diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
+index f74411312901..667b693aacb8 100644
+--- a/fs/xfs/libxfs/xfs_bmap.c
++++ b/fs/xfs/libxfs/xfs_bmap.c
+@@ -5220,6 +5220,22 @@ __xfs_bunmapi(
+ 	ASSERT(len > 0);
+ 	ASSERT(nexts >= 0);
  
- /*
-  * Directories have different lock order w.r.t. mmap_lock compared to regular
-@@ -579,6 +580,18 @@ xfs_report_dioalign(
- 	struct block_device	*bdev = target->bt_bdev;
- 
- 	stat->result_mask |= STATX_DIOALIGN | STATX_DIO_READ_ALIGN;
-+
 +	/*
-+	 * The STATX_DIOALIGN | STATX_DIO_READ_ALIGN flags are used to
-+	 * explicitly report if DIO is supported or not. They can not indicate
-+	 * that fallback to the buffered IO is used for fsverity.
++	 * XFS_BMAPI_UNWRITTEN is only used by fs-verity to drop unwritten
++	 * blocks past EOF while keeping written ones (fsverity metadata).
 +	 *
-+	 * Return zero alignment values which also mean that DIO is not
-+	 * supported on this file, see statx(2).
++	 * The XFS_BMAPI_UNWRITTEN could not be used with realtime inodes with
++	 * realtime extent larger than 1 filesystem block. This is because the
++	 * realtime inode with larger extents could have EOF in the middle of
++	 * the extent. Removing these unwritten extent beyond EOF could lead to
++	 * removal of data before EOF.
++	 *
++	 * fs-verity is not allowed to be enabled on realtime files whose
++	 * extent size is larger than 1.
 +	 */
-+	if (fsverity_active(VFS_I(ip)))
-+		return;
++	ASSERT(!((flags & XFS_BMAPI_UNWRITTEN) &&
++		 xfs_inode_has_bigrtalloc(ip)));
 +
- 	stat->dio_mem_align = bdev_dma_alignment(bdev) + 1;
+ 	error = xfs_iread_extents(tp, ip, whichfork);
+ 	if (error)
+ 		return error;
+@@ -5281,6 +5297,10 @@ __xfs_bunmapi(
+ 		if (del.br_startoff + del.br_blockcount > end + 1)
+ 			del.br_blockcount = end + 1 - del.br_startoff;
  
- 	/*
++		if ((flags & XFS_BMAPI_UNWRITTEN) &&
++		    del.br_state != XFS_EXT_UNWRITTEN)
++			goto skip;
++
+ 		if (!isrt || (flags & XFS_BMAPI_REMAP))
+ 			goto delete;
+ 
+@@ -5415,7 +5435,7 @@ __xfs_bunmapi(
+ 			if (error)
+ 				goto error0;
+ 		}
+-
++skip:
+ 		end = del.br_startoff - 1;
+ nodelete:
+ 		/*
+diff --git a/fs/xfs/libxfs/xfs_bmap.h b/fs/xfs/libxfs/xfs_bmap.h
+index fb7481e8190c..f1df6b4b695e 100644
+--- a/fs/xfs/libxfs/xfs_bmap.h
++++ b/fs/xfs/libxfs/xfs_bmap.h
+@@ -97,6 +97,9 @@ struct xfs_bmalloca {
+  */
+ #define XFS_BMAPI_CONVERT_ONLY	(1u << 12)
+ 
++/* Process unwritten extents only. Used for unmapping */
++#define XFS_BMAPI_UNWRITTEN	(1u << 13)
++
+ #define XFS_BMAPI_FLAGS \
+ 	{ XFS_BMAPI_ENTIRE,	"ENTIRE" }, \
+ 	{ XFS_BMAPI_METADATA,	"METADATA" }, \
+@@ -110,7 +113,8 @@ struct xfs_bmalloca {
+ 	{ XFS_BMAPI_NODISCARD,	"NODISCARD" }, \
+ 	{ XFS_BMAPI_NORMAP,	"NORMAP" },\
+ 	{ XFS_BMAPI_EXTSZALIGN,	"EXTSZALIGN" }, \
+-	{ XFS_BMAPI_CONVERT_ONLY,	"CONVERT_ONLY" }
++	{ XFS_BMAPI_CONVERT_ONLY,	"CONVERT_ONLY" }, \
++	{ XFS_BMAPI_UNWRITTEN,	"UNWRITTEN" }
+ 
+ 
+ static inline int xfs_bmapi_aflag(int w)
 -- 
 2.54.0
 
