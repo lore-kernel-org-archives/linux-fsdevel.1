@@ -1,123 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796234125;
-	b=UlCnJWuamLC2KW3ANoPkbEXqwORNnROQ5dk5aehGHL2C9IRW7lxOD1HBqgr+ZeqQA4Mt
-	 ATKHuIcvW7XbsB4KE1YYa8L+0q4tpsbO4cMmyUcWn6iDv7UNzKH7aFYJSkH4bKLDgquMZ
-	 SzucTM/uHUVGMS0qK18eOGel3hcUTt9YiwuN03l++956emvlobSSM/Jq5GaPW1GXRLtoW
-	 hqg0HccLrkM4AKu+PYDUfs3on2s0rwkaQMPBkbdF4khNAzOsw2fI+BiX5HhZ9KloWFU+m
-	 kuby+f7X8xP6rQICGh5gvcEoq0BJfeHQpon97giKRX2kBOWYpyVIgzz3/42DOtrAmzA==
+	t=1796234278;
+	b=zKsPFjIUXeEpVMPJ9O87fpq7Zcyz00dQIULFiCJOZIWMJSN82P5ej2AGXwRm/cqYP867
+	 NQbJpZTwbmeyaqtAEqbMeMIKqyBQuDqV5zZteJcAgJHDxcaCRFSnpKqBslj06eoEzzOOS
+	 QtG8zAmtFl6bke2ghA8UMreR0ojHmEWAMJomSKM9jyg5zH2AiDZWrP6pE38DwmlJ3KVum
+	 5ct3fIkK8qZ47xKyEuX2DFlUqHG564uOMCSlYbMFDLJkXQYuVR8xtaMuJw2166r16jxJM
+	 9DoQuxM5du46B/ETbIXQ0sDjMjZuYIiOgc05qAZ/Mig31djXWG2lSpcg+v4zuXVyqBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234278;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=er6n8NTqcmG9S7zEzjfKVFOQqevfIQ63FthjCWjVPtM=;
-	b=wflSz5jGrg7nCBWSw5Vuuy0OsQZu080yQDCY2ux67vLKfZ3CxBAV36dSxxoqcsTqQV4K
-	 CiojGRah3EngyGLNrNjot563Fc+o6CzT+Vzdh5E/o+jbXeVDCewHa01OwrJN5voXGStaw
-	 zCB+2pe26ns3PV4oJiA1UzDZ9EqErbaMtHxnPNmmbPXZhlZJXt769f5jDOktNzjQRR7E5
-	 ZiOxPXq0Dl6/IxSIwUicfVJivMx11PE2wcA9uq0iEqL2VxFAMUFWHZ1liDQefGBvM0PGD
-	 7qcSbwpgO8PAH5nqCMsQh5dtD1sC3ZlWU2+iUrJRSC9Q8Vpov4++frnphStLcI+03eg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=1FokG0aEO3J4fDuc3i1p0ka/T+nTSAgxePHJWmI2xL0=;
+	b=qjq7GYktchceOD2/DeCIoe+RCFgYAoURGx2wd1+t5ntTA/LJ4ZqFtNhMyKOdt38EbDrq
+	 6kpFGAeps3tVczy+VLPYn8BEWMT9t/WxaHoCZezTXn/IfA3lYAQ3npJMQAsDazdqOfzjo
+	 HdQlI3KDl2tLTvLhJvd8P72FlmHbxAaUUXLJzaf8BiM5NR5wszYl11d43tjjfikJamPz9
+	 0RFyabdtIsOaDVmVdMXM9boMqRGdFtQ0kFFmyn/sCUAk5qy4yiZk2RECfkaqY88d7ILr2
+	 33rfTtrURgeCPi9sqq78diLlYHrCMs03qpixRRns5r3w3kRh2pq3GEG1H6Dsmp7jUNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G7XbM4F8;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aYWajq+o;
+	arc=none smtp.remote-ip=74.125.229.7
+Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41108606A336
-	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 17:55:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41108606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95161606A32C
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 17:57:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95161606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G7XbM4F8
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a357b1c649so7570093f8f.3
-        for <linux-fsdevel@vger.kernel.org>; Wed, 02 Dec 2026 09:55:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aYWajq+o
+Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-3869c1275bdso3564444eec.1
+        for <linux-fsdevel@vger.kernel.org>; Wed, 02 Dec 2026 09:57:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796234124; x=1796838924; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=er6n8NTqcmG9S7zEzjfKVFOQqevfIQ63FthjCWjVPtM=;
-        b=G7XbM4F8xKXbcBBqy/J/V3uMAjl48/fAW3swAoflcS8O55Xy8ya5eg7+fYE3m6rOd7
-         4atpByzLv7DmrjhVdrmRHXaT/0eLGkdFfUqq3dK6ubkaJrqRsAWtEXi7lCZwAsYSIfcb
-         x1FpQU/JqeqCYpkk8HNai3MZlgyCQLD+vBDgvvrn4HuNexD1GEu1joS3HwRoP7g7c1lW
-         Mgl5Utpb3EgFLYxwZ5MXg9TI8jh2zXIqAsmPb7mCzb+5QoNKuvd01Bkhstr0LI/AOBKp
-         iQ77tYUWgA0fhLgekO7zY3WMFiPRUhxVpUdpGWo08tKNWqkj4/83V26PPgH/bEkP+V6A
-         mpWQ==
+        d=gmail.com; s=20260707; t=1796234277; x=1796839077; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1FokG0aEO3J4fDuc3i1p0ka/T+nTSAgxePHJWmI2xL0=;
+        b=aYWajq+oC8MEmyHBCub5/SekOSOx0eX/GoOzRAMtOWPXP0U4ZmInUlVxkIlEv2/61B
+         inXpXPTGSj/OtwDM1HKbNa8h+IRJ6xGez8IMZwrzJNa/fMFKtjA/qq8D0+lRQBh8Tx3F
+         2DdirBvo3vGFu0vPhjPQzMEwdzO/ZEtypRs/Zni5GNeXNGnWG/zFcTjESzOOFOnoO91j
+         FYKEnwKTXMh4qkoHhM67m2SvFJQ+QMVioSKxRAXidrlE61H35oS8YX/LROvcfpcpxjWx
+         oITEkOyHM8LFQWRi2ehQZzYAh3YqQjbYBpdu3OLPyMgN0VDllOgYUQb0X01tSBgzWNRv
+         VYMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796234124; x=1796838924;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=er6n8NTqcmG9S7zEzjfKVFOQqevfIQ63FthjCWjVPtM=;
-        b=TU9/lxFZpEhHEAc4Wj5uTkiyc1ekfkVaj55PtRgUq54YDgDzL01MraCJoEg62GAxdT
-         UZ/byTux0R6dLoLCliU3bGNLGcHufzfQY/YVMHm6W6fuK8tyfg48tscKyYvUE6P0QQYS
-         75la3oagla01eryEtPQvdTqu1tUssLuevTeDKOte8CJ9gkWe9qpfb/OimEogtRgmr2CU
-         cspiAr4Y0CfHVmlEJ27M5C1PysVyif1WPYq5FNz43a4rkHlj+X4pysRQuPB5ReUXKmMR
-         6RqrpEk0/26Eq/W/6QeAa/88SGgJdZXfyaHx2F3qUR69cjMQ6PGeC15UBb4dVoIHb/Mq
-         YZrA==
-X-Forwarded-Encrypted: i=1; AL+hErHqNQKNADirSK1YDgT+ERbn2HfQamcxgVNbNh3Lx2/O7cLG9Skjo3Stmpgis4GWlKOzBlv64Fq6opv2utNW@vger.kernel.org
-X-Gm-Message-State: APuU4Z+qR18fAybhnrQvGd1M9xmbHAECUGEgXQ3sPo/cHm9BzdL8Jptm
-	dqP5i0EpFkj6HLxWUfZRUtm/CjjF7q/BYTacmi2Co5anr0EFW2c0L3tF
-X-Gm-Gg: AZFdTZfgHHzWnV196ulDO6c7O4ekIPrJKNp84D+6wbKZgumhFWEai1mwbeo05zG+Ff0
-	8+/Oz2KtC8eSbvwUQv/b84N/fbQQv1C7M/GZ2VAphog61bNxwQyYtsGA9qZbhTWdMCR5zXKczRt
-	nafPDWmTslVg6lrWV9wfh7nG/b37bXkXJ6Q3+q4wBPyJW5s+7DO0GRpLbNPIqe47p8rv4HfW6Fx
-	6lI2Q9LNMhSGOAskL4xAcF9nPSzViPhcsxMerayC1XqNtB4GAA82zhFRd+htBDV4gIHReiMOCHb
-	kOvfoYvE80sFLSgeEH4Pco1eTUS9eEI9ih+i8G9VPCNCac42RuHPlOFjki9JlyjH4s+UkKYUoH4
-	z9T4pNJ71SaK5tyoNoCWMNzC5y/R7DghDWYlB7Yiq8IeFLIxriNs31aWQGsQCsZfjmgSsgR71Xq
-	wbrt6v7pfgSjF7Cajrf8iIWg93ziyTDSVrNyxiJKEfe+t8s4RSIVzQBxga5VSi6N4SdZ65CoyjA
-	OeR5vGjsW1fVXSPccIs+xRWUKREe+Ld5WJRUNXOtdD/xa7JCv1/8J/ixNm8wRAE48S+FZxS3Xlh
-	vt2KlOJLoK1sEVquS6Gytm6NXMHESSWDtkrBaOmYHNGQaKZv3o8C7DSNgaExG6rKdu/TjfawwsH
-	VAjNG0RIK9g==
-X-Received: by 2002:a5d:5887:0:b0:4ac:84c:70df with SMTP id ffacd0b85a97d-4ac085bb48dmr76337620f8f.45.1796234123552;
-        Wed, 02 Dec 2026 09:55:23 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cedd6e042asm137461f8f.41.2026.12.02.09.55.22
+        d=1e100.net; s=20260707; t=1796234277; x=1796839077;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1FokG0aEO3J4fDuc3i1p0ka/T+nTSAgxePHJWmI2xL0=;
+        b=tKv+Yt0iSUedlmed9I3d0GayKSn2iNDNYP0pMVnHer7YOZImXWg3nm9twDuRwsJBAQ
+         8LxRPdODwaVxgRb0QGlkcIZ2w5dC5ujZeAaKV5G/FyR0DWwnpWoouUh7WWW+o8ARhMYE
+         dNpYQOhNU+8qy6067XFdoJW4Dfru9q5Hpp1GisE4INApo1UE0Esl+H3DvzEDUwazvHC9
+         5iR1R04oK33p087YgHoXTO3/ptDbMbl+3VKMIrUfiWUTahn6JZ9OhZ4Orfj3IldYPkYN
+         zo/EfKcsqNcLby+VRbHMguIq+6LMlPYu0IsKUtPEUavCSzEeK+wa51Sl2/soaeU4LAKY
+         1SqQ==
+X-Gm-Message-State: APuU4Z/sC2NYA739JdnSQmOFHx9VvyOTELQj/ceLTrH+ZPHGtVUHvpKR
+	Ee/cWaAuEJb5XwkuUakoMmj+5u1oL8sfxWxtdhV/NCMvh0ioX3rxBRAJ
+X-Gm-Gg: AZFdTZdbu7KNLBTfyzNTUaCvdgvFFBpS3PRDCEIAEoBNYmD79XtVnW3Ci/zKWRddnzP
+	lzVwlVC8kVA+3z02BD1MdMNSwsgjbcmPgNPBJ3BDd/qHobSc+lNEmszfaryDvxWk/6Jii9rqlfS
+	l33tVpG5dT3XrFomKTpkPxD9CAOqaXRGjxhUO67As4Yz9SU623Rp3l3x6L4QEFLq1PjtDq7EGgd
+	GxAqhgasx4C0Tvjddd0YzUKGv8o3i5O88o3h0g28ck9a6ws0wQpyq9vxGAsxt2jbGmEUKtw9noO
+	IeW5Eo9htiBfHQdlCTb+w6u0+F1xecVDM0Qzj+WR107lS2P+zbzjEQjnQRwOQUAFii+BbiIog/o
+	jw7y2658W285lWCU8B0HRvVmcy6peAXQjzPo4aaxu3XJORzTriWP/xOdw124bcJVGkwNc1AJy6P
+	KOCJkLEAO/lLBg0eOoX8+Jfg6A4EOicRxa8eeVcuoyE8MDmDc4viLasdEtBbTcrvRtGyuDP9jqX
+	mnC+Sa/J8+9Y2TfjSk+FVqS0HhBoBvciXxM6VwDigAGE0jdvczwc63FInSdH1GIlY5r9/dnQzHQ
+	0pTnledOlaeNBf3kG3qIF2r7qQeu82skK+0gr+hcckvxj5wl4rPpFcae
+X-Received: by 2002:a05:693c:83cf:10b0:386:b526:24d1 with SMTP id 5a478bee46e88-386b52638e1mr33013079eec.9.1796234276369;
+        Wed, 02 Dec 2026 09:57:56 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm138280510eec.5.2026.12.02.09.57.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 09:55:23 -0800 (PST)
-Date: Wed, 2 Dec 2026 17:55:21 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: James Houghton <jthoughton@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro
- <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, Sean
- Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
- Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, David
- Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo
- Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
- <dave.hansen@linux.intel.com>, x86@kernel.org, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Paul Walmsley
- <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
- <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>, Chris
- Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen
- <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>,
- David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko
- <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
- Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, Matt Bobrowski
- <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, Arnaldo
- Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, linux-mm@kvack.org, linux-arch@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
- linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
- linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
- kvm@vger.kernel.org, io-uring@vger.kernel.org
-Subject: Re: [PATCH v2 11/12] uaccess: Refuse and warn on masked user
- accesses without an mm
-Message-ID: <20261202175521.7e07b477@pumpkin>
-In-Reply-To: <CADrL8HV6W3Tfhd7Ghf4TtQPVioYws7zKfBBws8wQZZOZgi2Qig@mail.gmail.com>
-References: <20261202023920.595207-1-jthoughton@google.com>
-	<20261202023920.595207-12-jthoughton@google.com>
-	<20261202123552.32c99eef@pumpkin>
-	<CADrL8HV6W3Tfhd7Ghf4TtQPVioYws7zKfBBws8wQZZOZgi2Qig@mail.gmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        Wed, 02 Dec 2026 09:57:56 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Jan Kara <jack@suse.cz>,
+	Amir Goldstein <amir73il@gmail.com>
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+f2d61c1b2357c03fb539@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: [PATCH] fsnotify: use WRITE_ONCE() when clearing the object mask on detach
+Date: Wed,  2 Dec 2026 17:57:45 +0000
+Message-ID: <20261202175745.4134238-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -127,56 +95,83 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2 Dec 2026 11:53:43 -0500
-James Houghton <jthoughton@google.com> wrote:
+fsnotify_detach_connector_from_object() clears the fsnotify mask of the
+inode, mount, superblock or mount namespace with a plain store. The
+mask is read without locks: __fsnotify_parent() and fsnotify() read it
+with READ_ONCE(), and __fsnotify_recalc_mask() writes it with
+WRITE_ONCE() for that reason. KCSAN reports the plain store:
 
-> On Wed, Dec 2, 2026 at 7:36=E2=80=AFAM David Laight
-> <david.laight.linux@gmail.com> wrote:
-> >
-> > On Wed,  2 Dec 2026 02:39:18 +0000
-> > James Houghton <jthoughton@google.com> wrote:
-> > =20
-> > > With masked user access (x86-64 and powerpc), mask_user_address() and
-> > > masked_user_*_access_begin() take the place of access_ok(), so the
-> > > NULL current->mm check that the previous patch added to access_ok()
-> > > doesn't cover these paths. =20
-> >
-> > Ugg...
-> > This adds a conditional branch to hot code paths that are pretty much
-> > carefully arranged to not contain one.
-> >
-> > The WARN_ON_ONCE() also add inline bloat (more so on some architectures
-> > than others).
-> > (The same is true for the previous patch.)
-> >
-> > Adding tests to the unusual call paths is one thing, but not to the
-> > normal paths which always run in the context of a system call for a
-> > normal user process. =20
->=20
-> Thanks David, yeah I think I'll put the checks back into the copying
-> routines and leave them out of access_ok() and the masking routines.
-> Christophe and Dave had similar concerns[1].
->=20
-> The WARN_ON_ONCE() bloat is real but doesn't seem that high; I
-> measured it[2]. Let me know if those results concern you.
+  BUG: KCSAN: data-race in __fsnotify_parent / fsnotify_detach_connector_from_object
 
-Try one of the architectures where it ends up being a real call.
-IIRC x86 manages to use an undefined instruction and then do all
-the work out of line in the trap handler.
-The issue with a real call is that it reduces the number of registers
-the compiler has for the enclosing function.
+  write to 0xffff888101690808 of 4 bytes by task 3372 on cpu 1:
+   fsnotify_detach_connector_from_object+0x1e3/0x370 fs/notify/mark.c:409
+   fsnotify_put_mark+0x1d8/0x590 fs/notify/mark.c:476
+   __do_sys_inotify_rm_watch fs/notify/inotify/inotify_user.c:796 [inline]
 
-David
+  read (marked) to 0xffff888101690808 of 4 bytes by task 3017 on cpu 0:
+   fsnotify_object_watched fs/notify/fsnotify.c:152 [inline]
+   __fsnotify_parent+0xfd/0x3a0 fs/notify/fsnotify.c:202
 
-=20
->=20
-> Thanks for the feedback!
->=20
-> [1] https://lore.kernel.org/kvm/b7a920dc-a150-468b-bee1-1c2c22dd75c5@inte=
-l.com/
-> [2] https://lore.kernel.org/kvm/CADrL8HWVE7Zj+kFEZbrf16nmmdOONWpobZ7L0KBi=
-D4-AcysFkw@mail.gmail.com/
+The race has no functional effect: the store writes a constant zero to
+an aligned u32, and a reader that still sees the old mask goes on to
+look up the marks as before. Commit 35ceae44742e ("fsnotify: Avoid
+data race between fsnotify_recalc_mask() and fsnotify_object_watched()")
+marked the readers and the store in __fsnotify_recalc_mask() but not
+these four stores. Use WRITE_ONCE() for them too. KCSAN reports the plain store only with
+CONFIG_KCSAN_ASSUME_PLAIN_WRITES_ATOMIC=n, as on syzbot.
+
+Fixes: 35ceae44742e ("fsnotify: Avoid data race between fsnotify_recalc_mask() and fsnotify_object_watched()")
+Reported-by: syzbot+f2d61c1b2357c03fb539@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=f2d61c1b2357c03fb539
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+---
+The syzbot report is in syzbot's moderation queue and was not sent to
+the lists; the Closes: link shows it.
+
+The syzbot reproducer only mounts an image; the race comes from
+inotify users running on the syzbot machines. Tested in QEMU instead
+with a small program that runs open() and inotify_add_watch()/
+inotify_rm_watch() on one file in parallel threads, with KCSAN on and
+unrelated races filtered: without the patch 1 of 5 instances reported
+this race first; with the patch none of 10 did. Both runs also report
+other races in fsnotify (for example fsnotify_free_mark() against
+fsnotify_handle_inode_event(), and the plain read of the connector
+pointer in fsnotify()), which this patch does not address.
+
+AI tools assisted with the analysis, the code and the changelog.
+
+ fs/notify/mark.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/fs/notify/mark.c b/fs/notify/mark.c
+index cb07f42..d24941b 100644
+--- a/fs/notify/mark.c
++++ b/fs/notify/mark.c
+@@ -406,18 +406,18 @@ static void *fsnotify_detach_connector_from_object(
+ 
+ 	if (conn->type == FSNOTIFY_OBJ_TYPE_INODE) {
+ 		inode = fsnotify_conn_inode(conn);
+-		inode->i_fsnotify_mask = 0;
++		WRITE_ONCE(inode->i_fsnotify_mask, 0);
+ 		fsnotify_untrack_connector(conn);
+ 
+ 		/* Unpin inode when detaching from connector */
+ 		if (!(conn->flags & FSNOTIFY_CONN_FLAG_HAS_IREF))
+ 			inode = NULL;
+ 	} else if (conn->type == FSNOTIFY_OBJ_TYPE_VFSMOUNT) {
+-		fsnotify_conn_mount(conn)->mnt_fsnotify_mask = 0;
++		WRITE_ONCE(fsnotify_conn_mount(conn)->mnt_fsnotify_mask, 0);
+ 	} else if (conn->type == FSNOTIFY_OBJ_TYPE_SB) {
+-		fsnotify_conn_sb(conn)->s_fsnotify_mask = 0;
++		WRITE_ONCE(fsnotify_conn_sb(conn)->s_fsnotify_mask, 0);
+ 	} else if (conn->type == FSNOTIFY_OBJ_TYPE_MNTNS) {
+-		fsnotify_conn_mntns(conn)->n_fsnotify_mask = 0;
++		WRITE_ONCE(fsnotify_conn_mntns(conn)->n_fsnotify_mask, 0);
+ 	}
+ 
+ 	rcu_assign_pointer(*connp, NULL);
+-- 
+2.53.0
 
