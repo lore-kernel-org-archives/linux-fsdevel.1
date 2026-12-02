@@ -1,49 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200326;
-	b=Adnx6AWRFhmnSIlh7YCtRMAyr7aayqeX/AcZ5HW56PyTYmxAldoOOExFOmfGBH+5+5J4
-	 yZw5xPu7UGFRWgE3i+NDCKgH9PnbvUcJ7KTc5Q0GTUPHFLnEcHLfxDQvJFTP/UiLGsdpn
-	 bo+99hk9PVfjvwKJ60bF2GbAXaXVg6JwxPL3Q2236zjOQNyCMaxIFBuQnrwC9/3csX0yS
-	 qVSXxL8pY474tU0Mke2ArFbn4O3MwzwBQNglCdxLnRy0eTBZodtrKTcF6c3d1q/d6Z2Xr
-	 Wh86WA/Qr49sv+2+kvocKIGKmnBCQLBw/CLo2HQWw7vzVn9wCGc+JqSp9f8DkDoeN5g==
+	t=1796201002;
+	b=3hyGviK+wuI/z7GOS7rHYbQPB5uRhkDzRe55BE/mRG60WW3W9Y4HYty79zsGTYHjvdjw
+	 2krMa77DPty51BoQkP0LsyVQvDiSY7DgpL0kbKqCW8WMVWIrnDCo+oy3m4OeSLKrLG+5E
+	 9H734mi1i2yxnu0zsqa8M5FV6AHUHvFlUjkcqsI6U/jK5BJ/Rnyd+J9KfyNW1zK7ZTHfR
+	 Ga43LML1bFj85qdL7pPNOJeDEydMH1wGj/b9lmA7PuW6++dV+bk84T/1Ue+Go2h/6Yc9v
+	 zrlvkQ0K61ytRxxM5UJDvxGfHJH7CwkVMN87wRLXJPI8yytiApSLe06oT92pFHNjkSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200326;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=vJF2nULP1HV2KdgZZN4783ExZJRHxtgruPatlGfKziE=;
-	b=HA3cXi22Me+ethCasWuFN8EmrSWrw47spxmig4VwZXKELkZLnfuJrF5btSjLgXR+SR6i
-	 7NIPjCOLprFmFZmIei7yHDHkmb4EnX+Xc1MTcaRVAM9XvOJ02DeLsKAWiuI9kVPLSfsUu
-	 IR8OYfgL7jHPezhUuuNRVMwIixtQiqGlaX2bmniBJ0dDJ39yKcCWNJk0cvgQ2Ec/mkFeg
-	 rVRJmISP4dA+2qySbJJ2Wit3LB/kKv8VJy5oSUGgN2lasqvzPYIZGA6pwMxWPWb1xDpH5
-	 tqY5rVTnaVuphlxR/oxNrYq99iEIABp35Wt7qhhGxB6n2dJGKGHav6bjonJodE48eWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201002;
+	h=DMARC-Filter:DKIM-Signature:Date:Message-Id:To:From:In-Reply-To:
+	 References:X-Lms-Return-Path:Content-Transfer-Encoding:Cc:Subject:
+	 Mime-Version:Content-Type;
+	bh=XZAJ0H+BXu1J/JTQ99yoaBjILPRrIycp19nH/D10ZW8=;
+	b=xc0Wt94mSynt6r1Ct0K5Pqf09aMgMrIDbn48V5u1EOU/ajHkjT+kqX4amNpavDcCD44w
+	 UnT2FBy6cDzjC47+i8mCftpb1dhu+FvEl87AGeZYKr4P7m84EOpMMxX4ksN72hORE2Y+0
+	 /yy/pWkqzraY8wL+WpaSgI5KMGo7HlaMOR+nNCuNZedu34UYQVvmKKo3RINjIkyYPuKnG
+	 Wy7t4MYYpszVDhH/H4WeRt2kAB4wcEaE1qB3zCn7BpviClEmImBX3YDKt878URWrfwce5
+	 LmL0Bz8tVxYBgSVTuPRAVnrmk9x8Lys7v7sFx9qaQMbMWw1GE2aymzE+5AB2fDx3saA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ixnA3bTG;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ONLJxVVi;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABF97606A323;
-	Wed,  2 Dec 2026 08:32:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABF97606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 024FE606A322
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 08:43:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 024FE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ixnA3bTG
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796200322; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=vJF2nULP1HV2KdgZZN4783ExZJRHxtgruPatlGfKziE=;
-	b=ixnA3bTGOBoKyrcKsKLpzcfl0oAVJiYCPq60JWIgvP2Xs/C1tCmVaC8GqL89PJpHpXQSFVniPS9OX6oKq3Z/PUpF2eeGyu7+RqonckDx/SmKzCe/E9ihar+7r7H44aQKwY4/VfIn7quQpb0LI1ZssNhdoI2T/aesFPZ3XEQriwg=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R921e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XG8XEoq_1796200313;
-Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG8XEoq_1796200313 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 16:31:57 +0800
-Message-ID: <bd785a68-6240-4649-8ac9-86f7a4c601b0@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 16:31:52 +0800
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ONLJxVVi
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796200996; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=XZAJ0H+BXu1J/JTQ99yoaBjILPRrIycp19nH/D10ZW8=;
+ b=ONLJxVViLRr/YT7LdM7RhujhYDtzn3Nj/mC6DL6iyNuHYJgsMLl9XNgQdnbzNR5aJcSArj
+ CMbfS7JnCpks1X9WiQKNlUVKsq2BbU9pCo3eu8pmZqmfAm6PZ21g49xEKVvCFcHFkfWXQT
+ g1WS7iLeSefO2p+MJAAsi2th5vCg75wjG33t1ZIEupniOYJM6ZwSeq/mg+WnEQLTLmXWys
+ UybwvJ0WoBBCxU9tqvb1JxsPvGPmunE8/vqLy6UrCtLrlKwrQM42RLOr9uLB2r9dGcZDOG
+ mDyBqlE9xkdc/ch4z7eUaaKYC1ivVwgtQvw0lBvJHTeGsvQCl/Cs5ZhsnbHQ/g==
+Date: Wed, 02 Dec 2026 16:43:10 +0800
+Message-Id: <d9210bcdf73fbe1ac8b6ec132865609a3ed68688.6411db7e.7bf6.49d3.9023.f6a26a2e93f0@bytedance.com>
+To: "Christoph Hellwig" <hch@lst.de>
+From: "changfengnan" <changfengnan@bytedance.com>
+In-Reply-To: <20261202082008.GA5166@lst.de>
+References: <20261201034922.203226-1-changfengnan@bytedance.com> <20261201-dagegen-dorthin-feinschliff-8edb53131611@brauner> <0afaa2fd-95d8-4b83-b863-bce2cc267ac4@bytedance.com> <84dd8106-5b90-4245-a44c-59375382e54f@bytedance.com>
+	<20261202082008.GA5166@lst.de>
+X-Lms-Return-Path: <lba+16b0fda21+ec1db6+vger.kernel.org+changfengnan@bytedance.com>
+Content-Transfer-Encoding: quoted-printable
+Cc: "Christian Brauner" <brauner@kernel.org>, 
+	"Christoph Hellwig" <hch@lst.de>, "Darrick J . Wong" <djwong@kernel.org>, 
+	<linux-xfs@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>, 
+	<linux-ext4@vger.kernel.org>, <tom.leiming@gmail.com>, 
+	"John Garry" <john.garry@linux.dev>
+Subject: Re: [PATCH] iomap: disable I/O polling when direct I/O must wait
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,95 +66,185 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 04/32] mm/shmem: fix commit limit bypass with very large
- shmem sizes
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 
 
+> From: "Christoph Hellwig"<hch@lst.de>
+> Date:=C2=A0 Wed, Dec 2, 2026, 16:20
+> Subject:=C2=A0 Re: [PATCH] iomap: disable I/O polling when direct I/O mus=
+t wait
+> To: "Fengnan"<changfengnan@bytedance.com>
+> Cc: "Christian Brauner"<brauner@kernel.org>, "Christoph Hellwig"<hch@lst.=
+de>, "Darrick J . Wong"<djwong@kernel.org>, <linux-xfs@vger.kernel.org>, <l=
+inux-fsdevel@vger.kernel.org>, <linux-ext4@vger.kernel.org>, <tom.leiming@g=
+mail.com>, "John Garry"<john.garry@linux.dev>
+> On Wed, Dec 02, 2026 at 03:53:14PM +0800, Fengnan wrote:
+> > diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+> > --- a/fs/iomap/direct-io.c
+> > +++ b/fs/iomap/direct-io.c
+> > @@ -68,8 +68,14 @@ static void iomap_dio_submit_bio(const struct iomap_=
+iter *iter,
+> > =C2=A0
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0atomic_inc(&dio->ref);
+> > =C2=A0
+> > - =C2=A0 =C2=A0 =C2=A0 =C2=A0/* Sync dio can't be polled reliably */
+> > - =C2=A0 =C2=A0 =C2=A0 =C2=A0if ((iocb->ki_flags & IOCB_HIPRI) && !is_s=
+ync_kiocb(iocb)) {
+> > + =C2=A0 =C2=A0 =C2=A0 =C2=A0/*
+> > + =C2=A0 =C2=A0 =C2=A0 =C2=A0 * Only poll a bio that starts at the begi=
+nning of the request and
+> > + =C2=A0 =C2=A0 =C2=A0 =C2=A0 * carries all of it, and only if the dio =
+does not wait for completion.
+> > + =C2=A0 =C2=A0 =C2=A0 =C2=A0 * Once that bio is submitted the iteratio=
+n is done, so a short I/O
+> > + =C2=A0 =C2=A0 =C2=A0 =C2=A0 * can't make __iomap_dio_rw() wait for it=
+ later.
+> > + =C2=A0 =C2=A0 =C2=A0 =C2=A0 */
+> > + =C2=A0 =C2=A0 =C2=A0 =C2=A0if ((iocb->ki_flags & IOCB_HIPRI) && !dio-=
+>wait_for_completion &&
+> > + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0pos =3D=3D iocb->ki_pos && b=
+io->bi_iter.bi_size =3D=3D iter->len) {
+>=C2=A0
+> iomap_dio_bio_iter_one already has some of this just before the call
+> to iomap_dio_submit_bio, and iomap_dio_bio_iter_one already has a
+> slightly different check for a bio that covers the whole range for
+> atomics a little bit above, which seems to miss pos check.
+>=C2=A0
+> Maybe consolidate the entire logic there, something like this (untested):
 
-On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
-> VM_ACCT() uses PAGE_ALIGN() on a loff_t, a signed type, which overflows
-> for sizes in the last page up to LLONG_MAX (MAX_LFS_FILESIZE on 64-bit).
-> 
-> With the default shmmax and shmall, userspace can trigger this through
-> shmget(IPC_PRIVATE, LLONG_MAX, IPC_CREAT).
-> 
-> Consequently, the resulting negative count makes __vm_enough_memory()
-> succeed and lowers vm_committed_as such that it will go negative. This
-> effectively disables the commit limit with vm.overcommit_memory = 2 for
-> as long as the shmem file exists.
-> 
-> Let's fix it by avoiding PAGE_ALIGN() and just using DIV_ROUND_UP_POW2(),
-> which cannot overflow. We now reject such problematic sizes with ENOMEM,
-> like any other size above the limit.
-> 
-> On 32-bit, VM_ACCT() can still return numbers that don't fit into
-> the long that __vm_enough_memory() consumes. However, only ftruncate()
-> to 8 TiB or more, through an fd obtained via /proc/$PID/map_files for a
-> shared anonymous mapping, can trigger that, which requires CAP_SYS_ADMIN
-> or CAP_CHECKPOINT_RESTORE. So we'll leave that alone for now.
-> 
-> This has low urgency, as it only affects systems with
-> vm.overcommit_memory = 2.
-> 
-> Fixes: 09cbfeaf1a5a ("mm, fs: get rid of PAGE_CACHE_* and page_cache_{get,release} macros")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
+Moving this code into `iomap_dio_bio_iter_one()` seems much cleaner,=C2=A0 =
+I'll
+try to use=C2=A0 this way.
 
-LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+sashiko-bot also report a real problem, I'll fix it in V2.
+
+Thanks.
+
+>=C2=A0
+> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+> index d7105b5dba7d..750c2a445282 100644
+> --- a/fs/iomap/direct-io.c
+> +++ b/fs/iomap/direct-io.c
+> @@ -64,16 +64,8 @@ static struct bio *iomap_dio_alloc_bio(const struct io=
+map_iter *iter,
+> =C2=A0static void iomap_dio_submit_bio(const struct iomap_iter *iter,
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0struct ioma=
+p_dio *dio, struct bio *bio, loff_t pos)
+> =C2=A0{
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0struct kiocb *iocb =3D dio->iocb;
+> -
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0atomic_inc(&dio->ref);
+> =C2=A0
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0/* Sync dio can't be polled reliably */
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0if ((iocb->ki_flags & IOCB_HIPRI) && !is_syn=
+c_kiocb(iocb)) {
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0bio->bi_opf |=3D=
+ REQ_POLLED;
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0WRITE_ONCE(iocb-=
+>private, bio);
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0}
+> -
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (dio->dops && dio->dops->submit_io) =
+{
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0dio->dops->=
+submit_io(iter, bio, pos);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return;
+> @@ -342,6 +334,7 @@ static ssize_t iomap_dio_bio_iter_one(struct iomap_it=
+er *iter,
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0struct ioma=
+p_dio *dio, loff_t pos, unsigned int alignment,
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0blk_opf_t o=
+p)
+> =C2=A0{
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0struct kiocb *iocb =3D dio->iocb;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned int maxsize =3D iomap_max_bio_=
+size(&iter->iomap);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned int nr_vecs;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0struct bio *bio;
+> @@ -356,7 +349,7 @@ static ssize_t iomap_dio_bio_iter_one(struct iomap_it=
+er *iter,
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0fscrypt_set_bio_crypt_ctx(bio, iter->in=
+ode, pos, GFP_KERNEL);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0bio->bi_iter.bi_sector =3D iomap_sector=
+(&iter->iomap, pos);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0bio->bi_write_hint =3D iter->inode->i_w=
+rite_hint;
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0bio->bi_ioprio =3D dio->iocb->ki_ioprio;
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0bio->bi_ioprio =3D iocb->ki_ioprio;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0bio->bi_private =3D dio;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0bio->bi_end_io =3D iomap_dio_bio_end_io=
+;
+> =C2=A0
+> @@ -368,15 +361,26 @@ static ssize_t iomap_dio_bio_iter_one(struct iomap_=
+iter *iter,
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0bdev_dma_alignment(bio->bi_bde=
+v), alignment - 1);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (unlikely(ret))
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto out_pu=
+t_bio;
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0ret =3D bio->bi_iter.bi_size;
+> =C2=A0
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0/*
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 * An atomic write bio must cover the comple=
+te length. =C2=A0If it doesn't,
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 * error out.
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 */
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0if ((op & REQ_ATOMIC) && WARN_ON_ONCE(ret !=
+=3D iomap_length(iter))) {
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ret =3D -EINVAL;
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto out_bio_rel=
+ease_pages;
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0if (pos =3D=3D iocb->ki_pos && bio->bi_iter.=
+bi_size =3D=3D iomap_length(iter)) {
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/*
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * Only async bi=
+os can be polled, and polling is only supported
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * for single bi=
+o per kiocb.
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 */
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if ((iocb->ki_fl=
+ags & IOCB_HIPRI) &&
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0!d=
+io->wait_for_completion) {
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0bio->bi_opf |=3D REQ_POLLED;
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0WRITE_ONCE(iocb->private, bio);
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0} else {
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/*
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * An atomic wri=
+te bio must cover the complete length. =C2=A0If it
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * doesn't, erro=
+r out.
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 */
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (WARN_ON_ONCE=
+(op & REQ_ATOMIC)) {
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0ret =3D -EINVAL;
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0goto out_bio_release_pages;
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}
+> =C2=A0
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (dio->flags & IOMAP_DIO_WRITE)
+> @@ -385,11 +389,7 @@ static ssize_t iomap_dio_bio_iter_one(struct iomap_i=
+ter *iter,
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 !(dio->fla=
+gs & IOMAP_DIO_BOUNCE))
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0bio_set_pag=
+es_dirty(bio);
+> =C2=A0
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0/*
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 * We can only poll for single bio I/Os.
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 */
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0if (iov_iter_count(dio->submit.iter))
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0dio->iocb->ki_fl=
+ags &=3D ~IOCB_HIPRI;
+> + =C2=A0 =C2=A0 =C2=A0 =C2=A0ret =3D bio->bi_iter.bi_size;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0iomap_dio_submit_bio(iter, dio, bio, po=
+s);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return ret;
+>=C2=A0
