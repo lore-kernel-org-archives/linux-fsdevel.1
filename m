@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796246959;
-	b=ex2WxQYld6ajRo+AB/DBk4rLtUpHYqW91LsSxj8UoKigmroW0BCRtRPYOXlyBmmPQO3a
-	 iXaJKLRoUO4MsdketBnAlTRZKN4UJX1s/ERw6Fzfywp30Y1/42q2fuQSd+uqN0TDj2gDS
-	 rbjBfzcSzFPlonvQbWLkpe3+PlJYvf9PWLrgmw5B5mGsf3ixC2DCpa6n5ZEL1AbpwANN/
-	 wz8ZSLqAtn3Dv45JSCTP3xbXEMrfSd0URnkDcOdtCx2dh6u3YxPTJtoOlkwl4QAU7XlGB
-	 lxjGMz3B6GdY9Oov+MdzTZvgbGPYVFRKRNQgZ4PT9aul5YMkwNNyV4VhwpoYG7mVyGA==
+	t=1796247130;
+	b=s/g5Sw+/GVxYad4S3O/+aaKVhR+IUWCz9drAM21l+BFNlt3CR1EReROJvGvO0ui3Ro/a
+	 yidwtAPnJu20Kuochspr2whMzpHTovy7qgO/zM9EFkuvE7x9Xwc7TfnZEZCxUX7ZeX+1a
+	 enxSTvbLh50V+9jLIynkiLSzQN4Bhh+jtl8r1tC0zNgvxcTFITjZ5umti7rsiM65oe5KR
+	 /Kav97BomDGpGBF4/De2qSc2L8CRvX25sHBmw/lm8cGiPO7wRif+Okj294J/Ukmdsb7LR
+	 NrEgfKx+Q6yufFNjMk7H/4BbnXJxRgpYpZLK/EJ7CXCUmyWa/4A+Q4HkQyX4KhTc2fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796246959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247130;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
 	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=R7l92Q2RZTEDdNTwi9jvRUcTTuCpooX/Nn0bZBc1K5I=;
-	b=y+CRRmdUmk+n1BbmOfUckQS+3qcz7PVYZXrTW92fkm/VB/+3Xd//PllFDq2Fh086lOXn
-	 iTKy1dHzqWbtnKJ//LRjoyBGJJVJZMr0BNL+MOd1wyUlD9RRvEMijB8Uh14cocJbsImoP
-	 MQeGqlaSq/7uUrrRnyIp/kwF1wwlwHzC/pZvZcv5ET6H5FzWqpdUU1GbRL/kcOUsK3hbF
-	 ZPDLrfBYq00j5EE1xs6OxJspbZMWk4O2/Qsye3jlw587cBbBRWWZNkOPS/6KJ2A4rDUuL
-	 a+3bthk97vyzjeRiw31e2BYLW7mD/En3gJFn5CNjb1Fj0rdu6Ys3zmAFWaI6o1qz3VQ==
+	bh=myfzqZ2seXR6+ItJ2FJ1MJOVvVVGEz3glby39JXdR7o=;
+	b=Dcgq1bph1nYu/b1BStHP9gRE9tn5Dc3/GVVvtrAYiym5hWutdnJ2dy92q4ue/4tt4DEc
+	 qI7U8VWQvil+c2XbANp9rx0is/tQfL2feblm3nw/bCbUSq1N5heYL/puJo2DimtxX2CbE
+	 /Bh2vHWHGLOJYp2z3fCLmSkflalimIQPbOzh7V0UkspmbxINWVBGCXbkrId2gmCAfAGa9
+	 576m5TFeyGEmPTtX1YKFqAC/hiiA2GNosaziDfAwePA9WwBrOje/jwWy/0NFgEOodJlX0
+	 hFDOWZ7uYWIxCo0L/eUV2uQn6P75CN76fGWmVxg/TPI/vkUySIlTPaQZXxkdgIJafjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=kVTT+5xI;
-	arc=none smtp.remote-ip=209.85.219.52
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=AhEO3s2p;
+	arc=none smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DFAF606A32D
-	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 21:29:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DFAF606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20DCF606A69E
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 21:32:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20DCF606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=kVTT+5xI
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-921d44e2d41so436816d6.3
-        for <linux-fsdevel@vger.kernel.org>; Wed, 02 Dec 2026 13:29:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=AhEO3s2p
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-536c8f958d7so103122311cf.1
+        for <linux-fsdevel@vger.kernel.org>; Wed, 02 Dec 2026 13:32:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796246957; x=1796851757; darn=vger.kernel.org;
+        d=gourry.net; s=google; t=1796247128; x=1796851928; darn=vger.kernel.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=R7l92Q2RZTEDdNTwi9jvRUcTTuCpooX/Nn0bZBc1K5I=;
-        b=kVTT+5xIqL5mIWkuOcH2UozlEkuWL1BgrsPEyXV/D5eycgKsqdEF2vZc0Lq3GDLpfN
-         cqNuzc8Hw+K/OMAA5/sZYFunBQFVvDtD+RvWuJaCkaPfPYJ3yi+KkmjMwOeU6UKrFUP4
-         Sv2sKa8keGJREcxo5wc0dwkCfkT7L+zCD1JGKJ1zgsC6nUnFQL5QKhfGQCws+1lm3cWi
-         xQB7kJohUTtTWTsq//EjGrdTRyzr9ibK2lTdEwsse3j7vHvGG7+z34WDZEYNX1jX/35q
-         zThQjEVNLdF8VGotW01f3W/XwDYUfVqLIGoI/VJTgQquhe9tdH+mfU2yJkgKiWBwHQkC
-         lpZg==
+        bh=myfzqZ2seXR6+ItJ2FJ1MJOVvVVGEz3glby39JXdR7o=;
+        b=AhEO3s2pFpAN+HEb4pNVQZyrsoGtNsHlROLhMQ07Sa/vSvcYEsdOSRsQsl9wLyn/zT
+         yfmoLlWt/tIx4Up8qi80M2BULVBoN7PFfICgVbaqfbHDHbYvU5RCnkH+qVcv8+EL9aJI
+         SMUohELC9RpxlfOR5YHiikjRPzlsASOinXpYx6T5ujs2I1WrgS+cX//rLHO5DRFM7cW8
+         Gx7OLuUotXORAeERfCZY0iQNhdNV0k4amtJdq0wQSNvbD5nK1rpRCC4W8e/LtugCDP/I
+         uRG/tAX/GQWU9MrOfrRQ3EQwKBFPalBWftAXupTMsw63QNbKDdwt2kVarJ8oqFSyJKNd
+         S8FQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796246957; x=1796851757;
+        d=1e100.net; s=20260707; t=1796247128; x=1796851928;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=R7l92Q2RZTEDdNTwi9jvRUcTTuCpooX/Nn0bZBc1K5I=;
-        b=LP9/G4eInl6ln/3dn8B8WGbhJaY8FVflIneKsL0mc1TUlpNvtW1x6XBnGu4r8TdOy3
-         KDg1EqUJ3txpBlJnPh2L196eQmdXYAO5m+IUCf9RvpoQFSFloeu1NFeEFG9RJZfE8Xog
-         n7hgUQkNPNZD7n+LdDXwlwIKSaBbWo3X7OcXUvDoTdVthPQiGcZk1iwqjwlSMQ/XV6h1
-         3u9ixL69NKcfwa0HNbnKu2o6OI+zxoqvCguCgz0NNPsBnu/0aI2jU0V/8jFr9kgnjD1B
-         CGOy5BFqEsyYejVT7KBEwuBmbPH5UuJxIuYbKUmUFyqcCID+cECmzOB1Lywa0TUwsI6T
-         8pnA==
-X-Forwarded-Encrypted: i=1; AL+hErFOfPJtx49VFo/EGnM1udS8Jd69oC9E5lY4oa+6IbfaOjkA260iv8GAJ9Odz7DfOJ+KQmOxTn3kwHztbeLK@vger.kernel.org
-X-Gm-Message-State: APuU4Z+MmhrzBz+IGlX182NxsOVZM2G0tQRi39VZfjqFCY5gtXCokfg1
-	tAMLFxCwwB7FQOcIH2P14c+M7R50tZu5aE/Hq8NxAOfu9kfXzpEPPLrqX5vY874OiFQ=
-X-Gm-Gg: AZFdTZdt9lwWh6d9U9W5Wf3WP2s6F61y9XrEISLFb5rL9erB4Xws65XfVDVehG6v/TS
-	FWsktHazchWago3zwkRhnOA5aLxG2X1wLo780YuZa0sY/q71t1m0JTy2rRY2N+HPkDqaxBwJNu1
-	YWFniDgRbWF2uViqZJ8HmSoJvToTiFL1LJCuQhrtsIQvoS8Uh/33l+fJ1gIxiJHSff9+NEDdgl6
-	KnUkDv9XLLW50C/3MhThY+KRQ5IMvdaO/wWUVBijXUUZ5R97Rl15y41jtqgzOo18bUai6RrWzPO
-	jid2PfbyZKJksrv+IQrFQ7n86xire0MjCYT/mWxlbw1oGn469XDgctrPMThmLcM5LLsZdB7Evmo
-	rBBBDrVOKtYp+vksmkKB2OEImgnY+Ve0qAmDaXoIgowCMuA8m3c+kaQCmBjQqPZlHRFj5TAvFUR
-	cl5Z7sdHNw3BuVCEWfypxgLrYK3GW1LRDTr1pnQ+/e6+DTrYtHGUWxwMFNERjUtnEXo879LdBEp
-	fbrnktICgnRgePOKW3Yb7cFIGcel7qZiPdM31tal/t/1s9lIJLHF1OQaJgjGRQsLSS3Lq3upBlA
-	A3ngvBQZRbbTgydLTmi9rUQWlczLdeq1Ag4j6N7XDQ39ssG/etMUXc4G7UyqoMyjzmDvsBKcGV3
-	FAqp9oy4=
-X-Received: by 2002:a05:6214:41a0:b0:921:b98f:7b7e with SMTP id 6a1803df08f44-921b98f7ba6mr150223306d6.36.1796246957530;
-        Wed, 02 Dec 2026 13:29:17 -0800 (PST)
+        bh=myfzqZ2seXR6+ItJ2FJ1MJOVvVVGEz3glby39JXdR7o=;
+        b=IVzu+gRj5bPBhW0z7xMYIm5SBM7Bv28L/vK0sfWP5hMsE2RHWA+pIJKQDVmYmUo7cT
+         EwEwTe4XuiN4H+xS+oBUPKAS69pWFdqUggivUub057hPMzdBFejmv2ri/BaKXXEsPmb6
+         3fEoXZZNYCXPIwDbz2y1ueMM6NwE5Bt6rDDrS0jEF9R8JNL/9FLvFZVbmuqqDWQ3ABWX
+         bbFrG5ucdsX0KIFdlpI7R/IpIlyJo1Nr9ih/9uSJjoF1xumihX8G7621r+adGT1uv3pU
+         lWX945XeWaA9OpibGtb9uQrR3+COHc1hCvUYadMRapTj0WBtuWyxXVda7yBjnIOQYuZD
+         OClA==
+X-Forwarded-Encrypted: i=1; AL+hErFOaJywXLK5vvvqMP8+N8UNy8cNNvWoYCe2fTCIoq8kpw9Uk+JHhr/qcrQoAARb9xT1UxB36QXjG8ZPzX56@vger.kernel.org
+X-Gm-Message-State: APuU4Z+T1eOEHQElewIEqF5UOtzFhM4faBGXf6ZipPxUDNQk/qqrxZgy
+	B7MZTuMA1s0d+MmCgz7RcN+MD7zCIwzsrthZwT0FVbRUDlEDcIFTMbJYTZPwxjQHuro=
+X-Gm-Gg: AZFdTZehZpRqEuGEmphuPCLDj2kX9O1XzKr6gJZrWZ+4QzqDaLVQvMdk+vMFz2ssJcb
+	hxWuwa+HS2/iml6JKIXjRjhK/Xu4GRahmgUYA2LGg9VCUA0Inb7Lm/v8Os7ScDLtwiz14osn0Oc
+	ofYC6BBhEov196fY44X+g3OX2CS1Lduc+hmW4tlZlKNsl8xHKxpGG5NxDT1DdkCPTiiWlq3gPT9
+	7B2RBqUSd59A5A/6ClllUiZrTGqYeR/RwVaWC5vTd5PKRc23omajla9jf8VivFXgqQkyGpkHIc1
+	kOP6pJOtwrOli4VA5bbsebw62jDWmx5KM2N8WplmIIl1OjMuBHZIo5xL/adGc4PEVOLA6S5I/wF
+	jZHLMwfekjWje/gWp4Qhy7Cx/GaPYCab30hnKMnq7e300W1oMnG8G88sTjSu8cH0+5wgT1N0DMG
+	avPqhEAmDB6DyDSCGELEw0M8LfMMX7QEYkT9Qbz4Tq/S89CL367dqXurrfWBcXyQMyYkn5uPRwK
+	VHOapv553gzsw143QgRAPo1ZXDQoZkemP6Tr8w7YcB5o3Y5mJVeFkQR+ta622W55x8xCfj07J/c
+	ag5Z9w3ryIK8j3S7QnDQsXdo781H1pPh2j3RBAMQD9Fa07NYdCO3tfLqqCnV/C5SpUF77AoyjZX
+	nnnkRCoI=
+X-Received: by 2002:a05:622a:178b:b0:532:f0a2:ef4 with SMTP id d75a77b69052e-55d769b8ec2mr873495081cf.26.1796247128102;
+        Wed, 02 Dec 2026 13:32:08 -0800 (PST)
 Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349f2186sm365958666d6.29.2026.12.02.13.29.15
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7888fb27sm341828301cf.25.2026.12.02.13.32.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:29:17 -0800 (PST)
+        Wed, 02 Dec 2026 13:32:07 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -91,8 +91,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 05/32] mm/shmem: don't pin inodes with eviction held
- off in the huge shrinker
+Subject: Re: [PATCH 08/32] mm/khugepaged: flush file after unlocking folios
+ in collapse_file()
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Hugh Dickins <hughd@google.com>, 
@@ -140,62 +140,44 @@ Cc: Hugh Dickins <hughd@google.com>,
  linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-In-Reply-To: <20261129-fixes_core_3-v1-5-f66094116801@kernel.org>
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+In-Reply-To: <20261129-fixes_core_3-v1-8-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-5-f66094116801@kernel.org>
-Date: Wed, 02 Dec 2026 16:29:15 -0500
-Message-Id: <179624695522.2841792.15334442200160929358.b4-reply@b4>
+ <20261129-fixes_core_3-v1-8-f66094116801@kernel.org>
+Date: Wed, 02 Dec 2026 16:32:05 -0500
+Message-Id: <179624712584.2841792.3669492131184045443.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
 On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> shmem_unuse() disallows eviction of an inode while swapping in its
-> pages, and shmem_evict_inode() waits until eviction is allowed again.
+> From: Chris Mason <mason@kernel.org>
 > 
-> However, swapping in folios will end up allocating memory with __GFP_FS,
-> possibly triggering direct reclaim, where the superblock shrinkers can
-> drop the last reference to that very inode.
+> collapse_file() calls filemap_flush() when it encounters a dirty folio in
+> a file that is not open for writing. At that point, source folios earlier
+> in the range are still locked. The writable-open check is racy: a writer
+> can open the file after the check.
 > 
-> For example, shmem_unused_huge_shrink() takes and drops an inode reference
-> to split large folios beyond i_size:
+> On ext4, the flush may need a journal handle, while EXT4_IOC_MOVE_EXT
+> takes a journal handle before locking folios, and a journal commit blocks
+> new handles while waiting for existing handles to be released.
 > 
->     swapoff                             another task
->     =======                             ============
->     shmem_unuse()
->       shmem_disallow_eviction()
->       shmem_swapin_folio()
->         direct reclaim
->           shmem_unused_huge_shrink()
->             igrab()
->                                         unlink(), close()
->             iput()
->               shmem_evict_inode()
->                 waits for eviction to be allowed
+> Consequently, we can deadlock: collapse_file() waits for a handle, the
+> commit waits for extent movement to finish, and extent movement waits for
+> a source folio lock.
 > 
-> Consequently, swapoff can deadlock against itself.
+> Let's fix it by deferring filemap_flush() until rollback has unlocked all
+> source folios.
 > 
-> Let's fix it by not pinning inodes whose eviction is disallowed in
-> shmem_unused_huge_shrink(), effectively skipping them in this reclaim pass.
-> Within shmem, shmem_unused_huge_shrink() is the only place where reclaim
-> takes and drops a temporary reference to a shmem inode.
+> This has medium urgency, as it can deadlock ext4 in some scenarios.
 > 
-> We could also avoid the deadlock by swapping in under NOFS scope in
-> shmem_unuse().  However, allocating a lot of folios under NOFS does not
-> sound like the right approach.
-> 
-> This has low urgency, as the race is hard to hit and swapoff is
-> privileged.
-> 
-> Fixes: af53d3e9e040 ("mm: swapoff: shmem_unuse() stop eviction without igrab()")
+> Fixes: 75f360696ce9 ("mm/thp: flush file for !is_shmem PageDirty() case in collapse_file()")
 > Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: rework code; simplify comments and description ]
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-I was able to produce the condition where the inode was grabbed / 
-eviction stopping - but i could not produce the actual deadlock.
-
-regardless, the change looks reasonable and avoiding the grab seems
-correct either way.
+I wasn't actually able to reproduce this deadlock, but i was able to
+confirm the dangerous ordering in a contrived test at least.  Were you
+able to produce the deadlock yourself?
 
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
