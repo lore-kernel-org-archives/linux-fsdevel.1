@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201788;
-	b=aJT0Jb5hq64YvjNhNso555gjyjKKcmZNhLgxV0xetESkmV2ivu9Z0cE8g+rxIDAZNo2h
-	 3R2JMCG1FTVBpr57J5LWIczOlyfyC65WaypykRhOAo7E/PlTOTfmTXURwu9qw2levDfdn
-	 48KDVfpBgyR5ztw4cahRdqXbLnyQFDKqsMch8x7nzKpfPbJreLIr8eGXPF4oE0BXrjPa3
-	 l2U7zcxvxmZ/YbEmuQKxwofaCarmXNhU1U8xtcEnsk5FNDRSNRY15UZ6UpdxCJqlEWf8K
-	 fwTektgJVLcGKvra3YAplqMbZ9xOC8XCbtJ5hUZZHU4n9AitANU0gcp00o4rtWooXsQ==
+	t=1796201815;
+	b=uCNcdlcResC4V6O8KgCSTEd6pvp1i6AYPYlMXqzVoukzXWaM3qqLTlmmndjFXwxmAAuj
+	 6c3rO6iL5NM4ErxZSelBgrqOXkNhNGnOcYOEKvMwY7WXw1U6JeyhjkHsXOic63CHatBYN
+	 HWPpHZMZloHg2qG/klrf4ZIOcYb5b436nT/quG4zaxlCleRqN5wDvaakDT4TDUGmkWOb8
+	 fOnL0r5/se+xJ5H0OCFaWykkE/bRWlFln06av9Bo7uzKtYcR1WdQBUwULp3JHSTTaRumD
+	 0WEPkRvmN7RLAPGh9N7z7jPryzHxOBgFgnH71DMHIu+RtF5OGTU7KsL1CPvsSnIzt2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201788;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=9IhtKu5icQWWNzf5cabh55dG3Pfap2StMXq/JXRcXEg=;
-	b=tA/POXdtUQS8IjGpZAm5XQatdCarTCQqW+lNE1LevUTa/yK7GHQXha8Pq1m4tM2VOwPN
-	 ZvVhUYcxEioPjJe0Xf888FvoYcGvdt6dclFP2ctnjgJipGpiG92owAe60386qP/vp/t5w
-	 k5Y4lBbFFeXfgTOvyYVYp53kJL9SP8P6nzNPxOioQlWcMxzn848WS+N6Y2KVOkc4a0tG2
-	 g0Y6DfqLM5R7tdldlwIwftYvdANsDyAgxB9mwwCDsWzAlLjY1FMP/aBQO1KhZ+ccsEHSO
-	 XshxfLxUctIjbWFOjdthWYct/C/2jEg3pA75YeOQN4LBtK3L4K2K/suE2w1jEK0FRtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201815;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EFqi8zUEYOBDhw1LW/q65ZlXnaWk/rCtcg24n3k5y08=;
+	b=wP0vM4YNqZpIXm6jZr+XIc00/SNgPP4PjhCsaMir4U304QY07fv8O3Ra3EcmakIgmhjB
+	 bKq7oPGDI+33sLfQT2nHvy5PvxrHLm5aKTdnL8JobFJ2DzZrD7aNmxKnpI6MqK2q5t0vn
+	 d042RqNhEkKNHMqTRY9w/Th2JAPO3oms4eN9su6WO+WncpGDBV1yVQdoquXJ+bfy9+lTB
+	 auNdwi2v/ydHLlTfJG/svdUmXmR+NhW4it8EB4CqWXHV4Tgilt4/ijSmN+MQMZSx46IWM
+	 UYYhQHYaXWzKe0gyaQ56zVKz0kVYTPXVa5eB7gcckTYOOB444CMRfS9SCoqAey+V5mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dejReVIH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGPEaE+w;
+	arc=none smtp.remote-ip=91.218.175.197
+Received: from mta0.migadu.com (out-197.mta0.migadu.com [91.218.175.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21624606A31A;
-	Wed,  2 Dec 2026 08:56:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE05606A33D
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 08:56:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CE05606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dejReVIH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 500151F000C1;
-	Wed,  2 Dec 2026 08:56:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201787;
-	bh=9IhtKu5icQWWNzf5cabh55dG3Pfap2StMXq/JXRcXEg=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dejReVIHVtYWLo4hEnwwppY2iqivZlscufsJ3AlLnkdvea+9S/EtVPUX5HU1GTO/0
-	 CbcAxE2hXm8gHZkIO+vI3fwHjS5yqhjfx3z6nEtO1ez6I0vkS6mBFajccvBfx6AFbt
-	 PNgABj1V2KPGpZ9dts6Nj+gf/WBoN7hsxy6cB1JFZIpKyGWeWYvlPoJqFYCcudsNfz
-	 csfQrLoBQNEvZ+Onw8W2AM5xfU4bLEyZOVZl/dZnLVjZLgsEUU+kItu830bO7IcwkO
-	 hPO5dNgDrjhudAdLfYABCjxhR1tDHMI3Zzh5f1mipDY7feNIUBYJslKiMBonlSeV32
-	 L630NMTMitYRw==
-From: Christian Brauner <brauner@kernel.org>
-To: Kees Cook <kees@kernel.org>, Nikolai Dokutovich <ndokutovich@gmail.com>
-Cc: =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
- Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
- Alexander Aring <alex.aring@gmail.com>, linux-api@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261129014101.57272-1-ndokutovich@gmail.com>
-References: <20261129014101.57272-1-ndokutovich@gmail.com>
-Subject: Re: [PATCH] uapi/fcntl: fix the syscall name in the
- AT_EXECVE_CHECK comment
-Message-Id: <20261202-dates-pirat-erfuhren-71600de6b929@brauner>
-Date: Wed, 02 Dec 2026 09:56:22 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGPEaE+w
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=5HG6WME14fsPnA9rhLNXbSGz2oLDpXzNuaf98+3YOaE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796201813; v=1; x=1796806613;
+ b=XGPEaE+wwoctbtZI2ImwLEBg2zc6Ph5UttCqTenHkdD0dOaCkI1d575X2a6jdOfF7ZqGopGo
+ 4sD9jDn43EFJePpx3/QEsDTez1bjVhZNWbocXg8WFROFBFOXsh7vTrujTbPqq6pb2xBEnCPaAoa
+ vk1smd/MO+fc1BdKmn1MlURE=
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id bccf2a15e139ae63;
+	Wed, 02 Dec 2026 08:56:52 +0000
+X-Mizu-Trace-ID: bccf2a15e139ae63
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <f1deab93-4259-402b-869b-50cedb555e2f@linux.dev>
+Date: Wed, 2 Dec 2026 16:56:34 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -61,37 +58,194 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-04696
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/15] sched: introduce for_each_process_rculock and
+ for_each_thread_rculock
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Michal Hocko <mhocko@suse.com>,
+ "Paul E. McKenney" <paulmck@kernel.org>, Steven Rostedt
+ <rostedt@goodmis.org>, Josh Poimboeuf <jpoimboe@kernel.org>,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ Oleg Nesterov <oleg@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ye Liu <liuye@kylinos.cn>
+Cc: David Hildenbrand <david@kernel.org>, Miaohe Lin <linmiaohe@huawei.com>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, =?UTF-8?Q?G=C3=BCnther_Noack?=
+ <gnoack3000@gmail.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ SJ Park <sj@kernel.org>, Gregory Price <gourry@gourry.net>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+ rcu@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-security-module@vger.kernel.org,
+ rientjes@google.com, shakeel.butt@linux.dev, xu.xin16@zte.com.cn,
+ chengming.zhou@linux.dev, will@kernel.org, boqun@kernel.org,
+ frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
+ josh@joshtriplett.org, urezki@gmail.com, juri.lelli@redhat.com,
+ vincent.guittot@linaro.org, tony.luck@intel.com, reinette.chatre@intel.com,
+ x86@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
+ pavel@kernel.org, lance.yang@linux.dev, mhiramat@kernel.org,
+ pmladek@suse.com, longman@redhat.com, mathieu.desnoyers@efficios.com,
+ jiangshanlai@gmail.com, qiang.zhang@linux.dev, dietmar.eggemann@arm.com,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, mark.rutland@arm.com, Dave.Martin@arm.com,
+ james.morse@arm.com, babu.moger@amd.com
+References: <20260921092101.89285-1-ye.liu@linux.dev>
+ <7842535e-ae71-4de3-b16d-14d55b514df5@linux.dev>
+Content-Language: en-US
+From: Ye Liu <ye.liu@linux.dev>
+In-Reply-To: <7842535e-ae71-4de3-b16d-14d55b514df5@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, 29 Nov 2026 04:41:01 +0300, Nikolai Dokutovich wrote:
-> The comment calls AT_EXECVE_CHECK a flag for execveat2(2), but no
-> execveat2(2) system call exists.  The flag belongs to execveat(2): the
-> commit that added it is titled "exec: Add a new AT_EXECVE_CHECK flag to
-> execveat(2)" (a5874fde3c08), and fs/exec.c, security/ and samples/ all
-> name execveat(2).
+Hi Peter,
+                                                    
+Friendly ping on this series (v4, 15 patches), posted on Sep 21.
+                            
+Per your earlier request, the combined kernel/ patch has been split
+into per-subsystem patches. The only pieces that still need sched-tree
+attention are:                                    
+                                   
+  - patch 1: introduce for_each_process_rculock() / for_each_thread_rculock()
+    in include/linux/sched/signal.h
+  - patch 10: convert kernel/sched/ iterators        
+                                      
+Everything else has been reviewed by its respective subsystem
+maintainers/reviewers, e.g.:
+                                                        
+  - Reviewed-by: Oleg Nesterov <oleg@redhat.com>   (mm, kernel, rcu, lib)
+  - Reviewed-by: Paul E. McKenney <paulmck@kernel.org>   (rcu)
+  - Acked-by: Steven Rostedt <rostedt@goodmis.org>   (tracing/fgraph, unwind)
+  - Reviewed-by: Günther Noack <gnoack3000@gmail.com>   (landlock)
+  - Acked-by: Michal Hocko <mhocko@suse.com>,
+    David Hildenbrand <david@kernel.org>,
+    Miaohe Lin <linmiaohe@huawei.com>   (mm)
+
+Could you please take a look at patches 1 and 10 when you get a
+chance? No rush.
+
+
+在 2026/10/12 16:22, Ye Liu 写道:
+> Hi, Peter
 > 
-> The header is installed for userspace, so a wrong name sends readers
-> looking for a system call that is not there.
+> Friendly ping on this series, posted three weeks ago. You previously
+> requested splitting the combined kernel/ conversion into per-subsystem
+> patches, which has been done in v4.
+> No rush — just want to make sure this is on your radar.
 > 
-> [...]
+> Thanks,
+> Ye Liu
+> 
+> 在 2026/9/21 17:20, Ye Liu 写道:
+>> From: Ye Liu <liuye@kylinos.cn>
+>>
+>> Introduce for_each_process_rculock(), for_each_thread_rculock() and
+>> for_each_process_thread_rculock() macros that combine the existing
+>> iteration macros with scoped_guard(rcu), so that the RCU read lock
+>> is automatically acquired before iteration and released when the
+>> loop exits — including via break, goto, or return.
+>>
+>> The rest of the series converts manual rcu_read_lock()/
+>> rcu_read_unlock() and guard(rcu)() pairs across mm/, kernel/, fs/,
+>> lib/ and security/ to use the new macros.
+>>
+>> Suggested by Michal Hocko for the oom_kill path [2].
+>>
+>> Signed-off-by: Ye Liu <liuye@kylinos.cn>
+>>
+>> ---
+>> Changes since v3 [4]:
+>>   - Fix patch 5 (cpu/hotplug): title and commit message incorrectly
+>>     said "thread iterator" and "for_each_thread_rculock" while the
+>>     code converts for_each_process() to for_each_process_rculock().
+>>
+>> Note: Patches 4, 11, and 13 received automated reviews from sashiko-bot
+>> in the v3 thread [4] that were verified as false positives:
+>>
+>>   - Patch 4: claimed the folio lock is dropped before collect_procs(),
+>>     leading to a NULL deref on folio->mapping; the lock is held in all
+>>     call paths.
+>>   - Patch 11: claimed mixing goto/scope-based cleanup in
+>>     alloc_retstack_tasklist(); the goto free label handles memory
+>>     cleanup, not lock management.
+>>   - Patch 13: claimed mixing goto/scope-based cleanup in
+>>     __set_oom_adj(); goto err_unlock manages oom_adj_mutex while
+>>     scoped_guard(rcu) manages the RCU read lock — different resources.
+>>
+>> Changes since v2 [3]:
+>>   - Split the kernel/ patch into per-subsystem patches, as the
+>>     combined patch could not be applied (Peter Zijlstra, Steven
+>>     Rostedt).
+>>   - Move changelog below the --- separator so it is excluded from
+>>     the commit message (Lorenzo Stoakes).
+>>   - Indent loop body in macro definitions to show scoped_guard
+>>     scope (Lorenzo Stoakes).
+>>
+>> Changes since v1 [1]:
+>>   - Rename macros from *_rcu to *_rculock, as suggested by Steven
+>>     Rostedt and acked by Thomas Gleixner, to avoid confusion with
+>>     existing *_rcu() list iterators that expect the caller to hold
+>>     the RCU read lock.
+>>   - Improve the comment on for_each_process_thread_rculock() to
+>>     document that 'break' only exits the inner loop and 'goto' is
+>>     needed to exit both loops (Thomas Gleixner).
+>>   - Rename the stale 'unlock:' label to 'out:' in hung_task.c, as
+>>     noted by Günther Noack.
+>>   - Clarify in patch 4 that page_pgoff() is safe outside the RCU
+>>     read-side critical section (SJ Park).
+>>   - CC all relevant maintainers on every patch (Lorenzo Stoakes).
+>>   - Drop the mm: prefix from patch 1, as the macros are in
+>>     include/linux/sched/signal.h (Michal Hocko).
+>>
+>> [1] https://lore.kernel.org/all/20260904083001.553587-1-ye.liu@linux.dev/
+>> [2] https://lore.kernel.org/all/20260813092933.562028-1-ye.liu@linux.dev/
+>> [3] https://lore.kernel.org/all/20260907081334.1152889-1-ye.liu@linux.dev/
+>> [4] https://lore.kernel.org/all/20260911075800.491472-1-ye.liu@linux.dev/
+>>
+>> Ye Liu (15):
+>>   sched: introduce for_each_process_rculock and for_each_thread_rculock
+>>   mm/oom_kill: convert process/thread iterators to for_each_*_rculock
+>>   mm/ksm: convert process iterator to for_each_process_rculock
+>>   mm/memory-failure: convert process iterator to
+>>     for_each_process_rculock
+>>   cpu/hotplug: convert process iterator to for_each_process_rculock
+>>   freezer: convert thread iterator to for_each_thread_rculock
+>>   hung_task: convert process/thread iterators to for_each_*_rculock
+>>   locking/lockdep: convert process/thread iterators to
+>>     for_each_*_rculock
+>>   rcu: convert process/thread iterator to
+>>     for_each_process_thread_rculock
+>>   sched: convert process/thread iterators to for_each_*_rculock
+>>   tracing/fgraph: convert process/thread iterator to
+>>     for_each_process_thread_rculock
+>>   unwind: convert process/thread iterator to
+>>     for_each_process_thread_rculock
+>>   fs: convert process/thread iterators to for_each_*_rculock
+>>   lib: convert process iterator to for_each_process_rculock
+>>   security/landlock: convert thread iterator to for_each_thread_rculock
+>>
+>>  fs/proc/base.c               |  4 +---
+>>  fs/resctrl/rdtgroup.c        |  8 ++------
+>>  include/linux/sched/signal.h | 26 ++++++++++++++++++++++++++
+>>  kernel/cpu.c                 |  4 +---
+>>  kernel/freezer.c             |  4 +---
+>>  kernel/hung_task.c           | 11 ++++-------
+>>  kernel/locking/lockdep.c     |  4 +---
+>>  kernel/rcu/update.c          |  4 +---
+>>  kernel/sched/core.c          |  3 +--
+>>  kernel/sched/debug.c         |  4 +---
+>>  kernel/trace/fgraph.c        |  8 ++------
+>>  kernel/unwind/deferred.c     |  3 +--
+>>  lib/is_single_threaded.c     |  5 +----
+>>  mm/ksm.c                     |  4 +---
+>>  mm/memory-failure.c          | 16 ++++------------
+>>  mm/oom_kill.c                | 20 +++++---------------
+>>  security/landlock/tsync.c    |  8 ++------
+>>  17 files changed, 55 insertions(+), 81 deletions(-)
+>>
+>> --
+>> 2.25.1
+> 
 
-Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.misc branch should appear in linux-next soon.
-
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
-
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.misc
-
-[1/1] uapi/fcntl: fix the syscall name in the AT_EXECVE_CHECK comment
-      https://git.kernel.org/vfs/vfs/c/0609172e7839
+-- 
+Thanks,
+Ye Liu
 
