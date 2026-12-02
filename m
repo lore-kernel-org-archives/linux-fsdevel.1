@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796175793;
-	b=YpsSPBPJwHJ8wDnxvXY4/9jFAwLeVQFDSmCYlUMA2ni+t76mLo2cfiuLYRihYVZ3RBCg
-	 yMDspu/LRP6zU5PQcbBsncJwn67Nm/di9vTYS09jOWst/5S89o51CqFe0On7kRe0+sm6z
-	 +CtoAoVRn2U9UEnazt3d6RcfkzeZRuJKN2uw4QsqxOovwVa72hfqlk5BI2WD+rlnSpzc1
-	 C2JbMA13/JdjHibPEi4zoOxRaKE2RkvbMuuqVidEWrgCPEgDXHaBpfx59kLfEv0ArL5W1
-	 VzpMnTeVI1Jc1tH4JcV/n3YzxcrKxyZNdzB9oPuiXIEbGvgjrcB298tJGc+Ms1jeC5A==
+	t=1796176153;
+	b=GGdWit6MdXvJV46WDlH66YURN4vS15mfgjcmvkiVFRnKJVEEwzEmK+UBo1141QENH1AE
+	 y+43fnyGymZuZHlCCc7Ciowhdr0qAm9tIr/WScxIlW6jakcbRXKTzvnDRh01uWWCb1KSB
+	 d1P5BZ4wvhx748Zxo+LKdpCu/Lk8+33uTl04dMCBG8+vmp7aHeXo2bIdh+6jwEoq800Rt
+	 Losg230aIx/gmuCPjsNslHNMeklMHSK7WFRfc+wOnPN5qHYC4UkmVAdXPEHYdpODTC0+M
+	 hNREqBWEU7WEbJnoUAqe8AEMTnsTo/UyOixvtuDbECJlTD98aO1mPyuWsE1iF0j4ueA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796175793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796176153;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=zwngex7tNsLbAf2I3CuE9ZOU8rbQaC0sGITlu77T5k8=;
-	b=lIAPB3P24rOWRZYwWKi7NxNoIUV9TY+0ftzppHWhPtJBwBqmQ0E06QkwtHkT61fp/m4E
-	 IgK0pLSZeD5SiDVqKiK5EKgKtZ4LPfCv9igy8LxErEydkcRwKYJmYKlz3sBZHG8QgwJ4J
-	 c/FMsX7w8yHVZhQF76VW0m6FykNYHL/aZVOjE9AL5Vl4E/dFeujID76u8doKXpBemHoeN
-	 xOcN+7m9MpqxHIr2yK63LZRFvwduS2pxFRMTQj2+fYPfdS8RJhsLLp6RyzMK9VRwJdzcs
-	 i0kNFHQwbXRIr3mb/z3MWG4J2R3PAv6j0dUgultd3z/NcnD1LJQTi20ECbz3kw50Pdw==
+	bh=8dWmM7JwioU+RiPlChag/Pd9eklcicX0iwHQAUM0Ops=;
+	b=Qze+DHJL2tHXOi6h299CcekwBYvqFq9RVEINXd6eoRUB45CZGfIDV4/+Hgz9msVCRz8x
+	 VUGTtefkhuLOa0mwHIJGICHfetMOFIkC/zAFu34BBL1DeI1l3W/lHQGUiXK0gI+1WNhnW
+	 1gfqgaW63r+XPjufifQ29HlPxr4MrWfi0YTP4cj4Uozy+rFEL5qKWyYf07j56jFE2GN5D
+	 E46bXFt7Qx9zMfTOZkIIHayYYSqEjR2ziNQqlqFp3nFhLv7XY/7FXxt0xzLOWNNYNsNUQ
+	 kiXNEh79zfmEAOEKwzaNjsLclDS0E0Cs2+FkbFp1ylinFSgBRFWM83dGDi8exlIHv/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=surriel.com;
 	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=QLQgUEKw;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=eby9sCvN;
 	arc=none smtp.remote-ip=96.67.55.147
 Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DFA8606A31A;
-	Wed,  2 Dec 2026 01:43:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DFA8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4493F606A31A;
+	Wed,  2 Dec 2026 01:49:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4493F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=QLQgUEKw
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=eby9sCvN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
 	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=zwngex7tNsLbAf2I3CuE9ZOU8rbQaC0sGITlu77T5k8=; b=QLQgUE
-	KwQSnPPb8J+oB7CvtCJLVGN6FiS1zAUFgdeW//utjWTNAAM0dLHVUlVAcglE/8pS6Y7TvAns6HIzf
-	Gw1vVwytyE7cS3FsdtRva5OE3Buk938BWfaZ1nTzFZJo6LmF/4dWqACLWY7FCsye/9xZxeIpjC6fc
-	FvRR+pm4lLu+XcShCpj7mmcz0+Tyhh2HOGbyJ5Hdr5N6GeLqmSS3GQUnaN1Q0aG805J+3BvXThsoF
-	oN2p85ZTYAiJNX+KW0Mk01e3rmDfTzbKgtJqEYrsM6xmgZP7ZxPqxekdF5hoR+d14JrgLPi1tuq/k
-	WeZuj7BhbLLUSHymjg97lOQjOm0Q==;
+	:Resent-Message-ID; bh=8dWmM7JwioU+RiPlChag/Pd9eklcicX0iwHQAUM0Ops=; b=eby9sC
+	vNtYBInDxxKaULXVBRhls3sCx9euuq++Wef65ibDENPr1gYXIDBvsY565VeRGUD9SSTHQ4WTUTWCo
+	Dxm+JiYDVyTHDy3DUeRBIXM4zSRLdB+CvazHJBoDNnZle/Jpq8/xAFy5Bmg31e7hz0fdYNqYjy8iw
+	n+bIDu3TH7tekuL5zy97b1lyOSpI/+ZfQ79yEHVvSCOmQW5Ll2SdpwNoeOMcCBXc09VVEgDx2h3xz
+	6grk4P2wjNXrqEcNAqYDGlnJH+67PQXdXYPT6CH/QNnPiqAxzJ0QcDxwEhEaO83LWU5PfLiW6eHqW
+	M3JLAl9hmh5jm8BYt7+dLybgJqXw==;
 Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
 	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.99.5)
 	(envelope-from <riel@surriel.com>)
-	id 1xYZML-00000001jC8-2fnx;
-	Wed, 02 Dec 2026 01:42:13 +0000
-Message-ID: <c4d5915a76f96a9f68613510e4647e93f10e1b8f.camel@surriel.com>
-Subject: Re: [PATCH 1/2] exec: randomize the argument block's offset within
- its page
+	id 1xYZSk-00000001jGG-1HN4;
+	Wed, 02 Dec 2026 01:48:50 +0000
+Message-ID: <04f31f21e9fe537a1c0ef9c637186fec803b2b2c.camel@surriel.com>
+Subject: Re: [PATCH 2/2] selftests/exec: test the argument block's in-page
+ offset
 From: Rik van Riel <riel@surriel.com>
 To: Brian Witte <brianwitte@mailfence.com>, Kees Cook <kees@kernel.org>
 Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner	
@@ -62,10 +62,10 @@ Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner
  linux-fsdevel@vger.kernel.org, 	linux-mm@kvack.org,
  linux-hardening@vger.kernel.org, 	linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 20:42:13 -0500
-In-Reply-To: <20261023015345.1594514-2-brianwitte@mailfence.com>
+Date: Tue, 01 Dec 2026 20:48:50 -0500
+In-Reply-To: <20261023015345.1594514-3-brianwitte@mailfence.com>
 References: <20261023015345.1594514-1-brianwitte@mailfence.com>
-	 <20261023015345.1594514-2-brianwitte@mailfence.com>
+	 <20261023015345.1594514-3-brianwitte@mailfence.com>
 Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
  keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
  eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
@@ -104,35 +104,41 @@ Precedence: list
 MIME-Version: 1.0
 
 On Fri, 2026-10-23 at 03:54 +0200, Brian Witte wrote:
-> bprm->p starts one word below STACK_TOP_MAX, and setup_arg_pages()
-> moves the stack only by whole pages, so the argv, envp and execfn
-> strings sit at the same offset within their page on every exec. Three
-> execs on x86_64 put argv[0] at 0x7ffeee30af9f, 0x7ffdf3709f9f and
-> 0x7ffc871e0f9f.
+> Exec a helper, argblock-report, 64 times per case. Each case checks
+> that
+> the in-page offset of argv[0] varies exactly when the stack top
+> chosen
+> by the ELF loader does:
+> =C2=A0- under ADDR_NO_RANDOMIZE: fixed;
+> =C2=A0- by default: random;
+> =C2=A0- a set-user-ID copy under ADDR_NO_RANDOMIZE: random;
+> =C2=A0- that copy on a nosuid mount, under no_new_privs, or in a new user
+> =C2=A0=C2=A0 namespace where its owner has no mapping: fixed.
 >=20
-> Lower bprm->p by a random amount under a page before the strings are
-> copied: about 12 bits of entropy with 4K pages and 16 with 64K.
-> bprm->argmin is derived from bprm->p, so the argument size limit is
-> unchanged, but up to a page of RLIMIT_STACK is used.
->=20
-> ADDR_NO_RANDOMIZE disables the offset; PF_RANDOMIZE cannot be used,
-> since load_elf_binary() sets it after the strings are copied.
-> PER_CLEAR_ON_SETID also clears the flag for set-id execs only after
-> the
-> copy, and moving the strings then would mean copying them all. So
-> bprm_fill_uid()'s set-id checks are repeated early, without its
->=20
-I still had to do a little git archeology to
-figure out exactly why that test is that way
-in bprm_fill_uid(), but a little digging made
-it all clear!
+> The tests use the kselftest harness. The fixture keeps the copy in a
+> private temporary directory and removes it on teardown. The copy is
+> owned by the caller, so no privilege is needed.
 
->=20
-> Suggested-by: Daniel Micay <danielmicay@gmail.com>
-> Link: https://github.com/KSPP/linux/issues/283
-> Signed-off-by: Brian Witte <brianwitte@mailfence.com>
+Given that the kernel does not seem to have any
+selftest for address randomization yet, I think
+it may make more sense to replace this very
+specific test with something that tests more of
+address randomization.
 
-Reviewed-by: Rik van Riel <riel@surriel.com>
+The execed helper could also test that its
+executable got mapped at randomized offsets,
+and for the argument block we could check
+that both the page, and the in-page offset
+are randomized.
+
+Can you re-send the series with this test
+replaced with a generic address randomization
+test?
+
+Also, if someone runs all tests on a kernel
+without address randomization enabled, should
+the test return an error, or should it just
+skip?
 
 --=20
 All Rights Reversed.
