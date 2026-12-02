@@ -1,47 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796227850;
-	b=a9vKdtvOKFPc/x1VsfI4cJbXfrY+u80f9UIkCfcYqv7LGk65aQawQ5I28fBHIMslVpSh
-	 WjnrwTjEjxtp0MJgDemLSolCRlGmE5S4tLKcPjOW2Ce1sb7nvLY3HyAsfWJZicbjXqqfW
-	 NBsoQrp0MdXAsiJQK2l/oAYVdCiuMnKWrimb+F0Xvu76IwbNSuTnSCGeZ4TMnxDxjZcTn
-	 N1xfvixvJe/OHsIeLyGUe84QW8v0A4xJJkbM1JyPZEOoKi84nQgp0U8a5+35GwT3H0gFo
-	 /mJr4Xyn1znqBwF+aa1mBSD/l8bnaiVxJIPNLw4vc5dQG+i7zWbZ7n7JMEw235Ggf3A==
+	t=1796228422;
+	b=ebz77ufCzYnAelm72a/RjvlRafS3OPSywqmC2zQYgtItdSXGUOc18vztqa34Y/2e6ZRn
+	 Qv2nKW3yYnTC2KRfb1QAPbGtAgtjEilUtvMFj+IrEumzC+yld9WtKnAYSlqh7hR0Chwvq
+	 8lQHbmQy5oR8ryrWQlXDJHBHWd29cbdqxcqRFysMRHGs6H/9ffnTIx8X5oNcc7jm2iG57
+	 Y+FAooeDQsOQfabgJyxoCRQw2U7IRjYI4it/2Ww/mxCw+5a/6sAi9yqQAvq7N4u7iil8M
+	 0H7tYiPW6Uyj3gLrfZxYb1SYMwM4ZNFKK9qICGmTsN78+Vp3Rg8SsB3tnoBn4fp21tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796227850;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=oiaL6pDTrrdUeXMPpKwh0B6lc3q5B4pebz/X3ZBBRKs=;
-	b=17yGARMRL3YVqyX2FT0dOa7llDOBogFUmEIkRIBfB5jV3HdnGYkdOFNr6ps1bKl4rLHk
-	 /FOcp4mhKu6xWAetf9djr7Bd+Y7g1xZRDvtxSLHs19rjXZpCCsqRADIr/PmiRjecHQiaa
-	 71NLWXPuEHmFzZG12QMolRfUnGrs1d/d0Fk0OLHf53Er6qdybA/w9rRF0rMkljAsqAXcx
-	 6BN2/rPCiBTU94R9up3Ftwlj3qykWq62AHjzdrIlQDWJz2oeNBIMyR51kmhJSbRLtpCMj
-	 bRzQgp/CRlik8KaZARHBZshk6Ny50xxum5wbKd8nEktjV80S96XdFDlbDmgV5tVFNIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228422;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=Gs1LHaitQDcnGy9aIMHVJJW8m+8U4aWVp8lfnKrb7So=;
+	b=DNJfivM9xWClLrV7l3cBPLgN+YJCe+XttY4BUe677MccvYp2uc8nFH7pxVaxAYi9fyQb
+	 vxg0P3slzU/RT+2yR7lrg/F6fS3UmCbP2wQKMsxbaaUxF1onmHB28ZDPHii7AKsomXDSg
+	 PKzgijW2ed2gXQIZ4TPLD5eOa4ytxdrdlFBMXSrxkfgFmdSsS2mWUmSc8MqjIAjVddItB
+	 J2s43ODGn621Q9i4hbiDYjq2MNj2s5WZPJ+JizjXuGAEWDYUxDrXoCzQAlu0kE6FIfL4E
+	 U0QIiDLiWWIjlMDQPPIsTJ6UCZunkz6Lm+XP6CxHcAmxX7uQyDGRqsuOTawhIh38avw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AakGL98x;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5AE5606A31A;
-	Wed,  2 Dec 2026 16:10:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AakGL98x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 049141F00893;
-	Wed,  2 Dec 2026 16:10:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796227850;
-	bh=oiaL6pDTrrdUeXMPpKwh0B6lc3q5B4pebz/X3ZBBRKs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=AakGL98xGF+w8QmFS+Vzqx3f1MWVJL7/57i5OwfJf3AOEUtKo3uB4YRNHaDJzcr2J
-	 aOGIpEvGWh86ARzXOuyPgqqKS11Mf6KMZekxzTxaGn/fOdq0Q+Ih/rTrnG47Am4wBX
-	 0eneGi739ZCMEW8U8Cb+z5Bvlr0Mq11UO42YO1OGOw4WlEQf2J1wzHohwuIoPQIWBM
-	 ZXFsKCcsCcnKszguiL+TXSHsVsUwKKGI8X6NVlCy86hkx+fbfOIbuDhsQxk9bosUEY
-	 bZpqMH+qaNAW/N8BrJloLyNf/9ORZlsi0usjazJFLukdFUIENgofy0Y7vfha68ryWg
-	 imS2TwC4/Yaiw==
-Message-ID: <aefad044-af59-4c91-8b38-89237392ef64@kernel.org>
-Date: Wed, 2 Dec 2026 17:10:38 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3583606A335;
+	Wed,  2 Dec 2026 16:20:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3583606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id A155E68BFE; Wed,  2 Dec 2026 17:20:14 +0100 (CET)
+Date: Wed, 2 Dec 2026 17:20:14 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org,
+	jack@suse.cz, david@kernel.org, axboe@kernel.dk,
+	Christoph Hellwig <hch@lst.de>, hannes@cmpxchg.org,
+	jlayton@kernel.org, brauner@kernel.org, tz2294@columbia.edu,
+	ritesh.list@gmail.com, chentaotao@didiglobal.com, ziy@nvidia.com,
+	bigeasy@linutronix.de, liam@infradead.org, vbabka@kernel.org,
+	rppt@kernel.org, mhocko@suse.com, apopple@nvidia.com,
+	byungchul@sk.com, gourry@gourry.net, joshua.hahnjy@gmail.com,
+	matthew.brost@intel.com, ying.huang@linux.alibaba.com,
+	clrkwllms@kernel.org, rostedt@goodmis.org, linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	kas@kernel.org, riel@surriel.com, shakeel.butt@linux.dev,
+	kernel-team@meta.com, stable@vger.kernel.org
+Subject: Re: [PATCH 2/4] mm/filemap: clear PG_dropbehind on lookup under
+ the folio lock
+Message-ID: <20261202162014.GA4653@lst.de>
+References: <20261202142513.2951661-1-usama.arif@linux.dev> <20261202142513.2951661-3-usama.arif@linux.dev>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -51,67 +59,28 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 12/12] uaccess: Refuse and warn on unchecked user
- accesses without an mm
-To: James Houghton <jthoughton@google.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>
-Cc: Sean Christopherson <seanjc@google.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>,
- Jens Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, Catalin Marinas <catalin.marinas@arm.com>,
- Will Deacon <will@kernel.org>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>,
- Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>,
- Simon Schuster <schuster.simon@siemens-energy.com>,
- David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>,
- Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
- linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-References: <20261202023920.595207-1-jthoughton@google.com>
- <20261202023920.595207-13-jthoughton@google.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20261202023920.595207-13-jthoughton@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202142513.2951661-3-usama.arif@linux.dev>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
+On Wed, Dec 02, 2026 at 06:24:37AM -0800, Usama Arif wrote:
+> +		if (mapping_can_writeback(mapping)) {
+>  			struct inode *inode = mapping->host;
+>  			struct bdi_writeback *wb;
+>  			struct wb_lock_cookie cookie = {};
+> -			long nr = folio_nr_pages(folio);
+>  
+>  			wb = unlocked_inode_to_wb_begin(inode, &cookie);
+> -			wb_stat_mod(wb, WB_DONTCACHE_DIRTY, -nr);
+> +			if (folio_test_clear_dropbehind(folio) &&
+> +			    folio_test_dirty(folio))
+> +				wb_stat_mod(wb, WB_DONTCACHE_DIRTY,
+> +					    -folio_nr_pages(folio));
+>  			unlocked_inode_to_wb_end(inode, &cookie);
+> +		} else {
 
+Not urgent, but at some point it would be really nice to split
+this logic into a helper as it really distracts from the main logic
+in the function.
 
-Le 02/12/2026 à 03:39, James Houghton a écrit :
-> __copy_{from,to}_user() and __copy_{from,to}_user_inatomic() don't call
-> access_ok(): they rely on the caller having called it earlier. That
-> earlier check may have happened in a different context, e.g. KVM checks
-> a guest's memory slots when they are set up, and then accesses them
-> through __copy_{from,to}_user() from whichever task happens to run the
-> vCPU, or to tear down the VM. So the check in access_ok() doesn't cover
-> these accesses.
-> 
-> Add uaccess_should_fail(), which combines the NULL current->mm check
-> with the existing should_fail_usercopy() fault injection, and use it in
-> place of should_fail_usercopy() in __copy_{from,to}_user() and
-> __copy_to_user_inatomic(). __copy_from_user_inatomic() never called
-> should_fail_usercopy(), so only add the NULL mm check there, rather than
-> start injecting failures that some of its callers don't expect, e.g.
-> __wp_page_copy_user() warns if the copy fails twice.
-> 
-
-Instead, shouldn't we try to get rid of this unchecked user accesses 
-completely ? Linus started already to try and get rid of __get_user() 
-and __put_user() completely. Shouldn't we continue in that direction ?
-
-Christophe
