@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179168;
-	b=lTY85ccEyo/Dl/cAUfwcpWSTmSV+z7dXgFEKS5QqNVegEVggw8aoBt4cpAmetbMBFWcs
-	 vJ7mVtr4nwJTNFgTZUCOTpA8JWIhz5zslMlAEx0eKyp7X6UAOjxvI+CQQeRrhBTy13PAW
-	 yudgpqxMimda/h8CjyhTYDKZqto+sdNeC7idPtBk7gHv0hHu5Qnbjs22UshBstPm5pzxj
-	 aPUo3NlgKOk1pJxuc9oqZLz0XMyflUur7buwGyYBo0dOYMVGHqcdPLVMQBV8oW3+5XeQ1
-	 1Nfxbd+p4+dohN1M9hzCqSq/HFeB+cH3pKnsWRefHNW34xgpSUfL6ga4C2POZM0UERg==
+	t=1796179171;
+	b=Sg55pT7m9EwVTvaRkes4b2BGb34HSFHeQyex+FMio0B10imbK3GN0YOgiqGWIftuvxyv
+	 yYCciWa+lBQ28ckCnwh6qKO2r75u79lu0HzjvnEK7qRYaDykWIN6nN3aOJvB1h3RvLs7H
+	 ZYKQxnNBBtcVQwpp46OohjyptTprhde3oiz2MeN8KwtGtFpa8gZiGZJwMVeotuuIUMLwt
+	 sv2QDGjt2r9bwHDgqNd0QvGr6z+VYdmMmtumLCB60u4vyVsZZKkU7Ic2auiKsATj1mvK8
+	 ZnSkFmB9qL19E7PPoSwJI2LJpMDbtAw5DxCR4RGE3f18RvvqA1UabQQgk6h2Fsr5aUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179171;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=wSTFtUE24Bc7c0zFVcvQ2gVaU1kLVtZrN9dTT4Nts9A=;
-	b=hMWroy6QFI4fUrkioPdpcGeqsiHa8pHQgnZsJZMCD7Ga9pCHYaqvnY+unK3XW8r+uZKS
-	 gv7fHm1f6rYfKLuS47Y1d5XvnfAjZdQf4sZL2dSJPG1twhcG4CVR16oh2qSOEFXvkqlPG
-	 ltJ7xATPwqiCPkAfTslh59PFUtiRQOAYGBykFNLKumMWYTixZT9AHsKgZwdIuaazoXjUf
-	 Pbjjfm9bEyUkgXWs/A6BJ9DJXCZ2zralgCTDUUJhud31NCV2rru0fa8C5SErv2l+ICJF9
-	 Sg3SWjGPx7bgTMGQmWb2ofzZTi55p9Q+LUplaZlzjBc3Z6Idhpaw0VwHyS0sFVeCPGw==
+	bh=XOfc+B9w1wztxJFjul51djZXA4GFrYS5waC3jbFTvSo=;
+	b=n2rkzShSln2UnkF6R41KxA0QOWOybmzaxpiygZgxKGMP8iV9M+kzBXrWRzjrBsX0YVE7
+	 oKe9ARyWUXmqhqHUWrmd01qCv43c0NIaJhwalvZ3+ANudB5aN+W5vciwFzbLLNV2tgC12
+	 oqytJby/QqlR22Lw7jtJWqWl4WMjPVf2rRQakT9kWGHwhfZQYAuPkEK3TTiag/S9YItLo
+	 aK9ylbLZEv+OrzrrweKVuFA91aZ5vAR9XyvbdMmMuj3YOnplpm3sWx6MrL47hBT8dJ0bm
+	 DyOXzzjUIl+AB+JCvglzYuJmnKFbqthnOSBSgpImACUDmPuaNN8dx/w24wJdNFLudBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RUVhDoTa;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KAcB8w9P;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03B04606A696
-	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 02:39:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03B04606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EEA360A3802
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 02:39:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EEA360A3802
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RUVhDoTa
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2efe8f2bdc0so104613545ad.0
-        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 18:39:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KAcB8w9P
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b59530b9beso1940503a91.3
+        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 18:39:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796179167; x=1796783967; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796179170; x=1796783970; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wSTFtUE24Bc7c0zFVcvQ2gVaU1kLVtZrN9dTT4Nts9A=;
-        b=RUVhDoTa0w8EhuLd/y/ZhCymz9P6DVWIG2juOSNj85nNgmBpI/nOKerH6pRUQi8SXl
-         owDZ1TSrmr62gKOi2opL79ury7q/b8SphMazyrFw28PIUbqEDGzV/xqxQmtIZFWy6LDY
-         Bijnq/dBPe9jHw3qajETEgQeEwL9RE4NEb4vf+nZGqpcgBq7K4tdVRBMR8ZGSWs32vF9
-         4HlmGdwIvH83fB07J1VAwgd5PTmrooLzrJRO338csRKmYsn83GWRUHGCBcImhqLMoBm6
-         /cJH55PVkS0cxfSxWocbqMM08SbH66am6HwXTDClGryXSeEpED5w4nf9655xxjG7AbQv
-         eL7A==
+        bh=XOfc+B9w1wztxJFjul51djZXA4GFrYS5waC3jbFTvSo=;
+        b=KAcB8w9P9BJMVdTlomYTSQHZqW5Mg+qFHdtWSd88YUaIEZEUBWaqpJ69IqGh9v5MAR
+         gb4YSZYw5cKKKg3myIcMjRaZQGOwzdUHK6PCNoxs8BT5O27s536jg/QqK2CuzrkjhjT/
+         eWXar3FVKM06mPi/JyHIyV5peeeh+EiMucKiazAr9CyhpZVK6hbbd1NF4PnVAzN7976g
+         82gPlREziKhzPnaKKLpA0Bb5L7SP7TizYFJ/1RgbrW6PbipfNoRuvHLiNywcW79aUBJM
+         4dEnuhzy5FbKnYy8ljb7C0Qn9bEgAL5nmFaEZj4O8/sBRrFAtOFUtvb3+t7l1bp2Hebr
+         KsWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179167; x=1796783967;
+        d=1e100.net; s=20260707; t=1796179170; x=1796783970;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wSTFtUE24Bc7c0zFVcvQ2gVaU1kLVtZrN9dTT4Nts9A=;
-        b=kFf52Tew9nXlKwzLbBq3cLfX/e9IvzBv7dhT8DEfv/oOaa+xc8WQqQU4YCKRzMe2U7
-         tJQj0HlbOoBHZf3QDh/D9YxzyEZGZX2Qg8hA5iNdJLZoG/dBg/jwcMRwE+E9DHTv2h48
-         ET2JD2f7dMEMl8rqIDCOKMtZ/cgBjCz3cGVFDtYJZGcX2GFRMY0DWXMtKizRWm67t9lF
-         ltfHwTvvIFu+LDV7rQE8VZlYeDNjiIH5kxUBEppYIlJqu9yZ3cGR7XMM/rAQQnxfQIEr
-         nNgXGdUMsG8KS8ptqmEBKE0unNq4OXCUTR1Ow3QtKjJst+/zFxIXKgATvFQAWSGUVc/i
-         mhIw==
-X-Forwarded-Encrypted: i=1; AL+hErEZWgQy3PwU+fpdTvn3SaWc/u0pjw7szQUv6e7SQI92zT0WYfb9V6WdO4ZFcCxDDKUugweMHElLWDc6pk9O@vger.kernel.org
-X-Gm-Message-State: APuU4Z93TLI7YabXUBJ6GK9C3qPvuWNqzWebeejxgPS4jMiFOBkwIsZk
-	7MQ9fDCtk/gsydl0DdDllRdrvA40cVYNDz7dHBV+1hjzcm4eyEvDwvJDuls/0Jd/kP8Qhoj+S8i
-	g1J3jZqvNzUk3k3g9DxlZCg==
-X-Received: from plco2.prod.google.com ([2002:a17:902:e282:b0:2f1:6daa:948f])
+        bh=XOfc+B9w1wztxJFjul51djZXA4GFrYS5waC3jbFTvSo=;
+        b=s18SCG/YzEAGRgy4767RfsaieRFwxVAfweaF+5cWqACBRaGm2V68bspU/UW3FODY0E
+         vphqBeXnK7BisS8QakKjWl39B5o1yoqGqKecx/hEV+Ql/llRVJEtSEem/Ckh2IWN2cAz
+         drDo6or1TvTK/SfVqoGFjnHKnsLRg4VTfOoXGv+oS2Ol/oO6VL/NrmC8LUFa298OuSDw
+         PPe+EhpfhbD02wUYQJkw+Q4yFHX8X1D1oxwF2REGpk49ugoTwj04gmJgJE6joYtxsle4
+         +Gcu/jaXrap6NoGvyC1gmDc/+J2HOtli74KkptkoF2j29xrcF9hMOFROsDT4wH+zLFRV
+         tJXA==
+X-Forwarded-Encrypted: i=1; AL+hErEb9jHyhp6uyqTya9sG8zNqEKgGEzfHfGsp3WGY673JNzOHYDBm1D8MbgIXW68Ji8OvdJj57B7I9RTHGAPk@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Trro9e/uzr9Ov7FKaXaMCIylg43pdUjHEVs4yTOop4XIwKYuc
+	D5g2xItSr433YI6W5El3U62NOidritnHuGDIFustZSSBnVCPq5MN38kOkQdTehkrk9LrXC2NbEW
+	xLkWzY43WMLicVo1hl1kzTw==
+X-Received: from pjbca9.prod.google.com ([2002:a17:90a:f309:b0:3b4:feb5:db45])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:903:32ce:b0:2ef:d0b0:c386 with SMTP id d9443c01a7336-2f03f170cb6mr439510155ad.32.1796179166968;
- Tue, 01 Dec 2026 18:39:26 -0800 (PST)
-Date: Wed,  2 Dec 2026 02:39:08 +0000
+ 2002:a17:90b:2688:b0:3b3:b71e:b2e7 with SMTP id 98e67ed59e1d1-3b41c92a209mr37446892a91.36.1796179170114;
+ Tue, 01 Dec 2026 18:39:30 -0800 (PST)
+Date: Wed,  2 Dec 2026 02:39:10 +0000
 In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202023920.595207-2-jthoughton@google.com>
-Subject: [PATCH v2 01/12] xtensa, nios2: Don't use __copy_{from,to}_user() in __{get,put}_user()
+Message-ID: <20261202023920.595207-4-jthoughton@google.com>
+Subject: [PATCH v2 03/12] bpf: Fail sleepable user copy helpers when
+ current->mm is NULL
 From: James Houghton <jthoughton@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
 	Arnd Bergmann <arnd@arndb.de>
@@ -110,87 +111,96 @@ Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
 	James Houghton <jthoughton@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Architectures that don't define __get_kernel_nofault() or
-arch_get_kernel_nofault() use the generic fallback in
-include/linux/uaccess.h, which accesses *kernel* addresses with
-__get_user() and __put_user(). That relies on __get_user() and
-__put_user() being raw accessors, i.e. plain fixup-protected loads and
-stores with no extra checks that only make sense for user memory.
+Sleepable BPF programs can run on behalf of a kernel thread, or of a
+task that has already gone through exit_mm(). For example, bpf_wq
+callbacks always run from a kworker, bpf_task_work callbacks queued late
+enough run from exit_task_work(), lsm.s programs may be attached to
+hooks reached from kernel threads or from exit_task_work() (e.g.
+bpf_lsm_inode_free_security() when the final __fput() of an unlinked
+file runs from delayed_fput() or from exit_task_work(), or
+bpf_lsm_bprm_check_security() during a usermode helper's
+kernel_execve()), and fentry.s programs may be attached to
+error-injectable functions called from kernel threads (e.g.
+btrfs_should_cancel_balance() from the btrfs-balance kthread).
 
-xtensa and nios2 use this fallback, but don't quite meet that: on
-xtensa, 8-byte __get_user() and __put_user() are implemented with
-__copy_from_user() and __copy_to_user(), and on nios2, __put_user() of
-any size other than 1, 2 or 4 bytes (i.e. 8-byte puts) uses
-__copy_to_user(). __copy_{from,to}_user() do more than a plain copy: they
-inject failures with CONFIG_FAULT_INJECTION_USERCOPY, check the kernel
-object size with CONFIG_HARDENED_USERCOPY, and, with a later patch in
-this series, refuse and warn on user accesses when current->mm is NULL.
+In such contexts, bpf_copy_from_user(), bpf_copy_from_user_str() and
+bpf_copy_from_user{,_str}_dynptr() (when reading from the current task)
+call copy_from_user() or strncpy_from_user() without an mm. That access
+does not reliably fail: the user half of the address space belongs to
+whatever mm happens to be lazily loaded, if any, so the program may read
+another task's memory.
 
-As neither architecture selects HAVE_EFFICIENT_UNALIGNED_ACCESS,
-copy_from_kernel_nofault() and copy_to_kernel_nofault() use 8-byte
-accesses when both pointers are 8-byte aligned, so kernel nofault
-accesses (used e.g. by d_path() and print_worker_info()) end up in
-__copy_{from,to}_user() on kernel addresses. With the NULL mm check,
-copy_from_kernel_nofault() would then fail on valid kernel memory when
-called from kernel threads.
+As there is no user memory to read from in this case, fail with -EFAULT
+without attempting the access.
 
-Use raw_copy_{from,to}_user() instead, as asm-generic's
-__get_user_fn()/__put_user_fn() do, and as nios2 already does for 8-byte
-gets (__get_user_8()). This only drops the extra checks and KASAN/KCSAN
-instrumentation for 8-byte accesses, making them consistent with the 1,
-2 and 4-byte cases, which are plain inline asm.
-
-The fallback itself is fine and is still needed: it's used by alpha,
-arc, csky, hexagon, microblaze, nios2, openrisc, sh, sparc and xtensa.
-Of those, only xtensa and nios2 have __get_user()/__put_user() that
-aren't raw. The others use either asm-generic's, which call
-raw_copy_{from,to}_user(), or inline asm for all sizes. The remaining
-architectures (arm, arm64, loongarch, m68k, mips, parisc, powerpc,
-riscv, s390, um and x86) define their own __get_kernel_nofault() or
-arch_get_kernel_nofault(), which don't use __get_user()/__put_user() or
-__copy_{from,to}_user().
-
+Fixes: 07be4c4a3e7a ("bpf: Add bpf_copy_from_user() helper.")
+Fixes: 65ab5ac4df01 ("bpf: Add bpf_copy_from_user_str kfunc")
+Fixes: a498ee7576de ("bpf: Implement dynptr copy kfuncs")
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- arch/nios2/include/asm/uaccess.h  | 2 +-
- arch/xtensa/include/asm/uaccess.h | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Tested with a small bpf_wq reproducer: a SEC("syscall") program arms a
+bpf_wq whose callback (which runs in a kworker) calls
+bpf_copy_from_user() on an address in the loader. With the uaccess check
+from later in this series but without this patch, that triggers the new
+WARN from bpf_copy_from_user(); with this patch, the helper returns
+-EFAULT without warning. I can turn this into a selftest under
+tools/testing/selftests/bpf if that's useful.
+---
+ kernel/bpf/helpers.c     | 11 +++++++++--
+ kernel/trace/bpf_trace.c |  4 ++++
+ 2 files changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/arch/nios2/include/asm/uaccess.h b/arch/nios2/include/asm/uaccess.h
-index 5e6e05cc6efc..f20f11bd21dc 100644
---- a/arch/nios2/include/asm/uaccess.h
-+++ b/arch/nios2/include/asm/uaccess.h
-@@ -161,7 +161,7 @@ do {									\
- 	default:							\
- 		/* XXX: This looks wrong... */				\
- 		__pu_err = 0;						\
--		if (__copy_to_user(__pu_ptr, &(__pu_val),		\
-+		if (raw_copy_to_user(__pu_ptr, &(__pu_val),		\
- 			sizeof(*__pu_ptr)))				\
- 			__pu_err = -EFAULT;				\
- 		break;							\
-diff --git a/arch/xtensa/include/asm/uaccess.h b/arch/xtensa/include/asm/uaccess.h
-index 6538a29a2bbd..30c8805d1c83 100644
---- a/arch/xtensa/include/asm/uaccess.h
-+++ b/arch/xtensa/include/asm/uaccess.h
-@@ -76,7 +76,7 @@ do {									\
- 	case 4: __put_user_asm(x, ptr, retval, 4, "s32i", __cb); break;	\
- 	case 8: {							\
- 		     __typeof__(*ptr) __v64 = x;			\
--		     retval = __copy_to_user(ptr, &__v64, 8) ? -EFAULT : 0;	\
-+		     retval = raw_copy_to_user(ptr, &__v64, 8) ? -EFAULT : 0;	\
- 		     break;						\
- 	        }							\
- 	default: __put_user_bad();					\
-@@ -176,7 +176,7 @@ do {									\
- 	case 4: __get_user_asm(x, ptr, retval, 4, "l32i", __cb);  break;\
- 	case 8: {							\
- 		u64 __x;						\
--		if (unlikely(__copy_from_user(&__x, ptr, 8))) {		\
-+		if (unlikely(raw_copy_from_user(&__x, ptr, 8))) {	\
- 			retval = -EFAULT;				\
- 			(x) = (__typeof__(*(ptr)))0;			\
- 		} else {						\
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index cebf9d8dfe36..35f59fe203d8 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -660,7 +660,11 @@ const struct bpf_func_proto bpf_event_output_data_proto =  {
+ BPF_CALL_3(bpf_copy_from_user, void *, dst, u32, size,
+ 	   const void __user *, user_ptr)
+ {
+-	int ret = copy_from_user(dst, user_ptr, size);
++	int ret = -EFAULT;
++
++	/* Sleepable programs may run without an mm, e.g. on kernel threads. */
++	if (likely(current->mm))
++		ret = copy_from_user(dst, user_ptr, size);
+ 
+ 	if (unlikely(ret)) {
+ 		memset(dst, 0, size);
+@@ -3726,7 +3730,10 @@ __bpf_kfunc int bpf_copy_from_user_str(void *dst, u32 dst__sz, const void __user
+ 	if (unlikely(!dst__sz))
+ 		return 0;
+ 
+-	ret = strncpy_from_user(dst, unsafe_ptr__ign, dst__sz - 1);
++	if (unlikely(!current->mm))
++		ret = -EFAULT;
++	else
++		ret = strncpy_from_user(dst, unsafe_ptr__ign, dst__sz - 1);
+ 	if (ret < 0) {
+ 		if (flags & BPF_F_PAD_ZEROS)
+ 			memset((char *)dst, 0, dst__sz);
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index 19e6b51bb2f0..0279169a37af 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -3594,6 +3594,8 @@ static __always_inline int copy_user_data_sleepable(void *dst, const void *unsaf
+ 	int ret;
+ 
+ 	if (!tsk) { /* Read from the current task */
++		if (unlikely(!current->mm))
++			return -EFAULT;
+ 		ret = copy_from_user(dst, (const void __user *)unsafe_src, size);
+ 		if (ret)
+ 			return -EFAULT;
+@@ -3628,6 +3630,8 @@ static __always_inline int copy_user_str_sleepable(void *dst, const void *unsafe
+ 
+ 	if (tsk) {
+ 		ret = copy_remote_vm_str(tsk, (unsigned long)unsafe_src, dst, size, 0);
++	} else if (unlikely(!current->mm)) {
++		ret = -EFAULT;
+ 	} else {
+ 		ret = strncpy_from_user(dst, (const void __user *)unsafe_src, size - 1);
+ 		/* strncpy_from_user does not guarantee NUL termination */
 -- 
 2.56.1.911.g883d8bcb20-goog
 
