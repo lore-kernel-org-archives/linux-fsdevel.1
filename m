@@ -1,60 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201399;
-	b=vXBnCNSFm5fmSM45+sRoc31UH4i4XEgkfOS34svvR2V/+WuDdPHErWgwXprBYNmYILkq
-	 voh9WWj4/ZZSyOehuOtrkbWZA6bFUzQGekdkR84lz/xkfi82VMNBOxpyLz7Nkh82Zqb7d
-	 MNwWh0PsDES6fsT4xKckoGCkVuS9SNVUYETzlIj7UH9b3QBVQz6wZvySBJVDrydq/OTV1
-	 xo3vjK6W6HLn7dSg8w/A/AdsKOaFhDOQjf1Nlx9Tjh2NiG4MfwMGOqdpH/j6uLLu0KGb/
-	 oQ5vCBO9sTbbUrLXi1vAeVG4sJ5REcglixd++o166hKDxGWOR7c7KZciVJMgqmo5SpA==
+	t=1796201744;
+	b=FYGvw3PAT8z4V0rrZLx1zw8C6suvsyeTHGZOGuwHHOIWzLtWflpMKT5+4wetSqL+MeTY
+	 9N8MCgghrbT7qNwZlfBqXvviqf2DpSSyYVc7nTusUd1nTE1odQsRDwb/knRRqEd5nKZ0+
+	 EK04xPEi0ga4lB8m+6HxP1QVyHTabJ0fFoc7p/OhOVxtL/sLRhUWDynmsYZ2kRcuZxD7u
+	 1zBIqh+iLaPAEXLnjFLwN+5KwWjF7cAzgFO4xZ+D1RmKDd9nt8TAqR0iMGWhH8uomAPzp
+	 wP4sZG7pSRXvAB7XWT/eXdNjLQTLYT0rvjL7IAUMdkOQrXD72NoTlZX2H01F9ASp/nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201399;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BpLWiXdOSkjVKRGmNYXm5we+2KCglmGRWP3Cc3nYEi4=;
-	b=IUE/evuomZ9CxvFeAjv1/BC+mfO0Gjbr+Qog2fvlhd+p+oo1xuvB8RBG0yAA8knrZ6Us
-	 8hNKIT4Q06AYbkqBBrwF81nLmtj34c5s7/uEWYRXADtE9avWblFjKLsRhBEJzZHl2bfls
-	 /aV8jA06QnEPpYQc6RL42WxQh8lHQhGwAetdz4INbUcaTyA2ukUmemsjQWlRwhFiNqfuT
-	 a2W6gtL2rc2RsoWFt8gQ/KBayKd3gn7g/unhKlOdqTqCGIyMOz9+mjAjAYvMppBbfytVY
-	 +HiRHGkcdLKTPaqwaScSRjOtMPlUbjD3W/e7CldgUsCtscVOtERvhYNZz4WUJWlNf3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201744;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=9/YgS1krViwgkGtSPk1B+mHV58VrB9yjNECKhLTzNmw=;
+	b=pZLRL490YhMt1Ps5kgt0VmNsx2d6JE3d1obNkgdk07FhE+Qz5elKgp3eUfqHaUbiPYHT
+	 lpRS5s16hPrd0bKAIe+GQnijxnIMhOshqMjjnmDFxiQcP54f7JFvjnKkpLBTOZXsAe2jM
+	 UdhzjHrVp3U8IfyMWxpAirGgKsS6DYlX9LnrFFHH4ztvQBcoxRR4BR2l6NxLsF0we6BxR
+	 pHDuw9Bjs+yItAVyNZYC6CHwKnJHuo2ZjI75CO4MJjfwjLgtabtTBMok7GxNiMFaTvVL8
+	 /xy6GuJOa1iGLn+/8RFZudW/s9FbEmjKs3lc/P5lXwilInXptjA19VWWNMX4L3RsGfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjURNkRB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H68E9Jhe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6FA0606A682;
-	Wed,  2 Dec 2026 08:49:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E27ED606A339
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 08:55:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjURNkRB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 478871F00893;
-	Wed,  2 Dec 2026 08:49:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H68E9Jhe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12AEE1F00897;
+	Wed,  2 Dec 2026 08:55:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201398;
-	bh=BpLWiXdOSkjVKRGmNYXm5we+2KCglmGRWP3Cc3nYEi4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UjURNkRBL3TmATX6HSEy2pg9OSXPPdUKtu7jRlPz6nZgO2z3MIcmRSzQUEqQ6/RNF
-	 BqDGJZCUt13NvOa6naTkkSnjiTYsMCcPx2qsz/ZStx5dlExvEPw5Bjz78wg1A8Ti9p
-	 wT4/Hq849WvzGPiNG3lnLft731dBv30Ev7IeRVXy3zyciznv2FTQiTqWTy6IxZOrRT
-	 iIlWrw1WK597P+VmhGnO3ZkDGVvo/EXvTDHBaJoK6+MzJbWny8wMYKMW27LaydSxYI
-	 gCR8rDaHeQ9FVH6fPnMkGe7a2pWnAIkgOiSTX+jygR9tCyyJTT0nFl8czVo+oA+kPq
-	 ySfKD3uISXt0Q==
-Date: Wed, 2 Dec 2026 09:49:50 +0100
+	s=k20260515; t=1796201743;
+	bh=9/YgS1krViwgkGtSPk1B+mHV58VrB9yjNECKhLTzNmw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=H68E9JhexXVNenccdrOxNUqy1McoTGMX5+V1gRVry0sDcCzlJDuYdRwFPYj9MddUB
+	 0j/jteL1Evmm1cDtzkX3TgWLcnANoH9KpTRDrebY98TrWjnvHNqoJFzma+G1qmxocf
+	 swISG5NgrWR/+YW20EfjdBWXvajsU7S0n9bI851Kmj11t3AVF2nZW1FzDCHAQLEpgM
+	 I2HOOS37sY44e3+WgfPPybDP8BsqGxlnTdIQ9x/99ZwItEw3tJpzvB7K7Xr3EloAaP
+	 MZ5tBzcU4Mge0ZyRxgZTjqvhj9+tskYao2ijGJV86XvA6ariC+sFNLkx/fECeqGKYf
+	 CFY+rcG7SAglQ==
 From: Christian Brauner <brauner@kernel.org>
-To: Jan Kara <jack@suse.cz>
-Cc: linux-fsdevel@vger.kernel.org, 
-	Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev, Mike Marshall <hubcap@omnibond.com>, 
-	Martin Brandenburg <martin@omnibond.com>, devel@lists.orangefs.org, Dave Kleikamp <shaggy@kernel.org>, 
-	jfs-discussion@lists.sourceforge.net, Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org, 
-	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
-	linux-afs@lists.infradead.org, Miklos Szeredi <miklos@szeredi.hu>, fuse-devel@lists.linux.dev, 
-	linux-block@vger.kernel.org, Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
-	linux-nfs@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>, 
-	Jaegeuk Kim <jaegeuk@kernel.org>, linux-fscrypt@vger.kernel.org
-Subject: Re: [PATCH v3 0/13] fs: Various I_DIRTY_* state handling fixes
-Message-ID: <20261202-hinab-zeitbegrenzung-magie-9f013deca023@brauner>
-References: <20261123085601.21199-1-jack@suse.cz>
- <dm257r2kyljya5gvan334iievzvfdh5pk7zjjr7r6lv5yqh7ip@tt6ti5afh7tp>
+To: Alexey Dobriyan <adobriyan@gmail.com>
+Cc: linux-fsdevel@vger.kernel.org, jack@suse.cz, viro@zeniv.linux.org.uk
+In-Reply-To: <20261127183418.441040-1-adobriyan@gmail.com>
+References: <20261127183418.441040-1-adobriyan@gmail.com>
+Subject: Re: [PATCH 1/1] vfs: delete fasync_struct.magic
+Message-Id: <20261202-umgarnen-festwagen-melodie-41a9fddf13ab@brauner>
+Date: Wed, 02 Dec 2026 09:55:39 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -64,12 +57,28 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <dm257r2kyljya5gvan334iievzvfdh5pk7zjjr7r6lv5yqh7ip@tt6ti5afh7tp>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-04696
 
-On Tue, Dec 01, 2026 at 03:21:44PM +0100, Jan Kara wrote:
-> Can you please pick up this series? Only drop patch 13/13 because that does
-> more harm than good but otherwise this looks ready to go... Thanks!
+On Fri, 27 Nov 2026 21:34:15 +0300, Alexey Dobriyan wrote:
+> Memory corruptions are supposed to be found by KASAN these days.
 
-Done.
+Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.misc branch should appear in linux-next soon.
+
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
+
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.misc
+
+[1/1] vfs: delete fasync_struct.magic
+      https://git.kernel.org/vfs/vfs/c/43fa4055c068
+
