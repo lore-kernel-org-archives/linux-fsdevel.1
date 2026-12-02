@@ -1,49 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202453;
-	b=csfMM5NW/cd0J/qgcydq8vnkUFAeXxmVoEISHphEIvKA2C5Q7Wi4TyKD2T+Yppl/DQ66
-	 eDUQ415TyyxL1/gEkNYMswLMoRC2e30jYSUUkQouoEBXv1BLQl+rRTFWdVOM+wh3YRPGH
-	 8xMgORzVb49s9kqSBQ8Ywe329IpyXeu69ITt4fsWbiNsR99px0TxXtNOvHTQu16NiPU1x
-	 Gm1YJPUGqKyoR0JyUuDXyea1H7GTOi1Uo7OZxyqDatkaaUxNSgiOLYjYZbriceWh8Bqd5
-	 HalMurs+Ek5JcCA9mOKZyahZRoGIWpD+ycGRsQkfE2DTSS3f5OXSic/DIR7WAM4kA8Q==
+	t=1796202605;
+	b=pkNqpusq4dt3NoY5n/ky1Av+LXRQdDNdUn6xz9nZ9MgUw6YmOjejF64kJtSRvpLy2A9a
+	 lFo31lzuN5rdyKC1yfrb5pCRYG1iK3Vnzro6lr/0wE97A25YszuEt6YUvHaoeLBgUlVDK
+	 t+oj1pjh3mAeBLoxQayjGPqjVhdw1z0cfJRabDqC6ya6toMW8Jcgc/4GFkyupThxtLnkk
+	 ThLy8h7/tmAiQfKiyMOaL5/AbFBRof7KWX/cK14kX3TquVUy5uyR0imXssMH+UZkDEM1H
+	 lj61507/erVradpdcd6qBuNrhcSFMLnmiD5/kqFXq3PtBnogNDtJgkt6ITZiFXiHkqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202453;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=YLPqfHoO21lJVpZDLFi0Da6jQzesoK5I1oDo94TZDok=;
-	b=XsoooayTMCDDZKEkc+MBS1S6hQRFu6UUGgCMe6aY76308ALMxVfoTzVyOU1baetJoSOL
-	 UAmRvhzSOd0qZcThY0pIZrqW9uyhHBhiHUdaI29NhcXVH0VqvKL/lztHssBjeUIaunvnj
-	 7x9dCvgxh8eFH59/8Di2jH9EY304wpoEGuVNoEt7Lk46hEsHXmSw79DyCYnP+k+PQgypu
-	 hZYxKGB0wjf3mv88NW9ubWOnaoAs37911ddqJ+b88/8LOSMZ3nR2ChtYSXuyt1kqdrKAf
-	 qZhS2uEaezyP2UaxKTqGwCuhx0Vhu27Tc8E3X1vhXc89u+GRi43GXsTx5QoSNCJREJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202605;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=oz9p4VCIJWcEUPsZjj8g8XVO/iLHfTT3r95oNn2rZrI=;
+	b=RfLLpUIpZ7WRiWInOFQF1tpuW4uCFjs+qQl2/xXlQX587B2SDDk/tEF4ffxUQSW1iQFd
+	 Zr/8Bha9vtGVpgBYSiVnZ+Src+a59ZXk5xxGYveHhR9vd2/7VU5jrXXENPoA3nNrz7nQA
+	 2uykYVqhiziPHzS7y0RjRdmHopUp8voxSo2OdtWxrI7UpNtwJ9qY1eUh52OpIeRPOodTj
+	 SqDHI2jbvCXt/iC6QJ2zk1U0LYmKYzSULtwgnzlcTrTgcFNChvSZ2Vktsq37+n9LyCDaP
+	 E59xdlcOP42aUQ2ccQSsw15x3UneDdCftzL/dDdLzMDMlZwWzZiV1eRhGGTjUbpYQQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="c6/d+xjf";
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="E4n/bxXx";
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 656C6606A322;
-	Wed,  2 Dec 2026 09:07:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 656C6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6D4606A31A
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 09:10:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF6D4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=c6/d+xjf
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796202450; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=YLPqfHoO21lJVpZDLFi0Da6jQzesoK5I1oDo94TZDok=;
-	b=c6/d+xjfTqiVh8Er7N1JLFKJFOAAhv2ZO6cIa/N2EZYX51EcOkq9ZssfqdoPO7PolsnglZbmjF07jaLhnSer/LP/zldrn+mQA4lqQNqPbi8xXr+CTOm67mnUjGlm+LV6Ms4CrLeukwGMpV9M4pFkUcAnNQcxNMnvbI4J/fy5/90=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XG8ycE9_1796202441;
-Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG8ycE9_1796202441 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 17:07:24 +0800
-Message-ID: <b802190f-17eb-48bc-a8b9-9dd2be984546@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 17:07:20 +0800
+	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=E4n/bxXx
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5127c7abd5so1951464266b.3
+        for <linux-fsdevel@vger.kernel.org>; Wed, 02 Dec 2026 01:10:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796202603; x=1796807403; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=oz9p4VCIJWcEUPsZjj8g8XVO/iLHfTT3r95oNn2rZrI=;
+        b=E4n/bxXxMFqwHT5S8Rv3A3LuzgEeS4Vp/IHDB1KCYKYa2iawQzcO0+yIyKotWo/gFa
+         Es6Zz9iA4ig697W1d5u518XeJ+AvWW4yjd5U1ggG/i3sHb5qAXkiIOEjFQTvcb1VYvdq
+         8jS0WWZWLQP6Dmlx4h4xH+fcdyWlo9C958X60ki1tvIxjdQBxsfBcEfzZNGfU7Uj0Lyi
+         7IN+/5CiNjTrmoIDcNenawGRhlOUFS21/ufnZhAG+UCnQCHyilP4LatQcjRC676wSO+n
+         dlD1zgjEL/WA6BLeMQxq87aGYG8f8blXgnjYacAphqLevg8o7DEpaBwJiiBCbP+CsjTk
+         Av8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796202603; x=1796807403;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oz9p4VCIJWcEUPsZjj8g8XVO/iLHfTT3r95oNn2rZrI=;
+        b=JyCleHcU2lfRH2lZIbbC+/D11+0oPyIEue+ePVMYfOwaXQAdmo+p00lDqeme6QMpqb
+         uHAfLpm3Z5nmWo94H2UGBw3PiDs8foQNTXSlzpGXFMLnRf4UyY2J+pvW9a3P+e11ABEV
+         FzZfG2yKscJv2jvrtRk08Fm/vVPCxLJDtPXngbH/GOvsEUyl4+PMc2Z6UoBDRYAg01Vz
+         /W9uM5KuYC3UoutbLrIKdNit4Giz0ZEeliEBQBf+8xwOPaybBiXDh78k461xyvC5FJbo
+         AjjSfaKJ85s1+DTGLGQoj4XslwmXJR2ij05rrgtGrYUk8a+thttFKMv0a9vUboxfYl0d
+         oatg==
+X-Forwarded-Encrypted: i=1; AL+hErGKTYsgVqIOZhtPPSjql0fvjkC/I6/6jDrfmbaRAmH5Cv9rt1pTHk7tbcu4KBHQGqpUZPSlPgRJK/1WkMEH@vger.kernel.org
+X-Gm-Message-State: APuU4Z9c+avX5LP2PkHXHNCrXKtMMPIfhJlq1dcbhIzF8ot4+Vk8Pu43
+	iC8J6yKwqddv67L6nXQe9zdx7a+KF39L3e6wrRqHkXdf2IOFNici5ADIfIy+l3f2Lcgx
+X-Gm-Gg: AZFdTZcAL+tPFH02Gauf6s17n3bdZ9to/4BiKgEHQ3QLxLNIH1kcdQbaj+nyk4c6Y+q
+	hoXd1s3xNBAMlywIm58CvLGLm0CJ8AfVYjKjvPf59QaUtPK+HkC8PM53c4+NHP2mvrs1i6OjD6Z
+	UJhavKl+wOXudBEbR6suWOlF/7Oz+chaqVKN2UqmEjNcKk2HbCc3NbPcN3Bbsex8ueNCmkmfpf9
+	TfXZ9STZvZ7cr6T3oj4rxyb4X6ceceCFSWS8EkmT6h1VgnHb5ARD7YuP6tPbYC7vCVQUJ+/+TiX
+	Op6/qKep9TJ1NF7Ewh4StPC8BnwwG0uTOU8jOS4Cp9toCnXi0YzRd4cBMj6nXVvauhmjhPfRjcz
+	fU0qDTlDbccDMF3MxGPi6BZeZ+Ms5eNoPe00aePqj9+SyPglVxPBcKdS2YIOz2fqJaSxNv99+JG
+	IJ21oXKOO6Mw6y8YDCWwCBFYykdCGycbUVrdQ55YSMuDMWaWVtyPj8WsTHUXBQ+Eiv6nC+pdlsE
+	arP2+Uhyr0gtfz2vSnL8BYd0leMPCkhH65jSYeyMEkKKt/zjCpWpBt3UfCQ1LSoJW3jj900TQVj
+	EFKrfpNaU5uJp06fbVLY7sEU/oKWFfdElYRJwqQTn//RpalXZd1s1j2deCWvH/c+RA==
+X-Received: by 2002:a17:906:6954:b0:c25:504a:1e25 with SMTP id a640c23a62f3a-c513a5ebc65mr2496612666b.13.1796202603083;
+        Wed, 02 Dec 2026 01:10:03 -0800 (PST)
+Received: from [10.0.0.233] (tmo-084-240.customers.d1-online.com. [80.187.84.240])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b01e242sm1286561966b.82.2026.12.02.01.10.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:10:02 -0800 (PST)
+Message-ID: <7a6173cc3cce42a100b202dfbc50587134ceafdb.camel@amutable.com>
+Subject: Re: [PATCH 0/4] namespaces: close two ways out of a chroot
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org
+Cc: Jann Horn <jannh@google.com>, Josef Bacik <josef@toxicpanda.com>, Serge
+ Hallyn <sergeh@kernel.org>, linux-kernel@vger.kernel.org, Alexander Viro
+ <viro@zeniv.linux.org.uk>,  Jan Kara <jack@suse.cz>,
+ stable@vger.kernel.org, Ozan =?UTF-8?Q?A=C4=9Fdepe?= "(NullSecurityX)"	
+ <agdepeozan@gmail.com>, Forest Huang <foresthuang3@gmail.com>
+Date: Wed, 02 Dec 2026 10:10:01 +0100
+In-Reply-To: <20261201-work-mount-empty_mntns_chroot-v1-0-070c96c234bc@kernel.org>
+References: 
+	<20261201-work-mount-empty_mntns_chroot-v1-0-070c96c234bc@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -53,91 +104,76 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/32] mm/khugepaged: check the VMA before walking page
- tables when collapsing
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+On Tue, 2026-12-01 at 13:37 +0100, Christian Brauner wrote:
+> CLONE_EMPTY_MNTNS lets a chrooted caller with only CAP_SYS_ADMIN
+> reset
+> its root to the empty root of a new mount namespace. That doesn't
+> make
+> any files reachable but afterwards the caller isn't chrooted anymore
+> and
+> can create user namespaces again. setns() requires CAP_SYS_CHROOT for
+> the same thing. So require it here as well if the caller is chrooted.
+>=20
+> Ozan pointed out that joining a user namespace never got the chroot
+> restriction that creating one has. A chrooted task without any
+> capabilities can setns() into a user namespace owned by its uid that
+> some unchrooted process created and chroot() its way out. That one is
+> a
+> lot older. Refuse it unless the caller has CAP_SYS_CHROOT in its
+> current
+> user namespace, i.e., unless it could chroot() its way out anyway.
+>=20
+> A task without CAP_SYS_CHROOT that setns()es into a user namespace
+> from
+> inside a chroot gets EPERM now. Creating one there already fails so I
+> don't expect anyone to rely on that.
+>=20
+> Both come with selftests.
+>=20
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
+LGTM
 
-On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
-> MADV_COLLAPSE and khugepaged can end up traversing page tables of a VMA
-> through find_pmd_or_thp_or_none() before verifying that the VMA is still
-> as expected.
-> 
-> Calling find_pmd_or_thp_or_none() on a mapping with PUDs
-> (hugetlb/dax/PFNMAP) is invalid, as it treats every present PUD entry as
-> a pointer to a PMD table.
-> 
-> Consequently, we can end up interpreting the memory mapped by a PUD leaf
-> as a PMD table.
-> 
-> Let's fix it by performing the thp_vma_allowable_order() check before
-> the page table walk.
-> 
-> Further, let's also make find_pmd_or_thp_or_none() harder to get wrong
-> by rejecting any pgd/p4d/pud leaves.
-> 
-> This has high urgency, as unprivileged users can trigger it, although
-> getting relevant PUD mappings (e.g., hugetlb) should be rather uncommon
-> in most setups.
-> 
-> Fixes: 58ac9a8993a1 ("mm/khugepaged: attempt to map file/shmem-backed pte-mapped THPs by pmds")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+
 > ---
-
-LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Christian Brauner (4):
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 user: don't let a chrooted task join a use=
+r namespace
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mount: don't let an empty mount namespace =
+undo a chroot
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 selftests/namespaces: test joining a user =
+namespace from a
+> chroot
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 selftests/filesystems: test empty mount na=
+mespaces from a
+> chroot
+>=20
+> =C2=A0fs/namespace.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 9 ++
+> =C2=A0kernel/user_namespace.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 9 ++
+> =C2=A0.../empty_mntns/clone3_empty_mntns_test.c=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 36 ++++++
+> =C2=A0.../filesystems/empty_mntns/empty_mntns.h=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 18 +++
+> =C2=A0.../filesystems/empty_mntns/empty_mntns_test.c=C2=A0=C2=A0=C2=A0=C2=
+=A0 |=C2=A0 85
+> ++++++++++++++
+> =C2=A0.../selftests/filesystems/failfs/failfs_test.c=C2=A0=C2=A0=C2=A0=C2=
+=A0 |=C2=A0 38 +++++++
+> =C2=A0tools/testing/selftests/namespaces/.gitignore=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 |=C2=A0=C2=A0 1 +
+> =C2=A0tools/testing/selftests/namespaces/Makefile=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 4 +-
+> =C2=A0.../selftests/namespaces/userns_chroot_test.c=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 | 124
+> +++++++++++++++++++++
+> =C2=A09 files changed, 323 insertions(+), 1 deletion(-)
+> ---
+> base-commit: a63f17c4cacafcc9ff8c88651b42cd62b936d729
+> change-id: 20261201-work-mount-empty_mntns_chroot-7372785b88f6
