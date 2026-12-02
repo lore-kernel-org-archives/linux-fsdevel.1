@@ -1,82 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.183
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231017;
-	b=I4MuELz6IB6GmP8jQ9+yCvu2bgZ+CM5f9C8kWc8Iid5KPAW/jhtEzRE41dNhKOyanaGL
-	 f+o3E6dUhB5sLX9E4IA0E1e7HiCyOdd6i5v5K9Il9vQukKR8Vbbk3P163Bau8mNY3qhvG
-	 W4Ybf3tFzlWCZot08Ui36YWSYQdNLRFzhd426VM0ve9Fe4dCbaxhtGlEy2ByoTYj2qD3r
-	 uPJLI3BJ5IzeBcsMSCvRA/fiIuggbxh803rtkkOsEPzOXjQ52BNGLrW8oBCUbxPPZdSYC
-	 3Bm1l9IgqG3VjIMJRvpcKwh/QdTD0yMPikwuc7CEFFOrWrQDSb5k9Delin//ni6tWSA==
+	t=1796232541;
+	b=ySdjGRTJSWXa/6qyuMrqOY32g0psJ3aYMV767q0Yncebit++tmrrnFDq2UKKkwZz9FjT
+	 dMUFlXOXvTAMRqEPXtgOvLEXWEP7unmLw+DZdv8ENVfr6uM9EFDNYmRvLgSdGXFrsMhzn
+	 ohJ5Aq300iXck4388sfnItbGTWexSWfu2ZxQEaqFM6pNOV6bbHybADB18SHEp9hWgHcBl
+	 RJmoNj77JAjD4NmLqtlT0QpLJqSDiUR+NB+xoiHU/euUoN5W4J0DymHWAgj63N64L89Ma
+	 w/Kp60hmEkZQJzt9Fv732sGcoIZpfhbwKW/ern4s7deEA/1Ho6/l8hoqXsr69L0itPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231017;
-	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
-	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:Cc:
-	 Message-ID:In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
-	bh=q2OPzO8ISsMoSxA8U+ay641iOljsU4BuVUIwGn+e5FE=;
-	b=1eSF15ouuouvZbXozeiIz1aQQ+JIZRHg7Waoy/YhydJwYggQCZep0JQ4iYzqjYRVbpyn
-	 fcN5xkMANyE5PVwwufIlmTDid6ELjKyMsBw5Fx2HyiarBhxUNWuEAlhmByVFh4tVnP0lb
-	 cw1kSa9bIjkwNvv7Omq5miK5kgx0VWA9lBCZWVAq3oc/dWaqNwGc7LFIbs1Z1C8j8cmlB
-	 JhtJyiBrwtX7UyDaj5zxD6sDnGh5hVm5wWXgU7314KcmdkvYuT7dchM7FrnzR2iUcKvpL
-	 7sjIF/nM8UaJPCV5EDQ9AjaoxFcN24pxaj708C/JWO/GmAvp24Z2xtxmqNdFcEBPuvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232541;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=yZSoTVHN/Pi1Ab+vqq+A8ChSxn9Jqwmgx3qN8Pp8pZM=;
+	b=GxqEY6rVtfO990i8t85CeFey35TVTG77JdDt7NkAvpjQfJHB4V84uz5FDULicZoyKNZb
+	 ujow5n7QbgUc6vssGc5P87q0fQz8ry22q0SwkN3e3i8EfzlOF3Ztku1B+ejbNMdc3UQKO
+	 +aPHywckUblnNAKUlP7/8VMSrb7G60XdOomq3bohX3Skec+nSK4LhWXmh0pkr/nnqx7o9
+	 1VWnq5GZ+xZSDH64PEy93rmuFR5qREqr0C1K7cvz71qpLlNxXQ4Pv4fDDpm4ZAuktqnbT
+	 yMzPD6jY+tT0nzvrMNNDMVCPOsfAUH4CNkM5HyVBft0KeS8kcIMC/qfbDnQh1qOEJGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xs4all.nl;
-	spf=pass smtp.mailfrom=xs4all.nl;
-	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=ZGiX43hi;
-	arc=none smtp.remote-ip=195.121.94.183
-Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.183])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lZe+Z9Qr;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C6C606A323
-	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 17:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65C6C606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9A90606A332
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 17:29:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9A90606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=ZGiX43hi
-X-KPN-MessageId: 4f2b0312-ee72-11f1-8e60-005056992ed3
-Received: from mta.kpnmail.nl (unknown [10.31.161.188])
-	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
-	id 4f2b0312-ee72-11f1-8e60-005056992ed3;
-	Wed, 02 Dec 2026 18:03:35 +0100 (CET)
-Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.189])
-	by mta.kpnmail.nl (Halon) with ESMTP
-	id 4f282385-ee72-11f1-be6b-00505699693e;
-	Wed, 02 Dec 2026 18:03:34 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lZe+Z9Qr
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso135948015e9.1
+        for <linux-fsdevel@vger.kernel.org>; Wed, 02 Dec 2026 09:29:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xs4all.nl; s=xs4all01;
-	h=content-type:mime-version:subject:message-id:to:from:date;
-	bh=q2OPzO8ISsMoSxA8U+ay641iOljsU4BuVUIwGn+e5FE=;
-	b=ZGiX43hitW2CyKxqaXyxArft45vHpwseBdneFKlmQM+63/27HdNt5+EPEbP7Q1gcjyI5Ojec6RxsC
-	 +Nb+iDbnh3qoP7sLVNpXAdOQrONfyGAVU+wh702GOW2IG4tLc/8/k63EiHKGLtG7feuHm19XyYuoAh
-	 uW+fpNdcNw/HlIzAbX7xcPcfBB2mbXSQGJiu7tdyxeNxJNtl3nWe2FFMTVTobQjoShgDDdpFjvuWrI
-	 JGLpTePQ1dk92jQn/1lwacTTS8ZI1GuGALMJeszIxu5kK0Cilr6vqTrCCMMahSO7HIPExsEDyqAD52
-	 eTSl0OwLe9hvLJAvI6Pfuu2OnPYF9kQ==
-X-KPN-MID: 33|oUV/0m7qFyiWMzNwLo1rePSGrtw8+FGII8N66wTAaYGpYUN/z4JC3HV7MbxKS5b
- zrKLNyS4/kqGmY2MVHuiTfYRq7Yob7jibcugVNDR9PHk=
-X-CMASSUN: 33|JYO6xXhAGTiR8/x8jrL09jflktZTF3JzzutVspamYmKv/QGvEGnozAsAoYERueb
- 5e1rG//kz4cRwC04kZIlTlA==
-X-KPN-VerifiedSender: Yes
-Received: from cpxoxapps-mh07 (cpxoxapps-mh07.personalcloud.so.kpn.org [10.128.135.213])
-	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
-	id 4f1de1c2-ee72-11f1-acfd-00505699eff2;
-	Wed, 02 Dec 2026 18:03:34 +0100 (CET)
-Date: Wed, 2 Dec 2026 18:03:34 +0100 (CET)
-From: Jori Koolstra <jkoolstra@xs4all.nl>
-To: Shakeel Butt <shakeel.butt@linux.dev>,
-	Christian Brauner <brauner@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Tejun Heo <tj@kernel.org>, Ian Kent <raven@themaw.net>,
-	"T . J . Mercier" <tjmercier@google.com>,
-	Meta kernel team <kernel-team@meta.com>,
-	linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Message-ID: <143496383.3598462.1796231014619@kpc.webmail.kpnmail.nl>
-In-Reply-To: <20261118220154.2965621-5-shakeel.butt@linux.dev>
-References: <20261118220154.2965621-1-shakeel.butt@linux.dev>
- <20261118220154.2965621-5-shakeel.butt@linux.dev>
-Subject: Re: [PATCH 4/6] kernfs: don't take kernfs_iattr_rwsem to publish
- KERNFS_REMOVING
+        d=gmail.com; s=20260707; t=1796232539; x=1796837339; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yZSoTVHN/Pi1Ab+vqq+A8ChSxn9Jqwmgx3qN8Pp8pZM=;
+        b=lZe+Z9QrfWMHDz2WR08hVnH7JqNFQBSaVWmKMhfJhsKIklw8TzYpI0MNSM52p2OkGr
+         vjUgqybW9YTWiNtb1+K3F1002QiZuNRUrWv/wxwg+0t9D7ojQSgvHrZh8Cz/OVPu6mNf
+         QPFM0YhEuHljGo3GOjOKGlTn/r66k61qFDzm75mDOZEUy5MX8xbHxHM71NEpBbM6jbv8
+         Vn73VUrG4mh0khOSqTSFyArRDrrncN8vPBJRqV5w53eB2ME0dL/xUbDlyMpDyLdGajcS
+         FBNUghLtxXCIgyPBlSFzPBsqmLpBZyyxl2HuZrrM6+H715WH3OP6M6RS02YJE52LMH2h
+         jZXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796232539; x=1796837339;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yZSoTVHN/Pi1Ab+vqq+A8ChSxn9Jqwmgx3qN8Pp8pZM=;
+        b=uJSbZznOtG2oVrNPmsrpLduip1HDLGqbsNr/2kWOIHSMCAwiS0YRS11EfVFjW8C+jr
+         kOZ467Xp+3eNDZDAEcd9KT28o49hQBzeg9qHEvuQowxWoUNCzbV2a686I8y5MUNY5EeR
+         2wwZGGXDklCjlNLSbflp/NKEbHJuSaCGaSegT9V7heLnKeU0n8l6kgdFJBjboHoCZwlT
+         2Zv33q2ZQsYyIQrikGZZYslC3kaH+1J+fi7lk2ihSdfW+3hsUbTDo0M5us5znmfsK3zo
+         XPPLsQSB7HJqR/eAiMWtlCKKTw4FZ/B3ji1Ulg1Jerz0NOl9CKHez0SfXKrxVzJ4U051
+         yZAg==
+X-Forwarded-Encrypted: i=1; AL+hErGhursZpo5ciKooGlvjdKEl3PtKFnXfr5RHf8KLIWxMIDv9VoRpZIh0I0bTg+XL7vIiHoixn146f6Nzw1S3@vger.kernel.org
+X-Gm-Message-State: APuU4Z+CEFZx3NifkhL/OuMhwtjcqPx+S6RX0ePNt2UPS3aKmTqjYusS
+	BL0iodVTPM+O221PsQZpkaOJGPpCdGv5I1uNojDHbN/UfjjR6puZeFgC
+X-Gm-Gg: AZFdTZdjcyEtBEN+t3EjdlgjmHRqYM35xMdRrAuLE2YZv/sfUOSsfoMjZcWhlbDYuPU
+	lAhwcTDdMDlPurDWlW7FfTsSHmJ28Fov/8JUjxtaXo5EoNjvuWN3PNyoNlRNM1Bpo9kdgO4OxWE
+	csFFg9hc86aOiLgA6VccmIEDBsQBzOVE01jilR30E+FgUi0cnf/83gknA4bp2lj4s5IyqjPvnax
+	ITjaD4r/ioWhynMPX9jQCm8dM8FXXyWbAT/ix2k0hRWy9qax129JmJPiDr6BqfToMjUSCLeJFLg
+	UyZLOOfYXYH5EKws8ECVTOZiuIKkMBBGLFHPQKTNk7PARqBpOvisAtVpj22YJGPprKGyjBqMEmy
+	R8YqSvXJeC3lJSLR1+m1Nk5ZAU/SbMjmfApKBrx29PKoduiSSKIRsu9yDy2kXL7OR23AjQVNMjG
+	sEMmV9RhskWahfNV4/oXxaPCYR1mE684P8d96+qhcd76pKP+nfZzYwfGPUrtuwhTW1q0RBWl82Z
+	RswCu/ePazvikuR9u7tUkT37wBCD61Uth9unnqGWfqbNc06XyncXJmwkifrC1OJiXva4BhIg3Qt
+	+Utx4DzDhqQQkBE20MBUeu4KjZatIJTPnP5FL7uRoyTQ/W2H50fxX4LXn8wqhW0W
+X-Received: by 2002:a05:600c:1389:b0:4bb:6519:477e with SMTP id 5b1f17b1804b1-4bb88813b35mr834255755e9.17.1796232538885;
+        Wed, 02 Dec 2026 09:28:58 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a30absm1882605e9.10.2026.12.02.09.28.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 09:28:58 -0800 (PST)
+Date: Wed, 2 Dec 2026 17:28:52 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: James Houghton <jthoughton@google.com>, Andrew Morton
+ <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Arnd
+ Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo
+ Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, Jens
+ Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>, Thomas
+ Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+ <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert
+ Ou <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh
+ Nguyen <dinguyen@kernel.org>, Simon Schuster
+ <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard
+ Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, Peter
+ Zijlstra <peterz@infradead.org>, Arnaldo Carvalho de Melo
+ <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, linux-mm@kvack.org, linux-arch@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+ kvm@vger.kernel.org, io-uring@vger.kernel.org
+Subject: Re: [PATCH v2 07/12] tracing: Don't read user memory without an mm
+Message-ID: <20261202172852.4b1c5227@pumpkin>
+In-Reply-To: <20261202083259.6a20484c@gandalf.local.home>
+References: <20261202023920.595207-1-jthoughton@google.com>
+	<20261202023920.595207-8-jthoughton@google.com>
+	<20261202083259.6a20484c@gandalf.local.home>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -86,86 +124,62 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
 
+On Wed, 2 Dec 2026 08:32:59 -0500
+Steven Rostedt <rostedt@goodmis.org> wrote:
 
-> Op 18-11-2026 23:01 CET schreef Shakeel Butt <shakeel.butt@linux.dev>:
+> On Wed,  2 Dec 2026 02:39:14 +0000
+> James Houghton <jthoughton@google.com> wrote:
 > 
->  
-> __kernfs_remove() takes kernfs_iattr_rwsem for writing while it marks
-> a subtree KERNFS_REMOVING, inside kernfs_rwsem.  Commit 507d8ce13f5b
-> ("kernfs: Don't set_nlink for directories being removed") added it so
-> that a refresh would not set the i_nlink of a directory whose removal
-> has started.  The refresh no longer sets i_nlink, so the lock is not
-> needed.
+> >  #ifdef CONFIG_ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
+> > -		if ((unsigned long)str_val < TASK_SIZE)
+> > -			ret = strncpy_from_user_nofault(str_field, (const void __user *)str_val, STR_VAR_LEN_MAX);
+> > -		else
+> > +		if ((unsigned long)str_val < TASK_SIZE) {
+> > +			/*
+> > +			 * Synthetic events may fire in any context, including
+> > +			 * kernel threads, which have no user memory to read.
+> > +			 */
+> > +			if (unlikely(!current->mm))
+> > +				ret = -EFAULT;
+> > +			else
+> > +				ret = strncpy_from_user_nofault(str_field,
+> > +						(const void __user *)str_val,
+> > +						STR_VAR_LEN_MAX);
+> > +		} else
+> >  #endif  
 > 
-> The flag is only set here, under kernfs_rwsem.  Inode setup reads it
-> under kernfs_rwsem.  getattr reads it without and reports the old link
-> count or 0, either of which is right for a stat() racing the removal.
+> Instead of adding all these crazy checks, and then we need to play
+> whack-a-mole when we add a new one that triggers the warning, can't you add
+> a helper function for this?
 > 
-> Drop the lock, mark the store and the load, and read the flags once in
-> kernfs_dir_nlink(), as the type bits share the word.
+> 	strncpy_from_user_trace_nofault()?
 > 
-> kernfs_iattr_rwsem write acquisitions (lock_stat), before -> after:
+> Where it can be used by places that do not care if there's an current->mm or not.
 > 
->   5 dummy netdevs created and removed     1110 ->  740
->   100 cgroup mkdirs and 100 rmdirs        4500 -> 3000
-> 
-> Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
-> ---
->  fs/kernfs/dir.c   | 10 ++++++----
->  fs/kernfs/inode.c |  7 +++++--
->  2 files changed, 11 insertions(+), 6 deletions(-)
-> 
-> diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
-> index ef23eac684c6..890aca5d8d70 100644
-> --- a/fs/kernfs/dir.c
-> +++ b/fs/kernfs/dir.c
-> @@ -1604,15 +1604,17 @@ static void __kernfs_remove(struct kernfs_node *kn)
->  
->  	pr_debug("kernfs %s: removing\n", kernfs_rcu_name(kn));
->  
-> -	/* prevent new usage by marking all nodes removing and deactivating */
-> -	down_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
-> +	/*
-> +	 * Prevent new usage by marking all nodes removing and deactivating.
-> +	 * KERNFS_REMOVING is only set here, under kernfs_rwsem.
-> +	 * kernfs_dir_nlink() reads it without that lock.
-> +	 */
->  	pos = NULL;
->  	while ((pos = kernfs_next_descendant_post(pos, kn))) {
-> -		pos->flags |= KERNFS_REMOVING;
-> +		WRITE_ONCE(pos->flags, pos->flags | KERNFS_REMOVING);
->  		if (kernfs_active(pos))
->  			atomic_add(KN_DEACTIVATED_BIAS, &pos->active);
->  	}
-> -	up_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
->  
->  	/* deactivate and unlink the subtree node-by-node */
->  	do {
-> diff --git a/fs/kernfs/inode.c b/fs/kernfs/inode.c
-> index 2f463c0354a5..ca234f69882b 100644
-> --- a/fs/kernfs/inode.c
-> +++ b/fs/kernfs/inode.c
-> @@ -165,9 +165,12 @@ static inline void set_inode_attr(struct inode *inode,
->   */
->  static bool kernfs_dir_nlink(struct kernfs_node *kn, unsigned int *nlink)
->  {
-> -	if (kernfs_type(kn) != KERNFS_DIR)
-> +	/* KERNFS_REMOVING can be set concurrently; read the flags once. */
-> +	unsigned short flags = READ_ONCE(kn->flags);
-> +
-> +	if ((flags & KERNFS_TYPE_MASK) != KERNFS_DIR)
->  		return false;
-> -	*nlink = (kn->flags & KERNFS_REMOVING) ? 0 :
-> +	*nlink = (flags & KERNFS_REMOVING) ? 0 :
->  		 READ_ONCE(kn->dir.subdirs) + 2;
->  	return true;
->  }
-> -- 
-> 2.53.1-Meta
+> If you are reading user space for tracing purposes, it may be done from a
+> kernel thread too, and that's not a bug. It should simply return -EFAULT.
 
-Reviewed-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
+Is there anywhere where it is valid to call strncpy_from_user_nofault()
+when current->mm is NULL?
+So the check could be moved inside.
+Unlike access_ok() (and friends) this is a slow function and no one will
+notice the extra check.
+
+Thinks more...
+
+I'd also have thought that kernel threads won't have anything mapped for
+user addresses, so the access will fault, the fault handler will see the
+flag that 'nofault' sets (or itself check current->mm) and return -EFAULT
+instead of trying to fault-in the missing page.
+So the extra check only affects threads that have mapped user addresses but
+don't have current->mm.
+
+David
+
+> 
+> -- Steve
+> 
+
