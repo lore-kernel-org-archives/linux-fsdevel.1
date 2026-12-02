@@ -1,107 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213901;
-	b=H+nhx1wGJyHjAI0dvkjpztsJfrqx2NnQJ3gqWpOQC2BQAz4IRPuzXJNw3oxsjbXb8663
-	 7H7pOcUR9za4D9XrdO2VhQ43jokVg7eVOuqVjC3CVN4ebJDChiEAeJYaeYKdMXff8ALgP
-	 fBpTqEuA88H4ZrHdCVuNQ7PRFdpvpn8gWRjLODszGZ0wcoo5LrvUxLwEP836XcgzYKOf8
-	 IVhRkdF1BH9txgXhnMI7bvGQsrOkZzPn2SXPlM4prgPSJxgVdRJN4ayW/nnYzFXo9gsh0
-	 onTNlE9xXO+7y1EZ7IETcI4n+UU9F51aOsbvXbwExrL2ZSyCdsfCiymR4JEtEOf7pxQ==
+	t=1796213990;
+	b=XB1E/8HVs+nAEK/J/RgnUBnFcFaswI3S3k9cdZlcSF5vzBFwkt84YmG9yUE8ZaxHs8ph
+	 LSZT8UoyD5C4BXetiZBRSpl7zG05nLD80C4ldU9FACC+rBc/1Ztky9mLqxqv7E0n7nD2I
+	 fZp3ahQcRzQF99l1Nb061yHyhYyiQ3GDssfPt68aGxNqgsTLrGtOt07g+hIBs1WrAj12b
+	 chOq75E7z1EONFCafXiJ0m+D5etF+T0cCC26PFXe753Lz0XpjZmW8qNpAwEgJm9b8ZOTW
+	 roDytvRAcM36NvH3oX91Dv2/RRAoC/UOcU/5M7gieuAeiAXcN4QEEVbm3RG+U/5a5Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213901;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
-	bh=++8RBlYoUGgRiZLgiT0pwBYL0NHWCSJxvA5hJ+aW2a0=;
-	b=VmePUn65I1dnWJS0xctl8+MEyqprcKT6su/8ZN5ougEDOHdXfN6nncq4JcTWmru0yVn4
-	 /iUVh+dzvCPZPlEnGjGXaYI7jIL131drvt0v6X6ajFasrvXo9qi79Sgukj9gxQIZvqZ4Z
-	 r4jDX6P7872qqQLkY1hlYZ0fpVkYcSH9/Q2wvZlkSW7mykWoBKL9EWG1ZTUluYSIYcPfF
-	 m3Xo3YMqTZ0ziDMIoFzKXq+7WfDYex3aVDYhTXtI41a/GTAQn2NtKZwKedkP/PvHyx1kK
-	 3NiE5vxAQZp5BRnRpxDofybmtlIpm6vzW9TN6ksQNNTIHu7m8xQI0bmy7Z6oBCCAI7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213990;
+	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:
+	 X-Original-From:From:Message-Id:Mime-Version:X-Lms-Return-Path:Date:
+	 Content-Type:Subject:X-Mailer:To:Cc;
+	bh=A+k33/aMFtv6sRjhV502X3VSBha/90Rgn3tjcDoZD+U=;
+	b=0zD3v5bZ3+5pWzEwrjKUDwEn6M0qPClVTPclWSv4C4kK9YCIRfeTin5p0p4DrjPSw7V6
+	 S8IPEX5XsfV2o4GQkFRD7ZLzCQguFLQwKBNN8hOCg5KAJIR14LL6YNMrZyE+CgVBGSjw0
+	 tMo59rLfyb6LnHlrHtjj2NgwcxkvfZHfRarP+oorm4rrshyMyJB6Vl8DgU6sTTQWA/yr2
+	 zPZ6thGg3btGW8WmGFood928FLJ04PAaiZsJgcgzRESu4VsE7b6OaCXfRoJ7DCy5IR84Y
+	 qaxRwghctnFKRoCmY6IwTFjwjYlDwfd4avJ7d4r/xXZ03PQF8p1VEUd/0H3WWV6HazA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=aU1E9LS5;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Whg34qVw;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=aU1E9LS5;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Whg34qVw;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=kisghYQh;
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 365C9606A335;
-	Wed,  2 Dec 2026 12:18:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 365C9606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A484E606A32E
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 12:19:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A484E606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=aU1E9LS5;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Whg34qVw;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=aU1E9LS5;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Whg34qVw
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 033822212F;
-	Wed,  2 Dec 2026 12:18:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796213899; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=++8RBlYoUGgRiZLgiT0pwBYL0NHWCSJxvA5hJ+aW2a0=;
-	b=aU1E9LS5Lsmf2LeSOpnM5CLjm+6ogfL79eJs+RPx6UcGebZxNosCyxv5GIp1E9rZOv0Mjk
-	3dvAQshFAagmsXeDI5P2DaVSjc4J+KHYyZlqpXtk07eUvD934cjIuLUukRRw98qZZMMDdO
-	ifmI70gU3305bu+BTJ/4BxDW6taue0k=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796213899;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=++8RBlYoUGgRiZLgiT0pwBYL0NHWCSJxvA5hJ+aW2a0=;
-	b=Whg34qVwULtlaxlJSVY/JPj1W1hmNiIIOlfNffUeUbr2PkDseMBswNZ/dw/miAEU7rPyyG
-	dzS02enZ/8Jh2LCQ==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=aU1E9LS5;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=Whg34qVw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796213899; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=++8RBlYoUGgRiZLgiT0pwBYL0NHWCSJxvA5hJ+aW2a0=;
-	b=aU1E9LS5Lsmf2LeSOpnM5CLjm+6ogfL79eJs+RPx6UcGebZxNosCyxv5GIp1E9rZOv0Mjk
-	3dvAQshFAagmsXeDI5P2DaVSjc4J+KHYyZlqpXtk07eUvD934cjIuLUukRRw98qZZMMDdO
-	ifmI70gU3305bu+BTJ/4BxDW6taue0k=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796213899;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=++8RBlYoUGgRiZLgiT0pwBYL0NHWCSJxvA5hJ+aW2a0=;
-	b=Whg34qVwULtlaxlJSVY/JPj1W1hmNiIIOlfNffUeUbr2PkDseMBswNZ/dw/miAEU7rPyyG
-	dzS02enZ/8Jh2LCQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CED4D1348F;
-	Wed,  2 Dec 2026 12:18:18 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id IimSKooMEGvuWgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 02 Dec 2026 12:18:18 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 5A77E8D37B; Wed, 02 Dec 2026 13:18:18 +0100 (CET)
-Date: Wed, 2 Dec 2026 13:18:18 +0100
-From: Jan Kara <jack@suse.cz>
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: Jan Kara <jack@suse.cz>, Eric Sandeen <sandeen@redhat.com>, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] udf: parse umask, mode and dmode as octal again
-Message-ID: <hwr44oqdt2v45occbf4sypx5srux3lr3gyvmzpnv5pwl3nuads@zsg2rjkjum6r>
-References: <20261202002227.71885-1-evanfengff@gmail.com>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=kisghYQh
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796213977; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=A+k33/aMFtv6sRjhV502X3VSBha/90Rgn3tjcDoZD+U=;
+ b=kisghYQhEHnI6E3zDKWQNUOevK1PZAd5SN31itlHV9n3Mb7aqZwVDJ3emLrNcphXT58GgP
+ ZzdYyrM8D3cVw00RS06uw8WS/4EDcEcpTPlYVMQPaMD4MKNzXKhK7D3vkEoDGIcandpoRI
+ +kBl67BISVQzmJK5jESWNAmpRYhXe8gsSfI7ytERaH4VkHxt46i7UAJog0MFM98mjIOvKn
+ vr+sraEcYfHwF5MEEz+pIdMbsW/aqxD5aKRQ2S96aG7/sC3hQ3NJM0xUJJXul+8NFy3sO5
+ PwEy7m010eTDBeCopuh7iobnQZbdrV15oyjp9b2SV2gJvnDm5e3FohaMWvQlyw==
+Content-Transfer-Encoding: 7bit
+X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
+From: "Fengnan Chang" <changfengnan@bytedance.com>
+Message-Id: <20261202121922.1633960-1-changfengnan@bytedance.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -110,108 +55,203 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202002227.71885-1-evanfengff@gmail.com>
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	ARC_NA(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,suse.cz:dkim,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -13.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 033822212F
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b100cd7+dcc60a+vger.kernel.org+changfengnan@bytedance.com>
+Date: Wed,  2 Dec 2026 12:19:22 +0000
+Content-Type: text/plain; charset=UTF-8
+Subject: [PATCH v2] iomap: only poll direct I/O that is a single bio
+X-Mailer: git-send-email 2.39.5
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Christoph Hellwig" <hch@lst.de>, "Darrick J . Wong" <djwong@kernel.org>, 
+	"Ming Lei" <ming.lei@redhat.com>, "Jens Axboe" <axboe@kernel.dk>, 
+	"John Garry" <john.garry@linux.dev>, <linux-xfs@vger.kernel.org>, 
+	<linux-fsdevel@vger.kernel.org>, <linux-ext4@vger.kernel.org>, 
+	"Fengnan Chang" <changfengnan@bytedance.com>
 
-On Tue 01-12-26 16:22:27, Yifan Feng wrote:
-> Before the conversion to the new mount API these three options were
-> parsed with match_octal().  Now they are fsparam_u32, which takes a
-> number without a leading zero as decimal.  So mode=644,dmode=755 gives
-> files the permissions 0204 and directories 0363.
-> 
-> udf_show_options() prints the values in octal without a leading zero,
-> so they are also read back as other values.  mount(8) passes the
-> options of /proc/mounts again when it is given the mount point only,
-> and every such remount changes the permissions:
-> 
->   # mount -o umask=022 /dev/vda /mnt
->   # findmnt -no OPTIONS /mnt
->   rw,relatime,umask=22,iocharset=utf8
->   # mount -o remount,noatime /mnt
->   # findmnt -no OPTIONS /mnt
->   rw,noatime,umask=26,iocharset=utf8
-> 
-> Use fsparam_u32oct for the three options.
-> 
-> Fixes: c4e89cc674ac ("udf: convert to new mount API")
-> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+An io_uring IOPOLL ring sets IOCB_HIPRI, and iomap marks a bio
+REQ_POLLED and stores it in iocb->private. A polled bio raises no
+interrupt, and the caller can only poll it after __iomap_dio_rw()
+returns. If __iomap_dio_rw() instead waits for the dio itself, nothing
+polls the bio and the I/O stalls until the request times out. NVMe then
+reaps the completion from its timeout handler, after 30 seconds by
+default.
 
-Thanks! I've added the patch to my tree.
+__iomap_dio_rw() already does not poll sync kiocbs, and a mapping that
+needs completion work clears IOCB_HIPRI. But it can still wait for a
+dio that has a polled bio:
 
-								Honza
+- IOMAP_DIO_FORCE_WAIT: for example, an XFS unaligned write ending at
+  or past i_size (such as 512 bytes at offset 7680 of an 8 KiB file,
+  which needs neither completion work nor tail zeroing), or an ext4
+  unaligned write over a written block followed by an unwritten block.
+  The first bio is submitted as polled before the dio waits for it.
 
-> ---
-> Tested in QEMU with mount(8) from util-linux 2.38.1. umask=8 and mode=0x1a4 are rejected again, as before the conversion. The checkpatch warnings are the existing style of the table.
-> Found and written with the help of an AI coding assistant.
-> 
->  fs/udf/super.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
-> 
-> diff --git a/fs/udf/super.c b/fs/udf/super.c
-> index a81a8509524a..5a07271b9745 100644
-> --- a/fs/udf/super.c
-> +++ b/fs/udf/super.c
-> @@ -502,7 +502,7 @@ static const struct fs_parameter_spec udf_param_spec[] = {
->  	fsparam_flag	("longad",		Opt_longad),
->  	fsparam_string	("gid",			Opt_gid),
->  	fsparam_string	("uid",			Opt_uid),
-> -	fsparam_u32	("umask",		Opt_umask),
-> +	fsparam_u32oct	("umask",		Opt_umask),
->  	fsparam_u32	("session",		Opt_session),
->  	fsparam_u32	("lastblock",		Opt_lastblock),
->  	fsparam_u32	("anchor",		Opt_anchor),
-> @@ -512,8 +512,8 @@ static const struct fs_parameter_spec udf_param_spec[] = {
->  	fsparam_u32	("rootdir",		Opt_rootdir),
->  	fsparam_flag	("utf8",		Opt_utf8),
->  	fsparam_string	("iocharset",		Opt_iocharset),
-> -	fsparam_u32	("mode",		Opt_fmode),
-> -	fsparam_u32	("dmode",		Opt_dmode),
-> +	fsparam_u32oct	("mode",		Opt_fmode),
-> +	fsparam_u32oct	("dmode",		Opt_dmode),
->  	{}
->   };
->  
-> 
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> -- 
-> 2.39.3 (Apple Git-146)
-> 
+- A short I/O that sets wait_for_completion after submission: -EFAULT
+  with IOMAP_DIO_PARTIAL (gfs2) and -ENOTBLK (gfs2 and f2fs direct
+  writes to a hole). The bio for the first mapping may already be
+  polled.
+
+In addition, a non-extending sub-block write ending at an unaligned
+i_size does not set IOMAP_DIO_COMP_WORK, so iomap_dio_bio_iter()
+submits a second tail-zeroing bio via iomap_dio_zero() after the data
+bio. Clearing IOCB_HIPRI before the loop in that case keeps the rule
+simple and strict: a polled dio never submits more than one bio.
+
+Move the single-bio polling check into iomap_dio_bio_iter_one(), keeping
+iomap_dio_zero() out of the polling path completely: only poll a bio
+that starts at iocb->ki_pos and carries all of iter->len, and only if
+!dio->wait_for_completion. Once that bio is submitted the iteration is
+done, so nothing can make __iomap_dio_rw() wait for it. Clear
+IOCB_HIPRI in iomap_dio_bio_iter() when a sub-block write at or beyond
+i_size will emit a tail-zeroing bio, initialize dio->wait_for_completion
+up front, and drop the now-redundant IOCB_HIPRI clears.
+
+Normal single-bio I/Os remain polled. Multi-mapping I/Os (such as
+fragmented files or reads whose initial mapped extent is followed by a
+hole or unmapped space past EOF) are no longer partially polled.
+
+Reproduced with io_uring IOPOLL on null_blk with poll queues and on
+NVMe:
+- XFS: a 512-byte write at offset 7680 of an 8 KiB file
+  (IOMAP_DIO_FORCE_WAIT, single bio).
+- gfs2: an 8 KiB read of a file whose second block is a hole, into a
+  buffer whose second page is not faulted in (-EFAULT with
+  IOMAP_DIO_PARTIAL), and an 8 KiB write over a mapped block followed
+  by a hole (-ENOTBLK).
+- ext4: a 4 KiB write at offset 2 KiB over a written block followed by
+  an unwritten one (IOMAP_DIO_FORCE_WAIT), and a 512-byte overwrite at
+  offset 512 ending at an unaligned 1024-byte i_size (verified via
+  submit_bio kprobe that neither data nor tail-zeroing bio sets
+  REQ_POLLED).
+Each case completes in sub-millisecond latency without timeouts and
+reads back correctly. 4 KiB random read and write with io_uring IOPOLL
+on ext4 stay polled with unchanged IOPS, and xfstests (-g aio -g rw
+-g io_uring) shows no regressions on ext4, XFS, or gfs2.
+
+Fixes: 9650b453a3d4 ("block: ignore RWF_HIPRI hint for sync dio")
+Cc: stable@vger.kernel.org
+Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
+---
+v2:
+- Only poll a bio that starts at iocb->ki_pos and carries all of
+  iter->len (rather than iomap_length(iter)), instead of clearing
+  IOCB_HIPRI up front for IOMAP_DIO_FORCE_WAIT. This also covers the
+  -EFAULT (IOMAP_DIO_PARTIAL) and -ENOTBLK cases Christian pointed out,
+  where wait_for_completion is set after the iomap_iter() loop.
+- Move the polling check into iomap_dio_bio_iter_one() as Christoph
+  suggested so iomap_dio_zero() stays out of the polling path, while
+  leaving the REQ_ATOMIC check untouched as John noted so it does not
+  conflict with its pending removal.
+- Clear IOCB_HIPRI in iomap_dio_bio_iter() when a sub-block write at
+  or beyond i_size will submit a tail-zeroing bio (prompted by
+  sashiko-bot), so a polled dio strictly submits only one bio.
+- Drop the two now-redundant IOCB_HIPRI clears and initialize
+  dio->wait_for_completion up front.
+
+v1: https://lore.kernel.org/all/20261201034922.203226-1-changfengnan@bytedance.com/
+
+ fs/iomap/direct-io.c | 41 ++++++++++++++++++++---------------------
+ 1 file changed, 20 insertions(+), 21 deletions(-)
+
+diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+index f00b0841fdd08..7ea29eb1f070d 100644
+--- a/fs/iomap/direct-io.c
++++ b/fs/iomap/direct-io.c
+@@ -64,16 +64,8 @@ static struct bio *iomap_dio_alloc_bio(const struct iomap_iter *iter,
+ static void iomap_dio_submit_bio(const struct iomap_iter *iter,
+ 		struct iomap_dio *dio, struct bio *bio, loff_t pos)
+ {
+-	struct kiocb *iocb = dio->iocb;
+-
+ 	atomic_inc(&dio->ref);
+ 
+-	/* Sync dio can't be polled reliably */
+-	if ((iocb->ki_flags & IOCB_HIPRI) && !is_sync_kiocb(iocb)) {
+-		bio->bi_opf |= REQ_POLLED;
+-		WRITE_ONCE(iocb->private, bio);
+-	}
+-
+ 	if (dio->dops && dio->dops->submit_io) {
+ 		dio->dops->submit_io(iter, bio, pos);
+ 		return;
+@@ -342,6 +334,7 @@ static ssize_t iomap_dio_bio_iter_one(struct iomap_iter *iter,
+ 		struct iomap_dio *dio, loff_t pos, unsigned int alignment,
+ 		blk_opf_t op)
+ {
++	struct kiocb *iocb = dio->iocb;
+ 	unsigned int maxsize = iomap_max_bio_size(&iter->iomap);
+ 	unsigned int nr_vecs;
+ 	struct bio *bio;
+@@ -356,7 +349,7 @@ static ssize_t iomap_dio_bio_iter_one(struct iomap_iter *iter,
+ 	fscrypt_set_bio_crypt_ctx(bio, iter->inode, pos, GFP_KERNEL);
+ 	bio->bi_iter.bi_sector = iomap_sector(&iter->iomap, pos);
+ 	bio->bi_write_hint = iter->inode->i_write_hint;
+-	bio->bi_ioprio = dio->iocb->ki_ioprio;
++	bio->bi_ioprio = iocb->ki_ioprio;
+ 	bio->bi_private = dio;
+ 	bio->bi_end_io = iomap_dio_bio_end_io;
+ 
+@@ -386,10 +379,16 @@ static ssize_t iomap_dio_bio_iter_one(struct iomap_iter *iter,
+ 		bio_set_pages_dirty(bio);
+ 
+ 	/*
+-	 * We can only poll for single bio I/Os.
++	 * Only async bios can be polled, and polling is only supported
++	 * for a single bio covering the entire request.  Once that bio
++	 * is submitted the iteration is done, so a short I/O can't make
++	 * __iomap_dio_rw() wait for it later.
+ 	 */
+-	if (iov_iter_count(dio->submit.iter))
+-		dio->iocb->ki_flags &= ~IOCB_HIPRI;
++	if ((iocb->ki_flags & IOCB_HIPRI) && !dio->wait_for_completion &&
++	    pos == iocb->ki_pos && bio->bi_iter.bi_size == iter->len) {
++		bio->bi_opf |= REQ_POLLED;
++		WRITE_ONCE(iocb->private, bio);
++	}
+ 	iomap_dio_submit_bio(iter, dio, bio, pos);
+ 	return ret;
+ 
+@@ -531,9 +530,14 @@ static int iomap_dio_bio_iter(struct iomap_iter *iter, struct iomap_dio *dio)
+ 	/*
+ 	 * The rules for polled IO completions follow the guidelines as the
+ 	 * ones we set for inline and deferred completions. If none of those
+-	 * are available for this IO, clear the polled flag.
++	 * are available for this IO, or if a sub-block write at or beyond EOF
++	 * will submit a tail-zeroing bio (matching the check below), clear the
++	 * polled flag.
+ 	 */
+-	if (dio->flags & IOMAP_DIO_COMP_WORK)
++	if ((dio->flags & IOMAP_DIO_COMP_WORK) ||
++	    ((dio->flags & IOMAP_DIO_WRITE) &&
++	     ((pos + length) & (fs_block_size - 1)) &&
++	     pos + length >= i_size_read(inode)))
+ 		dio->iocb->ki_flags &= ~IOCB_HIPRI;
+ 
+ 	if (need_zeroout) {
+@@ -729,6 +733,7 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+ 	dio->error = 0;
+ 	dio->flags = dio_flags & (IOMAP_DIO_FSBLOCK_ALIGNED | IOMAP_DIO_BOUNCE);
+ 	dio->done_before = done_before;
++	dio->wait_for_completion = wait_for_completion;
+ 
+ 	dio->submit.iter = iter;
+ 	dio->submit.waiter = current;
+@@ -819,15 +824,9 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+ 	inode_dio_begin(inode);
+ 
+ 	blk_start_plug(&plug);
+-	while ((ret = iomap_iter(&iomi, next)) > 0) {
++	while ((ret = iomap_iter(&iomi, next)) > 0)
+ 		iomi.status = iomap_dio_iter(&iomi, dio);
+ 
+-		/*
+-		 * We can only poll for single bio I/Os.
+-		 */
+-		iocb->ki_flags &= ~IOCB_HIPRI;
+-	}
+-
+ 	blk_finish_plug(&plug);
+ 
+ 	/*
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+2.39.5
