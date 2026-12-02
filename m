@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223856;
-	b=cN4GYYyTKaknl3zz9ZIMsikHCBqOYcVuzlpN/lzqwzNYndFkVCJ4gtnnf+xcDoxlaZiC
-	 Q8Z56cvQ8umByO71cqYZmipfZyPfHf7rylv0ZyH5TnP0FoNZGH6281bBPtygmU7wQIOfZ
-	 u2Ol/Cn0yRg0/gGzIjhqKOkzZ4TbuhdZ0wEJtnGWmu8B1HAvCppen0+VbONhk6KyIaWwc
-	 xasyXdLBu9Dx+2cBjOlaQrUu9jSpqx9O3rS/EeyX2YpOaU9L6a4BUNkUHsWtu0UT3p8Gq
-	 KCtfswq7eyLxF48XV3mnf0mHOwzzbneINvuxMOn/R2NosHl2Yu6+vGkVaUnmkrNsxyw==
+	t=1796223897;
+	b=RbPUb6fXr9+mbcf8l5O++LcSzTTH+DgLbGTtw83NAG1JbhrTxnH13YzYDKJKxsSdCvVl
+	 i2PQBmOjDMP51cTCdKaRLK41Wl5xJAcmjrqdp9/CzLOQzxSYK/NT2iPS8PERfqp7mAK68
+	 zCxAMxbWU0x4iRIivW9YK9MSTTmWFNuppMhpOPcyUWosVsBV3C7QQRuBpSni6QUVPr/4z
+	 ny5xTSP41lkYLH2JF1jDsRH60nefPOigGzRMj5OHgFMUWdKVpCFIzdP9UmID8Y/SjXXst
+	 lCaJYvyMRE5iMojAdGg6pRGNieRVfEnfUTPBCwrzotfSyOvRj2z3gbH3Urub2wco/dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223897;
 	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=wlMeAq7fM2P+EIjIFOKTJpcBy+fS6wvHJyYLi/eiknI=;
-	b=ZDXJo0q2QbBqCkdazyfNRyCcaErElk7R2kkZmJ7pVN/LGQ/uRk8cNPKnIRkmjZJuYFNv
-	 F8O7Fix5+62FAkYvUnwQqu7gchJEH0EpGM2aLewPFVEcSxVL4soPrco7cH3MwWq+e5sXV
-	 gfkcmxQMKrQV39g7C6RfzVXJmeiYH7YX7/3FkoRcsZmqz3uswQcnVhs//eqGHBjuHo/5T
-	 PZQrHEHQ9rDgrwIxtn1li9SoKtY4IIhOPuJVsFlcMxHIJ3YPMs++21P6ZrJgZmvEWnvmW
-	 KaefvocdQqr9mlofRgmd0ruLge7ir+2FjFpk8PmXhr2wwyc6MQLB3UvWYemnv+VSczg==
+	bh=AROIzW7+LB8+ml2Gkc9H4dYwozvK2pd8HZkdnwYiEiU=;
+	b=SNl2kEMi7v7MrX2OjP5NlbVElCV6x7FuUZ/sM6gKZssCL4DR6E20zOmnNqx75J7Gu+2v
+	 hrR0a0DL+ZdlS9TFb9ioK6sW2aSSsJBuJm91wJlcg6mUiLRaKAsprWjs+b8va8LH4fjtI
+	 EIt9UF33ClQfVEJbtnaJpkoBOq+ZkkFC2rLDXX5l81U2N9mzP2N/zd0xKg4r5M+UvIZFt
+	 wy8Id0bhIX2rrBpOj/lCVZ1/B7Q/dHzRA5N+p+4cCqrrl7YUQCwt6G9EkyLgpP4lYpI8y
+	 k/Rubhc64/WZpAlNxnp1mI5jOPV8bAJE8gUo2+DA9lltqNeGv9X9QwssR89bjOgVS0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esAJv77K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GLKqYYiu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D6B5606A325;
-	Wed,  2 Dec 2026 15:04:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B529E606A31A;
+	Wed,  2 Dec 2026 15:04:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esAJv77K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1513E1F000C1;
-	Wed,  2 Dec 2026 15:04:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GLKqYYiu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07C631F000C1;
+	Wed,  2 Dec 2026 15:04:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796223855;
-	bh=wlMeAq7fM2P+EIjIFOKTJpcBy+fS6wvHJyYLi/eiknI=;
+	s=k20260515; t=1796223897;
+	bh=AROIzW7+LB8+ml2Gkc9H4dYwozvK2pd8HZkdnwYiEiU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=esAJv77KvxDzMTq54hc3NJX60sTlev8PoO1VFHLObY5AUxwCN88rC9saR3r0kfih8
-	 8S6ZuAiVsDl3P9NxaazBIrgHCAQIm1LH1zqCNKk8oavpC49QI47Hr4mqRqHSGv0+H1
-	 Syv4Sj3eyazLOnoquPZEBPn+n5KBn4a5YDxebHSeIbFSFUtTHUNekoUSg53uCPRE3i
-	 1ntixJEvAsG1WyBwmJ6EVtwpQ0FFATrKL3eyxsAMtTYMG3s8Xy73OxIAQq/bZuyls5
-	 PTSTmaeOAD8wlYfIZhlpEialdbYyVZIJtqznbEWcuNx9rpfWXzN1XsFyQ4yTZwr5sC
-	 VhWHxt45A9oqA==
-Message-ID: <fe8668149949506da73da5fbf9eba32883c0339a.camel@kernel.org>
-Subject: Re: [PATCH 2/4] mm/filemap: clear PG_dropbehind on lookup under the
- folio lock
+	b=GLKqYYiuirKkrWPQ04tRTMvprKCQga1/If9wK1w/BXQe0tRnuYuJD9+wnhxEhPrVf
+	 ZmKBy1BMJi1Zw8cOM4dvSgCJECAAkSyMVOj/+wTKnsi3qF0lgzzVg9SUuEM9oI8sSD
+	 E5D7vxpYg48Ae7ZlnVfnAyevGWhET3uJ9Z0DXJQzS11/H4Bw1fRUH7MlVbQzpCjMy3
+	 pTN0lZJEP5vBY3XRrtQSV/Ak5i2PzTl7arMNNL+doPjU6a70HoXQ74lgtAV/xlki5m
+	 Smf/g1kuAlljNs+snVFoIsIdk3TgRGWHlVQC+0M4iPH/2xMvP4ivrBXvLSRIZ4xvll
+	 ZzefS12rJgl4g==
+Message-ID: <5503d6f9795ac1a2d95b2bf0f566c864fc0f3f4e.camel@kernel.org>
+Subject: Re: [PATCH 3/4] mm/filemap: don't drop dropbehind folios with
+ interrupts disabled
 From: Jeff Layton <jlayton@kernel.org>
 To: Usama Arif <usama.arif@linux.dev>, Andrew Morton
  <akpm@linux-foundation.org>, 	willy@infradead.org, jack@suse.cz,
@@ -57,10 +57,10 @@ To: Usama Arif <usama.arif@linux.dev>, Andrew Morton
  linux-rt-devel@lists.linux.dev, kas@kernel.org, 	riel@surriel.com,
  shakeel.butt@linux.dev, kernel-team@meta.com
 Cc: stable@vger.kernel.org
-Date: Wed, 02 Dec 2026 10:04:10 -0500
-In-Reply-To: <20261202142513.2951661-3-usama.arif@linux.dev>
+Date: Wed, 02 Dec 2026 10:04:53 -0500
+In-Reply-To: <20261202142513.2951661-4-usama.arif@linux.dev>
 References: <20261202142513.2951661-1-usama.arif@linux.dev>
-	 <20261202142513.2951661-3-usama.arif@linux.dev>
+	 <20261202142513.2951661-4-usama.arif@linux.dev>
 Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
  keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
  n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
@@ -149,66 +149,41 @@ Precedence: list
 MIME-Version: 1.0
 
 On Wed, 2026-12-02 at 06:24 -0800, Usama Arif wrote:
-> Lookups without FGP_LOCK clear PG_dropbehind and then test PG_dirty to
-> adjust WB_DONTCACHE_DIRTY without holding the folio lock, so they race
-> with dirtying and cleaning and the counter drifts. Do it under the folio
-> lock and inside the wb transaction, and leave the flag set if the lock
-> is contended.
+> Forced-threaded interrupt handlers pass the in_task() check in
+> folio_end_dropbehind() but run with interrupts disabled on !PREEMPT_RT,
+> and invalidating the folio turns them back on. ext4 RWF_DONTCACHE
+> overwrites hit this with threadirqs until commit 7d7c9c83c822 ("ext4:
+> complete dropbehind writeback in task context"), and folios marked
+> dropbehind after their writeback was submitted still can.
 >=20
-> With a 50us delay widening the race, the counter was left at 25 to 522
-> pages after sync in three five-minute runs; with this it was 0.
+> Skip the drop when interrupts are disabled. The folio stays cached, as
+> it does when the completion runs in hardirq context.
 >=20
-> Fixes: 88d6f128d06d ("mm: track DONTCACHE dirty pages per bdi_writeback")
+> Fixes: ae21c0c0ac56 ("ext4: support uncached buffered I/O")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Usama Arif <usama.arif@linux.dev>
 > ---
->  mm/filemap.c | 25 +++++++++++++++++++------
->  1 file changed, 19 insertions(+), 6 deletions(-)
+>  mm/filemap.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
 >=20
 > diff --git a/mm/filemap.c b/mm/filemap.c
-> index 64eefcdb24b393..a49cca600f8c3e 100644
+> index a49cca600f8c3e..6674c4ef8fe036 100644
 > --- a/mm/filemap.c
 > +++ b/mm/filemap.c
-> @@ -2104,19 +2104,32 @@ struct folio *__filemap_get_folio_mpol(struct add=
-ress_space *mapping,
-> =20
->  	if (!folio)
->  		return ERR_PTR(-ENOENT);
-> -	/* not an uncached lookup, clear uncached if set */
-> -	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_clear_dropbehind(folio))=
- {
-> -		if (folio_test_dirty(folio) &&
-> -		    mapping_can_writeback(mapping)) {
-> +	/*
-> +	 * Not an uncached lookup, clear uncached if set. Dirtying and cleaning
-> +	 * normally hold the folio lock; take it to keep WB_DONTCACHE_DIRTY in
-> +	 * sync.
-> +	 */
-> +	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_dropbehind(folio)) {
-> +		bool locked =3D fgp_flags & FGP_LOCK;
-> +
-> +		if (!locked && !folio_trylock(folio))
-> +			return folio;
-> +		if (mapping_can_writeback(mapping)) {
->  			struct inode *inode =3D mapping->host;
->  			struct bdi_writeback *wb;
->  			struct wb_lock_cookie cookie =3D {};
-> -			long nr =3D folio_nr_pages(folio);
-> =20
->  			wb =3D unlocked_inode_to_wb_begin(inode, &cookie);
-> -			wb_stat_mod(wb, WB_DONTCACHE_DIRTY, -nr);
-> +			if (folio_test_clear_dropbehind(folio) &&
-> +			    folio_test_dirty(folio))
-> +				wb_stat_mod(wb, WB_DONTCACHE_DIRTY,
-> +					    -folio_nr_pages(folio));
->  			unlocked_inode_to_wb_end(inode, &cookie);
-> +		} else {
-> +			folio_clear_dropbehind(folio);
->  		}
-> +		if (!locked)
-> +			folio_unlock(folio);
+> @@ -1663,9 +1663,10 @@ void folio_end_dropbehind(struct folio *folio)
+>  	 * but can happen if normal writeback just happens to find dirty folios
+>  	 * that were created as part of uncached writeback, and that writeback
+>  	 * would otherwise not need non-IRQ handling. Just skip the
+> -	 * invalidation in that case.
+> +	 * invalidation in that case, and also when interrupts are disabled,
+> +	 * as they are in forced-threaded interrupt handlers.
+>  	 */
+> -	if (in_task() && folio_trylock(folio)) {
+> +	if (in_task() && !irqs_disabled() && folio_trylock(folio)) {
+>  		filemap_end_dropbehind(folio);
+>  		folio_unlock(folio);
 >  	}
->  	return folio;
->  }
+
+Good catch!
 
 Reviewed-by: Jeff Layton <jlayton@kernel.org>
