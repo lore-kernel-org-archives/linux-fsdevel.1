@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199252;
-	b=UVAWH+Ax3GVoCUhg8Klp2Hf1g86I4b2LGuE0koLSRV0VBCInh71H/MCy5da1m+vvS97Q
-	 Jg+ihzBaJvzMEJdiE++zMnxGSbGp/pv9WBm/3HFj0JRYjoDpe0GlxW2kLhmU4aw2TfURA
-	 73P1pDPPs4uWplBtpq9L2IkeOKLILmRcUP05ugwJ2oieNxUUuzgW4f9dtvbPTHoBCJkLf
-	 h5+k4qcsK3s8q/8PdBDNniYeH5MWbcX62S6dQXjeuQ+/9cW2V8J6hYLzIS2wR8Jk0onKQ
-	 WyLFJloFsL6SB/62CDMeIV0EHshGHBsH54Xcgi5TtB4Ks32h2NWqzehY4qTuWdORh1w==
+	t=1796199272;
+	b=lIPLoEAEwlISfEde2EUd+P3YVgbpFVcs+5POfCygOYukvNqLXVF2UsGWHT3CqdUXT/4D
+	 AjkhLchg6lW8dn8M5loTpSeWMM2pNkcS6vj4Wd+XSbrVe5T2kx1iDCAa3R9JzP3+9lS0E
+	 5lCwcMgt8NXA4JDxvCneES0xIf70alvLSLOnZ/CID4t3LCAxldhacS15JDS2Nm2mVoSzR
+	 YRe52bNkxcgK2ZvZKTUXyhZJ7//6pWp90QaDIS7J0upICxDobGT+u5ona5UeYY3qeqncI
+	 XDqsI4k2Cg/R71JNXEcWfMXteU0GL2iaEmEDwYqoddgKsLFFrKAZOd1SID6+Ah5Ueiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199272;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vRV7ZG51lA6iA/YBE5uFRZfuZBFJi0NKD1mjlcQaeF8=;
-	b=15jLDAVpAZT1TCcM36jaHbta76TwtwhDgmnoNH+ktxveXqz1erDaocJKFr7L/S46ljLF
-	 c9DSL3HtC7JvcLA//6Hy1uOQBhLgsEuGgEtPdXA1V3aQFrFp3Vzb6g2mB3bnNf+P2ONyT
-	 r5mCKPcEaQWw+WcZisWPUWkw6fKEcw67NFO0CGI/EKUABBlcHBco3RZycvpabE9E3dcLt
-	 YdReZS8DCPq53/uKO1lQyX15fgG18U1ww+C65Vd1qoO4nRHs3idiGLKQRlVLLy9GCgqxD
-	 PcJqgaTu/kN420AjyISOyNKBFFMJmWwlhCH7+CMyALHCSCHz2fLjcAnt3V8PjPDoBRQ==
+	bh=NV1fl/TokMs3nosveJ2wdFOS/rsU7qo8KmrQHOJsv+0=;
+	b=3h3tRZ0iw3vYJ+Dgi9CLqBdZP/svgNg70Uvz0tks/j5AcdH3CQyCejsdLlNt9J+HXfSR
+	 z334GfJnssaP0x+396RZHVpCejIJ/NzuTodsqZKwKnA3T6Q7Df5Xq+yhYtOAxcpTaBtH6
+	 W9ALlD9/tEWr7GeTsNyKXDOLc7+1uaN0ZI/ljD5NEfbl9wT+ZlnPsfAbRQShvbRGxyRi0
+	 juKI3LYFYTNuWKEuhAl0v68ICLTby+xFWhRANSGlCuaA5Wp7qhEnAGKaJa355tTTkjOnP
+	 OkcNSexv5MsVPDs1P7exVZUXmdh6nPDmBhQc3qtNp5/HSt9mzhFt6SH+X9CgbLCvBtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ltSmKCgT;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rl020RSm;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45474606A327
-	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 08:14:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45474606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C137606A322
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 08:14:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C137606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ltSmKCgT
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b564fe29cfso2049819a91.3
-        for <linux-fsdevel@vger.kernel.org>; Wed, 02 Dec 2026 00:14:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rl020RSm
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cde0daf3a2aso5619475a12.3
+        for <linux-fsdevel@vger.kernel.org>; Wed, 02 Dec 2026 00:14:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796199251; x=1796804051; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796199271; x=1796804071; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vRV7ZG51lA6iA/YBE5uFRZfuZBFJi0NKD1mjlcQaeF8=;
-        b=ltSmKCgTq1ua9NmxqycRE9jD7L6RigQ6ZIZRiiREIHDO9OHTzbnD/tUA5hj/1yaPsy
-         h0+AMQMenddG0jr6XNXHAQq0De/9KvDFypMYYRH93GkxDGzPdKWQ9iohiCN0s1QdVtwA
-         Drn7d3GaGrF3lUJo0szcf8nsHgucK2XrhSvD+NphybOclsC64NNalnm2Taiy5dU62yKU
-         RbtyaAYNF/qa1DxO3uRgQ3DK5uU/l0tNlVJ8/fZbDsHn4z/YNAwFz4LiqJQqnLkVmgMW
-         1+AroPdBVjfdXstqt3fuzfw/YuNtpTqi5mZGLxrRAy3ovjc6W5xkjfVytqD4oRasbXlT
-         /Rrw==
+        bh=NV1fl/TokMs3nosveJ2wdFOS/rsU7qo8KmrQHOJsv+0=;
+        b=Rl020RSmQZykterY9TnIm+Mg8eUmQCcMzO1y+HRHcTdPWvjNnV9J9gDb2IVreqxP0N
+         FscpxDwp5XHeEW2EERoxpntls+bvYGNpWa4FPN5szAVFTJBOmJjiqixxDqm+UkuV50+f
+         XYjZ2NA++xg6sBeGtKFEkwWDQ1wcUIvsjBPEX6g9c6SQ8/9Agqsm8W/uqZnHSrI23Q60
+         L0wmUZNSlZyjpDnGvw8483SQAMO1xUcCQ53yUAg9BhtqBenocWsNj2ATSys1AH4trS/k
+         nEx8/caRwHlwu28M2nGt7LBjDgZZCHoCFNpUrugVCX8IH860+ZBsPhcd8Heqn5wNWVui
+         nsWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796199251; x=1796804051;
+        d=1e100.net; s=20260707; t=1796199271; x=1796804071;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vRV7ZG51lA6iA/YBE5uFRZfuZBFJi0NKD1mjlcQaeF8=;
-        b=C3AiExXJe0VF10BJd+FMpdHJZjy+8xoq3bJoJQnXdTU7ODT+B76pMBTYuNDrYWBPvc
-         1yb76CPDchr8Re7IQXAdj+PaM9pTuGGFZFtbGE9e44qHF1hIyT9IGy5ZoavXS5mBDKCt
-         1XigsQ8H7G8tYGd1b1kO8rU2xXuP7gPGM09hp8RoN3Ho89DkMa/tQ5q6vQxLVi5CSEQf
-         rjnWoWntE2WpCoz9L79j1nbfKI0RBeE3Z7he/c6424HwWRXAbrL2I42ukQBbBctJ+2QL
-         wB1a9yD33pf6f+eHTVMg55IGcJThhQNDAnH+1OUdV4nMDk8mLNIXmHJWqKByToxjV5LO
-         2hUA==
-X-Forwarded-Encrypted: i=1; AL+hErG4U96gQnjrBEaiicQmiwvJDVtlKYraek7aYL4Rb68l94/Ro+128vP/mI9WCnF7aCvY0D5Dos2VmUVxf0sR@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Gh/WNcEl49xm+MbZXwiYyNbQLD68H9jkJhbk+FV8GsT5gTQUP
-	LXFaYqHhu/Z0vsfQvLYTFy1RYtsD5JlGpDW780Qi86RSrsz7p7WC0VEv
-X-Gm-Gg: AZFdTZclnGExlGGNe6h/BLBMLS3WNGLwpP3qMQaoLhAtjRi7m4fbCPc6Bfyniu2hipv
-	9kcStRX0br6rvXoeoPYnEc/X4H5FFreXyWd+4iJMdyRE2qK9blQPqW1KZV6mcQ1CKl2jsk4yfJv
-	UwRv53iff07xCMdDG46TT1JkIuF1XmmS6fMmWPGLWxGUFgfxMRb1S9FskIkRzaCXzoktiJpCSAb
-	wsgeUJecFTdKNjfNHInUVYjyILe3ffBeAbKp2oYqYQEeayeepCWTPY7uYVmQhVh64ZIIL4/kgAN
-	C/ifwskDt+PwydNhGGLTaja2sgSjgyh/xpYA4X779zUhZFFiPD/sUNQuE1AtNHqnRn5i4fA2fg1
-	L37gboRXVLHzeF7r09fgyRhNMdTeeXdY7y0wcHmQRbUukxKjtl/gaojMHbLPzLtO7YDbprgwSDp
-	LGVYwzvhvKXyLWbKnuN3r7bap+Em57DdEwMQRGWC7GJ0wGtc5072MBaesRvW0NmYoQ3o1yFuloA
-	5eRd6eBYtOKYdixK8OU5X9nmj9ixy+rkobT2NbI+lNUAWXMA1jodfUrq9tCbqDDMbbmc2dTQKP/
-	V9iwZwglcoZSvWeXREXxzjG736r42dVdK5n4tXIEAFkn8c7WOFSN/+kyMfiPCUv/y1z5gxbM+BC
-	/k5bMY6KnsnGYkwBoQzuU+3c4bIx7KM+ArbL++wiFd2RrIUQ3xS/NcrQa4xPHy8OOaWczcYJpF/
-	adaUkLK7UHFqpBTmgA0joVH9yu51hcUome70A=
-X-Received: by 2002:a17:90b:3e81:b0:3b3:b92a:aff9 with SMTP id 98e67ed59e1d1-3b41c977019mr35150257a91.56.1796199251259;
-        Wed, 02 Dec 2026 00:14:11 -0800 (PST)
+        bh=NV1fl/TokMs3nosveJ2wdFOS/rsU7qo8KmrQHOJsv+0=;
+        b=FBFzpNwwdGNJtBbz4dyQNNTk3ky3kQ8pob2vxRhKcYoKqAFpJfaCdulR0OJYwz5o2b
+         gifdFkooYjCyKOp/cfwnGgaF+DkK7DsSa0YjfGMFi30QxFmUhmq/hekgkHtA4sH2NiIi
+         0ueN0gmSMyHEjPbnvdl3vsAy73Wn9IceqFCp4snvxAAcilvBonxQk6U9Y9RxKK6wGhcQ
+         mEZTjTzqiMdKG7axs9/9AZiOUr+nH5hxmdWcsJonuvxLlH/MnJeLglU150dzoEhbB+XK
+         OnuY6aYTkmKbRtQGHqRhsJYm3w6p9HNAbmnnnMIXEIKNGd/Tt8H0in7g+nBT6fvO1GsQ
+         xqkw==
+X-Forwarded-Encrypted: i=1; AL+hErFrSxmxJCiibbHWZs0Srpv+95F/ROCv+2WXkT7lf11OJrC7/O65iH5C3ppGyBDRJPm6ybpbzujPrV8+V4Yp@vger.kernel.org
+X-Gm-Message-State: APuU4Z/C3JFlgy6lrOR9vPt/Bv69jTfPtiY05lLJ3Ob1/u7VQO000yQ1
+	e7JNYJBqtWzHahBVp6xK0B2ILJAMKmcSgdrN8TYgfjWvyIYv02bow5EO
+X-Gm-Gg: AZFdTZeZJqDhI357xVjEQ1/0iybSt4p1ph28ER+4SK6SB37ZQJuK0AhoozkZzojnKVG
+	3fSVBxLLjmquZoxtd0+UdXFlnz0PQ07YpcjrU3dP4d3c6WnkdvlSxfvesfjaAHUH2XWAxGQp0fj
+	SPJNB2ayiOZbxDeUuBTT5jC7qeWX9BPJc56P2iq09cSntFtexLC9Zs0uMsWBk2SFQsJQrKsYh1Y
+	2fo0n2UFoR0Zy91yjIf31vcCVk/296pNlmyBGGgSk5vZMQMD40/B4HeM6FPESJV1c+Ndy1j3K9v
+	QQ7Wgg3PUPr6155S+ZBR8TxrEQb96/6RGDfk1aMlQdSMLLQ7cESDe2PUGj2y8ZfB/DH0Z2mFrMS
+	w00cbm1/1nIIxINcUzELcvGAabayhOp2rdRCYMe9de4nMo1cJQMZClKFkHnL3vG8dbA0Zq1jyUh
+	RumBwqu77w809945NDTbj8iywFexG8B+gEcqvEccMKzeI3nCXL54FbOpYHs6EMCFTbej2AJ8Sqk
+	3o2pUAAx1jxrhb7SDXZBhLT7iTvu1RfhMkTLlXdLXrJXAAJAAUJR9STCX26qijfx6+Fh5670712
+	YVnhIAIhtWIv/rMqmznNRmefG60BMpXKY0ViMIeY4bgu4nwMVV3nlddqdnOnKqU9C7kRhli+ckV
+	XjyGKmqGBks3Tn7/plj99wBlZrzdHNWeRnVG/de1FVYvMKaN4XrGbwSunEpKE8R6UDRGA92P3GL
+	wnGEfEG01ysNFvQuOl2rSjPWcp9kquIv5wkFby
+X-Received: by 2002:a17:90b:4983:b0:3ac:403d:6239 with SMTP id 98e67ed59e1d1-3b41caeb091mr37318164a91.43.1796199269640;
+        Wed, 02 Dec 2026 00:14:29 -0800 (PST)
 Received: from localhost.localdomain (c-67-170-60-64.hsd1.wa.comcast.net. [67.170.60.64])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5210be133sm29956405a91.11.2026.12.02.00.14.10
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5210be133sm29956405a91.11.2026.12.02.00.14.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 00:14:10 -0800 (PST)
+        Wed, 02 Dec 2026 00:14:29 -0800 (PST)
 From: Gabriel Changamire <gaberashawn@gmail.com>
 To: Kees Cook <kees@kernel.org>
 Cc: Andy Lutomirski <luto@amacapital.net>,
@@ -92,9 +92,9 @@ Cc: Andy Lutomirski <luto@amacapital.net>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Gabriel Changamire <gaberashawn@gmail.com>
-Subject: [PATCH 1/2] docs: proc: document Seccomp_filters in /proc/PID/status
-Date: Wed,  2 Dec 2026 08:13:42 +0000
-Message-ID: <20261202081343.9325-2-gaberashawn@gmail.com>
+Subject: [PATCH 2/2] selftests/seccomp: test filter reporting in /proc/PID/status
+Date: Wed,  2 Dec 2026 08:13:43 +0000
+Message-ID: <20261202081343.9325-3-gaberashawn@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261202081343.9325-1-gaberashawn@gmail.com>
 References: <20261202081343.9325-1-gaberashawn@gmail.com>
@@ -109,38 +109,221 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit c818c03b661c ("seccomp: Report number of loaded filters in
-/proc/$pid/status") added a Seccomp_filters line to /proc/PID/status
-in v5.9, but the field was never added to the documentation.
+/proc/PID/status reports the seccomp mode ("Seccomp:") and, since
+commit c818c03b661c ("seccomp: Report number of loaded filters in
+/proc/$pid/status"), the number of attached filters
+("Seccomp_filters:"). Neither field is covered by the seccomp
+selftests.
 
-Add it to the example output and to Table 1-2, next to the existing
-Seccomp entry.
+Add tests that check:
+
+ - the mode reported in status matches PR_GET_SECCOMP, and the filter
+   count goes up by one for each filter attached;
+ - a forked child inherits the parent's filter count, and filters the
+   child attaches afterwards do not affect the parent;
+ - a filter attached without SECCOMP_FILTER_FLAG_TSYNC only changes
+   the calling thread's count, while one attached with TSYNC brings a
+   sibling thread's count in line with the caller's.
+
+The counts are checked relative to a baseline, since the test runner
+may already be running under seccomp (for example, inside a container
+with a default seccomp profile). The tests are skipped if the kernel
+does not report Seccomp_filters.
 
 Signed-off-by: Gabriel Changamire <gaberashawn@gmail.com>
 ---
- Documentation/filesystems/proc.rst | 2 ++
- 1 file changed, 2 insertions(+)
+ tools/testing/selftests/seccomp/seccomp_bpf.c | 178 ++++++++++++++++++
+ 1 file changed, 178 insertions(+)
 
-diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-index fa7a468e8edf..36a59f38e1c8 100644
---- a/Documentation/filesystems/proc.rst
-+++ b/Documentation/filesystems/proc.rst
-@@ -202,6 +202,7 @@ read the file /proc/PID/status::
-   CapAmb: 0000000000000000
-   NoNewPrivs:     0
-   Seccomp:        0
-+  Seccomp_filters:        0
-   Speculation_Store_Bypass:       thread vulnerable
-   SpeculationIndirectBranch:      conditional enabled
-   voluntary_ctxt_switches:        0
-@@ -288,6 +289,7 @@ It's slow but very precise.
-  CapAmb                      bitmap of ambient capabilities
-  NoNewPrivs                  no_new_privs, like prctl(PR_GET_NO_NEW_PRIV, ...)
-  Seccomp                     seccomp mode, like prctl(PR_GET_SECCOMP, ...)
-+ Seccomp_filters             number of seccomp filters attached to the task
-  Speculation_Store_Bypass    speculative store bypass mitigation status
-  SpeculationIndirectBranch   indirect branch speculation mode
-  Cpus_allowed                mask of CPUs on which this process may run
+diff --git a/tools/testing/selftests/seccomp/seccomp_bpf.c b/tools/testing/selftests/seccomp/seccomp_bpf.c
+index 66bb53bad93b..a238a2701130 100644
+--- a/tools/testing/selftests/seccomp/seccomp_bpf.c
++++ b/tools/testing/selftests/seccomp/seccomp_bpf.c
+@@ -576,6 +576,184 @@ TEST(mode_filter_get_seccomp)
+ }
+ 
+ 
++/*
++ * Return the value of a numeric field from /proc/self/task/<tid>/status,
++ * or -1 if the field is not present (e.g. CONFIG_SECCOMP_FILTER=n).
++ */
++static long read_status_field(pid_t tid, const char *field)
++{
++	char path[64], line[256];
++	size_t len = strlen(field);
++	long value = -1;
++	FILE *f;
++
++	snprintf(path, sizeof(path), "/proc/self/task/%d/status", tid);
++	f = fopen(path, "r");
++	if (!f)
++		return -1;
++
++	while (fgets(line, sizeof(line), f)) {
++		if (!strncmp(line, field, len) && line[len] == ':') {
++			value = strtol(line + len + 1, NULL, 10);
++			break;
++		}
++	}
++	fclose(f);
++
++	return value;
++}
++
++static pid_t sys_gettid(void)
++{
++	return syscall(__NR_gettid);
++}
++
++TEST(status_filter_count)
++{
++	struct sock_filter filter[] = {
++		BPF_STMT(BPF_RET|BPF_K, SECCOMP_RET_ALLOW),
++	};
++	struct sock_fprog prog = {
++		.len = (unsigned short)ARRAY_SIZE(filter),
++		.filter = filter,
++	};
++	long base, ret;
++	int i;
++
++	/* The test runner may itself be confined, so count from a baseline. */
++	base = read_status_field(sys_gettid(), "Seccomp_filters");
++	if (base < 0)
++		SKIP(return, "Kernel does not report Seccomp_filters");
++
++	EXPECT_EQ(prctl(PR_GET_SECCOMP, 0, 0, 0, 0),
++		  read_status_field(sys_gettid(), "Seccomp"));
++
++	ret = prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0);
++	ASSERT_EQ(0, ret);
++
++	for (i = 1; i <= 3; i++) {
++		ret = prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, &prog, 0, 0);
++		ASSERT_EQ(0, ret);
++
++		EXPECT_EQ(SECCOMP_MODE_FILTER,
++			  read_status_field(sys_gettid(), "Seccomp"));
++		EXPECT_EQ(base + i,
++			  read_status_field(sys_gettid(), "Seccomp_filters"));
++	}
++}
++
++TEST(status_filter_count_fork)
++{
++	struct sock_filter filter[] = {
++		BPF_STMT(BPF_RET|BPF_K, SECCOMP_RET_ALLOW),
++	};
++	struct sock_fprog prog = {
++		.len = (unsigned short)ARRAY_SIZE(filter),
++		.filter = filter,
++	};
++	long base, ret;
++	int status;
++	pid_t pid;
++
++	base = read_status_field(sys_gettid(), "Seccomp_filters");
++	if (base < 0)
++		SKIP(return, "Kernel does not report Seccomp_filters");
++
++	ret = prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0);
++	ASSERT_EQ(0, ret);
++	ret = prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, &prog, 0, 0);
++	ASSERT_EQ(0, ret);
++	ret = prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, &prog, 0, 0);
++	ASSERT_EQ(0, ret);
++
++	pid = fork();
++	ASSERT_GE(pid, 0);
++
++	if (pid == 0) {
++		/* The child inherits the parent's filters... */
++		if (read_status_field(sys_gettid(), "Seccomp_filters") != base + 2)
++			_exit(1);
++		/* ...and filters it adds are its own. */
++		if (prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, &prog, 0, 0))
++			_exit(2);
++		if (read_status_field(sys_gettid(), "Seccomp_filters") != base + 3)
++			_exit(3);
++		_exit(0);
++	}
++
++	ASSERT_EQ(pid, waitpid(pid, &status, 0));
++	ASSERT_TRUE(WIFEXITED(status));
++	EXPECT_EQ(0, WEXITSTATUS(status));
++
++	EXPECT_EQ(base + 2, read_status_field(sys_gettid(), "Seccomp_filters"));
++}
++
++struct status_sibling {
++	pid_t tid;
++	sem_t started;
++	int pipefd[2];
++};
++
++static void *status_sibling_wait(void *data)
++{
++	struct status_sibling *sib = data;
++	char c;
++
++	sib->tid = sys_gettid();
++	sem_post(&sib->started);
++	/* Block until the main thread closes the write end. */
++	while (read(sib->pipefd[0], &c, 1) > 0)
++		;
++	return NULL;
++}
++
++TEST(status_filter_count_tsync)
++{
++	struct sock_filter filter[] = {
++		BPF_STMT(BPF_RET|BPF_K, SECCOMP_RET_ALLOW),
++	};
++	struct sock_fprog prog = {
++		.len = (unsigned short)ARRAY_SIZE(filter),
++		.filter = filter,
++	};
++	struct status_sibling sib = { };
++	pthread_t thread;
++	long base, ret;
++
++	base = read_status_field(sys_gettid(), "Seccomp_filters");
++	if (base < 0)
++		SKIP(return, "Kernel does not report Seccomp_filters");
++
++	ASSERT_EQ(0, sem_init(&sib.started, 0, 0));
++	ASSERT_EQ(0, pipe(sib.pipefd));
++	ASSERT_EQ(0, pthread_create(&thread, NULL, status_sibling_wait, &sib));
++	ASSERT_EQ(0, sem_wait(&sib.started));
++
++	ret = prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0);
++	ASSERT_EQ(0, ret);
++
++	/* Without TSYNC, only the calling thread's count changes. */
++	ret = seccomp(SECCOMP_SET_MODE_FILTER, 0, &prog);
++	ASSERT_NE(ENOSYS, errno) {
++		TH_LOG("Kernel does not support seccomp syscall!");
++	}
++	ASSERT_EQ(0, ret);
++	EXPECT_EQ(base + 1, read_status_field(sys_gettid(), "Seccomp_filters"));
++	EXPECT_EQ(base, read_status_field(sib.tid, "Seccomp_filters"));
++
++	/* With TSYNC, the sibling picks up the caller's whole filter chain. */
++	ret = seccomp(SECCOMP_SET_MODE_FILTER, SECCOMP_FILTER_FLAG_TSYNC, &prog);
++	ASSERT_EQ(0, ret);
++	EXPECT_EQ(base + 2, read_status_field(sys_gettid(), "Seccomp_filters"));
++	EXPECT_EQ(base + 2, read_status_field(sib.tid, "Seccomp_filters"));
++	EXPECT_EQ(SECCOMP_MODE_FILTER, read_status_field(sib.tid, "Seccomp"));
++
++	close(sib.pipefd[1]);
++	EXPECT_EQ(0, pthread_join(thread, NULL));
++	close(sib.pipefd[0]);
++	sem_destroy(&sib.started);
++}
++
+ TEST(ALLOW_all)
+ {
+ 	struct sock_filter filter[] = {
 -- 
 2.47.3
 
