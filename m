@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202208;
-	b=n/LnPnMdpGn/7aftPvaS0USP4rti7feuuVWjCEYhIMWXuXF5PIl4eS5h+9vJsTz5eOvt
-	 HSJdv9q+qucNuydlv1iizH2ALDjkH0M7UfSzPMtE17wZwUO9N3EajiVqv+XV37XJFXFXp
-	 ju0399+cR70unu7Yjb61Ob/xAzW4KJcEoEuX9iZQOFjcDO1sjBXLF9XwcABbV1mpCBHtJ
-	 RoVxEm1RQNpjK9a9y0dgA+kugO6kSWIhqSsgECSv9j4ZyDOOf7mqet7ooXvB30DruY6mZ
-	 y8+WCbVI+7U8yQshfCl8vW9IzIH517xZPjWDXsRp0aZejiwYilWBaNqaY0XpsgtfhHg==
+	t=1796202426;
+	b=F+tMEnQVXPq/bIV+0vd1W5LNRPcOKCaEwLxNOP0wyyEsvgcZ2EMmbmfsPtVGB6PJYN5S
+	 02s5N+aeS9jVi+yVDWTRI0C6qMtOohHQiblHYqgv6pciExxHpxPrs9D79gYky6EfRSE7z
+	 d/qqjVF/P5cLMo+jzECKmperEmXyfYlofEw8093uuyqAexEPlcloR3wKIvRVNN7FTfmof
+	 qjLs1FB9AOF4UN1enNDbShmD3ha0etVh0qCYhdAJJsavAjPboregu8ZdD42jFKkC6l8PP
+	 dwNHC2KVEHPQGd1AHkzehcWp+p7VUPTey8SzbxJdwq1unmwtBnOQ5MRkRVR53mTIV/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202208;
-	h=DMARC-Filter:DKIM-Signature:Date:Message-Id:To:Cc:From:Mime-Version:
-	 X-Lms-Return-Path:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 Subject:References;
-	bh=r/6GNCbtUS5SfZWYfaVHE0MYAyCRWIHjGoFChUX4tPc=;
-	b=iop2FYOW+KxHvARohG9Fmyt2ONtp81easnfyubfoFgvSFMSDC3JLL33BvaOWX0LzuDEh
-	 e9oYd3WHbN8Tvg5ESbE0UjqK2qICe919gM3PjTlISxWnUHvA0iAK5uDvu3GUp6TMpT5rq
-	 EU1D5FCFjoO4snbpJKFUgQ290UdMrJGTdjilKJJrv8+UWqYZwS+7x/CX3nesQ/h9KqgkC
-	 eVg5LTz4uz7DZPBpw7l4L6QJzpSu4+RSdYg2DbLNGw3yfnYrL5JKVUPktKBOq+znMYZWC
-	 d+QxOx0InfZimXcNP4cJ7e1ZHRPSFlQDtBLY1uTA7LpLIOu6+A/aKl9Mxq1meB0hGNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202426;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=q00eFyDTm+xu4uvU0aXPj/BFIH/SgG9yds1IXLurjXE=;
+	b=rpp0/o9qcBP+r622Gl608B9c/fhi0p+ZKBNaiwkClDeCr/Y2kfBajVFXcVDBdARsdoGY
+	 o56TLbW0IwTBuVW9sFJ8nY+gfzTqbXbEwP1xpUnFbtJHcGYLtl88hkVYWhhP1x5uIQH67
+	 +6pdbGUwCDrVpnX8gKjDPQ/o6Z0IdwnYAf8rUn3M9X1sY4JqNw3RqkzGjBqjVvJbegAcr
+	 hIPdXTN5dxcGUA+j5exlCnCclsw0eviC/T31W4qHFrxEUGiH8dJLDDdPEgNPPQI3SjWYv
+	 ZxteQpjOQsK/1uog/He7oMu23PFknC66cBPQ5NOV5Yo6eBgMQh0b3XHiHECUVf4pHrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=VgNUK8Zp;
-	arc=none smtp.remote-ip=209.127.230.113
-Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfdsy75c;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D21606A322
-	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 09:03:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D21606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E2F606A31A;
+	Wed,  2 Dec 2026 09:07:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=VgNUK8Zp
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796202200; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=r/6GNCbtUS5SfZWYfaVHE0MYAyCRWIHjGoFChUX4tPc=;
- b=VgNUK8ZpasTKSMUMCJ1PVQUUoERSZUX5P3MCoFcOcFrKyT2gdmO/Nq9upIMvKy/DIMXKE8
- tuQjvbUeLDDHU499gLlXvqzwG6eC4blXlzrVtwhROz7ScjbFC60mI2YdhMkpkeans2yyk2
- WpZCcBT5Cr7mn6FdT0DaS6SEl2HjocY7DXf552VRQTVMTQodxkxcvcNs0QoVBGun7q9FSw
- vJkzz4nP6sN+dKOxJKCcJeeHTE6HZwxXIblh33roa/NB5GKd9LI2+2m/9LmPcBf4t5j1bH
- FxbAVKy8Vm/eEoFcgplvYkGxbW+aakq3zgKyzFyewbVCXwm7KvbGTChPXM5AYA==
-Date: Wed, 02 Dec 2026 17:03:14 +0800
-Message-Id: <d9210bcdf73fbe1ac8b6ec132865609a3ed68688.be5b28c8.0ab6.405d.b063.f46814ff7c44@bytedance.com>
-To: "Christoph Hellwig" <hch@lst.de>
-Cc: <brauner@kernel.org>, <linux-xfs@vger.kernel.org>, 
-	<linux-fsdevel@vger.kernel.org>
-From: "changfengnan" <changfengnan@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfdsy75c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C99A1F0089B;
+	Wed,  2 Dec 2026 09:07:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796202425;
+	bh=q00eFyDTm+xu4uvU0aXPj/BFIH/SgG9yds1IXLurjXE=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=nfdsy75c64Zy0tBYPKO7MtoP46B17PXxvoWO9Uo/I6IT9r8Qph3ujFNdRH2OHJ6l/
+	 wm7rxcJYGvb0VLHwCMraYeANdoPSKDM6k4SsDI9AMZvxGW61sC1IwbBaLyq+Khhyx0
+	 6qSuSr0jzuLUeDerYIZPppVcdIwTFrCqwMvE7T4PwKcM7wLhs24n+cWj9YYjBcy+v0
+	 UQSQyCrviSdgB6Xr4A3T1pVhNzxutkWQTAmjAq42sIyksx6ik6vqA6/R3s2IjdbGSO
+	 +ehlUU8ua7TBt3M8ZLTT99Nx5VJ6K6MbBIfCfq3ckFP/w4lbrx6VJa3mEKVzYSYNc5
+	 8V+4L2HTqSqVQ==
+From: Christian Brauner <brauner@kernel.org>
+To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+ Nikolai Dokutovich <ndokutovich@gmail.com>
+Cc: Amir Goldstein <amir73il@gmail.com>, linux-fsdevel@vger.kernel.org, 
+ linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261129014104.57284-1-ndokutovich@gmail.com>
+References: <20261129014104.57284-1-ndokutovich@gmail.com>
+Subject: Re: [PATCH] exportfs: name open_by_handle_at(2) in the kernel-doc
+Message-Id: <20261202-pinsel-rohling-leber-f98ac8db295a@brauner>
+Date: Wed, 02 Dec 2026 10:07:01 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -57,60 +58,32 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+16b0fded5+fb55fc+vger.kernel.org+changfengnan@bytedance.com>
-In-Reply-To: <20261202082058.1799710-1-hch@lst.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] iomap: don't call sb_init_dio_done_wq from the simple dio read path
-References: <20261202082058.1799710-1-hch@lst.de>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-04696
 
-> From: "Christoph Hellwig"<hch@lst.de>
-> Date:=C2=A0 Wed, Dec 2, 2026, 16:21
-> Subject:=C2=A0 [PATCH] iomap: don't call sb_init_dio_done_wq from the sim=
-ple dio read path
-> To: <brauner@kernel.org>
-> Cc: <linux-xfs@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>, <changf=
-engnan@bytedance.com>
-> Since commit bcb0d867a601 ("iomap: use bio_complete_in_task for
-> buffered simple dio read failures"), the simple read path doesn't
-> ever use the per-sb dio aio workqueue, so don't initialize it.
->=C2=A0
-> Signed-off-by: Christoph Hellwig <hch@lst.de>
+On Sun, 29 Nov 2026 04:41:04 +0300, Nikolai Dokutovich wrote:
+> The comment on struct export_operations mentions open_by_handle(2), but
+> the system call is open_by_handle_at(2).  The same comment block already
+> uses the right name for @permission and @open, and so does the commit
+> that introduced this line (a39162f77f49).
 
-Looks good to me.
-Reviewed-by: Fengnan Chang <changfengnan@bytedance.com>
+Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.misc branch should appear in linux-next soon.
 
-> ---
-> =C2=A0fs/iomap/direct-io.c | 7 -------
-> =C2=A01 file changed, 7 deletions(-)
->=C2=A0
-> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-> index f00b0841fdd0..0d6ce1a30b2c 100644
-> --- a/fs/iomap/direct-io.c
-> +++ b/fs/iomap/direct-io.c
-> @@ -1001,13 +1001,6 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb=
-, struct iov_iter *iter,
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto out_di=
-o_end;
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}
-> =C2=A0
-> - =C2=A0 =C2=A0 =C2=A0 =C2=A0if (unlikely(!iomi->inode->i_sb->s_dio_done_=
-wq &&
-> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0!is_sync_kiocb(iocb))) {
-> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ret =3D sb_init_=
-dio_done_wq(iomi->inode->i_sb);
-> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (ret < 0)
-> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0goto out_dio_end;
-> - =C2=A0 =C2=A0 =C2=A0 =C2=A0}
-> -
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0trace_iomap_dio_rw_begin(iocb, iter, 0,=
- 0);
-> =C2=A0
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0bio =3D bio_alloc_bioset(iomi->iomap.bd=
-ev,
-> --=C2=A0
-> 2.53.0
->=C2=A0
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
+
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.misc
+
+[1/1] exportfs: name open_by_handle_at(2) in the kernel-doc
+      https://git.kernel.org/vfs/vfs/c/cf81e84891af
+
