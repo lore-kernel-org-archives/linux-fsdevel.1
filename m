@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201949;
-	b=GWePXLMSyaVhBgKLtOLz/9BcWsdGxqwKOFiblRcs6nkmWEaYwX4svpcSJ0gSzpg0X43T
-	 XrG/ys0xaemmJbe4MK7aXgZjGJO6cYqneoVXfKoSEWVxbFbdAPpKz6PJxCsDLNiS3rFFt
-	 dvDPCJhspwIgU7ckttjVvJL6HyCdYNJ9zFWdPJt2g1BFWxgsOin0Ga5j2EXnaeZoI5VQn
-	 zjcougULorxORwEk2LpdkhlPfOdYB/edP1v+3WVFpANtTKDwNeCj4qnHi+2dg93pLcKC2
-	 UuHsxLImPphw+Yw/nPV8A7IFp1hSr78J/VPKJAKh9kCLODHowiRgwkDQDGroAS75rjg==
+	t=1796202208;
+	b=n/LnPnMdpGn/7aftPvaS0USP4rti7feuuVWjCEYhIMWXuXF5PIl4eS5h+9vJsTz5eOvt
+	 HSJdv9q+qucNuydlv1iizH2ALDjkH0M7UfSzPMtE17wZwUO9N3EajiVqv+XV37XJFXFXp
+	 ju0399+cR70unu7Yjb61Ob/xAzW4KJcEoEuX9iZQOFjcDO1sjBXLF9XwcABbV1mpCBHtJ
+	 RoVxEm1RQNpjK9a9y0dgA+kugO6kSWIhqSsgECSv9j4ZyDOOf7mqet7ooXvB30DruY6mZ
+	 y8+WCbVI+7U8yQshfCl8vW9IzIH517xZPjWDXsRp0aZejiwYilWBaNqaY0XpsgtfhHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201949;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Pdt04Q+lP75LEv98gsQarQnrKp2EgQoWKPkV0LudkTA=;
-	b=fpsbFX8y8dOB4bAMnmiayIiHF+nXwypPE4cE2PeJG5qJ8qLNnr0ZMb8L6jRwn9Dilldy
-	 O8QXU6vG8ZMFDJ/015lyt9IfLFaNQ0MX1syQUcJHUb1ZRZNytwtkXX/49vMfT5KN314jb
-	 wG1bmmeUGeH7dcFsr5mZHZF4O/F0JTo2kCjzLEhAnj2v0HCmT1FLpK4JQcCjp6H3IEDIw
-	 h3McUwSXOeOaVXZ1qPPCMWHDdLgILDIJ1MC82NF9n0pnSYvxwNXJP1wH9q3AScWEWj2ep
-	 fIb1yjXljZ4W5drjhc+R3wbVczHR99y9jhb0nNoyWri+S/e4IjCb0p27+OwkA9AQ+gQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202208;
+	h=DMARC-Filter:DKIM-Signature:Date:Message-Id:To:Cc:From:Mime-Version:
+	 X-Lms-Return-Path:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 Subject:References;
+	bh=r/6GNCbtUS5SfZWYfaVHE0MYAyCRWIHjGoFChUX4tPc=;
+	b=iop2FYOW+KxHvARohG9Fmyt2ONtp81easnfyubfoFgvSFMSDC3JLL33BvaOWX0LzuDEh
+	 e9oYd3WHbN8Tvg5ESbE0UjqK2qICe919gM3PjTlISxWnUHvA0iAK5uDvu3GUp6TMpT5rq
+	 EU1D5FCFjoO4snbpJKFUgQ290UdMrJGTdjilKJJrv8+UWqYZwS+7x/CX3nesQ/h9KqgkC
+	 eVg5LTz4uz7DZPBpw7l4L6QJzpSu4+RSdYg2DbLNGw3yfnYrL5JKVUPktKBOq+znMYZWC
+	 d+QxOx0InfZimXcNP4cJ7e1ZHRPSFlQDtBLY1uTA7LpLIOu6+A/aKl9Mxq1meB0hGNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=CPwGrUXE;
-	arc=none smtp.remote-ip=115.124.30.110
-Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=VgNUK8Zp;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B7E606A327;
-	Wed,  2 Dec 2026 08:59:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3B7E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D21606A322
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 09:03:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D21606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=CPwGrUXE
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796201944; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=Pdt04Q+lP75LEv98gsQarQnrKp2EgQoWKPkV0LudkTA=;
-	b=CPwGrUXE8Hkafc6+FLo7TiYH9SMzkj2UXLPEFE71l6MVH3F+IJEZT0H2thXv4Uc7iYwWwIOvmb5vMpjPMFjRFpdlgFksSOoV6ja5DNhFi+yGqBixCtBtwIwWsim6qtwmF+wQ+uomUpd6JiKB2yYpgIY8Of89oeO1kRsziLXTf9o=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XG95GVL_1796201935;
-Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG95GVL_1796201935 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 16:58:58 +0800
-Message-ID: <1bdd5934-39e1-44c6-b9c5-6bbac87eeb24@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 16:58:55 +0800
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=VgNUK8Zp
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796202200; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=r/6GNCbtUS5SfZWYfaVHE0MYAyCRWIHjGoFChUX4tPc=;
+ b=VgNUK8ZpasTKSMUMCJ1PVQUUoERSZUX5P3MCoFcOcFrKyT2gdmO/Nq9upIMvKy/DIMXKE8
+ tuQjvbUeLDDHU499gLlXvqzwG6eC4blXlzrVtwhROz7ScjbFC60mI2YdhMkpkeans2yyk2
+ WpZCcBT5Cr7mn6FdT0DaS6SEl2HjocY7DXf552VRQTVMTQodxkxcvcNs0QoVBGun7q9FSw
+ vJkzz4nP6sN+dKOxJKCcJeeHTE6HZwxXIblh33roa/NB5GKd9LI2+2m/9LmPcBf4t5j1bH
+ FxbAVKy8Vm/eEoFcgplvYkGxbW+aakq3zgKyzFyewbVCXwm7KvbGTChPXM5AYA==
+Date: Wed, 02 Dec 2026 17:03:14 +0800
+Message-Id: <d9210bcdf73fbe1ac8b6ec132865609a3ed68688.be5b28c8.0ab6.405d.b063.f46814ff7c44@bytedance.com>
+To: "Christoph Hellwig" <hch@lst.de>
+Cc: <brauner@kernel.org>, <linux-xfs@vger.kernel.org>, 
+	<linux-fsdevel@vger.kernel.org>
+From: "changfengnan" <changfengnan@bytedance.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,105 +57,60 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 06/32] mm/shmem: seal the size of SysV and shared anon
- files
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+16b0fded5+fb55fc+vger.kernel.org+changfengnan@bytedance.com>
+In-Reply-To: <20261202082058.1799710-1-hch@lst.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] iomap: don't call sb_init_dio_done_wq from the simple dio read path
+References: <20261202082058.1799710-1-hch@lst.de>
 
+> From: "Christoph Hellwig"<hch@lst.de>
+> Date:=C2=A0 Wed, Dec 2, 2026, 16:21
+> Subject:=C2=A0 [PATCH] iomap: don't call sb_init_dio_done_wq from the sim=
+ple dio read path
+> To: <brauner@kernel.org>
+> Cc: <linux-xfs@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>, <changf=
+engnan@bytedance.com>
+> Since commit bcb0d867a601 ("iomap: use bio_complete_in_task for
+> buffered simple dio read failures"), the simple read path doesn't
+> ever use the per-sb dio aio workqueue, so don't initialize it.
+>=C2=A0
+> Signed-off-by: Christoph Hellwig <hch@lst.de>
 
+Looks good to me.
+Reviewed-by: Fengnan Chang <changfengnan@bytedance.com>
 
-On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
-> A process can resize the underlying shmem file of a SysV shm segment or of
-> a shared anonymous mapping through /proc/<pid>/map_files.
-> 
-> We account these files by their size when creating them and unaccount
-> them by their size when destroying them, so resizing them can underflow
-> vm_committed_as and the RLIMIT_MEMLOCK count of SHM_LOCK, and add pages
-> that are charged to neither.
-> 
-> Consequently, an underflowed vm_committed_as lets the whole system commit
-> memory beyond the limit of vm.overcommit_memory=2, and the RLIMIT_MEMLOCK
-> underflow triggers a WARN_ON_ONCE().
-> 
-> Since commit 77142517990f ("shmem: update memory reservation on truncate")
-> we adjust the commit charge on truncation, but not when writing or
-> fallocating beyond EOF, and we never adjust the RLIMIT_MEMLOCK count.
-> 
-> Let's fix it by sealing these files against growing and shrinking when
-> creating them instead, similar to what is being done for SysV segments on
-> hugetlbfs [1].
-> 
-> Truncating such files and writing or fallocating to them beyond EOF will
-> now fail with EPERM, and F_GET_SEALS will now report these two seals.
-> As udmabuf requires F_SEAL_SHRINK, it will now accept these files, which
-> shouldn't matter, as obtaining an fd for them requires
-> CAP_CHECKPOINT_RESTORE.
-> 
-> It's highly unlikely that any user would rely on this: e.g., CRIU only
-> maps and reads these files through /proc/<pid>/map_files, and only
-> resizes memfds. A search didn't reveal any other relevant cases.
-> 
-> This has low urgency, as it requires CAP_CHECKPOINT_RESTORE.
-> 
-> [1] https://lore.kernel.org/all/20261125-hugetlb_fixes_2-v1-17-db27fd2f71a8@kernel.org/
-> 
-> Fixes: 640708a2cff7 ("procfs: introduce the /proc/<pid>/map_files/ directory")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > ---
-
-Make sense to me.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+> =C2=A0fs/iomap/direct-io.c | 7 -------
+> =C2=A01 file changed, 7 deletions(-)
+>=C2=A0
+> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+> index f00b0841fdd0..0d6ce1a30b2c 100644
+> --- a/fs/iomap/direct-io.c
+> +++ b/fs/iomap/direct-io.c
+> @@ -1001,13 +1001,6 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb=
+, struct iov_iter *iter,
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto out_di=
+o_end;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}
+> =C2=A0
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0if (unlikely(!iomi->inode->i_sb->s_dio_done_=
+wq &&
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0!is_sync_kiocb(iocb))) {
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ret =3D sb_init_=
+dio_done_wq(iomi->inode->i_sb);
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (ret < 0)
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0goto out_dio_end;
+> - =C2=A0 =C2=A0 =C2=A0 =C2=A0}
+> -
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0trace_iomap_dio_rw_begin(iocb, iter, 0,=
+ 0);
+> =C2=A0
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0bio =3D bio_alloc_bioset(iomi->iomap.bd=
+ev,
+> --=C2=A0
+> 2.53.0
+>=C2=A0
