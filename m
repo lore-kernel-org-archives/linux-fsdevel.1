@@ -1,78 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.185
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796222352;
-	b=fQQaovGVUjfZYZu2X8DwGIhKQ8Uv7MGeZgMo5/I5phTLZ92ICghcVc2As3BXXSZYvIjq
-	 Awj+oWrLJX326GNuAhV7z4gZwLGVmIE8w4lL/caVs1N+zQcClXPAfyXSZwi+OhHeekKp1
-	 xpEikwaBeJ/MP4jbQwC6uAnzutEJRIgck/+YOX7dkgKdyMVNF0APwUY5DVl9+TDQn0ey9
-	 0XrvpuqAlkDnmrJQpBrTT7zs1Ep/w59g6vnOxumHvcKvkx50Q9qqYoA4lEPO5zd59Oku5
-	 R40ixhTauRbnvyW5srdaf8cjIEauFAjqzsISW7TkZE4a4EgA62Cl7y7N1VG/1UDnUSQ==
+	t=1796222491;
+	b=qrS5X5WY5Tt11Xflih4sZMMNdT3A/OyEmL4sM+3LAM7DL/f+tKi3lINXxb7nR4z7HJxg
+	 d61ChrTkJt42jRk5vmQrQUaJMp3supcL6lmksaDveq8LgZdZaBKEVq7PzjUtXqAAeRwcP
+	 zDePBn8zELpOq/isepuDXXdCgqwW6Bx21wh494dndZjhlglOgJaD7YPiU/4Ok7VoPBycm
+	 B76na8Bu3zob8S7Ej1pzB61BJ/Ci8CjromkCxJajOg8VV2PfiyqPPK9nDvqTGX9vLC+VV
+	 po9sTXZyDQKyKAvyvyKtOsbPBBXG7vliYLATJ4wXTKgyWx3ESvGY+iA2JpXw348uOoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796222352;
-	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
-	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:Cc:
-	 Message-ID:In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
-	bh=+05arjCPOXRthPhrDd0Ye7ue9vNe5lvwCEfRLTzAq5Y=;
-	b=qqG0uH600qicRcqro8Ina9BXjr0IiCEfX2u3+keq1XTR3crUfVb1ltoOUlXPfXbcQD98
-	 b51hoHcyH1Y7i3qM+n0woaft+0nC1bARRaw9kv0VkV+wk/nGOsmHHVlbpmo1iUpKs2Ci5
-	 Z9WtY7GuniLmrzSVbP0CNawA0cBmUWx6Ce7ejl657SW7bofheuplXzwq5EaSoJFapyflY
-	 htBJ8Lj6GbwI+CKjON2NYyA2ClfNDiFCKHO8yLJVwTNb67JaobCdfW6GNjN7loVDm7rSa
-	 HWmIgrxuX7uxGHgDvoSUewjS2pWArH74DmdrsS6hKKkyzMe1sd8+yr9PvyUvkU1lPyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222491;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:
+	 X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
+	bh=hmVvwIKrhNBC3b3B8aUgHUMiN11blaotjOpTls56pa4=;
+	b=u8Wvo4+FnsRqF7tuDUHKZQguxszpaAlfcN4IJuiU4+IAS78SxwnVVDYAX0ljQfvkKZgw
+	 IRT+6k7OBbgWYMHuON2iMX0CUpl+qyxWC7HNDP+LszNjNsGEmgp71bQIxQpEuS3j2Cejo
+	 FDQOoGhQN37h9FK7An0KYe0WJa68AC+prCyX1QU2T8fTMyXsOA1qkJImvMw0IpULjK279
+	 NkVzWm75k7d9yhF/KmuBRM31qj6axaMankZtjZu8z2ok9VoFSQIl81N1f+t67/087u3sq
+	 FO4Da1sCkiTuRn7Zl//6lcqfmO1bPZqWSAb9HsaBdSvQM3Oqk3zL3KHX66ZXjTY46tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xs4all.nl;
-	spf=pass smtp.mailfrom=xs4all.nl;
-	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=vTaqcYi3;
-	arc=none smtp.remote-ip=195.121.94.185
-Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.185])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="PCp4Eu/p";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aO3gszm5;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="PCp4Eu/p";
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aO3gszm5;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FF2606A323
-	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 14:39:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47FF2606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E01F2606A31A;
+	Wed,  2 Dec 2026 14:41:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E01F2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=vTaqcYi3
-X-KPN-MessageId: 22a4c8dc-ee5e-11f1-964d-005056999439
-Received: from mta.kpnmail.nl (unknown [10.31.161.190])
-	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
-	id 22a4c8dc-ee5e-11f1-964d-005056999439;
-	Wed, 02 Dec 2026 15:39:10 +0100 (CET)
-Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.189])
-	by mta.kpnmail.nl (Halon) with ESMTP
-	id 2293859b-ee5e-11f1-92bb-0050569977a2;
-	Wed, 02 Dec 2026 15:39:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xs4all.nl; s=xs4all01;
-	h=content-type:mime-version:subject:message-id:to:from:date;
-	bh=+05arjCPOXRthPhrDd0Ye7ue9vNe5lvwCEfRLTzAq5Y=;
-	b=vTaqcYi3rYbQP/fDI6duy+pYyraD1kGAaeJ12NVfTFshRSQBLMKcxVRoa3GxnFdVihhyAWUPK75gY
-	 q532qlDsTd1yvjWCAPIQOupYuWavT2UzYP3Vv7rdW5G/OViDatiMYUW2NTN4/73FRGdUaYrp7Z9BNq
-	 N/EB2jxFrgc0ip5swCY3LEbxo8a1S3bxKMS6GZ3Zpl7X/JBs6sdebz/5k4RkgXCLDoBTRHBdGy237U
-	 HL4pWbdc0O1hdD2kB7zihwOl/vE+i/pHtLB0RhbtubzU0bH2j0B88bvMtY0tzEfbTt3HUFdu2POw5Q
-	 doysNcErrLr5XHWeW3H5VeH6SGwgX1Q==
-X-KPN-MID: 33|MopagRDs+rS5gXZROsjHcJ7uN5SB4WnoT5Eevtz2lI0Ssk2K8MC1b25ehcnstEt
- fDTZDkXY+qLze7d9H7huYIYth+34jYwkh9Zve1wn/rCM=
-X-CMASSUN: 33|Cw2Qc//mSzG6xvFxNTZjm6RfWbQBvULFUP8IsogmIYtZ7lWu2FO8OEcjLBRW4de
- ke4Ku+C7MYGUazARZSRp0aw==
-X-KPN-VerifiedSender: Yes
-Received: from cpxoxapps-mh01 (cpxoxapps-mh01.personalcloud.so.kpn.org [10.128.135.207])
-	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
-	id 228779ce-ee5e-11f1-acfd-00505699eff2;
-	Wed, 02 Dec 2026 15:39:09 +0100 (CET)
-Date: Wed, 2 Dec 2026 15:39:09 +0100 (CET)
-From: Jori Koolstra <jkoolstra@xs4all.nl>
-To: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Tejun Heo <tj@kernel.org>, "T.J. Mercier" <tjmercier@google.com>,
-	driver-core@lists.linux.dev, Shakeel Butt <shakeel.butt@linux.dev>,
-	Ian Kent <raven@themaw.net>, Meta kernel team <kernel-team@meta.com>,
-	stable@vger.kernel.org
-Message-ID: <871107479.3496122.1796222349878@kpc.webmail.kpnmail.nl>
-In-Reply-To: <20261120-work-kernfs-delete_self-v1-1-514a35d04431@kernel.org>
-References: <20261120-work-kernfs-delete_self-v1-1-514a35d04431@kernel.org>
-Subject: Re: [PATCH] kernfs: clear i_nlink before deactivating removed nodes
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PCp4Eu/p;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aO3gszm5;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PCp4Eu/p;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aO3gszm5
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 3EF112268C;
+	Wed,  2 Dec 2026 14:41:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796222488; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hmVvwIKrhNBC3b3B8aUgHUMiN11blaotjOpTls56pa4=;
+	b=PCp4Eu/p8B8VuRmqB0+hf6GYSIJy/C7FTQLNhV3n3j9C6O64EPibLwZWjAOtB4rAdHb5+V
+	T8HRM8PoZ4Eu/zitX98GZI9WeUncDJwBHuTh+ZDXI23z19/sw6iJgF6n9d2A4FJzk5G0pN
+	89VfjU8+hKh6eYxYXh9ZuyBzYRSvp44=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796222488;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hmVvwIKrhNBC3b3B8aUgHUMiN11blaotjOpTls56pa4=;
+	b=aO3gszm5M5gsmFWDGE8BxP0UgYrDS/E/LJg48n8ByJPk6UuCUx+vYHmfk28kRssnFNv7jK
+	gIyuYDFxTbLD0ZBA==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b="PCp4Eu/p";
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=aO3gszm5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796222488; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hmVvwIKrhNBC3b3B8aUgHUMiN11blaotjOpTls56pa4=;
+	b=PCp4Eu/p8B8VuRmqB0+hf6GYSIJy/C7FTQLNhV3n3j9C6O64EPibLwZWjAOtB4rAdHb5+V
+	T8HRM8PoZ4Eu/zitX98GZI9WeUncDJwBHuTh+ZDXI23z19/sw6iJgF6n9d2A4FJzk5G0pN
+	89VfjU8+hKh6eYxYXh9ZuyBzYRSvp44=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796222488;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hmVvwIKrhNBC3b3B8aUgHUMiN11blaotjOpTls56pa4=;
+	b=aO3gszm5M5gsmFWDGE8BxP0UgYrDS/E/LJg48n8ByJPk6UuCUx+vYHmfk28kRssnFNv7jK
+	gIyuYDFxTbLD0ZBA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 116D613505;
+	Wed,  2 Dec 2026 14:41:28 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id rMEnORcuEGvPbQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Wed, 02 Dec 2026 14:41:28 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 8B4378D3C6; Wed, 02 Dec 2026 15:41:27 +0100 (CET)
+Date: Wed, 2 Dec 2026 15:41:27 +0100
+From: Jan Kara <jack@suse.cz>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org, 
+	jack@suse.cz, david@kernel.org, axboe@kernel.dk, 
+	Christoph Hellwig <hch@lst.de>, hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org, 
+	tz2294@columbia.edu, ritesh.list@gmail.com, chentaotao@didiglobal.com, ziy@nvidia.com, 
+	bigeasy@linutronix.de, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, 
+	mhocko@suse.com, apopple@nvidia.com, byungchul@sk.com, gourry@gourry.net, 
+	joshua.hahnjy@gmail.com, matthew.brost@intel.com, ying.huang@linux.alibaba.com, 
+	clrkwllms@kernel.org, rostedt@goodmis.org, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com, 
+	shakeel.butt@linux.dev, kernel-team@meta.com, stable@vger.kernel.org
+Subject: Re: [PATCH 1/4] mm/migrate: preserve PG_dropbehind across folio
+ migration
+Message-ID: <ecfuivjyi7urb77mv47zor3wjqd2dyszvb6cqw574vi2lyjyr4@cxaok4sywhs7>
+References: <20261202142513.2951661-1-usama.arif@linux.dev>
+ <20261202142513.2951661-2-usama.arif@linux.dev>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -82,100 +121,88 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202142513.2951661-2-usama.arif@linux.dev>
+X-Rspamd-Queue-Id: 3EF112268C
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-11.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.cz:dkim,suse.cz:email,linux.dev:email,suse.com:email];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[35];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_TLS_LAST(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	TAGGED_RCPT(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	R_RATELIMIT(0.00)[to_ip_from(RLzpx5pxryempfw56thk9gumsg)];
+	MISSING_XM_UA(0.00)[];
+	FREEMAIL_CC(0.00)[linux-foundation.org,infradead.org,suse.cz,kernel.org,kernel.dk,lst.de,cmpxchg.org,columbia.edu,gmail.com,didiglobal.com,nvidia.com,linutronix.de,suse.com,sk.com,gourry.net,intel.com,linux.alibaba.com,goodmis.org,kvack.org,vger.kernel.org,lists.linux.dev,surriel.com,linux.dev,meta.com];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[linux.dev:email,suse.com:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.cz:dkim,suse.cz:email]
+X-Spam-Score: -11.51
 
+On Wed 02-12-26 06:24:36, Usama Arif wrote:
+> Migration moves PG_dirty to the new folio but not PG_dropbehind, so a
+> migrated dirty dropbehind folio is cleaned without decrementing
+> WB_DONTCACHE_DIRTY. The counter leaks, and every later RWF_DONTCACHE
+> kick asks the flusher for that many more pages. Copy the flag along with
+> PG_dirty, before the new folio becomes visible.
+> 
+> With RWF_DONTCACHE writes and compaction running for five minutes, 1313
+> to 1709 pages leaked, all of them migrated.
+> 
+> Fixes: 88d6f128d06d ("mm: track DONTCACHE dirty pages per bdi_writeback")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
 
-> Op 20-11-2026 21:59 CET schreef Christian Brauner <brauner@kernel.org>:
-> 
->  
-> __kernfs_remove() deactivates the whole subtree first and only clears
-> i_nlink on a node's inodes later, once it unlinks the node from its
-> parent. In between kernfs_dop_revalidate() already fails for the node,
-> so a lookup that runs into one of its cached dentries kills the dentry
-> while i_nlink is still 1. For a file of a cgroup that is being removed:
-> 
->   rmdir("cg")                          stat("cg/cgroup.events")
->   css_clear_dir()
->     __kernfs_remove(cgroup.events)
->       deactivate the node
->                                        kernfs_dop_revalidate() == 0
->                                        d_invalidate()
->                                        dput()
->                                          dentry_unlink_inode()
->                                            i_nlink == 1, no IN_DELETE_SELF
->       kernfs_unlink_sibling()
->       kernfs_clear_inode_nlink()
->         i_nlink == 0, but the inode has no dentry left
-> 
-> The inotify watch keeps the inode alive, so nothing ever sends
-> IN_DELETE_SELF for it and the watch only goes away once the watcher
-> closes the inotify fd.
-> 
-> The window covers everything between the two loops in
-> __kernfs_remove(). kernfs_drain() drops kernfs_rwsem and waits for the
-> active references and open files of the node, and the clear itself
-> waits for kernfs_iattr_rwsem behind every concurrent permission check
-> and stat(). In a VM with a few threads stat()ing a cgroup and one of
-> its files while the cgroup is removed, IN_DELETE_SELF for the watched
-> file got lost in 16 to 33 out of 150 rmdirs, and it didn't show up even
-> after dropping the dcache.
-> 
-> So clear i_nlink in the loop that marks the subtree as being removed,
-> before a node turns inactive. kernfs_rwsem is held for writing there, so
-> no new inode can show up for these nodes while the loop runs, and once
-> a node is inactive kernfs_get_inode_locked() refuses to attach one. Two
-> overlapping removals may clear the same inode twice, which is fine.
-> 
-> Fixes: eea5d2bb34ba ("kernfs: Send IN_DELETE_SELF and IN_IGNORED")
-> Cc: stable@vger.kernel.org # v7.1+
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Looks good. Feel free to add:
+
+Reviewed-by: Jan Kara <jack@suse.cz>
+
+								Honza
+
 > ---
->  fs/kernfs/dir.c | 12 +++++++++---
->  1 file changed, 9 insertions(+), 3 deletions(-)
+>  mm/migrate.c | 3 +++
+>  1 file changed, 3 insertions(+)
 > 
-> diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
-> index fb1dcf35d900d..aab5f5f12036d 100644
-> --- a/fs/kernfs/dir.c
-> +++ b/fs/kernfs/dir.c
-> @@ -1604,10 +1604,18 @@ static void __kernfs_remove(struct kernfs_node *kn)
+> diff --git a/mm/migrate.c b/mm/migrate.c
+> index 96b66a272379f9..81a8e46778610f 100644
+> --- a/mm/migrate.c
+> +++ b/mm/migrate.c
+> @@ -663,6 +663,9 @@ static int __folio_migrate_mapping(struct address_space *mapping,
+>  		folio_clear_dirty(folio);
+>  		folio_set_dirty(newfolio);
+>  	}
+> +	/* WB_DONTCACHE_DIRTY counts pages that are both dirty and dropbehind */
+> +	if (folio_test_dropbehind(folio))
+> +		folio_set_dropbehind(newfolio);
 >  
->  	pr_debug("kernfs %s: removing\n", kernfs_rcu_name(kn));
->  
-> -	/* prevent new usage by marking all nodes removing and deactivating */
-> +	/*
-> +	 * Prevent new usage by marking all nodes removing and deactivating.
-> +	 *
-> +	 * Clear i_nlink before a node turns inactive.  From then on
-> +	 * kernfs_dop_revalidate() fails and a lookup can kill the node's
-> +	 * dentries, and only a dentry dying with i_nlink at 0 sends
-> +	 * IN_DELETE_SELF.
-> +	 */
->  	down_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
->  	pos = NULL;
->  	while ((pos = kernfs_next_descendant_post(pos, kn))) {
-> +		kernfs_clear_inode_nlink(pos);
->  		pos->flags |= KERNFS_REMOVING;
->  		if (kernfs_active(pos))
->  			atomic_add(KN_DEACTIVATED_BIAS, &pos->active);
-> @@ -1638,8 +1646,6 @@ static void __kernfs_remove(struct kernfs_node *kn)
->  
->  			down_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
->  
-> -			kernfs_clear_inode_nlink(pos);
-> -
->  			/* update timestamps on the parent */
->  			if (ps_iattr) {
->  				ktime_get_real_ts64(&ps_iattr->ia_ctime);
+>  	if (folio_test_swapcache(folio))
+>  		__swap_cache_replace_folio(ci, folio, newfolio);
+> -- 
+> 2.53.1-Meta
 > 
-> ---
-> base-commit: ccf2a4692fed0fa77751d32d2690585127a152c5
-> change-id: 20261120-work-kernfs-delete_self-a1fdb64ebcce
-
-So the only change I see is that you mind end up with more ilookup()s when
-you have concurrent removals, but I see no issue with that. Can't imagine
-this is a load-bearing operation.
-
-Reviewed-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
