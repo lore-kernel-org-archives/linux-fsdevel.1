@@ -1,85 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796239545;
-	b=iP5jnm/ponCU2q7egiooqpUnPoXejas/YVGP7L7/e6CnbusbpVPl7epNUPSKRdASb8PJ
-	 q/iLhUIBQ20oE6COBD8KeptQKoVahhaJm4u3wscdF5FXYBne0JOCAkHLSDO7+5moFBMKK
-	 RmHwemE5OysKvnN7cieGPFS3F9MoHxtr4Q+JjUSj07aMmhAVdvnL/cZ/NHXtYz0zWi1q6
-	 +ITGJFNXbeN+i9iqmkl7CnWNxUwLBAaR3MngzgdhElSdvcczDL7d+ljpQ5vD6SKTEM/AM
-	 5To6WNZNNqbHXxzCgEiELwl3Fk408r+Danlq+UAHWrAhVLIl0onL8kMIc/lhEqG/qsg==
+	t=1796240469;
+	b=BQDLhihlH9GLMiHI968DIah1/gwg0MSsQKMs0JLJNN+jjKM2xSeSuMXNmAv416vDpnDe
+	 tEkPSr9X9+vXDXZPyVoX1K5qi+D7CQBM2nhgRJ/swb3vtndSNZWBUlNN12et2+nRSn9NE
+	 Bm2wGHjEDc32qCDP+DfQ+YEHe3cLvjWvl6aETG2edJoESF1vZHrQEIjVoAOnX4WqEG2z2
+	 CYyIF6zDjcdOEfX0f0JeFLGJi6gRosj2RxSRC5JqOCevIOjwSMfhPzuX1sq0JXd3scAG2
+	 C3J+2nzY8pcm5JC2sh22kzojzZBbWpxc9JnDO+51U6O2IgDVMOtWbdo6h13BVI4jGsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239545;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GKc50hBeFHEVHekZcCXdTqQ5Q86dGjVmVSKgv5AFDJA=;
-	b=MGLFb91/+Mhw43YhvY5/P29jn1WkhxIVk4MCuJZbckbMRB1LImiNDNqQkX08VIusGWBA
-	 zGwmWr2MXb3TSEhVlaCxUwNEvtDkCrOWskgc1tHiFk7K8N4HqsaKvAwABfF5MMujqWzQJ
-	 PeQA+zPf6GIKMYe8tYkie8Hmd9BpmqKT4o7pw/CKjPBe19jph4kIkGyglugOu8kEe6XMJ
-	 uumTZPx8aCLJvU3rrIgbWCtDPBD2K168m7bp2imy60AaLxUml3LID9h0bjVPP2Fx+sGm1
-	 NteyRbwbGOMGdcelgPrKblSxYt0TCnTfb3BFhUco3UYCxuHkNLl7J5yz1EEH+eMmcIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796240469;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=aqHny3hNS3Twe6iThQ1AGrdXgv/cN4JJAR8ilxLKQkA=;
+	b=eSed6N65U4whH4Q8QBn9vTszg7w4v0oXG7zatLCgv0TIfq8U8YzamVUHKsZPd7RnXmBa
+	 /UAM4JGeL/EYnSSSF7yXkJw4TiG5MKdarjO4/ECeiSjliIPEbi06lNcUoIIeADa7QVNwz
+	 mqhxrHYFgf1d7VBfZnJhM3qQOs+1B7vxfl4SpJyj57ipxvsmWjsnEgSE3waKPAhupG8ci
+	 ZWaz+q5Yzv4jG8wPzQ3jwxBWWYMmZ1o8eygncjFMgd76tqL2FTUG5CmwMBagqYRa2/SaZ
+	 8DqBapGPPCWmysZYx2mDb0wPTU+p70co6C3hYn5aFrm1ij3yEb6/x40EFjYZb8lyRoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcirwxX0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=lGQw6aFN;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=QxKm3LBg;
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA9E606A322;
-	Wed,  2 Dec 2026 19:25:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D126606A32C
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 19:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D126606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcirwxX0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CB581F000C1;
-	Wed,  2 Dec 2026 19:25:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796239545;
-	bh=GKc50hBeFHEVHekZcCXdTqQ5Q86dGjVmVSKgv5AFDJA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RcirwxX07RjemeS9nn2Pya8fpW1JksawZ0bVRs4urrKeDwo+20RjzVgrDl2U1kjDo
-	 Ce0PjbS8BbHYziS93soUJA5UPtp0RyoVBvN1WrgSASXO+gQoOmxRu1H+Df6PRNp43+
-	 Psv/3ByEFzhfVRRxaON8lfBm+8DuXxbetJl8ITTnNC7wOCmxqAL0qyODVeaB3jVOCK
-	 X6NCC+abl0P8EkWrbFiy32YsGTznGY09vR6NJL5LgCc3TWSS/t8yEuiSUaDabTlQFO
-	 hllqZxBhxBd446461M/FHGy1odTHC98PppTEcaXkXpb3YZPSdLbYQ57HQwHCT62DeB
-	 lIv0wWY+IKZbQ==
-Date: Wed, 2 Dec 2026 19:25:27 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Andrew Morton <akpm@linux-foundation.org>, Jinmeng Zhou <jinmengzhou22@gmail.com>, 
-	Hongfu Li <lihongfu@kylinos.cn>, Andrea Arcangeli <aarcange@redhat.com>, 
-	Mike Kravetz <mike.kravetz@oracle.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
-	Hugh Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Dave Airlie <airlied@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Mike Rapoport <rppt@kernel.org>, Mel Gorman <mel@csn.ul.ie>, 
-	Dave McCracken <dave.mccracken@oracle.com>, Andy Whitcroft <apw@shadowen.org>, Adam Litke <agl@us.ibm.com>, 
-	Rik van Riel <riel@surriel.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
-	Lance Yang <lance.yang@linux.dev>, James Houghton <jthoughton@google.com>, 
-	Yang Shi <shy828301@gmail.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Byungchul Park <byungchul@sk.com>, Alistair Popple <apopple@nvidia.com>, 
-	Wanpeng Li <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>, 
-	Kenneth W Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>, Michal Hocko <mhocko@suse.com>, 
-	David Rientjes <rientjes@google.com>, Joern Engel <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Michal Hocko <mhocko@suse.cz>, "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>, 
-	KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>, "Kirill A. Shutemov" <kirill@shutemov.name>, 
-	Sasha Levin <sasha.levin@oracle.com>, Guillaume Morin <guillaume@morinfr.org>, 
-	Wanpeng Li <liwp.linux@gmail.com>, linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Andrew Morton <akpm@osdl.org>, 
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH 19/21] mm/hugetlb: use the VMA lock to stabilize flags
- for PMD sharing
-Message-ID: <axBwH0Pjt7kyHr4D@gremlin>
-References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
- <20261125-hugetlb_fixes_2-v1-19-db27fd2f71a8@kernel.org>
- <aw7zsnRt4sNq3Hqn@gremlin>
- <CAJuCfpFr5_9XSwjbNdovgpPqBgE9C1tcvE38ayZv7iQQHywnYQ@mail.gmail.com>
- <b1ccbb99-b796-45fd-8d42-af4a3e0d4788@kernel.org>
- <CAJuCfpGiQ3ujrcVRRSkHm9rcbWzSWj7bLXrjZ60a0srFJRu5=g@mail.gmail.com>
- <46cdc685-9176-45d7-ab83-ac33cf35b5d5@kernel.org>
- <CAJuCfpFz9MjKQc_Ogf3gZF6NUYGvbvJBQiG_3oqZVDMztoNnMw@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=lGQw6aFN;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=QxKm3LBg
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id F2D5813003F4
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 14:41:07 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Wed, 02 Dec 2026 14:41:08 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1796240467; x=1796244067; bh=aq
+	Hny3hNS3Twe6iThQ1AGrdXgv/cN4JJAR8ilxLKQkA=; b=lGQw6aFNCIL00vTqjX
+	cYJMR+tcAmrkH8ZLBE/eFoqakOgHxD1mVsGO5DDryVXmrgiQVEHSlV/GX5qixKlZ
+	DeGWhxB7M6adAviiOFjTEbM/9NbD2ERfOuYHCA2WJSNWhVk+Xwx2ni6TFG/saOUa
+	Pr4n734KtG5JkQghoiCjDbBvTPVazLtLukFpPLImRwM6iA54RaRbjMHsYp5zBnPR
+	42NFFSx7t3WpAFkfdc/mUbHl78JgXiC/1rAdzxTllexYqTvWpkdMq7rwrvOKX2+4
+	9WnrFUv8KfscPlDkmEIDgDvOHlCayVjuEQxS//o9lx86NDzxjHe00A3NfG606zTH
+	YlPw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm3; t=1796240467; x=1796244067; bh=aqHny3hNS3Twe6iThQ1AGrdXgv/c
+	N4JJAR8ilxLKQkA=; b=QxKm3LBg/OT//jQHZaJvVZctrjqF9XvbTfEXZNg451n9
+	WHi1evb1WZgpIW/wau+eRe4jv2c7vU1Dy1Ja4ksvzbkeAXGssuvcY09IbOIlrpbc
+	gyDKaPGxhqDYMMUdr5VsyL0gannvKVDgOdpBPYEHWNgTHiS2vAH4mGZeAHRKpIHz
+	tdLl3I/Qr0lS1bvg5yEQNc77kJzpSAPS2BO8veeG+cikx8B5xV4G/Wp+1k/u6Ca3
+	FCINQCVo2kz/5rCZ582QeC0WlZ64DwlJt1NUDW+kNWp33WZk2EDJbRn6t+ioaFzZ
+	XNRQY7VPO2+KS9mXawuQHyyEFYL73Isws/WozTt2ow==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796240467; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:Th5wgktoHq2J1fgQrMcsuWHUkcZLQle1L1g2iV7k1+yww46
+	yZqj+0BDX/0DXB3L0zlczPer8ShbAiS4mrGz9nP7Ou2pv+G0zEyJR+5foto8BXMo
+	SLS1yM0lRteiYvlxBhKJvCgluKujc8z2WNLftFpOnXSfw36T0TFP853lMIsSBTfe
+	JAEY8b5Z91aeSP5+VDgO7PONU0ZckArXYDH5e0fTM1R/fHlxuMYntqlgZlgShiXH
+	pCn399hKbRk0uf19CUfX5equSWzadFt8o5XbfBMNTE9hHNkskQvHnAjbsTdIOaT+
+	Z45lQ9i7BwnMyBAmA7+PSk359r2mT4ya7XLbMgQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:ygsPzZHtaesbxftmHcfZy2FYGFpXbwy59jKl2ilrM0I=:Co/tmbuxkRRxQv5bAhDqvsGZ05hAdgcTOIYZeSKTdQQ=;
+X-ME-Sender: <xms:UnQQa6Mf9OEDE6P_uYHShCu4fnDJpOi9UqGAaMFnUVFZPbCOZ94LyA>
+    <xme:UnQQazy-MOmFp08DoV75cv5H7m8ZAchvBNVa3cLUv2tWSXYpGE9Xc6SkzvwodFzpX
+    _ijhXzdldIAXrh5abNB1_BR-yzMhVMtx0HDAhQiTiZBWIuxYY784-qh>
+X-ME-Proxy-Cause: dmFkZTFaLuNHKCmDhD2BA8L1mgcoMmy6BvPUUgkfoOIBomTaegByOv+KuwcI3IKxMKRmXq
+    XS+C9XnrDkhh81Y7fe4upMCVO6WpcGJrLOdqKm0bAMGiOOFmm1+t4BPhH2v8wbOyudQlxK
+    2khxDg1MQtPe6/RPKJNHjEmnbGAoE5SSL2F1B/FSmWSKvbbpuYHJ8OS4iEk52T8hBTIOLl
+    T8eQMgRvObZ1kZu14KgEUEW+6gf/6h+Eq0wqTIKmjQCnOOHtXLNYZnDp1L6iQDKuklqHT0
+    gYUp8D6ZHrRBR0vZHyjLhT5PrvQi5wHN11TR0pW3OvUqeP+UyY3wSf4B6HR1CoasJLqGY6
+    +cEFh1GypM6NaBB3OofVLLQMteISPN+SCwYJuv+LoXcgXnURXRrENDVMfk17xPHlTX34iK
+    tcjkyNrqGTCeKc3mCyOBIZTrGF/9b+n71a/Nn/0in8pQsCT4bXjOZVkG8SHF8B6vnYFfzo
+    3Bh4jSb2xtyb2uKWoi/AnPE+AkeUUx51Wj6H4BRFDMoAjOtKTu2A5t93gmFF/bOaxTHsRN
+    1qf4vQaC8EeaJlyNJdl+pn6eQyPt/HQ6J6Zt26KAfPYWZPu0qnb1G9KnUcj9S6HKGVTKhz
+    taXCq223tms3xtjYYF/SIPNtBMlrTy+tAKI580CEBRZ4CYFpzfCOI5XC4Tkw
+X-ME-Proxy: <xmx:UnQQazxkqxoIVQFD0Yfw38L7f9cSMsHm8BjOq525SKOGjoslTP-BOg>
+    <xmx:UnQQa9iZJcXqh0XsLxDSKK0Cd8hBZbC5_KrFsXVgp5kdqYlC_CSVmw>
+    <xmx:UnQQa_lsnsciVw0rTkosQiWSApFJaGyDbt2TXjfbuIAgwKSvJ_IiAQ>
+    <xmx:UnQQaziKl0ZP-uVbX_mhNcJwpLgajvRfTeag9F_VGu7Yq9vLZy9zYw>
+    <xmx:U3QQazK75oKaNxz0MeoELKN6WqWijWnOTEpF8gtRCk0jXTwua9tWLDuO>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id C460DB6006E; Wed,  2 Dec 2026 14:41:06 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -89,34 +114,64 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAJuCfpFz9MjKQc_Ogf3gZF6NUYGvbvJBQiG_3oqZVDMztoNnMw@mail.gmail.com>
+X-ThreadId: AdewOW5Vc26R
+Date: Wed, 02 Dec 2026 14:40:46 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Tejun Heo" <tj@kernel.org>
+Cc: "Christian Brauner" <brauner@kernel.org>, driver-core@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <20261202-b4-kernfs-id-wrap-v1-1-99d9a77c1300@bacik.io>
+Subject: [PATCH] kernfs: don't take a failed id allocation for a wrap
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 03:03:06PM -0800, Suren Baghdasaryan wrote:
-> > It's hard here: we hold the i_mmap lock, which guarantees for hugetlb PMD
-> > sharing that the VMA can't go away.
-> >
-> > That's very very special :(
->
-> Indeed, that's quite an unusual way of stabilizing a VMA...
->
-> Sounds like this is an outlier and not really a performance-critical
-> case (I might be wrong, so feel free to correct me). If we get more
-> compelling cases, a dedicated API sounds reasonable. Ideally it would
-> include assertions for the proper locks that stabilize the VMA.
+After one failed id allocation every new node of that kernfs root gets an
+inode number above 32 bits on a 64 bit kernel, and the 32 bit stat() and
+getdents() fail on it with EOVERFLOW until the root goes away.
 
-We've literally already seen a case with BPF doing something broken that forced
-us to change core mm. It's not a theoretical risk :)
+__kernfs_new_node() stores the result of idr_alloc_cyclic() in the u32
+last_id_lowbits even when it is an errno. The next id is below that
+value, so id_highbits is incremented as if the low bits had wrapped.
 
-And it ends up being VMA people who have to deal with it.
+Reproduced with failslab on radix_tree_node while making cgroups, the
+inode number of the first cgroup made after the ENOMEM:
 
-So anything like this would have to be explicit, i.e. a variant of a VMA lock
-that takes or at least asserts the required lock.
+    before: 0x1000002c0
+    after:  0x2c0
 
-Hugetlb is obviously not a great example as it's doing a lot of things you're
-not supposed to do (their own variety of 'VMA locks' especially) and 'gets away
-with it' because it's historical.
+Getting the last id once more is a wrap as well, and the stored errno
+covered for that after an ENOSPC.
 
---
-Cheers, Lorenzo
+Fix by only recording ids that were allocated, and by counting an id
+equal to the last one as a wrap.
+
+Fixes: e23f568aa63f ("kernfs: fix ino wrap-around detection")
+Signed-off-by: Josef Bacik <josef@bacik.io>
+---
+ fs/kernfs/dir.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
+index 800af10d9511e..95563c73aed78 100644
+--- a/fs/kernfs/dir.c
++++ b/fs/kernfs/dir.c
+@@ -671,10 +671,12 @@ static struct kernfs_node *__kernfs_new_node(struct kernfs_root *root,
+ 	idr_preload(GFP_KERNEL);
+ 	spin_lock(&root->kernfs_idr_lock);
+ 	ret = idr_alloc_cyclic(&root->ino_idr, kn, 1, 0, GFP_ATOMIC);
+-	if (ret >= 0 && ret < root->last_id_lowbits)
+-		root->id_highbits++;
++	if (ret >= 0) {
++		if (ret <= root->last_id_lowbits)
++			root->id_highbits++;
++		root->last_id_lowbits = ret;
++	}
+ 	id_highbits = root->id_highbits;
+-	root->last_id_lowbits = ret;
+ 	spin_unlock(&root->kernfs_idr_lock);
+ 	idr_preload_end();
+ 	if (ret < 0)
+---
+base-commit: b8e026b973764a52b92c0cdc1d3cf96f2abc1058
+change-id: 20261202-b4-kernfs-id-wrap-99d9a77c1300
