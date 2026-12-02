@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179174;
-	b=pahM1cEDS14+dLbgyNyPZ3J7s1HqEGrYgxCP7cVNEZcbkeg1Jm2OCd3i9FLdJYUDVT5J
-	 v7NFz3icoPn2+SQt8sCVf06YEHKtzdvzxIt8ieKYrvtIP4yEustmPJmh/pgTLxL39QSNl
-	 xG96WelbZF0Tja1f6CtOecndikoHHBhbQ8kU3uagO8Luo0P6Xu/QuWJKJpvC+U1X0W9wu
-	 81gYMyDshMGnb3XL6mPKWxIFqk7B4kHoAJztnYS23oFlQEBObCuTpaQfS4YlOFU2WImKG
-	 Wx0gX/cnhlMAiJvrYWZz1t4CZMcBE1VkaeJ08DNC6vfptSE/u8kQPQqbj5jURg0v/YQ==
+	t=1796179169;
+	b=O9Fxs8DqY3otr9V7B6BPY7WT7OZU4gQ6rpmjPUMoBp5ZH3/iCwmeHrL53HAdAJQlUgNO
+	 N1ICGzUhuSOcmoW7HZGhKg147dG+61SBvHUhGL86UVd2qm6le6IuuTyyBwd2i5+akX9m1
+	 o9k4QFeKOLERJNJ8qkMjvbM6tx7GSPpxDUbjKR8/Fqr6HX3LqaR7E/zXk+dTNp/COB7xG
+	 ACGG53n9h9PBL8AkIHYekqo5gHc040OFrXl9/mzdubAi0/ob/3epukit36WWFJMCPCdIz
+	 E0Riln8Wbk34ljWw4FudeuK68AUtWiFnqmUbM6ylaHQO6YQsClUid/d20kQMXcLiqQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179174;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179169;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=TMeReKoC4NvpZzCgrCHSVmIs0gx+dcl0dloObctf+IA=;
-	b=u0TZiqn6iLuUPhso/2mS2UEpcQYk719QXqdpOj3AjjymOTsuyW2WAP0izMBOjitSJms8
-	 E+P3j4M3IQRjX97+jTdnWjbOwZEPYy0qFJq11rEp5YFSrhwVCFLChyZGc0Bom/3c74DU/
-	 gSkOKdB5n5qAELehCrwjZlAoNj8SnHEp83001nEhptVYbp8JiCxAnyVpGgT+Kbje0BXzz
-	 q4xEb1wEmo1BAQ2y52m3vXduyENgyuBbp7egAmlRe5IcoqvJC/sxOzkUY1FYrYJ07v8GA
-	 7bqLbEMREE8m+8qH029T0xfN4No9P7lpPgt3P2M8AMvsmjrIqI0NjNUAlwGiPf5hRJw==
+	bh=uYM6bE3hfstdDWUjpvRSDQ+mOPm6FPie6rLt8UvL9Ag=;
+	b=NXlGj2HpBJSGsFxtUEup+ZkYFo4xN31GrehqM+9Ob5IjGa/A5//taflcDWTQungfPlEB
+	 3ek1h6iAvMgt9kwJHWh2/Zk0mDndf9MTn2exVwZ/7erEOoq9VzLahpAtC+6k1H8ChxSXG
+	 RMxENOQOLzaLg0z5onX6rvZpua+blwGSEdK7QluGKz5FwPKS26WW2T9w2c1G4bxy5DyIy
+	 36dKfqxWPS2ovXYWPqr3iPo6SerT6gIoKXoj7LoNA1x/k2xm1ChOLW4RSuzoQuIYKz97j
+	 jZ/rh3AuGWWDS/J/w93oJjRA0tR+VxCda+Oj/9WX8fNCebdVZGvx00R7NNGlBJdtpgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="TgW1etZ/";
-	arc=none smtp.remote-ip=209.85.214.199
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kEv1hb89;
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DAF160A5BFE
-	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 02:39:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DAF160A5BFE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EBC560A2602
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 02:39:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EBC560A2602
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TgW1etZ/
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f1426c0ee8so39335445ad.2
-        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 18:39:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kEv1hb89
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3ae19907a31so12436239a91.0
+        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 18:39:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796179173; x=1796783973; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796179169; x=1796783969; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TMeReKoC4NvpZzCgrCHSVmIs0gx+dcl0dloObctf+IA=;
-        b=TgW1etZ/dfUyPSVX1dKtiY/hpaQxZCgZRthgYbBjU/zCkNmiuEEFRveTkPh425bd+0
-         +iFm7Ioe5l1nd6U9U/TtPlyRH00Dc7MVFCGRD3WRDxnXpwh9L82Q7hSHqpa/YqTIM6lU
-         heaHgv0KgpAfxaEOIuLPN2J5M37pfaTgaVsFEQ8ascfkK/dhaYM0nDunrYzUJucoOE+X
-         lQPdYfNi3ihLK+sdNvX6YkKOjwqTUwSZvwmAYVkar3BwiDTK+ZmOF1w/PPRss5nT/MdY
-         +rQCxvPeISfjsvkhZDMGR6lW60Fp2Za073bFK5EUf98kaVp3GFrnxWYqwSSoa0uGewMe
-         7YVA==
+        bh=uYM6bE3hfstdDWUjpvRSDQ+mOPm6FPie6rLt8UvL9Ag=;
+        b=kEv1hb896QzyA4eKxU1WvnOtzonCkmLbyv6pXol1jmybxkmVPfarplHii3MjdlDD9h
+         1QsgYP7Qr2k3qIGhNC2wZHxrxSwcpusYG8n0jbDDijqG/w4cYuvmyLkvnMrRY26suRj0
+         +OOT9xU+O0MLZi0uWgW+imTjOg9vASdzRGjszEeRurkoqO5aonwk9VG9LhZLxBby8C75
+         +cLuXp178ob7WkKc1zhZ9bYIgCQhNfOMbHp4SjF5sgXYelL5rs67h+RrtesriGY6mhPD
+         b206QzccbOWZCsVRNF34jc7hlE2dCibU8tmojvo/HxEdFJP99cUSSKaLCbJdn3Q76pMu
+         Q9dw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179173; x=1796783973;
+        d=1e100.net; s=20260707; t=1796179169; x=1796783969;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TMeReKoC4NvpZzCgrCHSVmIs0gx+dcl0dloObctf+IA=;
-        b=m2z9/x3PUJAF0uqXkCUE+UwLN0f9br7CvRncrKhb7wG631nUpT8eD6jY7zmrAqiVCP
-         pjtSz78vmFxcR6NR6Sd3PGHdGDGgWIpqcIedLdD5zy26dZENnSctiUC+5Rijo+TmC33+
-         juaoUMkayKzCiQ1dswr2iEhRwX6LwyyfQ9MFFLfPm6UFvTfE7Lzssvfk5PTndb5XWzq5
-         Ijpfohxx2g+gowH4DeUIiuNXtSWBU2UCcCSzYHwuFK/T93D+yMCCDgX37HMkYPs8OtbU
-         7WfzvZqap1TbOi3CQlRVbHSozsKSz/2/4iS7GrWS12Q8cUVEBxmsvury8f8Qij1f1cV2
-         400g==
-X-Forwarded-Encrypted: i=1; AL+hErFmqT9z56BUZ3nex1FxQHMp69Cne+FZcThj00KcXkp8XGjQvOyyZdzdKaX6ppV5Xe5viSzHan1Ei/JHTmX7@vger.kernel.org
-X-Gm-Message-State: APuU4Z+UyyaGVoqxk5igBKuk/XdX/uYt+K+wIj6jQ04Y+MaKUYh3R4oj
-	uZw1Dr3ekvnFoYdM0062bZflYoum/GLdxcQt40dUeNWdw7VeQdclUekOVmE50O+FlUx1cAjbExV
-	h81ViuTODjO9rshbMG9xaiQ==
-X-Received: from plrc4.prod.google.com ([2002:a17:902:aa44:b0:2f0:43fa:d088])
+        bh=uYM6bE3hfstdDWUjpvRSDQ+mOPm6FPie6rLt8UvL9Ag=;
+        b=H34dLW5DwbPdhmi/x1MfOUaT0encSZxkjr/LmPcFt/cX08mz0BoINNP6ldAqI98gxT
+         gBfuzTT94JMWNdImth5CqMKzbuI9A2fBo/qGkGIxRs1AjHFEy7kEALRHMgzOeTC1LuP6
+         xQ7qGTA6YeQ3/uNQgsnshcLjvrXS+/+HTsxHAZl2LCVUkFTQtZGTyJrAIZO2NBcDSPiX
+         3lKLcfxqRTnpzYG79oyUVYKa8cltymKN5tyupeEPWJ0Da1WoEmX/WZNUmqKuZg7vOHzG
+         De/FYZlQ/vV6I9n12Oevp9mBaUdCScE7lvEE/J8/mwNgEMj9Kn0LCpQFPso0rD0Q90QM
+         +R2Q==
+X-Forwarded-Encrypted: i=1; AL+hErEPeucnUDcdX2aYEdRZa/1DW6trb7OhdTO6Ax0kjL9z6NEJn3harm3kDAKqFzmmpQohfb7hLMTfynBX3qnR@vger.kernel.org
+X-Gm-Message-State: APuU4Z/mtNCt1R53Wc9iOzZ2SHvqCSBaHJfI1vqAZ/jgw017P1W9/hN5
+	ayw8ftsegStNTbzIpU/UKeWLO3Gymxbw7htOCMoUkqQQfz1GHkY5+h10tfVQT3K5753I2CkQBNi
+	A7zlf9MPrz1gDHPDs2Tmy2g==
+X-Received: from pjbov16.prod.google.com ([2002:a17:90b:2590:b0:3b4:c0b:389d])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:903:440c:b0:2f1:4efb:5636 with SMTP id d9443c01a7336-2f14efb56c4mr81598785ad.61.1796179172966;
- Tue, 01 Dec 2026 18:39:32 -0800 (PST)
-Date: Wed,  2 Dec 2026 02:39:12 +0000
+ 2002:a17:90b:3e81:b0:3a8:337d:228a with SMTP id 98e67ed59e1d1-3b41c7bc57cmr25880218a91.6.1796179168402;
+ Tue, 01 Dec 2026 18:39:28 -0800 (PST)
+Date: Wed,  2 Dec 2026 02:39:09 +0000
 In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202023920.595207-6-jthoughton@google.com>
-Subject: [PATCH v2 05/12] perf/core: Don't unwind the user stack without an mm
+Message-ID: <20261202023920.595207-3-jthoughton@google.com>
+Subject: [PATCH v2 02/12] btrfs: Don't copy encoded read data to user memory
+ when canceled
 From: James Houghton <jthoughton@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
 	Arnd Bergmann <arnd@arndb.de>
@@ -110,58 +111,49 @@ Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
 	James Houghton <jthoughton@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-get_perf_callchain() only checks is_user_task(current) when the regs it
-is given aren't user mode regs. That's fine for perf events: a task's
-own events are torn down by perf_event_exit_task() before exit_mm(), and
-samples from CPU-wide events go through perf_callchain(), which already
-skips the user callchain if current isn't a user task with an mm.
+btrfs_uring_read_finished() copies the data of an io_uring encoded read
+to the submitter's buffers with copy_page_to_iter(). It runs as io_uring
+task work, but io_uring may also run it with tw.cancel set from other
+contexts when the submitting task can't run it: from a kworker when the
+submitting task has exited (io_tctx_fallback_work()), or from
+io_cancel_local_task_work() when a DEFER_TASKRUN ring is torn down.
 
-However, BPF's bpf_get_task_stack() (and bpf_get_task_stack_sleepable())
-call get_perf_callchain() directly, passing task_pt_regs(current) when
-called on the current task. Those are user mode regs for a user task even
-after it has gone through exit_mm(), e.g. when the helper is called from
-a program attached to exit_files() or to the dying task's final
-sched_switch.
+In a kworker, current->mm is NULL, and the copy does not reliably fail:
+the user half of the address space belongs to whatever mm happens to be
+lazily loaded, if any, so the data may be written into an unrelated
+process.
 
-perf_callchain_user() then unwinds the user stack without an mm. That
-access does not reliably fail: the user half of the address space
-belongs to whatever mm happens to be lazily loaded, if any, so the
-unwinder may read another task's memory. This affects e.g. arm64,
-riscv, loongarch and csky, whose perf_callchain_user() doesn't check
-current->mm itself.
+Don't copy the data when the task work is canceled, and complete the
+command with -ECANCELED.
 
-Check is_user_task(current) regardless of the regs' mode.
-
-Fixes: fa28dcb82a38 ("bpf: Introduce helper bpf_get_task_stack()")
+Fixes: 34310c442e17 ("btrfs: add io_uring command for encoded reads (ENCODED_READ ioctl)")
+Reviewed-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- kernel/events/callchain.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ fs/btrfs/ioctl.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/kernel/events/callchain.c b/kernel/events/callchain.c
-index 9d24b6e0c91f..a451ca2a5573 100644
---- a/kernel/events/callchain.c
-+++ b/kernel/events/callchain.c
-@@ -245,11 +245,15 @@ get_perf_callchain(struct pt_regs *regs, bool kernel, bool user,
+diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
+index ba239d0d1a6d..51ac911c8afd 100644
+--- a/fs/btrfs/ioctl.c
++++ b/fs/btrfs/ioctl.c
+@@ -4633,6 +4633,16 @@ static void btrfs_uring_read_finished(struct io_tw_req tw_req, io_tw_token_t tw)
+ 		goto out;
  	}
  
- 	if (user && !crosstask) {
--		if (!user_mode(regs)) {
--			if (!is_user_task(current))
--				goto exit_put;
-+		/*
-+		 * Even if @regs are user mode regs, e.g. task_pt_regs(current)
-+		 * passed in by bpf_get_task_stack(), current may already have
-+		 * gone through exit_mm().
-+		 */
-+		if (!is_user_task(current))
-+			goto exit_put;
-+		if (!user_mode(regs))
- 			regs = task_pt_regs(current);
--		}
- 
- 		if (defer_cookie) {
- 			/*
++	/*
++	 * If the request is being canceled, e.g. because the submitting task
++	 * has exited, this may run from a kworker or in a different task, so
++	 * don't copy the data to the submitter's buffers.
++	 */
++	if (unlikely(tw.cancel)) {
++		ret = -ECANCELED;
++		goto out;
++	}
++
+ 	if (priv->compressed) {
+ 		index = 0;
+ 		page_offset = 0;
 -- 
 2.56.1.911.g883d8bcb20-goog
 
