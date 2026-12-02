@@ -1,101 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179753;
-	b=Gv5QMaZN/2mNXglewCH9APhXwbwe6ucfwodhdU8ysPLzcDsJo96a0tDlpVl50+55iyKS
-	 tdDXXp9/4Iy5lgn3ndwjqTcQT60LmyVoZw607QbNwQzNVvaw+0kPmIsY23BV6YzmuUSvt
-	 KDcV1E7gKSS8Ec1zs8fahpHznntbJ0QnVgi22qPGFO6TKXnuYGgegoVlrQ8/nEPmk3Vcq
-	 A5XerIUOnK7fXrr7Jybopa3t7edmnmFKL751UKgvBB8u2fT2HDLHIyDSb6Bmg/qggcm9U
-	 CKdeyWGJ/d49l+3AaEBW1IxqVVSDPXwnMOmYeLVnVe8dGJ3GTUOrPKchcSKUdRCHSyQ==
+	t=1796181339;
+	b=Q3fJLJwzPxw7tMrQq0xbhFRH4KALHtmEeXw7uV2wC+dxAZf++j7bbe+8xOLc3AQYRNgz
+	 YNinze5IGhlsb4uegvmRtz3OSoJ9UzYDSrf/0AUrc0ByFDpMTF7U70u6LZ1gwV7TGmMCk
+	 2aDrF6T9OpaCHhCg41CtWjrDSVECSxRnNWC1mPLGFVOG9nt6UzeNZniLx4tQVwlLA84Z4
+	 094gUTssfJGoALw9WtY7P5592NwM87Uo8oxroFlXaml4c7g8BUNoIDsYHgZXUQAzbex1U
+	 Nhm4eHzQg6DoLZ8sFsh77PqcIBXTaW8kRhrYda9YR7cBY2lzHF8ruNqWgWLAlHMve6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181339;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=+VX6o4yWv1zjpUfnPPQ2Gr5215d8sODKmGqMb+9yanw=;
-	b=sze7cAPJ4goh4JjuGwBJQiGF7X03ivTe1uBBUkdVTgLBA3CDlvQlIU6s7G8g3Mml71D4
-	 KlCrVAg6UV492ti0IOL4ItJhBs3tkpHADhvUGHMSiyXC+aNbfqvd9Uh7zhBwl7ubYGEQK
-	 70XEL6arzJ+A9BMUVHn3aWiCrHEJo+CTY8zbBbJzdN32v2yOK6fnV0z9W0ZNzJrtA9aj2
-	 /t3tlUbSbBQVi0b6W/SXRnVgsj7Kct86IdY8e8BURO6YUSNFx8NKCvHKSrABT6Wn0rjhh
-	 Pu5UpbkvMQLeNyIpvKlLvYOXvTeBttj4UTnbattHRfx1nX0MpAN3vzJU4hhaYe+Wrzw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kGi0BXqiXtzeJkySPvyRoBCp6pSyJjx7itfRCAdRoBs=;
+	b=Gba+7bHeNFcucwowwQBOOEnuIqgUP4WBymZCpcFoKXusuL4tIlmD51QUE1T3vBZ4Arav
+	 CiRclrQNDlVH7zOzzd/JMPtheUfdAYPYj6dEFVWx9p8arsTaSjvxkihQB1AYqp4gmEcPV
+	 hdFmPzGVLNXmg34JSF8AUJTceToxVQXvKnJm2Fdh6H3Qb4eH00jf8x0ARUmoWsSHUFeQ0
+	 GdUg1WDA1vJOuYyiPj91dMsf0jk9tlp7BBEblt2v6va0H9zhhll4OfbFurCn08qlGIzHo
+	 QLtZTfuIImsuYv4/9cBmD40aumHjzYyMJlYxOeko87a3q5tKU7hyroYi+1L/tAKrRLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gy0iOyn5;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSh4IV9k;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED755606A686
-	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 02:49:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED755606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14C74606A32E
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 03:15:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14C74606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gy0iOyn5
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so114382175e9.1
-        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 18:49:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSh4IV9k
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-492690dd5daso9681520f8f.1
+        for <linux-fsdevel@vger.kernel.org>; Tue, 01 Dec 2026 19:15:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796179745; x=1796784545; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+VX6o4yWv1zjpUfnPPQ2Gr5215d8sODKmGqMb+9yanw=;
-        b=Gy0iOyn5J8bvQytmbZEqVPD8xoQnMdF/36CReqvF6hzQDipSuQmKYU4CkLKixaP2WO
-         a6NtVpZBxCJEbu62E0f406yBOcNXONpgDeju9bcpVh9x733+4ZcK9PIdyH6L26OIEgbL
-         5xhvNOsJZytzQNQMoaumTXXPhY+nBN2MpBJi7+y2AwMLCohsS2u6batZX/QJLJbNiGqe
-         c/B3CPsWZQ2b7K6xno2KtCPgP20XklAnPKUJ/QjfE2I6n+jmwzTYZZ1LcNJH1J6r3Mz5
-         m/WGpm2TuyKqYtvUWpMqYkDbRU5SsmIoTWQUkEjwuuC1ABOacBURElQebOEPX8DltQ4s
-         8jbA==
+        d=gmail.com; s=20260707; t=1796181337; x=1796786137; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kGi0BXqiXtzeJkySPvyRoBCp6pSyJjx7itfRCAdRoBs=;
+        b=jSh4IV9kw1rQqLhnlXNK+HgI8y6TD7OwBREQqZGHhLF1W3/qH3Y7rqp5gsAyGwm5Qd
+         FRJh6IHACbcFkx0XtLVWcOqvNhIuXGuHZ6eRqMm6HmcnFrL6Sjn9RjmSyXHjnhCYXWhQ
+         oryWIJXJtNsb+SLff0DUnWZQw8Ozc+NcIr2i50GviYZ08hKbtaYAAmAeX9VPOua0bOui
+         9D6Hjux+We0LrZwSDZi5pbbsYFbYwkwWwsfkK87opJnarGlFUcJ2mj54/IF+z+U6QAWL
+         LvW8FTsu/2yz7w8Y8tEoU569gL8KD0QOM6rZ/uHL+OFkMuApmfD1tcYHYQS9e2H24oa/
+         rmVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179745; x=1796784545;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+VX6o4yWv1zjpUfnPPQ2Gr5215d8sODKmGqMb+9yanw=;
-        b=q9zRmij7JJeXT9rDhaphreMulMkJuI6q8ELx0CvqCjCMDQTnTlvU1YBFSqTDcqyL+k
-         wmCTjHfio7IBWX3+sDB1+FLHNlFI/0F/xkoPcHq8RgYT3dgNG7aRSsExvMphh7hSsHmT
-         aF0iLM4RpVvc2o4iWfL45VVzML/tVm6PiQ44poRYh0ycrLSLAEmSLtS92+FN9ZFrCAtS
-         NxIZQiRWI0LbVg9L0k0gljP4OPl0jOl2OhYR1h76BcS57IcO7R0KmVDXaQiHNwnozA8O
-         8pO0QqcJloHLjKlEV9/jJ6P0QvVxj3UzCS+6bP26xIhpEB8c2JM25ISUXN9tY95ZsjTQ
-         /12g==
-X-Forwarded-Encrypted: i=1; AL+hErEImohPl6T8szO97Z+8N+FptkhFeiLH0VHSDoqM9GwcYhGD3eul0X8OU2saJxEUsi2SfCxb26j4JEAP54IA@vger.kernel.org
-X-Gm-Message-State: APuU4Z/yfZ3dq3pBlRGkvF9Ym4ofZXW13lNRlI5DyTPpRZ9ERIRlVlTK
-	DkD0exrWJGf55SsKc+/rQNqGG7pdaBtTZM1aE0/aO//v7cV5T5S5kS5B
-X-Gm-Gg: AZFdTZd7shF7/rYFQOrEanbA6gLAbOdKT8kUw89KsD6zN0t5gqlGEOKO9NCBv6RfhPf
-	gAVgc4aWU4ASRxWqhGY4wAKduvlKnfdop18Eb1N7525gBuraiws2pfMniKYUNIdMDnX5bnXNNy/
-	PrqzVbOQeY5rQqKxEGJJFy9alLBtwA9Rbz2lJZ2b34On7rtAXrz9xC6MSA3Xp1BO7zc49/7S3oZ
-	vQGCeOPneGpQ71WHvEE57IPN6cvJ/GV7tqIAzmovyhn5NneBcX1YZvDzpaHPUiIN1SpQb2zaS88
-	5rRe7VGoTmc/lfIFeg9yLCEjN7EZa/ebVYz5dv/TvlrxuAUZt4HkhpSi9IugAHDQo8ykPoKvnMd
-	5ebe+RYFWaykYaXrj2oBmQ/jg7V8ZOeBvyVDPKBdvJSpjnvph3TCv9dTjoN31JzdiiWbItDY5tN
-	tOmdN5ee+iNkpetElV9xKAhVNG+CU7ycl95oqqrsXjNxO9CvxHFFzps5sO67On112SuEwBhhqDV
-	q5KvuvNujIfK/8u8ea62MnQVslYgmUf5XhNiDwzjxSSFs0R4Vmi/ieP9zUcoK5vwjYmAYxqCsuE
-	FvVH8tc6JkcomjA1i39pmBmrDahyq3m8z/lpbl3Q0zeqDZMk9oVYdgLQybDYY7KuPFYJL1in2W9
-	e+JHPbg71lzi+6gk9S7smVBavMKznIz9eyrgPf7eP1i5vNZ1LcBb31K9Tl6yRXRI8HIrTg2lsTV
-	yXk9jHqxxHBtvS72AC4j8oQ+Db1jJSSPqGwkdVUyJbyXL0i7EjD4YuVdUuT8yFpmX6s0M=
-X-Received: by 2002:a05:600c:468b:b0:4ab:cc03:7f60 with SMTP id 5b1f17b1804b1-4bb8881b511mr796344035e9.18.1796179745354;
-        Tue, 01 Dec 2026 18:49:05 -0800 (PST)
-Received: from MacBook-Pro-von-Karl.localdomain (dynamic-2a02-3100-a5c9-8d01-34fb-c870-a93e-3922.310.pool.telefonica.de. [2a02:3100:a5c9:8d01:34fb:c870:a93e:3922])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9065744esm613193065e9.1.2026.12.01.18.49.03
+        d=1e100.net; s=20260707; t=1796181337; x=1796786137;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kGi0BXqiXtzeJkySPvyRoBCp6pSyJjx7itfRCAdRoBs=;
+        b=qc/DZxxBPpnEk2isyEhBIJ9LYmmt8uigXfDy54XhHPbEpNUghrPIYvr9jEMVxQgR+C
+         zG5fkL4CxlFz2VdEGaGujuFugyt6w+5PjAzXXuXuX3STPFOOhhR42SuXDuwigh1X2V0e
+         hVfNMOXNnTMWOFvMAp6qaShCC7Z2qfp1JOwNPPsMbldC32CfDaRLQfGimv7zwobjKd6Z
+         GaP7RF5WRMJKEAIWfaBZws2xg8TOBls9Joalcs+gBBgB8Pti+ITSoaTyMfdedB49vD5+
+         2mNj/mcW6aYXlTBo5Z/6JyMMJeTeYDWZ3NFYh+mz6gzHWDNM6jsSOc5dXKURfcJfXdQj
+         FjOg==
+X-Forwarded-Encrypted: i=1; AL+hErF68Gw4jd3t8qRR6pH/Nm2d43s9+NKrTqO56ZR+ENhaTj1t+LVXVrNeZkwa47pz/TlFUxUNmy2hQQivotLG@vger.kernel.org
+X-Gm-Message-State: APuU4Z/scqeEuVDy3ghpGA7PuecsOaFLJ2zroxJixQXKOIQqaI6e7wbX
+	skP7PGXH5n5aqLVLr+YD2hgI7zrWSZyACPLH31wVmKACh1qfuOksKPg8
+X-Gm-Gg: AZFdTZf5dPvwAyQkSiOO98CZ6xRKhXkPeZz3+kANbhZMR2ysHZbRpV9WnbIqPT6HorD
+	qyAdipzIkhEv2cD65nwoGMYH0GNBbWPC9zi6wGQMx4h8waEtMFkt4O5A4Ew1eSMCsVTZnbzMPDy
+	5Rf9qaL50NItdosbf2dEDFr1riCi3/lCNUGYBPj4a6CNHeYXBEekL+xhpEIBFN8PRJSiGMko52F
+	voLeEzNCAXB6miIoXa8KNYruVcXsUisz2HtZTy2TpC0l0WFNBVAIi4e/ihOpyb52O4G1G3BElxk
+	Hn551UIC5jJklulaR57rNIFPQtLw301SQDwGszK3Fv0lwhkakIIT/Wb4LmOjjxQ/XEUmptk6I9l
+	P8xixj7/ZgoY603kUXpQoHJyxWz/OYiTFJL0Ixr0zAEq5zN6e/c1E+ClwbjSjtlMl/ID5EVpg1b
+	bWG/UKbd16Ec0lkeyzQrm2DmHcYwEG9SJgV4PjSiXWBJGx5RFW0UTDl1PRKjbY/DXYyofA0M8vb
+	TqIir2qvN2VQ/3+KoL2cnan/zzbDq/qccBxZLlWPoLGa+RrXNCGsxd9nxxWlTkGOslhgwQm5dHV
+	VE5LsyVSqw6Ekl6zbGA1wCRfx+dAFEEWYl4/Yw==
+X-Received: by 2002:a5d:5888:0:b0:48e:4300:c70e with SMTP id ffacd0b85a97d-4abb46bc414mr72657462f8f.46.1796181337234;
+        Tue, 01 Dec 2026 19:15:37 -0800 (PST)
+Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.15.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 18:49:04 -0800 (PST)
-Date: Wed, 2 Dec 2026 03:49:02 +0100
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: tglx@kernel.org, peterz@infradead.org, linux-kernel@vger.kernel.org, 
-	mingo@redhat.com, juri.lelli@redhat.com, vincent.guittot@linaro.org, 
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, 
-	vschneid@redhat.com, kprateek.nayak@amd.com, paulmck@kernel.org, boqun@kernel.org, 
-	shuah@kernel.org, kees@kernel.org, viro@zeniv.linux.org.uk, brauner@kernel.org, 
-	jack@suse.cz, oleg@redhat.com, bestswngs@gmail.com, xmei5@asu.edu, 
-	xujiakai24@mails.ucas.ac.cn, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v2 00/13] sched/mmcid: fixes for execve, mode switches
- and affinity
-Message-ID: <aw-G53yuwO8BNjZH@gmail.com>
-References: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
+        Tue, 01 Dec 2026 19:15:35 -0800 (PST)
+From: Eric Curtin <ericcurtin17@gmail.com>
+To: linux-kernel@vger.kernel.org
+Cc: Eric Curtin <eric.curtin@docker.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	ceph-devel@vger.kernel.org,
+	ecryptfs@vger.kernel.org,
+	fuse-devel@lists.linux.dev,
+	gfs2@lists.linux.dev,
+	linux-afs@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-btrfs@vger.kernel.org,
+	linux-erofs@lists.ozlabs.org,
+	linux-ext4@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-nfs@vger.kernel.org
+Subject: [RFC PATCH v2 00/22] fs: Prepare for boot-time page size selection on arm64
+Date: Wed,  2 Dec 2026 03:15:03 +0000
+Message-ID: <20261202031533.1665444-1-ericcurtin17@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -105,54 +106,61 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 07:27:48PM +0100, Mathieu Desnoyers wrote:
-> Mathieu Desnoyers (13):
->   sched/mmcid: Move the execve() hooks into exec_mmap()
->   sched/mmcid: Add the allowed CPUs of each joining task to the mm
->   sched/mmcid: Serialize joins and exits with affinity changes by
->     pi_lock
->   sched/mmcid: Give no concurrency ID to user workers
->   selftests/rseq: Test the concurrency ID after a failed execve
->   selftests/rseq: Test the concurrency IDs across ownership mode
->     switches
->   selftests/rseq: Test the upper bound of the concurrency IDs
->   selftests/rseq: Test an affinity change by another process during
->     execve
->   selftests/rseq: Test the concurrency IDs after the affinity is widened
->   selftests/rseq: Test two race windows of the concurrency ID mode
->     switches
->   selftests/rseq: Test the last user after an affinity change during
->     execve
->   selftests/rseq: Test the concurrency IDs with an io_uring SQPOLL
->     thread
->   selftests/rseq: Test the concurrency IDs after clone3() into a wider
->     cpuset
-> 
+From: Eric Curtin <eric.curtin@docker.com>
 
-Two minor non-functional nits:
-- In 02/13, mm_alloc_cid_noprof(mm, p) still takes an unused @p
-  parameter.
-- In 03/13, sched_mm_cid_remove_user() adds lockdep_assert_held(&t->pi_lock),
-  whereas sched_mm_cid_add_user() does not.
+This series is part of the boot-time page size selection work for arm64,
+posted as RFC [1]. With CONFIG_ARM64_BOOT_TIME_PAGE_SIZE=y, PAGE_SIZE,
+PAGE_SHIFT and PAGE_MASK are variables chosen at boot with arm64.pagesize=,
+so code that needs a compile-time constant (array sizes, struct layouts,
+static initialisers, BUILD_BUG_ON(), case labels, #if) has to use the new
+PAGE_SIZE_MIN/PAGE_SIZE_MAX limits or a run-time value instead. For fixed
+page sizes both limits equal PAGE_SIZE, so behaviour should not change.
 
-Tested the full v2 series on edf8ee401674 in x86_64 KVM across KASAN and
-PREEMPT_RT kernels (both with PROVE_LOCKING=y), on 2 and 4 vCPUs, plus
-W=1 (fs/exec.o, kernel/sched/core.o) and CONFIG_RSEQ=n build checks:
+The patches here convert filesystems. They apply on top of the core series
+[1], whose patch 1 adds PAGE_SIZE_MIN/MAX, and are otherwise independent
+of each other. Patches authored by Ryan Roberts come from his v1 [2],
+updated for v7.4-rc5. The full tree is at:
+  https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
 
-- All five mm_cid_*_test selftests pass with zero failures (on 4 vCPUs,
-  mm_cid_bound_test cases 4 and 6 skip because they require >= 8 CPUs;
-  case 5 io_uring SQPOLL passes).
-- CLONE_VM / vfork() allocation-failure injection, lock-wait signal
-  tests, and ptrace SIGSEGV-suppression tests all pass with valid
-  mm_cid and no kernel or lockdep warnings.
+Testing: allmodconfig with the option enabled builds cleanly on arm64
+with all of these applied, and the defconfig kernel boots to userspace
+with 4K, 16K and 64K pages under QEMU/KVM (details in [1]). The code in
+this series is not otherwise exercised on hardware.
 
-Tested-by: Karl Mehltretter <kmehltretter@gmail.com>
+Tool use: these conversions were prepared with an LLM coding assistant
+(opencode with Claude Sonnet), driven by build errors and followed by an
+automated review pass. I have not hand-audited every patch, so please
+review with that in mind and tell me where you would prefer a different
+approach for your subsystem.
 
-I was assisted by an LLM agent.
+[1] https://lore.kernel.org/all/20261201015240.1017259-1-ericcurtin17@gmail.com/
+[2] https://lore.kernel.org/all/20241014105514.3206191-1-ryan.roberts@arm.com/
 
-Thanks,
-Karl
+Eric Curtin (17):
+  smb: client: Use PAGE_SIZE_MIN in the lock element build checks
+  fs/resctrl: Define the kernfs_ops as page-size variables
+  ocfs2: Use PAGE_SIZE_MIN/MAX for the page-count limits
+  ntfs3: Use MAX_BUF_PER_PAGE_SIZE_MAX for struct ntfs_buffers
+  ntfs: Use PAGE_SIZE_MIN in NTFS_WOF_MAX_PAGES
+  nilfs2: Test PAGE_SIZE at run time in the rec_len conversions
+  jfs: Use PAGE_SIZE_MAX to size the metapage anchor arrays
+  isofs: Use PAGE_SIZE_MAX for zisofs_sink_page
+  ext4: Use PAGE_SIZE_MAX for the inline KUnit test data buffer
+  ext2: Test PAGE_SIZE at run time in the rec_len conversions
+  erofs: Make the decompressor bounce buffers flexible arrays
+  ecryptfs: Resolve the PAGE_SIZE cache sizes at cache creation time
+  dlm: Use PAGE_SIZE_MIN in the lowcomms buffer size build check
+  cramfs: Allocate the read buffers at init time
+  ceph: Use PAGE_SHIFT_MIN in the ceph_fscrypt_blocks() build check
+  btrfs: Use PAGE_SIZE_MAX in a static_assert and min_t() for PAGE_SHIFT
+  afs: Use PAGE_SIZE_MAX to size struct afs_xdr_dir_page
+
+Ryan Roberts (5):
+  fuse: Check CUSE and ioctl buffer sizes against PAGE_SIZE_MIN
+  btrfs: Use PAGE_SIZE_MAX and PAGE_SIZE_MIN for compile-time checks
+  NFSv4: Use PAGE_SIZE_MIN to size ACL and xattr page arrays
+  coredump: Use PAGE_SIZE_MIN for the zero-fill buffer
+  fat: Use MAX_BUF_PER_PAGE_SIZE_MAX to size buffer_head arrays
+
