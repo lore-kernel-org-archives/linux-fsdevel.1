@@ -1,98 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796176153;
-	b=GGdWit6MdXvJV46WDlH66YURN4vS15mfgjcmvkiVFRnKJVEEwzEmK+UBo1141QENH1AE
-	 y+43fnyGymZuZHlCCc7Ciowhdr0qAm9tIr/WScxIlW6jakcbRXKTzvnDRh01uWWCb1KSB
-	 d1P5BZ4wvhx748Zxo+LKdpCu/Lk8+33uTl04dMCBG8+vmp7aHeXo2bIdh+6jwEoq800Rt
-	 Losg230aIx/gmuCPjsNslHNMeklMHSK7WFRfc+wOnPN5qHYC4UkmVAdXPEHYdpODTC0+M
-	 hNREqBWEU7WEbJnoUAqe8AEMTnsTo/UyOixvtuDbECJlTD98aO1mPyuWsE1iF0j4ueA==
+	t=1796176610;
+	b=mWWSvxcuZ3rg32dD+lm7+CE7TZnfN2aLBZFWBosbpwAcroIpuHE1nNm+K0VI+FMd8Rvj
+	 VMYKg2lczFowTqP5a+qU4GOs2wrG5Rp4IuacSzRl878S86Abbs9BZt7zoeKwNa1+sBVqo
+	 T76CX7TT8bqNyeZmMP/3fDaHjP+nh9PXjWbsMzLxcxK5+L1TfhDD+WPERx8nAaDUZrKDq
+	 sov2EJZNNu1GIO8UzKhny9MCKuVHHKBKVoXH1O7SEZ3HEe4ptnKBQN9jGwLrr2/RYqWpB
+	 ssytHRBDNG7kjqfdajpyzcLlMic0iBIsuSM4Tyv1cRzbvXQ2mZvfSasesF3vTAmCKUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796176153;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=8dWmM7JwioU+RiPlChag/Pd9eklcicX0iwHQAUM0Ops=;
-	b=Qze+DHJL2tHXOi6h299CcekwBYvqFq9RVEINXd6eoRUB45CZGfIDV4/+Hgz9msVCRz8x
-	 VUGTtefkhuLOa0mwHIJGICHfetMOFIkC/zAFu34BBL1DeI1l3W/lHQGUiXK0gI+1WNhnW
-	 1gfqgaW63r+XPjufifQ29HlPxr4MrWfi0YTP4cj4Uozy+rFEL5qKWyYf07j56jFE2GN5D
-	 E46bXFt7Qx9zMfTOZkIIHayYYSqEjR2ziNQqlqFp3nFhLv7XY/7FXxt0xzLOWNNYNsNUQ
-	 kiXNEh79zfmEAOEKwzaNjsLclDS0E0Cs2+FkbFp1ylinFSgBRFWM83dGDi8exlIHv/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796176610;
+	h=DMARC-Filter:DKIM-Signature:Content-Type:X-Lms-Return-Path:
+	 User-Agent:References:X-Original-From:Content-Transfer-Encoding:From:
+	 Subject:Message-Id:Mime-Version:In-Reply-To:To:Cc:Date;
+	bh=WRVaMcIfq9f2F2vDIy3MYktk9+XLKSPzWgoYhiR8O7Q=;
+	b=LHlKPM1fY+2f74NcC09mkdTtZp5QczLyfMQOLvy5kf994ZCI+6xL4AO2SLbQsc87FXmT
+	 kofYt6683j9fFiLp3vq7fOGllnfYxLJU3+PuokU6SPU/hbwcELGu0KBeifDlMWz7usFt5
+	 FOKT6cYBL0ekKMqmUXb7hCS1iThwDzPDsANu8cSilJasaiZx6zO9qqqWnFVD8whCXs2qu
+	 Ugg3fDU9uA8EHPfPyq969xxNghZg6a2jn9S+o8C3w/fpaLOkj/cgG29avgtDnqOQb+dN/
+	 vA08cNLLtDWsQH9kxihOAZd0AeTwv16q93nzXaKSoZA6DmO8+TlJfN3ZWetn+j9JAng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=eby9sCvN;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=X5SXsD6F;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4493F606A31A;
-	Wed,  2 Dec 2026 01:49:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4493F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F973606A322
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 01:56:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F973606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=eby9sCvN
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=8dWmM7JwioU+RiPlChag/Pd9eklcicX0iwHQAUM0Ops=; b=eby9sC
-	vNtYBInDxxKaULXVBRhls3sCx9euuq++Wef65ibDENPr1gYXIDBvsY565VeRGUD9SSTHQ4WTUTWCo
-	Dxm+JiYDVyTHDy3DUeRBIXM4zSRLdB+CvazHJBoDNnZle/Jpq8/xAFy5Bmg31e7hz0fdYNqYjy8iw
-	n+bIDu3TH7tekuL5zy97b1lyOSpI/+ZfQ79yEHVvSCOmQW5Ll2SdpwNoeOMcCBXc09VVEgDx2h3xz
-	6grk4P2wjNXrqEcNAqYDGlnJH+67PQXdXYPT6CH/QNnPiqAxzJ0QcDxwEhEaO83LWU5PfLiW6eHqW
-	M3JLAl9hmh5jm8BYt7+dLybgJqXw==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xYZSk-00000001jGG-1HN4;
-	Wed, 02 Dec 2026 01:48:50 +0000
-Message-ID: <04f31f21e9fe537a1c0ef9c637186fec803b2b2c.camel@surriel.com>
-Subject: Re: [PATCH 2/2] selftests/exec: test the argument block's in-page
- offset
-From: Rik van Riel <riel@surriel.com>
-To: Brian Witte <brianwitte@mailfence.com>, Kees Cook <kees@kernel.org>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner	
- <brauner@kernel.org>, Jan Kara <jack@suse.cz>, Lorenzo Stoakes
- <ljs@kernel.org>,  Jann Horn <jannh@google.com>, Helge Deller
- <deller@gmx.de>, Justin Stitt <justinstitt@google.com>,  Daniel Micay
- <danielmicay@gmail.com>, Shuah Khan <shuah@kernel.org>,
- linux-fsdevel@vger.kernel.org, 	linux-mm@kvack.org,
- linux-hardening@vger.kernel.org, 	linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 20:48:50 -0500
-In-Reply-To: <20261023015345.1594514-3-brianwitte@mailfence.com>
-References: <20261023015345.1594514-1-brianwitte@mailfence.com>
-	 <20261023015345.1594514-3-brianwitte@mailfence.com>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=X5SXsD6F
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796176603; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=WRVaMcIfq9f2F2vDIy3MYktk9+XLKSPzWgoYhiR8O7Q=;
+ b=X5SXsD6FUWHcdUtvOaTgPllNx1M/GMRHf/UG2LaUPxWQX0kM4YEpq17tkJiZU9dmVdDmoi
+ lVmPgzXbMO9eu2JIeGim1NDsE9zWYKlJJMMpYtVTcXkU+HxA5KxG2RtnUPQi/x5URBaqCe
+ fUkxtCDtkLm/2DHlpxOtgDIC9+3SqC8t+6Y8Jjvyxgu3tBMYQxvnhPqqsC4PN1uL+ire1P
+ BrdG5WRkerksAmNYSpFWEx58xi9g6QKm5XvQ6oG54UD1sf7AHsS2Wp4sizL2d8qZ+wS5h6
+ l0m5Xoft5UpDfdvVYchi5kwWxOvCtK15OJCkYEc5/pf88fYN3ChxRZ6Ia8LQkQ==
+Content-Type: text/plain; charset=UTF-8
+X-Lms-Return-Path: <lba+26b0f7ada+3586b4+vger.kernel.org+changfengnan@bytedance.com>
+User-Agent: Mozilla Thunderbird
+References: <20261201034922.203226-1-changfengnan@bytedance.com> <20261201-dagegen-dorthin-feinschliff-8edb53131611@brauner>
+X-Original-From: Fengnan <changfengnan@bytedance.com>
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+From: "Fengnan" <changfengnan@bytedance.com>
+Subject: Re: [PATCH] iomap: disable I/O polling when direct I/O must wait
+Message-Id: <0afaa2fd-95d8-4b83-b863-bce2cc267ac4@bytedance.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -101,44 +60,38 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+In-Reply-To: <20261201-dagegen-dorthin-feinschliff-8edb53131611@brauner>
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Christoph Hellwig" <hch@lst.de>, "Darrick J . Wong" <djwong@kernel.org>, 
+	<linux-xfs@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>, 
+	<linux-ext4@vger.kernel.org>, <tom.leiming@gmail.com>
+Date: Wed, 2 Dec 2026 09:56:29 +0800
 
-On Fri, 2026-10-23 at 03:54 +0200, Brian Witte wrote:
-> Exec a helper, argblock-report, 64 times per case. Each case checks
-> that
-> the in-page offset of argv[0] varies exactly when the stack top
-> chosen
-> by the ELF loader does:
-> =C2=A0- under ADDR_NO_RANDOMIZE: fixed;
-> =C2=A0- by default: random;
-> =C2=A0- a set-user-ID copy under ADDR_NO_RANDOMIZE: random;
-> =C2=A0- that copy on a nosuid mount, under no_new_privs, or in a new user
-> =C2=A0=C2=A0 namespace where its owner has no mapping: fixed.
+=E5=9C=A8 01/12/26 21:26, Christian Brauner =E5=86=99=E9=81=93:
+> On Tue, Dec 01, 2026 at 03:49:22AM +0000, Fengnan Chang wrote:
+>> +	if (wait_for_completion)
+>> +		iocb->ki_flags &=3D ~IOCB_HIPRI;
 >=20
-> The tests use the kselftest harness. The fixture keeps the copy in a
-> private temporary directory and removes it on teardown. The copy is
-> owned by the caller, so no privilege is needed.
+> One question. wait_for_completion can also flip to true after we've
+> already submitted, no?
+>=20
+> * partial -EFAULT with IOMAP_DIO_PARTIAL
+> * -ENOTBLK fallback
+>=20
+> In both cases it's set after the iomap_iter() loop.
+>=20
+> By then the first bio might have gone out with REQ_POLLED. Can't that
+> end up in the same stall? I might misunderstand.
+>=20
+Yes, you're right, thanks. Both the IOMAP_DIO_PARTIAL -EFAULT case and
+the -ENOTBLK fallback set wait_for_completion after the iomap_iter()
+loop, when the first bio may already have been submitted with
+REQ_POLLED, so they can hit the same stall.
 
-Given that the kernel does not seem to have any
-selftest for address randomization yet, I think
-it may make more sense to replace this very
-specific test with something that tests more of
-address randomization.
-
-The execed helper could also test that its
-executable got mapped at randomized offsets,
-and for the argument block we could check
-that both the page, and the in-page offset
-are randomized.
-
-Can you re-send the series with this test
-replaced with a generic address randomization
-test?
-
-Also, if someone runs all tests on a kernel
-without address randomization enabled, should
-the test return an error, or should it just
-skip?
-
---=20
-All Rights Reversed.
+Clearing IOCB_HIPRI up front can't cover those. For v2 I plan to poll
+from the wait loop instead, i.e. call iocb_bio_iopoll() while
+iocb->private is set and fall back to blk_io_schedule() otherwise,
+similar to what the loop did before sync polling was removed. That
+covers the FORCE_WAIT case and both late paths. I'll send v2 after
+testing it.
