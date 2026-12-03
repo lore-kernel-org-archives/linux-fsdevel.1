@@ -1,83 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796261449;
-	b=KW0OXzEfA110NHaAeegSNff1zAvQZOSgvaQ19YlXeQyZj19lRrDNXgfnu5w5MOmBwk2j
-	 Q1+vAvNh3aDd/HEpaXrcWWJMa9dulBKtxgwqZlUU956I6DQwj1oE+R1wVRjmObQt3EAV6
-	 u8bvkIdE0EN9h6xScE26REIIVjpqxbaKGEXYUS7PuztZch7DTGHcU/v9sTjJ/aV8bv6bY
-	 mp2MNjUSieSbXac3WIPwxhvv+xiJmZe8tiP7+QIvCtMzvfK+AiLS7eNiy8lKN2lpUfcPv
-	 lOCQo3pFox1aV8Gcp2ugMEE3v8E7qrsbnhUK6K985PmzbQ/i9zXTp4S1h1jjSkiaAcg==
+	t=1796263460;
+	b=3qeLTolR1pDPBUHXlzFKfz+UHxcsRu0hcgbrllTHNka0iBV0wqGLktlibqZNMQ+o2xP9
+	 sAuj5A1BpOlWbex0jVV4wJDa6e1AUxrXSEithUcxT0SPf6+fEYM36Fqw22CXOuXsZPyM+
+	 hmy2zn+05DLPtkshnJL/sbwPgrdj+iAkL/dbHe/sjBEX23FkZu2d/E6hSdieqvzhw2Fsa
+	 hOAXP7Ws1VhwYtks646InIpCwm0r566/ENs0qWq+208mKVWYrr0TN2a4FnNMA2x8LlJWP
+	 PXeWO+oRlihY4sHgj+YhO//RKyoUGgwgnv2ll3rFCoMGlMXac2uBZHvCs6Z9Or/DjPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796261449;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=aPkew3HyVUMbWi4FC0dzrb7ZmwbAX7EI8VU4V4/BRGQ=;
-	b=i7da5/emm7HW4FS8aqVOgPZ3XVGLg4ODeW275LKX0CAcR1Ko/nD3MZeOlXDCKTdgDiz2
-	 deV0DNBbu5A1WVqkdj650WrOMGGu+Kzmt+293F0ZHHIE6gBmzmSCBOY1WECydSs3m/DA9
-	 XEgwDtkfOTOBL2cEf6FxsZhAPykf4U4AzpLjyRN0kx8KoIXwUPFTQC1PRFKJ8JqXgteR1
-	 qzEdO5Lk9i/I4ZjaJUaOiEq24UsTjwqhMYrbAMlFtQwsd95CHP9BVqOS3BXaz0euGd5YM
-	 rw4GD7fiVD26NTW/ByfzDTk801CQ0rK0SKurZSMfbJFpMR2bxHZCRa9J1rb759ns5Kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263460;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=E7+BW2HEdqSFmkQaPXU+Lxd9ZKxjXhAoQGr1OnDgECM=;
+	b=wXhBeoTqkD1jF3zUkN3mTj7s5+kD/XZYUXcRLCmKnJj3oEcklbADVV4r5+QKAhBSqC4m
+	 Tj82zNQKaLkR31EvL/dE6FnrNPcTM0z4XPVzQ/yOtD7UkCaF6ghOBN5d/wKHIAn1T6/aQ
+	 Ndp9TRk+syK5D40UpOX6Pz+HxVlg9rhG4QYLig4fO9vsJHi/QNAA82/FkXtlg5JMDQgvO
+	 JWEC7QIC9GkWZsEJat0T/B3D4Ulx9TU16hn5ldEtkdorlbnKF0GYfcQDzhzsgJhAGlNph
+	 Ooro0rWAVqv1SVeoB7tjEO9ogT7+yWGEmsuiSyS0KUQKSSbjyrNIt7hpYB3eM0bNpgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=eT9cv5zQ;
-	arc=none smtp.remote-ip=162.62.58.211
-Received: from out162-62-58-211.mail.qq.com (out162-62-58-211.mail.qq.com [162.62.58.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--dmnk.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ox1bbes9;
+	arc=none smtp.remote-ip=209.85.128.69
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 117D8606A322;
-	Thu,  3 Dec 2026 01:30:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 117D8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 321D8606A32C
+	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 02:04:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 321D8606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmnk.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=eT9cv5zQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796261442; bh=aPkew3HyVUMbWi4FC0dzrb7ZmwbAX7EI8VU4V4/BRGQ=;
-	h=From:To:Cc:Subject:Date;
-	b=eT9cv5zQXVCs4Ov/W1Bc1JJItLDnBcwq7oK0j1W/YYwzdw2v09i1hg1q4wZ0mhcQ5
-	 xjwcLobaLYszVYbLh1hk6bYgqRn5UQPwpigoUr4StDfeS9aKp+jR7kyohd/oTQvl47
-	 ayU6M8fmKeS8buZ0LraTBh1HhOkCIqN4mqtFqZuY=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 7A7108AA; Thu, 03 Dec 2026 09:30:39 +0800
-X-QQ-mid: xmsmtpt1796261439t1d1ndk4w
-Message-ID: <tencent_F27193C546272ADCA5A46D593AE4139ABE09@qq.com>
-X-QQ-XMAILINFO: MRMtjO3A6C9XOfPoxrrkttqbZmRzjdXTCjZ+AC+7T4EvPGubIcsG6qg3u+d6XQ
-	 dz8PHCWAdOo48m1PKQof9Jzzj7ngewCDj2btniPNoswui5pWlvSHOz37Oe1zwjHXN3lbrqgemcxz
-	 QUZI4h3m1AvorjJJ2bsmkDwQ4wTViQNP7lO6amHe8xDBdTNBRrva1a5MuQu/RiYN+Ku6xznbVdI8
-	 qdKwyd3dzfv2FY0sT5bO4XnKHzj3o8Ayz/r5saT002AdzioAwro4GTvAs/I7hOzFCC0GUyQ+x17l
-	 t54NbmuDQNwBuCwQNp8Mbna2RTc9B4riG92xbDzPvgRWq3egqPTxDwi09C2XBWdQ8vG/wN/qJ+am
-	 ay6MCzN8IMg5OQUx42Cv2s33Tt8mvxvK06VMZlFMhpqsI0UBVeiQ9QoAuREyY+v6MhXQ6Hjv6U3P
-	 UJVRt0DNT2BwpM8vDRziDtiXfyGUFVuAkBbCVRa4ukWF1mUVlnIcKILUB7w0YfPZEyuO7wgfAfj7
-	 xITiqel23NKjzrOjzP+7GjraORik2dcpfIvt0LNCEFYcoGSKTuHDcPcQW4KlzrUissKIFZeHMPQt
-	 P/sbF10AIqDyngSA7t38VSNANj8yq8U01tvTQSBikC2Mwib9kXEZ8DSWwfbPS/LuLoI6llN+wqln
-	 ejFSzNKFKBzXeKDNIxNXh5+rRsw+GraUUzI/W4pp+4no6DLpQYddFfoDs0ao5ynpYk4+ET17oJiz
-	 Z/Pkf5YJziNE9qJAeHekHorrTBIX/pTS5ub7a1IxvcH6o8pxY57rA07YpCEDr+I/ucy2KYiWiMXI
-	 HiGUcTLDe5wPoOUN7ZM5Z3i4aAPdrsw9UE5tRIZdxCi5t8y3GY2n8D6RTbPpjGST8+JuOSPCdNON
-	 dWRho1ndWMwIxGU18fNabi79mExVLI3G008U2hQHFeOa46h/ykXgj5CtS4wl475EYERuGOyDcPRf
-	 n97Tr6Wnhachd2VM+jtcvpnXiwG3ZoLLa6VIYI6w7Dq/n+dlWWzoI2fmIHCZ37uoI7/t/kG7v6Ot
-	 lwdJDOBS2EllBXumfZvbt7yIQMB5mEDLiusPAXFDPxly7PHx/sHwsc/mNpqlq0+Vi2HKx8Bg==
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-From: Shuai Liu <847807867@qq.com>
-To: linux-ext4@vger.kernel.org
-Cc: tytso@mit.edu,
-	jack@suse.cz,
-	adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	djwong@kernel.org,
-	zhaimingbing@cmss.chinamobile.com,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com,
-	Shuai Liu <847807867@qq.com>
-Subject: [PATCH v3] ext4: fix NULL s_encoding after runtime tune_sb enables casefold
-Date: Thu,  3 Dec 2026 09:30:38 +0800
-X-OQ-MSGID: <20261203013038.2919276-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ox1bbes9
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bb6bac1e84so87424095e9.0
+        for <linux-fsdevel@vger.kernel.org>; Wed, 02 Dec 2026 18:04:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796263458; x=1796868258; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=E7+BW2HEdqSFmkQaPXU+Lxd9ZKxjXhAoQGr1OnDgECM=;
+        b=Ox1bbes9oygDw38o7PKb94tDD4qDNFhb2KtMS7nQ4MNBq5B5oaq0dk9BMNNt3N/OVc
+         cvxrCASxxwlzWhqtbYbxt9JWCiU79hsgE6XbQqMh8w+osZxFriT1rtTifEHeubq3eH1Y
+         NlQYtuE4WEeS9i5bjFaTgxnSYUFFrLylS2zZ17KHtN/ODxJiwX6EgGVoQChlJgp3zkPS
+         9R5XsTVduBcYQ01GmLgEpsEOMM/77NLaCpBEWA+8rpDdCy7uhhwuQ1tLxBk8rumVW2Ht
+         B+8rjIdQRwIDwhAr04hBAMyIUeSF3Sk2wi4qtS+Erjwat9n52TKaDWN5q5djQOoHy3PP
+         dCAg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796263458; x=1796868258;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=E7+BW2HEdqSFmkQaPXU+Lxd9ZKxjXhAoQGr1OnDgECM=;
+        b=mxnES0sRY466hyKYr0LPRCcAJOYfxqxU8q/LYSXzZ+FXKsxWxv983tqe8TnbN/d7yO
+         JKUhNScFPlaNj3bBEma/rBMM7hBcWR6tvSrcWZ+e3498dzBHQ693KbgR9NioazNgkkQ1
+         iRxi0jf+Bqaeuh0Zy+gfoQClZp2XjvtiYMfr1lAPkue7UdvjyE+/pUclL9p+NAz/4mmt
+         n9dcbuqYCcwe9/x0rSlo1fhN0Qj3HsCnJHo6tXKlV4QrswS0qB6qEP01DNMj/5QROc++
+         29nPTnp2mGGCOY8wq3bo5C93TAtvIpVE57DjRsh/hmYbi/dbQKchUoexplpc/N0AId04
+         QUqw==
+X-Gm-Message-State: APuU4Z87nHQ7ASarlHa83/gs87GB+ctb1v6UlOx6mh/myCQGz3XjHDon
+	sjZns5yZjcIq/M7+ZAlrF7bJsCMJxUjXk5QKqqmtdG0DDrie70QzVcZUmHRxEmzUFE/efdhrKA=
+	=
+X-Received: from wmil12.prod.google.com ([2002:a7b:c44c:0:b0:4a1:70b0:32e3])
+ (user=dmnk job=prod-delivery.src-stubby-dispatcher) by 2002:a05:600c:1389:b0:4af:83ad:8f70
+ with SMTP id 5b1f17b1804b1-4bb88924f66mr828608135e9.35.1796263458377; Wed, 02
+ Dec 2026 18:04:18 -0800 (PST)
+Date: Thu,  3 Dec 2026 02:04:16 +0000
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -86,342 +74,195 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.663.g77904e546d
+Message-ID: <20261203020416.3569911-1-dmnk@google.com>
+Subject: [PATCH] backing-file: enforce write seals and writable mapping in mmap
+From: Dominik Maier <dmnk@google.com>
+To: Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	"Liam R . Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, linux-unionfs@vger.kernel.org, 
+	linux-mm@kvack.org, dmnk+artist@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-When EXT4_IOC_SET_TUNE_SB_PARAM is used at runtime to enable the
-CASEFOLD incompat feature, ext4_validate_tune_sb_params() auto-sets
-encoding parameters (defaulting to UTF8_12_1), and ext4_sb_setparams()
-updates the on-disk superblock and the in-memory sbi->s_es copy.
-However, ext4_ioctl_set_tune_sb() never calls ext4_encoding_init()
-to actually load sb->s_encoding.
+do_mmap() and mmap_region() check memfd write seals, FMODE_WRITE, and
+mapping_map_writable() on the outer file before calling ->mmap(). When
+backing_file_mmap() switches vma->vm_file onto a backing file, those
+checks are never repeated on the underlying file or address_space.
 
-This leaves sb->s_encoding as NULL while ext4_has_feature_casefold()
-returns true. A subsequent FS_IOC_SETFLAGS setting FS_CASEFOLD_FL on
-a directory succeeds, and any lookup in that directory calls
-ext4_match() or ext4_fname_setup_ci_filename() which invoke
-utf8_casefold() or generic_ci_match() with a NULL um pointer.
+Mapping a FUSE passthrough file backed by a write-sealed memfd
+therefore bypasses F_SEAL_WRITE and F_SEAL_FUTURE_WRITE, granting
+writable shared mappings over a write-sealed memfd or racing past
+concurrent F_SEAL_WRITE additions.
 
-Reproducer trace from syzbot:
-  mount(ext4) -> EXT4_IOC_SET_TUNE_SB_PARAM(enables casefold) ->
-  mkdir -> FS_IOC_SETFLAGS(FS_CASEFOLD_FL) -> open triggers lookup ->
-  utf8_casefold(NULL, ...) -> utf8nlookup+0x39 NULL ptr deref -> GPF
+Check memfd seals and FMODE_WRITE in backing_file_mmap() before
+vma_set_file(), downgrade read-only shared backing mappings to match
+do_mmap(), and re-validate seals while holding mapping_map_writable()
+across vma_link_file() whenever ->mmap() swaps vma->vm_file.
 
-Fix this by:
-
-- loading sb->s_encoding when runtime tune_sb enables casefold.  The
-  encoding is probed (utf8_load + utf8_unload) before the feature is
-  committed so a load failure cannot leave an on-disk CASEFOLD feature
-  that the filesystem can never mount again.  sb->s_encoding is
-  published after the superblock update, under a mutex shared by
-  concurrent tune_sb callers so that only one unicode_map is loaded.
-
-- publishing sb->s_encoding with smp_store_release() in
-  ext4_encoding_init() so that lockless readers never observe a
-  non-NULL map before utf8_load()'s internal stores are visible.
-
-- adding NULL guards with READ_ONCE() on the sb->s_encoding reads in
-  ext4_match(), ext4_fname_setup_ci_filename() and ext4fs_dirhash()
-  so that the transient feature-vs-encoding window cannot dereference
-  a NULL map.
-
-- rejecting runtime casefold enablement in
-  ext4_validate_tune_sb_params() when CONFIG_UNICODE is disabled;
-  otherwise the feature would be committed while s_encoding can never
-  be loaded.
-
-The ext4_encoding_init() stub is moved from super.c into ext4.h so it
-is available to callers in other translation units.
-
-Note that rejecting runtime casefold enablement altogether (leaving it
-to offline tune2fs) would avoid the feature-flag vs. s_encoding
-visibility window entirely.  This fix keeps the feature usable at
-runtime since that is what the ioctl is designed for, at the cost of
-the guards above; if offline-only enablement is preferred, the probe
-and publish can be dropped and the request rejected in
-ext4_validate_tune_sb_params() instead.
-
-Verified with QEMU/KASAN two-state testing of the reproducer chain
-above: the unpatched kernel reports GPF in utf8nlookup, the patched
-kernel completes 1000 lookups in the casefolded directory cleanly.
-
-Fixes: 04a91570ac67 ("ext4: implemet new ioctls to set and get superblock parameters")
-Link: https://syzbot.org/bug?extid=68178aa1e39c8606392e
-Link: https://lore.kernel.org/all/20261202100056.1419-1-zhaimingbing@cmss.chinamobile.com/
-Reported-by: syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
-Closes: https://syzbot.org/bug?extid=68178aa1e39c8606392e
-Signed-off-by: Shuai Liu <847807867@qq.com>
+Fixes: f567377e406c ("fs: factor out backing_file_mmap() helper")
+Cc: stable@vger.kernel.org
+Signed-off-by: Dominik Maier <dmnk@google.com>
 ---
+Found with an AI-assisted code review tool (ARTIST) and verified in
+QEMU/KVM across shared writable, mprotect(), and concurrent F_SEAL_WRITE
+passthrough mmap tests.
 
-An independent fix for this bug was posted by Mingbing Zhai (Link
-above).  This version additionally probes the encoding before the
-feature is committed (a failed utf8_load() after commit leaves an
-on-disk CASEFOLD feature that the filesystem can never mount again),
-serialises concurrent tune_sb callers so that only one unicode_map is
-loaded, publishes s_encoding with release ordering, and guards the
-feature-vs-encoding window in the lookup paths.
+ fs/backing-file.c                 | 10 ++++++++++
+ mm/internal.h                     |  5 +++++
+ mm/vma.c                          | 20 ++++++++++++++++++--
+ mm/vma_internal.h                 |  1 +
+ tools/testing/vma/include/stubs.h | 11 +++++++++++
+ 5 files changed, 45 insertions(+), 2 deletions(-)
 
-Changes in v3:
-  - Drop generic_set_sb_d_ops() call: updating sb->s_d_op at runtime races
-    with concurrent __d_alloc() readers of __s_d_op (Sashiko)
-  - Probe encoding loadability before committing the CASEFOLD feature, and
-    publish sb->s_encoding after the superblock update instead of loading
-    after mnt_drop_write_file(); prevents both an unmountable filesystem
-    when utf8_load() fails and the feature-committed-but-encoding-NULL
-    window (Sashiko)
-  - Serialise concurrent tune_sb enablement with a mutex to avoid leaking
-    a unicode_map (Sashiko)
-  - Publish s_encoding with smp_store_release() before s_encoding_flags
-    (Sashiko)
-  - Reject runtime casefold enablement when CONFIG_UNICODE=n (Sashiko)
-  - Found during QEMU verification: the feature gate in ext4_encoding_init()
-    must be kept; an earlier revision dropped it and broke mount on every
-    ext4 filesystem without casefold
-
-Changes in v2:
-  - Add NULL guard in ext4_match() and use READ_ONCE() on the s_encoding
-    reads in ext4_match(), ext4_fname_setup_ci_filename() and
-    ext4fs_dirhash() (Sashiko)
-  - Call ext4_encoding_init() while still holding the mnt write access
-    (Sashiko)
-  - Add Fixes tag (Sashiko)
-  - Move the ext4_encoding_init() stub for CONFIG_UNICODE=n into ext4.h
-
- fs/ext4/ext4.h  | 12 ++++++++++++
- fs/ext4/hash.c  |  3 ++-
- fs/ext4/ioctl.c | 31 +++++++++++++++++++++++++++++++
- fs/ext4/namei.c |  6 +++++-
- fs/ext4/super.c | 40 +++++++++++++++++++++++++++++++---------
- 5 files changed, 81 insertions(+), 11 deletions(-)
-
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index dc2c181337a16..c6a338ae44f5d 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -2958,6 +2958,8 @@ extern unsigned ext4_free_clusters_after_init(struct super_block *sb,
- ext4_fsblk_t ext4_inode_to_goal_block(struct inode *);
+diff --git a/fs/backing-file.c b/fs/backing-file.c
+index c601b27..f0547d1 100644
+--- a/fs/backing-file.c
++++ b/fs/backing-file.c
+@@ -10,6 +10,7 @@
  
- #if IS_ENABLED(CONFIG_UNICODE)
-+extern int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es);
-+extern int ext4_encoding_probe(struct super_block *sb, __u16 encoding_id);
- extern int ext4_fname_setup_ci_filename(struct inode *dir,
- 					const struct qstr *iname,
- 					struct ext4_filename *fname);
-@@ -2968,6 +2970,16 @@ static inline void ext4_fname_free_ci_filename(struct ext4_filename *fname)
- 	fname->cf_name.name = NULL;
- }
- #else
-+static inline int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es)
-+{
-+	return 0;
-+}
-+
-+static inline int ext4_encoding_probe(struct super_block *sb, __u16 encoding_id)
-+{
-+	return 0;
-+}
-+
- static inline int ext4_fname_setup_ci_filename(struct inode *dir,
- 					       const struct qstr *iname,
- 					       struct ext4_filename *fname)
-diff --git a/fs/ext4/hash.c b/fs/ext4/hash.c
-index 978bd92da0ad3..59c40b313d267 100644
---- a/fs/ext4/hash.c
-+++ b/fs/ext4/hash.c
-@@ -315,12 +315,13 @@ int ext4fs_dirhash(const struct inode *dir, const char *name, int len,
- 		   struct dx_hash_info *hinfo)
+ #include <linux/fs.h>
+ #include <linux/backing-file.h>
++#include <linux/memfd.h>
+ #include <linux/splice.h>
+ #include <linux/mm.h>
+ #include <linux/security.h>
+@@ -373,6 +374,7 @@ int backing_file_mmap(struct file *file, struct vm_area_struct *vma,
+ 		      struct backing_file_ctx *ctx)
  {
- #if IS_ENABLED(CONFIG_UNICODE)
--	const struct unicode_map *um = dir->i_sb->s_encoding;
-+	const struct unicode_map *um = READ_ONCE(dir->i_sb->s_encoding);
- 	int r, dlen;
- 	unsigned char *buff;
- 	struct qstr qstr = {.name = name, .len = len };
- 
- 	if (len && IS_CASEFOLDED(dir) &&
-+	   um &&
- 	   (!IS_ENCRYPTED(dir) || fscrypt_has_encryption_key(dir))) {
- 		buff = kzalloc(PATH_MAX, GFP_KERNEL);
- 		if (!buff)
-diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-index 83630cd40712c..515ac455074d2 100644
---- a/fs/ext4/ioctl.c
-+++ b/fs/ext4/ioctl.c
-@@ -1479,6 +1479,8 @@ static int ext4_validate_tune_sb_params(struct super_block *sb,
- 			~le32_to_cpu(es->s_feature_ro_compat);
- 		if (params->set_feature_incompat_mask &
- 		    EXT4_FEATURE_INCOMPAT_CASEFOLD) {
-+			if (!IS_ENABLED(CONFIG_UNICODE))
-+				return -EINVAL;
- 			enabling_casefold = 1;
- 			if (!(params->set_flags & EXT4_TUNE_FL_ENCODING)) {
- 				params->encoding = EXT4_ENC_UTF8_12_1;
-@@ -1539,6 +1541,7 @@ static int ext4_ioctl_set_tune_sb(struct file *filp,
- 	struct super_block *sb = file_inode(filp)->i_sb;
- 	struct ext4_sb_info *sbi = EXT4_SB(sb);
+ 	struct file *user_file = vma->vm_file;
++	vma_flags_t vma_flags = vma->flags;
  	int ret;
-+	bool enabling_casefold;
  
- 	if (!capable(CAP_SYS_ADMIN))
- 		return -EPERM;
-@@ -1550,11 +1553,39 @@ static int ext4_ioctl_set_tune_sb(struct file *filp,
- 	if (ret)
- 		return ret;
+ 	if (WARN_ON_ONCE(!(file->f_mode & FMODE_BACKING)))
+@@ -385,6 +387,14 @@ int backing_file_mmap(struct file *file, struct vm_area_struct *vma,
+ 	if ((vma->vm_flags & VM_SHARED) && IS_APPEND(file_inode(file)))
+ 		return -EACCES;
  
-+	enabling_casefold = (params.set_flags & EXT4_TUNE_FL_EDIT_FEATURES) &&
-+		(params.set_feature_incompat_mask &
-+		 EXT4_FEATURE_INCOMPAT_CASEFOLD) &&
-+		!ext4_has_feature_casefold(sb);
++	if ((vma->vm_flags & (VM_SHARED | VM_WRITE)) == (VM_SHARED | VM_WRITE) &&
++	    !(file->f_mode & FMODE_WRITE))
++		return -EACCES;
 +
- 	ret = mnt_want_write_file(filp);
- 	if (ret)
- 		return ret;
++	ret = memfd_check_seals_mmap(file, &vma_flags);
++	if (ret)
++		return ret;
++
+ 	vma_set_file(vma, file);
  
-+	/* A failed utf8_load() after commit leaves an unmountable fs. */
-+	if (enabling_casefold && !READ_ONCE(sb->s_encoding)) {
-+		ret = ext4_encoding_probe(sb, params.encoding);
-+		if (ret) {
-+			mnt_drop_write_file(filp);
-+			return ret;
+ 	scoped_with_creds(ctx->cred) {
+diff --git a/mm/internal.h b/mm/internal.h
+index 96cb55d..3a8bea6 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -279,6 +279,11 @@ static inline int mmap_file(struct file *file, struct vm_area_struct *vma)
+ 	return err;
+ }
+ 
++static inline bool backing_file_is_readonly(const struct file *file)
++{
++	return (file->f_mode & (FMODE_BACKING | FMODE_WRITE)) == FMODE_BACKING;
++}
++
+ /* unmap_vmas is in mm/memory.c */
+ void unmap_vmas(struct mmu_gather *tlb, struct unmap_desc *unmap);
+ 
+diff --git a/mm/vma.c b/mm/vma.c
+index c82e930..7a240d0 100644
+--- a/mm/vma.c
++++ b/mm/vma.c
+@@ -2668,7 +2668,8 @@ static bool map_same_file(struct mmap_state *map)
+ }
+ 
+ static int __mmap_new_file_vma(struct mmap_state *map,
+-			       struct vm_area_struct *vma)
++			       struct vm_area_struct *vma,
++			       bool *swapped_writable)
+ {
+ 	struct vma_iterator *vmi = map->vmi;
+ 	int error;
+@@ -2687,6 +2688,18 @@ static int __mmap_new_file_vma(struct mmap_state *map,
+ 	vma_clear_flags_mask(vma, VMA_LOCKED_MASK);
+ 	error = mmap_file(vma->vm_file, vma);
+ 	map->vm_file = vma->vm_file;
++	if (!error && vma->vm_file && !map_same_file(map)) {
++		if (backing_file_is_readonly(vma->vm_file) &&
++		    vma_is_shared_maywrite(vma))
++			vma_clear_flags(vma, VMA_MAYWRITE_BIT, VMA_SHARED_BIT);
++
++		error = memfd_check_seals_mmap(vma->vm_file, &vma->flags);
++		if (!error && vma_is_shared_maywrite(vma)) {
++			error = mapping_map_writable(vma->vm_file->f_mapping);
++			if (!error)
++				*swapped_writable = true;
 +		}
 +	}
-+
- 	ret = ext4_update_superblocks_fn(sb, ext4_sb_setparams, &params);
-+
-+	/* Serialise concurrent callers: only one unicode_map may load. */
-+	if (ret == 0 && enabling_casefold) {
-+		static DEFINE_MUTEX(casefold_enable_lock);
-+
-+		mutex_lock(&casefold_enable_lock);
-+		ret = ext4_encoding_init(sb, sbi->s_es);
-+		mutex_unlock(&casefold_enable_lock);
-+		if (ret)
-+			ext4_msg(sb, KERN_ERR,
-+				 "runtime tune_sb: encoding_init failed (%d)",
-+				 ret);
-+	}
-+
- 	mnt_drop_write_file(filp);
  
- 	if (params.set_flags & EXT4_TUNE_FL_DEF_HASH_ALG)
-diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
-index b2753daad49f4..0daa6a4bba30d 100644
---- a/fs/ext4/namei.c
-+++ b/fs/ext4/namei.c
-@@ -1211,9 +1211,12 @@ int ext4_fname_setup_ci_filename(struct inode *dir, const struct qstr *iname,
- 	struct qstr *cf_name = &name->cf_name;
- 	unsigned char *buf;
- 	struct dx_hash_info *hinfo = &name->hinfo;
-+	const struct unicode_map *um;
- 	int len;
- 
-+	um = READ_ONCE(dir->i_sb->s_encoding);
- 	if (!IS_CASEFOLDED(dir) ||
-+	    !um ||
- 	    (IS_ENCRYPTED(dir) && !fscrypt_has_encryption_key(dir))) {
- 		cf_name->name = NULL;
- 		return 0;
-@@ -1223,7 +1226,7 @@ int ext4_fname_setup_ci_filename(struct inode *dir, const struct qstr *iname,
- 	if (!buf)
- 		return -ENOMEM;
- 
--	len = utf8_casefold(dir->i_sb->s_encoding, iname, buf, EXT4_NAME_LEN);
-+	len = utf8_casefold(um, iname, buf, EXT4_NAME_LEN);
- 	if (len <= 0) {
- 		kfree(buf);
- 		buf = NULL;
-@@ -1266,6 +1269,7 @@ static bool ext4_match(struct inode *parent,
- 
- #if IS_ENABLED(CONFIG_UNICODE)
- 	if (IS_CASEFOLDED(parent) &&
-+	    READ_ONCE(parent->i_sb->s_encoding) &&
- 	    (!IS_ENCRYPTED(parent) || fscrypt_has_encryption_key(parent))) {
- 		/*
- 		 * Just checking IS_ENCRYPTED(parent) below is not
-diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 880f664d6c04b..37431e0ffbfab 100644
---- a/fs/ext4/super.c
-+++ b/fs/ext4/super.c
-@@ -2055,9 +2055,8 @@ static const struct ext4_sb_encodings {
- };
- 
- static const struct ext4_sb_encodings *
--ext4_sb_read_encoding(const struct ext4_super_block *es)
-+ext4_sb_read_encoding(__u16 magic)
+ 	if (error) {
+ 		UNMAP_STATE(unmap, vmi, vma, vma->vm_start, vma->vm_end,
+@@ -2754,6 +2767,7 @@ static int __mmap_new_vma(struct mmap_state *map, struct vm_area_struct **vmap,
  {
--	__u16 magic = le16_to_cpu(es->s_encoding);
- 	int i;
+ 	const bool is_anon = map_is_anon(map);
+ 	struct vma_iterator *vmi = map->vmi;
++	bool swapped_writable = false;
+ 	int error = 0;
+ 	struct vm_area_struct *vma;
  
- 	for (i = 0; i < ARRAY_SIZE(ext4_sb_encoding_map); i++)
-@@ -4737,16 +4736,16 @@ static int ext4_inode_info_init(struct super_block *sb,
+@@ -2782,7 +2796,7 @@ static int __mmap_new_vma(struct mmap_state *map, struct vm_area_struct **vmap,
+ 
+ 	/* Invoke callbacks. */
+ 	if (map->vm_file)
+-		error = __mmap_new_file_vma(map, vma);
++		error = __mmap_new_file_vma(map, vma, &swapped_writable);
+ 	else if (!is_anon)
+ 		error = shmem_zero_setup(vma);
+ 
+@@ -2799,6 +2813,8 @@ static int __mmap_new_vma(struct mmap_state *map, struct vm_area_struct **vmap,
+ 	vma_iter_store_new(vmi, vma);
+ 	map->mm->map_count++;
+ 	vma_link_file(vma, action->hide_from_rmap_until_complete);
++	if (swapped_writable)
++		mapping_unmap_writable(vma->vm_file->f_mapping);
+ 
+ 	/*
+ 	 * vma_merge_new_range() calls khugepaged_enter_vma() too, the below
+diff --git a/mm/vma_internal.h b/mm/vma_internal.h
+index 4f73f0a..71b552b 100644
+--- a/mm/vma_internal.h
++++ b/mm/vma_internal.h
+@@ -23,6 +23,7 @@
+ #include <linux/khugepaged.h>
+ #include <linux/list.h>
+ #include <linux/maple_tree.h>
++#include <linux/memfd.h>
+ #include <linux/mempolicy.h>
+ #include <linux/mm.h>
+ #include <linux/mm_inline.h>
+diff --git a/tools/testing/vma/include/stubs.h b/tools/testing/vma/include/stubs.h
+index 9f5b8e9..e15d903 100644
+--- a/tools/testing/vma/include/stubs.h
++++ b/tools/testing/vma/include/stubs.h
+@@ -441,6 +441,17 @@ static inline void mapping_unmap_writable(struct address_space *mapping)
+ {
  }
  
- #if IS_ENABLED(CONFIG_UNICODE)
--static int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es)
-+int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es)
++static inline bool backing_file_is_readonly(const struct file *file)
++{
++	return false;
++}
++
++static inline int memfd_check_seals_mmap(struct file *file,
++					 vma_flags_t *vma_flags_ptr)
++{
++	return 0;
++}
++
+ static inline void flush_dcache_mmap_lock(struct address_space *mapping)
  {
- 	const struct ext4_sb_encodings *encoding_info;
- 	struct unicode_map *encoding;
- 	__u16 encoding_flags = le16_to_cpu(es->s_encoding_flags);
- 
--	if (!ext4_has_feature_casefold(sb) || sb->s_encoding)
-+	if (!ext4_has_feature_casefold(sb) || READ_ONCE(sb->s_encoding))
- 		return 0;
- 
--	encoding_info = ext4_sb_read_encoding(es);
-+	encoding_info = ext4_sb_read_encoding(le16_to_cpu(es->s_encoding));
- 	if (!encoding_info) {
- 		ext4_msg(sb, KERN_ERR,
- 			"Encoding requested by superblock is unknown");
-@@ -4765,6 +4764,7 @@ static int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *e
- 			encoding_flags);
- 		return -EINVAL;
- 	}
-+
- 	ext4_msg(sb, KERN_INFO,"Using encoding defined by superblock: "
- 		"%s-%u.%u.%u with flags 0x%hx", encoding_info->name,
- 		unicode_major(encoding_info->version),
-@@ -4772,14 +4772,36 @@ static int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *e
- 		unicode_rev(encoding_info->version),
- 		encoding_flags);
- 
--	sb->s_encoding = encoding;
--	sb->s_encoding_flags = encoding_flags;
-+	/* Order wrt utf8_load() stores inside *encoding */
-+	smp_store_release(&sb->s_encoding, encoding);
-+	WRITE_ONCE(sb->s_encoding_flags, encoding_flags);
- 
- 	return 0;
  }
--#else
--static inline int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es)
-+
-+int ext4_encoding_probe(struct super_block *sb, __u16 encoding_id)
- {
-+	const struct ext4_sb_encodings *encoding_info;
-+	struct unicode_map *encoding;
-+
-+	encoding_info = ext4_sb_read_encoding(encoding_id);
-+	if (!encoding_info) {
-+		ext4_msg(sb, KERN_ERR, "Encoding requested by tune_sb is unknown");
-+		return -EINVAL;
-+	}
-+
-+	encoding = utf8_load(encoding_info->version);
-+	if (IS_ERR(encoding)) {
-+		ext4_msg(sb, KERN_ERR,
-+			 "casefold charset %s-%u.%u.%u not supported",
-+			 encoding_info->name,
-+			 unicode_major(encoding_info->version),
-+			 unicode_minor(encoding_info->version),
-+			 unicode_rev(encoding_info->version));
-+		return -EINVAL;
-+	}
-+
-+	utf8_unload(encoding);
- 	return 0;
- }
- #endif
+
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
 -- 
-2.43.0
+2.56.1.911.g883d8bcb20-goog
 
