@@ -1,117 +1,108 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291904;
-	b=rkL2ol++Ny74CBFD4FOCtog8wXZ7+bXzWA37RCTX59MuyveQ4+ijfbGdBYps0ohfHwc8
-	 t23Be50xQWmhL/BUNvjiujxf7Rf/Ovkl8GY9MaLvbGjW3UFUvILrXFjZWLcH8v1t8NZDT
-	 T0GPcFwWrZ4Noagl7emHNJUYV3965vlOxtOg/6EcYpQR3UvFwsKBkClEOWFR01CddLwcB
-	 neVRJPnlTdCLxlJDxixACyCieQZZRvrDG+N5QsJRi4n/Q2zneininpWux+FVxB3QdlzZZ
-	 fNGLlfTSywrvPunmwLThRcde9Lu1jsOm33NAs5Jq5iS1j2nQ/cIuc795C0eoap056dA==
+	t=1796292142;
+	b=FgfAS6V6qEJUXP66/lkvILwPmGuuMUYb0jsrIsFBRqC2nl7Dg78SU0WKduHrgjbeQS2r
+	 pBzm7eCi3UHc4KmWnlkimzTOOt0kx6OmTDk9MiSZqgfEPG3lRGMG6zCuIaEM40abp8I5s
+	 /+EqwAS9TmS+lav7M1x1OzflSIzetjgSSZS2QtrFpJlzOad4bFIvtRNZrVFU6NlO+ono5
+	 19+JzF/fEHd4tVMskPjP0asjT/rbC3XmM/iaTfVLpilYRvs/bAPlGxt2TwPQU7q6hY0er
+	 nImWK++5/6cP8PPzIy2NYXRFJxyeBqO4ZC9wQ+toZxgS0r9SiyYxIQ4vuSWn9Oj/8MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292142;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
-	bh=dehvVHE6POcKen8aOMFMK74Etli3e96GnTMrajUL3JM=;
-	b=PGYKHB5meHMWouS5GUSdrTv86vVQqPzPy8FYpX7T3b2YVcEIAQPdj2ThOyFUVIy9dx7r
-	 ov2lW83zbJL8wc7wvCMdu+KksFximBSb3+Yc+z2WtfNDj2J4HOyw1+XMudO7j5w3K+LIb
-	 RdSnIubbAWTheBXxPTuEdwwf+S+z25iJ1h6dPTU2UVBeOksjmKPeDhVqlFLnpYZUKjHR+
-	 DTM/nDI/NK3Cv7tddneOZ48S0XqPLQ6hfHKbduapqMNT8PNG+dxaDUL0lp6fe5AKgbke6
-	 ANFRVTsv/cYuvTd1jIXmKUeoByzVg2W/0P2O0oVp7C2DSF8dIcelA5K0y6mLmzDzJAg==
+	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=3Lj4hLsSecYMNuWrSQWoHAJt7r2pemIXzpKGVCepxws=;
+	b=1itMgdHT6+U3Hz19ZEr5LnpYXdHnjRcN88FB/N/fsHf7qJ/lSOpmAat1fdYFIXJXf3Qf
+	 81Er0CgFoQSRalAszLiA+fzaRkR/Ycz6rKwvsWrZknO5qNa96ix6AUTJyL0hUvZ7+26M7
+	 9FuFzy/GslBmVnQBKAuC+8YkSMT+ykHShKeVlq0zdK3B6YcjJxU7hZLtQgRx6OaZMoibA
+	 wFRGwzI7FWi9PCXasiAMuV47+NgMy7SFXcJNKPcCxe5jEUvlmSPOGLAAxH7eISydRCPX9
+	 IzUjbJwsa403RQE7M3fN0o8JtcgvREdISFjZDsuFZvBuXQ7PFGB+lipcRmFCiZqhxLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=suse.cz;
 	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=DOG6Tcz5;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=t6KBlf4g;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=y9WHbtiL;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=zkn+wYAE;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=0sN+3R3K;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RRJZbLdL;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Uda8Vhlj;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oWK0gcZj;
 	arc=none smtp.remote-ip=195.135.223.131
 Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C6FE606A68D
-	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 09:58:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C6FE606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43DF606A32D;
+	Thu,  3 Dec 2026 10:02:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A43DF606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=DOG6Tcz5;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=t6KBlf4g;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=y9WHbtiL;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=zkn+wYAE
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=0sN+3R3K;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RRJZbLdL;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Uda8Vhlj;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oWK0gcZj
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id CCC7F5CA05;
-	Thu,  3 Dec 2026 09:58:19 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 48E2A20BE6;
+	Thu,  3 Dec 2026 10:02:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796291901; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796292139; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=dehvVHE6POcKen8aOMFMK74Etli3e96GnTMrajUL3JM=;
-	b=DOG6Tcz5dcR9CVKi/M1s7LMiB8ngVV090L1rR0+3+QKgwLpFaP8hG0Qu7r2UrhsP4Iu5xo
-	oOD10PB4SIW+5wWcF6OjTldmADEa0/Wo24T3rijleQPQfSMAJMSLOTHlxWPecp0m9UMEYK
-	svNDBOQGaVD3ZxNB57krsOJY6OLmFzo=
+	bh=3Lj4hLsSecYMNuWrSQWoHAJt7r2pemIXzpKGVCepxws=;
+	b=0sN+3R3KB0dFe3FYZmu3yj/0sAOW2EHJdvjDHUDStRZPuMGC5BnVFy+mCAL6cLpcq3iePz
+	yiPGNbiswQG1r25BPvfr5Hs/7xHKXkzo+q8EBdIZtRywyVl5M5tKUjVZc5la/QUHUdDSk7
+	KJwp9lHqMCipNG8tJKt8677zL8trE1E=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796291901;
+	s=susede2_ed25519; t=1796292139;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=dehvVHE6POcKen8aOMFMK74Etli3e96GnTMrajUL3JM=;
-	b=t6KBlf4gQYw/HWELL0iA7clOphGs8xPlCETPaZ/CARrnsgn6qrTZU4OAHxBMhAZ5AOaqUc
-	jmeNJvvV1Ew44nBg==
+	bh=3Lj4hLsSecYMNuWrSQWoHAJt7r2pemIXzpKGVCepxws=;
+	b=RRJZbLdLMNKPtl5lBiRtB1JkEB2gCpl6cAGNQYRJIwj/QaL7NzQkGIc99Bb+/oUfptLEEz
+	uJ5zCnt/UrmLGHAw==
 Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=y9WHbtiL;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=zkn+wYAE
+	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796291899; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796292138; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=dehvVHE6POcKen8aOMFMK74Etli3e96GnTMrajUL3JM=;
-	b=y9WHbtiLLNsExW4o1kCvXHMB+4eBNxntkB9zrtmck+EAw3x20e5SC1GQW199KlQboqDvOR
-	FihpIrFx1iFfDz2tf2IMQvJ8uKglrnkth9eZMZuEZTWxDnESIvQHwQwWG/ymumCqHZb5kQ
-	5vkqyfbRFyjU+XMxSFPYyUlBG7oOKcQ=
+	bh=3Lj4hLsSecYMNuWrSQWoHAJt7r2pemIXzpKGVCepxws=;
+	b=Uda8VhljAT5Ouo0XvZYG4sgXr1OxspEKTwFcM/dZJ5O/QWoon9kZo8Q9VwDR6jWnCZ0EiF
+	Ue+yz5RIqDkNfXNbIU9FclXohrUPLPBnfWPmviBHMnt7rqF1q28/aFto0sbalRIoKV482T
+	/AmpjVWv1FNSULXnPNrqUjm1xWtdtrg=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796291899;
+	s=susede2_ed25519; t=1796292138;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=dehvVHE6POcKen8aOMFMK74Etli3e96GnTMrajUL3JM=;
-	b=zkn+wYAEMKdTnYYgnB2HokbSvKM6dX+34y+0ojjJ4KTJEkh3Twf4HGgsicoHtgAkvs76dt
-	O4FevU0yQcGQ0hBA==
+	bh=3Lj4hLsSecYMNuWrSQWoHAJt7r2pemIXzpKGVCepxws=;
+	b=oWK0gcZjr69TdM8x0JIKGXtGF1FAvD/wgo2PUsuGPNjIz4/bAVYUERr/GtqOpffFqHfuaO
+	NFrAw381zjR0FiDA==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A0F311348F;
-	Thu,  3 Dec 2026 09:58:19 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 206B81348F;
+	Thu,  3 Dec 2026 10:02:18 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id ZNkBHzs9EWtFfwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Thu, 03 Dec 2026 09:58:19 +0000
+	id HGcuOyk+EWueBAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Thu, 03 Dec 2026 10:02:18 +0000
 Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 337178D7DE; Thu, 03 Dec 2026 10:58:15 +0100 (CET)
-Date: Thu, 3 Dec 2026 10:58:15 +0100
+	id 300248D7E0; Thu, 03 Dec 2026 11:02:13 +0100 (CET)
+Date: Thu, 3 Dec 2026 11:02:13 +0100
 From: Jan Kara <jack@suse.cz>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org, 
-	jack@suse.cz, david@kernel.org, axboe@kernel.dk, 
-	Christoph Hellwig <hch@lst.de>, hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org, 
-	tz2294@columbia.edu, ritesh.list@gmail.com, chentaotao@didiglobal.com, ziy@nvidia.com, 
-	bigeasy@linutronix.de, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, 
-	mhocko@suse.com, apopple@nvidia.com, byungchul@sk.com, gourry@gourry.net, 
-	joshua.hahnjy@gmail.com, matthew.brost@intel.com, ying.huang@linux.alibaba.com, 
-	clrkwllms@kernel.org, rostedt@goodmis.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com, 
-	shakeel.butt@linux.dev, kernel-team@meta.com
-Subject: Re: [PATCH 4/4] mm/fadvise: drop folios under writeback on
- POSIX_FADV_DONTNEED
-Message-ID: <whn4cxqhnpqrmctzikfqjmjckt4elijgma3ulj7smxyd6ta5u6@pws3o7sb3bey>
-References: <20261202142513.2951661-1-usama.arif@linux.dev>
- <20261202142513.2951661-5-usama.arif@linux.dev>
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Cc: Jan Kara <jack@suse.cz>, Amir Goldstein <amir73il@gmail.com>, 
+	Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Miklos Szeredi <mszeredi@redhat.com>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	syzbot+f968afcac117a84b7f14@syzkaller.appspotmail.com, syzkaller-bugs@googlegroups.com
+Subject: Re: [PATCH] fsnotify: use rcu_access_pointer() to test the mark
+ connector pointers
+Message-ID: <5yzhvkxkviue2ay43rlddt6piptha4k7qyv4qekduscn7kudaw@eiyy7vi2fmte>
+References: <20261202181338.4162502-1-zhangjiayi1014@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -123,203 +114,150 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202142513.2951661-5-usama.arif@linux.dev>
-X-Rspamd-Queue-Id: CCC7F5CA05
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
+In-Reply-To: <20261202181338.4162502-1-zhangjiayi1014@gmail.com>
 X-Spam-Flag: NO
-X-Spamd-Result: default: False [-11.51 / 50.00];
+X-Spam-Level: 
+X-Spamd-Result: default: False [-11.30 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
 	SUSPICIOUS_RECIPS(1.50)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
 	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	RCPT_COUNT_TWELVE(0.00)[34];
 	RCVD_TLS_LAST(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RCVD_COUNT_THREE(0.00)[3];
 	MIME_TRACE(0.00)[0:+];
 	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	FREEMAIL_CC(0.00)[linux-foundation.org,infradead.org,suse.cz,kernel.org,kernel.dk,lst.de,cmpxchg.org,columbia.edu,gmail.com,didiglobal.com,nvidia.com,linutronix.de,suse.com,sk.com,gourry.net,intel.com,linux.alibaba.com,goodmis.org,kvack.org,vger.kernel.org,lists.linux.dev,surriel.com,linux.dev,meta.com];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	FREEMAIL_CC(0.00)[suse.cz,gmail.com,kernel.org,zeniv.linux.org.uk,redhat.com,vger.kernel.org,syzkaller.appspotmail.com,googlegroups.com];
+	MISSING_XM_UA(0.00)[];
 	FROM_EQ_ENVFROM(0.00)[];
 	FROM_HAS_DN(0.00)[];
 	TO_DN_SOME(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	MISSING_XM_UA(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[10];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	R_RATELIMIT(0.00)[to_ip_from(RLzpx5pxryempfw56thk9gumsg)];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[linux.dev:email,suse.com:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -11.51
+	TAGGED_RCPT(0.00)[f968afcac117a84b7f14];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,syzkaller.appspot.com:url,appspotmail.com:email]
+X-Spam-Score: -11.30
 
-On Wed 02-12-26 06:24:39, Usama Arif wrote:
-> POSIX_FADV_DONTNEED starts writeback on dirty folios but skips folios
-> under writeback when invalidating. With large folios one writeback bio
-> can hold hundreds of megabytes, none of which leaves writeback until all
-> of it completes, so on XFS DONTNEED right after writing a new 256 MiB
-> file left all of it cached. Syncing first avoids this but blocks the
-> caller, and RWF_DONTCACHE does not help writers using a shared mapping.
+On Wed 02-12-26 18:13:38, Jiayi Zhang wrote:
+> fsnotify() skips objects without marks by testing sb_marks,
+> mnt_fsnotify_marks, i_fsnotify_marks and n_fsnotify_marks for NULL
+> before it takes SRCU, and fsnotify_mnt() and mnt_notify_add() do the
+> same for n_fsnotify_marks. These are __rcu pointers that
+> fsnotify_detach_connector_from_object() clears with
+> rcu_assign_pointer() when the last mark goes away, but the tests read
+> them with plain loads. KCSAN reports:
 > 
-> Mark the unmapped dirty folios in the range dropbehind before starting
-> writeback, and the unmapped writeback folios after it, so that writeback
-> completion drops them as it does for RWF_DONTCACHE writes. Marking the
-> dirty ones before submission lets their writeback complete in task
-> context, where they can be dropped. Folios that were already under
-> writeback and complete in interrupt context stay cached.
+>   BUG: KCSAN: data-race in fsnotify / fsnotify_detach_connector_from_object
 > 
-> Skip the folio extending past EOF, which an appender calling DONTNEED
-> after each write would otherwise have to read back. Only do this for
-> regular files on filesystems that support RWF_DONTCACHE: those are
-> prepared to drop folios at writeback completion, and unlike block
-> devices, regular files rarely dirty an unmapped folio without its lock,
-			^^^^^^^^
-This doesn't put peace into my mind. So we "sometimes" corrupt the
-WB_DONTCACHE_DIRTY counter. Not good and I'm not sure why you thought this
-is good enough. See below for more details.
-
-> which would race with the WB_DONTCACHE_DIRTY accounting.
+>   write (marked) to 0xffff88810024bbb8 of 8 bytes by task 4110 on cpu 1:
+>    fsnotify_detach_connector_from_object+0x319/0x370 fs/notify/mark.c:423
+>    fsnotify_put_mark+0x1d8/0x590 fs/notify/mark.c:476
+>    __do_sys_inotify_rm_watch fs/notify/inotify/inotify_user.c:796 [inline]
+>    ...
 > 
-> On XFS and ext4, new files and overwrites, written with write() or
-> through a shared mapping, were then dropped within a second, apart from
-> the EOF folio; before, most stayed cached.
+>   read to 0xffff88810024bbb8 of 8 bytes by task 11515 on cpu 0:
+>    fsnotify+0x339/0x18b0 fs/notify/fsnotify.c:542
+>    __fsnotify_parent+0x2f8/0x3a0 fs/notify/fsnotify.c:241
+>    fsnotify_parent include/linux/fsnotify.h:96 [inline]
+>    ...
 > 
-> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> The race has no functional effect: the tests only compare the pointers
+> with NULL to skip the SRCU section, and a stale value only means one
+> event is or is not delivered to a mark that is being added or removed
+> at that moment. The plain loads still let the compiler tear or reload
+> them, and KCSAN reports them.
+> 
+> Use rcu_access_pointer(), the accessor for testing an __rcu pointer
+> without dereferencing it, for these tests.
+> 
+> Fixes: 08991e83b728 ("fsnotify: Free fsnotify_mark_connector when there is no mark attached")
+> Reported-by: syzbot+f968afcac117a84b7f14@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=f968afcac117a84b7f14
+> Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
 
-...
-
-> +/*
-> + * Folios under writeback cannot be invalidated. Mark the unmapped dirty and
-> + * writeback ones dropbehind so that writeback completion drops them, as for
-> + * RWF_DONTCACHE writes. Only filesystems that support those can do that.
-> + */
-> +static void fadvise_mark_dropbehind(struct address_space *mapping,
-> +		pgoff_t start, pgoff_t end, xa_mark_t tag)
-> +{
-> +	loff_t isize = i_size_read(mapping->host);
-> +	struct folio_batch fbatch;
-> +	pgoff_t index = start;
-> +	unsigned int i;
-> +
-> +	folio_batch_init(&fbatch);
-> +	while (filemap_get_folios_tag(mapping, &index, end, tag, &fbatch)) {
-> +		for (i = 0; i < folio_batch_count(&fbatch); i++) {
-> +			struct folio *folio = fbatch.folios[i];
-> +
-> +			/* Don't mark the EOF folio, appenders write it again */
-> +			if (folio->index < start ||
-> +			    folio_next_index(folio) - 1 > end ||
-> +			    folio_next_pos(folio) > isize)
-> +				continue;
-> +			if (folio_test_dropbehind(folio) ||
-> +			    !folio_trylock(folio))
-> +				continue;
-> +			if (folio->mapping == mapping && !folio_mapped(folio) &&
-> +			    (folio_test_dirty(folio) ||
-> +			     folio_test_writeback(folio)))
-> +				folio_mark_dropbehind(folio);
-> +			folio_unlock(folio);
-> +		}
-> +		folio_batch_release(&fbatch);
-> +		cond_resched();
-> +	}
-> +}
-> +
->  int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
->  {
->  	struct inode *inode;
-> @@ -37,6 +75,7 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
->  	pgoff_t start_index;
->  	pgoff_t end_index;
->  	unsigned long nrpages;
-> +	bool dropbehind;
->  
->  	inode = file_inode(file);
->  	if (S_ISFIFO(inode->i_mode))
-> @@ -111,8 +150,6 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
->  		spin_unlock(&file->f_lock);
->  		break;
->  	case POSIX_FADV_DONTNEED:
-> -		filemap_flush_range(mapping, offset, endbyte);
-> -
->  		/*
->  		 * First and last FULL page! Partial pages are deliberately
->  		 * preserved on the expectation that it is better to preserve
-> @@ -135,14 +172,27 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
->  			 * file cache which is not what was asked.
->  			 */
->  			if (end_index == 0)
-> -				break;
-> -
-> -			end_index--;
-> +				start_index = 1;
-> +			else
-> +				end_index--;
->  		}
->  
-> +		dropbehind = end_index >= start_index &&
-> +			     S_ISREG(inode->i_mode) &&
-> +			     (file->f_op->fop_flags & FOP_DONTCACHE);
-> +		if (dropbehind)
-> +			fadvise_mark_dropbehind(mapping, start_index, end_index,
-> +						PAGECACHE_TAG_DIRTY);
-
-Why do you mark dirty folios as dropbehind here? Isn't that unnecessarily
-expensive? We could just filemap_flush_range(), then mark dropbehind folios
-under writeback and then invalidate whatever is already clean and that
-should be good enough, shouldn't it?
-
-> +
-> +		filemap_flush_range(mapping, offset, endbyte);
-> +
->  		if (end_index >= start_index) {
->  			unsigned long nr_failed = 0;
->  
-> +			if (dropbehind)
-> +				fadvise_mark_dropbehind(mapping, start_index,
-> +						end_index, PAGECACHE_TAG_WRITEBACK);
-> +
-
-...
-
-> +/*
-> + * Mark a locked page cache folio dropbehind, and account it in
-> + * WB_DONTCACHE_DIRTY if it is dirty.
-> + */
-> +void folio_mark_dropbehind(struct folio *folio)
-> +{
-> +	struct address_space *mapping = folio->mapping;
-> +	struct inode *inode = mapping->host;
-> +	struct wb_lock_cookie cookie = {};
-> +	struct bdi_writeback *wb;
-> +
-> +	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
-> +
-> +	if (folio_test_dropbehind(folio))
-> +		return;
-> +
-> +	wb = unlocked_inode_to_wb_begin(inode, &cookie);
-> +	folio_set_dropbehind(folio);
-> +	if (folio_test_dirty(folio) && mapping_can_writeback(mapping))
-> +		wb_stat_mod(wb, WB_DONTCACHE_DIRTY, folio_nr_pages(folio));
-> +	unlocked_inode_to_wb_end(inode, &cookie);
-> +}
-
-So as you glossed over in the changelog, this can race with
-folio_account_dirtied() which isn't necessarily called under the folio
-lock. Both places will see dirty & dropbehind set and increase
-WB_DONTCACHE_DIRTY. You need to hold xa_lock for &mapping->i_pages to make
-this safe, which luckily shouldn't be that hard to do...
-
+Thanks. Added to my tree.
+	
 								Honza
+
+> ---
+> The syzbot report is in syzbot's moderation queue and was not sent to
+> the lists; the Closes: link shows it. kernel/auditsc.c has the same
+> plain test of i_fsnotify_marks in two places; that change is sent to
+> the audit maintainers separately.
+> 
+> syzbot has no reproducer. Tested in QEMU (2 CPUs, the syzbot config,
+> kernel 8d7fe9885c62) with a test program in which threads open() and
+> close() one file while other threads add and remove an inotify watch
+> on it, with KCSAN switched on at run time and a report filter for the
+> functions on both sides. Without the patch all 5 instances reported a
+> race under this title within about 90 seconds, 4 of them this pair
+> (fsnotify.c:542 against mark.c:423). The same title also covers the
+> i_fsnotify_mask stores in fsnotify_detach_connector_from_object(),
+> which "fsnotify: use WRITE_ONCE() when clearing the object mask on
+> detach" (sent the same day) fixes; with this patch alone the instances
+> stopped at that pair after 98 to 159 seconds. With both patches none
+> of 5 instances reported anything in 10 minutes each.
+> 
+> AI tools assisted with the analysis, the code and the changelog.
+> 
+>  fs/mount.h           |    4 ++--
+>  fs/notify/fsnotify.c |   12 ++++++------
+>  2 files changed, 8 insertions(+), 8 deletions(-)
+> 
+> diff --git a/fs/mount.h b/fs/mount.h
+> index 4d23cad..b4a019f 100644
+> --- a/fs/mount.h
+> +++ b/fs/mount.h
+> @@ -244,8 +244,8 @@ static inline void mnt_notify_add(struct mount *m)
+>  	if (!list_empty(&m->to_notify))
+>  		return;
+>  	/* Optimize the case where there are no watches */
+> -	if ((m->mnt_ns && m->mnt_ns->n_fsnotify_marks) ||
+> -	    (m->prev_ns && m->prev_ns->n_fsnotify_marks))
+> +	if ((m->mnt_ns && rcu_access_pointer(m->mnt_ns->n_fsnotify_marks)) ||
+> +	    (m->prev_ns && rcu_access_pointer(m->prev_ns->n_fsnotify_marks)))
+>  		list_add_tail(&m->to_notify, &notify_list);
+>  	else
+>  		m->prev_ns = m->mnt_ns;
+> diff --git a/fs/notify/fsnotify.c b/fs/notify/fsnotify.c
+> index 8657bb9..a496220 100644
+> --- a/fs/notify/fsnotify.c
+> +++ b/fs/notify/fsnotify.c
+> @@ -537,11 +537,11 @@ int fsnotify(__u32 mask, const void *data, int data_type, struct inode *dir,
+>  	 * SRCU because we have no references to any objects and do not
+>  	 * need SRCU to keep them "alive".
+>  	 */
+> -	if ((!sbinfo || !sbinfo->sb_marks) &&
+> -	    (!mnt || !mnt->mnt_fsnotify_marks) &&
+> -	    (!inode || !inode->i_fsnotify_marks) &&
+> -	    (!inode2 || !inode2->i_fsnotify_marks) &&
+> -	    (!mnt_data || !mnt_data->ns->n_fsnotify_marks))
+> +	if ((!sbinfo || !rcu_access_pointer(sbinfo->sb_marks)) &&
+> +	    (!mnt || !rcu_access_pointer(mnt->mnt_fsnotify_marks)) &&
+> +	    (!inode || !rcu_access_pointer(inode->i_fsnotify_marks)) &&
+> +	    (!inode2 || !rcu_access_pointer(inode2->i_fsnotify_marks)) &&
+> +	    (!mnt_data || !rcu_access_pointer(mnt_data->ns->n_fsnotify_marks)))
+>  		return 0;
+>  
+>  	if (sb)
+> @@ -710,7 +710,7 @@ void fsnotify_mnt(__u32 mask, struct mnt_namespace *ns, struct vfsmount *mnt)
+>  	 * This is an optimization as well as making sure fsnotify_init() has
+>  	 * been called.
+>  	 */
+> -	if (!ns->n_fsnotify_marks)
+> +	if (!rcu_access_pointer(ns->n_fsnotify_marks))
+>  		return;
+>  
+>  	fsnotify(mask, &data, FSNOTIFY_EVENT_MNT, NULL, NULL, NULL, 0);
+> -- 
+> 2.53.0
+> 
 -- 
 Jan Kara <jack@suse.com>
 SUSE Labs, CR
