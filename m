@@ -1,102 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284226;
-	b=pe9lCM6gSmuLUVjUI1wa35eMk0pAzVfrCOo3hf+xIJHGgXVlJpFemCN//HcFEd2ix84L
-	 irppqXPmA5o9HkYME+VzMHy2jMqXTzXsrgPAx637DpcBnNOAKS1DY0V/jCFH1LCUUIgOk
-	 WvHsZVf2U9vFfDCwIGWL9teI8t5uVE5rK47eTsFSLBN2P7v05QtT9Sib51BOFB5QI4/la
-	 s7cKjedCrlMhJ+LS9RSQURo1QOEtEiOOCKvQevWAQlSVBLllsD1vihMlEJiPx6OclDRig
-	 uXqquhgIXQVtHVMwmZgK2lv0Wf3rbw4iXbQcFlWVi8YHSb2XCeW0cVQd5gGQl0gRr9g==
+	t=1796284317;
+	b=tqJJLLVSI0DiVJ0pt7bxMdKFIL1MqWJIJbS+wKxlEAZ/F3vhSy63ulaUpMvpESlsY1lL
+	 9PQ7uSNczUQNB0SM5JG9FGn+T+TW2lap0sNUelYXNoLQwkV/L61c4yxrMuEeX0x2vSPtV
+	 7xSGr3CeHz+BNmePgQX/voc07jbIrX6Zm0/cxMJPVjySB23DwcD9fqkoqiEpHR5bKzpdG
+	 kFqK+DGY6DEFDCAHjyyhXVV3aBuJ7qcteN5OHzi4H74wzrALWU3oHF5vYxS+3Yljv4EeJ
+	 BExtyxoShvBdC4ZwtCKKFWkiuHHgIOM665DGgbXGwPnZb9DW/rp7KUoOLOUdrVlJYfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284226;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:
-	 X-Spam-Level:X-Spam-Flag;
-	bh=u378Sl4DyncXUzE7YVmsoeHlVtu8I2+AGtp3bvDeRHQ=;
-	b=wgdSe2gr+fsgWqPvt3j2fNzzCFem4Uc5MlmQ04clA9X6yxZnLLduHGm9ArCkK71hjtdu
-	 3AS0i/6sOcvEqYS+7R1enLA0WD1ps5mcFye5kLfXujctUJvfQuiF2M2F+X/0HpwL5M6MH
-	 mB2zYYctgjmucG4qRCOb4JZ/vWIHme5ancka3oOGjbl+wSyyg4Z4egROswoNa7XSrfzLv
-	 QdDgF5+/p6HPAAuZ9znScBXw02QTciEvPxR8D3QacZNQrL0n7hWu79BXTotu8pa4fwTvE
-	 9UksPWy1YiLl6Rw7qPCTfJGWHhsBO6npW0XJ2m8H3zuQfPhsxCXMLFJKsFG/OHjAGiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284317;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nPEpHX6/0nP2owe9XZkw04ExyVwuiwW1XVkTpEU3LjA=;
+	b=5bIMy5gRa51ikwKrmf8kc3tptj1E+GtmjDUtLiGHlRt5cDgZJt+HogVMdDDZkAgZGPJZ
+	 6kAxlhxfep04uBdFc1aaAmvy4n0Jfm/Xx5v6XIHes1BQrUMz+CXqi4JOjPBFAeR4nPHlP
+	 7VXAkmYPz3FIrCRMsCUbhtqvoSs0SreMfQmJsjB8mFS5q1ubYqMD8mVmkfHgEdiF0wqQl
+	 pN+CCjdPoSyXD2G5PWF+vYjqR9o9YKrwf91tXBuMNpYOJg+EehdaGZmHAqFdfzM1HDMyu
+	 Axxm8xGLe9DCYxjhHH6HBavfmMwKVDCbJpTeFyHhfLowqtRn2NIjRtjCss7zQUAB1UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=m7FztJLY;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ZPvBYqPZ;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=m7FztJLY;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ZPvBYqPZ;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="R5/laW4K";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A63B606A680;
-	Thu,  3 Dec 2026 07:50:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A63B606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B953606A322;
+	Thu,  3 Dec 2026 07:51:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=m7FztJLY;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ZPvBYqPZ;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=m7FztJLY;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ZPvBYqPZ
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id B32BE5C718;
-	Thu,  3 Dec 2026 07:50:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796284223; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=u378Sl4DyncXUzE7YVmsoeHlVtu8I2+AGtp3bvDeRHQ=;
-	b=m7FztJLYypl93UYq00UwgG7yyfiIWsBUfkSMczoZIbVA6h6TIWZzUFDy+L3o8VPJBIBcCk
-	F0BtnLsmogGJZBR7jQBzUfkxEomNMrreRiIGqKe6xixaUjALwayiIj+jBBdgVmLFL5ATPQ
-	EmSvSuqnSRa/TmEUnFfu/kcCd/kP7YU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796284223;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=u378Sl4DyncXUzE7YVmsoeHlVtu8I2+AGtp3bvDeRHQ=;
-	b=ZPvBYqPZeqlAIE1wLforUO7GIFnrKivxU6ofLOAi05ekpFBeIVXp1nFG+cZ517yiqrnRpo
-	IZNlNA5X78NVyLCA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796284223; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=u378Sl4DyncXUzE7YVmsoeHlVtu8I2+AGtp3bvDeRHQ=;
-	b=m7FztJLYypl93UYq00UwgG7yyfiIWsBUfkSMczoZIbVA6h6TIWZzUFDy+L3o8VPJBIBcCk
-	F0BtnLsmogGJZBR7jQBzUfkxEomNMrreRiIGqKe6xixaUjALwayiIj+jBBdgVmLFL5ATPQ
-	EmSvSuqnSRa/TmEUnFfu/kcCd/kP7YU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796284223;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=u378Sl4DyncXUzE7YVmsoeHlVtu8I2+AGtp3bvDeRHQ=;
-	b=ZPvBYqPZeqlAIE1wLforUO7GIFnrKivxU6ofLOAi05ekpFBeIVXp1nFG+cZ517yiqrnRpo
-	IZNlNA5X78NVyLCA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 8E64C1352B;
-	Thu,  3 Dec 2026 07:50:22 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id elHbGj4fEWtSeQAAD6G6ig
-	(envelope-from <hare@suse.de>); Thu, 03 Dec 2026 07:50:22 +0000
-Message-ID: <d1cb7972-f3c9-4d0c-891c-ea480c017419@suse.de>
-Date: Thu, 3 Dec 2026 08:50:21 +0100
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R5/laW4K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ACF51F000C1;
+	Thu,  3 Dec 2026 07:51:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796284316;
+	bh=nPEpHX6/0nP2owe9XZkw04ExyVwuiwW1XVkTpEU3LjA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=R5/laW4KlTPFsnym+69XpD7HzgcMuwFrJnQCevaXs+u8o7eeDQYJQ1oB+Olm8w/iW
+	 VH0ADCoDBZpBA1xxlHMTUJncy49Fr+fUdG8yB4nLqoLm10VkqGXQghcXTI9ESYb74e
+	 3rC2MuC9vlwJogZTd9+9UFzWJXNHz/wHF2oaZUqo=
+Date: Thu, 3 Dec 2026 02:51:55 -0500
+From: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
+To: Andrea Righi <arighi@nvidia.com>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, 
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, 
+	Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
+	Ihor Solodrai <ihor.solodrai@linux.dev>, John Fastabend <john.fastabend@gmail.com>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+	Alison Schofield <alison.schofield@intel.com>, Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, 
+	Changwoo Min <changwoo@igalia.com>, Josh Don <joshdon@google.com>, 
+	Vineeth Pillai <vineethrp@google.com>, Peilin Ye <yepeilin@google.com>, Zhi Wang <zhiw@nvidia.com>, 
+	Lee Trager <ltrager@nvidia.com>, Balbir Singh <balbirs@nvidia.com>, 
+	Shameer Kolothum <skolothumtho@nvidia.com>, Himadri Chhaya-Shailesh <himadrics@protonmail.com>, 
+	NchangRoy <royfru44@gmail.com>, bpf@vger.kernel.org, sched-ext@lists.linux.dev, 
+	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/5] bpf: Let kernel code import pages into an arena
+Message-ID: <20261203-eccentric-industrious-zebu-603cbc@toolbx>
+References: <20261202182648.2239421-1-arighi@nvidia.com>
+ <20261202182648.2239421-4-arighi@nvidia.com>
+ <DNAT9A6S0YM9.1SRZDRBWBSIAZ@gmail.com>
+ <axESaU7dczuVf6Jt@gpd4>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -106,101 +71,59 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v17 10/10] genirq/affinity: Confine pre and post vectors
- to housekeeping CPUs
-To: Aaron Tomlin <atomlin@atomlin.com>, axboe@kernel.dk, tglx@kernel.org,
- aacraid@microsemi.com, James.Bottomley@HansenPartnership.com,
- mkp@kernel.org, frederic@kernel.org, bigeasy@linutronix.de,
- gmaglione@redhat.com, vgoyal@redhat.com, stefanha@redhat.com,
- miklos@szeredi.hu
-Cc: dwagner@suse.de, eperezma@redhat.com, tom.leiming@gmail.com,
- ionut.nechita@windriver.com, corbet@lwn.net, vincent.guittot@linaro.org,
- mingo@redhat.com, peterz@infradead.org, radu@rendec.net,
- akpm@linux-foundation.org, steve@abita.co, sean@ashe.io, chjohnst@gmail.com,
- neelx@suse.com, mproche@gmail.com, nick.lange@gmail.com,
- marco.crivellari@suse.com, rishil1999@outlook.com,
- linux-doc@vger.kernel.org, linux-block@vger.kernel.org,
- linux-scsi@vger.kernel.org, virtualization@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261129045436.255364-1-atomlin@atomlin.com>
- <20261129072612.257915-5-atomlin@atomlin.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261129072612.257915-5-atomlin@atomlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-11.79 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	TAGGED_RCPT(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[37];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_TLS_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com,outlook.com];
-	R_RATELIMIT(0.00)[to_ip_from(RLxytqtu68cujj4wfi14kxder6)];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[suse.de,redhat.com,gmail.com,windriver.com,lwn.net,linaro.org,infradead.org,rendec.net,linux-foundation.org,abita.co,ashe.io,suse.com,outlook.com,vger.kernel.org,lists.linux.dev];
-	MID_RHS_MATCH_FROM(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo,atomlin.com:email,windriver.com:email]
-X-Spam-Score: -11.79
-X-Spam-Level: 
-X-Spam-Flag: NO
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <axESaU7dczuVf6Jt@gpd4>
 
-On 11/29/26 8:26 AM, Aaron Tomlin wrote:
-> From: Ionut Nechita <ionut.nechita@windriver.com>
+On Thu, Dec 03, 2026 at 07:55:37AM +0100, Andrea Righi wrote:
+> On Thu, Dec 03, 2026 at 04:25:33AM +0000, Alexei Starovoitov wrote:
+> ...
+> > Only half of the patches reached bpf list.
+> > In this shape is unreviewable.
 > 
-> The managed IRQ affinity spreading for isolcpus=managed_irq restricts the
-> affinity of managed interrupt vectors to housekeeping CPUs. However, the
-> reserved vectors that do not participate in managed affinity spreading,
-> namely affd->pre_vectors (such as the NVMe admin completion queue) and
-> trailing affd->post_vectors, are still initialised unconditionally from
-> irq_default_affinity, which by default spans all CPUs including isolated
-> ones.
+> I'm hitting this issue quite often recently with kernel.org addresses
+> that forward to Gmail. I checked the bounces and Gmail rejected your
+> copies of the cover letter, 2/5 and 5/5 after forwarding through
+> ast@kernel.org, reporting an SPF failure for kernel.org.
 > 
-> Although these reserved vectors are not marked managed, on a freshly
-> probed device an admin queue interrupt can still be delivered to an
-> isolated CPU before user space has a chance to re-steer it. On PREEMPT_RT
-> this stray threaded interrupt wakeup on an isolated core directly
-> perturbs latency-critical workloads.
+> But it looks like all five patches and the cover letter reached the BPF
+> list:
+> https://lore.kernel.org/bpf/20261202182648.2239421-1-arighi@nvidia.com
 > 
-> When HK_TYPE_MANAGED_IRQ is enabled, confine these reserved pre/post
-> vectors to the intersection of irq_default_affinity and the housekeeping
-> mask (falling back to the housekeeping mask if that intersection contains
-> no online CPUs). This keeps unmanaged device queues off isolated CPUs
-> from the moment of allocation while still honouring irqaffinity= when
-> configured, and leaves behaviour unchanged when managed_irq isolation is
-> disabled. Update the managed_irq documentation to reflect this behaviour.
-> 
-> Signed-off-by: Ionut Nechita <ionut.nechita@windriver.com>
-> Co-developed-by: Aaron Tomlin <atomlin@atomlin.com>
-> Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
-> ---
->   .../admin-guide/kernel-parameters.txt         |  3 +-
->   Documentation/core-api/irq/managed_irq.rst    |  9 ++++--
->   kernel/irq/affinity.c                         | 28 +++++++++++++++++--
->   3 files changed, 34 insertions(+), 6 deletions(-)
-> 
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
+> Konstantin, is there anything we can do on our side to avoid these
+> delivery failures?
 
-Cheers,
+Unfortunately, no. Gmail is pretty awful these days.
 
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Take this particular case:
+
+    Dec  2 18:27:25 ... postfix/smtp[207088]: A6DEA4540D: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[2607:f8b0:400e:c09::1a]:25, delay=0.44, delays=0.03/0/0.27/0.14, dsn=4.7.28, status=deferred (host gmail-smtp-in.l.google.com[2607:f8b0:400e:c09::1a] said: 421-4.7.28 Gmail has detected this message exceeded its quota for sending 421-4.7.28 messages with the same Message-ID. To best protect our users, the 421-4.7.28 message has been temporarily rejected. For more information, go to 421 4.7.28  https://support.google.com/mail/answer/188131 41be03b00d2f7-cde6ceca70csi69339089a12.1 - gsmtp (in reply to end of DATA command))
+
+"This message exceeded its quota for sending messages" is just chef's kiss.
+Even when worded properly, it's just a completely arbitrary metric invented by
+Gmail to stop legitimate mail from getting delivered.
+
+    Dec  2 18:42:03 ... postfix/smtp[235252]: C0BE3455DF: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[74.125.195.26]:25, delay=0.32, delays=0.01/0.01/0.06/0.24, dsn=2.0.0, status=sent (250 2.0.0 OK  1796236923 d9443c01a7336-2f0472a7856si957428775ad.47 - gsmtp)
+    Dec  2 18:43:15 ... postfix/smtp[235251]: A6DEA4540D: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[74.125.195.26]:25, conn_use=7, delay=951, delays=950/0.42/0.15/0.16, dsn=5.7.27, status=bounced (host gmail-smtp-in.l.google.com[74.125.195.26] said: 550-5.7.27 Your email has been blocked because SPF authentication didn't pass 550-5.7.27 for this message. Gmail requires all bulk email senders to 550-5.7.27 authenticate Authentication results: 550-5.7.27  SPF [kernel.org] with ip: [172.234.252.31] = did not pass 550-5.7.27  550-5.7.27  To set up SPF for your sending domains, visit 550-5.7.27  https://support.google.com/a?p=setup-spf  550-5.7.27 To learn more about Gmail requirements for bulk senders, visit 550 5.7.27  https://support.google.com/a?p=sender-guidelines. d2e1a72fcca58-8c872c5153csi91938962b3a.70 - gsmtp (in reply to end of DATA command))
+
+This one is my favourite -- two back-to-back messages with one passing the SPF
+check and the other, from the exact same IP a minute later, failing the SPF
+check. I'm guessing because some lookup failed and Gmail doesn't believe in
+caching? And then immediately at that exact second:
+
+    Dec  2 18:43:15 ... postfix/smtp[230805]: 450BA441EF: to=<alexei.starovoitov@gmail.com>, relay=gmail-smtp-in.l.google.com[74.125.195.26]:25, conn_use=2, delay=923, delays=922/0.69/0.16/0.1, dsn=4.7.28, status=deferred (host gmail-smtp-in.l.google.com[74.125.195.26] said: 421-4.7.28 Gmail has detected this message exceeded its quota for sending 421-4.7.28 messages with the same Message-ID. To best protect our users, the 421-4.7.28 message has been temporarily rejected. For more information, go to 421 4.7.28  https://support.google.com/mail/answer/188131 d9443c01a7336-2f12cd525e6si301869005ad.31 - gsmtp (in reply to end of DATA command))
+
+SPF passes again! But only to trip on the same "too many messages with this
+message-id".
+
+I wish everyone could stop using Gmail as it's rapidly approaching unusable
+for any serious work. Unfortunately, I can't make this happen, and there is
+also nothing I can do to stop Gmail from arbitrarily rejecting legitimate
+mail.
+
+My best recommendation is to switch to using korgalore for mail delivery if
+you must use Gmail.
+
+https://korgalore.docs.kernel.org/
+
+-K
