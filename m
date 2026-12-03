@@ -1,58 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289377;
-	b=A5gyQjQmtF3YqqpZUolBF0mFdeo1z+eqA5UjByPGU+kl+EKLQm+ZlCzBhByVrbuW5+bv
-	 g8J9EqokZQIdVUaA/UNEILVpSR1jSuL/tAQPXfMUeIStuSy18Ey/6F6kb3/mbVgr/FEZv
-	 jxUzSA7LCuyshtApoh6JNasFHfoyuhPfDPxyBFb5XbvyRdXdXamnOnMgpqHbpdoaNV7G1
-	 g0yWYRBkvQ8uP/8QklhNadlTdhOHJo4SO+hfkY2hWvsBUFhcpsBq+COj7HjsVoucIsY3d
-	 jInu0f0idxfMmW28183ra8a66qrlHbH5GevniuITXesKZ16qIUXQaFapSkqOPyQV/0g==
+	t=1796289728;
+	b=FrbJfh0p9+5+DdRH8ww7ftWFzMAzp60irvark7zeOHk9qE+GB8J73cr9M0emBJ7yYy4b
+	 rRtEW9xPELn4vkQlO50acb5OlXzv7N5vBl7ffzdXhqNh35AP2fgV1fyVTu/itUIux+BcL
+	 bxgum220oKtLuOV+EN1TSPEkCuNI63a3k9E/0x8xOlf+myM/X9+NuXMaFZSjRuo4VaOfQ
+	 tOCy8RHYGF1xOK+3+GnMPAHwx5XyBGSZfpaXe+FejsYFjIesm2wH1Cnq+HqUFMJ5X6aTP
+	 z87vyRXHU+oYz+qed9S+DXCRbIGdsndW/s1f/V3YRz6IqTS6zR0gRa2zUpMiP+rQIHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289377;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iM3oTWKWy+G+bidteOKAjc8bZQuOqGA3YmNfms9nD4c=;
-	b=HsHb1AxA1m+f3F0EhZhi98GOV6TUIeIxEKH9lhcfPL2WdNwHy1QczfNKwuBwYvkw6HfR
-	 qrbJrBqSZkLnMuqkCvXHLII27RS97amcDqukgi16zZypRbtPz5am+nPrHmcHinZWwEwDh
-	 LKyGNAzBJrm938o453RwEq9X7jW5895hYCDrFzPvrOACPryhArafjpn4alRc/EGXAKMNH
-	 /yrGs22kz9yfQIrDmJ0JhAchGBfKJQYwIUlFnua43dWGVK4z1w6dHlh3dbD7gBUUbAtBY
-	 fa8BkE++C/xE9z0Bbowm+NyqLS85QiZxUUoLZ5oGYWtJHXC8KmfrtO6brCaF569fCDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289728;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=A6p0zkubaU42I+Gd5shcJw6MuWN7eH5+G8Xe09dOZYM=;
+	b=JSxnd+qCudtpmZ1CPwSFyQGHShBCYI6dlLwznn2apCGg/JWHArnvMPuJsUFmPNIxaUYX
+	 acEdOVsLCqx1PTnYbsqVPASv7dmqaiYqV7ybayyShDqpmHVw+t570fPKkEb4duNKdzbHY
+	 nDv/CpBa5ts/9ylDcj1CC8+0AjKH3QJJjtQUdQfx25ENMjZMsUCzjg3/0MR/eS028/JJY
+	 1yma55I4TwHuvp2Sy7U7iH9qWVdsogsc4jJppigVrPlVEFoH0ARZw8hRIM9QSdO3kt8bS
+	 3St9qWl2aGc0lyrgWJre4PdAmeTFhmXmyquZtI6bWqu5L1ChGciA3ngK1H/c2ij/vXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/N1U49N";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Uyb31lrN;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03230606A338;
-	Thu,  3 Dec 2026 09:16:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B1B0606A332;
+	Thu,  3 Dec 2026 09:22:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B1B0606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/N1U49N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D578A1F000C1;
-	Thu,  3 Dec 2026 09:16:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796289376;
-	bh=iM3oTWKWy+G+bidteOKAjc8bZQuOqGA3YmNfms9nD4c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Z/N1U49NpmM2JpLyeRIBUXnRQJ2vJTsUVfF3MyYliI20vBfV1XRrJ6PoJRl8icF3a
-	 Sh1CtuJADIh3qD6BXMjaD9DOpi30b5oMtxVA3gtLvaua7CaPomNk/kIyfwaxmpa2EG
-	 iPcPgS3RC9ZHpZRZlnSWXPxuvmSX1qLz7MRW2TgnRw/8sv7fVHWpw2TqUAVcZyHvfc
-	 9UHI7nfhfavyE60d/3THqKYcJmThhYZsGkc/7UY1xuwRTIekZ80+XgXV4zeI31f6fA
-	 7GW+pZS/rT2g/M29Ji0U1zKnkJg8pOYtwxVpe4ZEXNuGrk8LilWHC4bCjq/OyR0V8M
-	 qRfWLARJK9tww==
-Date: Thu, 3 Dec 2026 09:16:10 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Dominik Maier <dmnk@google.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Liam R . Howlett" <liam@infradead.org>, 
-	linux-fsdevel@vger.kernel.org, linux-unionfs@vger.kernel.org, linux-mm@kvack.org, 
-	dmnk+artist@google.com
-Subject: Re: [PATCH] backing-file: enforce write seals and writable mapping
- in mmap
-Message-ID: <axEy7hfKP7glNo9X@gremlin>
-References: <20261203020416.3569911-1-dmnk@google.com>
- <e983d54f-bb4e-44ad-8aff-eb2c350082a6@kernel.org>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Uyb31lrN
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=A6p0zkubaU42I+Gd5shcJw6MuWN7eH5+G8Xe09dOZYM=; b=Uyb31lrNVdTS2wJmluBaXu7U2F
+	uHOhz0ypGDbaOfL5UdMhg03g8Fj5ej37sYFMm+bKpkHy3s3PujXUVCHLdi6fK8DDFLRIMUf/O7nu+
+	BmmqF8fFsQ6DF700qBKZQ6q7sB8xmKFs3iDOxzcucOm3W1MinqwqNY7YWVA09Ee3siM5cl6mQrajh
+	ArpQvv/v1Ploy8zOcd7aQYGUEXy2djxY7Vr3Hnb+7ZO3qBxmiacSiTEreH1TqZJtOsIEJkdK1EWyl
+	PAECV2/1nq3mKwp2QUHsesZGm5fehCFIHSb4/93zuF74XvwHLBUx65TBvruqwXnrVaz9I8TF3vVUf
+	SRYYRw3Q==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ30w-0000000DyF0-0VNy;
+	Thu, 03 Dec 2026 09:22:06 +0000
+Date: Thu, 3 Dec 2026 01:22:06 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Mike Snitzer <snitzer@hammerspace.com>
+Cc: Jan Kara <jack@suse.cz>, Matthew Wilcox <willy@infradead.org>,
+	Christian Brauner <brauner@kernel.org>, linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org, Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org
+Subject: Re: [PATCH v12 0/7] mm, iomap, NFSD: stop DONTCACHE writes reading
+ back shared pages
+Message-ID: <axE0vh_NJDG_pSM_@infradead.org>
+References: <20261112190911.84702-1-snitzer@kernel.org>
+ <iushs6l3mjqkq65srej4gevaf2oeazy5j5miaipy6yxscetzjd@d4ti4qgbhman>
+ <avtr9YaUNyjGHk4h@kernel.org>
+ <axCkYqYo0E4DzscV@hammerspace.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -64,28 +71,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <e983d54f-bb4e-44ad-8aff-eb2c350082a6@kernel.org>
+In-Reply-To: <axCkYqYo0E4DzscV@hammerspace.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Thu, Dec 03, 2026 at 09:33:34AM +0100, David Hildenbrand (Arm) wrote:
-> On 12/3/26 03:04, Dominik Maier wrote:
-> > do_mmap() and mmap_region() check memfd write seals, FMODE_WRITE, and
-> > mapping_map_writable() on the outer file before calling ->mmap(). When
-> > backing_file_mmap() switches vma->vm_file onto a backing file,
->
-> Ehm, what?
->
-> Lorenzo am I daydreaming or is that completely shaky?
+Hi Mike,
 
-Yeah sorry Dominik, this is making changes to core incorrectly, mixing and
-matching a bunch of things.
+even when you drop me from the recipients list, all my points about
+forcing this benchmarketing code onto the kernel still stand.
 
-The problem does seem genuine and local claude confirms that, but it needs a
-significant rework.
-
-Given workload the simplest thing is for me to take this over and address all
-that, I will obviously give you proper Reported-by/Closes credit.
-
-Thanks for reporting it!
-
---
-Cheers, Lorenzo
