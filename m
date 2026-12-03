@@ -1,68 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287404;
-	b=oNJbzNzvbfQ4l4wbqnYWkTGRpuLlRcXlTwiDHrGL/hHST2C4vtdycgA90r9k33F11DE9
-	 hv+jZBB3L8w0q8zepTBYPckKNnVjQ09nT7HGySfHnVrLlaKISND5CPkdsUK7q3gqJjqBQ
-	 VLyYRcllEvsRa+qA2qQZT/6j52JqS2DZgDIlsU2u4zPsh8dFZY49bsdiW5LnYNvdPSsZb
-	 6o+j4pFGr6RiQ51HlXxWtu6AJr9Jt+1uD4hs2+nceZ5GJdzZc5QGM2kUoCZmZPnBTuyPQ
-	 9/it6nMnXn2rExzBdk+NfUZHah2mjfyzR6FgjrUKxq9aKlmLHD06v0JPwKcQ0Ff+ZRQ==
+	t=1796288490;
+	b=kb0n0haEyjZrFDnhjJlGAIeS4ipO3Ww5dhGlWGKdr32AKMU1eEtbiunRdyvnMcze53ed
+	 AuAUn5dCY4kvZ9TLbKqbH4AhXv2ZC5ccgpypvKdmfTViO0UtugUKKqzlOpAGV5fxAATEQ
+	 m3XUL4YxUGZWfie6+28BzA1o/N6F1DJih1jHWa/NlNzenXO+TONY8r/xKkElKtdCOEQaB
+	 KREnnvM3TtqSw/Y/MygwtJ/Y7q7XtKEh5XCY3EoK8slPNuBOXiJFDGyoDSVDt8E8bS47C
+	 SHAMI1CqHaoFllBuFBnYmdvCa2gY+1I3zb/UksSkSPju5LK77djUJOK1xMOVsprHDmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287404;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=uZeilcIOLboWzDwcV1z7wQ6qKwBy+oAnS1ah9YIRbQs=;
-	b=zLe8cGFTUdfeKgz/phkTL4eKehaBvAGUxhulmalHngi03q8MZjWtp6U863ub2QzwpP9q
-	 Mmy5362s3AymyNjx6XljmyRY88/mNK9PnxHM2eeDBSe2MAwvfbqc0fyG55nur8ezAqAc/
-	 bgwm2vS7HezY1lN8G67wdTqcNkXgefgQpy5EqvqGLgU0wZYGen1A7JdfBh4j391rePa68
-	 dm8/ylVjiJoH/0gqDL6X5UxqeN+X5pgKbciUtwEIhHgdmwujWmB47Cjjl7KLzItlZw13i
-	 Htv6vQP5bRYxEnNeHUxdZE7Yw6Ehb4URl0mnxyChKQttEqkl/WaG8cUtO3Rvp5LAUUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288490;
+	h=DMARC-Filter:DKIM-Signature:References:Content-Type:Date:Message-Id:
+	 Subject:From:Mime-Version:X-Lms-Return-Path:Content-Transfer-Encoding:
+	 To:Cc:In-Reply-To;
+	bh=jHNaRfx2KqPjprSixL7usIB24AAk68IXbBmBak9Bar0=;
+	b=5aXS2fgLUbrACUxsKf1G81yRpRjla4KpXSuTsH17QjVUXi46AEttkLbwDx3ueXrBGX0n
+	 cASTHv2UraWW3H3e3zEDBNqMiJn7nRtRJOj+Ab1UiFdknyhuzN7F34V0voURZYZF/qrjN
+	 mtoZooVhcI3kx1VHLEIbju9t4CLbuR1BFekYYUfVenBTl410/5gHMNXdb6XY7bNqfTFxt
+	 3DMhVayuZkSNAl72j5p6qlTChswNaiibGWcMnhbp33iAYyqoQTkddwcDqDKIAt6NMvQNp
+	 dTi7IkwrPyY5gt+nYyYmAwEkNBsA+bsKEKOSPAS/Gcgz0KYezY+A80kfk/bDuLehTHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b="V/EVB6Qg";
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6B633606A32C;
-	Thu,  3 Dec 2026 08:43:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B633606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=H3WM1BeM;
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA2A1606A322
+	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 09:01:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA2A1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=V/EVB6Qg
-Received: from CPC-namja-026ON.localdomain (unknown [4.213.232.22])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 6EB0120B7166;
-	Thu,  3 Dec 2026 00:43:18 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6EB0120B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796287402;
-	bh=uZeilcIOLboWzDwcV1z7wQ6qKwBy+oAnS1ah9YIRbQs=;
-	h=From:To:Cc:Subject:Date:From;
-	b=V/EVB6QgMs3OmxurG9h2C1nKQVyavIQRarby3Yk12i44BeiFfpQZeRaDyDMCnVybM
-	 xz8sbiUWIUSBbXPbC9p1VCNYo2SzpR4O/90/2vCmnI8gsm1cRW7h3atxkX/0ax93zT
-	 76i94zNe8hu3mCCUrT1lHlMpKmduKosH6Gg1tHKw=
-From: Naman Jain <namjain@linux.microsoft.com>
-To: hch@lst.de,
-	david@kernel.org,
-	axboe@kernel.dk,
-	akpm@linux-foundation.org,
-	viro@zeniv.linux.org.uk
-Cc: osalvador@suse.de,
-	logang@deltatee.com,
-	leon@kernel.org,
-	kbusch@kernel.org,
-	ssengar@linux.microsoft.com,
-	linux-block@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-cxl@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	stable@vger.kernel.org,
-	namjain@linux.microsoft.com
-Subject: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec extraction
-Date: Thu,  3 Dec 2026 08:43:15 +0000
-Message-ID: <20261203084315.3776182-1-namjain@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=H3WM1BeM
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796288486; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=jHNaRfx2KqPjprSixL7usIB24AAk68IXbBmBak9Bar0=;
+ b=H3WM1BeM87fPgyktdd4O9IASsUcpDmShwY8Lf/9tD2j03enhAhQHEcLO8KeGMbXI0wcVXG
+ mpM77S+JvGF+PTbXkhKQPGHYUBxesEVmUKwKmj7xWysuHz6QOqFpOrLjNQa6XFV94PoeUK
+ nl05zQUIANUrQ1bQGPyfiUppBY480ZvRMrBx0pSDJZRiRhBNqM0vqiuMmXd9PxHOh7MP4n
+ hkUIaehxTyYQX+1G3vDLn1mS3/QY3R2+aP2UU80xSBZzUyoPXntiLPG94UTMAHiP0i9Don
+ v7SMh06P3C61zmrB2ZFUuh31xyX2W5fvgo/Bxp3mxmzHV9NWCvJWpWwnqFT+Hw==
+References: <20261202121922.1633960-1-changfengnan@bytedance.com>
+	<20261202165105.GA7048@lst.de>
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 03 Dec 2026 17:01:04 +0800
+Message-Id: <d9210bcdf73fbe1ac8b6ec132865609a3ed68688.3db8bddc.2255.44f8.b2a6.62152dc8c860@bytedance.com>
+Subject: Re: [PATCH v2] iomap: only poll direct I/O that is a single bio
+From: "changfengnan" <changfengnan@bytedance.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -71,168 +58,48 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+16b112fd4+162b58+vger.kernel.org+changfengnan@bytedance.com>
+Content-Transfer-Encoding: quoted-printable
+To: "Christoph Hellwig" <hch@lst.de>
+Cc: "Christian Brauner" <brauner@kernel.org>, 
+	"Christoph Hellwig" <hch@lst.de>, "Darrick J . Wong" <djwong@kernel.org>, 
+	"Ming Lei" <ming.lei@redhat.com>, "Jens Axboe" <axboe@kernel.dk>, 
+	"John Garry" <john.garry@linux.dev>, <linux-xfs@vger.kernel.org>, 
+	<linux-fsdevel@vger.kernel.org>, <linux-ext4@vger.kernel.org>
+In-Reply-To: <20261202165105.GA7048@lst.de>
 
-Commit 38446014648c ("block: don't merge different kinds of P2P transfers
-in a single bio") made bio_add_page() reject pages from different
-dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
-with compatible DMA mapping requirements.
 
-Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
-compatible zone device pages") allows these pages in separate bvecs.
-Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
-prevents physically contiguous bvecs from different pgmaps from being
-merged into one segment.
+> From: "Christoph Hellwig"<hch@lst.de>
+> Date:=C2=A0 Thu, Dec 3, 2026, 00:51
+> Subject:=C2=A0 Re: [PATCH v2] iomap: only poll direct I/O that is a singl=
+e bio
+> To: "Fengnan Chang"<changfengnan@bytedance.com>
+> Cc: "Christian Brauner"<brauner@kernel.org>, "Christoph Hellwig"<hch@lst.=
+de>, "Darrick J . Wong"<djwong@kernel.org>, "Ming Lei"<ming.lei@redhat.com>=
+, "Jens Axboe"<axboe@kernel.dk>, "John Garry"<john.garry@linux.dev>, <linux=
+-xfs@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>, <linux-ext4@vger.ke=
+rnel.org>
+> On Wed, Dec 02, 2026 at 12:19:22PM +0000, Fengnan Chang wrote:
+> > @@ -729,6 +733,7 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter =
+*iter,
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0dio->error =3D 0;
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0dio->flags =3D dio_flags & (IOMAP_DIO=
+_FSBLOCK_ALIGNED | IOMAP_DIO_BOUNCE);
+> > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0dio->done_before =3D done_before;
+> > + =C2=A0 =C2=A0 =C2=A0 =C2=A0dio->wait_for_completion =3D wait_for_comp=
+letion;
+>=C2=A0
+> This double assignment to dio->wait_for_completion is a bit confusing.
+> What about killing the local wait_for_completion variable in
+> __iomap_dio_rw to clean this up a bit? =C2=A0We can also do this as an
+> incremental patch.
 
-But iov_iter_extract_bvecs() still rejects pages from different pgmaps
-without checking their DMA compatibility. Direct I/O uses this helper,
-so a non-atomic request submitted as a single bio transfers only the
-data before the pgmap boundary and returns fewer bytes than requested.
+I will do this as an incremental patch. a little busy now.
+Thanks.
 
-Fix this by moving zone_device_pages_compatible() from blk.h to
-memremap.h and using it in iov_iter_extract_bvecs(). Rename the helper to
-zone_device_pages_dma_compatible() to make its purpose clear.
-
-Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers in a single bio")
-Cc: stable@vger.kernel.org
-Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
----
-Changes since v1:
-https://lore.kernel.org/all/20261126053433.88531-1-namjain@linux.microsoft.com/
-Address David and Christoph's comments:
-- Rename the helper to zone_device_pages_dma_compatible() and update
-  all callers.
-- Convert the comment to kernel-doc and explain DMA mapping compatibility.
-- Reword the subject and commit message around DMA compatibility, with
-  direct I/O as an example of the failure.
-Other changes:
-- Correct the kernel-doc: COHERENT pages can appear in bios and use the
-  normal DMA mapping path.
-
- block/bio-integrity.c    |  2 +-
- block/bio.c              |  2 +-
- block/blk.h              | 19 -------------------
- include/linux/memremap.h | 28 ++++++++++++++++++++++++++++
- lib/iov_iter.c           |  3 ++-
- 5 files changed, 32 insertions(+), 22 deletions(-)
-
-diff --git a/block/bio-integrity.c b/block/bio-integrity.c
-index b23e2434d80c2..031967e623fc9 100644
---- a/block/bio-integrity.c
-+++ b/block/bio-integrity.c
-@@ -230,7 +230,7 @@ int bio_integrity_add_page(struct bio *bio, struct page *page,
- 	if (bip->bip_vcnt > 0) {
- 		struct bio_vec *bv = &bip->bip_vec[bip->bip_vcnt - 1];
- 
--		if (!zone_device_pages_compatible(bv->bv_page, page))
-+		if (!zone_device_pages_dma_compatible(bv->bv_page, page))
- 			return 0;
- 		if (zone_device_pages_have_same_pgmap(bv->bv_page, page) &&
- 		    bvec_try_merge_hw_page(q, bv, page, len, offset)) {
-diff --git a/block/bio.c b/block/bio.c
-index f95b63c0604af..dcc83de3ab701 100644
---- a/block/bio.c
-+++ b/block/bio.c
-@@ -1057,7 +1057,7 @@ int bio_add_page(struct bio *bio, struct page *page,
- 	if (bio->bi_vcnt > 0) {
- 		struct bio_vec *bv = &bio->bi_io_vec[bio->bi_vcnt - 1];
- 
--		if (!zone_device_pages_compatible(bv->bv_page, page))
-+		if (!zone_device_pages_dma_compatible(bv->bv_page, page))
- 			return 0;
- 		if (zone_device_pages_have_same_pgmap(bv->bv_page, page) &&
- 		    bvec_try_merge_page(bv, page, len, offset)) {
-diff --git a/block/blk.h b/block/blk.h
-index 50abfd9328861..460c064f1d1b0 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -142,25 +142,6 @@ static inline bool biovec_phys_mergeable(struct request_queue *q,
- 	return true;
- }
- 
--/*
-- * Check if two pages from potentially different zone device pgmaps can
-- * coexist as separate bvec entries in the same bio.
-- *
-- * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
-- * state from the first segment and applies it to all subsequent segments, so
-- * P2PDMA pages from different pgmaps must not be mixed in the same bio.
-- *
-- * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
-- * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
-- */
--static inline bool zone_device_pages_compatible(const struct page *a,
--						const struct page *b)
--{
--	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
--		return zone_device_pages_have_same_pgmap(a, b);
--	return true;
--}
--
- static inline bool __bvec_gap_to_prev(const struct queue_limits *lim,
- 		struct bio_vec *bprv, unsigned int offset)
- {
-diff --git a/include/linux/memremap.h b/include/linux/memremap.h
-index c8a4979d4c780..ff2f7868081ae 100644
---- a/include/linux/memremap.h
-+++ b/include/linux/memremap.h
-@@ -202,6 +202,34 @@ static inline bool is_pci_p2pdma_page(const struct page *page)
- 		folio_is_pci_p2pdma(page_folio(page));
- }
- 
-+/**
-+ * zone_device_pages_dma_compatible() - Check DMA mapping compatibility
-+ * @a: First page
-+ * @b: Second page
-+ *
-+ * Check whether two pages have compatible DMA mapping requirements.
-+ * The block DMA iterator determines the P2PDMA mapping state from the
-+ * first segment and reuses it for subsequent segments. If either page
-+ * is P2PDMA, both must belong to the same pgmap.
-+ *
-+ * FS_DAX, GENERIC and COHERENT pages use the same dma_map_phys() path
-+ * as normal RAM and may belong to different pgmaps. DEVICE_PRIVATE
-+ * pages are not CPU-addressable and are not valid inputs to this helper.
-+ *
-+ * Pages from different pgmaps must still remain in separate physical
-+ * segments.
-+ *
-+ * Return: %true if the pages have compatible DMA mapping requirements,
-+ * otherwise %false.
-+ */
-+static inline bool zone_device_pages_dma_compatible(const struct page *a,
-+						    const struct page *b)
-+{
-+	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
-+		return zone_device_pages_have_same_pgmap(a, b);
-+	return true;
-+}
-+
- static inline bool folio_is_device_coherent(const struct folio *folio)
- {
- 	return folio_is_zone_device(folio) &&
-diff --git a/lib/iov_iter.c b/lib/iov_iter.c
-index 56c59a2b589d3..32b57f5747782 100644
---- a/lib/iov_iter.c
-+++ b/lib/iov_iter.c
-@@ -4,6 +4,7 @@
- #include <linux/fault-inject-usercopy.h>
- #include <linux/uio.h>
- #include <linux/pagemap.h>
-+#include <linux/memremap.h>
- #include <linux/highmem.h>
- #include <linux/slab.h>
- #include <linux/vmalloc.h>
-@@ -1968,7 +1969,7 @@ ssize_t iov_iter_extract_bvecs(struct iov_iter *iter, struct bio_vec *bv,
- 		unsigned int nr_to_add;
- 
- 		if (*nr_vecs > 0 &&
--		    !zone_device_pages_have_same_pgmap(bv[*nr_vecs - 1].bv_page,
-+		    !zone_device_pages_dma_compatible(bv[*nr_vecs - 1].bv_page,
- 				pages[i]))
- 			break;
- 
--- 
-2.43.0
-
+>=C2=A0
+> Otherwise looks good:
+>=C2=A0
+> Reviewed-by: Christoph Hellwig <hch@lst.de>
+>=C2=A0
