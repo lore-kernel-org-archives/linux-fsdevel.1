@@ -1,86 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315902;
-	b=BYnvvGhTCr8ckyIhDrwg3LG4szNzCYCGGKpiY06JLuOVVNG2n309huh3a5+o4xCNLwFY
-	 i8pED9RFJ10auWLAtsjkd/QrGtfB8D0e4MaLJDauIZXOY1LcSTmwVM4NJS2JWvelx1QR+
-	 84EXKlQasA8w5vaPz6KSkhMj6aKRIFwotqfMTwC+Wzuyuf/vqe+O0plI4V3VDHWo5YfF1
-	 7M8kmuum3b6qo2u8GGokjYm7iqVgiTyI578ZpZdbrqRfFj6L1WnZefdYwulETH6WzWvqi
-	 yVzGgJgoMDCRFUlshKlRXnSeF/P6cfgIWBCKu5mvdRN1e2+ZFIsN3AWTqBvXIFmdXFQ==
+	t=1796316538;
+	b=b/aX7iLvLYZJ/wvBpiKTwJS+7vg13PFsEo9j6RZ7eVzx1YjBaco7CsgVBQ6dR+e5LFaA
+	 l34L1RdgGVVNkZSGgGvN7QUNz0v47RvPIHW+zAS9kXSqhiW6Xc6ABZrwYmj/22cbEMFJu
+	 FUnp6Aq+9yqNA0J+Cer4xR9eoQBvn09DrVRhPhxAbhgdCsXzAA3NOfu6JReNzNx1gNoeb
+	 RpE6Khgcs5BmR2PoQ50v2O+vv2er0pYbAF4yxF4nYvHwDkIEHGX7Nsd/AzG9krHYrwAjk
+	 uMZEN2iHZjvBueVH3CdhAzn8Uel4Vy8qhZhq5bFS42/ixo5/2ThsxJD7+BCedO/uUWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315902;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316538;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
 	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=e81Z7dJM9PovW/JgZOtPey6iJ1Vu6E9Na9GQejH2wtg=;
-	b=IuQC/C03Z3C7e8RPDTBC6KK3h9ADlzM1/uStHl3ejpQUij9qAmVgYklzlIeXEq09c57F
-	 iTZX+mTPitL0dv0rcF+SLVOKZ4jDwEv6QZLvTYN2GWkXG5iVf9TeX/6E+n1ZleboBetGx
-	 wrCCjLPFt9QUHLGbAWMLupWLljExgFffRz3v+NPcliLqKtE85Nc0ScnVXPK7uYRHbtXr4
-	 i9u5hv4jNpnWHgkKJf2VAAC8HInOBJbtd2qGT4F7amFTb0q1qr7M11p/hbnzuUImW41zw
-	 shIbseR/L58LI3JWLEH2sMPLRIoGx5ZRHCUOa1UtVgZgnChB35jUUsXWwtM9c9mR0WA==
+	bh=WgUwCP9GYujQVDrlY4UilkO5rgl0q1WN3e2Q19Py4bI=;
+	b=OgfPbGIKI3tSykeCbnZKxPoOaK94HL/vym7tHvOoZvDR4L2NqlSuJLmipfzMvI5NRiX8
+	 QaH0JsBU2Sf4BMLA62c9Or5m4qnl1rL7O+zXumOz3iGAjcTtengPTaCvkL7xZjb47QHzd
+	 HmZ8ACze6x3kGXj1Q0mrPypZMbCI/hCWxecAyBT/5HeQBgM43dk9C+8N0G4bqCDTEkDDP
+	 WlgxLKDlUHJW5CeeQiC+GoRJHdVcZxouWphVElBrR5joUN+6SrMfuCeU8gx5QmtCJkNXc
+	 dUZX5t9n3A5/f+9dQfNf6bLDhKxccUG6mvmc79yQSc9LCOoJGAWLMsz+0Rhu9caWowQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b="KacDOa/0";
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=r4TkZZsB;
-	arc=none smtp.remote-ip=125.209.209.17
-Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.17])
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=a4wX15UF;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=JJW04djb;
+	arc=none smtp.remote-ip=125.209.209.78
+Received: from cvsmtppost105.wmail.worksmobile.com (cvsmtppost105.wmail.worksmobile.com [125.209.209.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 707B6606A322
-	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 16:38:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 707B6606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5CA606A68E
+	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 16:48:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D5CA606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=KacDOa/0;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=r4TkZZsB
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=a4wX15UF;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=JJW04djb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796315894;
-	bh=3nFN4aa9I2NN5SCW9YbGisHFMAjqox1xUad5T9kRaC0=;
+	s=s20171120; t=1796316536;
+	bh=yTLzh+gZl4RMucS0Jgp7GBmREMDdUxJGxjO8hMlOYUg=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=KacDOa/06EKtpJyjSA0TFyoMOZk9YX9IHaHeKU1uLJnvMzlICrxB+p1jvZLDdtbQD
-	 YxTlV/jhASQa2x2amE22+3MqS/3sZedBRNKRXyo0S5Ewldz27rWY/9XLCxy8Qw1R90
-	 CIk2gNDoWDIz+yD1M98pWF8XFnEX/hSTqwMWeKNvON9nzpHBHWPzvfgWLEX+dHOfHv
-	 q6T13Qv01j6Pyy/CdgVjrq3JUNHt3VKfecVVE0LYM/mEnQZh+CrK12ORcbLnYD40Dw
-	 t+n3dYPk2d4JWFfhI6GfG3+zWePdPhAJxD1WrHzp4GpNzdVq8h7IxBDi0pUBWalTUt
-	 b1J+iXN85q4KA==
-Received: from kr1-hmac-real-8 ([10.174.201.129])
-  by cvsmtppost104.wmail.worksmobile.com with ESMTP id Kd3pEvT9SjOzsS+FZbdLQQ
+	b=a4wX15UFj8xkQw1fufLX9Uz+bmudoRBhn4WlgKbsCowykPeUtosWG4N8wlSgo99O/
+	 MBt9s0nfYSMzySYPqSwZl7XHXGQVvlX9OtEcj9BY139SEP43IxaYIc8YYnAGFnMITp
+	 95YdPwneKTn4n/2GIwG6dGQ2d+NyPREtOLzE5rDKVcs7s40RF5jTPRAbXkys08Uo4z
+	 K/igOWnif6JxhJS+cVnPRRNNQ9+kTyZzwtf4VALEsUXSBjTuqqGETzhLFEF23pRe0r
+	 1u9WbAT17lrGhMqKiERMkZtm2Ki7QAnp+CTcC8X8XUTMupCw+N0NIwwJuQJA0mbKdw
+	 5IT08xd3lDb3w==
+Received: from kr1-hmac-real-7 ([10.174.201.129])
+  by cvsmtppost105.wmail.worksmobile.com with ESMTP id 2enNUWgtReC6wGp6605ALQ
   for <linux-fsdevel@vger.kernel.org>;
-  Thu, 03 Dec 2026 16:38:14 -0000
+  Thu, 03 Dec 2026 16:48:56 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796315894; bh=3nFN4aa9I2NN5SCW9YbGisHFMAjqox1xUad5T9kRaC0=;
+	t=1796316536; bh=yTLzh+gZl4RMucS0Jgp7GBmREMDdUxJGxjO8hMlOYUg=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=r4TkZZsBTwrxJijspfQOjNIdlFaKfhy/Q2ZtsJnRIoe8kucR/VxzxLJLK7dA68SXr
-	 ILz3gsDUgBvR76EIaKKFuYv+zIA196rJSaA2/0ysUJvf6fO73o6GwTh6ciLUCj9fK5
-	 CL1/8UJql99ipImhNlCTUI9gG/f+8yIniH06RB5J7LDS9MEXZrL1nHYrVzzfuKC23B
-	 hDvfoMhVJpgqUFVkVl9W/PPXfMR8+eb450sWnhoFDis2/yZC0dYmwo7Tnw1YhdR7ts
-	 wRHQpYIBMROtkERpMGjmZgUWkg2uGR2HigtCFN0+ma+s8SslQqbxrU0TmKRkHVpu5/
-	 878IQRvLuLiHg==
-X-Session-ID: 87Y6CLDST2mqMMYo7GnyBw
-X-Works-Send-Opt: wlbXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjACYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: IqY/KoMlFqJZ+Hmqaxtq+6E=
+	b=JJW04djbob82+elxRhS4fEbdO///gij+XvfYDhy2jtDupmtdNKCqpu2Df9veCoUfH
+	 O3aa/qA2sY0JBYI5v2RUsbPqEw9sf57odtKmmD8h7ix3PGhgIPbdy4qfnwmlALQkfP
+	 V0c5pZdlit3IRMjPSK0ByS60uK8O5B4SYEANerXHYqfrvG0oP/TD7GJOrGRUzhVvKz
+	 zd6CmE7P0xIGeOjzI5vtNpPKOC8SiXEyTItXsNMuOAFwX/NZHAb61gTzqpOzhwh0cH
+	 wCUSWCXw8F/Zz9F9lV+HxhzI4kZGK/glMR20TTFy2uwIMBbs6+oH2bRxKmYMOpvJBK
+	 wth60U09DBSJA==
+X-Session-ID: pXHP0yJlTyCVTB-kk+fNzA
+X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: IZb/KoMlFqJZ+Hm9Kqud+6E=
 Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id 87Y6CLDST2mqMMYo7GnyBw
+  by cvnsmtp104.wmail.worksmobile.com with ESMTP id pXHP0yJlTyCVTB-kk+fNzA
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 03 Dec 2026 16:38:13 -0000
+  Thu, 03 Dec 2026 16:48:55 -0000
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Jan Kara <jack@suse.cz>,
-	David Howells <dhowells@redhat.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Cheng Yongkang <teel4res@gmail.com>,
-	linux-fsdevel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH] splice: clamp an over-reported sendmsg result in splice_to_socket()
-Date: Fri,  4 Dec 2026 01:38:13 +0900
-Message-ID: <179607207060.562302.2730435649142138817@skku.edu>
+To: Viacheslav Dubeyko <slava@dubeyko.com>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] hfsplus: validate attribute key name length
+Date: Fri,  4 Dec 2026 01:48:55 +0900
+Message-ID: <179619831256.1663618.16544869010167759924@skku.edu>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -92,55 +89,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-splice_to_socket() hands sock_sendmsg() a bvec iterator of len - remain
-bytes from the pipe and then releases pipe buffers for as many bytes as
-sock_sendmsg() reports. A packet socket with a TX ring sends the frames
-of its ring instead of the iterator and returns their size, which can
-be more than it was given. The loop then walks past the buffers it
-handed over and releases an empty pipe buffer:
+An attributes B-tree key carries both an outer key length and an embedded
+Unicode string length. hfs_brec_keylen() bounds the former, but
+hfsplus_attr_bin_cmp_key() trusts the latter. A corrupted attributes tree
+can therefore make hfsplus_strcmp() read beyond the key buffer.
 
-  KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
-  RIP: 0010:splice_to_socket (fs/splice.c:827)
-  Call Trace:
-   do_splice (fs/splice.c:863 fs/splice.c:1304)
-   __do_splice (fs/splice.c:1386)
-   __x64_sys_splice (fs/splice.c:1583 fs/splice.c:1565)
+Require the embedded name length to fit the format limit and to describe
+the same key size as the outer length before copying the key out of the
+B-tree node.
 
-Commit 2d956723e82c ("fs/splice: clamp an over-reported write_iter
-result") does the same for iter_file_splice_write(). Clamp the result
-to the bytes that were passed to sock_sendmsg().
-
-Fixes: 2dc334f1a63a ("splice, net: Use sendmsg(MSG_SPLICE_PAGES) rather than ->sendpage()")
+Fixes: 3e05ca20fb57 ("hfsplus: add functionality of manipulating by records in attributes tree")
 Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
 The issue was found by an LLM-guided test generator that we are
-developing as a research prototype. It reproduces as any user, in
-its own user and network namespace: a packet socket with a TX ring
-(PACKET_TX_RING, frames queued in the ring) gets a one-byte splice()
-from a pipe. packet_sendmsg() sends the ring's frames and returns their
-size (write() of one byte to such a socket returns 128 as well), and
-splice_to_socket() releases pipe buffers past the one it handed over.
-With the patch the splice returns 1 and nothing crashes. The reproducer
-is available on request.
+developing as a research prototype.
 
-Found and tested on mainline fe6ff8d5d675 (v7.4-rc5, with KASAN);
-the patch is against mainline.
+The reproducer creates and mounts a crafted HFS+ image, then removes a
+file whose attribute record has an embedded name length larger than its
+key. Mounting the image requires root in the initial namespace.
 
- fs/splice.c | 1 +
- 1 file changed, 1 insertion(+)
+The decoded trace is:
 
-diff --git a/fs/splice.c b/fs/splice.c
-index 5397ded643a7..968a98fca238 100644
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -811,6 +811,7 @@ ssize_t splice_to_socket(struct pipe_inode_info *pipe, struct file *out,
- 		ret = sock_sendmsg(sock, &msg);
- 		if (ret <= 0)
- 			break;
-+		ret = min_t(ssize_t, ret, len - remain);
- 
- 		spliced += ret;
- 		len -= ret;
+  BUG: KASAN: slab-out-of-bounds in hfsplus_strcmp (fs/hfsplus/unicode.c:107)
+  Read of size 2 at addr ff11000012fa4a18 by task test/116
+  Call Trace:
+   hfsplus_strcmp (fs/hfsplus/unicode.c:107)
+   hfs_find_rec_by_key (fs/hfsplus/bfind.c:90)
+   __hfsplus_brec_find (fs/hfsplus/bfind.c:129)
+   hfsplus_brec_remove (fs/hfsplus/brec.c:224)
+   __hfsplus_delete_attr (fs/hfsplus/attributes.c:339)
+   hfsplus_delete_all_attrs (fs/hfsplus/attributes.c:444)
+   hfsplus_delete_cat (fs/hfsplus/catalog.c:415)
+   hfsplus_unlink (fs/hfsplus/dir.c:400)
+
+The patch was tested on v7.4-rc5 and rebased onto the HFS tree commit
+a2c27efbbd43 ("hfsplus: fix UAF in hfsplus_cat_write_inode()").
+
+ fs/hfsplus/brec.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/fs/hfsplus/brec.c b/fs/hfsplus/brec.c
+index f416e562d439..b75dbadbab9b 100644
+--- a/fs/hfsplus/brec.c
++++ b/fs/hfsplus/brec.c
+@@ -66,6 +66,18 @@ u16 hfs_brec_keylen(struct hfs_bnode *node, u16 rec)
+ 				retval);
+ 			retval = U16_MAX;
+ 		}
++		if (node->tree->cnid == HFSPLUS_ATTR_CNID) {
++			u16 name_len = hfs_bnode_read_u16(node, recoff +
++				offsetof(struct hfsplus_attr_key, key_name.length));
++
++			if (name_len > HFSPLUS_ATTR_MAX_STRLEN ||
++			    retval != offsetof(struct hfsplus_attr_key,
++					       key_name.unicode) +
++				      name_len * sizeof(hfsplus_unichr)) {
++				pr_err("invalid attribute name length\n");
++				return U16_MAX;
++			}
++		}
+ 	}
+ 	return retval;
+ }
 -- 
 2.43.0
 
