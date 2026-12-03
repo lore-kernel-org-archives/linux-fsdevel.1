@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298227;
-	b=VOXy6MrLXNeZBrTGkB3dodSRtlOv3qY8mglvsf50yPXEEHcQanxZnp7mKvx1IqkPgIGi
-	 NRwC+KM5dVnJNKZ9kCgq3vn7z+CiVcZm2DkrcsIeyay+Zi03WivB6BtjnDuT35tGQrzIg
-	 4nS238Rmj54kM+RPYmKG88eV9NIJXV+MOtUHCEkP2EKyMJxW4W1waHxzu0yyG8ojMs+5c
-	 jMuVKSrO18nnj1WjJteVzRSiU/LtwNOj8SP6YXkZBLsmjo9i729p5cJQn0uMUx0AVXngn
-	 JhpuRSlWJFCvM+RNg4mgX3VWaOqtZX7QdlugG4QvCnbYTd+fJsamK0TX/4+PtUtrZjA==
+	t=1796298242;
+	b=xjEimZl0/g/668VuK0L9SH+l1UpQ8S4UtTxl4xZW1sl6xeIT1Ulfhq65t4j6mMlld9+9
+	 0RnIpvIdrteITyH5eBeyyriVX9TgPugpfu6NzcAuTeCEtU08yKP1X4HtWvOMbocizLb95
+	 booDqNw9Z9gVfcoEJsWftRzkARq6jWMy11DqxMdX8JezK1htrlY1//2QPNzPT+ba48ywm
+	 80nhuOpiotGMcHelWZbiqqfD0SgDEHlxArxThlXPmA6q4yTmDW8RgJdx5ZNPMr0vMj7ga
+	 6KI+m8F3iP3XeGZTDnJAiySISwDGxTDQUOcH1bQ0oDZdrxTgIIxsChWIA4zwaQXVFAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298242;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Jvq+vNQewbtHVGyIef64gK+a6JDiL2cwp67hv52kT5M=;
-	b=G2Zdr/LxVqsvFxjwA7BNOlhUL1/LiPW+GXqyg0PnuHwZmFwOC2NdkNOjFyMA9A3u/SwZ
-	 ZJIy+9chb4qng4DHhSYsv95L5lZwqboZOCeMsEFDY57G1K3Axp3Nd3ez8KpY3Hs71ItOv
-	 8PwDC6Wgujl362U7gygQodZuxzTqIRx1rCzOmmyl9RenQSQcg3DKETN25YmHtWJv/vUHl
-	 I9mwJvolaBVwu8VG8QMW6OY8Vr4oUme2kd/Lb1KTrPYe6AZB65xhWwCtpI6Oruv8BgfZf
-	 1R2Kl8jAACSCCCiKDQmBFJPhesorlVoyo/BUCUWEumTlZ43JaJlkJ05Uc9C5P4/ZRPg==
+	bh=8Tgf1pN8sfn1efLgV+7U6ilVJ/caH+tEHVo6KH+bBr4=;
+	b=ZMDBpo4xXkj+ECpdfL62ExBNTdIZZK9scI6uiFbvRDxsqT4d2BMKpVQHNeFHRo9xhJLs
+	 /CnfY9y9S2AmlCcj1fHK9WegnUQcFBQ94hltO1fU3TsLCR5sv1j8Spw3k8vPhCedlNv4d
+	 w/EhL+61nfbdFXC1zVC70sguDTvpmu41nWe77ORvKdx0jiYHYegY1nXPbHKUz0dzX+CvK
+	 l19VF+H4Owk2EEwrehQMk6ea6VnQx2LW27SOoibDHW2X5dhcaodIBWCI1TnftkbU78nrC
+	 Dq81sI2xjKSQ/ijknwT/WNXM3b6/YOgL0Fi3lQS9/zMi3F/n+r9+/UbcBQy34ATfhVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VW60F+ZW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pi4nG7QS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40EF8606A32C;
-	Thu,  3 Dec 2026 11:43:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC973606A322;
+	Thu,  3 Dec 2026 11:44:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VW60F+ZW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 698E21F00899;
-	Thu,  3 Dec 2026 11:43:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pi4nG7QS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F3711F00893;
+	Thu,  3 Dec 2026 11:43:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796298227;
-	bh=Jvq+vNQewbtHVGyIef64gK+a6JDiL2cwp67hv52kT5M=;
+	s=k20260515; t=1796298242;
+	bh=8Tgf1pN8sfn1efLgV+7U6ilVJ/caH+tEHVo6KH+bBr4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=VW60F+ZWOwV04R+QCgOt9X1vmjyt0CdDrCd02mL9omgOYWBySTVT/ha30B3y08wC5
-	 v0X8aRz7jO9FwVSfsQf9oInK9QEStbaNeQctI2+nWkoNksDhaFZe63T/L6xuZnMJFJ
-	 hVp+42WJvp5nbA7UMp3rl+2UvkaAXLXJQRe6gG9Lcg9dmKyDULQoRWI97ohOHRnsBZ
-	 vIuwlqi801FbGRHAfx7MKSsy8f+SanIAhNuGLwFolfLeskWgYNX/fuQ25kCu40EktH
-	 B43L02tvrnoHMy55zstTt27kPp5rcfl9E49w1Zsk62V2SMHZfSzCw5NHOxUji6rR2F
-	 W/x1j7kfAiQiQ==
+	b=Pi4nG7QSzbwqXhWgsXMgUMDyEoMVip5B1cCnEbrOoBum/eNKSoXDphFgAi9gzj7w/
+	 tIFK4kqQCKssM/h5mWHs7KuHL+DeG4x1je4lQeDL64WgN8yhmJZnDhS1sOsi7H3re6
+	 nWWAACHTRwbi+8Uqj7eJau4r8F639tophTjbo7EoOM1mn/fyKFG6Nqy4cWP842Pb+C
+	 pksCiRbyDGDIJfVzUDIXQE2ATAfdcxei+jBvTqtnGMqZRB/IFV7LOR2ljNYF6HRUjn
+	 7iYz8N2s/wtZlXI65FhViYc7e1YC+BJeYaUsJTVtZ6oFaWlT9jB5lZEvRP0DVWjz+j
+	 T4G8PWB2gdbuA==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:47 +0100
-Subject: [PATCH v2 24/35] hugetlbfs: seal SHM_HUGETLB files against growth
+Date: Thu, 03 Dec 2026 12:37:48 +0100
+Subject: [PATCH v2 25/35] hugetlbfs: zero all hugetlbfs-specific fields of
+ new inodes
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-24-9bbeabb555d2@kernel.org>
+Message-Id: <20261203-hugetlb_fixes_2-v2-25-9bbeabb555d2@kernel.org>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -95,73 +96,72 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
  Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
+ Sashiko <sashiko-bot@kernel.org>, 
  "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2124; i=david@kernel.org;
- h=from:subject:message-id; bh=hiFyciv647SXFup25ph/9gFJmehRi3OM82EigmjU7kc=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ2pscxvaU16bMMmIXX9WqbL/0qHV6pYZe87muCU/O
- LLC63ZFRykLgxgHg6yYIktQ8H2Dly/X1Va78THDzGFlAhnCwMUpABNZxcfIMCH0+OcLFbMcuq+/
- vnen8KrJjfsLT3p27/18jm9PlnJj7idGhlkV9ZyXBbbk/d/2Jf+1hPxLHefPcc38SixO8yfK2ay
- fwQEA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1988; i=david@kernel.org;
+ h=from:subject:message-id; bh=L3FmtTp0eA4pMgQte1kfYXPqhWGjJkywd8IBkd8UGzE=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ2oO+y3Uyz085ZSN1fWXSnnP7XzCPZZMUDtj+mDXw
+ u07Pyx43lHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBEkuUZGc4eac6VC2k98/HH
+ 2T3z5Pqsvrleyn825wxP+RneORJC6Q2MDO/mFrzs6eMsZWL70On9ptf0RsLKvx8CDujEnt6vYy0
+ vxQMA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-From: Chris Mason <mason@kernel.org>
+hugetlbfs_get_inode() initializes the seals of new hugetlbfs inodes, and
+the hugetlbfs inode tracepoints record them.
 
-The size of a SysV shared memory segment is fixed at shmget(), and
-do_shmat() relies on that by mapping i_size bytes of the backing file.
+However, we don't initialize the seals in two cases:
 
-However, with SHM_HUGETLB, the hugetlbfs file can be grown through an
-fd obtained from /proc/<pid>/map_files with ftruncate() or fallocate().
-Also, remap_file_pages() with a pgoff beyond the segment can grow it,
-because hugetlbfs_file_mmap() grows the file to the end of a writable
-mapping:
+ (1) For the root inode through hugetlbfs_get_root()
 
-    shmget(key, 4M, SHM_HUGETLB)            i_size = 4M
-    addr = shmat(id, NULL, 0)
-    remap_file_pages(addr, 2M, 0, 6M >> PAGE_SHIFT, 0)
-                                            i_size = 8M
-    shmat(id, NULL, 0)                      maps 8M
+ (2) For an inode that alloc_inode() destroys right away because
+     inode_init_always() failed.
 
-Later calls to shmat() will map the bigger size.
+Consequently, when such an inode is evicted or destroyed with the
+tracepoints enabled, we record stale seals, and KMSAN reports an
+uninit-value.
 
-Using /proc/<pid>/map_files requires CAP_CHECKPOINT_RESTORE, but
-remap_file_pages() does not require any privileges, so we focus on the
-latter.
+Reproduced by closing a hugetlb memfd with seals, and mounting and
+unmounting hugetlbfs with the hugetlbfs_evict_inode tracepoint enabled:
+the root inode reports the seals of the memfd.
 
-Let's fix it by setting F_SEAL_GROW on the inode when creating it for a
-segment. remap_file_pages() beyond the segment still succeeds, like for
-shmem segments, but accessing pages there now correctly results in
-SIGBUS.
+Let's fix it by zeroing all hugetlbfs-specific inode fields when
+allocating the inode in hugetlbfs_alloc_inode().
 
-This has low urgency, and likely nobody ever ran into this in practice.
-Let's not CC stable.
+We can now drop the manual initialization of resv_map in
+hugetlbfs_get_root().
 
-Fixes: c8d78c1823f4 ("mm: replace remap_file_pages() syscall with emulation")
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: adjust description ]
+This has low urgency, as it only affects the tracepoints. No need to CC
+stable.
+
+Fixes: 318580ad7f28 ("hugetlbfs: support tracepoint")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- fs/hugetlbfs/inode.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ fs/hugetlbfs/inode.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index 5f44236785b5a..43d79c9ea8c1b 100644
+index 43d79c9ea8c1b..530c18430cbd0 100644
 --- a/fs/hugetlbfs/inode.c
 +++ b/fs/hugetlbfs/inode.c
-@@ -1561,8 +1561,11 @@ struct file *hugetlb_file_setup(const char *name, size_t size,
- 				    S_IFREG | S_IRWXUGO, 0);
- 	if (!inode)
- 		goto out;
--	if (creat_flags == HUGETLB_SHMFS_INODE)
-+	if (creat_flags == HUGETLB_SHMFS_INODE) {
- 		inode->i_flags |= S_PRIVATE;
-+		/* The size of a segment is fixed at shmget(). */
-+		HUGETLBFS_I(inode)->seals |= F_SEAL_GROW;
-+	}
+@@ -905,7 +905,6 @@ static struct inode *hugetlbfs_get_root(struct super_block *sb,
+ 		simple_inode_init_ts(inode);
+ 		inode->i_op = &hugetlbfs_dir_inode_operations;
+ 		inode->i_fop = &simple_dir_operations;
+-		HUGETLBFS_I(inode)->resv_map = NULL;
+ 		/* directory inodes start off with i_nlink == 2 (for "." entry) */
+ 		inc_nlink(inode);
+ 		lockdep_annotate_inode_mutex_key(inode);
+@@ -1207,6 +1206,7 @@ static struct inode *hugetlbfs_alloc_inode(struct super_block *sb)
+ 		hugetlbfs_inc_free_inodes(sbinfo);
+ 		return NULL;
+ 	}
++	memset_after(p, 0, vfs_inode);
+ 	return &p->vfs_inode;
+ }
  
- 	inode->i_size = size;
- 	clear_nlink(inode);
 
 -- 
 2.56.1
