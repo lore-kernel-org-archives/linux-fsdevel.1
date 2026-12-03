@@ -1,53 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316979;
-	b=5U3+vBmCWrI0K1anvFqOFuivJvjFlxwBBZ+v8vznYw2ROLptApbByWnp4qQWCg21Fu7T
-	 6Bq/UM0y+EtWll/ZBltFNsDHqPJH3ycCAjs/PubD2TDZyfGn3i2yfEPeiHXbIu2M05Aht
-	 WuOrCjwx5G8Da3Cq8qRv4WP+C4xYzyyZ3+7F+n7xfni29O3DqfnPJQK6Bn6wookUkamI9
-	 aJlqhwL0YEOa952aSb7Uk/vf3UgHmWAJDPZXKTcxMlUGqk+9xs5Jpv57Ue85GA/kEDcwZ
-	 LEaDmkrN3wURuozRDS6CkhXgCeJs/G0A36hH0WZP2LFojwg4987HrXZHUYUOzALmwMg==
+	t=1796317145;
+	b=DgyQbqxlZi+XjwID2fG568SEOSRP/qpQ39K7YVqVr1nSEkqQB6C+rsPHq/ztsdPWDD46
+	 JNuFhuFIMUyCmlJO5BbTijJ4iCU31ymvL1cTI+fuHF4lpC+ujyS/7WBMHdf0j0B2O9yJC
+	 u8XWSmW619MAtej++bx7uv+3TEowq6+oMNy2ygRi9+O2+OQf105zh3SYHGVq6RIKAZzeI
+	 enYVi/bdFLynsPI53N88W68fZjSk3Dl6mRl66FpcKkpqVJx/tCtBLjRLsAODbCnomCxtX
+	 d1IGy1QLaBsp/DqTIQzO37na12GiKatUCe2N6kIyysqnQkcH268+fDXgaxQZc0tSWFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316979;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=m+GAJG1SJ63gYqeItvB6kyqQMvUslttJtT3c2dL9hq0=;
-	b=2LliLrp9ytpZMYZAnmKrqkYyGc+qHvsEH6/AyQHrAfEghmBh27E5zseGpHmgLA5TGm0w
-	 5ZSLJ4IW4zodWC6E2hG8FvDBrHzGoDduR0bJ7wzv2+DvvtIv9KV3HGhg6eprJhpJXKqLw
-	 vzMzldGmZPjbn9Wwq/K6BuDTEM+bD6AEbQKvIuQKoWCqSx7FwpT+vE9jeXGSqHW4DYP7q
-	 0lA91ZcsazPCmjXu2qLpwWQzPprnXdvQZ7un2AOWzxHmVReTzAhda/oA1ggnXbbHB08Vb
-	 5Oz4tAHU9A3K75Y9s1E8BhIVUOkAA0Arkl1cSzc4CuY0CHWPJGc2K4xdP4dKFB0EaKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317145;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=xfE4jWkrFosHlNxDLWwSiv/qz9aJnPoDp2su6s/Fauc=;
+	b=tkmMeo8ZSfxOKRRvKOBghp9qPWlpUsdtP4jTHrq11bna9eyzGXg3v+faWulbIPJqlK+n
+	 v6knOG2h1XQzFxPD7qmDmd9vzQsBISSU2BdUB3I+gbNEKYiu5LbswS/2r5BcdoauKNQqm
+	 CsiZbLRzMSuLVaPJjVX3l5v7+HOzzg3wy3tYDIO/voZCHswIzV3uK3TE/dw6jCvqfrRhg
+	 LnNqyqZoLEft9+4Q4LZNqvlq48YBSzL+3GdV/tXkASPi4xaHpFy1SUeNHVyyA8y9GZu5i
+	 5d1KiH8moBw4rqfO6L2Kc6p+q/ZbmvJmMj1sJkVvxyz9+WPXP4q5ayFQqB6r4UvopQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BE/cuuR1";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Q3ttv1J1;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EFED606A322;
-	Thu,  3 Dec 2026 16:56:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C2C6606A336;
+	Thu,  3 Dec 2026 16:59:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C2C6606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BE/cuuR1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A551F1F008A0;
-	Thu,  3 Dec 2026 16:56:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796316978;
-	bh=m+GAJG1SJ63gYqeItvB6kyqQMvUslttJtT3c2dL9hq0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=BE/cuuR1br2N4apHpp1vE5rmkjbF8dinJky8Hn2khMAUjVSUGPj9Nl5zzaPfGJYH5
-	 jV7RKrlTlcIyM3mMaCfBnEpini86K49q2X8IcpKVCF57jL/RkTHFhrBrfqG4vIX7l4
-	 lh8PBFdTOHCHTaHf08J/ALkMJwtLf+PHJUS4IdLS6hHVThsA8QG6g4g4pHfDwwffZX
-	 3HUEUKOdbGjygXZLwCU1qpdTc+NBmRh7D4I8iZ+QDfmFLpXFvA8Mtd6cGb3tlkwDEZ
-	 Fhb6SRU1PG5xZw+LOhf2K0bJcSgXeDHLK5AtZNcSqKLM1G9ZOaZ+Z9MgWFEa9siuod
-	 XSzXHgUBPVm6g==
-Date: Thu, 03 Dec 2026 06:56:17 -1000
-Message-ID: <7479fc1c26c1ebd4e1e3934a475e7910@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Jori Koolstra <jkoolstra@xs4all.nl>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>, Christian Brauner <brauner@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Ian Kent <raven@themaw.net>, "T . J . Mercier" <tjmercier@google.com>, Meta kernel team <kernel-team@meta.com>, linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 5/6] kernfs: update a directory's times without kernfs_iattr_rwsem
-In-Reply-To: <771874345.3709540.1796308167142@kpc.webmail.kpnmail.nl>
-References: <20261118220154.2965621-1-shakeel.butt@linux.dev> <20261118220154.2965621-6-shakeel.butt@linux.dev> <771874345.3709540.1796308167142@kpc.webmail.kpnmail.nl>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Q3ttv1J1
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=xfE4jWkrFosHlNxDLWwSiv/qz9aJnPoDp2su6s/Fauc=; b=Q3ttv1J15vfhYReee7SD+6Ck46
+	L5g3chOXSMcE0c1w2Se9kF5O9vaEvPnMeUR+7mLenxrEGWf2HIVi3VRU6vxTuU28/Q7MpUM2CNwZz
+	lnof94b+vASY5vfFj2pMiH7t/Njq5rmS8oOIjZ67aPklkpIWyPOu/Z8F2wRRp4WdUOP91RpftGTW1
+	AD8+yz24yPoxFV4XxpjcGvPGwHtCNWk/vAQobVPXrpv3bQFqv1NuXJ2DI1Y7Bh3UzWPCKKsgDsBRy
+	0CJQ+VNSJ51jX6+3lk2csKxurgCEOpHS8yh/HnDLeqicX7BXi8O8hITsKo5MAMzXWlj/02zQoHslp
+	qORmqrOw==;
+Received: from willy by casper.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZA97-00000007SnR-19ts;
+	Thu, 03 Dec 2026 16:59:01 +0000
+Date: Thu, 3 Dec 2026 16:59:01 +0000
+From: Matthew Wilcox <willy@infradead.org>
+To: Carol L Soto <csoto@nvidia.com>
+Cc: jack@suse.cz, akpm@linux-foundation.org, linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	John Hubbard <jhubbard@nvidia.com>
+Subject: Re: [PATCH v2] mm/filemap: bring a folio uptodate if all blocks
+ below EOF are uptodate
+Message-ID: <axGf1SvDeY8TGboC@casper.infradead.org>
+References: <20261201212140.1168851-1-csoto@nvidia.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -58,28 +66,28 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+In-Reply-To: <20261201212140.1168851-1-csoto@nvidia.com>
 
-Hello, Jori.
+On Tue, Dec 01, 2026 at 01:21:40PM -0800, Carol L Soto wrote:
+> When a filesystem block is smaller than a folio, a write that ends
+> before the last block of a new folio leaves the folio partially
+> uptodate. The write marks its own blocks uptodate and leaves PG_uptodate
+> clear. With 64 KiB pages and 4 KiB blocks, a 1280-byte write to a new
+> file is such a write.
 
-On Thu, Dec 03, 2026 at 03:29:27PM +0100, Jori Koolstra wrote:
-> I know this is not a change in behavior, but what is the reason we start
-> to care about the a/c/mtime only after we have done a setattr. I understand
-> that kernfs wants to be very stingy on memory use, but why not leave it out
-> all together then? Is there anything that needs those times only when the
-> attrs are not default?
+Thanks, Carol.  This is a really interesting corner case, and it's a
+legitimate performance prblem that's worth fixing.
 
-I think it's historic. sysfs started out with a full inode for each node
-and then got whittled down to sysfs_dirent, now kernfs_node, which is a lot
-smaller. The separate iattrs allocation was a way to keep the behavior
-unchanged as much as possible.
+I don't like the particular solution you've chosen, partly because I don't
+like spreading the 'may_read' information into the helper, but also because
+callers that set one of these flags are supposed to have a fallback.  eg,
+io_uring will use a helper thread to do the read_folio() call.  So if
+nginx switches to use io_uring, it's going to see the same contention
+on the folio lock because it'll always take the partially uptodate path.
 
-I don't know what the ramifications would be if we dropped the times and
-showed e.g. the current time. Probably not much and maybe we should
-experiment and find out, but these things can become subtle. If it isn't too
-much trouble, carrying the behavior forward might be less friction.
+A solutioon that might be worth investigating is marking the folio uptodate
+in write_begin for the special case of an extending write.  We'll need to
+make sure we always zero the post-EOF tail of a page before it's mmaped,
+but we already do some of that to handle shared mmap writes beyond EOF.
 
-Thanks.
-
---
-tejun
