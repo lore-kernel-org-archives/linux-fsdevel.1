@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298079;
-	b=2OUJ4zf+VsGnf79JMeBLzdC2ug0W8zjp9fxmJi49pQWnIj9mMeFKGFM/ByrGDyChfkXB
-	 zGh2RIcuMhKAhxRqh/Bk9qkECrEI4+/fIjw7IUVz9tHLzjWLuzNQV7RvYyCETrelN1/fN
-	 0PcFfoKhk998vJ/037ame1BxNBJJ9ddATxiFX1F6Ud+Gi3oiv87gprldRL42xAD0f5V8N
-	 UIgUqUevxX5pQwEBm8dH1AGwYhFFqJqYlRCpwVCXCaExNh08wdU/MZHULDNQDrOJQyxD0
-	 nG5yTpuWiwgN0QaxdSB6sSqjoSmRgKSRqtgdLfdtw077KFBvQkDhkZzBUYzZ4pPTABg==
+	t=1796298094;
+	b=pyrZ7Z1M/bG/WfLR/fdEBZOdEZu3Y5i8AW76oe/lwz13WhiYZknIYEIow8BWaY6VUFZj
+	 dKa56CnAVRave2t96rz/dYnxC0pWGJbybAjl4qjcG8ukOVg9IyycJ6aCY63n3sbd/lMEv
+	 XarMyIxE9/VyxhIX0VKJ71r2J3/LjisOVu4bysHNhGe1l5xlNvurD+aGYj0rLrhMTNOTj
+	 KkaGmWZLHBjge0Ajx9eTIEScFqIK5/Ok/fS9SXKF6VfF+ib/Xmg6+VCX73td9Q5GiUZN4
+	 myByrcer48VzGHMuZOzqBR86XPrgt5phJqe8v+HXUlxVW5dbBqHSmTEI/JvEhiQuMow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298094;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=DEzU2zAD9NNhG+RkbRjZe24FHYLMHhu/LVx4i14kItI=;
-	b=gKTSLRJce0d13A2uw6AOQOuw6KwhGRUqnK6npgSCQnV7az6rqcaREBLulBcSNv7wRqcW
-	 srxQxpjuoz6GGv0FnXEbazBmQ14jgR38TMR7WrZ19SRCXLtc5ZdeSgAgp1Y1G6HT3b88r
-	 z/wQNRuD/MYwnfyd0XMpYb9RIGuUKg/UpcxvxOZw09Q3gk/yJBMjfoU3CvJb7saSRG3s+
-	 LGMRA4FgD3127kAR47SfFMEafkDo2XP9LJD+ErJDBQPDbiO1FOQNngP4e84HZANj0BlnI
-	 pI5YPyXtD+36u5tYaqn8WtvgBlW8tKuHOmEkAjVkpiWkR+Q+qDVmdEdCtib1S6VIIJQ==
+	bh=Q0DP9fTlWHSpFSkETYARJFOqfp5wX5Es7lTVhnbRTCk=;
+	b=yJtimEwmommkV5zxXe1CjAy1zcJcHeAhaALySsklEnVOD6kNTSDI46NG/ilIcqDIzFv7
+	 Bv5i3ficn2DEMrnIn5hG2T74olIKKtMjmcIfidYjpC+4/ualhi0MEJmgFuqioadfLQTx1
+	 FwExMOlsvbVYbZQ49UErTspPH/VdDz8zkE9dIi8YlirRgRgyZkFQMi+JvkhdMVQV5GXEl
+	 yGtaD3SrtgOxR6DmsFKTAGyvH1sjeknlvwwmP4z+rJ3UvC/CVMl8w/QrdrDRv8BMqdmVZ
+	 myvMpTFStJLIDJO8IrlZliZe9/2BubwA+wSaC1O/+EmtchYij8PQGC2IgOYRMhb2m3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsLccNX1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOnbo9qu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ED5C606A322;
-	Thu,  3 Dec 2026 11:41:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA9A606A322;
+	Thu,  3 Dec 2026 11:41:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsLccNX1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2A5A1F000C1;
-	Thu,  3 Dec 2026 11:41:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOnbo9qu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D4671F00893;
+	Thu,  3 Dec 2026 11:41:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796298078;
-	bh=DEzU2zAD9NNhG+RkbRjZe24FHYLMHhu/LVx4i14kItI=;
+	s=k20260515; t=1796298093;
+	bh=Q0DP9fTlWHSpFSkETYARJFOqfp5wX5Es7lTVhnbRTCk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=WsLccNX1wpYBA0agUb8qzcqsyKJy8R9iqQ23CpcAUUXb0egO9Yceug9MUtL70xao3
-	 mQauEGo1ZA9kp+R/RgNABnwMChXQWQz7iQNvhFct8+4Tr9GR6xlqV+lQwILyGaG2Lt
-	 m/2zHulC6JZxsJJIno6d2z+axMSfQdWT2r71niHDgaRFM9dnf3VUw1O2S4zOPhdK7Y
-	 fSmvtFh1o9x8FcXIK2VaiNiYFvAWnlBgktEJLFVpgqN2plmjjew4EJ6ESzoDZB6c0c
-	 8I3geIjAPVyW2wQ03OxGQHvxveuZ0PdLcY4b5E9HHZjDFQs2mjkBOM3/nBK6Lcw7n1
-	 e/xlKWvifnhsg==
+	b=NOnbo9qu9imoeOiBUZ5GxD1/+CILxj0WAb4eh/Rn7fOgEIkSIRgxAP1hTuh0ciZr7
+	 XCUOV9WHdUVKtzG+BjGCiFCoyBIecixRGj+xuoC1rlMyZ/R+QVZbny7Llnx6tyeRsQ
+	 M3fHxX6U/g7sQcUYw5wWOg43PC9E84u4N5ms7fh2ke8GyHcWHcVmGhHoWJFmduQHiV
+	 Bgw4+gjzKFlLEdZX1z2FT6x32xUEKfMivAUrolSEzK4I0Zw6Ca8X/SCXHDKKl/TAGF
+	 AwLd9/TYaocCgA2Ysn0vCpzuY7TEcgXCMPANLBftDOguiAFAsNeydYn1TaSZ0BvWie
+	 julcko/516sUQ==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:37 +0100
-Subject: [PATCH v2 14/35] hugetlbfs: fix integer overflow when punching
- holes
+Date: Thu, 03 Dec 2026 12:37:38 +0100
+Subject: [PATCH v2 15/35] hugetlbfs: don't zero poisoned pages in a hole
+ punch
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-14-9bbeabb555d2@kernel.org>
+Message-Id: <20261203-hugetlb_fixes_2-v2-15-9bbeabb555d2@kernel.org>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -96,65 +96,62 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
  Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- Sashiko <sashiko-bot@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
+ stable@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1913; i=david@kernel.org;
- h=from:subject:message-id; bh=mAsXOKRcKA7ewZ5f1afGnJRGNXNb8mMRY2usxE8QpMY=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6qXnktcFzBLp35Tfc/fzRcKez7s/cHyQul26M7/f
- sfLOjeZdZSyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjCRQBNGhln8Rp/2Z73Q4Z3G
- E+/g+Wemsc3xqpY7c6f9s9KyyonX+sHIsPjEzNtXtlkf5nfL2+qgkHv66r159ms+1JYwz+lf9Om
- 5CT8A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1830; i=david@kernel.org;
+ h=from:subject:message-id; bh=80KVCaKO68SPJoud2i6XOjnr2pmyTuq7CC+Hf5SEYCM=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6ovvtM4fa963eq2vUETtL5+K9sVlmqZHLwh2OV9w
+ XFXH5PZHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAExk2mlGhpPerrq1qz0XzXpx
+ K616VVXdt3j9qVzpU+9ZVt8Xanq3XJjhfyK/yRIN5q6e1U2a7Z3xYtWKU5b2X5i9dN23q90tD89
+ +ZQAA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-hugetlbfs_punch_hole() rounds up the offset to find the first full huge
-page in the hole, and zeroes the partial huge page before it, starting at
-the offset.
+Since commit 8625147cafaa ("hugetlbfs: don't delete error page from
+pagecache"), a poisoned hugetlb folio stays in the page cache, and we
+must not access its poisoned pages.
 
-However, if the offset falls into the last possible huge page below
-LLONG_MAX, but not at its start, rounding up overflows and hole_start
-becomes LLONG_MIN.
+However, hugetlbfs_zero_partial_page() zeroes the partial folio of an
+unaligned hole punch without checking for poison, which can cause
+issues like machine-checks.
 
-Consequently, we will zero from the start of that huge page, not from the
-offset.
+Let's fix it by simply not zeroing poisoned folios. We don't really care
+about their content: the folio can no longer be mapped, and read() only
+returns data up to the first poisoned page.
 
-Reproduced by allocating that huge page with fallocate(), placing data in
-it through udmabuf, and punching a hole starting inside it: the data
-before the hole gets zeroed.
+Only zeroing the pages that are not poisoned would need more thought, as
+we cannot reliably identify the poisoned pages; that is future work.
 
-Let's fix it by clamping hole_start to offset + len on overflow, as
-there are no full huge pages in the hole in that case.
+Note that a folio that gets poisoned concurrently, after we checked it,
+can still be zeroed, and sync'ing with memory failure handling is also
+left as future work.
 
-This has low urgency: hugetlbfs supports neither write() nor mmap() of
-that last huge page, so only something like udmabuf could place data
-there, which no reasonable use case does. No need to CC stable.
+This has low urgency, as it requires a hole punch on a poisoned folio.
 
-Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate hole punch")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
+Fixes: 8625147cafaa ("hugetlbfs: don't delete error page from pagecache")
+Cc: stable@vger.kernel.org
+Reported-by: Chris Mason <mason@kernel.org>
+Reviewed-by: Jiaqi Yan <jiaqiyan@google.com>
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- fs/hugetlbfs/inode.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ fs/hugetlbfs/inode.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index 4a92f31c88e1a..8ac8925d7ad8b 100644
+index 8ac8925d7ad8b..dd0cc0384a181 100644
 --- a/fs/hugetlbfs/inode.c
 +++ b/fs/hugetlbfs/inode.c
-@@ -672,8 +672,12 @@ static long hugetlbfs_punch_hole(struct inode *inode, loff_t offset, loff_t len)
+@@ -656,7 +656,8 @@ static void hugetlbfs_zero_partial_page(struct hstate *h,
+ 	if (!end)
+ 		end = huge_page_size(h);
  
- 	/*
- 	 * hole_start and hole_end indicate the full pages within the hole.
-+	 * If rounding up overflows, there are no full pages in the hole.
- 	 */
--	hole_start = round_up(offset, hpage_size);
-+	if (check_add_overflow(offset, hpage_size - 1, &hole_start))
-+		hole_start = offset + len;
-+	else
-+		hole_start = round_down(hole_start, hpage_size);
- 	hole_end = round_down(offset + len, hpage_size);
+-	folio_zero_segment(folio, (size_t)start, (size_t)end);
++	if (!folio_test_hwpoison(folio))
++		folio_zero_segment(folio, (size_t)start, (size_t)end);
  
- 	inode_lock(inode);
+ 	folio_unlock(folio);
+ 	folio_put(folio);
 
 -- 
 2.56.1
