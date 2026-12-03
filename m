@@ -1,82 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.243
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307858;
-	b=ncZSkJyqQfPPmee1GxZi26txeT3uyYAdnPL0bWU2x44J81UpkGFE24363aeJ8XIe6EZY
-	 DNm/gmflvuAxeoWxDs/HF9twUwZvOFoJoETV1a0Ss7yn6QbG3jN5ny+BqBQ+Z4vpKvnol
-	 K885zwPZj3rhsE3sGkFtNpNplrNyad+TU/tLFUKZD3MCH/4+vXjFc+M2S/NWrHgaE5aup
-	 VgoP1epv42u+SA7zyoqhu9EH6X8S3AbGRJCao5KBmvZxJ9I8BV5rXpudG6zd611G5ylJa
-	 8SmbyoeMZ0w1ZR7FQDgvdPo4eB1urRieh6N0YRgugsRuaTNGjkZBqYjVVY9Y/cdSu6A==
+	t=1796307891;
+	b=pEmmkcoYQqSkmjfUevuuXg2UjTgoXnw8pirwlbCiatrHV+cstIzp5KBPNKrm6EM0Nhg0
+	 L84BEseJdmz+RAl632hRRkgP1+b3CF2AqUV2NhabULuJf8r+bR0JBoCRMDm8NRJ0solXt
+	 LKL5mtpW3goLZiGMgGrnpFlN2SVrEb8fHi+Jr0lNGa0X9SbUxVWRcygdBBic2+shEmtQ7
+	 rElAIN2ULnFkT8xkH8rzo9/BZjgWqiaQ8FCj/tHgr3Dorp+X/7FgHSut5YyWHGQ9mlLa8
+	 ZyDheK1DvZLtKvMFU8GFLPIIus9zJWLvN5jl3MijHr+ISuq67peHVXaNilvJX5Zr4Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307858;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gLYOESdoL/cn1EiAYGFvqilMJ7+3aTM2MUKNI1t8sqE=;
-	b=NcpZO4zvdYd36kBcwKo54W+6I/J6O0tUziciEltFeN/GkccuWiSj0GJMTXdRNg23bDNR
-	 jTHBQAKUXESHSrDqm+vMETwbXa1L40fNPpUq59KBgv4O3sA0VZWD9GSfJ76Ud9Mi0At2d
-	 64B9aMh3gJnTye9gNpEIcpDP7+xsP/cQAoqoyARwiVvc4InZXCqa7VuJdlv46nUTGDy/9
-	 TceFk4nVilZNOOLJ/ANN6bpwq+jHGkxtuy3Cbr1w/aN4AErmVVb6IFmBeiA4oozqUpt3c
-	 wX1ej3/hphFUPCEm2zBkvC2EV4MLOaYMXWUSgg3uWLqUXaXp5IfwJHWQOW5CmdF2UEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307891;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iSRWeBMLVpUNgYNvoDrMt9m3LD++dW0hKnZu3hasNx0=;
+	b=If7TkC77KUsTiqVxqeFdYn4nc0DTPm2f16rxaVXI2KNNL1DmRjz05VOhLnnvoSiDnCBb
+	 OQMSq0gPx9OjOPz9F6q1LWOQ8SmlIfFR8wr+Iqs3zSz8RWnZew1GiFmR8bjHDFNMzHVnU
+	 yRp6pfgyN1Sc2I0xWZbG5bP9x+M95t1/xIo2CjdbKadFhhD6D9C3oil/cbICJ7kNw9p5X
+	 WLuYFhFu1dCZkMDgMpRBV6Kk+3cDgHgABFmk1ex2O7zhl+Cx477EKYdYhWvyWVkjZoo1Z
+	 W2nH8CU7kq+DhYUDaQ2iZvyFtTNEDnfYwltfjlvgzM8XKPORCsX7SHdndBNtJL0VaYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UuYSWd9t;
-	arc=none smtp.remote-ip=91.218.175.243
-Received: from mta0.migadu.com (out-243.mta0.migadu.com [91.218.175.243])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IhkBynlx;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14212606A680
-	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 14:24:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14212606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F08ED606A32C
+	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 14:24:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F08ED606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UuYSWd9t
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=hVHv5lioG+qAM81vcxLTYIzQl+XxNBUKON57kWR4JOw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796307856; v=1; x=1796912656;
- b=UuYSWd9tZKX+faLKNL+egNGEjNykk8Pqy284o4kWzdIEx3VoOBhpYMvLJwpJzqgNfu6XdGKO
- oV85fYKweFdowDx5OQsCsWRfQiRs5q8Wn+fHaFPJ4ufznJK7ZlXFplBrdBwUe8HZrecAlJnw0Cf
- Zr7Dcj2A7ALDEwkl2OzKD2Ow=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 60fb58d5e2863311;
-	Thu, 03 Dec 2026 14:24:16 +0000
-X-Mizu-Trace-ID: 60fb58d5e2863311
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 14:23:22 +0000
-From: Hao Li <hao.li@linux.dev>
-To: "Harry Yoo (Meta)" <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
-	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>
-Subject: Re: [PATCH slab/for-next v2 01/14] mm/slab: allow passing
- SLAB_MAY_ACCOUNT to kmem_cache_create()
-Message-ID: <axF7BPbiK5sYwJpK@fedora>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-1-7c680f02a734@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IhkBynlx
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so73931225e9.3
+        for <linux-fsdevel@vger.kernel.org>; Thu, 03 Dec 2026 06:24:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796307889; x=1796912689; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iSRWeBMLVpUNgYNvoDrMt9m3LD++dW0hKnZu3hasNx0=;
+        b=IhkBynlxd9l+tad4hHZIQwWpSr3Z+L8/a9mBaAUwVyjRGFR+gSkfdVcBeXHlgzC1ua
+         wXVaaSSABO2clqhQO0AqHlC2KYpl+jkna4dY7alNTeW3cZ4q8c1dec14HTXcFbk74sex
+         M3OKXRrBFbE+2ImS6JNOI5GhpiyuuRc7jTtvdR+ApwTPimkGq/X7gjbaookFjaTGucUp
+         OFJis1BFauCE9AhdlnZ1Dw6MqId4+cDl8cMwYEjzQhU8KmPnrxpbU8t/bygWwJUJAyPo
+         rUQZc4kAj2CUh64zJ5l3//DCS8vpNkk/Kzfh6QV64qwrgFeQHY7FaILaNAt4HepK2RvI
+         2/9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796307889; x=1796912689;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iSRWeBMLVpUNgYNvoDrMt9m3LD++dW0hKnZu3hasNx0=;
+        b=JRpzt+wOpm1ADtFqnldSrzZTlgfWGdReq5ZTCqkBGCRVw1SXUsSgfw9UbyKPKBfUYW
+         KaZJndK/NnMFeww/KhP+J1VNcYJtLpYAPY1bylp1P6ykc8JIIMqQM5FlJaN8LAcQY+qB
+         eVDASee+8HmB3ZHmtgF4cemIv9ouRRu9rGJR5im3RMlEJzpnwkT8urYyhibcZ95oa8pb
+         4TzPZrAyMyveP5PR5stfHaZf84y7KrnIOXj4y047QUV3vFKnHobc3ERryaw0t6rLmoxG
+         /brsXCl/GBx0oMuAREcxD1SLLsIQN+tWk2RQnyy9Sc0Wgm65ZpGjWjaVfum1fKblvyWC
+         kxBg==
+X-Forwarded-Encrypted: i=1; AL+hErFLPyHFj1NhIS57ecj/CJPae/6TsskY7HL0IG/u7Ijljo89nJzRtGmNzmkO8SFDJo+KoqvFJoWoJPYj0FsA@vger.kernel.org
+X-Gm-Message-State: APuU4Z/EhIbINrrVrr/XjCVZm5mPS50KCqK4HTpgHxlnj3YEcFb+N2Dm
+	hPLe4rr+xZqHoI+xmALuI6CuXH1qQXulEyfhu77hVhfRFlIfgv/gz9PY
+X-Gm-Gg: AZFdTZfJuy9/9Vo+qIusTDg0rLAQGAMsiV3nk5mY1glR559+nPY6/VJpprQ+UpRudRh
+	p55oHeFC9UxyaWuHSpnFeJPLRA7vlepl/K4T+2xuTthvM0Ix3ONRvBn9coVidEHY/dE9Ziqtk1v
+	PkrLkXQz7tEG504OqZn2GvWx4K3FYg6AcTWPmOU5WP3LHhHHs3RhekGiTZMQqtmbzW8bGEYtq+7
+	Krct9Go5HI4R0Lp5GHm1I/cswGsp2KfYJEEOZKu2SkCmGar6Lafvjw2cgA5oZOuQb4Fv66Z1sxx
+	ocHgy3sSvcfgqiJdrppaZHZl8A28+pZ0eH8au7C4ui/mGLhZOdyzoFO4WJw1Lq7mKF+mnRvHjv2
+	QHLlu3I5pftyXRe6iTvGgEJnnrfTVGx3oXEW9WMl103MtrYVv38nEHBkoHlIHgS8vxyjBjByarS
+	89JtGTg+KwUNIhCFn7H44YxIrLwhtukC2MrfXHlY2ytIulsskQKQ45RPFt7IAeECNViplAh+EoH
+	zO+i72sUVkNf7iH5Aq3/a8fp3C/knVyLqMzWhdBSiSn6ye+7ue2Q2An4fpNDFoi61F0uJMeSEpb
+	H/zJ/C8QLawKMJ5Cq4MtoqCHsjoqOsWC0cqSLw==
+X-Received: by 2002:a05:600c:1d8c:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bb8882358dmr855087885e9.31.1796307889204;
+        Thu, 03 Dec 2026 06:24:49 -0800 (PST)
+Received: from astra.termidesk.ru ([38.74.72.197])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00890f4sm82302335e9.8.2026.12.03.06.24.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 06:24:48 -0800 (PST)
+From: Timofei Novikov <tictacnumt@gmail.com>
+To: Jan Kara <jack@suse.cz>
+Cc: linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH] udf: Fix endless loop in udf_readdir() on iterator error
+Date: Thu,  3 Dec 2026 17:22:01 +0300
+Message-ID: <20261203142201.321453-1-tictacnumt@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -86,30 +94,43 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-1-7c680f02a734@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 25, 2026 at 09:37:02PM +0000, Harry Yoo (Meta) wrote:
-> Callers will specify SLAB_MAY_ACCOUNT for caches whose objects may be
-> allocated with __GFP_ACCOUNT. Accept the flag in SLAB_CORE_FLAGS.
-> 
-> SLAB_MAY_ACCOUNT prevents merging but is not part of the sysfs ID. This
-> was fine while all mergeable caches had the flag. Now that callers may
-> specify it, encode it in create_unique_id() to keep the ID unique.
-> 
-> Define the flag in tools/ as well to avoid breaking the userspace tests.
-> 
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> ---
->  mm/slab.h                  | 2 +-
->  mm/slub.c                  | 2 ++
->  tools/include/linux/slab.h | 3 +++
->  3 files changed, 6 insertions(+), 1 deletion(-)
+udf_fiiter_advance() advances iter.pos to the next entry before loading
+it. If loading or verification then fails, udf_readdir() returns the
+error but leaves ctx->pos at the last successfully processed entry,
+because the post-loop position update only runs when ret == 0.
 
-Looks good to me.
-Reviewed-by: Hao Li <hao.li@linux.dev>
+This would be harmless if the error reached userspace, but getdents64()
+treats an already produced partial result as success: when
+buf.prev_reclen is non-zero, it overwrites the error with the number of
+bytes copied and stores ctx->pos as the next f_pos. Userspace therefore
+calls getdents64() again from the same position, reads the same entries,
+and hits the same error forever.
 
+Update ctx->pos on error as well, but only if iteration has already
+reached emit_pos. During a rescan after lseek or a directory change, an
+error before the requested position must not move f_pos backwards.
+
+Fixes: 7cd7a36ab44d ("udf: Convert udf_readdir() to new directory iteration")
+Signed-off-by: Timofei Novikov <tictacnumt@gmail.com>
+---
+ fs/udf/dir.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/udf/dir.c b/fs/udf/dir.c
+index 425e3c162935..2cbdc0f03953 100644
+--- a/fs/udf/dir.c
++++ b/fs/udf/dir.c
+@@ -115,7 +115,7 @@ static int udf_readdir(struct file *file, struct dir_context *ctx)
+ 			goto out_iter;
+ 	}
+ 
+-	if (!ret) {
++	if (!ret || iter.pos >= emit_pos) {
+ 		ctx->pos = (iter.pos >> 2) + 1;
+ 		pos_valid = true;
+ 	}
 -- 
-Thanks,
-Hao
+2.43.0
+
