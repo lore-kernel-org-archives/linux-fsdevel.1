@@ -1,108 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292142;
-	b=FgfAS6V6qEJUXP66/lkvILwPmGuuMUYb0jsrIsFBRqC2nl7Dg78SU0WKduHrgjbeQS2r
-	 pBzm7eCi3UHc4KmWnlkimzTOOt0kx6OmTDk9MiSZqgfEPG3lRGMG6zCuIaEM40abp8I5s
-	 /+EqwAS9TmS+lav7M1x1OzflSIzetjgSSZS2QtrFpJlzOad4bFIvtRNZrVFU6NlO+ono5
-	 19+JzF/fEHd4tVMskPjP0asjT/rbC3XmM/iaTfVLpilYRvs/bAPlGxt2TwPQU7q6hY0er
-	 nImWK++5/6cP8PPzIy2NYXRFJxyeBqO4ZC9wQ+toZxgS0r9SiyYxIQ4vuSWn9Oj/8MA==
+	t=1796292157;
+	b=xTWVpbJWgoQmM+X8aQSxihQz8opQMM8AT6V0rx6+sWiSUY8Ox1TtCQu+ujqRef1xXboa
+	 ogOXNI7yo+7TeHDIeST3Z81YAozGQV7bX1dOLJzH/wMDUXU5WHemzpV9tBn/Mg8o3FJ5y
+	 9I3HeF0U55AXMcVdwY71FzrsRnAyJio6PX3n/19HvTrmBLVFlv738PJPcWCnIHbSCoktV
+	 G+89q/+QAhHDMgE2ehQW6mjLdUS/3ZCnDu7PSn77oSGUU0evKtMy/kqKB/IkKOfE7CSI5
+	 cpebcGcdJRkl6hWBTuyGSUwDyiKHAFqrK05mZlZ2oMXo8DrDbFA3/jy4xfuviIeG3/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292142;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=3Lj4hLsSecYMNuWrSQWoHAJt7r2pemIXzpKGVCepxws=;
-	b=1itMgdHT6+U3Hz19ZEr5LnpYXdHnjRcN88FB/N/fsHf7qJ/lSOpmAat1fdYFIXJXf3Qf
-	 81Er0CgFoQSRalAszLiA+fzaRkR/Ycz6rKwvsWrZknO5qNa96ix6AUTJyL0hUvZ7+26M7
-	 9FuFzy/GslBmVnQBKAuC+8YkSMT+ykHShKeVlq0zdK3B6YcjJxU7hZLtQgRx6OaZMoibA
-	 wFRGwzI7FWi9PCXasiAMuV47+NgMy7SFXcJNKPcCxe5jEUvlmSPOGLAAxH7eISydRCPX9
-	 IzUjbJwsa403RQE7M3fN0o8JtcgvREdISFjZDsuFZvBuXQ7PFGB+lipcRmFCiZqhxLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292157;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=zHRmyFcDs0xR5YAZKIGp5n56MB5BY4OSEoESCFFJpjk=;
+	b=v02T4dT98+BQ3G/ts5uE8F1XV4HOsLuZrD1QJBJhj+KBMWRpD0AlFvbpVxlCLkMTPMus
+	 0FUo8t0xOlXxkAs8OHPFSQh24yG4ofpK90CmfKiXKXHU8CpQvkNwRtc8TUOG3WSh2JQ1x
+	 V//au73CLNPq0SdMMcqbIRw1ygAgE4Di3eHHZzG638epSCPpowEIi9y8MT9hFHDqU/Ply
+	 t9JGibwQ/gQjB9RRa4YcGXBXwxowWIVqLc2d0RnAla/Af6ytUMwix6PKMAFq7BOU7GHMX
+	 JkinT4AlUO+wwCgdJZr2mzFcy1HyFltNf7mlJ5CwOi6Qcfp10POpRmvewDV8Tf83+qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=0sN+3R3K;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RRJZbLdL;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Uda8Vhlj;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oWK0gcZj;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QBaO3hIC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43DF606A32D;
-	Thu,  3 Dec 2026 10:02:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A43DF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7898606A322;
+	Thu,  3 Dec 2026 10:02:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=0sN+3R3K;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RRJZbLdL;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Uda8Vhlj;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oWK0gcZj
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 48E2A20BE6;
-	Thu,  3 Dec 2026 10:02:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796292139; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3Lj4hLsSecYMNuWrSQWoHAJt7r2pemIXzpKGVCepxws=;
-	b=0sN+3R3KB0dFe3FYZmu3yj/0sAOW2EHJdvjDHUDStRZPuMGC5BnVFy+mCAL6cLpcq3iePz
-	yiPGNbiswQG1r25BPvfr5Hs/7xHKXkzo+q8EBdIZtRywyVl5M5tKUjVZc5la/QUHUdDSk7
-	KJwp9lHqMCipNG8tJKt8677zL8trE1E=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796292139;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3Lj4hLsSecYMNuWrSQWoHAJt7r2pemIXzpKGVCepxws=;
-	b=RRJZbLdLMNKPtl5lBiRtB1JkEB2gCpl6cAGNQYRJIwj/QaL7NzQkGIc99Bb+/oUfptLEEz
-	uJ5zCnt/UrmLGHAw==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796292138; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3Lj4hLsSecYMNuWrSQWoHAJt7r2pemIXzpKGVCepxws=;
-	b=Uda8VhljAT5Ouo0XvZYG4sgXr1OxspEKTwFcM/dZJ5O/QWoon9kZo8Q9VwDR6jWnCZ0EiF
-	Ue+yz5RIqDkNfXNbIU9FclXohrUPLPBnfWPmviBHMnt7rqF1q28/aFto0sbalRIoKV482T
-	/AmpjVWv1FNSULXnPNrqUjm1xWtdtrg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796292138;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3Lj4hLsSecYMNuWrSQWoHAJt7r2pemIXzpKGVCepxws=;
-	b=oWK0gcZjr69TdM8x0JIKGXtGF1FAvD/wgo2PUsuGPNjIz4/bAVYUERr/GtqOpffFqHfuaO
-	NFrAw381zjR0FiDA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 206B81348F;
-	Thu,  3 Dec 2026 10:02:18 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id HGcuOyk+EWueBAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Thu, 03 Dec 2026 10:02:18 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 300248D7E0; Thu, 03 Dec 2026 11:02:13 +0100 (CET)
-Date: Thu, 3 Dec 2026 11:02:13 +0100
-From: Jan Kara <jack@suse.cz>
-To: Jiayi Zhang <zhangjiayi1014@gmail.com>
-Cc: Jan Kara <jack@suse.cz>, Amir Goldstein <amir73il@gmail.com>, 
-	Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Miklos Szeredi <mszeredi@redhat.com>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	syzbot+f968afcac117a84b7f14@syzkaller.appspotmail.com, syzkaller-bugs@googlegroups.com
-Subject: Re: [PATCH] fsnotify: use rcu_access_pointer() to test the mark
- connector pointers
-Message-ID: <5yzhvkxkviue2ay43rlddt6piptha4k7qyv4qekduscn7kudaw@eiyy7vi2fmte>
-References: <20261202181338.4162502-1-zhangjiayi1014@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QBaO3hIC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5FB51F000C1;
+	Thu,  3 Dec 2026 10:02:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796292156;
+	bh=zHRmyFcDs0xR5YAZKIGp5n56MB5BY4OSEoESCFFJpjk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=QBaO3hICwpFPigPnntB6vY7BR6gsaepSBSO/LCo7Yu3buZFHNofZ+4M6hkuaaz2Mq
+	 aFI0pqASQLIMTcXgIn+xSzg4BhOgFRMGd0JaHDn9Mn0aE/CMphsV7VO1DyL+9eoQJ+
+	 TdyTBexZNm+j9Y9Bq/gYEan25nwb660VWyaSWqu8k7FZCNjQDTlMGotydjNrPVthjI
+	 BAPpQbFSNBEJ+sqyqaRslzU3Zm0xhGcpLTn7JC9OA/4fcSP77d+353ithbCktOerSS
+	 VXWM5BOVD3k6ihrzYepI4tAD9bu6+W7hiZ5YlZSYPhmPJEJKue2DzxNnLIA9iGUGOw
+	 C0y9y2TuaGVrw==
+Message-ID: <9755d72b-d081-44a0-9de6-0f9deda1e339@kernel.org>
+Date: Thu, 3 Dec 2026 11:02:29 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -112,152 +51,122 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202181338.4162502-1-zhangjiayi1014@gmail.com>
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_LAST(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	FREEMAIL_TO(0.00)[gmail.com];
-	RCVD_COUNT_THREE(0.00)[3];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_CC(0.00)[suse.cz,gmail.com,kernel.org,zeniv.linux.org.uk,redhat.com,vger.kernel.org,syzkaller.appspotmail.com,googlegroups.com];
-	MISSING_XM_UA(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[10];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[f968afcac117a84b7f14];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,syzkaller.appspot.com:url,appspotmail.com:email]
-X-Spam-Score: -11.30
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec
+ extraction
+To: Naman Jain <namjain@linux.microsoft.com>, hch@lst.de, axboe@kernel.dk,
+ akpm@linux-foundation.org, viro@zeniv.linux.org.uk
+Cc: osalvador@suse.de, logang@deltatee.com, leon@kernel.org,
+ kbusch@kernel.org, ssengar@linux.microsoft.com, linux-block@vger.kernel.org,
+ linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+References: <20261203084315.3776182-1-namjain@linux.microsoft.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261203084315.3776182-1-namjain@linux.microsoft.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed 02-12-26 18:13:38, Jiayi Zhang wrote:
-> fsnotify() skips objects without marks by testing sb_marks,
-> mnt_fsnotify_marks, i_fsnotify_marks and n_fsnotify_marks for NULL
-> before it takes SRCU, and fsnotify_mnt() and mnt_notify_add() do the
-> same for n_fsnotify_marks. These are __rcu pointers that
-> fsnotify_detach_connector_from_object() clears with
-> rcu_assign_pointer() when the last mark goes away, but the tests read
-> them with plain loads. KCSAN reports:
+On 12/3/26 09:43, Naman Jain wrote:
+> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
+> in a single bio") made bio_add_page() reject pages from different
+> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
+> with compatible DMA mapping requirements.
 > 
->   BUG: KCSAN: data-race in fsnotify / fsnotify_detach_connector_from_object
+> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
+> compatible zone device pages") allows these pages in separate bvecs.
+> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
+> prevents physically contiguous bvecs from different pgmaps from being
+> merged into one segment.
 > 
->   write (marked) to 0xffff88810024bbb8 of 8 bytes by task 4110 on cpu 1:
->    fsnotify_detach_connector_from_object+0x319/0x370 fs/notify/mark.c:423
->    fsnotify_put_mark+0x1d8/0x590 fs/notify/mark.c:476
->    __do_sys_inotify_rm_watch fs/notify/inotify/inotify_user.c:796 [inline]
->    ...
+> But iov_iter_extract_bvecs() still rejects pages from different pgmaps
+> without checking their DMA compatibility. Direct I/O uses this helper,
+> so a non-atomic request submitted as a single bio transfers only the
+> data before the pgmap boundary and returns fewer bytes than requested.
 > 
->   read to 0xffff88810024bbb8 of 8 bytes by task 11515 on cpu 0:
->    fsnotify+0x339/0x18b0 fs/notify/fsnotify.c:542
->    __fsnotify_parent+0x2f8/0x3a0 fs/notify/fsnotify.c:241
->    fsnotify_parent include/linux/fsnotify.h:96 [inline]
->    ...
+> Fix this by moving zone_device_pages_compatible() from blk.h to
+> memremap.h and using it in iov_iter_extract_bvecs(). Rename the helper to
+> zone_device_pages_dma_compatible() to make its purpose clear.
 > 
-> The race has no functional effect: the tests only compare the pointers
-> with NULL to skip the SRCU section, and a stale value only means one
-> event is or is not delivered to a mark that is being added or removed
-> at that moment. The plain loads still let the compiler tear or reload
-> them, and KCSAN reports them.
-> 
-> Use rcu_access_pointer(), the accessor for testing an __rcu pointer
-> without dereferencing it, for these tests.
-> 
-> Fixes: 08991e83b728 ("fsnotify: Free fsnotify_mark_connector when there is no mark attached")
-> Reported-by: syzbot+f968afcac117a84b7f14@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=f968afcac117a84b7f14
-> Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
-
-Thanks. Added to my tree.
-	
-								Honza
-
+> Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers in a single bio")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
 > ---
-> The syzbot report is in syzbot's moderation queue and was not sent to
-> the lists; the Closes: link shows it. kernel/auditsc.c has the same
-> plain test of i_fsnotify_marks in two places; that change is sent to
-> the audit maintainers separately.
-> 
-> syzbot has no reproducer. Tested in QEMU (2 CPUs, the syzbot config,
-> kernel 8d7fe9885c62) with a test program in which threads open() and
-> close() one file while other threads add and remove an inotify watch
-> on it, with KCSAN switched on at run time and a report filter for the
-> functions on both sides. Without the patch all 5 instances reported a
-> race under this title within about 90 seconds, 4 of them this pair
-> (fsnotify.c:542 against mark.c:423). The same title also covers the
-> i_fsnotify_mask stores in fsnotify_detach_connector_from_object(),
-> which "fsnotify: use WRITE_ONCE() when clearing the object mask on
-> detach" (sent the same day) fixes; with this patch alone the instances
-> stopped at that pair after 98 to 159 seconds. With both patches none
-> of 5 instances reported anything in 10 minutes each.
-> 
-> AI tools assisted with the analysis, the code and the changelog.
-> 
->  fs/mount.h           |    4 ++--
->  fs/notify/fsnotify.c |   12 ++++++------
->  2 files changed, 8 insertions(+), 8 deletions(-)
-> 
-> diff --git a/fs/mount.h b/fs/mount.h
-> index 4d23cad..b4a019f 100644
-> --- a/fs/mount.h
-> +++ b/fs/mount.h
-> @@ -244,8 +244,8 @@ static inline void mnt_notify_add(struct mount *m)
->  	if (!list_empty(&m->to_notify))
->  		return;
->  	/* Optimize the case where there are no watches */
-> -	if ((m->mnt_ns && m->mnt_ns->n_fsnotify_marks) ||
-> -	    (m->prev_ns && m->prev_ns->n_fsnotify_marks))
-> +	if ((m->mnt_ns && rcu_access_pointer(m->mnt_ns->n_fsnotify_marks)) ||
-> +	    (m->prev_ns && rcu_access_pointer(m->prev_ns->n_fsnotify_marks)))
->  		list_add_tail(&m->to_notify, &notify_list);
->  	else
->  		m->prev_ns = m->mnt_ns;
-> diff --git a/fs/notify/fsnotify.c b/fs/notify/fsnotify.c
-> index 8657bb9..a496220 100644
-> --- a/fs/notify/fsnotify.c
-> +++ b/fs/notify/fsnotify.c
-> @@ -537,11 +537,11 @@ int fsnotify(__u32 mask, const void *data, int data_type, struct inode *dir,
->  	 * SRCU because we have no references to any objects and do not
->  	 * need SRCU to keep them "alive".
->  	 */
-> -	if ((!sbinfo || !sbinfo->sb_marks) &&
-> -	    (!mnt || !mnt->mnt_fsnotify_marks) &&
-> -	    (!inode || !inode->i_fsnotify_marks) &&
-> -	    (!inode2 || !inode2->i_fsnotify_marks) &&
-> -	    (!mnt_data || !mnt_data->ns->n_fsnotify_marks))
-> +	if ((!sbinfo || !rcu_access_pointer(sbinfo->sb_marks)) &&
-> +	    (!mnt || !rcu_access_pointer(mnt->mnt_fsnotify_marks)) &&
-> +	    (!inode || !rcu_access_pointer(inode->i_fsnotify_marks)) &&
-> +	    (!inode2 || !rcu_access_pointer(inode2->i_fsnotify_marks)) &&
-> +	    (!mnt_data || !rcu_access_pointer(mnt_data->ns->n_fsnotify_marks)))
->  		return 0;
+
+[...]
+
+>  static inline bool folio_is_device_coherent(const struct folio *folio)
+>  {
+>  	return folio_is_zone_device(folio) &&
+> diff --git a/lib/iov_iter.c b/lib/iov_iter.c
+> index 56c59a2b589d3..32b57f5747782 100644
+> --- a/lib/iov_iter.c
+> +++ b/lib/iov_iter.c
+> @@ -4,6 +4,7 @@
+>  #include <linux/fault-inject-usercopy.h>
+>  #include <linux/uio.h>
+>  #include <linux/pagemap.h>
+> +#include <linux/memremap.h>
+>  #include <linux/highmem.h>
+>  #include <linux/slab.h>
+>  #include <linux/vmalloc.h>
+> @@ -1968,7 +1969,7 @@ ssize_t iov_iter_extract_bvecs(struct iov_iter *iter, struct bio_vec *bv,
+>  		unsigned int nr_to_add;
 >  
->  	if (sb)
-> @@ -710,7 +710,7 @@ void fsnotify_mnt(__u32 mask, struct mnt_namespace *ns, struct vfsmount *mnt)
->  	 * This is an optimization as well as making sure fsnotify_init() has
->  	 * been called.
->  	 */
-> -	if (!ns->n_fsnotify_marks)
-> +	if (!rcu_access_pointer(ns->n_fsnotify_marks))
->  		return;
->  
->  	fsnotify(mask, &data, FSNOTIFY_EVENT_MNT, NULL, NULL, NULL, 0);
-> -- 
-> 2.53.0
-> 
+>  		if (*nr_vecs > 0 &&
+> -		    !zone_device_pages_have_same_pgmap(bv[*nr_vecs - 1].bv_page,
+> +		    !zone_device_pages_dma_compatible(bv[*nr_vecs - 1].bv_page,
+>  				pages[i]))
+
+Nit: ^ I'd just fit that into a single line to de-uglify.
+
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Cheers,
+
+David
