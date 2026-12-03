@@ -1,100 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796341560;
-	b=jZy6x4WVsvLVg6eMaZ2cmZDqfDuGPcRhnhzSyAMGwUkWRh8sDghbBBOUZ8tq76bYbazP
-	 NcjgLSs1NBrantrF/oHXVrROLeFoVjO1uZF9xlJ8xHPvM1gkpaxhxEp1a7dhmorz+FSVQ
-	 lwh3ZVwx3ksMLqyyLglTanLD01KcWDF9vlZaYXfuM4wCu4p88vHdTjV3FRYMKE9Dgk6l1
-	 rGh5Fj7j44ol2OpbgA2OSpAmMdNf4R23K6alymJECIGe42wX2h/WFxl9yAb1daVpQUNg/
-	 sRR8jkfLdHnRb+2enB8hgdCHuJY8twqd4MkZ2oMyHvkbBoMkeOJqbv6V8cuT9augy0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796341560;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796341728;
+	b=1Sjiu2q1YJZLbbbajOatkuu9kU9KzSx/sjdvmDB7fm9lx8sjZEVieusa3EEOB0AFF9+a
+	 tVDZcvY1YZAKBOyv+oY9w8gOW3pPMDOO6vuw0vP/JpZCQEZrujadw5KewXfR718pyTZlM
+	 1hqLsRMYivdSkwXKLoDaAdHDHBtuklzPJtAw+nqQsL8XOyHJjsFPZMguJfqQ8B6BX0uw+
+	 YTyZGOqserKPNPx3WKc4EyBJNzFqCJfv3+7/iOSYMomkGAV1mJj2dnZi4Z4w6fxxiM1s1
+	 E5oKDqPQHz1sZLKrbu4Wjknyk3LV5EF3hpx1zV5BqQsWSA07YcmVW8vh8ETwVIFTehQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796341728;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zVPzGc7CaCALOHJ0ZrKI7tBE5uUWRqOrpicyv2COOo0=;
-	b=us2agwfRhnDf8ZwGOE1YhGQKcTw/WlVoKj4hy4iNgMNiG57zmjli3Foe8yn5VByo6QH/
-	 Qwm/W+n1G/+N4n5uakdi7Ce2f1HTP1OfGoGE/lLx0kBMciHb3I9d0WcFuTclNUD0xK98X
-	 MN+Mvi3VMzCq4Sclzvv06LMApZJcy/nRDdRZMDrP7lmeJAGDuLuKI2WvEWA/Zj8Y3BtTA
-	 uK6UhRbw1yroOluTZyS2/vICE3Gf3roIJhv02ONkZsQ06rPUT1P1cq4d9hQz47Ma8yux+
-	 oz3Oo14rYApdP75+exnKdA7LmS2MOjjS6ifzx1FbJG0jjW/oGr2WyUxodfCWwUVasGQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pA+j+cC4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=XHi8+14T0Oo1ABoTseyzrOQm1zwxpUfSoOnky8YpfaA=;
+	b=dnjvi5Pwk5tH/eP4KeC+xW7H5BfzPKaTLPEz+i+Wj+MIL1rGnjYZ6VeqDG2Ce3I8k/mC
+	 HQgvVeVoV+VIKAmW8SA2BDBZve+1c62xJCk0sqXow0k0IJgD2NrI/5HQc57PbUwiuZTDh
+	 Su5VH/ds6p60LoK8eLK1OL6UMlCa6EbmIpgHvEUttCV/eQ4JZkiKsQJdDANE9xyzNgIYJ
+	 FS9YsrCxSWmu+/W6fpvILvNADGRILZoIaPHX/A8KVjvik4FFmbxVCdbwCJlD/jU8v14Je
+	 SnSEZD2e6Ls+Cbhu3dTTpn0+n2nqeo08dVGsSq9Kfe9eDV+8cLUiWeK/ZqHFTE5IESw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bscGeC5z;
+	arc=none smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD133606A32C
-	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 23:45:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD133606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED3E606A330
+	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 23:48:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ED3E606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pA+j+cC4
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c515369b627so63348166b.1
-        for <linux-fsdevel@vger.kernel.org>; Thu, 03 Dec 2026 15:45:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796341558; cv=none;
-        d=google.com; s=arc-20260327;
-        b=I8+3zak7oQ0udVf/nnHDjq2sKGREZ2nhAFv8f2xmnbTQdLpRLWt3V1/P/PDQ1odEjR
-         xZ5u25Ei+xY7mrzSQaGbEm6yBqKo1ZO5zXY+ZQSOUVYbegE6kBMMBZmehupkOrwAqRVX
-         7dnioPud6gwcIM/Kj/MoxNAbDVfolrH0HGeyKsvkCsL90U1aJP938ZB+sVoaUKQKhoek
-         PhC4QcanhOfpx7TkvzYmD6ZUnzObwoXVFkRuJQsED5xBApjgk544EkIx7NSC7vSPOsXf
-         hPqo6K0xytdMwChEZtxD+yINsGpCsc5NVAk0GRqujMRkFtT8zIyYUmVPZNCJYBovJCie
-         Ho7w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zVPzGc7CaCALOHJ0ZrKI7tBE5uUWRqOrpicyv2COOo0=;
-        fh=e9vD3EoM/qV3HCnPrU3HicAT8v9lwFwSSvVvTCzypJQ=;
-        b=YF1BV2cQfBLzm43hJpmiacZUxhIhb8OThqPiehobaSuuk6uKET1kk0i3r12npBC0Ae
-         8wSSzOqDAKMjpxdrWPa5iV4IULN1Zo4Q8eolyKSPATmSh27JxI0keq4nVswuVV+AMmPr
-         Tpx8fZh6i7S9vOlOS/ZfD4cqbraUGNSi3mYv2QvlcsfY6F8dOVJyaCxFGv3Kl3IGJ9k9
-         8Y/3Z3MAokSB+n4Ybp4QtUvFrv9jv+6MgeTfoCoQUjNGl15aBZ+W7Mn42FQCkpwWW/SD
-         UdKOS0aXiQpQ3iLvFFzxhLiaB6KeXafUTqzDMecS0KaJlSqCjZcr4g/0hCLOdSAgpyXE
-         MMPQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bscGeC5z
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b595601695so3661117b3.3
+        for <linux-fsdevel@vger.kernel.org>; Thu, 03 Dec 2026 15:48:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796341558; x=1796946358; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zVPzGc7CaCALOHJ0ZrKI7tBE5uUWRqOrpicyv2COOo0=;
-        b=pA+j+cC4Gpn4j+6FROj5NtdbsO/5/VG1OZ8Yw+9rGzNG1uNl4NcU4Q7swj9USluQbs
-         Lor5y7LPQiNeSuvMrWN15ncBVOK3449YeDv7UBb9C/SS1HOlEytUYy94c7IRzVizv9ih
-         mxZTPK3d4uI1gbQ1RgwaXF7BR2Eb9dveMPfZXFXkQkXiMMHEvQDKFc+Vx+7G1g9EgJr9
-         rEOLQ2YTH38S3JnoHCitLcN5mK4HIJ8zmav3gFNuSR3gUQja64cUUXVJoimeDM3hv5Tr
-         047yiqIf73YIx/C3Yd1GSI7VWYNH1CDjFum/46M2t3qPnbnImYlAWufqJO3jr0QNqxvO
-         qW2g==
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796341726; x=1796946526; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XHi8+14T0Oo1ABoTseyzrOQm1zwxpUfSoOnky8YpfaA=;
+        b=bscGeC5zUSVDs/eFQ2u+YRIgq2EIitTwAOoSpwWEmbPjU9yAQC2SbDoMpJCFX+Z/fD
+         C9LOABfSC3FbxfK1BshCUbaWJ1L9HbV0LXFP9fH1j4hM46d5bd7Kuj+IPCjLajxlEgl/
+         CuUvts3KjuF5ifbJm+6cA4IM6yWQiKcX9bZOpHRcq3bE4Kq5SRtkhH+Pr/wFP7OJdJr6
+         dBMG6Pzq6TAyTBg1V3omRkTSr8K42MMbM1RW/2Qtqw3WToRDIlaBPtB2wXOJdhrVfdzv
+         F+pioVPdqRGQGYZ3NfMvLthcdVcZspLJ2ORFS0AvqMDays6P8htLBEdfQl8iJrXHhXB4
+         My2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796341558; x=1796946358;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zVPzGc7CaCALOHJ0ZrKI7tBE5uUWRqOrpicyv2COOo0=;
-        b=GU+LLUEXAs2rCKoF4WDEHGj8bT50EoYt5qv5rWFdZQSGhmYQoMG6DMqy27O6fV2tZL
-         +5COSi/M979bRLqrszKNPr8rBRW46KC4zlAOJ7MjRO/GmQl5PwEILcqPeCNUAeCIwkI0
-         LnO72gi7/hIEQSzW1Hn9wVlKxDMFNzlwPf3W/cuw/NsSJ7UuHdlJtVGhYUNk7IzalUIp
-         SPVvFYBRjw1OQVJjqzaEyO5WboGHy6XunIQ7fRok9tTImrcwcGOZ2MK5qT5fGzpmqkgN
-         cf7ehdgaiXUlJmNS//x/YhCQvZxxDo6yFLlTYg/qbPAPI6e5DaBUgTGk2aVM3Wy1CN9o
-         NAlg==
-X-Forwarded-Encrypted: i=1; AL+hErGOdaE9vqfI3VOQ0mc/+qMhaovd9xVxwM15SB4gEBoYf37UZQy3oxyN+GbYIh95PmsKPgR3AVoT15SRNJPy@vger.kernel.org
-X-Gm-Message-State: APuU4Z9OpYi3miwpPgRtvezCPklXSwe4If/3FHQpbEPxgSVdUdIgABi4
-	w0UFS34a6TXkSSHYe/Bx983oXg3W/h1OfVSyfKIsbpn58SzCPdtaDKteFusS74ikkhhaRdFug9j
-	kmobDS1KkvvzWX78R/DEb1USVX8CbD78=
-X-Gm-Gg: AZFdTZfbSaAGDQUwJpbQDVGPmzXfiDEIvmGj+QpcfEaTwY/9r5pEB4z9Kdp3L+tpfZY
-	KvymZon3cwFYZYvS0EaeacmFiUQbZKNHqCTVcnLka2qRQTwgJtEu7HLKvYoJrHkvbjSK7Mza9zf
-	DPSpsVGDCjJFs34GvMxSZRGL5esWYg8dnk/DxYgbVNDvMFNmYU5ZRYvxDlCS6OZpBCLscMQdxgq
-	pPGUDnEPZzi6/HcPLr+2jaDYsA0vXruAR3/TK431TdW2Qgr2au6XUfxrw2xzw2DGfF/JQN3mOZR
-	+KlJQ130owLNaarqScGRZptCnTrNB68aqLPxNVf5TLZ+Gzy/gh2bb1fJM5XdrHvjIwotPWnG4/B
-	e5MaUDUdnvcDw1vcLSxhQp+1fgMAbZuV2709zG3c9i/YpDnDmFaiRJMjGdHBlrLAndhU1fQ==
-X-Received: by 2002:a17:907:7289:b0:c4d:28ba:f221 with SMTP id
- a640c23a62f3a-c52624d20a6mr12024966b.42.1796341558133; Thu, 03 Dec 2026
- 15:45:58 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796341726; x=1796946526;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=XHi8+14T0Oo1ABoTseyzrOQm1zwxpUfSoOnky8YpfaA=;
+        b=eMWCp5xT+Rw09WWHAP3mFMdGGi+dtXqJe0bF2lEjKtaTBQDoz5kzllnguQPP8yJX0H
+         YwCbR1/+zdxj0mjy+lDi11iO1PoK40EKHqBRsjIp7gsOz8jk4EqPvzOucYvdAP0oebp0
+         nPN4OwoCb1MBKN04mgbZIKpXpq2yMSuaawDoUGGskrQgmMimIHJesPeDc5IxuCCh56WE
+         mypEhzWGM0fSe3hHIV+p2+0TBEmcBc19N17nHX0q9GaZY9njDWIYijJ6F5nLR71x0i6b
+         uwMRxbsfTjbo8Ib9KP9eyq/mlnMrJhhtsJqrAoLhogaM5IWkH6DxlZnq5DwjRiB0Gqm5
+         JNMA==
+X-Gm-Message-State: APuU4Z+ygxvAtcI6/jpfvul6CL9tRrTbFTternoKhEk9qV/hat2rBmtm
+	A0xerLoGyFvdUmK/D5d9GMN8BXgNTc2ZGmz18zEo9eC9k5XQwvJtT3H4UTFT6wnepjc=
+X-Gm-Gg: AZFdTZcNZAUCLMFTD1xYWLO+ieKgRDNb6P73cBx3vmKG/KbQd9vHPifHX8mDMbaA6sg
+	nqmpF6ahDWiipYjDXw5LJ69QTiUFRVIrOQ2AUF+B0wmVbANL9nX/+Wcz7mWn3c3bb6mvH5Q1qkN
+	/4n7RRfs6ELu4l7k6xHEVzz8Lt6b6pGAMH7kAxP5e09zJAh6DqmDaWX6xXjqh812PdRKqamjV7N
+	ocwbBSbJzNt8oBrVFRf9F8lq/US7KJmHJQRG3UvaVOSyPkD8pR0BVeMmapseyHiVN0JSIFkaD1k
+	XNQEfFclDUMEacVjRV3LA3Pf/29HBgE1XKCfLNBqWzQ0w8XYH78wq60JI/BN6Wd/TZ6FyalUVTO
+	GCJakgYcLkKCXiVgL6A0nxwxyB8EEwBDGFJSLF3ak9K5XZZazk27CpyJbezaCgHQAJ/5f0vCJUU
+	mpvT9xL6DA8tGF4w0guv3vCzvSM7dTgnmPuenGDoYfL4yOGU9F15sqvkoKBt9xVc9aVQF98aj8+
+	zwAdG5ki85pAmoukCZ6Y1ggfAXSBh1dqeXCPGoMTzitEvB2gNJHRYmzjHvFOpnLJGxVjhlfou+y
+	gy2KWDJisccjDZ6VeO865vPTLwIFWdX2pTSogfWf/lRWe14znSmq23CZWyWjqjGwTeehGejPKvQ
+	1w6GK+cjYi64nDyKg5bVoMA+ib3pw988AhoVazTbDAe4ig9aH7pBCuTFywoYxPHJAc3xPJy339O
+	ifNcOZ0x03qWVH8Xbk/Oc=
+X-Received: by 2002:a05:690e:bc8:b0:67b:fe2a:42e with SMTP id 956f58d0204a3-67f7249526amr127983d50.154.1796341726479;
+        Thu, 03 Dec 2026 15:48:46 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:8a82:9efd:4df6:308d? ([2600:1700:6476:1430:8a82:9efd:4df6:308d])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd1b54fsm343093d50.15.2026.12.03.15.48.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 15:48:45 -0800 (PST)
+Message-ID: <03ff15b3673a0a027b7a9abaa7ac14d86ce6fae7.camel@dubeyko.com>
+Subject: Re: [PATCH] hfs: validate catalog key name length
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>, John Paul Adrian Glaubitz
+	 <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 15:48:44 -0800
+In-Reply-To: <179619831256.1663618.8521911735854986516@skku.edu>
+References: <179619831256.1663618.8521911735854986516@skku.edu>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -104,178 +134,141 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202215427.798262-1-koray.fra@gmail.com> <20261202215427.798262-8-koray.fra@gmail.com>
- <CAOQ4uxj8apXMryrEe6rxr3J-GxkosQi0_bswBebe=+Q4Nwr2Kg@mail.gmail.com>
- <DNBG4CTMANHS.3R8P5B5RXPPKW@gmail.com> <CAOQ4uxg0uUY8WAS8gZtmVwdkVNwwVt+wknYh3OxCmD89SyOc=g@mail.gmail.com>
- <DNBGY6MXWJKQ.2CUSAV3EEWYWB@gmail.com> <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
- <CAOQ4uxhTgXAvinFnbsdt2XkBiBXtJUXUk4X6XSu9Wpg598QaYA@mail.gmail.com> <DNBHRDG9W7P2.3O58E7BX732IA@gmail.com>
-In-Reply-To: <DNBHRDG9W7P2.3O58E7BX732IA@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Fri, 4 Dec 2026 00:45:46 +0100
-X-Gm-Features: Aa3M54oh-XtkiZ1_9Zkzi2rBbkLLsuDm--NOTqF8TrfU_sBCQq_9nBJma0TYwFY
-Message-ID: <CAOQ4uxgDr2ENDzRN8CpOZw6VVvr7kLbFjw1qaTtN=Y7pn_-P8A@mail.gmail.com>
-Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 12:37=E2=80=AFAM koraynilay <koray.fra@gmail.com> wr=
-ote:
->
-> On Fri Dec 4, 2026 at 12:29 AM CET, Amir Goldstein wrote:
-> > On Fri, Dec 4, 2026 at 12:07=E2=80=AFAM koraynilay <koray.fra@gmail.com=
-> wrote:
-> >>
-> >> On Thu Dec 3, 2026 at 11:59 PM CET, koraynilay wrote:
-> >> > On Thu Dec 3, 2026 at 11:52 PM CET, Amir Goldstein wrote:
-> >> >> On Thu, Dec 3, 2026 at 11:20=E2=80=AFPM koraynilay <koray.fra@gmail=
-.com> wrote:
-> >> >>>
-> >> >>> On Thu Dec 3, 2026 at 6:45 PM CET, Amir Goldstein wrote:
-> >> >>> > On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@gm=
-ail.com> wrote:
-> >> ...
-> >> >>> >> +|                        | ``FS_XFLAG_FILESTREAM``        |
-> >> >>> >> ++------------------------+--------------------------------+
-> >> >>> >> +|                        | ``FS_XFLAG_COWEXTSIZE``        |
-> >> >>> >> ++------------------------+--------------------------------+
-> >> >>> >> +|                        | ``FS_XFLAG_CASENONPRESERVING`` |
-> >> >>> >> ++------------------------+--------------------------------+
-> >> >>> >> +|                        | ``FS_XFLAG_PROJID``            |
-> >> >>> >> ++------------------------+--------------------------------+
-> >> >>> >> +|                        | ``FS_XFLAG_HASATTR``           |
-> >> >>> >> ++------------------------+--------------------------------+
-> >> >>> >
-> >> >>> > Still very much not happy about this section.
-> >> >>> > How about merging only some of it with with XFLAGS table above
-> >> >>> > For example:
-> >> >>> >
-> >> >>> >> +| Flag Macro                     | Hex Value  | Xflags mode | =
-Flags mode  | Description and Constraints                           |
-> >> >>> > ...
-> >> >>> >> +| ``FS_XFLAG_CASEFOLD``          | 0x00040000 | RO | RW  | Cas=
-e-insensitive lookups.                             |
-> >> >>> >> ++--------------------------------+------------+--------+------=
--------------------------------------------------+
-> >> >>> >> +| ``FS_XFLAG_CASENONPRESERVING`` | 0x00080000 | RO |  -  | Cas=
-e not preserved in directory lookups.              |
-> >> >>> >> ++--------------------------------+------------+--------+------=
--------------------------------------------------+
-> >> >>> >> +| ``FS_XFLAG_PROJID``            | 0x00100000 | RW |  -   | Pr=
-oject ID value flag (VER1).                         |
-> >> >>> >> +|                                |            |        | Updat=
-es require ``init_user_ns``.                     |
-> >> >>> >> ++--------------------------------+------------+--------+------=
--------------------------------------------------+
-> >> >>> >> +| ``FS_XFLAG_COMPR``             | 0x00200000 | RO | RW  | Com=
-pressed file flag.                                 |
-> >> >>> >> ++--------------------------------+------------+--------+------=
--------------------------------------------------+
-> >> >>> >> +| ``FS_XFLAG_ENCRYPT``           | 0x00400000 | RO | RO | Encr=
-ypted file flag (fscrypt). Read-only.             |
-> >> >>> >> ++--------------------------------+------------+--------+------=
--------------------------------------------------+
-> >> >>>
-> >> >>> Oh, yeah, the 2 columns for RO/RW are nicer and I can add a column=
- so we
-> >> >>
-> >> >> Yes.
-> >> >>
-> >> >>> have "Flag Macro" "XFlag Macro" ((I really don't like "Xflag")) an=
-d have
-> >> >>> only 1 table instead of 2?
-> >> >>
-> >> >> One table, yes.
-> >> >> Writing all the flags there like this and their hex values:
-> >> >>
-> >> >> FS_XFLAG_ENCRYPT | FS_XFLAG_ENCRYPT
-> >> > (Assuming you meant FS_XFLAG_ENCRYPT | FS_ENCRYPT_FL)
-> >> >>
-> >> >> I think it's just silly and has no place in this doc.
-> >> >
-> >> > Hmm, can you check how it looks? https://koraynilay.neocities.org/vf=
-s-masks/fileattr
-> >> > (don't mind the unclear writing in the note above it, I haven't read=
- it
-> >> > manually yet)
-> >
-> > In my eyes it is ugly, because it looks like a page from a spec, which
-> > is not what
-> > this doc is about, but I can get over it if it means so much to you.
-> >
-> > How exactly is this:
-> >
-> >  | ``NOCOMP``       |   -   | RW  |  ....
-> >  +------------------------+-----+-------+------------------------------=
--------------------------+
-> >   | ``COMPR``          | RO | RW  | Compressed file flag.
-> >
-> > Less informative than your expanded form?
-> >
-> > As a design/overview doc, what is missing to you when you read this?
->
-> A way to see, at a glance, which flags already got converted to xflags
-> and which not.
-> While I like this because it's informative, thinking about it it would
-> be pretty useful for the
-> > Please document the rule that a filesystem should accept masks on set
-> > only after all of its writable FS_*_FL flags have xflag counterparts,
-> > because FS_IOC_SETFLAGS of a flag without an xflag will fail with
-> > EOPNOTSUPP. Until then, use get_only_masks.
-> part from the first email, so developers can see how many of their flags
-> need to be converted and decide if it's worth the effort or not.
->
-> This way they don't have to grep around and still not be 100% sure (or
-> they just make their LLM generate a table like this).
->
-> > As a design/overview doc
-> Personally I don't mind if it's in this exact doc or not, but if not,
-> where would we put it?
->
-> (I am also totally fine with keeping 1 general table like this
-> >  | ``NOCOMP``       |   -   | RW  |  ....
-> >  +------------------------+-----+-------+------------------------------=
--------------------------+
-> >   | ``COMPR``          | RO | RW  | Compressed file flag.
-> and have the table with only the conversions by itself (like in this
-> patch).)
->
+On Fri, 2026-12-04 at 01:53 +0900, Kyuwon Cho wrote:
+> A catalog key carries both an outer key length and an embedded Pascal
+> string length. hfs_brec_keylen() validates the former, but
+> hfs_cat_keycmp() trusts the latter when comparing names. A corrupted
+> catalog can therefore make hfs_strcmp() read beyond the key buffer.
+>=20
+> Require the two lengths to describe the same key before copying it
+> out
+> of the B-tree node.
 
-We are talking past each other.
+Thanks for the report. The issue is real: hfs_strcmp() doesn't limit
+the length at all, while the key buffers have room for HFS_NAMELEN (31)
+characters only. However, this patch breaks valid HFS volumes. Please,
+see my comments below.
 
-I didn't mean to remove any INFORMATION that you included in your
-docs, I just proposed a compact format for the same exact
-information that was in two bloated tables inside one compat
-table, so I ask again: what information is missing in the table
-format that I proposed?
+>=20
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> ---
+> The issue was found by an LLM-guided test generator that we are
+> developing as a research prototype.
+>=20
+> The reproducer creates and mounts a crafted HFS image, then resumes a
+> directory read at a catalog record whose embedded name length exceeds
+> the key. Mounting the image requires root in the initial namespace.
+>=20
+> The decoded trace is:
+>=20
+> =C2=A0 BUG: KASAN: slab-out-of-bounds in hfs_strcmp (fs/hfs/string.c:87)
+> =C2=A0 Read of size 1 at addr ff11000011bd1ace by task test/115
+> =C2=A0 Call Trace:
+> =C2=A0=C2=A0 hfs_strcmp (fs/hfs/string.c:87)
+> =C2=A0=C2=A0 __hfs_brec_find (fs/hfs/bfind.c:78)
+> =C2=A0=C2=A0 hfs_brec_find (fs/hfs/bfind.c:147)
+> =C2=A0=C2=A0 hfs_readdir (fs/hfs/dir.c:103)
+> =C2=A0=C2=A0 iterate_dir (fs/readdir.c:114)
+> =C2=A0=C2=A0 __x64_sys_getdents64 (fs/readdir.c:404 fs/readdir.c:389)
+>=20
+> The patch was tested on v7.4-rc5 and rebased onto the HFS tree commit
+> a2c27efbbd43 ("hfsplus: fix UAF in hfsplus_cat_write_inode()").
+>=20
+> =C2=A0fs/hfs/brec.c | 17 +++++++++++++++++
+> =C2=A01 file changed, 17 insertions(+)
+>=20
+> diff --git a/fs/hfs/brec.c b/fs/hfs/brec.c
+> index 1ca1ee9f73ef..aa6ac734e926 100644
+> --- a/fs/hfs/brec.c
+> +++ b/fs/hfs/brec.c
+> @@ -59,6 +59,23 @@ u16 hfs_brec_keylen(struct hfs_bnode *node, u16
+> rec)
+> =C2=A0			}
+> =C2=A0		}
+> =C2=A0	}
+> +	if (node->tree->cnid =3D=3D HFS_CAT_CNID) {
 
-> >  | ``NOCOMP``       |   -   | RW  |  ....
+We check this multiple times in multiple places. So, we need a spacial
+helper(s) fir likewise check.
 
-is a non converted old flag entry
+This check is executed for index nodes too. But HFS catalog index keys
+have fixed size: the key length byte is always max_key_len (37),
+independently of the name length. Mac OS creates the index keys this
+way, and so does the Linux driver:
 
-> >   | ``COMPR``          | RO | RW  | Compressed file flag.
+  fs/hfs/brec.c, hfs_brec_insert():
+        fd->search_key->key_len =3D tree->max_key_len;
 
-is a readonly converted flag
+  fs/hfs/brec.c, hfs_btree_inc_height():
+        hfs_bnode_write_u8(new_node, 14, tree->max_key_len);
 
-> >   | ``BTIME``          | MRW | -  | Birth time.
+So, for any index record with a name shorter than 31 characters, the
+check below fails, hfs_brec_keylen() returns 0, and __hfs_brec_find()
+returns -EINVAL. As a result, any catalog lookup that goes through an
+index node will fail. It means that any volume whose catalog has more
+than one leaf node becomes unusable.
 
-a masks only flag
+The existing code already handles fixed-size index keys in the first
+branch of hfs_brec_keylen(), but the new check ignores it.
 
-What information does it not describe that you want another table or more
-columns to describe?
+> +		u8 key_len, name_len;
+> +
+> +		recoff =3D hfs_bnode_read_u16(node, node->tree-
+> >node_size -
+> +					=C2=A0=C2=A0=C2=A0 (rec + 1) * 2);
+> +		if (!recoff)
+> +			return 0;
+> +
+> +		key_len =3D hfs_bnode_read_u8(node, recoff);
+
+The code above this check distinguishes HFS_TREE_BIGKEYS, but here the
+key length is always read as u8. A crafted header with BIGKEYS set
+for the catalog tree makes this read the wrong byte.
+
+Also, the record length is not checked before reading CName.len.
+
+> +		name_len =3D hfs_bnode_read_u8(node, recoff +
+> +				offsetof(struct hfs_cat_key,
+> CName.len));
+> +		if (key_len !=3D offsetof(struct hfs_cat_key,
+> CName.name) -
+> +				sizeof(u8) + name_len) {
+
+Even for leaf records, equality is stricter than we need. For memory
+safety it is enough that the name fits into the key (name_len <=3D
+key_len - 6) and name_len <=3D HFS_NAMELEN. I would prefer not to reject
+old volumes because of the key padding.
+
+> +			pr_err("invalid catalog name length\n");
+
+Could you please make the message more informative (node ID, record
+index, key and name lengths)?
+
+> +			return 0;
+> +		}
+> +	}
+> =C2=A0	return retval;
+> =C2=A0}
+> =C2=A0
+
+Moreover, as with the HFS+ patch, hfs_brec_keylen() is not the only
+path that copies a key from a b-tree node. hfs_bnode_read_key() reads
+keys into fd->search_key in hfs_brec_insert() and
+hfs_brec_update_parent() without calling hfs_brec_keylen(), and
+hfs_cat_keycmp() trusts the name length of fd->search_key too.
+
+I think the simplest and most robust fix for HFS is to limit both
+name lengths to HFS_NAMELEN in hfs_cat_keycmp(), the same way as
+hfs_hash_dentry() already does. The fd->key and fd->search_key buffers
+are always max_key_len + 2 bytes long, so the comparison will never
+go beyond the buffer, independently of which path has filled it in.
+It doesn't affect fixed-size index keys at all. If we would like to
+report such records as corrupted, then an additional check
+(name_len <=3D key_len - 6) could be added for leaf records only.
+
+And could you please share the reproducer (or the crafted image)?
 
 Thanks,
-Amir.
+Slava.
