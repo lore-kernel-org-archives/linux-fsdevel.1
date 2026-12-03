@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269914;
-	b=M1Dh0GXpzigHiVP3B1Qvk0AxJHc+sMKW6zsD4uY2/Z16ph11EaxvEG/QEtb2LkuMJxO0
-	 Rg2AG/qzYFNwD/4TVG+aHDzovnNOQr7911uYOtmq29Ez8XA4Zn5g5XWSHn+Zi0uIa8ilD
-	 8SdWb94Nm5RcZdVWWYqyus9NUzazQPnD6qlG7HO19u7JcHVi7hmOSeQP8fVTnaEEkP7Yt
-	 GjOXdame7bZJnFn+SbE/WPFTW0gfxuQwkhY4Smm5MIVmic1VU3LVFB1X19vD1Llczwfuc
-	 mck+ix4xp+UaooJ2iMzmipwb+AZBXp1fnN7oXrJC/8GCHSXOU/sgfkOtWvueY8sj3rg==
+	t=1796269922;
+	b=4Fb5BYLFfqa7xIM9vTw0/GSTNuUgyBsms5OhgxFwAr/+rhXta5DRSytZrfPNxSZWp1SB
+	 SDoSFEA5hiCqZeeRutoTG7W/cBlWGk2cg5XVYxqEWqVXID7dDCUuQ8wTqwCgwuOVXGZce
+	 lzOEtvNr6b0H/ItWwsn6KlPep+LnEt/dqerjITqACbmKB2Dfey6ubG8yHAEYRjmz59hP7
+	 MIvi6f8qzHfvlTiwKHodZKUbeyIUmB+x/9qBaGz17Xvx/V3+3A9728kLOaPbWboxznN5i
+	 RZoQy7SLk3UuJHQgQNQIP+ZA2axw9yzaamnpQK3LNsJNz7QOufAwTCAIjZGOZ6Nj+FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269922;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:Reply-To:MIME-Version:Content-Transfer-Encoding;
-	bh=pwEs8ZIecviLo2XEACz04X68CNcmXms3YSOXqy9SnE4=;
-	b=SOMi1GGuCY2aEc0D1PHjl89BT5mI5aEHLOFyAa5P9uUNQhUTnOyTAlXPZS6Wi/JZBbcH
-	 Y98Nha/dQaW2auG5Bieexf7DCv5qn+Hj+jVBx0P2bDu432d/Vv2ynNE1TRPu9dWnCpJ41
-	 B45lA8Tx4rIOusOfzw79AtLy1zm2hnMZBp5AXMSI3aFgHxAX5errxpr3xKlwKts0Cje/U
-	 sKxAaquGKwzMHay9JC73jO25mMbtQBGFWhfadcD9DaSDG9ovaGrzE9sQ6319SlwtVY20w
-	 5DAzN4SL8qn7K9cxkxvTjNJhU38vAMyT10V0NDv88YudwEH9OVVq77SQEfD3PoasLaA==
+	bh=8xcBAM0EUSgCUSetWSJJsSfnUfOkgxqkMROCXqE24ZE=;
+	b=NMIBEhu5QKkwrQt4K9TADaq3KnYFSOShhJ5OWVLekKnQjNiyZ2lMQHs18Ht5Io6F9Ely
+	 O3jm3d6ed7b1zr1YXMHQZ7L5zkguiJgp+0aEwWQgxONEQ3WDRBheaDbsZ1FlvoCK7kwyz
+	 uzDj08PxBgf9L0obEzCQzS/0Uwz2qOhhh+KF/VhdSO7ut/JMqHA7O4QDvcoKtegyk1o5J
+	 SwaeVTHWI3ti8w6QgEDZ4rTi+ZWr+OCQnEGLphM8ttOblzPbXo+Rz5B0gK077ZFF2lM6w
+	 4dnUJpYrGkOZCXNfItZg/sxx54fuo2A60RSdTRD5jwAzUAb93w2T45BbB9igEPX4Z8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ownmail.net;
 	spf=pass smtp.mailfrom=ownmail.net;
-	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b="Y4M/2vE4";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=ulNBKPmp;
+	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=uuXbQ94p;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=EhX7vXXR;
 	arc=none smtp.remote-ip=202.12.124.156
 Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA69606A330
-	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 03:51:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EA69606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAAA1606A337
+	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 03:52:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAAA1606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ownmail.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ownmail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=Y4M/2vE4;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=ulNBKPmp
+	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=uuXbQ94p;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=EhX7vXXR
 Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 94AFB7A0063
-	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 22:51:52 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Wed, 02 Dec 2026 22:51:52 -0500
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 28F5F7A0125
+	for <linux-fsdevel@vger.kernel.org>; Wed,  2 Dec 2026 22:52:00 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Wed, 02 Dec 2026 22:52:00 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ownmail.net; h=
 	cc:cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1796269911;
-	 x=1796356311; bh=pwEs8ZIecviLo2XEACz04X68CNcmXms3YSOXqy9SnE4=; b=
-	Y4M/2vE40IULxs8W+3QRNydc+G42hpyW3ysc9V3IuVNhftma2PE+6oKF5IgNbn2V
-	mkrHPDeLTJLPB5JCnmbbiQdRLcVs2JgHXgpxmaKlpBy8wslktJ0A+A2NyR9StGro
-	51GO75Hn0ovu/GBTCFZybNjDYJwpnw7KK5VCudK+MY1j9impq8gEv54GY3iJr4pw
-	cZxuOr1d0odfMRazKbXn1bgEvw4JZtFo8pf24IWGk23CkwAeVhOgWhh4GL4J9QZu
-	GK5JCM+w9+a6iHmnlU0vzo3VDv8tKAlisMOJLDK9Eu46qJmLfhYcid7ZPcOG17+b
-	h3OxHVLsRV2gVm9ur+8/HA==
+	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1796269919;
+	 x=1796356319; bh=8xcBAM0EUSgCUSetWSJJsSfnUfOkgxqkMROCXqE24ZE=; b=
+	uuXbQ94pLg7RwRdG66YbvqdZtXTcR3gd/lo1Ci/OO8r3tuauKMLWuHcAkgfwBNGw
+	O5+Rcl6UrTwUtVZKFvuSHk4vLM3Cu759r2uBAm28oTISYg7WFKs+xUQ/Oitno7Fl
+	tWCluQPGcpB8blN3w0JgKHmXbLtzzxE0mBSGodnkVua/QH1ue3zyLFLacTcJXPna
+	fhJicm443ubTnUotJXUoocO7hHdqetBd61s6O4J6kiomfpfG9GuKDqQj/QmxI2oL
+	VuVkSLHocpv+05eJcfblvEux5X4fyaY9W5cU8/7RDMHYOAeSS0wB9/O6fehScj4G
+	la1SE2GQXEsXtfuu/gYB+Q==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796269911; x=1796356311; bh=p
-	wEs8ZIecviLo2XEACz04X68CNcmXms3YSOXqy9SnE4=; b=ulNBKPmpA/w3cu4FJ
-	CKD6bVokPOYbtZVvPXHp9aGMzqmElgvQlgMdBBVaGZiPPGNZ+ZrNEc26lTP1tj+Z
-	KQLUjTHNgixvprACyCFfALt5ORY9xriUOQQ8zek69ywR/xhR48GFjnPoTLB5ugwv
-	k2++FGL5oR/zjpk44q4XAoi+7syBpnD7Cx/GlztZqmuI4TnJ0owaiP9AgawAVf+v
-	eX1jHHXjtJoa33Mx8PiQiTyrd6Zme56xzrDcr3eFpyOkDxVB11oLRPrKXDVHzx+i
-	hqDTWNkExsRpyYL0LRn6BO9Lwx4pntfUYlmkU8015B+GKHpqR1rMgUnU0MAxqivG
-	ZIRAg==
+	:x-me-sender:x-sasl-enc; s=fm3; t=1796269919; x=1796356319; bh=8
+	xcBAM0EUSgCUSetWSJJsSfnUfOkgxqkMROCXqE24ZE=; b=EhX7vXXRMxFPzQhBT
+	vuoK7sDAuFo89F9ne2mzx6TR46S+1IFzdal+7OMuSOI0TVmsYFbcDvjMCHBS/u1a
+	GSzSI8bRJf6i7rnr+BSJZkOg9k/4Q7+yK7DOZoi/rkNW5En4XEvMk6L5FBGf0Ipj
+	J4oXha2yjSvhvWgKNbXLW+5KQDLd2pKYOlnTHb8ThHs4BBSspkp4hQH6X20XsTHP
+	KT20P2sRdigEwixccsDB5r8VrhMdAeSAqKObkbxLM7svUT0yR0FkyNpGVpDRY+oj
+	Jl7ZOwlxJmijbYHeEk309K9YFhe7/DotRGm1k/fPXFB6V6+6yRSrD4hpotg0xOil
+	tsuRg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=ownmail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796269911; d=ownmail.net;
+DKIM2-Signature: i=1; m=1; t=1796269919; d=ownmail.net;
 	mf=PG5laWxiQG93bm1haWwubmV0Pg==;
 	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:dplLeX8QAlu9Vpr09YHBlEoHlcQESWwhims9MujKcTMgnTa
-	IZ1NhYJp8IqOQKlc4wkOdEYaQEZyzlCl51rU4Y5umuL5lZ7xvnpdzJJJJgHfVRep
-	skTLqnEKxyWraV0UATMD14NAch8XNxwdOtBBgpf9Gt1sdnqPkWNI2C9jeuV29LG9
-	EYz9jmbplnmJ2HP2NOdbJvStSTlNtQ5zbZdneWY8z4ncZ9J1n5zQ1CDgAfa9SoMx
-	sfOKzdaQzuAbIBEAafHB4gCLamv1k3ZCsvM7zZ68HYP/qytpsV9hSzxQPP4CmsMO
-	dtAvu94ZXRd8KOzCZpM1yFtBOubXXJtaACoqs0w==;
+	s=fm3:rsa-sha256:VUb580nF4bilSgTlFSrkpH3zK/5hbQ+jYtukU9N0LW9KtJ0
+	sYJVH/oFM3G9eoHLzoaod/K07aT7kwL10ShSeWtvqoxSTVH0WFjt8n3O8Kif5t5m
+	LBGnSv8oERg1WyknZBTUthQDoI2fl6xgZtDud13XtA1+rYtJ20OocQERnm/gALbO
+	aiN2PjrUeiJXow3YFpdF0yvtcUADNDmhI9MSxNhvuh/jC+oVrbXOk7iF8MHiuIjf
+	c9tW5UnL0VIf6bGa6fUJPr+icVx1Iwev2GhvR29YeKiIuH5xJwyymuo+v8d4lCiU
+	+BHBbHgIqs0BQVi8NVTpvydWNjqiYaQCdBe05xw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,reply-to,subject,
 	to;
-Message-Instance: m=1; h=sha256:v76k0D9QJK7rHTSYD2v6XjcA2wTI5FJOFhgW+DXUizI=:bZBKzopYSedVKDEGaIatSDh2GtdVSKGPPwLAFj1/1VQ=;
-X-ME-Sender: <xms:V-cQa-WPzBWpt5fz49fM9eyr0hTpUTdouOPgPABtRvRF2ewsqbj6Kw>
-    <xme:V-cQa2Ztrgu53p6BFO9w_O3N_PmphlQ9-eVfeENv-PrBHpB3Ze252m-vjthvlJi32
-    IWH5QD1Yip6a68pGgVbI1jHMpRPfufN8CLMXuOxAcRF3_-w-mE>
-X-ME-Received: <xmr:V-cQa9xx58UPhHssp3R_tntTcK4fm6ayfgEzZqzy2n6buCfUzdKM38vMqXWNX9f0e_nrNzah2T6NKtNOXt5ZNgWI_rAtAKc>
-X-ME-Proxy-Cause: dmFkZTFAuHs52AtvqpF75e9F0S8HwqnFmej8R2fg6yA96nHm6Ox61VzHPh7NIJ8pxn1WGu
-    ZbLkXrcSkXZXNEYchbDhlVSPZtm+yBhYYqPZVhwyUpoQ5aSI2VTw5avO8xJLkJsoyspa0J
-    U4/VxU7GMl8ORRLfYxMlSstRDOYr0VHR/O0CBnLTAJhBAzQpEjxTJYGmDSYOJMUARc0bvD
-    qbHTP1uTiDYWgeuCaDg75Nom4sLUp8vto3xuLPTp+p/gY44P83vGP0/v04FcV+/CiiKnga
-    yvsPLTnS9rytjpQRf20LpJG3lcZ0cCofW2nIqujq33XeA/btLLuOgoKrtB9HaXOAiv/GmB
-    DP+qNlBWoI26Y3LbmdGXEx/hpBWUdvMVfq1PiTqHqhlnJ6qAElgQo1WLsJVbcaP499qiZT
-    jATX6SHk7i44CTXsd+fJ44rC85z3cVdxqlTqiJ6FFv+1h/ZkLvqRaPwGFjhqxrhjNRiM4l
-    Id+xxFzbwLfh0xj+sdCIGRYLY6E129nijqBtqy1c8ckU/qrPVpJRH2YtnxCaRxKBM6FBfN
-    XyuqSGEJT0WMSXBdm3JOhYQ3fpgmyTVjXVVSPfblCcES7jBm1I6dIMKdJBsB/y/TtxzWJJ
-    oO53KS0/YZXMW0z6F1DcCz3EKWtNktX42gT+DMrHNdbNo6WN9x/0oFa5dtfA
-X-ME-Proxy: <xmx:V-cQa-1fVSWJBfZ0uf0RAAeDXI996ia5USuu5AdJRr7pR3dV7BVU5A>
-    <xmx:V-cQa2lcj9TVabUNAPP3CCfoIxgJCHvqyYbhZDXPJkOfhCO-jZmRPA>
-    <xmx:V-cQa1-A27dNkptwmOz5h3a5K0D68numAbACUgq41gIPZm9U58zi9A>
-    <xmx:V-cQa0IQ-AAdA2Jl25NASHLlE-_NUnO3jz2wPFY1wS_Z9FA7chSotQ>
-    <xmx:V-cQa8bud1t1yy_gFmbk1pDM4GhJHBwEIL3P8W795eqhXeuq3Pf6y1u1>
+Message-Instance: m=1; h=sha256:O6HjsMkJMq07BQJDYRh2GAX2+BSli/HrTESNuGsIUXo=:wjjUZ+5Ts4nEHbcfTitopIYnSwc/DCv3ysR62E0tPmY=;
+X-ME-Sender: <xms:X-cQa7VlEhmCYmofDY5CV2CsSM4EF49UrmacNnKXV-SWG4LHXoYErw>
+    <xme:X-cQa_ZWQ6qRzRYobfaNghm7p1DtOD9LyFSqjYN1yXsmTXbWFXBJ5BwJLeBR60WSE
+    4CURKOJmRoBDxMaEjqBayUTGdgNVp67CtnuplNfPgrx_7OgmlU>
+X-ME-Received: <xmr:X-cQayxE5kWucpmbJvST_hReg6RlIOgrba7ZT3f6p-EeyMTbbzOHs5TVFtuLbcTlTU85q3Y--3ADKS68mxtf28G30cP4nrc>
+X-ME-Proxy-Cause: dmFkZTFFaw0xvprVVpGL8aQU2dVfI05n6xq5D/njxzqckrBmkyfWnSe3RGb82H3GBIwdu4
+    UqvswFKraL1Uc36mKa2Eta+OMkjxhuRYAJSeysu0PIFfp3ckWNGiVCYmuUfxdr7TwOo37L
+    cCKy+SiK2ZaqwZBBXCDIeJ38J2jTiErxpZcrBUJC+MfuD9q8L+AsbVC5BqCQ5jARRJgIUk
+    Okvyg88LmnAjfIDwx6CWGBpNv1ulyNLOffsV+lGLguHrB7uPUnrilv1Tl5Fi9gGQko0WR/
+    imGUBdVFQtLVT5DCbhZGYEBQ7AImHaL4xconWHnbi5pHwO9Uyv7hdxUJhOTMkrUyIRefnN
+    afy37v2km2OfyF2JGO0+6r3JmfkkkUr5G2DwpBkrbOjdqSm7IidHxKVXE2UhCtfObl2yIH
+    wkf46YU7Lbit0CB4hURWtp88rPCsvw0TteCD1b6AUx9ciY9G+atHWNGAljc3yVf3Nsmgur
+    w1tgDpxKQ2b6zHaPYanXn5jUL7/UC0TeR3JSlT5lxdCgc7n/Jrk4nWzuLV2bo2mJQffQ9X
+    v8K9y/KyDF1RauoW83xUMwXUYX63vuRIvW5gcY0Tc8yEd4wlUPTrz5e7BreD8zOirdpC0a
+    DncZW3/faeZhRhiqfc06o1XTG6QDNee+LrO714/MTmNqR92exTxxBAoy2Evg
+X-ME-Proxy: <xmx:X-cQa_3LiNc7OjwVlwJFzc8W80dDMExXrhCR1EOquBJpJkfm_kS5lw>
+    <xmx:X-cQazm_SmZm75IbtbUFBiSqhWsG0l4vKxMsorhDSWu2fW2J_bUqFg>
+    <xmx:X-cQa-9yK5fgLeCGzoWzAlYSO_P2BGmwirNsewAqKL4neZ10-F_x-g>
+    <xmx:X-cQa5K3r2ZK0XtMI26HMpRjpMprcrp325378YTj55sIDGZ47V5Oog>
+    <xmx:X-cQa36h00BhjN2KIYIvGYq-WpFWiRVDR1hljKm0ANCCioET2BOOwd0d>
 Feedback-ID: i9d664b8f:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 22:51:48 -0500 (EST)
+ 2 Dec 2026 22:51:56 -0500 (EST)
 From: NeilBrown <neilb@ownmail.net>
 To: Alexander Viro <viro@zeniv.linux.org.uk>,
 	Christian Brauner <brauner@kernel.org>,
@@ -119,9 +119,9 @@ Cc: Trond Myklebust <trondmy@kernel.org>,
 	Amir Goldstein <amir73il@gmail.com>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 4/9] vfs: don't call ->atomic_open with hashed negative in non-O_CREAT case.
-Date: Thu,  3 Dec 2026 14:43:06 +1100
-Message-ID: <20261203035012.3171433-5-neilb@ownmail.net>
+Subject: [PATCH v3 5/9] vfs: add some allowed open flags to vfs_lookup_open()
+Date: Thu,  3 Dec 2026 14:43:07 +1100
+Message-ID: <20261203035012.3171433-6-neilb@ownmail.net>
 X-Mailer: git-send-email 2.50.0.107.gf914562f5916.dirty
 In-Reply-To: <20261203035012.3171433-1-neilb@ownmail.net>
 References: <20261203035012.3171433-1-neilb@ownmail.net>
@@ -139,72 +139,38 @@ Content-Transfer-Encoding: 8bit
 
 From: NeilBrown <neil@brown.name>
 
-If lookup_fast_for_open() finds a hashed-negative dentry and O_CREAT
-wasn't requested, it will be returned to open_last_lookups() which will
-bypass lookup_open() and no call to nfs_atomic_open() will be attempted.
+vfs_lookup_open() must allow:
+  O_LARGEFILE so that large files can be opened.
+  O_NONBLOCK so that break_lease() can be asked to return -EWOULDBLOCK.
 
-However if it doesn't find a hashed dentry, but lookup_open() does find
-a hashed-negative, then that dentry *will* be passed to ->atomic_open.
-This is inconsistent and somewhat problematic.
+Also allow O_NOFOLLOW as we don't/can't handle symlinks.  In fact we
+should enforce O_NOFOLLOW for the same reason we enforce __O_REGULAR.
 
-When O_CREAT was requested (even if it isn't passed to ->atomic_create
-due to permission issues), ->atomic_open will have exclusive access
-to the dentry.
-When the dentry is d_in_lookup(), ->atomic_open again has exclusive
-access.
-The dentry cannot be positive (that case is handled in lookup_open())
-but if it is negative but O_CREAT wasn't requested then ->atomic_open
-will not have exclusive access.  NFS currently has code to handle this
-which should not be necessary.
-
-To provide a more consistent context for ->atomic_open handle the
-hashed-negative-without-O_CREAT case in lookup_open().
-
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
 Signed-off-by: NeilBrown <neil@brown.name>
 ---
- Documentation/filesystems/vfs.rst | 13 +++++--------
- fs/namei.c                        |  4 ++++
- 2 files changed, 9 insertions(+), 8 deletions(-)
+ fs/namei.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/filesystems/vfs.rst b/Documentation/filesystems/vfs.rst
-index c1f3ea7aad67..d1d32540e85f 100644
---- a/Documentation/filesystems/vfs.rst
-+++ b/Documentation/filesystems/vfs.rst
-@@ -648,14 +648,11 @@ otherwise noted.
- 	needs lookup.  Cached positive dentries are still handled by
- 	f_op->open().
- 
--	If the dentry provided is negative (not in-lookup) and O_CREAT
--	isn't set, then there is no guarantee of exclusive access to the
--	dentry - another thread might call ->atomic_open() on the same
--	dentry at the same time.  If needed, a filesystem can ensure this
--	doesn't happen by returning 0 from ->d_revalidate when that is
--	called with LOOKUP_OPEN on a negative dentry.  This will ensure
--	that ->atomic_open() only receives an in-lookup dentry, which
--	always ensures exclusive access.
-+	It is guaranteed that this method has exclusive access to the
-+	dentry.  If it is not in-lookup, then O_CREAT was requested
-+	and the parent is locked exclusively.  This will be the case
-+	even if O_CREAT isn't still set in open_flag (it may be cleared
-+	if permissions checks show that creation is not permitted).
- 
- ``tmpfile``
- 	called in the end of O_TMPFILE open().  Optional, equivalent to
 diff --git a/fs/namei.c b/fs/namei.c
-index 55ade0626f2f..f2c7a69f4fdd 100644
+index f2c7a69f4fdd..d46f157e0cfc 100644
 --- a/fs/namei.c
 +++ b/fs/namei.c
-@@ -4608,6 +4608,10 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,
- 	if (dentry->d_inode) {
- 		/* Cached positive dentry: will open in do_open(). */
- 		goto out;
-+	} else if (!d_in_lookup(dentry) && !(open_flag & O_CREAT)) {
-+		/* Cached negative dentry without O_CREAT */
-+		error = -ENOENT;
-+		goto out_dput;
- 	}
+@@ -4750,11 +4750,12 @@ struct file *vfs_lookup_open(struct path *parent, struct qstr *last,
+ 	int error = 0;
  
- 	if (open_flag & O_CREAT)
+ 	WARN_ONCE(mode & ~S_IALLUGO, "mode must only have permission bits");
+-	WARN_ONCE(open_flag & ~(O_ACCMODE|O_CREAT|O_EXCL|O_TRUNC|__O_REGULAR),
++	WARN_ONCE(open_flag & ~(O_ACCMODE|O_CREAT|O_EXCL|O_TRUNC|__O_REGULAR|
++				O_NONBLOCK|O_LARGEFILE|O_NOFOLLOW),
+ 		  "open_flag has unsupported flags");
+ 
+ 	mode |= S_IFREG;
+-	open_flag |= __O_REGULAR;
++	open_flag |= __O_REGULAR | O_NOFOLLOW;
+ 
+ 	error = lookup_noperm_common(last, parent->dentry);
+ 	if (error)
 -- 
 2.50.0.107.gf914562f5916.dirty
 
