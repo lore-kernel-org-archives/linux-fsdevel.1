@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297959;
-	b=H1POeG/DQEMC36P65uFYW4S8tGr5LKHpPBQxBEClL42ZWlBOU8jnTokANfoKRnW68ZxV
-	 F8emazTWEGIDRwJgtwwqIg03FyYbdzxFuDDArgse/vqaHz3J4UJqcQMH5bV9xSFzhntE3
-	 xStdIhZKFGN0jx5OiPR5WiGfYbr6tYtKfCYwIORPhJdDI3Czg7zl08wzS5vZWNXXbBA2r
-	 N3vXIkmzhoTdM7BEkQ4OFjZ5urwJ3Tn/uCJKDPnBwqboa2nrWN/M4kGTls5Jz4c748pBh
-	 6yGHsorBXsKjW4+hQSqJIpOiwtQOJYRJs0XbVCaQqGu4NmTNh0/EwRJ3oUuGilCfG8Q==
+	t=1796297973;
+	b=Ivvu0/vrPLMQYMdzy7D6ODx6F4F+bZegeARXeQgC38C4Lc6HbU167lxQgW00ddOZSI02
+	 EU+ExS9Ya53/babiPBWHZV3TaPrsDJJ9GAlvMZOvvi0niwQEhH1A3KphyBy6bYbyh7nik
+	 0iUohGwtnytsA1I0/+kkr4Z4NR6C4dUBT6iKGqNn0BLRerSGXBP7Z9YDQBQBF0EhGbDwu
+	 J9Vf7jTGvYuUcQBnmH+1P8saXswDJTsPbnNMsd4rqMbOwgkgMyUvXqDWVS+0g0zvAJQ/h
+	 Xche8yjkhG0M+rPPiyijMyoAzzP1+mjqp9YZM3Ih0EU6I0KsY2OMyTI3sN52Q9uOv4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297973;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=zkKfSQtb30Ku/2CQkfALnP9qKzuIObdkjHwip0slT58=;
-	b=vt3frDhezygdd0qytHK/2mj2LL2jqn+SawDuw7gVqdqTaVoCGiMay2X0tv0SlCd1wuMt
-	 bX+DRXo7Zxqv9nzREFf1Oym1Pm8RXKu88WBhbr+LptRuIFi1wHotHgI6l8xVKCq6W4dlq
-	 pIqBNJvw/KruKY2DjHvd9F1VS+/byXkXq9naCpLxoviPdyzBHcICvwgYIsfsn8BFRp2ml
-	 NqLYrTKikG5oopnxrMivqll/QPN6NE/Cqz/9HMaH81mSEGqgTt4SdqO9ltXxrhSeTgI15
-	 h/lOqd7+2C/8FT8HCSOV22wX7w60ru8O2yBDJswLAARO8yDnmsrleYwrX4+EhtRL0/A==
+	bh=yUvQk6qwJT1wFH5Jz8tMczsZi0wMmp6Hj4kHCTahm40=;
+	b=O+rJpetYzwAPdnJAOcNsGso0EPJ6hYEohYVIgdGZpwKjnaqbrFwjaBwOYDXi8YfF3Cxn
+	 3JyZTa9WPIPRDGZXb7fkEu2Sp+7CNcsT30QjibRXZf9C0ykHDyM4W/DEZvD8gfkK2DYUI
+	 7myMZ7E/M5VAbLblPLrejo47rCD9owuZ27A9GIdAM6JE48jDiWA9QklP2bNd28Zn7CRCi
+	 YRbim157TvOJtGLIMasMY+z38cEuBl8Z1k+mJNcjOgbq4h3WTWVggOPSF9aKNC+b479D4
+	 8qoGlxKHIxMIMXAcZ+kf0VtUGxz42uy0PCZGhmlK8MaczkW1Rm3dQjDOtViu3l0oSsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xgk38fn6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+aZlFIg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 583C8606A322;
-	Thu,  3 Dec 2026 11:39:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39CF606A333;
+	Thu,  3 Dec 2026 11:39:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xgk38fn6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A6671F00896;
-	Thu,  3 Dec 2026 11:39:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+aZlFIg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 751031F00898;
+	Thu,  3 Dec 2026 11:39:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796297959;
-	bh=zkKfSQtb30Ku/2CQkfALnP9qKzuIObdkjHwip0slT58=;
+	s=k20260515; t=1796297973;
+	bh=yUvQk6qwJT1wFH5Jz8tMczsZi0wMmp6Hj4kHCTahm40=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Xgk38fn6nInA+amdXEWdKzojtn7nN1U3KF1RhwWtLCYsH6ukPmnM6vI/MFj+uKItE
-	 DHhZXpfZmaOKkF+d834aDzWLF48z8vLheaoWz1ndhuyhW47GcvxEFAA4Ds+mWLNeY3
-	 Tasz2AOu77bCN55D7OP2jQQZRdM+jd2sOOX3B06/8VCIb/sEeQ0gyZUKvn0I+hECUp
-	 wGVqa7CnmT8f3vL2Gcgf83UTTNFnDf66mjPyeGHWNJ9zgjqoXQRs4NAlCqGZvfJzoW
-	 UyTKMI3q4bxXhBHxbw7E49JaaeBJhTr2FMXepe2TwliFTolKuTt7RxWzWwqdpt8JNl
-	 e4dLbnNpTZbWA==
+	b=H+aZlFIgFbGuk6DYREm9rH8YJRWxT6KvDnyTdj0Bu/TABAfvTO2H4Hl0MgA6D7FG8
+	 uU3PedyHkM0OWN1aWh7ThhknYefyO+lb0BX8TQudmT+pr6smXWZstfpIPprLu7/06t
+	 DNhPwQfSPzAg2sUCC51dWBYkRH1MVWQ/dqqWV3JIr20C36P+7ekBVZCkW7c6KZdi9C
+	 ZBaYl+ey9tWvEzRl6UuCdjTcFnAmdI5IC7yhzarGcCd59RJLeMEg4IPlSoa5Ub7pq3
+	 jbSoNSGAwlG6Ys1iAuK7xPUbJeQGYO65li2u0jCrvdWHQimz1JVDfqROdKoaASAMxH
+	 h+OZrUL8uR6ZA==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:29 +0100
-Subject: [PATCH v2 06/35] mm/hugetlb: keep HPAGE_RESV_UNMAPPED when forking
+Date: Thu, 03 Dec 2026 12:37:30 +0100
+Subject: [PATCH v2 07/35] mm/hugetlb: always mark new page cache folios
+ migratable
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-6-9bbeabb555d2@kernel.org>
+Message-Id: <20261203-hugetlb_fixes_2-v2-7-9bbeabb555d2@kernel.org>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -95,88 +96,123 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
  Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
+ stable@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3101; i=david@kernel.org;
- h=from:subject:message-id; bh=W+RMXmJ11W15Efa31o5arL5YXUNAOzqAPz2JILD+Dy4=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6rSpxSp+nHLMOs8Xn0819H1um3fHmc2tkjWvFB72
- 2n7hGQ6SlkYxDgYZMUUWYKC7xu8fLmuttqNjxlmDisTyBAGLk4BmMifNoafjNOSipj5ZM7NyJja
- LvtLMHn/j+r9+5u2hF+4sfu11v4N7IwMsyxm7T7adklbZe991di2oh2me25qhd42MjPx1rjz56o
- 7OwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4096; i=david@kernel.org;
+ h=from:subject:message-id; bh=5YsqrIJExRkIYUACTunrH/pCGkN9bLOfPb6x2tkfXEg=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6q25U8vTuXwOJj++5Gq0IPe+hdZPrvnuN7+aqaUe
+ atCx/JvRykLgxgHg6yYIktQ8H2Dly/X1Va78THDzGFlAhnCwMUpABNpv83wP+SvzUZh3famCVkW
+ qdrmO6N+r39ynuXWNccTCa9iElz3nWP4pxul+VtyIfeJBGMWlTlVD8ND+fae1yh6xeSTLSF2seU
+ bCwA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-If a COW fault of the owner of a MAP_PRIVATE hugetlb reservation fails to
-allocate a folio, the owner keeps the folio, and unmap_ref_private()
-unmaps it from all other private VMAs that map it.
+hugetlb_no_page() and hugetlb_mfill_atomic_pte() only set
+hugetlb_migratable for a new folio once they installed the PTE.
 
-We mark these VMAs with HPAGE_RESV_UNMAPPED, such that future faults in
-them fail instead of looking like the data was lost.
+If they back out after adding the new folio to the page cache, for
+example because the PTE changed or is no longer empty, the folio will
+stay in the page cache without the migratable flag set.
 
-However, when a process whose VMA has HPAGE_RESV_UNMAPPED set forks,
-hugetlb_dup_vma_private() clears vm_private_data of the child's VMA,
-including HPAGE_RESV_UNMAPPED.
+Later faults will find it as an existing folio and never reset the flag.
+Such a folio can never be isolated for migration, which breaks memory
+offlining, alloc_contig_range(), longterm pinning and memory failure
+handling.
 
-Consequently, faults in the grandchild of the original process can map a
-page cache folio or a new zeroed folio without any signal, silently
-losing the data.
+Worse, if the folio is not longterm pinnable, because it resides in
+ZONE_MOVABLE or CMA, memfd_pin_folios() and the longterm GUP path retry
+forever on -EAGAIN. memfd_pin_folios() cannot even be killed, which will
+be fixed independently.
 
-Reproduced by forking a child after writing to a folio in a private
-mapping, exhausting the pool such that the COW fault of the owner fails,
-and letting the child fork a grandchild after freeing up the pool again:
-the child gets SIGBUS when accessing the folio, but the grandchild reads
-zeroes.
+Let's fix it by setting hugetlb folios migratable whenever (1) a new
+anon folio gets mapped; or (2) a new folio was added to the page cache,
+like hugetlbfs_fallocate() already does.
 
-Let's fix it by keeping HPAGE_RESV_UNMAPPED when clearing the private
-data of the child's VMA.
+This has low urgency.
 
-This has low urgency, as it requires a failed COW fault due to an
-exhausted pool, followed by a fork(). No need to CC stable.
-
-Fixes: 04f2cbe35699 ("hugetlb: guarantee that COW faults for a process that called mmap(MAP_PRIVATE) on hugetlbfs will succeed")
-Reported-by: Chris Mason <mason@kernel.org>
+Fixes: cb6acd01e2e4 ("hugetlbfs: fix races and page leaks during migration")
+Cc: stable@vger.kernel.org
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/hugetlb.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ mm/hugetlb.c | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
 diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 68d90c7297921..f64c3293fd109 100644
+index f64c3293fd109..662cb87fe740a 100644
 --- a/mm/hugetlb.c
 +++ b/mm/hugetlb.c
-@@ -1218,7 +1218,7 @@ void hugetlb_dup_vma_private(struct vm_area_struct *vma)
+@@ -5972,12 +5972,11 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
  {
- 	VM_WARN_ON_ONCE_VMA(!vma_is_hugetlb(vma), vma);
- 	/*
--	 * Clear vm_private_data
-+	 * Clear vm_private_data, except for HPAGE_RESV_UNMAPPED
- 	 * - For shared mappings this is a per-vma semaphore that may be
- 	 *   allocated in a subsequent call to hugetlb_vm_op_open.
- 	 *   Before clearing, make sure pointer is not associated with vma
-@@ -1227,7 +1227,10 @@ void hugetlb_dup_vma_private(struct vm_area_struct *vma)
- 	 *   been called to allocate a new structure.
- 	 * - For MAP_PRIVATE mappings, this is the reserve map which does
- 	 *   not apply to children.  Faults generated by the children are
--	 *   not guaranteed to succeed, even if read-only.
-+	 *   not guaranteed to succeed, even if read-only.  But keep
-+	 *   HPAGE_RESV_UNMAPPED: if the reservation owner unmapped folios
-+	 *   from this VMA when its COW fault failed, faults in children must
-+	 *   fail as well.
- 	 */
- 	if (vma->vm_flags & VM_MAYSHARE) {
- 		struct hugetlb_vma_lock *vma_lock = vma->vm_private_data;
-@@ -1235,7 +1238,11 @@ void hugetlb_dup_vma_private(struct vm_area_struct *vma)
- 		if (vma_lock && vma_lock->vma != vma)
- 			vma->vm_private_data = NULL;
- 	} else {
-+		const bool unmapped = is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED);
-+
- 		vma->vm_private_data = NULL;
-+		if (unmapped)
-+			set_vma_resv_flags(vma, HPAGE_RESV_UNMAPPED);
- 	}
- }
+ 	const bool pagecache_folio = vmf->vma->vm_flags & VM_MAYSHARE;
+ 	u32 hash = hugetlb_fault_mutex_hash(mapping, vmf->pgoff);
+-	bool new_folio, new_anon_folio = false;
++	bool folio_locked = true, new_anon_folio = false;
+ 	struct vm_area_struct *vma = vmf->vma;
+ 	struct mm_struct *mm = vma->vm_mm;
+ 	struct hstate *h = hstate_vma(vma);
+ 	vm_fault_t ret = VM_FAULT_SIGBUS;
+-	bool folio_locked = true;
+ 	struct folio *folio;
+ 	pte_t new_pte;
  
+@@ -5997,7 +5996,6 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
+ 	 * Use page lock to guard against racing truncation
+ 	 * before we get page_table_lock.
+ 	 */
+-	new_folio = false;
+ 	folio = filemap_lock_hugetlb_folio(h, mapping, vmf->pgoff);
+ 	if (IS_ERR(folio)) {
+ 		if (!hugetlb_pgoff_valid(mapping, vmf->pgoff, /* partial= */ false))
+@@ -6067,7 +6065,6 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
+ 		}
+ 		folio_zero_user(folio, vmf->real_address);
+ 		__folio_mark_uptodate(folio);
+-		new_folio = true;
+ 
+ 		if (pagecache_folio) {
+ 			int err = hugetlb_add_to_page_cache(folio, mapping,
+@@ -6088,6 +6085,7 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
+ 				goto out;
+ 			}
+ 			filemap_invalidate_unlock_shared(mapping);
++			folio_set_hugetlb_migratable(folio);
+ 		} else {
+ 			new_anon_folio = true;
+ 			folio_lock(folio);
+@@ -6170,11 +6168,10 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
+ 	}
+ 
+ 	/*
+-	 * Only set hugetlb_migratable in newly allocated pages.  Existing pages
+-	 * found in the pagecache may not have hugetlb_migratable if they have
+-	 * been isolated for migration.
++	 * We must set hugetlb folios migratable whenever (1) a new anon folio
++	 * gets mapped; or (2) a new folio was added to the pagecache.
+ 	 */
+-	if (new_folio)
++	if (new_anon_folio)
+ 		folio_set_hugetlb_migratable(folio);
+ 
+ 	if (folio_locked)
+@@ -6668,6 +6665,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 		if (ret)
+ 			goto out_release_nounlock;
+ 		folio_in_pagecache = true;
++		folio_set_hugetlb_migratable(folio);
+ 	}
+ 
+ 	ptl = huge_pte_lock(h, dst_mm, dst_pte);
+@@ -6716,7 +6714,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 	/* No need to invalidate - it was non-present before */
+ 	update_mmu_cache(dst_vma, dst_addr, dst_pte);
+ 
+-	if (!is_continue)
++	if (!folio_in_pagecache)
+ 		folio_set_hugetlb_migratable(folio);
+ 	if (vm_shared || is_continue)
+ 		folio_unlock(folio);
 
 -- 
 2.56.1
