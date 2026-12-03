@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285377;
-	b=RmWz5krP9T6f/x5kpZp2XAeMpv1wBE5WuP2wb/ATMB1Ir9HmwfC6RO6uo18gnUwn0OKQ
-	 8ueer3Lshj9Eg8C9yTJRQa3iS5MbRLIOdpb8v5OmaeNf2oxmDFF5It9Wxi2hvog3jV1lJ
-	 k4GkEaQhgsuBkk1xYWU7cuQ68Ku6x54vQR080ukLMTzI8RHf6krRrY8kHC4iNBPspP6tk
-	 k6vKvIGWA8tBRyCx1newGryAlP/8X0rq5+4ErnaDE2W7HibBPHtJKpxla5A9RvZcNa4N2
-	 VJH8vYOkT0W6CuR85/5jugJfsHbSg3xvTmAi9MnwYgO9JzI1qNFk8tVjcMWzghxADPw==
+	t=1796286821;
+	b=X8yLzulxZ8fHxfrBMNfr19uq4ku2r7beK7CrgGLnaUGmLTom6jONdU2ldPqurOqQsQM3
+	 giLpuleSIwixpwu7H2JvCKZ93/9isbN2CT5Bo1JHtv0w6w7iX6jmcafyK0AU0m+1wmZEx
+	 fFS5T79i4ai3/OsL7ll0arlUZSAFLGUCQJaH5cpOBTS9kEX3S3JCZEK8IWHCnzGx5nGNR
+	 sRnmnZf5XM4anloRQJNhhkewL6cu6PonhF4kUYbMKUQ1d+LlRP7q8FPAhM2UUphix2PaE
+	 kShDjWHr/gTNpC/79YZ/KlLnL2H3T0y4g91UYV5AN+GQ+VIBr/hGPy9ws36hkLjEZVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286821;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=VClnq00gvnisuwW2xhkczTGC0UA0GzxQdZfyHOmd5kc=;
-	b=jQtmUQUMZOJeAGzWH3d9aZlnJVueVAxZzLk0eUiZ2jihwwga2eWEhVi2xIdIdDgWzJVs
-	 A3MRFTD2OZfmfiuPFSLIcDJTexUhhc6mmumG3/TDHkeOAgokrb7378rSg9bON39x0RDTe
-	 2xU5iE5GDj7DXH1zUtuoAEg363MRiFQOxCh7Yxgp89B0aVgU6tqrWQfP/ptMWvN0EgDZh
-	 fhkYooSB2+YruZzWWhyV/lUcaygJGgdIv94iS6NvIyA9XPhSMj0CP/vCAWcf1qfgH0YvU
-	 oIsUO/10AtBAEWphIouRkYkkVkkF7Dikj14S4n8XQm2ByaQjYNtEnFtcz5gV390BcMg==
+	bh=bSmvB4UteYmp1Og9sTVEjsimkPz76j1nZyCGecbcjhY=;
+	b=Cj4wKzAg766qckLIoAR9l2ILYrDmEEAdVZSHx6w4PMLCVk6tzxKXuI/Yyx0HkIBPL0X1
+	 /sTkF0XrVcKhOYUxqlTPmcS+kZe4WMa0/Q6/x0PuZRv2aq/JaWsbvjpXstm3ForN9+ETx
+	 CekUQGu3c+NVQy6Vl2+RTZqmpZtpM2uRX61DF/HZL2KlTVp2PmpD3Hckj5xP2lZFxoUNV
+	 Q5LsP5VTnZO8DKW8PkD5HqsW72dOkiWE8N9PzX87dLy1Y+DgqYl7Ypp9T3EfX3ihr9INi
+	 ovO98xswMNDAvp2YvzLy7Mb5GpX/W+EYY2XkoopHnkdQX+GZBZY0hLwZbXDcYodlNZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VsgxBJm8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RG5NRfun;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E53FF606A322;
-	Thu,  3 Dec 2026 08:09:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A858B606A322;
+	Thu,  3 Dec 2026 08:33:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VsgxBJm8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 924661F000C1;
-	Thu,  3 Dec 2026 08:09:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RG5NRfun
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 990F51F00893;
+	Thu,  3 Dec 2026 08:33:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796285376;
-	bh=VClnq00gvnisuwW2xhkczTGC0UA0GzxQdZfyHOmd5kc=;
+	s=k20260515; t=1796286821;
+	bh=bSmvB4UteYmp1Og9sTVEjsimkPz76j1nZyCGecbcjhY=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=VsgxBJm8LSmgGuqofPqJQyXhF/Qo/i5Azu7+e25GLqH02UPNc8FSSuxK3GKt65Dyr
-	 yiOYQnU86iEhdUN5emMfDyY9XFRe+dktAcFHVtWlYZSOSry8eULxQz5Z6EUS0BGyP3
-	 vkuFnxY3CJsFgbbgyLClLr2NNtmqF2yPNXpqpcVqgsCSslM44VNj7xDU+EWtmZQ9RN
-	 6iv5twet38aMqjNsrTZWP/gVrLfs+B5OJ1rabdjtVvtquPcoqnjb+DU1O6rMPCyY2a
-	 vGpSJhuSCx5E0z6D9XmitrxePNnA3J9ndDfsgxcQbrX+HtYmqu9CmWxD5zVA9x2bXL
-	 cpkaPdctaYxcg==
-Message-ID: <37c0d76f-7fc4-4244-9fca-bc55d2b5cc88@kernel.org>
-Date: Thu, 3 Dec 2026 09:09:14 +0100
+	b=RG5NRfunO+F4qIG5FKpM3dF3gt3F+pZEVoHsP/5r+MSoMBLZwCYdnD23o0E9lAtjx
+	 Z3wY2Umrt8qkAkLFZc/iCXzlqiGOCN3cxYcfj4q296herhXpLhpEYM3QAQQNgvSQP4
+	 tgjEMA9/wbsrQeXgqzYprvKs4+Tz2KxbMsHs25pgiVa/A5skg/LR0CJSZrdn7OjhBU
+	 vtkNRtxLcgqWlfmo9x1z+Gl0vrxDMTuoeRvh30wBJGf4djp0qadsS6HT4dsQXgjTxt
+	 EzIzbycNiUv7m6IPRZPShJjziKamvDcT5Av9wE7fTlIEUllIdmxub/TG3CKBDyUYul
+	 VXtU4SrNOQvAQ==
+Message-ID: <e983d54f-bb4e-44ad-8aff-eb2c350082a6@kernel.org>
+Date: Thu, 3 Dec 2026 09:33:34 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,45 +52,16 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/21] mm/hugetlb: various fixes (2)
-To: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+Subject: Re: [PATCH] backing-file: enforce write seals and writable mapping in
+ mmap
+To: Dominik Maier <dmnk@google.com>, Miklos Szeredi <miklos@szeredi.hu>,
+ Amir Goldstein <amir73il@gmail.com>, Alexander Viro
+ <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Hongfu Li <lihongfu@kylinos.cn>,
- Andrea Arcangeli <aarcange@redhat.com>,
- Mike Kravetz <mike.kravetz@oracle.com>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie
- <airlied@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Gerd Hoffmann <kraxel@redhat.com>, Mike Rapoport <rppt@kernel.org>,
- Mel Gorman <mel@csn.ul.ie>, Dave McCracken <dave.mccracken@oracle.com>,
- Andy Whitcroft <apw@shadowen.org>, Adam Litke <agl@us.ibm.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
- Lance Yang <lance.yang@linux.dev>, James Houghton <jthoughton@google.com>,
- Yang Shi <shy828301@gmail.com>, Suren Baghdasaryan <surenb@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Wanpeng Li
- <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>,
- Kenneth W Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>,
- Michal Hocko <mhocko@suse.com>, David Rientjes <rientjes@google.com>,
- Joern Engel <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Michal Hocko <mhocko@suse.cz>,
- "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>,
- KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>,
- "Kirill A. Shutemov" <kirill@shutemov.name>,
- Sasha Levin <sasha.levin@oracle.com>, Guillaume Morin
- <guillaume@morinfr.org>, Wanpeng Li <liwp.linux@gmail.com>
-Cc: linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- Andrew Morton <akpm@osdl.org>, linux-doc@vger.kernel.org,
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
+ "Liam R . Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, linux-unionfs@vger.kernel.org,
+ linux-mm@kvack.org, dmnk+artist@google.com
+References: <20261203020416.3569911-1-dmnk@google.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -137,39 +108,18 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
+In-Reply-To: <20261203020416.3569911-1-dmnk@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-> Chris Mason (8):>       mm/hugetlb: fix truncated copy result in UFFDIO_COPY
->       hugetlbfs: fix deadlock between hole punching and memory failure
->       hugetlbfs: recheck the vma range after the lock wait
->       mm/hugetlb: don't zap non-present entries when unmapping a folio
->       mm/hugetlb: unshare PMDs of a split VMA if allocating its lock fails
->       mm/hugetlb_cgroup: track in-use folios per cgroup
->       hugetlbfs: seal SHM_HUGETLB files against growth
->       mm/hugetlb: resolve protnone faults without a uffd bit
-> 
-> David Hildenbrand (Arm) (13):
->       mm/hugetlb: charge the copy made at fork to the parent
->       mm/hugetlb: always mark new page cache folios migratable
->       mm/memfd: mark new hugetlb folios migratable
->       mm/hugetlb: free surplus folios of other nodes on free
->       hugetlbfs: don't zero poisoned pages in a hole punch
->       mm/hugetlb: only check PMD table sharing for PMD-sized folios
->       mm/migrate: check hugetlb PMD sharing in move_pages()
->       mm/hugetlb: don't share page tables of a VMA during mprotect()
->       mm/hugetlb: count migration entries at fork and unmap
->       mm/hugetlb: stop accounting HugetlbPages once PMD tables were shared
->       fs/proc/task_mmu: don't clear VM_SOFTDIRTY on hugetlb VMAs
->       mm/hugetlb: use the VMA lock to stabilize flags for PMD sharing
->       RFC: mm/hugetlb_cgroup: charge faults to mm->owner
+On 12/3/26 03:04, Dominik Maier wrote:
+> do_mmap() and mmap_region() check memfd write seals, FMODE_WRITE, and
+> mapping_map_writable() on the outer file before calling ->mmap(). When
+> backing_file_mmap() switches vma->vm_file onto a backing file,
 
+Ehm, what?
 
-As I was flushing the sashiko issue queue, I got another 12 fairly small (and
-most trivial ... god I had reservation handling though) bugfixes. I don't want
-to send these separately, as it will create a mess. So I'll send v2 where I drop
-the RFC patch and include the other fixes.
+Lorenzo am I daydreaming or is that completely shaky?
 
 -- 
 Cheers,
