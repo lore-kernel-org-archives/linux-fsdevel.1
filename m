@@ -1,84 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298309;
-	b=jPT8zZcnNcStANP2a1bl3dFGagHRFRwvarbB3g2lcBkE08a71S6P3FZd4GHh7xRESpfZ
-	 5HWFULFziUvmoPO3Aq2TCX9nnlX1LJfEGIrvyJvoBH/NJ6oUgq6wyIOqusndcN9w2kHP5
-	 +69TKwRy1cENFHXI/MRJdAxMbnLDxh7vgL3dHKr6neMPmPxTRsHjO0+cELMeXenYrONK3
-	 nIKe9TylIjpS92kI+Og+EsFqcCWBqgT2tZHy5MXwpJocqI5rGFrAwdgwYbpv9G/fVJfLY
-	 sadZV6vUBcli7B40OXqo8g+NzFGpR+izB0msJgO/0tVZ6LG6DdXSSTZtT7AtNsz/hgw==
+	t=1796298317;
+	b=PnWQp2YhE10l6hDoQtm+7QpulXIOlMypf/uTJw/toLGQVUc/iF36l3dWcggEkgT4hiTN
+	 25MEGNJ+ZO1iAFAT4ey6+LBK84Roo61/vpEF/AAbVCXaMEhoX2k1jMtTKpnrPvgn3h31a
+	 VLPE3qQqI9QQvsEctDxc9EPl2C08LQiTJzVwve/EKRJ6svTdjM8JOgSwBG33BfKMBkyLb
+	 9QV9f+cCByMIVbnHQ7HBK3eoLrSWbNZqgYMzZayjcXAExTNqKkSZCvT/4MkZvWRHlzCe3
+	 UyoTHWAnQ52hBTqs9RsuyOv0bxCiaXPZLr1aIc1MJDsC8oBrxwHpTZqP3+YbwAkiBFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298309;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=E01a3bzqi6ZZMNEnKTyhH5d3UjvL067DiZs6+DF4pZ8=;
-	b=h5vs6AHa+AJFTByT3Y/UXnqxuZi59dEWChgWd4BpxOfiBn0TMt3b5x0adzd3anH53kod
-	 aX4N/sBKs4vpH5UkF9sTE9+7QAxdq7mhfWdUkOy/r4QmkK/DxRNYHGi6u/Ga8y/ltO+jv
-	 RWt0tjOREUFc6ze0T90OQLw+JAD0+rTDCtqrh2CYwUE2r/7JtNzBdGDNv63Fzvh52Z+An
-	 K818OakpOPvxn91OsNDC3h7wTBbIdCD1goKcJFtaqjD48Y2dMbf+HwWbVLJNh2CDTnXvv
-	 qOU3kfptClbG9EauwYBkDJ5CPvX89BvW/J/gcNG+11zbYb3lK+bl7++xhK/QTw+Xqhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298317;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=N38+IOUtU53rSQkPL04N2mVDq+msI/K6d6oI3YijaYc=;
+	b=VR8PqWqqzjTG9RlZ++krSl1zVqJIhWtCZWQx/etAgwlVGGbjgR8vPQwfTFVoefGs/cqN
+	 RUZSZa4/gADGftUYNOJOTE1i+ubjzWzrTNVYfu/yQrRTSTzvwPYEyARLIwaykETJUbBPv
+	 P7VT1Cwkemovsod+5YlglrzUhxxeBZkIJlnWvQpb30LRxFLb/NS0O7ZMQA/OFb/IHiwkc
+	 5saWG1ahQAP2MSZ58rjN149sBztq+goq9k7E2Xt3HHWCNApyEOTjPDD92GmHNb4VCcpA5
+	 Uqwx8bEx80xrVKYQwOeTT1KXtZYn3lliERfSRlAHIPHV+K2UOLBA9PUNzMAWhnlwPRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SoqF99So;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N/hOmESd";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E86F8606A338;
-	Thu,  3 Dec 2026 11:45:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E86F8606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6777C606A32C;
+	Thu,  3 Dec 2026 11:45:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SoqF99So
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796298310; x=1827834310;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=E01a3bzqi6ZZMNEnKTyhH5d3UjvL067DiZs6+DF4pZ8=;
-  b=SoqF99SofU/48pvOAp1AWSOvl5Pa5YIa+I8m3vYk3HQl28bh+0iq47DL
-   CxlnI+K4+I1bKyOkXpvrL1xi7n9z0/6ywbWXM2k4rfT13YkblI/lMJ6/1
-   XTG40i17BZs3CowJGHJXMe5F2tGDkYMoWTCPRv1yFwIbcahvPwqQmDJjI
-   O5sj+I9R8XFt2kFfeTpzQ9azVfQcen9VETEdHuHOJ0Us/PefBXpD7KLXC
-   uae1Ssvct7KcFOEsRLfv9QTqJZMedErIrWdnxjIgwFSNl+JW3bxkNaFfq
-   xUCyagq/R3uuUMo8PIkAS243F+k1hgSAz5/ePPaI0DsfbmeBHErBLy193
-   A==;
-X-CSE-ConnectionGUID: W++3Fih6T+uzTUbZhyJSxg==
-X-CSE-MsgGUID: 5eciQpJmTkGb2ChPzvKE5g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5264697"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5264697"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:41:21 -0800
-X-CSE-ConnectionGUID: vL4ahQmaQbOcSXfFJ0J60Q==
-X-CSE-MsgGUID: qSH6JiaaQG6SRkGB93f2GA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13608397"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa005.jf.intel.com with ESMTP; 03 Dec 2026 03:41:17 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZ5BZ-00000001hWx-2slY;
-	Thu, 03 Dec 2026 11:41:13 +0000
-Date: Thu, 3 Dec 2026 19:40:35 +0800
-From: kernel test robot <lkp@intel.com>
-To: Shuai Liu <847807867@qq.com>, linux-ext4@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, tytso@mit.edu, jack@suse.cz,
-	adilger.kernel@dilger.ca, libaokun@linux.alibaba.com,
-	ojaswin@linux.ibm.com, ritesh.list@gmail.com, yi.zhang@huawei.com,
-	djwong@kernel.org, zhaimingbing@cmss.chinamobile.com,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com,
-	Shuai Liu <847807867@qq.com>
-Subject: Re: [PATCH v3] ext4: fix NULL s_encoding after runtime tune_sb
- enables casefold
-Message-ID: <20261203190908.N2uDMQlX-lkp@intel.com>
-References: <tencent_F27193C546272ADCA5A46D593AE4139ABE09@qq.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/hOmESd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20E211F00896;
+	Thu,  3 Dec 2026 11:45:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796298317;
+	bh=N38+IOUtU53rSQkPL04N2mVDq+msI/K6d6oI3YijaYc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=N/hOmESdQioDYQQD+XS9Hx+tZ88s8LTORa4lAMaYmKUBt/dAFsX1buIQoCAy1YtiG
+	 YHLYjY6ESCOiGNKF0G8JY9yEjIyUc0/hhdVGA4OYpi12d3x2RZLChrvr0QOOAwwJMf
+	 X9s7Wm+Cu7sYVGkcPxjNiRZhP8gpMOxU/xwZeM+VRWmVHxNZSiB7uFdrnIDoNBlBH5
+	 xrF0Ue2qdEhMsJzUl4AOpx8KshNR4ejDfHVV8LsMTFAp/ZpYN9RQio7R1rwjlLFato
+	 OoEfyApAvCi/xG0y1LQ5Q//auNh/FYQFK6olyyT6YD+43cRMuDTCDMeXJfX6SGHryP
+	 RllSFV0Uqwt2A==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Thu, 03 Dec 2026 12:37:53 +0100
+Subject: [PATCH v2 30/35] mm/hugetlb: unshare PMDs of a split VMA if
+ allocating its lock fails
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -88,240 +53,216 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <tencent_F27193C546272ADCA5A46D593AE4139ABE09@qq.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-hugetlb_fixes_2-v2-30-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+To: Muchun Song <muchun.song@linux.dev>, 
+ Oscar Salvador <osalvador@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, 
+ Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
+ Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Andy Whitcroft <apw@canonical.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
+ Christian Brauner <brauner@kernel.org>, 
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
+ stable@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6125; i=david@kernel.org;
+ h=from:subject:message-id; bh=eApEWLAZ1zdY6mEEFEZVs1AksN/fgAmg0CmZ+Z/enrc=;
+ b=kA0DAAgWx+nLGEVVu3kByyZiAGsRVH2iZa1B5A1DSN2z19TWWufHK4IJlZ+BK3KAUDrpWTOUU
+ Ih1BAAWCAAdFiEEUlPfMOnprn17Rg4Dx+nLGEVVu3kFAmsRVH0ACgkQx+nLGEVVu3mJEAEAu+h0
+ QJ1u/eqE/KKsrbrAjd+R5yWi/2yJIa+2yCqq3UcBAIXhlSwSnzGiMCQ0292J8XEuZNkdlqPo4bj
+ O4rHUUWAC
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-Hi Shuai,
+From: Chris Mason <mason@kernel.org>
 
-kernel test robot noticed the following build errors:
+If we split a VMA that has shared PMD page tables mapped, and allocating
+the hugetlb VMA lock for the new VMA fails, a fault in the new VMA can
+race with a hole punch and access page tables that were already freed.
 
-[auto build test ERROR on tytso-ext4/dev]
-[also build test ERROR on linus/master v7.4-rc5 next-20261202]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+__split_vma() calls hugetlb_vm_op_open() for the new VMA, which
+allocates its hugetlb VMA lock in hugetlb_vma_lock_alloc(). If that
+allocation fails, the new VMA is left without a lock.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Shuai-Liu/ext4-fix-NULL-s_encoding-after-runtime-tune_sb-enables-casefold/20261203-093038
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/tytso/ext4.git dev
-patch link:    https://lore.kernel.org/r/tencent_F27193C546272ADCA5A46D593AE4139ABE09%40qq.com
-patch subject: [PATCH v3] ext4: fix NULL s_encoding after runtime tune_sb enables casefold
-config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261203/20261203190908.N2uDMQlX-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203190908.N2uDMQlX-lkp@intel.com/reproduce)
+A VMA that has shared PMD page tables needs the hugetlb VMA lock, since
+the lock synchronizes huge_pmd_unshare() with concurrent page table
+walks, including faults.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203190908.N2uDMQlX-lkp@intel.com/
+want_pmd_share() and page_table_shareable() prevent new sharing without
+the lock, but a split leaves previously shared page tables in place for
+the new VMA, and hugetlb_vm_op_open() can't currently return an error if
+the allocation fails.
 
-All errors (new ones prefixed by >>):
+This can, for example, happen for an OOM victim. Then, nothing prevents
+a hole punch from unsharing the page table of the new VMA while a fault
+in the new VMA is still using it, and the last other sharer from freeing
+it:
 
-   In file included from <command-line>:
-   fs/ext4/ioctl.c: In function 'ext4_ioctl_set_tune_sb':
->> fs/ext4/ioctl.c:1566:47: error: 'struct super_block' has no member named 's_encoding'
-    1566 |         if (enabling_casefold && !READ_ONCE(sb->s_encoding)) {
-         |                                               ^~
-   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
-     682 |                 if (!(condition))                                       \
-         |                       ^~~~~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |         ^~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |                            ^~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:49:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
-      49 |         compiletime_assert_rwonce_type(x);                              \
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   fs/ext4/ioctl.c:1566:35: note: in expansion of macro 'READ_ONCE'
-    1566 |         if (enabling_casefold && !READ_ONCE(sb->s_encoding)) {
-         |                                   ^~~~~~~~~
->> fs/ext4/ioctl.c:1566:47: error: 'struct super_block' has no member named 's_encoding'
-    1566 |         if (enabling_casefold && !READ_ONCE(sb->s_encoding)) {
-         |                                               ^~
-   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
-     682 |                 if (!(condition))                                       \
-         |                       ^~~~~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |         ^~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |                            ^~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:49:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
-      49 |         compiletime_assert_rwonce_type(x);                              \
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   fs/ext4/ioctl.c:1566:35: note: in expansion of macro 'READ_ONCE'
-    1566 |         if (enabling_casefold && !READ_ONCE(sb->s_encoding)) {
-         |                                   ^~~~~~~~~
->> fs/ext4/ioctl.c:1566:47: error: 'struct super_block' has no member named 's_encoding'
-    1566 |         if (enabling_casefold && !READ_ONCE(sb->s_encoding)) {
-         |                                               ^~
-   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
-     682 |                 if (!(condition))                                       \
-         |                       ^~~~~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |         ^~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |                            ^~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:49:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
-      49 |         compiletime_assert_rwonce_type(x);                              \
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   fs/ext4/ioctl.c:1566:35: note: in expansion of macro 'READ_ONCE'
-    1566 |         if (enabling_casefold && !READ_ONCE(sb->s_encoding)) {
-         |                                   ^~~~~~~~~
->> fs/ext4/ioctl.c:1566:47: error: 'struct super_block' has no member named 's_encoding'
-    1566 |         if (enabling_casefold && !READ_ONCE(sb->s_encoding)) {
-         |                                               ^~
-   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
-     682 |                 if (!(condition))                                       \
-         |                       ^~~~~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |         ^~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:28: note: in expansion of macro '__native_word'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |                            ^~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:49:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
-      49 |         compiletime_assert_rwonce_type(x);                              \
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   fs/ext4/ioctl.c:1566:35: note: in expansion of macro 'READ_ONCE'
-    1566 |         if (enabling_casefold && !READ_ONCE(sb->s_encoding)) {
-         |                                   ^~~~~~~~~
->> fs/ext4/ioctl.c:1566:47: error: 'struct super_block' has no member named 's_encoding'
-    1566 |         if (enabling_casefold && !READ_ONCE(sb->s_encoding)) {
-         |                                               ^~
-   include/linux/compiler_types.h:682:23: note: in definition of macro '__compiletime_assert'
-     682 |                 if (!(condition))                                       \
-         |                       ^~~~~~~~~
-   include/linux/compiler_types.h:702:9: note: in expansion of macro '_compiletime_assert'
-     702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
-         |         ^~~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:36:9: note: in expansion of macro 'compiletime_assert'
-      36 |         compiletime_assert(__native_word(t) || sizeof(t) == sizeof(long long),  \
-         |         ^~~~~~~~~~~~~~~~~~
-   include/asm-generic/rwonce.h:49:9: note: in expansion of macro 'compiletime_assert_rwonce_type'
-      49 |         compiletime_assert_rwonce_type(x);                              \
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   fs/ext4/ioctl.c:1566:35: note: in expansion of macro 'READ_ONCE'
-    1566 |         if (enabling_casefold && !READ_ONCE(sb->s_encoding)) {
-         |                                   ^~~~~~~~~
->> fs/ext4/ioctl.c:1566:47: error: 'struct super_block' has no member named 's_encoding'
-    1566 |         if (enabling_casefold && !READ_ONCE(sb->s_encoding)) {
-         |                                               ^~
-   include/linux/compiler_types.h:635:53: note: in definition of macro '__unqual_scalar_typeof'
-     635 | #define __unqual_scalar_typeof(x) __typeof_unqual__(x)
-         |                                                     ^
-   include/asm-generic/rwonce.h:50:9: note: in expansion of macro '__READ_ONCE'
-      50 |         __READ_ONCE(x);                                                 \
-         |         ^~~~~~~~~~~
-   fs/ext4/ioctl.c:1566:35: note: in expansion of macro 'READ_ONCE'
-    1566 |         if (enabling_casefold && !READ_ONCE(sb->s_encoding)) {
-         |                                   ^~~~~~~~~
-   In file included from ./arch/x86/include/generated/asm/rwonce.h:1,
-                    from include/linux/compiler.h:394,
-                    from include/linux/export.h:5,
-                    from include/linux/linkage.h:7,
-                    from arch/x86/include/asm/cache.h:5,
-                    from include/vdso/cache.h:5,
-                    from include/linux/cache.h:6,
-                    from include/linux/time.h:5,
-                    from include/linux/stat.h:19,
-                    from include/linux/fs_dirent.h:5,
-                    from include/linux/fs/super_types.h:5,
-                    from include/linux/fs/super.h:5,
-                    from include/linux/fs.h:5,
-                    from fs/ext4/ioctl.c:11:
->> fs/ext4/ioctl.c:1566:47: error: 'struct super_block' has no member named 's_encoding'
-    1566 |         if (enabling_casefold && !READ_ONCE(sb->s_encoding)) {
-         |                                               ^~
-   include/asm-generic/rwonce.h:44:73: note: in definition of macro '__READ_ONCE'
-      44 | #define __READ_ONCE(x)  (*(const volatile __unqual_scalar_typeof(x) *)&(x))
-         |                                                                         ^
-   fs/ext4/ioctl.c:1566:35: note: in expansion of macro 'READ_ONCE'
-    1566 |         if (enabling_casefold && !READ_ONCE(sb->s_encoding)) {
-         |                                   ^~~~~~~~~
+    fault in the new VMA             hole punch, then munmap()
+    ====================             =========================
+    hugetlb_vma_lock_read()
+      no lock, does nothing
+    huge_pte_alloc()
+      pointer into shared table
+    folio_zero_user()
+                                     hugetlb_vma_trylock_write()
+                                       no lock, returns 1
+                                     huge_pmd_unshare(new VMA)
+                                       pud_clear()
+                                     last sharer frees the table
+    huge_pte_lock()
+    set_huge_pte_at()
 
+Let's fix it by unsharing the PMD page tables of a new VMA that has no
+lock. Also, exit hugetlb_split() early if the original VMA has no lock,
+as it cannot have shared PMD page tables then.
 
-vim +1566 fs/ext4/ioctl.c
+This has low urgency, as it requires allocating the hugetlb VMA lock to
+fail during a split, which is practically only possible for OOM victims,
+and a race with a hole punch.
 
-  1536	
-  1537	static int ext4_ioctl_set_tune_sb(struct file *filp,
-  1538					  struct ext4_tune_sb_params __user *in)
-  1539	{
-  1540		struct ext4_tune_sb_params params;
-  1541		struct super_block *sb = file_inode(filp)->i_sb;
-  1542		struct ext4_sb_info *sbi = EXT4_SB(sb);
-  1543		int ret;
-  1544		bool enabling_casefold;
-  1545	
-  1546		if (!capable(CAP_SYS_ADMIN))
-  1547			return -EPERM;
-  1548	
-  1549		if (copy_from_user(&params, in, sizeof(params)))
-  1550			return -EFAULT;
-  1551	
-  1552		ret = ext4_validate_tune_sb_params(sb, &params);
-  1553		if (ret)
-  1554			return ret;
-  1555	
-  1556		enabling_casefold = (params.set_flags & EXT4_TUNE_FL_EDIT_FEATURES) &&
-  1557			(params.set_feature_incompat_mask &
-  1558			 EXT4_FEATURE_INCOMPAT_CASEFOLD) &&
-  1559			!ext4_has_feature_casefold(sb);
-  1560	
-  1561		ret = mnt_want_write_file(filp);
-  1562		if (ret)
-  1563			return ret;
-  1564	
-  1565		/* A failed utf8_load() after commit leaves an unmountable fs. */
-> 1566		if (enabling_casefold && !READ_ONCE(sb->s_encoding)) {
-  1567			ret = ext4_encoding_probe(sb, params.encoding);
-  1568			if (ret) {
-  1569				mnt_drop_write_file(filp);
-  1570				return ret;
-  1571			}
-  1572		}
-  1573	
-  1574		ret = ext4_update_superblocks_fn(sb, ext4_sb_setparams, &params);
-  1575	
-  1576		/* Serialise concurrent callers: only one unicode_map may load. */
-  1577		if (ret == 0 && enabling_casefold) {
-  1578			static DEFINE_MUTEX(casefold_enable_lock);
-  1579	
-  1580			mutex_lock(&casefold_enable_lock);
-  1581			ret = ext4_encoding_init(sb, sbi->s_es);
-  1582			mutex_unlock(&casefold_enable_lock);
-  1583			if (ret)
-  1584				ext4_msg(sb, KERN_ERR,
-  1585					 "runtime tune_sb: encoding_init failed (%d)",
-  1586					 ret);
-  1587		}
-  1588	
-  1589		mnt_drop_write_file(filp);
-  1590	
-  1591		if (params.set_flags & EXT4_TUNE_FL_DEF_HASH_ALG)
-  1592			sbi->s_def_hash_version = params.def_hash_alg;
-  1593	
-  1594		return ret;
-  1595	}
-  1596	
+Fixes: 131a79b474e9 ("hugetlb: fix vma lock handling during split vma and range unmapping")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: return early if the original VMA has no lock, adjust comment
+  and description ]
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+---
+ include/linux/hugetlb.h           |  6 ++++--
+ mm/hugetlb.c                      | 17 ++++++++++++++++-
+ mm/vma.c                          |  2 +-
+ tools/testing/vma/include/stubs.h |  3 ++-
+ 4 files changed, 23 insertions(+), 5 deletions(-)
+
+diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
+index 49dad5ae57512..aea18895e1459 100644
+--- a/include/linux/hugetlb.h
++++ b/include/linux/hugetlb.h
+@@ -274,7 +274,8 @@ long hugetlb_change_protection(struct vm_area_struct *vma,
+ 		unsigned long cp_flags);
+ void hugetlb_unshare_all_pmds(struct vm_area_struct *vma);
+ void fixup_hugetlb_reservations(struct vm_area_struct *vma);
+-void hugetlb_split(struct vm_area_struct *vma, unsigned long addr);
++void hugetlb_split(struct vm_area_struct *vma, struct vm_area_struct *new,
++		unsigned long addr);
+ 
+ unsigned int arch_hugetlb_cma_order(void);
+ 
+@@ -457,7 +458,8 @@ static inline void fixup_hugetlb_reservations(struct vm_area_struct *vma)
+ {
+ }
+ 
+-static inline void hugetlb_split(struct vm_area_struct *vma, unsigned long addr) {}
++static inline void hugetlb_split(struct vm_area_struct *vma,
++		struct vm_area_struct *new, unsigned long addr) {}
+ 
+ #endif /* !CONFIG_HUGETLB_PAGE */
+ 
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index e529994ee9f73..1c7259d80615e 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -4909,7 +4909,8 @@ static int hugetlb_vm_op_split(struct vm_area_struct *vma, unsigned long addr)
+ 	return 0;
+ }
+ 
+-void hugetlb_split(struct vm_area_struct *vma, unsigned long addr)
++void hugetlb_split(struct vm_area_struct *vma, struct vm_area_struct *new,
++		unsigned long addr)
+ {
+ 	/*
+ 	 * PMD sharing is only possible for PUD_SIZE-aligned address ranges
+@@ -4920,8 +4921,13 @@ void hugetlb_split(struct vm_area_struct *vma, unsigned long addr)
+ 	 * walks (except hardware and gup_fast()).
+ 	 */
+ 	vma_assert_write_locked(vma);
++	vma_assert_write_locked(new);
+ 	i_mmap_assert_write_locked(vma->vm_file->f_mapping);
+ 
++	/* Shared PMDs require a hugetlb VMA lock. */
++	if (!__vma_shareable_lock(vma))
++		return;
++
+ 	if (addr & ~PUD_MASK) {
+ 		unsigned long floor = addr & PUD_MASK;
+ 		unsigned long ceil = floor + PUD_SIZE;
+@@ -4940,6 +4946,15 @@ void hugetlb_split(struct vm_area_struct *vma, unsigned long addr)
+ 			hugetlb_unshare_pmds(vma, floor, ceil, /* take_locks = */ false);
+ 		}
+ 	}
++
++	/*
++	 * If we failed to allocate the hugetlb VMA lock, unshare everything
++	 * that the new VMA covers.
++	 */
++	if (!__vma_shareable_lock(new))
++		hugetlb_unshare_pmds(new, ALIGN(new->vm_start, PUD_SIZE),
++				     ALIGN_DOWN(new->vm_end, PUD_SIZE),
++				     /* take_locks = */ false);
+ }
+ 
+ static unsigned long hugetlb_vm_op_pagesize(struct vm_area_struct *vma)
+diff --git a/mm/vma.c b/mm/vma.c
+index c82e9306b11ac..183bfb8ba4703 100644
+--- a/mm/vma.c
++++ b/mm/vma.c
+@@ -590,7 +590,7 @@ __split_vma(struct vma_iterator *vmi, struct vm_area_struct *vma,
+ 	 */
+ 	vma_adjust_trans_huge(vma, vma->vm_start, addr, NULL);
+ 	if (vma_is_hugetlb(vma))
+-		hugetlb_split(vma, addr);
++		hugetlb_split(vma, new, addr);
+ 
+ 	if (new_below) {
+ 		vma->vm_start = addr;
+diff --git a/tools/testing/vma/include/stubs.h b/tools/testing/vma/include/stubs.h
+index 9f5b8e996abf6..6ddecf587d9be 100644
+--- a/tools/testing/vma/include/stubs.h
++++ b/tools/testing/vma/include/stubs.h
+@@ -466,7 +466,8 @@ static inline void vma_adjust_trans_huge(struct vm_area_struct *vma,
+ {
+ }
+ 
+-static inline void hugetlb_split(struct vm_area_struct *, unsigned long) {}
++static inline void hugetlb_split(struct vm_area_struct *,
++		struct vm_area_struct *, unsigned long) {}
+ 
+ static inline bool vma_supports_mlock(const struct vm_area_struct *vma)
+ {
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.56.1
+
