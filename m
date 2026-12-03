@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298361;
-	b=HHlPc8zfPUB6eTkzoerTzYTY6+3W67p48/pimhgt638mNC1B85rXJN+3Tbe5jefg2hig
-	 CkDSp7rMPEBByokvgOj3+mEAso6jToxkNCsbE0p8Sg4kDbN84gVEEOhFQhZ0Bs0Tq6ilR
-	 lHKLG5wLmQahvquf/bdbsJ2451DKODhbmljYDmsb1KGap1EdB3hHyi7EoOX5j91FdwcXN
-	 +G2QO1ycX1EddZyPr9gu1Ns9qhfBwCh7iVgM51qW0GjCNOzpmlLqSko3W40EIqisuqTcS
-	 h7uBLVbDSCAlPXeDHGeX0St+ydp4Qy7MNaP/VhyHa2aMyxgos+IGn8glRepDitAnaNw==
+	t=1796298375;
+	b=s6Ajxbooqw5CACwDVbGbo/0VjBNIz7wkjuZsgawRuvxvbZ+FmOHNaSI+jZZus99h5vXo
+	 gODKf1zNpZvhLXJjXoUnz911/yzmSIZW4RX5GOKu2oUHeuGepWwpyK2pDhD6HdbJ4+lrL
+	 Gr0N5KbfXU+ypbdOt0B9WOHfMr6fU9iQUba1fXyuj8YzwtcZOvqE2MWdaCRuLDIeuJnx/
+	 KF77BuHbuIlxAwx4dJUbuXHjHKNZ/N2rZAqb//+dm32mhUktz1wl8BvhHZhMXq8YpNJ1T
+	 v+lcxBJvCG9CMC+uf4IKDs6MLM2/SSmoLz2J9Oy2id2F+Woc/EFHh/LwAMagL+zEcVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298375;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=5VCUoSbgLKX1E7QSrxwayyukwzrMmMytcfQ4SzkcMTs=;
-	b=CObv+55/JUj8vRj8RZy8PbJTO0QmFWPSOVItDb6++4heo8bqjBd0JmoGfID9a1Y5trRw
-	 7Hmz8pa3XpHJ7XDMKRoZ1ub3BwzI/po8LonEjdG9eeGPIZX57JPa+KpbctsxScXa1EbtC
-	 dkvAGIj3+gPrGI0wy8f0ZVghX9ukjyB+Zk2kXT6VA5FsbURZcX+j6LibEEKnrNQRRG4oh
-	 U735cUuw6BIW2QK1gpBb6EXPKu2IJgBqssOeS5SDb/AVao8pkB2yfWzjRYfRgClPU4etX
-	 38WXSwle0Ga2oAuw4Xk3kTLruNq/dp1DOY8h+p8+1ozcVmlb8gBirRexP4A1XcAWXPg==
+	bh=4w0xO4Z/InCWWvWYCWWl9EHQBBfUGuUsxxCYFKtAE0M=;
+	b=g27wIASVHKlP0tYGR3Mgd7evwTcjtYKfxI++Gm+2ztpO4WBm/4879ULnkVBoSAxZ/0hw
+	 v4lC1Te6PIdy1OmjzGyhIAMikT0PTTcXjgMf5GgaRLAkjs/POsK7NoQs5z3OrFrLti9qt
+	 8KB6swRpRnq++OEebvVTN2cpoaeBTrh2glU3r/n5pwXBEwUPVR1l034yvltYIBmhkV2XT
+	 uWRGpMYNUS7gmWSfYmRSL8ex37l/hT5xaSrN3OBDBx9sGIewyw8l3CQseQqB2CFcZUvcZ
+	 riwfNptdRLDF3S2vVrf/MaI7R+dKxeru0oHEuH1D+0C2rEEi8Cfbbqjhw3rSsvsXY7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnPVBU0M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFVauC0H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 772D8606A322;
-	Thu,  3 Dec 2026 11:46:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2395F606A322;
+	Thu,  3 Dec 2026 11:46:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnPVBU0M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D438A1F00893;
-	Thu,  3 Dec 2026 11:45:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFVauC0H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 940871F000C1;
+	Thu,  3 Dec 2026 11:46:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796298361;
-	bh=5VCUoSbgLKX1E7QSrxwayyukwzrMmMytcfQ4SzkcMTs=;
+	s=k20260515; t=1796298374;
+	bh=4w0xO4Z/InCWWvWYCWWl9EHQBBfUGuUsxxCYFKtAE0M=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=GnPVBU0MI318udT5vcxV1XJ8VgV7DoDXWkNCC/K+emWvBbkYIxe7KKWyaZvTZGYFj
-	 T/AGV7B0MK09Vsaz4pYrbf0Hfnc5NDp6xZMeXJ4oanRwtFIf8wZagrRapDPwvROCm7
-	 YMRRySGQ2yvP/MjZe5RYmVTiKMgadZoZe71yw1v2EnofBnP4yF5zOkChv4LzllUs60
-	 vJUzxnc7y7eQs3CCGvjaRCbKUVKaiQoCDWhbACKOBgJ/x1SLaeh0CEySPfrjQdRAQR
-	 UD9pZbQh7GdrqjXbuhwECFie1me50pqGb3IZ2tF5uA8jxbCdD9RX/OBlJCR21B+/NO
-	 K4auWzmQ471Zg==
+	b=ZFVauC0HU23mz87lzF5ViH3ynG4gkjSY/+sgc7uaRcS5XQ3pxTTWZeMPXsdOGM5Hq
+	 5EvqQMA/6RmxOfkRd2nkF+jVWvJj17D1/VjcAaJGQIYySBJgqH30/ZECHacZQHP2ep
+	 +pgZpaDRNyrA9QYu2PALev7sj9hEKusTvF7y1nadfYqnZ9FzKngQwlxd0VIz6NA0Lr
+	 VRy/xsMQp4AV5hbMc5+NON9+DMroHjRqTgpJMUjFMiLPEoiD+sI1ukXRnbhZWmGwbE
+	 TvnbwI0g3G/LQ9GQAiYecoSO+PsqMflknu06L+Kokpl6BnNLjJUDBjGL3Hg3V1dVZb
+	 gXuLyHfwrhiOw==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:56 +0100
-Subject: [PATCH v2 33/35] mm/hugetlb_cgroup: track in-use folios per cgroup
+Date: Thu, 03 Dec 2026 12:37:57 +0100
+Subject: [PATCH v2 34/35] mm/hugetlb_cgroup: charge faults to mm->owner
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-33-9bbeabb555d2@kernel.org>
+Message-Id: <20261203-hugetlb_fixes_2-v2-34-9bbeabb555d2@kernel.org>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -97,214 +97,216 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
  "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7023; i=david@kernel.org;
- h=from:subject:message-id; bh=+HyBSH4G9pi9TuO472K9O4sHV5hUvQnSztHf6bReKQk=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ2pv5RrNaY5lkp0qdv2C+G2zfae/FE/a+qx52TrJ4
- 1e+B63j7yhlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAiDiIM/wNjpzh5/DlR0Bb/
- THuDeOneTUqVW76FGxwKfJ+b2vCYh4WRoefQwfM9dw4yPa6dtOTImccVay731Qjs95E4Jxr4fEI
- jAwsA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7955; i=david@kernel.org;
+ h=from:subject:message-id; bh=xJtS4rvqOqIhGUz8vwE7wfkeI0GkqHmqjtagXmR04FQ=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ2p93k1jDzrRLMj7douM+twXN+9LiLDy3w5v/82cs
+ CfKaMaLjlIWBjEOBlkxRZag4PsGL1+uq61242OGmcPKBDKEgYtTACZytYWRYfk/+ayd7R4WO00N
+ eT08RJaeVy5z9rp1cuaj+oDI7ZFiSYwMH5y3hcqX/XGziA7Muy8szjXfNGalA5fCsvJ3eWFN+jE
+ MAA==
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-From: Chris Mason <mason@kernel.org>
+We can bypass hugetlb cgroup limits when a kernel thread faults in
+hugetlb pages for a user process: __hugetlb_cgroup_charge_cgroup()
+charges the hugetlb cgroup of current, and kernel threads usually live
+in the root cgroup, which has no limit.
 
-When offlining a hugetlb cgroup, hugetlb_cgroup_css_offline() walks the
-list of all in-use hugetlb folios of each hstate with hugetlb_lock held
-and interrupts disabled, to reparent the folios charged to the dying
-cgroup. With many in-use hugetlb folios, that can keep interrupts
-disabled for a long time on every hugetlb cgroup removal, even for
-cgroups that never charged any hugetlb folios.
+For example, a KVM's async page fault repeats a fault of a vCPU that
+just failed at the limit in a kworker, which then charges the root
+cgroup:
 
-Let's fix it by keeping in-use folios that are charged to a hugetlb
-cgroup on per-cgroup lists, so offlining only has to walk the folios of
-the dying cgroup.
+    vCPU thread                     kworker
+    ===========                     =======
+    __kvm_mmu_faultin_pfn()
+      hva_to_pfn(), FOLL_NOWAIT
+        hugetlb_alloc_folio()
+          charge fails
+        KVM_PFN_ERR_NEEDS_IO
+      kvm_setup_async_pf()
+                                    async_pf_execute()
+                                      get_user_pages_remote()
+                                        hugetlb_alloc_folio()
+                                          charges the root
 
-Process in batches to not keep interrupts disabled for too long when a
-single cgroup has many folios. Use batches of 32, like reclaim does with
-SWAP_CLUSTER_MAX.
+Let's fix it by charging the hugetlb cgroup of mm->owner whenever we
+allocate or reserve for an mm, like memcg does. If we don't allocate for
+a specific mm, we use current->mm, again like memcg. Unlike memcg, which
+falls back to the root cgroup, we fail the charge if the mm has no owner
+(anymore), as we would otherwise bypass the limits again. As mm->owner
+depends on CONFIG_MEMCG, nothing changes without it.
 
-This has low urgency, as it only matters with a lot of hugetlb folios;
-let's not CC stable.
+This changes the charged hugetlb cgroup in these scenarios:
 
-Fixes: da1def55919f ("hugetlb/cgroup: add support for cgroup removal")
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: add lock checks, add HUGETLB_CGROUP_OFFLINE_BATCH, simplify
-  comments and description ]
+ (1) Kernel threads that fault on a user mm, such as KVM async page
+     faults, kvm_xen_set_evtchn() in the irqfd work item and
+     iommu_sva_handle_mm(), now charge the cgroup of mm->owner instead
+     of the root cgroup.
+ (2) vhost kthread workers, which join the cgroups of the task that
+     created them, now charge the cgroup of mm->owner.
+ (3) With cgroup v1, threads of a process that are in different hugetlb
+     cgroups now all charge the cgroup of mm->owner.
+ (4) Processes that fault on the mm of another process, such as a
+     userfaultfd monitor (UFFDIO_COPY) or remote GUP through ptrace,
+     /proc/pid/mem or process_vm_writev(), now charge the cgroup of the
+     target's mm->owner instead of their own cgroup.
+
+... which should just be the right thing to do.
+
+This has low urgency, as it only affects hugetlb cgroup limits. Let's
+not CC stable, as this might not be particularly easy to backport.
+
+Fixes: 6d76dcf40405 ("hugetlb/cgroup: add charge/uncharge routines for hugetlb cgroup")
+Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- include/linux/hugetlb_cgroup.h | 20 ++++++++++++++++++++
- mm/hugetlb.c                   |  4 ++--
- mm/hugetlb_cgroup.c            | 34 ++++++++++++++++------------------
- 3 files changed, 38 insertions(+), 20 deletions(-)
+ include/linux/hugetlb_cgroup.h | 10 +++++-----
+ mm/hugetlb.c                   | 12 +++++++-----
+ mm/hugetlb_cgroup.c            | 32 +++++++++++++++++++++++++-------
+ 3 files changed, 37 insertions(+), 17 deletions(-)
 
 diff --git a/include/linux/hugetlb_cgroup.h b/include/linux/hugetlb_cgroup.h
-index b4e0958eabf3b..1c437eb2e1c30 100644
+index 1c437eb2e1c30..97208bb9d9639 100644
 --- a/include/linux/hugetlb_cgroup.h
 +++ b/include/linux/hugetlb_cgroup.h
-@@ -54,6 +54,9 @@ struct hugetlb_cgroup {
- 	/* Handle for "hugetlb.events.local" */
- 	struct cgroup_file events_local_file[HUGE_MAX_HSTATE];
- 
-+	/* In-use folios whose usage is charged here, under hugetlb_lock. */
-+	struct list_head activelist[HUGE_MAX_HSTATE];
-+
- 	struct hugetlb_cgroup_per_node *nodeinfo[];
- };
- 
-@@ -100,6 +103,17 @@ static inline void set_hugetlb_cgroup_rsvd(struct folio *folio,
- 	__set_hugetlb_cgroup(folio, h_cg, true);
+@@ -139,9 +139,9 @@ static inline void resv_map_put_hugetlb_cgroup_uncharge_info(
  }
  
-+static inline struct list_head *hugetlb_folio_activelist(struct folio *folio)
-+{
-+	struct hugetlb_cgroup *h_cg = hugetlb_cgroup_from_folio(folio);
-+	struct hstate *h = folio_hstate(folio);
-+
-+	lockdep_assert_held(&hugetlb_lock);
-+	if (!h_cg)
-+		return &h->hugepage_activelist;
-+	return &h_cg->activelist[hstate_index(h)];
-+}
-+
- static inline bool hugetlb_cgroup_disabled(void)
- {
- 	return !cgroup_subsys_enabled(hugetlb_cgrp_subsys);
-@@ -185,6 +199,12 @@ static inline void set_hugetlb_cgroup_rsvd(struct folio *folio,
- {
+ extern int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+-					struct hugetlb_cgroup **ptr);
++		struct mm_struct *mm, struct hugetlb_cgroup **ptr);
+ extern int hugetlb_cgroup_charge_cgroup_rsvd(int idx, unsigned long nr_pages,
+-					     struct hugetlb_cgroup **ptr);
++		struct mm_struct *mm, struct hugetlb_cgroup **ptr);
+ extern void hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
+ 					 struct hugetlb_cgroup *h_cg,
+ 					 struct folio *folio);
+@@ -225,14 +225,14 @@ static inline void resv_map_put_hugetlb_cgroup_uncharge_info(
  }
  
-+static inline struct list_head *hugetlb_folio_activelist(struct folio *folio)
-+{
-+	lockdep_assert_held(&hugetlb_lock);
-+	return &folio_hstate(folio)->hugepage_activelist;
-+}
-+
- static inline bool hugetlb_cgroup_disabled(void)
+ static inline int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+-					       struct hugetlb_cgroup **ptr)
++		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
  {
- 	return true;
+ 	return 0;
+ }
+ 
+ static inline int hugetlb_cgroup_charge_cgroup_rsvd(int idx,
+-						    unsigned long nr_pages,
+-						    struct hugetlb_cgroup **ptr)
++		unsigned long nr_pages, struct mm_struct *mm,
++		struct hugetlb_cgroup **ptr)
+ {
+ 	return 0;
+ }
 diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 9c85fc5790f3a..1b12277cd3f0a 100644
+index 1b12277cd3f0a..92f27dd6c4604 100644
 --- a/mm/hugetlb.c
 +++ b/mm/hugetlb.c
-@@ -7647,7 +7647,7 @@ void folio_putback_hugetlb(struct folio *folio)
- {
+@@ -2312,7 +2312,7 @@ struct folio *alloc_hugetlb_folio_reserve(struct hstate *h, int preferred_nid,
+ 	int idx = hstate_index(h);
+ 	int ret;
+ 
+-	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, &h_cg))
++	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, NULL, &h_cg))
+ 		return NULL;
+ 
  	spin_lock_irq(&hugetlb_lock);
- 	folio_set_hugetlb_migratable(folio);
--	list_move_tail(&folio->lru, &(folio_hstate(folio))->hugepage_activelist);
-+	list_move_tail(&folio->lru, hugetlb_folio_activelist(folio));
- 	spin_unlock_irq(&hugetlb_lock);
- 	folio_put(folio);
- }
-@@ -7723,7 +7723,7 @@ void move_hugetlb_state(struct folio *old_folio, struct folio *new_folio,
- 	 */
- 	spin_lock_irq(&hugetlb_lock);
- 	folio_set_hugetlb_migratable(new_folio);
--	list_move_tail(&new_folio->lru, &(folio_hstate(new_folio))->hugepage_activelist);
-+	list_move_tail(&new_folio->lru, hugetlb_folio_activelist(new_folio));
- 	spin_unlock_irq(&hugetlb_lock);
- }
+@@ -3010,7 +3010,8 @@ void wait_for_freed_hugetlb_folios(void)
+  * hugetlb_alloc_folio - Allocate a hugetlb folio.
+  * @h: Hugetlb state control block.
+  * @mpoli: Interpreted memory policy to use for allocation.
+- * @mm: Memory descriptor of the allocation target.
++ * @mm: Memory descriptor of the allocation target. With CONFIG_MEMCG, the
++ *      hugetlb cgroup of the owner of @mm is charged.
+  * @alloc_flags: Flags controlling the allocation behavior.
+  *
+  * Allocates a hugetlb folio and handles cgroup charging and global hstate
+@@ -3036,10 +3037,10 @@ struct folio *hugetlb_alloc_folio(struct hstate *h,
+ 	int ret;
+ 
+ 	if (charge_hugetlb_cgroup_rsvd &&
+-	    hugetlb_cgroup_charge_cgroup_rsvd(idx, nr_pages, &h_cg_rsvd))
++	    hugetlb_cgroup_charge_cgroup_rsvd(idx, nr_pages, mm, &h_cg_rsvd))
+ 		return ERR_PTR(-ENOSPC);
+ 
+-	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, &h_cg)) {
++	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, &h_cg)) {
+ 		ret = -ENOSPC;
+ 		goto err_uncharge_hugetlb_cgroup_rsvd;
+ 	}
+@@ -7044,7 +7045,8 @@ long hugetlb_reserve_pages(struct inode *inode,
+ 	}
+ 
+ 	err = hugetlb_cgroup_charge_cgroup_rsvd(hstate_index(h),
+-				chg * pages_per_huge_page(h), &h_cg);
++						chg * pages_per_huge_page(h),
++						vma ? vma->vm_mm : NULL, &h_cg);
+ 	if (err < 0)
+ 		goto out_err;
  
 diff --git a/mm/hugetlb_cgroup.c b/mm/hugetlb_cgroup.c
-index 6921b18572666..6ee771334a3bd 100644
+index 6ee771334a3bd..67446ad417571 100644
 --- a/mm/hugetlb_cgroup.c
 +++ b/mm/hugetlb_cgroup.c
-@@ -28,6 +28,8 @@
- #define DFL_TMPL_SIZE		ARRAY_SIZE(hugetlb_dfl_tmpl)
- #define LEGACY_TMPL_SIZE	ARRAY_SIZE(hugetlb_legacy_tmpl)
- 
-+#define HUGETLB_CGROUP_OFFLINE_BATCH	32
-+
- static struct hugetlb_cgroup *root_h_cgroup __read_mostly;
- static struct cftype *dfl_files;
- static struct cftype *legacy_files;
-@@ -123,6 +125,8 @@ static void hugetlb_cgroup_init(struct hugetlb_cgroup *h_cgroup,
- 		VM_WARN_ON_ONCE(ret);
- 		ret = page_counter_set_max(rsvd, limit);
- 		VM_WARN_ON_ONCE(ret);
-+
-+		INIT_LIST_HEAD(&h_cgroup->activelist[idx]);
- 	}
+@@ -281,9 +281,22 @@ static inline void hugetlb_event(struct hugetlb_cgroup *hugetlb, int idx,
+ 		 !hugetlb_cgroup_is_root(hugetlb));
  }
  
-@@ -219,18 +223,8 @@ static void hugetlb_cgroup_move_parent(int idx, struct hugetlb_cgroup *h_cg,
++static struct hugetlb_cgroup *hugetlb_cgroup_from_mm(struct mm_struct *mm)
++{
++	struct task_struct *task = current;
++
++#ifdef CONFIG_MEMCG
++	/* Like memcg, charge the owner of the mm we allocate for. */
++	if (!mm)
++		mm = current->mm;
++	if (mm)
++		task = rcu_dereference(mm->owner);
++#endif
++	return task ? hugetlb_cgroup_from_task(task) : NULL;
++}
++
+ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+-					  struct hugetlb_cgroup **ptr,
+-					  bool rsvd)
++		struct mm_struct *mm, struct hugetlb_cgroup **ptr, bool rsvd)
  {
- 	unsigned int nr_pages;
+ 	int ret = 0;
  	struct page_counter *counter;
--	struct hugetlb_cgroup *hcg;
- 	struct hugetlb_cgroup *parent = parent_hugetlb_cgroup(h_cg);
- 
--	hcg = hugetlb_cgroup_from_folio(folio);
--	/*
--	 * We can have pages in active list without any cgroup
--	 * ie, hugepage with less than 3 pages. We can safely
--	 * ignore those pages.
--	 */
--	if (!hcg || hcg != h_cg)
--		goto out;
--
- 	nr_pages = folio_nr_pages(folio);
- 	if (!parent) {
- 		parent = root_h_cgroup;
-@@ -244,8 +238,7 @@ static void hugetlb_cgroup_move_parent(int idx, struct hugetlb_cgroup *h_cg,
- 	hugetlb_cgroup_move_usage(h_cg, parent, folio, folio);
- 
- 	set_hugetlb_cgroup(folio, parent);
--out:
--	return;
-+	list_move(&folio->lru, hugetlb_folio_activelist(folio));
+@@ -293,7 +306,12 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+ 		goto done;
+ again:
+ 	rcu_read_lock();
+-	h_cg = hugetlb_cgroup_from_task(current);
++	h_cg = hugetlb_cgroup_from_mm(mm);
++	if (!h_cg) {
++		rcu_read_unlock();
++		ret = -ENOMEM;
++		goto done;
++	}
+ 	if (!css_tryget(&h_cg->css)) {
+ 		rcu_read_unlock();
+ 		goto again;
+@@ -318,15 +336,15 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
  }
  
- /*
-@@ -255,15 +248,20 @@ static void hugetlb_cgroup_move_parent(int idx, struct hugetlb_cgroup *h_cg,
- static void hugetlb_cgroup_css_offline(struct cgroup_subsys_state *css)
+ int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+-				 struct hugetlb_cgroup **ptr)
++		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
  {
- 	struct hugetlb_cgroup *h_cg = hugetlb_cgroup_from_css(css);
-+	struct folio *folio, *next;
- 	struct hstate *h;
--	struct folio *folio;
- 
- 	do {
- 		for_each_hstate(h) {
--			spin_lock_irq(&hugetlb_lock);
--			list_for_each_entry(folio, &h->hugepage_activelist, lru)
--				hugetlb_cgroup_move_parent(hstate_index(h), h_cg, folio);
-+			int idx = hstate_index(h);
-+			unsigned int nr = 0;
- 
-+			spin_lock_irq(&hugetlb_lock);
-+			list_for_each_entry_safe(folio, next, &h_cg->activelist[idx], lru) {
-+				hugetlb_cgroup_move_parent(idx, h_cg, folio);
-+				if (++nr == HUGETLB_CGROUP_OFFLINE_BATCH)
-+					break;
-+			}
- 			spin_unlock_irq(&hugetlb_lock);
- 		}
- 		cond_resched();
-@@ -367,6 +365,7 @@ static void __hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
- 		 */
- 		WRITE_ONCE(h_cg->nodeinfo[folio_nid(folio)]->usage[idx],
- 			   usage + nr_pages);
-+		list_move(&folio->lru, hugetlb_folio_activelist(folio));
- 	}
- out:
- 	if (!rsvd && charged_h_cg)
-@@ -940,7 +939,6 @@ void hugetlb_cgroup_migrate(struct folio *old_folio, struct folio *new_folio)
- {
- 	struct hugetlb_cgroup *h_cg;
- 	struct hugetlb_cgroup *h_cg_rsvd;
--	struct hstate *h = folio_hstate(old_folio);
- 
- 	if (hugetlb_cgroup_disabled())
- 		return;
-@@ -957,7 +955,7 @@ void hugetlb_cgroup_migrate(struct folio *old_folio, struct folio *new_folio)
- 
- 	hugetlb_cgroup_move_usage(h_cg, h_cg, old_folio, new_folio);
- 
--	list_move(&new_folio->lru, &h->hugepage_activelist);
-+	list_move(&new_folio->lru, hugetlb_folio_activelist(new_folio));
- 	spin_unlock_irq(&hugetlb_lock);
+-	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, ptr, false);
++	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, ptr, false);
  }
  
+ int hugetlb_cgroup_charge_cgroup_rsvd(int idx, unsigned long nr_pages,
+-				      struct hugetlb_cgroup **ptr)
++		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
+ {
+-	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, ptr, true);
++	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, ptr, true);
+ }
+ 
+ /* Should be called with hugetlb_lock held */
 
 -- 
 2.56.1
