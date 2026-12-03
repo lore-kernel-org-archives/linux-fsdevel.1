@@ -1,106 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294397;
-	b=rT/oq1X8ZtHBh2hyuHdSgVUeM8SJPqfKkwQMhegWhWKFVMgzNEek4yS5hb4oW21vW6Vl
-	 /KuvppAmOb9RkfGYCT1CTAXqW9D3RQcsC0Ej/tC04qiCHygT4QsKK2grbO9FOt7bPJPNp
-	 bZISJawJyVl8kzoEmZlHEnUuvAjTvrJuBsA7ynDIzIJE/VHZnh1mtg0grOF5lZ0kU5QKq
-	 LI7ex2l+/RwJY5mkh0ehYndv5RkXunEyKYJ+3vxWJi9rixOOLl6Equ3fdQNBGzq2oK3pR
-	 mcc6RJKoF1ykj42BKqOhaFATaY7zL83Fu9nRelNfYLF/CysoTc1g29BvIzZo9ePHo9A==
+	t=1796294854;
+	b=PWw3F/uM4knnS9NaEdfLkgAXSfSQslYvsoU/dbzepWOOjdp7C+L3TmSPxNVFhgHnQJxu
+	 nOosnQfA5AWjErmdCrU5GP7aI19NdQ7ZTFBSByIuEC/da3ZK5c8iThbKUztysYeTjDb/O
+	 PgInsz8xKH1DxK8euX9KAr+VQY4F8OQeKVVUolHpBt4EmK3a/y+2ftxd9uM1XpxgWqzn8
+	 VcxLolWGOSV7xqvOHPqSpet2+36dUmTbwkpTWDD0XJ1iMJ/OJAhJH21r9T+yV4KHAGGe2
+	 9yucpFKuf8rEvlR33xzi+X6a2AEfxg6Pev9qyX2gHKY3hmnqStFypcbxTA7n53+JRbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294397;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
-	bh=zs44xswR1MFQOMroUYz8tzMyiafISZ0LJWHL1DZ52d0=;
-	b=N9d23Q6tAIGTHzFdn9AN3UTNV7gsJGUB3IMBV3NoR8W5+rNZhlpbSv3Ky0DEIjzPoY3B
-	 os1O/QtkaEqVDoJuswhtbfrTS5OFrXgMLo6E8sVfqDCo7irwD8o+PwIzULFfJaQVGVssH
-	 0XZ4Lsmt12Utbe0ChPRwHfABjImARFwkulgpFhIS8+Z768bOvotFdH7+i81dTFFPOKC6H
-	 lw5/E6tY5wuuZeqnhZGWa3V9anQ+6gWeYzRjm1BuJSs/HxEO8Fz5yjRCJ1WH+pmIHPOMe
-	 JLt4IH+XMj3zQGpghRN8Tdl3qEojjVQt13xs2FcM4LF1apSErtMGtu2MOFMzxIiu69Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294854;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=mjSH9yixA6cxEw4jl7ePifOcGkwN9UtO1TA4yWwCPAo=;
+	b=RbYCVMQbJ6XIgjL6Suj4M0UwtR3isTvm1mvFWHbSVpTcud+pcN/FLgRrOwsnq471WlTs
+	 V1f5Ye7pOVCiV9MP4EvzZNG9GAybR+TfS5s8lMinXWs7UNtOq5fNUEJI4M+EE3JZ+OwaR
+	 GAICtL9lRe12V2nKhaD5uiY1Ei8K376xQN3Yt3ns32r8NhLsPoGJi/HPox3q09PaRs0H9
+	 jWBicHaFnl8GEKI0u61DeZRHu1bS93tB3i8j7rCy64HeDn10EPErkPxcuw0pHVYqb7DD/
+	 bRzvKdjhbVsOMP22W2VPWRwln+WNXRm5zJmFunVkyqUWlu35GSB7hu6fvyWyxeymqCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=e3uZmR3x;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=TiL+zKcv;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=T9WmTJ+6;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LmzPB6uK;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=sondrup.io;
+	spf=pass smtp.mailfrom=sondrup.io;
+	dkim=pass header.d=sondrup.io header.i=@sondrup.io header.a=rsa-sha256 header.s=protonmail3 header.b=qolJgS22;
+	arc=none smtp.remote-ip=79.135.106.113
+Received: from mail-106113.protonmail.ch (mail-106113.protonmail.ch [79.135.106.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282AA606A32C;
-	Thu,  3 Dec 2026 10:39:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 282AA606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F28E7606A33D
+	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 10:47:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F28E7606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sondrup.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sondrup.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=e3uZmR3x;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=TiL+zKcv;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=T9WmTJ+6;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LmzPB6uK
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id DDFF134F57;
-	Thu,  3 Dec 2026 10:39:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796294395; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:  in-reply-to:in-reply-to;
-	bh=zs44xswR1MFQOMroUYz8tzMyiafISZ0LJWHL1DZ52d0=;
-	b=e3uZmR3xQh13SnnM32nyT4leQuGAIQ2+iXkIhiW9zEmve6ucByeHNUpzaNdYh+AEliAlub
-	0snK8e9N0DNPxvu/rOucmj+aJ5gnoCyiqn6Rz2qsETtep+kT0FgT0aFetxyb8Hga/UilaM
-	lwy9J2UV1+5+Zm6OmNgCZhBKxwqZ2Ac=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796294395;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:  in-reply-to:in-reply-to;
-	bh=zs44xswR1MFQOMroUYz8tzMyiafISZ0LJWHL1DZ52d0=;
-	b=TiL+zKcvUJYdAt7dv7EAkwF4amF/ouW01PxNJbjLpsGaSeAiP4OdFFfVc/kdqkSez2QFj6
-	NJgRdpQjMmkwDIBQ==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=T9WmTJ+6;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=LmzPB6uK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796294394; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:  in-reply-to:in-reply-to;
-	bh=zs44xswR1MFQOMroUYz8tzMyiafISZ0LJWHL1DZ52d0=;
-	b=T9WmTJ+6ntbkPJDlzjqTYGApgnGxqifOc2OrMHtfPD3wYSiquKEomHc++l4kR71bkEhQfO
-	hVROP6Ql2LxC2ukQZ0O5cnYDHRM0YhPhSHCp0j7iogak5rUzzh5a99tOM4BSaU7m6Le6AJ
-	A1UThrygTYcUWz6YAKCEOYXNDNws+sw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796294394;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:  in-reply-to:in-reply-to;
-	bh=zs44xswR1MFQOMroUYz8tzMyiafISZ0LJWHL1DZ52d0=;
-	b=LmzPB6uKGMAVT9WRFdqdT6bExUi/iTAVBF9JbNdyxJQNOiBwXDZgf9+f5VryaGYiw3XqmF
-	V/ts7q0s607qA6Aw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B3393134F6;
-	Thu,  3 Dec 2026 10:39:54 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id HN2VJfpGEWuvLAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Thu, 03 Dec 2026 10:39:54 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 4C0EB8D7FC; Thu, 03 Dec 2026 11:39:54 +0100 (CET)
-Date: Thu, 3 Dec 2026 11:39:54 +0100
-From: Jan Kara <jack@suse.cz>
-To: Ramon Nogueira <ramon@echophase.com>
-Cc: Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shiyang Ruan <ruansy.fnst@fujitsu.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	linux-fsdevel@vger.kernel.org, nvdimm@lists.linux.dev, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, Alistair Popple <apopple@nvidia.com>
-Subject: Re: [PATCH] fs/dax: do not replace existing shared DAX entry on read
- faults
-Message-ID: <q3sijbzofypvmknyzwd6ueljld55kj7jd5g736af5vq7gk7d5x@ome65pz6af5k>
+	dkim=pass (2048-bit key, unprotected) header.d=sondrup.io header.i=@sondrup.io header.a=rsa-sha256 header.s=protonmail3 header.b=qolJgS22
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sondrup.io;
+	s=protonmail3; t=1796294849; x=1796554049;
+	bh=mjSH9yixA6cxEw4jl7ePifOcGkwN9UtO1TA4yWwCPAo=;
+	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=qolJgS22GUAxi5Wa+P8S9CIbtKUzYr0iF2c9G2kkHjNIeOuhrEwUkpQaXQmDgUHY0
+	 ezYVlHliiyVtOmZ4+8YJ0P8zN+3INzu19uwPO/NicGtpcsqbiUxAIMBH9Z8lBGfMEl
+	 J5ur6pHaF+xfe5q6ZBUUdtKdlAgWysAZEW6+LdctEW7vLGGQ/+Fntr0qBsa0joumR8
+	 Su4VHkBrwNtf4Y45VD81h/g5tIMcrfLwPVWV/fQXRAbMYnYqJjCXDcFecfikFglVv4
+	 bxaargGUg7Xi5HuogqixScezhMZfAG8m17uXcorsohtRm4CqZgfIxUu4HiCq++y9cH
+	 34vHvBnXVXHgQ==
+X-Pm-Submission-Id: 4jgBCh1YbDz2ScNl
+From: Kim Sondrup <kim@sondrup.io>
+To: David Howells <dhowells@redhat.com>,
+	Paulo Alcantara <pc@manguebit.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	netfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] netfs: Don't retry a truncated write to the cache
+Date: Thu,  3 Dec 2026 10:47:18 +0000
+Message-ID: <20261203104718.2-1-kim@sondrup.io>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -110,151 +65,139 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAMM96J2Ma3gSwZAtF2S2XNWxP4wBtN5VxYRY_KQO3fqNGztrEA@mail.gmail.com>
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	URIBL_BLOCKED(0.00)[suse.com:email,echophase.com:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.cz:email,suse.cz:dkim];
-	FROM_HAS_DN(0.00)[];
-	ARC_NA(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWELVE(0.00)[13];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_COUNT_THREE(0.00)[3];
-	RCVD_TLS_LAST(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	FROM_EQ_ENVFROM(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	MISSING_XM_UA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.cz:email,suse.cz:dkim,suse.com:email]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -13.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: DDFF134F57
+Content-Transfer-Encoding: 8bit
 
-Alistair is now taking care of DAX. Adding to CC.
+A write to the cache that completes short, rather than returning an
+error, causes netfs to oops in iov_iter_revert() while attempting to
+retry the remainder.
 
-On Fri 27-11-26 08:32:51, Ramon Nogueira wrote:
-> Commit c6f0b395b211 ("fsdax,xfs: set the shared flag when file extent is
-> shared") replaced the write-only cow check in dax_insert_entry() with
-> shared = iter->iomap.flags & IOMAP_F_SHARED so that
-> dax_associate_entry() receives shared=true on read faults of shared
-> extents as well as CoW write faults.
-> 
-> However, unmap_mapping_pages() and XArray entry replacement were also
-> switched from cow to shared. As a result, whenever a filesystem sets
-> IOMAP_F_SHARED on DAX read faults (such as XFS on reflinked extents via
-> xfs_read_iomap_begin()), every read fault on an already-populated entry
-> zaps all mappings of this file for that range and replaces the XArray
-> entry with an identical one.
-> 
-> Two processes (or distinct VMAs) reading the same page of a reflinked
-> DAX file then ping-pong: each read fault unmaps the other VMA's PTE,
-> causing repeated page faults, XArray entry lock contention, and TLB
-> shootdowns. Furthermore, a PTE read fault hitting an existing shared PMD
-> entry unmaps and overwrites the PMD entry with a PTE-flagged entry.
-> 
-> Keep shared for dax_associate_entry(), and restore cow = write && shared
-> to gate unmap_mapping_pages(), entry replacement of existing real
-> entries, and PAGECACHE_TAG_TOWRITE. First read faults on empty or zero
-> entries still enter the insertion branch and pass shared=true to
-> dax_associate_entry(), while subsequent read faults leave the existing
-> PTE or PMD entry and other mappings intact.
-> 
-> Fixes: c6f0b395b211 ("fsdax,xfs: set the shared flag when file extent
-> is shared")
-> Cc: stable@vger.kernel.org # v6.2+
-> Signed-off-by: Ramon Nogueira <ramon@echophase.com>
+netfs_write_subrequest_terminated() unconditionally sets
+NETFS_SREQ_NEED_RETRY whenever a write subrequest transfers fewer bytes
+than requested, treating server uploads and cache writes identically.
+However, a write to the cache is a direct I/O write through a rolling
+buffer. When the retry path calls netfs_reset_iter(), it attempts to
+revert the iterator over the already-transferred bytes. Because spent
+buffer elements have already been freed, iov_iter_revert() walks off the
+start of the buffer, leading to a NULL pointer dereference:
 
-This looks sensible to me so feel free to add:
+    BUG: kernel NULL pointer dereference, address: 000000000000011e
+    RIP: 0010:iov_iter_revert+0x12d/0x210
+    Call Trace:
+     <TASK>
+     netfs_reset_iter+0x4d/0x90 [netfs]
+     netfs_retry_write_stream+0x14a/0x7e0 [netfs]
+     netfs_retry_writes+0x11b/0x170 [netfs]
+     netfs_collect_write_results+0x189/0x7f0 [netfs]
+     netfs_write_collection+0x1d/0x3e0 [netfs]
+     netfs_write_collection_worker+0x92/0x110 [netfs]
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+This fatal crash kills the kernel worker thread (leaving the kernel
+tainted with D for DIE) and leaks request references. As a result,
+subsequent operations such as unmounting the filesystem hang
+permanently in uninterruptible sleep (D state), requiring a hard reset.
 
-								Honza
+This condition is reachable from userspace by any task with a file-size
+limit. Since commit e2d46f2ec332 ("netfs: Change the read result
+collector to only use one work item"), the copy to the cache for a read
+runs in the reading task's context, subjecting the cache write to that
+task's RLIMIT_FSIZE. While the write truncation occurs in the reading
+task, the retry and resulting crash occur in the background collection
+worker.
 
-> ---
->  fs/dax.c | 20 +++++++++++---------
->  1 file changed, 11 insertions(+), 9 deletions(-)
-> 
-> diff --git a/fs/dax.c b/fs/dax.c
-> index 9d161d7ef..de3931788 100644
-> --- a/fs/dax.c
-> +++ b/fs/dax.c
-> @@ -1078,11 +1078,12 @@ static void *dax_insert_entry(struct xa_state
-> *xas, struct vm_fault *vmf,
->  	bool write = iter->flags & IOMAP_WRITE;
->  	bool dirty = write && !dax_fault_is_synchronous(iter, vmf->vma);
->  	bool shared = iter->iomap.flags & IOMAP_F_SHARED;
-> +	bool cow = write && shared;
-> 
->  	if (dirty)
->  		__mark_inode_dirty(mapping->host, I_DIRTY_PAGES);
-> 
-> -	if (shared || (dax_is_zero_entry(entry) && !(flags & DAX_ZERO_PAGE))) {
-> +	if (cow || (dax_is_zero_entry(entry) && !(flags & DAX_ZERO_PAGE))) {
->  		unsigned long index = xas->xa_index;
->  		/* we are replacing a zero page with block mapping */
->  		if (dax_is_pmd_entry(entry))
-> @@ -1094,7 +1095,7 @@ static void *dax_insert_entry(struct xa_state
-> *xas, struct vm_fault *vmf,
-> 
->  	xas_reset(xas);
->  	xas_lock_irq(xas);
-> -	if (shared || dax_is_zero_entry(entry) || dax_is_empty_entry(entry)) {
-> +	if (cow || dax_is_zero_entry(entry) || dax_is_empty_entry(entry)) {
->  		void *old;
-> 
->  		dax_disassociate_entry(entry, mapping, false);
-> @@ -1102,12 +1103,13 @@ static void *dax_insert_entry(struct xa_state
-> *xas, struct vm_fault *vmf,
->  					vmf->address, shared);
-> 
->  		/*
-> -		 * Only swap our new entry into the page cache if the current
-> -		 * entry is a zero page or an empty entry.  If a normal PTE or
-> -		 * PMD entry is already in the cache, we leave it alone.  This
-> -		 * means that if we are trying to insert a PTE and the
-> -		 * existing entry is a PMD, we will just leave the PMD in the
-> -		 * tree and dirty it if necessary.
-> +		 * Only swap our new entry into the page cache on a CoW write
-> +		 * fault, or if the current entry is a zero page or an empty
-> +		 * entry.  If a normal PTE or PMD entry is already in the cache
-> +		 * on a read fault, we leave it alone.  This means that if we
-> +		 * are trying to insert a PTE and the existing entry is a PMD,
-> +		 * we will just leave the PMD in the tree and dirty it if
-> +		 * necessary.
->  		 */
->  		old = dax_lock_entry(xas, new_entry);
->  		WARN_ON_ONCE(old != xa_mk_value(xa_to_value(entry) |
-> @@ -1120,7 +1122,7 @@ static void *dax_insert_entry(struct xa_state
-> *xas, struct vm_fault *vmf,
->  	if (dirty)
->  		xas_set_mark(xas, PAGECACHE_TAG_DIRTY);
-> 
-> -	if (write && shared)
-> +	if (cow)
->  		xas_set_mark(xas, PAGECACHE_TAG_TOWRITE);
-> 
->  	xas_unlock_irq(xas);
-> 
-> base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
-> -- 
-> 2.54.0 (Apple Git-157)
+Because lowering RLIMIT_FSIZE requires no privileges, any user on a
+system where cache writes are permitted can trigger this. When
+generic_write_check_limits() clamps a write to a non-block-aligned
+file size limit:
+
+    *count = min(*count, limit - pos);
+
+the write completes short with a positive byte count rather than
+returning -EFBIG, triggering the retry path in the worker.
+
+Writes to the cache cannot be meaningfully retried: direct I/O requires
+block alignment, so the unaligned remainder cannot be reissued, and any
+subsequent attempt would hit the same limit. Furthermore, cache writes
+are best-effort; on an explicit write error, netfs cancels the subrequest
+and invalidates the cache.
+
+Handle a truncated cache write the same way: cancel the subrequest, stop
+further cache I/O on the request, and mark the cache for invalidation,
+rather than setting NETFS_SREQ_NEED_RETRY. Writes to the server are
+unaffected.
+
+Fixes: e2d46f2ec332 ("netfs: Change the read result collector to only use one work item")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kim Sondrup <kim@sondrup.io>
+---
+Notes:
+
+- Context: I encountered this oops while investigating and testing a separate
+  SELinux credentials issue in cachefiles on the same copy-to-cache path (where
+  an unprivileged container was blocked by SELinux from issuing the cache write,
+  masking the bug). That credentials fix will follow this one. However, this
+  netfs fix stands completely on its own: on systems without SELinux (or where
+  the task is permitted to write to the cache), any user can trigger the crash
+  today simply by setting a non-block-aligned RLIMIT_FSIZE.
+
+- Testing: Verified by before/after reproduction on 7.4.0-rc5
+  (Fedora Rawhide) with ulimit -f 1025 reading an NFS file through a
+  MADV_RANDOM mapping:
+  * Unpatched: triggers the NULL dereference in iov_iter_revert, kills the
+    kworker, taints the kernel with DIE, and leaves subsequent umount
+    permanently wedged in D state.
+  * Patched: runs without an oops, no D-state processes, umount succeeds
+    cleanly, and subsequent reads verify data integrity with matching SHA-256.
+  Compile-tested with W=1 on 7.4-rc5 (clean, no new warnings).
+
+- Backport note: This patch reuses netfs cache-write error symbols
+  (NETFS_SREQ_CANCELLED, NETFS_RREQ_CACHE_STOP, NETFS_RREQ_CACHE_ERROR)
+  from the error-path rework that landed between 7.3 and 7.4-rc5. While older
+  trees (6.14..7.3) have the underlying bug, this patch will not cherry-pick
+  cleanly to them and will require an adapted backport mirroring that tree's
+  cache-write error handling.
+
+- AI disclosure: This analysis, fix, and commit message were heavily developed
+  with AI assistance (Claude, Gemini). I am a Linux sysadmin and platform
+  engineer rather than a kernel C developer; my primary role was acting as a
+  skeptic, catching blind spots, cross-examining the findings, and validating
+  the (mis)behavior on test VMs.
+
+ fs/netfs/write_collect.c | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
+
+diff --git a/fs/netfs/write_collect.c b/fs/netfs/write_collect.c
+index 6e8ea5342..3c8402b85 100644
+--- a/fs/netfs/write_collect.c
++++ b/fs/netfs/write_collect.c
+@@ -599,8 +599,25 @@ void netfs_write_subrequest_terminated(void *_op, ssize_t transferred_or_error)
+ 		subreq->error = 0;
+ 		subreq->transferred += transferred_or_error;
+ 
+-		if (subreq->transferred < subreq->len)
+-			set_bit(NETFS_SREQ_NEED_RETRY, &subreq->flags);
++		if (subreq->transferred < subreq->len) {
++			/*
++			 * Writes to the cache are best-effort and cannot be
++			 * resumed if truncated: the remainder is not block-aligned
++			 * for DIO, and the buffer iterator cannot be rewound.
++			 * Cancel and invalidate the cache as we do on error,
++			 * rather than retrying.
++			 */
++			if (subreq->source == NETFS_WRITE_TO_CACHE) {
++				netfs_stat(&netfs_n_wh_write_failed);
++				__set_bit(NETFS_SREQ_CANCELLED, &subreq->flags);
++				set_bit(NETFS_RREQ_CACHE_STOP, &wreq->flags);
++				if (!test_and_set_bit(NETFS_RREQ_CACHE_ERROR, &wreq->flags))
++					trace_netfs_rreq(wreq, netfs_rreq_trace_cache_failed);
++				subreq->transferred = subreq->len;
++			} else {
++				set_bit(NETFS_SREQ_NEED_RETRY, &subreq->flags);
++			}
++		}
+ 	}
+ 
+ 	trace_netfs_sreq(subreq, netfs_sreq_trace_terminated);
+
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+2.55.0
