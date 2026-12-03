@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288734;
-	b=QlP1SR829dEiSg3nbYlZR83dZFMd2O0Dx6LrFOJDasxrSjmUrqYercEL2UbVL3K2p1PO
-	 c+mMiYIN38Eli3KX/zbkF5Axpj/z/tR4zGnC63XUrM71sNuhDexuVjpcHldF7aGtT026e
-	 5Om46I0OrMyadETOZssdxYAwQoQNNLGdmd7jg8JQB07amRWMY9eR/qwfvdpb79eXCi8hl
-	 261CXacbeePUq3xKHLEZ5ZLJtJdZ+QE6fpkSXF/Djavjg56/how3vLwENkpeENIn8FTCA
-	 ZZlD4MJOV7CoYnIvYki7L0xaeJbVfACK+WrHcry3+d8Tx7mxxN1wubnoP9hyPU8WsIw==
+	t=1796289377;
+	b=A5gyQjQmtF3YqqpZUolBF0mFdeo1z+eqA5UjByPGU+kl+EKLQm+ZlCzBhByVrbuW5+bv
+	 g8J9EqokZQIdVUaA/UNEILVpSR1jSuL/tAQPXfMUeIStuSy18Ey/6F6kb3/mbVgr/FEZv
+	 jxUzSA7LCuyshtApoh6JNasFHfoyuhPfDPxyBFb5XbvyRdXdXamnOnMgpqHbpdoaNV7G1
+	 g0yWYRBkvQ8uP/8QklhNadlTdhOHJo4SO+hfkY2hWvsBUFhcpsBq+COj7HjsVoucIsY3d
+	 jInu0f0idxfMmW28183ra8a66qrlHbH5GevniuITXesKZ16qIUXQaFapSkqOPyQV/0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289377;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YS/3CwYOkpe0wLrkcCv8Wv1EwXarHF0b0PaMUEvSblw=;
-	b=KqwdpnNzf6hfFaEKVFQWI+2N9YJAEL9vpyMJguhVuhPPn8pWnQvVl2Qic6uFRneSbl2b
-	 3ySo+POxHHuiut+MHZdkKpDO+UQkSX/1nj7eOzPNYebz12hnjPh4YTOifN3bcKwkYj9EQ
-	 9UD6fSEoNvDhOHbKil5Cs7ILtG3NAdOF9BYuUYPnkm3FiKUfeFABsSeYF7HqL/NkPe1FK
-	 ysT93QdwEtLDIGAf4W5uqJNIXfdvYxIAm/ptP1biKNwLGEMZy67nhNSuB2aSIDB9Dpsrh
-	 48+Z8OXWMGb/nMYm/Fm2zFPmUHWLnKbVdofF0niYhmU7I5wsXuSBe/tfIbfmSU1NpHg==
+	bh=iM3oTWKWy+G+bidteOKAjc8bZQuOqGA3YmNfms9nD4c=;
+	b=HsHb1AxA1m+f3F0EhZhi98GOV6TUIeIxEKH9lhcfPL2WdNwHy1QczfNKwuBwYvkw6HfR
+	 qrbJrBqSZkLnMuqkCvXHLII27RS97amcDqukgi16zZypRbtPz5am+nPrHmcHinZWwEwDh
+	 LKyGNAzBJrm938o453RwEq9X7jW5895hYCDrFzPvrOACPryhArafjpn4alRc/EGXAKMNH
+	 /yrGs22kz9yfQIrDmJ0JhAchGBfKJQYwIUlFnua43dWGVK4z1w6dHlh3dbD7gBUUbAtBY
+	 fa8BkE++C/xE9z0Bbowm+NyqLS85QiZxUUoLZ5oGYWtJHXC8KmfrtO6brCaF569fCDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DX9buV0v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/N1U49N";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C210606A322;
-	Thu,  3 Dec 2026 09:05:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03230606A338;
+	Thu,  3 Dec 2026 09:16:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DX9buV0v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B84A81F00896;
-	Thu,  3 Dec 2026 09:05:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/N1U49N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D578A1F000C1;
+	Thu,  3 Dec 2026 09:16:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796288734;
-	bh=YS/3CwYOkpe0wLrkcCv8Wv1EwXarHF0b0PaMUEvSblw=;
+	s=k20260515; t=1796289376;
+	bh=iM3oTWKWy+G+bidteOKAjc8bZQuOqGA3YmNfms9nD4c=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DX9buV0vgyvAjI5G1biAPEGiwr0MBm9w2/X/Ar5JNhNpCbWc8A6NsSzDYQyXMd5BR
-	 UQB+s+gjrclikwb82IRsuIP4kIq865Ga4hPdENTpJkLIafJo97xb3DtNguDl4tqjws
-	 +26cojnxcjZ4OV/bxMoWDMpdqnQ4Ts3lHLgQ+RNg5h3K2MCT3xKjjcnJ3isFdrH29B
-	 w2T5JNEaFs7ywuUukg/2R7UNUcojIgcN4N7nSTkzUOuKJIRzhm4fgNwOny1C1G53bd
-	 a5muCyj5AisULCxoyQ1CIJJwJKKGMHlvJOhxrV3jTG3A+mYhTcJ6uov2tYadAjGE8G
-	 T3PX6riu2nHHg==
-Date: Thu, 3 Dec 2026 10:05:29 +0100
-From: Andrey Albershteyn <aalbersh@kernel.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: fsdevel <linux-fsdevel@vger.kernel.org>, 
-	linux-ext4 <linux-ext4@vger.kernel.org>, linux-btrfs <linux-btrfs@vger.kernel.org>, 
-	linux-f2fs <linux-f2fs-devel@lists.sourceforge.net>, Christoph Hellwig <hch@lst.de>, Carlos Maiolino <cem@kernel.org>, 
-	fsverity <fsverity@lists.linux.dev>, linux-xfs <linux-xfs@vger.kernel.org>, 
-	Christian Brauner <brauner@kernel.org>, david@fromorbit.com
-Subject: Re: [PATCH v20 04/23] fs,fsverity: reject S_APPEND on fsverity inodes
-Message-ID: <axEsWBu5XBlanPOI@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-References: <20261202165653.767961-1-aalbersh@kernel.org>
- <20261202165653.767961-5-aalbersh@kernel.org>
- <20261203000530.GE338490@google.com>
+	b=Z/N1U49NpmM2JpLyeRIBUXnRQJ2vJTsUVfF3MyYliI20vBfV1XRrJ6PoJRl8icF3a
+	 Sh1CtuJADIh3qD6BXMjaD9DOpi30b5oMtxVA3gtLvaua7CaPomNk/kIyfwaxmpa2EG
+	 iPcPgS3RC9ZHpZRZlnSWXPxuvmSX1qLz7MRW2TgnRw/8sv7fVHWpw2TqUAVcZyHvfc
+	 9UHI7nfhfavyE60d/3THqKYcJmThhYZsGkc/7UY1xuwRTIekZ80+XgXV4zeI31f6fA
+	 7GW+pZS/rT2g/M29Ji0U1zKnkJg8pOYtwxVpe4ZEXNuGrk8LilWHC4bCjq/OyR0V8M
+	 qRfWLARJK9tww==
+Date: Thu, 3 Dec 2026 09:16:10 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Dominik Maier <dmnk@google.com>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, "Liam R . Howlett" <liam@infradead.org>, 
+	linux-fsdevel@vger.kernel.org, linux-unionfs@vger.kernel.org, linux-mm@kvack.org, 
+	dmnk+artist@google.com
+Subject: Re: [PATCH] backing-file: enforce write seals and writable mapping
+ in mmap
+Message-ID: <axEy7hfKP7glNo9X@gremlin>
+References: <20261203020416.3569911-1-dmnk@google.com>
+ <e983d54f-bb4e-44ad-8aff-eb2c350082a6@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -63,57 +64,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203000530.GE338490@google.com>
+In-Reply-To: <e983d54f-bb4e-44ad-8aff-eb2c350082a6@kernel.org>
 
-On 2026-12-03 00:05:30, Eric Biggers wrote:
-> On Wed, Dec 02, 2026 at 05:56:34PM +0100, Andrey Albershteyn wrote:
-> > fs-verity rejects enabling fsverity on append only files. However, there
-> > are two cases when FS_IOC_SETFLAGS can turn inode append only.
-> > 
-> > The first one is right before the lock is taken in the enable_verity(),
-> > making original check useless.
-> > 
-> > The second one is after lock in enable_verity() is unlocked, therefore,
-> > when merkle tree is being build and after fs-verity inode is sealed.
-> > This one is not critical, it just sets incompatible flags on inode but
-> > append-only inode will not get any writes anyway.
-> > 
-> > Fix it by checking S_APPEND again under the lock, serializing this with
-> > vfs_fileattr_set() and reject S_APPEND on fsverity inodes.
-> > 
-> > Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
-> > Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
-> 
-> Does this patch solve an actual problem?  It is not mentioned.
-> 
-> Setting the append-only flag on an inode has never caused writes to
-> already-open fds to be restricted to the end of the file.  Similarly,
-> append-only files can be truncated, unlinked, hardlinked, or have holes
-> punched in them if the syscalls were already in progress -- even though
-> those are operations that the append-only flag normally prevents.
+On Thu, Dec 03, 2026 at 09:33:34AM +0100, David Hildenbrand (Arm) wrote:
+> On 12/3/26 03:04, Dominik Maier wrote:
+> > do_mmap() and mmap_region() check memfd write seals, FMODE_WRITE, and
+> > mapping_map_writable() on the outer file before calling ->mmap(). When
+> > backing_file_mmap() switches vma->vm_file onto a backing file,
+>
+> Ehm, what?
+>
+> Lorenzo am I daydreaming or is that completely shaky?
 
-ah didn't know about that, yeah, then lockless check is fine
+Yeah sorry Dominik, this is making changes to core incorrectly, mixing and
+matching a bunch of things.
 
-> 
-> The lockless check of IS_APPEND() in fsverity_ioctl_enable() seems
-> consistent with that.  It's considered an operation that's blocked by
-> append-only, but it's accepted that it could occur anyway if it happens
-> to be ongoing at the same time the append-only flag is set.
-> 
-> I assume LLMs don't like the existence of the race, and this is why you
-> added this patch.  However, I don't think it makes much sense to change
-> here unless we commit to also change all the instances in the VFS (which
-> are for much more common file operations than enabling verity).
-> 
-> Also note that if someone does have the append-only flag set on an
-> fsverity file already (which was possible before, by setting the flag
-> afterwards), then this commit breaks the usual FS_IOC_GETFLAGS +
-> FS_IOC_SETFLAGS sequence for changing unrelated flags on such files.
+The problem does seem genuine and local claude confirms that, but it needs a
+significant rework.
 
-Right. Anyway, without write IO on already sealed inodes this flag
-is harmless I suppose.
+Given workload the simplest thing is for me to take this over and address all
+that, I will obviously give you proper Reported-by/Closes credit.
 
-I will drop this patch.
+Thanks for reporting it!
 
--- 
-- Andrey
+--
+Cheers, Lorenzo
