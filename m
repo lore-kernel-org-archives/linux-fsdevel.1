@@ -1,65 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289728;
-	b=FrbJfh0p9+5+DdRH8ww7ftWFzMAzp60irvark7zeOHk9qE+GB8J73cr9M0emBJ7yYy4b
-	 rRtEW9xPELn4vkQlO50acb5OlXzv7N5vBl7ffzdXhqNh35AP2fgV1fyVTu/itUIux+BcL
-	 bxgum220oKtLuOV+EN1TSPEkCuNI63a3k9E/0x8xOlf+myM/X9+NuXMaFZSjRuo4VaOfQ
-	 tOCy8RHYGF1xOK+3+GnMPAHwx5XyBGSZfpaXe+FejsYFjIesm2wH1Cnq+HqUFMJ5X6aTP
-	 z87vyRXHU+oYz+qed9S+DXCRbIGdsndW/s1f/V3YRz6IqTS6zR0gRa2zUpMiP+rQIHA==
+	t=1796289773;
+	b=sjYpGovk1AP+Wt5i9/KHb4cyJHwYYf5SevfvD3FldPt/aUgzNPjfZqoL4T1OCJoaEDFM
+	 ZAaq0JKiPbxxIh6TPr/E/sPyw248Iwp1oEQUStx/Tqc2IuNjAe5QsrEKjfgxWbG2ApGjV
+	 zg7zS8AN6tHDmzZXsJuAcWesRFLapYM662fZ4tCYhxwlRQNg8RFUDvQzXRvmBfYnhuVK5
+	 FQeQ2p8h9Kzu3ZU28ND7K4IhVy00rtCMdRIlCgYn2U7GFEat/e8uY8hrUjmDgMrqJ3Soj
+	 PYN5wJ6S98CV6qz7qb0pfMXpMho5dN4UGPPTRJN7QgIl/s+wZjGd6J00ZoyglRPzMeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289728;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=A6p0zkubaU42I+Gd5shcJw6MuWN7eH5+G8Xe09dOZYM=;
-	b=JSxnd+qCudtpmZ1CPwSFyQGHShBCYI6dlLwznn2apCGg/JWHArnvMPuJsUFmPNIxaUYX
-	 acEdOVsLCqx1PTnYbsqVPASv7dmqaiYqV7ybayyShDqpmHVw+t570fPKkEb4duNKdzbHY
-	 nDv/CpBa5ts/9ylDcj1CC8+0AjKH3QJJjtQUdQfx25ENMjZMsUCzjg3/0MR/eS028/JJY
-	 1yma55I4TwHuvp2Sy7U7iH9qWVdsogsc4jJppigVrPlVEFoH0ARZw8hRIM9QSdO3kt8bS
-	 3St9qWl2aGc0lyrgWJre4PdAmeTFhmXmyquZtI6bWqu5L1ChGciA3ngK1H/c2ij/vXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289773;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=IelF2ebxHVeXtaXqoFiEnl/w4ut7f9eAbZCSqTDGWTw=;
+	b=FvZ8wEKOtYirck5YAf1RdqnQN+cbelimmJEaZG1E4+erxswsTQKzcxsadsAZqM/fGKtW
+	 UmEdPJOBVao1RH4uhFUMFSC3VngJB4DXPTNK2CP4moQky60dcwvLPnF4+h5qp/HlNYOre
+	 b6q/dNtM+wm4k/Sa+5RBuaCjNmsoZAtE0jm3yK8MKxdfssllGgETLnU5g05ZwnNrWn2uL
+	 9DGgs6p+SkTVKKZow4SymFi5aywXV+PKiV8x3dz6krdXPFNfkfXJeEo21TjH/Isj/Bzd3
+	 44VStxBB193eKRL2jPKUHtbZZwgGfDX2gqZS48PRmtw4ZC+4PXeGPftAtZlDsyY2peA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Uyb31lrN;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M9vj9Dtt;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B1B0606A332;
-	Thu,  3 Dec 2026 09:22:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B1B0606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2825B606A322
+	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 09:22:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2825B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Uyb31lrN
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=A6p0zkubaU42I+Gd5shcJw6MuWN7eH5+G8Xe09dOZYM=; b=Uyb31lrNVdTS2wJmluBaXu7U2F
-	uHOhz0ypGDbaOfL5UdMhg03g8Fj5ej37sYFMm+bKpkHy3s3PujXUVCHLdi6fK8DDFLRIMUf/O7nu+
-	BmmqF8fFsQ6DF700qBKZQ6q7sB8xmKFs3iDOxzcucOm3W1MinqwqNY7YWVA09Ee3siM5cl6mQrajh
-	ArpQvv/v1Ploy8zOcd7aQYGUEXy2djxY7Vr3Hnb+7ZO3qBxmiacSiTEreH1TqZJtOsIEJkdK1EWyl
-	PAECV2/1nq3mKwp2QUHsesZGm5fehCFIHSb4/93zuF74XvwHLBUx65TBvruqwXnrVaz9I8TF3vVUf
-	SRYYRw3Q==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ30w-0000000DyF0-0VNy;
-	Thu, 03 Dec 2026 09:22:06 +0000
-Date: Thu, 3 Dec 2026 01:22:06 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Mike Snitzer <snitzer@hammerspace.com>
-Cc: Jan Kara <jack@suse.cz>, Matthew Wilcox <willy@infradead.org>,
-	Christian Brauner <brauner@kernel.org>, linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org, Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org
-Subject: Re: [PATCH v12 0/7] mm, iomap, NFSD: stop DONTCACHE writes reading
- back shared pages
-Message-ID: <axE0vh_NJDG_pSM_@infradead.org>
-References: <20261112190911.84702-1-snitzer@kernel.org>
- <iushs6l3mjqkq65srej4gevaf2oeazy5j5miaipy6yxscetzjd@d4ti4qgbhman>
- <avtr9YaUNyjGHk4h@kernel.org>
- <axCkYqYo0E4DzscV@hammerspace.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M9vj9Dtt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796289772;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IelF2ebxHVeXtaXqoFiEnl/w4ut7f9eAbZCSqTDGWTw=;
+	b=M9vj9Dttzbo99HemBE6Tx/inwE1RVW/T5fPjmyOc1hSGQ7vTh3gCLCVimb0nCSqY7YlzKZ
+	YuQ27pEbseuK/k5yoFwqH7bNEGnEziqX+ogV8p93FgVHfjI+iTcehjl3qGD7gbiHCDcekl
+	wkeeZRvW0o15qZi3XSmsAbfv9q58D/I=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-546-0UgyCIFeOkKUnqmXq84H8g-1; Thu,
+ 3 Dec 2026 09:22:30 +0000
+X-MC-Unique: 0UgyCIFeOkKUnqmXq84H8g-1
+X-Mimecast-MFC-AGG-ID: 0UgyCIFeOkKUnqmXq84H8g_1796289749
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E2148195C5AF;
+	Thu,  3 Dec 2026 09:22:28 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id D201F195604D;
+	Thu,  3 Dec 2026 09:22:26 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Thu,  3 Dec 2026 10:22:28 +0100 (CET)
+Date: Thu, 3 Dec 2026 10:22:25 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+d608d486bd3b7062bafc@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: Re: [PATCH] proc: use pid_has_task() in proc_inode_is_dead()
+Message-ID: <axE00Wj_a4LVpH7V@redhat.com>
+References: <20261202175210.4123870-1-zhangjiayi1014@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -71,11 +83,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axCkYqYo0E4DzscV@hammerspace.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+In-Reply-To: <20261202175210.4123870-1-zhangjiayi1014@gmail.com>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-Hi Mike,
+On 12/02, Jiayi Zhang wrote:
+>
+> --- a/fs/proc/base.c
+> +++ b/fs/proc/base.c
+> @@ -2064,7 +2064,7 @@ out:
+>  
+>  static inline bool proc_inode_is_dead(struct inode *inode)
+>  {
+> -	return !proc_pid(inode)->tasks[PIDTYPE_PID].first;
+> +	return !pid_has_task(proc_pid(inode), PIDTYPE_PID);
+>  }
 
-even when you drop me from the recipients list, all my points about
-forcing this benchmarketing code onto the kernel still stand.
+The same change is alredy in Christian' tree, see
+
+[PATCH] proc: use pid_has_task() in proc_inode_is_dead()
+https://lore.kernel.org/all/atObuVZXbl9n-zFq@redhat.com/
+
+Oleg.
 
