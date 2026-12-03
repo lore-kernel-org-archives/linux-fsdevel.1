@@ -1,60 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300049;
-	b=BgpdDQf0TQcukg+nwmjNUTWOGidfA/voQycW77ah2nS9IRRx0ng3ErVg5Ham/Pyva4tU
-	 xCBteHL4okV/NWXIh8eMJwL/oLYuvCb1cvXjgGs5SYrDVE6zLsYTkEeY0m53g6VK7YGSA
-	 UJ7MhGKYzrWsPbQ1xFnqggMZu4WVTC1ybvGf2GWacDemue9+Tk26YQlq7oWWE6qd9po8P
-	 rSUY/sxO5v3X3HVG4m5J8yAXBibIRhxtsUvQ5bjeanK6aGlTLRtudWNnw5F7RA2Pfb7Or
-	 8WI+QXnsbR+e+Njmk7l8t1PmlIkHwiWoUfE75Z1dYGiSChM1dOik5aKrsW6x9x2Bhjw==
+	t=1796300399;
+	b=RrIHOYTqG2xH0fGNqtPHDuzvIS61Dk02BWOQZLfoWU5JCzhVKP4k9vX27iOFCeXprlQL
+	 Ad3D0Jj0HsfEDlHzKwU0jy+VrhvK9pVUAjq775P2onk5suCgxq8oCPSpvZWZ+rPuhoYUZ
+	 eM1LgRX27m13xVMhQU7FclUzVS7AStcitln964Qzx1wdKLAYmvpx+0Xv3jWmc/9z9R2Ml
+	 NhmuzdEszRbPuYp5Gfhh1PGDsjbcZ7QWzyNbTaNcgVXvLGA3h0CJ9a8Y0927RBF8ec3GM
+	 zv0B1dmQwzeljTPOenYVMankyhJ/DLWuUeoB+XYzT1PHFaJz9ms8pbWpLEyEFJxE2dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300049;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=NiWLE7E3bd5qTA2K2Fd6tJtV648/Udkeas6y44B/LXg=;
-	b=SRB0U7XHiuN0nL+llnmxyTkDpBOLxTbp0Yd4IZB76/8e3qllPHn8EYo68UuXdNASy+tD
-	 zPred/iUJQzhRYs4W/NH61pBoU0dPdl6q8M31mCoaEVfa6/508LCDbur01xw4Vre4tiog
-	 N9PXbSMtSmI4qzkwPs21RhTvOrz+Qm1cIxlwP+QlGuJspoO4uTjQJY7KfPM//l3AqPCSz
-	 y8vHOlLujhZGBF+GAPtxF4qbcAC3hlmaV9C3ao3BMOkL5/x/VjKBBPaZzLPAdKtbgRVVv
-	 aWycCjjPxUSrtgrif0rPzVLVg9b/35F4FPh2yZdIVDJ1vBOZvhupJb4ls9ORTcoAUkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300399;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=RK9nGcfgnYKDEqvc1cegffb19USKUM6AchCzENK6AqE=;
+	b=2VKWON0lXRLBh1nNbnestZwzis3wwuNtWbgWaMBUXH3BCc4BIgbBKcg/ErxkaglBakME
+	 YLJYA3g5q5y7oOOcJOg8EbK6ZDZG1LPMRJUWsQmvyYnRxL+jtVRlmaOJcZSptpEhUdoIK
+	 l7U4h6LiK2mX+8S6v2tGKMxWtW66SYGgOaYJaytKccSOjLwmi91XhJGBuasttB4iP//MC
+	 eFfaqSp0SxvGKMsK6Gmotst6gEd3vkX3IROWugZM5ID0iqMP/UbjQIij3KCvXr9SyfXDV
+	 JnZdyy9c6HocfXDhsxbuEmtKWMsvGbFkHA314+KcevZ7Z/FMaxrObGfNEVSL0yCqbUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmhNkEgT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apa9eX8n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 341C3606BE99;
-	Thu,  3 Dec 2026 12:14:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4F7FD606A32C;
+	Thu,  3 Dec 2026 12:19:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmhNkEgT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1A451F00935;
-	Thu,  3 Dec 2026 12:14:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apa9eX8n
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 101F71F0089C;
+	Thu,  3 Dec 2026 12:19:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796300048;
-	bh=NiWLE7E3bd5qTA2K2Fd6tJtV648/Udkeas6y44B/LXg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mmhNkEgTHc32z164HIYkQ844wONP+ztUrmp32sAiDz0M1DqTcZ2jEPiGLNe5ISR/D
-	 9BBsoD63dXGLeT/9DO1sfNMpO1uBxXOf4IjYHbf1XgvQJJ7ZbMX5wan+4B7SS4lrCB
-	 Rj1+N4ybyngZWpktw+Rwsfn8lRMb3QM6kJ320IxeHuu/UBdvYSfUb4ydTGnpNDs0UW
-	 RzSB6GX4ndlL800mVV3OY/P6GO0H6S6DkSP5fEvqMTmzPl/BdRulg26B9BWDzV5i34
-	 fwZ8EXTT5hf27UnGi/4dw4R0JrxPrHaBMeT9hNEcTdC4PI9QzsAyL0dC9UzjJKW+oE
-	 I7oco0Xcf+C+w==
-Date: Thu, 3 Dec 2026 12:14:02 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Amir Goldstein <amir73il@gmail.com>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Dominik Maier <dmnk@google.com>, 
-	"David Hildenbrand (Arm)" <david@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	"Liam R . Howlett" <liam@infradead.org>, linux-fsdevel@vger.kernel.org, linux-unionfs@vger.kernel.org, 
-	linux-mm@kvack.org, dmnk+artist@google.com
-Subject: Re: [PATCH] backing-file: enforce write seals and writable mapping
- in mmap
-Message-ID: <axFcxdl_PG4kGvWG@gremlin>
-References: <20261203020416.3569911-1-dmnk@google.com>
- <e983d54f-bb4e-44ad-8aff-eb2c350082a6@kernel.org>
- <axEy7hfKP7glNo9X@gremlin>
- <CAOQ4uxgYLa1=HB2kM9L_6eMNARrqp53eRZ4=m+kJdgYbw3ObKQ@mail.gmail.com>
+	s=k20260515; t=1796300398;
+	bh=RK9nGcfgnYKDEqvc1cegffb19USKUM6AchCzENK6AqE=;
+	h=From:To:Cc:Subject:Date;
+	b=apa9eX8nN1rzzwCp82T7Xln9AFGEPlllU0IxKyNW3FH3A7s2kTBQOnKgaxJHgcnL8
+	 np6Bg9qaN4d3q86VwByXqrUh3+lQ7vk8IVtxcZ3ggxZskmN9YNBjZrYCb83OUlTGH3
+	 4tV2TBT5Q6WW/f9wfIlaVdGX8EmzX84f/6gTW/agc1IL3ZgF01XMGg1OcP7rtHUzZt
+	 lnreQjQuP6JuBEDOqd3dquJkrxqVKrAVsu7ke89f2m4ACmicNNke0nZFMZ2ExtOcTq
+	 jD3R+YIG1mc3os/F5iEtWCLWQLUP4z/rymJUbS7RFa3kV7RMex6VCL/KlJdPnh375u
+	 M0iq7WYQ0zUQQ==
+From: "syzbot" <syzbot@kernel.org>
+To: syzkaller-bugs@googlegroups.com, Krystian Kaniewski <krystianmkaniewski@gmail.com>, "Christian Brauner" <brauner@kernel.org>, "Dmitry Kasatkin" <dmitry.kasatkin@gmail.com>, "James Morris" <jmorris@namei.org>, <linux-fsdevel@vger.kernel.org>, <linux-integrity@vger.kernel.org>, <linux-security-module@vger.kernel.org>, "Paul Moore" <paul@paul-moore.com>, "Roberto Sassu" <roberto.sassu@huawei.com>, "Serge E. Hallyn" <serge@hallyn.com>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Mimi Zohar" <zohar@linux.ibm.com>
+Cc: eric.snowberg@oracle.com, jack@suse.cz, syzbot@lists.linux.dev
+Subject: [PATCH] ima: annotate iint->mutex per filesystem type and stacking depth
+Message-ID: <4281b2df-1f40-4c78-ae36-c5f1b05df7ee@mail.kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -64,62 +53,104 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAOQ4uxgYLa1=HB2kM9L_6eMNARrqp53eRZ4=m+kJdgYbw3ObKQ@mail.gmail.com>
+Date: Thu,  3 Dec 2026 12:19:58 +0000 (UTC)
 
-On Thu, Dec 03, 2026 at 11:16:45AM +0100, Amir Goldstein wrote:
-> On Thu, Dec 3, 2026 at 10:16 AM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
-> >
-> > On Thu, Dec 03, 2026 at 09:33:34AM +0100, David Hildenbrand (Arm) wrote:
-> > > On 12/3/26 03:04, Dominik Maier wrote:
-> > > > do_mmap() and mmap_region() check memfd write seals, FMODE_WRITE, and
-> > > > mapping_map_writable() on the outer file before calling ->mmap(). When
-> > > > backing_file_mmap() switches vma->vm_file onto a backing file,
-> > >
-> > > Ehm, what?
-> > >
-> > > Lorenzo am I daydreaming or is that completely shaky?
-> >
-> > Yeah sorry Dominik, this is making changes to core incorrectly, mixing and
-> > matching a bunch of things.
-> >
-> > The problem does seem genuine and local claude confirms that, but it needs a
-> > significant rework.
-> >
-> > Given workload the simplest thing is for me to take this over and address all
->
-> Lorenzo,
->
-> Do feel free to address anything you feel like in mm, but fwiw,
-> I believe the simplest thing is to not allow this from the start.
-> Dominic, please verify the attached patch.
+From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
 
-Oh perfect, this would be far more preferable thanks!
+ima_iint_lockdep_annotate() currently assigns a global lockdep class
+ima_iint_mutex_key[depth] indexed solely by inode->i_sb->s_stack_depth.
+Consequently, all non-stacked filesystems (s_stack_depth == 0) share the
+same lockdep class for iint->mutex, allowing lockdep to falsely bridge lock
+dependencies across unrelated filesystems.
 
-This patch did strike me as fixing the issue in the wrong place.
+With a custom IMA FILE_CHECK policy measuring files across filesystems,
+lockdep observes a false circular dependency cycle between overlayfs, ext4,
+and sysfs: overlayfs directory creation links ovl_i_mutex_dir_key to ext4
+sb_writers, opening an ext4 file with O_TRUNC links sb_writers to
+ima_iint_mutex_key[0] in process_measurement(), opening /sys/power/resume
+with O_RDWR links the same ima_iint_mutex_key[0] to kernfs of->mutex via
+integrity_kernel_read(), and writing an overlayfs path to /sys/power/resume
+acquires ovl_i_mutex_dir_key while holding of->mutex in resume_store().
 
-So if we could just get fuse to not even possibly do the wrong thing then this
-resolves things beautifully :)
+Fix this by adding per-filesystem-type lockdep keys
+i_ima_iint_key[FILESYSTEM_MAX_STACK_DEPTH + 1] (guarded by CONFIG_IMA) to
+struct file_system_type and updating ima_iint_lockdep_annotate() to set the
+class of iint->mutex to &sb->s_type->i_ima_iint_key[depth]. This isolates
+iint->mutex across unrelated filesystems, breaks the false cycle between
+ext4 and sysfs, and preserves distinct lockdep classes for each stacking
+layer (including nested overlayfs and pseudo-filesystems with s_stack_depth
+== FILESYSTEM_MAX_STACK_DEPTH).
 
->
-> Note that Christian has already queued a similar patch for banning
-> pseudo fs passthrough files [1].
+Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+da1d15f707a556f6e48c@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=da1d15f707a556f6e48c
+Link: https://syzkaller.appspot.com/ai_job?id=f0feaef1-2d84-47cc-908f-143543aa7da9
+Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
 
-Lovely!
+---
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 5b3a100ab..8fd02c303 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -2323,6 +2323,9 @@ struct file_system_type {
+ 	struct lock_class_key i_mutex_key;
+ 	struct lock_class_key invalidate_lock_key;
+ 	struct lock_class_key i_mutex_dir_key;
++#ifdef CONFIG_IMA
++	struct lock_class_key i_ima_iint_key[FILESYSTEM_MAX_STACK_DEPTH + 1];
++#endif
+ 
+ 	struct lock_class_key d_lookup_key;
+ };
+diff --git a/security/integrity/ima/ima_iint.c b/security/integrity/ima/ima_iint.c
+index 00b249101..9372a2eec 100644
+--- a/security/integrity/ima/ima_iint.c
++++ b/security/integrity/ima/ima_iint.c
+@@ -32,26 +32,26 @@ struct ima_iint_cache *ima_iint_find(struct inode *inode)
+ 	return ima_inode_get_iint(inode);
+ }
+ 
+-#define IMA_MAX_NESTING (FILESYSTEM_MAX_STACK_DEPTH + 1)
+-
+ /*
+- * It is not clear that IMA should be nested at all, but as long is it measures
+- * files both on overlayfs and on underlying fs, we need to annotate the iint
+- * mutex to avoid lockdep false positives related to IMA + overlayfs.
+- * See ovl_lockdep_annotate_inode_mutex_key() for more details.
++ * Annotate the iint mutex per filesystem type and stacking depth to avoid
++ * lockdep false positives across unrelated filesystems as well as between
++ * stacked filesystems (e.g. overlayfs, including nested overlayfs) and their
++ * underlying filesystems.
++ * See lockdep_annotate_inode_mutex_key() and
++ * ovl_lockdep_annotate_inode_mutex_key() for more details.
+  */
+ static inline void ima_iint_lockdep_annotate(struct ima_iint_cache *iint,
+ 					     struct inode *inode)
+ {
+ #ifdef CONFIG_LOCKDEP
+-	static struct lock_class_key ima_iint_mutex_key[IMA_MAX_NESTING];
+-
+-	int depth = inode->i_sb->s_stack_depth;
++	struct super_block *sb = inode->i_sb;
++	struct file_system_type *type = sb->s_type;
++	int depth = sb->s_stack_depth;
+ 
+-	if (WARN_ON_ONCE(depth < 0 || depth >= IMA_MAX_NESTING))
++	if (WARN_ON_ONCE(depth < 0 || depth > FILESYSTEM_MAX_STACK_DEPTH))
+ 		depth = 0;
+ 
+-	lockdep_set_class(&iint->mutex, &ima_iint_mutex_key[depth]);
++	lockdep_set_class(&iint->mutex, &type->i_ima_iint_key[depth]);
+ #endif
+ }
+ 
 
->
-> Miklos, do you concur?
->
-> Thanks,
-> Amir.
->
-> P.S. I intentionally placed the gate outside the S_IFMT switch
-> to future-proof non-regular passthrough file types.
->
-> [1] https://lore.kernel.org/linux-fsdevel/20261110-work-loop-pseudo-v1-38-4c998976c6c7@kernel.org/
 
-
---
-Cheers, Lorenzo
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+The person who has signed off on the patch is responsible for
+addressing comments.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
