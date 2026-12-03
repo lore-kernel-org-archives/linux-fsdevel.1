@@ -1,49 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300399;
-	b=RrIHOYTqG2xH0fGNqtPHDuzvIS61Dk02BWOQZLfoWU5JCzhVKP4k9vX27iOFCeXprlQL
-	 Ad3D0Jj0HsfEDlHzKwU0jy+VrhvK9pVUAjq775P2onk5suCgxq8oCPSpvZWZ+rPuhoYUZ
-	 eM1LgRX27m13xVMhQU7FclUzVS7AStcitln964Qzx1wdKLAYmvpx+0Xv3jWmc/9z9R2Ml
-	 NhmuzdEszRbPuYp5Gfhh1PGDsjbcZ7QWzyNbTaNcgVXvLGA3h0CJ9a8Y0927RBF8ec3GM
-	 zv0B1dmQwzeljTPOenYVMankyhJ/DLWuUeoB+XYzT1PHFaJz9ms8pbWpLEyEFJxE2dQ==
+	t=1796301435;
+	b=OIuVanWvGa5A6x5QRHhcyYxWRDPNV3O1IJVPwCP78v4Fknk3ZHjkRjY4oWL2PfWj0sVb
+	 GfCOSjGyKLwP+DmMl7QhYm5j0HWiW8RVcVnqL0QIDe7Z4uaOiVDh38gh9wKsgujVGMxyW
+	 xL0164otqEdlyf/E9kdrM5wl1RDXl3kNt4ce0D597RDsA8aLo3XRN8VkylNVV2q2CK9vP
+	 7rncozeihdgAQgsWFQh4TE9ZwdNk0jsjSAtNzoH/NbXhsA8YS7ikErVzne8BXEupuVem9
+	 M/wO7tgjAzcoAfGEmgoeFkCGfFTVu/xLpjcInrcPDx5DVQT5WiEAIzY3GY0XaXxJlLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300399;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=RK9nGcfgnYKDEqvc1cegffb19USKUM6AchCzENK6AqE=;
-	b=2VKWON0lXRLBh1nNbnestZwzis3wwuNtWbgWaMBUXH3BCc4BIgbBKcg/ErxkaglBakME
-	 YLJYA3g5q5y7oOOcJOg8EbK6ZDZG1LPMRJUWsQmvyYnRxL+jtVRlmaOJcZSptpEhUdoIK
-	 l7U4h6LiK2mX+8S6v2tGKMxWtW66SYGgOaYJaytKccSOjLwmi91XhJGBuasttB4iP//MC
-	 eFfaqSp0SxvGKMsK6Gmotst6gEd3vkX3IROWugZM5ID0iqMP/UbjQIij3KCvXr9SyfXDV
-	 JnZdyy9c6HocfXDhsxbuEmtKWMsvGbFkHA314+KcevZ7Z/FMaxrObGfNEVSL0yCqbUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301435;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=AHC2yD8sfJWR1XfldPPxn9AVl8ttXvEwc1kQ0/V5i5Q=;
+	b=EziHbNyW6UPmyS1+B8B6Pwcr/mgRw0MhV/fKFpYwRSU62FjP+9+4B9WGoqcuXpSLFKOm
+	 8JMkXZ5eSEImDDikIFaZ5p0Izu7feE1kPlE2RRZ3p77rFmLYR/OTwNdVq/r9UTz+QuiR/
+	 z0SYeBIiy1vOtKbYttNvFdRUekedOPJThcF/nmDXFvzi5c01buuySUEu3sYmlCtuvQUDy
+	 rA/hxu/V87jTU8TssbU4B008QI0wy6SIxGwyXYltouyrqkL72NgzgrAZHPFo1lp3t37Tx
+	 BS8uCeIjnx+L17KofDDI6DvPyFkWIHRJTzIV0rJuJhP4N36Szrs3SxWzoxS2+f/ESXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apa9eX8n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ji6QtGd+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4F7FD606A32C;
-	Thu,  3 Dec 2026 12:19:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A788606A332;
+	Thu,  3 Dec 2026 12:37:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apa9eX8n
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 101F71F0089C;
-	Thu,  3 Dec 2026 12:19:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ji6QtGd+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83B961F00893;
+	Thu,  3 Dec 2026 12:36:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796300398;
-	bh=RK9nGcfgnYKDEqvc1cegffb19USKUM6AchCzENK6AqE=;
-	h=From:To:Cc:Subject:Date;
-	b=apa9eX8nN1rzzwCp82T7Xln9AFGEPlllU0IxKyNW3FH3A7s2kTBQOnKgaxJHgcnL8
-	 np6Bg9qaN4d3q86VwByXqrUh3+lQ7vk8IVtxcZ3ggxZskmN9YNBjZrYCb83OUlTGH3
-	 4tV2TBT5Q6WW/f9wfIlaVdGX8EmzX84f/6gTW/agc1IL3ZgF01XMGg1OcP7rtHUzZt
-	 lnreQjQuP6JuBEDOqd3dquJkrxqVKrAVsu7ke89f2m4ACmicNNke0nZFMZ2ExtOcTq
-	 jD3R+YIG1mc3os/F5iEtWCLWQLUP4z/rymJUbS7RFa3kV7RMex6VCL/KlJdPnh375u
-	 M0iq7WYQ0zUQQ==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-bugs@googlegroups.com, Krystian Kaniewski <krystianmkaniewski@gmail.com>, "Christian Brauner" <brauner@kernel.org>, "Dmitry Kasatkin" <dmitry.kasatkin@gmail.com>, "James Morris" <jmorris@namei.org>, <linux-fsdevel@vger.kernel.org>, <linux-integrity@vger.kernel.org>, <linux-security-module@vger.kernel.org>, "Paul Moore" <paul@paul-moore.com>, "Roberto Sassu" <roberto.sassu@huawei.com>, "Serge E. Hallyn" <serge@hallyn.com>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Mimi Zohar" <zohar@linux.ibm.com>
-Cc: eric.snowberg@oracle.com, jack@suse.cz, syzbot@lists.linux.dev
-Subject: [PATCH] ima: annotate iint->mutex per filesystem type and stacking depth
-Message-ID: <4281b2df-1f40-4c78-ae36-c5f1b05df7ee@mail.kernel.org>
+	s=k20260515; t=1796301434;
+	bh=AHC2yD8sfJWR1XfldPPxn9AVl8ttXvEwc1kQ0/V5i5Q=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ji6QtGd+xy1cBoWCaLsc1sI0fe+fHCpqU+lMYzFIl2KRr/CoCqcJOPCfn7Bb3NVIT
+	 v7erjE1oHiSUyGCAojegvwFr9Vh4fBOgwzhKrcv3L2ex4BEOj5c6hL+vu0H/ZS0CRU
+	 7IFwyTS7ibXLV6luRW5Yz2kJT3x8bMoPwFWF2bFOO+ln9rPirHqIJrfQ4ieiSMcQb7
+	 Ch0ViDJ6R5xeedmXPRLvl67Cid1/kbk3ENItiF1BSK0S4dBb/F1Z6lgnvSAcsCb0gI
+	 RxhkvTltuwm0zE5CRRYDuKl9ci0PSuPS4rQ7gR+fA0t0C+r4G1w6mY5MRgVePz+L4o
+	 VuFZP9h2s289Q==
+Message-ID: <dca1acb0-df43-49ba-a0f3-f65b674bb8fd@kernel.org>
+Date: Thu, 3 Dec 2026 13:36:48 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -53,104 +51,178 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 29/32] mm/ksm: use a migration counter to detect KSM folio
+ migration
+To: "Gregory Price (Meta)" <gourry@gourry.net>
+Cc: Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-29-f66094116801@kernel.org>
+ <179627564549.2841792.13187972375134523049.b4-reply@b4>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <179627564549.2841792.13187972375134523049.b4-reply@b4>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Thu,  3 Dec 2026 12:19:58 +0000 (UTC)
+Content-Transfer-Encoding: 7bit
 
-From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+On 12/3/26 06:27, Gregory Price (Meta) wrote:
+> On 2026-11-29 11:07 +0100, David Hildenbrand (Arm) wrote:
+>> ksm_get_folio() holds no reference on the folio referenced by
+>> stable_node->kpfn. If the folio at stable_node->kpfn is no longer our KSM
+>> folio, it was either freed or migrated. When freed, we can drop the
+>> stable node; when migrated, we have to look again for the migrated
+>> folio.
+>>
+>> However, a second migration might have migrated the KSM folio back to
+>> the very same page in the meantime: stable_node->kpfn would be
+>> effectively unchanged and the KSM folio is still alive.
+>>
+>> Consequently, we might remove the stable node of a KSM folio that is
+>> still mapped, resulting in a use-after-free of the stable node, for
+>> example, in rmap_walk_ksm().
+>>
+>> Let's fix it by storing a migration counter in the upper bits of
+>> stable_node->kpfn, incremented on each migration of the KSM folio. The
+>> existing check whether the value changed will then also detect a KSM
+>> folio that migrated back, and a freed KSM folio will still be detected
+>> as such.
+>>
+>> As a pfn never needs more than 64 - PAGE_SHIFT bits, convert
+>> stable_node->kpfn to a u64, and use the remaining PAGE_SHIFT bits (at
+>> least 12) for the counter. A wrap-around would require 4096 migrations
+>> of the KSM folio while ksmd is between two reads in ksm_get_folio():
+>> not relevant in practice, because even two migrations back and forth
+>> would be hard to hit.
+>>
+>> This change doesn't grow the size of a stable node on 64-bit, which is
+>> what we care about. We don't care about 32-bit and likely we should make
+>> KSM 64-bit-only soon.
+>>
+>> Note that on 32-bit, the pfn will always reside in the lower 32 bits,
+>> and every update changes the upper 32 bits, which hold the counter. So
+>> even if we read a value torn by a concurrent update (2x32-bit accesses),
+>> the pfn will be valid, and due to the existing barriers, the value
+>> cannot look unchanged after a migration.
+>>
+>> Rename stable_node->kpfn to stable_node->kpfn_seq to catch all users,
+>> and add helpers to access the pfn.
+>>
+>> This has low urgency, as it should be extremely hard to hit in practice.
+>> As this was not reproducible and wasn't reported so far, and the change
+>> is not trivial to backport, let's not CC stable.
+>>
+>> Fixes: c8d6553b9580 ("ksm: make KSM page migration possible")
+>> Reported-by: Chris Mason <mason@kernel.org>
+>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> 
+> Did finally reproduce the UAF.  It was very convoluted and required
+> root to get there.
+> 
+> I don't love the new counter but i don't have a better suggestion so
+> bleugh.
 
-ima_iint_lockdep_annotate() currently assigns a global lockdep class
-ima_iint_mutex_key[depth] indexed solely by inode->i_sb->s_stack_depth.
-Consequently, all non-stacked filesystems (s_stack_depth == 0) share the
-same lockdep class for iint->mutex, allowing lockdep to falsely bridge lock
-dependencies across unrelated filesystems.
+Yeah, I don't like it as well, but I didn't find something nicer. I had two
+alternatives:
 
-With a custom IMA FILE_CHECK policy measuring files across filesystems,
-lockdep observes a false circular dependency cycle between overlayfs, ext4,
-and sysfs: overlayfs directory creation links ovl_i_mutex_dir_key to ext4
-sb_writers, opening an ext4 file with O_TRUNC links sb_writers to
-ima_iint_mutex_key[0] in process_measurement(), opening /sys/power/resume
-with O_RDWR links the same ima_iint_mutex_key[0] to kernfs of->mutex via
-integrity_kernel_read(), and writing an overlayfs path to /sys/power/resume
-acquires ovl_i_mutex_dir_key while holding of->mutex in resume_store().
+1) Use a seqcount: increases the size of an rmap_item, which we don't want.
 
-Fix this by adding per-filesystem-type lockdep keys
-i_ima_iint_key[FILESYSTEM_MAX_STACK_DEPTH + 1] (guarded by CONFIG_IMA) to
-struct file_system_type and updating ima_iint_lockdep_annotate() to set the
-class of iint->mutex to &sb->s_type->i_ima_iint_key[depth]. This isolates
-iint->mutex across unrelated filesystems, breaks the false cycle between
-ext4 and sysfs, and preserves distinct lockdep classes for each stacking
-layer (including nested overlayfs and pseudo-filesystems with s_stack_depth
-== FILESYSTEM_MAX_STACK_DEPTH).
+2) Use a global seqcount: we then need locks and deal with concurrent migration,
+   turned nasty real quick.
 
-Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+da1d15f707a556f6e48c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=da1d15f707a556f6e48c
-Link: https://syzkaller.appspot.com/ai_job?id=f0feaef1-2d84-47cc-908f-143543aa7da9
-Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+I also played with the idea of detecting just a single move back and forth by
+using a single bit, but it didn't really improve things compared to the more
+generic version.
 
----
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 5b3a100ab..8fd02c303 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -2323,6 +2323,9 @@ struct file_system_type {
- 	struct lock_class_key i_mutex_key;
- 	struct lock_class_key invalidate_lock_key;
- 	struct lock_class_key i_mutex_dir_key;
-+#ifdef CONFIG_IMA
-+	struct lock_class_key i_ima_iint_key[FILESYSTEM_MAX_STACK_DEPTH + 1];
-+#endif
- 
- 	struct lock_class_key d_lookup_key;
- };
-diff --git a/security/integrity/ima/ima_iint.c b/security/integrity/ima/ima_iint.c
-index 00b249101..9372a2eec 100644
---- a/security/integrity/ima/ima_iint.c
-+++ b/security/integrity/ima/ima_iint.c
-@@ -32,26 +32,26 @@ struct ima_iint_cache *ima_iint_find(struct inode *inode)
- 	return ima_inode_get_iint(inode);
- }
- 
--#define IMA_MAX_NESTING (FILESYSTEM_MAX_STACK_DEPTH + 1)
--
- /*
-- * It is not clear that IMA should be nested at all, but as long is it measures
-- * files both on overlayfs and on underlying fs, we need to annotate the iint
-- * mutex to avoid lockdep false positives related to IMA + overlayfs.
-- * See ovl_lockdep_annotate_inode_mutex_key() for more details.
-+ * Annotate the iint mutex per filesystem type and stacking depth to avoid
-+ * lockdep false positives across unrelated filesystems as well as between
-+ * stacked filesystems (e.g. overlayfs, including nested overlayfs) and their
-+ * underlying filesystems.
-+ * See lockdep_annotate_inode_mutex_key() and
-+ * ovl_lockdep_annotate_inode_mutex_key() for more details.
-  */
- static inline void ima_iint_lockdep_annotate(struct ima_iint_cache *iint,
- 					     struct inode *inode)
- {
- #ifdef CONFIG_LOCKDEP
--	static struct lock_class_key ima_iint_mutex_key[IMA_MAX_NESTING];
--
--	int depth = inode->i_sb->s_stack_depth;
-+	struct super_block *sb = inode->i_sb;
-+	struct file_system_type *type = sb->s_type;
-+	int depth = sb->s_stack_depth;
- 
--	if (WARN_ON_ONCE(depth < 0 || depth >= IMA_MAX_NESTING))
-+	if (WARN_ON_ONCE(depth < 0 || depth > FILESYSTEM_MAX_STACK_DEPTH))
- 		depth = 0;
- 
--	lockdep_set_class(&iint->mutex, &ima_iint_mutex_key[depth]);
-+	lockdep_set_class(&iint->mutex, &type->i_ima_iint_key[depth]);
- #endif
- }
- 
+Thanks!
 
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 -- 
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-The person who has signed off on the patch is responsible for
-addressing comments.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Cheers,
+
+David
