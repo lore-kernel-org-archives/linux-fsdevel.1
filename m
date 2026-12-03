@@ -1,94 +1,95 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796341728;
-	b=1Sjiu2q1YJZLbbbajOatkuu9kU9KzSx/sjdvmDB7fm9lx8sjZEVieusa3EEOB0AFF9+a
-	 tVDZcvY1YZAKBOyv+oY9w8gOW3pPMDOO6vuw0vP/JpZCQEZrujadw5KewXfR718pyTZlM
-	 1hqLsRMYivdSkwXKLoDaAdHDHBtuklzPJtAw+nqQsL8XOyHJjsFPZMguJfqQ8B6BX0uw+
-	 YTyZGOqserKPNPx3WKc4EyBJNzFqCJfv3+7/iOSYMomkGAV1mJj2dnZi4Z4w6fxxiM1s1
-	 E5oKDqPQHz1sZLKrbu4Wjknyk3LV5EF3hpx1zV5BqQsWSA07YcmVW8vh8ETwVIFTehQ==
+	t=1796341922;
+	b=U6DHdfu9vDNcCOwFC4cMf8EAFofKZ/pMF8jPFZ5KBdbIjsbqg9IyUEi5fy8LlhAXjf7z
+	 ybN1Cmo7B2QU5cuffvmeLKm09ZV5RNl9Vdd3fAJrlhajqy4R7Xups0PqzHSMa5z6t0cQB
+	 fyPRhueRIpD9hXl3OPcxsOMKBxnWn0mREFW4j43nOPS/fZGua79ff2z4J5lm3f2f/whyr
+	 3QevUt2Mob7rCc6qQ1Tz6M/AivinEuP03JvXf2eIuN3+QhPwuLj4pppXKrQ9VZCnHZ3F4
+	 /78nl4uf1iU2ee0/vd9X4jjJeq+qNmdjeT1WDV615AFWpM9AWq81r6ss37JiTVUGrWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796341728;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796341922;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
 	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=XHi8+14T0Oo1ABoTseyzrOQm1zwxpUfSoOnky8YpfaA=;
-	b=dnjvi5Pwk5tH/eP4KeC+xW7H5BfzPKaTLPEz+i+Wj+MIL1rGnjYZ6VeqDG2Ce3I8k/mC
-	 HQgvVeVoV+VIKAmW8SA2BDBZve+1c62xJCk0sqXow0k0IJgD2NrI/5HQc57PbUwiuZTDh
-	 Su5VH/ds6p60LoK8eLK1OL6UMlCa6EbmIpgHvEUttCV/eQ4JZkiKsQJdDANE9xyzNgIYJ
-	 FS9YsrCxSWmu+/W6fpvILvNADGRILZoIaPHX/A8KVjvik4FFmbxVCdbwCJlD/jU8v14Je
-	 SnSEZD2e6Ls+Cbhu3dTTpn0+n2nqeo08dVGsSq9Kfe9eDV+8cLUiWeK/ZqHFTE5IESw==
+	bh=oEcHEPQ4IQQPK44ByK5FmfyCJcDo+jAu4fGVdQgFBo0=;
+	b=aviMXEk0iV+tL5X1uoEHcE+nbyuzYmh38Tx8m+227/nEJK17AeDUctOHsQzLssEX2lDe
+	 xQfAnZZ1Pkz2fTZ1lcKlkgAekgafLPNjedKvh0zfjeYmINZtretmYtggfiTZK/hwYUsl1
+	 xoBfMYw2ySTl3yUK/J1Ip+qxPJQ7tSxB9ZrdHV9CEVTyqCujaZcvKBFw7GqbmlxGxLEKI
+	 7U+w41V/tJJd+e2yee9Bzu2Yzi7ANfGiUa5AcI/nJ9QCJzfIAQ5MviumatRI/cn8CKYKV
+	 hOCcz/0h5XViFXD2O5fA1eoX1FRWTkt3qBujfhynKoWxIsgnmUyem7OFmYI/fCbPUvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dubeyko.com;
 	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bscGeC5z;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OqtIbqTq;
 	arc=none smtp.remote-ip=209.85.128.171
 Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED3E606A330
-	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 23:48:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ED3E606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70BF4606A32C
+	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 23:52:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70BF4606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bscGeC5z
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b595601695so3661117b3.3
-        for <linux-fsdevel@vger.kernel.org>; Thu, 03 Dec 2026 15:48:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OqtIbqTq
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4efdc8c20so2316927b3.1
+        for <linux-fsdevel@vger.kernel.org>; Thu, 03 Dec 2026 15:52:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796341726; x=1796946526; darn=vger.kernel.org;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796341921; x=1796946721; darn=vger.kernel.org;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XHi8+14T0Oo1ABoTseyzrOQm1zwxpUfSoOnky8YpfaA=;
-        b=bscGeC5zUSVDs/eFQ2u+YRIgq2EIitTwAOoSpwWEmbPjU9yAQC2SbDoMpJCFX+Z/fD
-         C9LOABfSC3FbxfK1BshCUbaWJ1L9HbV0LXFP9fH1j4hM46d5bd7Kuj+IPCjLajxlEgl/
-         CuUvts3KjuF5ifbJm+6cA4IM6yWQiKcX9bZOpHRcq3bE4Kq5SRtkhH+Pr/wFP7OJdJr6
-         dBMG6Pzq6TAyTBg1V3omRkTSr8K42MMbM1RW/2Qtqw3WToRDIlaBPtB2wXOJdhrVfdzv
-         F+pioVPdqRGQGYZ3NfMvLthcdVcZspLJ2ORFS0AvqMDays6P8htLBEdfQl8iJrXHhXB4
-         My2Q==
+        bh=oEcHEPQ4IQQPK44ByK5FmfyCJcDo+jAu4fGVdQgFBo0=;
+        b=OqtIbqTq9cWNvmFuaT/vzx08W4iWRMiw2iR1MG6LwN9hrngZyiJDj3OBZVHPbdwhW6
+         ic9KSyE4p+BtmnBqFytE7cKcUPVoiFXd8fxfSjMOx7yhAzPzHaGzGe4vyeZxMoy7ICWs
+         R+wbVSGK4gRE1F9iVFwH3Mh17Kzgf6XFt0uM2Q7Z23H/veqeMYxTvU5EmIV+Fwb2V4jT
+         eP9uP4pC4X+DFeBNEPG3Js5xQ2rpiiArqvbd1cLXAOAKkkPKDBIakKhu6ZynHPTsD/1g
+         QrQ5aii8EfGFrcEfJQIbUvK3HWvTiZoTBAJLqCPpE1O2JYOpbnWDv9gZid0647lnx3QR
+         POjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796341726; x=1796946526;
+        d=1e100.net; s=20260707; t=1796341921; x=1796946721;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=XHi8+14T0Oo1ABoTseyzrOQm1zwxpUfSoOnky8YpfaA=;
-        b=eMWCp5xT+Rw09WWHAP3mFMdGGi+dtXqJe0bF2lEjKtaTBQDoz5kzllnguQPP8yJX0H
-         YwCbR1/+zdxj0mjy+lDi11iO1PoK40EKHqBRsjIp7gsOz8jk4EqPvzOucYvdAP0oebp0
-         nPN4OwoCb1MBKN04mgbZIKpXpq2yMSuaawDoUGGskrQgmMimIHJesPeDc5IxuCCh56WE
-         mypEhzWGM0fSe3hHIV+p2+0TBEmcBc19N17nHX0q9GaZY9njDWIYijJ6F5nLR71x0i6b
-         uwMRxbsfTjbo8Ib9KP9eyq/mlnMrJhhtsJqrAoLhogaM5IWkH6DxlZnq5DwjRiB0Gqm5
-         JNMA==
-X-Gm-Message-State: APuU4Z+ygxvAtcI6/jpfvul6CL9tRrTbFTternoKhEk9qV/hat2rBmtm
-	A0xerLoGyFvdUmK/D5d9GMN8BXgNTc2ZGmz18zEo9eC9k5XQwvJtT3H4UTFT6wnepjc=
-X-Gm-Gg: AZFdTZcNZAUCLMFTD1xYWLO+ieKgRDNb6P73cBx3vmKG/KbQd9vHPifHX8mDMbaA6sg
-	nqmpF6ahDWiipYjDXw5LJ69QTiUFRVIrOQ2AUF+B0wmVbANL9nX/+Wcz7mWn3c3bb6mvH5Q1qkN
-	/4n7RRfs6ELu4l7k6xHEVzz8Lt6b6pGAMH7kAxP5e09zJAh6DqmDaWX6xXjqh812PdRKqamjV7N
-	ocwbBSbJzNt8oBrVFRf9F8lq/US7KJmHJQRG3UvaVOSyPkD8pR0BVeMmapseyHiVN0JSIFkaD1k
-	XNQEfFclDUMEacVjRV3LA3Pf/29HBgE1XKCfLNBqWzQ0w8XYH78wq60JI/BN6Wd/TZ6FyalUVTO
-	GCJakgYcLkKCXiVgL6A0nxwxyB8EEwBDGFJSLF3ak9K5XZZazk27CpyJbezaCgHQAJ/5f0vCJUU
-	mpvT9xL6DA8tGF4w0guv3vCzvSM7dTgnmPuenGDoYfL4yOGU9F15sqvkoKBt9xVc9aVQF98aj8+
-	zwAdG5ki85pAmoukCZ6Y1ggfAXSBh1dqeXCPGoMTzitEvB2gNJHRYmzjHvFOpnLJGxVjhlfou+y
-	gy2KWDJisccjDZ6VeO865vPTLwIFWdX2pTSogfWf/lRWe14znSmq23CZWyWjqjGwTeehGejPKvQ
-	1w6GK+cjYi64nDyKg5bVoMA+ib3pw988AhoVazTbDAe4ig9aH7pBCuTFywoYxPHJAc3xPJy339O
-	ifNcOZ0x03qWVH8Xbk/Oc=
-X-Received: by 2002:a05:690e:bc8:b0:67b:fe2a:42e with SMTP id 956f58d0204a3-67f7249526amr127983d50.154.1796341726479;
-        Thu, 03 Dec 2026 15:48:46 -0800 (PST)
+        bh=oEcHEPQ4IQQPK44ByK5FmfyCJcDo+jAu4fGVdQgFBo0=;
+        b=QcR655UxjHTGWWmkdWUDB4OTSF01VXzXOEJ9pGuOFaN+Tjgkn3xPeHaw97OQLYHD0F
+         jIkKxatQk783GciBh0YePelrncz5CA3KG3Lu5polW5NHLUXWt/AUI7Ci7AElP/AtwdXa
+         jcmr53FuwP9O7a4u6kCqxBVj5B8zVUmCI0MUSivuRnHFyqY10DOKUcAfosNZWX50xBb0
+         KntsCxQlvnZW+vQCruGkaOGo64qCVevRUsOJsrGaJzjPUgQvN+NIOkxfY3St9ZZXadPZ
+         U/wVMTsDaX9ta6CEwciZ9/N3MoziIMm1cxM2dIZAG6JIuQBmieb9xSqXOVQAIqkeZxkh
+         JTZg==
+X-Gm-Message-State: APuU4Z97GuP864SbsgdZIjdNBlP4uzVPfMlJSLwgDRTkBPQLB8SNg/Ly
+	GesrDdOdH1+qx2I7dQrVyQ71GkP8bcc4JTEHxI77rIm/SFkl8MUvEkjbP2tjX1dBBHk=
+X-Gm-Gg: AZFdTZeRsctM1o6nYU1ZRw/docZBxmCfuH7335IGwzeTPh7luwGVDHRmYS0WWZrBDTG
+	F89iEbDo04JpCkRwwA0SMcfdV1KLR95NmLZNLps/LKJFBn69g+tTYAxvIY6c9G6fWro266RAzHv
+	4w+LZI9VCtzGcD5/txJ00QnIz3AfoGHqPediTn0UdpoGkkmh01nRO2J8OVMpmCbcNdCYK9ncKC2
+	PvDfS+2unuCG54nrGWZ7U7/axpWo4wlHAkVZJ5f0UC3gIQxllTXwnMKJQhbPrBveVjFBlhZnsUh
+	wXGvjHIqAAToF1tofFECkfzGxEM1xy3beDf5dHMyGBHkr2oRwhFwu4GzkrwuzwNfgjVwqsl+cyd
+	gBudECRSLDY9cmnfVdeLsq4J7RaCfD+3tL7+2d7hMcdpBzXc4R0Xo7mY8imSpgD9+UYOkxIAP9h
+	zHKnM7yJxk2TWMtuuYfz/kS76gdzxPlnxEb91lTCajmKZxVpJ4A8cvRa7Zt0TcqvRhN5NAvWZ13
+	AtWsDooOWyEP3g+LmR3mqCK2+1IfH5+4EzV+IetbPlFUvm0X3fzw612O+Gs0FGzu18qOET8+n3Y
+	PFDuTpBvmikyC5uHWg53loIVZLH7mL0O7HfPN8RHoFYssrOLXxT3matCxvK0j6RnJemxgusB9Lq
+	yp9BCH5qsRyyw+1PZ7F8Klfcrtg2yzHjcVOZiXzOE6E0IP1OXqHVMMzVogaCPVfMdcKfqRJ6pgM
+	W6C2NbCVI3KZsi41NU5xE=
+X-Received: by 2002:a05:690c:c96:b0:8b3:1fab:fbdc with SMTP id 00721157ae682-8b660de5d2dmr2692387b3.64.1796341921316;
+        Thu, 03 Dec 2026 15:52:01 -0800 (PST)
 Received: from ?IPv6:2600:1700:6476:1430:8a82:9efd:4df6:308d? ([2600:1700:6476:1430:8a82:9efd:4df6:308d])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd1b54fsm343093d50.15.2026.12.03.15.48.44
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b658c45ff8sm2617167b3.0.2026.12.03.15.52.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 15:48:45 -0800 (PST)
-Message-ID: <03ff15b3673a0a027b7a9abaa7ac14d86ce6fae7.camel@dubeyko.com>
-Subject: Re: [PATCH] hfs: validate catalog key name length
+        Thu, 03 Dec 2026 15:52:00 -0800 (PST)
+Message-ID: <1eff926161520f9dd05def25e20bfd4e6c97fc20.camel@dubeyko.com>
+Subject: Re: [PATCH] hfsplus: validate attribute key name length
 From: Viacheslav Dubeyko <slava@dubeyko.com>
 To: Kyuwon Cho <kyuwon.cho@skku.edu>, John Paul Adrian Glaubitz
 	 <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>
 Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 15:48:44 -0800
-In-Reply-To: <179619831256.1663618.8521911735854986516@skku.edu>
-References: <179619831256.1663618.8521911735854986516@skku.edu>
+Date: Thu, 03 Dec 2026 15:51:59 -0800
+In-Reply-To: <c2d95803c40af074c4ea04773aef31b6b1fb9d3f.camel@dubeyko.com>
+References: <179619831256.1663618.16544869010167759924@skku.edu>
+	 <c2d95803c40af074c4ea04773aef31b6b1fb9d3f.camel@dubeyko.com>
 Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
  keydata=mQINBGgaTLYBEADaJc/WqWTeunGetXyyGJ5Za7b23M/ozuDCWCp+yWUa2GqQKH40dxRIR
  zshgOmAue7t9RQJU9lxZ4ZHWbi1Hzz85+0omefEdAKFmxTO6+CYV0g/sapU0wPJws3sC2Pbda9/eJ
@@ -135,140 +136,164 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Fri, 2026-12-04 at 01:53 +0900, Kyuwon Cho wrote:
-> A catalog key carries both an outer key length and an embedded Pascal
-> string length. hfs_brec_keylen() validates the former, but
-> hfs_cat_keycmp() trusts the latter when comparing names. A corrupted
-> catalog can therefore make hfs_strcmp() read beyond the key buffer.
+On Thu, 2026-12-03 at 15:34 -0800, Viacheslav Dubeyko wrote:
+> On Fri, 2026-12-04 at 01:48 +0900, Kyuwon Cho wrote:
+> > An attributes B-tree key carries both an outer key length and an
+> > embedded
+> > Unicode string length. hfs_brec_keylen() bounds the former, but
+> > hfsplus_attr_bin_cmp_key() trusts the latter. A corrupted
+> > attributes
+> > tree
+> > can therefore make hfsplus_strcmp() read beyond the key buffer.
+> >=20
+> > Require the embedded name length to fit the format limit and to
+> > describe
+> > the same key size as the outer length before copying the key out of
+> > the
+> > B-tree node.
 >=20
-> Require the two lengths to describe the same key before copying it
-> out
-> of the B-tree node.
-
-Thanks for the report. The issue is real: hfs_strcmp() doesn't limit
-the length at all, while the key buffers have room for HFS_NAMELEN (31)
-characters only. However, this patch breaks valid HFS volumes. Please,
-see my comments below.
-
+> Thanks for the report and the patch. The issue is real. The
+> attributes
+> tree's max_key_len is fixed at HFSPLUS_ATTR_KEYLEN - 2 by
+> hfs_btree_open(), so the key buffer has room for only 127 Unicode
+> characters, while hfsplus_strcmp() clamps the length to
+> HFSPLUS_MAX_STRLEN (255) only.
 >=20
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
+> However, I believe the fix is incomplete. Please, see my comments
+> below.
 >=20
-> The reproducer creates and mounts a crafted HFS image, then resumes a
-> directory read at a catalog record whose embedded name length exceeds
-> the key. Mounting the image requires root in the initial namespace.
+> >=20
+> > Fixes: 3e05ca20fb57 ("hfsplus: add functionality of manipulating by
+> > records in attributes tree")
+> > Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> > ---
+> > The issue was found by an LLM-guided test generator that we are
+> > developing as a research prototype.
+> >=20
+> > The reproducer creates and mounts a crafted HFS+ image, then
+> > removes
+> > a
+> > file whose attribute record has an embedded name length larger than
+> > its
+> > key. Mounting the image requires root in the initial namespace.
+> >=20
+> > The decoded trace is:
+> >=20
+> > =C2=A0 BUG: KASAN: slab-out-of-bounds in hfsplus_strcmp
+> > (fs/hfsplus/unicode.c:107)
+> > =C2=A0 Read of size 2 at addr ff11000012fa4a18 by task test/116
+> > =C2=A0 Call Trace:
+> > =C2=A0=C2=A0 hfsplus_strcmp (fs/hfsplus/unicode.c:107)
+> > =C2=A0=C2=A0 hfs_find_rec_by_key (fs/hfsplus/bfind.c:90)
+> > =C2=A0=C2=A0 __hfsplus_brec_find (fs/hfsplus/bfind.c:129)
+> > =C2=A0=C2=A0 hfsplus_brec_remove (fs/hfsplus/brec.c:224)
+> > =C2=A0=C2=A0 __hfsplus_delete_attr (fs/hfsplus/attributes.c:339)
+> > =C2=A0=C2=A0 hfsplus_delete_all_attrs (fs/hfsplus/attributes.c:444)
+> > =C2=A0=C2=A0 hfsplus_delete_cat (fs/hfsplus/catalog.c:415)
+> > =C2=A0=C2=A0 hfsplus_unlink (fs/hfsplus/dir.c:400)
+> >=20
+> > The patch was tested on v7.4-rc5 and rebased onto the HFS tree
+> > commit
+> > a2c27efbbd43 ("hfsplus: fix UAF in hfsplus_cat_write_inode()").
+> >=20
+> > =C2=A0fs/hfsplus/brec.c | 12 ++++++++++++
+> > =C2=A01 file changed, 12 insertions(+)
+> >=20
+> > diff --git a/fs/hfsplus/brec.c b/fs/hfsplus/brec.c
+> > index f416e562d439..b75dbadbab9b 100644
+> > --- a/fs/hfsplus/brec.c
+> > +++ b/fs/hfsplus/brec.c
+> > @@ -66,6 +66,18 @@ u16 hfs_brec_keylen(struct hfs_bnode *node, u16
+> > rec)
+> > =C2=A0				retval);
+> > =C2=A0			retval =3D U16_MAX;
+> > =C2=A0		}
 >=20
-> The decoded trace is:
+> If the outer key length is too large, retval is already U16_MAX here,
+> but we still fall through into the new check and print a second error
+> for the same record. Could we return early (or use else if) here?
 >=20
-> =C2=A0 BUG: KASAN: slab-out-of-bounds in hfs_strcmp (fs/hfs/string.c:87)
-> =C2=A0 Read of size 1 at addr ff11000011bd1ace by task test/115
-> =C2=A0 Call Trace:
-> =C2=A0=C2=A0 hfs_strcmp (fs/hfs/string.c:87)
-> =C2=A0=C2=A0 __hfs_brec_find (fs/hfs/bfind.c:78)
-> =C2=A0=C2=A0 hfs_brec_find (fs/hfs/bfind.c:147)
-> =C2=A0=C2=A0 hfs_readdir (fs/hfs/dir.c:103)
-> =C2=A0=C2=A0 iterate_dir (fs/readdir.c:114)
-> =C2=A0=C2=A0 __x64_sys_getdents64 (fs/readdir.c:404 fs/readdir.c:389)
+> Frankly speaking, the function becomes grow. We need to refactor the
+> code. Even now the code looks not very clear.
 >=20
-> The patch was tested on v7.4-rc5 and rebased onto the HFS tree commit
-> a2c27efbbd43 ("hfsplus: fix UAF in hfsplus_cat_write_inode()").
+> > +		if (node->tree->cnid =3D=3D HFSPLUS_ATTR_CNID) {
 >=20
-> =C2=A0fs/hfs/brec.c | 17 +++++++++++++++++
-> =C2=A01 file changed, 17 insertions(+)
+> We check tree CNID in multiple places. Probably, we need some helper
+> function(s).
 >=20
-> diff --git a/fs/hfs/brec.c b/fs/hfs/brec.c
-> index 1ca1ee9f73ef..aa6ac734e926 100644
-> --- a/fs/hfs/brec.c
-> +++ b/fs/hfs/brec.c
-> @@ -59,6 +59,23 @@ u16 hfs_brec_keylen(struct hfs_bnode *node, u16
-> rec)
-> =C2=A0			}
-> =C2=A0		}
-> =C2=A0	}
-> +	if (node->tree->cnid =3D=3D HFS_CAT_CNID) {
+> > +			u16 name_len =3D hfs_bnode_read_u16(node,
+> > recoff +
+> > +				offsetof(struct hfsplus_attr_key,
+> > key_name.length));
+>=20
+> The record length (len) is not checked against
+> offsetof(struct hfsplus_attr_key, key_name.unicode) before reading
+> the
+> name length. hfs_bnode_read_u16() stays within the node, so this is
+> not
+> a memory safety issue, but for a short record we read the name length
+> from the next record or from the offset table. I would prefer to
+> reject
+> such a record explicitly instead of relying on the equality check
+> below
+> failing by accident.
+>=20
+> Frankly speaking, logic looks confusing. I think we need to make the
+> code more easy to understand.
+>=20
+> > +
+> > +			if (name_len > HFSPLUS_ATTR_MAX_STRLEN ||
+> > +			=C2=A0=C2=A0=C2=A0 retval !=3D offsetof(struct
+> > hfsplus_attr_key,
+> > +					=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 key_name.unicode) +
+> > +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 name_len *
+> > sizeof(hfsplus_unichr)) {
+>=20
+> It looks like we need a dedicated function for this check.
+>=20
+> retval !=3D offsetof(struct hfsplus_attr_key,
+> +					=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 key_name.unicode) +
+> +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 name_len *
+> sizeof(hfsplus_unichr)
+>=20
+> Are you sure that this is correct? This logic is complicated and
+> require more clean code.
+>=20
+>=20
+> > +				pr_err("invalid attribute name
+> > length\n");
+>=20
+> Could you please make the message more informative? For example,
+> the name length, key length, node ID and record index. It would help
+> a lot in analyzing corruption reports.
+>=20
 
-We check this multiple times in multiple places. So, we need a spacial
-helper(s) fir likewise check.
+The main problem: hfs_brec_keylen() is not the only path that copies
+a key from a b-tree node into a key buffer. hfs_bnode_read_key() reads
+keys into fd->search_key without calling hfs_brec_keylen():
 
-This check is executed for index nodes too. But HFS catalog index keys
-have fixed size: the key length byte is always max_key_len (37),
-independently of the name length. Mac OS creates the index keys this
-way, and so does the Linux driver:
+  - hfs_brec_insert(): updating the parent key (brec.c:151) and reading
+    the index key from the new node after a split (brec.c:169);
+  - hfs_brec_update_parent(): brec.c:467 and brec.c:479.
 
-  fs/hfs/brec.c, hfs_brec_insert():
-        fd->search_key->key_len =3D tree->max_key_len;
+Then __hfs_brec_find() compares fd->key against fd->search_key, and
+hfsplus_strcmp() trusts the name length of fd->search_key as well.
+During a node split, the first record of the new node has been moved
+from the old node and has not necessarily passed through
+hfs_brec_keylen(). So I think a crafted attributes tree with a
+setxattr that triggers a split could reach the same out-of-bounds read
+via fd->search_key.
 
-  fs/hfs/brec.c, hfs_btree_inc_height():
-        hfs_bnode_write_u8(new_node, 14, tree->max_key_len);
+Could you please move the name length validation into a small helper
+and call it from both hfs_brec_keylen() and hfs_bnode_read_key()?
 
-So, for any index record with a name shorter than 31 characters, the
-check below fails, hfs_brec_keylen() returns 0, and __hfs_brec_find()
-returns -EINVAL. As a result, any catalog lookup that goes through an
-index node will fail. It means that any volume whose catalog has more
-than one leaf node becomes unusable.
+Please also note that Ozgun Kultekin's series ("hfs/hfsplus: pass
+the key buffer size to hfs_bnode_read_key()") is changing
+hfs_bnode_read_key() right now. It would be easier to rebase v2 on top
+of that series.
 
-The existing code already handles fixed-size index keys in the first
-branch of hfs_brec_keylen(), but the new check ignores it.
-
-> +		u8 key_len, name_len;
-> +
-> +		recoff =3D hfs_bnode_read_u16(node, node->tree-
-> >node_size -
-> +					=C2=A0=C2=A0=C2=A0 (rec + 1) * 2);
-> +		if (!recoff)
-> +			return 0;
-> +
-> +		key_len =3D hfs_bnode_read_u8(node, recoff);
-
-The code above this check distinguishes HFS_TREE_BIGKEYS, but here the
-key length is always read as u8. A crafted header with BIGKEYS set
-for the catalog tree makes this read the wrong byte.
-
-Also, the record length is not checked before reading CName.len.
-
-> +		name_len =3D hfs_bnode_read_u8(node, recoff +
-> +				offsetof(struct hfs_cat_key,
-> CName.len));
-> +		if (key_len !=3D offsetof(struct hfs_cat_key,
-> CName.name) -
-> +				sizeof(u8) + name_len) {
-
-Even for leaf records, equality is stricter than we need. For memory
-safety it is enough that the name fits into the key (name_len <=3D
-key_len - 6) and name_len <=3D HFS_NAMELEN. I would prefer not to reject
-old volumes because of the key padding.
-
-> +			pr_err("invalid catalog name length\n");
-
-Could you please make the message more informative (node ID, record
-index, key and name lengths)?
-
-> +			return 0;
-> +		}
-> +	}
-> =C2=A0	return retval;
-> =C2=A0}
-> =C2=A0
-
-Moreover, as with the HFS+ patch, hfs_brec_keylen() is not the only
-path that copies a key from a b-tree node. hfs_bnode_read_key() reads
-keys into fd->search_key in hfs_brec_insert() and
-hfs_brec_update_parent() without calling hfs_brec_keylen(), and
-hfs_cat_keycmp() trusts the name length of fd->search_key too.
-
-I think the simplest and most robust fix for HFS is to limit both
-name lengths to HFS_NAMELEN in hfs_cat_keycmp(), the same way as
-hfs_hash_dentry() already does. The fd->key and fd->search_key buffers
-are always max_key_len + 2 bytes long, so the comparison will never
-go beyond the buffer, independently of which path has filled it in.
-It doesn't affect fixed-size index keys at all. If we would like to
-report such records as corrupted, then an additional check
-(name_len <=3D key_len - 6) could be added for leaf records only.
-
-And could you please share the reproducer (or the crafted image)?
+Finally, could you please share the reproducer (or the crafted image)?
+It would be useful for checking v2 and for regression testing.
 
 Thanks,
 Slava.
