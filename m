@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796281084;
-	b=B1zNMMiSAKnrmgQUR/xBvhxFzleY/K/r+5uUHI3EWE29fu3goms5/MZmRfL7tSJUqfZo
-	 uPABZfxHIWVZd1l/Qn/yAjdBwJBm9G4EUqCupsaHqnz+v2ahB6JUD5oDtZIRXoG0vpb4n
-	 bPN+dmudj3ce5o52Wgv1glVot1kKXqlozaRplfnVQtWLql71PE2jexRA80JACfXM6kFUD
-	 ysE/mYHPBGnmMy3Kr+fJwZ8uXFKWcU4UcQgnZ8bZuhRmlhPL8KyL8Vyk97a6q9Wr/pcbJ
-	 /QpyLTviK4xHH/r/C01habs3S8RCmB+r7Ta5xozrHvFaI397Vq9CdlxB3+wjm2I1rYA==
+	t=1796281204;
+	b=eS9WBV4SjyzhLRxoHMzLq3m3gBe0661JSKDWVUOi4COKQ/9irI5cpKEp3IVU7C8gH2t7
+	 pdUqzh+SG74B1QmA2mdTmLn8JzjM1ZGPd7OsHHttvPm6PHvZn0yWbivH+4GTwlUU0Esgj
+	 7ZG3PwfbCQfVfzmI4VAcwQ4hbO8nij+sYrkJ8IP5D43mE+zl2gin4YSjm2Y6ZZlC3voAS
+	 9pxUKzVW/wgGgjziAUWZSefUKMIETRouqJbqUS+emvz/O0lvDE0KmapUCwVtQJQoZOfRV
+	 Kit7MSQPx4y0/db9AOjK6M9L/Jf6xmJWR+nNYNrTqXY7UQ9Tkj8KSS3dTeBI3YlLeuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281084;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281204;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
 	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
 	 Subject:From:To:Cc:Content-Type;
-	bh=bfKTL5klFBh6/xuTR5xhgnbjKQNFfyXgrVyw3d5rx70=;
-	b=A9aK2V6DBRbmzM+SguvFuMDlwA/PKrhdFTkWs3E7jwSUobZbfxJOlM9wsO+q9bjlLBeB
-	 zDzuCFJg6/m+C6cM3L0k3PO/ZCXAEYq67trZHamN2dHqQcrC7adOIt8tVwn1RK8cx8WgM
-	 4VvTwe66c8eoD4xcTV+Ga84rX/Pm/DIhv/yvIA9c9bsYtA6Yl5YFEa2EtrsimnyLulZV+
-	 FnplFCixkOGHRPOuc/WX8zEKPOBxIJJ2cNnNrIvxg3whpmZR3bj34YKv8cUOq6Fq5E/A/
-	 mE8vMXsmI45KwkTJsAO5E8tkKnOyU/FTDiDRfrL7hOfx0tJVFBBCDmIhy2Vj63ei6RQ==
+	bh=iRGSCJe75zpcWYp2frS9fFk+TkfUIio2efclXmbSnNg=;
+	b=dnu7zetIssQKiz1pTOtRaG4LhyZsv/zbY8JoIogj7tIwGL7Hu6tHV+hWFQ16DkLHI5ri
+	 iuHovFHS5LYFIOm4hu9XbHJmyqe0WW+As1GRIQZTHWu27najvGy0azu1Fksikw7GBK8X6
+	 Iw42Nhtf0xRYMQnnX3xcekdGfxjmMX2ooVP7ZsSuJMFUAp7Z1cNE0Mc6lY2SVzSfYe8so
+	 wTzTVxF/Ce481uNkgf9AhRmv1anRf3yrZn6/v54D9ywiOujgYauIaa+tAderfKZcwJ+Jw
+	 DrQacb0ozzMEUn+l80u7gkmRAQbIWaHfQJmff4fGXwN+pk975/oJ9aWtjcEfW+ImwhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=syzkaller.appspotmail.com;
 	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.161.70
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	arc=none smtp.remote-ip=209.85.161.72
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 578E5606A32C
-	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 06:58:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 578E5606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ABCE606A32D
+	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 07:00:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ABCE606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-6e1fc036608so7051815eaf.0
-        for <linux-fsdevel@vger.kernel.org>; Wed, 02 Dec 2026 22:58:03 -0800 (PST)
+Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-702889d6f22so5961531eaf.3
+        for <linux-fsdevel@vger.kernel.org>; Wed, 02 Dec 2026 23:00:03 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796281082; x=1796885882;
+        d=1e100.net; s=20260707; t=1796281203; x=1796886003;
         h=content-type:cc:to:from:subject:message-id:in-reply-to:date
          :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=bfKTL5klFBh6/xuTR5xhgnbjKQNFfyXgrVyw3d5rx70=;
-        b=qOLAelylLtMQcCSuTPqJhaz2REjfQ1Cb+C7rQc4lpA8X2lMCmFDYXTddP8wdDHhqOW
-         /Lhe0zxzvwif+5xfpr/F35fBIn+kzpr8i+uBJjQWfyT24UlG/dZt14VfWCB+rOwLaby1
-         QbDL18JRS+RJZgMEadpfPbAZ7nlJ12nW6kCMgSR48/1uEDTeqhuWdoAkmRnViNgjEQ8F
-         UpMMi+bwGnu6aeM1AuDXJD9h4L+EshjSHtncCM9g+8e0WrFEtdWWR+KnMIILLotCwE/F
-         GXkyxxCqwue4Xya3XgwVr0USZNq/8+Yz+cVcj8BGMlPUd++XIx43gq3lutrtxZK8Nbpu
-         Wj6w==
-X-Forwarded-Encrypted: i=1; AL+hErGBNpITJOHZ41JkwOKHb6yKCnCD9nBvXV4Tliov6+UxUFuTVhq2WyXC2oAeZRe3QxBLLmB+zydCGQS5Ajwl@vger.kernel.org
-X-Gm-Message-State: APuU4Z/JVNFXoDptee4bdmQf5ircqJ8MUaTEOPSChaXF13TUFMwIClXV
-	Jtck30uMqzcYxYf8NPq2ZEdsnvcwxD9byLztvgmttf4hrCRlTggPG90dNxBXQg20lxdqOIslJ6Q
-	nuMDhHHUXHyV0cLVtdDF9diZ1bvEV0YnLfg77AGdZKUKOYHx3SlRV6eD/n2w=
+        bh=iRGSCJe75zpcWYp2frS9fFk+TkfUIio2efclXmbSnNg=;
+        b=OuPkpgfziPzuodI7IT6wMgq7CzZZ/yGb1sf6xRoKAg98/d0lOaPvurq+5K7thpjCDn
+         Zb1ZMjHH+szMu8MdedfBkqfhwYMTv3rha0W/VGwsne9+MPVCc+nO5awqrdW0VOobPlyi
+         mTY6QxJiuk42IHk1kAMBThC5lp13iNnO67a2z2UNIZy+DeA+VU8h0NF9OGt/icawavMd
+         Fyk1cZzj/ifmST/gCVZilLgnODAa5b6x1wdNrGdw82f0aRBseXfsp1ZjUaMhH3MUEnwK
+         CosHjtuknQUigyk8s25XtpTHboHCkgu95eQQ8bxiE+aqpYxVEKCyE7AMPQ3bJbcGXHFw
+         DI0Q==
+X-Forwarded-Encrypted: i=1; AL+hErF7BQ/CD44AeXGrJRFVTICdEfzNpO/8uecT3+lGHM02sV3Y7jRuluoc/YlakD7SAjdwX2601nrrGdg1rifD@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Dk2NH9bfYfepL8qBYo6cU/c89UTX1mucgdin4MBpwx+bEhqDS
+	i1iOBO+wnGR+LsOJp2Nfex4nXGLikKrTW6eJApADsLhBN56ksMvSSOfd8yvd05pR2jzvUADyNFd
+	CQkBJs8Aj7kwyiV6k3JH6fPmGG16TFnxvVweS2rjD2g0EvO7m39qLron688E=
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -58,88 +58,87 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:a781:10b0:71a:e4a8:bebf with SMTP id
- 006d021491bc7-71b395bb303mr24083937eaf.90.1796281082466; Wed, 02 Dec 2026
- 22:58:02 -0800 (PST)
-Date: Wed, 02 Dec 2026 22:58:02 -0800
-In-Reply-To: <20261126-fix-krn-ntfs3-inline-read-v1-1-30d32e60a4f5@windriver.com>
+X-Received: by 2002:a05:6820:1387:b0:71b:1d8c:af83 with SMTP id
+ 006d021491bc7-71b39038c51mr34885042eaf.0.1796281203019; Wed, 02 Dec 2026
+ 23:00:03 -0800 (PST)
+Date: Wed, 02 Dec 2026 23:00:03 -0800
+In-Reply-To: <20261126190847.3064508-1-heyheyco@gmail.com>
 X-Google-Appengine-App-Id: s~syzkaller
 X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1112fa.8e3793c5.1bab8b.1374.GAE@google.com>
-Subject: [syzbot ci] Re: fs/ntfs3: serialize size changes with mapping->invalidate_lock
-From: syzbot ci <syzbot+ci33500ef5eb641d2c@syzkaller.appspotmail.com>
-To: almaz.alexandrovich@paragon-software.com, devnull@kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	mostafa.amin@windriver.com, ntfs3@lists.linux.dev, stable@vger.kernel.org, 
-	syzbot@syzkaller.appspotmail.com
+Message-ID: <6b111373.3ba11d86.1c9c77.0048.GAE@google.com>
+Subject: [syzbot ci] Re: xarray: fix index jumping backwards in xas_find_marked()
+From: syzbot ci <syzbot+cif1b1747c51179b79@syzkaller.appspotmail.com>
+To: akpm@linux-foundation.org, heyheyco@gmail.com, 
+	krystianmkaniewski@gmail.com, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, willy@infradead.org
 Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
 
 syzbot ci has tested the following series
 
-[v1] fs/ntfs3: serialize size changes with mapping->invalidate_lock
-https://lore.kernel.org/all/20261126-fix-krn-ntfs3-inline-read-v1-1-30d32e60a4f5@windriver.com
-* [PATCH] fs/ntfs3: serialize size changes with mapping->invalidate_lock
+[v2] xarray: fix index jumping backwards in xas_find_marked()
+https://lore.kernel.org/all/20261126190847.3064508-1-heyheyco@gmail.com
+* [PATCH v2] xarray: fix index jumping backwards in xas_find_marked()
 
 and found the following issue:
-WARNING in pagecache_isize_extended
+UBSAN: shift-out-of-bounds in xa_find
 
 Full report is available here:
-https://ci.syzbot.org/series/c16040ba-3e2a-4031-91a3-340e5cd61789
+https://ci.syzbot.org/series/c1effee3-f992-4c4c-a1f3-63e64e1fa823
 
 ***
 
-WARNING in pagecache_isize_extended
+UBSAN: shift-out-of-bounds in xa_find
 
-tree:      axboe
-URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux.git
-base:      b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+tree:      mm-new
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/akpm/mm.git
+base:      7903e5d4dcaa83ff649ac1573619e7dc35c84116
 arch:      amd64
 compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/fe45e83c-56f0-4dc1-8f7a-8ff7cc57d73a/config
-syz repro: https://ci.syzbot.org/findings/ca80e5b5-60f4-449e-97dc-a1df732fb72e/syz_repro
+config:    https://ci.syzbot.org/builds/5a93f427-8e6a-4190-863a-de5526fa8d7c/config
 
-ntfs3(loop0): Failed to load $Extend (-22).
-ntfs3(loop0): Failed to initialize $Extend.
 ------------[ cut here ]------------
-to > inode->i_size
-WARNING: mm/truncate.c:902 at pagecache_isize_extended+0x42f/0x500 mm/truncate.c:902, CPU#1: syz.0.17/5880
-Modules linked in:
-CPU: 1 UID: 0 PID: 5880 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(full) 
+UBSAN: shift-out-of-bounds in lib/xarray.c:1530:20
+shift exponent 60 is too large for 32-bit type 'unsigned int'
+CPU: 0 UID: 0 PID: 35 Comm: kworker/0:2 Not tainted syzkaller #0 PREEMPT(full) 
 Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-RIP: 0010:pagecache_isize_extended+0x42f/0x500 mm/truncate.c:902
-Code: 5d 41 5e 41 5f 5d e9 20 77 fe ff e8 cb 15 b3 ff 48 83 c4 18 5b 41 5c 41 5d 41 5e 41 5f 5d c3 cc cc cc cc cc e8 b2 15 b3 ff 90 <0f> 0b 90 e9 64 fc ff ff 44 89 e1 80 e1 07 38 c1 0f 8c ff fb ff ff
-RSP: 0018:ffffc9000375fad0 EFLAGS: 00010293
-RAX: ffffffff82161b7e RBX: 000000000003f000 RCX: ffff8881605e5a00
-RDX: 0000000000000000 RSI: 000000000007e000 RDI: 000000000008fff5
-RBP: dffffc0000000000 R08: ffffc9000375fa67 R09: 1ffff920006ebf4c
-R10: dffffc0000000000 R11: fffff520006ebf4d R12: 000000000000000c
-R13: 000000000007e000 R14: 000000000008fff5 R15: ffff8881b8bab3c0
-FS:  00007fd5818c86c0(0000) GS:ffff8882a77fc000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 0000001b2de63fff CR3: 000000010d756000 CR4: 00000000000006f0
+Workqueue: events debugfs_reap_work
 Call Trace:
  <TASK>
- ntfs_setattr+0x357/0x660 fs/ntfs3/file.c:745
- notify_change+0xbba/0xea0 fs/attr.c:556
- do_truncate+0x1c2/0x250 fs/open.c:68
- vfs_truncate+0x4b7/0x540 fs/open.c:118
- ksys_truncate+0xf3/0x1c0 fs/open.c:142
- __do_sys_truncate fs/open.c:154 [inline]
- __se_sys_truncate fs/open.c:152 [inline]
- __x64_sys_truncate+0x5b/0x70 fs/open.c:152
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fd5809a9b59
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007fd5818c8028 EFLAGS: 00000246 ORIG_RAX: 000000000000004c
-RAX: ffffffffffffffda RBX: 00007fd580c35fa0 RCX: 00007fd5809a9b59
-RDX: 0000000000000000 RSI: 000000000008fff5 RDI: 0000200000022400
-RBP: 00007fd580a3a18b R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007fd580c36038 R14: 00007fd580c35fa0 R15: 00007fffd021e188
+ dump_stack_lvl+0xe8/0x150
+ ubsan_epilogue+0xa/0x30
+ __ubsan_handle_shift_out_of_bounds+0x36d/0x400
+ xas_find_marked+0x106f/0x15b0
+ xa_find+0x17a/0x2b0
+ debugfs_reap_work+0x97/0x210
+ process_scheduled_works+0xc5d/0x1650
+ worker_thread+0xa47/0xfb0
+ kthread+0x38b/0x480
+ ret_from_fork+0x514/0xb70
+ ret_from_fork_asm+0x1a/0x30
  </TASK>
+---[ end trace ]---
+Kernel panic - not syncing: UBSAN: panic_on_warn set ...
+CPU: 0 UID: 0 PID: 35 Comm: kworker/0:2 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Workqueue: events debugfs_reap_work
+Call Trace:
+ <TASK>
+ vpanic+0x26f/0x710
+ panic+0xc5/0xd0
+ check_panic_on_warn+0x89/0xb0
+ __ubsan_handle_shift_out_of_bounds+0x36d/0x400
+ xas_find_marked+0x106f/0x15b0
+ xa_find+0x17a/0x2b0
+ debugfs_reap_work+0x97/0x210
+ process_scheduled_works+0xc5d/0x1650
+ worker_thread+0xa47/0xfb0
+ kthread+0x38b/0x480
+ ret_from_fork+0x514/0xb70
+ ret_from_fork_asm+0x1a/0x30
+ </TASK>
+Kernel Offset: disabled
+Rebooting in 86400 seconds..
 
 
 ***
