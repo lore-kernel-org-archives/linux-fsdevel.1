@@ -1,101 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796339615;
-	b=e7TkaAd44Wvf8f8DAiGsifkQzdZsmzIlLOsmSEz1MANwf8iiGD/16Z6gVKaamkMFIbx0
-	 KJHGlYpO7pwWlN+b4JHrjYahQPP2QIym4ob33dlBaO7qWtxPT2WDB9BYRWb8kXaExoZMW
-	 JANBHYXheEWFBKSKPlhOs040yjPUJ22d+ApgsZSUXYORQtjlsM0FHpbRUtUbZnbMKn3df
-	 syPkGRyH7fsY1lQuge/NBLpH5HzuQqwYOFRpKKFQYQ4az+RqCQLu4lkDD3ypDPryttPYC
-	 ulbU1ESJVpKnKfKeeCeDQj2YI4QWxJFCfn+CDRb/FQF9xbIEwbNxmph9NXnjiCZdzlQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796339615;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Wq3X/LvcmMI+Go4/NBcqy2TVr4YacRZUYxGm3qVqKvU=;
-	b=FsyZ/PVYmkV8hMVedbucFUsITiQ8Vfm7USxXqc2EFTxRDsPeOJACZ/XIsG9+rWKVI1+d
-	 9DLekDuDhufe58QEDfKwPMCbDuoJr92DFo46XOwWb0KCuQZWWI34MFYvBL/LEcyz5uapb
-	 UyKZJqBu1zEM4DomYHbf0S5FwPvwTa+60ogNVrG7Pq/ZXSMomRHiJR1i950+lkw139HUy
-	 ePL1AM8AaqCwj/STef65CKGY7RqnUvmGu7DIIXOEPkZGvOfm4dmPAzIXCXSzrjR1S6qtJ
-	 /xycnjCvy02l3/FukU5f9uSFL7MBEtKRRRKlgs8C9vuSZfTGybdvNK03RLCZpN4688Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i8Ha57bW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796339847;
+	b=ANBTer4+BJEIe17A28oWwlvU46FibyOJE0da7UmbyFYgmo+yxwyUDhTxGfgHQ8g34F3N
+	 siNdwR2gFOwvC9XxNsgZNH2kz4agUSAgdsAQKuqXRuJcolOx5kElOe+Qz08N0r2ag8JIs
+	 uP+iELxIyn7KWPGHH6qW+NWY799k3vjZI95CN37WGnump54A+mW2fP3F2V0Da+fO8DK0z
+	 g3BGUoQUCA3Joq0nJjY/05dszEdVgQN/p+2JI/I9ZBlUKDP9++P2ACOG7wKZZP6npi071
+	 Ith65Yl5RU9FWpTG/BB8W7YSv2WM5Np4gIvMVZ5S88Uee7TTzMHLj++sdPW0j/tN+wg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796339847;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NVrrWDXjuVmtSKs2Uy/3447ISGTe+jNwYV5/PIddAoY=;
+	b=ubQtG7exneDj7QtauuzY8SMI/LQTniGj5U6YGp9FnCZBz5UhWsE/gdyqhG4nieLwibQ1
+	 VXO44Ko8ahN0a6Ahip5r4hF7XoTNS9qSkbR+M946MLIs+kfnZOzL3RJE2Hsp3ZgPIkK4v
+	 4IBPfxtHj8xlvgsjA8z89mAEfYtKC5vcLPPE1nfrssY3Lqs8gLrFCT58/31NfLqTrrHhY
+	 +3x8voBLasBguyd9I+N000Kyj7fYvyhTyLkDODQXNde0ehs22QrDJ6Ddq2AhMSyEdOClJ
+	 jGl/AQwCeJ9ggOwpTfIvCc0vU26tpvIR9pMyxNgNVjEKC2f9B/TOgRAxAuw3QC0H/3A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bsbernd.com;
+	spf=pass smtp.mailfrom=bsbernd.com;
+	dkim=pass header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm2 header.b=VyVqaUhl;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=zjlhXWlT;
+	arc=none smtp.remote-ip=103.168.172.147
+Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 096F8606A334
-	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 23:13:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 096F8606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C1FF606A32C
+	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 23:17:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C1FF606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bsbernd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bsbernd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i8Ha57bW
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b887ca9f5cso484869a12.0
-        for <linux-fsdevel@vger.kernel.org>; Thu, 03 Dec 2026 15:13:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796339613; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ShPNaJbXFb80EKzQsXA3x4p5zZt4lCkhNf6yjq4V2EHNLxLhCHypufty9k6ZXNqc8O
-         VOEb6vsaD1Gb8Dl0GBnSdORNFtzoY7/FhjtUBqXGs9fiysLcp+iQ0KEyZj1KgX6o7Hbd
-         7i8SCNxdPkAQSTChXcKVjftLNpS4kQrNJRaecYbDLGb1VUKDQtYGGEwPP4ETwx8X3RoT
-         Tura2yYblCd/Af3ESctkUDh2QXuG2Iq9uGTPoE9uWZYKdQ65QMtjU26Z/zlB/5Q8l7gU
-         rt1TJswrJxfI+WswxdDlR+MknzAE7hnBS971qkRm/8Xd4kXitfnreSkVzRVyYPMn5ziz
-         gqZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Wq3X/LvcmMI+Go4/NBcqy2TVr4YacRZUYxGm3qVqKvU=;
-        fh=hyqjwl2Y8yuXUDnsC3d830+tElisOHVxW9HUfUJjpik=;
-        b=R+EyJAWXD6VsKSGeAINS4h/r5EwcZ388b2Ncxh++xXu3a2IEag6pctR145uMF0Kyte
-         yrfXgoTxIX/NYhKws9sImSPRcoQ2rRrQ8K5ohLZ+STTDbzaQWb8NdbGSyMNqIuVx5M2S
-         dydFzZ92x4bqbG7ZXmX3GoXW44WoN1sgEPJq97BawTqb6YRUtIvNfuc4dG2IoAP8Z/cG
-         QC88CcwxT4b8ktV8LXUueXItxYKX0AEzdnSWUSr3g5ccj3cugMNdHFC5ptV4srdyRSgX
-         XkRWYch80jwDRkH2ZESUb1AD85CAoDbQUBq5JF2Hj8Ns9oc5svWDK8Xb/F4bLVO4je1b
-         WveA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796339613; x=1796944413; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Wq3X/LvcmMI+Go4/NBcqy2TVr4YacRZUYxGm3qVqKvU=;
-        b=i8Ha57bWx21slRHy8JGVc/JGrvKka4iSEbw4Lj8oZdExQU0CRwC3pEQ4lOKA/LMCDm
-         lOJL6q0PoRRBDAiBOiypeFWNqhLl6iMYBajVHKgSkFsSYBGFgd+VjOinFv9mpd5GbKew
-         KwAngCTZ1JSuNVFWP+WWK+bH84Il54bEEczZ03BstWpa4eZtXKhLXC9CE9KZgyXtABga
-         LaG3OZ37H0JTWSxHhpZ6/FkI+m0Ua7u4+FOHwyLSBWhpiPzD4nv5mirnDWV4YqVIQTWW
-         4LgGfif7GEsq6xfnDvKYlckOki08st/FF01lKT8f/iFfAkPCDjBQgDyVLzk3Oe764uSi
-         nFtw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796339613; x=1796944413;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Wq3X/LvcmMI+Go4/NBcqy2TVr4YacRZUYxGm3qVqKvU=;
-        b=n+XitaPe4lZtRf/BFhrwdMUWKPa3exfIRWux8tOrgW18GWBcwVjGl5taOzkop7RD2d
-         FdLcnJKaBwQTAd5B8YDamrkGiJ53hOFB87CcgXeLsrUzSMWyOKp6Ow19jhwyrWhOquHt
-         pt7aUFWXGYsczQAEh3r72gF1ZSs72YURLCOynNaFYtJ/19VTIeuzQkdcDONbUGdvzB4v
-         DYKCnN+DruiGBiEY9rnqclCfHJafOhVNyXF5PWI9DIyFVhw9ICA2hO3U7rcsaw96Auh3
-         /TT0Z2nazYy1t0hojjFyx/QQFWVNPTELTiKLjnSvy3xqHccntnv3XASHuhymX3z0q/SR
-         k86Q==
-X-Forwarded-Encrypted: i=1; AL+hErEY3ywoSY1X4QJYY8u8rn+DDABFOaaQPZWBPo7lS84VL/a3iUNzHiRl3oJUWLMwMnmddeGqndgKyWbBTk1u@vger.kernel.org
-X-Gm-Message-State: APuU4Z/AGocLcf1x9mN18BrAsjg/abPhMmMmrlb4413QXf68RWNI1zJw
-	VqwOibCXBNLc76+eZgUcCZKrcPU5qGfKvsM/3UqoMS56+1z5H/pQr24GcwNtBCsrpQcIkFPwbxb
-	8JDTQOTIg+uEe1GNRcWSSNq6QyVPXoDA=
-X-Gm-Gg: AZFdTZfOe/Ml1cjJ0BZ988XtO83fyqoARbIRmF1c+nCJ14E0CO5ELJUcXFw3CibMLe7
-	cnFbgAz+NAp/cDycGpweKV5nSrPDcN8nc8qMqkhni6hYnA+wpaGJJ3YlU0ZM7oGGWPpWCDTq5Q5
-	MDkrN8ENQy/ln+WvaTa8yFrUAvBZp/xPDceSP2gaE6gCz+nYcNJbyU1EvKjNcjjlv0cUsOlz/3v
-	pMgHIEZ3K5FDuUHI9g+w8jQye8tgdpc7wkkIp7fztc1RwERF157LoC39TmIzu9g8u8B+aLKZIhj
-	BiJFWqCPNkGz6136mGEKETYQvkN4Hzn1zmoquXbxEw9lrFH8BAMT2zW8RxGqOIne4VJ4QhEnIne
-	gO1qiEe8ra5LrV0rx+PQDafEZJaP8sg7i7+TAx+4V0wdTnKb4cRWkoJRVs9+h6tpEbNQ+glj4bM
-	goWhh9/dOuckmu8Lk=
-X-Received: by 2002:a05:6402:1d52:b0:6bc:9242:fa82 with SMTP id
- 4fb4d7f45d1cf-6bcc163db13mr196212a12.34.1796339613054; Thu, 03 Dec 2026
- 15:13:33 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm2 header.b=VyVqaUhl;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=zjlhXWlT
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.phl.internal (Postfix) with ESMTP id 5131CEC0175
+	for <linux-fsdevel@vger.kernel.org>; Thu,  3 Dec 2026 18:17:26 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Thu, 03 Dec 2026 18:17:26 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bsbernd.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796339846;
+	 x=1796426246; bh=NVrrWDXjuVmtSKs2Uy/3447ISGTe+jNwYV5/PIddAoY=; b=
+	VyVqaUhllSzkMHBsH0GfewzUrp0beL2PHtqN3PY3xUwp70CKQ+WO2Th0Ja/dUbRa
+	TEwHqDdTmjKJHZm8e6R61Mq/lFdxaOW40XP3xH0KV8xXASCFxhCnx7epT0HhnyzE
+	El+s9qUnRp5Ibrg+OSo61Q4CLNYfhY8pFu9rCouWTgJ/CXBaRiMKisac6ydqDnBV
+	1m0zAWHanHPj6eRyqQB3RTaqWZgqS64VlP1oo/AtMm4kAOSwqgx3GPHPDSO4Hgjl
+	ar1gN7k9ufeLItqAJdTiVzPCHXmvSYGx44dYPH4Lmmjl+VlWs92Fi2k8/fpw/qiv
+	JdhP3p4ZOiSnFq9yefQyPg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796339846; x=
+	1796426246; bh=NVrrWDXjuVmtSKs2Uy/3447ISGTe+jNwYV5/PIddAoY=; b=z
+	jlhXWlTCVbB+bSHU2Izm3j7KGrxXBt6N53oQydr/ub1q8l01SD3sMPLATKmYCKWB
+	rlZi6p/xTKWGiNm8LgBcVk18dk81ZhvuBv0KLT3jzE1IH59k05YrnOkgx4FG/Szq
+	ahDjBZzK5CCzXZAxrNNlpr97N8RjyADwkxnrcb+2JGtF/7mH7KoPqGXuK79axrLB
+	clgcGLArOZk+tBoXaucw99udAokGPzg7NdTAFoiZD2Rk/czAj9KiqY3ZdGTDg6sm
+	26ozQfmlI0yTHzEPE5allXQTpBbTzgdyDV6DvzQGbIfSLRBH4325sLtEBK+FMI2m
+	tSJ8LFL2ajkaiE113EYZQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bsbernd.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796339846; d=bsbernd.com;
+	mf=PGJlcm5kQGJzYmVybmQuY29tPg==;
+	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm2:rsa-sha256:lKTncPcukrXFoiFv0xerQ1NykBlr898FqJtSIAlUIPpfqY5
+	jmizc1mpjYoPuDfzUWlu1JQJSgGpIs1VcbUvNtF0kwJVnXUTY6Yvl2Iiv8iUvEJR
+	YusrfTWzRlPctRGUsi+Q+jPfRHWcqCM8zsGNd1CcYRt2Kg4RF7W0ogyRbqYpaOZL
+	eIU6uTYGnrlTU9M5hp0YaJF1PLr8ICcdPs5AfQCIRcMis6jO945BSyeg+lHpaZuV
+	jr+7tvdH3zuTco1seTNExZX2pbpzhj58urUE9buTv+2XNuhA/tjXdPo8wEam06sl
+	AwoNr5Q7HDGpz4eUe4L+ZRhB8NDQegYz1aUY0PA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:a88VT1IRBPBXUCCO5IcsivNOHg73VqEqA56bZjYODv0=:2CRdvojrZEu6H0HqBeiB3gVN6vDEYD8MaCv1hv0IMrs=;
+X-ME-Sender: <xms:hfgRay1sBkRFwze8KH_yrA-JMH1l00BLoYWFECGnD4M7tBBSul8p_g>
+    <xme:hfgRaw7omTgZVXZBr3IkiULAIOjYzXyj6ty_UCvCV72Z3L8k4kslR0am6z3wtNkPc
+    C_vNhpwxJPU2BYisGBr46n5vg7x_Ey2jGwOE39Ql1OaCHNlaYfV>
+X-ME-Received: <xmr:hfgRa2SbPTkP11GCAfvyBWiRWm9sxTXrtE9_daNrdBXSQkyNFsz8dTxZKj8e0IbHU0RJeIlPnZVndznODrRM9iO82Jz4re8b7IPx-kd-sUIZEwCp_g>
+X-ME-Proxy-Cause: dmFkZTFx8hC/Ox7U9wA7dy7EZy6v/A+UaoAj2znHnSLCFL0e685COnAi0HejFsogkCzPr+
+    o+8LtrjJWuFPxI0qp9eAcNZ6UNC8menMJM0cdgiNuGOV9SZHgD7TtDAtegEN8w7W4E9qpl
+    7Jgy7tjTtZ0Pjt9p+0Rxh2pIwx+fGEhn73wvj+z9udSpTav4gNqy21SMHj1Y/bVZtFT6xB
+    8ko6SW0MQAAkfctS+3W1DIHu9nzjbl1MIjxm2D41bivCNJPsqrdlYuZM+R4DPNKyGLTV6b
+    Dsx3HUrdRj0ZgOJnCZdLTQmHRQSTh9aMT4Spv5TSYrb27hK3gxPneqQRgraWVyz3dNWqbS
+    xvispCZ4gwGz8UMCPqDOAZWX3/JBsctG5Rs0n/7r3nUlemsJHZR+2OAOk0GR2fotJukkW5
+    nEAZbniSTicGs1h6ItruxWx0OToggpnHM58b2A9t4Tvocv5OAvh0Le3XSfY43p7Fp3JU1Y
+    B47Fr3B4myJqzLGkm+x8vva4bCNdCE9PAvfuDZDaK2Qvkz2esLouNt1TO88F77Tf6M3ezg
+    GSgN3iZH03yoXRsD1vjqSwMHEs83j1iBI4cqn55wp6FoTtJ4aFie/bqGRfux3E7u3yL2S2
+    NfkZsIXNPUByNNXEZTM0xulzelKoTYg9EQaMDxFAJ40VvClQTJo0IJEV1Rfg
+X-ME-Proxy: <xmx:hfgRa9U-teOOeDOcuuTrW1HPtJj3np3SnxpFfNP3lwieglsXnjvf8g>
+    <xmx:hvgRazG1hbO89c1I7j5n7ndv-ywiC3ot_84tIO9eHwNThPjlEoNmCw>
+    <xmx:hvgRa4f94kKz71EA9985JBMwn0Ya9PcY46N2HFbRcPDoOi8xzcDlqQ>
+    <xmx:hvgRa0pKev5Rjm7Alq1z15Ssgt7QUEXrxG3BkyTKVsojN4FAraRVsw>
+    <xmx:hvgRa13WAHPn1NTY5GMIhBv03f0ejycUJdYek9yXZ6-991ElfsFHVD4G>
+Feedback-ID: i5c2e48a5:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 18:17:24 -0500 (EST)
+Message-ID: <f878a08e-6ea9-45a5-b4aa-618a754268f1@bsbernd.com>
+Date: Fri, 4 Dec 2026 00:17:23 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -105,894 +119,282 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202215427.798262-1-koray.fra@gmail.com> <20261202215427.798262-4-koray.fra@gmail.com>
-In-Reply-To: <20261202215427.798262-4-koray.fra@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Fri, 4 Dec 2026 00:13:20 +0100
-X-Gm-Features: Aa3M54qAPCcF8khaoalYkC-SXS9oFQfdrNDEjjBeXFvOiCv2sOe34gUaw5IoA08
-Message-ID: <CAOQ4uxgtiFXP=JYgj_451DrACaCync1acQwfescBRGKxRtm80w@mail.gmail.com>
-Subject: Re: [PATCH v4 3/7] fs: add xflags masks to fileattr API
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] fuse: io-uring: end the request of a pending send on
+ abort
+To: joberdorf@ddn.com, Joanne Koong <joannelkoong@gmail.com>,
+ Miklos Szeredi <miklos@szeredi.hu>, Pavel Begunkov <asml.silence@gmail.com>,
+ Luis Henriques <luis@igalia.com>
+Cc: Miklos Szeredi <mszeredi@redhat.com>, Bernd Schubert <bschubert@ddn.com>,
+ fuse-devel@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261201-fuse-uring-abort-pending-send-v1-1-3386615f48c3@ddn.com>
+From: Bernd Schubert <bernd@bsbernd.com>
+Content-Language: fr, en-US, de-DE, ru-RU
+In-Reply-To: <20261201-fuse-uring-abort-pending-send-v1-1-3386615f48c3@ddn.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@gmail.com> wr=
-ote:
->
-> Add read-write and read-only masks to the fileattr API to let
-> filesystems advertise their support for specific xflags, like
-> statx.stx_attributes_mask, and to let userspace specify only which
-> xflags it wants to change without needing a RMW cycle.
->
-> The masks have the following semantics:
-> - read-write mask:
->   * for filesystems: advertise which xflags they support changing
->   * for userspace:   specify which xflags it wants to modify
-> - read-only mask:
->   * for filesystems: advertise which xflags they support only reading
->   * for userspace:   ignored
->
-> And they should be filled according to the following:
-> - GET:
->   each filesystem that wants to implement this new API fills the masks
->   according to its supported read-write and read-only xflags,
->   then:
->   * for boolean xflags: it fills fsx_xflags with the current on-disk valu=
-e;
->   * for value xflags: it sets the xflag bit to 1 in fsx_xflags and the
->     xflag value in the struct field;
-> - SET:
->   userspace fills the rw_mask with the bits of the xflags it wants to
->   change, then:
->   * for boolean xflags: it provides the xflag value as a bit in fa_xflags=
-;
->   * for value xflags: it sets the xflag bit to 1 in fa_xflags and then
->     provides the value in the struct field; if the xflag bit is set to 0
->     instead and the value is 0, this informs the kernel to unset/clear
->     that value (if the value field is non-zero it gets rejected with
->     -EINVAL).
->
-> To achieve this, add fa_xflags_rw_mask and fa_xflags_ro_mask to struct
-> file_attr, both __u64 to match fa_xflags' size, and bump
-> FILE_ATTR_SIZE_LATEST to FILE_ATTR_SIZE_VER1.
->
-> Add AT_FILEATTR_MASKS at_flags option that userspace needs to pass
-> (with usize >=3D FILE_ATTR_SIZE_VER1) in order to be able to use masks,
-> otherwise normal RMW semantics are used.
->
-> Add equivalent masks and has_masks, use_masks and get_only_masks
-> selectors to struct file_kattr, so we can know when a user of this API
-> (userspace or filesystem) supports them.
->
-> If AT_FILEATTR_MASKS is not specified:
-> - on GET: set fa_xflags_rw_mask and fa_xflags_ro_mask to 0 and strip new
->   xflags added in or after VER1, so older programs doing RMW don't pass
->   them back on SET;
-> - on SET: reject the operation with -EINVAL if fa_xflags_rw_mask or
->   fa_xflags_ro_mask is non-zero; if they're zero, convert the input as
->   necessary for masks filesystem or do normal RMW for non-masks
->   filesystems.
->
-> If AT_FILEATTR_MASKS is specified:
-> - on GET: if the filesystem supports masks, they will be filled,
->   otherwise they will be zero, either way return the full struct;
-> - on SET: convert the input as necessary for non-masks filesystems or
->   pass the input directly to the filesystem if it supports masks; if the
->   rw_mask is 0, reject it with -EINVAL.
->
-> To make both non-masks and masks programs interact correctly with both
-> non-masks and masks filesystems, add:
-> - xflags_to_flags() / flags_to_xflags(): use fileattr_fill_*() to
->   convert FS_XFLAG_* xflags to their FS_*_FL flag counterpart and
->   vice-versa, returning only the converted bitmask;
-> - fileattr_set_from_masks() / fileattr_set_to_masks(): convert
->   between non-masks read-modify-write API and masks API.
->
-> Furthermore, add the missing FS_XFLAG_PROJID xflag, to allow userspace
-> to set the Project ID using file_[gs]etattr() by leveraging the new
-> masks. In order to prevent FS_IOC_FSSETXATTR from accepting
-> FS_XFLAG_PROJID, add FSX_FILEATTR_MASK (superset of FSX_FSXATTR_MASK) to
-> support new xflags and FSX_FSXATTR_SET_MASK to allow masked requests to
-> use FS_XFLAG_PROJID on filesystems without masks.
->
-> Finally, move FILE_ATTR_SIZE_* constants from the user-facing
-> include/uapi/linux/fs.h to the internal include/linux/fileattr.h.
->
-> Signed-off-by: koraynilay <koray.fra@gmail.com>
-> ---
->  fs/file_attr.c             | 365 +++++++++++++++++++++++++++++++++----
+Hi Justin,
 
-This patch is too much for me I cannot review it as is
+I will review before Monday. Please note that my DDN mail address still
+works, but likely not for long anymore.
 
-Try to use mechanical smaller steps which are easier to review
-
-Some suggestions from the bot:
-1. switch fileattr_set_prepare() to xflags + factor out
-fileattr_set_convert() (no functional change)
-2. kernel-internal masks in file_kattr + fileattr_set_to_masks()
-3. uapi: AT_FILEATTR_MASKS, file_attr masks + fileattr_set_from_masks()
-4. FS_XFLAG_PROJID
-
-Honestly, I don't know if those are good suggestion and I really don't
-care how it is split, just try to frikin read it yourself -
-it's too big to swallow - or maybe I am too old for this - a dinosaur
-still trying to read a patch with human eyes :)
-
->  include/linux/fileattr.h   |  29 ++-
->  include/uapi/linux/fcntl.h |   6 +
->  include/uapi/linux/fs.h    |  36 +++-
->  4 files changed, 394 insertions(+), 42 deletions(-)
->
-> diff --git a/fs/file_attr.c b/fs/file_attr.c
-> index 226ee34fde2d..3b3e84226f71 100644
-> --- a/fs/file_attr.c
-> +++ b/fs/file_attr.c
-> @@ -74,6 +74,22 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 fl=
-ags)
->  }
->  EXPORT_SYMBOL(fileattr_fill_flags);
->
-> +static u32 flags_to_xflags(u32 flags)
-> +{
-> +       struct file_kattr tmp =3D {};
-> +
-> +       fileattr_fill_flags(&tmp, flags);
-> +       return tmp.fsx_xflags;
-> +}
-> +
-> +static u32 xflags_to_flags(u32 xflags)
-> +{
-> +       struct file_kattr tmp =3D {};
-> +
-> +       fileattr_fill_xflags(&tmp, xflags);
-> +       return tmp.flags;
-> +}
-> +
->  /**
->   * vfs_fileattr_get - retrieve miscellaneous file attributes
->   * @dentry:    the object to retrieve from
-> @@ -95,20 +111,35 @@ int vfs_fileattr_get(struct dentry *dentry, struct f=
-ile_kattr *fa)
->         if (error)
->                 return error;
->
-> -       return inode->i_op->fileattr_get(dentry, fa);
-> +       error =3D inode->i_op->fileattr_get(dentry, fa);
-> +       if (error)
-> +               return error;
-> +
-> +       if (fa->has_masks) {
-> +               fa->fsx_xflags_rw_mask &=3D FSX_FILEATTR_MASK;
-> +               fa->fsx_xflags_ro_mask &=3D FSX_FILEATTR_MASK;
-> +       }
-> +       fa->fsx_xflags &=3D FSX_FILEATTR_MASK;
-> +
-> +       return 0;
->  }
->  EXPORT_SYMBOL(vfs_fileattr_get);
->
->  static void fileattr_to_file_attr(const struct file_kattr *fa,
->                                   struct file_attr *fattr)
->  {
-> -       __u32 mask =3D FSX_FSXATTR_MASK;
-> -
->         memset(fattr, 0, sizeof(struct file_attr));
-> -       fattr->fa_xflags =3D fa->fsx_xflags & mask;
-> +       /* Pass the masks to userspace if underlying fs uses them. */
-> +       if (fa->has_masks) {
-> +               fattr->fa_xflags_rw_mask =3D fa->fsx_xflags_rw_mask;
-> +               fattr->fa_xflags_ro_mask =3D fa->fsx_xflags_ro_mask;
-> +       }
-> +       fattr->fa_xflags =3D fa->fsx_xflags;
->         fattr->fa_extsize =3D fa->fsx_extsize;
->         fattr->fa_nextents =3D fa->fsx_nextents;
->         fattr->fa_projid =3D fa->fsx_projid;
-> +       if (fa->fsx_projid)
-> +               fattr->fa_xflags |=3D FS_XFLAG_PROJID;
->         fattr->fa_cowextsize =3D fa->fsx_cowextsize;
->  }
->
-> @@ -141,15 +172,62 @@ EXPORT_SYMBOL(copy_fsxattr_to_user);
->  static int file_attr_to_fileattr(const struct file_attr *fattr,
->                                  struct file_kattr *fa)
->  {
-> -       __u64 mask =3D FSX_FSXATTR_MASK;
-> +       bool use_masks =3D fa->use_masks && fa->has_masks;
-> +       u64 mask =3D use_masks ? FSX_FILEATTR_MASK : FSX_FSXATTR_MASK;
->
->         if (fattr->fa_xflags & ~mask)
->                 return -EINVAL;
->
-> -       fileattr_fill_xflags(fa, fattr->fa_xflags & ~FSX_RDONLY_MASK);
-> -       fa->fsx_extsize =3D fattr->fa_extsize;
-> -       fa->fsx_projid =3D fattr->fa_projid;
-> -       fa->fsx_cowextsize =3D fattr->fa_cowextsize;
-> +       if (use_masks) {
-
-It's too frikin long scope to stay in an if statement it needs a helper
-functions need to be shorter and avoid unneeded nesting.
-
-Sorry I cannot give more constructive feedback.
-
-That's what bots are for :-p
 
 Thanks,
-Amir.
+Bend
 
-
-> +               u64 rw_user_mask =3D fattr->fa_xflags_rw_mask;
-> +               u64 tmp_xflag =3D 0;
-> +
-> +               if (rw_user_mask & ~FSX_FILEATTR_MASK)
-> +                       return -EINVAL;
-> +
-> +               /*
-> +                * Pass xflags clamped to the rw_mask, so the rest of the=
- code
-> +                * can assume that if a flag is not in fsx_xflags, it isn=
-'t
-> +                * being changed.
-> +                */
-> +               fileattr_fill_xflags(fa, fattr->fa_xflags & rw_user_mask)=
-;
-> +               fa->fsx_xflags_rw_mask =3D rw_user_mask;
-> +
-> +               /*
-> +                * For value attributes, clearing the xflag bit in fa_xfl=
-ags
-> +                * while selecting it in rw_mask requires the field value=
- to
-> +                * be 0, to prevent accidental resets.
-> +                */
-> +               tmp_xflag =3D FS_XFLAG_EXTSIZE | FS_XFLAG_EXTSZINHERIT;
-> +               if (fa->fsx_xflags & tmp_xflag)
-> +                       fa->fsx_extsize =3D fattr->fa_extsize;
-> +               else if ((rw_user_mask & tmp_xflag) && fattr->fa_extsize)
-> +                       return -EINVAL;
-> +               else
-> +                       fa->fsx_extsize =3D 0;
-> +
-> +               tmp_xflag =3D FS_XFLAG_PROJID;
-> +               if (fa->fsx_xflags & tmp_xflag)
-> +                       fa->fsx_projid =3D fattr->fa_projid;
-> +               else if ((rw_user_mask & tmp_xflag) && fattr->fa_projid)
-> +                       return -EINVAL;
-> +               else
-> +                       fa->fsx_projid =3D 0;
-> +
-> +               tmp_xflag =3D FS_XFLAG_COWEXTSIZE;
-> +               if (fa->fsx_xflags & tmp_xflag)
-> +                       fa->fsx_cowextsize =3D fattr->fa_cowextsize;
-> +               else if ((rw_user_mask & tmp_xflag) && fattr->fa_cowextsi=
-ze)
-> +                       return -EINVAL;
-> +               else
-> +                       fa->fsx_cowextsize =3D 0;
-> +       } else {
-> +               fileattr_fill_xflags(fa,
-> +                                    fattr->fa_xflags & ~FSX_RDONLY_MASK)=
-;
-> +               fa->fsx_extsize =3D fattr->fa_extsize;
-> +               fa->fsx_projid =3D fattr->fa_projid;
-> +               fa->fsx_cowextsize =3D fattr->fa_cowextsize;
-> +       }
->
->         return 0;
+On 12/1/26 17:12, Justin Oberdorf via B4 Relay wrote:
+> From: Justin Oberdorf <joberdorf@ddn.com>
+> 
+> When a request is queued through io-uring and a ring entry is available,
+> fuse_uring_queue_fuse_req() (and fuse_uring_queue_bq_req()) assigns the
+> request to the entry and dispatches the send as task work in the server's
+> task (fuse_uring_dispatch_ent -> io_uring_cmd_complete_in_task). Until that
+> task work runs, the entry sits on ent_w_req_queue and the request is on no
+> list at all (fuse_uring_add_req_to_ring_ent() detaches it; it is hashed
+> into fpq->processing only by fuse_uring_send()).
+> 
+> A stopped server never runs that task work: SIGSTOP, a frozen cgroup, a
+> debugger. That is exactly the server the request timeout is there for, and
+> fuse_uring_request_expired() does see the entry (ent_list_request_expired()
+> on ent_w_req_queue) and aborts the connection. But the abort ends nothing
+> for it: fuse_uring_abort_end_requests() ends only fuse_req_queue and
+> fuse_uring_teardown_entries() handles only ent_in_userspace and
+> ent_avail_queue. The caller stays in request_wait_answer() until the server
+> is continued or killed, and fuse_uring_async_stop_queues() logs
+> " ent-req-queue ... state=3" every 50 ms meanwhile. An idle server has
+> every entry available, so this is the common shape of a frozen server, and
+> the request timeout is ineffective for it. With FUSE_HAS_SYNCFS the caller
+> is sync(2): one stopped server pins every host-wide sync in D state. The
+> classic /dev/fuse transport leaves such a request on fiq->pending, which
+> the abort ends.
+> 
+> Reproducer, with libfuse 3.18's example/passthrough_ll (its io-uring
+> queues run in the multi-threaded loop) and the timeout from the sysctl, so
+> no server option is involved:
+> 
+>   echo 10 > /proc/sys/fs/fuse/default_request_timeout
+>   passthrough_ll -f -o io_uring -o source=/some/dir /mnt/x &
+>   cat /mnt/x/file          # the ring serves
+>   kill -STOP $!
+>   stat /mnt/x/file         # from another shell
+> 
+> v7.4-rc5: the stat hangs; from 5 s after the abort the kernel logs
+> " ent-req-queue ring=... state=3" every 50 ms; kill -CONT (or -KILL)
+> frees it - 45 s later in the run traced here. ftrace of that run:
+> fuse_uring_queue_fuse_req from stat on CPU 5, fuse_chan_abort from the
+> timeout work 15 s later, and the queue-5 thread's
+> fuse_uring_send_in_task only after SIGCONT. With this patch the stat
+> returns ECONNABORTED 15 s after it was issued (the timeout plus one check
+> period), the server still stopped. Our own server, which negotiates the
+> timeout at INIT, showed the same with sync(2) as the caller.
+> 
+> Fix it in two halves that hand the entry over under the queue lock:
+> 
+>  - Entries dispatched to task work get a state of their own,
+>    FRRS_FUSE_REQ_PENDING_SEND, set under the queue lock by the two
+>    dispatching paths. The synchronous send in
+>    fuse_uring_get_next_fuse_req() keeps FRRS_FUSE_REQ: it copies at once in
+>    the server's own syscall.
+> 
+>  - fuse_uring_abort_end_requests() detaches and ends the requests of every
+>    FRRS_FUSE_REQ_PENDING_SEND entry (fuse_dev_end_requests(), as for
+>    fuse_req_queue). The entries stay for their task work.
+> 
+>  - fuse_uring_send_in_task() takes the queue lock first: on a live queue it
+>    claims the entry (state FRRS_FUSE_REQ) and proceeds as before; on a
+>    stopped queue, or on cancel, it releases the entry the way the cancel
+>    branch did, ending the request only if the abort has not.
+> 
+> ent_list_request_expired() tolerates an entry whose request the abort took
+> (a concurrent fusectl abort can race the timeout check there).
+> 
+> The entry's cmd still completes only when its task work runs, so
+> fuse_uring_wait_stopped_queues() keeps its semantics: killing the stopped
+> server is what releases the ring, as before.
+> 
+> Fixes: c2c9af9a0b13 ("fuse: Allow to queue fg requests through io-uring")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Justin Oberdorf <joberdorf@ddn.com>
+> ---
+> Single patch; the description is in the commit message.
+> ---
+>  fs/fuse/dev_uring.c   | 89 ++++++++++++++++++++++++++++++++++++++++++---------
+>  fs/fuse/dev_uring_i.h |  6 ++++
+>  2 files changed, 80 insertions(+), 15 deletions(-)
+> 
+> diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
+> index 460776cd69cd..874ea0c2a561 100644
+> --- a/fs/fuse/dev_uring.c
+> +++ b/fs/fuse/dev_uring.c
+> @@ -194,6 +194,40 @@ static void fuse_uring_abort_end_queue_requests(struct fuse_ring_queue *queue)
+>  	fuse_dev_end_requests(&req_list);
 >  }
-> @@ -175,6 +253,178 @@ static int copy_fsxattr_from_user(struct file_kattr=
- *fa,
->         return 0;
->  }
->
+>  
 > +/*
-> + * Convert FSSETXATTR input format without masks, coming from userspace,=
- to
-> + * input format with masks, for filesystems that already support masks.
+> + * End the requests of entries whose send is still pending as task work in
+> + * the server's task (fuse_uring_dispatch_ent). That task work does not run
+> + * while the server is stopped (SIGSTOP, a frozen cgroup) - exactly the case
+> + * the request timeout aborts the connection for - and nothing else would end
+> + * these requests: they are on no list, only reachable through their entry.
+> + * The entries stay for their task work, which finds the queue stopped and
+> + * releases them (fuse_uring_send_in_task).
 > + */
-> +static int fileattr_set_to_masks(struct file_kattr *fa,
-> +                                const struct file_kattr *old_ma)
+> +static void fuse_uring_abort_end_pending_send_requests(struct fuse_ring_queue *queue)
 > +{
-> +       u32 changed =3D 0;
-> +       u32 new_rw_mask =3D 0;
-> +       u32 new_xflags =3D 0;
+> +	struct fuse_ring_ent *ent;
+> +	struct fuse_req *req;
+> +	LIST_HEAD(req_list);
 > +
-> +       if (fa->flags_valid) {
-> +               /*
-> +                * Assume that if the filesystem supports masks it suppor=
-ts its
-> +                * writable FS_*_FL flags via FS_XFLAG_* and fsx_xflags_r=
-w_mask.
-> +                */
-> +               changed =3D fa->flags ^ old_ma->flags;
-> +               if (changed & ~xflags_to_flags(old_ma->fsx_xflags_rw_mask=
-))
-> +                       return -EOPNOTSUPP;
+> +	spin_lock(&queue->lock);
+> +	list_for_each_entry(ent, &queue->ent_w_req_queue, list) {
+> +		if (ent->state != FRRS_FUSE_REQ_PENDING_SEND)
+> +			continue;
 > +
-> +               changed =3D flags_to_xflags(changed);
-> +       } else { /* if (fa->fsx_valid) */
-> +               changed =3D fa->fsx_xflags ^ old_ma->fsx_xflags;
-> +               changed &=3D FSX_FSXATTR_MASK & ~FSX_RDONLY_MASK;
-> +       }
+> +		req = ent->fuse_req;
+> +		if (WARN_ON_ONCE(!req))
+> +			continue;
 > +
-> +       new_xflags =3D fa->fsx_xflags;
+> +		ent->fuse_req = NULL;
+> +		/* detached since fuse_uring_add_req_to_ring_ent() */
+> +		list_add_tail(&req->list, &req_list);
+> +	}
+> +	spin_unlock(&queue->lock);
 > +
-> +       new_rw_mask =3D changed;
-> +
-> +       if (fa->fsx_valid) {
-> +               if (fa->fsx_extsize !=3D old_ma->fsx_extsize)
-> +                       new_rw_mask |=3D new_xflags &
-> +                               (FS_XFLAG_EXTSIZE | FS_XFLAG_EXTSZINHERIT=
-);
-> +
-> +               if (fa->fsx_projid !=3D old_ma->fsx_projid) {
-> +                       new_rw_mask |=3D FS_XFLAG_PROJID;
-> +                       if (fa->fsx_projid > 0)
-> +                               new_xflags |=3D FS_XFLAG_PROJID;
-> +               }
-> +
-> +               if ((new_xflags & FS_XFLAG_COWEXTSIZE) &&
-> +                   fa->fsx_cowextsize !=3D old_ma->fsx_cowextsize)
-> +                       new_rw_mask |=3D FS_XFLAG_COWEXTSIZE;
-> +       }
-> +
-> +       /* Make sure we're only setting the wanted bits. */
-> +       new_xflags &=3D new_rw_mask;
-> +
-> +       /* Mask aware filesystems shouldn't use fa->flags, but just to be=
- sure. */
-> +       fa->flags =3D xflags_to_flags(new_xflags);
-> +
-> +       fa->fsx_xflags =3D new_xflags;
-> +       fa->fsx_xflags_rw_mask =3D new_rw_mask;
-> +       fa->has_masks =3D true;
-> +       fa->use_masks =3D true;
-> +
-> +       fa->fsx_valid =3D true;
-> +       fa->flags_valid =3D false;
-> +
-> +       return 0;
+> +	/* must not hold queue lock to avoid order issues with fi->lock */
+> +	fuse_dev_end_requests(&req_list);
 > +}
 > +
-> +/*
-> + * Convert input format with masks, coming from userspace, to FSSETXATTR=
- input
-> + * format without masks, for filesystems that don't support masks yet.
-> + */
-> +static int fileattr_set_from_masks(struct file_kattr *fa,
-> +                                  const struct file_kattr *old_ma)
-> +{
-> +       u32 rw_user_mask =3D fa->fsx_xflags_rw_mask;
-> +       u32 new_xflags =3D fa->fsx_xflags;
-> +       u32 new_flags =3D 0;
-> +       u32 tmp_xflag =3D 0;
-> +
-> +       if (rw_user_mask & ~FSX_FSXATTR_SET_MASK)
-> +               return -EOPNOTSUPP;
-> +
-> +       /* Do RMW. */
-> +       new_xflags |=3D old_ma->fsx_xflags & ~rw_user_mask;
-> +
-> +       /* RMW filesystems only expect writable fsxattr xflags. */
-> +       new_xflags &=3D FSX_FSXATTR_SET_MASK;
-> +
-> +       new_flags =3D xflags_to_flags(new_xflags);
-> +       new_flags |=3D old_ma->flags & ~FS_COMMON_FL;
-> +
-> +       tmp_xflag =3D FS_XFLAG_EXTSIZE | FS_XFLAG_EXTSZINHERIT;
-> +       /* User didn't turn on any flag for extsize. */
-> +       if (!(fa->fsx_xflags & tmp_xflag)) {
-> +               if ((rw_user_mask & tmp_xflag) && !(new_xflags & tmp_xfla=
-g)) {
-> +                       /*
-> +                        * If the user wants to clear one of them and nei=
-ther
-> +                        * is set after the RMW above, clear fsx_extsize.
-> +                        */
-> +                       fa->fsx_extsize =3D 0;
-> +               } else {
-> +                       /*
-> +                        * If the user doesn't want to clear either of th=
-em OR
-> +                        * the other flag is still set after RMW, preserv=
-e the
-> +                        * old value.
-> +                        */
-> +                       fa->fsx_extsize =3D old_ma->fsx_extsize;
-> +               }
-> +       }
-> +
-> +       tmp_xflag =3D FS_XFLAG_PROJID;
-> +       if (!(rw_user_mask & tmp_xflag))
-> +               fa->fsx_projid =3D old_ma->fsx_projid;
-> +       else if (!(fa->fsx_xflags & tmp_xflag))
-> +               fa->fsx_projid =3D 0;
-> +       /* Strip PROJID now that we've used it, old format doesn't have i=
-t. */
-> +       new_xflags &=3D ~FS_XFLAG_PROJID;
-> +
-> +       tmp_xflag =3D FS_XFLAG_COWEXTSIZE;
-> +       if (!(rw_user_mask & tmp_xflag))
-> +               fa->fsx_cowextsize =3D old_ma->fsx_cowextsize;
-> +       else if (!(new_xflags & tmp_xflag))
-> +               fa->fsx_cowextsize =3D 0;
-> +
-> +       fa->flags =3D new_flags;
-> +       fa->fsx_xflags =3D new_xflags;
-> +       fa->fsx_xflags_rw_mask =3D 0;
-> +       fa->has_masks =3D false;
-> +       fa->use_masks =3D false;
-> +
-> +       fa->fsx_valid =3D true;
-> +       fa->flags_valid =3D false;
-> +
-> +       return 0;
-> +}
-> +
-> +/*
-> + * Handle converting between FSSETXATTR and masks formats based on users=
-pace and
-> + * filesystem support.
-> + * Preserve unchanged bits from old_ma.
-> + */
-> +static int fileattr_set_convert(struct file_kattr *fa,
-> +                               const struct file_kattr *old_ma)
-> +{
-> +       bool fs_has_masks =3D old_ma->has_masks && !old_ma->get_only_mask=
-s;
-> +
-> +       if (fa->has_masks) {
-> +               if (!fs_has_masks)
-> +                       return fileattr_set_from_masks(fa, old_ma);
-> +
-> +               /* Both have masks, pass the request through. */
-> +               return 0;
-> +       }
-> +
-> +       if (fs_has_masks)
-> +               return fileattr_set_to_masks(fa, old_ma);
-> +
-> +       fa->fsx_xflags_rw_mask =3D 0;
-> +
-> +       /* Initialize missing bits from old_ma. */
-> +       if (fa->flags_valid) {
-> +               /* FS_IOC_SETFLAGS */
-> +               fa->fsx_xflags |=3D old_ma->fsx_xflags & ~FSX_COMMON;
-> +               fa->fsx_xflags &=3D FSX_FSXATTR_MASK;
-> +               fa->fsx_extsize =3D old_ma->fsx_extsize;
-> +               fa->fsx_nextents =3D old_ma->fsx_nextents;
-> +               fa->fsx_projid =3D old_ma->fsx_projid;
-> +               fa->fsx_cowextsize =3D old_ma->fsx_cowextsize;
-> +       } else {
-> +               /* FS_IOC_FSSETXATTR or file_setattr without AT_FILEATTR_=
-MASKS */
-> +               fa->flags |=3D old_ma->flags & ~FS_COMMON_FL;
-> +       }
-> +
-> +       return 0;
-> +}
-> +
->  /*
->   * Generic function to check FS_IOC_FSSETXATTR/FS_IOC_SETFLAGS values an=
-d reject
->   * any invalid configurations.
-> @@ -185,17 +435,27 @@ static int fileattr_set_prepare(struct inode *inode=
-,
->                               const struct file_kattr *old_ma,
->                               struct file_kattr *fa)
+>  void fuse_uring_abort_end_requests(struct fuse_ring *ring)
 >  {
-> +       u32 rw_user_mask =3D fa->has_masks ?
-> +                          fa->fsx_xflags_rw_mask : FSX_FILEATTR_MASK;
-> +       u32 changed =3D 0;
->         int err;
->
-> +       if (fa->has_masks && (rw_user_mask & ~old_ma->fsx_xflags_rw_mask)=
-)
-> +               return -EOPNOTSUPP;
-> +
-> +       changed =3D (fa->fsx_xflags ^ old_ma->fsx_xflags) & rw_user_mask;
-> +
->         /*
->          * The IMMUTABLE and APPEND_ONLY flags can only be changed by
->          * the relevant capability.
->          */
-> -       if ((fa->flags ^ old_ma->flags) & (FS_APPEND_FL | FS_IMMUTABLE_FL=
-) &&
-> +       if (changed & (FS_XFLAG_APPEND | FS_XFLAG_IMMUTABLE) &&
->             !capable(CAP_LINUX_IMMUTABLE))
->                 return -EPERM;
->
-> -       err =3D fscrypt_prepare_setflags(inode, old_ma->flags, fa->flags)=
-;
-> +       err =3D fscrypt_prepare_setflags(inode,
-> +                                      xflags_to_flags(old_ma->fsx_xflags=
-),
-> +                                      xflags_to_flags(fa->fsx_xflags));
->         if (err)
->                 return err;
->
-> @@ -204,21 +464,21 @@ static int fileattr_set_prepare(struct inode *inode=
-,
->          * namespace. Enforce that restriction only if we are trying to c=
-hange
->          * the quota ID state. Everything else is allowed in user namespa=
-ces.
->          */
-> -       if (current_user_ns() !=3D &init_user_ns) {
-> -               if (old_ma->fsx_projid !=3D fa->fsx_projid)
-> -                       return -EINVAL;
-> -               if ((old_ma->fsx_xflags ^ fa->fsx_xflags) &
-> -                               FS_XFLAG_PROJINHERIT)
-> +       if ((rw_user_mask & FS_XFLAG_PROJID) &&
-> +           old_ma->fsx_projid !=3D fa->fsx_projid) {
-> +               /* Caller is not allowed to change the project ID. */
-> +               if (current_user_ns() !=3D &init_user_ns)
->                         return -EINVAL;
-> -       } else {
->                 /*
->                  * Caller is allowed to change the project ID. If it is b=
-eing
->                  * changed, make sure that the new value is valid.
->                  */
-> -               if (old_ma->fsx_projid !=3D fa->fsx_projid &&
-> -                   !projid_valid(make_kprojid(&init_user_ns, fa->fsx_pro=
-jid)))
-> +               if (!projid_valid(make_kprojid(&init_user_ns, fa->fsx_pro=
-jid)))
->                         return -EINVAL;
->         }
-> +       if ((changed & FS_XFLAG_PROJINHERIT) &&
-> +           current_user_ns() !=3D &init_user_ns)
-> +               return -EINVAL;
->
->         /* Check extent size hints. */
->         if ((fa->fsx_xflags & FS_XFLAG_EXTSIZE) && !S_ISREG(inode->i_mode=
-))
-> @@ -250,6 +510,8 @@ static int fileattr_set_prepare(struct inode *inode,
->                 fa->fsx_xflags &=3D ~(FS_XFLAG_EXTSIZE | FS_XFLAG_EXTSZIN=
-HERIT);
->         if (fa->fsx_cowextsize =3D=3D 0)
->                 fa->fsx_xflags &=3D ~FS_XFLAG_COWEXTSIZE;
-> +       if (fa->fsx_projid =3D=3D 0)
-> +               fa->fsx_xflags &=3D ~FS_XFLAG_PROJID;
->
->         return 0;
+>  	int qid;
+> @@ -213,6 +247,7 @@ void fuse_uring_abort_end_requests(struct fuse_ring *ring)
+>  		spin_unlock(&fch->bg_lock);
+>  		spin_unlock(&queue->lock);
+>  		fuse_uring_abort_end_queue_requests(queue);
+> +		fuse_uring_abort_end_pending_send_requests(queue);
+>  	}
 >  }
-> @@ -283,21 +545,24 @@ int vfs_fileattr_set(const struct mnt_idmap *idmap,=
- struct dentry *dentry,
->         if (!inode_owner_or_capable(idmap, inode))
->                 return -EPERM;
->
-> +       if (fa->use_masks && !fa->has_masks)
-> +               return -EINVAL;
+>  
+> @@ -225,7 +260,10 @@ static bool ent_list_request_expired(struct fuse_chan *fch, struct list_head *li
+>  	if (!ent)
+>  		return false;
+>  
+> +	/* NULL once an abort ended the request of a pending send */
+>  	req = ent->fuse_req;
+> +	if (!req)
+> +		return false;
+>  
+>  	return time_is_before_jiffies(req->create_time +
+>  				      fch->timeout.req_timeout);
+> @@ -1745,9 +1783,19 @@ static void fuse_uring_send_in_task(struct io_tw_req tw_req, io_tw_token_t tw)
+>  	struct io_uring_cmd *cmd = io_uring_cmd_from_tw(tw_req);
+>  	struct fuse_ring_ent *ent = uring_cmd_to_ring_ent(cmd);
+>  	struct fuse_ring_queue *queue = ent->queue;
+> +	struct fuse_req *req;
+>  	int err;
+>  
+> -	if (!tw.cancel) {
+> +	spin_lock(&queue->lock);
+> +	WARN_ON_ONCE(ent->state != FRRS_FUSE_REQ_PENDING_SEND);
+> +	if (!tw.cancel && !queue->stopped) {
+> +		/*
+> +		 * Claim the entry: from here on an abort leaves it and its
+> +		 * request to this path (fuse_uring_abort_end_pending_send_requests).
+> +		 */
+> +		ent->state = FRRS_FUSE_REQ;
+> +		spin_unlock(&queue->lock);
 > +
-> +       /* This comes from an older call or caller wanted VER0 semantics =
-*/
-> +       if (!fa->use_masks)
-> +               fa->has_masks =3D false;
-> +
-> +       if (fa->has_masks && !fa->fsx_xflags_rw_mask)
-> +               return -EINVAL;
-> +
->         inode_lock(inode);
->         err =3D vfs_fileattr_get(dentry, &old_ma);
->         if (err)
->                 goto out;
->
-> -       /* initialize missing bits from old_ma */
-> -       if (fa->flags_valid) {
-> -               fa->fsx_xflags |=3D old_ma.fsx_xflags & ~FSX_COMMON;
-> -               fa->fsx_extsize =3D old_ma.fsx_extsize;
-> -               fa->fsx_nextents =3D old_ma.fsx_nextents;
-> -               fa->fsx_projid =3D old_ma.fsx_projid;
-> -               fa->fsx_cowextsize =3D old_ma.fsx_cowextsize;
-> -       } else {
-> -               fa->flags |=3D old_ma.flags & ~FS_COMMON_FL;
-> -       }
-> +       err =3D fileattr_set_convert(fa, &old_ma);
-> +       if (err)
-> +               goto out;
->
->         err =3D fileattr_set_prepare(inode, &old_ma, fa);
->         if (err)
-> @@ -390,7 +655,8 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char __=
-user *, filename,
->         BUILD_BUG_ON(sizeof(struct file_attr) < FILE_ATTR_SIZE_VER0);
->         BUILD_BUG_ON(sizeof(struct file_attr) !=3D FILE_ATTR_SIZE_LATEST)=
-;
->
-> -       if ((at_flags & ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH)) !=3D 0)
-> +       if ((at_flags &
-> +            ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH | AT_FILEATTR_MASKS)) =
-!=3D 0)
->                 return -EINVAL;
->
->         if (!(at_flags & AT_SYMLINK_NOFOLLOW))
-> @@ -399,7 +665,10 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char _=
-_user *, filename,
->         if (usize > PAGE_SIZE)
->                 return -E2BIG;
->
-> -       if (usize < FILE_ATTR_SIZE_VER0)
-> +       if (usize !=3D FILE_ATTR_SIZE_VER0 && usize < FILE_ATTR_SIZE_VER1=
-)
-> +               return -EINVAL;
-> +
-> +       if ((at_flags & AT_FILEATTR_MASKS) && usize < FILE_ATTR_SIZE_VER1=
-)
->                 return -EINVAL;
->
->         CLASS(filename_maybe_null, name)(filename, at_flags);
-> @@ -424,6 +693,17 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char _=
-_user *, filename,
->                 return error;
->
->         fileattr_to_file_attr(&fa, &fattr);
-> +       /*
-> +        * Caller doesn't know about masks, so it also doesn't know about
-> +        * xflags added in or after VER1.
-> +        * Zero out the masks and strip VER1+ xflags.
-> +        */
-> +       if (!(at_flags & AT_FILEATTR_MASKS)) {
-> +               fattr.fa_xflags &=3D FSX_FSXATTR_MASK;
-> +               fattr.fa_xflags_rw_mask =3D 0;
-> +               fattr.fa_xflags_ro_mask =3D 0;
-> +       }
-> +
->         error =3D copy_struct_to_user(ufattr, usize, &fattr,
->                                     sizeof(struct file_attr), NULL);
->
-> @@ -443,7 +723,8 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char __=
-user *, filename,
->         BUILD_BUG_ON(sizeof(struct file_attr) < FILE_ATTR_SIZE_VER0);
->         BUILD_BUG_ON(sizeof(struct file_attr) !=3D FILE_ATTR_SIZE_LATEST)=
-;
->
-> -       if ((at_flags & ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH)) !=3D 0)
-> +       if ((at_flags &
-> +            ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH | AT_FILEATTR_MASKS)) =
-!=3D 0)
->                 return -EINVAL;
->
->         if (!(at_flags & AT_SYMLINK_NOFOLLOW))
-> @@ -452,7 +733,10 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char _=
-_user *, filename,
->         if (usize > PAGE_SIZE)
->                 return -E2BIG;
->
-> -       if (usize < FILE_ATTR_SIZE_VER0)
-> +       if (usize !=3D FILE_ATTR_SIZE_VER0 && usize < FILE_ATTR_SIZE_VER1=
-)
-> +               return -EINVAL;
-> +
-> +       if ((at_flags & AT_FILEATTR_MASKS) && usize < FILE_ATTR_SIZE_VER1=
-)
->                 return -EINVAL;
->
->         error =3D copy_struct_from_user(&fattr, sizeof(struct file_attr),=
- ufattr,
-> @@ -460,9 +744,9 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char __=
-user *, filename,
->         if (error)
->                 return error;
->
-> -       error =3D file_attr_to_fileattr(&fattr, &fa);
-> -       if (error)
-> -               return error;
-> +       if (!(at_flags & AT_FILEATTR_MASKS) &&
-> +           (fattr.fa_xflags_rw_mask || fattr.fa_xflags_ro_mask))
-> +               return -EINVAL;
->
->         CLASS(filename_maybe_null, name)(filename, at_flags);
->         if (!name && dfd >=3D 0) {
-> @@ -479,6 +763,15 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char _=
-_user *, filename,
->                         return error;
->         }
->
-> +       if (at_flags & AT_FILEATTR_MASKS) {
-> +               fa.has_masks =3D true;
-> +               fa.use_masks =3D true;
-> +       }
-> +
-> +       error =3D file_attr_to_fileattr(&fattr, &fa);
-> +       if (error)
-> +               return error;
-> +
->         error =3D mnt_want_write(filepath.mnt);
->         if (!error) {
->                 error =3D vfs_fileattr_set(mnt_idmap(filepath.mnt),
-> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
-> index c26f70aaa3b8..4db19556981a 100644
-> --- a/include/linux/fileattr.h
-> +++ b/include/linux/fileattr.h
-> @@ -3,6 +3,11 @@
->  #ifndef _LINUX_FILEATTR_H
->  #define _LINUX_FILEATTR_H
->
-> +/* Version UAPI's struct file_attr based on size */
-> +#define FILE_ATTR_SIZE_VER0 24
-> +#define FILE_ATTR_SIZE_VER1 40
-> +#define FILE_ATTR_SIZE_LATEST FILE_ATTR_SIZE_VER1
-> +
->  /* Flags shared betwen flags/xflags */
->  #define FS_COMMON_FL \
->         (FS_SYNC_FL | FS_IMMUTABLE_FL | FS_APPEND_FL | \
-> @@ -31,11 +36,25 @@
->  #define FSX_MISC_MASK \
->         (FS_XFLAG_REALTIME | FS_XFLAG_NODEFRAG | FS_XFLAG_FILESTREAM)
->
-> -/* xflags supported by FS_IOC_FS[GS]ETXATTR and file_[gs]etattr() */
-> +/* xflags supported by FS_IOC_FS[GS]ETXATTR and VER0 file_[gs]etattr() *=
-/
->  #define FSX_FSXATTR_MASK \
->         (FSX_COMMON | FSX_RDONLY_MASK | FSX_VALUES_MASK | \
->          FSX_DIRONLY_MASK | FSX_MISC_MASK)
->
-> +/*
-> + * Writable xflags for filesystems that don't support masks.
-> + * The VFS converts masked requests to FS_IOC_FSSETXATTR format, which l=
-acks
-> + * FS_XFLAG_PROJID and uses only file_kattr.fsx_projid instead.
-> + * Include FS_XFLAG_PROJID here so masked callers can use it to select p=
-roject
-> + * ID changes on unmasked filesystems.
-> + */
-> +#define FSX_FSXATTR_SET_MASK \
-> +       ((FSX_FSXATTR_MASK & ~FSX_RDONLY_MASK) | FS_XFLAG_PROJID)
-> +
-> +/* All xflags supported by VER1+ file_[gs]etattr() with AT_FILEATTR_MASK=
-S */
-> +#define FSX_FILEATTR_MASK \
-> +       (FSX_FSXATTR_MASK | FS_XFLAG_PROJID)
-> +
->  /*
->   * Merged interface for miscellaneous file attributes.  'flags' originat=
-es from
->   * ext* and 'fsx_flags' from xfs.  There's some overlap between the two,=
- which
-> @@ -46,6 +65,9 @@ struct file_kattr {
->         u32     flags;          /* flags (FS_IOC_GETFLAGS/FS_IOC_SETFLAGS=
-) */
->         /* struct fsxattr: */
->         u32     fsx_xflags;     /* xflags field value (get/set) */
-> +       u32     fsx_xflags_rw_mask; /* supported writable xflags (get) /
-> +                                      flags to set (set) */
-> +       u32     fsx_xflags_ro_mask; /* supported read-only xflags (get) *=
-/
->         u32     fsx_extsize;    /* extsize field value (get/set)*/
->         u32     fsx_nextents;   /* nextents field value (get)   */
->         u32     fsx_projid;     /* project identifier (get/set) */
-> @@ -53,6 +75,11 @@ struct file_kattr {
->         /* selectors: */
->         bool    flags_valid:1;
->         bool    fsx_valid:1;
-> +       bool    has_masks:1;    /* struct has valid masks (get/set) */
-> +       bool    use_masks:1;    /* equivalent to AT_FILEATTR_MASKS but fo=
-r
-> +                                  in-kernel calls (set) */
-> +       bool    get_only_masks:1;/* Transitional: filesystem doesn't supp=
-ort
-> +                                   rw_mask for set, but supports ro_mask=
- on get */
->  };
->
->  int copy_fsxattr_to_user(const struct file_kattr *fa, struct fsxattr __u=
-ser *ufa);
-> diff --git a/include/uapi/linux/fcntl.h b/include/uapi/linux/fcntl.h
-> index faa63d0b60d2..7347efb3df3c 100644
-> --- a/include/uapi/linux/fcntl.h
-> +++ b/include/uapi/linux/fcntl.h
-> @@ -191,4 +191,10 @@ struct delegation {
->  #define AT_EXECVE_CHECK                0x10000 /* Only perform a check i=
-f execution
->                                            would be allowed. */
->
-> +/* Flags for file_getattr(2) / file_setattr(2). */
-> +#define AT_FILEATTR_MASKS      0x001   /* Advertise knowing and being ab=
-le to
-> +                                          handle the struct file_attr fi=
-elds
-> +                                          fa_xflags_rw_mask and
-> +                                          fa_xflags_ro_mask */
-> +
->  #endif /* _UAPI_LINUX_FCNTL_H */
-> diff --git a/include/uapi/linux/fs.h b/include/uapi/linux/fs.h
-> index a13c7b32a1bd..337bb00b0e64 100644
-> --- a/include/uapi/linux/fs.h
-> +++ b/include/uapi/linux/fs.h
-> @@ -225,9 +225,34 @@ struct fsxattr {
->         unsigned char   fsx_pad[8];
->  };
->
-> -/*
-> - * Variable size structure for file_[sg]et_attr().
-> +/**
-> + * struct file_attr - Variable size structure for file_getattr() / file_=
-setattr().
-> + *
-> + * @fa_xflags: Bit mask of zero or more FS_XFLAG_* file attribute flags =
-to be
-> + *             set/unset (in) or currently enabled (out) on the inode. S=
-ee
-> + *             :ref:`Flag Reference <fileattr_flags>` for a list of flag=
-s.
-> + * @fa_extsize: Extent size allocator hint in bytes, value of the
-> + *              FS_XFLAG_EXTSIZE/FS_XFLAG_EXTSZINHERIT xflag. This value
-> + *              suggests a preferred extent size for new allocations. (i=
-n/out)
-> + * @fa_nextents: Number of data extents in the file, read-only. Filled i=
-n by
-> + *               file_getattr(2) and ignored by file_setattr(2). (out)
-> + * @fa_projid: Project identifier, value of FS_XFLAG_PROJID. Used by quo=
-ta
-> + *             systems quotactl(2) to group related files. (in/out)
-> + * @fa_cowextsize: Copy-on-Write (CoW) extent size hint in bytes, value =
-of
-> + *                 FS_XFLAG_COWEXTSIZE. This value suggests a preferred =
-extent
-> + *                 size for CoW operations. (in/out)
-> + * @fa_xflags_rw_mask: Bit mask of writable xflags supported by the file=
-system
-> + *                     (out). Bit mask of xflags that need to be set to =
-their
-> + *                     corresponding on/off state in @fa_xflags and, if =
-present,
-> + *                     to their @fa_* value (in) ("flags that userspace =
-wants
-> + *                     to change"). See :ref:`Masks <masks>` for details=
-.
-> + * @fa_xflags_ro_mask: Bit mask of read-only xflags supported by the fil=
-esystem
-> + *                     (out). See :ref:`Masks <masks>` for details.
->   *
-> + * Note: @fa_xflags_rw_mask and @fa_xflags_ro_mask need the
-> + * ``AT_FILEATTR_MASKS`` at_flag to be used.
-> + */
-> +/*
->   * Note. This is alternative to the structure 'struct file_kattr'/'struc=
-t fsxattr'.
->   * As this structure is passed to/from userspace with its size, this can
->   * be versioned based on the size.
-> @@ -238,11 +263,10 @@ struct file_attr {
->         __u32 fa_nextents;      /* nextents field value (get)   */
->         __u32 fa_projid;        /* project identifier (get/set) */
->         __u32 fa_cowextsize;    /* CoW extsize field value (get/set) */
-> +       __u64 fa_xflags_rw_mask;/* supported writable xflags (get) / flag=
-s to set (set) */
-> +       __u64 fa_xflags_ro_mask;/* supported read-only xflags (get) */
->  };
->
-> -#define FILE_ATTR_SIZE_VER0 24
-> -#define FILE_ATTR_SIZE_LATEST FILE_ATTR_SIZE_VER0
+>  		err = fuse_uring_prepare_send(ent, ent->fuse_req, issue_flags);
+>  		if (err) {
+>  			if (!fuse_uring_get_next_fuse_req(ent, queue,
+> @@ -1756,21 +1804,28 @@ static void fuse_uring_send_in_task(struct io_tw_req tw_req, io_tw_token_t tw)
+>  			err = 0;
+>  		}
+>  		fuse_uring_send(ent, cmd, err, issue_flags);
+> -	} else {
+> -		err = -ECANCELED;
 > -
->  /*
->   * Flags for the fsx_xflags field
->   */
-> @@ -270,6 +294,8 @@ struct file_attr {
->   */
->  #define FS_XFLAG_CASEFOLD      0x00040000      /* case-insensitive looku=
-ps */
->  #define FS_XFLAG_CASENONPRESERVING 0x00080000  /* case not preserved */
-> +#define FS_XFLAG_PROJID                0x00100000      /* project ID */
+> -		spin_lock(&queue->lock);
+> -		list_del_init(&ent->list);
+> -		fuse_uring_recycle_buffer(ent);
+> -		spin_unlock(&queue->lock);
+> -
+> -		io_uring_cmd_done(cmd, err, issue_flags);
+> -
+> -		fuse_uring_req_end(ent, ent->fuse_req, err, issue_flags);
+> -		kfree(ent);
+> -		if (atomic_dec_and_test(&queue->ring->queue_refs))
+> -			wake_up_all(&queue->ring->stop_waitq);
+> +		return;
+>  	}
 > +
->  #define FS_XFLAG_HASATTR       0x80000000      /* no DIFLAG for this   *=
-/
->
->  /* the read-only stuff doesn't really belong here, but any other place i=
-s
-> --
-> 2.56.0
->
+> +	/*
+> +	 * The task is dying (cancel) or the connection got aborted before the
+> +	 * send ran: release the entry. The abort may have ended the request
+> +	 * already (fuse_req is NULL then); end it here otherwise.
+> +	 */
+> +	err = tw.cancel ? -ECANCELED : -ENOTCONN;
+> +	req = ent->fuse_req;
+> +	list_del_init(&ent->list);
+> +	fuse_uring_recycle_buffer(ent);
+> +	spin_unlock(&queue->lock);
+> +
+> +	io_uring_cmd_done(cmd, err, issue_flags);
+> +
+> +	if (req)
+> +		fuse_uring_req_end(ent, req, tw.cancel ? err : -ECONNABORTED,
+> +				   issue_flags);
+> +	kfree(ent);
+> +	if (atomic_dec_and_test(&queue->ring->queue_refs))
+> +		wake_up_all(&queue->ring->stop_waitq);
+>  }
+>  
+>  static struct fuse_ring_queue *fuse_uring_task_to_queue(struct fuse_ring *ring)
+> @@ -1831,6 +1886,8 @@ void fuse_uring_queue_fuse_req(struct fuse_iqueue *fiq, struct fuse_req *req)
+>  	}
+>  
+>  	fuse_uring_add_req_to_ring_ent(ent, req);
+> +	/* sent by the server's task work; an abort before that ends the req */
+> +	ent->state = FRRS_FUSE_REQ_PENDING_SEND;
+>  	spin_unlock(&queue->lock);
+>  	fuse_uring_dispatch_ent(ent);
+>  	return;
+> @@ -1882,6 +1939,8 @@ bool fuse_uring_queue_bq_req(struct fuse_req *req)
+>  				       list);
+>  	if (ent && req && !fuse_uring_prep_buffer(ent, req)) {
+>  		fuse_uring_add_req_to_ring_ent(ent, req);
+> +		/* sent by the server's task work; an abort before that ends the req */
+> +		ent->state = FRRS_FUSE_REQ_PENDING_SEND;
+>  		spin_unlock(&queue->lock);
+>  		fuse_uring_dispatch_ent(ent);
+>  	} else {
+> diff --git a/fs/fuse/dev_uring_i.h b/fs/fuse/dev_uring_i.h
+> index 263d0f8b9714..95c182d5087b 100644
+> --- a/fs/fuse/dev_uring_i.h
+> +++ b/fs/fuse/dev_uring_i.h
+> @@ -28,6 +28,12 @@ enum fuse_ring_req_state {
+>  	/* The ring entry got assigned a fuse req */
+>  	FRRS_FUSE_REQ,
+>  
+> +	/*
+> +	 * The ring entry got assigned a fuse req and the send is pending as
+> +	 * task work in the server's task (fuse_uring_dispatch_ent)
+> +	 */
+> +	FRRS_FUSE_REQ_PENDING_SEND,
+> +
+>  	/* The ring entry is in or on the way to user space */
+>  	FRRS_USERSPACE,
+>  
+> 
+> ---
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+> change-id: 20261201-fuse-uring-abort-pending-send-dc6919e986dc
+> 
+> Best regards,
+> --  
+> Justin Oberdorf <joberdorf@ddn.com>
+> 
+> 
+
