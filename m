@@ -1,83 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796363020;
-	b=KO4CttfekiKpp+20oXGWxkJX7dsI7ZhFhnb7yme2NqOO831lC3Uqta63Uf3ejk0CYIy2
-	 Zh41k/cUkCfJP3PLlugzD90J4/i1ZD7t7jmTMZh1w4T+zgCjvvCp31lvlrwfaVW20woA9
-	 xEGLgbMcaHNh8eAIn+ww3YAId5CAIBw/4l4kKChl/1HOYdlILkLLO4YzvpgZvu+be56Zf
-	 0MaRrSP0zeKTc4WXCmpjsUQBNeGhxFiHuyumR0x7VZtnLHYebhyXzuPzAGw7q5Ijv/U/B
-	 TTsXXKE7V3r1dcyqiqQGXQGYemM6Cf0pwWk+wEwvW+iaQDYfInQMkgCWy52bsOwLyEw==
+	t=1796363625;
+	b=2mbdpGeS3FkJ6ugZwnNGQ2vCKn76iZFTDIj+H/HzvtxrldrrYYrKhtbhY/XfRGFZtEv1
+	 1h79ijlN4P4wLRfpc9etN+eJDu9eIpmlr8T0oxHAaqTSZhXQlGDIcqYO9WqtFidnVTPgv
+	 WfuPqXglMBv++ki/+pMupCQuPPLdObcHgRnkOH1SHfRCPKrjvBdYyut3007Jr4P/+8SOT
+	 es0ymAuCFm/Cl1In9AGXlEOahj2v0IzJ4KagseaiR8oiJX+vHaBcHfZ6V6snUAXrOeZSS
+	 mcg1m7nnXRrW5DX98/I2rjHpTZTAaozv66l0NclL7foDCVH9M8cDzks5vOWWqZJY+hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796363020;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363625;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=WbqBMKWkoSGfhYGzouLGROIsoj3P/f0BnNV4umcBdzc=;
-	b=QlqswIfAbvYlmdFcrqaX3qGicubTQ6t/4w6KpsRXD7mcnSwYA67YctfaeWAXmFdXpCaZ
-	 I4xS53maTZCXqWExaeXuT0GlqlBPUSyY/wKhLXmbiJ3Ui6OV+cdKnHorfh2PbXy5wkxTS
-	 3VV1NoDuCPC8wLJid5E9ztrZoDHiJ+5K/BYhiyqFoap+EE0W1y0ZCGpXAmrh/42Ci4sLX
-	 LoriSriXOUmdN2SWIDO/y3C9r2MnCtVqxir3fgecGsjLfbfPgxa22I/UL9qz6C1bogu3j
-	 i/Vy1OKN9kr3A/RRRwqeP5IfqRw8PGkTUqVWRmzSRifqBVxv48Ke5U3j5/5XVF8fE2Q==
+	bh=Yfw14PcBJeoRrwyRq5OAbn0ne6iirK9mNMLCfJzZ7ZM=;
+	b=rDQCQOdGMl+VUqm8Yc45jI/L+kfhs6SLQbni9uzDOrgxr5bcKbJXxPJWV3SI8sg369jI
+	 sQ8br0hEXNZ9uSvQ9HHEjKnpb39EETomGSY81rHSkIsYteLx98xvPqJI5RPexjhrDChme
+	 mHiZu8T/J5q4OhZ+pqFoWRGHtOoIY2xGFPCza+QERYc7zMPOUDme2RQukWhLnyacEbqkE
+	 95rg5eaEUMZG9uI+XEWqsAkQBMLNOVmylWbp+YHyLfh73kqzOlgqaVDfkJi3mC3qWjEV1
+	 YPJFe1YeJQ4kdMplug4fEOs1vHfywbhr9DC2Yp9TH6FVKpvgoFBH2qicy62d+brYnkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b="M/2W3/jR";
-	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=Zlko4Q1o;
-	arc=none smtp.remote-ip=104.30.16.97
-Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhjVtVKy;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC25606A32C
-	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 05:43:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBC25606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0460606A322
+	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 05:53:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0460606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=M/2W3/jR;
-	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=Zlko4Q1o
-DKIM2-Signature: i=1; m=1; t=1796363018; d=talkjune.com; mf=PGIxYXVqeGp6
-	cmtzcW41dmM1bndka2NtZXdvaWJzaHY0ZGgzaXE1anphcnkyNmIyNm5mbGFAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==; s=
-	cf-bounce:rsa-sha256:gaTzyj/sh8mNwh2Sg+l/4EFQb5PhBuQsL3sdW3S0xaIZE4LAlDH0
-	9oTbKRXtbyeP2z9RtzxBzl2xq7j7yLy38ftpRUI1ipSumUpzj6jZomYUKjyt+Y3M2Rdt+h79
-	4iJJwygi4GpDhNYQwU3XjDnBLqIHiyXth6CQ6E+r1P6q4cVLIP92bap2bxkF6Kc6LIp4mT+b
-	4tZPO6CVyvbOstJpn+54jSfolAJ2Ux51FCCeW3dgJqlSXiAPTZcqHrSPX1kO6UoH97d/T/fO
-	g8rWO6vlHthVkideeZr02sXwj8oItPKSwZrXTiXFEkj4cmsC3lfuNdaUk+IjmkLrYbQUSxDv
-	sA==;
-Message-Instance: m=1; h=sha256:kNA6CgQQzba4esZCrYhdiyMDYw/zFckeEk8PMp6M
-	hNQ=:/P0x+osS3AZ80idI9dd2KTSjI5plqP7svtAP/hP9838=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796363018; x=1796967818; bh=
-	WbqBMKWkoSGfhYGzouLGROIsoj3P/f0BnNV4umcBdzc=; b=M/2W3/jRHancrRwhGM59GZ22Ua7
-	s6h8Zn6n9keFc1XHpytPst+XSoVKWU5YOVn/09y4tzXk2wzfUzdmBFBEAg7NSmlYqsqDf5+BhDD
-	AT9yf+PfuZmZIaPkybUEKewhgEzPnVu/55J8EdVHZgDShpmO6GG/aVjUWoYOO73ayVRhNRdBO5T
-	Am6MCn8B8y7JSmV2qYX8r/Idp6xz8oVB+xOXzQFDJCy7Jn0cx+6EicmB3CCA9D7ZzpmDyNE0bkO
-	RCxzWCdH6AoWq9GIh155G2teEUkTgvO67AUcMr4vyZYMLXeYdezN9BTnBQ2uePVDtjaq2HWeWKE
-	YLA5jheLu4Iv1hg==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796363018; x=1796967818; bh=
-	WbqBMKWkoSGfhYGzouLGROIsoj3P/f0BnNV4umcBdzc=; b=Zlko4Q1oROdFn5VDWAzO0eWuDzj
-	1IZhd5sFh5O1EAhmHbHSF8eqgVTsZI5b7oZncba7+rrDQRpA3hVwqRPK+P81HP78PvCSC76vIKd
-	bL6Hh/GchP1WyeFMnZpXrKjbMvTzzVkCFU+VLZogpAskk2m3UQRm+tDeHBJb6OcsZI9wOR5L1aU
-	fC/McnekzQjh3tGj66f+hlezl+t0ismx22cVwUJ3N2paIfxibH48IS0PgSS2wnh+ypaKLga28gY
-	CuFFz1Q9xpy3pw4CBV5O+b29B22z2o4jmXZCU05+zQarWQoCbDLqiwyBlZeI3NUQmVo7HqXIRLu
-	+UkMmZ80odGmTvA==;
-Feedback-ID: talkjune.com:5:5:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <s93YYu5R4Y8kH1TwcUfsamWPkQz0o0uQicYP@talkjune.com>
-Date: Fri, 04 Dec 2026 05:43:34 +0000
-Subject: [PATCH 3/3] hfs: add KUnit tests for b-tree node operations
-To: "Viacheslav Dubeyko" <slava@dubeyko.com>, "John Paul Adrian Glaubitz" <glaubitz@physik.fu-berlin.de>, "Yangtao
- Li" <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <MNEd8Lar2cPfPtaOkVL2PispJ3ysmgFipjnu@talkjune.com>
-References: <MNEd8Lar2cPfPtaOkVL2PispJ3ysmgFipjnu@talkjune.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhjVtVKy
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-38754910f39so69588eec.1
+        for <linux-fsdevel@vger.kernel.org>; Thu, 03 Dec 2026 21:53:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796363624; x=1796968424; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Yfw14PcBJeoRrwyRq5OAbn0ne6iirK9mNMLCfJzZ7ZM=;
+        b=NhjVtVKyvM9LpJtk9gRn39Ldy3Qn4XzI2gtavgpq1Ek5CtA3mvNQIJXyPeT9jlo8Ex
+         J9lBRishLOlNW4TJuEtO8rAtOu6/w0SjK4uRiXKiY2T7LvD0DUwsjI745n4n6rG1QFex
+         7gLlUSX4XVNOLp+XrqsAkuP2nHdyl88ZoiWWCinVpNk8MQIo86n33dtAD89eMO18q/32
+         bxvMkUstkBdFe+13du3v76eiQgeT4Fhj17XIjuYCn4dJcv8LBuVZldlq3/hQuhmVOGrN
+         4csD9UmQ6COGmjv6a3h+gKhIueviMMGVW7SHXdVrEv6OEA9XCd6nlDywf1tEoIl1WBC/
+         Jy+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796363624; x=1796968424;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Yfw14PcBJeoRrwyRq5OAbn0ne6iirK9mNMLCfJzZ7ZM=;
+        b=1RV9mazZKnSLNoYSVX3wuVdSiuvA3w75viokgml2iGnyT+kABparGmejcNaH9fXH2j
+         JCQ10jIV7DGkxFLzGmPZs8ZmXTfltJNrwkWYQ8Y1XAYBEK7CNe+RHW/QUMoHNv/0ewWi
+         2Q9PnqLnDsOzILSesJ7Tcc1RaM80TFFCe87nmVOT3JoXJ8bAi4K8AVu7PeidQQlN7Q3h
+         yccwyyl6QkOFmot6qs+T4B7qoH/bUjrjc8eDztdg+YK9SYbmjoehsrRJqlSzhzWsx/3R
+         1HyYR0zqsh0BhFPtqTuH+UeQBz9Fm7Lj/rJtg51+B7Ghk9asvau1rcBFUl3xK39zqaaH
+         dEqg==
+X-Forwarded-Encrypted: i=1; AL+hErHWmzai8TBMeaYco8wVsKgc661C4fn59CVmvEwdJEY3FxjV5N7LFaFku/LRzs0Gq4YJG2RKtY1XObH16l5T@vger.kernel.org
+X-Gm-Message-State: APuU4Z9HI+TcAtQ3YrNP24bFHNNpgTXkyqZuWhRD8i6bCHy5v1t0QCQU
+	I4RT/ytHdJOGFB0ivK8ZtCGtE3q5YYopbCNchgS7BKGC1eswyOukkLtujpj7CHKMfy8=
+X-Gm-Gg: AZFdTZfx9Q3RQlsE/9Ecc7FdQa4/9Zf1hurHLri0S9NL0/aY8QzoJeEPPeAsKwJJ9hP
+	WekcvDJB5wGM0ZWBvJP9Ckp/ldw7H44x4k97FF1uwntpLLTRJtSXAYBeXQOt1VJYWa42OEzMOZW
+	5ma/4cKBBwGfFC9a3hPmthjf1gEl1beunYA4fnKKXENBT9Li6HykOyFRa7qT+4jAklDrjgQDMoH
+	DN6662i+AyA1ggcT4qF4F4dGjTgMkKXWuWiWUsDDlc5rItdeiGz3HT94KcRUNNNwHMVEyilSEQg
+	B5rnZl4KjQakM8pf4ezL5VERfnr4VPoFpebVVVJ55ucR9g4ej6HbxIyDPJuDkts/zpnuvApy1eW
+	QREXMsJ3xndy45egWqHTpc9H815mptmBBATRdzrZY4ZqrSfmuGycnJY/zT6i9SEaVr6xVHVFcZ/
+	Yv/mbd2H97QqDLMFtcJ9sVUSXxnQT6cZsPl6gemhdpK1BsoJSW9lsxK19f40yNEczqAeN960HZL
+	qGVzFEYSf/l5Al3ycbG3x1mAofHt3sjpjXw1cffw+rWkXGaz/N4niD02VZjmevZjoIduSV2T38X
+	s6SGl96yNelUmHTsXA/Hm9XYvaJQT1p/god42GTh0AxM2R/9VuAt4jYR
+X-Received: by 2002:a05:7022:d45:b0:1b5:8967:b255 with SMTP id a92af1059eb24-1b5d711252fmr1263804c88.28.1796363623854;
+        Thu, 03 Dec 2026 21:53:43 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d643dbd2sm4206206c88.6.2026.12.03.21.53.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 21:53:43 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Jan Kara <jack@suse.cz>,
+	Amir Goldstein <amir73il@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Miklos Szeredi <mszeredi@redhat.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+f968afcac117a84b7f14@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: [PATCH v2] fsnotify: use rcu_access_pointer() to test the mark connector pointers
+Date: Fri,  4 Dec 2026 05:53:35 +0000
+Message-ID: <20261204055335.1900438-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -87,421 +100,175 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Add a KUnit suite for hfs_bnode_write(), hfs_bnode_clear(),
-hfs_bnode_copy() and hfs_bnode_move() on 32 KiB nodes, with ranges
-that cross page boundaries and reach the end of the node, checking the
-node's contents page by page.  The first page of each test node is the
-start of a higher-order allocation, so an operation that runs off the
-end of node->page[0] lands in the test's own guard pages, which are
-checked, instead of in other memory.  Without the multi-page fix all
-four cases fail on systems with 4 KiB pages.
+fsnotify() skips objects without marks by testing sb_marks,
+mnt_fsnotify_marks, i_fsnotify_marks and n_fsnotify_marks for NULL
+before it takes SRCU, and fsnotify_mnt() and mnt_notify_add() do the
+same for n_fsnotify_marks. These are __rcu pointers that
+fsnotify_detach_connector_from_object() clears with
+rcu_assign_pointer() when the last mark goes away, but the tests read
+them with plain loads. KCSAN reports (found by syzbot):
 
-Export the helpers with EXPORT_SYMBOL_IF_KUNIT(), as the existing HFS
-tests do for string.c and inode.c.
+  BUG: KCSAN: data-race in fsnotify / fsnotify_detach_connector_from_object
 
-Found and written with an LLM coding assistant.
+  write (marked) to 0xffff88810024bbb8 of 8 bytes by task 4110 on cpu 1:
+   fsnotify_detach_connector_from_object+0x319/0x370 fs/notify/mark.c:423
+   fsnotify_put_mark+0x1d8/0x590 fs/notify/mark.c:476
+   __do_sys_inotify_rm_watch fs/notify/inotify/inotify_user.c:796 [inline]
+   ...
 
-Signed-off-by: Mar Dominguez <mar@talkjune.com>
+  read to 0xffff88810024bbb8 of 8 bytes by task 11515 on cpu 0:
+   fsnotify+0x339/0x18b0 fs/notify/fsnotify.c:542
+   __fsnotify_parent+0x2f8/0x3a0 fs/notify/fsnotify.c:241
+   fsnotify_parent include/linux/fsnotify.h:96 [inline]
+   ...
+
+The race has no functional effect: the tests only compare the pointers
+with NULL to skip the SRCU section, and a stale value only means one
+event is or is not delivered to a mark that is being added or removed
+at that moment. The plain loads still let the compiler tear or reload
+them, and KCSAN reports them.
+
+Use rcu_access_pointer(), the accessor for testing an __rcu pointer
+without dereferencing it, for these tests. struct
+fsnotify_mark_connector is an incomplete type in most users of
+fs/mount.h, and rcu_access_pointer() expands to typeof(*p), which
+GCC 8 rejects for an incomplete type. So keep mnt_notify_add() as a
+thin inline wrapper there and move the test of the marks into
+__mnt_notify_add() in fs/namespace.c.
+
+Fixes: 08991e83b728 ("fsnotify: Free fsnotify_mark_connector when there is no mark attached")
+Link: https://syzkaller.appspot.com/bug?extid=f968afcac117a84b7f14
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
 ---
- fs/hfs/Makefile     |   2 +-
- fs/hfs/bnode.c      |   8 ++
- fs/hfs/bnode_test.c | 293 ++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 302 insertions(+), 1 deletion(-)
- create mode 100644 fs/hfs/bnode_test.c
+v2:
+- Move the test of the marks out of mnt_notify_add() in fs/mount.h into
+  __mnt_notify_add() in fs/namespace.c, as Jan suggested, so fs/mount.h
+  needs no fsnotify internals. v1 failed to build with GCC 8 in every
+  file that includes fs/mount.h without the definition of the connector
+  (reported by the kernel test robot:
+  https://lore.kernel.org/oe-kbuild-all/20261203083353.XuNYnFsf-lkp@intel.com/).
+- Replace Reported-by:/Closes: with Link:. The syzbot title also covers
+  the i_fsnotify_mask stores in fsnotify_detach_connector_from_object()
+  (see below), which this patch does not change, so it should not close
+  the syzbot bug.
+v1:https://lore.kernel.org/all/20261202181338.4162502-1-zhangjiayi1014@gmail.com/
 
-diff --git a/fs/hfs/Makefile b/fs/hfs/Makefile
-index be68c5305f..c19138944f 100644
---- a/fs/hfs/Makefile
-+++ b/fs/hfs/Makefile
-@@ -10,4 +10,4 @@ hfs-objs :=3D bitmap.o bfind.o bnode.o brec.o btree.o \
-             part_tbl.o string.o super.o sysdep.o trans.o
-=20
- # KUnit tests
--obj-$(CONFIG_HFS_KUNIT_TEST) +=3D string_test.o hfs_time_test.o
-+obj-$(CONFIG_HFS_KUNIT_TEST) +=3D string_test.o hfs_time_test.o bnode_test=
-.o
-diff --git a/fs/hfs/bnode.c b/fs/hfs/bnode.c
-index d12be972ce..d1d61d7f46 100644
---- a/fs/hfs/bnode.c
-+++ b/fs/hfs/bnode.c
-@@ -12,6 +12,7 @@
- #include <linux/pagemap.h>
- #include <linux/slab.h>
- #include <linux/swap.h>
-+#include <kunit/visibility.h>
-=20
- #include "btree.h"
-=20
-@@ -54,6 +55,7 @@ void hfs_bnode_read(struct hfs_bnode *node, void *buf, u3=
-2 off, u32 len)
- 		off =3D 0; /* page offset only applies to the first page */
- 	}
+Build test of v2: x86_64 defconfig with AUTOFS_FS, FANOTIFY and
+AUDITSYSCALL, GCC 8.5.0, make W=1 fs/ kernel/auditsc.o: no errors and
+no warnings in the changed files. With v1 the same build fails in 19
+files (fs/autofs/*, fs/stat.c, fs/pidfs.c, ...) with the error the
+robot reported.
+
+The syzbot report is in syzbot's moderation queue and was not sent to
+the lists; the Link: shows it. kernel/auditsc.c has the same
+plain test of i_fsnotify_marks in two places; that change is sent to
+the audit maintainers separately and is unchanged (auditsc.c includes
+linux/fsnotify_backend.h).
+
+This conflicts with patch 5 of Amir's series "Partition the fanotify
+watchers by type" (v3), which moves the n_fsnotify_marks test out of
+fsnotify() into fsnotify_mnt(). If that series goes in first, I will
+rebase on top of it.
+
+syzbot has no reproducer. v1 was tested in QEMU (2 CPUs, the syzbot
+config, kernel 8d7fe9885c62) with a test program in which threads
+open() and close() one file while other threads add and remove an
+inotify watch on it, with KCSAN switched on at run time and a report
+filter for the functions on both sides. Without the patch all 5
+instances reported a race under this title within about 90 seconds,
+4 of them this pair (fsnotify.c:542 against mark.c:423). The same
+title also covers the i_fsnotify_mask stores in
+fsnotify_detach_connector_from_object(), which this patch does not
+change; with this patch alone the instances stopped at that pair
+after 98 to 159 seconds. The runtime test was not
+repeated for v2: the change is in mnt_notify_add(), which the test
+program does not call.
+
+AI tools assisted with the analysis, the code and the changelog.
+
+ fs/mount.h           |    9 +++------
+ fs/namespace.c       |   10 ++++++++++
+ fs/notify/fsnotify.c |   12 ++++++------
+ 3 files changed, 19 insertions(+), 12 deletions(-)
+
+diff --git a/fs/mount.h b/fs/mount.h
+index 4d23cad..5259a4b 100644
+--- a/fs/mount.h
++++ b/fs/mount.h
+@@ -238,17 +238,14 @@ static inline struct mnt_namespace *to_mnt_ns(struct ns_common *ns)
  }
-+EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_read);
-=20
- u16 hfs_bnode_read_u16(struct hfs_bnode *node, u32 off)
+ 
+ #ifdef CONFIG_FSNOTIFY
++void __mnt_notify_add(struct mount *m);
++
+ static inline void mnt_notify_add(struct mount *m)
  {
-@@ -62,6 +64,7 @@ u16 hfs_bnode_read_u16(struct hfs_bnode *node, u32 off)
- 	hfs_bnode_read(node, &data, off, 2);
- 	return be16_to_cpu(data);
+ 	/* queued already under this namespace_sem hold */
+ 	if (!list_empty(&m->to_notify))
+ 		return;
+-	/* Optimize the case where there are no watches */
+-	if ((m->mnt_ns && m->mnt_ns->n_fsnotify_marks) ||
+-	    (m->prev_ns && m->prev_ns->n_fsnotify_marks))
+-		list_add_tail(&m->to_notify, &notify_list);
+-	else
+-		m->prev_ns = m->mnt_ns;
++	__mnt_notify_add(m);
  }
-+EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_read_u16);
-=20
- u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32 off)
+ #else
+ static inline void mnt_notify_add(struct mount *m)
+diff --git a/fs/namespace.c b/fs/namespace.c
+index aecd05a..f01d9d8 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -1716,6 +1716,16 @@ int may_umount(struct vfsmount *mnt)
+ EXPORT_SYMBOL(may_umount);
+ 
+ #ifdef CONFIG_FSNOTIFY
++void __mnt_notify_add(struct mount *m)
++{
++	/* Optimize the case where there are no watches */
++	if ((m->mnt_ns && rcu_access_pointer(m->mnt_ns->n_fsnotify_marks)) ||
++	    (m->prev_ns && rcu_access_pointer(m->prev_ns->n_fsnotify_marks)))
++		list_add_tail(&m->to_notify, &notify_list);
++	else
++		m->prev_ns = m->mnt_ns;
++}
++
+ static void mnt_notify(struct mount *p)
  {
-@@ -131,6 +134,7 @@ void hfs_bnode_write(struct hfs_bnode *node, void *buf,=
- u32 off, u32 len)
- 		off =3D 0; /* page offset only applies to the first page */
- 	}
- }
-+EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_write);
-=20
- void hfs_bnode_write_u16(struct hfs_bnode *node, u32 off, u16 data)
- {
-@@ -138,6 +142,7 @@ void hfs_bnode_write_u16(struct hfs_bnode *node, u32 of=
-f, u16 data)
- 	// optimize later...
- 	hfs_bnode_write(node, &v, off, 2);
- }
-+EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_write_u16);
-=20
- void hfs_bnode_write_u8(struct hfs_bnode *node, u32 off, u8 data)
- {
-@@ -184,6 +189,7 @@ void hfs_bnode_clear(struct hfs_bnode *node, u32 off, u=
-32 len)
- 		off =3D 0; /* page offset only applies to the first page */
- 	}
- }
-+EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_clear);
-=20
- /* Number of bytes from @off to the end of the page that contains @off */
- static inline u32 hfs_bnode_page_tail(u32 off)
-@@ -246,6 +252,7 @@ void hfs_bnode_copy(struct hfs_bnode *dst_node, u32 dst,
- 		len -=3D chunk;
- 	}
- }
-+EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_copy);
-=20
- void hfs_bnode_move(struct hfs_bnode *node, u32 dst, u32 src, u32 len)
- {
-@@ -284,6 +291,7 @@ void hfs_bnode_move(struct hfs_bnode *node, u32 dst, u3=
-2 src, u32 len)
- 		}
- 	}
- }
-+EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_move);
-=20
- void hfs_bnode_dump(struct hfs_bnode *node)
- {
-diff --git a/fs/hfs/bnode_test.c b/fs/hfs/bnode_test.c
-new file mode 100644
-index 0000000000..9c34df76a0
---- /dev/null
-+++ b/fs/hfs/bnode_test.c
-@@ -0,0 +1,293 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * KUnit tests for HFS b-tree node operations
-+ *
-+ * A b-tree node can be larger than a page (up to HFS_NODE_MXSZ bytes).
-+ * The tests check that reads, writes, clears, copies and moves reach the
-+ * right page of such a node.  The first page of every test node is the
-+ * first page of a higher-order allocation, so an operation that runs off
-+ * the end of node->page[0] lands in the test's own guard pages, which are
-+ * checked, instead of corrupting other memory.
-+ */
-+
-+#include <kunit/test.h>
-+#include <linux/gfp.h>
-+#include <linux/highmem.h>
-+#include <linux/mm.h>
-+#include <linux/overflow.h>
-+#include <linux/string.h>
-+#include "btree.h"
-+
-+#define TEST_NODE_SIZE		HFS_NODE_MXSZ
-+
-+struct hfs_bnode_test_node {
-+	struct hfs_bnode *node;
-+	struct page *block;
-+	unsigned int order;
-+};
-+
-+static void hfs_bnode_test_free(void *data)
-+{
-+	struct hfs_bnode_test_node *t =3D data;
-+	u32 i;
-+
-+	for (i =3D 1; i < t->node->tree->pages_per_bnode; i++)
-+		if (t->node->page[i])
-+			__free_page(t->node->page[i]);
-+	__free_pages(t->block, t->order);
-+}
-+
-+static struct hfs_btree *hfs_bnode_test_tree(struct kunit *test)
-+{
-+	struct hfs_btree *tree;
-+
-+	tree =3D kunit_kzalloc(test, sizeof(*tree), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, tree);
-+	tree->node_size =3D TEST_NODE_SIZE;
-+	tree->pages_per_bnode =3D DIV_ROUND_UP(TEST_NODE_SIZE, PAGE_SIZE);
-+
-+	return tree;
-+}
-+
-+static struct hfs_bnode_test_node *hfs_bnode_test_alloc(struct kunit *test,
-+							struct hfs_btree *tree)
-+{
-+	struct hfs_bnode_test_node *t;
-+	struct hfs_bnode *node;
-+	u32 i;
-+
-+	t =3D kunit_kzalloc(test, sizeof(*t), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, t);
-+	node =3D kunit_kzalloc(test, struct_size(node, page, tree->pages_per_bnod=
-e),
-+			     GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, node);
-+	node->tree =3D tree;
-+	t->node =3D node;
-+
-+	t->order =3D get_order(TEST_NODE_SIZE);
-+	t->block =3D alloc_pages(GFP_KERNEL | __GFP_ZERO, t->order);
-+	KUNIT_ASSERT_NOT_NULL(test, t->block);
-+	node->page[0] =3D t->block;
-+	for (i =3D 1; i < tree->pages_per_bnode; i++) {
-+		node->page[i] =3D alloc_page(GFP_KERNEL | __GFP_ZERO);
-+		if (!node->page[i])
-+			break;
-+	}
-+	KUNIT_ASSERT_EQ(test, 0,
-+			kunit_add_action_or_reset(test, hfs_bnode_test_free, t));
-+	KUNIT_ASSERT_EQ(test, i, tree->pages_per_bnode);
-+
-+	return t;
-+}
-+
-+/* Offset of the first byte that differs, or @len */
-+static u32 hfs_bnode_test_diff(const u8 *a, const u8 *b, u32 len)
-+{
-+	u32 i;
-+
-+	for (i =3D 0; i < len; i++)
-+		if (a[i] !=3D b[i])
-+			break;
-+
-+	return i;
-+}
-+
-+/* Check the node's contents page by page, and that the guard pages are un=
-touched */
-+static void hfs_bnode_test_check(struct kunit *test, struct hfs_bnode_test=
-_node *t,
-+				 const u8 *expected)
-+{
-+	struct hfs_bnode *node =3D t->node;
-+	u32 size =3D node->tree->node_size;
-+	u32 i, len, written;
-+	u8 *buf;
-+	void *p;
-+
-+	buf =3D kunit_kzalloc(test, size, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, buf);
-+	for (i =3D 0; i * PAGE_SIZE < size; i++) {
-+		len =3D min_t(u32, size - i * PAGE_SIZE, PAGE_SIZE);
-+		memcpy_from_page(buf + i * PAGE_SIZE, node->page[i], 0, len);
-+	}
-+	i =3D hfs_bnode_test_diff(buf, expected, size);
-+	KUNIT_EXPECT_EQ_MSG(test, i, size, "node contents differ at offset %u", i=
-);
-+
-+	for (i =3D 1, written =3D 0; i < (1U << t->order); i++) {
-+		p =3D kmap_local_page(t->block + i);
-+		if (memchr_inv(p, 0, PAGE_SIZE))
-+			written++;
-+		kunmap_local(p);
-+	}
-+	KUNIT_EXPECT_EQ_MSG(test, written, 0, "%u guard pages were written", writ=
-ten);
-+	kunit_kfree(test, buf);
-+}
-+
-+/*
-+ * An offset in the node that is a page boundary when nodes span several
-+ * pages, and a valid offset otherwise
-+ */
-+static u32 hfs_bnode_test_boundary(struct hfs_btree *tree)
-+{
-+	return min_t(u32, PAGE_SIZE, tree->node_size / 2);
-+}
-+
-+static u8 *hfs_bnode_test_pattern(struct kunit *test, u32 size, u8 seed)
-+{
-+	u8 *buf;
-+	u32 i;
-+
-+	buf =3D kunit_kmalloc(test, size, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, buf);
-+	for (i =3D 0; i < size; i++)
-+		buf[i] =3D seed + i * 7 + (i >> 8);
-+
-+	return buf;
-+}
-+
-+/* Write a few ranges, including ones crossing page boundaries and the nod=
-e's end */
-+static void hfs_bnode_write_test(struct kunit *test)
-+{
-+	struct hfs_btree *tree =3D hfs_bnode_test_tree(test);
-+	struct hfs_bnode_test_node *t =3D hfs_bnode_test_alloc(test, tree);
-+	u32 size =3D tree->node_size;
-+	u32 pb =3D hfs_bnode_test_boundary(tree);
-+	const struct { u32 off, len; } ranges[] =3D {
-+		{ 0, sizeof(struct hfs_bnode_desc) },
-+		{ pb - 3, 7 },
-+		{ size / 2 - 100, 300 },
-+		{ size - 6, 6 },
-+	};
-+	u8 *expected, *data, *buf;
-+	u32 i;
-+
-+	expected =3D kunit_kzalloc(test, size, GFP_KERNEL);
-+	buf =3D kunit_kzalloc(test, size, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, expected);
-+	KUNIT_ASSERT_NOT_NULL(test, buf);
-+	data =3D hfs_bnode_test_pattern(test, size, 0x11);
-+
-+	for (i =3D 0; i < ARRAY_SIZE(ranges); i++) {
-+		hfs_bnode_write(t->node, data, ranges[i].off, ranges[i].len);
-+		memcpy(expected + ranges[i].off, data, ranges[i].len);
-+
-+		hfs_bnode_read(t->node, buf, ranges[i].off, ranges[i].len);
-+		KUNIT_EXPECT_MEMEQ_MSG(test, buf, data, ranges[i].len,
-+				       "read back at offset %u", ranges[i].off);
-+	}
-+
-+	/* the record offset at the end of the node */
-+	hfs_bnode_write_u16(t->node, size - 2, 0x1234);
-+	expected[size - 2] =3D 0x12;
-+	expected[size - 1] =3D 0x34;
-+	KUNIT_EXPECT_EQ(test, 0x1234, hfs_bnode_read_u16(t->node, size - 2));
-+
-+	hfs_bnode_test_check(test, t, expected);
-+}
-+
-+static void hfs_bnode_clear_test(struct kunit *test)
-+{
-+	struct hfs_btree *tree =3D hfs_bnode_test_tree(test);
-+	struct hfs_bnode_test_node *t =3D hfs_bnode_test_alloc(test, tree);
-+	u32 size =3D tree->node_size;
-+	u32 pb =3D hfs_bnode_test_boundary(tree);
-+	u8 *expected;
-+
-+	expected =3D hfs_bnode_test_pattern(test, size, 0x5a);
-+	hfs_bnode_write(t->node, expected, 0, size);
-+	hfs_bnode_test_check(test, t, expected);
-+
-+	hfs_bnode_clear(t->node, pb - 5, 10);
-+	memset(expected + pb - 5, 0, 10);
-+	hfs_bnode_test_check(test, t, expected);
-+
-+	hfs_bnode_clear(t->node, size / 4 + 1, size / 2);
-+	memset(expected + size / 4 + 1, 0, size / 2);
-+	hfs_bnode_test_check(test, t, expected);
-+
-+	/* what hfs_bnode_put() does for a deleted node */
-+	hfs_bnode_clear(t->node, 0, size);
-+	memset(expected, 0, size);
-+	hfs_bnode_test_check(test, t, expected);
-+}
-+
-+static void hfs_bnode_copy_test(struct kunit *test)
-+{
-+	struct hfs_btree *tree =3D hfs_bnode_test_tree(test);
-+	struct hfs_bnode_test_node *src =3D hfs_bnode_test_alloc(test, tree);
-+	struct hfs_bnode_test_node *dst =3D hfs_bnode_test_alloc(test, tree);
-+	u32 size =3D tree->node_size;
-+	u32 pb =3D hfs_bnode_test_boundary(tree);
-+	const struct { u32 dst, src, len; } copies[] =3D {
-+		{ 14, pb - 10, 300 },
-+		{ size - 600, 100, 600 },
-+		{ pb + 1, 3, size / 2 - 2 },
-+		{ 3, 5, size - 8 },
-+	};
-+	u8 *data, *expected;
-+	u32 i;
-+
-+	data =3D hfs_bnode_test_pattern(test, size, 0x21);
-+	hfs_bnode_write(src->node, data, 0, size);
-+	hfs_bnode_test_check(test, src, data);
-+
-+	expected =3D kunit_kzalloc(test, size, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, expected);
-+	for (i =3D 0; i < ARRAY_SIZE(copies); i++) {
-+		hfs_bnode_copy(dst->node, copies[i].dst, src->node, copies[i].src,
-+			       copies[i].len);
-+		memcpy(expected + copies[i].dst, data + copies[i].src, copies[i].len);
-+		hfs_bnode_test_check(test, dst, expected);
-+	}
-+	hfs_bnode_test_check(test, src, data);
-+}
-+
-+static void hfs_bnode_move_test(struct kunit *test)
-+{
-+	struct hfs_btree *tree =3D hfs_bnode_test_tree(test);
-+	struct hfs_bnode_test_node *t =3D hfs_bnode_test_alloc(test, tree);
-+	u32 size =3D tree->node_size;
-+	u32 pb =3D hfs_bnode_test_boundary(tree);
-+	const struct { u32 dst, src, len; } moves[] =3D {
-+		/* overlapping, towards the end (hfs_brec_insert()) */
-+		{ 102, 100, size - 200 },
-+		{ pb + 6, pb - 6, size / 2 - 6 },
-+		/* overlapping, towards the start (hfs_brec_remove()) */
-+		{ 100, 102, size - 200 },
-+		{ pb - 6, pb + 6, size / 2 - 6 },
-+		/* disjoint */
-+		{ size / 2 + 3, 14, size / 2 - 20 },
-+		{ 14, size / 2 + 3, size / 2 - 20 },
-+		/* within one page */
-+		{ 16, 14, 2 },
-+	};
-+	u8 *expected;
-+	u32 i;
-+
-+	expected =3D hfs_bnode_test_pattern(test, size, 0x37);
-+	hfs_bnode_write(t->node, expected, 0, size);
-+
-+	for (i =3D 0; i < ARRAY_SIZE(moves); i++) {
-+		hfs_bnode_move(t->node, moves[i].dst, moves[i].src, moves[i].len);
-+		memmove(expected + moves[i].dst, expected + moves[i].src,
-+			moves[i].len);
-+		hfs_bnode_test_check(test, t, expected);
-+	}
-+}
-+
-+static struct kunit_case hfs_bnode_test_cases[] =3D {
-+	KUNIT_CASE(hfs_bnode_write_test),
-+	KUNIT_CASE(hfs_bnode_clear_test),
-+	KUNIT_CASE(hfs_bnode_copy_test),
-+	KUNIT_CASE(hfs_bnode_move_test),
-+	{}
-+};
-+
-+static struct kunit_suite hfs_bnode_test_suite =3D {
-+	.name =3D "hfs_bnode",
-+	.test_cases =3D hfs_bnode_test_cases,
-+};
-+
-+kunit_test_suite(hfs_bnode_test_suite);
-+
-+MODULE_DESCRIPTION("KUnit tests for HFS b-tree node operations");
-+MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
---=20
+ 	if (!p->prev_ns && p->mnt_ns) {
+diff --git a/fs/notify/fsnotify.c b/fs/notify/fsnotify.c
+index 8657bb9..a496220 100644
+--- a/fs/notify/fsnotify.c
++++ b/fs/notify/fsnotify.c
+@@ -537,11 +537,11 @@ int fsnotify(__u32 mask, const void *data, int data_type, struct inode *dir,
+ 	 * SRCU because we have no references to any objects and do not
+ 	 * need SRCU to keep them "alive".
+ 	 */
+-	if ((!sbinfo || !sbinfo->sb_marks) &&
+-	    (!mnt || !mnt->mnt_fsnotify_marks) &&
+-	    (!inode || !inode->i_fsnotify_marks) &&
+-	    (!inode2 || !inode2->i_fsnotify_marks) &&
+-	    (!mnt_data || !mnt_data->ns->n_fsnotify_marks))
++	if ((!sbinfo || !rcu_access_pointer(sbinfo->sb_marks)) &&
++	    (!mnt || !rcu_access_pointer(mnt->mnt_fsnotify_marks)) &&
++	    (!inode || !rcu_access_pointer(inode->i_fsnotify_marks)) &&
++	    (!inode2 || !rcu_access_pointer(inode2->i_fsnotify_marks)) &&
++	    (!mnt_data || !rcu_access_pointer(mnt_data->ns->n_fsnotify_marks)))
+ 		return 0;
+ 
+ 	if (sb)
+@@ -710,7 +710,7 @@ void fsnotify_mnt(__u32 mask, struct mnt_namespace *ns, struct vfsmount *mnt)
+ 	 * This is an optimization as well as making sure fsnotify_init() has
+ 	 * been called.
+ 	 */
+-	if (!ns->n_fsnotify_marks)
++	if (!rcu_access_pointer(ns->n_fsnotify_marks))
+ 		return;
+ 
+ 	fsnotify(mask, &data, FSNOTIFY_EVENT_MNT, NULL, NULL, NULL, 0);
+-- 
 2.53.0
-
 
