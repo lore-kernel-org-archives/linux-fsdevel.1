@@ -1,72 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402048;
-	b=O5NdDuI9pICcdXYUx9Dv25xI61e58gW14+OYv/egS6+GzOqVofkjM6h1eK7cWJ3GTcZ4
-	 mTMp8jrWfw13m6j5hWJwMa+rDqd5j+52SslwBx2oPB9g78+6Mm6IN55FnI0tclyRhCjeQ
-	 GbUqbJrIYOB9cWK3iF9Q40EfJWYsCoDuUpRoP+VWubLohh67hwWgxORUJ0+bEeQPrtAjE
-	 ibf38kpDZ4KQHV42b2n9gSPSBLe/oZA62VrqiI/Zz3wQ5ttaQRFXnF5qFWR6MRb1FGDBU
-	 htGtndn6Wtnkjy9cS0EjEje69XCUx85pJFc/oirAv1d9o9+w969gC+6cYXj/SaKbElw==
+	t=1796406538;
+	b=2Xa9SHf+xQ0XdRlToVcD1rkTdScxqKYIMaopczNeqAMDTlK9mX0epejn6XjVMRzq4KKA
+	 /+cNE8wo3IrS8r2eCyhWGV/ehQBl877OLa4y0AGgQ0KkFqArbHP5tHKxy7LbI5xzNwe5q
+	 Q4Jsv+6obGsVPRVZ5gi4YvAiiO14wH55dsJhEZwQtGYqBbpauzqFgX4bbzkGkwQ8HkFj1
+	 JfmMnUaQMtTIEwOFXwCnz8Rk4Jf8wyQnRW235ux80420pXz2B0JXVGq535hzzMzGm+b8t
+	 5mA1UfL9dOcPZVUmZAaY8DKwgMKRDa9OqTMj8wEncvGDAfngek0jfUnga/8NgC9kPsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402048;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=mdCfyIubi4D+/BYKEEasZ5ZEgobHPimeItOMJM9CKfw=;
-	b=hab8C02yG7OdH0B7NZSkWbHwwQNL7VrtoavHXP3c2h+OlFsWywX27uAE+h2u3msqp2Ta
-	 1ox9i+r4Cp4TAnPboLg8Jl7T7nH3XBHs/TZol4LLzukchxZFsZcSIbUeYvFiBFV28+0ZF
-	 zmkZXUhniiUCNggaxFX8wp/ZskZxVBjeis4UA6FBV9n8ZZgPAcDsYm67YgZuSSNdxY69l
-	 bkP9jQyqnD6YN5dSVnNIJWCBFofIQmk/AsnLeFyiP4jsudeftlEWYNTtwGAXF6yu66pj+
-	 D+JiuDr3SJWrfOj/AcrWo8D9jnAAmt7tq61gi6/y9+9xCI+dTCaEgCeFhn+1V2hktWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406538;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VlnuAaLH8tDHyQ9nX8ver4u6QkNEUI0kLSFlbVvX5v8=;
+	b=TtQ2qvOlkZxFDYUYNbDDDi43fLb7jkjlTdxm2kAXMB9Tl5JYmxclVCjCG95XlVhOWH02
+	 1KD/Fr820XiM27eyrvVHB/W0w0Coa4CPBAkebeXbqeR9JHMfbCWkhmt01/MQwWNlC7lST
+	 sbqMdAcnzh3jYpQT1PEmJZsKd9pB5lvI5dDA5rtLZXMyhXPTSWse1zsqsqu+0FFDebCcD
+	 Iro3MwwNiRwiILu+tWvRKfE2amKq8Um2fLwByMrPPexgOyE3a3tcv6f4I9IDU9yJbnOGu
+	 Yvhf9JC98euX8zwr7r7jvik+Rp3327n/ug47uOqv/yEFKvaypbSzFylWF6GlJth+WzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=emOpRYAw;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uEP7NQ37;
+	arc=none smtp.remote-ip=95.215.58.225
+Received: from mta1.migadu.com (out-225.mta1.migadu.com [95.215.58.225])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F49606A32D;
-	Fri,  4 Dec 2026 16:34:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9F49606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC00D606A322
+	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 17:48:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC00D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=emOpRYAw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=mdCfyIubi4D+/BYKEEasZ5ZEgobHPimeItOMJM9CKfw=; b=emOpRYAwM5aVWJakj6gKE+W8XY
-	6yZB9vUHu9cONMp2I5Ppk70MlfJE3w1f1kQpeEkMDa3df/+4D74xB9blrzDggPx5EN5NYeNfMTuDu
-	EpfRoY0wabUaPGdJ7cfredBSIprL/xo3ny+4m7onWIVpz0RiMUAORqkNWw5l0ko2kcAVDWg0xhF1a
-	3MnfLKsw8MdYhheKwrPOWQu94fQdZgxmsq0tJ7xq2GgdKxK1p2tkHm28sM/jgx9b5Ma90HGEn1zyr
-	pOuFMoi+EnE+gRmB2HQWS1ixsI/ViMo9tdxKm6MV1B0nllgXxRphgBGKyH9FFMmYsknv9CqxuPBFN
-	1izGlObA==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWEQ-00000000wbR-0Ohf;
-	Fri, 04 Dec 2026 16:34:03 +0000
-Date: Fri, 4 Dec 2026 11:33:53 -0500
-From: "Liam R. Howlett" <liam@infradead.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Hirotaka Yamagata <hiro@pisnp.net>, Andrew Morton <akpm@linux-foundation.org>, 
-	linux-api@vger.kernel.org, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Arnd Bergmann <arnd@arndb.de>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
-	cgroups@vger.kernel.org, John Stultz <jstultz@google.com>, 
-	Minchan Kim <minchan@kernel.org>, Alexandre Marciano Gimenez <raging@google.com>, 
-	Tatsuyuki Ishi <ishitatsuyuki@google.com>
-Subject: Re: [RFC PATCH v1 0/4] mm: port MADV_VOLATILE and MADV_NONVOLATILE
- to v7.3-rc1
-Message-ID: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
-References: <20261130083407.2669584-1-hiro@pisnp.net>
- <fe03a116-276d-4871-9a0e-fa4e47f4ff53@kernel.org>
- <aw2h55kj_h0uC7UA@gremlin>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uEP7NQ37
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=mQKHSVVm0OB2VsTaejPEcQRNwCsusqKSvHG/RITvQFk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796406535; v=1; x=1797011335;
+ b=uEP7NQ374TPBweDIIc2hZB49/tL7skSQVTrhb2t7OUzpp2+YT3kBMPMRlCSKA5zChBVOdMNl
+ QUgKtM91MqNgFAwOCP3+3vk4hnyRhCr6kFjyypjSh34bdORByDT55R/NPq6JWVOInKGQBsdBetZ
+ bhHafZfMW/x7So81Z5Fy4GKA=
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id dc4080be9e74c69a;
+	Fri, 04 Dec 2026 17:48:55 +0000
+X-Mizu-Trace-ID: dc4080be9e74c69a
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Jan Kara <jack@suse.cz>
+Cc: Usama Arif <usama.arif@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	willy@infradead.org,
+	david@kernel.org,
+	axboe@kernel.dk,
+	Christoph Hellwig <hch@lst.de>,
+	hannes@cmpxchg.org,
+	jlayton@kernel.org,
+	brauner@kernel.org,
+	tz2294@columbia.edu,
+	ritesh.list@gmail.com,
+	chentaotao@didiglobal.com,
+	ziy@nvidia.com,
+	bigeasy@linutronix.de,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	rppt@kernel.org,
+	mhocko@suse.com,
+	apopple@nvidia.com,
+	byungchul@sk.com,
+	gourry@gourry.net,
+	joshua.hahnjy@gmail.com,
+	matthew.brost@intel.com,
+	ying.huang@linux.alibaba.com,
+	clrkwllms@kernel.org,
+	rostedt@goodmis.org,
+	linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	kas@kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com
+Subject: Re: [PATCH 4/4] mm/fadvise: drop folios under writeback on POSIX_FADV_DONTNEED
+Date: Fri,  4 Dec 2026 09:48:47 -0800
+Message-ID: <20261204174848.955248-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <whn4cxqhnpqrmctzikfqjmjckt4elijgma3ulj7smxyd6ta5u6@pws3o7sb3bey>
+References: 
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -76,107 +97,187 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw2h55kj_h0uC7UA@gremlin>
+Content-Transfer-Encoding: 8bit
 
-On 26/11/30 06:18PM, Lorenzo Stoakes (ARM) wrote:
-> On Mon, Nov 30, 2026 at 11:39:45AM +0100, David Hildenbrand (Arm) wrote:
-> > On 11/30/26 09:34, Hirotaka Yamagata wrote:
-> >
-> > Hi,
-> >
-> > > This RFC series revives and modernizes the volatile ranges patchset
-> > > originally proposed by John Stultz and Minchan Kim [1].
-> > >
-> > > Volatile ranges allow userspace caches holding regenerable data (such as
-> > > decoded image bitmaps or other private caches) to mark private anonymous
-> > > memory as safe for the kernel to discard under memory pressure,
-> > > bypassing swap. Such ranges are marked via madvise(MADV_VOLATILE).
-> > > Before reusing the buffer, userspace calls madvise(MADV_NONVOLATILE),
-> > > which unmarks the range and returns 1 if any pages in the range were
-> > > purged while volatile (or 0 if all pages remained intact).
-> >
-> > We have MAP_DROPPABLE nowadays, I don't think we want more of that.
+On Thu, 3 Dec 2026 10:58:15 +0100 Jan Kara <jack@suse.cz> wrote:
+
+> On Wed 02-12-26 06:24:39, Usama Arif wrote:
+> > POSIX_FADV_DONTNEED starts writeback on dirty folios but skips folios
+> > under writeback when invalidating. With large folios one writeback bio
+> > can hold hundreds of megabytes, none of which leaves writeback until all
+> > of it completes, so on XFS DONTNEED right after writing a new 256 MiB
+> > file left all of it cached. Syncing first avoids this but blocks the
+> > caller, and RWF_DONTCACHE does not help writers using a shared mapping.
+> > 
+> > Mark the unmapped dirty folios in the range dropbehind before starting
+> > writeback, and the unmapped writeback folios after it, so that writeback
+> > completion drops them as it does for RWF_DONTCACHE writes. Marking the
+> > dirty ones before submission lets their writeback complete in task
+> > context, where they can be dropped. Folios that were already under
+> > writeback and complete in interrupt context stay cached.
+> > 
+> > Skip the folio extending past EOF, which an appender calling DONTNEED
+> > after each write would otherwise have to read back. Only do this for
+> > regular files on filesystems that support RWF_DONTCACHE: those are
+> > prepared to drop folios at writeback completion, and unlike block
+> > devices, regular files rarely dirty an unmapped folio without its lock,
+> 			^^^^^^^^
+> This doesn't put peace into my mind. So we "sometimes" corrupt the
+> WB_DONTCACHE_DIRTY counter. Not good and I'm not sure why you thought this
+> is good enough. See below for more details.
 > 
-> Yes exactly.
+> > which would race with the WB_DONTCACHE_DIRTY accounting.
+> > 
+> > On XFS and ext4, new files and overwrites, written with write() or
+> > through a shared mapping, were then dropped within a second, apart from
+> > the EOF folio; before, most stayed cached.
+> > 
+> > Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> 
+> ...
+> 
+> > +/*
+> > + * Folios under writeback cannot be invalidated. Mark the unmapped dirty and
+> > + * writeback ones dropbehind so that writeback completion drops them, as for
+> > + * RWF_DONTCACHE writes. Only filesystems that support those can do that.
+> > + */
+> > +static void fadvise_mark_dropbehind(struct address_space *mapping,
+> > +		pgoff_t start, pgoff_t end, xa_mark_t tag)
+> > +{
+> > +	loff_t isize = i_size_read(mapping->host);
+> > +	struct folio_batch fbatch;
+> > +	pgoff_t index = start;
+> > +	unsigned int i;
+> > +
+> > +	folio_batch_init(&fbatch);
+> > +	while (filemap_get_folios_tag(mapping, &index, end, tag, &fbatch)) {
+> > +		for (i = 0; i < folio_batch_count(&fbatch); i++) {
+> > +			struct folio *folio = fbatch.folios[i];
+> > +
+> > +			/* Don't mark the EOF folio, appenders write it again */
+> > +			if (folio->index < start ||
+> > +			    folio_next_index(folio) - 1 > end ||
+> > +			    folio_next_pos(folio) > isize)
+> > +				continue;
+> > +			if (folio_test_dropbehind(folio) ||
+> > +			    !folio_trylock(folio))
+> > +				continue;
+> > +			if (folio->mapping == mapping && !folio_mapped(folio) &&
+> > +			    (folio_test_dirty(folio) ||
+> > +			     folio_test_writeback(folio)))
+> > +				folio_mark_dropbehind(folio);
+> > +			folio_unlock(folio);
+> > +		}
+> > +		folio_batch_release(&fbatch);
+> > +		cond_resched();
+> > +	}
+> > +}
+> > +
+> >  int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
+> >  {
+> >  	struct inode *inode;
+> > @@ -37,6 +75,7 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
+> >  	pgoff_t start_index;
+> >  	pgoff_t end_index;
+> >  	unsigned long nrpages;
+> > +	bool dropbehind;
+> >  
+> >  	inode = file_inode(file);
+> >  	if (S_ISFIFO(inode->i_mode))
+> > @@ -111,8 +150,6 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
+> >  		spin_unlock(&file->f_lock);
+> >  		break;
+> >  	case POSIX_FADV_DONTNEED:
+> > -		filemap_flush_range(mapping, offset, endbyte);
+> > -
+> >  		/*
+> >  		 * First and last FULL page! Partial pages are deliberately
+> >  		 * preserved on the expectation that it is better to preserve
+> > @@ -135,14 +172,27 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
+> >  			 * file cache which is not what was asked.
+> >  			 */
+> >  			if (end_index == 0)
+> > -				break;
+> > -
+> > -			end_index--;
+> > +				start_index = 1;
+> > +			else
+> > +				end_index--;
+> >  		}
+> >  
+> > +		dropbehind = end_index >= start_index &&
+> > +			     S_ISREG(inode->i_mode) &&
+> > +			     (file->f_op->fop_flags & FOP_DONTCACHE);
+> > +		if (dropbehind)
+> > +			fadvise_mark_dropbehind(mapping, start_index, end_index,
+> > +						PAGECACHE_TAG_DIRTY);
+> 
+> Why do you mark dirty folios as dropbehind here? Isn't that unnecessarily
+> expensive? We could just filemap_flush_range(), then mark dropbehind folios
+> under writeback and then invalidate whatever is already clean and that
+> should be good enough, shouldn't it?
 
-MAP_DROPPABLE is fundamentally different than what they are trying to
-accomplish.  They want to be able to mark something as recoverable from
-the userspaces side of things after the mapping exists.
+It was for overwrites: BIO_COMPLETE_IN_TASK is set from PG_dropbehind
+when the bio is built, so overwrites marked only after the flush
+complete in interrupt context and aren't dropped. It wasn't measurably
+slower (median DONTNEED 1.9 ms vs 1.8 ms without), but as dirty folios
+can't be marked safely as you said above, I will drop this in the next
+revision . New files, the case that hit us, are still dropped, as XFS
+and ext4 complete them from their workqueues.
 
-MAP_DROPPABLE is permanent for the whole vma with no notification to the
-userspace application that it happened, MADV_VOLATILE would be for a
-section at any time.  On reading it sees zeros vs a SIGBUS.
 
 > 
-> And also absolutely no to this pattern of:
+> > +
+> > +		filemap_flush_range(mapping, offset, endbyte);
+> > +
+> >  		if (end_index >= start_index) {
+> >  			unsigned long nr_failed = 0;
+> >  
+> > +			if (dropbehind)
+> > +				fadvise_mark_dropbehind(mapping, start_index,
+> > +						end_index, PAGECACHE_TAG_WRITEBACK);
+> > +
 > 
-> 1. Create an unnecessary new file for something
-> 2. Redirect an MADV_xxx to that file, maybe some hooks
-> 3. ???
-> 4. the control of what the MADV_xxx does sits outside of madvise now.
+> ...
+> 
+> > +/*
+> > + * Mark a locked page cache folio dropbehind, and account it in
+> > + * WB_DONTCACHE_DIRTY if it is dirty.
+> > + */
+> > +void folio_mark_dropbehind(struct folio *folio)
+> > +{
+> > +	struct address_space *mapping = folio->mapping;
+> > +	struct inode *inode = mapping->host;
+> > +	struct wb_lock_cookie cookie = {};
+> > +	struct bdi_writeback *wb;
+> > +
+> > +	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
+> > +
+> > +	if (folio_test_dropbehind(folio))
+> > +		return;
+> > +
+> > +	wb = unlocked_inode_to_wb_begin(inode, &cookie);
+> > +	folio_set_dropbehind(folio);
+> > +	if (folio_test_dirty(folio) && mapping_can_writeback(mapping))
+> > +		wb_stat_mod(wb, WB_DONTCACHE_DIRTY, folio_nr_pages(folio));
+> > +	unlocked_inode_to_wb_end(inode, &cookie);
+> > +}
+> 
+> So as you glossed over in the changelog, this can race with
+> folio_account_dirtied() which isn't necessarily called under the folio
+> lock. Both places will see dirty & dropbehind set and increase
+> WB_DONTCACHE_DIRTY. You need to hold xa_lock for &mapping->i_pages to make
+> this safe, which luckily shouldn't be that hard to do...
 > 
 
-yes to all of that, plus..
-
-There's a race as noted by the bot.
-
-It holds the anon_vma interval tree lock which would be a problem
-for forked processes (affecting COW users too, I think?)
-
-Checks up front, but not all of them?
-
-> >
-> > >
-> > > Unlike MADV_FREE, which silently zero-fills dropped pages on re-access,
-> > > calling MADV_NONVOLATILE before reuse gives userspace deterministic
-> > > notification of whether cached data was lost without having to touch
-> > > every page.
-> >
-> > We do have userfaultfd missing faults + rwp (read-write-protection). Can't we
-> > build something based on that instead?
-> >
-> > We currently disable uffd with MAP_DROPPABLE, but maybe there could be a use
-> > case for it. Of course, you can also build it based on MADV_FREE instead.
+It looks like xa_lock alone isn't enough for a dirty folio, as
+filemap_dirty_folio(), block_dirty_folio() and mark_buffer_dirty()
+set PG_dirty before taking it. So the next revision will mark folio
+under xa_lock only if it is clean, and never touches the counter. The
+lookup clear in this revision patch 2 also has the same problem,
+so next revision applies the same rule there.
+> 								Honza
+> -- 
+> Jan Kara <jack@suse.com>
+> SUSE Labs, CR
 > 
-> Well we'd need to have a compelling reason to combine the two I think :P
-> 
-> But in general agree with - check to see what tooling there is already before
-> making a big, invasive change to mm.
-
-This would work, probably.  Since this is the second time this has been
-suggested, it seems like a pattern to spend some time on.
-
-MADV_FREE will allow you to see either someone trying to write to the
-area or faulting it in, which seems to fit the usecase.  The only
-missing piece is that uffd can notify you that you have lost data that
-you are in the process of using - That data that you just reconstructed?
-We wiped that.
-
-That is, MADV_UNFREE does not exist - You cannot say that you're not
-done with something that you thought you were done with.
-
-You might be able to do it this way:
-register uffd for missing faults
-MADV_FREE
-before use MADV_POPULATE_WRITE (-efault == reconstruct it)
-UFFDIO_COPY and populate.
-
-This does work, but it's not ideal.  Really, I think to use this
-meaningfully how they intend, we need an MADV_UNFREE mirror call.  You
-call MADV_UNFREE to set the mappings as stable, then check your local
-tracking if you have to recover what was wiped.  Local side is kept up
-to date by UFFD.
-
-The dropping will probably happen faster than what they wanted here but
-it's a lot less complex.  I'm not really sure how this would benchmark
-compared to the scheme they're proposing.
-
-If performance is important (when isn't it?), then you may want to
-concentrate you efforts at the code paths of uffd and falling back to
-the mmap read lock vs the per-vma locking.  It has been a while, but not
-long enough, since I ventured into uffd.
-
-Thanks,
-Liam
