@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369943;
-	b=47lyGXz/xcKvP2YCfIuf8xUe+Yl/WUDyYfHTaHGCzIIO82xJyo0gH2TzABmWqmWW9yS8
-	 twb4MLGu5T/6Uy82Rs3vZeXlUXAnbsS0ZgS2F01D520kueBFLqPaTfZnZJiOKzXwyJ5F8
-	 q0PHHAD7eMP8cdwymb10Qon2DmQl22vu+MdtgZf6xVJ3/otFvFYGbR1UV+zhnGSpb8cPC
-	 JVvGEzucnxGkuTc31eBwu4n+RCadJRQpPixa1pY44JCeAnml6B7nUYJrNGTT6CNEAAVDG
-	 t8uZGFhQKv5+HAsR4aa51TAcZGhWiV1JuKZB3sAq6wSCMEr1i+PPZwrrRE+9sMw33Pg==
+	t=1796369945;
+	b=ljzkEdJ3S4pCUwtaHFZUk60aNpiVClrHFrY9yVzglwfVCM/lSIkF/XGYqbXdtxVrRfol
+	 6UJ7Mg1qoKWsouXnU8nYlFLiRIZaHlV92FOj+/mlKZRGGSmM61cdtnAuiZ2g/cxCOh6Op
+	 mwVAlAbHd5OjQE+rGiV1dkVPHVrxQh16Ex4awJ1/1mI8agFIouElb0xkQLZwmYkkwL1Gz
+	 TDa/fYkg0WbrXZ7y56O+pAn+frkO1fSotVf7CQ2e5tZiIJe2Ks19ULfpqwSJBioVIfIxj
+	 kfT7YVo2IQGn+CujWt+2mUBnVAfLfNMGMlMWR9QpXHcYe4XHu5zcGqvAsIYJvFkSDPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369945;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qFYUWAIW3Zi4W6tCWeGWdtmMr2YpkQx3KWfJmVHE8CU=;
-	b=sguzCwdoipc2Hd1G+70Ve35WfXhdlc/jeO3VPAA+YZmjhO2tVQaENGTCT7JkXD985eD7
-	 kuTYqCySd6sXWHwZAn6rwSI8vzcr/yToN3y0muUOQpEEibMDmtEeYuKvMqV5lZj7l42R+
-	 FxZ7YlaF8P73MTLCBKN7GhMTJP2lMCO2mhZg8Mooio4a3BOqJvh4kJi0ndWezMVXRlMhn
-	 eB6cADSKnakGicmUdNSXcqMjwzDEzxiKLipd5fV+oEaajcvrwdNafj2H0K5u84QlqUuZ9
-	 +OV2KuGwNTmHjrJKKFWe8wTYMDWooTIY8i2EpxfQWTwHYgYg1jXB7Iv5irskX22tl/w==
+	bh=QwQ2NFvGjIhj7Mz+GUb8m9xey6c3dAd2IeeSW7LMI7s=;
+	b=lrqZtc2YX8W8cGAyDlRxwA6bSbMEx4ahW5NyuLkkR0JfZyE1teVDQtY6L5965SXPoxQ8
+	 /p6r4Zub1ID0gmw0h4s47D8gksEB2yJ00DXrNY4wrNJXL+6aXiIczO4hB5SoAcv/TLX4p
+	 k6T8L44tdt6QQi8/hLkn1rMReuuRdOfpCEEA1/QmLP6Dx0kcndKlmxOEJs1KXvbjeAqYa
+	 A60sdqWA6+GHkPTo0dOtItcj28ffSDTRuZCS3fzeGpCKgsyCyLqlcKqkmha6Gvo5HJrsJ
+	 BR0ME1NyL1M0E2n7ctmB4tMJqQzF+RBmbeDFKloZzPpgHHrkZLznF4KwBqf6lW6lZ2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zqp3Xocu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbvPkXnQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC813606A32C
-	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 07:39:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD23606A32C
+	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 07:39:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zqp3Xocu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C74E1F00931;
-	Fri,  4 Dec 2026 07:39:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbvPkXnQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E2CB1F00931;
+	Fri,  4 Dec 2026 07:39:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796369943;
-	bh=qFYUWAIW3Zi4W6tCWeGWdtmMr2YpkQx3KWfJmVHE8CU=;
+	s=k20260515; t=1796369944;
+	bh=QwQ2NFvGjIhj7Mz+GUb8m9xey6c3dAd2IeeSW7LMI7s=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=Zqp3XocuWeBkKQSqRqX6K9Jp+CYQHeXr4Ll2hd/DqU0ThD3Eo4sP1ykVlDgqtf9hH
-	 5F9+ic3U+QnmHgAY4OFZmOjq86ajR17rwQd6QdNCcJ8o5XTATovVI0yO9ESbM8fzbS
-	 wD1W6w7KjNv3+RmEce6cX+GN0olMz3iVXIEWzdpMJewt1RahB9KLJipbwGhR/MVokJ
-	 3IX3B2qDzFetJo4BvArplZrqrM9hLwQ0t0z2FAmcaC3ufImRzYP1P+B7S6LVErUKF/
-	 O9RA9wWi0qpZqHO0BamvizXh/ublty2+boCdfZT0pRFnhrdP1tSJvgaSl1CwJ3I8Nu
-	 IWqE8QX6m+4jg==
+	b=lbvPkXnQ/UFWMGrKLhg5qiLQL/gGVTwxmKm6Ahs4CmpoeaicE19ASrUu2yk5A+iXD
+	 SeHVGGwSLPHI+nQAJh6RrLkybT8LmfJURoKQfnMnsefp29YmGHgWuJj6V6Fehz9/XL
+	 cPNBmkfNZLMCfsxYCxV5Yr4D4ACO+wL5FGjDUvtqgWONpjM7mrjFm/Ekg5HVVyR0tT
+	 GIIKQHWmOZheDiUZqYW7klbTgVXPcCIx9saS4Pq3N80HIUsUfVzf8daeRnhuJxWCJv
+	 z2pDYrHaUgCPBwOhZestsLfUYsVGjww3DjaibGzMzHWYSMwz7yV18dv5amxZqH4uru
+	 NoNm84nCsTLWg==
 From: Mike Snitzer <snitzer@kernel.org>
 To: Matthew Wilcox <willy@infradead.org>,
 	Jan Kara <jack@suse.cz>,
 	linux-mm@kvack.org,
 	Christian Brauner <brauner@kernel.org>,
 	linux-fsdevel@vger.kernel.org
-Subject: [PATCH v13 2/7] mm: take a folio off WB_DONTCACHE_DIRTY only if it was counted there
-Date: Fri,  4 Dec 2026 02:38:51 -0500
-Message-ID: <2a621c714b77f50436cbbd0edddbce0ec591b5bc.1796367526.git.snitzer@kernel.org>
+Subject: [PATCH v13 3/7] mm: expose WB_DONTCACHE_DIRTY in bdi debugfs stats
+Date: Fri,  4 Dec 2026 02:38:52 -0500
+Message-ID: <e44228a04ceeeea0458e086b857c121aa24b8a41.1796367526.git.snitzer@kernel.org>
 X-Mailer: git-send-email 2.44.0
 In-Reply-To: <cover.1796367526.git.snitzer@kernel.org>
 References: <cover.1796367526.git.snitzer@kernel.org>
@@ -62,95 +62,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A cached lookup that finds a dropbehind folio clears the flag and
-subtracts the folio from WB_DONTCACHE_DIRTY if PG_dirty is set.  That
-test races with the dirtying of the folio.  filemap_dirty_folio() sets
-PG_dirty before folio_account_dirtied() counts the folio, so a lookup in
-between subtracts a folio that was never added.  The lookup also does
-not hold the folio lock.  Every other path that subtracts a dirty folio
-from the counter holds it, so the lookup can subtract the folio a second
-time.  Either way the counter drifts, and once it is negative the
-DONTCACHE writeback kick writes nothing.
+The per-bdi_writeback WB_DONTCACHE_DIRTY counter drives how much the
+flusher writes back in response to an IOCB_DONTCACHE kick, but it is
+not reported anywhere, so the DONTCACHE dirty backlog can only be
+inferred from MemFree/Cached movement.
 
-Fix this by having filemap_clear_dropbehind() clear the dropbehind flag
-of a folio that a cached lookup found, and take the folio off
-WB_DONTCACHE_DIRTY if it is counted there.  With the folio locked and
-the i_pages lock held, the folio is counted if both PG_dirty and the
-dirty tag are set.  A folio that another task has locked keeps the
-flag.
+Report it as BdiDontcacheDirty in /sys/kernel/debug/bdi/<dev>/stats
+and as WbDontcacheDirty in the per-wb stats, next to the
+Reclaimable line.  Use wb_stat_sum() rather than wb_stat() to fold in
+the per-cpu batches: the flusher targets the summed value and small
+backlogs would otherwise read as zero.
 
 Fixes: 88d6f128d06d ("mm: track DONTCACHE dirty pages per bdi_writeback")
 Reviewed-by: Jeff Layton <jlayton@kernel.org>
 Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Mike Snitzer <snitzer@kernel.org>
 ---
- mm/filemap.c | 42 ++++++++++++++++++++++++++++--------------
- 1 file changed, 28 insertions(+), 14 deletions(-)
+ mm/backing-dev.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/mm/filemap.c b/mm/filemap.c
-index 0e7b02d5abb60..9ecd5060ea4c9 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -1956,22 +1956,36 @@ void *filemap_get_entry(struct address_space *mapping, pgoff_t index)
- 	return folio;
- }
+diff --git a/mm/backing-dev.c b/mm/backing-dev.c
+index fad1495d3b200..a09c21759fb9f 100644
+--- a/mm/backing-dev.c
++++ b/mm/backing-dev.c
+@@ -46,6 +46,7 @@ struct wb_stats {
+ 	unsigned long nr_dirty_time;
+ 	unsigned long nr_writeback;
+ 	unsigned long nr_reclaimable;
++	unsigned long nr_dontcache_dirty;
+ 	unsigned long nr_dirtied;
+ 	unsigned long nr_written;
+ 	unsigned long dirty_thresh;
+@@ -78,6 +79,7 @@ static void collect_wb_stats(struct wb_stats *stats,
  
--/* Clear the dropbehind flag of a folio that a cached lookup found. */
-+/*
-+ * Clear the dropbehind flag of a folio that a cached lookup found, and take
-+ * the folio off WB_DONTCACHE_DIRTY if it is counted there.  With the folio
-+ * locked and the i_pages lock held, the folio is counted if both PG_dirty and
-+ * the dirty tag are set.  A folio that another task has locked keeps the flag.
-+ */
- static void filemap_clear_dropbehind(struct address_space *mapping,
--				     struct folio *folio)
-+				     struct folio *folio, bool locked)
- {
--	if (!folio_test_clear_dropbehind(folio))
--		return;
--	if (folio_test_dirty(folio) && mapping_can_writeback(mapping)) {
--		struct inode *inode = mapping->host;
--		struct bdi_writeback *wb;
--		struct wb_lock_cookie cookie = {};
--		long nr = folio_nr_pages(folio);
-+	unsigned long flags;
- 
--		wb = unlocked_inode_to_wb_begin(inode, &cookie);
--		wb_stat_mod(wb, WB_DONTCACHE_DIRTY, -nr);
--		unlocked_inode_to_wb_end(inode, &cookie);
-+	if (!locked) {
-+		if (!folio_trylock(folio))
-+			return;
-+		if (unlikely(folio->mapping != mapping))
-+			goto out;
- 	}
-+	if (!mapping_can_writeback(mapping)) {
-+		folio_clear_dropbehind(folio);
-+		goto out;
-+	}
-+	xa_lock_irqsave(&mapping->i_pages, flags);
-+	if (folio_test_clear_dropbehind(folio) && folio_test_dirty(folio) &&
-+	    xa_get_mark(&mapping->i_pages, folio->index, PAGECACHE_TAG_DIRTY))
-+		wb_stat_mod(inode_to_wb(mapping->host), WB_DONTCACHE_DIRTY,
-+			    -(long)folio_nr_pages(folio));
-+	xa_unlock_irqrestore(&mapping->i_pages, flags);
-+out:
-+	if (!locked)
-+		folio_unlock(folio);
- }
- 
- /**
-@@ -2105,8 +2119,8 @@ struct folio *__filemap_get_folio_mpol(struct address_space *mapping,
- 	if (!folio)
- 		return ERR_PTR(-ENOENT);
- 	/* not an uncached lookup, clear uncached if set */
--	if (!(fgp_flags & FGP_DONTCACHE))
--		filemap_clear_dropbehind(mapping, folio);
-+	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_dropbehind(folio))
-+		filemap_clear_dropbehind(mapping, folio, fgp_flags & FGP_LOCK);
- 	return folio;
- }
- EXPORT_SYMBOL(__filemap_get_folio_mpol);
+ 	stats->nr_writeback += wb_stat(wb, WB_WRITEBACK);
+ 	stats->nr_reclaimable += wb_stat(wb, WB_RECLAIMABLE);
++	stats->nr_dontcache_dirty += wb_stat_sum(wb, WB_DONTCACHE_DIRTY);
+ 	stats->nr_dirtied += wb_stat(wb, WB_DIRTIED);
+ 	stats->nr_written += wb_stat(wb, WB_WRITTEN);
+ 	stats->wb_thresh += wb_calc_thresh(wb, stats->dirty_thresh);
+@@ -125,6 +127,7 @@ static int bdi_debug_stats_show(struct seq_file *m, void *v)
+ 	seq_printf(m,
+ 		   "BdiWriteback:       %10lu kB\n"
+ 		   "BdiReclaimable:     %10lu kB\n"
++		   "BdiDontcacheDirty:  %10lu kB\n"
+ 		   "BdiDirtyThresh:     %10lu kB\n"
+ 		   "DirtyThresh:        %10lu kB\n"
+ 		   "BackgroundThresh:   %10lu kB\n"
+@@ -139,6 +142,7 @@ static int bdi_debug_stats_show(struct seq_file *m, void *v)
+ 		   "state:              %10lx\n",
+ 		   K(stats.nr_writeback),
+ 		   K(stats.nr_reclaimable),
++		   K(stats.nr_dontcache_dirty),
+ 		   K(stats.wb_thresh),
+ 		   K(dirty_thresh),
+ 		   K(background_thresh),
+@@ -163,6 +167,7 @@ static void wb_stats_show(struct seq_file *m, struct bdi_writeback *wb,
+ 		   "WbCgIno:           %10lu\n"
+ 		   "WbWriteback:       %10lu kB\n"
+ 		   "WbReclaimable:     %10lu kB\n"
++		   "WbDontcacheDirty:  %10lu kB\n"
+ 		   "WbDirtyThresh:     %10lu kB\n"
+ 		   "WbDirtied:         %10lu kB\n"
+ 		   "WbWritten:         %10lu kB\n"
+@@ -179,6 +184,7 @@ static void wb_stats_show(struct seq_file *m, struct bdi_writeback *wb,
+ #endif
+ 		   K(stats->nr_writeback),
+ 		   K(stats->nr_reclaimable),
++		   K(stats->nr_dontcache_dirty),
+ 		   K(stats->wb_thresh),
+ 		   K(stats->nr_dirtied),
+ 		   K(stats->nr_written),
 -- 
 2.52.0
 
