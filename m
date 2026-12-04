@@ -1,85 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356350;
-	b=PKBhp+oqZFQ2SQdy2/rraoSm9U0jMbkKjvwP+iLjuVnML7cwFNVyl9KputPzn/S0srlO
-	 z3Gsz/laXMkvKHYsNnxqhrAY93gh6sHiwKEaOBryhnJP4OXAGFFoAMc7JEAXIYuScjeQx
-	 E4RTwej65Z6DRP/TvDW8KfXT5ukyU+yehp4ePp22k1WzQsIYTCsQ/cq2VxzINHIH2T35i
-	 gyTTODHSuGn8Rj4PnxRdQoEh9i3AKN0uiQOG5mfrpRcZLEONK9ejcqS4TrkZ5xT+V9c0y
-	 2PUMKJCRyXT852RNmzKajVLz42fCgGteGvh+KRRHvLGP/dFkcFnfxSV5kHhSqjzXr5g==
+	t=1796357503;
+	b=Or8mHkTG0WAv9gGOHf8DxIBEw5YWeP6MggrRFIKXSn6mlfPX5b7wc7wUPJHS54jes8k/
+	 11BJjSABywyZIXRBZOAHyJAO1UpWsKwDucc3qun2C3H6UCK+vqromEOjJ18UpA2I0VtNz
+	 X7oxwtYxOJreTi15P/tAdNJUVfH9A+iDp+vIKkIcI5aMRrbmCs2Jtjs4SIZnIZjRFp4v7
+	 L28Ctdxl399X2KYE0UYxUDRDOyE3aiTGQmu/uwRttosKleeLEd/mwFVYuhODTd9sRZyV+
+	 kiq1JC2wi16vHXClGneOxeJ6FvE+Jt4DILS21zlfV6EO8MVVmqXwucipKmGHIIkJyaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356350;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=88JMq3Q/iPyiR4MaDHMA24Bhw1zq2BJtoii3lMLTOBc=;
-	b=ifxrSNCEp+kQ2q7UwPL4bedjeHt+5sZ72b3GPxvpbTKz290Sdau8058FGhs/JR8WRJid
-	 Ft8ClEMowCHAI1qCTDRATcBrKUrbnqEEyWo+rKP7Ws16/rfnfwoeto50zx1+44xWT2E4A
-	 GTMAeenvcQSTm0Ywp+ZURFtwnqJch5VZ2o/YHTv/NDRJRQE4eHU9H21xPspOcIhVe+c5p
-	 x6B9HnARM6fVK2E/7Jv+5JE+4UzP2diK4G0WVPf7LKOE2NcULahL/yl0Z2lSSoO1wbhXI
-	 yQH/xAf1JsvXkSTDrub3TxrYxddF3IP9qoRUDmmm8/1xQA1FmtXCBAeNR4wyrqgFi4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796357503;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=zzLZ9B2hnn20EbTNGQwYE7uxqoNpx3T9EXjoQVNmoEo=;
+	b=Kv3uXNtRleRprdJMN5zJ4FJL4hASaM0JNoaobJUKXCrvmocNEDNBcimIHGjnexdXfBsN
+	 4QPeY7RoWXNgr4008TKqddH2QaYRSjlZI+B3rE4sc6O4qfV9dmgz+t/wCOwglG2PE31Eh
+	 tqwdIOWfjEiawSVL4DIApDeJJrNqlITF3shxk5hbKDu73eNYlQJ75DhF4yyutTQdxjc5d
+	 VHXXqa+mQCEwnKB7RzrTI7qvfIWbGskqKKKlPmyARFmF2R6MTSggn9kb+k0QP9M1qvUBd
+	 KrYnTyGUgU2kgI4dR993FYqrcxwK31HmoSCig1zHDuffsNeKeJYNiVZf5DQsVY5eNEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fh8Nt7zV;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.139
+Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6132A606A330
-	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 03:52:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6132A606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fh8Nt7zV
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b439e37813so360604a91.3
-        for <linux-fsdevel@vger.kernel.org>; Thu, 03 Dec 2026 19:52:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796356350; x=1796961150; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=88JMq3Q/iPyiR4MaDHMA24Bhw1zq2BJtoii3lMLTOBc=;
-        b=fh8Nt7zV9MwPMwX6ixXMmxsJhfQXmNUQH1XerCF7Ma0Q1UDLWQku3FaghvDYS304+v
-         wnWymajLc6HU3Ll7nyacGIrFG1U5fV4kpU4LLA+kILRy+UMFo2J8k5Sr2UP5QXD8HL07
-         W9I99xlU00H4ZvvivJKZowaUXpZ5gdgpi9/+dpFQE+ID6MzULrYcT+KHPC9nxkJyOhmQ
-         vwznxWzbPRXzakoRmQMbijwSscTCD3Wa+OF9+VfaSe3zQJGRlgqk6Hq1b3cbPh1qjLRX
-         99AjBUIX4c961VRhb0caYqlr6ZkN9lagOOrbPLsBSypZUAYgSyFLeT+dRtu/p1UMQ8g9
-         2pqA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D0E606A322
+	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 04:11:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1D0E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71b9fb2b4beso109887eaf.1
+        for <linux-fsdevel@vger.kernel.org>; Thu, 03 Dec 2026 20:11:42 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796356350; x=1796961150;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796357501; x=1796962301;
+        h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=88JMq3Q/iPyiR4MaDHMA24Bhw1zq2BJtoii3lMLTOBc=;
-        b=byYWYTDwt7lhO/gDWDPaLehsWFH2MZn6RVBHSo4ZjqLOEil96n2DkM2Fetp1XE0hsk
-         u2Bky3F6+3Snl93UiF6jePvPpbmyHptXw7KPSR1VnPj2V6XIdwKgHLHApRWcaHc8fBuD
-         uI7G1wYJlouluSGEvqdj3CXnCsOS3qYpQxVMr7im+maCfN9UILCCwcRVbyDIqC9ExzwY
-         o7fzuWujjcdQAVLdZzB9MlsctsoZ98LKaCmmZ3zZX4p3m3FgQnSh1N22SzmAFkCOfo2z
-         iwHQ8AhMaURaLVZyaKI1VYINz2UxzL9u4KWgwbxrtZ2XUN4UgDfB4c91C03YUiwwV9Ag
-         pI+g==
-X-Forwarded-Encrypted: i=1; AL+hErEaQ/YeAN9u/iSiadZh+B2tnVLg5KesIiQMH2lC08HJfC7mMPcO9eB4njrm60JBGs8CyT+VPdRDHJUHcg/R@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Bl5b4tEFS+qnzKldYcwNk51tvMKYcXuuxbWwTIssUWjL6hW7K
-	HGaXAcapQGlQPmymzTWwPu5cyfIpXK0gPB3Cp/qmgP1oe29ODDiEI9Db
-X-Gm-Gg: AZFdTZeXES3ox6S8v8hikNQRfbPKVtkCsKd2bIcOZmIqHzdCG4bl+jrNvWaEqvu8k8e
-	+dInCD4YWsxufz3Yojv6PI4QfhJnZ9XiWhIYFSl/TN+HPBo8hVOqKYjWwhdSUffBrMOYd8OHaus
-	iZ+FHH1ftvgi4UzVw+WlelsyDA6UX4lUazdk95t3YLljQ/NRYZSdxh70EKyzvSirMSm8BZOcF6W
-	p7d19YTsrlSEctq/gI2PpwWhIYNt0NPW9gQCi2n71iEu83TTzTlOUBCBhDo69o7uM75lqVwSxYV
-	/w0/B5tazUJl5vH0cm1S1eNHAcxYIlVsClywQ/MwrN+LDogReUzC8nb6JDzi0a4GgrYUQXnLkVr
-	Un0BRs1Ss7pzYMgmGYwRZBN7myLp2QcFxbHHEWySnvoCRvurtEx5DDy3UjNzcOj9og8gyC0XxSR
-	9ynwHtPqb1fyMvcgVhirHRmRVZUh0chx/8UFeyEJr0MzcVG7PB5zwq5aN9fQ5hy8vSfZUFtLh+/
-	m0JZkvZv531/ZExeVwMHf6p+BMq4oAU24SS0/zIr5cbN0FBhcdheLsylBUHh0mpet0pPVIUNHMz
-	32Clywr8fklwckHbNpyCEry5toefju5rPSVTK+Tt2a1d2oXQPaw5VN2pyfP0q2iTPouJH7/ThDw
-	tVwjCmBYjhDIPE2/V4mKNu+xXd1NyEDtN4IM=
-X-Received: by 2002:a17:90b:1650:b0:3ac:c98e:345e with SMTP id 98e67ed59e1d1-3b5e064624amr476629a91.45.1796356349592;
-        Thu, 03 Dec 2026 19:52:29 -0800 (PST)
-Received: from localhost ([153.61.198.248])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddb881bfsm1653687a91.1.2026.12.03.19.52.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 19:52:29 -0800 (PST)
+        bh=zzLZ9B2hnn20EbTNGQwYE7uxqoNpx3T9EXjoQVNmoEo=;
+        b=RKUb2oZeTcTo1z18B5jn8tGEwWyS+P+Z/XfgnLuxEUX8+cy1KHNKzNoFl8tHSMT0Pt
+         vOsLnK8fahojAoayJO2qZRAOjXPMAKOV/p42z3nEJkMwUmUcm1gw5xS3lrYUSgAKAyfO
+         +WBh9d3GO+6OBg8bRFKjy0JKFApOD6q1Unp4Nkl2EoXJ+6BAtlMuc53jml83nTSCc6V3
+         LEWInBxyNwKEhjxJQxALnmjJD3dnWEmOr/sRk6zpwuGQdhf86Hc3M2+fcFfZAIuF30B0
+         jBbAkKfFcN9Zrvp0yYVT4pfqlrTNlhm7hMM0wih+6kC4qdw3pzYIUnKgAP5WbS8REqBW
+         MwTw==
+X-Forwarded-Encrypted: i=1; AL+hErHQTzmnh9p4npO1CNWlGamqrxfdoendUKcpSpcJHhU/EK50UeqGOxlxEmnBXPSLDflLZ+oArZ8LUzXFL8Wp@vger.kernel.org
+X-Gm-Message-State: APuU4Z8NuEnVOAvYNgTOraNKV/io6ZUQuuNIrJ5UYTbR4dJxusQmvOY+
+	fDaiMreyt3Lagz7f9vSRKx8WyVaacXxPoENkSyaFaF80IK9t5J2BcwmF4woZoee3TCraZ3I8CLn
+	XGl/r8pWo9xOnYUVh01/wvD8kOlMgZNkcgNodc5CnLxtLbD7LuO4RFiPhjq8=
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -88,57 +57,114 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 03:52:28 +0000
-Message-Id: <DNBN6HYLSK0C.2Y915DYJ40L34@gmail.com>
-Cc: "Alexei Starovoitov" <ast@kernel.org>, "Konstantin Ryabitsev"
- <konstantin@linuxfoundation.org>, "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>, "Eduard Zingerman"
- <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Martin
- KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "John Fastabend" <john.fastabend@gmail.com>,
- "Vishal Verma" <vishal.l.verma@intel.com>, "Dave Jiang"
- <dave.jiang@intel.com>, "Alison Schofield" <alison.schofield@intel.com>,
- "Matthew Wilcox" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Tejun
- Heo" <tj@kernel.org>, "David Vernet" <void@manifault.com>, "Changwoo Min"
- <changwoo@igalia.com>, "Josh Don" <joshdon@google.com>, "Vineeth Pillai"
- <vineethrp@google.com>, "Peilin Ye" <yepeilin@google.com>, "Zhi Wang"
- <zhiw@nvidia.com>, "Lee Trager" <ltrager@nvidia.com>, "Balbir Singh"
- <balbirs@nvidia.com>, "Shameer Kolothum" <skolothumtho@nvidia.com>,
- "Himadri Chhaya-Shailesh" <himadrics@protonmail.com>, "NchangRoy"
- <royfru44@gmail.com>, <bpf@vger.kernel.org>, <sched-ext@lists.linux.dev>,
- <nvdimm@lists.linux.dev>, <linux-cxl@vger.kernel.org>,
- <linux-fsdevel@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 3/5] bpf: Let kernel code import pages into an arena
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Andrea Righi" <arighi@nvidia.com>
-X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
-References: <20261202182648.2239421-1-arighi@nvidia.com>
- <20261202182648.2239421-4-arighi@nvidia.com>
- <DNAT9A6S0YM9.1SRZDRBWBSIAZ@gmail.com> <axESaU7dczuVf6Jt@gpd4>
-In-Reply-To: <axESaU7dczuVf6Jt@gpd4>
+MIME-Version: 1.0
+X-Received: by 2002:a05:6820:5208:b0:71b:e2fe:5af2 with SMTP id
+ 006d021491bc7-71bf21c49d4mr594234eaf.78.1796357501596; Thu, 03 Dec 2026
+ 20:11:41 -0800 (PST)
+Date: Thu, 03 Dec 2026 20:11:41 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b123d7d.af49525d.22c80d.01e2.GAE@google.com>
+Subject: [syzbot] [fs?] KCSAN: data-race in __se_sys_inotify_add_watch /
+ fsnotify (2)
+From: syzbot <syzbot+21acc08140e9f736ec77@syzkaller.appspotmail.com>
+To: amir73il@gmail.com, jack@suse.cz, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu Dec 3, 2026 at 6:55 AM UTC, Andrea Righi wrote:
-> Hi Alexei,
->
-> On Thu, Dec 03, 2026 at 04:25:33AM +0000, Alexei Starovoitov wrote:
-> ...
->> Only half of the patches reached bpf list.
->> In this shape is unreviewable.
->
-> I'm hitting this issue quite often recently with kernel.org addresses
-> that forward to Gmail. I checked the bounces and Gmail rejected your
-> copies of the cover letter, 2/5 and 5/5 after forwarding through
-> ast@kernel.org, reporting an SPF failure for kernel.org.
->
-> But it looks like all five patches and the cover letter reached the BPF
-> list:
-> https://lore.kernel.org/bpf/20261202182648.2239421-1-arighi@nvidia.com
+Hello,
 
-Sigh. gmail oh well.
-Pls resend.
+syzbot found the following issue on:
 
+HEAD commit:    0810bd27d7bb Merge tag 'uml-fixes-7.4-rc6' of git://git.ke..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=1491ed03580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=12de098a40e11adc
+dashboard link: https://syzkaller.appspot.com/bug?extid=21acc08140e9f736ec77
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+
+Unfortunately, I don't have any reproducer for this issue yet.
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/958a9a0914a2/disk-0810bd27.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/ec2ac86f1ee0/vmlinux-0810bd27.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/545506d0be3f/bzImage-0810bd27.xz
+
+AI-generated root cause summary:
+A KCSAN data race occurs on `fsnotify_mark::mask` (`__u32`) between
+`inotify_update_existing_watch()` in `fs/notify/inotify/inotify_user.c` and
+lockless SRCU event delivery in `send_to_group()` in `fs/notify/fsnotify.c`.
+`inotify_update_existing_watch()` updates `fsn_mark->mask` under
+`fsn_mark->lock` using two plain writes (`fsn_mark->mask = 0;` followed by
+`fsn_mark->mask |= ...;`), while `send_to_group()` runs under
+`fsnotify_mark_srcu` without holding `fsn_mark->lock` and reads `mark->mask` via
+a plain access. As a result, concurrent event delivery can race with the mask
+update and even observe the intermediate zeroed mask, potentially dropping an
+inotify event.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=21acc08140e9f736ec77
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+21acc08140e9f736ec77@syzkaller.appspotmail.com
+
+==================================================================
+BUG: KCSAN: data-race in __se_sys_inotify_add_watch / fsnotify
+
+write to 0xffff888103bb00f0 of 4 bytes by task 5315 on cpu 0:
+ inotify_update_existing_watch fs/notify/inotify/inotify_user.c:558 [inline]
+ inotify_update_watch fs/notify/inotify/inotify_user.c:632 [inline]
+ __do_sys_inotify_add_watch fs/notify/inotify/inotify_user.c:769 [inline]
+ __se_sys_inotify_add_watch+0x2ea/0x720 fs/notify/inotify/inotify_user.c:717
+ __x64_sys_inotify_add_watch+0x43/0x50 fs/notify/inotify/inotify_user.c:717
+ x64_sys_call+0xa19/0x2550 arch/x86/include/generated/asm/syscalls_64.h:255
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+read to 0xffff888103bb00f0 of 4 bytes by task 5316 on cpu 1:
+ send_to_group fs/notify/fsnotify.c:361 [inline]
+ fsnotify+0xf70/0x18b0 fs/notify/fsnotify.c:597
+ fsnotify_parent include/linux/fsnotify.h:99 [inline]
+ fsnotify_path include/linux/fsnotify.h:113 [inline]
+ fsnotify_file include/linux/fsnotify.h:127 [inline]
+ fsnotify_open include/linux/fsnotify.h:450 [inline]
+ vfs_open_consume+0x1ee/0x210 fs/open.c:1133
+ do_open fs/namei.c:4851 [inline]
+ path_openat+0xc16/0x11e0 fs/namei.c:5016
+ do_file_open+0x16c/0x290 fs/namei.c:5045
+ do_sys_openat2+0xa1/0x140 fs/open.c:1443
+ do_sys_open fs/open.c:1449 [inline]
+ __do_sys_openat fs/open.c:1465 [inline]
+ __se_sys_openat fs/open.c:1460 [inline]
+ __x64_sys_openat+0xf2/0x120 fs/open.c:1460
+ x64_sys_call+0x1f72/0x2550 arch/x86/include/generated/asm/syscalls_64.h:258
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Reported by Kernel Concurrency Sanitizer on:
+CPU: 1 UID: 0 PID: 5316 Comm: syz.0.348 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+==================================================================
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
