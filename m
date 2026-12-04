@@ -1,93 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406538;
-	b=2Xa9SHf+xQ0XdRlToVcD1rkTdScxqKYIMaopczNeqAMDTlK9mX0epejn6XjVMRzq4KKA
-	 /+cNE8wo3IrS8r2eCyhWGV/ehQBl877OLa4y0AGgQ0KkFqArbHP5tHKxy7LbI5xzNwe5q
-	 Q4Jsv+6obGsVPRVZ5gi4YvAiiO14wH55dsJhEZwQtGYqBbpauzqFgX4bbzkGkwQ8HkFj1
-	 JfmMnUaQMtTIEwOFXwCnz8Rk4Jf8wyQnRW235ux80420pXz2B0JXVGq535hzzMzGm+b8t
-	 5mA1UfL9dOcPZVUmZAaY8DKwgMKRDa9OqTMj8wEncvGDAfngek0jfUnga/8NgC9kPsw==
+	t=1796407001;
+	b=oetve216sUiLqJzI9DGNjEMUwY0h+u5PbtGVXvHoJoZI9xKb4S4te2N73Xre7VZELnkt
+	 JAcVZrt00IPc8tzFrMcddowQaxCj96bBpYcl9wWIgBJl7rfsYzf1Wu0Owc6ePZmJF2Oi/
+	 WWkJ/RmwSJNsLa4LyUu2lqepGygFdDwlUUl9T3RbS+jgGTXA1jtfFGmF1YVHjem8d1Mn4
+	 3gjQlCMMtqCKLZYE5AqKzUipJSwRXs1DfySSGv0gYtUxbTJcqQh1i9eflpztUfksoGPBj
+	 /HipCusIBOfEtt/ozikPKtLeYve0HAQ82xyFfrk5dEZcgbD1aPQxOUQt3oH7neLT0NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406538;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VlnuAaLH8tDHyQ9nX8ver4u6QkNEUI0kLSFlbVvX5v8=;
-	b=TtQ2qvOlkZxFDYUYNbDDDi43fLb7jkjlTdxm2kAXMB9Tl5JYmxclVCjCG95XlVhOWH02
-	 1KD/Fr820XiM27eyrvVHB/W0w0Coa4CPBAkebeXbqeR9JHMfbCWkhmt01/MQwWNlC7lST
-	 sbqMdAcnzh3jYpQT1PEmJZsKd9pB5lvI5dDA5rtLZXMyhXPTSWse1zsqsqu+0FFDebCcD
-	 Iro3MwwNiRwiILu+tWvRKfE2amKq8Um2fLwByMrPPexgOyE3a3tcv6f4I9IDU9yJbnOGu
-	 Yvhf9JC98euX8zwr7r7jvik+Rp3327n/ug47uOqv/yEFKvaypbSzFylWF6GlJth+WzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407001;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=4ShSUKhHn4Us/epsSFE7dt6ddP2SvaRZLhkJ1KiGe6A=;
+	b=fvZQm78TWHKx3gVrVGeR79WMFoEetwnjYwQMz1aHEkvxn/AN1tXqbA0mU5iXDkIeMyDV
+	 FuhPe2ZX1MOo0Uoo2C0SN0IhFPZiVkKtR84ivUmy1Um/qcx1SKYqYdk8mKpumcm+x+SAb
+	 g55wyXkv+qOEpxhxMakC6ba5ZhNaBLBfK2MiSRH8kMTkhif+DdxRkPVNSvOqHGAJe99AD
+	 yEDc60EZU0cgwlefFX1oLwgiPPiPoOZpL6Lcd6d3jjCjms3sX1Hvx96wqV8MSV6mtyPmH
+	 ybkZ4vU+bOqn0wSSmqEtprMFFfkgSQfE3Ca+5KNp8V4a32fKOkKWz0M7mf7TU5RUhjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uEP7NQ37;
-	arc=none smtp.remote-ip=95.215.58.225
-Received: from mta1.migadu.com (out-225.mta1.migadu.com [95.215.58.225])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=surriel.com;
+	spf=pass smtp.mailfrom=surriel.com;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=joqAEybT;
+	arc=none smtp.remote-ip=96.67.55.147
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC00D606A322
-	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 17:48:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC00D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24EA8606A32C;
+	Fri,  4 Dec 2026 17:56:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24EA8606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uEP7NQ37
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=mQKHSVVm0OB2VsTaejPEcQRNwCsusqKSvHG/RITvQFk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796406535; v=1; x=1797011335;
- b=uEP7NQ374TPBweDIIc2hZB49/tL7skSQVTrhb2t7OUzpp2+YT3kBMPMRlCSKA5zChBVOdMNl
- QUgKtM91MqNgFAwOCP3+3vk4hnyRhCr6kFjyypjSh34bdORByDT55R/NPq6JWVOInKGQBsdBetZ
- bhHafZfMW/x7So81Z5Fy4GKA=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id dc4080be9e74c69a;
-	Fri, 04 Dec 2026 17:48:55 +0000
-X-Mizu-Trace-ID: dc4080be9e74c69a
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: Jan Kara <jack@suse.cz>
-Cc: Usama Arif <usama.arif@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	willy@infradead.org,
-	david@kernel.org,
-	axboe@kernel.dk,
-	Christoph Hellwig <hch@lst.de>,
-	hannes@cmpxchg.org,
-	jlayton@kernel.org,
-	brauner@kernel.org,
-	tz2294@columbia.edu,
-	ritesh.list@gmail.com,
-	chentaotao@didiglobal.com,
-	ziy@nvidia.com,
-	bigeasy@linutronix.de,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	apopple@nvidia.com,
-	byungchul@sk.com,
-	gourry@gourry.net,
-	joshua.hahnjy@gmail.com,
-	matthew.brost@intel.com,
-	ying.huang@linux.alibaba.com,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	kas@kernel.org,
-	riel@surriel.com,
-	shakeel.butt@linux.dev,
-	kernel-team@meta.com
-Subject: Re: [PATCH 4/4] mm/fadvise: drop folios under writeback on POSIX_FADV_DONTNEED
-Date: Fri,  4 Dec 2026 09:48:47 -0800
-Message-ID: <20261204174848.955248-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <whn4cxqhnpqrmctzikfqjmjckt4elijgma3ulj7smxyd6ta5u6@pws3o7sb3bey>
-References: 
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=joqAEybT
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=4ShSUKhHn4Us/epsSFE7dt6ddP2SvaRZLhkJ1KiGe6A=; b=joqAEy
+	bTfIceTkbE+SNtrNJzazA1acHk4yRCbWk5ZBQroJZe7vckr7lYgsddJ+pJ+ZJzFsktjczhiElIz4m
+	oErzhBQ+O7mtZ37IBMgbBg0APIFrxrK0rn46967BPH4cr8ZFBEPS6ifZaUOqFxVMXAhv4SaK4JRjT
+	d9uodX58ZsHexxXgUwDm/bSWLPrQOsNluWJrUUuH1ZVQTVKxsQullEHf7cjIEmTtEUi0WGM+sO1GQ
+	0CyAuEST6glpKw5CEFM14bc0ooFtVA1em1dtTMXN1m11riqM1R14u6Y8lI8Kghzlk4ohZBkAXMlIz
+	blu47nKrdEP5SlYJg6zhDaSi8mHg==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xZXTr-00000002Vf8-0qvT;
+	Fri, 04 Dec 2026 17:53:59 +0000
+Message-ID: <b9d38af9de8c0e72c44024bde9934e6af9b81a40.camel@surriel.com>
+Subject: Re: [PATCH v2 22/31] mm: taint device sections before setting
+ subsections valid
+From: Rik van Riel <riel@surriel.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins	
+ <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew
+ Morton	 <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter
+ Xu	 <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau	
+ <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, Davidlohr
+ Bueso	 <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan
+ <ziy@nvidia.com>,  "Liam R. Howlett"	 <liam@infradead.org>, Nico Pache
+ <nico.pache@linux.dev>, Ryan Roberts	 <ryan.roberts@arm.com>, Dev Jain
+ <dev.jain@arm.com>, Barry Song	 <baohua@kernel.org>, Lance Yang
+ <lance.yang@linux.dev>, Usama Arif	 <usama.arif@linux.dev>, Lorenzo Stoakes
+ <ljs@kernel.org>, Vlastimil Babka	 <vbabka@kernel.org>, Harry Yoo
+ <harry@kernel.org>, Jann Horn <jannh@google.com>,  Yang Shi
+ <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu
+ <song@kernel.org>,  David Stevens <stevensd@chromium.org>, Kefeng Wang
+ <wangkefeng.wang@huawei.com>, Alex Williamson	 <alex@shazbot.org>, Suren
+ Baghdasaryan <surenb@google.com>, Dave Jiang	 <dave.jiang@intel.com>,
+ Matthew Wilcox <willy@infradead.org>, Miaohe Lin	 <linmiaohe@huawei.com>,
+ David Rientjes <rientjes@google.com>, Shakeel Butt	
+ <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman
+ <mgorman@suse.de>,  Jason Gunthorpe	 <jgg@ziepe.ca>, John Hubbard
+ <jhubbard@nvidia.com>, Gerd Hoffmann	 <kraxel@redhat.com>, Vivek Kasireddy
+ <vivek.kasireddy@intel.com>, Dave Airlie	 <airlied@redhat.com>, Matthew
+ Brost <matthew.brost@intel.com>, Joshua Hahn	 <joshua.hahnjy@gmail.com>,
+ Byungchul Park <byungchul@sk.com>, Gregory Price	 <gourry@gourry.net>, Ying
+ Huang <ying.huang@linux.alibaba.com>, Alistair Popple	
+ <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley	
+ <James.Bottomley@HansenPartnership.com>, Felix Kuehling
+ <Felix.Kuehling@amd.com>,  Alex Sierra <alex.sierra@amd.com>, Balbir Singh
+ <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,  Qi Zheng
+ <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu
+ Xie	 <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He	
+ <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, Muchun Song	
+ <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim	
+ <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, Christoph Lameter
+ <cl@gentwo.org>,  Roman Gushchin <roman.gushchin@linux.dev>, Sebastian
+ Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams	
+ <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, Alexei
+ Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, Chengming Zhou
+ <chengming.zhou@linux.dev>,  Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org,  Chris Mason <mason@kernel.org>
+Date: Fri, 04 Dec 2026 12:53:59 -0500
+In-Reply-To: <20261204-fixes_core_3-v2-22-9aad65727632@kernel.org>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+	 <20261204-fixes_core_3-v2-22-9aad65727632@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -97,187 +136,32 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Thu, 3 Dec 2026 10:58:15 +0100 Jan Kara <jack@suse.cz> wrote:
+On Fri, 2026-12-04 at 13:50 +0100, David Hildenbrand (Arm) wrote:
+> Adding ZONE_DEVICE memory to an online section can make the new
+> subsections valid before the section is tainted.
+>=20
+> Consequently, a concurrent pfn_to_online_page() can return an
+> uninitialized device page, triggering a BUG with CONFIG_DEBUG_VM.
+>=20
+> Let's fix it by tainting the section in fill_subsection_map() before
+> setting the validity bits. Pair the write barrier with
+> test_bit_acquire()
+> in pfn_to_online_page() by introducing a new
+> pfn_section_valid_acquire().
+>=20
+> This has low urgency, as it requires racing with hotplug of
+> ZONE_DEVICE
+> memory, which is privileged.
+>=20
+> Fixes: 1f90a3477df3 ("mm: teach pfn_to_online_page() about
+> ZONE_DEVICE section collisions")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>=20
 
-> On Wed 02-12-26 06:24:39, Usama Arif wrote:
-> > POSIX_FADV_DONTNEED starts writeback on dirty folios but skips folios
-> > under writeback when invalidating. With large folios one writeback bio
-> > can hold hundreds of megabytes, none of which leaves writeback until all
-> > of it completes, so on XFS DONTNEED right after writing a new 256 MiB
-> > file left all of it cached. Syncing first avoids this but blocks the
-> > caller, and RWF_DONTCACHE does not help writers using a shared mapping.
-> > 
-> > Mark the unmapped dirty folios in the range dropbehind before starting
-> > writeback, and the unmapped writeback folios after it, so that writeback
-> > completion drops them as it does for RWF_DONTCACHE writes. Marking the
-> > dirty ones before submission lets their writeback complete in task
-> > context, where they can be dropped. Folios that were already under
-> > writeback and complete in interrupt context stay cached.
-> > 
-> > Skip the folio extending past EOF, which an appender calling DONTNEED
-> > after each write would otherwise have to read back. Only do this for
-> > regular files on filesystems that support RWF_DONTCACHE: those are
-> > prepared to drop folios at writeback completion, and unlike block
-> > devices, regular files rarely dirty an unmapped folio without its lock,
-> 			^^^^^^^^
-> This doesn't put peace into my mind. So we "sometimes" corrupt the
-> WB_DONTCACHE_DIRTY counter. Not good and I'm not sure why you thought this
-> is good enough. See below for more details.
-> 
-> > which would race with the WB_DONTCACHE_DIRTY accounting.
-> > 
-> > On XFS and ext4, new files and overwrites, written with write() or
-> > through a shared mapping, were then dropped within a second, apart from
-> > the EOF folio; before, most stayed cached.
-> > 
-> > Signed-off-by: Usama Arif <usama.arif@linux.dev>
-> 
-> ...
-> 
-> > +/*
-> > + * Folios under writeback cannot be invalidated. Mark the unmapped dirty and
-> > + * writeback ones dropbehind so that writeback completion drops them, as for
-> > + * RWF_DONTCACHE writes. Only filesystems that support those can do that.
-> > + */
-> > +static void fadvise_mark_dropbehind(struct address_space *mapping,
-> > +		pgoff_t start, pgoff_t end, xa_mark_t tag)
-> > +{
-> > +	loff_t isize = i_size_read(mapping->host);
-> > +	struct folio_batch fbatch;
-> > +	pgoff_t index = start;
-> > +	unsigned int i;
-> > +
-> > +	folio_batch_init(&fbatch);
-> > +	while (filemap_get_folios_tag(mapping, &index, end, tag, &fbatch)) {
-> > +		for (i = 0; i < folio_batch_count(&fbatch); i++) {
-> > +			struct folio *folio = fbatch.folios[i];
-> > +
-> > +			/* Don't mark the EOF folio, appenders write it again */
-> > +			if (folio->index < start ||
-> > +			    folio_next_index(folio) - 1 > end ||
-> > +			    folio_next_pos(folio) > isize)
-> > +				continue;
-> > +			if (folio_test_dropbehind(folio) ||
-> > +			    !folio_trylock(folio))
-> > +				continue;
-> > +			if (folio->mapping == mapping && !folio_mapped(folio) &&
-> > +			    (folio_test_dirty(folio) ||
-> > +			     folio_test_writeback(folio)))
-> > +				folio_mark_dropbehind(folio);
-> > +			folio_unlock(folio);
-> > +		}
-> > +		folio_batch_release(&fbatch);
-> > +		cond_resched();
-> > +	}
-> > +}
-> > +
-> >  int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
-> >  {
-> >  	struct inode *inode;
-> > @@ -37,6 +75,7 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
-> >  	pgoff_t start_index;
-> >  	pgoff_t end_index;
-> >  	unsigned long nrpages;
-> > +	bool dropbehind;
-> >  
-> >  	inode = file_inode(file);
-> >  	if (S_ISFIFO(inode->i_mode))
-> > @@ -111,8 +150,6 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
-> >  		spin_unlock(&file->f_lock);
-> >  		break;
-> >  	case POSIX_FADV_DONTNEED:
-> > -		filemap_flush_range(mapping, offset, endbyte);
-> > -
-> >  		/*
-> >  		 * First and last FULL page! Partial pages are deliberately
-> >  		 * preserved on the expectation that it is better to preserve
-> > @@ -135,14 +172,27 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
-> >  			 * file cache which is not what was asked.
-> >  			 */
-> >  			if (end_index == 0)
-> > -				break;
-> > -
-> > -			end_index--;
-> > +				start_index = 1;
-> > +			else
-> > +				end_index--;
-> >  		}
-> >  
-> > +		dropbehind = end_index >= start_index &&
-> > +			     S_ISREG(inode->i_mode) &&
-> > +			     (file->f_op->fop_flags & FOP_DONTCACHE);
-> > +		if (dropbehind)
-> > +			fadvise_mark_dropbehind(mapping, start_index, end_index,
-> > +						PAGECACHE_TAG_DIRTY);
-> 
-> Why do you mark dirty folios as dropbehind here? Isn't that unnecessarily
-> expensive? We could just filemap_flush_range(), then mark dropbehind folios
-> under writeback and then invalidate whatever is already clean and that
-> should be good enough, shouldn't it?
+Reviewed-by: Rik van Riel <riel@surriel.com>
 
-It was for overwrites: BIO_COMPLETE_IN_TASK is set from PG_dropbehind
-when the bio is built, so overwrites marked only after the flush
-complete in interrupt context and aren't dropped. It wasn't measurably
-slower (median DONTNEED 1.9 ms vs 1.8 ms without), but as dirty folios
-can't be marked safely as you said above, I will drop this in the next
-revision . New files, the case that hit us, are still dropped, as XFS
-and ext4 complete them from their workqueues.
-
-
-> 
-> > +
-> > +		filemap_flush_range(mapping, offset, endbyte);
-> > +
-> >  		if (end_index >= start_index) {
-> >  			unsigned long nr_failed = 0;
-> >  
-> > +			if (dropbehind)
-> > +				fadvise_mark_dropbehind(mapping, start_index,
-> > +						end_index, PAGECACHE_TAG_WRITEBACK);
-> > +
-> 
-> ...
-> 
-> > +/*
-> > + * Mark a locked page cache folio dropbehind, and account it in
-> > + * WB_DONTCACHE_DIRTY if it is dirty.
-> > + */
-> > +void folio_mark_dropbehind(struct folio *folio)
-> > +{
-> > +	struct address_space *mapping = folio->mapping;
-> > +	struct inode *inode = mapping->host;
-> > +	struct wb_lock_cookie cookie = {};
-> > +	struct bdi_writeback *wb;
-> > +
-> > +	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
-> > +
-> > +	if (folio_test_dropbehind(folio))
-> > +		return;
-> > +
-> > +	wb = unlocked_inode_to_wb_begin(inode, &cookie);
-> > +	folio_set_dropbehind(folio);
-> > +	if (folio_test_dirty(folio) && mapping_can_writeback(mapping))
-> > +		wb_stat_mod(wb, WB_DONTCACHE_DIRTY, folio_nr_pages(folio));
-> > +	unlocked_inode_to_wb_end(inode, &cookie);
-> > +}
-> 
-> So as you glossed over in the changelog, this can race with
-> folio_account_dirtied() which isn't necessarily called under the folio
-> lock. Both places will see dirty & dropbehind set and increase
-> WB_DONTCACHE_DIRTY. You need to hold xa_lock for &mapping->i_pages to make
-> this safe, which luckily shouldn't be that hard to do...
-> 
-
-It looks like xa_lock alone isn't enough for a dirty folio, as
-filemap_dirty_folio(), block_dirty_folio() and mark_buffer_dirty()
-set PG_dirty before taking it. So the next revision will mark folio
-under xa_lock only if it is clean, and never touches the counter. The
-lookup clear in this revision patch 2 also has the same problem,
-so next revision applies the same rule there.
-> 								Honza
-> -- 
-> Jan Kara <jack@suse.com>
-> SUSE Labs, CR
-> 
+--=20
+All Rights Reversed.
