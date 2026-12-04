@@ -1,60 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370225;
-	b=LY+J1IsoC8s8zQOGMw3JaZUqx28iSUceYF9+WVhBXmLr8RHkqwWCojH/ZRZDCb8DHXy4
-	 xQX7HR3sZuczkAYkaZq30fP3uIz+K3fR9+7LzpHUvjJ4siT1fq25zrs0u1KjJ/se+EyEf
-	 VCJgXwc8P0ePtf4VCBhykI5l+XaaefquUnxf4PfBR1aARrPJpXcNMB06N003b9sc1l2nY
-	 CaOGcCjxZgCGTJYjX3n4c27bDylF8C9FPTRiIQU5o4W/F7W11LTZYTbUvGBIYt4QzEpn2
-	 AQZDK9cSqpAQsMalvtZhDW6KYlJag9/O4Lv9D1lvxNobmi1zI0Op+T4N7IxyTdCT9iw==
+	t=1796372518;
+	b=RPIjemaXkHdwRfL7qB6YerE+td3az/pmyqJsJBGC5/BH+ZAqJhiG13qfARoOSsIEx7HM
+	 b94/uc617hCk9IlUwgk2jOBeIsjngSrakewwLWzIgPQAMAPF1lSiz0YgXSyj6OLTZGftZ
+	 yM84JA8FyNLnwDthYf8G1LRPo0J8mdcdk+AUEHhjdgXsx6HOgGYGOYrY+qxfuItcgcPhN
+	 PwVJO62yvVTqtJDrf1od0QyvbrZ1Tx7Mmlkr6BxVLsVGzM2bJVosVvm4WLh6oU5IK3E5n
+	 u09tKt+WYsBsfVRPdnT+uUjxov9OFeN7Hw62mAxCy3JQWk8zyxtK4ht2HOyTqD2B40w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370225;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Cco+cz85dd512EqkxgwaPcMEgMfGLF6Zs3AZa7/jips=;
-	b=Lcre7bjaVkEwByiApE5Uqikh/uNZRtsvtKZcDJk3sEhT18UCMZXZgOCTExDvoGBFcik2
-	 uUSpMGoUq7nVhDbw7cupMSXmE8xPQop07HjY26H+54JDrRMdp4nUvOyUs4l4N4Lrl4md8
-	 9rpaGGkiYzsosj2NtBXU6eW0f5TeNR3Higv0aw2OtLiDEzgZw6YaYAU86DNvO2xRPM8WN
-	 Klv/lz1Ia+x+WZh6J17Qyel7BoV7tynqNJS7+W7QADLWBuL9EvWPGzb3QyDY1pEbJqfwx
-	 x+gO6sZzZVjpvJQ0HiS587uvRpqL1fUYgpFCj5utHN3stKKMYyHrnJWazP8WOgTaj1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372518;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Cz1jSJXEM9LNGz9uIox/TaMqDTPzBLDO4CP04/M2kPk=;
+	b=5WQ4oyVhxG2M8SgUFxwrn7oAaFOhjE8E2q2xtfWpvHo55aXvaSHh+ifriWC5nI/bld72
+	 SENAgvlN2eU5tO8NfKi3NfUELag8wjqJhnIdbTkjaHIIfrg1Nhr6BKtxL2ZndtYv+YOg8
+	 wCnCtwFRKtUhtFRGQ+KfjAzp2G6y33kG75RdnI+wd5yL+swAxvq48v+KD2f0LxjAUhFNp
+	 oTDMb4Jm4+PmYDG9/B7WwflhHHZCpAg/IlAfRYxR2MzfGijItbNrh1JXRLKpEi3mjF82A
+	 Ntg+dqsnRjcLA46rYqbIKsHzK6s6rJ0PZUeALeGWOCGWIm1GLP4/QcHynQ8q3WN2CXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UtDAbal1;
-	arc=none smtp.remote-ip=95.215.58.177
-Received: from mta1.migadu.com (out-177.mta1.migadu.com [95.215.58.177])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yC3uCOhi;
+	arc=none smtp.remote-ip=74.125.227.135
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF1C1606A334
-	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 07:43:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF1C1606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BAD4606A32D
+	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 08:21:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BAD4606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UtDAbal1
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=pKxGMsvTDClVdnrm7euEC0cM7ixtszzlQBHHLjDswbE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796370223; v=1; x=1796975023;
- b=UtDAbal1ic788V0CaQZyN4IQr7IONzDXhH6IwXyfzQSKtqM7Xhc1dBcEMDi4wVyY7MrXLp1x
- 70jEPZpztXxanemSWYO9GdKiXxGFaM26f1FiTytBFRNL5M5U4pIa8W5GrQNKKM8gepQkFsMb7mN
- 9MXCS/ZcwWsYVqCpKBj1e+04=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8a829f05a30027b2;
-	Fri, 04 Dec 2026 07:43:42 +0000
-X-Mizu-Trace-ID: 8a829f05a30027b2
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 04 Dec 2026 07:43:44 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: liqiang01@kylinos.cn
-CC: brauner@kernel.org, containers@lists.linux.dev, jack@suse.cz,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
- sforshee@kernel.org, viro@zeniv.linux.org.uk
-Subject: Re: [PATCH] userns: skip id map lookup for init_user_ns
-In-Reply-To: <20261204064759.49001-1-liqiang01@kylinos.cn>
-Message-ID: <BE331E0A-4ED5-45C8-B71B-40359C95A22D@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yC3uCOhi
+Received: by mail-pj2-f7.google.com with SMTP id d9443c01a7336-2f1900fdf04so2502365ad.0
+        for <linux-fsdevel@vger.kernel.org>; Fri, 04 Dec 2026 00:21:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796372517; x=1796977317; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Cz1jSJXEM9LNGz9uIox/TaMqDTPzBLDO4CP04/M2kPk=;
+        b=yC3uCOhiTTwN2vyb91Zwp/6xKekjKUIRkeVZPI4rqncA9PG0IsYg76dYgYvhBKBc1d
+         h/X8pBqTfN/HSZQ9bStapo5Gh6JPzu2LVmZ0D0DXp4TLAeuAGO141mqOV0Z1wd7HDDbW
+         /AWLQUa+8BKZfJEkXMg738izWb4XdVwbqE+3ohcF58texNVa12Vp92sXaXrtgAnFOH5m
+         KIK3BuFKuyM0A0456Br2xfBC4uxMOmvORpLf0BVRjmVApoZYIK5ZrjI+4Yf4ewe5Ltvi
+         PjuCT1Cb48LlcH41Hph5PwT+r8WnfyELonIwK6OfVwwFezGNzQRW8ShY4p5k3n1fAh+J
+         RShA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796372517; x=1796977317;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Cz1jSJXEM9LNGz9uIox/TaMqDTPzBLDO4CP04/M2kPk=;
+        b=iBMkAC8jl1zCxJFZJ/ZShNSS9VpFfw7E3lKN4ff33ow8REJvmYCYUKIiGK+QfRzc3d
+         UISwr+I4TQQee5J82p5aUD1AMA4M/jWRswSlLxOWV6NIkknFOjC9hjiynImZFx+IXaw0
+         ZVUh7zAB8kTTZzcHrtqmo1i70o6D+Wdqn8vhyZlUv9URbLT/7VqV+aZdg0isIn7xoZx5
+         3n3iEiwEMRiC2on0XxotugH43sIzJAFW357UdHGocAXvm63a0qgo4r84jE3DuzaiWaKv
+         ltvJgml1SN1cV93g8YI/IoX6FNuiLTaJESwVEyYIuIglxlbMMRrK/7F1zzH73eM4q8Mw
+         5bDQ==
+X-Forwarded-Encrypted: i=1; AL+hErE4lTK8V9BKmjmu2gN1xL0rb0J0hJx3S6DnAlPc5TQ9eTgEh8xhJBgk3UTMASF5imlia2urjQ4GOpeElCjG@vger.kernel.org
+X-Gm-Message-State: APuU4Z+E1suSaHvL8FDpY7YrrSnjTDn11roweVq8bkl/IpZN6dWXWnld
+	5Wx21L0KJpHZc1M+wR2/0CcnA/QzhFJjE7yt1XPwd7fkqb406ytLPA8Q
+X-Gm-Gg: AZFdTZddhD+V73eEJjIwkwusWdXfebrNQmIdcyYYUso4OoFmtGB+cSjYzNTlefq/G+K
+	xb7nVDIcaFr4w8vgXEXClB2qR8rnrCIEZKZ0tr6RpKq/S4LunAKl6FUT4QQfclRBwpFDNRg5BYB
+	EpiylS6zbT7u4zdEpk3XcvOf+zgCS2vVrkgPZhqc1PvsIq1Ks0IaDwk3WrZYxXgtvcBxEUterGl
+	kysbC7pNYE5mqevGyW1lR2b8xiJsqFftMIUm5+eSPwWuJLLKMiNh3VIbDD49vzeFXnlGek7pdxb
+	jrnWX0zEMsHwtgOsulBwrsdy+YLfYf5P3UCdAIS7BHQyFPEUO3LJL68V8TRyWvuxflM4VMT5Sc2
+	rcEL1LS5Xcznb/Z844PPR01lfVc2U9q+iwmGxg/pvY3CCy6mGqCGVFcaI3Lhm8w67YaTro5JfLm
+	CKPt4EAqmtMtZ8feoVSQJjlMZ8VIiykohZEMYCkYW5I4oC0JryuDENLAP0i+HBEcuquIwQZ0jYz
+	fMOBo3IcyB52yfpdHUYww4UqcDnTi0Rh7bJlR7wI3cXiWwW/oEZLMVO23O75ltRu7QeYOTj9ZHg
+	6TqZFN+gjalN399evQWdm4JxIoIY8znEkS/83FvKfdAPF7zQY8Kxq3hfS92krE1yiCBxNH8/yeH
+	dVgxQKK07lvWElWH2pPPmMRwGS2Ed+NfLovK0LLnV
+X-Received: by 2002:a17:90b:3990:b0:3b3:b858:cc92 with SMTP id 98e67ed59e1d1-3b5e0687e3cmr1144444a91.63.1796372517252;
+        Fri, 04 Dec 2026 00:21:57 -0800 (PST)
+Received: from localhost.localdomain ([76.33.234.50])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de13393cc5sm1012504b3a.42.2026.12.04.00.21.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 00:21:56 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: almaz.alexandrovich@paragon-software.com
+Cc: ntfs3@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	cel@kernel.org,
+	liubaolin@kylinos.cn,
+	dennylin0707@gmail.com,
+	stable@vger.kernel.org
+Subject: [PATCH v2] fs/ntfs3: accept unchanged read-only fileattr flags
+Date: Fri,  4 Dec 2026 08:21:33 +0000
+Message-ID: <20261204082133.58562-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -64,131 +100,68 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On 4 December 2026 06:47:59 GMT, Li Qiang <liqiang01@kylinos.cn> wrote:
->init_user_ns has an immutable [0, (u32)-2] identity map, so every u32 id
->(including (u32)-1) maps to itself.  Return id directly when
->ns == &init_user_ns, matching initial_idmapping(), to avoid smp_rmb()
->and the map_id_down()/map_id_up() call.
->
->Results on 256-CPU Hygon C86-4G (CONFIG_USER_NS=y,
->CONFIG_MITIGATION_RETHUNK=y):
->
->  getuid()                141.8 -> 128.5 ns    (-9.4%)
->  getresuid()             366.1 -> 326.6 ns   (-10.8%)
->  setfsuid(-1)            167.1 -> 141.6 ns   (-15.2%)
->  fstat() (tmpfs)         437.4 -> 413.0 ns    (-5.6%)
->  fstat() (256 threads)   447.3 -> 485.3 Mop/s (+8.5%)
->  fstat() (CLONE_NEWUSER) 437.6 -> 437.6 ns    (-0.0%)
+ntfs_fileattr_get() reports FS_CASEFOLD_FL on nocase mounts and
+FS_COMPR_FL or FS_ENCRYPT_FL on compressed or encrypted files, but
+ntfs_fileattr_set() only accepts FS_IMMUTABLE_FL, FS_APPEND_FL and
+FS_NODUMP_FL.
 
-That's not stupidly significant. Well to me it's not.
+chattr reads the flags, changes one bit and writes them all back, so
+chattr +d, -d, +i, -i, +a and -a all fail with EOPNOTSUPP on a nocase
+mount and on compressed or encrypted files. FS_IOC_FSSETXATTR fails
+there even when nothing changes, because vfs_fileattr_set() adds the
+reported flags back before calling ntfs_fileattr_set().
 
->
->Signed-off-by: Li Qiang <liqiang01@kylinos.cn>
->---
-> kernel/user_namespace.c | 38 ++++++++++++++++++++++++++++++++------
-> 1 file changed, 32 insertions(+), 6 deletions(-)
->
->diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
->index cd748e1..dbdf827 100644
->--- a/kernel/user_namespace.c
->+++ b/kernel/user_namespace.c
->@@ -407,6 +407,31 @@ u32 map_id_up(const struct uid_gid_map *map, u32 id)
-> 	return map_id_range_up(map, id, 1);
-> }
-> 
->+/*
->+ * The uid, gid and projid maps of init_user_ns are statically initialized
->+ * to a single identity extent covering [0, (u32)-2] and can never be
->+ * written (proc_*_map_write() rejects namespaces without a parent).  A
->+ * lookup in them therefore returns its input unchanged: every valid id maps
->+ * to itself and (u32)-1, the only unmapped id, is returned as (u32)-1 which
->+ * is exactly the lookup failure value.  As the maps never change, the
->+ * smp_rmb() pairing with map_write() is not needed either.
->+ */
+Fix this by also accepting these flags when ntfs_fileattr_get() would
+report them, as hfsplus does for FS_CASEFOLD_FL. They are not changed,
+and setting one that is not already reported still fails with
+EOPNOTSUPP.
 
-Why this comment length? Claude verbosity.. (sigh)
+Fixes: 33f29fc7c67e ("fs/ntfs3: add fileattr support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+---
+v2: Describe the full impact, and build an allowed mask the way hfsplus
+    does instead of calling ntfs_fileattr_get() from ntfs_fileattr_set().
+v1: https://lore.kernel.org/all/20261029220203.80532-1-dennylin0707@gmail.com/
 
->+static inline u32 userns_map_id_down(const struct user_namespace *ns,
->+				     const struct uid_gid_map *map, u32 id)
->+{
->+	if (ns == &init_user_ns)
->+		return id;
->+	return map_id_down(map, id);
->+}
->+
->+static inline u32 userns_map_id_up(const struct user_namespace *ns,
->+				   const struct uid_gid_map *map, u32 id)
->+{
->+	if (ns == &init_user_ns)
->+		return id;
->+	return map_id_up(map, id);
->+}
->+
+ fs/ntfs3/file.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Thumbs up for the code tho.
+diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
+index a02244e3b532..54d02684f420 100644
+--- a/fs/ntfs3/file.c
++++ b/fs/ntfs3/file.c
+@@ -134,8 +134,10 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		      struct file_kattr *fa)
+ {
+ 	struct inode *inode = d_inode(dentry);
++	struct ntfs_sb_info *sbi = inode->i_sb->s_fs_info;
+ 	struct ntfs_inode *ni = ntfs_i(inode);
+ 	u32 flags = fa->flags;
++	u32 allowed = FS_IMMUTABLE_FL | FS_APPEND_FL | FS_NODUMP_FL;
+ 	unsigned int new_fl = 0;
+ 
+ 	/* Avoid any operation if inode is bad. */
+@@ -145,7 +147,16 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 	if (fileattr_has_fsx(fa))
+ 		return -EOPNOTSUPP;
+ 
+-	if (flags & ~(FS_IMMUTABLE_FL | FS_APPEND_FL | FS_NODUMP_FL))
++	if (sbi->options->nocase)
++		allowed |= FS_CASEFOLD_FL;
++
++	if (is_compressed(ni))
++		allowed |= FS_COMPR_FL;
++
++	if (is_encrypted(ni))
++		allowed |= FS_ENCRYPT_FL;
++
++	if (flags & ~allowed)
+ 		return -EOPNOTSUPP;
+ 
+ 	if (flags & FS_IMMUTABLE_FL)
+-- 
+2.43.0
 
-> /**
->  *	make_kuid - Map a user-namespace uid pair into a kuid.
->  *	@ns:  User namespace that the uid is in
->@@ -423,7 +448,7 @@ u32 map_id_up(const struct uid_gid_map *map, u32 id)
-> kuid_t make_kuid(struct user_namespace *ns, uid_t uid)
-> {
-> 	/* Map the uid to a global kernel uid */
->-	return KUIDT_INIT(map_id_down(&ns->uid_map, uid));
->+	return KUIDT_INIT(userns_map_id_down(ns, &ns->uid_map, uid));
-> }
-> EXPORT_SYMBOL(make_kuid);
-> 
->@@ -442,7 +467,7 @@ EXPORT_SYMBOL(make_kuid);
-> uid_t from_kuid(struct user_namespace *targ, kuid_t kuid)
-> {
-> 	/* Map the uid from a global kernel uid */
->-	return map_id_up(&targ->uid_map, __kuid_val(kuid));
->+	return userns_map_id_up(targ, &targ->uid_map, __kuid_val(kuid));
-> }
-> EXPORT_SYMBOL(from_kuid);
-> 
->@@ -491,7 +516,7 @@ EXPORT_SYMBOL(from_kuid_munged);
-> kgid_t make_kgid(struct user_namespace *ns, gid_t gid)
-> {
-> 	/* Map the gid to a global kernel gid */
->-	return KGIDT_INIT(map_id_down(&ns->gid_map, gid));
->+	return KGIDT_INIT(userns_map_id_down(ns, &ns->gid_map, gid));
-> }
-> EXPORT_SYMBOL(make_kgid);
-> 
->@@ -510,7 +535,7 @@ EXPORT_SYMBOL(make_kgid);
-> gid_t from_kgid(struct user_namespace *targ, kgid_t kgid)
-> {
-> 	/* Map the gid from a global kernel gid */
->-	return map_id_up(&targ->gid_map, __kgid_val(kgid));
->+	return userns_map_id_up(targ, &targ->gid_map, __kgid_val(kgid));
-> }
-> EXPORT_SYMBOL(from_kgid);
-> 
->@@ -558,7 +583,7 @@ EXPORT_SYMBOL(from_kgid_munged);
-> kprojid_t make_kprojid(struct user_namespace *ns, projid_t projid)
-> {
-> 	/* Map the uid to a global kernel uid */
->-	return KPROJIDT_INIT(map_id_down(&ns->projid_map, projid));
->+	return KPROJIDT_INIT(userns_map_id_down(ns, &ns->projid_map, projid));
-> }
-> EXPORT_SYMBOL(make_kprojid);
-> 
->@@ -577,7 +602,8 @@ EXPORT_SYMBOL(make_kprojid);
-> projid_t from_kprojid(struct user_namespace *targ, kprojid_t kprojid)
-> {
-> 	/* Map the uid from a global kernel uid */
->-	return map_id_up(&targ->projid_map, __kprojid_val(kprojid));
->+	return userns_map_id_up(targ, &targ->projid_map,
->+				__kprojid_val(kprojid));
-> }
-> EXPORT_SYMBOL(from_kprojid);
-> 
->
-
---- Thanks!
