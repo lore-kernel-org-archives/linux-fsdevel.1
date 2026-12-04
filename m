@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.94
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365224;
-	b=cG27Azaq3xBVv/I21Tln9+nYRXRS/sI/d96N5mEsKKA0qaF3c8kPEezwzZph0uJmB6Hp
-	 VmbfyKvvlukpMdCw9SG+M0LTS2YNiLB6wchXXDtiQV28MaeFxzW4h7dneva5EU7IXox8z
-	 PLQmYDUWbGbnq/95er0GVvCH+cThQW7SZUDRkegkI6p9P8iW3MU8f3OkPl4Rq3vK3qI3Q
-	 s1Iirv77TYlLLnRN6cd7iCReKr8M1rAuPdXRtanKwwIDyKY+J+8mUdfsWyUxpWOQCsi9O
-	 R98r7AqFZxlb3g1+APwgCoN09eXn97SbaZWeqcfP2WtF2erIbmCcsDKAzvrbt/PYghA==
+	t=1796365763;
+	b=ptDX4fa7PHKx5T+J7hTZjXqcg980Jk08MXXHnvCGXubON5wR1ziVaQXDrv3hVhHKz3nG
+	 bwGmbibwMXTOl00laz64RnM+WFvqr4KhQ5a9QEdElP3sA9xvlQ/cg8YmJ9uIWs/uI62+V
+	 l90lG1nxkTIl5VcSMCagJUi451QW9TPHQIGniQbgX3nUsqRuhnSNJnqbktC9LqjYmoFTz
+	 RWgQ6B+JiJjsmBOqsB7jCYvuEEf9yFuQ91WrzDTae3hQZsPo+PhxgDT4/J9E2h3esnnmZ
+	 zhmYsXJgRlnLJeZspS/97qDA1DybFA3O0L9w3VkEqYTHz5D3ISUdljQlqNtg+saDwtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365763;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
 	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
 	 To:X-Mailer;
-	bh=5FYs6GyXJjqSwIlG04aFvcvjaWhss6BlvR7YnE+i3yg=;
-	b=VqBn93gfQdDG+v7ek5v+YJQdKr5FqHL7xTATQnnA7b5ctB6yNhGjkgyAWzENZegLrcwp
-	 Md/2SqWLKy9ImS0dwCovmcTo9cm0ZA46WHXFd/Kw44rgqWr4L+IJnAifVhHV7RJvtf0Cb
-	 pvrwr4H/GnvkGv/nNKN81hshwaf41TLBYJsjsp+eFNQy5yVcx9aofcorIr62NTzrKAX4i
-	 hB6EZiph9oYaNIKtIUAzAkHVp2osvqh9jTc7NBDVaV7GLjV9+CpVz2AAGlRN/07WcL9Bn
-	 BvCEFdIGoWqOCWeVzC4FYEJCHNsWAfVC/mxReSHgPIsymc8plhLVOslWwZnW+lSkR0Q==
+	bh=LT/0deorTJha7HXAptIh8U7ecnVRiuyLAM0mxP43slw=;
+	b=ih09IhieQiDgEqJ7hhGmOboqfCh5zoJwwwqMydVJ2Z+fMAfN54YFWM7RPsfAHcpxmA5o
+	 s/+EfN9dSlsYTtPIUv+HEMUNhimlGabLLbl+oAUoPuevofVOAXPnXUgJcWeMF8kBx0t8I
+	 7BR4X1JgGWrAGigZu1NHBK8lRKWtGwrvv/GBzWi76H2qC06+4S3PI74snohRSxjfnZYoT
+	 TDzkoi+EGNW/uDWVKJgn5zq6dGWMc497WoAcjW9PsN5m/0/7mEc8xjtBCkbStvg5KBcZw
+	 9o50KfqGjdFu96g4H0xNgicRyDLyOSbfujLYApJoGJWTAfywYeZhp52aLKNEKuDIVvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Pu5TigGx;
-	arc=none smtp.remote-ip=95.215.58.94
-Received: from mta1.migadu.com (out-94.mta1.migadu.com [95.215.58.94])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jZEm6MT5;
+	arc=none smtp.remote-ip=91.218.175.22
+Received: from mta0.migadu.com (out-22.mta0.migadu.com [91.218.175.22])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DBB3606A32D
-	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 06:20:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DBB3606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99A82606A32C
+	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 06:29:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99A82606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Pu5TigGx
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jZEm6MT5
 X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=DsZUz25PMl6VQXyGHxuPiDhakrejakCFXpRTTBUVIc0=;
+DKIM-Signature: a=rsa-sha256; bh=MBmBEHl1ZIPLPZGRUaaUyeKJNnoQbDmXzi6ns9GsAKA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796365222; v=1; x=1796970022;
- b=Pu5TigGx92YBm1T2pEDKe1KSUmuGhHBvRxrCXp67XeUlHcrWbp61PnZ2K9weOGu9KvxtYKa7
- UvkH0/J4yDS0FSODZc6z5smXNGj1QpjxajLwZq2lKlFkUJXcLDjO/SKtV6SkgNEA+36c8+cEjS3
- YHp8yDMO2GMmVNKEYcQ8erDs=
+ t=1796365760; v=1; x=1796970560;
+ b=jZEm6MT579tCBd5xzNVv8VRr0psZZYfu42zgoLGkXBYTFThNpAXlVNgdd7UDKGL61JAwNp/q
+ 6XVc2pa+tYHnCmcYmrhFxa+8jtZyWV5LHU7E6dIYqkR8iPodV2vDnnBxqM91ka7GQTu0PNZqSrP
+ p0hGufwBNxlRs65lklSN1Ats=
 X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6baa505504c9ca05;
-	Fri, 04 Dec 2026 06:20:13 +0000
-X-Mizu-Trace-ID: 6baa505504c9ca05
+Received: by smtp.migadu.com with ESMTPS id d2756b9cdd82d3d3;
+	Fri, 04 Dec 2026 06:29:19 +0000
+X-Mizu-Trace-ID: d2756b9cdd82d3d3
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
 	charset=us-ascii
@@ -58,11 +58,10 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 17/35] hugetlbfs: don't overflow the pseudo VMA address
- in fallocate()
+Subject: Re: [PATCH v2 24/35] hugetlbfs: seal SHM_HUGETLB files against growth
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-17-9bbeabb555d2@kernel.org>
-Date: Fri, 4 Dec 2026 14:19:51 +0800
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-24-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:28:53 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
  Oscar Salvador <osalvador@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>,
@@ -125,39 +124,58 @@ Cc: Muchun Song <muchun.song@linux.dev>,
  linux-fsdevel@vger.kernel.org,
  Johannes Weiner <hannes@cmpxchg.org>,
  Chris Mason <mason@kernel.org>,
- Jiaqi Yan <jiaqiyan@google.com>,
- Sashiko <sashiko-bot@kernel.org>
-Content-Transfer-Encoding: 7bit
-Message-Id: <048C90BF-48A3-4C71-9D30-6C09BD8644C5@linux.dev>
+ Jiaqi Yan <jiaqiyan@google.com>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <F1B6EA18-215F-44A8-B450-C71635B0EACC@linux.dev>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-17-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-24-9bbeabb555d2@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
 
 
-> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> wrote:
-> 
-> hugetlbfs_fallocate() allocates folios through a pseudo VMA that starts
-> at address 0 and file offset 0. It passes the file offset of the folio
-> as the address. The reservation code then derives the reserve map index
-> of the folio from that address. Confusing.
-> 
-> However, on 32-bit, that address overflows for file offsets at or above
-> 4 GiB, while we still add the folio to the page cache at the real index.
-> 
-> Consequently, fallocate() of a single hugetlb folio at offset 4 GiB
-> consumes or restores the reservation at index 0, messing up the reservation
-> accounting on truncation and eviction.
-> 
-> Let's fix it by setting the file offset of the folio in the pseudo VMA
-> instead, and passing address 0.
-> 
-> This has low urgency, as it only affects 32-bit kernels with hugetlb.
-> No need to CC stable.
-> 
-> Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> =
+wrote:
+>=20
+> From: Chris Mason <mason@kernel.org>
+>=20
+> The size of a SysV shared memory segment is fixed at shmget(), and
+> do_shmat() relies on that by mapping i_size bytes of the backing file.
+>=20
+> However, with SHM_HUGETLB, the hugetlbfs file can be grown through an
+> fd obtained from /proc/<pid>/map_files with ftruncate() or =
+fallocate().
+> Also, remap_file_pages() with a pgoff beyond the segment can grow it,
+> because hugetlbfs_file_mmap() grows the file to the end of a writable
+> mapping:
+>=20
+>    shmget(key, 4M, SHM_HUGETLB)            i_size =3D 4M
+>    addr =3D shmat(id, NULL, 0)
+>    remap_file_pages(addr, 2M, 0, 6M >> PAGE_SHIFT, 0)
+>                                            i_size =3D 8M
+>    shmat(id, NULL, 0)                      maps 8M
+>=20
+> Later calls to shmat() will map the bigger size.
+>=20
+> Using /proc/<pid>/map_files requires CAP_CHECKPOINT_RESTORE, but
+> remap_file_pages() does not require any privileges, so we focus on the
+> latter.
+>=20
+> Let's fix it by setting F_SEAL_GROW on the inode when creating it for =
+a
+> segment. remap_file_pages() beyond the segment still succeeds, like =
+for
+> shmem segments, but accessing pages there now correctly results in
+> SIGBUS.
+>=20
+> This has low urgency, and likely nobody ever ran into this in =
+practice.
+> Let's not CC stable.
+>=20
+> Fixes: c8d78c1823f4 ("mm: replace remap_file_pages() syscall with =
+emulation")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: adjust description ]
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
