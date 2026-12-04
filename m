@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369950;
-	b=UKn8oU4DJlZ/5HflB/V2MYqiVsO7jGS55FKqpvu1UQhqKOr9oOCxEK5Hnfk7WjOfttSN
-	 VQA+ONQA+kac4AKegrXzmuYr6zEFiMRB+H1CH75MoqkQ6IVZnw+EAO8Dn7N9tnlMAwSSo
-	 MvwBIlzPnr36pzhHfNy1p1cEt4YANUFs5ooPWRnwGaeB1eHjVPApVg5tMBcP8plpIPBvW
-	 N+rJuAqiVH0iznpneZfCKvUv7SyL+C9OM0RGiqcKde5erIyfJ5cvfsnDIdws6KxuZVSWj
-	 pBBFPzlzccefSak/aza1V+Jyp0Ss6f0ZpneCLf848bwjQL+HhzORE2b8BckCWyXsdmg==
+	t=1796370225;
+	b=LY+J1IsoC8s8zQOGMw3JaZUqx28iSUceYF9+WVhBXmLr8RHkqwWCojH/ZRZDCb8DHXy4
+	 xQX7HR3sZuczkAYkaZq30fP3uIz+K3fR9+7LzpHUvjJ4siT1fq25zrs0u1KjJ/se+EyEf
+	 VCJgXwc8P0ePtf4VCBhykI5l+XaaefquUnxf4PfBR1aARrPJpXcNMB06N003b9sc1l2nY
+	 CaOGcCjxZgCGTJYjX3n4c27bDylF8C9FPTRiIQU5o4W/F7W11LTZYTbUvGBIYt4QzEpn2
+	 AQZDK9cSqpAQsMalvtZhDW6KYlJag9/O4Lv9D1lvxNobmi1zI0Op+T4N7IxyTdCT9iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369950;
-	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=88r+nWMv6Yt2u4g4ZMA6qvUl6UlqwggOlZQRZju3Qnk=;
-	b=eNlHRZP4gTl8aVBhHU9l+RI7DuIsoGVSpGpW6ocIGiLJceb6Ye6Q+/PkZryZxOrGFR2S
-	 SQsMDb6p7VY3wWLFsY5wwUzSwrsUPZ1arUxmxL1u3BV249pgDJpfHzsiMzq2LT8Yrn9Ix
-	 Tbgh4WSE92Rr2fFmeyk72xc5EyaUf+vRJIfvXKGzTld3Ve6oUzNYee9d4FEGdJFlLBX+R
-	 cnFZmKqcFrNwqg5ozSCntr03SAFlQ4rcpTyej2sSWzDjAe25bypTGBFrT7Pk74MmmrwRE
-	 hexO7fpQwW7CrECrgdlW+jIEl8sW2/uUJyKBKXoFTXucqwKiWnvrpXHEwX9p+4JqCRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370225;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Cco+cz85dd512EqkxgwaPcMEgMfGLF6Zs3AZa7/jips=;
+	b=Lcre7bjaVkEwByiApE5Uqikh/uNZRtsvtKZcDJk3sEhT18UCMZXZgOCTExDvoGBFcik2
+	 uUSpMGoUq7nVhDbw7cupMSXmE8xPQop07HjY26H+54JDrRMdp4nUvOyUs4l4N4Lrl4md8
+	 9rpaGGkiYzsosj2NtBXU6eW0f5TeNR3Higv0aw2OtLiDEzgZw6YaYAU86DNvO2xRPM8WN
+	 Klv/lz1Ia+x+WZh6J17Qyel7BoV7tynqNJS7+W7QADLWBuL9EvWPGzb3QyDY1pEbJqfwx
+	 x+gO6sZzZVjpvJQ0HiS587uvRpqL1fUYgpFCj5utHN3stKKMYyHrnJWazP8WOgTaj1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WovHJqLz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UtDAbal1;
+	arc=none smtp.remote-ip=95.215.58.177
+Received: from mta1.migadu.com (out-177.mta1.migadu.com [95.215.58.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B02606A32F
-	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 07:39:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF1C1606A334
+	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 07:43:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF1C1606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WovHJqLz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89E221F00936;
-	Fri,  4 Dec 2026 07:39:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796369949;
-	bh=88r+nWMv6Yt2u4g4ZMA6qvUl6UlqwggOlZQRZju3Qnk=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=WovHJqLz3tMynS+ZHxXM+MCLD6PZy9cYJej+OZ13+JXGBHFzShMYsTML9PHAgS3HR
-	 +wFde2kx8vwrluiY/0lwJibSkeYgXVy3vBEwaJDRyPUJbLouG6C/VmGgVUAkpaXp2w
-	 pUZ2Tf6nVNib/RJ2WpNPiIE5bPy5MkJLaQQf9N4ysXB7j6krvLhVw5v+bg9ZzQaajB
-	 40wUrTyOljdxBk6H3Jvh8UBVP1L9UxCVLnep6owJSpfLvj4743S1fz3ZxkCaimmSk1
-	 Br1M4RV6oedpitZhY2wNYyEY+8Vl/B4xqRvS0kmRO+KO4W3xJl1L9fpHqGkVmUCv67
-	 kmcf/CCfVyuew==
-From: Mike Snitzer <snitzer@kernel.org>
-To: Matthew Wilcox <willy@infradead.org>,
-	Jan Kara <jack@suse.cz>,
-	linux-mm@kvack.org,
-	Christian Brauner <brauner@kernel.org>,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH v13 7/7] NFSD: do not kick DONTCACHE writeback for a WRITE that NFSD syncs
-Date: Fri,  4 Dec 2026 02:38:56 -0500
-Message-ID: <6d449a5fa8ed7d1ed8bb997383ff8fae040e448b.1796367526.git.snitzer@kernel.org>
-X-Mailer: git-send-email 2.44.0
-In-Reply-To: <cover.1796367526.git.snitzer@kernel.org>
-References: <cover.1796367526.git.snitzer@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UtDAbal1
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=pKxGMsvTDClVdnrm7euEC0cM7ixtszzlQBHHLjDswbE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796370223; v=1; x=1796975023;
+ b=UtDAbal1ic788V0CaQZyN4IQr7IONzDXhH6IwXyfzQSKtqM7Xhc1dBcEMDi4wVyY7MrXLp1x
+ 70jEPZpztXxanemSWYO9GdKiXxGFaM26f1FiTytBFRNL5M5U4pIa8W5GrQNKKM8gepQkFsMb7mN
+ 9MXCS/ZcwWsYVqCpKBj1e+04=
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8a829f05a30027b2;
+	Fri, 04 Dec 2026 07:43:42 +0000
+X-Mizu-Trace-ID: 8a829f05a30027b2
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 04 Dec 2026 07:43:44 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: liqiang01@kylinos.cn
+CC: brauner@kernel.org, containers@lists.linux.dev, jack@suse.cz,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ sforshee@kernel.org, viro@zeniv.linux.org.uk
+Subject: Re: [PATCH] userns: skip id map lookup for init_user_ns
+In-Reply-To: <20261204064759.49001-1-liqiang01@kylinos.cn>
+Message-ID: <BE331E0A-4ED5-45C8-B71B-40359C95A22D@linux.dev>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -60,80 +64,131 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-NFSD splits a misaligned direct-mode WRITE into a direct middle and
-buffered DONTCACHE ends.  Each end covers its first or last unit, the
-smallest folio the mapping allows, only partially.  The other WRITEs
-that cover the rest of that unit share it.  The page cache keeps such a
-unit until a write completes it, and the write that completes it marks
-it dropbehind.
+On 4 December 2026 06:47:59 GMT, Li Qiang <liqiang01@kylinos.cn> wrote:
+>init_user_ns has an immutable [0, (u32)-2] identity map, so every u32 id
+>(including (u32)-1) maps to itself.  Return id directly when
+>ns == &init_user_ns, matching initial_idmapping(), to avoid smp_rmb()
+>and the map_id_down()/map_id_up() call.
+>
+>Results on 256-CPU Hygon C86-4G (CONFIG_USER_NS=y,
+>CONFIG_MITIGATION_RETHUNK=y):
+>
+>  getuid()                141.8 -> 128.5 ns    (-9.4%)
+>  getresuid()             366.1 -> 326.6 ns   (-10.8%)
+>  setfsuid(-1)            167.1 -> 141.6 ns   (-15.2%)
+>  fstat() (tmpfs)         437.4 -> 413.0 ns    (-5.6%)
+>  fstat() (256 threads)   447.3 -> 485.3 Mop/s (+8.5%)
+>  fstat() (CLONE_NEWUSER) 437.6 -> 437.6 ns    (-0.0%)
 
-For a split WRITE that the client sends as FILE_SYNC or DATA_SYNC, NFSD
-takes IOCB_DSYNC off each segment and runs one vfs_fsync_range() over
-the whole WRITE.  Without IOCB_DSYNC, each buffered segment kicks
-DONTCACHE writeback, for folios that NFSD's own sync is about to write.
-Set IOCB_DONTCACHE_NOKICK on the segments of such a WRITE.
+That's not stupidly significant. Well to me it's not.
 
-Describe in nfsd-io-modes.rst how the shared pages are kept and
-dropped.
+>
+>Signed-off-by: Li Qiang <liqiang01@kylinos.cn>
+>---
+> kernel/user_namespace.c | 38 ++++++++++++++++++++++++++++++++------
+> 1 file changed, 32 insertions(+), 6 deletions(-)
+>
+>diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+>index cd748e1..dbdf827 100644
+>--- a/kernel/user_namespace.c
+>+++ b/kernel/user_namespace.c
+>@@ -407,6 +407,31 @@ u32 map_id_up(const struct uid_gid_map *map, u32 id)
+> 	return map_id_range_up(map, id, 1);
+> }
+> 
+>+/*
+>+ * The uid, gid and projid maps of init_user_ns are statically initialized
+>+ * to a single identity extent covering [0, (u32)-2] and can never be
+>+ * written (proc_*_map_write() rejects namespaces without a parent).  A
+>+ * lookup in them therefore returns its input unchanged: every valid id maps
+>+ * to itself and (u32)-1, the only unmapped id, is returned as (u32)-1 which
+>+ * is exactly the lookup failure value.  As the maps never change, the
+>+ * smp_rmb() pairing with map_write() is not needed either.
+>+ */
 
-Signed-off-by: Mike Snitzer <snitzer@kernel.org>
----
- Documentation/filesystems/nfs/nfsd-io-modes.rst | 16 ++++++++++++++++
- fs/nfsd/vfs.c                                   |  5 ++++-
- 2 files changed, 20 insertions(+), 1 deletion(-)
+Why this comment length? Claude verbosity.. (sigh)
 
-diff --git a/Documentation/filesystems/nfs/nfsd-io-modes.rst b/Documentation/filesystems/nfs/nfsd-io-modes.rst
-index 28235eceb0c7d..b59fa6e3fd44a 100644
---- a/Documentation/filesystems/nfs/nfsd-io-modes.rst
-+++ b/Documentation/filesystems/nfs/nfsd-io-modes.rst
-@@ -197,6 +197,22 @@ Misaligned WRITE:
-     above. Set it to N for a workload that reads back or rewrites what
-     it just wrote.
- 
-+    The page holding a start or end segment is shared with the other
-+    WRITEs that cover the rest of the page, which may arrive before,
-+    after or at the same time, from any client. So that the later WRITEs
-+    to such a page do not have to read it back from disk, the page cache
-+    keeps a page that a DONTCACHE write covers only partially until a
-+    write completes it, and drops it once it is written back. A page
-+    that no other WRITE completes stays cached until it is reclaimed.
-+    The first and last pages of a WRITE that is not split are handled
-+    the same way. A split FILE_SYNC or DATA_SYNC WRITE does not kick
-+    DONTCACHE writeback for its buffered segments: its own sync writes
-+    them back.
-+
-+    None of this applies when the start and end segments are normal
-+    buffered IO, or for a filesystem that does not use iomap for
-+    buffered writes.
-+
- Tracing:
-     The nfsd_read_direct trace event marks a READ that NFSD issues as
-     O_DIRECT. It records the offset and length the client requested.
-diff --git a/fs/nfsd/vfs.c b/fs/nfsd/vfs.c
-index a990c76dce0fc..67f4d3c7faaff 100644
---- a/fs/nfsd/vfs.c
-+++ b/fs/nfsd/vfs.c
-@@ -1556,7 +1556,8 @@ nfsd_direct_write(struct svc_rqst *rqstp, struct svc_fh *fhp,
- 	 * Sync a split WRITE once, after its last segment, instead of after
- 	 * each segment that carries IOCB_DSYNC. A single segment keeps the
- 	 * flag so a direct overwrite can complete with FUA instead of a cache
--	 * flush.
-+	 * flush. The sync writes back the buffered DONTCACHE segments, so
-+	 * they do not kick DONTCACHE writeback.
- 	 */
- 	sync_flags = kiocb->ki_flags & (IOCB_DSYNC | IOCB_SYNC);
- 	if (nsegs == 1)
-@@ -1565,6 +1566,8 @@ nfsd_direct_write(struct svc_rqst *rqstp, struct svc_fh *fhp,
- 	*cnt = 0;
- 	for (i = 0; i < nsegs; i++) {
- 		kiocb->ki_flags = segments[i].flags & ~sync_flags;
-+		if (sync_flags)
-+			kiocb->ki_flags |= IOCB_DONTCACHE_NOKICK;
- 		trace_nfsd_write_direct(rqstp, fhp, kiocb->ki_pos,
- 					segments[i].iter.count,
- 					kiocb->ki_flags);
--- 
-2.52.0
+>+static inline u32 userns_map_id_down(const struct user_namespace *ns,
+>+				     const struct uid_gid_map *map, u32 id)
+>+{
+>+	if (ns == &init_user_ns)
+>+		return id;
+>+	return map_id_down(map, id);
+>+}
+>+
+>+static inline u32 userns_map_id_up(const struct user_namespace *ns,
+>+				   const struct uid_gid_map *map, u32 id)
+>+{
+>+	if (ns == &init_user_ns)
+>+		return id;
+>+	return map_id_up(map, id);
+>+}
+>+
 
+Thumbs up for the code tho.
+
+> /**
+>  *	make_kuid - Map a user-namespace uid pair into a kuid.
+>  *	@ns:  User namespace that the uid is in
+>@@ -423,7 +448,7 @@ u32 map_id_up(const struct uid_gid_map *map, u32 id)
+> kuid_t make_kuid(struct user_namespace *ns, uid_t uid)
+> {
+> 	/* Map the uid to a global kernel uid */
+>-	return KUIDT_INIT(map_id_down(&ns->uid_map, uid));
+>+	return KUIDT_INIT(userns_map_id_down(ns, &ns->uid_map, uid));
+> }
+> EXPORT_SYMBOL(make_kuid);
+> 
+>@@ -442,7 +467,7 @@ EXPORT_SYMBOL(make_kuid);
+> uid_t from_kuid(struct user_namespace *targ, kuid_t kuid)
+> {
+> 	/* Map the uid from a global kernel uid */
+>-	return map_id_up(&targ->uid_map, __kuid_val(kuid));
+>+	return userns_map_id_up(targ, &targ->uid_map, __kuid_val(kuid));
+> }
+> EXPORT_SYMBOL(from_kuid);
+> 
+>@@ -491,7 +516,7 @@ EXPORT_SYMBOL(from_kuid_munged);
+> kgid_t make_kgid(struct user_namespace *ns, gid_t gid)
+> {
+> 	/* Map the gid to a global kernel gid */
+>-	return KGIDT_INIT(map_id_down(&ns->gid_map, gid));
+>+	return KGIDT_INIT(userns_map_id_down(ns, &ns->gid_map, gid));
+> }
+> EXPORT_SYMBOL(make_kgid);
+> 
+>@@ -510,7 +535,7 @@ EXPORT_SYMBOL(make_kgid);
+> gid_t from_kgid(struct user_namespace *targ, kgid_t kgid)
+> {
+> 	/* Map the gid from a global kernel gid */
+>-	return map_id_up(&targ->gid_map, __kgid_val(kgid));
+>+	return userns_map_id_up(targ, &targ->gid_map, __kgid_val(kgid));
+> }
+> EXPORT_SYMBOL(from_kgid);
+> 
+>@@ -558,7 +583,7 @@ EXPORT_SYMBOL(from_kgid_munged);
+> kprojid_t make_kprojid(struct user_namespace *ns, projid_t projid)
+> {
+> 	/* Map the uid to a global kernel uid */
+>-	return KPROJIDT_INIT(map_id_down(&ns->projid_map, projid));
+>+	return KPROJIDT_INIT(userns_map_id_down(ns, &ns->projid_map, projid));
+> }
+> EXPORT_SYMBOL(make_kprojid);
+> 
+>@@ -577,7 +602,8 @@ EXPORT_SYMBOL(make_kprojid);
+> projid_t from_kprojid(struct user_namespace *targ, kprojid_t kprojid)
+> {
+> 	/* Map the uid from a global kernel uid */
+>-	return map_id_up(&targ->projid_map, __kprojid_val(kprojid));
+>+	return userns_map_id_up(targ, &targ->projid_map,
+>+				__kprojid_val(kprojid));
+> }
+> EXPORT_SYMBOL(from_kprojid);
+> 
+>
+
+--- Thanks!
