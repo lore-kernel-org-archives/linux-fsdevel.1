@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364547;
-	b=FV86n8tzKj7owrp9UZe19ZA+UUPUVslK0WBCJ3ay09anAvDjLoER/LiG3B3kaZi2QEEd
-	 tncCv53gSQfSxAVo1dxuhT0YH0HIGI9qQJF8rbEdVTcgDiIpmdLQ2ApEtI49B+baFFOu9
-	 qfUU29Z1P1AEcBXnaWE4QXza/uDGgw3LgCloYft72QGRmAndqRSMx+XFunzBgOpW/FYHn
-	 WrhTNwo+vLrS0WDokEjUTGtL+OWqc+grQp6DVNa43Ggeq9TPn6Izf9zb9fcSOD6+UhXnv
-	 bncvSGKCtdlTEgoADYfNrUJk43iybtLpRVRrFG43/pQ9GiJ4M1+UybyaXWbMsYXVrAg==
+	t=1796364700;
+	b=jT211ro8FvpNcJhfQtExRarvelBQqyMHviyXWIviOReiqWRjsrowxjV47DfL9nX9POCg
+	 h5vnf1pa9mF785jNRrgA80cMftXBJMwURx9FFYIYt1u6l+7gmlwPxVLUtrMmKVcMRtHQN
+	 2SvIedjnrn++Fb5QkbDR5Eq439aUnKdeSY3wsl/JpjSwXlRjHxfwfLqVwRHjL35V1xUvR
+	 IAaX8N3IXxUhB3zqR44nwLo21Lu4vW3WGgLC8bzh3F/gXPukmJpwsbF9dZ537UWGUxVr+
+	 gfi2JxTxkzwO7tldx/D7A/lq3R7jwilYWmKXsiWS2RxKDE7dZBJuM232TJ8SJDM1/Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364700;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
 	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
 	 To:X-Mailer;
-	bh=IaOzCnKCkzv3IMjGZye/03ZRfdKziSQwqPI4hTHuG5o=;
-	b=RjiwsDDwirhZAM5OFL5VrzNw97gYsPFwnT8+guGsu8UZiZ/oAEASL9MqLPxx0Z9jzA/R
-	 cZPm2Tiy6WOz1MNgppCI0KSCrS4LQTpX1yWRkyNXX0sOCY6Lre6O216wO92po3usZSNKm
-	 qLsEWn7s82f+ehPgKv9xMrxheq1PbeJ6/hAtlTS9vHsb464rg89IlH7ZydEYDJ5677Mi3
-	 F60EKcRu1kxxl0sBXHQDYdCwEsZNUC22Dsd3em3D8eoTMPZi9FAIZ6zqbprWKYSxhMPfi
-	 mO3Rrm/LKOtwfdJKFAjaLyY5vX3hPp7Qg2Pt7cDxmmztlU2tqRr5G3OHFPgCxiv6XhQ==
+	bh=4kOCzKdWukWq/0RiPrWDMDsLbNgdDUcMmzxmfV/qzak=;
+	b=wmNULe239QU82RSbCi6Jebvu5/Le9tMuFP56bgzGuFPD2tyC+KWoJIf7Y2xSKQRXDlGB
+	 VWKU/QosYm8vgPdPfjD8sTEfxXhG5eM0niM6mitNStz8v3RdIsNJGbn8nL5fCzNWd6v2H
+	 mRlWcc7Vi/xS/s7nOSlHfOAex7mdtOa9Qq3DW5tVQtsiu58JfBfS/3ioiSpAyODYISJnd
+	 C3KWKejm+06vTDZW4dSD1hDj4+oasinLCr4i45YLPqekk3B6mLKvLTwHoYllQfW+XZ5jJ
+	 DOnRw7wjr+53mHaoyaBcFJ3XZxpHErWg9Z22WMwXKbKxRh7zwyibgz6xccASRL5Fotw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WsGT0ouy;
-	arc=none smtp.remote-ip=91.218.175.218
-Received: from mta0.migadu.com (out-218.mta0.migadu.com [91.218.175.218])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eZA9LtKJ;
+	arc=none smtp.remote-ip=91.218.175.25
+Received: from mta0.migadu.com (out-25.mta0.migadu.com [91.218.175.25])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B99C606A332
-	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 06:09:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B99C606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0479606A32C
+	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 06:11:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0479606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WsGT0ouy
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eZA9LtKJ
 X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=HSS15Gom3XJ9Q9BwxFm9HJkkF6nlYEMC74kmeekzf2I=;
+DKIM-Signature: a=rsa-sha256; bh=4kOCzKdWukWq/0RiPrWDMDsLbNgdDUcMmzxmfV/qzak=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796364544; v=1; x=1796969344;
- b=WsGT0ouyBfRLZn0/nEhreKJjP/bVwBTTHnk3NNuFbghI/UZoj3JfBiFQ/NmLAJPv0IUmG7t2
- BKsDW1kWE2xKeA+rDnXR4RRaUsuhYHzE/1BO7+2/br3KPmsJrNRyx3XkcLZM5vcxoX0RJ86udWE
- Rq4IFvUUE9Rd3ZDgFVDDGFXg=
+ t=1796364698; v=1; x=1796969498;
+ b=eZA9LtKJoSNT4Ha80cHL1GmS9ETbpLCjQlqDLsEO8O9fNG9ECU2Oj+wYmAAWHTqqtjH8lsvt
+ lbaINFlPYpTcIcflE8iMKY6bhFeDJHKCWr883R4dKbCVi8JcSPORJyL+/6x3R+wpL8MNIJzCr+y
+ z7TqAHp36WOVU+P+XCZIhe98=
 X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 77fc720296ff5aa5;
-	Fri, 04 Dec 2026 06:09:03 +0000
-X-Mizu-Trace-ID: 77fc720296ff5aa5
+Received: by smtp.migadu.com with ESMTPS id 237dab307d616922;
+	Fri, 04 Dec 2026 06:11:36 +0000
+X-Mizu-Trace-ID: 237dab307d616922
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
 	charset=us-ascii
@@ -58,11 +58,11 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 05/35] mm/hugetlb: report reservations that we actually
- added from hugetlb_reserve_pages()
+Subject: Re: [PATCH v2 11/35] mm/hugetlb_cma: reset hugetlb_cma_size if the
+ arch doesn't support it
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-5-9bbeabb555d2@kernel.org>
-Date: Fri, 4 Dec 2026 14:08:36 +0800
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:11:10 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
  Oscar Salvador <osalvador@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>,
@@ -126,56 +126,57 @@ Cc: Muchun Song <muchun.song@linux.dev>,
  Johannes Weiner <hannes@cmpxchg.org>,
  Chris Mason <mason@kernel.org>,
  Jiaqi Yan <jiaqiyan@google.com>,
- Sashiko <sashiko-bot@kernel.org>,
- stable@vger.kernel.org
-Content-Transfer-Encoding: 7bit
-Message-Id: <A554CD6E-22FE-4938-BCEB-9634DE5B5A7B@linux.dev>
+ Sashiko <sashiko-bot@kernel.org>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <FF628144-DD72-4D37-9417-C1118D410BE0@linux.dev>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-5-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
 
 
-> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> wrote:
-> 
-> memfd_alloc_folio() uses hugetlb_reserve_pages() to reserve the index
-> of the folio it is about to allocate. If allocating the folio or adding
-> it to the page cache fails, it undoes that reservation, but only if
-> hugetlb_reserve_pages() reported that it actually performed the
-> reservation.
-> 
-> If the index was already reserved, for example through an mmap() of the
-> same file, memfd_alloc_folio() must not undo that reservation.
-> 
-> However, if hugetlb_reserve_pages() races with another reservation for
-> the same index, region_add_limited() can reserve fewer pages than
-> region_chg() counted. hugetlb_reserve_pages() will then hand back the
-> surplus charges, but still report the number of pages that region_chg()
-> counted.
-> 
-> Consequently, after racing with hugetlbfs_file_mmap() reserving the same
-> index, memfd_alloc_folio() will undo the reservation of the mmap() caller
-> on error, and a later fault at that index can fail with SIGBUS.
-> 
-> Reproduced by artificially delaying hugetlb_reserve_pages() after
-> region_chg() during IOMMU_IOAS_MAP_FILE of a hugetlb memfd, while another
-> process mmap()s the memfd, and failing the page cache insertion with
-> fault injection. Once all unreserved huge pages are in use, the mmap()
-> caller gets SIGBUS on fault.
-> 
-> Let's fix it by only reporting the reservations that we actually added.
-> Other callers are not affected, as they only care about error vs.
-> success, not the actual number of reserved pages.
-> 
-> This has low urgency, as it requires an allocation failure after racing
-> with an mmap() of the same file.
-> 
-> Fixes: 717cf9357325 ("mm/memfd: reserve hugetlb folios before allocation")
+> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> =
+wrote:
+>=20
+> With hugetlb_cma=3D, hugetlb_cma_reserve() reserves CMA areas for =
+gigantic
+> huge pages. If it ends up not reserving anything, it sets
+> hugetlb_cma_size to 0, as it is the signal to the rest of hugetlb that
+> the hugetlb CMA area exists.
+>=20
+> However, if the architecture does not support hugetlb CMA,
+> hugetlb_cma_reserve() only warns and returns, but leaves
+> hugetlb_cma_size as set by the command line.
+>=20
+> Consequently, we skip the boot-time allocation of gigantic huge pages,
+> which matters on architectures where gigantic huge pages are allocated =
+at
+> boot, like powerpc with the hash MMU in an LPAR, where the firmware
+> provides 16G pages. Further, we disable demotion of small huge pages =
+and
+> don't clear hugetlb_cma_only, so gigantic huge pages cannot be =
+allocated
+> at all.
+>=20
+> This only affects architectures with gigantic huge pages but without
+> hugetlb CMA support, such as sparc64, sh, or powerpc with the hash MMU =
+in
+> an LPAR.
+>=20
+> The fix is trivial, so let's just reset hugetlb_cma_size like we do on
+> the other paths that don't reserve anything.
+>=20
+> This has low urgency, as it requires passing hugetlb_cma=3D on one of =
+these
+> architectures. No need to CC stable.
+>=20
+> Fixes: dbda8feadfa4 ("mm/hugetlb: avoid hardcoding while checking if =
+cma is enabled")
 > Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
 Thanks.
+
