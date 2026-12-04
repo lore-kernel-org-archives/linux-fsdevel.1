@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796363625;
-	b=2mbdpGeS3FkJ6ugZwnNGQ2vCKn76iZFTDIj+H/HzvtxrldrrYYrKhtbhY/XfRGFZtEv1
-	 1h79ijlN4P4wLRfpc9etN+eJDu9eIpmlr8T0oxHAaqTSZhXQlGDIcqYO9WqtFidnVTPgv
-	 WfuPqXglMBv++ki/+pMupCQuPPLdObcHgRnkOH1SHfRCPKrjvBdYyut3007Jr4P/+8SOT
-	 es0ymAuCFm/Cl1In9AGXlEOahj2v0IzJ4KagseaiR8oiJX+vHaBcHfZ6V6snUAXrOeZSS
-	 mcg1m7nnXRrW5DX98/I2rjHpTZTAaozv66l0NclL7foDCVH9M8cDzks5vOWWqZJY+hg==
+	t=1796364476;
+	b=PYBHS7cxTST6FGhvYl3vO96G6KfP2Ihe2uvBsg5bGQjMBeLqQQYljmQk2n5UIuuf+rqf
+	 PyYF+SwJqP0pB9we2uur7kHBPAy91dv9QwIpeTQ0+f1fyil2tvM/UaCoBGF6rXmHQWA8n
+	 FXi8upevptg1SwmalpqdqjaxppDG4kkgGrJQfUI0BiyaS2bneuRm5O02PcNI7OvGhM8eg
+	 poOHyegT58OpfwAKvFRPVrSmLA3z3jP3bEwYgAIC8gKLGImrzc339nGDhk6bHG1x51MW/
+	 1JEAJX7tjUbtVSgZIolzN5amrGQxt+ERYkoO65GygOcOeIv3VKLlPDVohAUWXhEXemw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796363625;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Yfw14PcBJeoRrwyRq5OAbn0ne6iirK9mNMLCfJzZ7ZM=;
-	b=rDQCQOdGMl+VUqm8Yc45jI/L+kfhs6SLQbni9uzDOrgxr5bcKbJXxPJWV3SI8sg369jI
-	 sQ8br0hEXNZ9uSvQ9HHEjKnpb39EETomGSY81rHSkIsYteLx98xvPqJI5RPexjhrDChme
-	 mHiZu8T/J5q4OhZ+pqFoWRGHtOoIY2xGFPCza+QERYc7zMPOUDme2RQukWhLnyacEbqkE
-	 95rg5eaEUMZG9uI+XEWqsAkQBMLNOVmylWbp+YHyLfh73kqzOlgqaVDfkJi3mC3qWjEV1
-	 YPJFe1YeJQ4kdMplug4fEOs1vHfywbhr9DC2Yp9TH6FVKpvgoFBH2qicy62d+brYnkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364476;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=oj7ttRfr76Nva7TAkaGYKcQ1y2/49N5c7qpVNFIACOE=;
+	b=utPdrYhg2owZdQTuTDXEBPjjID+uYeSiDdWywbZ+97CdA9+XHnO8CPjtPiQV4YZyerb6
+	 vynTrJEwTtVtZQenZNP8uagG8BiS2JIsyUNRZMOuC6UoV6tkSAPvaxdoZoHnSy7u8pt/O
+	 t9nsw3LJZeYMzXv0KVGsHCRscOCUG1B/jbcyyQt5FEZN2ItFTUPmd3XRB+9SnaLnACLqz
+	 Nska8/foQzu6TOrhSwvGUyr/f7jM99pD5WBF6kB2sITsVnlxD76faLjTYsfS20plob3PI
+	 V6ijPkg6i9zIy4rNHFWwcdnUTH5eizRW6NbUCNadL2AJ7M/r0QBeO5K3pYnUYC1ZVng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhjVtVKy;
-	arc=none smtp.remote-ip=74.125.229.9
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gRkDn+eh;
+	arc=none smtp.remote-ip=95.215.58.129
+Received: from mta1.migadu.com (out-129.mta1.migadu.com [95.215.58.129])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0460606A322
-	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 05:53:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0460606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9202C606A32D
+	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 06:07:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9202C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhjVtVKy
-Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-38754910f39so69588eec.1
-        for <linux-fsdevel@vger.kernel.org>; Thu, 03 Dec 2026 21:53:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796363624; x=1796968424; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Yfw14PcBJeoRrwyRq5OAbn0ne6iirK9mNMLCfJzZ7ZM=;
-        b=NhjVtVKyvM9LpJtk9gRn39Ldy3Qn4XzI2gtavgpq1Ek5CtA3mvNQIJXyPeT9jlo8Ex
-         J9lBRishLOlNW4TJuEtO8rAtOu6/w0SjK4uRiXKiY2T7LvD0DUwsjI745n4n6rG1QFex
-         7gLlUSX4XVNOLp+XrqsAkuP2nHdyl88ZoiWWCinVpNk8MQIo86n33dtAD89eMO18q/32
-         bxvMkUstkBdFe+13du3v76eiQgeT4Fhj17XIjuYCn4dJcv8LBuVZldlq3/hQuhmVOGrN
-         4csD9UmQ6COGmjv6a3h+gKhIueviMMGVW7SHXdVrEv6OEA9XCd6nlDywf1tEoIl1WBC/
-         Jy+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796363624; x=1796968424;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Yfw14PcBJeoRrwyRq5OAbn0ne6iirK9mNMLCfJzZ7ZM=;
-        b=1RV9mazZKnSLNoYSVX3wuVdSiuvA3w75viokgml2iGnyT+kABparGmejcNaH9fXH2j
-         JCQ10jIV7DGkxFLzGmPZs8ZmXTfltJNrwkWYQ8Y1XAYBEK7CNe+RHW/QUMoHNv/0ewWi
-         2Q9PnqLnDsOzILSesJ7Tcc1RaM80TFFCe87nmVOT3JoXJ8bAi4K8AVu7PeidQQlN7Q3h
-         yccwyyl6QkOFmot6qs+T4B7qoH/bUjrjc8eDztdg+YK9SYbmjoehsrRJqlSzhzWsx/3R
-         1HyYR0zqsh0BhFPtqTuH+UeQBz9Fm7Lj/rJtg51+B7Ghk9asvau1rcBFUl3xK39zqaaH
-         dEqg==
-X-Forwarded-Encrypted: i=1; AL+hErHWmzai8TBMeaYco8wVsKgc661C4fn59CVmvEwdJEY3FxjV5N7LFaFku/LRzs0Gq4YJG2RKtY1XObH16l5T@vger.kernel.org
-X-Gm-Message-State: APuU4Z9HI+TcAtQ3YrNP24bFHNNpgTXkyqZuWhRD8i6bCHy5v1t0QCQU
-	I4RT/ytHdJOGFB0ivK8ZtCGtE3q5YYopbCNchgS7BKGC1eswyOukkLtujpj7CHKMfy8=
-X-Gm-Gg: AZFdTZfx9Q3RQlsE/9Ecc7FdQa4/9Zf1hurHLri0S9NL0/aY8QzoJeEPPeAsKwJJ9hP
-	WekcvDJB5wGM0ZWBvJP9Ckp/ldw7H44x4k97FF1uwntpLLTRJtSXAYBeXQOt1VJYWa42OEzMOZW
-	5ma/4cKBBwGfFC9a3hPmthjf1gEl1beunYA4fnKKXENBT9Li6HykOyFRa7qT+4jAklDrjgQDMoH
-	DN6662i+AyA1ggcT4qF4F4dGjTgMkKXWuWiWUsDDlc5rItdeiGz3HT94KcRUNNNwHMVEyilSEQg
-	B5rnZl4KjQakM8pf4ezL5VERfnr4VPoFpebVVVJ55ucR9g4ej6HbxIyDPJuDkts/zpnuvApy1eW
-	QREXMsJ3xndy45egWqHTpc9H815mptmBBATRdzrZY4ZqrSfmuGycnJY/zT6i9SEaVr6xVHVFcZ/
-	Yv/mbd2H97QqDLMFtcJ9sVUSXxnQT6cZsPl6gemhdpK1BsoJSW9lsxK19f40yNEczqAeN960HZL
-	qGVzFEYSf/l5Al3ycbG3x1mAofHt3sjpjXw1cffw+rWkXGaz/N4niD02VZjmevZjoIduSV2T38X
-	s6SGl96yNelUmHTsXA/Hm9XYvaJQT1p/god42GTh0AxM2R/9VuAt4jYR
-X-Received: by 2002:a05:7022:d45:b0:1b5:8967:b255 with SMTP id a92af1059eb24-1b5d711252fmr1263804c88.28.1796363623854;
-        Thu, 03 Dec 2026 21:53:43 -0800 (PST)
-Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d643dbd2sm4206206c88.6.2026.12.03.21.53.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 21:53:43 -0800 (PST)
-From: Jiayi Zhang <zhangjiayi1014@gmail.com>
-To: Jan Kara <jack@suse.cz>,
-	Amir Goldstein <amir73il@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Miklos Szeredi <mszeredi@redhat.com>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+f968afcac117a84b7f14@syzkaller.appspotmail.com,
-	syzkaller-bugs@googlegroups.com
-Subject: [PATCH v2] fsnotify: use rcu_access_pointer() to test the mark connector pointers
-Date: Fri,  4 Dec 2026 05:53:35 +0000
-Message-ID: <20261204055335.1900438-1-zhangjiayi1014@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gRkDn+eh
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=oj7ttRfr76Nva7TAkaGYKcQ1y2/49N5c7qpVNFIACOE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796364473; v=1; x=1796969273;
+ b=gRkDn+ehic6C+/MGaIdga1iFdRJfxzAiBoJLzBtaCk8N5u1qq7Rlxh+GjHqKHmnli6E0Slh1
+ k6BRyIrXIxQxZed9CwjHhmUZLEQxv73tWnv0KfuQhHgMfVaha4v9SCOofaHtSCHDFFjCKVAnO8r
+ foW8V4Unj/xteCmDlizIEeGk=
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 344330138389be0e;
+	Fri, 04 Dec 2026 06:07:52 +0000
+X-Mizu-Trace-ID: 344330138389be0e
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -99,176 +57,133 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 03/35] mm/hugetlb: restore the reservation when racing
+ with another reservation
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-3-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:07:28 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>,
+ Mina Almasry <almasrymina@google.com>,
+ Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>,
+ Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>,
+ James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>,
+ Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>,
+ Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ linux-mm@kvack.org,
+ linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>,
+ Jiaqi Yan <jiaqiyan@google.com>,
+ Sashiko <sashiko-bot@kernel.org>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <0A765535-0FF3-4E75-9DBB-A2F5EF95D586@linux.dev>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-3-9bbeabb555d2@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-fsnotify() skips objects without marks by testing sb_marks,
-mnt_fsnotify_marks, i_fsnotify_marks and n_fsnotify_marks for NULL
-before it takes SRCU, and fsnotify_mnt() and mnt_notify_add() do the
-same for n_fsnotify_marks. These are __rcu pointers that
-fsnotify_detach_connector_from_object() clears with
-rcu_assign_pointer() when the last mark goes away, but the tests read
-them with plain loads. KCSAN reports (found by syzbot):
 
-  BUG: KCSAN: data-race in fsnotify / fsnotify_detach_connector_from_object
 
-  write (marked) to 0xffff88810024bbb8 of 8 bytes by task 4110 on cpu 1:
-   fsnotify_detach_connector_from_object+0x319/0x370 fs/notify/mark.c:423
-   fsnotify_put_mark+0x1d8/0x590 fs/notify/mark.c:476
-   __do_sys_inotify_rm_watch fs/notify/inotify/inotify_user.c:796 [inline]
-   ...
+> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> =
+wrote:
+>=20
+> When we fault in a folio in a shared hugetlb mapping at an index that =
+is
+> not reserved yet, alloc_hugetlb_folio() can race with
+> hugetlb_reserve_pages() reserving that index, for example, because
+> another process mmap()s the same file without MAP_NORESERVE.
+>=20
+> vma_commit_reservation() will then find the racing reservation in the
+> reserve map after allocating the folio, and we consume that =
+reservation
+> instead: we return our subpool charge, drop a global reservation and
+> uncharge the cgroup reservation of the folio. However, we don't set
+> HPG_restore_reserve on the folio.
+>=20
+> If we then hit an error before the folio gets added to the page cache,
+> restore_reserve_on_error() assumes that alloc_hugetlb_folio() =
+performed
+> the reservation in the reserve map and removes it, and =
+free_huge_folio()
+> doesn't restore the global reservation. The reservation of the racing
+> mmap() is then gone, and a later fault at that index can fail with
+> SIGBUS.
+>=20
+> Reproduced by artificially delaying alloc_hugetlb_folio() right before
+> vma_commit_reservation() during a failing UFFDIO_COPY, while another
+> process mmap()s the same file: once all unreserved huge pages are in
+> use, that process gets SIGBUS when touching its page.
+>=20
+> Let's fix it by setting HPG_restore_reserve, so the error path keeps =
+the
+> reservation in the reserve map and free_huge_folio() restores the =
+global
+> reservation. On success, adding the folio to the page cache clears the
+> flag.
+>=20
+> This has low urgency, as it requires an error after racing with =
+another
+> mapping reserving the same index.
+>=20
+> Fixes: 33039678c8da ("mm/hugetlb: handle races in alloc_huge_page and =
+hugetlb_reserve_pages")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-  read to 0xffff88810024bbb8 of 8 bytes by task 11515 on cpu 0:
-   fsnotify+0x339/0x18b0 fs/notify/fsnotify.c:542
-   __fsnotify_parent+0x2f8/0x3a0 fs/notify/fsnotify.c:241
-   fsnotify_parent include/linux/fsnotify.h:96 [inline]
-   ...
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-The race has no functional effect: the tests only compare the pointers
-with NULL to skip the SRCU section, and a stale value only means one
-event is or is not delivered to a mark that is being added or removed
-at that moment. The plain loads still let the compiler tear or reload
-them, and KCSAN reports them.
-
-Use rcu_access_pointer(), the accessor for testing an __rcu pointer
-without dereferencing it, for these tests. struct
-fsnotify_mark_connector is an incomplete type in most users of
-fs/mount.h, and rcu_access_pointer() expands to typeof(*p), which
-GCC 8 rejects for an incomplete type. So keep mnt_notify_add() as a
-thin inline wrapper there and move the test of the marks into
-__mnt_notify_add() in fs/namespace.c.
-
-Fixes: 08991e83b728 ("fsnotify: Free fsnotify_mark_connector when there is no mark attached")
-Link: https://syzkaller.appspot.com/bug?extid=f968afcac117a84b7f14
-Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
----
-v2:
-- Move the test of the marks out of mnt_notify_add() in fs/mount.h into
-  __mnt_notify_add() in fs/namespace.c, as Jan suggested, so fs/mount.h
-  needs no fsnotify internals. v1 failed to build with GCC 8 in every
-  file that includes fs/mount.h without the definition of the connector
-  (reported by the kernel test robot:
-  https://lore.kernel.org/oe-kbuild-all/20261203083353.XuNYnFsf-lkp@intel.com/).
-- Replace Reported-by:/Closes: with Link:. The syzbot title also covers
-  the i_fsnotify_mask stores in fsnotify_detach_connector_from_object()
-  (see below), which this patch does not change, so it should not close
-  the syzbot bug.
-v1:https://lore.kernel.org/all/20261202181338.4162502-1-zhangjiayi1014@gmail.com/
-
-Build test of v2: x86_64 defconfig with AUTOFS_FS, FANOTIFY and
-AUDITSYSCALL, GCC 8.5.0, make W=1 fs/ kernel/auditsc.o: no errors and
-no warnings in the changed files. With v1 the same build fails in 19
-files (fs/autofs/*, fs/stat.c, fs/pidfs.c, ...) with the error the
-robot reported.
-
-The syzbot report is in syzbot's moderation queue and was not sent to
-the lists; the Link: shows it. kernel/auditsc.c has the same
-plain test of i_fsnotify_marks in two places; that change is sent to
-the audit maintainers separately and is unchanged (auditsc.c includes
-linux/fsnotify_backend.h).
-
-This conflicts with patch 5 of Amir's series "Partition the fanotify
-watchers by type" (v3), which moves the n_fsnotify_marks test out of
-fsnotify() into fsnotify_mnt(). If that series goes in first, I will
-rebase on top of it.
-
-syzbot has no reproducer. v1 was tested in QEMU (2 CPUs, the syzbot
-config, kernel 8d7fe9885c62) with a test program in which threads
-open() and close() one file while other threads add and remove an
-inotify watch on it, with KCSAN switched on at run time and a report
-filter for the functions on both sides. Without the patch all 5
-instances reported a race under this title within about 90 seconds,
-4 of them this pair (fsnotify.c:542 against mark.c:423). The same
-title also covers the i_fsnotify_mask stores in
-fsnotify_detach_connector_from_object(), which this patch does not
-change; with this patch alone the instances stopped at that pair
-after 98 to 159 seconds. The runtime test was not
-repeated for v2: the change is in mnt_notify_add(), which the test
-program does not call.
-
-AI tools assisted with the analysis, the code and the changelog.
-
- fs/mount.h           |    9 +++------
- fs/namespace.c       |   10 ++++++++++
- fs/notify/fsnotify.c |   12 ++++++------
- 3 files changed, 19 insertions(+), 12 deletions(-)
-
-diff --git a/fs/mount.h b/fs/mount.h
-index 4d23cad..5259a4b 100644
---- a/fs/mount.h
-+++ b/fs/mount.h
-@@ -238,17 +238,14 @@ static inline struct mnt_namespace *to_mnt_ns(struct ns_common *ns)
- }
- 
- #ifdef CONFIG_FSNOTIFY
-+void __mnt_notify_add(struct mount *m);
-+
- static inline void mnt_notify_add(struct mount *m)
- {
- 	/* queued already under this namespace_sem hold */
- 	if (!list_empty(&m->to_notify))
- 		return;
--	/* Optimize the case where there are no watches */
--	if ((m->mnt_ns && m->mnt_ns->n_fsnotify_marks) ||
--	    (m->prev_ns && m->prev_ns->n_fsnotify_marks))
--		list_add_tail(&m->to_notify, &notify_list);
--	else
--		m->prev_ns = m->mnt_ns;
-+	__mnt_notify_add(m);
- }
- #else
- static inline void mnt_notify_add(struct mount *m)
-diff --git a/fs/namespace.c b/fs/namespace.c
-index aecd05a..f01d9d8 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -1716,6 +1716,16 @@ int may_umount(struct vfsmount *mnt)
- EXPORT_SYMBOL(may_umount);
- 
- #ifdef CONFIG_FSNOTIFY
-+void __mnt_notify_add(struct mount *m)
-+{
-+	/* Optimize the case where there are no watches */
-+	if ((m->mnt_ns && rcu_access_pointer(m->mnt_ns->n_fsnotify_marks)) ||
-+	    (m->prev_ns && rcu_access_pointer(m->prev_ns->n_fsnotify_marks)))
-+		list_add_tail(&m->to_notify, &notify_list);
-+	else
-+		m->prev_ns = m->mnt_ns;
-+}
-+
- static void mnt_notify(struct mount *p)
- {
- 	if (!p->prev_ns && p->mnt_ns) {
-diff --git a/fs/notify/fsnotify.c b/fs/notify/fsnotify.c
-index 8657bb9..a496220 100644
---- a/fs/notify/fsnotify.c
-+++ b/fs/notify/fsnotify.c
-@@ -537,11 +537,11 @@ int fsnotify(__u32 mask, const void *data, int data_type, struct inode *dir,
- 	 * SRCU because we have no references to any objects and do not
- 	 * need SRCU to keep them "alive".
- 	 */
--	if ((!sbinfo || !sbinfo->sb_marks) &&
--	    (!mnt || !mnt->mnt_fsnotify_marks) &&
--	    (!inode || !inode->i_fsnotify_marks) &&
--	    (!inode2 || !inode2->i_fsnotify_marks) &&
--	    (!mnt_data || !mnt_data->ns->n_fsnotify_marks))
-+	if ((!sbinfo || !rcu_access_pointer(sbinfo->sb_marks)) &&
-+	    (!mnt || !rcu_access_pointer(mnt->mnt_fsnotify_marks)) &&
-+	    (!inode || !rcu_access_pointer(inode->i_fsnotify_marks)) &&
-+	    (!inode2 || !rcu_access_pointer(inode2->i_fsnotify_marks)) &&
-+	    (!mnt_data || !rcu_access_pointer(mnt_data->ns->n_fsnotify_marks)))
- 		return 0;
- 
- 	if (sb)
-@@ -710,7 +710,7 @@ void fsnotify_mnt(__u32 mask, struct mnt_namespace *ns, struct vfsmount *mnt)
- 	 * This is an optimization as well as making sure fsnotify_init() has
- 	 * been called.
- 	 */
--	if (!ns->n_fsnotify_marks)
-+	if (!rcu_access_pointer(ns->n_fsnotify_marks))
- 		return;
- 
- 	fsnotify(mask, &data, FSNOTIFY_EVENT_MNT, NULL, NULL, NULL, 0);
--- 
-2.53.0
-
+Thanks.=
