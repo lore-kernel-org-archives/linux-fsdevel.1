@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.127
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365998;
-	b=i3To5WLkcwbE+4OQfS5S2LPamOypXpeuYUvmZ4r3GrKJ3BvdAZwJuORbm0nPztYWTBWj
-	 vi2lyfL5QtZRVtR1Lb0leTV1FJabHI0wKzDxVfbvLTLMJhlsfgzSd/FsnBZkH2DeIawBG
-	 1DNmcuUgfl3HiBeQ3+shZM/4JHlWiFUVubXMRbF9uSYF3aSb6WPV63xwT3v8BCfMU7qX6
-	 gnmJu/AIPl4Z7xWfbURIuNwDK60n8xaju5BlO3BlRcnhTEHR/Z8e4JRpq6A2Rpnv5AkZz
-	 HIenIAckHU50EYlfMaRHFVgrZLJ+ljD30JGkIVb7l/7Smbzw/R4SLVU3jXd5Ez4lYGQ==
+	t=1796366062;
+	b=zeWG8d+u0snTzoBIKrlRgkJNo0aIgYj8rcbnsVIL14PgxgMKIBP58GRuI82JxtcDdOJ/
+	 UOXByO0RSSSlirNU+BsuTMZWjFc7Msn01Mr8ADThbR87cUPdMtkfFw8fSp+xyCFDPk9FY
+	 2oMnExCNu54fwNG8R9i2XcDCKYvIoz35iV+4Apka7GuPpCx0jhBklzc4+EVzkxtGWEAby
+	 cPXy2ONhZLLzWP28gWaaz3Ak//poRe8QYybvYGYtC8dRFasH1hrIqctJLfkVbrd5owESh
+	 ZiqJBo6ZKqKnUrBpbVHYFY5I8vXqPdeKeg7M0a9CJPTNUuUCLW/pQtm6MdN6EK4sLRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366062;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
 	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
 	 To:X-Mailer;
-	bh=Qf8sVPsekorg3dcPfDDAm34p8cXmMEFKeqLxHBb3Trw=;
-	b=RHw60lB+4IrOLT8GR2R0/q69obpg4gYZPcFpLTw6oh3TMrAedXmk3IYxpjoIAwKGEbNn
-	 ZyDs1+CaLSPqKxhLEbx8mtNMuCrw3cZoFpJ7EFnyjgE+s+ORoJDhvVfQd7Iq6ht2sJHvn
-	 LG+fsNIvzvJPoYVIpTVLQKu5xE4dKdD/e52h3nYK+2KpUaFS7e5zBDPl9zV2s8B15RPWy
-	 f1fH4e9pA/1rZbCMHlhjRM+g9kBrlnui40VZNhBNf34FzQLoGSbPnSL3iZTjZetjff1R8
-	 ZieCNZXHdN0SiGX/cHbkrKyQJPfq4t3rOmDKn2qLn+Z74mSXyTQlxK6kitOMzpRitAw==
+	bh=Y2V8F4yZM9cOObkxHAYYb1/fAEySSRJMdsSGpvOYnf8=;
+	b=HF8hYUwgPxr/3YqSfBjMLuREUNtjK5vllq+UTSPfze6VcwWbp3m69MlxLcHGBus3N6ce
+	 0HMoW109iIV5r/y9bJX6motNOb3xp87OJHlPL0Z7Zpl4vmpSOETQQszx03Cu0SLSxeQAI
+	 e5lERZ9/eMyGnAH39B+sC39GEBrPnymQprv2uaur8zBSXm6utBrMYnGtKNMNoAlai7sRT
+	 VjXiHKc/1Gyb/SFhWDjQ7AJxQwZevFNMir8EOQ5h2No1nLD/lnrfuhxlUcCNE1JRayMs8
+	 PW9o/OYSkkd2EmoiaU7w5hn/EMLbUfnp42/tUB2l7i2wIjNrN+GwGEk/H/cidX2UpDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rP1Z0pqG;
-	arc=none smtp.remote-ip=91.218.175.127
-Received: from mta0.migadu.com (out-127.mta0.migadu.com [91.218.175.127])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fN4um51x;
+	arc=none smtp.remote-ip=95.215.58.69
+Received: from mta1.migadu.com (out-69.mta1.migadu.com [95.215.58.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5013606A682
-	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 06:33:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5013606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B08606A32C
+	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 06:34:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80B08606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rP1Z0pqG
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fN4um51x
 X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Qf8sVPsekorg3dcPfDDAm34p8cXmMEFKeqLxHBb3Trw=;
+DKIM-Signature: a=rsa-sha256; bh=q/5g6ADhJ23vi6PH0CkgMxsdJO9jvFTcRhuaATsp8iY=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796365995; v=1; x=1796970795;
- b=rP1Z0pqGLxGOc4iHR1bIEj/rycc/MkfoR2OQOLtEJ+6EFK/dK8+J0KHzWhBRDFQnzCCe627c
- wgmYgWH6UbqOxnjYgD43T+UxcmwxX0Ccsgd9xQ4x80TVYoghOStf+tNIlIJ780nlrfFn6copLFb
- p/mlHDE0g3hsPkS2+3a7g+v8=
+ t=1796366059; v=1; x=1796970859;
+ b=fN4um51xT1qrTclJBE0dmjfSe+Gj6IcnD4srfFSL4hu9LvIrBD65fUqCzttsxq2c/oiGFx6F
+ ERwZvlmJEHQHf8M+nOYJPIQyBZoDEP+2iU73ig12V6EFzX/lAR8oAvO6+SmOBcvq4OnXIq2H8aA
+ 9I51DzHuWl2I/stxB7QZ1NGM=
 X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 71b091847c13dae9;
-	Fri, 04 Dec 2026 06:33:12 +0000
-X-Mizu-Trace-ID: 71b091847c13dae9
+Received: by smtp.migadu.com with ESMTPS id 581ab79c9f1e78e3;
+	Fri, 04 Dec 2026 06:34:19 +0000
+X-Mizu-Trace-ID: 581ab79c9f1e78e3
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
 	charset=us-ascii
@@ -58,11 +58,10 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 32/35] mm/hugetlb: stop accounting HugetlbPages once
- PMD tables were shared
+Subject: Re: [PATCH v2 34/35] mm/hugetlb_cgroup: charge faults to mm->owner
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-32-9bbeabb555d2@kernel.org>
-Date: Fri, 4 Dec 2026 14:32:48 +0800
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-34-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:33:45 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
  Oscar Salvador <osalvador@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>,
@@ -127,9 +126,9 @@ Cc: Muchun Song <muchun.song@linux.dev>,
  Chris Mason <mason@kernel.org>,
  Jiaqi Yan <jiaqiyan@google.com>
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <77794FB4-129D-4080-8E19-40558AA0A9DB@linux.dev>
+Message-Id: <37685587-2A0E-426C-9A26-713AA1C64FC5@linux.dev>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-32-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-34-9bbeabb555d2@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
@@ -138,29 +137,61 @@ X-Mailer: Apple Mail (2.3901.200.71.1.16)
 > On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> =
 wrote:
 >=20
-> Sharing hugetlb PMD tables can leave HugetlbPages in =
-/proc/<pid>/status
-> too low or too high, or make it underflow: when (un)mapping a folio in =
-a
-> shared PMD table, we only adjust mm->hugetlb_usage of the MM we =
-process,
-> not of the other sharers.
+> We can bypass hugetlb cgroup limits when a kernel thread faults in
+> hugetlb pages for a user process: __hugetlb_cgroup_charge_cgroup()
+> charges the hugetlb cgroup of current, and kernel threads usually live
+> in the root cgroup, which has no limit.
 >=20
-> Accounting this precisely is not worth it for a statistic, so let's =
-just
-> give up: once an MM shares a PMD table, set mm->hugetlb_usage of both
-> MMs to LONG_MIN / 2, and report negative values as 0. Later updates
-> cannot realistically make it positive again, as PMD table sharing is
-> 64-bit only.
+> For example, a KVM's async page fault repeats a fault of a vCPU that
+> just failed at the limit in a kworker, which then charges the root
+> cgroup:
 >=20
-> Document that HugetlbPages is 0 once a process shared hugetlb PMD page
-> tables.
+>    vCPU thread                     kworker
+>    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D                     =3D=3D=3D=3D=3D=
+=3D=3D
+>    __kvm_mmu_faultin_pfn()
+>      hva_to_pfn(), FOLL_NOWAIT
+>        hugetlb_alloc_folio()
+>          charge fails
+>        KVM_PFN_ERR_NEEDS_IO
+>      kvm_setup_async_pf()
+>                                    async_pf_execute()
+>                                      get_user_pages_remote()
+>                                        hugetlb_alloc_folio()
+>                                          charges the root
 >=20
-> This has low urgency, as it only affects a statistic. Let's not CC
-> stable.
+> Let's fix it by charging the hugetlb cgroup of mm->owner whenever we
+> allocate or reserve for an mm, like memcg does. If we don't allocate =
+for
+> a specific mm, we use current->mm, again like memcg. Unlike memcg, =
+which
+> falls back to the root cgroup, we fail the charge if the mm has no =
+owner
+> (anymore), as we would otherwise bypass the limits again. As mm->owner
+> depends on CONFIG_MEMCG, nothing changes without it.
 >=20
-> Fixes: 5d317b2b6536 ("mm: hugetlb: proc: add HugetlbPages field to =
-/proc/PID/status")
+> This changes the charged hugetlb cgroup in these scenarios:
+>=20
+> (1) Kernel threads that fault on a user mm, such as KVM async page
+>     faults, kvm_xen_set_evtchn() in the irqfd work item and
+>     iommu_sva_handle_mm(), now charge the cgroup of mm->owner instead
+>     of the root cgroup.
+> (2) vhost kthread workers, which join the cgroups of the task that
+>     created them, now charge the cgroup of mm->owner.
+> (3) With cgroup v1, threads of a process that are in different hugetlb
+>     cgroups now all charge the cgroup of mm->owner.
+> (4) Processes that fault on the mm of another process, such as a
+>     userfaultfd monitor (UFFDIO_COPY) or remote GUP through ptrace,
+>     /proc/pid/mem or process_vm_writev(), now charge the cgroup of the
+>     target's mm->owner instead of their own cgroup.
+>=20
+> ... which should just be the right thing to do.
+>=20
+> This has low urgency, as it only affects hugetlb cgroup limits. Let's
+> not CC stable, as this might not be particularly easy to backport.
+>=20
+> Fixes: 6d76dcf40405 ("hugetlb/cgroup: add charge/uncharge routines for =
+hugetlb cgroup")
 > Reported-by: Chris Mason <mason@kernel.org>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
