@@ -1,71 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.237
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.31.204.67
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796418668;
-	b=w2Rc4N3xWrb/Bxk0C/HRH6xWIQjLsq7aEcT/jL30MkamSdh5PfdntYkWfYHCeaYUUCVb
-	 IG0eHTlEVxN3CLSpxhNZ+extIcQVfzHhFCjKy+UPvV14B/cmU1p5koEDpL8b0M5AzuHvD
-	 WNoO3vaGmejMmdbl8rgMp+oAK2GszaVjGTnTYmZ8yRo+G35jvzRmw7ua83LOBD9QQrhR9
-	 hU0YFvU3BdvcT1oj1Y65TePoxx+/2eB9cHBTjFWT1nb2rokpRDBKh8O8GzR64T/wPxAAm
-	 3rJtwaRL6cj1HP56OlDQeHVeLn/339THPCyciCEtjW4HzH+VHI7SO2QGU0+kCwCkuQA==
+	t=1796420001;
+	b=AejA8lpGkgo5eUBeeX1O6j3OkQn7Qak46M23ZrxTVvFcCTbaN+VZl1HPAeCM8qb08+ea
+	 ul9IYZJgBiJTVviqreXZ0XSB3l7lgG030vvuhMoYGNOeA0jTdpmNWe28k3owKz3fAo3pA
+	 CaEFyZZGy7h77hpU9dLfezM0oh6z55yyatoPnu81xzf7mrZF+EO9xmYrDhzI/RwbcI02p
+	 aQCzmnD+XtRRTqL13aCcbYYEfXY4UnHJvbBYvIbJJvwCg7dIiCIQP3EIcdOIPyISTj9lK
+	 SeFwAg/vI5YLEI8J9aKIh9W1uKl6U76AG9PE0SVn+MXwOrDoz30oe7gTE04oY8xjKFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418668;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=z/9xlf+FuXYzyVwRSPA6XDWrN3BKi9hqOPEkwZqF2QA=;
-	b=XiDFf6e4+T5OwH444b0E6rzNDbR3/Cefrq5pmbCkBFYn7xV69rdESsTHhOSHu08OjuiS
-	 19sB8YsNYNoamdKmMokWUbSH9FpqW/pmgFOsFx3HWAmiiHardiqFoaI/a4jaqeKVCUjfH
-	 GRNVwRU/MzkZxPLc1W0Vj0CEJlvdflZap6ke/vZ0/XzzDRVdiIp8OJk7I9XcmwL0vgMDM
-	 obkATY0khinlRTCgayTKszqHkcuMIrxv10tUAqjOuMMGXu9KOpmI/0SeP01d4RL3KYagG
-	 XAq2+DEPIoNVdsvCUOvxbtLcMAEqQGCfkj1r1e2M+ASdREkuuBrSs14JG4+Uy1xcVTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420001;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Content-Language:To:Cc:From:Subject:Autocrypt:Content-Type:
+	 X-Rspamd-Queue-Id:X-Rspamd-Server:X-Rspamd-Action:X-Spamd-Result:
+	 X-Spam-Status:X-Spamd-Bar;
+	bh=esnI6aEIPW/v9KZ5gtXa98XiHZa9ykMGIltDzaSVeeg=;
+	b=IuaD4zfQe3IhvK+xbIbPwuqiyv49kQraqoUMCA3ec6cyjT9ivYMuJWcLm1Z8c8elZb+/
+	 gBLRhcIzQg8S/y4xypj7W1Ic3pRGChwlrZPFgTQeLBwHdwthW2hJHpluDQH6hUgi/6PTJ
+	 VUDtgg7x4tDHygx0Avo+E0/k+aUWHNpjZONbQ+0zCPiTcvx/26RoZddalDLeC6DvUKeLR
+	 OZP303KqS8yAbCKwzh0++KT3u613vJmdCHMn3dXAy8iMg9aMgVcnNHuhErs+cC3Y0AVg0
+	 AdMBjuIxSygKdECmMzOXtNilGdjpdPrBTddFh6KJ48OnI279tRd/wZv/daRlcNQEy1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hoRGF8k+;
-	arc=none smtp.remote-ip=95.215.58.237
-Received: from mta1.migadu.com (out-237.mta1.migadu.com [95.215.58.237])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=nic.cz;
+	spf=pass smtp.mailfrom=nic.cz;
+	dkim=pass header.d=nic.cz header.i=@nic.cz header.a=rsa-sha256 header.s=default header.b=D+RyK4Xl;
+	arc=none smtp.remote-ip=217.31.204.67
+Received: from mail.nic.cz (mail.nic.cz [217.31.204.67])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBE0606A322
-	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 21:11:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FBE0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0142D606A32F
+	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 21:33:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0142D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nic.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nic.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hoRGF8k+
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=tE7I1RJx8AUcVglYG3fXM0+2CKga9rDIHo6OoV7iDOc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796418665; v=1; x=1797023465;
- b=hoRGF8k+e5boJNEZ0ZrjTqw7WtKCXjLkVOmldn1XCLeVRXXtEeCX/XLdA2FQu0fwoqvwj9LD
- C57yD3PuBh8xW9G162fjsSaxbLpAt7558lqLbZJ6yogzz5x6T4kJOpqSf7m9XzlaHdkHpV9AWdU
- AdpMnTs2KMvDHx5BhSj0W0CU=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 82a358d661c3695a;
-	Fri, 04 Dec 2026 21:11:02 +0000
-X-Mizu-Trace-ID: 82a358d661c3695a
-X-Migadu-Flow: FLOW_OUT
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Tejun Heo <tj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Ian Kent <raven@themaw.net>,
-	Jori Koolstra <jkoolstra@xs4all.nl>,
-	"T . J . Mercier" <tjmercier@google.com>,
-	Meta kernel team <kernel-team@meta.com>,
-	cgroups@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] kernfs: list directories without kernfs_rwsem
-Date: Fri,  4 Dec 2026 13:10:32 -0800
-Message-ID: <20261204211034.3436390-4-shakeel.butt@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261204211034.3436390-1-shakeel.butt@linux.dev>
-References: <20261204211034.3436390-1-shakeel.butt@linux.dev>
+	dkim=pass (1024-bit key, unprotected) header.d=nic.cz header.i=@nic.cz header.a=rsa-sha256 header.s=default header.b=D+RyK4Xl
+Received: from [IPV6:2a03:a900:1010:2810:2a40:4969:fd91:8bfc] (unknown [IPv6:2a03:a900:1010:2810:2a40:4969:fd91:8bfc])
+	by mail.nic.cz (Postfix) with ESMTPSA id F01C01C3E70;
+	Fri,  4 Dec 2026 22:33:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nic.cz; s=default;
+	t=1796419989;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	to:to:cc:cc:mime-version:mime-version:content-type:content-type:autocrypt:autocrypt;
+	bh=esnI6aEIPW/v9KZ5gtXa98XiHZa9ykMGIltDzaSVeeg=;
+	b=D+RyK4XlZ4uV9/psG98JvAdsKEsm7tNvTJXvyyQLuB3ZKqJ1o9h87Skw5ObXDdOo3gqiYX
+	gF01VK2mDUDrgfouzMmTWcb8jFXSHIB9P/p9081objNufdANAFEkariGy5XYtpaKbltqai
+	frnn4cPNZ7L312QYP2+rfpEfht9v3DM=
+Authentication-Results: mail.nic.cz;
+	auth=pass smtp.auth=erin.kalouskova@nic.cz smtp.mailfrom=erin.kalouskova@nic.cz
+Message-ID: <910ce48a-c982-4c6f-91c3-ec723c3c4452@nic.cz>
+Date: Fri, 4 Dec 2026 22:33:08 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -75,386 +58,184 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Content-Language: cs-CZ, en-NZ
+To: viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz
+Cc: linux-fsdevel@vger.kernel.org
+From: =?UTF-8?Q?Erin_Kalouskov=C3=A1?= <erin.kalouskova@nic.cz>
+Subject: PROBLEM: listmount treats zero file descriptor as sentinel value
+Autocrypt: addr=erin.kalouskova@nic.cz; keydata=
+ xjMEaIy8uxYJKwYBBAHaRw8BAQdAXe/AWxLNWHuG/w4tPJ1avixJBhfCb/e9bOgUlvXl9ErN
+ KUVyaW4gS2Fsb3Vza292w6EgPGVyaW4ua2Fsb3Vza292YUBuaWMuY3o+wpMEExYKADsWIQR/
+ qgP5tlwAaJatwtk5kzn89e69zwUCaIy8uwIbAwULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIX
+ gAAKCRA5kzn89e69z2n6AQCpZezq76ewY+z7oKebZkVQiSwwE3kzU3qVkzQIoEU5BwEA4WoI
+ 8Z7N3lrWaR3m2W2Ch0757Qx97gj1MvTv0ykalATOOARojLy7EgorBgEEAZdVAQUBAQdAPd/+
+ 0lDP5DOjTha3Lor/OJ0aM14aGPSePyaexJW3rEcDAQgHwngEGBYKACAWIQR/qgP5tlwAaJat
+ wtk5kzn89e69zwUCaIy8uwIbDAAKCRA5kzn89e69z48UAP9Gc2T/eui552lvQEdQlFYSeQEm
+ ZciUqQHo5Oj2QDZIqQEAsUQGbN/DmZH03kDbtPG8F4wIjSip1HDhf7JeHsnBmAU=
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------iobvuXg4cgHGzzIOjdxuYc2j"
+X-Rspamd-Queue-Id: F01C01C3E70
+X-Rspamd-Server: mail
+X-Rspamd-Action: no action
+X-Spamd-Result: default: False [1.00 / 16.00];
+	BAYES_SPAM(3.10)[100.00%];
+	SIGNED_PGP(-2.00)[];
+	MIME_GOOD(-0.20)[multipart/signed,multipart/mixed,text/plain];
+	MIME_BASE64_TEXT(0.10)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	ASN(0.00)[asn:48926, ipnet:2a03:a900::/32, country:CZ];
+	MIME_TRACE(0.00)[0:+,1:+,2:+,3:~];
+	RCVD_COUNT_ZERO(0.00)[0];
+	ARC_NA(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	DKIM_SIGNED(0.00)[nic.cz:s=default];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCPT_COUNT_THREE(0.00)[4];
+	LOCAL_OUTBOUND(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_NONE(0.00)[];
+	HAS_ATTACHMENT(0.00)[]
+X-Spamd-Bar: +
 
-kernfs_fop_readdir() takes kernfs_rwsem for reading for each entry.
-There is one kernfs_rwsem for the whole hierarchy, so a listing of any
-cgroup directory waits whenever a writer anywhere in cgroupfs holds the
-lock or waits for it, for example a mkdir that is preempted with the
-lock held.  Monitors such as oomd and below list cgroup directories all
-the time.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------iobvuXg4cgHGzzIOjdxuYc2j
+Content-Type: multipart/mixed; boundary="------------6Ofxn0xz5vB1t03DYu1QzVxo";
+ protected-headers="v1"; hp="clear"
+Message-ID: <910ce48a-c982-4c6f-91c3-ec723c3c4452@nic.cz>
+Date: Fri, 4 Dec 2026 22:33:08 +0100
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Content-Language: cs-CZ, en-NZ
+To: viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz
+Cc: linux-fsdevel@vger.kernel.org
+From: =?UTF-8?Q?Erin_Kalouskov=C3=A1?= <erin.kalouskova@nic.cz>
+Subject: PROBLEM: listmount treats zero file descriptor as sentinel value
+Autocrypt: addr=erin.kalouskova@nic.cz; keydata=
+ xjMEaIy8uxYJKwYBBAHaRw8BAQdAXe/AWxLNWHuG/w4tPJ1avixJBhfCb/e9bOgUlvXl9ErN
+ KUVyaW4gS2Fsb3Vza292w6EgPGVyaW4ua2Fsb3Vza292YUBuaWMuY3o+wpMEExYKADsWIQR/
+ qgP5tlwAaJatwtk5kzn89e69zwUCaIy8uwIbAwULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIX
+ gAAKCRA5kzn89e69z2n6AQCpZezq76ewY+z7oKebZkVQiSwwE3kzU3qVkzQIoEU5BwEA4WoI
+ 8Z7N3lrWaR3m2W2Ch0757Qx97gj1MvTv0ykalATOOARojLy7EgorBgEEAZdVAQUBAQdAPd/+
+ 0lDP5DOjTha3Lor/OJ0aM14aGPSePyaexJW3rEcDAQgHwngEGBYKACAWIQR/qgP5tlwAaJat
+ wtk5kzn89e69zwUCaIy8uwIbDAAKCRA5kzn89e69z48UAP9Gc2T/eui552lvQEdQlFYSeQEm
+ ZciUqQHo5Oj2QDZIqQEAsUQGbN/DmZH03kDbtPG8F4wIjSip1HDhf7JeHsnBmAU=
 
-List under RCU instead, retrying on the directory's sequence count:
+--------------6Ofxn0xz5vB1t03DYu1QzVxo
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
- - Each step searches down the tree for the first visible entry after
-   the last one listed, and copies its name, ino, type and hash in the
-   same read section.  rb_next() is not used, as it follows parent
-   pointers, which are not safe to follow without the lock.
- - The cursor pinned when dir_emit() fails is used only if it is still
-   in the directory under its current key, which also shows that the
-   key was read consistently.
- - A found entry is pinned with atomic_inc_not_zero().  If its count is
-   already zero, it has been unlinked and is being freed, and the
-   listing goes on after it.
- - If the directory keeps changing, a step takes kernfs_rwsem after a
-   few attempts, so that a listing always makes progress.
+V2hlbiBtbnRfbnNfZmQgaW4gbW50X2lkX3JlcSBpcyBzZXQgdG8gemVybyAod2hpY2ggaXMg
+YSB2YWxpZCBmaWxlIGRlc2NyaXB0b3IpLCBpdCBnZXRzIGlnbm9yZWQgYW5kIGN1cnJlbnQg
+bW91bnQgbmFtZXNwYWNlIGlzIHVzZWQgaW5zdGVhZC4gVGhpcyBiZWhhdmlvdXIgaXMgdmVy
+eSBtdWNoIHVuZXhwZWN0ZWQsIGNvbnNpZGVyaW5nIHRoZXJlIGFyZSBmaWxlIGRlc2NyaXB0
+b3Igc2VudGluZWwgdmFsdWVzIChuZWdhdGl2ZTsgZS5nLiAtMSkuDQoNCkFzIDAgZmlsZSBk
+ZXNjcmlwdG9yIGlzIGFsbW9zdCBhbHdheXMgc3RkaW4sIHRoaXMgYnVnIGlzIHVubGlrZWx5
+IHRvIGFwcGVhciBpbiByZWFsIHdvcmxkLg0KDQotLS0tLQ0KDQpFcmluIEthbG91c2tvdsOh
+IDxlcmluLmthbG91c2tvdmFAbmljLmN6Pg0Kc2hlL3RoZXkNCg0KU3lzdGVtIERldmVsb3Bt
+ZW50IFRlYW0sIFR1cnJpcywgQ1ouTklDIHoucy5wLm8uDQoNCi0tLS0tDQoNCkhlcmUsIGlz
+IGF0dGFjaCBoYXN0ZWx5IHN0aXRjaGVkIHRvZ2V0aGVyIEMgZXhhbXBsZSAoY2MgLXN0ZD1n
+bnUyMyk6DQoNCiNkZWZpbmUgX0dOVV9TT1VSQ0UNCg0KI2luY2x1ZGUgPHN0ZGxpYi5oPg0K
+I2luY2x1ZGUgPHN0ZGRlZi5oPg0KI2luY2x1ZGUgPHN0ZGlvLmg+DQojaW5jbHVkZSA8c3Rk
+aW50Lmg+DQojaW5jbHVkZSA8dW5pc3RkLmg+DQojaW5jbHVkZSA8cG9sbC5oPg0KI2luY2x1
+ZGUgPHNjaGVkLmg+DQojaW5jbHVkZSA8c2lnbmFsLmg+DQojaW5jbHVkZSA8c3lzL2V2ZW50
+ZmQuaD4NCiNpbmNsdWRlIDxzeXMvbW91bnQuaD4NCiNpbmNsdWRlIDxzeXMvaW9jdGwuaD4N
+CiNpbmNsdWRlIDxzeXMvc3lzY2FsbC5oPg0KI2luY2x1ZGUgPGxpbnV4L3NjaGVkLmg+DQoj
+aW5jbHVkZSA8bGludXgvbW91bnQuaD4NCiNpbmNsdWRlIDxsaW51eC9waWRmZC5oPg0KDQoj
+ZGVmaW5lIGNvdW50b2YoQSkgc2l6ZW9mKEEpIC8gc2l6ZW9mKCooQSkpDQoNCnN0cnVjdCBt
+bnRfaWRfcmVxIHsNCglfX3UzMiBzaXplOw0KCXVuaW9uIHsNCgkJX191MzIgbW50X25zX2Zk
+Ow0KCQlfX3UzMiBtbnRfZmQ7DQoJfTsNCglfX3U2NCBtbnRfaWQ7DQoJX191NjQgcGFyYW07
+DQoJX191NjQgbW50X25zX2lkOw0KfTsNCg0KaW5saW5lIHN0YXRpYyBpbnQNCnN5c19saXN0
+bW91bnQoc3RydWN0IG1udF9pZF9yZXEgKnJlcSwgdWludDY0X3QgbW50X2lkc1tdLCBzaXpl
+X3QgbiwgdW5zaWduZWQgbG9uZyBmbGFncykgew0KICAgICByZXR1cm4gc3lzY2FsbChTWVNf
+bGlzdG1vdW50LCByZXEsIG1udF9pZHMsIG4sIGZsYWdzKTsNCn0NCg0KaW5saW5lIHN0YXRp
+YyBpbnQNCnN5c19waWRmZF9vcGVuKHBpZF90IHBpZCwgdW5zaWduZWQgaW50IGZsYWdzKSB7
+DQogICAgIHJldHVybiBzeXNjYWxsKFNZU19waWRmZF9vcGVuLCBwaWQsIGZsYWdzKTsNCn0N
+Cg0KaW5saW5lIHN0YXRpYyBpbnQNCnN5c19waWRmZF9zZW5kX3NpZ25hbChpbnQgcGlkZmQs
+IGludCBzaWcsIHNpZ2luZm9fdCAqaW5mbywgdW5zaWduZWQgaW50IGZsYWdzKSB7DQogICAg
+IHJldHVybiBzeXNjYWxsKFNZU19waWRmZF9zZW5kX3NpZ25hbCwgcGlkZmQsIHNpZywgaW5m
+bywgZmxhZ3MpOw0KfQ0KDQppbmxpbmUgc3RhdGljIGludA0Kc3lzX2Nsb25lMyhzdHJ1Y3Qg
+Y2xvbmVfYXJncyAqY2xfYXJncywgc2l6ZV90IHNpemUpIHsNCiAgICAgcmV0dXJuIHN5c2Nh
+bGwoU1lTX2Nsb25lMywgY2xfYXJncywgc2l6ZSk7DQp9DQoNCnN0YXRpYyBpbnQgZHVtbXlf
+bW91bnQoKSB7DQogICAgIGF1dG8gY29uc3QgdG1wZnMgPSBmc29wZW4oInRtcGZzIiwgRlNP
+UEVOX0NMT0VYRUMpOw0KICAgICBpZiAodG1wZnMgPCAwKSB7DQogICAgICAgICBwZXJyb3Io
+ImZhaWxlZCB0byBtb3VudCB0bXBmcyIpOw0KICAgICAgICAgcmV0dXJuIC0xOw0KICAgICB9
+DQoNCiAgICAgaWYgKGZzY29uZmlnKHRtcGZzLCBGU0NPTkZJR19DTURfQ1JFQVRFLCBudWxs
+cHRyLCBudWxscHRyLCAwKSA8IDApIHsNCiAgICAgICAgIHBlcnJvcigiZnNjb25maWcgdG1w
+ZnMiKTsNCiAgICAgICAgIHJldHVybiAtMTsNCiAgICAgfQ0KDQogICAgIGF1dG8gY29uc3Qg
+cm9vdF9mZCA9IGZzbW91bnQodG1wZnMsIDAsIDApOw0KICAgICBpZiAocm9vdF9mZCA8IDAp
+IHsNCiAgICAgICAgIHBlcnJvcigiZnNtb3VudCIpOw0KICAgICAgICAgcmV0dXJuIC0xOw0K
+ICAgICB9DQoNCiAgICAgaWYgKG1vdmVfbW91bnQocm9vdF9mZCwgIiIsIEFUX0ZEQ1dELCAi
+LyIsIE1PVkVfTU9VTlRfRl9FTVBUWV9QQVRIKSA8IDApIHsNCiAgICAgICAgIHBlcnJvcigi
+bW92ZV9tb3VudCIpOw0KICAgICAgICAgcmV0dXJuIC0xOw0KICAgICB9DQoNCiAgICAgcmV0
+dXJuIDA7DQp9DQoNCnN0YXRpYyBpbnQNCmluX2Rpc3NvY2lhdGVkX2NvbnRleHQoaW50IHRy
+aWdnZXJfZmQpIHsNCiAgICAgaWYgKGR1bW15X21vdW50KCkgPCAwKSB7DQogICAgICAgICBy
+ZXR1cm4gMTsNCiAgICAgfQ0KDQogICAgIGlmIChldmVudGZkX3dyaXRlKHRyaWdnZXJfZmQs
+IDEpIDwgMCkgew0KICAgICAgICAgcGVycm9yKCJmYWlsZWQgdG8gbm90aWZ5IHBhcmVudCIp
+Ow0KICAgICAgICAgcmV0dXJuIDE7DQogICAgIH0NCg0KICAgICBpZiAocG9sbCgoc3RydWN0
+IHBvbGxmZCopIHt9LCAwLCAtMSkgPCAwKSB7DQogICAgICAgICBwZXJyb3IoInBvbGwiKTsN
+CiAgICAgICAgIHJldHVybiAxOw0KICAgICB9DQoNCiAgICAgcmV0dXJuIDA7DQp9DQoNCnN0
+YXRpYyBpbnQNCmNyZWF0ZV9lbXB0eV9uYW1lc3BhY2UoaW50IHRyaWdnZXJfZmQpIHsNCiAg
+ICAgaW50IHBpZGZkID0gLTE7DQogICAgIHN0cnVjdCBjbG9uZV9hcmdzIGNsb25lX2FyZ3Mg
+PSB7DQogICAgICAgICAuZmxhZ3MgPSBDTE9ORV9FTVBUWV9NTlROUyB8IENMT05FX1BJREZE
+LA0KICAgICAgICAgLnBpZGZkID0gKF9fYWxpZ25lZF91NjQpJnBpZGZkLA0KICAgICB9Ow0K
+DQogICAgIGludCByZXN1bHQgPSAtMTsNCg0KICAgICBzd2l0Y2ggKHN5c19jbG9uZTMoJmNs
+b25lX2FyZ3MsIHNpemVvZihjbG9uZV9hcmdzKSkpIHsNCiAgICAgICAgIGNhc2UgLTE6DQog
+ICAgICAgICAgICAgcGVycm9yKCJjbG9uZTMiKTsNCiAgICAgICAgICAgICByZXR1cm4gLTE7
+DQogICAgICAgICBjYXNlIDA6DQogICAgICAgICAgICAgZXhpdChpbl9kaXNzb2NpYXRlZF9j
+b250ZXh0KHRyaWdnZXJfZmQpKTsNCiAgICAgICAgIGRlZmF1bHQ6DQogICAgICAgICAgICAg
+cmV0dXJuIHBpZGZkOw0KICAgICB9DQoNCiAgICAgcmV0dXJuIDA7DQp9DQoNCnN0YXRpYyBp
+bnQNCmVudW1lcmF0ZV9tb3VudHNfaW5fbnNfYnlfZmQoaW50IG5zX2ZkKSB7DQogICAgIHBy
+aW50ZigiRkQgPSAlZFxuIiwgbnNfZmQpOw0KDQogICAgIHVpbnQ2NF90IG1vdW50c1szMl07
+DQogICAgIGF1dG8gY29uc3QgcmVzdWx0ID0gc3lzX2xpc3Rtb3VudCgNCiAgICAgICAgICYo
+c3RydWN0IG1udF9pZF9yZXEpIHsNCiAgICAgICAgICAgICAuc2l6ZSAgICAgID0gTU5UX0lE
+X1JFUV9TSVpFX1ZFUjEsDQogICAgICAgICAgICAgLm1udF9pZCAgICA9IExTTVRfUk9PVCwN
+CiAgICAgICAgICAgICAucGFyYW0gICAgID0gMCwNCiAgICAgICAgICAgICAubW50X25zX2Zk
+ID0gbnNfZmQsDQogICAgICAgICB9LA0KICAgICAgICAgbW91bnRzLA0KICAgICAgICAgY291
+bnRvZihtb3VudHMpLA0KICAgICAgICAgMA0KICAgICApOw0KDQogICAgIGlmIChyZXN1bHQg
+PCAwKSB7DQogICAgICAgICBwZXJyb3IoImxpc3Rtb3VudCIpOw0KICAgICAgICAgcmV0dXJu
+IC0xOw0KICAgICB9DQoNCiAgICAgZm9yIChwdHJkaWZmX3QgaW5kZXggPSAwOyBpbmRleCA8
+IHJlc3VsdDsgKytpbmRleCkgew0KICAgICAgICAgcHJpbnRmKCIlbHUsICIsIG1vdW50c1tp
+bmRleF0pOw0KICAgICB9DQoNCiAgICAgcHV0cygiXG4iKTsNCg0KICAgICByZXR1cm4gMDsN
+Cn0NCg0Kc3RhdGljIGludA0Ka2lsbF9wcm9jZXNzKGludCBwaWRmZCkgew0KICAgICBpZiAo
+c3lzX3BpZGZkX3NlbmRfc2lnbmFsKHBpZGZkLCBTSUdLSUxMLCBudWxscHRyLCAwKSA8IDAp
+IHsNCiAgICAgICAgIHBlcnJvcigia2lsbCIpOw0KICAgICAgICAgcmV0dXJuIC0xOw0KICAg
+ICB9DQoNCiAgICAgcmV0dXJuIDA7DQp9DQoNCmludA0KbWFpbihpbnQgYXJnYywgY2hhciAq
+YXJndltzdGF0aWMgYXJnY10pIHsNCiAgICAgYXV0byBjb25zdCB0cmlnZ2VyX2ZkID0gZXZl
+bnRmZCgwLCBFRkRfQ0xPRVhFQyk7DQogICAgIGlmICh0cmlnZ2VyX2ZkIDwgMCkgew0KICAg
+ICAgICAgcmV0dXJuIDE7DQogICAgIH0NCg0KICAgICBpbnQgY29uc3QgcHJvY2Vzc19mZCA9
+IGNyZWF0ZV9lbXB0eV9uYW1lc3BhY2UodHJpZ2dlcl9mZCk7DQogICAgIGlmIChwcm9jZXNz
+X2ZkIDwgMCkgew0KICAgICAgICAgcmV0dXJuIDE7DQogICAgIH0NCg0KICAgICBpZiAoZXZl
+bnRmZF9yZWFkKHRyaWdnZXJfZmQsICYoZXZlbnRmZF90KSB7fSkgPCAwKSB7DQogICAgICAg
+ICBwZXJyb3IoImV2ZW50ZmRfcmVhZCIpOw0KICAgICAgICAgZ290byBmYWlsX3Byb2Nlc3M7
+DQogICAgIH0NCg0KICAgICBpbnQgbW91bnRfbnNfZmQgPSBpb2N0bChwcm9jZXNzX2ZkLCBQ
+SURGRF9HRVRfTU5UX05BTUVTUEFDRSwgMCk7DQogICAgIGlmIChtb3VudF9uc19mZCA8IDAp
+IHsNCiAgICAgICAgIHBlcnJvcigiZmFpbGVkIHRvIGdldCBtb3VudCBuYW1lc3BhY2Ugb2Yg
+cHJvY2VzcyIpOw0KICAgICAgICAgZ290byBmYWlsX3Byb2Nlc3M7DQogICAgIH0NCg0KICAg
+ICBpZiAoZW51bWVyYXRlX21vdW50c19pbl9uc19ieV9mZChtb3VudF9uc19mZCkgPCAwKSB7
+DQogICAgICAgICBnb3RvIGZhaWxfcHJvY2VzczsNCiAgICAgfQ0KDQogICAgIGlmIChkdXAy
+KG1vdW50X25zX2ZkLCAwKSA8IDApIHsNCiAgICAgICAgIHBlcnJvcigiZHVwMiIpOw0KICAg
+ICAgICAgZ290byBmYWlsX3Byb2Nlc3M7DQogICAgIH0NCg0KICAgICBpZiAoZW51bWVyYXRl
+X21vdW50c19pbl9uc19ieV9mZCgwKSA8IDApIHsNCiAgICAgICAgIGdvdG8gZmFpbF9wcm9j
+ZXNzOw0KICAgICB9DQoNCiAgICAgaWYgKGtpbGxfcHJvY2Vzcyhwcm9jZXNzX2ZkKSA8IDAp
+IHsNCiAgICAgICAgIHJldHVybiAxOw0KICAgICB9DQoNCiAgICAgcmV0dXJuIDA7DQoNCmZh
+aWxfcHJvY2VzczoNCiAgICAgKHZvaWQpIGtpbGxfcHJvY2Vzcyhwcm9jZXNzX2ZkKTsNCiAg
+ICAgcmV0dXJuIDE7DQp9DQoNCg0K
 
-The listing shows the same entries in the same order as before.
-Skipping k hidden entries, dying ones or other namespaces', now takes k
-searches, O(k log n) instead of O(k).
+--------------6Ofxn0xz5vB1t03DYu1QzVxo--
 
-A lockless listing may read an entry's namespace up to an RCU grace
-period after the entry is removed or renamed into another namespace.
-That is safe for network namespaces, the only namespaces kernfs has:
-cleanup_net() frees a namespace only in a later run, after the
-synchronize_rcu() in ops_undo_list().
+--------------iobvuXg4cgHGzzIOjdxuYc2j
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
-In a 16 CPU VM, 8 tasks listed cgroup directories of 36 entries while
-a mkdir and rmdir loop ran at SCHED_IDLE on a CPU shared with a busy
-loop, so that it was often preempted with the lock held.  The slowest
-listing went from 271 ms to 188 us, and listings per second from 51k to
-1.26M.  With 4 mkdir and rmdir loops at normal priority instead, the
-readers went from 97k to 1.26M listings per second, and the writers
-from 284 to 7440 mkdir and rmdir pairs per second.  Listing
-/sys/class/net in the root namespace, which skips 1000 devices in other
-namespaces, went from 20.5k to 29.6k listings per second.
+-----BEGIN PGP SIGNATURE-----
 
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
----
- fs/kernfs/dir.c | 282 +++++++++++++++++++++++++++++++-----------------
- 1 file changed, 186 insertions(+), 96 deletions(-)
+wnsEABYIACMWIQR/qgP5tlwAaJatwtk5kzn89e69zwUCaxMxlAUDAAAAAAAKCRA5kzn89e69z2Ce
+AQDvDC9UixH4ZMyx3zV9UmqhkdL0LKkSXS+1SAN5cJX25QEA+Md9Z+/lDNzjxDwYHizhejreKa5a
+0p/zzAPNeFWHFQw=
+=l230
+-----END PGP SIGNATURE-----
 
-diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
-index 9acefb8713fd..1cc5c10bead5 100644
---- a/fs/kernfs/dir.c
-+++ b/fs/kernfs/dir.c
-@@ -1964,140 +1964,230 @@ static int kernfs_dir_fop_release(struct inode *inode, struct file *filp)
- }
- 
- /*
-- * Find where a listing left off.  @resumed says whether @pos is still that
-- * entry; if not, the search falls back to @hash, keyed by @name if given.
-+ * The walks below run under RCU, without kernfs_rwsem.  They only go down
-+ * the tree, which is safe during a change but may then miss an entry, so
-+ * the caller retries if @parent->dir.seq changed.
-  */
--static struct kernfs_node *kernfs_dir_pos(const struct ns_common *ns,
--	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos,
--	const char *name, bool *resumed)
-+
-+/* the child of @parent with the key (@hash, @ns, @name) */
-+static struct kernfs_node *kernfs_dir_find_key(struct kernfs_node *parent,
-+					       unsigned int hash,
-+					       const struct ns_common *ns,
-+					       const char *name)
- {
--	if (resumed)
--		*resumed = false;
--	if (pos) {
--		/*
--		 * A rename keeps the hash if the new name hashes the same, so
--		 * check @name too.  Otherwise the caller would step over the
--		 * entry now sitting where @pos used to be.
--		 */
--		int valid = kernfs_active(pos) &&
--			rcu_access_pointer(pos->__parent) == parent &&
--			hash == pos->hash &&
--			(!name || !strcmp(name, kernfs_rcu_name(pos)));
--		kernfs_put(pos);
--		if (!valid)
--			pos = NULL;
--		else if (resumed)
--			*resumed = true;
-+	struct rb_node *node = rcu_dereference_raw(parent->dir.children.rb_node);
-+
-+	while (node) {
-+		struct kernfs_node *kn = rb_to_kn(node);
-+		int result = kernfs_name_compare(hash, name, ns, kn);
-+
-+		if (result < 0)
-+			node = rcu_dereference_raw(node->rb_left);
-+		else if (result > 0)
-+			node = rcu_dereference_raw(node->rb_right);
-+		else
-+			return kn;
- 	}
--	if (!pos && (hash > 1) && (hash < INT_MAX)) {
--		struct rb_node *node = parent->dir.children.rb_node;
-+	return NULL;
-+}
- 
--		/*
--		 * Keep a node only on the way left, so the search ends on the
--		 * first entry after the key.  An empty @name sorts before all
--		 * entries sharing the hash, so it lands on the first of them.
--		 */
--		while (node) {
--			struct kernfs_node *kn = rb_to_kn(node);
--
--			if (kernfs_name_compare(hash, name ?: "", ns, kn) < 0) {
--				pos = kn;
--				node = node->rb_left;
--			} else {
--				node = node->rb_right;
--			}
-+/*
-+ * The first child of @parent whose key is greater than (@hash, @ns, @name).
-+ * An empty @name sorts before every name with the same hash and namespace.
-+ */
-+static struct kernfs_node *kernfs_dir_entry_after(struct kernfs_node *parent,
-+						  unsigned int hash,
-+						  const struct ns_common *ns,
-+						  const char *name)
-+{
-+	struct rb_node *node = rcu_dereference_raw(parent->dir.children.rb_node);
-+	struct kernfs_node *pos = NULL;
-+
-+	/* keep a node only on the way left, so the walk ends on the first one */
-+	while (node) {
-+		struct kernfs_node *kn = rb_to_kn(node);
-+
-+		if (kernfs_name_compare(hash, name, ns, kn) < 0) {
-+			pos = kn;
-+			node = rcu_dereference_raw(node->rb_left);
-+		} else {
-+			node = rcu_dereference_raw(node->rb_right);
- 		}
- 	}
--	/* Skip over entries which are dying/dead or in the wrong namespace */
--	while (pos && (!kernfs_active(pos) ||
--		       kernfs_ns_id(pos->ns) != kernfs_ns_id(ns))) {
--		struct rb_node *node = rb_next(&pos->rb);
--		if (!node)
--			pos = NULL;
--		else
--			pos = rb_to_kn(node);
--	}
- 	return pos;
- }
- 
--static struct kernfs_node *kernfs_dir_next_pos(const struct ns_common *ns,
--	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos,
--	const char *name)
-+/*
-+ * Like kernfs_dir_entry_after(), but skip the children that a listing in
-+ * namespace @ns does not show: dying or dead ones, and other namespaces'.
-+ * Gives up early if the tree changed since @seq; the caller retries then.
-+ */
-+static struct kernfs_node *kernfs_dir_visible_after(struct kernfs_node *parent,
-+						    const struct ns_common *ns,
-+						    unsigned int hash,
-+						    const char *name,
-+						    unsigned int seq)
- {
--	bool resumed;
--
--	pos = kernfs_dir_pos(ns, parent, hash, pos, name, &resumed);
--	/* Step over @pos only if it survived; @name finds the spot if not. */
--	if (pos && resumed) {
--		do {
--			struct rb_node *node = rb_next(&pos->rb);
--			if (!node)
--				pos = NULL;
--			else
--				pos = rb_to_kn(node);
--		} while (pos && (!kernfs_active(pos) ||
--			kernfs_ns_id(pos->ns) != kernfs_ns_id(ns)));
-+	struct kernfs_node *pos = kernfs_dir_entry_after(parent, hash, ns, name);
-+
-+	while (pos && (!__kernfs_active(pos) ||
-+		       kernfs_ns_id(READ_ONCE(pos->ns)) != kernfs_ns_id(ns))) {
-+		if (read_seqcount_retry(&parent->dir.seq, seq))
-+			return NULL;
-+		pos = kernfs_dir_entry_after(parent, READ_ONCE(pos->hash),
-+					     READ_ONCE(pos->ns),
-+					     kernfs_rcu_name(pos));
- 	}
- 	return pos;
- }
- 
-+/*
-+ * Whether @cursor, pinned when the previous call stopped, is still the entry
-+ * to list at position @hash: active, in namespace @ns, and still a child of
-+ * @parent under the key it has now.  Finding it under that key also shows
-+ * that the key was read consistently: a rename changes the key only while
-+ * the node is out of the tree, and putting it back changes @parent->dir.seq.
-+ * The namespace is compared first, so that only @ns is dereferenced: a
-+ * renamed cursor's namespace may be gone.
-+ */
-+static bool kernfs_dir_cursor_valid(struct kernfs_node *parent,
-+				    struct kernfs_node *cursor,
-+				    const struct ns_common *ns, loff_t hash)
-+{
-+	unsigned int cursor_hash = READ_ONCE(cursor->hash);
-+
-+	return __kernfs_active(cursor) && cursor_hash == hash &&
-+	       READ_ONCE(cursor->ns) == ns &&
-+	       kernfs_dir_find_key(parent, cursor_hash, ns,
-+				   kernfs_rcu_name(cursor)) == cursor;
-+}
-+
-+/*
-+ * Lockless attempts at a step before kernfs_fop_readdir() takes kernfs_rwsem
-+ * to stop the directory from changing.
-+ */
-+#define KERNFS_READDIR_TRIES	3
-+
- static int kernfs_fop_readdir(struct file *file, struct dir_context *ctx)
- {
-+	char *buf1 __free(kfree) = NULL;
-+	char *buf2 __free(kfree) = NULL;
- 	struct dentry *dentry = file->f_path.dentry;
- 	struct kernfs_node *parent = kernfs_dentry_node(dentry);
--	struct kernfs_node *pos = file->private_data;
--	char *name __free(kfree) = NULL;
--	struct kernfs_root *root;
-+	struct kernfs_node *cursor = file->private_data;
- 	const struct ns_common *ns = NULL;
-+	unsigned int key_hash = 0;
-+	char *name, *key = NULL;
- 
- 	if (!dir_emit_dots(file, ctx))
- 		return 0;
- 
- 	/*
--	 * One buffer for the call, holding the name of the entry the listing
--	 * is on.  PATH_MAX: kernfs bounds no single name.
-+	 * Two buffers: the name of the entry found, and the name of the entry
-+	 * before it, which is where the search resumes.  PATH_MAX: kernfs
-+	 * bounds no single name.
- 	 */
--	name = kmalloc(PATH_MAX, GFP_KERNEL);
--	if (!name)
-+	buf1 = kmalloc(PATH_MAX, GFP_KERNEL);
-+	buf2 = kmalloc(PATH_MAX, GFP_KERNEL);
-+	if (!buf1 || !buf2)
- 		return -ENOMEM;
-+	name = buf1;
- 
--	root = kernfs_root(parent);
--	down_read(&root->kernfs_rwsem);
--
--	if (kernfs_ns_enabled(parent))
-+	/*
-+	 * KERNFS_NS is set before @parent has children and never cleared.  The
-+	 * other bits in the word can change under us, as in
-+	 * kernfs_dop_revalidate().
-+	 */
-+	if (data_race(kernfs_ns_enabled(parent)))
- 		ns = kernfs_info(dentry->d_sb)->ns;
- 
--	for (pos = kernfs_dir_pos(ns, parent, ctx->pos, pos, NULL, NULL);
--	     pos;
--	     pos = kernfs_dir_next_pos(ns, parent, ctx->pos, pos, name)) {
--		unsigned int type = fs_umode_to_dtype(pos->mode);
--		ino_t ino = kernfs_ino(pos);
--		int len;
-+	/* the cursor's reference belongs to this call now */
-+	file->private_data = NULL;
-+
-+	while (ctx->pos < INT_MAX) {
-+		unsigned int pos_hash = 0, type = 0, seq;
-+		struct kernfs_node *pos;
-+		ino_t ino = 0;
-+		bool pinned;
-+		int len = 0, tries;
- 
- 		/*
--		 * The copy is also the resume key, so a truncated name would
--		 * resume here again.  getname() caps a path, so only an
--		 * in-kernel caller can get here; end the listing instead.
-+		 * Find the entry and copy everything that is listed or resumed
-+		 * from in one read section, so that a rename in between cannot
-+		 * make the listing skip or repeat entries.  If the directory
-+		 * keeps changing, stop it with kernfs_rwsem, so that the listing
-+		 * makes progress.
- 		 */
--		len = strscpy(name, kernfs_rcu_name(pos), PATH_MAX);
--		if (WARN_ON_ONCE(len < 0))
--			break;
-+		rcu_read_lock();
-+		for (tries = 0; ; tries++) {
-+			if (tries == KERNFS_READDIR_TRIES) {
-+				rcu_read_unlock();
-+				down_read(&parent->dir.root->kernfs_rwsem);
-+				rcu_read_lock();
-+			}
-+			seq = read_seqcount_begin(&parent->dir.seq);
-+			if (cursor &&
-+			    kernfs_dir_cursor_valid(parent, cursor, ns, ctx->pos))
-+				pos = cursor;
-+			else if (key)
-+				pos = kernfs_dir_visible_after(parent, ns, key_hash,
-+							       key, seq);
-+			else
-+				pos = kernfs_dir_visible_after(parent, ns, ctx->pos,
-+							       "", seq);
-+			if (pos) {
-+				len = strscpy(name, kernfs_rcu_name(pos), PATH_MAX);
-+				ino = kernfs_ino(pos);
-+				type = fs_umode_to_dtype(READ_ONCE(pos->mode));
-+				pos_hash = READ_ONCE(pos->hash);
-+			}
-+			if (!read_seqcount_retry(&parent->dir.seq, seq))
-+				break;
-+		}
- 
--		ctx->pos = pos->hash;
--		file->private_data = pos;
--		kernfs_get(pos);
-+		/* a node whose count is zero is unlinked and being freed */
-+		pinned = pos && (pos == cursor || atomic_inc_not_zero(&pos->count));
-+		rcu_read_unlock();
-+		if (tries >= KERNFS_READDIR_TRIES)
-+			up_read(&parent->dir.root->kernfs_rwsem);
-+
-+		/* the cursor's reference is now @pos's, or no longer needed */
-+		if (cursor && pos != cursor)
-+			kernfs_put(cursor);
-+		cursor = NULL;
-+		if (!pos)
-+			break;
- 
- 		/*
--		 * dir_emit() can fault, so run it unlocked.  @pos is pinned
--		 * above and kernfs_dir_pos() rechecks it on the way back.
-+		 * The name is also where the next search resumes, so a truncated
-+		 * one would resume here again.  getname() caps a path, so only an
-+		 * in-kernel caller can get here; end the listing instead.
- 		 */
--		up_read(&root->kernfs_rwsem);
--		if (!dir_emit(ctx, name, len, ino, type))
-+		if (WARN_ON_ONCE(len < 0)) {
-+			if (pinned)
-+				kernfs_put(pos);
-+			break;
-+		}
-+
-+		/* resume after @pos, whose name is in @name */
-+		key = name;
-+		key_hash = pos_hash;
-+		name = name == buf1 ? buf2 : buf1;
-+
-+		/* @pos was removed meanwhile: go on after it */
-+		if (!pinned)
-+			continue;
-+
-+		/* dir_emit() can fault, so run it unlocked; @pos is pinned */
-+		ctx->pos = pos_hash;
-+		file->private_data = pos;
-+		if (!dir_emit(ctx, key, len, ino, type))
- 			return 0;
--		down_read(&root->kernfs_rwsem);
-+		file->private_data = NULL;
-+		kernfs_put(pos);
- 	}
--	up_read(&root->kernfs_rwsem);
--	file->private_data = NULL;
-+	/* the loop did not run if the position was already past the end */
-+	kernfs_put(cursor);
- 	ctx->pos = INT_MAX;
- 	return 0;
- }
--- 
-2.53.1-Meta
-
+--------------iobvuXg4cgHGzzIOjdxuYc2j--
