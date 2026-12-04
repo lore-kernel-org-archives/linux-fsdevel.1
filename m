@@ -1,54 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366062;
-	b=zeWG8d+u0snTzoBIKrlRgkJNo0aIgYj8rcbnsVIL14PgxgMKIBP58GRuI82JxtcDdOJ/
-	 UOXByO0RSSSlirNU+BsuTMZWjFc7Msn01Mr8ADThbR87cUPdMtkfFw8fSp+xyCFDPk9FY
-	 2oMnExCNu54fwNG8R9i2XcDCKYvIoz35iV+4Apka7GuPpCx0jhBklzc4+EVzkxtGWEAby
-	 cPXy2ONhZLLzWP28gWaaz3Ak//poRe8QYybvYGYtC8dRFasH1hrIqctJLfkVbrd5owESh
-	 ZiqJBo6ZKqKnUrBpbVHYFY5I8vXqPdeKeg7M0a9CJPTNUuUCLW/pQtm6MdN6EK4sLRw==
+	t=1796366084;
+	b=0owYhehfG23Eqvv1HyuVjy13vc8KC7HwQfzyJ+/oYMHV00AJyYqQQoNw8Pms5ZGYuuDa
+	 LlGIVehPmIacitouYNp882jXXTHfw7KD+Ykhd+9jdsURqlfxUswaV8rblZDX9//JbEylz
+	 zu8bfLhe9gvnlAIPaAU6x+Ybwid0xURvvIJz/Ev6Dn+ZdVe9qZQgSI9HpvhMWFJ2g9Sbf
+	 bbZ5iQfogk+fkZtGR3FcGF8XGgLfTCjr5xSEZcdMZ7zdQNkaBA9D+ul0tcdRNxcizedNr
+	 /fimp5MXA9iRUfXopCtPzitPO+M3GzznuG09vhDyB9n5xODHanXl0WKXjsi++ngHaSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366062;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=Y2V8F4yZM9cOObkxHAYYb1/fAEySSRJMdsSGpvOYnf8=;
-	b=HF8hYUwgPxr/3YqSfBjMLuREUNtjK5vllq+UTSPfze6VcwWbp3m69MlxLcHGBus3N6ce
-	 0HMoW109iIV5r/y9bJX6motNOb3xp87OJHlPL0Z7Zpl4vmpSOETQQszx03Cu0SLSxeQAI
-	 e5lERZ9/eMyGnAH39B+sC39GEBrPnymQprv2uaur8zBSXm6utBrMYnGtKNMNoAlai7sRT
-	 VjXiHKc/1Gyb/SFhWDjQ7AJxQwZevFNMir8EOQ5h2No1nLD/lnrfuhxlUcCNE1JRayMs8
-	 PW9o/OYSkkd2EmoiaU7w5hn/EMLbUfnp42/tUB2l7i2wIjNrN+GwGEk/H/cidX2UpDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366084;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Uke8ner4m0AaAx7flJUN1ggkggwDNLAIn5qeF24hTks=;
+	b=lq7VJiRdkj1DHZuFbuENmmu04dpUoz8XQPV6dLRUki+l/VHcakcQv+6VtGSqDkghs2g1
+	 oAzBNIiYuot3wkCp7s3gwf7O8Xefx5MT4VhCTD1V6BqaH2suMYzfRBbEGAVssPMMB8mVO
+	 ZzGBcpsyIoN35i0zR2LI/gO0oB+9+8alA+0dLFC4ga9vim7OziIuoT2f/CwfaJ+s9Situ
+	 HeJCM59UEZ6Ns8Pit5UuIccTPGFXqKo/l+Lds4RUjrMZS98t/F68nTDunXMY8aY6pR9zO
+	 p576fMVcEon2LIFei8v20ttdvBa5/ZHMpeGMkOA3T/XS19YSeaNCpccYFMskIL0gNJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fN4um51x;
-	arc=none smtp.remote-ip=95.215.58.69
-Received: from mta1.migadu.com (out-69.mta1.migadu.com [95.215.58.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=NdE1ZNJI;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=mGpdsEdl;
+	arc=none smtp.remote-ip=125.209.209.39
+Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B08606A32C
-	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 06:34:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80B08606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0C1A606A335
+	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 06:34:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0C1A606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fN4um51x
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=q/5g6ADhJ23vi6PH0CkgMxsdJO9jvFTcRhuaATsp8iY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796366059; v=1; x=1796970859;
- b=fN4um51xT1qrTclJBE0dmjfSe+Gj6IcnD4srfFSL4hu9LvIrBD65fUqCzttsxq2c/oiGFx6F
- ERwZvlmJEHQHf8M+nOYJPIQyBZoDEP+2iU73ig12V6EFzX/lAR8oAvO6+SmOBcvq4OnXIq2H8aA
- 9I51DzHuWl2I/stxB7QZ1NGM=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 581ab79c9f1e78e3;
-	Fri, 04 Dec 2026 06:34:19 +0000
-X-Mizu-Trace-ID: 581ab79c9f1e78e3
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=NdE1ZNJI;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=mGpdsEdl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796366080;
+	bh=mG6WqFcGQSK/tuzfOOgy9v7qfRUU+7MZTGqSbBpE+n0=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=NdE1ZNJIQCIBYKHxLOqxE6StBmmyIpW6onMPoHArXSOBbzf8l3hJiF2JmRMu6Vckh
+	 rXvPJyWqlROJTsWUU/PIyxHzvtgQKiK0KkgnZ/raMujRWEJbTlFq8LNms7ZSTzUwxG
+	 uNIPibi1D7W3xIJj+KnDBfwpG/aXAAqh5Zc+F7nt6jE/bmH34+7Uaj0lCymxV0CjzB
+	 vm97wSKUBqfpBN5O3XqTDk9fC3kQbWfqU9pi1dJPfT8ZcVpAkNaKFr700hJ5kNAB/p
+	 5IlqFSxzr9YKh0JMFDlvAlb8eR/RUpD48so7YBYXqKdjdFTSDjRmbThJz+m78NX3gB
+	 XOZoQ8+fVvUKQ==
+Received: from kr1-hmac-real-7 ([10.174.201.129])
+  by cvsmtppost101.wmail.worksmobile.com with ESMTP id R4WwfEwtSUenojrSLxPJ2A
+  for <linux-fsdevel@vger.kernel.org>;
+  Fri, 04 Dec 2026 06:34:40 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796366080; bh=mG6WqFcGQSK/tuzfOOgy9v7qfRUU+7MZTGqSbBpE+n0=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=mGpdsEdluQYRUq+V+xkNNxhqy3XbVdTw+0QyUhSf7JssHrsbDkdGEWAouGq7tFfdB
+	 CZnsxTEeHEpPyXZviU1BSnqVmwwidCEFGn5AKDnkIHg90GsmA/RWFBOrmuU3rEvMuU
+	 Huemp4GIABpIE1FrpTnl/uuRhKUbVzUmb3UcsN9LGQl5WsODGPQLJxLoCfEseKkI4N
+	 wUT99BP2y63OfRC1t/aq6H7nHeZxAg/tDc2hWxBo4B7WzJsb7+ZwPTcW6BZGXdHagx
+	 TQ3DRrZ4qeefWVASQVA8BnZE31uG+Nvuh1qK+S1fPT/RyTabg58HFzAeIelIyf/KRI
+	 F0AwV9i3Sd2wQ==
+X-Session-ID: FmQ3pg10SlqeeQJFbakdsg
+X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: eqbqKqMlFqJZ+HmmaAMq+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp103.wmail.worksmobile.com with ESMTP id FmQ3pg10SlqeeQJFbakdsg
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Fri, 04 Dec 2026 06:34:40 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Viacheslav Dubeyko <slava@dubeyko.com>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>
+Cc: Ozgun Kultekin <ozgunkultekin@gmail.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] hfsplus: validate attribute key name length on every read path
+Date: Fri,  4 Dec 2026 15:34:39 +0900
+Message-ID: <179636379461.1106205.12507366887678809732@skku.edu>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -57,145 +87,190 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 34/35] mm/hugetlb_cgroup: charge faults to mm->owner
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-34-9bbeabb555d2@kernel.org>
-Date: Fri, 4 Dec 2026 14:33:45 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>,
- Mina Almasry <almasrymina@google.com>,
- Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>,
- Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>,
- Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>,
- Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>,
- James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>,
- Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>,
- Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>,
- Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>,
- Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>,
- Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>,
- Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- linux-mm@kvack.org,
- linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>,
- linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org,
- Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>,
- Jiaqi Yan <jiaqiyan@google.com>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <37685587-2A0E-426C-9A26-713AA1C64FC5@linux.dev>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-34-9bbeabb555d2@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+Attribute keys carry an outer key length and an embedded Unicode name
+length. hfsplus_attr_bin_cmp_key() trusts the embedded length, so an
+inconsistent key can make it read beyond the key buffer.
 
+Validate the lengths in a common helper used by hfs_brec_keylen() and
+hfs_bnode_read_key(). The latter covers keys copied while inserting a
+record, updating a parent, or splitting a node. Check that the record is
+large enough before reading the embedded length, and include the node and
+record numbers in corruption messages.
 
-> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> =
-wrote:
->=20
-> We can bypass hugetlb cgroup limits when a kernel thread faults in
-> hugetlb pages for a user process: __hugetlb_cgroup_charge_cgroup()
-> charges the hugetlb cgroup of current, and kernel threads usually live
-> in the root cgroup, which has no limit.
->=20
-> For example, a KVM's async page fault repeats a fault of a vCPU that
-> just failed at the limit in a kworker, which then charges the root
-> cgroup:
->=20
->    vCPU thread                     kworker
->    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D                     =3D=3D=3D=3D=3D=
-=3D=3D
->    __kvm_mmu_faultin_pfn()
->      hva_to_pfn(), FOLL_NOWAIT
->        hugetlb_alloc_folio()
->          charge fails
->        KVM_PFN_ERR_NEEDS_IO
->      kvm_setup_async_pf()
->                                    async_pf_execute()
->                                      get_user_pages_remote()
->                                        hugetlb_alloc_folio()
->                                          charges the root
->=20
-> Let's fix it by charging the hugetlb cgroup of mm->owner whenever we
-> allocate or reserve for an mm, like memcg does. If we don't allocate =
-for
-> a specific mm, we use current->mm, again like memcg. Unlike memcg, =
-which
-> falls back to the root cgroup, we fail the charge if the mm has no =
-owner
-> (anymore), as we would otherwise bypass the limits again. As mm->owner
-> depends on CONFIG_MEMCG, nothing changes without it.
->=20
-> This changes the charged hugetlb cgroup in these scenarios:
->=20
-> (1) Kernel threads that fault on a user mm, such as KVM async page
->     faults, kvm_xen_set_evtchn() in the irqfd work item and
->     iommu_sva_handle_mm(), now charge the cgroup of mm->owner instead
->     of the root cgroup.
-> (2) vhost kthread workers, which join the cgroups of the task that
->     created them, now charge the cgroup of mm->owner.
-> (3) With cgroup v1, threads of a process that are in different hugetlb
->     cgroups now all charge the cgroup of mm->owner.
-> (4) Processes that fault on the mm of another process, such as a
->     userfaultfd monitor (UFFDIO_COPY) or remote GUP through ptrace,
->     /proc/pid/mem or process_vm_writev(), now charge the cgroup of the
->     target's mm->owner instead of their own cgroup.
->=20
-> ... which should just be the right thing to do.
->=20
-> This has low urgency, as it only affects hugetlb cgroup limits. Let's
-> not CC stable, as this might not be particularly easy to backport.
->=20
-> Fixes: 6d76dcf40405 ("hugetlb/cgroup: add charge/uncharge routines for =
-hugetlb cgroup")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Fixes: 3e05ca20fb57 ("hfsplus: add functionality of manipulating by records in attributes tree")
+Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+Changes in v2:
+- Move attribute-key validation into a helper used by both
+  hfs_brec_keylen() and hfs_bnode_read_key(), covering insert, parent
+  update, and node-split key copies, as requested by Viacheslav Dubeyko.
+- Reject short records before reading the embedded name length, return
+  immediately after an oversized outer key, and report the name length,
+  key length, node ID, and record index.
+- Rebase on Ozgun Kultekin's v5 key-buffer-size series.
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+v1: https://lore.kernel.org/all/179619831256.1663618.16544869010167759924@skku.edu/
+Base series: https://lore.kernel.org/all/20261201094246.80197-1-ozgunkultekin@gmail.com/
 
-Thanks.
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
+
+Tested with setxattr-driven attribute-tree node splits on a valid HFS+
+volume; the attributes remain readable after remount.
+
+The reproducer is attached to my reply in the v1 thread.
+
+ fs/hfsplus/bnode.c      | 12 +++++++++++-
+ fs/hfsplus/brec.c       | 43 ++++++++++++++++++++++++++++++++++-------
+ fs/hfsplus/hfsplus_fs.h |  4 +++-
+ 3 files changed, 50 insertions(+), 9 deletions(-)
+
+diff --git a/fs/hfsplus/bnode.c b/fs/hfsplus/bnode.c
+index d91714e97b9b..97e570b10853 100644
+--- a/fs/hfsplus/bnode.c
++++ b/fs/hfsplus/bnode.c
+@@ -71,7 +71,7 @@ u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32 off)
+ 	return data;
+ }
+ 
+-void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
++void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off, u16 rec,
+ 			u32 key_capacity)
+ {
+ 	struct hfs_btree *tree;
+@@ -90,6 +90,16 @@ void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
+ 		pr_err("hfsplus: Invalid key length: %u\n", key_len);
+ 		return;
+ 	}
++	if (tree->cnid == HFSPLUS_ATTR_CNID) {
++		u16 rec_off;
++		u16 rec_len = hfs_brec_lenoff(node, rec, &rec_off);
++
++		if (hfs_brec_len_invalid(node, rec_len) || rec_off != off ||
++		    !hfsplus_attr_key_valid(node, rec, off, key_len, rec_len)) {
++			memset(key, 0, key_capacity);
++			return;
++		}
++	}
+ 
+ 	hfs_bnode_read(node, key, off, key_len);
+ }
+diff --git a/fs/hfsplus/brec.c b/fs/hfsplus/brec.c
+index c56ca7a852b1..babbd51a9db6 100644
+--- a/fs/hfsplus/brec.c
++++ b/fs/hfsplus/brec.c
+@@ -18,6 +18,34 @@ static struct hfs_bnode *hfs_bnode_split(struct hfs_find_data *fd);
+ static int hfs_brec_update_parent(struct hfs_find_data *fd);
+ static int hfs_btree_inc_height(struct hfs_btree *);
+ 
++bool hfsplus_attr_key_valid(struct hfs_bnode *node, u16 rec, u32 key_off,
++			    u16 key_len, u16 rec_len)
++{
++	const u16 min_key_len =
++		offsetof(struct hfsplus_attr_key, key_name.unicode);
++	u16 name_len;
++
++	if (node->tree->cnid != HFSPLUS_ATTR_CNID)
++		return true;
++
++	if (rec_len < min_key_len) {
++		pr_err("hfsplus: attribute record length %u is too short for key length %u in node %u record %u\n",
++		       rec_len, key_len, node->this, rec);
++		return false;
++	}
++
++	name_len = hfs_bnode_read_u16(node, key_off +
++			offsetof(struct hfsplus_attr_key, key_name.length));
++	if (name_len > HFSPLUS_ATTR_MAX_STRLEN || key_len > rec_len ||
++	    key_len != min_key_len + 2 * name_len) {
++		pr_err("hfsplus: invalid attribute name length %u for key length %u in node %u record %u\n",
++		       name_len, key_len, node->this, rec);
++		return false;
++	}
++
++	return true;
++}
++
+ /* Get the length and offset of the given record in the given node */
+ u16 hfs_brec_lenoff(struct hfs_bnode *node, u16 rec, u16 *off)
+ {
+@@ -62,10 +90,11 @@ u16 hfs_brec_keylen(struct hfs_bnode *node, u16 rec)
+ 
+ 		retval = hfs_bnode_read_u16(node, recoff) + 2;
+ 		if (retval > node->tree->max_key_len + 2) {
+-			pr_err("keylen %d too large\n",
+-				retval);
+-			retval = U16_MAX;
++			pr_err("keylen %d too large\n", retval);
++			return U16_MAX;
+ 		}
++		if (!hfsplus_attr_key_valid(node, rec, recoff, retval, len))
++			return U16_MAX;
+ 	}
+ 	return retval;
+ }
+@@ -148,7 +177,7 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
+ 	 * at the start of the node and it is not the new node
+ 	 */
+ 	if (!rec && new_node != node) {
+-		hfs_bnode_read_key(node, fd->search_key, data_off + size,
++		hfs_bnode_read_key(node, fd->search_key, data_off + size, 1,
+ 				   fd->key_capacity);
+ 		hfs_brec_update_parent(fd);
+ 	}
+@@ -168,7 +197,7 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
+ 
+ 		/* get index key */
+ 		hfs_bnode_read_key(new_node, fd->search_key,
+-				   HFS_BNODE_FIRST_REC_OFF, fd->key_capacity);
++				   HFS_BNODE_FIRST_REC_OFF, 0, fd->key_capacity);
+ 		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
+ 
+ 		hfs_bnode_put(new_node);
+@@ -468,7 +497,7 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 		fd->bnode = hfs_bnode_find(tree, new_node->parent);
+ 		/* create index key and entry */
+ 		hfs_bnode_read_key(new_node, fd->search_key,
+-				   HFS_BNODE_FIRST_REC_OFF, fd->key_capacity);
++				   HFS_BNODE_FIRST_REC_OFF, 0, fd->key_capacity);
+ 		cnid = cpu_to_be32(new_node->this);
+ 
+ 		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
+@@ -481,7 +510,7 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 				goto out;
+ 			/* restore search_key */
+ 			hfs_bnode_read_key(node, fd->search_key,
+-					   HFS_BNODE_FIRST_REC_OFF,
++					   HFS_BNODE_FIRST_REC_OFF, 0,
+ 					   fd->key_capacity);
+ 		}
+ 		new_node = NULL;
+diff --git a/fs/hfsplus/hfsplus_fs.h b/fs/hfsplus/hfsplus_fs.h
+index 43062f056f8c..963c664172ca 100644
+--- a/fs/hfsplus/hfsplus_fs.h
++++ b/fs/hfsplus/hfsplus_fs.h
+@@ -405,7 +405,7 @@ void hfs_bmap_free(struct hfs_bnode *node);
+ void hfs_bnode_read(struct hfs_bnode *node, void *buf, u32 off, u32 len);
+ u16 hfs_bnode_read_u16(struct hfs_bnode *node, u32 off);
+ u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32 off);
+-void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
++void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off, u16 rec,
+ 			u32 key_capacity);
+ void hfs_bnode_write(struct hfs_bnode *node, void *buf, u32 off, u32 len);
+ void hfs_bnode_write_u16(struct hfs_bnode *node, u32 off, u16 data);
+@@ -427,6 +427,8 @@ bool hfs_bnode_need_zeroout(struct hfs_btree *tree);
+ /* brec.c */
+ u16 hfs_brec_lenoff(struct hfs_bnode *node, u16 rec, u16 *off);
+ u16 hfs_brec_keylen(struct hfs_bnode *node, u16 rec);
++bool hfsplus_attr_key_valid(struct hfs_bnode *node, u16 rec, u32 key_off,
++			    u16 key_len, u16 rec_len);
+ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len);
+ int hfs_brec_remove(struct hfs_find_data *fd);
+ 
+-- 
+2.43.0
 
