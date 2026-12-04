@@ -1,83 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342886;
-	b=eiqHSDlDEOSzzKecNg9Xkv+J/foqAYfT47gxX5Zbp8Xpk6RoLkEBgSxkAE/V6npTou4A
-	 /eNjg9/Mfgn5kIXnIjc0xB0i8yjk0P0yCJN4AFh8MOlJvyotGWO4kYwAvJHLxXiP9E7fG
-	 mRIs9mUHG7ugWMwP9GZfJpOifXyMcaU1Si8hzbZHV7Kh2Do9UihQHgZlQEzwTCqzBrrKQ
-	 oMXhnzXqjEeD6b6d8KkLlami1HxWjJm7SUcpetxP23ptUlVdH4cFTwBMFqc6o6kXNVEBa
-	 IXMTm7So8svx3SAKWzi3JZpz4jmQjax3mFCR1oDtiHZyIxbP2UHWntXbIGNVFmLsYWA==
+	t=1796344510;
+	b=KgsSugiCPmoFuDme3XUwSjxuQTH3FiIg9uLHX780yeuh1ZutXoud3CmOyQTkYf5Ev4Cg
+	 I7eGgkGGPoB4FpQbeGNAD+Z8BkQvSq+84+Z+M8Sthz7BYquYbDtg1mLAN+TYCDt1QtT/x
+	 x+Y0wnIndD+YfNx6TS/QxhAp3gnkyTnazHBis+UrCxpfJlJeu4NSBRjmy4Sf+vnUk/Q/Q
+	 eeBJ+5WwHJQt2TQfzM+edLK+yHA5HHAUd9tLguAeQrNO+gPK+dfsUg3FMYwMSUmHwHuix
+	 5RPPU4DL9vYyrgXa/cVgl6iAFcbc73jU2OZm/lnC9DnJmzpAjJXhhY24jTuGnXlDIcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342886;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:
-	 References:In-Reply-To;
-	bh=xvLIQjajPr+KoOVi4xorvcXmrJtrJ9CM6fejSu22d64=;
-	b=gFwCu57K+uo/e1LdAUDYHS9sWnG/XcfrKusiOvVsNuYP7DeI7IyIvP/f8/oaw/++L0AT
-	 pquuR7MQigneOs5d5Su7DkMq3ho+DiPwqv+DXpzXCaiminP3WmoAcMDqcN95rVCXbIH1F
-	 cpgG3wyrlXv3SiYWpW7lGkC2uKW8eDIpWIsyIrnpoyOITYDp73OP19jYj3GQ0jQm+6SNp
-	 c8K+jOfRO0mb1Q7MogaXXTg2nF8EGoWCwsLoa2b6FHSdBz1HuwcglI03XYx6gr+sStidg
-	 +JWLU054X9DqizuOAjzIqCgl3MC4Du4JlPtxb3zJaz3m9PqGbot+gfvZ+tB7UpMzUXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344510;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ukopjMGnRW/XFaTlf1VmUQ9PPLTyUUd7yf/WTLwL+gk=;
+	b=xa9biE3/7Uo+vwHcperosBriUk6uMU+xGt8avzJpyZA0HX5Sd+HvH6ZPNLDRPsA3K37i
+	 ASZb4+rYxLehI72sYzj/UEO+iMXV38m4DY3qYLnFPn5QjuxYArDQFWFze9odXfZoYzOnr
+	 0U+RhLLAaMUp3iQYTyenbYUwN6zxRZaHobExtv01Zx9gU79mhNP/L5ryv0CUGV0VthhXj
+	 B5m+aTdBWU3EMXS9jCqlMNWQ6c1HtKJMMUTYODuZU/DIEhVk82oURuUiQoaNdTRgUYIfV
+	 US+DoQPjq/v98mdgfgdkMHakZIJnaSjGcr5E+Biso3MbrwIrwptTwUW2dvUU0YZmaQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e8wBb3Ty;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=tnLJf0aw;
+	arc=none smtp.remote-ip=203.205.221.231
+Received: from out203-205-221-231.mail.qq.com (out203-205-221-231.mail.qq.com [203.205.221.231])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E00606A322
-	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 00:08:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3E00606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D15B3606A334;
+	Fri,  4 Dec 2026 00:35:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D15B3606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e8wBb3Ty
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso2091775e9.2
-        for <linux-fsdevel@vger.kernel.org>; Thu, 03 Dec 2026 16:08:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796342884; x=1796947684; darn=vger.kernel.org;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=xvLIQjajPr+KoOVi4xorvcXmrJtrJ9CM6fejSu22d64=;
-        b=e8wBb3Tym3Y4sbR084I6d+nsxh1HIweWLgG21AJxIpl/s2BjcwvoGFuGMQR9rSXeY3
-         iNJ0d6nuj6aF9vTgxOgm61sVqharg4N/99e4+Reqq4EO8mjhf7Atpbmh0Lkx4YA7yZjH
-         b+tDh8pjrPyq807dizUcUmMIAJKTpSn0ZBcoNtfcFU1oKpsAWrx0NZWwhdk6B0ZYhmEE
-         jJYs7uhOCPnjMSyNIQOKDAH9MA3hAoa7/b8/BKwEKX71wpU+aoAX96yPUa71S7F7Glje
-         VcXH87TwnNeV/zq0ms3yVYn9Ir+H3qtwfjaDQmnlCcsGv7ukdJUxO8xVSTHuA6MIrLVj
-         BOYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796342884; x=1796947684;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=xvLIQjajPr+KoOVi4xorvcXmrJtrJ9CM6fejSu22d64=;
-        b=tBnLpLEDZkEG/JfMyePgmWmUWvGi0RS8p1iIv5cAjeaBYgDWSNzmrtL6bkX81FPa4u
-         NjAFztd6HVVfBrDPrmkbF5h9V4TuKcPlKHl+v8EUAlKtC8chfduWlWwkFE7oVqvstc6o
-         dFH2D0x9S1WgMbnAib4O99T98bqwElFtwS09oIb7AxHjhpc4kILxJmhz87JQ1Mi5irwq
-         7fCXQx69VPZKb06ZuzGQ1+zewsfR1tThB2XXOwmeSHmfSBEw4YfZsMhUxN34/wFdHX+0
-         SClUjTWv72TjE1FsXFuCn6+dh18vEKxU+yV8C5M3Cvw+tB1nRTa73VXoe0dF7hQyc6Us
-         cvxg==
-X-Forwarded-Encrypted: i=1; AL+hErGgfwm+Dsi3ruwsGll1sCgyvrgyNkKivlK3glUHRUOAPHIhh87OHtil20N+PQM7aejaioOuQqtDr8axYpQ/@vger.kernel.org
-X-Gm-Message-State: APuU4Z8vwQOUDQWlZ1cUwSkVSmKD+BBGfUXbf57AqWzdtwF7RZSFAIC/
-	4SOmkXQYJEv67F9YG36OkmlZBknRLiN9ij/7QfG/9153p5r4V/baRfRA
-X-Gm-Gg: AZFdTZdWWT8vbdl6HMxVYQkPScoI/09EgQ5vxIpPdoEHD/NeuaN44ci0h7ExUBRZgKe
-	WRHQWmnXi9kYnkdRtdeRK+Ihz7Rrdei0tPWDsDzmUnErtE6WejLMNHqVCOC202Lc0/z8XHKPKfn
-	ZuIiBUswGZpFrM6ceHRHQGnWYVGQhLeE7xRsXqvw0nwhEbkQcbrehqhLUchJSzfGk49bgNxRB8w
-	JGHT8Xr9mHvjB2UeaOPGnWh2/Yy8eunXoHug2IrPgaEWpsc7FJRdYEQ6nzHx6KaYPqLIP+pp9bU
-	9TToPwYUSwoRc6bFwn+mtoagQjKAwR4DTcpP91ByXTrcQpqiHu8JHbfEbWFauLayjOmbFv9TMZi
-	Yrevq2fzo4XJ3vceyFeOuztOt4KrfizajtyVs6fbg+8vkBBK7fV/2/9Q+mbCW9rhFheDvb7A2VN
-	fozWCdirjBvygxKyfvekaBEknN7AgE3WMnFwOMPCQFbjd/M6dksZAAyY8dZkLmYXieTeZqq/1YZ
-	wLJWVo9eZlfHHsW1HIuO4ML3XdgUaZaCnzO4KXcVi9WcGVAQ3eGz2dC8DNhO1WWYbUkZyav1pmu
-	vjZcLeinyH9jCgNnBUWlRhaVNA==
-X-Received: by 2002:a05:600c:3547:b0:4bb:7e4e:de69 with SMTP id 5b1f17b1804b1-4bbeb8bbfd7mr4138495e9.20.1796342884228;
-        Thu, 03 Dec 2026 16:08:04 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea0b7f47sm9436845e9.0.2026.12.03.16.08.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 16:08:03 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=tnLJf0aw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796344500; bh=ukopjMGnRW/XFaTlf1VmUQ9PPLTyUUd7yf/WTLwL+gk=;
+	h=From:To:Cc:Subject:Date;
+	b=tnLJf0awt6WBKKtgdvd3zcAXIb3Rb0wYpP/qqgbRzELy6T/nTtu8LVtRIi2nJCvqY
+	 vtyKwr2DI/bEN4MMWsBLv2UzgZcAFzveIfBnrGc53Yj4Xt77gXXKvJwpM9qYDX9t/9
+	 1fOK264cdRwdwV2UdS/xWJwHsbCuZ/iVXEzKSWvg=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 8B6B56F2; Fri, 04 Dec 2026 08:34:54 +0800
+X-QQ-mid: xmsmtpt1796344494tq5neslri
+Message-ID: <tencent_06514DECB95B4A2BB120C9373541E0D2890A@qq.com>
+X-QQ-XMAILINFO: OPDQNGCUQ3qLpunXSaH3BgyurA1DZ5CFKpv3oNIVCYAKPKZwogvjoM16pbTzDh
+	 Lkl2lwQLn2L1mEZC38PyRtHDXSAvNi8V506gHyPKBAMbweCSDpajbv5HAIxT1HQr+COQpAeRKdEL
+	 ZneBBXgugjB1Mt0sPTeZTj9lzyi3xvjyvrRy+KrK/iFKxqIDONm9dfdQpNJ7e4ZY5c4tgAex6WXX
+	 OAd2p3TjXa6ys9FuQBR6JCXfWJHiZRBgODNhfgqTq31IJChNDhWteufUblNGrFx7p2aUAsnnnQDm
+	 s8Ge+K03Id5+IaTOz+uMjpoTmkfH2FnljzasnuN7/oRzPEcirylDxGMCWsRNxdW6fZa5ThUntfEb
+	 HDsyuxZm0/E4MZA1ztRJeDVUWYValAhZ/hAVYVP/50AJP9F6OmQJVXBBlEUfvQpz15xzcvmAH6U3
+	 WaZKS1a5D2Mme6VoG06wOmOLNiuYY1YDNKqCyex/fLTu9c8XwHKSAk49FlVdsmwdkYqWtMkLIiJU
+	 VIwgTEJaV084pna22B95zPRby0g0KBFbtCpe1mUhQl5TPuQSDcfkqcb+WDG6KM7x2VAqXiEHRaA4
+	 bfpk2kCZVe48CGxACjnW2+tyUgNV9KLyruypd4rOZFEqe1HH/KqgVOlXBGfOIR7ygfThsdX9IJGT
+	 QChpN2dk2baJ7cT8bLm/rKGXrvHfiKCJVS8QSJkul8MwXKDTQGxgAoJVMfdgkA0UM3ns9tO5t2YB
+	 nX9TtZljMkUW6b0RqazCN/sgG58Y7z301DbFtArB0IHWYmc7oxQz9EUvXR45AdV4uxWCRJ8LPLQn
+	 l0pm/rBcKi9ruw4Zi59nokJeVG7efBqPh6Hd+918f89Op3oH0nZYk+h2ys9dhS9TclYnw0JAPMhR
+	 MFJ/jbZPuK2hH6WGj6e56AKucofdF+V+ktlzOS9pAoJDtY8Jeswxbw1SImfRHK6BF+cANRSJ43qj
+	 MHS8CqJlp4lEr4B4kBOLoGFwzOCeZ+eH0Miwt8iEZrDaNBLpe9oOiP53y3T8IVNpqZgc8I5NYPfk
+	 RCpo6uQxzBDvxo/EcGJIqr89qAxTzUbVB8MonO42dUzD9iO7LeOW9fgm3FzbUXyTGFkG6CDGozhN
+	 +LMKy7
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Shuai Liu <847807867@qq.com>
+To: linux-ext4@vger.kernel.org
+Cc: tytso@mit.edu,
+	jack@suse.cz,
+	adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	yi.zhang@huawei.com,
+	djwong@kernel.org,
+	zhaimingbing@cmss.chinamobile.com,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com,
+	lkp@intel.com,
+	Shuai Liu <847807867@qq.com>
+Subject: [PATCH v4] ext4: reject runtime casefold enablement
+Date: Fri,  4 Dec 2026 08:34:50 +0800
+X-OQ-MSGID: <20261204003450.720601-1-847807867@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -86,218 +88,245 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=60514c57eff70d94500c183e211aa5ada7f2155d491074df85a5d4329f9c;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Fri, 04 Dec 2026 01:07:58 +0100
-Message-Id: <DNBIELTZPYTD.3DYIH3G2S1GWY@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
-From: "koraynilay" <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261202215427.798262-1-koray.fra@gmail.com>
- <20261202215427.798262-8-koray.fra@gmail.com>
- <CAOQ4uxj8apXMryrEe6rxr3J-GxkosQi0_bswBebe=+Q4Nwr2Kg@mail.gmail.com>
- <DNBG4CTMANHS.3R8P5B5RXPPKW@gmail.com>
- <CAOQ4uxg0uUY8WAS8gZtmVwdkVNwwVt+wknYh3OxCmD89SyOc=g@mail.gmail.com>
- <DNBGY6MXWJKQ.2CUSAV3EEWYWB@gmail.com>
- <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
- <CAOQ4uxhTgXAvinFnbsdt2XkBiBXtJUXUk4X6XSu9Wpg598QaYA@mail.gmail.com>
- <DNBHRDG9W7P2.3O58E7BX732IA@gmail.com>
- <CAOQ4uxgDr2ENDzRN8CpOZw6VVvr7kLbFjw1qaTtN=Y7pn_-P8A@mail.gmail.com>
-In-Reply-To: <CAOQ4uxgDr2ENDzRN8CpOZw6VVvr7kLbFjw1qaTtN=Y7pn_-P8A@mail.gmail.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
---60514c57eff70d94500c183e211aa5ada7f2155d491074df85a5d4329f9c
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+When EXT4_IOC_SET_TUNE_SB_PARAM is used to enable the CASEFOLD incompat
+feature on a mounted filesystem, ext4_sb_setparams() commits the feature
+bit to the on-disk superblock and the in-memory sbi->s_es copy while
+sb->s_encoding is left NULL, because ext4_encoding_init() only runs from
+the mount path.  A subsequent FS_IOC_SETFLAGS setting FS_CASEFOLD_FL on
+a directory succeeds, and any lookup in that directory dereferences the
+NULL encoding:
 
-On Fri Dec 4, 2026 at 12:45 AM CET, Amir Goldstein wrote:
-> On Fri, Dec 4, 2026 at 12:37=E2=80=AFAM koraynilay <koray.fra@gmail.com> =
-wrote:
->>
->> On Fri Dec 4, 2026 at 12:29 AM CET, Amir Goldstein wrote:
->> > On Fri, Dec 4, 2026 at 12:07=E2=80=AFAM koraynilay <koray.fra@gmail.co=
-m> wrote:
->> >>
->> >> On Thu Dec 3, 2026 at 11:59 PM CET, koraynilay wrote:
->> >> > On Thu Dec 3, 2026 at 11:52 PM CET, Amir Goldstein wrote:
->> >> >> On Thu, Dec 3, 2026 at 11:20=E2=80=AFPM koraynilay <koray.fra@gmai=
-l.com> wrote:
->> >> >>>
->> >> >>> On Thu Dec 3, 2026 at 6:45 PM CET, Amir Goldstein wrote:
->> >> >>> > On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@g=
-mail.com> wrote:
->> >> ...
->> >> >>> >> +|                        | ``FS_XFLAG_FILESTREAM``        |
->> >> >>> >> ++------------------------+--------------------------------+
->> >> >>> >> +|                        | ``FS_XFLAG_COWEXTSIZE``        |
->> >> >>> >> ++------------------------+--------------------------------+
->> >> >>> >> +|                        | ``FS_XFLAG_CASENONPRESERVING`` |
->> >> >>> >> ++------------------------+--------------------------------+
->> >> >>> >> +|                        | ``FS_XFLAG_PROJID``            |
->> >> >>> >> ++------------------------+--------------------------------+
->> >> >>> >> +|                        | ``FS_XFLAG_HASATTR``           |
->> >> >>> >> ++------------------------+--------------------------------+
->> >> >>> >
->> >> >>> > Still very much not happy about this section.
->> >> >>> > How about merging only some of it with with XFLAGS table above
->> >> >>> > For example:
->> >> >>> >
->> >> >>> >> +| Flag Macro                     | Hex Value  | Xflags mode |=
- Flags mode  | Description and Constraints                           |
->> >> >>> > ...
->> >> >>> >> +| ``FS_XFLAG_CASEFOLD``          | 0x00040000 | RO | RW  | Ca=
-se-insensitive lookups.                             |
->> >> >>> >> ++--------------------------------+------------+--------+-----=
---------------------------------------------------+
->> >> >>> >> +| ``FS_XFLAG_CASENONPRESERVING`` | 0x00080000 | RO |  -  | Ca=
-se not preserved in directory lookups.              |
->> >> >>> >> ++--------------------------------+------------+--------+-----=
---------------------------------------------------+
->> >> >>> >> +| ``FS_XFLAG_PROJID``            | 0x00100000 | RW |  -   | P=
-roject ID value flag (VER1).                         |
->> >> >>> >> +|                                |            |        | Upda=
-tes require ``init_user_ns``.                     |
->> >> >>> >> ++--------------------------------+------------+--------+-----=
---------------------------------------------------+
->> >> >>> >> +| ``FS_XFLAG_COMPR``             | 0x00200000 | RO | RW  | Co=
-mpressed file flag.                                 |
->> >> >>> >> ++--------------------------------+------------+--------+-----=
---------------------------------------------------+
->> >> >>> >> +| ``FS_XFLAG_ENCRYPT``           | 0x00400000 | RO | RO | Enc=
-rypted file flag (fscrypt). Read-only.             |
->> >> >>> >> ++--------------------------------+------------+--------+-----=
---------------------------------------------------+
->> >> >>>
->> >> >>> Oh, yeah, the 2 columns for RO/RW are nicer and I can add a colum=
-n so we
->> >> >>
->> >> >> Yes.
->> >> >>
->> >> >>> have "Flag Macro" "XFlag Macro" ((I really don't like "Xflag")) a=
-nd have
->> >> >>> only 1 table instead of 2?
->> >> >>
->> >> >> One table, yes.
->> >> >> Writing all the flags there like this and their hex values:
->> >> >>
->> >> >> FS_XFLAG_ENCRYPT | FS_XFLAG_ENCRYPT
->> >> > (Assuming you meant FS_XFLAG_ENCRYPT | FS_ENCRYPT_FL)
->> >> >>
->> >> >> I think it's just silly and has no place in this doc.
->> >> >
->> >> > Hmm, can you check how it looks? https://koraynilay.neocities.org/v=
-fs-masks/fileattr
->> >> > (don't mind the unclear writing in the note above it, I haven't rea=
-d it
->> >> > manually yet)
->> >
->> > In my eyes it is ugly, because it looks like a page from a spec, which
->> > is not what
->> > this doc is about, but I can get over it if it means so much to you.
->> >
->> > How exactly is this:
->> >
->> >  | ``NOCOMP``       |   -   | RW  |  ....
->> >  +------------------------+-----+-------+-----------------------------=
---------------------------+
->> >   | ``COMPR``          | RO | RW  | Compressed file flag.
->> >
->> > Less informative than your expanded form?
->> >
->> > As a design/overview doc, what is missing to you when you read this?
->>
->> A way to see, at a glance, which flags already got converted to xflags
->> and which not.
->> While I like this because it's informative, thinking about it it would
->> be pretty useful for the
->> > Please document the rule that a filesystem should accept masks on set
->> > only after all of its writable FS_*_FL flags have xflag counterparts,
->> > because FS_IOC_SETFLAGS of a flag without an xflag will fail with
->> > EOPNOTSUPP. Until then, use get_only_masks.
->> part from the first email, so developers can see how many of their flags
->> need to be converted and decide if it's worth the effort or not.
->>
->> This way they don't have to grep around and still not be 100% sure (or
->> they just make their LLM generate a table like this).
->>
->> > As a design/overview doc
->> Personally I don't mind if it's in this exact doc or not, but if not,
->> where would we put it?
->>
->> (I am also totally fine with keeping 1 general table like this
->> >  | ``NOCOMP``       |   -   | RW  |  ....
->> >  +------------------------+-----+-------+-----------------------------=
---------------------------+
->> >   | ``COMPR``          | RO | RW  | Compressed file flag.
->> and have the table with only the conversions by itself (like in this
->> patch).)
->>
->
-> We are talking past each other.
->
-> I didn't mean to remove any INFORMATION that you included in your
-> docs, I just proposed a compact format for the same exact
-> information that was in two bloated tables inside one compat
-> table, so I ask again: what information is missing in the table
-> format that I proposed?
->
->> >  | ``NOCOMP``       |   -   | RW  |  ....
->
-> is a non converted old flag entry
->
->> >   | ``COMPR``          | RO | RW  | Compressed file flag.
->
-> is a readonly converted flag
->
->> >   | ``BTIME``          | MRW | -  | Birth time.
->
-> a masks only flag
->
-> What information does it not describe that you want another table or more
-> columns to describe?
+Reproducer trace from syzbot:
+  mount(ext4) -> EXT4_IOC_SET_TUNE_SB_PARAM(enables casefold) ->
+  mkdir -> FS_IOC_SETFLAGS(FS_CASEFOLD_FL) -> open triggers lookup ->
+  utf8_casefold(NULL, ...) -> utf8nlookup+0x39 NULL ptr deref -> GPF
 
-Ah, I'm sorry, yeah I understand now, that makes sense.
-Basically it's "concept" "xflag support" "flag support" and if someone
-wants to see the actual macros they can just grep the concept string and
-find both, right?
+Runtime casefold enablement cannot be made safe on a live superblock:
+the feature flag in sbi->s_es, sb->s_encoding, sb->s_encoding_flags and
+the case-insensitive dcache operations are all consumed by lockless
+readers (ext4_match(), dentry allocation, dirhash) and cannot be
+ordered against each other without adding locking to hot paths.  A
+failed utf8_load() after the feature is committed would also leave an
+on-disk CASEFOLD feature that the filesystem can never mount again,
+and concurrent enablement attempts can desync sb->s_encoding_flags
+from the on-disk value.
 
-Thanks,
-koraynilay
+Reject the enablement at validation time by dropping CASEFOLD from
+EXT4_TUNE_SET_INCOMPAT_SUPP; casefold must be enabled offline with
+tune2fs, which writes the feature and the encoding fields together.
+Standalone encoding updates are rejected as well, as they only served
+the runtime enablement path.
 
-> Thanks,
-> Amir.
+This also fixes a build failure with CONFIG_UNICODE=n, where
+ext4_ioctl_set_tune_sb() referenced sb->s_encoding, which struct
+super_block only defines when CONFIG_UNICODE is enabled.
 
+test_validate_tune_sb_params() is updated to expect -EOPNOTSUPP for
+runtime casefold enablement.
 
+Verified with QEMU/KASAN two-state testing of the reproducer chain
+above: the unpatched kernel reports GPF in utf8nlookup, the patched
+kernel rejects the ioctl with -EOPNOTSUPP and the lookup chain stays
+clean.  fs/ext4/ builds with CONFIG_UNICODE=y and CONFIG_UNICODE=n.
 
---60514c57eff70d94500c183e211aa5ada7f2155d491074df85a5d4329f9c
-Content-Type: application/pgp-signature; name="signature.asc"
+Fixes: 04a91570ac67 ("ext4: implemet new ioctls to set and get superblock parameters")
+Link: https://syzbot.org/bug?extid=68178aa1e39c8606392e
+Link: https://lore.kernel.org/all/20261202100056.1419-1-zhaimingbing@cmss.chinamobile.com/
+Reported-by: syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
+Closes: https://syzbot.org/bug?extid=68178aa1e39c8606392e
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261203190908.N2uDMQIX-lkp@intel.com/
+Signed-off-by: Shuai Liu <847807867@qq.com>
+---
 
------BEGIN PGP SIGNATURE-----
+An independent fix for this bug was posted by Mingbing Zhai (Link
+above).  This version takes the alternative anticipated in the v3
+cover note and rejects runtime casefold enablement altogether,
+leaving the feature to offline tune2fs, rather than extending the
+runtime enablement path.
 
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxIEXgAKCRDmj22qf5IG
-XA/CAP9KxHGBWzO8lIEUpj//6Um7zbWyE4lhZycdT8cflK741gEAvN6YA31xmFoB
-MNYI1z2WRnK87DyAv07tS4H84RkxCAY=
-=lSOO
------END PGP SIGNATURE-----
+Changes in v4:
+  - Switch to rejecting runtime casefold enablement in
+    ext4_validate_tune_sb_params() by dropping CASEFOLD from
+    EXT4_TUNE_SET_INCOMPAT_SUPP: the feature flag in sbi->s_es,
+    sb->s_encoding, sb->s_encoding_flags and the case-insensitive dcache
+    operations are all consumed by lockless readers and cannot be
+    ordered safely against each other on a live superblock, so the
+    runtime enablement path cannot be completed reliably (Sashiko
+    review of v3)
+  - Drop the encoding probe, the tune_sb serialization mutex and the
+    smp_store_release()/READ_ONCE()/NULL-guard machinery, which are no
+    longer needed; ext4_encoding_init() is left unchanged
+  - Fix a build failure with CONFIG_UNICODE=n introduced by the v2/v3
+    s_encoding guards: struct super_block only defines s_encoding when
+    CONFIG_UNICODE is enabled (Sashiko; also caught by the 0-day build
+    robot, see the Closes link)
+  - Drop the now-unused SB_ENC_SUPP_MASK and the encoding branch of
+    ext4_validate_tune_sb_params(); standalone encoding updates are
+    rejected with -EINVAL
+  - Update test_validate_tune_sb_params() to expect -EOPNOTSUPP for
+    runtime casefold enablement
 
---60514c57eff70d94500c183e211aa5ada7f2155d491074df85a5d4329f9c--
+Changes in v3:
+  - Drop generic_set_sb_d_ops() call: updating sb->s_d_op at runtime races
+    with concurrent __d_alloc() readers of __s_d_op (Sashiko)
+  - Probe encoding loadability before committing the CASEFOLD feature, and
+    publish sb->s_encoding after the superblock update instead of loading
+    after mnt_drop_write_file(); prevents both an unmountable filesystem
+    when utf8_load() fails and the feature-committed-but-encoding-NULL
+    window (Sashiko)
+  - Serialise concurrent tune_sb enablement with a mutex to avoid leaking
+    a unicode_map (Sashiko)
+  - Publish s_encoding with smp_store_release() before s_encoding_flags
+    (Sashiko)
+  - Reject runtime casefold enablement when CONFIG_UNICODE=n (Sashiko)
+  - Found during QEMU verification: the feature gate in ext4_encoding_init()
+    must be kept; an earlier revision dropped it and broke mount on every
+    ext4 filesystem without casefold
+
+Changes in v2:
+  - Add NULL guard in ext4_match() and use READ_ONCE() on the s_encoding
+    reads in ext4_match(), ext4_fname_setup_ci_filename() and
+    ext4fs_dirhash() (Sashiko)
+  - Call ext4_encoding_init() while still holding the mnt write access
+    (Sashiko)
+  - Add Fixes tag (Sashiko)
+  - Move the ext4_encoding_init() stub for CONFIG_UNICODE=n into ext4.h
+
+ fs/ext4/ioctl-test.c | 12 ++++++------
+ fs/ext4/ioctl.c      | 43 +++++++++----------------------------------
+ 2 files changed, 15 insertions(+), 40 deletions(-)
+
+diff --git a/fs/ext4/ioctl-test.c b/fs/ext4/ioctl-test.c
+index 8cdb4f7dd639b..2108c050c60b5 100644
+--- a/fs/ext4/ioctl-test.c
++++ b/fs/ext4/ioctl-test.c
+@@ -595,8 +595,9 @@ static void test_sb_callbacks_and_setparams(struct kunit *test)
+ 
+ /*
+  * Verify ext4_validate_tune_sb_params rejects malformed mount_opts, invalid
+- * flags, out-of-range parameters, unsupported feature edits, and standalone
+- * encoding updates, while normalizing DIR_INDEX and CASEFOLD enablement.
++ * flags, out-of-range parameters, unsupported feature edits, standalone
++ * encoding updates, and runtime CASEFOLD enablement, while normalizing
++ * DIR_INDEX enablement.
+  */
+ static void test_validate_tune_sb_params(struct kunit *test)
+ {
+@@ -686,20 +687,19 @@ static void test_validate_tune_sb_params(struct kunit *test)
+ 	KUNIT_EXPECT_FALSE(test, uuid_is_null(&uu));
+ 	KUNIT_EXPECT_EQ(test, sbi->s_def_hash_version, DX_HASH_HALF_MD4);
+ 
+-	/* Encoding without CASEFOLD -> -EINVAL; with CASEFOLD -> UTF8_12_1 */
++	/* Standalone encoding updates -> -EINVAL */
+ 	memset(&params, 0, sizeof(params));
+ 	params.set_flags = EXT4_TUNE_FL_ENCODING;
+ 	params.encoding = EXT4_ENC_UTF8_12_1;
+ 	KUNIT_EXPECT_EQ(test, ext4_validate_tune_sb_params_test(sb, &params),
+ 			-EINVAL);
+ 
++	/* Runtime CASEFOLD enablement -> -EOPNOTSUPP */
+ 	memset(&params, 0, sizeof(params));
+ 	params.set_flags = EXT4_TUNE_FL_EDIT_FEATURES;
+ 	params.set_feature_incompat_mask = EXT4_FEATURE_INCOMPAT_CASEFOLD;
+ 	KUNIT_EXPECT_EQ(test, ext4_validate_tune_sb_params_test(sb, &params),
+-			0);
+-	KUNIT_EXPECT_EQ(test, params.encoding, EXT4_ENC_UTF8_12_1);
+-	KUNIT_EXPECT_EQ(test, params.encoding_flags, 0);
++			-EOPNOTSUPP);
+ }
+ 
+ /*
+diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
+index 83630cd40712c..a2e0fef6ff0ab 100644
+--- a/fs/ext4/ioctl.c
++++ b/fs/ext4/ioctl.c
+@@ -1269,13 +1269,16 @@ static int ext4_ioctl_setuuid(struct file *filp,
+ #define EXT4_TUNE_SET_COMPAT_SUPP \
+ 		(EXT4_FEATURE_COMPAT_DIR_INDEX |	\
+ 		 EXT4_FEATURE_COMPAT_STABLE_INODES)
++/*
++ * CASEFOLD is excluded: the feature flag, sb->s_encoding and the dcache
++ * operations cannot be ordered safely for the lockless readers on a live sb.
++ */
+ #define EXT4_TUNE_SET_INCOMPAT_SUPP \
+ 		(EXT4_FEATURE_INCOMPAT_EXTENTS |	\
+ 		 EXT4_FEATURE_INCOMPAT_EA_INODE |	\
+ 		 EXT4_FEATURE_INCOMPAT_ENCRYPT |	\
+ 		 EXT4_FEATURE_INCOMPAT_CSUM_SEED |	\
+-		 EXT4_FEATURE_INCOMPAT_LARGEDIR |	\
+-		 EXT4_FEATURE_INCOMPAT_CASEFOLD)
++		 EXT4_FEATURE_INCOMPAT_LARGEDIR)
+ #define EXT4_TUNE_SET_RO_COMPAT_SUPP \
+ 		(EXT4_FEATURE_RO_COMPAT_LARGE_FILE |	\
+ 		 EXT4_FEATURE_RO_COMPAT_DIR_NLINK |	\
+@@ -1287,9 +1290,6 @@ static int ext4_ioctl_setuuid(struct file *filp,
+ #define EXT4_TUNE_CLEAR_INCOMPAT_SUPP (0)
+ #define EXT4_TUNE_CLEAR_RO_COMPAT_SUPP (0)
+ 
+-#define SB_ENC_SUPP_MASK (SB_ENC_STRICT_MODE_FL |	\
+-			  SB_ENC_NO_COMPAT_FALLBACK_FL)
+-
+ static int ext4_ioctl_get_tune_sb(struct ext4_sb_info *sbi,
+ 				  struct ext4_tune_sb_params __user *params)
+ {
+@@ -1407,7 +1407,6 @@ static int ext4_validate_tune_sb_params(struct super_block *sb,
+ {
+ 	struct ext4_sb_info *sbi = EXT4_SB(sb);
+ 	struct ext4_super_block *es = sbi->s_es;
+-	int enabling_casefold = 0;
+ 
+ 	if (strnlen(params->mount_opts, sizeof(params->mount_opts)) ==
+ 	    sizeof(params->mount_opts))
+@@ -1477,20 +1476,6 @@ static int ext4_validate_tune_sb_params(struct super_block *sb,
+ 			~le32_to_cpu(es->s_feature_incompat);
+ 		params->set_feature_ro_compat_mask &=
+ 			~le32_to_cpu(es->s_feature_ro_compat);
+-		if (params->set_feature_incompat_mask &
+-		    EXT4_FEATURE_INCOMPAT_CASEFOLD) {
+-			enabling_casefold = 1;
+-			if (!(params->set_flags & EXT4_TUNE_FL_ENCODING)) {
+-				params->encoding = EXT4_ENC_UTF8_12_1;
+-				params->set_flags |= EXT4_TUNE_FL_ENCODING;
+-			}
+-			if (!(params->set_flags &
+-			      EXT4_TUNE_FL_ENCODING_FLAGS)) {
+-				params->encoding_flags = 0;
+-				params->set_flags |=
+-					EXT4_TUNE_FL_ENCODING_FLAGS;
+-			}
+-		}
+ 		if (params->set_feature_compat_mask &
+ 		    EXT4_FEATURE_COMPAT_DIR_INDEX) {
+ 			uuid_t uu;
+@@ -1514,20 +1499,10 @@ static int ext4_validate_tune_sb_params(struct super_block *sb,
+ 			}
+ 		}
+ 	}
+-	if (params->set_flags & EXT4_TUNE_FL_ENCODING) {
+-		if (!enabling_casefold)
+-			return -EINVAL;
+-		if (params->encoding == 0)
+-			params->encoding = EXT4_ENC_UTF8_12_1;
+-		else if (params->encoding != EXT4_ENC_UTF8_12_1)
+-			return -EINVAL;
+-	}
+-	if (params->set_flags & EXT4_TUNE_FL_ENCODING_FLAGS) {
+-		if (!enabling_casefold)
+-			return -EINVAL;
+-		if (params->encoding_flags & ~SB_ENC_SUPP_MASK)
+-			return -EINVAL;
+-	}
++	if (params->set_flags & EXT4_TUNE_FL_ENCODING)
++		return -EINVAL;
++	if (params->set_flags & EXT4_TUNE_FL_ENCODING_FLAGS)
++		return -EINVAL;
+ 
+ 	return 0;
+ }
+-- 
+2.43.0
+
