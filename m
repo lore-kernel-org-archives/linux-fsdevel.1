@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369946;
-	b=u5ody6UPM50RIbqQuFkEo9ZrEU+4yfi8Z/VNouXTCbSi6Dzr+e6iKHkiMZzHPIvh+Fwy
-	 v9lOpHolVWy+EAcEdoTlgbg/EPoFjpy5LiUvTkvD2m3EtIsXuy1iq84+c9nDvwtrel06k
-	 5EMXfjcRnMGupl87rds+stnTELrEiVcZ213ApbCXdyJP2qoRwBHKifN4QLTbp2grPz/C8
-	 MDg6UlY8QcH/Y4oT+0J4jcWCJV29Th3TSHtqYovKRUuaPaNoSED5e2qTpgtiD8uPAlqSz
-	 z2PIHalxKALUU4jxUBkcmtFX0pteGN9tRP2KBIKWhgC25eh54nvdbXErnol4I4gHh5A==
+	t=1796369947;
+	b=sbW71eYg2FpLflBraFjJmkDDMggJ3KOE6fDzkdZOFO8BMGhbdrrbRf0jsxlB5f0gEPrg
+	 z9eD1rghW1jqFhKmdgUxCyjkhQ62Z1o+4gaSNnaaqUbsjIQK6CkKr5IO737Ik/SnhaESd
+	 dC4Mefi4xRxwgu/4P0kNAYaH88okCdpMa/Q/d17yrXxAfVgxJaCn+YIA2jYkGjWFCJgYw
+	 BGEZkriXT1h/jdUN3G/2hAp+LXdkhZU5xEzSlWY/RZn+TW71LgRaJaX5qvWbfUi7s4a7p
+	 Or/BokZ9Ivm4tj3LrovTRMDM0cLk2hHmXwMwB9yS2l67qsfXOU/C60WbLszUn1oBNPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369946;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369947;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WzNgkiC1rHu2FB/dP0pW1iZ+e5LUgHWtt13Bxpa1LTA=;
-	b=iqcRfOtmhVHu4ROjmrvSGU+PqmPFyjPmkBGK+DRc60/9OnjFURcQ8yKSv4xqSAS5FHsF
-	 Y4lP9QxpnkpAPaTNssfztIaaQi9/s712wKOaAZ0FiW3hMI856hqn4q7lBPVn+GPX0yRRt
-	 tThrx9aUtbI0AMB5VSkuOKpTKLJV6AaTC2SasDmE23MUJmrRKQMJF2+TnV5W1vuSRS66D
-	 DZUdYwwiS4cpkYYTpVR2lMU/GURz+rKPs2D8ZRsDSMlNJL50cflcCBaQ9l5VGkeDW8rBa
-	 6Hq1ErlGO8Nz6z1pbg84OMQp0EVPlG+x1v4WnwzNDDeerNJ7hBqnPlyUAMGjE49NVpA==
+	bh=tEfoqtQsDaV5+QJ7iaFocltCaR7Jb0pgULB6DTDXW1w=;
+	b=VBZRfQyD7abCV33RJdnK+9X5d1tXbA+Tzt3q3b1qxRgG9KFumQ+exQJULg3zRSlKdcRH
+	 lNj33BGI2b0anmZmdRB2zz6yG3V3ssg8ccn6q91ruheMLK/bHtjvJj03v3HUQLxFjrVRd
+	 fBuJxiHTycyjFLnrJjRTql8jfsoBfXA+NLl3aAl7wZWk+p/E2V6K2FJA7B+gIDWRDQrzx
+	 PSIoBfgbLYExAIcGiPoMWPl16sjZSRcf5IUfkJcN6NQxbiA00T/ZJnaoyY9tJ1R3zAkyZ
+	 nKtuutEMKGXjyHlA6xCW6HoQzZuRoGEGAFe6Hdbw3M3JU3zogIEbDaaQ19Q5WCmYL1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okG+FUxg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwTTiATI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13400606A33A
-	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 07:39:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A484606A33A
+	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 07:39:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okG+FUxg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A28801F00937;
-	Fri,  4 Dec 2026 07:39:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwTTiATI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2B7B1F00A0A;
+	Fri,  4 Dec 2026 07:39:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796369945;
-	bh=WzNgkiC1rHu2FB/dP0pW1iZ+e5LUgHWtt13Bxpa1LTA=;
+	s=k20260515; t=1796369947;
+	bh=tEfoqtQsDaV5+QJ7iaFocltCaR7Jb0pgULB6DTDXW1w=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=okG+FUxgCaSrh5ugAG3XBuV3iYKcSbV6KjUYMrBuTiWhn1SKKI453abbc/DwtzcI7
-	 UsVyfjvSVoYwPuHrIhK1BS0PkgrNx50UM5YazEdHmD1Lls3m30hQTl5G263FMEhx/G
-	 oxMqNOjSdmvd3jC4Fg5r3XihgvXOLEdpWjI6OiRL5Rxx1E2LfSNnpsnTtzscxlpFnE
-	 tUbmCKZik7x35Cz5TXq5DvqZs8KHl1UZuI4BRLkCUyYO1W9BTL5kwRe7mgfL0d2axD
-	 uJK42bwl7Be7n22d+2XqPRMLObcKWU0xd10VHG9nTmU4jIbjlcpMXUv9Nr9lBxrnV9
-	 TD0pTSD54zWew==
+	b=OwTTiATIQBT9KwAD9bcojm/zCZlmvHHDjwEgLWiBNupDUWWgeRm0CgPh9NT7xSUjz
+	 9EydcbSGV9gD8R3CWzW1XZi9SfGwPKP3KDOysnN91bPLndtnmvhDFy0XIzb5DJvEPR
+	 LAKoAl8GZl3s5PlYZCrDahYH8jyzwoowGIJbI8BBYq9wjgpJ7IHZdugqagtdcDmWYz
+	 sPEWHhwlvO9WPq+ZfRL7bKIyqTFAfUrxIOgQ92LOonIECX7S9ws5dJTp/rPqYrEAsk
+	 BJSIVWv6nsqA8vXr+C7wlWCC3BZFRMp4qUDJrye5oufQvsulZQ2jdhLgUH87n1Bd29
+	 K0uxVjHpRD4+g==
 From: Mike Snitzer <snitzer@kernel.org>
 To: Matthew Wilcox <willy@infradead.org>,
 	Jan Kara <jack@suse.cz>,
 	linux-mm@kvack.org,
 	Christian Brauner <brauner@kernel.org>,
 	linux-fsdevel@vger.kernel.org
-Subject: [PATCH v13 4/7] mm: add folio_mark_dropbehind() to mark a folio dropbehind and account it
-Date: Fri,  4 Dec 2026 02:38:53 -0500
-Message-ID: <ec92db9f65c5f8a1be9a71ad300e94c25cfa57cc.1796367526.git.snitzer@kernel.org>
+Subject: [PATCH v13 5/7] iomap: keep a DONTCACHE edge folio until a write completes it
+Date: Fri,  4 Dec 2026 02:38:54 -0500
+Message-ID: <077b73a253ca413d615b8d53be147efee84f78c8.1796367526.git.snitzer@kernel.org>
 X-Mailer: git-send-email 2.44.0
 In-Reply-To: <cover.1796367526.git.snitzer@kernel.org>
 References: <cover.1796367526.git.snitzer@kernel.org>
@@ -62,104 +62,231 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-WB_DONTCACHE_DIRTY counts the dirty folios that are marked dropbehind.
-When a dropbehind folio is dirtied, folio_account_dirtied() adds it to
-the counter.  When the folio is cleaned, folio_clear_dirty_for_io() or
-folio_account_cleaned() subtracts it again.  This balances only if the
-folio is marked before it is dirtied, as it is for the folios that an
-RWF_DONTCACHE write creates.
+An RWF_DONTCACHE buffered write goes through the page cache like any
+buffered write.  It marks every folio it creates dropbehind, so
+writeback drops the folio as soon as the data of the write is on disk.
+A write that starts or ends inside a folio covers that folio only
+partially.  Usually other writes cover the rest of the folio.  An
+example is the next record of a file written in records that are not a
+multiple of the page size.  Writeback can drop the folio before the
+other writes write their parts.  Then the next of them must first read
+the folio back from disk: one read per misaligned write.
 
-An RWF_DONTCACHE write that covers a folio only partially shares the
-folio with the other writes that cover the rest.  With records smaller
-than the folio there can be several.  For example, four or five
-4000-byte records that append to a file share a 16 KiB folio.  The next
-commit keeps such a folio until a write completes it: the write that
-finds the rest of the folio written.  That write marks the folio
-dropbehind.  It does this in iomap, so XFS and every other file system
-that uses iomap for buffered writes get it.  The write marks the folio
-after it dirties it, so the folio is already dirty when the write marks
-it.  folio_set_dropbehind() only sets the flag.  With it, the clean
-would subtract the folio from WB_DONTCACHE_DIRTY although it was never
-added, and the counter would go negative.
+When a DONTCACHE write starts or ends inside the smallest folio the
+mapping allows, iomap looks that folio up without FGP_DONTCACHE.  A new
+folio is then not marked dropbehind.  Then iomap checks whether the
+other writes have written their parts.  If so, this write completes the
+folio.  iomap marks it with folio_mark_dropbehind() once the write has
+copied its part into the folio, before it unlocks the folio.  The
+writeback that cleans the data of all these writes drops it.  iomap can
+give a folio up without writing its part: the mapping can go stale, or a
+copy can come up short.  Such a folio stays unmarked.  A larger folio,
+such as one from readahead, is left alone.  A found folio that is
+already marked loses its mark in the lookup, and gets it back if this
+write completes the folio.
 
-Add folio_mark_dropbehind(), the inverse of filemap_clear_dropbehind().
-With the folio locked, it sets PG_dropbehind.  Under the i_pages lock,
-it adds the folio to WB_DONTCACHE_DIRTY if both PG_dirty and the dirty
-tag are set.  A dirtier that has set PG_dirty but not yet counted the
-folio finds the flag set and counts the folio itself.
+The other parts are written if the folio is uptodate.  With blocks
+smaller than the folio, the edge is not uptodate yet, so it is enough
+that the blocks outside this write are uptodate.  But an uptodate folio
+is not always a written one.  A write that extends the file fills the
+part of the folio past EOF with zeroes, and the folio becomes uptodate.
+The next append then finds the folio uptodate before it is complete, and
+the folio is dropped.  The append after it must read the folio back.  So
+the part of the folio outside this write must also lie below EOF.
 
-Leave a mapped folio unmarked.  Through its page table, a mapped folio
-can be dirtied without the folio lock, and could then be counted twice.
-The folio lock keeps an unmapped folio unmapped.  A folio that is mapped
-when a write completes it stays cached until reclaim.
+The kernel cannot know if another write will come, and this commit does
+not assume it.  It reads only the uptodate state of the folio and the
+file size.  An edge that no other write completes, such as the last page
+of a file, stays cached until reclaim.  Writeback drops all other folios
+of the write, as before.
 
-The name follows folio_set_dirty() and folio_mark_dirty(): the set
-variant only sets the flag, the mark variant also accounts for it.
+With this commit, 32 threads write interleaved 47008-byte records to
+one XFS file with RWF_DONTCACHE.  Device reads per write fell from 0.97
+to 0.0005, and throughput rose from 831 to 2281 MiB/s.  47008 bytes is
+the transfer size of IO500's ior-hard, in which each rank writes
+interleaved records to one shared file.  Any record size that is not a
+multiple of the page size has the same problem.  With 6000-byte records,
+device reads per write fell from 0.97 to 0.0001, and throughput rose
+from 121 to 488 MiB/s.
 
 Signed-off-by: Mike Snitzer <snitzer@kernel.org>
 ---
- include/linux/pagemap.h |  1 +
- mm/filemap.c            | 35 +++++++++++++++++++++++++++++++++++
- 2 files changed, 36 insertions(+)
+ fs/iomap/buffered-io.c | 103 ++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 96 insertions(+), 7 deletions(-)
 
-diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
-index 73af18a373670..3f5295d6fd73b 100644
---- a/include/linux/pagemap.h
-+++ b/include/linux/pagemap.h
-@@ -1306,6 +1306,7 @@ void end_page_writeback(struct page *page);
- void folio_end_writeback(struct folio *folio);
- void folio_end_writeback_no_dropbehind(struct folio *folio);
- void folio_end_dropbehind(struct folio *folio);
-+void folio_mark_dropbehind(struct folio *folio);
- void folio_wait_stable(struct folio *folio);
- void __folio_mark_dirty(struct folio *folio, struct address_space *, int warn);
- void folio_account_cleaned(struct folio *folio, struct bdi_writeback *wb);
-diff --git a/mm/filemap.c b/mm/filemap.c
-index 9ecd5060ea4c9..dc270b668258b 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -1654,6 +1654,41 @@ void folio_end_dropbehind(struct folio *folio)
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index 25915c0f5e1cc..65e48e99f234c 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -787,6 +787,63 @@ bool iomap_is_partially_uptodate(struct folio *folio, size_t from, size_t count)
  }
- EXPORT_SYMBOL_GPL(folio_end_dropbehind);
+ EXPORT_SYMBOL_GPL(iomap_is_partially_uptodate);
  
-+/**
-+ * folio_mark_dropbehind - mark an existing folio dropbehind
-+ * @folio: the folio, locked by the caller
-+ *
-+ * Mark @folio so that the writeback that cleans it drops it.  If the folio
-+ * is already counted as dirty, which with the i_pages lock held means both
-+ * PG_dirty and the dirty tag are set, add it to WB_DONTCACHE_DIRTY so that
-+ * the clean that subtracts it leaves the counter balanced.  A mapped folio
-+ * is left unmarked: a page table can dirty it without the folio lock.
++/*
++ * Have the other writes written the parts of this edge folio that this write
++ * does not cover?  The unit the writes share is the smallest folio the mapping
++ * allows.  Call before the write, while i_size does not include it yet.
 + */
-+void folio_mark_dropbehind(struct folio *folio)
++static bool iomap_dontcache_edge_written(struct folio *folio, loff_t pos,
++					 size_t len)
 +{
-+	struct address_space *mapping = folio->mapping;
-+	unsigned long flags;
++	struct inode *inode = folio->mapping->host;
++	size_t size = folio_size(folio);
++	loff_t fpos = folio_pos(folio);
++	loff_t isize = i_size_read(inode);
++	size_t from, to, bs;
 +
-+	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
++	if (folio_nr_pages(folio) != mapping_min_folio_nrpages(folio->mapping))
++		return false;
++	/*
++	 * Past EOF the folio holds zeroes, not the data of the other writes.  An
++	 * appending write makes it uptodate with those zeroes, so the next
++	 * append would find it uptodate.
++	 */
++	if ((pos > fpos && pos > isize) ||
++	    (pos + len < fpos + size && fpos + size > isize))
++		return false;
++	if (folio_test_uptodate(folio))
++		return true;
 +
-+	if (folio_test_dropbehind(folio))
-+		return;
-+	if (folio_mapped(folio))
-+		return;
-+	if (!mapping || !mapping_can_writeback(mapping)) {
-+		folio_set_dropbehind(folio);
-+		return;
-+	}
-+	xa_lock_irqsave(&mapping->i_pages, flags);
-+	folio_set_dropbehind(folio);
-+	if (folio_test_dirty(folio) &&
-+	    xa_get_mark(&mapping->i_pages, folio->index, PAGECACHE_TAG_DIRTY))
-+		wb_stat_mod(inode_to_wb(mapping->host), WB_DONTCACHE_DIRTY,
-+			    folio_nr_pages(folio));
-+	xa_unlock_irqrestore(&mapping->i_pages, flags);
++	/*
++	 * With blocks smaller than the folio, the edge is not uptodate yet.
++	 * The blocks this write covers in full are [from, to).
++	 */
++	bs = i_blocksize(inode);
++	from = offset_in_folio(folio, pos);
++	to = min(from + len, size);
++	from = round_up(from, bs);
++	to = round_down(to, bs);
++	if (from && !iomap_is_partially_uptodate(folio, 0, from))
++		return false;
++	if (to < size && !iomap_is_partially_uptodate(folio, to, size - to))
++		return false;
++	return true;
 +}
-+EXPORT_SYMBOL_GPL(folio_mark_dropbehind);
++
++/*
++ * For a DONTCACHE write: the bytes it covers of the unit at @pos if it
++ * covers that unit only partially, else 0.
++ */
++static size_t iomap_dontcache_edge(const struct iomap_iter *iter, loff_t pos)
++{
++	size_t unit = mapping_min_folio_nrbytes(iter->inode->i_mapping);
++	size_t offset = pos & (unit - 1);
++
++	if (!offset && iter->len >= unit)
++		return 0;
++	return min_t(u64, iter->len, unit - offset);
++}
 +
  /**
-  * folio_end_writeback_no_dropbehind - End writeback against a folio.
-  * @folio: The folio.
+  * iomap_get_folio - get a folio reference for writing
+  * @iter: iteration structure
+@@ -802,8 +859,20 @@ struct folio *iomap_get_folio(struct iomap_iter *iter, loff_t pos, size_t len)
+ 
+ 	if (iter->flags & IOMAP_NOWAIT)
+ 		fgp |= FGP_NOWAIT;
+-	if (iter->flags & IOMAP_DONTCACHE)
+-		fgp |= FGP_DONTCACHE;
++	if (iter->flags & IOMAP_DONTCACHE) {
++		size_t edge = iomap_dontcache_edge(iter, pos);
++
++		/*
++		 * Other writes may cover the rest of this unit.  Look it up
++		 * without FGP_DONTCACHE, as one unit, so that a new folio is
++		 * not marked.  If this write completes it, iomap_write_iter()
++		 * marks it once the write has written its part.
++		 */
++		if (edge)
++			len = min(len, edge);
++		else
++			fgp |= FGP_DONTCACHE;
++	}
+ 	fgp |= fgf_set_order(len);
+ 
+ 	return __filemap_get_folio(iter->inode->i_mapping, pos >> PAGE_SHIFT,
+@@ -1029,11 +1098,13 @@ static int iomap_write_begin_inline(const struct iomap_iter *iter,
+ /*
+  * Grab and prepare a folio for write based on iter state. Returns the folio,
+  * offset, and length. Callers can optionally pass a max length *plen,
+- * otherwise init to zero.
++ * otherwise init to zero.  If @pdontcache_edge is not NULL, it is set to
++ * whether this DONTCACHE write completes a folio it covers only partially,
++ * which the caller then marks dropbehind once it has written its part.
+  */
+ static int iomap_write_begin(struct iomap_iter *iter,
+ 		const struct iomap_write_ops *write_ops, struct folio **foliop,
+-		size_t *poffset, u64 *plen)
++		size_t *poffset, u64 *plen, bool *pdontcache_edge)
+ {
+ 	const struct iomap *srcmap = iomap_iter_srcmap(iter);
+ 	loff_t pos;
+@@ -1099,6 +1170,15 @@ static int iomap_write_begin(struct iomap_iter *iter,
+ 
+ 	pos = iomap_trim_folio_range(iter, folio, poffset, &len);
+ 
++	/*
++	 * Decide now, before __iomap_write_begin() reads or zeroes the rest of
++	 * the folio, whether this write completes a folio it shares with other
++	 * writes.
++	 */
++	if (pdontcache_edge)
++		*pdontcache_edge = iomap_dontcache_edge(iter, pos) &&
++				   iomap_dontcache_edge_written(folio, pos, len);
++
+ 	if (srcmap->type == IOMAP_INLINE)
+ 		status = iomap_write_begin_inline(iter, folio);
+ 	else if (srcmap->flags & IOMAP_F_BUFFER_HEAD)
+@@ -1202,6 +1282,7 @@ static int iomap_write_iter(struct iomap_iter *iter, struct iov_iter *i,
+ 		size_t copied;		/* Bytes copied from user */
+ 		u64 written;		/* Bytes have been written */
+ 		loff_t pos;
++		bool dontcache_edge = false; /* completes a shared folio? */
+ 
+ 		bytes = iov_iter_count(i);
+ retry:
+@@ -1231,7 +1312,8 @@ static int iomap_write_iter(struct iomap_iter *iter, struct iov_iter *i,
+ 		}
+ 
+ 		status = iomap_write_begin(iter, write_ops, &folio, &offset,
+-				&bytes);
++				&bytes, (iter->flags & IOMAP_DONTCACHE) ?
++				&dontcache_edge : NULL);
+ 		if (unlikely(status)) {
+ 			iomap_write_failed(iter->inode, iter->pos, bytes);
+ 			break;
+@@ -1247,6 +1329,13 @@ static int iomap_write_iter(struct iomap_iter *iter, struct iov_iter *i,
+ 		copied = copy_folio_from_iter_atomic(folio, offset, bytes, i);
+ 		written = iomap_write_end(iter, bytes, copied, folio) ?
+ 			  copied : 0;
++		/*
++		 * Mark a folio this write completes only now, with the folio
++		 * still locked: a stale mapping or a short copy can make the
++		 * write give the folio up without writing its part.
++		 */
++		if (dontcache_edge && written == bytes)
++			folio_mark_dropbehind(folio);
+ 
+ 		/*
+ 		 * Update the in-memory inode size after copying the data into
+@@ -1616,7 +1705,7 @@ static int iomap_unshare_iter(struct iomap_iter *iter,
+ 
+ 		bytes = min_t(u64, SIZE_MAX, bytes);
+ 		status = iomap_write_begin(iter, write_ops, &folio, &offset,
+-				&bytes);
++				&bytes, NULL);
+ 		if (unlikely(status))
+ 			return status;
+ 		if (iomap->flags & IOMAP_F_STALE)
+@@ -1692,7 +1781,7 @@ static int iomap_zero_iter(struct iomap_iter *iter, bool *did_zero,
+ 
+ 		bytes = min_t(u64, SIZE_MAX, bytes);
+ 		status = iomap_write_begin(iter, write_ops, &folio, &offset,
+-				&bytes);
++				&bytes, NULL);
+ 		if (status)
+ 			return status;
+ 		if (iter->iomap.flags & IOMAP_F_STALE)
 -- 
 2.52.0
 
