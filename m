@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383277;
-	b=f7WscWmMXDfyG1AKfbgTESJQhC6nF07bjHDvJLPe6EXIwUKdkIeEDBAzMasKtgn6fd51
-	 Ltkc07qVEq0vkV3MgshiXjY/AEIJ58K/dDrbO0RTRXGATklnDflTWdHKcn9wfAtCSuVuz
-	 7mcg3922tx0arTicjFv6Vnl+LbKDRl2c7XOGYRuiwY6Pd7t5wZSIxZFvqBB4XVP/Cttje
-	 GuX4G0YHzpAhNuOeyy6RCKoqlmOYJLoLjgSrqH3NAySpLKxDDtQfmr4NGos5s/37pYWqV
-	 5a0m9G0tVlfJAH9g/tgqJhFkuRjeZ8u0rxFebvKB4lGnNM2DgezuLqtr2m/xI5wFZSw==
+	t=1796383522;
+	b=pXwSA4gXuqVbYqoJw9ZTCAspHj3F8logbPAAS3k2+g8mwguYAGtvOfFUOaM89sEROrPi
+	 ZO3S5naKuTuR/1qHSau1U0jP5RMlziYDwEsMaMjAk2JcF/gPIR2TSSzGp3xcVD5wqU7yH
+	 4AFVdmDs+5Akq9u6Z6/9uuV3zOo91MvtUMbL7+FcKFxUqbrvkfcvZ8E0KMMaxjN4taU9R
+	 Fv1UvB1pDC4kMSpT1JKAo9F7ZAFOUSucSMsqsiP6y2M96tt4mIhAByo3BcB9jZXVJYIlm
+	 u1LNLaUZrktb/5CH6ursb95Z45z84khbQDRX3ys40prJ05NILgRboAJ4dEivCXqMCmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383522;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=fglGtPlPornySKUmWKmYMke/+iF+4QKkQJ+kPOzmGQU=;
-	b=G19EcnbhjT8u++cqvuvGtmIvL4UkczduTjG2LuJ4hPLqFZCIs2EPrzPBCB7rNmp1Nvl7
-	 M98xxLrLspv/TccSY+DbWveMOPwh5Np4KY8XgqnXoWrL2JaUfZdvt7m3uDoEWEgF6MPVK
-	 n3LqAEK1DUOZg5QzjMnanasYItGkj7ZoJPRmXTuzvBH5o456CynzuAaWbDMnyT2niSlXY
-	 I0FAVIiLy6PkbhuiZXnSPqF2y+xGz+hP0ZzOStJ3xdhWOqu/VTXfWFaY/tFQvfrHWFJrY
-	 Or3dfMT2IgKebhv830IAgTvO2rDfctTvu9yWo14LcHnJkHCeN3saBIMUen1YNCKT3Uw==
+	bh=M1RMcdDVxTJgNAd3V4MccfdAXnKtuOYMzDItBrbNVUc=;
+	b=r+xqbiDfq0SUfFem/x2Kxd6h90jCNnSbFGBwX+MaYHIxSAFZwfNKLz22oxO7o4gAiO0Z
+	 xSg53NPKzMOkf6OKwMgP+h84LESTRI2k3e2ejZlugq4gcbvOAkHUKBcIULr0oQTBBdBBM
+	 4lSYbp6+XgGXfeScDlpzx3+3Ng78oqj9kZQTm3FOrtxumzb8lNwkripqpSlz/KHw1wNPH
+	 I0IXlP4ZBFrMPftO6QhSGV36dtkuJteM+IWpgq8dXs/8dYwI0U2bongU8uwkXzyMuGCHi
+	 XKx9aTDg0TP/kzR1zdqK6PPELiRsEB2T9GGv8KsISwzbA9XMAANJFS6dUVS6L0AvcbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tI+/4LzE";
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ddk3fZD2;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE34606A330
-	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 11:21:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CE34606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52DF4606A32F
+	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 11:25:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52DF4606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tI+/4LzE
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so4819905e9.0
-        for <linux-fsdevel@vger.kernel.org>; Fri, 04 Dec 2026 03:21:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ddk3fZD2
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso4486605e9.0
+        for <linux-fsdevel@vger.kernel.org>; Fri, 04 Dec 2026 03:25:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796383276; x=1796988076; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796383521; x=1796988321; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fglGtPlPornySKUmWKmYMke/+iF+4QKkQJ+kPOzmGQU=;
-        b=tI+/4LzEcxMExcpQm2cYaUc0HpiZIvYhIKTc0ceMXfl10HiHBIhpxAznsor+upprxf
-         THyRAOd8H2+ew2nj15fjeLSa1UYmmMlG9G+Iw9GWSMp1xXKNypqh/w/n9ySkSd2UfQe4
-         AVYYj1b22X+6CN/yXSWbIq0c6MAR71yhz4MwVwWcnQCCv2h9PheyW6It32eiM0qxI8oz
-         c8Uj5teDJZFD1mPVqmrHJpJ7wirav+8U7JfXM2eO94Ca8Ii3kXy3uHaFYFQ3GKHp9+R7
-         TzrVkSBqRg86vuI/gahaAgYhV1oTsHiAEmaio9MFC3KSVfNYPQy/XtBWZVbeaR9GJIMD
-         ZZYA==
+        bh=M1RMcdDVxTJgNAd3V4MccfdAXnKtuOYMzDItBrbNVUc=;
+        b=ddk3fZD2g1hUyK8ARb7V0HOlC/4lUCFaimpMS5l8FnHbwAB6MmoMoLKkUn7I5I3PCL
+         0lfXbbkdf1fdKm1LTNzJ21OG/oI2R7miO1NNXspO+5DSBjM8uZIF5xhlvcWgSa1nC9dA
+         CWED30KtxwTNioWhHs6Z4v1WG/zFmyDt239MknOvm/oAOpYuI7UWDlQVm+C6Q5/raaUn
+         Aq7e0JP6yhfsiHiTdCzici4rtuZpVKrvgdlByZXXudB5FpNib3V3Ya3M9yPOYnexQbZ0
+         Ly/iZa8re52O69B6Btsh7IIE/vhsaPXnAVzpMC74zDDY7/W0M/aHUQ6rNokkV8lNt7a8
+         qmmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796383276; x=1796988076;
+        d=1e100.net; s=20260707; t=1796383521; x=1796988321;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fglGtPlPornySKUmWKmYMke/+iF+4QKkQJ+kPOzmGQU=;
-        b=HZN9mmxPndEMQJJC0H5FyRiHvSHwYnA86o90TWqx02VGtzwTXMvIOAPX9LTGl8BBiV
-         QRXM3dmB+tz8dVezxugRi5Uy7BQIuQOE8XiWzrj0VChBGf5OX+fg1MbitKJvS47a9XZh
-         cQVErVNC5SxneOesVTbEfDA8y7oGMmXLA5tsQfnLDGCIoS0r56wjvNBlL000AnmTdAxs
-         hDJXFftCpcYZ4TxwTrg7xevH2g2HzZwez2mi0sl3RYZie8wF2NuEYJfRquXfTLtKOXQ/
-         0dbeJzrIxHc5OJgq8F+wavPajn0GYFwc/rqbObKuJDRKq007x3FwpfMzNNY19dvS9Isq
-         1j5A==
-X-Forwarded-Encrypted: i=1; AL+hErH+kOgRaqwOntBR+duFToLIP0MW6YV9jpVVBUoGHN+0FG11kUHSFyAOACMW1+YnKwVYLKjWOLIZ2ApDQxix@vger.kernel.org
-X-Gm-Message-State: APuU4Z/EBT8Qttsa9BRN+FLlkT7kgCfVa+fz4FArNBC5mE1CAWtM1NgI
-	P8VNfnaJ6NAD+QNM6SxKdDildGQXU+I2W5N/UZNB4qHBzFBjeOXrVk1D
-X-Gm-Gg: AZFdTZez6LifXyymlLCAFMFJP912B1gdPaY4JIG9I3/kJxKHD0JUqmx2TXg86Ya8mLz
-	V0ZwCG1haopUbU4GCqE06hXbr5EYZhT/j0b9lWw02wd5lewigu6tRGrf3YiHCzSKQpptVMc9QUP
-	pAg3LzMs03zOol32N7Gyv+sT48twPqycm0g1GTH5oyoGIx6eVe+D3TSOdm0FIt+Ubji0/kSPKL9
-	9bVw90eUdhx7Zx/YyHoVq0PulCjwxpX+A0ZYuyh0qtAjU1cwXKWptaHaETGqUvK1Emg8cBcTtoF
-	elOhoOw5DzKDGtAz3+iOxNbw/ZnrGty39vqRs+IV+QwGSlL9tDd8xr5v4VbfKCuAP7u3ooyLm8V
-	fZLxCctgieAKVGwyCt1ydZ4pbqDhmiSfbnTKLVuTRMmb4OVsQrXc/Y3JVrWsbo2jSZijtsA0GZa
-	6qzlDbkpejMyhnXHZT9rHdRuXL8SEAyW2ZNcxvIFz1dfy980CYBdjkCb5PAUdthPN/BC1Eyy7p8
-	IFaZwd5ADvOIZT686z1cf4UL4aqmBBHlWo4Mfx4c9iJkJZjKEDVLWRR/FhWazv382tuDgvsBfKI
-	TACdTX3YTs67NGkONlvL5q1gcgUNaFFqPGMjZdhUH5ZhZtciDOo+HFAFOOzAtHuXEpuIBkpZluy
-	g
-X-Received: by 2002:a05:600c:828e:b0:4a2:392:9de2 with SMTP id 5b1f17b1804b1-4bbeb8ede8dmr30219875e9.28.1796383275509;
-        Fri, 04 Dec 2026 03:21:15 -0800 (PST)
+        bh=M1RMcdDVxTJgNAd3V4MccfdAXnKtuOYMzDItBrbNVUc=;
+        b=qNwpYB4eSXxRHeydNabHXq1SqqZ13j8tERVl4MrKzJe+GGayymd6yeLoOK3Klntmet
+         TIp3jbLgna/ykEOz4i9uHtegHYwCJIzCih6IAFC3WI7zxEIbMj1iunGsqWzEJb+uz3tA
+         gwTWp+2kE2viuoV/KnLKKr24OGwk2twVe2fP/+jz74s0UuPPG/WC/+dHd2dM1KaqRgXf
+         3FdkjIcSDOgaOcqyKWqJAgCzPpIECgbccQ9n5r9CLUQXkeYfBSaxK04haU53PXgGvDnT
+         kp8BY+o229srWmNIFTTsSe3r/VJOxApoj2W6IUG5dUpwP89QPWBGV2YOFhSS2NshLrd/
+         JcWw==
+X-Forwarded-Encrypted: i=1; AL+hErFZc4ch1B+QX2J3yAUM8zIqDAOXNIxQBerQ+IW32CxTtdpqs9XG3KtjhWYhCzqlvUgYs3XwQp0nfaiLM0TN@vger.kernel.org
+X-Gm-Message-State: APuU4Z+XvZZo8eNHNdGPoxOrW5trwiYsXJF7MTkSvY0yYgwJF6zi0d0t
+	5+aZWVX4/P3IhQzpnobJcNFKnH7F7lXbwwEqq+kmxwj+X+N3i8mE9dVM
+X-Gm-Gg: AZFdTZdL2uginz+MxR1zTZs6DRTD8gXNJ/1uQGBOuuvTmsfOHXUeJ43e7safXJRU1RS
+	exM61NDjUYBZa32gvyPLklGIMJY5rIRF2LOW+Jd98Y3fnb6Z7redKOUQ2QOvNleJjx1DC2eGfTA
+	ukqRJNx9DJkv1Tv1nCwbA6ox26P/ChLxGUS+B5OQWgIGrUCtjTgvVaToTeLOlnkBiE4V+UX4yPK
+	WmS5EH2Sz2ubX0QZ+BQvmmDnl3o4AM5WU23gNRZfNPg0CzP6u0J20CvEQ6wqC6rSlhWCbl1FWX8
+	LGzvm6lxH0wDFwViEHDtMTUzr2skOLoOhdtbsKLFReLR/y5WgXC9sVHjExfkHIHaKtV8iQfFA3A
+	DsflfoUe2TPMVoKNXZtYd1t0iviKIZm8dm5Kzbp582psaoq5gGQ4zZUisqMXEQLepdpC10R5uXZ
+	qN+ypmk3u5ONwDVK0jmsIcee5HkNgbL8fXXQjSOM2sEKreIKww3GO71wuRY15+uP7Qhz/6idqtz
+	nC0KXclMnVHx0hjiElqHHrOQjPyuoH2xCkICNQoWt7Jwht1gwwR+CNf+pYxmVnrGPPh8FZISgkp
+	Bl2BtaVm0BCMj+iQyVHjb9LKhuSs1R2H2KC6tuixoD6Qp90nGiSiov4=
+X-Received: by 2002:a05:600c:4514:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bbeb8bf3a0mr32560875e9.27.1796383520553;
+        Fri, 04 Dec 2026 03:25:20 -0800 (PST)
 Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a30absm150432515e9.10.2026.12.04.03.21.11
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0c9sm4738037f8f.28.2026.12.04.03.25.17
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 03:21:15 -0800 (PST)
-Message-ID: <7c01cbd8-2ed1-4445-9ac0-6bffc19acaf6@gmail.com>
-Date: Fri, 4 Dec 2026 12:21:11 +0100
+        Fri, 04 Dec 2026 03:25:20 -0800 (PST)
+Message-ID: <e47a9751-8950-4c0d-9eff-6de24d1a0b1e@gmail.com>
+Date: Fri, 4 Dec 2026 12:25:16 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -94,8 +93,8 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 22/35] mm/hugetlb: serialize private faults with
- truncation
+Subject: Re: [PATCH v2 23/35] mm/hugetlb: check EOF for UFFDIO_COPY and
+ UFFDIO_POISON
 To: "David Hildenbrand (Arm)" <david@kernel.org>,
  Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
@@ -134,46 +133,48 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
  Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-22-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-23-9bbeabb555d2@kernel.org>
 Content-Language: en-US
 From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-22-9bbeabb555d2@kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-23-9bbeabb555d2@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> When we fault in a folio in a MAP_PRIVATE hugetlb mapping at an index
-> without a page cache folio, hugetlb_no_page() checks that the index is
-> not beyond EOF, allocates a new anonymous folio and maps it. Truncation
-> first updates i_size under the invalidate lock, and then unmaps the
-> truncated range from all VMAs.
+> When UFFDIO_COPY places a new folio into a MAP_SHARED hugetlb mapping,
+> hugetlb_mfill_atomic_pte() checks EOF under
+> filemap_invalidate_lock_shared() and holds it until the folio is mapped,
+> such that a concurrent truncation either unmaps the new folio, or we see
+> the new i_size. For other file-backed mappings, mfill_file_over_size()
+> checks EOF for all userfaultfd operations.
 > 
-> For page cache folios, we recently started rechecking EOF under
-> filemap_invalidate_lock_shared() to handle exactly that.
+> However, we don't check EOF for UFFDIO_COPY into MAP_PRIVATE mappings,
+> where the new folio does not go into the page cache, and we don't check
+> it for UFFDIO_POISON at all.
 > 
-> However, nothing serializes the allocation of anonymous folios with
-> truncation: if truncation unmaps the range after we checked EOF, but
-> before we mapped the new folio, the folio stays mapped beyond EOF.
+> Consequently, both can install an anonymous folio or a poison marker
+> beyond EOF, even without racing with truncation. Accessing that range
+> then maps the stale folio or reports memory poison instead of raising
+> SIGBUS, and once the file is extended again, the stale folio or poison
+> marker remains instead of a fresh folio getting faulted in.
 > 
-> Consequently, accessing the truncated range does not raise SIGBUS, and
-> the process keeps the folio mapped until it unmaps it.
+> Reproduced by truncating a file and using UFFDIO_COPY in a private
+> mapping or UFFDIO_POISON on the truncated range: both succeed, and after
+> extending the file again, accessing the page returns the copied data or
+> raises SIGBUS. Further, artificially delaying hugetlb_mfill_atomic_pte()
+> before allocating the folio, while another thread truncates the file,
+> leaves the page beyond EOF mapped.
 > 
-> Reproduced by artificially delaying hugetlb_no_page() before allocating
-> the folio, while another thread truncates the file: the page beyond EOF
-> stays mapped.
+> Let's fix it by checking EOF under the invalidate lock for all
+> UFFDIO_COPY and UFFDIO_POISON, and holding it until we installed the PTE.
+> UFFDIO_CONTINUE maps an existing page cache folio under the fault
+> mutex, which serializes against its removal on truncation.
 > 
-> Let's fix it by also rechecking EOF under the invalidate lock for
-> anonymous folios, and holding it until we mapped the folio, such that
-> truncation will unmap it.
-> 
-> Like faults in shared mappings, faults in private mappings now briefly take
-> the invalidate lock in read mode, and might have to wait for a concurrent
-> truncation. Which seems to be the right thing to do.
-> 
-> This has low urgency, as it requires racing a page fault in a private
-> mapping with truncation. No need to CC stable.
+> This has low urgency, as it requires UFFDIO_COPY into a private mapping
+> or UFFDIO_POISON beyond EOF. No need to CC stable.
 > 
 > Fixes: fa27759af4a6 ("hugetlb: clean up code checking for fault/truncation races")
+> Fixes: 8a13897fb0da ("mm: userfaultfd: support UFFDIO_POISON for hugetlbfs")
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
 LGTM:
