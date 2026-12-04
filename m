@@ -1,130 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796423686;
-	b=EpfV/V+X9dxtUknyA93Whx5AMhZRfZU0oBG/Fu141LfvsmyPyzNovgQhsxnZFEW98aEh
-	 bMB2sLx7L28AvACq4WURD472zqeOxOHxwuhtzJhwYV7F3TI//7zVMvUhMsorL7Z7XH0gm
-	 zJEDuuPKAl49qTr3KpOxkwzMJS8kMosh7PvopfcIji8j8FnPfFqpEvp5d5ONPO5miriAk
-	 yec8X1Vt1HhTFpu3cdZx2a/m2EfRJ108NGHNKxOMQr6W9dYuOplTmJCwo7DP95HzvoBjr
-	 /2ETAgyuVvXPBZUrHt6d6ugyCHvqLGGSAwcdVC589oz0PI/8yGsSkREWcbJZQaopAKw==
+	t=1796424363;
+	b=rM3XR2xfqI92JGFY3Z2F5nw9DTNgMwwzuHrxuCKfp9FYIXiELIFB5XpaxHfvkPD/syQf
+	 Xu+FhPOM2Ns+DwZcM4D5uuWSvNFXc4cvv0vEJBnxJftZhI5ziRBIrJwSFqbW71JvRXbcr
+	 soAJBx2Aql4JYiMhYg+85HFMmULCRll0HXm4GDVOpRGUBlU7rlGsok+BRkMqCg7zd8Mso
+	 O6TCUoii3hwaw5iZpelFwcSVw3vant5wNqz+Oyn/3q57j3D+3uhfXPUDrA5ma7ChrTUED
+	 /Ptbdr1JeXDyTuSFFlBHhyV1GJgf52YJhJ+XBcOk8EIPfq1loIafwI/DbwXpJkgWQEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423686;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=HcQSu75Aa3iXYSanJ0WNEsqeRopITwhMEu2a1CGiHzc=;
-	b=eHxufwbIALHtKNjy2zNrkI56q+oyS/oZqdqf7vxEnThFM5PGK+7ejMl8ZWMccrvpEjuP
-	 Qmd40kf94f8xT+5VKdOVlWIwu623do6wFQSHMw5Jf0x7P8yTsafXUw7jFQvejIEuyG5FX
-	 yRHQ4OqgVECjABOSc55TIOP6ISVABhNoTa8pFDyYStvye947V1vGK21YIChQquF2gM9tV
-	 BizEnFh+3XOSydU8TfaQXeVT4DcsGUnuM4uJh406Hr3jyLIpGa33BzPrqSBXUtF5Eumxm
-	 R3nq7YCQXk4IJXWQgl+gSbHerhtpCIurK0ixXHuoY2RjXsPjN/p9JjLuZPkkJpHJPKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424363;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=VzWTrrH5rqQlTz2ei7QGlbz6QW1AZbXnFH36NbTM3PY=;
+	b=fvI1XbzbV5WgN32Ix5HaMCUxXghN71a77WVvPu3TrdHo5qs07dQ2O4jXdh7hVrmnWA6o
+	 mCnGzXNomLKHseq9azgXXE0GSIzjtQMLgZJIy8iAgKKN8ItyshF95NgYrZAWaE4QVcrwr
+	 omK42uJEYRKk6PPk9GUVPE7kRbMrYueO10Ki6uJKKI9pMYYI3YDu8QGETeW3v/NVrhAgG
+	 j3kAtB7kfGzOwq4/DMuiCHPuhnsFylupIjIeTMPe4vVQ3+ms1fRBODxhTWCfF2G2gyfD+
+	 ZN/yfZOuHWJUWOOS2dMiNg+WtbYB+I2HimUN8gmycp78y9vFXZBsPyUl21tlOpNircA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sj87dEwh;
-	arc=none smtp.remote-ip=209.85.128.169
-Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZiuydW00;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5703A606A32C
-	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 22:34:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5703A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4AB5606A322
+	for <linux-fsdevel@vger.kernel.org>; Fri,  4 Dec 2026 22:46:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sj87dEwh
-Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b4fb5d96b3so22305827b3.1
-        for <linux-fsdevel@vger.kernel.org>; Fri, 04 Dec 2026 14:34:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796423684; x=1797028484; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HcQSu75Aa3iXYSanJ0WNEsqeRopITwhMEu2a1CGiHzc=;
-        b=sj87dEwhGfEMRShRFJHg0MLX+8o6ZueAxoBhqj2F8XMHb+hIcmNEUO0mdZScp89gUb
-         1dn02H5DdxKAu3gww9SMljHJcf+XalMG3b7jc+mnJZtszryfjgvbRSjSTdE49sf+4p+v
-         QUCkRZD0xagI95VHgQFAi2kwLKDbyoW60ELheGe93OI2miLIEWG9qf20pHITyyEHN692
-         OokVNRkO90GwGTSnsznuSKAQJlrTF+3WA3XjH28kKOP8AofVaqbFf0oFIaigwa9TkT5n
-         /2tLFzhl14IQhi1jpLr+bEFAOTuFZ1UsgZk4GbWosMoonRXVbb6a1oJXY9SnFknGbGIC
-         cuPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796423684; x=1797028484;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=HcQSu75Aa3iXYSanJ0WNEsqeRopITwhMEu2a1CGiHzc=;
-        b=x02mQdtdKOuIOurBJ1EtenwnFonjsF6CJ7fBrceYP3LqD4tpvE+LQMYMNIy2vl1rHL
-         mrWLkEuDuA9RNEWCo768AEw2skI92UedCuUywQkKbc+St+I1v0koJpuVwohbZM5oJw9T
-         pRFfr0bTvSvFU7UwLbOxbabeok9Exfgw8Ie9kLhyn7l34rCxhAByxeixK1E4gZid0EG1
-         3cW6l1hqXA+tFjJWqV4BfbzLFEkDdinZDaxwXy7ZUy+4ceFy/UP5xeRURto3UMAVfAlX
-         ENcBTlGXLdM24su6QAIFB+R5xc9mj2AgfKN9pBwqp+qItRli+NMdxiCbYW3ojpXTXFwT
-         W3jQ==
-X-Gm-Message-State: AB4q+uGce0hU7Xrb+BYr+7VAZSnd+t3c9r60tEOjU+Kgvao/k3Kh3MxR
-	FINp3NciWJ/hdJXynLkHzSRrmYvby0HvUjqz8cDBbTuSNbvwkttpdajm7XELaYrPQUI=
-X-Gm-Gg: AZFdTZdgvCAmmhbYcXKxPUVmGClaTxXbz8KDR91dfXErIWjwEbm1sRvOe9au2K7Vxwq
-	xEySXyY2Wi8UP1gWIpTZXlKK/2ib5KxyWIKFHgoCRuQVx7jk80SVIeOaYzWuhgbnpGnwLwtlVJQ
-	/oPm6LCvlPhEU2KcVW3+dGFcAPjWDbmzgGekhUEYj9GMaEKR/i9AHkJPfSsSUwJmVxw/iNExRr/
-	FZRrjlwhcc5I9xtMxbl80d6d913hvoxHeTo7oOfYIUXbjq8UPJqLEM6sqEwQqGdKOmcsMeEtpDd
-	lk7+sC+TeLkxhBHRKJYa+o/viUD7Aai2UJmx/Yq4kc+LIqs31deQaNnqIrYL7/KheKuo4evbHlQ
-	r5hdQLxkxtC3b+uIGFcYkN/tCMntz0nYtiH7KkW72hr4KDv0vBn8ZLW+wS3eKgCj3Mwkn+2xpH1
-	CEs5zBVpjYtXu6oN3LhqEcO/r8AA85FZsuanFOumf68hlK5OybW7/kkY/PpYSiouao3W/RxjXy5
-	5TKpSgHvEMJYxV82fu9LrsmWzH51kd1bbxemtG5eap86WhVaOGilVxpuhp1nODOF7rKP35ULmeZ
-	FnjYcnwoUKRtEAAE2ho+vKRKTpG7EM6K9VawgjJItdmjeLmhTIYRDTYmdPR3HvkUa9VI8l7EC3Z
-	4K+yO1z2CMcYaw3582xMWKKp03s2npHVNC5xybvlvAPgfsu15JzaENCPYof+CUG7+b2s9CahzWW
-	4oozPnt3oaP9014HNKoCI=
-X-Received: by 2002:a05:690c:f83:b0:8b0:a30a:7f31 with SMTP id 00721157ae682-8b660dd867bmr19263467b3.29.1796423684296;
-        Fri, 04 Dec 2026 14:34:44 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:d9f4:eaa9:479c:5d66? ([2600:1700:6476:1430:d9f4:eaa9:479c:5d66])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b658c45ff8sm15571987b3.0.2026.12.04.14.34.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 14:34:43 -0800 (PST)
-Message-ID: <3e4cc0d3b1a8bf9288fc1ec8218ac67ce69c1f64.camel@dubeyko.com>
-Subject: Re: [PATCH v2] hfs: clamp catalog key name lengths during comparison
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>, John Paul Adrian Glaubitz
-	 <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>
-Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Fri, 04 Dec 2026 14:34:42 -0800
-In-Reply-To: <179636379461.1106205.15423253231491526241@skku.edu>
-References: <179636379461.1106205.15423253231491526241@skku.edu>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZiuydW00
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 064631F00A06;
+	Fri,  4 Dec 2026 22:46:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796424363;
+	bh=VzWTrrH5rqQlTz2ei7QGlbz6QW1AZbXnFH36NbTM3PY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZiuydW00Kk1qtj3SRZmAOmCfOy+MLySOLa3xV0iCo7r7L9lVn3fZw94ERS4b4OV3k
+	 eUC6vCiEVX39tQRjUACFyaDtbO1PF4taPVZtVmv+7Uaxq99bNV3sq520uot32zRF89
+	 4JNPNdIkKSF2nkKps58bWGOjy/nnelq9zqTqTg12j+5Pxld4+2i3Q06wNTKz8hixuR
+	 gmR9Cv19IiPwP0X43Pkq2BlpwwzQf9FyOUPsENQJ/2WGoRNIcjGB2AdS3o2pwDyrCV
+	 IodvtmaydvM7TPuQiN+o+DT+UNeqWSHh9DgmE7nOh4JwedZ5SeqwIEb/+Gr3EK1MqI
+	 go1kwJFdFBtuQ==
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 84643198003A;
+	Fri,  4 Dec 2026 17:45:55 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-09.internal (MEProxy); Fri, 04 Dec 2026 17:46:00 -0500
+X-ME-Sender: <xms:okITa9u2CBJA0_HNvl1aP7ARis-oMysqg2gnhxA1DBoLCm3M6ylb2Q>
+    <xme:okITa5dTgXgXVPqtxCk0jnNZnQ13LJmuwKXnf-nfuBVwLWaFVFYdEM8w31MBskW9W
+    a2MM9prqRlnjeQePU3XFYojOxcUjlopKDxGgfG5L2fvC5lNZg1cWTDs>
+X-ME-Received: <xmr:okITa8ZDYl2nbKMsSyBhILtCnVVjAYrXg4_bjM1zQhSP5ROcnMuoJatpCvw>
+X-ME-Proxy-Cause: dmFkZTFC5LXTcv36HxrCZC7SLu2dOeAJJXSH/JcSsE+wpUYvT4pz7QT05FXGZ0qNcwS0U8
+    h1YI0D08+EqqWDkKPehiYzirh1bcI8Ntj77cEc0kSs3K5dZ57kyh15526tYF7uHEZt2HBL
+    gwMkS3Y2kIxMni5hfQT4M6f3oxfWfR5GwToJoWcDRt+2t71FFw5gEJ/ivTxszkKfMtt+wy
+    XMIFj2l7MP1/hPX1wfQy57GYyI6+EgzVqVFyxemk5tm1Gk9N0yoOKy1SPEaSlc1yvo6z8+
+    k6HaXYaZGkrc6sFN5nl8hCeFY3U+UOOnT1x9QMdYKS9rLwG6eYJ39lvS/9YqHyBDDgaJH4
+    +cl3+KimeDMX6t7+clZqvBXqt2Y9HSym1ua0Pz6ej+2NNTKnoXPZctSOpn162W7V4Ln+la
+    Ws3B1STj3fZrH1JJY7n44YIWEU89up2sgDNqz7mcGc08c9SZbVVSWnCgMlau2CFWfyCa41
+    z/2xJTmFLHGl4rI7AwBhiIisYX8/QaHF9UOLioEXV6pknEYBDULNHqX749SWbXqahWHj3F
+    Cyn5JN4emDgNhQfTvzs5RSCYsFnL6uNX3ijKdNEmAmPc+36ky1NOCWC+Hc8iPOMDy5rfhS
+    kdDlL35F4E5/0Sp2GHnYPE4MHbK0b7nU9Y3FCroLBOoS1m2149rauDEhXzUg
+X-ME-Proxy: <xmx:okITay5KCn2J5JFWI-mC4VKiO-gbqoti6tTvP-lZz4BKRyoIa4mKTw>
+    <xmx:o0ITa8A4kSWOeZBaDAHnVpavadIj3j-2MVNpeNPM-9jjgHOHqw1cLQ>
+    <xmx:o0ITa1l2Y8pEQORma3PyWB5HduOlg43pHqY_sQ84j6Cm1XkZcdCW6g>
+    <xmx:o0ITa3mi7h-J4nKddZ3-oN_CoL-B0r8So1HSut1FWW-xZ9nu9wqM1g>
+    <xmx:o0ITa0fwfzRryaKE8XhHwdQ22qJ5QLs03ydOwZ4EWEBhrR5L6lmKpHJv>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 4 Dec 2026 17:45:52 -0500 (EST)
+Date: Fri, 4 Dec 2026 14:45:51 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Harry Yoo <harry@kernel.org>
+Cc: Salvatore Dipietro <dipiets@amazon.it>, linux-kernel@vger.kernel.org, 
+	hch@infradead.org, abuehaze@amazon.com, akpm@linux-foundation.org, 
+	alisaidi@amazon.com, blakgeof@amazon.com, brauner@kernel.org, dgc@kernel.org, 
+	dipietro.salvatore@gmail.com, djwong@kernel.org, hannes@cmpxchg.org, jackmanb@google.com, 
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, linux-xfs@vger.kernel.org, mhocko@suse.com, 
+	ritesh.list@gmail.com, rvvandan@amazon.com, stable@vger.kernel.org, surenb@google.com, 
+	vbabka@kernel.org, willy@infradead.org, ziy@nvidia.com, 
+	David Hildenbrand <david@redhat.com>, Christoph Hellwig <hch@lst.de>, Dmitry Ilvokhin <d@ilvokhin.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, usama.arif@linux.dev
+Subject: Re: [PATCH v6] mm/page_alloc: avoid direct reclaim and compaction
+ for costly __GFP_NORETRY allocations
+Message-ID: <axNCXqd77MnUVhlO@shutemov.name>
+References: <20261001082152.2879289-1-dipiets@amazon.it>
+ <aw12ZA6QugnWNSnX@thinkstation>
+ <axHjfsDZpq0Oj3-W@shutemov.name>
+ <axK6nSmiF7FYG4kM@thinkstation>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -134,101 +96,52 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axK6nSmiF7FYG4kM@thinkstation>
 
-On Fri, 2026-12-04 at 15:35 +0900, Kyuwon Cho wrote:
-> The catalog key comparison trusts the embedded Pascal string lengths.
-> A corrupt length can make hfs_strcmp() read beyond the fixed-size
-> name
-> arrays, including on paths that copy keys through
-> hfs_bnode_read_key()
-> without calling hfs_brec_keylen().
->=20
-> Clamp both operands at the format's HFS_NAMELEN limit at the
-> comparison
-> boundary. This also preserves valid fixed-size catalog index keys,
-> whose
-> outer key length does not describe the embedded name length exactly.
+On Fri, Dec 04, 2026 at 01:12:34PM +0000, Harry Yoo wrote:
+> On Thu, Dec 03, 2026 at 02:05:24PM -0800, Kiryl Shutsemau (Meta) wrote:
+> > On Mon, Nov 30, 2026 at 01:27:02PM +0000, Harry Yoo wrote:
+> > > > @@ -4802,6 +4802,18 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+> > > >  	bool can_retry_reserves = true;
+> > > >  	unsigned long alloc_start_time = jiffies;
+> > > >  
+> > > > +	/*
+> > > > +	 * Costly __GFP_NORETRY callers have a cheap fallback, so don't stall
+> > > > +	 * them in reclaim or compaction. __GFP_THISNODE callers are exempt.
+> > > > +	 */
+> > > > +	if (costly_order && (gfp_mask & __GFP_NORETRY) &&
+> > > > +	    !(gfp_mask & __GFP_THISNODE))
+> > > > +		gfp_mask &= ~__GFP_DIRECT_RECLAIM;
+> > > 
+> > > Does this apply when the order is not costly but reclaim_compact_order
+> > > is promoted to a costly order by defrag_mode?
+> > 
+> > No, the check uses the request order and the promotion happens later.
+> > 
+> > I think the question is whether, under defrag_mode, a __GFP_NORETRY
+> > request whose reclaim and compaction get promoted to pageblock_order
+> > should skip direct reclaim like a costly one does.
+> 
+> Yes, that's what I meant. Thanks.
+> 
+> > Such a request of order 1-3 currently compacts at pageblock_order,
+> > reclaims at pageblock_order and compacts again, then fails without
+> > dropping ALLOC_NOFRAGMENT.
+> 
+> which should be avoided given the purpose of this patch.
 
-Thanks a lot for the quick v2.
+I am not sure. I can see it both ways.
 
-Could you please confirm that the reproducer doesn't trigger the KASAN
-report anymore with v2 applied?
+The request is not costly, but under defrag_mode the only way to serve
+it is costly work: reclaim and compaction at pageblock_order. That is
+what this patch spares costly __GFP_NORETRY requests.
 
-Also, I think the KASAN trace from v1 is worth keeping in the commit
-message, because it helps people searching for the same crash to find
-the fix.
+On the other hand, non-costly requests are expected to reclaim and
+compact. If these skip it, block device writes get order-0 folios
+whenever no free unmovable chunk is around, even when one pass could
+have made a whole block for them.
 
-The bug goes back to the initial import (Fixes: 1da177e4c3f4), and the
-fix is small and self-contained, so a Cc: stable@vger.kernel.org makes
-sense.
-
->=20
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> Changes in v2:
-> - Replace the record-size equality check with Viacheslav Dubeyko's
-> =C2=A0 suggested comparison-boundary fix.
-> - Clamp both embedded name lengths to HFS_NAMELEN, covering keys read
-> =C2=A0 through hfs_bnode_read_key() while preserving fixed-size index
-> keys.
->=20
-> v1:
-> https://lore.kernel.org/all/179619831256.1663618.8521911735854986516@skku=
-.edu/
->=20
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
->=20
-> Tested with a multi-leaf catalog created by hformat; mounting,
-> listing,
-> and looking up files continue to work.
->=20
-> The reproducer is attached to my reply in the v1 thread.
->=20
-> =C2=A0fs/hfs/catalog.c | 7 +++++--
-> =C2=A01 file changed, 5 insertions(+), 2 deletions(-)
->=20
-> diff --git a/fs/hfs/catalog.c b/fs/hfs/catalog.c
-> index 76924783b136..ef9787d92f5d 100644
-> --- a/fs/hfs/catalog.c
-> +++ b/fs/hfs/catalog.c
-> @@ -171,6 +171,7 @@ int hfs_cat_create(u32 cnid, struct inode *dir,
-> const struct qstr *str, struct i
-> =C2=A0int hfs_cat_keycmp(const btree_key *key1, const btree_key *key2)
-> =C2=A0{
-> =C2=A0	__be32 k1p, k2p;
-> +	unsigned int len1, len2;
-> =C2=A0
-> =C2=A0	k1p =3D key1->cat.ParID;
-> =C2=A0	k2p =3D key2->cat.ParID;
-> @@ -178,8 +179,10 @@ int hfs_cat_keycmp(const btree_key *key1, const
-> btree_key *key2)
-> =C2=A0	if (k1p !=3D k2p)
-> =C2=A0		return be32_to_cpu(k1p) < be32_to_cpu(k2p) ? -1 : 1;
-> =C2=A0
-> -	return hfs_strcmp(key1->cat.CName.name, key1->cat.CName.len,
-> -			=C2=A0 key2->cat.CName.name, key2-
-> >cat.CName.len);
-> +	len1 =3D min_t(unsigned int, key1->cat.CName.len,
-> HFS_NAMELEN);
-> +	len2 =3D min_t(unsigned int, key2->cat.CName.len,
-> HFS_NAMELEN);
-
-min_t(unsigned int, ...) is fine; plain min() would also work with
-today's type checks.
-
-I am guessing... We know here that Catalog file record is corrupted.
-Should we inform about corruption and recommend to run FSCK tool?
-
-Thanks,
-Slava.
-
-> +	return hfs_strcmp(key1->cat.CName.name, len1,
-> +			=C2=A0 key2->cat.CName.name, len2);
-> =C2=A0}
-> =C2=A0
-> =C2=A0static int hfs_cat_validate_found_cnid(struct hfs_find_data *fd, u3=
-2
-> cnid)
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
