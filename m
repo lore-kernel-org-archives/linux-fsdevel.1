@@ -1,45 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400939;
-	b=cBQuGCqz1T/tQe5ebYS5Ei94MKUDAUqEBBbTarNZOevnPKI8yNocoRXJ8wICeDZEBegw
-	 lDzswwD/lI6G5ITaYa36Zd5kyJCnC5PjBvBhLHcRega3iOjrnmwTTmuh4tyA85C/xBXHG
-	 kL2NxabwYHL/5ZZuUKSid0GaeWA4Gjh7HbXGnMzNTe2UJxo6z3A4rdL5Se6p/pahFGnZ8
-	 1fiyoeZTNXYVVoSY6hKT2AlX0WLF8cvwoI20L5nRVxfnQflti1L556UtDJW4Ff/Z/XXIf
-	 T7BDFCcS6g+f3CSpWeow+ypFAn7vNYBzDfPGmE35KV9rcYAdI1kqAYEp8XmFLyioW6Q==
+	t=1796402048;
+	b=O5NdDuI9pICcdXYUx9Dv25xI61e58gW14+OYv/egS6+GzOqVofkjM6h1eK7cWJ3GTcZ4
+	 mTMp8jrWfw13m6j5hWJwMa+rDqd5j+52SslwBx2oPB9g78+6Mm6IN55FnI0tclyRhCjeQ
+	 GbUqbJrIYOB9cWK3iF9Q40EfJWYsCoDuUpRoP+VWubLohh67hwWgxORUJ0+bEeQPrtAjE
+	 ibf38kpDZ4KQHV42b2n9gSPSBLe/oZA62VrqiI/Zz3wQ5ttaQRFXnF5qFWR6MRb1FGDBU
+	 htGtndn6Wtnkjy9cS0EjEje69XCUx85pJFc/oirAv1d9o9+w969gC+6cYXj/SaKbElw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400939;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=OKYf3xQVh9aYICRrxKSCBOwDIlVNTZ8HB3bfv+1kETQ=;
-	b=LY/EtgqWWzYScMdBzJX0kpAEbbrq49N4BKpxyJcTj9PG4qkW1DufqUq10Ayr9xWNIP1o
-	 9iKwWHiUz0gWQFeSUTZI2NclUnUGY3u9cMuuEr+PsA5CpRRAnRDJsqgVtqa9V0OzLN+Is
-	 H/J1OxV4crmpyiCb2Acfa435TcFZQXGQ9c/ccCu9UUAmkCbL+Qsn+yVsvUQMhGPksYVCh
-	 mdGDXSvkqa/YaEbV5dKIr120zF4rr9Pyh4f9HUhNCDNxjNxludufZfjcM03+4oiGf/J5w
-	 MmD74rZnKxe4NUjvNxPNDTMFTI27BfmuNEHOTiYSZZtXwGiNkQo0DFbXVPJBaCvzrlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402048;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=mdCfyIubi4D+/BYKEEasZ5ZEgobHPimeItOMJM9CKfw=;
+	b=hab8C02yG7OdH0B7NZSkWbHwwQNL7VrtoavHXP3c2h+OlFsWywX27uAE+h2u3msqp2Ta
+	 1ox9i+r4Cp4TAnPboLg8Jl7T7nH3XBHs/TZol4LLzukchxZFsZcSIbUeYvFiBFV28+0ZF
+	 zmkZXUhniiUCNggaxFX8wp/ZskZxVBjeis4UA6FBV9n8ZZgPAcDsYm67YgZuSSNdxY69l
+	 bkP9jQyqnD6YN5dSVnNIJWCBFofIQmk/AsnLeFyiP4jsudeftlEWYNTtwGAXF6yu66pj+
+	 D+JiuDr3SJWrfOj/AcrWo8D9jnAAmt7tq61gi6/y9+9xCI+dTCaEgCeFhn+1V2hktWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjubOkPP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=emOpRYAw;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF380606A336;
-	Fri,  4 Dec 2026 16:15:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F49606A32D;
+	Fri,  4 Dec 2026 16:34:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9F49606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjubOkPP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F22741F00937;
-	Fri,  4 Dec 2026 16:15:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796400939;
-	bh=OKYf3xQVh9aYICRrxKSCBOwDIlVNTZ8HB3bfv+1kETQ=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=RjubOkPPRCCW8Or/Dba/mSTZzb/uCvY+Hqvjv2+j3FioKP8gETeDhY0l/PADPkH5W
-	 31vkUx7Sks74UiBlxBhQh6nRSMltf63KngEcgxQytKN2irGoywvzZReGkkb6l4RZt+
-	 7Aq5J/DfrwqKbRIK7TzjfyH4s54tXo1WWXz7RVqEKiSeEmNC0klz48KiTLSPgoBvGI
-	 59yuN0EYOv+wUtsfHTiaZM49ulTUUfOpCazPQtPzwA5+2R376VXaawcIjBfSyY5mY3
-	 a3zVpYRogivfmrGzgmx8qX7v98/eDPbD8FkZvq5gMw04wLcDVLgzB0J4p4CTK2T18W
-	 gJ7ph+nCTm19w==
-Content-Type: multipart/mixed; boundary="===============2554539164200704666=="
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=emOpRYAw
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=mdCfyIubi4D+/BYKEEasZ5ZEgobHPimeItOMJM9CKfw=; b=emOpRYAwM5aVWJakj6gKE+W8XY
+	6yZB9vUHu9cONMp2I5Ppk70MlfJE3w1f1kQpeEkMDa3df/+4D74xB9blrzDggPx5EN5NYeNfMTuDu
+	EpfRoY0wabUaPGdJ7cfredBSIprL/xo3ny+4m7onWIVpz0RiMUAORqkNWw5l0ko2kcAVDWg0xhF1a
+	3MnfLKsw8MdYhheKwrPOWQu94fQdZgxmsq0tJ7xq2GgdKxK1p2tkHm28sM/jgx9b5Ma90HGEn1zyr
+	pOuFMoi+EnE+gRmB2HQWS1ixsI/ViMo9tdxKm6MV1B0nllgXxRphgBGKyH9FFMmYsknv9CqxuPBFN
+	1izGlObA==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZWEQ-00000000wbR-0Ohf;
+	Fri, 04 Dec 2026 16:34:03 +0000
+Date: Fri, 4 Dec 2026 11:33:53 -0500
+From: "Liam R. Howlett" <liam@infradead.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Hirotaka Yamagata <hiro@pisnp.net>, Andrew Morton <akpm@linux-foundation.org>, 
+	linux-api@vger.kernel.org, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Arnd Bergmann <arnd@arndb.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
+	cgroups@vger.kernel.org, John Stultz <jstultz@google.com>, 
+	Minchan Kim <minchan@kernel.org>, Alexandre Marciano Gimenez <raging@google.com>, 
+	Tatsuyuki Ishi <ishitatsuyuki@google.com>
+Subject: Re: [RFC PATCH v1 0/4] mm: port MADV_VOLATILE and MADV_NONVOLATILE
+ to v7.3-rc1
+Message-ID: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+References: <20261130083407.2669584-1-hiro@pisnp.net>
+ <fe03a116-276d-4871-9a0e-fa4e47f4ff53@kernel.org>
+ <aw2h55kj_h0uC7UA@gremlin>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -49,100 +76,107 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <182aad0008425e31fe08c4e1f68117ac89af5ab75db88ed83148037b23bccc2f@mail.kernel.org>
-In-Reply-To: <20261204155438.1413411-4-a.s.protopopov@gmail.com>
-References: <20261204155438.1413411-4-a.s.protopopov@gmail.com>
-Subject: Re: [PATCH v2 bpf-next 3/6] bpf: Don't allow the IMA hash helpers on hooks with the inode locked
-From: bot+bpf-ci@kernel.org
-To: a.s.protopopov@gmail.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,kpsingh@kernel.org,matt@bobrowski.net,viro@zeniv.linux.org.uk,brauner@kernel.org,jack@suse.cz,zohar@linux.ibm.com,roberto.sassu@huawei.com,bpf@vger.kernel.org,linux-integrity@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-kernel@vger.kernel.org
-Cc: a.s.protopopov@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Fri,  4 Dec 2026 16:15:36 +0000 (UTC)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw2h55kj_h0uC7UA@gremlin>
 
---===============2554539164200704666==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On 26/11/30 06:18PM, Lorenzo Stoakes (ARM) wrote:
+> On Mon, Nov 30, 2026 at 11:39:45AM +0100, David Hildenbrand (Arm) wrote:
+> > On 11/30/26 09:34, Hirotaka Yamagata wrote:
+> >
+> > Hi,
+> >
+> > > This RFC series revives and modernizes the volatile ranges patchset
+> > > originally proposed by John Stultz and Minchan Kim [1].
+> > >
+> > > Volatile ranges allow userspace caches holding regenerable data (such as
+> > > decoded image bitmaps or other private caches) to mark private anonymous
+> > > memory as safe for the kernel to discard under memory pressure,
+> > > bypassing swap. Such ranges are marked via madvise(MADV_VOLATILE).
+> > > Before reusing the buffer, userspace calls madvise(MADV_NONVOLATILE),
+> > > which unmarks the range and returns 1 if any pages in the range were
+> > > purged while volatile (or 0 if all pages remained intact).
+> >
+> > We have MAP_DROPPABLE nowadays, I don't think we want more of that.
+> 
+> Yes exactly.
 
-> bpf: Don't allow the IMA hash helpers on hooks with the inode locked
+MAP_DROPPABLE is fundamentally different than what they are trying to
+accomplish.  They want to be able to mark something as recoverable from
+the userspaces side of things after the mapping exists.
 
-TL;DR: Possible self-deadlock on iint->mutex remains: a sleepable file_open
-BPF LSM program calling the IMA hash helpers from IMA's own dentry_open() may
-block, and file_open isn't denied by this patch.
+MAP_DROPPABLE is permanent for the whole vma with no notification to the
+userspace application that it happened, MADV_VOLATILE would be for a
+section at any time.  On reading it sees zeros vs a SIGBUS.
 
-> diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
-> --- a/kernel/bpf/bpf_lsm.c
-> +++ b/kernel/bpf/bpf_lsm.c
+> 
+> And also absolutely no to this pattern of:
+> 
+> 1. Create an unnecessary new file for something
+> 2. Redirect an MADV_xxx to that file, maybe some hooks
+> 3. ???
+> 4. the control of what the MADV_xxx does sits outside of madvise now.
+> 
 
-[ ... ]
+yes to all of that, plus..
 
-> @@ -207,6 +207,7 @@ BTF_SET_END(bpf_ima_inode_hash_denied_hooks)
->  static bool bpf_ima_inode_hash_allowed(const struct bpf_prog *prog)
->  {
->  	return bpf_lsm_is_sleepable_hook(prog->aux->attach_btf_id) &&
-> +	       !bpf_lsm_has_d_inode_locked(prog) &&
->  	       !btf_id_set_contains(&bpf_ima_inode_hash_denied_hooks,
->  				    prog->aux->attach_btf_id);
->  }
+There's a race as noted by the bot.
 
-The commit message says inode_post_setxattr can wait for iint->mutex
-"which the task itself holds when IMA sets security.ima".  Is
-inode_post_setxattr the only hook where that self-deadlock can happen?
+It holds the anon_vma interval tree lock which would be a problem
+for forked processes (affecting COW users too, I think?)
 
-While IMA holds iint->mutex in ima_update_xattr(), it calls
-ima_collect_measurement() before ima_fix_xattr(), and for a writer without
-FMODE_READ ima_calc_file_hash() opens a new file instance:
+Checks up front, but not all of them?
 
-    /* Open a new file instance in O_RDONLY if we cannot read */
-    if (!(file->f_mode & FMODE_READ)) {
-        ...
-        f = dentry_open(&file->f_path, flags, file->f_cred);
+> >
+> > >
+> > > Unlike MADV_FREE, which silently zero-fills dropped pages on re-access,
+> > > calling MADV_NONVOLATILE before reuse gives userspace deterministic
+> > > notification of whether cached data was lost without having to touch
+> > > every page.
+> >
+> > We do have userfaultfd missing faults + rwp (read-write-protection). Can't we
+> > build something based on that instead?
+> >
+> > We currently disable uffd with MAP_DROPPABLE, but maybe there could be a use
+> > case for it. Of course, you can also build it based on MADV_FREE instead.
+> 
+> Well we'd need to have a compelling reason to combine the two I think :P
+> 
+> But in general agree with - check to see what tooling there is already before
+> making a big, invasive change to mm.
 
-dentry_open() reaches security_file_open() through vfs_open() and
-do_dentry_open(), which runs a sleepable BPF LSM program attached to
-file_open.  file_open is not in d_inode_locked_hooks and is not in
-bpf_ima_inode_hash_denied_hooks, so the helpers are still allowed there.
+This would work, probably.  Since this is the second time this has been
+suggested, it seems like a pattern to spend some time on.
 
-The helper then reaches __ima_inode_hash():
+MADV_FREE will allow you to see either someone trying to write to the
+area or faulting it in, which seems to fit the usecase.  The only
+missing piece is that uffd can notify you that you have lost data that
+you are in the process of using - That data that you just reconstructed?
+We wiped that.
 
-    iint = ima_iint_find(inode);
-    if (iint)
-        mutex_lock(&iint->mutex);
+That is, MADV_UNFREE does not exist - You cannot say that you're not
+done with something that you thought you were done with.
 
-which finds the iint whose mutex the task already holds:
+You might be able to do it this way:
+register uffd for missing faults
+MADV_FREE
+before use MADV_POPULATE_WRITE (-efault == reconstruct it)
+UFFDIO_COPY and populate.
 
-__fput()
-  security_file_release()
-    ima_file_free()
-      ima_check_last_writer()
-        mutex_lock(&iint->mutex)
-        ima_update_xattr()
-          ima_collect_measurement()
-            ima_calc_file_hash()
-              dentry_open()
-                do_dentry_open()
-                  security_file_open()
-                    bpf_lsm_file_open
-                      bpf_ima_file_hash()
-                        __ima_inode_hash()
-                          mutex_lock(&iint->mutex)
+This does work, but it's not ideal.  Really, I think to use this
+meaningfully how they intend, we need an MADV_UNFREE mirror call.  You
+call MADV_UNFREE to set the mappings as stable, then check your local
+tracking if you have to recover what was wiped.  Local side is kept up
+to date by UFFD.
 
-The same can happen from process_measurement(), which holds iint->mutex
-and calls ima_collect_measurement(), for an O_WRONLY open matched by an
-appraise rule with no mask, such as the fowner=0 rule of
-ima_policy=appraise_tcb.  In that case the mutex stays held, so later opens
-of the file also block in process_measurement().
+The dropping will probably happen faster than what they wanted here but
+it's a lot less complex.  I'm not really sure how this would benchmark
+compared to the scheme they're proposing.
 
-file_open was already sleepable when 27672f0d280a added the helper, and
-the later commits in this series do not seem to cover it.
+If performance is important (when isn't it?), then you may want to
+concentrate you efforts at the code paths of uffd and falling back to
+the mmap read lock vs the per-vma locking.  It has been a while, but not
+long enough, since I ventured into uffd.
 
-Could the changelog or the deny logic deal with file_open as well, for
-example when the hook runs from IMA's own dentry_open() in
-ima_calc_file_hash()?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47369735357
---===============2554539164200704666==--
+Thanks,
+Liam
