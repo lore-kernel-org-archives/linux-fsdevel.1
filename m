@@ -1,56 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796461292;
-	b=2ZOtHjOIf1jAEV9riFAbVtX1A8dBg2L3ZdSK7m/5PB64k5mAhnpjOEo+KLdRg0dBgqy5
-	 P+4KPdTL2pozpbmlYDM7lTftGITb/pWOq4plncgMn2BxrQ0x+FABLvDZZxhTEcjiSTg8M
-	 8o2RzXGXUSYz+upXZkNYmQor7F+egYxx2za1lKtLJUEGvflTSBguWzDm++mz64/0RFwhY
-	 PivppmVr+W0XNmEQAxtWMpy//9yJLn6MSbtS+qFuwGIiJ0ZPY2pCyvyhPZ4TQxscVO9Hx
-	 bOQAdiHUR33xZIzmVys7kes4+rjhB685TvqvQwdvsyDTmdjOtXtmyS6KQW1YMsB1jbA==
+	t=1796462708;
+	b=XXUZwE59rccVNq0fjK6IlLbew19XMJR5I3H3I62RtA1lxOfbWqDvSsb7sJq5YDpBWP3a
+	 0waqhUwRqIF3M1sf+ZhA4kNz+m6wv5aEzjsdlMpPIRVO5/NASeAXlPZuU06SGtrkXGUak
+	 hhJZWHx1NTuHZN5Slceu0FZsNobnvchSkT7TLFMfCgdETFFV9zQV+uu4tECsY9PUUQRkU
+	 bK6ZVGnh41McMwJBl4BToDclclS6Vi7cX/5c7/LjKsECtuydQp3G6Wqh7u02wfANRzNey
+	 mmDfD3uYWHcTfDnvy3kGaBJe16yYTS1QtA5CxEDSWPkygTW1ESh33qnJ6YHxhnFN9/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796461292;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ypb6bj1ZoKEXE/CEQama+y/r3hID7G7PsdXilqlXBCI=;
-	b=K6eGIOUW3hPMBTBACbrleClpDJuabzbJjej1SCBfFCoGMGVjxEPG1WwIJA+CRC/Er2X3
-	 BReswcWq+ni650TkSaLmBjWNSsQKlewLyW0ZsiUNmzVqknVZOXvT89oSkNdBFkYbSZ0VQ
-	 7YMVGJqLPQc6r3Bj/PZedY22moD/iqmzvxcyJ81FlSJmoN1bqu19bsehPU130RT3yj2fk
-	 f/LgGtVe4jruyj5Ye/NfHftpcQYv9mm3RPRp+qr6g/U9zqOH+eLziZWjGj1WR9ZQfP1H6
-	 wgpOMeg8ZM+36s0kfYJfLjdClusw8xH+Mjf1eh1LKuWDSD5MUCg1yI1+x6SusN61f1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796462708;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=JTmNGVFiRV2UzHkwJX6fZWHUhHozr+pg4A9xQ1Mbxig=;
+	b=WtrJx8G6SDm2T8UVrnWtHDhJO/ktkHlneQaU6r8Txy3GRQrPa1TG/n9l1c6r6nCCXfYn
+	 x+qNprZab2wOU/OF37kaBYjNHLU+1UlKeTNm2U0LDC/5O484XDg73aLiXwTRTn+ZgUmo9
+	 cpuInMXqq6I3IPzvTZppUZb4594BE8Fpsm2cznWQ1FiO0MVOINwe4BoiiyXDMGarsnouB
+	 blf0YGAVmWSr6/yGkSJT8rxlWg8svXfRN7FLMbCUVFIzRYSTh+8AkAJXviNA4lANbqTG9
+	 lZvUaLX8vtnPqPpC3Pl/ZJu3xnOmhUWLR4OqVOmGaMDqQFuEfCxBnXB5JDf9DATM+8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dadLujve;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xhXNqveU;
+	arc=none smtp.remote-ip=162.62.58.211
+Received: from out162-62-58-211.mail.qq.com (out162-62-58-211.mail.qq.com [162.62.58.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4EE9606A322;
-	Sat,  5 Dec 2026 09:01:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6148606A330
+	for <linux-fsdevel@vger.kernel.org>; Sat,  5 Dec 2026 09:25:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6148606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dadLujve
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAD391F00936;
-	Sat,  5 Dec 2026 09:01:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796461292;
-	bh=ypb6bj1ZoKEXE/CEQama+y/r3hID7G7PsdXilqlXBCI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=dadLujve4T+TZ9NQiSc6nScm43w4cV5ImStjBGXv/G9EHb+EZOj8qWyuxqBKaOIe+
-	 tkW4GDZ8ylme2JntaIW0Pnqs8e6VSM6yGgrYK/J0wsJRfsa0OTDgsdA6ynfBULqdoo
-	 liSTvofdwuDzt23EAYxkDC/B9dkQptkgPY8tROHE=
-Date: Sat, 5 Dec 2026 01:01:31 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Christian Brauner <brauner@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Ian Kent
- <raven@themaw.net>, Jori Koolstra <jkoolstra@xs4all.nl>, "T . J . Mercier"
- <tjmercier@google.com>, Meta kernel team <kernel-team@meta.com>,
- cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/3] kernfs: list directories without kernfs_rwsem
-Message-Id: <20261205010131.9a59b80224e5d8a74936c141@linux-foundation.org>
-In-Reply-To: <20261204211034.3436390-1-shakeel.butt@linux.dev>
-References: <20261204211034.3436390-1-shakeel.butt@linux.dev>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xhXNqveU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796462696; bh=JTmNGVFiRV2UzHkwJX6fZWHUhHozr+pg4A9xQ1Mbxig=;
+	h=From:To:Cc:Subject:Date;
+	b=xhXNqveUzqYgWNlXIxQpvHgup6x9SkIreOifX0dH8eBl0JgimcvGO241oFUyv3PhP
+	 j64+e8fTkMnCB81DaYEQykqlVTldRdns6AKGRsVhfirHoVlXl0cM6ztkbI+lpToiGQ
+	 vVOVDRLRLdWC6/vO0UpGVy7HNmYYDbI+fW2E5NCM=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 63622ADA; Sat, 05 Dec 2026 17:24:54 +0800
+X-QQ-mid: xmsmtpt1796462694t222fnj72
+Message-ID: <tencent_13BC58D584B17B82F43C8BBF7C61D3096E06@qq.com>
+X-QQ-XMAILINFO: NT7uTz3cNku2GMTizeVAxdemSU9CvgyMXm5BS367/0HDFsZWnj+cTyZMWsMWA6
+	 D1Wvf8sGJwTkMLFm182rNSaBjSVx6uJ/LuIcBqSdp1eEYRwm+RsGDCMBAokvGTnof3p+uXlLwuvm
+	 2LofKK5Ue8hRAbXLFU20ZkTCZsRzJxpakacTgj6sX2SrOKZD+jraqzP7Kz6PgTckPFJOQ63pebWO
+	 lXqJG8d7od9VWze2B1XerVt0wVB7kA3ixs/I4UtSC6pFuVYYw3dWanCLPYey3Q/fd4dXhkLFfRTp
+	 6TchNdi/YqZZUMGvJW/z5LnYORqoXmp7N+vfxtAkBpY0q9icFO0Ir1okYZ/Pm5P+xPRrs+LDTXeA
+	 xipCr+k1llc4K5l+xmKJd9vGXJO3lE42C//fLENQovgcmnWySquHUAyncXr/QEMJMeqP3tGQ/ZGJ
+	 ZVWTjrqVKQKSItEFgSJ0K/xcuVuuJQh4cRxDWWeWXNXTk3aJz2AFT5X99d/RW5MCeLIXaeewP3Ez
+	 mKgzo/Pd26E8jRxsn38i8dWSnijPRTAR5qJKZVH+pdClDaeHjkyzD9HGAghuqbHvz3fGcGT4Czni
+	 pw5HLdoEpqtbnJzUys9vNZgpzptuk0XEij6uDgMGLqtck6rzE7QmaxRddirwg/6bViq+8t4jk4nL
+	 cxFze1weWU5Zt3ZUwsUcEhuUq+HVn9TW0xX1EOMt0NvjwMbtLpv/mlKmrRfF5vanZVKNkMP6ukwT
+	 0V/suIhiHO2YRDUJgjU6d9Hi9BjDE3FS4Y9/aM2SmVnR5PVxVjZo3Lc5kICua4dQDzb+G+ERccsr
+	 7NRwWJeyqnkKlKRbimGW9KStlAvomZT/E4jsZVYhkj17C4pRiTT4cKPwHy9GZWTCCG2E2VITHG0C
+	 eyCdu20jCkt8a+07CdE3CmLTgHv3kAiRfFSg1a2h3XGA1uOm87nYLBL9LQ0R7sUHslhwfwjqamHu
+	 iXI1Wm1QZ5EF+PxEnleD2dYAKK+NN4gVncHvDKtUyMkGNqoVZbaMsEGCY+VSPCYqfuEg8NvgCmcx
+	 ZMoWyoAY/TCxFB0D2bhhkiq4AU46h/tyxxApZU/pUY8UhdumDO+g5Idez2buNM/msTI1LBqqgOjg
+	 WPNCCF
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Shuai Liu <847807867@qq.com>
+To: Matthew Wilcox <willy@infradead.org>
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	syzbot+cc64b6bdf649b54047e0@syzkaller.appspotmail.com,
+	kernel test robot <yi1.lai@intel.com>
+Subject: [PATCH v2] xarray: add READ_ONCE() in xas_find_chunk()
+Date: Sat,  5 Dec 2026 17:24:54 +0800
+X-OQ-MSGID: <20261205092454.1444284-1-847807867@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -59,104 +78,79 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri,  4 Dec 2026 13:10:29 -0800 Shakeel Butt <shakeel.butt@linux.dev> wrote:
+xas_find_chunk() reads xa_node->marks with a plain dereference while
+concurrent xa_set_mark()/xa_clear_mark() writers use non-atomic
+__test_and_set_bit()/__test_and_clear_bit() under xa_lock. RCU readers
+in xa_find() -> xas_find_marked() -> xas_find_chunk() call this without
+xa_lock, so the plain read races with the locked non-atomic write.
 
-> kernfs_fop_readdir() takes kernfs_rwsem for reading for each entry, and
-> there is one kernfs_rwsem for the whole hierarchy.  So a listing of any
-> cgroup directory waits whenever a writer anywhere in cgroupfs holds the
-> lock or waits for it, for example a mkdir that is preempted with the
-> lock held.  Monitors such as oomd and below list cgroup directories all
-> the time.  In a week of data from our 6.16 fleet, on 92% of the hosts
-> where oomd or below got stuck in a kernfs read, it was in
-> kernfs_fop_readdir().
-> 
-> This series lets readdir run under RCU with a sequence count in each
-> directory.  Writers keep kernfs_rwsem, and a listing step falls back to
-> it only if the directory keeps changing under it.
+KCSAN flags this as a data race, and Marco Elver notes the failure
+scenario is worse than benign: the compiler can hoist *addr into a
+register on the reader. When a concurrent writer later clears a mark
+bit, the cached stale value causes xas_find_chunk() to keep returning
+the cleared offset. xas_find_marked() then loops forever looking for
+an entry at that offset under rcu_read_lock().
 
-Nice.
+Snapshot each marks word with READ_ONCE() into a local variable, then
+do all bit operations on that snapshot. This silences KCSAN, forces a
+fresh load on each call, prevents the compiler from caching a stale
+value across iterations, and covers all XA_MARK_LONGS words so the
+32-bit path (XA_CHUNK_SIZE=64, BITS_PER_LONG=32) no longer reads past
+a single word.
 
-> It is one step toward kernfs readers that never wait for writers.
-> Andrew is working on another: keeping kernfs path walks in RCU walk,
-> with lockless permission checks.  The two do not depend on each other
-> and apply together.
-
-I need to get that sent out.
-
-Also working on a thing which attacks osq_lock() and gets up to 4.2x
-speedup.  Another which gets 4x on cgroupfs same-file concurrent
-open/close.  Another which gets 40x on many-cpu sysfs symlink chasing.
-
-
-For this series, thumbs up on A/B functionality/correctness testing:
-
-: On B, the kernfs selftests passed 14/14 on normal, KASAN plus lockdep,
-: and KCSAN kernels. The cgroup test ran 6,005 concurrent mkdir/rmdir
-: pairs and 2,781 reads, then checked for missing or repeated entries.
-: I also tested short getdents64 buffers, resume after unlink, sysfs
-: netdev renames, and namespace changes.
-: 
-: Test-only delays and trace points widened insertion and removal races
-: with readdir. They recorded 495 sequence-count retries and 145
-: fallbacks to kernfs_rwsem. I forced cursor pin failure and the retry
-: limit, filled the dir_emit buffer, and faulted both new allocations.
-: Each allocation failure returned -ENOMEM; the same fd then completed
-: a unique listing. No failure was found in the selected code. KCSAN
-: reported 11 warnings outside kernfs. The over-PATH_MAX in-kernel name
-: path was not injected.
+Fixes: b803b42823d0 ("xarray: Add XArray iterators")
+Reported-by: syzbot+cc64b6bdf649b54047e0@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=cc64b6bdf649b54047e0
+Reported-by: kernel test robot <yi1.lai@intel.com>
+Closes: https://lore.kernel.org/oe-lkp/202612020910.b06ad2ef-lkp@intel.com
+Signed-off-by: Shuai Liu <847807867@qq.com>
+---
 
 
-> In a 16 CPU VM, with 8 tasks listing cgroup directories of 36 entries
-> (ranges over two or three runs):
-> 
->                                            before         after
->   with a SCHED_IDLE mkdir/rmdir loop sharing a CPU with a busy loop:
->     slowest listing                    205-271 ms     0.19-0.86 ms
->     listings per second                  48k-51k     1.26M-1.28M
->   with 4 mkdir/rmdir loops:
->     listings per second                  96k-98k     1.26M-1.27M
->     mkdir+rmdir pairs per second         280-285       7.2k-7.4k
+Changes in v2:
+  - Snapshot all XA_MARK_LONGS words with READ_ONCE(); v1 only read the
+    first word, which missed marks in slots 32..63 and read out of bounds
+    past a single stack variable on 32-bit architectures (Sashiko,
+    kernel test robot)
+  - Add Fixes: tag (Sashiko)
+  - Add Closes: links for the syzbot and kernel test robot reports
+ include/linux/xarray.h | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Nice.   There's low-hanging-fruit in there!
+diff --git a/include/linux/xarray.h b/include/linux/xarray.h
+index be850174e802e..09e2ca9e35e1a 100644
+--- a/include/linux/xarray.h
++++ b/include/linux/xarray.h
+@@ -1743,20 +1743,24 @@ static inline unsigned int xas_find_chunk(struct xa_state *xas, bool advance,
+ 		xa_mark_t mark)
+ {
+ 	unsigned long *addr = xas->xa_node->marks[(__force unsigned)mark];
++	unsigned long marks[XA_MARK_LONGS];
+ 	unsigned int offset = xas->xa_offset;
++	int i;
+ 
+ 	if (advance)
+ 		offset++;
++	for (i = 0; i < XA_MARK_LONGS; i++)
++		marks[i] = READ_ONCE(addr[i]);
+ 	if (XA_CHUNK_SIZE == BITS_PER_LONG) {
+ 		if (offset < XA_CHUNK_SIZE) {
+-			unsigned long data = *addr & (~0UL << offset);
++			unsigned long data = marks[0] & (~0UL << offset);
+ 			if (data)
+ 				return __ffs(data);
+ 		}
+ 		return XA_CHUNK_SIZE;
+ 	}
+ 
+-	return find_next_bit(addr, XA_CHUNK_SIZE, offset);
++	return find_next_bit(marks, XA_CHUNK_SIZE, offset);
+ }
+ 
+ /**
+-- 
+2.43.0
 
-> 15 tasks listing one directory with no writers went from 157k-172k to
-> 549k-690k listings per second.  Listing /sys/class/net in the root
-> namespace, which skips 1000 devices in other namespaces, went from
-> 20k-21k to 29k-30k per second.
-> 
-
-Performance testing was not all thumbs up.
-
-Faster:
-
-: In 64-vCPU guests, 64 readers listing one shared directory with 128
-: child cgroups completed 125,099 listings/s before the series and
-: 856,659 after it, a 6.85x increase.  With one concurrent writer, the
-: rates were 66,565 and 347,354 listings/s, a 5.22x increase.  With four
-: writers, the gain fell to 1.11x.
-: 
-: When each of the 64 readers listed its own 128-child directory, the
-: rates rose from 146,414 to 3,680,126 listings/s, a 25.1x increase. 
-: These are medians of three one-second A/B runs per workload.  The gains
-: do not extend to every workload: a single reader of a 2,048-child
-: directory was 19% slower, and the namespace-heavy sysfs test was
-: substantially slower.
-
-Not faster:
-
-: On a stable cgroup directory with 2,048 children and one reader, the
-: three-patch kernel fell from 3,457 to 2,797 listings/s with a 128-byte
-: getdents64 buffer, a 19% loss.  With a 32 KiB buffer it fell from 6,090
-: to 5,025 listings/s, a 17% loss.  The earlier 4,096-child A/B run also
-: found a 19-23% slowdown.
-: 
-: The larger regression was in /sys/class/net with 1,001 devices hidden
-: in other namespaces.  With one reader and a 32 KiB buffer, throughput
-: fell from 85,008 to 24,595 listings/s, a 71% loss.  Across 1, 8, 32 and
-: 64 readers and both buffer sizes, B was 56-71% slower than A.  This is
-: consistent with the new walk searching the rbtree again for each hidden
-: entry.
