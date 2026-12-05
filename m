@@ -1,63 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.105
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796493141;
-	b=4/WIVeP4wvGDQuojs1w+R0KM0Swpr2IGQZ2iNNJjGvlGSBe76YPaN0D+a7H/mJpFErtQ
-	 GpPBhudvyFNybTuw070aB0RSETS6XxUP7XjIxSNiCBHg1nBZLmo5wxZfl5eh1ZjGGPD2N
-	 OqH8F7nXrxUo0q37Y7kcOK9JcZ2/4h6+8mZAG6dxotYSegm92tpMNcu1AmrrCf3UTTuHl
-	 h+IfjdRL5CXORGICFGQn9cQTligh4/KOJXM3J6vFbio3q3EPp54KXc85gAw6Bb2/vijGI
-	 VlZcd5+OXqZdHZ9pJWn5HW4+ZeF8ekFRqA3kHw2/5z9IkMo80nSB9urahKkZASpDo+Q==
+	t=1796494643;
+	b=bngLjGgfUJ7CTzl4G2AjdM45EEX/kDkb7dZRxKtsIotNV0zXcm30f7fdMuVd8j3VKdDx
+	 TcdFpfdDb55PTmjh1aPqEClGdeybKEIOrU58c74rG4GFPj5+K4TzhihrXl54Tke2OVpEV
+	 YnndTm4WR/e5OybtnA1eVXS/kOOYY2xzJXiVzK8ABukP10ak1cBB/+dXtPTBaRjCFdnj5
+	 9EUpgM6U/p3z1Db+0wsICjcTzV6Um5xYBAEJ3L5r0bEIX9Q0B86UER5kWPo7/0LYlXzGj
+	 iIbWWHO9xJt+PuN3Oo6d+H0is0J4BWImufJkaK+t3U0NZI0ytywsJHlr+yccGUtuMVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796493141;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ll40ZEvHq2FpSIVJmppWQ9uuy6iuXw8J4LGKUo+FX2U=;
-	b=AfnHZVyjqICeV4XnWfTCAA7CaWBM6mIj1V1QFCcAWjC3tJ3P4SeEEEW5AYBI1qPtkmIR
-	 IUbSuk4sYEoU2H4tWS+8NBslHaGMZREJbSMETTR/X3uzBkOaYU+Sevo8WlnrjBGLmQaUu
-	 yxVGE59COJhlKbfRRex9II/+0R5EUQJrd0/MZWh7GvQnmN88RprA3szthLkpRrHHNDWx/
-	 fzcDdxlqLRcVKQ17I2gcceVNkCE/m07SYZgzWEPAmKb9DZ1V3ukm4LmgK9UZxbVSf7CEM
-	 XpY9Xo9edOapiY/BiPgBcxLas+qtU8Wef+TCF0tqAQKt0kX3AiSXLKF+0J12Da9X/+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796494643;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=b46Nu2LpA+i4SN0yvmDZrPnLQRKkeD6BfmAr3UkHCF4=;
+	b=om3GypTTRDPRhom6fIzZShiBgTwOiMiYyLqiEGs7foa3YCr2c5UTDTr2duuWXPkBFmPL
+	 ydMSZOcFwxY3mD1SZfNbl5xUfsZTCUrljOe8+srat9sadEjzFj3TVfqRV4MnprV40t6uu
+	 OJZ0kcMGd+j0PI9ZJvUIjzNGyvYtvZuQm1tSb7YemiCjlxri8DpRAuAo0aBDsafpYgHSW
+	 CQ4jUpb+01PFTItZJIrAyy+04UxMKungZf0zXRwjYnn/CjfOGpT30lHtI0r0MnrmUz7Bv
+	 A/2Cq5ip8/DMuinyyERoBvFAT1mElj4M6Xy3MZ0qnMagQG6y2D3TOAJe+2ldrpi55gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CLdtAgLm;
-	arc=none smtp.remote-ip=91.218.175.105
-Received: from mta0.migadu.com (out-105.mta0.migadu.com [91.218.175.105])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g0BdZmJV;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5836606A322
-	for <linux-fsdevel@vger.kernel.org>; Sat,  5 Dec 2026 17:52:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5836606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E4F606A31F
+	for <linux-fsdevel@vger.kernel.org>; Sat,  5 Dec 2026 18:17:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E4F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CLdtAgLm
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BNtzJzeXGaS+m03WQz5JkAJHIjzj2iPWtWgVVpxpGzM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796493138; v=1; x=1797097938;
- b=CLdtAgLmeVHXFt/GbQASrGWc62+CnIhxxxKNnyKs8AeGbsO4OxAizXjz9hv5ZsEAFnG2UDG5
- c5q4TjdQrjs5V3X9g3qvd1nlGxpAOfMGGUFsQ633Ia47BQrSCdO0NnVEiLK9FVit4EqCYRnFWwG
- xB8I+HYGf+GlYqYk9dsYSNFc=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 05c36c5c94c46cba;
-	Sat, 05 Dec 2026 17:52:17 +0000
-X-Mizu-Trace-ID: 05c36c5c94c46cba
-X-Migadu-Flow: FLOW_OUT
-Date: Sat, 05 Dec 2026 17:52:14 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Li Qiang <liqiang01@kylinos.cn>, Christian Brauner <brauner@kernel.org>,
- Alexander Mikhalitsyn <alex@amutable.com>
-CC: Jan Kara <jack@suse.cz>, Seth Forshee <sforshee@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>, linux-fsdevel@vger.kernel.org,
- containers@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] userns: skip id map lookup for init_user_ns
-In-Reply-To: <20261205095025.185272-1-liqiang01@kylinos.cn>
-References: <20261205095025.185272-1-liqiang01@kylinos.cn>
-Message-ID: <4313D3B8-E5B0-42CA-84A7-147779C0C67F@linux.dev>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g0BdZmJV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796494642;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=b46Nu2LpA+i4SN0yvmDZrPnLQRKkeD6BfmAr3UkHCF4=;
+	b=g0BdZmJVXhLF/Yw5UfV+UoLiGjFUxo9PCUV33PKM11KL/EYuMT32VPnpWun3FV046jzoKR
+	4v1KZw99zu+o8YOjAerURi9lQclNy+LupOE0E//9SsxN6OPw1ZY0nczkw+iz56nlAaRvuq
+	bVORJYP+oUDQlHCSjyRlrBB7DSGcxnM=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-593-eJr1IYbSM8W53RaiaHyHsA-1; Sat,
+ 5 Dec 2026 18:17:17 +0000
+X-MC-Unique: eJr1IYbSM8W53RaiaHyHsA-1
+X-Mimecast-MFC-AGG-ID: eJr1IYbSM8W53RaiaHyHsA_1796494633
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1D8D6180055B;
+	Sat,  5 Dec 2026 18:17:11 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 271DDC1A;
+	Sat,  5 Dec 2026 18:17:01 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Sat,  5 Dec 2026 19:17:10 +0100 (CET)
+Date: Sat, 5 Dec 2026 19:17:00 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Mason <mason@kernel.org>
+Cc: Nickolai Zeldovich <nickolai@csail.mit.edu>, brauner@kernel.org,
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
+	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+	emil@etsalapatis.com, ihor.solodrai@linux.dev,
+	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [PATCH] change next_thread() to use list_next_entry_circular()
+Message-ID: <axRVHMxacbVWuY86@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <axQ02FJTsnV-P6jA@redhat.com>
+ <1796489438.1.353697.0@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -67,123 +91,29 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1796489438.1.353697.0@kernel.org>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-On 5 December 2026 09:49:48 GMT, Li Qiang <liqiang01@kylinos.cn> wrote:
->Converting a UID, GID or project ID in init_user_ns calls
->map_id_down()/map_id_up(), executes smp_rmb(), and walks a single
->immutable identity extent. Return the input directly in the six
->make_k*() and from_k*() helpers when the namespace is init_user_ns,
->avoiding the call overhead and barrier. For (u32)-1, this returns the
->same value as a failed lookup.
+On 12/05, Chris Mason wrote:
 >
->An earlier equivalent version measured on a 256-CPU Hygon C86-4G
->running a 6.6 kernel with user namespaces and return thunks enabled
->gave:
+> On Sat, Dec 5, 2026, at 10:59 AM, Oleg Nesterov wrote:
+> > TODO: we actually need an list_next_entry_circular_rcu() which we
+> > don't have yet.
 >
->  Workload                     Baseline      Patched     Delta
->  getuid()                     141.8 ns     128.5 ns     -9.4%
->  getresuid()                  366.1 ns     326.6 ns    -10.8%
->  setfsuid(-1)                 167.1 ns     141.6 ns    -15.2%
->  fstat() on tmpfs             437.4 ns     413.0 ns     -5.6%
->  fstat(), 256 threads       447.3 Mop/s  485.3 Mop/s    +8.5%
->  fstat() in a child userns    437.6 ns     437.6 ns      0.0%
->
+> It looks like we don't need it if check_unsafe_exec() uses for_each_thread(),
+> like in patch 2 of my series.  With your change, everything else that calls
+> next_thread() holds siglock or tasklist_lock.
 
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+Yes (although I need to recheck just in case).
 
->Signed-off-by: Li Qiang <liqiang01@kylinos.cn>
->---
->Changes in v2:
->- Drop the two three-argument wrappers. Check for init_user_ns in each
->  conversion function so the fallback uses that ID type's map (Alex).
->- Drop the long comment (Alex, Bradley) and clarify the (u32)-1 case
->  in the commit message.
->- Identify the 6.6 kernel used for the v1 measurements.
+But OTOH, if we add a simpler _rcu variant we don't need to change
+check_unsafe_exec() ;)
 
-Why even use 6.6 kernel for any measurements, we are in 7.4. could you
-provide results for 7.4?
+And in general this makes more sense to me, this way
+for_other_threads/next_thread/while_each_thread can have other
+rcu-protected users.
 
->
->v1: https://lore.kernel.org/r/20261204064759.49001-1-liqiang01@kylinos.cn
->
-> kernel/user_namespace.c | 24 ++++++++++++++++++------
-> 1 file changed, 18 insertions(+), 6 deletions(-)
->
->diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
->index cd748e1cbace..6bfd7a0d1ad2 100644
->--- a/kernel/user_namespace.c
->+++ b/kernel/user_namespace.c
->@@ -422,7 +422,9 @@ u32 map_id_up(const struct uid_gid_map *map, u32 id)
->  */
-> kuid_t make_kuid(struct user_namespace *ns, uid_t uid)
-> {
->-	/* Map the uid to a global kernel uid */
->+	if (ns == &init_user_ns)
->+		return KUIDT_INIT(uid);
->+
-> 	return KUIDT_INIT(map_id_down(&ns->uid_map, uid));
-> }
-> EXPORT_SYMBOL(make_kuid);
->@@ -441,7 +443,9 @@ EXPORT_SYMBOL(make_kuid);
->  */
-> uid_t from_kuid(struct user_namespace *targ, kuid_t kuid)
-> {
->-	/* Map the uid from a global kernel uid */
->+	if (targ == &init_user_ns)
->+		return __kuid_val(kuid);
->+
-> 	return map_id_up(&targ->uid_map, __kuid_val(kuid));
-> }
-> EXPORT_SYMBOL(from_kuid);
->@@ -490,7 +494,9 @@ EXPORT_SYMBOL(from_kuid_munged);
->  */
-> kgid_t make_kgid(struct user_namespace *ns, gid_t gid)
-> {
->-	/* Map the gid to a global kernel gid */
->+	if (ns == &init_user_ns)
->+		return KGIDT_INIT(gid);
->+
-> 	return KGIDT_INIT(map_id_down(&ns->gid_map, gid));
-> }
-> EXPORT_SYMBOL(make_kgid);
->@@ -509,7 +515,9 @@ EXPORT_SYMBOL(make_kgid);
->  */
-> gid_t from_kgid(struct user_namespace *targ, kgid_t kgid)
-> {
->-	/* Map the gid from a global kernel gid */
->+	if (targ == &init_user_ns)
->+		return __kgid_val(kgid);
->+
-> 	return map_id_up(&targ->gid_map, __kgid_val(kgid));
-> }
-> EXPORT_SYMBOL(from_kgid);
->@@ -557,7 +565,9 @@ EXPORT_SYMBOL(from_kgid_munged);
->  */
-> kprojid_t make_kprojid(struct user_namespace *ns, projid_t projid)
-> {
->-	/* Map the uid to a global kernel uid */
->+	if (ns == &init_user_ns)
->+		return KPROJIDT_INIT(projid);
->+
-> 	return KPROJIDT_INIT(map_id_down(&ns->projid_map, projid));
-> }
-> EXPORT_SYMBOL(make_kprojid);
->@@ -576,7 +586,9 @@ EXPORT_SYMBOL(make_kprojid);
->  */
-> projid_t from_kprojid(struct user_namespace *targ, kprojid_t kprojid)
-> {
->-	/* Map the uid from a global kernel uid */
->+	if (targ == &init_user_ns)
->+		return __kprojid_val(kprojid);
->+
-> 	return map_id_up(&targ->projid_map, __kprojid_val(kprojid));
-> }
-> EXPORT_SYMBOL(from_kprojid);
->
->base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
->
+Oleg.
 
---- Thanks!
