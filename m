@@ -1,67 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796484605;
-	b=jZ3Mk2j28VEttveV/VqQDow4LBqPpShBLOmNa+ZyBMJIf/EypemT1pCzd4qyNK70NoE0
-	 17inDrGoYQKts34Gpq0plOpWZOywQdsBWW8L8yTLbcv1mw8a6E5YTW6JyEKv6r8Y//iJo
-	 rnFTNBjBWk1ya7fIc+mvWeYoTYXn9yXwijFPgBdXmz9+hYbwuky+mePSMUGzkk/IjoLks
-	 cXHNHnkTkfNHQSjNWVQ5pa9vn+bVqI28PRNj/nVm2G8ptVW+ytG/0Rs7cIWVFpbo4rdVr
-	 5kHi2gGRN0SC7sYQk5TdCWVcpHVEkwnR0E70xQbICpDFXpMCcZ4h2o2wYiR8/DDq0XA==
+	t=1796484956;
+	b=QdjlpR6meJvJ8FUkWDQ2iiqA56fjh58FWasIvkGhH2/yYJadlEj1Vm4wS3AEl4hMDFIB
+	 n06ynpv6EiGdfbBW/xq6KQsbehMgart1zSoqy5MV0jk3vsm1LBGe3xQ+wi2wlfjcOE40u
+	 AyKGiyx90SM40RwyVvWPauUe1qjVOdIPfiawpadMjVDCV0BjjQgagkKnTuD0kcHE5r4Bt
+	 hPzpBxtwWoxNwHwODCdwubAIF4qWYpbE2bdLWybAV7Bh29XUpti0zD4+7J07JyVfxcVUY
+	 snk5Hq3vX3i+qlfHeMP1eNDmZujTaDDiG40dDRbN3fYuRrpZp1B63q0niUVigtroGJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796484605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796484956;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=C+ByLzvzXnNP9s6O2UlRogMdnPfEu3xdBnzNyS5BVA4=;
-	b=E7Dm9vKJ3jwfjKLMyiH+CFh1yIEloNpmErg6/9u0FYKrnLT8Gsp4bSVoQZlAlYxnNIzZ
-	 ufJqZ4uee4zv76iXkXN2jk/jJmkCt0MtgcahtMrOJFZ6O4TMjwfAIvluNukNzfRghDs60
-	 XUgmm7ruHa+arvRbjnkHXEiayhHQVrpueMg7HRIk/Jio6vGIHSjc7K67EJrWOtJ2yKRd7
-	 IZ4BbZjvUCQbjT3Q0M4OkeL0CJHVesAemOpcfaOP9V6pR3x/MmUW3by3zj775E3V+4luW
-	 DtJm1rrixs6o8FzdZ5yZQfhGHmb31Da5DZzfLebPCfhDhNbyWVEdwsUmUscpJ+bP2Wg==
+	bh=Mq7a9PfFm4a9SIJNhgtUfEWws9u5jDGj3q9DpS0IcRM=;
+	b=0IQQJRAb43pZzwcG5QN8YQA2WOKOA5MrD/8z29QIP0iUIr2vmmC40YqKu/cIQMhKScMJ
+	 AVP+zL8hLoMOyLIhUh1/kle8sjYl63IaoUtIJBdD9RB5Q8uIUN+atwnf76rly2L6GIuiK
+	 rLmK9OoyN5FFVyll+/N68y2A9IwogEuWpakJapKIznKuyTvOIWEl1+n3OtoZA1o3hmbHR
+	 zBJdjLJQDTH9d/veLYpeEvrI9Mcdu8hjzWfdMur2GULKZD8PXlTSL2e8GUMAQQIwo+KPt
+	 c2wTahewmGTTEZNQxaFbiB9DXtvhT+oJncrA8NifHFTF08dm0k+UXb6Z4wVzDcNMufg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="gI6gV/zN";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="JDZ/E62Q";
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB93C606A333
-	for <linux-fsdevel@vger.kernel.org>; Sat,  5 Dec 2026 15:30:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB93C606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 165B3606A32F
+	for <linux-fsdevel@vger.kernel.org>; Sat,  5 Dec 2026 15:35:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 165B3606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gI6gV/zN
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JDZ/E62Q
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796484603;
+	s=mimecast20190719; t=1796484954;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=C+ByLzvzXnNP9s6O2UlRogMdnPfEu3xdBnzNyS5BVA4=;
-	b=gI6gV/zNlcmX4Mp+JVp3SxxXerltIaYEI489OGNi7luBT1z1OKn5JJYI1eB0jTvOsZs7ZZ
-	9IxogsA3f03SH0TS2rkf76+hg85OikAB71wq64tCGQz+EBMrZMRlZqHRsoUYF1MvTDcEHf
-	o2APqm//f3kGsh7yp2w5LekHn33x3JY=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=Mq7a9PfFm4a9SIJNhgtUfEWws9u5jDGj3q9DpS0IcRM=;
+	b=JDZ/E62Q9n/3xlBv/wZGZ/CgIJ/NwrGwTy6CPtgisTBOMDAZIxdbsb4qGt+0ok2CEy9rXO
+	R1kniPW5go2AOSSakfY9tHn+eAuG6UTtXokgQQxkNOcYGCOprxet17eKwAT4u6/zINrJ29
+	yrgQEngGJMsmhcHRpjn6G8I9yebugjY=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-55-RO1Nfjo4NhKnxz8bjBhCSQ-1; Sat,
- 5 Dec 2026 15:29:59 +0000
-X-MC-Unique: RO1Nfjo4NhKnxz8bjBhCSQ-1
-X-Mimecast-MFC-AGG-ID: RO1Nfjo4NhKnxz8bjBhCSQ_1796484596
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-551-uHHmGOFmNYK_kfmuumqXZg-1; Sat,
+ 5 Dec 2026 15:35:49 +0000
+X-MC-Unique: uHHmGOFmNYK_kfmuumqXZg-1
+X-Mimecast-MFC-AGG-ID: uHHmGOFmNYK_kfmuumqXZg_1796484946
 Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 355C118002C3;
-	Sat,  5 Dec 2026 15:29:55 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id AD03F19560B3;
+	Sat,  5 Dec 2026 15:35:45 +0000 (UTC)
 Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id B3BE7180A85E;
-	Sat,  5 Dec 2026 15:29:47 +0000 (UTC)
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id B1CC9180054C;
+	Sat,  5 Dec 2026 15:35:37 +0000 (UTC)
 Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Sat,  5 Dec 2026 16:29:54 +0100 (CET)
-Date: Sat, 5 Dec 2026 16:29:46 +0100
+	oleg@redhat.com; Sat,  5 Dec 2026 16:35:45 +0100 (CET)
+Date: Sat, 5 Dec 2026 16:35:36 +0100
 From: Oleg Nesterov <oleg@redhat.com>
 To: Chris Mason <mason@kernel.org>
 Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
@@ -75,10 +75,11 @@ Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
 	emil@etsalapatis.com, ihor.solodrai@linux.dev,
 	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [RFC PATCH v2 7/8] signal: add task_group_leader()
-Message-ID: <axQt6sQ3uaT6nDsm@redhat.com>
+Subject: Re: [PATCH v2 2/8] exec, cgroup, prlimit: prepare for group_leader
+ resets
+Message-ID: <axQvSHPDwnJ2rH3z@redhat.com>
 References: <20261204233428.14861-1-mason@kernel.org>
- <20261204233428.14861-8-mason@kernel.org>
+ <20261204233428.14861-3-mason@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -90,29 +91,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204233428.14861-8-mason@kernel.org>
+In-Reply-To: <20261204233428.14861-3-mason@kernel.org>
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
 On 12/05, Chris Mason wrote:
 >
-> +static inline struct task_struct *task_group_leader(const struct task_struct *p)
-> +{
-> +	RCU_LOCKDEP_WARN(p->signal != current->signal &&
-> +			 !rcu_read_lock_any_held() &&
-> +			 !lockdep_tasklist_lock_is_held(),
-> +			 "another process's leader needs RCU or tasklist_lock");
-> +
-> +	return READ_ONCE(p->group_leader);
+> --- a/kernel/cgroup/cgroup.c
+> +++ b/kernel/cgroup/cgroup.c
+> @@ -3075,12 +3075,12 @@ int cgroup_migrate(struct task_struct *leader, bool threadgroup,
+>  	 * spin_lock_irq() implies RCU critical section here.
+>  	 */
+>  	spin_lock_irq(&css_set_lock);
+> -	task = leader;
+> -	do {
+> -		cgroup_migrate_add_task(task, mgctx);
+> -		if (!threadgroup)
+> -			break;
+> -	} while_each_thread(leader, task);
+> +	if (threadgroup) {
+> +		for_each_thread(leader, task)
+> +			cgroup_migrate_add_task(task, mgctx);
+> +	} else {
+> +		cgroup_migrate_add_task(leader, mgctx);
+> +	}
+>  	spin_unlock_irq(&css_set_lock);
+>  
+>  	return cgroup_migrate_execute(mgctx);
+> @@ -3103,12 +3103,12 @@ int cgroup_attach_task(struct cgroup *dst_cgrp, struct task_struct *leader,
+>  
+>  	/* look up all src csets */
+>  	spin_lock_irq(&css_set_lock);
+> -	task = leader;
+> -	do {
+> -		cgroup_migrate_add_src(task_css_set(task), dst_cgrp, &mgctx);
+> -		if (!threadgroup)
+> -			break;
+> -	} while_each_thread(leader, task);
+> +	if (threadgroup) {
+> +		for_each_thread(leader, task)
+> +			cgroup_migrate_add_src(task_css_set(task), dst_cgrp, &mgctx);
+> +	} else {
+> +		cgroup_migrate_add_src(task_css_set(leader), dst_cgrp, &mgctx);
+> +	}
+>  	spin_unlock_irq(&css_set_lock);
 
-perhaps rcu_dereference_raw() makes more sense...
-
->  static inline struct task_struct *next_thread(struct task_struct *p)
->  {
-> -	return __next_thread(p) ?: p->group_leader;
-> +	return __next_thread(p) ?: task_group_leader(p);
-
-Well. next_thread() should not use task_group_leader(). I'll send
-the patch...
+This change in my TODO list, but for another reason: avoid ->group_leader
+in next_thread(). I'll try to send for review. If it can work, then at
+least some changes from this patch could be dropped.
 
 Oleg.
 
