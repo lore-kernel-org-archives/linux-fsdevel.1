@@ -1,99 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796455355;
-	b=cMovkJOiKJ96jjgzm2NMTvy9xb9vhXrlHB/Qc8Q1mRxNm+NwgAlnMMZ1JrrYEaz+BIPk
-	 adNUTQxAJooT91Qil9wlySZcfRxOgS3uml7Aik8DY06JrUhsFyywArSNl9y8CyMux09BU
-	 6MNHQli9xIDCwNzIt04sMhwRE4a5JtnGLZGoh/ChjZQGslWsDzalOp58nsuLW7RjGGWjM
-	 49icF8K+iyphSgtQI0YUvm2/c3061yeDQdarg8y7aHydSOTIzBWnPpQ+fR1iaHKuo5fqb
-	 7kIhuIdGGzfAXOF68wBr8BdENR96JcF3q52PLBPd0n0YLU4UW0+jZzFgQNHq5MUM/ug==
+	t=1796455405;
+	b=xDgdaxop3AKjaqfnZgsbSvNMjApvjdLrp0A6m/5KMrITvJcJNhxTLt8fpnGJO4u9QsbW
+	 WBueTwvvGr1almvMTBmnBBNrceTe5STPZFsJBJp2XQHXGyx4V27f95TQGn0JzB4POIpmr
+	 cLwAdOQRJwlp47KBb4eLWFXTNqNSqZMJV64/p9ednw3k/flr95EZBimQVIfiAUxFL6KQw
+	 obyO+te2oBOB3qELPLEG/cXA+JLioDZhZWlOEB8YIlZ6at13clKo3gJ5R7QLfibIQkP3O
+	 BzZREy8mpQE0/TFNA8d9WMvtOgY1XZS1PjY3zdKzHP4DF5o/MeGxIvUV6Jy+0l9R6xA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796455355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796455405;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=aFki/Xs8zc6pjZD8EvDsWIugsdacPqGS/7sb42N44sY=;
-	b=o9qDXa5WihvSQow+GlUIiwbyir9Kn9/vCVcQgYeLB2cvLXtU3zLsDRodtm9eKf7u+ir3
-	 LMS/istG3sMDAmHaIbH7tI8yTASoCEGP9t/G3Hdo6GKbPrq6VYY/fpDZ7DA7lIPJaP6Nd
-	 oeJ+UJA+E3H2N9kBj5UnqmxhCvzOcXmUxA1qe9nNPoPpBCVdxZ6tBf9taxEotsq5HS7fp
-	 gqBwWwganJrNPTOnUXtcADyEMQrvz/545V7+O0artf23y3DJaattDt6ZCQyE71cPw4mHd
-	 xvj2P1Ud0rGYiPg7sodcqAVgL6ny8yBXQe81fChsqWx+KDR6YACxCD5cz6CkdW81/Pw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=GL7Sr1YZ0//rlKUC1aHTmeoYt8Z60W4t6Bm72yEkk0A=;
+	b=Pm0g7ZRWj5h4KD5qrSV3wHMoCkb9YhRVLHmOMYq/b0G8HKQaThehFG8cUbL8aZmDbGzc
+	 3xQw5/FIZTTe4OL9stmcqdB6/MZwRz5rpVZXeU6ZN9WfridipwbkqkF5esHvbLSIcWwi8
+	 6bfF3EXNJBmeJY5M/aFSMH+V9thbmNjGC9tzKevBbn4KlNIQYmYJpoAUKpdF6sOc/vDkZ
+	 lFLFbjoZF9m8unBRf2dhN6xGUsTMbGL5WNRpK02+nQss/ZGdMxjBj13ogjYiApyNGtacy
+	 U18Z5bZ2GKgMXJX842FdHLT52+lyKbaLhdrRQYc7Wqvg9/MTTLWS06NOZHj4o0O1U0g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aNEj0tzz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.44
-Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e30t7xd+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
+Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 812FD606A332
-	for <linux-fsdevel@vger.kernel.org>; Sat,  5 Dec 2026 07:22:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 812FD606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78B26606A330
+	for <linux-fsdevel@vger.kernel.org>; Sat,  5 Dec 2026 07:23:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78B26606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aNEj0tzz
-Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-862b98b2e47so763954a34.2
-        for <linux-fsdevel@vger.kernel.org>; Fri, 04 Dec 2026 23:22:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796455354; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e30t7xd+
+Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-717080a2d50so1241076eaf.0
+        for <linux-fsdevel@vger.kernel.org>; Fri, 04 Dec 2026 23:23:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796455404; cv=none;
         d=google.com; s=arc-20260327;
-        b=PUaMcyuxhInojUzeQOxpkSoGtQP0TMqFY6hYVzWJkZH/3wVxO20oqvQ2Cby3mOhGT6
-         /SgUs6lHgL7O/ZMWG2tr6O5voFFtg/r9AcS66cm8lPe68IUuLueQiNCH7JXIDkDDjg7V
-         bNDZBRi1gRL6VzGA8x7JWt2XMOsYZT41uATuDcWk3hNuZ/m3Adkjhzyr2GlJ83sM1mjR
-         ztxYvIQBDzdV9LlgurvBPgnitVD4UtVOt+XU2AdAG98jCYt04ojMSOCJZM+bc/RbKdVM
-         zQA4XH6TNGG6gYHLYvVXoT15l3PjFbURiypeeqIRXYwjIh55jjeejIEUB+V2CGpWOloq
-         nLyQ==
+        b=j4E3zRjb7EEfWAa3pFbm9XKK0yIiIXeD3n0jBmFqqhqFQNMQqFibGUtJCCGZG79smS
+         Y0KbpkF8UsuRTSCpqGQUtA0tLFhy2axNxeH1k+Ur2Q4ZZIca0DxQU9nFq939HKlIay/q
+         1cDjouYoEp57Det/sxpN1n6eHX6fNQaUcjVWXDB9dPTuOor3OElVW0IRmO99AKSQ0OBR
+         BLWTIV59Kj1Mhmu2gju2H1iiifDX+JPZQoemxYWizLOhY6dB9Aoz8vBBAxpB4ALvY2Y6
+         CJavKY6WqZP6qEEbdxHvlNHyGy2DVgWzV+EwvoCh4s/w2DVyt0dXYg6ADXXSxdYeNUdV
+         e63w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=aFki/Xs8zc6pjZD8EvDsWIugsdacPqGS/7sb42N44sY=;
-        fh=hSGx+junJkFFUNYivgOBJxeDBWghETFHfe8HPFQusu8=;
-        b=YWNCaXySI4Dn8TDRA4xtQxmCv4sxPKiq5TOiSoxcIODounMecoOuOBVcH0EX+bQRQG
-         h5ZayTOh0pfWpmnaONTbc5Ql7P0TDOlpEge0J0uHjoC9sFKK8YZD/+IevgCveAmsz8si
-         mOq+FbDpbjktAYA3UdN/TZY/7+B67iDaqGd9eg4/LfIrKS0r3n3K93kloipbRCp6kQy1
-         JeRSC2HegzWDA7X1QK+KDv2vtxgilZvZALvKsh63+cx4AY+9IgdwmmV0OIwN6oZTYRWL
-         PA8z2on5ajU6rxhVKTv89mBRBH+81sn7iPDpGaX3z+/TGd67HphMwbB5aMc7TkAUN58q
-         Ewuw==;
+        bh=GL7Sr1YZ0//rlKUC1aHTmeoYt8Z60W4t6Bm72yEkk0A=;
+        fh=e+vPgHzWiNNe9z44zBwGLRApI0sDxl8969xVnpMFuCo=;
+        b=As+qfTD6FgpziEx0KhYModvbmgqNZFvuyctinKYFJyL/6+yuiGehTeNhZTGDNyPGhL
+         H0voCMwBmazca1/iP1mU35cEsPgHNUEGpMO8kCNQCGAlGiH8FWa55+1WhRm0WgyaB7vL
+         IxbMQMSp5K0whjg1fXCm6mkmdET79dGPhp4NeRTEzefFXX9qU0zyX9MU8B5ohRYs1Mr4
+         HthEu2JsXVJ4rmmfami6LKz/kUgc/b3Rd7eppCEzbt92EpsR8rqOmcJuFDWVhWmadryp
+         8sxm5WVszdIQGo0a2RqwIOBn10RfZ9IZ1H9ayuSMGTiwU7Q+F66jPofcKDkkbwuZ54RC
+         D2mg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796455354; x=1797060154; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796455404; x=1797060204; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aFki/Xs8zc6pjZD8EvDsWIugsdacPqGS/7sb42N44sY=;
-        b=aNEj0tzz4P82TDKJObXRcReQIZOXzZb9rV/sHRj64P7iI3/0iDoGdQbuzq+ZNautRK
-         jHiZ2LJ7X5BNsz+zRRA+IPd2hUsFphog0r/NZcfTw5dRR8uLAWTdzyP5M/ThdMk5bbwr
-         3CEgAjPN/18Pptv8JFNShpub7ho/mBPA0hV26ycZU9lBjCYfcFCwLBgJ0+Mr4wEx4ah7
-         hPLhosbYxk5mONvdFeuAPR1tV1GV5ybXpzeOxoXZyVBFzp4RxRukwO0AVCHnDlLaqOUg
-         WhGgAqFivdUzzq1qlyFUx6OUOZ23s263MnR6ySSlLa2WzFqbdG6yH/BabRvahTUElv1R
-         kfQw==
+        bh=GL7Sr1YZ0//rlKUC1aHTmeoYt8Z60W4t6Bm72yEkk0A=;
+        b=e30t7xd+nLAdv4ZHemF3WhkBGYmD3mWtNreN4NjT3ZR0oRBDKYcbQM7B2mZRUjwrFr
+         8Pnl4QFnx4h+h8YFajC4gkIiik4a8Jav61e/NVY7ll+48bwZqm/BACYzZzz5CoKdVMCf
+         nnqUb+ZUbxvpylmezET+53QCXX/yApkECFhmE4tceDOCw81CkbFw0PDKKz8AMSKlESGb
+         4NklchYyK1V4izg5X+xT3lBBsCY2vOMUCDFfkP9H0G68L2wrjSH7k0EEW0+GJEVbEBuU
+         xuXgN8lqJxtpNFX8ovLOfa5My+lVYEtLO/EU/ftZeuXFnjese5K8vRvDttThR3Udv6iV
+         DNwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796455354; x=1797060154;
+        d=1e100.net; s=20260707; t=1796455404; x=1797060204;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=aFki/Xs8zc6pjZD8EvDsWIugsdacPqGS/7sb42N44sY=;
-        b=oXBHurRtahQAaKSQ0rmOgpoUaOALdAt4xM2zxaLs/cZOAeR029XZwhF6dnkwlsWC4n
-         FPhKmyRs6aip+AAQUunC6XHX5q+JWMu4Gx5KH8uDDoNYvISr8K1YZiIYOwwrzSFORO0p
-         j+LoyEPTAtxnIdNMR1gAUCGW10iGfsM3qfFPZHsySWiIlL0KVGRKbT3ckjEZ8jeMl29P
-         Xi8jbIMd6po8VnR5/D7xS/LFQrJutHjn08IfgLMAbYDxqUzJ00xxNGL7kD1cK68YQ4zI
-         Qi6AvzAcKMDhS82HM4PkevxRHy5DSLOCCNl1NaIFrN3aiB6PshsvFUMGFfhXIIPX+6OC
-         79iQ==
-X-Forwarded-Encrypted: i=1; AL+hErGS68ch9eYv1K5F7izdthO0J0vv/tLPmnwKPtvvcl2hHpe1qBd8+aMjOCzEeVqx8/4Lu04whSbFjGhPDh+L@vger.kernel.org
-X-Gm-Message-State: APuU4Z+s8wSiJ/Ny8L7USjAcuo25S/c7ZzO+phs9nnxvceNp9na1O91q
-	t54fBW9YNBNkowQ39PZ+Co/OOnNqIKtvxVAiNH8eFPuvThbFMabpsmR7uaxI8Hn2ZX89+kCr1+W
-	9um6ihuI0JDjG3Ip9qxsZH2KTSRsj39G3hw==
-X-Gm-Gg: AZFdTZeageDbrGL5KJr4DOOrOXeRK2SWa+IX0u7a8Q/gsFlcWkSa9OZcyWLIuxFzFHa
-	Ad8rNqXzMScVeu4MGPTxDrV/A0/Cmb0pO3yXptvSzT0153JziDGFOd/HPlRNUZq18LywhO0a2WH
-	oR/PbjJ4F66esO5qKkzh7un7eVeh0iKCvrkLVQquKVImL7bAydCWUjwqsgjIeTMFWOX4voz9I4G
-	iCPebJb2TrVR84lXxCFAAHOwCExU9T3HecRL6xNMYl3l2Irrc8Iuwf3yQZ6NHZs178US4Krruj6
-	UGWkviybjQyb19xIz6084a6Nfwxk/iUKoEDse5X/YCcWz0SAURga/Ega12sjslytusRftSXO6E0
-	WCVaUk5WPs0NMDJn41UXZn71NSr5YkcrTZxTmVz9GEd17BDWcgbWV5ozyLXri7c/489nAyCQbSL
-	oo2LW1o3Hz3H048pPVNwkCFRKAQSwPNiF5M3WHEmJ8dCZTxBPsXFM8lz5CQVmQsIhfAO+NiC+Dg
-	5adYEIcuejTAikvjHzLtxIm/jCAov7OBQvsLqljEZD7IpeeZG3hPShMLUmySqr6UifIKA==
-X-Received: by 2002:a05:6820:c0c3:20b0:71a:fb34:af8e with SMTP id
- 006d021491bc7-71bf22d0f65mr3190791eaf.75.1796455354348; Fri, 04 Dec 2026
- 23:22:34 -0800 (PST)
+        bh=GL7Sr1YZ0//rlKUC1aHTmeoYt8Z60W4t6Bm72yEkk0A=;
+        b=dVL01brVz1FmPDvzU8xOXwK9y5RPeStxEywDoZdgY9wXRCOrBu7nngZmcKkpNQpT0n
+         3k0PA9I+qdrX0tNVBotaW8owhqIn0vlagF0YllXHhHVwyEfuukVcvPDzWvmO3I4QvvXD
+         jGxUVPE0DkP3MnJgQXh6uGvkPGF7JAxyAABDeS5F6SVEeXoTELfCevsANKerVyimuiXC
+         OIb1hhVdo4/dH8jmwtl0QFb6gPMr6YcZfpFN6S0fuUwRXfftIGFxW7liOpnREUKDzvNt
+         lgiBUdGrq57mJX047siHZYwraIN6IbehHA8ZVRChN2msIaqyaH5Z15siPEaDlVu2cQZF
+         fNTA==
+X-Gm-Message-State: APuU4Z9JPKw1zmz8/25wVLdjb2LeEe9lMmu3ynwdCvisQuaMUEdvwyZA
+	Mxh9afJoN4hAHhD0in/7/S0u86fcX6XVpuVuve8u4ycSOJ0heVXEZ5IVKCknLQvhvIaCiniwd0S
+	/OmHrh7t37r17nst9FJc+pZDRGSwVv87iVQ==
+X-Gm-Gg: AZFdTZf0MsdqzY8OYK0aj82zbBP6akb6PF11FmyTIUx4V6eeksp5jA9Q64Q7vf/KrSr
+	K6AMpstllMcd7v60NglU2zrCG3lP9vSPcJEkFjuY9cw+SkaW0uWSW66SSyyGHTTWzyJS07gCKYR
+	lZTzDnvXLlAUGaYsf9WevGJez6xcGB0qpWmKqaOavXHEsKNTEHTJBWJWDNf5FQFrWvEC24Fpbim
+	91J+Mf0eqz3bnS4B6OI3xoXk34q5Cp8PFXDlkkB2BO2FIeJopbu4cfCEmbGZlHSP8TPE+2Mncd6
+	wS+380zTH1WQZlKXT0Qk1gaj72/4qJhFBK6gjDAfD2jbgfpnvMPalQzs/9IaCi1ddyLgkAz6MUU
+	iUHMAY++ub2jano+k4We708ITWTnSL88UeP9jUZhh4DOwdDNd9ry5Yb/BFf9vqCv58t+6FlJCCk
+	5MaPm2ZmOxPIjyd2l6iIfRrleAks4wnJIr0yAX8tTELCNEP3F4Fs8YrUmnlj3IhT8QcSHuoTOWv
+	sMP3dBeUGOvU5//pr9r1HeokOXXM3w1KczR5V5trUDFSm3vvHXby/ohwZl4WzG9PCZ0Ag==
+X-Received: by 2002:a05:6820:a293:20b0:71a:cf71:eac8 with SMTP id
+ 006d021491bc7-71bf207cdcamr2901328eaf.57.1796455404378; Fri, 04 Dec 2026
+ 23:23:24 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -104,49 +102,48 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: Akash Kumar <meakash7902@gmail.com>
-Date: Sat, 5 Dec 2026 12:52:23 +0530
-X-Gm-Features: Aa3M54rE3n7PNug8bbSTfbThwhfrsdJ6tDOULh0OBny47LNpjcuyyCLV7Yu0_xo
-Message-ID: <CAH7bVTvP_-zAk8EqFXmMV5yvgETeoknBL1PQHktLaxvws3yCOQ@mail.gmail.com>
-Subject: [LSF/MM/BPF TOPIC] Intake rules for tool-found bug reports
+Date: Sat, 5 Dec 2026 12:53:13 +0530
+X-Gm-Features: Aa3M54q0ixseKl4wrFR5oUh5J476gFArxyaPBmocYjyl9G5wm_gh26UU484n3hA
+Message-ID: <CAH7bVTtP2sMvMZdBU27i1TXe5BUq0_5i6zymK919tLP=QfEevg@mail.gmail.com>
+Subject: [LSF/MM/BPF TOPIC] Orphan MAINTAINERS entries: what happened to them
 To: lsf-pc@lists.linux-foundation.org
-Cc: bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Cc: linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Fuzzers and AI tools send maintainers bug reports, and a text report
-costs a maintainer much the same time to check, as curl's maintainer
-describes it. I ask each subsystem to name its rule: require a
-reproducer, accept only senders with a track record or vetting, or close
-the channel. The rule itself is not new: the kernel's AI-assistants
-document asks for a reproducer, and syzbot holds reports without one in
-a moderation queue.
+A MAINTAINERS entry marked Orphan has no current maintainer. I ask the
+filesystem and storage maintainers what such an entry should trigger: a
+check on who uses the code, a review date, or nothing.
 
-I read 25 public policies, maintainer posts and one vendor write-up on
-automated and AI-found reports, December 2024 to November 2026; 9
-organisations bear directly on the three rules. The kernel's
-AI-assistants document says a report without a reproducer may be
-ignored. Node.js sets a HackerOne Signal threshold, curl accepted a
-tool-found list through a vetted researcher, and curl later ended its
-bug bounty.
+LWN's article "Unmaintained filesystems as a threat vector" (28 July
+2023) covers the risk. I add a comparison with entries that were
+Maintained at v3.0.
 
-In a preliminary first pass on syzbot's public fixed and invalid lists,
-which cover a window of recent years, closed BPF bugs with a reproducer
-were fixed 249 of 250 times, against 55 of 102 without (99.6% against
-53.9%). The BPF counts matched on a repeat.
+I took the 921 entries with a status line in the v3.0 MAINTAINERS file
+and looked each up in master by title and F: paths. This is a
+preliminary first pass over all subsystems, not only filesystems and
+storage. Of 37 Orphan entries, 18 are gone, 3 changed title, 8 remain
+Orphan, 6 became Maintained and 2 Odd Fixes. Of 642 Maintained entries,
+147 (23%) are gone. The odds ratio is 3.2 (Fisher exact p=0.001) when
+the 73 Maintained entries that changed title count as not gone, and 2.4
+(p=0.015) when 35 entries with no F: paths count as gone. A second
+parser counted 19 and 144 gone, an odds ratio of 3.65. Master as of
+early December 2026 stands in for the current release candidate, whose
+tag I could not fetch.
 
-Most of that gap is probably built into syzbot's labels: nearly all
-invalid bugs there have no reproducer (47 of 48 in BPF), and the Repro
-column shows the final state, not the state at first report. The data
-cannot separate the reproducer from the sender, and syzbot is one
-sender. A reproducer also leaves duplicates: in one vendor write-up, 133
-of 621 proof-of-concept cases were already reported or fixed. The
-write-ups are of problems, bans and policies, so I claim no rate.
+The data cannot separate lost maintainers from lost users. The one
+removal commit I read (EFS, 2026) cites an obsolete OS and the
+maintenance burden together, so falling use may explain part of the gap.
+I have not labelled removal reasons, some gone calls are probably
+renames or moves, and the control is not matched by subsystem or age. I
+did not run v4.0 to v6.0, so I have no timing from the Orphan tag to
+removal.
 
-1. Does your subsystem use one of these rules, and who chose it?
-2. Should BPF hold text-only reports in a moderation queue, as syzbot
-   does?
-3. Would a reproducer rule hide bug classes such as verifier, race or
-   JIT bugs?
+1. Should an Orphan entry for a filesystem or storage driver prompt a
+   question on the list about who uses it?
+2. Would it help if an Orphan entry carried a review date, after which
+   maintainers re-check it?
+3. Of the removals you know, which followed lost users and which
+   followed lost maintainers?
 
-I ask for about 10 minutes of data, then discussion, in the BPF track
-and joint with FS and MM, since syzbot reports go to those lists too. I
-can post the script and tables to this thread.
+I ask for about 10 minutes of data, then discussion, for the Filesystems
+& VFS and Storage tracks.
