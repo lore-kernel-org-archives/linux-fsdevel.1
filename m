@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.72
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796460836;
-	b=2sRuvm+wFlkHC5D8GlhoEhDV9I5QHVr0ORETVc2/5gLRBrTbZf/8cSIKZGpXiZIeij/i
-	 bOWveHfdonQmJVwg9JGrLVO8Sfebb5GBW46KLx99atIhHfvTPnbSlq0nEvocc5aPMugxl
-	 akugIFzwolu7jtxtr4fDS013ZSz3R+oxqoh5376oBB4T6MP1sBCQY5MScMOO6cE8mLbGv
-	 asqzWqO0oo3I7RHuf4bHiBFcyew6N2cm5ef2cWEiBX/3FLK0bmZQMd8TdnkGLqDbdnSbt
-	 ALUCbLfv8vvPmkClHgGRzp8BvNne95rp9YR4toTJsiiBmwY+//RGqLiGvlMCwr31rDA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796460836;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=kNUHvVwdZlej5OcBLzt1k6R2VqaoiLHjiQ5V5+3zi2U=;
-	b=CVQQkt1Vcp3wo52KWaHfXPr9JtxleffVXBYVBs3J+8oN+RtdFZh539B90A8/6iz0OT4Q
-	 4piYusgscHcc0NXalrtgYzglo2V7lRAqqDV2JnweQ0Rc1CBGacTxr0zrBsE3zvQsSq1n6
-	 v8htbXk/lKGElJ9bnLi4BRkRzvmi1FNnDFRRqWXjdeJi2C26Hx8uh7kUZEuu3yQcfvJDy
-	 bMpQBIiXKfr8D9LehoxFrt+7wUDXIcDHn/jaOvX+lTOeg/LRcuoyRWR7hJ4iDHZrSoAN6
-	 eG1b92v1B2/QuVWmVETlgZh91IwFCsBot/Xv1saXvsjOzDO77oHTvtlV0c4k82QNg6A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NSmHDLLK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.72
-Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796461292;
+	b=2ZOtHjOIf1jAEV9riFAbVtX1A8dBg2L3ZdSK7m/5PB64k5mAhnpjOEo+KLdRg0dBgqy5
+	 P+4KPdTL2pozpbmlYDM7lTftGITb/pWOq4plncgMn2BxrQ0x+FABLvDZZxhTEcjiSTg8M
+	 8o2RzXGXUSYz+upXZkNYmQor7F+egYxx2za1lKtLJUEGvflTSBguWzDm++mz64/0RFwhY
+	 PivppmVr+W0XNmEQAxtWMpy//9yJLn6MSbtS+qFuwGIiJ0ZPY2pCyvyhPZ4TQxscVO9Hx
+	 bOQAdiHUR33xZIzmVys7kes4+rjhB685TvqvQwdvsyDTmdjOtXtmyS6KQW1YMsB1jbA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796461292;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ypb6bj1ZoKEXE/CEQama+y/r3hID7G7PsdXilqlXBCI=;
+	b=K6eGIOUW3hPMBTBACbrleClpDJuabzbJjej1SCBfFCoGMGVjxEPG1WwIJA+CRC/Er2X3
+	 BReswcWq+ni650TkSaLmBjWNSsQKlewLyW0ZsiUNmzVqknVZOXvT89oSkNdBFkYbSZ0VQ
+	 7YMVGJqLPQc6r3Bj/PZedY22moD/iqmzvxcyJ81FlSJmoN1bqu19bsehPU130RT3yj2fk
+	 f/LgGtVe4jruyj5Ye/NfHftpcQYv9mm3RPRp+qr6g/U9zqOH+eLziZWjGj1WR9ZQfP1H6
+	 wgpOMeg8ZM+36s0kfYJfLjdClusw8xH+Mjf1eh1LKuWDSD5MUCg1yI1+x6SusN61f1g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dadLujve;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFCF6606A332
-	for <linux-fsdevel@vger.kernel.org>; Sat,  5 Dec 2026 08:53:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFCF6606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4EE9606A322;
+	Sat,  5 Dec 2026 09:01:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NSmHDLLK
-Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-48f1c6a7779so1127605fac.0
-        for <linux-fsdevel@vger.kernel.org>; Sat, 05 Dec 2026 00:53:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796460835; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Cvn2Z88YOV9PduFDMJpQX184IIkkYG4lVlHBDQBTtD9mSXUnzb9lpyavMG3htFzMig
-         y3iBJnvSjg9P21PNZb9h7RF2bD0s/N4ng22c1nzrdYMj6iDTJq3r2rwcmhKO9WcftaEa
-         qXg+kKUmegZQRU5vP/6etyiQNt0j40Ce0nHGM+cJiSyVaTKl66NZR7+8RIW8ESoLdAlY
-         OU9GbTZKw4Nas6EPSHtRcOez4GI5sckc1qOXSe8mfsNkCXQWtnSxAh63ubWYS7p4mLMm
-         FSkNN/jaQb8r+rCLDuYE9abyhgjuntX+8WZ7gwFevXTYpyuxvKSXCuk6A9n5DF5+BejR
-         Rsmw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=kNUHvVwdZlej5OcBLzt1k6R2VqaoiLHjiQ5V5+3zi2U=;
-        fh=R46lk0HjXuXMCwFQQTcRLDxZtH6eaX8izyuR5q/qyk0=;
-        b=SHsXf8AFxPFhUBKJIPFoLwwaDWZNa0DkG3PkvXmuXG26Z71iAbLgdXMM6gqMKGjfDA
-         zb3bl29IncLjsgF4bQfG8rcDs8EU6evAudPF/wsc/eZyVsOoDKkhzD5HLYsXQ6ANl9tM
-         +p/Mr4HrK5DBpzd7wwlaOBMzRegOL8iRsmGy1HqVIdtTlxO3Vb9PlCRjpBz0ZFIkhFlE
-         Fz/6SCgBHWQv8D1sdmfzZoE8PvSv59sk/jqW7g5p/u5w1g6LXDVDZF9LuP3hPI/xs1mB
-         kNCnPcU6ASCydrYaEwn72vp8bDtH958EexEA3yM2wu9CRXauo9ZtN88KDZ3Rt7VmpP5L
-         2YSw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dadLujve
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAD391F00936;
+	Sat,  5 Dec 2026 09:01:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796460835; x=1797065635; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kNUHvVwdZlej5OcBLzt1k6R2VqaoiLHjiQ5V5+3zi2U=;
-        b=NSmHDLLKNMp1ponK+o9XPbxy3+YaFoJ9IDFXxlFlcJPpItyyuFbheDWsyyQqe4vLad
-         XKW6fACOCf00kG4p/1AAwyEKDVEbdjFs6boWFSDSdk89igh28Z86MrjRzcL3t5Vw4ssO
-         BZ8gjsP53Z0q0sRMi013vHvP/aJR3QoX9YKKods48pJpkRWhBz+XuOx0/MXER3AszC25
-         342VIemswmLqSt/HCUW3qoMVdr9NGSPG631czBQi62Uwg7NwSaSpVjShcKttuIziGNzX
-         nOeDRRJzoZuYVBchyFYjSwHKIiHpkcnGOFflk7pA/eMqzrrM5z7IgyJ+qLaBk3Vs9jyS
-         WsSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796460835; x=1797065635;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kNUHvVwdZlej5OcBLzt1k6R2VqaoiLHjiQ5V5+3zi2U=;
-        b=dMNPuzXPEcwuTFv+pJEYYE/F+zXU2cjvIAPSRdoaFBQdyBpltazlA5W4o3k/n7ac6f
-         Z39FIhNub4yVRAwTtCB1EFx0UiVOZMzvClE140kNwgl1cGjgNUPiPWDtnhHst/9SCFhy
-         WMaliKlhoENkjbvZe9e4rGgKTNBPOTIauqWe+lBGZ/xkkaBDxZgvrtxqVsIunoBF5/l5
-         vjzqKUowRbHRTwmGY6YjorRa641CcXRcOsV1dlB3vMHDn/anCHzGu8bfq22R6ZQngeWH
-         bXA1ItMmt6WsnanrML4BcCJQT0Xs+VgsR6F4C3v2WU0PwliyzuI2A1KvLeuGhBx0u3Lv
-         23EQ==
-X-Forwarded-Encrypted: i=1; AL+hErHT+7AdwbkjUYo8fj+ChOprrjVr1bUIiVtCS1v53LoBF47MfteY4wCiyjE1g48P/BqrHXbQVwgLyRrIPO1o@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Iqo8+i9ku8+vh7eUv3rHQ1sHB3C4KR36DpcOCNiu08E0E4Awx
-	wy6XDBxp1CuzbfzofJIVzSuSPOzKJlFDr4Y7Ew+Uw2akf7XUxa30BlSWpvg+iMmAJpWb7HDiW44
-	ejCWfOOWK+TgFsxMK/UvDl/pnGR7PyQ8=
-X-Gm-Gg: AZFdTZc///HDO6dpHa4lMGQJLL8ji6S8zccAvxUeR3z2kLRUGQhFBLDkf1FqWzFGpPM
-	2Nr325DdfnthLGcLWe4hcqudxNq5D75deveV3fYnMPWZQI2YUVO0cxIEi7N90WZ10JxssglPpkJ
-	zBUGp4qeDnMGlDO2Jnoca3yXXGDq8ztKq/R9sus2hIpZmpOdZXePMVEwGiqFzzN6C996JuHH0oN
-	vPtEWVl6AbOhWVd16Ns7RdUVtOcbYhJF60IirTKDLUCQ684HI4f7V0KMhxrYde77dqFD5iDD08e
-	MDWPuPHjhmOFykSCV6WwHz2vwSEQB3Dj6xae7+WAxgaNdN7IsEfymxZgIC60a3vstE74VyfQaTf
-	c590LZm4u2crjRtyNv3yceamO1zRi6cXJ0b0EoPrxpVqvbAbKiPEgjUwI4HUjC9egK/bHxhmKym
-	ZH+e2J9/EMHZgna/aOTJ29f7B7Y1WaK6NOE1mYntVjBHUIEy7TH10=
-X-Received: by 2002:a05:6820:80f:b0:6f7:7a4a:9d6f with SMTP id
- 006d021491bc7-71bf209cbcbmr4009474eaf.47.1796460834890; Sat, 05 Dec 2026
- 00:53:54 -0800 (PST)
+	d=linux-foundation.org; s=korg; t=1796461292;
+	bh=ypb6bj1ZoKEXE/CEQama+y/r3hID7G7PsdXilqlXBCI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=dadLujve4T+TZ9NQiSc6nScm43w4cV5ImStjBGXv/G9EHb+EZOj8qWyuxqBKaOIe+
+	 tkW4GDZ8ylme2JntaIW0Pnqs8e6VSM6yGgrYK/J0wsJRfsa0OTDgsdA6ynfBULqdoo
+	 liSTvofdwuDzt23EAYxkDC/B9dkQptkgPY8tROHE=
+Date: Sat, 5 Dec 2026 01:01:31 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Christian Brauner <brauner@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Ian Kent
+ <raven@themaw.net>, Jori Koolstra <jkoolstra@xs4all.nl>, "T . J . Mercier"
+ <tjmercier@google.com>, Meta kernel team <kernel-team@meta.com>,
+ cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/3] kernfs: list directories without kernfs_rwsem
+Message-Id: <20261205010131.9a59b80224e5d8a74936c141@linux-foundation.org>
+In-Reply-To: <20261204211034.3436390-1-shakeel.butt@linux.dev>
+References: <20261204211034.3436390-1-shakeel.butt@linux.dev>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -103,43 +59,104 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261204024948.26010-1-dennylin0707@gmail.com> <c17e09734126f114317e0dcab9b94597769c7876.camel@kernel.org>
-In-Reply-To: <c17e09734126f114317e0dcab9b94597769c7876.camel@kernel.org>
-From: Hungyu Lin <dennylin0707@gmail.com>
-Date: Sat, 5 Dec 2026 00:53:44 -0800
-X-Gm-Features: Aa3M54pv-Aue4gj-FgRg7lIf7MknySlknJ4ngp0N034EyqvGo3Hwwz6pIFDzN6E
-Message-ID: <CAGEkeHcbOrQ6bqFmgyY8NcH5z-gSPN2rnxWzcCeeQ3cz6AzCHg@mail.gmail.com>
-Subject: Re: [PATCH v2] filelock: don't hand out a delegation that is being recalled
-To: Jeff Layton <jlayton@kernel.org>
-Cc: cel@kernel.org, alex.aring@gmail.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org, jack@suse.cz, dai.ngo@oracle.com, mjguzik@gmail.com, 
-	zhaogongyi@bytedance.com, rostedt@goodmis.org, mhiramat@kernel.org, 
-	mathieu.desnoyers@efficios.com, linux-fsdevel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-> I'll ponder this, but for the moment I don't see a compelling reason to
-> do this here.
+On Fri,  4 Dec 2026 13:10:29 -0800 Shakeel Butt <shakeel.butt@linux.dev> wrote:
 
-I think it may not need to go in the common code. F_SETDELEG could get
-its own lease_manager_operations, like nfsd: lm_break remembers the
-inode in a bloom filter like nfsd's, and lm_open_conflict refuses a new
-delegation on it for a while.
+> kernfs_fop_readdir() takes kernfs_rwsem for reading for each entry, and
+> there is one kernfs_rwsem for the whole hierarchy.  So a listing of any
+> cgroup directory waits whenever a writer anywhere in cgroupfs holds the
+> lock or waits for it, for example a mkdir that is preempted with the
+> lock held.  Monitors such as oomd and below list cgroup directories all
+> the time.  In a week of data from our 6.16 fleet, on 92% of the hosts
+> where oomd or below got stuck in a kernfs read, it was in
+> kernfs_fop_readdir().
+> 
+> This series lets readdir run under RCU with a sequence count in each
+> directory.  Writers keep kernfs_rwsem, and a listing step falls back to
+> it only if the directory keeps changing under it.
 
-Two things I'm not sure about:
+Nice.
 
-1. The filter is shared, so many recalls could make F_SETDELEG fail
-   for everyone for a bit. nfsd seems to have the same problem.
+> It is one step toward kernfs readers that never wait for writers.
+> Andrew is working on another: keeping kernfs path walks in RCU walk,
+> with lockless permission checks.  The two do not depend on each other
+> and apply together.
 
-2. How long to block. For now it is 5 to 10 lease break times, since
-   vfs_rename() can wait on 4 delegations in turn and each holder can
-   let its delegation time out and take it again, so the block has to
-   outlast all 4. That's probably too long for holders that return it
-   right away. Maybe only a timed-out delegation needs the long block.
+I need to get that sent out.
 
-I have a version of this working here. Does that sound reasonable, or
-am I missing something?
+Also working on a thing which attacks osq_lock() and gets up to 4.2x
+speedup.  Another which gets 4x on cgroupfs same-file concurrent
+open/close.  Another which gets 40x on many-cpu sysfs symlink chasing.
 
-Thanks,
-Hungyu
+
+For this series, thumbs up on A/B functionality/correctness testing:
+
+: On B, the kernfs selftests passed 14/14 on normal, KASAN plus lockdep,
+: and KCSAN kernels. The cgroup test ran 6,005 concurrent mkdir/rmdir
+: pairs and 2,781 reads, then checked for missing or repeated entries.
+: I also tested short getdents64 buffers, resume after unlink, sysfs
+: netdev renames, and namespace changes.
+: 
+: Test-only delays and trace points widened insertion and removal races
+: with readdir. They recorded 495 sequence-count retries and 145
+: fallbacks to kernfs_rwsem. I forced cursor pin failure and the retry
+: limit, filled the dir_emit buffer, and faulted both new allocations.
+: Each allocation failure returned -ENOMEM; the same fd then completed
+: a unique listing. No failure was found in the selected code. KCSAN
+: reported 11 warnings outside kernfs. The over-PATH_MAX in-kernel name
+: path was not injected.
+
+
+> In a 16 CPU VM, with 8 tasks listing cgroup directories of 36 entries
+> (ranges over two or three runs):
+> 
+>                                            before         after
+>   with a SCHED_IDLE mkdir/rmdir loop sharing a CPU with a busy loop:
+>     slowest listing                    205-271 ms     0.19-0.86 ms
+>     listings per second                  48k-51k     1.26M-1.28M
+>   with 4 mkdir/rmdir loops:
+>     listings per second                  96k-98k     1.26M-1.27M
+>     mkdir+rmdir pairs per second         280-285       7.2k-7.4k
+
+Nice.   There's low-hanging-fruit in there!
+
+> 15 tasks listing one directory with no writers went from 157k-172k to
+> 549k-690k listings per second.  Listing /sys/class/net in the root
+> namespace, which skips 1000 devices in other namespaces, went from
+> 20k-21k to 29k-30k per second.
+> 
+
+Performance testing was not all thumbs up.
+
+Faster:
+
+: In 64-vCPU guests, 64 readers listing one shared directory with 128
+: child cgroups completed 125,099 listings/s before the series and
+: 856,659 after it, a 6.85x increase.  With one concurrent writer, the
+: rates were 66,565 and 347,354 listings/s, a 5.22x increase.  With four
+: writers, the gain fell to 1.11x.
+: 
+: When each of the 64 readers listed its own 128-child directory, the
+: rates rose from 146,414 to 3,680,126 listings/s, a 25.1x increase. 
+: These are medians of three one-second A/B runs per workload.  The gains
+: do not extend to every workload: a single reader of a 2,048-child
+: directory was 19% slower, and the namespace-heavy sysfs test was
+: substantially slower.
+
+Not faster:
+
+: On a stable cgroup directory with 2,048 children and one reader, the
+: three-patch kernel fell from 3,457 to 2,797 listings/s with a 128-byte
+: getdents64 buffer, a 19% loss.  With a 32 KiB buffer it fell from 6,090
+: to 5,025 listings/s, a 17% loss.  The earlier 4,096-child A/B run also
+: found a 19-23% slowdown.
+: 
+: The larger regression was in /sys/class/net with 1,001 devices hidden
+: in other namespaces.  With one reader and a 32 KiB buffer, throughput
+: fell from 85,008 to 24,595 listings/s, a 71% loss.  Across 1, 8, 32 and
+: 64 readers and both buffer sizes, B was 56-71% slower than A.  This is
+: consistent with the new walk searching the rbtree again for each hidden
+: entry.
