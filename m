@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796492302;
-	b=mCn9sYnlCnJ3Nf4D9t2hto1SxehH35IpDkj/ErSRm5Q9gWzLtcfzOEzK/zeGheH8cCPR
-	 avi7hDxypJngwkjhnyRs9U70iQhvqw0zFEDB9KGPm/o3SWDXKePQr80LDoPkgCncJ7DnD
-	 2zzVuV4gvAYx5Z4am55AliGDBMSpw5oRwanbsZZaecomBln8SgoE33SQtLhHMbH2oaDPM
-	 rLdqixT8ByegbcbewUOjxkNYDe6Fluc/DQ+Iay6USaPure+6gFJj5nU+aBi7aIyV2FB1L
-	 s+Guw62HcdNnDfdmkGWf6nEi+MreWDoge8+EiMsnXwVvc/lkkZbwEAMZtn6X1bKrKOw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796492302;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=yxa5l2oKcCKjjGoidBdyqTNKpUIxazpwBWrVzn/orjI=;
-	b=GJutUSvlV2kVN/3PORft2BNB2CheioRVGX3P91iHoZye3h/HffHCUHAGeoyqn/GajAmd
-	 l7zjx/gxDylYyLq8M4atNd50knj4lf8NmKi5fGCBg0ZlHXS22NhcsjclG5gXr3Ooomuqe
-	 g84MLacD/vugrAOqHGofVh7wpL5bk2J1B+dkhMIu36wAa2aBUOjixadj5c89tm0K72HGL
-	 wdZNw6SWNKxUnsKITT4Wykaunk9z8eGLtSW941Ckyax94mAXShcmH+gP0xWNrafvftWnT
-	 /G2Js7+Ec/5yzKe1ifYmkOrOT4ZyjqWE8JvKWhUMTq6sHbQdH7CfdyFNoi0aLP91GuA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0J+cNUzn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796492328;
+	b=xYvFM2wyZZsAFiowQ9EQRXdgGUpCPu5ykeHzBtLKeUZI7GDCRijelyF0spYXKPp83lKp
+	 LiDycpZqciwrdWm9uruEmTFBwHPpkEyICL3gh0hgcggcnPXt6qMwediR2SjDBnc712UxJ
+	 hmApxTTzWsHbIH23DRwSuXsFnyzxRL8E+646sS4lBTwsh7gBy2+uwrH4NhtzBwdVyVG38
+	 pZMKCGlEcFxbP1Um5OLafdgmI/LmUCQwGaclk+4wcpPFpJbjxD9vdK8j7UYWy17mJnlZE
+	 8EIByCMTtd9wo/rGXp6buP5pdkXBCSdNhNq297RPfhtzx4aoM6woT0H4IWWqStfVSBg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796492328;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=77klo+0QRsYFWrnXNiZVgl4YW9KXe74cTg0417bMjUM=;
+	b=nVan05CBe/oo6LpFzPCAL1FbSpa7NLcE3pRFL8od/85VrzpuOFxaIYZvk1Hpbv04vs4r
+	 qudgEbABd8j2eKA5kHRqKwa4bWKXTpJ3f21N0vRafr+cl+CpPR0GcgJ5Oz7cS0C7PEfFf
+	 yTbYfLtWF45hDFLv4BxAAJVZg0ODRya7MksQM9hWJ2dHoHToIDvdSKjYrV5X8WBLpFuxV
+	 WNPlJOlt9KB41KYh2cI/At0jIYKSFv48+FwUsAtF5xKnrqYVTdJcCqj3dRp0HPhb97oGb
+	 zL7oeb5BKukRu3Ty01y4eo0hrvNe7a6duzmkPEtjlGSN0mSDcuTHNstI4VKgwCE6ReQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAfsxm1e;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6A99606A31F
-	for <linux-fsdevel@vger.kernel.org>; Sat,  5 Dec 2026 17:38:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6A99606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088FC606A31F;
+	Sat,  5 Dec 2026 17:38:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0J+cNUzn
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a3c08d6928so2945212c88.0
-        for <linux-fsdevel@vger.kernel.org>; Sat, 05 Dec 2026 09:38:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796492301; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WmTb/CSJ/5vqiM9xgYG7ovEpMYBUAhloZjL5R7LGjaQhCFnllbQo2XIcmo4QN7qcBh
-         ppItM6DrDIqUjiAfFEkNAWUKuJsVRz649RkZsUKpMGof6lucVnTRD28xtqB32lx0jIuA
-         OHtzq/MatuSL6yk1Px2MmAQgIYJbKC5dUvte58KUFS2L522Yc63yHOTClJqXsyzxJg28
-         lA+wqGr9pVqj8CQ8BOHW6LFu18Qq2bflqCKwiPuCwruKNzaZ055fH9JE3n/LyzS1RIW/
-         W3P9fBjIyRxbzkKa0wogEigd695HALyKIuXJrcE6vl0TgO7/XgAZqLrbLKDhnJtFXAdh
-         Algg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=yxa5l2oKcCKjjGoidBdyqTNKpUIxazpwBWrVzn/orjI=;
-        fh=9u3KdLPR1s/hBqZBk+RlBzCNSYMCXprNikHPoCQzLX8=;
-        b=AuXPgEBl2Tcb2bbT9vkuib+V9QpJY8ywOwL+FlorSCmOzDXHsTpnP+NPNlM9i8W8oz
-         i9AasbshOH1I0hAZZcde8AHok6JO9Tt74g0I46uEQwa7O1YpHONcgxGDBqD7pJPzZPsd
-         fRTb42a8YtG8epUuttgrzAoeF5dg7GEX0MhoERt22c2NaqJ1TXb8OYBX99yqrc5vMI0a
-         AbD85PZOF8BMr6F+KBjEe97LEAsrM7YrOesXmw8d1iMRGVIC9lGo37DiWh1ADiGENVrL
-         wucOJ/ArVtr0jbtow5HCQwK5oAv47VfGOQkkFXEs35cJcGV+B3tdYj4OMAxVrQ+4eICl
-         nrQQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796492301; x=1797097101; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yxa5l2oKcCKjjGoidBdyqTNKpUIxazpwBWrVzn/orjI=;
-        b=0J+cNUzntxXZtSw3Nro9vw2dVKGkc3LafCTqsqwr3+abePQ8DjidM8/h2KF/V/Vokp
-         8YY074D51fRF1Bdk/3GQ+jU2k1vFBdDLLNFQ2CRac6Xebjx4+zUSCkbNH0Fk6cxIMm20
-         bbwrm2SkTE9Kir+pHJS/OM3jGVzbL8Eup40M6JLTPjrgtul5K1gk4E+1qLE9afxaMId0
-         6s6188A3J/eFDDou1nSxCZm3T3+OBW3Af2t7x2vbfUnViVOkU43clWK3SuVYJNGBBaG5
-         +pV2aSTTzMnfa/+Aj0G2EY3JKRhN9BG8bJ2PXeHHzOU3bgwI8AF+qdEMl8DYXCHdiUtQ
-         pUsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796492301; x=1797097101;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yxa5l2oKcCKjjGoidBdyqTNKpUIxazpwBWrVzn/orjI=;
-        b=qxecpIQTUIWt/iesOEARwTlpyUzuCYiTzYx5ORZ8bSUyowA7UQtHPKvDmqL69bOFJu
-         5o4c77V+zGTaoJCP4xn+BI9SNLJMzK23aQupRaD+hP+oggDyO/MnkCsCgnkUFqAO9aFM
-         troSAiV7vrrpmeBnOTk2QY4MlBiOKWk8CEx4z6kS/G3RWgWS6fyHxjHcVpV7BsQZvVfZ
-         JwLt5d89rbkXckhAlDeg3J+GbPswrzshFT33C5U5zI8O1Rz6VVA70k2DIhcf6VeiEfdR
-         gry8sK+H74g+C7aoTg1d/lTKgfWdIZWHy5KB35517RIhAGCvPdWqbS7s/CJY8IRRP0Yb
-         TEfw==
-X-Forwarded-Encrypted: i=1; AL+hErE2/a8Rf+dJMmfW7bMQJly/L+VaipQWToIYNmxmSq0iZp+d4DAYxYScAaA/UJh129gOS3SMDXtXg9LdJ423@vger.kernel.org
-X-Gm-Message-State: APuU4Z/OFI2AGtuQTUfDgzvgeFmE4iqgtyrjavgjwRrhTa8IXLOyFvTV
-	G3Sv0/72yB5dDiTutau1LGlRWVxGGxPTyAxLJ1AkjAfm15IHw0gzW9dxZDYEZonWSWhO/x4QO7y
-	bpbGXiPrf0PYy2b/DPqxGW1JttgyR9IQ9GHa5
-X-Gm-Gg: AZFdTZeOsyAt/70+A/XIPtbW4q/GG7I3ybYcc6kIpOv3kKpIbFpLLK235OPICEQo4RQ
-	JarNZSUaacLKZiWJEuITMgPiQ20V5lTPWO5AE4FC7SmAZE+lkoZvscCBaKkmfXfeR6LXz8D8ugR
-	F3wkNQ+EAXBpNEfEEx+5sqczShTCXGVn9iVEarc8HvfBKVnpYKoL8D40IR5VtRJhKMJNXfuxLRq
-	1381ptkg3ZjLezcC1AZge1fbR7ETmhuOtT5PTpswBdRIka48KjYTPWujnfwsOWRO04lkSLFt80P
-	42dXQoCIMS+tOAnnO2YbmG7pUVeR8ja0hJKP9nWa5n6FnjoM1nkXLdoCUyKF65XhYofeP6DzDP9
-	AIbqFx/5OAezmqS83YJ9ts3Y/r/907nedoYcvSF/zelm4jJeLwuflxZnha9Io/AJ4njig5whn/d
-	Kcvt9q8tqUO7jchgYxfoVRg8kLY+7U
-X-Received: by 2002:a05:701b:42c9:20b0:191:a5b2:ef4a with SMTP id
- a92af1059eb24-1b5d7239171mr5621458c88.28.1796492300821; Sat, 05 Dec 2026
- 09:38:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAfsxm1e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2940D1F0092B;
+	Sat,  5 Dec 2026 17:38:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796492327;
+	bh=77klo+0QRsYFWrnXNiZVgl4YW9KXe74cTg0417bMjUM=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=PAfsxm1eoIV5z76JJsCaFPYtVUlNaT1o2FIETyU62+DxjDIKbKC7hkDENMuzUNrA2
+	 73GhLg4OasjgtpurxhQcdTPZr9PV4wfILATqvXzHjshy/NdVrgUApR1qeSNEhwlmnQ
+	 hDLrBUAum1U7Ap2yuDufniSg1ld4Xq5r21aJMgWuwgeRJxJSuXDRwSh+TfOq1qjvaG
+	 hvNxwb8iFFLlA6/mn/bBOCx66XCjNU4gtqj6ceuaJHXLjzeO/BqI878FSK+XqajXCl
+	 OdXWsggImx6J+QQcECiqqaDm3Qk0Rws+T77nCIeY44Kk+Qs7AOfFv8+hqZZJp/NaZZ
+	 5bcMa8Tg19jIQ==
+From: David Hildenbrand <david@kernel.org>
+To: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
+ Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>
+In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+Subject: Re: (subset) [PATCH v2 00/31] mm: various (urgent?) fixes, part 3
+Message-Id: <179649230587.16119.13751699961433975112.b4-ty@b4>
+Date: Sat, 05 Dec 2026 18:38:25 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -105,67 +104,49 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205132700.3482493-1-zhenwenliang@google.com>
-In-Reply-To: <20261205132700.3482493-1-zhenwenliang@google.com>
-From: Mateusz Guzik <mjguzik@gmail.com>
-Date: Sat, 5 Dec 2026 18:38:07 +0100
-X-Gm-Features: Aa3M54od2B4heswIIz5z44D089jKCrKdIr1rQSTPpbMrH3PO0D4S8uDuCuUZBa4
-Message-ID: <CAGudoHEjY3htJnV8d-K6YsqC6YRHibpmgSXisGMOJfKSdpYsag@mail.gmail.com>
-Subject: Re: [PATCH] fs: order the i_readcount increment before the
- break_lease() check
-To: Zhenwen Liang <zhenwenliang@google.com>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	linux-fsdevel@vger.kernel.org, Jan Kara <jack@suse.cz>, 
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-On Sat, Dec 5, 2026 at 2:27=E2=80=AFPM Zhenwen Liang <zhenwenliang@google.c=
-om> wrote:
->
-> A read-only open increments i_readcount and then calls break_lease(),
-> which returns before its smp_mb() when the inode has no lock context;
-> that check is an acquire load, which orders only later accesses, not the
-> earlier increment. So on weakly ordered CPUs a racing
-> generic_add_lease() can miss the new reader while the opener misses the
-> new context: a write lease is granted although a read-only open is in
-> progress. The lease side is already ordered by its smp_mb().
->
-> The window is narrow: the first lease or lock on the inode, a read-only
-> open on a built-in filesystem, and no barrier from LSM or fanotify hooks
-> (not audited). Add smp_mb__after_atomic() after the increment.
->
-> The problem was found, and this patch prepared, with the help of a
-> formal analysis tool we are developing that uses AI assistance; I have
-> reviewed the analysis and the patch.
->
-> Fixes: 087adb4f0f91 ("vfs: dodge smp_mb in break_lease and break_deleg in=
- the common case")
-> Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
-> ---
-> Compile-tested only (arm64, W=3D1). smp_mb__after_atomic() emits no code
-> on x86, so only weakly ordered architectures pay for the barrier.
->
->  fs/open.c | 2 ++
->  1 file changed, 2 insertions(+)
->
-> diff --git a/fs/open.c b/fs/open.c
-> index bb484b0..f3a7596 100644
-> --- a/fs/open.c
-> +++ b/fs/open.c
-> @@ -957,6 +957,8 @@ static int do_dentry_open(struct file *f,
->
->         if ((f->f_mode & (FMODE_READ | FMODE_WRITE)) =3D=3D FMODE_READ) {
->                 i_readcount_inc(inode);
-> +               /* Order before break_lease(); pairs with generic_add_lea=
-se() */
-> +               smp_mb__after_atomic();
->         } else if (f->f_mode & FMODE_WRITE && !special_file(inode->i_mode=
-)) {
->                 error =3D file_get_write_access(f);
->                 if (unlikely(error))
+On Fri, 04 Dec 2026 13:49:51 +0100, David Hildenbrand (Arm) wrote:
+> this is actually part 3. I didn't indicate part 2 properly, and it
+> caused confusion for people monitoring these fixes :)
+> 
+> So, here is another set of fixes for core MM that I will pick up once
+> reviewed. This time it's mostly shmem, khugepaged and some nasty, nasty
+> KSM things.
+> 
+> [...]
 
-Semantically the patch looks good.
+Applied, thanks!
 
-I think generic_add_lease() wants a comment denoting what it pairs
-with in the open codepath.
+tree: mm/core.git
+branch: ksm-7.5.misc
+
+Applied patches will appear soon in mm-next, followed by linux-next.
+
+Please report any outstanding bugs that were missed during review, so we
+can either drop the patch series or decide how to fix it up.
+
+It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
+though the patches have already been applied. If possible, patch trailers
+will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. Further, this is not a guarantee that the
+patches will go upstream. If in doubt, please check the listed branch.
+
+[25/31] mm/ksm: look up the folio again in cmp_and_merge_page()
+        https://git.kernel.org/mm/core/c/cb916b8e
+[26/31] mm/ksm: copy KSM folios at swap-in without VM_MERGEABLE
+        https://git.kernel.org/mm/core/c/89cc2f6d
+[27/31] mm/ksm: don't convert a shared anon folio into a KSM folio
+        https://git.kernel.org/mm/core/c/27e6f22b
+[28/31] mm/ksm: use a migration counter to detect KSM folio migration
+        https://git.kernel.org/mm/core/c/95d2a964
+
+-- 
+Cheers,
+
+David
+
