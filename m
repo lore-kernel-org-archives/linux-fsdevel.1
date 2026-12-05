@@ -1,100 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796492328;
-	b=xYvFM2wyZZsAFiowQ9EQRXdgGUpCPu5ykeHzBtLKeUZI7GDCRijelyF0spYXKPp83lKp
-	 LiDycpZqciwrdWm9uruEmTFBwHPpkEyICL3gh0hgcggcnPXt6qMwediR2SjDBnc712UxJ
-	 hmApxTTzWsHbIH23DRwSuXsFnyzxRL8E+646sS4lBTwsh7gBy2+uwrH4NhtzBwdVyVG38
-	 pZMKCGlEcFxbP1Um5OLafdgmI/LmUCQwGaclk+4wcpPFpJbjxD9vdK8j7UYWy17mJnlZE
-	 8EIByCMTtd9wo/rGXp6buP5pdkXBCSdNhNq297RPfhtzx4aoM6woT0H4IWWqStfVSBg==
+	t=1796492787;
+	b=ekdeU/xQJlrblQlUJZh5A+PHXGLF9m53XVPe9M3bL5aS7Ird/TWWUzpmalLV+oIfLDvl
+	 2xzckIKFeupWoXGC/wxwBJ0vAh9CRgYUStKrivttaWbOwedObYF6NcNsWedj4/coipC/t
+	 qKKu3WVyc2heroA+1HxP/f0yA7Y+O25/vmNiyGwqbMTSjscbPhI599hboju64T7KKED8t
+	 lumJsyVoH2uHH1wOmkG4sgjZiS8Ivl0g5UT0mL58ihYVVURWOXlkx0aWJxmcsIvhfVkkf
+	 6mzdDCsrwP8TQ3I5rO83z+LAfwGa6gTBvKWsy9jaDp/vbqOwoY3RGON604bSREaEdkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796492328;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=77klo+0QRsYFWrnXNiZVgl4YW9KXe74cTg0417bMjUM=;
-	b=nVan05CBe/oo6LpFzPCAL1FbSpa7NLcE3pRFL8od/85VrzpuOFxaIYZvk1Hpbv04vs4r
-	 qudgEbABd8j2eKA5kHRqKwa4bWKXTpJ3f21N0vRafr+cl+CpPR0GcgJ5Oz7cS0C7PEfFf
-	 yTbYfLtWF45hDFLv4BxAAJVZg0ODRya7MksQM9hWJ2dHoHToIDvdSKjYrV5X8WBLpFuxV
-	 WNPlJOlt9KB41KYh2cI/At0jIYKSFv48+FwUsAtF5xKnrqYVTdJcCqj3dRp0HPhb97oGb
-	 zL7oeb5BKukRu3Ty01y4eo0hrvNe7a6duzmkPEtjlGSN0mSDcuTHNstI4VKgwCE6ReQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796492787;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=IjnZlV4yT7zKFV/Ah05w/qqn8DUqr05HISrKG/cT8nY=;
+	b=hqBfUzMBaTFltS+p8qqq2tsm+OHmwxAywCOah947nzCm3UoNZtMidbIIn0PuVCUl0354
+	 gfpBXlVY6CUWs4xipfMqmp/OSNdbY5R35HONbnt3t5s67Lv7GeTw99PYlnP2Df5mSb+4p
+	 OdcczVGIYAhsCg2ybC2kRHgzkZdDzEN+CIRMTCTh134CT+Iw6lWRzeq8ylU3i0sGD292g
+	 oeTHvlwYpxfFpL1QlV7j7oEP2WZA6b+PkN1o5u4UlORYIC5VAofGaMM9imZhtyRH281/V
+	 v3/yNcEhOaqqTzDjm/S3UNdJOKHKaNClmLbjQNO6vjnQZXE6PvgpO5YyvAyuUQCCaOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAfsxm1e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6nHkpmA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088FC606A31F;
-	Sat,  5 Dec 2026 17:38:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3644E606A31F;
+	Sat,  5 Dec 2026 17:46:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAfsxm1e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2940D1F0092B;
-	Sat,  5 Dec 2026 17:38:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6nHkpmA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 813D61F00A10;
+	Sat,  5 Dec 2026 17:46:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796492327;
-	bh=77klo+0QRsYFWrnXNiZVgl4YW9KXe74cTg0417bMjUM=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=PAfsxm1eoIV5z76JJsCaFPYtVUlNaT1o2FIETyU62+DxjDIKbKC7hkDENMuzUNrA2
-	 73GhLg4OasjgtpurxhQcdTPZr9PV4wfILATqvXzHjshy/NdVrgUApR1qeSNEhwlmnQ
-	 hDLrBUAum1U7Ap2yuDufniSg1ld4Xq5r21aJMgWuwgeRJxJSuXDRwSh+TfOq1qjvaG
-	 hvNxwb8iFFLlA6/mn/bBOCx66XCjNU4gtqj6ceuaJHXLjzeO/BqI878FSK+XqajXCl
-	 OdXWsggImx6J+QQcECiqqaDm3Qk0Rws+T77nCIeY44Kk+Qs7AOfFv8+hqZZJp/NaZZ
-	 5bcMa8Tg19jIQ==
-From: David Hildenbrand <david@kernel.org>
-To: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
- Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>
-In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-Subject: Re: (subset) [PATCH v2 00/31] mm: various (urgent?) fixes, part 3
-Message-Id: <179649230587.16119.13751699961433975112.b4-ty@b4>
-Date: Sat, 05 Dec 2026 18:38:25 +0100
+	s=k20260515; t=1796492787;
+	bh=IjnZlV4yT7zKFV/Ah05w/qqn8DUqr05HISrKG/cT8nY=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=U6nHkpmA6IZW4dwhYZsTc6N+bi5HBM2rvgRAS6Kfbd4DHM7ZqD2hYzsAQ/BMP3KLa
+	 05RlABkNNUrp5RC3O7DbiB//2hGjqRXeQrkDm8o6tg3v7ZB9TgJVC+c0DVhk0kh6W1
+	 V2KM/Ww1br9I5Wx2cAykUW7xSPCfzFy4dycGriPTAnDH0loDx7qF0yHCu4xKpKKKLA
+	 5i9p1fcTzHN/Y2sMldDzc2ctmSgazvtG2ewFuVGVWrUSFzzF1V75uneOhRYFqx2NOD
+	 mwpv8m1BJ4Z0EIZdcs3alGWzZa1xdz5D4LEYeCU4uQgk9hOZUf+bHZ2jPe4z9m3/bU
+	 zWN1DKsq8Rg4A==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id D17EB780043;
+	Sat,  5 Dec 2026 12:46:25 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Sat, 05 Dec 2026 12:46:25 -0500
+X-ME-Sender: <xms:8U0Uaw8CAepBb16WwoPWYg4Ui2nHhjg_oYyTTh1MRpTrGFf7eq5WCg>
+    <xme:8U0Uazguqk06CUgBa0hyGIQyyD6xmZDd7Tj5Vli-G_Gei6ycXx5TtETdKYzyfm2zn
+    NDRTp1K2qtrzDHNLrkvLAh8j4wBUcvlQGd-5txA0g-_Ya4GzSsYiNkJ>
+X-ME-Proxy-Cause: dmFkZTG0vwY2b0/ioHEj6u9CHTDsLAySQO+F995SdCvq4T7xafyNX4yclEQ9NloaNPU3Qh
+    P9K/dn8XJycuO5hl/ZBSnp+pw/X07pdKe+/1TeAJFJGFDc4VVs4J0UJboR+4qp3N9BQGT2
+    e6rn1toy1tx5Xo8rqsu3rlYtH5VOnoR24xjU9feSVXOk3uoK55JAOTCZrZ60CLe+aPAukF
+    cQZDLkiCdHKQgOQVyyKi6iRtKzlqLLfENb1w60GTkDgThrk7xT9/8AXvNCnwadUMe+WSmn
+    YzUTq7aeVuzqorGwnE0tWjx3/3CN/+deoJggNvb4xBRLTAB3qStpRY2GsQfhCh4/hARit6
+    FO54brbauXVF9XPLDJA39u3kuVanuKedmUelVR6c3sO07ms9pq6FSPK2352/+t45nhgK4n
+    uCcpyAc9E9CFHoZ7v41ibsVU2C92akDSyArMoSbLNinycXChEngzWyxb+iCIHRB70raFse
+    6SpiZiqhOjG8fNrkIC8TCVTQMKuyZhATBahPUnqh6L3f6HCNXYgiOwW3znIgzCo0AUvZQn
+    8fAQAcaEG4I2THRWA42paSPhYTVBDGe595kuKcVM4Csn6ZKOdeJU0L8HQEKYOzFGsCalUH
+    mBN7PBbziPdy0PpeUkOHdtXBfV6NyIEigN/a7fXZOGYv75GTKTQMjlhHvqRw
+X-ME-Proxy: <xmx:8U0Ua35-thEEWBUbHXMORxpgvuBsluCYpmjoxXt_6HnD4k0qiUklpA>
+    <xmx:8U0Ua6jKIK6PsoHTNBssknsMWyNsnV9zAZVVDbasbVBX5w_lPLHFjA>
+    <xmx:8U0Ua13LIexoRDQGc1OEdv1YFuvtG39tBp2R0lnao_4iZxyCwDsvYA>
+    <xmx:8U0UawXx_NiHytSlji8bT5yJh7jYFYrLiZ449JxILFXqD_TE-BcJ4g>
+    <xmx:8U0Uay3VwDQN5tvYz_bCoLiMaLd24B8EcLzkwXZy76sAIVW6BU9uaXSx>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 6F364F60088; Sat,  5 Dec 2026 12:46:25 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -104,49 +77,34 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Date: Sat, 05 Dec 2026 12:46:04 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Oleg Nesterov" <oleg@redhat.com>
+Cc: "Nickolai Zeldovich" <nickolai@csail.mit.edu>, brauner@kernel.org,
+ ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, "Felix Kuehling" <felix.kuehling@amd.com>,
+ amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
+ peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+ viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org, hannes@cmpxchg.org,
+ mkoutny@suse.com, bsingharora@gmail.com, eddyz87@gmail.com, memxor@gmail.com,
+ yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Message-Id: <1796489438.1.353697.0@kernel.org>
+In-Reply-To: <axQ02FJTsnV-P6jA@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <axQ02FJTsnV-P6jA@redhat.com>
+Subject: Re: [PATCH] change next_thread() to use list_next_entry_circular()
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
 
-On Fri, 04 Dec 2026 13:49:51 +0100, David Hildenbrand (Arm) wrote:
-> this is actually part 3. I didn't indicate part 2 properly, and it
-> caused confusion for people monitoring these fixes :)
-> 
-> So, here is another set of fixes for core MM that I will pick up once
-> reviewed. This time it's mostly shmem, khugepaged and some nasty, nasty
-> KSM things.
-> 
-> [...]
+On Sat, Dec 5, 2026, at 10:59 AM, Oleg Nesterov wrote:
+> TODO: we actually need an list_next_entry_circular_rcu() which we
+> don't have yet.
 
-Applied, thanks!
+It looks like we don't need it if check_unsafe_exec() uses for_each_thread(),
+like in patch 2 of my series.  With your change, everything else that calls
+next_thread() holds siglock or tasklist_lock.
 
-tree: mm/core.git
-branch: ksm-7.5.misc
-
-Applied patches will appear soon in mm-next, followed by linux-next.
-
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
-
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
-
-[25/31] mm/ksm: look up the folio again in cmp_and_merge_page()
-        https://git.kernel.org/mm/core/c/cb916b8e
-[26/31] mm/ksm: copy KSM folios at swap-in without VM_MERGEABLE
-        https://git.kernel.org/mm/core/c/89cc2f6d
-[27/31] mm/ksm: don't convert a shared anon folio into a KSM folio
-        https://git.kernel.org/mm/core/c/27e6f22b
-[28/31] mm/ksm: use a migration counter to detect KSM folio migration
-        https://git.kernel.org/mm/core/c/95d2a964
-
--- 
-Cheers,
-
-David
-
+-chris
