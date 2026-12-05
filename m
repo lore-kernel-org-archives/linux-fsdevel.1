@@ -1,87 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796487583;
-	b=i3PlbLTtpmmxkHuH40Spwl7C+qpA1CNjrQjKvBtNPCd9MhMkupG71pb04dvW7Qb2gP8r
-	 LB+waHzz3UnX1CCDRPeswp4aEYhypDaYSQaIK2nFxrq61Kj5/q5ZuxCZ95ctnSnUmiY71
-	 dbe1RyQVz1P0HRZlvmF65oFCZQ0rV4DzJ9i5XrnKU4K3CeKLpRRJNrdwsA8nugBJGxKPW
-	 AnwaIOe4KsuTuiKLrXgUNdsPRdnZxRHI2Loxi67djJHs/s1wp8ZBqsNlNLY52/GNnqdPI
-	 KDnA3mYVNWddxVHPNR/Tn9Ev5J/8+RxaFQNODFfw/nQ9XZOxxudQZM55XrX5JWzN7rA==
+	t=1796489809;
+	b=4rfZpbuLQpuROY4CC/Q5Ru7dBhSA77GqmIbjgJlRsve1qgZhXlzUPnp/K3EKLkuBGriU
+	 Gmh9QqwkJZA73TnwnhviaDL8iu0qFk2R3elrEJy5I44zTb3NOhVEfIM6FKd43VMbe97Ix
+	 2uF3b0zfK9IkPLzulPMyu5LIO76ER00JeGuJ9TNAPC1SnGgsCRzeEcJSrVuznTH3Tnqis
+	 Vz8ncpfDUZbHbjc5J7xJx2qgPjlQ33aHeSCsARYmKOGSH8p5FwAu3u/p2q1OltQgz1+34
+	 Ik+jzKj9mInNUAkKbCKXFSUQA6mfXjDKMTF5x4WLbuKXVoB5RyuO3Lwh0BLZvMZizXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796487583;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=Fz19yIORWB+ydtjXeet+VPsWpUVhvm1Vtcf+rqP81bY=;
-	b=CDuC0fvNP9aWJwY5B9mRvHUT2AXpLXwyyBTz457STK7L/6ps7LXW0SnNCwqRjHHA4r0I
-	 GwiJ0TC5FRKOMHcWj+3kIkeVva8JSk+dW31PkzRD+MIKNa5l03t1LFfdfrm6klvarrnCj
-	 ST9gt2XSFix/RHudKCeaCZql5JmNEooN5/ggoJRdSte3weZKwGqsslg/KXMVcrII0vbKo
-	 zFH5HcRgCkYhNmRTMFIG48CIjyiB+hBvhhAnFrpMqSNu2i7HLV4WiWa3YntoCpPPxCbS4
-	 8NK5qX1mDaJ58caGilDQWdDw8TZl1pjVWM7C9KNzXu+QMRQ2TfoN+Y+n7vyvfMiLaxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796489809;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=pM7fAyd08hLjRtvfX1cxPpWOpKXkRoi3X998fxR+7Ho=;
+	b=OLLbktthAJII1Ok9xFIu/FN6NnF5lWOLTsO/U7z8w7WWF+ml7FKzJkXVhjKFjWfO3oPG
+	 RDn9IWX5qCM11Onv4+3Zs6+6pTvB2QJ6TuGdM9YX8pjMNlGYfNIylv4yD+q+82x8rLleQ
+	 4B+8uJho923YzWq+FedV4fb/Cbl0GRb2KKDHEQHG0hwDGhw7/hJqe1nG7TxIylEPmen5C
+	 QhpKxggx+5UN3gfG0DFyJRK/83+uCAZJj9YBkif8+b0wnHGA6p/0frWnjK+mIIgEIl8oq
+	 /wjGU/C8yGcRfI6MaN0205p2eplBh/9wRKVvjyO/3ClTKndLxKplEuzo+uKstSpbDhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DK42OTer;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NE4Dqy76;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F67606A330
-	for <linux-fsdevel@vger.kernel.org>; Sat,  5 Dec 2026 16:19:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99F67606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C8ED2606A31F;
+	Sat,  5 Dec 2026 16:56:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DK42OTer
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796487581;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Fz19yIORWB+ydtjXeet+VPsWpUVhvm1Vtcf+rqP81bY=;
-	b=DK42OTer++Cn6eDGPAxUuTUe++7Djey9d3wvs1FU2uqS7oWKhqJr2uSOoKMQ13FYuVLTQu
-	qHexBQhqIYF65PznTLCswNILp83QSsqobF+BIE7zemLowGnAHRi+aJw+pRttRDBPCE8T/3
-	P5Dbr70fgD/YKwh2Gp1B+C/kjGYCfMI=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-134-HlNK6Q02MP-GSndVS2_46Q-1; Sat,
- 5 Dec 2026 16:19:36 +0000
-X-MC-Unique: HlNK6Q02MP-GSndVS2_46Q-1
-X-Mimecast-MFC-AGG-ID: HlNK6Q02MP-GSndVS2_46Q_1796487573
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 42CB018002CC;
-	Sat,  5 Dec 2026 16:19:32 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id D8F25C03;
-	Sat,  5 Dec 2026 16:19:22 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Sat,  5 Dec 2026 17:19:31 +0100 (CET)
-Date: Sat, 5 Dec 2026 17:19:21 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Chris Mason <mason@kernel.org>,
-	Nickolai Zeldovich <nickolai@csail.mit.edu>
-Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
-	andrii@kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Felix Kuehling <Felix.Kuehling@amd.com>,
-	amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
-	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
-	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
-	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
-	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
-	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
-	emil@etsalapatis.com, ihor.solodrai@linux.dev,
-	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH] change next_thread() to use list_next_entry_circular()
-Message-ID: <axQ5ia1fxerhj3Ra@redhat.com>
-References: <20261204233428.14861-1-mason@kernel.org>
- <axQ02FJTsnV-P6jA@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NE4Dqy76
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7D4281F0092B;
+	Sat,  5 Dec 2026 16:56:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796489809;
+	bh=pM7fAyd08hLjRtvfX1cxPpWOpKXkRoi3X998fxR+7Ho=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NE4Dqy76rZKIkHSileniyQfZEf5BlB+wWvH2M5vcGZRHWDXD/LXa5rw99bNAKdKyd
+	 VixPYbZeqv66uxWyNT48kWukS2RSQdhGxWlxp6cMQMtYT5j+llX53lbqjL/T6whc1k
+	 9LrXQw10zSiY54SNRXbApTAxuBdyZX6nkQ54Jj4SZwjUaHQlMEbWOk28oDtW03daWJ
+	 TSLCSjKZMol4Iy85gEZuvPsVPkX1vyeXhkqEiRjqYikJv07KPEY/1bXg4CzJHT1Vh6
+	 Qj5wohjfGK3b8m9r+/lFtUo/WG3VZWu/u52JYDZpjQWJjTtiVeSdhgfs019/pFf2bq
+	 szU4JxGhhVjNw==
+Date: Sat, 5 Dec 2026 18:56:45 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v10 00/28] runfd: Staged namespace execution
+Message-ID: <axRCTbaneaPNOEBz@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -93,28 +118,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axQ02FJTsnV-P6jA@redhat.com>
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
 
-On 12/05, Oleg Nesterov wrote:
->
-> Not for inclusion yet. I need to recheck and write a better changelog.
-> Plus see TODO below. Just to get a review from sashiko at least ;)
->
-> The only problem is that list_next_entry_circular() expects
-> signal->thread_head to be not empty, and as Nickolai Zeldovich
-> pointed out this is not necessarily true in cgroup code if "leader"
-> was already reaped. So change cgroup.c to use for_each_thread().
->
-> TODO: we actually need an list_next_entry_circular_rcu() which we
-> don't have yet.
+On Sat, Dec 05, 2026 at 05:26:05AM +0200, Jarkko Sakkinen wrote:
+ > v10:
+> - Reduced to *SINGLE* new syscall.
+> - Rename nsexec_open() to runfd() and update the related interface names.
+> - Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
+>   namespace descriptor.
+> - Drop the in-tree nsexec selftests and package the standalone ucells
+>   runner in the Buildroot runfd image.
+> - Include the runfd kernel-doc in the userspace API manual and register
+>   the ioctl range in a separate patch.
 
-OK, sashiko rightly complains that "replacing __next_thread() with
-list_next_entry_circular() break RCU-only traversal", see
-https://sashiko.dev/#/patchset/axQ02FJTsnV-P6jA%40redhat.com
+LSM pollution is the next potential target of redundancy now that
+syscall pollution has been fully addressed.
 
-But this is exactly what I tried to say in "TODO". I'll send V2
-when I have time.
+At least these are low-hanging fruit:
 
-Oleg.
+1. security_runfd_free() is redundant against namespace_free().
+2. security_runfd_share() should be replaced a shared hook with
+   Landlock, which already contains an equal hook.
 
+I'll address this and then I don't know i.e., need to see first 
+how LSM surface appears after these updates.
+
+My goal is to squeeze this patch set around 2000 LOC but not
+sure if that is possible :-) A realistic bet would be something
+like 2300 LOC of added complexity but let's see how this goes.
+
+Br, Jarkko
