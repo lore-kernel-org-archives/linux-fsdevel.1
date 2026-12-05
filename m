@@ -1,97 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796434305;
-	b=nJQSiT2toHjJoSOgktOu/hsL64lTznoAyhH60ejJBWmDT+9wAFU18ptwqUXXipFWi66X
-	 vyltMKKOmEz6TPHkemN0nTRRK7W8GhrBL4OKEsM7dtXsa06MLeMnBE/HmrWUFQfTcSPT0
-	 7112KsCZII1ndrQpwO3KJPhLyZZgiIGTEooz8hOwQod/Up3Mh22TMQ63IoqYQjY865Di6
-	 656d2UYUe83b6roY8AKhcu99RqYRZGf/QnW814sbZ9i8kCfryemb+chuuiJwQZqpN4Vaw
-	 MuR2PhUrIJ9NcLkajeAKjxJPe5Ovyr7i2vgulPOsxJayheAaN/rcssakuV+eHNqSjpw==
+	t=1796435186;
+	b=qpVygnCnkoXCusNMjdaKHypuwujDe6GZkEQyIPLUGoI1XebdDagRhuw9m/s8McKjv9gX
+	 nY12RIrOFLxE+sl90RELlTN0sQjrWDoMs5OlvlsenTJt9atvPizec6+drDTFQ2WdonAhb
+	 srAxVAQ80nVS4kYdSwCIHP1u4LgI0q8u1+0t603vBO5XcEc5ZAeV5LsIx7o7o/+4QQpvE
+	 bOuCD1Wg3HazAUQETl4t0ZnqzI7WUjrVfv2oubS3DJraK6tWvYOTXuS0LwJBiWfcIQikh
+	 /0vCOQmsbRPNmFoK3NUmqYI8LNfRgSBb74qQ1nqKshDnJHNdIIirvqGvn1Is4B5Sz0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796434305;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=du0K4kYzjtqroTkOrO9BewjhDxCLIvCss9e85JIa1XA=;
-	b=PP/i4gaQTOkZIUoLfTNBZmT2/JRJboH7brfLtlDSFu4FBrF5PcU3RSX4Vh2mUcILSjT4
-	 t/vO1rFArijm0kJ903Oxh0m3JAHCsYMh04WeY1iuHjiRpInmLmmKtzwO4AkNOJu0k1hi2
-	 ln/7IQcbzuA+cWoLYzGAtuD8Ubp37pDcOkXyNIe+pselaSKFOyHoLqmJGsuHpeyawz1wX
-	 2Qn3mAbUCo1lOnhMEy2fXDcHdgfG1w46rbXIRg1dqJBbz+Vqzm76EVrK/UGMgHrWafn6Q
-	 ORssfoYDPc54TgW3PvPV026jJQWz/HZpz0v1F7QHFr5gFmvnQSSspyMsCfk3M3kWEiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796435186;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:Date:
+	 X-Works-Smtp-Source:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:Message-ID:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=Xt+ejS38XU63vWKePNvSxP7bvohAmU+x7Xisfxp9WlY=;
+	b=hAPpJSBUr+L5Wu6EIQGRVjT63r4M3duGdADcGMwMk7EEQKutg4COEeSPdY/57mxy30/3
+	 49s6pkbzIQl+RcJ0Kv1iFAE2BK7G/Q5NgxceU2KP2kFvjQbLLI1Aa3ofBky+YA7ASBz2v
+	 1O557X6yTFXm/TBeNXHYUMtN4WNT9exJTy1f/uTFzkw00zs907PA2OTfhvR7lKRC+RUO+
+	 uLm3txiYliGQL87w0yrmYzpj5dZ/x/5NxCdDGAtpD/gagDvfQ0JJW/CcMGLAXPu22z9P3
+	 zuZR/q0AkXBoDJKhS+E0mm1uS9UOL0hrailZIqyivnLhTQ0O/EYnoD2O11gb44Cs2vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=GVCAIq8A;
-	arc=none smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=PF+hHKJ4;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b="ZcHz8/k5";
+	arc=none smtp.remote-ip=125.209.209.51
+Received: from cvsmtppost102.wmail.worksmobile.com (cvsmtppost102.wmail.worksmobile.com [125.209.209.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE375606A68A
-	for <linux-fsdevel@vger.kernel.org>; Sat,  5 Dec 2026 01:31:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE375606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F05B606A322
+	for <linux-fsdevel@vger.kernel.org>; Sat,  5 Dec 2026 01:46:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F05B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=GVCAIq8A
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b4d5e645d1so8945507b3.1
-        for <linux-fsdevel@vger.kernel.org>; Fri, 04 Dec 2026 17:31:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796434304; x=1797039104; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=du0K4kYzjtqroTkOrO9BewjhDxCLIvCss9e85JIa1XA=;
-        b=GVCAIq8ALbQWVAyZyemwX/03l877+9staAg9q9+hMnWMzIx/AuemVkyWo1N7wgfmyX
-         5urVueUImd4wNfcu4AFyco+UJX1/OivdhJnC1JvdGwxBQoX2j1IClVNayRuKFOJFZO5K
-         M5ct9b5zgJvO7asow7ODUuWtsKKETOPXT3I955h1bEQZexW5iYd08Bhou8wMSIV+pK/S
-         fKYqhnLOlXR2obs3Kkh6VkRZ/Bx3II0t9jwKs6x37WfVwpcSCVTq2//+kPWFqNvEiLr5
-         4AXAwLBVZVs22ssI2ubZNXplZaqmaxq6sxY5LbqqleyQT4IqraWyNDEON6KCr9qmf+vb
-         aOJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796434304; x=1797039104;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=du0K4kYzjtqroTkOrO9BewjhDxCLIvCss9e85JIa1XA=;
-        b=BMp+CxBychVepTQEedBFrNsVwtmF6A51a5C5nJKkhocvvXoSzfwu4iZJHJ1QTR7Dc3
-         5eanykvTYw4eD+RCDXGCsM0ze10LQKxDeu1FL0uca/sAm4CZN9YyOj1kJFJKXh3DGeZp
-         fvoC/whpDti1L+KkSHiXRwkzSmAcarb/x1xoHrzVrXmDAcMiiRXYI8hPWw4GjS3FrGFi
-         Xeb5kk1tKvJIizf/rWeL3MRfZZWymxgEPXzqFMla5sd2j+Wkrvn58VZDtta1OTs8s3IT
-         s4bDkkmPcRmsQQxHwIjzM9SFymZYu2xoIpPqG2yvhqbJ+GB+mH4RmuWOnbaDJWgYTUjm
-         liLA==
-X-Gm-Message-State: AB4q+uES0L2Jt7Ka3o6iFwqNyFP5t8brwuzxG18nN6QC5rqAxKQmwgke
-	omD/Q8dwsrkTppUNm4PO62QLBM4ohDk/yaZ6ubm8ncH/nB5xaKLQ9DwqoELsm4QggDc=
-X-Gm-Gg: AZFdTZcLNB6w18W6rjSuePzhCXU+GdjaN1x6KifA+190PmnHUACDl9bNk0NJeG+jPMb
-	1zIk6tA7IHMQogJb1pBMDANJlMyKWr9UZCOwrsWh64nG0QZjlIpgm/l7VGx7vEuLEgmIsyTIZgH
-	sP1YRXpQPH+VT3YM9SOd+SfeMt7SDVDux6xnLiZXUF1api3iEv0HcVueeGqCdN5Ui4UB1uhUh8i
-	onVMsG0iKLb8OcmVkfwxNwwDXyQKyny8FvFkxGO4dzyTMdger8mF7kD9nTVV333yypsokeMpVoR
-	/ZsulTEl7iFXWqkARfGdCRPiWY+Gsbzek5+cxrub00055Z18cCKsnKknfhpLuQPcBUwiqCYbxty
-	IuCuLpAx4YdAPome2KRrNMGx7DHKnxRbdk33AfIa0A1qUuJaMP3FgszU/U9CXnSRCWCnp9iiffV
-	NBEXU5sbMyyxv6s7LKc8iMo+xYmY+Lh2rvwDkGgeHumKH6NaiFATwqCiUaRiWei4iafYRKejvbD
-	aILHwce+P3ZVfBxWESS0hIAOu+6h5TFlXaNZ+y9wvfkptqUv2sOEQajJOGif1aCHXM/YZ0TBKeH
-	MVsznOMcqFCxIGjp5CFqG8emSdyNm+4j/2eghsc4ORBabJzIF1z5ZMvx5UAb3weq4x04m1Q1jQt
-	ELbXUP9cyGFvnlCA9ZOLYNRHsbDOJEErInfHUEJ/RYyLii8H7E0FayftD71+3jC6jRDjZZBpf
-X-Received: by 2002:a05:690c:6806:b0:8b2:ff8c:63b5 with SMTP id 00721157ae682-8b660d78611mr15773097b3.46.1796434303728;
-        Fri, 04 Dec 2026 17:31:43 -0800 (PST)
-Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:d9f4:eaa9:479c:5d66])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660e183acsm17228137b3.45.2026.12.04.17.31.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 17:31:42 -0800 (PST)
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: glaubitz@physik.fu-berlin.de,
-	frank.li@vivo.com
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	vdubeyko@coreweave.com,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 6/6] hfs: stop at the first matching entry of the old partition map
-Date: Fri,  4 Dec 2026 17:31:27 -0800
-Message-ID: <20261205013127.1533652-7-slava@dubeyko.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205013127.1533652-1-slava@dubeyko.com>
-References: <20261205013127.1533652-1-slava@dubeyko.com>
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=PF+hHKJ4;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=ZcHz8/k5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796435176;
+	bh=Xt+ejS38XU63vWKePNvSxP7bvohAmU+x7Xisfxp9WlY=;
+	h=Date:From:To:Subject:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=PF+hHKJ4/3lizgOie/rbsC8WN2SxLIeJ9em9mN5lSwWqG4r22a75EDH7wZgvqgxBk
+	 cENGyBZwZ+ml7Qe3f4TJjKsqW2dfmdf9kcWMZORyUD+Szt8kKogIRMCA9z6nH6cFQ3
+	 Q49mPcYymY7Dk8iDHE1EmnciN+vtMIyv8NRvoXZt4OpDPce8E38F4CHqjl18jJSg4P
+	 vW4eqE0fW8LhCLfCYGTylIAGHt9z+ZL0MHjEvyQrqMpjzVxDYJ79scb8sbEqxggxVp
+	 yaLxLdCBMdxTPxTaA8b79TF9kh/aKzhhPslXTG27VctkDXj6Xe/fnUJstpYkJrMrJ5
+	 GFuvvBSzwRnPw==
+Received: from kr1-hmac-real-3 ([10.174.201.129])
+  by cvsmtppost102.wmail.worksmobile.com with ESMTP id j2j0TJFGRsaFsiavZ8Fu5w
+  for <linux-fsdevel@vger.kernel.org>;
+  Sat, 05 Dec 2026 01:46:16 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796435176; bh=Xt+ejS38XU63vWKePNvSxP7bvohAmU+x7Xisfxp9WlY=;
+	h=Date:From:To:Subject:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=ZcHz8/k53jYdSImVA+5FdaVj6Ic0yvcP45kdIm0LCWo96lVq0Gc54quyuDZH276B5
+	 iXNgKn+xVnKGMLsMnO01rNJ+Ondd9oq/+O8pGL52HMYR9zBxsP4tizjZEtTVFhQILV
+	 sRZmnTTEWKLcmSN8OX+d7BgSt46DAyem6IEWKZ01cFOXWyifUjOAExdA+UsuWFe26z
+	 hkszKMxi9RE00aRatODaKTX1AKqDDvw9kf8JYZGoPLtVt+lEGvPG1x5QRQBOFpkW+k
+	 XfjYlp98JkfD+WtUY8AtfST5akgeF6sLkoWJHfxMDBi0hNfiaanr+dKZKniKMZ8eZY
+	 PGmJSvOYd6RrQ==
+X-Session-ID: JBlgtzLiTmSFzwzcBrQU1w
+X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
+Date: Sat, 05 Dec 2026 10:46:16 +0900
+X-Works-Smtp-Source: sdnmFAMlFqJZ+HmrFqbZ+6E=
+Received: from [172.21.0.2] ([115.145.173.180])
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id JBlgtzLiTmSFzwzcBrQU1w
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sat, 05 Dec 2026 01:46:16 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ Yangtao Li <frank.li@vivo.com>, Ozgun Kultekin <ozgunkultekin@gmail.com>,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH v2] hfsplus: validate attribute key name length on every read path
+In-Reply-To: <2f67d1c3f7fa60161366a4d52cdd6b3eca9a90d8.camel@dubeyko.com>
+References: <179636379461.1106205.12507366887678809732@skku.edu>
+ <2f67d1c3f7fa60161366a4d52cdd6b3eca9a90d8.camel@dubeyko.com>
+Message-ID: <179643157800.1720719.12188333346797756271@skku.edu>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -101,43 +93,17 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-When hfs_part_find() finds a matching "TFS1" entry in the old partition
-map, it adds the start of the partition to *part_start and sets
-*part_size, but it doesn't leave the loop. It goes on checking the rest
-of the 42 entries, so without the part= mount option every following
-"TFS1" entry adds its start to *part_start again. As a result, the MDB is
-looked for at the sum of the partition starts, which is not the start of
-any partition, and the size of the last entry is used with it. Also,
-hfs_part_valid() checks the following entries against the already
-shifted *part_start.
+On Fri, Dec 04, 2026 at 03:15:59PM -0800, Viacheslav Dubeyko wrote:
+> I think hfs_bnode_read_key() should return an error (-EIO) for an
+> invalid key, and hfs_brec_insert() and hfs_brec_update_parent() should
+> propagate it.
 
-The new partition map branch of hfs_part_find() and the hfsplus code
-stop at the first matching entry. Do the same for the old partition map.
+Agreed. The exact v1 reproducer was clean in three runs on the v2 KASAN
+kernel. My node-split test used valid keys, however, so it did not exercise a
+corrupt first record after a split. I will add that case before v3.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: stable@vger.kernel.org
-cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-cc: Yangtao Li <frank.li@vivo.com>
-cc: linux-fsdevel@vger.kernel.org
----
- fs/hfs/part_tbl.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/fs/hfs/part_tbl.c b/fs/hfs/part_tbl.c
-index 05c4c360bd68..5764e282b779 100644
---- a/fs/hfs/part_tbl.c
-+++ b/fs/hfs/part_tbl.c
-@@ -117,6 +117,7 @@ int hfs_part_find(struct super_block *sb,
- 				*part_start += entry_start;
- 				*part_size = entry_count;
- 				res = 0;
-+				break;
- 			}
- 		}
- 		break;
--- 
-2.53.0
-
+In v3 I will make hfs_bnode_read_key() return an error, derive the offset from
+the record index, and propagate -EIO through insertion and parent updates. I
+will also remove the duplicate attribute-tree check from the validation
+helper.
