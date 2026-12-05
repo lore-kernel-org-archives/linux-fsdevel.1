@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441218;
-	b=eMMHgC5X29xe2K3MTXe6IjiqJ1NYadHlLNXw0dxJvOr52Ew/4QBwT/F+MWBoBlmMubMt
-	 myKF3cK4Tycmn92efe3mg0at96BnQoNgF7K776P35bXPQbT/U+nYWkWrXIfJ4riXkdMg3
-	 BtjWIILDhRVQGMgbXeY73iA188i4j6Evxk9Zd5xANyt+8M5VQK42TQasOyW+mJ83xH2AY
-	 A6pJTPLEGZfH1CEzsOU3gJHECmahevnOkFu2hXNFZu13ZrjJbrYdKkWlmBQMdyOCEScD/
-	 paL/wBRal4eWO4iQCHMYCdtMENgvaHPjat2av4GqNqUDCMwauDCbw9JANUU+0PS0hlw==
+	t=1796441230;
+	b=OzPsoXoiiUwAaV41f9dgQSNDYN9QHgs40Kf2mCWFHzuOWfY6SsDLFem7bHCwxLjErqWz
+	 WkILVTOVMCdIn5qlu+GBI810125iqAi+SoJf4spwuKbqvVXcuL2tRmdA9lTTV33sohQ+W
+	 ap1+wepco/vksxBCe2mckeJMRx8uJK7xiDFOeevnPFHmz8b//XdPEo2XuxK5yINA8Y7DC
+	 PvEzi9FoGC2oqeJFgaA+wt4/k3ihe5sluN4zUsboHI3Sje/vCZhpzzTbFUB1Er3PoFApi
+	 ytT3RpquIl6fe46s+dmd5UE/ZmSVgAnmWKTM5bXl2ecST0OME292QKJjpGUU/YarGDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441230;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=oe9TiSAijUOOEDOj0TlO+sGJmdjIJS60LW9wlmGraTI=;
-	b=o9fZoRc5i+SqfVOE4cipOycNzFa3C1QhQZJnBNw/sm9s7P6CV9m21HdlaDKW1sl3iQai
-	 Zbf1zh2ZAhReNBEnBi8qezReJrsbb5/7Zx8RcjdBHgrcmh8TnNsWcOQ4dwN/7jk9t+Awz
-	 6uVdaEdEWJ+lrgJncwzDDc6ZPHPboUgcN879YnNgCNwmoa1ALPHEXggxmegcOYF1WH00r
-	 AXQAoJ6ls4CQHMASQSLb25d6osciEEcLwm/5j/DuD13VweuoUVUVh/SX/SDn84+sIFgA6
-	 VAvaKl4TOYlSln9DjibBqqDwDrU89S6E91CgaSS9ebymJKvrp9sVxT37vgQ2IqkPbCw==
+	bh=OLrUQddXPMLcV/pXR8xxWTAF0u/tk3iulGFV8YaeF0E=;
+	b=4RWkXaAoVR0u4G3B/rF+rkBaPpSDhdtsGOgYsY+kBIv+2uirUmCUfp7FbbLmqSR4NwgY
+	 7oRAX2NaYIBzzae9MIBF6Em/8s4I01siHfYAqtPQOcGVzGN/+Wgt1pfYEdYr6c7FII2+d
+	 zYkgv5p7RhGLzhqP2TtFAHwkxplTt0BEJylThSp29nhD9wMp5NE6udX4A1oQ9ZbpNYmK/
+	 6+zbMKkH/9IYdbToy4xTnF/iDtt61RZ1SlAK4j2EH15UfCrj42XteCJmiQMDnUQQoMU/5
+	 Mra8TGDd/1okUMnMKjlC8V7BsWUxJQLckx/rKeeqTcqhnXexJiUI44buMNHgxeXSitg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwBNu71q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZMb+Xoc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 73A67606A322;
-	Sat,  5 Dec 2026 03:26:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0575E606A32F;
+	Sat,  5 Dec 2026 03:27:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwBNu71q
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 599D81F0092B;
-	Sat,  5 Dec 2026 03:26:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZMb+Xoc
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DF83F1F00A11;
+	Sat,  5 Dec 2026 03:27:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441218;
-	bh=oe9TiSAijUOOEDOj0TlO+sGJmdjIJS60LW9wlmGraTI=;
+	s=k20260515; t=1796441229;
+	bh=OLrUQddXPMLcV/pXR8xxWTAF0u/tk3iulGFV8YaeF0E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fwBNu71qcbO8+9QCkJocXk/wrzJzI6dReWaK+mDjGf17S9u5s3gEMMjYuL7lVvLNO
-	 PT3DRWqHsp15U3Z7y7NHMKwK0pS7yDvWpT1cimrwq4VnkzRp9QShdvyc458pdAHYJt
-	 0AjqFz53SZzCGj/Sdo2qsN1bOGsAMWNAQrx/qMvsUn/rHzDSFS8rlH2DDO+WAxX+RD
-	 Ggg8/pR7sgIfO+wkaVsaRw+Djhtfv+EQAy06r6vhO19f63M04zQENjwis5xjCJa9P4
-	 r/U+ksPLBj+1pcECiIy6PtYvttf8PFNGtGTppLPtd1vkTuXwlDs1SzxQwKtQ12fIn/
-	 xOfokSDJhPQOA==
+	b=FZMb+XocsHhNiBVqGz+IZZZtHUO7khlEEnyodIijhHZtGzQiOSBpO/nd8Z5Q7y77Y
+	 M9W+KXAHJVXWRm8iHzupqJfvfYYaAaTA0y1f5KkTv6rpomgCoH5gRqLvrXgdmbOySR
+	 0s3H56NQU39y0YYGygQmyc6DLxGX0e9yG6m3CruqFhKZ3/GCKL2NXerj9PMMNN1CCZ
+	 ARKOlSLfdACkeWy9d/9s7/Uwe1j8vC6j6aD4Ssd9GavzxETTJ1iC9Oga3bJPj/nV4Z
+	 789EyxWurd4tUsph2Ux6b0qbzKIDRmcSG2jY3yxlILZOcnd+sxOtPbweK2XejFsMRv
+	 vuPYBRlkTQUBQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 02/28] userns: Add NS_SET_IDMAP ioctl
-Date: Sat,  5 Dec 2026 05:26:07 +0200
-Message-ID: <20261205032633.1702772-3-jarkko@kernel.org>
+Subject: [RFC PATCH v10 05/28] mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
+Date: Sat,  5 Dec 2026 05:26:10 +0200
+Message-ID: <20261205032633.1702772-6-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
@@ -134,375 +134,568 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ID mappings are set up by writing text to /proc/<pid>/uid_map and its
-siblings. This requires a live task inside the namespace, and the
-capabilities are checked against whoever opened the proc file. As a
-result, an unprivileged process cannot pass its user namespace to a
-privileged mapping helper.
+move_mount() currently resolves target paths only against the caller's
+filesystem view or anonymous mount fds, preventing an external manager
+from populating an empty mount namespace or hot-mounting into an
+existing container's mount namespace without entering it first.
 
-Add NS_SET_IDMAP, which installs the UID, GID and project ID mappings of
-a user namespace fd in one atomic operation. When a GID mapping is
-installed, setgroups(2) is denied unless USERNS_SETGROUPS_ALLOWED is set.
+Add MOVE_MOUNT_T_MNTNS to attach detached anonymous mount trees into a
+target mount namespace nsfs file descriptor. Installing "/" attaches the
+initial root mount onto the nullfs root of an empty mount namespace at
+most once, while relative target paths resolve with LOOKUP_IN_ROOT
+beneath the live mount namespace root and reject root-mount aliases
+under namespace_lock().
 
-The caller or the opener of the fd must have CAP_SYS_ADMIN over the
-target namespace. Parent ID ranges are always checked against the
-caller.
+Check CAP_SYS_ADMIN in the target mount namespace's owning user
+namespace instead of caller may_mount(), check nsfs mount loops against
+the destination mount namespace, and lock moved mount trees inside
+attach_recursive_mnt() when crossing user namespace boundaries.
 
+Co-developed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- fs/nsfs.c                      |   9 ++
- include/linux/user_namespace.h |  13 ++-
- include/uapi/linux/nsfs.h      |  49 ++++++++
- kernel/user_namespace.c        | 201 +++++++++++++++++++++++++++++++++
- 4 files changed, 270 insertions(+), 2 deletions(-)
+ fs/namespace.c             | 245 ++++++++++++++++++++++++++++++-------
+ fs/pnode.c                 |  39 +++++-
+ fs/pnode.h                 |   3 +-
+ include/uapi/linux/mount.h |   3 +-
+ 4 files changed, 244 insertions(+), 46 deletions(-)
 
-diff --git a/fs/nsfs.c b/fs/nsfs.c
-index 8179d69da038..c3c511133d80 100644
---- a/fs/nsfs.c
-+++ b/fs/nsfs.c
-@@ -194,6 +194,8 @@ static bool nsfs_ioctl_valid(unsigned int cmd)
- 		return extensible_ioctl_valid(cmd, NS_MNT_GET_NEXT, MNT_NS_INFO_SIZE_VER0);
- 	case _IOC_NR(NS_MNT_GET_PREV):
- 		return extensible_ioctl_valid(cmd, NS_MNT_GET_PREV, MNT_NS_INFO_SIZE_VER0);
-+	case _IOC_NR(NS_SET_IDMAP):
-+		return extensible_ioctl_valid(cmd, NS_SET_IDMAP, USERNS_IDMAP_SIZE_VER0);
+diff --git a/fs/namespace.c b/fs/namespace.c
+index 1bb9f90a6523..45a7f9547c8e 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -2202,7 +2202,8 @@ struct mnt_namespace *mnt_ns_from_dentry(struct dentry *dentry)
+ 	return to_mnt_ns(get_proc_ns(dentry->d_inode));
+ }
+ 
+-static bool mnt_ns_loop(struct dentry *dentry)
++static bool mnt_ns_loop_target(struct dentry *dentry,
++			       struct mnt_namespace *target_mnt_ns)
+ {
+ 	/* Could bind mounting the mount namespace inode cause a
+ 	 * mount namespace loop?
+@@ -2212,7 +2213,12 @@ static bool mnt_ns_loop(struct dentry *dentry)
+ 	if (!mnt_ns)
+ 		return false;
+ 
+-	return current->nsproxy->mnt_ns->ns.ns_id >= mnt_ns->ns.ns_id;
++	return target_mnt_ns->ns.ns_id >= mnt_ns->ns.ns_id;
++}
++
++static bool mnt_ns_loop(struct dentry *dentry)
++{
++	return mnt_ns_loop_target(dentry, current->nsproxy->mnt_ns);
+ }
+ 
+ struct mount *copy_tree(struct mount *src_root, struct dentry *dentry,
+@@ -2239,9 +2245,13 @@ struct mount *copy_tree(struct mount *src_root, struct dentry *dentry,
+ 
+ 		for (src_mnt = src_root_child; src_mnt;
+ 		    src_mnt = next_mnt(src_mnt, src_root_child)) {
++			bool src_locked = (src_mnt->mnt.mnt_flags & MNT_LOCKED) ||
++					  ((flag & CL_LOCK_SOURCE) &&
++					   list_empty(&src_mnt->mnt_expire));
++
+ 			if (!(flag & CL_COPY_UNBINDABLE) &&
+ 			    IS_MNT_UNBINDABLE(src_mnt)) {
+-				if (src_mnt->mnt.mnt_flags & MNT_LOCKED) {
++				if (src_locked) {
+ 					/* Both unbindable and locked. */
+ 					dst_mnt = ERR_PTR(-EPERM);
+ 					goto out;
+@@ -2252,7 +2262,7 @@ struct mount *copy_tree(struct mount *src_root, struct dentry *dentry,
+ 			}
+ 			if (!(flag & CL_COPY_MNT_NS_FILE) &&
+ 			    is_mnt_ns_file(src_mnt->mnt.mnt_root)) {
+-				if (src_mnt->mnt.mnt_flags & MNT_LOCKED) {
++				if (src_locked) {
+ 					/* Both a mount namespace file and locked. */
+ 					dst_mnt = ERR_PTR(-EPERM);
+ 					goto out;
+@@ -2423,10 +2433,11 @@ static bool __has_children(struct mount *mnt, struct dentry *dentry)
+  *
+  * locks: mount_locked_reader || namespace_shared && pinned(subtree)
+  */
+-static bool check_for_nsfs_mounts(struct mount *subtree)
++static bool check_for_nsfs_mounts(struct mount *subtree,
++				  struct mnt_namespace *target_mnt_ns)
+ {
+ 	for (struct mount *p = subtree; p; p = next_mnt(p, subtree))
+-		if (mnt_ns_loop(p->mnt.mnt_root))
++		if (mnt_ns_loop_target(p->mnt.mnt_root, target_mnt_ns))
+ 			return false;
+ 	return true;
+ }
+@@ -2464,7 +2475,7 @@ struct vfsmount *clone_private_mount(const struct path *path)
+ 		if (!anon_ns_root(old_mnt))
+ 			return ERR_PTR(-EINVAL);
+ 
+-		if (!check_for_nsfs_mounts(old_mnt))
++		if (!check_for_nsfs_mounts(old_mnt, current->nsproxy->mnt_ns))
+ 			return ERR_PTR(-EINVAL);
  	}
  
- 	return false;
-@@ -360,6 +362,13 @@ static long ns_ioctl(struct file *filp, unsigned int ioctl,
- 		ret = fd_publish(fdf);
- 		break;
- 	}
-+	case _IOC_NR(NS_SET_IDMAP):
-+		if (ns->ns_type != CLONE_NEWUSER)
-+			return -EINVAL;
-+
-+		return userns_set_idmap(filp, to_user_ns(ns),
-+					(const struct userns_idmap __user *)arg,
-+					_IOC_SIZE(ioctl));
- 	default:
- 		ret = -ENOTTY;
- 	}
-diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
-index 91232053775d..190e8c1fe202 100644
---- a/include/linux/user_namespace.h
-+++ b/include/linux/user_namespace.h
-@@ -35,11 +35,10 @@ struct uid_gid_map { /* 64 bytes -- 1 cache line */
- 	};
+@@ -2564,12 +2575,16 @@ int count_mounts(struct mnt_namespace *ns, struct mount *mnt)
+ enum mnt_tree_flags_t {
+ 	MNT_TREE_BENEATH = BIT(0),
+ 	MNT_TREE_PROPAGATION = BIT(1),
++	MNT_TREE_MNTNS = BIT(2),
++	MNT_TREE_MNTNS_INIT = BIT(3),
  };
  
--#define USERNS_SETGROUPS_ALLOWED 1UL
--
- #define USERNS_INIT_FLAGS USERNS_SETGROUPS_ALLOWED
- 
- struct ucounts;
-+struct userns_idmap;
- 
- enum ucount_type {
- 	UCOUNT_USER_NAMESPACES,
-@@ -207,6 +206,8 @@ extern bool in_userns(const struct user_namespace *ancestor,
- 		       const struct user_namespace *child);
- extern bool current_in_userns(const struct user_namespace *target_ns);
- struct ns_common *ns_get_owner(struct ns_common *ns);
-+long userns_set_idmap(struct file *file, struct user_namespace *ns,
-+		      const struct userns_idmap __user *map, size_t size);
- 
- #if IS_ENABLED(CONFIG_KUNIT)
- extern int uid_gid_map_insert_extent(struct uid_gid_map *map,
-@@ -258,6 +259,14 @@ static inline struct ns_common *ns_get_owner(struct ns_common *ns)
+ /**
+  * attach_recursive_mnt - attach a source mount tree
+  * @source_mnt: mount tree to be attached
+  * @dest:	the context for mounting at the place where the tree should go
++ * @src_user_ns: owning user namespace of @source_mnt for MOVE_MOUNT_T_MNTNS,
++ *               or NULL
+  *
+  *  NOTE: in the table below explains the semantics when a source mount
+  *  of a given type is attached to a destination mount of a given type.
+@@ -2632,7 +2647,8 @@ enum mnt_tree_flags_t {
+  *         Otherwise a negative error code is returned.
+  */
+ static int attach_recursive_mnt(struct mount *source_mnt,
+-				const struct pinned_mountpoint *dest)
++				const struct pinned_mountpoint *dest,
++				struct user_namespace *src_user_ns)
  {
- 	return ERR_PTR(-EPERM);
- }
-+
-+static inline long userns_set_idmap(struct file *file,
-+				    struct user_namespace *ns,
-+				    const struct userns_idmap __user *map,
-+				    size_t size)
-+{
-+	return -EPERM;
-+}
- #endif
+ 	struct mount *dest_mnt = dest->parent;
+ 	struct mountpoint *dest_mp = dest->mp;
+@@ -2688,7 +2704,8 @@ static int attach_recursive_mnt(struct mount *source_mnt,
+ 		err = invent_group_ids(source_mnt, true);
+ 		if (err)
+ 			goto out;
+-		err = propagate_mnt(dest_mnt, dest_mp, source_mnt, &tree_list);
++		err = propagate_mnt(dest_mnt, dest_mp, source_mnt, &tree_list,
++				    src_user_ns);
+ 	}
+ 	lock_mount_hash();
+ 	if (err)
+@@ -2725,11 +2742,22 @@ static int attach_recursive_mnt(struct mount *source_mnt,
+ 	hlist_add_head(&source_mnt->mnt_hash, &tree_list);
  
- #endif /* _LINUX_USER_H */
-diff --git a/include/uapi/linux/nsfs.h b/include/uapi/linux/nsfs.h
-index e5909266ec3f..5fc59e2f23bd 100644
---- a/include/uapi/linux/nsfs.h
-+++ b/include/uapi/linux/nsfs.h
-@@ -44,6 +44,55 @@ struct mnt_ns_info {
- #define NS_GET_MNTNS_ID		_IOR(NSIO, 5,  __u64)
- #define NS_GET_ID		_IOR(NSIO, 13, __u64)
- 
-+/**
-+ * struct userns_idmap_extent - Single ID mapping range for NS_SET_IDMAP
-+ * @first: First ID inside the target user namespace.
-+ * @lower_first: First ID inside the parent user namespace.
-+ * @count: Number of consecutive IDs in the range.
-+ * @reserved: Reserved for future use; must be zero.
-+ */
-+struct userns_idmap_extent {
-+	__u32 first;
-+	__u32 lower_first;
-+	__u32 count;
-+	__u32 reserved;
-+};
+ 	hlist_for_each_entry_safe(child, n, &tree_list, mnt_hash) {
++		struct user_namespace *child_user_ns =
++			child->mnt_parent->mnt_ns->user_ns;
++		bool cross_child_src = src_user_ns &&
++				       !in_userns(child_user_ns, src_user_ns);
+ 		struct mount *q;
 +
-+/**
-+ * enum userns_flags - User namespace flags
-+ * @USERNS_SETGROUPS_ALLOWED: Allow setgroups(2) inside the user namespace
-+ *                            once its GID mapping is established.
-+ */
-+enum userns_flags {
-+	USERNS_SETGROUPS_ALLOWED	= (1 << 0),
-+};
-+
-+/**
-+ * struct userns_idmap - Arguments for NS_SET_IDMAP
-+ * @nr_uid_extents: Number of entries in @uid_extents.
-+ * @nr_gid_extents: Number of entries in @gid_extents.
-+ * @nr_projid_extents: Number of entries in @projid_extents.
-+ * @flags: Bitmask of &enum userns_flags values.
-+ * @uid_extents: User pointer to array of &struct userns_idmap_extent for UIDs.
-+ * @gid_extents: User pointer to array of &struct userns_idmap_extent for GIDs.
-+ * @projid_extents: User pointer to array of &struct userns_idmap_extent for
-+ *                  project IDs.
-+ */
-+struct userns_idmap {
-+	__u32 nr_uid_extents;
-+	__u32 nr_gid_extents;
-+	__u32 nr_projid_extents;
-+	__u32 flags;
-+	__aligned_u64 uid_extents;
-+	__aligned_u64 gid_extents;
-+	__aligned_u64 projid_extents;
-+};
-+
-+#define USERNS_IDMAP_SIZE_VER0 40 /* sizeof first published struct */
-+
-+/* Set ID mappings of a user namespace. */
-+#define NS_SET_IDMAP		_IOW(NSIO, 14, struct userns_idmap)
-+
- enum init_ns_ino {
- 	IPC_NS_INIT_INO		= 0xEFFFFFFFU,
- 	UTS_NS_INIT_INO		= 0xEFFFFFFEU,
-diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-index caba2ac33077..73daac18e634 100644
---- a/kernel/user_namespace.c
-+++ b/kernel/user_namespace.c
-@@ -23,6 +23,7 @@
- #include <linux/bsearch.h>
- #include <linux/sort.h>
- #include <linux/nstree.h>
-+#include <uapi/linux/nsfs.h>
- 
- static struct kmem_cache *user_ns_cachep __ro_after_init;
- static DEFINE_MUTEX(userns_state_mutex);
-@@ -1176,6 +1177,206 @@ static ssize_t map_write(struct file *file, const char __user *buf,
- 	return ret;
- }
- 
-+static bool caller_idmap_permitted(struct user_namespace *ns, int cap_setid,
-+				   unsigned long ns_flags,
-+				   const struct uid_gid_map *new_map)
-+{
-+	const struct cred *cred = current_cred();
-+
-+	if (cap_setid == CAP_SETUID && idmap_maps_root(new_map)) {
-+		if (cred->user_ns == ns) {
-+			if (!ns->parent_could_setfcap)
-+				return false;
-+		} else {
-+			if (!ns_capable(ns->parent, CAP_SETFCAP))
-+				return false;
+ 		hlist_del_init(&child->mnt_hash);
+-		/* Notice when we are propagating across user namespaces */
+-		if (child->mnt_parent->mnt_ns->user_ns != user_ns)
++		/*
++		 * Notice when we are propagating or attaching a foreign
++		 * source tree across user namespaces.
++		 */
++		if (child_user_ns != user_ns || cross_child_src) {
+ 			lock_mnt_tree(child);
++			if (cross_child_src && list_empty(&child->mnt_expire))
++				child->mnt.mnt_flags |= MNT_LOCKED;
 +		}
+ 		q = __lookup_mnt(&child->mnt_parent->mnt,
+ 				 child->mnt_mountpoint);
+ 		commit_tree(child);
+@@ -2937,7 +2965,7 @@ static int graft_tree(struct mount *mnt, const struct pinned_mountpoint *mp)
+ 	      d_is_dir(mnt->mnt.mnt_root))
+ 		return -ENOTDIR;
+ 
+-	return attach_recursive_mnt(mnt, mp);
++	return attach_recursive_mnt(mnt, mp, NULL);
+ }
+ 
+ static int may_change_propagation(const struct mount *m)
+@@ -3131,7 +3159,7 @@ static int do_loopback(const struct path *path, const char *old_name,
+ 		return PTR_ERR(mnt);
+ 
+ 	/* the copy may carry mount namespace files from below the source */
+-	if (recurse && !check_for_nsfs_mounts(mnt))
++	if (recurse && !check_for_nsfs_mounts(mnt, current->nsproxy->mnt_ns))
+ 		err = -EINVAL;
+ 	else
+ 		err = graft_tree(mnt, &mp);
+@@ -3776,9 +3804,12 @@ static inline bool may_use_mount(struct mount *mnt)
+ 
+ static int do_move_mount(const struct path *old_path,
+ 			 const struct path *new_path,
+-			 enum mnt_tree_flags_t flags)
++			 enum mnt_tree_flags_t flags,
++			 struct mnt_namespace *target_mnt_ns)
+ {
+ 	struct mount *old = real_mount(old_path->mnt);
++	struct user_namespace *src_user_ns = NULL;
++	struct mnt_namespace *dest_mnt_ns;
+ 	int err;
+ 	bool beneath = flags & MNT_TREE_BENEATH;
+ 
+@@ -3792,7 +3823,30 @@ static int do_move_mount(const struct path *old_path,
+ 	if (IS_ERR(mp.parent))
+ 		return PTR_ERR(mp.parent);
+ 
+-	if (check_mnt(old)) {
++	if (flags & MNT_TREE_MNTNS) {
++		u64 seq;
++
++		if (!anon_ns_root(old) || old->mnt_ns == mp.parent->mnt_ns ||
++		    mp.parent->mnt_ns != target_mnt_ns)
++			return -EINVAL;
++		seq = old->mnt_ns->seq_origin;
++		if (seq && seq != target_mnt_ns->ns.ns_id &&
++		    seq != current->nsproxy->mnt_ns->ns.ns_id)
++			return -EINVAL;
++		src_user_ns = old->mnt_ns->user_ns;
++		if (flags & MNT_TREE_MNTNS_INIT) {
++			if (mp.parent != target_mnt_ns->root)
++				return -EBUSY;
++		} else if (mp.mp->m_dentry == mp.parent->mnt.mnt_root) {
++			const struct mount *m = mp.parent;
++
++			while (m != target_mnt_ns->root && mnt_has_parent(m) &&
++			       m->mnt_mountpoint == m->mnt_parent->mnt.mnt_root)
++				m = m->mnt_parent;
++			if (m == target_mnt_ns->root)
++				return beneath ? -EINVAL : -EBUSY;
++		}
++	} else if (check_mnt(old)) {
+ 		/* if the source is in our namespace... */
+ 		/* ... it should be detachable from parent */
+ 		if (!mnt_has_parent(old) || IS_MNT_LOCKED(old))
+@@ -3840,12 +3894,14 @@ static int do_move_mount(const struct path *old_path,
+ 	 */
+ 	if (IS_MNT_SHARED(mp.parent) && tree_contains_unbindable(old))
+ 		return -EINVAL;
+-	if (!check_for_nsfs_mounts(old))
++	dest_mnt_ns = is_anon_ns(mp.parent->mnt_ns) ?
++		      current->nsproxy->mnt_ns : mp.parent->mnt_ns;
++	if (!check_for_nsfs_mounts(old, dest_mnt_ns))
+ 		return -ELOOP;
+ 	if (mount_is_ancestor(old, mp.parent))
+ 		return -ELOOP;
+ 
+-	return attach_recursive_mnt(old, &mp);
++	return attach_recursive_mnt(old, &mp, src_user_ns);
+ }
+ 
+ static int do_move_mount_old(const struct path *path, const char *old_name)
+@@ -3860,7 +3916,7 @@ static int do_move_mount_old(const struct path *path, const char *old_name)
+ 	if (err)
+ 		return err;
+ 
+-	return do_move_mount(&old_path, path, 0);
++	return do_move_mount(&old_path, path, 0, NULL);
+ }
+ 
+ /*
+@@ -4725,7 +4781,8 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
+ 
+ static inline int vfs_move_mount(const struct path *from_path,
+ 				 const struct path *to_path,
+-				 enum mnt_tree_flags_t mflags)
++				 enum mnt_tree_flags_t mflags,
++				 struct mnt_namespace *target_mnt_ns)
+ {
+ 	int ret;
+ 
+@@ -4736,7 +4793,123 @@ static inline int vfs_move_mount(const struct path *from_path,
+ 	if (mflags & MNT_TREE_PROPAGATION)
+ 		return do_set_group(from_path, to_path);
+ 
+-	return do_move_mount(from_path, to_path, mflags);
++	return do_move_mount(from_path, to_path, mflags, target_mnt_ns);
++}
++
++static int lookup_move_mount_from(int from_dfd,
++				  const char __user *from_pathname,
++				  unsigned int flags, struct path *from_path)
++{
++	unsigned int uflags = 0;
++	unsigned int lflags = 0;
++
++	if (flags & MOVE_MOUNT_F_EMPTY_PATH)
++		uflags = AT_EMPTY_PATH;
++
++	CLASS(filename_maybe_null, from_name)(from_pathname, uflags);
++	if (!from_name && from_dfd >= 0) {
++		CLASS(fd_raw, f_from)(from_dfd);
++		if (fd_empty(f_from))
++			return -EBADF;
++
++		*from_path = fd_file(f_from)->f_path;
++		path_get(from_path);
++		return 0;
 +	}
 +
-+	if (unpriv_idmap_permitted(ns, cred, cap_setid, ns_flags, new_map))
-+		return true;
-+
-+	/* Project IDs require no privilege, as in new_idmap_permitted(). */
-+	if (!cap_valid(cap_setid))
-+		return true;
-+
-+	return ns_capable(ns->parent, cap_setid);
++	if (flags & MOVE_MOUNT_F_SYMLINKS)
++		lflags |= LOOKUP_FOLLOW;
++	if (flags & MOVE_MOUNT_F_AUTOMOUNTS)
++		lflags |= LOOKUP_AUTOMOUNT;
++	return filename_lookup(from_dfd, from_name, lflags, from_path, NULL);
 +}
 +
-+static int prepare_caller_idmap(struct user_namespace *ns, int cap_setid,
-+				unsigned long ns_flags,
-+				struct uid_gid_map *new_map,
-+				struct uid_gid_map *parent_map)
++/**
++ * DOC: MOVE_MOUNT_T_MNTNS
++ *
++ * ``MOVE_MOUNT_T_MNTNS`` installs detached anonymous mount trees into a target
++ * mount namespace ``nsfs`` file descriptor supplied as ``to_dfd``:
++ *
++ * 1. ``to_pathname`` of ``"/"`` attaches the initial root mount onto the
++ *    ``nullfs`` root of an empty mount namespace at most once.
++ *
++ * 2. Relative ``to_pathname`` values resolve beneath the live root of the
++ *    target mount namespace.
++ *
++ * Capability is checked against ``CAP_SYS_ADMIN`` in the target mount
++ * namespace's owning user namespace, and source trees crossing user namespace
++ * boundaries are locked with ``MNT_LOCKED`` and locked mount flags.
++ */
++static int move_mount_mntns(int from_dfd, const char __user *from_pathname,
++			    int to_dfd, const char __user *to_pathname,
++			    unsigned int flags, enum mnt_tree_flags_t mflags)
 +{
-+	if (!caller_idmap_permitted(ns, cap_setid, ns_flags, new_map))
-+		return -EPERM;
-+
-+	return resolve_new_idmap(new_map, parent_map);
-+}
-+
-+static int parse_user_idmap_extents(__u64 uptr, __u32 nr_extents,
-+				    struct uid_gid_map *new_map)
-+{
-+	const struct userns_idmap_extent __user *uext = u64_to_user_ptr(uptr);
-+	unsigned int i;
++	struct path from_path __free(path_put) = {};
++	struct path to_path __free(path_put) = {};
++	struct mnt_namespace *target_mnt_ns;
++	unsigned int lflags;
++	struct ns_common *ns;
++	bool is_root;
 +	int ret;
 +
-+	if (!nr_extents || nr_extents > UID_GID_MAP_MAX_EXTENTS || !uptr)
++	CLASS(filename_maybe_null, to_name)(to_pathname, AT_EMPTY_PATH);
++	if (IS_ERR(to_name))
++		return PTR_ERR(to_name);
++	if (!to_name)
 +		return -EINVAL;
 +
-+	for (i = 0; i < nr_extents; i++) {
-+		struct userns_idmap_extent kext;
-+		struct uid_gid_extent extent;
++	CLASS(fd, f_mntns)(to_dfd);
++	if (fd_empty(f_mntns))
++		return -EBADF;
++	if (!proc_ns_file(fd_file(f_mntns)))
++		return -EINVAL;
 +
-+		if (copy_from_user(&kext, &uext[i], sizeof(kext)))
-+			return -EFAULT;
-+		if (kext.reserved)
++	ns = get_proc_ns(file_inode(fd_file(f_mntns)));
++	if (ns->ns_type != CLONE_NEWNS)
++		return -EINVAL;
++
++	target_mnt_ns = to_mnt_ns(ns);
++	if (is_anon_ns(target_mnt_ns))
++		return -EINVAL;
++	if (!ns_capable(target_mnt_ns->user_ns, CAP_SYS_ADMIN))
++		return -EPERM;
++
++	is_root = to_name->name[0] == '/' && to_name->name[1] == '\0';
++	if (is_root) {
++		if (flags & MOVE_MOUNT_BENEATH)
 +			return -EINVAL;
 +
-+		extent.first = kext.first;
-+		extent.lower_first = kext.lower_first;
-+		extent.count = kext.count;
++		to_path.mnt = mntget(&target_mnt_ns->root->mnt);
++		to_path.dentry = dget(target_mnt_ns->root->mnt.mnt_root);
++		mflags |= MNT_TREE_MNTNS_INIT;
++	} else {
++		struct path mntns_root __free(path_put) = {};
 +
-+		ret = validate_and_insert_extent(new_map, &extent);
-+		if (ret < 0)
++		if (to_name->name[0] == '/')
++			return -EINVAL;
++
++		ret = mnt_ns_get_root(target_mnt_ns, &mntns_root);
++		if (ret)
++			return ret;
++
++		lflags = LOOKUP_IN_ROOT;
++		if (flags & MOVE_MOUNT_T_SYMLINKS)
++			lflags |= LOOKUP_FOLLOW;
++		if (flags & MOVE_MOUNT_T_AUTOMOUNTS)
++			lflags |= LOOKUP_AUTOMOUNT;
++		ret = filename_lookup(AT_FDCWD, to_name, lflags, &to_path,
++				      &mntns_root);
++		if (ret)
 +			return ret;
 +	}
-+	return 0;
-+}
 +
-+/**
-+ * userns_set_idmap - Handle %NS_SET_IDMAP on a user namespace nsfs file
-+ * @filp: ``nsfs`` file referencing @ns
-+ * @ns: Target user namespace
-+ * @map: User pointer to &struct userns_idmap configuration
-+ * @size: Size of @map in bytes, encoded in the ioctl number
-+ *
-+ * Atomically configure UID, GID, and project ID mappings (and, when
-+ * @map->nr_gid_extents is non-zero, the %USERNS_SETGROUPS_ALLOWED policy) of
-+ * @ns. Requires ``CAP_SYS_ADMIN`` over @ns in the caller's or @filp opener's
-+ * credentials, with parent ID ranges authorized against the caller's
-+ * credentials.
-+ *
-+ * Return: 0 on success, negative error code on failure.
-+ */
-+long userns_set_idmap(struct file *filp, struct user_namespace *ns,
-+		      const struct userns_idmap __user *map, size_t size)
-+{
-+	struct uid_gid_map new_uid = {}, new_gid = {}, new_projid = {};
-+	struct userns_idmap req = {};
-+	unsigned long new_flags;
-+	unsigned int flags;
-+	bool file_ok;
-+	int ret;
-+
-+	BUILD_BUG_ON(sizeof(struct userns_idmap) != USERNS_IDMAP_SIZE_VER0);
-+
-+	ret = copy_struct_from_user(&req, sizeof(req), map, size);
++	ret = lookup_move_mount_from(from_dfd, from_pathname, flags,
++				     &from_path);
 +	if (ret)
 +		return ret;
-+	flags = req.flags;
-+	if (flags & ~USERNS_SETGROUPS_ALLOWED)
-+		return -EINVAL;
-+	if (!req.nr_uid_extents != !req.uid_extents ||
-+	    !req.nr_gid_extents != !req.gid_extents ||
-+	    !req.nr_projid_extents != !req.projid_extents)
-+		return -EINVAL;
-+	if (!req.nr_uid_extents && !req.nr_gid_extents &&
-+	    !req.nr_projid_extents)
-+		return -EINVAL;
-+	if ((flags & USERNS_SETGROUPS_ALLOWED) && !req.nr_gid_extents)
-+		return -EINVAL;
 +
-+	if (!ns->parent)
-+		return -EPERM;
-+	if (current_user_ns() != ns && current_user_ns() != ns->parent)
-+		return -EPERM;
-+
-+	file_ok = (filp->f_cred->user_ns == ns ||
-+		   filp->f_cred->user_ns == ns->parent) &&
-+		  file_ns_capable(filp, ns, CAP_SYS_ADMIN);
-+	if (!ns_capable(ns, CAP_SYS_ADMIN) && !file_ok)
-+		return -EPERM;
-+
-+	if (req.nr_uid_extents) {
-+		ret = parse_user_idmap_extents(req.uid_extents,
-+					       req.nr_uid_extents, &new_uid);
-+		if (ret < 0)
-+			goto out_free;
-+	}
-+	if (req.nr_gid_extents) {
-+		ret = parse_user_idmap_extents(req.gid_extents,
-+					       req.nr_gid_extents, &new_gid);
-+		if (ret < 0)
-+			goto out_free;
-+	}
-+	if (req.nr_projid_extents) {
-+		ret = parse_user_idmap_extents(req.projid_extents,
-+					       req.nr_projid_extents,
-+					       &new_projid);
-+		if (ret < 0)
-+			goto out_free;
++	return vfs_move_mount(&from_path, &to_path, mflags | MNT_TREE_MNTNS,
++			      target_mnt_ns);
+ }
+ 
+ /*
+@@ -4758,7 +4931,7 @@ SYSCALL_DEFINE5(move_mount,
+ 	enum mnt_tree_flags_t mflags = 0;
+ 	int ret = 0;
+ 
+-	if (!may_mount())
++	if (!(flags & MOVE_MOUNT_T_MNTNS) && !may_mount())
+ 		return -EPERM;
+ 
+ 	if (flags & ~MOVE_MOUNT__MASK)
+@@ -4771,6 +4944,13 @@ SYSCALL_DEFINE5(move_mount,
+ 	if (flags & MOVE_MOUNT_SET_GROUP)	mflags |= MNT_TREE_PROPAGATION;
+ 	if (flags & MOVE_MOUNT_BENEATH)		mflags |= MNT_TREE_BENEATH;
+ 
++	if (unlikely(flags & MOVE_MOUNT_T_MNTNS)) {
++		if (flags & (MOVE_MOUNT_T_EMPTY_PATH | MOVE_MOUNT_SET_GROUP))
++			return -EINVAL;
++		return move_mount_mntns(from_dfd, from_pathname,
++					to_dfd, to_pathname, flags, mflags);
 +	}
 +
-+	mutex_lock(&userns_state_mutex);
-+	new_flags = ns->flags;
-+	ret = -EPERM;
+ 	uflags = 0;
+ 	if (flags & MOVE_MOUNT_T_EMPTY_PATH)
+ 		uflags = AT_EMPTY_PATH;
+@@ -4794,29 +4974,12 @@ SYSCALL_DEFINE5(move_mount,
+ 			return ret;
+ 	}
+ 
+-	uflags = 0;
+-	if (flags & MOVE_MOUNT_F_EMPTY_PATH)
+-		uflags = AT_EMPTY_PATH;
+-
+-	CLASS(filename_maybe_null,from_name)(from_pathname, uflags);
+-	if (!from_name && from_dfd >= 0) {
+-		CLASS(fd_raw, f_from)(from_dfd);
+-		if (fd_empty(f_from))
+-			return -EBADF;
+-
+-		return vfs_move_mount(&fd_file(f_from)->f_path, &to_path, mflags);
+-	}
+-
+-	lflags = 0;
+-	if (flags & MOVE_MOUNT_F_SYMLINKS)
+-		lflags |= LOOKUP_FOLLOW;
+-	if (flags & MOVE_MOUNT_F_AUTOMOUNTS)
+-		lflags |= LOOKUP_AUTOMOUNT;
+-	ret = filename_lookup(from_dfd, from_name, lflags, &from_path, NULL);
++	ret = lookup_move_mount_from(from_dfd, from_pathname, flags,
++				     &from_path);
+ 	if (ret)
+ 		return ret;
+ 
+-	return vfs_move_mount(&from_path, &to_path, mflags);
++	return vfs_move_mount(&from_path, &to_path, mflags, NULL);
+ }
+ 
+ /*
+diff --git a/fs/pnode.c b/fs/pnode.c
+index 5f07fa14099b..967188f37df7 100644
+--- a/fs/pnode.c
++++ b/fs/pnode.c
+@@ -9,6 +9,7 @@
+ #include <linux/mount.h>
+ #include <linux/fs.h>
+ #include <linux/nsproxy.h>
++#include <linux/user_namespace.h>
+ #include <uapi/linux/mount.h>
+ #include "internal.h"
+ #include "pnode.h"
+@@ -271,6 +272,32 @@ static bool need_secondary(struct mount *m, struct mountpoint *dest_mp)
+ 	return true;
+ }
+ 
++/*
++ * A secondary in a user namespace without privilege over @src_user_ns must not
++ * reveal what non-expiring submounts of the source tree cover. Copies chain
++ * from earlier copies, so decide once for the whole propagation: a copy that
++ * silently dropped a submount for a privileged peer must not become the
++ * source for an unprivileged one.
++ */
++static bool need_lock_source(struct mount *dest_mnt, struct mountpoint *dest_mp,
++			     struct user_namespace *src_user_ns)
++{
++	struct mount *m, *n;
 +
-+	if (req.nr_uid_extents && ns->uid_map.nr_extents != 0)
-+		goto out_unlock;
-+	if (req.nr_gid_extents && ns->gid_map.nr_extents != 0)
-+		goto out_unlock;
-+	if (req.nr_projid_extents && ns->projid_map.nr_extents != 0)
-+		goto out_unlock;
++	if (!src_user_ns)
++		return false;
 +
-+	if (req.nr_gid_extents) {
-+		if ((flags & USERNS_SETGROUPS_ALLOWED) &&
-+		    !(new_flags & USERNS_SETGROUPS_ALLOWED))
-+			goto out_unlock;
-+		if (!(flags & USERNS_SETGROUPS_ALLOWED))
-+			new_flags &= ~USERNS_SETGROUPS_ALLOWED;
++	for (m = dest_mnt; m; m = next_group(m, dest_mnt)) {
++		n = m;
++		do {
++			if (n != dest_mnt && need_secondary(n, dest_mp) &&
++			    !in_userns(n->mnt_ns->user_ns, src_user_ns))
++				return true;
++		} while ((n = next_peer(n)) != m);
 +	}
-+
-+	if (req.nr_uid_extents) {
-+		ret = prepare_caller_idmap(ns, CAP_SETUID, new_flags, &new_uid,
-+					   &ns->parent->uid_map);
-+		if (ret < 0)
-+			goto out_unlock;
-+	}
-+	if (req.nr_gid_extents) {
-+		ret = prepare_caller_idmap(ns, CAP_SETGID, new_flags, &new_gid,
-+					   &ns->parent->gid_map);
-+		if (ret < 0)
-+			goto out_unlock;
-+	}
-+	if (req.nr_projid_extents) {
-+		ret = prepare_caller_idmap(ns, -1, new_flags, &new_projid,
-+					   &ns->parent->projid_map);
-+		if (ret < 0)
-+			goto out_unlock;
-+	}
-+
-+	if (new_flags != ns->flags)
-+		WRITE_ONCE(ns->flags, new_flags);
-+	if (req.nr_uid_extents)
-+		commit_new_idmap(&ns->uid_map, &new_uid);
-+	if (req.nr_gid_extents)
-+		commit_new_idmap(&ns->gid_map, &new_gid);
-+	if (req.nr_projid_extents)
-+		commit_new_idmap(&ns->projid_map, &new_projid);
-+
-+	mutex_unlock(&userns_state_mutex);
-+	return 0;
-+
-+out_unlock:
-+	mutex_unlock(&userns_state_mutex);
-+out_free:
-+	free_new_idmap(&new_uid);
-+	free_new_idmap(&new_gid);
-+	free_new_idmap(&new_projid);
-+	return ret;
++	return false;
 +}
 +
- ssize_t proc_uid_map_write(struct file *file, const char __user *buf,
- 			   size_t size, loff_t *ppos)
+ static struct mount *find_master(struct mount *m,
+ 				struct mount *last_copy,
+ 				struct mount *original)
+@@ -302,6 +329,7 @@ static struct mount *find_master(struct mount *m,
+  * @dest_mp:     destination mountpoint.
+  * @source_mnt:  source mount.
+  * @tree_list:   list of secondaries to be attached.
++ * @src_user_ns: owning user namespace of a foreign @source_mnt, or NULL.
+  *
+  * Create secondary copies for attaching a tree with root @source_mnt
+  * at mount @dest_mnt with mountpoint @dest_mp.  Link all new mounts
+@@ -309,10 +337,14 @@ static struct mount *find_master(struct mount *m,
+  * link their roots into @tree_list via ->mnt_hash.
+  */
+ int propagate_mnt(struct mount *dest_mnt, struct mountpoint *dest_mp,
+-		  struct mount *source_mnt, struct hlist_head *tree_list)
++		  struct mount *source_mnt, struct hlist_head *tree_list,
++		  struct user_namespace *src_user_ns)
  {
+ 	struct mount *m, *n, *copy, *this;
+-	int err = 0, type;
++	int err = 0, type, lock_flag;
++
++	lock_flag = need_lock_source(dest_mnt, dest_mp, src_user_ns) ?
++		    CL_LOCK_SOURCE : 0;
+ 
+ 	if (dest_mnt->mnt_master)
+ 		SET_MNT_MARK(dest_mnt->mnt_master);
+@@ -337,7 +369,8 @@ int propagate_mnt(struct mount *dest_mnt, struct mountpoint *dest_mp,
+ 				continue;
+ 			if (type & CL_SLAVE) // first in this peer group
+ 				copy = find_master(n, copy, source_mnt);
+-			this = copy_tree(copy, copy->mnt.mnt_root, type);
++			this = copy_tree(copy, copy->mnt.mnt_root,
++					 type | lock_flag);
+ 			if (IS_ERR(this)) {
+ 				err = PTR_ERR(this);
+ 				break;
+diff --git a/fs/pnode.h b/fs/pnode.h
+index b029db225f33..72be9cbfb998 100644
+--- a/fs/pnode.h
++++ b/fs/pnode.h
+@@ -26,6 +26,7 @@
+ #define CL_MAKE_SHARED 		0x08
+ #define CL_PRIVATE 		0x10
+ #define CL_COPY_MNT_NS_FILE	0x40
++#define CL_LOCK_SOURCE		0x80
+ 
+ /*
+  * EXCL[namespace_sem]
+@@ -44,7 +45,7 @@ static inline bool peers(const struct mount *m1, const struct mount *m2)
+ void change_mnt_propagation(struct mount *, int);
+ void bulk_make_private(struct list_head *);
+ int propagate_mnt(struct mount *, struct mountpoint *, struct mount *,
+-		struct hlist_head *);
++		struct hlist_head *, struct user_namespace *);
+ void propagate_umount(struct list_head *);
+ int propagate_mount_busy(struct mount *, int);
+ void propagate_mount_unlock(struct mount *);
+diff --git a/include/uapi/linux/mount.h b/include/uapi/linux/mount.h
+index ac865edac517..7d413418426a 100644
+--- a/include/uapi/linux/mount.h
++++ b/include/uapi/linux/mount.h
+@@ -75,9 +75,10 @@
+ #define MOVE_MOUNT_T_SYMLINKS		0x00000010 /* Follow symlinks on to path */
+ #define MOVE_MOUNT_T_AUTOMOUNTS		0x00000020 /* Follow automounts on to path */
+ #define MOVE_MOUNT_T_EMPTY_PATH		0x00000040 /* Empty to path permitted */
++#define MOVE_MOUNT_T_MNTNS		0x00000080 /* Resolve to_dfd as mntns fd */
+ #define MOVE_MOUNT_SET_GROUP		0x00000100 /* Set sharing group instead */
+ #define MOVE_MOUNT_BENEATH		0x00000200 /* Mount beneath top mount */
+-#define MOVE_MOUNT__MASK		0x00000377
++#define MOVE_MOUNT__MASK		0x000003f7
+ 
+ /*
+  * fsopen() flags.
 -- 
 2.47.3
 
