@@ -1,100 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796474439;
-	b=w71fMEnnSIvVbS8VXCnECi2STz1ywJNcrhCT4V/2tNhqBJPZndpROj/nz6veeecEzv/6
-	 3mjqlW0u/WEMADK4b2qqNxUCbRAaQZGYFiH7Vc0PW1jnxVfEH6ASBjVaXBAVUuFUs8/ii
-	 CaXVBpmeCByzdfcnbKltJ3nOZuMDTS64HJqI4sXfkTUYqKq73DflUEsBW4dyJ5e+HGnc+
-	 6lReW39Ojs2iiGLab07f50leROStwYWSkM7qpohzqCO+be4isHWV6iisiyThyF02p8SUW
-	 XMI4MBK5QKs/BNJc0fvHx2foaVqOWtgVTCVwGpdN1NIWPs++wACbE1cIYIRMvJAZeCw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796474439;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=joS3rJbKVW2P5s9oHHjLGcfNA6l/EPnktilSO2BY1ag=;
-	b=sI2EwrQ0RUiQ5b0dyiwfXFlZBXyIX2TpvVSCAoXvxq7aI8MH0p0CmxneqLiYd7AdzBx7
-	 C5tV40kAgY0hwpy/GPXC+7NF6xXRdxAQxPZ9Mqz1qeJ4vbNjawGdAtesMbzUP+uMlAqLM
-	 Hb5I4GhnERNKBXTV1TtT/rYRInj4TLj5DY7QDOpfi/SGczpbVwhd3d7bJa5mv7YlRJ3AS
-	 1WvBb2rlY2XU59KS6deqItTNTv8x4wxkgM7w/z9YcsIe+37//eU9U7R5qvGG2gSg2T+wE
-	 4xoYAWpxGYnowoFf3j5pbfQnLBzGfEpUR7JSslh/7m1aXIPkVFH+//rlS8fHb0xffVA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lxeW52Qb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796476284;
+	b=X3RUKpql8xNJbgQBsPRxHUIkg5TQ1bE/rFfVFbNUpfJDNfsz9gKAJ9/2s1IxN8Az1ANI
+	 0hwcoxKDt15s1GalyGQ2rUPwRWDAsm1nUGwXgA9NRCTnx6pHUKU2hdPPsLgtdFSPNfol2
+	 6Y16EjCi3RCIm1FN03mM5rY/P2hgCP21Gu3q89myHTvWab1ruoCyFonkkfw/ZjyatREUo
+	 l19vCTjXaMB/tAI41ORKYkE5RkithT9wCpAYRRcQl6c8ohwJnZpUVrVk6ycUYugSN9SG1
+	 yV/6mmmZPTlabwCBHsV+JKjrenSaLUAzeL+iCu2jdoqpU0TmO3/MwZdiFh8NjaHFf+w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796476284;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=nrOKAi54/rB0kWo/CSQ6sDGljXA3pjxbd3RlSonp8gI=;
+	b=DSW6FjNYi1wUQKh5SxCNcyasdIqMgkTB4YEu9kqfIm9g/Nm5yOAynFr58sn+tw16k+JD
+	 GgASjEcjdvJ3sm2kizR5IWZt+fCz6CivEl7u+f75beGuZCc2JRI7j4bc8Kms1YfJcxHAU
+	 DZcLwo+1fQK0DJizP/yI+My3OGegui3W6/1UYVLVWTuXf/khJAq7ZleCcp+iym7YSk2x5
+	 ot6dCCIHd4os7kIgjUecAKzB0pHLTMxZKEBkW1aMDkYChXC2SRoCaQ+hdmSClKNW/w5cW
+	 2uwGp8v2GPMfPF3wMkDSzYgKuOMlcc9OZfoDcFdj2Qx1bnAGhdObbe0lxdNoZkMqsoA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X/EDrun+";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2B52606A322
-	for <linux-fsdevel@vger.kernel.org>; Sat,  5 Dec 2026 12:40:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2B52606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 583A4606A332;
+	Sat,  5 Dec 2026 13:11:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lxeW52Qb
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6bc4867022dso1983033a12.1
-        for <linux-fsdevel@vger.kernel.org>; Sat, 05 Dec 2026 04:40:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796474437; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ghJe/3iFV+MYdmGIbixYpUjAajWbg3YUXf6rabp9kfZh11FOUEt3FkKwF9ZupJORT+
-         jJG0d3zGoFU2OjVqdO9W22UgYmdnD09IaHFNaXW0CC3sD7fzX4Nbbnaxv3EMIiR1rwaA
-         b9R0aK65UNgNcyfw6qm5cDTCtLMV7CKXSjnTLdaHK+MN2/hRfjTmET/PF5+D/frxjX0E
-         +D9R4XS1BT0bGtBAbTatlbsXRF2J6O0A9/8M4D0gtlEIBmsILzYpxvYktcBrREJqjHkJ
-         XsUG78r6OskA/VsXZDIjViQmx1ol89XvKAklS+gfg7RbME8m5S+aKKRdTngBa1+jWVZE
-         GnNw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=joS3rJbKVW2P5s9oHHjLGcfNA6l/EPnktilSO2BY1ag=;
-        fh=gVvW1xBK7Mr9rs6AMn1vYdSn6pCh5adL3drboXBUWeg=;
-        b=otyzO9Rprmyfcyw+QEzJjJKXwsWE6XOt7QQ4qCUDD2HxYThzbeEp4hh3NgBU083TzQ
-         xEsXBTpbMu/m2Uc81nOLDKLlN2iuH/SWgrOiILaInW3E6NHMjSgUbtSQ2aRSlJtOLOVt
-         F/yUVfc0O1E0zwVGluBD5oJ9U76PT5mCkb/aXsPjQKgwX0qaly5rrP1jWeuwAUbGB95w
-         huhe4rxrCZmOdSKqOYCLNJ1JIjJixDFp2snTN8SQ0KexvIeASMHjzyLdnYcAr6QC46RC
-         sL/vw2mCLmx6Z7qT1wIiU0I00j8sBBk/kw1Z4YSfZ7HkpKEuu1F5UC4fwgBVa925FwG6
-         dhgA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796474437; x=1797079237; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=joS3rJbKVW2P5s9oHHjLGcfNA6l/EPnktilSO2BY1ag=;
-        b=lxeW52QbudEBZCxWn20AWR5vdPqOOqrniL0Sk2AVBp5haBexToWblpQrl5cVL617Fo
-         GjpxeV5LHKCijkSnGMTCnYa2GwEPqdBsdp4zSM8Dir41myKlVwkJzWtWDU+fTWtl9X5s
-         cnGPJZ79R1JV9dv94DFh2gO9cSkLCeYGjWO31L9I5RfI/yE9N0TYgBbmihQYkJOA4Avi
-         CD/u8Y6gzIuRPopKJr5KzhxBFeeTZY3H0AkSafUbN8tcnYAKu1SnXz71pjesiTzpFebp
-         FLvu4ezcrroSGy+5rE8+m3U6R1F9J+0iSV4WGXgshl+0bU7ek0hvFSvjqXMQvSHwVHWY
-         1EDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796474437; x=1797079237;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=joS3rJbKVW2P5s9oHHjLGcfNA6l/EPnktilSO2BY1ag=;
-        b=Ew9Wluk/UbiYPDZIFwcFspoOWsiEs+XkhyPvNJgnSwjv6R/FwoEtU+vyW4y2mzuMKr
-         qFSii5o2N/MBf6ybzy/Se9WUrFP1NwH7cohjonBjrFeoGeKYq15k1Bg54YwZyx/yDoFX
-         BVq/xIOoU0YFkBdQGA6z7Iv85s9Useb/A8wO5T18VxinpsZrAB+8G/BcrIoAz1m3/zvP
-         wJHsAXzcWzLiUbqdCnQq6noiI+oPOL4CqLhLSlX4SY5vr36hezNRWNF6e6e/fJI7HDGP
-         kiifUylVDydWF4ZEbl+RzUTieAMhBdBHD+eHwkWIecQ8FdLds8nwnQraC1yzIhEkBTtI
-         Q/wQ==
-X-Forwarded-Encrypted: i=1; AL+hErHrtSrjtgvu8Szo5DKXXUgqjdc1wD/C8NJbB7rhx3zqHEs1GNPctzrW85FU+cBWUjksOle6Ovqx3Hfgj8VQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uEsAtXKUabn4ikrpxQ/L5q/ejfBYkK/WqdFxSSFaqRAVufy5Z6H
-	lrH//6iErz4xLVjSqH7C9yr5b0bGw8dFPypIhhGQygZjPDnqF8Lsq2fKO5c6H5E7NacbzdLKppc
-	5IwiWEM8J8ziaeOpSb7YRpUTqIwtTdEc=
-X-Gm-Gg: AZFdTZeu+i4yUEI5oRqMEEK0a1qlshBnPkAb5yD3AwOM3IvChYMEOcaz12FQqbEXYjn
-	ITay6c99Rs9eN6Se/gIuafC9A3faQ7eRIxwDSukqfZd2CtOWLBwOnUT8Y1F/Qy+otRLkcjxGEGj
-	4VineDzm4H0S556YR1ph4fbyvE8jQOytpaC9eXgPGyNi3OOtOCdWV1416aN4ondYkgxuj/6laRf
-	7MdblPfe9Egj2PCa+hBEZf3Rb+k/S+NP3j7uySsid4SMYDBRTSa3CKiuGjZuNn6Y9CDWVZ5NAQL
-	cYn2VNs8wrnATmNFojPGsuZL3iPzKOMwhLF43sol+qnRqq66XlK354+KDD1gSySfM1fNQMZ5xCA
-	X7Ki24GTy+76FM603+Riq6tmZySK1rE/kbCF9xctzMXjcV5R01lbVAi5LJZsrZp1JRMyfAA==
-X-Received: by 2002:a05:6402:c746:b0:6bc:2470:e2f3 with SMTP id
- 4fb4d7f45d1cf-6bcc1c0cdebmr2992368a12.31.1796474436771; Sat, 05 Dec 2026
- 04:40:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X/EDrun+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 835B71F00A10;
+	Sat,  5 Dec 2026 13:11:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796476284;
+	bh=nrOKAi54/rB0kWo/CSQ6sDGljXA3pjxbd3RlSonp8gI=;
+	h=Date:From:To:Cc:Subject;
+	b=X/EDrun+CziwW9w09NezeSdLSyHlypMpLEqwmqEyXn+KilrjaeISV67658bmsKQJ1
+	 6CrRU/58ybFuyScjk1Y1DR15KUalqLNdRUf7BmK0UaRCnGUbv2++yFjXS+zOSWWlAH
+	 9wtAIlQgG6GK7g2H3VL7+1ykxT4QCPknu1zuO0xeRSSFVOaQ9+H3/t9JMqBBw7uVd9
+	 6wMiN3w6H786CtwNTvEh+bFmscaDgw2unkZptLgK0Xw/dpSGFBwiOgpA8GCCX4Wrl/
+	 ll9dHeY+knO4U3yWfrzGIg2TQzwy2BYtH10O4ftlWHUwV3bttCPClsP/VDx59hdtBp
+	 oAGmbU6c+uV2Q==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 0F7DF780043;
+	Sat,  5 Dec 2026 08:11:23 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Sat, 05 Dec 2026 08:11:23 -0500
+X-ME-Sender: <xms:eg0Ua93UMgWPFhDSjUd-QyccTnQ7zyq91ySAP1taJ5T50s-3tnUqag>
+    <xme:eg0Ua-4DLp_FgwLu_MCfEsP3ldPOeU5vP358DW31ON2mZ8U8ESe3B4PBaO4jzirWl
+    QKWq0LukeT3P6KLb0fj73jzITpi08xufe6pIy4EwArHC-V3yUmjCCAW>
+X-ME-Proxy-Cause: dmFkZTEmtzdTuURZ9uancifEIsG68ynPikjm1tBrk390ubDJpqat8Yi6k2j42oiIjoyr/5
+    BqhpyZywoGQcpWZcnahhvx1SWIISxuuDywQIh0Ql9/N/LVMclQMQYmkuqaUC0L5ZCUepcS
+    54f2qH4Rh3vmvhPjMQR6626N766Cg0xLC9p9y8C+N9d5tlFFb9JGZnsvnImOyN0uA410e0
+    J6MOr9sQF6NRU1HP6GM5bipuknPl7DdbhKBZEe7uiNUynI99G3l3+RPQdz1a+SFVxqcqTe
+    yafz9eOpTdmn6sfd5w6geeBpdIf9qJlGz2D+ERxMPlThOy39OyWOHRO+MLoeKAbqDKiFNk
+    FDI0v0sAtLF/nL5IzbsQcGTWXorupzQjvolIya8SkirWj7jFmM+bw8fgja7oj6xvj8yYDv
+    Klz/OMFK0PJbIAqnr1ii7gZI5DvDQ9qhGipPd1m2oPHc3jQKQ5Bh9b8hyhckhRpRdJ6K6U
+    +BcH/va1uSrTQgGRJaQgYv4J4+7cAny7o2WTFKmTXp81c+s0Gq9ClACJFjU36ZNDenCFkR
+    kswHHab7hxmVVAO1Ete53krfEnrr4T2RU5iimMDx1rwsljZrNVBbSJDPmZr2BQzONEKNOk
+    QfHCRqQb/PCfFSJY617S15P68K2Fw3LI+FmzfF++6RKccPhn02/kRhYCuBkg
+X-ME-Proxy: <xmx:eg0UazCM7afeTSeMDLTmQjGI5-RdE5RLrQLgKcaWYywe-MnP_jqwhQ>
+    <xmx:eg0Ua6xRMWQB54jJ1tFVW9p5dgHZDXTFI4t018lAfHWIIY3f_nu-gA>
+    <xmx:eg0Uaz4JkLhtp_pb2jhcn-Z45RcN2jR6KNHU0KlK8OsZoa1L6m0p_Q>
+    <xmx:eg0Uazs1AhZCc1mtwzjTwX7g_JPO9C2yB1srxcsg6eYbB4ZffgdjVg>
+    <xmx:ew0Ua4t4T2k0wb8GkWYtGvBS0oaYBdyXICvb4eLr2VReT3yt0W3QBCdB>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 9855AF60088; Sat,  5 Dec 2026 08:11:22 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -104,113 +77,134 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205-b4-ovl-disconnected-revalidate-v2-1-29c6dbd484c6@gmail.com>
-In-Reply-To: <20261205-b4-ovl-disconnected-revalidate-v2-1-29c6dbd484c6@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Sat, 5 Dec 2026 13:40:24 +0100
-X-Gm-Features: Aa3M54pVNq_02UNnD7x1kXoytcRVPb7eD7gpRdoDvdsWwnKpYt_gXjG0L4xVTAA
-Message-ID: <CAOQ4uxgKFzFpNTCJFCfXmCa+TEw6_HNkDtM05LeX06HzSfG9kQ@mail.gmail.com>
-Subject: Re: [PATCH v2] ovl: do not revalidate disconnected real dentries
-To: imeoer@gmail.com, Christian Brauner <brauner@kernel.org>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, linux-unionfs@vger.kernel.org, 
-	fuse-devel@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: AuvvtD4j5FdZ
+Date: Sat, 05 Dec 2026 08:11:02 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org,
+ akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
+ kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+ hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+ eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+ martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev,
+ cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+ mason@kernel.org
+Message-Id: <20261204233428.14861-1-mason@kernel.org>
+Subject: [PATCH v2 0/8] fork, exit: fix use-after-frees on task pointers
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 5, 2026 at 12:14=E2=80=AFAM Song Yan via B4 Relay
-<devnull+imeoer.gmail.com@kernel.org> wrote:
->
-> From: Song Yan <imeoer@gmail.com>
->
-> When looking up a copied-up non-directory file with a lower origin
-> after dcache eviction (e.g. drop_caches=3D2), ovl_lookup() decodes
-> trusted.overlay.origin via exportfs_decode_fh() -> d_obtain_alias() and
-> stores the resulting disconnected dentry (d_parent =3D=3D d, d_name =3D=
-=3D "/")
-> in oe->lowerstack[0].dentry.
->
-> On the next cached lookup, ovl_revalidate_real() invokes
-> d->d_op->d_revalidate(dir, &n.name, d, flags) on that disconnected
-> dentry, passing d's own non-directory inode as dir and "/" as name.
-> VFS never calls ->d_revalidate() on IS_ROOT() dentries, and on a FUSE
-> lowerdir this fails persistently with -ESTALE: since v7.1 (commits
-> 2396356a945b and 5a6baf204610) the d_obtain_alias() dentry has epoch 0
-> while fc->epoch starts at 1, so fuse_dentry_revalidate() returns 0
-> immediately; on older kernels fuse_get_dentry() invalidates the entry
-> timeout and fuse_dentry_revalidate() sends FUSE_LOOKUP(file_ino, "/"),
-> which fails with -ENOTDIR.  Because ovl_revalidate_real() turns 0 into
-> -ESTALE without dropping the overlay dentry, subsequent accesses keep
-> failing until the overlay dentry is evicted.
->
-> Reproducer with a FUSE lowerdir (index=3Don ensures origin decoding is
-> enabled for FUSE's null s_uuid even when redirect_dir/xino are off):
->
->   mount -t overlay ovl \
->     -o lowerdir=3Dlower,upperdir=3Dupper,workdir=3Dwork,index=3Don merged
->   echo copied >> merged/f
->   sync && echo 2 > /proc/sys/vm/drop_caches
->   stat merged/f   # ok
->   cat merged/f    # ESTALE
->
-> Check IS_ROOT(d) before fetching the parent in ovl_revalidate_real()
-> and return 1, matching VFS behavior.  The upper dentry is still
-> revalidated as usual, and a root or disconnected lower origin dentry
-> has no parent-child name binding to revalidate.
->
-> Fixes: a9d019573e88 ("ovl: lookup non-dir copy-up-origin by file handle")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Song Yan <imeoer@gmail.com>
+Hi everyone,
 
-Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+This is v2 of the AI generated fixes for stale pointers in task_struct.
 
-Christian,
+The kernel only updates real_parent, parent and group_leader while a task is in
+the process tree.  BPF programs can find it before that, during the fork, and
+after that, once it's been released.  These pointers can lead to freed memory
+then.
 
-Would you mind picking this one through vfs.fixes?
+In v1, a released thread held a reference on its group leader, which I didn't
+love.  v2 takes no references.  Instead, a task outside of the process tree only
+points at tasks that can't go away: the forking task during the fork, and
+init_task or itself after release_task().
 
-Thanks,
-Amir.
+- Patch 1: taskstats has the same bug without BPF, as Alexei spotted.  It checks
+  pid_alive() now.
+- Patch 2: a prep patch for patch 3.
+- Patch 3: release_task() resets the pointers.
+- Patch 4: the same for tasks that are still being forked, and for idle tasks.
+- Patch 5: the BPF thread iterator doesn't start outside of the process tree.
+- Patch 6: amdkfd can use a freed group leader too, without any BPF.
+- Patches 7 and 8: an optional RFC for Oleg's idea to move group_leader into
+  signal_struct.  BPF programs then see the right leader of a released thread,
+  but have to read it from the new place.
 
-> ---
-> Changes in v2:
-> - Check IS_ROOT(d) before fetching the parent in ovl_revalidate_real()
->   as suggested by Amir Goldstein.
-> - Update Fixes tag to a9d019573e88 ("ovl: lookup non-dir copy-up-origin
->   by file handle").
-> - Update the FUSE epoch regression version from 6.16 to v7.1.
-> - Keep index=3Don in the reproducer (FUSE leaves sb->s_uuid null, so
->   ovl_lower_uuid_ok() disables origin decoding when
->   ovl_allow_offline_changes() is true).
-> - Link to v1: https://patch.msgid.link/20261204-b4-ovl-disconnected-reval=
-idate-v1-1-f9bf277d1a43@gmail.com
-> ---
->  fs/overlayfs/super.c | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
-> index e61aab199..94e1d00ce 100644
-> --- a/fs/overlayfs/super.c
-> +++ b/fs/overlayfs/super.c
-> @@ -95,6 +95,10 @@ static int ovl_revalidate_real(struct dentry *d, unsig=
-ned int flags, bool weak)
->                 struct inode *dir;
->                 struct name_snapshot n;
->
-> +               /* Like the VFS, do not revalidate a root or disconnected=
- dentry */
-> +               if (IS_ROOT(d))
-> +                       return 1;
-> +
->                 if (flags & LOOKUP_RCU) {
->                         parent =3D READ_ONCE(d->d_parent);
->                         dir =3D d_inode_rcu(parent);
->
-> ---
-> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
-> change-id: 20261204-b4-ovl-disconnected-revalidate-58343ebb61ce
->
-> Best regards,
-> --
-> Song Yan <imeoer@gmail.com>
->
->
+Patch 7/8 aren't required for my series but I had the bots look at Oleg's
+suggestion.
+
+The downside of patches 1-5 is that BPF programs see PID 0 as the parent of a
+released task.  Without patch 8, they also see a released thread as its own
+leader.
+
+AI generated tests reproduce the BPF bugs with KASAN on v7.4-rc5, and none of
+them shows up with patches 1-5.  Patch 6 isn't tested on hardware.
+
+Changes since v1:
+
+- Patches 1, 2 and 6-8: new.
+- Patch 3: no reference on the leader any more, because it leaked (sashiko,
+  bpf-ci).
+- Patch 4: pid_alive() now fails during a fork (Oleg), so patch 5 also catches
+  tasks that are still being forked (bpf-ci).  The pointers are reset after a
+  failed fork too (sashiko).  New changelog (Oleg).
+- Patches 3 and 4: no Fixes: lines, because BPF programs could hit these bugs
+  before the commits that v1 named.
+- The title doesn't blame BPF any more (Alexei).
+
+v1: https://lore.kernel.org/all/20261203200612.26376-1-mason@kernel.org/
+
+This is on top of v7.4-rc5.
+
+Chris Mason (8):
+  tsacct: don't dereference a stale group_leader
+  exec, cgroup, prlimit: prepare for group_leader resets
+  exit: reset a released task's parent and leader
+  fork: don't leave stale parent pointers in a new task
+  bpf: Don't start a thread walk at a released task
+  drm/amdkfd: fix crashes if a debugged process exits
+  signal: add task_group_leader()
+  signal: move group_leader into signal_struct
+
+ Documentation/bpf/kfuncs.rst                  |  2 +-
+ arch/x86/kernel/fpu/core.c                    |  4 +-
+ arch/x86/kernel/fpu/xstate.c                  |  6 +-
+ arch/x86/kernel/fpu/xstate.h                  |  4 +-
+ arch/x86/kernel/signal.c                      |  4 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c       |  2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c        |  2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c      |  6 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h         |  3 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c      | 33 ++++---
+ drivers/gpu/drm/panfrost/panfrost_gem.c       |  2 +-
+ drivers/gpu/drm/panthor/panthor_gem.c         |  2 +-
+ drivers/gpu/drm/panthor/panthor_sched.c       |  8 +-
+ drivers/gpu/drm/scheduler/sched_entity.c      |  9 +-
+ drivers/iommu/iommufd/ioas.c                  |  4 +-
+ drivers/iommu/iommufd/pages.c                 |  4 +-
+ drivers/vfio/vfio_iommu_type1.c               |  6 +-
+ fs/binfmt_elf.c                               |  2 +-
+ fs/binfmt_elf_fdpic.c                         |  2 +-
+ fs/exec.c                                     | 17 ++--
+ include/linux/cgroup.h                        |  2 +-
+ include/linux/pid.h                           |  1 +
+ include/linux/sched.h                         |  1 -
+ include/linux/sched/signal.h                  | 28 +++++-
+ include/linux/sched/task.h                    | 43 +++------
+ init/init_task.c                              |  3 +-
+ kernel/acct.c                                 |  2 +-
+ kernel/bpf/task_iter.c                        | 16 +++-
+ kernel/bpf/verifier.c                         |  5 +
+ kernel/cgroup/cgroup.c                        | 26 +++---
+ kernel/cgroup/cpuset.c                        |  4 +-
+ kernel/debug/kdb/kdb_main.c                   |  2 +-
+ kernel/exit.c                                 |  5 +-
+ kernel/fork.c                                 | 93 +++++++++++++------
+ kernel/signal.c                               |  6 +-
+ kernel/sys.c                                  | 22 ++---
+ kernel/tsacct.c                               |  6 +-
+ lib/is_single_threaded.c                      |  2 +-
+ rust/helpers/task.c                           |  7 ++
+ rust/kernel/task.rs                           |  9 +-
+ security/apparmor/resource.c                  |  2 +-
+ security/yama/yama_lsm.c                      | 10 +-
+ tools/bpf/bpftool/skeleton/pid_iter.bpf.c     | 25 ++++-
+ .../selftests/bpf/progs/rcu_read_lock.c       |  4 +-
+ .../selftests/bpf/progs/task_kfunc_success.c  |  4 +-
+ .../bpf/progs/test_core_reloc_kernel.c        | 47 +++++-----
+ .../test.d/dynevent/btf_typecast_accepted.tc  |  4 +-
+ 47 files changed, 301 insertions(+), 200 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
