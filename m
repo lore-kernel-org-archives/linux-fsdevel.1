@@ -1,85 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.171.160.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796455706;
-	b=cAaonXDKl7xJlOlm46tNZMREPhkotK8OW+g2NLeXHyVh5nb1G24NUCA6M0rpA5hxxad7
-	 N2f9cS5N+KrKuuVVPQntBDRKwtgDos8n6r+TWnq3HxVHPTlGuOct1eLAR06e+T4REVeDS
-	 GW+kWk4XW8gCPO0NudLfxRItHMa3z0U0WDzz+v9P/HGb8XZaXTbQC35ds4yzqRibxwvN6
-	 icq/ZnMSJxKG7xTObLg8KNOhxKuAE0ndXm3ewQ1c13LMZ8fowbxSVo0+Goj7T7d0CYWAt
-	 lRZH684FYmL+x4S2x6xdkpDCgemPx/1iREFohNpI72lW0drNvHdHVUQkFmDUdjdpBtw==
+	t=1796456602;
+	b=EVgJp5EM9mJCXX4+IEEzQ19WIHAZXHcRkn2e4L8reVAeOClW7A0VTHY+80NkalN2I+ze
+	 P3rEiEx8tmuwflSMR6uPjqNeHaNZUz1yXvoXc6C1pGti4a5i3SlpGZQbfhiWHC9xPv5WG
+	 dEBIpysVryss7z2mDmWgYVpRS34xlv7IODQlTnrZFX50x7aGFL+LTtqTxlRpRxqnOGXDP
+	 d0/qTXZ1xX6mnVt8qwb7k3ChxRoifA8bqxItHz9fJy6mUKyq0CEGr8cK1VQKYuv8Toz8I
+	 EhT8VIUx8IS4bYtNK1yeAPjywQ5wZp6qaP07bb/KouTdSAK3Ud2AvVFw49E4h1qBDsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796455706;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=Rv9UR0P8z32zY+yqKdlLqo//0A/qudm+PItoZ+UqQAc=;
-	b=vCrDHaReHRGabCXmqOaLeyhqJT/aqHw5wcRdNvWrEaAJO2pWkn9GYnlj7dsOjxaXGm0d
-	 mRti1VbqEAc/3s9GMdQWLOY5xHX2Ym6wtU1RsSH0bFwtdVA9wEICs5LMVNozJS8tZwdJ0
-	 fpicdLkO5cf0ShF2/PjvGS+xqtyOFnrXM3BVjL9/giihMENH/45oGPhvOWg+zupmKWU+e
-	 t0k89pJBlBj63PixqTPohw8gS1aYvy+8cHU8/zqU5X21uvincw4c0nnh6rcEObKe73jYU
-	 60GA35Z0L2aoZOhleaXjKHwS7mjHs6FWIaey0pt0oRo1J9SgSb+0UnO01sjdV9hYH1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796456602;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=ZzQ0FH1g/xGY4pt2y4Fh8uRMcJRbDCO/BRqbZoYzRC4=;
+	b=cOcnUi1BrEIQXhZobUp+UUEFCnfddYHufx+oNsfbj7QIxGR3UQYnCBpRkFwDv2qIJWud
+	 I+MEwBavlN5rO0B1L3pFQA3YrqdyAG3XBBlY3DFnLqgyB1K0JHy1JLJvDpXSXlyNn4M4B
+	 bs4M1NpOD19OJaDhveheI4UUZIOGiUzETYo+S1y1R7cum+A0im7kDipDHpiKZ2WbdOXTc
+	 y4o8xaC/CARtaLXZP88VNldpqqEo+I3IDV716rVsFdMbFLNpzgRljDS58rbk5Y6MkQI6Z
+	 6yXVgrMWPwJObCvDPEsb7VCgMuPM/XNenU5J/9JFdioxgQaz0wtQeDkvpmAbfzbbiWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NP+2WxEq;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=mail.parknet.co.jp;
+	spf=pass smtp.mailfrom=parknet.co.jp;
+	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=rsa-sha256 header.s=20250114 header.b="Z3rE+2/F";
+	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=ed25519-sha256 header.s=20250114-ed25519 header.b=FDQ8AZXK;
+	arc=none smtp.remote-ip=210.171.160.6
+Received: from mail.parknet.co.jp (mail.parknet.co.jp [210.171.160.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F00606A330
-	for <linux-fsdevel@vger.kernel.org>; Sat,  5 Dec 2026 07:28:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12F00606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83FDC606A680;
+	Sat,  5 Dec 2026 07:43:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83FDC606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.parknet.co.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=parknet.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NP+2WxEq
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f04f61282dso10609915ad.1
-        for <linux-fsdevel@vger.kernel.org>; Fri, 04 Dec 2026 23:28:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796455705; x=1797060505; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Rv9UR0P8z32zY+yqKdlLqo//0A/qudm+PItoZ+UqQAc=;
-        b=NP+2WxEqP01FOeSmymZjI9gYc87TNfdD35ZdMp+0+a7wSICQYnvXqhwuxFEHv03Pgh
-         w3A6AqURS+ZSMPrcaFujqZ7Qlfp4/8P+YMa+teaPzE08j5KH3zpJnhxfdBejWfAAhbjb
-         PKIiqtVfaAKYSM/Hlv8mKmNQnQFg7UjehjfTrVVMkcojOQKeDbeZ7/wc5TBSF8j05Iio
-         w/xjI+s9ftY8UB4t6P2EdzoesHaZHMuJz68jzW+gxDF8qMayIhRK2mKjOB8UVdUFOXKH
-         9CWq5OxHYFlfPglc4h34Okpz0McKgtuYq5tTiIaMUH04SU19mQedFHmP8i/H/XILzLFU
-         ZB0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796455705; x=1797060505;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Rv9UR0P8z32zY+yqKdlLqo//0A/qudm+PItoZ+UqQAc=;
-        b=cAFCv01hfAnQsWxzIpG7Vl1c9k2P2CNLwvcjdziFjJ3mjVLYDb4m/0WpsOuHkJxIff
-         S4lUJVY4HngEgnUcHU89IhTRs5to2oc9MFC/ZYpGtHv8dkpjiyLuTjELsz8Tsyrw4/NH
-         W+Jg6dmta/EjCryZv7/EmaT5aJYlujipLHvEo5cxrM7AddNCn1xeo3pGgWCg4Y4dvn1Z
-         f8yENU5jWk/UvfL0zw2jcXbPI60dxcKTD+EQXa9dNFTLU4LA2ZFiQRKAGO/HqaLlPxPR
-         ZKlign/kl0KZDh7Ycw95oySwHpj+xu6SK7TyXdF6it9S9eZDbOL/xW/yUJX2/SkRBq4X
-         mdEw==
-X-Forwarded-Encrypted: i=1; AL+hErFmyNud2l+67yDzoK6DuCsksJaKTVPz2Wr58HWn6iu85mi1eEQDwdSX7nY5fte1L9PObA/sFsWqjJZ6y2Th@vger.kernel.org
-X-Gm-Message-State: AB4q+uESduR4zKCTb0fJMkYPWOJweb60HDAzJrEJiJRamc/b4lcMz5Rj
-	kr8xkYfQ8jI8mBL54/M/bM2+xNGzCYSe1SeKJbX5uy14E+34MZkLdccF
-X-Gm-Gg: AZFdTZcpqCmvbrzHagjyvN+b+FhPjCAsDr0m2EMeBbysgQxwdgF/vI0lRRTaniWTs/Y
-	lIl/UfVWpTeX4Q0nlZuU4ACnOgFUbw1I1JwcRobHZn6Ajm/QW/lH9YLVlPn/TNOtxuBfn/CfmVk
-	KQTnCjdlvFplw8U6B7mQKaXJZJiqI8A0KvmUnoSC/sa8uBp/LVNR4D3TGvDHPjZp5qWU6Ey6NiE
-	ic6P3QusYJD5yKnknB+OJpFc+FbhT5phCrQmA2Gi7HGIDJVvByvIrqfmbFvh86LN+Eaczt2c0Os
-	rr8mOFi/O73dYx+HM3MAFAAYloOXXPDljbcQcuYwCfKRJW26EcVmspC9W5Q0LPvC+QIWKILnNqz
-	hSwZ7nSloHWDJMmyzKH371kv33cGZAeh5NIj4MKCzWDxtp1JP5tyWf/0GH+qor6XFwgB4WSGNgR
-	KxQGFHX2JZr4txrP8M2I0gPvGTFesghBUArXSO7noO0I17An3kSOaMYN9IpzHgV6X5NofzTgr2A
-	K3LaVOR4l2PI5Rjc2H9idgp/2vmNUr/BrgO+DKiFeRFQ3UQ98lFT3kcmfiZ5V3SApZoEdnfBqQJ
-	RyauzZtKS7laVypbVm0krT0TUqlDEbXlLhx5xkP6gvVVCFT++ZxKRf98RX0/x69QLnk2eFWC7r/
-	O4sa/sFvFyXgSMOt/i8XhWOGocDzKpv+TAQ==
-X-Received: by 2002:a17:903:3c65:b0:2eb:1bba:abbd with SMTP id d9443c01a7336-2f1ba24e67fmr39667705ad.60.1796455705204;
-        Fri, 04 Dec 2026 23:28:25 -0800 (PST)
-Received: from localhost ([153.61.198.251])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784da99sm24240345ad.11.2026.12.04.23.28.24
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 23:28:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=parknet.co.jp header.i=@parknet.co.jp header.a=rsa-sha256 header.s=20250114 header.b=Z3rE+2/F;
+	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=ed25519-sha256 header.s=20250114-ed25519 header.b=FDQ8AZXK
+Received: from ibmpc.myhome.or.jp (server.parknet.ne.jp [210.171.168.39])
+	by mail.parknet.co.jp (Postfix) with ESMTPSA id 1827920BD280;
+	Sat,  5 Dec 2026 16:43:20 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=parknet.co.jp;
+	s=20250114; t=1796456600;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ZzQ0FH1g/xGY4pt2y4Fh8uRMcJRbDCO/BRqbZoYzRC4=;
+	b=Z3rE+2/FI++yQScql2btKU+1Q45rWMu7lgc+fh6AHZozx4cea6rO9RVbg4fDqzHOYTjyUp
+	OuoA5BfNYbfmc98cGXfplbhppycsz2QHj3zmVLSBLqMUvXj6jfQeEvrn3dmxzpKCxw1MBM
+	JjQ82NAW8WzyW9zQ0wWW56tML+0lbsn+QIR+JwzJG1vPNLQFobe9bYzn9zwTZE1gCDNyqo
+	ZN+4ibM/J5xIy6XN4QxnPeh3yqYc08DKb2US6NaDxaoRWswfWSn3SpEZ1Vch3RnHlT6axp
+	QkMCWFLHikIcpkw+zPiKIbPJytEiq8zwYkt+nsWTs3vrPMbZ3SOou52qQkKp7g==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=parknet.co.jp;
+	s=20250114-ed25519; t=1796456600;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ZzQ0FH1g/xGY4pt2y4Fh8uRMcJRbDCO/BRqbZoYzRC4=;
+	b=FDQ8AZXKLA4O31iVlxJJS1mxDLyDR5zctvSEl5sjp8f5sBf+ney6rdhd/uAGaNXwYJnu4t
+	gAo1LI9VYOJjQXCw==
+Received: from devron.myhome.or.jp (devron.myhome.or.jp [192.168.0.3])
+	by ibmpc.myhome.or.jp (Postfix) with ESMTPS id 963BDE000AA;
+	Sat, 05 Dec 2026 16:43:19 +0900 (JST)
+Received: by devron.myhome.or.jp (Postfix, from userid 1000)
+	id 8917B2200167; Sat, 05 Dec 2026 16:43:19 +0900 (JST)
+From: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Christian Brauner <brauner@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH v2 1/6] fat: add fat_new_inode()
+In-Reply-To: <20261130-work-fat-tmpfile-v2-1-99af97d95683@kernel.org>
+References: <20261130-work-fat-tmpfile-v2-0-99af97d95683@kernel.org>
+	<20261130-work-fat-tmpfile-v2-1-99af97d95683@kernel.org>
+Date: Sat, 05 Dec 2026 16:43:19 +0900
+Message-ID: <87ecbw2mw8.fsf@mail.parknet.co.jp>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -88,28 +80,87 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 07:28:24 +0000
-Message-Id: <DNCMEDJNMXCD.WDPN1I2297KJ@gmail.com>
-Cc: <bpf@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <linux-mm@kvack.org>, "Lsf-pc" <lsf-pc-bounces@lists.linux-foundation.org>
-Subject: Re: [Lsf-pc] [LSF/MM/BPF TOPIC] Intake rules for tool-found bug
- reports
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Akash Kumar" <meakash7902@gmail.com>,
- <lsf-pc@lists.linux-foundation.org>
-X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
-References: <CAH7bVTvP_-zAk8EqFXmMV5yvgETeoknBL1PQHktLaxvws3yCOQ@mail.gmail.com>
-In-Reply-To: <CAH7bVTvP_-zAk8EqFXmMV5yvgETeoknBL1PQHktLaxvws3yCOQ@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain
 
-On Sat Dec 5, 2026 at 7:22 AM UTC, Akash Kumar wrote:
-> I ask for about 10 minutes of data, then discussion, in the BPF track
-> and joint with FS and MM, since syzbot reports go to those lists too. I
-> can post the script and tables to this thread.
+Christian Brauner <brauner@kernel.org> writes:
 
-If that's your way to get an invite to lsfmm then you got the opposite.
-You're banned.
-Don't send this slop anymore. pls.
+> Move allocating and filling in the inode out of fat_build_inode() into
+> fat_new_inode(). The O_TMPFILE support in the following patches needs
+> an inode built the same way but without attaching it.
+>
+> No functional changes.
+>
+> Suggested-by: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
+Acked-by: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+
+Thanks.
+
+> ---
+>  fs/fat/inode.c | 35 ++++++++++++++++++++++-------------
+>  1 file changed, 22 insertions(+), 13 deletions(-)
+>
+> diff --git a/fs/fat/inode.c b/fs/fat/inode.c
+> index 642e690632d83..25b9d8e3bb7de 100644
+> --- a/fs/fat/inode.c
+> +++ b/fs/fat/inode.c
+> @@ -582,6 +582,26 @@ int fat_fill_inode(struct inode *inode, struct msdos_dir_entry *de)
+>  	return 0;
+>  }
+>  
+> +/* Build an inode from @de without attaching or hashing it. */
+> +static struct inode *fat_new_inode(struct super_block *sb,
+> +				   struct msdos_dir_entry *de)
+> +{
+> +	struct inode *inode;
+> +	int err;
+> +
+> +	inode = new_inode(sb);
+> +	if (!inode)
+> +		return ERR_PTR(-ENOMEM);
+> +	inode->i_ino = iunique(sb, MSDOS_ROOT_INO);
+> +	inode_set_iversion(inode, 1);
+> +	err = fat_fill_inode(inode, de);
+> +	if (err) {
+> +		iput(inode);
+> +		return ERR_PTR(err);
+> +	}
+> +	return inode;
+> +}
+> +
+>  static inline void fat_lock_build_inode(struct msdos_sb_info *sbi)
+>  {
+>  	if (sbi->options.nfs == FAT_NFS_NOSTALE_RO)
+> @@ -598,25 +618,14 @@ struct inode *fat_build_inode(struct super_block *sb,
+>  			struct msdos_dir_entry *de, loff_t i_pos)
+>  {
+>  	struct inode *inode;
+> -	int err;
+>  
+>  	fat_lock_build_inode(MSDOS_SB(sb));
+>  	inode = fat_iget(sb, i_pos);
+>  	if (inode)
+>  		goto out;
+> -	inode = new_inode(sb);
+> -	if (!inode) {
+> -		inode = ERR_PTR(-ENOMEM);
+> -		goto out;
+> -	}
+> -	inode->i_ino = iunique(sb, MSDOS_ROOT_INO);
+> -	inode_set_iversion(inode, 1);
+> -	err = fat_fill_inode(inode, de);
+> -	if (err) {
+> -		iput(inode);
+> -		inode = ERR_PTR(err);
+> +	inode = fat_new_inode(sb, de);
+> +	if (IS_ERR(inode))
+>  		goto out;
+> -	}
+>  	fat_attach(inode, i_pos);
+>  	insert_inode_hash(inode);
+>  out:
+
+-- 
+OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
