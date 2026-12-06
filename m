@@ -1,54 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796536475;
-	b=OVzmlyD22A57E5fZ3/qO2z88/RyQ5ncCbY0nmLtrCvbUBs+prQ+HuLrdTyqYWI6XpWqf
-	 ToVIHmWniPGKXcfFDXj7k1/ZmhAtPGzeyocVfOYPilPI3iu08i3qFcC9mblokTKEX5zGF
-	 q/7XUF75mRAa+kFvLoZKQ9/IZV9AVbzme7AsnUs5r/5UCOVmoUmDiTYdD7aBfvGRnCyiz
-	 C6YhIsbyS519sEsZO2AA2yBGKgBg9bfrLXZLPT+eQbgmsouSo/jyL+1OfwuZwLwgE6DXJ
-	 o3vPDKnd9peg8mOk4XOaIYizrraG6NwgzjCl5uS+jTe001LMr1HKuPR+7WEy4b0XZdQ==
+	t=1796540269;
+	b=NOj9Ic7AmSazYBD83oHjXzr8SfhrJyhkQzhO/OBEJZVwyZZqRl08WSMDyOxuE8gKpZ4k
+	 y48PVK0guhBEe6uOoFgJzyr8nRLqN9NU21yceXxyh6WwGXSi0Rk/91eJfS7cI2OQja/jv
+	 rzeCPETVQJuD1jJbobdElibFXHT5K1y8eZO0oUMZunUqxeQje1ngNZl4AXzUnfk/YdL1/
+	 Rs56Dmo523YZYn4DTpDn+FBjU77wvRRhzjGDfV5UmIIjCeRQSZLBrITUPDgXMsR+P+blN
+	 OD5pArzTb6zoL8vPjnl8tumAsm2IfV6sb5WXmiWIG2kqAWAB8tNB4vE/M9J1q3rU0eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796536475;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uF2Y+khVSfyjYU86H8CVs8wBr/XzuveIqW76XXEUSpw=;
-	b=pqRVjOjw7Uv1aVIo0CO3nhiolORYdJhjVWtdgD0UoPg6EMjUfUdEP/FnT2C8wOh7bZlU
-	 BwQRrZSSURianfiS7tW24vc1+oGSYCeVHrXtytIDRkDh5Gdn7pV4PNzZ2mpoLeYJZoerO
-	 /HFVGqJ2XgcXt6omAifZfpV2//OhJMKdzbKKql3veMTpOH5W2nrKLxTZkkTNn5yRmc60n
-	 28z9a2HdlsUxZpkOgB+gta1VUjLpioAckAP/+nyduPp2piVhKiAMvyB/SIL+kkPzRaQIR
-	 Jbe3pKjDVQjsvNUMdglp1RG8Ks4NQ2cuN2pCwK3FEn8ijfhr3L/CJuLQyYiZ+Y6w6Iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796540269;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Assisted-by:
+	 Content-Transfer-Encoding:X-Envelope-From;
+	bh=5LULr3dAAPDC4zDq47kUcsB26bsv0fxF/bnXToQQhPw=;
+	b=TheXmwMnzcsBPgpn6gmRBUJsrPwG0RI5Ztq8AF9WgkQfrre4OFamOu7pbWcMNaOBdjQ3
+	 EK7HbSw97kuV3ZSuGmcUGxJCOu88dhiT9Pwb8pZ3uA48PcRDFDWdtTMTrqbT67TYWPKl3
+	 wpTWwdepgPhARZTAdMQs5tzCL5vJgEoQVoy9GWspQc+w5ccK+tkMSxjdR2HY4xuY/nueG
+	 u+xOM3q2jEh2ACU5Ic7YyjkyfMLtdV0Q1cCJ31Px3A7UX73CLAqeOhVdUFaJ0NGVkGcZr
+	 NCExfTrUeNcaBTdgFVXsZUFe2+yWyjOG3g/yjJ8INMKC9XzlmXwYHTaSW4qeMTnDWGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HICJMeZ5;
-	arc=none smtp.remote-ip=95.215.58.45
-Received: from mta1.migadu.com (out-45.mta1.migadu.com [95.215.58.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=tychen.cc;
+	spf=pass smtp.mailfrom=tychen.cc;
+	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b="cKQK1/Bp";
+	arc=none smtp.remote-ip=104.207.68.11
+Received: from out-93wp-a11.jellyfish.systems (out-93wp-a11.jellyfish.systems [104.207.68.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC236606A31F
-	for <linux-fsdevel@vger.kernel.org>; Sun,  6 Dec 2026 05:54:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC236606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A5E7606A33B
+	for <linux-fsdevel@vger.kernel.org>; Sun,  6 Dec 2026 06:57:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A5E7606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HICJMeZ5
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=6b3qEn1YMj4UxT2p3dCOtgac8jR3FeNzkgMLJTKgm24=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796536471; v=1; x=1797141271;
- b=HICJMeZ5cLbIBFX++ze8iFp0jGQ2xrNNsXLDL76moPxb3fBUu5lbezwJQ3JEvBRBlJDdVDGK
- 7e+ynN6Da3pilOOAx0IpGok3S4mwF6mUZHd3YYYHmDHkT3cw2v+KhsIA3cXATYrfEqqYTPd699a
- A4FN828oc8tEDPfFozqumwJk=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 67502aba75d346cc;
-	Sun, 06 Dec 2026 05:54:31 +0000
-X-Mizu-Trace-ID: 67502aba75d346cc
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f8c00b8a-0bb5-4e36-8288-33c8015523b2@linux.dev>
-Date: Sun, 6 Dec 2026 13:54:24 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=cKQK1/Bp
+Received: from fedora (ec2-52-197-241-54.ap-northeast-1.compute.amazonaws.com [52.197.241.54])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jhwz22CWgz2x9B;
+	Sun, 06 Dec 2026 06:57:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
+	s=spacemail; t=1796540257;
+	bh=5LULr3dAAPDC4zDq47kUcsB26bsv0fxF/bnXToQQhPw=;
+	h=From:To:Cc:Subject:Date:From;
+	b=cKQK1/Bp4kjYyUmRqPMvPcHeXaNJbr/A5bk4MvpPXrfyww0AXBlc247xHiYlUaNzJ
+	 gPvLnVnY6zSa77jUFRKaX4M7BEkAYsJZvm2P40M4Ki9HUp0BWPpANaYORz9U08ew0i
+	 oNhk2Ee9HqF3dRJiy3N7xcJTk2rP1PRhg0HRTviB0nfhNiCdqOU9wn2dZQH3NSCA/Y
+	 cggWhCbsAyedw9WqkCWD2nTB2N6upmNTxMqpf25OaxIM8baBFaWzoP1hxaUUecLbCh
+	 5O26Dq3W/dI7NK/mDnFjc5o7vNV0Po7hMgXyfdQXvN0bv17lVMnfm1BJ/pbLwHw7YI
+	 7Cz5Y5C/glxlA==
+From: Tianyi Chen <hi@tychen.cc>
+To: Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <cel@kernel.org>
+Cc: Tianyi Chen <hi@tychen.cc>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] filelock: trace the conflicting lock when a request is refused or deferred
+Date: Sun,  6 Dec 2026 15:57:27 +0900
+Message-ID: <20261206065727.16871-1-hi@tychen.cc>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -58,156 +76,151 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: cui.tao@linux.dev, Jan Kara <jack@suse.cz>,
- Seth Forshee <sforshee@kernel.org>, Alexander Viro
- <viro@zeniv.linux.org.uk>, Bradley Morgan <bradley.morgan@linux.dev>,
- linux-fsdevel@vger.kernel.org, containers@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] userns: skip id map lookup for init_user_ns
-To: Li Qiang <liqiang01@kylinos.cn>, Christian Brauner <brauner@kernel.org>,
- Alexander Mikhalitsyn <alex@amutable.com>
-References: <20261205095025.185272-1-liqiang01@kylinos.cn>
-From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <20261205095025.185272-1-liqiang01@kylinos.cn>
-Content-Type: text/plain; charset=UTF-8
+Assisted-by: LLM
 Content-Transfer-Encoding: 8bit
+X-Envelope-From: hi@tychen.cc
 
-Hello, Qiang,
+A SQLite writer retrying F_SETLK never joins the kernel wait queue.
+When a frozen process held the conflicting lock in my test, the writer
+got EAGAIN but /proc/locks showed no waiter. The new event identified
+the blocker on byte 120. A later F_GETLK can only describe a conflict
+at query time, not the one that caused the refusal.
 
-在 2026/12/5 17:49, Li Qiang 写道:
-> Converting a UID, GID or project ID in init_user_ns calls
-> map_id_down()/map_id_up(), executes smp_rmb(), and walks a single
-> immutable identity extent. Return the input directly in the six
-> make_k*() and from_k*() helpers when the namespace is init_user_ns,
-> avoiding the call overhead and barrier. For (u32)-1, this returns the
-> same value as a failed lookup.
-> 
-> An earlier equivalent version measured on a 256-CPU Hygon C86-4G
-> running a 6.6 kernel with user namespaces and return thunks enabled
-> gave:
-> 
->   Workload                     Baseline      Patched     Delta
->   getuid()                     141.8 ns     128.5 ns     -9.4%
->   getresuid()                  366.1 ns     326.6 ns    -10.8%
->   setfsuid(-1)                 167.1 ns     141.6 ns    -15.2%
->   fstat() on tmpfs             437.4 ns     413.0 ns     -5.6%
->   fstat(), 256 threads       447.3 Mop/s  485.3 Mop/s    +8.5%
->   fstat() in a child userns    437.6 ns     437.6 ns      0.0%
-> 
-I tested v2 on top of your base 007722b8211f (7.4.0-rc5), KVM guest
-on a Hygon host with rethunk active, gcc 12.3 build. Medians over
-3 boots x 3 rounds:
+Trace the request and conflicting lock together while fs/locks.c still
+holds the file-lock context lock. This also records blocking requests
+that are deferred and POSIX deadlock refusals; it does not change lock
+or freezer policy. For OFD and flock locks, blocker_pid is the recorded
+PID, not the identity of every task that can release the lock.
 
-  getuid()              100.2 -> 95.9 ns    (-4.3%)
-  getresuid()           265.5 -> 251.1 ns   (-5.4%)
-  setfsuid(-1)          108.2 -> 100.9 ns   (-6.8%)
-  fstat() on tmpfs      326.1 -> 319.2 ns   (-2.1%)
-  fstat(), 16 threads   +13.9%
-  fstat(), child userns unchanged
+This patch was developed with coding-assistant help.
 
-A getpid() control run in between stayed flat.
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
+Signed-off-by: Tianyi Chen <hi@tychen.cc>
+---
+No code changes since the RFC. Added Jeff Layton's Reviewed-by.
 
-FWIW these numbers are with gcc, which keeps the extent lookup
-out-of-line. clang inlines it into make_kuid()/from_kuid(), so
-there v2 only drops the single-extent loop (~1 ns per call,
-measured from a module) and the syscall numbers are within noise.
-Maybe mention the compiler in the commit message?
+Link: https://lore.kernel.org/linux-fsdevel/20261201163611.467129-1-hi@tychen.cc/
 
-Otherwise looks correct to me. (u32)-1 falls outside the identity
-extent so the early return matches the lookup failure value, and
-from_kuid_munged()/kuid_has_mapping() go through from_kuid()/
-make_kuid() anyway.
+Built and tested on mainline 19cc08c1a6a6 (v7.4-rc5) in one KVM boot
+(no dmesg warnings): no event on uncontended acquisition and release;
+the expected conflicts appeared for POSIX, OFD and flock refusals,
+deferred POSIX and flock requests, a POSIX deadlock, and the frozen
+SQLite writer case.
 
-Tested-by: Tao Cui <cuitao@kylinos.cn>
-Reviewed-by: Tao Cui <cuitao@kylinos.cn>
+ fs/locks.c                      | 16 +++++++---
+ include/trace/events/filelock.h | 55 +++++++++++++++++++++++++++++++++
+ 2 files changed, 66 insertions(+), 5 deletions(-)
 
-Thanks,
-Tao
-> Signed-off-by: Li Qiang <liqiang01@kylinos.cn>
-> ---
-> Changes in v2:
-> - Drop the two three-argument wrappers. Check for init_user_ns in each
->   conversion function so the fallback uses that ID type's map (Alex).
-> - Drop the long comment (Alex, Bradley) and clarify the (u32)-1 case
->   in the commit message.
-> - Identify the 6.6 kernel used for the v1 measurements.
-> 
-> v1: https://lore.kernel.org/r/20261204064759.49001-1-liqiang01@kylinos.cn
-> 
->  kernel/user_namespace.c | 24 ++++++++++++++++++------
->  1 file changed, 18 insertions(+), 6 deletions(-)
-> 
-> diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-> index cd748e1cbace..6bfd7a0d1ad2 100644
-> --- a/kernel/user_namespace.c
-> +++ b/kernel/user_namespace.c
-> @@ -422,7 +422,9 @@ u32 map_id_up(const struct uid_gid_map *map, u32 id)
->   */
->  kuid_t make_kuid(struct user_namespace *ns, uid_t uid)
->  {
-> -	/* Map the uid to a global kernel uid */
-> +	if (ns == &init_user_ns)
-> +		return KUIDT_INIT(uid);
-> +
->  	return KUIDT_INIT(map_id_down(&ns->uid_map, uid));
->  }
->  EXPORT_SYMBOL(make_kuid);
-> @@ -441,7 +443,9 @@ EXPORT_SYMBOL(make_kuid);
->   */
->  uid_t from_kuid(struct user_namespace *targ, kuid_t kuid)
->  {
-> -	/* Map the uid from a global kernel uid */
-> +	if (targ == &init_user_ns)
-> +		return __kuid_val(kuid);
-> +
->  	return map_id_up(&targ->uid_map, __kuid_val(kuid));
->  }
->  EXPORT_SYMBOL(from_kuid);
-> @@ -490,7 +494,9 @@ EXPORT_SYMBOL(from_kuid_munged);
->   */
->  kgid_t make_kgid(struct user_namespace *ns, gid_t gid)
->  {
-> -	/* Map the gid to a global kernel gid */
-> +	if (ns == &init_user_ns)
-> +		return KGIDT_INIT(gid);
-> +
->  	return KGIDT_INIT(map_id_down(&ns->gid_map, gid));
->  }
->  EXPORT_SYMBOL(make_kgid);
-> @@ -509,7 +515,9 @@ EXPORT_SYMBOL(make_kgid);
->   */
->  gid_t from_kgid(struct user_namespace *targ, kgid_t kgid)
->  {
-> -	/* Map the gid from a global kernel gid */
-> +	if (targ == &init_user_ns)
-> +		return __kgid_val(kgid);
-> +
->  	return map_id_up(&targ->gid_map, __kgid_val(kgid));
->  }
->  EXPORT_SYMBOL(from_kgid);
-> @@ -557,7 +565,9 @@ EXPORT_SYMBOL(from_kgid_munged);
->   */
->  kprojid_t make_kprojid(struct user_namespace *ns, projid_t projid)
->  {
-> -	/* Map the uid to a global kernel uid */
-> +	if (ns == &init_user_ns)
-> +		return KPROJIDT_INIT(projid);
-> +
->  	return KPROJIDT_INIT(map_id_down(&ns->projid_map, projid));
->  }
->  EXPORT_SYMBOL(make_kprojid);
-> @@ -576,7 +586,9 @@ EXPORT_SYMBOL(make_kprojid);
->   */
->  projid_t from_kprojid(struct user_namespace *targ, kprojid_t kprojid)
->  {
-> -	/* Map the uid from a global kernel uid */
-> +	if (targ == &init_user_ns)
-> +		return __kprojid_val(kprojid);
-> +
->  	return map_id_up(&targ->projid_map, __kprojid_val(kprojid));
->  }
->  EXPORT_SYMBOL(from_kprojid);
-> 
-> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+diff --git a/fs/locks.c b/fs/locks.c
+index 6e4ff7fce..5c3ab48c3 100644
+--- a/fs/locks.c
++++ b/fs/locks.c
+@@ -1178,10 +1178,12 @@ static int flock_lock_inode(struct inode *inode, struct file_lock *request)
+ 		if (!flock_locks_conflict(&request->c, &fl->c))
+ 			continue;
+ 		error = -EAGAIN;
+-		if (!(request->c.flc_flags & FL_SLEEP))
+-			goto out;
+-		error = FILE_LOCK_DEFERRED;
+-		locks_insert_block(&fl->c, &request->c, flock_locks_conflict);
++		if (request->c.flc_flags & FL_SLEEP) {
++			error = FILE_LOCK_DEFERRED;
++			locks_insert_block(&fl->c, &request->c,
++					   flock_locks_conflict);
++		}
++		trace_filelock_conflict(inode, request, fl, error);
+ 		goto out;
+ 	}
+ 	if (request->c.flc_flags & FL_ACCESS)
+@@ -1260,8 +1262,11 @@ static int posix_lock_inode(struct inode *inode, struct file_lock *request,
+ 			if (conflock)
+ 				locks_copy_conflock(conflock, fl);
+ 			error = -EAGAIN;
+-			if (!(request->c.flc_flags & FL_SLEEP))
++			if (!(request->c.flc_flags & FL_SLEEP)) {
++				trace_filelock_conflict(inode, request, fl,
++							error);
+ 				goto out;
++			}
+ 			/*
+ 			 * Deadlock detection and insertion into the blocked
+ 			 * locks list must be done while holding the same lock!
+@@ -1279,6 +1284,7 @@ static int posix_lock_inode(struct inode *inode, struct file_lock *request,
+ 						     posix_locks_conflict);
+ 			}
+ 			spin_unlock(&blocked_lock_lock);
++			trace_filelock_conflict(inode, request, fl, error);
+ 			goto out;
+ 		}
+ 	}
+diff --git a/include/trace/events/filelock.h b/include/trace/events/filelock.h
+index f11284be0..93a1f064b 100644
+--- a/include/trace/events/filelock.h
++++ b/include/trace/events/filelock.h
+@@ -120,6 +120,61 @@ DEFINE_EVENT(filelock_lock, flock_lock_inode,
+ 		TP_PROTO(struct inode *inode, struct file_lock *fl, int ret),
+ 		TP_ARGS(inode, fl, ret));
+ 
++TRACE_EVENT(filelock_conflict,
++	TP_PROTO(struct inode *inode, struct file_lock *req,
++		 struct file_lock *blocker, int ret),
++
++	TP_ARGS(inode, req, blocker, ret),
++
++	TP_STRUCT__entry(
++		__field(u64, i_ino)
++		__field(loff_t, req_start)
++		__field(loff_t, req_end)
++		__field(loff_t, blocker_start)
++		__field(loff_t, blocker_end)
++		__field(fl_owner_t, req_owner)
++		__field(fl_owner_t, blocker_owner)
++		__field(dev_t, s_dev)
++		__field(pid_t, req_pid)
++		__field(pid_t, blocker_pid)
++		__field(unsigned int, req_flags)
++		__field(unsigned int, blocker_flags)
++		__field(int, ret)
++		__field(unsigned char, req_type)
++		__field(unsigned char, blocker_type)
++	),
++
++	TP_fast_assign(
++		__entry->s_dev = inode->i_sb->s_dev;
++		__entry->i_ino = inode->i_ino;
++		__entry->req_owner = req->c.flc_owner;
++		__entry->req_pid = req->c.flc_pid;
++		__entry->req_flags = req->c.flc_flags;
++		__entry->req_type = req->c.flc_type;
++		__entry->req_start = req->fl_start;
++		__entry->req_end = req->fl_end;
++		__entry->blocker_owner = blocker->c.flc_owner;
++		__entry->blocker_pid = blocker->c.flc_pid;
++		__entry->blocker_flags = blocker->c.flc_flags;
++		__entry->blocker_type = blocker->c.flc_type;
++		__entry->blocker_start = blocker->fl_start;
++		__entry->blocker_end = blocker->fl_end;
++		__entry->ret = ret;
++	),
++
++	TP_printk("dev=0x%x:0x%x ino=0x%llx req_owner=%p req_pid=%d req_flags=%s req_type=%s req_start=%lld req_end=%lld blocker_owner=%p blocker_pid=%d blocker_flags=%s blocker_type=%s blocker_start=%lld blocker_end=%lld ret=%d",
++		MAJOR(__entry->s_dev), MINOR(__entry->s_dev), __entry->i_ino,
++		__entry->req_owner, __entry->req_pid,
++		show_fl_flags(__entry->req_flags),
++		show_fl_type(__entry->req_type),
++		__entry->req_start, __entry->req_end,
++		__entry->blocker_owner, __entry->blocker_pid,
++		show_fl_flags(__entry->blocker_flags),
++		show_fl_type(__entry->blocker_type),
++		__entry->blocker_start, __entry->blocker_end,
++		__entry->ret)
++);
++
+ #define show_lease_break_flags(val)					\
+ 	__print_flags(val, "|",						\
+ 		{ LEASE_BREAK_LEASE,		"LEASE" },		\
+
+base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+-- 
+2.56.1
 
