@@ -1,76 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796545055;
-	b=ePjQmyXRoafdT3Pq6t5oAwQrbIItq4IQsbFcGyFj10kZ7K3kEkgtx7feykDDoKQ+2mh/
-	 jXCKmAe/mT4XT19/RnB1IuqS09rTRGDRLGmD4swhtN1zNNCnqvho5U8eGIYAv/vET4Kt3
-	 6VwWTFWlpLrEXHi+Qx0roclD69EORMtM/VsBn6FbfFDnI8twUTB7yJLGqAnyLXi/c1j/Z
-	 2HElWleq1vAWZz7JP3Rf6KoE10Qxq68UqunXmyiH8MxGuhZ7JCvJtiDdNR16THuH3Fysv
-	 aNQIsKyA6YyYXTIEVruuBlBL6iITcAQzs+78XQ0nxNtyVGJynidrLZsyPnC73z5n1pg==
+	t=1796547320;
+	b=K1Vn/DWW2iF9McdemvnGO6p/bUnRNE8A6tVyGzt99MprgiTmNHpk5in7l1K6jhxTovnG
+	 LKmSZhQmSIn0WT5JJgpIfkjE7LtmQoNnY3r4hKS3m5qk/f4R+EqOLeozxvoKOxfcyEclg
+	 z9lwNooPI4dV9PC0M/08TYqZYOGsup9ehVyBuMjGFgyIaR4btcqMheyEGLWrB/Y5sDMyc
+	 c1exKA8KyPZPIcEydsreM+Qzls7hpuZRD9nuXk4N7UeM4D4n53P/p3duvY66p0ul0r+8t
+	 Ybjfsrb4o2Tjfd8rqS4w04NLntI8b9bFnZg1SYgXpgOlniPwOmV3MJfCl1YStMQCnYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796545055;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=l29W2PIJQtdEtHyvjacJczIuen4vuGC8VteT/orpxMg=;
-	b=nj6x1plJYiqrvp/dgZDZxyEseKOK/SyaiAY2TN3TQPgEDn3MpbElgxjZooAKCsrtmXQM
-	 2EMLGh7WapX6voCElqAPnfjtGb2rfpKniImvHy0IdIuEuyRgOEB3d1YzslRf52TnZjcJO
-	 XqDsCAyFqzKTS9obaB1DHuqk6NRikCNLs/gQhFz1M/V93/wkxqb0uJgqWOFSs1FkSt1v4
-	 41KcOqXdF7m58Le0xiYk2ZNL45AfS3GHSKRz2oD5oR5zBIv2aQpFGwqx45ZKDMuq9mQUe
-	 6UQprfnQ6UQNCwLFuLnRMsRRJMA1u2EEO6O3tYAlvM+1TxP4woQmnvYVxdBcymz+mxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796547320;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:X-Developer-Signature:X-Developer-Key:
+	 Content-Transfer-Encoding;
+	bh=LlaDtUEFP60DDaHT/vuH52YiOhx18bzfBQ0bohU6sHE=;
+	b=DM6gHZMf85d4FZ3LV8noIDhBiVyfkALue7EX9d1yOetotbCiReX3en54FawCAISaqcXt
+	 EeaFdjQrJzQkBD6vZxl5fYTPrBBJD68/ThdEZAyHCAITImJYi/gXRSVG084VkeYG+R9no
+	 kPGPeolGWWAfGbchu4gzmdxQexbZRskBiHH0FlF2enbaXXQ6bsPnS/A8JiFu8kphiS/WK
+	 tbbCBtecfZVkXtI2GS4L+ox50+0RsDJEwzZBQswePsNYGx/hVv3EvwqYPv5XuZzNDoXEi
+	 c6UNVQfW6oBy2Whl/NirKQZkihtgwJSd1PlBbxDpyrLrhAB+BjQGK0WNFhTAAPXacOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Uf8ZsXcD;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lUgh0BTA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE90606A321
-	for <linux-fsdevel@vger.kernel.org>; Sun,  6 Dec 2026 08:17:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDE90606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27EC0606A33F;
+	Sun,  6 Dec 2026 08:55:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Uf8ZsXcD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796545054;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=l29W2PIJQtdEtHyvjacJczIuen4vuGC8VteT/orpxMg=;
-	b=Uf8ZsXcD5OFV/6IT+zrh4niVX2FNPzVvwsxArbTyyw3C/h9IT3YyjRUAetk6rI7kldbwfo
-	RFds8zfiZMZ89kjWj8Upb1InFBR3NJPrmIkvDjD6xX8pa145tFydsZRWdD3j4nfBW1jdC1
-	SHB34zx1hakMiJv2nffZtUeM2cl1LjA=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-640-yV0XnA-QOcue_HlK6dXqGw-1; Sun,
- 6 Dec 2026 08:17:31 +0000
-X-MC-Unique: yV0XnA-QOcue_HlK6dXqGw-1
-X-Mimecast-MFC-AGG-ID: yV0XnA-QOcue_HlK6dXqGw_1796545050
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B84871956064;
-	Sun,  6 Dec 2026 08:17:30 +0000 (UTC)
-Received: from snishika-thinkpadp16vgen1.tokyo.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 871C91801A78;
-	Sun,  6 Dec 2026 08:17:28 +0000 (UTC)
-From: Seiji Nishikawa <snishika@redhat.com>
-To: Jan Kara <jack@suse.cz>
-Cc: Amir Goldstein <amir73il@gmail.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lUgh0BTA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C0B51F00A07;
+	Sun,  6 Dec 2026 08:55:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796547319;
+	bh=LlaDtUEFP60DDaHT/vuH52YiOhx18bzfBQ0bohU6sHE=;
+	h=From:To:Cc:Subject:Date;
+	b=lUgh0BTARhNQTHKru+NliKzNxyAKONRcOZde8PrG0+rMlkkJ2RxnXSg6Y50XDQ74z
+	 S7yhj9EUrlHnIm+Sq3U+7pWkUghUzang0BIbKmPoC56yF/o3+b74bv4/BOSAEIJ0f0
+	 PU7TPXa0af7C9OZOXfyDlRLcPs0yKh2XX5njtLtUzkHE/QjRNiJpTk8DV3aJUm8D1V
+	 PQHMF/sXibKgmXEsuBGAsrP2JXm7p++9BVIETV0pBxBTJAvdMvVtKTj5qti7Wh13yp
+	 mcZviLNFssKwUk3agXBCA7NyvlFMFspIrF3BgyTV+E2D4uzSPv74xUYp9c6TqgE194
+	 XV5zX2oOmq6hQ==
+From: Christian Brauner <brauner@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Christian Brauner <brauner@kernel.org>,
 	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Seiji Nishikawa <snishika@redhat.com>
-Subject: [PATCH v2 3/3] fsnotify: annotate lockless accesses to mark masks and flags
-Date: Sun,  6 Dec 2026 17:15:58 +0900
-Message-ID: <20261206081558.1952451-3-snishika@redhat.com>
-In-Reply-To: <20261206080650.1945355-1-snishika@redhat.com>
-References: <20261206080650.1945355-1-snishika@redhat.com>
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL for v7.4] vfs fixes
+Date: Sun,  6 Dec 2026 09:55:08 +0100
+Message-ID: <20261202-vfs-7.4-rc6.fixes-5f0db9782d69@brauner>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -80,427 +58,239 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10091; i=brauner@kernel.org; h=from:subject:message-id; bh=9URIf8A/EAiLcNiGvHQQG1Uwl4ZlnZupkhGeHb/NkyE=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFSLvSkvk0idFGly23j5Gu4Fm2taJEvkODmkGZ KUsiBYs7COJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxUi7wAKCRCOsFbVPuyx LYhzD/9d4jY14b20KqJ3gWZsYhlVxb9VT/u8fSf4zZduSo71cPyoxh7BMAIHgTeNsK6tO7adChW aCid7gSVlP4Vq+yhBBvKEd4Lnrtr9PGcNOsZ4ffvk8iO719Gh8ficM+SFgkeEiBsZMxAFvQXDTg cvGCfeWN5yUTH/bdKzs/v4U+2QMOKsJ491DHuwDMwYx0IK+pdM3X+NlIBLXZ9PbkOp7rHZ5gV/k 1H/B7nbOEAnH0ONfRA5NZX1oHcf1KMtWaTL2za8F3oHRrXX6gULy5Fuu1bCHW46YDpIiDFADZLk 5RtNRz50ozK0Ki8TVB+Z7zWOg/MlEEpw+cke5fEgnFzYtWALg8Usxf3Ta9FKBMeWzNvdK4I9fIM J7eaqa+ttIS6PTB9ZH3LZXj/Fzasz8rtkrs3lXPKm3RU8SjdSPvtguvn2D2nZmwt5VR7WvvfqtU Dhmint/nFsQFUduXjkSiZtj9X5kfTazeGP+kzvRxIT4Hh8iLYKfnWQk4Q/5n+GmuoWy0yPVLGgW muxzmGN03oS3/AJefh2vIyBu6/nPqBe4hBjApngI2gctVf+qxVTzdF0O2Nu9lAOGXuIfxaecCsI ygRfux3w98dIdEtsre8UnRIlRtj/eRdfhtksmvRdhKcgsWFLJPEeJNQKGZPIjuV/LZM0qn4Sk7G JTmURsBIJ
+ CF2KJw==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-mark->mask, mark->flags and mark->ignore_mask are written under
-mark->lock, but they are also read without it. Add READ_ONCE() to these
-reads and WRITE_ONCE() to the writes.
+Hey Linus,
 
-Also write the mask once in fsnotify_modify_mark_mask(), and read a
-field once into a local variable where a function reads it more than
-once without mark->lock.
+/* Summary */
 
-Signed-off-by: Seiji Nishikawa <snishika@redhat.com>
----
- fs/notify/dnotify/dnotify.c        |  2 +-
- fs/notify/fanotify/fanotify.c      | 12 +++++++----
- fs/notify/fanotify/fanotify.h      |  7 ++++---
- fs/notify/fanotify/fanotify_user.c | 32 +++++++++++++++++++-----------
- fs/notify/fdinfo.c                 | 10 ++++++----
- fs/notify/inotify/inotify.h        |  7 ++++---
- fs/notify/mark.c                   | 32 +++++++++++++++++-------------
- include/linux/fsnotify_backend.h   | 13 ++++++------
- 8 files changed, 68 insertions(+), 47 deletions(-)
+This contains fixes for the current development cycle.
 
-diff --git a/fs/notify/dnotify/dnotify.c b/fs/notify/dnotify/dnotify.c
-index 9fb73bafd..073cc7537 100644
---- a/fs/notify/dnotify/dnotify.c
-+++ b/fs/notify/dnotify/dnotify.c
-@@ -73,7 +73,7 @@ static void dnotify_recalc_inode_mask(struct fsnotify_mark *fsn_mark)
- 		new_mask |= (dn->dn_mask & ~FS_DN_MULTISHOT);
- 	if (fsn_mark->mask == new_mask)
- 		return;
--	fsn_mark->mask = new_mask;
-+	WRITE_ONCE(fsn_mark->mask, new_mask);
- 
- 	fsnotify_recalc_mask(fsn_mark->connector);
- }
-diff --git a/fs/notify/fanotify/fanotify.c b/fs/notify/fanotify/fanotify.c
-index 71b3a2361..5cff9423a 100644
---- a/fs/notify/fanotify/fanotify.c
-+++ b/fs/notify/fanotify/fanotify.c
-@@ -307,6 +307,7 @@ static u32 fanotify_group_event_mask(struct fsnotify_group *group,
- 	unsigned int fid_mode = FAN_GROUP_FLAG(group, FANOTIFY_FID_BITS);
- 	struct fsnotify_mark *mark;
- 	bool ondir = event_mask & FAN_ONDIR;
-+	__u32 mark_mask;
- 	int type;
- 
- 	pr_debug("%s: report_mask=%x mask=%x data=%p data_type=%d\n",
-@@ -338,10 +339,11 @@ static u32 fanotify_group_event_mask(struct fsnotify_group *group,
- 		/*
- 		 * Send the event depending on event flags in mark mask.
- 		 */
--		if (!fsnotify_mask_applicable(mark->mask, ondir, type))
-+		mark_mask = READ_ONCE(mark->mask);
-+		if (!fsnotify_mask_applicable(mark_mask, ondir, type))
- 			continue;
- 
--		marks_mask |= mark->mask;
-+		marks_mask |= mark_mask;
- 
- 		/* Record the mark types of this group that matched the event */
- 		*match_mask |= 1U << type;
-@@ -894,10 +896,12 @@ static __kernel_fsid_t fanotify_get_fsid(struct fsnotify_iter_info *iter_info)
- 	__kernel_fsid_t fsid = {};
- 
- 	fsnotify_foreach_iter_mark_type(iter_info, mark, type) {
--		if (!(mark->flags & FSNOTIFY_MARK_FLAG_HAS_FSID))
-+		unsigned int flags = READ_ONCE(mark->flags);
-+
-+		if (!(flags & FSNOTIFY_MARK_FLAG_HAS_FSID))
- 			continue;
- 		fsid = FANOTIFY_MARK(mark)->fsid;
--		if (!(mark->flags & FSNOTIFY_MARK_FLAG_WEAK_FSID) &&
-+		if (!(flags & FSNOTIFY_MARK_FLAG_WEAK_FSID) &&
- 		    WARN_ON_ONCE(!fsid.val[0] && !fsid.val[1]))
- 			continue;
- 		return fsid;
-diff --git a/fs/notify/fanotify/fanotify.h b/fs/notify/fanotify/fanotify.h
-index 87ba78857..ad1764070 100644
---- a/fs/notify/fanotify/fanotify.h
-+++ b/fs/notify/fanotify/fanotify.h
-@@ -542,13 +542,14 @@ static inline bool fanotify_fsid_equal(__kernel_fsid_t *fsid1,
- 
- static inline unsigned int fanotify_mark_user_flags(struct fsnotify_mark *mark)
- {
-+	unsigned int flags = READ_ONCE(mark->flags);
- 	unsigned int mflags = 0;
- 
--	if (mark->flags & FSNOTIFY_MARK_FLAG_IGNORED_SURV_MODIFY)
-+	if (flags & FSNOTIFY_MARK_FLAG_IGNORED_SURV_MODIFY)
- 		mflags |= FAN_MARK_IGNORED_SURV_MODIFY;
--	if (mark->flags & FSNOTIFY_MARK_FLAG_NO_IREF)
-+	if (flags & FSNOTIFY_MARK_FLAG_NO_IREF)
- 		mflags |= FAN_MARK_EVICTABLE;
--	if (mark->flags & FSNOTIFY_MARK_FLAG_HAS_IGNORE_FLAGS)
-+	if (flags & FSNOTIFY_MARK_FLAG_HAS_IGNORE_FLAGS)
- 		mflags |= FAN_MARK_IGNORE;
- 
- 	return mflags;
-diff --git a/fs/notify/fanotify/fanotify_user.c b/fs/notify/fanotify/fanotify_user.c
-index 63c9759fc..172761890 100644
---- a/fs/notify/fanotify/fanotify_user.c
-+++ b/fs/notify/fanotify/fanotify_user.c
-@@ -1229,9 +1229,10 @@ static __u32 fanotify_mark_remove_from_mask(struct fsnotify_mark *fsn_mark,
- 	spin_lock(&fsn_mark->lock);
- 	oldmask = fsnotify_calc_mask(fsn_mark);
- 	if (!(flags & FANOTIFY_MARK_IGNORE_BITS)) {
--		fsn_mark->mask &= ~mask;
-+		WRITE_ONCE(fsn_mark->mask, fsn_mark->mask & ~mask);
- 	} else {
--		fsn_mark->ignore_mask &= ~mask;
-+		WRITE_ONCE(fsn_mark->ignore_mask,
-+			   fsn_mark->ignore_mask & ~mask);
- 	}
- 	newmask = fsnotify_calc_mask(fsn_mark);
- 	/*
-@@ -1290,7 +1291,8 @@ static bool fanotify_mark_update_flags(struct fsnotify_mark *fsn_mark,
- 	 * will result in EEXIST error.
- 	 */
- 	if (ignore == FAN_MARK_IGNORE)
--		fsn_mark->flags |= FSNOTIFY_MARK_FLAG_HAS_IGNORE_FLAGS;
-+		WRITE_ONCE(fsn_mark->flags, fsn_mark->flags |
-+			   FSNOTIFY_MARK_FLAG_HAS_IGNORE_FLAGS);
- 
- 	/*
- 	 * Setting FAN_MARK_IGNORED_SURV_MODIFY for the first time may lead to
-@@ -1299,7 +1301,8 @@ static bool fanotify_mark_update_flags(struct fsnotify_mark *fsn_mark,
- 	 */
- 	if (ignore && (fan_flags & FAN_MARK_IGNORED_SURV_MODIFY) &&
- 	    !(fsn_mark->flags & FSNOTIFY_MARK_FLAG_IGNORED_SURV_MODIFY)) {
--		fsn_mark->flags |= FSNOTIFY_MARK_FLAG_IGNORED_SURV_MODIFY;
-+		WRITE_ONCE(fsn_mark->flags, fsn_mark->flags |
-+			   FSNOTIFY_MARK_FLAG_IGNORED_SURV_MODIFY);
- 		if (!(fsn_mark->mask & FS_MODIFY))
- 			recalc = true;
- 	}
-@@ -1313,7 +1316,8 @@ static bool fanotify_mark_update_flags(struct fsnotify_mark *fsn_mark,
- 	 * When removed, fsnotify_recalc_mask() will take the inode ref.
- 	 */
- 	WARN_ON_ONCE(!want_iref);
--	fsn_mark->flags &= ~FSNOTIFY_MARK_FLAG_NO_IREF;
-+	WRITE_ONCE(fsn_mark->flags,
-+		   fsn_mark->flags & ~FSNOTIFY_MARK_FLAG_NO_IREF);
- 
- 	return true;
- }
-@@ -1327,10 +1331,11 @@ static bool fanotify_mark_add_to_mask(struct fsnotify_mark *fsn_mark,
- 	spin_lock(&fsn_mark->lock);
- 	if (!(fan_flags & FANOTIFY_MARK_IGNORE_BITS)) {
- 		old_mask = fsn_mark->mask;
--		fsn_mark->mask |= mask;
-+		WRITE_ONCE(fsn_mark->mask, old_mask | mask);
- 		recalc = old_mask != fsn_mark->mask;
- 	} else {
--		fsn_mark->ignore_mask |= mask;
-+		WRITE_ONCE(fsn_mark->ignore_mask,
-+			   fsn_mark->ignore_mask | mask);
- 		recalc = true;
- 	}
- 
-@@ -1378,7 +1383,8 @@ static int fanotify_set_mark_fsid(struct fsnotify_group *group,
- 		return 0;
- 
- 	/* Do not allow mixing of marks with weak and strong fsid */
--	if ((mark->flags ^ old->flags) & FSNOTIFY_MARK_FLAG_WEAK_FSID)
-+	if ((mark->flags ^ READ_ONCE(old->flags)) &
-+	    FSNOTIFY_MARK_FLAG_WEAK_FSID)
- 		return -EXDEV;
- 
- 	/* Allow mixing of marks with strong fsid from different fs */
-@@ -1465,18 +1471,20 @@ static int fanotify_group_init_error_pool(struct fsnotify_group *group)
- static int fanotify_may_update_existing_mark(struct fsnotify_mark *fsn_mark,
- 					     __u32 mask, unsigned int fan_flags)
- {
-+	unsigned int flags = READ_ONCE(fsn_mark->flags);
-+
- 	/*
- 	 * Non evictable mark cannot be downgraded to evictable mark.
- 	 */
- 	if (fan_flags & FAN_MARK_EVICTABLE &&
--	    !(fsn_mark->flags & FSNOTIFY_MARK_FLAG_NO_IREF))
-+	    !(flags & FSNOTIFY_MARK_FLAG_NO_IREF))
- 		return -EEXIST;
- 
- 	/*
- 	 * New ignore mask semantics cannot be downgraded to old semantics.
- 	 */
- 	if (fan_flags & FAN_MARK_IGNORED_MASK &&
--	    fsn_mark->flags & FSNOTIFY_MARK_FLAG_HAS_IGNORE_FLAGS)
-+	    flags & FSNOTIFY_MARK_FLAG_HAS_IGNORE_FLAGS)
- 		return -EEXIST;
- 
- 	/*
-@@ -1487,11 +1495,11 @@ static int fanotify_may_update_existing_mark(struct fsnotify_mark *fsn_mark,
- 	 */
- 	if (fan_flags & FAN_MARK_IGNORE &&
- 	    !(fan_flags & FAN_MARK_IGNORED_SURV_MODIFY) &&
--	    fsn_mark->flags & FSNOTIFY_MARK_FLAG_IGNORED_SURV_MODIFY)
-+	    flags & FSNOTIFY_MARK_FLAG_IGNORED_SURV_MODIFY)
- 		return -EEXIST;
- 
- 	/* For now pre-content events are not generated for directories */
--	mask |= fsn_mark->mask;
-+	mask |= READ_ONCE(fsn_mark->mask);
- 	if (mask & FANOTIFY_PRE_CONTENT_EVENTS && mask & FAN_ONDIR)
- 		return -EEXIST;
- 
-diff --git a/fs/notify/fdinfo.c b/fs/notify/fdinfo.c
-index 0f731edde..63dd90e59 100644
---- a/fs/notify/fdinfo.c
-+++ b/fs/notify/fdinfo.c
-@@ -105,6 +105,8 @@ void inotify_show_fdinfo(struct seq_file *m, struct file *f)
- static void fanotify_fdinfo(struct seq_file *m, struct fsnotify_mark *mark)
- {
- 	unsigned int mflags = fanotify_mark_user_flags(mark);
-+	__u32 mask = READ_ONCE(mark->mask);
-+	__u32 ignore_mask = READ_ONCE(mark->ignore_mask);
- 	struct inode *inode;
- 
- 	if (mark->connector->type == FSNOTIFY_OBJ_TYPE_INODE) {
-@@ -113,7 +115,7 @@ static void fanotify_fdinfo(struct seq_file *m, struct fsnotify_mark *mark)
- 			return;
- 		seq_printf(m, "fanotify ino:%llx sdev:%x mflags:%x mask:%x ignored_mask:%x ",
- 			   inode->i_ino, inode->i_sb->s_dev,
--			   mflags, mark->mask, mark->ignore_mask);
-+			   mflags, mask, ignore_mask);
- 		show_mark_fhandle(m, inode);
- 		seq_putc(m, '\n');
- 		iput(inode);
-@@ -121,17 +123,17 @@ static void fanotify_fdinfo(struct seq_file *m, struct fsnotify_mark *mark)
- 		struct mount *mnt = fsnotify_conn_mount(mark->connector);
- 
- 		seq_printf(m, "fanotify mnt_id:%x mflags:%x mask:%x ignored_mask:%x\n",
--			   mnt->mnt_id, mflags, mark->mask, mark->ignore_mask);
-+			   mnt->mnt_id, mflags, mask, ignore_mask);
- 	} else if (mark->connector->type == FSNOTIFY_OBJ_TYPE_SB) {
- 		struct super_block *sb = fsnotify_conn_sb(mark->connector);
- 
- 		seq_printf(m, "fanotify sdev:%x mflags:%x mask:%x ignored_mask:%x\n",
--			   sb->s_dev, mflags, mark->mask, mark->ignore_mask);
-+			   sb->s_dev, mflags, mask, ignore_mask);
- 	} else if (mark->connector->type == FSNOTIFY_OBJ_TYPE_MNTNS) {
- 		struct mnt_namespace *mnt_ns = fsnotify_conn_mntns(mark->connector);
- 
- 		seq_printf(m, "fanotify mnt_ns:%u mflags:%x mask:%x ignored_mask:%x\n",
--			   mnt_ns->ns.inum, mflags, mark->mask, mark->ignore_mask);
-+			   mnt_ns->ns.inum, mflags, mask, ignore_mask);
- 	}
- }
- 
-diff --git a/fs/notify/inotify/inotify.h b/fs/notify/inotify/inotify.h
-index 7d5df7a21..992e223b6 100644
---- a/fs/notify/inotify/inotify.h
-+++ b/fs/notify/inotify/inotify.h
-@@ -31,11 +31,12 @@ static inline struct inotify_event_info *INOTIFY_E(struct fsnotify_event *fse)
- 
- static inline __u32 inotify_mark_user_mask(struct fsnotify_mark *fsn_mark)
- {
--	__u32 mask = fsn_mark->mask & INOTIFY_USER_MASK;
-+	__u32 mask = READ_ONCE(fsn_mark->mask) & INOTIFY_USER_MASK;
-+	unsigned int flags = READ_ONCE(fsn_mark->flags);
- 
--	if (fsn_mark->flags & FSNOTIFY_MARK_FLAG_EXCL_UNLINK)
-+	if (flags & FSNOTIFY_MARK_FLAG_EXCL_UNLINK)
- 		mask |= IN_EXCL_UNLINK;
--	if (fsn_mark->flags & FSNOTIFY_MARK_FLAG_IN_ONESHOT)
-+	if (flags & FSNOTIFY_MARK_FLAG_IN_ONESHOT)
- 		mask |= IN_ONESHOT;
- 
- 	return mask;
-diff --git a/fs/notify/mark.c b/fs/notify/mark.c
-index cb07f42d3..c7c9c2903 100644
---- a/fs/notify/mark.c
-+++ b/fs/notify/mark.c
-@@ -254,11 +254,13 @@ static bool __fsnotify_recalc_mask(struct fsnotify_mark_connector *conn)
- 	if (!fsnotify_valid_obj_type(conn->type))
- 		return NULL;
- 	hlist_for_each_entry(mark, &conn->list, obj_list) {
--		if (!(mark->flags & FSNOTIFY_MARK_FLAG_ATTACHED))
-+		unsigned int flags = READ_ONCE(mark->flags);
-+
-+		if (!(flags & FSNOTIFY_MARK_FLAG_ATTACHED))
- 			continue;
- 		new_mask |= fsnotify_calc_mask(mark);
- 		if (conn->type == FSNOTIFY_OBJ_TYPE_INODE &&
--		    !(mark->flags & FSNOTIFY_MARK_FLAG_NO_IREF))
-+		    !(flags & FSNOTIFY_MARK_FLAG_NO_IREF))
- 			want_iref = true;
- 	}
- 	/*
-@@ -360,11 +362,11 @@ void fsnotify_modify_mark_mask(struct fsnotify_mark *mark, u32 set, u32 clear)
- 	WARN_ON_ONCE(clear & set);
- 
- 	spin_lock(&mark->lock);
--	mask = mark->mask;
--	mark->mask |= set;
--	mark->mask &= ~clear;
--	if (mark->mask != mask)
-+	mask = (mark->mask | set) & ~clear;
-+	if (mark->mask != mask) {
-+		WRITE_ONCE(mark->mask, mask);
- 		recalc = true;
-+	}
- 	spin_unlock(&mark->lock);
- 
- 	if (recalc)
-@@ -613,7 +615,8 @@ void fsnotify_detach_mark(struct fsnotify_mark *mark)
- 	fsnotify_group_assert_locked(mark->group);
- 	WARN_ON_ONCE(!srcu_read_lock_held(&fsnotify_mark_srcu) &&
- 		     refcount_read(&mark->refcnt) < 1 +
--			!!(mark->flags & FSNOTIFY_MARK_FLAG_ATTACHED));
-+			!!(READ_ONCE(mark->flags) &
-+			   FSNOTIFY_MARK_FLAG_ATTACHED));
- 
- 	spin_lock(&mark->lock);
- 	/* something else already called this function on this mark */
-@@ -621,7 +624,7 @@ void fsnotify_detach_mark(struct fsnotify_mark *mark)
- 		spin_unlock(&mark->lock);
- 		return;
- 	}
--	mark->flags &= ~FSNOTIFY_MARK_FLAG_ATTACHED;
-+	WRITE_ONCE(mark->flags, mark->flags & ~FSNOTIFY_MARK_FLAG_ATTACHED);
- 	list_del_init(&mark->g_list);
- 	spin_unlock(&mark->lock);
- 
-@@ -647,7 +650,7 @@ void fsnotify_free_mark(struct fsnotify_mark *mark)
- 		spin_unlock(&mark->lock);
- 		return;
- 	}
--	mark->flags &= ~FSNOTIFY_MARK_FLAG_ALIVE;
-+	WRITE_ONCE(mark->flags, mark->flags & ~FSNOTIFY_MARK_FLAG_ALIVE);
- 	spin_unlock(&mark->lock);
- 
- 	/*
-@@ -945,7 +948,7 @@ static int fsnotify_add_mark_list(struct fsnotify_mark *mark, void *obj,
- 		last = lmark;
- 
- 		if ((lmark->group == mark->group) &&
--		    (lmark->flags & FSNOTIFY_MARK_FLAG_ATTACHED) &&
-+		    (READ_ONCE(lmark->flags) & FSNOTIFY_MARK_FLAG_ATTACHED) &&
- 		    !(mark->group->flags & FSNOTIFY_GROUP_DUPS)) {
- 			err = -EEXIST;
- 			goto out_err;
-@@ -997,7 +1000,8 @@ int fsnotify_add_mark_locked(struct fsnotify_mark *mark,
- 	 * mark->connector->lock
- 	 */
- 	spin_lock(&mark->lock);
--	mark->flags |= FSNOTIFY_MARK_FLAG_ALIVE | FSNOTIFY_MARK_FLAG_ATTACHED;
-+	WRITE_ONCE(mark->flags, mark->flags | FSNOTIFY_MARK_FLAG_ALIVE |
-+		   FSNOTIFY_MARK_FLAG_ATTACHED);
- 
- 	list_add(&mark->g_list, &group->marks_list);
- 	fsnotify_get_mark(mark); /* for g_list */
-@@ -1012,8 +1016,8 @@ int fsnotify_add_mark_locked(struct fsnotify_mark *mark,
- 	return ret;
- err:
- 	spin_lock(&mark->lock);
--	mark->flags &= ~(FSNOTIFY_MARK_FLAG_ALIVE |
--			 FSNOTIFY_MARK_FLAG_ATTACHED);
-+	WRITE_ONCE(mark->flags, mark->flags & ~(FSNOTIFY_MARK_FLAG_ALIVE |
-+						FSNOTIFY_MARK_FLAG_ATTACHED));
- 	list_del_init(&mark->g_list);
- 	spin_unlock(&mark->lock);
- 
-@@ -1054,7 +1058,7 @@ struct fsnotify_mark *fsnotify_find_mark(void *obj, unsigned int obj_type,
- 
- 	hlist_for_each_entry(mark, &conn->list, obj_list) {
- 		if (mark->group == group &&
--		    (mark->flags & FSNOTIFY_MARK_FLAG_ATTACHED)) {
-+		    (READ_ONCE(mark->flags) & FSNOTIFY_MARK_FLAG_ATTACHED)) {
- 			fsnotify_get_mark(mark);
- 			spin_unlock(&conn->lock);
- 			return mark;
-diff --git a/include/linux/fsnotify_backend.h b/include/linux/fsnotify_backend.h
-index 5f0b94bfd..58ef5ba6d 100644
---- a/include/linux/fsnotify_backend.h
-+++ b/include/linux/fsnotify_backend.h
-@@ -799,7 +799,7 @@ extern void fsnotify_remove_queued_event(struct fsnotify_group *group,
-  */
- static inline __u32 fsnotify_ignore_mask(struct fsnotify_mark *mark)
- {
--	__u32 ignore_mask = mark->ignore_mask;
-+	__u32 ignore_mask = READ_ONCE(mark->ignore_mask);
- 
- 	/* The event flags in ignore mask take effect */
- 	if (READ_ONCE(mark->flags) & FSNOTIFY_MARK_FLAG_HAS_IGNORE_FLAGS)
-@@ -820,7 +820,7 @@ static inline __u32 fsnotify_ignore_mask(struct fsnotify_mark *mark)
- /* Legacy ignored_mask - only event types to ignore */
- static inline __u32 fsnotify_ignored_events(struct fsnotify_mark *mark)
- {
--	return mark->ignore_mask & ALL_FSNOTIFY_EVENTS;
-+	return READ_ONCE(mark->ignore_mask) & ALL_FSNOTIFY_EVENTS;
- }
- 
- /*
-@@ -868,20 +868,21 @@ static inline __u32 fsnotify_effective_ignore_mask(struct fsnotify_mark *mark,
- /* Get mask for calculating object interest taking ignore mask into account */
- static inline __u32 fsnotify_calc_mask(struct fsnotify_mark *mark)
- {
--	__u32 mask = mark->mask;
-+	__u32 mask = READ_ONCE(mark->mask);
-+	__u32 ignore_mask = READ_ONCE(mark->ignore_mask);
- 
--	if (!fsnotify_ignored_events(mark))
-+	if (!(ignore_mask & ALL_FSNOTIFY_EVENTS))
- 		return mask;
- 
- 	/* Interest in FS_MODIFY may be needed for clearing ignore mask */
--	if (!(mark->flags & FSNOTIFY_MARK_FLAG_IGNORED_SURV_MODIFY))
-+	if (!(READ_ONCE(mark->flags) & FSNOTIFY_MARK_FLAG_IGNORED_SURV_MODIFY))
- 		mask |= FS_MODIFY;
- 
- 	/*
- 	 * If mark is interested in ignoring events on children, the object must
- 	 * show interest in those events for fsnotify_parent() to notice it.
- 	 */
--	return mask | mark->ignore_mask;
-+	return mask | ignore_mask;
- }
- 
- /* Get mask of events for a list of marks */
--- 
-2.43.0
+Note that I signed the tag with the 0x8EB056D53EECB12D signing subkey
+of my main key. You already know it from my tags up to v5.2.
 
+As you suggested the procfs fixes from the -rc4 pull are queued for the
+merge window now. A few of the smaller fixes from that pull went there
+as well. The rest is in here together with some new fixes:
+
+- namespaces: Close two ways out of a chroot.
+
+  * Refuse setns() into a user namespace from inside a chroot unless
+    the caller has CAP_SYS_CHROOT in its current user namespace.
+
+  * Require CAP_SYS_CHROOT for CLONE_EMPTY_MNTNS from inside a chroot
+    like setns() into a mount namespace does.
+
+- mount: Allow bind mounts of the files in
+  /proc/<pid>/{fd,fdinfo,map_files} and below /proc/<pid>/net again.
+  A late v7.3 fix that went to stable as well made bind-mounting them
+  fail with ENOENT because procfs calls dont_mount() on them. Now they
+  are only refused as the root of a mount that would go beneath another
+  mount. They still can't be mounted on.
+
+- fs: Stop resetting userspace_init_fs to nullfs when PID 1 stops
+  sharing it. Two threads of Android's init still use it after PID 1
+  switches to a private copy through unshare(CLONE_NEWNS).
+
+- ns: Mark the private mount namespace that mount_subtree() allocates
+  as kernel-internal and don't call the namespace LSM hooks for it.
+
+- cachefiles: Size the buffer in cachefiles_preset_object_xattr() with
+  max() instead of min().
+
+- nfs: Reintroduce SB_I_MULTIROOT and raise it again on the superblocks
+  nfs may share between mounts of disjoint subtrees. The flag was lost
+  in the conversion to the new mount api in v5.6 and removed as unused
+  in v5.10. So ".." could walk out of an NFSv2/NFSv3 mount and out of a
+  chroot again once a directory was moved into the other mount's
+  subtree.
+
+- fhandle: Only warn in vfs_dentry_acceptable() when the walk up from a
+  decoded directory ends at a disconnected dentry. nfs, nilfs2 and ceph
+  can have more than one root per superblock and an unprivileged user
+  could trigger the warning through open_by_handle_at().
+
+- iomap:
+
+  * Cast the page index to loff_t before shifting it in
+    iomap_fill_dirty_folios().
+
+  * Don't update i_size of block devices on buffered writes. The block
+    layer owns that size.
+
+  * Clear IOCB_HIPRI before submitting any bio when direct I/O waits
+    for completion itself. With IOMAP_DIO_FORCE_WAIT a bio could
+    already have gone out polled and was then waited on without
+    polling.
+
+- xattr: Require the inode owner or CAP_FOWNER to write user.* xattrs on
+  sockets. Daemon sockets in /run and /dev are routinely 0666 so anyone
+  who could connect to them could also overwrite or remove the daemon's
+  user.* xattrs.
+
+- kernfs: Recheck of->released after taking the active reference in
+  kernfs_get_active_of().
+
+- ext4: Remember the file before submitting a direct read instead of
+  taking it from the kiocb afterwards.
+
+- signal: Walk the threads in complete_signal() with
+  list_next_entry_circular() instead of next_thread(). kill() racing
+  with an exec from a non-leader thread could make the walk loop
+  forever with siglock held and interrupts off.
+
+- fork: Call copy_exec_state() right before copy_creds() again so it
+  can't fail before rt_mutex_init_task() reset the PI state copied from
+  the parent.
+
+- fuse: Add IOP_SET_ACL_OWNER_CHECK so fuse_set_acl() can do the ACL
+  owner check itself and skip it without default_permissions.
+
+- bdev: Report the block size as st_blksize when it is larger than the
+  minimum I/O size.
+
+- statmount: Check for an overflowed seq buffer first in
+  statmount_string() so the string is regenerated in a larger buffer.
+
+- stat: Reject unsupported flags such as AT_RECURSIVE in the
+  AT_EMPTY_PATH fast paths of fstatat() and statx().
+
+- file_attr: Set fsx_valid instead of flags_valid as the hint in
+  file_getattr().
+
+/* Conflicts */
+
+Merge conflicts with mainline
+=============================
+
+No known conflicts.
+
+Merge conflicts with other trees
+================================
+
+No known conflicts.
+
+The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
+
+  Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
+
+are available in the Git repository at:
+
+  git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.4-rc6.fixes
+
+for you to fetch changes up to b8e026b973764a52b92c0cdc1d3cf96f2abc1058:
+
+  Merge patch series "namespace: allow bind mounts of ephemeral procfs files again" (2026-12-01 18:14:07 +0100)
+
+----------------------------------------------------------------
+vfs-7.4-rc6.fixes
+
+Please consider pulling these changes from the signed vfs-7.4-rc6.fixes tag.
+
+Thanks!
+Christian
+
+----------------------------------------------------------------
+Avi Weiss (1):
+      fs/stat: reject invalid flags for empty paths
+
+Breno Leitao (1):
+      iomap: don't update i_size of block devices on buffered write
+
+Christian Aurich Zanettini Martins (1):
+      fork: Don't let copy_exec_state() fail before rt_mutex_init_task()
+
+Christian Brauner (19):
+      cachefiles: fix buffer size in cachefiles_preset_object_xattr()
+      fs: reintroduce SB_I_MULTIROOT
+      fhandle: only warn about disconnected directories
+      Merge patch series "fs: reintroduce SB_I_MULTIROOT"
+      fs: let pivot_root() move userspace_init_fs when nobody shares it
+      fs: don't reset userspace_init_fs when PID 1 stops sharing it
+      Merge patch series "fs: don't reset userspace_init_fs when PID 1 stops sharing it"
+      mount: pass flags to alloc_mnt_ns()
+      ns: don't call the namespace LSM hooks for kernel-internal namespaces
+      Merge patch series "ns: don't call the namespace LSM hooks for kernel-internal namespaces"
+      ext4: don't use the kiocb after a direct read was queued
+      user: don't let a chrooted task join a user namespace
+      mount: don't let an empty mount namespace undo a chroot
+      selftests/namespaces: test joining a user namespace from a chroot
+      selftests/filesystems: test empty mount namespaces from a chroot
+      Merge patch series "namespaces: close two ways out of a chroot"
+      namespace: allow bind mounts of ephemeral procfs files again
+      selftests/filesystems: check that ephemeral procfs files can be bind-mounted
+      Merge patch series "namespace: allow bind mounts of ephemeral procfs files again"
+
+Ding Feng (1):
+      statmount: retry an overflowed seq buffer before any other check
+
+Dominik Maier (1):
+      xattr: require inode owner or CAP_FOWNER to write user.* xattrs on sockets
+
+Fan Wu (1):
+      kernfs: recheck of->released after acquiring the active reference
+
+Fengnan Chang (1):
+      iomap: disable I/O polling when direct I/O must wait
+
+Hengyu Liang (1):
+      bdev: do not report a statx block size below the block size
+
+Hristos Nenkov (1):
+      fuse: preserve daemon-owned ACL permission decisions
+
+Oleg Nesterov (1):
+      signal: fix lockup in complete_signal() racing with mt exec
+
+Shashank Mohan Jain (1):
+      iomap: fix offset truncation in iomap_fill_dirty_folios() on 32-bit
+
+koraynilay (1):
+      vfs: fix file_getattr hint to request xflags
+
+ block/bdev.c                                       |   6 +-
+ fs/cachefiles/xattr.c                              |   2 +-
+ fs/dcache.c                                        |   5 +-
+ fs/ext4/file.c                                     |   6 +-
+ fs/fhandle.c                                       |   5 +-
+ fs/file_attr.c                                     |   2 +-
+ fs/fs_struct.c                                     |  72 +++---
+ fs/fuse/acl.c                                      |   9 +
+ fs/fuse/inode.c                                    |   6 +
+ fs/iomap/buffered-io.c                             |   9 +-
+ fs/iomap/direct-io.c                               |   3 +
+ fs/kernfs/file.c                                   |  10 +-
+ fs/namei.c                                         |   4 +-
+ fs/namespace.c                                     |  73 +++++-
+ fs/nfs/super.c                                     |   2 +
+ fs/pnode.c                                         |   6 +
+ fs/pnode.h                                         |   2 +
+ fs/posix_acl.c                                     |   3 +-
+ fs/stat.c                                          |  11 +-
+ fs/xattr.c                                         |  10 +-
+ include/linux/fs.h                                 |   2 +
+ include/linux/fs/super_types.h                     |   1 +
+ include/linux/kernfs.h                             |   2 +-
+ include/linux/ns/ns_common_types.h                 |   2 +
+ include/linux/ns_common.h                          |  20 +-
+ kernel/fork.c                                      |  10 +-
+ kernel/nscommon.c                                  |   9 +-
+ kernel/signal.c                                    |   3 +-
+ kernel/user_namespace.c                            |   9 +
+ .../empty_mntns/clone3_empty_mntns_test.c          |  36 +++
+ .../filesystems/empty_mntns/empty_mntns_test.c     |  85 +++++++
+ .../selftests/filesystems/failfs/failfs_test.c     |  38 +++
+ .../selftests/filesystems/mount_cycle/.gitignore   |   1 +
+ .../selftests/filesystems/mount_cycle/Makefile     |   2 +-
+ .../filesystems/mount_cycle/procfs_source_test.c   | 283 +++++++++++++++++++++
+ tools/testing/selftests/filesystems/utils.c        |  15 ++
+ tools/testing/selftests/filesystems/utils.h        |   1 +
+ tools/testing/selftests/namespaces/.gitignore      |   1 +
+ tools/testing/selftests/namespaces/Makefile        |   4 +-
+ .../selftests/namespaces/userns_chroot_test.c      | 105 ++++++++
+ 40 files changed, 777 insertions(+), 98 deletions(-)
+ create mode 100644 tools/testing/selftests/filesystems/mount_cycle/procfs_source_test.c
+ create mode 100644 tools/testing/selftests/namespaces/userns_chroot_test.c
