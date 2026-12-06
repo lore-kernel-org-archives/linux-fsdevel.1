@@ -1,95 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796590617;
-	b=ZV8/b3RPUuWc0T2/BHgOPBimsq7Xu1kq+OhIdZUXlZWWeBMDxWZWJflYkRlQM5H/8W/M
-	 6RmyM5nbMJ+LLnCdQ+D60jRJftuiaSewo5E+/nEp1BGRrhtzOxtqxG1tSE7pcisVjswNz
-	 D0UL4RmCIAJ1QwioS7KK+7Mr2HhHsGPHquH9kYn3UCwJMOr2+VM4J8uw5vdm56bcmVt47
-	 lFVb20danJEnDyO4t9mRNPJ5LXZd3Q3H88+yxnznJ+9UBcHY91YtfiazXoouRuVqvuJrM
-	 F3R0knsyXysqjQeElzl/cKMisgiupGojXQxSTBVPJns76GsxIADKNZIrx4PTNACz3sw==
+	t=1796592527;
+	b=XcXBc2hyi9mYkCW+d0Q8FZyysAk9U+BDwFhaWdpRmo/G4VBxKr6Zumi/Lo7Xo5r7EEAt
+	 uesB8hx01hF6H5JHK4V3eskVG5VKfdNjcClv9Cpg4kwEDpeMVhecBAFLIJCu66L+GZmre
+	 fm8Vy7TjL4CcTm2RD/BoaD8qT/QrjeqnPdauFB/jjnJTiTy8AP7wT53eIolcAIiR4sfgG
+	 I7zwrjt5xLuDHBXuGZWJvB9VsKF/GKPyyZl91uN8gYSfdVmJsqnCL7kip277ewNqGuEIn
+	 M59pHD4ed4CCkz8eul4QhHKzPsoiNRNMt2Mi6T5bzkYJmW8qKCOPhx73/qHzmOi5Vfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796590617;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6KKoEbyTZ03NFMul9s5ACu96nadi8+MlxcXHN9HGhDY=;
-	b=Wms3UVc/Q3dM8cWRPaFRynJpMNnWI/H4AuzDrGsremwxA5LSYyJwXh/ptzlt1+UQGqRN
-	 RDAZJKCxEk/q8+hkvC/jyUL5GNbovDOftwfQcp4dgXA68b+264Rc//GsLalbys72Co5A0
-	 bZEW9J/oq0JPCYrasK97alXu++p6ISDIH9PK1jCLx3/ABpiczPKO+tEf2mQ3Eb7/Cpv2e
-	 ZkmD/RPlOrHABYNCDaP+Sbw/50FW9iawmp1dmUZ+HKpGi0i1tAFjhH7EEQeFI1J/IrrQN
-	 M4P7TkD7p2MQCQF60HlBaQkGCykrV4AKcgv2Kvd1NBmAIkt5Q8VtGXkhiyR9WqYL23Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592527;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ixQ6QxbZJY7TTXpdwqeh5x8Hc0aaxK5p9JfRBB5NFDE=;
+	b=GQpcxTfRm0dGNudCbr3erAHHa13mTzJ56TuKws4O6c2suS6Nqoks7IqKTpV3pCE0qUf9
+	 6AJD1YtF4nVMN3Donu0WcjYGPtePPDiAXezMDI3dUcGZJ58nbpL7jri5u6i02K9alm44W
+	 NM2znkrrQJNTprUx8E4eSZOoCwMrOenFNtmFoeBVS6k6G3cX3N6kiTSQBqzM6B/AnlSCe
+	 POV4Ae8VAKhSFuVk2JRhpONYKGgW9ujZDMXBNieNriiFt798ApdnVaWy4W3/rtD7gNn0y
+	 liVy1xrhXBriGP3o7RidAn18c05uz40XXg3c1p9e23Y+7gdPUnyJjZtMTuF3OzmzAXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nCRi2nwN;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=lScNSHd2;
+	arc=none smtp.remote-ip=109.224.244.28
+Received: from mail-24428.protonmail.ch (mail-24428.protonmail.ch [109.224.244.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F7CB606A335
-	for <linux-fsdevel@vger.kernel.org>; Sun,  6 Dec 2026 20:56:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F7CB606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97650606A321
+	for <linux-fsdevel@vger.kernel.org>; Sun,  6 Dec 2026 21:28:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97650606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nCRi2nwN
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-387486ad5abso4465091eec.0
-        for <linux-fsdevel@vger.kernel.org>; Sun, 06 Dec 2026 12:56:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796590616; x=1797195416; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6KKoEbyTZ03NFMul9s5ACu96nadi8+MlxcXHN9HGhDY=;
-        b=nCRi2nwNO3H9OfF8NfFgSmfLG3g04G1HknRZ/uoGFHwBMyGVVx/xuhLJ+k9NrnXJRX
-         Y7nYVLrzyBLZaaYwEwP1yy7GF2fqG2uPOOYOMi/jnmwI1w3yiH7m3iLVWZhLMftfWcYM
-         VdEtJZeDLoAVvI9P89r7x3DB+S0UlRBvWKFNWzgyFkbQ8/QRbZnhRkCAvpilJP6USoZQ
-         CRNrzSFYxYiZi0/2RHi5YbGk5Iv0nN0Vo5mzNiy5letGXbVujeqjAP3iRY1REOhqQjUM
-         bxP1p1YKCqQ9d1sdGGLseuTbuMkw6Oz0V/asWcqYeDmIaYdYuTUkxMQzOm4yyfvb5bLi
-         5Iww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796590616; x=1797195416;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6KKoEbyTZ03NFMul9s5ACu96nadi8+MlxcXHN9HGhDY=;
-        b=fIXg3JZC/tV5sVrcNv8azC92aMA2NwTmhNrfoY8a25/Mntn68R+GNuBcBtfgmXOg2g
-         rEnYHxH/sEETDTIM3H+srNca5hxzqBAPXySwzkKv/9oRCoGh4W0PgUP4ap5h2Pu1E2s/
-         ygoMXaJqGkMqWjr3JF5g1ePLZS4blCqMRQhEx1VmKlwNbViKpONb4SwholotYSROiCbR
-         s63uRTxi49bO0M1MGio2gr4WhXM00DXjjZ4Mk8v2hf+odSLaU1fUR59pH5CbRdbDAJZx
-         qN/bzGo6g7wOnALCW3VZCms4hduuBq71nfLXksx0pC97E396ZQiFYWaOzL1JV70G+vN4
-         oGnA==
-X-Forwarded-Encrypted: i=1; AL+hErHQ0pSbn00ArzGMk3rf/HoYdTWYgYxAmpaC4JriUZSEO8nHq6749Id/nPyV2IdEdKNCmcOqZwZEHJMdInoF@vger.kernel.org
-X-Gm-Message-State: APuU4Z9yyzGrcWU4syZAvvMZFNfs1989mHiXDWcbMgJhgkcl1p3vijlO
-	Pn5SfteUowKW2YPW9Kxu2qsnJpg+FpskBb4ULyvhD8c3oU+e24lxP1f0
-X-Gm-Gg: AZFdTZeXulhOOLo2i/f8V2yvCyLGaBVaxobQlZlgVINNZnXda03vGiiwGqmMJcBpZgA
-	LQmvKJsiGGV1IQKSzJ9Vbm1Rb/e1mf3McnWUC6+/iPYwU1/f6ktIWMonv9+vQ2Lx5hJg5qs217T
-	axyvZYaufsqKwt9hOO/lZvV+FWHfQbbfaHH9CAt40QrE3N4e3zsjIUbduutjvyxRHu8WtDyHr7E
-	528nzXcZOVP6m4+0RDj/rMlbdjbRfc5pDBI8mYpow+Fju+6B/zK/9BpFnR1gSbvtgt/N4Ew1RsW
-	W9FpkVTU2W6ipScJsRlrgZr2DwYfPy8gDiqpl4BzBQ6bxIMBB7X+V5t36KA+rRBHbN0QhJXjVkt
-	rY3WbW2xJf9+R/zeLXIkwlfwaFjtqRRfc7mfx4KljPTgS5+noGxFpA83dgtVVzrDz/Fe4TjPEWI
-	zT+9jqdy8fOIQO+Vf5B7infr8yIyEPwPf7vJdR+V0Nt5taKFaJvNOOS/WgvW9ieKvDtIJtS2JRi
-	ieXP9gXGovpi6aOeUz1w2MAHdBC8S6a1Q0ES7nGf83RZBBZsfa3TeG06/z5SVoBJj5LRuJ/N3it
-	0JoqFj60g5ZtV/lXRW2XOSWJLgl2BApRNloYUn0f5w9kj4B4dBp2Zvs=
-X-Received: by 2002:a05:7022:294:20b0:185:fd0c:4585 with SMTP id a92af1059eb24-1b5d726222emr7387213c88.33.1796590616045;
-        Sun, 06 Dec 2026 12:56:56 -0800 (PST)
-Received: from w2lab-server.tailc55e91.ts.net ([137.132.22.254])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6487115sm27368509c88.15.2026.12.06.12.56.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 12:56:55 -0800 (PST)
-From: Zong Cao <zong.carry@gmail.com>
-To: Mike Marshall <hubcap@omnibond.com>
-Cc: Martin Brandenburg <martin@omnibond.com>,
-	devel@lists.orangefs.org,
-	linux-fsdevel@vger.kernel.org,
-	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH 5/5] orangefs: validate returned_count before size == 0 probe in orangefs_listxattr()
-Date: Mon,  7 Dec 2026 04:56:42 +0800
-Message-ID: <20261206205642.1575700-6-zong.carry@gmail.com>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261206205642.1575700-1-zong.carry@gmail.com>
-References: <20261206205642.1575700-1-zong.carry@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=lScNSHd2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1796592523; x=1796851723;
+	bh=ixQ6QxbZJY7TTXpdwqeh5x8Hc0aaxK5p9JfRBB5NFDE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=lScNSHd2aAsFVgzVdgdynXaM+VOcTukknqTc5aAnnvCJESbga0AC665or2CvUmR/v
+	 JqFiv7JSeatRVD5babHfeo7PfK7VighifjG5YXW+3Y3S4Uq3JDEEzSLCEYh2hRhOxp
+	 5E/QWEVnY45FhJWUK6cUBTtqB6kT1ta0LiO/0dew4IjRPM7FlCH7FBa+lkz6AGzpUb
+	 qlo1sEGHNiSh+wQxxKvwrh1sM0mGhRKMQ43Bv1nhgDKanxU/ykVNOPKCSeJO/aCxoU
+	 gXjcQ+ofYTgub6xTj3Tf5QkW92wBVnE5o0PcNGV5B63yf8AhpNeJMJD4ds+5+Ft20Y
+	 muVXxtIKywVRw==
+Date: Sun, 06 Dec 2026 21:28:36 +0000
+To: liubaolin <liubaolin12138@163.com>
+From: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v5 13/13] ntfs: allocate delalloc clusters at writeback only for dirty folios
+Message-ID: <179659250917.314560.10343915917186372645.b4-reply@b4>
+In-Reply-To: <ff489dfe-9fae-4b52-aa8f-646ab5c27698@163.com>
+References: <20261204-b4-ntfs-delalloc-fixes-v5-0-1cd0267df2cd@proton.me> <20261204-b4-ntfs-delalloc-fixes-v5-13-1cd0267df2cd@proton.me> <ff489dfe-9fae-4b52-aa8f-646ab5c27698@163.com>
+Feedback-ID: 236360163:user:proton
+X-Pm-Message-ID: f8daaa59d24faaeb1331397b20f542a33c9d7d0a
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -99,82 +64,73 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-In orangefs_listxattr(), when callers probe the required buffer size
-with size == 0, the function multiplies the downcall's __s32
-returned_count by ORANGEFS_MAX_XATTR_NAMELEN (256) in 32-bit signed
-arithmetic and returns via 'goto done' without checking returned_count
-< 0 or multiplication overflow.  (On a size == 0 probe, pvfs2-server
-returns the total attribute count on the inode in returned_count, which
-can legitimately exceed ORANGEFS_MAX_XATTR_LISTLEN (16), the per-RPC
-batch limit used when size > 0.)
+Hi Baolin,
 
-When a client-core downcall supplies returned_count = 0x01000000 (2^24),
-2^24 * 256 wraps to 0 and listxattr(..., NULL, 0) silently returns 0
-instead of -EIO; when returned_count = -1, the syscall surfaces the
-unchecked -256 intermediate (observed as errno 256 in userspace).
-Reproduced both variants on v6.19.
+On Sat, Dec 05, 2026 at 09:42:06PM +0800, liubaolin wrote:
+> Could you help check whether this can actually happen?
 
-Validate returned_count >= 0 and use check_mul_overflow() inside the
-size == 0 probe branch so negative or overflowing counts fail with
--EIO without breaking size probes on inodes with more than
-ORANGEFS_MAX_XATTR_LISTLEN attributes, while keeping the batch limit
-check on size > 0.  Compile-tested against v7.4-rc5-gd14d00a5fea1.
+Yes, it can, at every cluster size larger than the block size, which is
+the sector size.  For clusters up to a page, ntfs_writeback_cluster_end()
+does not zero at all.  For larger clusters it checks the dirty tags of
+whole folios, so a folio with one dirty block counts as dirty.  With
+clusters smaller than a folio, ntfs_writeback_run_end() stops the
+mapping at the dirty blocks, but ntfs_attr_map_cluster() still allocates
+the whole cluster.
 
-An AI assistant was used to help draft this patch and changelog.
+I tested it with a debug patch that pauses ->iomap_end() after a short
+copy, while another process runs sync_file_range() and fadvise(DONTNEED)
+on the range.  The copy stops 512 bytes into the last page of the first
+cluster, or 512 bytes into the cluster with 2 KiB clusters.  On v5, once
+the write returns, fsync and drop_caches show the rest of that cluster
+with its old contents: 1536 bytes at 2 KiB clusters, 3584 bytes at 4, 16
+and 64 KiB.  512-byte clusters pass.
 
-Fixes: 1182fca3bc00 ("Orangefs: kernel client part 5")
-Fixes: 02a5cc537dfa ("orangefs: sanitize listxattr and return EIO on impossible values")
-Signed-off-by: Zong Cao <zong.carry@gmail.com>
----
- fs/orangefs/xattr.c | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+There is a second window.  iomap marks a folio dirty before
+->put_folio() moves uncopied_start past the copied bytes.  If writeback
+of the previous folio runs in between, it sees this folio dirty and maps
+its cluster too.  When the copy into this folio is short, that cluster
+is not zeroed.  The debug patch also pauses ->put_folio() to hit this.
+The test is in [1] and the debug patch in [2].
 
-diff --git a/fs/orangefs/xattr.c b/fs/orangefs/xattr.c
-index a49e64566e1e..cdfe37e73633 100644
---- a/fs/orangefs/xattr.c
-+++ b/fs/orangefs/xattr.c
-@@ -16,6 +16,7 @@
- #include <linux/posix_acl_xattr.h>
- #include <linux/xattr.h>
- #include <linux/hashtable.h>
-+#include <linux/overflow.h>
- 
- #define SYSTEM_ORANGEFS_KEY "system.pvfs2."
- #define SYSTEM_ORANGEFS_KEY_LEN 13
-@@ -441,18 +442,28 @@ ssize_t orangefs_listxattr(struct dentry *dentry, char *buffer, size_t size)
- 	if (ret != 0)
- 		goto done;
- 
-+	returned_count = new_op->downcall.resp.listxattr.returned_count;
- 	if (size == 0) {
-+		int probe_total;
-+
-+		if (returned_count < 0 ||
-+		    check_mul_overflow(returned_count,
-+				       ORANGEFS_MAX_XATTR_NAMELEN,
-+				       &probe_total)) {
-+			gossip_err("%s: impossible value for returned_count:%d:\n",
-+				   __func__, returned_count);
-+			ret = -EIO;
-+			goto done;
-+		}
- 		/*
- 		 * This is a bit of a big upper limit, but I did not want to
- 		 * spend too much time getting this correct, since users end
- 		 * up allocating memory rather than us...
- 		 */
--		total = new_op->downcall.resp.listxattr.returned_count *
--			ORANGEFS_MAX_XATTR_NAMELEN;
-+		total = probe_total;
- 		goto done;
- 	}
- 
--	returned_count = new_op->downcall.resp.listxattr.returned_count;
- 	if (returned_count < 0 ||
- 	    returned_count > ORANGEFS_MAX_XATTR_LISTLEN) {
- 		gossip_err("%s: impossible value for returned_count:%d:\n",
--- 
-2.49.0
+> If it can, maybe the zeroing could be decided for clusters up to a
+> page as well, from the dirty blocks of the cluster instead of whole
+> folios.
+> The zeroing you added to ntfs_attr_map_cluster() in patch 12 seems
+> like a good place for that.
+
+Agreed on the zeroing in ntfs_attr_map_cluster().  I would decide it from
+the uncopied range that patch 13 already records, though.  iomap does not
+show a filesystem the dirty blocks of other folios, and the range also
+closes the second window.  ->put_folio() already moves uncopied_start
+past the copied bytes, and ->iomap_end() clears the range only after
+patch 10's zeroing.  ntfs_writeback_run_end() would check the range at
+every cluster size, not only below the folio size:
+
+- a mapping that starts before the cluster holding uncopied_start stops
+  at that cluster;
+- if uncopied_start is inside that cluster, past its start, a mapping
+  that starts in that cluster covers only that cluster.  It sets
+  NTFS_IOMAP_FLAGS_ZERO_NEW when the cluster is larger than a block and
+  starts below initialized_size.
+
+Without the first rule, the second window still fails at 4 KiB clusters.
+
+After a copy of whole folios, uncopied_start is on a folio boundary.  So
+with clusters up to a page, writeback zeroes a cluster only while the
+copy is inside it.  That happens after a short copy, or before the first
+copy of a write that starts inside a cluster.  With the change, the test
+passes at all five cluster sizes in both windows.  I'll fold it into
+patch 13 for v6.
+
+Thanks for finding this.
+
+Ernest
+
+[1] https://github.com/xerrni/linux-ntfs/blob/master/tests/short_copy_wb_dr=
+op.c
+[2] https://github.com/xerrni/linux-ntfs/blob/master/patches/debug-short-co=
+py-delay.diff
 
