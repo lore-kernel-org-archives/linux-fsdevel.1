@@ -1,83 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796513977;
-	b=3FtueAW2XKTxobk27Q/jwrfdpmYWQRSlotSWaWoegKGvmb4l7abyhLgQBSV9mQPDhizk
-	 cwBxzAUCIqFMlMfQjx7qzjjcd0/AtSudZm9xCAPgl4euvYgVp7Q6FNrx8Ao3WYqW6AnFQ
-	 6mEsM1+ZttlMqy6x8CEImvq6xYZPpdjW1db3lAeQHskGzbAB/jpDRMtTD9AUP3Dhd4R5h
-	 9XXRm+cJd8wJltblTpRJ3AODFWR0BAUrV2yMQvbRSPvP7Vg9wYFwyjE052jHYzLlufKay
-	 nD7YsLkLG8S7shwkE5iIQQYSDoittz3VdDEOSvMMp87ZmNE0WjDAsyAqxyIS1xqhMJQ==
+	t=1796532797;
+	b=Qtve2wdX/mANT/agVXx6W1kuZYnNoEOjO3KDj5utD3oekEpqGmjujy/ELFFTrvSB0QTk
+	 q+rhS+cF7Npj87dVWkpeUfPDbS3FbAt5bvc0wYJ2frJSoh7maPwTOvGk/5yQXnGTFXnrG
+	 VBR6cjhX+f7BdgvKlZgk4uXD1T7egQ95qeG5XnjOSyEdk+ls1+qBEXmrox9deTVvgtfcl
+	 vCZA8izadluooaVo/soqvE/I1+jm0wlr6OBWXqTXfx2N41+x0ysE9b5OFwMG8w4K5l9Bo
+	 zMjYvGr/n4ja61NGeWcY5NPT7oxD26Unm2XKCVm9hyv8fde4NxbY4mu6Qge5awTK/Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796513977;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=g+Vj79YN5gERc5UuMWmxdqdYaT01qKIrEwv00IXZ8J4=;
-	b=CWDjpJbCkKk0wGFHBbiBmDifehLGsfjXOfguow5IQYs9YiKoVLJX3wg8i4ATbS5UYFHz
-	 F5MZ0gb4f9vjOGAX+P+qL+pqa08na9DGT+b4MN7FqCzV1MiObyPG56tXe4Eys3hJrwSoC
-	 clH3pXkjdDSyNFWzi8sSH4GMmzwae9F11N2Z667EzN4BAiHxTbmb261p+SJ1Bm6IAhHsr
-	 zoNj08eeZThequmN9Dxtaan0jyyt0SfYpxMoggzCv3zlMn4Qte2/tL6ydr04i8cJJLmlo
-	 b7LmkuZ5fo/BCC3Hvf31V46ew2L8Y+a+QW65WrTJ/I6pzVaToB0XHDIxh/m6AtBzeFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796532797;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cB2ved3NRrgjHQrTk9ccc7QJYgnh2f4VQlcCylO9rVQ=;
+	b=hZMtg/T+1+yHm3X8qaoRsOngQrfr+ygMIE3eY1Lqk2b4ob2gRrLxtCK8O9yZFF1PlXmE
+	 N6b4TgRomRnycdLm+Y00yDsjcYDQNJESLC/fFKMzTYJjxRd4yJlmJKJkU3LDv5yd0mQjN
+	 cv31qUDCO5ZB4bmSXf+LevvRJYjReC5raqty+biy/iSw8IdqJ/ZY5OfcgRv6/+a9Jd7r3
+	 YnpBV/+8ofPHuK1KvNUhHqjxp4SebRFDACHt67JOcOChDaaVuvCcGLSdjaz1oqgOpoVP9
+	 w5tGnKzAB4RvrCA4bhu2aybcvqKzLJt8A24Q0ORIqDXiYPb6GLGAtsjorHKxzPddmFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aExpo0KH;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9op2LXj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B555606A32F
-	for <linux-fsdevel@vger.kernel.org>; Sat,  5 Dec 2026 23:39:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B555606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B6C75606A31F;
+	Sun,  6 Dec 2026 04:53:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aExpo0KH
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso21253335e9.0
-        for <linux-fsdevel@vger.kernel.org>; Sat, 05 Dec 2026 15:39:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796513974; x=1797118774; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=g+Vj79YN5gERc5UuMWmxdqdYaT01qKIrEwv00IXZ8J4=;
-        b=aExpo0KHnpzvD//gkUgMGh9JbSOYZTunIpf8D1Xtqet2zj936P1JRyLSlBOwhAiIGq
-         rqhMurq2TCp43qLIqJLdb/bRtEf02Si049ce5e+KAAzCeYgZgtVGY0R4lptBeQb0sjTD
-         O+q+mJFVGAGi1fWEYOPAaQGKgwN1coNJ/PJew2oFBd6s75eIfRZlUCrdNZ9cQfBTyxwd
-         uEJN19XDAGY8gI0vOj+ndidphlB/adz1L02V2Z26Z69irrkTNJVY+IaU4Oy66oLY71Nw
-         xZCciqLSX/J1k9A05NTXC17ennwR6D80XCPVa3DrW1yAYG1bRDR7KscguYABB4Le6Kn5
-         5PqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796513974; x=1797118774;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=g+Vj79YN5gERc5UuMWmxdqdYaT01qKIrEwv00IXZ8J4=;
-        b=lk/reuYSfQd8xsIC/wZq5ChxKvoW5/YrcauRzcIPWmPbKCoPL86gRsTkhW9TPHxtwO
-         G1lRKgeFw52UUTVEUPNByEncxU30g8e7f0NT3lngJ1nveGILtlVDCdxVkUL1e6e5YWHv
-         X5d5edCkhvYUjbJaFGqSThE2voSOPuP22KTuuFYsozmGV1KSblBIi9CD3n375Yldxdln
-         unHb2FPCfgIRpcC6YPSvG3rRnG1HEgXwbjYgh9G1vrcce05Io37CTHv8rVE8CrwKt6Yz
-         BT1xbYaIYmDpWalLZLae0dCrDAe1ZbBnyNDCnz5hFDP9xxTqVCuQ6HLQEpTYmG/T5lY1
-         Zq3Q==
-X-Forwarded-Encrypted: i=1; AL+hErH3BfBoiJ5VbMWCNWNN11hvK1+iNxtUODkxxNcOQs6wFDcDYgwMIe55r/84CVQ7DdtclE+N46wsh1ltdkGd@vger.kernel.org
-X-Gm-Message-State: APuU4Z9C7F4G7GxCrUPV62wvUEZaB5gIVdPo1s6WBnEuvPk/xwWfi44k
-	F/wIQvkBAQL46e5QYw+m5YKWCQJr4MqTkSabFWvFCdPJQL3RITZTLIi1
-X-Gm-Gg: AZFdTZdw7YBAxMobYZ1MFb01g0cQ1zEOuyJjj683IFy9pUd1RrxzV7xyIO3CPia3kUy
-	rVEVeze9WLLNohKBYe5KImiP6Bz/PAhGHZYNgUGVSfBUjNeN/+iFrwzi6JTUcD1acQWhh4Vrgz4
-	RfbBMCV3nLdDp02ZzE/I5NFvvH5V87/24+b6FZCiWSOxW32ziRqBx8Zi+nToRsXaxa7PdE82OhJ
-	bVEBliEp9HT2mbj6fpxG8VQq1NxzJTiwSPg0hasL+GPy3nXQ/xT/JQi8p1VatB8x9Yh7ro0e8Uc
-	VL+Utp2WapFqKvFfN7uy1rLgan55KU+kwCAolsaJlpGuXxwpRv21QzwfJMdufEwucqfyIdqTsaa
-	zORLpNekiOKqvDom+rFX/+mC5xx9pxA+DvDX9x3c/SkdD0fzfaZaaFycseNT6ZwniRi5wssIqyv
-	oH/MMjacyF+UZ9I0pM1T1jmvSF3jVj5kNt1Ii1ZD9spNgyYpyNzHS7EfSH9JVqRY98C9C2T73hh
-	bJe+05wAet06KGQMAIu2jI8uBYPOFptBSitWuneoETmRcXokA+LeF2PD15fFvvvLx8GsxyBNls5
-	Udnw+v/jK13rykrKi1s+sk1Hdg==
-X-Received: by 2002:a05:600c:34d2:b0:4bb:8701:bb14 with SMTP id 5b1f17b1804b1-4bbeb879de4mr126003965e9.5.1796513974425;
-        Sat, 05 Dec 2026 15:39:34 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a089sm305683235e9.1.2026.12.05.15.39.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 05 Dec 2026 15:39:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9op2LXj
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 857D71F0092B;
+	Sun,  6 Dec 2026 04:53:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796532797;
+	bh=cB2ved3NRrgjHQrTk9ccc7QJYgnh2f4VQlcCylO9rVQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=U9op2LXjIQ86QkSu2Y0Do1G82CjBBE4b/PIJTh0WycIeRaEltf5bI09Kub5vAQEoP
+	 ioz8mZqqq8zm6GVvrGrrAdAQRiigJzwcJdgjCnQRU4Ayw5YyFfDZgl68qS4leNlei+
+	 zG3G7WVFRhB1o0hlbKMwYrfZ7F00Mt+4zO+fWXcs2fJ5W58190hldxzNXqTtavBkX8
+	 FUFgGcGYskT3L8Uy5SCdUcbDMnr26uImJ1idozTbaSwv/2UgqIHDcpk72MoSt9wlZZ
+	 86vMSO2kdReZ/MnWjLwsTauFzrQjEigFMxkh3OJn7OuBR9VQFlY/GmG/OFarz9LyoH
+	 bomLVdHhDRTRA==
+Date: Sun, 6 Dec 2026 06:53:13 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v10 27/28] docs: Include runfd kernel-doc in the
+ userspace API manual
+Message-ID: <axTqOcDc2MuGtrGa@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <20261205032633.1702772-28-jarkko@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -86,179 +117,38 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=e3ab99958b4fb5490af4270b75bde387676e8616c005bc8426fc967134dc;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Sun, 06 Dec 2026 00:39:32 +0100
-Message-Id: <DND71XDB6WWM.2PTVHQZ6269O0@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v5 03/12] fs: move fileattr sizes out of uapi and factor
- out set_preserve()
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261205142411.164484-1-koray.fra@gmail.com>
- <20261205142411.164484-4-koray.fra@gmail.com>
- <CAOQ4uxiuzwfhXMNFFvKL6ad43VU3pD7goY-SvntruazWEB9D3g@mail.gmail.com>
-In-Reply-To: <CAOQ4uxiuzwfhXMNFFvKL6ad43VU3pD7goY-SvntruazWEB9D3g@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205032633.1702772-28-jarkko@kernel.org>
 
---e3ab99958b4fb5490af4270b75bde387676e8616c005bc8426fc967134dc
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+On Sat, Dec 05, 2026 at 05:26:32AM +0200, Jarkko Sakkinen wrote:
+> Add a page that pulls in existing kernel-doc and link it from the
+> userspace API index.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-On Sat Dec 5, 2026 at 11:15 PM CET, Amir Goldstein wrote:
-> On Sat, Dec 5, 2026 at 3:24=E2=80=AFPM koraynilay <koray.fra@gmail.com> w=
-rote:
->>
->> Move FILE_ATTR_SIZE_* constants from the user-facing
->> include/uapi/linux/fs.h to the internal include/linux/fileattr.h.
->>
->> Move old flags preservation from vfs_fileattr_set() to a dedicated
->> helper in preparation for the addition of masks to the fileattr API.
->
-> This is a combination of two very random unrelated things so no.
-Fair.
-> Please move the move of flags to the definition of VER1 unless
-> you have a good reason otherwise.
-Yeah, I did it like this because the robot suggested it and I thought it
-was a fine since it's a preparatory patch.
-(Moved the SIZE changes to the uapi patch now)
+Documentation has been extensively refined:
 
->
->>
->> Signed-off-by: koraynilay <koray.fra@gmail.com>
->> ---
->>  fs/file_attr.c           | 26 +++++++++++++++++---------
->>  include/linux/fileattr.h |  4 ++++
->>  include/uapi/linux/fs.h  |  3 ---
->>  3 files changed, 21 insertions(+), 12 deletions(-)
->>
->> diff --git a/fs/file_attr.c b/fs/file_attr.c
->> index cc1621d3b710..77e2f1bc22ad 100644
->> --- a/fs/file_attr.c
->> +++ b/fs/file_attr.c
->> @@ -175,6 +175,22 @@ static int copy_fsxattr_from_user(struct file_kattr=
- *fa,
->>         return 0;
->>  }
->>
->> +static void fileattr_set_preserve(struct file_kattr *fa,
->> +                                 const struct file_kattr *old_ma)
->> +{
->> +       if (fa->flags_valid) {
->> +               /* FS_IOC_SETFLAGS */
->> +               fa->fsx_xflags |=3D old_ma->fsx_xflags & ~FSX_COMMON;
->> +               fa->fsx_extsize =3D old_ma->fsx_extsize;
->> +               fa->fsx_nextents =3D old_ma->fsx_nextents;
->> +               fa->fsx_projid =3D old_ma->fsx_projid;
->> +               fa->fsx_cowextsize =3D old_ma->fsx_cowextsize;
->> +       } else {
->> +               /* FS_IOC_FSSETXATTR or file_setattr */
->> +               fa->flags |=3D old_ma->flags & ~FS_COMMON_FL;
->> +       }
->> +}
->> +
->
->
-> Excellent way to make the code more readable and break into
-Nice.
-> understandable pieces but this non trivial helpers needs a comment to
-> explain what it does, similar to the not trivial comment that you added
-> above FSX_COMMON.
-Ah yeah, makes sense.
+https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/plain/Documentation/userspace-api/runfd.rst?h=runfd
 
-Thanks,
-koraynilay
->
-> Thanks,
-> Amir.
->
->>  /*
->>   * Generic function to check FS_IOC_FSSETXATTR/FS_IOC_SETFLAGS values a=
-nd reject
->>   * any invalid configurations.
->> @@ -289,15 +305,7 @@ int vfs_fileattr_set(const struct mnt_idmap *idmap,=
- struct dentry *dentry,
->>                 goto out;
->>
->>         /* initialize missing bits from old_ma */
->> -       if (fa->flags_valid) {
->> -               fa->fsx_xflags |=3D old_ma.fsx_xflags & ~FSX_COMMON;
->> -               fa->fsx_extsize =3D old_ma.fsx_extsize;
->> -               fa->fsx_nextents =3D old_ma.fsx_nextents;
->> -               fa->fsx_projid =3D old_ma.fsx_projid;
->> -               fa->fsx_cowextsize =3D old_ma.fsx_cowextsize;
->> -       } else {
->> -               fa->flags |=3D old_ma.flags & ~FS_COMMON_FL;
->> -       }
->> +       fileattr_set_preserve(fa, &old_ma);
->>
->>         err =3D fileattr_set_prepare(inode, &old_ma, fa);
->>         if (err)
->> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
->> index 79371aa93a61..d9e89e171f3e 100644
->> --- a/include/linux/fileattr.h
->> +++ b/include/linux/fileattr.h
->> @@ -3,6 +3,10 @@
->>  #ifndef _LINUX_FILEATTR_H
->>  #define _LINUX_FILEATTR_H
->>
->> +/* Version UAPI's struct file_attr based on size */
->> +#define FILE_ATTR_SIZE_VER0 24
->> +#define FILE_ATTR_SIZE_LATEST FILE_ATTR_SIZE_VER0
->> +
->>  /*
->>   * FS_COMMON_FL/FSX_COMMON are preserved through an RMW cycle via eithe=
-r UAPI
->>   * flavor. They must NOT include flags that are read-write via one API =
-flavor
->> diff --git a/include/uapi/linux/fs.h b/include/uapi/linux/fs.h
->> index a13c7b32a1bd..f77e2b929f6d 100644
->> --- a/include/uapi/linux/fs.h
->> +++ b/include/uapi/linux/fs.h
->> @@ -240,9 +240,6 @@ struct file_attr {
->>         __u32 fa_cowextsize;    /* CoW extsize field value (get/set) */
->>  };
->>
->> -#define FILE_ATTR_SIZE_VER0 24
->> -#define FILE_ATTR_SIZE_LATEST FILE_ATTR_SIZE_VER0
->> -
->>  /*
->>   * Flags for the fsx_xflags field
->>   */
->> --
->> 2.56.1.dirty
->>
+It contains a lot of datasheet type of tabular information and lists for
+checking up things, and is actually a useful guide now to navigate all
+of this.
 
+The kdoc inclusions from other subsystems than runfd have been removed
+as a result. Also associated kdocs have been rewritten in the style
+and conventions of the respective subsystems.
 
+The supplemental documentation I added fully supplements it (and more),
+and kdoc-inclusions are only used for runfd API.
 
---e3ab99958b4fb5490af4270b75bde387676e8616c005bc8426fc967134dc
-Content-Type: application/pgp-signature; name="signature.asc"
+I made these changes because documentation was not in par with the
+implementation anymore, and any interleaving between subsystem
+changes should be wiped away as spotted.
 
------BEGIN PGP SIGNATURE-----
+The documentation contains detailed information of all phases of the
+container life-cycle and various constraints affecting them.
+There's also code examples.
 
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxSgtAAKCRDmj22qf5IG
-XDYOAPkBPXI0PWeTIstR5LukrbDqlt1u4Y1wuWf91gALvX+/2wD/Qt29J/xGsQcS
-k4UaLw2CA78FqEKISZiwpCtx1OGgBQA=
-=1JoT
------END PGP SIGNATURE-----
-
---e3ab99958b4fb5490af4270b75bde387676e8616c005bc8426fc967134dc--
+Br, Jarkko
