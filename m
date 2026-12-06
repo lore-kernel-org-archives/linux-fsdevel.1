@@ -1,85 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796554837;
-	b=x4hyIdLiY+tAD3FE5u/zYp/Z/7+Nv0uQI4lu67yywYcZImWR5r4heZNXyig+3IxGm+mp
-	 +dD4I04d71xj+Prn3H7N+femnSRqwYS/QP5wmGZaGXSjCnvfar/qHZ9gSeStzR5mYvdAh
-	 +RoPrSX7y8luTl2696ktzDooOw4Ye+8L6xDYuoGdik2TaudAuMMS336LcDZnATndROC6V
-	 0oa5MvnyjvFrG333cEfB6hvdgHI6VrNTrddpv13+cGHj+PRXDa6e1jR/XoV9dhoDEJvWl
-	 EZ/BmsfCC4wQenbADCin+lTEVXJoct7WxBLuZqJhhC2h8O8LyP2DYrO9JYZHnGwnt+w==
+	t=1796557095;
+	b=L8XCK+85FE6Q8ukWd7TG48NDrEu7Re95k1nqZ7uDmFgW0wEre3PaNQz+Q/oNiaB3hu9P
+	 NYt9+1MIuKCos8/Sd8TJ4mKW2sbh7lKQUsop3+KnD05czVXDYS2VMtbl8ny3Qgm0JMpjh
+	 14u1GNNmtDvlo6xZCZMAHHOb/lznu0uNIMoHn8GD4h9na/QrcnfJzarPF8E7kzpb6IYt3
+	 U6t3p++5iFbTOWVfxiZIZ2i4yz0Y1EADfMBixq/AGdMPXJf8s7SPElZWdPDeY2MAabKkH
+	 SxwmA46l3ePAkm77hDODWZMz3qVnyeXWNWd4Aw5QZo5MNQvcMI6gk5mSdYSCW5lFXjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796554837;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=9d5IForXKe/0lsGVZIykFI93LgY6JyJrwzF4M9KzD9c=;
-	b=GLC2SfqW16Yny7xE8PL9edaUSsiXUyLS3YoR74VaI1OXlJBRvIeh8/KAnT1Q4+DF96Bk
-	 Vncoubalk4SdROC8Jx8SmHiKLg2fZAqPTRUZxBrJaN4vLHtiK+MGnGUeyfN4+26amjYuK
-	 v069qMuLadfS5uTeFysBQ7UBm+mkuHSZQsCgCqeoZxBwFp72FlxljE9zRKrb4bxdtuSZX
-	 nrf58otKX563Y9u/B95L77SS7UsMn5xNq31pYidjRow6p+KI+FKCfnSTtQ26PuLx41p81
-	 K7E3du4FifrFIW9iTW/4pW55ttBT0cTaWO4t/aBbFmHiZo5/FjDpKK6k2qcLjEBTc5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796557095;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=qdehj/L3ebN1waede3l8y24rzG4BNc/HyS2W4dykPcY=;
+	b=w0FABbDy4DTbOQemrTKGMEig1xdidwX8ubW75rkBf5bvhsqHYIu/4pRpYOejs7tNIwds
+	 uYiNBYkzvawm+R5sD7PUhqvSrlcxhaQNWJ/4Ox11MjIam1kIKPHo4U6TJY9XkUYt3Fy2h
+	 le3sMKNFq0HUZ5KaZA/3pe0aWijbAkm7t8n9JNkFT8ZxD7eegyuDzmBgBr1Kq9kNr7B2X
+	 t3uEb8Ky7IUkuQPSDLbucZp3/bmxgXhUAlcrJmKDuGl/L5kcqKc4WjQyFp4kkJZ9BCOAX
+	 j79dCGkS/3wC2r/JQWjMfdUg5KLkemZihBSQ7IoCdnZaot1T5wf/KfRsQwHNZEKeL+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eZJVFQIE;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ifzDIwza;
+	arc=none smtp.remote-ip=203.205.221.209
+Received: from out203-205-221-209.mail.qq.com (out203-205-221-209.mail.qq.com [203.205.221.209])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A94C606A335
-	for <linux-fsdevel@vger.kernel.org>; Sun,  6 Dec 2026 11:00:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A94C606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9F94606A33F;
+	Sun,  6 Dec 2026 11:38:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9F94606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eZJVFQIE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796554835;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9d5IForXKe/0lsGVZIykFI93LgY6JyJrwzF4M9KzD9c=;
-	b=eZJVFQIEOIhXAieeKgl24O7IW+p4yv0g88w/zh6VXUZxZpru8DvUTECzlpDkqx7LmNQL08
-	awTvvM87n0sdzhW5lQ2QYL+1igDF0JzzwyJNyKtome/kVm++GKKDRE/h49WbL+Vu+MepZG
-	h4aSzPibBkrJBoSse9homAGiziELyBg=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-211-AoKqqwNpMWa02aXkqclkGw-1; Sun,
- 6 Dec 2026 11:00:29 +0000
-X-MC-Unique: AoKqqwNpMWa02aXkqclkGw-1
-X-Mimecast-MFC-AGG-ID: AoKqqwNpMWa02aXkqclkGw_1796554825
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D749A180058C;
-	Sun,  6 Dec 2026 11:00:15 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 34F98195608B;
-	Sun,  6 Dec 2026 11:00:07 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Sun,  6 Dec 2026 12:00:15 +0100 (CET)
-Date: Sun, 6 Dec 2026 12:00:06 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Chris Mason <mason@kernel.org>
-Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
-	andrii@kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
-	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
-	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
-	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
-	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
-	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
-	emil@etsalapatis.com, ihor.solodrai@linux.dev,
-	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [RFC PATCH v2 8/8] signal: move group_leader into signal_struct
-Message-ID: <axVANhbORkGcrITl@redhat.com>
-References: <20261204233428.14861-1-mason@kernel.org>
- <20261204233428.14861-9-mason@kernel.org>
- <axQsx5oQQZVvd39o@redhat.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ifzDIwza
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796557090; bh=qdehj/L3ebN1waede3l8y24rzG4BNc/HyS2W4dykPcY=;
+	h=From:To:Cc:Subject:Date;
+	b=ifzDIwzaALGwziwkHW4plO12/cUI4a/Y74Wwe6aem5yuBLYCiZu5kl5VWDjyb/8hY
+	 UKqcaG0EYGGWYQAQMq7bPwlRyCddGqe4xA0SyJZU3gU9am4CFIrDvzBImF/azsyYEg
+	 MkIT5m4/vwVMQFCgrygg3Hkez6jbNReHx83SY5To=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 98312459; Sun, 06 Dec 2026 19:38:03 +0800
+X-QQ-mid: xmsmtpt1796557083tcs6gmkju
+Message-ID: <tencent_8B77365D820A03A16DF87AB48716BB531C07@qq.com>
+X-QQ-XMAILINFO: M1rD3f8svNzn4NIMJdFeCJeM/tY8aw20LEaycwIs3gOxaYo/K0ewQa4mr2jyNP
+	 ZictNByAZYCwcOYhV6BoIy2xwHTZId+NEc9C7TUUHT72cDs0+CeGbfJvIYwq97MCwqH+gCWaNnTU
+	 GqRJ61XQys7eFmnR/JlB6nOke4Ecd0eYL66d7v3xC0uZ+8kDoSmgEwKjZnDgRXkzw4+vkuYjaoLd
+	 WdA6AyZHHyZUmybbQyv1mPTCeqbgtlryAut0QXWQBGN26mM3bVHEdRnoheDRV7/8IzdrFUPyy+ii
+	 ag2IthreCfneLi9WpFC7UTF+OGZ49+38OfMMl5mq/NKH72aHM/Bl6YdVu7juxeCQgS56Soersuhd
+	 4aLtqSFS2Cz9+dnWVolIU5slfLj4qKTBY9UCUJl00OFKKelHRxYvi0o/lazVEVSlhxaG1LE8fays
+	 1pztcUi0p7vXwxmwtXsjlrHuTXeD2bzxqa8whOS/e8rDh+WzHeDIeZhDAqT+wowCrqbBAx2kfALv
+	 hoE4HqZL1X3phZtl5Ca9IKdX0dumB2+U0pJe9QsfNdQ6qgZrMmM2t7cRBvbu6kW82M0+t8+ckgFW
+	 miSm7CpBbaK0JCLhm2MZlKR4cBpUd4Ns7x9xoDZ8V6ncCmYbJnpRrzzdM6fvpTCwcEbmaemDCV41
+	 DypdA0fUTKUsTRavtbEGjD0kRMUF3BboIOY78saETDaey9lsDaU5AvDfLU++kcQqAZElOe7OdG9w
+	 i3fJ+Wooce4CcpToZpLPndxgPAyn8KUBQAQQ3DPdgSGJMJ70/lKCPQS0vNj1Muc3etZTw7nSNA+k
+	 hT+5tAroG/EkqwphtTeJR5XJ1RKx1/Fbfn9Mz5URlKSxhXu41swCdSyk/71J3kjQ+KgAD/o1e7OI
+	 qIDBbcaoHQlGr7EDRPbsLCvEAWDCxTpLHxm4eMhDjcanAj30ji0FHrZcHb9rz6qRtrhUeTKaX3JN
+	 WqKwP2MUA5epv5eFBMqAp0V2OonvmkxsqlkkbM6b+RYdvPTMMx9cn2h3oKxELdaKNyHtmL+1N4tk
+	 5Xl3FElICFFJSSUFsH7zEhMPK43Qfe4I7sTVuXC8ACFxvmkAUmYTwqesGMJyo=
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+From: Jingyi Sun <1045704958@qq.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Jan Kara <jack@suse.cz>,
+	Matthew Wilcox <willy@infradead.org>
+Cc: linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jingyi Sun <1045704958@qq.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] mm/page-writeback: avoid 32-bit truncation of balanced_dirty_ratelimit
+Date: Sun,  6 Dec 2026 19:38:00 +0800
+X-OQ-MSGID: <20261206113800.9749-1-1045704958@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -89,47 +81,68 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axQsx5oQQZVvd39o@redhat.com>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Content-Transfer-Encoding: 8bit
 
-On 12/05, Oleg Nesterov wrote:
->
-> --- x/kernel/fork.c
-> +++ x/kernel/fork.c
-> @@ -773,10 +773,15 @@ static inline void free_signal_struct(st
->  	kmem_cache_free(signal_cachep, sig);
->  }
->  
-> -static inline void put_signal_struct(struct signal_struct *sig)
-> +static struct task_struct *put_signal_struct(struct signal_struct *sig)
->  {
-> -	if (refcount_dec_and_test(&sig->sigcnt))
-> +	struct task_struct *leader = NULL;
-> +	if (refcount_dec_and_test(&sig->sigcnt)) {
-> +		leader = sig->group_leader;
->  		free_signal_struct(sig);
-> +		free_task(leader);
-> +	}
-> +	return leader;
->  }
->  
->  void __put_task_struct(struct task_struct *tsk)
-> @@ -792,9 +797,10 @@ void __put_task_struct(struct task_struc
->  	security_task_free(tsk);
->  	exit_creds(tsk);
->  	delayacct_tsk_free(tsk);
-> -	put_signal_struct(tsk->signal);
->  	sched_core_free(tsk);
-> -	free_task(tsk);
-> +	leader = put_signal_struct(tsk->signal);
-> +	if (tsk != leader);
-> +		free_task(tsk);
+In wb_update_dirty_ratelimit(), balanced_dirty_ratelimit is computed with
+div_u64() and then clamped to write_bw:
 
-OK, this won't work if somebody increments signal->sigcnt, but probably
-__put_task_struct() can check tsk == tsk->signal->group_leader before
-put_signal_struct(). Still not sure...
+	balanced_dirty_ratelimit = div_u64((u64)task_ratelimit * write_bw,
+					   dirty_rate | 1);
+	if (unlikely(balanced_dirty_ratelimit > write_bw))
+		balanced_dirty_ratelimit = write_bw;
 
-Oleg.
+Because balanced_dirty_ratelimit is unsigned long, on 32-bit architectures
+the 64-bit quotient is silently truncated to 32 bits before the comparison
+against write_bw.
+
+When write bandwidth is moderately high and dirty_rate is small during an
+estimation interval (e.g. dirty_rate == 0, making the divisor 1),
+(u64)task_ratelimit * write_bw can exceed 2^32 (starting around 181 MiB/s
+with pos_ratio == 2.0 or 256 MiB/s with pos_ratio == 1.0 on 4 KiB pages).
+If the truncated 32-bit result wraps below write_bw, it bypasses the clamp
+and stores an erroneously small value (or zero) in
+wb->balanced_dirty_ratelimit, distorting wb->dirty_ratelimit updates.
+
+This was verified on QEMU ARM32 (virt, cortex-a15): with
+write_bw = 131072 pages/s (512 MiB/s), task_ratelimit = 131072, and
+dirty_rate = 0, balanced_dirty_ratelimit wrapped to 0 instead of being
+clamped to 131072; with write_bw = 200000 and task_ratelimit = 21475, it
+wrapped to 32704 instead of 200000.
+
+Clamp the u64 quotient against write_bw with min_t(u64, ...) before
+assigning it to balanced_dirty_ratelimit.
+
+Fixes: bdaac4902a82 ("writeback: balanced_rate cannot exceed write bandwidth")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
+---
+ mm/page-writeback.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/mm/page-writeback.c b/mm/page-writeback.c
+index 0694ec4098f6..e43418af3c49 100644
+--- a/mm/page-writeback.c
++++ b/mm/page-writeback.c
+@@ -1379,13 +1379,13 @@ static void wb_update_dirty_ratelimit(struct dirty_throttle_control *dtc,
+ 	 * the dirty count meet the setpoint, but also where the slope of
+ 	 * pos_ratio is most flat and hence task_ratelimit is least fluctuated.
+ 	 */
+-	balanced_dirty_ratelimit = div_u64((u64)task_ratelimit * write_bw,
+-					   dirty_rate | 1);
+ 	/*
+ 	 * balanced_dirty_ratelimit ~= (write_bw / N) <= write_bw
+ 	 */
+-	if (unlikely(balanced_dirty_ratelimit > write_bw))
+-		balanced_dirty_ratelimit = write_bw;
++	balanced_dirty_ratelimit = min_t(u64,
++					 div_u64((u64)task_ratelimit * write_bw,
++						 dirty_rate | 1),
++					 write_bw);
+ 
+ 	/*
+ 	 * We could safely do this and return immediately:
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
 
