@@ -1,72 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796540269;
-	b=NOj9Ic7AmSazYBD83oHjXzr8SfhrJyhkQzhO/OBEJZVwyZZqRl08WSMDyOxuE8gKpZ4k
-	 y48PVK0guhBEe6uOoFgJzyr8nRLqN9NU21yceXxyh6WwGXSi0Rk/91eJfS7cI2OQja/jv
-	 rzeCPETVQJuD1jJbobdElibFXHT5K1y8eZO0oUMZunUqxeQje1ngNZl4AXzUnfk/YdL1/
-	 Rs56Dmo523YZYn4DTpDn+FBjU77wvRRhzjGDfV5UmIIjCeRQSZLBrITUPDgXMsR+P+blN
-	 OD5pArzTb6zoL8vPjnl8tumAsm2IfV6sb5WXmiWIG2kqAWAB8tNB4vE/M9J1q3rU0eQ==
+	t=1796544363;
+	b=O4EvDaCSNpuoMZJ4EayTNrkxMLChqIaPWPP6ZKtbkYUSyPpUg3dDuQ9EOg7uilwGhtSQ
+	 w8/8OLwlk1wZus8+AMfytl0AsqvvS2BPCfiP4NJ7zl73IuDbzncyaaeRxHj307w+wqe4H
+	 TXpB/EHJw/5Xgy9ogcntG9ihS7AdJpKDM7/A2cZWLHVT1xdyFMrevGiEPaaCndEuRcUba
+	 099Nm6UroAPiEvN74ByxZmAQ+UwVabT0beI3Tg5LKGOZr/5DTZa/vAilhzrysUtU5JiWF
+	 YwVSAqpaaSK/TfmC5djuQUZQudSESr+kIF/uoFXg6anfjSoSh08jWworMEUDaWqxyNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796540269;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Assisted-by:
-	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=5LULr3dAAPDC4zDq47kUcsB26bsv0fxF/bnXToQQhPw=;
-	b=TheXmwMnzcsBPgpn6gmRBUJsrPwG0RI5Ztq8AF9WgkQfrre4OFamOu7pbWcMNaOBdjQ3
-	 EK7HbSw97kuV3ZSuGmcUGxJCOu88dhiT9Pwb8pZ3uA48PcRDFDWdtTMTrqbT67TYWPKl3
-	 wpTWwdepgPhARZTAdMQs5tzCL5vJgEoQVoy9GWspQc+w5ccK+tkMSxjdR2HY4xuY/nueG
-	 u+xOM3q2jEh2ACU5Ic7YyjkyfMLtdV0Q1cCJ31Px3A7UX73CLAqeOhVdUFaJ0NGVkGcZr
-	 NCExfTrUeNcaBTdgFVXsZUFe2+yWyjOG3g/yjJ8INMKC9XzlmXwYHTaSW4qeMTnDWGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796544363;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yxjyx9bU9LsGzhWSYjiKWm7o7hEC/ULyF2Js+e3ytqw=;
+	b=qbn3CKnonHbeozoTLP+1Q1THjhELUVN/Xss21j8IJX20zJbjm/9SHvaRE9DQ7mGXHUJQ
+	 MvzejySvwBCqW7ElZPbDd6ssR3i609YLvurq1MUAM890T38jsJn3Sr22IIwKb68dm4irx
+	 R5O+l3F5qQ+/Ht/XDwGejSer/1N0tDzFWGf+RRZZzi4GmcAC9eTrf5AV/87bsZSKi+0e0
+	 wsSPCaVT+hy01JQa9CTVXdwRKx6T3YEnVbdhD5nIfNiUl6mSnDRKp7SQ2+WI3VYLhe27d
+	 ikNI/X5jLIF0pxFmO65RHCgONkAvSHwvDUxvytnmxwGbLa0gyZhAFGZHi9kiUzb1Phg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tychen.cc;
-	spf=pass smtp.mailfrom=tychen.cc;
-	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b="cKQK1/Bp";
-	arc=none smtp.remote-ip=104.207.68.11
-Received: from out-93wp-a11.jellyfish.systems (out-93wp-a11.jellyfish.systems [104.207.68.11])
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=txQPnVRv;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=Nvz6+zKP;
+	arc=none smtp.remote-ip=125.209.209.22
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A5E7606A33B
-	for <linux-fsdevel@vger.kernel.org>; Sun,  6 Dec 2026 06:57:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A5E7606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B31BB606A31F
+	for <linux-fsdevel@vger.kernel.org>; Sun,  6 Dec 2026 08:06:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B31BB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=cKQK1/Bp
-Received: from fedora (ec2-52-197-241-54.ap-northeast-1.compute.amazonaws.com [52.197.241.54])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jhwz22CWgz2x9B;
-	Sun, 06 Dec 2026 06:57:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
-	s=spacemail; t=1796540257;
-	bh=5LULr3dAAPDC4zDq47kUcsB26bsv0fxF/bnXToQQhPw=;
-	h=From:To:Cc:Subject:Date:From;
-	b=cKQK1/Bp4kjYyUmRqPMvPcHeXaNJbr/A5bk4MvpPXrfyww0AXBlc247xHiYlUaNzJ
-	 gPvLnVnY6zSa77jUFRKaX4M7BEkAYsJZvm2P40M4Ki9HUp0BWPpANaYORz9U08ew0i
-	 oNhk2Ee9HqF3dRJiy3N7xcJTk2rP1PRhg0HRTviB0nfhNiCdqOU9wn2dZQH3NSCA/Y
-	 cggWhCbsAyedw9WqkCWD2nTB2N6upmNTxMqpf25OaxIM8baBFaWzoP1hxaUUecLbCh
-	 5O26Dq3W/dI7NK/mDnFjc5o7vNV0Po7hMgXyfdQXvN0bv17lVMnfm1BJ/pbLwHw7YI
-	 7Cz5Y5C/glxlA==
-From: Tianyi Chen <hi@tychen.cc>
-To: Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <cel@kernel.org>
-Cc: Tianyi Chen <hi@tychen.cc>,
-	Alexander Aring <alex.aring@gmail.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-fsdevel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] filelock: trace the conflicting lock when a request is refused or deferred
-Date: Sun,  6 Dec 2026 15:57:27 +0900
-Message-ID: <20261206065727.16871-1-hi@tychen.cc>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=txQPnVRv;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=Nvz6+zKP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796544354;
+	bh=qIpYg+8XG6REU4U56wHE0tbpO21h7v3yrSNf7V3JdBk=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=txQPnVRvQOWMLj+TKW/mPpYqlx0zLsozsQ9lhyD0VbsI/C7z0QIPxHKjNeXGoM/Kg
+	 tyIdA5mG5CPXqdiKUp8NUFcT9qiBG3U71JdNzkTmmBlAw0km4VSNMF+A9E3LXJu68x
+	 7BJGIE/dpgmFSoxy1G1KlYChaFWRusjuPhLrcO7m/9u9halo4u+l9eVDaYH7n6n2Ex
+	 w7ho6sPpiTRZVUAuvT/xdwEtrcvquB0QD6TADwlNFG6iQhu2xUAKKUGECcdc5zA4MC
+	 KJPayAteuwfeFfJ8Dwd2yBUMLip89faNrZMjD0TKploJ/E4zvkWGr8E6CukYheS1Os
+	 isqnLU9QQZeRw==
+Received: from kr1-hmac-real-1 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id RDzsKpW2Q62cnWdQTPvSBg
+  for <linux-fsdevel@vger.kernel.org>;
+  Sun, 06 Dec 2026 08:05:54 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796544354; bh=qIpYg+8XG6REU4U56wHE0tbpO21h7v3yrSNf7V3JdBk=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=Nvz6+zKP2tvMbWUiwzJzmvzmYVhHiq+5zkWAiaO9rvNklkPhB8gXXHUj9CO/501Mz
+	 Tvo5AwWu6T+oT5uaozH85Q/52MqTFjRaTqthvV/VbvTA6LNmOkHlbWDgWfsqKKFSv0
+	 QXr5ce7aPZwzJQU6wHkbnajmqRMqs4UkMP0TJNzFYGBkLA01WcyrLgsBVVd/xV1D6Z
+	 XGO5PKEuNikVzzLDv7MhShGSh2YFHVN0TnXwCyD31QLbwI/40sw8q2v6NQygqAmTgp
+	 hFzEzTYJgs7kOi+f1OGVdP07ueEj2oqonbyOZYCnyA3e9Svx5uzmvu1/BjLTeG5q5o
+	 td57+xdUyB0pQ==
+X-Session-ID: sRMVLA1ZRFimXZhURc+XCA
+X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: eqYwFxMlFqJZ+HmdFxvw+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id sRMVLA1ZRFimXZhURc+XCA
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sun, 06 Dec 2026 08:05:54 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Viacheslav Dubeyko <slava@dubeyko.com>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] hfs: clamp catalog key name lengths during comparison
+Date: Sun,  6 Dec 2026 17:05:54 +0900
+Message-ID: <179653694340.214440.12479717968527317326@skku.edu>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -76,151 +88,103 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Assisted-by: LLM
 Content-Transfer-Encoding: 8bit
-X-Envelope-From: hi@tychen.cc
 
-A SQLite writer retrying F_SETLK never joins the kernel wait queue.
-When a frozen process held the conflicting lock in my test, the writer
-got EAGAIN but /proc/locks showed no waiter. The new event identified
-the blocker on byte 120. A later F_GETLK can only describe a conflict
-at query time, not the one that caused the refusal.
+The catalog key comparison trusts the embedded Pascal string lengths.
+A corrupt length can make hfs_strcmp() read beyond the fixed-size name
+arrays, including on paths that copy keys through hfs_bnode_read_key()
+without calling hfs_brec_keylen().
 
-Trace the request and conflicting lock together while fs/locks.c still
-holds the file-lock context lock. This also records blocking requests
-that are deferred and POSIX deadlock refusals; it does not change lock
-or freezer policy. For OFD and flock locks, blocker_pid is the recorded
-PID, not the identity of every task that can release the lock.
+Clamp both operands at the format's HFS_NAMELEN limit at the comparison
+boundary. Report the catalog corruption and recommend fsck.hfs when a
+length exceeds that limit. This preserves valid fixed-size catalog index
+keys, whose outer key length does not describe the embedded name length
+exactly.
 
-This patch was developed with coding-assistant help.
+The malformed-volume reproducer reports:
 
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Tianyi Chen <hi@tychen.cc>
+  BUG: KASAN: slab-out-of-bounds in hfs_strcmp (fs/hfs/string.c:87)
+  Read of size 1 at addr ff11000011bd1ace by task test/115
+  hfs_strcmp (fs/hfs/string.c:87)
+  __hfs_brec_find (fs/hfs/bfind.c:78)
+  hfs_brec_find (fs/hfs/bfind.c:147)
+  hfs_readdir (fs/hfs/dir.c:103)
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
-No code changes since the RFC. Added Jeff Layton's Reviewed-by.
+Changes in v3:
+- Report overlong catalog keys with a ratelimited corruption message and
+  recommend fsck.hfs, as suggested by Viacheslav Dubeyko.
+- Include the decoded KASAN trace and add Cc: stable@vger.kernel.org.
 
-Link: https://lore.kernel.org/linux-fsdevel/20261201163611.467129-1-hi@tychen.cc/
+Changes in v2:
+- Replace the record-size equality check with Viacheslav Dubeyko's
+  suggested comparison-boundary fix.
+- Clamp both embedded name lengths to HFS_NAMELEN, covering keys read
+  through hfs_bnode_read_key() while preserving fixed-size index keys.
 
-Built and tested on mainline 19cc08c1a6a6 (v7.4-rc5) in one KVM boot
-(no dmesg warnings): no event on uncontended acquisition and release;
-the expected conflicts appeared for POSIX, OFD and flock refusals,
-deferred POSIX and flock requests, a POSIX deadlock, and the frozen
-SQLite writer case.
+Before (decoded with scripts/decode_stacktrace.sh; unreliable frames
+removed):
 
- fs/locks.c                      | 16 +++++++---
- include/trace/events/filelock.h | 55 +++++++++++++++++++++++++++++++++
- 2 files changed, 66 insertions(+), 5 deletions(-)
+BUG: KASAN: slab-out-of-bounds in hfs_strcmp (fs/hfs/string.c:87)
+Read of size 1 in hfs_strcmp
+hfs_strcmp (fs/hfs/string.c:87)
+__hfs_brec_find (fs/hfs/bfind.c:78)
+hfs_brec_find (fs/hfs/bfind.c:147)
+hfs_readdir (fs/hfs/dir.c:103)
+iterate_dir (fs/readdir.c:114)
+__x64_sys_getdents64 (fs/readdir.c:404 fs/readdir.c:389)
+do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
 
-diff --git a/fs/locks.c b/fs/locks.c
-index 6e4ff7fce..5c3ab48c3 100644
---- a/fs/locks.c
-+++ b/fs/locks.c
-@@ -1178,10 +1178,12 @@ static int flock_lock_inode(struct inode *inode, struct file_lock *request)
- 		if (!flock_locks_conflict(&request->c, &fl->c))
- 			continue;
- 		error = -EAGAIN;
--		if (!(request->c.flc_flags & FL_SLEEP))
--			goto out;
--		error = FILE_LOCK_DEFERRED;
--		locks_insert_block(&fl->c, &request->c, flock_locks_conflict);
-+		if (request->c.flc_flags & FL_SLEEP) {
-+			error = FILE_LOCK_DEFERRED;
-+			locks_insert_block(&fl->c, &request->c,
-+					   flock_locks_conflict);
-+		}
-+		trace_filelock_conflict(inode, request, fl, error);
- 		goto out;
- 	}
- 	if (request->c.flc_flags & FL_ACCESS)
-@@ -1260,8 +1262,11 @@ static int posix_lock_inode(struct inode *inode, struct file_lock *request,
- 			if (conflock)
- 				locks_copy_conflock(conflock, fl);
- 			error = -EAGAIN;
--			if (!(request->c.flc_flags & FL_SLEEP))
-+			if (!(request->c.flc_flags & FL_SLEEP)) {
-+				trace_filelock_conflict(inode, request, fl,
-+							error);
- 				goto out;
-+			}
- 			/*
- 			 * Deadlock detection and insertion into the blocked
- 			 * locks list must be done while holding the same lock!
-@@ -1279,6 +1284,7 @@ static int posix_lock_inode(struct inode *inode, struct file_lock *request,
- 						     posix_locks_conflict);
- 			}
- 			spin_unlock(&blocked_lock_lock);
-+			trace_filelock_conflict(inode, request, fl, error);
- 			goto out;
- 		}
- 	}
-diff --git a/include/trace/events/filelock.h b/include/trace/events/filelock.h
-index f11284be0..93a1f064b 100644
---- a/include/trace/events/filelock.h
-+++ b/include/trace/events/filelock.h
-@@ -120,6 +120,61 @@ DEFINE_EVENT(filelock_lock, flock_lock_inode,
- 		TP_PROTO(struct inode *inode, struct file_lock *fl, int ret),
- 		TP_ARGS(inode, fl, ret));
+After (the v2 fix, retained here): no sanitizer trace was emitted and the
+same reproducer completed cleanly.  The new corruption diagnostic was also
+observed.
+
+v1: https://lore.kernel.org/all/179619831256.1663618.8521911735854986516@skku.edu/
+v2: https://lore.kernel.org/all/179636379461.1106205.15423253231491526241@skku.edu/
+Review reply: https://lore.kernel.org/all/179643157798.1720718.7241695804078445905@skku.edu/
+
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
+
+A reproducer is available on request.
+
+ fs/hfs/catalog.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/fs/hfs/catalog.c b/fs/hfs/catalog.c
+index 76924783b136..5235189566bf 100644
+--- a/fs/hfs/catalog.c
++++ b/fs/hfs/catalog.c
+@@ -171,6 +171,7 @@ int hfs_cat_create(u32 cnid, struct inode *dir, const struct qstr *str, struct i
+ int hfs_cat_keycmp(const btree_key *key1, const btree_key *key2)
+ {
+ 	__be32 k1p, k2p;
++	unsigned int len1, len2;
  
-+TRACE_EVENT(filelock_conflict,
-+	TP_PROTO(struct inode *inode, struct file_lock *req,
-+		 struct file_lock *blocker, int ret),
+ 	k1p = key1->cat.ParID;
+ 	k2p = key2->cat.ParID;
+@@ -178,8 +179,14 @@ int hfs_cat_keycmp(const btree_key *key1, const btree_key *key2)
+ 	if (k1p != k2p)
+ 		return be32_to_cpu(k1p) < be32_to_cpu(k2p) ? -1 : 1;
+ 
+-	return hfs_strcmp(key1->cat.CName.name, key1->cat.CName.len,
+-			  key2->cat.CName.name, key2->cat.CName.len);
++	if (key1->cat.CName.len > HFS_NAMELEN ||
++	    key2->cat.CName.len > HFS_NAMELEN)
++		pr_err_ratelimited("corrupted catalog key, run fsck.hfs\n");
 +
-+	TP_ARGS(inode, req, blocker, ret),
-+
-+	TP_STRUCT__entry(
-+		__field(u64, i_ino)
-+		__field(loff_t, req_start)
-+		__field(loff_t, req_end)
-+		__field(loff_t, blocker_start)
-+		__field(loff_t, blocker_end)
-+		__field(fl_owner_t, req_owner)
-+		__field(fl_owner_t, blocker_owner)
-+		__field(dev_t, s_dev)
-+		__field(pid_t, req_pid)
-+		__field(pid_t, blocker_pid)
-+		__field(unsigned int, req_flags)
-+		__field(unsigned int, blocker_flags)
-+		__field(int, ret)
-+		__field(unsigned char, req_type)
-+		__field(unsigned char, blocker_type)
-+	),
-+
-+	TP_fast_assign(
-+		__entry->s_dev = inode->i_sb->s_dev;
-+		__entry->i_ino = inode->i_ino;
-+		__entry->req_owner = req->c.flc_owner;
-+		__entry->req_pid = req->c.flc_pid;
-+		__entry->req_flags = req->c.flc_flags;
-+		__entry->req_type = req->c.flc_type;
-+		__entry->req_start = req->fl_start;
-+		__entry->req_end = req->fl_end;
-+		__entry->blocker_owner = blocker->c.flc_owner;
-+		__entry->blocker_pid = blocker->c.flc_pid;
-+		__entry->blocker_flags = blocker->c.flc_flags;
-+		__entry->blocker_type = blocker->c.flc_type;
-+		__entry->blocker_start = blocker->fl_start;
-+		__entry->blocker_end = blocker->fl_end;
-+		__entry->ret = ret;
-+	),
-+
-+	TP_printk("dev=0x%x:0x%x ino=0x%llx req_owner=%p req_pid=%d req_flags=%s req_type=%s req_start=%lld req_end=%lld blocker_owner=%p blocker_pid=%d blocker_flags=%s blocker_type=%s blocker_start=%lld blocker_end=%lld ret=%d",
-+		MAJOR(__entry->s_dev), MINOR(__entry->s_dev), __entry->i_ino,
-+		__entry->req_owner, __entry->req_pid,
-+		show_fl_flags(__entry->req_flags),
-+		show_fl_type(__entry->req_type),
-+		__entry->req_start, __entry->req_end,
-+		__entry->blocker_owner, __entry->blocker_pid,
-+		show_fl_flags(__entry->blocker_flags),
-+		show_fl_type(__entry->blocker_type),
-+		__entry->blocker_start, __entry->blocker_end,
-+		__entry->ret)
-+);
-+
- #define show_lease_break_flags(val)					\
- 	__print_flags(val, "|",						\
- 		{ LEASE_BREAK_LEASE,		"LEASE" },		\
-
-base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
++	len1 = min_t(unsigned int, key1->cat.CName.len, HFS_NAMELEN);
++	len2 = min_t(unsigned int, key2->cat.CName.len, HFS_NAMELEN);
++	return hfs_strcmp(key1->cat.CName.name, len1,
++			  key2->cat.CName.name, len2);
+ }
+ 
+ static int hfs_cat_validate_found_cnid(struct hfs_find_data *fd, u32 cnid)
 -- 
-2.56.1
+2.43.0
 
