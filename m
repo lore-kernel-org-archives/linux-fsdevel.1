@@ -1,83 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796567390;
-	b=MxPNtxJY3RCg7QyyanfEm/Bpiij5XQpfZ0IudAuEHgSrcWNkxpydiopkoQBqMGPRDIa6
-	 NUkRF4Pp43wMQzWf7azyJwfqCpYcw7KwZsFpLknHyrSMea8KytuXHYSPQV9kRGe1GrD4P
-	 +JQHZNZPLn4HhWYzUIF1CTe3tj3YBgtwPjsUlqh5lcnEglYdl4h/bZTq22Xnf6T2O4U3W
-	 B2xwUMw/f3DqdiWD1/fXSJQVD9HK1lfhFeFoDc8OcS+LNaF0orrXWnCfkn5bScvaUcMr1
-	 I6TZlb53KILEc4b7z1VCF4kACGr2z5ExVptw6//DyuRRlQZp0aM5Q0tccLCRb8MRE/g==
+	t=1796568015;
+	b=LNRnI+M1cqYyYvMaPOFc0zLGLD4hOKwtSAHGfaxdywVAWUtODiQr4UL609fVZMEaVFkB
+	 V5582JxKh/2aEHJeqA44lKolJaYGuVymZKGFwZTqWZj/W0MOb/boYSq1bDqXocvnyv5cJ
+	 uMnx19OySrybYlsdBhpjFOHrmBHCqpvcIeElyi9aHtqloWz9u+S0PSWTCpvaaI/lOuzfH
+	 AlH6dz1Jp1OtH4iyfmEQ35hTdS+wgdoNme16tHch/bQkwfjctANLdVK4q0hadOAdsug+J
+	 T1QLx+RvnDHH1ruZ1EchPPORcipHjZ3MAjkdB8eJ5vX8uyxM/guOaZ4imaCnUEWYVRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796567390;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=DjKqPUPUJXAtCzzV8pMJFqZ0uOiJrtOJaXOmAJJ4ed8=;
-	b=2svN3Dw8HA43Md1mfSl/xq1fe+DRy1IU/slE+a9LrLeBUvZEbqOU9mkwA6ewvbX7GAs2
-	 wKwa5clm+pUrc+lOfF30a7Tthzb9UQlzR0fcTbIV3AQyWi12tZu71JE/mGGceJB8TYkoP
-	 wbtVflEdOsccrQz98yJocq8uZVZetVvtZ4CPlQuTGTmSQDXW4OuMH0EH1X6nGbnKFrAGQ
-	 Ts9VAlZ2ET1+mQQoYVR5xeRepBghKqmVNbLHhBx+T2ZNxqAqWmYvrUGByN7ugFnfnJRQR
-	 FWX5jcrxBBNgZsc2Vb3krA7Oa1fr1mg/4k7op1JOLoSYvOeW23+W6c0juwOJofmylCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796568015;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=7+MoBgrlmdRO2e8v4aHkGsWu67Bc0ZVybep14OcXuCY=;
+	b=YcwQ6GBQky6ScNlLQbBl+TJ5FKa6JYokRFypGu8yw3HNH+8Zu442xVABauUWBKHEsfoQ
+	 aUfluc0seueUp8LLQVwUNWf7ko6TQAlwVdSZ8CdDXcRFACa4de36WoTDHxGqdJTJDsii/
+	 xYa5cI1zkLumYWFOybx7jD7MLpTNclB9G+ydNnsJEkz7JcXzTO4A+Xr6u9vzxbXq6vjhw
+	 6uIaRyGI3ut4O79M01OfzSGpHSMO25X+VlSb63YpGyhpLAVA7xevnM24eCdwjxOtj0ZTV
+	 Fup2c0efiW3ZPWuL08LQ4aPDNLFt+m1iWE3b8Eb2dZQXMtzTB1XMmBMr0/1lwcSsv7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r3kvn2+v;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="ZyzBulA/";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B903C606A332
-	for <linux-fsdevel@vger.kernel.org>; Sun,  6 Dec 2026 14:29:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B903C606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC442606A31F
+	for <linux-fsdevel@vger.kernel.org>; Sun,  6 Dec 2026 14:40:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC442606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r3kvn2+v
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso1009845f8f.2
-        for <linux-fsdevel@vger.kernel.org>; Sun, 06 Dec 2026 06:29:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796567388; x=1797172188; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=DjKqPUPUJXAtCzzV8pMJFqZ0uOiJrtOJaXOmAJJ4ed8=;
-        b=r3kvn2+va/0vIN15MJfj05SKSnUtYRTcQsbQI1vwmVptjO0+rSJzwsGe9Zd+TvZOWU
-         fgH0puhqJRawfH+DgdBbmmpK6StJ331rzy/dpUsh0BX8M+3PLHpTvN6R10RlUnKTFjwW
-         ljVJnuYBr5kTrgMgIoYRMJ9j5OIoc7Z08MNQ9li3mpwJDPZrDnEK1UxgIe0901ZVZx5P
-         1k77CIpcjFLTuArYq5XF3v5r68k64W0A0vNkaEICZKda7+VozUlO06D9a2nAtV99Qztv
-         hECUndCF9HHIgM7/RXnaiNwOj6XweTqXQIsWEJ0nyfeuQU5ibK60AcV6uZLxhdcz62A+
-         6F4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796567388; x=1797172188;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=DjKqPUPUJXAtCzzV8pMJFqZ0uOiJrtOJaXOmAJJ4ed8=;
-        b=cyh1tae9rb7EUpbQROtWLbzuFOCTfX+NG03CWSWfdtPQWaqOD7UgnH1bmlMLkTag6Q
-         dlvvNHUfJ61MLTwNNJNKBByj6/vLrZ1JWgErM8p4CUuDada3JYq0RG+Tv1m+o83XR+ON
-         FQ48Izkl+S3/r6K84nylgo4vHUA+qNsNsihH/Ruff4f/7g8ec+477eDfHvIveNQEtdjM
-         ikcRyhXWSpjJLkyrF0Fj/Cm+BwdNk0v0Qp57hNUuuBMyyhCL8IKW3ScYKxe37Wf8ILFz
-         jl5/xktpQ/gi9lfExI18wXCff9vKSuVSo0CO6cgBLbDuvfUL/nj3Vst/yARCTmtXUv8w
-         2Mog==
-X-Forwarded-Encrypted: i=1; AL+hErFyQfILKgFSszlKIrRBr1PUnTvkNILS3Xe5VAUO09Ww+FTwkrmrvYuVh/FU19NQrjQtu8bIfp8WbXgCg4XE@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhm+AJUnDcyt3l695SCPZ414XRuBy+5/XwoN7fg9bsVbXgGsbQ
-	sfcUVOwr80ei5mqX8QSNW3rbcd65mgMZ7zu/Mwov+8UsEHOlSU73pQVb
-X-Gm-Gg: AZFdTZcqxfqTFLW/ycfhPF5AsmwZTmIMp9nUqYEPbM7088MWyTQywo4NJ4hI9922o2T
-	9zf7eVUYZZDqYAPtzO+oiQ1SO3W+6ObeqKH79dt5jos1ctKz97rmtvt6wTq49hH8Tqx2+9tb4fw
-	Q7SBVvqBOrSfBn/FWRrasW31MykMMHKJMoHjh9VHhxQ7FH5YEObAx2/e+3zEQ8KTzdy2Qe+EUxI
-	iXCvcfjJV1058MCRwAqtr5cUQbk+qMfevg15HRq7hsmnt+PXeKXtDDVAaeFcnODeTtQEAQhUyxj
-	XFmq9QyenBVVO57eHvkP/sMk9kFv1jOiyUfJr0Tgd+oP+xs2iJJB4Q8eRYpF1r8Awtvn3ll4VgD
-	KoCv9mF1cy1dhu0DyBRyJ1VvfmQH8M7Wd4gIVNy6i+LpMQn3KRmA7SfEiVheHMa0hqQMEpqoqcx
-	J9o8fwcfqW8f0o1TCBapDslcrwfTPkvVRnXJJI4Gll2Z86WJ0A6mLKmwgA6zIQZ1MxQ6s2b5vqf
-	e5j3EvSpzapiaSVYEyY8qo34ATxIqeQcCVNlfOBcr87NQaqeRrkwGJDbq7IB2njoZk/DiiY40vh
-	PaA48AioMYDCYlDe2WY+m3LtsQ==
-X-Received: by 2002:a05:6000:2b89:b0:4b3:71c7:42bb with SMTP id ffacd0b85a97d-4d1e8dbce66mr9927899f8f.19.1796567387740;
-        Sun, 06 Dec 2026 06:29:47 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174d08d42sm16730155f8f.55.2026.12.06.06.29.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 06:29:46 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZyzBulA/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796568013;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7+MoBgrlmdRO2e8v4aHkGsWu67Bc0ZVybep14OcXuCY=;
+	b=ZyzBulA/F8ND/9yHjmWTY+lB8eY04WUzFm/44Z28YAnnWTRXW6ldMN/X+Eu/6104b2pQ6b
+	ni7BUBzcE2tA9NXDKRgl+z/zsSEh7BIjmLx4JwXyKYbVLZM1z4qMaV3o0BfymGvXskincj
+	nR3Tp4zSx+ZxX33TMbYJrEcW72nOdec=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-587-aN5oaIEmMUOkBp8csXiYtw-1; Sun,
+ 6 Dec 2026 14:40:11 +0000
+X-MC-Unique: aN5oaIEmMUOkBp8csXiYtw-1
+X-Mimecast-MFC-AGG-ID: aN5oaIEmMUOkBp8csXiYtw_1796568007
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E701F1955D8C;
+	Sun,  6 Dec 2026 14:40:05 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 735E11955F1E;
+	Sun,  6 Dec 2026 14:39:57 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Sun,  6 Dec 2026 15:40:05 +0100 (CET)
+Date: Sun, 6 Dec 2026 15:39:56 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Mason <mason@kernel.org>
+Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
+	peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+	viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+	eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+	martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+	emil@etsalapatis.com, ihor.solodrai@linux.dev,
+	sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [RFC PATCH v2 8/8] signal: move group_leader into signal_struct
+Message-ID: <axVzvMlqygT2xz5V@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <20261204233428.14861-9-mason@kernel.org>
+ <axQsx5oQQZVvd39o@redhat.com>
+ <axVANhbORkGcrITl@redhat.com>
+ <1796557165.1.218.0@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -86,159 +90,36 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=c4d8628c26869009fce83ea5a937ac2036bfc2afb8a38f520889e6215919;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Sun, 06 Dec 2026 15:29:45 +0100
-Message-Id: <DNDPZIXV4CRO.2OPATIGRVHH6L@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v5 05/12] fs: add initial implementation of xflags masks
- to fileattr API
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261205142411.164484-1-koray.fra@gmail.com>
- <20261205142411.164484-6-koray.fra@gmail.com>
- <CAOQ4uxhU_7_pRX91biiXQerdctQ9SPRgKdf4cr7_tXfDPYtKoA@mail.gmail.com>
- <DNDPH87WBLH2.284OXDVVRDM0Y@gmail.com>
- <CAOQ4uxg=8cPpJZzg62P8PNXe623VoAvBN6x+vLdr=b6paigq0Q@mail.gmail.com>
-In-Reply-To: <CAOQ4uxg=8cPpJZzg62P8PNXe623VoAvBN6x+vLdr=b6paigq0Q@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1796557165.1.218.0@kernel.org>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
---c4d8628c26869009fce83ea5a937ac2036bfc2afb8a38f520889e6215919
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-
-On Sun Dec 6, 2026 at 3:12 PM CET, Amir Goldstein wrote:
-> On Sun, Dec 6, 2026 at 3:05=E2=80=AFPM koraynilay <koray.fra@gmail.com> w=
-rote:
->>
->> On Sun Dec 6, 2026 at 2:22 PM CET, Amir Goldstein wrote:
->> > On Sat, Dec 5, 2026 at 3:24=E2=80=AFPM koraynilay <koray.fra@gmail.com=
-> wrote:
->> >>
->> >
->> > fs: add initial implementation of xflags masks to fileattr API
->> >
->> > "initial implementation" is too vague, this patch implements
->> > the vfs parts of the fileattr mask api so just say so
->> >
->> >> Add read-write and read-only masks to the fileattr API to let
->> >
->> > to the vfs fileattr API, to avoid ambiguity
->> >
->> >> filesystems advertise their support for specific xflags, like
->> >> statx.stx_attributes_mask, and to let userspace specify only which
->> >> xflags it wants to change without needing a RMW cycle.
->> >>
->> >> The masks have the following semantics:
->> >> - read-write mask:
->> >>   * for filesystems: advertise which xflags they support changing
->> >>   * for userspace:   specify which xflags it wants to modify
->> >> - read-only mask:
->> >>   * for filesystems: advertise which xflags they support only reading
->> >>   * for userspace:   ignored
->> >>
->> >> And they should be filled according to the following:
->> >> - GET:
->> >>   each filesystem that wants to implement this new API fills the mask=
-s
->> >>   according to its supported read-write and read-only xflags,
->> >>   then:
->> >>   * for boolean xflags: it fills fsx_xflags with the current on-disk =
-value;
->> >>   * for value xflags: it sets the xflag bit to 1 in fsx_xflags and th=
-e
->> >>     xflag value in the struct field;
->> >> - SET:
->> >>   userspace fills the rw_mask with the bits of the xflags it wants to
->> >>   change, then:
->> >>   * for boolean xflags: it provides the xflag value as a bit in fsx_x=
-flags;
->> >>   * for value xflags: it sets the xflag bit to 1 in fsx_xflags and th=
-en
->> >>     provides the value in the struct field; if the xflag bit is set t=
-o 0
->> >>     instead and the value is 0, this informs the kernel to unset/clea=
-r
->> >>     that value (if the value field is non-zero it should get rejected
->> >>     with -EINVAL).
->> >>
->> >> To achieve this, add fsx_xflags_{rw,ro}_mask fields and {has,use}_mas=
-ks
->> >> selectors to struct file_kattr, so we can know when a user of this AP=
-I
->> >> (userspace or filesystem) supports them.
->> >>
->> >> To eventually make both non-masks and masks programs interact correct=
-ly
->> >> with both non-masks and masks filesystems, add:
->> >> - fileattr_set_{from,to}_masks(): convert between non-masks
->> >>   read-modify-write API and masks API;
->> >> - fileattr_set_convert(): handles calling the above helpers as needed=
-,
->> >>   then calls fileattr_set_preserve() if neither userspace nor filesys=
-tem
->> >>   has masks.
->> >>
->> >> Note that this is only the initial internal VFS implementation: it
->> >
->> > Drop "initial"
->> >
->> >> doesn't include any changes to UAPI yet, nor does it include
->> >> FS_XFLAG_PROJID, so with only this patch it's not possible to set the
->> >> project ID using masks.
->> >
->> > odd remark - user cannot set anything with masks yet.
->>
->> Should I remove this paragraph altogether or change it to something like
->> "Since we have no FS_XFLAG_PROJID yet, return changing it as
->> unsupported"? (or something else?)
->>
+On 12/06, Chris Mason wrote:
 >
-> I think removing it is fine. I don't see what value it adds.
+> On Sun, Dec 6, 2026, at 6:00 AM, Oleg Nesterov wrote:
+> > OK, this won't work if somebody increments signal->sigcnt, but probably
+> > __put_task_struct() can check tsk == tsk->signal->group_leader before
+> > put_signal_struct(). Still not sure...
+>
+> The last put_signal_struct() frees the leader, so others can hold a sigcnt
+> too.  The end of free_task() becomes:
+>
+> 	if (tsk != sig->group_leader)
+> 		free_task_struct(tsk);
+> 	put_signal_struct(sig);
 
-Ok, I thought I had to say something about PROJID since it gets rejected
-in this patch (because of course we don't have the flag yet).
-I initially just wanted to remove the projid handling from this patch
-without adding any special cases, but the bot advised on handling it
-anyway (hence the return -EOPNOTSUPP for projid in set_to_masks()),
-which makese sense so the code is "complete".
+Not sure...
 
-Thanks,
-koraynilay
+> The catch is that BPF programs can still reach the leader in the meantime, so
+> its ->cgroups, ->exec_state and ->bpf_storage can't be left stale any more.
 
-> Thanks,
-> Amir.
+Yes, this was my main concern...
 
+Chris, I can't work today (can't even think) but I'll try to make/send another
+just-for-discussion RFC. IMO, we also need to simplify the transition from
+task->group_leader to signal->group_leader.
 
+Oleg.
 
---c4d8628c26869009fce83ea5a937ac2036bfc2afb8a38f520889e6215919
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHQEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxVxWQAKCRDmj22qf5IG
-XIYRAPj4jdlzT0jhLD+BT+G8B7JkX+pVADnt5oyqPca426upAP9o86oMjkW/zkYm
-/OI7aMHZdMOrRwWq+YEKKY6s+s/LAw==
-=vUK6
------END PGP SIGNATURE-----
-
---c4d8628c26869009fce83ea5a937ac2036bfc2afb8a38f520889e6215919--
