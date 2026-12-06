@@ -1,53 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796547320;
-	b=K1Vn/DWW2iF9McdemvnGO6p/bUnRNE8A6tVyGzt99MprgiTmNHpk5in7l1K6jhxTovnG
-	 LKmSZhQmSIn0WT5JJgpIfkjE7LtmQoNnY3r4hKS3m5qk/f4R+EqOLeozxvoKOxfcyEclg
-	 z9lwNooPI4dV9PC0M/08TYqZYOGsup9ehVyBuMjGFgyIaR4btcqMheyEGLWrB/Y5sDMyc
-	 c1exKA8KyPZPIcEydsreM+Qzls7hpuZRD9nuXk4N7UeM4D4n53P/p3duvY66p0ul0r+8t
-	 Ybjfsrb4o2Tjfd8rqS4w04NLntI8b9bFnZg1SYgXpgOlniPwOmV3MJfCl1YStMQCnYw==
+	t=1796549685;
+	b=VTr/rowToWEz19Qu+7xJgDBYf9pZbZWzA4TccIssrzy6KEDq0+iZLEaxcgThQhM/N8RJ
+	 xOgvsKG4uE4PWOqOuXCaTIIr8srPdOFvkFcRLGFmMT7z4i31Xw15KLl4oR1MOpUQF+NnB
+	 upaiy6sT3gOU3tO60LvVMlXMYX5mTSyti6t8ynWEMSPB433aJGysHg0D1xDCeeDODZm1o
+	 h1LGIfxMNFk4OZiXa/ptmESQvfetYEJAe8tNluOm1Geu379BreWmC7oZ9AOZbLeiWoEjJ
+	 XtCG0ZI0+db/GHYAop7R1aK8AID94a7J9yyOqjEGFiKwRHNbph/tLSnUZxHcN8L7MOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796547320;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:X-Developer-Signature:X-Developer-Key:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796549685;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LlaDtUEFP60DDaHT/vuH52YiOhx18bzfBQ0bohU6sHE=;
-	b=DM6gHZMf85d4FZ3LV8noIDhBiVyfkALue7EX9d1yOetotbCiReX3en54FawCAISaqcXt
-	 EeaFdjQrJzQkBD6vZxl5fYTPrBBJD68/ThdEZAyHCAITImJYi/gXRSVG084VkeYG+R9no
-	 kPGPeolGWWAfGbchu4gzmdxQexbZRskBiHH0FlF2enbaXXQ6bsPnS/A8JiFu8kphiS/WK
-	 tbbCBtecfZVkXtI2GS4L+ox50+0RsDJEwzZBQswePsNYGx/hVv3EvwqYPv5XuZzNDoXEi
-	 c6UNVQfW6oBy2Whl/NirKQZkihtgwJSd1PlBbxDpyrLrhAB+BjQGK0WNFhTAAPXacOQ==
+	bh=0DfRx+l6wLgjwktG4+cvWD6+Ccu7eM9Ij8RMeYdIr/0=;
+	b=a5gRhOGyY+CIk8y19hZY6e7bJ+/YOx5H4WFt8wysv6+m1cZVLgs9rNUsY4fcT6IcOn+l
+	 1mFvMuSWw/3goF1dc9s3hNJcI2ij5u+n4zyHhswvLI7q9eOvsUQeyAL8YmfyzVgd6Oc4H
+	 +v+iEyFCn52cZmaI88KLKC5by/kH0/0Pf+OL5+OjzbR1jqvRgDqr2oW/pRF22Fr5uCaL9
+	 IYBLy5q4zZR1Wsw5zI0nQUMN08z/k+VQuivfY2c2T5s4r0nOLh+xJiwyNXqfKVDCmNlDc
+	 xH67exPTg620b3eNtutJ1gDdiQTK89vhMSJaDZROEzpMvGQKU6vAOGIEJ7u3c3Kh73A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lUgh0BTA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k95JoU0N;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27EC0606A33F;
-	Sun,  6 Dec 2026 08:55:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA60606A680
+	for <linux-fsdevel@vger.kernel.org>; Sun,  6 Dec 2026 09:34:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDA60606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lUgh0BTA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C0B51F00A07;
-	Sun,  6 Dec 2026 08:55:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796547319;
-	bh=LlaDtUEFP60DDaHT/vuH52YiOhx18bzfBQ0bohU6sHE=;
-	h=From:To:Cc:Subject:Date;
-	b=lUgh0BTARhNQTHKru+NliKzNxyAKONRcOZde8PrG0+rMlkkJ2RxnXSg6Y50XDQ74z
-	 S7yhj9EUrlHnIm+Sq3U+7pWkUghUzang0BIbKmPoC56yF/o3+b74bv4/BOSAEIJ0f0
-	 PU7TPXa0af7C9OZOXfyDlRLcPs0yKh2XX5njtLtUzkHE/QjRNiJpTk8DV3aJUm8D1V
-	 PQHMF/sXibKgmXEsuBGAsrP2JXm7p++9BVIETV0pBxBTJAvdMvVtKTj5qti7Wh13yp
-	 mcZviLNFssKwUk3agXBCA7NyvlFMFspIrF3BgyTV+E2D4uzSPv74xUYp9c6TqgE194
-	 XV5zX2oOmq6hQ==
-From: Christian Brauner <brauner@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k95JoU0N
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3282db206d3so1760093eec.0
+        for <linux-fsdevel@vger.kernel.org>; Sun, 06 Dec 2026 01:34:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796549684; x=1797154484; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0DfRx+l6wLgjwktG4+cvWD6+Ccu7eM9Ij8RMeYdIr/0=;
+        b=k95JoU0Nw2n0gqoObkOo59LoEzp+pIQQpzEUuHcBLq72XAX6U1SyuW0OqUN1HlUf/T
+         ADAGvOrfdh+rHRHi4mkpqb+FEOR8/Up8M5c7ec1qjF+red5mS1CSBHLMdvd8kmESNKNj
+         tUEMUMCLWkhCn2cCOIFI5at/MrnHK7aqIn4Su5w4DJORkG+j09EUFus0zANmQdrBs6QA
+         AcFmGObOP5WTEAGNo0DOuPI3tocGFt+5HHveXJuykQWPGqQHD+KU6nCx6eHqFX2fys5x
+         EFipH8bh56PH2xJNthNjpKEcx0wcCLx+AcI4QXoMakhWIuWuUJJwpEJJ5nWiJWobkqPY
+         5+OQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796549684; x=1797154484;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0DfRx+l6wLgjwktG4+cvWD6+Ccu7eM9Ij8RMeYdIr/0=;
+        b=Fx4qsF38E/qtEMPk3h2qvyf9L+c38kNHNwHGJpmecXsoreP5aN/qdqP7rn9qw4s6gP
+         svqOl2O7kK1zloscbA6DKWm1HskaHKZYs8w1j94KWaSlpy9pXfwI0wHombGTTsTW2PKt
+         f/HblDlwmZlW8IRvO1ja8zd1zkBMVFvPNh4vkV8VIQyv38Xav9MXjaPOKV340PwCI7X6
+         AeQa17aGznJG5G6UQ+p64L1KV3xiVAM1BNwJ/aXntFEeOuHEJBJzcbYE05FhTDmBvM72
+         5DUBzxCRW12/OnoXtjU5aU/FM/Y9ZUrPDhOo56IWn2zVkiT8woFzbJSisJ09qVuW4mqL
+         T2nQ==
+X-Forwarded-Encrypted: i=1; AL+hErGZqhu8LrpO54MrJeotcZV96CcQjiS2htBu/fmIkoXRrwt7oIU6ghkMjMKo5l7YXThcgZmA9XOwnqh8RQsL@vger.kernel.org
+X-Gm-Message-State: AB4q+uFU3M73UAmLLHywGNwL98X2qy53rDn73WAYv+mXUblCjnTG4Hd5
+	B3n2uWebfjsX36ONJLs+4HDPNTM6++VQHckxNm1lRd04ORfhz4VQec8vRs1SQ1kJorXveA==
+X-Gm-Gg: AZFdTZfxVUMrNMWjSt9a7bC1MokiuPaLn3nZAmh9CdnGNUpiJSZREH6/BxYo3LhFVJr
+	CXbnPFuj3JXAR9R5LWvzaM6PLb/aJ7z8yP02eRR93fHprLxRHKIqVDsyBSNW3m4qjQtrlPOMSTA
+	degK0ydMows3lBgiADpX5p+sTfIPmzsRBuO3Fj6zSezuyeVkKHFPEtyf7Ctdgi+pO1fDu3Jpfk1
+	Of2JyHKObHhVOWTk7Dv1CT9g7mfZrnPXdFndGFVFhbL7E5DuaieZAAYydEVMXT09ubMRuDty9W8
+	CFx/i5ZycP+KrmooLl5vhA8LjdY5gXARDhFfdyoxYFl7HKg11sFB5H4tlUs2bXhbH4iRKpUV2lm
+	avIXjGXXXYLjlcBkyVgi/s9lCZmXM6Nvuv2ClVDWzHAWW/iZC+s7sI87tx1Fr0oOT/ay+bYdgaT
+	alap9RFt5S7zaGQ4aMnKW77IxPRg1gg/cfd/2C9moBUZNQ6cEZ+5xwevnSHWFpMvqtR1QcJgs5e
+	aXcKK1wUU/I/9RnspX2lLl0wOyTFbjUt1f/pEYWgMY0jIcKEiXYx9tYJEuH4ALswMm9SYCSH6sd
+	wHHtnjalls8R41H3zliegGXf+yuf+YSp6VzH4uPqlaM5AacAlrBfQTnm1U8r1gZixQ==
+X-Received: by 2002:a05:7300:ff42:b0:377:678:2309 with SMTP id 5a478bee46e88-387521142a7mr6762033eec.15.1796549683685;
+        Sun, 06 Dec 2026 01:34:43 -0800 (PST)
+Received: from 6610b1a2ef46 ([203.116.140.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm27279908eec.6.2026.12.06.01.34.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 01:34:43 -0800 (PST)
+From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>
 Cc: Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Mehtab Zafar <hello@mzfr.me>,
+	io-uring@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [GIT PULL for v7.4] vfs fixes
-Date: Sun,  6 Dec 2026 09:55:08 +0100
-Message-ID: <20261202-vfs-7.4-rc6.fixes-5f0db9782d69@brauner>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] io_uring/rw: update the file position when an IO completes asynchronously
+Date: Sun,  6 Dec 2026 09:34:38 +0000
+Message-ID: <20261206093438.2059689-1-hang.zhengyang1010@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -58,239 +99,154 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10091; i=brauner@kernel.org; h=from:subject:message-id; bh=9URIf8A/EAiLcNiGvHQQG1Uwl4ZlnZupkhGeHb/NkyE=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFSLvSkvk0idFGly23j5Gu4Fm2taJEvkODmkGZ KUsiBYs7COJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxUi7wAKCRCOsFbVPuyx LYhzD/9d4jY14b20KqJ3gWZsYhlVxb9VT/u8fSf4zZduSo71cPyoxh7BMAIHgTeNsK6tO7adChW aCid7gSVlP4Vq+yhBBvKEd4Lnrtr9PGcNOsZ4ffvk8iO719Gh8ficM+SFgkeEiBsZMxAFvQXDTg cvGCfeWN5yUTH/bdKzs/v4U+2QMOKsJ491DHuwDMwYx0IK+pdM3X+NlIBLXZ9PbkOp7rHZ5gV/k 1H/B7nbOEAnH0ONfRA5NZX1oHcf1KMtWaTL2za8F3oHRrXX6gULy5Fuu1bCHW46YDpIiDFADZLk 5RtNRz50ozK0Ki8TVB+Z7zWOg/MlEEpw+cke5fEgnFzYtWALg8Usxf3Ta9FKBMeWzNvdK4I9fIM J7eaqa+ttIS6PTB9ZH3LZXj/Fzasz8rtkrs3lXPKm3RU8SjdSPvtguvn2D2nZmwt5VR7WvvfqtU Dhmint/nFsQFUduXjkSiZtj9X5kfTazeGP+kzvRxIT4Hh8iLYKfnWQk4Q/5n+GmuoWy0yPVLGgW muxzmGN03oS3/AJefh2vIyBu6/nPqBe4hBjApngI2gctVf+qxVTzdF0O2Nu9lAOGXuIfxaecCsI ygRfux3w98dIdEtsre8UnRIlRtj/eRdfhtksmvRdhKcgsWFLJPEeJNQKGZPIjuV/LZM0qn4Sk7G JTmURsBIJ
- CF2KJw==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
-Hey Linus,
+A read or write with an offset of -1 uses and advances the file
+position, but kiocb_done() only writes ->ki_pos back to ->f_pos when the
+IO completes inline. If ->read_iter() or ->write_iter() returns
+-EIOCBQUEUED and the IO completes through ->ki_complete(), as O_DIRECT
+on block devices and iomap filesystems can, ->f_pos is never updated.
+Eight 4K O_DIRECT reads at offset -1 on ext4, issued one at a time, all
+return the first block, and the file position stays at 0.
 
-/* Summary */
+Write ->f_pos when the request completes, in io_req_rw_complete() and
+when iopoll reaps it, not in ->ki_complete(), which can run in interrupt
+context. As in kiocb_done(), a failed IO doesn't update it. A request
+that will be reissued skips it, as the reissue writes it. So does a
+completion run by a kthread, which only happens when the task or ring is
+going away; io_uring must not touch files from kthread context [1].
 
-This contains fixes for the current development cycle.
+Like kiocb_done(), this doesn't take f_pos_lock. Requests that complete
+through ->ki_complete() now overwrite an lseek(2) done while they are in
+flight.
 
-Note that I signed the tag with the 0x8EB056D53EECB12D signing subkey
-of my main key. You already know it from my tags up to v5.2.
+Found, fixed and tested by Claude Code, I handled the review process.
 
-As you suggested the procfs fixes from the -rc4 pull are queued for the
-merge window now. A few of the smaller fixes from that pull went there
-as well. The rest is in here together with some new fixes:
+Link: https://lore.kernel.org/all/CAHk-=wijcZGxrw8+aukW-m2YRGn5AUWfZsPSscez7w7_EqfuGQ@mail.gmail.com/ [1]
+Fixes: ba04291eb66e ("io_uring: allow use of offset == -1 to mean file position")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+---
+Tested on for-7.5/io_uring in a KVM guest with three cases at offset -1:
+eight 4K reads issued one at a time, the same reads as one linked chain,
+and eight 4K writes issued one at a time. Each case ran with O_DIRECT on
+ext4, on a loop device and on null_blk, with IOPOLL on null_blk with and
+without IOSQE_ASYNC, and without O_DIRECT on 9p mounted without a cache.
+On ext4 and 9p they also ran with IOSQE_ASYNC, and some with
+DEFER_TASKRUN or with a short read at EOF. Without the patch all 32 runs
+read or write the wrong blocks and leave the file position at 0. With it
+all 32 pass. Buffered IO on tmpfs and ext4 completes inline and passes
+either way. liburing's fpos.t fails on 9p without the patch ("f_pos
+incorrect, expected 14336 have 0") and passes with it. iopoll.t,
+read-write.t and fpos.t pass on ext4 on null_blk with poll queues, and
+the full liburing suite shows no new failures. Not tested: an IO that
+fails after -EIOCBQUEUED, a reissue, an iopoll request that completes
+inline, SQPOLL, and completions that run in a kthread.
 
-- namespaces: Close two ways out of a chroot.
+Mehtab Zafar's "io_uring/rw: complete partial writes from io-wq" [2]
+changes io_complete_rw() and io_complete_rw_iopoll() too, so the two
+patches conflict. Its io_commit_partial_pos() checks REQ_F_CUR_POS, so
+when they are combined it has to run before io_rw_drop_pos(). I can
+rebase on it if it goes in first.
 
-  * Refuse setns() into a user namespace from inside a chroot unless
-    the caller has CAP_SYS_CHROOT in its current user namespace.
+The patch applies to 7.4-rc and 7.3.y but doesn't build there without
+io_req_clear_flags() (3e5dd5a14521).
 
-  * Require CAP_SYS_CHROOT for CLONE_EMPTY_MNTNS from inside a chroot
-    like setns() into a mount namespace does.
+[2] https://lore.kernel.org/io-uring/20261128133400.62759-1-hello@mzfr.me/
 
-- mount: Allow bind mounts of the files in
-  /proc/<pid>/{fd,fdinfo,map_files} and below /proc/<pid>/net again.
-  A late v7.3 fix that went to stable as well made bind-mounting them
-  fail with ENOENT because procfs calls dont_mount() on them. Now they
-  are only refused as the root of a mount that would go beneath another
-  mount. They still can't be mounted on.
+ io_uring/rw.c | 40 ++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 38 insertions(+), 2 deletions(-)
 
-- fs: Stop resetting userspace_init_fs to nullfs when PID 1 stops
-  sharing it. Two threads of Android's init still use it after PID 1
-  switches to a private copy through unshare(CLONE_NEWNS).
+diff --git a/io_uring/rw.c b/io_uring/rw.c
+index 3ecb842147a4..cba1e896ea92 100644
+--- a/io_uring/rw.c
++++ b/io_uring/rw.c
+@@ -551,6 +551,34 @@ static void __io_complete_rw_common(struct io_kiocb *req, long res)
+ 	}
+ }
+ 
++/*
++ * ->ki_pos can't be trusted if ->{read,write}_iter() failed, see
++ * kiocb_done(). Don't let a failed request update the file position.
++ */
++static inline void io_rw_drop_pos(struct io_kiocb *req, long res)
++{
++	if (unlikely(res < 0) && !(req->flags & REQ_F_REISSUE))
++		io_req_clear_flags(req, REQ_F_CUR_POS);
++}
++
++/*
++ * An IO that used and must advance the file position completed
++ * asynchronously, update ->f_pos like kiocb_done() does for inline
++ * completions. Not from a kthread: the file position must not be touched
++ * from kthread context, and a kthread only completes requests of a task or
++ * ring that is going away.
++ */
++static inline void io_rw_update_pos(struct io_kiocb *req)
++{
++	struct io_rw *rw = io_kiocb_to_cmd(req, struct io_rw);
++
++	if ((req->flags & (REQ_F_CUR_POS | REQ_F_REISSUE)) != REQ_F_CUR_POS)
++		return;
++	if (current->flags & PF_KTHREAD)
++		return;
++	req->file->f_pos = rw->kiocb.ki_pos;
++}
++
+ static inline int io_fixup_rw_res(struct io_kiocb *req, long res)
+ {
+ 	struct io_async_rw *io = req->async_data;
+@@ -570,6 +598,7 @@ void io_req_rw_complete(struct io_tw_req tw_req, io_tw_token_t tw)
+ 	struct io_kiocb *req = tw_req.req;
+ 
+ 	io_req_io_notify(req);
++	io_rw_update_pos(req);
+ 
+ 	if (req->flags & (REQ_F_BUFFER_SELECTED|REQ_F_BUFFER_RING))
+ 		req->cqe.flags |= io_put_kbuf(req, max(req->cqe.res, 0), NULL);
+@@ -590,6 +619,7 @@ static void io_complete_rw(struct kiocb *kiocb, long res)
+ 		io_req_end_write(req);
+ 
+ 	__io_complete_rw_common(req, res);
++	io_rw_drop_pos(req, res);
+ 	io_req_set_res(req, io_fixup_rw_res(req, res), 0);
+ 	req->io_task_work.func = io_req_rw_complete;
+ 	__io_req_task_work_add(req, IOU_F_TWQ_LAZY_WAKE);
+@@ -610,6 +640,7 @@ static void io_complete_rw_iopoll(struct kiocb *kiocb, long res)
+ 		req_set_fail(req);
+ 		req->cqe.res = final_res;
+ 	}
++	io_rw_drop_pos(req, res);
+ 
+ 	/* order with io_iopoll_complete() checking ->iopoll_completed */
+ 	smp_store_release(&req->iopoll_completed, 1);
+@@ -639,8 +670,11 @@ static int kiocb_done(struct io_kiocb *req, ssize_t ret,
+ 	struct io_rw *rw = io_kiocb_to_cmd(req, struct io_rw);
+ 	unsigned final_ret = io_fixup_rw_res(req, ret);
+ 
+-	if (ret >= 0 && req->flags & REQ_F_CUR_POS)
++	if (ret >= 0 && req->flags & REQ_F_CUR_POS) {
+ 		req->file->f_pos = rw->kiocb.ki_pos;
++		/* don't write it again when an iopoll request is reaped */
++		io_req_clear_flags(req, REQ_F_CUR_POS);
++	}
+ 	if (ret >= 0 && !(req->flags & REQ_F_IOPOLL)) {
+ 		u32 cflags = 0;
+ 
+@@ -1377,8 +1411,10 @@ int io_do_iopoll(struct io_ring_ctx *ctx, bool force_nonspin)
+ 		wq_list_add_tail(&req->comp_list, &ctx->submit_state.compl_reqs);
+ 		nr_events++;
+ 		req->cqe.flags |= io_put_kbuf(req, max(req->cqe.res, 0), NULL);
+-		if (!io_is_uring_cmd(req))
++		if (!io_is_uring_cmd(req)) {
++			io_rw_update_pos(req);
+ 			io_req_rw_cleanup(req, 0);
++		}
+ 	}
+ 	if (nr_events)
+ 		__io_submit_flush_completions(ctx);
 
-- ns: Mark the private mount namespace that mount_subtree() allocates
-  as kernel-internal and don't call the namespace LSM hooks for it.
+base-commit: 416f1d31a8acea8b45b5da50e78147b83ccf63a8
+-- 
+2.53.0
 
-- cachefiles: Size the buffer in cachefiles_preset_object_xattr() with
-  max() instead of min().
-
-- nfs: Reintroduce SB_I_MULTIROOT and raise it again on the superblocks
-  nfs may share between mounts of disjoint subtrees. The flag was lost
-  in the conversion to the new mount api in v5.6 and removed as unused
-  in v5.10. So ".." could walk out of an NFSv2/NFSv3 mount and out of a
-  chroot again once a directory was moved into the other mount's
-  subtree.
-
-- fhandle: Only warn in vfs_dentry_acceptable() when the walk up from a
-  decoded directory ends at a disconnected dentry. nfs, nilfs2 and ceph
-  can have more than one root per superblock and an unprivileged user
-  could trigger the warning through open_by_handle_at().
-
-- iomap:
-
-  * Cast the page index to loff_t before shifting it in
-    iomap_fill_dirty_folios().
-
-  * Don't update i_size of block devices on buffered writes. The block
-    layer owns that size.
-
-  * Clear IOCB_HIPRI before submitting any bio when direct I/O waits
-    for completion itself. With IOMAP_DIO_FORCE_WAIT a bio could
-    already have gone out polled and was then waited on without
-    polling.
-
-- xattr: Require the inode owner or CAP_FOWNER to write user.* xattrs on
-  sockets. Daemon sockets in /run and /dev are routinely 0666 so anyone
-  who could connect to them could also overwrite or remove the daemon's
-  user.* xattrs.
-
-- kernfs: Recheck of->released after taking the active reference in
-  kernfs_get_active_of().
-
-- ext4: Remember the file before submitting a direct read instead of
-  taking it from the kiocb afterwards.
-
-- signal: Walk the threads in complete_signal() with
-  list_next_entry_circular() instead of next_thread(). kill() racing
-  with an exec from a non-leader thread could make the walk loop
-  forever with siglock held and interrupts off.
-
-- fork: Call copy_exec_state() right before copy_creds() again so it
-  can't fail before rt_mutex_init_task() reset the PI state copied from
-  the parent.
-
-- fuse: Add IOP_SET_ACL_OWNER_CHECK so fuse_set_acl() can do the ACL
-  owner check itself and skip it without default_permissions.
-
-- bdev: Report the block size as st_blksize when it is larger than the
-  minimum I/O size.
-
-- statmount: Check for an overflowed seq buffer first in
-  statmount_string() so the string is regenerated in a larger buffer.
-
-- stat: Reject unsupported flags such as AT_RECURSIVE in the
-  AT_EMPTY_PATH fast paths of fstatat() and statx().
-
-- file_attr: Set fsx_valid instead of flags_valid as the hint in
-  file_getattr().
-
-/* Conflicts */
-
-Merge conflicts with mainline
-=============================
-
-No known conflicts.
-
-Merge conflicts with other trees
-================================
-
-No known conflicts.
-
-The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
-
-  Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
-
-are available in the Git repository at:
-
-  git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.4-rc6.fixes
-
-for you to fetch changes up to b8e026b973764a52b92c0cdc1d3cf96f2abc1058:
-
-  Merge patch series "namespace: allow bind mounts of ephemeral procfs files again" (2026-12-01 18:14:07 +0100)
-
-----------------------------------------------------------------
-vfs-7.4-rc6.fixes
-
-Please consider pulling these changes from the signed vfs-7.4-rc6.fixes tag.
-
-Thanks!
-Christian
-
-----------------------------------------------------------------
-Avi Weiss (1):
-      fs/stat: reject invalid flags for empty paths
-
-Breno Leitao (1):
-      iomap: don't update i_size of block devices on buffered write
-
-Christian Aurich Zanettini Martins (1):
-      fork: Don't let copy_exec_state() fail before rt_mutex_init_task()
-
-Christian Brauner (19):
-      cachefiles: fix buffer size in cachefiles_preset_object_xattr()
-      fs: reintroduce SB_I_MULTIROOT
-      fhandle: only warn about disconnected directories
-      Merge patch series "fs: reintroduce SB_I_MULTIROOT"
-      fs: let pivot_root() move userspace_init_fs when nobody shares it
-      fs: don't reset userspace_init_fs when PID 1 stops sharing it
-      Merge patch series "fs: don't reset userspace_init_fs when PID 1 stops sharing it"
-      mount: pass flags to alloc_mnt_ns()
-      ns: don't call the namespace LSM hooks for kernel-internal namespaces
-      Merge patch series "ns: don't call the namespace LSM hooks for kernel-internal namespaces"
-      ext4: don't use the kiocb after a direct read was queued
-      user: don't let a chrooted task join a user namespace
-      mount: don't let an empty mount namespace undo a chroot
-      selftests/namespaces: test joining a user namespace from a chroot
-      selftests/filesystems: test empty mount namespaces from a chroot
-      Merge patch series "namespaces: close two ways out of a chroot"
-      namespace: allow bind mounts of ephemeral procfs files again
-      selftests/filesystems: check that ephemeral procfs files can be bind-mounted
-      Merge patch series "namespace: allow bind mounts of ephemeral procfs files again"
-
-Ding Feng (1):
-      statmount: retry an overflowed seq buffer before any other check
-
-Dominik Maier (1):
-      xattr: require inode owner or CAP_FOWNER to write user.* xattrs on sockets
-
-Fan Wu (1):
-      kernfs: recheck of->released after acquiring the active reference
-
-Fengnan Chang (1):
-      iomap: disable I/O polling when direct I/O must wait
-
-Hengyu Liang (1):
-      bdev: do not report a statx block size below the block size
-
-Hristos Nenkov (1):
-      fuse: preserve daemon-owned ACL permission decisions
-
-Oleg Nesterov (1):
-      signal: fix lockup in complete_signal() racing with mt exec
-
-Shashank Mohan Jain (1):
-      iomap: fix offset truncation in iomap_fill_dirty_folios() on 32-bit
-
-koraynilay (1):
-      vfs: fix file_getattr hint to request xflags
-
- block/bdev.c                                       |   6 +-
- fs/cachefiles/xattr.c                              |   2 +-
- fs/dcache.c                                        |   5 +-
- fs/ext4/file.c                                     |   6 +-
- fs/fhandle.c                                       |   5 +-
- fs/file_attr.c                                     |   2 +-
- fs/fs_struct.c                                     |  72 +++---
- fs/fuse/acl.c                                      |   9 +
- fs/fuse/inode.c                                    |   6 +
- fs/iomap/buffered-io.c                             |   9 +-
- fs/iomap/direct-io.c                               |   3 +
- fs/kernfs/file.c                                   |  10 +-
- fs/namei.c                                         |   4 +-
- fs/namespace.c                                     |  73 +++++-
- fs/nfs/super.c                                     |   2 +
- fs/pnode.c                                         |   6 +
- fs/pnode.h                                         |   2 +
- fs/posix_acl.c                                     |   3 +-
- fs/stat.c                                          |  11 +-
- fs/xattr.c                                         |  10 +-
- include/linux/fs.h                                 |   2 +
- include/linux/fs/super_types.h                     |   1 +
- include/linux/kernfs.h                             |   2 +-
- include/linux/ns/ns_common_types.h                 |   2 +
- include/linux/ns_common.h                          |  20 +-
- kernel/fork.c                                      |  10 +-
- kernel/nscommon.c                                  |   9 +-
- kernel/signal.c                                    |   3 +-
- kernel/user_namespace.c                            |   9 +
- .../empty_mntns/clone3_empty_mntns_test.c          |  36 +++
- .../filesystems/empty_mntns/empty_mntns_test.c     |  85 +++++++
- .../selftests/filesystems/failfs/failfs_test.c     |  38 +++
- .../selftests/filesystems/mount_cycle/.gitignore   |   1 +
- .../selftests/filesystems/mount_cycle/Makefile     |   2 +-
- .../filesystems/mount_cycle/procfs_source_test.c   | 283 +++++++++++++++++++++
- tools/testing/selftests/filesystems/utils.c        |  15 ++
- tools/testing/selftests/filesystems/utils.h        |   1 +
- tools/testing/selftests/namespaces/.gitignore      |   1 +
- tools/testing/selftests/namespaces/Makefile        |   4 +-
- .../selftests/namespaces/userns_chroot_test.c      | 105 ++++++++
- 40 files changed, 777 insertions(+), 98 deletions(-)
- create mode 100644 tools/testing/selftests/filesystems/mount_cycle/procfs_source_test.c
- create mode 100644 tools/testing/selftests/namespaces/userns_chroot_test.c
