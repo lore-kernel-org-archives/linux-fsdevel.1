@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.28
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592527;
-	b=XcXBc2hyi9mYkCW+d0Q8FZyysAk9U+BDwFhaWdpRmo/G4VBxKr6Zumi/Lo7Xo5r7EEAt
-	 uesB8hx01hF6H5JHK4V3eskVG5VKfdNjcClv9Cpg4kwEDpeMVhecBAFLIJCu66L+GZmre
-	 fm8Vy7TjL4CcTm2RD/BoaD8qT/QrjeqnPdauFB/jjnJTiTy8AP7wT53eIolcAIiR4sfgG
-	 I7zwrjt5xLuDHBXuGZWJvB9VsKF/GKPyyZl91uN8gYSfdVmJsqnCL7kip277ewNqGuEIn
-	 M59pHD4ed4CCkz8eul4QhHKzPsoiNRNMt2Mi6T5bzkYJmW8qKCOPhx73/qHzmOi5Vfw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592527;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ixQ6QxbZJY7TTXpdwqeh5x8Hc0aaxK5p9JfRBB5NFDE=;
-	b=GQpcxTfRm0dGNudCbr3erAHHa13mTzJ56TuKws4O6c2suS6Nqoks7IqKTpV3pCE0qUf9
-	 6AJD1YtF4nVMN3Donu0WcjYGPtePPDiAXezMDI3dUcGZJ58nbpL7jri5u6i02K9alm44W
-	 NM2znkrrQJNTprUx8E4eSZOoCwMrOenFNtmFoeBVS6k6G3cX3N6kiTSQBqzM6B/AnlSCe
-	 POV4Ae8VAKhSFuVk2JRhpONYKGgW9ujZDMXBNieNriiFt798ApdnVaWy4W3/rtD7gNn0y
-	 liVy1xrhXBriGP3o7RidAn18c05uz40XXg3c1p9e23Y+7gdPUnyJjZtMTuF3OzmzAXg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=lScNSHd2;
-	arc=none smtp.remote-ip=109.224.244.28
-Received: from mail-24428.protonmail.ch (mail-24428.protonmail.ch [109.224.244.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796593233;
+	b=eL9G3ORtNZHvZvTDi99B4hCWm1rQYk2wC/TYPJwEsZRFFVZD6dlWZHjDScb8wHDeyU9/
+	 NKCQ+FQmPIFCH1aYyAN+IGcd/1crVOGqxDpqQ6v8fV1JGvaJT6UiY5+iTpnQ3fZqq6pdf
+	 yOe4pjCXYfltLF4FXnsq1o+pDzW0sAQN+vPviZPtlFwC8FcrFs6py8fhinToNCTQancHx
+	 K5lPkAlEO/abj/267thbfQyJ5X26ljydjCAsahlFweLR/x6mLtDs7ER70eFePmf7K1VAz
+	 GLMk8kKUg38wPc9otjImof/pJBhn5/74dPnfh1k4WvaIkig0QLb5dIMtGBNDOZ4iiwQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796593233;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=juCJb9Qam1OWxMVtmRs69EBI0Z1FgC6NyFdCahiwEwU=;
+	b=E5WVteY/xcjT78JNRCVItCd0o3ie7sXonDpJdXPOauKOq3C6Ehbna41RDiylZE1fklTH
+	 GohXgPPUIv4J8XTi4SPdtjc/En4If4p/BppNViWaJsh4be9xfhQ9q8Qn8IYuy8TcC789y
+	 c5OQ1+Ej3WSwkufShgrcoAoHyBAvthOGZbdqngkUlGRJLRqlabBNO3Ui/1YzQ6f1m2M2/
+	 Ez3mQ4HJZbZF5UOnamB+VRPnu8OGnRi6yZDvevbMDSCiuynHHifdeDsosclwEboomgPON
+	 A8ZPE+fT2Jj+jCVvSpVTo/NsWeaMiT501tAoD3lsws+AfKUEnjdV/P3BCrgUpHzaTCA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iPFA7SB3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97650606A321
-	for <linux-fsdevel@vger.kernel.org>; Sun,  6 Dec 2026 21:28:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97650606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD4E6606A321
+	for <linux-fsdevel@vger.kernel.org>; Sun,  6 Dec 2026 21:40:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD4E6606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=lScNSHd2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796592523; x=1796851723;
-	bh=ixQ6QxbZJY7TTXpdwqeh5x8Hc0aaxK5p9JfRBB5NFDE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=lScNSHd2aAsFVgzVdgdynXaM+VOcTukknqTc5aAnnvCJESbga0AC665or2CvUmR/v
-	 JqFiv7JSeatRVD5babHfeo7PfK7VighifjG5YXW+3Y3S4Uq3JDEEzSLCEYh2hRhOxp
-	 5E/QWEVnY45FhJWUK6cUBTtqB6kT1ta0LiO/0dew4IjRPM7FlCH7FBa+lkz6AGzpUb
-	 qlo1sEGHNiSh+wQxxKvwrh1sM0mGhRKMQ43Bv1nhgDKanxU/ykVNOPKCSeJO/aCxoU
-	 gXjcQ+ofYTgub6xTj3Tf5QkW92wBVnE5o0PcNGV5B63yf8AhpNeJMJD4ds+5+Ft20Y
-	 muVXxtIKywVRw==
-Date: Sun, 06 Dec 2026 21:28:36 +0000
-To: liubaolin <liubaolin12138@163.com>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v5 13/13] ntfs: allocate delalloc clusters at writeback only for dirty folios
-Message-ID: <179659250917.314560.10343915917186372645.b4-reply@b4>
-In-Reply-To: <ff489dfe-9fae-4b52-aa8f-646ab5c27698@163.com>
-References: <20261204-b4-ntfs-delalloc-fixes-v5-0-1cd0267df2cd@proton.me> <20261204-b4-ntfs-delalloc-fixes-v5-13-1cd0267df2cd@proton.me> <ff489dfe-9fae-4b52-aa8f-646ab5c27698@163.com>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: f8daaa59d24faaeb1331397b20f542a33c9d7d0a
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iPFA7SB3
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d5f9938cso2900845c88.1
+        for <linux-fsdevel@vger.kernel.org>; Sun, 06 Dec 2026 13:40:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796593232; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cSWYGq4/o/Ubj2dfF3Ww1Eix+SyveQgUT0Y/h83n7Au9dhxaE8tf6PhjJ/8sJ8jl3W
+         WPjHDXmVZvAm2ptqkDTY5vQ6RTkuscmaZUdQweDDyrubJmDYC0+SOlnXtueEVUHk5RkS
+         eSNBLqBxqnO5EP8FYPeygwoZW0+YP4STbFoOVmRSH5+D3biDdThSqy0j1nDsZUvURcHE
+         94xVxW99GJBUl2c5Je7CFnDiyLDvzkaIoR1UYZBGmSKq3EwQDT8IqImmGNDxU/ANnowg
+         oI34lPPH9EozK03+EM49PgPMB3bLfOAYv8Vy4bBdFoaMr/Kzv/LBdRDGgCxrBbKjgNmf
+         WN6A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=juCJb9Qam1OWxMVtmRs69EBI0Z1FgC6NyFdCahiwEwU=;
+        fh=9BCKed/jHLy/y3qTZ2SqZrltTvcnxjkCfCG6eY9U5KE=;
+        b=BBNquLUizVexjVclu6lNFwdCVcdHwzbYCMyR+llshLx05t/bM8+lcpMnAFsLMtcRKG
+         Rlrp0tymHUaM0LIQFbVsaTg7pvE+Z8o44k9M/PhEmk/CHa2zOXVnTpqclqYSI0dGVGlb
+         ezkKcB4ruNN9Zvwp1ud0tarKhACFcDZBbVUFNoO432i9YaIkZwbF5mgH2fI1uqFdfqA0
+         26UikbYXjlhc9CrrYoFdOV8OlEY6EySxechb632HRdJzA2LrPPWo4JGIobYAqvaMHe1T
+         iZu4/zQFMDM/wDwowheGMmfFJRALoqOBbLv7VLfJY8K0hgpOxEDHBtul4TC8cTZGJH1E
+         AhnQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796593232; x=1797198032; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=juCJb9Qam1OWxMVtmRs69EBI0Z1FgC6NyFdCahiwEwU=;
+        b=iPFA7SB3ZD/pMOGNUxEinEE91Gm1rfeF+gGnh1ZtcaHM/og5bXp8G0dAWnabSDHEdE
+         05oAgyk3xXPZk3B9qSn7u9kUfdbD5Ivi5ai1OKqxcmZ+2YSabb5afWXQEmytJTdfbolO
+         GQnQMpcSfAd3BO4Gs5eq/P5MHzvJfkTXJ772pWrAOCnsTEsuc1STseJPGP2HjHgXq6/5
+         cST8bhz5yQQjReom6/MjTpCsNWm9czKqqdNOLR5Driv6XspdBALJt9GbB1quJ7Quik3f
+         iCyW8ibw0OHLdDM/DAuUszehTpYSX2XgPjau1L7OflDG24kSbAINPhWCWHsY14Axb1Fh
+         dQjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796593232; x=1797198032;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=juCJb9Qam1OWxMVtmRs69EBI0Z1FgC6NyFdCahiwEwU=;
+        b=bc05G83KkQjHITI2rMEEIEtYZNccJurUiMfdaCx8rdEJcGycHfPh/RM4CxQ9MBlSEK
+         940lkHiW5+YcVriKbC2hGsbKFL8SwoiLxvxcxjfDRfbnrh26xCSkBH7hZKMOljp105Oh
+         HRH/0KPTTXkWMRajwrbMCVDQz3e/XEFTnzh3S0kIM3MvJnTqzIfBqn95LQgvBtoxGwqX
+         H9KskYKjm7gt23WNGyFTb9WuEJsd3MrZnLBE+HTTBLxugEP8zLNw9bweV34HF/bFMPGz
+         e7dCcbPmslWVkll6hDrqeXIPkd5n+4R1kJtCdil/N5WxixogDmphAuj6//W7PS5kvdER
+         QU8A==
+X-Forwarded-Encrypted: i=1; AL+hErFdeRXAMI8RPZCNHHsrPyRb9vrcax6L4AHpcPCouvT9vzISm156e+Nh3nwJVFWwzIwJ5qvM+AaXLYHs58wC@vger.kernel.org
+X-Gm-Message-State: APuU4Z/t8vwEHbVbrL2d+r1khKeB9UUxXQ8rAY3lTEEEtoKOF1VjRADz
+	e2qR5lMAYpkN0S+TE3tIs2fvDIm889MpTSjCDVtIIaAmdEIrw2Tnf9gS1AxfOooHTLVKQXElsj9
+	FIOyrtTWv2GU/n9yEFxkYmKqjTMn3Rkw=
+X-Gm-Gg: AZFdTZfEDLpqF+T43aMopXW/3cZu8tvtriOyUuB3r8YmsDvakmU51R199eml+QeTtep
+	MPhXVnU75bOZd9MXM9ggdWjwTL6vRQsn1CmvdgFddNeB6u/7ktHY8vSL/9wgC4zpkbj77NGbOfh
+	CWFPmNjh7TqAPe27jHIzx549wTOU3CHHDrZFuKipiyx0tQwrIGyXsfIRC/MpKm0prSDmRRifDFr
+	CPpW5itBYXc3pZlrxJ/8dhBhnD0MlmjpyTOIGPjZdKaRRem/V2E6QiHbvrdyEyHujCVi+69YcvA
+	sglGwlR4Z/GdpZvsC9Iq91HuFviKeZvfLEvaGj0k7CGRb5db3KFiCQhS/02dcDRK29YpjmAo8xi
+	pbnmvfane51rZJjInxm+FE6zauQpUb9+c6uomWFNU+Kmc0p6fP3IDUSa6b+NP72f5nEIqf1cFbA
+	U9fxop28mrfN9+O0WTH7H3Rw29gdXP
+X-Received: by 2002:a05:701b:4594:20b0:1b5:23e7:3387 with SMTP id
+ a92af1059eb24-1b5d711f9b0mr8373328c88.19.1796593231492; Sun, 06 Dec 2026
+ 13:40:31 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -64,73 +105,78 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+References: <20261205132700.3482493-1-zhenwenliang@google.com> <CAGudoHEjY3htJnV8d-K6YsqC6YRHibpmgSXisGMOJfKSdpYsag@mail.gmail.com>
+In-Reply-To: <CAGudoHEjY3htJnV8d-K6YsqC6YRHibpmgSXisGMOJfKSdpYsag@mail.gmail.com>
+From: Mateusz Guzik <mjguzik@gmail.com>
+Date: Sun, 6 Dec 2026 22:40:20 +0100
+X-Gm-Features: Aa3M54q1M5qq2iEqmt_lMHUcIhTAIfx8Ye8ZD5DMXzU3UaAEOi6bI0zynbqoG0I
+Message-ID: <CAGudoHEF-eAh9QULj0ie+S=iPAOfeZvqft=6VrHCOUBecUiSDg@mail.gmail.com>
+Subject: Re: [PATCH] fs: order the i_readcount increment before the
+ break_lease() check
+To: Zhenwen Liang <zhenwenliang@google.com>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	linux-fsdevel@vger.kernel.org, Jan Kara <jack@suse.cz>, 
+	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Baolin,
+On Sat, Dec 5, 2026 at 6:38=E2=80=AFPM Mateusz Guzik <mjguzik@gmail.com> wr=
+ote:
+>
+> On Sat, Dec 5, 2026 at 2:27=E2=80=AFPM Zhenwen Liang <zhenwenliang@google=
+.com> wrote:
+> >
+> > A read-only open increments i_readcount and then calls break_lease(),
+> > which returns before its smp_mb() when the inode has no lock context;
+> > that check is an acquire load, which orders only later accesses, not th=
+e
+> > earlier increment. So on weakly ordered CPUs a racing
+> > generic_add_lease() can miss the new reader while the opener misses the
+> > new context: a write lease is granted although a read-only open is in
+> > progress. The lease side is already ordered by its smp_mb().
+> >
+> > The window is narrow: the first lease or lock on the inode, a read-only
+> > open on a built-in filesystem, and no barrier from LSM or fanotify hook=
+s
+> > (not audited). Add smp_mb__after_atomic() after the increment.
+> >
+> > The problem was found, and this patch prepared, with the help of a
+> > formal analysis tool we are developing that uses AI assistance; I have
+> > reviewed the analysis and the patch.
+> >
+> > Fixes: 087adb4f0f91 ("vfs: dodge smp_mb in break_lease and break_deleg =
+in the common case")
+> > Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+> > ---
+> > Compile-tested only (arm64, W=3D1). smp_mb__after_atomic() emits no cod=
+e
+> > on x86, so only weakly ordered architectures pay for the barrier.
+> >
+> >  fs/open.c | 2 ++
+> >  1 file changed, 2 insertions(+)
+> >
+> > diff --git a/fs/open.c b/fs/open.c
+> > index bb484b0..f3a7596 100644
+> > --- a/fs/open.c
+> > +++ b/fs/open.c
+> > @@ -957,6 +957,8 @@ static int do_dentry_open(struct file *f,
+> >
+> >         if ((f->f_mode & (FMODE_READ | FMODE_WRITE)) =3D=3D FMODE_READ)=
+ {
+> >                 i_readcount_inc(inode);
+> > +               /* Order before break_lease(); pairs with generic_add_l=
+ease() */
+> > +               smp_mb__after_atomic();
+> >         } else if (f->f_mode & FMODE_WRITE && !special_file(inode->i_mo=
+de)) {
+> >                 error =3D file_get_write_access(f);
+> >                 if (unlikely(error))
+>
+> Semantically the patch looks good.
+>
+> I think generic_add_lease() wants a comment denoting what it pairs
+> with in the open codepath.
 
-On Sat, Dec 05, 2026 at 09:42:06PM +0800, liubaolin wrote:
-> Could you help check whether this can actually happen?
-
-Yes, it can, at every cluster size larger than the block size, which is
-the sector size.  For clusters up to a page, ntfs_writeback_cluster_end()
-does not zero at all.  For larger clusters it checks the dirty tags of
-whole folios, so a folio with one dirty block counts as dirty.  With
-clusters smaller than a folio, ntfs_writeback_run_end() stops the
-mapping at the dirty blocks, but ntfs_attr_map_cluster() still allocates
-the whole cluster.
-
-I tested it with a debug patch that pauses ->iomap_end() after a short
-copy, while another process runs sync_file_range() and fadvise(DONTNEED)
-on the range.  The copy stops 512 bytes into the last page of the first
-cluster, or 512 bytes into the cluster with 2 KiB clusters.  On v5, once
-the write returns, fsync and drop_caches show the rest of that cluster
-with its old contents: 1536 bytes at 2 KiB clusters, 3584 bytes at 4, 16
-and 64 KiB.  512-byte clusters pass.
-
-There is a second window.  iomap marks a folio dirty before
-->put_folio() moves uncopied_start past the copied bytes.  If writeback
-of the previous folio runs in between, it sees this folio dirty and maps
-its cluster too.  When the copy into this folio is short, that cluster
-is not zeroed.  The debug patch also pauses ->put_folio() to hit this.
-The test is in [1] and the debug patch in [2].
-
-> If it can, maybe the zeroing could be decided for clusters up to a
-> page as well, from the dirty blocks of the cluster instead of whole
-> folios.
-> The zeroing you added to ntfs_attr_map_cluster() in patch 12 seems
-> like a good place for that.
-
-Agreed on the zeroing in ntfs_attr_map_cluster().  I would decide it from
-the uncopied range that patch 13 already records, though.  iomap does not
-show a filesystem the dirty blocks of other folios, and the range also
-closes the second window.  ->put_folio() already moves uncopied_start
-past the copied bytes, and ->iomap_end() clears the range only after
-patch 10's zeroing.  ntfs_writeback_run_end() would check the range at
-every cluster size, not only below the folio size:
-
-- a mapping that starts before the cluster holding uncopied_start stops
-  at that cluster;
-- if uncopied_start is inside that cluster, past its start, a mapping
-  that starts in that cluster covers only that cluster.  It sets
-  NTFS_IOMAP_FLAGS_ZERO_NEW when the cluster is larger than a block and
-  starts below initialized_size.
-
-Without the first rule, the second window still fails at 4 KiB clusters.
-
-After a copy of whole folios, uncopied_start is on a folio boundary.  So
-with clusters up to a page, writeback zeroes a cluster only while the
-copy is inside it.  That happens after a short copy, or before the first
-copy of a write that starts inside a cluster.  With the change, the test
-passes at all five cluster sizes in both windows.  I'll fold it into
-patch 13 for v6.
-
-Thanks for finding this.
-
-Ernest
-
-[1] https://github.com/xerrni/linux-ntfs/blob/master/tests/short_copy_wb_dr=
-op.c
-[2] https://github.com/xerrni/linux-ntfs/blob/master/patches/debug-short-co=
-py-delay.diff
-
+I forgot to add this happens to work for the write case because the
+cmpxchg used internally happens to ship with a full fence. I think a
+comment about that would also be prudent.
