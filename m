@@ -1,83 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796569732;
-	b=2ckni8A9TVRhKKiZNBtTD7Oq39IsVEE3h1UWr0SEhtLdCuFR62E2RSsGMz58HlaDOsfI
-	 FooHoj+nwwcySCp45m9BKYM6iWX7WAWx8EkCq0AIERz8BN+jKZ3/8KaQybHrEAQkFhntB
-	 Vo3MdMz/sQ7vbY67XHhAW/kl7vO4cRSdHq3AsgTH5GVBaLxWFRdGgCA+UgrYw0y3IZXRw
-	 FKFmRKEqhN4pBbgtr3LAcFF+qbAapoNZ7Q7eIqIW+wtDnpdyROOw2KpuTb+0qlSNFbc4D
-	 gs0BPq7SmtM4pqOfvExZ3jDq8OZMdcmBVy7in11Zv4jG1FFLj3+4QLCGDWLdqPFFFxA==
+	t=1796569778;
+	b=P9IgSev/P5HAv5oX7QwfmscjqwZC5i68q1QyAjOmZvOOcdzplzyf7JL/onMAyNdlJ0LD
+	 a8zo1L2JgvZBJIVGx7eo/+YlkbC9/UlbXaoK778LCZkX6iEzZlYszh03FuiFWaX2EY+bm
+	 twRFIvoqKLc/omeHR5UP2R044bgqjKmM0QkY+6RlEOK+xD880HFk9R5Zx/2CfnEca0z9C
+	 JFmi/vxWx9XwIG6jmrpAYJ17mHacx8lRFUljkw78NjrMZxaAq/h6AITXMvWpZ3SIuTaSa
+	 d18Q8kKZd+h2cdj4p68qUi65wf9B4sTHugi9Jij8XprTr0D5q6gEtWIHlP2AcxgrKvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796569732;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=oRNyqRBgjbFgvBCzGCSr5jrK5mmSchOVT3vhPcmY3U8=;
-	b=o6gbop1+CWg6Hb+IkuSQalfzRT5uT798B7zRfCVgCdan5R+3i9231rWVbzJUKza+t4B+
-	 APCZUpnrXTKwISMqlco5wZ19xAXOkf+OVaIdU4nvkKRcvHTsLzSSGyCx0tYf6YGovS13r
-	 0okPAjpSe5TA7J+g9D/Qvf9RAKPste6EP1VlMTHZbbAgP+6bj2qydP7QFypUFHhd3XqvS
-	 6KVNwy+1qo1vwOaZD0F8CIRptkye/VmnhBqo/ktN070NCX59BXhslHEcYYb2h8M56orfk
-	 ixn0ZDwjTD/RbhpNeAnBL/JTZ1Yjb9vFkYsUHcajy1H+XkFh6PjbUSZdT9LlnqepJ3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796569778;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=TP18BsGaCj1oTOCqU5AKGVm4NDItDqfL+HgYUq1+fg8=;
+	b=B83wVvmEfo7tcSTE4EcSu43scG/Nz/xd+ufEcBndEDygaHF+jaoLlZAb888y0bYB5WeR
+	 KT6cToD2A2JNtYRmas032mgeFLtOQX6aOlmjJgJmNTL/+CCDC0sT7V7PARjRp6Pke8ppo
+	 BIvlcdQaecdSRl0azUHjpVTVvfYpNvRTFr14e6yExvnXRLJlwvxkbpBHaoYiKQYyA7mF1
+	 8vFKmUChZcR/g9DPH11WQhHt+FtQzLV7XZNmv+OHB/nz36aMD2XZuvfR8HULOmjjxuqeB
+	 QqUm3OMKqSXqD/lkfwwdzB3UrOCYFEHqx8ZN4+Ny57/OG9lzcc0oi+ECndVazbcaaMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DKhHHlcy;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUoAal7U;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D815606A337
-	for <linux-fsdevel@vger.kernel.org>; Sun,  6 Dec 2026 15:08:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D815606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0CD7606A322
+	for <linux-fsdevel@vger.kernel.org>; Sun,  6 Dec 2026 15:09:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DKhHHlcy
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso2357428f8f.1
-        for <linux-fsdevel@vger.kernel.org>; Sun, 06 Dec 2026 07:08:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796569729; x=1797174529; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=oRNyqRBgjbFgvBCzGCSr5jrK5mmSchOVT3vhPcmY3U8=;
-        b=DKhHHlcyPmPhPhVtbWKa8xaMZzZO6U8ujkf6EQmkTKADeus5aCQ6GbEh6bI7nxOhsU
-         3jgaTD3CiG505+gA4kw88nIuFEFHTcm2B7Btq9u0ZURVLGO/OdSmkNtIMHDPTERj7uLG
-         6ivq24LZXCVPsypXgltOm34UdFlCYh2r068oZJulyTReSKi69sMBhW2lHmN5eICPkpLZ
-         abJp+bYxOFT0Zde85HxF6Qez7whxPBgaf0MBWUGF1jgN+hr2OpvYSWngJTQcahtxbwXP
-         0k2788iupa3PhIkskkFQwctojOuPRBBmF4/l+zWCYTGI58DXRntcuKwSUam0FGp98pTi
-         4TgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796569729; x=1797174529;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=oRNyqRBgjbFgvBCzGCSr5jrK5mmSchOVT3vhPcmY3U8=;
-        b=VeHZRK8n5yWAUEOZ4oHuwWxlvBqw6pIcVJEKLAbfGQOI3lQt2dy7ok5c1uBJh/K61X
-         6BrSp6cURSs6qLiSNgaA81UVBxG/1zPJFheYARQJS1qag/PNmppPAJ8oilaLcKe11VGe
-         rvXGYc39rLTb2vEcVbQ2connRb1bEQHlBgaWhSozzM0kcsMkpBKpPZFni/zYDy0wLcPC
-         s1xu6sQ3QFUXBFdJF1nWmtf4jVygJIt94FN/6A+go9H9ljAWbmZ4+J39OcEUKrxEWqdO
-         bmEi3+GLDz0GBSWQRlvHgeVAjnCYxDbMEXUj1DL1SldRb1GuC7IxP/NVR1ITLiBWoPPe
-         3+3A==
-X-Forwarded-Encrypted: i=1; AL+hErG0ff98kjIbPSevj5Q8q6jMXOTYAcclpAiJF4vUVNhH/XdA2w3eUH3GsN652CehwxRXmXDhGC1tw6Yh1uAR@vger.kernel.org
-X-Gm-Message-State: APuU4Z8n8DMNrHh/Lv9+Qt5kBbUYuA4Ye1rQwR2miPrNGyE9VqHe/6Ng
-	PP/GgqHouvRZYj1ydEuBHsWgzHADxSzCMjBNY5V9S1iKOAvP5zIwTE01
-X-Gm-Gg: AZFdTZf4m4DEmnRoK0umXhdq2CdNNfgIL8dvhTf89FWE22xCCDIlIEuKDsPwwK4eflq
-	oqug5va9G+IG4XViPIJU+MAXYnV6SqWXpJ0XjxPy2LJvu05PwcDVkfuHroWUyXej1jyM5SfqMF4
-	fieyZU7ZMcdevtvcFpfgCid0YTTl3RT8FaIRwXTeGOjAwEPt8LotWFH7NnPaMxQsNgNzE9buPxF
-	W1Rnh5UK5DE4bxG/b2DRE8ms+v3nfSnL4hCE+nOzw/LVeu5MmEdcwKWclIxDheZ+R4lkkTGEUtn
-	/BjEdbByRmV9iZZniJr9tSevm3n6X6g/JttDihhbodYkqjHMob2ECX4svl9ViJfPoXn07SKAjZu
-	snbzdqay70VIWxv/KA0pgqP1xYymp6yakMTaK/wYy2xoVjbXE8CrcdzkPRGVD6BFFIvpu86Gsmv
-	hSIjcnIRZ8dgG3V9wIv2QF3gAgJ41Vq5zcYxRZyXgtvk4l30ZANDJNq2SUrId4Y2eS5XBLlEVvr
-	LWOjAd43YPEQUELVFEARJNKNp6rk0LqWvEDvdEqi9CRdlji6YaFxxJ1N3LF+OPQUsMKvwP3ibF1
-	xrcOyZOIukVhQOmIQWw5JIBbrg==
-X-Received: by 2002:a05:600c:3ac4:b0:4bb:e68d:786a with SMTP id 5b1f17b1804b1-4bbeb8bb2ebmr167590685e9.14.1796569729352;
-        Sun, 06 Dec 2026 07:08:49 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435dbccsm18548504f8f.47.2026.12.06.07.08.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 07:08:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUoAal7U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CBCC1F0092B;
+	Sun,  6 Dec 2026 15:09:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796569778;
+	bh=TP18BsGaCj1oTOCqU5AKGVm4NDItDqfL+HgYUq1+fg8=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=fUoAal7UQMvi5jY1CzqvjNqXwQpp4iPL367RXpH4GnJRrEg/VEzawmGO2dFR+YUKL
+	 +yXKx2dOh5z0STweNPYReS6Xc9pBCrbHOq0w7khbOrjQ8/GQci8XnlK9fefvSVZjC8
+	 e+7Ud1h1tE1VY7VWo6wE2F+hU1Y46QmpAhxjpXmK4cOz2eNCkyBX2MAtcuDy2JUUlg
+	 NWqLn5EVRHJhP+FrbJNs8Niyhen/Z0CwtPcrTKtgWLgP90uSCCb46WO/ta87K1W3SF
+	 6exmvuRDcs8A1cW6YrgN8sGy0up1I1rfOnJI+damJTngZswoRJdegMqLHUGMVqOM++
+	 wwcJiwNZaYOTA==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 56A5B780043;
+	Sun,  6 Dec 2026 10:09:37 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Sun, 06 Dec 2026 10:09:37 -0500
+X-ME-Sender: <xms:sXoVa9Gj74UW4Buv8jQw4r9HvjMdUUe7kA2ICuKvYeHLxERQEyfxtw>
+    <xme:sXoVa9JZcXKvDrv6FiWocDPbO_D3vcnO0Y8__PXCqxOQf-XxcNTWim8w2wZFQmK3H
+    WT49f04tLLFdsB1LnOMtBVH4H8dmyyKpsb3F7I_ZGtEQ85Zv0dbjAJl>
+X-ME-Proxy-Cause: dmFkZTFcfJ7oupgA6iPVY0qVZ0JlBhHzCTtkNG1RA/Grr+bR6TMdkiLXhx0pJIkepuMBaL
+    QJYp5o2cp+uB05wjgUFgyFxUFquluGoS2jDEg8yXYf2W0+QBLCk12fNNuiOCVSj1AWxEcg
+    8IMKzbeJbvkYtjXGBKdpp/H1iGba6WvMR7zlM0NNEeMYmcVNr1/zy1YtP/PTFBJ2kB+ZQr
+    TeJZHCndrJ0+Gry/BQD7U8WqwG3ilFDzZMH+aGNlf4bDtkEx7ya7PoTIPAJmA8lfxjkGKZ
+    HRae3QKLNU5yU2syUHsj/dtvZ5SKUqmpc90TyGP7pOsYDqZCv9qQ9xmFPuGcmIDDu/imo5
+    VxGr/HgIinEBP8B67lirkTTQ7eNUnPl9w1Z4R/QuH5fNYl8UdHJxOA/o1LGHL4kkBGQaY4
+    MZWIN4V7ztaAc7lDj6CQQyi+AHa19BMcifpCtoc/o+BpQ68bcvJ0bn6IBiGtg+YBQCVpcw
+    r6/G0EdWVMHYqD6y4RtPBeoGOmTR6odlpKNoS/lcznYQbNpkZ477k/hQq/vixGBsComoa6
+    aG5oTEuHpzg/JjkZExuvUCXIIrBLm6bbsVGV56zhkPc/Bg+GNUEurS7LW8uuh7j5HOva8n
+    Pv3I7GRl948nu3gtNIegZuuTBoYG3/Sdwc3J5JjQ2kXNH+4c4dELTliRJPtg
+X-ME-Proxy: <xmx:sXoVa3TertFv6i8XTHXAQSHfHxwfKrBlBm9dLE83QEpBsb0q0GSwVA>
+    <xmx:sXoVa_vw0wceXPGmpL_dkMaQye5AB3nP0vu8jEHeSku_ICsdYeUHGw>
+    <xmx:sXoVazTI4xyUgaK9R-LWokBwj1qOtpmJB4QSF4eEPZ-tK8jA-Wu7Xg>
+    <xmx:sXoVa1j_PdyzoXlIAnuHH9_Jfkala_WCvEuh_EuIShIhaU3-UB8Q_Q>
+    <xmx:sXoVaxv4s1wvsCHZxFvSmOwLV44CHdAHNyoXO3OILyr5Y_RzMmF16a9c>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id E7CF5F60088; Sun,  6 Dec 2026 10:09:36 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -86,332 +76,67 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=0552832e1eea6947a996620fb3eccb27f65eba3151b921afcf33920d6b71;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Sun, 06 Dec 2026 16:08:47 +0100
-Message-Id: <DNDQTER17V4M.2U3K414GUIMNV@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v5 06/12] fs: add UAPI implementation of xflags masks to
- fileattr API
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261205142411.164484-1-koray.fra@gmail.com>
- <20261205142411.164484-7-koray.fra@gmail.com>
- <CAOQ4uxg00KrZjvDTOiA16treyPU2cqGVERD10+fOj8TJzcgFQA@mail.gmail.com>
-In-Reply-To: <CAOQ4uxg00KrZjvDTOiA16treyPU2cqGVERD10+fOj8TJzcgFQA@mail.gmail.com>
+MIME-Version: 1.0
+X-ThreadId: AOpDtXLsHCTR
+Date: Sun, 06 Dec 2026 10:09:16 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Oleg Nesterov" <oleg@redhat.com>
+Cc: "Christian Brauner" <brauner@kernel.org>, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, "Andrew Morton" <akpm@linux-foundation.org>,
+ "Peter Zijlstra" <peterz@infradead.org>, mingo@redhat.com,
+ "Kees Cook" <kees@kernel.org>, viro@zeniv.linux.org.uk,
+ "Jan Kara" <jack@suse.cz>, "Tejun Heo" <tj@kernel.org>,
+ "Johannes Weiner" <hannes@cmpxchg.org>, mkoutny@suse.com,
+ bsingharora@gmail.com, eddyz87@gmail.com,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, yonghong.song@linux.dev,
+ martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+ emil@etsalapatis.com, "Ihor Solodrai" <ihor.solodrai@linux.dev>,
+ sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Message-Id: <ecd5a590-7824-4408-848f-f5776616243b@app.fastmail.com>
+In-Reply-To: <axVzvMlqygT2xz5V@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <20261204233428.14861-9-mason@kernel.org> <axQsx5oQQZVvd39o@redhat.com>
+ <axVANhbORkGcrITl@redhat.com> <1796557165.1.218.0@kernel.org>
+ <axVzvMlqygT2xz5V@redhat.com>
+Subject: Re: [RFC PATCH v2 8/8] signal: move group_leader into signal_struct
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
---0552832e1eea6947a996620fb3eccb27f65eba3151b921afcf33920d6b71
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-
-On Sun Dec 6, 2026 at 2:40 PM CET, Amir Goldstein wrote:
-> On Sat, Dec 5, 2026 at 3:25=E2=80=AFPM koraynilay <koray.fra@gmail.com> w=
-rote:
+On Sun, Dec 6, 2026, at 9:39 AM, Oleg Nesterov wrote:
+> On 12/06, Chris Mason wrote:
 >>
->> Add fa_xflags_rw_mask and fa_xflags_ro_mask to struct file_attr, both
->> __u64 to match fa_xflags' size, and bump FILE_ATTR_SIZE_LATEST to
->> FILE_ATTR_SIZE_VER1.
+>> On Sun, Dec 6, 2026, at 6:00 AM, Oleg Nesterov wrote:
+>> > OK, this won't work if somebody increments signal->sigcnt, but probably
+>> > __put_task_struct() can check tsk == tsk->signal->group_leader before
+>> > put_signal_struct(). Still not sure...
 >>
->> Add FSX_FILEATTR_MASK macro to define VER1+ xflags, even though we have
->> none yet, since it makes the code clearer.
+>> The last put_signal_struct() frees the leader, so others can hold a sigcnt
+>> too.  The end of free_task() becomes:
 >>
->> Add AT_FILEATTR_MASKS at_flags option that userspace needs to pass
->> (with usize >=3D FILE_ATTR_SIZE_VER1) in order to be able to use masks,
->> otherwise normal FS_IOC_FSSETXATTR semantics are used.
->>
->> Without AT_FILEATTR_MASKS:
->> - on GET: set fa_xflags_rw_mask and fa_xflags_ro_mask to 0 and strip new
->>   xflags added in or after VER1, so older programs doing RMW don't pass
->>   them back on SET;
->> - on SET: reject the operation with -EINVAL if fa_xflags_rw_mask or
->>   fa_xflags_ro_mask is non-zero; if they're zero, convert the input as
->>   necessary for masks filesystems or do normal RMW for non-masks
->>   filesystems.
->>
->> With AT_FILEATTR_MASKS:
->> - on GET: if the filesystem supports masks, they will be filled,
->>   otherwise they will be zero, either way return the full struct;
->> - on SET: convert the input as necessary for non-masks filesystems or
->>   pass the input directly to the filesystem if it supports masks; if the
->>   rw_mask is 0, reject it with -EINVAL; also reject with -EINVAL if a
->>   value xflag is in fa_xflags_rw_mask and it's cleared in fa_xflags, but
->>   the value field is non-zero.
->>
->> Signed-off-by: koraynilay <koray.fra@gmail.com>
->> ---
->>  fs/file_attr.c             | 104 ++++++++++++++++++++++++++++++-------
->>  include/linux/fileattr.h   |   9 +++-
->>  include/uapi/linux/fcntl.h |   6 +++
->>  include/uapi/linux/fs.h    |  31 ++++++++++-
->>  4 files changed, 127 insertions(+), 23 deletions(-)
->>
->> diff --git a/fs/file_attr.c b/fs/file_attr.c
->> index 2cc06b5117f8..8b9785447e72 100644
->> --- a/fs/file_attr.c
->> +++ b/fs/file_attr.c
->> @@ -116,10 +116,10 @@ int vfs_fileattr_get(struct dentry *dentry, struct=
- file_kattr *fa)
->>                 return error;
->>
->>         if (fa->has_masks) {
->> -               fa->fsx_xflags_rw_mask &=3D FSX_FSXATTR_MASK;
->> -               fa->fsx_xflags_ro_mask &=3D FSX_FSXATTR_MASK;
->> +               fa->fsx_xflags_rw_mask &=3D FSX_FILEATTR_MASK;
->> +               fa->fsx_xflags_ro_mask &=3D FSX_FILEATTR_MASK;
->>         }
->> -       fa->fsx_xflags &=3D FSX_FSXATTR_MASK;
->> +       fa->fsx_xflags &=3D FSX_FILEATTR_MASK;
->>
->>         return 0;
->>  }
->> @@ -128,10 +128,13 @@ EXPORT_SYMBOL(vfs_fileattr_get);
->>  static void fileattr_to_file_attr(const struct file_kattr *fa,
->>                                   struct file_attr *fattr)
->>  {
->> -       __u32 mask =3D FSX_FSXATTR_MASK;
->> -
->>         memset(fattr, 0, sizeof(struct file_attr));
->> -       fattr->fa_xflags =3D fa->fsx_xflags & mask;
->> +       /* Pass the masks to userspace if underlying fs uses them. */
->> +       if (fa->has_masks) {
->> +               fattr->fa_xflags_rw_mask =3D fa->fsx_xflags_rw_mask;
->> +               fattr->fa_xflags_ro_mask =3D fa->fsx_xflags_ro_mask;
->> +       }
->> +       fattr->fa_xflags =3D fa->fsx_xflags;
->>         fattr->fa_extsize =3D fa->fsx_extsize;
->>         fattr->fa_nextents =3D fa->fsx_nextents;
->>         fattr->fa_projid =3D fa->fsx_projid;
->> @@ -167,15 +170,50 @@ EXPORT_SYMBOL(copy_fsxattr_to_user);
->>  static int file_attr_to_fileattr(const struct file_attr *fattr,
->>                                  struct file_kattr *fa)
->>  {
->> -       __u64 mask =3D FSX_FSXATTR_MASK;
->> +       bool use_masks =3D fa->use_masks && fa->has_masks;
->> +       u64 mask =3D use_masks ? FSX_FILEATTR_MASK : FSX_FSXATTR_MASK;
->> +       u64 rw_user_mask =3D fattr->fa_xflags_rw_mask;
->>
->>         if (fattr->fa_xflags & ~mask)
->>                 return -EINVAL;
->>
->> -       fileattr_fill_xflags(fa, fattr->fa_xflags & ~FSX_RDONLY_MASK);
->> -       fa->fsx_extsize =3D fattr->fa_extsize;
->> -       fa->fsx_projid =3D fattr->fa_projid;
->> -       fa->fsx_cowextsize =3D fattr->fa_cowextsize;
->> +       if (!use_masks) {
->> +               fileattr_fill_xflags(fa, fattr->fa_xflags & ~FSX_RDONLY_=
-MASK);
->> +               fa->fsx_extsize =3D fattr->fa_extsize;
->> +               fa->fsx_projid =3D fattr->fa_projid;
->> +               fa->fsx_cowextsize =3D fattr->fa_cowextsize;
->> +               return 0;
->> +       }
->> +
->> +       if (rw_user_mask & ~FSX_FILEATTR_MASK)
->> +               return -EINVAL;
->> +
->> +       /*
->> +        * Pass xflags clamped to the rw_mask, so the rest of the code c=
-an
->> +        * assume that if a flag is not in fsx_xflags, it isn't being ch=
-anged.
->> +        */
->> +       fileattr_fill_xflags(fa, fattr->fa_xflags & rw_user_mask);
->> +       fa->fsx_xflags_rw_mask =3D rw_user_mask;
->> +
->> +       /*
->> +        * For value attributes, clearing the xflag bit in fa_xflags whi=
-le
->> +        * selecting it in rw_mask requires the field value to be 0, to =
-prevent
->> +        * accidental resets.
->> +        */
->> +       if (fa->fsx_xflags & FSX_EXTSIZE_MASK)
->> +               fa->fsx_extsize =3D fattr->fa_extsize;
->> +       else if ((rw_user_mask & FSX_EXTSIZE_MASK) &&
->> +                fattr->fa_extsize)
+>> 	if (tsk != sig->group_leader)
+>> 		free_task_struct(tsk);
+>> 	put_signal_struct(sig);
 >
-> nit: this line break seems unneeded and break the flow
-> FS_XFLAG_COWEXTSIZE doesn't do it
+> Not sure...
 >
->> +               return -EINVAL;
->> +       else
->> +               fa->fsx_extsize =3D 0;
->> +
->> +       if (fa->fsx_xflags & FS_XFLAG_COWEXTSIZE)
->> +               fa->fsx_cowextsize =3D fattr->fa_cowextsize;
->> +       else if ((rw_user_mask & FS_XFLAG_COWEXTSIZE) && fattr->fa_cowex=
-tsize)
->> +               return -EINVAL;
->> +       else
->> +               fa->fsx_cowextsize =3D 0;
->>
->>         return 0;
->>  }
->> @@ -377,7 +415,7 @@ static int fileattr_set_prepare(struct inode *inode,
->>                               struct file_kattr *fa)
->>  {
->>         u32 rw_user_mask =3D fa->has_masks ?
->> -                          fa->fsx_xflags_rw_mask : FSX_FSXATTR_MASK;
->> +                          fa->fsx_xflags_rw_mask : FSX_FILEATTR_MASK;
->>         u32 changed =3D 0;
->>         int err;
->>
->> @@ -593,7 +631,8 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char _=
-_user *, filename,
->>         BUILD_BUG_ON(sizeof(struct file_attr) < FILE_ATTR_SIZE_VER0);
->>         BUILD_BUG_ON(sizeof(struct file_attr) !=3D FILE_ATTR_SIZE_LATEST=
-);
->>
->> -       if ((at_flags & ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH)) !=3D 0)
->> +       if ((at_flags &
->> +            ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH | AT_FILEATTR_MASKS))=
- !=3D 0)
->>                 return -EINVAL;
->>
->>         if (!(at_flags & AT_SYMLINK_NOFOLLOW))
->> @@ -602,7 +641,10 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char =
-__user *, filename,
->>         if (usize > PAGE_SIZE)
->>                 return -E2BIG;
->>
->> -       if (usize < FILE_ATTR_SIZE_VER0)
->> +       if (usize !=3D FILE_ATTR_SIZE_VER0 && usize < FILE_ATTR_SIZE_VER=
-1)
->> +               return -EINVAL;
->> +
->> +       if ((at_flags & AT_FILEATTR_MASKS) && usize < FILE_ATTR_SIZE_VER=
-1)
->>                 return -EINVAL;
->>
->>         CLASS(filename_maybe_null, name)(filename, at_flags);
->> @@ -627,6 +669,17 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char =
-__user *, filename,
->>                 return error;
->>
->>         fileattr_to_file_attr(&fa, &fattr);
->> +       /*
->> +        * Caller doesn't know about masks, so it also doesn't know abou=
-t
->> +        * xflags added in or after VER1.
->> +        * Zero out the masks and strip VER1+ xflags.
->> +        */
->> +       if (!(at_flags & AT_FILEATTR_MASKS)) {
->> +               fattr.fa_xflags &=3D FSX_FSXATTR_MASK;
->> +               fattr.fa_xflags_rw_mask =3D 0;
->> +               fattr.fa_xflags_ro_mask =3D 0;
->> +       }
->> +
->>         error =3D copy_struct_to_user(ufattr, usize, &fattr,
->>                                     sizeof(struct file_attr), NULL);
->>
->> @@ -646,7 +699,8 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char _=
-_user *, filename,
->>         BUILD_BUG_ON(sizeof(struct file_attr) < FILE_ATTR_SIZE_VER0);
->>         BUILD_BUG_ON(sizeof(struct file_attr) !=3D FILE_ATTR_SIZE_LATEST=
-);
->>
->> -       if ((at_flags & ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH)) !=3D 0)
->> +       if ((at_flags &
->> +            ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH | AT_FILEATTR_MASKS))=
- !=3D 0)
->>                 return -EINVAL;
->>
->>         if (!(at_flags & AT_SYMLINK_NOFOLLOW))
->> @@ -655,7 +709,10 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char =
-__user *, filename,
->>         if (usize > PAGE_SIZE)
->>                 return -E2BIG;
->>
->> -       if (usize < FILE_ATTR_SIZE_VER0)
->> +       if (usize !=3D FILE_ATTR_SIZE_VER0 && usize < FILE_ATTR_SIZE_VER=
-1)
->> +               return -EINVAL;
->> +
->> +       if ((at_flags & AT_FILEATTR_MASKS) && usize < FILE_ATTR_SIZE_VER=
-1)
->>                 return -EINVAL;
->>
->>         error =3D copy_struct_from_user(&fattr, sizeof(struct file_attr)=
-, ufattr,
->> @@ -663,9 +720,9 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char _=
-_user *, filename,
->>         if (error)
->>                 return error;
->>
->> -       error =3D file_attr_to_fileattr(&fattr, &fa);
->> -       if (error)
->> -               return error;
->> +       if (!(at_flags & AT_FILEATTR_MASKS) &&
->> +           (fattr.fa_xflags_rw_mask || fattr.fa_xflags_ro_mask))
->> +               return -EINVAL;
->>
->>         CLASS(filename_maybe_null, name)(filename, at_flags);
->>         if (!name && dfd >=3D 0) {
->> @@ -682,6 +739,15 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char =
-__user *, filename,
->>                         return error;
->>         }
->>
->> +       if (at_flags & AT_FILEATTR_MASKS) {
->> +               fa.has_masks =3D true;
->> +               fa.use_masks =3D true;
->> +       }
->> +
->> +       error =3D file_attr_to_fileattr(&fattr, &fa);
->> +       if (error)
->> +               return error;
->> +
+>> The catch is that BPF programs can still reach the leader in the meantime, so
+>> its ->cgroups, ->exec_state and ->bpf_storage can't be left stale any more.
 >
-> What is the reason to move this call after the path lookup?
-> It changes the user visible error for invalid input, e.g. invalid
-> fa_xflags on a non-existing path now returns ENOENT instead of EINVAL.
+> Yes, this was my main concern...
 >
-> I see no reason to do it and it is inconsistent with the get syscall.
+> Chris, I can't work today (can't even think) but I'll try to make/send another
+> just-for-discussion RFC. IMO, we also need to simplify the transition from
+> task->group_leader to signal->group_leader.
 
-Right, it was leftover from before adding AT_FILEATTR_MASKS, removed.
+Thanks for your help Oleg.  None of these are fixing regressions in 7.4,
+so I don't see any reason to rush.  This is an area the LLMs are likely to
+introduce bugs, and I'd rather take it slowly and get it right.
 
-> With those monir comments fixed you may add
->
-> Reviewed-by: Amir Goldstein <amir73il@gmail.com>
->
+If you've got ideas you want to see sketched out, you can just reply here
+and the bots will do it while I'm driving home this afternoon.  I've got a
+v3 that I'll send Monday morning to address sashiko's rcu concerns, but
+these all feel like merge window instead of late-rc to me.
 
-Thanks,
-koraynilay
-
-> Thanks,
-> Amir.
-
-
-
---0552832e1eea6947a996620fb3eccb27f65eba3151b921afcf33920d6b71
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxV6fwAKCRDmj22qf5IG
-XLMgAQDPpZ8nMcQ5qeaRJh0vXCuxxIYPq8uKy+N5mTzEOaSEzQD/TvarKkKbx3Eh
-NnW5mgzbieLJCqUYgmRyhAaTdsg7XgM=
-=WHlt
------END PGP SIGNATURE-----
-
---0552832e1eea6947a996620fb3eccb27f65eba3151b921afcf33920d6b71--
+-chris
