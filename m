@@ -1,92 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796590613;
-	b=dd/AKtHB31/Y6OFL/BVcKCmqX2I2nohAf4pvFzm1NqGQLXOwWWytGAqXxyBKbOGv4nvb
-	 obZ+RLXVWHH1CfRxEydOa7OVMZiA9ncQw6tB8vJ9MI2+ZXWUi5D5lbikhxu3zGBkb9t18
-	 1DDsoSbmTAMdw0oSRdpHnAzrcTx9uX3k/OgtCOieAETonfxU02tZAC8HwB1rV/JTroM7m
-	 MIAQj3ActFhsXz0d2hNiMuVhG9TBfRN9B5ZcpZtIxVj9eS5QlExqnEvKxdxrDzsxp5Zz3
-	 d3OWfjuWA5fSBhhwJRrjkW/NZFW9sart4GVFx/hodAvnzdgnM/2NQNwT2PzFsR5MMpw==
+	t=1796590615;
+	b=CxK0iTZcpOdvop+Rhxi3Xk+gGYjszfwAdX+61XhEmziZ/dYUXnSwIqpSlXPKNbOF0UWY
+	 jA48vQnNkLupTltx3i1Iod64RTGcslQsORswaHy/cK8nbRwNoCnHsvtsf+eG5ATGPu0h4
+	 dlI2MZ7NKjPMFuPbLwcXfgsTljt+UsuHHcu3O7qVZV3h5NlfwyhB+7EFMwEiJM4AYsnZb
+	 hIPk2hQpT4M2XAO3EIDUwYD+yk74kLHjIEC1btA7NJ4lgHUCJXGNL2sgyjNjhJB39m/vB
+	 KxSlDSWQnmQ51URLrFjjdNYKa/OwwMmzmiVZSbhgV0UqZZiDtdJuZacMbTI2OiGYFmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796590613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796590615;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6eWlpqy1PWY268dbeRlJTN0V8z88VJVHT51uEOQ4S4w=;
-	b=LeOOtQCkUst93TrzJLXxckETvCvs+DPOzliD9U2KjyJ0kwfHRc38yu5NosISZiKkV0S9
-	 pFn/HfUel0g14aau0G/lWGpdIouBhzAefrAAL8W5A4p12VdjS54W2xznMivYD9kC7dIga
-	 wn42XhKz+z9N3BTtI80OAr47A2PlH/XWhV5QsbKL+n2wIUalCTx5jEDGsBHOnpL6UHqx5
-	 Lf7oi4haSrajHwHDvqttau4D3KQYcIre2iygo9Z3ilYo3uaRfpC7WxYnNWcEj7wapaLHH
-	 j7R8b1l8cH94AbZ/6o+livEDF1RPOFybmGSqjlyE1lKmxjJmW/ULeML3RP2Ey/XM0Ww==
+	bh=81m3rZWIkhCxBfyXNPpWxbf3gHcghHTEK2yv5m1SL4w=;
+	b=VXNxsvAamJOPYpJ63r+ycEL3sU6qHKn79zQjom2oQpGgYoyYa/mXUe6BcmVKHkIlwg1k
+	 Cf9oOud4/XGDWaefpBH1BAztO5Z1kuFiLsj7uANYpD6GKalbKpOYnLEBWE1ZKOkYZjdKx
+	 X2kEvvGF0ZnTlQUxWwa45liXI55J7YGJdTqYiB6ZUDbdiiP9ANqjMzXoYm+vIo3Rn8OG4
+	 CHydsXPqQ/hH+hM95JTuZMfbYOz+HngN5osBsDuekgsQIrtmiJAK52UX66NWUySpJlQ+V
+	 KFg84ExG5ksT3KNq5zWwwi5s2+wQo5TSIApxixqmxm7oYVBSTJCv2rOHTXg+7niYDJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xLTu5L4/";
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SBZpWMnm;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BED8606A322
-	for <linux-fsdevel@vger.kernel.org>; Sun,  6 Dec 2026 20:56:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BED8606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 653A4606A321
+	for <linux-fsdevel@vger.kernel.org>; Sun,  6 Dec 2026 20:56:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 653A4606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xLTu5L4/
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so4515214c88.1
-        for <linux-fsdevel@vger.kernel.org>; Sun, 06 Dec 2026 12:56:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SBZpWMnm
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5e3f5d4b7so671968c88.0
+        for <linux-fsdevel@vger.kernel.org>; Sun, 06 Dec 2026 12:56:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796590613; x=1797195413; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796590614; x=1797195414; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6eWlpqy1PWY268dbeRlJTN0V8z88VJVHT51uEOQ4S4w=;
-        b=xLTu5L4/FLbaN5SS2ZJDbveXH9eyHwqfs7fxVbfT4Z7t9r6APX+9x5XSvYin1qVVX0
-         1dZJ3ndDTb4gY1IW/DezjUUPKqkvj8QS9/4BTDX1qeIyrgf7piGstKqPNxIou7mAfHlg
-         xQNC4Rgc6OQ6xN2sqvn5v3JvgTp2Wa/IJIrY59nf9i2SR7515sFxN+/Uadtkb6vEEmNd
-         iI6+9DDMO6hZxo0kVvuG6dywUfOrrnrKCVYNNBKPMwFivFHN8eVezyI/Kh19QnKCA/PB
-         YVqXj1HmYfstxwvfWF2tI8Dq8D8z6AHQbU9rhCsNg7SK3F59wbo1QH0UxsKkWnfs+VSA
-         FnMQ==
+        bh=81m3rZWIkhCxBfyXNPpWxbf3gHcghHTEK2yv5m1SL4w=;
+        b=SBZpWMnmO0aib8VQfoT3se5OlYY08/618rvtFegOseGug1uLWaedfL3HCYAe5DIuGi
+         hlFHZMjcYsgf1DQCKBADXqbx87AK6XpP2CO3upqVjFWg1+IKsKOc2xuaBCxg/TYqTXsW
+         gtfZksgjCjRcbfofl/eUUV0L0F036i6xneVZ3jiAymRij/uY5OOTp91AXQAP2abiYa+v
+         w6jTJIgdGVJcBFPOhcN1dTrtOcYsgG+o7LQjaVNf/Bp2D0KKKw60Sp5jlNG5PR3dxvrH
+         Wa40fpE3c4aMoTEahk29UPP73k6ghdAc7a/kEU/jWjvZBJPvNmvzq+OOzGgS7JBCWKvY
+         uKog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796590613; x=1797195413;
+        d=1e100.net; s=20260707; t=1796590614; x=1797195414;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6eWlpqy1PWY268dbeRlJTN0V8z88VJVHT51uEOQ4S4w=;
-        b=E92McHFyOQbZokDA6O4MMs1fxP0uJt/6l1PMHA6sILyravNH8ES/r6itKRJHXqLm7o
-         PrOrMrrDKRct2NUvL39Fy8/ZPvFTeSaqfJKoK0SFQATIFswySh3yM3ny32ztvhWw3jYd
-         YPA9MKB73DSeU1WU9R/efViea1VMyOAZCUdyYvLeIyurBRc448Kkb/mkwOgVs3v7NPm4
-         wNvTejHxW7QdHek8U6I7JyYh2ezdRK7VqkpcyiFh8udg3AsIv8WwK7m7fhcacjEhIAxl
-         g/VxZUvaUQNRfPo2JnasdqvWjx3PeUgze6kMaxIEVG2s5BMgXsU7TqSYND0+LCmvu230
-         blIQ==
-X-Forwarded-Encrypted: i=1; AL+hErFqr4HGY2bF2BlwDibdvIcsnUy8fHbi4ZSMw9UyIA7dZT0Y4Lh8lRz4IQtdGKMSCYM9D4+n9iyYDw5pgh24@vger.kernel.org
-X-Gm-Message-State: APuU4Z/GEPd13nLhXpR4MGgB0bYh0hg5rcHcmjWSMdjKh15eE+EADA4t
-	LsKJwXz0lBqWPPBRtFq7hsDsigOkz373BBrjR5y/bZipnQg8W8UrUVHX
-X-Gm-Gg: AZFdTZffdOXV2y6MpGPS7tELQRo7PzABe+O79qRMVK/u56ZFpcUGdbf9ivphq1Y45Rq
-	8BefzWwgLN1G+H8DldYf7uPf2YWOBAM9Yx2O/qxemdvQMl+Javjq7tc7a/O+oMsLHzvD7g643yZ
-	J/wf9CQciXy8OhS+c55mHMwMtv8UwzDPZHnQiAa4YGY3IxjbLBE3RWQmewiUNECXrPMJkXPgB1C
-	8lzsdDDRJ9/2rQbYuN8vbT/3syhRat8v9zfDk0sRDI4exJ2KUq5Nkentu/jOO42mh5ZBiVJjFxc
-	RJ/QRfYCkGVQ7nf8sIZ2im2IpTNIn3Rzo02/6nIVJoE5g6Wtv/z/ME5fu4XtzJ80AdTLZnhHuXL
-	ewbYtB1w8pMMX7qpj7Jb3eiZpfKP1P4wgVBdh9OfdTmMhoSBeogN7gGA/Wbq5k99W6rW+dRcYNI
-	fB3vK9HaAeRv55oMPhVuosHJNjqTAMW2BYym0l7lkdr75LYhxpgQPGp2ZMA3KbzcvMjYyDnwtK/
-	WiWt/ZNdEfsfLXUgZzLIlrn2FVfuK+kMRNjiZOqG80MFOFb3o1ISNxMoftult0V3TJuneIe7dU3
-	H5b322lAhti6slEWoOYxFb2gfnrBtDY3okEIu5vgvno5YwzGxhrvavR+
-X-Received: by 2002:a05:7022:b1d0:10b0:141:5281:8a41 with SMTP id a92af1059eb24-1b5d70c4758mr7697673c88.9.1796590612429;
-        Sun, 06 Dec 2026 12:56:52 -0800 (PST)
+        bh=81m3rZWIkhCxBfyXNPpWxbf3gHcghHTEK2yv5m1SL4w=;
+        b=2BPxPe7Fqfs+kXU+2IiV4pcN0fWjd+uk+Ift+uA+JS8Lnej7M5IeheVgKWA2CzeHbO
+         HVkvGi8amCYgVcqXyjm5xUcj7h6CnjxZnmfHvMmn27G45tIOJ5KfR8wHltORL8VRZFFd
+         ZouEqfH9Sd6xcOebRXEnsGSFMLRaFPc6khLLHViHzAEm6Xf0scPrB9w5TeixD8CvuYCK
+         9eMo0+WJAWxHpMr0E4hvFpnkNsX6phJJRQRGpbN4ynz/sTzdK/9+QIFAqiWNRD6yeJkl
+         fUEi+ddyALxRN3p8aI2cgUQBmCMjnSj4nutUKo9S6voMo5wyVuLKijpjwsSki6MvP6ko
+         ogSQ==
+X-Forwarded-Encrypted: i=1; AL+hErFr2P2FeIg+8UO20ZTY21p1PxgjdDveNCBTSuyQZ/Uep37pJ+MqZ28DBe1eVAio773MUDFCMQE1qm6PJuen@vger.kernel.org
+X-Gm-Message-State: APuU4Z9e8/FTKfmM95O6bqgmAJe92kyh6bmVu7NwV8HbuvNkDfSkzfot
+	c2Po08jmvduLf7dqKCDvLnHqgiPKpYdareHc8fa+HM4zhNMDRD9eqVTk
+X-Gm-Gg: AZFdTZd6B8YExRXkqGxpt9PV05+dTcBfs3rnBwBOE1jegD1VK8SdKrWTAXoQKlrbNuV
+	1b6iWITw4vVmGGu8TgPi8/muHGj2RHNUdMv21ZTUKmFjIf/6/KKWHcRH6nEuAIXUQSXD+NOnD3F
+	LoYIyteFS3JMxSl3/TSi5QS33ZMiwJWV36h8hx00rFXHALQnDnCkurbty2KoXLgULwYI6sJ35OU
+	diInfi5IKF0ke82XISS4iy58SPn+uzuubRQfAwivetctMM48jc+W9BF8g6L3DbG35u/Si96/PS6
+	JS/jgK4Ukdp+LFkUaJHDXmbzpCJ9ixzeInMN050XLihszXW+1GBlFqd7IomKSV6cgyH6zUkFZeb
+	kkhZm9H1omSmGHOyZpmRW+gxIFegJYzeUCuED+IaEzI5Oog54+J6Qlu8+6p7mXK5DmHhsEjaOy2
+	MRIYKp1+++h/XNS/re2kmB3fmd1b224VRFkkxEFUAkwTEIN6Vw8H+YEaNXy0ie71Zp7PZX6ynT+
+	QAcAp5BaUkfF6rTi/DWmbWY0BOknIiLqmn2N5ewAPed6Qx8REof5U4FMPvoKZ0dQ+xrC8WORaW8
+	u7osdHNlb0bKuHk+591+tsd8f31i52r2xIrRK+cN36KC3Ootax2bdnbgs4WTHmbtyEOMoAV/jJV
+	/
+X-Received: by 2002:a05:701b:240d:b0:1ae:d447:6c84 with SMTP id a92af1059eb24-1b5cedcd9bbmr10529303c88.19.1796590614226;
+        Sun, 06 Dec 2026 12:56:54 -0800 (PST)
 Received: from w2lab-server.tailc55e91.ts.net ([137.132.22.254])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6487115sm27368509c88.15.2026.12.06.12.56.50
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6487115sm27368509c88.15.2026.12.06.12.56.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 12:56:52 -0800 (PST)
+        Sun, 06 Dec 2026 12:56:53 -0800 (PST)
 From: Zong Cao <zong.carry@gmail.com>
 To: Mike Marshall <hubcap@omnibond.com>
 Cc: Martin Brandenburg <martin@omnibond.com>,
 	devel@lists.orangefs.org,
 	linux-fsdevel@vger.kernel.org,
 	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH 3/5] orangefs: reject undersized readdir downcall trailers
-Date: Mon,  7 Dec 2026 04:56:40 +0800
-Message-ID: <20261206205642.1575700-4-zong.carry@gmail.com>
+Subject: [PATCH 4/5] orangefs: prevent zero or overflowing sizes in orangefs_bufmap_initialize()
+Date: Mon,  7 Dec 2026 04:56:41 +0800
+Message-ID: <20261206205642.1575700-5-zong.carry@gmail.com>
 X-Mailer: git-send-email 2.49.0
 In-Reply-To: <20261206205642.1575700-1-zong.carry@gmail.com>
 References: <20261206205642.1575700-1-zong.carry@gmail.com>
@@ -101,51 +102,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-do_readdir() checks that op->downcall.trailer_size does not exceed
-PART_SIZE, but does not verify that trailer_buf is non-NULL or that
-trailer_size covers the mandatory struct orangefs_readdir_response_s
-header (24 bytes).
+orangefs_bufmap_initialize() validates ORANGEFS_dev_map_desc using
+'< 0' checks and a 32-bit signed multiplication:
 
-Because parse_readdir() assigns:
+  if (user_desc->total_size != (user_desc->size * user_desc->count))
 
-  new->len = op->downcall.trailer_size -
-      sizeof(struct orangefs_readdir_response_s);
+A descriptor with {total_size = 0, size = 65536, count = 65536} passes
+all negativity, alignment, page-divisibility, and product checks.
+orangefs_bufmap_alloc() then computes page_count = 0 and calls
+kzalloc_objs(struct page *, 0), returning ZERO_SIZE_PTR (0x10), which
+passes the '!bufmap->page_array' check and crashes inside
+pin_user_pages_fast().  Reproduced on v6.19 with KASAN
+(KASAN: null-ptr-deref in range [0x10-0x17] in gup_fast_fallback()).
+Overflowing size * count to a smaller positive total_size likewise
+desynchronizes desc_count from page_count.
 
-a trailer smaller than 24 bytes (e.g., 8 bytes) underflows size_t
-new->len to a huge value, writes struct orangefs_dir_part out of bounds
-past the vzalloc(8) buffer, and leaves fill_from_part() unbounded.
-Reproduced on v6.19 with KASAN (trailer_size = 8 hits
-BUG: KASAN: vmalloc-out-of-bounds in orangefs_dir_more(), write of size
-8 at trailer + 8).
-
-Reject any READDIR downcall with a NULL trailer_buf or a trailer_size
-smaller than sizeof(struct orangefs_readdir_response_s) with -EIO.
+Require strictly positive total_size, size, and count, and use
+check_mul_overflow() to validate user_desc->size * user_desc->count.
 Compile-tested against v7.4-rc5-gd14d00a5fea1.
 
 An AI assistant was used to help draft this patch and changelog.
 
-Fixes: 480e3e532e31 ("orangefs: support very large directories")
+Fixes: 274dcf55bd4a ("Orangefs: kernel client part 3")
 Signed-off-by: Zong Cao <zong.carry@gmail.com>
 ---
- fs/orangefs/dir.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ fs/orangefs/orangefs-bufmap.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/fs/orangefs/dir.c b/fs/orangefs/dir.c
-index 115b2c2f5269..8a5cef1aea2f 100644
---- a/fs/orangefs/dir.c
-+++ b/fs/orangefs/dir.c
-@@ -117,7 +117,10 @@ static int do_readdir(struct orangefs_dir *od, struct inode *inode,
- 	 * The maximum size is size per entry times the 512 entries plus
- 	 * the header.  This is well under the limit.
- 	 */
--	if (op->downcall.trailer_size > PART_SIZE) {
-+	if (!op->downcall.trailer_buf ||
-+	    op->downcall.trailer_size <
-+	    (__s64)sizeof(struct orangefs_readdir_response_s) ||
-+	    op->downcall.trailer_size > PART_SIZE) {
- 		vfree(op->downcall.trailer_buf);
- 		od->error = -EIO;
- 		return -EIO;
+diff --git a/fs/orangefs/orangefs-bufmap.c b/fs/orangefs/orangefs-bufmap.c
+index a557e1cf7436..249d6f9a5bb3 100644
+--- a/fs/orangefs/orangefs-bufmap.c
++++ b/fs/orangefs/orangefs-bufmap.c
+@@ -4,6 +4,7 @@
+  *
+  * See COPYING in top-level directory.
+  */
++#include <linux/overflow.h>
+ #include "protocol.h"
+ #include "orangefs-kernel.h"
+ #include "orangefs-bufmap.h"
+@@ -477,6 +478,7 @@ static int orangefs_bufmap_map(struct orangefs_bufmap *bufmap,
+ int orangefs_bufmap_initialize(struct ORANGEFS_dev_map_desc *user_desc)
+ {
+ 	struct orangefs_bufmap *bufmap;
++	int expected_size;
+ 	int ret = -EINVAL;
+ 
+ 	gossip_debug(GOSSIP_BUFMAP_DEBUG,
+@@ -486,9 +488,9 @@ int orangefs_bufmap_initialize(struct ORANGEFS_dev_map_desc *user_desc)
+ 		     user_desc->size,
+ 		     user_desc->count);
+ 
+-	if (user_desc->total_size < 0 ||
+-	    user_desc->size < 0 ||
+-	    user_desc->count < 0)
++	if (user_desc->total_size <= 0 ||
++	    user_desc->size <= 0 ||
++	    user_desc->count <= 0)
+ 		goto out;
+ 
+ 	/*
+@@ -510,7 +512,9 @@ int orangefs_bufmap_initialize(struct ORANGEFS_dev_map_desc *user_desc)
+ 		goto out;
+ 	}
+ 
+-	if (user_desc->total_size != (user_desc->size * user_desc->count)) {
++	if (check_mul_overflow(user_desc->size, user_desc->count,
++			       &expected_size) ||
++	    user_desc->total_size != expected_size) {
+ 		gossip_err("orangefs error: user provided an oddly sized buffer: (%d, %d, %d)\n",
+ 			   user_desc->total_size,
+ 			   user_desc->size,
 -- 
 2.49.0
 
