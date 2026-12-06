@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796576995;
-	b=QR19AmR0CbJpDLlDN5UrLfQyt005ejgHac83GvTqg0kKnEAnya9x+DmhAajF/a8YtN4i
-	 S4yWWUX0ogU2wn4XRBV4g3wSfIT4DCr0cA4Ujz5gFMhKEAHCm0e5Uh9dkHqntCc+CftZl
-	 46AZMxlLF8V6j7ps4lE33I8pbD7VF49mepf3tVz1aT/YIl6sNANSnxy6S1Py5aMdsrngb
-	 XscAYQvS9S+w4sDu7JAObxwC4Vk6habriZVMNQ286Z2TQPq+zq5uXsrGxVFPKfoW0aaM7
-	 6yQZnLuKJCgHWHJhkOzKFX4sDUtOmvRn/logRgVU4eqhhrv7JyuRUbkvCzNHGY7L1Ow==
+	t=1796576992;
+	b=cAsANCtWLDYj7XNBGfH9CuAmkmOSWzxAKg45Q1T9vnrXmH6geFT5CZzYeIVV/S1KWV3J
+	 TZR6a4IO6R3OUU+FgxEfct24FaX+oQlUDSTI5HCBTJFSxSnbDk4pqujWe0Ab+1/ZYJnFS
+	 4Rx57/PqseoG9FOtOUe9RvJ1BxRD/MDXhGef514ZDBF6wnavQkzpniIqOhsl64974FwdG
+	 7CTxf5BghyhbFZ9vH687TkZ9z8To8MZ0SobvpiXo7lJJjz6lGBNp01hNBhGAggEFXzOtP
+	 DyzBGmsPts+7LbSH4gAvosZmf9owQG0bmTtynIDmdwk293Rc0ZvovcefoLDHW+n/Kdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796576995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796576992;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-MBO-RS-META:X-MBO-RS-ID;
-	bh=TOtz0Gm/2PH08dTLNOx4n7oJAr21TRg8hB8SpPsKXNg=;
-	b=nmEvSBjiJKz4+YFrlGCpPtrsaBSjmJYFUIrc7kazCfx85wRSaxF/K43ihp2uOKsxq1mg
-	 C7EerV+TZfto/WQcxwGAFOpo1epwoaPyrvw7jus9xeOVc5E9r1R8fFY7OHc05DY/ENAXS
-	 BE1EpgVQgqlvjjJoYJoj8vMt8lyeI9Os/cT9p7btxru1OoUnbghUUQIrCfukEpnyfFBSf
-	 HivCRdgp+mibLJOsEE0nfx5z9hy3JIwuIESr0toxsz0WHnKKihQRm8XmwaJPKFC40w2dZ
-	 uZKgUhVlQNvXgCWfp3r52XhsCO5N/AkxmGOUV2mNDnOQqGrHQeaEShHmEHECzT94kEQ==
+	bh=yVUWf33omnkC1/qX3s3z5jROADKu3HZhsYUB6+MOPmc=;
+	b=OXxwH98AJ5vDsALheUlxtjxlHoh4e4hbCkO6ZV71fvPjURqKNFmWjYKGbLjJ0ZHu4qwK
+	 LxEN7cWACgHM3R9l460oFRJyT8JE4suX5k5u5v0zb8ZbK5LiG6ezdONdcJvSAKXWnQm+n
+	 FfvdjmAVm3lv3/Gs127RCpGcfv9zTszfdXJA+IeC4WdzIRrQcist86yCj8+NKD6o8vaTq
+	 zHEy+NYHeumfxYZ17PGHY/4MwaKiXIJnws0tjBpHoxSBBzBV8FRjK/zJMu4SQ83YnXVXh
+	 f9QWJVmBw4NDJGTM7MhfwmtcD29X6aqs3zv4jH3zItVJ2Uzwi0VBSrPNLjhAIQKL7rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=agHICnbI;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Tk2lZhXd;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92CBB606A32F;
-	Sun,  6 Dec 2026 17:09:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92CBB606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB07F606A321;
+	Sun,  6 Dec 2026 17:09:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB07F606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=agHICnbI
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Tk2lZhXd
 Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jjBYN6ZRgzMldw;
-	Sun, 06 Dec 2026 18:09:44 +0100 (CET)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jjBYL206nzMlf8;
+	Sun, 06 Dec 2026 18:09:42 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796576984;
+	t=1796576982;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=TOtz0Gm/2PH08dTLNOx4n7oJAr21TRg8hB8SpPsKXNg=;
-	b=agHICnbILmj1svpHYOt1nTtPt+YlZ/0ycbv2nY64U5qdSBhwSRwCFxEz/TqMGexqRI2f00
-	p7xl4WJRK1N+YCGTAZ1zL6T5Zq/C4YVaj06Ubcu7/WA3hbKqYX03oqx+QeIUhP8IA6OHTZ
-	dbmlKx77QH/lV2je9BGi19sMjqqP12Ug/YCIcIQcsdGIRruwmRASL0y9ws7jmGdOfGKNBF
-	NzaqC5BI6G2t7X7N8ZLnxNgXksmszX2Uk7TtEiaGFbRCq1ZP6gvlhT2QEJwG/h6pIfzE7z
-	GKPgwfAo7zMpu1M7gj8LnsWeERVEAOokofhHxV5MlQtNfE+1SI9PUJbEj9nAJg==
+	bh=yVUWf33omnkC1/qX3s3z5jROADKu3HZhsYUB6+MOPmc=;
+	b=Tk2lZhXd1zcIq/2hH1qGcHUR5mvH0WuJQGs9eVgUdUueAeUYFf7S2Mrt9IaGa9AHc7bb08
+	NXmdTjsnHxCSwq9MuyOB3Y2u/up0X7ttb58SKgArSgwri5VJHjbKcIbuUJ4pVHiWeOumj1
+	nCuA4ZXBJWB8IXpKLCxVduq7cpF0zNv96WgoFuY7o4rh+WgyWzDzJcQJ3lwB5QYtwFoP+6
+	t/LFMoH89qsKZdArYB5A8syyEi/xewIC0jsDmqTj04VYAEJpxE6rKyv8sJA14SaBFnMpuX
+	4//K7cSiAISoI6G/8AZopFLNZAnhTK47N2Jv8E72ErVTTVMsmtwLWORuTcEPdw==
 From: Maurice Hieronymus <mhi@mailbox.org>
-Date: Sun, 06 Dec 2026 18:09:30 +0100
-Subject: [PATCH v2 4/4] rust: fs: kiocb: return file::Offset from ki_pos()
+Date: Sun, 06 Dec 2026 18:09:29 +0100
+Subject: [PATCH v2 3/4] rust: iov: take advantage from file::Offset
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-file-offset-v2-4-dc74a8351f3d@mailbox.org>
+Message-Id: <20261206-file-offset-v2-3-dc74a8351f3d@mailbox.org>
 References: <20261206-file-offset-v2-0-dc74a8351f3d@mailbox.org>
 In-Reply-To: <20261206-file-offset-v2-0-dc74a8351f3d@mailbox.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -88,41 +88,80 @@ To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 Cc: driver-core@lists.linux.dev, rust-for-linux@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, Maurice Hieronymus <mhi@mailbox.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796576970; l=984;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796576970; l=2537;
  i=mhi@mailbox.org; s=20260525; h=from:subject:message-id;
- bh=LjtLG2ze10C097cI4SztUvULdo9tuvT4hWna8gHvRqA=;
- b=p5JnuJZKlh/R6P3EZZXwRp/0hs5fmiFNsWyXvZs5cfwA6m/ccaQOkePJ0dcLNIR2bWY+E5utT
- QAHeLmaeMlUA9UxkzSd6BIwnaonyo1R1foO3CbQfACD3ZzFz72FN9ne
+ bh=ftC9a6EPDFU6ISweOJ9zSam1jJGsjKaOw/c+hRn0mJU=;
+ b=jtzSqkY4qNNET2uXGq5vFWB6YVcg9qkPsCzmV8yJOaebVoi+s0l+8mOZFNDPJh9ezSmqQdKlS
+ Q/t6cc469IfDFbRvnjsA+OaFUb6hiT83wPbxtySb5bbmIz2C8IDePjB
 X-Developer-Key: i=mhi@mailbox.org; a=ed25519;
  pk=AHlEkGG3hpXZHntlEzF42Ip/LFyXWOgsNUvaHqAnV80=
-X-MBO-RS-META: ufznyqsp9qxxfr9k5sqj9cgw8h1itxj8
-X-MBO-RS-ID: 29693b57a89426550e6
+X-MBO-RS-META: nsk8rgyeztjubm4ofua8wwpf9qhyztnu
+X-MBO-RS-ID: 8db37ef17d40db2fb3f
 
-`ki_pos_mut()` already returns `file::Offset`, but `ki_pos()` still
-returns a raw `i64`. Make it return `file::Offset` as well so both
-accessors agree on the type.
+From: Danilo Krummrich <dakr@kernel.org>
 
+Make use of file::Offset, now that we have a dedicated type for it.
+
+Suggested-by: Alice Ryhl <aliceryhl@google.com>
+Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
 Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
 ---
- rust/kernel/fs/kiocb.rs | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ rust/kernel/iov.rs               | 13 +++++++++----
+ samples/rust/rust_misc_device.rs |  2 +-
+ 2 files changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/rust/kernel/fs/kiocb.rs b/rust/kernel/fs/kiocb.rs
-index 3159b9ac2bf6..976b5ef4b76f 100644
---- a/rust/kernel/fs/kiocb.rs
-+++ b/rust/kernel/fs/kiocb.rs
-@@ -58,9 +58,9 @@ pub fn file(&self) -> <T as ForeignOwnable>::Borrowed<'a> {
-     }
+diff --git a/rust/kernel/iov.rs b/rust/kernel/iov.rs
+index 8caf04518047..9dbe07aca9eb 100644
+--- a/rust/kernel/iov.rs
++++ b/rust/kernel/iov.rs
+@@ -10,6 +10,7 @@
+ use crate::{
+     alloc::{Allocator, Flags},
+     bindings,
++    fs::file,
+     prelude::*,
+     types::Opaque,
+ };
+@@ -292,8 +293,12 @@ pub fn copy_to_iter(&mut self, input: &[u8]) -> usize {
+     /// that the file will appear to contain `contents` even if takes multiple reads to read the
+     /// entire file.
+     #[inline]
+-    pub fn simple_read_from_buffer(&mut self, ppos: &mut i64, contents: &[u8]) -> Result<usize> {
+-        if *ppos < 0 {
++    pub fn simple_read_from_buffer(
++        &mut self,
++        ppos: &mut file::Offset,
++        contents: &[u8],
++    ) -> Result<usize> {
++        if ppos.is_negative() {
+             return Err(EINVAL);
+         }
+         let Ok(pos) = usize::try_from(*ppos) else {
+@@ -306,8 +311,8 @@ pub fn simple_read_from_buffer(&mut self, ppos: &mut i64, contents: &[u8]) -> Re
+         // BOUNDS: We just checked that `pos < contents.len()` above.
+         let num_written = self.copy_to_iter(&contents[pos..]);
  
-     /// Gets the current value of `ki_pos`.
--    pub fn ki_pos(&self) -> i64 {
-+    pub fn ki_pos(&self) -> file::Offset {
-         // SAFETY: We have shared access to the kiocb, so we can read its `ki_pos` field.
--        unsafe { (*self.as_raw()).ki_pos }
-+        file::Offset::from(unsafe { (*self.as_raw()).ki_pos })
-     }
+-        // OVERFLOW: `pos+num_written <= contents.len() <= isize::MAX <= i64::MAX`.
+-        *ppos = (pos + num_written) as i64;
++        // OVERFLOW: `pos+num_written <= contents.len() <= isize::MAX <= file::Offset::MAX`.
++        *ppos += num_written as isize;
  
-     /// Gets a mutable reference to the `ki_pos` field.
+         Ok(num_written)
+     }
+diff --git a/samples/rust/rust_misc_device.rs b/samples/rust/rust_misc_device.rs
+index d34fade9deb9..b73d94665c2b 100644
+--- a/samples/rust/rust_misc_device.rs
++++ b/samples/rust/rust_misc_device.rs
+@@ -212,7 +212,7 @@ fn read_iter(mut kiocb: Kiocb<'_, Self::File>, iov: &mut IovIterDest<'_>) -> Res
+ 
+         let inner = me.inner.lock();
+         // Read the buffer contents, taking the file position into account.
+-        let read = iov.simple_read_from_buffer(&mut kiocb.ki_pos_mut().0, &inner.buffer)?;
++        let read = iov.simple_read_from_buffer(kiocb.ki_pos_mut(), &inner.buffer)?;
+ 
+         Ok(read)
+     }
 
 -- 
 2.54.0
