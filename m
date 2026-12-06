@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796576983;
-	b=3DYgZ8hkvQLLEEsEuawJxIlkh4auAbi0peTVauo7vq0MCn9YJAOcAzDI6UltZkoWf2Ae
-	 5Htu+R1r06FqsrZKj0fZAJS8CkJXL93OxNTLT+HXrYhQP/KLKcfLkwZuRQWZfJ4ypj5rd
-	 sIurrUksY3MXXZtnSbMJXGNx14mLPAhQ4x7yC1oQk0XpYKB/e8FTEtdQ3sdtHAv1dKKKk
-	 7aCTpXQUCz04OGoWA8tE+VEs1aOCxT+fkoe/+8c5MgCELhy7NhXZy6tP5mXAWHVb0TF8K
-	 xQbxEsA8i/AOPGRv4Mx+lFbOyDD6JYefwdwPXxfi6LefqVF8hfvCLJ7UbVYiVCWo8dw==
+	t=1796576984;
+	b=jmuRceckGb9pyHbnY448F38ULgutWMqSpZt0m9JXcUXiI8Bd5Utxzx+ewxLtuyGyABkl
+	 8i/xT7dWw+OUwfDa3O+TEfnLQespzQ2BLkdvNTDj/8Ax4QqxWaMkh/wX63RrbfEtwQ5Qy
+	 UWtwYYdss6jP9wkfkvDK93YY4GAeGkUxIB/8TJwfg/N6DIM7IDx8BpBgKuCeARJfx72gA
+	 njw39XRu7UlC7Ejpb5OCkeDXn+mtQMXoTNA4JA6Te8rpRUZN/MHUQj78j1JkVtVf+qeZQ
+	 9c3zG0QCAzEip1T18a9v7HCETFCbVwUXZgmIPpSipqTOEk95CQEwbJ+AA9Xz9yqQgxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796576983;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796576984;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-MBO-RS-META:X-MBO-RS-ID;
-	bh=yrwVpjEu9Za+/hWBcoNElp8Yx3msyUdXlhXpdAjyoSE=;
-	b=s2eWnU1pBvY98pqMo9bMwp1bPMbR2PehFtJ9OC6NF7FrPwIFhYQTu27Y/QlS0FpwFOFg
-	 E0+yIugH9QgxvHk1HUsvFnQhbE5h4BJIfdgh5b7ObXs6+ot/jzUSOPphK1nAC6n8R0/bF
-	 79aGF6iGVlv/EZlRhHgiPVOgDwHkvfWBjzChOWvr0N7DpL5+Ll3srK3OD84oqWJqtDxHV
-	 BlE4sq/2I43DAFYCnjE+4fryH09+aDKwjrKY8OrIlJUuuiCqWFrZibLBInIP91dpGR19s
-	 gJGAs/uGfgZBv/iU575kaT7kZsB5NcGf/SK3djQp2qvaV7IWbtZesLo+Fsh0vWqWomA==
+	bh=+xLKjiXqF/w4dhhsfk3hu58oGHI83WnKpkmK6D/ECpY=;
+	b=wTN/L0hb0IAunHXw1tcqWLGgiP1PpjW57mXUEAJuhhrudupjJL6SxwhUbn047u57fedm
+	 HM23//QRcGBPQ2+VNHaa+k5jn0yppV0hxT2b1lCs8snqi10t8Ftjcidtqgmr4QPUzOkVE
+	 HsQIUSTqamcUYuQZCEiuyi6kdcyFnI6vSXrhQir8rN3ADH7ETK4pK3pm2Ftg52MyrLcvU
+	 w6ew3RhmHtu9gwvH4G/KCL0w6NVxzVmFxM+WxAST1kBJbmRWqustRzCYv4bfKnJjyX+7p
+	 DomUKXrcly/0Y5jX8uXUJnMU4Z2zDPn+0xwcPVJXwah4Cf8HbV/V/D4JcJ4nxUmlfQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=msdRS+tf;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ciUlBk7V;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 556BB606A31F;
-	Sun,  6 Dec 2026 17:09:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 556BB606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D42D606A31F;
+	Sun,  6 Dec 2026 17:09:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D42D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=msdRS+tf
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ciUlBk7V
 Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jjBYD71HDzKmCt;
-	Sun, 06 Dec 2026 18:09:36 +0100 (CET)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jjBYB0skwz8tPj;
+	Sun, 06 Dec 2026 18:09:34 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796576977;
+	t=1796576974;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yrwVpjEu9Za+/hWBcoNElp8Yx3msyUdXlhXpdAjyoSE=;
-	b=msdRS+tfWVR8NPRCUuAbMf8j4U1ZAo2PAaS/h6wxJzpEhBg66jQkBkIkztgwBKWS8HYbfs
-	TXdeyGj65ADPlQFDXKaaqWQ5Gtgmva9AmayC42K50HBAv6wBMBxIIBWCX6EZYc9ZFPBUPs
-	ICwkI9ZPOBS803PuF/132KrfSEeSfc9nMFtJmdAuLOPdiNFzFPIj+3tz1vdcxkic8pD691
-	kPrQ6EINEIiVcqB2EtfASIzCYTloCWEPbwBchimbQUPIgTWHyu4VfzihQPpLhqzDNaDgWi
-	xPCQipGaogdAnwbnUwXUOUHrXii4+nlOuhywgAmNhh10oJ/QQOlm8QwY3nxJYg==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=+xLKjiXqF/w4dhhsfk3hu58oGHI83WnKpkmK6D/ECpY=;
+	b=ciUlBk7VvUo/XreU1A9m32gfvaEtpNYLemjwa1fPsCNsln86t8iYKzuUjfbwwYCB0ouscb
+	vSnSDySfkkSi5+DohktXaVS2SoNwjDAg7CloGD3rCTcHAgkTtWsU7QUYRJ/0bWwmcB2BYq
+	09WdL8aWK/tYN/CfpmIqV6sVaH+AzB872dZEolh1vhvVxp1WaacBWC9ChMz2Ls6FCcByU2
+	mo47bc0sdudptfo7r70ew+O2WnCZ6wyt1Nr3vwMiDr7rpMLjgcwlSuZu1xwodDZ+lzbizr
+	NP00RzHx39g7uHV5tBrpZrp50RDaYFZGW8Sv8/FWinFfktprq4YmjXoGZLH7mA==
 From: Maurice Hieronymus <mhi@mailbox.org>
-Date: Sun, 06 Dec 2026 18:09:27 +0100
-Subject: [PATCH v2 1/4] rust: fs: add a new type for file::Offset
+Subject: [PATCH v2 0/4] rust: fs: make file::Offset a new type
+Date: Sun, 06 Dec 2026 18:09:26 +0100
+Message-Id: <20261206-file-offset-v2-0-dc74a8351f3d@mailbox.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -65,10 +65,11 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-file-offset-v2-1-dc74a8351f3d@mailbox.org>
-References: <20261206-file-offset-v2-0-dc74a8351f3d@mailbox.org>
-In-Reply-To: <20261206-file-offset-v2-0-dc74a8351f3d@mailbox.org>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqAIBAFwKss7zuhNlPwKtFH1FoLYaERQXT3o
+ DnAPCiSVQoCPchyadE9IRBXhGkd0yJGZwQC1+warp2JuonZYyxyGj93zlvHbFuLinBkiXr/Wz+
+ 87wdQqM5kXQAAAA==
+X-Change-ID: 20261206-file-offset-7d5674622434
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
  Johan Hovold <johan@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
@@ -88,272 +89,66 @@ To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 Cc: driver-core@lists.linux.dev, rust-for-linux@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, Maurice Hieronymus <mhi@mailbox.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796576970; l=8444;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796576970; l=2124;
  i=mhi@mailbox.org; s=20260525; h=from:subject:message-id;
- bh=IREpKSSF9Fh2RU6O0+Z1dWDv4IRKCMUjNcuxnW6g9+I=;
- b=yQLA7ZPgYPXZFOckMsD0TtT4GaGZkXglyhLTBUJoiq9vs7pAC/kVwXE1Dz9FHJwohKarI0z1z
- 2r4VHA89ZQ2BLzKMqVBRuhZ0HsMKCBpJ201x7p9+ZkidKTR4bSP/ONd
+ bh=gOXny7aoFGPUry2maLATTppmzcF59EjN4V/1LjDSC3s=;
+ b=LAonYK2hGiSWgnZFyMeWleVXcX7AjPuX/ALtnR6QcbA25Igw//NsbD9qFq5rC/VGU4hEPar1s
+ AfidzM6nTIpDCH8mVf8cUMss+ZuAVve/IXqt7gl0t4e4FFyYbK7OhRD
 X-Developer-Key: i=mhi@mailbox.org; a=ed25519;
  pk=AHlEkGG3hpXZHntlEzF42Ip/LFyXWOgsNUvaHqAnV80=
-X-MBO-RS-META: m1qa5udgh5wy43d1uqqyuewp6jnfiisu
-X-MBO-RS-ID: 028260a1164f72199cb
+X-MBO-RS-META: xz441ikxi5kcm3az4typppij3yhqdnnr
+X-MBO-RS-ID: 7be543eee9456facfa2
 
-From: Danilo Krummrich <dakr@kernel.org>
-
-Replace the existing file::Offset type alias with a new type.
+Replace the file::Offset type alias for loff_t with a transparent new
+type, and use it in Kiocb::ki_pos(), Kiocb::ki_pos_mut() and
+IovIterDest::simple_read_from_buffer().
 
 Compared to a type alias, a new type allows for more fine grained
-control over the operations that (semantically) make sense for a
-specific type.
+control over the operations that (semantically) make sense for a file
+offset.
 
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
-Suggested-by: Miguel Ojeda <ojeda@kernel.org>
-Link: https://github.com/Rust-for-Linux/linux/issues/1198
-Signed-off-by: Danilo Krummrich <dakr@kernel.org>
-[ Maurice: Convert new user in rust/kernel/dma.rs; add missing #[inline]. ]
+This is Danilo's series from last year [1], which I'm picking up with
+his OK [2]. It came up again in the Rust VFIO PCI review, where the
+file position type should be built on file::Offset [3].
+
+Christian asked about the base of v1; this version is based on
+v7.4-rc5. Given the VFS changes, I'd assume this goes through the VFS
+tree, but I'm happy to follow whatever the maintainers prefer.
+
+Changes in v2:
+- Rebase onto v7.4-rc5.
+- Convert the new file::Offset user in rust/kernel/dma.rs.
+- Add missing #[inline] to Offset::saturating_add_usize().
+- Convert ki_pos() getter in rust/kernel/fs/kiocb.rs.
+- Fix subject prefix of the kiocb patch (rust fs: → rust: fs:).
+
+[1] https://lore.kernel.org/all/20251105002346.53119-1-dakr@kernel.org/
+[2] https://lore.kernel.org/all/DND6B9O7ZGHY.1SWL0VIRY2ZZU@kernel.org/
+[3] https://lore.kernel.org/all/DND68WYGTG91.3CLX14DX1QXDM@mailbox.org/
+
 Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
 ---
- rust/kernel/debugfs/file_ops.rs |   4 +-
- rust/kernel/dma.rs              |   2 +-
- rust/kernel/fs/file.rs          | 160 +++++++++++++++++++++++++++++++++++++++-
- rust/kernel/uaccess.rs          |   4 +-
- 4 files changed, 161 insertions(+), 9 deletions(-)
+Danilo Krummrich (3):
+      rust: fs: add a new type for file::Offset
+      rust: fs: kiocb: take advantage from file::Offset
+      rust: iov: take advantage from file::Offset
 
-diff --git a/rust/kernel/debugfs/file_ops.rs b/rust/kernel/debugfs/file_ops.rs
-index 47acc4851d47..10f42fe2c983 100644
---- a/rust/kernel/debugfs/file_ops.rs
-+++ b/rust/kernel/debugfs/file_ops.rs
-@@ -264,7 +264,7 @@ extern "C" fn blob_read<T: BinaryWriter>(
-     // SAFETY:
-     // - `ppos` is a valid `file::Offset` pointer.
-     // - We have exclusive access to `ppos`.
--    let pos: &mut file::Offset = unsafe { &mut *ppos };
-+    let pos = unsafe { file::Offset::from_raw(ppos) };
- 
-     let mut writer = UserSlice::new(UserPtr::from_ptr(buf.cast()), count).writer();
- 
-@@ -318,7 +318,7 @@ extern "C" fn blob_write<T: BinaryReader>(
-     // SAFETY:
-     // - `ppos` is a valid `file::Offset` pointer.
-     // - We have exclusive access to `ppos`.
--    let pos: &mut file::Offset = unsafe { &mut *ppos };
-+    let pos = unsafe { file::Offset::from_raw(ppos) };
- 
-     let mut reader = UserSlice::new(UserPtr::from_ptr(buf.cast_mut().cast()), count).reader();
- 
-diff --git a/rust/kernel/dma.rs b/rust/kernel/dma.rs
-index 580e1c3427bc..cd5dfaad62d4 100644
---- a/rust/kernel/dma.rs
-+++ b/rust/kernel/dma.rs
-@@ -968,7 +968,7 @@ fn write_to_slice(
- 
-         writer.write_dma(self, offset_val, count)?;
- 
--        *offset += count as i64;
-+        *offset += count as isize;
-         Ok(count)
-     }
- }
-diff --git a/rust/kernel/fs/file.rs b/rust/kernel/fs/file.rs
-index 23ee689bd240..d7ba60fb4caf 100644
---- a/rust/kernel/fs/file.rs
-+++ b/rust/kernel/fs/file.rs
-@@ -15,12 +15,164 @@
-     sync::aref::{ARef, AlwaysRefCounted},
-     types::{NotThreadSafe, Opaque},
- };
--use core::ptr;
-+use core::{num::TryFromIntError, ptr};
- 
--/// Primitive type representing the offset within a [`File`].
-+/// Representation of an offset within a [`File`].
- ///
--/// Type alias for `bindings::loff_t`.
--pub type Offset = bindings::loff_t;
-+/// Transparent wrapper around `bindings::loff_t`.
-+#[repr(transparent)]
-+#[derive(Copy, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
-+pub struct Offset(pub bindings::loff_t);
-+
-+impl Offset {
-+    /// The largest value that can be represented by this type.
-+    pub const MAX: Self = Self(bindings::loff_t::MAX);
-+
-+    /// The smallest value that can be represented by this type.
-+    pub const MIN: Self = Self(bindings::loff_t::MIN);
-+
-+    /// Create a mutable [`Offset`] reference from the raw `*mut bindings::loff_t`.
-+    ///
-+    /// # Safety
-+    ///
-+    /// - `offset` must be a valid pointer to a `bindings::loff_t`.
-+    /// - The caller must guarantee exclusive access to `offset`.
-+    #[inline]
-+    pub const unsafe fn from_raw<'a>(offset: *mut bindings::loff_t) -> &'a mut Self {
-+        // SAFETY: By the safety requirements of this function
-+        // - `offset` is a valid pointer to a `bindings::loff_t`,
-+        // - we have exclusive access to `offset`.
-+        unsafe { &mut *offset.cast() }
-+    }
-+
-+    /// Returns `true` if the [`Offset`] is negative.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// use kernel::fs::file::Offset;
-+    ///
-+    /// let offset = Offset::from(1);
-+    /// assert!(!offset.is_negative());
-+    ///
-+    /// let offset = Offset::from(-1);
-+    /// assert!(offset.is_negative());
-+    /// ```
-+    #[inline]
-+    pub const fn is_negative(self) -> bool {
-+        self.0.is_negative()
-+    }
-+
-+    /// Saturating addition with another [`Offset`].
-+    #[inline]
-+    pub fn saturating_add(self, rhs: Offset) -> Offset {
-+        Self(self.0.saturating_add(rhs.0))
-+    }
-+
-+    /// Saturating addition with a [`usize`].
-+    ///
-+    /// If the [`usize`] fits in `bindings::loff_t` it is converted and added; otherwise the result
-+    /// saturates to [`Offset::MAX`].
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// use kernel::fs::file::Offset;
-+    ///
-+    /// let offset = Offset::from(40);
-+    ///
-+    /// let offset = offset.saturating_add_usize(2);
-+    /// assert_eq!(offset, Offset::from(42));
-+    ///
-+    /// let offset = Offset::MAX.saturating_sub_usize(1);
-+    /// let offset = offset.saturating_add_usize(usize::MAX);
-+    /// assert_eq!(offset, Offset::MAX);
-+    /// ```
-+    #[inline]
-+    pub fn saturating_add_usize(self, rhs: usize) -> Offset {
-+        match bindings::loff_t::try_from(rhs) {
-+            Ok(rhs_loff) => Self(self.0.saturating_add(rhs_loff)),
-+            Err(_) => Self::MAX,
-+        }
-+    }
-+
-+    /// Saturating subtraction with another [`Offset`].
-+    #[inline]
-+    pub fn saturating_sub(self, rhs: Offset) -> Offset {
-+        Offset(self.0.saturating_sub(rhs.0))
-+    }
-+
-+    /// Saturating subtraction with a [`usize`].
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// use kernel::fs::file::Offset;
-+    ///
-+    /// let offset = Offset::from(100);
-+    /// let offset = offset.saturating_sub_usize(58);
-+    /// assert_eq!(offset, Offset::from(42));
-+    ///
-+    /// let offset = Offset::MIN.saturating_add_usize(1);
-+    /// let offset = offset.saturating_sub_usize(usize::MAX);
-+    /// assert_eq!(offset, Offset::MIN);
-+    /// ```
-+    #[inline]
-+    pub fn saturating_sub_usize(self, rhs: usize) -> Offset {
-+        match bindings::loff_t::try_from(rhs) {
-+            Ok(rhs_loff) => Offset(self.0.saturating_sub(rhs_loff)),
-+            Err(_) => Self::MIN,
-+        }
-+    }
-+}
-+
-+impl core::ops::Add<isize> for Offset {
-+    type Output = Offset;
-+
-+    #[inline]
-+    fn add(self, rhs: isize) -> Offset {
-+        Offset(self.0 + rhs as bindings::loff_t)
-+    }
-+}
-+
-+impl core::ops::AddAssign<isize> for Offset {
-+    #[inline]
-+    fn add_assign(&mut self, rhs: isize) {
-+        self.0 += rhs as bindings::loff_t;
-+    }
-+}
-+
-+impl From<bindings::loff_t> for Offset {
-+    #[inline]
-+    fn from(v: bindings::loff_t) -> Self {
-+        Self(v)
-+    }
-+}
-+
-+impl From<Offset> for bindings::loff_t {
-+    #[inline]
-+    fn from(offset: Offset) -> Self {
-+        offset.0
-+    }
-+}
-+
-+impl TryFrom<usize> for Offset {
-+    type Error = TryFromIntError;
-+
-+    #[inline]
-+    fn try_from(u: usize) -> Result<Self, Self::Error> {
-+        Ok(Self(bindings::loff_t::try_from(u)?))
-+    }
-+}
-+
-+impl TryFrom<Offset> for usize {
-+    type Error = TryFromIntError;
-+
-+    #[inline]
-+    fn try_from(offset: Offset) -> Result<Self, Self::Error> {
-+        usize::try_from(offset.0)
-+    }
-+}
- 
- /// Flags associated with a [`File`].
- pub mod flags {
-diff --git a/rust/kernel/uaccess.rs b/rust/kernel/uaccess.rs
-index f1aecda7a90c..6f3419f4ca2d 100644
---- a/rust/kernel/uaccess.rs
-+++ b/rust/kernel/uaccess.rs
-@@ -327,7 +327,7 @@ pub fn read_slice_file(&mut self, out: &mut [u8], offset: &mut file::Offset) ->
-         let read = self.read_slice_partial(out, offset_index)?;
- 
-         // OVERFLOW: `offset + read <= data.len() <= isize::MAX <= Offset::MAX`
--        *offset += read as i64;
-+        *offset += read as isize;
- 
-         Ok(read)
-     }
-@@ -590,7 +590,7 @@ pub fn write_slice_file(&mut self, data: &[u8], offset: &mut file::Offset) -> Re
-         let written = self.write_slice_partial(data, offset_index)?;
- 
-         // OVERFLOW: `offset + written <= data.len() <= isize::MAX <= Offset::MAX`
--        *offset += written as i64;
-+        *offset += written as isize;
- 
-         Ok(written)
-     }
+Maurice Hieronymus (1):
+      rust: fs: kiocb: return file::Offset from ki_pos()
 
+ rust/kernel/debugfs/file_ops.rs  |   4 +-
+ rust/kernel/dma.rs               |   2 +-
+ rust/kernel/fs/file.rs           | 160 ++++++++++++++++++++++++++++++++++++++-
+ rust/kernel/fs/kiocb.rs          |  13 ++--
+ rust/kernel/iov.rs               |  13 +++-
+ rust/kernel/uaccess.rs           |   4 +-
+ samples/rust/rust_misc_device.rs |   3 +-
+ 7 files changed, 180 insertions(+), 19 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261206-file-offset-7d5674622434
+
+Best regards,
 -- 
-2.54.0
+Maurice Hieronymus <mhi@mailbox.org>
 
