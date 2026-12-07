@@ -1,72 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796675409;
-	b=Cy5OJ/CCBe7HK3dwgE1w4vq80znJVSeapnYiD8nJB6MQjA5gfPpGIJd2hfJsznjh0sh7
-	 8eTZl5UAFd/eZwZ0gnFWPB9fDcAA+SM2ZvaY1Oeit1UgSGqb236Hk5ByCXOT7dWXMzo1Q
-	 XmueVF5Xaud5MJDniJtdpX4g4LyNR+vdIFYrWaxJ84VWCoQpNsGJdYgnIh3XPTZ6G7jm1
-	 Mhy6Hh1ONLh03Bh0wEdiBZKxVZl3n+FL8st1yDKXJMr8Rpdp4xq/GSgkHRZhjpP1FUxPi
-	 OKwzOwbWioYDOMx/hhrvJ8CwHhdYWDbmCjCBZeSs0OrAFKOq8dIc7Bv9rXaSsdMYd+w==
+	t=1796675636;
+	b=qi2TvKlC99Bhejot6mDMbYE2rig7ixxATuH/D0mrPs2lpRhPN1d0Anke2nKeNpKmig4R
+	 VrrK58IMoJ98UEi34ZCQ2hazU8w2fbE+KMTF8G/JUpOBeYBLLv6kNNRgFtF866K/9/O4Q
+	 Cku6vq5qF704nG6ZYaK1m57blysWMtnkalKeP6Ha6adNtj+L57jlpBY3jHds10r4KQkok
+	 8sTEX2FfL6IyfSmxJLuq5yzADdXcELslQ/pkItv3PIPgMNesij+D+SwAYXDhZbzNtNkx8
+	 AJAsP348HIwsZj6SHl2IKrGvdBD7U1IYMZnk05LJEJ8Oj5WnUpWcK437f7h3uPtTR3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675409;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=kTC34fTsO0e0LTgcHW0smWeEl10RIGKo1/BRFfbgwbA=;
-	b=ApEE/w3eeGpoawwmnnWUZqw3n+tlp4ZCZUJh8TE7HQ+pfPxSMArAw/sl7Ecptgu8KuB7
-	 eezCqPBB3Pc/NEbBt3cABV10NuKjYPAjXgBNNej3qp9g6j3gZDGvrhibZIqu+iSK4serY
-	 6fb5MV2QEK7Je7u4QRfsD4ZLCNduSgjfYlG5g7UBJUeOwE1EEMh9wFSFsziPR/ckULf1f
-	 oHSj9hyr5QhftxPoyKaq5UQD0FBvJwT7oZ+hY5YejSupbKS4xagmHFI/5yzlRUCz81qxD
-	 Beu0jLDV7NRkCVrvVABIikTEL69JrP369l6Gw+S2O+Hs4ce10ox+gfb138I2Vdrc/JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675636;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=cotW4mTZWusgvOjnMmZnP7ZCLrs60cPo8zgILHt1Upo=;
+	b=jKkFMkOhopuA6LYXdDueEV/a5xpOgtRtevhDNpqkq1QyYZ8PHQf0+2/K8OSIyGhF8IA6
+	 jNOye8WreAtFmCTgYK5yDtsqEPwzb+0LOBh8e69gE9nJuhoyRaerDMtNtE4eBTyBWq9El
+	 JbbDo1W/TU2qv+HNn7J0z/3lOQz2Es9pfizTpF+Ty1Tm+DSZ9SarhAhgckQbfkHZglKXn
+	 YiI8qKad6DnM0+vP6kGsas3IcwuEsr3n6MmmlqTZYY0ZvJYmP0T2lVrVZY49DVT3G6U+8
+	 kFcZ5+lDLBjf++N49HHlk4EXuXX8Rrsc848JRlXV1G3J747gZbkiXywggiV1tBczVaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=P+O0Mrbw;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6A7606A33B;
-	Mon,  7 Dec 2026 20:30:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF6A7606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=P+O0Mrbw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=kTC34fTsO0e0LTgcHW0smWeEl10RIGKo1/BRFfbgwbA=; b=P+O0MrbwDUhzU+QJxb1ORBR8dF
-	/GJGFXndhES/azaGL6oBs1a6OqADYgoopiy4C85g1LjHzUIbc2cKWdNluwruSZnAADGwsA4CVpY97
-	PaqKNf1kw5OyONXe9j44L5cSZcUVLENgdVW3KRf1isqyIJS0ad4927RD70BSS25UuXU4MMlABA6Xu
-	o96qPV/ECcnP224C5GLcGjImz6UkP7Q60pDO5vbGKr8DU0vrMV/bC0At6S1WmSx+1wvdReSvmjhOL
-	Jk0dzvoJg3uUW9KljyiZEMNTyVlez1YBtlltd+W8tEt5bgEYPkwKYIE0W+BgkeC/Lg3Owf0kCCz5V
-	ljT+1GFA==;
-Received: from willy by casper.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xafLA-0000000AcAL-1ziq;
-	Mon, 07 Dec 2026 20:29:40 +0000
-Date: Mon, 7 Dec 2026 20:29:38 +0000
-From: Matthew Wilcox <willy@infradead.org>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, jack@suse.cz,
-	david@kernel.org, axboe@kernel.dk, Christoph Hellwig <hch@lst.de>,
-	hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org,
-	tz2294@columbia.edu, ritesh.list@gmail.com,
-	chentaotao@didiglobal.com, ziy@nvidia.com, bigeasy@linutronix.de,
-	liam@infradead.org, vbabka@kernel.org, rppt@kernel.org,
-	mhocko@suse.com, apopple@nvidia.com, byungchul@sk.com,
-	gourry@gourry.net, joshua.hahnjy@gmail.com, matthew.brost@intel.com,
-	ying.huang@linux.alibaba.com, clrkwllms@kernel.org,
-	rostedt@goodmis.org, linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	kas@kernel.org, riel@surriel.com, shakeel.butt@linux.dev,
-	kernel-team@meta.com, stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] mm/filemap: clear PG_dropbehind only on clean
- folios
-Message-ID: <axcXMjumrwrtxKOv@casper.infradead.org>
-References: <20261207195856.2262491-1-usama.arif@linux.dev>
- <20261207195856.2262491-2-usama.arif@linux.dev>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDA6F606A31C
+	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 20:33:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDA6F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4cbf700ddccso2472262b6e.0
+        for <linux-fsdevel@vger.kernel.org>; Mon, 07 Dec 2026 12:33:55 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796675635; x=1797280435;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cotW4mTZWusgvOjnMmZnP7ZCLrs60cPo8zgILHt1Upo=;
+        b=rkpig+bLS+2bx/DbbsgA5FQXpXLL7c3W2NXnVR9wR7iT7ui4b4YJzuk/QDYBaqESr0
+         NP4LcCX6xV7V9xWbevJbWYcnVjlnvdh9JZHtUBvZVe8jJ/YfY6f/MWdv3itPlGP903dc
+         SGkitayFkX0/GtQKyklMtI/j7V9rzoB59+WYNjQvNtdvC0fy5YYv8jXNKgdYXh5RxSLJ
+         oqnEBDTbbjUT6a5Y15SxkexeTRfgKiyC9JDr01UryGFv4pvZWOgEvpfNfi8RvpFBmCZF
+         gpKPdn6SaZPJyOXGkPxNqeTyztO7f3r62yqlPzx/CFEWIrbFcPFpEQtl5t/hv9wnnwJq
+         w7yA==
+X-Forwarded-Encrypted: i=1; AL+hErF39FylAqHjZUg9o93l+35NBbGTFF07wNupSZqP0yqekoMcVmBFot8kxl2lrMOAvzXYCA6o/oAn9IPLLvGB@vger.kernel.org
+X-Gm-Message-State: APuU4Z+uWYm0jIICtgQW7YuGZ2hLm1+wg7vNx8lg/l5DO4vXxZA9ZGTy
+	pNU09hbItkFkLGs+6SrvyVAdDJ9XcoohDYU7r7WRsGU70j9h8NH5apGLf6irRsZdZVDw3t2nvQj
+	nFmqPiF21ul29tBopPKEUuAFooX2XSLLykVTJnuZuEviGy9TjgmqADd5Reic=
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -76,55 +58,59 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207195856.2262491-2-usama.arif@linux.dev>
+X-Received: by 2002:a05:6808:152b:b0:572:5316:2301 with SMTP id
+ 5614622812f47-57f2082fff4mr9622168b6e.58.1796675634887; Mon, 07 Dec 2026
+ 12:33:54 -0800 (PST)
+Date: Mon, 07 Dec 2026 12:33:54 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b171832.7375a9b9.1d867b.1503.GAE@google.com>
+Subject: [syzbot] Monthly hfs report (Dec 2026)
+From: syzbot <syzbot+list8328449357acc6d4b33b@syzkaller.appspotmail.com>
+To: frank.li@vivo.com, glaubitz@physik.fu-berlin.de, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	slava@dubeyko.com, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 07, 2026 at 11:58:05AM -0800, Usama Arif wrote:
-> +/*
-> + * PG_dropbehind may only change on a locked folio that is clean under the
-> + * i_pages lock. Dirtiers set PG_dirty before taking that lock to count the
-> + * folio in WB_DONTCACHE_DIRTY, so a dirty folio may not be counted yet.
+Hello hfs maintainers/developers,
 
-Don't leak so much of the underlying implementation into comments.  It's
-cnfusing bcause there's no mentin of PG_dropbehind in the function.
-Say instead:
+This is a 31-day syzbot report for the hfs subsystem.
+All related reports/information can be found at:
+https://syzkaller.appspot.com/upstream/s/hfs
 
- * The dropbehind flag may only change on a locked folio that is clean
- * under the i_pages lock.  The dirty flag is set before taking that lock
- * to count the folio in WB_DONTCACHE_DIRTY, so a dirty folio may not be
- * counted yet.
+During the period, 0 new issues were detected and 0 were fixed.
+In total, 16 issues are still open and 42 have already been fixed.
+There is also 1 low-priority issue.
 
-Except this is miserably bad writing.  Instead:
+Some of the still happening issues:
 
- * Both the i_pages lock and the folio lock must be held to change the
- * dropbehind flag.
+Ref Crashes Repro Title
+<1> 15777   Yes   possible deadlock in hfsplus_get_block
+                  https://syzkaller.appspot.com/bug?extid=b7ef7c0c8d8098686ae2
+<2> 12609   Yes   WARNING in hfs_bnode_create
+                  https://syzkaller.appspot.com/bug?extid=a19ca73b21fe8bc69101
+<3> 8335    Yes   possible deadlock in hfs_find_init (2)
+                  https://syzkaller.appspot.com/bug?extid=e390d66dda462b51fde1
+<4> 1142    Yes   possible deadlock in hfsplus_find_init
+                  https://syzkaller.appspot.com/bug?extid=f8ce6c197125ab9d72ce
+<5> 6241    Yes   possible deadlock in hfs_extend_file (3)
+                  https://syzkaller.appspot.com/bug?extid=2a62f58f1a4951a549bb
+<6> 1899    Yes   KMSAN: uninit-value in hfsplus_rename_cat
+                  https://syzkaller.appspot.com/bug?extid=93f4402297a457fc6895
+<7> 1200    Yes   possible deadlock in hfsplus_file_extend (2)
+                  https://syzkaller.appspot.com/bug?extid=4cba2fd444e9a16ae758
+<8> 40      Yes   memory leak in __hfs_bnode_create
+                  https://syzkaller.appspot.com/bug?extid=98547b0428b6a6a3467c
 
-I'm confused why you mention WB_DONTCACHE_DIRTY here.  Maybe because you
-used to adjust it in a previous version of this patch, but does it still
-make sense to mention it now that this function doesn't adjust it?
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-> +static bool filemap_clear_dropbehind(struct address_space *mapping,
-> +				     struct folio *folio)
-> +{
-> +	unsigned long flags;
-> +	bool cleared = false;
-> +
-> +	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
-> +
-> +	xa_lock_irqsave(&mapping->i_pages, flags);
-> +	if (!folio_test_dirty(folio))
-> +		cleared = folio_test_clear_dropbehind(folio);
-> +	xa_unlock_irqrestore(&mapping->i_pages, flags);
-> +	return cleared;
-> +}
+To disable reminders for individual bugs, reply with the following command:
+#syz set <Ref> no-reminders
 
-The function itself is fine.
+To change bug's subsystems, reply with:
+#syz set <Ref> subsystems: new-subsystem
 
-> +/* A lookup without FGP_DONTCACHE keeps a clean folio cached */
-> +static void filemap_lookup_clear_dropbehind(struct address_space *mapping,
-> +					    struct folio *folio, fgf_t fgp_flags)
-
-Indenting to match the opening paren is a mistake.  It forces a
-reindentation when function names or return types change which obscures
-the mening of the change.  Just use two tabs.
+You may send multiple commands in a single email message.
