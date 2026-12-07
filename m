@@ -1,49 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652606;
-	b=XxIIcfR0e7HkSksxdG5QjchAArdlxvr5R5pG4BL6wup2LjkSEF2aTgmmQeaIp2xE9JZW
-	 6ywz16RoEUrF7A13NYSE4n3Fx/ag7rrQd9OQDMlD7P4cZClxYMYOPw3jMfZW2+anY3aSW
-	 ZdPN8czyUEOHVZLDVOTYTuNzYXf6IhCnqluB3eyLpAFXC3INguaEh5+4dDOZ0sodwe5cK
-	 o5v0e00jT6S9WzJ+VKOJnhU9Hiq8np+/82pUMaHUsy2HyKGTWoknU5Ibae48C9NcigS/e
-	 WEHxp695kHbKuakLxVfdrovceksI1nP0UQifSCo+as9PnZTmzAlcXMgvlq/EHx1omcQ==
+	t=1796652784;
+	b=GQJx9fPHuopKxu/v3xDsxZ+b7yJhs27KA3DETF7QFKkroO1+QqtuDcheGGdlz4E1WuwQ
+	 UVV+bTOxgdOegYwf4XQ93QfPOWg+2sBfgYAsw4EWKCVzEfboOkdtrMRdGAXLG9B+wORnx
+	 AUxdryD/iasQI+0JkL1AvBCy/saTc0pm5gB5nCUG+Nv0LiiEbvhHJFUzH0Guooo5igKiW
+	 1G90rglOVN4UpS6fkNnAzeiLq8/kmMgbUbAq7VI5H03jO14Gf+uDt7cH2KAX6cf74cCPP
+	 FvLs1TV3W6OZMs0JuLLIpI/QiFTZqw94hoBtZdP9W4WyxGBDziRd/vC8DufAZusqfvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652606;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=XdIv2DkXZku8lPKOsmLisBeQ6heGJBSAZBaZ9o2q194=;
-	b=jbt9n3o1Q63xJYuYBGJ8kzd7TMeLPxcb27UhJNB4xncwHpaAgWMiAhKQJPK6pCwCDOu9
-	 jH715EHQystZLdkZSJ+h1yggmHkQAxWOVUQERUpW0m8NyPJ94JoeRKScO4mMU+Nnk6r7r
-	 gKRk8PJPIApHqHBSWn24H2zYn2hpKvHhVpCxq+CVDirjliJziFXkpkdnBjfVkTcOZfkoV
-	 ljE5MvUYicTW0TjtqNfoe+RiakvBbjq2VUJ4C3XrZWjeLTBKFwJpE+pELAJ5lzkt+NCsI
-	 g/7L0EITvaCJyBn2NGahyybVEEN6Z9isdqAOi0bCIvJ/tsfxsmOZfckke7VBF/kmMXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652784;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=5diyrHBU5PNC60UBtaJ0WANIJOr7Hkj5aLukoTfrmf8=;
+	b=ivuXoUUDFHjL8uIhyB67GYoSVX4+tmyam6EYxvXfoLBJHb+kjCarBp0qt9UD/EXYHsFH
+	 4OmLF5TXUMQrbAa4aS/BvPl9r1ebbWvyR9l8Q1TT6ftu/Noi7ZOb3my49dZ8FKsTTyCy5
+	 hX2epUnmetGS+lClUHQ/SS8QEfZ8/0qmejn/rC+CV8mEDub1V6m6BzeqBOL5I4ToUmIyd
+	 mwyNvoVZ9gMT2t3KV3XIUvGq/2LI8Ge35XLrAV+B5ekGfLLJK4mtZlQC363229k3f5uUb
+	 2iA/1tE1PGUjnGAolm19aQiWdIM1GaPU6h0j2ePWdmuKWM9pbWCno+4H2qs4eGxCsHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FE2z7qPs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=styh9OEL;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD5D606A326;
-	Mon,  7 Dec 2026 14:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3BAA606A6A2
+	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 14:13:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3BAA606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FE2z7qPs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12F191F00A1F;
-	Mon,  7 Dec 2026 14:10:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796652606;
-	bh=XdIv2DkXZku8lPKOsmLisBeQ6heGJBSAZBaZ9o2q194=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=FE2z7qPsy6tdXEDVbWaKbPK269jWrSBbRwlmy2KiFHZLcBb4oAArPYdK1wWsoKkhb
-	 xj4hrqP1Td5CuOHIwltjUYnh7y+CwW3RzuIWl86T/mX7OOJHdkdUJRK8Ie2/nW/L8K
-	 DzYtM0iK15fyiMPWy42oD7P6qurfUH0ZWW8HMpKukWZxKQ+uJUrTGbTX9pWuo05lkZ
-	 osBxt3UisIDZcpa/i0oedMaXXySB9sn87D1aEESXkz3GIfPsG17rZeym3TuxSMdqiV
-	 SfIZXoPBp7jQBFTVIsx2cvi2mB3RobOEcRJ+K5V4+VE1ZXukrqy050jqOdWLgTDwa/
-	 m8E4sNnNH4BBA==
-From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 07 Dec 2026 15:09:37 +0100
-Subject: [PATCH v2 4/4] selftests/landlock: add a TSYNC test with a sibling
- in vfork()
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=styh9OEL
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso22535425ad.0
+        for <linux-fsdevel@vger.kernel.org>; Mon, 07 Dec 2026 06:13:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796652783; x=1797257583; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5diyrHBU5PNC60UBtaJ0WANIJOr7Hkj5aLukoTfrmf8=;
+        b=styh9OELOTs3zJe/Q/2+5SciXnRJ0yPhMP0dpEXyU1kZx9Ire1pvbB3ILrJcPBph1z
+         bqZoqN+Cupcmy5Fgjtd5GljOmd2qTK+YQCQCHlfNhr/3WYFo4h9y0/IVKWCOwk85my86
+         Lwft5Uz5lQwnON5OY7SfBV1jWbOh9P8WwD0jL+TQv6QdeLur7DZEDwNgQmG9RbolqTF0
+         Eo6h3fkx26MdTmCl4CAZbJC3t1n9tfgWvo5QnQOhSi0iGTqYphvLdY5u1yJel53QDOD6
+         LwDRo7Ko170zWkAfc47rtiBu7Y76C3G0GIAdiFRA/7xcV6ZhQfj2WVsB8yZ8M7M1ExNO
+         yzag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796652783; x=1797257583;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5diyrHBU5PNC60UBtaJ0WANIJOr7Hkj5aLukoTfrmf8=;
+        b=OfocGEnVSalmPP6ZTFnxLNN4hF0Ouz/vmdLC9x2zL/lLwRvgNA/jG+1/N//yrxeC6Q
+         t2wjOBRrExY3pvwTBp2KdFcq/Sp3b3+75b03vquyUDYBgXZesh6LE/n4KFl6AK1GgJGE
+         Hedua6ppKUppTJRYUhUX6u9PQNLt8S6GWK2d7LBCv0GX+SgIqE9pfFJ8EY99T5wI3XLg
+         tHdW3UAeIRx0Ri2tVoSSggkQFlV1Cuz0HamoSUH3R/O390Ftm4ICi48XZrokeu7nrURg
+         cy4Lgdha3P8v9tiOAe05wEbS2bhziA+Y+nBZERVLpcCBl60BEJGUs2Bfq/+MCuobUbJN
+         Fd0A==
+X-Gm-Message-State: AB4q+uGEaOmJbI5I+m9wWE7mAcGgaV+4dOKHoW9XKy1Wrbh1Az3jzcpU
+	2QpyWoEYsv8bywKbgj6lVqO94XasVFi+205nKTnoOJm4j5kqUsbYO3i8
+X-Gm-Gg: AZFdTZdYnmbuPYVbpaVTO6FFBhCkQg5UTD+wX3zSj4bpU8XhRD1UPIPmIiVLJbc2lmZ
+	xo8uGjcZKwyZgEBfjFqyANHCIXY7dB3LtZ2y7Z1rWjwxy9ZCArtqSX6bRlZ8zG80bdsqzJh1JVH
+	q5MI6QeAPqazdw50N7uyEz/vr/uMrbc1E+jhZonYOwFy5loaP2FPol+FkJrlp5xcGpLJF+YpO/h
+	6TpxB3cb2U6aHIw77JwCWmLXokCCkb/kxiXTcp7cR7tjAOQnKSdy0Evliw3hqpYYiSsEEHO3AIE
+	yQsMhDlKKU6mJ5rdVMazWKPJnmOW5eAcT9UDlU1AzURZqoNHUSRst5q6mBfYJh9A/kwMgTHy5aI
+	TTlTOYIgYmWcB9R0y8040V58wg39mhCz3IVfJf9an8+OIuV97Yl/apypipl1OvCyKbYzZOO95Q0
+	cxmTlQaaCFY+XUIZd1FK/mgvKXsWs+MmTrAQ9Zs4gg99GZKHx1XvZMRWd42eONwRRd28r6AHv6C
+	ViFb13FDT6lvb1bERy++qqLhn2EGLr2M8/iyihXasHN2oQHCjH2KChZKOY/3gYoKQ/Th51lqasz
+	2Ecc1I8vyGqdMvotsXsCsh5xkamsTMoTi9c=
+X-Received: by 2002:a17:902:d4cf:b0:2ed:4d3:6ac5 with SMTP id d9443c01a7336-2f1ba058846mr81620245ad.4.1796652782851;
+        Mon, 07 Dec 2026 06:13:02 -0800 (PST)
+Received: from tmp.CM7v50ixI5 ([110.180.128.69])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7962452sm51672565ad.60.2026.12.07.06.13.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:13:02 -0800 (PST)
+From: Diangang Li <diangangli@gmail.com>
+To: viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	jack@suse.cz,
+	tytso@mit.edu
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	Diangang Li <lidiangang@bytedance.com>
+Subject: [PATCH 0/2] ext4: avoid synchronous writeback wait in ext4_nonda_switch()
+Date: Mon,  7 Dec 2026 22:12:48 +0800
+Message-Id: <20261207141250.120253-1-diangangli@gmail.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -53,182 +96,43 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-work-landlock-tsync-v2-4-c81abb696388@kernel.org>
-References: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
-In-Reply-To: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
-To: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, stable@vger.kernel.org, 
- =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
- =?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
- Lee Seong Hyeon <ihopenre@gmail.com>, Oleg Nesterov <oleg@redhat.com>, 
- linux-kernel@vger.kernel.org, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4130; i=brauner@kernel.org;
- h=from:subject:message-id; bh=kr8GljWgdR2bXamYfOnmDkg5FR7PnMF1HQdT52uN8n4=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFr4t5StAfiYLet22M8Qis3W7ntccR9u/JuTRq
- NPQtJIsnkuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxa+LQAKCRCOsFbVPuyx
- LfvDEACBDdm+/MCLL3p8hw3EbCRky3tYs5w7HGRV6zGdktvP8JzQNIteK4przXrBnW1ssTyDqQk
- KaPTSto6YaRl3pgBPHPt7niIInbB2KQdfMIT4ap1JDZQ9NdS6yhA+CDVTrK2RZt6LTROFxPvtd2
- ZotZ5O6mxgOeyKULZcgoZc0PJb29chrwMeOsz42TE5m87eaA4OjdYUvx9AAkTtB5WlZ8Joxt2uH
- UsrXfmq/uSGYLH9pvWNxScO6ooe01H/rrZADGuopBlTiEW50DjuZoHao+IHjA2dukzXcexKadX/
- qeb48NhIdoSPGpjJ5WDgiSDXhZPmTPWhED3np0v4nJgG9ZVgcdZpCFzUI7k2nESDSsBrx+C/OFN
- UtwgAtdDGrKxPoPQHk1rSIweDxk+chAgfFcSAxCxv3zwgiOOTemNS0Xa/IuTtFDoZe7L3t3bbOt
- tuWLkidO9EG4mH72tQMu1hcWhvzofYt4R+CRVCnvKfgVUwLP/4EASpfDhpFfXn2otLK+jWwx2f6
- nyajzUwO1a79zGq05RiE9A/9Kfat+9K83W//JbfJ6BDykE+Sum4vSqnWgu/qE2XOY1E96CKPAqG
- f2qhSVU209O/yzfA8ZPTxcBqMpbW3yfdhLA+XxrvDyu8erF/UQm7N+xiibD2C/0MOpxQe148vGk
- sZZYyk85yzVfscQ==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
 
-Add a test where a sibling sleeping in vfork() holds up a TSYNC
-operation:
+From: Diangang Li <lidiangang@bytedance.com>
 
-- the operation waits until the vfork() child exits
-- another process can read /proc/<pid>/stat in the meantime
+On nearly full ext4 filesystems, ext4_nonda_switch() calls
+try_to_writeback_inodes_sb(), which waits synchronously on a
+tagged_writepages=1 (LONG_MAX chunk) writeback work item while callers
+hold inode->i_rwsem or mmap_lock.  With a large dirty file on a nearly
+full disk, writers can stall for minutes and block unlink() trying to
+free space.
 
-The second check fails as long as TSYNC holds exec_update_lock.
+This series exports wakeup_flusher_threads_bdi() and switches
+ext4_nonda_switch() to use it for async writeback instead.
 
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- tools/testing/selftests/landlock/tsync_test.c | 110 ++++++++++++++++++++++++++
- 1 file changed, 110 insertions(+)
+Tested with CONFIG_EXT4_FS=m build, ext4 KUnit (562/562 passed,
+including ext4_nonda_switch_test), xfstests ENOSPC/delalloc cases
+(generic/015, 083, 102, 127, 224, 231, 273, 274, 275, 324 and ext4/033
+on 4k ext4; ENOSPC/delalloc subset on bigalloc), and a 20 GiB 40 MB/s
+QEMU reproducer:
 
-diff --git a/tools/testing/selftests/landlock/tsync_test.c b/tools/testing/selftests/landlock/tsync_test.c
-index 2b53596c986e..7d05fcf27acd 100644
---- a/tools/testing/selftests/landlock/tsync_test.c
-+++ b/tools/testing/selftests/landlock/tsync_test.c
-@@ -6,10 +6,12 @@
-  */
- 
- #define _GNU_SOURCE
-+#include <fcntl.h>
- #include <linux/landlock.h>
- #include <pthread.h>
- #include <signal.h>
- #include <sys/prctl.h>
-+#include <time.h>
- 
- #include "common.h"
- 
-@@ -319,6 +321,114 @@ TEST(tsync_interrupt)
- 	EXPECT_EQ(0, close(ruleset_fd));
- }
- 
-+/* How long a sibling in vfork() holds up a TSYNC operation, in ms. */
-+#define VFORK_STALL_MS 2000
-+
-+static long long now_ms(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return ts.tv_sec * 1000LL + ts.tv_nsec / 1000000;
-+}
-+
-+/*
-+ * Sleeps in vfork() until the child exits; the child signals @data first.
-+ * Closes @data afterwards, so the readers see EOF instead of blocking if
-+ * vfork() or the child's write failed.
-+ */
-+static void *vfork_sibling(void *data)
-+{
-+	const int *ready_fd = data;
-+	const struct timespec stall = {
-+		.tv_sec = VFORK_STALL_MS / 1000,
-+	};
-+	pid_t child;
-+
-+	child = vfork();
-+	if (child == 0) {
-+		/* One for the TSYNC caller and one for the reader. */
-+		if (write(*ready_fd, "..", 2) != 2)
-+			_exit(1);
-+		nanosleep(&stall, NULL);
-+		_exit(0);
-+	}
-+	close(*ready_fd);
-+	if (child > 0)
-+		waitpid(child, NULL, 0);
-+	return NULL;
-+}
-+
-+/*
-+ * A sibling in vfork() holds up a TSYNC operation until its child exits.
-+ * Readers of the process must not have to wait for that.
-+ */
-+TEST(sibling_in_vfork)
-+{
-+	const int ruleset_fd = create_ruleset(_metadata);
-+	long long start, tsync_ms, read_ms;
-+	int ready[2], result[2], status;
-+	pthread_t sibling;
-+	pid_t reader;
-+	char c;
-+
-+	disable_caps(_metadata);
-+
-+	ASSERT_EQ(0, prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0));
-+	ASSERT_EQ(0, pipe2(ready, O_CLOEXEC));
-+	ASSERT_EQ(0, pipe2(result, O_CLOEXEC));
-+
-+	reader = fork();
-+	ASSERT_LE(0, reader);
-+	if (reader == 0) {
-+		char path[64], buf[4096];
-+		int fd;
-+
-+		close(ready[1]);
-+		close(result[0]);
-+
-+		/* Waits for the vfork() child and for the TSYNC call to start. */
-+		if (read(ready[0], &c, 1) != 1)
-+			_exit(1);
-+		usleep(200 * 1000);
-+
-+		snprintf(path, sizeof(path), "/proc/%d/stat", getppid());
-+		start = now_ms();
-+		fd = open(path, O_RDONLY | O_CLOEXEC);
-+		if (fd < 0 || read(fd, buf, sizeof(buf)) <= 0)
-+			_exit(1);
-+		read_ms = now_ms() - start;
-+		if (write(result[1], &read_ms, sizeof(read_ms)) !=
-+		    sizeof(read_ms))
-+			_exit(1);
-+		_exit(0);
-+	}
-+	ASSERT_EQ(0, close(result[1]));
-+
-+	ASSERT_EQ(0, pthread_create(&sibling, NULL, vfork_sibling, &ready[1]));
-+	ASSERT_EQ(1, read(ready[0], &c, 1));
-+
-+	start = now_ms();
-+	EXPECT_EQ(0, landlock_restrict_self(ruleset_fd,
-+					    LANDLOCK_RESTRICT_SELF_TSYNC));
-+	tsync_ms = now_ms() - start;
-+
-+	ASSERT_EQ(sizeof(read_ms), read(result[0], &read_ms, sizeof(read_ms)));
-+	ASSERT_EQ(reader, waitpid(reader, &status, 0));
-+	ASSERT_EQ(1, WIFEXITED(status));
-+	ASSERT_EQ(EXIT_SUCCESS, WEXITSTATUS(status));
-+	ASSERT_EQ(0, pthread_join(sibling, NULL));
-+
-+	/* The TSYNC operation waited for the sibling... */
-+	EXPECT_LE(VFORK_STALL_MS / 2, tsync_ms);
-+	/* ...but reading /proc/<pid>/stat didn't wait for the operation. */
-+	EXPECT_GT(VFORK_STALL_MS / 2, read_ms);
-+
-+	EXPECT_EQ(0, close(ready[0]));
-+	EXPECT_EQ(0, close(result[0]));
-+	EXPECT_EQ(0, close(ruleset_fd));
-+}
-+
- /* clang-format off */
- FIXTURE(tsync_without_ruleset) {};
- /* clang-format on */
+  unpatched: writer hung >92s at 50% full (6737 MiB dirty) in
+             ext4_nonda_switch() -> wb_wait_for_completion();
+             small write in another cgroup and unlink() both timed out
+             (>45s).
+  patched:   writer filled to 99.92% (18666 MiB dirty) and hit ENOSPC
+             in 12.1s; small write in another cgroup returned ENOSPC in
+             0.1 ms; unlink() finished in 25.4s; no hung tasks.
+
+Diangang Li (2):
+  writeback: export wakeup_flusher_threads_bdi()
+  ext4: use wakeup_flusher_threads_bdi() in ext4_nonda_switch()
+
+ fs/ext4/inode.c   | 2 +-
+ fs/fs-writeback.c | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
 -- 
-2.53.0
+2.39.5
+
 
