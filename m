@@ -1,96 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796657887;
-	b=XZH5WS9+R5P3vVpa4l9VJvjnkj1HLLQjpjWEBZL1rCnW3NKr1Q2OvDCFr3z/bdSkU4fW
-	 CB4beMALCA8ioXCiVmP8jtmAP4+3ARRDLGelK+vZDXfafryBhun8VBG0P6lnOdpbvGyOp
-	 tHDIK2VTIag3irubfBTfLJwmiY/djnH3Z33x5Xkm1Kc9Gvjq8Zj81+eHVcqrkn7FSVtF/
-	 JnFoKn89yufyfQUdCXJNW9476nOtAXCZ3NTvNlJWMUeTsgrVVvwyEDNWeSc/rukrqBL2F
-	 l/sYJvM5OehTgHZsjwLxSi2FOjhdPYZFdG9JDK8BhaiqS2rfsvRTxTXwvU8F2hvLaOQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657887;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=yFydI2z4fAS8bFZ1DKiKS1EsN3UEg8G67TvxVpwHS50=;
-	b=41Xey+U4kzLbFAwiGKlP1FeSu+wAPLymmyRXeXauJaZ+FUHcRMjECKtZ87K2N/dqlQd3
-	 toitctLkx6AQf4MR5A/fdVaFTpCEbobdtiqX7RLB/jOe8X3EPoS9N/Ml6oCn40P6sM8S1
-	 wukJxt+RBaG1Od8G9Rl/4HPpkacU2HdHcqnoDf6i6JY9F+/4KpSwBSz+hcHYFme2fk+IS
-	 T5IMdZEWvAHpIjlGpfDf6Nw+BCwW6sQpPdY8yy5a04697C7DnjspNbWapfFZX30Ym/LTJ
-	 R/+gxz9RNQWfDpeiAH0LAgaf/SrTOS3OQoZRXpBrwai1zVnfy8RNUYQP1MEsUV5QWaQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=szeredi.hu;
-	spf=pass smtp.mailfrom=szeredi.hu;
-	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=QqVWGoo4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.16.66.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796659247;
+	b=fTTTZxil1DQBPaw/VDdcVAoXfHmhZXriebFMu+1RDBEoCyqXCwwdAmmWEMtgx9MPQygr
+	 G+/AU05crCsD4Zx50yJFB+0rLhGClXgqjG+77JODT0rOGInkwlPLdBeiy3Cbn8z5uPFIw
+	 vTDI1A7FcxxSvPQ2VTMM1g0H1HrJJ/QmN2y0Tnuw/gDryOgEIXff8gFFsqCqbfMIKhrsP
+	 a+CIWCA7BOruFu0FGfHy+A6f8D6pk2FoCFDj0ZJrculFAcFjOJrBvTWuAW/WEE61wLvmU
+	 z3cwisbko8Rhw4uq8a7NjUgo5DqqD+2/aJrbh1/xsTKMLqCdUrmS4L/IzIjwOf83Lug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659247;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Infomaniak-Routing;
+	bh=YQSkIOa9KLeg/BGdWeZdJOG7pnQN3BuzcLP8EVD/cGk=;
+	b=0uqdVFjeXcA+tw0TjuhgXDi7PWDZ6ljYJiULRD1wR8GK4ZPOnfoZEvW1znxns4HjjjkT
+	 FZkO8jWHouMGkDbjcPZ09YIpr9zjsqIYRIplzlqREkr4wwo4J5jwodP3Y3W0sz1gjn6nv
+	 dDrd7Bmm0iQAxy6UDmEru8tEu9zWuWrNXVkPS3waj0NMAKh46BN7WaoUKmIBrs3afMdhq
+	 xdcAbPSzZuIqnkKR5WttVMRvFeD48Zf0J7wdh0fSlUMlZPXWdA6axH8Odar0K7Bxwddxm
+	 KRLW9LtpG06RJk7nO07zSAH+rdat6NR5e3apW7fKoD8VOC/GEcKKXsc29FqoU+Efhxg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=fuo3onmH;
+	arc=none smtp.remote-ip=84.16.66.172
+Received: from smtp-42ac.mail.infomaniak.ch (smtp-42ac.mail.infomaniak.ch [84.16.66.172])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9E0C606A33A
-	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 15:38:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9E0C606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szeredi.hu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szeredi.hu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABF29606A326
+	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 16:00:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABF29606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=QqVWGoo4
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-921d253bb28so35355726d6.1
-        for <linux-fsdevel@vger.kernel.org>; Mon, 07 Dec 2026 07:38:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796657886; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IUeCMFZp8AFbGyixIL+03WTPqz9t4AdSHA006SoBrcb98sP9QUXoRfpAGEl2DBzloT
-         gK0272JWnUYbkC8Ze9JT+cSa7b86z7UaFz+Dpq+pPYxn374w3lk0CV26y8qTiCAqb8PL
-         ZdC/hA9hF66mx7sT8bov8XE/891nI5OZ5w/3Nadu61SZukA3QOUq4sYV2VEmDTFDhEy9
-         bmYokWIYd5+r2X/s8ioLpztXtwTHHdZ/87AnFN2RjZVvazYF2avCURbd/k1BxaTHmE9h
-         TkANo1FxB87dEtLcysns1CjBDE56vrpiYcgjMr1x8/7TNkJCgi6IIUFkVVbOeK9FYP4H
-         g8iw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=yFydI2z4fAS8bFZ1DKiKS1EsN3UEg8G67TvxVpwHS50=;
-        fh=1Cz1xEbHP/H1KkD3/z3lLHotLBGcaJuV8BHAFl/XfYM=;
-        b=s2Mgt0jSYivJOUkb3N/2FbcMgwXV5dUiBxjsB1MU3LIhOxTWZKc41H3YbKg32EUckv
-         U+56blTx5APdSvzA3PFaz45zVZkuPGE5TR8gHhM0YBzUw5dEKS/eo751owR+EqDYz7wT
-         +jdr++JfczpyyvC5dSv8ut2HLZDRKyrO5uIblsbdSxNOI4nIQvOJCuavVo9wLb274PkZ
-         ySeYr4uflIugdF/xvfYDfmEZW5JYy44IAwxa11897dEJPsgbFDPpqnOFHbdQtsHBMivu
-         Urmgz73g3dO2UaDjOQ953MaO/UrgtNOSxGVNayTzwQpz6m006ptzS0vv8VUPYheofLzy
-         c1LQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=szeredi.hu; s=google; t=1796657886; x=1797262686; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yFydI2z4fAS8bFZ1DKiKS1EsN3UEg8G67TvxVpwHS50=;
-        b=QqVWGoo4B9BAWQ7n6E6IP6QXNmAEl2lEShNRE2BAskxfuNGa767fKFNne2GCJxstLr
-         n6lEIQBlkhEbaxIyJfmqbY+as0bpVZ4GgbR3jLRbNLYhDgU55BtBeY6Gfoq8CA0eNsOD
-         PfdkvLlD7NmRI8aamFQFCeKejBJyRNEVlinis=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657886; x=1797262686;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=yFydI2z4fAS8bFZ1DKiKS1EsN3UEg8G67TvxVpwHS50=;
-        b=hz/827RSMildd76KoxBvzYFHYc1yCk9KqzcjHkSv+Iu+H8CX4AzjcRfFU0C2CDIb8/
-         5XC2uLnRkFFCNRi4pK1nMIa4EalFvhhZsMQN7ZYsfYHmY+nU55PCcsJyWj1cmyYspEkq
-         tlEY1yLsy4Y/qKOb483g+fCsqseJj5xIMXP2iBpCE7hhDEEqOUNDAng/L6ngMWktFfRi
-         x0DgHItnF9yCsW4rctTPWrTr9a2PpMdjGh10G6CaPCdJbhXYLmeeHGGlWqDBR10Z3KZg
-         28iVTP2T0feMoX1WuZIUO+V5uCfYg8qyWiy6UVa5rKcN5WH1pySyGxvSmvxDryCQeSxW
-         V53A==
-X-Forwarded-Encrypted: i=1; AL+hErE8bXosWsBzCQuJe/vY0f0rzabp/KzFzvsW69pr5LxaBS9DoZtF9U2QQxKfK369sIDLJPcB0DP6LUYnDsln@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4IHJkhDs+VImZoZXpkUsb3GJ3WXLVLxuF2Y41LeioCOdKYTt/
-	L+w9k3D09JRlW0QyxWKq8GqJcAukMAF76+skF+yTWyavsKLzQRUgCb7fiM2sA3hIcYupyA+FSF+
-	EM1FuCdX2xrwqeT7EpB4Xm1hdN4zqGKTNRXDP9azuqA==
-X-Gm-Gg: AZFdTZc7nsH4rUCgxQlqoJylhW/p5zUW5E1VUYE3XD8pwkQQxARjnh0UVXqIE4GEMLe
-	LWfUMweI2tHivR3V9wpu2PskkgKDKGKzQfo4NWByYLQGHMU6VfPXg5Tw9WRmfJ37d6lS4fB2Si5
-	1wReRRAAYxiLcR4itUCW+mb6BPjqbJFz2zqkdFEbqr1PW8Cdx6c301o6oj1DWga3mSy9Xol7YDX
-	sz9+C04m630L/aE7tEthgcNBTE998Mcf0EHdq1CZUOSBnRkXguFm/z6JskAcFFzrWUmsj9Ejq85
-	fw1wN3Xh1xuIcW7bUJ9+BQIesXGDOpfybj0CNXh5DGjn1+iyuBJ/ppiLqO/sXgSrhh+qcgbFerL
-	ocX8VYwBhRVmkb14dkpWZ4QxEx+D9eNv+sFPZcRxOHXcapHHuGd6H8MCAEhk+vZnHQRgQ
-X-Received: by 2002:a05:6214:838e:10b0:923:adc4:d0e8 with SMTP id
- 6a1803df08f44-923adc4d19bmr14305066d6.50.1796657885568; Mon, 07 Dec 2026
- 07:38:05 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=fuo3onmH
+Received: from smtp-3-0001.mail.infomaniak.ch (unknown [IPv6:2001:1600:4:17::246c])
+	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jjmz86fPjz3XXr;
+	Mon,  7 Dec 2026 17:00:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1796659236;
+	bh=YQSkIOa9KLeg/BGdWeZdJOG7pnQN3BuzcLP8EVD/cGk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=fuo3onmHERjarG7VqtzM856dRl8BUsRUBWsP5IlYSFyo7dQy0RFlf/SQodEcP4sGO
+	 xP0TG20gTZNMCyHGm8iFU6huGxnTunwMNMj+MMaZMoJiNmv326/oAeofqynIOEZB0B
+	 2TgusvXLTx/vMctmDKWCdHYYUQmiV6w2NLQKWXHs=
+Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jjmz70zpwzRMb;
+	Mon,  7 Dec 2026 17:00:35 +0100 (CET)
+Date: Mon, 7 Dec 2026 17:00:28 +0100
+From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	Linus Torvalds <torvalds@linux-foundation.org>, stable@vger.kernel.org, 
+	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Lee Seong Hyeon <ihopenre@gmail.com>, 
+	Oleg Nesterov <oleg@redhat.com>, linux-kernel@vger.kernel.org, Jann Horn <jannh@google.com>
+Subject: Re: [PATCH v2 1/4] landlock: don't sleep uninterruptibly in the
+ TSYNC task work
+Message-ID: <20261207.poc0IaL1Johp@digikod.net>
+References: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
+ <20261207-work-landlock-tsync-v2-1-c81abb696388@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -100,33 +66,182 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203175501.288404-1-amir73il@gmail.com>
-In-Reply-To: <20261203175501.288404-1-amir73il@gmail.com>
-From: Miklos Szeredi <miklos@szeredi.hu>
-Date: Mon, 7 Dec 2026 16:37:54 +0100
-X-Gm-Features: Aa3M54qF663Mm8QF7zv4ndMLk1zQyiBdt1cSBaKV87JWDVN3wdaSyOJJOn845BQ
-Message-ID: <CAJfpegtMmYq8Tn1XLOkQwRXJf0HFW9FfK=iAbWd7s2gCKK_FsQ@mail.gmail.com>
-Subject: Re: [PATCH] fuse: refuse kernel-internal files as passthrough backing files
-To: Amir Goldstein <amir73il@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>, fuse-devel@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, Lorenzo Stoakes <ljs@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Dominik Maier <dmnk@google.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261207-work-landlock-tsync-v2-1-c81abb696388@kernel.org>
+X-Infomaniak-Routing: alpha
 
-On Thu, 3 Dec 2026 at 18:55, Amir Goldstein <amir73il@gmail.com> wrote:
->
-> The fuse server can register a regular file on a filesystem that only the
-> kernel mounts, such as a memfd, as a backing file. Such files were never
-> meant to be passthrough backing files, and some come with semantics of
-> their own, such as memfd seals, which passthrough does not respect.
->
-> Refuse files on filesystems mounted with SB_KERNMOUNT, as is done for
-> files on pseudo filesystems.
->
-> A fuse server that wants to keep the data of its backing files in memory
-> can create them with O_TMPFILE on a tmpfs that it mounts. Such files
-> cannot be sealed.
+Thanks for these patches, they look good.
 
-Applied, thanks.
+On Mon, Dec 07, 2026 at 03:09:34PM +0100, Christian Brauner wrote:
+> Once a sibling prepared its credentials in restrict_one_thread() it
+> waits for the calling thread to tell it to commit or abort and it does
+> so in TASK_UNINTERRUPTIBLE. But the calling thread only gets there once
+> every other sibling prepared as well. A single sibling that sleeps in
+> vfork() keeps all of them waiting for as long as the vfork() child
+> likes.
+> 
+> The hung task detector reports TASK_UNINTERRUPTIBLE tasks that weren't
+> scheduled for hung_task_timeout_secs. So an unprivileged task can
+> produce hung task warnings at will and panic the machine if
+> kernel.hung_task_panic is set:
+> 
+>   INFO: task P-S1:183 blocked for more than 5 seconds.
+>   Call Trace:
+>    <TASK>
+>    __schedule+0x1694/0x4b10
+>    schedule+0xe0/0x2e0
+>    schedule_timeout+0x1ab/0x290
+>    wait_for_completion+0x199/0x3b0
+>    restrict_one_thread_callback+0x451/0xab0
+>    task_work_run+0x12c/0x240
+>    get_signal+0x1ab/0x1e80
+>    arch_do_signal_or_restart+0xc8/0x700
+>    exit_to_user_mode_loop+0xd8/0x560
+>    do_syscall_64+0x412/0x600
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> 
+> Wait killably instead. A fatal signal kills the calling thread as well
+> but the sibling can't just abort its credentials and bail. The calling
+> thread wouldn't notice and would still commit everyone else. So let the
+> calling thread record its decision in preparation_error before it tells
+> the siblings and never change preparation_error once it's set. A killed
+> sibling then aborts the whole operation unless the calling thread
+> already decided to commit. In that case it commits as well.
+> 
+> Fixes: 42fc7e6543f6 ("landlock: Multithreading support for landlock_restrict_self()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> ---
+>  security/landlock/tsync.c | 43 ++++++++++++++++++++++++++++---------------
+>  1 file changed, 28 insertions(+), 15 deletions(-)
+> 
+> diff --git a/security/landlock/tsync.c b/security/landlock/tsync.c
+> index cfa73a2a67ca..948acf679b70 100644
+> --- a/security/landlock/tsync.c
+> +++ b/security/landlock/tsync.c
+> @@ -36,7 +36,11 @@ struct tsync_shared_context {
+>  	/* True if sibling tasks need to set the no_new_privs flag. */
+>  	bool set_no_new_privs;
+>  
+> -	/* An error encountered in preparation step, or 0. */
+> +	/*
+> +	 * 0 until the operation is decided, then either TSYNC_COMMIT or the
+> +	 * first error that a sibling or the calling thread ran into.  It is
+> +	 * only ever changed from 0, so whoever gets there first decides.
+> +	 */
+>  	atomic_t preparation_error;
+>  
+>  	/*
+> @@ -59,6 +63,9 @@ struct tsync_shared_context {
+>  	struct completion all_finished;
+>  };
+>  
+> +/* The calling thread decided to commit, see tsync_shared_context. */
+> +#define TSYNC_COMMIT 1
+> +
+>  struct tsync_work {
+>  	struct callback_head work;
+>  	struct task_struct *task;
+> @@ -83,7 +90,6 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
+>  {
+>  	const struct landlock_domain *new_dom =
+>  		landlock_cred(ctx->new_cred)->domain;
+> -	int err;
+>  	struct cred *cred = NULL;
+>  
+>  	if (current_cred() == ctx->old_cred) {
+> @@ -105,7 +111,7 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
+>  		cred = prepare_creds();
+>  
+>  		if (!cred) {
+> -			atomic_set(&ctx->preparation_error, -ENOMEM);
+> +			atomic_cmpxchg(&ctx->preparation_error, 0, -ENOMEM);
+>  
+>  			/*
+>  			 * Even on error, we need to adhere to the protocol and
+> @@ -129,14 +135,18 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
+>  		complete_all(&ctx->all_prepared);
+>  
+>  	/*
+> -	 * Wait for signal from calling thread that it's safe to read the
+> -	 * preparation error now and we are ready to commit (or abort).
+> +	 * Wait for the calling thread to decide whether we commit or abort.
+> +	 *
+> +	 * A sibling that doesn't get to run its task work holds this up for
+> +	 * as long as it likes, so don't sleep uninterruptibly.  A fatal signal
+> +	 * kills the calling thread as well, so abort the whole operation
+> +	 * unless the calling thread already decided to commit it.
+>  	 */
+> -	wait_for_completion(&ctx->ready_to_commit);
+> +	if (wait_for_completion_killable(&ctx->ready_to_commit))
+> +		atomic_cmpxchg(&ctx->preparation_error, 0, -ERESTARTNOINTR);
 
-Miklos
+What about using TASK_IDLE for the sibling's decision wait, as in patch
+2 for the caller's final drain?
+
+  wait_for_completion_state(&ctx->ready_to_commit, TASK_IDLE);
+
+That avoids hung-task reports without changing the existing
+commit-or-abort protocol.  A killable sibling wait can end earlier, but
+the caller still has to drain the callbacks, so it doesn't necessarily
+make the process exit sooner.  That drops the new decision arbitration
+and avoids the sibling originated restart issue Sashiko pointed out.
+
+
+>  
+> -	/* Abort the commit if any of the other threads had an error. */
+> -	err = atomic_read(&ctx->preparation_error);
+> -	if (err) {
+> +	/* Abort unless the calling thread decided to commit. */
+> +	if (atomic_read(&ctx->preparation_error) != TSYNC_COMMIT) {
+>  		abort_creds(cred);
+>  		goto out;
+>  	}
+> @@ -560,7 +570,7 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+>  		err = tsync_works_grow_by(&works, newly_discovered_threads,
+>  					  GFP_KERNEL_ACCOUNT);
+>  		if (err) {
+> -			atomic_set(&shared_ctx.preparation_error, err);
+> +			atomic_cmpxchg(&shared_ctx.preparation_error, 0, err);
+>  			break;
+>  		}
+>  
+> @@ -595,8 +605,8 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+>  				 * In case of interruption, we need to retry
+>  				 * the system call.
+>  				 */
+> -				atomic_set(&shared_ctx.preparation_error,
+> -					   -ERESTARTNOINTR);
+> +				atomic_cmpxchg(&shared_ctx.preparation_error,
+> +					       0, -ERESTARTNOINTR);
+>  
+>  				/*
+>  				 * Opportunistic improvement: try to cancel task
+> @@ -621,9 +631,12 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+>  
+>  	/*
+>  	 * We now have either (a) all sibling threads blocking and in "prepared"
+> -	 * state in the task work, or (b) the preparation error is set. Ask all
+> -	 * threads to commit (or abort).
+> +	 * state in the task work, or (b) the preparation error is set. Decide
+> +	 * and ask all threads to commit (or abort).  A sibling that gets killed
+> +	 * while it waits for this aborts the operation only if it gets there
+> +	 * first.
+>  	 */
+> +	err = atomic_cmpxchg(&shared_ctx.preparation_error, 0, TSYNC_COMMIT);
+>  	complete_all(&shared_ctx.ready_to_commit);
+>  
+>  	/*
+> @@ -635,5 +648,5 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+>  
+>  	tsync_works_release(&works);
+>  	up_write(&current->signal->exec_update_lock);
+> -	return atomic_read(&shared_ctx.preparation_error);
+> +	return err;
+>  }
+> 
+> -- 
+> 2.53.0
+> 
+> 
