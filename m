@@ -1,99 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653764;
-	b=Aviwh0C7Lqnn68WInnTXc4ZCgq8QNlk3o41FmxvAXOkGbJcDmwC2HCOOW+syYkxdw41c
-	 8UYlPRfC7iDgGOdTmIvpizcCvkFf1vgAbv7gXAsxm4DmcVxuxupXRBSYFnaz9fVIJx2M1
-	 OF5KjVjYntoXy4RM+ionCQXjNnalwBMGErqEeB1/pW/kZZm0XCJpgiNIDLmI94HBAV4u8
-	 LSGW1FU4+mtQ4hSZbzc/fif2iE7Xmp9A5dgHJ5THT0Zfa4lbzu4Fyp6gqjtZpp4YPTE+0
-	 4H6/crl2xILA+5lk143P4bd5hkAx8bxC8tGIgkrjFfTRU3cW70gmKAeCBj6KJ71dT+w==
+	t=1796654252;
+	b=M6VJthPcmm4lAyMjQofw30d0U3uP5v34E9+a8ysLID80lrxBEBT/I508RHv6UFUdMxOq
+	 tx0yLvpWzC1IOxULXU8danbyTdshaO9vVM722bhtiyMjafIP+jYrWLo1J7UtJelWczguC
+	 uYDxgcWLN381SaJOnw5HrerseX7XfH42gGwZs/6LZt0utweD9/YPkX1I4JkNJrs2e177D
+	 CNmfKhRM2+7zWn1esZWQ6JHXm2Xxdj0l3yDykF8zJhwiFCPOBWzv5Cmu58UG0aAXglq+k
+	 Y1h+zuGqNYdrtvyATpEej7i/6YGS4NKosgfyduMHPJrC4CHGDKfvXTfGVRi755rWJRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653764;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=+M8F9sXFob/3r1PmE8U6bN0NNINv/I/axbPAjBbPsO0=;
-	b=IVNBe1bfE9z03pSOcuEnIqcejrdE7oLZAcUG5FosHW6exPIagUT0l1f6vozPIaTeQlrl
-	 /BM9JZm7xEQLWRQZQeB8lIe5EnjRv0qDV0Um+Bjn8Z+zSb9avOiZ4L7Sz2t1ni434fFBs
-	 JWtkN578N9HECz6tnmJ0rQVrtp/kk64JnyD0NQPRgzAIhOoBrkhCEW659lXH3Yy5kq7J1
-	 S/tH8b93wLqLkMfI6gRcF00e057GApJ5Trowla/YhB/9F/U0U9w3egI19ODdRDRjrpogW
-	 Hn4xkTX5EeSdyZdACAMog7brLHYRDzeUlx1RVG6wc/3LBBAfeEZAdqHXadPhU3P6F2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654252;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=tuPAybYCX1PnzsjUBaak1CnFm+2dIHhCa5M96Uu9pQM=;
+	b=b619pri29p/P6eZVe90/5VK1w49cfDHAgJYl++vHLeTcIvFcfMgcF9noVZyEEjLtFuyO
+	 FQQtKQ1m3clf+Attue8a5Zguxx0lZ/867VwvRip1YulzfWB6M2+q0FriuakWjJO3AwcjW
+	 v0DFWZWNNOIld/0UVtuZruARZSpvz8mPwAQCq7ShgLpuLhm1gp5AOY9G9fzu/iU52HleM
+	 wVWR5GgNQubE9b7i3Wcx14LMxLWM5eU7R30K1Ar36MBFPJwdpCQQFOfAzaQ0m49b92y7I
+	 Mf8IiueKYhTvidhflrzzJxGLmK1VYhrD3h+PRJGJFwRc7i73PT4kb8xKcWxrSBebiIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=H9SbZUEi;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QqXa/NGY";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B82606A32D
-	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 14:29:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83B82606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DCEE606A31F;
+	Mon,  7 Dec 2026 14:37:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=H9SbZUEi
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c84abcb549so2826978f8f.1
-        for <linux-fsdevel@vger.kernel.org>; Mon, 07 Dec 2026 06:29:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796653762; x=1797258562; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=+M8F9sXFob/3r1PmE8U6bN0NNINv/I/axbPAjBbPsO0=;
-        b=H9SbZUEi0wTYPhG1+zx9tWAR+Fh6AzbOoORY3d6uHEhKwr2rpCPRUKYMVmK+n+Pfjv
-         dwJ+gEXnL7DrsJXODBpoQWh1xJf7LAxp8m38JXZzd4j8Ta0VeCOmwJMQuJ/5jS9f0tNI
-         RUr/51oA0Eqz+3YygIvrbNSm3YN2mMomNLiY7Bpn1Y3T2gdjaVDvC9ZIggJZGonVuqbm
-         Yf8n+Ro+sRM/mXoi0Eg1dUiU3mWVR3rt8rV3e5CbPdoOgnwwJ14HEB3GcON7aKbD7ECG
-         1C3WGGO19fgMLaD6K3xG+IDPCm2nr8ckqC0nVh3WFPF3nPDKZbLpFK+eC9MsfkFMeywT
-         riKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796653762; x=1797258562;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+M8F9sXFob/3r1PmE8U6bN0NNINv/I/axbPAjBbPsO0=;
-        b=z1rmgb6orWD1I2Q38+/UkH1PPaRZ6BVRiLJr22N7Ydzt/9DDk9dCVJGX7ydyu6iKyg
-         w7F2x3pKBRt3Jq90At1cfMjgnNmkUqGf7lP7J3q1kV2eQqliWA7At1ey7NgGtsXZquYU
-         fhnXuj7hzdNfy7xYM7sL1+cPylxwsovsBsLtbuYnN4JAHf5cbzCYWxeXR/HobYa830kJ
-         O7l+7D0t0bW3hVqmffYFDqj0W+kcmzdHiFcWlqaGkgwbPhEH6K5+0Hx4VVkr3j7Bq4Wf
-         P9PGGsDEIZ4d9OeEav3oP2od7PsUh+zIvFo40nmQeImPT3BHRVK90yF8m89IAvjq+0GO
-         fI0A==
-X-Forwarded-Encrypted: i=1; AL+hErHfz0If/ymQBWQw4xTxT7mYdQSUFLT/dfOyaFiVs+eCh9e2rZdCyfEW3WXvRMbD91N2Kx9bx5NG8mWZEeWa@vger.kernel.org
-X-Gm-Message-State: APuU4Z99YbjXlEPvTyDpE92nElM0y5K+XJHQ2fWDRhTaGEJpsXvyfV0D
-	lxc2t0zocoFPYzYuRFChtLPUzfBSVvKeD4ndVpR2TT9jcfj70JsVMzl7ORWdl8DPDWvi
-X-Gm-Gg: AZFdTZcZi3iM6AAgfgeyMUUHrkxItz4S0kQmFjE5Y7GsY5Gyxj8lDaSuEC/VG5+r1Fe
-	VrIe53c0ujd4CqKhMpcrOPjRRh4G9RM6rAyUXvdObVG9IO+oe3gO7+Su6pBkRVPcNgX4G+WiRz+
-	Ye/ozwPnC3U+EB0KY2imfPVAUljamsBwn3eIkRdR0FMGezCOFQ0xQumqEWGAT7QAT06H26T69kV
-	INtwkdUAV1JuJ9qt1tkpDWXf4+81OkCq75fkL+YuxbF9LmacL39BrJzNubBxc0q8VzJDqR11ZW3
-	jZyqpR5IzL7Jw3XJvYzKFIIeUzxTg9OJnJA17rc3d8HEPskhtXKE38my5twrqD8LwMlbRmL1uef
-	Ta5ozQZL/N3loX/BhRF+mDLkyMTZ3YFVEveYzaUjT3hQT18f9/fpRLIB4v1+9Vaj8khxWs4wgtd
-	ofDhUnQep7XBT+HKOnWa3UuXuZpKeZCnyw/sCQELsJemaB+IZq1Fa9yPibO73FOVpjZyRXptntw
-	OO7mPpwEwajNCGu27Eb0iB5tFpkuy008aUdbdpvfq9azVAWBnc5vZ2H2F0aJNsY2t+N6TB4BuzK
-	Lg5+AXxaJ0xbm0zIMUSw3kD6yhL73aT/yQXXsseRewdzupiME9XislgVlIDwYe7C+2BeBZGO5Y+
-	0X+YfWMrR35KwXm9z2xfmXFdOOU8E5K3iwon4jN77K8IY3JVRMauB3FVA
-X-Received: by 2002:a05:600c:620b:b0:4bb:c9f8:aeb with SMTP id 5b1f17b1804b1-4bbeb6ece1bmr197948245e9.1.1796653761931;
-        Mon, 07 Dec 2026 06:29:21 -0800 (PST)
-Received: from ?IPv6:2003:cf:572c:2800:b917:6cf0:14d0:3cb2? (p200300cf572c2800b9176cf014d03cb2.dip0.t-ipconnect.de. [2003:cf:572c:2800:b917:6cf0:14d0:3cb2])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00890f4sm404061985e9.8.2026.12.07.06.29.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:29:21 -0800 (PST)
-Message-ID: <70ae462e096720ad818dd69bd4f55af233e892c6.camel@amutable.com>
-Subject: Re: [PATCH v2] userns: skip id map lookup for init_user_ns
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Li Qiang <liqiang01@kylinos.cn>, Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>, Seth Forshee <sforshee@kernel.org>, Alexander
- Viro	 <viro@zeniv.linux.org.uk>, Bradley Morgan <bradley.morgan@linux.dev>,
- 	linux-fsdevel@vger.kernel.org, containers@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 15:29:20 +0100
-In-Reply-To: <20261205095025.185272-1-liqiang01@kylinos.cn>
-References: <20261205095025.185272-1-liqiang01@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QqXa/NGY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88C9F1F00A13;
+	Mon,  7 Dec 2026 14:37:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796654251;
+	bh=tuPAybYCX1PnzsjUBaak1CnFm+2dIHhCa5M96Uu9pQM=;
+	h=From:Subject:Date:To:Cc;
+	b=QqXa/NGYbXqbE7gg+uApY73YowyXZcbXNpUckgO4jM/ej34JngZFnL31ppNjrfwBl
+	 oIvXmNE0A6XruBGfEPKEdxE1ptsCffbyHNc24n05u9C5YWf/cgHYU/oELGYTM/6xCY
+	 nd/7Dmgzto8aglo0mXVuiUzPq7lBsgeuh6KSMhYhSOtJ440kYMdoGmzccPX6c8yxHY
+	 rWyHZYUR0QUOUokeabaroCaamfgdvi9TBi7Dfb974FHwiVX6Ss3EEB0Y4KWWEsXaXa
+	 OHgLv9LIuTgltZ060oFpPmCr7F5sMi+tiBOv8J2gSo3FO4gUIloKRHwATVXYu/58VC
+	 qqsm9PfAXSBYg==
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH RFC v5 0/9] pidfs: make the {g,u}id the owner of the inode
+Date: Mon, 07 Dec 2026 15:36:53 +0100
+Message-Id: <20261207-work-pidfs-inode-owner-v5-0-0ed934e3fd23@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -103,133 +53,190 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XPwW7DIAwG4FepOM+VgZCEnSZN2gPsOu1AiGlQK
+ 6hgopuqvPtItEOmKr7Zwt9v7ixT8pTZ8+HOEhWffQy1UU8HZicTTgR+rD0TKFoUnMMtpjNc/eg
+ y+BBHgngLlACtETiSJickq8vXRM5/r/AHe397ZZ91OJhMMCQT7LSYpTs2kCxf3k8+f8X0s95R+
+ Lr1F9nuRRYOHFzvjGmHTupevpwpBbocYzqtcUVsnW7XEYuDzaBa2UuuzIMjN46Qu44EhEZjr5R
+ VutaD02yd/X811dEaUQqyukP858zz/AvIP2P7tQEAAA==
+X-Change-ID: 20260211-work-pidfs-inode-owner-0ca20de9ef23
+To: linux-fsdevel@vger.kernel.org, Jann Horn <jannh@google.com>
+Cc: Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ linux-kernel@vger.kernel.org, Lennart Poettering <lennart@poettering.net>, 
+ Christian Brauner <brauner@kernel.org>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8214; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=1lDI6GYGahDLkl+oQuh0KY8HllDxiLnjkke62G/Vym0=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFsSW+wjIEQR20OAw0N+0UwPD/21DczaVtUqwo
+ 14muqvn0AmJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxbElgAKCRCOsFbVPuyx
+ LdcNEACeN/op6he/XNEkUKqNraB2cZcDexvJJk7oxL7LXl/m4qAHriq11pp1AT/i279O8NQBGib
+ DFoMLXC/WF+SDv/SVUrHLsH3oqw4cxh5sANfKIPw8SjXCbuyYFwDf8mSp/ognHCjkepXkyEtkqa
+ ekJKncGsf3Ocb8q5cB3sNOV3HCZb/8uSdk/LmlMDExCs1A0USUYwxI5YeTJDNa3+qVQF8a7IVkj
+ Ux++NQE8z8pm8JUE84fT6hGqfBK2/ruo2p117UKhgLVHas64+UoI96VhFGDYG/MjBmm9sRvcp3+
+ tvo/rXlLuFMIXCSKOOMORH0LNFKAKWXO4J7JrWAvFm0JyIxIe+5NtcUTkjb4EBheGwJQ9F1xXQq
+ fFs88l9mDqQntxOLUhhQrGvNBxhqjcf1kaGx1vHBOPu5TPBcewarY4NzVFIZJRhMkingxOKoaBI
+ x+pUaQMF+YiBGLOquQ+cYfOUlNd2V+KF31Hp2Ow9tVe5cQxY1YQYzDpCJQVTkTePzawtxfy6x+f
+ 8I7h3pEkinEvfGBlZE1+SooutIaTgI/vRjFGDr+moYFOR1kE3RslHfsXSscCVJdp1r495vQiRvK
+ mOPFNVRWoWXML2PKi9SL9wEPYKnyJj1LkVcMq1D0YLKgZaPYUSpmcmcQugnQd/KqTiiWlVlVXXt
+ 8pYPBDlinJLeuyA==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-On Sat, 2026-12-05 at 17:49 +0800, Li Qiang wrote:
-> Converting a UID, GID or project ID in init_user_ns calls
-> map_id_down()/map_id_up(), executes smp_rmb(), and walks a single
-> immutable identity extent. Return the input directly in the six
-> make_k*() and from_k*() helpers when the namespace is init_user_ns,
-> avoiding the call overhead and barrier. For (u32)-1, this returns the
-> same value as a failed lookup.
->=20
-> An earlier equivalent version measured on a 256-CPU Hygon C86-4G
-> running a 6.6 kernel with user namespaces and return thunks enabled
-> gave:
->=20
-> =C2=A0 Workload=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Baseline=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0 Patched=C2=A0=C2=A0=C2=A0=C2=A0 Delta
-> =C2=A0 getuid()=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 141.8 ns=C2=
-=A0=C2=A0=C2=A0=C2=A0 128.5 ns=C2=A0=C2=A0=C2=A0=C2=A0 -9.4%
-> =C2=A0 getresuid()=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 366.1 ns=C2=A0=C2=A0=C2=A0=
-=C2=A0 326.6 ns=C2=A0=C2=A0=C2=A0 -10.8%
-> =C2=A0 setfsuid(-1)=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 167.1 ns=C2=A0=C2=A0=C2=A0=C2=A0=
- 141.6 ns=C2=A0=C2=A0=C2=A0 -15.2%
-> =C2=A0 fstat() on tmpfs=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 437.4 ns=C2=A0=C2=A0=C2=A0=C2=A0 413.0 ns=C2=A0=C2=
-=A0=C2=A0=C2=A0 -5.6%
-> =C2=A0 fstat(), 256 threads=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 447.3 Mop=
-/s=C2=A0 485.3 Mop/s=C2=A0=C2=A0=C2=A0 +8.5%
-> =C2=A0 fstat() in a child userns=C2=A0=C2=A0=C2=A0 437.6 ns=C2=A0=C2=A0=
-=C2=A0=C2=A0 437.6 ns=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0.0%
->=20
->=20
-> Signed-off-by: Li Qiang <liqiang01@kylinos.cn>
+This adds inode ownership and permission checking to pidfs and uses it
+to allow user.* xattrs on pidfds.
 
-Looks good to me.
+The first patch fixes a bug in the shared simple xattr hashtable that I
+ran into while benchmarking. rhashtable_insert_fast() returns -EBUSY
+when it races with a resize and we hand that to userspace. Any user can
+make other users' setxattr() calls on sockets fail that way. That's a
+stable fix and can go in on its own.
 
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+The second patch adds the permission model. Right now pidfs only
+supports trusted.* xattrs which require CAP_SYS_ADMIN so there was never
+a need for real permission checking. In order to support user.* xattrs
+and custom pidfs.* xattrs in the future we need a permission model for
+pidfs inodes.
 
-> ---
-> Changes in v2:
-> - Drop the two three-argument wrappers. Check for init_user_ns in
-> each
-> =C2=A0 conversion function so the fallback uses that ID type's map (Alex)=
-.
-> - Drop the long comment (Alex, Bradley) and clarify the (u32)-1 case
-> =C2=A0 in the commit message.
-> - Identify the 6.6 kernel used for the v1 measurements.
->=20
-> v1:
-> https://lore.kernel.org/r/20261204064759.49001-1-liqiang01@kylinos.cn
->=20
-> =C2=A0kernel/user_namespace.c | 24 ++++++++++++++++++------
-> =C2=A01 file changed, 18 insertions(+), 6 deletions(-)
->=20
-> diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-> index cd748e1cbace..6bfd7a0d1ad2 100644
-> --- a/kernel/user_namespace.c
-> +++ b/kernel/user_namespace.c
-> @@ -422,7 +422,9 @@ u32 map_id_up(const struct uid_gid_map *map, u32
-> id)
-> =C2=A0 */
-> =C2=A0kuid_t make_kuid(struct user_namespace *ns, uid_t uid)
-> =C2=A0{
-> -	/* Map the uid to a global kernel uid */
-> +	if (ns =3D=3D &init_user_ns)
-> +		return KUIDT_INIT(uid);
-> +
-> =C2=A0	return KUIDT_INIT(map_id_down(&ns->uid_map, uid));
-> =C2=A0}
-> =C2=A0EXPORT_SYMBOL(make_kuid);
-> @@ -441,7 +443,9 @@ EXPORT_SYMBOL(make_kuid);
-> =C2=A0 */
-> =C2=A0uid_t from_kuid(struct user_namespace *targ, kuid_t kuid)
-> =C2=A0{
-> -	/* Map the uid from a global kernel uid */
-> +	if (targ =3D=3D &init_user_ns)
-> +		return __kuid_val(kuid);
-> +
-> =C2=A0	return map_id_up(&targ->uid_map, __kuid_val(kuid));
-> =C2=A0}
-> =C2=A0EXPORT_SYMBOL(from_kuid);
-> @@ -490,7 +494,9 @@ EXPORT_SYMBOL(from_kuid_munged);
-> =C2=A0 */
-> =C2=A0kgid_t make_kgid(struct user_namespace *ns, gid_t gid)
-> =C2=A0{
-> -	/* Map the gid to a global kernel gid */
-> +	if (ns =3D=3D &init_user_ns)
-> +		return KGIDT_INIT(gid);
-> +
-> =C2=A0	return KGIDT_INIT(map_id_down(&ns->gid_map, gid));
-> =C2=A0}
-> =C2=A0EXPORT_SYMBOL(make_kgid);
-> @@ -509,7 +515,9 @@ EXPORT_SYMBOL(make_kgid);
-> =C2=A0 */
-> =C2=A0gid_t from_kgid(struct user_namespace *targ, kgid_t kgid)
-> =C2=A0{
-> -	/* Map the gid from a global kernel gid */
-> +	if (targ =3D=3D &init_user_ns)
-> +		return __kgid_val(kgid);
-> +
-> =C2=A0	return map_id_up(&targ->gid_map, __kgid_val(kgid));
-> =C2=A0}
-> =C2=A0EXPORT_SYMBOL(from_kgid);
-> @@ -557,7 +565,9 @@ EXPORT_SYMBOL(from_kgid_munged);
-> =C2=A0 */
-> =C2=A0kprojid_t make_kprojid(struct user_namespace *ns, projid_t projid)
-> =C2=A0{
-> -	/* Map the uid to a global kernel uid */
-> +	if (ns =3D=3D &init_user_ns)
-> +		return KPROJIDT_INIT(projid);
-> +
-> =C2=A0	return KPROJIDT_INIT(map_id_down(&ns->projid_map, projid));
-> =C2=A0}
-> =C2=A0EXPORT_SYMBOL(make_kprojid);
-> @@ -576,7 +586,9 @@ EXPORT_SYMBOL(make_kprojid);
-> =C2=A0 */
-> =C2=A0projid_t from_kprojid(struct user_namespace *targ, kprojid_t
-> kprojid)
-> =C2=A0{
-> -	/* Map the uid from a global kernel uid */
-> +	if (targ =3D=3D &init_user_ns)
-> +		return __kprojid_val(kprojid);
-> +
-> =C2=A0	return map_id_up(&targ->projid_map, __kprojid_val(kprojid));
-> =C2=A0}
-> =C2=A0EXPORT_SYMBOL(from_kprojid);
->=20
-> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+The {u,g}id of the target task becomes the owner of the pidfs inode.
+Ownership is reported dynamically via getattr since credentials may
+change due to setresuid() and similar operations. Kernel threads don't
+have an owner and permission checks fail with EPERM for them. For exited
+tasks the {u,g}id saved at exit time via pidfs_exit() is used.
+
+The permission callback updates the inode ownership via
+pidfs_update_owner() and then performs standard POSIX permission
+checking via generic_permission().
+
+This is intentionally less strict than ptrace_may_access() because pidfs
+currently does not allow operating on data that is completely private to
+the process such as its mm or file descriptors. Additional checks can be
+layered on once that changes.
+
+This work also adds a per-user budget for user.* xattrs settable via
+simple_xattr_set_limited(), i.e., on sockets, cgroups and now pidfds.
+
+Right now only per-inode limits and memcg bound the allocations and a
+user can pin as many inodes as their file descriptor limits allow. With
+pidfds the values even outlive the writer. The budget is a ucount and
+can be changed via /proc/sys/user/max_xattr_bytes. Exceeding it fails
+with EDQUOT.
+
+he ucount budget is per user and nests through user namespaces so
+creating a user namespace doesn't allow to escape it. The values are
+still charged to the writer's memcg as well. It doesn't come for free
+though:
+
+- Every charged xattr holds a reference to the writer's ucounts and thus
+  pins its user namespace. So the user.* xattrs of a reaped process in a
+  container keep the container's user namespace around for as long as
+  anyone holds a reference to the process's struct pid.
+- All tasks of a user share the counter. With 64 tasks of the same user
+  hammering on user.* xattrs throughput drops by half or more.
+
+If people think memcg is enough we can drop patches four to six. But
+then nothing bounds these xattrs on systems without memory limits.
+
+We then enable user.* xattrs on pidfds. They go through
+xattr_permission() and thus pidfs_permission(). The number and size of
+user.* xattrs is limited per pidfs inode the same way we do it for
+sockfs and kernfs. Names aren't protected, just like on any other
+filesystem, so anyone holding a pidfd can list them.
+
+The owner of a process changes implicitly with its credentials and
+values survive any owner change. A setuid binary is owned by the user
+that executed it. So user.* xattrs on pidfds must never be used to make
+security decisions. The eighth patch adds selftests and the ninth patch
+adds pidfd documentation that explains a bit what userspace can and
+cannot rely on.
+
+Signed-off-by: Christian Brauner <brauner@kernel.org>
+---
+Changes in v5:
+- Rebase onto v7.4-rc1.
+- Add a fix for -EBUSY from the shared simple xattr hashtable when
+  setxattr() races with a resize (new first patch, for stable).
+- Don't fall back to current_cred() for a task that isn't attached to
+  its struct pid yet. Return -ESRCH instead and refuse to open such pids
+  via file handles.
+- Only record the {u,g}id at exit instead of pinning struct cred and
+  drop the unused exit_tgid_ino.
+- Pair the exit information reads with smp_rmb().
+- Check PF_KTHREAD on the live task in pidfs_update_owner() instead of
+  looking it up without RCU in pidfs_register_pid_gfp(). It's only
+  recorded at exit now. pidfs_update_owner() returns -EPERM or -ESRCH
+  and pidfs_permission() passes that on.
+- Place attr_mask behind the exit information so struct pidfs_attr has
+  no hole and assert that it stays within 64 bytes. Rename the
+  PIDFS_ATTR_BIT_* masks to PIDFS_ATTR_*.
+- Share the selftest helpers through pidfd.h.
+- Add a per-user budget for user.* xattrs set through
+  simple_xattr_set_limited() (/proc/sys/user/max_xattr_bytes).
+- Add user.* xattr support for pidfds, selftests and pidfd
+  documentation.
+- Link to v4: https://patch.msgid.link/20260226-work-pidfs-inode-owner-v4-0-990032ec9700@kernel.org
+
+Changes in v4:
+- Switch from euid/egid to uid/gid for inode ownership per Jann Horn's
+  feedback. Use cred->uid/cred->gid instead of cred->euid/cred->egid.
+- Simplify pidfs_permission() to just call pidfs_update_owner() followed
+  by generic_permission() instead of open-coding credential checks.
+- Drop the may_signal_creds() helper and the kill_ok_by_cred() changes
+  that were part of v3's two-step permission model.
+- Fix bitmask enum values: use BIT(N) instead of plain integers since
+  attr_mask is now an atomic_t using atomic_or()/atomic_read() instead
+  of set_bit()/test_bit().
+- Make PIDFS_ATTR_BIT_KTHREAD conditional on PF_KTHREAD in pidfs_exit()
+  instead of unconditionally setting it for all exiting tasks.
+- Remove unused kuid_t/kgid_t variables from pidfs_update_owner().
+- Link to v3: https://patch.msgid.link/20260223-work-pidfs-inode-owner-v3-0-490855c59999@kernel.org
+
+Changes in v3:
+- Simplify pidfs_fill_owner() into pidfs_update_owner() writing directly
+  to the inode via WRITE_ONCE() instead of using output parameters.
+- Drop the separate pidfs_update_inode() helper and the
+  security_task_to_inode() call.
+- Update pidfs_getattr() to write ownership to the inode via
+  pidfs_update_owner() instead of writing directly to stat.
+- Update pidfs_permission() to also write ownership to the inode before
+  calling generic_permission(), handling kernel threads with -EPERM.
+- Drop VFS_WARN_ON_ONCE() for idmap check from pidfs_permission().
+- Link to v2: https://patch.msgid.link/20260217-work-pidfs-inode-owner-v2-1-f04b5638315a@kernel.org
+
+Changes in v2:
+- Fix an obvious null-deref during PIDFD_STALE (CLONE_PIDFD).
+- Link to v1: https://patch.msgid.link/20260216-work-pidfs-inode-owner-v1-1-f8faa6b73983@kernel.org
+
+---
+Christian Brauner (9):
+      xattr: retry inserting simple xattrs while the hashtable is resized
+      pidfs: add inode ownership and permission checks
+      selftests/pidfd: add inode ownership and permission tests
+      ucount: add charge_ucounts() and uncharge_ucounts()
+      xattr: charge limited xattrs to a per-user budget
+      selftests/xattr: test the per-user xattr budget
+      pidfs: support user.* xattrs
+      selftests/pidfd: test user.* xattrs
+      Documentation: add pidfd documentation
+
+ Documentation/admin-guide/sysctl/user.rst          |  11 +
+ Documentation/userspace-api/index.rst              |   1 +
+ Documentation/userspace-api/pidfd.rst              | 110 ++++++++
+ MAINTAINERS                                        |   1 +
+ fs/pidfs.c                                         | 144 ++++++++--
+ fs/xattr.c                                         | 148 +++++++++--
+ include/linux/user_namespace.h                     |   3 +
+ include/linux/xattr.h                              |   7 +-
+ kernel/ucount.c                                    |  62 +++++
+ .../filesystems/xattr/xattr_sockfs_test.c          |  64 +++++
+ tools/testing/selftests/pidfd/.gitignore           |   1 +
+ tools/testing/selftests/pidfd/Makefile             |   3 +-
+ tools/testing/selftests/pidfd/pidfd.h              |  77 ++++++
+ .../selftests/pidfd/pidfd_inode_owner_test.c       | 255 ++++++++++++++++++
+ tools/testing/selftests/pidfd/pidfd_xattr_test.c   | 290 +++++++++++++++++++++
+ 15 files changed, 1144 insertions(+), 33 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20260211-work-pidfs-inode-owner-0ca20de9ef23
+
