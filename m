@@ -1,117 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670262;
-	b=4mFaw0Cb6qGcLFSVGC0sDjPRN/guAO47/ePSfyC4lrsDXPyPbe76M6D7b4V4YU9xxnEs
-	 3GHUpgiLA5yaS8ZX8bhX169nrJN0R1s7LYDN4EqJdYCDgBtZtx2jhiDbofGKsOJYfnRtY
-	 HUqo7+tkDinJGSzmd/cK9Jx5DCGz/q1f/gX3xEKfQSvFSaQcN8hNm7Dt+Zf3YYqpYo2b7
-	 uOrman9Xg0eAo440CyChESASnipNlwCGWdnfUGREbEFQprmExMW2GDpHvSweOUY9FCWeJ
-	 +grBs5qQY6l5D5vn1SncM6/LEwY4LXQ8s/VFSiEU1DzgNxnL1UxVGj5edvY89fIsI/A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670262;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=95Vs2wdZF9pxj2U0biuBvhFGlj9HD6wXyBTWEp6/KZM=;
-	b=17IOrSMMlfmSCPWmDlu1wOBEORwE0tO3JEC3XnbkctPNjRvSQoVg350+nfJF7KVVZdGw
-	 +Ujgzne5PD8MW0NVmOjjEpUSIxG1ZCV9NJZ/YigllgMugubhmaWUnfPrcHfET/AnAwjI9
-	 +osB5AWdwK6CmATB8Tmcf30OgRw0AsJpQF3MwJavE9O4SXcCrtJBP5j14bP7PHzWTgCcS
-	 1w0hX/pBXJUEJMLrwK2fe5IKrUo7+P6881eM5IQrQDRCGibtDeJt65TbduTYXA9w+DKIe
-	 R0o+Fnd1qg/xy7W16W9gb/jppSmceu8YsimEOuGnjrLAaG4gk9dZA0YEzc74HONKyRw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7g29AwW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796671620;
+	b=laL0cJX9zf0lyjOLfXCFHNXQwmusC0aX41Oq5/EIONNI/ePSewMWL5FBqb7pTXd0ruHo
+	 wdh9Y612nGRufWY+M3B/bThISPWvlR8ZHiyU8Liq9ygcthPe8GQIboE5qBPdKZgTbpwQx
+	 k+GxZg3oSi86gkWRd60yKuZN1PJCrPley7oZqNXBFMWkFASTburmggTHUu7A9DJm2cNY5
+	 DoX/kiuVoBqtM8PJbcz9QwdUFEF3IjcV+XogamxFYKVh/fQQrvTaV4mtZL6OWRX+VnqOo
+	 Uy1M4euzVzFn9hFQ3XdB+JlObIlz2XS5YTJIj9uCgk5uTsyxmwCjzpUfAwCGPJUaDyw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671620;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=k0SrYnWeBqnAKD33YrgQr9zvmUKKbpeT5xpFdbtlZ74=;
+	b=dOlcMB6PGzxiO+tUJrlpHRZaSBssDrOgBpO1OCdv2N+wVRUZDUvs0QAXa2QMtCcR1OXV
+	 pLJ+kKHPReLflnPTc6BSjhFW3YvghJ+Ukvy4cVY4nvnbJ9n2E38KHnHB7/1t2nu1giLGH
+	 wx2k3i9kVMCc0VTVw8n/Yai6qH9M7PvXRxCt2B6OYU6BB45GRgiHkHXguBIqEHbZQDLwi
+	 69G+oXUkrDH1fu+5qWhmSEkwPZ2n0k9mF81i5kbA1IF0cLapoHT9v4eJttNQ6JBq7YTp6
+	 q7NyH4J/JXvc2ibG1TZvjrghZvm1H1LT8my8L+YE8arnhu+RDgD+5AtVJx6Wl9x/ZxA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="tSGCNb/U";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.41
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013041.outbound.protection.outlook.com [40.93.201.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B4E606A333;
-	Mon,  7 Dec 2026 19:04:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B428606A31D;
+	Mon,  7 Dec 2026 19:27:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B428606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7g29AwW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1459F1F00A12;
-	Mon,  7 Dec 2026 19:04:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796670262;
-	bh=95Vs2wdZF9pxj2U0biuBvhFGlj9HD6wXyBTWEp6/KZM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=K7g29AwW6ARJhS3TbuwcYLcE8S1AxtobH35qJ5Tl9Bz3WjnCJ5U2YCAmNhLYbBRxR
-	 hFJw2evZOpQPTkW5d3b4ul7aE8RTJox2BvNL/JySktD4mr5QJFZ5PDAWzIIrBt9eRO
-	 M8nXA9CFRc7x2/KBQzFbPyQ3nEoOWxGSFLAYoS5IQFec0qbZapAcX4qWDkViYgv4FX
-	 ye+YK+DWjL3nw3CSude1svw+GxBfU7l4N0KFGHmP+fyrncxV5LpxUm4lPGrLV2doUc
-	 ajRFi8VUlNVMyJUEHgg/J+MkcLOYr7CsZnS/kh15mc81KwZcSH4YI2I4JbGC9qMZZ1
-	 iHH012AfqvUlw==
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 8CE2A198003A;
-	Mon,  7 Dec 2026 14:04:03 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Mon, 07 Dec 2026 14:04:16 -0500
-X-ME-Sender: <xms:IwMXa68dIfWzTWYwS79hhuFajmhzQf66szXGzE9pQU0y2O_GcpwH8A>
-    <xme:IwMXa36wYWlFt9QKRhVIkVutZSprs3dZZH_PyS_O-Y615k_S3AEoFGvWjsv5sWLP3
-    ad-vt6SwTkqOmBUwv4mcJXAmDFRoCj9tWrKXue3ZEw7A-TslgaBCx49Hg>
-X-ME-Received: <xmr:IwMXa1c6lxdqpKoo2qlN3nnZ3XS0Ldw2b74R1nrIdg66A3B54HCPVERXn4U>
-X-ME-Proxy-Cause: dmFkZTGWxdE4i9tMb+P8XBmZNaJ4tOMEQS+2nesLwQJu4h8vNXJ7gzBLXiIlOzSicGuQpo
-    RXTutrII8fVPLsb8wUR5c4E1j4xHMrnyngJZpnbzdEAqrxb/TyR0uBAySPjp4uGFw4sGvg
-    EtV5lABx561Ot3k7MErRd8KCAyyJEri1/Pr09fIycywSvNO0CAgkBq87VmNi8SeO0W0K3u
-    gFvD93HlMKnRb5eDEHYDF2/FI9xBc2G6quw3JodcjRWnsbsdcu7fnbrk8pZ/7BK02txtH8
-    S56p6PQkdVzKgFdUsIeVpljji+MtaJ608yyyIGViM0B2Nt5xqiv5veS12d+WW0NPlNu4AP
-    noZvTsJ8HI3fZxV9r0vUx7XQQzgSI3hbMvh6nNAbQZqH/uQJnxXyqL6IqF0HRK/ZE+YQ9T
-    XuUxQlkR6nIecjHqGBYa/H2Zh9lTyIAbsBfd/JEuqihPKqp4MWiK1EGr+vVvqeVAuEF7dm
-    cs/Fq0uOChlUwX6OoJOgdPXPBcb99OmN2XjBP1pO13DGxg1VZ+qewKTgsmTBoNE2vSDmnv
-    2JtJBh3TYm60Pk8VZBoOydXTGSz7TDx7Kfq+8O7ZaqlmOj7O6WcGZjQ1hETquP0Z1Gr1l5
-    Aoj01jdSvHmBidiNvJ7GzATVm6uiCj7kBJh0eYCrW5L0pwZHAwLNmJYj8FTg
-X-ME-Proxy: <xmx:IwMXa9gQwe4RoqZYertKaas1qyhkcTLitTEE60gp6ilWtMuw0WJ2gg>
-    <xmx:IwMXa1Y48H9wuehWtoK8zwx8MpTeGTWZKlTK6JueG6g8PTtGQga1Mw>
-    <xmx:IwMXa2OWLzNE1ETVaItf8ac7NyRgqnVUbIosbl2-EyPZn-NvsVGCfg>
-    <xmx:IwMXa2sbdf-TfoTLid2Oz2Xgxu5R78atQSn1aAGrdM8kDJL37xIBGw>
-    <xmx:IwMXaxyiJRoSl7Og2nWfL0MTi3de2MwLLv5mqziIC4e0ae3JX2XiB7ws>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 14:03:57 -0500 (EST)
-Date: Mon, 7 Dec 2026 11:03:56 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
-	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
-	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
-	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH v2 02/31] mm/shmem: don't skip parts of a split swap
- entry when punching holes
-Message-ID: <axcC7sP43nn3DXgN@shutemov.name>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-2-9aad65727632@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tSGCNb/U
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=T5U4bgW/glJEAPAc5JlFoJGClZJ3jFr0OkhVK0W9OCc/Ufywq1uBW9TOwxBq5I0gB5WaJQ7KQAebELTNr71rVTaaXKfNmLn1qArWxzbvToI5ubKBxUNkYD1jZWilvYqi2LLlTvt9QOsWKV1zR44+oU04HowZz3c8AO0tk72QKwjsHXRTE3aFSVghjcFD1Ln6O/jSQ01qau5HfztqSTZGe6YFPoOG6My5CO7cKKQGoYCgQZReDc4BJUirdJ94XYjXXsb468G6CCUdYzKe1xykQJ7Uhm00/5T+1pVuExXIsBpz4oLNYr6urxRHhRxPuZTe2j47p6JMIdadW8hnZelFsA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=k0SrYnWeBqnAKD33YrgQr9zvmUKKbpeT5xpFdbtlZ74=;
+ b=d9HpX04Ls7uKe0P+JeQELeFSXITfzcz/F3CNJ5Tu4IjhfZgRH0rpASFjI75HMp0dAtK2un2nmaQbkvB3yAKvMr/H029fyFMMtyougxg/Uf2gpyTwiNMcaiAa6KDNBdrs5qI7bQQxi5q7zwQSY1cvUn+t3jJNju69MrOFqC2sHMNW6VYbI39THcClR/IHOnlVdswwbCKnZd4/ZZTXhK1J1M7TZHBRfXx30PrvJcLyUNaQKoUIkU180Y31C25l8mbrT9HV03obyoWzLP7m+lJJcsHMIheI+5voiKr65cjo4Bc2A39dsrSZzsfS1mgaWhW1xqdEHvPCLFLtrFy6b+owlA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=k0SrYnWeBqnAKD33YrgQr9zvmUKKbpeT5xpFdbtlZ74=;
+ b=tSGCNb/UKtmiOjUl898VefoagdKenmpEa0SpGTERtV0EBpqfdYMeRNhGFxCgkDu1HsNnfWJkygaH9zymqqsPtBw+YWIgX3Y9HfA8lbgyLgyH7NNRbkWyAuMGz8zWWbxBlVEB9+sadGT7jKZ33Y9b16ke11ooGg8SIq/z1kzwFjNQzpoFnq+yaXj5VnLgRxs4kSASLykY4w5IsH/TKykqnz86oTKEYifcN9tHlWopNN0kLw9nWyl7Ca8vHmPzIyEwDb68GoEhwn0nt1yKw3tmdcwQeJ1mWFnTk/AiEPap47h+pJEM7IuL9xQYad7SGZHG3GNl9giDP+I9jXVSvg0QNQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DSAPR12MB473869.namprd12.prod.outlook.com (2603:10b6:8:518::24)
+ by CY8PR12MB7612.namprd12.prod.outlook.com (2603:10b6:930:9c::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 19:26:54 +0000
+Received: from DSAPR12MB473869.namprd12.prod.outlook.com
+ ([fe80::6b5f:de45:4a:330c]) by DSAPR12MB473869.namprd12.prod.outlook.com
+ ([fe80::6b5f:de45:4a:330c%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 19:26:54 +0000
+Message-ID: <cda86b75-dcd8-4958-8f8b-af89d0fe8133@nvidia.com>
+Date: Mon, 7 Dec 2026 13:26:51 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mm/filemap: bring a folio uptodate if all blocks below
+ EOF are uptodate
+To: Matthew Wilcox <willy@infradead.org>
+Cc: jack@suse.cz, akpm@linux-foundation.org, linux-fsdevel@vger.kernel.org,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ John Hubbard <jhubbard@nvidia.com>
+References: <20261201212140.1168851-1-csoto@nvidia.com>
+ <axGf1SvDeY8TGboC@casper.infradead.org>
+Content-Language: en-US
+From: Carol Soto <csoto@nvidia.com>
+In-Reply-To: <axGf1SvDeY8TGboC@casper.infradead.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SJ0PR03CA0254.namprd03.prod.outlook.com
+ (2603:10b6:a03:3a0::19) To DSAPR12MB473869.namprd12.prod.outlook.com
+ (2603:10b6:8:518::24)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -121,56 +100,114 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-fixes_core_3-v2-2-9aad65727632@kernel.org>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DSAPR12MB473869:EE_|CY8PR12MB7612:EE_
+X-MS-Office365-Filtering-Correlation-Id: 911799ac-1594-4806-a2f0-08df54980d22
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|10067099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021123027099003|261009223027099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	faLVFnxjYu8U2m1JpVegmw6Ux4MjoPNbOWjTqrE3Roc+wkNmwE9mkCV6/CvSiueERDqy5jE01I/FHIOA1s3SKc/bmiFJSAyFPxMZUsjjzRl24FGE5FC+fhx/c0sYQ3oOIByt0ME5UVVMVRiBDBfa1wdTnozkkxusdtA0FVH15yyea0Y8m87H+iEQXeIp6hgPPjLf6mR7gAS2NY34BKvrU3dsRsbOZwNlKisHpaNFZ3EarVTbke5PZ1P2H7yQliRWDjLiUmz+85ddlyQaD/ShT4Z3WaVgn7RVC8kCUSOM2Er/vOVbzSlog8nOMBtXkTZ8oAumRPVuf15UUxU4ZuUF9S7rYEFv1U2IPpfSLpYEntneHt2Iya4782lp90sd8/J/duusm4P1vh0aD/bZ5nlwPbzYjYYZX20supWGAj+K2vFiNNGIIaehjAtKgFklzTmgvqcSk4YWdoIaOhv8qFe+Yu63eJC/hMGbFYKB4m9RgVebJ4l3aujAYG1bw2EEVVc2DH4Q6dMG9J6SK8cIm5Fxx2MkRvwOBidEd5pcsQmvhxF9Z1Fb1MydRWWDiCW/15I/mhSb82Jy7XcwSK3VXHrWngCLtE8MX4zcbHPUMaIC6/EZk92c1qj5saU1oqd+DTRVtPlUICd0R3z6XxNNrCBTJ5vXS9TfutHtlfW2z4HBzRI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DSAPR12MB473869.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021123027099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Tm9QdUFpcGdPbk9jK3dSNEIzdGlLelJOWVNieTlKaWFEalR6M2hFY3pEZEt1?=
+ =?utf-8?B?MXl3enFzeTNvcGVwTUpCWGFrZUorV21Db2p0RFZiUituaHAzdEhIQWFJSU5C?=
+ =?utf-8?B?eXVxWk5MZkorMUtIbDJVdmNraXVkS01BMm5sSmdVVDFjNDNzNTVJUFpPdFU5?=
+ =?utf-8?B?ZnVxVmFsZTQrQWorOTN4YzhtTE5GQkVMeXN5RENsTWJjWkpWc0xhTlNEL3F2?=
+ =?utf-8?B?K3JlV1RqM3l4R3FKcko1aDdEazVkNzlGV0pRbmdweGc5V0F2RThwNEZNSE40?=
+ =?utf-8?B?QUFEaHNkWk5YYXVXVHpUdjdtajZpd3NFaHBYdTY0ZTFMcnFvSU5Pc1pESHVR?=
+ =?utf-8?B?bEJLY01DVXlmVHJta2U4YmlPMUQybEIxbDNuMzFEbDBvaVZKcG11aDJ1a3Ux?=
+ =?utf-8?B?UkJIRHVJeG9EcTZuTXVIWGFTalFyWnloeEJJTHBFQjl0TXR6eDN1N3NqeTFu?=
+ =?utf-8?B?bjlHWDM5VGowMUpURTJSeU9VanBnUTlXYUhjSk1IaVBZQnFWNVBRbEJkbzho?=
+ =?utf-8?B?Zkc2S3AxYWxLUUJDK0tDeS95MFVlTGRjQ3BjdGtNSTJ0TE5EV0czb002SVBs?=
+ =?utf-8?B?d2pXdkRwTWRtaVRCc0tsMS9LUy92SnpWZmlMaVNBRHZJL0crVURFTndaVjQv?=
+ =?utf-8?B?V2lUeVdsUkphMDJoWVVYbE0zUDdkQUV5U2NVOEFtZllMcWZxREdxYjhlQ1hy?=
+ =?utf-8?B?OTNqckdVajFHY0xpdnRIMkFSUjltWnhMNlQ5aUphVWhiQlpGTzc2aGE0NFhx?=
+ =?utf-8?B?TkkxMDdEUHpkdHExN00rS2RwNzlNaTRxajRSd0NzT1E4WGJCemw4NGVkYkpq?=
+ =?utf-8?B?S3lRcm1OMlAyZGpJUDdBRVlWV1B4LzZ6YUNCMFN5MHFWb0VQbWlnVmpmNXZm?=
+ =?utf-8?B?VVB2VitsSmsycnkwbU1NaFFCNnJxVDlZM2lOVnN6ZkVPaTZ1ZkxLUytCOHp6?=
+ =?utf-8?B?L1lhLytRMlBGYkNCOHRnRGNxZXhmR3hvcngzdUpnK0JuSlpGNnVoS1owTUdx?=
+ =?utf-8?B?dTlmWkhYQ1JBMzZWZnNOWEtvK0o5OFRmbkFsUkxqdWR0RnhmaVNIZ3RrRTBi?=
+ =?utf-8?B?Ri9CT3huMlZSeFNsc2NTZk1Ka3FKRjRaREdKb0VOcXRDVWNieFAyb1lwYStr?=
+ =?utf-8?B?ajVQMFFTVTNvTXZKZlZLZ1hEMlVjNXU1MHQzWWdJY0hSNXVIMnVNZVdVT2p3?=
+ =?utf-8?B?ZWxFaVBaeTgrTHMwVnRRYjh3aTc5RTVkdXRvbUJUWlcreW1LTVlKeENjb3E4?=
+ =?utf-8?B?b0xlV2hVRmdkcEorNDB6MjJkVlpVbXNOQTlVVkEwaC8rcXdCZUU5STZldFp1?=
+ =?utf-8?B?Z3pxVGFabVJLK2IvWlRhQzZzY3NLTnA5aXA0aTVZL2hVdG1jTmZvSFZVVlMr?=
+ =?utf-8?B?T3N5bTRhQllyUHhzVFRCSjliUTdkNDFQdklGMEFaZFppUktxL3M5U0ZhYjdG?=
+ =?utf-8?B?VVd1Z09jeEljYXhESEtxRlVrczJCaEp1YnlJK0hsOTR6SHk5Z2V3YmtQc2ly?=
+ =?utf-8?B?alZna2NNVzRXV1lLcDFTeWFKMGNNejA1VWc2T3pTQlNYemMzOTVtdlRSRDl5?=
+ =?utf-8?B?cElIa01kSDZhejNpdG9nUmFreGdaaVlIR3laMys4Ly9BejlSMGJmVG1jOUlp?=
+ =?utf-8?B?VnlhZUxvYnBKWVpUNFowaEI4dGk0Q3IzN0pXY3J1b3BHRFZuRnhROXpjM0pK?=
+ =?utf-8?B?Rlp2dE1iK2pzbDJqcEFqUXZGa1NOZW96bndtSmwvRWZIeHlZMjllUjgweGFn?=
+ =?utf-8?B?R1NHOXFHeU53bFJpa0Fna2JSem4ySWJKclBOdXg4eHNiZ1cvVjdrK0kzYWJ0?=
+ =?utf-8?B?RXdNcGRZRDJieTRXTnpGOWxvd2d3M0UwaDY5NCtaRmNoL0wrNTFLWU1OU0ZH?=
+ =?utf-8?B?RWoyd1Q3eTIvZmNNOVpIUTFCYlFzNXJKaHhhUU82UEpDeHhMOHlwSUFsaDdG?=
+ =?utf-8?B?MjNIZXZ2UXFvUVVlbVZJMHdpWkVhR2ZSdGVXUUlXSk96NWJlbDhGeHZ1c29Q?=
+ =?utf-8?B?QUc5Vmp6dkg1NlNDaDBpdXVXaWk0SmJhaEhHVkFzV053eGNiMWNFN0xreDVx?=
+ =?utf-8?B?ZGxmR1VxSFBEL1FzMG5PTzRNODFlZDAwSmJGUExleUp2SW9WT3Npek93Ykwv?=
+ =?utf-8?B?ejZqSXNWcGtwTklUSVZVOHBZT09KOUJQeXE3N2JSeWFDQVBlOUVYZ3ZSaHRK?=
+ =?utf-8?B?bTFNQW9IZ0xWeS9la0ljb1FPVmFtQm54Y2t1aE1mQkJ6dHB6OG9xT2NzbXB5?=
+ =?utf-8?B?RDZyZnZ1bmRUbWN6cSsxYVFsOUU5NHRFcjVlK0FEWHhlWWlObzhMQUNuVDBH?=
+ =?utf-8?B?UCt2U1VPL2Z0WXpnTlZ1MldhcUlQRFBubFpLa05hYUlLMUo0L2MyQT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 911799ac-1594-4806-a2f0-08df54980d22
+X-MS-Exchange-CrossTenant-AuthSource: DSAPR12MB473869.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 19:26:54.3293
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5v5tFo8Kli0kFd8AuuJAU396XEb+qBJqmJP6htvoOmAYZV7Vz4eqN7JyyJZDBcHRmSx0BDDuB5eWb5kH/BtM3g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7612
 
-On Fri, Dec 04, 2026 at 01:49:53PM +0100, David Hildenbrand (Arm) wrote:
-> The final loop in shmem_undo_range() looks up a batch of entries and
-> calls shmem_free_swap() for each swap entry. Concurrently swapping in a
-> folio that is smaller than the swap entry splits the entry. The first
-> piece keeps the value of the original entry, so shmem_free_swap() only
-> frees that piece and reports success. The loop then continues with the
-> next entry of the batch, skipping the remaining pieces:
-> 
->     hole punch                        read()
->     ==========                        ======
->     find_get_entries()
->       index 192: swap, order 6
->       index 256: swap, order 6
->                                       shmem_swapin_folio(), index 200
->                                         shmem_split_large_entry()
->     shmem_free_swap(), index 192
->       order 0 by now: frees 1 page
->     shmem_free_swap(), index 256
->       /* 193 to 255 are left behind */
-> 
-> While truncate scans again until nothing is left, a hole punch only
-> makes a single pass and does not revisit these entries.
-> 
-> Consequently, punching a hole into a shmem/tmpfs file with large swap
-> entries can leave old data behind if it races with a read of that range:
-> fallocate() succeeds, but later reads return the old data instead of
-> zeroes, and the swap space stays in use.
-> 
-> Let's fix it by letting shmem_free_swap() return the number of pages the
-> swap entry covered, and looking up the remaining entries again starting
-> at the first index that was not freed.
-> 
-> As the first loop in shmem_undo_range() already frees all swap entries
-> within the range, these additional lookups are rare.
-> 
-> This has low urgency, as the race is hard to hit.
-> 
-> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+On 12/3/26 10:59 AM, Matthew Wilcox wrote:
+> On Tue, Dec 01, 2026 at 01:21:40PM -0800, Carol L Soto wrote:
+>> When a filesystem block is smaller than a folio, a write that ends
+>> before the last block of a new folio leaves the folio partially
+>> uptodate. The write marks its own blocks uptodate and leaves PG_uptodate
+>> clear. With 64 KiB pages and 4 KiB blocks, a 1280-byte write to a new
+>> file is such a write.
+> Thanks, Carol.  This is a really interesting corner case, and it's a
+> legitimate performance prblem that's worth fixing.
+>
+> I don't like the particular solution you've chosen, partly because I don't
+> like spreading the 'may_read' information into the helper, but also because
+> callers that set one of these flags are supposed to have a fallback.  eg,
+> io_uring will use a helper thread to do the read_folio() call.  So if
+> nginx switches to use io_uring, it's going to see the same contention
+> on the folio lock because it'll always take the partially uptodate path.
+>
+> A solutioon that might be worth investigating is marking the folio uptodate
+> in write_begin for the special case of an extending write.  We'll need to
+> make sure we always zero the post-EOF tail of a page before it's mmaped,
+> but we already do some of that to handle shared mmap writes beyond EOF.
 
--- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+Hi Matthew,
+
+   Thanks for the suggestion. I tested an unposted read-side v3 following Jan’s approach, then a separate ext4 write-side prototype. V3 retains the nginx benefit but leaves the slowdown in the buffered io_uring test.
+
+   The write-side prototype initializes unused tail buffers for writes starting a fresh folio at or beyond EOF, leaving folio promotion to the existing write-completion path.
+
+   Results on arm64 with 64 KiB pages and ext4 with 4 KiB blocks, using rc5-based kernels:
+
+                                 Unpatched   Read-side v3   Write-side
+   io_uring short-create (M/s)       1.970        1.746         6.355
+   Short-write call (us)             1.862        1.753         2.303
+   File lifecycle (kops/s)         113.463      117.391       110.302
+
+   These are medians of three runs. The io_uring test uses 32 threads reading the same 1280-byte file. File lifecycle includes create/write/close/unlink; the write-only measurements perform no reads or fsyncs.
+
+   The prototype improves io_uring short-create throughput by 3.23x over unpatched, at the cost of approximately 24% more time in the short-write call and 2.8% lower file-lifecycle throughput.
+
+   All 80 targeted correctness checks passed, including short/failed writes, extension and mmap cases. A separate probe found the EOF folio uptodate before the first read in all 30 fresh-write cases.
+
+   The prototype is deliberately narrow and excludes existing buffered folios, encrypted/verity files and data journalling. Would you recommend pursuing this direction? I can share the prototype for review.
+
+   Thanks,
+   Carol
+
