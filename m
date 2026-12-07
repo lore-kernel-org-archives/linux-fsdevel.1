@@ -1,96 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648601;
-	b=LjIoWQx0+m9j+7kXpqisqQtcrEU34TyWaGoNhGF3/hssTWM8W71ThTfKPhhsAaqn8wZe
-	 JCfhrSR2EHQasVIXcVidHNtqNFPcYwmRHQW1nHT6/HUyQHS1N/keBi9PSRXiqwhhyUvNp
-	 r8oooFhIcadkRDR7kB8bG6Xw1FaypQp/LjxwpdzeLCMtGZNe4BFTewv5jAfgXy1OljdC9
-	 X+rovHPjq0IA5a1IiwZdjx0cLc43Uup+372GgRCowSrCKZejFMIAfoGZRHM0fjzPbeV/K
-	 pH3F8dS5A2mJi41NvkgZHO9vUVMPOO+iUAF8W1QAsMO61mw1ceudvl8bDvdMIgzohhA==
+	t=1796651718;
+	b=rWWRWASK39q2T0XIVn4Ovjw+A3OYQzvFB4FqKlDP1CdON7s5OxHPxc8u/FL6qq2ee5xt
+	 +7wCXhb7WukaK7uzp2+b1x/ccjMSc8hA6+4oMArWrMV+90XRzBw85I/36o4EO2eyBkOKl
+	 8miYCCl5XM284w2Vw0zx3UgduhJ1khoAhCKxxJMJ/mBk9jMPVYSNSxtGLNvI+E2DGjpsQ
+	 fLGYsqDgycoFsKFt2VWFDaNqKE/n/D/1wekT/vNEikdh8odP9dcHpZBJ7CWDbiq9Xt4u/
+	 rNdjjRAsFDxNNwGTcV2Hq9MBZO33AR+49tv0fp0s83txBMybDfLFtq8HGuLkyxkAGeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648601;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=vkWDdhsM/rjjF8oEYusrtOo7yRRV20koQ07QW5Jqtyk=;
-	b=xhQvrqnhoLQwUjLFjkIW09elrB8UsGwNyhZ8oa+teUq1vXfUvm7DGIbpjH3PehRIA9v2
-	 VUeYcYUvaCirY0Cl8e02W2mTyYWg1yjh+9f8e9qfikDoctcMA+3WrwTs6zGPgRHmlvkbY
-	 Z1RYkuyGFb7O2ztsDfHm55PXY2dxmeAp+/RNis88YQEjPLpXOptqfK6ZAUvvJKRBNCNYp
-	 Rt8x0rzU0rCRz673F1ADnhjyLAcjh4Cg9L/2VO1fCBUytpoGmTA29Bw6dRHOyrn/MCEhg
-	 +NPU8VOzktDBGJWCrgtuhlOBaCnebWtnUOt/586dr7KPzahFKY+B6PxR34vGBvpO6zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651718;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=W1cHSDg8LDPMkyTp0VWjt+XmFkCO6OrWPCEGKI/HOfQ=;
+	b=2qlmlbVFExB77DCHGmO7YV++sgXmu9HJNmtRh0VUeX3KuniclZmVY/291+vNrRp46Mou
+	 0Gj+T0N8qlqSjAb0EghPrDCjgsZvpLonRPnEHKTmmT7tFqBNsMrg2FHvRnI6xSaVtvgb9
+	 gqQ/94+Syuvy8vNxn1elra0o0t9b2xcGpqYJB3GmNCPJromeWRf9Onga2A+HLbVRQZd8p
+	 VS1Ctn7aY8zvJOQyxFq+mL2oXz2864FD/Ko28w+H72yvLcLh+UrjZf70VukYfuohpl3Rw
+	 g8D6qvDOOnNHRFw4C1r0wdu9Xo5M+NsgmdCWyEIkj4PTnTIRF7S4k1qnTdF3WORLgSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="APn/TBlW";
-	arc=none smtp.remote-ip=209.85.222.172
-Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLfFacNE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C820606A335
-	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 13:03:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C820606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75D72606A337;
+	Mon,  7 Dec 2026 13:55:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APn/TBlW
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-94999a08973so293864185a.0
-        for <linux-fsdevel@vger.kernel.org>; Mon, 07 Dec 2026 05:03:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796648600; x=1797253400; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vkWDdhsM/rjjF8oEYusrtOo7yRRV20koQ07QW5Jqtyk=;
-        b=APn/TBlW9/OB7Y8dlKmqHHsFwo9JyXyhvFn59WqcPLmw0+KqwE/R8No3octH4vMvhg
-         olErcmLo4797JWnZeoB5QCiADGd1vtRwLFiuMrLBaEDwMkA5maFFbOJeUuG011bsiAwi
-         0QOtR2nOYer766n3ZVsUG0Aybd57nANDoVNUINYSV30/Dx9g/u585ybC8WzsTMk0NE0H
-         7iIBZgbDKlp2wwbqMp/wW1EOp8msaXK8qDe5VVugsntGqc1Z6l10348QGNA+9FlyTdEz
-         tcZVATbYhJte0/1tZNTf07QCw0xSN+aNGTIjLFWsNgHTIR2vNKWRF270+axeyI46tKmy
-         uzRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796648600; x=1797253400;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vkWDdhsM/rjjF8oEYusrtOo7yRRV20koQ07QW5Jqtyk=;
-        b=wTljA79wh/W+LZDiho2Rue7mIbkL4MrQmxY3w9+cQpbZExS8Lu59Gcgabgrft3IPjQ
-         ifW2id6xNR9FvYJ6jA73khKipjw7SKoJHf8vE9tmWrQ/6xhJnYpTpt3yIZhH84Ftat3N
-         S3KiC0ChxeZCZZ9+41VXg4vqDVN803SIQb/oojlEw8OYub6fVhc49gfeI1NiTyhDtq+9
-         JN9rV1GkCy8P7ZdaEFUbvXSSLdGgyW4qeWuCZtg6j3lLkbqmSufQUWig+2yT8aKVdG2f
-         ej9Dsa2dTvvmUFelkPqc3VHI/j4yKKe7u3d7dzCbZLCFIvKj0U8JigaJ7k3v+se5fvM7
-         azWg==
-X-Forwarded-Encrypted: i=1; AL+hErGfeW+Zq92c7ZNBngeSx+OBzStgcMRKqEZ3VRAkTqeM/43qHyzBVTxZ3mH3b2gn3RxD8WhtkQb8PZvfhWzO@vger.kernel.org
-X-Gm-Message-State: APuU4Z9uroIAoHvjE2KgTWK+kxYQJ7QsvN6cute+VfvJJO6iXAfH74s5
-	qHd8bb68zMFAM93odb9awaxXz+qBri2fTr6s9ut0dQMg4wpKN6QoN+g7
-X-Gm-Gg: AZFdTZf4/f+Bt8hJ/Cnp6hcESZ0A9OGLogM/l08A9SlGleEBopOi+jYo1O8pY3YRZaB
-	a856TB7O7fIaLeL7XlktFzm/gjrdH7coL+SMj78jeUm+fqMbSWIgq+X3Xssru/pkPg4YZEjTSZB
-	aPP+o6Zz4Yg1WO70nD1xhbLYTSRTIKIFW0BjgNBFnS3sm65PxtioS3kzWH1eYbOWFSFS3Surybu
-	vBYr3yOVhP5PrfWWV7AqI3H3RY5nVt/oCcgOkEZEdn4S4Z36XjT5kCUFnRPRQpCfvOTzpsHWsp3
-	wWvqkAyzxSBsKcJ5tPgcxWxVdYerVj+sZ5LGDIznsPiTlL3dVHJSlAuWVa6ODVPdzwP60hbiwFP
-	DjwZwznaCh7x6B2gfVY8MM2WjVurIVTiTf5FRosk5dZNhnCHOrusq19dCydXWj/ki0uaWTIIpA+
-	GrqnW+Oui63Z5riv83X/YgoupLu+pftttdm0BcUy5NXK/oTe1fQrCgIlNC7ERK6hB+2CR2Oovr1
-	jFkvrRydBPWyLyYzKEZnN2xOMG6Od8sYcxlWoQVPpo+u3CeezRAqGsYd/KoP7RI2uN1946yfl2u
-	o3m8FbIkJxOd97WL/oKkNMbRTTlbT8lIFQHDGyYkXnGDGqw=
-X-Received: by 2002:a05:620a:4451:b0:949:7572:e76f with SMTP id af79cd13be357-94a827dd6admr1454378385a.46.1796648600437;
-        Mon, 07 Dec 2026 05:03:20 -0800 (PST)
-Received: from Gentoo ([145.63.172.185])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f4eba7asm926861685a.28.2026.12.07.05.03.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:03:19 -0800 (PST)
-From: Bhaskar Chowdhury <unixbhaskar@gmail.com>
-To: viro@zeniv.linux.org.uk,
-	brauner@kernel.org,
-	jack@suse.cz,
-	linux-fsdevel@vger.kernel.org
-Cc: Bhaskar Chowdhury <unixbhaskar@gmail.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] Added BUFFER_HEAD help section
-Date: Mon,  7 Dec 2026 18:26:32 +0530
-Message-ID: <4d1bedd54351412c1d766958ef491b6ca491ab42.1796648184.git.unixbhaskar@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796648184.git.unixbhaskar@gmail.com>
-References: <cover.1796648184.git.unixbhaskar@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLfFacNE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0C931F00A07;
+	Mon,  7 Dec 2026 13:55:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796651718;
+	bh=W1cHSDg8LDPMkyTp0VWjt+XmFkCO6OrWPCEGKI/HOfQ=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=CLfFacNE8yO+eMOem56MhvMlGoLtEKO1uKcwjDSKGw+930VBbE77r6tOs0kBhHEYI
+	 kigd66nB7/nGgIZaowNsIiro8PclA+5b6GVQUVj1VatIvfdXRHtak45yv2X8S3GLIj
+	 h8KmaiEfMmziF7+1O1yCsK0vAda7B6fWoD1ijjHDoLV2mcxzMSoD35uZLOaKE91Hjs
+	 FeaThni+2w5ftO24b8380a7LZ+lf7sHgSgwB6RbzqYmvswDNmorVqML/WPJYPhN1Ny
+	 SnydJYBfoAu3z4/Tt7Lkxl7XTV4yM2hNlSJYkatYV/4r3wCu/ZUFoFScmFME/LfC3/
+	 lxcZPr18u+nSw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 774F8780043;
+	Mon,  7 Dec 2026 08:55:17 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 08:55:17 -0500
+X-ME-Sender: <xms:xboWa2lc2GCWGfKOes_QTfTL3P98q-Hv2n7O05OQmM_FFGIV9Vo9vA>
+    <xme:xboWa4qCgLmGxpaxCYf4h8z382e5hL1tn8D17YIPtriWuHF2UtKUnZKiCzrMwlPGO
+    GR3n4N75NAfajYjevzOxOsLsZeV62kNBKR4tK_W1iv0HN1G1TIB734>
+X-ME-Proxy-Cause: dmFkZTENuoeyBEXF/SQ6CW261cBlMxU+y9T2p+HB/Di3VpdWFC4XeIc590bdIQ70CD6Dvz
+    K8Xxi1Bj8VEdHPZCxBu5KUZyzQAvDcNQcGnaAuOynXCmWYi2x4DfJG7f74gSAUlHiqm6ty
+    +CPRTPhlTSUndRWirr3fWSpII1FBj479Q1WR23IIEdEc93/P06oiR/XYNuWj2cV9Gd+t9W
+    fTP+ykhk+1bs1K0rz3mY1fs7ofvzZ7BJMVrvN81+Z2J5tTiJ/cecshdZoYKsqm236gYFKn
+    O2McfqmBbDiJyq02waRlDyapHH1OGmS/XMRFExe+PbHRTxrdyEkMFi3FKvxBuJ0i1Pg/mg
+    MhIyEB+i/B+nHREnl7a3Dw8csHpXHjc7RpEjMkLwl6N44FCtIEZ1cOVxf6L/HA1kZObzZ+
+    RlgPSWXnT+1JGlI3F6jRkWXSgz7NQ6WUMEpSuM9cCYbbypEd8+hmi5VhRqtpC+LohLArT3
+    kKluVg0Io8O4SpqMdNK645kxofQperRsEZ7JnEdRqBQ14fDD4QsCLw3zrtJk7AoidSrmPM
+    XHyOn7llfGVXZW5NDzyF36DoWYP1aOsYMAHfbQAB4j1N58uIv2TXjDewM8QvQxWvCteeJG
+    bpVzWAi65sNaraWMgk42RXYbY0q58VO72AwRkjoLgQ8WzDl1NWfst2lf89Uw
+X-ME-Proxy: <xmx:xboWa67XSOwyUI7TH-mTlGk3xBdO-wxDUkR76W1C6khWmCePVvggWw>
+    <xmx:xboWa2PNK2K8tUhorDJtgSWcVgRH4WTKxWcFlDpt86LzKx64tT3xfA>
+    <xmx:xboWa4LCRHViqaalVJv2yyfYeExdqoeDVoC1oiohGS3ifWqB2WCYQA>
+    <xmx:xboWa0GzDDrvEVJwsGWJfbGetjhYtiBcmHAweRRPtUlPCSs-zQwJFA>
+    <xmx:xboWa7zV8VtpJthbBJaQw6uLL9nF9FBI4Q5wEXoOVnmyeYOUvbdQKaEy>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 34D6BF60088; Mon,  7 Dec 2026 08:55:17 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -100,29 +77,50 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AR6ku7CceNdF
+Date: Mon, 07 Dec 2026 08:54:57 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Oleg Nesterov" <oleg@redhat.com>
+Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+ "Felix Kuehling" <felix.kuehling@amd.com>, amd-gfx@lists.freedesktop.org,
+ akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
+ kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+ hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+ eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+ martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev,
+ cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Message-Id: <1796578874.1.2887.0@kernel.org>
+In-Reply-To: <axWGOnzsTXMjcyRj@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <axWGOnzsTXMjcyRj@redhat.com>
+Subject: Re: [PATCH] introduce signal_struct->group_leader
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Rudimentary verbiage of the purpose of this variable.
+On Sun, Dec 6, 2026, at 10:58 AM, Oleg Nesterov wrote:
+> NOTE! the patch moves cgroup_task_free() from __put_task_struct() to
+> free_task() to ensure that signal->group_leader still has ->cgroups
+> even if it has alredy exited/reaped but there is another reference
+> to its sub-thread which keeps ->signal.
+>
+> Is it fine? In particular in the err paths in copy_process() ?
 
-Signed-off-by: Bhaskar Chowdhury <unixbhaskar@gmail.com>
----
- fs/Kconfig | 3 +++
- 1 file changed, 3 insertions(+)
+The error paths look fine, ->exit_state is 0 there.
 
-diff --git a/fs/Kconfig b/fs/Kconfig
-index 7a29ad91dd27..c57e2eef47c5 100644
---- a/fs/Kconfig
-+++ b/fs/Kconfig
-@@ -31,6 +31,9 @@ config FS_STACK
+The use-after-free that sashiko found is real.  The bots hit it in
+css_task_iter_advance() with KASAN, and it's gone if __put_task_struct() calls
+free_task() before put_signal_struct().
 
- config BUFFER_HEAD
- 	bool
-+	help
-+	  Linux uses buffer heads to maintain state about individual filesystem blocks.
-+	  HEADS UP Buffer heads are deprecated and new filesystems should use iomap instead.
+> Is it enough?
 
- # old blockdev_direct_IO implementation.  Use iomap for new code instead
- config LEGACY_DIRECT_IO
---
-2.56.1
+BPF task storage can't wait for the last thread.  If a BPF program keeps a
+thread in its leader's task storage, neither of them is freed until the map is
+gone.  It works if __put_task_struct() frees the storage, and
+bpf_task_storage_get() refuses tasks with a zero ->usage.
 
+The bots didn't find anything else.  The ptrace, pidfd, cgroup and BPF
+selftests work as before, with KASAN and lockdep.
+
+-chris
