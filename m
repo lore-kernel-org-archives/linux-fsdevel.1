@@ -1,45 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621323;
-	b=tduVCvXYpSeIcMUzeVtohh+5ZjQE9smLCKzd5e7gw/xBXyzPZ53RhSCDQaHklO6SN0u3
-	 3DqUkyfbS7UqWfacVJFjlTKD2LomBtZyRnS4ev6IP57eluPJ4aIoMDI7tGVdXZZQ6Rt++
-	 WEdrSJn3bCmzAzIoumdGdWO75xnLePFHIS7yhVBJt8cFkLA3mBI8DCQ4caXvoXXNgWc8P
-	 oqXXIzU78Y/Gg4/af0wRZmj9fYsRhNPldu6/Ol1ltggD08vcvm6iI+O8bZE9zXpR6bMdu
-	 q25p70c6vaShgVTiQPXEGeTGpApdsZmnLdT8tVbQPTyykMr6mtcfieZlrZVxoU36Z0g==
+	t=1796623257;
+	b=kru1UcFxtPzrmq+CnMg7srDgZVW7UcGPXcqKZf2Vych4NJf1WBGBW019w6HcBCTVYi1t
+	 lk5ComQSDmsBAobNrJhRcrbovXPnsoimhP3yQg5KWevZSskHdejfXllSpCDqY85Oas7va
+	 r6lh8HIIZL0m9yySUQx+1EOADNbCfD+r5N2ZrnsbLPvrZHPvzGHaCdll6aDK5NdJj3gGl
+	 gHwGbLdDB8vIv99ab604rbxQYPOgXsqR8x3vrWBWkhN5zE+vqqOrJbZD3G8GLS+yxdf43
+	 pQ0L/Y8OGkP3qfisoJZ0ksqGS8QY4x0RzMttZ00jyCkjxW0Hh7+97W6MMEplCzbLhuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621323;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=PBvZWE7MSOpIFH61kGdAmiRLPd2g6sQjw7aP6O5p7EM=;
-	b=vDw4K5hYz7MVR0JgsOvfu023knQtrRqKpxJPAz6I15OHx7KwikWwqVAYJSbgOPQyeaHr
-	 iyVKtM3TxVB/XDeHCFbKQfQEM51M9qXXVHmi9IbxZNtilg9KFOKvvh51J7LT2A6Fjw0fg
-	 Grs+0JWnBAyiMpnAueY33T1Z01hTMqHjutPf0W9kaAKBKWWDWK05mQdHXmwZqvwVH7Zfb
-	 1puf9eXpER5i1k/QiE8GrgHLkBeWaDvzBcRQ4e6Xk1vI1Q0xpR9NWtj2Q6NnjDjiV7oyK
-	 VRHVhe2OVzuMhuW25/ZfVVsbj+CyCq+Y9j3bYQBP9HL+lZX/o5QBWau6X+4/lvIroLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796623257;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=R5h443m9htFyNnluq05rDW5sp3XorBBdgcvTA+YMlFE=;
+	b=igxv4nZT29CK9Ee0sYBawl5iCTEioSaaZTQWPazfhaIsQaFoSaMs3rhrWW3MQHYVsgzp
+	 WeemdI9jMkK9tHgbfZLC6pEoTAxYqwZoVvkP/Y/btgKqGA7pKmZDtSKGmGXmG7VsK1Vyp
+	 XwNaltkHXnhmCivs/F5UCBuzwf37bJ3z4LAAgNeJLf1GwKxPC6A1iqXlTNpKajSotwyYJ
+	 JazrI9Xg37YQEaRbnl576zE07ARZNyMERV7K3A28CCPwsUS5Zw52sLzf3R6vpMocXjj/Q
+	 fyZsaF7yEJEUp80Zmj+QSsz9KtL2VBhmepD49WtDzHp7tVKgSYz/QE8h5brjvvDC7yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gti6E/ge";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jptl85eF;
+	arc=none smtp.remote-ip=115.124.30.118
+Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C16A606A31D;
-	Mon,  7 Dec 2026 05:28:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77572606A31F;
+	Mon,  7 Dec 2026 06:00:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77572606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gti6E/ge
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA9731F0093B;
-	Mon,  7 Dec 2026 05:28:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796621323;
-	bh=PBvZWE7MSOpIFH61kGdAmiRLPd2g6sQjw7aP6O5p7EM=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=gti6E/ge2X1yAfhpbNe+2mA0vUJ5J6chgt03YPUN5eEY5q+4mY91M/KPefEWx7xQC
-	 ZiP+PNQU1V1KB7/q+30onLgisOhlrzeuBGwt7bcRuV3iHbB0H/VjZofNK22cv9tTaf
-	 6nMwprX5J4WpvNvZihW0ABp0v+1jFipb4nlLURiAbdY7vNLAiqZ+eZuSsRqCKDukZ3
-	 DqQtbxU2dMuHzFN6+se5ylX4ufrB6TSyQRq6eU0GMhanR8eXB17dbc5F1p0czhHn/u
-	 EPZDIdhqLafqqSzVy7/4NYM58bXZLgeVFCoMOWnZMVm+fbFRPpxFe+GxeHHuAnlQwh
-	 j6suSeLeXMIzQ==
-Content-Type: multipart/mixed; boundary="===============2141725060935679485=="
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jptl85eF
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796623246; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=R5h443m9htFyNnluq05rDW5sp3XorBBdgcvTA+YMlFE=;
+	b=jptl85eFrLvGQOog+GSMrbAlJNpB6cS718u28ugr8cWEra0OcTZJ7JcN85OnUVGUbCU96tKAk6JKAOnT2gzhv3PNW1imcWoPdUjCpDXd15mUsP6UGST/nl2RJ6tmh+Z46BWiWxg8Je3OkYigQGf0ovniR6gGioIu1uvdz+7Se5E=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R661e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=82;SR=0;TI=SMTPD_---0XGOyQBW_1796623235;
+Received: from 30.74.144.138(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGOyQBW_1796623235 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 07 Dec 2026 14:00:41 +0800
+Message-ID: <9a082986-860c-4b46-9f87-00b04cd670e7@linux.alibaba.com>
+Date: Mon, 7 Dec 2026 14:00:34 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -49,79 +53,119 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <c1d63fa94ef4dce1fd56e8d0dacd860b023aded5c04292b4c98556d77e4ca515@mail.kernel.org>
-In-Reply-To: <20261207044042.3902629-6-jarkko@kernel.org>
-References: <20261207044042.3902629-6-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v11 05/29] mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
-From: bot+bpf-ci@kernel.org
-To: jarkko@kernel.org,fsdevel@vger.kernel.org
-Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
- a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 05:28:36 +0000 (UTC)
-
---===============2141725060935679485==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 12/31] mm/khugepaged: check PMD support with the folios
+ locked
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org,
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-12-9aad65727632@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261204-fixes_core_3-v2-12-9aad65727632@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-> mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
-
-TL;DR: The "root can be installed only once" claim for MOVE_MOUNT_T_MNTNS "/"
-may not hold: a task in the namespace can umount the root with MNT_DETACH,
-letting a second root be installed. Fix the docs or add real one-shot state?
-
-> diff --git a/fs/namespace.c b/fs/namespace.c
-> --- a/fs/namespace.c
-> +++ b/fs/namespace.c
-
-[ ... ]
-
-> +/**
-> + * move_mount_mntns - move a mount tree into a target mount namespace
-[ ... ]
-> + * Attach a detached anonymous mount tree to the mount namespace referred to
-> + * by @to_dfd. If @to_pathname is "/", the tree becomes the initial root mount
-> + * on top of the nullfs root of an empty mount namespace, which can happen only
-> + * once. Otherwise @to_pathname must be relative and is resolved beneath the
-> + * live root of the target mount namespace.
-
-The kernel-doc says installing "/" "can happen only once", and the commit
-message says the root is attached "at most once".  Is that enforced?
-
-The only check is in do_move_mount():
-
->  		if (flags & MNT_TREE_MNTNS_INIT) {
->  			if (mp.parent != target_mnt_ns->root)
->  				return -EBUSY;
-
-This only tests whether the nullfs root is covered right now.  Nothing
-records that a root was installed before, and nothing prevents the installed
-root from being removed.
-
-Consider this sequence.  A manager installs tree R on an empty namespace T
-with move_mount(..., T_fd, "/", MOVE_MOUNT_T_MNTNS).  When the source user
-namespace is inside T's owning user namespace, attach_recursive_mnt() leaves
-R unlocked, since child_user_ns == user_ns and cross_child_src is false.
-
-A task in T with CAP_SYS_ADMIN over T->user_ns can then call
-umount2("/", MNT_DETACH).  can_umount() and do_umount() accept this:
-check_mnt() passes, MNT_LOCKED is not set, mnt_has_parent(R) is true because
-the parent is nullfs, and MNT_DETACH skips the do_umount_root() special case.
-
-The nullfs root of T is now uncovered, so a second MOVE_MOUNT_T_MNTNS "/"
-call passes the mp.parent == target_mnt_ns->root test and installs another
-root.
-
-Should the comment and the commit message say that the root can be installed
-only while nothing covers the nullfs root?  Otherwise, does the code need
-real one-shot state?  The follow-up commit 1042982e4602 ("mount: Support
-MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS") keeps the same wording, so the
-series does not address this.
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+On 12/4/26 8:50 PM, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> A collapse that races with chattr +j on an ext4 file can store a PMD
+> folio in a mapping whose maximum folio order no longer allows it, as
+> the maximum folio order can change once the page cache is empty.
+> 
+> ext4_change_inode_journal_flag() empties the page cache and then lowers
+> the maximum folio order under the invalidate_lock. But collapsing only
+> checks early, in file_thp_enabled() under the mmap_lock, and
+> collapse_file() merely has a VM_WARN_ON_ONCE() that the same race
+> triggers:
+> 
+>      madvise_collapse()                ext4_change_inode_journal_flag()
+>      ==================                ================================
+>      mmap_read_lock()
+>      file_thp_enabled()
+>      mmap_read_unlock()
+>                                        filemap_invalidate_lock()
+>                                        truncate_pagecache()
+>                                        ext4_set_inode_mapping_order()
+>                                        filemap_invalidate_unlock()
+>      collapse_file()
+>        page_cache_sync_readahead()
+>        xas_store(new_folio)
+> 
+> Consequently, on a nodelalloc mount, a write fault on that PMD folio runs
+> out of journal credits, resulting in SIGBUS and an ext4 file system error.
+> 
+> Let's fix it by checking again once we have the page cache folios locked,
+> stabilizing the maximum supported folio order. A MADV_COLLAPSE that loses
+> the race now fails with -EINVAL, like one that starts after the chattr.
+> 
+> While at it, drop the shmem related TODO+comment and just check shmem
+> as well, as proposed by [1]. This change was made possible by
+> commit eb92d97f7e6a ("Revert "tmpfs: don't enable large folios if not
+> supported""), which went into 7.2 along with the commit we are fixing.
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47752458542
---===============2141725060935679485==--
+Thanks for the cleanup. :)
+
+> 
+> This has low urgency, as chattr +j requires CAP_SYS_RESOURCE.
+> 
+> Link: https://lore.kernel.org/all/12bac4614aa4b37490e92051d484f4f2cb215076.1789701677.git.baolin.wang@linux.alibaba.com [1]
+> Fixes: 8a088263a097 ("mm/huge_memory: remove READ_ONLY_THP_FOR_FS from file_thp_enabled()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: rework code; adjust comment and description ]
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> Reviewed-by: Zi Yan <ziy@nvidia.com>
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+
+LGTM.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
