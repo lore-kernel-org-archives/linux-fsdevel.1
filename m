@@ -1,84 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796678745;
-	b=ua8ndRmUB+kEY4ApwQbJ1c/5+2noCon18X5pk0c70UvWG8AXPUXH2/9cnvpQi3YoLR/m
-	 3lS9594plDUYDOANnXLQRkxdK3wYjxBB8OHEHYBNdVBBZOTdQtIlBFhx+5uMdqRciZeIZ
-	 IP6bbeirLpbL/+ol14VCopV+ZEv+Nz76PPe6hhoNX+3RhR2uEy2/0sr5mUUTlV68pufw/
-	 Wy4YNGJq9Pc/G0UHD0fNEyNjo9GsUGpGqWD9HKy/zFmuWWGIyn7W/Xk4Xs5AUERUDZuSr
-	 BlXegBQb8+gFU20TdVBNHsttcX4yJYpTbH7Blm7EDu5z4I4ZHN56nwZMTNLTmmTcvqw==
+	t=1796679006;
+	b=V/tXCkHT9r/kq3mm54LSGL6n9Lr6TvNRsKIP87JkkaQKmZunNOEjGoEzZsoLshYpxFZT
+	 J3O486OiEHfdyIKQyzmV7DHd5ZHBKdwYfb8+gcyaOZHSs6hRGP7fxvIQYnTykIAOBNiGO
+	 Y3KVuKFFouRc94cTUvUEeP2HNc/DDg0TAwwJTMbNS60OE+IDeMszZffQeeRFz/VTG+v0J
+	 ovsFxqgYn34DrEDU1yB6BnhKZgK3+QMyjIBVDoCsrJCBojfa7NHHK8u1ThJf3WdKmmgia
+	 x70jQB9mJUWy7Otm5h1YGoHO4RC4w89V7REg3D6B0Ym2aklIoKAvG87PKEvjmBAsofA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796678745;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EjYjwRKZiHvw6UfffuOGaXLMHFnD9w/CBi0Exg9Yt1A=;
-	b=WzbJ3S1avXclZXzO97/9tdDt/zsU+WKH7Ta8I7ReacolA3+HV8gAY4kQpXBBbac1C/8R
-	 dG11yAPazVPTpnuuJr65bvP7pS/DR0/Dp6xLVE3BIp6v5zxeGJsOkeffiqnOFYRGw1uXc
-	 m1Q+9wbEMKHmMHWeNF+OBRmXc5Z9qE2Gc/hDo5L3mXE78PqpXDay8xrDwJN3AKcjXE2kO
-	 Grl55hP1Kw83gWDF7NXpg7aCEz1UDkrB6DJnHaT32t81VE7hitGNfMtdWxnf/v2nq2RYb
-	 Uic4DSqplAb8SUonEZkvg4nUBum066rCDfHcBDFSj+WUucTvlt+nAHhinTHBCXgVW2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679006;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=NJ4C4+EaOyUEqYyWSWmYnQIachW5NDtWE6YO49ItyLE=;
+	b=Lj3IIUTJUqRQa9Bg2olEtDyZHeqokgbBfBhTJrvKm99KMyBXbXn5rxeUuNFnPwf+ybkQ
+	 v3XkHsvMyP/dR46m0k/oLKOvbikOvBjHHuO9/nmGxhdxjdLABdBbOWpyJo2IZwATmiOw2
+	 /uw46j/1UBBTRyaQcRAze2+XvTQw3v0PEebs9rxO6T6/awqBwNbEXc3C3VxFKRE4MbaKA
+	 uJ8pnF1WCDBnGrmbjGJFTw3b4y/yi2zmJ5eAB0051BiLf5+4RgU1jsERRgJFx38kdEIO3
+	 hLZ6bPEV6t1wO5XfJJIMyUKtwF4xi09VEW6SR2QL56OQQE1dbrExlBr2SgIFPh7YLjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=PN73pDEo;
-	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=P55rIHMm;
-	arc=none smtp.remote-ip=104.30.16.97
-Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wy3Fj1f7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F974606A338
-	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 21:25:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F974606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A03606A687;
+	Mon,  7 Dec 2026 21:30:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=PN73pDEo;
-	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=P55rIHMm
-DKIM2-Signature: i=1; m=1; t=1796678744; d=talkjune.com; mf=PGIxYXVqMnpr
-	a25kZHB2bjRydW51bDV5Y2F3b2VyZm00MnV2dnJzendmNWMyZmt4dXFxa2FAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==; s=
-	cf-bounce:rsa-sha256:IxKJFHfmhoKqb82LxXhRKNmgBT9/u1W6MG0z/fuBLLX0tYJgwEES
-	tRMFxDmzbPB8Hs7/YmnClprvQ29OT3i2wis2byWJh8YhRgbtIlWFtCqsZ6q4/GI6AN30L1eL
-	Ty2Xlv+vXVf/I2hAZUcATSOi9OueqEJtaG3iLrfx7YMtbrnrHNAsSVoh0BIp2X/HklkEmbzv
-	tJplXcpb8Y7/vdwha2r96Yit6hLFNeot5DdaeMf1IkC6Os1uUwW6TNk4J/1z/f7c9bGX0I9t
-	a+I9duDysLA1WSVtLkGp1umKrYAfDv1+6Bn6AKNPS37T4MmQIm/AoI/RECrlMv8l9yE+QCe4
-	lA==;
-Message-Instance: m=1; h=sha256:lcc8bXfH1NBt453d4Mv0QPeR8t/QtIXqp1+iXq3o
-	zjk=:VK99YV51lo/dr9iR7PuI3njCzoGEtAipmb0QnhheJ/g=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796678744; x=1797283544; bh=
-	EjYjwRKZiHvw6UfffuOGaXLMHFnD9w/CBi0Exg9Yt1A=; b=PN73pDEoXocw5eEIt5TsKHfJpWn
-	dyNRsjlYD97H3ZSiKKgZoC3jz3gIH9bvShb+YIulRglKjrGc0I3gFXT7WTzqbKH1+Xx1xMBIPB/
-	LdLhtOJWs5/7m6VchN+OtoLG4wdKOlV4iHtZkrBHLE8kXyBJD3dAAHtUXCIGBxTCtTtnGeNygK4
-	NEV0qTH95xphrC490BMh6xB+IGscF38dxEx9Co/G6VnKDqnj9h03DaMP6TxTE7Oj3U3rebiNPOQ
-	SFs6xKWShTikJG60duzrijLiYhZn6phg4Trv3v/WUTENTII7MAx8RZstVy+e4eNl5BimDHD8vPr
-	zueNKgRnnkZfMkQ==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796678744; x=1797283544; bh=
-	EjYjwRKZiHvw6UfffuOGaXLMHFnD9w/CBi0Exg9Yt1A=; b=P55rIHMmDMllG8upehJED0SYihK
-	FhyMwFFUU9kh9RmkA0tSaQpMw2t193XmWrDaqdtYdTKS1yP8bT0haMKA2D30bZVLbOexDpy1uFh
-	rXxfUKzRWJjx+lyE6qk7Dj69IxcamGxy34ON/j3h5iqtNV0fNkNoGS3k5bz92BksJKXxmmsmKzu
-	dfVmYDqXy6CcB0kwe9uOASJ/ynHdDTUAjmuioyfJ58lK7YUAT16nBMTk1FL2Qn1ftYGtIZbhGkj
-	9e7lAli8sGQ3kMaZ+aPWpc1dCE/HHtp6gPGofYwJbJzz5HsYqB7niWKtDm7fB0M7mq/mitZiwDl
-	yHhPF2TPJSWXLyw==;
-Feedback-ID: talkjune.com:5:5:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <RbzkMJG15zMyNhKdRtDMKux0a8O8txxAIYEA@talkjune.com>
-Date: Mon, 07 Dec 2026 21:25:40 +0000
-Subject: Re: [PATCH v2] hfs: reject b-tree node sizes other than 512 bytes
-To: "Viacheslav Dubeyko" <slava@dubeyko.com>, "John Paul Adrian Glaubitz" <glaubitz@physik.fu-berlin.de>, "Yangtao
- Li" <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <de73f639403abb6a2923c7027f6f135c77f0397a.camel@dubeyko.com>
-References: <cqBIXnOxXx3ey7plxkEtHUghzAOub4g70HWj@talkjune.com>
- <de73f639403abb6a2923c7027f6f135c77f0397a.camel@dubeyko.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wy3Fj1f7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838ED1F00A07;
+	Mon,  7 Dec 2026 21:30:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796679005;
+	bh=NJ4C4+EaOyUEqYyWSWmYnQIachW5NDtWE6YO49ItyLE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Wy3Fj1f7OajTkdKkbo2kHtq28CWbitIqojo18zotz2UYt+LYbLT+1W1yadQKQd4El
+	 n7DFdRoPOBjYYXycIr6xxzx6FfXQkmrcILh93RpduGM00Vset9SAMHm9UA0o8qaboJ
+	 xeQ1s6D2PclcNmx3X49FFFb9js5NNMlEywWVqMFVHpk8FwQ5zCD7f+QdYlgKVSses+
+	 buKaSW2huEgkqMDwpOkMHhcOs2quHSMrxFTO3MT2Q4HdxeiIIiImirJZSKum9TMsBd
+	 qNsud4xX3CdWPBS6Z/4hrbYE8yjQEawzqbhCjaX/1Y0nthRc0w4XnBNOMbwOTI1Hoh
+	 EgTk1TJk5qblg==
+Date: Mon, 7 Dec 2026 21:30:03 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	"Theodore Y . Ts'o" <tytso@mit.edu>,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>,
+	Alexander Aring <alex.aring@gmail.com>,
+	"Darrick J . Wong" <djwong@kernel.org>,
+	Andrey Albershteyn <aalbersh@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Pali =?iso-8859-1?Q?Roh=E1r?= <pali@kernel.org>,
+	Lauri Gates <lauri.gates@gmail.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Dave Chinner <dgc@kernel.org>, linux-btrfs@vger.kernel.org,
+	linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, ntfs@lists.linux.dev,
+	linux-nfs@vger.kernel.org, linux-api@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Subject: Re: [PATCH v3 3/5] vfs: add COMPR/ENCRYPT xflags from
+ FS_COMPR_FL/FS_ENCRYPT_FL
+Message-ID: <20261207213003.GF1010416@google.com>
+References: <20261129024233.2361718-1-koray.fra@gmail.com>
+ <20261129024233.2361718-4-koray.fra@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -88,30 +78,21 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129024233.2361718-4-koray.fra@gmail.com>
 
-On Mon, 2026-12-07 at 21:17 +0000, Viacheslav Dubeyko wrote:
-> > +#define HFS_BTREE_NODE_SIZE			512	/* The only
-> > HFS node size */
->
-> I think maybe it will be better to use SZ_512 here. What do you think?
->
-> So, the patch looks good. I can pick it up as it is. But if you are
-> ready to polish it slightly, then let me know should I wait the v3 or
-> pick up the v2 of the patch?
+On Sun, Nov 29, 2026 at 03:42:31AM +0100, koraynilay wrote:
+> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT to be used in the vfs
+> _masks API upgrade for fs/ntfs ([1] and newer versions).
 
-Thanks for testing v2 and for the review!
+Do we really need yet another way to request the same information?  To
+check whether a file is encrypted we already have FS_IOC_GETFLAGS,
+statx(), and FS_IOC_GET_ENCRYPTION_POLICY_EX.
 
-Agreed on keeping hfs_btree_name() and the pages_per_bnode cleanup as
-separate follow-ups so this fix stays small for stable.
+Also, the proposed documentation for FS_XFLAG_ENCRYPT also says it is
+for fscrypt, yet this patchset makes ntfs return it for NTFS encrypted
+files (which are unrelated to fscrypt).  If it is intended to have a
+filesystem-specific meaning then the documentation should say so.
 
-Using SZ_512 is cleaner, so I've just sent v3 with SZ_512 (and
-#include <linux/sizes.h> in include/linux/hfs_common.h):
-
-https://lore.kernel.org/linux-fsdevel/KAvqzgZqK2um4RMFOgD9QYWvCXEJPqY4bPiS@=
-talkjune.com/
-
-Thanks,
-Mar
-
+- Eric
