@@ -1,67 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.3.242.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671738;
-	b=DRzWo0SwouybGySmIRY1TG+QFjCPxhrd5VPqMWDLKT7ef4SoFBW+l0dKJ/by8NOE7NY7
-	 rVdL5SmhkBqi6yb9dxUR3qIV0Pmqk5wgRI8lZWaUOrtlCrjvnrOElfY+Qq16HcAnJTC6i
-	 C1JdPnMLbmbcD1SjCCdw2vdqUSXj9kdJPJl4WaISmngKqUZcl3kNAB9aBmt1Vv9sbwufd
-	 Wp6lEKkZeVYjTG0RR3jf+FRpsWSYj8cIGoldpptR3w/JQN4TBnNZuyGtU/4AnkfuzwVO9
-	 +mHZtDMDGbckooU8bFtE3zz4wB2+Gqgx7uSacQ1ffinIKuTqCDQfozKDhYI2MJ2hZkg==
+	t=1796673136;
+	b=Qlp+IhKpvmmtT9VwXXgT3a6stNIWCshaPlcWCgBwxIvDJHyloHdbANrhdEf0JEe8lxPb
+	 bPVLk7ar2vVb93q131a3j+fE+foD2RRe2Z9NMJFa64Cz0dwAagR7LFnspQSuQQ2BTUfhZ
+	 SFciZ+OkvpOL43anaflkNZ4JZWgP4D6KQKi3GuO6ZlW+JvnkJz+uNqoTzsmd+iJRAB2yg
+	 ax0bw7YSVnTxTk1BiC9n7zgEderp6a+EDNEuehcz6rirxksSxa8A7+10e0AGo0Cp3mmuY
+	 d5mfgpHL3eiUloroGEvSk0g6RD3ctG0pAvunoTgtNCo1aqt5Gjl2wm+KNU0TWi8OFIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671738;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
-	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=EQ/OB7qJ4AwNdzlmV1tLj8XuVzCnABXIf1FAzLlH17I=;
-	b=5GnyziM+cCJxqucpfy7cBkCOMD21pMvAGrs9aQUcLNgES0A6rcsAcsxp1CircRducSkW
-	 0Vop+k2BWZP5FqhHpxBDhNOE+AE49iS5r9HPZCAbrc5ccnmlE6JRJrURLxMyNYuJR8Z7F
-	 pjhvP/TSy8q3eFVcJ0sgQmtYW9TUf2aarVERoBKWzHz1HprS0Q8EIHc4iqfAlLWezcYPX
-	 Z+gvw2PlxSx4N0GS9gvj5SZr4jopqkb/4AVxlFpoPuRk3xM1H5vS+tCFkrIAaCZUcJuXA
-	 QMQLV0nQDjoP95QU8oPtgYWCuEYvlk144Zf/uKR6xQIEfKqngqlhjsv7GL8+TF2fSyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673136;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=SVOagT9TGplfRsc55hiIH3mGlsNJNM+9Y5ScFvkgQ7g=;
+	b=s+gGRox45mqUnzW0TSPKntOx/GkQ6XtciftRb5zXKf6UUgApKSuQQMRT9d5Y8Hzg3xkH
+	 5dcE/k/XO57YsAUAgd1Eaxw3fY2Vs0ruC13i0o+y9GvH11YXyAZjrdKFUNqUIHl0yugpD
+	 M7cmDGnlv7TtLWfLcK5vJIStQIb24olZtmJnQfZ5AMsTh92gHzEjZuxNpajuA9UCrukXh
+	 SLaxwyl/w7O4JNhyt998/3S47+D1e4oWGFHdAefdWWq/KPRvmqjWVYeJdZmPWn3pGvS5/
+	 bzP5YZ4hJ/afkS5ag9BwVWBSAaXjeLxa6XW4kDbum43Hfw9lmsiGnb6URwEoxolIAZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailfence.com;
-	spf=pass smtp.mailfrom=mailfence.com;
-	dkim=pass header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=eV++dIBY;
-	arc=none smtp.remote-ip=212.3.242.97
-Received: from mailout-l3b-97.contactoffice.com (mailout-l3b-97.contactoffice.com [212.3.242.97])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAjDzPPm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A4D606A330;
-	Mon,  7 Dec 2026 19:28:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58A4D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailfence.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailfence.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EDB2B606A31C;
+	Mon,  7 Dec 2026 19:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=eV++dIBY
-Received: from ichabod.co-bxl (ichabod.co-bxl [10.2.0.36])
-	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id DAC552680;
-	Mon,  7 Dec 2026 20:28:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796671731;
-	s=20240605-akrp; d=mailfence.com; i=brianwitte@mailfence.com;
-	h=Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:References:In-Reply-To:Message-ID:Cc:To:From:Date;
-	bh=EQ/OB7qJ4AwNdzlmV1tLj8XuVzCnABXIf1FAzLlH17I=;
-	b=eV++dIBYc6pFhfr7fu3Mmf6BS27WwKNGHjT4Wi9WySEJLpIE2adFKJkW4HsApWG0
-	mya+YtSn/LVWn9TgC2IannPe6ZTPDGSvboGFT2Z32VNwh6Bp/k1hfr+Ses+dX+4GhYr
-	YMdnSvhoMmSRG0LxKfXVT1XKN0LbEwm7R6FvZo72kvmtZTVvq+/BBdIyD+UmDvbefjC
-	Le2GvBpgSvm9hQuzhT+E8vPd8LCZJCUltS84aAd4CLCSMAFhQdBWh0q9s3E3xhaubS3
-	qRPiTQpD9xUa4jCiTS4ol7lha7LWttjXxOTKIqI/Q8a78RPIeZKIT6+FeU/y0EmgLSa
-	ylc7Rq8g+w==
-Date: Mon, 7 Dec 2026 20:28:51 +0100 (CET)
-From: Brian Witte <brianwitte@mailfence.com>
-To: Rik van Riel <riel@surriel.com>, Kees Cook <kees@kernel.org>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jann Horn <jannh@google.com>,
-	Helge Deller <deller@gmx.de>, Justin Stitt <justinstitt@google.com>,
-	Daniel Micay <danielmicay@gmail.com>, Shuah Khan <shuah@kernel.org>,
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Message-ID: <1622425111.17247.1796671731488@ichabod.co-bxl>
-In-Reply-To: <04f31f21e9fe537a1c0ef9c637186fec803b2b2c.camel@surriel.com>
-References: <20261023015345.1594514-1-brianwitte@mailfence.com> <20261023015345.1594514-3-brianwitte@mailfence.com> <04f31f21e9fe537a1c0ef9c637186fec803b2b2c.camel@surriel.com>
-Subject: Re: [PATCH 2/2] selftests/exec: test the argument block's in-page
- offset
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAjDzPPm
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CAD351F00936;
+	Mon,  7 Dec 2026 19:52:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796673135;
+	bh=SVOagT9TGplfRsc55hiIH3mGlsNJNM+9Y5ScFvkgQ7g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MAjDzPPm3k6e/vbsdItTUoSZgXKXpRCWKW0DbH4iXKgdIBLLhVywxQBdiPLzkm5Bd
+	 dieiNBy4LkREq+sUL5T0jO7+d0demwW54Gc3dJl/WrDFnIrEKWcnDHj7f31UORtKPT
+	 HlOvOG5Q34gjie1w9A93PZ4vkxRNrasu6UN9Vo5V1j7cXaf1gD0OI9hGx/PeLddV9N
+	 +vG9VrvXFaOl5kJc5cF4aufudQRFIwWeQD/ite4YrqXRkfeA6992TZmkNepuikPpXZ
+	 I82Kbh6QmO3FHsn+no/rrxUh63bJI8M+dhKOxzH+HSLdaww+oghE3RVJkLrzmxfite
+	 dhvXKklVNo9NA==
+Date: Mon, 7 Dec 2026 21:52:11 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v11 28/29] docs: Include runfd kernel-doc in the
+ userspace API manual
+Message-ID: <axcOa43CJu14IM6S@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
+ <20261207044042.3902629-29-jarkko@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -71,34 +118,43 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: ContactOffice Mail
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207044042.3902629-29-jarkko@kernel.org>
 
-On Wed, 2026-12-02, Rik van Riel wrote:
-> Can you re-send the series with this test
-> replaced with a generic address randomization
-> test?
+On Mon, Dec 07, 2026 at 06:40:41AM +0200, Jarkko Sakkinen wrote:
+> Add a page that pulls in the existing runfd kernel-doc, describes how
+> NS_SET_IDMAP, FSCONFIG_SET_RUNFD and MOVE_MOUNT_T_MNTNS are used to set
+> up a run, and link it from the userspace API index.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-Thanks for the review. Yes, I'll do that in v2. The helper will
-report where its executable, ld.so and heap were mapped, and the full
-address of argv[0]. The test will check each of these separately,
-with the argument block's page and its in-page offset as two checks.
-The helper will be built as PIE, and the heap check will skip unless
-randomize_va_space is 2.
+As the next step I will reintroduce kselftest because only now it is
+has an anchor, and I know how it should be in order to make any sense.
 
-I'd like to keep the set-id, no_new_privs and user namespace cases,
-since they cover the checks patch 1 repeats from bprm_fill_uid().
+It'll be a model-based test with randomized runs and printed seed for
+replayability. I'll figure out a common sense model that intersects
+with the majority of the runfd.rst constraints.
 
-> Also, if someone runs all tests on a kernel
-> without address randomization enabled, should
-> the test return an error, or should it just
-> skip?
+Then, idea of runfd() will have implementations:
 
-Skip. When randomize_va_space is 0, the cases that expect
-randomization already skip, and the ones that expect fixed addresses
-still run. v1 would wrongly fail if it inherited ADDR_NO_RANDOMIZE,
-though, e.g. under setarch -R. In v2 the child will clear the flag
-before each exec.
+1. The kernel source code.
+2. The specification.
+3. The kselftest model.
 
-Brian
+The invariant is that they must be always in-sync while still being
+fully decoupled. Redundancy is good if it has a different viewpoint.
+They essentially give the rails for a long-term feature life-cycle.
+
+Right after this, I plan to wire and verify the following software
+packages:
+
+1. K3s: A VM test.
+2. bootc: A VM test in an installation use case.
+3. Chromium browser: A bare-metal test. Does not make sense to do all
+   the effort and not test Chromium properly.
+
+If any of the above packages hit the wall, there's no reason to continue
+this effort. Let's do the science lab and see how it goes.
+
+Br, Jarkko
