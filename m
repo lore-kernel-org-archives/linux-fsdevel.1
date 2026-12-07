@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654274;
-	b=IVXXoJ0Jmz3iBVXQCRXxyvQ3uJ4gAvhTIX+VlIesgE0ngVZ2WDqwpDKLqUMzDmdwjDAN
-	 asHoQ672ipxhp2p/im8qb1/2V6IPKooc8kJrZiGsxNocmoWkufAu+eia6YALCGyursjY6
-	 pHQzLexEnq+CyYXd7I9fqFTK+id0aWyb8zq+JY4Wp78iZc1BNcE8mtilzulwgXMSVDQ/S
-	 jyyf1jfJl4xAn9xJk4WvsNMwCwB2+3FNM7n18zs6/EQJhO2yVCrrORtOgCHXVVgsn/R99
-	 sSgEq4zf9sriHZ9AQ0nLyp8erZbie0bRMlD8hrWp9sVUyASXPy82OzJmPG/gJHjf6KA==
+	t=1796654529;
+	b=lMa7StMyI5osV2Pjobww9j5TLamRzXkweHnChR1u3tgoPtYhNvFvLtsg/biecSwcgy+V
+	 VEWwRRhGqwsOkSLxkRKLDrUlhzhoDVzkdnlHLpTPtYBtuo4JGvn11zAGfevIMlNj98let
+	 VSiwUaVZhBTrKx8sAedgYriPCUtWKIKVVDfj4hPUF/SLpJnVZ8mxdCdM6H8UbNNnPwvB2
+	 Al6urzANf/3MD6AvrykleC0rH74GEnrzP16OAKaoHn00HrbPqJWZepKNQgxq9yklUaMcL
+	 /m5t4c3JlcqrEwJQYfUr5Mnyk3vkuGKtSnq1taOkQ9NxerhqJZep/cswG6lm4QhdT3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654274;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ChlLyvXHCXr6ca8/W8bm2iAISPeBSk97HElPsZrf4Fw=;
-	b=Lz4vq/YzBtuMeJzhtGPbIanRzD5sBkJefPMovJDNYUcupQ5jJur37RDI5OopsmU5C4Ie
-	 f/AITe0WnEahhNqDFEklOAR/EbhHYeaUBWuYpAKHTndUQR8RmdH92RFxW8YU6s/FpA19m
-	 PjbIliXpAqyKyYdkNQfghylV0hmi62PR/Z2vpmLk/zSdsidMTivvrsYwDA1B4N87e12ko
-	 fuCaymqEZEeCoOIwgN2+uzzktmy48eDr7VwjiM1gUbu7VjxRWZhXYeR8diimAnLMfQDGh
-	 kTaSu5ij0i9j+7j1c3f1SwaAtak4o3tTSeK11vei8aRk+Xbs1QWZS8qgezS9isXHa9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654529;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=hVUD0xb2bjwJrbIwNCHJfzIcHXPlwba40MtwzvIWCE8=;
+	b=D/EKpw63X2Y1XBJ6mnlBikNPcgbPYwbEVIIGIMVMUhrMuRebqjCSMTyT0PlX6iYwO+/S
+	 8jgITEiZGBsh+duDxi2ShKyhakL2bGa6v/+DAUy5v/pN9d+UhnyaVaPaYW2w1/NWlCAus
+	 CKIjIDr5hxVvnIdSKyfnHyKdADfeYZ7O5yU7PVPfbrSlH8a6/NYP0nkjq0+bcuczzdeC+
+	 CxBqh0g1Y1f+Sutd3sg5LXbOXhBVBqI+56DvNGdn11uysD+V2CA0Jf3Ow1OkdwaMjtSYI
+	 RKW9OSfNi3bC2dRTtFu+8nxfJ7kGWFaANHKFXVlWbvegRFPVeE6KKFo21SHkr9L3GRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0CIOjeV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ku6Zt2yT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1757160A262C;
-	Mon,  7 Dec 2026 14:37:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 719EB606A31D;
+	Mon,  7 Dec 2026 14:42:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0CIOjeV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F281A1F00A1B;
-	Mon,  7 Dec 2026 14:37:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ku6Zt2yT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00D711F00A13;
+	Mon,  7 Dec 2026 14:42:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796654273;
-	bh=ChlLyvXHCXr6ca8/W8bm2iAISPeBSk97HElPsZrf4Fw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=N0CIOjeV4p31e2p4w7Jl0fO/ppz28tnFGGDPzgfXX8fB9ZbnKCbLdvzkv9dmL1E01
-	 JbPZJDK4YOfCny9StoLLxtVUAGtfO/AYjG46beN6bxLaTciXPLziQ3gZvG0r5yJx1a
-	 S4WHDWBVH7D8ft2MMqhC7T4A+iGv0rp1UlIIwZ2KymC810cW2haSzk64NaMJnd1rAL
-	 wygeHiM/imXxK0TpIKs3iEmNP5Yx/OJNKug0yvqFUfcyDziqiTQrGgPpt0+t3113ZN
-	 EwxrcBUEJlnmbr1c8JP1oPn+/awNZHtpagHtIvbLnMNnpAedgv/JmVnTd1bubIQM1Z
-	 2z0OSL8hUcjjA==
-From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 07 Dec 2026 15:37:02 +0100
-Subject: [PATCH RFC v5 9/9] Documentation: add pidfd documentation
+	s=k20260515; t=1796654529;
+	bh=hVUD0xb2bjwJrbIwNCHJfzIcHXPlwba40MtwzvIWCE8=;
+	h=From:Subject:Date:To:Cc;
+	b=Ku6Zt2yTdj7pxGJMuOQnokKPjHCiBhr5ugPkXbdYRfwTjebBydaaw34WCz/25xgja
+	 08G9qLMTZ6LEFroJ7B6JyTt83UyZPBO0fDk4r3noGtLi+jalRj+MORbkYoXWjFsMgu
+	 zbvQFRfhu8STnEdKupUrpCs4Be9Jnp+kYxtnJVNZHWvB4X/yIbfmujT01vUW+aT2Y9
+	 DqN+E4zapCa//n1ei/j7dE9HeZ3kpn1Aetk7zgjCQFH66X0/XoOpRtPL6+SJeC8MVp
+	 46f6lFgkoWdWQhTXOrKGOpEjnj3zLmsKqgpYvb8Y2eBvkdGdiXyft9mgqn+ASiBiNT
+	 nNx4+LZeqHEoA==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+Subject: [PATCH v7 00/10] rust: xarray: add entry API with preloading
+Date: Mon, 07 Dec 2026 15:40:53 +0100
+Message-Id: <20261207-xarray-entry-send-v7-0-a49dd24aa827@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -54,185 +55,231 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-work-pidfs-inode-owner-v5-9-0ed934e3fd23@kernel.org>
-References: <20261207-work-pidfs-inode-owner-v5-0-0ed934e3fd23@kernel.org>
-In-Reply-To: <20261207-work-pidfs-inode-owner-v5-0-0ed934e3fd23@kernel.org>
-To: linux-fsdevel@vger.kernel.org, Jann Horn <jannh@google.com>
-Cc: Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- linux-kernel@vger.kernel.org, Lennart Poettering <lennart@poettering.net>, 
- Christian Brauner <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7463; i=brauner@kernel.org;
- h=from:subject:message-id; bh=aAVdghN0FFqPv81+4ouxefLgdP6mLmFd/ykd7WtEN8Y=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFsSlctnbIglxp5lnOfcJ0CSef5gjlDIOPcoWo
- Xgp3qTQQTeJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxbEpQAKCRCOsFbVPuyx
- LXuXD/9v+jGXBLRWtIJUoEGaH2Ih6j/juYM52RNMLp9XGEhty28xB+hC2Tkmw4/YgcXnhaRuZbU
- TtC4zH7/lEQp/llBt+eD3Yszh7iOFRDe20Iw6ODbxrKEmYChAOkCYbPpnpx6ytemI8YppyuVf74
- +3FaKrFU8gFDapgJMJQYTyA3WQCEMwn/V2SjjJoplz46dVha4jyWOJtWxgDM1odEE91du7eGyjI
- D8CAhNC0aSK2RNLKk8cYJl+5uHA2QLFH6194a/b/Umxw61D9ASRc/O/Bc3T0RJPHvr7u8Qr5Zdd
- v/1qebbNoP8LNQNYkcBweXOdPRqg1AQgRKdXZmxBf9L+P5wS7JA+Aus2tmTrcN+/U62LxqqZc9P
- 7JE5xcFCGQB4TVGk1mtUN+e0m6gZJC3z2ehQ1QRTGtgxJXZJUBykzs9P7NIryd2t6knxgd/ug0W
- 8O5dUTCPThX1om+hF2Ha3pZ5NqumepaF1z2ycW6Pv011o/XTPKqYXWLwV2JhH/OTjKC+mEdOYZL
- kk7gWO74uLqM5X1Q08E3uR/AUV0tLWxE1axfoHezZDlovusTJhVvzc8fbhTDOupaXpK6JWFVxeb
- vBEZ9gK4d46Ctwuv+CRcmQBZdnYUtGAhHg2YKPdBXnRvHLlMh0uN8cRk9FPMPmFBOV0SjFT1Ajk
- iS8GWn8PA7PLcDA==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+X-B4-Tracking: v=1; b=H4sIAHbFFmsC/33Q3UrEMBAF4FdZcm1k8jdJvPI9xIvYTHaD0kqyl
+ C1L3910QVdp8PIMzHeGubJKJVNlT4crKzTnmqexBftwYMMpjEfiObbMJEgjJCh+CaWEhdN4Lgu
+ vNEYOIBUksFoTsrb3WSjly818eW35lOt5KsutYhbb9D9tFhy4J5NSNKSGBM/vVEb6eJzKkW3cL
+ L8JBAnYI+RGiEELtCpFtSfUb8L3CNWIZK0d0Ly5QHJH6DuBoHuE3q5Ak1qHsx5oR5g74UH2CNO
+ IKFyIgTRYcDsCfwjR/tkjsBEioY9WOZPs31+s6/oFSHt1OQICAAA=
+X-Change-ID: 20251203-xarray-entry-send-00230f0744e6
+To: Tamir Duberstein <tamird@kernel.org>, 
+ Andreas Hindborg <a.hindborg@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Matthew Wilcox <willy@infradead.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Uladzislau Rezki <urezki@gmail.com>
+Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
+ Philipp Stanner <phasta@kernel.org>, Sashiko <sashiko-bot@kernel.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9663; i=a.hindborg@kernel.org;
+ h=from:subject:message-id; bh=FbzYXZIQXGSTm84cm3qKm6cfpV55OUdkArjrwbUt2s0=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrFsWLNVz9oPTtND+LjXdka8rZXpMvQxzvMsxyb
+ Nnq7b6y2i+JAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxbFiwAKCRD6UCkIqsW9
+ 0HjuEACmleWstlFofN6DCGBu1F3qt3CDeYzev0uLR4JH0dz1i8a5tBvrBcNOjcG32RCdOBV4YLh
+ BNco7vfIqsfRhBjD79/ttnLIqvjKZ4L1ZkBdOlgZaYcRk7A/yVojTM15bkKAcF51S6tS1Ejfy36
+ 4o7oeR8GlCo8VsuUQiaBzDP1PMRCzc9mdSvR30Gmp/xXeUnmwDICIb54GrJ2brsDbwZ8/Cihlrl
+ b816rMgs/L1d8JPv8U3/6A8UJEJ2WHcTUn9I1Me12K+ywQBbA42Sn4J6Yem4pKyI0OGs8dobl5U
+ Ra2MMRKD3ypo5ozChGEzHfbeeC+r7ndrQXVmPdOmZQ14VMLmGOZu0Yt2vd8inL2i4C9Bwh9zqVu
+ rRP+7mJ0LiBLukcLEP0+OchAzo53OS2w7c0C0dnd+JM0+fwbTOhsskGGJRpCOMAgFhqNxnt4cMN
+ VWg63+0TG2pWaIqIlVc8JlqDXnkbMJclbCjrKuBvD74eZyZYITkrE3kYasyHfyCqW7Ti43awm/9
+ /zQlYERGLzJ+zOZw1JARt941vDZaU4TglYKfPlG6ZP00EBs/Hk3KECAd6rLs6r4nMJh4wMCx0AT
+ I6j/ZpNsEb/76u7hyUURvq1uJbMPvmZVvPLI485JVrC3iQhCae/TXIoYYSud24Oc9nYi1wSm13O
+ MT7MUkovPMhvWdw==
+X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
+ fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-Add documentation for pidfds. For now it covers the ownership and
-permission model of pidfs inodes and extended attributes on pidfds. It
-also spells out what userspace can and cannot rely on when consuming
-user.* extended attributes.
+This patch series adds an entry API with preloading to the Rust XArray
+abstractions, along with the sheaf abstractions that preloading builds on.
 
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+ - Patch 1 moves two static C helper functions to the xarray header so
+   that they can be called from Rust helpers.
+
+ - Patch 2 adds an abstraction for the C `xa_state` structure and uses
+   it in `xarray::Guard::load`, removing an unnecessary rcu lock. This
+   is a prerequisite for all the subsequent patches.
+
+ - Patch 3 is a simplifying refactor of `xarray::Guard::load`.
+
+ - Patch 4 adds two new methods for finding items with keys that are larger
+   than a given integer.
+
+ - Patch 5 adds an entry API.
+
+ - Patches 6-7 add abstractions for sheaf-based object caches to the
+   `alloc` module.
+
+ - Patch 8 enables sheaf support for the xarray kmem_cache.
+
+ - Patch 9 adds preloading to the new entry API.
+
+ - Patch 10 documents that `Guard::store` may temporarily drop the
+   xarray lock.
+
+The feature additions in this series are dependencies for the rust null
+block driver, most of which is still downstream.
+
+Best regards,
+Andreas
+
+Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 ---
- Documentation/userspace-api/index.rst |   1 +
- Documentation/userspace-api/pidfd.rst | 110 ++++++++++++++++++++++++++++++++++
- MAINTAINERS                           |   1 +
- 3 files changed, 112 insertions(+)
+Changes in v7:
+- Rebase on xarray-next and drop the two patches that were applied there.
+- Create the arrays in the examples with `new_xarray!`.
+- Move the sheaf abstractions to the `alloc` module (Danilo).
+- Replace `Deref` and `DerefMut` on `OccupiedEntry` with `get` and
+  `get_mut`, which borrow for the lifetime of the entry borrow and work for
+  any `ForeignOwnable` (Sashiko).
+- Keep the walked `XArrayState` in the entry returned by `Guard::entry`
+  (Sashiko).
+- Fix the documented failure condition of `VacantEntry::insert` and
+  `VacantEntry::insert_entry`, and the documentation of
+  `OccupiedEntry::swap` (Sashiko).
+- Do not mention `Guard::insert_entry` in the entry API commit message
+  (Sashiko).
+- Allocate from sheaves through the `kmem_cache_alloc_from_sheaf()` macro
+  so allocation profiling hooks run (Sashiko).
+- Use `pin_init::raw_init` in `Sheaf::alloc` (Sashiko).
+- Carry the cache mode in `SBox`, so `SBox::into_ptr` and
+  `SBox::static_from_ptr` are only available for static caches (Sashiko).
+- Take a `&'static KMemCache<T>` in `SBox::static_from_ptr`, and document
+  the `CacheRef` invariant where it is established (Sashiko).
+- Add missing `#[inline]` annotations to small sheaf functions (Sashiko).
+- Use the vertical import style in the sheaf module (Sashiko).
+- Link to v6: https://msgid.link/20261120-xarray-entry-send-v6-0-1f69d7385f70@kernel.org
 
-diff --git a/Documentation/userspace-api/index.rst b/Documentation/userspace-api/index.rst
-index a68b1bea57a8..9d7ac12cc811 100644
---- a/Documentation/userspace-api/index.rst
-+++ b/Documentation/userspace-api/index.rst
-@@ -22,6 +22,7 @@ System calls
-    ioctl/index
-    mseal
-    rseq
-+   pidfd
- 
- Security-related interfaces
- ===========================
-diff --git a/Documentation/userspace-api/pidfd.rst b/Documentation/userspace-api/pidfd.rst
-new file mode 100644
-index 000000000000..130fc0869783
---- /dev/null
-+++ b/Documentation/userspace-api/pidfd.rst
-@@ -0,0 +1,110 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+=================================
-+Process file descriptors (pidfds)
-+=================================
-+
-+A pidfd is a file descriptor that refers to a process or, with
-+``PIDFD_THREAD``, to a thread. pidfds are handed out by ``pidfd_open()``,
-+``clone3()`` with ``CLONE_PIDFD``, ``SO_PEERPIDFD``, ``SCM_PIDFD`` and
-+``open_by_handle_at()`` among others. All pidfds for the same process or
-+thread refer to the same inode on the internal pidfs filesystem.
-+
-+Anyone who can see a process in their pid namespace hierarchy can get a
-+pidfd for it. So the permission checks described below are performed
-+against the caller whenever an operation is performed and not when a
-+pidfd is obtained.
-+
-+Ownership and permissions
-+=========================
-+
-+A pidfd inode has mode 0700 and is owned by the real uid and gid of the
-+task it refers to. The owner is recomputed on every ``stat()`` and every
-+permission check so it follows the credential changes of a running task.
-+
-+- For a process the owner is the real uid and gid of the thread-group
-+  leader.
-+- For a thread other than the thread-group leader the owner is the real
-+  uid and gid of that thread.
-+- Once the task has been reaped the owner is the real uid and gid it had
-+  when it exited.
-+- Kernel threads have no owner. ``stat()`` reports them as owned by root
-+  but permission checks fail with ``EPERM`` for everyone, including root.
-+
-+The caller's fsuid is checked against the owner with the usual permission
-+rules for files. Group and others get no access. ``CAP_DAC_OVERRIDE``
-+and, for reading, ``CAP_DAC_READ_SEARCH`` grant access if the owner's
-+uid and gid are mapped in the caller's user namespace.
-+
-+Extended attributes
-+===================
-+
-+pidfds support ``trusted.*`` and ``user.*`` extended attributes. They
-+are stored with the kernel's struct pid, not with an individual pidfd.
-+All pidfds for the same process see the same extended attributes and a
-+pidfd for a thread other than the thread-group leader has its own. They
-+exist from the first write until the process has been reaped and the
-+last reference to its struct pid, such as a pidfd, is gone. They are
-+never passed on to another process that reuses the same pid number.
-+
-+``trusted.*`` extended attributes require ``CAP_SYS_ADMIN`` in the
-+initial user namespace. The permission checks above don't apply to them
-+so they work for kernel threads as well.
-+
-+``user.*`` extended attributes can be read, written and removed by
-+everyone who passes the permission checks above. Their names are not
-+protected. Just like on any other filesystem ``listxattr()`` doesn't
-+require any permissions and returns them to everyone who has a pidfd for
-+the process. Each process or thread can carry at most 128 ``user.*``
-+extended attributes with a total value size of 128 KiB. They also count
-+against the writer's per-user budget for extended attributes, see
-+``max_xattr_bytes`` in Documentation/admin-guide/sysctl/user.rst. Once
-+the budget is used up setting an extended attribute fails with
-+``EDQUOT``. The memory is charged to the memory cgroup of the writer.
-+
-+Security considerations for user.* extended attributes
-+------------------------------------------------------
-+
-+``user.*`` extended attributes on pidfds allow unprivileged users to
-+attach metadata to their own processes. They must never be used to make
-+security decisions. The kernel guarantees nothing beyond the access rules
-+above. In particular:
-+
-+- Names are public. Everyone who can see a process can list the names of
-+  its ``user.*`` extended attributes. A name must never carry anything
-+  that needs protecting.
-+- Values don't follow the owner. They survive setuid and setgid
-+  execution, ``setresuid()`` and other credential changes as well as
-+  exit and reaping. A value only says that someone who owned the process
-+  at the time, or a privileged caller, wrote it. The current owner might
-+  not have written it.
-+- A setuid or setgid program keeps the real uid of the user who started
-+  it. That user can read and write the program's ``user.*`` extended
-+  attributes until the program changes its real uid.
-+- All processes running as the same user can read and change each
-+  other's values. That includes processes in other containers or user
-+  namespaces if they map to the same uid.
-+- Linux Security Modules don't mediate access to them. pidfs inodes are
-+  private to the kernel and no inode security hooks are called for them.
-+- The owner of a process is determined by its thread-group leader only.
-+  Credential changes of other threads don't change the owner.
-+- There is no atomic check-and-use. The owner can change right after a
-+  value has been read.
-+- Values of a reaped process stay around until the last reference to its
-+  struct pid is gone. Any user can keep them around by holding a pidfd
-+  for the process and sockets keep a reference to the struct pid of
-+  their peer. Until then they keep counting against the budget of the
-+  user who wrote them.
-+
-+Consumers should treat these values like ``user.*`` extended attributes
-+on a file that is controlled by its owner. Unlike for a file the owner of
-+a process changes implicitly with the credentials of the process. So a
-+process that is owned by a given user now might carry values that were
-+written by a different user before. Use the credentials reported by the
-+kernel, e.g., via ``PIDFD_GET_INFO`` or ``SO_PEERCRED``, for
-+authorization and ``trusted.*`` extended attributes for privileged
-+annotations.
-+
-+Any future pidfs-specific extended attribute that carries security
-+meaning needs its own write rules and Linux Security Module mediation.
-+The ownership checks described above are not sufficient for that.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 93abbb315065..9e1f2b45ec95 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -21970,6 +21970,7 @@ M:	Christian Brauner <christian@brauner.io>
- L:	linux-kernel@vger.kernel.org
- S:	Maintained
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/brauner/linux.git
-+F:	Documentation/userspace-api/pidfd.rst
- F:	samples/pidfd/
- F:	tools/testing/selftests/clone3/
- F:	tools/testing/selftests/pidfd/
+Changes in v6:
+- Rebase on v7.4-rc2.
+- Assert pointer alignment when inserting through the entry API (Sashiko).
+- Correct the documentation of the sheaf capacity: the requested capacity
+  is a minimum, and requesting a larger sheaf yields an oversize sheaf
+  rather than a warning (Vlastimil, Sashiko).
+- Describe static and dynamic caches by whether they are destroyed, rather
+  than by the language creating them, in the sheaf documentation and commit
+  message (Vlastimil).
+- Document that dropping a `Sheaf` never destroys its cache (Sashiko).
+- Document the reference counting done when allocating from a dynamic cache
+  (Sashiko).
+- Merge the two identical `Sheaf::alloc` implementations.
+- Add missing `#[inline]` annotations to small forwarding functions
+  (Sashiko).
+- Move the trailing empty comment to the last item of the import list and
+  mention the `crate` to `kernel` change in the commit message (Sashiko).
+- Remove the `drop` call from the `Entry::is_occupied` example until `Drop`
+  is implemented for `XArrayState`, to keep each patch clippy clean.
+- Link to v5: https://msgid.link/20260902-xarray-entry-send-v5-0-d18adae40708@kernel.org
 
--- 
-2.53.0
+Changes in v5:
+- Rebase on v7.2.
+- Update the cover letter.
+- Adapt the entry API to the new lifetime bounds on `ForeignOwnable::Borrowed` and `ForeignOwnable::BorrowedMut`.
+- Squash the `xas_load` conversion into the `XArrayState` patch (Tamir).
+- Replace the `GuardRef` trait with a `Deref` bound on `XArrayState` (Tamir).
+- Filter internal `XA_ZERO_ENTRY` entries in `XArrayState::load` and `load_next` (Sashiko).
+- Add a new patch moving `xas_result()` and `xa_zero_to_null()` to the xarray header instead of duplicating them in the Rust helpers (Tamir).
+- Require an exclusive guard reference for `XArrayState::insert`.
+- Add `XArrayState::replace` and `XArrayState::restart_at` helpers and use them in the entry code (Daniel).
+- Clear `XA_FREE_MARK` when inserting through the entry API (Sashiko).
+- Reset the `xa_state` cursor before retrying a failed store in `XArrayState::insert` (Sashiko).
+- Check for NULL before running the object initializer in `Sheaf::alloc` (Sashiko).
+- Set cache object alignment to the alignment of `T` in `KMemCacheHandle::new` (Sashiko).
+- Restrict the `SBox` raw pointer round trip to static caches (Sashiko).
+- Implement `Send` and `Sync` for the sheaf types and `Send` for `XArrayNode` where sound (Sashiko).
+- Add `#[repr(transparent)]` to `XArrayNode` (Sashiko).
+- Document that dropping the last `KMemCacheHandle` reference may sleep (Sashiko).
+- Add a new patch documenting that `Guard::store` may temporarily drop the lock (Sashiko).
+- Import `kernel::fmt` in the `StoreError` `Debug` implementation (Tamir).
+- Add the `__rust_helper` attribute to the new C helpers (Sashiko).
+- Add `#[inline]` to small forwarding functions in the xarray and sheaf abstractions (Sashiko).
+- Fix the SAFETY comment in `OccupiedEntry::insert` (Sashiko).
+- Fix the `KMemCacheInit::init` documentation (Sashiko).
+- Update the `Guard::load` simplification commit message to note it establishes the untyped pointer style for the rest of the series (Tamir).
+- Remove a stray blank line in `Guard::get_mut` (Tamir).
+- Expand the entry API commit message to describe and motivate the added API surface (Tamir).
+- Collect Daniel's Reviewed-by tags. The tag for the `XArrayState` patch is dropped due to substantial rework of the patch.
+- Link to v4: https://msgid.link/20260604-xarray-entry-send-v4-0-965f6028790e@kernel.org
+
+Changes in v4:
+- Rebase on v7.1-rc2.
+- Drop `contains_index` patch (Tamir).
+- Use `kernel::fmt::*` rather than `core::fmt::*` (Tamir).
+- Add `into_guard` to `VacantEntry` and `OccupiedEntry` for releasing the entry borrow while keeping the lock guard (Alice).
+- Refactor `XArrayState` over a new `GuardRef` trait to support both `&Guard` and `&mut Guard` borrows.
+- Improve the `XArrayState` type invariant and update SAFETY comments.
+- Document the `(size_t)XAS_RESTART` cast in `bindings_helper.h` (Tamir).
+- Use GFP_ATOMIC when allocating under spinlock in the examples.
+- Link to v3: https://msgid.link/20260209-xarray-entry-send-v3-0-f777c65b8ae2@kernel.org
+
+Changes in v3:
+- Fix a misconception about sheaf availablility under `CONFIG_SLUB_TINY` and `CONFIG_SLUB_DEBUG`.
+- Add missing patch to enable sheaf support in xarray kmem_cache.
+- Update commit messages for last 3 patches.
+- Link to v2: https://msgid.link/20260206-xarray-entry-send-v2-0-91c41673fd30@kernel.org
+
+Changes in v2:
+- Rebase on v6.19-rc8.
+- Update the cover letter.
+- Implement preloading with sheafs.
+- Investigate generating RUST_CONST_HELPER_XAS_RESTART as pointer -> Not possible.
+- Correct wording of commit message for patch "rust: xarray: use `xas_load` instead of `xa_load` in `Guard::load`".
+- Correct wording of commit message for patch "rust: xarray: add `find_next` and `find_next_mut`".
+- Remove last patch (lockdep static key fix) from series, to be sent separately.
+- Expand note on why store to occupied slot cannot fail.
+- Change signature of `OccupiedEntry::swap` to match core::mem::swap.
+- Move // NOTEs about storing NULL closer to relevant checks.
+- Move `insert_internal` to `XArrayState`.
+- Share logic between `find_next` and `find_next_entry`.
+- Rename `XArray::get_entry` to `XArray::entry`.
+- Make `load_next` a method on `XArrayState`.
+- Move load logic to `XArrayState`.
+- Use `PhantomData` to capture lifetime of `Guard` for `XArrayState`.
+- Link to v1: https://lore.kernel.org/r/20251203-xarray-entry-send-v1-0-9e5ffd5e3cf0@kernel.org
+
+---
+Andreas Hindborg (10):
+      xarray: move xas_result() and xa_zero_to_null() to the header
+      rust: xarray: add `XArrayState`
+      rust: xarray: simplify `Guard::load`
+      rust: xarray: add `find_next` and `find_next_mut`
+      rust: xarray: add entry API
+      rust: alloc: add abstractions for allocating from a `sheaf`
+      rust: alloc: sheaf: allow use of C initialized static caches
+      xarray, radix-tree: enable sheaf support for kmem_cache
+      rust: xarray: add preload API
+      rust: xarray: document `Guard` lock drop semantics
+
+ MAINTAINERS                     |   1 +
+ include/linux/radix-tree.h      |   3 +
+ include/linux/xarray.h          |  26 ++
+ lib/radix-tree.c                |  19 +-
+ lib/xarray.c                    |  12 -
+ mm/slub.c                       |   4 +
+ rust/bindings/bindings_helper.h |  11 +
+ rust/helpers/slab.c             |   7 +
+ rust/helpers/xarray.c           |  15 +
+ rust/kernel/alloc.rs            |   1 +
+ rust/kernel/alloc/sheaf.rs      | 790 ++++++++++++++++++++++++++++++++++++++++
+ rust/kernel/xarray.rs           | 577 +++++++++++++++++++++++++++--
+ rust/kernel/xarray/entry.rs     | 417 +++++++++++++++++++++
+ 13 files changed, 1837 insertions(+), 46 deletions(-)
+---
+base-commit: fe0612239662b50da2fb7b95409be1f3aa7a2f1f
+change-id: 20251203-xarray-entry-send-00230f0744e6
+
+Best regards,
+--  
+Andreas Hindborg <a.hindborg@kernel.org>
+
 
