@@ -1,55 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646336;
-	b=H1wE4dQiVPnHtNY13Qjmd7d4hOnsJIIsKdnDonzTaG8lttv1VtwoFDB010s+SloCQ3sx
-	 xc6DFeERUMozz08AuUw2JeUJIS3bTTKdCVfimfzBI2Dh1kj5EGrkpOSlfEomBy/NHk5M7
-	 Dsjbh5H/8r6khutuR7osJnq8uquwNNaApoAML1jgWfk7fq/hU8F20wskE4Z6kQrL6Roq3
-	 pjtX4ut2SXg8frGa2ZKOLOGBEfYvsCjMcYTNeacCLmrS/L5+ChKp9Y14zj6ZsW0r8Fi2r
-	 Qr+d7wV1zCMM8QJSCMkiD2xUMrcw9zA0ubOGmJ8q1igfbg2lVS7DXe4iDB25AgPOaRg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646336;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GyUvWIr6/MaM8Y0NSNI3SiafT+1Q+IqpD+ye0JRgfPo=;
-	b=qcsu4CSZGdHswpJYePHIk+I+0EIVTC2gkq0XZZFH7ATvlpgQbUyR4M+MHm5ZsrPwC7P4
-	 y+OF317iQ5nRsFdgol94sxc4uMurNRzj7GEixCfhh9tVilvdyh6rxFmDnwKj23Hk13iDn
-	 XiU8lLo9MJENyiWPnjKmChmf32gkK7hHW2ettPWp2zpUx4pOGR7b3DMsIUqVaBVe7w7Qd
-	 jyYyPrAJ61g05J6VsDkEd+fhhC4XUpVhh+HZLBROLDoVrKVuvUbGfCIq/yz0iVfOf7zKp
-	 1ZnOqmu9azMs9sBceIzcUwDWWqNHRCACZX6ebV/KXJjH3vSwt91Px39ES1DVc+q57Sg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JqZy9pg2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796647290;
+	b=opCiwmG8aZnATabvYer2ZnlQgb5eXW5fibMIskYxF+88eMkjfs9AZXnbIgWWZb73FoHB
+	 RgZptwemmbPTYhODe+xXm+ak7T2aTNt0BfJPWV+QcTBmVNiTBupvWnCP2tKugE5LQodVP
+	 UbqGOCgXQCWwOyuyD4FAGks1oqJhhtxv5en8ar2MJWFGgMFvBWMq1xDYapvaXmm9yU3sa
+	 n0GmDNnKYl2JbJrlUsbCeDYlharN1fwNK9Frh0pY9iSevcAUl+cUC3SajLl6SLTV68ixs
+	 yEJK2hsk2XNPjF5Hfy3QAI1qYFwHqYhRYE67vRaH45p9wz3apB9v7MGAegx7bbIu2Rw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647290;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=Dppf6rhfhEPdWZbqD/Ev89W87ODKSPhv6iAtJUgIdqU=;
+	b=0zjizQn5HVotReOQR2/IwRhnOtKJG+ewMAHAyGeZJ9ptqj/jlDYKlWwGhAKBcPVdAGPS
+	 fA3Ol8Yprc6akx8WDqFjguZe9OO5d6j8FqNgAOkUvEz8hzSqtgIOupJWtk/U28FdEaB4S
+	 XKCbu8XrakDczM6B+kJxT7t7jQuJ9gTwUmEMMWdEBRi2SQstf1ULInY/FbInBOFCSdnlQ
+	 tnDm6g0NBnBJ4TVyPj04KRIsz4hEor2Vz8Tr4XtIafagsN7pNcIdql2BWBl0PGExSs3MB
+	 42VKN2/JdJD5Q5Yyi7xp9mqgzzMEZ4D5lqQYharzFFE3ZQffw1SM23WLEAseVS3KqeA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=szeredi.hu;
+	spf=pass smtp.mailfrom=szeredi.hu;
+	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b="JspzT/IK";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E298D606A31D;
-	Mon,  7 Dec 2026 12:25:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 744E8606A321
+	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 12:41:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 744E8606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szeredi.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szeredi.hu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JqZy9pg2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 242CA1F00936;
-	Mon,  7 Dec 2026 12:25:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646335;
-	bh=GyUvWIr6/MaM8Y0NSNI3SiafT+1Q+IqpD+ye0JRgfPo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JqZy9pg2pC0JNCkK0J0otGu5NXoSSFFU/9Ny8/hB4QHF3prQrgyojuhypjZBZrRU3
-	 7Yxnn0UBk6oc84ah54I1lVq1IrfTNlhuZmdDE7Yf76XfIFI4cLq3mpOFX/Z53lhDwM
-	 6HOfgoDbf2XOcGrZysttG1famUw5pPV8Ik5Hq8ApPxpxFfeBPJNVs/B+rGYpM2HSrZ
-	 yVLHdsbWQ9+J4twRIzHaDHvUL93zESNeQzArxSSvKEuxN78ptvxWyobsoi15qKiAls
-	 IVCWnrjxaojDuy6v03qZSFyOXjXHIHIx4tBxSNEmqGa7R32RGuJBuVnPrAh9T/YIz6
-	 oZCGjhQsuwPlg==
-Date: Mon, 7 Dec 2026 13:25:30 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Miklos Szeredi <miklos@szeredi.hu>
-Cc: linux-fsdevel@vger.kernel.org, adrianvovk@gmail.com, 
-	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
-	Jeff Layton <jlayton@kernel.org>, Amir Goldstein <amir73il@gmail.com>, linux-doc@vger.kernel.org, 
-	fuse-devel@lists.linux.dev
-Subject: Re: [PATCH 0/3] fuse: allow to refuse mounts from user namespaces
-Message-ID: <20261207-nahaufnahme-dezent-lehrstellen-4bd38b141ad7@brauner>
-References: <20261207-work-fuse-userns_sysctl-v1-0-80c8613af5f9@kernel.org>
- <CAJfpegufBQJLKXgTMvU07jBxp8=KatmcYvF4uGWy-4kxTDOj6Q@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=JspzT/IK
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-921365696d9so23888796d6.1
+        for <linux-fsdevel@vger.kernel.org>; Mon, 07 Dec 2026 04:41:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796647288; cv=none;
+        d=google.com; s=arc-20260327;
+        b=a+IPHzs3/kktLcNPANvk0+hoC3NRSM9LWCk/CbOR74QAjL3IxLA4qfqqLW46wq2rGT
+         UWuvGmn5bMeHIL1N+A6LB056rK5hIvuGtGzoFlFNxCKObq9H5hXbiAwVLfj0eQvNyPgQ
+         iv1otx0Tr+pWtJ48kNPOmwyTgiekl+5igoLvP3dZ280/Vz6kIq5S35qTkm8T3PMOhfz9
+         ZR6MN9oU4NRXQy6yEhkkvAgEM6oMf3EZlDM13LnZkAt3lgCQFL3ZUNVv58b6lJSL7HV8
+         pnPz/wwg2C0qfSBIJ+pAkqV2GuKIYm6d60g9pUc/O2H8fMXJGsUlbklBNMPsGyQwwkxB
+         d9aQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Dppf6rhfhEPdWZbqD/Ev89W87ODKSPhv6iAtJUgIdqU=;
+        fh=toEyALI2G88nYjUwdh9ySMF+nqevRZxuTl2nYd0n0Do=;
+        b=sAUHstUbvF01eXfWLZ8FsLIM/4uPvhVrqiTP6osVfcmaHBeTmAd4pg7bYbCYOFEJP6
+         q6jjVSieEXyaAAY0UQYNgfGJfEhmhhhZ65KPRthdkfHkS6ffPm571eTsJaVTSYPXsZWO
+         hfuKCWcrNT11x+oW9YRbFa+XJIyGI/GSmZUhhyNK1HWVgDoz5OAcrMURZhPp0ju0ZwhY
+         RHFwswJhoztrpWcqVL6+5lhJOBBTI3tS+HUpB72MTgUKWyjWtc4M93H2+Yr0XE2FG9vD
+         +Aw56duDBAHhmOyM0FmtLKs/XOOCXZsBUIBLSeyW2RkhvygxFip30DBQECIDVNT/kTkr
+         qVng==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=szeredi.hu; s=google; t=1796647288; x=1797252088; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Dppf6rhfhEPdWZbqD/Ev89W87ODKSPhv6iAtJUgIdqU=;
+        b=JspzT/IKJbHzOyI0IJh2MA6yfwr93xM9zSNwRbVjVkLD6uNW1P3sVa7IJ+RAk6Hf0s
+         6xkWHLVU5h/cvfzpUwnfwspXxirckRoNjSWyEaZOKeTZl9MxAWMoEU+BsN7zIm4UmKio
+         6RKZqjol8fMQ3rt+dGFxI1myf/Q6FbXkIS3OQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796647288; x=1797252088;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Dppf6rhfhEPdWZbqD/Ev89W87ODKSPhv6iAtJUgIdqU=;
+        b=R9PSm1ddopLalVKBnltOeZIy9KNEnUh4CDva5hnLVl9lMJFj6cfJfdPTNVeqNSN/Xc
+         AVifkpjCBq4gLNR31A15Yr78valbEWeX53dclQOAJvE48FBMSNhriGMUZon/MrXZAoFW
+         HNjXdVmQyznILKeSKmjqXSdjlFVjK44opT5OvHziUufuOmLMC+cZxlfYPeUZ0lPYUivS
+         gvnRJRbdwH+c7bFyXypSO/UdwOBEDpjhpuxBB83vsRBGp5G7vYrRDHeY9RwZHbv0NaEO
+         jJrjp4TbMNsyWCFyuADRGYJ3+rFs5ORS3sX8bpWJdoSNeIiegvxkZqeEMwk27ykM5AFY
+         vl8A==
+X-Gm-Message-State: AB4q+uHbg1BPG7s9ucgnGemCc2FYOCmV1ohmC5bU99JW8b+dEidZ2rYW
+	/JTtaDFFaVE7IaqruDnGO5695gk822yOb6QX+MpTvnuuea5/MaD47u4UO2+NdJE4ow4I9LUmjBG
+	QxPxJhRY5A4twiuqSij8vKzuxED82O/HTlsg5R2bdLw==
+X-Gm-Gg: AZFdTZfqSjcZWk3OYncjHPIg1GY1SRCpY74dTIijfyozVWKSMa9ecYJe3Hw+f2DDTE5
+	+7b3QD4tpQUth+uj+7jx1zsqLmaW037w1pdv+paSj1BfXavKE8dV7/y3h/MfgGvTDMARRIFJoJ/
+	gnln1GObuFOUfcw/qua8gOOtZmbpMswNlPQxPD8Nr9YYyiEs9zK5t8mE8AQiM+OCxLxi2COB/Y0
+	4uXxazP/zSbGzJnglt72CirvJZVNJehr0XRso5EPW0L1ALcL0WFyYjBmjKUx7VGD9ptSE+Egd/5
+	3rOT2kroYbiyfe3bzMcxHX/GGhTJE4XCoeJ5LUICTNacW/WF5wn6v9rIbFUDBKyREdDEmKJP8h1
+	7QphMQeHcF95M5kUMCJlq0ZWUh74BX/Krk+QVrRQgro69YqWDT7tsKT2Hku+YWblCBjdy
+X-Received: by 2002:a05:6214:85d0:20b0:922:1670:2f2f with SMTP id
+ 6a1803df08f44-92216702facmr41926876d6.55.1796647288461; Mon, 07 Dec 2026
+ 04:41:28 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -59,44 +99,33 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAJfpegufBQJLKXgTMvU07jBxp8=KatmcYvF4uGWy-4kxTDOj6Q@mail.gmail.com>
+References: <20261207-work-fuse-userns_sysctl-v1-0-80c8613af5f9@kernel.org>
+ <CAJfpegufBQJLKXgTMvU07jBxp8=KatmcYvF4uGWy-4kxTDOj6Q@mail.gmail.com> <20261207-nahaufnahme-dezent-lehrstellen-4bd38b141ad7@brauner>
+In-Reply-To: <20261207-nahaufnahme-dezent-lehrstellen-4bd38b141ad7@brauner>
+From: Miklos Szeredi <miklos@szeredi.hu>
+Date: Mon, 7 Dec 2026 13:41:17 +0100
+X-Gm-Features: Aa3M54oVr8fstAvyfDwCT8bgupfMhAz0mQTt78N35iM9dW5pJOfoKtCZ6AOwPjw
+Message-ID: <CAJfpegtjqzujppWVbXUfGpCkYyuGO5_+EdD+-c7T54hO4G8rzw@mail.gmail.com>
+Subject: Re: [PATCH 0/3] fuse: allow to refuse mounts from user namespaces
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, adrianvovk@gmail.com, 
+	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
+	Jeff Layton <jlayton@kernel.org>, Amir Goldstein <amir73il@gmail.com>, linux-doc@vger.kernel.org, 
+	fuse-devel@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 07, 2026 at 12:02:05PM +0100, Miklos Szeredi wrote:
-> On Mon, 7 Dec 2026 at 11:17, Christian Brauner <brauner@kernel.org> wrote:
->
-> > 1: Mounting fuse from a non-initial user namespace is refused. The
-> >    admin can switch back to 0.
->
-> Can't this be done today by "chmod o-rw /dev/fuse"?
->
-> Then it's possible to selectively allow approved fuse fs marking them
-> sgid-fuse.
+On Mon, 7 Dec 2026 at 13:25, Christian Brauner <brauner@kernel.org> wrote:
 
-If the goal is no unprivileged fuse at all then yes, I think this would
-work. With /dev/fuse as 0660 root:fuse an unprivileged user can't mount
-fuse in a user namespace anymore and fusermount3 fails as well because
-it opens /dev/fuse with the caller's credentials. A setgid fuse server
-still works.
+> The thing is that I'm simply not clear how we can keep up with the flood
+> of FUSE based exploits against both the kernel and userspace. This isn't
+> at all theoretical. "hangfs" is basically an exploit primitive now
+> everywhere.
 
-/dev/fuse isn't a single node though. Container managers may well create
-their own. systemd-nspawn -U mknods /dev/fuse in the container's /dev
-and chowns it to the container's root user so the mode of the host's
-node doesn't matter at all. You can still restrict that with the device
-cgroup but then you're chasing every container manager that does this.
+Understood.  I just think this is
 
-> > 2: Same as 1 but locked. Every write that would change the value fails
-> >    until reboot.
->
-> Not quite convinced this needs a separate kernel mechanism.
+ a) too big a hammer, admins will set this, then realize legit uses break
 
-Fair but it doesn't protect against root since root can just mount fuse
-itself. I explicitly modeled this after
-kernel.unprivileged_bpf_disabled=1 so an admin can make the decision
-stick and irreversible.
+ b) achievable with existing tools, (LSM, if plain permissions are insufficient)
 
-The thing is that I'm simply not clear how we can keep up with the flood
-of FUSE based exploits against both the kernel and userspace. This isn't
-at all theoretical. "hangfs" is basically an exploit primitive now
-everywhere.
+Thanks,
+Miklos
