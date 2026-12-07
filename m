@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679235;
-	b=2ha3H9PHNt9izwFsAcZFmJEh3pqsNrxXT+XxQXm56jjwm3vX4DoMsipd0uWUXQFy0OrH
-	 6ZMSjM/MlnF4ypl70c2WS18lSj27EFSmic+g+O7IW50n/E86b66+19Di5Xrzs9CqbYQrw
-	 FgttCQDYDR2SiX0ezICvOnPq7fw6+OxmYORbevwjtDU+4/+NtAqeOWh7bhKRtjJgf7YiX
-	 atOfsYi29pdZgvgzTvfLI8ycV881177m6YG5w3xeMWSFMskVwK+yGKI61Hc7RWXuOc+8j
-	 fwRNZ6k+4lSlgJIw4u258Imm46rDs2QJVfCP2HWeKOIeCjMhMMIv2QKMBSptz+TGTJg==
+	t=1796679236;
+	b=AXmMi9Br1Y+I7CwQjuSE+cN6aG9akNN9q2DBCPRja3xtN/n6kj8jCus8dzbnQtfAi39j
+	 wZKaMEiE8fGc5yoYxl88KryLH+z3cerrz56BrLL1W00+HsYUZzpSh9eV/KM0xOHVk89ob
+	 wdVzsVgMgv6WCFkkflCReO99Xaw9PUtcYzCemXG7y2rRVucyuBn2Tzi7mD4GE3318v3+O
+	 0CL1suJq3dVnmvxG8ykgMaqMSFoZxl2PO8qNtK60o6dWjuQDJ+HkzqiwPytRQzSrNsxyY
+	 Ynfx4hEpzth8hf8TGogF9ZZPHaiwlzZR87YtKcriir4EKflq1JdAE2XCRAs6qsi+07Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679236;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=SQAbkXTSEL6e8HoCGMJU7XiRjL76lUCX4hZDxrv7Y3U=;
-	b=qgfTYxi0+Yi8xHjvm/QvhLs1sIj1CefMGtZl4zuNT9bH8+kZNqfzZNSy0ydGK2GTyIRp
-	 yjRPoRClEIt5cdzV+WBXjk80zzWV/VZ8jx8Fpwo00sYqp9TmZK0mHgjZldTEO7ACqkiR2
-	 re2yaTJPyeMcEFBfpBXTpppshlbMAPL7o7Xoqp+oZy3pvOHWkuwOYxSPoGwGZ+HZTj8ia
-	 oPa8NvMjAJPx9rWzUdz++U6/b+OZERmgRx5lZ7wiBMqilk+r8sFRuOAQTgm/dZd+6S9qX
-	 albG0izMH2rH670DO9udIzwPs3b04hXM0gVVbRXbczvVy97AuljzKZgapWfTkDkt4iw==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=NNeTDAGW4jxYr7j71SvOFdnz3gbbNKRE4Keejx0nK84=;
+	b=meCScy5itUJkeriKFRSTjXvUkDwNBjdFTcN0IVVh5KqZ+/0FJ98schFxEMnTwHc3p9C5
+	 558lTBAfGIT//9WeDx3AOoebE1gzsBu1jlhDxRhK/WIvHoPrJiZYAxvqH72mJST1RvEwd
+	 HklGn/VSRzjBbwhyyQEo3Slhx0OCd99hi/jICcNJ4eNVHZUdKiLqw5hFt3SzzrIkmrFGw
+	 5vLJDKeBfcRSMS+uAOc7zP5kj3c6KU6wILkqMNvn7pqjUODpxkDq3n99/mWXYSX8Edd0u
+	 WRtCQUiCFjxvaseBapla4YOJ787Qo04JsGIYytB3fccuLDAKNVeqm9zXx+eWGWMRa6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="w3up/lY9";
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=GIQYnskM;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85CFA606A31C
-	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 21:33:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85CFA606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43803606A330
+	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 21:33:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43803606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=w3up/lY9
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-15ea896ddc8so5061414c88.0
-        for <linux-fsdevel@vger.kernel.org>; Mon, 07 Dec 2026 13:33:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=GIQYnskM
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33fb4680717so4348606eec.1
+        for <linux-fsdevel@vger.kernel.org>; Mon, 07 Dec 2026 13:33:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=kernel.dk; s=google; t=1796679235; x=1797284035; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=SQAbkXTSEL6e8HoCGMJU7XiRjL76lUCX4hZDxrv7Y3U=;
-        b=w3up/lY9O6Sh5YPCdOD39mKqmulVIpeIL8VdyKoVX/xdG2ZZvMKs9m6A5kq5Mc4pTA
-         Eswuti5cAZ5q0VdZ9HBFVkx58PTKvwniHyOar8av3sZYppbdPwBQmPrVON7JxdbTD59Z
-         B2qUyalUUN3lVEtKRS6n9/j31fOPpDzSMb0P8SRH7TMKTw4SiucO4Fw7i217+qkqbOh8
-         GD/JeRwzPAfLrHBIbZOAObbFrHvgwOCAS/4+Lx0w2vEZThMO2i8FQvOIsiu4O/j48PgF
-         EscLNCuK289KZvQFhfMrxQww2TK9NcZbkQ4EuAmhZqIorKFKY8sQ2sRPtA8zLXP172AI
-         EoVw==
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NNeTDAGW4jxYr7j71SvOFdnz3gbbNKRE4Keejx0nK84=;
+        b=GIQYnskM1cCuGTvnRbLXQAIgqAGCO6IKUaRlmMDObsYIUajXXRbtzuVcQf7R4ZpaRw
+         F3qxQ/80d2Z9vtcFyYRj3eTb0AH3rqfBPFO/w4t+GaZdbkCxRDRoq9fNofU9T5HPFlOa
+         0iph4EtGd5Ynv/dOjKx6gz8hRwNkSv3Vqm67Jf0QjConVDOWykNxgbOsniN3lbF3cHgD
+         DqKrWB1BxRQbaBwKIOMeju4pgIS7Lw+SnhZMkWkKqdZ7dU5rmvpPn92bUhg0Q6knhxIE
+         NYUzu3mrUR5Is2Ol0DPcDiOPGqdmdOFmKU6RFA5Ae6rLy2sob8DpivvxE25YYMY4u2/A
+         1rsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796679235; x=1797284035;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=SQAbkXTSEL6e8HoCGMJU7XiRjL76lUCX4hZDxrv7Y3U=;
-        b=aIcd0aJFoEgZo+4uQp4VQSzrXrkhb6PZrfk7kjyGWUNLSMrUeEpY7SkVBanknhRaRf
-         ap+sckUieWLiAxu6LmTm9uqbozjaRE3jlOIVmWdHb+/4JQNuKUJbSX3Gnwv8eA5VtdHT
-         QSsdJwb4MBE+TDIr8STjdhZ0k/5l2CHS9xBmdhoQydH3y+Q7Pn2K4F/VoJSlCFdtAeS0
-         tz8oBT/5LEnfEBez/1X2S2RB08CxnE6COJ03bWSuwazjICJJDIs4le1yFtITKLwba9Cn
-         JXskLraYuqfLJo2qjwMZ30W+Fg5o1vkX9lrJNOgQmuQcLH7b1Bn6s5nNQ1Z9AiemUdel
-         ea6Q==
-X-Forwarded-Encrypted: i=1; AL+hErEpbNsrHfOzYPYJwUM7f+XA+HT3TBC38CCs1iCIAY8iGAfrD1WRh7Qo7FoDEOmpHNnkSR7DykP+dPFbuZ5t@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0+ESysWh9lI3zoyIuiADQhAfCjbfGs/answD3ErUA8uG5jvne
-	T2iKHT7CRRUEaoOzSYY+5Vqr2S4fq1KczFCz49f2/fkPeOcv+aSSTRe2ETTLijC84ss=
-X-Gm-Gg: AZFdTZdXMDqOO31If+wXowPwL1GW06AgiFPIY2WAQVk7Hp7jgXf1TfLVgx1SSpaCQMN
-	oa0J52bcFEx9/1yazWX9N8LImM5PUnRKAfVPDgUw1cDFOYX0exQlVOjhZvhN2s4uY2KfWjbNWxM
-	pZDsyfQD5mctK8hMpG/oDNR3LMFLJuhH49vW6rFijfMsB7JoLfSlmVA2QzFI1y5tHcjfVWME71Z
-	WxNGQPtsVM0zX42G3vAbMIRUEhZTbxqYYq9l/DIxnUm6YvHin2XvVlVtKFG3PX34EG8VLf0GTh4
-	DLZH+BYoGdXGds/4oFNHl9YpOHbC+6HMPaRu0SdrAbC8nkLzf8E6MFRbo0tvoX+Z9Azp6T/a4fO
-	S/+w61ciKydNKmqRKZyPqhROsi3lJeG4sPs7+W05QCcSJX57t3/Vr155jF6Vh/Qg4kqDbZ71r5B
-	yi8A3o1pXrQ+t9Qz/OEEO2OJ/jtwtfxzmAmenxqrnsEDDxPSlc7d1eanmcJ4ix8kr4U+8vP+w3Y
-	TvPAcSBKKsQ4xRmPUtB1Soa5dHhi6iHXFbmrJ8MIz+L1trA0NuJZzUXJ99/J2tppCdtwufZJ8SX
-	ioNapicX6lhyxQtp2+sQ7lJKIl8lDJlxMDeBR8R+OIHJIPM68zBPY3jhNCBN5eWYuv8IYR/9mAn
-	L/bZDkzaGM5vfKl3kd86hm7cCx8LWodvsYiw30lcvf/lcqHbR
-X-Received: by 2002:a05:693c:830d:b0:386:c4bd:7ff0 with SMTP id 5a478bee46e88-3875212957fmr12179819eec.13.1796679234568;
-        Mon, 07 Dec 2026 13:33:54 -0800 (PST)
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NNeTDAGW4jxYr7j71SvOFdnz3gbbNKRE4Keejx0nK84=;
+        b=BnsQh1+ZhRc9fwKGf0qvsv+UwnFCRGkCxCiA9HiitIxio1h/qo610PSiH9wtoft5pO
+         0tiHWwcZiXqUlEikofSyutvJoC+qPc+E0OnVT7WbLFBWu2PoVxS7P64owvaU5ZAejeLl
+         0emHKwwUtNWecPsGKIWjNpzCjDfz874DbbjdFCBa55jqHKQjs0NAuSKzo0269qariXTe
+         TifX3UEqzv57fdjI5YZ0lU+5fsXP+7PX6u2U13Vs3GY/qsYd8BMFwhEIBai/NN8vB6VI
+         LazaNGpiVjjhaXAAbA8vsFPeZCKTXY8G699iZCCnCgzn4D8/+t0ipOOnH4mFx8p5y+NY
+         beHg==
+X-Forwarded-Encrypted: i=1; AL+hErHG/fbctWTeUTvZUXrd4N/EgGqc87ecoFbz8jvBmNOhvwhr24FxRqLrwHItnc//81rxQGMUP+qFCXqmckna@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+HWZ/3wsQ2L+/TLzRpcMRmr8AbkC24gTEIlV3h6ol+j4Wu4el
+	s4gMuuxNckP0ybL+FlqcoHXaKogavoE6A51wbKCGDOHWCYoxlLIgO3L2FI2EslLzJA4=
+X-Gm-Gg: AZFdTZcHOljnF+jMPggeA+kAbGfuLQoWIdlP7aSLhgby/ZX88ojRgOlRc/Z+WYKuufW
+	4bOwag+dzz7epqd2g1rPm2sbrYllZedUOJv9RG0NghIzn/xCHwFeSJmG3nV1DLW7Ywkc/XFnGoO
+	4Az+A15NvT4QVrL5sh8ynTKp445TIFxjFAw9qI7Gbkvm5evZncRdJAs3GPQc6uz3xjW+U56UB4v
+	5xySIcEJ24ycMQzKx8uxO+dhsYxQ4/HoRyf0XWPt17QFc6m/u3jsMtajQohx6wXDefAR9jmDCZv
+	KlcF0hs2hlAgj04bkR9vf/Jy+G4HzfmQbJ6pwaSlDZ/LBQ41jFMDIB1VfZhfyV/ugFavnAJW7X/
+	tDLoAADNHdY4LGa4RWGo8xl4heZFiHu/xRYjhTQnZDAChlutrfJdwKi1XV7nGuhlkXZFOvcJRoM
+	BmFw5xhTvtafPOmy3cTZtb0Y5n9DDt046PEcIKo3N/KpHIBmrDx5UP/ANKzYdhzw1Soxg4BXycp
+	zYAa0UuUYPgqktrkLnAXVeQ0jrQ+YF0Eq7Vo6oU66ArJlOwOKeALph98PaskqFonIZNiflnS28O
+	lQea06M2Vfe2k0rbLRukUmDYCJusTD5rKG4Ms/IZ4+HbDlx1xO1zbclXe3Orxhzd2LsOEShUOk8
+	OcuYBaocE7cE14PQoqGaDJB/ZKzlf6qL3iNgA0sVrRJu8OQKx
+X-Received: by 2002:a05:693c:864e:10b0:386:ebc5:4747 with SMTP id 5a478bee46e88-387520dbf49mr13870372eec.11.1796679235402;
+        Mon, 07 Dec 2026 13:33:55 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752211137sm47469710eec.23.2026.12.07.13.33.53
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752211137sm47469710eec.23.2026.12.07.13.33.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 07 Dec 2026 13:33:54 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 0/2] inotify, fanotify: convert to iter based read/write
-Date: Mon, 07 Dec 2026 14:33:53 -0700
-Message-Id: <20261207-nowait-fsnotify-v1-0-9dfc0957f143@kernel.dk>
+Date: Mon, 07 Dec 2026 14:33:54 -0700
+Subject: [PATCH 1/2] inotify: convert read to read_iter
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -94,40 +94,180 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6DIBBA0auYWUvCECNJr9K4QDrY6QIMQ6uN8
- e6iLt/i/w2EMpPAo9kg04+FU6zAtgH/dnEixa9qMNr0aLRVMS2OiwoSU+HwV4i2dxqdDraDWs2
- ZAq/X8Tnclu/4IV/ODez7AcfXrytzAAAA
-X-Change-ID: 20261207-nowait-fsnotify-1176a01a0f74
+Message-Id: <20261207-nowait-fsnotify-v1-1-9dfc0957f143@kernel.dk>
+References: <20261207-nowait-fsnotify-v1-0-9dfc0957f143@kernel.dk>
+In-Reply-To: <20261207-nowait-fsnotify-v1-0-9dfc0957f143@kernel.dk>
 To: Jan Kara <jack@suse.cz>, Amir Goldstein <amir73il@gmail.com>, 
  Matt Bobrowski <matt@bobrowski.net>, Christian Brauner <brauner@kernel.org>
 Cc: Jens Axboe <axboe@kernel.dk>, linux-fsdevel@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Hi,
+inotify reads go through ->read, which can't be told about IOCB_NOWAIT,
+so io_uring has to hand every read of a blocking inotify fd to io-wq.
+Convert it to read_iter, treat IOCB_NOWAIT like O_NONBLOCK, and create
+the file with FMODE_NOWAIT.
 
-inotify and fanotify use ->read and ->write, which can't be told about
-IOCB_NOWAIT, so io_uring has to hand IO on a blocking fd to io-wq.
-Convert inotify to ->read_iter and fanotify to ->read_iter and
-->write_iter, treat IOCB_NOWAIT like O_NONBLOCK when waiting for
-events, and set FMODE_NOWAIT on the files.
-
-Reading a fanotify event can still open the file for the event fd,
-which may sleep, as it does with O_NONBLOCK today.
-
+Cc: Jan Kara <jack@suse.cz>
+Cc: Amir Goldstein <amir73il@gmail.com>
+Cc: linux-fsdevel@vger.kernel.org
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
-Jens Axboe (2):
-      inotify: convert read to read_iter
-      fanotify: convert read and write to iter based ops
+ fs/notify/inotify/inotify_user.c | 49 ++++++++++++++++++++--------------------
+ 1 file changed, 24 insertions(+), 25 deletions(-)
 
- fs/notify/fanotify/fanotify_user.c | 141 ++++++++++++++++---------------------
- fs/notify/inotify/inotify_user.c   |  49 +++++++------
- 2 files changed, 83 insertions(+), 107 deletions(-)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261207-nowait-fsnotify-1176a01a0f74
+diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
+index 5f19c24ec187..a0ebb3ec15e1 100644
+--- a/fs/notify/inotify/inotify_user.c
++++ b/fs/notify/inotify/inotify_user.c
+@@ -28,6 +28,7 @@
+ #include <linux/anon_inodes.h>
+ #include <linux/uaccess.h>
+ #include <linux/poll.h>
++#include <linux/uio.h>
+ #include <linux/wait.h>
+ #include <linux/memcontrol.h>
+ #include <linux/security.h>
+@@ -198,7 +199,7 @@ static struct fsnotify_event *get_one_event(struct fsnotify_group *group,
+  */
+ static ssize_t copy_event_to_user(struct fsnotify_group *group,
+ 				  struct fsnotify_event *fsn_event,
+-				  char __user *buf)
++				  struct iov_iter *to)
+ {
+ 	struct inotify_event inotify_event;
+ 	struct inotify_event_info *event;
+@@ -221,11 +222,9 @@ static ssize_t copy_event_to_user(struct fsnotify_group *group,
+ 	inotify_event.cookie = event->sync_cookie;
+ 
+ 	/* send the main event */
+-	if (copy_to_user(buf, &inotify_event, event_size))
++	if (copy_to_iter(&inotify_event, event_size, to) != event_size)
+ 		return -EFAULT;
+ 
+-	buf += event_size;
+-
+ 	/*
+ 	 * fsnotify only stores the pathname, so here we have to send the pathname
+ 	 * and then pad that pathname out to a multiple of sizeof(inotify_event)
+@@ -233,12 +232,12 @@ static ssize_t copy_event_to_user(struct fsnotify_group *group,
+ 	 */
+ 	if (pad_name_len) {
+ 		/* copy the path name */
+-		if (copy_to_user(buf, event->name, name_len))
++		if (copy_to_iter(event->name, name_len, to) != name_len)
+ 			return -EFAULT;
+-		buf += name_len;
+ 
+ 		/* fill userspace with 0's */
+-		if (clear_user(buf, pad_name_len - name_len))
++		if (iov_iter_zero(pad_name_len - name_len, to) !=
++		    pad_name_len - name_len)
+ 			return -EFAULT;
+ 		event_size += pad_name_len;
+ 	}
+@@ -246,22 +245,21 @@ static ssize_t copy_event_to_user(struct fsnotify_group *group,
+ 	return event_size;
+ }
+ 
+-static ssize_t inotify_read(struct file *file, char __user *buf,
+-			    size_t count, loff_t *pos)
++static ssize_t inotify_read(struct kiocb *iocb, struct iov_iter *to)
+ {
++	struct file *file = iocb->ki_filp;
+ 	struct fsnotify_group *group;
+ 	struct fsnotify_event *kevent;
+-	char __user *start;
++	size_t done = 0;
+ 	int ret;
+ 	DEFINE_WAIT_FUNC(wait, woken_wake_function);
+ 
+-	start = buf;
+ 	group = file->private_data;
+ 
+ 	add_wait_queue(&group->notification_waitq, &wait);
+ 	while (1) {
+ 		spin_lock(&group->notification_lock);
+-		kevent = get_one_event(group, count);
++		kevent = get_one_event(group, iov_iter_count(to));
+ 		spin_unlock(&group->notification_lock);
+ 
+ 		pr_debug("%s: group=%p kevent=%p\n", __func__, group, kevent);
+@@ -270,31 +268,30 @@ static ssize_t inotify_read(struct file *file, char __user *buf,
+ 			ret = PTR_ERR(kevent);
+ 			if (IS_ERR(kevent))
+ 				break;
+-			ret = copy_event_to_user(group, kevent, buf);
++			ret = copy_event_to_user(group, kevent, to);
+ 			fsnotify_destroy_event(group, kevent);
+ 			if (ret < 0)
+ 				break;
+-			buf += ret;
+-			count -= ret;
++			done += ret;
+ 			continue;
+ 		}
+ 
+ 		ret = -EAGAIN;
+-		if (file->f_flags & O_NONBLOCK)
++		if (file->f_flags & O_NONBLOCK || iocb->ki_flags & IOCB_NOWAIT)
+ 			break;
+ 		ret = -ERESTARTSYS;
+ 		if (signal_pending(current))
+ 			break;
+ 
+-		if (start != buf)
++		if (done)
+ 			break;
+ 
+ 		wait_woken(&wait, TASK_INTERRUPTIBLE, MAX_SCHEDULE_TIMEOUT);
+ 	}
+ 	remove_wait_queue(&group->notification_waitq, &wait);
+ 
+-	if (start != buf && ret != -EFAULT)
+-		ret = buf - start;
++	if (done && ret != -EFAULT)
++		ret = done;
+ 	return ret;
+ }
+ 
+@@ -357,7 +354,7 @@ static long inotify_ioctl(struct file *file, unsigned int cmd,
+ static const struct file_operations inotify_fops = {
+ 	.show_fdinfo	= inotify_show_fdinfo,
+ 	.poll		= inotify_poll,
+-	.read		= inotify_read,
++	.read_iter	= inotify_read,
+ 	.fasync		= fsnotify_fasync,
+ 	.release	= inotify_release,
+ 	.unlocked_ioctl	= inotify_ioctl,
+@@ -682,7 +679,6 @@ static struct fsnotify_group *inotify_new_group(unsigned int max_events)
+ static int do_inotify_init(int flags)
+ {
+ 	struct fsnotify_group *group;
+-	int ret;
+ 
+ 	/* Check the IN_* constants for consistency.  */
+ 	BUILD_BUG_ON(IN_CLOEXEC != O_CLOEXEC);
+@@ -696,12 +692,15 @@ static int do_inotify_init(int flags)
+ 	if (IS_ERR(group))
+ 		return PTR_ERR(group);
+ 
+-	ret = anon_inode_getfd("inotify", &inotify_fops, group,
+-				  O_RDONLY | flags);
+-	if (ret < 0)
++	FD_PREPARE(fdf, O_RDONLY | flags,
++		   anon_inode_getfile_fmode("inotify", &inotify_fops, group,
++					    O_RDONLY | flags, FMODE_NOWAIT));
++	if (fdf->fd < 0) {
+ 		fsnotify_destroy_group(group);
++		return fdf->fd;
++	}
+ 
+-	return ret;
++	return fd_publish(fdf);
+ }
+ 
+ SYSCALL_DEFINE1(inotify_init1, int, flags)
 
-Best regards,
---  
-Jens Axboe
+-- 
+2.55.0
 
