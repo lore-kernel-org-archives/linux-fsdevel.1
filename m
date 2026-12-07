@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638653;
-	b=tqtVlYeLr5z1GLmbpaNVWvj+RN8D/0tlsarf10hqfYeCBJBlyZXu35eOdcg8ZGerCA+h
-	 wh33vaP85S7dF54IoaxywVaJNxMCa+CT5XbhKQj5he4iuCTLV0b3nPm3FQC5jmukgsLkW
-	 iF3DXWwFfLo9kOhtJa75ygHFZt0661J9jMYQKK6QR2jMvm8MHCgCuhHdcjfrsv8jAG0S/
-	 e4AaE10G9zpVsyJl0jmOq+gyY9PKhHpK0hTD3cOYRWh8AvRDuhuz05ju3WaJbyHR6pAXp
-	 QSNjRCOB3rXtYS2ucUZtLpF9z44w5udf/BGv4kVTPvIsEVUEn2DsnacXNGu3Ezu+Tow==
+	t=1796638656;
+	b=aGzXPa7ShMOJ4VCdwaQriik+d7xJDEWBYwUE6Rjb+kqRbChPGMBM3Nra+rSzJtHZokos
+	 J342QhjdT5Z7CjdSfbclC+xKTpmVkEBvzgzqca2hhU/XNWZqNX/xMp2kPaKL53D9dLxyQ
+	 0P8le3pZMyTyTnqZivu1tLhDi80tdL//e/2Mzzzt5Iz+gPO6vcHzL1L1ejOZrcnPNFBPA
+	 lK2OBlPLQcbApWY1Xs2ReFPgYs/eiUpDi3AQaSuhUzq8wrSaQDlx3K2zremeM3FPKE2GL
+	 i/KfUqDH5SOiKqZ9DqSMBjvHZifgKCERC7JV9YxHzKmFz2+yAhEqlOBXkDXXtIAXSVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638656;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=odekkep4XcYFTsT5D1GjUeW2zb1yPxejLE8jfDHH9RM=;
-	b=5FPSSxCkPD0HYlrq/I+zNNNvtPc8FKyrIC/ZESghFwEERoVR6rVF+DLrvjHKKk6BAntC
-	 sIOHhZnNL7eB/r1zRP2VotxpibxNa4WvXLT4tcK6OxWP0Cw4u2S8YYOV7uR+difmZ1fVY
-	 OXjcGqvtcXyzP5gkES2pM3FfMClqQDqRqKdJHanW/WamoMjlvhT6Q2TbHaOI6ESCCiPQD
-	 Fcxt1OC8Z+IABwB/UnRK+vEKQgABfAW6cfLt56FmOzaklsli/GVe8ZQjf6wz2A+n5nFub
-	 thFnQbA3J5YE9CJHFwQcwI25JBlfnBCpe0rzSqug/+KjFFBfkAv4GA9bfk/7yvoje1A==
+	bh=DxKvXqJt73LBAPCyPZiSDSoYuQ070vCqrLA0IgTsIzY=;
+	b=Xg/Kpfw35bH6xVEnBBi+SjNQbWkSEd97TMQIBMHrSaXRilzIeK8k5prQ/X295urek2H0
+	 diYkfaUhXwkHlWY6l/E9rPqdVYWuhqjXQ6Tp4GuxGeY90uMNbYQLN8gfPpM3VZLECYOiH
+	 YOXZxESLd2TssXQZpqVGFa9mBCAYWizvPsrRTSF3mv6AWzYelv5NLjSkf6qBsFxrAWFUn
+	 5NIbRo2UdGoV3sqLJ6uKeerPRprZ3nutEG4yPyOAMNnHlqnzB1Wq1+uE7+yRTamDByxzD
+	 zC/1iH4VqRGGnEuJmSy3XfbPaesVMB+NqFbPduhPjT7gw7KGTa+HOESBTz0QDiUkqqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXIFA0AD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eE55OqY1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD69A606A31D;
-	Mon,  7 Dec 2026 10:17:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33C9D606A31D;
+	Mon,  7 Dec 2026 10:17:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXIFA0AD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5430A1F00A07;
-	Mon,  7 Dec 2026 10:17:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eE55OqY1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA70F1F0093B;
+	Mon,  7 Dec 2026 10:17:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796638653;
-	bh=odekkep4XcYFTsT5D1GjUeW2zb1yPxejLE8jfDHH9RM=;
+	s=k20260515; t=1796638655;
+	bh=DxKvXqJt73LBAPCyPZiSDSoYuQ070vCqrLA0IgTsIzY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=iXIFA0ADsnyHhIzNPyII9XVyJXvPO3CyCt4CEXnHgb6YP6yoUnIVVjvz5jh38NzRL
-	 82V+XBbncBX7B/CbM4QIhGd92E1X7sAWedEwhpSrCxebvvbA7gGcrx0ORsKsZmCyME
-	 ID4PhqjQzuUlv1fktrM8Sdmosb1MHnw4KawUFc5QN/wV4b116zGVTzZRILmtqMsTZB
-	 kbGAVYPIEqdn2nW/uS+VK8hGe7knn34DOV4hWor/MFlNWCnJm6U9hAJgQjB/8yFGVw
-	 9eF62W1JK5DvPPQxR3YnG8rhP+PHAbqbsHcWMlF5FrqMyH6ZF9U+ZZN3gotRdMk2v5
-	 IdIAVxHOiCFHQ==
+	b=eE55OqY1SAyDWqfi8mYC1PVO9yN2GD6DKNsmfvAO6eTsldjlhOq6LEQLJP2/ZXRnx
+	 p887RkoWXIX1Nu3o/MK0uzxJ+FMnoiUQBOGvg5gCq9EkJkZHApCOnQcpHbtdhZ1Y1Q
+	 GAPX1tDDnJvRiuQs/eYksjFVir34jcRzY/rBfTbndiV6A/4JPLU0XI7FC3NRO5kPzv
+	 uQtbyggTylqy9B65yOd3yMq/pfhQ/MZ86hCZfaU+EeP+RqKJowmE7S4SJrerOX2IpL
+	 DPtzXyDhFG+dieKn91Z4Sp0R+yiZxud/a6WdokzCI5rzan432lU6TlkJ+8cnZQ+CMK
+	 LjaG80lvAlMLQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 07 Dec 2026 11:17:02 +0100
-Subject: [PATCH 1/3] fuse: allow to refuse mounts from user namespaces
+Date: Mon, 07 Dec 2026 11:17:03 +0100
+Subject: [PATCH 2/3] fuse: allow to set fs.fuse.userns_mounts_disabled at
+ boot
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-work-fuse-userns_sysctl-v1-1-80c8613af5f9@kernel.org>
+Message-Id: <20261207-work-fuse-userns_sysctl-v1-2-80c8613af5f9@kernel.org>
 References: <20261207-work-fuse-userns_sysctl-v1-0-80c8613af5f9@kernel.org>
 In-Reply-To: <20261207-work-fuse-userns_sysctl-v1-0-80c8613af5f9@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -64,279 +65,128 @@ Cc: adrianvovk@gmail.com, Chris Mason <mason@kernel.org>,
  linux-doc@vger.kernel.org, fuse-devel@lists.linux.dev, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10532; i=brauner@kernel.org;
- h=from:subject:message-id; bh=5wHbpkW43wVBDWHKsHNoKJqsOcuBxC5mxn/oB9xFk+A=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFoexSvxYGTj6ZhdlttD8XJvyps7POcRW+GV7o
- 8ryupcj9eyJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxaHsQAKCRCOsFbVPuyx
- LdTGD/9kS3DmIrVaWbnxCri9MzwxpMO3AcF30I5p2Psh1uIuvEKtc7/CTX8BYfzkhgtDJTsv17D
- mo4vjgNToiSemjN/y/PJE7EecP+Bzp2QizugjXlpTUYLTMJ06QU+m6bEBDD3kdizle7rost6uS3
- d2PBhqXVZWGoiJG9ebAJueZTa7DY6H32cvhA7aSot5VauVwJDmidT7oJ9AAvHCTqXE6C4KAINBm
- y4f5sD0N1sON2aiwjFIUu27Ax5oNFEkqqQZVgg0eW4hpIUhMH3nOA54TeeeX/sc1XFylpwY65Wz
- B9+tsq09HdeDZZwDCuhb7kTg3gt21KSk/w27y9Xeehqga/JUe3SWijPZUa36edl0bFQPttWL9fq
- 0qQSjEgd/RUCgDeIOWzzSZGUtO9Oc++vSx1d9iEhLBrhhdl1hldvLiRFc1spPZWPvLEc6NRiHa9
- aBHJH8ZpghpyK1tPlD1I3BqRbMio9frfDeHur26WtUGOB+P1LGZNj5Wv7DKsE7MfZjbBgXES+uC
- N8KSzvy8Mi7n1eY+DogJGNzybC1eUfpWL5r1qCFDTUct5Fw99QOHudETlU2Ok9GJro6vzFnT0Dt
- DhNU/CZ5DHnW9kjfhnSngA8enQ4U7IEaQdLaUXL3+lfmzDSRHWXAcxd7HjYNO36NuQmHqPWem8j
- NjKEzOJ9qcAjSxQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4629; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=lHzWSu7q+lsuS/R0kcHE74yE4ErCQnhrT1IOARhADwQ=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFoeznwpw/9cYY9In1PhpiCqX5+UPR27+9KdI7
+ ApLmkb+l3yJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxaHswAKCRCOsFbVPuyx
+ LWKoD/90kWg9oKdT+US3ViNlEBRluII3t2BPpn4cUXQzIbxbqVOECpxo8tIoojMX/CmVbw+vm4D
+ 99Z7OWX0XDqkpTKQ2itdWAYjY5ZEctcN05QFj0AaN5hKeUTV+ftay1jWYNBV381h7jm2V1k0bIQ
+ eycFhCPmENic6d95dY2+NU7fl2gD2Fm8xHdmJY6Pk+y9kh/0dSJkGMIuflwM958VTA8wRV/BM2p
+ ifJ0gBQoybmMar6OEXvu4sc1DvgCBdggpiaGbo2StJatahb+2zcwSJDFAUaZAeqbZLfbNkrNDB+
+ 2khlRX3HZ2sSsvumRLoQ4FOuP0ykDY9qAuVDa2YDDK+GZlY37r36BW9oFlvmJLKl+1KwxPvTPws
+ Sj6kw3N3LqrKi+JvzKAYwhzThPWRgrJappQNY5cM0WhirDjO7hZ/Vh8apMWAe8lxefM06k76ls/
+ wWdhz//xHCUV7YHNYULrjeFURUHuybvVMKdBBRZUk4ObolMaQnzV0wWUCmvpQQFjDukDF8g0m0P
+ TdVVsegEdb2Mh2XpusOM+14MPsmZSzwYItbc2iwQnpYDTR47fwUCsz8HyhLhN47DV2lqXeqkNxQ
+ B+bD0ZCp70HilyAVySU1jtrkJ/GZLWCcMTtOwWxOavKeL86z5Rci74C3rTjvFassLRFKoPjh3qd
+ lI3GkRusfPTmJNA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Since commit 4ad769f3c346 ("fuse: Allow fully unprivileged mounts") fuse
-can be mounted by anyone who is able to create a user and mount
-namespace. So any user can run a fuse server and any user can make a
-task that touches one of the server's files wait for as long as the
-server likes. The server simply never answers.
+The sysctl only exists once fuse is initialized. If fuse is built as a
+module that's when it is loaded and any user can make the kernel load
+it by trying to mount fuse. So setting the sysctl through sysctl.d
+leaves a window during boot where mounts from user namespaces are still
+allowed unless fuse is loaded early enough.
 
-That's not news. It's the reason fs.fuse.max_request_timeout exists.
-But that timeout applies to every fuse server on the system, including
-the ones that are slow for good reasons, and it defaults to 0.
+Add CONFIG_FUSE_USERNS_MOUNTS_DEFAULT_OFF which makes 1 the default,
+similar to what CONFIG_BPF_UNPRIV_DEFAULT_OFF does for
+kernel.unprivileged_bpf_disabled.
 
-It is also the same primitive userfaultfd hands out: stop the kernel at
-a point of the caller's choosing for as long as the caller wants. For
-userfaultfd we grew vm.unprivileged_userfaultfd and later a user-mode
-only setting exactly because of that (cf. commit cefdca0a86be
-("userfaultfd/sysctl: add vm.unprivileged_userfaultfd") and commit
-37cd0575b851 ("userfaultfd: add UFFD_USER_MODE_ONLY")). The latter
-already calls fuse "similar to userfaultfd in this respect". With
-userfaultfd locked down, fuse in a user namespace is what's left (cf.
-[1]). And we keep fixing locks that are held across user copies one at
-a time because of it. Both commit a3fdd924d88c ("net/smc: fix
-sleep-inside-lock in __smc_setsockopt() causing local DoS") and commit
-43c973a0887d ("can: raw, isotp: copy socket options outside of
-lock_sock()") name fuse-backed memory. There's no knob for fuse.
+And add a userns_mounts_disabled module parameter that sets the initial
+value, e.g., fuse.userns_mounts_disabled=2 on the kernel command line.
+That also works for a modular fuse loaded through modprobe and it's the
+way to get the locked state before anything had a chance to mount.
 
-It also doesn't stay contained to the user that mounted it. Files on
-such a mount can be sent to other processes, system services included,
-over SCM_RIGHTS. Closing such a file calls into the fuse server and the
-receiver waits until the server replies. So a service gets stuck the
-moment it tries to get rid of a file it never asked for. systemd's
-security tracker is currently getting
-flooded with reports involving fuse file descriptors and systemd is
-asking for ways to stop them from being sent in the first place
-(cf. [2]).
-
-So add fs.fuse.userns_mounts_disabled. It has three states:
-
-0: Mounting fuse from a non-initial user namespace is allowed. That's
-   the current behavior and it stays the default.
-
-1: Mounting fuse from a non-initial user namespace is refused. The
-   admin can switch back to 0.
-
-2: Same as 1 but the setting is locked. Every write that would change
-   it fails with EPERM until reboot. That's the same idea as
-   kernel.modules_disabled or kernel.yama.ptrace_scope=3 and it's meant
-   for admins who want to make sure it can't be turned back on later.
-
-Root in the initial user namespace is unaffected and so is
-fusermount3. It mounts from the initial user namespace. Existing mounts
-and connections are left alone. Only new mounts are refused and they
-fail with EPERM. virtiofs and fuseblk can't be mounted from a user
-namespace to begin with. FUSE_DEV_IOC_CLONE and fuse submounts only
-ever act on an existing connection.
-
-cuse is covered by the same switch. Opening /dev/cuse starts a server
-for a character device just like a fuse mount starts one for a
-filesystem. So with 1 or 2 opening /dev/cuse from a non-initial user
-namespace fails with EPERM as well. /dev/cuse is usually only
-accessible by root so this only matters when a container manager hands
-it to a container.
-
-Writing the sysctl requires CAP_SYS_ADMIN in the initial user
-namespace. Writes are serialized so a concurrent write can't undo the
-lock.
-
-[1]: https://googleprojectzero.blogspot.com/2021/10/how-simple-linux-kernel-memory.html
-[2]: https://lore.kernel.org/r/CAMw=ZnSRLFGrvOQ+sgfebvq9cAg0qAc88P3_RyUJase6Ktqjhw@mail.gmail.com
+The module parameter is read-only in /sys/module/fuse/parameters/. The
+sysctl stays the only way to change the value at runtime so there's a
+single place that enforces the lock. Invalid values are refused. For a
+modular fuse that fails the module load, a built-in fuse keeps the
+default.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- Documentation/admin-guide/sysctl/fs.rst | 19 +++++++++++++++
- fs/fuse/cuse.c                          |  6 ++++-
- fs/fuse/fuse_i.h                        | 12 ++++++++++
- fs/fuse/inode.c                         | 17 +++++++++++++-
- fs/fuse/sysctl.c                        | 41 +++++++++++++++++++++++++++++++++
- 5 files changed, 93 insertions(+), 2 deletions(-)
+ Documentation/admin-guide/sysctl/fs.rst |  6 ++++++
+ fs/fuse/Kconfig                         | 17 +++++++++++++++++
+ fs/fuse/inode.c                         | 24 +++++++++++++++++++++++-
+ 3 files changed, 46 insertions(+), 1 deletion(-)
 
 diff --git a/Documentation/admin-guide/sysctl/fs.rst b/Documentation/admin-guide/sysctl/fs.rst
-index 9b7f65c3efd8..014191aa5ad6 100644
+index 014191aa5ad6..e971742db02c 100644
 --- a/Documentation/admin-guide/sysctl/fs.rst
 +++ b/Documentation/admin-guide/sysctl/fs.rst
-@@ -372,3 +372,22 @@ the set timeout elapses, then the connection to the fuse server will be aborted.
- Please note that the timeouts are not 100% precise (eg you may set 60 seconds but
- the timeout may kick in after 70 seconds). The upper margin of error for the
- timeout is roughly FUSE_TIMEOUT_TIMER_FREQ seconds.
+@@ -391,3 +391,9 @@ namespace.
+ 2 fuse mounts from non-initial user namespaces are refused and every
+   write that changes the value fails until reboot
+ = ===================================================================
 +
-+``/proc/sys/fs/fuse/userns_mounts_disabled`` controls whether fuse can be
-+mounted from a non-initial user namespace. That is how users without
-+``CAP_SYS_ADMIN`` in the initial user namespace mount fuse without
-+``fusermount3``: they create a user and mount namespace first. The same
-+setting decides whether a cuse server can be started by opening
-+``/dev/cuse`` from a non-initial user namespace. Mounts made from the
-+initial user namespace are not affected, including the ones made by
-+``fusermount3``. Existing mounts and connections are not affected either.
-+Only new mounts and new cuse servers are refused, and they fail with
-+``EPERM``. Writing to it requires ``CAP_SYS_ADMIN`` in the initial user
-+namespace.
-+
-+= ===================================================================
-+0 fuse mounts from non-initial user namespaces are allowed (default)
-+1 fuse mounts from non-initial user namespaces are refused
-+2 fuse mounts from non-initial user namespaces are refused and every
-+  write that changes the value fails until reboot
-+= ===================================================================
-diff --git a/fs/fuse/cuse.c b/fs/fuse/cuse.c
-index 2538db153991..feb946d05f60 100644
---- a/fs/fuse/cuse.c
-+++ b/fs/fuse/cuse.c
-@@ -506,9 +506,13 @@ static int cuse_channel_open(struct inode *inode, struct file *file)
- {
- 	struct fuse_dev *fud;
- 	struct cuse_conn *cc;
--	struct fuse_chan *fch __free(fuse_chan_free) = fuse_dev_chan_new();
-+	struct fuse_chan *fch __free(fuse_chan_free) = NULL;
- 	int rc;
++The default is 1 instead of 0 if the kernel was built with
++``CONFIG_FUSE_USERNS_MOUNTS_DEFAULT_OFF``. The ``fuse.userns_mounts_disabled=``
++module parameter (on the kernel command line if fuse is built in) sets the
++initial value, for example to 2, before the first mount can happen. It is
++read-only in ``/sys/module/fuse/parameters/``.
+diff --git a/fs/fuse/Kconfig b/fs/fuse/Kconfig
+index 3d1e52896b87..b7314d937de9 100644
+--- a/fs/fuse/Kconfig
++++ b/fs/fuse/Kconfig
+@@ -19,6 +19,23 @@ config FUSE_FS
+ 	  If you want to develop a userspace FS, or if you want to use
+ 	  a filesystem based on FUSE, answer Y or M.
  
-+	if (fuse_userns_refused(file->f_cred->user_ns))
-+		return -EPERM;
++config FUSE_USERNS_MOUNTS_DEFAULT_OFF
++	bool "Refuse FUSE mounts from user namespaces by default"
++	depends on FUSE_FS
++	help
++	  Set /proc/sys/fs/fuse/userns_mounts_disabled to 1 when FUSE is
++	  initialized. FUSE can then not be mounted from a non-initial user
++	  namespace and CUSE servers can not be started from one. Mounts from
++	  the initial user namespace, including the ones made by fusermount3,
++	  are not affected. An admin can allow them again by writing 0 or
++	  lock the setting by writing 2. The fuse.userns_mounts_disabled=
++	  module parameter overrides this default.
 +
-+	fch = fuse_dev_chan_new();
- 	if (!fch)
- 		return -ENOMEM;
- 
-diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
-index e0992fcbcc55..baa13211e378 100644
---- a/fs/fuse/fuse_i.h
-+++ b/fs/fuse/fuse_i.h
-@@ -60,6 +60,18 @@ extern unsigned inval_wq __read_mostly;
- /** Maximum of max_pages received in init_out */
- extern unsigned int fuse_max_pages_limit;
- 
-+/** States of fs.fuse.userns_mounts_disabled */
-+enum fuse_userns_mounts {
-+	FUSE_USERNS_MOUNTS_ALLOWED	= 0,
-+	FUSE_USERNS_MOUNTS_REFUSED	= 1,
-+	FUSE_USERNS_MOUNTS_LOCKED	= 2,
-+};
++	  This breaks rootless containers and anything else that mounts
++	  FUSE from inside a user namespace.
 +
-+/** Refuse mounts from non-initial user namespaces, enum fuse_userns_mounts */
-+extern unsigned int fuse_userns_mounts_disabled;
++	  If unsure, say N.
 +
-+bool fuse_userns_refused(struct user_namespace *user_ns);
-+
- /** List of active connections */
- extern struct list_head fuse_conn_list;
- 
+ config CUSE
+ 	tristate "Character device in Userspace support"
+ 	depends on FUSE_FS
 diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-index af6d9e0af190..74ca0c249512 100644
+index 74ca0c249512..2db53fd38a8d 100644
 --- a/fs/fuse/inode.c
 +++ b/fs/fuse/inode.c
-@@ -35,6 +35,7 @@ DEFINE_MUTEX(fuse_mutex);
+@@ -35,7 +35,29 @@ DEFINE_MUTEX(fuse_mutex);
  
  static int set_global_limit(const char *val, const struct kernel_param *kp);
  
-+unsigned int fuse_userns_mounts_disabled = FUSE_USERNS_MOUNTS_ALLOWED;
+-unsigned int fuse_userns_mounts_disabled = FUSE_USERNS_MOUNTS_ALLOWED;
++unsigned int fuse_userns_mounts_disabled =
++	IS_ENABLED(CONFIG_FUSE_USERNS_MOUNTS_DEFAULT_OFF) ?
++	FUSE_USERNS_MOUNTS_REFUSED : FUSE_USERNS_MOUNTS_ALLOWED;
++
++static int set_userns_mounts_disabled(const char *val,
++				      const struct kernel_param *kp)
++{
++	return param_set_uint_minmax(val, kp, FUSE_USERNS_MOUNTS_ALLOWED,
++				     FUSE_USERNS_MOUNTS_LOCKED);
++}
++
++static const struct kernel_param_ops userns_mounts_disabled_ops = {
++	.set = set_userns_mounts_disabled,
++	.get = param_get_uint,
++};
++
++/* Read-only in sysfs: the sysctl is the only runtime interface. */
++module_param_cb(userns_mounts_disabled, &userns_mounts_disabled_ops,
++		&fuse_userns_mounts_disabled, 0444);
++MODULE_PARM_DESC(userns_mounts_disabled,
++		 "Refuse fuse mounts and cuse servers from non-initial user namespaces "
++		 "(0 = allow, 1 = refuse, 2 = refuse until reboot)");
++
  unsigned int fuse_max_pages_limit = 256;
  /* default is no timeout */
  
-@@ -1907,6 +1908,14 @@ static int fuse_fill_super(struct super_block *sb, struct fs_context *fsc)
- 	return fuse_send_init(fm);
- }
- 
-+/* See fs.fuse.userns_mounts_disabled. */
-+bool fuse_userns_refused(struct user_namespace *user_ns)
-+{
-+	return user_ns != &init_user_ns &&
-+	       READ_ONCE(fuse_userns_mounts_disabled) != FUSE_USERNS_MOUNTS_ALLOWED;
-+}
-+EXPORT_SYMBOL_GPL(fuse_userns_refused);
-+
- /*
-  * This is the path where user supplied an already initialized fuse dev.  In
-  * this case never create a new super if the old one is gone.
-@@ -1927,9 +1936,15 @@ static int fuse_get_tree(struct fs_context *fsc)
- 	struct fuse_conn *fc;
- 	struct fuse_mount *fm;
- 	struct super_block *sb;
--	struct fuse_chan *fch __free(fuse_chan_free) = fuse_dev_chan_new();
-+	struct fuse_chan *fch __free(fuse_chan_free) = NULL;
- 	int err;
- 
-+	if (fuse_userns_refused(fsc->user_ns)) {
-+		errorfc(fsc, "Mounting from non-initial user namespace is disabled");
-+		return -EPERM;
-+	}
-+
-+	fch = fuse_dev_chan_new();
- 	if (!fch)
- 		return -ENOMEM;
- 
-diff --git a/fs/fuse/sysctl.c b/fs/fuse/sysctl.c
-index 74eca5ce9a2c..b3340567f517 100644
---- a/fs/fuse/sysctl.c
-+++ b/fs/fuse/sysctl.c
-@@ -4,6 +4,8 @@
-  *
-  * Sysctl interface to fuse parameters
-  */
-+#include <linux/capability.h>
-+#include <linux/mutex.h>
- #include <linux/sysctl.h>
- 
- #include "sysctl.h"
-@@ -20,6 +22,36 @@ static unsigned int sysctl_fuse_max_pages_limit = 65535;
-  */
- static unsigned int sysctl_fuse_req_timeout_limit = 65535;
- 
-+static unsigned int sysctl_fuse_userns_mounts_allowed = FUSE_USERNS_MOUNTS_ALLOWED;
-+static unsigned int sysctl_fuse_userns_mounts_locked = FUSE_USERNS_MOUNTS_LOCKED;
-+static DEFINE_MUTEX(fuse_userns_mounts_mutex);
-+
-+static int fuse_userns_mounts_handler(const struct ctl_table *table, int write,
-+				      void *buffer, size_t *lenp, loff_t *ppos)
-+{
-+	struct ctl_table tmp = *table;
-+	unsigned int val;
-+	int ret;
-+
-+	if (write && !capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	guard(mutex)(&fuse_userns_mounts_mutex);
-+
-+	val = fuse_userns_mounts_disabled;
-+	tmp.data = &val;
-+	ret = proc_douintvec_minmax(&tmp, write, buffer, lenp, ppos);
-+	if (ret || !write)
-+		return ret;
-+
-+	if (fuse_userns_mounts_disabled == FUSE_USERNS_MOUNTS_LOCKED &&
-+	    val != FUSE_USERNS_MOUNTS_LOCKED)
-+		return -EPERM;
-+
-+	WRITE_ONCE(fuse_userns_mounts_disabled, val);
-+	return 0;
-+}
-+
- static const struct ctl_table fuse_sysctl_table[] = {
- 	{
- 		.procname	= "max_pages_limit",
-@@ -48,6 +80,15 @@ static const struct ctl_table fuse_sysctl_table[] = {
- 		.extra1		= SYSCTL_ZERO,
- 		.extra2		= &sysctl_fuse_req_timeout_limit,
- 	},
-+	{
-+		.procname	= "userns_mounts_disabled",
-+		.data		= &fuse_userns_mounts_disabled,
-+		.maxlen		= sizeof(fuse_userns_mounts_disabled),
-+		.mode		= 0644,
-+		.proc_handler	= fuse_userns_mounts_handler,
-+		.extra1		= &sysctl_fuse_userns_mounts_allowed,
-+		.extra2		= &sysctl_fuse_userns_mounts_locked,
-+	},
- };
- 
- int fuse_sysctl_register(void)
 
 -- 
 2.53.0
