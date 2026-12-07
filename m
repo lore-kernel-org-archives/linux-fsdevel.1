@@ -1,117 +1,115 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796686462;
-	b=egUAtQpvcrZBro+c4qAo8hqfaOAwlD/UZZAy5gOF713rT6GC1IoGPwGBKwmOoC9Q4TrH
-	 2jf1skmOiOLqZ8sSqFS5fSYrFf36EROOihu1Oei28EKQX6xyWRkeEuV1ba1HLJDkehYjO
-	 Ao3ws5ER426v7yrkQF7xq6Efxz4gdRm8G1dqFf0HD6VBfH90/92xIYCeisr7WtwoUJevH
-	 QcEyjNE/Xrlg+gVOsG8XBRh/ANr3j6gPioclc2Pkv0LGCB0CWQJAoRQECzAeMayhQIMoF
-	 ddqotsnLi1/aveMy2XBDZjK/GsJB4l6UDeaDXqmOplvKKdd8jCgU6eJOJ4nl67AIpPA==
+	t=1796686572;
+	b=rFjMyQSipzV/8CmWyY87KJKiINz0r1GdeHE13cIlDYlDYsFF6K++SfM7V8J7kQr5y9/C
+	 DcL4SHHuYVXj2lL0bBdU2yWnJ4YJ95TQdO1alsZkzhhXcdu7zw9Jt3PjlwtsgJcyC6LzE
+	 9z0kac2HpM2x+golsIJQwvjrPJ5qSOchwqje/ug82ZOWoFjN2mGCzPFMHsBB1Li6GFSwH
+	 6+oNmSt+fKjU4tNtbaXh7uJQzDJruJKZ4mdG7Rp6FZ7xmn0SW5Kdlq3l9rApUwfSBQSfT
+	 hqGD1hxE1PDXptLM9w6f5v9wwyb/KDMXBv2gye9Wr6IqYif7BVuXAXyfMewYjSVbhcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796686462;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=BrPKX75OXGRGOJnRAHua/M14LGkD+PneG7FIPMLyfkY=;
-	b=evnibWZN435BwgSrn2KVcK5UfuAudLLnZRnUWcyDnwoDoYECdh3lL6pZRi2HeInUFheK
-	 LKsNCerqkv0/3sjZzLi8x1ACknp0xK3f98ZAyoly3y65AwKCY9rn1iodJfKnsgeFEXV87
-	 WlR8v2cgCqjOa/NxQoq071LZGfsZ1dOwNPFr8LMgjyGKdF5eQO7kic/KsvqJcbcRtK8Cx
-	 0E/7Pjyeee06G+EekKX01dJnbK8Ib+NEid72wbcWLxzxZ7e+P0a+R1TiI7HMQPRVbdGc/
-	 mtQVDV9okwTA5vyTqf9Ae16dBjiMZm4lFbowgRgVQ5bBmmoNnhYkrQEjxIM4M4JWVlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686572;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3eDhhJ/qHxkdQlA1zBRgbdnqGodd0W31PHr8hziWQ30=;
+	b=siE8BB/VlVG2fNd5q8CzWA7JFQypmMhty8SwEmO/wwnqq4PISP8DyIupEF3KdGU7z+3g
+	 BCxltt8SjEI9kztrAAEzrdAjMhTtLlqnvyG2ViiGP2JtbmB/H5HI7RZwXqb1YzocT30IT
+	 wJmseE6zVLUAvvwNW+fB9HYtLRu6WMUQfnUtUqWNSirHboXk/NrhVqEMlQ71Z5X+3qnxX
+	 yzfEK+wKqEJtV+O4uc0m+eLqd6lbI2aIQryjZ5LPs/m9Gr7J60/zDxxBcWbyhrIyYRfID
+	 GdhpimRZmUOMaZ7zdbWLpOyb1T6E1m4jVnU9lWBOMyI4SU16jABS823ROxjSVmdt8Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf42bwUM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QaCYJnFM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E1D606A31D;
-	Mon,  7 Dec 2026 23:34:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A7735606A336;
+	Mon,  7 Dec 2026 23:36:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf42bwUM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59E0D1F00936;
-	Mon,  7 Dec 2026 23:34:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QaCYJnFM
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D08F71F00A07;
+	Mon,  7 Dec 2026 23:36:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796686461;
-	bh=BrPKX75OXGRGOJnRAHua/M14LGkD+PneG7FIPMLyfkY=;
+	s=k20260515; t=1796686572;
+	bh=3eDhhJ/qHxkdQlA1zBRgbdnqGodd0W31PHr8hziWQ30=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jf42bwUMMjPDC400l7qYEGCvFQfYEyrfuxukM26109wEzNxvNlWhNJzibDojXrgSZ
-	 nuWxx+VkWbnVCuJGLXSnapyQKTY+vkxH+LvDQwpy3X82t+ntEIYt2rloUpHjZDR+Gi
-	 IXmy+rcxxbNUiGK0QwyJCgGb/KRzGSOiJ8FoRuWW0gp/+BLnmDVna7xnQKWQcXyEwg
-	 1+PhJQSE352Yu8+sIOT86l/ezdOGcuBTxev+IEu3Ji2ptqfajgPKhUhQI1E4XN6OHe
-	 17I6M8LlJY66oRgShBESST+1djn9rsQ/OqI6CtTwBbQ2C+S3ADpn56EZSZKi9gUnj+
-	 xnM4DNJ5WHsmQ==
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 0EAF8198004A;
-	Mon,  7 Dec 2026 18:34:02 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Mon, 07 Dec 2026 18:34:16 -0500
-X-ME-Sender: <xms:akIXa8CbdpQBLoaDc5ctm7E9D456dgTcDsb4kimhrc_Gcge454Iwiw>
-    <xme:akIXawHl6jyPD2rctyySJYJ625N9uYwohsJGFRbPP4sWjHq4gxM7p4s-vlEDHDx5p
-    8iibBOWyCTwJkhaJ0z8Mamfr-WB9F13BwmK37vcqAneRYeh0yAna-lh>
-X-ME-Received: <xmr:akIXa2w0W6hc0ovrG28iA7uT7TFLyWZf7jEqfycgZBhpboWxemrSPMwPj_I>
-X-ME-Proxy-Cause: dmFkZTGpDXYqCg3DkO8DfuZjvbsFtT2fUFVwbLgYXqQVcRuNKWKhmnPKbIcZAsFm0eqcPa
-    nKjcUHiaJQMsfaVqC/bMAEn9aqOh9QnTvdqAojfUOVezX0cSDg6aJRDeCD7njw4xQSCM74
-    3sTZlZfXIC7Bv9slAtzIs6+ZiA1s+h5xdJ3coewwhRtOEuxMI/k6XWyioBep17Gr0iQnK6
-    VhI4kBn4j51J/rPBuHwP+wZYpK5ngAKRIt6t6zJPApyG1gQVRZ5DJv8b/lgJ6Lf0vZqbsB
-    sLXci7mDIpRWS4RnIvgomajdrHlm49l1TcTu2NABbsJz0XbLtmGTwWI6I2CMMtNkEREKjG
-    wMPirlQYZyy7jZVbjFe+CtrTImmCp4/gEnZTo9DfUHXAWorMHWPYyJ45OcFT6vaJFBGY+P
-    rkRyP6vymc2fngiOvvDArsEr/mth1AI+j2Hb1qHuD9TsotunjDn+cMKc6LeIty97tSjOv/
-    I0Tgn2OztRO6KlosdoQbjbsferP7SVOb3/Vj4BoKGN1HIqh78lujboSULO2qf3OQQ9xO9N
-    Fc9BtuMwF3XSF96UqBJlDlLYfRTldlt3aMyBSSH7fwEUehLbANpu2pKBIwE9KT2tYrFiI1
-    BRxMbvBcpSq2jXqtdpvbTW1IG6tmXrg7hWc+21Am7DZv5+Jl/oc1lDsPvPew
-X-ME-Proxy: <xmx:akIXa41iQAwJSgqXnpeYwpaCldAap_qIgDO00WtHBSrDv5XLi7oIow>
-    <xmx:akIXa9PMqcIFc74b6H4e1BK4k74YDXZGOPfvi2M9dvvTgU5nf8QMGA>
-    <xmx:akIXay3S1ylaoaB2WbWVkJHIwSpYYru14nlRHST8odAFoWdRKgOXuQ>
-    <xmx:akIXa67No5PtHo-cyKE_ZHVDhXzd650svrO1JN4Q9mVoXDXwcAx53w>
-    <xmx:akIXa-dUr1ekXZdgJvbj-IU4gxvurftqW64vNYQ8z-Yt_OWzuYjsYc90>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 18:33:58 -0500 (EST)
-Date: Mon, 7 Dec 2026 15:33:57 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
-	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
-	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
-	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: Re: [PATCH v2 09/31] mm/khugepaged: check for uffd outside the
- i_pages lock
-Message-ID: <axdB265k2AcATuJy@shutemov.name>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-9-9aad65727632@kernel.org>
+	b=QaCYJnFMiQyNWWj69fNPmVOJ/qY3LZHe8y8v/J0b8hgaiK2xVQt8Iw5q0b1ScDeQa
+	 Ein8S4Uho5oBBDB4jZ4uBbQP4GnduFo8TZHU3s9RAYUwva3I79tjMEPlBbHnTaTMnD
+	 2X6RmIWWF8BE8xWAlMx/dHxgNzbYY2XbWAhxnN01XxWWStREBlbSwrhG+jSb6BzK1b
+	 iXW9Cc8ZCmU7pV+rAIzlyfXof0qYr2Sac2fBnWjb65gj+w9dRcyoVwfDzvL8rbN7uW
+	 ypVYclxgJ9yc2lVaMBGian7H15IyqwwD2mJkddp3RCYwgyCcNO1O1g4Ci3q2fiDh5S
+	 bRa8BNa5xBX5g==
+Date: Tue, 8 Dec 2026 01:36:08 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
+Message-ID: <axdC6M8UwEnO5HLN@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
+ <20261207044042.3902629-22-jarkko@kernel.org>
+ <axcSYFV-Cjia8tPy@kernel.org>
+ <axcTRvhNbcwpRFoN@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -123,40 +121,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204-fixes_core_3-v2-9-9aad65727632@kernel.org>
+In-Reply-To: <axcTRvhNbcwpRFoN@kernel.org>
 
-On Fri, Dec 04, 2026 at 01:50:00PM +0100, David Hildenbrand (Arm) wrote:
-> collapse_file() walks the VMAs mapping a shmem range to check for UFFD
-> missing registrations before filling holes. It does this with the
-> i_pages lock held and interrupts disabled.
+On Mon, Dec 07, 2026 at 10:12:59PM +0200, Jarkko Sakkinen wrote:
+> On Mon, Dec 07, 2026 at 10:09:09PM +0200, Jarkko Sakkinen wrote:
+> > On Mon, Dec 07, 2026 at 06:40:34AM +0200, Jarkko Sakkinen wrote:
+> > > Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
+> > > safely mutate process-wide filesystem state in place before spawning a
+> > > child into a target namespace set.
+> > > 
+> > > Add CLONE_INTO_RUNFD and struct clone_args.runfd
+> > > (CLONE_ARGS_SIZE_VER3) to spawn a child process directly into a run
+> > > whose root mount has been installed. Transition the run from
+> > > RUNFD_NEW through RUNFD_STARTING to RUNFD_RUNNING for the first
+> > > process so it becomes PID 1, serialize concurrent entrants on waitq
+> > > until bootstrap resolves, and admit subsequent callers into the running
+> > > PID namespace until teardown begins.
+> > > 
+> > > Derive child credentials from current, require CAP_SYS_ADMIN and
+> > > CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
+> > > namespace, preserve caller umask, reset dumpability when exec_state
+> > > originates outside the target user namespace, commit time namespace vvar
+> > > mappings after copy_process() succeeds, and look up the live mount
+> > > namespace root. Call security_namespace_use() for each namespace of
+> > > the run that current is not a member of. Restrict companion flags to
+> > > CLONE_VFORK, CLONE_PIDFD, CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP,
+> > > CLONE_CLEAR_SIGHAND, CLONE_INTO_CGROUP, and CLONE_NNP.
+> > > 
+> > > Keep the post-allocation PIDNS_ADDING check under tasklist_lock: a
+> > > teardown scan between PID allocation and publication can miss the
+> > > child. For forks that cross into a different PID namespace, also
+> > > check the ancestors because the caller may not be visible to the scan.
+> > > For same-namespace forks, rely on fatal_signal_pending() for ancestor
+> > > teardown as before. Reuse the ancestor check in runfd.
+> > > 
+> > > Co-developed-by: David Howells <dhowells@redhat.com>
+> > > Signed-off-by: David Howells <dhowells@redhat.com>
+> > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> > 
+> > My current standing with clone3() is that it depends:
+> > 
+> > 1. If a container is a task_struct with extra jingles attached, clone3()
+> >    is actually by force majeure way to go. In the case runfd(), there
+> >    is nothing but task_struct's. Some of them are pinned with runs
+> >    but they are still task_structs.
+> > 2. If a container is an object that is not a transmutation of a
+> >    task_struct i.e. but instead a parallel entity, using clone3()
+> >    is by force majeure forbidden. Then it absolutely makes sense
+> >    to have something PIDNS_EMPTY.
+> > 
+> > What is quite interesting neutral observation about Cells and runfd()
+> > and somehow intriguing is that they are completely disjoint. I.e.  you
+> > can have both features in the same kernel image without them fighting
+> > with each other (tested with few minor tweaks). It's just fascinating
+> > how you can end up from so completely different angles to two different
+> > features aiming the similar goals with no much at all intersection.
+> > 
+> > Considering just how complex both are, I just think what are the odds
+> > of this happening but that's how it is. There goes my lottery...
+> > Anyway, for what it is worth you could have them as independent
+> > defence layers too.
+> > 
+> > That proves at least the claim I originally had i.e., that I'm not
+> > doing the same thing as Cells BUT without weighting over another.
+> > This is actually really favoring property for both patch sets.
+> > 
+> > I.e., just formally speaking, I've not formally stepped over anyone's
+> > toes ;-) I've done zero lines of code of that. Weird.
 > 
-> Consequently, a large number of mappings can cause excessive interrupt
-> latency.
+> And for this reason I can also say that I'm eagerly waiting for new
+> Cells series and can help on making it better because these are not
+> formally competing features.
 > 
-> Let's fix it by moving the walk before taking the i_pages lock. Hold
-> i_mmap_rwsem for read until the retry entries are stored, and take it for
-> write when registering UFFD missing mode on a file-backed VMA. This
-> prevents new missing-mode registrations between checking the VMAs and
-> installing the retry entries.
-> 
-> Move hole counting and retry-entry insertion into
-> collapse_file_mark_holes().
-> 
-> Also pass end - 1 to mapping_rmap_tree_foreach(), which takes an
-> inclusive last index. Otherwise, a UFFD missing-mode registration
-> immediately beyond the collapse range can incorrectly prevent collapse.
-> 
-> This has medium urgency, as unprivileged users can trigger it.
-> 
-> Fixes: ac492b9c70ca ("mm/khugepaged: skip shmem with userfaultfd")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> It's benefical to pursue these orthogonal ideas further.
 
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+I think I got one model think of this now.
 
--- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+runfd() is an isolated layer and after more deeply studying Cells,
+it is a migratable envelope.
+
+The problems where Cells hits the wall are:
+
+1. It's a mixed bag. With a better scope everybody would get it,
+   and then it would makes sense.
+2. Because Cells tries to solve all container problems in a
+   single feature it is hard to migrate into, and will not fix
+   the threat scenarios associated with coding agents at scale.
+
+By taking "isolation" and "migration" into disjoint pieces the
+role of Cells becomes quite obvious.
+
+Here's an imaginary example:
+
+	int cellfd = cell_create(-1, 0);
+	cell_configure(cellfd, CELL_SET_FD, "budget", cg_dfd, 0);
+
+	int run_app = runfd(0);
+	ioctl(userns_fd, NS_SET_IDMAP, &idmap);
+
+	int run_sidecar = runfd(0);
+	ioctl(run_sidecar, RUNFD_SHARE_NSFD, netns_fd);
+
+	cell_configure(cellfd, CELL_ADD_RUNFD, "app", run_app, 0);
+	cell_configure(cellfd, CELL_ADD_RUNFD, "sidecar", run_sidecar, 0);
+	cell_configure(cellfd, CELL_CMD_SEAL, NULL, 0, 0);
+
+	struct clone_args args = {
+	    .flags  = CLONE_INTO_RUN | CLONE_CLEAR_SIGHAND,
+	    .run_fd = run_app,
+	};
+	pid_t init_pid = clone3(&args, sizeof(args));
+
+Please don't nitpick, I think it demonstrates the high-level idea
+reasonably well.
+
+This way we can (A) patch the Internet, and (B) by pratical means
+get everything that everybody wants in much more stable overall
+construction.
+
+I thought I was insane booting up kernel with with Cells + runfd()
+but this is what that experiment unpurged. I think this is progress.
+
+Br, Jarkko
