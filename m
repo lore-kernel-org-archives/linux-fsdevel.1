@@ -1,50 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609358;
-	b=31CTieC77THfOdfiniEGyqxb4l0EN1cDAfj49yApeSJPLAFEIx4osMYp2qz2/ISz8F/f
-	 aDAP3K6Gy4hBQEKWKBmVu5o1saOA/IHMOEUvYjeqMyRqoRd0YVXAiW5pEXdRHwl64qA5i
-	 +mRa1Pu1ChAoPllwW1eSfg18nqbHnxoF8KS7LoDW5XM63sYzhps1hyhGSZfywSZ21hf4f
-	 wWoOBTDhWW9k1ErkfapdX/0ZCwYM++aq2vWNVL1qMgWddvPFOtoXtsylGhYsOtExzSNI2
-	 IGspcUExKdB2BKfOzGcCgAfFvVaIFFhPfR1zNyr2hNgny8JXB9Z359iG2tpoVkLXgow==
+	t=1796612223;
+	b=nrbWzsllAqvM1RKZm12XyXaQRDbEJ+8a6erSp7QWgmuaHpXV76g4e+kuAXNTI7pmDz/6
+	 B0lljTTLmZ86QAgYNvCftRBcmozixCqRvAbv749hDK6KLnQWk1QoklwNwZYghhMVw8tMh
+	 Lz8x/ndWYSNVgiP9T5YDQxm58s0hOMG/McLK2g8t0OERX0TqEg9PDwXN6NnJrlc5GbWmM
+	 3hH/DlHTRYxSVUGy+0dsN9HZdPjs/z4mQcyZw/Y5faeOEcE6bWJ55qxdykdGncv5YDzIo
+	 QZDXtUVcresSYEzMIHz/oQ5ZVDECj7Bt3J1YVMjMC2cM0+4ItUaI/OC5svcFOWWnB1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609358;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=30xVCm6pozpERl0pYdfSu+SvtbkTT2jgXknV+9RsN+I=;
-	b=ivrjADjlwnivJ0rvXWXkxMTg1KS4XxkBUK0wfv/7Q/5CStEIRRQmGST6zLgOJVcjRd1o
-	 7DS1LBuAuvapmK50eb/k8HzwDGFYfTG7wiD8z2LqCDFmIIMEIer8iQfExIrIOhidPbgX6
-	 HuDRUUtCo6COqJyz/YV+TaMjqhEqnAFe8CPN/ggA9y/PZcfdedc1kchdVODRD605F2jYP
-	 oyED4HJ72/VX9jpKBPh/HVHmJijffGhZRncCze5bpdVvbiSnwlgAYEdCLNlHuzp5A5HyJ
-	 oDzTomnjCfar2Ob5W/cTtbzmubxKlJ27R62OkC8Bg4NZMmU6ZMmY7G18UuKbSLWL20Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612223;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=yUVN4KQBLX5DooF/4/wpPqIQRTTu00vrg9bDUcCs9A0=;
+	b=pF68UiEFh9PswWkndJHsLHDKZsq63ga5wRjuZEYYpkf9+ARmiLoV0TuscUoct4raAd0n
+	 tyUSFYJ5724EBrDYsBcQHBWWehv6iZc/9VD/TCrsd9WPFZMk/AjXUYxWuX/uylgGdtWwF
+	 VPBnlYuGP+B4NuR0kBZbGcP1jI30XQ1e8mrdxsNE5cnRYcDOzqKxIj/GNY/JRvw57UBBM
+	 5wkZzdnMe9NkQX0OLSznBNw3VYqyxulcD6/hEWYXMh9JLmthLXyzXezLqUbFDSAMHI+xM
+	 35Py9EQcwyInkVNWW+Sa8PtFPmM02Al/NTkLQ1v6Q0FQlRTkcq+q4JwrJHUHyh0f4Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ObiM+E6N;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H/ZzfQSc";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B36606A31F;
-	Mon,  7 Dec 2026 02:09:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74B36606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D92B3606A322;
+	Mon,  7 Dec 2026 02:57:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ObiM+E6N
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=30xVCm6pozpERl0pYdfSu+SvtbkTT2jgXknV+9RsN+I=;
-	b=ObiM+E6NzLGDDFhiBzV9R2d40PAAcWhJ5TpIs79eKVF3Ss6tkMmWYxecU4W8lf
-	ocic1onGMKA6GQRs1T5Mo4LQOmbXo4Q20ubnPi+l56BA8zEBoeDS+JEw5plMKP/l
-	llLNTjJWTxFZoAI7yq7Y4kBj0Bs7T+Kfq3su9npQ6MOgk=
-Received: from [IPV6:2409:8900:1ec9:162c:f79b:adf2:1f80:e4] (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3v18fFRZrEZ52Mg--.34709S2;
-	Mon, 07 Dec 2026 10:08:33 +0800 (CST)
-Message-ID: <2adbb918-6893-4fb0-94b8-3295785f2650@163.com>
-Date: Mon, 7 Dec 2026 10:08:30 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H/ZzfQSc
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3328A1F00A15;
+	Mon,  7 Dec 2026 02:57:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796612223;
+	bh=yUVN4KQBLX5DooF/4/wpPqIQRTTu00vrg9bDUcCs9A0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=H/ZzfQScSl2stp3vHidR89NPdoJ1CKQHQ/zgZ7M7yqL4JZHDIFE80/lX+xewKAhH5
+	 rTjsu8nqV3zXYR+EViwmuMPxIgj0Hjn/UlTj9xDWvoIlFYeaZDvaL6Ldywv2jhQFiV
+	 Xd7hM3JYxSHxS03vlu9EqyOT6LRS8DMeRY3iTXResuIqZYdnUSwRfalxf6BrkvaAcY
+	 7y3BozX7izizZYbLZD2EJMD98Bv0aWQ6PsKTDp6HZj1HimsXq77ZXRbyfScbdS4X1h
+	 d6A/8XmfggSNmLVY4aV2a8G8tJbj1MdZXLLanAv+M8tZ1haFoD3fGN+C9ohcFEe3HL
+	 ppjmfGGyGvqqw==
+Date: Mon, 7 Dec 2026 04:56:59 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Josef Bacik <josef@toxicpanda.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	Andrew Halaney <andrew@amutable.com>,
+	Jeremy Bingham <jbingham@gmail.com>,
+	Tahera Fahimi <taherafahimi@linux.microsoft.com>,
+	Serge Hallyn <sergeh@kernel.org>, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC v3 40/90] pidfd: add PIDFD_EMPTY
+Message-ID: <axYge9SX8wyIr1Bn@kernel.org>
+References: <20261105-b4-cells-v3-0-bc9095937a84@toxicpanda.com>
+ <20261105-b4-cells-v3-40-bc9095937a84@toxicpanda.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -54,114 +63,112 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 13/13] ntfs: allocate delalloc clusters at writeback
- only for dirty folios
-To: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
- Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>,
- "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
- linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>,
- stable@vger.kernel.org
-References: <20261204-b4-ntfs-delalloc-fixes-v5-0-1cd0267df2cd@proton.me>
- <20261204-b4-ntfs-delalloc-fixes-v5-13-1cd0267df2cd@proton.me>
- <ff489dfe-9fae-4b52-aa8f-646ab5c27698@163.com>
- <179659250917.314560.10343915917186372645.b4-reply@b4>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <179659250917.314560.10343915917186372645.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3v18fFRZrEZ52Mg--.34709S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxurW3AryfGr4DKF4xKFWrGrg_yoW5uw13pr
-	W3tr98Jr4DKrsrAFs7Cr1DW34ruryfAr4UJa48Jr47Crn09r40yr9Ygr909w17urWfCwn7
-	AF47C34xuF98A3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U5nYwUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QGteGsWFSEHiQAA36
+In-Reply-To: <20261105-b4-cells-v3-40-bc9095937a84@toxicpanda.com>
 
+On Thu, Nov 05, 2026 at 03:02:32PM +0000, Josef Bacik wrote:
+> Do for tasks what fsopen() did for mounts. pidfd_open() with PIDFD_EMPTY
+> returns a pidfd that has no task yet. The caller then describes the task
+> and starts it.
+> 
+> It is an ordinary pidfd, for a struct pid that has no task and no numbers.
+> Everything that takes a pidfd already handles a pidfd without a task: it
+> returns ESRCH, or ECHILD in the case of waitid(). Once the task exists it
+> is still the same pidfd on the same inode, and pidfd_open() on the pid of
+> the task finds that inode.
+> 
+> pidfs itself needs changes, because it takes a missing task to mean that
+> the task has exited. Teach it the difference between "no task yet" and "no
+> task any more" in three places:
+> 
+>   - poll() must not report an exit.
+>   - PIDFD_GET_INFO has no exit status to report.
+>   - fdinfo shows "Pid: 0" instead of -1.
+> 
+> The namespace ioctls already return ESRCH, and a struct pid without
+> numbers cannot be found by file handle.
+> 
+> Nothing is reserved ahead of time. The struct pid gets its numbers when
+> the task is created. So the task that is started first becomes the init of
+> its pid namespace, an empty pidfd that is closed leaves nothing behind,
+> and one that is never started does not keep zap_pid_ns_processes()
+> waiting.
+> 
+> The size of a struct pid depends on the level of its pid namespace, so the
+> namespace must be known when the pidfd is created. With PIDFD_EMPTY the
+> first argument of pidfd_open() is therefore a cellfd instead of a pid.
+> Such a task would be useful outside of a cell as well. That is not
+> implemented, and -EBADF in place of the cellfd is reserved for it.
+> 
+> The configuration is attached to the file. So only the file that
+> pidfd_open() returned can be used to configure the task, no matter who
+> else can open a pidfd for it.
+> 
+> Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 
+Since the argument is that this ought to be better launch path than
+clone3(), I tested the theory, and with some tweaking got a working PoC
+with patches from this patch up until this patch. I'm for the best
+sauce. mainly.
 
-在 2026/12/7 05:28, Ernest Borowski 写道:
-> Hi Baolin,
-> 
-> On Sat, Dec 05, 2026 at 09:42:06PM +0800, liubaolin wrote:
->> Could you help check whether this can actually happen?
-> 
-> Yes, it can, at every cluster size larger than the block size, which is
-> the sector size.  For clusters up to a page, ntfs_writeback_cluster_end()
-> does not zero at all.  For larger clusters it checks the dirty tags of
-> whole folios, so a folio with one dirty block counts as dirty.  With
-> clusters smaller than a folio, ntfs_writeback_run_end() stops the
-> mapping at the dirty blocks, but ntfs_attr_map_cluster() still allocates
-> the whole cluster.
-> 
-> I tested it with a debug patch that pauses ->iomap_end() after a short
-> copy, while another process runs sync_file_range() and fadvise(DONTNEED)
-> on the range.  The copy stops 512 bytes into the last page of the first
-> cluster, or 512 bytes into the cluster with 2 KiB clusters.  On v5, once
-> the write returns, fsync and drop_caches show the rest of that cluster
-> with its old contents: 1536 bytes at 2 KiB clusters, 3584 bytes at 4, 16
-> and 64 KiB.  512-byte clusters pass.
-> 
-> There is a second window.  iomap marks a folio dirty before
-> ->put_folio() moves uncopied_start past the copied bytes.  If writeback
-> of the previous folio runs in between, it sees this folio dirty and maps
-> its cluster too.  When the copy into this folio is short, that cluster
-> is not zeroed.  The debug patch also pauses ->put_folio() to hit this.
-> The test is in [1] and the debug patch in [2].
-> 
->> If it can, maybe the zeroing could be decided for clusters up to a
->> page as well, from the dirty blocks of the cluster instead of whole
->> folios.
->> The zeroing you added to ntfs_attr_map_cluster() in patch 12 seems
->> like a good place for that.
-> 
-> Agreed on the zeroing in ntfs_attr_map_cluster().  I would decide it from
-> the uncopied range that patch 13 already records, though.  iomap does not
-> show a filesystem the dirty blocks of other folios, and the range also
-> closes the second window.  ->put_folio() already moves uncopied_start
-> past the copied bytes, and ->iomap_end() clears the range only after
-> patch 10's zeroing.  ntfs_writeback_run_end() would check the range at
-> every cluster size, not only below the folio size:
-> 
-> - a mapping that starts before the cluster holding uncopied_start stops
->    at that cluster;
-> - if uncopied_start is inside that cluster, past its start, a mapping
->    that starts in that cluster covers only that cluster.  It sets
->    NTFS_IOMAP_FLAGS_ZERO_NEW when the cluster is larger than a block and
->    starts below initialized_size.
-> 
-> Without the first rule, the second window still fails at 4 KiB clusters.
-> 
-> After a copy of whole folios, uncopied_start is on a folio boundary.  So
-> with clusters up to a page, writeback zeroes a cluster only while the
-> copy is inside it.  That happens after a short copy, or before the first
-> copy of a write that starts inside a cluster.  With the change, the test
-> passes at all five cluster sizes in both windows.  I'll fold it into
-> patch 13 for v6.
-> 
-> Thanks for finding this.
-> 
-> Ernest
-> 
-> [1] https://github.com/xerrni/linux-ntfs/blob/master/tests/short_copy_wb_drop.c
-> [2] https://github.com/xerrni/linux-ntfs/blob/master/patches/debug-short-copy-delay.diff
+It's also worth of mentioning that up to this patch every patch is
+somewhat clean and only fraction of total patch set LOC has been
+accumulated. Since this at the half-way, just by experience something is
+probably going "more right" up until this patch and "more wrong" after
+this. Looking into what accumulates complexity would be worth looking
+into (side-note).
 
-Hi Ernest, 
-  
-  
-  
+Also doing LSM hooks would make sense because thinking those through
+might reveal some unneeded complexity. They are a good test case
+for that. Generally we don't know "what this is" because there is
+"too much" so heavy hammering is better IMHO than fixing issues
+nitpicked ATM. I mean that way we can also see the good parts
+better.
 
-    Thanks for confirming this.
-    I will take another look when you send v6. 
-  
+So here's how I understand this.
 
-  
-  
+PIDNS_EMPTY is only a namespace primitive. An empty PID namespace fd
+plus setns() and fork could replace CLONE_INTO_RUNFD for PID placement
+alone, but it still needs a process-creation call and doesn’t put the
+child into the rest of the run or give it the prepared root.
 
-Thanks, 
-  
+I.e. however you turn this around you either need clone3() patching, or
+completely new type of objects.
 
-Baolin.
+What runfd() is as an abstraction is really a managed clone3()
+abstraction with allow-list shared namespaces with the hst i.e., it does
+not try to do much more than wrap that execution life-cycle. That's
+exactly its scope.
+
+My current believe is that this from "container to run" shift of the
+perspective is also the right pick, and yeah, SGX affects a lot
+what has drive to that design (like pre- and post-ENCLS[EINIT]).
+
+What I don't know is that the right sauce, and even am I right at
+all in the end of the day. Presuming I have some right angle, I'm
+trying to understand at least:
+
+1. Would there be hypothetical combination of e.g. runfd() and
+   PIDNS_EMPTY combination that would make sense? It's an
+   interesting feature but not ATM piece in my puzzle.
+   This bothers me.
+2. I'm not sure if it is the case already but I think it would
+   make sense to reorganize series so that anything generically
+   applicable is at the bottom and anything main beef specific
+   at the top.
+
+I mean even in my current series I've done only 50% of the all work,
+and this is probably a long walk exercise, so I at least don't mind
+where the pieces come from as long as they are right pieces.
+
+I'm happy to review this series in next iterations so that the
+actual problem gets solved. I don't mind if I have my own ongoing.
+For the next iteration in runfd(), I'll include extensive data sheet
+type documentation of assumptions, states and stuff like that
+when it comes to clone3() and other syscalls, which might be
+some reflection point also for this series.
+
+Br, Jarkko
 
