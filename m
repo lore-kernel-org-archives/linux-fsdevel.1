@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618461;
-	b=OwscrKkVJnDW53ehAoZBfOsnFYlcEWJABLgtRcrZq+t9Vot6HOiXjnIIdUJrA3uMC+2M
-	 aNH4+GfSLUN2Jh1Cz757U3exACv+k9SaZt/Jxv9fgMStwSywgh0AfWygtTHakZcqffSno
-	 /SrP5gySxP9vwtx9dTXgwt9zU5sWv1CYcO0uPcSvOPoagl3XrfOHAXnftwJ79DavFQb4q
-	 eIP8wJxwck/NW/bPp+gJ94eSXh5vQ3FattInQaWZ9vgt8/Ah3JCr5CNyBA0dDu6bTc1y2
-	 j5AUrSXFeJAoTo8+LOGhRm6qRbOT+n2UJ43d7FggZMP6RoCutzvdARbduF4y9rcriQQ==
+	t=1796618473;
+	b=DTMOHiRhNfnDlqmlGL5gxCtb0MtAtdZPbCusoqdqGBlnGy5wHUs4oi3poby0Mvqv9/oU
+	 7jDmZ3CeKUdzyioE9n/Vvhobp4/WwL07H2eiGXQxBvbBKvUXqab8MttGpLGbJi2OYaTbE
+	 1FdW5kAoHnBp6w1Fq8pl7x1Oc5f5Rtn4XPHCLf7hX7R1S8+bfgfxMcG1WCMoJJ81w8RJU
+	 BvU9Th6BYhVEfbFTLQ5C89Q1bfVb/zb/XaKiv1QJmzlq7fmOWXOXRmLQgwUfYdoZnm4CR
+	 MxVKGISgcNDaY8uoqWkoI9OsVEZWBM1qjmhOIG7FEygpE5r8MEpxt6cYXrdQSIDwmNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618473;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=550LnTt+nhP2Pni75dbOoY5FJ+w4za03mZAPa6NqElk=;
-	b=TIDfxZHk6Kb3xmRbeyS1FopNvjwHCoobxAaaA2vxLR1J4frhkMjboZ1Vk+nNJW8VbT2+
-	 b79S0jHi/BbAMC3E9qDXqNwkpdXPQzCfEPTDfdrwSAYMFIgEYk035Ls41CsanTLqonDyW
-	 dBYp76WrPB1bB2O6ielU2LtjBOU0xdQv8PIpmx0bU2/CBurPgFxrB7GRd464rJcrYKrY8
-	 Fi/oRLtd5fuDuLYnTHIkpiNhq148/nbJWvw4qUGF7p97gR2qlBXUK0Ibb2waLoirN5deE
-	 bqpjoDSJEZJ2TXClzI4ORR6RTlHLh67Rg2JlCrjmhZ465q49c7qZEpLve+tJKvKZuGg==
+	bh=3OZ5DK/ImWEGQaeCKK5+fIWHaijnG5lswfuvmjm4yx8=;
+	b=G6K1TnYdipQCCMNjVn9/SNsmbnT2zcDQF2hJWNw5Ea5GAHi9Jt3o+TMjlNhJ1zewSDUn
+	 3/ew955U25EWoFKsELK0l3vAFFtnFk3MO9hXVCogkT3759R3DM6wexg4PE/7iZQQmdIzi
+	 RQhBCiMVsbUTmj+4/CQWLYMZjcctYwSU6dZXrwvooiCom3Oa/cqyfstEOBpvmqZGyIuj6
+	 srUgrH2uEqaAAVYYlQKZxyqQKJblChRndQ7Xj+dGJOUJOKTbCmhvZ9L//ZmGDsrQeY/uR
+	 tbe23MfDBENZnXd7LRJ81KilRUNwgX1iiQiHwho68MNyUa3LvaG+Vi58rXSPq92c9XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TO0oWWvS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f0xySuV9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 86C1E606A338;
-	Mon,  7 Dec 2026 04:41:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 11D9B606A683;
+	Mon,  7 Dec 2026 04:41:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TO0oWWvS
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 654BB1F00936;
-	Mon,  7 Dec 2026 04:41:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f0xySuV9
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E81D31F00A12;
+	Mon,  7 Dec 2026 04:41:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618461;
-	bh=550LnTt+nhP2Pni75dbOoY5FJ+w4za03mZAPa6NqElk=;
+	s=k20260515; t=1796618472;
+	bh=3OZ5DK/ImWEGQaeCKK5+fIWHaijnG5lswfuvmjm4yx8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TO0oWWvSVJUWigYUgkPabJtnGoIOTiwhEzqZN/GPGkDKx8e4n/Xo5kGiuXTWM35Fr
-	 FnNJObwC3Uol5djDZKOyhs0VnRV3pX5pPu1yuKCuqEWwrj2k4mNv9KJeuM3Iy5Qo9x
-	 qgN++Zah4Ro7zFoTTWL0xpSogAq9CQHDQC/a117ycvWOuPs8rIaFRltpbqPAZYlLNr
-	 0hfNOlHSxW5gjuBOKBubgFZwTDWh2TUEai10utYi5rs7s/gasmfdnz/leVv9CVEFER
-	 HIDksPnP68H8KLmtpeOexVusnGuuZ+aa2ql/z32Kq3QK+C7p6U21la/sSb2kzSvumG
-	 aKdjH/a6iMzbw==
+	b=f0xySuV9sZ70nhepUyE4zOuzvs+XoOSf/fHWn/I0OAjyWqBa4FuJveizNR1IuGL//
+	 zwNjqjizAk9gYY/IvZgqBYLVAAJiwNtSLrstBA45aMvahQXHdiUNA/7RBTssdQfn3l
+	 xlgcavyl+5IYlCwaGwXr8d4UAqkoC5JkobSEUo+kjEdmc5OoY+G2HVjXzIE8RadngZ
+	 RsMUIXLsyIs0AolJOdOmvTm7/CFvkt+MGRde2GfkM9pjpleM3GjEGa3r9OkyXTto07
+	 j+pBOXwOswq5CnTJ7qH2WE97WX1FlELkCPi6x+JkgTlX8ae+DBBwqgPpUzEvaELI0Y
+	 VArlZUT9XRrnQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v11 01/29] userns: Factor out idmap validation and commit helpers
-Date: Mon,  7 Dec 2026 06:40:14 +0200
-Message-ID: <20261207044042.3902629-2-jarkko@kernel.org>
+Subject: [RFC PATCH v11 04/29] mount: Enforce mount_too_revealing() for foreign mntns
+Date: Mon,  7 Dec 2026 06:40:17 +0200
+Message-ID: <20261207044042.3902629-5-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
@@ -134,331 +134,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-map_write() and its permission helpers validate extent ranges, check
-root and unprivileged self-mappings, translate parent ID ranges, sort
-extents, and install the resulting map inline for procfs text writes,
-preventing non-procfs callers from reusing the same validation and
-commit path.
+mount_too_revealing() skips visibility checks whenever
+current->nsproxy->mnt_ns belongs to init_user_ns, assuming the caller
+holds CAP_SYS_ADMIN in its current mount namespace. That assumption does
+not hold when an unprivileged caller creates mounts for a child user
+namespace while running in init_mnt_ns or another foreign mount
+namespace.
 
-Extract idmap_maps_root(), unpriv_idmap_permitted(),
-validate_and_insert_extent(), free_new_idmap(), resolve_new_idmap(), and
-commit_new_idmap().
+Require CAP_SYS_ADMIN in init_user_ns before bypassing
+mount_too_revealing() for init_mnt_ns, reject chrooted callers lacking
+CAP_SYS_ADMIN in their current mount namespace, and treat existing
+mounts and child overmounts in a foreign mount namespace as locked
+during mnt_already_visible() checks. Hold mount_lock while examining
+mount flags so concurrent remounts cannot expose a partial update.
 
-Check the extent limit before inserting an extent instead of when one
-more line follows the last allowed extent. Both reject exactly the
-inputs with more than UID_GID_MAP_MAX_EXTENTS extents with -EINVAL.
-Stop clearing map->forward, map->reverse and map->nr_extents on the
-error path: a map is written only once and is installed only after the
-last failure point, so these are already zero there. No functional
-change intended.
-
+Fixes: 5e8969bd1927 ("mount: add FSMOUNT_NAMESPACE")
+Co-developed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- kernel/user_namespace.c | 230 +++++++++++++++++++++-------------------
- 1 file changed, 123 insertions(+), 107 deletions(-)
+ fs/namespace.c | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-index cd748e1cbace..12fdce33fff3 100644
---- a/kernel/user_namespace.c
-+++ b/kernel/user_namespace.c
-@@ -884,6 +884,23 @@ VISIBLE_IF_KUNIT int uid_gid_map_sort(struct uid_gid_map *map)
- }
- EXPORT_SYMBOL_IF_KUNIT(uid_gid_map_sort);
+diff --git a/fs/namespace.c b/fs/namespace.c
+index e762174ea2e1..8039935db8d8 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -6580,7 +6580,7 @@ bool current_chrooted(void)
  
-+static bool idmap_maps_root(const struct uid_gid_map *new_map)
-+{
-+	unsigned int idx;
-+
-+	for (idx = 0; idx < new_map->nr_extents; idx++) {
-+		const struct uid_gid_extent *e;
-+
-+		if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
-+			e = &new_map->extent[idx];
-+		else
-+			e = &new_map->forward[idx];
-+		if (e->lower_first == 0)
-+			return true;
-+	}
-+	return false;
-+}
-+
- /**
-  * verify_root_map() - check the uid 0 mapping
-  * @file: idmapping file
-@@ -900,22 +917,9 @@ static bool verify_root_map(const struct file *file,
- 			    struct user_namespace *map_ns,
- 			    struct uid_gid_map *new_map)
+ static bool mnt_already_visible(struct mnt_namespace *ns,
+ 				const struct super_block *sb,
+-				int *new_mnt_flags)
++				int *new_mnt_flags, bool foreign_ns)
  {
--	int idx;
- 	const struct user_namespace *file_ns = file->f_cred->user_ns;
--	struct uid_gid_extent *extent0 = NULL;
+ 	int new_flags = *new_mnt_flags;
+ 	struct mount *mnt;
+@@ -6590,6 +6590,7 @@ static bool mnt_already_visible(struct mnt_namespace *ns,
+ 		return false;
+ 
+ 	guard(namespace_shared)();
++	guard(mount_locked_reader)();
+ 	hlist_for_each_entry(mnt, &ns->mnt_visible_mounts, mnt_ns_visible) {
+ 		const struct super_block *sb_visible = mnt->mnt.mnt_sb;
+ 		struct mount *child;
+@@ -6605,12 +6606,16 @@ static bool mnt_already_visible(struct mnt_namespace *ns,
+ 		if (sb_visible->s_iflags & SB_I_RESTRICTED_VARIANT)
+ 			continue;
+ 
+-		/* A local view of the mount flags */
+ 		mnt_flags = mnt->mnt.mnt_flags;
+ 
+ 		/* Don't miss readonly hidden in the superblock flags */
+ 		if (sb_rdonly(mnt->mnt.mnt_sb))
+ 			mnt_flags |= MNT_LOCK_READONLY;
++		if (foreign_ns) {
++			if (mnt_flags & MNT_READONLY)
++				mnt_flags |= MNT_LOCK_READONLY;
++			mnt_flags |= MNT_LOCK_ATIME;
++		}
+ 
+ 		/* Verify the mount flags are equal to or more permissive
+ 		 * than the proposed new mount.
+@@ -6629,7 +6634,7 @@ static bool mnt_already_visible(struct mnt_namespace *ns,
+ 		list_for_each_entry(child, &mnt->mnt_mounts, mnt_child) {
+ 			struct inode *inode = child->mnt_mountpoint->d_inode;
+ 			/* Only worry about locked mounts */
+-			if (!(child->mnt.mnt_flags & MNT_LOCKED))
++			if (!foreign_ns && !(child->mnt.mnt_flags & MNT_LOCKED))
+ 				continue;
+ 			/* Is the directory permanently empty? */
+ 			if (!is_empty_dir_inode(inode))
+@@ -6649,14 +6654,19 @@ static bool mount_too_revealing(const struct super_block *sb, int *new_mnt_flags
+ 	const unsigned long required_iflags = SB_I_NOEXEC | SB_I_NODEV;
+ 	struct mnt_namespace *ns = current->nsproxy->mnt_ns;
+ 	unsigned long s_iflags;
 -
--	for (idx = 0; idx < new_map->nr_extents; idx++) {
--		if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
--			extent0 = &new_map->extent[idx];
--		else
--			extent0 = &new_map->forward[idx];
--		if (extent0->lower_first == 0)
--			break;
--
--		extent0 = NULL;
--	}
+-	if (ns->user_ns == &init_user_ns)
+-		return false;
++	bool foreign_ns;
  
--	if (!extent0)
-+	if (!idmap_maps_root(new_map))
- 		return true;
+ 	/* Can this filesystem be too revealing? */
+ 	if (!(sb->s_type->fs_flags & FS_USERNS_MOUNT_RESTRICTED))
+ 		return false;
  
- 	if (map_ns == file_ns) {
-@@ -938,6 +942,103 @@ static bool verify_root_map(const struct file *file,
- 	return true;
- }
- 
-+static int validate_and_insert_extent(struct uid_gid_map *new_map,
-+				      struct uid_gid_extent *extent)
-+{
-+	if ((extent->first == (u32)-1) || (extent->lower_first == (u32)-1))
-+		return -EINVAL;
-+
-+	if ((extent->first + extent->count) <= extent->first)
-+		return -EINVAL;
-+	if ((extent->lower_first + extent->count) <= extent->lower_first)
-+		return -EINVAL;
-+
-+	if (mappings_overlap(new_map, extent))
-+		return -EINVAL;
-+
-+	if (new_map->nr_extents >= UID_GID_MAP_MAX_EXTENTS)
-+		return -EINVAL;
-+
-+	return uid_gid_map_insert_extent(new_map, extent);
-+}
-+
-+static void free_new_idmap(struct uid_gid_map *new_map)
-+{
-+	if (new_map->nr_extents > UID_GID_MAP_MAX_BASE_EXTENTS) {
-+		kfree(new_map->forward);
-+		kfree(new_map->reverse);
-+	}
-+	memset(new_map, 0, sizeof(*new_map));
-+}
-+
-+static int resolve_new_idmap(struct uid_gid_map *new_map,
-+			     struct uid_gid_map *parent_map)
-+{
-+	unsigned int idx;
-+
-+	if (new_map->nr_extents == 0)
-+		return -EINVAL;
-+
-+	for (idx = 0; idx < new_map->nr_extents; idx++) {
-+		struct uid_gid_extent *e;
-+		u32 lower_first;
-+
-+		if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
-+			e = &new_map->extent[idx];
-+		else
-+			e = &new_map->forward[idx];
-+
-+		lower_first = map_id_range_down(parent_map,
-+						e->lower_first,
-+						e->count);
-+		if (lower_first == (u32)-1)
-+			return -EPERM;
-+
-+		e->lower_first = lower_first;
-+	}
-+
-+	return uid_gid_map_sort(new_map);
-+}
-+
-+static void commit_new_idmap(struct uid_gid_map *map,
-+			     struct uid_gid_map *new_map)
-+{
-+	if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS) {
-+		memcpy(map->extent, new_map->extent,
-+		       new_map->nr_extents * sizeof(new_map->extent[0]));
-+	} else {
-+		map->forward = new_map->forward;
-+		map->reverse = new_map->reverse;
-+	}
-+	/*
-+	 * Pairs with smp_rmb() in map_id_range_down(), map_id_range_up(),
-+	 * and m_start().
-+	 */
-+	smp_wmb();
-+	map->nr_extents = new_map->nr_extents;
-+	memset(new_map, 0, sizeof(*new_map));
-+}
-+
-+static bool unpriv_idmap_permitted(const struct user_namespace *ns,
-+				   const struct cred *cred, int cap_setid,
-+				   unsigned long ns_flags,
-+				   const struct uid_gid_map *new_map)
-+{
-+	u32 id;
-+
-+	if (new_map->nr_extents != 1 || new_map->extent[0].count != 1 ||
-+	    !uid_eq(ns->owner, cred->euid))
++	foreign_ns = !ns_capable_noaudit(ns->user_ns, CAP_SYS_ADMIN);
++	if (ns->user_ns == &init_user_ns && !foreign_ns)
 +		return false;
 +
-+	id = new_map->extent[0].lower_first;
-+	if (cap_setid == CAP_SETUID)
-+		return uid_eq(make_kuid(ns->parent, id), cred->euid);
-+	if (cap_setid == CAP_SETGID)
-+		return !(ns_flags & USERNS_SETGROUPS_ALLOWED) &&
-+		       gid_eq(make_kgid(ns->parent, id), cred->egid);
-+	return false;
-+}
-+
- /*
-  * Parse the decimal u32 at *pos, up to the next whitespace or NUL, and
-  * leave *pos pointing at that character.
-@@ -966,8 +1067,7 @@ static ssize_t map_write(struct file *file, const char __user *buf,
- {
- 	struct seq_file *seq = file->private_data;
- 	struct user_namespace *map_ns = seq->private;
--	struct uid_gid_map new_map;
--	unsigned idx;
-+	struct uid_gid_map new_map = {};
- 	struct uid_gid_extent extent;
- 	char *kbuf, *pos, *next_line;
- 	ssize_t ret;
-@@ -1002,8 +1102,6 @@ static ssize_t map_write(struct file *file, const char __user *buf,
- 	 */
- 	mutex_lock(&userns_state_mutex);
- 
--	memset(&new_map, 0, sizeof(struct uid_gid_map));
--
- 	ret = -EPERM;
- 	/* Only allow one successful write to the map */
- 	if (map->nr_extents != 0)
-@@ -1052,98 +1150,28 @@ static ssize_t map_write(struct file *file, const char __user *buf,
- 		if (*pos != '\0')
- 			goto out;
- 
--		/* Verify we have been given valid starting values */
--		if ((extent.first == (u32) -1) ||
--		    (extent.lower_first == (u32) -1))
--			goto out;
--
--		/* Verify count is not zero and does not cause the
--		 * extent to wrap
--		 */
--		if ((extent.first + extent.count) <= extent.first)
--			goto out;
--		if ((extent.lower_first + extent.count) <=
--		     extent.lower_first)
--			goto out;
--
--		/* Do the ranges in extent overlap any previous extents? */
--		if (mappings_overlap(&new_map, &extent))
--			goto out;
--
--		if ((new_map.nr_extents + 1) == UID_GID_MAP_MAX_EXTENTS &&
--		    (next_line != NULL))
--			goto out;
--
--		ret = uid_gid_map_insert_extent(&new_map, &extent);
-+		ret = validate_and_insert_extent(&new_map, &extent);
- 		if (ret < 0)
- 			goto out;
- 		ret = -EINVAL;
- 	}
--	/* Be very certain the new map actually exists */
-+
- 	if (new_map.nr_extents == 0)
- 		goto out;
- 
- 	ret = -EPERM;
--	/* Validate the user is allowed to use user id's mapped to. */
- 	if (!new_idmap_permitted(file, map_ns, cap_setid, &new_map))
- 		goto out;
- 
--	ret = -EPERM;
--	/* Map the lower ids from the parent user namespace to the
--	 * kernel global id space.
--	 */
--	for (idx = 0; idx < new_map.nr_extents; idx++) {
--		struct uid_gid_extent *e;
--		u32 lower_first;
--
--		if (new_map.nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
--			e = &new_map.extent[idx];
--		else
--			e = &new_map.forward[idx];
--
--		lower_first = map_id_range_down(parent_map,
--						e->lower_first,
--						e->count);
--
--		/* Fail if we can not map the specified extent to
--		 * the kernel global id space.
--		 */
--		if (lower_first == (u32) -1)
--			goto out;
--
--		e->lower_first = lower_first;
--	}
--
--	/*
--	 * If we want to use binary search for lookup, this clones the extent
--	 * array and sorts both copies.
--	 */
--	ret = uid_gid_map_sort(&new_map);
-+	ret = resolve_new_idmap(&new_map, parent_map);
- 	if (ret < 0)
- 		goto out;
- 
--	/* Install the map */
--	if (new_map.nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS) {
--		memcpy(map->extent, new_map.extent,
--		       new_map.nr_extents * sizeof(new_map.extent[0]));
--	} else {
--		map->forward = new_map.forward;
--		map->reverse = new_map.reverse;
--	}
--	smp_wmb();
--	map->nr_extents = new_map.nr_extents;
--
-+	commit_new_idmap(map, &new_map);
- 	*ppos = count;
- 	ret = count;
- out:
--	if (ret < 0 && new_map.nr_extents > UID_GID_MAP_MAX_BASE_EXTENTS) {
--		kfree(new_map.forward);
--		kfree(new_map.reverse);
--		map->forward = NULL;
--		map->reverse = NULL;
--		map->nr_extents = 0;
--	}
--
-+	free_new_idmap(&new_map);
- 	mutex_unlock(&userns_state_mutex);
- 	kfree(kbuf);
- 	return ret;
-@@ -1213,20 +1241,8 @@ static bool new_idmap_permitted(const struct file *file,
- 	/* Don't allow mappings that would allow anything that wouldn't
- 	 * be allowed without the establishment of unprivileged mappings.
- 	 */
--	if ((new_map->nr_extents == 1) && (new_map->extent[0].count == 1) &&
--	    uid_eq(ns->owner, cred->euid)) {
--		u32 id = new_map->extent[0].lower_first;
--		if (cap_setid == CAP_SETUID) {
--			kuid_t uid = make_kuid(ns->parent, id);
--			if (uid_eq(uid, cred->euid))
--				return true;
--		} else if (cap_setid == CAP_SETGID) {
--			kgid_t gid = make_kgid(ns->parent, id);
--			if (!(ns->flags & USERNS_SETGROUPS_ALLOWED) &&
--			    gid_eq(gid, cred->egid))
--				return true;
--		}
--	}
-+	if (unpriv_idmap_permitted(ns, cred, cap_setid, ns->flags, new_map))
++	if (foreign_ns && current_chrooted())
 +		return true;
++
+ 	s_iflags = sb->s_iflags;
+ 	if ((s_iflags & required_iflags) != required_iflags) {
+ 		WARN_ONCE(1, "Expected s_iflags to contain 0x%lx\n",
+@@ -6671,7 +6681,7 @@ static bool mount_too_revealing(const struct super_block *sb, int *new_mnt_flags
+ 	if (s_iflags & SB_I_RESTRICTED_VARIANT)
+ 		return false;
  
- 	/* Allow anyone to set a mapping that doesn't require privilege */
- 	if (!cap_valid(cap_setid))
+-	return !mnt_already_visible(ns, sb, new_mnt_flags);
++	return !mnt_already_visible(ns, sb, new_mnt_flags, foreign_ns);
+ }
+ 
+ bool mnt_may_suid(struct vfsmount *mnt)
 -- 
 2.47.3
 
