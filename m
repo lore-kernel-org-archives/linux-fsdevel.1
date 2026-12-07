@@ -1,132 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681473;
-	b=fSta+fKwsIkBLbwuJIswz0fqfa79jyJPJBcqFxBURtwRVHpHCzdesoJZVXeDJjBIvYJ7
-	 sYmNopt0GZgY/9CNW+/f0qwIBkjexb4ysA3CtjQqJ5virb9A8cmQx0brt6yKmupQusUa1
-	 OesI21mi0fIP5PijftosqzX//QQvevoTWpcpZSsu7Je87hvy6NPnpdPnavjNQQl3H/wJX
-	 4bMctlUk2bYOqFexg+W90/cNQZGaq6/9Vfzxd3WBG1kYXBkmgzQ5nSRDpeILrklkEMEAB
-	 SfW5FG6z+fwQHM9nuG8UUEDvIqOMD1IKWHc24HHWFAhg6nvii5cbZunOtUprj4eIfOQ==
+	t=1796682008;
+	b=a0ipwVLdMgDXB7DiGXLl4OTilq9TPeWdcTzUIxDE6hhmKmF+J1V+x8ZJa8TIsyqRzp7P
+	 IyPc4BohpXOL+1erPIWXvIYLlGdAsxWuwLS7DLx7p4vrIteOVZT82WL5E9nlGHcw2rhJa
+	 oEu/R1+naR1qCzP7qBXK7Y5Yud5MJ0KhlBi0mWjQhNE5f/D5ITfMQ2JHFOOCmwd2eDadY
+	 D5e4MJn/4cvl6wflkioYO6sfT5fC9Rw1UIKH5YQygLPR+ArhC7RzE9UXcnR2iT5z4WaRw
+	 zBtv7MUdmQN0Xta6PS+HywB+zbFACQa0Mq6QJgmTb13xWLBgpPJL5F+aiYpU0eVP9Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681473;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=aPRY2T0hDHJ7ljfqxo53WJwF1dunh5AimLCs8tPkY+g=;
-	b=Gu0CNvxxWT7OZgJOwaC8CCOgNTPGJBwRSx78YSXgmNmjHFmYTu6Qu/2pazzXg46vtsaT
-	 XX4oiIlVNXiLthQb2yCNxn3j1AFWo7iISZgmXDFzXiXOxikYGK02b5nJTPkMbU3/Oarlf
-	 rrZTGg7qsmanHuzgbc+h9wCmhv4inhPWq2OXMDafW1tsgCiesdQnBfSop7lUf5zROieRO
-	 U/tZ9Dj1ghi8XITrPSy5pUFz0po15fslZzYFiaNYJrB28+UgVHRaGEth68d9uls2Br/d4
-	 yt2AaYtpuIy7fHJkYAMReih68sVDUpecw/R+5aNs7zIj5G7pURls0HB2wlyX+zfIaGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682008;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=URiTQWThNosTWW7MXTWD5fPohRcsgeXSSqcwCmc6teo=;
+	b=LQCoVGxs3BAehiZyOkLpYyv02Mpdm+dyQFz2qM6G32wtap7OGjR/P2qGyDm6A2xZAmCx
+	 HJnIpfpAf0gZ6BT7DLwC1sbJnICEHR/w4Y77qkCJduzi6ZxZFTkZoOpjITa2SJMePiWSg
+	 l1+LjEZIjr6UJYsf8NYLvLaCgGlGQJD1FRXmcE80iJv46nJWqbW7pyjdz8fnl/GCxyqa5
+	 5m3jjbKbt2Sjn6ZaSYykUnfRJEUA1ERUmy79L6MYaubT530dhSCr1T/VwaD/FzSodGAKw
+	 8ElVlgvs85NWbIgF9ZJuEsFLrrlLjPYJt4GaxV7W0E6xJhmgZKGaVHBEongadnKmhKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ltd2glVp;
-	arc=none smtp.remote-ip=74.125.224.46
-Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jep8dUMj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 118AD606A690
-	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 22:11:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 118AD606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38592606A32D;
+	Mon,  7 Dec 2026 22:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ltd2glVp
-Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-67db35e7953so3490398d50.0
-        for <linux-fsdevel@vger.kernel.org>; Mon, 07 Dec 2026 14:11:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796681471; x=1797286271; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aPRY2T0hDHJ7ljfqxo53WJwF1dunh5AimLCs8tPkY+g=;
-        b=ltd2glVpZhEjau3XRfKFA6uzHj5u8/LoEAxQLbC0tGOikuBA2RPiKTf4MaCuidIVMd
-         FpqValmmCLmum/ZRqLWTtE8WKu/BMhZsqpJ/CApSRNo2ixg2dip/8DK7+C9YZqJH5HHg
-         40HMpOH2OFTwxJwKPrJHN0TMi7wl3wpw9ma6tK52/yFi1VWh5ZLH0l0BSpfN7AaP0irW
-         3FzsF3yosW+OsSMkzGKXNyD3fzi0K9e4gAXvR2qaGSIVP8xZYRbMPsWwzKdnqRfUTX0G
-         9pyd+U+u7StZE0nGz5KZasbhaQxLQZCsiI/2jOrTPHg27hIXVcf6TZMMeS1TAjvz4QJg
-         OiJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796681471; x=1797286271;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=aPRY2T0hDHJ7ljfqxo53WJwF1dunh5AimLCs8tPkY+g=;
-        b=ob/dAqRN7Q4bdalPwoyPIGceBzlyaMAxph9uv4cafNtlhp9CeYXJkfSoJYY0OM4fA7
-         rxtovNWf4wxhZSDPBL0PCTDrU0KP03mhBek4fLAK8TuOLLqgdRMjP6cXuLdGbtXCsQgl
-         /bBhril3rbdzHNSDxP8YOGtSbza85z5TX9OlA8yVJaEMyzUZjUKZBp/AUVh1ybSJo6ub
-         XT8fXci0JlU33vELhsjXT1FxFHeaX1YcxH2s4cPsSCpSbUeHRBOyEdxo/Sl8gxzMq5yL
-         a7o7DSO8CNk/u0hJMuFl5Hui5+5QrtqOOgeRLM/62wiPhKWYvX/Ic2cHI6IbkV8sK7Il
-         Nxqw==
-X-Forwarded-Encrypted: i=1; AL+hErEQCD/7Ya54Mk9bKnsVWuj9uThWutwQ1gQywY+aIbmT4UNRHRD2ItoaYJftb/iMcHfnujqSYodFQJNLAtIy@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjw4H2/i8I/gVlvsHnChglc+eK+QPrxywpnGctCMTfHU5BTIJ0
-	dbSHZZokVg+5w7GEuUfCkTur6B4fW8SNxpsXO3OyzbRzgOdrpkdRALn2foogIVpQg7I5YZgIX7q
-	9s+V3
-X-Gm-Gg: AZFdTZd+yduMVYlH8Bh6998fBs2XAm4IjlG+gNypNUKUEl+1aMDlThRCEBIN5XjPXBl
-	JSUAj2hDcovWYadGBpkOpwD+kUtDvfDZHfM0z+KAiEuwxVm2VJe8KM0JRYKkw3bNZe4Nl6TQ4cs
-	x4ZDth2dIDT5/41SI5bS8MjQTlmiT1mvHzgwXjqZ/+vF3K49BdoCF4VQjxvs32JnxexBMsdPyB6
-	wByDDatoLRClOi9P1mYrhb+30XPkjj01AuVAMq+y2WpsFlO6e7PIW2OiVwHqf5lUB318ExcxSbd
-	ES6GTnYmcu9ijndZj37mg/c4WQjrjETDmHlYXH0nJy9bqZQLBCAD6yLgQAgU71WZKgnb1vrX0lX
-	RPCLQhrAbgWdfrC0x8Ss5LtSL3XURgtHjucXrjpYRrQMbatvKCd1t8M+kxdZnampMC8sEcRTYfq
-	pYvyO4VLqXG/mix0FrW4ZumYFOVveqgnW+Wdvz9k+5dXJkgglnILQrP7Eg4YONiacdDXcrdNjRT
-	fTtf+6QNUFPi6Pc/QA3WpOyIEsOMKfI8ZXJ0OI+WMe3AyaxXwS7gQc9+JG973bUMy9bkLb2Pcwh
-	GgbW11W1A4EY45CaRiK3wSdZ4Jrg5+m1xxP2RdyeO5lDMjbvRyN83NQDCK/QKtGXr/b6xMBTIoW
-	fTh04lWWm8JEGvMeX/nbsIWgXxaaudsm3/cWrN0cScdFjqDaksYv+hJw69tudA7u+A6qh34W7GK
-	ViQOIjvtIHEvGiby22D+k=
-X-Received: by 2002:a05:690e:12cb:b0:67d:a69f:b31e with SMTP id 956f58d0204a3-67f724a34f3mr4191547d50.109.1796681471075;
-        Mon, 07 Dec 2026 14:11:11 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:f33d:3145:e744:5227? ([2600:1700:6476:1430:f33d:3145:e744:5227])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0c08479asm5327015d50.8.2026.12.07.14.11.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 14:11:10 -0800 (PST)
-Message-ID: <23335df273ad7e69b85907b34f707e24bdbb497c.camel@dubeyko.com>
-Subject: Re: [PATCH v3] hfs: reject b-tree node sizes other than 512 bytes
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Mar Dominguez <mar@talkjune.com>, John Paul Adrian Glaubitz
-	 <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 14:11:09 -0800
-In-Reply-To: <KAvqzgZqK2um4RMFOgD9QYWvCXEJPqY4bPiS@talkjune.com>
-References: <KAvqzgZqK2um4RMFOgD9QYWvCXEJPqY4bPiS@talkjune.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jep8dUMj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2767F1F00A04;
+	Mon,  7 Dec 2026 22:19:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796682007;
+	bh=URiTQWThNosTWW7MXTWD5fPohRcsgeXSSqcwCmc6teo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=jep8dUMj+uvSsvgV2jgN9TBIPMMzLDgNnal+0yhi5nWtN+S89WxHgImbi6Uf5PM2S
+	 bDbvUIHj2zXIn8+d5qvVV3sKytQG8Di0gztOjHXMqOB3Xu+mVhFBQJSMJxf6eKTF2p
+	 w+7rYxcEV30psBs6uZUKzFTe6Vo/Sg4wXCOVDSunvZkRuLoNlDmnN32Pcng/oRzyMS
+	 38vYXwZpNaMTYZyhoEq9NsSpgd3hgxMmoZA2cpZxOSrkF1+o2Hwm4Zi//gRF0WpUZr
+	 wnFccCbPhTjYfLdvnaeY9992j5M+MmAD3+w4blyMERTomkxW8oDAORuI6ZgqcgD32f
+	 +KDRVPvs8Vzbw==
+Message-ID: <00ed316a-aa99-460d-9be0-90cc22c6a204@kernel.org>
+Date: Mon, 7 Dec 2026 23:19:45 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -136,119 +51,157 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 03/31] mm/shmem: reject userfaultfd fills during hole
+ punch
+To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@hansenpartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ SJ Park <sj@kernel.org>, stable@vger.kernel.org,
+ Chris Mason <mason@kernel.org>, "Jose A. Perez de Azpillaga"
+ <azpijr@gmail.com>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-3-9aad65727632@kernel.org>
+ <axcgU_-Fxl0pmi6y@shutemov.name>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <axcgU_-Fxl0pmi6y@shutemov.name>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, 2026-12-07 at 21:24 +0000, Mar Dominguez wrote:
-> HFS b-tree nodes are always 512 bytes.=C2=A0 Inside Macintosh: Files says
-> the nodes of a B*-tree file are "512 bytes long", and TN1150 says "In
-> an HFS B-tree, nodes always have a fixed size of 512 bytes".=C2=A0 But
-> hfs_btree_open() only checks that the node size in the header node is
-> a power of two, so it accepts any node size from 1 byte to 32 KiB.
->=20
-> hfs_bnode_write(), hfs_bnode_clear(), hfs_bnode_copy() and
-> hfs_bnode_move() only use a node's first page.=C2=A0 On a crafted image
-> whose catalog or extents tree has nodes larger than PAGE_SIZE, a
-> change
-> to that tree can write up to 28 KiB past that page (with 4 KiB
-> pages).
->=20
-> Reject any node size other than 512 bytes when the catalog or extents
-> tree is opened, and log it.=C2=A0 A 512-byte node never crosses a page
-> boundary, so the write helpers stay within node->page[0].
->=20
-> Found and written with an LLM coding assistant.
->=20
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
-> Signed-off-by: Mar Dominguez <mar@talkjune.com>
-> ---
-> Changes in v3:
-> - Use SZ_512 (and include <linux/sizes.h> in
-> include/linux/hfs_common.h)
-> =C2=A0 for HFS_BTREE_NODE_SIZE (thanks, Slava).
-> - Link to v2:
-> https://lore.kernel.org/linux-fsdevel/cqBIXnOxXx3ey7plxkEtHUghzAOub4g70HW=
-j@talkjune.com/
->=20
-> Changes in v2:
-> - Accept only 512-byte nodes, as Inside Macintosh and TN1150 define
-> =C2=A0 them for HFS (thanks, Slava), instead of making the write helpers
-> =C2=A0 walk the pages of larger nodes.=C2=A0 This replaces v1 patches 1 a=
-nd 2.
-> - Drop the KUnit patch: its cases were for nodes larger than a page.
-> - Link to v1:
-> https://lore.kernel.org/linux-fsdevel/MNEd8Lar2cPfPtaOkVL2PispJ3ysmgFipjn=
-u@talkjune.com/
->=20
-> Built with W=3D1 for fs/hfs/ and fs/hfsplus/ on hfs/for-next
-> (a2c27efbbd43)
-> and checked with checkpatch.pl --strict; applies cleanly to mainline
-> as
-> well.=C2=A0 Runtime behavior is unchanged from v2 (tested with an x86_64
-> KASAN
-> build with CONFIG_DEBUG_VM under QEMU on hfs/for-next).
->=20
-> =C2=A0fs/hfs/btree.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 | 5 +++--
-> =C2=A0include/linux/hfs_common.h | 3 +++
-> =C2=A02 files changed, 6 insertions(+), 2 deletions(-)
->=20
-> diff --git a/fs/hfs/btree.c b/fs/hfs/btree.c
-> index f07038403..21ab54585 100644
-> --- a/fs/hfs/btree.c
-> +++ b/fs/hfs/btree.c
-> @@ -11,7 +11,6 @@
-> =C2=A0
-> =C2=A0#include <linux/pagemap.h>
-> =C2=A0#include <linux/slab.h>
-> -#include <linux/log2.h>
-> =C2=A0
-> =C2=A0#include "btree.h"
-> =C2=A0
-> @@ -229,8 +228,10 @@ struct hfs_btree *hfs_btree_open(struct
-> super_block *sb, u32 id, btree_keycmp ke
-> =C2=A0	tree->depth =3D be16_to_cpu(head->depth);
-> =C2=A0
-> =C2=A0	size =3D tree->node_size;
-> -	if (!is_power_of_2(size))
-> +	if (size !=3D HFS_BTREE_NODE_SIZE) {
-> +		pr_err("invalid node size %u\n", size);
-> =C2=A0		goto fail_folio;
-> +	}
-> =C2=A0	if (!tree->node_count)
-> =C2=A0		goto fail_folio;
-> =C2=A0	switch (id) {
-> diff --git a/include/linux/hfs_common.h b/include/linux/hfs_common.h
-> index eb119a1c5..b2800721c 100644
-> --- a/include/linux/hfs_common.h
-> +++ b/include/linux/hfs_common.h
-> @@ -7,6 +7,8 @@
-> =C2=A0#ifndef _HFS_COMMON_H_
-> =C2=A0#define _HFS_COMMON_H_
-> =C2=A0
-> +#include <linux/sizes.h>
-> +
-> =C2=A0#ifdef pr_fmt
-> =C2=A0#undef pr_fmt
-> =C2=A0#endif
-> @@ -532,6 +534,7 @@ struct hfs_btree_header_rec {
-> =C2=A0
-> =C2=A0/* HFS BTree misc info */
-> =C2=A0#define HFS_TREE_HEAD				0
-> +#define HFS_BTREE_NODE_SIZE			SZ_512	/* The only
-> HFS node size */
-> =C2=A0#define HFS_BTREE_HDR_MAP_REC_INDEX		2	/* Map
-> (bitmap) record in Header node */
-> =C2=A0#define HFS_BTREE_MAP_NODE_REC_INDEX		0	/* Map
-> record in Map Node */
-> =C2=A0
->=20
-> base-commit: a2c27efbbd43d2e3756860ebd1bf891d7481f2c5
+On 12/7/26 22:18, Kiryl Shutsemau (Meta) wrote:
+> On Fri, Dec 04, 2026 at 01:49:54PM +0100, David Hildenbrand (Arm) wrote:
+>> While punching a shmem/tmpfs hole, regular page faults in the range wait
+>> for the hole punch to finish, but UFFDIO_COPY, UFFDIO_ZEROPAGE and
+>> UFFDIO_CONTINUE keep mapping pages into it. The hole punch must then
+>> repeatedly walk the file's VMAs to unmap these pages, while holding
+>> i_rwsem.
+> 
+> The patch looks okay, but read faults have a very similar gap through
+> fault-around. ->map_pages() runs before ->fault(), so a read fault on a
+> page the hole punch has not reached yet maps it without going through
+> shmem_falloc_wait():
+> 
+>   do_read_fault()
+>     do_fault_around()
+>       filemap_map_pages()
+>         next_uptodate_folio()        /* uptodate and unlocked */
+>         filemap_map_folio_range()    /* VM_FAULT_NOPAGE for vmf->address */
+>     return                           /* ->fault() is never called */
+> 
+>   reader                             fallocate(PUNCH_HOLE)
+>   ======                             =====================
+>                                      i_private = &shmem_falloc
+>                                      unmap_mapping_range()
+>   load at index i
+>     filemap_map_pages()
+>       maps the window around i
+>                                      shmem_undo_range()
+>                                        truncate_cleanup_folio(i)
+>                                          unmap_mapping_folio()
+>                                            walks every VMA over i
+>   load ahead of the scan again
+>     ...                                ...
+> 
+> All it takes is read access and a MAP_PRIVATE mapping, same as with
+> UFFDIO_CONTINUE.
+> 
+> Do we want a custom ->map_pages() for shmem that serializes against
+> hole punch the same way? It could bail out when the fault-around window
+> overlaps the range being punched and let ->fault() wait in
+> shmem_falloc_wait().
+> 
+> Something like this (only build-tested):
 
-Thanks for the fix. Looks good.
+That makes sense to me. Can you send this out? Thanks!
 
-Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Tested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+-- 
+Cheers,
 
-Thanks,
-Slava.
+David
