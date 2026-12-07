@@ -1,93 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673551;
-	b=pjW6DR178eJi21yKtaTASrcITChWZwwLbJ+JEELy0mFENM76g7ufg1UeIvEY+ma3OA1r
-	 YGLRAwJ4+SMRAfEgyr0yLPEzy7arE8/1XQoznDoL+jsBEuxNRR9GRmyHpLMl6upFFhRKm
-	 0CS5wANJsdeIHwZhMyLG4NtkKKY+u4LOb1x4i2XI02O8fhYYFY8AXiMnT45zQP5W5IfA0
-	 RwXJrAci5eDhEL8p1XcXR/W+ktiAhp3UNYNaarYruEjea33rGDU34XSoEKQ6PFQOfMe3u
-	 qwZa87BPgNC/wI886G2+CnfPVD8txhOWv69CGk9Flcursdp8AkdC+ghs1L0bAbtw8PQ==
+	t=1796674149;
+	b=zKVvc8aJfIQPzRn+ejMB1c63BXTXNkWm7bqutSR2zhSj/rFDlhCXUqKBP2ooDXwCkuch
+	 7UpiV7bUPgZ9P6XW0TS0yJHzBTkrGH5Kkw2h3pKfbD9B3bjN09pMrDqu8MWVQlba9emYP
+	 fOm/urrg14Q87PQe0Eix1t1SKA3J7s9rfsYXq+wr3YPVIyGXTt54UwPSU46uFpQB88WO3
+	 0ix43qFs+PKxrOBDouZLE6Ps6Tp2zBHJbktebe04cg/iDJJB93wb7kZbesm9gih6GARYD
+	 9SydJiZrXQGXhUAj3fQSI8juHyd/1DoaCqF8wyGvPS501ntE3WKnyko2ACfxDO/XYfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673551;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YWteH0wyMJIE8QHETXLgVTnhMRUHqgwCOftI0ETWKJ8=;
-	b=L2uCRj+AYy1FAw8OjMfuoWmfYAn/rsUonUqvQkxdHQfLggG4B35egBAUl0AONox6YAwU
-	 74Aal0qb4sfvBjoHlru220pj6AxIyPpx1Bbhopd4VvEpx0VPLvYdlXmzAMt6YadxykJ37
-	 q2hXHhIDe6z+UHVcrJpA43+HD0MMlvPllGv0nMqwd1V80oP3/jIJ5k7ySUID3vz5EjzTr
-	 ugcxYhs/c/BGsT5wLtFAIfunL6EXQ8FTmsuU+gphml1A2uwj74HoAb3z2ggWZOkmAPK78
-	 dAYtTUXkfgWRYFrL8x5ugSpQqPagGR9ZGrTulavNFa5Vfz3jMt6xhXQRd1l9LeObxOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674149;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/JBKb+KTlxpMIiEM2QpHeTMmQZzOYRdGvv17FciAkLI=;
+	b=c0Ci3ikD/dUSFyej1x67qzJjPwPCoEp9AUlTJpKe42/Wzl19YqW4EgsCy8rz4PKbn+Et
+	 9VTROpptGaNc5pdmruct7NHSjpQka5jo7GsmsVSM5qngJtkhTMwyIcyjo0X8n2zZeEnE/
+	 5AkCo8MJ0abEm1lfFs7UYIuHp6M9PdNT2yBBTjXzhqGsN7yTuFryKXgOITyTFKLjeDbJt
+	 AiyM+j76dOJ9YlUzMFM/SdU7/UlP083XLKD/B9eT+3EZefOsvnKUvhXR4ksw5XqOQHxE1
+	 +Pww6U3yooUD54VR4eVbFfvebcMauFLlIxQo1sWdr/9lAleyJStNObHnfuKegyYTH4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hdF0Gw1J;
-	arc=none smtp.remote-ip=91.218.175.135
-Received: from mta0.migadu.com (out-135.mta0.migadu.com [91.218.175.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T/jm0uHS";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 792F8606A32D
-	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 19:59:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 792F8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 267CC606A31C;
+	Mon,  7 Dec 2026 20:09:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hdF0Gw1J
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=dk6T0Pu5GhXvbRQxotZwdwJiQjllhbMg2ZvFuq3q9Vg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796673548; v=1; x=1797278348;
- b=hdF0Gw1JcliSDyFlbp1oo678PKZPENDeGXmEY9+0mvver6+F5J8kCm9w2IfW6MRbPD0GSH+H
- Tbe0xTznPfdjzB87dmRPUmCn97ci7e6TzDkVCg8YabyOHHlCkPtLbDoMOSkSJq8ThrqgC9lfmyK
- BE45whJxUC9gZ0idWR58tIbI=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id e7c4f6f3afcc2ec6;
-	Mon, 07 Dec 2026 19:59:08 +0000
-X-Mizu-Trace-ID: e7c4f6f3afcc2ec6
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	willy@infradead.org,
-	jack@suse.cz,
-	david@kernel.org,
-	axboe@kernel.dk,
-	Christoph Hellwig <hch@lst.de>,
-	hannes@cmpxchg.org,
-	jlayton@kernel.org,
-	brauner@kernel.org,
-	tz2294@columbia.edu,
-	ritesh.list@gmail.com,
-	chentaotao@didiglobal.com,
-	ziy@nvidia.com,
-	bigeasy@linutronix.de,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	apopple@nvidia.com,
-	byungchul@sk.com,
-	gourry@gourry.net,
-	joshua.hahnjy@gmail.com,
-	matthew.brost@intel.com,
-	ying.huang@linux.alibaba.com,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	kas@kernel.org,
-	riel@surriel.com,
-	shakeel.butt@linux.dev,
-	kernel-team@meta.com
-Cc: Usama Arif <usama.arif@linux.dev>
-Subject: [PATCH v2 3/3] mm/fadvise: drop folios under writeback on POSIX_FADV_DONTNEED
-Date: Mon,  7 Dec 2026 11:58:07 -0800
-Message-ID: <20261207195856.2262491-4-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261207195856.2262491-1-usama.arif@linux.dev>
-References: <20261207195856.2262491-1-usama.arif@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T/jm0uHS
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 417C51F0093B;
+	Mon,  7 Dec 2026 20:09:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796674149;
+	bh=/JBKb+KTlxpMIiEM2QpHeTMmQZzOYRdGvv17FciAkLI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=T/jm0uHSyWFRmgDOu8fHY7d6S6i334c2vXwesvKQegQXzd/5+dSw1jD13XBx9RiL0
+	 qZS3q+pMQmQ0qxjPPUaZ117DFY/q08TPFp2OIcmmYPbqDb83ZTrdpyTTLPCjWeSLbk
+	 fNsKDY425enwOMrpG89XPb5Vn3dRpU5qNMhyTeBtsLMZFQ0ELGMgHGDmbM5qZ/Bh2I
+	 bI2sTNb/lbzTvhuwElpoBWLgQKsj2zn/UIy4H6CK6jRGJUZZsau3IBhcRxkR6DPZD4
+	 a8bqDYiqn3OyVTUyC1FKnb/vphT0EL7Pk8SpctzGTNcAclyv3DhxZfUcUAKatBX4Bz
+	 YYprS3NOeL9Zg==
+Date: Mon, 7 Dec 2026 22:09:04 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
+Message-ID: <axcSYFV-Cjia8tPy@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
+ <20261207044042.3902629-22-jarkko@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -97,143 +117,73 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207044042.3902629-22-jarkko@kernel.org>
 
-POSIX_FADV_DONTNEED starts writeback on dirty folios but skips folios
-under writeback when invalidating. With large folios one writeback bio
-can hold hundreds of megabytes, none of which leaves writeback until all
-of it completes, so DONTNEED right after writing a new 256 MiB file on
-XFS left all of it cached.
+On Mon, Dec 07, 2026 at 06:40:34AM +0200, Jarkko Sakkinen wrote:
+> Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
+> safely mutate process-wide filesystem state in place before spawning a
+> child into a target namespace set.
+> 
+> Add CLONE_INTO_RUNFD and struct clone_args.runfd
+> (CLONE_ARGS_SIZE_VER3) to spawn a child process directly into a run
+> whose root mount has been installed. Transition the run from
+> RUNFD_NEW through RUNFD_STARTING to RUNFD_RUNNING for the first
+> process so it becomes PID 1, serialize concurrent entrants on waitq
+> until bootstrap resolves, and admit subsequent callers into the running
+> PID namespace until teardown begins.
+> 
+> Derive child credentials from current, require CAP_SYS_ADMIN and
+> CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
+> namespace, preserve caller umask, reset dumpability when exec_state
+> originates outside the target user namespace, commit time namespace vvar
+> mappings after copy_process() succeeds, and look up the live mount
+> namespace root. Call security_namespace_use() for each namespace of
+> the run that current is not a member of. Restrict companion flags to
+> CLONE_VFORK, CLONE_PIDFD, CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP,
+> CLONE_CLEAR_SIGHAND, CLONE_INTO_CGROUP, and CLONE_NNP.
+> 
+> Keep the post-allocation PIDNS_ADDING check under tasklist_lock: a
+> teardown scan between PID allocation and publication can miss the
+> child. For forks that cross into a different PID namespace, also
+> check the ancestors because the caller may not be visible to the scan.
+> For same-namespace forks, rely on fatal_signal_pending() for ancestor
+> teardown as before. Reuse the ancestor check in runfd.
+> 
+> Co-developed-by: David Howells <dhowells@redhat.com>
+> Signed-off-by: David Howells <dhowells@redhat.com>
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-After starting writeback, set PG_dropbehind on the unmapped clean folios
-still under writeback, so that writeback completion drops them as it
-does for RWF_DONTCACHE writes. Set it under the i_pages lock and only on
-clean folios: a folio dirtied later is then accounted in
-WB_DONTCACHE_DIRTY by the dirtying itself, while for a folio already
-dirty it can't be told whether that accounting has happened yet.
+My current standing with clone3() is that it depends:
 
-Skip the folio extending past EOF, which an appender calling DONTNEED
-after each write would otherwise have to read back. Only do this for
-regular files on filesystems that support RWF_DONTCACHE, which are
-prepared to drop folios at writeback completion. Folios whose writeback
-completes in interrupt context, such as overwrites of allocated blocks,
-are not dropped then and stay cached until they are next read or
-reclaimed.
+1. If a container is a task_struct with extra jingles attached, clone3()
+   is actually by force majeure way to go. In the case runfd(), there
+   is nothing but task_struct's. Some of them are pinned with runs
+   but they are still task_structs.
+2. If a container is an object that is not a transmutation of a
+   task_struct i.e. but instead a parallel entity, using clone3()
+   is by force majeure forbidden. Then it absolutely makes sense
+   to have something PIDNS_EMPTY.
 
-On XFS and ext4, new files written with write() or through a shared
-mapping were then dropped within a second of DONTNEED, apart from the
-EOF folio. Writing 300 files of 75-79 MiB through a shared mapping on
-XFS, with DONTNEED after each, grew the page cache by 19 to 23 GiB
-before and by 3 to 4 MiB with this.
+What is quite interesting neutral observation about Cells and runfd()
+and somehow intriguing is that they are completely disjoint. I.e.  you
+can have both features in the same kernel image without them fighting
+with each other (tested with few minor tweaks). It's just fascinating
+how you can end up from so completely different angles to two different
+features aiming the similar goals with no much at all intersection.
 
-Signed-off-by: Usama Arif <usama.arif@linux.dev>
----
- mm/fadvise.c  | 42 ++++++++++++++++++++++++++++++++++++++++++
- mm/filemap.c  | 10 ++++++++++
- mm/internal.h |  2 ++
- 3 files changed, 54 insertions(+)
+Considering just how complex both are, I just think what are the odds
+of this happening but that's how it is. There goes my lottery...
+Anyway, for what it is worth you could have them as independent
+defence layers too.
 
-diff --git a/mm/fadvise.c b/mm/fadvise.c
-index b63fe21416ff21..3cc85731233d1e 100644
---- a/mm/fadvise.c
-+++ b/mm/fadvise.c
-@@ -13,6 +13,7 @@
- #include <linux/fs.h>
- #include <linux/mm.h>
- #include <linux/pagemap.h>
-+#include <linux/folio_batch.h>
- #include <linux/backing-dev.h>
- #include <linux/fadvise.h>
- #include <linux/writeback.h>
-@@ -28,6 +29,42 @@
-  * deactivate the pages and clear PG_Referenced.
-  */
- 
-+/*
-+ * Folios under writeback cannot be invalidated. Mark the unmapped ones
-+ * dropbehind so that writeback completion drops them, as for RWF_DONTCACHE.
-+ */
-+static void fadvise_mark_dropbehind(struct address_space *mapping,
-+				    pgoff_t start, pgoff_t end)
-+{
-+	loff_t isize = i_size_read(mapping->host);
-+	struct folio_batch fbatch;
-+	pgoff_t index = start;
-+	unsigned int i;
-+
-+	folio_batch_init(&fbatch);
-+	while (filemap_get_folios_tag(mapping, &index, end,
-+				      PAGECACHE_TAG_WRITEBACK, &fbatch)) {
-+		for (i = 0; i < folio_batch_count(&fbatch); i++) {
-+			struct folio *folio = fbatch.folios[i];
-+
-+			/* Don't mark the EOF folio, appenders write it again */
-+			if (folio->index < start ||
-+			    folio_next_index(folio) - 1 > end ||
-+			    folio_next_pos(folio) > isize)
-+				continue;
-+			if (folio_test_dropbehind(folio) ||
-+			    !folio_trylock(folio))
-+				continue;
-+			if (folio->mapping == mapping && !folio_mapped(folio) &&
-+			    folio_test_writeback(folio))
-+				filemap_mark_dropbehind(mapping, folio);
-+			folio_unlock(folio);
-+		}
-+		folio_batch_release(&fbatch);
-+		cond_resched();
-+	}
-+}
-+
- int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
- {
- 	struct inode *inode;
-@@ -143,6 +180,11 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
- 		if (end_index >= start_index) {
- 			unsigned long nr_failed = 0;
- 
-+			if (S_ISREG(inode->i_mode) &&
-+			    (file->f_op->fop_flags & FOP_DONTCACHE))
-+				fadvise_mark_dropbehind(mapping, start_index,
-+							end_index);
-+
- 			/*
- 			 * It's common to FADV_DONTNEED right after
- 			 * the read or write that instantiates the
-diff --git a/mm/filemap.c b/mm/filemap.c
-index fc97c41ed98afe..0b99954a1f6e8e 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -1655,6 +1655,16 @@ static bool filemap_clear_dropbehind(struct address_space *mapping,
- 	return cleared;
- }
- 
-+void filemap_mark_dropbehind(struct address_space *mapping, struct folio *folio)
-+{
-+	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
-+
-+	xa_lock_irq(&mapping->i_pages);
-+	if (!folio_test_dirty(folio))
-+		folio_set_dropbehind(folio);
-+	xa_unlock_irq(&mapping->i_pages);
-+}
-+
- /* A lookup without FGP_DONTCACHE keeps a clean folio cached */
- static void filemap_lookup_clear_dropbehind(struct address_space *mapping,
- 					    struct folio *folio, fgf_t fgp_flags)
-diff --git a/mm/internal.h b/mm/internal.h
-index 8942e57744a96e..50d57ed212818b 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -626,6 +626,8 @@ static inline void hugetlb_folio_restore_rsv_on_unmap(struct vm_area_struct *vma
- #endif
- int folio_unmap_invalidate(struct address_space *mapping, struct folio *folio,
- 			   gfp_t gfp);
-+void filemap_mark_dropbehind(struct address_space *mapping,
-+			     struct folio *folio);
- 
- void page_cache_ra_order(struct readahead_control *, struct file_ra_state *);
- void force_page_cache_ra(struct readahead_control *, unsigned long nr);
--- 
-2.53.1-Meta
+That proves at least the claim I originally had i.e., that I'm not
+doing the same thing as Cells BUT without weighting over another.
+This is actually really favoring property for both patch sets.
 
+I.e., just formally speaking, I've not formally stepped over anyone's
+toes ;-) I've done zero lines of code of that. Weird.
+
+Br, Jarkko
+   
