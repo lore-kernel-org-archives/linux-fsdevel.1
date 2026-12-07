@@ -1,114 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633012;
-	b=WhgZBCpcuukhy7m8Xr3CpmeuFk2KncXCZz5EgS6donLFht8YrtV1DcQHjRwu9los6Q2i
-	 jAVKd9bj/W8qdDrXPyP3B0uAAx0e+MVEHeIB723Jgmp+gmyUuClJq0oHRtAat9UncpY3d
-	 3wYBs4Pg+aZ0N/+PfZEYRl6azAcPBQ7bmrlW3kq9Kzklq0hFrGYAYjyqe8GeEl4TAG1XC
-	 tvuYBSGpYW1QYjK2N8mG9eSl977lCUL5+zvRydiP3UYKue63cmXB+dRNbe63Zhim08Gr8
-	 wOkOvfmwHBlHPZHN1THIZ2NpQlVxfde0MMHPz2liUTiQ3EXXmFlNFSGwLt703evoyAg==
+	t=1796635152;
+	b=xU8tAT0jHHitBv/H335jDf2kRvHOUHMZJtEgfT/gqtwQgZo/CVSsHjgI+pypPIcEUHgK
+	 0LtrUcZcdmvAPWhErfIkb+LLOC/syVKarWFWbawjgah6gOZ+udp3JMeC0AL5t2em+wYhX
+	 G4hIXNOhgSzVY7hJY6OlBp+o3LCUgjGLCzXxwgpbvUBID4aJIRelxtpDPv/JKiRQexZNW
+	 zOFO4T6uGMhjRsOkqv9Z1kVbPZ4ZdRF2Oyc/S8Nt4zDylR/IODUZ+wMcX4jExpmnEG10y
+	 2JQFZjVW8fbpdHRZ08+UZUPPT6KKKrtz714B4dhA39J34Uj5E3g9ISUf4BKROV9r0Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633012;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dZfRzhpxoIyuQ9og46uwh0ldHM9hpKtsF+QOfzWNORo=;
-	b=xnQLTeG792HWgOyilcB+aIs+JZXO9jvi8uz4fDv0Ya7gvUSw2LYCDvtR+yeAmB7GtXzX
-	 SBBRWNYVhhtFpELtg2zKdLm/N+94iuwtZdO4VRlAucb149HtqyVyBScq7E6iuPvLYvbjk
-	 +j2AaquYJQlURsN7r4sMdCylFsiRD0aWkM6G9ErwQSPn67ax3oLlNE1bK3xlmRHt0EAaL
-	 5suu+y7TUn/GIwmwoEa0+B9Q3Gu5pSzQ9lrW2TgNGu93zG/OCjvuqejaFjhtwMUw1FM0n
-	 Gf1ALe21wqva7eqHznmaPszY8rYy8L+FrxbuNADiq6Mn9Nvqr60GBzLOzYAzQHDo1WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635152;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=3v7wHDNIAtzG3229OTIZQuGOf4CEhloP6z3L4aEu9yU=;
+	b=h6BlEBq7rH0DMgXBlW78UZDUm9Pk73E1wp3Ileg4VkOnIFCTGjekq4hUztfrLHclnNJS
+	 HwDxDvSARwErtqGSNU+DmErp94HFWNa0NVkOccJp6b3TsLZHeJuKU9ixdAAgwIqj6cuvs
+	 xGbFcuvYPMoIbArmt8RYlCAZ0Q1zCp00LfTy7YxC5gw67az+Y6E1cTfUvHQZ19RYeDgpd
+	 gJVGwZFI4KsOdBfkKdgU++UbPB7HD2UicU0DbOqP4BlCR2PnT5b0Ovtc6+aeEaQqsNF8h
+	 YxZRaYVPjSG9iU9yqfn3Ms+iviHNRBMJt5N3EK1TKdAUfh8cJnYuZcMhl7k79yTWO7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SONVVEHz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoFqlHEA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CDB12606A31D;
-	Mon,  7 Dec 2026 08:43:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68DEA606A31F;
+	Mon,  7 Dec 2026 09:19:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SONVVEHz
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C26911F00936;
-	Mon,  7 Dec 2026 08:43:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoFqlHEA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04ADB1F0093B;
+	Mon,  7 Dec 2026 09:19:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796633012;
-	bh=dZfRzhpxoIyuQ9og46uwh0ldHM9hpKtsF+QOfzWNORo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SONVVEHzJPQZXLP9bgqKYDZRDSG7r7vdtbQtx+rybPDKQqq+zlnaJOE1EYsyFeZyo
-	 HB+6CWjWQn4rQJvg1VWYsYpV0OpIlr+FHdKwrFYCkO9wqbSbujZxnvbk1oeSYOeiPL
-	 ZYtCzdAvx4ZELG3wxaSyyaA93ZTX9KLmwwDQ0y4jjmupZL9Ys+1Na1924ANClq/uHf
-	 k/xds2BaxuixRNXlkKcs6TeNMvM28GPq23gPDACoRoCEElFTmmflACXpDnygyQRYD8
-	 jljMp0q8qCBuqNuhl2HYvlttmyp0rI5e80hH4tV8iZ8fnVdoQP2XqUwvuvuG/iSpXV
-	 HOL1G7Yv4YblQ==
-Date: Mon, 7 Dec 2026 10:43:28 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 18/29] runfd: Add RUNFD_SHARE_NSFD ioctl
-Message-ID: <axZxsP5AGHZ1QCS8@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-19-jarkko@kernel.org>
- <axZu2A0VqplFTLdZ@kernel.org>
+	s=k20260515; t=1796635151;
+	bh=3v7wHDNIAtzG3229OTIZQuGOf4CEhloP6z3L4aEu9yU=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=RoFqlHEAdNuNBUIWOKvXQRIjI7QE/mQ2O33j/3TjI3inw+9jEN3IQG8TtyiWHUgTf
+	 BVPgOJdij2A31jiDXIwhwEy6lkRI5ZJWznRWIcofTdlq70cCp6libFVQPc6lr90INa
+	 W0Qqjjn9KpFaWTHVNxHY2p28EOARarSjyZA7+857NFzqG6F6jLDGCFgfILKReIKsJo
+	 BlCkVZhCbSHtio/LBXjCqNtFH9qaaccQwI40eGbYn+iMaYqDEPWqzdObhOsfPBQlM1
+	 afszn2Q7ViDCYoraw888ECWOHmFGkVLn1fxAT1Zjb92RFw+oYuVt5jMZMg97nxHT1Y
+	 8xG3hjC41AAIA==
+From: Christian Brauner <brauner@kernel.org>
+To: Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>, 
+ Song Yan <imeoer@gmail.com>
+Cc: linux-unionfs@vger.kernel.org, fuse-devel@lists.linux.dev, 
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261205-b4-ovl-disconnected-revalidate-v2-1-29c6dbd484c6@gmail.com>
+References: <20261205-b4-ovl-disconnected-revalidate-v2-1-29c6dbd484c6@gmail.com>
+Subject: Re: [PATCH v2] ovl: do not revalidate disconnected real dentries
+Message-Id: <20261207-ortszeit-suppen-biobauer-b7df9b14cba4@brauner>
+Date: Mon, 07 Dec 2026 10:19:07 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -118,47 +60,47 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axZu2A0VqplFTLdZ@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
 
-On Mon, Dec 07, 2026 at 10:31:25AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 07, 2026 at 06:40:31AM +0200, Jarkko Sakkinen wrote:
-> > runfd() isolates every namespace by default rather than relying
-> > on unshare() deny-listing, which prevents workloads such as
-> > host-networked sandboxes or sidecars sharing a network or IPC namespace
-> > from opting into specific existing namespaces.
-> > 
-> > Add the build-phase RUNFD_SHARE_NSFD ioctl to replace the run's
-> > cgroup, IPC, UTS, network, or time namespace with a supplied nsfs file
-> > descriptor in-place under run->lock while the run is still in
-> > RUNFD_NEW, rejecting calls with -EBUSY once CLONE_INTO_RUNFD
-> > begins. Require CAP_SYS_ADMIN in the run's user namespace, and
-> > require CAP_SYS_ADMIN in the target namespace's owning user namespace
-> > when the caller is not already a member of that namespace, and call
-> > security_namespace_use() on it.
-> > 
-> > Add runfd_get_nsproxy() to hand the run's namespace set to other
-> > subsystems, and fail RUNFD_SHARE_NSFD with -EBUSY while the set is
-> > held so its members stay fixed for the holder.
-> > 
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+On Sat, 05 Dec 2026 07:14:28 +0800, Song Yan wrote:
+> When looking up a copied-up non-directory file with a lower origin
+> after dcache eviction (e.g. drop_caches=2), ovl_lookup() decodes
+> trusted.overlay.origin via exportfs_decode_fh() -> d_obtain_alias() and
+> stores the resulting disconnected dentry (d_parent == d, d_name == "/")
+> in oe->lowerstack[0].dentry.
 > 
-> It's a Process... It's a Thread...
+> On the next cached lookup, ovl_revalidate_real() invokes
+> d->d_op->d_revalidate(dir, &n.name, d, flags) on that disconnected
+> dentry, passing d's own non-directory inode as dir and "/" as name.
+> VFS never calls ->d_revalidate() on IS_ROOT() dentries, and on a FUSE
+> lowerdir this fails persistently with -ESTALE: since v7.1 (commits
+> 2396356a945b and 5a6baf204610) the d_obtain_alias() dentry has epoch 0
+> while fc->epoch starts at 1, so fuse_dentry_revalidate() returns 0
+> immediately; on older kernels fuse_get_dentry() invalidates the entry
+> timeout and fuse_dentry_revalidate() sends FUSE_LOOKUP(file_ino, "/"),
+> which fails with -ENOTDIR.  Because ovl_revalidate_real() turns 0 into
+> -ESTALE without dropping the overlay dentry, subsequent accesses keep
+> failing until the overlay dentry is evicted.
 > 
-> The thing is that a process *is a* container; invisible at first sight
-> because unshare semantics do not make it apparent.
-> 
-> By turning unshare semantics around into share semantics, previously
-> invisible containers turn into Holy Containers, managed by run.
-> 
-> This follows the same philosophy why we don't have e.g., special data
-> type for thread, and retains all three entities as transmutated
-> versions of the same entity.
+> [...]
 
-I'd compare runfd() as a distantly similar way to solve the container
-problem as seccomp() is for syscalls, and it is similar reasons nice and
-ergonomic to use in order to address these daunting issues in user
-space.
+Applied to the vfs.fixes branch of the vfs/vfs.git tree.
+Patches in the vfs.fixes branch should appear in linux-next soon.
 
-Br, Jarkko
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
+
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs.fixes
+
+[1/1] ovl: do not revalidate disconnected real dentries
+      https://git.kernel.org/vfs/vfs/c/c2531939d5b9
+
