@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663511;
-	b=nUN+DfQYsiiozn+cEtA9HelqcYpJ1rOWZ2SOLXZnJNGesVBaSqeS+mkNv7x5R1doC7RH
-	 DtrnLmhP7I5dpEoGBzc23H304kQbqCE1DTZotR2g7MTyf83GyEAyEG4KbMC6QhD3IN0T3
-	 3aHGQ+mq2LsgqBH94jLYWv0V/bpNAeaT4VbpF3KxwJE4zHw9Fm86ptAwm4j2s1O0b3PyJ
-	 ifQd80MXkuwH2EzFqqHh9LAbZ6qGChxVq/kDtzw7SRw+awSu+dz9995jGkCjLHulphMVf
-	 qAvJVlBl987EWwGOv4lKEueX9pgYCyAUaqF6FZbB02B0uSQSRprIijdU29XWyXcTXaQ==
+	t=1796663515;
+	b=2tS4+NuzOwmWcnr+e8jPiMUkqfOxdzfXCbjBy6MCEwNR0CoXzyE5t1vCxU7VANpNrvo0
+	 IY7gDhfM4nGymchJSb5PAZogGhGMDfQDgdI+7UdhSZIZESr1a8kk3E15/YVG6mrFQe80i
+	 +KysdYuPam0XID+APORwd20Bd0k6Tr7CHl6Fx+pCfT05J+ywAPlwjxqNgXbf95Xq1wr8B
+	 z37zYT73upsESu4Q7DaZ5ycT5qN2KmvfK11u4udFBlSZobeGjKij/cDpmvya8pmzPB76T
+	 emwGVXp1LPI/xlaia/U9Gh+eYwQW5baPZ6FxVIl2QyK2jkkMgvBBqLLb8B4Pymum8bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663515;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=IlrFqvjteiEfHXeg1NUkI1ARrSDdS1i6nHg76b/HYls=;
-	b=prDOzHPEH8328ctwj8P92xIzCI8SRoBQFV0MGjlLuUSAy/ufSAuJYEsYdzaTCws+7Xgn
-	 V87RuvfMk9jxvt9PsYWjJqCAPsUzBgx+oRki+gdF+2jWUG1YVGbnSmKfF07EkN5bv6mNT
-	 mW9ZLc9tjo2MdvWVb52cDL7N949YJqhdEpN1aK1FgIsUh6JlzVbofok6HMMD16KnV1fuS
-	 1Pj9IL+XojokXhNxTdocVg6RJb1DPVC6oSDfPzVorCQwWtMKBi0u80QhWyZmRgkdKLgBj
-	 Pe7pmdRvJLm8UYw/qyPZVpHsfTk2tb0mBU2ZEDpLW7/PoNOqGMVhMYkTXUvj6oocLgA==
+	bh=KPEkd9xIyycrQFgZuZAFndnV+FEVPi116gxP+gxDofc=;
+	b=bdRPHPd0Ul/YUx1OS1Ier0xfO8R+HppV+Vn0fcKSa33T3JJVB2c+dknV8uX1cSP9SMjS
+	 lSE5xPU1N/U28vemqSCxqcFyzWY4JrpH13tZvWqamUDC8avcqQeaSd2UCaKI06Ip348zi
+	 JvC7ygV4Cx+xUySDQMLcXh1zwZm2oCKimPQFpvlfdvYFzQK7TeH2u69HyaVo4MO8L0oV1
+	 U00usd9Au79lf7IBxAl1yJJ2DfWwQzaqSX0uVKFjDYkLdVrynDKzS4zkgJnDa4I4R7Nfs
+	 5usqZQHnckJf9+STMPmxmg5NljVhtuvxhKpioTzQ0e3ukvAM75rr6wizduhKfBKzJgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUOiIvR3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kn0mmPIP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF3D606A33A;
-	Mon,  7 Dec 2026 17:11:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00354606A33F;
+	Mon,  7 Dec 2026 17:11:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUOiIvR3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB52B1F00936;
-	Mon,  7 Dec 2026 17:11:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kn0mmPIP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B0C71F00A14;
+	Mon,  7 Dec 2026 17:11:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796663511;
-	bh=IlrFqvjteiEfHXeg1NUkI1ARrSDdS1i6nHg76b/HYls=;
+	s=k20260515; t=1796663514;
+	bh=KPEkd9xIyycrQFgZuZAFndnV+FEVPi116gxP+gxDofc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZUOiIvR36a5jZXYSPA705BGcvFt2pVoK0iVYHTvLzMARarWPfXyUYS5dQETi7dGfL
-	 M4b+68TALBPuYJ5mXiQwXhfn7reRO8ZN/Ue7TklGBVoUBj7oaiXejqzuasIHN68fxw
-	 pQBqcBJfAdErZobNiIQ6Wz57T+XpfsBJ8RJZDVjjXdvcb1E45193iBPZgqkjz5u16d
-	 uPltOLm1WZsEodaE+iV/OEtuUCbrr/jOM5Fa9/DsNxu6aC8aAF2WbGPU2n6blj1cTz
-	 wJXZLBiwZEIR+0amMbiE89gKPogF4RmtInp0WS5SAtiaxdjAClZVezHxDtlJ0rvREF
-	 fEEEl4QuNYYfg==
+	b=kn0mmPIPg9puVR8P3szeCHXwxj5pqtBmQS0OGyHZcv691pDOsa87qqrynDeW6zcWe
+	 Qp5NeSEGvmHC9jwiU97oAA4ktan7HLd6RZ/EYAmJAVMLO3CETAOfWU8QUtWtrLdhjR
+	 qPa7N6yFL1Dm/EpwsEI8juMw/njBuFCNBsiYCSGlyqFqqjIzcdg8g/cB8mZp06XC9A
+	 guRRwZx+h+YW1J3DXpQlauyu5i59mSobediBFfOYCXReTWLT9EZSIYnSY8SETTFi9w
+	 8wLbomUZm07zoT6wV2z+2hcYR749i0afxoMMkSe89kidfK/nrnU7X30ZIkijk4nQQg
+	 qAnzac8n5Fxlg==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -53,9 +53,9 @@ Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
 	david@fromorbit.com,
 	"Darrick J. Wong" <djwong@kernel.org>
-Subject: [PATCH v21 18/23] xfs: initialize fs-verity on file open
-Date: Mon,  7 Dec 2026 18:10:25 +0100
-Message-ID: <20261207171031.147822-19-aalbersh@kernel.org>
+Subject: [PATCH v21 19/23] xfs: add fs-verity ioctls
+Date: Mon,  7 Dec 2026 18:10:26 +0100
+Message-ID: <20261207171031.147822-20-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261207171031.147822-1-aalbersh@kernel.org>
 References: <20261207171031.147822-1-aalbersh@kernel.org>
@@ -70,39 +70,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fs-verity will read and attach metadata (not the tree itself) from
-a disk for those inodes which already have fs-verity enabled.
+Add fs-verity ioctls to enable, dump metadata (descriptor and Merkle
+tree pages) and obtain file's digest.
+
+[djwong: remove unnecessary casting]
 
 Signed-off-by: Darrick J. Wong <djwong@kernel.org>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
 ---
- fs/xfs/xfs_file.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ fs/xfs/xfs_ioctl.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-index 3847a8963169..b6b4ffbb8a47 100644
---- a/fs/xfs/xfs_file.c
-+++ b/fs/xfs/xfs_file.c
-@@ -1850,11 +1850,18 @@ xfs_file_open(
- 	struct inode	*inode,
- 	struct file	*file)
- {
-+	int		error;
-+
- 	if (xfs_is_shutdown(XFS_M(inode->i_sb)))
- 		return -EIO;
- 	file->f_mode |= FMODE_NOWAIT | FMODE_CAN_ODIRECT;
- 	if (xfs_get_atomic_write_min(XFS_I(inode)) > 0)
- 		file->f_mode |= FMODE_CAN_ATOMIC_WRITE;
-+
-+	error = fsverity_file_open(inode, file);
-+	if (error)
-+		return error;
-+
- 	return generic_file_open(inode, file);
- }
+diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
+index 516b25313ea2..d121472ddb8a 100644
+--- a/fs/xfs/xfs_ioctl.c
++++ b/fs/xfs/xfs_ioctl.c
+@@ -1631,6 +1631,19 @@ xfs_file_ioctl(
+ 	case XFS_IOC_VERIFY_MEDIA:
+ 		return xfs_ioc_verify_media(filp, arg);
  
++	case FS_IOC_ENABLE_VERITY:
++		if (!xfs_has_verity(mp))
++			return -EOPNOTSUPP;
++		return fsverity_ioctl_enable(filp, arg);
++	case FS_IOC_MEASURE_VERITY:
++		if (!xfs_has_verity(mp))
++			return -EOPNOTSUPP;
++		return fsverity_ioctl_measure(filp, arg);
++	case FS_IOC_READ_VERITY_METADATA:
++		if (!xfs_has_verity(mp))
++			return -EOPNOTSUPP;
++		return fsverity_ioctl_read_metadata(filp, arg);
++
+ 	default:
+ 		return -ENOTTY;
+ 	}
 -- 
 2.54.0
 
