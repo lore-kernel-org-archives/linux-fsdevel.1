@@ -1,108 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659801;
-	b=Z2KIwro2NQD4S9mRFFxCd6Su/TRLlDnfZsrjjBDaREsfZTfmzYyoodx3+YTsRzqr6NaM
-	 xqwh9hqKLDfF8Qdf+MGfM8kNzvz4fNwxP0Ij+ijVi0+ml0pdLV58avIVMGke/HdHttA27
-	 Al1UtlQpwocdX/2+daJrrirYTkgYadtNcE9KMO/nKM1FvrmbPoQgzeMSIRQ2esM80I5h/
-	 ca2naejlqtqurCbfXxOJc1IeMZywJA51ZFd9WiERVr6TLSj9y7RI8Ej9LHwAD+WlawwpT
-	 uusIW9irfZw8t25zHezgZ18m4qHxDdF1+jGxOilQFdUkbL1QkZVrJlRw4SRwNrNREbw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659801;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=+ln8o4vEKoQZeSPSc25o5j2ldLEHY1woQM7J63RbaMM=;
-	b=rfSl5lsMWq0iUSI/OHLLNfgbPFwp6prBPhMMdaeGjeO+MgpGoWHICsK7RdolQ3a7ikmk
-	 9sfu4Sr2V3OB/j5cLMpR47r/meOjT/N1hws8regE7AMl2LvmZZE1lSuYhxVCbw7PHbzco
-	 5bXGJjsfJl/stklKMUJl0aEzRD1dgFjdn6OzifQOHPeuUVP0OB0E0y+aDelwHGr3SpAmp
-	 bIaqJ/LstJ/fSuo5e3h5QuOq4LfRjmGM+r8uHhStB3DfIC/kxgj/sYJAWHTJCGHFptTX9
-	 bpf/M2eTmi94Q+kCYmSsnGYvQjAM1RsVQ1vDS8d9G/gcWZOU6WDepj5ZOnYCaMJseHQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=tvPQq7pd;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g5AiaXxV;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=JjVqkrTJ;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=o4Eks6YA;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796662755;
+	b=zY6n2XUdqVoXaRoyn4M1vWm3swFnrEawArRqbFGEswqQR5d221TYfRJj4KeZwV8Gm51a
+	 fttVfC6Yax6xXRsXGcnSl37ChQmz2RK5zRpENFegN5PO3F4W9QGlKqZzOLwa58T+QnOc4
+	 X/ZSdHmFVULBqWjlW0u+Epiq4AbZ51m7QlmYGVgLr6UEaw0Vz9iTc3vblW1mocV9WzeOG
+	 9Fcc4V+w9ZJTbhGG+JeMhKfmxnXDZq3vuAOjIX1SvlpcFTklaLJzeOZzs9j1X0pO159hH
+	 3Q/gcfENPupikzj7peu5THaTBErX+Hj3hnNdEWKJuo0eic0vSUjWHxLljSwcd/dcjEQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662755;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=WLnupIWW1GRwVs5Kk8EM5+65U9kB2YHdBC/Tj+4gRks=;
+	b=l3whwU7kMRk89r2QXB13BiOIHfVyFJ/y/cgUeVYr2NH83eaNS0KLvCJqzABGBn83eiQ8
+	 59vUcRPUfwdCwtF/qPPmFeG0Uxyywz8qRtBpcnMcB+QC8qvrhCmcbdnLIPJ4+ZvRnkxYY
+	 a970PwrXI5K0gVxqnkAawvrH6W0uShcD+Fi6mH+nFeTU6doaOawc/i9aH3Jr3OcyAOtpy
+	 toKbhrQ150M96AtVIYuYgvNzdClYn4YNEx+/c8mk8mV62f733h5yfXPP6vKRGjSz8BzXc
+	 ppxEB/v9hOz2dZqUQzgzhv64mUKS2rZsghvUJkodPLbEcUFqLsFy4XAX54LG5RdpCZQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AZuOtAiL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
+Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B784606A337;
-	Mon,  7 Dec 2026 16:10:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B784606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 922C5606A322
+	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 16:59:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 922C5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=tvPQq7pd;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g5AiaXxV;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=JjVqkrTJ;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=o4Eks6YA
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 2ADFC34E5A;
-	Mon,  7 Dec 2026 16:09:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796659799; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+ln8o4vEKoQZeSPSc25o5j2ldLEHY1woQM7J63RbaMM=;
-	b=tvPQq7pdUDFIn53bAMu4yAnoqSo6TSPzkstz7ilbmerU1VrVEXqBLFt02FPYO5/+P2k7jY
-	6TqnVkAka4LZDyi4Wm4ohNtmOK+Mwp9M23BSJ8ENG1K8rEWOswjsNYhSo0fwHndIe3ZPwB
-	4b8gNrYWBLTwlibpzycu0ZdSeVSVzNA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796659799;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+ln8o4vEKoQZeSPSc25o5j2ldLEHY1woQM7J63RbaMM=;
-	b=g5AiaXxV8vU1Yzm+AAz8E/1jLAFpKkVD2kGx1WlO5u4aX5Yy/fzDHNzFS47IDKOPKTgugH
-	3cFIrdEc/AVqobCQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796659798; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+ln8o4vEKoQZeSPSc25o5j2ldLEHY1woQM7J63RbaMM=;
-	b=JjVqkrTJiZhSFOvIAOjG1R3LdOq2uCyF0FtrC6Lil1qmZV2kHR4zQ/+wc/W6lGwZkdSj+S
-	OF2ozEftGeH9cOrNkyVUmNyQ6bhmJgJvAO8ma9qucVQJkQko8n83uK9HJ8Iq1ksHr7n1Vs
-	c3pilVFnXwXLk7QrswgWuSIdf+FRe3I=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796659798;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+ln8o4vEKoQZeSPSc25o5j2ldLEHY1woQM7J63RbaMM=;
-	b=o4Eks6YA85O8J7Ii4Ku7fIVbawVYXZXhMKMvsCaZQ8FuRXwRU8RbmXLHwXvXyaKDixOzgX
-	4mnJLBRxCU6u2HDw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B9196134C6;
-	Mon,  7 Dec 2026 16:09:57 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Nim2JFXaFmt/UAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 07 Dec 2026 16:09:57 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 403A2B0412; Mon, 07 Dec 2026 17:09:42 +0100 (CET)
-Date: Mon, 7 Dec 2026 17:09:42 +0100
-From: Jan Kara <jack@suse.cz>
-To: listout@listout.xyz
-Cc: jack@suse.cz, amir73il@gmail.com, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, syzbot+21acc08140e9f736ec77@syzkaller.appspotmail.com, 
-	Brahmajit Das <bdas@suse.de>
-Subject: Re: [PATCH] inotify: avoid transient zero mask when updating an
- existing watch
-Message-ID: <qdaahsxg2fe6i6pyk4fnrl2ug7e75ff3wfvrrzgm7hzzf5cp3v@utvfa7zx6nhw>
-References: <6b123d7d.af49525d.22c80d.01e2.GAE@google.com>
- <20261204071839.1136609-1-listout@listout.xyz>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AZuOtAiL
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3ad3ef75223so4194161fa.1
+        for <linux-fsdevel@vger.kernel.org>; Mon, 07 Dec 2026 08:59:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796662753; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jSpa/5kAWtwmZKmlMqp5dbaq1fZz3yL36YwQDSEVZEhN5RVVAZJRHu4/WBPzbu0zWF
+         YdpZM/qD/DEDUPR+GSsGLlYaIkEYBBsfwg/k+4DDAGRkG6nsYCvfwhATY72rFsOr4ur2
+         LAZpx5AvJYST5usB+ELF09wQqoCJHiBTnbkp8iLx0QB64kzm86JSyhqz4HS+UrAPugCH
+         s8JW5EuCGFKuWSvcetWHqSSaeq8Gs45cA6YEgCan6Gu8iN1It0G4UqY2L3wT3CowKrRN
+         inRr953bh76viVP4PBjRIQ35GCoLvbU5vhuKfTDnXHKgvFeE9U5wuD82OY7IEUa5tyZX
+         srrw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=WLnupIWW1GRwVs5Kk8EM5+65U9kB2YHdBC/Tj+4gRks=;
+        fh=2pwdYwa8sDSnuQkpwuKhvV3X7MheQw3hBOe03ciY1Mw=;
+        b=QaMgpQLru9onkTKHrgB+8IBj+QBjVWosXR/5TZ2ojOisjLjgWQx0qvWr7N4Dh4y3Vt
+         aHdMMos42chUpegAXOibB6WYtfNrPY5EH9Qpdex1gu73XyrXTBFMjCJbszB6jnloxWmH
+         a+SyLfr1tc6QnAjSoVdtSAtBX0G4kIU+9ZiWwLpY+csSWKUGcXlRJQr4Cqyfck9zvWzo
+         j/VDTLSga7kehaR4qQu3ZyyLIg8MzlK0/0OLfUkwxD3i/q0f52ZDtvYVyuu21rlRd4Jo
+         j7zY8uAo9b6Prrt4r2nT10ubsOsXhkqpufLNXbMGnlEQr48Fu7TQKIP88IWp7OAnKkIm
+         kWxQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796662753; x=1797267553; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WLnupIWW1GRwVs5Kk8EM5+65U9kB2YHdBC/Tj+4gRks=;
+        b=AZuOtAiLTD84RvHGSoX1crgs6bMhJCp9lrSW3xNachVgG+3P+GMoW+qzw6xSLRUx3M
+         a2Eb8di7vS6OxuTHr7xpdMYs7GhuJh5e/sA8omrN5ZO0xjYbTtE7I+URD6y9AdrhjFBO
+         NlDaXPJy2HlwRZP2W1oG2cBEZSNUUwz+z7eq8iuTU5jokTveeHbqs0DBPvGawdCHzgbW
+         65trmK5NhKoNYlOIzilnz7zQzsxBtLLb4l4zAbTQk/+b9C0ZWgpuGKagJFtwjHlUu3+W
+         /3bkaOirYWyMyunN26pYCee5HQpjwDUe8iSjjH3HJckZ5DSMmyiCHIbfBG3A5J+dUV12
+         4yPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796662753; x=1797267553;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WLnupIWW1GRwVs5Kk8EM5+65U9kB2YHdBC/Tj+4gRks=;
+        b=oeTDoU0P52YomTWfjjVa54uYblw7euDqUxuQVRdoYxBAXYexvrUcUSVzY6QNhHhAqa
+         zhFKUkIOeil2w8mNNcu3uL9b7ea0G/6e0ajACnCzNkVh7k3Ih3axcp7F0B72/sLIEvcT
+         2B+tprIr6HwQufuf9gkxNPTDGctdxMKgxqOBp4mksIrn761B/iFGQTc+uIWVeu9rqYTt
+         DU9S9N4odBcKQOTObt08UgGiC5xJicLjIlSio1fjQmB47mUko5ZqzxK+n7T6XCzndNjL
+         KvjKXomi8PCX4TgWrWpkxpqrhJB6Rqe/ZGutw71U27Toqs6G/XZmG8YjhWiBkgZTlTyj
+         KZhw==
+X-Forwarded-Encrypted: i=1; AL+hErGZFI7d7PsK0vS9zCOBxFwZ/7Gas/TYpkoYtcUfjLacMlwSWnLQ925mG8gPNSB/CnXg+2HkIP0vvszpiDyi@vger.kernel.org
+X-Gm-Message-State: AB4q+uE53nonqr3WHYk1FC+XZEB0J4PcU0ysTiBEc5l5XNn3KshGPL6W
+	voQwLOsQ1LuNNx36Ln8dyNPJbzu76hIs3PV+sCxkf4vG2cCs9QTf2p9f65e3ILS5K02k+fdts70
+	+iNi87FTHAMBwyldcsv1wGgET2qNgTds=
+X-Gm-Gg: AZFdTZcWCwvZ7p2buzTFn2I1/1N7kcL3olgF4RIYu3LuGeqkzkNYzJMhfbzZGUclQuu
+	Wcgxq32gXxbH21piDGzT7zt0y4evh6CfDb3zFj2O5f/GE0Uu2bUoc2/cEkAq3iFiQwKs646jNP2
+	L2mtLEOYqYdIKR2PSGBcfP31M4jQXY+MNUMstPXET9Vs/rUO1q7eog1d3UQGyn737AJJUMche/T
+	fP4VLiP3qLFefcAHefONXMe8VAPHJna59fbWcPu6Nolr7LFqf6ycegIv7ixQN90HScVBzvUBgMR
+	Q6OXREvmg7BFwzDcIT6peU6FCVlIJ+zqm0uCMdVI/2Y1Tjvvrr84tQzYx2NbBNjewBWFkZ8P9Rc
+	OMxXUkVJaHyhprzKt9ss9ARwRjTcpPGl/R5fWL3dXrs9mBcksstelzW7uDzI0Q12ysziWpyX1/F
+	YcTS3A2SwzjHJp8ye0sUd+CYXC3oJydLrWsotq6irpslPQCA4c0q7mh2UlIaZFoxKYBcSDxMSgq
+	QZ4RhI+OdCdVVawpKJFqCQV0A5YInTxNooheHlwchQMmsA+rpH2r8fndlBRKLqZh8jWvcUQfvXt
+	kJnm6eQ/nuD5HAyvvg==
+X-Received: by 2002:a05:6512:6203:b0:5c3:99e3:900c with SMTP id
+ 2adb3069b0e04-5c399e390ecmr1193676e87.3.1796662752652; Mon, 07 Dec 2026
+ 08:59:12 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -112,133 +107,40 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204071839.1136609-1-listout@listout.xyz>
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	TAGGED_RCPT(0.00)[21acc08140e9f736ec77];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[suse.cz,gmail.com,vger.kernel.org,syzkaller.appspotmail.com,suse.de];
-	RCVD_COUNT_THREE(0.00)[3];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,syzkaller.appspot.com:url,appspotmail.com:email,suse.de:email,imap1.dmz-prg2.suse.org:helo,listout.xyz:email]
-X-Spam-Score: -11.30
+References: <20261112185748.8877-1-da.gomez@kernel.org> <a9955f1f-83d0-4447-b757-05458ed6fd4d@kernel.org>
+In-Reply-To: <a9955f1f-83d0-4447-b757-05458ed6fd4d@kernel.org>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Mon, 7 Dec 2026 17:59:01 +0100
+X-Gm-Features: Aa3M54r-wdpvWN4lGpCsYi9dbxOzzEa4qcovoexXcq-JFCaFofej-_a7W2zYduY
+Message-ID: <CANiq72mMjSgSDCZRTRayyjbvvxQg9WrEPnks5ksiOzqvXbfcjw@mail.gmail.com>
+Subject: Re: [GIT PULL] Rust XArray for v7.5
+To: Daniel Gomez <da.gomez@kernel.org>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, Julia Lawall <Julia.Lawall@inria.fr>, 
+	Corinn Tiffany <corinn.tiffany@inria.fr>, "Liam R. Howlett" <liam@infradead.org>, 
+	Philipp Stanner <pstanner@redhat.com>, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Samsung GOST <gost.dev@samsung.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri 04-12-26 12:48:39, listout@listout.xyz wrote:
-> From: Brahmajit Das <bdas@suse.de>
-> 
-> inotify_update_existing_watch() updates fsn_mark->mask under
-> fsn_mark->lock in two steps when replacing the mask:
-> 
-> 	fsn_mark->mask = 0;
-> 	fsn_mark->mask |= inotify_arg_to_mask(inode, arg);
-> 
-> send_to_group() reads mark->mask locklessly under fsnotify_mark_srcu,
-> so a concurrent event can see the intermediate zero mask. The event is
-> then dropped even if the watch reports it in both the old and new
-> state. KCSAN reports this as a data race.
-> 
-> Build the new mask and flags in local variables and publish each with a
-> single WRITE_ONCE(). Annotate the lockless read in send_to_group() with
-> READ_ONCE().
-> 
-> There is no reproducer. The change was build-tested with KCSAN enabled
-> but not runtime-tested.
-> 
-> This patch was developed with help from an AI coding assistant.
-> 
-> Reported-by: syzbot+21acc08140e9f736ec77@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=21acc08140e9f736ec77
-> Signed-off-by: Brahmajit Das <bdas@suse.de>
+On Mon, Dec 7, 2026 at 10:33=E2=80=AFAM Daniel Gomez <da.gomez@kernel.org> =
+wrote:
+>
+> Would you mind picking this up for the next merge window? It has been in
+> next for over a month with just minor conflicts with other trees.
 
-I already have a similar fix somewhere in my overfilled inbox. The problem
-is this isn't a whole story. Other fsnotify backends have similar potential
-problem so we need to put more thought into how to make mask handling safe
-overall instead of just papering over the issues locally.
+Perhaps Matthew does (which I think would be ideal), since there is
+still more than a week until the merge window.
 
-								Honza
+So I will wait and put it on top of everything else I will send if
+Matthew hasn't picked it up.
 
-> ---
->  fs/notify/fsnotify.c             |  2 +-
->  fs/notify/inotify/inotify_user.c | 23 +++++++++++++++++------
->  2 files changed, 18 insertions(+), 7 deletions(-)
-> 
-> diff --git a/fs/notify/fsnotify.c b/fs/notify/fsnotify.c
-> index 8657bb94dfa8..449d8bca27ee 100644
-> --- a/fs/notify/fsnotify.c
-> +++ b/fs/notify/fsnotify.c
-> @@ -358,7 +358,7 @@ static int send_to_group(__u32 mask, const void *data, int data_type,
->  	/* Are any of the group marks interested in this event? */
->  	fsnotify_foreach_iter_mark_type(iter_info, mark, type) {
->  		group = mark->group;
-> -		marks_mask |= mark->mask;
-> +		marks_mask |= READ_ONCE(mark->mask);
->  		marks_ignore_mask |=
->  			fsnotify_effective_ignore_mask(mark, is_dir, type);
->  	}
-> diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
-> index 5f19c24ec187..aa0fde88013e 100644
-> --- a/fs/notify/inotify/inotify_user.c
-> +++ b/fs/notify/inotify/inotify_user.c
-> @@ -541,6 +541,8 @@ static int inotify_update_existing_watch(struct fsnotify_group *group,
->  	struct inotify_inode_mark *i_mark;
->  	int replace = !(arg & IN_MASK_ADD);
->  	int create = (arg & IN_MASK_CREATE);
-> +	unsigned int flags;
-> +	__u32 mask;
->  	int ret;
->  
->  	fsn_mark = fsnotify_find_inode_mark(inode, group);
-> @@ -554,12 +556,21 @@ static int inotify_update_existing_watch(struct fsnotify_group *group,
->  	i_mark = container_of(fsn_mark, struct inotify_inode_mark, fsn_mark);
->  
->  	spin_lock(&fsn_mark->lock);
-> -	if (replace) {
-> -		fsn_mark->mask = 0;
-> -		fsn_mark->flags &= ~INOTIFY_MARK_FLAGS;
-> -	}
-> -	fsn_mark->mask |= inotify_arg_to_mask(inode, arg);
-> -	fsn_mark->flags |= inotify_arg_to_flags(arg);
-> +	/*
-> +	 * Event delivery reads the mark mask locklessly under SRCU, so build
-> +	 * the new values locally and publish each with a single store.
-> +	 * Otherwise a concurrent reader could see a transient zero mask and
-> +	 * drop an event the watch was meant to report in both its old and
-> +	 * new state.
-> +	 */
-> +	mask = replace ? 0 : fsn_mark->mask;
-> +	flags = fsn_mark->flags;
-> +	if (replace)
-> +		flags &= ~INOTIFY_MARK_FLAGS;
-> +	mask |= inotify_arg_to_mask(inode, arg);
-> +	flags |= inotify_arg_to_flags(arg);
-> +	WRITE_ONCE(fsn_mark->mask, mask);
-> +	WRITE_ONCE(fsn_mark->flags, flags);
->  	spin_unlock(&fsn_mark->lock);
->  
->  	fsnotify_recalc_mask(fsn_mark->connector);
-> -- 
-> 2.56.1
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Cheers,
+Miguel
