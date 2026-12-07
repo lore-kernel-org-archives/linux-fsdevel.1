@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654257;
-	b=EckOGrPtsqRs/wBBHQRwb6nFTZQBUTJ/mr7V3LyDGCNGeDGUP4n31ebYKwlNMMrtmp5O
-	 M2ZCvPWFg3u9vU42O3G/3H72UzFb6Alxo+hTwyE+8TyNCaGxzAVKLIYGsvSTznneEhDHs
-	 05sCk0MAJH9I/EQtfeFzNfGIePcAyiDGfy3SgdNTAjakQ98V0p35Q5Wzkyz4nmrjG7kQg
-	 UGmC/rGHJJiYH72xwyBY2ffF/+ImRF/c8bA3aDveynLhK4oWbnICCMq5Uivwte1tETL6p
-	 WYWPv2W/sUe3naaGzU23MyjS8UfagqoAt41L6utEQthW8aF14hTK3wj1u1/TUaDJJtw==
+	t=1796654264;
+	b=JocxHXx8KNidESmX26DZd/+1/DZHD/+C2+jiQW6Her9456LDrXtWZgYuIgQtxW4tNMLz
+	 xNkY3B0dfhyqZAQVWgzbERAU3qTJOp0w84fbfNCW3kVB3wzL3yfe4WmctnvrunEEGQQ2+
+	 Zy0XsHrErCykEIPaqRGUNqOYsoxYDfzu7efpJft0kETi3+nn122mglYqpKBM4nP9LPpH/
+	 U6S9ie4A0pTwxh9QxC4CpDXGf/ESJGh6sKmUTR/Xg3nlif6k+ZJJqKzv9VsLfY5BJkZoK
+	 JUXIkgd2RdMl25maYhIVeT+szdI49cuhjVnTycwx3t9PKlXeV/lHBOpUljO3fL5V1Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654257;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654264;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=fB3WGlLHJJQb8lkhOqCYqVvPdGce8NfV8n0wcqBd15M=;
-	b=Izx7CeVCUKcPtdRz9chRXWt8Bl1pMyTEnDWqT03N7C06pTVOM/F1cNz1HBF5bHWc/VvB
-	 sp3rjSxahPwBDTZRZROSOQS4iBsNJer7//ePXr24qkEkXb3xDEa+hGUQ+c3c/nh02iBXf
-	 8XJkZByVnBwR8zD+yShxBgRpntsVDXBpmOrOUWZdp6MchbHUWVv1mEIwV7qV0YURU/LQ/
-	 mHwV2l4dZvgo9y5qTOt2MVPES0KDUspzlaCAmF1stuf12p+tnDioD/Iw4LGC/ArmXgXJR
-	 aQcrUNlBLhCPJiLJ7sVhkt0C06WV4+KruTH2uL860g43yL4pc/hjs+Ef+DXTZl2UFOQ==
+	bh=qfO3tWYBfwnT6V+xCu7zgyaNjyLUQ9gIeeet4gBmqKk=;
+	b=EUYm+aVC8VN6d9YnNqBWiheeKSlPsAoUcstbVVkGt2fdbR633/d2R5VzUXdqaCKPoGHJ
+	 3sSvp2DHUv9uS/Sy6ncobBuRJ1qXw7fMkSK+3r6KwQk1q/PVSvHRruB2ETdTlWOKXYd03
+	 3jViz94nDFS4D0OgLvOibe4yciKEVHYcLqzgCbCgUvfHMidAUGYjf+8XGxRmM/TfiEVP2
+	 +9AKQbWmgAc4aAlD/hGN42kqqOrHGbee5wrn6rxBr41AZ9OGjZWctbdvmjW2z19Fhc/Xx
+	 hfOgHTQ280i0yC756lljqNospBWc20soH5R2Ia+WbUA8lpRZvZkWH4u2IbAGQK/z60Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giEcZsM6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVq1TRtm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A5E606A338;
-	Mon,  7 Dec 2026 14:37:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D49D260A2608;
+	Mon,  7 Dec 2026 14:37:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giEcZsM6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F386B1F00A2C;
-	Mon,  7 Dec 2026 14:37:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVq1TRtm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A80A51F00A13;
+	Mon,  7 Dec 2026 14:37:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796654257;
-	bh=fB3WGlLHJJQb8lkhOqCYqVvPdGce8NfV8n0wcqBd15M=;
+	s=k20260515; t=1796654264;
+	bh=qfO3tWYBfwnT6V+xCu7zgyaNjyLUQ9gIeeet4gBmqKk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=giEcZsM60wR9I9R2000NFNZ0tOLlC3NNJn/YN5yH1JtO0eGIoAiT8QVDzJYYuLK9A
-	 B42eOaRkQwz32/7QFcEQFMb44qcc0KUxsi/ME8ORxgMivMvz7y0N36+SXy/FJJVdvj
-	 tywLW9ugk0KfAWG8EtPp4QAgNjL8vnTeEKpslNHQ+qv58OPIFmHgt7+uO0OJcRoxrv
-	 ITmgt/QQzJmXtLSm874qF/rlg9fz2SHDA4bIUGTO6vOKCka83eBs9dNeY4I8DhJFiz
-	 6ftCKIBQQ7xJITGnTgdwC9FE64W50KuwNgWLhE98hvodKSbCEHfG8H1jobU2SY/NLs
-	 WdvxyXfZ7qnPw==
+	b=EVq1TRtmRGE44k55wR/2whKorbBykHuXyUZs+yQcpiAZj9Cbr9NXNkZYfllZZsdpY
+	 7xLCPi/Od17Odz03YlltIxaIGJWuYHcgiJQlTz5dyCSB0rv18pEVlq+qVFXlHKKaep
+	 CEgUU91nKEsA1Sii7lMd126Nv0QXpwyqeT/o5qZBa1hQCwmsqZtKIngyl7/mQK0H+i
+	 momPama5SgjV5jI1Ht2Kv9HnIKje0cwenswfPNSIBJ4FfzPvFn8BlUHkHYGICwOG+l
+	 a+JuSQY7oiBO0Qg2TX58pyN5L4UDesnLZpeyU8liVXJXN8K6IOZ8rG2nZ3RCT8NDRt
+	 UXqJiRP3QaiBw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 07 Dec 2026 15:36:55 +0100
-Subject: [PATCH RFC v5 2/9] pidfs: add inode ownership and permission
- checks
+Date: Mon, 07 Dec 2026 15:36:58 +0100
+Subject: [PATCH RFC v5 5/9] xattr: charge limited xattrs to a per-user
+ budget
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-work-pidfs-inode-owner-v5-2-0ed934e3fd23@kernel.org>
+Message-Id: <20261207-work-pidfs-inode-owner-v5-5-0ed934e3fd23@kernel.org>
 References: <20261207-work-pidfs-inode-owner-v5-0-0ed934e3fd23@kernel.org>
 In-Reply-To: <20261207-work-pidfs-inode-owner-v5-0-0ed934e3fd23@kernel.org>
 To: linux-fsdevel@vger.kernel.org, Jann Horn <jannh@google.com>
@@ -64,293 +64,356 @@ Cc: Alexander Mikhalitsyn <alexander@mihalicyn.com>,
  linux-kernel@vger.kernel.org, Lennart Poettering <lennart@poettering.net>, 
  Christian Brauner <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9136; i=brauner@kernel.org;
- h=from:subject:message-id; bh=9kdxHXTqjQS+akxAwe5YQFqtEhdsaiI7mJEtXmHjvCk=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFsSaUwUdfMxbX/thTSJtYRJ/h0RZ/+wlzc3Bb
- fXbfjtxZrWJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxbEmgAKCRCOsFbVPuyx
- LRTCD/0YBQ3z0eUm5qUL6/Y5u7NFZeZyagfY/amM7a6+OyarXvyfrsSiEcGzHAziXbchHv6HlPi
- zuHJgfeaxPN8dw8mgXCCJgAegwQcbt5VNSLxNW0/Zc9ctJ+0dFD+SLiOPJGf7tFv3aBetJE5+IT
- V+Qvdn4hSBEoh1M2G1ew4ZrCbbdOKueDve9IXttEv0a7yDJvcO/0rQDURqDvJoi+8qW2rIXd63w
- UZMpig4LI6XpOf8y7ZCBvfQwtxwuWV/cKXztBhr0JRt6VIXSue+32/QkGdCcZ//XmiZxl5Grogf
- luF+Na8jxOZV/eJhW+Sat1d/XjmF7N0cfcm303xJDOV2ro5rmDQSUE8lvBNZiMI4NCoj5KJPu0y
- j3RhyTPN0XGXFazP37P05nbe4a6Ge5pwl++kCq7z0nQhxReZfJCGlxt3OjtnLS1SWxy/ka7ogBJ
- orL4tgTF5jlD7+tds0trzT34sgoFmh2e3JBC1g27SGkC6W+QD+05haA5pkyW66Z6eLziaTqAnV/
- /o9jv5/RBfgZKfMcu/BVC4sn1sUPf1IkkbhQ0B6T0U4tSA4ucXIy4e9MyK/LvG4M3bHynT90iOZ
- 8vGxBXsTT7qUNrMPFQxHsJtf9bLsfh610Sx1MS82fQf1jrgiZryvR0NgcPUj9y80wVQ4iaImc15
- e6rDAR2fuJKcFCg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12782; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=tx2zH5nGME+TcML5ooVGp0C9EVs9wxAk51iOsoXXiOA=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFsSeJs5wHHW40K7fTT5q9nUniVUNTal/JHxXu
+ zSLT6VQOb2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxbEngAKCRCOsFbVPuyx
+ LWn8D/9K6e+ac5idWkWSHSF2T5vA4vDCP54yydqHCqfb0acD3IBz/JB1Fq00xb96chaw2DLzC2u
+ Bs3jYCjFoUKTD+qH/gAtZfSg7W8iIU5IKGIZF6IVhnhOtFFiyYGr7/8qxK1MdZkMKSJonk4Fink
+ ta4QROd9Gi/NxTZTJugxBhprkCVIbnT/NR/JmK+eJVI6PrnqqGUZmoczjPM8+E/L2/o5/+nw2rR
+ b536RetvEj4F2SKDjkSd5P35gO8GCiDl+8lCeNXQkv0ZuKGeCWGQAvgk6QwocNRmaAbyDRCRjc3
+ GsZKvWzEjh/iJYME3yQ/WfH5dR+VB1zZbYQ1rkJ43ZDVZgA7DSzos/58fenWmgSRdZsjgo2jOE1
+ 7Fxpfy1ZeaUY7BlwJ1+tYJy1y+RoAgBKFPso9VsJF0JdGySy9X8FcTvPo5r0ClMncSo1B9mVeMH
+ +yRI5b8WWp0Dd5jsnHmAAkZlsslGul56nTSmlp8kznHYpbvjXEIi4DrL6A7CB5o2U6MgZvs+bNW
+ MWfwYPYslLVD9zP51pdl1MIZpYBwE6KR11bm8WukTKB+JHAXiSopFGFjcvc7/1IEt4N2dymEj0c
+ ImsjSaqzoG1JKSE/aclkH5a3NFiiycZvjVgAV+ToTxv6l1GM7W4sGElaJWbB6cxllymt9DB3GAP
+ QDHBRw9b0z+3DVw==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Right now we only support trusted.* xattrs which require CAP_SYS_ADMIN
-which doesn't really require any meaningful permission checking. But in
-order to support user.* xattrs and custom pidfs.* xattrs in the future
-we need permission checking for pidfs inodes. Add baseline permission
-checking that can later be extended with additional write-time checks
-for specific pidfs.* xattrs.
+sockfs and kernfs allow unprivileged users to set user.* extended
+attributes. The number and size of these xattrs is limited per inode via
+simple_xattr_set_limited() but nothing limits the total. A user can
+create as many sockets as their file descriptor limits allow and each of
+them can carry 128 KiB of values. In practice that pins more than twice
+the memory as a 64 KiB value ends up in a 128 KiB allocation. Apart from
+the file descriptor limits only the writer's memory cgroup bounds this.
 
-Make the {u,g}id of the task the owner of the pidfs inode. The ownership
-is set when the dentry is first stashed and reported dynamically via
-getattr since credentials may change due to setuid() and similar
-operations. For kernel threads use root, for exited tasks use the
-credentials saved at exit time.
+Add a per user per user namespace budget for these xattrs. Every user.*
+xattr set through simple_xattr_set_limited() is charged
+simple_xattr_space() bytes against the writer's ucounts and remembers
+the ucounts it has been charged to. The charge is dropped when the xattr
+is removed or replaced or when it is freed together with its inode. Once
+the budget is used up setting an xattr fails with EDQUOT which
+setxattr(2) already documents for running out of quota.
 
-The inode's ownership is dynamically updated via pidfs_update_owner()
-which is called from the getattr() and permission() callbacks. It writes
-the uid/gid directly to the inode via WRITE_ONCE(). This doesn't
-serialize against inode->i_op->setattr() but since pidfs rejects
-setattr() this isn't currently an issue. A seqcount-based approach can
-be used if setattr() support is added in the future [1].
+The ucounts pointer shares storage with the rcu head of the xattr since
+the charge is always dropped before the xattr is handed to call_rcu().
+So struct simple_xattr doesn't grow.
 
-Save the task's credentials and thread group pid inode number at exit
-time so that ownership and permission checks remain functional after the
-task has been reaped.
+The budget can be changed via /proc/sys/user/max_xattr_bytes. Similar to
+inotify watches it defaults to 1% of low memory but it's capped at
+INT_MAX. As with all ucounts the charge also counts against the limits
+of the users who created the user namespaces the writer lives in so
+creating a user namespace doesn't allow to escape the limit.
 
-The permission callback updates the inode's ownership via
-pidfs_update_owner() and then performs standard POSIX permission checking
-via generic_permission() against the inode's ownership and mode bits
-(S_IRWXU / 0700).
+Only user.* xattrs are charged as they are the only ones unprivileged
+users can set. bpffs also uses simple_xattr_set_limited() for security.*
+xattrs. Those require privileges and aren't charged. Neither are xattrs
+added via simple_xattr_add_limited() which is only used to seed the
+initial xattrs of a new inode.
 
-This is intentionally less strict than ptrace_may_access() because pidfs
-currently does not allow operating on data that is completely private to
-the process such as its mm or file descriptors. Additional checks will
-be needed once that changes.
-
-Link: https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git/log/?h=work.inode.seqcount [1]
-Signed-off-by: Christian Brauner <brauner@kernel.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pidfs.c | 116 ++++++++++++++++++++++++++++++++++++++++++++++++++++---------
- 1 file changed, 100 insertions(+), 16 deletions(-)
+ Documentation/admin-guide/sysctl/user.rst |  10 +++
+ fs/xattr.c                                | 126 +++++++++++++++++++++++++++---
+ include/linux/user_namespace.h            |   1 +
+ include/linux/xattr.h                     |   7 +-
+ kernel/ucount.c                           |   1 +
+ 5 files changed, 133 insertions(+), 12 deletions(-)
 
-diff --git a/fs/pidfs.c b/fs/pidfs.c
-index 114d2713a79e..2566b69facdd 100644
---- a/fs/pidfs.c
-+++ b/fs/pidfs.c
-@@ -47,21 +47,30 @@ void pidfs_get_root(struct path *path)
+diff --git a/Documentation/admin-guide/sysctl/user.rst b/Documentation/admin-guide/sysctl/user.rst
+index c45824589339..e7af7e62ce3d 100644
+--- a/Documentation/admin-guide/sysctl/user.rst
++++ b/Documentation/admin-guide/sysctl/user.rst
+@@ -82,3 +82,13 @@ max_uts_namespaces
+ 
+   The maximum number of user namespaces that any user in the current
+   user namespace may create.
++
++max_xattr_bytes
++===============
++
++  The maximum number of bytes that any user in the current user
++  namespace may use for ``user.*`` extended attributes on sockets and
++  cgroups. Each extended attribute is charged for the length of its
++  name and value plus a fixed overhead. Setting an extended attribute
++  that would exceed the limit fails with ``EDQUOT``. By default each
++  user may use up to 1% of low memory but no more than 2 GiB.
+diff --git a/fs/xattr.c b/fs/xattr.c
+index 9e55a1a0bc8b..20b105d615a3 100644
+--- a/fs/xattr.c
++++ b/fs/xattr.c
+@@ -23,6 +23,8 @@
+ #include <linux/vmalloc.h>
+ #include <linux/posix_acl_xattr.h>
+ #include <linux/rhashtable.h>
++#include <linux/cred.h>
++#include <linux/user_namespace.h>
+ 
+ #include <linux/uaccess.h>
+ 
+@@ -1210,6 +1212,41 @@ size_t simple_xattr_space(const char *name, size_t size)
+ 	return 40 + size + strlen(name);
  }
  
- enum pidfs_attr_mask_bits {
--	PIDFS_ATTR_BIT_EXIT	= 0,
--	PIDFS_ATTR_BIT_COREDUMP	= 1,
-+	PIDFS_ATTR_EXIT		= (1U << 0),
-+	PIDFS_ATTR_COREDUMP	= (1U << 1),
-+	PIDFS_ATTR_KTHREAD	= (1U << 2),
- };
- 
--struct pidfs_anon_attr {
--	unsigned long attr_mask;
--	struct /* exit info */ {
--		__u64 cgroupid;
--		__s32 exit_code;
--	};
-+struct pidfs_exit_attr {
-+	__u64 cgroupid;
-+	__s32 exit_code;
-+	kuid_t exit_uid;
-+	kgid_t exit_gid;
-+};
-+
-+struct pidfs_coredump_attr {
- 	__u32 coredump_mask;
- 	__u32 coredump_signal;
- 	__u32 coredump_code;
- };
- 
-+struct pidfs_anon_attr {
-+	struct pidfs_exit_attr;
-+	atomic_t attr_mask;
-+	struct pidfs_coredump_attr;
-+};
-+
- static struct rhashtable pidfs_ino_ht;
- 
- static const struct rhashtable_params pidfs_ino_ht_params = {
-@@ -106,6 +115,9 @@ struct pidfs_attr {
- 	};
- };
- 
-+/* pidfs_attr_cachep is SLAB_HWCACHE_ALIGN so stay within 64 bytes. */
-+static_assert(sizeof(struct pidfs_attr) <= 64);
-+
- #if BITS_PER_LONG == 32
- 
- static DEFINE_SPINLOCK(pidfs_ino_lock);
-@@ -409,7 +421,7 @@ static long pidfd_info(struct file *file, unsigned int cmd, unsigned long arg)
- 		smp_rmb(); /* pairs with smp_mb__after_atomic() in pidfs_exit() */
- 
- 	if (mask & PIDFD_INFO_EXIT) {
--		if (test_bit(PIDFS_ATTR_BIT_EXIT, &attr->attr_mask)) {
-+		if (atomic_read(&attr->attr_mask) & PIDFS_ATTR_EXIT) {
- 			smp_rmb();
- 			kinfo.mask |= PIDFD_INFO_EXIT;
- #ifdef CONFIG_CGROUPS
-@@ -421,7 +433,7 @@ static long pidfd_info(struct file *file, unsigned int cmd, unsigned long arg)
- 	}
- 
- 	if (mask & PIDFD_INFO_COREDUMP) {
--		if (test_bit(PIDFS_ATTR_BIT_COREDUMP, &attr->attr_mask)) {
-+		if (atomic_read(&attr->attr_mask) & PIDFS_ATTR_COREDUMP) {
- 			smp_rmb();
- 			kinfo.mask |= PIDFD_INFO_COREDUMP | PIDFD_INFO_COREDUMP_SIGNAL | PIDFD_INFO_COREDUMP_CODE;
- 			kinfo.coredump_mask = attr->coredump_mask;
-@@ -784,6 +796,8 @@ void pidfs_exit(struct task_struct *tsk)
- {
- 	struct pid *pid = task_pid(tsk);
- 	struct pidfs_attr *attr;
-+	const struct cred *cred;
-+	unsigned int mask;
- #ifdef CONFIG_CGROUPS
- 	struct cgroup *cgrp;
- #endif
-@@ -813,17 +827,23 @@ void pidfs_exit(struct task_struct *tsk)
- 	 * is put
- 	 */
- 
--#ifdef CONFIG_CGROUPS
- 	rcu_read_lock();
-+#ifdef CONFIG_CGROUPS
- 	cgrp = task_dfl_cgroup(tsk);
- 	attr->cgroupid = cgroup_id(cgrp);
--	rcu_read_unlock();
- #endif
-+	cred = __task_cred(tsk);
-+	attr->exit_uid = cred->uid;
-+	attr->exit_gid = cred->gid;
-+	rcu_read_unlock();
- 	attr->exit_code = tsk->exit_code;
- 
- 	/* Ensure that PIDFD_GET_INFO sees either all or nothing. */
- 	smp_wmb();
--	set_bit(PIDFS_ATTR_BIT_EXIT, &attr->attr_mask);
-+	mask = PIDFS_ATTR_EXIT;
-+	if (unlikely(tsk->flags & PF_KTHREAD))
-+		mask |= PIDFS_ATTR_KTHREAD;
-+	atomic_or(mask, &attr->attr_mask);
- 	/*
- 	 * Whoever sees that the task is unhashed must see the bit, see
- 	 * pidfd_info(). Taking tasklist_lock does not order the two stores.
-@@ -851,7 +871,7 @@ static void pidfs_coredump_pid(struct pid *pid,
- 	attr->coredump_signal = cprm->siginfo->si_signo;
- 	attr->coredump_code = cprm->siginfo->si_code;
- 	smp_wmb();
--	set_bit(PIDFS_ATTR_BIT_COREDUMP, &attr->attr_mask);
-+	atomic_or(PIDFS_ATTR_COREDUMP, &attr->attr_mask);
- }
- 
- void pidfs_coredump(const struct coredump_params *cprm)
-@@ -864,6 +884,50 @@ void pidfs_coredump(const struct coredump_params *cprm)
- 
- static struct vfsmount *pidfs_mnt __ro_after_init;
- 
-+static int pidfs_update_owner(struct inode *inode)
++static bool xattr_is_user(const char *name)
 +{
-+	struct pid *pid = inode->i_private;
-+	struct task_struct *task;
-+	struct pidfs_attr *attr;
-+	const struct cred *cred;
-+	unsigned int mask;
++	return !strncmp(name, XATTR_USER_PREFIX, XATTR_USER_PREFIX_LEN);
++}
 +
-+	VFS_WARN_ON_ONCE(!pid);
++/*
++ * user.* xattrs set through simple_xattr_set_limited() are charged to a per
++ * user per user namespace budget so a user can't pin unbounded amounts of
++ * memory with them. See /proc/sys/user/max_xattr_bytes.
++ */
++static struct ucounts *simple_xattr_charge(const char *name, size_t size)
++{
++	struct ucounts *ucounts;
 +
-+	attr = READ_ONCE(pid->attr);
-+	VFS_WARN_ON_ONCE(!attr);
++	ucounts = get_ucounts(current_ucounts());
++	if (!ucounts)
++		return ERR_PTR(-EAGAIN);
 +
-+	guard(rcu)();
-+	task = pid_task(pid, PIDTYPE_PID);
-+	if (task) {
-+		/* Kernel threads don't have an owner. */
-+		if (unlikely(task->flags & PF_KTHREAD))
-+			return -EPERM;
-+		cred = __task_cred(task);
-+		WRITE_ONCE(inode->i_uid, cred->uid);
-+		WRITE_ONCE(inode->i_gid, cred->gid);
-+		return 0;
++	if (!charge_ucounts(ucounts, UCOUNT_XATTR_BYTES,
++			    simple_xattr_space(name, size))) {
++		put_ucounts(ucounts);
++		return ERR_PTR(-EDQUOT);
 +	}
 +
++	return ucounts;
++}
++
++static void simple_xattr_uncharge(struct ucounts *ucounts, const char *name,
++				  size_t size)
++{
++	uncharge_ucounts(ucounts, UCOUNT_XATTR_BYTES,
++			 simple_xattr_space(name, size));
++	put_ucounts(ucounts);
++}
++
+ /**
+  * simple_xattr_free - free an xattr object
+  * @xattr: the xattr object
+@@ -1236,12 +1273,17 @@ static void simple_xattr_rcu_free(struct rcu_head *head)
+  *
+  * Free the xattr object after an RCU grace period. This must be used when
+  * the xattr was removed from a data structure that concurrent RCU readers
+- * may still be traversing. Can handle @xattr being NULL.
++ * may still be traversing. If the xattr was charged to a user's budget the
++ * charge is dropped right away. Can handle @xattr being NULL.
+  */
+ void simple_xattr_free_rcu(struct simple_xattr *xattr)
+ {
+-	if (xattr)
+-		call_rcu(&xattr->rcu, simple_xattr_rcu_free);
++	if (!xattr)
++		return;
++
++	if (xattr->ucounts)
++		simple_xattr_uncharge(xattr->ucounts, xattr->name, xattr->size);
++	call_rcu(&xattr->rcu, simple_xattr_rcu_free);
+ }
+ 
+ /**
+@@ -1272,6 +1314,7 @@ struct simple_xattr *simple_xattr_alloc(const void *value, size_t size)
+ 	if (!new_xattr)
+ 		return ERR_PTR(-ENOMEM);
+ 
++	new_xattr->ucounts = NULL;
+ 	new_xattr->size = size;
+ 	memcpy(new_xattr->value, value, size);
+ 	return new_xattr;
+@@ -1407,13 +1450,14 @@ static struct rhashtable *simple_xattrs_lazy_alloc(struct simple_xattr_cache *ca
+ }
+ 
+ /**
+- * simple_xattr_set - set an xattr object
++ * __simple_xattr_set - set an xattr object
+  * @cache: anchor for the hash table
+  * @xattrs: the header of the xattr object
+  * @name: the name of the xattr to retrieve
+  * @value: the value to store along the xattr
+  * @size: the size of @value
+  * @flags: the flags determining how to set the xattr
++ * @ucounts: the ucounts the new xattr has been charged to or NULL
+  *
+  * Set a new xattr object.
+  * If @value is passed a new xattr object will be allocated. If XATTR_REPLACE
+@@ -1435,12 +1479,17 @@ static struct rhashtable *simple_xattrs_lazy_alloc(struct simple_xattr_cache *ca
+  * is not atomic with respect to the rhashtable's per-bucket locking, but
+  * is safe because writes are serialized by the caller.
+  *
++ * If @ucounts is set the new xattr takes over its charge once it has been
++ * added. On failure the caller still owns the charge.
++ *
+  * Return: On success, the removed or replaced xattr is returned, to be freed
+  * by the caller; or NULL if none. On failure a negative error code is returned.
+  */
+-struct simple_xattr *simple_xattr_set(struct simple_xattr_cache *cache, struct list_head *xattrs,
+-				      const char *name, const void *value,
+-				      size_t size, int flags)
++static struct simple_xattr *__simple_xattr_set(struct simple_xattr_cache *cache,
++					       struct list_head *xattrs,
++					       const char *name, const void *value,
++					       size_t size, int flags,
++					       struct ucounts *ucounts)
+ {
+ 	struct sx_key key = { .parent = xattrs, .name = name };
+ 	struct simple_xattr *old_xattr = NULL;
+@@ -1457,6 +1506,7 @@ struct simple_xattr *simple_xattr_set(struct simple_xattr_cache *cache, struct l
+ 
+ 	if (new_xattr) {
+ 		new_xattr->parent = xattrs;
++		new_xattr->ucounts = ucounts;
+ 		new_xattr->name = kstrdup(name, GFP_KERNEL_ACCOUNT);
+ 		if (!new_xattr->name)
+ 			return ERR_PTR(-ENOMEM);
+@@ -1518,6 +1568,27 @@ struct simple_xattr *simple_xattr_set(struct simple_xattr_cache *cache, struct l
+ 	return old_xattr;
+ }
+ 
++/**
++ * simple_xattr_set - set an xattr object
++ * @cache: anchor for the hash table
++ * @xattrs: the header of the xattr object
++ * @name: the name of the xattr to retrieve
++ * @value: the value to store along the xattr
++ * @size: the size of @value
++ * @flags: the flags determining how to set the xattr
++ *
++ * Like __simple_xattr_set() but the new xattr isn't charged to anyone.
++ *
++ * Return: On success, the removed or replaced xattr is returned, to be freed
++ * by the caller; or NULL if none. On failure a negative error code is returned.
++ */
++struct simple_xattr *simple_xattr_set(struct simple_xattr_cache *cache, struct list_head *xattrs,
++				      const char *name, const void *value,
++				      size_t size, int flags)
++{
++	return __simple_xattr_set(cache, xattrs, name, value, size, flags, NULL);
++}
++
+ static inline void simple_xattr_limits_dec(struct simple_xattr_limits *limits,
+ 					   size_t size)
+ {
+@@ -1552,16 +1623,21 @@ static inline int simple_xattr_limits_inc(struct simple_xattr_limits *limits,
+  *
+  * Like simple_xattr_set(), but enforces per-inode count and total value size
+  * limits for user.* xattrs. Uses speculative pre-increment of the atomic
+- * counters to avoid races without requiring external locks.
++ * counters to avoid races without requiring external locks. A new user.*
++ * xattr is also charged to the caller's per-user budget until it is
++ * removed, replaced, or freed together with the inode. Other xattrs
++ * require privileges and aren't charged.
+  *
+  * Return: On success zero is returned. On failure a negative error code is
+- * returned.
++ * returned: -ENOSPC if a per-inode limit would be exceeded and -EDQUOT if
++ * the caller's budget would be exceeded.
+  */
+ int simple_xattr_set_limited(struct simple_xattr_cache *cache, struct list_head *xattrs,
+ 			     struct simple_xattr_limits *limits,
+ 			     const char *name, const void *value,
+ 			     size_t size, int flags)
+ {
++	struct ucounts *ucounts = NULL;
+ 	struct simple_xattr *old_xattr;
+ 	int ret;
+ 
+@@ -1569,12 +1645,24 @@ int simple_xattr_set_limited(struct simple_xattr_cache *cache, struct list_head
+ 		ret = simple_xattr_limits_inc(limits, size);
+ 		if (ret)
+ 			return ret;
++
++		/* Only charge the xattrs that unprivileged users can set. */
++		if (xattr_is_user(name)) {
++			ucounts = simple_xattr_charge(name, size);
++			if (IS_ERR(ucounts)) {
++				simple_xattr_limits_dec(limits, size);
++				return PTR_ERR(ucounts);
++			}
++		}
+ 	}
+ 
+-	old_xattr = simple_xattr_set(cache, xattrs, name, value, size, flags);
++	old_xattr = __simple_xattr_set(cache, xattrs, name, value, size, flags, ucounts);
+ 	if (IS_ERR(old_xattr)) {
+-		if (value)
++		if (value) {
++			if (ucounts)
++				simple_xattr_uncharge(ucounts, name, size);
+ 			simple_xattr_limits_dec(limits, size);
++		}
+ 		return PTR_ERR(old_xattr);
+ 	}
+ 	if (old_xattr) {
+@@ -1773,3 +1861,19 @@ void simple_xattr_cache_cleanup(struct simple_xattr_cache *cache)
+ 		cache->ht = NULL;
+ 	}
+ }
++
++static int __init simple_xattr_init(void)
++{
++	struct sysinfo si;
++	u64 max;
++
 +	/*
-+	 * During copy_process() with CLONE_PIDFD the task hasn't been
-+	 * attached to the pid yet so pid_task() returns NULL and there's
-+	 * no exit information as the task obviously hasn't exited. If
-+	 * copy_process() fails it never will be. Nobody owns the inode
-+	 * then.
++	 * Similar to inotify watches allow each user up to 1% of low memory
++	 * for xattrs charged through simple_xattr_set_limited() by default.
 +	 */
-+	smp_rmb(); /* pairs with smp_mb__after_atomic() in pidfs_exit() */
-+	mask = atomic_read(&attr->attr_mask);
-+	if (!(mask & PIDFS_ATTR_EXIT))
-+		return -ESRCH;
-+	if (unlikely(mask & PIDFS_ATTR_KTHREAD))
-+		return -EPERM;
-+	smp_rmb(); /* pairs with smp_wmb() in pidfs_exit() */
-+	WRITE_ONCE(inode->i_uid, attr->exit_uid);
-+	WRITE_ONCE(inode->i_gid, attr->exit_gid);
++	si_meminfo(&si);
++	max = (u64)((si.totalram - si.totalhigh) / 100) << PAGE_SHIFT;
++	init_user_ns.ucount_max[UCOUNT_XATTR_BYTES] = min_t(u64, max, INT_MAX);
 +	return 0;
 +}
-+
- /*
-  * The vfs falls back to simple_setattr() if i_op->setattr() isn't
-  * implemented. Let's reject it completely until we have a clean
-@@ -879,6 +943,9 @@ static int pidfs_getattr(const struct mnt_idmap *idmap, const struct path *path,
- 			 struct kstat *stat, u32 request_mask,
- 			 unsigned int query_flags)
- {
-+	struct inode *inode = d_inode(path->dentry);
-+
-+	pidfs_update_owner(inode);
- 	return anon_inode_getattr(idmap, path, stat, request_mask, query_flags);
- }
- 
-@@ -890,10 +957,22 @@ static ssize_t pidfs_listxattr(struct dentry *dentry, char *buf, size_t size)
- 	return simple_xattr_list(inode, &pid->attr->xattrs, buf, size);
- }
- 
-+static int pidfs_permission(const struct mnt_idmap *idmap, struct inode *inode,
-+			    int mask)
-+{
-+	int ret;
-+
-+	ret = pidfs_update_owner(inode);
-+	if (ret)
-+		return ret;
-+	return generic_permission(&nop_mnt_idmap, inode, mask);
-+}
-+
- static const struct inode_operations pidfs_inode_operations = {
- 	.getattr	= pidfs_getattr,
- 	.setattr	= pidfs_setattr,
- 	.listxattr	= pidfs_listxattr,
-+	.permission	= pidfs_permission,
++fs_initcall(simple_xattr_init);
+diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
+index 72b891ab28bd..97bc7aca6025 100644
+--- a/include/linux/user_namespace.h
++++ b/include/linux/user_namespace.h
+@@ -50,6 +50,7 @@ enum ucount_type {
+ 	UCOUNT_MNT_NAMESPACES,
+ 	UCOUNT_CGROUP_NAMESPACES,
+ 	UCOUNT_TIME_NAMESPACES,
++	UCOUNT_XATTR_BYTES,
+ #ifdef CONFIG_INOTIFY_USER
+ 	UCOUNT_INOTIFY_INSTANCES,
+ 	UCOUNT_INOTIFY_WATCHES,
+diff --git a/include/linux/xattr.h b/include/linux/xattr.h
+index 4cc4257de084..9bf52e8e4e37 100644
+--- a/include/linux/xattr.h
++++ b/include/linux/xattr.h
+@@ -110,11 +110,16 @@ struct simple_xattr_cache {
+ 	struct rhashtable *ht;
  };
  
- static void pidfs_evict_inode(struct inode *inode)
-@@ -952,7 +1031,10 @@ static struct pid *pidfs_ino_get_pid(u64 ino)
- 	attr = READ_ONCE(pid->attr);
- 	if (IS_ERR_OR_NULL(attr))
- 		return NULL;
--	if (test_bit(PIDFS_ATTR_BIT_EXIT, &attr->attr_mask))
-+	if (atomic_read(&attr->attr_mask) & PIDFS_ATTR_EXIT)
-+		return NULL;
-+	/* Not attached yet, e.g., during copy_process() with CLONE_PIDFD. */
-+	if (!pid_has_task(pid, PIDTYPE_PID))
- 		return NULL;
- 	/* Within our pid namespace hierarchy? */
- 	if (pid_vnr(pid) == 0)
-@@ -1136,7 +1218,8 @@ static struct dentry *pidfs_stash_dentry(struct dentry **stashed,
- 					 struct dentry *dentry)
- {
- 	int ret;
--	struct pid *pid = d_inode(dentry)->i_private;
-+	struct inode *inode = d_inode(dentry);
-+	struct pid *pid = inode->i_private;
- 
- 	VFS_WARN_ON_ONCE(stashed != &pid->stashed);
- 
-@@ -1144,6 +1227,7 @@ static struct dentry *pidfs_stash_dentry(struct dentry **stashed,
- 	if (ret)
- 		return ERR_PTR(ret);
- 
-+	pidfs_update_owner(inode);
- 	return stash_dentry(stashed, dentry);
- }
- 
++struct ucounts;
++
+ struct simple_xattr {
+ 	struct rhash_head hash_node;
+ 	struct list_head *parent;
+ 	struct list_head node;
+-	struct rcu_head rcu;
++	union {
++		struct ucounts *ucounts;	/* uncharged before call_rcu() */
++		struct rcu_head rcu;
++	};
+ 	char *name;
+ 	size_t size;
+ 	char value[] __counted_by(size);
+diff --git a/kernel/ucount.c b/kernel/ucount.c
+index 517142e5b9bf..66563a8ea9fd 100644
+--- a/kernel/ucount.c
++++ b/kernel/ucount.c
+@@ -82,6 +82,7 @@ static const struct ctl_table user_table[] = {
+ 	UCOUNT_ENTRY("max_mnt_namespaces"),
+ 	UCOUNT_ENTRY("max_cgroup_namespaces"),
+ 	UCOUNT_ENTRY("max_time_namespaces"),
++	UCOUNT_ENTRY("max_xattr_bytes"),
+ #ifdef CONFIG_INOTIFY_USER
+ 	UCOUNT_ENTRY("max_inotify_instances"),
+ 	UCOUNT_ENTRY("max_inotify_watches"),
 
 -- 
 2.53.0
