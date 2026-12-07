@@ -1,74 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796606531;
-	b=1z3yM263pFZvaPslSlgNVDkTcnbazqGr8mFH+3NayaFu5r+Da+bX6Tuj1wLUKmSRrqrM
-	 Lyu26Nz/UT0TTTNr42IKfdEWyUlcKT2NrGN7G2uGGPwuVi4QMXLcirQIKaJcDyos1brGc
-	 6gjbzUerCqFokReiK+oA4lWEaV5q90XnvTiYPCvB5rVpf/co3sgfl+jbjIvftJrO9oIwR
-	 0cz8m9glNyYpfj9ugki9lwVPIvRNQx+yp9lU2bkwLjrgVzlz/PhDxec4rVxdUMyb9k1+Q
-	 d7+JVhyNiSaMnpqsQWfMVy1LC1ezGa8fDfO3HGEzTow+rfkPiHqhSwblPOMhtdjKdeg==
+	t=1796609358;
+	b=31CTieC77THfOdfiniEGyqxb4l0EN1cDAfj49yApeSJPLAFEIx4osMYp2qz2/ISz8F/f
+	 aDAP3K6Gy4hBQEKWKBmVu5o1saOA/IHMOEUvYjeqMyRqoRd0YVXAiW5pEXdRHwl64qA5i
+	 +mRa1Pu1ChAoPllwW1eSfg18nqbHnxoF8KS7LoDW5XM63sYzhps1hyhGSZfywSZ21hf4f
+	 wWoOBTDhWW9k1ErkfapdX/0ZCwYM++aq2vWNVL1qMgWddvPFOtoXtsylGhYsOtExzSNI2
+	 IGspcUExKdB2BKfOzGcCgAfFvVaIFFhPfR1zNyr2hNgny8JXB9Z359iG2tpoVkLXgow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796606531;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=KSYI16gbx8EiaTJyeD0pxjha1NeutjDZYOShj0SGnD8=;
-	b=O3nICsILXgSB5tB2Hvg9MJ2b+7zMcsVp8prc6BuN3SMVxlwg6rTsKDLGZSWWQlXvqAEI
-	 QQpuKy2as60nW4ux3vxgXpfR3PBq85X684k1rtvOxSsKmh1gUUCQXNZOvEHmDRpbEW5+A
-	 AWvKCwOCEVWLxkTHRxmf9y8ae7UJA2uQlGv2tHMj8Qyl77EOiNyyPH32AazAh98Mwyrim
-	 jfjlqEoEsM+96Kjui2tjrE1uTM7OAtB/M9DMLzKbHsBQf3k1v7OmvYVx8qpG8oTpwh1Ld
-	 XyeM1NVjvNwOZBJwQNgr+/qhYDYvc5YvOdxohC4e2ka2+KMYISxEg+geEUuR04pO74Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796609358;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=30xVCm6pozpERl0pYdfSu+SvtbkTT2jgXknV+9RsN+I=;
+	b=ivrjADjlwnivJ0rvXWXkxMTg1KS4XxkBUK0wfv/7Q/5CStEIRRQmGST6zLgOJVcjRd1o
+	 7DS1LBuAuvapmK50eb/k8HzwDGFYfTG7wiD8z2LqCDFmIIMEIer8iQfExIrIOhidPbgX6
+	 HuDRUUtCo6COqJyz/YV+TaMjqhEqnAFe8CPN/ggA9y/PZcfdedc1kchdVODRD605F2jYP
+	 oyED4HJ72/VX9jpKBPh/HVHmJijffGhZRncCze5bpdVvbiSnwlgAYEdCLNlHuzp5A5HyJ
+	 oDzTomnjCfar2Ob5W/cTtbzmubxKlJ27R62OkC8Bg4NZMmU6ZMmY7G18UuKbSLWL20Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=aH4BHLUN;
-	arc=none smtp.remote-ip=203.205.221.231
-Received: from out203-205-221-231.mail.qq.com (out203-205-221-231.mail.qq.com [203.205.221.231])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ObiM+E6N;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A77D606A31F
-	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 01:22:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A77D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B36606A31F;
+	Mon,  7 Dec 2026 02:09:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74B36606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=aH4BHLUN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796606506; bh=KSYI16gbx8EiaTJyeD0pxjha1NeutjDZYOShj0SGnD8=;
-	h=From:To:Cc:Subject:Date;
-	b=aH4BHLUN8skvWaKnFxF8JHhQsG7OkazAYwYcK39/RhCf8OhMBmhxVo9ZHxwJyVrrm
-	 FZ+bydAhOVu7RcZyZf05zf9xyYHN8Zw95IxWrd+kUO1o9USpHa1MxYbJnKQXDWbE+V
-	 ZPfHKjTqal9OZ6c6gqN6EVJm61+i638v18aGGl6s=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 56C294AD; Mon, 07 Dec 2026 09:21:44 +0800
-X-QQ-mid: xmsmtpt1796606504tnyn2zlji
-Message-ID: <tencent_D4C4B42648DD43A47D5802E41B9BDC70E909@qq.com>
-X-QQ-XMAILINFO: M07Ulnfy3VHK3USlY4/MIBiFoSsf+0CnsST54c8OPikBRhP+PJRA+AFPiloD/f
-	 ksnjRQEsr66udHrt1QFpUSp6Q2pNjClWdI678ycZu7jxnip+FZpcc9r1ysdA7nRSx3qvK8hrWdIh
-	 haDXbTYbSOgaU/7Bi0BPKOodF9BMiSg4R6hwqmKkiCmJg0AAy4MPRiy46lvr7BKXwlfLdgLgzDVw
-	 cKnuG46DSvkNqa4+OebpEmnYAOtiRHPEkQYtMdgZKhi+twqpW2H3c9VR3WmUMoHzuFEfuiYPdhkI
-	 zpK7SrMvPPTdLERewVqdIlqNNnJV6GtbKcpz7LE/d08S/Aet9W+ia/90Tbfyq5421Ub6aKKs4JRF
-	 znel7/cqh+wN2pe7QA6i43fsjZSPocEJaIdBePrJX5CKWmPOGgcev45P4AEgdQpFhs7MbX8jIcE3
-	 yqljCTEMaatuk1hkUrQz481u4iP8ojprpOU+loLYdoqd7L7Ky30HyvuHe8hMJ3Su7OPJRIVsr1+Z
-	 qWV125Tw/NX6vK2MiPTMYCJDB0D3vh0o/nZ6m+lUhOcOu2ShCArKgIZfnlXJA6vVQwqG1th7Wteh
-	 cBIKIjd+a0sWvKuVGOGU0ABGqqlr3lqlAP1jHBF5sTdxbQBJXo/nwV8CE3jInVEHAk6FLD3BqKY3
-	 CYPkhJZXTvG8zHaxS3x4F1USf1SVXjIah1DPV+76XRr0GrSDitWKcXu3nQKPUhnhNs1V0icD0ZTz
-	 JrYYLZDI/j3Eqwh2qurPVBGLF/5O9gt48257YIKJXQqJdJNpyNMK4IrB2CtnOsjDWuFcBuXls7vl
-	 AeqLCweNbpNo6OcKS9IVRhC1o8hTaor/lBHbXalFlcPaZSXxw61c2DFfOx2xq+G0H85E8LEs304K
-	 U/vjFFifOOCdC5wSh+Ev57WPBIkMUNR0Coj5QWxiHO5KAg8hX8hLIxPtAHGUQKIF+ugBDG5TqmK2
-	 XSbjDw0/DZL1Qic/GMn6iVqkWuh2xiickRzywUMpo0dh1UHZOE9I8DEdyBDlV+NeU84sbY3Hf29c
-	 DDhaE6pb89t2P2VVsK0nIpjMWOWaxrWTuk0sfpLWdkAk3oYDCy
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Shuai Liu <847807867@qq.com>
-To: Matthew Wilcox <willy@infradead.org>
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	syzbot+cc64b6bdf649b54047e0@syzkaller.appspotmail.com,
-	kernel test robot <yi1.lai@intel.com>
-Subject: [PATCH v3] xarray: add READ_ONCE() in xas_find_chunk()
-Date: Mon,  7 Dec 2026 09:21:43 +0800
-X-OQ-MSGID: <20261207012143.2635005-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ObiM+E6N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=30xVCm6pozpERl0pYdfSu+SvtbkTT2jgXknV+9RsN+I=;
+	b=ObiM+E6NzLGDDFhiBzV9R2d40PAAcWhJ5TpIs79eKVF3Ss6tkMmWYxecU4W8lf
+	ocic1onGMKA6GQRs1T5Mo4LQOmbXo4Q20ubnPi+l56BA8zEBoeDS+JEw5plMKP/l
+	llLNTjJWTxFZoAI7yq7Y4kBj0Bs7T+Kfq3su9npQ6MOgk=
+Received: from [IPV6:2409:8900:1ec9:162c:f79b:adf2:1f80:e4] (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3v18fFRZrEZ52Mg--.34709S2;
+	Mon, 07 Dec 2026 10:08:33 +0800 (CST)
+Message-ID: <2adbb918-6893-4fb0-94b8-3295785f2650@163.com>
+Date: Mon, 7 Dec 2026 10:08:30 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -78,87 +54,114 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 13/13] ntfs: allocate delalloc clusters at writeback
+ only for dirty folios
+To: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
+ Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>,
+ "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>,
+ stable@vger.kernel.org
+References: <20261204-b4-ntfs-delalloc-fixes-v5-0-1cd0267df2cd@proton.me>
+ <20261204-b4-ntfs-delalloc-fixes-v5-13-1cd0267df2cd@proton.me>
+ <ff489dfe-9fae-4b52-aa8f-646ab5c27698@163.com>
+ <179659250917.314560.10343915917186372645.b4-reply@b4>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <179659250917.314560.10343915917186372645.b4-reply@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3v18fFRZrEZ52Mg--.34709S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxurW3AryfGr4DKF4xKFWrGrg_yoW5uw13pr
+	W3tr98Jr4DKrsrAFs7Cr1DW34ruryfAr4UJa48Jr47Crn09r40yr9Ygr909w17urWfCwn7
+	AF47C34xuF98A3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U5nYwUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QGteGsWFSEHiQAA36
 
-xas_find_chunk() reads xa_node->marks with a plain dereference while
-concurrent xa_set_mark()/xa_clear_mark() writers use non-atomic
-__test_and_set_bit()/__test_and_clear_bit() under xa_lock. RCU readers
-in xa_find() -> xas_find_marked() -> xas_find_chunk() call this without
-xa_lock, so the plain read races with the locked non-atomic write.
 
-KCSAN flags this as a data race, and Marco Elver notes the failure
-scenario is worse than benign: the compiler can hoist *addr into a
-register on the reader. When a concurrent writer later clears a mark
-bit, the cached stale value causes xas_find_chunk() to keep returning
-the cleared offset. xas_find_marked() then loops forever looking for
-an entry at that offset under rcu_read_lock().
 
-Read each marks word with READ_ONCE() on the reader side and scan the
-words of interest inline instead of passing the marks array to
-find_next_bit(), so the compiler performs a fresh volatile load per
-word on every call and cannot cache a stale value across iterations.
-The multi-word path works word-by-word without a local copy of the
-marks array.
+在 2026/12/7 05:28, Ernest Borowski 写道:
+> Hi Baolin,
+> 
+> On Sat, Dec 05, 2026 at 09:42:06PM +0800, liubaolin wrote:
+>> Could you help check whether this can actually happen?
+> 
+> Yes, it can, at every cluster size larger than the block size, which is
+> the sector size.  For clusters up to a page, ntfs_writeback_cluster_end()
+> does not zero at all.  For larger clusters it checks the dirty tags of
+> whole folios, so a folio with one dirty block counts as dirty.  With
+> clusters smaller than a folio, ntfs_writeback_run_end() stops the
+> mapping at the dirty blocks, but ntfs_attr_map_cluster() still allocates
+> the whole cluster.
+> 
+> I tested it with a debug patch that pauses ->iomap_end() after a short
+> copy, while another process runs sync_file_range() and fadvise(DONTNEED)
+> on the range.  The copy stops 512 bytes into the last page of the first
+> cluster, or 512 bytes into the cluster with 2 KiB clusters.  On v5, once
+> the write returns, fsync and drop_caches show the rest of that cluster
+> with its old contents: 1536 bytes at 2 KiB clusters, 3584 bytes at 4, 16
+> and 64 KiB.  512-byte clusters pass.
+> 
+> There is a second window.  iomap marks a folio dirty before
+> ->put_folio() moves uncopied_start past the copied bytes.  If writeback
+> of the previous folio runs in between, it sees this folio dirty and maps
+> its cluster too.  When the copy into this folio is short, that cluster
+> is not zeroed.  The debug patch also pauses ->put_folio() to hit this.
+> The test is in [1] and the debug patch in [2].
+> 
+>> If it can, maybe the zeroing could be decided for clusters up to a
+>> page as well, from the dirty blocks of the cluster instead of whole
+>> folios.
+>> The zeroing you added to ntfs_attr_map_cluster() in patch 12 seems
+>> like a good place for that.
+> 
+> Agreed on the zeroing in ntfs_attr_map_cluster().  I would decide it from
+> the uncopied range that patch 13 already records, though.  iomap does not
+> show a filesystem the dirty blocks of other folios, and the range also
+> closes the second window.  ->put_folio() already moves uncopied_start
+> past the copied bytes, and ->iomap_end() clears the range only after
+> patch 10's zeroing.  ntfs_writeback_run_end() would check the range at
+> every cluster size, not only below the folio size:
+> 
+> - a mapping that starts before the cluster holding uncopied_start stops
+>    at that cluster;
+> - if uncopied_start is inside that cluster, past its start, a mapping
+>    that starts in that cluster covers only that cluster.  It sets
+>    NTFS_IOMAP_FLAGS_ZERO_NEW when the cluster is larger than a block and
+>    starts below initialized_size.
+> 
+> Without the first rule, the second window still fails at 4 KiB clusters.
+> 
+> After a copy of whole folios, uncopied_start is on a folio boundary.  So
+> with clusters up to a page, writeback zeroes a cluster only while the
+> copy is inside it.  That happens after a short copy, or before the first
+> copy of a write that starts inside a cluster.  With the change, the test
+> passes at all five cluster sizes in both windows.  I'll fold it into
+> patch 13 for v6.
+> 
+> Thanks for finding this.
+> 
+> Ernest
+> 
+> [1] https://github.com/xerrni/linux-ntfs/blob/master/tests/short_copy_wb_drop.c
+> [2] https://github.com/xerrni/linux-ntfs/blob/master/patches/debug-short-copy-delay.diff
 
-Fixes: b803b42823d0 ("xarray: Add XArray iterators")
-Reported-by: syzbot+cc64b6bdf649b54047e0@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=cc64b6bdf649b54047e0
-Reported-by: kernel test robot <yi1.lai@intel.com>
-Closes: https://lore.kernel.org/oe-lkp/202612020910.b06ad2ef-lkp@intel.com
-Signed-off-by: Shuai Liu <847807867@qq.com>
----
+Hi Ernest, 
+  
+  
+  
 
-Changes in v3:
-  - Avoid the dead volatile loads at chunk boundaries and the 32-bit
-    out-of-line find_next_bit() stack spill: return early when
-    offset >= XA_CHUNK_SIZE and scan the marks words inline from the
-    word containing offset, each with READ_ONCE() (Sashiko)
-  - Reword the commit message: the parent commit's
-    find_next_bit(addr, ...) already covered all XA_MARK_LONGS words;
-    the "reads past a single word" defect only existed in v1 (Sashiko)
- include/linux/xarray.h | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+    Thanks for confirming this.
+    I will take another look when you send v6. 
+  
 
-diff --git a/include/linux/xarray.h b/include/linux/xarray.h
-index be850174e802e..2754013fcdeb8 100644
---- a/include/linux/xarray.h
-+++ b/include/linux/xarray.h
-@@ -1743,20 +1743,28 @@ static inline unsigned int xas_find_chunk(struct xa_state *xas, bool advance,
- 		xa_mark_t mark)
- {
- 	unsigned long *addr = xas->xa_node->marks[(__force unsigned)mark];
-+	unsigned long data;
- 	unsigned int offset = xas->xa_offset;
-+	unsigned int word;
- 
- 	if (advance)
- 		offset++;
--	if (XA_CHUNK_SIZE == BITS_PER_LONG) {
--		if (offset < XA_CHUNK_SIZE) {
--			unsigned long data = *addr & (~0UL << offset);
--			if (data)
--				return __ffs(data);
--		}
-+	if (offset >= XA_CHUNK_SIZE)
- 		return XA_CHUNK_SIZE;
-+
-+	if (XA_CHUNK_SIZE == BITS_PER_LONG) {
-+		data = READ_ONCE(*addr) & (~0UL << offset);
-+		return data ? __ffs(data) : XA_CHUNK_SIZE;
- 	}
- 
--	return find_next_bit(addr, XA_CHUNK_SIZE, offset);
-+	word = offset / BITS_PER_LONG;
-+	data = READ_ONCE(addr[word]) & (~0UL << (offset % BITS_PER_LONG));
-+	while (!data) {
-+		if (++word >= XA_MARK_LONGS)
-+			return XA_CHUNK_SIZE;
-+		data = READ_ONCE(addr[word]);
-+	}
-+	return word * BITS_PER_LONG + __ffs(data);
- }
- 
- /**
--- 
-2.43.0
+  
+  
+
+Thanks, 
+  
+
+Baolin.
 
