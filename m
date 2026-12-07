@@ -1,114 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673136;
-	b=Qlp+IhKpvmmtT9VwXXgT3a6stNIWCshaPlcWCgBwxIvDJHyloHdbANrhdEf0JEe8lxPb
-	 bPVLk7ar2vVb93q131a3j+fE+foD2RRe2Z9NMJFa64Cz0dwAagR7LFnspQSuQQ2BTUfhZ
-	 SFciZ+OkvpOL43anaflkNZ4JZWgP4D6KQKi3GuO6ZlW+JvnkJz+uNqoTzsmd+iJRAB2yg
-	 ax0bw7YSVnTxTk1BiC9n7zgEderp6a+EDNEuehcz6rirxksSxa8A7+10e0AGo0Cp3mmuY
-	 d5mfgpHL3eiUloroGEvSk0g6RD3ctG0pAvunoTgtNCo1aqt5Gjl2wm+KNU0TWi8OFIg==
+	t=1796673541;
+	b=uzJFNBaEzH4SU28woczGb0dWvWEG+qGwUnF2Wj8+ktVfULcdqmrjye/CZWLgTWCzojSr
+	 g7C8vF1M/9Iqdx88UbBLBeGS/aQ54hzeI0+d8NW+7R//aHHLknuEBqcTRfsSV4v2RWyaz
+	 mCC83EmPeffgh5O7P63cCQUpmKQYZeKr4UIS9btAI38HcllMUoexUJ0BccO3jNrkmrrPd
+	 TieKC/db51UWmGKpeWaBCdCzs0t3PP8cfYhyuheUPtRyYb26aZIed4Zf6DIK61Tsd6jh5
+	 gj3exdvkf8CnmObrbIn+/5JBQpGheATfGit89dpqgnSqcyszRqWF+qGEh7hdm7dYMxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673136;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SVOagT9TGplfRsc55hiIH3mGlsNJNM+9Y5ScFvkgQ7g=;
-	b=s+gGRox45mqUnzW0TSPKntOx/GkQ6XtciftRb5zXKf6UUgApKSuQQMRT9d5Y8Hzg3xkH
-	 5dcE/k/XO57YsAUAgd1Eaxw3fY2Vs0ruC13i0o+y9GvH11YXyAZjrdKFUNqUIHl0yugpD
-	 M7cmDGnlv7TtLWfLcK5vJIStQIb24olZtmJnQfZ5AMsTh92gHzEjZuxNpajuA9UCrukXh
-	 SLaxwyl/w7O4JNhyt998/3S47+D1e4oWGFHdAefdWWq/KPRvmqjWVYeJdZmPWn3pGvS5/
-	 bzP5YZ4hJ/afkS5ag9BwVWBSAaXjeLxa6XW4kDbum43Hfw9lmsiGnb6URwEoxolIAZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673541;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=LvolpUc+68opddgobXf2RaUx3qlpN+TZFmkq9AP+QLE=;
+	b=aix0g+0JQZ7WUxhJECoM9gQxOR+6b06E9J1wzT3DsH6HdZNTb+qSAEuGq5wxfXUMuqk1
+	 4ywMbsEvBcwR9GTBsPNLn1nE29i5fP7sAIYCAN7V1sTrZgrGZNKlPyUHTBao4Ja/0Jork
+	 /XSaYnmh1rS1zy+GCYUcwht2g3xbg7bhHYqPellA78J0bc9vEBRICqiXI3fe08JBuUxyK
+	 dhWJTH32rj5E1/EsCmtsi4yUin1eul5reZkCpTXyhWfQabcCv9I0yu4ekcdphZteTtgru
+	 26MNIMU4/lXINWiGfP45/SV4M8y43LVKxqVBUJxAhqdoBeXiEmKKpZp6CC739lB3qiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAjDzPPm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ab9Ga9LX;
+	arc=none smtp.remote-ip=95.215.58.13
+Received: from mta1.migadu.com (out-13.mta1.migadu.com [95.215.58.13])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EDB2B606A31C;
-	Mon,  7 Dec 2026 19:52:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D713606A33C
+	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 19:59:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D713606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAjDzPPm
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CAD351F00936;
-	Mon,  7 Dec 2026 19:52:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796673135;
-	bh=SVOagT9TGplfRsc55hiIH3mGlsNJNM+9Y5ScFvkgQ7g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MAjDzPPm3k6e/vbsdItTUoSZgXKXpRCWKW0DbH4iXKgdIBLLhVywxQBdiPLzkm5Bd
-	 dieiNBy4LkREq+sUL5T0jO7+d0demwW54Gc3dJl/WrDFnIrEKWcnDHj7f31UORtKPT
-	 HlOvOG5Q34gjie1w9A93PZ4vkxRNrasu6UN9Vo5V1j7cXaf1gD0OI9hGx/PeLddV9N
-	 +vG9VrvXFaOl5kJc5cF4aufudQRFIwWeQD/ite4YrqXRkfeA6992TZmkNepuikPpXZ
-	 I82Kbh6QmO3FHsn+no/rrxUh63bJI8M+dhKOxzH+HSLdaww+oghE3RVJkLrzmxfite
-	 dhvXKklVNo9NA==
-Date: Mon, 7 Dec 2026 21:52:11 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 28/29] docs: Include runfd kernel-doc in the
- userspace API manual
-Message-ID: <axcOa43CJu14IM6S@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-29-jarkko@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ab9Ga9LX
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=NnENGE0KvxIE7+n4YywQmNiZsPNrH4aJ5cP85lfHKKw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796673538; v=1; x=1797278338;
+ b=ab9Ga9LXx8kAU9J+5B1UtymWklseBgJiK5VnxmbFJsPDO1EClC0qgc8psTSPlyLTnBj852h/
+ lXCiwU8Bl0380xBe82vFx9m9NN4uqZOB0qqGV00YSgvOixCgbmK3tPmengHBovsXiLtPbQewO2z
+ s3ePFXeVY3B62JZkgcmHySHI=
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 4e9c6e8421f82ab4;
+	Mon, 07 Dec 2026 19:58:58 +0000
+X-Mizu-Trace-ID: 4e9c6e8421f82ab4
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	willy@infradead.org,
+	jack@suse.cz,
+	david@kernel.org,
+	axboe@kernel.dk,
+	Christoph Hellwig <hch@lst.de>,
+	hannes@cmpxchg.org,
+	jlayton@kernel.org,
+	brauner@kernel.org,
+	tz2294@columbia.edu,
+	ritesh.list@gmail.com,
+	chentaotao@didiglobal.com,
+	ziy@nvidia.com,
+	bigeasy@linutronix.de,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	rppt@kernel.org,
+	mhocko@suse.com,
+	apopple@nvidia.com,
+	byungchul@sk.com,
+	gourry@gourry.net,
+	joshua.hahnjy@gmail.com,
+	matthew.brost@intel.com,
+	ying.huang@linux.alibaba.com,
+	clrkwllms@kernel.org,
+	rostedt@goodmis.org,
+	linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	kas@kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com
+Cc: Usama Arif <usama.arif@linux.dev>
+Subject: [PATCH v2 0/3] mm: drop folios under writeback on POSIX_FADV_DONTNEED
+Date: Mon,  7 Dec 2026 11:58:04 -0800
+Message-ID: <20261207195856.2262491-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -118,43 +94,92 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207044042.3902629-29-jarkko@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 06:40:41AM +0200, Jarkko Sakkinen wrote:
-> Add a page that pulls in the existing runfd kernel-doc, describes how
-> NS_SET_IDMAP, FSCONFIG_SET_RUNFD and MOVE_MOUNT_T_MNTNS are used to set
-> up a run, and link it from the userspace API index.
-> 
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+POSIX_FADV_DONTNEED starts writeback on the dirty folios in the range
+without waiting for it, then invalidates what it can and skips folios
+under writeback. With small folios most bios complete while DONTNEED is
+still invalidating. With large folios on XFS a single bio can carry
+hundreds of megabytes, none of which leaves writeback until all of it
+completes, so DONTNEED right after writing a new 256 MiB file leaves all
+of it cached.
 
-As the next step I will reintroduce kselftest because only now it is
-has an anchor, and I know how it should be in order to make any sense.
+This is affecting production workloads after a kernel upgrade that
+started using large folios on XFS: an application that writes files
+through a shared mapping, unmaps them and calls DONTNEED without syncing
+now fills its memory limit with page cache that DONTNEED used to drop.
 
-It'll be a model-based test with randomized runs and printed seed for
-replayability. I'll figure out a common sense model that intersects
-with the majority of the runfd.rst constraints.
+Patch 3 sets PG_dropbehind on the unmapped folios still under writeback
+after the flush, so that writeback completion drops them as it does for
+RWF_DONTCACHE writes. It marks only clean folios, under the i_pages
+lock, so fadvise never touches WB_DONTCACHE_DIRTY. Only regular files on
+filesystems that support RWF_DONTCACHE are marked, and not the folio
+extending past EOF, which an appender calling DONTNEED after each write
+would have to read back.
 
-Then, idea of runfd() will have implementations:
+Patches 1-2 fix dropbehind bugs that patch 3 makes easier to hit, and
+are for stable:
 
-1. The kernel source code.
-2. The specification.
-3. The kselftest model.
+1. Lookups and filemap_end_dropbehind() clear PG_dropbehind on folios
+   that are dirty or being dirtied, racing with dirtiers that set
+   PG_dirty before accounting the folio, so WB_DONTCACHE_DIRTY drifts.
+   They now clear it only on clean folios, under the i_pages lock.
+2. folio_end_dropbehind() can invalidate with interrupts disabled in a
+   forced-threaded handler, as RWF_DONTCACHE overwrites did with
+   threadirqs on XFS in v6.15, and on ext4 from v6.17 until
+   commit 7d7c9c83c822 ("ext4: complete dropbehind writeback in task
+   context"). Folios marked by patch 3 would hit it again.
 
-The invariant is that they must be always in-sync while still being
-fully decoupled. Redundancy is good if it has a different viewpoint.
-They essentially give the rails for a long-term feature life-cycle.
+The migration fix from v1 is in mm/core.git migrate-7.5.misc as
+commit 4ef0e9565d41 ("mm/migrate: preserve PG_dropbehind across folio
+migration"). Patch 3 should go in after it: without it, migrating a
+dirty dropbehind folio leaks WB_DONTCACHE_DIRTY, and patch 3 makes that
+more likely.
 
-Right after this, I plan to wire and verify the following software
-packages:
+Alternatives considered:
+- fdatasync() before DONTNEED works, but blocks the caller and needs
+  every application changed.
+- Restoring the PG_reclaim that DONTNEED set on these folios until
+  commit 5c211ba29deb ("mm: add and use find_lock_entries") only moves
+  them to the tail of the inactive list, still cached and charged.
+- Marking the dirty folios too, before the flush, as v1 did, lets
+  overwrites complete in task context and be dropped, but a dirty folio
+  can't be marked without racing with its accounting.
 
-1. K3s: A VM test.
-2. bootc: A VM test in an installation use case.
-3. Chromium browser: A bare-metal test. Does not make sense to do all
-   the effort and not test Chromium properly.
+Limitations:
+- Folios whose writeback completes in interrupt context, such as
+  overwrites of allocated blocks, stay cached until they are next read
+  or reclaimed.
 
-If any of the above packages hit the wall, there's no reason to continue
-this effort. Let's do the science lab and see how it goes.
+Changes since v1: https://lore.kernel.org/all/20261202142513.2951661-1-usama.arif@linux.dev/
+- Dropped v1 1/4, the migration fix, which David applied.
+- Patch 1 (was 2/4): clear PG_dropbehind only on clean folios, under the
+  i_pages lock, in filemap_end_dropbehind() too, as Jan Kara's race on
+  v1 4/4 applies here as well, and move the lookup's part into a helper
+  (Christoph Hellwig). Lookups no longer touch the counter, which also
+  removes the 32-bit negation Sashiko reported, and a dirty dropbehind
+  folio now stays marked when looked up. Dropped Jan's and Jeff's
+  Reviewed-by as the patch has changed enough and I think should be
+  reviewed again.
+- Patch 2 (was 3/4): Fixes: fb7d3bc41493 instead of ae21c0c0ac56, as
+  XFS overwrites hit this before ext4 supported RWF_DONTCACHE (Sashiko).
+  Reworded the commit message, added Reviewed-by tags.
+- Patch 3 (was 4/4): don't mark dirty folios before the flush, and mark
+  the writeback ones only if clean, under the i_pages lock (Jan Kara).
+  Reworded the XFS sentence (Christoph Hellwig). Dropped Jeff's
+  Reviewed-by, as the patch changed significantly.
+- Rebased on current mm-new.
+ 
+Usama Arif (3):
+  mm/filemap: clear PG_dropbehind only on clean folios
+  mm/filemap: don't drop dropbehind folios with interrupts disabled
+  mm/fadvise: drop folios under writeback on POSIX_FADV_DONTNEED
 
-Br, Jarkko
+ mm/fadvise.c  | 42 ++++++++++++++++++++++++++++++
+ mm/filemap.c  | 72 ++++++++++++++++++++++++++++++++++++++-------------
+ mm/internal.h |  2 ++
+ 3 files changed, 98 insertions(+), 18 deletions(-)
+
+-- 
+2.53.1-Meta
+
