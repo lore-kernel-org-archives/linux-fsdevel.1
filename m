@@ -1,73 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651718;
-	b=rWWRWASK39q2T0XIVn4Ovjw+A3OYQzvFB4FqKlDP1CdON7s5OxHPxc8u/FL6qq2ee5xt
-	 +7wCXhb7WukaK7uzp2+b1x/ccjMSc8hA6+4oMArWrMV+90XRzBw85I/36o4EO2eyBkOKl
-	 8miYCCl5XM284w2Vw0zx3UgduhJ1khoAhCKxxJMJ/mBk9jMPVYSNSxtGLNvI+E2DGjpsQ
-	 fLGYsqDgycoFsKFt2VWFDaNqKE/n/D/1wekT/vNEikdh8odP9dcHpZBJ7CWDbiq9Xt4u/
-	 rNdjjRAsFDxNNwGTcV2Hq9MBZO33AR+49tv0fp0s83txBMybDfLFtq8HGuLkyxkAGeA==
+	t=1796652598;
+	b=so8tBKplalXpiiqlCu8S7m1NhHccKKmntYSsMbS+AAHGyKT8DztEHNOwKPxC3lzBuXCm
+	 QxNZguTsQAD5So920Y9yA2oYZFWLjyBEfvTEd04lchdXvOHwyM9eebbi8/CW52QrjO7jl
+	 UcbSReZ0Ak9HyI+QBeUBxIssyTsNzhP5WgGnwuZccCjgTiMttf+YvMI/s9eSSxSmUQK0v
+	 J7jpw9GjBBQ67Uh92KR48eBfPYvKr+yMuPAGmyJ2U7ppM0q4LZDcU3QjgTofjIb2jVH7S
+	 t28ASFmhZJBZDx/JzeKNoj260bDI0DWOZThDpWLsSXR94IMvXcwolcD/dROJwOqayCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651718;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=W1cHSDg8LDPMkyTp0VWjt+XmFkCO6OrWPCEGKI/HOfQ=;
-	b=2qlmlbVFExB77DCHGmO7YV++sgXmu9HJNmtRh0VUeX3KuniclZmVY/291+vNrRp46Mou
-	 0Gj+T0N8qlqSjAb0EghPrDCjgsZvpLonRPnEHKTmmT7tFqBNsMrg2FHvRnI6xSaVtvgb9
-	 gqQ/94+Syuvy8vNxn1elra0o0t9b2xcGpqYJB3GmNCPJromeWRf9Onga2A+HLbVRQZd8p
-	 VS1Ctn7aY8zvJOQyxFq+mL2oXz2864FD/Ko28w+H72yvLcLh+UrjZf70VukYfuohpl3Rw
-	 g8D6qvDOOnNHRFw4C1r0wdu9Xo5M+NsgmdCWyEIkj4PTnTIRF7S4k1qnTdF3WORLgSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652598;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=eRZQFK25fg0kq6E3ZyFW9mxWS3hRYrC88f/myxIfS9E=;
+	b=aJiOqcEq+p09cFka4YP/rnf+xiu5oLXBdUxfqlGR1V7M3czBM3V1IAkuIhgYt37DYn1v
+	 2YprLfNtfHMOzn94eVp8HynJBm0AucAalIb191aZtpcZRTy4YRLU8P+HMXuzd5P81K03v
+	 2oLY31WdJ8FoLs2TqZ41WAPHA3eScfA9IXFt+vJXrOXE9HstStWLzZcLjY83UrToaxsju
+	 Tvg/1Gtohs1WcZZ5Bt6zA3rAy1v5ftAHq1xQ0RNPdoaXKWPGnNaH44Y9hvMdUEX3XKz9P
+	 vhlSO35XF3oMcyHyToo9rqeH6DdLGGtaouktYQ982pNYMXW5Ud/Zh350cSXqgqs8h7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLfFacNE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mgbj5l5y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75D72606A337;
-	Mon,  7 Dec 2026 13:55:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03313606A333;
+	Mon,  7 Dec 2026 14:09:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLfFacNE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0C931F00A07;
-	Mon,  7 Dec 2026 13:55:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mgbj5l5y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 793ED1F00A07;
+	Mon,  7 Dec 2026 14:09:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796651718;
-	bh=W1cHSDg8LDPMkyTp0VWjt+XmFkCO6OrWPCEGKI/HOfQ=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=CLfFacNE8yO+eMOem56MhvMlGoLtEKO1uKcwjDSKGw+930VBbE77r6tOs0kBhHEYI
-	 kigd66nB7/nGgIZaowNsIiro8PclA+5b6GVQUVj1VatIvfdXRHtak45yv2X8S3GLIj
-	 h8KmaiEfMmziF7+1O1yCsK0vAda7B6fWoD1ijjHDoLV2mcxzMSoD35uZLOaKE91Hjs
-	 FeaThni+2w5ftO24b8380a7LZ+lf7sHgSgwB6RbzqYmvswDNmorVqML/WPJYPhN1Ny
-	 SnydJYBfoAu3z4/Tt7Lkxl7XTV4yM2hNlSJYkatYV/4r3wCu/ZUFoFScmFME/LfC3/
-	 lxcZPr18u+nSw==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 774F8780043;
-	Mon,  7 Dec 2026 08:55:17 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 08:55:17 -0500
-X-ME-Sender: <xms:xboWa2lc2GCWGfKOes_QTfTL3P98q-Hv2n7O05OQmM_FFGIV9Vo9vA>
-    <xme:xboWa4qCgLmGxpaxCYf4h8z382e5hL1tn8D17YIPtriWuHF2UtKUnZKiCzrMwlPGO
-    GR3n4N75NAfajYjevzOxOsLsZeV62kNBKR4tK_W1iv0HN1G1TIB734>
-X-ME-Proxy-Cause: dmFkZTENuoeyBEXF/SQ6CW261cBlMxU+y9T2p+HB/Di3VpdWFC4XeIc590bdIQ70CD6Dvz
-    K8Xxi1Bj8VEdHPZCxBu5KUZyzQAvDcNQcGnaAuOynXCmWYi2x4DfJG7f74gSAUlHiqm6ty
-    +CPRTPhlTSUndRWirr3fWSpII1FBj479Q1WR23IIEdEc93/P06oiR/XYNuWj2cV9Gd+t9W
-    fTP+ykhk+1bs1K0rz3mY1fs7ofvzZ7BJMVrvN81+Z2J5tTiJ/cecshdZoYKsqm236gYFKn
-    O2McfqmBbDiJyq02waRlDyapHH1OGmS/XMRFExe+PbHRTxrdyEkMFi3FKvxBuJ0i1Pg/mg
-    MhIyEB+i/B+nHREnl7a3Dw8csHpXHjc7RpEjMkLwl6N44FCtIEZ1cOVxf6L/HA1kZObzZ+
-    RlgPSWXnT+1JGlI3F6jRkWXSgz7NQ6WUMEpSuM9cCYbbypEd8+hmi5VhRqtpC+LohLArT3
-    kKluVg0Io8O4SpqMdNK645kxofQperRsEZ7JnEdRqBQ14fDD4QsCLw3zrtJk7AoidSrmPM
-    XHyOn7llfGVXZW5NDzyF36DoWYP1aOsYMAHfbQAB4j1N58uIv2TXjDewM8QvQxWvCteeJG
-    bpVzWAi65sNaraWMgk42RXYbY0q58VO72AwRkjoLgQ8WzDl1NWfst2lf89Uw
-X-ME-Proxy: <xmx:xboWa67XSOwyUI7TH-mTlGk3xBdO-wxDUkR76W1C6khWmCePVvggWw>
-    <xmx:xboWa2PNK2K8tUhorDJtgSWcVgRH4WTKxWcFlDpt86LzKx64tT3xfA>
-    <xmx:xboWa4LCRHViqaalVJv2yyfYeExdqoeDVoC1oiohGS3ifWqB2WCYQA>
-    <xmx:xboWa0GzDDrvEVJwsGWJfbGetjhYtiBcmHAweRRPtUlPCSs-zQwJFA>
-    <xmx:xboWa7zV8VtpJthbBJaQw6uLL9nF9FBI4Q5wEXoOVnmyeYOUvbdQKaEy>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 34D6BF60088; Mon,  7 Dec 2026 08:55:17 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796652597;
+	bh=eRZQFK25fg0kq6E3ZyFW9mxWS3hRYrC88f/myxIfS9E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=Mgbj5l5ydAfFfL1zXan8BZQKOsM74av8miLpBE30a2KTVvPqvHXSNBHyNyhvqBz5g
+	 nWidc7Rm63iA0E3TLhgdsH/zN6F11Y0xD2hSypoY/sQgG99goCB9TXDV391hArgRUr
+	 +8c67D+uhr38egTk2rjFUe3qFidCzxYOB5beXI22yI4SoSoNn6+9J7dNfVDrHNiwt5
+	 HRJpg4XBSrqWTFmfwixA3gpmNWEz6WthQDolt5LovFOZ6sht87+OOKvRtxbKDfFChn
+	 3+XNNeFrOoWt898G79AsP4q22WsH8fkjomuqiFpfmNHwnCYABqWc66cRyj0k8sHPst
+	 w19UR40GBbl8w==
+From: Christian Brauner <brauner@kernel.org>
+Date: Mon, 07 Dec 2026 15:09:34 +0100
+Subject: [PATCH v2 1/4] landlock: don't sleep uninterruptibly in the TSYNC
+ task work
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -77,50 +53,190 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AR6ku7CceNdF
-Date: Mon, 07 Dec 2026 08:54:57 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Oleg Nesterov" <oleg@redhat.com>
-Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
- "Felix Kuehling" <felix.kuehling@amd.com>, amd-gfx@lists.freedesktop.org,
- akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
- kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
- hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
- eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
- martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
- emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev,
- cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-Message-Id: <1796578874.1.2887.0@kernel.org>
-In-Reply-To: <axWGOnzsTXMjcyRj@redhat.com>
-References: <20261204233428.14861-1-mason@kernel.org>
- <axWGOnzsTXMjcyRj@redhat.com>
-Subject: Re: [PATCH] introduce signal_struct->group_leader
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-work-landlock-tsync-v2-1-c81abb696388@kernel.org>
+References: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
+In-Reply-To: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
+To: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, stable@vger.kernel.org, 
+ =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+ =?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+ Lee Seong Hyeon <ihopenre@gmail.com>, Oleg Nesterov <oleg@redhat.com>, 
+ linux-kernel@vger.kernel.org, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6118; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=31/fOyIkxBGKoFIwPWtvCUuwSbepWd0lVb2Deg5hKKA=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFr4nkNQLNhV4JA3LZBDpjZpOqmAHRLbzOOO7F
+ 9cnY+D95v+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxa+JwAKCRCOsFbVPuyx
+ LTDhD/sHgFRYs8lbiCiC2ih2yZIP1dsEV9Bk7Y/WwtbPuy7Hcfu8ZfLADkYpwqFkBPpVaBb1Rvb
+ N14B5pE5e//rXMCwl9hUluz5I14dDTAPd/G4DeHcemoMLxu34B5IXIi4Sp7oqMzNO76V2QiqkG1
+ bkqT1bngr8GhwsHCiO6zt8Jhf1Z72NlUcg/9G2gK5tgVoDK9//cmKyLv3C2R3vw/5S40r7WXV6H
+ 5w+usPD1skBJlnsf9fplf56386rYs72Dfpi7qzyVBB4ZVt5aAM/dUFPbpr6lhDSxwoYMYrPuwGp
+ aN4yU+aurQmSUNIjP3qR1NWzUE101dhKy5TjwFCm27ckUa0nF72Sq2em9MXLnv36oSLjTYECTLk
+ DpUlXKMTHGj3gh/spWbLPpeStE+UkS2vYGTc+5+CQIwutzNJASsBdOcqbw3p+o48AucKLCymbIS
+ G3H+IZAB/FGwgwH1f6Wo1HHpe9JtYyTv5Y51yHsdRzZ8vQVcStdEHgQW22RFJDBQtMfQaab0x72
+ S0UHzmvl3l1U7Uc4aPEDN0FUKKJLNe2Rn3hL6fLsbuQTTcBOJ2VN5uSFqdZMIF35z/Ay7oiJjj+
+ RKoZubUz1tgQU6cOYumGBS9FOT/Jt5FuzGpil8DcZ1M5Kc+sH+0K5rG0wWk2kQQkJZNEff8831o
+ +TfqD1pvyu6uG4w==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-On Sun, Dec 6, 2026, at 10:58 AM, Oleg Nesterov wrote:
-> NOTE! the patch moves cgroup_task_free() from __put_task_struct() to
-> free_task() to ensure that signal->group_leader still has ->cgroups
-> even if it has alredy exited/reaped but there is another reference
-> to its sub-thread which keeps ->signal.
->
-> Is it fine? In particular in the err paths in copy_process() ?
+Once a sibling prepared its credentials in restrict_one_thread() it
+waits for the calling thread to tell it to commit or abort and it does
+so in TASK_UNINTERRUPTIBLE. But the calling thread only gets there once
+every other sibling prepared as well. A single sibling that sleeps in
+vfork() keeps all of them waiting for as long as the vfork() child
+likes.
 
-The error paths look fine, ->exit_state is 0 there.
+The hung task detector reports TASK_UNINTERRUPTIBLE tasks that weren't
+scheduled for hung_task_timeout_secs. So an unprivileged task can
+produce hung task warnings at will and panic the machine if
+kernel.hung_task_panic is set:
 
-The use-after-free that sashiko found is real.  The bots hit it in
-css_task_iter_advance() with KASAN, and it's gone if __put_task_struct() calls
-free_task() before put_signal_struct().
+  INFO: task P-S1:183 blocked for more than 5 seconds.
+  Call Trace:
+   <TASK>
+   __schedule+0x1694/0x4b10
+   schedule+0xe0/0x2e0
+   schedule_timeout+0x1ab/0x290
+   wait_for_completion+0x199/0x3b0
+   restrict_one_thread_callback+0x451/0xab0
+   task_work_run+0x12c/0x240
+   get_signal+0x1ab/0x1e80
+   arch_do_signal_or_restart+0xc8/0x700
+   exit_to_user_mode_loop+0xd8/0x560
+   do_syscall_64+0x412/0x600
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-> Is it enough?
+Wait killably instead. A fatal signal kills the calling thread as well
+but the sibling can't just abort its credentials and bail. The calling
+thread wouldn't notice and would still commit everyone else. So let the
+calling thread record its decision in preparation_error before it tells
+the siblings and never change preparation_error once it's set. A killed
+sibling then aborts the whole operation unless the calling thread
+already decided to commit. In that case it commits as well.
 
-BPF task storage can't wait for the last thread.  If a BPF program keeps a
-thread in its leader's task storage, neither of them is freed until the map is
-gone.  It works if __put_task_struct() frees the storage, and
-bpf_task_storage_get() refuses tasks with a zero ->usage.
+Fixes: 42fc7e6543f6 ("landlock: Multithreading support for landlock_restrict_self()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ security/landlock/tsync.c | 43 ++++++++++++++++++++++++++++---------------
+ 1 file changed, 28 insertions(+), 15 deletions(-)
 
-The bots didn't find anything else.  The ptrace, pidfd, cgroup and BPF
-selftests work as before, with KASAN and lockdep.
+diff --git a/security/landlock/tsync.c b/security/landlock/tsync.c
+index cfa73a2a67ca..948acf679b70 100644
+--- a/security/landlock/tsync.c
++++ b/security/landlock/tsync.c
+@@ -36,7 +36,11 @@ struct tsync_shared_context {
+ 	/* True if sibling tasks need to set the no_new_privs flag. */
+ 	bool set_no_new_privs;
+ 
+-	/* An error encountered in preparation step, or 0. */
++	/*
++	 * 0 until the operation is decided, then either TSYNC_COMMIT or the
++	 * first error that a sibling or the calling thread ran into.  It is
++	 * only ever changed from 0, so whoever gets there first decides.
++	 */
+ 	atomic_t preparation_error;
+ 
+ 	/*
+@@ -59,6 +63,9 @@ struct tsync_shared_context {
+ 	struct completion all_finished;
+ };
+ 
++/* The calling thread decided to commit, see tsync_shared_context. */
++#define TSYNC_COMMIT 1
++
+ struct tsync_work {
+ 	struct callback_head work;
+ 	struct task_struct *task;
+@@ -83,7 +90,6 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
+ {
+ 	const struct landlock_domain *new_dom =
+ 		landlock_cred(ctx->new_cred)->domain;
+-	int err;
+ 	struct cred *cred = NULL;
+ 
+ 	if (current_cred() == ctx->old_cred) {
+@@ -105,7 +111,7 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
+ 		cred = prepare_creds();
+ 
+ 		if (!cred) {
+-			atomic_set(&ctx->preparation_error, -ENOMEM);
++			atomic_cmpxchg(&ctx->preparation_error, 0, -ENOMEM);
+ 
+ 			/*
+ 			 * Even on error, we need to adhere to the protocol and
+@@ -129,14 +135,18 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
+ 		complete_all(&ctx->all_prepared);
+ 
+ 	/*
+-	 * Wait for signal from calling thread that it's safe to read the
+-	 * preparation error now and we are ready to commit (or abort).
++	 * Wait for the calling thread to decide whether we commit or abort.
++	 *
++	 * A sibling that doesn't get to run its task work holds this up for
++	 * as long as it likes, so don't sleep uninterruptibly.  A fatal signal
++	 * kills the calling thread as well, so abort the whole operation
++	 * unless the calling thread already decided to commit it.
+ 	 */
+-	wait_for_completion(&ctx->ready_to_commit);
++	if (wait_for_completion_killable(&ctx->ready_to_commit))
++		atomic_cmpxchg(&ctx->preparation_error, 0, -ERESTARTNOINTR);
+ 
+-	/* Abort the commit if any of the other threads had an error. */
+-	err = atomic_read(&ctx->preparation_error);
+-	if (err) {
++	/* Abort unless the calling thread decided to commit. */
++	if (atomic_read(&ctx->preparation_error) != TSYNC_COMMIT) {
+ 		abort_creds(cred);
+ 		goto out;
+ 	}
+@@ -560,7 +570,7 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 		err = tsync_works_grow_by(&works, newly_discovered_threads,
+ 					  GFP_KERNEL_ACCOUNT);
+ 		if (err) {
+-			atomic_set(&shared_ctx.preparation_error, err);
++			atomic_cmpxchg(&shared_ctx.preparation_error, 0, err);
+ 			break;
+ 		}
+ 
+@@ -595,8 +605,8 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 				 * In case of interruption, we need to retry
+ 				 * the system call.
+ 				 */
+-				atomic_set(&shared_ctx.preparation_error,
+-					   -ERESTARTNOINTR);
++				atomic_cmpxchg(&shared_ctx.preparation_error,
++					       0, -ERESTARTNOINTR);
+ 
+ 				/*
+ 				 * Opportunistic improvement: try to cancel task
+@@ -621,9 +631,12 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 
+ 	/*
+ 	 * We now have either (a) all sibling threads blocking and in "prepared"
+-	 * state in the task work, or (b) the preparation error is set. Ask all
+-	 * threads to commit (or abort).
++	 * state in the task work, or (b) the preparation error is set. Decide
++	 * and ask all threads to commit (or abort).  A sibling that gets killed
++	 * while it waits for this aborts the operation only if it gets there
++	 * first.
+ 	 */
++	err = atomic_cmpxchg(&shared_ctx.preparation_error, 0, TSYNC_COMMIT);
+ 	complete_all(&shared_ctx.ready_to_commit);
+ 
+ 	/*
+@@ -635,5 +648,5 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 
+ 	tsync_works_release(&works);
+ 	up_write(&current->signal->exec_update_lock);
+-	return atomic_read(&shared_ctx.preparation_error);
++	return err;
+ }
 
--chris
+-- 
+2.53.0
+
