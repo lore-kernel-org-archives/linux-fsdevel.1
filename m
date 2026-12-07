@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654271;
-	b=UA/nR0yOJ9UIGbroigE37BX5MisTBwmertKwspUQSgAnEG7Mum9D3MRZ85A7j/alDd8I
-	 EE7hQHqQEu1T60pRuQah7Krkvs1Z1QFgqIJzPwjNXYtW4ytOVvbW9HlXGZ3fkXi6JQy0f
-	 NWrS6zUK+8A1CQDyIsocRV+SqRybdDQENs1rc+/OK2Bb8aa1+YrHSMSLrZN1elGpMvahE
-	 HBm+IZTeYl5RV/JH1+yHVx1fS3ETnuEL0wFXKElzv8c0q65WoZtmWQEE7ugO0maIR99jA
-	 oAiHwp0bCu6EsCqbMTNyIu4854jSGECLa5B3rkiqFLZ/NV6A1N4ysAxn736uxbmI9Bg==
+	t=1796654274;
+	b=IVXXoJ0Jmz3iBVXQCRXxyvQ3uJ4gAvhTIX+VlIesgE0ngVZ2WDqwpDKLqUMzDmdwjDAN
+	 asHoQ672ipxhp2p/im8qb1/2V6IPKooc8kJrZiGsxNocmoWkufAu+eia6YALCGyursjY6
+	 pHQzLexEnq+CyYXd7I9fqFTK+id0aWyb8zq+JY4Wp78iZc1BNcE8mtilzulwgXMSVDQ/S
+	 jyyf1jfJl4xAn9xJk4WvsNMwCwB2+3FNM7n18zs6/EQJhO2yVCrrORtOgCHXVVgsn/R99
+	 sSgEq4zf9sriHZ9AQ0nLyp8erZbie0bRMlD8hrWp9sVUyASXPy82OzJmPG/gJHjf6KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654274;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=4bv4tBjLxFPOduDt8S3Mu/bix0/BhDcDfQzeyBU2qKk=;
-	b=2e9tguU9A58dWY0/VLvMZfs9X92sfcykgUWjq9+98V7up37MxLRAJcEO2MdKwFA781hE
-	 7eJd+KjscQ1j1LeZsCfdWiv3ZC38acHCR4tfv5aQA4q049j1AkTfmt5b6yxJwyZleMCQQ
-	 lPx5cr14OFCQ2qODRoPDrpnSONR9S10S9qURcynZ/B1Kk82EoJKXVGue8wAx0yEE/FEfh
-	 nTJl08nBkznvG6kh2/mbgm+NeTXbHHreiCV0nL8gKH5DjaHVcbSdvQMFKmftsjnVQdmGx
-	 DDCy3kj9RCqYrRdAZQht/QC5RhRtsuNFFOBq8kq/fsOL1/devEYwTbP+jh5Y0BQvdMw==
+	bh=ChlLyvXHCXr6ca8/W8bm2iAISPeBSk97HElPsZrf4Fw=;
+	b=Lz4vq/YzBtuMeJzhtGPbIanRzD5sBkJefPMovJDNYUcupQ5jJur37RDI5OopsmU5C4Ie
+	 f/AITe0WnEahhNqDFEklOAR/EbhHYeaUBWuYpAKHTndUQR8RmdH92RFxW8YU6s/FpA19m
+	 PjbIliXpAqyKyYdkNQfghylV0hmi62PR/Z2vpmLk/zSdsidMTivvrsYwDA1B4N87e12ko
+	 fuCaymqEZEeCoOIwgN2+uzzktmy48eDr7VwjiM1gUbu7VjxRWZhXYeR8diimAnLMfQDGh
+	 kTaSu5ij0i9j+7j1c3f1SwaAtak4o3tTSeK11vei8aRk+Xbs1QWZS8qgezS9isXHa9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kz8T8BsW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0CIOjeV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE8CA606A6B5;
-	Mon,  7 Dec 2026 14:37:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1757160A262C;
+	Mon,  7 Dec 2026 14:37:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kz8T8BsW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921851F00A22;
-	Mon,  7 Dec 2026 14:37:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0CIOjeV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F281A1F00A1B;
+	Mon,  7 Dec 2026 14:37:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796654271;
-	bh=4bv4tBjLxFPOduDt8S3Mu/bix0/BhDcDfQzeyBU2qKk=;
+	s=k20260515; t=1796654273;
+	bh=ChlLyvXHCXr6ca8/W8bm2iAISPeBSk97HElPsZrf4Fw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=kz8T8BsWr+N3coc5ahj92Y2X/cIickAqwuRWBEeulGKtmpi1hs4tNK3w7+cel3PwR
-	 supRVCR4LzIGNG1sfp++5F3L5dg1sjQhnhHNDU3nUwylK2HycFkGhrzbSlTUg/bCu4
-	 X6H6i4gan/dcb13+0F86TxoFwY3BihxLqKdQFo5jvnVJoX5sE6xqO3GwN7ia/vuD23
-	 mlTeiMVONMYbk1nJ5vVUz/FUI+DgOZbKuZFgv6QxcNO6Fr5337/rd2H4u5o5t7i/9C
-	 giK4JJ1SCGLCxr51Y9IsXzDo3vr+a+YeobNVcdaySpTFWHnKOIWnYVqQvBHnu1RiO8
-	 NoJ5NnvlvlVFg==
+	b=N0CIOjeV4p31e2p4w7Jl0fO/ppz28tnFGGDPzgfXX8fB9ZbnKCbLdvzkv9dmL1E01
+	 JbPZJDK4YOfCny9StoLLxtVUAGtfO/AYjG46beN6bxLaTciXPLziQ3gZvG0r5yJx1a
+	 S4WHDWBVH7D8ft2MMqhC7T4A+iGv0rp1UlIIwZ2KymC810cW2haSzk64NaMJnd1rAL
+	 wygeHiM/imXxK0TpIKs3iEmNP5Yx/OJNKug0yvqFUfcyDziqiTQrGgPpt0+t3113ZN
+	 EwxrcBUEJlnmbr1c8JP1oPn+/awNZHtpagHtIvbLnMNnpAedgv/JmVnTd1bubIQM1Z
+	 2z0OSL8hUcjjA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 07 Dec 2026 15:37:01 +0100
-Subject: [PATCH RFC v5 8/9] selftests/pidfd: test user.* xattrs
+Date: Mon, 07 Dec 2026 15:37:02 +0100
+Subject: [PATCH RFC v5 9/9] Documentation: add pidfd documentation
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-work-pidfs-inode-owner-v5-8-0ed934e3fd23@kernel.org>
+Message-Id: <20261207-work-pidfs-inode-owner-v5-9-0ed934e3fd23@kernel.org>
 References: <20261207-work-pidfs-inode-owner-v5-0-0ed934e3fd23@kernel.org>
 In-Reply-To: <20261207-work-pidfs-inode-owner-v5-0-0ed934e3fd23@kernel.org>
 To: linux-fsdevel@vger.kernel.org, Jann Horn <jannh@google.com>
@@ -63,362 +63,175 @@ Cc: Alexander Mikhalitsyn <alexander@mihalicyn.com>,
  linux-kernel@vger.kernel.org, Lennart Poettering <lennart@poettering.net>, 
  Christian Brauner <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10252; i=brauner@kernel.org;
- h=from:subject:message-id; bh=u4I6Cv3Lxonvc1EWfd3+0EgyL+GuiHNFpJQx7NgrbiU=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFsSjYH9lFl8ClLdJbm7fWmetggwGuXVmNK+Z7
- DmBR2GPno+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxbEowAKCRCOsFbVPuyx
- LcEtD/sGsePcHICIXu8Yi5hDBSShBNt3TbsmF7zDj9j1huDpK0NyE3JO77Lq8WaDFTAxwcvkV3Z
- 2Y6SqHnTFcf0jNE8vTPNx4wBo5zZQH9DljmFbS0awE1O6DmK2kt3GyR0XVO3OOXCApX7UHVibHm
- WeH1BMNwbj45Tv1ISJEr/LbwtSBq7HEPGybLeZ+QEObr24S6+YAYgNdAmdm60AIgVEY3yZJZ/Gq
- JVr0neOsxT2Jo1pbuZC4X4zJoI8vqGr7vDq9vtXY0GeZUigBFuHJWmWxFZ6pAb6XJVwFz+GF4qE
- RPwVvO68DBZqyybdjqMcR/tDkPUo2tffasMsB58YlCvaZRHw4OcpdJYiu4s+dk0VwoWAdnGh3yK
- L1HCyZaHT8Kd5PjT2AnZWSlk07gTq4+7LhptnQitBHPOmD3zw+IvhpP6T1oOHO5coC75kvUDB57
- +/jq205Zc0Td2MjbKVqaIqA9bHpE7sgIyz1AnRYnN05Lc/3oyDakOuroVycQKKPKM9g7Ke4Fzmc
- NCRLx55Xx0v4Bku9t29TZPanRSVAzzPLESorGYpdeXFyrcwefHyTovgLOnTMk7cCTNkrn8raJYp
- t5C4K9EUSyOaZeSqW7Qf6W0c+GyLqnmTyu0Su7cSwcQQ6RdFVxcmwWmR8Yh/vT1suLCXBC4daDO
- b6fSGh7gxIcIZ8A==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7463; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=aAVdghN0FFqPv81+4ouxefLgdP6mLmFd/ykd7WtEN8Y=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFsSlctnbIglxp5lnOfcJ0CSef5gjlDIOPcoWo
+ Xgp3qTQQTeJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxbEpQAKCRCOsFbVPuyx
+ LXuXD/9v+jGXBLRWtIJUoEGaH2Ih6j/juYM52RNMLp9XGEhty28xB+hC2Tkmw4/YgcXnhaRuZbU
+ TtC4zH7/lEQp/llBt+eD3Yszh7iOFRDe20Iw6ODbxrKEmYChAOkCYbPpnpx6ytemI8YppyuVf74
+ +3FaKrFU8gFDapgJMJQYTyA3WQCEMwn/V2SjjJoplz46dVha4jyWOJtWxgDM1odEE91du7eGyjI
+ D8CAhNC0aSK2RNLKk8cYJl+5uHA2QLFH6194a/b/Umxw61D9ASRc/O/Bc3T0RJPHvr7u8Qr5Zdd
+ v/1qebbNoP8LNQNYkcBweXOdPRqg1AQgRKdXZmxBf9L+P5wS7JA+Aus2tmTrcN+/U62LxqqZc9P
+ 7JE5xcFCGQB4TVGk1mtUN+e0m6gZJC3z2ehQ1QRTGtgxJXZJUBykzs9P7NIryd2t6knxgd/ug0W
+ 8O5dUTCPThX1om+hF2Ha3pZ5NqumepaF1z2ycW6Pv011o/XTPKqYXWLwV2JhH/OTjKC+mEdOYZL
+ kk7gWO74uLqM5X1Q08E3uR/AUV0tLWxE1axfoHezZDlovusTJhVvzc8fbhTDOupaXpK6JWFVxeb
+ vBEZ9gK4d46Ctwuv+CRcmQBZdnYUtGAhHg2YKPdBXnRvHLlMh0uN8cRk9FPMPmFBOV0SjFT1Ajk
+ iS8GWn8PA7PLcDA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Add tests for user.* xattrs on pidfds:
-
-- set, get, list and remove as the owner
-- owner keeps access after the process has been reaped
-- per-inode limit on the number and size of user.* xattrs
-- other users can list the names but can't read, write or remove them
-- values survive an owner change, the new owner gets access and the
-  old owner loses it
-- no user.* xattrs on kernel threads while trusted.* xattrs still work
-- the per-user budget is shared between processes and removing an
-  xattr gives back its charge
-
-Also update permission_same_user since user.* xattrs are supported now
-and we get ENODATA instead of EOPNOTSUPP.
+Add documentation for pidfds. For now it covers the ownership and
+permission model of pidfs inodes and extended attributes on pidfds. It
+also spells out what userspace can and cannot rely on when consuming
+user.* extended attributes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- .../selftests/pidfd/pidfd_inode_owner_test.c       |   6 +-
- tools/testing/selftests/pidfd/pidfd_xattr_test.c   | 290 +++++++++++++++++++++
- 2 files changed, 293 insertions(+), 3 deletions(-)
+ Documentation/userspace-api/index.rst |   1 +
+ Documentation/userspace-api/pidfd.rst | 110 ++++++++++++++++++++++++++++++++++
+ MAINTAINERS                           |   1 +
+ 3 files changed, 112 insertions(+)
 
-diff --git a/tools/testing/selftests/pidfd/pidfd_inode_owner_test.c b/tools/testing/selftests/pidfd/pidfd_inode_owner_test.c
-index e61166569e42..6e5504750aeb 100644
---- a/tools/testing/selftests/pidfd/pidfd_inode_owner_test.c
-+++ b/tools/testing/selftests/pidfd/pidfd_inode_owner_test.c
-@@ -176,11 +176,11 @@ TEST_F(pidfs_inode_owner, permission_same_user)
- 		/*
- 		 * user.* xattr access triggers pidfs_permission().
- 		 * Same user's FSUID matches target's RUID, so
--		 * generic_permission() passes and we get EOPNOTSUPP
--		 * (no user.* xattr handler) instead of EACCES.
-+		 * generic_permission() passes and we get ENODATA
-+		 * (no user.test xattr set) instead of EACCES.
- 		 */
- 		if (fgetxattr(fd, "user.test", &buf, sizeof(buf)) < 0 &&
--		    errno == EOPNOTSUPP) {
-+		    errno == ENODATA) {
- 			close(fd);
- 			_exit(PIDFD_PASS);
- 		}
-diff --git a/tools/testing/selftests/pidfd/pidfd_xattr_test.c b/tools/testing/selftests/pidfd/pidfd_xattr_test.c
-index fd57511af7e4..08a65285cabf 100644
---- a/tools/testing/selftests/pidfd/pidfd_xattr_test.c
-+++ b/tools/testing/selftests/pidfd/pidfd_xattr_test.c
-@@ -129,4 +129,294 @@ TEST_F(pidfs_xattr, set_get_list_xattr_persistent)
- 	ASSERT_EQ(strcmp(list, "trusted.persistent"), 0);
- }
+diff --git a/Documentation/userspace-api/index.rst b/Documentation/userspace-api/index.rst
+index a68b1bea57a8..9d7ac12cc811 100644
+--- a/Documentation/userspace-api/index.rst
++++ b/Documentation/userspace-api/index.rst
+@@ -22,6 +22,7 @@ System calls
+    ioctl/index
+    mseal
+    rseq
++   pidfd
  
-+FIXTURE(pidfs_user_xattr)
-+{
-+	pid_t child_pid;
-+	int child_pidfd;
-+};
+ Security-related interfaces
+ ===========================
+diff --git a/Documentation/userspace-api/pidfd.rst b/Documentation/userspace-api/pidfd.rst
+new file mode 100644
+index 000000000000..130fc0869783
+--- /dev/null
++++ b/Documentation/userspace-api/pidfd.rst
+@@ -0,0 +1,110 @@
++.. SPDX-License-Identifier: GPL-2.0
 +
-+FIXTURE_SETUP(pidfs_user_xattr)
-+{
-+	self->child_pid = create_paused_child(&self->child_pidfd);
-+	ASSERT_GT(self->child_pid, 0);
-+}
++=================================
++Process file descriptors (pidfds)
++=================================
 +
-+FIXTURE_TEARDOWN(pidfs_user_xattr)
-+{
-+	destroy_paused_child(self->child_pid, self->child_pidfd);
-+}
++A pidfd is a file descriptor that refers to a process or, with
++``PIDFD_THREAD``, to a thread. pidfds are handed out by ``pidfd_open()``,
++``clone3()`` with ``CLONE_PIDFD``, ``SO_PEERPIDFD``, ``SCM_PIDFD`` and
++``open_by_handle_at()`` among others. All pidfds for the same process or
++thread refer to the same inode on the internal pidfs filesystem.
 +
-+static bool xattr_list_has(const char *list, ssize_t len, const char *name)
-+{
-+	for (const char *it = list; it < list + len; it += strlen(it) + 1) {
-+		if (!strcmp(it, name))
-+			return true;
-+	}
-+	return false;
-+}
++Anyone who can see a process in their pid namespace hierarchy can get a
++pidfd for it. So the permission checks described below are performed
++against the caller whenever an operation is performed and not when a
++pidfd is obtained.
 +
-+static int user_xattr_set(int pidfd)
-+{
-+	if (fsetxattr(pidfd, "user.foo", "bar", 3, 0))
-+		return PIDFD_FAIL;
-+	return PIDFD_PASS;
-+}
++Ownership and permissions
++=========================
 +
-+static int user_xattr_get(int pidfd)
-+{
-+	char buf[32] = {};
++A pidfd inode has mode 0700 and is owned by the real uid and gid of the
++task it refers to. The owner is recomputed on every ``stat()`` and every
++permission check so it follows the credential changes of a running task.
 +
-+	if (fgetxattr(pidfd, "user.foo", buf, sizeof(buf)) != 3)
-+		return PIDFD_FAIL;
-+	if (memcmp(buf, "bar", 3))
-+		return PIDFD_FAIL;
-+	return PIDFD_PASS;
-+}
++- For a process the owner is the real uid and gid of the thread-group
++  leader.
++- For a thread other than the thread-group leader the owner is the real
++  uid and gid of that thread.
++- Once the task has been reaped the owner is the real uid and gid it had
++  when it exited.
++- Kernel threads have no owner. ``stat()`` reports them as owned by root
++  but permission checks fail with ``EPERM`` for everyone, including root.
 +
-+static int user_xattr_denied(int pidfd)
-+{
-+	char buf[32];
-+	ssize_t len;
++The caller's fsuid is checked against the owner with the usual permission
++rules for files. Group and others get no access. ``CAP_DAC_OVERRIDE``
++and, for reading, ``CAP_DAC_READ_SEARCH`` grant access if the owner's
++uid and gid are mapped in the caller's user namespace.
 +
-+	if (fgetxattr(pidfd, "user.foo", buf, sizeof(buf)) != -1 || errno != EACCES)
-+		return PIDFD_FAIL;
-+	if (fsetxattr(pidfd, "user.foo", "baz", 3, 0) != -1 || errno != EACCES)
-+		return PIDFD_FAIL;
-+	if (fremovexattr(pidfd, "user.foo") != -1 || errno != EACCES)
-+		return PIDFD_FAIL;
-+	/* Only values are protected, names are visible to everyone. */
-+	len = flistxattr(pidfd, buf, sizeof(buf));
-+	if (len < 0 || !xattr_list_has(buf, len, "user.foo"))
-+		return PIDFD_FAIL;
-+	return PIDFD_PASS;
-+}
++Extended attributes
++===================
 +
-+TEST_F(pidfs_user_xattr, set_get_list_remove)
-+{
-+	char buf[32] = {};
-+	char list[PATH_MAX] = {};
-+	ssize_t ret;
++pidfds support ``trusted.*`` and ``user.*`` extended attributes. They
++are stored with the kernel's struct pid, not with an individual pidfd.
++All pidfds for the same process see the same extended attributes and a
++pidfd for a thread other than the thread-group leader has its own. They
++exist from the first write until the process has been reaped and the
++last reference to its struct pid, such as a pidfd, is gone. They are
++never passed on to another process that reuses the same pid number.
 +
-+	ASSERT_EQ(fsetxattr(self->child_pidfd, "user.foo", "bar", 3, 0), 0);
++``trusted.*`` extended attributes require ``CAP_SYS_ADMIN`` in the
++initial user namespace. The permission checks above don't apply to them
++so they work for kernel threads as well.
 +
-+	ret = fgetxattr(self->child_pidfd, "user.foo", buf, sizeof(buf));
-+	ASSERT_EQ(ret, 3);
-+	ASSERT_EQ(memcmp(buf, "bar", 3), 0);
++``user.*`` extended attributes can be read, written and removed by
++everyone who passes the permission checks above. Their names are not
++protected. Just like on any other filesystem ``listxattr()`` doesn't
++require any permissions and returns them to everyone who has a pidfd for
++the process. Each process or thread can carry at most 128 ``user.*``
++extended attributes with a total value size of 128 KiB. They also count
++against the writer's per-user budget for extended attributes, see
++``max_xattr_bytes`` in Documentation/admin-guide/sysctl/user.rst. Once
++the budget is used up setting an extended attribute fails with
++``EDQUOT``. The memory is charged to the memory cgroup of the writer.
 +
-+	ret = flistxattr(self->child_pidfd, list, sizeof(list));
-+	ASSERT_GT(ret, 0);
-+	ASSERT_TRUE(xattr_list_has(list, ret, "user.foo"));
++Security considerations for user.* extended attributes
++------------------------------------------------------
 +
-+	ASSERT_EQ(fremovexattr(self->child_pidfd, "user.foo"), 0);
-+	ASSERT_EQ(fgetxattr(self->child_pidfd, "user.foo", buf, sizeof(buf)), -1);
-+	ASSERT_EQ(errno, ENODATA);
-+}
++``user.*`` extended attributes on pidfds allow unprivileged users to
++attach metadata to their own processes. They must never be used to make
++security decisions. The kernel guarantees nothing beyond the access rules
++above. In particular:
 +
-+TEST_F(pidfs_user_xattr, persist_after_reap)
-+{
-+	char buf[32] = {};
++- Names are public. Everyone who can see a process can list the names of
++  its ``user.*`` extended attributes. A name must never carry anything
++  that needs protecting.
++- Values don't follow the owner. They survive setuid and setgid
++  execution, ``setresuid()`` and other credential changes as well as
++  exit and reaping. A value only says that someone who owned the process
++  at the time, or a privileged caller, wrote it. The current owner might
++  not have written it.
++- A setuid or setgid program keeps the real uid of the user who started
++  it. That user can read and write the program's ``user.*`` extended
++  attributes until the program changes its real uid.
++- All processes running as the same user can read and change each
++  other's values. That includes processes in other containers or user
++  namespaces if they map to the same uid.
++- Linux Security Modules don't mediate access to them. pidfs inodes are
++  private to the kernel and no inode security hooks are called for them.
++- The owner of a process is determined by its thread-group leader only.
++  Credential changes of other threads don't change the owner.
++- There is no atomic check-and-use. The owner can change right after a
++  value has been read.
++- Values of a reaped process stay around until the last reference to its
++  struct pid is gone. Any user can keep them around by holding a pidfd
++  for the process and sockets keep a reference to the struct pid of
++  their peer. Until then they keep counting against the budget of the
++  user who wrote them.
 +
-+	ASSERT_EQ(fsetxattr(self->child_pidfd, "user.foo", "bar", 3, 0), 0);
++Consumers should treat these values like ``user.*`` extended attributes
++on a file that is controlled by its owner. Unlike for a file the owner of
++a process changes implicitly with the credentials of the process. So a
++process that is owned by a given user now might carry values that were
++written by a different user before. Use the credentials reported by the
++kernel, e.g., via ``PIDFD_GET_INFO`` or ``SO_PEERCRED``, for
++authorization and ``trusted.*`` extended attributes for privileged
++annotations.
 +
-+	ASSERT_EQ(kill(self->child_pid, SIGKILL), 0);
-+	ASSERT_EQ(sys_waitid(P_PID, self->child_pid, NULL, WEXITED), 0);
-+	self->child_pid = -1;
-+
-+	/* The owner at exit time keeps access. */
-+	ASSERT_EQ(fgetxattr(self->child_pidfd, "user.foo", buf, sizeof(buf)), 3);
-+	ASSERT_EQ(memcmp(buf, "bar", 3), 0);
-+	ASSERT_EQ(fsetxattr(self->child_pidfd, "user.bar", "baz", 3, 0), 0);
-+}
-+
-+TEST_F(pidfs_user_xattr, limits)
-+{
-+	char name[32];
-+	char *value;
-+	int i;
-+
-+	for (i = 0; i < 128; i++) {
-+		snprintf(name, sizeof(name), "user.attr%d", i);
-+		ASSERT_EQ(fsetxattr(self->child_pidfd, name, "x", 1, 0), 0);
-+	}
-+	ASSERT_EQ(fsetxattr(self->child_pidfd, "user.attr128", "x", 1, 0), -1);
-+	ASSERT_EQ(errno, ENOSPC);
-+
-+	for (i = 0; i < 128; i++) {
-+		snprintf(name, sizeof(name), "user.attr%d", i);
-+		ASSERT_EQ(fremovexattr(self->child_pidfd, name), 0);
-+	}
-+
-+	value = calloc(1, XATTR_SIZE_MAX);
-+	ASSERT_NE(value, NULL);
-+	ASSERT_EQ(fsetxattr(self->child_pidfd, "user.big1", value, XATTR_SIZE_MAX, 0), 0);
-+	ASSERT_EQ(fsetxattr(self->child_pidfd, "user.big2", value, XATTR_SIZE_MAX, 0), 0);
-+	ASSERT_EQ(fsetxattr(self->child_pidfd, "user.big3", value, 1, 0), -1);
-+	ASSERT_EQ(errno, ENOSPC);
-+	free(value);
-+}
-+
-+TEST_F(pidfs_user_xattr, other_user)
-+{
-+	if (getuid() != 0)
-+		SKIP(return, "Test requires root");
-+
-+	ASSERT_EQ(fsetxattr(self->child_pidfd, "user.foo", "bar", 3, 0), 0);
-+	ASSERT_EQ(run_as(65534, self->child_pidfd, user_xattr_denied), PIDFD_PASS);
-+}
-+
-+/* Values survive an owner change and the new owner gets access to them. */
-+TEST_F(pidfs_user_xattr, owner_change)
-+{
-+	int pidfd, sync_fds[2], ack_fds[2];
-+	pid_t pid;
-+	char c;
-+
-+	if (getuid() != 0)
-+		SKIP(return, "Test requires root");
-+
-+	ASSERT_EQ(pipe(sync_fds), 0);
-+	ASSERT_EQ(pipe(ack_fds), 0);
-+
-+	pid = create_child(&pidfd, 0);
-+	ASSERT_GE(pid, 0);
-+
-+	if (pid == 0) {
-+		close(sync_fds[1]);
-+		close(ack_fds[0]);
-+		/* Keep 65534 as saved uid so we can switch to it later. */
-+		if (setresgid(65534, 65534, 65534))
-+			_exit(PIDFD_ERROR);
-+		if (setresuid(65533, 65533, 65534))
-+			_exit(PIDFD_ERROR);
-+		write_nointr(ack_fds[1], "c", 1);
-+		if (read_nointr(sync_fds[0], &c, 1) != 1)
-+			_exit(PIDFD_ERROR);
-+		if (setresuid(65534, 65534, 65534))
-+			_exit(PIDFD_ERROR);
-+		write_nointr(ack_fds[1], "c", 1);
-+		pause();
-+		_exit(EXIT_SUCCESS);
-+	}
-+
-+	close(sync_fds[0]);
-+	close(ack_fds[1]);
-+
-+	ASSERT_EQ(read_nointr(ack_fds[0], &c, 1), 1);
-+	EXPECT_EQ(run_as(65533, pidfd, user_xattr_set), PIDFD_PASS);
-+	EXPECT_EQ(run_as(65534, pidfd, user_xattr_denied), PIDFD_PASS);
-+
-+	ASSERT_EQ(write_nointr(sync_fds[1], "c", 1), 1);
-+	ASSERT_EQ(read_nointr(ack_fds[0], &c, 1), 1);
-+	EXPECT_EQ(run_as(65533, pidfd, user_xattr_denied), PIDFD_PASS);
-+	EXPECT_EQ(run_as(65534, pidfd, user_xattr_get), PIDFD_PASS);
-+
-+	kill(pid, SIGKILL);
-+	sys_waitid(P_PID, pid, NULL, WEXITED);
-+	close(sync_fds[1]);
-+	close(ack_fds[0]);
-+	close(pidfd);
-+}
-+
-+/*
-+ * Kernel threads don't have an owner so there are no user.* xattrs. The
-+ * owner doesn't matter for trusted.* xattrs.
-+ */
-+TEST(pidfs_user_xattr_kthread)
-+{
-+	char buf[32];
-+	int pidfd;
-+
-+	if (!pid2_is_kthreadd())
-+		SKIP(return, "pid 2 is not kthreadd (not in init PID namespace?)");
-+
-+	pidfd = sys_pidfd_open(2, 0);
-+	ASSERT_GE(pidfd, 0);
-+
-+	ASSERT_EQ(fsetxattr(pidfd, "user.foo", "bar", 3, 0), -1);
-+	ASSERT_EQ(errno, EPERM);
-+	ASSERT_EQ(fgetxattr(pidfd, "user.foo", buf, sizeof(buf)), -1);
-+	ASSERT_EQ(errno, EPERM);
-+
-+	if (getuid() == 0) {
-+		ASSERT_EQ(fsetxattr(pidfd, "trusted.foo", "bar", 3, 0), 0);
-+		EXPECT_EQ(fgetxattr(pidfd, "trusted.foo", buf, sizeof(buf)), 3);
-+		EXPECT_EQ(memcmp(buf, "bar", 3), 0);
-+		ASSERT_EQ(fremovexattr(pidfd, "trusted.foo"), 0);
-+	}
-+
-+	close(pidfd);
-+}
-+
-+/*
-+ * user.* xattrs are charged to a per-user budget. Lower it in a new user
-+ * namespace so the test doesn't need privileges and doesn't affect the
-+ * rest of the system. Each xattr below is charged a bit more than its 1000
-+ * byte value so three of them fit into 4096 bytes but four don't.
-+ */
-+static int user_xattr_budget(void)
-+{
-+	char value[1000] = {};
-+	int fd, pidfd_a, pidfd_b;
-+	pid_t pid;
-+
-+	if (unshare(CLONE_NEWUSER))
-+		return PIDFD_SKIP;
-+
-+	fd = open("/proc/sys/user/max_xattr_bytes", O_WRONLY);
-+	if (fd < 0)
-+		return PIDFD_SKIP;
-+	if (write(fd, "4096", 4) != 4)
-+		return PIDFD_ERROR;
-+	close(fd);
-+
-+	pidfd_a = sys_pidfd_open(getpid(), 0);
-+	if (pidfd_a < 0)
-+		return PIDFD_ERROR;
-+
-+	pid = create_child(&pidfd_b, 0);
-+	if (pid < 0)
-+		return PIDFD_ERROR;
-+
-+	if (pid == 0) {
-+		prctl(PR_SET_PDEATHSIG, SIGKILL);
-+		pause();
-+		_exit(EXIT_SUCCESS);
-+	}
-+
-+	if (fsetxattr(pidfd_a, "user.a", value, sizeof(value), 0) ||
-+	    fsetxattr(pidfd_a, "user.b", value, sizeof(value), 0) ||
-+	    fsetxattr(pidfd_b, "user.c", value, sizeof(value), 0))
-+		return PIDFD_FAIL;
-+
-+	/* The budget is per user, not per process. */
-+	if (fsetxattr(pidfd_b, "user.d", value, sizeof(value), 0) != -1 ||
-+	    errno != EDQUOT)
-+		return PIDFD_FAIL;
-+
-+	/* Removing an xattr gives back its charge right away. */
-+	if (fremovexattr(pidfd_a, "user.a"))
-+		return PIDFD_FAIL;
-+	if (fsetxattr(pidfd_b, "user.d", value, sizeof(value), 0))
-+		return PIDFD_FAIL;
-+
-+	return PIDFD_PASS;
-+}
-+
-+TEST(pidfs_user_xattr_budget)
-+{
-+	pid_t pid;
-+	int ret;
-+
-+	pid = fork();
-+	ASSERT_GE(pid, 0);
-+
-+	if (pid == 0)
-+		_exit(user_xattr_budget());
-+
-+	ret = wait_for_pid(pid);
-+	if (ret == PIDFD_SKIP)
-+		SKIP(return, "No user namespaces or max_xattr_bytes");
-+	ASSERT_EQ(ret, PIDFD_PASS);
-+}
-+
- TEST_HARNESS_MAIN
++Any future pidfs-specific extended attribute that carries security
++meaning needs its own write rules and Linux Security Module mediation.
++The ownership checks described above are not sufficient for that.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 93abbb315065..9e1f2b45ec95 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -21970,6 +21970,7 @@ M:	Christian Brauner <christian@brauner.io>
+ L:	linux-kernel@vger.kernel.org
+ S:	Maintained
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/brauner/linux.git
++F:	Documentation/userspace-api/pidfd.rst
+ F:	samples/pidfd/
+ F:	tools/testing/selftests/clone3/
+ F:	tools/testing/selftests/pidfd/
 
 -- 
 2.53.0
