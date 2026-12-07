@@ -1,108 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659617;
-	b=vk8q/uZopZ9J//9lUwKJLnRVYdYNWh0P67KdjNBOmHG881KTgWqWa3b4HXswrsN57rAq
-	 hzkZI+NYvR4Y0GCErP9ICXr/TvmGdKP/4/phT8yDlfqEvoH/XIh1typqD4vqdDaCrXRbj
-	 ybk5EMkDjQKW3HRcvoHjkpjEAhqvzd/iZaQ+49TKVg62trFDyqOTZ9JBMQ/nV+eIK8hqk
-	 MGZ4oMeBOn9HkvYF7FP9bPAZdZvgQQV8rngnUiA87ZCEaTRat3wFSK5BLeLNYPph4idJw
-	 dJXn7WBLduey5/WLEbLqFMD6xdDEKMxQoJu8La0PgoaLrGSlNKvCZHbH3iWd8sI9tNA==
+	t=1796659801;
+	b=Z2KIwro2NQD4S9mRFFxCd6Su/TRLlDnfZsrjjBDaREsfZTfmzYyoodx3+YTsRzqr6NaM
+	 xqwh9hqKLDfF8Qdf+MGfM8kNzvz4fNwxP0Ij+ijVi0+ml0pdLV58avIVMGke/HdHttA27
+	 Al1UtlQpwocdX/2+daJrrirYTkgYadtNcE9KMO/nKM1FvrmbPoQgzeMSIRQ2esM80I5h/
+	 ca2naejlqtqurCbfXxOJc1IeMZywJA51ZFd9WiERVr6TLSj9y7RI8Ej9LHwAD+WlawwpT
+	 uusIW9irfZw8t25zHezgZ18m4qHxDdF1+jGxOilQFdUkbL1QkZVrJlRw4SRwNrNREbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659801;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=9zC7UGwCO00j8Ge4lBSCCD5KlvirNEfLtGLPcqCKKSQ=;
-	b=296enBBUm9YOQuYXIdKoJP8eNdQCkMGCQoIYSQXU4jZyPqwmGoSLwgPQeduhfLcTvVsw
-	 EKe4cmB3nDvy2/ZqouelpmOIfWb7JPmK3j0REH7fx75U0n6gL8gibXEkXESBAoqelp9n7
-	 XtofhDUrWteWJIY63HKdbZPhi0gmgBssa/9nVYUbs5x34gOqttEfVzGF0S5n1RNaZpUH5
-	 N+xeL6pkqcdpBePcGtbeGlAGcSAxWPoX3MYxVONHu3icPf/CUjA9TxL/p9ozlG6BvJQm1
-	 ZbxPx2ODZqFWQxcfdBGNM4DzZunVCcQ1cBPb2xI+zX75U28b5Usl76zmSU1Ke99xMNw==
+	bh=+ln8o4vEKoQZeSPSc25o5j2ldLEHY1woQM7J63RbaMM=;
+	b=rfSl5lsMWq0iUSI/OHLLNfgbPFwp6prBPhMMdaeGjeO+MgpGoWHICsK7RdolQ3a7ikmk
+	 9sfu4Sr2V3OB/j5cLMpR47r/meOjT/N1hws8regE7AMl2LvmZZE1lSuYhxVCbw7PHbzco
+	 5bXGJjsfJl/stklKMUJl0aEzRD1dgFjdn6OzifQOHPeuUVP0OB0E0y+aDelwHGr3SpAmp
+	 bIaqJ/LstJ/fSuo5e3h5QuOq4LfRjmGM+r8uHhStB3DfIC/kxgj/sYJAWHTJCGHFptTX9
+	 bpf/M2eTmi94Q+kCYmSsnGYvQjAM1RsVQ1vDS8d9G/gcWZOU6WDepj5ZOnYCaMJseHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=suse.cz;
 	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=bJCqffqE;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=GqfM5uUx;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="VKu4lq/B";
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=t9Tr8twY;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=tvPQq7pd;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g5AiaXxV;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=JjVqkrTJ;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=o4Eks6YA;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5906606A31D;
-	Mon,  7 Dec 2026 16:06:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5906606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B784606A337;
+	Mon,  7 Dec 2026 16:10:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B784606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=bJCqffqE;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=GqfM5uUx;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=VKu4lq/B;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=t9Tr8twY
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=tvPQq7pd;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g5AiaXxV;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=JjVqkrTJ;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=o4Eks6YA
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 49D761F45B;
-	Mon,  7 Dec 2026 16:06:53 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 2ADFC34E5A;
+	Mon,  7 Dec 2026 16:09:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796659614; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796659799; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9zC7UGwCO00j8Ge4lBSCCD5KlvirNEfLtGLPcqCKKSQ=;
-	b=bJCqffqExkHev+iwgRQwLjEaRtxCwlXj1foEwMnUCbtjXxlSrAIMILdHOtc0HAbAILpIhZ
-	3TfbTw3ff7ykSUUkJFbns4Hgh6KusmAhqiwNpuKVPN7yjVnWnpkeneaYMk33aEXbuApjEu
-	xwKGTjXgm30SqDGc0rPErbR3+haK3q4=
+	bh=+ln8o4vEKoQZeSPSc25o5j2ldLEHY1woQM7J63RbaMM=;
+	b=tvPQq7pdUDFIn53bAMu4yAnoqSo6TSPzkstz7ilbmerU1VrVEXqBLFt02FPYO5/+P2k7jY
+	6TqnVkAka4LZDyi4Wm4ohNtmOK+Mwp9M23BSJ8ENG1K8rEWOswjsNYhSo0fwHndIe3ZPwB
+	4b8gNrYWBLTwlibpzycu0ZdSeVSVzNA=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796659614;
+	s=susede2_ed25519; t=1796659799;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9zC7UGwCO00j8Ge4lBSCCD5KlvirNEfLtGLPcqCKKSQ=;
-	b=GqfM5uUxx7Mr1PW5nEWng7XpL6mwzwAXQIH8ZOQ/hTJyQ/a8oZ06S0TbCNjc/twY1UDrEi
-	6TmnLjCqNC/XLcCQ==
-Authentication-Results: smtp-out2.suse.de;
+	bh=+ln8o4vEKoQZeSPSc25o5j2ldLEHY1woQM7J63RbaMM=;
+	b=g5AiaXxV8vU1Yzm+AAz8E/1jLAFpKkVD2kGx1WlO5u4aX5Yy/fzDHNzFS47IDKOPKTgugH
+	3cFIrdEc/AVqobCQ==
+Authentication-Results: smtp-out1.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796659613; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796659798; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9zC7UGwCO00j8Ge4lBSCCD5KlvirNEfLtGLPcqCKKSQ=;
-	b=VKu4lq/BXMTm0tgS2k9c4k/U29QNrp0+CTH4RLGL9RA73/TZZCjbln+6fL5LVv8ODLbzZD
-	Hn3LYDjhrJS9ey5s0KBxXDqr8tKpmQIK/ZeqIw7jcV0bPK0L15BPblljkZEL6CplPOvB/0
-	iR+Rn89vE2fxoUshSxN6Xc61/LcvRpQ=
+	bh=+ln8o4vEKoQZeSPSc25o5j2ldLEHY1woQM7J63RbaMM=;
+	b=JjVqkrTJiZhSFOvIAOjG1R3LdOq2uCyF0FtrC6Lil1qmZV2kHR4zQ/+wc/W6lGwZkdSj+S
+	OF2ozEftGeH9cOrNkyVUmNyQ6bhmJgJvAO8ma9qucVQJkQko8n83uK9HJ8Iq1ksHr7n1Vs
+	c3pilVFnXwXLk7QrswgWuSIdf+FRe3I=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796659613;
+	s=susede2_ed25519; t=1796659798;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9zC7UGwCO00j8Ge4lBSCCD5KlvirNEfLtGLPcqCKKSQ=;
-	b=t9Tr8twYJMuX8tXKilTubVfcAni9p74xJm2dfI2zPKhjx2JHSuIeoYkPvrPIPslUJFiKXu
-	oQULWjIPQU5sFnBg==
+	bh=+ln8o4vEKoQZeSPSc25o5j2ldLEHY1woQM7J63RbaMM=;
+	b=o4Eks6YA85O8J7Ii4Ku7fIVbawVYXZXhMKMvsCaZQ8FuRXwRU8RbmXLHwXvXyaKDixOzgX
+	4mnJLBRxCU6u2HDw==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1D1DB134C6;
-	Mon,  7 Dec 2026 16:06:53 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B9196134C6;
+	Mon,  7 Dec 2026 16:09:57 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id hZ1gOpzZFmtSTQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 07 Dec 2026 16:06:53 +0000
+	id Nim2JFXaFmt/UAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 07 Dec 2026 16:09:57 +0000
 Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 9E61BB0410; Mon, 07 Dec 2026 17:06:52 +0100 (CET)
-Date: Mon, 7 Dec 2026 17:06:52 +0100
+	id 403A2B0412; Mon, 07 Dec 2026 17:09:42 +0100 (CET)
+Date: Mon, 7 Dec 2026 17:09:42 +0100
 From: Jan Kara <jack@suse.cz>
-To: Jiayi Zhang <zhangjiayi1014@gmail.com>
-Cc: Jan Kara <jack@suse.cz>, Amir Goldstein <amir73il@gmail.com>, 
-	Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Miklos Szeredi <mszeredi@redhat.com>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	syzbot+f968afcac117a84b7f14@syzkaller.appspotmail.com, syzkaller-bugs@googlegroups.com
-Subject: Re: [PATCH v2] fsnotify: use rcu_access_pointer() to test the mark
- connector pointers
-Message-ID: <hzfay3csh6ozmlgmiybgdqud6statzvl7ndhw2d7lc7hhekcdr@djsjnyv22wbl>
-References: <20261204055335.1900438-1-zhangjiayi1014@gmail.com>
+To: listout@listout.xyz
+Cc: jack@suse.cz, amir73il@gmail.com, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, syzbot+21acc08140e9f736ec77@syzkaller.appspotmail.com, 
+	Brahmajit Das <bdas@suse.de>
+Subject: Re: [PATCH] inotify: avoid transient zero mask when updating an
+ existing watch
+Message-ID: <qdaahsxg2fe6i6pyk4fnrl2ug7e75ff3wfvrrzgm7hzzf5cp3v@utvfa7zx6nhw>
+References: <6b123d7d.af49525d.22c80d.01e2.GAE@google.com>
+ <20261204071839.1136609-1-listout@listout.xyz>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -114,7 +114,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204055335.1900438-1-zhangjiayi1014@gmail.com>
+In-Reply-To: <20261204071839.1136609-1-listout@listout.xyz>
 X-Spam-Flag: NO
 X-Spam-Level: 
 X-Spamd-Result: default: False [-11.30 / 50.00];
@@ -125,207 +125,119 @@ X-Spamd-Result: default: False [-11.30 / 50.00];
 	MID_RHS_NOT_FQDN(0.50)[];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	TAGGED_RCPT(0.00)[f968afcac117a84b7f14];
-	ARC_NA(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
 	MISSING_XM_UA(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[10];
+	TAGGED_RCPT(0.00)[21acc08140e9f736ec77];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_SEVEN(0.00)[7];
 	FREEMAIL_ENVRCPT(0.00)[gmail.com];
 	TO_DN_SOME(0.00)[];
 	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[suse.cz,gmail.com,kernel.org,zeniv.linux.org.uk,redhat.com,vger.kernel.org,syzkaller.appspotmail.com,googlegroups.com];
+	FREEMAIL_CC(0.00)[suse.cz,gmail.com,vger.kernel.org,syzkaller.appspotmail.com,suse.de];
 	RCVD_COUNT_THREE(0.00)[3];
 	FROM_EQ_ENVFROM(0.00)[];
 	RCVD_TLS_LAST(0.00)[];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email,syzkaller.appspot.com:url,suse.cz:email]
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,syzkaller.appspot.com:url,appspotmail.com:email,suse.de:email,imap1.dmz-prg2.suse.org:helo,listout.xyz:email]
 X-Spam-Score: -11.30
 
-On Fri 04-12-26 05:53:35, Jiayi Zhang wrote:
-> fsnotify() skips objects without marks by testing sb_marks,
-> mnt_fsnotify_marks, i_fsnotify_marks and n_fsnotify_marks for NULL
-> before it takes SRCU, and fsnotify_mnt() and mnt_notify_add() do the
-> same for n_fsnotify_marks. These are __rcu pointers that
-> fsnotify_detach_connector_from_object() clears with
-> rcu_assign_pointer() when the last mark goes away, but the tests read
-> them with plain loads. KCSAN reports (found by syzbot):
+On Fri 04-12-26 12:48:39, listout@listout.xyz wrote:
+> From: Brahmajit Das <bdas@suse.de>
 > 
->   BUG: KCSAN: data-race in fsnotify / fsnotify_detach_connector_from_object
+> inotify_update_existing_watch() updates fsn_mark->mask under
+> fsn_mark->lock in two steps when replacing the mask:
 > 
->   write (marked) to 0xffff88810024bbb8 of 8 bytes by task 4110 on cpu 1:
->    fsnotify_detach_connector_from_object+0x319/0x370 fs/notify/mark.c:423
->    fsnotify_put_mark+0x1d8/0x590 fs/notify/mark.c:476
->    __do_sys_inotify_rm_watch fs/notify/inotify/inotify_user.c:796 [inline]
->    ...
+> 	fsn_mark->mask = 0;
+> 	fsn_mark->mask |= inotify_arg_to_mask(inode, arg);
 > 
->   read to 0xffff88810024bbb8 of 8 bytes by task 11515 on cpu 0:
->    fsnotify+0x339/0x18b0 fs/notify/fsnotify.c:542
->    __fsnotify_parent+0x2f8/0x3a0 fs/notify/fsnotify.c:241
->    fsnotify_parent include/linux/fsnotify.h:96 [inline]
->    ...
+> send_to_group() reads mark->mask locklessly under fsnotify_mark_srcu,
+> so a concurrent event can see the intermediate zero mask. The event is
+> then dropped even if the watch reports it in both the old and new
+> state. KCSAN reports this as a data race.
 > 
-> The race has no functional effect: the tests only compare the pointers
-> with NULL to skip the SRCU section, and a stale value only means one
-> event is or is not delivered to a mark that is being added or removed
-> at that moment. The plain loads still let the compiler tear or reload
-> them, and KCSAN reports them.
+> Build the new mask and flags in local variables and publish each with a
+> single WRITE_ONCE(). Annotate the lockless read in send_to_group() with
+> READ_ONCE().
 > 
-> Use rcu_access_pointer(), the accessor for testing an __rcu pointer
-> without dereferencing it, for these tests. struct
-> fsnotify_mark_connector is an incomplete type in most users of
-> fs/mount.h, and rcu_access_pointer() expands to typeof(*p), which
-> GCC 8 rejects for an incomplete type. So keep mnt_notify_add() as a
-> thin inline wrapper there and move the test of the marks into
-> __mnt_notify_add() in fs/namespace.c.
+> There is no reproducer. The change was build-tested with KCSAN enabled
+> but not runtime-tested.
 > 
-> Fixes: 08991e83b728 ("fsnotify: Free fsnotify_mark_connector when there is no mark attached")
-> Link: https://syzkaller.appspot.com/bug?extid=f968afcac117a84b7f14
-> Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+> This patch was developed with help from an AI coding assistant.
+> 
+> Reported-by: syzbot+21acc08140e9f736ec77@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=21acc08140e9f736ec77
+> Signed-off-by: Brahmajit Das <bdas@suse.de>
 
-Thanks. The fix looks good to me now. Feel free to add:
-
-Reviewed-by: Jan Kara <jack@suse.cz>
-
-Christian, will you take it through your tree? I can take it through mine
-as well but I don't want to sneak in the mount.h change behind your back
-;).
+I already have a similar fix somewhere in my overfilled inbox. The problem
+is this isn't a whole story. Other fsnotify backends have similar potential
+problem so we need to put more thought into how to make mask handling safe
+overall instead of just papering over the issues locally.
 
 								Honza
 
-
 > ---
-> v2:
-> - Move the test of the marks out of mnt_notify_add() in fs/mount.h into
->   __mnt_notify_add() in fs/namespace.c, as Jan suggested, so fs/mount.h
->   needs no fsnotify internals. v1 failed to build with GCC 8 in every
->   file that includes fs/mount.h without the definition of the connector
->   (reported by the kernel test robot:
->   https://lore.kernel.org/oe-kbuild-all/20261203083353.XuNYnFsf-lkp@intel.com/).
-> - Replace Reported-by:/Closes: with Link:. The syzbot title also covers
->   the i_fsnotify_mask stores in fsnotify_detach_connector_from_object()
->   (see below), which this patch does not change, so it should not close
->   the syzbot bug.
-> v1:https://lore.kernel.org/all/20261202181338.4162502-1-zhangjiayi1014@gmail.com/
+>  fs/notify/fsnotify.c             |  2 +-
+>  fs/notify/inotify/inotify_user.c | 23 +++++++++++++++++------
+>  2 files changed, 18 insertions(+), 7 deletions(-)
 > 
-> Build test of v2: x86_64 defconfig with AUTOFS_FS, FANOTIFY and
-> AUDITSYSCALL, GCC 8.5.0, make W=1 fs/ kernel/auditsc.o: no errors and
-> no warnings in the changed files. With v1 the same build fails in 19
-> files (fs/autofs/*, fs/stat.c, fs/pidfs.c, ...) with the error the
-> robot reported.
-> 
-> The syzbot report is in syzbot's moderation queue and was not sent to
-> the lists; the Link: shows it. kernel/auditsc.c has the same
-> plain test of i_fsnotify_marks in two places; that change is sent to
-> the audit maintainers separately and is unchanged (auditsc.c includes
-> linux/fsnotify_backend.h).
-> 
-> This conflicts with patch 5 of Amir's series "Partition the fanotify
-> watchers by type" (v3), which moves the n_fsnotify_marks test out of
-> fsnotify() into fsnotify_mnt(). If that series goes in first, I will
-> rebase on top of it.
-> 
-> syzbot has no reproducer. v1 was tested in QEMU (2 CPUs, the syzbot
-> config, kernel 8d7fe9885c62) with a test program in which threads
-> open() and close() one file while other threads add and remove an
-> inotify watch on it, with KCSAN switched on at run time and a report
-> filter for the functions on both sides. Without the patch all 5
-> instances reported a race under this title within about 90 seconds,
-> 4 of them this pair (fsnotify.c:542 against mark.c:423). The same
-> title also covers the i_fsnotify_mask stores in
-> fsnotify_detach_connector_from_object(), which this patch does not
-> change; with this patch alone the instances stopped at that pair
-> after 98 to 159 seconds. The runtime test was not
-> repeated for v2: the change is in mnt_notify_add(), which the test
-> program does not call.
-> 
-> AI tools assisted with the analysis, the code and the changelog.
-> 
->  fs/mount.h           |    9 +++------
->  fs/namespace.c       |   10 ++++++++++
->  fs/notify/fsnotify.c |   12 ++++++------
->  3 files changed, 19 insertions(+), 12 deletions(-)
-> 
-> diff --git a/fs/mount.h b/fs/mount.h
-> index 4d23cad..5259a4b 100644
-> --- a/fs/mount.h
-> +++ b/fs/mount.h
-> @@ -238,17 +238,14 @@ static inline struct mnt_namespace *to_mnt_ns(struct ns_common *ns)
->  }
->  
->  #ifdef CONFIG_FSNOTIFY
-> +void __mnt_notify_add(struct mount *m);
-> +
->  static inline void mnt_notify_add(struct mount *m)
->  {
->  	/* queued already under this namespace_sem hold */
->  	if (!list_empty(&m->to_notify))
->  		return;
-> -	/* Optimize the case where there are no watches */
-> -	if ((m->mnt_ns && m->mnt_ns->n_fsnotify_marks) ||
-> -	    (m->prev_ns && m->prev_ns->n_fsnotify_marks))
-> -		list_add_tail(&m->to_notify, &notify_list);
-> -	else
-> -		m->prev_ns = m->mnt_ns;
-> +	__mnt_notify_add(m);
->  }
->  #else
->  static inline void mnt_notify_add(struct mount *m)
-> diff --git a/fs/namespace.c b/fs/namespace.c
-> index aecd05a..f01d9d8 100644
-> --- a/fs/namespace.c
-> +++ b/fs/namespace.c
-> @@ -1716,6 +1716,16 @@ int may_umount(struct vfsmount *mnt)
->  EXPORT_SYMBOL(may_umount);
->  
->  #ifdef CONFIG_FSNOTIFY
-> +void __mnt_notify_add(struct mount *m)
-> +{
-> +	/* Optimize the case where there are no watches */
-> +	if ((m->mnt_ns && rcu_access_pointer(m->mnt_ns->n_fsnotify_marks)) ||
-> +	    (m->prev_ns && rcu_access_pointer(m->prev_ns->n_fsnotify_marks)))
-> +		list_add_tail(&m->to_notify, &notify_list);
-> +	else
-> +		m->prev_ns = m->mnt_ns;
-> +}
-> +
->  static void mnt_notify(struct mount *p)
->  {
->  	if (!p->prev_ns && p->mnt_ns) {
 > diff --git a/fs/notify/fsnotify.c b/fs/notify/fsnotify.c
-> index 8657bb9..a496220 100644
+> index 8657bb94dfa8..449d8bca27ee 100644
 > --- a/fs/notify/fsnotify.c
 > +++ b/fs/notify/fsnotify.c
-> @@ -537,11 +537,11 @@ int fsnotify(__u32 mask, const void *data, int data_type, struct inode *dir,
->  	 * SRCU because we have no references to any objects and do not
->  	 * need SRCU to keep them "alive".
->  	 */
-> -	if ((!sbinfo || !sbinfo->sb_marks) &&
-> -	    (!mnt || !mnt->mnt_fsnotify_marks) &&
-> -	    (!inode || !inode->i_fsnotify_marks) &&
-> -	    (!inode2 || !inode2->i_fsnotify_marks) &&
-> -	    (!mnt_data || !mnt_data->ns->n_fsnotify_marks))
-> +	if ((!sbinfo || !rcu_access_pointer(sbinfo->sb_marks)) &&
-> +	    (!mnt || !rcu_access_pointer(mnt->mnt_fsnotify_marks)) &&
-> +	    (!inode || !rcu_access_pointer(inode->i_fsnotify_marks)) &&
-> +	    (!inode2 || !rcu_access_pointer(inode2->i_fsnotify_marks)) &&
-> +	    (!mnt_data || !rcu_access_pointer(mnt_data->ns->n_fsnotify_marks)))
->  		return 0;
+> @@ -358,7 +358,7 @@ static int send_to_group(__u32 mask, const void *data, int data_type,
+>  	/* Are any of the group marks interested in this event? */
+>  	fsnotify_foreach_iter_mark_type(iter_info, mark, type) {
+>  		group = mark->group;
+> -		marks_mask |= mark->mask;
+> +		marks_mask |= READ_ONCE(mark->mask);
+>  		marks_ignore_mask |=
+>  			fsnotify_effective_ignore_mask(mark, is_dir, type);
+>  	}
+> diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
+> index 5f19c24ec187..aa0fde88013e 100644
+> --- a/fs/notify/inotify/inotify_user.c
+> +++ b/fs/notify/inotify/inotify_user.c
+> @@ -541,6 +541,8 @@ static int inotify_update_existing_watch(struct fsnotify_group *group,
+>  	struct inotify_inode_mark *i_mark;
+>  	int replace = !(arg & IN_MASK_ADD);
+>  	int create = (arg & IN_MASK_CREATE);
+> +	unsigned int flags;
+> +	__u32 mask;
+>  	int ret;
 >  
->  	if (sb)
-> @@ -710,7 +710,7 @@ void fsnotify_mnt(__u32 mask, struct mnt_namespace *ns, struct vfsmount *mnt)
->  	 * This is an optimization as well as making sure fsnotify_init() has
->  	 * been called.
->  	 */
-> -	if (!ns->n_fsnotify_marks)
-> +	if (!rcu_access_pointer(ns->n_fsnotify_marks))
->  		return;
+>  	fsn_mark = fsnotify_find_inode_mark(inode, group);
+> @@ -554,12 +556,21 @@ static int inotify_update_existing_watch(struct fsnotify_group *group,
+>  	i_mark = container_of(fsn_mark, struct inotify_inode_mark, fsn_mark);
 >  
->  	fsnotify(mask, &data, FSNOTIFY_EVENT_MNT, NULL, NULL, NULL, 0);
+>  	spin_lock(&fsn_mark->lock);
+> -	if (replace) {
+> -		fsn_mark->mask = 0;
+> -		fsn_mark->flags &= ~INOTIFY_MARK_FLAGS;
+> -	}
+> -	fsn_mark->mask |= inotify_arg_to_mask(inode, arg);
+> -	fsn_mark->flags |= inotify_arg_to_flags(arg);
+> +	/*
+> +	 * Event delivery reads the mark mask locklessly under SRCU, so build
+> +	 * the new values locally and publish each with a single store.
+> +	 * Otherwise a concurrent reader could see a transient zero mask and
+> +	 * drop an event the watch was meant to report in both its old and
+> +	 * new state.
+> +	 */
+> +	mask = replace ? 0 : fsn_mark->mask;
+> +	flags = fsn_mark->flags;
+> +	if (replace)
+> +		flags &= ~INOTIFY_MARK_FLAGS;
+> +	mask |= inotify_arg_to_mask(inode, arg);
+> +	flags |= inotify_arg_to_flags(arg);
+> +	WRITE_ONCE(fsn_mark->mask, mask);
+> +	WRITE_ONCE(fsn_mark->flags, flags);
+>  	spin_unlock(&fsn_mark->lock);
+>  
+>  	fsnotify_recalc_mask(fsn_mark->connector);
 > -- 
-> 2.53.0
+> 2.56.1
 > 
 -- 
 Jan Kara <jack@suse.com>
