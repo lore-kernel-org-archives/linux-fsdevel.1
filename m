@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796687073;
-	b=A50QKr/yP1/+dpcS4KiCCJSqPofPW4mL/5x0279BMDrnu8zwpD117LzUnuwNoOsrnX6P
-	 Wdl34eHqb0RRsSytvLjzwAJQVmpyTHEn1l1FYzmEotDYPXm27C18g8opCccAxBlaXRQFr
-	 4xedatxX9aMpS5sOmyHWTXLRe90fpewd1RipnIMuK6an81y8RWVB2pGr883v9qEzZVVkd
-	 iPGJ3Rk/EW9l0AeAaAM763cVmAZC+WItzcB0nVrVYWVJRYokYuDi61fbkPH2dk3lmlxou
-	 CbWg6mYjsDaDap5JL0LlFP1izdcTSp6N9Bha4CoEgWQt5qGhL6OK8x3NfMjQZbAucOA==
+	t=1796687151;
+	b=MMJBXN/qf3SSr4O+af24/lYZSjKT9DyqW4DxTv7qUxGmDpFKpRSouYOfuOvqGzdnt5A8
+	 fjLP2VLNXgHqWHLsQoQBwF707vCWw7aTbSSdSf9nFO7Ty22avmknjihByXaKmDDz0XpGF
+	 B3JyaiMvrxAaiW9CsKIe++8jGoGweqJSKlKpXeZEXvmf4axvI27EVIt6iDCRVdd/UO3Ev
+	 0VOso1hEcMXjVxot6JBi0QpnLLjSnbY3xwOwDx9pFmLZOz5CL74pO3jUvYZBpn/1/Vwci
+	 btfcHQ9RxBcgU1SnjWjzfvTdbYet1sbku0+1hfmDkYCiQCtampa/4NENI/7qeM9Dz2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796687073;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796687151;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=dJS2G0KvEahGTxx1I4WW8+dP9EeK70BfJA+QLkOwzNw=;
-	b=TrcvpWADzPi/jKN/t/6ZHKkqu8cZe6Ae1next9LhvrwKgeR9GtP8hXz8aybpBt7vJIL5
-	 f4479h5Z7M4HE9OTWNzUWiGrok2GoKjfYYaKyE1SqkZqMIVd7IdTFocGxwbjdP9lv8Wpv
-	 /L7LCc6X89UhZkeeeSm45QLVlKKLcpV+5atdfEkx8sFQRQvZl5B8URFDVfgf+CzR1AYvV
-	 KXJGnp0oYn6gmJJ6Sy7zFgYekV+639wwtY+vE3TcQOP5OkknPz9+Q4pp2liRLLlaDUncx
-	 cgQhXaoiY/2wYfKlLg28uJOJgkqvD/pE6cc2MD9qDHD2pXu2ib7KWA0vA4QWacR/YDQ==
+	bh=nqYwu/Zi9W6O2yZeZS1XvlFbynRW7KbiRDK2VnSIhm8=;
+	b=QZM+RhysiuTzulxf0OPYNwjacNkZbbKwdMtgHaHdA5mqMeD2aLq8zrB92fZ371YE9Vol
+	 ruLdCdvA7z/umW59OIyM//AzAkrWbczBogG8wKGjgQjQQlKp3esT61XYEznn+hOUAES0/
+	 wpd3LVPgy/ChADgTVQheeNL8OzCe0EiFst49A90GHNuBwFO+/UV7t484X2TlbQksLDw14
+	 I0lvsLU6rRSivmu3sUiPltmiaKdm/cHQmqjJlw2QEtxBJq2uwqBUnTX4+W2zMAPR+4MJ7
+	 97PWllMmIcJHrs4rAnBpE/bbRFNIq630/2vTjA8Bf+Pg/g3KmshOys3v81N2sa0AHaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVlBqZKZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zg+PtNw2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00BB4606A31D
-	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 23:44:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91426606A32D
+	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 23:45:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVlBqZKZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEDA71F0093B;
-	Mon,  7 Dec 2026 23:44:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zg+PtNw2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 648831F00936;
+	Mon,  7 Dec 2026 23:45:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796687072;
-	bh=dJS2G0KvEahGTxx1I4WW8+dP9EeK70BfJA+QLkOwzNw=;
+	s=k20260515; t=1796687151;
+	bh=nqYwu/Zi9W6O2yZeZS1XvlFbynRW7KbiRDK2VnSIhm8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NVlBqZKZdTj8PI3CJJ3F/bExSOaix+r4uCN+KH1dW8nblnXVRcPbgzaq6zY0eYCf1
-	 g8oHIiU3r16SAMmlh5sWAttoNTrFHGeZneK1s+nZmzyfLGf5cEUZJV4ZXgB/jFkIiR
-	 cQB/+9uyHawZmME4GukrkyOzFkRUBHMZPeyuOMf08w5YHKEoW130EtyRoCCAZDKQZ+
-	 cdMY2CITnh/AthWabdoLR+Ui1i/SANMkfL9/CVnoZHOLgu2yxDy0G2sUA5xgkM+wdh
-	 wBjPr6JX00U3RvOSgELX+CUsR/69KOs6A4bIQrN5QqrBUA9ATXcXyvfclBo2GAFOMW
-	 2+jWETSSNzYsA==
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 7DE06198004A;
-	Mon,  7 Dec 2026 18:44:15 -0500 (EST)
+	b=Zg+PtNw2OVVEAU9BBtBuHcEu+xnOwUD7bGTYK0JG9mv5Y9+9KtWTbO8YbL1RzoE4Q
+	 fvbbjTW52VD2iNbSpFZicVd1LV4WBRJqcbP4Ckjnds9ebxPtGo3GD7zQY7A/LgzGZC
+	 F8x223q9LNewNNsIEleKfqMh2/82XnNBRV7RFXgqXKGjAW7ZUP8psxqv/BrGFzF0+W
+	 tSCWvh+lnMNDklXLNoOwQ2kLW0ZtxltVasCI3IQdck4dKqeL/4V6T2GjlmhKedUdC+
+	 z+qzQLw3SoPQoMdu0BfIHfktAWjcKZ6R4WwLqqiji8W+wrtTyxjOix9KNvErFwAYz5
+	 /xDLEmT9CTZ2Q==
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 51E3E198004A;
+	Mon,  7 Dec 2026 18:45:32 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 18:44:28 -0500
-X-ME-Sender: <xms:zkQXa3zps5fDswar0nLSD-0o9Jes-wQUB0NrKB0CZE3bhvrfpgEpzA>
-    <xme:zkQXa9tW5gdBnRkz0X3cdQX8WnPsX5PB85VEJqWvyhfPZD9jydHVZpbB0WdSOyKvq
-    -5ZTJpLbJeJhWSjNjv-1C9uN-hmlYKgd98Hvoz90lI_Oc5LX-dme2T6>
-X-ME-Received: <xmr:zkQXa4DRe6xYmyX8n4jwU7ijVEsy9nFnAw5S3NDQZSC9d-AxniKtAACkwkk>
-X-ME-Proxy-Cause: dmFkZTEmPx1IE8Arm8eAWMwP6gD31fOGx9kdZz9oRYrLlL1eDy1A/9JMZXHOpsAVL3q/Ym
-    8EWsahI9RuIwG3Wnxkm3us7WQpCHaFy1I0KV42TXvpPRtIegfy1UwrvLXKiVeQ/eM/XU2R
-    4+pItGTXqc7sI+LVoCCRddsL8aygqSb5K412mtuotTpzA3/nDRL6v5UyO6xzvUA7mu2plc
-    2iQbtxkPUjV/js+B3I374omJN1WfHcVR71q3m6NXrabLOPhsDPNqfkM3AVxsyJfoaOQlt8
-    i1l+5r/br0LLHnYc73NKTZYEsur1b4l3lkGtgXZP7mUjlfa+crFK5dAjf33i1ExtSFudna
-    vsdF2Gx/5RFjSaZrwnKcshnN5dLclo2LIQ4kny4n62Dg1+oED5WTrLUy5WjeGQ0Syo2x6h
-    6019o9gJxiQQI20y25OWbFYN/kw/RWRd+s2uOnRZpeVUCx4U83uF+PEZmIQAOZ2wcsViGX
-    cH45vX8vJWBNgBZoFycrfVbUS+C1YUY2MyZ1JKq5V/Oj1F65QJgfYtWo+9HUSDAUfaCgEH
-    wtW/A4xwmwjBEwEOsiXuMPau7MYlbWx2OnKn/MraqLNF9QIwpfHgiXvthgD4wG9O3ZpPoe
-    1mHsyI5vy/4gkO2g5iW3rbtS5ZVIaDNklQj2ImVCv/KkurdO+8i7pz0Q6Rew
-X-ME-Proxy: <xmx:zkQXa38AnoS3UStCznlrIjXURJ_mnEVfTybVD8dGcYjOk7AhhGu-hA>
-    <xmx:zkQXa6RYjnPGY3zwZlfm70dZQn0NpfEIN7u346CdOn3gPY_l_v5w5A>
-    <xmx:zkQXa54-KJm8oW__W6B8C69JPy1D6rRPZyzgdoJqBtmAqo-EyHrTfA>
-    <xmx:zkQXa5ynDgk6TmtJJAL0tbMCBP4Uad-S24PjS99KuKjwe0Icyjw9eA>
-    <xmx:z0QXa_FnEubI9sr7NhoFzvkIoMt6lUJY_ZRHJY1tAfNCJNPRZQz7mBCY>
+  by phl-compute-01.internal (MEProxy); Mon, 07 Dec 2026 18:45:44 -0500
+X-ME-Sender: <xms:G0UXa2qRhqrIcFsQC7n-V_92LLWbpkGgU6FrfGzQeuQ99lB20kSFOg>
+    <xme:G0UXa1fCDmmyfTTYgh4wWN-Ws9Y41D2rm-qmlCZRCS05e3yL66iBnd-tZUDW1jMpp
+    s3ms7rWn6RhxpqFvsuUSdEPAK6L594jNv5Md_4Rxfkez94EL6n2Kl02>
+X-ME-Received: <xmr:G0UXa-Snw2npesQd35Hw2ZU-OjkP7mrPBywisC349qfh9B_CaWEVs1fk3EU>
+X-ME-Proxy-Cause: dmFkZTGU9KSYWmPyINFg7Ti6gnhLs4soMFQu4hdrgmaMTkDPaVntmh1cKUwdUJ5nsv8U1x
+    /KNBSn8kwqVtiHgxHrCnCw1qgWJo4PavaCWHchxQ/kCGxdXGcQ/gM18Jn7xRkiaLC2kYLD
+    jHyromsU5qPJ6XrLD8/LSEjycVPdQgERE1d42iHGSDGpCTmmtt7iuljEUMKO5PgBicE010
+    MJh8rj3eB5ujzt2A3ER8t5v2vD97jgYdHDZ5sb7dJLRhrl8O35WxzlWOee6h41L5fDkt4m
+    28+H12TH4IxTO9ycVigfwCOSu8DC7EkfZRXQoyWBXKTaf54NBB8OvDO1H3nwKGRNPwpeEA
+    1bD7Glz0TTd+NDnC/i15ycLJ6UEBR0Tk6dGTaTpBqQdWS5UZj4sHTHnh6YJ+uHpfIIxT0k
+    WfVMEUIhAEPpb1PPFTbnEkcZ1KZg7NC0raqnMycWu6VBoQ/KgYZ+Up+9C+ICVgbdEZWpar
+    stct0u09Lebbdk8EYzlWx5xuSyq1AVxfDXwsQvYp+rJ9kYPxeavZAqj5xJIdp15zATAu3c
+    ZFHmL9pd3Rm/oA/iX88rc+acVJb1b3pGMypkGV1RHBgWRzE6kLXyE5OhvpmWwotjJ8p0hI
+    3BUhLkA/NY+wzOqBLVzlB0Oj9PzHB8yq+5e/nvsWjotfxjlaMw15q+8Dtb5Q
+X-ME-Proxy: <xmx:G0UXa_DBj_QfswhforuhjmB_7KmrYBpGMjTSU-aZlBf8VfnvCDWSbw>
+    <xmx:G0UXa2jzT0yLf-x9NXH9EtOCUthuUhhmVSHcYC8A21G4ldQ8ErIomA>
+    <xmx:G0UXa0Pm4hBRMlknyhSBHkqBAFYtAHMzhs6dW71trfEOgXe5RS8z-g>
+    <xmx:G0UXazgdhufl95O7JkPG6ptC7NdzmjpvqZjVgCAqcMJSNB_fzonNMw>
+    <xmx:G0UXa6XQuVxTIyaK656q_S0QHAIA8rpm9i1AytXWEr6AIZGv5g9L5AJc>
 Feedback-ID: i10464835:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 18:44:11 -0500 (EST)
-Date: Mon, 7 Dec 2026 15:44:10 -0800
+ 7 Dec 2026 18:45:28 -0500 (EST)
+Date: Mon, 7 Dec 2026 15:45:27 -0800
 From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Hugh Dickins <hughd@google.com>, 
@@ -106,12 +106,12 @@ Cc: Hugh Dickins <hughd@google.com>,
 	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
 	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
 	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>, 
-	stable@vger.kernel.org, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: Re: [PATCH v2 12/31] mm/khugepaged: check PMD support with the
- folios locked
-Message-ID: <axdEuGt_f7MKnayb@shutemov.name>
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: Re: [PATCH v2 13/31] mm/khugepaged: stop MADV_COLLAPSE on a fatal
+ signal
+Message-ID: <axdE-nyKDqWr2ASo@shutemov.name>
 References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-12-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-13-9aad65727632@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -123,57 +123,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204-fixes_core_3-v2-12-9aad65727632@kernel.org>
+In-Reply-To: <20261204-fixes_core_3-v2-13-9aad65727632@kernel.org>
 
-On Fri, Dec 04, 2026 at 01:50:03PM +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
+On Fri, Dec 04, 2026 at 01:50:04PM +0100, David Hildenbrand (Arm) wrote:
+> A task that gets a fatal signal during MADV_COLLAPSE keeps collapsing
+> the rest of the range. Consequently, the exit of the task can be delayed
+> for a while for a large range.
 > 
-> A collapse that races with chattr +j on an ext4 file can store a PMD
-> folio in a mapping whose maximum folio order no longer allows it, as
-> the maximum folio order can change once the page cache is empty.
+> Let's fix it by checking for a fatal signal before each PMD, simply
+> breaking out of the loop. User space will never see the return value,
+> so no need to return -EINTR.
 > 
-> ext4_change_inode_journal_flag() empties the page cache and then lowers
-> the maximum folio order under the invalidate_lock. But collapsing only
-> checks early, in file_thp_enabled() under the mmap_lock, and
-> collapse_file() merely has a VM_WARN_ON_ONCE() that the same race
-> triggers:
+> This has low urgency, as it only delays the exit of the task. No need to
+> CC stable.
 > 
->     madvise_collapse()                ext4_change_inode_journal_flag()
->     ==================                ================================
->     mmap_read_lock()
->     file_thp_enabled()
->     mmap_read_unlock()
->                                       filemap_invalidate_lock()
->                                       truncate_pagecache()
->                                       ext4_set_inode_mapping_order()
->                                       filemap_invalidate_unlock()
->     collapse_file()
->       page_cache_sync_readahead()
->       xas_store(new_folio)
-> 
-> Consequently, on a nodelalloc mount, a write fault on that PMD folio runs
-> out of journal credits, resulting in SIGBUS and an ext4 file system error.
-> 
-> Let's fix it by checking again once we have the page cache folios locked,
-> stabilizing the maximum supported folio order. A MADV_COLLAPSE that loses
-> the race now fails with -EINVAL, like one that starts after the chattr.
-> 
-> While at it, drop the shmem related TODO+comment and just check shmem
-> as well, as proposed by [1]. This change was made possible by
-> commit eb92d97f7e6a ("Revert "tmpfs: don't enable large folios if not
-> supported""), which went into 7.2 along with the commit we are fixing.
-> 
-> This has low urgency, as chattr +j requires CAP_SYS_RESOURCE.
-> 
-> Link: https://lore.kernel.org/all/12bac4614aa4b37490e92051d484f4f2cb215076.1789701677.git.baolin.wang@linux.alibaba.com [1]
-> Fixes: 8a088263a097 ("mm/huge_memory: remove READ_ONLY_THP_FOR_FS from file_thp_enabled()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: rework code; adjust comment and description ]
+> Fixes: 7d8faaf15545 ("mm/madvise: introduce MADV_COLLAPSE sync hugepage collapse")
+> Reported-by: Chris Mason <mason@kernel.org>
 > Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-> Reviewed-by: Zi Yan <ziy@nvidia.com>
+> Acked-by: Zi Yan <ziy@nvidia.com>
 > Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 > Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Reviewed-by: Dev Jain <dev.jain@arm.com>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
 Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
