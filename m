@@ -1,105 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796641897;
-	b=ZmkM3T+sNZx1/4p9Eu2q1vCx0qp+kmu8DeVJb2dG+3qeBlOQEBDgFTHZfWwNBSedOB4w
-	 dqJJxYBnSK+vxYk4Mg8OpswkxoxY9aLJ6FB5LkWa3KW/lMOdCuyOSF6wmkSk3Iu6JqQlL
-	 LAVU97FK7lJ6V/rtPpgWzyJc7Yok0r2dqkJT26dZkD5WAjyAoBITLX0tYOM7WQzv5tP/7
-	 CWZJBG3jedHJLx3xjS/Sp6N3zrAYVZEZVPEywIRuXWR8JV3kwwP9eKSPM6yI/D+hWiO/8
-	 hcK49b2PN5QIuO9FVu0l6+Xa6Oa8LwWJwx9HayNtwCrjxYaP+A2PehMmbQygXzFF+gw==
+	t=1796644526;
+	b=ZTiNlbXwio4OZJm5C4CUw3gkTPtKUVE1ovplNHdFe5o3cG9ODIbl9AqinyKR2664x6D9
+	 CZuCo3Cs1fwLBEucjT/p1rGjxtdeqdCbtNHFaWr8Ju2acXURmZBvHxQj5pBSBp7c1r0ZE
+	 TIVe+HZeEav9tPT1i3OstxvDFEL+ZbISMSneNDFYFy3/nogyd8ahW7TussnoRskpZpdLl
+	 uoUCBG+3FA/Go4OzXQKfkS6oluUtF0WNFei4uC86E6aMss+QmJp1tFXMIDiDXcZ2KOJmS
+	 +cX5A9eqg8rbeCmvLrHnMzFGpKxzTbFXZkSp0yuYlbm4R2ACSkEaSUB2irrJpPCXfMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796641897;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=nbt2nBj+vuAoloLHn+9p+shXsaJG1TjAG0yNoTWn2lQ=;
-	b=PUrKBWrdVv9dupbJ3SG3Xc6JJ0TzgOyKTUnU1zSc7YquLSVw0gn56Ci5u1RTBet+X5t0
-	 E32ZJGPtDJQOKZzOu7q2dLg0zTF0HCJWFBNWZqtoTeGDxooX5gCpgIoLO/FUQeJd3Cs+a
-	 IkT/yDfsGD8MpgC7SJZ90zYj+QK/GeigtR/cQqlTFbHjH/ExCbfs0p+zGMR0IjVLdp1d7
-	 Q2Syc7nDPS/ahsAuTWyUYOtr2UNX58nDdp5IrhZqiFluLVBRI5xj+6RIeJj9bZH49WgxN
-	 9FNJJV7vqGAd5dBK0Xi04KuY2I1BzU5xW0dI7vA7V7qsBsRRV2uGF9V2pOCJxg2GqQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644526;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:Date:Message-ID;
+	bh=e5kWsMISPypO9fQjLjVU4ScBBTx7E8PyIusqL1f65XQ=;
+	b=OL+M8SItUH0Kw+HPqltyw6za6NEejbgcyDCFDHV1AHeCauLsi36W5eitXK/CY4ezIrGg
+	 2QtuZBemEiUyO9R1IbC3AoEEi6SCaEemWa3Si4U6FMgIUcM4nVTkPMYGca5uAawz0GVP3
+	 S8Wy8lvQBI/YK+pZVx96+c/SHMmyxHlUKkMBAfR+TnaonDWTq244UJVsZuAlq/GgKGwGR
+	 keGYtiiIX+lW1qQRjZAY/CSj9wgPgDsHt6Z95qbVXKY2asFfmMz/mpUjMNmgA4xg9eLs/
+	 nfpWWdsBQ3Mf99Hr4uq2iRUQDUst60YkTwoYTCrIF3NmhJuLR3MxSVu3obyvK9gzBsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=c1MJK2p+;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=CfjN9TQ+;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=c1MJK2p+;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=CfjN9TQ+;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZCjJULU;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD8CE606A31D;
-	Mon,  7 Dec 2026 11:11:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD8CE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7075B606A321
+	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 11:55:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7075B606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=c1MJK2p+;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=CfjN9TQ+;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=c1MJK2p+;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=CfjN9TQ+
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 26DE93EEC0;
-	Mon,  7 Dec 2026 11:11:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796641895; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nbt2nBj+vuAoloLHn+9p+shXsaJG1TjAG0yNoTWn2lQ=;
-	b=c1MJK2p+WI5QymtdqKPjb94vnNDkaYcArUkgTcepDUVussfYr0gnyqpCbCD9hQ+y3Ha+/Q
-	4HdVUVRFTx9l1bFA4TzJKbljc42F0qYghbKTnEup/PZ8vSP/McBCazUSBLs48C985WMNCN
-	yVsFd65wzvkpfC8JdzaUR7EzYqugGsU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796641895;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nbt2nBj+vuAoloLHn+9p+shXsaJG1TjAG0yNoTWn2lQ=;
-	b=CfjN9TQ+YbB+PJsmzk1Ef8/HvLk8tkfrPwOfl/eg5cDNOb4MNaF5s4yM7Tbg5IB/ChHMKs
-	dFRm2eYDOqWtHDCw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796641895; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nbt2nBj+vuAoloLHn+9p+shXsaJG1TjAG0yNoTWn2lQ=;
-	b=c1MJK2p+WI5QymtdqKPjb94vnNDkaYcArUkgTcepDUVussfYr0gnyqpCbCD9hQ+y3Ha+/Q
-	4HdVUVRFTx9l1bFA4TzJKbljc42F0qYghbKTnEup/PZ8vSP/McBCazUSBLs48C985WMNCN
-	yVsFd65wzvkpfC8JdzaUR7EzYqugGsU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796641895;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nbt2nBj+vuAoloLHn+9p+shXsaJG1TjAG0yNoTWn2lQ=;
-	b=CfjN9TQ+YbB+PJsmzk1Ef8/HvLk8tkfrPwOfl/eg5cDNOb4MNaF5s4yM7Tbg5IB/ChHMKs
-	dFRm2eYDOqWtHDCw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id F124E1352B;
-	Mon,  7 Dec 2026 11:11:34 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id fEyjMmaUFmtcHgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 07 Dec 2026 11:11:34 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 82769B0374; Mon, 07 Dec 2026 12:11:34 +0100 (CET)
-Date: Mon, 7 Dec 2026 12:11:34 +0100
-From: Jan Kara <jack@suse.cz>
-To: Timofei Novikov <tictacnumt@gmail.com>
-Cc: Jan Kara <jack@suse.cz>, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH] udf: Fix endless loop in udf_readdir() on iterator error
-Message-ID: <rp6gga7zec5f6jjyepteozz5ux3jcbnchc5kdbtbhvq7eedx2g@btfuscfe6oom>
-References: <20261203142201.321453-1-tictacnumt@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZCjJULU
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f0414c1062so18775765ad.2
+        for <linux-fsdevel@vger.kernel.org>; Mon, 07 Dec 2026 03:55:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796644526; x=1797249326; darn=vger.kernel.org;
+        h=message-id:date:mime-version:content-transfer-encoding:content-type
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e5kWsMISPypO9fQjLjVU4ScBBTx7E8PyIusqL1f65XQ=;
+        b=DZCjJULUJDugU0mZCe0WSOv5o81NddlyUdk3uonWUWzrEBGQiYLmtGYXYxdwaGwYty
+         uxYD39ha0zuSyhnL/xwokV/9bmmTBTBXEGldvbTap92Z/u3htSZfpD6K0ge1VzVwVsvs
+         QEufuVHe9EPaEDF/ZkRIyjeuqWIC8un8JGQmBj8QMuYbUSjrKHbCJIf72DZoT2ZM/wP9
+         hN2Sr1tKXmUL/NGz2/malohnrnRubu0Osq2prXKL0Kq4NhPj+EPJH+Tz8287I46Ezj2b
+         zsWUPrjP7PkiUjAFKtnFvvGJKwP+DTKHYfDh08gTaKU6y8rDiAN5s4TOlFmQl/aewiXQ
+         O/Gw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796644526; x=1797249326;
+        h=message-id:date:mime-version:content-transfer-encoding:content-type
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e5kWsMISPypO9fQjLjVU4ScBBTx7E8PyIusqL1f65XQ=;
+        b=0T6qpB2VogGMzUUfObVUqroz4xwB7d0AmVujb5V2S3qfbhks+vu+WYJqNiMY32jhUB
+         l8Y1c9i5KqAJDcHAIOjNmfdzNjWviwe1ORFcEM1IFp0vWW8hAn3dGlcKFAQzJYrLnmiq
+         q8TtZ+ZYicTmivr+MCVdlU4mypMIfUGHp79jRaNNZlAHxhEjuXDrACC+lXnBK0gO3ucY
+         0guoOYAEnKZqRRWwnu2Ij9kqq5CUMftR/XGfy8/C2in48JUo+W6zg/9fEQhE5qVYQwWL
+         oeuu8w7QwTQlRi3CG1M2TkEVNgk+5tHwflNS5pxzjUm3KX2R2MxqHdo1n/nPcjDEQSs1
+         Yh4Q==
+X-Forwarded-Encrypted: i=1; AL+hErEskGsvuiB+3l9cWfKtYkikJadjuWIV9VUQfQFsF150Q8Bu4VRcik4++z+bNHiRQLBnBQzpFiwnMlo9VrM/@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/oHx802o502doltt2cKxWv36TRMP+uz3C3vn5AAIAPHnblDwY
+	BKgRLMrk4E2Gn+thkHFtWM4lFVNQDPHZigObZ0W7Vd1kcIIFkMITa4GW
+X-Gm-Gg: AZFdTZegH5FQ4pK4uZHnjy96DZYJjbL1zhZNYZsnQBmp227NIuWmj8toYytw1VFxzJl
+	ptZU0nX9knzUwdpozekCt4t9nHjDXPKHSprmsnXjxatAbwG/t0yI6Y0Z1wQH2BO4I99LH8lFJ1J
+	7wInU5s0Bsfm6PHUfKRx/K/k+AjFjl3AgFz5V+0fsL+7WtFe0mVDJJvZYz70PuVRAU7+gX+X9L0
+	T2n+/Yx+QwiDOKhXdbA/3OtK6T+EwGnxgU2O8TT4dJxNSKAct/Jq1d2Fq+lvU29aBegsc9BP+Fs
+	YGoGnU3pe3AEslT7wVPUXQyXPWFHrH9LUrnWsboSv9a2fThl2q47VbgHjJf8dWJD4A3nZDCzOQg
+	TEoRNx3HCfxbHNgD2XANuB8H9c9b3cwjQpFRzxuZlZjP+sZSZwACMztqLt4NBXmPV/FL6y0p1Yh
+	LEhZDxFQDk1dxLFFfa8ur2Chf+VFB54dJOnjEhWEyp6wZKEU+GVjYedKm59yn3q18++CxasC2GN
+	iS1osCgFt7ghN68DqSkT95Vo8ogQ2fNNi5zUXrzywu+5Dzw6v2EefPPonEko8Z2t3SPv9rxAg9Q
+	IrSLzrSOo9jzaDXh6Iy5HfevklbdVcVjVPR/7i73hDTPY63NQVDeQMBxTUrllF/t
+X-Received: by 2002:a17:903:46cd:b0:2e9:9a19:c43 with SMTP id d9443c01a7336-2f1ba16ba0fmr91828335ad.15.1796644525566;
+        Mon, 07 Dec 2026 03:55:25 -0800 (PST)
+Received: from DaejunLaptop.localdomain ([98.98.232.245])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78faa33sm48934385ad.13.2026.12.07.03.55.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 03:55:25 -0800 (PST)
+From: Daejun Park <pdaejun@gmail.com>
+To: Christoph Hellwig <hch@lst.de>
+Cc: daejun7.park@samsung.com, Chuck Lever <cel@kernel.org>,
+ Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
+ Tom Talpey <tom@talpey.com>, Carlos Maiolino <cem@kernel.org>,
+ Amir Goldstein <amir73il@gmail.com>, "Darrick J. Wong" <djwong@kernel.org>,
+ Dave Chinner <dgc@kernel.org>, Sergey Bashirov <sergeybashirov@gmail.com>,
+ Christian Brauner <brauner@kernel.org>, linux-nfs@vger.kernel.org,
+ linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] exportfs, xfs, nfsd: map a whole pNFS block layout
+ in one ->map_blocks call
+In-Reply-To: <20261201082114.GC26856@lst.de>
+References: <20261126-xfs-nfsd-map-blocks-v2-0-6d85b1388739@samsung.com>
+ <20261201082114.GC26856@lst.de>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -109,77 +106,26 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203142201.321453-1-tictacnumt@gmail.com>
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-12.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_TLS_LAST(0.00)[];
-	RCPT_COUNT_THREE(0.00)[4]
-X-Spam-Score: -12.80
+Date: Mon, 07 Dec 2026 20:55:16 +0900
+Message-ID: <179664451664.3.13114189307625651250@gmail.com>
 
-On Thu 03-12-26 17:22:01, Timofei Novikov wrote:
-> udf_fiiter_advance() advances iter.pos to the next entry before loading
-> it. If loading or verification then fails, udf_readdir() returns the
-> error but leaves ctx->pos at the last successfully processed entry,
-> because the post-loop position update only runs when ret == 0.
-> 
-> This would be harmless if the error reached userspace, but getdents64()
-> treats an already produced partial result as success: when
-> buf.prev_reclen is non-zero, it overwrites the error with the number of
-> bytes copied and stores ctx->pos as the next f_pos. Userspace therefore
-> calls getdents64() again from the same position, reads the same entries,
-> and hits the same error forever.
-> 
-> Update ctx->pos on error as well, but only if iteration has already
-> reached emit_pos. During a rescan after lseek or a directory change, an
-> error before the requested position must not move f_pos backwards.
-> 
-> Fixes: 7cd7a36ab44d ("udf: Convert udf_readdir() to new directory iteration")
-> Signed-off-by: Timofei Novikov <tictacnumt@gmail.com>
+On Tue, Dec 01, 2026 at 09:21:14AM +0100, Christoph Hellwig wrote:
+> On Thu, Nov 26, 2026 at 10:52:24AM +0900, Daejun Park via B4 Relay wrote:
+[...]
+> Can you supply a git tree with all the base patches applied?  Right now
+> I have a bit of a hard time getting everything together..
 
-Thanks for the fix but this problem should be already fixed by 08b2c5a097da
-("udf: fix udf_readdir() to not loop on corrupted entry") sitting in my
-tree.
+Sure, here it is:
 
-								Honza
+  https://github.com/Daejun7Park/linux.git xfs-nfsd-map-blocks-v2
 
-> 
-> diff --git a/fs/udf/dir.c b/fs/udf/dir.c
-> index 425e3c162935..2cbdc0f03953 100644
-> --- a/fs/udf/dir.c
-> +++ b/fs/udf/dir.c
-> @@ -115,7 +115,7 @@ static int udf_readdir(struct file *file, struct dir_context *ctx)
->  			goto out_iter;
->  	}
->  
-> -	if (!ret) {
-> +	if (!ret || iter.pos >= emit_pos) {
->  		ctx->pos = (iter.pos >> 2) + 1;
->  		pos_valid = true;
->  	}
-> -- 
-> 2.43.0
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+The tip is db9554c06019. It is nfsd-testing at 6f174a0eca19 with four
+patches on top: the two fixes posted separately (nfsd max file size,
+xfs delalloc past EOF) and v2 1/2 and 2/2. The other two fixes are
+already in that nfsd-testing.
+
+The xfs fix in this tree is the posted v1, without the changes you asked
+for. I will answer your comments on 1/2 and 2/2 separately.
+
+Best regards,
+Daejun
