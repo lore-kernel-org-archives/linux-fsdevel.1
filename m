@@ -1,54 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667686;
-	b=ONunqrKKWp1rbCHduFO/NJOKC7oXWyY4oyWbYMAkGERI4j914asXvDdCcyyBL8W8NCf+
-	 Pl3UuPtGtX7KcvHSgnhqDIAOaIGWLJqsKyLP02HMo6024mZvosJAfcMZY/RBNoMVeE4h7
-	 0jTX7Nke71fALJgEavczJJt5n7JQ3cbMymUFwcdvrmkz+34el5jITiH1t4XSDfuSqmwaZ
-	 b8hac10fZnHnHNV9Nc2E3LTF3VnQWGWPngbYCkk53GCjsoiHcQFepOj2i3yS+3tt2QxVI
-	 NYyAx+K4eCdXTMkhKP/tGOLVlKtRIbXGjfHNKlrZozUpHPYIUEZ2tueoapy1nudOWNQ==
+	t=1796669809;
+	b=FoPuOBW7j0SoYXyYId8gmuRejPIoh9Ogf7OGNdhObYhqdMGAPjPw1Q/Tb1amWz5GMb6z
+	 ul3uyukB6t71RqNXfkp/o/pq/9LsMe2QYlTJg4tZjA5L3vO1/h8YE/VyhOg5iz7IHxtac
+	 kWQrMQyvdavKABFAZupy/+W4dh0eI3oFZxvcrFjNpQbCUEWtunfFPpBn8Kv3wJm9kM4Xv
+	 cG53Eq0+XAz+onAF07Tewaj2PChgSpRirz1xD+gHyGAV9Fg3aB1XLHZjr7d5Te6QtpPvg
+	 ND9+raRVUD2tfXkYnErVvwgNKG5wwMTHwhzjwXkFguosmI7/80wkwbdfPXzUsj5MBrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667686;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=SIDkq7Vik3kIbTZrPtRxSot957lDRrKrs9dgVRAerz0=;
-	b=IswHt2TtO9KlkCM2Ez/4ZSC1w4fEvvdBRI5TiLDcwx6SDPXggtQZoMnwcHIk+Y9LKPSw
-	 a/TApZK8QK1qQufFVk8gSeKEtVSnt8pO117Yh1JdcHDAV+iC4YDpOpDjhyG7MiOZzks66
-	 31UAY8zGvHaRrNSUGZGDhIUzeCkL2fAru9ZQAKyn6g9bbC1rEGS1vJXPAb4UjHOcqhMU6
-	 XPAVLav8KF9zySRQAXkCsB86+f5cDfgIjq0eF52T5nNLrOhyOu617u/xn+c4r4uAWVRDM
-	 kJZdaCQ6X78rR1+tt+TEKG2g6GYNUR3oVG0hmKVwoypMDJ8BI6LWDILYDHrp4f7Ap4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669809;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=+xQ2hnTOS20jjz7LsFC0Qo5u5eetkmLyrI2FpiBQCno=;
+	b=F4/KKCKUkB0pdkoDRRQcXgkWjdAWHO1bJHiVDclQSNi/X1xxsXF81YZantDKLIcDHn0S
+	 azjnv2cP6a/hmn66Iq2vEhVBoYQQhyelBWxT9Oxui/StLENEYRox8r0eKEoMJJ1dODM7v
+	 ejzefqKqvPapHTNmYoyHViLFu1JMaVPv45QuCjSO3WZVhlKDMcW3l7TfELxMG/3uFsqTW
+	 +FKEINhr8Zg3a7NasQLZn62c597Z98vNpy3sQDMB8JdwQ2+o/kO9uAfkBar7xwBpQDOfE
+	 4PNSz3Z2QjMs1jhwypocDkV7Olm1rGnDPh+UxvPQHQPmXtHU5UHi2HcWx+l9ELhE4NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TfAz3gnR;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSGHUAqT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F052606A32D;
-	Mon,  7 Dec 2026 18:21:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F052606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23D71606A33E;
+	Mon,  7 Dec 2026 18:56:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TfAz3gnR
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=SIDkq7Vik3kIbTZrPtRxSot957lDRrKrs9dgVRAerz0=; b=TfAz3gnRs1cbQKlH6C063C6PbT
-	uS8InOMd8qVPa5si5+xT2hn9RFbyjm02Pa5jpFcLDs3lqNLxwFPknRqpE3Vctv47BX9p3RtDD/c8E
-	tkSYg7t5xCRdXcuX58zJTsL/bhhBkZWPljpEW0TPjhJkZfgFSTdFkl7su9zb4SkJ55VTBRwSUtM0E
-	wpujhU+1RMzNfzusFVLZjSe2GGfiK6wNFrSsS6YCPGpHjCnvYl7eflXQUDBuvX6jBiBfw9lG+RKQX
-	V+HlTBtn7R3yic5unRXmIOtu05YUK6XPjTjyp0Edjg8W7VQ9XH7IBTmGoGjl+Bfa0/IId3aODF0zT
-	zDHXaghg==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xadKm-00000006sAi-1Rkk;
-	Mon, 07 Dec 2026 18:21:09 +0000
-Message-ID: <a20d85d3-5e8f-450e-9418-8c6d8d13c486@infradead.org>
-Date: Mon, 7 Dec 2026 10:21:06 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSGHUAqT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B62CE1F00A04;
+	Mon,  7 Dec 2026 18:56:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796669808;
+	bh=+xQ2hnTOS20jjz7LsFC0Qo5u5eetkmLyrI2FpiBQCno=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QSGHUAqTX9pbu/sS+3OD+b4MgvOhorMaiXJ+wk0XlvI2/nzPBvyCYMYtdeYL3l9Nw
+	 x5+sZ8AACuElnwWS6JnqxjgdpyhiLuXpeBqtE3keWXeQl7aS5f1unyantjvwsFRt9q
+	 OXCWq9HK/Yl5t1JvNPn8J71abam6d9w8XpaUTfW9LaGFUqa6I23oELGuGRcz+niIPj
+	 My0OvlyWdOXEJC5cqL1fY2N8I7P+35fuy8mVeL25QRI0+YreH+uOzT85opDGWAgDPP
+	 8xtSTkXYxE2f4gs1lt2dadpHRyh3dUFuro/LR15HKSSoFnlU5X0DkKzxKY76+wZMDL
+	 v3Ak1NJl80Tmg==
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfauth.ams.internal (Postfix) with ESMTP id AB7A7198004A;
+	Mon,  7 Dec 2026 13:56:29 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Mon, 07 Dec 2026 13:56:42 -0500
+X-ME-Sender: <xms:XQEXa6eYbcpVGTKSkxazbYLBJRzHZyQM1IIJQGGESf04hrUw3rknBA>
+    <xme:XQEXa8YGKUlZSYLPTjcf7pUdsCBE5prYoPJ5_RxZL9QjtMuDd0YXWmybW6YKGyH2V
+    ixt__FoBTwZvoJEa6rxHlKTJ4vMKVK9MB6iX47wkY5-joVCoRWURm-P>
+X-ME-Received: <xmr:XQEXa37ILo5gEkplesH6Vxqqej1Pnh6vWgjuau3hWysjVCA9_oWP6xsam8w>
+X-ME-Proxy-Cause: dmFkZTEmXPji9bUAbvtBgS/f39vYbXiViBbmYpunq79/ISoUOHzsvyK0++rMSMs0edI/sY
+    3SDGdBFEyNIUUfJkZjl9Ie0X1mYud2ljeaqSQkg2g+YZUeU78g6hGRP3YHRK+h+OdFTBZh
+    tOgDjrqd3BTsIsG0nRQAPAY2YXw+2gu7Vi9dgmg6HDUV/s2xuJM4UawGAZ+NCbiQ5CNWCA
+    7HRFD9PSQKWYgGS7xT7wJfAZNXd5YZBn4POMbnxpSNQwjp585LcwCO+9qwbS0W8ySmfAss
+    WELrVXJ+3HEdXzyMwGU4s7PT/bI1P8B3Ml9iveIYd9P6W1TH0j3xupxWpxxVdWBKcMjiAX
+    G5b60hPeKzX3IjVyahN+ADkgIx08DfXkmesWJGtvMGeV5M81Sum2vHmfbqZlUn9XstCfq+
+    Y9Bfj631BF8WFU8ba+Wyx1W6otrVcJmA7Hm3fp0hUHtw70VDKiNEwDnFmkCQSQrwSv/mYL
+    dBXxCTAr0e2ydlVIziDyWYRnZMc1BA8iiwrYBcgnOpUoGSDWT5Gc9v1G2TS0hlTAcFKhFG
+    sHl6XsPw9iG9tACAXyyOtb0A0yoevUhtBDmLkyYmKKTPGtXMy20VjrMLG73Iuj5C50ugS3
+    /fCFKU5ZqWoL4/gP9bhVvKkqmokm2k1WOK/l7KwvVMgJ2drOoM3KFxTfTsGw
+X-ME-Proxy: <xmx:XQEXa7-fquVnrthUAs495edeJGOkxIynIy5NEVUd038FHTfm8UM5Pg>
+    <xmx:XQEXaz0cLn9xi3Ck4Dlq_JZ3PBS8mecU2FaUAX_ZuweGu6gnbc_bDQ>
+    <xmx:XQEXa7RpKB4z0JWlWpe92H-6mjQNr6YWZI-4bwMrr18aDuV2S5gqAQ>
+    <xmx:XQEXa-cNu0vymSPRqGQ4jrEo16URJhFNRa7GfSxh-HnZVtmw3ib96g>
+    <xmx:XQEXa22wx6uAoJrem56k0cukUDeR6AAPSdWOI4LzLouFn3jQg8KN4FgM>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 13:56:25 -0500 (EST)
+Date: Mon, 7 Dec 2026 10:56:24 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
+	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH v2 01/31] mm/shmem: count only the swapped pages in the
+ requested range
+Message-ID: <axcBFKnzC3CBc6cZ@shutemov.name>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-1-9aad65727632@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -58,61 +120,36 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 03/20] fs: Introduce the Integrity Digest Cache
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>, corbet@lwn.net,
- skhan@linuxfoundation.org, viro@zeniv.linux.org.uk, brauner@kernel.org,
- jack@suse.cz, mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
- samitolvanen@google.com, atomlin@atomlin.com, akpm@linux-foundation.org,
- wufan@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
- stephen.smalley.work@gmail.com, omosnacek@gmail.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com
-Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-api@vger.kernel.org,
- linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org,
- selinux@vger.kernel.org, linux-kselftest@vger.kernel.org,
- bpf@vger.kernel.org, zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
- eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
- pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de, mjg59@srcf.ucam.org,
- pmatilai@redhat.com, jannh@google.com, dhowells@redhat.com,
- jikos@kernel.org, mkoutny@suse.com, petr.vorel@gmail.com,
- lennart@poettering.net, kgold@linux.ibm.com, linux@weissschuh.net,
- Roberto Sassu <roberto.sassu@huawei.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-fixes_core_3-v2-1-9aad65727632@kernel.org>
 
+On Fri, Dec 04, 2026 at 01:49:52PM +0100, David Hildenbrand (Arm) wrote:
+> shmem_partial_swap_usage() counts whole swap entries even when only part
+> of an entry falls within the requested range. Further, when a walk
+> starts inside a large entry, xas_pause() can resume beyond its end and
+> skip subsequent entries.
+> 
+> Consequently, we can overcount "Swap" in /proc/<pid>/smaps and
+> smaps_rollup, especially for private writable mappings where the
+> function can be called once per empty PTE, but we can also undercount
+> it.
+> 
+> Let's fix it by clamping each entry to the remaining range and advancing
+> "start" to avoid counting pages twice, and by using xas_set() to resume
+> at the first uncounted index after cond_resched_rcu().
+> 
+> This has low urgency, as it only affects the "Swap" statistics in
+> /proc/<pid>/smaps and smaps_rollup. No need to CC stable.
+> 
+> Fixes: 50f381eccefd ("mm: shmem: extend shmem_partial_swap_usage() to support large folio swap")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Reviewed-by: Zi Yan <ziy@nvidia.com>
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-
-On 12/7/26 6:53 AM, Roberto Sassu wrote:
-> diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
-> new file mode 100644
-> index 000000000000..6748cab485d6
-> --- /dev/null
-> +++ b/fs/digest_cache/Kconfig
-> @@ -0,0 +1,13 @@
-> +# SPDX-License-Identifier: GPL-2.0 OR MIT
-> +config INTEGRITY_DIGEST_CACHE
-> +	bool "Integrity Digest Cache"
-> +	select FSNOTIFY
-> +	help
-> +	  This option enables a new component able to maintain a per inode cache
-
-Might as well remove "new"      ^^^
-or do you plan to submit a patch to remove it after 6 months?
-
-> +	  of reference digests extracted from digest list files. It allows its
-> +	  users to query a digest for a given inode and to make a decision upon
-> +	  the query result.
-> +
-> +	  Digests can be extracted from supported data formats (e.g. a
-> +	  TLV-based format). Support for more formats can be added through
-> +	  third-party kernel modules.
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
 -- 
-~Randy
-
+  Kiryl Shutsemau / Kirill A. Shutemov
