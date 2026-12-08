@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741646;
-	b=Oz5uQwePPSfrERbTknLyiru/bBLOTqX8SJj7LsWzMZCKbOAxkoIhYQmTw7lViUftC6og
-	 1xzebdqP72zRKUajU1Q+8iY9MYPcXG/kp6+lOI2ehPW0tNj6bbB6ulAUs9PGEyaxwkDuc
-	 Fn7CYBU11if9Z9gHxmj0dPX9ZchM1v7hgE6JJp58HEl9Y4eU1cHdhwyobhqX6BBpLsU0p
-	 FFU8V/L+EjleZMfxGjxZvjpRwimZF8W5wVVaxjGQ4gqSQ7fk8RcbuIrkirAsjKMQoBISb
-	 Xzog3UFO0bKpVHJanvM6qLrwBMtgu2FWkori5XrtMBc2ucjcWYOjTqF0xtRZISnznbw==
+	t=1796741661;
+	b=ZjFW9RrdWFTfoN903IKN6u1/tkcVI4plzH7w7ZFWRLbD+U28Ysx3Lcaq4soeOTcHj0b3
+	 8LjmldQe9zVTl5g8tLuqxrIWbw3C4Z3DfDuUDn91aTx/2UbOGT3mtR+cNwXruAFyUZfrt
+	 5UTeuAfW54sMDjq3tx7r73i91gbELip4N0ASzEq1yimC+hhpVFn5ZUEV2fFt3lRJ4704B
+	 jiJaOLRog6OLRShe+JbyACDLiRCzI5jzUl+sSWKr+cer4HHKLld0060MNo9Fpdowk5qVI
+	 ugA4VfBHHmb+248nvHQyNWZ4vmzfDly5oakgA7RYvXVurFkFHdHZfVztfPvka0+tjLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741661;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=MYpmnMLgf9hzFBXLZPmoM5eVJFj8eM2HlRVsYpHNYcw=;
-	b=j/dM0WKPZeGjPJM1uvXhmptyEsL2a1vkk8VPqLxOywotfX3crfvnWFRZ2FCpm6xeVU7f
-	 kLJdvD7ST2YO7zLCSXipYhulA354n1v9R6rWTJpXFfQpYe1sIDwkOZC8v3Co+a/rm2tfI
-	 QJY7TX1H6mmL622CFlUfZYeLx9uw1i8IZavJwRPeS9ChxE3KdbOLPBCqnYdQv2PNAT7jx
-	 Qc9U4BTq6an7biqStAFA530rQK9EScx4x35GxQriLQd45QfWRleUSX6l69pAyRca6tclc
-	 hKjSPHjOyDO263GEt/TBTAvgshn8Yiu+D0HY9bo24lcMHjIisirM9XfkuMJnkbGv88Q==
+	bh=bVckLk8KPYXrZEr1ymhl+RmocRexTmEfcOv/asxFmLY=;
+	b=r2ewH24mv8pvcJ9iPafn8Hc9K61hVZ7DDJ8hMxyKf7jLVcd5Aj+D9Q+dwhkevPF9AtMW
+	 IVUI4ZavEWWJUqpauqStxgg6Bs+6HWzk/k7El8q2svAVJkQFlgr3LB5q3gKvi7HSymnYs
+	 dttYYPWl0YYS6MKh12f9FoDLvg2ollqCH8QxedlPPCpsUC2aGFybGvjnaNF931aaiZgqQ
+	 AlQaD1DD/zy8x3efkaA1lZQMGYPAPWqa1CxEJEnrXQwOhsnjv1bkcGdDQQ4z2HqkZrvu6
+	 sASWoBzlIPBvMuIE4a+fsfu+tjITNcIZaH5jKKk8C+qsXwF7zRHSmSNvI963gyjLc/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0DZ+geb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eA4m+UsD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAAD5606A680;
-	Tue,  8 Dec 2026 14:54:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10EA0606A31D;
+	Tue,  8 Dec 2026 14:54:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0DZ+geb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D5B71F0092B;
-	Tue,  8 Dec 2026 14:53:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eA4m+UsD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8A871F00A04;
+	Tue,  8 Dec 2026 14:54:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741646;
-	bh=MYpmnMLgf9hzFBXLZPmoM5eVJFj8eM2HlRVsYpHNYcw=;
+	s=k20260515; t=1796741660;
+	bh=bVckLk8KPYXrZEr1ymhl+RmocRexTmEfcOv/asxFmLY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=o0DZ+gebPceZIYOCqMviPD2dh8KmTSK2WzEPOXFmJ9dw1PMw0zrJGxcQFvZCjr2BT
-	 NFpzmirUy7O67+rh8CEQ9uD9C0zMvE9MJjI0AAxkoH+5wSg9uAX3oOs7sQD6A81j5B
-	 biT3erI1TO0BPU1AWRsGswQr3XnsjqCuqYsrkwBw3EA00682WMQbHJ6aBis8x6NyeW
-	 K5Kr9RmU7ZqPjm7NWjhlJ5Mi4klKfs0Fq/KnMMLe3jwJtmMvH4uNhyKHTL8O3mGKpS
-	 yet4I+VlhN4bZWS7MI1eRlET+YocOaKf09QgdjrpxNoTw7ddtpVLp+rFkNQR2d3RT7
-	 BOOL1GbL85/sg==
+	b=eA4m+UsD12RORtAvElNXSWsNJoHe3HrQ/PWCBktUn+wS90+wp70isCwDp0V/ESCai
+	 La82tfLD23qKrnlbEdrF4igS2SPhUREpLNncMaa7UZk4IIqERf8tWymWI5rtkeL1A7
+	 n8zvPytPk+7jefEcUV8tpVz4RpqUUfE8frUw2/CreSvAea8tDgSh+m+Uo8dhEamfo7
+	 d7HpUui1gtNCRB4RPvXsX8IYqb/qo2gKNpAAxGfo85gZeGTrt1c0GOOXYPYtgNme76
+	 7IfQUaZ45MEHZZDAtKy1vVIqoW0WlAOccZKx7Wyo7d6PDpqtz2eixkrmnqRG/zyLp/
+	 tUbpmP6g1eamg==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 08 Dec 2026 15:50:07 +0100
-Subject: [PATCH v3 15/33] hugetlbfs: fix deadlock between hole punching and
- memory failure
+Date: Tue, 08 Dec 2026 15:50:08 +0100
+Subject: [PATCH v3 16/33] hugetlbfs: don't overflow the pseudo VMA address
+ in fallocate()
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-hugetlb_fixes_2-v3-15-c58829b0625c@kernel.org>
+Message-Id: <20261208-hugetlb_fixes_2-v3-16-c58829b0625c@kernel.org>
 References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -96,146 +96,82 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
  Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- stable@vger.kernel.org, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
+ Sashiko <sashiko-bot@kernel.org>, 
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
  "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5223; i=david@kernel.org;
- h=from:subject:message-id; bh=QGJ/m50PA4CvI7H9S5sHmNUbvZzurq52VxKtbpztqnA=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCUmBh+ZdGyiDW/PErXvVyYwlYeI/p62uvA0R3K4z
- T6dpbH6HaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEykMJjhv8ffuE+xE2XfKMXV
- PJ7KZ73L+BrLT5XAW3kCNtl1R7hzLjD84Y3dPsNphqKifFb4tl7R/9Kq1zpWS69VMOjREMtMXbu
- SFQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2581; i=david@kernel.org;
+ h=from:subject:message-id; bh=kIqiSvfXSMlJAjBZbMXdivfhyuuc+Zfv+cK8/JDsa7M=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCVeK+9jdO0XseYIFl396imft6vlVl6b/JQ69sn7V
+ p1qnrCso5SFQYyDQVZMkSUo+L7By5fraqvd+Jhh5rAygQxh4OIUgImscWJkWOZmO+fz3HzTst8C
+ XvXFe1tez3vPzWq7LYufodDB6qjxWob/Due+nP6k8izk0A2RCsbv0xcwuS2QDcnMnvR635fPzy/
+ 0swAA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-From: Chris Mason <mason@kernel.org>
+hugetlbfs_fallocate() allocates folios through a pseudo VMA that starts
+at address 0 and file offset 0. It passes the file offset of the folio
+as the address. The reservation code then derives the reserve map index
+of the folio from that address. Confusing.
 
-Punching a hole that isn't aligned to the huge page size can deadlock
-against memory_failure() on a mapped folio at the edge of the hole.
+However, on 32-bit, that address overflows for file offsets at or above
+4 GiB, while we still add the folio to the page cache at the real index.
 
-hugetlbfs_punch_hole() locks and zeroes the partial folios with
-i_mmap_rwsem held for write, following the hugetlbfs locking order
-documented in mm/rmap.c: i_mmap_rwsem before the folio lock.
+Consequently, fallocate() of a single hugetlb folio at offset 4 GiB
+consumes or restores the reservation at index 0, messing up the reservation
+accounting on truncation and eviction.
 
-However, try_memory_failure_hugetlb() locks the folio first, and then
-collects the processes to kill under i_mmap_rwsem:
+Let's fix it by setting the file offset of the folio in the pseudo VMA
+instead, and passing address 0.
 
-    hugetlbfs_punch_hole()              try_memory_failure_hugetlb()
-    ======================              ============================
-    i_mmap_lock_write()
-                                        folio_lock()
-    hugetlbfs_zero_partial_page()       hwpoison_user_mappings()
-      filemap_lock_hugetlb_folio()        collect_procs_file()
-        waits for the folio lock            i_mmap_lock_read()
-                                              waits for the writer
+This has low urgency, as it only affects 32-bit kernels with hugetlb.
+No need to CC stable.
 
-In fact, the documentation is outdated: hugetlbfs_punch_hole() is the
-*only* one that still takes i_mmap_rwsem before the folio lock. All
-other scenarios always take the folio lock before the i_mmap_rwsem.
-
-Only memory failure can deadlock with the hole punch:
-
-* truncation and hole punching of full folios are serialized against it
-  through the inode lock
-* unmap_ref_private() holds the lock of an anon folio, not of a page
-  cache folio that the hole punch zeroes
-* migration only tries to take the i_mmap_rwsem.
-
-There is no need to zero the partial folios under i_mmap_rwsem. The lock
-only protects the VMA tree and PMD table sharing, nothing about zeroing;
-the inode lock and the folio lock are sufficient.
-
-Let's fix it by only holding i_mmap_rwsem while unmapping the full
-folios of the hole.
-
-Update the documented locking order in mm/rmap.c and the function
-comment above hugetlb_folio_mapping_lock_write().
-hugetlb_folio_mapping_lock_write() could now take the lock
-unconditionally, but we leave that for a separate change.
-
-The order of the folio lock and i_mmap_rwsem now matches the one for
-other folios, which is nice.
-
-This has low urgency, as the race shouldn't really happen all that often
-in practice (never seen).
-
-Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate hole punch")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: adjust comment and description ]
+Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- fs/hugetlbfs/inode.c | 6 ++----
- mm/hugetlb.c         | 3 +--
- mm/rmap.c            | 4 ++--
- 3 files changed, 5 insertions(+), 8 deletions(-)
+ fs/hugetlbfs/inode.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
 diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index dd0cc0384a181..4290e88f23c5b 100644
+index 4290e88f23c5b..81c5a3efdc4dc 100644
 --- a/fs/hugetlbfs/inode.c
 +++ b/fs/hugetlbfs/inode.c
-@@ -689,8 +689,6 @@ static long hugetlbfs_punch_hole(struct inode *inode, loff_t offset, loff_t len)
- 		return -EPERM;
- 	}
+@@ -727,7 +727,6 @@ static long hugetlbfs_fallocate(struct file *file, int mode, loff_t offset,
+ 	struct hstate *h = hstate_inode(inode);
+ 	struct vm_area_struct pseudo_vma;
+ 	struct mm_struct *mm = current->mm;
+-	loff_t hpage_size = huge_page_size(h);
+ 	unsigned long hpage_shift = huge_page_shift(h);
+ 	pgoff_t start, index, end;
+ 	int error;
+@@ -774,10 +773,11 @@ static long hugetlbfs_fallocate(struct file *file, int mode, loff_t offset,
+ 	for (index = start; index < end; index++) {
+ 		/*
+ 		 * This is supposed to be the vaddr where the page is being
+-		 * faulted in, but we have no vaddr here.
++		 * faulted in, but we have no vaddr here. Let the pseudo VMA
++		 * map the folio at address 0 to avoid overflows.
+ 		 */
++		const unsigned long addr = 0;
+ 		struct folio *folio;
+-		unsigned long addr;
  
--	i_mmap_lock_write(mapping);
--
- 	/* If range starts before first full page, zero partial page. */
- 	if (offset < hole_start)
- 		hugetlbfs_zero_partial_page(h, mapping,
-@@ -698,10 +696,12 @@ static long hugetlbfs_punch_hole(struct inode *inode, loff_t offset, loff_t len)
+ 		cond_resched();
  
- 	/* Unmap users of full pages in the hole. */
- 	if (hole_end > hole_start) {
-+		i_mmap_lock_write(mapping);
- 		if (mapping_mapped(mapping))
- 			hugetlb_vmdelete_list(mapping,
- 					      hole_start >> PAGE_SHIFT,
- 					      hole_end >> PAGE_SHIFT, 0);
-+		i_mmap_unlock_write(mapping);
- 	}
+@@ -790,8 +790,7 @@ static long hugetlbfs_fallocate(struct file *file, int mode, loff_t offset,
+ 			break;
+ 		}
  
- 	/* If range extends beyond last full page, zero partial page. */
-@@ -709,8 +709,6 @@ static long hugetlbfs_punch_hole(struct inode *inode, loff_t offset, loff_t len)
- 		hugetlbfs_zero_partial_page(h, mapping,
- 				hole_end, offset + len);
+-		/* addr is the offset within the file (zero based) */
+-		addr = index * hpage_size;
++		pseudo_vma.vm_pgoff = index << huge_page_order(h);
  
--	i_mmap_unlock_write(mapping);
--
- 	/* Remove full pages from the file. */
- 	if (hole_end > hole_start)
- 		remove_inode_hugepages(inode, hole_start, hole_end);
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index c3478c4d3eccd..c0421ae622d55 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -1883,8 +1883,7 @@ void init_new_hugetlb_folio(struct folio *folio)
-  * Find and lock address space (mapping) in write mode.
-  *
-  * Upon entry, the folio is locked which means that folio_mapping() is
-- * stable.  Due to locking order, we can only trylock_write.  If we can
-- * not get the lock, simply return NULL to caller.
-+ * stable. If we cannot get the lock immediately, we simply return NULL.
-  */
- struct address_space *hugetlb_folio_mapping_lock_write(struct folio *folio)
- {
-diff --git a/mm/rmap.c b/mm/rmap.c
-index fe354fa6cc43a..f35b671d26514 100644
---- a/mm/rmap.c
-+++ b/mm/rmap.c
-@@ -49,8 +49,8 @@
-  *   hugetlb_fault_mutex (hugetlbfs specific page fault mutex)
-  *     vma_lock (hugetlb specific lock for pmd_sharing)
-  *       mapping->invalidate_lock (when allocating page cache folios)
-- *         mapping->i_mmap_rwsem (also used for hugetlb pmd sharing)
-- *           folio_lock
-+ *         folio_lock
-+ *           mapping->i_mmap_rwsem (also used for hugetlb pmd sharing)
-  */
- 
- #include <linux/mm.h>
+ 		/* mutex taken here, fault path and hole punch */
+ 		hash = hugetlb_fault_mutex_hash(mapping, index);
 
 -- 
 2.56.1
