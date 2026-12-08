@@ -1,117 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796749247;
-	b=DxB3oytGGSNAiV6/bgpyAQEM1TiafyNEuvlxjMnz0njJMQGYKlrJsbw5t94p9r5savgJ
-	 UvpJksAqHgHpqGY9dT9Vmp2kkholEntiAHYepG0zj8rxjhoC/1r3v0ZE4Ukn7Xp0dQaRn
-	 nclyiY9jyZ4ssf3bqK2S2DUa/02M7p4MonHckHL9leFgCJpy5U8vZz8BT7+kCQnfuD0pu
-	 bemSIc8apiL2zI4wUJ24p5cF5MFsK9h/cb1pcpom4/j9bYlz5gu0jShQ1uzGw9hQSY/rj
-	 0MnCYpayrkwPhOKfUor3WP1781CO9OEm2xPtzvTl566zRLpCtwofYpUS3owlLxHMBDQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749247;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Tg0btpxEbAAriNMTFauAZAwrVX7jxSsvYeSZFRWbTcg=;
-	b=viYuBgVt+VUnwUNiOKaYf2lvTrQBO16KX0yiIz6WzE3aovU2M6+n07CLtJOmO/hGwORd
-	 27JOmb87N8WZ7h7LxzcMZGtlIKgqVTxZJD0CWI8Ga+9UviWnWuCi+my6ldvn8WciTxBYL
-	 lRd+iYLWVjIUIZW15jYP3oXyIkit+/940PA8wY3czF/gfhHWNqoKLrAyyiPKQ+DvgjJNw
-	 3aMicJ/x9KQTHP452JfamxNnoFitQE059zMIF+VNLgLi+HefjiZ82NYiFmUqeI175CLCx
-	 48C2ofiAlgyCzMfM4/5iAeE8boHHZl05nS3RrYsVnc+iMN0P8Qqf7LdBOr57GMBBFPg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=D0oVVRIQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.43
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011043.outbound.protection.outlook.com [40.93.194.43])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796749707;
+	b=hWWz1n0aavhwxCze/wH4ISDNVrBXGSQr4PS2EuToQ7V0N1j0NU05LaXszgVS6Q9Bxg7r
+	 KkaaDvyTEcvejLpqiJGxrk8LNZTQBLPtUvlWNEVLc58EtSRW1WDAiZJoHikVrqD2Ah0GP
+	 ulKATaJfodBVRW9XpdwMkn0DsMLGH5fA9UUOJsEsYhIC4cpeDyAYXLBdrF29ZDONcYe1R
+	 z674SeZCEegDQEnTaUunu8Rclo0iLDnljLK5bKqyDw01ArWKYAQ41sAk5hCRQ1pDsTHhM
+	 eyW+iGD7Ug10Ng5PFmigmxhCMZQbOzvqSxyTfjR66hzl5o2JxUOH23q5OLkdc1yc+KQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749707;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=W9oFXkvjhx8wXJzMVeORkEw0wCiMM/opxacz5TDCyNc=;
+	b=K3et9BPresnbdM/amjGBhSsx9MLrGD/aXeDeYkLLqInNrx5pK8iM5w+JAsAuGFXa6RL4
+	 D4RUCAtU+H2seM1iYhEX6nAkxZol6v96v6r34Tsh6dq9ng5kLep8IILrKYUZv7nADqoun
+	 sEFUEjF+dQbm9Qiw1UNemVi4pquInXUJMYN2TmBgjVHn6HviIoeWDEiNw4psVZ0ADo39X
+	 eSD8bWamhmvzn7qCC44PizMBtAGrk8DTKshV5TrViULvOgEHK7nFm67UIfBS+KMZvpsAH
+	 sEGUoiO+QpB/KSWv63CJ4RIrAPZ0EgZtoKTUAIr52V9SqxZkEWzmKexXZKQvlXZri9A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=bur.io;
+	spf=pass smtp.mailfrom=bur.io;
+	dkim=pass header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm2 header.b=YEXOI8Jf;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=c6MRBOA3;
+	arc=none smtp.remote-ip=202.12.124.144
+Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4829F606A31D;
-	Tue,  8 Dec 2026 17:00:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4829F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D944F606A32F
+	for <linux-fsdevel@vger.kernel.org>; Tue,  8 Dec 2026 17:08:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D944F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=bur.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bur.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=D0oVVRIQ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ojBZHLRvBmqE6WLifcn2UEQd57aVBqf84o+oGnMNTCuIthW3XQKhwrY/o1CxOJUmjR3QvIOZYHgfR4UCywiZOud8pCrz6ivDEIcwhyjZiix9XOEcmrvcbhHrGch31QOZul2bFViYq8V9AMkXVC2w9Dvj3QLaS/dCWFcStmH9JiLqHouR5NlAPjjqUy02NrgUG/WS72X2i1ojlTog6Z76OHnOY2YJ4Ngm3l7ElE5HLHq/KrsuCP2xn4ta6BJ6yHeolRArEGljPzDTBv/yfAHl+4M+UyV5cRtwOHBtT+rUpxJGnIW5e6GoN3Nvzvkfeq8nGWqysxXXk/i8Odr/XiaKbw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Tg0btpxEbAAriNMTFauAZAwrVX7jxSsvYeSZFRWbTcg=;
- b=mRo79befZgxl2NIu3J1byj1HPxUMdm82FVnXw1B2fTXSr/sJc5DPgiU6QMZhZnvSMmpMDyoQNXjSI8UZo36IddjvE3gLW+RiIcby8CYcdmSofIvLJWeGRFo1/VlvwoZSSJciJxtdnQGX9viB6VCJuKbNUh5VVaZu2xVcSrCMzXIeVNbCUL17OQa1XOWAv4eVfM5sj4ulxImDuU2Dw70s+lrXKz2TZ7ETqHWfltkd961r9898c8b2A+Io6fabnLwU5K4qB9tXOe43frsd4OlruJLDL3XCEdWvb3ytHOI+hQ6VHOrK1L4otT3ShWTiMEN/qhfBun4E+08/DDITEJlrQQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Tg0btpxEbAAriNMTFauAZAwrVX7jxSsvYeSZFRWbTcg=;
- b=D0oVVRIQgmzgrtqehrsqreeM5xgDcZ7T/KHYYTu8tti1+Ojrv2iXUwJPGFa4U/jCSKn6pTe9XkhMKg1/GW5AwKridyzcw4BJWj2cm+tBeNjfYP/p2he2I7LBMP9HPhTvkc5HR9gHyf6QpLvFIWE35Mo2WW5K2zXjGqv7LiCbY6PvG/7F7N5LHNWs/GO1sEP2UhH4Joza2PmjfQ8U9xAaFZHlxacfkx3Zi3wjvgff7vXg4NDMnjAln8xKX8gm27q+ilIQtaeICP8tNzNVesFq4T2bEiJSwjZJ8jEzdIeWKeqg9V4ZtbKTmWw4vmb87ZJQe7Hm6lB8Ea1EYmh3YKNKwA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
- by DS6PR12MB460083.namprd12.prod.outlook.com (2603:10b6:8:4d3::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 17:00:41 +0000
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 17:00:41 +0000
-Date: Tue, 8 Dec 2026 18:00:31 +0100
-From: Andrea Righi <arighi@nvidia.com>
-To: Christoph Hellwig <hch@infradead.org>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>,
-	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>,
-	Changwoo Min <changwoo@igalia.com>, Josh Don <joshdon@google.com>,
-	Vineeth Pillai <vineethrp@google.com>,
-	Peilin Ye <yepeilin@google.com>, Zhi Wang <zhiw@nvidia.com>,
-	Lee Trager <ltrager@nvidia.com>, Balbir Singh <balbirs@nvidia.com>,
-	Shameer Kolothum <skolothumtho@nvidia.com>,
-	Himadri Chhaya-Shailesh <himadrics@protonmail.com>,
-	NchangRoy <royfru44@gmail.com>, bpf@vger.kernel.org,
-	sched-ext@lists.linux.dev, nvdimm@lists.linux.dev,
-	linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/6] dax: Declare inode_dax() in linux/dax.h
-Message-ID: <axg3r9ciU6GGj-F9@gpd4>
-References: <20261205100518.687948-1-arighi@nvidia.com>
- <20261205100518.687948-2-arighi@nvidia.com>
- <axfGwRV48W3VwOer@infradead.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axfGwRV48W3VwOer@infradead.org>
-X-ClientProxiedBy: MI1P293CA0015.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:290:2::14) To BL1PR12MB5174.namprd12.prod.outlook.com
- (2603:10b6:208:31c::19)
+	dkim=pass (2048-bit key, unprotected) header.d=bur.io header.i=@bur.io header.a=rsa-sha256 header.s=fm2 header.b=YEXOI8Jf;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=c6MRBOA3
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.stl.internal (Postfix) with ESMTP id 470E51D002A1
+	for <linux-fsdevel@vger.kernel.org>; Tue,  8 Dec 2026 12:08:25 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Tue, 08 Dec 2026 12:08:25 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bur.io; h=cc:cc
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm2; t=1796749704; x=1796836104; bh=W9oFXkvjhx
+	8wXJzMVeORkEw0wCiMM/opxacz5TDCyNc=; b=YEXOI8Jf5S3VHigkymboqsVtZa
+	isNIs6ij0VmBLIM1z4YTO+7dLyWbudfS/XSsAION3/mrOXAYt6R4Nd6mGYIvkcxX
+	ieSWs0WI6T7Oe0EohyS0xVeQUA+RE57j4bc6GQV4VNwux69mmOYO9WgTpz7LBLkp
+	ORTOp6nswEx5wUT18lyCP+Kqjb4pPuayNrWa6Nmit2rNk0zT+FWJv6tWKghCjWkJ
+	v2N/6GKFJ1dIHeGDlfRgf5jQvRB2IkRP3WiLkAs2OQ7+mW9IQbxSTITLBXzurbhz
+	bpQeQ0ZlYC7RrHMi8z8llKYsLFVOT4wquvnYRoI3sJkRPu2Ag39luNSTOnhg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796749704; x=1796836104; bh=W9oFXkvjhx8wXJzMVeORkEw0wCiMM/opxac
+	z5TDCyNc=; b=c6MRBOA3PbzMqNFqdOcbXhaECUMk2tjZaf8J9C2yEUkqDgpt4A3
+	jZSk6FPLqZWn73ac31TxzyVUJ4N5Q7amskXQGPi9gqGXKg85BeSY1dOFXPW/ShMw
+	iLSx4an1q3lWrS/+SZiNl2v2L18xO1ZDn6YPyTTEITooXAagB7R1LUQNLXQ5j+wf
+	buByozSJDMnkzpEWS4Sl5rVeOS6+vtlr8YBMSwzFbxO3au4vCfmRHY74IzaaRqlK
+	UZVxgx6PwIlGITikTW5ptz/rJL35fKy2MaUoRBY3a499Fij6hj5uVBTThrpReTqi
+	OOlu+2XqkFIIADCAy0s19K8+tB7xEH6+xZw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bur.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796749704; d=bur.io;
+	mf=PGJvcmlzQGJ1ci5pbz4=;
+	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm2:rsa-sha256:Zpx/rCx4EVQw2m87mJH/qcyjGCBpHR9po7VmALPa00LLzka
+	u3+9RanbTTwB1dv4L2oySBLW/ctprpNiUlgJOFyNeqoDTVz9F6WwydA96Xv0V92T
+	HEXDlh+GbeTklqYWibixnWI84pE53ir4sc1YeTBotcqKyIa9cDi4KdZWdtcDDr5u
+	eClbXWfIX1LYc+BQgXxUyi6311X2URESJz///DJmrxH4bnDbA/FY0Bbid6z81rKR
+	9dWJKlM7awBp2K7+NrQ1acCae20rtyF5OhoPp3VnREh/89DGIPYRbMoIor2vgtJV
+	RCUTGYJzaL43PauTjpoF2c4c1dmllZBebqJlrAQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:jmUOYLKn2h31m3YU41ws12SQuK5Tq/fEK3AeMcn06Ck=:mZMk7k7tD2jw8hKGscz1Ldqq4KMTZr78y4nBi6mFG7A=;
+X-ME-Sender: <xms:hzkYaz13N5dyoVs4sGEHrK7kC7GjweEnRfTxJLVsfu6x9jexmDW_kw>
+    <xme:hzkYa8Gw4353jGiMIqeVuiI3sBiCH9We_EXBU2EwrZqI-yvj-warK-vtLTldcI_bQ
+    u_5ab7yHjH1Wr40Fz9gtwyOvlNx0k50oj1glyMvIZZ0c-3wXOoov8t7>
+X-ME-Received: <xmr:hzkYa6g26g9FAqDYjhpzo_RFe0udQHAQttrQ88d1tlv6HWroS7tHLQyd>
+X-ME-Proxy-Cause: dmFkZTGpyFdM4/dVwP3jIsvYW2bJOTRlbOXdUM8jnAirGPrpwy7g7QGDiwk3opSW/uVHNl
+    2COr1z1jPCAh9Wz5Vto4i/zyFrw+nCdCdLxRVK66UAoJPYQGsEYP17pD/s+ECgxLLWt0k2
+    9ZGWvnG8G7CoTY0edz+W1kQvz3p5XeEsrOiegqAu62qVJx1hPSh0UM9yO3vG8kr96YZ5PT
+    Crk8W2d37QLYp2BJW5W/jfi3Izcc7TFzRvihVjA1QGdNrYdeTZLq6v+ghtjLhu4pBC7W3d
+    msBAX2Z/fvJapYI1NyN5VXgv7VAhGaBkwasBlaDAyV1wbQ5LboWgMlK3o953TnQIoFx/Mi
+    LTEtdzeo6SeO1AMYRuZ71dtosabA+HrXyd5+sm4EQNZSaCympUNj3BLAaYKOpiw7a4lNQ3
+    HVthJfFXdBE6ntWzC2jXAKmczpNjzh6RUrEIWUSCRG3L2Qh+EK5DTlzu/r+I3w2XD2YhNf
+    FJgXBnH2thaNwvzhOoIAxymGh62F3IRG6tyewfdl0+b9wX083cPpRivZgfMIOono2XHbhY
+    MJcmow+G2umcw0D2VPQ5eM4KKy0jEqRc7z0yojoy2f2eN8EU5J76gQ0r3O0vT3uTJ3uyt5
+    Mqco+bDKET5wzxwWBERpjIc9N/2Z7lazZ2ltgGHU1z9xfQwwLrtZ7VYxCSRg
+X-ME-Proxy: <xmx:hzkYa3AzbCeK_gHEE1R44yZTsXo5W2qKeu8EasjS4hLPi-Z4mrgmBQ>
+    <xmx:hzkYa0TXSw0eDD0Hp8-HSVAGqbm0QgUo5YNvl-DWjywVu2TCjgcl7Q>
+    <xmx:hzkYa0WgFWpkJtRy8Fmvmkm5V7q-ZVFzANDkpNUrGI7G_XKA2bVPhQ>
+    <xmx:hzkYa1cQ7bWAb8-MoQb8-WbGQ-EFmsfltCuMdM3u7lpYrzaFFHpkJw>
+    <xmx:iDkYa0TEaFUJbEvcehjuYFm-_0Dd80v9JQMBGClEwhLKq3cnKYT2pCG2>
+Feedback-ID: i083147f8:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 12:08:23 -0500 (EST)
+Date: Tue, 8 Dec 2026 09:09:15 -0800
+From: Boris Burkov <boris@bur.io>
+To: Christian Brauner <brauner@kernel.org>
+Cc: David Sterba <dsterba@suse.com>, Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>,
+	linux-btrfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Subject: Re: btrfs: random 4k overwrites stall on tickets with order-0 folios
+Message-ID: <20261208170915.GA4119804@zen.localdomain>
+References: <20261208-busspur-umzog-exhumieren-44e90db1101f@brauner>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -121,96 +123,279 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|DS6PR12MB460083:EE_
-X-MS-Office365-Filtering-Correlation-Id: 866be755-4152-45b6-8302-08df554ccaa0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|23010399003|1800799024|366016|11063799006|5023799004|4143699003|22082099003|18002099003|261028144727099003|56012099006|261102123227099003|261022105027099003|261021121427099003|261026140227099003|261026121527099003|261102130727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	yaAFWnmyukFJwRfxE9rhktlhHUmqP825Ot/xJeEydLlPM2Q0Vu9FGCL4B1vdNQRpAt0ZZ2baY+/2Ezsl5LiymI30LztzLI2FAs7+Er7ZxNHEW6LDFJ3DvwkMse/JlPO5dg69JU147FK+7NX44iyN6VbGlVR5hFyAU6i7aGswM01uBigmvjyA3E/7B0jDmMJUmf5+6HDX2mLWagTHMkfgj8cQ/abxIDRCq/9lNsSb1g/nMMTq1pQNf1/PfDbD19dxWP0KidT1qUcIEQu0qLB8tMnPtz+pPdoNIvrlAW7KM+KW7nkPmqKQ02Xra2Cb863mS+umrwmtqL7FtCJ4+iiWhPHVKYO28k8M8Bzz8fLXBBC88tBTHSF8Qw2iWYB701gyxYghPvEGgiijn7rXoLp3dJSS1A8lasf/cvs89AKXSR613bvT0+mnmdy8pra3dHZvywwCJLLeCcggPEocdzjl+07QCWeWkqYubY5QjnTHKHaxjtxzj2Eg5bNV2/dE0kfnpHR8zn8yCzBovbOaISvzXE82GqLqXqWLSsQ9BUmr1iAhheNajl5YEQGgtFqdPQMU7aZc2QMJX4wQCZTMHQKdsaLE5yWY9Nd5AeB5DEsAgCu32Bb7WNIg/vhkUJjXMt9I9Coq5coTz3yFNmHVqoi3vWFyCV/tFSYpv9RCnfxt3d4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(1800799024)(366016)(11063799006)(5023799004)(4143699003)(22082099003)(18002099003)(261028144727099003)(56012099006)(261102123227099003)(261022105027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261102130727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?ovn263mc2l0bjraCEUExCv7jOm91o565gmZ0dudipSD7fY4Yrxos9Nc6J6Bw?=
- =?us-ascii?Q?dDpPgx0CRhMUVKdwxukcTTcsjcYGdgWUIQF3RpPz4ZG3F0dw+FCrFWvc5nGf?=
- =?us-ascii?Q?S0W19KU0JpR+wu+sIF7WsbjN3D/4mjfAbVzPwcjJZXVbaFvLANnFlXF0nQ+u?=
- =?us-ascii?Q?Xn8s1z6D6yZPm2Uy7v89lWeqngNuD2lYUXTkwrBnntXIjSDG/PjQh6TdRIsL?=
- =?us-ascii?Q?29ruiP6PbgA4mvXLoK0R6oLUWnSxXG1nl4WgmRh7ocDQ5NWJgeHsMnGkqAX2?=
- =?us-ascii?Q?liSh+B3NoiDTOR+kGSeot3sjgEc/xfgI+hjwX1Vy70xa0MuwN8ybNiPt5Sje?=
- =?us-ascii?Q?TKmINGiGWWLjxoykzMu517vwjQ4mCTIzsZfgjflX82La6zf4j0XoayWsmxWr?=
- =?us-ascii?Q?I24TRC/Cl9cvLguumCoWtWh4RR07yVVsBG20D7HgnJW4ZDjj7ISVr8ecLkJj?=
- =?us-ascii?Q?ET5pg99iHKXVlp7AmrMAmVMwfnmM9t1UGf/hL3qWyTKpeYhVbIv/GxEPSmHL?=
- =?us-ascii?Q?EgCmmAc1t1LZXHWeRkVB4wfdsUBrJXezebGrKcARTbsNWoW3tqUr3Cu+X7AN?=
- =?us-ascii?Q?8rO8Gw+BEnU8vQrA2rPG/k1srZGEKR2bYpZg+oC4uhHPJ0ej/I2fWkquE87k?=
- =?us-ascii?Q?wWeWfK2VLzAviKvLISTm/6MrjM7t4B6P2kMPWeRM8fhWme4C3c/Gx8QHIz+v?=
- =?us-ascii?Q?8QRn0FL4woHtGt9SwFFcQDr7lVCOWmwfIHYDzEWfrM3UCy/WjhKa5siso7lo?=
- =?us-ascii?Q?0Y5je9Nam1CkK+xX3RLWUbuef9SQDOd2IwqJwCwJdJtBareWse4ehBJYBQBp?=
- =?us-ascii?Q?egnb+AsqGkmu8/Pq9yd+9eT6PQhALTiESNgRMh+pkvmXzkgDMiN5R6OSysil?=
- =?us-ascii?Q?Xp34UXpmz7TOCEBpLnPbv/WD1SCva/IQEB5Ki+GRYxfcczDTGVNTdiK9ucTV?=
- =?us-ascii?Q?opwLFpn/74OTEvGJq/pDkv78czOh9srvnFPiCTmdnwzcwv1EkmL2CEaAmRI5?=
- =?us-ascii?Q?bZ4L8arX9t4ZW7J2ZyODx4W2EnV6Msg98plxFUphw5tXJCfmr8johZQtG4nC?=
- =?us-ascii?Q?w/4lwSBt2Ds3lX9E/bS3takcTjkj67YJNYzuu6A+lu2MMzzJI/lpoh2Rkz+U?=
- =?us-ascii?Q?mGlVeNVC2vM8xDxyn7aXr7nTLJrFNMHVcrMlPshzQxtHsLBqbVQL8t1CAMHl?=
- =?us-ascii?Q?hYP5aD8RMeoSvRv9J/6afEcSuDJMBMwt0xV0Maeo9GwCGWijOc0shQ2ThH5C?=
- =?us-ascii?Q?Ynbg6bujeDlzUjsPw8xgKWwsCiDqPsf6ZQnMJPOehh9rW1P8MX/WbMa5xcGU?=
- =?us-ascii?Q?0i/Oy8xWgCltgYsC2ZrTsThmuSD6KiqATVBLX8dPpvLM2CWgNuw+brIv/dgT?=
- =?us-ascii?Q?8vITyj1Z7PHBatT1WeGX8vYYzDVDCpVkfZUkqKan+eaKRXSKHhRlfexNLX6h?=
- =?us-ascii?Q?58mEowxDfBxMDzufllqBTcdn61F0a44iU2XVK7w+dVSO+4FbKGhHn4Bh/DfL?=
- =?us-ascii?Q?1FbDnS/r5qDdVliYfHz85dCJasR0wNtDSQx7e39XR/yoFYFtQYeN/QICPVix?=
- =?us-ascii?Q?FDQWuHcpivVLe65+TAcc63B6227O+uEqq765xum95mktvhJ3Svv6KemGec1q?=
- =?us-ascii?Q?0WL6LrBKp1INb5pVPcPOglKzHTXZT7HHYqf9NJLk46W71kmpUiO619Kjxd6A?=
- =?us-ascii?Q?pXWw/8hMTMfkM3vKYpfN+kqTDv1H/Vx22DTkGK/IXYKAcpjm?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 866be755-4152-45b6-8302-08df554ccaa0
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 17:00:41.8406
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: deTxzXQ0Wu6gQP6pyWsgyfmaDM0+uYzqF1umAsbHD6yy/b4zpbGcq7vW8RTrp0DuFXlH8kEocBwJU5fdeYS+NA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR12MB460083
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-busspur-umzog-exhumieren-44e90db1101f@brauner>
 
-Hi Christoph,
-
-On Tue, Dec 08, 2026 at 12:58:41AM -0800, Christoph Hellwig wrote:
-> On Sat, Dec 05, 2026 at 11:03:57AM +0100, Andrea Righi wrote:
-> > inode_dax() is exported, but it's declared only in the private header of
-> > the dax drivers, so code outside of drivers/dax can't use it to find the
-> > dax_device of a device-dax file.
+On Tue, Dec 08, 2026 at 11:11:24AM +0100, Christian Brauner wrote:
+> Hey everyone,
 > 
-> Yes, and that's very much intentional.  Entities other than the DAX core
-> and DAX drivers have absolutely no business looking into it.
+> I've been chasing a slowdown I encountered while getting libuapi16 ready
+> for 0.2.0 release. Essentially, it is a tool to generate uapi16
+> filesystem or image manifests:
 > 
-> And no, ebpf maps have absolutely no business knowing about DAX
-> whatsoever.
+> https://uapi-group.org/specifications/specs/file_manifest/
 > 
+> It's a Rust library with a C shared library and a tool called fsmanifest
+> that can be used to write, sign, and verify uapi16 manifests. See
+> 
+> https://asciinema.org/a/1275864
+> 
+> which illustrates how I'm currently integrating this into mkfs.erofs so
+> that mkfs.erofs can generate erofs images from uapi16 manifests.
+> 
+> Or a quick demo using the command line tool appended below.
+> 
+> Basically the library was written so these manifests can be as large as
+> they want and perform linearly. So I have a external merge sort
+> algorithm, a hardlink table, all in an O_TMPFILE scratchfile.
+> 
+> /* End of Preface */
+> 
+> Part of that pattern is random 4k buffered overwrites of a large NOCOW
+> file that has been written back once. This is v7.4-rc6 with HZ=100 on a
+> fresh 16G btrfs.
+> 
+> What makes the difference is the folio size in the page cache. Same
+> file, same extents, same writes: if the overwrites land in the 256k
+> folios left behind by the 1M writes that wrote the file, a million of
+> them take 7.6s. If the page cache is dropped first, so that the
+> overwrites create order-0 folios, they take 51s to 78s. Nearly all of
+> that is spent waiting on reservations (77.8s of 81s in a traced run).
+> Reproducer below.
+> 
+> As far as I can tell every overwrite becomes a delalloc range of its
 
-Fair enough. Basically what I need is a way for a BPF program in a guest
-to access memory shared with the host and device-dax just happens to be
-what the guest gets from virtio-pmem / NVDIMM today, but BPF doesn't
-really need to know what kind of memory it is.
+nit for the sake of thoroughness: every disjoint overwrite
 
-So, how about dropping this patch and turning bpf_arena_import_dax()
-(patch 4/6) into a generic kfunc that maps into the arena the pages
-backing a user address of the calling task?
+> own and holds btrfs_calc_insert_metadata_size(fs_info, 1) (so 256k with
+> 16k nodes) until its ordered extent completes. On a 16G filesystem a
+> couple thousand of those use up what we may overcommit and the writer
+> starts waiting on reservations. That's the same for both folio sizes.
+> What differs is how much the ticket reclaim writes back per round.
+> 
+> shrink_delalloc() asks btrfs_start_delalloc_roots() for
+> (delalloc_bytes >> 3) >> PAGE_SHIFT pages per loop. extent_writepage()
+> charges nr_to_write one per folio:
+> 
+> 	bio_ctrl->wbc->nr_to_write--;
+> 
+> whereas writeback_iter() charges folio_nr_pages(). And
+> writepage_delalloc() raises nr_to_write to the number of pages from the
+> start of the folio to the end of the last delalloc range in it:
+> 
+> 	delalloc_to_write +=
+> 		DIV_ROUND_UP(delalloc_end + 1 - page_start, PAGE_SIZE);
+> 	[...]
+> 	if (wbc->nr_to_write < delalloc_to_write) {
+> 		[...]
+> 		wbc->nr_to_write = min_t(u64, delalloc_to_write, thresh);
+> 	}
+> 
+> So with 256k folios a single dirty block near the end of a folio lifts
+> nr_to_write back up to almost 64 and the flush keeps going: about 8200
+> ordered extents per flush round in my traces. With order-0 folios the
+> flush writes back what it asked for, an eighth of the outstanding
+> ranges, and sleeps a jiffy before the next loop: about 740 ordered
+> extents per round.
+> 
+> IOW, the large folio case only does better because the accounting
+> overshoots. And the order-0 case is slow because the budget is computed
+> from data bytes while each of those 4k ranges holds 256k of metadata.
+> 
+> On a fresh 1T btrfs both take about 3s (2.6s vs 3.0s) because the
+> writer practically never waits on a ticket there.
 
-It'd just pin the pages with pin_user_pages_fast(FOLL_LONGTERM), like
-io_uring registered buffers or RDMA memory regions do, without any
-DAX-specific code: no check on the type of the mapping, no inode_dax() /
-dax_alive(), no dax SRCU. GUP decides what can be pinned long term and
-the guest just mmaps /dev/daxX.Y from user space and passes the address
-to the kfunc.
+This is unfortunately the big pain, at least in my opinion, with our
+existing reservation logic. The performance characteristics are very
+unstable: it's free until suddenly it stalls the system.
 
-The only thing that goes away is the dax_alive() check, so unbinding the
-device while the pages are imported would behave like with any other
-long-term pin of device-dax pages (io_uring, RDMA).
+> 
+> I'm not sure what the right fix is. Boris reworked the pacing of
+> shrink_delalloc() in [2] and reverted it again after generic/027 and
+> generic/224 broke, so I'm hesitant to suggest anything there.
 
-Would that be acceptable?
+Interestingly enough, the failure mode of that patch set was that it was
+making the reservation numbers more faithful to fix the problem I cared
+about, but resulted in more small fs workloads hitting the ultimate perf
+wall of going into space reservation tickets, and that was how it broke
+those tests. You have found a different way without my help to make
+small filesystems hit the ticket wall :)
 
-Thanks,
--Andrea
+This is something I would love to work on more and get to the bottom of,
+so I am very grateful for another motivating workload to think about and
+test on. My colleague Leo Martins is investing a lot of effort into
+flushing in general, so hopefully we can get this figured out sooner
+rather than later!
+
+My hunch is that if we can make the ticket wall smoother and less painful
+for writeback workloads, then we can fix your situation and resurrect my
+old patchset.
+
+> 
+> For now I can work around this in userspace by writing zeroes over a
+> block in one go before the random overwrites start, so btrfs keeps it
+> in 256k folios. But that relies on two implementation details I'd
+> rather not depend on.
+> 
+> Is this known? Am I misreading something?
+
+Your observation on the folio accounting discrepancy (haven't studied
+it closely enough yet to be sure which behavior is buggy or not) feels
+very par for the course in this area of btrfs. We have a mix of
+approximations (metadata rsv ratio, delalloc flush size, overcommit
+allowed, etc etc) that all interact and can interfere with or amplify
+each other quite unpredictably. It gives me a headache I haven't had
+since differential equations problem sets in college..
+
+It seems to me, on the surface, that the obvious "next step" here is to
+correct the nr_to_write, which will actually further regress your large
+folio case to the same baseline as the order 0, and then we want to fix
+the performance overall by attacking the delalloc stalling dynamics. But
+of course we don't want to do that and actually regress your workload..
+
+Anyway, thanks a lot for the report and I will keep thinking about it!
+Boris
+
+> 
+> Thanks!
+> Christian
+> 
+> [1]: https://github.com/systemd/uapi16
+> [2]: https://lore.kernel.org/r/cover.1775756789.git.boris@bur.io
+> 
+> Demo:
+> 
+>     $ PATH=~/src/git/uapi16/target/release:$PATH
+>     $ cd "$(mktemp -d)"
+>     $ openssl req -x509 -new -newkey ML-DSA-65 -nodes \
+>           -keyout mldsa.key -out mldsa.crt -subj "/CN=fsmanifest demo" \
+>           -days 365 -addext keyUsage=critical,digitalSignature \
+>           -addext extendedKeyUsage=codeSigning
+>     -----
+>     $ PATH=~/src/git/uapi16/target/release:$PATH
+>     $ cd "$(mktemp -d)"
+>     $ openssl req -x509 -new -newkey ML-DSA-65 -nodes \
+>           -keyout mldsa.key -out mldsa.crt -subj "/CN=fsmanifest demo" \
+>           -days 365 -addext keyUsage=critical,digitalSignature \
+>           -addext extendedKeyUsage=codeSigning
+>     -----
+>     $ mkdir -p tree/sub
+>     $ echo hello > tree/hello.txt
+>     $ echo world > tree/sub/world.txt
+>     $ ln -s hello.txt tree/link
+>     $ fsmanifest generate --private-key=mldsa.key --certificate=mldsa.crt \
+>           tree tree.manifest
+>     $ fsmanifest check --verify=mldsa.crt tree.manifest && echo verified
+>     verified
+>     $ jq --seq -c 'if .data then .data |= .[:40] + "..." else . end' tree.manifest
+>     {"gid":1002,"mediaType":"application/vnd.uapi.16.manifest","mode":509,"order":"codepoint","uid":1002}
+>     {"gid":1002,"mode":436,"name":"hello.txt","sha256":"5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03","size":6,"uid":1002}
+>     {"contents":[{"literal":"aGVsbG8udHh0"}],"gid":1002,"name":"link","size":9,"type":"lnk","uid":1002}
+>     {"gid":1002,"mode":509,"name":"sub","type":"dir","uid":1002}
+>     {"gid":1002,"mode":436,"name":"sub/world.txt","sha256":"e258d248fda94c63753607f7c4494ee0fcbe92f1a76bfdac795c9d84101eb317","size":6,"uid":1002}
+>     {"data":"MIIjwwYJKoZIhvcNAQcCoIIjtDCCI7ACAQExDTAL...","key":"259b6064ae89a041391dc0d969348aae67e710b8c7b830ad8e41ab1258a3b17f","mechanism":"pkcs7","mediaType":"application/vnd.uapi.16.sign
+>   ature"}
+>     {"mediaType":"application/vnd.uapi.16.trailer"}
+>     $ jq --seq -r 'select(.data).data' tree.manifest | base64 -d |
+>           openssl cms -cmsout -print -inform DER | grep -A1 signatureAlgorithm
+>             signatureAlgorithm:
+>               algorithm: ML-DSA-65 (2.16.840.1.101.3.4.3.18)
+>     $ sed 's/"size":6/"size":7/' tree.manifest > bad.manifest
+>     $ fsmanifest check --verify=mldsa.crt bad.manifest || echo refused
+>     fsmanifest: bad.manifest: no pkcs7 signature verifies against the keys of mldsa.crt
+>     refused
+> 
+> Reproducer:
+> 
+>   # truncate -s 16G /var/tmp/btrfs.img
+>   # mkfs.btrfs -q /var/tmp/btrfs.img
+>   # mount -o loop /var/tmp/btrfs.img /mnt
+>   # gcc -O2 -o rw4k rw4k.c
+>   # ./rw4k /mnt/f keep
+>   # ./rw4k /mnt/f drop
+> 
+> // SPDX-License-Identifier: GPL-2.0
+> /*
+>  * Random 4k overwrites of a 1G NOCOW file. The file is written with 1M
+>  * writes and fdatasync()ed first. With "keep" the overwrites land in the
+>  * large folios those writes left in the page cache. With "drop" the page
+>  * cache is dropped first, so the overwrites create order-0 folios over
+>  * the very same extents.
+>  */
+> #define _GNU_SOURCE
+> #include <errno.h>
+> #include <fcntl.h>
+> #include <linux/fs.h>
+> #include <stdint.h>
+> #include <stdio.h>
+> #include <stdlib.h>
+> #include <string.h>
+> #include <sys/ioctl.h>
+> #include <time.h>
+> #include <unistd.h>
+> 
+> #define FILE_SIZE (1ULL << 30)
+> #define NR_WRITES 1000000
+> 
+> static void die(const char *what)
+> {
+> 	perror(what);
+> 	exit(EXIT_FAILURE);
+> }
+> 
+> static double now(void)
+> {
+> 	struct timespec ts;
+> 
+> 	clock_gettime(CLOCK_MONOTONIC, &ts);
+> 	return ts.tv_sec + ts.tv_nsec / 1e9;
+> }
+> 
+> int main(int argc, char *argv[])
+> {
+> 	static char buf[1 << 20];
+> 	uint64_t x = 1;
+> 	int fd, flags = 0;
+> 	double start;
+> 
+> 	if (argc != 3 || (strcmp(argv[2], "keep") && strcmp(argv[2], "drop"))) {
+> 		fprintf(stderr, "usage: %s FILE keep|drop\n", argv[0]);
+> 		return EXIT_FAILURE;
+> 	}
+> 
+> 	fd = open(argv[1], O_RDWR | O_CREAT | O_TRUNC, 0600);
+> 	if (fd < 0)
+> 		die("open");
+> 	if (ioctl(fd, FS_IOC_GETFLAGS, &flags))
+> 		die("FS_IOC_GETFLAGS");
+> 	flags |= FS_NOCOW_FL;
+> 	if (ioctl(fd, FS_IOC_SETFLAGS, &flags))
+> 		die("FS_IOC_SETFLAGS");
+> 
+> 	for (uint64_t pos = 0; pos < FILE_SIZE; pos += sizeof(buf))
+> 		if (pwrite(fd, buf, sizeof(buf), pos) != sizeof(buf))
+> 			die("pwrite");
+> 	if (fdatasync(fd))
+> 		die("fdatasync");
+> 	if (!strcmp(argv[2], "drop")) {
+> 		errno = posix_fadvise(fd, 0, FILE_SIZE, POSIX_FADV_DONTNEED);
+> 		if (errno)
+> 			die("posix_fadvise");
+> 	}
+> 
+> 	start = now();
+> 	for (int i = 0; i < NR_WRITES; i++) {
+> 		off_t pos;
+> 
+> 		x = x * 6364136223846793005ULL + 1442695040888963407ULL;
+> 		pos = (x >> 33) % (FILE_SIZE / 4096) * 4096;
+> 		if (pwrite(fd, buf, 4096, pos) != 4096)
+> 			die("pwrite");
+> 	}
+> 	printf("%s: %d random 4k overwrites in %.1fs\n", argv[2], NR_WRITES,
+> 	       now() - start);
+> 	return EXIT_SUCCESS;
+> }
+> 
+> -- 
