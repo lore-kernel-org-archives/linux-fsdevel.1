@@ -1,96 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.3.242.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796708118;
-	b=ItfH7dJORqzWBni8p2dZZX8btbmNXoCg2XkNEW52Txwh5yRA+od0NSiX2XRdLWs4VyYs
-	 e8XiP71jJHcA4wCpWlkTUa2G8+87CISaqEd1j3GshcgKiQ2cQAtPuGt1JcNP74NlMp5dN
-	 /1qXUiJgRzoUGlWQE0HdJDqc1NnmK1fUddwFFE016P4FrhqmlbibqzB5j3l6dzuYjh4o0
-	 QSL1U4UcSc9L9RXOkA4mYZo6RtAMEdeLRjQTanhFtVrkU/DrtVVWSzzmDrqWh6qNZt9kX
-	 4DsOPamUpgnXsW+WxlXSY78k7d3dDZGPb5HH5v0aUIR1U6/2HGm5ijARYe7WeOcFBbg==
+	t=1796709846;
+	b=BlX4w7xX7Yn2HsbeD6BgIyVLPZqZUx50sM23yOAXF1UW8mUKeyrEGaDyAXiZFqOEGIKT
+	 /8G7o8r6QOWOH6biwLFvvBfD7ob7AI+6FA2XEPehP9ovB6AaVnWq71WdM4DonwcyS1kRi
+	 XhH22gsDXNAaADx1+/ciuZC58a7Hy9OeMJE8lxQYtimtqh09ggf4cuYQCw6EZL7NRHncG
+	 /BILxFH0JbaeL2Cw17w78XhkQ8kz14XhCHtTbLvcw4Kp+9/pTTHbj8s5lkdHEaBML7P7d
+	 2nuBJoR7XErzgOLMds6YKpoaK4pdttXO7XxNQobR1dOj9fhkgMGsWyaMEjgOgzvrGxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796708118;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=65JrBNODLC8FD6tXqI/pmp17SJm43W0bcwYTAfekQGs=;
-	b=TSzlIoziBr8nzcsprGScPekBcPYbzImwag+jOlNhJhUZ6djwjrRxn4dJjkD8Z0vLsSo0
-	 KtbLOjfr6z9aSwBWy421Ywj8XP3ZGYSzOlp29WBOSFZ9IeE7N0SxdhQ7ruxS1018qh83f
-	 y2pBFjDiatD3DqZWsyZhRaguZSRWiVZZUIx6E4H5m47xIFMrCb/64xLBLbdhP9QKZ0ZzC
-	 zEyJN/6HVV1gz09KeY8KJSvJUZ8K1AxoalXmFwDz8LDM0xEkCL1A59tUIVt1jmiCoUn4c
-	 v8tIlKdZOY5TbirACvFmhZf8PhgAQuH63soL12nMO0bvzgD/bqWDPk7ZS801ig7G95Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796709846;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CO-INDEX;
+	bh=ibPRVgKuYY5S/HTy3W/nvi0G0S3bnj0HYdbZYanASNk=;
+	b=tW2NgwQZIUQtZ2DaU9GkOR7u0jwqditPiv0rk/ocACybSSrG20bIeN53R8ui8CZIQuOc
+	 DRskflFuBl5V0zBjTbt3WMczZkdfrBUwYMI1D5xDvXwJp8OtyMPeXl+hwWLW4vWKfyQqh
+	 yVfyZYK5/yjW3NlkKtjliszbk0LgSMB5TKYHUmcInIRt7tWta3OeCnXMk4WJGJn8T5t5G
+	 kit1PEv+7mZSewzqpCoEtP0xwmO4gCjDOH3iUt/9D6CHObbqH+8eG3DF+q5MUjH1hcBBV
+	 cYWMDZ5N1tjB/zqzT/jys/bZwIMFLovdNTpuryLF3XMaodtTFMpSQA6PVZIAaLEgbmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=AHVeh3h3;
-	arc=none smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailfence.com;
+	spf=pass smtp.mailfrom=mailfence.com;
+	dkim=pass header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=qDlOieZ8;
+	arc=none smtp.remote-ip=212.3.242.97
+Received: from mailout-l3b-97.contactoffice.com (mailout-l3b-97.contactoffice.com [212.3.242.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AA01606A31D
-	for <linux-fsdevel@vger.kernel.org>; Tue,  8 Dec 2026 05:35:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AA01606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B593606A31D;
+	Tue,  8 Dec 2026 06:04:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B593606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailfence.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailfence.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=AHVeh3h3
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b0ca1ebc8bso33305107b3.2
-        for <linux-fsdevel@vger.kernel.org>; Mon, 07 Dec 2026 21:35:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796708117; x=1797312917; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=65JrBNODLC8FD6tXqI/pmp17SJm43W0bcwYTAfekQGs=;
-        b=AHVeh3h3Tkv4DtSMdXjPasqN/DQiPty75bk4S1OSX1ekqZCu9QmQggtK/tpiEiAiTZ
-         8skuhKkYFwxFRLukVGgD5F8dlzTC3sdUYByfTIvRWwBUK2oU9oR1g3zgkeldiPap52XG
-         QjqIHeaIfmbTMAlUH85YyWdM/AaoP+v+EVsOw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796708117; x=1797312917;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=65JrBNODLC8FD6tXqI/pmp17SJm43W0bcwYTAfekQGs=;
-        b=EE+ljU/t5voai8K2/2+6mADUzOnD/9tCx+qMpheROLS1Sf/gNVrds+SWxBw71n/7iU
-         0z0Cf/R932pyj7CTDjGqAa4whQdpLTmnFZjhbuA7KfIw8ku3YMxrEnLEImX3/cZGBHJO
-         +2MU5lYzet9pBDW1kmnwFFb4UMTomi+1z7XvAyfUuE7PfKwEEdayDctNX13faZGJXZZQ
-         BQhkhYJWytf+AfkqEAmw5BaJ5H3hv+DtIwuU+Vl5KxaeDzWcKTfbPzFc0teaFPX33M9A
-         qwlD/AfDs9wMfnFeq9uVX5tpjZFmrxmavyccWG7XgU8/gKGyXkPW+ihCUSjuqUAI/YEp
-         1qxg==
-X-Forwarded-Encrypted: i=1; AL+hErHltf5GuCQ2eKn98kDBKGCwwmeaogNdOr4LQ8ZoUevUvHo7pzDEN0HO1m/sXLvHGyL14ldkpi95vLoPT/4o@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzAfbsktDNQmJojJrhGvQDE0wIuslmgw7xIoJlsBJ4B8vx0M6l
-	oQYp96CdSTiRT1It6jLDQMoud/8sh8OFrp5cBcE42EZjbG/H7xbUYGBSr3JG1aIKoD0=
-X-Gm-Gg: AZFdTZeEBeqZHDdZDJGvAZ0am7iDIediklxSn6s+RGM0/eJIZAWdqZGiJEHlhssZL9o
-	EBsZmigDzQBzQ+1cU6Z4ALDy4ojh4a0ZAw1rNrpSx6eQHJt2hERdBnC0poTW5PlXUiyLwMNxdte
-	haJZ4+qQgpDwTRj/L/gLs3YtuC4USpMYlzhREGv/iPzD7U/4xJ/Zwxot93r6bQ3uTFORKqQtxKX
-	QEp1vEUmuMSl6muPIM4sZJWPTieeLOiTgEQji148pPAXblFlCoCgh3YL59TNRXxolZPGPPcBY6J
-	58ITKMyx26nMEHTGnSBA2SBnbp4LV+lkwZnlHQjXIEG1zlTpT+DCvcYwI7cNKW+f/ngKzlX+h0K
-	KodigFK83F8QNBjHcrrKQWF94KVwKN4FhmcMcaKVgN7mraQHDReiVTLDxofMVVCWGeJVjVolkxa
-	U1SIQzunOv+zl7lQvdSOyvvRG6TU+AHOZEihaVt3RjjGJRKTv5Bc+77LaH94tFgwTlHm3ITjyty
-	gWw1wcCeAwItVlj6h5YBJ/2vKs7VvjG+Ee2I+6CTz+Bs2QMQwoJwnoRPuVhagHd0hNo2jNv8J7z
-	U2XnxE4MFg7eT/tpOW3BoWE8URkD+cBhy5AO/C2Br2btIouMCCkSukt9v/L0j9E1a/P/1qF1FOe
-	PfPZzhbUT/5jNHh2m806rkk0rwQZ7lZcuB6J/HOCNoDZEAXgxJRu5hEq+tDzizj/rY65zTpCkcW
-	RIg7qkgWhlMjdISfVcXTQGRyytn9KhxmZe0U3dKVTTYE5HnqSUWBa0YrW36ABVgpOTdnU/kB1In
-	tdBbHlTH4iJ64WxXg5RCIM=
-X-Received: by 2002:a05:690c:660e:b0:8b4:cba5:fd6d with SMTP id 00721157ae682-8b660e16282mr50574577b3.66.1796708117086;
-        Mon, 07 Dec 2026 21:35:17 -0800 (PST)
-Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d846besm56081187b3.25.2026.12.07.21.35.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 21:35:16 -0800 (PST)
-Date: Mon, 07 Dec 2026 21:35:13 -0800
-Message-ID: <1767f6688c8d5283537b4f6e92689b2116b0f139.1796708058.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH] proc: consoles: Stop repeating the last console when the list
- changes between reads
-To: pmladek@suse.com,
-    john.ogness@linutronix.de
-Cc: rostedt@goodmis.org,
-    senozhatsky@chromium.org,
-    printk@lists.linux.dev,
-    leitao@debian.org,
-    linux-kernel@vger.kernel.org,
-    linux-fsdevel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=qDlOieZ8
+Received: from smtpauth2.co-bxl (smtpauth2.co-bxl [10.2.0.24])
+	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id 33E4D638;
+	Tue,  8 Dec 2026 07:04:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796709840;
+	s=20240605-akrp; d=mailfence.com; i=brianwitte@mailfence.com;
+	h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From;
+	bh=ibPRVgKuYY5S/HTy3W/nvi0G0S3bnj0HYdbZYanASNk=;
+	b=qDlOieZ8Lwsllz7/Z2JHa/NPyXEq5WRh8nNLdNYmLEjihL+KK0ysOa3gD2pEu2HD
+	51SxLKQ87cRea36YSTVPtC35ZkovPN5+2iuswVhEAhcof6ziRo4SUFTIFQJWdDs4LAb
+	bBri8k7ZM5tLZJIa+ZP4e1/IQk/nAWWdkvxOCoErqz7nPgZTdtNHSovwGnLnFjwfjm0
+	NRvrbWQ9X1pF+D3J3P7bkrF38KHdEYgtUrm3OaguVGASKxHqCwAKs4pv2ONsx9TiYDj
+	tDdGXNpW9nPp/tyusmoAr6eg/2BkeRcj6A4/Vg+7CtDsKNXCWan1qOt7U6oZxlJG24Q
+	slje7Xn4uQ==
+Received: by smtp.mailfence.com with ESMTPSA ; Tue, 8 Dec 2026 07:03:58 +0100 (CET)
+From: Brian Witte <brianwitte@mailfence.com>
+To: Kees Cook <kees@kernel.org>
+Cc: Rik van Riel <riel@surriel.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Jann Horn <jannh@google.com>,
+	Helge Deller <deller@gmx.de>,
+	Justin Stitt <justinstitt@google.com>,
+	Daniel Micay <danielmicay@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/3] exec: randomize the argument block's in-page offset
+Date: Tue, 8 Dec 2026 07:04:00 +0100 (CET)
+Message-ID: <20261208060257.644536-1-brianwitte@mailfence.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -100,129 +77,75 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: 8bit
+X-CO-INDEX: AxRWCo1vQvaW6peSwW/Kx5cepYuOjJQefLi6pQP4vkI=
 
-Since commit 0d97bae9abbe ("netconsole: register one console per
-target") in net-next, a console is registered or unregistered every time
-a netconsole target is enabled or disabled through configfs. But this
-can cause inconsistent behaviour like this;
+Patch 2 randomizes where the argv, envp and execfn strings sit within
+their stack page, as KSPP issue 283 asks; today their low address bits
+never change.
 
-    ttyS0                -W- (EC N  a)    4:64
-    netcons_1churn10     -W- (E  N   )
-    netcons_base0        -W- (E  N   )
-    netcons_base0        -W- (E  N   )
+As Rik suggested, v2 replaces the argument-block selftest with a general
+address randomization test. Patch 1 adds it: on each exec, the
+executable, ld.so, the heap and the argument block's page must move, and
+stay fixed under ADDR_NO_RANDOMIZE unless the exec is set-id. Patch 3
+adds the argument block's in-page offset to it.
 
-The reason is that when a read() needs more of the list, seq_read_iter()
-calls c_start() with the number of consoles it has shown so far.
-c_start() then counts that many entries from the head of console_list to
-find the next one. However, this only finds the right console if the
-list hasn't changed.
+Changes since v1:
+ - New patch 1, the general test. It counts distinct placements over 64
+   execs, skips what randomize_va_space or the architecture does not
+   randomize, clears an inherited ADDR_NO_RANDOMIZE, and runs the nosuid
+   case as root on a private tmpfs.
+ - Patch 2: the code is unchanged apart from a comment on why setgid
+   only counts with group-exec. The changelog now notes set-id scripts.
+   Rik's Reviewed-by is kept.
+ - Patch 3 replaces v1's patch 2.
+ - Rebased onto v7.4-rc6.
 
-In mainline with one netconsole target enabled this doesn't actually
-even really need a race:
+Tested in QEMU on x86_64 (KVM) and arm64 (TCG), Debian 13 userspace:
+ - Patch 1's test passes (24/24) on the kernel at patch 1 and at
+   patch 2 on x86_64.
+ - Patch 3's test fails argv_offset.random_by_default and
+   argv_offset.setid_ignores_addr_no_randomize at patch 1 and passes
+   (30/30) with the series, on x86_64, arm64 with 4K and with 64K
+   pages, and for AArch32 binaries on arm64 with 4K pages.
+ - With the series, the test passes as root at randomize_va_space 0, 1
+   and 2 (the cases that expect randomization skip where it is off),
+   unprivileged, under setarch -R, and from a nosuid directory, on
+   x86_64 and arm64 with 64K pages; AArch32 at 1 and 2, unprivileged
+   and under setarch -R.
+ - All 20 exec selftests pass on x86_64 and arm64, and on an x86_64
+   KASAN, UBSAN, PROVE_LOCKING and DEBUG_VM build with no reports in
+   the kernel log.
+ - Three runs of 10000 execs give 3733-3741 distinct in-page offsets
+   with 4K pages (x86_64) and 9226-9272 with 64K (arm64); a uniform
+   draw predicts 3734 and 9274.
+ - fs/exec.c builds without W=1 warnings with GCC 14 on x86_64 and
+   arm64.
 
-    # cd /sys/kernel/config/netconsole
-    # { cat; echo 1 > t1/enabled; cat; } < /proc/consoles
-    ttyS0                -W- (EC N  a)    4:64
-    netcon0              -W- (E  N   )
-    netcon0              -W- (E  N   )
+Not rerun for v2: ia32 on x86_64, parisc, clang W=1, the page-fault
+cost measurement, the exec and chmod race test, LTP execve and
+execveat, CRIU, and programs that rewrite argv[0]. v1 ran them on
+864c07de0c7d with the same patch 2 code; the only exec change between
+the two bases, adc7fb9955e2, is in an error path.
 
-To fix this, let's show the whole list from a single show() callback, as
-/proc/filesystems does.
+v1: https://lore.kernel.org/linux-hardening/20261023015345.1594514-1-brianwitte@mailfence.com/
 
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- fs/proc/consoles.c | 47 +++++++++++-----------------------------------
- 1 file changed, 11 insertions(+), 36 deletions(-)
+Brian Witte (3):
+  selftests/exec: add an address randomization test
+  exec: randomize the argument block's offset within its page
+  selftests/exec: test the argument block's in-page offset
 
-diff --git a/fs/proc/consoles.c b/fs/proc/consoles.c
-index b7cab1ad990d..b35867542726 100644
---- a/fs/proc/consoles.c
-+++ b/fs/proc/consoles.c
-@@ -12,7 +12,7 @@
- /*
-  * This is handler for /proc/consoles
-  */
--static int show_console_dev(struct seq_file *m, void *v)
-+static void show_console_dev(struct seq_file *m, struct console *con)
- {
- 	static const struct {
- 		short flag;
-@@ -27,7 +27,6 @@ static int show_console_dev(struct seq_file *m, void *v)
- 		{ CON_ANYTIME,		'a' },
- 	};
- 	char flags[ARRAY_SIZE(con_flags) + 1];
--	struct console *con = v;
- 	unsigned int a;
- 	dev_t dev = 0;
- 
-@@ -65,52 +64,28 @@ static int show_console_dev(struct seq_file *m, void *v)
- 		seq_printf(m, " %4d:%d", MAJOR(dev), MINOR(dev));
- 
- 	seq_putc(m, '\n');
--	return 0;
- }
- 
--static void *c_start(struct seq_file *m, loff_t *pos)
--	__acquires(&console_mutex)
-+/*
-+ * A reader has to get the whole list from one walk of it. Finding the
-+ * place again by position on a later read() repeats or skips consoles
-+ * when the list has changed in between.
-+ */
-+static int consoles_show(struct seq_file *m, void *v)
- {
- 	struct console *con;
--	loff_t off = 0;
- 
--	/*
--	 * Hold the console_list_lock to guarantee safe traversal of the
--	 * console list. SRCU cannot be used because there is no
--	 * place to store the SRCU cookie.
--	 */
- 	console_list_lock();
- 	for_each_console(con)
--		if (off++ == *pos)
--			break;
--
--	return con;
--}
--
--static void *c_next(struct seq_file *m, void *v, loff_t *pos)
--{
--	struct console *con = v;
--
--	++*pos;
--	return hlist_entry_safe(con->node.next, struct console, node);
--}
--
--static void c_stop(struct seq_file *m, void *v)
--	__releases(&console_mutex)
--{
-+		show_console_dev(m, con);
- 	console_list_unlock();
--}
- 
--static const struct seq_operations consoles_op = {
--	.start	= c_start,
--	.next	= c_next,
--	.stop	= c_stop,
--	.show	= show_console_dev
--};
-+	return 0;
-+}
- 
- static int __init proc_consoles_init(void)
- {
--	proc_create_seq("consoles", 0, NULL, &consoles_op);
-+	proc_create_single("consoles", 0, NULL, consoles_show);
- 	return 0;
- }
- fs_initcall(proc_consoles_init);
+ fs/exec.c                                  |  36 +++
+ tools/testing/selftests/exec/.gitignore    |   3 +
+ tools/testing/selftests/exec/Makefile      |   7 +
+ tools/testing/selftests/exec/aslr-report.c |  27 ++
+ tools/testing/selftests/exec/aslr.c        | 336 +++++++++++++++++++++
+ 5 files changed, 409 insertions(+)
+ create mode 100644 tools/testing/selftests/exec/aslr-report.c
+ create mode 100644 tools/testing/selftests/exec/aslr.c
 
-base-commit: 855c33cbf9070ef363e8a9769167e332d41c84f5
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
-2.56.1
+2.47.3
 
