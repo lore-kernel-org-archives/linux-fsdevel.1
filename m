@@ -1,99 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796724494;
-	b=d7XRw79OTyH5T0Z3DxcuOJmIJBCPTkgxQWQdGAwJMAhFhH3OIMVHx5OES2NdRT2kSwBw
-	 22XLhz9jCCtr0YLXyqohGE9gR0kru7IYT6zoEq/ko09Swz0gD5rNt7Mm11TEJdpZOiD4b
-	 maW12I0URcCuvbtNLCTdC+R5EBDw+fBX99PzIPPJpBvfoAigjr6VrgWM1021pU1vemUgT
-	 m7xVrffmc+nSPqrJcIuzNBc/ZfiuKs0r2Q52pi4/vKf10doCiFC2PMaoexbCqCFbDeoWv
-	 cHVo/j7Y6KCC3wbF6HAN3ROtNxlfkSVXfcNIQaraEQF385vqqw+3gGL1oN5t20vRqNA==
+	t=1796724689;
+	b=bFF6tjHWjzrdF+oAC11c/0gEUitX4jATAaBunxYXbOzwnS2VYKZxID/+h+8/V0rrkFyt
+	 iUk7fBXs/YAIa01haw8AAZ5tze3Broq1vVrnC5PwjOefx5jS+L6As45T/Gc+sHgv1vxhs
+	 nCZGf1UP2yybPzoDNvoDsCKxWcPXh1jokeP0TNun0hbuFL8q7u7ugMVl/EFzewihISldH
+	 OeARkTjYnr7vKI/gqU0aH/cresQXSLfOFPvBaBEzngZ8VKwH1q9Xn+Wuoz8fIXb9nWAPx
+	 BDlW+lFlY3CVAig4rOJ2CzUt+DTlIj5OH4JXWHfAqLHEgVq/NfytzHqcQ49MwSsMf3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796724494;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=g9aSzqNZpzaylmq94kdO4YRu4iieG+8aZBl3mXbMmxs=;
-	b=JhL9xdAwHn0YwM6K5Q5VzME/QGvsCgoP5BGB39843mqUHBx2GXQOWZ8WmxI/Au2K519X
-	 36UPw0DhyCKMnunsbWPmuF/fgZECanMpdHRaILsDmVIdwG1C22k+X7BKQIP6icnKQjJ4B
-	 dRE9xO+zZ6y0JbxpPtlSIDD4pHdWKzZyylfYr5GECN094igAITE14URTQ3AKHFgQJe3dR
-	 2FY8v8zcEziA2Q1rg30207PP5kNP1J33YFXild+T6Ty+9aj9r3AtCaUvdVvdau1j5bjCg
-	 JYhKgfQ9eZxspLuYZJgJTxhBXijJA1z4rnj4d5EcBWQPnADhZyuX5d4IEUqFABO0sUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796724689;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=iZiAyUeArgN/E3E1ROrmaYKUyHcoPbYPnF/zDtcIdUg=;
+	b=zXlu1CUJYMP+LVr0tGPEHozMPutY9hlcYNiiuyHD7qb+wJXDgUn4cFghvlT+ya9BIftt
+	 feXw0UwgBPqrWPr8eaY2cPj/lQ8FjbdLD53vlrlEUvopzYn9aApku6dgEfkh6XrMztLlM
+	 62XG24a7oB1udOZDU9FTj8QoSqM2zzicfSbGMhKeUrMocPcSc2p+vlBx33oHtLOo6qPdz
+	 TxC2IGgSIeXL2m8UM7VpUTI1Dg+fcVceOBpe/5tsHO8jQSpyDYY8ijCbU1/eQV55DNSI4
+	 zi+aW9uB7C0uMg0CHE+i3b0VfDz64xvY90RsqZtUu05x2ED3UDcnjtWpsdQjJ8lFGMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uUpigQxM;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W/CTDZrA";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03666606A335
-	for <linux-fsdevel@vger.kernel.org>; Tue,  8 Dec 2026 10:08:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03666606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ED4F606A31D;
+	Tue,  8 Dec 2026 10:11:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uUpigQxM
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso2365566f8f.1
-        for <linux-fsdevel@vger.kernel.org>; Tue, 08 Dec 2026 02:08:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796724491; x=1797329291; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=g9aSzqNZpzaylmq94kdO4YRu4iieG+8aZBl3mXbMmxs=;
-        b=uUpigQxMurp8mBqbs2mvZxx2cG9+BEINls6uhKRrWeScAgspL22YWh7sSe318jo8Dh
-         AGve/3EIS4YqN+FPBSqk05iTpIIvPCpOcokJJug/xTL/GYPvT+qUi7cl3+NJ/PzwOVNq
-         8HVLPrjpdsoigM1CS2h30t3U7ke373ZATMtDV2WOBhekPToG4PxGymLKei7wIlMjvIP3
-         FV3u6v6NWZxxCwZCEd9GbHsOd88JdkhdL2i+T9wOkbSUAOr2UiW3qbKtnLlkKxHI9bFt
-         D8ukKQ1AKSHB+xZ/Q3wH2C7xH4ybz8HcIBdWmzk0qkHK0H6Pw0ZqS2VRYHUAoLd4N9eZ
-         BKAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796724491; x=1797329291;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=g9aSzqNZpzaylmq94kdO4YRu4iieG+8aZBl3mXbMmxs=;
-        b=WqoPYWYDi4cNhtNfSWNhW7kM9dxVFN5YPUqNJKJRkXwZspv5Uup5NitqUKuxOHhCJ0
-         4yMax//suwWgoeF/va76tXQBUNEfiNYj4rKw8CS3mE7bTh+oYTBTjenk/G0BpvxYLgp1
-         D2GeCiBa2RswN8k4nLMZSII0JKI+KbUFI32CdSCXlIhfcygCe1aRb04csBVF4nnHa78Q
-         viWlCXHGW6OLzwWrWudJxwRdXNA67EnrBRGcD+8XpiF+2cUXZjJ88/eTy1BQfP+fWSj+
-         iso/XToNE3j4Xbb5kXc7Q9NoiU35Cl56HwPNxPTu1z0IZHRaM7VDnlPtvtjN1CAo7132
-         zCoQ==
-X-Forwarded-Encrypted: i=1; AL+hErFJt4mBAqDXO0NlesWGUkfBr4CjNrZGIpy8NM3PRoXO0i8R4BOCRBu7hBg/heqtvEVJg9SOdE3lB5QEBLdz@vger.kernel.org
-X-Gm-Message-State: AB4q+uE3fH/Txticq6B53yjarWVG5MAo9fuVy7X0SyvdhwivB9NEIZOz
-	LKlH6qqcXzgsRXoFlvUMNfRZdtFSHrSbLqcER7kojZ1fUBsgGZCMhpyv
-X-Gm-Gg: AZFdTZfANo22BLy52zdvplUunkGpwInkpyxZu6Q64RxalkzbZuvd43flhMJyxwORC4b
-	lm2xT6vt0R0o9TkXjExmYeVkQWygupx4iIjrhYmwiPSxLEArGPNwJ0ifKeA26wzySi1aXhuoYuX
-	x69A2bvFE06g/+ulNGLKHx9fsQ8i88kVcw3vbrh0WEN9XfwX+4z38HYKLk0LuE3AYsD12Ab4W+Z
-	Ez3qvYiQ0muu6VLHBjgYivrzAnT6fPK4tFCX/q6d6pU4zDC7fAPEJCX011fxJKtFzY2LsUFYBtr
-	N9pXdQmsDXj2eSRHPU/XbmITvsQ6o69Im6yo+Z8kn/GbqMxB8TXB3Hu/Lapu3dPDNzifFcfB2KP
-	XqAFH/GrzxlhjGHlS04Rzv3Pieqx94xzsYP7D+/0YB3bb1XXZUdNIbn0LYhyB0NINNZh+Pn+C5V
-	mEaO32x7CHXkzGCade1qYFpAwiroeDyb0WvU1rWVwpfqjvKCaLxNHbz59nsIH1g4zL52oaCA84x
-	K03b3tr1Xh14+/GvjnqqqE/I5/k52qPghHit7zOaj9MXK1T6iMSd6ss90Dlm4LQgvzDFgEH/5GB
-	KugHRXD9bD2vBbmQjDfrJ8j4CEwlJKc9k/KB+Xtk17ZeNg24O2PtHqg7iekU87mfqZjh9yRuhv8
-	o20IMtgR+tsQ=
-X-Received: by 2002:a05:6000:491e:b0:4ac:a772:6485 with SMTP id ffacd0b85a97d-4d1eb0300fcmr27927669f8f.31.1796724491080;
-        Tue, 08 Dec 2026 02:08:11 -0800 (PST)
-Received: from localhost (178-84-201-199.dynamic.upc.nl. [178.84.201.199])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dbf82ff3adsm9629980f8f.19.2026.12.08.02.08.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 02:08:10 -0800 (PST)
-From: Amir Goldstein <amir73il@gmail.com>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Miklos Szeredi <miklos@szeredi.hu>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	linux-unionfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] ovl: compare lower idmaps by their mappings
-Date: Tue,  8 Dec 2026 11:08:06 +0100
-Message-ID: <20261208100808.1221072-2-amir73il@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208100808.1221072-1-amir73il@gmail.com>
-References: <20261208100808.1221072-1-amir73il@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W/CTDZrA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB6831F0092B;
+	Tue,  8 Dec 2026 10:11:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796724688;
+	bh=iZiAyUeArgN/E3E1ROrmaYKUyHcoPbYPnF/zDtcIdUg=;
+	h=Date:From:To:Cc:Subject;
+	b=W/CTDZrAiPXz3QzNWpcc+Q1cy02vMZXfWOT2qfa/b42NAlcZ2RC+fW4uyjDf0IX+O
+	 jg16tewhARqskXvBxbLm/vFuxj8SGQok6wZXMUsA0/98o5kc80GLK6PDzu6aDa9G2U
+	 3xqdhl1BkJgA+QP9HJFsIMG728p5iCsaWbPlHIirPBFB30o5LBfokATK930hZ3bVaa
+	 qkHCqrKYCZpm7xMpvrrxd2ogrXcoKTpuAhY3GjlWaQLBmfdQOJ87DvGrZo24AV+fAw
+	 kHK9PQIppTLwCQzoeRAyLeYecufHGWe0EVrwSSl4PPEa/CuCcjJ5e09ocNdICaWrj3
+	 HPQzQ3xTsDImw==
+Date: Tue, 8 Dec 2026 11:11:24 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: David Sterba <dsterba@suse.com>, Qu Wenruo <wqu@suse.com>, 
+	Filipe Manana <fdmanana@suse.com>, Boris Burkov <boris@bur.io>, Josef Bacik <josef@toxicpanda.com>
+Cc: Chris Mason <mason@kernel.org>, linux-btrfs@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org
+Subject: btrfs: random 4k overwrites stall on tickets with order-0 folios
+Message-ID: <20261208-busspur-umzog-exhumieren-44e90db1101f@brauner>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -103,104 +56,233 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 
-With index=on or nfs_export=on, overlayfs fails the mount if two lower
-layers on the same filesystem have different idmaps.  It compares the
-idmap objects, but every mount_setattr(MOUNT_ATTR_IDMAP) call allocates
-a new idmap object, even for the same user namespace.  Container
-runtimes, such as podman with --userns=auto, idmap each lower layer
-with its own mount_setattr() call, using the same user namespace, so
-their mount now fails, although all the layers map the same ids.
+Hey everyone,
 
-Add mnt_idmap_equal(), which compares the uid and gid mappings of two
-idmaps, and use it to compare the lower idmaps.
+I've been chasing a slowdown I encountered while getting libuapi16 ready
+for 0.2.0 release. Essentially, it is a tool to generate uapi16
+filesystem or image manifests:
 
-Fixes: 720f40c05b27 ("ovl: reject different lower idmaps on the same fs")
-Closes: https://github.com/podman-container-tools/podman/issues/30442
-Cc: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
-Cc: stable@vger.kernel.org
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
----
- fs/mnt_idmapping.c            | 37 +++++++++++++++++++++++++++++++++++
- fs/overlayfs/super.c          |  2 +-
- include/linux/mnt_idmapping.h |  1 +
- 3 files changed, 39 insertions(+), 1 deletion(-)
+https://uapi-group.org/specifications/specs/file_manifest/
 
-diff --git a/fs/mnt_idmapping.c b/fs/mnt_idmapping.c
-index bed57094cef00..70c3ff74933f7 100644
---- a/fs/mnt_idmapping.c
-+++ b/fs/mnt_idmapping.c
-@@ -340,6 +340,43 @@ void mnt_idmap_put(const struct mnt_idmap *idmap)
- }
- EXPORT_SYMBOL_GPL(mnt_idmap_put);
- 
-+static bool uid_gid_map_equal(const struct uid_gid_map *a,
-+			      const struct uid_gid_map *b)
-+{
-+	u32 nr_extents = a->nr_extents;
-+
-+	if (nr_extents != b->nr_extents)
-+		return false;
-+	if (nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
-+		return !memcmp(a->extent, b->extent,
-+			       nr_extents * sizeof(a->extent[0]));
-+	return !memcmp(a->forward, b->forward,
-+		       nr_extents * sizeof(a->forward[0]));
-+}
-+
-+/**
-+ * mnt_idmap_equal - check whether two idmappings map the same ids
-+ * @a: the first idmapping
-+ * @b: the second idmapping
-+ *
-+ * Each idmapped mount created by mount_setattr() gets its own copy of the
-+ * idmapping, so two mounts idmapped with the same user namespace have
-+ * different idmapping objects.  Compare the mappings themselves.
-+ *
-+ * Return: true if @a and @b map the same ids, false otherwise.
-+ */
-+bool mnt_idmap_equal(const struct mnt_idmap *a, const struct mnt_idmap *b)
-+{
-+	if (a == b)
-+		return true;
-+	/* The nop and invalid idmappings have empty maps */
-+	if (!is_valid_mnt_idmap(a) || !is_valid_mnt_idmap(b))
-+		return false;
-+	return uid_gid_map_equal(&a->uid_map, &b->uid_map) &&
-+	       uid_gid_map_equal(&a->gid_map, &b->gid_map);
-+}
-+EXPORT_SYMBOL_GPL(mnt_idmap_equal);
-+
- int statmount_mnt_idmap(const struct mnt_idmap *idmap, struct seq_file *seq, bool uid_map)
- {
- 	const struct uid_gid_map *map;
-diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
-index e61aab1999d36..36a9d7e1372b9 100644
---- a/fs/overlayfs/super.c
-+++ b/fs/overlayfs/super.c
-@@ -1157,7 +1157,7 @@ static int ovl_get_layers(struct super_block *sb, struct ovl_fs *ofs,
- 
- 			if (!fs->lower_idmap) {
- 				fs->lower_idmap = idmap;
--			} else if (fs->lower_idmap != idmap) {
-+			} else if (!mnt_idmap_equal(fs->lower_idmap, idmap)) {
- 				pr_err("lower layer '%pd2' conflicts with idmap of another lower layer on the same fs, mount with '-o index=off,nfs_export=off' to override.\n",
- 				       l->path.dentry);
- 				iput(trap);
-diff --git a/include/linux/mnt_idmapping.h b/include/linux/mnt_idmapping.h
-index 78eeef4c29965..79f159ae20e34 100644
---- a/include/linux/mnt_idmapping.h
-+++ b/include/linux/mnt_idmapping.h
-@@ -123,6 +123,7 @@ int vfsgid_in_group_p(vfsgid_t vfsgid);
- 
- const struct mnt_idmap *mnt_idmap_get(const struct mnt_idmap *idmap);
- void mnt_idmap_put(const struct mnt_idmap *idmap);
-+bool mnt_idmap_equal(const struct mnt_idmap *a, const struct mnt_idmap *b);
- 
- vfsuid_t make_vfsuid(const struct mnt_idmap *idmap,
- 		     struct user_namespace *fs_userns, kuid_t kuid);
+It's a Rust library with a C shared library and a tool called fsmanifest
+that can be used to write, sign, and verify uapi16 manifests. See
+
+https://asciinema.org/a/1275864
+
+which illustrates how I'm currently integrating this into mkfs.erofs so
+that mkfs.erofs can generate erofs images from uapi16 manifests.
+
+Or a quick demo using the command line tool appended below.
+
+Basically the library was written so these manifests can be as large as
+they want and perform linearly. So I have a external merge sort
+algorithm, a hardlink table, all in an O_TMPFILE scratchfile.
+
+/* End of Preface */
+
+Part of that pattern is random 4k buffered overwrites of a large NOCOW
+file that has been written back once. This is v7.4-rc6 with HZ=100 on a
+fresh 16G btrfs.
+
+What makes the difference is the folio size in the page cache. Same
+file, same extents, same writes: if the overwrites land in the 256k
+folios left behind by the 1M writes that wrote the file, a million of
+them take 7.6s. If the page cache is dropped first, so that the
+overwrites create order-0 folios, they take 51s to 78s. Nearly all of
+that is spent waiting on reservations (77.8s of 81s in a traced run).
+Reproducer below.
+
+As far as I can tell every overwrite becomes a delalloc range of its
+own and holds btrfs_calc_insert_metadata_size(fs_info, 1) (so 256k with
+16k nodes) until its ordered extent completes. On a 16G filesystem a
+couple thousand of those use up what we may overcommit and the writer
+starts waiting on reservations. That's the same for both folio sizes.
+What differs is how much the ticket reclaim writes back per round.
+
+shrink_delalloc() asks btrfs_start_delalloc_roots() for
+(delalloc_bytes >> 3) >> PAGE_SHIFT pages per loop. extent_writepage()
+charges nr_to_write one per folio:
+
+	bio_ctrl->wbc->nr_to_write--;
+
+whereas writeback_iter() charges folio_nr_pages(). And
+writepage_delalloc() raises nr_to_write to the number of pages from the
+start of the folio to the end of the last delalloc range in it:
+
+	delalloc_to_write +=
+		DIV_ROUND_UP(delalloc_end + 1 - page_start, PAGE_SIZE);
+	[...]
+	if (wbc->nr_to_write < delalloc_to_write) {
+		[...]
+		wbc->nr_to_write = min_t(u64, delalloc_to_write, thresh);
+	}
+
+So with 256k folios a single dirty block near the end of a folio lifts
+nr_to_write back up to almost 64 and the flush keeps going: about 8200
+ordered extents per flush round in my traces. With order-0 folios the
+flush writes back what it asked for, an eighth of the outstanding
+ranges, and sleeps a jiffy before the next loop: about 740 ordered
+extents per round.
+
+IOW, the large folio case only does better because the accounting
+overshoots. And the order-0 case is slow because the budget is computed
+from data bytes while each of those 4k ranges holds 256k of metadata.
+
+On a fresh 1T btrfs both take about 3s (2.6s vs 3.0s) because the
+writer practically never waits on a ticket there.
+
+I'm not sure what the right fix is. Boris reworked the pacing of
+shrink_delalloc() in [2] and reverted it again after generic/027 and
+generic/224 broke, so I'm hesitant to suggest anything there.
+
+For now I can work around this in userspace by writing zeroes over a
+block in one go before the random overwrites start, so btrfs keeps it
+in 256k folios. But that relies on two implementation details I'd
+rather not depend on.
+
+Is this known? Am I misreading something?
+
+Thanks!
+Christian
+
+[1]: https://github.com/systemd/uapi16
+[2]: https://lore.kernel.org/r/cover.1775756789.git.boris@bur.io
+
+Demo:
+
+    $ PATH=~/src/git/uapi16/target/release:$PATH
+    $ cd "$(mktemp -d)"
+    $ openssl req -x509 -new -newkey ML-DSA-65 -nodes \
+          -keyout mldsa.key -out mldsa.crt -subj "/CN=fsmanifest demo" \
+          -days 365 -addext keyUsage=critical,digitalSignature \
+          -addext extendedKeyUsage=codeSigning
+    -----
+    $ PATH=~/src/git/uapi16/target/release:$PATH
+    $ cd "$(mktemp -d)"
+    $ openssl req -x509 -new -newkey ML-DSA-65 -nodes \
+          -keyout mldsa.key -out mldsa.crt -subj "/CN=fsmanifest demo" \
+          -days 365 -addext keyUsage=critical,digitalSignature \
+          -addext extendedKeyUsage=codeSigning
+    -----
+    $ mkdir -p tree/sub
+    $ echo hello > tree/hello.txt
+    $ echo world > tree/sub/world.txt
+    $ ln -s hello.txt tree/link
+    $ fsmanifest generate --private-key=mldsa.key --certificate=mldsa.crt \
+          tree tree.manifest
+    $ fsmanifest check --verify=mldsa.crt tree.manifest && echo verified
+    verified
+    $ jq --seq -c 'if .data then .data |= .[:40] + "..." else . end' tree.manifest
+    {"gid":1002,"mediaType":"application/vnd.uapi.16.manifest","mode":509,"order":"codepoint","uid":1002}
+    {"gid":1002,"mode":436,"name":"hello.txt","sha256":"5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03","size":6,"uid":1002}
+    {"contents":[{"literal":"aGVsbG8udHh0"}],"gid":1002,"name":"link","size":9,"type":"lnk","uid":1002}
+    {"gid":1002,"mode":509,"name":"sub","type":"dir","uid":1002}
+    {"gid":1002,"mode":436,"name":"sub/world.txt","sha256":"e258d248fda94c63753607f7c4494ee0fcbe92f1a76bfdac795c9d84101eb317","size":6,"uid":1002}
+    {"data":"MIIjwwYJKoZIhvcNAQcCoIIjtDCCI7ACAQExDTAL...","key":"259b6064ae89a041391dc0d969348aae67e710b8c7b830ad8e41ab1258a3b17f","mechanism":"pkcs7","mediaType":"application/vnd.uapi.16.sign
+  ature"}
+    {"mediaType":"application/vnd.uapi.16.trailer"}
+    $ jq --seq -r 'select(.data).data' tree.manifest | base64 -d |
+          openssl cms -cmsout -print -inform DER | grep -A1 signatureAlgorithm
+            signatureAlgorithm:
+              algorithm: ML-DSA-65 (2.16.840.1.101.3.4.3.18)
+    $ sed 's/"size":6/"size":7/' tree.manifest > bad.manifest
+    $ fsmanifest check --verify=mldsa.crt bad.manifest || echo refused
+    fsmanifest: bad.manifest: no pkcs7 signature verifies against the keys of mldsa.crt
+    refused
+
+Reproducer:
+
+  # truncate -s 16G /var/tmp/btrfs.img
+  # mkfs.btrfs -q /var/tmp/btrfs.img
+  # mount -o loop /var/tmp/btrfs.img /mnt
+  # gcc -O2 -o rw4k rw4k.c
+  # ./rw4k /mnt/f keep
+  # ./rw4k /mnt/f drop
+
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Random 4k overwrites of a 1G NOCOW file. The file is written with 1M
+ * writes and fdatasync()ed first. With "keep" the overwrites land in the
+ * large folios those writes left in the page cache. With "drop" the page
+ * cache is dropped first, so the overwrites create order-0 folios over
+ * the very same extents.
+ */
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <linux/fs.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <time.h>
+#include <unistd.h>
+
+#define FILE_SIZE (1ULL << 30)
+#define NR_WRITES 1000000
+
+static void die(const char *what)
+{
+	perror(what);
+	exit(EXIT_FAILURE);
+}
+
+static double now(void)
+{
+	struct timespec ts;
+
+	clock_gettime(CLOCK_MONOTONIC, &ts);
+	return ts.tv_sec + ts.tv_nsec / 1e9;
+}
+
+int main(int argc, char *argv[])
+{
+	static char buf[1 << 20];
+	uint64_t x = 1;
+	int fd, flags = 0;
+	double start;
+
+	if (argc != 3 || (strcmp(argv[2], "keep") && strcmp(argv[2], "drop"))) {
+		fprintf(stderr, "usage: %s FILE keep|drop\n", argv[0]);
+		return EXIT_FAILURE;
+	}
+
+	fd = open(argv[1], O_RDWR | O_CREAT | O_TRUNC, 0600);
+	if (fd < 0)
+		die("open");
+	if (ioctl(fd, FS_IOC_GETFLAGS, &flags))
+		die("FS_IOC_GETFLAGS");
+	flags |= FS_NOCOW_FL;
+	if (ioctl(fd, FS_IOC_SETFLAGS, &flags))
+		die("FS_IOC_SETFLAGS");
+
+	for (uint64_t pos = 0; pos < FILE_SIZE; pos += sizeof(buf))
+		if (pwrite(fd, buf, sizeof(buf), pos) != sizeof(buf))
+			die("pwrite");
+	if (fdatasync(fd))
+		die("fdatasync");
+	if (!strcmp(argv[2], "drop")) {
+		errno = posix_fadvise(fd, 0, FILE_SIZE, POSIX_FADV_DONTNEED);
+		if (errno)
+			die("posix_fadvise");
+	}
+
+	start = now();
+	for (int i = 0; i < NR_WRITES; i++) {
+		off_t pos;
+
+		x = x * 6364136223846793005ULL + 1442695040888963407ULL;
+		pos = (x >> 33) % (FILE_SIZE / 4096) * 4096;
+		if (pwrite(fd, buf, 4096, pos) != 4096)
+			die("pwrite");
+	}
+	printf("%s: %d random 4k overwrites in %.1fs\n", argv[2], NR_WRITES,
+	       now() - start);
+	return EXIT_SUCCESS;
+}
+
 -- 
-2.56.1
-
