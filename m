@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741575;
-	b=gGpzz0Q7jSviB60pQyLA5Ii96zbeY7amw2Sxx+RV6pa/01FzDXxI/i32foIgIbb9i0vE
-	 aJGTbtpNL8LaaAOhJ/Xf23F7Kfhfl4iL5YQHYW1kOaTAn6+rDa+5OhykmGDMET3AqX1AX
-	 snBoWHl7k3B/gFLMmRkfJlzcXKa192dFx/qRxSoTDFB2muQ7kiCnCxlSDmJlSObQxtChh
-	 q/FNYLXn0+C4cIuOag3697pOZuvKjE7uY2SHqTsov7dC3UM0szzG//GzV3tT4LKD8s6qY
-	 tri+S3fblKYXPxEycSimGmUmuHoV36sSFvmBZNU7BCjzYVX+ovQZEXL7sWAroYHX9Tw==
+	t=1796741589;
+	b=K12Ca7CINyOHKwW30Dj8JJJGIQgdTY1IO/oE1p882Bt37P2VF7Z+Zv2IzFf3k4epZYsG
+	 V7CQZ9Z7QwQ32KUcVfRvsSmhhyXYf5s5giRd/v5BIP1znJ0/G/MhgnyrUnkkp0vP7CNkW
+	 OlHaY30ct/PhMMVPEfLzuYmt0APn2vok/ZthkM1oP3ycu5L+n0E/ML7BdLg8Pn7hvkWfm
+	 TKK1wEOcfQ4kRpCprxjmtlZbvZ9rlfRK9BPPCNxDFSt4H6/KiKhI+g28jb4ZoevrfxUP2
+	 jFUlYOJ+NZnL48J/17Fq0SThPWbsPP4oILNNeetghUgUsJ94LzLUDQMA4JIwKcafzHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741589;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=sg/qAzlnaPT13uu2OMdg+C+XF0iFmsBqfzIOlolCs+E=;
-	b=vXZEzSbZ6J7DTNenG0sSgtCDaFSX8VJ/WvWOlo/lw2g+O+zouqoP/7RPrNddYi0bhF84
-	 CTRXfObQFjToXL98jFRGyu9mI0Bszu5FQWgTDBLUFRQjO2E041Fr6WCF1adxGMmWs3L1k
-	 WFPg3v9zwdFGHhRQqYqlg55YgJizZa9GLf3GWE/0z0RGdTK+gqCv1R8MAVxZT4qdCNmM8
-	 p1telOSlqGGE41YoSEgzIeHgiNhzq3N7ocuATXPS1IzC90lgyAhi3Nlgu0OkuSYWhteiF
-	 NTz6OLESLLBij9KgpM6qCz8f14GDEGGUSSRAJknHKP7fScdzX0tqpAT7CLY67P0oGqw==
+	bh=9Mn/GrK+u8x2JNNkxhk1w4ZTPDI6tIa2maENK1sb5bQ=;
+	b=A0MBlqdV6Dx5vzzExedqEr1n+/vJnIjA+XJvOSLptr47aPTcD+H97hoEhw9+tLBDCHhd
+	 Cdxjkl0IyQg4EVcl+LlK5XXqNF+J+LUPTLD78tz2/QMcpRrPk+BzxDPnwjbb4jfZHa5HY
+	 KcGhu1O/o8ngXz9dKaz+JmQfPfN0ZHi3/EZteePeoMPFVYx2Alx14r895QkrcbNzeimFJ
+	 /F4i6iUpLJaifiA1AgUx8YBH12wNCFbHHcl7k/tR8RYF4VjSFh8fxrDJJQFkPO2BSKwhy
+	 7bqQpSgYaehuQ08cg+jsKSqOxjshanIhczZGKoFFW3hDFaLrx7QnplGaqYQxyc6EF4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U++WQhgD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HPcHIiaC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F238A606A31D;
-	Tue,  8 Dec 2026 14:52:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E57606A31D;
+	Tue,  8 Dec 2026 14:53:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U++WQhgD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 117C31F00A12;
-	Tue,  8 Dec 2026 14:52:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HPcHIiaC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1098D1F00936;
+	Tue,  8 Dec 2026 14:52:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741574;
-	bh=sg/qAzlnaPT13uu2OMdg+C+XF0iFmsBqfzIOlolCs+E=;
+	s=k20260515; t=1796741588;
+	bh=9Mn/GrK+u8x2JNNkxhk1w4ZTPDI6tIa2maENK1sb5bQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=U++WQhgD5/mRrWMVqqjgNb7iACEHjJARYnEgEdVnlYv6C8ZYaRL9kVBfxx48ahYSl
-	 cxNkuIwRzSQv25eeJ0Qlu2Zk5cQOlOrw61GcoHSJxDbms3fFVtvBcd156CsFSNVPBW
-	 hqVvgh2beICDBAiqhIk+xBTcldJtLEsFmxGteLVn3mj1ZeTg6N31VeGVY4K0jF8kla
-	 QsxzJLryiavQDZ58WU7Hsuc2VazEYQn5r5MfBoqHE1PJBTkc/ZakOwbf4qrEdZ5tYU
-	 o7bbLwr8ES7hb/9JSVzeQHTvVFDcNiHnPm18FaNbq2GXFupEVUVLzEakhJDJe74e0T
-	 b1pouIelEJAaQ==
+	b=HPcHIiaC/2F+QeI2wV2INRyEErmAWBE9+FEzovX3d4D2S3hKFJPxdyALi1c8/WYrv
+	 nUKUHoN7buhYPBaGgG8csFf/R8wz70IAxa0JnxpY0chFokUQUCnv5uk24yaYQDzhMW
+	 lsBAhgKYjEZ9s+Gj0gmnndmfV67tqnW+EQI6m/mZkHJHXtbHHRmfGRK8AHafHuIPvj
+	 F2niyHY5idyIasyiviSkFvIZ+1oXmJtN4juzSfRuIm9mRRQlr+puaFBCLBPDly8eFE
+	 +UAe/bA4BSl6vnZfJzxwFIPyVKPzrFgQgIREeUpjl0m3bp/XchiOmcpAXUh9Nkd4Z1
+	 uHHHTcE3OjdiQ==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 08 Dec 2026 15:50:02 +0100
-Subject: [PATCH v3 10/33] mm/hugetlb_cma: reset hugetlb_cma_size if the
- arch doesn't support it
+Date: Tue, 08 Dec 2026 15:50:03 +0100
+Subject: [PATCH v3 11/33] mm/hugetlb: fix truncated copy result in
+ UFFDIO_COPY
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-hugetlb_fixes_2-v3-10-c58829b0625c@kernel.org>
+Message-Id: <20261208-hugetlb_fixes_2-v3-11-c58829b0625c@kernel.org>
 References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -96,69 +96,66 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
  Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- Sashiko <sashiko-bot@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ stable@vger.kernel.org, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
  "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2030; i=david@kernel.org;
- h=from:subject:message-id; bh=DK/e/Ek8RirfV+edapiRM6ZCJe8ZsTcvmzyai5ALWh0=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCU6n7afyyox3by4sb23Rtm5u64gkiPUtfHLseBzn
- /MdK/92lLIwiHEwyIopsgQF3zd4+XJdbbUbHzPMHFYmkCEMXJwCMBEOQUaGX1fkMx+G8LbfTBA2
- 5/Fc/kFtue1vqRuZ1W6ON5f+vzHpByNDT9+9i78XqZ0+unnWFI66yBVtU5d4XFZ+Y8yvXTrv9fo
- 0bgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1785; i=david@kernel.org;
+ h=from:subject:message-id; bh=yHz3VG4R+5jDix2Aldx4LQtWwj1exNNKgRnSy+uh8dE=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCX2MfA1Wy8u3275h8nhpVfhyko/fRHTDsNIbzY1E
+ 4bbvwU6SlkYxDgYZMUUWYKC7xu8fLmuttqNjxlmDisTyBAGLk4BmMj9kwz/9Pp/vtdmXPfdtjZ8
+ Opeib0nJhdvvBZmdmKutbZJTxI44MTI0rci7KmqxKfC++o6T1lX39s6xkRTeLBS+4OPtBPl7Gny
+ MAA==
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-With hugetlb_cma=, hugetlb_cma_reserve() reserves CMA areas for gigantic
-huge pages. If it ends up not reserving anything, it sets
-hugetlb_cma_size to 0, as it is the signal to the rest of hugetlb that
-the hugetlb CMA area exists.
+From: Chris Mason <mason@kernel.org>
 
-However, if the architecture does not support hugetlb CMA,
-hugetlb_cma_reserve() only warns and returns, but leaves
-hugetlb_cma_size as set by the command line.
+Folios that span more bytes than can fit into an unsigned integer (e.g.,
+16 GiB folios on arm64) are problematic with UFFDIO_COPY: the result
+from copy_folio_from_user() can be truncated, possibly indicating
+success instead of an error.
 
-Consequently, we skip the boot-time allocation of gigantic huge pages,
-which matters on architectures where gigantic huge pages are allocated at
-boot, like powerpc with the hash MMU in an LPAR, where the firmware
-provides 16G pages. Further, we disable demotion of small huge pages and
-don't clear hugetlb_cma_only, so gigantic huge pages cannot be allocated
-at all.
+We will then continue with the folio that has stale data, and make it
+accessible to user space.
 
-This only affects architectures with gigantic huge pages but without
-hugetlb CMA support, such as sparc64, sh, or powerpc with the hash MMU in
-an LPAR.
+For example, if copy_folio_from_user() fails such that the number of
+bytes not copied is a multiple of 4 GiB, we'll get an effective ret ==
+0.
 
-The fix is trivial, so let's just reset hugetlb_cma_size like we do on
-the other paths that don't reserve anything.
+Let's fix it by simply testing the return value directly.
 
-This has low urgency, as it requires passing hugetlb_cma= on one of these
-architectures. No need to CC stable.
+This has medium urgency, as it's an information leak.
 
-Fixes: dbda8feadfa4 ("mm/hugetlb: avoid hardcoding while checking if cma is enabled")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Cc: linuxppc-dev@lists.ozlabs.org
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Fixes: 8fb5debc5fcd ("userfaultfd: hugetlbfs: add hugetlb_mcopy_atomic_pte for userfaultfd support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: cleanup code and description ]
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/hugetlb_cma.c | 1 +
- 1 file changed, 1 insertion(+)
+ mm/hugetlb.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/mm/hugetlb_cma.c b/mm/hugetlb_cma.c
-index 3e5a30571524a..0a63197a9fc9c 100644
---- a/mm/hugetlb_cma.c
-+++ b/mm/hugetlb_cma.c
-@@ -249,6 +249,7 @@ void __init hugetlb_cma_reserve(void)
- 	order = arch_hugetlb_cma_order();
- 	if (!order) {
- 		pr_warn("hugetlb_cma: the option isn't supported by current arch\n");
-+		hugetlb_cma_size = 0;
- 		return;
- 	}
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index 3a6b1af3f5c75..c3478c4d3eccd 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -6608,11 +6608,8 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 			goto out;
+ 		}
  
+-		ret = copy_folio_from_user(folio, (const void __user *) src_addr,
+-					   false);
+-
+ 		/* fallback to copy_from_user outside mmap_lock */
+-		if (unlikely(ret)) {
++		if (unlikely(copy_folio_from_user(folio, (const void __user *)src_addr, false))) {
+ 			ret = -ENOENT;
+ 			/* Free the allocated folio which may have
+ 			 * consumed a reservation.
 
 -- 
 2.56.1
