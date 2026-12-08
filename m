@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741676;
-	b=Ba4iimqar6nECHUfpbmYXykYsbuTQFN/bQ15jd8PV5/6X0yImIWUtzcuwfDa6Oim9txd
-	 tOTqiRF1bEBbovs/rSRbpvxmmz1HWVl6IMCHab/s4lpSsNPjWArdaKsjZVU0WWzrrxUq2
-	 GROU8fjMUsOAG0pkQHzb3nlrJ3bcYpiFsjSvU9fNyODHBvdDA408gOPNR5ZhYLxCwJ61d
-	 cnl25jGZDlTjZuf6T71w1+OH+/9AcIwoxo6fsitez/MWGDM1JYRkkFyTdghTFgzIJz4T6
-	 +aY0YejhU07cgULMi2STiltTBySAxbtix0AZmic0q4rSa5y0cCesOKYt3zCCqd2GkCA==
+	t=1796741692;
+	b=3Vqlc5+lcOJ3rluYIBgwr9LIeU/FesBzBdeKbLf16Wa16KpVyigaT16R9XRtoiuy/bat
+	 qU5HCraqmVLBD1VhaDzrO7BZvJXuwwTI4J5zaLezHUq/tIcL7csFccE1A70E1mS5HwLZW
+	 GokWxuY3xRpUyMqff5eg9CVIBDod9f1Md3YBEFqlwnkgfUqew1hYoj6IFkqDn7e33n8h5
+	 ljF//5ZYOcp/1EwNilEV7iFCpfYFM9EXWLR22xAla/hCLzoV936yi5xMEwJel3ERLXvHP
+	 sWbzg5O3xipsifCwtOujmkxPU6ljn01Z64xRfMC9sTN3A5Jp8wXlrXldDyWQgJr8hfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741692;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=9oouyHxGeCqdLNTgs8mJG3YqyeZ0y+Q8CO4peTPowFI=;
-	b=utch6p8h/e+UL3ZcRD0t1QAxWGrpNTi7wZsHYXuFSM3jJ16fCnC/Aqn+Trbo1CmAoHtY
-	 qtNrASFKbMQ6owWxucnEJfKwcNWrFJAgZtttib63oZTLbcxrjGTu742zLiLp3+ycWQj30
-	 df2gJGZul4RfCWAqcOuIzyOft4OWy2h/yj36aTj1W+6BNimh1nD1eyNhuOTwzKobpuit8
-	 +Yk8OPWglnsApLYCkdfwOO+QwsH39Ue+OTT7tRAfbvTVOtuvVX0bny64X2kFQulILtjfJ
-	 EuFLBEu/qmAh97qKuOKOnRIm/Hakfmm8dIXepsYhEHS1d1soFiQ84SVtjbz99GLI3TA==
+	bh=xIi8MSenfrxVaLyOMrNzlqNShw5jZB0LXfZMJkdW7Fc=;
+	b=K+5RaMdxcgrTjpwF5/Ex/ETNH0YtDSPvyK7herrllBIfiCnwF7TfJ2a2R1iOY+faSeOF
+	 hjJw8xYiRTHynKAJrH29hEAqAHy70u6jxgLY6pcPHEE3iFh7186TnIMVYhJZvLXG8bAIS
+	 nubirJe+/V2wyf1w/JkbyqjRrayorQYZ1YbaVg8s7bt+ceQxpjcTRYpL4XJy/oGK1nuKX
+	 nwGwTzeA+x5zFhwbCKxlvQV+GN6CfuX8IirlVJ7H/9hzD3MFCXaAK8QgBRYJtlodDyAsU
+	 lRvJgtDvcqlh9C4oD9myX6iYgsc58cq1LSwAp7pB9QkcMPWm05vuENHYditcrz29L7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQavj6W8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SjX2pRkW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 772A5606A33E;
-	Tue,  8 Dec 2026 14:54:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D7C606A32D;
+	Tue,  8 Dec 2026 14:54:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQavj6W8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F4721F0092B;
-	Tue,  8 Dec 2026 14:54:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SjX2pRkW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99D671F0092B;
+	Tue,  8 Dec 2026 14:54:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741676;
-	bh=9oouyHxGeCqdLNTgs8mJG3YqyeZ0y+Q8CO4peTPowFI=;
+	s=k20260515; t=1796741691;
+	bh=xIi8MSenfrxVaLyOMrNzlqNShw5jZB0LXfZMJkdW7Fc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=hQavj6W86LXlYouV3mrdeqbEfIbjbK0bDrLzWacy3fkGbcXC9Fy/cD4iC+lVAejzL
-	 JUdzLISvxKlHhFXrAbkyi/y1m+sV0deqASBO9y6SRMJjpxrqN9xFnPQBo/gAzPu3Cq
-	 AttY256H78ZGi49dq52ifyC+0axRVmQ+tF2oLw1SBQg30rjSHYS08WntLgl7/r6OU7
-	 LWMaDvo+Mn1hAt1bpQhpe+ucqGzNDjDnZUGP09Bjt0Lako/X6nfiA84X9O3DpC9Rn+
-	 hvWcJiZ0jgDgqZouzQSgYdMnX54x//VLPO87B6+bKtsn/7s/lMyjtH8LDe0z3G8/Xr
-	 /NyYsrXlnIC+g==
+	b=SjX2pRkWNIi9kHlvsArlqjnEr6ESVm1xobhIU5wm3x6S7B7wtandCWsrHhbPGoIZb
+	 CxL3rdNuNSyAsa9wJdJEWeqyzXayGGQv2Xco4L7GYYoBGNC5OT+BkxFVGjHVBNUdaT
+	 g0wPLt5eNMw3iyWleAk8CmIAsjrsDA/6u+WAtbeABO+eNPUmWT1CoGSif2y25D8yKG
+	 V5hNA3ho/p3OgckgPnFo44ZuvXa2AhALXTbsKgwht3N/IcTGZDGxCiJ4NDaHWklDvN
+	 0eAKzEodchY1ZwKyb4GnfdKNHS9Be/0/kU0t/G1bIL3X2RmS3sKcaqbUUrsU0yXF7b
+	 6SA+ZARxq/C+A==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 08 Dec 2026 15:50:09 +0100
-Subject: [PATCH v3 17/33] hugetlbfs: don't overflow the end of the unmap
- range on 32-bit
+Date: Tue, 08 Dec 2026 15:50:10 +0100
+Subject: [PATCH v3 18/33] hugetlbfs: recheck the vma range after the lock
+ wait
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-hugetlb_fixes_2-v3-17-c58829b0625c@kernel.org>
+Message-Id: <20261208-hugetlb_fixes_2-v3-18-c58829b0625c@kernel.org>
 References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -96,84 +96,101 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
  Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
+ stable@vger.kernel.org, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
  "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2799; i=david@kernel.org;
- h=from:subject:message-id; bh=ngYG6pk3fXiU5AZCjHHhuqSN//IFFgZGzmDoMfyyiuQ=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCX2vsop8XNSSd2650Z9M/d6X6e4wLN6/qdcTnu0p
- qq9u7ajo5SFQYyDQVZMkSUo+L7By5fraqvd+Jhh5rAygQxh4OIUgIl8ZWD4X8Usd/j2RaVT58MX
- KhdbceW7Png3V1KPS2j3Kb6WADYhDYbf7P//uoZskI04P+sqS4YN42WDHU++TZf7Jc9irla/8Ys
- wLwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3565; i=david@kernel.org;
+ h=from:subject:message-id; bh=zEum1P8MkUenfMjGHBh04smXT7fa2TD12tc7eXJnMHw=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCWXvsliWeD+Mdp8qUPkR/O70k9nsh9Yucj+k159o
+ sDZsxvfdZSyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjCRj+aMDGefMF1wCXw+VUEy
+ pbo09NJc1ekfTrX6381gOB1qIu18cSMjw9/K3Z5My5dl7+2v2rNx2ZGjEu6nWeV+a2cs1oiffuL
+ 2A1YA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-When truncating a file or punching a hole, hugetlb_vmdelete_list() uses
-vma_offset_end() to translate the end of the range in the file to an
-address in the VMA, limited to the end of the VMA.
+From: Chris Mason <mason@kernel.org>
 
-However, the end of the range can lie far beyond the end of the VMA, and
-on 32-bit, calculating the address can overflow before we limit it.
+A hole punch or a truncation of a hugetlb file that races with a split
+of a shared vma can lead to a use-after-free read of a page table, and
+to an MMU notifier range with end <= start, which trips a WARN_ON_ONCE()
+in KVM.
 
-Consequently, we might unmap only part of the VMA, or nothing at all. For
-example, when punching a hole covering the first 4.5 GiB of a file that
-is mapped by a 1 GiB VMA, we only unmap the first 512 MiB of that VMA.
-hugetlb_unmap_file_folio() later unmaps the page cache folios, but
-anonymous folios in private mappings, and for example poison markers,
-stay in the hole.
+hugetlb_unmap_file_folio() computes the address of the folio in a vma
+and walks the page tables to unmap the folio. As free_pgtables() unlinks
+a vma from the rmap tree before it frees its page tables, i_mmap_rwsem
+does not protect page tables outside of the vma, so walking them can
+result in a use-after-free read.
 
-Let's fix it by checking whether the range ends beyond the VMA before
-calculating the address, which also simplifies the code.
+The rmap tree walk guarantees that a found vma spans our folio. However,
+when we have to fall back to locking the vma lock first and drop the
+i_mmap_rwsem, we don't check whether that is still the case after we
+acquired the vma lock and the i_mmap_rwsem. The following is then
+possible:
 
-This has low urgency, as it requires 32-bit and punching a hole that
-extends 4 GiB or more past the start of a mapping. No need to CC stable.
+    hugetlb_unmap_file_folio()          __split_vma(), new_below == 0
+    ==========================          =============================
+    hugetlb_vma_trylock_write() fails
+    i_mmap_unlock_write()
+    down_write(&vma_lock->rw_sema)
+                                        vma_prepare()
+                                          i_mmap_lock_write()
+                                        vma->vm_end = addr
+                                        vma_complete()
+                                          i_mmap_unlock_write()
+    i_mmap_lock_write()
+    vma_lock->vma is not NULL
+    vma_offset_start() >= vma->vm_end
+    vma_offset_end() == vma->vm_end
+    hugetlb_vma_maps_pfn(vma, v_start)
+    unmap_hugepage_range(vma, v_start, v_end)
 
-Fixes: 1bfad99ab425 ("hugetlbfs: hugetlb_vmtruncate_list() needs to take a range to delete")
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Similarly, a split with new_below == 1, where the vma keeps the upper
+part and vm_start and vm_pgoff move up, or shrinking the vma with
+mremap() can leave the vma not covering our folio.
+
+Let's fix it by checking whether the possibly split vma still spans our
+folio. Add a VM_WARN_ON_ONCE() to highlight the problem that was
+previously missed.
+
+This has medium urgency, as this is triggerable by unprivileged users.
+
+Fixes: 40549ba8f8e0 ("hugetlb: use new vma_lock for pmd sharing synchronization")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: adjust comment and description ]
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- fs/hugetlbfs/inode.c | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+ fs/hugetlbfs/inode.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index 81c5a3efdc4dc..f818e157e47b2 100644
+index f818e157e47b2..dc91c1b2a73bc 100644
 --- a/fs/hugetlbfs/inode.c
 +++ b/fs/hugetlbfs/inode.c
-@@ -346,10 +346,10 @@ static bool hugetlb_vma_maps_pfn(struct vm_area_struct *vma,
- }
+@@ -439,10 +439,11 @@ static void hugetlb_unmap_file_folio(struct hstate *h,
+ 		i_mmap_lock_write(mapping);
  
- /*
-- * Can vma_offset_start/vma_offset_end overflow on 32-bit arches?
-- * No, because the interval tree returns us only those vmas
-- * which overlap the truncated area starting at pgoff,
-- * and no vma on a 32-bit arch can span beyond the 4GB.
-+ * The interval tree returns only VMAs that overlap the range starting at
-+ * start, so vma_offset_start() stays within the VMA on 32-bit.
-+ * The end can lie far beyond the VMA.  vma_offset_end() must check the
-+ * page offset before converting it to an address.
-  */
- static unsigned long vma_offset_start(struct vm_area_struct *vma, pgoff_t start)
- {
-@@ -363,15 +363,12 @@ static unsigned long vma_offset_start(struct vm_area_struct *vma, pgoff_t start)
- 
- static unsigned long vma_offset_end(struct vm_area_struct *vma, pgoff_t end)
- {
--	unsigned long t_end;
-+	const pgoff_t nr_pages = end - vma->vm_pgoff;
- 
--	if (!end)
-+	if (!end || nr_pages >= vma_pages(vma))
- 		return vma->vm_end;
- 
--	t_end = ((end - vma->vm_pgoff) << PAGE_SHIFT) + vma->vm_start;
--	if (t_end > vma->vm_end)
--		t_end = vma->vm_end;
--	return t_end;
-+	return vma->vm_start + (nr_pages << PAGE_SHIFT);
- }
- 
- /*
+ 		vma = vma_lock->vma;
+-		if (!vma) {
++		if (!vma || vma_start_pgoff(vma) >= end || vma_end_pgoff(vma) <= start) {
+ 			/*
+-			 * If lock is no longer attached to vma, then just
+-			 * unlock, drop our reference and retry looking for
++			 * If the lock is no longer attached to this vma, or if
++			 * the vma changed and no longer covers the folio, then
++			 * just unlock, drop our reference and retry looking for
+ 			 * other vmas.
+ 			 */
+ 			up_write(&vma_lock->rw_sema);
+@@ -456,6 +457,7 @@ static void hugetlb_unmap_file_folio(struct hstate *h,
+ 		 */
+ 		v_start = vma_offset_start(vma, start);
+ 		v_end = vma_offset_end(vma, end);
++		VM_WARN_ON_ONCE(v_start >= v_end);
+ 		if (hugetlb_vma_maps_pfn(vma, v_start, pfn))
+ 			unmap_hugepage_range(vma, v_start, v_end, NULL,
+ 					     ZAP_FLAG_DROP_MARKER);
 
 -- 
 2.56.1
