@@ -1,53 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796714534;
-	b=IEbIjNMboz0l7Y4dVxnEGjdlZ7edG2z6+Ukwv56Tzg2fnRZCLHP82937PpATMrITp+BZ
-	 1+FEiIGvz/v801ZT5iBMQ7dfztWzMCVBRY6KMq3MAeU9GlC2hYaRHV7dF0Z+kBbBAgx6i
-	 frtB0S9BNg1bKrN0Z4weNbGi6nNvlJJ2cJzpNP7Epwryj0UjZp41DjtzBw2NAPac+tKKE
-	 3N13Z03+5gBs/53sp1GLIIULB8hkS+Z4NbgrPRZ4nyamCSZ1O6VNB4LcQmhFdQlpJuTTW
-	 bOhmKjep2d8bjckCLn7XH462Lj3K09TByEbzg2bP0kCOYAGb+lrn7sV7WL6wZnOXJrw==
+	t=1796715488;
+	b=SnvjdaPWxXssYl8ry1eIBgFGp0cg7fmJhuxQOphyrbAY7zf2gVLSUfNQ8xqm8P4KTjKg
+	 MC3N06reBOOd8evBEH7RV+sYUFD/bslDlozCBevgKGNL7vfA4yWig2j4JwxIGO1uR2Et/
+	 DMaj5loUecgs8A94dHZo0CUDXWxsI64/jvtdArnGOxoTF2GggOO0Im2mqU2DiaI67zQw6
+	 JaO5LCURBL0oJHwygAPROhWTqRU5uIwwjQY50cAsdIZ2DWteHfdm8NCta0oJSOj2r4fLS
+	 CK8w8yima7KzaX0rmOLeIkNZJpag1wN2NQ3OwXh4Ok6+iZedRBPPhC72qK95PXVxikg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796714534;
-	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nrAVXbLbkJmy7OE3QfQNaG8BFjYWM3fa5A6sO0vhd1Y=;
-	b=U4yUvPp3dTF7Za9jkAYwaKmDPIrjy27xud+t2ZHAsdfZ3Tngxwh61tkwmr+QVwJO5Yg6
-	 7h+/VtZPNLvp/iIbs42mqrd20B3dSQGwv6BROJ0VUU1r0Det025wgDu9gdGkKd+QUx2Qd
-	 nuj6Dj2cRrISJAoCaSYhF7S80h0iAWbRn/JeQtFQnzNt/KQTIeCJ1omLEoOQcMrLxc+D5
-	 kYge6JNjc9rj09C8Pc2NlyjQ7AQcP2z2pzkasqE6JVGkHY3pM3q0MZ7wJ5Tb5jrd2GJZW
-	 8WI3ekR/oAkC+dk/zWPthUBNbZOFPK4rrA/nFupmTBqp8nmTUJuy4rd3CxjzmiDFIvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715488;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
+	b=KuR0xto6kfAr2UM3okAIWUODFgOeYUt6K1Qj64cShOQoXjsTYwJeOGChF7QyX7tIV2oH
+	 aXPP9GUl0nbgPiyV61nQZLnnsTBc4cec2RY4RSSYDatbjuYqU5hCnrJCB0Zw553vn7IM2
+	 INunV5SRKf2VRACcUe2CrzyyVsRy1jagvIxPAT6vnkssN5WbctAIny4NK2zyIShQ/E8zX
+	 JvppMvd9i9/qxCWvF9BehhW5Fh3yQqiLcvf7XA1YZWhpPQxQQuCJ+hyBdf220uR3FdJ8K
+	 tFP7SnruIpXGhwz4Rx+a05SWV1U65/AuczdM4tN7wI4kRFHVz2abA/GVs5NQPo/XsWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WG3uzjfe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8D4A606A31D
-	for <linux-fsdevel@vger.kernel.org>; Tue,  8 Dec 2026 07:22:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WG3uzjfe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E26D21F00A17;
-	Tue,  8 Dec 2026 07:22:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796714534;
-	bh=nrAVXbLbkJmy7OE3QfQNaG8BFjYWM3fa5A6sO0vhd1Y=;
-	h=From:To:Subject:Date;
-	b=WG3uzjfeyUVxQ4Et8tDj1r2JqVqkTg75599p236jUKWebudPkfvIbfn5KtiMaqlU2
-	 jP4+OK3X+j6IOaEGFyq0J2fIFrXQ+odsmzVZCGDMykDNupjjLAeU+bJ/NqJg2ML9x6
-	 OMgQ+JrmEWwVUgsa4Y5AdXWuBGMU7/rTkua5X0LiTmqdb3YGGsY+fLcgv97XBoHXCn
-	 menGk2uRlxZWDmX6eWyO9+b7gq8gvMx1ggqwnvqqcYMotTGeUrnZfA3C1gYUyWBLrj
-	 TzgvdMON5aLb6u0IxDU72d8EbcNy52yMvCStZnDgDXeZfovtbnyQrEupXh7Za2HPyg
-	 qT984YMTZoQBw==
-From: Damien Le Moal <dlemoal@kernel.org>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH] fs: change wakeup_flusher_threads_bdi() to a static function
-Date: Tue,  8 Dec 2026 16:22:12 +0900
-Message-ID: <20261208072212.370891-1-dlemoal@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2503A606A32F;
+	Tue,  8 Dec 2026 07:38:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2503A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id D5F7468CFE; Tue,  8 Dec 2026 08:38:04 +0100 (CET)
+Date: Tue, 8 Dec 2026 08:38:04 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Andrey Albershteyn <aalbersh@kernel.org>
+Cc: fsdevel <linux-fsdevel@vger.kernel.org>,
+	linux-ext4 <linux-ext4@vger.kernel.org>,
+	linux-btrfs <linux-btrfs@vger.kernel.org>,
+	linux-f2fs <linux-f2fs-devel@lists.sourceforge.net>,
+	Eric Biggers <ebiggers@kernel.org>, Christoph Hellwig <hch@lst.de>,
+	Carlos Maiolino <cem@kernel.org>,
+	fsverity <fsverity@lists.linux.dev>,
+	linux-xfs <linux-xfs@vger.kernel.org>,
+	Christian Brauner <brauner@kernel.org>, david@fromorbit.com
+Subject: Re: [PATCH v21 14/23] xfs: add XFS_BMAPI_UNWRITTEN to unmap
+ unwritten extents in __xfs_bunmapi()
+Message-ID: <20261208073804.GD29399@lst.de>
+References: <20261207171031.147822-1-aalbersh@kernel.org> <20261207171031.147822-15-aalbersh@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -57,47 +55,12 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207171031.147822-15-aalbersh@kernel.org>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-wakeup_flusher_threads_bdi() is called only from fs/fs-writeback.c where
-this function is defined. So there is no need to declare it in
-include/linux/writeback.h. Change this function to be static.
-No functional changes.
+Looks good:
 
-Signed-off-by: Damien Le Moal <dlemoal@kernel.org>
----
- fs/fs-writeback.c         | 4 ++--
- include/linux/writeback.h | 2 --
- 2 files changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-index c96b1da40679..b5898958fe38 100644
---- a/fs/fs-writeback.c
-+++ b/fs/fs-writeback.c
-@@ -2629,8 +2629,8 @@ static void __wakeup_flusher_threads_bdi(struct backing_dev_info *bdi,
- 		wb_start_writeback(wb, reason);
- }
- 
--void wakeup_flusher_threads_bdi(struct backing_dev_info *bdi,
--				enum wb_reason reason)
-+static void wakeup_flusher_threads_bdi(struct backing_dev_info *bdi,
-+				       enum wb_reason reason)
- {
- 	rcu_read_lock();
- 	__wakeup_flusher_threads_bdi(bdi, reason);
-diff --git a/include/linux/writeback.h b/include/linux/writeback.h
-index b749a9a5a5ee..da10554708bd 100644
---- a/include/linux/writeback.h
-+++ b/include/linux/writeback.h
-@@ -184,8 +184,6 @@ void writeback_inodes_sb_nr(struct super_block *, unsigned long nr,
- void try_to_writeback_inodes_sb(struct super_block *sb, enum wb_reason reason);
- void sync_inodes_sb(struct super_block *);
- void wakeup_flusher_threads(enum wb_reason reason);
--void wakeup_flusher_threads_bdi(struct backing_dev_info *bdi,
--				enum wb_reason reason);
- void inode_wait_for_writeback(struct inode *inode);
- void inode_io_list_del(struct inode *inode);
- 
--- 
-2.56.1
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 
