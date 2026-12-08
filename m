@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741123;
-	b=WvwEAfMmqiMFfoDtnyKu/eRj2W/epk41bPDRuLlmUVQr6CpyJ8yVtVQUyW4Zbz6BqjAb
-	 3J5EePMQ+anY7mx915mMoLSC5PmnIU6Gno66P8MkCY1ODDfvEzVEMqDPksHp8ZeWGrxWY
-	 jctqbTdN254QKfGOa+yhu62b96W6AA+TGIoCvZtxbmqkZQoSNIl5HDO+hK/Mbi8Hx9zS7
-	 lEBRsN6FnLpNhDFlYYuSzzElny+BIKQqw0PlQSBVUm5RV5R0ezEMPVy25mW16h4H3bAYd
-	 XJoqZZtMDGDAD9DUDyobvuOJG/tierRKb9hZKr8PolHZ2sj7Cc/Nu7110mgeo7AWvqA==
+	t=1796741135;
+	b=N3mkcHuW1W/Cctem6UaKFj2oBN+DOmeMOCzasrvyPpjUbTRlBj+SZHH7OEme4+hewZOh
+	 SSSHgPFmYmTPcy7Kva02MgUka/9D1fFoVE80yT0N7zFNyafpYGb5L9cE7fZohn2u6NCmU
+	 iIUzK0ZcwJI6mrMPHZXHMMZ86YjdqHh0tZ4Uz/4v/ifqr98CvALWlbUv9Vom8eSPpGIDN
+	 foOVHfr5RrP9OZEJQKz8NF77NL4zYQIY0yzJjDnsvNN3Q22cEswVtgG0AhSQ7HiDC132b
+	 ajvlkIZBJzibRCz6EokXyjPA/e+UQnaD6OjaM9+UisAukRgNBibRX+NWJked6D1Thsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741123;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741135;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DvcjGI/c31/6L7nJrk5FdxKP71GauyhC8X9v1W01Ck0=;
-	b=WL6BsH55A4UnNyxU3V2vIofPfDhyhc7RJfAF6Oe5kwS4U1leGE08zWT5a7kHMQ+czvGD
-	 OoSAOlucmjX2QWPl/q1d7kRJn4F1xs36BCPI58eY/Fg3541t/VXTOtw311a1oyrfcxU0M
-	 aoyY9OhQc9/P7Ny/X+UaxIZ6QHNbiTtxmFBgJbL6RGkhPK7mgNI068I23ys8hD6+ozUKS
-	 IyrH7aFtCEE69FMZVJ62ugPXmod8QboEWthMOnTL0HPJhUzQ6fTP/DP/hgLpd0L6jHA8l
-	 CEYiuVmXb1HSbBpAbfL9KAbHYCTzeJTs6U4sWXTsFuMqGBT6JatUC1FiZftGyI6f9cw==
+	bh=yaTPoxX5JgCX5LYxp5s9Vvu0jHmLJMl/06tFmLTCr7M=;
+	b=jzYaw6/Nu9Hvx8wGDrHbDwzo5mTU76DhH+sRQkepUzzu4RigHIhLQc980o7fM8xmergA
+	 gxVFL0yVO5oO249vS6d+QhjUoV6LL3XHxmvnmCs1unRgjfftABFUF39g3BVclT7TzqKdI
+	 FzUFwcBjocd8IF3uTb4MBRfrI9IOQkSCPLEkgv8IitPy7kZ84R9ZvyrwwYNvQbjemzRft
+	 zQgLm38N4IzgesmoXdFNQhxoLfUYeJl2csRIqg1xJjWsiBG1LE1PSOsMjnJrxvIhlC8+9
+	 jbpttsuxPTBWJqb4SSP0fuSsUaNgnFnHUHimmb0OC+wyBHoGz2Xfd9L+iZMMozz+naw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gr2rwiDz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dSNFY+Ld;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1792F606A33B;
-	Tue,  8 Dec 2026 14:45:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 35CEE606A32F;
+	Tue,  8 Dec 2026 14:45:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gr2rwiDz
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 33B3E1F00A07;
-	Tue,  8 Dec 2026 14:45:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dSNFY+Ld
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 022211F00A17;
+	Tue,  8 Dec 2026 14:45:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741122;
-	bh=DvcjGI/c31/6L7nJrk5FdxKP71GauyhC8X9v1W01Ck0=;
+	s=k20260515; t=1796741134;
+	bh=yaTPoxX5JgCX5LYxp5s9Vvu0jHmLJMl/06tFmLTCr7M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gr2rwiDzW2uO7hmm/EA8Kn7RIdnsf2jGKR0kg7o8vRZ9LWqPp/2OQXZRUtuuWUwqO
-	 gQhO5ufceQ9oa6N38M17ucZ8StPnxq8wo8nHfX3b6sIanDSfrSJchxPDknkdxkR/wv
-	 Qjt1YA4yOCIXisklj5jxs4sYjHdSe8iCoOVq8fp509m2vHVl8K7v2u2dhvkjXQa8W4
-	 UQ7jxrei8OstOv2cq4/kuup7T0dPuh0fqZF5dkJ7rualCpq6T3K2Xk7AAZCTFyQoqE
-	 /OeBXMJHSDiWvXSVplao7gj3WawxW2YScyQ2HyZjVuMV3rW9T6thlVhwpaLbejYyVS
-	 rFFLDuKSpg27A==
+	b=dSNFY+LdeyxafqBJ4bk5OHebmTgMKnR1Sx7ydxkA6tmJSHK1QqgrDoEacOetJDoVL
+	 Ht5cm9NcbVVVvOWaLS953tfkas6Wyv50lVh99gPCu7fVOuga1hJvsrF/zz+79Z7lTK
+	 hcg2RpRFKZ6JYHrFqIZdZUQ5zUuzemPzNZS6pkYCBBe0Un3uTdXzMImS0n+qDOw4Cp
+	 Pijl12P75sHRsC2PoG/jGI8bpkjeg/GtuV/pdVfrkZWgtsgHlrNSJQ94rJvNoczgT5
+	 BnolCIL5eW2DVKL22mcaz3MFDoSVshQG/JMn1V8Zpt65SA2XMqb+qi/+M0Fl/AXcu5
+	 C3v5rI4/MvjbQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v12 03/30] mount: Add mnt_ns_get_root()
-Date: Tue,  8 Dec 2026 16:44:33 +0200
-Message-ID: <20261208144501.1176622-4-jarkko@kernel.org>
+Subject: [RFC PATCH v12 06/30] security: Pass flags to security_move_mount()
+Date: Tue,  8 Dec 2026 16:44:36 +0200
+Message-ID: <20261208144501.1176622-7-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
@@ -134,82 +134,161 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Empty mount namespaces created with CLONE_EMPTY_MNTNS start with only an
-internal nullfs root mount until a real root filesystem is mounted over
-it, and external callers have no helper to resolve the live root path of
-an unentered mount namespace.
+Pass the MOVE_MOUNT_* flags from move_mount() to security_move_mount()
+and the move_mount LSM hook so security modules can distinguish mount
+operations that carry behavioral flags such as cloning versus moving.
 
-Add mnt_ns_get_root() to take a reference to the topmost overmount
-under mount_lock. Return -ENOENT if the namespace has no live root.
-Walking the overmount chain under the lock avoids returning an internal
-cover mount during concurrent unmount.
-
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- fs/namespace.c                | 27 +++++++++++++++++++++++++++
- include/linux/mnt_namespace.h |  2 ++
- 2 files changed, 29 insertions(+)
+ fs/namespace.c                | 9 +++++----
+ include/linux/lsm_hook_defs.h | 2 +-
+ include/linux/security.h      | 6 ++++--
+ security/apparmor/lsm.c       | 2 +-
+ security/landlock/fs.c        | 3 ++-
+ security/security.c           | 7 ++++---
+ security/selinux/hooks.c      | 2 +-
+ 7 files changed, 18 insertions(+), 13 deletions(-)
 
 diff --git a/fs/namespace.c b/fs/namespace.c
-index 229b9be6d610..a8692ee2724b 100644
+index e2f5bfa8a7fc..b1de3a7eda39 100644
 --- a/fs/namespace.c
 +++ b/fs/namespace.c
-@@ -6753,6 +6753,33 @@ static void mntns_put(struct ns_common *ns)
- 	put_mnt_ns(to_mnt_ns(ns));
+@@ -4827,12 +4827,13 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
+ 
+ static inline int vfs_move_mount(const struct path *from_path,
+ 				 const struct path *to_path,
++				 unsigned int flags,
+ 				 enum mnt_tree_flags_t mflags,
+ 				 struct mnt_namespace *target_mnt_ns)
+ {
+ 	int ret;
+ 
+-	ret = security_move_mount(from_path, to_path);
++	ret = security_move_mount(from_path, to_path, flags);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -4959,8 +4960,8 @@ static int move_mount_mntns(int from_dfd, const char __user *from_pathname,
+ 	if (ret)
+ 		return ret;
+ 
+-	return vfs_move_mount(&from_path, &to_path, mflags | MNT_TREE_MNTNS,
+-			      target_mnt_ns);
++	return vfs_move_mount(&from_path, &to_path, flags,
++			      mflags | MNT_TREE_MNTNS, target_mnt_ns);
  }
  
-+/**
-+ * mnt_ns_get_root - get the live root of a mount namespace
-+ * @mnt_ns: non-anonymous mount namespace with an active reference held
-+ * @root: storage for the referenced root path
-+ *
-+ * On success the caller must release @root with path_put(). If no filesystem
-+ * covers the initial root, clear @root and return -ENOENT.
-+ *
-+ * Context: Without mount_lock held.
-+ * Return: 0 on success or -ENOENT.
-+ */
-+int mnt_ns_get_root(struct mnt_namespace *mnt_ns, struct path *root)
-+{
-+	struct mount *mnt;
-+
-+	guard(mount_locked_reader)();
-+	mnt = topmost_overmount(mnt_ns->root);
-+	if (mnt == mnt_ns->root) {
-+		*root = (struct path){};
-+		return -ENOENT;
-+	}
-+
-+	root->mnt = mntget(&mnt->mnt);
-+	root->dentry = dget(mnt->mnt.mnt_root);
-+	return 0;
-+}
-+
- static int mntns_install(struct nsset *nsset, struct ns_common *ns)
+ /*
+@@ -5030,7 +5031,7 @@ SYSCALL_DEFINE5(move_mount,
+ 	if (ret)
+ 		return ret;
+ 
+-	return vfs_move_mount(&from_path, &to_path, mflags, NULL);
++	return vfs_move_mount(&from_path, &to_path, flags, mflags, NULL);
+ }
+ 
+ /*
+diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
+index 87d9d06710cb..005a350681c3 100644
+--- a/include/linux/lsm_hook_defs.h
++++ b/include/linux/lsm_hook_defs.h
+@@ -80,7 +80,7 @@ LSM_HOOK(int, 0, sb_clone_mnt_opts, const struct super_block *oldsb,
+ 	 struct super_block *newsb, unsigned long kern_flags,
+ 	 unsigned long *set_kern_flags)
+ LSM_HOOK(int, 0, move_mount, const struct path *from_path,
+-	 const struct path *to_path)
++	 const struct path *to_path, unsigned int flags)
+ LSM_HOOK(int, -EOPNOTSUPP, dentry_init_security, struct dentry *dentry,
+ 	 int mode, const struct qstr *name, const char **xattr_name,
+ 	 struct lsm_context *cp)
+diff --git a/include/linux/security.h b/include/linux/security.h
+index 40831fab5470..9c8f8da83251 100644
+--- a/include/linux/security.h
++++ b/include/linux/security.h
+@@ -387,7 +387,8 @@ int security_sb_clone_mnt_opts(const struct super_block *oldsb,
+ 				struct super_block *newsb,
+ 				unsigned long kern_flags,
+ 				unsigned long *set_kern_flags);
+-int security_move_mount(const struct path *from_path, const struct path *to_path);
++int security_move_mount(const struct path *from_path,
++			const struct path *to_path, unsigned int flags);
+ int security_dentry_init_security(struct dentry *dentry, int mode,
+ 				  const struct qstr *name,
+ 				  const char **xattr_name,
+@@ -858,7 +859,8 @@ static inline int security_sb_clone_mnt_opts(const struct super_block *oldsb,
+ }
+ 
+ static inline int security_move_mount(const struct path *from_path,
+-				      const struct path *to_path)
++				      const struct path *to_path,
++				      unsigned int flags)
  {
- 	struct nsproxy *nsproxy = nsset->nsproxy;
-diff --git a/include/linux/mnt_namespace.h b/include/linux/mnt_namespace.h
-index 0acd1089d149..98188d1f7428 100644
---- a/include/linux/mnt_namespace.h
-+++ b/include/linux/mnt_namespace.h
-@@ -8,6 +8,7 @@
+ 	return 0;
+ }
+diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
+index eaebc3c60c5a..aefa71bc1cd2 100644
+--- a/security/apparmor/lsm.c
++++ b/security/apparmor/lsm.c
+@@ -742,7 +742,7 @@ static int apparmor_sb_mount(const char *dev_name, const struct path *path,
+ }
  
- struct mnt_namespace;
- struct fs_struct;
-+struct path;
- struct user_namespace;
- struct ns_common;
+ static int apparmor_move_mount(const struct path *from_path,
+-			       const struct path *to_path)
++			       const struct path *to_path, unsigned int flags)
+ {
+ 	struct aa_label *label;
+ 	int error = 0;
+diff --git a/security/landlock/fs.c b/security/landlock/fs.c
+index 2ab67bcad198..32d882a79001 100644
+--- a/security/landlock/fs.c
++++ b/security/landlock/fs.c
+@@ -1547,7 +1547,8 @@ static int hook_sb_mount(const char *const dev_name,
+ }
  
-@@ -15,6 +16,7 @@ extern struct mnt_namespace init_mnt_ns;
+ static int hook_move_mount(const struct path *const from_path,
+-			   const struct path *const to_path)
++			   const struct path *const to_path,
++			   unsigned int flags)
+ {
+ 	size_t handle_layer;
+ 	const struct landlock_cred_security *const subject =
+diff --git a/security/security.c b/security/security.c
+index c50f833d55a6..c93c94103d2e 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -1185,15 +1185,16 @@ EXPORT_SYMBOL(security_sb_clone_mnt_opts);
+  * security_move_mount() - Check permissions for moving a mount
+  * @from_path: source mount point
+  * @to_path: destination mount point
++ * @flags: MOVE_MOUNT_* flags
+  *
+- * Check permission before a mount is moved.
++ * Check permission before a mount is moved or cloned.
+  *
+  * Return: Returns 0 if permission is granted.
+  */
+ int security_move_mount(const struct path *from_path,
+-			const struct path *to_path)
++			const struct path *to_path, unsigned int flags)
+ {
+-	return call_int_hook(move_mount, from_path, to_path);
++	return call_int_hook(move_mount, from_path, to_path, flags);
+ }
  
- extern struct mnt_namespace *copy_mnt_ns(u64, struct mnt_namespace *,
- 		struct user_namespace *, struct fs_struct *);
-+int mnt_ns_get_root(struct mnt_namespace *mnt_ns, struct path *root);
- extern void put_mnt_ns(struct mnt_namespace *ns);
- DEFINE_FREE(put_mnt_ns, struct mnt_namespace *, if (!IS_ERR_OR_NULL(_T)) put_mnt_ns(_T))
- extern struct ns_common *from_mnt_ns(struct mnt_namespace *);
+ /**
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 5f6a81868341..efa003d0e142 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -2835,7 +2835,7 @@ static int selinux_mount(const char *dev_name,
+ }
+ 
+ static int selinux_move_mount(const struct path *from_path,
+-			      const struct path *to_path)
++			      const struct path *to_path, unsigned int flags)
+ {
+ 	const struct cred *cred = current_cred();
+ 
 -- 
 2.47.3
 
