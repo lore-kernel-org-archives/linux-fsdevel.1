@@ -1,108 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701293;
-	b=F4iAenG2xrpeOvWhrEUDZDuf3Hdk4dtAsctYIGdvF9WrScnsyCUjSsJiRPzgkNRvST0O
-	 BfdvABoOWIg16jiVAdRI+Zjyd4CaQMQF8C5eLFb7QIafOXM8Uk620ItbSOquaNywkROao
-	 nsYlOI4Gb9suEvpkdt2ieEDI5244J3Ynotsj7pFkKdQBssuCsle/Lf4EyKYL4wJuhThtC
-	 hQJ99AtYQNYT1JZQYjpce5pS9R3VicVskdDXM+nLbjfXz0ct73f94exALrWUxtVulPnIk
-	 EtTu8ZnCdLnjLc2eqaks2+dPqd+5mdBT/hxWaOfg2v0A8xxP+Ex5fXAhr4YCo5o+aKg==
+	t=1796702755;
+	b=2hA+FOyzq3r+Xamfh/lFuo0E7Q0wh5l/UlCtGxpaLgE7U5G+EcN5QuIoXjO1CpzsM2kl
+	 H9I4K9kboaZY2bgA8VQOM0owvu2LA1SdwStNIqk33whIDk+TodE+ZWAl7ngZ3+txIlU5S
+	 nv8kjuOv9e/b/q185GGnKLd6DIuNB3CYshZ3K/3Pj+o/WiuQKf0S9kgz+lw+sFIB32oAO
+	 KPEaKBES/J3vGL4jFw/gy911b28u8c013eStDIdTAF7324WY9eeO9E66Nf51nda1v8NHq
+	 Sijl+jMk6L9TFIRbgCNOukXPgWfoRcUQi8NYyDt7awDWHu4bHZUxfdAiRrcyc9Lt4MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701293;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/b/hqKS9lwsiGqIYQQRGk2tUHyL1B8Aa5Lgh5eb2qm0=;
-	b=sBLtrzeVXUNXIXcMTfwpEpDXm/TCKyVhmeUQhnziqUJqfkwJw+35XjBUNpCvaNb1Dpo5
-	 muTMljXWxhu5tTaik5T0BezBq83LnwNdaP+0F5rjn+PECrZ253FdU9z1F2nWDlHb8bqUi
-	 FCgNYcO+md0f8js+zDLMMIOMpuwXpmghQRL0pJsXGNFqDWyANswsoCeNPyeX7tJ0LaWG3
-	 vJnK1/KG0ftjHuwoJwOpSO9Ztw6HZD01wsx304pOuyI7LLGMo4Ng6F6jC4gAYanWojwn0
-	 Cyw1DN9VTIoBibvcqflEsGNfjMmc83L9smcsYmcptiz92czfwte7rLTH8my6l4PTxGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796702755;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ezIKlYIkthGTOMmTk4gxVDmjkYel+PZrcnnZ/4vSKTk=;
+	b=lwV0am0gIAbWs8hT16cLoP2A6G2JoDbOzm11aHYGKDtSs2XxiNYkSJiMNLRpMfc1ZtMS
+	 2QBhflBN0vt/irCnktiAty6zkqr1N/sMWWGQP9WaLF3ny/HX0Ig02nNtOcHjg5Mh4exwV
+	 hiux2PtrhadQK09HCTr+EKZ7TZy+4wEfb6c1yT/ph1eFodRnqU+rauN9zBKqKacDet74Q
+	 gXop9z3lFY2v2OWssSNqAcpGE2NfbAF2wgVEEcYFFXfDGbLx+q/CkBwX/L0JGjYqgnscs
+	 p/rImmc78VAnAz9B18ceYJfzOKp3szQkFkm5AHUYAqMUMHY3lp5nPDp3Lok7bjE1Sxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j0eCCtX4;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KA+UhRbs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4187C606A330
-	for <linux-fsdevel@vger.kernel.org>; Tue,  8 Dec 2026 03:41:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4187C606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B84DD606A33E;
+	Tue,  8 Dec 2026 04:05:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j0eCCtX4
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8b2f59de176so3204238b3a.2
-        for <linux-fsdevel@vger.kernel.org>; Mon, 07 Dec 2026 19:41:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796701292; x=1797306092; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/b/hqKS9lwsiGqIYQQRGk2tUHyL1B8Aa5Lgh5eb2qm0=;
-        b=j0eCCtX4XV/M+9HgXXtg55xnhTI8o6tbG4fPB20U//Xshf+L4H+pUprN3/7xVC7udq
-         e3/HyN4AY6PskSXHMC9kqy7MyCq+QUmzr6eLNBHm7F617WxonBYH/JUrQnWx7wuyrlyz
-         TjnoWwRrJHKkrRPNLQf0CSuoEMraOzZS2SHXt1ue7yfBpOeBf6enRp66H7/62NohLust
-         GZviSXftSgSV2A09lE1oVHgblTty1LsBCIu7MnKrvu2HXerkqrQ6ipx7vOAKXISNbW3D
-         8X/hO6aW62P0OKvcP/r4a9ZkXVI9RcF+RCIj23r3rWflQkXbZjDZQafTYZ7SB8/NP7A2
-         M3yA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701292; x=1797306092;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/b/hqKS9lwsiGqIYQQRGk2tUHyL1B8Aa5Lgh5eb2qm0=;
-        b=wQVPTN3Ors4yo9Hao2e/87zGewgsQp8rA2sWZjeG3jiZvrU7abUZ2W/npUsSk37KYd
-         H6LurDiVVovh6MdbmqFlXgR+LDq7Q4Wfd1lbMYSgEjPb1+wHFPpjG/8mRdInAC48+3MC
-         OnjQtt0fopHi+X2hePz2Hmm5627TCpocPL1uRahbf6x4bxpBjQs4rWOfrU1btKrbyimb
-         q1COQRgrfy6LA8HwdrLT9XgnCrv+KKAMMFzL2UkBjp6JH6EiTu/yYBvXNT5uJHFlcdX6
-         3ZfmWcSfYMBO76ACX/9v8F1mXklKukLTtLhFnBE4I+p8UqkUx5AxeOec1qsFbqmb/xjF
-         ulbw==
-X-Forwarded-Encrypted: i=1; AL+hErFK8I1vNfW7waDZglfw1kTTdUuRxmkMdbOnEA18gtq5HVyRvOYN648FXj+pBt27cakQ2jxFxf9YidyEFxYP@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lS2137NUyy75orKuBhrNE18Yf/oe39IA4B/ELN4gKp8bXlpuU
-	WxfXJExAJxd4zgEV/PAVqm49tYeuzveE+hEkRBu01I8YLMH8SjV7f0wK
-X-Gm-Gg: AZFdTZcDtuR9oxxnzdrVNacxIKq+XoDdNFgg+Aw8P7ewSA/NbgEBh0Q/6lQFblujWwS
-	u7yzN9tzWSmRzGCvs5LiC14aKTG5+oZGokAtdgG0n0VGwq5MRS5pt+PbYBYM5LrRXUwCZlE72R/
-	F+z/p6iC42Ivpk/OA2nZ/SiLson7+x4Wg8V07OEjcZ01M+6MGCzjP7eSk9gVX2kAni5QWxLlCmv
-	3e0tikyVPzcpmC7E9EhOEI/eQow9VYarED910qNtsq0WKbv3C7dTl3UR7Ds2BexJlwdTrN2sp2m
-	iZ4ZK7ADfrSuJYeGmMSvZa43Fk387TE6iw24aukrfSRs0/tYX8ZSpBFtUZWzyjI09tLtmjqMseZ
-	O/FqDYXsU2aIG0NOCVtFChvM3zUAOj4+vD09wbcuCyx0Pt0XrZQ8HF2TlX8ysCmEnG+MKsR6tLj
-	UU++Shi3xZPkFsNUI+FllhsaKLuwvUK+nPlhXJwPGbd9CpkHaRUkmIuOV+AG5KNMZXcbNrxb5P2
-	+RtgysGUTW+a5WbSSsGxnKQdA5lCgYQ8BB3r/lBSRXAdaQs1TVrSwtMDD3QClNL3LhtT/qVISND
-	pc2Bdkwykza4ShUNiEPxTWLwASlwbmsKrHBhlHpGGVNNWxUfWWJVuy2Q00Wi
-X-Received: by 2002:a05:6a00:f8e:b0:8e2:75e1:4799 with SMTP id d2e1a72fcca58-8e275e14b16mr3637667b3a.47.1796701292341;
-        Mon, 07 Dec 2026 19:41:32 -0800 (PST)
-Received: from DaejunLaptop.vivo.xyz ([98.98.232.248])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e00458ce9esm4090482b3a.56.2026.12.07.19.41.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:41:31 -0800 (PST)
-From: Daejun Park <pdaejun@gmail.com>
-To: Christoph Hellwig <hch@lst.de>
-Cc: daejun7.park@samsung.com,
-	Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>,
-	Carlos Maiolino <cem@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	Dave Chinner <dgc@kernel.org>,
-	Sergey Bashirov <sergeybashirov@gmail.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KA+UhRbs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0271F00A07;
+	Tue,  8 Dec 2026 04:05:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796702755;
+	bh=ezIKlYIkthGTOMmTk4gxVDmjkYel+PZrcnnZ/4vSKTk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KA+UhRbsszaMkN16hyQYUNL5pKDpZwGRbdor8TzKmAneB6Ba4IPqK5tol/MR5KWyO
+	 tFalLVIU49pbr90Ro26QDO0D9bfKK8b+gk6bCo6ijVL6203lO81cG9+7YtGV/wbCKC
+	 eaJljFekvH77scdScvm14EF6FBRkoNswS+Ikd4m2E8+ZTgQFGvmWe37NQFlRIvg9qh
+	 kQ18peQ4FAopEl4DrOxd7otbahz/rTJBxBuD1Nhx5QUxykL3kU9R8ak2alxx85HYBR
+	 SyTGCCt6EeJAApX7TPvua7/PMWR9+CrplDa2+E+v21OUUBiHH28347oNKFH/9xd4XQ
+	 j2Pd1fuqLB5mg==
+From: Mike Snitzer <snitzer@kernel.org>
+To: Matthew Wilcox <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	linux-mm@kvack.org,
 	Christian Brauner <brauner@kernel.org>,
-	linux-nfs@vger.kernel.org,
-	linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] exportfs, xfs, nfsd: map a whole pNFS block layout in one ->map_blocks call
-Date: Tue,  8 Dec 2026 12:41:22 +0900
-Message-ID: <20261208034122.19-1-pdaejun@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201082453.GD26856@lst.de>
-References: <20261126-xfs-nfsd-map-blocks-v2-0-6d85b1388739@samsung.com> <20261126-xfs-nfsd-map-blocks-v2-2-6d85b1388739@samsung.com> <20261201082453.GD26856@lst.de>
+	linux-fsdevel@vger.kernel.org
+Cc: Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	linux-nfs@vger.kernel.org
+Subject: [PATCH 2/5] mm: take a folio off WB_DONTCACHE_DIRTY only if it was counted there
+Date: Mon,  7 Dec 2026 23:05:43 -0500
+Message-ID: <20261208040551.94273-3-snitzer@kernel.org>
+X-Mailer: git-send-email 2.44.0
+In-Reply-To: <20261208040551.94273-1-snitzer@kernel.org>
+References: <20261208040551.94273-1-snitzer@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -114,64 +66,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 09:24:53AM +0100, Christoph Hellwig wrote:
-> On Thu, Nov 26, 2026 at 10:52:26AM +0900, Daejun Park via B4 Relay wrote:
-[...]
-> > lockdep. With XFS_DEBUG, generic/013, 075, 091, 112, 127 and 263 run,
-> > and 075, 112 and 127 fail with fsx errors as without this series.
->
-> Interesting, I've not usually seen them fail with pnfs layouts.  Do
-> you only see this with DEBUG enabled?  What is the failure mode?
+A cached lookup that finds a dropbehind folio clears the flag and
+subtracts the folio from WB_DONTCACHE_DIRTY if PG_dirty is set.  That
+test races with the dirtying of the folio.  filemap_dirty_folio() sets
+PG_dirty before folio_account_dirtied() counts the folio, so a lookup in
+between subtracts a folio that was never added.  The lookup also does
+not hold the folio lock.  Every other path that subtracts a dirty folio
+from the counter holds it, so the lookup can subtract the folio a second
+time.  Either way the counter drifts, and once it is negative the
+DONTCACHE writeback kick writes nothing.
 
-No. They fail the same way without XFS_DEBUG and without this series.
-All three end with a Size error: fstat() returns a smaller size than
-fsx wrote. I traced generic/127, and the cause is in the Linux client.
-Its fsx run passes over NFSv4.1 and fails over NFSv4.2. I have not
-traced 075 and 112. Over NFSv4.2 two client issues show up in 127, one
-after the other:
+Fix this by having filemap_clear_dropbehind() clear the dropbehind flag
+of a folio that a cached lookup found, and take the folio off
+WB_DONTCACHE_DIRTY if it is counted there.  With the folio locked and
+the i_pages lock held, the folio is counted if both PG_dirty and the
+dirty tag are set.  A folio that another task has locked keeps the
+flag.
 
-- Size error: with delegated mtime, nfs_getattr() starts writeback
-  but does not wait for it. fstat() sends a LAYOUTCOMMIT for the block
-  write that has completed, and another block write completes while
-  that LAYOUTCOMMIT is in flight. On the reply,
-  nfs4_layoutcommit_release() calls
-  nfs_post_op_update_inode_force_wcc(), and i_size drops to the
-  server's size. With Lucheng Bao's "NFSv4/pNFS: prevent i_size
-  regression while layoutcommit is outstanding", the Size error goes
-  away.
+Fixes: 88d6f128d06d ("mm: track DONTCACHE dirty pages per bdi_writeback")
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Mike Snitzer <snitzer@kernel.org>
+---
+ mm/filemap.c | 42 ++++++++++++++++++++++++++++--------------
+ 1 file changed, 28 insertions(+), 14 deletions(-)
 
-- Zeros read back: fsx then reads zeros later on. It uses
-  RWF_DONTCACHE, so the read goes to the device, and a NONE_DATA
-  extent from a READ layout taken before the LAYOUTCOMMIT hides the
-  block the client just wrote. That is the case of my
-  "pnfs/blocklayout: don't let a READ layout hide written extents".
+diff --git a/mm/filemap.c b/mm/filemap.c
+index 26f776e679ab5..fd79ca97cc750 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -1956,22 +1956,36 @@ void *filemap_get_entry(struct address_space *mapping, pgoff_t index)
+ 	return folio;
+ }
+ 
+-/* Clear the dropbehind flag of a folio that a cached lookup found. */
++/*
++ * Clear the dropbehind flag of a folio that a cached lookup found, and take
++ * the folio off WB_DONTCACHE_DIRTY if it is counted there.  With the folio
++ * locked and the i_pages lock held, the folio is counted if both PG_dirty and
++ * the dirty tag are set.  A folio that another task has locked keeps the flag.
++ */
+ static void filemap_clear_dropbehind(struct address_space *mapping,
+-				     struct folio *folio)
++				     struct folio *folio, bool locked)
+ {
+-	if (!folio_test_clear_dropbehind(folio))
+-		return;
+-	if (folio_test_dirty(folio) && mapping_can_writeback(mapping)) {
+-		struct inode *inode = mapping->host;
+-		struct bdi_writeback *wb;
+-		struct wb_lock_cookie cookie = {};
+-		long nr = folio_nr_pages(folio);
++	unsigned long flags;
+ 
+-		wb = unlocked_inode_to_wb_begin(inode, &cookie);
+-		wb_stat_mod(wb, WB_DONTCACHE_DIRTY, -nr);
+-		unlocked_inode_to_wb_end(inode, &cookie);
++	if (!locked) {
++		if (!folio_trylock(folio))
++			return;
++		if (unlikely(folio->mapping != mapping))
++			goto out;
+ 	}
++	if (!mapping_can_writeback(mapping)) {
++		folio_clear_dropbehind(folio);
++		goto out;
++	}
++	xa_lock_irqsave(&mapping->i_pages, flags);
++	if (folio_test_clear_dropbehind(folio) && folio_test_dirty(folio) &&
++	    xa_get_mark(&mapping->i_pages, folio->index, PAGECACHE_TAG_DIRTY))
++		wb_stat_mod(inode_to_wb(mapping->host), WB_DONTCACHE_DIRTY,
++			    -(long)folio_nr_pages(folio));
++	xa_unlock_irqrestore(&mapping->i_pages, flags);
++out:
++	if (!locked)
++		folio_unlock(folio);
+ }
+ 
+ /**
+@@ -2105,8 +2119,8 @@ struct folio *__filemap_get_folio_mpol(struct address_space *mapping,
+ 	if (!folio)
+ 		return ERR_PTR(-ENOENT);
+ 	/* not an uncached lookup, clear uncached if set */
+-	if (!(fgp_flags & FGP_DONTCACHE))
+-		filemap_clear_dropbehind(mapping, folio);
++	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_dropbehind(folio))
++		filemap_clear_dropbehind(mapping, folio, fgp_flags & FGP_LOCK);
+ 	return folio;
+ }
+ EXPORT_SYMBOL(__filemap_get_folio_mpol);
+-- 
+2.52.0
 
-With both patches on nfsd-testing without this series, the fsx run of
-generic/127 passes twice over NFSv4.2.
-
-[...]
-> >  static __be32
-> > -nfsd4_block_map_extent(struct inode *inode, const struct svc_fh *fhp,
-> > -		u64 offset, u64 length, u32 iomode, u64 minlength,
-> > -		struct pnfs_block_extent *bex)
-> > +nfsd4_block_iomap_to_extent(const struct iomap *iomap, u32 iomode,
-> > +		u64 minlength, struct pnfs_block_extent *bex)
->
-> Can you split the refactoring of this helper into a prep patch?  That'll
-> make the real change much easier to read.
-
-Will do. v3 adds a prep patch that moves the conversion of the iomap
-into nfsd4_block_iomap_to_extent() and changes nothing else.
-
-> Also maybe break up the nfsd/exportfs change for the new interface
-> into one patch, and then another one for filling in more than a
-> single extent in xfs, as that might be useful if we have to bisect
-> bugs later.
-
-Will do. In the interface patch, xfs still fills one mapping, and
-nfsd calls ->map_blocks again until the range is covered, as it does
-today, so the layouts stay the same. The next patch lets xfs fill the
-array.
-
-Best regards,
-Daejun
