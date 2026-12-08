@@ -1,112 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796769033;
-	b=143SXAY4lOYyfYgOi7vwDShyrSnv9mHMMYRTmko0iW/jjCqvjyxhEpd+dUp2Y65FxSuP
-	 dMqOKAU9PBR9Meyq37eigxuOMapsth16kkXyxY1XjJN5TffHa7CbmvPs5mmnWA+wI6KeZ
-	 ybTHwKsk0N+PRQMjMiqeNw2pynf4H875BSgoY/rrkF2MVY1yWk7r6XsXmHTMUtDoYq+Pn
-	 ijcCI5anNlmzvUwJSvPhTS3nXAfH+h56HmrliWo4rWJBd4Oxt5T06tVZ5lW3+YhVy3Tm6
-	 VkkUunv2kfLgqnaf7hrlHtm/ueF6NrpOLQyDP3QsljQdYCQVbpYZZgzHAyv1pkLlMIg==
+	t=1796769541;
+	b=YXdHqFVpLrViDZuPCr/UAMPHMX1euRDG8AS9UwNs3zxAAidNws2VCizRAJXeSJEcCpyj
+	 qi06AjGVxXvCtyeOhPaWdC9f0Y7gH6MMGAcicmXfZze0blzlUJAhM15XjuwKL5zhOLk7k
+	 Jb3QCJUS0RDkj2hhkVPPnnZGml9oirGN4cuVwulTVuTvNueWGA+HcxTX81JVkxAbueBbb
+	 RV3kBKqtec2r4phvjGdA2zGB8kV5+GOLlsDWXTyXHz0fCIJeFXZ+nxusD2O+V8dVP0kne
+	 /ElwGZdGjobItQXAchUNxvb4t0ouX3WMROseTBUOlFrjt3YVqTsbMbm0JkblAguJ+nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796769033;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796769541;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ho2vO5BCd7zNGQnrcROdNVSY3XcoYcRiHoVSd+vBMxY=;
-	b=qSQdLGaYJ84ggFwfBhPhVXNhm2FpmWTKPUHN72ulBWHoVcCUGe2OSD5c4za1B5cSmHA4
-	 aIAgw9sR8b9dHdQT+TPitl+vVidJbDKp9MWFOYgFW8bG8vk04xoQcUQEb+m3WUjL0O/5b
-	 o9VkOaMtBcFpaAaCz0Pbh5sV1+0DpJx7EpWbd4mytdKmnUELLsebkmN5ombcFYZHr6NjM
-	 yCC1P0DhggftwxwfTkO2dyB3b95uHzSSDkcYP40O+mnC0U9uBa+bX3/KCjpZFfkKTxUcz
-	 4O6b3Olp1kbXMea7gf23YFwIxJZlEjsmmUcAhhCf8NK/4SgIfjpKSKw0DWSKFqNbOyA==
+	bh=iH/hCyiRioJDpy7NEm8F4r8WiK/JbGEk3YEZl86uTSc=;
+	b=Lc0Jnk/KWgi0Tnz81eIKsN6XLrg3e84igiEfLoGMB84fMeGZ8wEVxL9XczJiTRTXdqKm
+	 LyzmvVgnb1SRKSqHnB+dOZULRYrUVpZHXQofQ+IVKMjAxMpvu5+4vE10LagdldJbTFdmg
+	 rM9r8udYF/4zU3G0/rNd8uEOM7QtcBnLFO0JReEPoeq4reuWawMJrp/gUZ1Qbc3pCGl+Z
+	 xpCJy3M6Qap/d1QxkHOQFPlSAZ2AklauxvAf0PTfsbvtikQp74vfi5mK5D+u0Ip0Igz/U
+	 V7GJPdiVStklDVPfvogOn7NTZm4HOsnFDZMqVX5PRkWi6QqHJSD1RzOb4TkL0FFnspg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOejBpq3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="WFRZ/pwR";
+	arc=none smtp.remote-ip=91.218.175.118
+Received: from mta0.migadu.com (out-118.mta0.migadu.com [91.218.175.118])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D94E3606A31D;
-	Tue,  8 Dec 2026 22:30:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE84606A32D
+	for <linux-fsdevel@vger.kernel.org>; Tue,  8 Dec 2026 22:38:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BE84606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOejBpq3
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AB9BE1F0092B;
-	Tue,  8 Dec 2026 22:30:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796769033;
-	bh=Ho2vO5BCd7zNGQnrcROdNVSY3XcoYcRiHoVSd+vBMxY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oOejBpq3REsSx8Xv8aTSHq1Xv8m528K71vLZSTH3/aVeAvSphntnMsuiy2DNJsNIh
-	 RVMHy8ltn3Y405hCDOrtXmVM1c9lcm/dCqZSm67ADL+G0rWGFKzIIMmtToLo+qAvNc
-	 kw0tvo4YQOA4aPdO/AQ7/XjXnzH+JkbKm2li1ZCAexaNUUyHIKynhXvd5zlHRRkMMw
-	 lUqptvClx32qES4yMJZ+K26del1QMrFD5fl/AiB+MhORCDJ6OLa4m/FzFmF0TKqZRe
-	 nteJlL9DiCodHGo5/fOYPs2ozcKgHTEqgMPfnCmbFiWkyXONgpuGcqsboINPSbMbPJ
-	 LXO61Si9Lw2QA==
-Date: Wed, 9 Dec 2026 00:30:29 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
-	containers@lists.linux.dev, linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axiFBSrKLr-Waw6X@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WFRZ/pwR
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=i2dgM220K8kmcFt4BjSbzeP+pyfk+c1Lph1DNKHXS9w=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796769537; v=1; x=1797374337;
+ b=WFRZ/pwResQVpgvm7rqtyY1RBkFKgF6JUTdA/Odf7h9q9mD2m/nIYfhh2F8NMfNkxwLn1HLF
+ ORLx+UGxqQKCW7FWCHD6bUxkGBCv2Tp0iA7mdLTQ3MrHgjPYQyg3jJeHfdNCOfGM3VpK0XYTtz/
+ 7aejxyh1XyiUrD8zHl2jBtkg=
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3343c85f780d93e4;
+	Tue, 08 Dec 2026 22:38:57 +0000
+X-Mizu-Trace-ID: 3343c85f780d93e4
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 8 Dec 2026 14:38:54 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Al Viro <viro@zeniv.linux.org.uk>, brauner@kernel.org, jack@suse.cz, 
+	gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org, johan@kernel.org, 
+	pablo@netfilter.org, fw@strlen.de, phil@nwl.cc, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	horms@kernel.org, hawk@kernel.org, linux-fsdevel@vger.kernel.org, 
+	driver-core@lists.linux.dev, netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com, 
+	kernel-team@meta.com, kas@kernel.org, harry@kernel.org
+Subject: Re: [PATCH 1/3] netfilter: xt_hashlimit: don't fail reads of large
+ hash buckets
+Message-ID: <axiG4KuBIkm04HCf@linux.dev>
+References: <20261208222408.67218-1-usama.arif@linux.dev>
+ <20261208222408.67218-2-usama.arif@linux.dev>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -118,55 +73,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
+In-Reply-To: <20261208222408.67218-2-usama.arif@linux.dev>
 
-On Tue, Dec 08, 2026 at 03:57:13PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/8/26 15:44, Jarkko Sakkinen wrote:
-> > This is an outcome of my own analysis, which I'm quite happy about after
-> > all this, as I could understand the role of Cells finaly, and harmonize
-> > the architecture accordingly. My personal take is that the sum is better
-> > than its parts.
-> > 
-> > This is a pretty good ending for this season. I think, despite the mayhem,
-> > it was good that I took this to the end up to this point. I would never
-> > have been able to understand Cells as well as I do now, and get is
-> > value, if I had not gone through the rabbit hole. I'll just leave it
-> > there.
-> > 
-> > Hope this provides some insight, regardless of standing point on this
-> > matter. The definition of Cells can be freely corrected as I just wrote
-> > down my informal understanding of it.
-> > 
-> > Thank you.
+On Tue, Dec 08, 2026 at 02:23:32PM -0800, Usama Arif wrote:
+> dl_seq_show() and its v1/v2 variants print one hash bucket per record
+> and return -1 once the seq_file buffer is full.  seq_read_iter() treats
+> a negative return as an error, not as a request for a bigger buffer, so
+> reading /proc/net/ip{,6}t_hashlimit/<name> fails with EPERM as soon as
+> one bucket prints more than the first buffer, 4K with 4K pages.  With
+> --hashlimit-htable-size 1 and a larger --hashlimit-htable-max, that
+> takes about 60 IPv4 entries.
 > 
-> I think you now sent 5 revisions since a human last replied.
+> Return 0 instead.  seq_file then sees the overflow and retries the
+> bucket with a larger buffer.
 > 
-> Please stop sending new revisions until you received some proper feedback on the
-> approach from relevant maintainers.
+> Fixes: 683a04cebc63 ("netfilter: xt_hashlimit does a wrong SEQ_SKIP")
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
 
-This is something I conceptualized already early this year, time has
-gone, and there's still no suitable tool to patch these issues. When I
-saw Cells LWN article I realized that container management comes first,
-and let's see a few years more... I got fed up to the situation, and
-thought that if no one bothers to fix the toilet, then I'll have to fix
-it
-
-I think with the current AI madness giving 8 moths of window to have
-others their own solutions is a lot in such an urgent issue.
-
-What we absolutely cannot do is to handcuff the management goal and
-security goals. We need a faster path for legacy patching.
-
-The code surface of runfd() has no formally any obvious top subsystem
-maintainer. And since I based this a lot on SGX experiences and this
-was never taken this far in 2019, I have very few others than David
-than myself from who to ask. I think it was better that I did this
-semi-offensive mode just to spark some fresh thinking.
-
-For the independent NS features e.g., NS_SET_IDMAP they are of course
-have a maintainer but they I still decoupled from runns().  It moves
-the arrows in the sequence diagram fully to the left lane in every
-IRL softwware package I tried to patch so a practical LLM sec
-problem provably attenuated.
-
-Br, Jarkko
+Reviewed-by: Shakeel Butt <shakeel.butt@linux.dev>
