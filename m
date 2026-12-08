@@ -1,106 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796771906;
-	b=QhonlFowgpjSNPNJd2aTwhFE+R31lSdu/q7nVEwphg8SVmLUqmRx/ZzlOPWjHB4UzlOe
-	 Y0QqSOhG4PaPEx/GjRCR/joelwwStsiEeJCaC7Xk0QUyzPJ1TJl8fM/5dyzvjsjzUj/uq
-	 njGFIdkLnVn2FKrM+fSVcVs1Gd0gZsTrnYmAlo02Chi8p12z7zap8Yyar2VwThGFrtUbS
-	 X+El/Txy8kbIsBWr/P1C+UCedEUuGd/ZaWTjhJehJ4FIQaDonSqrcJ2F5iPC9YvYTibnm
-	 WL6rWKr7/hTTDE/OcihH7imXFhEguGN1vKhF5ke7c7BzW0qoDhxbutLJ0g8EgEamOtg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796771906;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796772198;
+	b=2r4XSzPlO//PVY1t9Ub/u+DezP7+TMydrs8tFdZ5mf5tV9AJUyP1czyiDRMQp7xqsFGJ
+	 FXu6eYUsq0twl++SITMvcinUbCjmvuDdbIjFpPcVRCXTUyW59LWGWaGCKLRkuaAbwdCma
+	 wZy05MhfCnO0rvxH3K1TQiWpzx1ZLVC/w8+RpogDVsrKYLrIOME1wNbtCXlfTbshYwMvH
+	 yoRI2qOsp/9J7UVnZf1bTsd37tzAzY7pmcNQbjU3N94f9RuZgDtTyt4KnbaONBea5bQYp
+	 yMNjvd2nAVf0T07BZFpU3/JYLe1xMwsDO4pnatsNiSGSZLO4rEcYRfvSGu5UX+v9hNA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772198;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=0h+Zez4NzbdhfZC5aaYAdXwbANk7YA7FyIaVnUzh32U=;
-	b=InPjc0+j+wr21sStexd5CAl+8JtLx1dJA2I9qGGqd8rdgJW+ebTdMUCErVVSwFv06RPe
-	 VDWSCV5fahgPy0mKb+sMs3KLcxvIfZukRysjI6tzzqOBwoK6AC6ZrLda/x+g/EdI2sPcG
-	 P7WQKJzQUch/XPJork/38aQQJITJuocZdEOfgrcLanaFptGMKE4aRVXmGoWHqTx6s388m
-	 F71j/WaUwovPWOG8r2gRvs24wsYMZycFc2uyjXkkvy9XU6m+WpMXkMAr4pTyuSoWUy1h/
-	 Vi98y52ypobhCOv9uEMdwjFVl2sdZieXGOsmKlzYtJqv6g2aToYodU16gxv6U5V3usA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bOQJSXXP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:References:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BJmhDwRmNWOvQKLzLsFQBl0dsvPdSbAozJuySWtYvqA=;
+	b=2cspBBH+v2lJmqAI6eW1OlY+gre2JyG8lrMM0M0mGS9Gum+5BVHB1O4aH+hghKCkQvpd
+	 hw6T0+SYhW1sqPvdsPcumqhLhzF4xrfwrRzKZBHBDNvkuIeOwMov0XYJb6a6OugA9B89E
+	 0S/YMRCpJeQO+mrn/NNr09A4xhhKUCwWYLFI3K58HaK43bhdh4Ail5YsPYAmdYnuGmk/J
+	 1qHaClrLmXgp7zcgCeuYrr+ZbQAly8GLWn+7eIyMOt8sbktZGMG6DGhoGFnTj11K/DUor
+	 8yPHPdbTISV1S9MjaKzPQu3UcYeWZGUlUVs4mnu7XldJ0yVoaLxv9uYq1XjSxpGjYdw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=OdGp3prA;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E716E606A31D
-	for <linux-fsdevel@vger.kernel.org>; Tue,  8 Dec 2026 23:18:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E716E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D0E606A689
+	for <linux-fsdevel@vger.kernel.org>; Tue,  8 Dec 2026 23:23:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3D0E606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bOQJSXXP
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67da2dd63ebso54928d50.2
-        for <linux-fsdevel@vger.kernel.org>; Tue, 08 Dec 2026 15:18:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796771905; cv=none;
-        d=google.com; s=arc-20260327;
-        b=oRNJqRK+sABh+Dfcd8xX1e9bF6dqeK4KbTIzpQOD1XuHs9AtDzDTcq1KAZQlaTUjC3
-         o0YMp8S+GnfRXJNQ1wYUberjgVr6j5aepoLP7UUeINVfCHCjm+09KUvOt0roxVUhtS6t
-         S1fLXXbFiWi22t+ec82dM7hizrhqVmPgPdEz0ZGyvrJsQIDfgm9OqqqUAgOararF0SqT
-         En+oTaG/I1TdwiqerB/eaFbzCFXbG1e2iLOQuCysTx4ajKJrzp2UHiyLS3434dpTQ24X
-         2qxsmGuad1omcT5h05RQwuy4OEsUy8DPkzJ7OZeNybdI2b1Ps+3Ist2geu+iqm7U2gMH
-         kKYQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=0h+Zez4NzbdhfZC5aaYAdXwbANk7YA7FyIaVnUzh32U=;
-        fh=oGB00P6ObHnSgi7fh9J0b6NOMkNoGvQ0gWdc/HFWigw=;
-        b=XdE6FiIhDCDi7ued7wqmXd3Omu5UMBMzNRW7vdOtrAJ0om284OnZNwWVFwQYz8wy09
-         75t184/t0dV4ivB6wfFoIob6NneyEoAfaKd3T6lrIeD+pYKzGQzdTH465xPRSxJxeJBU
-         +hP6MwhHsLxLuvu/TnpidkFNYcyiDgTBmPblxyqvBqrBBLO2O0DuXm39t3p5SJJcPoGe
-         DnEIHNLJOSe+63IcfGeijZKlFTjrWMxUPtdf3TFiG2G6uBBw4SE6VlTo144y/383cCiK
-         /ySlTdAOG9I9kIa/6GzKlV+/FJG7V3HQAKtm7BjshS3Zd7R5NsETfv0w5OnBRsPPAmE2
-         sD1A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=OdGp3prA
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c554563b826so70673866b.1
+        for <linux-fsdevel@vger.kernel.org>; Tue, 08 Dec 2026 15:23:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796771905; x=1797376705; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+        d=suse.com; s=google; t=1796772196; x=1797376996; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+         :content-language:references:to:from:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0h+Zez4NzbdhfZC5aaYAdXwbANk7YA7FyIaVnUzh32U=;
-        b=bOQJSXXPumQANtXyBB2VUPsE4sCnISkFr4bZdqpvCC3ekKfrM1grShGrA1EhQB9/P7
-         oaM9yDvMaQyDHRUrLfCCPbqvNfVnhzb0Oy3ixseHk0/VyPpBQEeGggqYctszKQhoVclr
-         qL4AFmmlz6YhB7ryi+DSAPd7H/uJ3B5Ss2w2nxYpCbpgEtfWA/U3+dSlH+hy5liLbkzW
-         Ryf5JQmNYQzrT5xfE6GX60mwV7IrZAGL2LTQntVqpvTAExLaDkapiWCD+uEJEicSP0w6
-         KGIV/OYd+KY07u1Jj9n/E6WQODGLMXbZtgNnXwBUPyolXSAMdLCPlDDaCZRuzPWK3YFK
-         OMBw==
+        bh=BJmhDwRmNWOvQKLzLsFQBl0dsvPdSbAozJuySWtYvqA=;
+        b=OdGp3prAFuWsGFBa8puRjtGN2JqJ/80EQ3CVlUUFYuahS+7/CNjld5nCDruny0eQwV
+         /Sv9pJKYk04Bcz9VAgUElhrtOe28GsSnA6PVJSpW2RziPwxFxbBTsK68x6NsH+4fQQ8q
+         urh1HoOhH3J3KPQc2HD4bneKv21iFWclsbeINzLQSuQRgRNu3xK5E+HUvNd/zxQhOVMK
+         ZjJEz2QeiVsmG8UKNgEDHgEJRqwoXebb2q9x46T1bQ0D/l5z4tFTHE8TiTqUQHXzYR3u
+         DiF2egj9hQDDCZFoKtbKtYTsMpi0bFhUc0PKXviqj/Az6lj7XCiiLBPqRjX2IqBjPGmQ
+         MsyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796771905; x=1797376705;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796772196; x=1797376996;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+         :content-language:references:to:from:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0h+Zez4NzbdhfZC5aaYAdXwbANk7YA7FyIaVnUzh32U=;
-        b=EF6OVRW43I/o9feMGMja6nIIcyT7WZOn+eGistz0AJgvXAhGPNHclzlh91w3ssxki/
-         YPcZLhOto3CG8tsXzCj3R7tdeozDs2zKgCUsvEIgYPbW1bMdw4Klob8+QJeN4SMG+2dh
-         9q9iv1+iy/Ftnajo3F2d3tgogiDJJWXxV/2YD0+qYBjng+/jfhji1DQ/7NDkyGQp7mSw
-         KuLHt0gEQalMU7Shz+GLse23XtBFqxv0CdwRgdXJnJ5H6R8s0GYxgMrI0hA8288eqC8X
-         N6mmU2UhpJpLZerjUpfFsb8zyXNswMmQTM1tlcP8IFEDB0HQfjweN2M2fzclJlGJ5o1s
-         v07A==
-X-Forwarded-Encrypted: i=1; AL+hErGQh/b6sG7fk4xAQ+h3Qow7R3NjVB/vKmyrKX+Qw/POr2aIf8AdG6kMsQQW/fz7V6oaWvaclXCZ2Tn+ET+7@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3+RthfEhmoV4vdVWuGULW6DbylXbQkGKJ7gJa9RQB0OHlpVi3
-	d3QjCkdyS8OP4rSN3HF+IBnDpbymu1sKr6j6gtgAS8JFAYN+fRjX4CND3FD+aTk9V+2Dmf1SwrR
-	jhq/Uk3pGp0L5TOBrCFYxzBwAb2a/lEE=
-X-Gm-Gg: AZFdTZeYb3jRD2/hHhGH/Gl8ppx+VcmYxmBf0CZ9/38+h1lnK1ZviHXbkmvZ2zkZDwT
-	Sbn36ehUSaRORMnW/iYFaJ88bG0CZsVikChowKZdDaHu1vAqQfua04coBecoPH8nKJPPUbfrNuC
-	0BYYl+yMoUsgt3jWznJTvcbAxczXd16rnSXKDXqS4bOAyAXMNdLEqy555dZWN0Q+vz8cu3IORQu
-	QwdTfz9hPyVLVI+UDLMt5UJFUh/S86kc3ayAmx4hOk2jXt9ytnsGs/AedXzVLg5B44FcdxjG1QY
-	9+gfqmdaYUOiouzA+ii0O3AgNxu2NgAE9J97NOSuYqDCr9CKed57c5eGa8TQvSCUGOJtAXWaUHn
-	Ez8sv7hvRqNomC2WA0IhPK3CY0BVN5bJqViI/
-X-Received: by 2002:a05:690e:1186:b0:67c:f0d:82e1 with SMTP id
- 956f58d0204a3-6802d96dd96mr588522d50.2.1796771904935; Tue, 08 Dec 2026
- 15:18:24 -0800 (PST)
-Received: from 95991385052 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 8 Dec 2026 15:18:23 -0800
-From: Andrey Ryabinin <ryabinin.a.a@gmail.com>
-In-Reply-To: <20261203191148.331955-1-jeffxu@chromium.org>
-References: <20261123033111.2349160-1-jeffxu@chromium.org> <20261123033111.2349160-2-jeffxu@chromium.org>
- <7ed1f755-5759-4b5b-ae00-a814f16b7903@kernel.org> <20261124195455.164425-1-jeffxu@chromium.org>
- <CAPAsAGwQ7n1jDjtpfwNsphmBGs349XuQKbu+WQ2V4VUcM7ae5A@mail.gmail.com> <20261203191148.331955-1-jeffxu@chromium.org>
+        bh=BJmhDwRmNWOvQKLzLsFQBl0dsvPdSbAozJuySWtYvqA=;
+        b=WYMz4G2i8RglhuUIzbqiDGA97TGCKoeJ51y8/iP0nC32+KkQK/JS3MF2YdN7ub068C
+         yqXMITVbIsLQ4vfeIa7IVRTDzKdrRc0iJ08eyBF0NNbHMKUtmJ9N2UTHJQ29dWU3nEGC
+         PCgcQiVgFHFlFkET6rpDGV4rzaSqGB9TJrkTBHHa+/x06d/S3yAtqxcHGM7LEppFp7on
+         bkjaO4jAnMr0vzbepA5iP2VOi5vTAAUJOik12KOPsc53Q93e1hchGxIzfVA5pDOjgcCk
+         hNOn0GEUJ39BFQflzKqyU9cUNcCcq4ymoAacj7CLuzDzfVEHEpIIiYhsLa9W3sOQjZyf
+         qjDw==
+X-Forwarded-Encrypted: i=1; AL+hErHapiyUA2+LgGcg+g/PC9E7VWzZ/BxRCITePF0bmrc3Y+KrH+g+MZJdkOXuHyTAwwcjOCqwMZP+7l3v/+Z7@vger.kernel.org
+X-Gm-Message-State: APuU4Z+G4vFBtjt1qz2LdWHCfRVzZsegK2Jy2fpniszBZHhcvSLvHUVS
+	VuIn1R+Y4/ElqoFRK+2BYeO6WjXrkPW4o8dostglu+ys/LSHWyrBZrD3vE37EgE6YKqTYUngoi1
+	llMfpDYYX3w==
+X-Gm-Gg: AZFdTZcgJTrKjAcCTCtA/Vhaey4L6Bh9hfDXETBN9SykXKhPu9Muz1Kxvcut9v/nXWH
+	UM/bsSLV0SuMxbaAE+0kpw0ezcyyoAX00JdhYvNDucJW5GQDvRCxrV9K2Ab1tXdJeZFeVJG0ftM
+	MkCdFEEB7562NAUhBC+Oav0cHZ91gdmhKSpfge6V63IuZJa/0GfltVs2BmPKwoflTgYZb8PaMua
+	GNXcH9/iHCqgghntkFwZG4vGmm2YTQWDbgulCRgAQOLk/DMt2gYFMhxkT5wnyaonJJvgmPqdnN4
+	Z/y4jo/tnPpV5bdekH84lBwcLrIp1e5EeL6TRXH8HEXbDsYUgnmaeJb6Va2l6etFZ8iFD9LFtEv
+	xsM3cZB8JkenBg37IXFbBwstazLqylt89xV1OYBSRuRoGJM5MS2r6DDwNlsfzU9L1GLUYMRGHFN
+	+zg4hYvl78Uaw+j+s9TyOdzfGCcXYxx9XfvVlj53uB+oxaGgwuElY4s/kXvkJ34D8T5SyIBuopz
+	NxpdlW/3xibMXRHjgyRf9R7AgLXHvvVZXWiajLE5z2M6KKLdJWRm61jmwzlcJwchggqdGBZiWt5
+	fLTSy+4FE4m+TPQIu2hJ
+X-Received: by 2002:a17:906:d54a:b0:c25:5159:6a25 with SMTP id a640c23a62f3a-c5576f7b4acmr320085066b.6.1796772196001;
+        Tue, 08 Dec 2026 15:23:16 -0800 (PST)
+Received: from [172.16.0.229] ([159.196.52.54])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b873440280sm258254a91.3.2026.12.08.15.23.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 15:23:15 -0800 (PST)
+Message-ID: <1a79d045-41e1-4e52-9151-f5e793d39d20@suse.com>
+Date: Wed, 9 Dec 2026 09:53:10 +1030
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -110,74 +93,65 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 8 Dec 2026 15:18:23 -0800
-X-Gm-Features: Aa3M54rgXZqU3r1vnCrzkbIXyTbw1_U3lJQuBL0evADN8uNMTIFPgVuqEJZMkK8
-Message-ID: <CAPAsAGym1iLFMyBw=RMvdTOa3qUYrf9spYB=1uvL+LUHa9PT2A@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] mm: kasan: skip KASAN for GFP_HIGHUSER
-To: Jeff Xu <jeffxu@chromium.org>
-Cc: David Hildenbrand <david@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R . Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Alexander Potapenko <glider@google.com>, Andrey Konovalov <andreyknvl@gmail.com>, 
-	Dmitry Vyukov <dvyukov@google.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
-	Marco Elver <elver@google.com>, Boris Brezillon <boris.brezillon@collabora.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Chia-I Wu <olvaffe@gmail.com>, Dev Jain <dev.jain@arm.com>, 
-	Ian Rickards <ian.rickards@arm.com>, Jann Horn <jannh@google.com>, 
-	Jeff Vander Stoep <jeffv@google.com>, Jeff Xu <jeffxu@google.com>, Kees Cook <kees@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Peter Collingbourne <peter@pcc.me.uk>, 
-	=?UTF-8?Q?Pierre=2DCl=C3=A9ment_Tosi?= <ptosi@google.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Tomasz Figa <tfiga@chromium.org>, Will Deacon <will@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Baoquan He <baoquan.he@linux.dev>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, 
-	Allison Henderson <achender@kernel.org>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, linux-mm@kvack.org, kasan-dev@googlegroups.com, 
-	linux-arm-kernel@lists.infradead.org, linux-fsdevel@vger.kernel.org, 
-	fuse-devel@lists.linux.dev, kexec@lists.infradead.org, netdev@vger.kernel.org, 
-	linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] btrfs: always bounce direct reads for inodes with
+ data checksum
+From: Qu Wenruo <wqu@suse.com>
+To: linux-btrfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-xfs@vger.kernel.org
+References: <cover.1796766946.git.wqu@suse.com>
+ <f6ee4c839b499a55b74425ab554b775b3386e4fc.1796766946.git.wqu@suse.com>
+Content-Language: en-US
+Autocrypt: addr=wqu@suse.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
+ FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
+ Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
+ +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
+ WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
+ /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
+ qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
+ rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
+ Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
+ E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
+ vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
+ g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
+ AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
+ SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
+ Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
+ 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
+ os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
+ UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
+In-Reply-To: <f6ee4c839b499a55b74425ab554b775b3386e4fc.1796766946.git.wqu@suse.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Jeff Xu <jeffxu@chromium.org> writes:
 
-> On Tue, Dec 01, 2026 at 12:55:53PM -0600, Andrey Ryabinin wrote:
->> Jeff Xu <jeffxu@chromium.org> writes:
->>
->> > /*
->> >  * GFP_HIGHUSER (and GFP_HIGHUSER_MOVABLE derived from it) sets
->> >  * __GFP_SKIP_KASAN to skip HW_TAGS tagging on allocation and poisoning on
->> >  * free. These pages are meant for userspace data (e.g. anonymous and page
->> >  * cache pages, DMA-BUF, GPU/DRM buffers) rather than kernel data structures,
->> >  * and tagging every granule on allocation and free is expensive.
->>
->> I think the comment should say that pages which user space
->> can map with PROT_MTE must not have a KASAN tag, and that __GFP_SKIP_KASAN
->> is what guarantees it for these allocations.
->
-> Makes sense. How does this updated comment look for v3?
->
-> /*
->  * GFP_HIGHUSER (and GFP_HIGHUSER_MOVABLE derived from it) sets
->  * __GFP_SKIP_KASAN to skip HW_TAGS tagging on allocation and poisoning on
->  * free. Pages that userspace can map with PROT_MTE (such as anonymous,
->  * shmem, and HugeTLB pages) must not carry an in-kernel KASAN tag,
->  * otherwise userspace tags will mismatch page->flags and cause KASAN false
->  * positives; __GFP_SKIP_KASAN guarantees the match-all tag (0xff) for these
->  * allocations. Skipping tagging also avoids expensive per-granule MTE
->  * tagging on large userspace buffers (e.g. DMA-BUF and GPU/DRM buffers).
 
-I'm not sure that the last sentence here is needed. It's rather obvious that
-without KASAN it's faster. Otherwise looks good to me.
+在 2026/12/9 08:49, Qu Wenruo 写道:
+[...]
+> @@ -541,6 +547,14 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
+>   		goto unlock_err;
+>   	}
+>   
+> +	/* Bounce buffer allocation can block, only needed if we really read from disk. */
+> +	if (!write && (flags & IOMAP_NOWAIT) && need_read_bounce(BTRFS_I(inode)) &&
+> +	    em->disk_bytenr != EXTENT_MAP_HOLE && !(em->flags & EXTENT_FLAG_PREALLOC)) {
+> +		btrfs_free_extent_map(em);
+> +		ret = -EAGAIN;
+> +		goto unlock_err;
+> +	}
 
->  * Security impact: under CONFIG_KASAN_HW_TAGS, kernel accesses to these
->  * pages via page_address() or kmap_local_page() use the match-all tag
->  * (0xff) and lose HW_TAGS out-of-bounds and use-after-free detection.
->  * Callers that store kernel data structures in these pages should not use
->  * GFP_HIGHUSER. Generic and SW_TAGS KASAN are unaffected.
->  */
->
-> Thanks,
-> Jeff
+Sashiko is being unreasonable recently. It previously rejects the early 
+check, mentioning hole/preallocate reads should not be rejected.
+
+Now with the new check it complains about this check is too costly.
+
+What the heck is going on?
+
+For now I'm ignoring this review comment, and I still believe this is 
+slightly better than even rejecting hole/prealloc reads.
