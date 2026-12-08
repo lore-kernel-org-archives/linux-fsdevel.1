@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741778;
-	b=uiVBgxbMdA+rD02ijei971DQ8e19JQVaI/MiOm2kiKZ333j+bEUtoEAlfk4uMgkNC8ZT
-	 whN9rTvP6yowqr6jYr/K4ADTXn6ej0L7JFwy20n8EJ3pfxBdg+QqF/wd5znU2Is44gIB6
-	 srmw2nX3kxdDod6cPb9eKzVhH2ncHYys6+M6UHNKwEbnCIaardDpfTlPuTkW+l6aEcflm
-	 2hA55OwkRvYrV8SU5hW0fKzDaLB4vqLS1sP54WlZpbhSH8dAa7QVBBJCc1JP0D+84d0mQ
-	 vHEapPIWK2eaQmAO8dlJ2xEiLfova3+c2j/JsMAW/OYYNmZCBUZQtqWGGu12hN3Pjkw==
+	t=1796741793;
+	b=twJmtjzWQKA/md/lmOYVVXB2wp5FA/QT4FBkyJqUejiW22udWE/gM+rafLQo9LM6nMca
+	 4vtC71CKzMBCim1N5KPapES9ghocH2DWxbpDT2M57elYz6pnibyu8Y4PvIepb2V3dNURs
+	 2Oe80kJ782yyl2sfPC12taRuIOUa0i0Gu+Fc6XP/XI9giE+I1vPb11SLBVrXcE0RRlB7s
+	 TRod7KISuNfp/POLgioRCms2wnz2/AGeP/jilaSoAUfd8W5Z6cRaowAj2j1Yx9dXFBLBV
+	 s1fJOZvKqrh3/40O/fB4t+d0t7Zo1KyeQdRRihzqniEmqBW5hPoMiReqgD8w5rD1lkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741793;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=4988xtGQXE6QhQOeUWO4IQQBazVCK1yxlM3KHPkZQz8=;
-	b=eHeBHQgJsGYS6GrZgpkHJkbRnmYGWpp33YpYtDh27LXWjAj2NVdsjKvLgI36MSWCBW36
-	 6iodvaPgURW/e4xzB3uTpFpDR6sbCfaJCPpnb63NjpDwlscWCWYnmFnMC6dZjVq25qhn8
-	 aJHDRsM4pPRhvxnXZLnjG/M2xYALPawxUqDkS+VT6IZoQA/Gh/LcgkqBxIMzx2TX5TWvl
-	 6PLSxmNXN+NaiB/I+nCG2IWBP63Xd2TGhKH9l8MAGwcgnyb9dO06beRbh6pklkHQ34D4e
-	 xKjdOpVlCHtRvmG/XkEByQXRXGOFjmFdbc6Yj62uoJmmzDXy4sYCUMl4xGwPKH3ouAQ==
+	bh=E1INNRc3s6qUrQt/cMtgpLB+oNERb0ELY0IiwgHrIsI=;
+	b=T2da5sVAIbnjqAi4ggTAIwR2f/YIu5Hahd/nK11RQJLSrTaIiJxCVq3SpcARKbZCxqKJ
+	 HVTSnS4w5H4KeJCvub49ftLbVBWhdV/+PW/GEoDy/hLSMmEtXIR+j6KbWCyqxsHS4IT2+
+	 UFWv/F27u7bbLn7mPbA230htGnOAH7BWoR8AzCAWDkk9s0irVu6T192YciqGBtvNBTkgr
+	 LuSHLsaw+X1pwicL6Dx/FyLYPmIEXp2mcddiK1VLaP2tlBzIp7nYknm6CipMLb0LyLpUR
+	 Jg4R/N1bImNh9Do+CEPiMop8WlL9psKXGWI9d/0sr41UhohsuL6liTariGCRlBjKKgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=czbncCu4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8tPMxt0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 736B2606A31D;
-	Tue,  8 Dec 2026 14:56:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43630606A31D;
+	Tue,  8 Dec 2026 14:56:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=czbncCu4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEBFC1F0092B;
-	Tue,  8 Dec 2026 14:56:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8tPMxt0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 800391F00936;
+	Tue,  8 Dec 2026 14:56:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741778;
-	bh=4988xtGQXE6QhQOeUWO4IQQBazVCK1yxlM3KHPkZQz8=;
+	s=k20260515; t=1796741793;
+	bh=E1INNRc3s6qUrQt/cMtgpLB+oNERb0ELY0IiwgHrIsI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=czbncCu4hIBqeAw9ZiF3FQ+hxPZmYsViGjhFpHoXVzPj4PGBX30pTPQxnc/kQjZgV
-	 JRPR66K3rfpkG2heB+Q8xJ77BV4AnSsj08EmzgrsHGIRrrpTBqgtOh0ctlgSfm5qBV
-	 jeh4Y2v5hta4xfxfu4QG//mC29jdoIoVvqy/0WKFUocJEMsNAmPfEwn/ovJHO8U8lf
-	 hbVZlfB9M1vON9Wb4ZGmZE/4+1n8pQ//Sq+68tfHOfrEDd1sWclRsDtZJjRtEZVoAh
-	 lECdc9mtoxXILrd0Sg6/seYzdE3xCauQta4N5v4nnoZoMrZdi2VPdYVnZopPtUEfuZ
-	 PDkNsSm9eLWbQ==
+	b=c8tPMxt0S+t+thhg5v+n6CO6rpWLIpChfmcJmW3Gik0HDvdsTcCE/mik+YqNlCS9d
+	 Q7rGMyPTQNrwZmxVg0hdrSra9ERX9W9UI42QHNjM6L2sbQOPzTFQ1xaGj+IeFFkUG1
+	 +Y3NPigOhrOeebbjEoQ11e+pQOEzPdYCWsOoEofhctvBmLpWOFj1GNoDSdmGe34OES
+	 NOGCFTKd9gXEX4EsDgCU/QcbrZYhZiNH1y4bz3ieCuZ5ebYQtUzUfGLd4Zx7pAQj3h
+	 hQJD0L+gRchwvzDohYXP1eBTA2tG27zphPWA9UTrtdqBV2YMNlFYZOyplk3qS+UZQg
+	 Ra7WiPEJ7O52A==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 08 Dec 2026 15:50:16 +0100
-Subject: [PATCH v3 24/33] mm/hugetlb: only check PMD table sharing for
- PMD-sized folios
+Date: Tue, 08 Dec 2026 15:50:17 +0100
+Subject: [PATCH v3 25/33] mm/migrate: check hugetlb PMD sharing in
+ move_pages()
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-hugetlb_fixes_2-v3-24-c58829b0625c@kernel.org>
+Message-Id: <20261208-hugetlb_fixes_2-v3-25-c58829b0625c@kernel.org>
 References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -99,125 +99,94 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  stable@vger.kernel.org, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
  "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4428; i=david@kernel.org;
- h=from:subject:message-id; bh=q5Ma2ULUWiaP9opQfrceHGxO0Gar50dBZPZOqn83cag=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCUfVPy5cW1bi71V+x+G6leS1rxfWE/Pe9R/YxPr5
- X8nf9zs7ChlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAiCuYM/2PKQop/RxgYNm0R
- +x/TpPr0m9H0dLUEF+4vhzYm/dr3opnhF9M63ZsbtqT6T9+XM+HVk91pTyKvmWeoJTIEyC415i4
- yYQQA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2966; i=david@kernel.org;
+ h=from:subject:message-id; bh=shqFMhEBca5kQPBVSmvaf5Lc5Gr38bbofa3WJ3VypZk=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCUD3r6UWbnmeLXVKr+VufZTD15VClroLa2e+PpHB
+ t/v4t07OkpZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZjImWyGfwbLtvFksAZtXKNf
+ eD2/MXL63S9OGuqxcncL7s299VQ8vIjhD88tmWiJKf1Xfq60WSxTqST8f5mP0UHB3IxES60ms/C
+ DjAA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-hugetlb_pmd_shared() reads "pt_share_count" from the ptdesc of the page
-table that maps a hugetlb folio, independent of the folio size, to tell
-whether that page table is shared. Only PMD tables have a valid
-"pt_share_count"; for other folio sizes, such as 1 GiB folios on x86
-that are mapped by a PUD table, we read whatever another user of the
-union left behind.
+Without MPOL_MF_MOVE_ALL, which requires CAP_SYS_NICE, move_pages(2)
+refuses to migrate folios that might be mapped by other processes.
 
-As a result, such folios might be reported as shared in smaps and as not
-exclusively mapped in pagemap, and mbind(MPOL_MF_MOVE) and
-migrate_pages() might skip them.
+However, folio_maybe_mapped_shared() does not check for page table
+sharing. So move_pages(2) with MPOL_MF_MOVE can migrate hugetlb
+folios that other processes map.
 
-Let's fix it by adding hugetlb_folio_maybe_mapped_shared(), which
-combines folio_maybe_mapped_shared(), documented to not care about page
-table sharing, with a check for PMD table sharing only for PMD-sized
-folios, and using it in the affected callers.
+mbind(2) and migrate_pages(2) already handle PMD table sharing since
+commit 73bdf65ea748 ("migrate: hugetlb: check for hugetlb shared PMD in
+node migration"), but we missed move_pages(2).
+
+Let's fix it by using hugetlb_folio_maybe_mapped_shared() for hugetlb
+folios in move_pages(2). Such folios are now reported with -EACCES in
+the status array.
+
+Rework the code to have separate checks for hugetlb vs. !hugetlb.
 
 This has low urgency.
 
-Fixes: ca1a47cd3f5f ("mm/hugetlb: fix hugetlb_pmd_shared()")
+Fixes: e632a938d914 ("mm: migrate: add hugepage migration code to move_pages()")
 Cc: stable@vger.kernel.org
 Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- fs/proc/task_mmu.c      |  6 ++----
- include/linux/hugetlb.h | 16 ++++++++++++++++
- include/linux/mm.h      |  4 ++--
- mm/mempolicy.c          |  2 +-
- 4 files changed, 21 insertions(+), 7 deletions(-)
+ mm/migrate.c | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-index de8eded04e32a..d9ecb94f4daa5 100644
---- a/fs/proc/task_mmu.c
-+++ b/fs/proc/task_mmu.c
-@@ -1211,8 +1211,7 @@ static int smaps_hugetlb_range(pte_t *pte, unsigned long hmask,
- 
- 	if (folio) {
- 		/* We treat non-present entries as "maybe shared". */
--		if (!present || folio_maybe_mapped_shared(folio) ||
--		    hugetlb_pmd_shared(pte))
-+		if (!present || hugetlb_folio_maybe_mapped_shared(folio, pte))
- 			mss->shared_hugetlb += huge_page_size(hstate_vma(vma));
- 		else
- 			mss->private_hugetlb += huge_page_size(hstate_vma(vma));
-@@ -2134,8 +2133,7 @@ static int pagemap_hugetlb_range(pte_t *ptep, unsigned long hmask,
- 		if (!folio_test_anon(folio))
- 			flags |= PM_FILE;
- 
--		if (!folio_maybe_mapped_shared(folio) &&
--		    !hugetlb_pmd_shared(ptep))
-+		if (!hugetlb_folio_maybe_mapped_shared(folio, ptep))
- 			flags |= PM_MMAP_EXCLUSIVE;
- 
- 		if (huge_pte_uffd(pte))
-diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
-index 050d5cdd0dc5e..e3c1926577c0b 100644
---- a/include/linux/hugetlb.h
-+++ b/include/linux/hugetlb.h
-@@ -1386,6 +1386,22 @@ static inline bool hugetlb_pmd_shared(pte_t *pte)
+diff --git a/mm/migrate.c b/mm/migrate.c
+index 0430197fdc04b..194d74152e8e3 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -2279,8 +2279,9 @@ static int do_move_pages_to_node(struct list_head *pagelist, int node)
+ 	return err;
  }
- #endif
  
-+#ifdef CONFIG_HUGETLB_PAGE
-+static inline bool hugetlb_folio_maybe_mapped_shared(struct folio *folio,
-+		pte_t *ptep)
-+{
-+	if (folio_maybe_mapped_shared(folio))
-+		return true;
-+	return folio_size(folio) == PMD_SIZE && hugetlb_pmd_shared(ptep);
-+}
-+#else /* !CONFIG_HUGETLB_PAGE */
-+static inline bool hugetlb_folio_maybe_mapped_shared(struct folio *folio,
-+		pte_t *ptep)
-+{
-+	return true;
-+}
-+#endif /* CONFIG_HUGETLB_PAGE */
+-static int __add_folio_for_migration(struct folio *folio, int node,
+-		struct list_head *pagelist, bool migrate_all)
++static int __add_folio_for_migration(struct folio *folio,
++		struct folio_walk *fw, int node, struct list_head *pagelist,
++		bool migrate_all)
+ {
+ 	if (is_zero_folio(folio) || is_huge_zero_folio(folio))
+ 		return -EFAULT;
+@@ -2291,13 +2292,19 @@ static int __add_folio_for_migration(struct folio *folio, int node,
+ 	if (folio_nid(folio) == node)
+ 		return 0;
+ 
+-	if (folio_maybe_mapped_shared(folio) && !migrate_all)
+-		return -EACCES;
+-
+ 	if (folio_test_hugetlb(folio)) {
++		/* fw->ptep aliases fw->pmdp and fw->pudp. */
++		if (!migrate_all && hugetlb_folio_maybe_mapped_shared(folio, fw->ptep))
++			return -EACCES;
+ 		if (folio_isolate_hugetlb(folio, pagelist))
+ 			return 1;
+-	} else if (folio_isolate_lru(folio)) {
++		return -EBUSY;
++	}
 +
- bool want_pmd_share(struct vm_area_struct *vma, unsigned long addr);
- 
- #ifndef __HAVE_ARCH_FLUSH_HUGETLB_TLB_RANGE
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index d8bafcd927916..864a743c31687 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -3205,8 +3205,8 @@ static inline size_t folio_size(const struct folio *folio)
-  *    #. If the folio might get mapped in the (near) future (e.g., swapcache,
-  *       pagecache, temporary unmapping for migration).
-  *    #. If the folio is mapped differently (VM_PFNMAP).
-- *    #. If hugetlb page table sharing applies. Callers might want to check
-- *       hugetlb_pmd_shared().
-+ *    #. If hugetlb page table sharing applies. Callers might want to use
-+ *       hugetlb_folio_maybe_mapped_shared().
-  *
-  * Return: Whether the folio is estimated to be mapped into more than one MM.
-  */
-diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index 6f800fb961aec..229efcdb2c7db 100644
---- a/mm/mempolicy.c
-+++ b/mm/mempolicy.c
-@@ -833,7 +833,7 @@ static int queue_folios_hugetlb(pte_t *pte, unsigned long hmask,
- 	 * cannot easily detect if a folio is shared.
- 	 */
- 	if ((flags & MPOL_MF_MOVE_ALL) ||
--	    (!folio_maybe_mapped_shared(folio) && !hugetlb_pmd_shared(pte)))
-+	    !hugetlb_folio_maybe_mapped_shared(folio, pte))
- 		if (!folio_isolate_hugetlb(folio, qp->pagelist))
- 			qp->nr_failed++;
- unlock:
++	if (!migrate_all && folio_maybe_mapped_shared(folio))
++		return -EACCES;
++
++	if (folio_isolate_lru(folio)) {
+ 		list_add_tail(&folio->lru, pagelist);
+ 		node_stat_mod_folio(folio,
+ 			NR_ISOLATED_ANON + folio_is_file_lru(folio),
+@@ -2332,8 +2339,8 @@ static int add_folio_for_migration(struct mm_struct *mm, const void __user *p,
+ 	if (vma && vma_migratable(vma)) {
+ 		folio = folio_walk_start(&fw, vma, addr, FW_ZEROPAGE);
+ 		if (folio) {
+-			err = __add_folio_for_migration(folio, node, pagelist,
+-							migrate_all);
++			err = __add_folio_for_migration(folio, &fw, node,
++							pagelist, migrate_all);
+ 			folio_walk_end(&fw, vma);
+ 		} else {
+ 			err = -ENOENT;
 
 -- 
 2.56.1
