@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741450;
-	b=BT8LRGscjslKsJrqq5iHfTIM3yMOlnPco5AgT0tM4kE5j+Kg07c4LnsfcD6qveyfg0S5
-	 ncq7RAu8M3sksLj+JmRKLLZZgdq5EVXSYkQDR9mVCRfly/K/ik3Fwn9mfq+V8l6HQGhZw
-	 PlOokf9WCtjTAqkpj6UcMbHuj7kl/QUbjSbtnT+74yaSEGxVX2QO6UTo8neURLTLncI64
-	 f+fbR0DxkMc/JhHqqF50IKcQup//gqq/j2jfqyrYj8kZEEHtjcSc06pdf6XwdayIFVCnI
-	 5AlO90avrF61/eR8izbAhCANssNAibfLeusLH5tCPbFhaEdy5JE62etlzENaQjqeTQQ==
+	t=1796741465;
+	b=zxDI4MgFYlHmN5Jzcs/xNylyS5Osg0LvgHwotIRbYQHCV8bAfiIcoaxKeCFPWDI0GOTY
+	 J2CH6RMvHHJ8IBAy11SsJkzPVGr8hUjDHCwfHUXKIhdr4rPwebgKgozW5O+4GrpEjOdJN
+	 pkrI/427KK1dzPGbTB49ugqB6W4WvHml0tSeYQR0re8nbeE5gbPAmarjhSgPoVKFHXDVP
+	 pbVBHSE1u/h0dSUDiw6cDLPB+LCK6rjnpqYwNI+IXJLV6OkSQMMoyUckzI1tqNnf9eu8z
+	 pQZYJhwCxsspR9SuMAXyFLL0mmi4oMoRFrxUB5eBs+U9WKzLUuxC4z826MHkEbW43Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741465;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=9RiW2GCn1Qu6e3FdgeLepTXBc2ezcRTL22pJkQHcXJo=;
-	b=uKejrCB/98nMF0KaxNgzZJ2Kfv2EGQt8bS38RCyMonqdALG7GbIS839TI8Q/39Irrd0O
-	 W/U35NtlEDFSEiXKwL4r1uwXcN3Svp2LBBktwanyROC1Y+38TjRJqAFcKCIfSq529983e
-	 s1VAuFoCbUa8LQdIUvsBTUZB5zvS3bDLG7BG7+aZCgUMY5g2DIp/UU7VKG9z0fX2C73nI
-	 7c6UKiil6q8hd5RNd22ghR0wfS9IdVz6uztneDb0a4EMaKte2bbNNerR/pxzphl7wVXuV
-	 C6+PZGO8eL5I5tTxbchv/qgSJz5WMhsPEk3ifRodYM7l49cKfdLla3OVO0wWbodLLVw==
+	bh=014ZwZnJQNqN+TyXg2n8wlQG+PSZxOAsQdX5Wjj7GlU=;
+	b=UzeyCmP2erhNCq78cP63C3q+RH8fZe9MuigXlgDASrx7anaFfTc3T4etyipk7ysEwt+8
+	 OBql/UW0dpmrSDSfAyGU0hxwFC39xxHUzkoX+wxZwt1bh9MhLlsEBBOvWbJabxry1ckeO
+	 B7fDzLt2krj5NySQwRUfLw/Sa0DCxJ9vVPdebcHE5PopPrfBiKk5YQgn4qFYUQL4CMkcE
+	 CYCXqKIw1ljED60KTi6tdIwHy0FEDkQJY/qK3VGVArmrBSUEr3Iv1/QucnuYwYcMi2l1V
+	 dUDr0x8hAy7opA1z8J0BkO4gtQMmzlOpjXRlUMAYAszNXY4TKO+v9PWNZ1B/L6ewsBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pz2hXuKZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rp27uLEy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C9D606A32D;
-	Tue,  8 Dec 2026 14:50:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 122AC606A335;
+	Tue,  8 Dec 2026 14:51:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pz2hXuKZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1D9B1F0092B;
-	Tue,  8 Dec 2026 14:50:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rp27uLEy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C26F1F0092B;
+	Tue,  8 Dec 2026 14:50:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741449;
-	bh=9RiW2GCn1Qu6e3FdgeLepTXBc2ezcRTL22pJkQHcXJo=;
+	s=k20260515; t=1796741464;
+	bh=014ZwZnJQNqN+TyXg2n8wlQG+PSZxOAsQdX5Wjj7GlU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Pz2hXuKZMV/Hd/uIY07z0NKr+DNoZKlh9LTLQDd4rB1HMVEWkGEMlTlnKF+7Ma21J
-	 iL3/4MrFPvtqUQkaLCzIbf0G0byiAN70JNWbV6OJ2+ag+YO5a7SHYG42rH/elhhWeF
-	 F29GnRbZ4LWDF3aellvQdv86OkenRLcHzSlHyPrk7CguOk0ARUKaeckMb+1ENfL2FD
-	 SsYLB8kq+TindEeHfS2npkFIz2h102irmrcDty9LuIobKQXt1Y+FKPbcJXBNz3FL5/
-	 +PHwhKogn6bXsx1hW+Jvbbm9NNvDKOzoU/Hk2eFbqrLf3kwyaUSHzTSIoC4hQWRVuw
-	 UN4zodEAzz/CQ==
+	b=Rp27uLEyds1hFU1Lg4WDGAomFoOzLCemY4VXSbhwEVbp7L2Fl/3G7bA0ZfgCuVoIA
+	 qd7XN/JQMRqr+Os7uhcDUV4XfQyTQ3NcrRyE7ppah2Pzif3uIlcf8bCX0PybVfDVZj
+	 8lyVVvTDK24xGj8sBWH0NsYlBGdbpKDd9c2mCkwucO2jDGwrTv6k7LQB6EgsYgjFW4
+	 HqzYwQ1qqKhHulK15UlV9rfTc2+T3dnWBkwRC4eFVfEzDsKNY6oetRHCZYNEu22viX
+	 DJk7lFEtxH+D9ALISYEW2sfdcd3wxC6nR2v90B+tYSlEPnIZsYtrks3F/ThtAGutnK
+	 0s+TpmV2w3Kag==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 08 Dec 2026 15:49:54 +0100
-Subject: [PATCH v3 02/33] mm/hugetlb: restore the reservation if
- vma_needs_reservation() fails
+Date: Tue, 08 Dec 2026 15:49:55 +0100
+Subject: [PATCH v3 03/33] mm/hugetlb: restore the reservation when racing
+ with another reservation
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-hugetlb_fixes_2-v3-2-c58829b0625c@kernel.org>
+Message-Id: <20261208-hugetlb_fixes_2-v3-3-c58829b0625c@kernel.org>
 References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -100,124 +100,72 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
  "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4310; i=david@kernel.org;
- h=from:subject:message-id; bh=hLnUVbGypYRam3eb/XnqvpM227ngVD5Tp2iuXjvV8dA=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJMVjM7Zeev4s6mdq05detb27rZNWZ0+NXxjp3+7pv
- Mxs56yMjlIWBjEOBlkxRZag4PsGL1+uq61242OGmcPKBDKEgYtTACZiVcHI8M0xy7fmz9FAI0V/
- Y3H2+8lqq8v+xm08eeTx30gbpey4Zob/TqqPjc6cvtPeaNvrFVAy8Zb67Adeq8T1zmrNbXlU3KP
- NDgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2533; i=david@kernel.org;
+ h=from:subject:message-id; bh=U5AD8/Ri2LZcfSAiMOZ+k/Me0d4ACsrMnrkV8EAvJoY=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJMUDcurNNv6126+/Q2/xS8XqrzYnLz1VZ+B/Z3Lq5
+ qQihl/KHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEzkqxMjw6NTjndrSpcmJ1s9
+ uWpbfPPWfSd1falLe/ecn8J37EPm9CBGhv5/62V85qtcnnfg884pjMvCS5Mtah7uEtgabF1yeKF
+ CGw8A
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
 When we fault in a folio in a shared hugetlb mapping at an index that is
-not reserved yet, for example because the mapping was created with
-MAP_NORESERVE, alloc_hugetlb_folio() is responsible for performing the
-hugetlb reservation for the folio's index in the reserve map.
+not reserved yet, alloc_hugetlb_folio() can race with
+hugetlb_reserve_pages() reserving that index, for example, because
+another process mmap()s the same file without MAP_NORESERVE.
 
-If something goes wrong before adding the folio to the page cache,
-restore_reserve_on_error() will call vma_needs_reservation(), which can
-fail to allocate a file_region in corner cases.
+vma_commit_reservation() will then find the racing reservation in the
+reserve map after allocating the folio, and we consume that reservation
+instead: we return our subpool charge, drop a global reservation and
+uncharge the cgroup reservation of the folio. However, we don't set
+HPG_restore_reserve on the folio.
 
-In that case, we will leave the reserve map unchanged and free the folio
-without HPG_restore_reserve. Consequently, nothing backs the reservation.
-The same happens on a min_size= mount if alloc_hugetlb_folio() took the
-reservation from the subpool minimum: the folio then has
-HPG_restore_reserve, but we clear it when vma_needs_reservation() fails.
+If we then hit an error before the folio gets added to the page cache,
+restore_reserve_on_error() assumes that alloc_hugetlb_folio() performed
+the reservation in the reserve map and removes it, and free_huge_folio()
+doesn't restore the global reservation. The reservation of the racing
+mmap() is then gone, and a later fault at that index can fail with
+SIGBUS.
 
-When we later try again to allocate+populate the page cache, we will
-consume the reservation for that index in the reserve map, although we
-never accounted for a reservation. This will underflow resv_huge_pages
-and the subpool usage.
+Reproduced by artificially delaying alloc_hugetlb_folio() right before
+vma_commit_reservation() during a failing UFFDIO_COPY, while another
+process mmap()s the same file: once all unreserved huge pages are in
+use, that process gets SIGBUS when touching its page.
 
-Reproduced both cases with fault-injection, failing the file_region
-allocation in restore_reserve_on_error() when the first UFFDIO_COPY
-attempt into a MAP_SHARED|MAP_NORESERVE mapping fails:
+Let's fix it by setting HPG_restore_reserve, so the error path keeps the
+reservation in the reserve map and free_huge_folio() restores the global
+reservation. On success, adding the folio to the page cache clears the
+flag.
 
-(1) memfd, after the retry:
+This has low urgency, as it requires an error after racing with another
+mapping reserving the same index.
 
-	HugePages_Rsvd: 0 -> 18446744073709551615
-
-(2) hugetlbfs mount with min_size=, after unmounting:
-
-	HugePages_Rsvd: 0 -> 18446744073709551615
-
-Let's fix it by setting or keeping HPG_restore_reserve for folios in
-shared mappings in this unlikely error case, such that free_huge_folio()
-will restore the reservation.
-
-Restructure the code to make it at least a little bit easier to
-understand.
-
-This has low urgency, as the file_region allocation is very unlikely to
-fail.
-
-Fixes: 846be08578ed ("mm/hugetlb: expand restore_reserve_on_error functionality")
+Fixes: 33039678c8da ("mm/hugetlb: handle races in alloc_huge_page and hugetlb_reserve_pages")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
 Cc: stable@vger.kernel.org
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/hugetlb.c | 39 ++++++++++++++++++++-------------------
- 1 file changed, 20 insertions(+), 19 deletions(-)
+ mm/hugetlb.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index f46c85fc0cd0b..bf2265bc6eb71 100644
+index bf2265bc6eb71..fbe79ae4c0f3c 100644
 --- a/mm/hugetlb.c
 +++ b/mm/hugetlb.c
-@@ -2730,21 +2730,27 @@ void restore_reserve_on_error(struct hstate *h, struct vm_area_struct *vma,
- {
- 	long rc = vma_needs_reservation(h, vma, address);
- 
--	if (folio_test_hugetlb_restore_reserve(folio)) {
--		if (unlikely(rc < 0))
--			/*
--			 * Rare out of memory condition in reserve map
--			 * manipulation.  Clear hugetlb_restore_reserve so
--			 * that global reserve count will not be incremented
--			 * by free_huge_folio.  This will make it appear
--			 * as though the reservation for this folio was
--			 * consumed.  This may prevent the task from
--			 * faulting in the folio at a later time.  This
--			 * is better than inconsistent global huge page
--			 * accounting of reserve counts.
--			 */
-+	if (unlikely(rc < 0)) {
-+		/*
-+		 * Rare out of memory condition in reserve map manipulation.
-+		 *
-+		 * In shared mappings, the reserve map has the reservation for
-+		 * this index, so let folio freeing code restore it.
-+		 *
-+		 * Otherwise, don't restore the reservation, making it appear
-+		 * as though it was consumed. This may prevent the task from
-+		 * faulting in the folio at a later time, but is better than
-+		 * inconsistent global huge page accounting of reserve counts.
-+		 */
-+		if (vma->vm_flags & VM_MAYSHARE)
+@@ -3222,6 +3222,11 @@ static struct folio *__alloc_hugetlb_folio(struct vm_area_struct *vma,
+ 			hugetlb_cgroup_uncharge_folio_rsvd(
+ 			    hstate_index(h), pages_per_huge_page(h), folio);
+ 			spin_unlock_irq(&hugetlb_lock);
++			/*
++			 * We consumed that existing reservation and must
++			 * restore it when freeing the folio due to errors.
++			 */
 +			folio_set_hugetlb_restore_reserve(folio);
-+		else
- 			folio_clear_hugetlb_restore_reserve(folio);
--		else if (rc)
-+		return;
-+	}
-+
-+	if (folio_test_hugetlb_restore_reserve(folio)) {
-+		if (rc)
- 			(void)vma_add_reservation(h, vma, address);
- 		else
- 			vma_end_reservation(h, vma, address);
-@@ -2769,11 +2775,6 @@ void restore_reserve_on_error(struct hstate *h, struct vm_area_struct *vma,
- 				 * on a subsequent allocation.
- 				 */
- 				folio_set_hugetlb_restore_reserve(folio);
--		} else if (rc < 0) {
--			/*
--			 * Region cache allocation can fail even if an entry exists.
--			 * Leave the flag and reserve map unchanged.
--			 */
- 		} else {
- 			/*
- 			 * No reservation present, do nothing
+ 		}
+ 	}
+ 
 
 -- 
 2.56.1
