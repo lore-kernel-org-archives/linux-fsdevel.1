@@ -1,64 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796700947;
-	b=t3wlQfJ1zziID6ssrhmbzYNZqmiPLedUjIdQ/qPU/phrW0PrnRKo4h+1BC2TRkscIQZd
-	 SL9ehF3IvPaVPcqLCQxVy3hkv069MyG5jezYrNXhZYppG69igMa/BZ8f7y27PipllUEtC
-	 YlxYFAJR+O7kdiG4GPeww8d+ceDG0PPOjEPFMkGoV7qShiiPR2S5BmWdJHZMyOKIny07O
-	 fp8f4LU4/aMwYJ1x4bCQajfMZ+u4qLYNUZj1DMN/yRbwws1BR/od1angUde/KPuL3Fwo+
-	 E+lQ/oKuO1UI4OzSCxS1b6JiNTuTNhENslIbJaPsSd9xkQLii7dPx8mWh1Py+PxkXQQ==
+	t=1796701282;
+	b=vjon2Bxer9cc3IODml/IYQLHcdUrSd/dpEEGAzXyVYmtue/VkkKHUMRtCtU34a2EXvkI
+	 1ot0QX0Yr+G7tWfPyfhLjzHR2B1SEETb1drXOBy9yfGfyMmW5pKi+hS6VHn56NSUPknDF
+	 qgwUc+Nl7aA+AMISvqZP4lDY2muT2hTONnOskL5Lv/OUotSDsh3KFVm/773ozUGghet74
+	 1Op2c/VC7TWnSYE4hWeOH8QpMSyJv4JJHHP2IsPugRgxGTHxsyp+UgHs08XaqXbi1ZvI/
+	 ngJJk/nN+EZkUP8RZ1yVMalZP8O12VF88i1mVLkOfGvl1VnFgs0KmIYg59JWJ38yylA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700947;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=1ekJhIQjVNJz4PKuQ3Rgo8ZpYBV/4e3wesvFN69zTkE=;
-	b=o/NTciShJA8486Zv7T/qNRL3B5KCeVnEptyrZzgHos69aZ1M4D9RL5LgZrojB1hVXFHT
-	 L690JOKSfy5+kQeIWMnNp2AYuu3Co79kkLFVP8dHnLo4ffAw5+M8jiU358SprlSHSgCNr
-	 Vu58vMQBm16meHMRxGy3dnJf7hmuD0hJZ0zaf+VrG2WGwUFaXXAwzovavpZhd9vGaVJWR
-	 1+arWRSjtxTr+F9+dYVPZBlGS6BBGZS8gzGg0AMbzKaqnyyQsOR6SL+T7Lhi9K/IPYvMi
-	 gT0vpR1/TRfyeyjURiOIyNm/if2FS6GlcCDo4vGCo1Y+bC5pW1Wbw6XKNWlfb0fCkPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701282;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=JfH+c9WMJvU0OnPvFznIuAtxcu3ubIbNaGI1TIZ0I9s=;
+	b=PorK0hsKokjWpXlx7YbZdRcPmtaFYcNf8Lw0sk9jGcsrEODwoazEUaLCK+i8v38TRQ9X
+	 5a1ytTj+N22zYKHbHWTtaeGtOqsWEngO+tLHdy8gAH9QQhbBPFlm8QUigxZ/rN3STlhhx
+	 ULV4lmFnSRrQCGCPUOYyJRw+He/NX+Bo16hn9MkUSSxHroKsGnA5fDqvCh00NcxNsMvw6
+	 j/jFeMbdYoVNcFln0tKaxJjoMSo7QPBAHH5iIh+qZVz/0s1Wx4jyB90fm8fOwYzLrG9yy
+	 CSxavORMu6Ije67m55VsVWW0X8dwsiH0XIg6y+UAQs1hszU5Vym+uFRKnWsaWNHGUbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.94.104
-Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HaRDcPBb;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 383C0606A32D;
-	Tue,  8 Dec 2026 03:35:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 383C0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jk4Nj2FQTz1rrwQ;
-	Tue,  8 Dec 2026 11:35:17 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 5FFC840561;
-	Tue,  8 Dec 2026 11:35:43 +0800 (CST)
-Received: from huaweicloud.com (unknown [10.50.85.155])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpUHexdreWTtAA--.41114S4;
-	Tue, 08 Dec 2026 11:35:43 +0800 (CST)
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-To: linux-ext4@vger.kernel.org
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	tytso@mit.edu,
-	adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com,
-	jack@suse.cz,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	yi.zhang@huaweicloud.com,
-	yizhang089@gmail.com,
-	chengzhihao1@huawei.com,
-	yangerkun@huawei.com,
-	yukuai@fnnas.com
-Subject: [PATCH] ext4: clear DISKSIZE_GROW_PENDING on memory failure folio punch
-Date: Tue,  8 Dec 2026 11:25:31 +0800
-Message-ID: <20261208032531.923720-1-yi.zhang@huaweicloud.com>
-X-Mailer: git-send-email 2.52.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C321606A31D
+	for <linux-fsdevel@vger.kernel.org>; Tue,  8 Dec 2026 03:41:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C321606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HaRDcPBb
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce12248de51so1643591a12.0
+        for <linux-fsdevel@vger.kernel.org>; Mon, 07 Dec 2026 19:41:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796701282; x=1797306082; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JfH+c9WMJvU0OnPvFznIuAtxcu3ubIbNaGI1TIZ0I9s=;
+        b=HaRDcPBburXw08nRLyABytefZCWvtSq1D0BoGmMwqnz8+1UpsKTAoQmr+cDPN7VLtD
+         gyhpUQoxnHaTf+Ie0gTvDnDYkKyHFzhNCUg4z5Cp0NcvnmRtEW7XKKWEv61mgYQF7i/w
+         XApHZFgQMQOWSpOKpwD8mYve2rCnBkpzjZvuEHVgW8eUidPaKJ5gznj2oIS68jad1mt5
+         t0SSdKX5eP9KhSR8SK1JdpjgNKh4n1HqOyJdF9GigPaLG4hjlTnihm7mPP9+eBG1tYbu
+         BpzbUYBOXqeKaGyDT+v6tY+F2Be9mTCAA1inWAUV71s5rhBlBt/qHgSUMUeCmYZj1KQ7
+         P4Qw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796701282; x=1797306082;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JfH+c9WMJvU0OnPvFznIuAtxcu3ubIbNaGI1TIZ0I9s=;
+        b=y5VNA2Mz7zXX4m+ogJNMxdwxyF283I7uvEnVNqghdDMsMdl0FoE/cqXpnYCV2GTLM6
+         jnBK3eNcOR1dQ2LsD32s9m8syt+R7yfmS7Wo4oH1b35xXN9QGya/TjNF3XLR/P9m6yAo
+         bzOAyOiEnDRM43oTLcESEnU4RtiB8PE1h7Jbp8EEOe/u/dnDi0of1o+qJiYFZ+FX98WA
+         BPTb2P+Nxhr69i0xAgkdm+WLQ/U2AaEU8zfEEWbSkwCXL+XesCfJdV248jq+p4V98J2A
+         wrYXNmkh/1ZuSulp2e0Qi/skS/4TVF09taHce1fQ2ouq1JXEAMq8cfoWHHmx4ukvJIf0
+         NNqw==
+X-Forwarded-Encrypted: i=1; AL+hErH5rETuaq4N8/SU7r3msxS5wKmu+o2XJpQsL9gakL0qiLto+J56Jk4J+NQwwuKE0tZ8dg5uRttt3DB/7nnI@vger.kernel.org
+X-Gm-Message-State: APuU4Z9PvujXEu+BNioQIR5lHkKFvv/zt7r07Cak22KzWVqKc3V4HUOh
+	scK+oiSh8nL4Cd6pOyM1O3oDu2JfDhBTwimO1XqSGgzd3SuABRya0sXZ
+X-Gm-Gg: AZFdTZf2yO0YSwUlOY3O1aiDcwYAXd0WG4FpfCPw+2I5hB2QNHZOmPDbfCV9VkU3b/8
+	Ehhw2xHcY71hzMcbMmYCtrkkK2q6QgHwtz8A/1apLlXumtz35m8fOi9pKbhj/cuvVjBMotahrks
+	QCdCZocPqXHoGCGVSvr2qCtpeXx7oUYPsCpWyr9BTqxme5D1sBMB0I1TLmnxscSR4AKbONrgG/u
+	ThRl3Q0TWMFd4KeMIFa6jGGhAct8nsxyEiAcAYlNNl1IhiiQ/slbpvZMCMmSzEpEPeGNhd9RXpm
+	pqa3b/RSfQ0EXcN2AUKmyrKZEtgBnhLRfrP534N0KKP38Dzr1HPHVNN8S8LSqrRiTJHEI42SN8Z
+	l3JUEcOirb7P8b0zVAzD6YmI2D/XauZWW2TpsVn5Ung32S+yLGEFPYpKpoiVcAhYgvWhrXokl+M
+	uqW/N1H3l5uEf6WbaUrbOZ6QlFqNsFGVYH902xHF7aZnifl2jcvh5is9liu9lKo+H4t1Im/mAZ4
+	yxA4r009gHjzZatX/Sf5gnI4Gy1Hwh8fq7gSrq60Dp43TayEA8TkerNvPWiDBJ1s4xYUUSVFSpX
+	ncRYH2mKcRkzZRIjHQxydhybxmlOrFguUEKJOqWijKsTPnTpJqbqgdS3Irq7
+X-Received: by 2002:a05:6a20:4f1a:b0:41b:5b56:2474 with SMTP id adf61e73a8af0-41b5b562821mr274466637.41.1796701281744;
+        Mon, 07 Dec 2026 19:41:21 -0800 (PST)
+Received: from DaejunLaptop.vivo.xyz ([98.98.232.248])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237bb41bsm5565747a12.20.2026.12.07.19.41.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 19:41:21 -0800 (PST)
+From: Daejun Park <pdaejun@gmail.com>
+To: Christoph Hellwig <hch@lst.de>
+Cc: daejun7.park@samsung.com,
+	Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>,
+	Carlos Maiolino <cem@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Dave Chinner <dgc@kernel.org>,
+	Sergey Bashirov <sergeybashirov@gmail.com>,
+	Christian Brauner <brauner@kernel.org>,
+	linux-nfs@vger.kernel.org,
+	linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] xfs: factor the mapping of one pNFS extent out of xfs_fs_map_blocks()
+Date: Tue,  8 Dec 2026 12:41:11 +0900
+Message-ID: <20261208034111.5-1-pdaejun@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201081728.GB26856@lst.de>
+References: <20261126-xfs-nfsd-map-blocks-v2-0-6d85b1388739@samsung.com> <20261126-xfs-nfsd-map-blocks-v2-1-6d85b1388739@samsung.com> <20261201081728.GB26856@lst.de>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -69,130 +113,58 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgDnzpUHexdreWTtAA--.41114S4
-X-Coremail-Antispam: 1UD129KBjvJXoWxZF1rKF4rZr1DZr4DJr18Krg_yoWrtrWxpa
-	yDKwn8Cr4DGrnF9r4SqFW7Xw1Yk3yfXa18AFZ3G3ZxZF15uay7KFW0g3Wj9FWUJa97J3yI
-	qr4j9rWkWF1UAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9F14x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4U
-	JVWxJr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I0E14v26r
-	xl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj
-	6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr
-	0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E
-	8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFV
-	Cjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWl
-	x4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r
-	1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_
-	JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcS
-	sGvfC2KfnxnUUI43ZEXa7VUbmsjUUUUUU==
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-From: Zhang Yi <yi.zhang@huawei.com>
+On Tue, Dec 01, 2026 at 09:17:28AM +0100, Christoph Hellwig wrote:
+> > +	error = xfs_bmapi_read(ip, offset_fsb, end_fsb - offset_fsb,
+> > +				imap, &nimaps, XFS_BMAPI_ENTIRE);
+> > +	if (error) {
+> > +		xfs_iunlock(ip, lock_flags);
+> > +		return error;
+> > +	}
+> > +	if (nimaps)
+> > +		xfs_trim_extent(imap, offset_fsb,
+> > +				max_t(xfs_fileoff_t, end_fsb,
+> > +				      XFS_B_TO_FSB(mp, XFS_ISIZE(ip))) -
+> > +				offset_fsb);
+>
+> nimaps must be non-NULL here (I should have spotted that in your
+> original patch adding the check).
 
-ext4_iomap_mark_disksize_pending() sets EXT4_STATE_DISKSIZE_GROW_PENDING
-for the zeroed EOF block which straddles i_disksize. The state is
-normally cleared when an ioend covering that block completes, or when
-the block is discarded through ext4_iomap_discard_folio(), truncate or
-unlink.
+Thanks. v3 drops the nimaps checks from xfs_fs_map_extent().
 
-A dirty folio containing the pending block can also be removed from the
-page cache without writeback by the memory failure handling
-(generic_error_remove_folio() -> truncate_inode_folio()), which does not
-go through any of these paths. The bit then stays set forever, since no
-ioend will ever cover the pending block and later writeback of data
-beyond it waits for the bit indefinitely, hanging umount in
-ext4_sync_fs().
+> > +	*seq = xfs_iomap_inode_sequence(ip, 0);
+> > +
+> > +	ASSERT(!nimaps || imap->br_startblock != DELAYSTARTBLOCK);
+>
+> Or the very original addition.  IIRC we used to have a corner case
+> where 0 nimaps with a 0 return value could happen, but we fied that a long
+> time ago.
 
-Implement ->error_remove_folio for the iomap address space operations
-and clear the state when the removed folio covers the pending range.
-Clear it before the folio is removed, while it is still attached to the
-mapping and locked, so a concurrent
-ext4_iomap_mark_disksize_pending() cannot re-arm the state for this
-folio.
+The ASSERT loses the !nimaps part as well.
 
-Note that the trade-off is that once we clear the pending state,
-i_disksize may move forward without the zeroed data being written back.
-This could expose stale data on disk. However, this is consistent with
-the old buffer_head data=ordered path. Since this is a hardware-level
-error, only best-effort handling is attempted. If necessary, it can
-later be handled the same way as DATA_ERR_ABORT, because the mapping
-has already been marked with -EIO.
+[...]
+> > +	if (!write || (nimaps && imap->br_startblock != HOLESTARTBLOCK)) {
+> > +		xfs_iunlock(ip, lock_flags);
+> > +		return 0;
+> > +	}
+[...]
+>
+> Maybe keep the original flow here that leaves the alloction is the more
+> exceptional path in the branch?
 
-Reported-by: syzbot+dff60cf055441c35f817@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/linux-ext4/6b15c535.5bcce40b.3b9993.0091.GAE@google.com/
-Fixes: 2309d96c93ce ("ext4: clear DISKSIZE_GROW_PENDING on truncate or error")
-Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
----
- fs/ext4/inode.c | 37 ++++++++++++++++++++++++++++++++-----
- 1 file changed, 32 insertions(+), 5 deletions(-)
+Will do. v3 keeps the allocation inside the if branch, with the
+unlock in the else branch, as in xfs_fs_map_blocks() today.
 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d8569d31..c477ffa6a16cb 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -4445,11 +4445,26 @@ static int ext4_iomap_map_writeback_range(struct iomap_writepage_ctx *wpc,
- 	return 0;
- }
- 
-+/*
-+ * Clear the disksize-grow-pending state if the discarded part of @folio,
-+ * i.e. [@pos, folio_next_pos(folio)), covers the zeroed EOF block which
-+ * straddles i_disksize.  The pending block is going away without being
-+ * written back, so no ioend can cover it anymore.
-+ */
-+static void ext4_iomap_clear_disksize_pending_folio(struct inode *inode,
-+		struct folio *folio, loff_t pos)
-+{
-+	loff_t pstart, plen;
-+
-+	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
-+	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
-+		ext4_iomap_clear_disksize_pending(inode);
-+}
-+
- static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
- {
- 	struct inode *inode = folio->mapping->host;
- 	loff_t length = folio_pos(folio) + folio_size(folio) - pos;
--	loff_t pstart, plen;
- 
- 	ext4_iomap_punch_delalloc(inode, pos, length, NULL);
- 
-@@ -4457,9 +4472,21 @@ static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
- 	 * Clear the disksize-grow-pending state if the zeroed EOF block
- 	 * fails to write back and is discarded.
- 	 */
--	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
--	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
--		ext4_iomap_clear_disksize_pending(inode);
-+	ext4_iomap_clear_disksize_pending_folio(inode, folio, pos);
-+}
-+
-+static int ext4_iomap_error_remove_folio(struct address_space *mapping,
-+					 struct folio *folio)
-+{
-+	/*
-+	 * The zeroed EOF block that straddles i_disksize can also be
-+	 * removed from the page cache without writeback.  Clear the
-+	 * pending i_disksize state here, in case no ioend covering the
-+	 * pending range is ever submitted.
-+	 */
-+	ext4_iomap_clear_disksize_pending_folio(mapping->host, folio,
-+						folio_pos(folio));
-+	return generic_error_remove_folio(mapping, folio);
- }
- 
- static ssize_t ext4_iomap_writeback_range(struct iomap_writepage_ctx *wpc,
-@@ -4699,7 +4726,7 @@ static const struct address_space_operations ext4_iomap_aops = {
- 	.release_folio		= iomap_release_folio,
- 	.migrate_folio		= filemap_migrate_folio,
- 	.is_partially_uptodate  = iomap_is_partially_uptodate,
--	.error_remove_folio	= generic_error_remove_folio,
-+	.error_remove_folio	= ext4_iomap_error_remove_folio,
- 	.swap_activate		= ext4_iomap_swap_activate,
- };
- 
--- 
-2.52.0
+> > +	error = xfs_fs_map_extent(ip, XFS_B_TO_FSBT(mp, offset),
+> > +			offset + length, write, &imap, &seq, &update_inode);
+>
+> Passing the offset as FSB and the end as bytes is a bit odd.  I'll
+> see if there is a good reason for that in the next patch, but in doubt
+> we should avoid this if possible.
 
+The end was in bytes only to keep the byte comparison with i_size that
+xfs_fs_map_blocks() does today. v3 passes both in bytes, and the loop
+in xfs_fs_map_blocks() turns the end of each mapping back into bytes.
+
+Best regards,
+Daejun
