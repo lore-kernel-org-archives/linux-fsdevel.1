@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741558;
-	b=Zjp3bjIgEJSDhQ4TyYIj2oqjjaZsc2JkF1fzUI13Oi/9f9kyM9eW5PjacRbov01GGWRP
-	 xq+IhFdZd8sqE2FF/NnaoulX3aYa3bja/3e5S2oRDNTuafb9dQOiyDPfCyNXRf3ztYG7n
-	 fYvnTZaIJJE7xa32eYbNtYCei2lvCq5b9HStgAxiXom9+y0PAsOWPWWFlUefbgMWewB7L
-	 5dPvvWMSzzDGR5LQtt1+U7ovzfg54LC1354dQBMaKhKKcOdB7UUK/rEA4BonSP3qfITVD
-	 NC+Vx6QjtWzjoynsgV14DDDze5mhwv/UN55FmkiziZw3GoYHlZPaGs1zFOSFvV0tuJg==
+	t=1796741575;
+	b=gGpzz0Q7jSviB60pQyLA5Ii96zbeY7amw2Sxx+RV6pa/01FzDXxI/i32foIgIbb9i0vE
+	 aJGTbtpNL8LaaAOhJ/Xf23F7Kfhfl4iL5YQHYW1kOaTAn6+rDa+5OhykmGDMET3AqX1AX
+	 snBoWHl7k3B/gFLMmRkfJlzcXKa192dFx/qRxSoTDFB2muQ7kiCnCxlSDmJlSObQxtChh
+	 q/FNYLXn0+C4cIuOag3697pOZuvKjE7uY2SHqTsov7dC3UM0szzG//GzV3tT4LKD8s6qY
+	 tri+S3fblKYXPxEycSimGmUmuHoV36sSFvmBZNU7BCjzYVX+ovQZEXL7sWAroYHX9Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741575;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=j5FeBXuBKq3VIwazF8wHr50WVvZ6z3NYk2hR259py8U=;
-	b=YpgrNFrg0uz9L6MXp7DO0bv8LrHEnFREL3Jo/uUL5s0h5GfPVljFdae/E2tnxxm6jIXU
-	 GuQV/xMwXJGX+I7SNdTjYN9SmCTXl+bam8UmURTrwpt3fXWpVC7qhwp+o7pdD6AxnHi1H
-	 KDxNpsxnef1vpPLmthXRdbSwLQs3ocrKkJ7jvMBk0FfeGCd74WbgEYQFMniBMqbRAHs0l
-	 9O2AM8MGh6l3B55XhGr9j5VI7V8YbW+vVI5rYjip5q1gP1ex7vgh2HpDRjqkJXCpcf+Ua
-	 zrvgoT4mv/H+fx0Z7332rz12Z/diGkDgoe/RB8Uy6HJl6gl+aSMJ+bexKQ4GBdQ3iAA==
+	bh=sg/qAzlnaPT13uu2OMdg+C+XF0iFmsBqfzIOlolCs+E=;
+	b=vXZEzSbZ6J7DTNenG0sSgtCDaFSX8VJ/WvWOlo/lw2g+O+zouqoP/7RPrNddYi0bhF84
+	 CTRXfObQFjToXL98jFRGyu9mI0Bszu5FQWgTDBLUFRQjO2E041Fr6WCF1adxGMmWs3L1k
+	 WFPg3v9zwdFGHhRQqYqlg55YgJizZa9GLf3GWE/0z0RGdTK+gqCv1R8MAVxZT4qdCNmM8
+	 p1telOSlqGGE41YoSEgzIeHgiNhzq3N7ocuATXPS1IzC90lgyAhi3Nlgu0OkuSYWhteiF
+	 NTz6OLESLLBij9KgpM6qCz8f14GDEGGUSSRAJknHKP7fScdzX0tqpAT7CLY67P0oGqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vd9ievCY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U++WQhgD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB1A5606A31D;
-	Tue,  8 Dec 2026 14:52:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F238A606A31D;
+	Tue,  8 Dec 2026 14:52:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vd9ievCY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4921C1F0092B;
-	Tue,  8 Dec 2026 14:52:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U++WQhgD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 117C31F00A12;
+	Tue,  8 Dec 2026 14:52:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741558;
-	bh=j5FeBXuBKq3VIwazF8wHr50WVvZ6z3NYk2hR259py8U=;
+	s=k20260515; t=1796741574;
+	bh=sg/qAzlnaPT13uu2OMdg+C+XF0iFmsBqfzIOlolCs+E=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Vd9ievCY8tQTnamTy3anMVe+Rn6MtckCgwffiZgpBYrpxi82MO/MzYux3Mxz+5fVU
-	 oJhZ/P+HU2DSOn8t3ZI0wrJJ9ywEP07VX7kjskkE7ox8AflIAuq4NOBq/6gaR9NZGs
-	 FpfIA1Ghfnegk0sQolXYbomCjHL7xuv0yT9x4uYksZDduwIhYGiP2Dc3Vog4VtstS7
-	 QbZhcl7qJ4dAEiz1pfjZFjkFdsZWQvquE6a0F0uTMmpdQXpCwjWvS9/38aoneD7Y4F
-	 BwB5iDqZIocn39ncefotCZb4xwubKHIw1aK/KHcDfINxY18ezcW1lj/J54Q/XnIfRw
-	 7XoeGM8m2RaVg==
+	b=U++WQhgD5/mRrWMVqqjgNb7iACEHjJARYnEgEdVnlYv6C8ZYaRL9kVBfxx48ahYSl
+	 cxNkuIwRzSQv25eeJ0Qlu2Zk5cQOlOrw61GcoHSJxDbms3fFVtvBcd156CsFSNVPBW
+	 hqVvgh2beICDBAiqhIk+xBTcldJtLEsFmxGteLVn3mj1ZeTg6N31VeGVY4K0jF8kla
+	 QsxzJLryiavQDZ58WU7Hsuc2VazEYQn5r5MfBoqHE1PJBTkc/ZakOwbf4qrEdZ5tYU
+	 o7bbLwr8ES7hb/9JSVzeQHTvVFDcNiHnPm18FaNbq2GXFupEVUVLzEakhJDJe74e0T
+	 b1pouIelEJAaQ==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 08 Dec 2026 15:50:01 +0100
-Subject: [PATCH v3 09/33] mm/hugetlb: free surplus folios of other nodes on
- free
+Date: Tue, 08 Dec 2026 15:50:02 +0100
+Subject: [PATCH v3 10/33] mm/hugetlb_cma: reset hugetlb_cma_size if the
+ arch doesn't support it
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-hugetlb_fixes_2-v3-9-c58829b0625c@kernel.org>
+Message-Id: <20261208-hugetlb_fixes_2-v3-10-c58829b0625c@kernel.org>
 References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -96,146 +96,69 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
  Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- stable@vger.kernel.org, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
+ Sashiko <sashiko-bot@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
  "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5407; i=david@kernel.org;
- h=from:subject:message-id; bh=nsDW+gLhzOgzqccyjcgfo8SPMRr6fG2BhgtQAizPKj8=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJMX9tWyK1i7iWXnI66yTsOXTyklVhUxrPmoH7b6cu
- ZQ7d/HzjlIWBjEOBlkxRZag4PsGL1+uq61242OGmcPKBDKEgYtTACbyI5/hn9VaAYGAwhm7490u
- XvZ3eLswZheL0q1Jf67P7yu/MWFDw3SG/+4xL+3CDDVfJX6ZU9P0b2W0YWzbNB+tUruLtvbyJq4
- rOQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2030; i=david@kernel.org;
+ h=from:subject:message-id; bh=DK/e/Ek8RirfV+edapiRM6ZCJe8ZsTcvmzyai5ALWh0=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCU6n7afyyox3by4sb23Rtm5u64gkiPUtfHLseBzn
+ /MdK/92lLIwiHEwyIopsgQF3zd4+XJdbbUbHzPMHFYmkCEMXJwCMBEOQUaGX1fkMx+G8LbfTBA2
+ 5/Fc/kFtue1vqRuZ1W6ON5f+vzHpByNDT9+9i78XqZ0+unnWFI66yBVtU5d4XFZ+Y8yvXTrv9fo
+ 0bgA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-Surplus hugetlb folios are accounted per node, but reservations are
-global. When free_huge_folio() frees a hugetlb folio whose node doesn't
-have any surplus folios, we currently keep it as a free hugetlb folio.
+With hugetlb_cma=, hugetlb_cma_reserve() reserves CMA areas for gigantic
+huge pages. If it ends up not reserving anything, it sets
+hugetlb_cma_size to 0, as it is the signal to the rest of hugetlb that
+the hugetlb CMA area exists.
 
-However, we might then have surplus folios on other nodes that are no
-longer required for the global reservations.
+However, if the architecture does not support hugetlb CMA,
+hugetlb_cma_reserve() only warns and returns, but leaves
+hugetlb_cma_size as set by the command line.
 
-This can be reproduced with two NUMA nodes, nr_hugepages=1 on node 0 and
-nr_overcommit_hugepages=1:
+Consequently, we skip the boot-time allocation of gigantic huge pages,
+which matters on architectures where gigantic huge pages are allocated at
+boot, like powerpc with the hash MMU in an LPAR, where the firmware
+provides 16G pages. Further, we disable demotion of small huge pages and
+don't clear hugetlb_cma_only, so gigantic huge pages cannot be allocated
+at all.
 
- (1) Allocate the single hugetlb folio on node 0 from the pool.
- (2) With MPOL_BIND to node 1, mmap(MAP_SHARED) a hugetlb memfd that
-     needs a single folio. This will reserve + allocate a surplus folio
-     on node 1.
- (3) Free the folio from (1).
- (4) With MPOL_BIND to node 0, fault in the folio of the memfd, which
-     consumes the reservation and allocates node 0's free folio, and
-     immediately punch a hole, freeing the folio without restoring the
-     reservation. Node 0 has no surplus folios, so the folio is kept.
+This only affects architectures with gigantic huge pages but without
+hugetlb CMA support, such as sparc64, sh, or powerpc with the hash MMU in
+an LPAR.
 
-The pool ends up with a free surplus folio on node 1 that nobody
-reserved:
+The fix is trivial, so let's just reset hugetlb_cma_size like we do on
+the other paths that don't reserve anything.
 
-  HugePages_Total:       2
-  HugePages_Free:        2
-  HugePages_Rsvd:        0
-  HugePages_Surp:        1
+This has low urgency, as it requires passing hugetlb_cma= on one of these
+architectures. No need to CC stable.
 
-Let's fix it by freeing a surplus folio of another node when
-free_huge_folio() keeps a folio whose node has no surplus folios, using
-the same rule as for the folio's own node: the free folios cover all
-reservations without it.
-
-With this fix, the surplus folio is already freed in (3), as the two
-free folios then exceed the single reservation, and we correctly end up
-with a single free folio on node 0 and no surplus folios.
-
-Note that the freed surplus folio might have been required by a task
-that was bound to that node. But we don't care about that: reservations
-are inherently not NUMA aware, and anybody who needs guarantees on
-specific nodes has to preallocate, like QEMU does, for example.
-
-We don't free a surplus folio of another node if nobody can allocate the
-folio we keep, because it is hwpoisoned or in an isolated pageblock: we
-would replace a usable free folio by an unusable one. Memory failure
-handling and memory offlining could then no longer dissolve it.
-
-This has low urgency.
-
-Fixes: 7893d1d505d5 ("hugetlb: Try to grow hugetlb pool for MAP_PRIVATE mappings")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Tested-by: Hongfu Li <lihongfu@kylinos.cn>
-Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
+Fixes: dbda8feadfa4 ("mm/hugetlb: avoid hardcoding while checking if cma is enabled")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Cc: linuxppc-dev@lists.ozlabs.org
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/hugetlb.c | 36 ++++++++++++++++++++++++++++++------
- 1 file changed, 30 insertions(+), 6 deletions(-)
+ mm/hugetlb_cma.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 662cb87fe740a..3a6b1af3f5c75 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -142,6 +142,8 @@ static void hugetlb_unmap_range(struct mmu_gather *tlb,
- 				unsigned long end, struct folio *folio,
- 				zap_flags_t zap_flags);
- static struct resv_map *vma_resv_map(struct vm_area_struct *vma);
-+static struct folio *remove_pool_hugetlb_folio(struct hstate *h,
-+		nodemask_t *nodes_allowed, bool acct_surplus);
- 
- static inline bool subpool_is_free(struct hugepage_subpool *spool)
- {
-@@ -1767,6 +1769,7 @@ void free_huge_folio(struct folio *folio)
- 	struct hstate *h = folio_hstate(folio);
- 	int nid = folio_nid(folio);
- 	struct hugepage_subpool *spool = hugetlb_folio_subpool(folio);
-+	struct folio *surplus_folio = NULL;
- 	bool restore_reserve;
- 	unsigned long flags;
- 
-@@ -1815,19 +1818,40 @@ void free_huge_folio(struct folio *folio)
- 		folio_clear_hugetlb_temporary(folio);
- 		spin_unlock_irqrestore(&hugetlb_lock, flags);
- 		update_and_free_hugetlb_folio(h, folio, true);
-+		return;
- 	} else if (h->surplus_huge_pages_node[nid] &&
- 		   h->free_huge_pages >= h->resv_huge_pages) {
- 		/* Free this surplus folio that is not required globally. */
- 		remove_hugetlb_folio(h, folio, true);
- 		spin_unlock_irqrestore(&hugetlb_lock, flags);
- 		update_and_free_hugetlb_folio(h, folio, true);
--	} else {
--		mod_node_page_state(folio_pgdat(folio), NR_HUGETLB,
--				    -(long)pages_per_huge_page(h));
--		arch_clear_hugetlb_flags(folio);
--		enqueue_hugetlb_folio(h, folio);
--		spin_unlock_irqrestore(&hugetlb_lock, flags);
-+		return;
+diff --git a/mm/hugetlb_cma.c b/mm/hugetlb_cma.c
+index 3e5a30571524a..0a63197a9fc9c 100644
+--- a/mm/hugetlb_cma.c
++++ b/mm/hugetlb_cma.c
+@@ -249,6 +249,7 @@ void __init hugetlb_cma_reserve(void)
+ 	order = arch_hugetlb_cma_order();
+ 	if (!order) {
+ 		pr_warn("hugetlb_cma: the option isn't supported by current arch\n");
++		hugetlb_cma_size = 0;
+ 		return;
  	}
-+
-+	mod_node_page_state(folio_pgdat(folio), NR_HUGETLB,
-+			    -(long)pages_per_huge_page(h));
-+	arch_clear_hugetlb_flags(folio);
-+	enqueue_hugetlb_folio(h, folio);
-+
-+	/*
-+	 * This is not a surplus folio on this node, but we might have surplus
-+	 * folios on other nodes that are no longer required, as reservations
-+	 * are global and surplus folios are per node. So free another folio
-+	 * instead.
-+	 *
-+	 * Don't do that if this folio cannot be allocated, because it is
-+	 * hwpoisoned or in an isolated pageblock: we would replace a usable
-+	 * free folio by an unusable one.
-+	 */
-+	if (h->surplus_huge_pages && !folio_test_hwpoison(folio) &&
-+	    !is_migrate_isolate_page(&folio->page) &&
-+	    h->free_huge_pages > h->resv_huge_pages)
-+		surplus_folio = remove_pool_hugetlb_folio(h, &node_states[N_MEMORY],
-+							  /* acct_surplus= */ true);
-+	spin_unlock_irqrestore(&hugetlb_lock, flags);
-+	/* We might be in atomic context, but freeing might need vmemmap pages. */
-+	if (surplus_folio)
-+		update_and_free_hugetlb_folio(h, surplus_folio, true);
- }
  
- /*
 
 -- 
 2.56.1
