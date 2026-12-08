@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796702759;
-	b=udI1/x1jxvPG/NOzdXmNfFrVezx3cInkGjWrl7rqo7qvV7BnGRHZJwOJE3sdtPhXNeBZ
-	 OurYoWNcHKHYa+r/7nXji2vQhzqU0z13BtIDkVmmzXjg/RuyRxIWr14QaCdm6/PK9zalW
-	 6PmYvyDNMKGXv4gtqBxJriatE4BagdvLfkhiOy+VKwqACNdMVUcwlhivM2xiKIMBKQri/
-	 X9P8I1SfZPXzWD31eWttt9v21pFH0p6YOsw0xgso4f8/Cue4ueVUe73PsCImDvkfSHUU6
-	 lk38R6bcCj9IYA5nl9P9S8DvmLTIg3fP2ayFCxaXNZi79/fBBVaVkCiOM4LODjOsMow==
+	t=1796702754;
+	b=hsh3+2HFYiACSt36PJ5SZ7muJ9FmpXa/ZfDXpTAtvsBotdcLxNTIFvygASktW4f9DHfT
+	 EdkMz/xgk5lAgBsuunDHWBqf0/S4wdi6aL8NhEiQOOI+d6m2Mbo2G0RNhhZa3FwhM9/58
+	 QOcKztB2uyf1X0OKwRbujsFNts1eHMY3FYElQv9TxYC3Sb7S2x3QNevpi+Zxlrh3AlKyi
+	 bUSIUKRfIqCH4GovAhKoxiYg0vYxRVAFXq0irbZ1qGeZ1o2z2PBh/br/9OekU0JJFtDKc
+	 K3H5SRcFT4M0ZWx8vmLGiEFe9FonAdfM/gNkdRKgbDq3aDFd7oQ88rK9FJGMvIKPNWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796702759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796702754;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MEKMHMEnsQGEURdiw1EhepIgChtJDHIS/r3gCQ7rX2Q=;
-	b=mNunMryz8NyZZsf8DeEjx4HyUCrH9mWbi0GyRe7bJ3pNZ6KwE7Yb9l21usYlgtA+gWq4
-	 skFEHOFSaKALVs1LVq6GVL+y+SFf/rP0XCghY+5V/Z4egKpyqydwjkldlAost9KBhNlmq
-	 e+EwoIIoCJBYrz7KmYd0G8LjcYU38OnLlVBOf16BC+WChFIVsWFnKfMBCDoUWOER4kv1m
-	 QpksUovrD04mRxgDRN4I9Fg3JRBD5tPwEtSPggKT15pm0mU5O0Zp1dOQkyYvNRqAnRE4e
-	 DyV5VUlzjZPB5Im4KgLD7huPuD08e1PbzdI42OlkpqwlJoOcQ+tSoVZN8gk8aAyHWfQ==
+	bh=AYQJjWCvWC6JNJSnBUiGKR1xZAFfKuBaeApaPtdxrBQ=;
+	b=u3Ebp77Viv0tmdYSUC3XmvwL2LinDqmz/BmJ/jwLNLyrdrwXO1MQjqzKBVYhib5dTfpf
+	 VFxQfn2pumBkUf51iSNA/o8QFU59LsM4LrE6zIqs3j5Cfbk7sTjh0P7C9OetbY5D8YGBq
+	 F4VzooLr9ub9ox2pWFIs8XLFPH/OGvtbhDI3OR2ZxPfIZUmumPO3djwvbiQn8QiNt4h06
+	 JGUZwOB/CnWCkQqpLazzrhhwPtdoEu4621Z02BlZnwlE2DHKtsTKfh5pKLxoU6hlxmqaz
+	 xkr5aIXVvfe1FAl9e7N1rKgzZBh8aMu605GiFmiKKL0jbIUki/AqUfULQXctA/dq1lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eBxzESo4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrSUf6Jf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53132606A689;
-	Tue,  8 Dec 2026 04:05:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EECB606A335;
+	Tue,  8 Dec 2026 04:05:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eBxzESo4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C047C1F00A20;
-	Tue,  8 Dec 2026 04:05:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrSUf6Jf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 029F11F0092B;
+	Tue,  8 Dec 2026 04:05:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796702759;
-	bh=MEKMHMEnsQGEURdiw1EhepIgChtJDHIS/r3gCQ7rX2Q=;
+	s=k20260515; t=1796702754;
+	bh=AYQJjWCvWC6JNJSnBUiGKR1xZAFfKuBaeApaPtdxrBQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eBxzESo4+6cAga7+lR0X56IXOd2NMZLsB180aFOqj6gjbuMwOqX+uvR8xaECsZdDN
-	 rxin5Z1xDXXKvcf87yyjfIYIutbC+QU9fzvUf/Rfe3JbJTJwSCbnUCm4MWxxAZvs+e
-	 pAgvIRDggELg5swF/dvo5I/kIfYGhek0uW6OZUj9ms9z0+7+rPh8TH5JmK1OTrb6MS
-	 r6/D/gD5zM1Cw5iz93zSpWfMuRXRBIQedpOiamYmc/gEdZlWGlUkU3nPjfFZpzCcZR
-	 KBCyNq85o3Ny9I6k8wvgD+jfBLtuCo1y8gYNkIjYT2gSSTNqfqyARdor+xAJ5nkNqJ
-	 Hw+on+k+vVpQA==
+	b=HrSUf6JfR4LMVZiOUleg7Z2i0IvOvhvG6DuJWZIIXTgdTLn36gRQ37n/b1WgfTaLg
+	 GbFnhk5nl9UdU3buHm+HKvqnn5pHEWbDCj6n4JXYoYnVgqT3D61he6DLnEP1tfNQhV
+	 zwRlR9imw3w3ij4nt6tbPZS+fHKlTyl/QR8pi10y2O9TBbaxKUNXqQs33rWuDde5Yj
+	 ktewa85n61+Nfn/RG77uL/LNldqcWreRhqJbbR69j6NK3Fjtzw6+fg3j5vw76R0KTv
+	 q8iap/yVLqvzTATI9Tr1VOErxoxUgKpkCLFfv7e1AtfZ31EMVOrt7vWzcJGcLnxubz
+	 9emSBuAmxJ1xQ==
 From: Mike Snitzer <snitzer@kernel.org>
 To: Matthew Wilcox <willy@infradead.org>,
 	Jan Kara <jack@suse.cz>,
@@ -49,9 +49,9 @@ Cc: Chuck Lever <cel@kernel.org>,
 	Jeff Layton <jlayton@kernel.org>,
 	Christoph Hellwig <hch@lst.de>,
 	linux-nfs@vger.kernel.org
-Subject: [PATCH 5/5] NFSD: do not kick DONTCACHE writeback for a WRITE that NFSD syncs
-Date: Mon,  7 Dec 2026 23:05:46 -0500
-Message-ID: <20261208040551.94273-6-snitzer@kernel.org>
+Subject: [PATCH 1/5] mm: move clearing the dropbehind flag of a found folio into a helper
+Date: Mon,  7 Dec 2026 23:05:42 -0500
+Message-ID: <20261208040551.94273-2-snitzer@kernel.org>
 X-Mailer: git-send-email 2.44.0
 In-Reply-To: <20261208040551.94273-1-snitzer@kernel.org>
 References: <20261208040551.94273-1-snitzer@kernel.org>
@@ -66,57 +66,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-NFSD splits a misaligned direct-mode WRITE into a direct middle and
-buffered DONTCACHE start and end segments.  For a split WRITE that the
-client sends as FILE_SYNC or DATA_SYNC, NFSD takes IOCB_DSYNC off each
-segment.  It runs one vfs_fsync_range() over the whole WRITE.  Without
-IOCB_DSYNC, each buffered segment kicks DONTCACHE writeback, for folios
-that NFSD's own sync is about to write.  Set IOCB_DONTCACHE_NOKICK on
-the DONTCACHE segments of such a WRITE.
+Move the code in __filemap_get_folio_mpol() that clears PG_dropbehind
+on a folio found by a cached lookup, and takes the folio off
+WB_DONTCACHE_DIRTY, into filemap_clear_dropbehind().  No functional
+change.  The next patch changes the helper.
 
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Mike Snitzer <snitzer@kernel.org>
 ---
- Documentation/filesystems/nfs/nfsd-io-modes.rst | 3 +++
- fs/nfsd/vfs.c                                   | 5 ++++-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ mm/filemap.c | 33 ++++++++++++++++++++-------------
+ 1 file changed, 20 insertions(+), 13 deletions(-)
 
-diff --git a/Documentation/filesystems/nfs/nfsd-io-modes.rst b/Documentation/filesystems/nfs/nfsd-io-modes.rst
-index 28235eceb0c7d..3f96524c686a0 100644
---- a/Documentation/filesystems/nfs/nfsd-io-modes.rst
-+++ b/Documentation/filesystems/nfs/nfsd-io-modes.rst
-@@ -197,6 +197,9 @@ Misaligned WRITE:
-     above. Set it to N for a workload that reads back or rewrites what
-     it just wrote.
+diff --git a/mm/filemap.c b/mm/filemap.c
+index 5895c9a7bd4ca..26f776e679ab5 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -1956,6 +1956,24 @@ void *filemap_get_entry(struct address_space *mapping, pgoff_t index)
+ 	return folio;
+ }
  
-+    A split FILE_SYNC or DATA_SYNC WRITE does not kick DONTCACHE
-+    writeback: its own sync writes the segments back.
++/* Clear the dropbehind flag of a folio that a cached lookup found. */
++static void filemap_clear_dropbehind(struct address_space *mapping,
++				     struct folio *folio)
++{
++	if (!folio_test_clear_dropbehind(folio))
++		return;
++	if (folio_test_dirty(folio) && mapping_can_writeback(mapping)) {
++		struct inode *inode = mapping->host;
++		struct bdi_writeback *wb;
++		struct wb_lock_cookie cookie = {};
++		long nr = folio_nr_pages(folio);
 +
- Tracing:
-     The nfsd_read_direct trace event marks a READ that NFSD issues as
-     O_DIRECT. It records the offset and length the client requested.
-diff --git a/fs/nfsd/vfs.c b/fs/nfsd/vfs.c
-index a990c76dce0fc..fb1e83ec4cdfd 100644
---- a/fs/nfsd/vfs.c
-+++ b/fs/nfsd/vfs.c
-@@ -1556,7 +1556,8 @@ nfsd_direct_write(struct svc_rqst *rqstp, struct svc_fh *fhp,
- 	 * Sync a split WRITE once, after its last segment, instead of after
- 	 * each segment that carries IOCB_DSYNC. A single segment keeps the
- 	 * flag so a direct overwrite can complete with FUA instead of a cache
--	 * flush.
-+	 * flush. The sync writes back the buffered DONTCACHE segments, so
-+	 * they do not kick DONTCACHE writeback.
- 	 */
- 	sync_flags = kiocb->ki_flags & (IOCB_DSYNC | IOCB_SYNC);
- 	if (nsegs == 1)
-@@ -1565,6 +1566,8 @@ nfsd_direct_write(struct svc_rqst *rqstp, struct svc_fh *fhp,
- 	*cnt = 0;
- 	for (i = 0; i < nsegs; i++) {
- 		kiocb->ki_flags = segments[i].flags & ~sync_flags;
-+		if (sync_flags && (kiocb->ki_flags & IOCB_DONTCACHE))
-+			kiocb->ki_flags |= IOCB_DONTCACHE_NOKICK;
- 		trace_nfsd_write_direct(rqstp, fhp, kiocb->ki_pos,
- 					segments[i].iter.count,
- 					kiocb->ki_flags);
++		wb = unlocked_inode_to_wb_begin(inode, &cookie);
++		wb_stat_mod(wb, WB_DONTCACHE_DIRTY, -nr);
++		unlocked_inode_to_wb_end(inode, &cookie);
++	}
++}
++
+ /**
+  * __filemap_get_folio_mpol - Find and get a reference to a folio.
+  * @mapping: The address_space to search.
+@@ -2087,19 +2105,8 @@ struct folio *__filemap_get_folio_mpol(struct address_space *mapping,
+ 	if (!folio)
+ 		return ERR_PTR(-ENOENT);
+ 	/* not an uncached lookup, clear uncached if set */
+-	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_clear_dropbehind(folio)) {
+-		if (folio_test_dirty(folio) &&
+-		    mapping_can_writeback(mapping)) {
+-			struct inode *inode = mapping->host;
+-			struct bdi_writeback *wb;
+-			struct wb_lock_cookie cookie = {};
+-			long nr = folio_nr_pages(folio);
+-
+-			wb = unlocked_inode_to_wb_begin(inode, &cookie);
+-			wb_stat_mod(wb, WB_DONTCACHE_DIRTY, -nr);
+-			unlocked_inode_to_wb_end(inode, &cookie);
+-		}
+-	}
++	if (!(fgp_flags & FGP_DONTCACHE))
++		filemap_clear_dropbehind(mapping, folio);
+ 	return folio;
+ }
+ EXPORT_SYMBOL(__filemap_get_folio_mpol);
 -- 
 2.52.0
 
