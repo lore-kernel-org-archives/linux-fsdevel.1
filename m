@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741589;
-	b=K12Ca7CINyOHKwW30Dj8JJJGIQgdTY1IO/oE1p882Bt37P2VF7Z+Zv2IzFf3k4epZYsG
-	 V7CQZ9Z7QwQ32KUcVfRvsSmhhyXYf5s5giRd/v5BIP1znJ0/G/MhgnyrUnkkp0vP7CNkW
-	 OlHaY30ct/PhMMVPEfLzuYmt0APn2vok/ZthkM1oP3ycu5L+n0E/ML7BdLg8Pn7hvkWfm
-	 TKK1wEOcfQ4kRpCprxjmtlZbvZ9rlfRK9BPPCNxDFSt4H6/KiKhI+g28jb4ZoevrfxUP2
-	 jFUlYOJ+NZnL48J/17Fq0SThPWbsPP4oILNNeetghUgUsJ94LzLUDQMA4JIwKcafzHw==
+	t=1796741603;
+	b=V/J+tOiNewP/LCttCPbMBAZNiFcTMGutmnJnX+uGA6YEVnmOqWJlkgEVjBH07wWfvT9F
+	 Q4LV/cyJlMzDQ8+eOYeFUnyvkZcJRFVv/E65mVOK5ZOb2iIMx8BbY3e9tJob+oVA04SFr
+	 T1wVfvax/Q0lGkCkaFk33vjZRrEC8B02V2k7d5AmvgNJA51ZbQN2j+DKeaotRy6X3fy8B
+	 JpxszoG7qTyCIAxEdQH6uj0/LE+w4k85MIPzELaf1ZG1J9d8uTCgFpH9Debk6qDGclW6L
+	 QUZvU3hY0fD6gMvaieBCMBK65xymLUzRynQpeKEBZR1XBD5rq/xcMzqF3t09sWsz2PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741603;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=9Mn/GrK+u8x2JNNkxhk1w4ZTPDI6tIa2maENK1sb5bQ=;
-	b=A0MBlqdV6Dx5vzzExedqEr1n+/vJnIjA+XJvOSLptr47aPTcD+H97hoEhw9+tLBDCHhd
-	 Cdxjkl0IyQg4EVcl+LlK5XXqNF+J+LUPTLD78tz2/QMcpRrPk+BzxDPnwjbb4jfZHa5HY
-	 KcGhu1O/o8ngXz9dKaz+JmQfPfN0ZHi3/EZteePeoMPFVYx2Alx14r895QkrcbNzeimFJ
-	 /F4i6iUpLJaifiA1AgUx8YBH12wNCFbHHcl7k/tR8RYF4VjSFh8fxrDJJQFkPO2BSKwhy
-	 7bqQpSgYaehuQ08cg+jsKSqOxjshanIhczZGKoFFW3hDFaLrx7QnplGaqYQxyc6EF4g==
+	bh=2U1ohA0sZnRD5U5GrBZ4rMdV7lrjT3tl0D7Q+Ke0FCU=;
+	b=QS90zK4ByHn0LY8q5aJbDi4DVFbKWGYvvPG+nOW0uVnNC5Et4b5taBiGiK4tWYgZFCis
+	 6SeT0oI9ZrLLgGzYJpbyuc6bDWi1zWyooTFigYOv+tboaYy2/TaNIPj5GOQmSBYqD1X/P
+	 ZDpjQo20AVeemaKwgyUo1aIxexcQnIPIO27Ko+GhNHLwfuzU9km/OB3TY7DlnMknKWxb7
+	 SY7dQ4c7Ir1Q1cCFTRikyAPGPgNiaEPj169/ziOUMwH0Y0vSYHZyZLVVTfc5Zhc+X6Tfe
+	 HWzcQ+3VYYvJJ1CTNAqUQNcgawD8EFBAU/W3ZLBUO4Z9BE5itThgI7C7CC7cl9SQ/VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HPcHIiaC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iuedUQV6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E57606A31D;
-	Tue,  8 Dec 2026 14:53:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2213D606A31D;
+	Tue,  8 Dec 2026 14:53:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HPcHIiaC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1098D1F00936;
-	Tue,  8 Dec 2026 14:52:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iuedUQV6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4122F1F0092B;
+	Tue,  8 Dec 2026 14:53:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741588;
-	bh=9Mn/GrK+u8x2JNNkxhk1w4ZTPDI6tIa2maENK1sb5bQ=;
+	s=k20260515; t=1796741602;
+	bh=2U1ohA0sZnRD5U5GrBZ4rMdV7lrjT3tl0D7Q+Ke0FCU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=HPcHIiaC/2F+QeI2wV2INRyEErmAWBE9+FEzovX3d4D2S3hKFJPxdyALi1c8/WYrv
-	 nUKUHoN7buhYPBaGgG8csFf/R8wz70IAxa0JnxpY0chFokUQUCnv5uk24yaYQDzhMW
-	 lsBAhgKYjEZ9s+Gj0gmnndmfV67tqnW+EQI6m/mZkHJHXtbHHRmfGRK8AHafHuIPvj
-	 F2niyHY5idyIasyiviSkFvIZ+1oXmJtN4juzSfRuIm9mRRQlr+puaFBCLBPDly8eFE
-	 +UAe/bA4BSl6vnZfJzxwFIPyVKPzrFgQgIREeUpjl0m3bp/XchiOmcpAXUh9Nkd4Z1
-	 uHHHTcE3OjdiQ==
+	b=iuedUQV6w9fV6h7iIfCRhN1yNKmqs2HtyFfs/akUhRJmI2OR0Bueb5JMfEX1f25WV
+	 3GBwHG9MXycIxcYulvROLKcxZOfmN+gpUPRdQ5KmhkFYv4iHQmjyxicSYkv0yaHwxM
+	 TbZjoDlUTcDhmojh6gGaR/xaGYvdOm6vaTEt/Xsx6/xMqGbIF+retsixL/HD7onnzW
+	 +fNtIJgpgN8HJtkCrezerZZS2CpYgaYXFvmknko3D1wyMMVy2zjnRFAmr12kNpCH32
+	 bk/4TUTM9REKkDu2iBQeHcYReGMplTb2a0tgIQijcX6nk/lPjtccXYQx6gh+vEWbki
+	 IQWHy3QcK5UQw==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 08 Dec 2026 15:50:03 +0100
-Subject: [PATCH v3 11/33] mm/hugetlb: fix truncated copy result in
- UFFDIO_COPY
+Date: Tue, 08 Dec 2026 15:50:04 +0100
+Subject: [PATCH v3 12/33] fs/proc/task_mmu: don't clear VM_SOFTDIRTY on
+ hugetlb VMAs
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-hugetlb_fixes_2-v3-11-c58829b0625c@kernel.org>
+Message-Id: <20261208-hugetlb_fixes_2-v3-12-c58829b0625c@kernel.org>
 References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
 To: Muchun Song <muchun.song@linux.dev>, 
@@ -99,63 +99,68 @@ Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  stable@vger.kernel.org, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
  "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1785; i=david@kernel.org;
- h=from:subject:message-id; bh=yHz3VG4R+5jDix2Aldx4LQtWwj1exNNKgRnSy+uh8dE=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCX2MfA1Wy8u3275h8nhpVfhyko/fRHTDsNIbzY1E
- 4bbvwU6SlkYxDgYZMUUWYKC7xu8fLmuttqNjxlmDisTyBAGLk4BmMj9kwz/9Pp/vtdmXPfdtjZ8
- Opeib0nJhdvvBZmdmKutbZJTxI44MTI0rci7KmqxKfC++o6T1lX39s6xkRTeLBS+4OPtBPl7Gny
- MAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2000; i=david@kernel.org;
+ h=from:subject:message-id; bh=Lba8S/7c4V7uwlF+nHqzrj+LAO8DEBm4Gxb903aguQs=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCXcgttCHBeWqG0saH7y6tea+x/j9h/z9Y0KuNE/9
+ dyuzd+udZSyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjCRJzYMf2WWROy8mnPAUCra
+ kP9jyZ9AUW2ex+Ut2XEbhOcxH096cZ6R4VTGk/wF/R9vxsf6GBwJa+zfnmbJyNkpOm8Bm1V8e3k
+ FLwA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-From: Chris Mason <mason@kernel.org>
+hugetlb does not support soft-dirty tracking: since commit f96f7a40874d
+("mm/hugetlb: fix hugetlb not supporting softdirty tracking"),
+vma_wants_writenotify() ignores VM_SOFTDIRTY for hugetlb VMAs, and
+clear_refs never clears the soft-dirty bits of hugetlb entries.
 
-Folios that span more bytes than can fit into an unsigned integer (e.g.,
-16 GiB folios on arm64) are problematic with UFFDIO_COPY: the result
-from copy_folio_from_user() can be truncated, possibly indicating
-success instead of an error.
+However, clear_refs still clears VM_SOFTDIRTY on hugetlb VMAs. With
+CONFIG_MEM_SOFT_DIRTY, a FOLL_FORCE write to a private hugetlb mapping
+without VM_WRITE can then loop in __get_user_pages() until the task is
+killed, with the mmap_lock held for reading:
 
-We will then continue with the folio that has stale data, and make it
-accessible to user space.
+    __get_user_pages()
+    retry:
+      follow_page_mask()
+        follow_huge_pmd()
+          can_follow_write_pmd()
+            pmd_needs_soft_dirty_wp() is true
+          returns NULL
+      faultin_page()
+        hugetlb_wp()
+          set_huge_ptep_maybe_writable()
+            no VM_WRITE: the entry stays as it is
+        returns 0
+      goto retry
 
-For example, if copy_folio_from_user() fails such that the number of
-bytes not copied is a multiple of 4 GiB, we'll get an effective ret ==
-0.
+Let's fix it by not clearing VM_SOFTDIRTY on hugetlb VMAs, so we always
+treat hugetlb pages as soft-dirty.
 
-Let's fix it by simply testing the return value directly.
+This has low urgency, as the loop can be killed.
 
-This has medium urgency, as it's an information leak.
-
-Fixes: 8fb5debc5fcd ("userfaultfd: hugetlbfs: add hugetlb_mcopy_atomic_pte for userfaultfd support")
+Fixes: 052ccfbcc6cd ("mm/hugetlb: support FOLL_FORCE|FOLL_WRITE")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: cleanup code and description ]
+Reported-by: Chris Mason <mason@kernel.org>
 Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/hugetlb.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ fs/proc/task_mmu.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 3a6b1af3f5c75..c3478c4d3eccd 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -6608,11 +6608,8 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
- 			goto out;
- 		}
+diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
+index d2a524c6ad4b9..de8eded04e32a 100644
+--- a/fs/proc/task_mmu.c
++++ b/fs/proc/task_mmu.c
+@@ -1802,6 +1802,9 @@ static ssize_t clear_refs_write(struct file *file, const char __user *buf,
  
--		ret = copy_folio_from_user(folio, (const void __user *) src_addr,
--					   false);
--
- 		/* fallback to copy_from_user outside mmap_lock */
--		if (unlikely(ret)) {
-+		if (unlikely(copy_folio_from_user(folio, (const void __user *)src_addr, false))) {
- 			ret = -ENOENT;
- 			/* Free the allocated folio which may have
- 			 * consumed a reservation.
+ 		if (type == CLEAR_REFS_SOFT_DIRTY) {
+ 			for_each_vma(vmi, vma) {
++				/* hugetlb does not support soft-dirty tracking. */
++				if (vma_is_hugetlb(vma))
++					continue;
+ 				if (!(vma->vm_flags & VM_SOFTDIRTY))
+ 					continue;
+ 				vm_flags_clear(vma, VM_SOFTDIRTY);
 
 -- 
 2.56.1
