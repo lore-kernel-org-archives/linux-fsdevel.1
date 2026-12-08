@@ -1,103 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729876;
-	b=NaqaDVBEI3ElWTjpmYRq+bjz0mqJk75NOtKH0ECH8xvzPEWQexJmUsBEYO5TvxRT3jR+
-	 /FXSJEIvwmo3CrOtu+ljcPQpsZ8p9/WoeNJXrbRFQQzu9TPiZzS+L7c31vQY7Tye44MsH
-	 u9XSOguKu+Q7Ybry5JrCJvZU15YaDQHJwH1UQ8+ym9+KKGZepgSVB1hECorUmZ5imfeZj
-	 IklZZT78E5+NjNY+U6v+ZKbGICcU+oa/jP1fPGMbvw6h1RPgI/+NDZv94gRonGnifiRl/
-	 4sNMX6CwveNfK6g0vQ5mfn9GkNkoFKZpFD5WFCuHBpVrdSTTmV4WJT2EqEFPG5J6cug==
+	t=1796731493;
+	b=i325kvP214MUSz7Bx3HK48ePZwOs3t/4Vbmp89EyzO0pt90KhC34weXc2fZHXQrQmS4F
+	 rfolG6AC+klRpD3Pg29zhHppc8s9v74FjY0o/yNRcg84h0Hqi3+kZt3enkfiFn42VOhHa
+	 Em1nzCpjE2lHGbiMtifY9q9X0MbvhiUuvkMkS2VLIpqY62xyoo1VTmgeLi14PsLJ6ZMp8
+	 KZe74Ls8IqIWSgWlBB6PdQ2+J5Ge8ksviOPapvEsr3sT82RiL3lvrbEkcXCbqeTkoQSNL
+	 DwWJoV4IhBiEHmLqxj0XL8VDkbw854PpJwQ1vaFlwMjedNv+BoMNrwhxC4sEqHihmkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729876;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=qb6tAg/zZAVqONiTZOMJmVN8vpr+FP3xAVPdf/CAWpI=;
-	b=5lbsRT/18D4Z3gzDfldsU4cySPJgt3AdNWmJgVEae5EkigmuXS/iLcsn18+SugyMN3um
-	 ZWrx6uhwZj6acIzR9Jg/nN3qmxc82nnaAMsgYzKwQUIjRPQjNpdokb3KsH4FYuv+89L1+
-	 bAQ/LefP9ZMAlDVDTr6+SC7boXh55hvGy4ZfaDtua0cf7ZuE14dtY7B438CaVYaoKkaMa
-	 5aqhOC0I+kCgDbIVCrRpXU4KtkEqzSKS2He59uPyAhaiyMTaKQnLPMHp0yOKCrdR44nOH
-	 RtEadj40k8Znxw5twVD66QvcJxRPL1c/YZJV8nSQLOqo7t1lQa1cVULx1ap05f5R+6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731493;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=yiP7/p2c+Dau8noSD8O11GNpl3L+fp7Qp+qJr3oMiPg=;
+	b=4UmAOivxr7/VDtQcMWGzL+DjlJIhOGHto2J3ku69hhQ+zsZc3c696C1Ih3/jYqroY9jK
+	 JEJktk1BlVStibQr+6H12uJpWN+AQzQ0T9opqQ69J2UwXRmavYHVEmmpioP0YflRbm+Dm
+	 Nr1YV54x0Tf2MJrdOPWnAj060uEpzkUxpFfR8i1n2F49+0RZtvfggqE7pd3mgcbXY2Y52
+	 ++O29bRRxc0sg3smif7jFPA52OwN2yGR1rRkCV5G1yy8/RTKDIZPCcNtAWRL6417RfQgM
+	 ANpDlKWa78Jo+FCY264HO4TRFZeoAlR0me2dC73UdOMTDAYNiqWuvkzudj0+RZb+GgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nDp3qcOM;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IeWhl4/Y";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F95606A32F
-	for <linux-fsdevel@vger.kernel.org>; Tue,  8 Dec 2026 11:37:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80F95606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DD4606A31D;
+	Tue,  8 Dec 2026 12:04:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nDp3qcOM
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso352371f8f.2
-        for <linux-fsdevel@vger.kernel.org>; Tue, 08 Dec 2026 03:37:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796729874; x=1797334674; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=qb6tAg/zZAVqONiTZOMJmVN8vpr+FP3xAVPdf/CAWpI=;
-        b=nDp3qcOMsgfestDpWvNUiXMRPoH7tgfsxJT2bjGHAL/u0EOsEzI9su7u3sApMx/HgZ
-         WikTk8b2iFojFGRqN9PIQae6OiWgvu4Kn1b+Hj5gRENphrMScmT2aQYHwTR1FpmL02zs
-         63aw3m8fbCojIr3Vp6ts7/zfh8FY0OtwKJL+ZjLBr+80TSyVKKvboG4HWsggDGpKqfBq
-         7+/m9SFgR+xnPz2sIJ0NmJtCSVlB4NT/u+oXVnbdze5vrtm70Lswon+i7jPBZYIlKLOL
-         U3jDHXQemgGlMpVjnQ0jjUA2yAF5PphKlzheoJQJxlIne7qrhyLpccvDlNwsGL3XLDuk
-         oRqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796729874; x=1797334674;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qb6tAg/zZAVqONiTZOMJmVN8vpr+FP3xAVPdf/CAWpI=;
-        b=OJvyabd3TFoNpCEsMYsLeamzd2nv72SICVF78oKdg7sOPStO4cWjUxuCde+tvdU45u
-         IbH4bZPlrpQr/A8nnv0tFCKcH3LHdvkqP5BENFQNljBA2L885cWFLjUA28HQOeZC5ieM
-         BwU1cj4OZ62iOF3H3hklrfuYbaJCnfKHLsSYQLAXZcUzehGemC6XjYfjfn9eMgGBfp1U
-         Tgvrze53or+RpFAEUMUoJXYJiBl68rvQp96dMNl1EucRqwMBUh19XD5vfmxp0Lbzw6dc
-         FSMXP8rbulslujjV2vBDqRieMk6/4NmVNYdhproMkXEfHMgajE0s8m+lL+E/0JQlLwy8
-         VtnA==
-X-Forwarded-Encrypted: i=1; AL+hErEVPkXii1N2BQlT1dZTqN8A/zgdKwZBtGvxNpsqLLk2oz3HVNh83rzkGmj0RMTzbxw6e6bVQYTxAigHZgzP@vger.kernel.org
-X-Gm-Message-State: APuU4Z+eSavYi8/ApGQuuuU8Nu9OOxtnxGohGLw9bTR0b9qLIDk9NYXK
-	FwNIukUbOWeOAul6vJ9eKps9r4f6dVyzyuAU/pI0GiJ3tUSlyn18M4/zXym8bgXNYsQ9mAvIM52
-	wAhf+iDoU
-X-Gm-Gg: AZFdTZfqplAb7yZLhwb/mBM2L6VSPigFvvP0oQ4yemd2NDX72KtQ/WpnmhFdPsExfma
-	Fu0Xs84zG9cSXwr2Sj0BAb+Tq16hJKfiZ3lk3Wnk1HtICiGeocGpk+AemXnRjsvambSAp0pZrrI
-	b/BG5kUsF/hURQjPT7WORVGpAHpKptXKkfFws7lOH+P+f2yHi8+GJ290y6dfc6qEvhPxFLCCYuF
-	PZqaQ5LMjB4L+4imU5fI4NBPzxIJnqlNkJyf9BdylX+34jDqxiB8yKePGAD6k4KwhcHfqIJjLfx
-	GED3P58BztdzOjvzIbAd9pHCWTNFxZ7CPcNLiFItA6J7AA4zNhDpm/CuCjpYPcTAZ747VMEwpKr
-	xGX3Y3qSX3coo+pqu3vtGbPlx85KubZQ3jhU6P4qEdZmgSFbyf+AOunv/B4N/ZqATG4vd3UMfA+
-	oOs3WB1TXbpZS+D0LBi8huIOK4NZ2wKKMjbG1jc5oUbUWWd/zNdI8W6cshzQ1lCb5Os3Zit1tlh
-	/nLQCdGcHrD1jTmERySsudeh5oL/8PjAm5uaBw3ZDJB4KpTjQX39wKwwt+Pknohl0Xon2eR8/pV
-	BViwG52hz8+f9adjL23VLjYtcdg69X5ryh9ONF1r7/RUYOkm/1AyXz396krd23rGoUh9vL9CaeG
-	Nw1Wfsf88+Ye2JQnvcDpKJsnqnRTjFiPTogoBRL++EBrO3BUzIJL+cuL2
-X-Received: by 2002:a05:600c:3e17:b0:4bb:679a:86ee with SMTP id 5b1f17b1804b1-4bbeb8ecbf2mr262742135e9.29.1796729873947;
-        Tue, 08 Dec 2026 03:37:53 -0800 (PST)
-Received: from ?IPv6:2003:cf:572c:2800:5a3f:82d4:2be8:561d? (p200300cf572c28005a3f82d42be8561d.dip0.t-ipconnect.de. [2003:cf:572c:2800:5a3f:82d4:2be8:561d])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d22sm32784269f8f.39.2026.12.08.03.37.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 03:37:53 -0800 (PST)
-Message-ID: <dab203dfc7fdf6b9aa172aefb17def50ec23b565.camel@amutable.com>
-Subject: Re: [PATCH 2/2] selftests: overlayfs: accept equal lower idmaps on
- same fs
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Amir Goldstein <amir73il@gmail.com>, Christian Brauner
- <brauner@kernel.org>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Giuseppe Scrivano
-	 <giuseppe@scrivano.org>, linux-unionfs@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, =?ISO-8859-1?Q?J=E9r=E9my?= Jean
-	 <Jeremy.Jean@oss.cyber.gouv.fr>
-Date: Tue, 08 Dec 2026 12:37:52 +0100
-In-Reply-To: <20261208100808.1221072-3-amir73il@gmail.com>
-References: <20261208100808.1221072-1-amir73il@gmail.com>
-	 <20261208100808.1221072-3-amir73il@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IeWhl4/Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D7391F0092B;
+	Tue,  8 Dec 2026 12:04:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796731492;
+	bh=yiP7/p2c+Dau8noSD8O11GNpl3L+fp7Qp+qJr3oMiPg=;
+	h=From:Subject:Date:To:Cc;
+	b=IeWhl4/YE74PWN72hTIJfKJH+rx4JjahYQ/SPhxUU2hE7ERWg2CsmGLPj8qSuVFcm
+	 zdxKwZWT1JkibqpTlqH/tcFflYKeHDSfx9q+c0iFDLHiB1CRk6b7ooAkIjLfSNHoTX
+	 kMZMveE9yQs5ZTT5sL8ScSbYnWUHKJWE1JhoadiTwePJGCzt/76dlHb/X3NEtGZeIB
+	 X5yoq/Hn98wzMgU7dTDzSAR+2eNEEvligShiZXx4zxBsoUApR2O/w7gcj/+n6TEG00
+	 sXWDW+YwCTuS8r/j+6WjPhdGGA5qE9V3/2Lq9ktPH2HsBRUD9hnOATu/Qq+0vMbjrx
+	 H0qOnOFzbvIpA==
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH v3 0/4] landlock: serialize TSYNC without exec_update_lock
+Date: Tue, 08 Dec 2026 13:04:26 +0100
+Message-Id: <20261208-work-landlock-tsync-v3-0-1ae3f5699eff@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -107,90 +53,134 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22OzQ6CMBAGX4X07BIsWtCT72E49GeBCmnNFlFCe
+ HcphpvH2Xw7mZkFJIuBXZOZEY42WO9WyA8J0610DYI1KzOecXHkmYC3pw566UzvdQdDmJwGw+v
+ T2agcCyHZ+vkkrO1ns96rH4eXeqAeoioulAwIiqTTbTxFabpL002axkmctjYMnqatcORRuccUf
+ 2NGDhno8iiVEheRl+WtQ3LYp54aVi3L8gVHDyHK9AAAAA==
+X-Change-ID: 20261206-work-landlock-tsync-d2f45db3e76a
+To: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, stable@vger.kernel.org, 
+ =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+ =?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+ Lee Seong Hyeon <ihopenre@gmail.com>, Oleg Nesterov <oleg@redhat.com>, 
+ Jann Horn <jannh@google.com>, linux-kernel@vger.kernel.org, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6056; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=PzrLSz4+K/JTykBOWWZy1BKHNNsq0zKhNK7USyHCYS4=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrF/JY88xSubB7GGZeC2I7aVEAFIqt/RE/Jn8of
+ OEqC0jRLpqJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxfyWAAKCRCOsFbVPuyx
+ LV6dD/4wIadq3knLfhr8WNTK9p4x9gECXSkGLX6exCokt/h1Ng1d2DxtqGmvJwpP313QJymKY/U
+ wiGnJ9L3K2XwtpG7Udt+Womx1Q/HdjCi97Z1Kx3vkZeFSXeIFwPVOL6zowv4rk+oP3zGeWqT1AS
+ oToXUUJ5ucfePrn6qgZ8dJuaB5MN+gMGRu2q8Zn9vAqk5xI17ozz73o9BvMxHYbnGA+JJnAwYZ9
+ 0xMmiQL9c/jvnLyRoK1TFisLbNNlrAyGaZ9HeV5mOMb7EPQVu48+aAH4As3rkkx8aqITILBNot8
+ QlPrqAfOP64Z1bh1l1PYRvlU1j9rh0wnzZwH65PTtu7fk0d7Tb9lFxbVAn+TIxVtOUzHrfUy7AB
+ v0BUMZEY8nUUir3R0SGXAn5Ivr7Uo6TzVzRPuAXAgqkIKSWZR4E09XlInA1xP8ccEriv65RxMVE
+ g7QzKy+NaYwqFnfSxAFtINIlSlxC5Jmf5aqvcwWTlpy5uTUOMvB0zrCWY8INEWZ42cnNc3sEBcm
+ x3D7Yfn4vHQplzcf3VfJpUYz1hiOONJ+tVEV5whUF//B4DLqRUJVbYJwBfB+xKMBaW6x/LoBPAQ
+ PtAl5NBL/o8fvTEMjEu7hCLBoR0KN/9v4zR/fjieNU19BtqVlWzya2BkHZX1xh6OmTz1C9GAJ1N
+ ZN/GHctEOFIwyuA==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-On Tue, 2026-12-08 at 11:08 +0100, Amir Goldstein wrote:
-> Two lower layers on the same filesystem, which were idmapped by
-> separate
-> mount_setattr() calls with the same user namespace, have equal
-> idmaps.
-> Verify that overlayfs accepts them with index=3Don, as container
-> runtimes
-> like podman with --userns=3Dauto set up their layers this way.
->=20
-> Cc: J=C3=A9r=C3=A9my Jean <Jeremy.Jean@oss.cyber.gouv.fr>
-> Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Landlock's TSYNC holds exec_update_lock for writing until every sibling
+thread ran its task work. That can take forever and in the meantime
+every reader of exec_update_lock blocks. The current implementation
+is suboptimal and so is the other proposal as Linus pointed out.
 
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+So here's another option. The loser doesn't have to spin. TWA_SIGNAL
+wakes TASK_INTERRUPTIBLE sleepers and signal_pending() reports
+TIF_NOTIFY_SIGNAL. So the loser can sleep interruptibly and get kicked
+out once to run the winner's task work and then go back to sleep until
+the winner is done. That's no different from an execve() that gets
+interrupted in prepare_bprm_creds().
 
-> ---
-> =C2=A0.../filesystems/overlayfs/idmapped_mounts.c=C2=A0=C2=A0 | 48
-> +++++++++++++++++++
-> =C2=A01 file changed, 48 insertions(+)
->=20
-> diff --git
-> a/tools/testing/selftests/filesystems/overlayfs/idmapped_mounts.c
-> b/tools/testing/selftests/filesystems/overlayfs/idmapped_mounts.c
-> index 5df42cf3e6883..bff3bc47451d0 100644
-> --- a/tools/testing/selftests/filesystems/overlayfs/idmapped_mounts.c
-> +++ b/tools/testing/selftests/filesystems/overlayfs/idmapped_mounts.c
-> @@ -543,4 +543,52 @@ TEST_F(idmapped_overlay,
-> reject_same_sb_mixed_idmaps)
-> =C2=A0	EXPECT_EQ(close(fsfd), 0);
-> =C2=A0}
-> =C2=A0
-> +/*
-> + * With index=3Don, same-superblock lower layers may use idmaps with
-> the same
-> + * mapping, even if each layer was idmapped by its own
-> mount_setattr() call.
-> + */
-> +TEST_F(idmapped_overlay, same_sb_equal_idmaps)
-> +{
-> +	char lower1[PATH_MAX], lower2[PATH_MAX];
-> +	char upper[PATH_MAX], work[PATH_MAX];
-> +	int fd_lower1, fd_lower2, fsfd, mfd;
-> +
-> +	if (!ovl_supported())
-> +		SKIP(return, "overlayfs not supported");
-> +
-> +	snprintf(lower1, sizeof(lower1), "%s/l", self->base);
-> +	snprintf(lower2, sizeof(lower2), "%s/l2", self->base);
-> +	snprintf(upper, sizeof(upper), "%s/u", self->base);
-> +	snprintf(work, sizeof(work), "%s/w", self->base);
-> +	ASSERT_EQ(mkdir(lower2, 0755), 0);
-> +	ASSERT_EQ(chown(lower2, ID_HOST, ID_HOST), 0);
-> +
-> +	fd_lower1 =3D idmapped_layer_fd(lower1, ID_HOST, ID_NS,
-> ID_RANGE);
-> +	ASSERT_GE(fd_lower1, 0);
-> +	fd_lower2 =3D idmapped_layer_fd(lower2, ID_HOST, ID_NS,
-> ID_RANGE);
-> +	ASSERT_GE(fd_lower2, 0);
-> +	fsfd =3D sys_fsopen("overlay", 0);
-> +	ASSERT_GE(fsfd, 0);
-> +	ASSERT_EQ(sys_fsconfig(fsfd, FSCONFIG_SET_STRING,
-> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 "source", "test", 0), 0);
-> +	ASSERT_EQ(sys_fsconfig(fsfd, FSCONFIG_SET_STRING,
-> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 "upperdir", upper, 0), 0);
-> +	ASSERT_EQ(sys_fsconfig(fsfd, FSCONFIG_SET_STRING,
-> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 "workdir", work, 0), 0);
-> +	ASSERT_EQ(sys_fsconfig(fsfd, FSCONFIG_SET_STRING,
-> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 "index", "on", 0), 0);
-> +	ASSERT_EQ(sys_fsconfig(fsfd, FSCONFIG_SET_FD,
-> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 "lowerdir+", NULL, fd_lower1), 0=
-);
-> +	ASSERT_EQ(sys_fsconfig(fsfd, FSCONFIG_SET_FD,
-> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 "lowerdir+", NULL, fd_lower2), 0=
-);
-> +
-> +	ASSERT_EQ(sys_fsconfig(fsfd, FSCONFIG_CMD_CREATE, NULL,
-> NULL, 0), 0);
-> +	mfd =3D sys_fsmount(fsfd, FSMOUNT_CLOEXEC, 0);
-> +	ASSERT_GE(mfd, 0);
-> +	EXPECT_EQ(close(mfd), 0);
-> +	EXPECT_EQ(close(fd_lower1), 0);
-> +	EXPECT_EQ(close(fd_lower2), 0);
-> +	EXPECT_EQ(close(fsfd), 0);
-> +}
-> +
-> =C2=A0TEST_HARNESS_MAIN
+The whole serialization mechanism doesn't need to be visible outside of
+Landlock. The TSYNC operations in flight are tracked in a small
+hashtable keyed by the signal_struct. The entry lives on the caller's
+stack so there's nothing to allocate.
+
+I started with the hashed waitqueue Linus suggested. It works but
+thread groups that share a bucket walk each other's losers on every
+wakeup. So the losers queue up on the operation itself and when it ends
+the first one is handed the rest of the queue.
+
+I looked at cred_guard_mutex as well. It works but ptrace_attach() takes
+it. So strace -p and friends would wait for a TSYNC that may never
+finish and a debugger that stopped one sibling before attaching to the
+caller deadlocks. And seccomp takes it killably for its own TSYNC so a
+sibling doing that would never run Landlock's task work. So no.
+
+While looking at this I noticed that the siblings wait for the commit in
+TASK_UNINTERRUPTIBLE. That trips the hung task detector as soon as a
+sibling sits in vfork() for long enough. An interrupted caller that has
+to wait for siblings that already dequeued their task work does the
+same. I'm fixing both while at it. There's also a selftest with a
+sibling in vfork().
+
+So I've tested this with lockdep and KASAN kernels against
+(1) mainline
+(2) the other proposal
+(3) a cred_guard_mutex variant
+
+                                |    base     |    v3    | cred_guard_mutex |  This Series    |
+--------------------------------|-------------|----------|------------------|-----------------|
+ root's /proc/<pid>/stat,       |             |          |                  |                 |
+ pidfd_getfd, process_vm_readv  | block 4.5 s | <=0.3 ms | <=0.3 ms         | <=0.3 ms        |
+ during a 5 s TSYNC             |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ TSYNC while kcmp+userfaultfd   | spins, 2.7  | 0.1 ms   | 0.1 ms           | 0.1 ms          |
+ holds the lock 3 s             | s CPU       |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ realtime loser, default fair   | ~950 ms     |          |                  |                 |
+ server                         | spin per    | same     | sleeps           | sleeps          |
+                                | round       |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ realtime loser, fair server    | livelock    | livelock | completes        | completes       |
+ off                            |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ hung-task reports              | yes         | yes      | yes              | none            |
+--------------------------------|-------------|----------|------------------|-----------------|
+ debugger stopped a sibling,    | ok          | ok       | deadlock         | ok              |
+ then attaches to the caller    |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ sibling already in seccomp     | ok          | ok       | deadlock 5/5     | ok              |
+ TSYNC                          |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ 5000 threads, 64 concurrent    | 42-45 s     | 46 s     | -                | 2.4 s           |
+ callers                        |             |          |                  |                 |
+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+Changes in v3:
+- Let the siblings wait in TASK_IDLE instead of killably and drop the
+  commit decision word (Mickaël).
+- Initialize the bucket locks at boot so they share one lockdep class.
+- Pick up Lee's Tested-by for patches 2-4 (patch 1 changed).
+- Link to v2: https://patch.msgid.link/20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org
+
+Changes in v2:
+- Abort the whole operation when a sibling gets killed unless the
+  calling thread already decided to commit.
+- Queue losers on the operation itself instead of a hashed waitqueue.
+- Close unused pipe ends in the selftest and handle vfork() failure.
+- Link to v1: https://patch.msgid.link/20261206-hasst-kalium-vergolden-0c5b7efcf7bd@brauner
+
+---
+Christian Brauner (4):
+      landlock: use TASK_IDLE in the TSYNC task work
+      landlock: wait for the TSYNC siblings in TASK_IDLE
+      landlock: serialize TSYNC without exec_update_lock
+      selftests/landlock: add a TSYNC test with a sibling in vfork()
+
+ security/landlock/setup.c                     |   2 +
+ security/landlock/tsync.c                     | 152 ++++++++++++++++++++++++--
+ security/landlock/tsync.h                     |   3 +
+ tools/testing/selftests/landlock/tsync_test.c | 110 +++++++++++++++++++
+ 4 files changed, 259 insertions(+), 8 deletions(-)
+---
+base-commit: 5dff0c81e94cd72d52bdfbb6044462c1be10f8d0
+change-id: 20261206-work-landlock-tsync-d2f45db3e76a
+
