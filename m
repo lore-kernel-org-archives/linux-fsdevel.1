@@ -1,109 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740558;
-	b=Q7It/fFPS2FvxC9Rq6X3DKkK2fFr4RJ9GltMDSU4UW5RjGrO7K+WCYejJW16oAjx8Q2E
-	 5CdZK7jji7n0i+zNs1BEozByDB7v33auA2CTXwiKR8mgrCWiozkes2zGWRQat0UNPFHhb
-	 InMegInuXATi6V0jqbmU2WaqDsveVahSaS7nocVVUZlBbIU4Jvp/ee/qVkGiG2EPZcK4h
-	 0Cx161PaD1ziVlDbspuPES9bzxoz2UB1qiUbqtyLL3MRBSyo9DVp1qlycGmUZEZuPHKo7
-	 q/cfuapHhbrdhpzGEZJSpGPaIVQB9NLsAibVNjZkvh9dKvvoL4sl29O406nU6OZKBNQ==
+	t=1796741115;
+	b=K8iIbloUP9znDj0zuplDbDSuWFek9PEDMUj9ZTNIvVfaRilk0g/DLQEPyJ7g1OVSAp/Y
+	 TJPTIeCBm0anhIzjLe41zm34k6gFNJXJmXXuFj4bXcHrKeZTL2hIrEeGn9IWq3BlQOI1C
+	 XsSuPs7U7wFyyPyDIHLTF86L2+9Tt1FQT5aEDFdyogqyhXkO+5MROyLcIbU9PwGC7ZMC/
+	 Z1QqKY/rssUxmvcUPmd2yQ6jX1o6QztjkHYSVJuJQEc7Mz83FsEIKthfuDCu0cTracCdF
+	 WDIWOqWv3RnKBUI2J837WPJSuFqHRfgqNTci7rvnSyEg4udgZN0uVFYSUmOzpjcbK2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740558;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
-	bh=yvEXtUX9rOXfwYOUHyqBLBLmYa63N1qXAT9Sxa3hx7Y=;
-	b=LzQ0X8gz2nRJWHjeG54oOgzG1YInfrGw/bKCkw9dvjFGaYmbw/y3MtJcHRNF9Dn/Df3g
-	 3f63+ODyXa27AKiuXieZrE7i25s9DYQLMWOj1Nz6ZbylN+/8bHJ++GmV2h1BX+ri39Iso
-	 yJ6NbDR8nusRjDiut+ObC1KRyknMXPgW95hBKhS3I/pCm7bnane5b52K1sjXyBZ0YIVjs
-	 EYzZ7jJu1ifh149aCDyOZHwcYTV/mzW0s75YM638XqGkG7HSUoydYTyNXuwbIVU2cf9kG
-	 t6siNZPrVfRAT+P6iAhvMg/QmRYpeol2HY8FDK02ISPETbnncsNAg6PuC7ui/wrLvFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741115;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=LksrO3yzQMTnVSmGDODRUqPB1qnMjSDd/LK0Whnnq0U=;
+	b=z7s5eSJz2mIvUEUZrqTGUDky8IAUbfaFGNzNxJURN+Hp6iUNpo+Vu8k/uHM6ec41io3a
+	 g5yfINR97TccXhqm1+T2d+t8z0cksqtz20Q2IbOS1f9SMhvWKkeoUSipy3EmpNKSXdyWe
+	 atUb1Pvft/kT7MeeRCnDpcGChurcGs2MnXVaJ6MtS5L8GYwe12dFIC/yQRcfplSFOqQrQ
+	 Q5E6xVqlwg1xekfae2Fj2633+HPPzrsXBbPmTPD3/mN/ELuK38eZeFmRZND10Tz/tWgD/
+	 hHfyh4vOKdJgudKt9OVW1Tj9ZyP+bVe9B/RvUGffsCS8+fDf0sn8bR96NHf3CBpYjEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Gt7ppJE8;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/fSmiaIC";
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=hlWuXWw+;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DBibBBSY;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHTh2zYT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F9F5606A32D;
-	Tue,  8 Dec 2026 14:35:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F9F5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 98728606A33E;
+	Tue,  8 Dec 2026 14:45:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Gt7ppJE8;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/fSmiaIC;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=hlWuXWw+;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DBibBBSY
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 139022248E;
-	Tue,  8 Dec 2026 14:35:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796740556; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yvEXtUX9rOXfwYOUHyqBLBLmYa63N1qXAT9Sxa3hx7Y=;
-	b=Gt7ppJE8Xw3bgBfY2kjwd/fqX9VorwqZFuVw7a2D5ntHIK9x92kcqGkmn4iutfukbpSvbT
-	tL/BzXgjNsFrJQ3UxnSuekGu4CYv+/4NXvLAW7iDp4GpyJucjz/4oc1n5qkSRug09lA4Kc
-	0M1KpcTM4dJHfOglcOdEFtUWL33/Z9c=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796740556;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yvEXtUX9rOXfwYOUHyqBLBLmYa63N1qXAT9Sxa3hx7Y=;
-	b=/fSmiaIClvhTl6np4Z4HHm/CRQ8UwRRmHA2ymhGyguNg4a/Rd0q7R1H8c/naHWLNSp70ct
-	BOFhm6DtxkkQuWBQ==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=hlWuXWw+;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=DBibBBSY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796740555; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yvEXtUX9rOXfwYOUHyqBLBLmYa63N1qXAT9Sxa3hx7Y=;
-	b=hlWuXWw+Z3X7eRSy0CFrWFheZQPKzaC4Zx2eeJ19Wwn4Mk5x1kpFQaNDjQtvZ4C6waWFrM
-	EedtnpDgwzmwXo/IlBCLuoEJ76oqjxuX0NVj1d55fDX5AcpmHz74VZYC/tWvX19QiHrHEw
-	i5tXH9KEaQ2o1yOpgu1m6+HEUAbcm98=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796740555;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yvEXtUX9rOXfwYOUHyqBLBLmYa63N1qXAT9Sxa3hx7Y=;
-	b=DBibBBSY6ZvDCbuSUNfB9Cm6LBanib4IDZnf+tC50lud//fCYGHXIsEard4waovp7mUd+b
-	UbOrsIzOVRCkVGAg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id DC5C3134C6;
-	Tue,  8 Dec 2026 14:35:54 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id OKueLcoVGGtdKwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 08 Dec 2026 14:35:54 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 6D2E1C9E1E; Tue, 08 Dec 2026 15:35:54 +0100 (CET)
-Date: Tue, 8 Dec 2026 15:35:54 +0100
-From: Jan Kara <jack@suse.cz>
-To: Jingyi Sun <1045704958@qq.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Jan Kara <jack@suse.cz>, 
-	Matthew Wilcox <willy@infradead.org>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] mm/page-writeback: avoid 32-bit truncation of
- balanced_dirty_ratelimit
-Message-ID: <tzy6bzuqdqrlfri7zl5lpfw23angd2tdofujkqmma5b4gerpga@5cik7qzwb5rn>
-References: <tencent_8B77365D820A03A16DF87AB48716BB531C07@qq.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHTh2zYT
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 730F71F0092B;
+	Tue,  8 Dec 2026 14:45:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796741115;
+	bh=LksrO3yzQMTnVSmGDODRUqPB1qnMjSDd/LK0Whnnq0U=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=cHTh2zYTuFoEg036rl4nfU1/fIIzd8CCC1oLJw7G0XkQA0ighSAE12vXzpL1tEHwW
+	 v+LHAKFl0SCiaTahjX4p5/8XzyONGeBy88FR2hse0x+Ei3rWw2gaYuk3Sl9q/QLAYO
+	 fpuBkkvORTRaCxqepBwmhuDBwIHtVsBoA7vf4ZiFQ1KGaafNkjDKEZGXL9WMWIfk9x
+	 1VpDGycN3JcRf4VhGOLD8C/Q3EkK1aEVawaTSgvSUmUl7BP4ZretNjI5eayQgBzfem
+	 e5S9cPByHfsNgcBtPHRphOQ0lsIV6gEJkWmcFE1MI1egRmJvE5ExAzBOq+yZkcH+3T
+	 ZpHOlPjA732Tw==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	bpf@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>,
+	James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>,
+	Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: [RFC PATCH v12 01/30] userns: Factor out idmap validation and commit helpers
+Date: Tue,  8 Dec 2026 16:44:31 +0200
+Message-ID: <20261208144501.1176622-2-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -113,115 +132,446 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <tencent_8B77365D820A03A16DF87AB48716BB531C07@qq.com>
-X-Rspamd-Queue-Id: 139022248E
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_COUNT_THREE(0.00)[3];
-	ARC_NA(0.00)[];
-	FREEMAIL_TO(0.00)[qq.com];
-	MIME_TRACE(0.00)[0:+];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_TLS_LAST(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[qq.com];
-	TO_DN_SOME(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[8];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,suse.cz:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,qq.com:email,suse.com:email]
-X-Spam-Score: -13.01
+Content-Transfer-Encoding: 8bit
 
-On Sun 06-12-26 19:38:00, Jingyi Sun wrote:
-> In wb_update_dirty_ratelimit(), balanced_dirty_ratelimit is computed with
-> div_u64() and then clamped to write_bw:
-> 
-> 	balanced_dirty_ratelimit = div_u64((u64)task_ratelimit * write_bw,
-> 					   dirty_rate | 1);
-> 	if (unlikely(balanced_dirty_ratelimit > write_bw))
-> 		balanced_dirty_ratelimit = write_bw;
-> 
-> Because balanced_dirty_ratelimit is unsigned long, on 32-bit architectures
-> the 64-bit quotient is silently truncated to 32 bits before the comparison
-> against write_bw.
-> 
-> When write bandwidth is moderately high and dirty_rate is small during an
-> estimation interval (e.g. dirty_rate == 0, making the divisor 1),
-> (u64)task_ratelimit * write_bw can exceed 2^32 (starting around 181 MiB/s
-> with pos_ratio == 2.0 or 256 MiB/s with pos_ratio == 1.0 on 4 KiB pages).
-> If the truncated 32-bit result wraps below write_bw, it bypasses the clamp
-> and stores an erroneously small value (or zero) in
-> wb->balanced_dirty_ratelimit, distorting wb->dirty_ratelimit updates.
-> 
-> This was verified on QEMU ARM32 (virt, cortex-a15): with
-> write_bw = 131072 pages/s (512 MiB/s), task_ratelimit = 131072, and
-> dirty_rate = 0, balanced_dirty_ratelimit wrapped to 0 instead of being
-> clamped to 131072; with write_bw = 200000 and task_ratelimit = 21475, it
-> wrapped to 32704 instead of 200000.
-> 
-> Clamp the u64 quotient against write_bw with min_t(u64, ...) before
-> assigning it to balanced_dirty_ratelimit.
-> 
-> Fixes: bdaac4902a82 ("writeback: balanced_rate cannot exceed write bandwidth")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jingyi Sun <1045704958@qq.com>
+map_write() and its permission helpers validate extent ranges, check
+root and unprivileged self-mappings, translate parent ID ranges, sort
+extents, and install the resulting map inline for procfs text writes,
+preventing non-procfs callers from reusing the same validation and
+commit path.
 
-The patch looks good and thanks Andrew for the improvements! Feel free to
-add:
+Extract idmap_maps_root(), unpriv_idmap_permitted(),
+validate_and_insert_extent(), free_new_idmap(), resolve_new_idmap(), and
+commit_new_idmap(). Publish each completed map with a release store of
+nr_extents. Use the paired acquire load in ID lookups, procfs iteration
+and mount idmap copies so all lockless readers use the same protocol.
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+Check the extent limit before inserting an extent instead of when one
+more line follows the last allowed extent. Both reject exactly the
+inputs with more than UID_GID_MAP_MAX_EXTENTS extents with -EINVAL.
+Stop clearing map->forward, map->reverse and map->nr_extents on the
+error path: a map is written only once and is installed only after the
+last failure point, so these are already zero there. No functional
+change intended.
 
-								Honza
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+---
+ fs/mnt_idmapping.c             |  19 +--
+ include/linux/user_namespace.h |   7 +
+ kernel/user_namespace.c        | 255 ++++++++++++++++-----------------
+ 3 files changed, 134 insertions(+), 147 deletions(-)
 
-> ---
->  mm/page-writeback.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
-> 
-> diff --git a/mm/page-writeback.c b/mm/page-writeback.c
-> index 0694ec4098f6..e43418af3c49 100644
-> --- a/mm/page-writeback.c
-> +++ b/mm/page-writeback.c
-> @@ -1379,13 +1379,13 @@ static void wb_update_dirty_ratelimit(struct dirty_throttle_control *dtc,
->  	 * the dirty count meet the setpoint, but also where the slope of
->  	 * pos_ratio is most flat and hence task_ratelimit is least fluctuated.
->  	 */
-> -	balanced_dirty_ratelimit = div_u64((u64)task_ratelimit * write_bw,
-> -					   dirty_rate | 1);
->  	/*
->  	 * balanced_dirty_ratelimit ~= (write_bw / N) <= write_bw
->  	 */
-> -	if (unlikely(balanced_dirty_ratelimit > write_bw))
-> -		balanced_dirty_ratelimit = write_bw;
-> +	balanced_dirty_ratelimit = min_t(u64,
-> +					 div_u64((u64)task_ratelimit * write_bw,
-> +						 dirty_rate | 1),
-> +					 write_bw);
->  
->  	/*
->  	 * We could safely do this and return immediately:
-> 
-> base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
-> -- 
-> 2.43.0
-> 
+diff --git a/fs/mnt_idmapping.c b/fs/mnt_idmapping.c
+index bed57094cef0..b0d2288b7b75 100644
+--- a/fs/mnt_idmapping.c
++++ b/fs/mnt_idmapping.c
+@@ -220,27 +220,16 @@ static int copy_mnt_idmap(struct uid_gid_map *map_from,
+ 			  struct uid_gid_map *map_to)
+ {
+ 	struct uid_gid_extent *forward, *reverse;
+-	u32 nr_extents = READ_ONCE(map_from->nr_extents);
+-	/* Pairs with smp_wmb() when writing the idmapping. */
+-	smp_rmb();
++	u32 nr_extents = uid_gid_map_nr_extents(map_from);
+ 
+ 	/*
+-	 * Don't blindly copy @map_to into @map_from if nr_extents is
+-	 * smaller or equal to UID_GID_MAP_MAX_BASE_EXTENTS. Since we
+-	 * read @nr_extents someone could have written an idmapping and
+-	 * then we might end up with inconsistent data. So just don't do
+-	 * anything at all.
++	 * A zero count means the map has not been installed. Do not copy it:
++	 * a writer may already be filling in the extents.
+ 	 */
+ 	if (nr_extents == 0)
+ 		return -EINVAL;
+ 
+-	/*
+-	 * Here we know that nr_extents is greater than zero which means
+-	 * a map has been written. Since idmappings can't be changed
+-	 * once they have been written we know that we can safely copy
+-	 * from @map_to into @map_from.
+-	 */
+-
++	/* A published map is immutable. */
+ 	if (nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS) {
+ 		*map_to = *map_from;
+ 		return 0;
+diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
+index 91232053775d..a16577de74ec 100644
+--- a/include/linux/user_namespace.h
++++ b/include/linux/user_namespace.h
+@@ -12,6 +12,7 @@
+ #include <linux/rwsem.h>
+ #include <linux/sysctl.h>
+ #include <linux/err.h>
++#include <asm/barrier.h>
+ 
+ #define UID_GID_MAP_MAX_BASE_EXTENTS 5
+ #define UID_GID_MAP_MAX_EXTENTS 340
+@@ -35,6 +36,12 @@ struct uid_gid_map { /* 64 bytes -- 1 cache line */
+ 	};
+ };
+ 
++static inline u32 uid_gid_map_nr_extents(const struct uid_gid_map *map)
++{
++	/* A nonzero count from commit_new_idmap() publishes all extents. */
++	return smp_load_acquire(&map->nr_extents);
++}
++
+ #define USERNS_SETGROUPS_ALLOWED 1UL
+ 
+ #define USERNS_INIT_FLAGS USERNS_SETGROUPS_ALLOWED
+diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+index 5b046195015e..f6d952b60193 100644
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -319,8 +319,7 @@ map_id_range_down_base(unsigned extents, const struct uid_gid_map *map, u32 id,
+ static u32 map_id_range_down(const struct uid_gid_map *map, u32 id, u32 count)
+ {
+ 	const struct uid_gid_extent *extent;
+-	unsigned extents = map->nr_extents;
+-	smp_rmb();
++	unsigned int extents = uid_gid_map_nr_extents(map);
+ 
+ 	if (extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
+ 		extent = map_id_range_down_base(extents, map, id, count);
+@@ -385,8 +384,7 @@ map_id_range_up_max(unsigned extents, const struct uid_gid_map *map, u32 id, u32
+ u32 map_id_range_up(const struct uid_gid_map *map, u32 id, u32 count)
+ {
+ 	const struct uid_gid_extent *extent;
+-	unsigned extents = map->nr_extents;
+-	smp_rmb();
++	unsigned int extents = uid_gid_map_nr_extents(map);
+ 
+ 	if (extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
+ 		extent = map_id_range_up_base(extents, map, id, count);
+@@ -678,8 +676,7 @@ static void *m_start(struct seq_file *seq, loff_t *ppos,
+ 		     struct uid_gid_map *map)
+ {
+ 	loff_t pos = *ppos;
+-	unsigned extents = map->nr_extents;
+-	smp_rmb();
++	unsigned int extents = uid_gid_map_nr_extents(map);
+ 
+ 	if (pos >= extents)
+ 		return NULL;
+@@ -884,6 +881,23 @@ VISIBLE_IF_KUNIT int uid_gid_map_sort(struct uid_gid_map *map)
+ }
+ EXPORT_SYMBOL_IF_KUNIT(uid_gid_map_sort);
+ 
++static bool idmap_maps_root(const struct uid_gid_map *new_map)
++{
++	unsigned int idx;
++
++	for (idx = 0; idx < new_map->nr_extents; idx++) {
++		const struct uid_gid_extent *e;
++
++		if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
++			e = &new_map->extent[idx];
++		else
++			e = &new_map->forward[idx];
++		if (e->lower_first == 0)
++			return true;
++	}
++	return false;
++}
++
+ /**
+  * verify_root_map() - check the uid 0 mapping
+  * @file: idmapping file
+@@ -900,22 +914,9 @@ static bool verify_root_map(const struct file *file,
+ 			    struct user_namespace *map_ns,
+ 			    struct uid_gid_map *new_map)
+ {
+-	int idx;
+ 	const struct user_namespace *file_ns = file->f_cred->user_ns;
+-	struct uid_gid_extent *extent0 = NULL;
+-
+-	for (idx = 0; idx < new_map->nr_extents; idx++) {
+-		if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
+-			extent0 = &new_map->extent[idx];
+-		else
+-			extent0 = &new_map->forward[idx];
+-		if (extent0->lower_first == 0)
+-			break;
+-
+-		extent0 = NULL;
+-	}
+ 
+-	if (!extent0)
++	if (!idmap_maps_root(new_map))
+ 		return true;
+ 
+ 	if (map_ns == file_ns) {
+@@ -938,6 +939,99 @@ static bool verify_root_map(const struct file *file,
+ 	return true;
+ }
+ 
++static int validate_and_insert_extent(struct uid_gid_map *new_map,
++				      struct uid_gid_extent *extent)
++{
++	if ((extent->first == (u32)-1) || (extent->lower_first == (u32)-1))
++		return -EINVAL;
++
++	if ((extent->first + extent->count) <= extent->first)
++		return -EINVAL;
++	if ((extent->lower_first + extent->count) <= extent->lower_first)
++		return -EINVAL;
++
++	if (mappings_overlap(new_map, extent))
++		return -EINVAL;
++
++	if (new_map->nr_extents >= UID_GID_MAP_MAX_EXTENTS)
++		return -EINVAL;
++
++	return uid_gid_map_insert_extent(new_map, extent);
++}
++
++static void free_new_idmap(struct uid_gid_map *new_map)
++{
++	if (new_map->nr_extents > UID_GID_MAP_MAX_BASE_EXTENTS) {
++		kfree(new_map->forward);
++		kfree(new_map->reverse);
++	}
++	memset(new_map, 0, sizeof(*new_map));
++}
++
++static int resolve_new_idmap(struct uid_gid_map *new_map,
++			     struct uid_gid_map *parent_map)
++{
++	unsigned int idx;
++
++	if (new_map->nr_extents == 0)
++		return -EINVAL;
++
++	for (idx = 0; idx < new_map->nr_extents; idx++) {
++		struct uid_gid_extent *e;
++		u32 lower_first;
++
++		if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
++			e = &new_map->extent[idx];
++		else
++			e = &new_map->forward[idx];
++
++		lower_first = map_id_range_down(parent_map,
++						e->lower_first,
++						e->count);
++		if (lower_first == (u32)-1)
++			return -EPERM;
++
++		e->lower_first = lower_first;
++	}
++
++	return uid_gid_map_sort(new_map);
++}
++
++static void commit_new_idmap(struct uid_gid_map *map,
++			     struct uid_gid_map *new_map)
++{
++	if (new_map->nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS) {
++		memcpy(map->extent, new_map->extent,
++		       new_map->nr_extents * sizeof(new_map->extent[0]));
++	} else {
++		map->forward = new_map->forward;
++		map->reverse = new_map->reverse;
++	}
++	/* Publish the extents to lockless readers in uid_gid_map_nr_extents(). */
++	smp_store_release(&map->nr_extents, new_map->nr_extents);
++	memset(new_map, 0, sizeof(*new_map));
++}
++
++static bool unpriv_idmap_permitted(const struct user_namespace *ns,
++				   const struct cred *cred, int cap_setid,
++				   unsigned long ns_flags,
++				   const struct uid_gid_map *new_map)
++{
++	u32 id;
++
++	if (new_map->nr_extents != 1 || new_map->extent[0].count != 1 ||
++	    !uid_eq(ns->owner, cred->euid))
++		return false;
++
++	id = new_map->extent[0].lower_first;
++	if (cap_setid == CAP_SETUID)
++		return uid_eq(make_kuid(ns->parent, id), cred->euid);
++	if (cap_setid == CAP_SETGID)
++		return !(ns_flags & USERNS_SETGROUPS_ALLOWED) &&
++		       gid_eq(make_kgid(ns->parent, id), cred->egid);
++	return false;
++}
++
+ /*
+  * Parse the decimal u32 at *pos, up to the next whitespace or NUL, and
+  * leave *pos pointing at that character.
+@@ -966,8 +1060,7 @@ static ssize_t map_write(struct file *file, const char __user *buf,
+ {
+ 	struct seq_file *seq = file->private_data;
+ 	struct user_namespace *map_ns = seq->private;
+-	struct uid_gid_map new_map;
+-	unsigned idx;
++	struct uid_gid_map new_map = {};
+ 	struct uid_gid_extent extent;
+ 	char *kbuf, *pos, *next_line;
+ 	ssize_t ret;
+@@ -981,29 +1074,9 @@ static ssize_t map_write(struct file *file, const char __user *buf,
+ 	if (IS_ERR(kbuf))
+ 		return PTR_ERR(kbuf);
+ 
+-	/*
+-	 * The userns_state_mutex serializes all writes to any given map.
+-	 *
+-	 * Any map is only ever written once.
+-	 *
+-	 * An id map fits within 1 cache line on most architectures.
+-	 *
+-	 * On read nothing needs to be done unless you are on an
+-	 * architecture with a crazy cache coherency model like alpha.
+-	 *
+-	 * There is a one time data dependency between reading the
+-	 * count of the extents and the values of the extents.  The
+-	 * desired behavior is to see the values of the extents that
+-	 * were written before the count of the extents.
+-	 *
+-	 * To achieve this smp_wmb() is used on guarantee the write
+-	 * order and smp_rmb() is guaranteed that we don't have crazy
+-	 * architectures returning stale data.
+-	 */
++	/* Serialize one-time installation with all other map writers. */
+ 	mutex_lock(&userns_state_mutex);
+ 
+-	memset(&new_map, 0, sizeof(struct uid_gid_map));
+-
+ 	ret = -EPERM;
+ 	/* Only allow one successful write to the map */
+ 	if (map->nr_extents != 0)
+@@ -1052,98 +1125,28 @@ static ssize_t map_write(struct file *file, const char __user *buf,
+ 		if (*pos != '\0')
+ 			goto out;
+ 
+-		/* Verify we have been given valid starting values */
+-		if ((extent.first == (u32) -1) ||
+-		    (extent.lower_first == (u32) -1))
+-			goto out;
+-
+-		/* Verify count is not zero and does not cause the
+-		 * extent to wrap
+-		 */
+-		if ((extent.first + extent.count) <= extent.first)
+-			goto out;
+-		if ((extent.lower_first + extent.count) <=
+-		     extent.lower_first)
+-			goto out;
+-
+-		/* Do the ranges in extent overlap any previous extents? */
+-		if (mappings_overlap(&new_map, &extent))
+-			goto out;
+-
+-		if ((new_map.nr_extents + 1) == UID_GID_MAP_MAX_EXTENTS &&
+-		    (next_line != NULL))
+-			goto out;
+-
+-		ret = uid_gid_map_insert_extent(&new_map, &extent);
++		ret = validate_and_insert_extent(&new_map, &extent);
+ 		if (ret < 0)
+ 			goto out;
+ 		ret = -EINVAL;
+ 	}
+-	/* Be very certain the new map actually exists */
++
+ 	if (new_map.nr_extents == 0)
+ 		goto out;
+ 
+ 	ret = -EPERM;
+-	/* Validate the user is allowed to use user id's mapped to. */
+ 	if (!new_idmap_permitted(file, map_ns, cap_setid, &new_map))
+ 		goto out;
+ 
+-	ret = -EPERM;
+-	/* Map the lower ids from the parent user namespace to the
+-	 * kernel global id space.
+-	 */
+-	for (idx = 0; idx < new_map.nr_extents; idx++) {
+-		struct uid_gid_extent *e;
+-		u32 lower_first;
+-
+-		if (new_map.nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
+-			e = &new_map.extent[idx];
+-		else
+-			e = &new_map.forward[idx];
+-
+-		lower_first = map_id_range_down(parent_map,
+-						e->lower_first,
+-						e->count);
+-
+-		/* Fail if we can not map the specified extent to
+-		 * the kernel global id space.
+-		 */
+-		if (lower_first == (u32) -1)
+-			goto out;
+-
+-		e->lower_first = lower_first;
+-	}
+-
+-	/*
+-	 * If we want to use binary search for lookup, this clones the extent
+-	 * array and sorts both copies.
+-	 */
+-	ret = uid_gid_map_sort(&new_map);
++	ret = resolve_new_idmap(&new_map, parent_map);
+ 	if (ret < 0)
+ 		goto out;
+ 
+-	/* Install the map */
+-	if (new_map.nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS) {
+-		memcpy(map->extent, new_map.extent,
+-		       new_map.nr_extents * sizeof(new_map.extent[0]));
+-	} else {
+-		map->forward = new_map.forward;
+-		map->reverse = new_map.reverse;
+-	}
+-	smp_wmb();
+-	map->nr_extents = new_map.nr_extents;
+-
++	commit_new_idmap(map, &new_map);
+ 	*ppos = count;
+ 	ret = count;
+ out:
+-	if (ret < 0 && new_map.nr_extents > UID_GID_MAP_MAX_BASE_EXTENTS) {
+-		kfree(new_map.forward);
+-		kfree(new_map.reverse);
+-		map->forward = NULL;
+-		map->reverse = NULL;
+-		map->nr_extents = 0;
+-	}
+-
++	free_new_idmap(&new_map);
+ 	mutex_unlock(&userns_state_mutex);
+ 	kfree(kbuf);
+ 	return ret;
+@@ -1213,20 +1216,8 @@ static bool new_idmap_permitted(const struct file *file,
+ 	/* Don't allow mappings that would allow anything that wouldn't
+ 	 * be allowed without the establishment of unprivileged mappings.
+ 	 */
+-	if ((new_map->nr_extents == 1) && (new_map->extent[0].count == 1) &&
+-	    uid_eq(ns->owner, cred->euid)) {
+-		u32 id = new_map->extent[0].lower_first;
+-		if (cap_setid == CAP_SETUID) {
+-			kuid_t uid = make_kuid(ns->parent, id);
+-			if (uid_eq(uid, cred->euid))
+-				return true;
+-		} else if (cap_setid == CAP_SETGID) {
+-			kgid_t gid = make_kgid(ns->parent, id);
+-			if (!(ns->flags & USERNS_SETGROUPS_ALLOWED) &&
+-			    gid_eq(gid, cred->egid))
+-				return true;
+-		}
+-	}
++	if (unpriv_idmap_permitted(ns, cred, cap_setid, ns->flags, new_map))
++		return true;
+ 
+ 	/* Allow anyone to set a mapping that doesn't require privilege */
+ 	if (!cap_valid(cap_setid))
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+2.47.3
+
