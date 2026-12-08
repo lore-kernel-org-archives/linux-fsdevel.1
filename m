@@ -1,78 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796699553;
-	b=IN5RB0FICkgfpVkZcsUbvNWsuBfDIg/CUvG1b6/5cPWU3LbTkddGFY4CFNVPkCwvzIaT
-	 HIf7lhl94r2nihhVuKkea67LUGfP6VScY35XNqCArt13WFB5knIPqVrPVu1XJfkyqdUmu
-	 HQLa1pEP/vg6I/sMaPBLpHG4dJQ5IZ2WBjEVE8wViiLWEZ9BXapjDg7/O6ojMNa+8RBXa
-	 QgIzunbqzD3LmYoUjP+Q0mWoUMBcWMPqi+mQzzQPmsOUTSkewrdUPWhTFYk9MHs+8dQ1W
-	 HXXW2mY3rz/ViMrEdUoJt5E0sisGbmWFieuP8JuTiptC35ZD1rFFxDRbolQHqLRLSoQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796699553;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Iq6xzbd1uYE8MGo5nI+YmrxWGPy/6I/J6C5aUFhKUzo=;
-	b=EHfvikC2oTHmWzSyeEf0w3eD380JcfTPbLdc1jp/FhPZs6HW84X51oJPidltk/n0aNuZ
-	 Uf/gg9HfdJ60yMeacr5NvYeeiZzs6tRhdPOvj2debap/CZ9Nry83Ep+kiLH0a35RjUa2n
-	 QwCHR7+wMTTvVDJUedN+GjcSQgTH2Ns4O61uivRiVONSoPzd+T7k8pjZNd/J8NFggJK3j
-	 Vvy3zSJPn9ve/yMuiMY7MohYtJ9FdK9HztEEKzCTyJ/bXlqckK+l3Xe3Mfr9sQ2CbU1ws
-	 yJS29OuT458KaFCNck/BaAKVjl4dPW+eD4MZsZeejvyDsTHKejGPJL73nRJ3LJ5RaMw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kBC9WSct;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC56606A31D;
-	Tue,  8 Dec 2026 03:12:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kBC9WSct
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796699552;
-	b=z1I9kSlgZAYrnBHuVvnudoYxsyhKXjJLdB/xWy+qspZbnmDZlpb+4/35PytKNiH5TLHt
-	 wQbAk3bp6VgT9Jv8SnuFQ79QZrz84UNFLQCjVDpdkDwnlX0XXgcSzfauBE4vp3+0N9PjJ
-	 wSfAvNyW3qcwtrWAQytvMcLn8yKX1wwRbwu4uXpYk+qis1xnqEaEPcLddd7k2Z3KOlAVX
-	 cKhrI+N7osTJ/1mI1RuIWvBXW+sKJztxZfRnr9FWquzEUinf1O6d6Js74hMlN21wKzXsh
-	 Y7PVjWWLZVKk5ubRoe3VVoG3AQ/1MSd6nSOTmN7VL2YNyaJp1hc5e0RAHFlqhsIAmjQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796699552;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Iq6xzbd1uYE8MGo5nI+YmrxWGPy/6I/J6C5aUFhKUzo=;
-	b=G7pv0+JC2DNdpxaT8H1wjNnaHcu68ACVCfqiCG6RDLMs5QZFIHqKpYMC9+UcCa9BnqLC
-	 5c2FhI6Xv1NZSU5MHZUQsHiM0XQeDtOA0UQCo8ur8aOA99faOurZqareHF0h0Wofv8vfT
-	 i8xeWA0sj32u/of0+AKD9CPtNReVHRPW+mE1JDwWKGDC3i6UKiXrYc+mjm6n8teAM4bxV
-	 E9xgXpb0n1XZEv8pFim/qeqJ0dz4lbngtJGyvaNPEYM8yEVoyoNImy7qpIiyVPkeiF05o
-	 hGnpsxahJabUnH1p7PVDjwHGTophuIbTi91wMHKKJDcW2EED7LfL/jcImoDUHlNBaIw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796700947;
+	b=t3wlQfJ1zziID6ssrhmbzYNZqmiPLedUjIdQ/qPU/phrW0PrnRKo4h+1BC2TRkscIQZd
+	 SL9ehF3IvPaVPcqLCQxVy3hkv069MyG5jezYrNXhZYppG69igMa/BZ8f7y27PipllUEtC
+	 YlxYFAJR+O7kdiG4GPeww8d+ceDG0PPOjEPFMkGoV7qShiiPR2S5BmWdJHZMyOKIny07O
+	 fp8f4LU4/aMwYJ1x4bCQajfMZ+u4qLYNUZj1DMN/yRbwws1BR/od1angUde/KPuL3Fwo+
+	 E+lQ/oKuO1UI4OzSCxS1b6JiNTuTNhENslIbJaPsSd9xkQLii7dPx8mWh1Py+PxkXQQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796700947;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=1ekJhIQjVNJz4PKuQ3Rgo8ZpYBV/4e3wesvFN69zTkE=;
+	b=o/NTciShJA8486Zv7T/qNRL3B5KCeVnEptyrZzgHos69aZ1M4D9RL5LgZrojB1hVXFHT
+	 L690JOKSfy5+kQeIWMnNp2AYuu3Co79kkLFVP8dHnLo4ffAw5+M8jiU358SprlSHSgCNr
+	 Vu58vMQBm16meHMRxGy3dnJf7hmuD0hJZ0zaf+VrG2WGwUFaXXAwzovavpZhd9vGaVJWR
+	 1+arWRSjtxTr+F9+dYVPZBlGS6BBGZS8gzGg0AMbzKaqnyyQsOR6SL+T7Lhi9K/IPYvMi
+	 gT0vpR1/TRfyeyjURiOIyNm/if2FS6GlcCDo4vGCo1Y+bC5pW1Wbw6XKNWlfb0fCkPA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.94.104
+Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 32E271F00A04;
-	Tue,  8 Dec 2026 03:12:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796699552;
-	bh=Iq6xzbd1uYE8MGo5nI+YmrxWGPy/6I/J6C5aUFhKUzo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kBC9WSctHXDCaOk7NQA+ksrV0ZiZ367Qbvaf6QrLpzNGY2Y8S+1+qvNnmEp1vXorL
-	 reeJ8stfo7bjA0CSH/HbeoFaP+vtmrGJ8FGER16BVuphk4Sj7hBnb9rIXC6AG+ek01
-	 QFgkQGWrD+wkmdPlfrAtWUmpq0sVSuXli+EFpSgKqlGX9DCMPSQrNIOnHacFqKBAqW
-	 OoLhw1K/XwOAWyUJepH6PypOkl+IRvBjYt5mqGGWX/orr6Glvx0SrI1ojYK4/b0/2e
-	 6yPeDdU4L7zut9UO/Lzr1sTeoP7opOhNr/c/lOlzfHzQbFcvL+UEqHkX4xujgddZ+d
-	 G2QVM58GcQ5Uw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B1725510E8;
-	Tue,  8 Dec 2026 03:12:31 +0000 (UTC)
-From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
-Date: Mon, 07 Dec 2026 22:12:29 -0500
-Subject: [PATCH RFC v2 1/2] iomap: add iomap_zero_range_nosigcheck()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 383C0606A32D;
+	Tue,  8 Dec 2026 03:35:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 383C0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jk4Nj2FQTz1rrwQ;
+	Tue,  8 Dec 2026 11:35:17 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id 5FFC840561;
+	Tue,  8 Dec 2026 11:35:43 +0800 (CST)
+Received: from huaweicloud.com (unknown [10.50.85.155])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpUHexdreWTtAA--.41114S4;
+	Tue, 08 Dec 2026 11:35:43 +0800 (CST)
+From: Zhang Yi <yi.zhang@huaweicloud.com>
+To: linux-ext4@vger.kernel.org
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	tytso@mit.edu,
+	adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com,
+	jack@suse.cz,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	yi.zhang@huawei.com,
+	yi.zhang@huaweicloud.com,
+	yizhang089@gmail.com,
+	chengzhihao1@huawei.com,
+	yangerkun@huawei.com,
+	yukuai@fnnas.com
+Subject: [PATCH] ext4: clear DISKSIZE_GROW_PENDING on memory failure folio punch
+Date: Tue,  8 Dec 2026 11:25:31 +0800
+Message-ID: <20261208032531.923720-1-yi.zhang@huaweicloud.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -82,219 +68,131 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-b4-ext4-eintr-v2-1-5131ab55a302@northecho.dev>
-References: <20261207-b4-ext4-eintr-v2-0-5131ab55a302@northecho.dev>
-In-Reply-To: <20261207-b4-ext4-eintr-v2-0-5131ab55a302@northecho.dev>
-To: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: Andreas Dilger <adilger.kernel@dilger.ca>, 
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
- Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Zhang Yi <yi.zhang@huawei.com>, linux-ext4@vger.kernel.org, 
- linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- linux-doc@vger.kernel.org, Christopher Lusk <clusk@northecho.dev>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796699551; l=7602;
- i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
- bh=MVMatSswo9v2a079TsYVwcHU+pxNbus4XveYzxWwNcs=;
- b=sxNKKNJ8AF4I0Ebwn0mSuDPISNldKP9Z6gYu7sZr2lcn67OTgef/9ZiGq8dUWSlm9lr0+IdGz
- Gg0Bz5byBZiALBOOBfTF3+7gVhb6NptSlTPyKdrQkkvqoPvVnHY6AHm
-X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
- pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
-X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
- auth_id=1681
-X-Original-From: Christopher Lusk <clusk@northecho.dev>
-Reply-To: clusk@northecho.dev
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:cCh0CgDnzpUHexdreWTtAA--.41114S4
+X-Coremail-Antispam: 1UD129KBjvJXoWxZF1rKF4rZr1DZr4DJr18Krg_yoWrtrWxpa
+	yDKwn8Cr4DGrnF9r4SqFW7Xw1Yk3yfXa18AFZ3G3ZxZF15uay7KFW0g3Wj9FWUJa97J3yI
+	qr4j9rWkWF1UAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9F14x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4U
+	JVWxJr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I0E14v26r
+	xl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj
+	6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr
+	0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E
+	8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFV
+	Cjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWl
+	x4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r
+	1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_
+	JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcS
+	sGvfC2KfnxnUUI43ZEXa7VUbmsjUUUUUU==
+X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-From: Christopher Lusk <clusk@northecho.dev>
+From: Zhang Yi <yi.zhang@huawei.com>
 
-iomap_write_begin() fails with -EINTR when a fatal signal is pending,
-and that includes the writes iomap_zero_range() makes. A filesystem that
-zeroes the tail of the EOF block after a truncate has recorded the new
-size can't undo the size change at that point, so a pending fatal signal
-shouldn't make the zeroing fail with -EINTR. The rest of the truncate
-can still fail for other reasons, as before.
+ext4_iomap_mark_disksize_pending() sets EXT4_STATE_DISKSIZE_GROW_PENDING
+for the zeroed EOF block which straddles i_disksize. The state is
+normally cleared when an ioend covering that block completes, or when
+the block is discarded through ext4_iomap_discard_folio(), truncate or
+unlink.
 
-Add iomap_zero_range_nosigcheck() for such a caller. It zeroes as
-iomap_zero_range() does, but accepts only a range within one block, and
-has iomap_write_begin() skip its check for a pending fatal signal. That
-is all it changes: ->iomap_begin(), folio allocation, writeback and
-reads can still fail the zeroing; a killed task can still wait for the
-folio lock, for writeback and for a read of the block, and dirty
-throttling still stops waiting for it. The choice is passed down inside
-iomap, so filesystems don't see it, and iomap_zero_range() and
-iomap_truncate_page() are unchanged.
+A dirty folio containing the pending block can also be removed from the
+page cache without writeback by the memory failure handling
+(generic_error_remove_folio() -> truncate_inode_folio()), which does not
+go through any of these paths. The bit then stays set forever, since no
+ioend will ever cover the pending block and later writeback of data
+beyond it waits for the bit indefinitely, hanging umount in
+ext4_sync_fs().
 
-Signed-off-by: Christopher Lusk <clusk@northecho.dev>
+Implement ->error_remove_folio for the iomap address space operations
+and clear the state when the removed folio covers the pending range.
+Clear it before the folio is removed, while it is still attached to the
+mapping and locked, so a concurrent
+ext4_iomap_mark_disksize_pending() cannot re-arm the state for this
+folio.
+
+Note that the trade-off is that once we clear the pending state,
+i_disksize may move forward without the zeroed data being written back.
+This could expose stale data on disk. However, this is consistent with
+the old buffer_head data=ordered path. Since this is a hardware-level
+error, only best-effort handling is attempted. If necessary, it can
+later be handled the same way as DATA_ERR_ABORT, because the mapping
+has already been marked with -EIO.
+
+Reported-by: syzbot+dff60cf055441c35f817@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/linux-ext4/6b15c535.5bcce40b.3b9993.0091.GAE@google.com/
+Fixes: 2309d96c93ce ("ext4: clear DISKSIZE_GROW_PENDING on truncate or error")
+Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
 ---
- Documentation/filesystems/iomap/operations.rst |  7 +++
- fs/iomap/buffered-io.c                         | 59 +++++++++++++++++++++-----
- include/linux/iomap.h                          |  3 ++
- 3 files changed, 59 insertions(+), 10 deletions(-)
+ fs/ext4/inode.c | 37 ++++++++++++++++++++++++++++++++-----
+ 1 file changed, 32 insertions(+), 5 deletions(-)
 
-diff --git a/Documentation/filesystems/iomap/operations.rst b/Documentation/filesystems/iomap/operations.rst
-index a5784dee0850..ed298c2997ee 100644
---- a/Documentation/filesystems/iomap/operations.rst
-+++ b/Documentation/filesystems/iomap/operations.rst
-@@ -305,6 +305,13 @@ operation.
- everything after the EOF block.
- ``IOMAP_ZERO`` will be passed as the ``flags`` argument to
- ``begin``.
-+A filesystem that zeroes the EOF block after it has recorded the new
-+size, and so cannot back out if the zeroing fails, can call
-+``iomap_zero_range_nosigcheck`` instead, for a range within one
-+fsblock: ``iomap_write_begin`` then skips its check for a pending fatal
-+signal, and nothing else about the zeroing changes.
-+A range that is not within one fsblock is a caller bug: the function
-+warns and returns ``-EINVAL``.
- Callers typically hold ``i_rwsem`` and ``invalidate_lock`` in exclusive
- mode before calling this function.
- 
-diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-index 25915c0f5e1c..c43be7cef800 100644
---- a/fs/iomap/buffered-io.c
-+++ b/fs/iomap/buffered-io.c
-@@ -1033,7 +1033,7 @@ static int iomap_write_begin_inline(const struct iomap_iter *iter,
-  */
- static int iomap_write_begin(struct iomap_iter *iter,
- 		const struct iomap_write_ops *write_ops, struct folio **foliop,
--		size_t *poffset, u64 *plen)
-+		size_t *poffset, u64 *plen, bool check_signal)
- {
- 	const struct iomap *srcmap = iomap_iter_srcmap(iter);
- 	loff_t pos;
-@@ -1045,7 +1045,7 @@ static int iomap_write_begin(struct iomap_iter *iter,
- 	*foliop = NULL;
- 	*plen = 0;
- 
--	if (fatal_signal_pending(current))
-+	if (check_signal && fatal_signal_pending(current))
- 		return -EINTR;
- 
- 	folio = __iomap_get_folio(iter, write_ops, len);
-@@ -1231,7 +1231,7 @@ static int iomap_write_iter(struct iomap_iter *iter, struct iov_iter *i,
- 		}
- 
- 		status = iomap_write_begin(iter, write_ops, &folio, &offset,
--				&bytes);
-+				&bytes, true);
- 		if (unlikely(status)) {
- 			iomap_write_failed(iter->inode, iter->pos, bytes);
- 			break;
-@@ -1616,7 +1616,7 @@ static int iomap_unshare_iter(struct iomap_iter *iter,
- 
- 		bytes = min_t(u64, SIZE_MAX, bytes);
- 		status = iomap_write_begin(iter, write_ops, &folio, &offset,
--				&bytes);
-+				&bytes, true);
- 		if (unlikely(status))
- 			return status;
- 		if (iomap->flags & IOMAP_F_STALE)
-@@ -1677,7 +1677,7 @@ static inline int iomap_zero_iter_flush_and_stale(struct iomap_iter *i)
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d8569d31..c477ffa6a16cb 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -4445,11 +4445,26 @@ static int ext4_iomap_map_writeback_range(struct iomap_writepage_ctx *wpc,
+ 	return 0;
  }
- 
- static int iomap_zero_iter(struct iomap_iter *iter, bool *did_zero,
--		const struct iomap_write_ops *write_ops)
-+		const struct iomap_write_ops *write_ops, bool check_signal)
- {
- 	u64 bytes = iomap_length(iter);
- 	bool zeroed = false;
-@@ -1692,7 +1692,7 @@ static int iomap_zero_iter(struct iomap_iter *iter, bool *did_zero,
- 
- 		bytes = min_t(u64, SIZE_MAX, bytes);
- 		status = iomap_write_begin(iter, write_ops, &folio, &offset,
--				&bytes);
-+				&bytes, check_signal);
- 		if (status)
- 			return status;
- 		if (iter->iomap.flags & IOMAP_F_STALE)
-@@ -1767,10 +1767,11 @@ iomap_fill_dirty_folios(
- }
- EXPORT_SYMBOL_GPL(iomap_fill_dirty_folios);
- 
--int
--iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
-+static int
-+__iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
- 		iomap_iter_next_fn next,
--		const struct iomap_write_ops *write_ops, void *private)
-+		const struct iomap_write_ops *write_ops, void *private,
-+		bool check_signal)
- {
- 	struct folio_batch fbatch;
- 	struct iomap_iter iter = {
-@@ -1812,12 +1813,50 @@ iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
- 			continue;
- 		}
- 
--		iter.status = iomap_zero_iter(&iter, did_zero, write_ops);
-+		iter.status = iomap_zero_iter(&iter, did_zero, write_ops,
-+				check_signal);
- 	}
- 	return ret;
- }
-+
-+int
-+iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
-+		iomap_iter_next_fn next,
-+		const struct iomap_write_ops *write_ops, void *private)
-+{
-+	return __iomap_zero_range(inode, pos, len, did_zero, next, write_ops,
-+			private, true);
-+}
- EXPORT_SYMBOL_GPL(iomap_zero_range);
  
 +/*
-+ * Zero a range that lies within one fsblock, as iomap_zero_range() does, but
-+ * without iomap_write_begin()'s check for a pending fatal signal: for a caller
-+ * that can't back out of a partly done operation, such as a truncate zeroing
-+ * the tail of the EOF block after it has recorded the new size. A range that
-+ * isn't within one fsblock is a caller bug. Only that check is skipped:
-+ * ->iomap_begin(), folio allocation, writeback and reads can still fail the
-+ * zeroing, a killed task still waits uninterruptibly for the folio lock,
-+ * writeback and reads, and dirty throttling still stops waiting for it.
++ * Clear the disksize-grow-pending state if the discarded part of @folio,
++ * i.e. [@pos, folio_next_pos(folio)), covers the zeroed EOF block which
++ * straddles i_disksize.  The pending block is going away without being
++ * written back, so no ioend can cover it anymore.
 + */
-+int
-+iomap_zero_range_nosigcheck(struct inode *inode, loff_t pos, loff_t len,
-+		bool *did_zero, iomap_iter_next_fn next,
-+		const struct iomap_write_ops *write_ops, void *private)
++static void ext4_iomap_clear_disksize_pending_folio(struct inode *inode,
++		struct folio *folio, loff_t pos)
 +{
-+	unsigned int blocksize = i_blocksize(inode);
++	loff_t pstart, plen;
 +
-+	if (WARN_ON_ONCE(pos < 0 || len < 0 ||
-+			 len > blocksize - (pos & (blocksize - 1)) ||
-+			 pos > LLONG_MAX - len))
-+		return -EINVAL;
-+	if (!len)
-+		return 0;
-+	return __iomap_zero_range(inode, pos, len, did_zero, next, write_ops,
-+			private, false);
++	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
++	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
++		ext4_iomap_clear_disksize_pending(inode);
 +}
-+EXPORT_SYMBOL_GPL(iomap_zero_range_nosigcheck);
 +
- int
- iomap_truncate_page(struct inode *inode, loff_t pos, bool *did_zero,
- 		iomap_iter_next_fn next,
-diff --git a/include/linux/iomap.h b/include/linux/iomap.h
-index 78a1b7603a4f..a780990d95d1 100644
---- a/include/linux/iomap.h
-+++ b/include/linux/iomap.h
-@@ -454,6 +454,9 @@ unsigned int iomap_fill_dirty_folios(struct iomap_iter *iter, loff_t *start,
- int iomap_zero_range(struct inode *inode, loff_t pos, loff_t len,
- 		bool *did_zero, iomap_iter_next_fn next,
- 		const struct iomap_write_ops *write_ops, void *private);
-+int iomap_zero_range_nosigcheck(struct inode *inode, loff_t pos,
-+		loff_t len, bool *did_zero, iomap_iter_next_fn next,
-+		const struct iomap_write_ops *write_ops, void *private);
- int iomap_truncate_page(struct inode *inode, loff_t pos, bool *did_zero,
- 		iomap_iter_next_fn next,
- 		const struct iomap_write_ops *write_ops, void *private);
-
+ static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
+ {
+ 	struct inode *inode = folio->mapping->host;
+ 	loff_t length = folio_pos(folio) + folio_size(folio) - pos;
+-	loff_t pstart, plen;
+ 
+ 	ext4_iomap_punch_delalloc(inode, pos, length, NULL);
+ 
+@@ -4457,9 +4472,21 @@ static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
+ 	 * Clear the disksize-grow-pending state if the zeroed EOF block
+ 	 * fails to write back and is discarded.
+ 	 */
+-	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
+-	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
+-		ext4_iomap_clear_disksize_pending(inode);
++	ext4_iomap_clear_disksize_pending_folio(inode, folio, pos);
++}
++
++static int ext4_iomap_error_remove_folio(struct address_space *mapping,
++					 struct folio *folio)
++{
++	/*
++	 * The zeroed EOF block that straddles i_disksize can also be
++	 * removed from the page cache without writeback.  Clear the
++	 * pending i_disksize state here, in case no ioend covering the
++	 * pending range is ever submitted.
++	 */
++	ext4_iomap_clear_disksize_pending_folio(mapping->host, folio,
++						folio_pos(folio));
++	return generic_error_remove_folio(mapping, folio);
+ }
+ 
+ static ssize_t ext4_iomap_writeback_range(struct iomap_writepage_ctx *wpc,
+@@ -4699,7 +4726,7 @@ static const struct address_space_operations ext4_iomap_aops = {
+ 	.release_folio		= iomap_release_folio,
+ 	.migrate_folio		= filemap_migrate_folio,
+ 	.is_partially_uptodate  = iomap_is_partially_uptodate,
+-	.error_remove_folio	= generic_error_remove_folio,
++	.error_remove_folio	= ext4_iomap_error_remove_folio,
+ 	.swap_activate		= ext4_iomap_swap_activate,
+ };
+ 
 -- 
-2.56.1
-
+2.52.0
 
