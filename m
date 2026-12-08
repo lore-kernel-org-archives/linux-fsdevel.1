@@ -1,114 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752003;
-	b=v4a3KNo53ZyrrZBDHJSgB4cYtZVkKk3dAJvWt3SYJoHT5OYPw51gj7zfsvm2xPu+NZpd
-	 5OEhGGf+kwrcWBKGXOkBUWlqRdD/OPZ6oyb1BkDA9iiWb4FJ7vxb0U/Fqms655mZv/A+T
-	 axbslzEur288LzcB8bnMXsP49u8I0at6Qv6IhKCLodLi6U6/RsVLhfAvBecPiKCVKY8VO
-	 NW/Ji1tC8MVfFpbRAsi0pP8GyFEIaVmouGC5MZk3tkzfEpuNEu4ItekQGxE8KkYdtE9Id
-	 qA9aBwMcdTfoCgJCFjb0VF65/sNvn8/iDxgzKCJ62akg9WskeTfbfQsvI+xvwwl8jLQ==
+	t=1796752274;
+	b=vOJdEpv0bd+hyaLDraOZLXqfILHxVf7nudnpbytwSQ9t48w4kLIRmbA8JRhrTsdJGyrE
+	 G7R2oMK/5d/tO7iSe0pn/0CdMD/QBZbxGj/j1/Xct8KsxK3JxPKNyKWecw1ZM31tob7WO
+	 mTLHnsmjbIxn50Jdca39C6m/Edu/o+C/kf5sAfzGPHwtYzIYXHYY50Ssk7xM4jm4ZNRwv
+	 A4PctavieTDQB6z+lid0PYrgU8VUAevY0yaA3tTohdZKbWdA62me2PpKnQr28468nSJLk
+	 WMZS+9HKiXBsBLs0bN4rgzUw11nEAyoT5tJ2SZACk6z4rZl7xK77eKlE/4W+p6zaqDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752274;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5nfAdVKV1pl6iN0yADrHNEtsM3eSNF+QqFc/IDE8Vxk=;
-	b=lOOLlip0yJQuHFLY515z4VjHI/hZkKqHtDfFqCtD+EfFUy9AZ+NqX9t58zkGtZNOHK1N
-	 Y+7uvd68u2KwtWh8c2Arm87wz48VXT4f9aPaTaOmJZ9VoqwQskQkoA8C+xXywsY6W4eVk
-	 DX1KDMBhwwb1nsMpnFHkhgryqTnpMYNCQmJL5VpttrhtOlSrXXd1Psy4kXoQ8Tv3HPJZi
-	 FvB95nBBedvINxQZo/kNjQgE+fI/pZ0mYR6j2WRSOQAGe6v873h0lrIbm7/66UHZzu0AS
-	 j2mwc/E6zZb5xB8EZixRzPWHLibjJCyPQqIbs98HssOCi/iUggu+cLDtT8gbyGv87Bg==
+	bh=0iqz2/t9/4gOcuRCVsYxe1Bjg+m0IVgsSXYsk0FrrpI=;
+	b=qabQd4qmEpKe7KIhs2D8FGWTTCaxlzWbRgzYf+RxH31jAl+KD6r6jhnx5Aj3FyUCtksg
+	 zu9Wek6SqoAWV1WGnQvgT5eZonwwObKwRv0AIQhG2iUORt/osJXxJJPn1f0bQNKh+JduL
+	 efZLhepA4AkhRniHOTFowZSHvpAO6nEnSmJj+vCcY0fe8mrwuqAsf2rOmlrlv51kkDth4
+	 xhacuNOQM8l6FU20l6ZNl6F+YWHmz1ykJDvUcmNy8uvaycaPOkNrjhV8C0tBxyomX4Ydd
+	 cX32iYYYbDaAhAh/gaUxOYCsr/c5CYvHJZIxwlMgU4O7PhhBEsGH44S8cD6htpz1RoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOGYRgrF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kgEyYagR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 961E4606A330;
-	Tue,  8 Dec 2026 17:46:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D5FB606A330;
+	Tue,  8 Dec 2026 17:51:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOGYRgrF
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 73A531F00A10;
-	Tue,  8 Dec 2026 17:46:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kgEyYagR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67D351F00A10;
+	Tue,  8 Dec 2026 17:51:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796752003;
-	bh=5nfAdVKV1pl6iN0yADrHNEtsM3eSNF+QqFc/IDE8Vxk=;
+	s=k20260515; t=1796752274;
+	bh=0iqz2/t9/4gOcuRCVsYxe1Bjg+m0IVgsSXYsk0FrrpI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NOGYRgrFLsz9omg1Mrrq9MxsJhCsaPG9lPx1ngMZi47+6j4m9UOszT8qP4zvKH38U
-	 YQ5b4PNVbt5F15jdRH06JS/sm1OInvnA9wKnLx0/r3d5t+5JTFMxCqGX7WgcRd3KBR
-	 looDpgfT1aefE16PfX/rSFKP8FjGgMTi+gS82QIvIxP/Q1yHmxI2iCXS4exsw7kISi
-	 FzwgiNjGOuizTm0M8w6f3q2kdQnUAxmSw9N+K31Pc8ZhDJxJ3yOR6fgC8vcadblouR
-	 l7EK0+dPUkho5dtsfnsmDANugyRoUfqSlZTjMhh6bkkTQ0ZZHSCc3GFWxADMDxFz+O
-	 SsdS9SRptTElw==
-Date: Tue, 8 Dec 2026 19:46:39 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, fsdevel@vger.kernel.org,
-	bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axhCfw9CV3ZP8ZKW@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
- <DNFHQMBR5QZY.SLQ8NNJ50PN5@gmail.com>
+	b=kgEyYagRnX08EvHWg8Zb1K8+Mmz7lHKdXh4Ko+IvzA8sl9HZd+luC5htUpCWGUhSw
+	 uyDSOG+z8SWQjRb5MfiwCslMcfy+djs47ERNlEsFwQnqdhCLH0BBTvPuZnK1bqzgRO
+	 BVw1TStnCXvpjUbVxdZb1m0+OpyYrtVu96+8US3WGqlo69/YznZvuud6zTKzlpJ3TT
+	 axT2WZptJRSxhVKlB+GtESsPU4jp0kxNojIsGESg/koTuuf+YWO0YsE2yE1XqTyMv0
+	 Jju6NVLJnYvUXeZlwPJNw2gkLm+WWJqNzRgOPPZUbVySP70PU5ZnQzyp+8a+L7QHK8
+	 jOb53Nwua4u6g==
+Date: Tue, 8 Dec 2026 17:51:12 +0000
+From: Harry Yoo <harry@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>, 
+	Oscar Salvador <osalvador@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Hongfu Li <lihongfu@kylinos.cn>, Jinmeng Zhou <jinmengzhou22@gmail.com>, 
+	Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Naoya Horiguchi <nao.horiguchi@gmail.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Mel Gorman <mgorman@suse.de>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Andy Whitcroft <apw@canonical.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Andrea Arcangeli <aarcange@redhat.com>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Guillaume Morin <guillaume@morinfr.org>, Yang Shi <shy828301@gmail.com>, 
+	James Houghton <jthoughton@google.com>, Rik van Riel <riel@surriel.com>, 
+	Lance Yang <lance.yang@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Peter Xu <peterx@redhat.com>, Sasha Levin <sashal@kernel.org>, 
+	Kiryl Shutsemau <kas@kernel.org>, Christian Brauner <brauner@kernel.org>, 
+	"Steven Rostedt (Google)" <rostedt@goodmis.org>, Hongbo Li <lihongbo22@huawei.com>, 
+	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+	Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+	Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
+	David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+	Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	Johannes Weiner <hannes@cmpxchg.org>, Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: Re: [PATCH v3 32/33] mm/hugetlb_cgroup: charge faults to mm->owner
+Message-ID: <axhDBkyFMnas_mW5@thinkstation>
+References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
+ <20261208-hugetlb_fixes_2-v3-32-c58829b0625c@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -120,77 +86,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DNFHQMBR5QZY.SLQ8NNJ50PN5@gmail.com>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-32-c58829b0625c@kernel.org>
 
-On Tue, Dec 08, 2026 at 08:27:18AM -0800, Alexei Starovoitov wrote:
-> On Tue Dec 8, 2026 at 6:57 AM PST, David Hildenbrand (Arm) wrote:
-> > On 12/8/26 15:44, Jarkko Sakkinen wrote:
-> >> This is an outcome of my own analysis, which I'm quite happy about after
-> >> all this, as I could understand the role of Cells finaly, and harmonize
-> >> the architecture accordingly. My personal take is that the sum is better
-> >> than its parts.
-> >> 
-> >> This is a pretty good ending for this season. I think, despite the mayhem,
-> >> it was good that I took this to the end up to this point. I would never
-> >> have been able to understand Cells as well as I do now, and get is
-> >> value, if I had not gone through the rabbit hole. I'll just leave it
-> >> there.
-> >> 
-> >> Hope this provides some insight, regardless of standing point on this
-> >> matter. The definition of Cells can be freely corrected as I just wrote
-> >> down my informal understanding of it.
-> >> 
-> >> Thank you.
-> >
-> > I think you now sent 5 revisions since a human last replied.
-> >
-> > Please stop sending new revisions until you received some proper feedback on the
-> > approach from relevant maintainers.
+On Tue, Dec 08, 2026 at 03:50:24PM +0100, David Hildenbrand (Arm) wrote:
+> We can bypass hugetlb cgroup limits when a kernel thread faults in
+> hugetlb pages for a user process: __hugetlb_cgroup_charge_cgroup()
+> charges the hugetlb cgroup of current, and kernel threads usually live
+> in the root cgroup, which has no limit.
 > 
-> +1
+> For example, a KVM's async page fault repeats a fault of a vCPU that
+> just failed at the limit in a kworker, which then charges the root
+> cgroup:
 > 
-> Jarkko,
-> pls stop cc-ing me or bpf mailing list for all future reposts.
-> None of it is relevant to bpf.
+>     vCPU thread                     kworker
+>     ===========                     =======
+>     __kvm_mmu_faultin_pfn()
+>       hva_to_pfn(), FOLL_NOWAIT
+>         hugetlb_alloc_folio()
+>           charge fails
+>         KVM_PFN_ERR_NEEDS_IO
+>       kvm_setup_async_pf()
+>                                     async_pf_execute()
+>                                       get_user_pages_remote()
+>                                         hugetlb_alloc_folio()
+>                                           charges the root
+> 
+> Let's fix it by charging the hugetlb cgroup of mm->owner whenever we
+> allocate or reserve for an mm, like memcg does. If we don't allocate for
+> a specific mm, we use current->mm, again like memcg. Unlike memcg, which
+> falls back to the root cgroup, we fail the charge if the mm has no owner
+> (anymore), as we would otherwise bypass the limits again. As mm->owner
+> depends on CONFIG_MEMCG, nothing changes without it.
+> 
+> This changes the charged hugetlb cgroup in these scenarios:
+> 
+>  (1) Kernel threads that fault on a user mm, such as KVM async page
+>      faults, kvm_xen_set_evtchn() in the irqfd work item and
+>      iommu_sva_handle_mm(), now charge the cgroup of mm->owner instead
+>      of the root cgroup.
+>  (2) vhost kthread workers, which join the cgroups of the task that
+>      created them, now charge the cgroup of mm->owner.
+>  (3) With cgroup v1, threads of a process that are in different hugetlb
+>      cgroups now all charge the cgroup of mm->owner.
+>  (4) Processes that fault on the mm of another process, such as a
+>      userfaultfd monitor (UFFDIO_COPY) or remote GUP through ptrace,
+>      /proc/pid/mem or process_vm_writev(), now charge the cgroup of the
+>      target's mm->owner instead of their own cgroup.
+> 
+> ... which should just be the right thing to do.
+> 
+> This has low urgency, as it only affects hugetlb cgroup limits. Let's
+> not CC stable, as this might not be particularly easy to backport.
+> 
+> Fixes: 6d76dcf40405 ("hugetlb/cgroup: add charge/uncharge routines for hugetlb cgroup")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
 
-It's done (the list must have picked by BPF LSM) and in good shape (for
-what it is).
+Looks good to me,
+Acked-by: Harry Yoo (Meta) <harry@kernel.org>
 
-I had a hunch given some past experiences that something is going wrong
-in separation of concerns in Cells i.e., it can't work in a way it was
-defined.
-
-The patch set has been trial to make an argument about separation of
-concerns. It has reached that goal with quantitative evidence i.e., it
-has really served already its purpose.
-
-The gathered evidence and data is more useful than code here, and now
-e.g., in Cells execution can be considered better, and it likely won't
-go down the drain.
-
-Here the other option would have been to ignore the topic after reading
-the article. Despite all, I believe this option was better take; also
-given shortage of feedback on this area for Cells.
-
-My patch set does not have a "relevant maintainer" or I was not able to
-define it formally at least as it is not e.g. under namespaces as the
-implementation is not coupled.
-
-Since containers are usually a topic that is discussed there, and
-usually features are more associated to namespaces than runfd() is, I
-guess this is exactly right place to give feedback to the unnamed
-maintainers.
-
-What my patch set showed was need for better dissection, and getting rid
-of "namespace feature" mindset, which hopefully gets addressed in
-somewhere with some kind of more trampoline like tool because the
-situation is anyway out there and there's actual need also to patch
-legacy systems.
-
-It showed that and capability to resolve concurrency issues at launch
-(an example of how to do that plus extensive documentation on
- conditions). Please someone else give your considered opinions
-about separation of concerns, and pinpoint the same problems
-so that the wagon would finally move. I've done my part now.
-
-Br, Jarkko
+-- 
+Cheers,
+Harry / Hyeonggon
