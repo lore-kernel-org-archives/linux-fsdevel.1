@@ -1,75 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.3.242.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796709856;
-	b=KLKO6CjmnaNgy8W/9ZM1IaMMQgS8uxBk/nUrLmsGyKtyHzlaDBYf73yFkAiSeIXT94Dh
-	 9UO9sIaUegvr6/9hwEnZClagn6cTjSvriMJ08CfJt4q3z6h3OUBztq7KwyWN+mUiDZ1yw
-	 Y1IEhpdrgBftScBO7SEARjs0j/g7bug+ySV8Ok/fgtl9xRsWet1pItI6hZMEvRwyHOu5y
-	 OD//nifWHaSmVUtFMTMil+gaI1lHm8mMD/fNlG+Av83FniOzxOtIaVyw49gK6iPv/etJn
-	 VEfnzUUjRyh+YEiNWkWkQ4iELqrCWyz/Y9z4X+GDbbYczGTa76Crt5EUurE/4ZjU/0Q==
+	t=1796713436;
+	b=QRl2CVTghgX3NXWYMFfCIYhBNWapPS58apMFWyB7ZGmDlF2B0FiIsSJIjHhqDqWRDlbv
+	 4RnR9PuEOQxottu914z61M/HEt3aj+JrtWDX0XoJiEzV7Zz7L8IelPmj3mPgxGaAnBc1+
+	 RKMf3VbcoGxsuJZbS2Fg9Hu6VM6Jy+agV9BH+rj29kkU0US8w1gDTY7tN7XQ4eQztBn09
+	 SXtRLq8dip7mAIJRwCmlGyt+3u7ijnEoMxo1t+FHkf+6CxPW4+qahSuKgEnctSNdP0RsL
+	 P1BMghWCr8vilkK2dXdl4vChXabiJEh5uCwYBlMAXd77ntMZT3FLQyjt6w9ELYGcIYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796709856;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CO-INDEX;
-	bh=QGBZLhgpbMUjniOImV8HFKZz2mnZAnZqYJkqd1pByg0=;
-	b=p1HD98saLn465kqt0nmCw498fBfq3tik5DOA1cm7TJ2LHqyOy+5bdMOdX/nKKNQRyklr
-	 KieiZW9sZMhLGLyn3rQj0imIMyIyhcJZru5Mw6SOMpsRg/viTepw9MVbfO6PVWBVOOJQM
-	 /juPjeliBb19h+AAtwq6Q/ueb0q6vvirxWbDe1TFxXW0Otmm7lmuXs2XozMi7RLkkSA16
-	 i2Pz/kNLo/PWHTMrwLFz4O6XrqvYZVAf+xeSGD6xokj+OP773/Ylajk0xfWF47+mpMmHV
-	 tHJltfYEMKlN8yegCLuAa6ELRAS4TasolQ7lhYwIBS4i4okp/5LJM+jwjpv0cbBWOOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713436;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=iaduYdrun/EGm+MBy8fSy+mF6pzVI+MbFL/p6ha8098=;
+	b=5qeWSuLXlclOceQLGfVWWp5ZsdEz25UR9g3TYo/VFgo9w9ZQqWAquLVlV67MABrPF8ZJ
+	 m44zIXalNWf/iwRh95APuIsEQ3qO9HQ2WPXdfN6TG6ZGvXfJ2IyRE0Y6jSk+T4vX8VqMk
+	 KM+vJnWaFledJCih5LEX2cQwWKQREjjMtgMzd9UB7w/8VGNv6zdYjU2bPlWLWKVkq8CR0
+	 7nPvGEm/6H5nEPqpqIKEK4KNb1oG3JSWaVoPjeycCOK6qGLY816aNXkTH98Umf1jhkoET
+	 RLWhghNJwvKi5h/mcLuzIFFjT2b+HIi6RK1L44fk2aysF1KpurIO7u95ZuJ80J79lfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailfence.com;
-	spf=pass smtp.mailfrom=mailfence.com;
-	dkim=pass header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=IVThJPfF;
-	arc=none smtp.remote-ip=212.3.242.97
-Received: from mailout-l3b-97.contactoffice.com (mailout-l3b-97.contactoffice.com [212.3.242.97])
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=JHNjzgDk;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D34B606A334;
-	Tue,  8 Dec 2026 06:04:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D34B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailfence.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailfence.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C1E606A33F;
+	Tue,  8 Dec 2026 07:03:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78C1E606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=IVThJPfF
-Received: from smtpauth2.co-bxl (smtpauth2.co-bxl [10.2.0.24])
-	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id A75E2638;
-	Tue,  8 Dec 2026 07:04:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796709852;
-	s=20240605-akrp; d=mailfence.com; i=brianwitte@mailfence.com;
-	h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
-	bh=QGBZLhgpbMUjniOImV8HFKZz2mnZAnZqYJkqd1pByg0=;
-	b=IVThJPfFKLV2082edqA1nYevw/s3HiG4t1ya8Bmq4om/bHLTFrAP8EDHzU8c/5c/
-	Grjcyyebz+/i/KojxOu0uCHp3Sv9ZB7qldpGjqo8xEVN5e3DQBkGws0l51Ja4m+l3PN
-	sYEG4TXQjVSUoxDdamagW3kdZWMJ1mfAUIlxfNasvwuo6/UspCmYG+gv2Mg5XOTXpmY
-	9LAeiHNhY7mKAwxC+Khjwh5wwaqO74QeM3mFxWVulYvDZ7CzENOriWO4y7A2RkYUpoQ
-	3urnz/mUn4yRkxWG8LqEBg+x08rvvZj/VrdnfOnHcH3ZNkWpx72Uujal4C+Kgdpdcms
-	mMw8n/D/+w==
-Received: by smtp.mailfence.com with ESMTPSA ; Tue, 8 Dec 2026 07:04:11 +0100 (CET)
-From: Brian Witte <brianwitte@mailfence.com>
-To: Kees Cook <kees@kernel.org>
-Cc: Rik van Riel <riel@surriel.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Jann Horn <jannh@google.com>,
-	Helge Deller <deller@gmx.de>,
-	Justin Stitt <justinstitt@google.com>,
-	Daniel Micay <danielmicay@gmail.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 3/3] selftests/exec: test the argument block's in-page offset
-Date: Tue, 8 Dec 2026 07:04:12 +0100 (CET)
-Message-ID: <20261208060257.644536-4-brianwitte@mailfence.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261208060257.644536-1-brianwitte@mailfence.com>
-References: <20261208060257.644536-1-brianwitte@mailfence.com>
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=JHNjzgDk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1796713433;
+	bh=iaduYdrun/EGm+MBy8fSy+mF6pzVI+MbFL/p6ha8098=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=JHNjzgDkIJax1YThjDoIkw5hdxxuMO05GlNBxAa3rRpEfpEVZxYAkgjA4oJRNLz2c
+	 sqGSqnQGiApv1h9LLsmwAjTomor4RxThfYZwJhi3zOTS4lMXmEHU5uG3U/lQUUFEK3
+	 EehwnTKhpEr6w1Rm1Ntd3osU/mfnnvoY+HW90tKOaGgB3onZN9SFOYqyYt//ZjDTSi
+	 +R8MHNKpiDwoFqGIKIqLDCbhL5qeWe/IiV2mnViUUqVBclwapmwsN1rU0itX08bsQB
+	 aV2FVw9K4qtn7ochBkhkBYQ77jAbQeToT/BVxEH1p63MigAPx3B82Xu6vG4kkpioQ/
+	 1A9CUw4/7Yp8Q==
+Received: from [127.0.1.1] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 56F056062B;
+	Tue,  8 Dec 2026 15:03:48 +0800 (AWST)
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>, Lee Jones <lee@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Joel Stanley <joel@jms.id.au>, 
+ Ryan Chen <ryan_chen@aspeedtech.com>, 
+ Billy Tsai <billy_tsai@aspeedtech.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Kees Cook <kees@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+ Matthew Wilcox <willy@infradead.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Andy Whitcroft <apw@canonical.com>, Joe Perches <joe@perches.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Dmitry Ilvokhin <d@ilvokhin.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, intel-gfx@lists.freedesktop.org, 
+ linux-leds@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-aspeed@lists.ozlabs.org, linux-hardening@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-doc@vger.kernel.org, Miguel Ojeda <ojeda@kernel.org>
+In-Reply-To: <cover.1793027261.git.d@ilvokhin.com>
+References: <cover.1793027261.git.d@ilvokhin.com>
+Subject: Re: (subset) [PATCH 00/10] treewide: switch to __nonnull_args()
+ macro
+Message-Id: <179671342830.3873934.8249177906384712025.b4-ty@b4>
+Date: Tue, 08 Dec 2026 17:33:48 +1030
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -79,58 +86,24 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CO-INDEX: PCm1gBnHNfuvCCyl9NPA/MpYO/yRknbRfO+0INbL5lM=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-The previous patch randomizes where the argv, envp and execfn strings
-sit within their page, under the same rules as the rest of the address
-space: random by default, fixed under ADDR_NO_RANDOMIZE unless the exec
-is set-id.
+On Wed, 28 Oct 2026 08:19:39 +0000, Dmitry Ilvokhin wrote:
+> Commit 22302af28d3f ("cleanup: Annotate guard constructors with
+> nonnull") added the __nonnull_args() macro to wrap the raw compiler
+> attribute, keeping the attribute's quirks in one place rather than
+> open-coded at every call site.
+> 
+> This series replaces the remaining open-coded __attribute__((nonnull))
+> users with __nonnull_args() to standardize nonnull attribute usage
+> across the tree.
+> 
+> [...]
 
-Add the in-page offset of argv[0] as a region of the aslr test, so every
-case checks it as well. Without the previous patch, its
-random_by_default and setid_ignores_addr_no_randomize cases fail.
+Thanks, I've applied this to the BMC tree.
 
-Signed-off-by: Brian Witte <brianwitte@mailfence.com>
----
- tools/testing/selftests/exec/aslr.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/tools/testing/selftests/exec/aslr.c b/tools/testing/selftests/exec/aslr.c
-index 8fa5929dc612..81d57179552f 100644
---- a/tools/testing/selftests/exec/aslr.c
-+++ b/tools/testing/selftests/exec/aslr.c
-@@ -45,7 +45,7 @@
- #define ELF_RANDOMIZE	false
- #endif
- 
--enum region { EXECUTABLE, LDSO, HEAP, ARGV_PAGE };
-+enum region { EXECUTABLE, LDSO, HEAP, ARGV_PAGE, ARGV_OFFSET };
- 
- struct sample {
- 	unsigned long entry;	/* AT_ENTRY */
-@@ -94,6 +94,12 @@ FIXTURE_VARIANT_ADD(aslr, argv_page) {
- 	.min_randomize_va_space = 1,
- };
- 
-+/* The stack moves by whole pages; the strings move within their page. */
-+FIXTURE_VARIANT_ADD(aslr, argv_offset) {
-+	.region = ARGV_OFFSET,
-+	.min_randomize_va_space = 1,
-+};
-+
- static int read_randomize_va_space(void)
- {
- 	FILE *f = fopen("/proc/sys/kernel/randomize_va_space", "r");
-@@ -159,6 +165,8 @@ static unsigned long placement(const struct sample *s, enum region region)
- 		return s->heap;
- 	case ARGV_PAGE:
- 		return s->argv0 / sysconf(_SC_PAGESIZE);
-+	case ARGV_OFFSET:
-+		return s->argv0 % sysconf(_SC_PAGESIZE);
- 	}
- 	return 0;
- }
 -- 
-2.47.3
+Andrew Jeffery <andrew@codeconstruct.com.au>
 
