@@ -1,115 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796688998;
-	b=QaaE+FUMDVXr+4eohqzUv4nMBtmu4MaM79zCoD2s7j1KYMKRkCpVkVlxKg8VCWwKnktO
-	 Xq+ZOzsLQG6CREB/ER50SpyalfxvIkmzCEevOT36TvllDOXxd9PnYPkoDwgfZmzWB5tlL
-	 StoU95d0axWyVUn9xAiw9EQ1DuCrApfA/BT9DfMgWGSOuXSAAP1j3MMHwQ2lELzYRBpYr
-	 zj888nhiYy+cRBhe31iDxU+jn32WmvPZ0CuqUD/171jNn5+DYwEcm7ctEgWlz+cjPkD15
-	 TNxg3fcxLDYWdJ2atpuxQL+e3gQuXo8/mv83eOSZ1YL/2VLm4lBWq1/peddk6dPR25g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796688998;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pK2AP6ZtIs0kvwY8uX1CEBKsN+akHbTpPlf0/z3HIxY=;
-	b=uo2lwvUYLRGHH+uWmlDlailDj4z75WjE/v5e1SYjKAx8tQtCvqz+gdhXRnnUCdY3QOkh
-	 Jt4U50SqgzE0D+cU0sCKC4kRu4bILfaz5k4nX0WyOvab2VMMaTTlcAbUUML1kNIukYpy6
-	 21scUTtZ70LV9KS5gz8ow2fLAq9pMFv87vwzkr4jZp2oYKyTzqc/bXwxDKDRIa9++Xq84
-	 BQC0frZNYXJssn2vMIn4XAQxuGvcFceZbzmxNTONyjON3uojudShzxdMWr4GIj+9YKThf
-	 nPieP/KqCKnBz4xC61CR3kCvqARRuicMemcQKIlF6THck26Sr/vq4GxcEC/ZJxAGnIw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bsbernd.com;
-	spf=pass smtp.mailfrom=bsbernd.com;
-	dkim=pass header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm2 header.b=QvOzOXDn;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bOSrS8Vy;
-	arc=none smtp.remote-ip=103.168.172.155
-Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796692961;
+	b=O+UVoT/lzbsSjT5QlzxvSgtET3DDoBjmrZrKQUGuYAlmZKtePRZkf+qiWV0iSPvBqX0Z
+	 JOATUY4UXCGIKhkdayQJco1x4GYF/xsDzoE7ILE0CR9jKgWBrPXP//oFoOHAILU6WR+97
+	 tRi25wslqi0Z4GmwkY93q2arwoscH7k6MwMyB9CLaxpqtvUUKFhOUY9WL3vyN0NcpQOCn
+	 /Aepgkso7MMPe5ZAePRzeg7HmOUGbTIo3DBMBvKd4o1Y614Nmh2zBWyjcd+wkHdUeJsGc
+	 uUO9vvQnmoTN5Q0zm8gKnJvU2Jeqbizo/IKHL2LN5fZ4w5jqtOO0VQm997OEseLIz8w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692961;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=juUn88TQ+Zgo4+axGwQijD0jn6NckxuZoh9tJHvbEFo=;
+	b=G1hj7Q0qFtqwLu3z1U72qxz5McLQ2NeKmjbVPPvJoYVXEEKRBuz0i88nGvG+lttbjZgi
+	 HxVurzwI1VOEPgaEKbhkx3Ym+t+iL2dre1SsugkNAZ3j0BmnzITgQStffuWtkDdZKrB21
+	 9yQAjxs01/qlWo6mZRkZlWwWBDsfAdQzBps4TgSzpm5oOaiB+CO4OHS+/3TqPMdLQ+5xV
+	 aHLiyxzBgCqdamZx7dkGgJkpDaH6wGP2aiapULAbSIMNOiS6LqCZjDzUVYp4FziIsYWJJ
+	 IFcerQtsxjfhEBqyyPPLmnrIE2poO4AYimVug2qRB2kt5lMa0t7A5xjZL7CuUDkeStw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qd0ZbV0g;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C6D0606A688;
+	Tue,  8 Dec 2026 01:22:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qd0ZbV0g
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796692961;
+	b=dJY34NaLsT4RXFzzA7Gls2+uBVgkZJHJkdBe7llMdppjCqNAXO2EqNRjSFZTJk2E4T1H
+	 vWbf6+FyTck+8OJzFac0OkPj2AbmwJ4KRW5hBluNfPFXuWacvFQod3JZR860cxNEOW4Af
+	 ya0IcyCmiA6I9MBybeURVt3oHNlvig69sT9xxOjirt/8BgIrrHMeeNYmpwoP/Qb2LS48I
+	 HcdSbpw1aUc1RmtX1FmyO3k4MzvrEvMNm8HEmrZm0AqEoYB9FaFva4jwIEtVAc24XnzzO
+	 8w6ht+txk7fU8FfaYlZmFmeTIDwTKBMqTelHE1o3zRDIoKWVV7PAS5+TrZUvADN36UQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796692961;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=juUn88TQ+Zgo4+axGwQijD0jn6NckxuZoh9tJHvbEFo=;
+	b=YsprIeMRjEo24gY2WwkDdyfeSOELysyZ8WWZUd/1L6e7p0tZb/6xJJCA5/1vmWQ88BF1
+	 ymYXWkZssJ/U/nwVnbdlyRKqDVP/NmVy6fNaS93xv3InLWEwjmjGHzYOQdSh11hD50nbp
+	 1ht/T6SJBkaR9jdQ67VhS+ecR9gs+OH28jzhzyI2MEZZpmIZfr2BtAGRIACOh9izn1kTP
+	 WJMpBilueFGtrprVKf7/eYJu6p1oPFh75b9/WbN9egT+jAucUtPsgIEduwb2vf1BC9/ax
+	 /cwpdvEpaff8hrPuqRvpYpb5Wg5DPIqtZlvJdBp8ZaFW+u151TRYJOcDzhJb/mb6wOA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C0B606A330
-	for <linux-fsdevel@vger.kernel.org>; Tue,  8 Dec 2026 00:16:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1C0B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bsbernd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bsbernd.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm2 header.b=QvOzOXDn;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bOSrS8Vy
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id DCBA41400116
-	for <linux-fsdevel@vger.kernel.org>; Mon,  7 Dec 2026 19:16:35 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Mon, 07 Dec 2026 19:16:35 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bsbernd.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796688995;
-	 x=1796775395; bh=pK2AP6ZtIs0kvwY8uX1CEBKsN+akHbTpPlf0/z3HIxY=; b=
-	QvOzOXDnUEwsGiUutM/8Kvia+Fjk0vsKsdilVo+gWw97hdIVWiERKbQLid21770Z
-	iKzQ0RGcr5/sfWkQr4rmKK2JkYObkoSbGKPFJXOB/J1H7M48EQG4macAz2xeTu59
-	a+Ub0bOS5kx5PZTp7xIH7TFPFh9aMcjE0hZtSSnCaAKFfyWjN1btR0qlx0dwYwMR
-	rOS60QFTYvEkV8FS5lXkMB4dWewWwl9VQ9f7xDJYCxGtRkSGaxnCzu1tmPEga6Us
-	kjD93DZWzDD84mIdmD0YYhSoSFAW5OveRkAx9FGmZiQ9EBfKSBQqCsrXNkqM0lr/
-	bQVAzxQ0lr3VN6wXxRPHbA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796688995; x=
-	1796775395; bh=pK2AP6ZtIs0kvwY8uX1CEBKsN+akHbTpPlf0/z3HIxY=; b=b
-	OSrS8Vyx3NUF2+kxQvcPVtu/M5kLHb7rrdjTafmJlafR9Ce4XzgkhJhvXWK4aF8d
-	6jpqGLapiZooLAelyKel9fiAzTs19RFOlw0DYdPyEesw380s3OYtjbT88LCK/FKy
-	otp6HFoWIkwi8ZAJ2pd3bG60dDtS4A8mx/d10oOM9nTPc4NeHHB0dRahCgRiW3fj
-	+3yrKRoOTa6fCIfpc2IATLKPkA6S73D9hoxXIl+JtmSJcnaDRkqYoYJ/nPxnpCgn
-	Bffg/oGMyZ8V7FLNgKxkp2780gSp7mRU7XXNzUWFkDCglMk+xmfzfzE9nEALYtwg
-	qmfpMeQ3V81GfzL1FcSyQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bsbernd.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796688995; d=bsbernd.com;
-	mf=PGJlcm5kQGJzYmVybmQuY29tPg==;
-	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm2:rsa-sha256:C3dCPvwmkdo0ZxAfzLr0DgmrZRPwLyU+Nrbg2j9SZqFSW70
-	MZSJbUzw97x44oSd4/QIrODacUJXV8f8+a5Lj1UkdtOcaPIJvZ6q3y1mSOUpZorK
-	kbV3ASwyuH6c+LVeOeS7nmnnjSqRu1faEKmij1SzPf5QBq+uz+fvlfHpQkmWce60
-	GeebzTfdmgy+htzovs8IDtcOi5Xz5TCItNYpNvbDcyDmZQ7nxe9wuqKLfdoop/jS
-	tJUr1GH7NSqdKgFSgr0cVUmeu2VilTwDHJl/mSeCCA814q+uXOVhoM+Vqlxxjj2K
-	5obaEK8BmGV+9NfzkDh54eo9u5bN5GvqzBKT3UQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:4c9qnDdQKzG1U79Bvg3YQDmNauOIul5GMmppNti2ZYk=:paJw5b9itcNF4jIj6tc3IxnaEzTieVKEL0v5Hwj06y4=;
-X-ME-Sender: <xms:Y0wXayNpzbknCYYOSRklSQxTcpELWldpIL7_hpjCbU0BwbW3UKOBqQ>
-    <xme:Y0wXa8ygYKzz7UfJ1-rl4-3fSmqKrgXuypGoCl6hbk-3QQGXEyKE_Y4esAgFtAH7j
-    ukTLuCPV9_OEuE3urd___JRaiapZKkg9APUKiSlbXRv1Ik64pHoUg>
-X-ME-Received: <xmr:Y0wXa0r4_CEk8YpfUVh6Zchov6oM9IVF1B6h-cmTBl-Oc5jEMKbw6uRwdOPKXg2ujtjbnB1gsHGiTH_IMNb60g37UnwxaupxoCXhq33yMLCFsiVTqQ>
-X-ME-Proxy-Cause: dmFkZTETcRw4UquC85p6w4pOZEa/qH3MO3zAQc3ofaU2scswoTqaptZH3Lt3xaj72qoujk
-    fgy4Sw0D/TQqpo9QS6uw4FR0vnSLZLuOA6NOhYlsQzobgBls+jiT1nGIwWAYl29B/UZLSq
-    dTLrICP/EKZOxt9TOLLLIocx6gzkY0TIv2oLKbovFDGe27c5ouGaK+SRkvoOxV2c/+xU3A
-    Jnciqj6WepkVfmnfb18nVtQQt+Osi0xzScCSPmSWdNToe33CPCV7L4RNXqwHXjAr+hK6YN
-    0tq0x9dlirSkuI6VrngIj1yMTltpcmvdriu0F+Vdei7MEp7MwwRO8ptHd79PbYsV/686hq
-    4HY5saxn9KGGHn/QHD17Xp/04iB7IR6WMKNxDmsLqdOOAQT+5rSdV2k6lFsKl4Kkw1y8U6
-    hhvmjrUtCyiqimVHvynNiNfZOfkCkwiSMRkZysNhSe/Dv7JlUEhaygIUQk7DuqSz1F7hEr
-    Lt25XmlvNR5l9afXJKGqwEtwwUE1h/lT7ciW988Ex9JOMAW30dTuOSM2Z37tpNNVTyCWka
-    aZNbn4QfGn7WYN74jvN/oEWC6kq3BVZtLxhQ15j1z3fJv2y4RvCwF221FwrKQwbNckDLPd
-    hiniJyUOs2fgDMMuYAl+aR3YGJxdd5bX3SWqaPZECrCfkqE6EKYRhtwJX7NQ
-X-ME-Proxy: <xmx:Y0wXa8NwrgInMQmYHX1kitKvzoBvZ85j_J04xTmi502V04O7iTkSrw>
-    <xmx:Y0wXa4fL4zHtd9Iitpp3vVeIh_kzjCK2d_ec729YYrqlvsSAXrSDFA>
-    <xmx:Y0wXayXES8RPJW73bdmOf8Y6HGM6DCQypkXwLKptZV9D25ktyQnD9A>
-    <xmx:Y0wXa5DPMFgsm8YE8rE1qK09kVJwgTs-pY2zrZmBLtWCT5KRzr35SQ>
-    <xmx:Y0wXa9sbwzisL0Pe_ji37ps3hSeA7SV5KI9a29VbbrWXPDUyPqnEtvrf>
-Feedback-ID: i5c2e48a5:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 19:16:33 -0500 (EST)
-Message-ID: <47aea60f-0427-4afd-9e79-fe3bf0be26fa@bsbernd.com>
-Date: Tue, 8 Dec 2026 01:16:30 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id EA2991F00A04;
+	Tue,  8 Dec 2026 01:22:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796692961;
+	bh=juUn88TQ+Zgo4+axGwQijD0jn6NckxuZoh9tJHvbEFo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Qd0ZbV0g3O/YvqLITVXtKTP5xJzC3yZKCL3/snubpIZhzbRpX8ippeU7sPDcr6kU9
+	 3XBJyO5AgTksqVIpSyGBC1yj23TDsqhvl9VToRTZq94J2MeBgfEVWHdiobjAh61uGf
+	 6F6xdze0Q62md/4EwIcZclX8JEzCaY3W1/CpwtD0pnCX1240+Z1szWFXgwz24JSkNJ
+	 sP37MUoUwYQpEK9G/mNMFA9EWLg7u0XNtg7h9FtzhB2imkcngeQZZ+OyIGiFAZL3yj
+	 8wxaLtBtjdYGuUBYAbHCq7bxvE+wPBBh5JtORlQ0ftlirdnA+6YfW6sDZDIZq96uSf
+	 qG2KTDAW4dalA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7522451014;
+	Tue,  8 Dec 2026 01:22:39 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Date: Tue, 08 Dec 2026 02:22:36 +0100
+Subject: [PATCH v6 02/16] iomap: add a helper to mark a range of a folio
+ dirty
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -119,252 +83,122 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] fuse: io-uring: end the request of a pending send on
- abort
-To: joberdorf@ddn.com, Joanne Koong <joannelkoong@gmail.com>,
- Miklos Szeredi <miklos@szeredi.hu>, Pavel Begunkov <asml.silence@gmail.com>,
- Luis Henriques <luis@igalia.com>
-Cc: Miklos Szeredi <mszeredi@redhat.com>, Bernd Schubert <bschubert@ddn.com>,
- fuse-devel@lists.linux.dev, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261201-fuse-uring-abort-pending-send-v1-1-3386615f48c3@ddn.com>
-From: Bernd Schubert <bernd@bsbernd.com>
-Content-Language: fr, en-US, de-DE, ru-RU
-In-Reply-To: <20261201-fuse-uring-abort-pending-send-v1-1-3386615f48c3@ddn.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-b4-ntfs-delalloc-fixes-v6-2-90dd30989711@proton.me>
+References: <20261208-b4-ntfs-delalloc-fixes-v6-0-90dd30989711@proton.me>
+In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v6-0-90dd30989711@proton.me>
+To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Baolin Liu <liubaolin12138@163.com>
+Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
+ "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
+ linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
+ stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>, 
+ Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3737;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=rjS7c0GtBrQEnHLh1lNzXSTzF1cAG5DdqMoYs8D0Afs=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzx6Nstxh8kyxbci23bNPnTM8ujHUeift937BS6/Tohr
+ 2CG2yLRjlIWBjEuBlkxRZaO/zdCfEK+fVoWp9UHM4eVCWQIAxenAExkywlGhg9V+UKG72S/fv/L
+ GNV/V8ZLKDbA/C7LHvmnc30CvW6mGDH8033McSt5+v4ERunJYXyidgEKd1d1NFVt4HrR8WP6NV9
+ FLgA=
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
 Content-Transfer-Encoding: 7bit
 
+From: Ernest Borowski <ernest.borowski.git@proton.me>
 
+A filesystem that allocates in units larger than a block may need
+writeback to write blocks that a buffered write did not copy into.  ntfs
+reserves whole clusters for delayed allocation, and after a short copy
+into a cluster that was a hole, writeback must also write the rest of
+that cluster, or the cluster shows its old contents on the disk there.
+folio_mark_dirty() marks every block of the folio dirty, so the delalloc
+release that follows no longer finds the clean blocks of the clusters
+the write did not reach and keeps them reserved: with 1 KiB and 2 KiB
+clusters, writeback then allocates a cluster that holds no data.
 
-On 12/1/26 17:12, Justin Oberdorf via B4 Relay wrote:
-> From: Justin Oberdorf <joberdorf@ddn.com>
-> 
-> When a request is queued through io-uring and a ring entry is available,
-> fuse_uring_queue_fuse_req() (and fuse_uring_queue_bq_req()) assigns the
-> request to the entry and dispatches the send as task work in the server's
-> task (fuse_uring_dispatch_ent -> io_uring_cmd_complete_in_task). Until that
-> task work runs, the entry sits on ent_w_req_queue and the request is on no
-> list at all (fuse_uring_add_req_to_ring_ent() detaches it; it is hashed
-> into fpq->processing only by fuse_uring_send()).
-> 
-> A stopped server never runs that task work: SIGSTOP, a frozen cgroup, a
-> debugger. That is exactly the server the request timeout is there for, and
-> fuse_uring_request_expired() does see the entry (ent_list_request_expired()
-> on ent_w_req_queue) and aborts the connection. But the abort ends nothing
+Add iomap_dirty_folio_range(), which marks the folio and only the blocks
+covering a byte range dirty.  It and iomap_dirty_folio() share one
+internal helper; iomap_dirty_folio() keeps passing the mapping it is
+given, as ->dirty_folio may be called without the folio lock.
 
-[...]
+"ntfs: zero the rest of a new cluster after a short buffered write"
+later in this series needs this, so it goes to stable with it.
 
-Do you mind if we use a version that integrates into the existing timeout
-infrastructure? I have the following in my branch
+Cc: stable@vger.kernel.org
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+---
+ fs/iomap/buffered-io.c | 32 ++++++++++++++++++++++++++------
+ include/linux/iomap.h  |  1 +
+ 2 files changed, 27 insertions(+), 6 deletions(-)
 
-
-commit dd29a8cb3b5e163f3378ba803de474a637d3bafb
-Author: Justin Oberdorf <joberdorf@ddn.com>
-Date:   Sun Dec 6 16:40:50 2026 +0100
-
-    fuse: io-uring: end the request of a pending send on abort
-    
-    fuse_uring_queue_fuse_req() and fuse_uring_queue_bq_req() assigned a
-    request to a ring entry and dispatched the send as task work in the
-    server's task. Until that task work ran, the request was on no list.
-    
-    A stopped server (SIGSTOP, a frozen cgroup) never ran that task work.
-    The request timeout aborted the connection, but the abort did not end
-    the request. The caller stayed in request_wait_answer() until the
-    server was continued or killed. With FUSE_HAS_SYNCFS the caller is
-    sync(2), so one stopped server blocked every sync on the host.
-    
-    Reproducer, with libfuse 3.18's example/passthrough_ll:
-    
-      echo 10 > /proc/sys/fs/fuse/default_request_timeout
-      passthrough_ll -f -o io_uring -o source=/some/dir /mnt/x &
-      cat /mnt/x/file          # the ring serves
-      kill -STOP $!
-      stat /mnt/x/file         # from another shell
-    
-    With this patch the stat returns ECONNABORTED after the timeout, while
-    the server is still stopped.
-    
-    Entries whose send waits in task work get the state
-    FRRS_FUSE_REQ_PENDING_SEND. The abort ends their requests and marks
-    the entries FRRS_TEARDOWN. fuse_uring_send_in_task() then releases
-    the entry without ending the request a second time.
-    
-    [Bernd:
-     - put FRRS_FUSE_REQ_PENDING_SEND entries on their own list,
-       ent_pending_send, instead of ent_w_req_queue
-     - end their requests in fuse_uring_abort_end_queue_requests() and
-       mark the entries FRRS_TEARDOWN, instead of a separate function
-       that only cleared the request of the entry
-     - fuse_uring_send_in_task() keeps its if/else and decides from the
-       entry state, not from the stopped queue; the cmd of an aborted
-       entry completes with -ECANCELED
-    ]
-    
-    Fixes: c2c9af9a0b13 ("fuse: Allow to queue fg requests through io-uring")
-    Cc: stable@vger.kernel.org
-    Signed-off-by: Justin Oberdorf <joberdorf@ddn.com>
-
-diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
-index c8d4652614d5..379689ccdc7d 100644
---- a/fs/fuse/dev_uring.c
-+++ b/fs/fuse/dev_uring.c
-@@ -199,6 +199,7 @@ static void fuse_uring_req_end(struct fuse_ring_ent *ent, struct fuse_req *req,
- /* Abort all list queued request on the given ring queue */
- static void fuse_uring_abort_end_queue_requests(struct fuse_ring_queue *queue)
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index 2b9bcff7ce4..d505668360d 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -847,15 +847,35 @@ void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
+ }
+ EXPORT_SYMBOL_GPL(iomap_invalidate_folio);
+ 
+-bool iomap_dirty_folio(struct address_space *mapping, struct folio *folio)
++static bool __iomap_dirty_folio_range(struct address_space *mapping,
++		struct folio *folio, size_t off, size_t len)
  {
-+	struct fuse_ring_ent *ent;
- 	struct fuse_req *req;
- 	LIST_HEAD(req_list);
- 
-@@ -206,6 +207,18 @@ static void fuse_uring_abort_end_queue_requests(struct fuse_ring_queue *queue)
- 	list_for_each_entry(req, &queue->fuse_req_queue, list)
- 		clear_bit(FR_PENDING, &req->flags);
- 	list_splice_init(&queue->fuse_req_queue, &req_list);
+-	struct inode *inode = mapping->host;
+-	size_t len = folio_size(folio);
+-
+-	ifs_alloc(inode, folio, 0);
+-	iomap_set_range_dirty(folio, 0, len);
++	ifs_alloc(mapping->host, folio, 0);
++	iomap_set_range_dirty(folio, off, len);
+ 	return filemap_dirty_folio(mapping, folio);
+ }
 +
-+	/*
-+	 * The send task work of these entries does not run while the server
-+	 * is stopped (SIGSTOP, a frozen cgroup), and their requests are on no
-+	 * other list. The entries stay for that task work, which releases
-+	 * them (fuse_uring_send_in_task).
-+	 */
-+	list_for_each_entry(ent, &queue->ent_pending_send, list) {
-+		list_add_tail(&ent->fuse_req->list, &req_list);
-+		ent->fuse_req = NULL;
-+		ent->state = FRRS_TEARDOWN;
-+	}
- 	spin_unlock(&queue->lock);
- 
- 	/* must not hold queue lock to avoid order issues with fi->lock */
-@@ -243,7 +256,10 @@ static bool ent_list_request_expired(struct fuse_chan *fch, struct list_head *li
- 	if (!ent)
- 		return false;
- 
-+	/* NULL once an abort ended the request of a pending send */
- 	req = ent->fuse_req;
-+	if (!req)
-+		return false;
- 
- 	return time_is_before_jiffies(req->create_time +
- 				      fch->timeout.req_timeout);
-@@ -267,6 +283,7 @@ bool fuse_uring_request_expired(struct fuse_chan *fch)
- 		if (fuse_request_expired(fch, &queue->fuse_req_queue) ||
- 		    fuse_request_expired(fch, &queue->fuse_req_bg_queue) ||
- 		    ent_list_request_expired(fch, &queue->ent_w_req_queue) ||
-+		    ent_list_request_expired(fch, &queue->ent_pending_send) ||
- 		    ent_list_request_expired(fch, &queue->ent_in_userspace)) {
- 			spin_unlock(&queue->lock);
- 			return true;
-@@ -295,6 +312,7 @@ void fuse_uring_destruct(struct fuse_chan *fch)
- 		WARN_ON(!list_empty(&queue->ent_avail_queue));
- 		WARN_ON(!list_empty(&queue->ent_w_req_queue));
- 		WARN_ON(!list_empty(&queue->ent_commit_queue));
-+		WARN_ON(!list_empty(&queue->ent_pending_send));
- 		WARN_ON(!list_empty(&queue->ent_in_userspace));
- 
- 		list_for_each_entry_safe(ent, next, &queue->ent_released,
-@@ -388,6 +406,7 @@ static struct fuse_ring_queue *fuse_uring_create_queue(struct fuse_ring *ring,
- 	INIT_LIST_HEAD(&queue->ent_avail_queue);
- 	INIT_LIST_HEAD(&queue->ent_commit_queue);
- 	INIT_LIST_HEAD(&queue->ent_w_req_queue);
-+	INIT_LIST_HEAD(&queue->ent_pending_send);
- 	INIT_LIST_HEAD(&queue->ent_in_userspace);
- 	INIT_LIST_HEAD(&queue->fuse_req_queue);
- 	INIT_LIST_HEAD(&queue->fuse_req_bg_queue);
-@@ -541,6 +560,10 @@ static void fuse_uring_log_ent_state(struct fuse_ring *ring)
- 			pr_info(" ent-commit-queue ring=%p qid=%d ent=%p state=%d\n",
- 				ring, qid, ent, ent->state);
- 		}
-+		list_for_each_entry(ent, &queue->ent_pending_send, list) {
-+			pr_info(" ent-pending-send ring=%p qid=%d ent=%p state=%d\n",
-+				ring, qid, ent, ent->state);
-+		}
- 		spin_unlock(&queue->lock);
- 	}
- 	ring->stop_debug_log = 1;
-@@ -1793,9 +1816,22 @@ static void fuse_uring_send_in_task(struct io_tw_req tw_req, io_tw_token_t tw)
- 	struct io_uring_cmd *cmd = io_uring_cmd_from_tw(tw_req);
- 	struct fuse_ring_ent *ent = uring_cmd_to_ring_ent(cmd);
- 	struct fuse_ring_queue *queue = ent->queue;
-+	bool aborted;
- 	int err;
- 
--	if (!tw.cancel) {
-+	/*
-+	 * Claim the entry: once claimed, an abort leaves it and its request
-+	 * to this path; before, the abort ends the request.
-+	 */
-+	spin_lock(&queue->lock);
-+	aborted = ent->state == FRRS_TEARDOWN;
-+	if (!aborted) {
-+		ent->state = FRRS_FUSE_REQ;
-+		list_move_tail(&ent->list, &queue->ent_w_req_queue);
-+	}
-+	spin_unlock(&queue->lock);
++/**
++ * iomap_dirty_folio_range - mark a range of a folio dirty
++ * @folio: the locked, uptodate folio
++ * @off: byte offset of the range in @folio
++ * @len: length of the range in bytes
++ *
++ * Mark the blocks that cover [@off, @off + @len) and @folio dirty, but none
++ * of the other blocks of @folio, so that writeback writes only those blocks.
++ *
++ * Return: true if @folio was clean before, as filemap_dirty_folio() does.
++ */
++bool iomap_dirty_folio_range(struct folio *folio, size_t off, size_t len)
++{
++	return __iomap_dirty_folio_range(folio->mapping, folio, off, len);
++}
++EXPORT_SYMBOL_GPL(iomap_dirty_folio_range);
 +
-+	if (!tw.cancel && !aborted) {
- 		err = fuse_uring_prepare_send(ent, ent->fuse_req, issue_flags);
- 		if (err) {
- 			if (!fuse_uring_get_next_fuse_req(ent, queue,
-@@ -1814,7 +1850,8 @@ static void fuse_uring_send_in_task(struct io_tw_req tw_req, io_tw_token_t tw)
++bool iomap_dirty_folio(struct address_space *mapping, struct folio *folio)
++{
++	return __iomap_dirty_folio_range(mapping, folio, 0, folio_size(folio));
++}
+ EXPORT_SYMBOL_GPL(iomap_dirty_folio);
  
- 		io_uring_cmd_done(cmd, err, issue_flags);
- 
--		fuse_uring_req_end(ent, ent->fuse_req, err, issue_flags);
-+		if (!aborted)
-+			fuse_uring_req_end(ent, ent->fuse_req, err, issue_flags);
- 		kfree(ent);
- 		if (atomic_dec_and_test(&queue->ring->queue_refs))
- 			wake_up_all(&queue->ring->stop_waitq);
-@@ -1879,6 +1916,9 @@ void fuse_uring_queue_fuse_req(struct fuse_iqueue *fiq, struct fuse_req *req)
- 	}
- 
- 	fuse_uring_add_req_to_ring_ent(ent, req);
-+	/* sent by the server's task work; an abort before that ends the req */
-+	ent->state = FRRS_FUSE_REQ_PENDING_SEND;
-+	list_move_tail(&ent->list, &queue->ent_pending_send);
- 	spin_unlock(&queue->lock);
- 	fuse_uring_dispatch_ent(ent);
- 	return;
-@@ -1930,6 +1970,9 @@ bool fuse_uring_queue_bq_req(struct fuse_req *req)
- 				       list);
- 	if (ent && req && !fuse_uring_prep_buffer(ent, req)) {
- 		fuse_uring_add_req_to_ring_ent(ent, req);
-+		/* sent by the server's task work; an abort before that ends the req */
-+		ent->state = FRRS_FUSE_REQ_PENDING_SEND;
-+		list_move_tail(&ent->list, &queue->ent_pending_send);
- 		spin_unlock(&queue->lock);
- 		fuse_uring_dispatch_ent(ent);
- 	} else {
-diff --git a/fs/fuse/dev_uring_i.h b/fs/fuse/dev_uring_i.h
-index 263d0f8b9714..8ea0cb7e30c5 100644
---- a/fs/fuse/dev_uring_i.h
-+++ b/fs/fuse/dev_uring_i.h
-@@ -28,6 +28,12 @@ enum fuse_ring_req_state {
- 	/* The ring entry got assigned a fuse req */
- 	FRRS_FUSE_REQ,
- 
-+	/*
-+	 * The ring entry got assigned a fuse req and the send is pending as
-+	 * task work in the server's task (fuse_uring_dispatch_ent)
-+	 */
-+	FRRS_FUSE_REQ_PENDING_SEND,
-+
- 	/* The ring entry is in or on the way to user space */
- 	FRRS_USERSPACE,
- 
-@@ -123,6 +129,9 @@ struct fuse_ring_queue {
- 	struct list_head ent_w_req_queue;
- 	struct list_head ent_commit_queue;
- 
-+	/* entries in state FRRS_FUSE_REQ_PENDING_SEND */
-+	struct list_head ent_pending_send;
-+
- 	/* entries in userspace */
- 	struct list_head ent_in_userspace;
- 
+ static void
+diff --git a/include/linux/iomap.h b/include/linux/iomap.h
+index 78a1b7603a4..f80da4d8ff9 100644
+--- a/include/linux/iomap.h
++++ b/include/linux/iomap.h
+@@ -445,6 +445,7 @@ struct folio *iomap_get_folio(struct iomap_iter *iter, loff_t pos, size_t len);
+ bool iomap_release_folio(struct folio *folio, gfp_t gfp_flags);
+ void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len);
+ bool iomap_dirty_folio(struct address_space *mapping, struct folio *folio);
++bool iomap_dirty_folio_range(struct folio *folio, size_t off, size_t len);
+ void iomap_folio_mark_uptodate(struct folio *folio);
+ int iomap_file_unshare(struct inode *inode, loff_t pos, loff_t len,
+ 		iomap_iter_next_fn next,
+
+-- 
+2.56.1
 
 
-Thanks,
-Bernd
