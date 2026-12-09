@@ -1,126 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=68.232.141.245
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796801362;
-	b=j3DXqzfoQjcIg1R6NJmcGe3vLbLNdW3oZPaBYOlnjVTSBET+0FxfR4i6WXOtpWmBrCfs
-	 tz9URllBUn2VCi1TZfnEpN/tw8hQCQlJLVsl21lZR/ixeX9H0xYSAj/8y+0JqY9SduwIj
-	 XM0JzksMfVITz5Q1n2vJlYID778vEODkuyERQ20xsuz2PKCfV1xk18KPNXzoxMA2D6Rh/
-	 d8xZVP7yhmdrBAMSH3ZUJOVujhJOJgWejhZfZk2Bac+DvWhN6/5u3NCl3GWnsLNCbqI/X
-	 dUkX+gKDtvFfWauNQGh/BSpIKodUkthwervEWlFhQePbe0bKNrNkt7g99idsHwtc+XA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801362;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:WDCIPOUTBOUND:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kx4O6uWFKSMSIlEF/UdM904liV5cyZQAZwRhmkK+yyE=;
-	b=aU4g/rDnzV4KCcol6NgpfaOZRnM8/MrHIggOTiCSZmY5nCtKOoddgoTK+JRvf3AQ09JY
-	 12zPqhrUAtdsWzJPxiBgNJAqjxDpJt/UZDQ+e/9SElQ7HjfX6g9UY/k8WnrNaZ3QKQZAB
-	 ifhXWenMr4CaH40jWtoWCXlzIqGyTE/6dCrunzdNNxs5mg8s5Ic+iKmG4UsRIT90/ZofI
-	 /XVb9E0kElX4nRgEPGOZ1uARpOWML9geXKzk7IT+TBatT48qRCN6I0G1R1N5SY4KruSHm
-	 YNsqKym+xdujvwp6N4vftNb9SkoeZtWO+08rOkQcEpyJLH0KDmECtmR5SDOQNRzecNA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wdc.com;
-	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=I56vn6lD;
-	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=Q1Ylsl9J;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=68.232.141.245
-Received: from esa1.hgst.iphmx.com (esa1.hgst.iphmx.com [68.232.141.245])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796805898;
+	b=YULcNvJfJpng2JWIYrYuxxrjCfAgQskpNM3rgSwWrFbA89tZb6sv2GRNJrn2B0e9sgw6
+	 wDg3PtJSxomSwDotQR4/eZSUKxmXWu1MsVXiLfhcphhyPwFJH/rtLbJauTNWTHR/j2t0L
+	 TMUOiTPYVnpesMthnK0hc1V5KThN1lph+QOj+P++qv8GGY9LMSJL5LAF0lUKZ6of2rgMo
+	 0MDhfM/6XBQo42GRZRWKLKjhFs7YN6FoxB5j4oFplqp352twZ9I0eP1cNAw+0JFL9rsH1
+	 +jPplXQ4hN/Xt+DFhjbwQCuL6oB5qQ2BQwJtdSJtSuw4Z3iQ7CzDxFES3y8UuZ7Mv+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805898;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=TOXy9YzVBsFAMeQu8I1zEPYhDWYlV2VepdynnYnYX94=;
+	b=vWNs1fHD3vkVyPP4SBz/96NHXj2fGVUncoBSTP2Ha/cqkloOqQmvDAY18IdcEzb/fCGB
+	 D1xsHciqLSB3k6cxvKxiUhZAVkLI47ge8xD7CXvF8zxKk3fGxL60tRZvkoEZUCEIrr00a
+	 2n2J7WjwzZaNaW3aruw0jpBA849HywRv51K5Ww6ltiubzbk30wY2NAky5peDyS96WAW8t
+	 0OP9ceAVNiEYdnnzVNuYwo8Kd4osnKmYviTtAqbuyxJFTtFPTSh/W6a2ohiqloMO69kJV
+	 J6kwrWWpzOOAt106yzEOSFUWj9nWu1Q4nybyz2a7hUCn+iF/F3FtpTROT4kz9FNXSyA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=scrivano.org;
+	spf=pass smtp.mailfrom=scrivano.org;
+	dkim=pass header.d=scrivano.org header.i=@scrivano.org header.a=rsa-sha256 header.s=fm1 header.b=LZa7pNKX;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dK0eItH2;
+	arc=none smtp.remote-ip=202.12.124.152
+Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF85606A32D;
-	Wed,  9 Dec 2026 07:29:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AF85606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43988606A33A
+	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 08:44:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43988606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=scrivano.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scrivano.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=I56vn6lD;
-	dkim=pass (1024-bit key, unprotected) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=Q1Ylsl9J
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1796801370; x=1828337370;
-  h=content-transfer-encoding:date:message-id:subject:cc:
-   from:to:references:in-reply-to:mime-version;
-  bh=QD2gOvfeEN3d3rTziwtV7urQpvKkIMQBUZId57XIzBg=;
-  b=I56vn6lD2pQZhIOR2UafRvdH8+0MGLiRXv3J2zIYDUfv3xakdcAZ7K1F
-   5KdCobtk/3sCDC6hixtFm1g4UbZon0AhQWZUMWKwTeQnQb5hUm5DgGzW+
-   XSTENxFKnUgoNAX5t91ue1LECAbgCZisGHCSH6lXzb1abmHAe582roWwn
-   axOIDOw9vyPR3t6AhuHTnCXsse5iLPyda9eqweAHzwejtk1EXs97uXod3
-   HQpXHXFXyQVQ/w4oJXpkJfC/Bc5GM12oKNypZPknwD5BFaNw2cSsjHMOh
-   Uz5ZLtVMCb3IKB0kAMSAAOWgOwiCcqV2pYM5wcAL0cEbkyCKMjLhalP5i
-   Q==;
-X-CSE-ConnectionGUID: jwj/+q4MQ2WDm0GQzJx+0w==
-X-CSE-MsgGUID: PE+7jeK3RGipH9DvI1eSiw==
-X-IronPort-AV: E=Sophos;i="6.29,87,1794844800"; 
-   d="scan'208";a="162827814"
-Received: from mail-westus2azon11012029.outbound.protection.outlook.com (HELO MW6PR02CU001.outbound.protection.outlook.com) ([52.101.48.29])
-  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 09 Dec 2026 15:29:23 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xkc/TiMJcnDmdUf/1N8BveCALlILQz9VSwAOMEAx/4DIloT/MKAVkbyYuDsacqKes2SXV9/TUh3fezBBYf1bU0Fmkmoab+GRIZpBl+BX0V1X0XH4yPnshYhCnCHRa0OTEj5fThcFSzk9X98VLtjvgi9d8HVh/VKOhlU2iOR3SLm638LO7tZRlv/5vORxUfqdd38WjRCX5qcpMT99nTxflyug2k1IDOyThVyPNZtTpinf0LtZ7fK1axaJBncd8hZYCznJWocP4CELpMNf5t1vLre+ymW6cTfTydCyP5DX2t8zvNOADh+thxAsqQNtwjdpMPHVC2mgSMw5Az3DYqjv4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kx4O6uWFKSMSIlEF/UdM904liV5cyZQAZwRhmkK+yyE=;
- b=CocK1kEbqLIy4n+xI2n/c8/dK+nJ+M0dOkqd8iKtvUkOI9hoqF/S9tag/xi638F8lnrvDw2Aajmr693bGi07v2C1Qd7VlT6/XoX2Dk4H+ZQ4lH7cFgxCpVvNqGwnJJbGF3DQkzCrbnly1Ql5dUDdrEVZMOuhdlz6pkhw2yqKEusvs7K1JCjTtS2TPBNQlFscjPPXHwmCanOQskfU/g7dCLhTxBtx0EL+nC6ffbYXNIntjleHs3uuqlSw80ztpTE6euW3H+SIQTA1T+n5x7ctdANXo6MYw2S5rq6uzaKkaFQfN6ccF57fLfrsFnjMFMAeb/IhChQyQXsLw8Z8f2JHLA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
- header.d=wdc.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kx4O6uWFKSMSIlEF/UdM904liV5cyZQAZwRhmkK+yyE=;
- b=Q1Ylsl9JEPS2jYpgK11TmwJ8MkhQ2sWfqe2KiJ8vdvpfZIP8z+6aruQzE6DuqgbU8azaZjk+KvMweYv1fwyxKmAn50clZDEigtY+86a1F9ZaMZ60FZCv+g5YC4SU3bsbhRqvznmxPY6QFq3l/V2aLtzW7aaSd1QXfqGgJB1tcRg=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=wdc.com;
-Received: from LV3PR04MB9258.namprd04.prod.outlook.com (2603:10b6:408:26a::17)
- by SJ2PR04MB8459.namprd04.prod.outlook.com (2603:10b6:a03:4fa::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 07:29:12 +0000
-Received: from LV3PR04MB9258.namprd04.prod.outlook.com
- ([fe80::1d27:4d42:3be8:77f2]) by LV3PR04MB9258.namprd04.prod.outlook.com
- ([fe80::1d27:4d42:3be8:77f2%5]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 07:29:11 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 16:28:58 +0900
-Message-Id: <DNG0WZRXUVY8.1UOSXEN8JZ059@wdc.com>
-Subject: Re: [PATCH 0/6] xfs: BPF data placement policy for zoned file
- systems
-Cc: "Naohiro Aota" <naohiro.aota@wdc.com>, <viro@zeniv.linux.org.uk>,
- <brauner@kernel.org>, <cem@kernel.org>, <djwong@kernel.org>,
- <dgc@kernel.org>, <jack@suse.cz>, <linux-xfs@vger.kernel.org>,
- <linux-fsdevel@vger.kernel.org>, <bpf@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <dlemoal@kernel.org>, "Hans Holmberg"
- <hans.holmberg@wdc.com>, "Anuj Gupta" <anuj20.g@samsung.com>, "Kanchan
- Joshi" <joshi.k@samsung.com>
-From: "Naohiro Aota" <Naohiro.Aota@wdc.com>
-To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, "Christoph Hellwig"
- <hch@lst.de>
-X-Mailer: aerc 0.21.0
-References: <20261201043452.3866039-1-naohiro.aota@wdc.com>
- <DN94O5A0VHG4.20DQ0YGD1VAAA@gmail.com> <20261201091528.GA27736@lst.de>
- <DNCJC6S59TD6.1BZ9YS02I339A@gmail.com>
-In-Reply-To: <DNCJC6S59TD6.1BZ9YS02I339A@gmail.com>
-X-ClientProxiedBy: TYCP286CA0324.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:3b7::12) To LV3PR04MB9258.namprd04.prod.outlook.com
- (2603:10b6:408:26a::17)
+	dkim=pass (2048-bit key, unprotected) header.d=scrivano.org header.i=@scrivano.org header.a=rsa-sha256 header.s=fm1 header.b=LZa7pNKX;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dK0eItH2
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id A5CD67A005A
+	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 03:44:56 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Wed, 09 Dec 2026 03:44:56 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=scrivano.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796805895;
+	 x=1796892295; bh=TOXy9YzVBsFAMeQu8I1zEPYhDWYlV2VepdynnYnYX94=; b=
+	LZa7pNKXEq2oY2k3vfpQvygp19vmfOaFkVsrKPUjeXHehhYKYoIzwO5NrsVSs+lE
+	MDFDsJNdK5NwTbq37ADPtlnkSYRkdt5zq30rJCv0gmyi7Fw6lnjMdSvwHpi9sCW2
+	/Vu8pw5DLLBm7qmIOI/DqDs5iX/eYz1hJDsBD4cFyqfLueJqFj0IqxKaXPLQVwmV
+	lzl9BqkDXBvAgxc9V0ukPHFy4E7a/GNneiVrH4uvMjVsQNa1mgEkJ2Q9XKvaje2a
+	lu+JJ8JoMx41gAPKSkeGAwUoPyzUxRmtdU37xN6WHyA/ggRU/bgk7C2tcJ8nogq0
+	w/1DLWL7iszJliaq+PSJbA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796805895; x=
+	1796892295; bh=TOXy9YzVBsFAMeQu8I1zEPYhDWYlV2VepdynnYnYX94=; b=d
+	K0eItH2r18QEwXzykv1qj0xfGYcueqS86CWzWThQbDZAESq+QjUcMEc5RL0ykL2u
+	D2ConLtQ5XChK/B5LXb0DvMkosozj95jC2FNm3dxJVHnqXLWC6CPq/FSdNLX0OC0
+	uneMVNdTU595GEBqigV4yGaFLDjJqlzjJJR1LRhkXzeGEc21V7hd/NM21FIds20E
+	q92PGhkipnTIlKN5l257YXgY/xeJOBO3gv+RSUrHmSk5Irg7sDxNhYwivJGN66Yr
+	FP3ENPl59059C7bDd+DwSCnDE9PTYzaxyNUjyYzZMkodwJyqdMbVllEueumHNQPT
+	LNIq3avC7DZeczPkhoPFw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=scrivano.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796805895; d=scrivano.org;
+	mf=PGdpdXNlcHBlQHNjcml2YW5vLm9yZz4=;
+	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:vY5EK7wH9HGD5Fxm1V5fSh8l9xeJyPW4r79nDGyx9dKFX92
+	z63EmMl8zri2PBZpUs4BOHIP8AfvDFDtQJU61qGBWfji+Gv3i9RbQ70VYAJz5fAw
+	39OTAFxLterGFW0n7NKWsLsXuYuZHj5aR+fZ/qyPF25vhWv/xG6LX1zLqzmM5wzW
+	hYe02EFtBws4snXK7hJg6iar4af3ZX4izTqh6RJA4VUuGfXpBOIN8hDfZFU9thKL
+	bC+k7L3t75Cjrp8RDrnpV6/GC+EezVFBvMq0sy7IG2QoLiD57sYbtCi7SPNksN9r
+	JKXbr+hpgZXzoc+lxAA7pXrqXxFYrod0oYHJOjg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to,
+	user-agent;
+Message-Instance: m=1; h=sha256:MyWrKqTqEA8qSOQCpUtUqJe3UZWMxjm+817tIfZ3+Bg=:7rdLS92kFCMM9ZXUb3lIgY71PhEkg/avsXaQgXdImxM=;
+X-ME-Sender: <xms:BxUZa1StxDa41Xyq2Xsx4bI7U8e1eugARxPvcnmO5neTgughhfOi8A>
+    <xme:BxUZazv6c7QZAmGHD3gq3Rhj5YKMBf-sY1YdOmeIfY9W4fAy63basscevtgdPunMW
+    ClDZHNl2FKDjHSLO1kFd9Vg1AMTMlG5TLW2C5BaurRpmyMEo9jNyjM>
+X-ME-Received: <xmr:BxUZa_G8FmJ-Y4fYzqeCy3ELazsiwqI41ww8wBzK9IYYg_o6YfG8kG2qWll_8FEP7bDgovAf_zMhzLqBurUBbX0ODhV8>
+X-ME-Proxy-Cause: dmFkZTEz4hpnFGZcdBBT7pVEXK1e26jlFky916xRWbHZ5yWsI4dTufAYN57gdHthkZ2tp9
+    i7/+xyzuiN80JAqd1o9a8/yenNXLq7GfNIAQQRdqNdmWbWLJk+smANPTEPwpU9AgoP0va/
+    U2YRDqAS9QpCgvNGjT5Qd0MJN9TZw2Bvp10IzdbIPlRMsBUz+UBPjaTU+/jTIbkqUr2fm6
+    mGGFFklvwhzGVGR8s89DGxB52wprgQE+yMm7XNs83H1Z9pBUES1vwIl/EOOLdJ6QxPt6I4
+    IzI6g60tanXCKK2/ycpLO3CntQc0RqHhgMdkgA+lxmt6t69clqVYYcbrhi+7znSdrG7yhL
+    7iJx5eDYCC6wGbj8rPojAp387CIVi9zqTACdoq+6dGYMLgeUtxU6tUaE2p8Q2f6+eagq2S
+    etZZW2U9KgBJ5v4+nydv3NPmCFwnOcA9oC7FdQoNxnlmWRIkwNb1kJ5Zmp2Dc0pcm8000l
+    TT7iMV3r/GxX/psjFVTeoy4nsxGS2vLzS0IHQbLcPfxUCMyEBKvhaVxKdd8CQCFo21CkS6
+    7WGcaNmJmQE+2z61AkjBLsf4uC1A04qOt2kS98X+uNZqcoztwfUtev2ZQTxflmsWv8VZbj
+    yVpmRapHw96EFuBLWJpe/ue0bnTZX940hmW7Ekt1nWVkRmxobN9aMllAU00Q
+X-ME-Proxy: <xmx:BxUZa8yuPG-7rKBC-7VM2HN43d-4ArKa5kP5p4i2yDBi4Hbcid5scg>
+    <xmx:BxUZax2x-LZG3QCVUWwLjmtUqjdYzwSADPkHX2clSnx4IZXwCX0mWA>
+    <xmx:BxUZa0peizsu9n4-vL7g9z_eMU4sqvmQA0kQsrvtRs_wiBQ3zs8D-Q>
+    <xmx:BxUZa2Xa6xzJXYixKjDVv8KaEiBVn31KFftIADUnK-nxApisxYuXuw>
+    <xmx:BxUZa7zIGciiCXN-5qZScCaiBGeipylvtdT2cZMpeuhVyzvMnlq_T_p9>
+Feedback-ID: i8e6e4897:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 9 Dec 2026 03:44:54 -0500 (EST)
+From: Giuseppe Scrivano <giuseppe@scrivano.org>
+To: Alexander Mikhalitsyn <alex@amutable.com>
+Cc: Amir Goldstein <amir73il@gmail.com>,  Christian Brauner
+ <brauner@kernel.org>,  Miklos Szeredi <miklos@szeredi.hu>,
+  linux-unionfs@vger.kernel.org,  linux-fsdevel@vger.kernel.org,
+  =?utf-8?B?SsOpcsOpbXk=?=
+ Jean <Jeremy.Jean@oss.cyber.gouv.fr>,  stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] ovl: compare lower idmaps by their mappings
+In-Reply-To: <1ff67cb4b6cb49a4b3f988a8ae44bc8a25b62147.camel@amutable.com>
+References: <20261208100808.1221072-1-amir73il@gmail.com>
+	<20261208100808.1221072-2-amir73il@gmail.com>
+	<1ff67cb4b6cb49a4b3f988a8ae44bc8a25b62147.camel@amutable.com>
+Date: Wed, 09 Dec 2026 09:44:52 +0100
+Message-ID: <87h5gmx2pn.fsf@scrivano.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -130,169 +131,144 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV3PR04MB9258:EE_|SJ2PR04MB8459:EE_
-X-MS-Office365-Filtering-Correlation-Id: 96c41716-7c63-4b5c-1693-08df55c61e4a
-WDCIPOUTBOUND: EOP-TRUE
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|19092799006|376014|7416014|22082099003|18002099003|10067099003|261022105027099003|261022075727099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|4143699003|56012099006|5023799004|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	crAAvWM17zKzfHqzqZEUZAC1iwfgGCPI5SfAO8htX0OdiGm8V83Mwm7C2D50Ck5LhmkeWihcNK4HKthrm84m2JteTgdbnHx/zbZt/xZBJhDDJ+COlTALr7vNMsjDlIn2s8KktX51LhnlgaPR7VNeBZIeRZikkUm0MPGXNL3ARTwFXfUNvDLFkpMxrgzZ4akrbbfn2GaicGxJ4NY4ktpym64lHCKE10lXqWncH8gw7Fq2YifpvKGTgH3PEVopR3Q3G27lM9DoMrYvMy3o9YdO0ZWajQ9MvW6BkjHVZ72gEtTv40MY9xYOH7YV2xVfGgEme3yXphNpUs8cNxRreuTlhQyQb7L0ywe26uq1kdd4OeWegEOQu7zTTQPg0I0YEG03LynqLV4r1zGU3U/RnPNV0E2bCG3F5cAPb8uwkWr3qIw/iOWpNEOlA8vfcBzLpoLwNvllK/lCDdFA5aINYVdAMmCYcjXALYgbBW+CsC/b0zNdntgfCwRMHCfT5RwRifmhetQPWK4tWB1F0rcwoHpNdASGHdoomW3p5yOWTqHcXpzvhnme2/K9PiPp54F2aTEUm7iqYPFuer2Gvxw8wgBXv6i1EMeSaGltn2HU86I7ftoezkGdKl+ScLr3kWPY8Xcd8jJ4kPjxyHiR5SaIkRKJI1HdvR0UBCeYlMinF8T67kE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV3PR04MB9258.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(19092799006)(376014)(7416014)(22082099003)(18002099003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(4143699003)(56012099006)(5023799004)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?NTZ0L2tPVzNxd2h2SnFMWnJDa3crQmwyaU9VS1drYzdBT09UcEIwNFcwRzVZ?=
- =?utf-8?B?c0NSaVcvaEg3TmxDNUJKMUd6K0U4MDR0Vm8zYStha1NnVkVObFJLQWNiN2VQ?=
- =?utf-8?B?aFR4QkJKOXdkOWhBZXROS3drV3E2UVlBSHZGbmt2Mm4reHBHa25YUnZITktZ?=
- =?utf-8?B?ZW9DblZaa3dsK2ovd21YOTlaWkVNbjMxWlpSdURqUTR4S3NyKys5RjJGZE9w?=
- =?utf-8?B?TjhRWjEzRUpTZlNyUmQwN3JFWmNSbllHdkJxYXdGNllhRWcyRUgyMFpreUxo?=
- =?utf-8?B?aVRSWWhMWnNFNDdJWjhJQU1ZK1NkVXJXQTM3ZGg1M1Q5c2tWVXN0eXp3Skd6?=
- =?utf-8?B?N1Yzd1dNQUh0ZFVWeXBML3ppRzNwRlpzRzJUbEdyaFc4OENtc0xIRjZsd2Zu?=
- =?utf-8?B?SDdMSkY3SXhzZTh2cmxUeExENTFrTlVLb0dCcElBKzlwamo0dXlWMk5FSWwv?=
- =?utf-8?B?RG53NU1BRklQYnBZUnAyajg0L045am5kdStTMGl2eUdBeis2S1YyKzhBVU9i?=
- =?utf-8?B?c0R3YUU5NFRDVHZpQzA3Si95bjQwdHFPUjRDalFEcTkyUGNrM1d3eEtJV0JU?=
- =?utf-8?B?T0N3M1pZTlkwQWg5WUpqRkJkd0lzZ0tXczdsOG9QMXQ1TzJFVlJBaGVqNVNI?=
- =?utf-8?B?Rkt2c2I4VWtoMHJpYlJ0OTlpUUpCRTBtc0UwTHErQldKenl2clpXMFJscXVG?=
- =?utf-8?B?eFFGY1I4Qzdtcks1Rkw3TnJvQTJNcnA1bjRBQWlGUThrNFZNRGZLYStTOEJP?=
- =?utf-8?B?OERYWnlUazVvaFdZTnlxVXlkYXJlbjhPK1UyS2crWHNvMkEwaGNQZ3ZZdlRO?=
- =?utf-8?B?VGErTFlmdHVLeVRCUEtaa2x5aUt0K0hWQ3pNaERaaHY4WkxRaHljMWRWZVBE?=
- =?utf-8?B?QkFIS0c1aXhBZDNTZU91VTdLdHg4K3gyTWFkN0tQQkl2end5SVI3SUVTMmRs?=
- =?utf-8?B?QWtzMWRXZmMzYUJTU0lsWGpmcTVBNmtSREVlZ0x1TVRybGU2VFhWcXJNVlBP?=
- =?utf-8?B?aVFTUHBMVm1QSGFSd1drdnBJODgzYk9DSmlta0lSQmdKUzVLM2U0Qjc4dDhp?=
- =?utf-8?B?M2kyeXp4QUVRYm5FRmdVR0JDS2NzbFBQRjRBcU9laWY5NEU4TElXeVJycDBz?=
- =?utf-8?B?cGxXS2lGYTBQYjhoWm56OE9vNndaUjRGQ3RMLzRXUHhTQnowbERxTE9BZk1o?=
- =?utf-8?B?SG83OTdUSDgraU5pTXpwUUZ3VkRtOXFJNzZxS1pLVzRWYUxWNEFUUU9wZ1I3?=
- =?utf-8?B?M2lEZnBwbTQ3TWhjbGFyWUxYbDFOTmRWK1BENDIybzVUR2R4TGJDNzhPSHV6?=
- =?utf-8?B?TGMrWklQcnBrOGsyOFJtVjgrK3JEZXEyL054NE02QlUwQnFLb3FDNEpWTWtz?=
- =?utf-8?B?ZmdkSlNDNnB5UU04N2didTRFVnNNbnNVWHhEUTBSdG5oTjVJSUs0bEtXbGdr?=
- =?utf-8?B?L29ZMGt0OEhHKzlwNU8vellWT1JVd3NSTWVlM0VtbTA4OVNqTFQzNmxpLzRJ?=
- =?utf-8?B?R1JqdndvdjdTSFMvSUl2M2ZRRzZNdjB3WUZOdGxKM01lTTBFNVkxM2NsWUEx?=
- =?utf-8?B?M0w4V0dCNjI2dUI1T2pSbDFBWHFWQmRONGVHUmZxcGxJcHJTZHBYWW9HbE41?=
- =?utf-8?B?TW1zVjRCS05mQmpTVWloTDZicFZVZThoZVNjQm9qT1hrREh2U09keGRjRkhR?=
- =?utf-8?B?MDd5VXBpTys0TFM2dEJaNkZkc0swOWpFVTJRL2tieitzVE9ia08vU2tkb2JP?=
- =?utf-8?B?OExZaXdmMkZZSHVPZ2Y3UkNXaG9nODdDc2RhVi9iVGg4NDRuK2FkNmRnWVls?=
- =?utf-8?B?dUlHVDN4MkV4QUZJNW80eVdEbG1BcGdndUs3WTNHUzlvQ1hrSnlSZFhOWFg2?=
- =?utf-8?B?SjU5bnp4MnlPRmwzeit5dTkrUkJUNTBPajJHbWlDR3NzNEdtVGFvVytDVGNj?=
- =?utf-8?B?SjIwc3I5K01DRUtVbXRIWi9JUG51SVl2WGJHWG4wcllVZGxkSzI3TTNEQmJW?=
- =?utf-8?B?dy9IOFlkUms0KzJKcTRxRXhObXVnNkNFeXVRRDFWRlZqU1l1L0xmOCtya1Fs?=
- =?utf-8?B?ZEtKdzR2Q016RW5lMEhETVo1TFJGenl2S2pWL0NjNFdFcnM0cnNvcVlmVlR0?=
- =?utf-8?B?aTArcHhrU05EOHBMdzE2bElPZ0toeDg4NUIwNHlXM3kyUmlabS9CUmtQOVg4?=
- =?utf-8?B?d1hBbU16Zi9MY29rSk5Tanl3T1lrQmRxTWt3OFJNZkNqVHAyUmwrQmo0NDZy?=
- =?utf-8?B?dzJnc1BDSG0rdXQ0ZEdaMW1UVmhOTEEybTVibTVhd256bjI5dHIrT3QwWmVt?=
- =?utf-8?B?WHhqalo3WVJ2T0FPWXBXUlpVeUxSOXNSOXJPb2pGYWdGeG15TEpud0VPQnE1?=
- =?utf-8?Q?injlgFyyvW9SDOmWOf2bPf4KYXIEnE/WGId8uQOnlxR0B?=
-X-MS-Exchange-AntiSpam-MessageData-1: vHGctIiC8HXxAg==
-X-Exchange-RoutingPolicyChecked:
-	PXh+EKtwxQfEQc07irdmjKX+PExwoRFKYiz1P8bg5K6U43CDSC4luxzjJ8UoBBW7x0tEC4tadAbjwpoDdKnqavM1WlWekj2AVJmndRvRuFd9M7xIpqNY2bOoUUTBC3Ytyc77KRmNLedeWOFRCgXCW+cKt0fZVNdWFU9EOtXL1dKcJCt0IOMZlNVn/K9kpI6oTb1tjQnmaESi7Pbt8wFiqXIDY8/WE7d3gdScXl/Jydbl0zhpqlD0CE6+TfB47mC0XpnkarAAeQR0D+LHx3FBrNH7QrC9G6lKTTIibnCm+VyQMAnpfjImMhS/7z/c6AjPccj8HBozLKeDecAexYtjvA==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	qoqDRuDGAh/vbYgeIt7NRmFt1v874BO3EeuqH8vQHAJcIKCdxIjGl1ZuJiWhyFCukFpaMC5/4GtnDuj9zpV9Ojuvtrq3JmsWSjw2Oy1qdzGEy+brFV78+0ASap74T0zdt6IOpiHPY2yZ0SsXAGqUCmUZ0QXGBS4942oRzuJ0HpVQlO42uFZ4f22BPD3zhLszDh/Hf9lnv1euJHvUXJQE4v1SjuGZKJ9VobKqvU0IUJ0BCWwDKagp+v13u6CFkDCGmipmeKQPuP0fymP8ykEcJmnv1u42m4/el5oC1tIVQsQNe04rwHs3XDJUpQOlVce51qzum266FtPwtRJxn+hjtOqRWOP4MLjtE9iLgVv8wWkMHINiVrX1DIGtCFMR7eqSLHdIUVoqbR1OsHrb0ipWyvZgaZ/vCMf3Ad2L9Ikl1I3mAxiak9UaDyk+gQS0uJWXkzo/mnJechUJ674mCBnK9lBMCBMG6kLkhDZ/iRrBo4DlvmN9VK25bfK2kaOCXE2SZHg01BOmCV5bUPlx/1mRnQD1wigBf/Pb5PSTN5KX+OzWEe4vywnEpeQBdvBk0hGNEvIIfgpk28TZLIzEwGsxLwWvfzdNE5WkP7HkAxZxUW4OzRv7naiXlrHGICZVoPJW
-X-OriginatorOrg: wdc.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 96c41716-7c63-4b5c-1693-08df55c61e4a
-X-MS-Exchange-CrossTenant-AuthSource: LV3PR04MB9258.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 07:29:11.3683
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xLypMyv9cAI+iYHD7Rc13ugsNkHPXYJNaA77tPUJmMyQvinBjbAk5RvSWj0ByQMm4ae41nHyXdRjQnpQLF187Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR04MB8459
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sat Dec 5, 2026 at 2:04 PM JST, Alexei Starovoitov wrote:
-> On Tue, Dec 01, 2026 at 01:15 AM Christoph Hellwig <hch@lst.de> wrote:
->> On Tue, Dec 01, 2026 at 04:56:50AM +0000, Alexei Starovoitov wrote:
->>> Sorry, but the whole thing is an overkill if 'hint' is the only goal.
->>> Here is a much simpler alternative:
->>
->> I have no idea how you think this helps?
->
-> The problem that you're trying to solve is the case
-> where app doesn't call fcntl(F_SET_RW_HINT).
-> and it happens at open() time where bpf hook is there already.
-> The only thing that is missing is lsm prog cannot write i_write_hint,
-> and trivial kfunc solves that.
->
->>>   SEC("lsm/file_open")
->>
->> Requiring LSM privileges for hints is not helpful.
->
-> What are you talking about?
-> In this series one needs CAP_BPF + CAP_PERFMON to load
-> and then CAP_SYS_ADMIN to attach,
-> while bpf lsm only needs CAP_BPF + CAP_PERFMON for both.
->
->>>                   .dir =3D dentry->d_parent->d_inode->i_ino,
->>
->> FYI, ->d_parent dereferences aren't stable.
->
-> Yes, but bpf infra makes them safe to read as BPF_PROBE_MEM loads.
-> Sure, it can race and read garbage, but this is a hint anyway.
-> And 99.9% it will be accurate.
->
->> This assumes you want to set hints on specific and not relative
->> path, and encodes a really bad and mostly broken ABI in a userspace
->> ABI due to the shared maps.  But even with that you can't easily
->> match for cgroup ID and other bits in here.  And for anything we'd
->> want to deploy the concept of a shared map with an implicit ABI
->> is just a nightmare.
->
-> map was just an example.
-> It can be anything.
-> There is bpf_get_current_cgroup_id() to tie it to a cgroup.
->
-> security_file_open() runs in the context of the task,
-> so uid, pid, comm are also available for bpf prog to use as a key.
+Alexander Mikhalitsyn <alex@amutable.com> writes:
 
-Hi Alexei,
+> On Tue, 2026-12-08 at 11:08 +0100, Amir Goldstein wrote:
+>> With index=3Don or nfs_export=3Don, overlayfs fails the mount if two
+>> lower
+>> layers on the same filesystem have different idmaps.=C2=A0 It compares t=
+he
+>> idmap objects, but every mount_setattr(MOUNT_ATTR_IDMAP) call
+>> allocates
+>> a new idmap object, even for the same user namespace.=C2=A0 Container
+>> runtimes, such as podman with --userns=3Dauto, idmap each lower layer
+>> with its own mount_setattr() call, using the same user namespace, so
+>> their mount now fails, although all the layers map the same ids.
+>>=20
+>> Add mnt_idmap_equal(), which compares the uid and gid mappings of two
+>> idmaps, and use it to compare the lower idmaps.
+>>=20
+>> Fixes: 720f40c05b27 ("ovl: reject different lower idmaps on the same
+>> fs")
+>> Closes: https://github.com/podman-container-tools/podman/issues/30442
+>> Cc: J=C3=A9r=C3=A9my Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+>
+> Hi Amir,
+>
+> LGTM, please feel free to add:
+>
+> Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
 
-Sorry for the late reply.
+Thanks!
 
-Thanks for the patch. Setting the hint with a kfunc is simpler than
-returning a placement struct from an op, and more in line with how BPF
-does things. It also needs no new struct_ops and no filesystem-specific
-code. That looks like the better way to set the result.
+LGTM.
+
+Reviewed-by: Giuseppe Scrivano <giuseppe@scrivano.org>
 
 >
-> So is there anything more than the hint?
-
-The output is just the hint (and later a write stream). What your
-version does not cover is how multiple policies get installed.
-
-It works fine for a single policy, but it is monolithic. A system is
-often shared, e.g. a database on one project and HDFS on another, and
-each comes with its own policy, written and loaded independently. Or
-users run applications on separate filesystems, and each user installs
-and removes a policy for their application as it starts and stops. With
-a single lsm/file_open program, something has to merge them into one big
-program.
-
-Tail calls can do the dispatch, with each policy in a slot of a prog
-array. That works, but someone has to own the dispatcher and its rule
-maps. Other parties can add their programs later by updating the pinned
-prog array, but they have to get a slot from the owner, and nothing
-keeps one party from replacing another's entry. Also, someone has to
-clean up after a party that goes away, since its entries stay in the
-maps until someone removes them.
-
-The matching itself is trivial: which filesystem, which directory, or
-which project ID. Rather than leaving it to a userland daemon, I think
-it belongs in the kernel, with each party attaching its own program
-directly:
-
- - A policy is attached to a directory through a bpf_link, like
-   struct_ops can now be attached to a cgroup, and applies to the
-   sub-tree below it; attaching to the root covers the whole filesystem.
-   A project ID could be a target as well.
-
- - At open, the program attached to the file's project ID or to the
-   nearest directory above it runs.
-
-Does that sound like a reasonable direction? And any thoughts from the
-VFS side on attaching to a directory or a filesystem like this?
-
-Thanks,
-Naohiro
+> Kind regards,
+> Alex
+>
+>> ---
+>> =C2=A0fs/mnt_idmapping.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0 | 37
+>> +++++++++++++++++++++++++++++++++++
+>> =C2=A0fs/overlayfs/super.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 |=C2=A0 2 +-
+>> =C2=A0include/linux/mnt_idmapping.h |=C2=A0 1 +
+>> =C2=A03 files changed, 39 insertions(+), 1 deletion(-)
+>>=20
+>> diff --git a/fs/mnt_idmapping.c b/fs/mnt_idmapping.c
+>> index bed57094cef00..70c3ff74933f7 100644
+>> --- a/fs/mnt_idmapping.c
+>> +++ b/fs/mnt_idmapping.c
+>> @@ -340,6 +340,43 @@ void mnt_idmap_put(const struct mnt_idmap
+>> *idmap)
+>> =C2=A0}
+>> =C2=A0EXPORT_SYMBOL_GPL(mnt_idmap_put);
+>> =C2=A0
+>> +static bool uid_gid_map_equal(const struct uid_gid_map *a,
+>> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 const struct uid_gid_map *b)
+>> +{
+>> +	u32 nr_extents =3D a->nr_extents;
+>> +
+>> +	if (nr_extents !=3D b->nr_extents)
+>> +		return false;
+>> +	if (nr_extents <=3D UID_GID_MAP_MAX_BASE_EXTENTS)
+>> +		return !memcmp(a->extent, b->extent,
+>> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 nr_extents * sizeof(a->extent[0=
+]));
+>> +	return !memcmp(a->forward, b->forward,
+>> +		=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 nr_extents * sizeof(a->forward[0=
+]));
+>> +}
+>> +
+>> +/**
+>> + * mnt_idmap_equal - check whether two idmappings map the same ids
+>> + * @a: the first idmapping
+>> + * @b: the second idmapping
+>> + *
+>> + * Each idmapped mount created by mount_setattr() gets its own copy
+>> of the
+>> + * idmapping, so two mounts idmapped with the same user namespace
+>> have
+>> + * different idmapping objects.=C2=A0 Compare the mappings themselves.
+>> + *
+>> + * Return: true if @a and @b map the same ids, false otherwise.
+>> + */
+>> +bool mnt_idmap_equal(const struct mnt_idmap *a, const struct
+>> mnt_idmap *b)
+>> +{
+>> +	if (a =3D=3D b)
+>> +		return true;
+>> +	/* The nop and invalid idmappings have empty maps */
+>> +	if (!is_valid_mnt_idmap(a) || !is_valid_mnt_idmap(b))
+>> +		return false;
+>> +	return uid_gid_map_equal(&a->uid_map, &b->uid_map) &&
+>> +	=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 uid_gid_map_equal(&a->gid_map, &b=
+->gid_map);
+>> +}
+>> +EXPORT_SYMBOL_GPL(mnt_idmap_equal);
+>> +
+>> =C2=A0int statmount_mnt_idmap(const struct mnt_idmap *idmap, struct
+>> seq_file *seq, bool uid_map)
+>> =C2=A0{
+>> =C2=A0	const struct uid_gid_map *map;
+>> diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+>> index e61aab1999d36..36a9d7e1372b9 100644
+>> --- a/fs/overlayfs/super.c
+>> +++ b/fs/overlayfs/super.c
+>> @@ -1157,7 +1157,7 @@ static int ovl_get_layers(struct super_block
+>> *sb, struct ovl_fs *ofs,
+>> =C2=A0
+>> =C2=A0			if (!fs->lower_idmap) {
+>> =C2=A0				fs->lower_idmap =3D idmap;
+>> -			} else if (fs->lower_idmap !=3D idmap) {
+>> +			} else if (!mnt_idmap_equal(fs->lower_idmap,
+>> idmap)) {
+>> =C2=A0				pr_err("lower layer '%pd2' conflicts
+>> with idmap of another lower layer on the same fs, mount with '-o
+>> index=3Doff,nfs_export=3Doff' to override.\n",
+>> =C2=A0				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 l->path.dentry);
+>> =C2=A0				iput(trap);
+>> diff --git a/include/linux/mnt_idmapping.h
+>> b/include/linux/mnt_idmapping.h
+>> index 78eeef4c29965..79f159ae20e34 100644
+>> --- a/include/linux/mnt_idmapping.h
+>> +++ b/include/linux/mnt_idmapping.h
+>> @@ -123,6 +123,7 @@ int vfsgid_in_group_p(vfsgid_t vfsgid);
+>> =C2=A0
+>> =C2=A0const struct mnt_idmap *mnt_idmap_get(const struct mnt_idmap
+>> *idmap);
+>> =C2=A0void mnt_idmap_put(const struct mnt_idmap *idmap);
+>> +bool mnt_idmap_equal(const struct mnt_idmap *a, const struct
+>> mnt_idmap *b);
+>> =C2=A0
+>> =C2=A0vfsuid_t make_vfsuid(const struct mnt_idmap *idmap,
+>> =C2=A0		=C2=A0=C2=A0=C2=A0=C2=A0 struct user_namespace *fs_userns, kuid_=
+t kuid);
