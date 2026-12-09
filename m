@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796858354;
-	b=YDZGIFbkTuwcw5n+2L5iQZkjBiFQd8L2wmqK9F5Vh9gBphdoma4gtYsQd+C5aVZGicDe
-	 ni3v6ywSp+7cvjPhqMQKad6phN4nDZFpIvTJNA27cjik1rqXa/SZ+a6M0Zvqz/QRQROHa
-	 iWpiUSETvdYYyKz9//jCvsaL12jIOjE9ek8L/IBH6RIWicJRHMCxituFq2K2ydGOn3Hci
-	 SqqGIJ0vKMZiBOVhrtXg06UFSIZkAgTAITwjbUVlgBqJ1DBeqUViBJkTMKBUfes1GioZ/
-	 t/wkCUUcXNV773q/jFx0oKu5ZvZ/6LuyELBtlVWhOoKKQbCEgQh65nvrEbQiQn/TBUg==
+	t=1796859164;
+	b=b94XXIvt0QzlLEjC/6panIy+N1kOK32r56xDbNNWZY4Pys+AShEBnn5joCwtryGWbJrh
+	 H+UBeRSZuPkr0vkrfMZvAvbipp0BM3QHC2yWR5Xnx5S06tYOkBXXY+EEVSmEkfErHBvrb
+	 vEXX6JN3ePUaMCgGNst6BoP1eOrv0OeSXhs39dn8RkoqP6uYuVJti3f6F0oaamFFG8hX6
+	 nJPjfzDf0qxbn//336fMUEAM0TTsp/XsgpgDZFSIx+boMEIHs0a9UojqReX7fgRLTE3Hw
+	 3VYsnEsWgswSliill2htFGY9N8nHYK2CD9Dq62YiaBvfiYLgxtYcmo6nAM5whgtJ7tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796858354;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5U3u7IyShNSCXo0WJxg4iVq9jj9gE64Wt0M5t5ORdyM=;
-	b=ukBiZrPVKCyRouBXT2pV4iUiEVxUrO1E6N72a2tpEx1aY9Gl4SN9IPoQUxKQkoBQiCsR
-	 QsAq9PajEb842AedN23vlNxxmQuthCCAg5oXTixoqzelNwSldzgBqGqXhrnjKSbl3CzP3
-	 XvX95F3oa9Tbq/MLIjGF/EsmUrP3egm4kZlKE38qRwnJyal3uZoXgPE9vDZSnKiBOen7y
-	 2Kb7uHzr9rZwn1Hj5CBucO9VUJQkTgqU4bmKSNiBft0gFonxvJkC3dDZ2LbnwBuVEj23u
-	 aCCL/jjskTuEeqkcmkecls9nJqCf3F7dArGXTrmGecJed+C3MoMKZm3Hz7YPVXG/yaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796859164;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=NmywevxAPRSvcdTz/jE9sxP46yj6D4dgA426hdI7hYU=;
+	b=J6LJwkYNCycvBTx97eC36ssfojnHieRyrO6HwbKeE954HC9mx2j4keeCMwSTyE4vSAYt
+	 rQ2yEcnh7wTIRMHWcXJyJlfyHLV7lqbJSkeB8mnC5v6yBKSzf1/udT7TBwYlB31UUd8pl
+	 T+G1svxh2lpvtrzP723hhDgwBbYGuXByA7ZxSH4eaudV7lEVItC6uAkPTjb916vMRIpAL
+	 6ncQt9i1aJC4hqcXmSFapX0lxvIyvZ6qG3R5L7CprRG4W5ZBOTojBl/6smL+IdOMyL/aa
+	 md1rZbIMlVm3E6kIqpFkCm97d+zh2MN1EShsjAerDFJy2nDPSA07cV9ZEeE+8UWkqiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QW8X9SHf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1mFCXYp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D501D606A31A;
-	Wed,  9 Dec 2026 23:19:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBE75606A331
+	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 23:32:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QW8X9SHf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 667081F00936;
-	Wed,  9 Dec 2026 23:19:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1mFCXYp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D4BF1F00A04;
+	Wed,  9 Dec 2026 23:32:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796858354;
-	bh=5U3u7IyShNSCXo0WJxg4iVq9jj9gE64Wt0M5t5ORdyM=;
-	h=From:To:Cc:Subject:Date;
-	b=QW8X9SHfR+aMHAhJH2VKzla3+qVJ49b0ZPDZatDaRHYr7L91N189kHH3Q9wo1/GAf
-	 zelPO1aG5z1n4ZnsNSzaOZaVtllwRGnRGURDd867NYPWJO5eVkFQd8wzIz/+j+heOq
-	 TsFZ6s+hHM+2OnLPdgcPWbbuv6ZOdom3WNgVd1k+dw+ftwkqS09r5Xd6fEXNv4dM0+
-	 Np+bzESx0QAAhlVVOBXr07XIacAyQvsKBjv8JppI1IVVM9pLAxAEs66D6EMzLO5eDU
-	 YsAWeF5qgJIwaDTcY9IbnxIGP8EN5/cAoi/FcLaACumw8r7LRMszjMBPLD6ZexehTa
-	 xazmKUS09gPsA==
-From: Eric Biggers <ebiggers@kernel.org>
-To: fsverity@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org,
-	linux-f2fs-devel@lists.sourceforge.net,
-	linux-btrfs@vger.kernel.org,
-	linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	Andrey Albershteyn <aalbersh@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Eric Biggers <ebiggers@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] fsverity: Hold inode lock while building the Merkle tree
-Date: Wed,  9 Dec 2026 15:17:45 -0800
-Message-ID: <20261209231745.53819-1-ebiggers@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc0.2.g460126620f
+	s=k20260515; t=1796859164;
+	bh=NmywevxAPRSvcdTz/jE9sxP46yj6D4dgA426hdI7hYU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=J1mFCXYpMpveQL71qnzi7Ilis28zWK+eQZAfjIc8mPma5/ii/pqBnUuD//4CfMrht
+	 /wS4yj7lvnm1zt2jsmCKfC0gg31tXLRcoeK2C8m4n3KAGpdR//YeDAHlyxi4QJySHV
+	 zkisyX8J3CCLqmPTjdIzBXmTRhraYwlOw5EzKBIKrctQUp35lObjSPtfdPkAjXJvih
+	 u71A+gvKZksNlE5vsxVtxlTH0sjIbubkg2pULF9Kup6MqjrlECpaam0FsStbCnlSSm
+	 ncgF48Nv87XZy0VxwMhlpnMnYiHGtNgkrv66HT+DuBh2OiykGF30PO2XR1VCcF4yRM
+	 1D8IHmvUVLo/g==
+Date: Thu, 10 Dec 2026 00:32:41 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	linux-fsdevel <linux-fsdevel@vger.kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>
+Subject: Re: [PATCH] readdir: use a kernel buffer for getdents64 callbacks
+Message-ID: <20261210-fundort-erstmal-extrem-7f9cd166efdd@brauner>
+References: <gmail-patch-mxfisp81.sq98fpoypdr7@linux-foundation.org>
+ <20261209-verzogen-bewandern-umstand-ac0fb6dfe361@brauner>
+ <CAHk-=why5u8jUX_wRKTu6hFsbScC=gBaM92ZeZOoQ_FNkmAo5w@mail.gmail.com>
+ <20261209-haftbar-rezitieren-zeitdokument-a04be71f339e@brauner>
+ <CAHk-=wgny=0YHw5=ptM1=9V3jVTG4Spm9bcpgUy-017jdwnx9g@mail.gmail.com>
+ <20261209-vertragen-testphasen-morsen-2a898122c40c@brauner>
+ <CAHk-=whsgmBJoAxvu2byAYL2s_HAQ2qU-GT8d55Sfac+4pjsrQ@mail.gmail.com>
+ <gmail-patch-mxgoihdn.ilzwl7hr41q9@linux-foundation.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -63,284 +63,34 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <gmail-patch-mxgoihdn.ilzwl7hr41q9@linux-foundation.org>
 
-FS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree,
-relying on deny_write_access() to keep the file from changing.
+On Wed, Dec 09, 2026 at 02:07:39PM -0800, Linus Torvalds wrote:
+> But here's a test patch in case anybody wants to try it (and find issues
+> with it).
 
-However, that doesn't exclude operations that take i_rwsem without
-needing a writable fd.  Some of these are available to the file owner
-(or, in the case of F2FS_IOC_SET_PIN_FILE, to anyone who can open the
-file) and interfere with enabling verity:
+Crying a little for that fmode bit tbh.
 
-- On ext4, clearing EXT4_EXTENTS_FL on a small file converts it to
-  indirect block mapping.  Yet, enabling verity still completes.  The
-  next time the inode is loaded, EXT4_ERROR_INODE() is called, which can
-  remount the filesystem read-only or panic.
+So I've got what I think is a decent enough approach.
+So it's your patches, my loop and then the EOF flag:
 
-- On f2fs, F2FS_COMPR_FL or F2FS_IOC_SET_PIN_FILE can be set on a file
-  that has no blocks allocated yet.  That flips its compression or
-  pinning state while the Merkle tree is being written.
+  https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git/log/?h=work.readdir.kbuf.eof
 
-Also, ext4 and f2fs write the Merkle tree using buffered writes to the
-pagecache.  That isn't safe without i_rwsem; e.g., concurrently changing
-EXT4_JOURNAL_DATA_FL can corrupt the journal or the tree.
+I moved the getdents64() bit into the shared getdents body so that
+getdents() and the compat variant get it as well. The one thing I found
+is that a directory that is removed after it was read to its end now
+returns 0 where it used to return ENOENT. I kept the ENOENT. I also
+added the generic procfs directories and overlayfs on top and a
+selftest.
 
-Fix this by holding i_rwsem from ->begin_enable_verity() through
-->end_enable_verity().
+So the numbers are acceptable.
+Note that my "readdir: look for '/' while copying the name" really makes
+a huge difference. I put the numbers in the commit message. I tried to
+clean it up a little but I'd leave it in. What I have there rn really
+performs well when have normal-sized directories and scales really well
+when they get larger.
 
-Since ->read_iter() takes i_rwsem for read for O_DIRECT on ext4 and
-btrfs, read the file data using filemap_read() instead of
-__kernel_read().  Note: a side effect is that these internal reads no
-longer generate fsnotify access events or count towards I/O stats.
-
-This reverses the original decision not to hold i_rwsem during the
-build.  chmod, chown, unlink, O_DIRECT reads, etc. on the file will now
-wait -- possibly long enough to trigger hung task warnings on very large
-files.  That risk is accepted: correctness requires the lock, and
-enabling verity is rare and normally done on files not otherwise in use.
-
-A concurrent FS_IOC_ENABLE_VERITY on the same file no longer fails with
-EBUSY, but rather waits on the lock (killably) then fails with EEXIST
-(or continues on, if the first call failed).  This breaks xfstest
-generic/572, which tests the EBUSY case and will need to be updated; it
-isn't known to break any real users.  The now-unreachable EBUSY checks
-in the filesystems will be removed by later commits.
-
-Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
-Link: https://lore.kernel.org/r/20261209073318.GJ2380@sol
-Cc: stable@vger.kernel.org
-Signed-off-by: Eric Biggers <ebiggers@kernel.org>
----
-
-This applies to v7.4-rc6.  It is targeting fsverity#for-current
-
- Documentation/filesystems/fsverity.rst |  8 ++-
- fs/verity/enable.c                     | 83 ++++++++++++++++----------
- include/linux/fsverity.h               |  9 ++-
- 3 files changed, 61 insertions(+), 39 deletions(-)
-
-diff --git a/Documentation/filesystems/fsverity.rst b/Documentation/filesystems/fsverity.rst
-index e5d38439bf585..0c6b58f66f38b 100644
---- a/Documentation/filesystems/fsverity.rst
-+++ b/Documentation/filesystems/fsverity.rst
-@@ -153,7 +153,12 @@ FS_IOC_ENABLE_VERITY causes the filesystem to build a Merkle tree for
- the file and persist it to a filesystem-specific location associated
- with the file, then mark the file as a verity file.  This ioctl may
- take a long time to execute on large files, and it is interruptible by
--fatal signals.
-+fatal signals.  The inode lock is held for the duration, so other
-+operations on the file that need it (e.g. chmod, chown, unlink, and
-+direct I/O reads) will wait until the ioctl finishes.  This includes a
-+concurrent FS_IOC_ENABLE_VERITY on the same file, which waits and then
-+fails with EEXIST if the first one succeeded.  (Older kernels instead
-+fail immediately with EBUSY in this case.)
- 
- FS_IOC_ENABLE_VERITY checks for write access to the inode.  However,
- it must be executed on an O_RDONLY file descriptor and no processes
-@@ -172,7 +177,6 @@ FS_IOC_ENABLE_VERITY can fail with the following errors:
- - ``EACCES``: the process does not have write access to the file
- - ``EBADF``: the file descriptor is not open for reading
- - ``EBADMSG``: the builtin signature is malformed
--- ``EBUSY``: this ioctl is already running on the file
- - ``EEXIST``: the file already has verity enabled
- - ``EFAULT``: the caller provided inaccessible memory
- - ``EFBIG``: the file is too large to enable verity on
-diff --git a/fs/verity/enable.c b/fs/verity/enable.c
-index fe8493280b77a..364a1d61bc7af 100644
---- a/fs/verity/enable.c
-+++ b/fs/verity/enable.c
-@@ -11,6 +11,7 @@
- #include <linux/mount.h>
- #include <linux/sched/signal.h>
- #include <linux/uaccess.h>
-+#include <linux/uio.h>
- 
- struct block_buffer {
- 	u32 filled;
-@@ -26,8 +27,8 @@ static int hash_one_block(const struct merkle_tree_params *params,
- 
- 	/*
- 	 * Safety check to prevent a buffer overflow in case of a filesystem bug
--	 * that allows the file size to change despite deny_write_access(), or a
--	 * bug in the Merkle tree logic itself
-+	 * that allows the file size to change despite deny_write_access() and
-+	 * i_rwsem being held, or a bug in the Merkle tree logic itself
- 	 */
- 	if (WARN_ON_ONCE(next->is_root_hash && next->filled != 0))
- 		return -EINVAL;
-@@ -59,6 +60,30 @@ static int write_merkle_tree_block(struct file *file, const u8 *buf,
- 	return err;
- }
- 
-+/*
-+ * Read file data directly from the pagecache.  ->read_iter() can't be used,
-+ * since i_rwsem is already held for write and some ->read_iter()
-+ * implementations (e.g. O_DIRECT on ext4 and btrfs) take it for read.  Clear
-+ * ki_flags so that IOCB_DIRECT etc. aren't inherited from @filp; this is always
-+ * a pagecache read.
-+ */
-+static ssize_t read_data_block(struct file *filp, void *buf, size_t count,
-+			       loff_t pos)
-+{
-+	struct kvec iov = {
-+		.iov_base = buf,
-+		.iov_len = count,
-+	};
-+	struct kiocb kiocb;
-+	struct iov_iter iter;
-+
-+	init_sync_kiocb(&kiocb, filp);
-+	kiocb.ki_flags = 0;
-+	kiocb.ki_pos = pos;
-+	iov_iter_kvec(&iter, ITER_DEST, &iov, 1, count);
-+	return filemap_read(&kiocb, &iter, 0);
-+}
-+
- /*
-  * Build the Merkle tree for the given file using the given parameters, and
-  * return the root hash in @root_hash.
-@@ -108,12 +133,11 @@ static int build_merkle_tree(struct file *filp,
- 	/* Hash each data block, also hashing the tree blocks as they fill up */
- 	for (offset = 0; offset < data_size; offset += params->block_size) {
- 		ssize_t bytes_read;
--		loff_t pos = offset;
- 
- 		buffers[-1].filled = min_t(u64, params->block_size,
- 					   data_size - offset);
--		bytes_read = __kernel_read(filp, buffers[-1].data,
--					   buffers[-1].filled, &pos);
-+		bytes_read = read_data_block(filp, buffers[-1].data,
-+					     buffers[-1].filled, offset);
- 		if (bytes_read < 0) {
- 			err = bytes_read;
- 			fsverity_err(inode, "Error %d reading file data", err);
-@@ -228,27 +252,25 @@ static int enable_verity(struct file *filp,
- 	trace_fsverity_enable(inode, &params);
- 
- 	/*
--	 * Start enabling verity on this file, serialized by the inode lock.
--	 * Fail if verity is already enabled or is already being enabled.
-+	 * Hold the inode lock continuously from ->begin_enable_verity() through
-+	 * ->end_enable_verity().  This serializes concurrent enables, and it
-+	 * excludes operations that deny_write_access() doesn't, i.e. ones that
-+	 * take i_rwsem but don't need a writable fd, such as FS_IOC_SETFLAGS.
-+	 * It's also required because ->write_merkle_tree_block() may do
-+	 * buffered writes to the pagecache.
- 	 */
--	inode_lock(inode);
--	if (IS_VERITY(inode))
--		err = -EEXIST;
--	else
--		err = vops->begin_enable_verity(filp);
--	inode_unlock(inode);
-+	err = inode_lock_killable(inode);
- 	if (err)
- 		goto out;
-+	if (IS_VERITY(inode)) {
-+		err = -EEXIST;
-+		goto out_unlock;
-+	}
-+	err = vops->begin_enable_verity(filp);
-+	if (err)
-+		goto out_unlock;
- 
--	/*
--	 * Build the Merkle tree.  Don't hold the inode lock during this, since
--	 * on huge files this may take a very long time and we don't want to
--	 * force unrelated syscalls like chown() to block forever.  We don't
--	 * need the inode lock here because deny_write_access() already prevents
--	 * the file from being written to or truncated, and we still serialize
--	 * ->begin_enable_verity() and ->end_enable_verity() using the inode
--	 * lock and only allow one process to be here at a time on a given file.
--	 */
-+	/* Build the Merkle tree. */
- 	BUILD_BUG_ON(sizeof(desc->root_hash) < FS_VERITY_MAX_DIGEST_SIZE);
- 	err = build_merkle_tree(filp, &params, desc->root_hash);
- 	if (err) {
-@@ -285,13 +307,8 @@ static int enable_verity(struct file *filp,
- 		goto rollback;
- 	}
- 
--	/*
--	 * Tell the filesystem to finish enabling verity on the file.
--	 * Serialized with ->begin_enable_verity() by the inode lock.
--	 */
--	inode_lock(inode);
-+	/* Tell the filesystem to finish enabling verity on the file. */
- 	err = vops->end_enable_verity(filp, desc, desc_size, params.tree_size);
--	inode_unlock(inode);
- 	if (err) {
- 		fsverity_err(inode, "%ps() failed with err %d",
- 			     vops->end_enable_verity, err);
-@@ -300,7 +317,9 @@ static int enable_verity(struct file *filp,
- 	} else if (WARN_ON_ONCE(!IS_VERITY(inode))) {
- 		fsverity_remove_info(vi);
- 		err = -EINVAL;
--	} else {
-+	}
-+	inode_unlock(inode);
-+	if (!err) {
- 		/*
- 		 * Now that verity is enabled, report the signature (if any) to
- 		 * LSMs.  We tolerate that a process racing with this ioctl can
-@@ -315,8 +334,8 @@ static int enable_verity(struct file *filp,
- 	return err;
- 
- rollback:
--	inode_lock(inode);
- 	(void)vops->end_enable_verity(filp, NULL, 0, params.tree_size);
-+out_unlock:
- 	inode_unlock(inode);
- 	goto out;
- }
-@@ -367,8 +386,8 @@ int fsverity_ioctl_enable(struct file *filp, const void __user *uarg)
- 	if (err)
- 		return err;
- 	/*
--	 * __kernel_read() is used while building the Merkle tree.  So, we can't
--	 * allow file descriptors that were opened for ioctl access only, using
-+	 * We need to read the file data while building the Merkle tree, so
-+	 * reject file descriptors that were opened for ioctl access only using
- 	 * the special nonstandard access mode 3.  O_RDONLY only, please!
- 	 */
- 	if (!(filp->f_mode & FMODE_READ))
-diff --git a/include/linux/fsverity.h b/include/linux/fsverity.h
-index 61fe96ccdff6a..087a9855a64a1 100644
---- a/include/linux/fsverity.h
-+++ b/include/linux/fsverity.h
-@@ -36,8 +36,7 @@ struct fsverity_operations {
- 	 * @filp: a readonly file descriptor for the file
- 	 *
- 	 * The filesystem must do any needed filesystem-specific preparations
--	 * for enabling verity, e.g. evicting inline data.  It also must return
--	 * -EBUSY if verity is already being enabled on the given file.
-+	 * for enabling verity, e.g. evicting inline data.
- 	 *
- 	 * i_rwsem is held for write.
- 	 *
-@@ -62,8 +61,8 @@ struct fsverity_operations {
- 	 * the on-disk inode.  Finally, on success (only when rollback is no
- 	 * longer possible!) it must set S_VERITY in the VFS inode.
- 	 *
--	 * i_rwsem is held for write, but it may have been dropped between
--	 * ->begin_enable_verity() and ->end_enable_verity().
-+	 * i_rwsem is held for write continuously from ->begin_enable_verity()
-+	 * through ->end_enable_verity().
- 	 *
- 	 * Return: 0 on success, -errno on failure
- 	 */
-@@ -130,7 +129,7 @@ struct fsverity_operations {
- 	 * @digest_size: size of zero_digest, in bytes
- 	 *
- 	 * This is only called between ->begin_enable_verity() and
--	 * ->end_enable_verity().
-+	 * ->end_enable_verity(), with i_rwsem held for write.
- 	 *
- 	 * Return: 0 on success, -errno on failure
- 	 */
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
--- 
-2.98.0.rc0.2.g460126620f
-
+I say we run with this and see how far we get and defer the more violent
+hacks for later.
