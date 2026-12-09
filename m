@@ -1,78 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.171.160.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=165.227.176.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795222;
-	b=WfoDyor9KM5swMq2+xcok1MzZ3qb2uqNM7NiNbxglxdOwh3P9BF10+SPWHIaHzrX8mGa
-	 rfaDK+APXOJEB0sv3ri8UoVZb8wTNV9Ge2zCHNzuvjFNCpKUeO0IMo6YRdd/qO0mvqLOT
-	 ZBgkJN8rsyHrrLyAvfOSnzXjttkUW8Tr5KrkUHeqbzS1tHPBlxepo7KuJA23yhcqNMXas
-	 lvOdY9fkKphrfS9MUCix9UIM6UoMJh/Htl0PZv4NEzqQIRbcxd/U6E2VG4Uyp25lWb8dG
-	 8uZcHv65AD1isAErSciOYFiNppmfFyZNcr6ezmN1S3kH5DP+WrSvWxVzrEAz/o4X3iA==
+	t=1796796579;
+	b=HLwdlVGFpyAorF430U3W2Mz95tEcyRELOscmz7j1eF82KyMmX/ZRDJHVHRnx7OYQIQrv
+	 0jvdsv/l/Dvu4yF5iUF5p7UeqcZ99hFj228/l0hIqzLL8SuKC1RYavTjOU/kUDc8aiKY6
+	 w8iZ4CcGetVthvlCJjX4QUv2M6Q5xObQNJSWCoMgDKj92UBEIGYRbzBJOT98aVyrIJtqX
+	 YfCWhW8XBN+WULbkwmvRz3Z2sleO3T6/4PMWb5V42MPkNsNCl4D9WQ/COqzmBhWtqGgMB
+	 XjWxf8DNItotksjC6DbR7WI2YoiaECAxjzOX5NvYeJfvOftTcfhljyU30R1dvwz2unA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795222;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=edttf+oXWT5s6rdWVrUTr+ISPvUyYLVtLZ9k++gzVGk=;
-	b=PfzN+LTMsntWpcy17fHsS25CUgLoAt5MM6SAO46gng6pdTHUjYdAG/xNodlMrxWLFrbk
-	 /BOSpLbtaU4FkeRyUgMVNMX+CtAhmIavZ7cybrgAENaKenN4v1GLxG38FrLMdbikWBIdz
-	 GNTB1DnZsH0QoieltCIZtOJXUq4yG73m+c52w6CSXztf4SDeQP+ItTj0Q97IauosiZKqQ
-	 1xcG0HnZGculxzHH44fU6iMpvudNmGZGLBkIMRhWwrg2K3MXZHOD+aLGJfIGO6jUIKu77
-	 7Q+fY78SSEh2WKHZPawNrZjkJtxZXAcykKIME01GDzrI1a6I0puIYxxDG4Dx2I9yvyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796796579;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-SA-Exim-Connect-IP:
+	 X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=tiRQdB/hbVReKRaycMFP11inKltK9dGKf+AmJf8PVBw=;
+	b=iYIzgkxmChv44O06hJD6HzcPnW7Jvz7MNiScakKA7UtR11ihcdqNRCpLOUoZ66H1Lg2K
+	 EN2hBDc6hm/MOicguDLewBabQZsvlOBRXaeJWQAoaaL1l7u5E/8yk3Y0FRi1M3NJwdG2t
+	 1nA9sTNvcx1p7BZI/V/WEZ++t1TfKvSmSBt/c2cX6TcZCp2LbE5Ce6g/dJH5mu6qkq1Hq
+	 bqtDBjeB0+ARl1RTmof20GBg25pAAE+HLfCGKwdgakeFwl8K+JMrByZTgijVhdEjKihdJ
+	 PHMTFoHiSoen0r134qn98F61mRRnQs1aEXlqaJX729Zid4WkQ4lqilc/DUHd3r9vZxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.parknet.co.jp;
-	spf=pass smtp.mailfrom=parknet.co.jp;
-	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=rsa-sha256 header.s=20250114 header.b=0lYKloWG;
-	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=ed25519-sha256 header.s=20250114-ed25519 header.b=SOEp90Yd;
-	arc=none smtp.remote-ip=210.171.160.6
-Received: from mail.parknet.co.jp (mail.parknet.co.jp [210.171.160.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=buserror.net;
+	spf=pass smtp.mailfrom=buserror.net;
+	dkim=pass header.d=buserror.net header.i=@buserror.net header.a=rsa-sha256 header.s=rsa_sel header.b=d0vOhNp+;
+	arc=none smtp.remote-ip=165.227.176.147
+Received: from baldur.buserror.net (baldur.buserror.net [165.227.176.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E188606A31D;
-	Wed,  9 Dec 2026 05:47:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E188606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.parknet.co.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=parknet.co.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D819F606A31D
+	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 06:09:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D819F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=buserror.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=buserror.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=parknet.co.jp header.i=@parknet.co.jp header.a=rsa-sha256 header.s=20250114 header.b=0lYKloWG;
-	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=ed25519-sha256 header.s=20250114-ed25519 header.b=SOEp90Yd
-Received: from ibmpc.myhome.or.jp (server.parknet.ne.jp [210.171.168.39])
-	by mail.parknet.co.jp (Postfix) with ESMTPSA id 1AFB920BD284;
-	Wed,  9 Dec 2026 14:46:53 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=parknet.co.jp;
-	s=20250114; t=1796795213;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=edttf+oXWT5s6rdWVrUTr+ISPvUyYLVtLZ9k++gzVGk=;
-	b=0lYKloWG7ZDcVPdOI6g3Oc9GQuzdb9eOunOQw+mIxjcRQOPGxY0CBQmCEjmjmk4l4PDo6u
-	TfDH6zv20B7Wxhkah7cLh6CGy25DGNysO6k1x67IfanvgnoNJN8FKFt1D5G2xH3deRgsmg
-	rH9ptkeCbKCSMf4FRPV3iEz5X8v3YD0b6TalZ1CwOOF6TPqLNwWZqzsAwUO0d2AWQuYmPM
-	vphwlxZLRY0oLxJs/v0WdHdRwCS6lsOkeebQTM7Nxz9AT9BAiiGVUjJzKAPC6pbf1xcCoN
-	ak7Vjpr/v19xps7Ktwve4SbQvhRLWlTikvyc3l4DZJr8uJlzl5+ywhkMyw7mZA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=parknet.co.jp;
-	s=20250114-ed25519; t=1796795213;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=edttf+oXWT5s6rdWVrUTr+ISPvUyYLVtLZ9k++gzVGk=;
-	b=SOEp90YdZQD/uOxuBFE/wEsfpSMWFAeelhTN5gZO7cLmb/0Rcd+1HZh+FG731Ot3M76HLd
-	IbKuP51jY+5ZwmBg==
-Received: from devron.myhome.or.jp (devron.myhome.or.jp [192.168.0.3])
-	by ibmpc.myhome.or.jp (Postfix) with ESMTPS id 941E7E00A20;
-	Wed, 09 Dec 2026 14:46:52 +0900 (JST)
-Received: by devron.myhome.or.jp (Postfix, from userid 1000)
-	id 7A03C220014B; Wed, 09 Dec 2026 14:46:52 +0900 (JST)
-From: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: bryannamarihugh@manhattantech.edu, Jan Kara <jack@suse.cz>, Alexander
- Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] fat: flush with new writeback_inode() helper that
- sets I_SYNC
-In-Reply-To: <20261208-fat-flush-isync-v2-1-4c3a831e5c97@manhattantech.edu>
-References: <20261208-fat-flush-isync-v2-1-4c3a831e5c97@manhattantech.edu>
-Date: Wed, 09 Dec 2026 14:46:52 +0900
-Message-ID: <87qzfrt38z.fsf@mail.parknet.co.jp>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=buserror.net header.i=@buserror.net header.a=rsa-sha256 header.s=rsa_sel header.b=d0vOhNp+
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=buserror.net; s=rsa_sel; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
+	Reply-To:Content-ID:Content-Description;
+	bh=tiRQdB/hbVReKRaycMFP11inKltK9dGKf+AmJf8PVBw=; b=d0vOhNp+cvSdJLOFd85o6WJAyY
+	0tb8ZUaYLXOIR0AbsPbkOMCQNpmg/DAo6DhLgWRvnxdqk46gXEI8DaP/l+QhAAltkNWApUKqKbt8p
+	nCIXIFdJ1gtonB/Yrgx5RovCoghzJ6H7kARNDj31OrWVBE7Tb1JaipduXneTgbYOboa8OcRtRS97x
+	bkbo0Vako+Pvpq+CNMZsup/713/wxGuwlBojQYCb0fm5M1oMuEypr6vjecuVAhJHa2bM/ozPl7Qzv
+	9YDwIaG70h0x86l8+TrIUV7Wk3uvVLXfTmpBd3shEG2sSLQ2woe2RKY8v/6JFRK65xUCnSuooICF6
+	SdtT0a6g==;
+Received: from 71-34-16-191.mpls.qwest.net ([71.34.16.191] helo=[192.168.0.8])
+	by baldur.buserror.net with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.98.2)
+	(envelope-from <oss@buserror.net>)
+	id 1xbAit-00000002azs-0ySY;
+	Wed, 09 Dec 2026 00:00:15 -0600
+Message-ID: <20ee81ba-d265-4ef3-8ad7-0d6b5c861276@buserror.net>
+Date: Wed, 9 Dec 2026 00:00:11 -0600
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -82,253 +61,92 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH v3 04/10] powerpc: kvm: allow flexible PAGE_OFFSET
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Arnd Bergmann <arnd@kernel.org>,
+ linux-mm@kvack.org
+Cc: Andreas Larsson <andreas@gaisler.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ "David Hildenbrand (Red Hat)" <david@kernel.org>,
+ "H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>,
+ Jason Gunthorpe <jgg@nvidia.com>, Linus Walleij <linusw@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Lucas Stach <l.stach@pengutronix.de>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Malin Jonsson <malin.jonsson@est.tech>, Matthew Wilcox
+ <willy@infradead.org>, Michael Ellerman <mpe@ellerman.id.au>,
+ Michal Simek <monstr@monstr.eu>, Mike Rapoport <rppt@kernel.org>,
+ Nicholas Piggin <npiggin@gmail.com>, Nishanth Menon <nm@ti.com>,
+ Richard Weinberger <richard@nod.at>, Russell King <linux@armlinux.org.uk>,
+ Thomas Gleixner <tglx@linutronix.de>, linux-arm-kernel@lists.infradead.org,
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, x86@kernel.org
+References: <20261116124832.662455-1-arnd@kernel.org>
+ <20261116124832.662455-5-arnd@kernel.org>
+ <afebfaf5-f3ee-4234-875d-e5ebf1ee64fd@kernel.org>
+ <83495d02-4e09-40f0-94fe-e57a1e73d1a3@app.fastmail.com>
+ <14e28b99-12dc-4000-a704-8b46cfeb3c0f@kernel.org>
+Content-Language: en-US
+From: Crystal Wood <oss@buserror.net>
+In-Reply-To: <14e28b99-12dc-4000-a704-8b46cfeb3c0f@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-SA-Exim-Connect-IP: 71.34.16.191
+X-SA-Exim-Rcpt-To: chleroy@kernel.org, arnd@arndb.de, arnd@kernel.org, linux-mm@kvack.org, andreas@gaisler.com, akpm@linux-foundation.org, dave.hansen@linux.intel.com, david@kernel.org, hpa@zytor.com, mingo@redhat.com, jgg@nvidia.com, linusw@kernel.org, ljs@kernel.org, l.stach@pengutronix.de, maddy@linux.ibm.com, malin.jonsson@est.tech, willy@infradead.org, mpe@ellerman.id.au, monstr@monstr.eu, rppt@kernel.org, npiggin@gmail.com, nm@ti.com, richard@nod.at, linux@armlinux.org.uk, tglx@linutronix.de, linux-arm-kernel@lists.infradead.org, linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, x86@kernel.org
+X-SA-Exim-Mail-From: oss@buserror.net
+X-SA-Exim-Scanned: No (on baldur.buserror.net); SAEximRunCond expanded to false
 
-Bryanna Marihugh via B4 Relay
-<devnull+bryannamarihugh.manhattantech.edu@kernel.org> writes:
+On 11/17/26 9:11 AM, Christophe Leroy (CS GROUP) wrote:
+> 
+> 
+> Le 16/11/2026 à 23:54, Arnd Bergmann a écrit :
+>> On Mon, Nov 16, 2026, at 14:38, Christophe Leroy (CS GROUP) wrote:
+>>> Le 16/11/2026 à 13:48, Arnd Bergmann a écrit :
+>>>> @@ -115,7 +115,8 @@ static u32 get_host_mas0(unsigned long eaddr)
+>>>>        mtspr(SPRN_MAS6, 0);
+>>>>        mas4 = mfspr(SPRN_MAS4);
+>>>>        mtspr(SPRN_MAS4, mas4 & ~MAS4_TLBSEL_MASK);
+>>>> -    asm volatile("tlbsx 0, %0" : : "b" (eaddr & ~CONFIG_PAGE_OFFSET));
+>>>> +    asm volatile("tlbsx 0, %0" :
+>>>> +        : "b" (eaddr & (rounddown_pow_of_two(PAGE_OFFSET)-1)));
+>>>
+>>> I think this is not valid.
+>>>
+>>> With PAGE_OFFSET equal to 0xc0000000,
+>>>
+>>> Before:
+>>>
+>>> eaddr & 0x3fffffff
+>>>
+>>> Now:
+>>>
+>>> eaddr & (0x80000000 - 1) = eaddr & 0x7fffffff
+>>
+>> I'm probably still misunderstanding the intention of this code then,
+>> my reading of the comment was that both 0x3fffffff and 0x7fffffff
+>> would be valid choices here as both are below PAGE_OFFSET and
+>> large enough to alias the correct set.
+>>
+>> What are the actual requirements for the mask?
 
-> From: Bryanna Marihugh <bryannamarihugh@manhattantech.edu>
->
-> When FAT is mounted with flush, the current FAT writeback_inode()
-> does not set I_SYNC. The background flusher can begin writing the same
-> inode as the flush on close, causing request sizes to shrink.
->
-> udisks mounts FAT with flush. With cheap USB 3.0 drives this
-> behavior causes write speeds to drop by 2-3x.
-> Nicer drives with UASP and SATA SSD handle smaller writes without issue.
->
-> A new generic function writeback_inode() is created.
-> It does not wait on I/O, it sets I_SYNC and will hold close
-> while the background flusher is running on the same inode.
-> FAT's fat_flush_inodes() now calls it.
-> FAT's writeback_inode() is removed.
->
-> Copying a 3 GiB file to a USB 3 stick (PNY, 154b:00ed) on
-> v7.4-rc6, before 6.8-9.1 MB/s, after 17.2-18.0 MB/s.
-> Average write request size 293 KB before, 984 KB after.
->
-> Suggested-by: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
-> Signed-off-by: Bryanna Marihugh <bryannamarihugh@manhattantech.edu>
+I think the patch is fine (though I haven't tested it).  We just want a
+user address with the right set.
 
-Thanks. Looks good to me though. This is the mainly change of vfs, so
-I'm not sure which route should go. Andrew, Christian?
+> I'm also struggling to understand this so I might be wrong. My 
+> understanding at the moment is that here we are looking for the physical 
+> address matching that effective addr in order to find the 1:1 MMU 
+> mapping. The particularity of booke is that you cannot turn off the MMU, 
+> so to simulate MMU off you have to have a MMU translation to translate 
+> logical address 0 to physical address 0.
+> 
+> Therefore IIUC the correct calculation should be (eaddr - PAGE_OFFSET)
 
-(it may be ok to use EXPORT_SYMBOL instead of EXPORT_SYMBOL_GPL)
+Besides the issue that Arnd pointed out, eaddr isn't a kernel address.
+It could be any guest address.
 
-Acked-by: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+> I guess we need some feedback from Scott Cristal Wood, but I have not 
+> seen this person recently on the lists.
 
-> ---
-> This is a performance fix for cheap USB 3 sticks on FAT mounted with
-> flush (the udisks default). It stops close and the flusher from writing
-> the same file at the same time.
->
-> Tested on v7.4-rc6 (stock and patched), bare metal, same device.
->
-> I did tests with this machine's dirty_background_ratio=5 rather than the
-> default 10 to simulate a machine with less memory than mine. This gave a
-> 3.9 GiB threshold, and I also did the tests with
-> dirty_background_bytes=256M and dirty_writeback_centisecs=100 to test a
-> worst case low memory machine.
->
-> PNY 32G USB 3.0 (usb-storage), copying a 3 GiB file 3x, then sync, MB/s
-> (requests and average size are from the third run, which was traced)
->
->   5% threshold
->     stock:  9.1, 8.6, 6.8     (10,736 requests, avg 293 KB)
->     patch:  17.6, 17.2, 18.0  (3,199 requests, avg 984 KB)
->
->   256 MB threshold
->     stock:  8.1, 6.8, 6.6     (14,408 requests, avg 219 KB)
->     patch:  17.6, 14.4, 14.6  (3,356 requests, avg 938 KB)
->
-> PNY 32G stick, copying 1000 x 1 MiB files 2x, then sync, MB/s
->
->   5% threshold
->     stock:  5.40, 5.40
->     patch:  5.74, 5.62
->
-> Samsung SSD 870 EVO SATA, copying a 4 GiB file 3x, then sync, MB/s
->
->   5% threshold
->     stock:  336, 326, 328
->     patch:  341, 324, 322
->
->   256 MB threshold
->     stock:  371, 372, 369
->     patch:  377, 378, 360
->
-> 870 EVO, copying 1000 x 1 MiB files 2x, then sync, MB/s
->
->   5% threshold
->     stock:  9.61, 9.60
->     patch:  9.60, 9.61
->
-> PNY 32G stick, 3 GiB file, cp then umount right away,
-> average of 3 runs (5% threshold) and 5 runs (256 MB):
->
-> 5% threshold   cp returns  dirty at close  umount   total
-> stock               441 s            3 MB   0.7 s   441 s
-> patch               181 s            1 MB   0.6 s   182 s
->
-> 256 MB         cp returns  dirty at close  umount   total
-> stock               319 s            3 MB   0.7 s   320 s
-> patch               216 s            1 MB   0.6 s   216 s
->
-> Samsung SSD 870 EVO SATA, 4 GiB file, cp then umount right away,
-> average of 3 runs (5% threshold) and 5 runs (256 MB):
->
-> 5% threshold   cp returns  dirty at close  in flight  umount   total
-> stock              12.9 s            3 MB       0 MB   1.2 s  14.1 s
-> patch              12.8 s            0 MB       0 MB   1.0 s  13.8 s
->
-> 256 MB         cp returns  dirty at close  in flight  umount   total
-> stock              12.0 s            2 MB      23 MB   1.3 s  13.2 s
-> patch              11.7 s            0 MB       0 MB   1.1 s  12.8 s
->
-> These HDD tests were on an older merge window base (c339f4010dea), with
-> the same function. Disk positions were set to be the same.
->
-> WD Blue 500G 5400RPM HDD SATA
-> copying a 4 GiB file 3x, then sync, MB/s
->
->   5% threshold
->     stock:  90.4, 89.4, 90.5
->     patch:  93.2, 92.2, 95.4
->
->   256 MB threshold
->     stock:  86.5, 85.1, 82.7
->     patch:  100.9, 95.8, 97.3
->
-> WD Blue 500G, copying 1000 x 1 MiB files 2x, then sync, MB/s
->
->   5% threshold
->     stock:  9.46, 9.51
->     patch:  9.47, 9.52
->
-> WD Blue 500G 5400RPM HDD SATA, 4 GiB file, cp then umount right away,
-> average of 3 runs (5% threshold) and 5 runs (256 MB):
->
-> 5% threshold   cp returns  dirty at close  umount   total
-> stock              46.2 s            3 MB   0.8 s  47.0 s
-> patch              43.1 s            1 MB   1.2 s  44.3 s
->
-> 256 MB         cp returns  dirty at close  umount   total
-> stock              50.5 s            3 MB   1.4 s  51.9 s
-> patch              44.7 s            1 MB   1.3 s  46.0 s
->
-> I am a sysadmin not a C dev haven't written it much since school and
-> used an LLM for help reading the writeback code, analysing the block
-> traces and reviewing and editing the patch and text and who to email. I
-> wrote my portion, reviewed and tested the change myself. OGAWA suggested
-> and wrote the new generic function in the v1 patch thread.
-> ---
-> Changes in v2:
-> - Use new generic writeback_inode(), as suggested by OGAWA.
-> - New writeback_inode() does not wait for I/O to complete, still sets
->   I_SYNC.
-> - Remove FAT's private writeback_inode().
-> - Redo benchmarks at v7.4-rc6, and add unmount times.
-> - Drop RFC.
-> - Link to v1: https://lore.kernel.org/r/20261029-fat-flush-isync-v1-1-69c02c258d0c@manhattantech.edu
-> ---
->  fs/fat/inode.c            | 21 ---------------------
->  fs/fs-writeback.c         | 32 ++++++++++++++++++++++++++++++++
->  include/linux/writeback.h |  1 +
->  3 files changed, 33 insertions(+), 21 deletions(-)
->
-> diff --git a/fs/fat/inode.c b/fs/fat/inode.c
-> index 642e690632d8..572dace81ff6 100644
-> --- a/fs/fat/inode.c
-> +++ b/fs/fat/inode.c
-> @@ -1910,27 +1910,6 @@ int fat_fill_super(struct super_block *sb, struct fs_context *fc,
->  
->  EXPORT_SYMBOL_GPL(fat_fill_super);
->  
-> -/*
-> - * helper function for fat_flush_inodes.  This writes both the inode
-> - * and the file data blocks, waiting for in flight data blocks before
-> - * the start of the call.  It does not wait for any io started
-> - * during the call
-> - */
-> -static int writeback_inode(struct inode *inode)
-> -{
-> -
-> -	int ret;
-> -
-> -	/* if we used wait=1, sync_inode_metadata waits for the io for the
-> -	* inode to finish.  So wait=0 is sent down to sync_inode_metadata
-> -	* and filemap_fdatawrite is used for the data blocks
-> -	*/
-> -	ret = sync_inode_metadata(inode, 0);
-> -	if (!ret)
-> -		ret = filemap_fdatawrite(inode->i_mapping);
-> -	return ret;
-> -}
-> -
->  /*
->   * write data and metadata corresponding to i1 and i2.  The io is
->   * started but we do not wait for any of it to finish.
-> diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-> index 15260cf2a29b..64c60eb123de 100644
-> --- a/fs/fs-writeback.c
-> +++ b/fs/fs-writeback.c
-> @@ -3103,6 +3103,38 @@ int write_inode_now(struct inode *inode, int sync)
->  }
->  EXPORT_SYMBOL(write_inode_now);
->  
-> +/**
-> + * writeback_inode - write an inode to disk without waiting
-> + * @inode: the inode to write
-> + *
-> + * Write an inode and its data to disk without waiting for I/O to
-> + * complete. Sets I_SYNC, waiting for it if writeback is already running,
-> + * so the flusher does not write the inode at the same time.
-> + *
-> + * Note: sets for_sync, so only for filesystems that do not rely on a later
-> + * ->sync_fs() for that flag.
-> + *
-> + * Return: 0 on success or a negative error code.
-> + */
-> +int writeback_inode(struct inode *inode)
-> +{
-> +	struct writeback_control wbc = {
-> +		.nr_to_write = LONG_MAX,
-> +		.sync_mode = WB_SYNC_ALL,
-> +		.range_start = 0,
-> +		.range_end = LLONG_MAX,
-> +		.for_sync = 1,	/* don't wait for completion */
-> +	};
-> +
-> +	might_sleep();
-> +
-> +	if (!mapping_can_writeback(inode->i_mapping))
-> +		wbc.nr_to_write = 0;
-> +
-> +	return writeback_single_inode(inode, &wbc);
-> +}
-> +EXPORT_SYMBOL_GPL(writeback_inode);
-> +
->  /**
->   * sync_inode_metadata - write an inode to disk
->   * @inode: the inode to sync
-> diff --git a/include/linux/writeback.h b/include/linux/writeback.h
-> index b749a9a5a5ee..1bb8682cf0fb 100644
-> --- a/include/linux/writeback.h
-> +++ b/include/linux/writeback.h
-> @@ -187,6 +187,7 @@ void wakeup_flusher_threads(enum wb_reason reason);
->  void wakeup_flusher_threads_bdi(struct backing_dev_info *bdi,
->  				enum wb_reason reason);
->  void inode_wait_for_writeback(struct inode *inode);
-> +int writeback_inode(struct inode *inode);
->  void inode_io_list_del(struct inode *inode);
->  
->  static inline xa_mark_t wbc_to_tag(struct writeback_control *wbc)
->
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20261029-fat-flush-isync-ae828e018ee0
->
-> Best regards,
+I'm just "Crystal Wood" now.
 
--- 
-OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+-Crystal
