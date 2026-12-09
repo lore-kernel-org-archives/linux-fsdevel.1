@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796859164;
-	b=b94XXIvt0QzlLEjC/6panIy+N1kOK32r56xDbNNWZY4Pys+AShEBnn5joCwtryGWbJrh
-	 H+UBeRSZuPkr0vkrfMZvAvbipp0BM3QHC2yWR5Xnx5S06tYOkBXXY+EEVSmEkfErHBvrb
-	 vEXX6JN3ePUaMCgGNst6BoP1eOrv0OeSXhs39dn8RkoqP6uYuVJti3f6F0oaamFFG8hX6
-	 nJPjfzDf0qxbn//336fMUEAM0TTsp/XsgpgDZFSIx+boMEIHs0a9UojqReX7fgRLTE3Hw
-	 3VYsnEsWgswSliill2htFGY9N8nHYK2CD9Dq62YiaBvfiYLgxtYcmo6nAM5whgtJ7tw==
+	t=1796860198;
+	b=qtpq47gP8in6Tf91pfCYiqwrKhiQ0l4FTnoPw08sLsk76Q0kIHgepZIaMn6VNNv7wQ93
+	 Vlr8KjzqdyYJ1EUXo/VQRC0kzssXTbeZFaVknehexhO89wD0mgQnujeqjuIx71Ft6i8IN
+	 o5wccB3f7wgiRweMmj+MjXbJSV2ZM449UIbxoRKZ52LEIk+T2Uf4kRP/iYzBHourbqCJn
+	 57Y1nUwwwfCdwjfuPb4mFzsX9cKWAfakalOxEw9paZKkQ7ViQN8zvxDuL8nZQfUu6Qo9S
+	 QlI5k8pwdBMN4Xo1GixslSEDX/Q9FG/khB6U1yRnIs3qOxnhmG4TRO/4J4usXWoHVwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796859164;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NmywevxAPRSvcdTz/jE9sxP46yj6D4dgA426hdI7hYU=;
-	b=J6LJwkYNCycvBTx97eC36ssfojnHieRyrO6HwbKeE954HC9mx2j4keeCMwSTyE4vSAYt
-	 rQ2yEcnh7wTIRMHWcXJyJlfyHLV7lqbJSkeB8mnC5v6yBKSzf1/udT7TBwYlB31UUd8pl
-	 T+G1svxh2lpvtrzP723hhDgwBbYGuXByA7ZxSH4eaudV7lEVItC6uAkPTjb916vMRIpAL
-	 6ncQt9i1aJC4hqcXmSFapX0lxvIyvZ6qG3R5L7CprRG4W5ZBOTojBl/6smL+IdOMyL/aa
-	 md1rZbIMlVm3E6kIqpFkCm97d+zh2MN1EShsjAerDFJy2nDPSA07cV9ZEeE+8UWkqiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796860198;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=oBX5VYJQoZ6bA2jAJAFTLYVlcDzc3ZWJjWIcTF+xCeY=;
+	b=tIC7Q9eaWXvf+uDNULB25NuiWyrjwIB9OFuJte/dKrUcfMq3zYereBqmUfdZNOG2qS5c
+	 JrS9fpfAJX07alZ3f0+DYfpZ0elEdW+p8e9vJGZG8QZvHuQrHHBPkn7QLoxX0bCfgHa5Z
+	 51tSo1d2rqusOo+mG46YohxgOnehPNNGdqk2M578ONj4z/+Bcjwac5zPsK0GaZS0nXfCT
+	 w3hEXMQgXYmrskRHAVTy36iWkF6q23/f45Uz5ZLLlj4AXQgswa5XlBgYZ7VCyJWi9jNJi
+	 yeIsSv90aZA9vsdAybBqC3uT3ZQkeyKlViJAJZPyCvVBbYJnPuLp21eyUjvjE8c+woQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1mFCXYp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LhGbeUkm;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBE75606A331
-	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 23:32:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF72C606A31D;
+	Wed,  9 Dec 2026 23:49:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF72C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1mFCXYp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D4BF1F00A04;
-	Wed,  9 Dec 2026 23:32:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796859164;
-	bh=NmywevxAPRSvcdTz/jE9sxP46yj6D4dgA426hdI7hYU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=J1mFCXYpMpveQL71qnzi7Ilis28zWK+eQZAfjIc8mPma5/ii/pqBnUuD//4CfMrht
-	 /wS4yj7lvnm1zt2jsmCKfC0gg31tXLRcoeK2C8m4n3KAGpdR//YeDAHlyxi4QJySHV
-	 zkisyX8J3CCLqmPTjdIzBXmTRhraYwlOw5EzKBIKrctQUp35lObjSPtfdPkAjXJvih
-	 u71A+gvKZksNlE5vsxVtxlTH0sjIbubkg2pULF9Kup6MqjrlECpaam0FsStbCnlSSm
-	 ncgF48Nv87XZy0VxwMhlpnMnYiHGtNgkrv66HT+DuBh2OiykGF30PO2XR1VCcF4yRM
-	 1D8IHmvUVLo/g==
-Date: Thu, 10 Dec 2026 00:32:41 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	linux-fsdevel <linux-fsdevel@vger.kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>
-Subject: Re: [PATCH] readdir: use a kernel buffer for getdents64 callbacks
-Message-ID: <20261210-fundort-erstmal-extrem-7f9cd166efdd@brauner>
-References: <gmail-patch-mxfisp81.sq98fpoypdr7@linux-foundation.org>
- <20261209-verzogen-bewandern-umstand-ac0fb6dfe361@brauner>
- <CAHk-=why5u8jUX_wRKTu6hFsbScC=gBaM92ZeZOoQ_FNkmAo5w@mail.gmail.com>
- <20261209-haftbar-rezitieren-zeitdokument-a04be71f339e@brauner>
- <CAHk-=wgny=0YHw5=ptM1=9V3jVTG4Spm9bcpgUy-017jdwnx9g@mail.gmail.com>
- <20261209-vertragen-testphasen-morsen-2a898122c40c@brauner>
- <CAHk-=whsgmBJoAxvu2byAYL2s_HAQ2qU-GT8d55Sfac+4pjsrQ@mail.gmail.com>
- <gmail-patch-mxgoihdn.ilzwl7hr41q9@linux-foundation.org>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LhGbeUkm
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=oBX5VYJQoZ6bA2jAJAFTLYVlcDzc3ZWJjWIcTF+xCeY=; b=LhGbeUkmY5z7qV1QAmlst/nvWK
+	Rm9cPRt/DiQwvXkxu8TeqpBqx6m2LTj+nLrNHB+1RKsH9UXkzRXdh7X52u5W8TLfmvloAb7nHPtKp
+	zo9PgjQ1jkT01F7yUNAIDDmq3y+nvc7fs5Xg44DTNCMGl8rvG6By7l4fAseYvXACFkIv7uHtJ0TDX
+	WdVPLrC62jyuP2kWJkhtq9ywU0ADF+/oidPX6ZM3EFGH9KTgvCRG7Crll+Te2q5T5y0MEmiNY6L5k
+	tK9KVZTapOjIwXkCVuR3OBN/Q+0IOmpxUPf+bAzaQBwwjoIj+wYyIxyh5n8rUlRMX7PZ/ZJduM7UU
+	Gt5fPAZg==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbRPx-0000000DSjo-3Ul1;
+	Wed, 09 Dec 2026 23:49:49 +0000
+Message-ID: <85d42e70-d38c-45da-aaf1-6b9640347fb3@infradead.org>
+Date: Wed, 9 Dec 2026 15:49:48 -0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -63,34 +58,63 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <gmail-patch-mxgoihdn.ilzwl7hr41q9@linux-foundation.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] docs: filesystems: proc: Document the nbcon flag in
+ /proc/consoles
+To: Chris Down <chris@chrisdown.name>, Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Petr Mladek <pmladek@suse.com>, John Ogness <john.ogness@linutronix.de>,
+ printk@lists.linux.dev, kernel-team@meta.com
+References: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 09, 2026 at 02:07:39PM -0800, Linus Torvalds wrote:
-> But here's a test patch in case anybody wants to try it (and find issues
-> with it).
 
-Crying a little for that fmode bit tbh.
 
-So I've got what I think is a decent enough approach.
-So it's your patches, my loop and then the EOF flag:
+On 12/9/26 1:26 PM, Chris Down wrote:
+> Since commit c83a20662dd0 ("proc: Add nbcon support for
+> /proc/consoles"), /proc/consoles shows an N among the flags of an nbcon
+> console, but the table in proc.rst was never updated. Let's do so.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git/log/?h=work.readdir.kbuf.eof
+Acked-by: Randy Dunlap <rdunlap@infradead.org>
+Tested-by: Randy Dunlap <rdunlap@infradead.org>
+Thanks.
 
-I moved the getdents64() bit into the shared getdents body so that
-getdents() and the compat variant get it as well. The one thing I found
-is that a directory that is removed after it was read to its end now
-returns 0 where it used to return ENOENT. I kept the ENOENT. I also
-added the generic procfs directories and overlayfs on top and a
-selftest.
+> ---
+>  Documentation/filesystems/proc.rst | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+> 
+> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
+> index fa7a468e8edf..7286f02369e4 100644
+> --- a/Documentation/filesystems/proc.rst
+> +++ b/Documentation/filesystems/proc.rst
+> @@ -1670,8 +1670,8 @@ To see which character device lines are currently used for the system console
+>  /dev/console, you may simply look into the file /proc/consoles::
+>  
+>    > cat /proc/consoles
+> -  tty0                 -WU (ECp)       4:7
+> -  ttyS0                -W- (Ep)        4:64
+> +  ttyS0                -W- (EC N  a)    4:64
+> +  tty0                 -WU (E   p  )    4:1
+>  
+>  The columns are:
+>  
+> @@ -1685,6 +1685,7 @@ The columns are:
+>  | flags              | * E = it is enabled                                   |
+>  |                    | * C = it is preferred console                         |
+>  |                    | * B = it is primary boot console                      |
+> +|                    | * N = it is an nbcon console                          |
+>  |                    | * p = it is used for printk buffer                    |
+>  |                    | * b = it is not a TTY but a Braille device            |
+>  |                    | * a = it is safe to use when cpu is offline           |
+> 
+> base-commit: a0ead7121d71c55e27bf89e312f26903315c3864
 
-So the numbers are acceptable.
-Note that my "readdir: look for '/' while copying the name" really makes
-a huge difference. I put the numbers in the commit message. I tried to
-clean it up a little but I'd leave it in. What I have there rn really
-performs well when have normal-sized directories and scales really well
-when they get larger.
-
-I say we run with this and see how far we get and defer the more violent
-hacks for later.
+-- 
+~Randy
