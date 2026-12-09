@@ -1,107 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828017;
-	b=k4FKF+I/h+HU61vxIIzSiCznF1jbAmXDhUCKGEhJ7ps8oFIK2WZ812iPwrxrr2qfdWsc
-	 MYIXe0G5dFGFgyZRcM28KMu2jPzgDo/VbTQeN43zoo4xlqhRkAaUHXPJjgUBDJnvc1Gnx
-	 v895Wcqt2q9VAMctn5lS6MOy8JqrXu7BF4GSaYdhky5uvDNT3NMKlES7VgD4YkB0KFeRD
-	 RlUrg4bSHolka3b2etcbb+W09Gq177O/bXBg4cJBqiNZlBN7zrUUm9SqghLk1koq6Bq2H
-	 4NvLVC2fMS8eqDlbaZcdUHshtUG5tSYGwwPgKlUyczVoIjSB5wJsae/p75uSjZBTD2Q==
+	t=1796828018;
+	b=0SXaC/x/fOE1LXytXkCxc6Qx7RsOASbtA4yYdY+XpCykesZO44wp4idTRdxhZoTKziRE
+	 GtPfGw3ytQJ0N6P84IYBzVrByVH34G2Kh//ioGi9jKhyz98hHFCXKOdxd5DTKMawHerO1
+	 ng/bdcnGYbf7WISicyyZjzLsgWuSn94qKonlM71tUmY3cO+DiWS8TfEl9yHKc8CcU+f7/
+	 k+6kbjXfHUUfLeoSSOfOUJNvH7mY8P7MOREUZxS93Fu01QfCKAfPtibfTbjwp2De+zESn
+	 n/LAOrmOSf+pdGzDzPciIxjsiHV9jksSFjabtg6CUOZHuiJ+8E3Sel5yno0EkZy+bNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828017;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GKHHDSiyqJM2bTXDFhp3xfoIPctZZ3WlZjzR4LQN6TI=;
-	b=gY6uJgjrl/6WqTmzoHlWVN3WCRtcRF6uXgGhZaY8mHFB4j13bT7+eWt/HLFdsML0voHP
-	 bqB4nujiSnwLlo9L7Od+8dvGKSQlWm5WeLYr6h4W/1iQyRgiWEQv7JbUE64OVPB408udc
-	 orFstgYbPi7omXwaRzbRc5sxc3JG/OyKVCUTqxs/4X0XhclhyLNXF0dUr91ipw9HlvsIh
-	 Vx3wUw9mvC7VfNbLz2MTdnF+izlcmBpt4RY09e3FxOPGHLjTm4poMiXFLLGAzCx2svrQN
-	 8k61qe/haQ6s7iYEojujLUuDWSInpokj+fAhD1mCPlhVVx4NHH7BbiiAK2h3R8SJnNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828018;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=uv/m8rv6QAfQsOWtvZ6ubve9K9R9U49rDdJC8X2EXdw=;
+	b=EfaKmNJrUU0fvPPxHfghJn2kireen/vqT49UNP7cLcrGs/VAr0oRr1skmG+24vHreKW9
+	 UomHSSchf+FkovCWbtCt64DGmCKAvO94Hc+SzO1DQaJfDrL2yv0k1ZCh6VGs8OYCJ7met
+	 5Q7MK5M1nz/fQuBg41hjh+ygFpR5Y6/oHMglZZPv3779k76gSil4U1be+pew6ZIVmtk3o
+	 Ks/R4Cpgo2EcBWrb5lJh51Xg/7c6Le9xBrJ2gUOne/Nmeb9JcYUY4DrGhJ+9OIO5Yd4Fv
+	 YTbu5Y8eBeJ6AkO56+UYwqqDcg0xvdfCy8DPV3sM22B4u3TJ4YuyE6w9zfPX/tYOcLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nCCITctv;
-	arc=none smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbw3yS5q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 577C2606DE1D
-	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 14:53:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 577C2606DE1D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7CD3606DE2C;
+	Wed,  9 Dec 2026 14:53:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nCCITctv
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so985600a12.1
-        for <linux-fsdevel@vger.kernel.org>; Wed, 09 Dec 2026 06:53:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796828016; x=1797432816; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GKHHDSiyqJM2bTXDFhp3xfoIPctZZ3WlZjzR4LQN6TI=;
-        b=nCCITctvbu8PR1KYDvsjuj+nCFT3Oup2siJpsakLht6bj7waraBxGpehdqx3eoyEmC
-         6xQU7h0oWl50iiU+E89vVzFysmD3AXFnW5VruYvNxDYLQlCkkjlbn62XsQhcX/y7NHcg
-         2vPwK/8x5FIfxUHSCw9PRPDPhdgtALBI7bAezfBoEvzIW1vfqckmkrCEYwzcL+JMxiq0
-         m47WTCAi5u90x5XbwKlkXoecZ6YhW4B/gtWqp2E9buvgrcFO+isIN0NCGX1ZmpnGqbRw
-         dnG2nnl+Rcry29o7KrdBAUZIm2V9fQQ6rwvMAXwsbaMXu946esLWNmRhbSm4cPVOye06
-         jySA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796828016; x=1797432816;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GKHHDSiyqJM2bTXDFhp3xfoIPctZZ3WlZjzR4LQN6TI=;
-        b=xaJ6VFpp8pAfiNEuzHk8vB8iCZB0y847bnHOSJ1tky8g/wBiF9REH9LTPRP8fIhvtr
-         YCdhmGaqeOD6K2CDYuEyUSTAtx9JvIla/ZR7HtXADwL4PJuRqKB+kKQ4x4evAYNDDKwp
-         fUJ9qdBbOs4kp5l7ubqx46nv1WPLVpM1joohALaZqM4fnGpkHc6iD9mXbweYbN4xS2CE
-         phqXH7anzj+tJvV0KGFQlC+d3PB2A3hysK1GxqAj0B4zF4cciSgx7SX+YzURbKUHCO7C
-         Ge/cs2+sapigeIUylgL0Hem77SsqZvgJjrMhT4wGLpiybI7UfiyXLxJWhKw8xZGEg1zx
-         gTPQ==
-X-Forwarded-Encrypted: i=1; AL+hErHhQGNtB3x0PUqyWBH9ayfXtVO8ZsJ06jGtVwAuEOpD8nK/qxgYSP9Xn95FhEAvURnl7qDYV/ekJf3jEEnj@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJW0GeTYBLsm30jaStw1tJFfQlwVN44sJQvtaQcwG48f2aOEsy
-	CuRKyLlvODSzPMiZ0yEEzjFgrmfo4gyZnrs7jPnhGjmvqZIJ/xltOfYPRjjoBECVtZhlrDsHKXX
-	rN+mVsbH9
-X-Gm-Gg: AZFdTZd0SJK3MThJRQ6XQlNU+O1K2atJ81R9IQxgd8QLFBDa1i7t+SouijH1ZsJSUUG
-	rrrTisryOKEQJL9jrgeTSFN3lB4oPXi2oD5j9twFcmiHghkMddjbGYR0vUvb0ljtNqhUc4i1GjC
-	xJSsJlRToioApvCMebs1fL6/TKaneB/p8yq1iQBhwQm3sPC3tyqXjToa9WsNQMY0rR/nA/r9tJR
-	e3pNqSafP4uFh1PIUI1AfGrn5jxjflE9zMk7khVPEaHDwDDuQKGKeOmuFjdFqBnMuxDN0EpjgOr
-	Y19N5OzRRZZ0fzCDkTzCE0GT+cS0xvVPc+4A5EQBl1FPTGsXtMcmz5VcnQPuk45G2ZBIrn/euXC
-	EAxYxEOIpJCRGnvUqQtF9uw0usjsF75G3BmiD1AV3C01Ou07ulZbwFsu4u43uKWlOvlBuxVWPhj
-	SD07Qdw7ppwf3aKd9JdHmnEGGpTYI4h3ikb2sHM+y5QhvHVYyjD2v5mIuS0Agb3Fbst57dMoRXc
-	8RN+lHkAve8PRNMgrFa3nh/bTu6XkjjTGNNEFeLcMD7BKGyhdxXLRjvzwkOujObtCNpiLkIZaQ6
-	YTgGEbv8IrtFvM8P3UNCTwSauuNmNs7BoWwtV25bMkW6WETcEznw5a+SusWfZqb24E8157NSszO
-	03KM=
-X-Received: by 2002:a05:6402:2420:b0:6b7:245a:a509 with SMTP id 4fb4d7f45d1cf-6be6600e7eamr1672944a12.40.1796828015719;
-        Wed, 09 Dec 2026 06:53:35 -0800 (PST)
-Received: from alex-t14g7.localdomain (tmo-084-240.customers.d1-online.com. [80.187.84.240])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be65e25416sm780299a12.1.2026.12.09.06.53.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:53:34 -0800 (PST)
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: brauner@kernel.org
-Cc: josef@toxicpanda.com,
-	stgraber@stgraber.org,
-	linux-fsdevel@vger.kernel.org,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Seth Forshee <sforshee@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Serge Hallyn <serge@hallyn.com>,
-	Natasha Klaus <natalie.klaus@runtimeverification.com>,
-	"Eric W. Biederman" <ebiederm@xmission.com>,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH 1/3] ipc: refuse IDs unmapped in the IPC namespace's user namespace
-Date: Wed,  9 Dec 2026 15:52:01 +0100
-Message-ID: <20261209145227.114323-2-alex@amutable.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209145227.114323-1-alex@amutable.com>
-References: <20261209145227.114323-1-alex@amutable.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbw3yS5q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB42E1F00AC3;
+	Wed,  9 Dec 2026 14:53:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796828018;
+	bh=uv/m8rv6QAfQsOWtvZ6ubve9K9R9U49rDdJC8X2EXdw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=lbw3yS5qAVq/5iXfDv6coqZo0nkuWW0oz/BCbxJImXZIfsHbgkr6OKfSommkN5+Gt
+	 qVWQZaErswr60jDjSJdC7Tz9zp6d9MbCcBuoYVhjeIOF9hZB3m30ObO/IkKbaX/s/5
+	 Xf6gRQEpHzAg79gBaTgj9/2BhSrE/hSYO5JJ6FCUOF8k8lP/QVPCOG4yNgwxT+QSvu
+	 3+8fU5P4HPVVeHF6TukUYXyXuJf+oM6FOIa8losZlphwOeBemR9ULA/9jyfb/nU/6c
+	 8pUzv6AIiuplQjIntTREZ8O7mMaKsMx6SvtX3q2Q8gKzOEdgfq42cBAxxGQR4xXI3j
+	 27XfMCf74Q23g==
+From: Christian Brauner <brauner@kernel.org>
+Date: Wed, 09 Dec 2026 15:51:56 +0100
+Subject: [PATCH RFC v3 13/26] apparmor: revalidate inherited files before
+ taking exec_update_lock
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -111,162 +53,233 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-work-exec-update_lock-v3-13-c581732d7247@kernel.org>
+References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
+In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: Jann Horn <jannh@google.com>, 
+ Linus Torvalds <torvalds@linux-foundation.org>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
+ selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
+ linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
+ David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7016; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=QYqOCKtTNCrxRwT6S8JJLpM9sBJt8vMnol93HM4Wwmg=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsozznLm2b6XfxLp6agY6Ga5RMuTJAfKakr0
+ /heybF2O4GJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrKAAKCRCOsFbVPuyx
+ LWcxEADZ3LOQb7I4L+s6mSCfWXYg53h1rlV1XfMMmgpEkcTIQ1QepWzZAPJWz6StMSEHH+qyznq
+ 8jpzYtZZfKQEy5nTj/xgshWTma1QRhj8FmZyGTYz0TKvYSpJp/9ol29bf3WQPdBKHmN9sYERFlt
+ 6+tjUixCdqb+jwgT2u/fuOX7F8n2antHrgWN6bjXtRxkxMPTFHFp5NVaB/Fv1c1Ig47FpH6dQTA
+ kimKpyMspnvye5PtWOg8AL7J69RynKCfSxaDkLShOTYGoYrHJMipV/xNw7I89tSR1IhsCMAqrC6
+ 9QnT7IXdpSfAwLRLTzhilGwQFA5ZwCNgXaqZ5bne1TN2FXwjpUyfGA5lDb9TLe45htyTlOq0MfW
+ /nSqdFhbUGxmSBBBNT0YzrxlzX4iLu5vbT/QjJem7aMWs8WBkm7Kzb3PfVkj0829XyGIoLq1H/8
+ ZjjT3few8J6T5TwRZ5LrfjpFIK3IUqwU0LuF7nW22/nzciQlyCe4+CSFrtnvIIcI4VOxIsD+Kpc
+ US4ZRdloWkZlmd3L5yzX8ed/82acqt9qjG4h5pRd4rPNKGlzZ+mNAXMMDXc0S7pWvfB7cIjAhBI
+ A6PMNhlZYM1WLTh4agVAvADS0cBDzSWEvbu425r6yH4t4+YuUT6oFrKCZ4LX0l3TR+phOq+q5Hi
+ rpRc//n8yckP21A==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-A task in an IPC namespace whose user namespace does not own it can
-create SysV objects there, or IPC_SET them, with ids the owning user
-namespace does not map. Its root then sees them as overflowuid.
+When an exec changes the profile aa_inherit_files() revalidates the
+controlling terminal and the inherited files against the new label.
+Everything the new label isn't allowed to use is taken away from the
+task. This is done from apparmor_bprm_committing_creds() which runs with
+exec_update_lock held for writing.
 
-Fail with -EOVERFLOW instead, as the VFS does for inodes and as mqueue
-already does.
+Taking a file away closes it and so calls its ->flush() method which can
+block waiting on the filesystem. So a hung filesystem blocks everyone
+who needs the exec_update_lock of that task. And a FUSE server that
+looks at the task it serves the flush request for deadlocks:
 
-Cc: Andrew Morton <akpm@linux-foundation.org>
-Cc: Manfred Spraul <manfred@colorfullife.com>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
-Signed-off-by: Alexander Mikhalitsyn <alex@amutable.com>
+  exec                                 FUSE server
+  begin_new_exec()
+    exec_mmap()
+      down_write(exec_update_lock)
+    security_bprm_committing_creds()
+      aa_inherit_files()
+        replace_fd()
+          filp_close()
+            fuse_flush()
+                                       do_task_stat()
+                                         down_read(exec_update_lock)
+
+With a FUSE server that reads /proc/<pid>/stat of the task that sent the
+flush request the exec hangs until the server is killed:
+
+  task:aa-target       state:S pid:98
+  Call Trace:
+   __schedule+0x53e/0x13f0
+   schedule+0x36/0x100
+   request_wait_answer+0x1a9/0x320
+   fuse_chan_send+0x110/0x250
+   fuse_flush+0x1af/0x1f0
+   filp_flush+0x33/0x90
+   filp_close+0x12/0x30
+   aa_inherit_files+0x191/0x2a0
+   apparmor_bprm_committing_creds+0x61/0x90
+   security_bprm_committing_creds+0x19/0x30
+   begin_new_exec+0x6dc/0xf90
+   load_elf_binary+0x12a/0x1990
+   bprm_execve+0x39d/0x870
+   do_execveat_common.isra.0+0x165/0x180
+   __x64_sys_execve+0x38/0x50
+   do_syscall_64+0x110/0x600
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+  task:aa-fuse         state:D pid:97
+  Call Trace:
+   __schedule+0x53e/0x13f0
+   schedule+0x36/0x100
+   schedule_preempt_disabled+0x11/0x20
+   rwsem_down_read_slowpath+0x186/0x5f0
+   down_read_killable+0x78/0x1b0
+   do_task_stat+0x87/0x10c0
+   proc_single_show+0x67/0xe0
+   seq_read_iter+0x11c/0x480
+   seq_read+0x127/0x1c0
+   vfs_read+0xd8/0x4a0
+   ksys_read+0x7c/0x110
+   do_syscall_64+0x110/0x600
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+The flush is a forced request so the exec can't even be killed while it
+waits for the reply.
+
+This is the same problem that commit e780259b54e6 ("exec:
+do_close_on_exec() before taking exec_update_lock") fixed for
+close-on-exec files.
+
+Fix this by moving the revalidation of the inherited files into the new
+bprm_revalidate_files hook which is called before exec_update_lock is
+taken.
+
+Fixes: 6650527444da ("proc: protect ptrace_may_access() with exec_update_lock (part 1)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- ipc/msg.c  |  2 +-
- ipc/sem.c  |  2 +-
- ipc/shm.c  |  2 +-
- ipc/util.c | 35 ++++++++++++++++++++++++++++-------
- ipc/util.h |  3 ++-
- 5 files changed, 33 insertions(+), 11 deletions(-)
+ security/apparmor/file.c         | 13 ++++++++++---
+ security/apparmor/include/file.h |  1 +
+ security/apparmor/lsm.c          | 29 ++++++++++++++++++++++++++++-
+ 3 files changed, 39 insertions(+), 4 deletions(-)
 
-diff --git a/ipc/msg.c b/ipc/msg.c
-index 4630645d37bf..a13085e56815 100644
---- a/ipc/msg.c
-+++ b/ipc/msg.c
-@@ -441,7 +441,7 @@ static int msgctl_down(struct ipc_namespace *ns, int msqid, int cmd,
- 		}
+diff --git a/security/apparmor/file.c b/security/apparmor/file.c
+index baca370ddfc0..71fd10a5f18b 100644
+--- a/security/apparmor/file.c
++++ b/security/apparmor/file.c
+@@ -677,8 +677,15 @@ int aa_file_perm(const char *op, const struct cred *subj_cred,
+ 	return error;
+ }
  
- 		ipc_lock_object(&msq->q_perm);
--		err = ipc_update_perm(perm, ipcp);
-+		err = ipc_update_perm(ns, perm, ipcp);
- 		if (err)
- 			goto out_unlock0;
- 
-diff --git a/ipc/sem.c b/ipc/sem.c
-index b16a877911e9..985e8fb4448d 100644
---- a/ipc/sem.c
-+++ b/ipc/sem.c
-@@ -1627,7 +1627,7 @@ static int semctl_down(struct ipc_namespace *ns, int semid,
- 		goto out_up;
- 	case IPC_SET:
- 		sem_lock(sma, NULL, -1);
--		err = ipc_update_perm(&semid64->sem_perm, ipcp);
-+		err = ipc_update_perm(ns, &semid64->sem_perm, ipcp);
- 		if (err)
- 			goto out_unlock0;
- 		sma->sem_ctime = ktime_get_real_seconds();
-diff --git a/ipc/shm.c b/ipc/shm.c
-index 83ac223352ba..471f569a1bfd 100644
---- a/ipc/shm.c
-+++ b/ipc/shm.c
-@@ -1006,7 +1006,7 @@ static int shmctl_down(struct ipc_namespace *ns, int shmid, int cmd,
- 		goto out_up;
- 	case IPC_SET:
- 		ipc_lock_object(&shp->shm_perm);
--		err = ipc_update_perm(&shmid64->shm_perm, ipcp);
-+		err = ipc_update_perm(ns, &shmid64->shm_perm, ipcp);
- 		if (err)
- 			goto out_unlock0;
- 		shp->shm_ctim = ktime_get_real_seconds();
-diff --git a/ipc/util.c b/ipc/util.c
-index 1737d776bc08..3dc83e46411d 100644
---- a/ipc/util.c
-+++ b/ipc/util.c
-@@ -332,18 +332,31 @@ int ipc_addid(struct ipc_ids *ids, struct kern_ipc_perm *new, int limit)
-  * @ids: ipc identifier set
-  * @ops: the actual creation routine to call
-  * @params: its parameters
-+ * @locked: whether the caller holds ids->rwsem as a writer already
-  *
-  * This routine is called by sys_msgget, sys_semget() and sys_shmget()
-- * when the key is IPC_PRIVATE.
-+ * when the key is IPC_PRIVATE, and by ipcget_public() when the key is not
-+ * used yet.
+-static void revalidate_tty(const struct cred *subj_cred, struct aa_label *label)
++/**
++ * aa_revalidate_tty - revalidate the controlling tty on exec
++ * @subj_cred: the new credentials of the exec
 + *
-+ * The object gets the caller's euid and egid as its owner and creator.
-+ * Like a filesystem does for a new inode (fsuidgid_has_mapping()), only
-+ * allow that if they are mapped in the user namespace that owns @ns.
-  */
- static int ipcget_new(struct ipc_namespace *ns, struct ipc_ids *ids,
--		const struct ipc_ops *ops, struct ipc_params *params)
-+		      const struct ipc_ops *ops, struct ipc_params *params,
-+		      bool locked)
++ * Reset the controlling tty if the new label may not use it.
++ */
++void aa_revalidate_tty(const struct cred *subj_cred)
  {
- 	int err;
++	struct aa_label *label;
+ 	struct tty_struct *tty;
+ 	int drop_tty = 0;
  
--	down_write(&ids->rwsem);
-+	if (!kuid_has_mapping(ns->user_ns, current_euid()) ||
-+	    !kgid_has_mapping(ns->user_ns, current_egid()))
-+		return -EOVERFLOW;
-+
-+	if (!locked)
-+		down_write(&ids->rwsem);
- 	err = ops->getnew(ns, params);
--	up_write(&ids->rwsem);
-+	if (!locked)
-+		up_write(&ids->rwsem);
- 	return err;
- }
+@@ -686,6 +693,7 @@ static void revalidate_tty(const struct cred *subj_cred, struct aa_label *label)
+ 	if (!tty)
+ 		return;
  
-@@ -412,7 +425,7 @@ static int ipcget_public(struct ipc_namespace *ns, struct ipc_ids *ids,
- 		if (!(flg & IPC_CREAT))
- 			err = -ENOENT;
- 		else
--			err = ops->getnew(ns, params);
-+			err = ipcget_new(ns, ids, ops, params, true);
- 	} else {
- 		/* ipc object has been locked by ipc_findkey() */
++	label = aa_get_newest_cred_label(subj_cred);
+ 	spin_lock(&tty->files_lock);
+ 	if (!list_empty(&tty->tty_files)) {
+ 		struct tty_file_private *file_priv;
+@@ -701,6 +709,7 @@ static void revalidate_tty(const struct cred *subj_cred, struct aa_label *label)
+ 	}
+ 	spin_unlock(&tty->files_lock);
+ 	tty_kref_put(tty);
++	aa_put_label(label);
  
-@@ -671,22 +684,30 @@ int ipcget(struct ipc_namespace *ns, struct ipc_ids *ids,
- 			const struct ipc_ops *ops, struct ipc_params *params)
- {
- 	if (params->key == IPC_PRIVATE)
--		return ipcget_new(ns, ids, ops, params);
-+		return ipcget_new(ns, ids, ops, params, false);
- 	else
- 		return ipcget_public(ns, ids, ops, params);
- }
+ 	if (drop_tty)
+ 		no_tty();
+@@ -725,8 +734,6 @@ void aa_inherit_files(const struct cred *cred, struct files_struct *files)
+ 	bool devnull_tried = false;
+ 	unsigned int n = 0;
+ 
+-	revalidate_tty(cred, label);
+-
+ 	/*
+ 	 * Revalidate access to inherited open files. Each file is
+ 	 * revalidated holding only a reference to it, with no locks
+diff --git a/security/apparmor/include/file.h b/security/apparmor/include/file.h
+index 1614c07fc53e..807e8e49f36a 100644
+--- a/security/apparmor/include/file.h
++++ b/security/apparmor/include/file.h
+@@ -101,6 +101,7 @@ int aa_file_perm(const char *op, const struct cred *subj_cred,
+ 		 u32 request, bool in_atomic);
+ 
+ void aa_inherit_files(const struct cred *cred, struct files_struct *files);
++void aa_revalidate_tty(const struct cred *subj_cred);
+ 
  
  /**
-  * ipc_update_perm - update the permissions of an ipc object
-+ * @ns:  the ipc namespace of the object.
-  * @in:  the permission given as input.
-  * @out: the permission of the ipc to set.
+diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
+index eaebc3c60c5a..e3d047f18be2 100644
+--- a/security/apparmor/lsm.c
++++ b/security/apparmor/lsm.c
+@@ -950,6 +950,26 @@ static int apparmor_setprocattr(const char *name, void *value,
+ 	return -EINVAL;
+ }
+ 
++/**
++ * apparmor_bprm_revalidate_files - revalidate inherited files on exec
++ * @bprm: binprm for the exec  (NOT NULL)
 + *
-+ * As with chown() on a filesystem, the new owner and group must be mapped
-+ * in the user namespace that owns @ns.
-  */
--int ipc_update_perm(struct ipc64_perm *in, struct kern_ipc_perm *out)
-+int ipc_update_perm(struct ipc_namespace *ns, struct ipc64_perm *in,
-+		    struct kern_ipc_perm *out)
- {
- 	kuid_t uid = make_kuid(current_user_ns(), in->uid);
- 	kgid_t gid = make_kgid(current_user_ns(), in->gid);
- 	if (!uid_valid(uid) || !gid_valid(gid))
- 		return -EINVAL;
-+	if (!kuid_has_mapping(ns->user_ns, uid) ||
-+	    !kgid_has_mapping(ns->user_ns, gid))
-+		return -EOVERFLOW;
++ * Called before exec_update_lock is taken as closing files may block in
++ * the filesystem.
++ */
++static void apparmor_bprm_revalidate_files(const struct linux_binprm *bprm)
++{
++	struct aa_label *label = aa_current_raw_label();
++	struct aa_label *new_label = cred_label(bprm->cred);
++
++	/* bail out if unconfined or not changing profile */
++	if ((new_label->proxy == label->proxy) ||
++	    (unconfined(new_label)))
++		return;
++
++	aa_inherit_files(bprm->cred, current->files);
++}
++
+ /**
+  * apparmor_bprm_committing_creds - do task cleanup on committing new creds
+  * @bprm: binprm for the exec  (NOT NULL)
+@@ -964,7 +984,13 @@ static void apparmor_bprm_committing_creds(const struct linux_binprm *bprm)
+ 	    (unconfined(new_label)))
+ 		return;
  
- 	out->uid = uid;
- 	out->gid = gid;
-diff --git a/ipc/util.h b/ipc/util.h
-index a55d6cebe6d3..38d82b2468fd 100644
---- a/ipc/util.h
-+++ b/ipc/util.h
-@@ -177,7 +177,8 @@ struct kern_ipc_perm *ipc_obtain_object_idr(struct ipc_ids *ids, int id);
+-	aa_inherit_files(bprm->cred, current->files);
++	/*
++	 * A session leader that loses its controlling tty hangs up its
++	 * foreground process group and so itself. That has to happen after
++	 * the signal handlers have been reset so the tty isn't revalidated
++	 * together with the inherited files.
++	 */
++	aa_revalidate_tty(bprm->cred);
  
- void kernel_to_ipc64_perm(struct kern_ipc_perm *in, struct ipc64_perm *out);
- void ipc64_perm_to_ipc_perm(struct ipc64_perm *in, struct ipc_perm *out);
--int ipc_update_perm(struct ipc64_perm *in, struct kern_ipc_perm *out);
-+int ipc_update_perm(struct ipc_namespace *ns, struct ipc64_perm *in,
-+		    struct kern_ipc_perm *out);
- struct kern_ipc_perm *ipcctl_obtain_check(struct ipc_namespace *ns,
- 					     struct ipc_ids *ids, int id, int cmd,
- 					     struct ipc64_perm *perm, int extra_perm);
+ 	current->pdeath_signal = 0;
+ 
+@@ -1860,6 +1886,7 @@ static struct security_hook_list apparmor_hooks[] __ro_after_init = {
+ 	LSM_HOOK_INIT(cred_transfer, apparmor_cred_transfer),
+ 
+ 	LSM_HOOK_INIT(bprm_creds_for_exec, apparmor_bprm_creds_for_exec),
++	LSM_HOOK_INIT(bprm_revalidate_files, apparmor_bprm_revalidate_files),
+ 	LSM_HOOK_INIT(bprm_committing_creds, apparmor_bprm_committing_creds),
+ 	LSM_HOOK_INIT(bprm_committed_creds, apparmor_bprm_committed_creds),
+ 
+
 -- 
-2.47.3
+2.53.0
 
