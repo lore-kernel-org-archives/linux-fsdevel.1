@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.82
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839878;
-	b=j3f2W7lC4Tuzqq7VBxBEX9T77ZJ0GBmNNT0LMdWjGfj57wSGT4F3M/7dBKYOnUAYBOHy
-	 Z8lLqfnHypE4A1rfBDRbTDX9fhda6EKfvfw0uOkKg9nl4Sb5XezMnDED49WN8pdQE6A2w
-	 1Ma3XoCNaPsgNGgl5Qhf6B3sppnIODCGlYjRzh2ZUlUYoB4WnzvTWmcCYcgD6mk7C0NYW
-	 fKxQfL0GVhWtY6tBIY1mUqNXve3SLRSezeVOgJky+FBCoTkdfqpNzxbPoww0x8yCE1mwV
-	 Vzy5AjQ1Si9z3VJQ8CJ02vJJkZtLFaHzpKoAwh6/GIS/amWoMkQkOAHewceg8Zvq7kg==
+	t=1796839884;
+	b=bzso/SeQl+9HrHTZ86Sn/twu2Ye2aOM2e0MLPFhT/+hSDs+DqqJBnXRlc0AmqhySNj9l
+	 uNiTzTRdmQPmZZ3wQ9i7fOwgtX+XDdN+ija/s/QkqI40IOkkhndkC/kiobpQ/pBJ1pV5y
+	 OklsWIiMXqDX5N5EpAz+NJ4fnW2w5Vn/95rYjIb/MMPRwroEAumw7XAwivEReQS5Onc2D
+	 AZ/8MZmM5rndnoFuN/+doVdxX8vjc1onO5xwTqskfHem00i6035NU+vMNAGsOdzs8oiRs
+	 pd3HSB/h1KwvSvmrWGj/fo+iUmAJKMBbHm89crJ24ta5VNm74f8zmymFoYEDa9S7QVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796839884;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=uNm1+p7uU7OCQechYd9xkQB8+JkSQYfXthjznI5dZV8=;
-	b=UR3k1dDaN8BwCVX6kpoFKKGcg3oVb6jVk4KZ4suOtUM9qAEOD1oA7Ne1IMFOON+XPXlS
-	 Y6ZrPtdcPW5bDCgLg2rR1X5UuydC/+osglrEoDsqLoFxvSUuFgUHSz7T1pV1Lm+DiihUA
-	 9wQyiJi4YaohdrwB2Hs+/RB9+PygaF3UHlBS/w/2ps7+UUX2crgnSII5ZFpaLL+5tjr+T
-	 S1sW8vFXPoBrAq4USzOwbOF8Lnak+3Vw44mLRYL3zI/ALlGxaEY34woelm0gtprcqJat/
-	 pKZE0W1GIKh9MyqnzE7tYWjTzXzJ8K2fqXzbNmRcsjyvVicnfS5lHxSnEyrfwIeQRlw==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/MTPuVhqpR1mrP0mFl6qD/J/OV5HnNQWtLRvfUMwajY=;
+	b=YbAlKCbYCmIIu3Jj6Ljf3UfsRhLFhq4RGse8qYoz4jmzH1DsFSCIFdKTonC6twqMMLme
+	 +vP77yBWhpbncbY5oLtAaiHtOI+uZyJeysatv5/X4LmHgFf639a8K1DXNhrpmcl1uu1kz
+	 3LTvHh9BgVbm1O6Wzv/GkLsymU5/lK/Or+xGGDKHfhrMYxmvuEq4wvN3aqKQz0B9g5yLT
+	 36UCQY+BLnR5VOv9K8Xqakfwe0DGg1KHGA4ppjdb72U0YNcGzOmqOrxMf3M4UX1Z68vsV
+	 A4mFqm6x8oWRabPYBRYfkry2iFAX9Rud27pil0yciwB8cqHEdwYGopQRafONyeWR74Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Ofgy/Vts";
-	arc=none smtp.remote-ip=95.215.58.82
-Received: from mta1.migadu.com (unknown [95.215.58.82])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kEQCU2Um;
+	arc=none smtp.remote-ip=91.218.175.130
+Received: from mta0.migadu.com (out-130.mta0.migadu.com [91.218.175.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D71A606A323
-	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 18:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D71A606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D333606A31D
+	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 18:11:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D333606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ofgy/Vts
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kEQCU2Um
 X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=9wfdQ4uBLFL1b7pys9ARI4me2QR1NCDPW5eaqGhC3no=;
+DKIM-Signature: a=rsa-sha256; bh=vUqiArJanWLgSUR12bKQWUf1/xi1PVmM7SoGgi2hdvI=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796839873; v=1; x=1797444673;
- b=Ofgy/Vts57Y/cPb7YsZpekAHlYjU8cLhz4HH6I05t6AZli5qUmTPa3Uq3IIHtK4MneU4BVM8
- hx7ASW+DY7NO5UOBdqcuGz/OtITKhRYTyuUZN/wW/T/kjEk6UkYLk9RHDZbLaplVIF5AmnmN+9F
- gKjxf3UndA0WtHZPFDJyXyOI=
+ t=1796839879; v=1; x=1797444679;
+ b=kEQCU2UmVR551BCGl5MB0fHH5llrEsRmPSGqTyEv6Dwcbt/nz1YjtNWHurKFWRwdsmPOjWKR
+ 0WvMctR1Ve4e2Ht7+Hp5Ni4/9xGD8c26o4W9UD/4u9V7cjsGwbP/VFHaf1VCQCDq6GNI3lNw7ci
+ MrwrRddOEYEC1GjU0JMWZs68=
 X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 2b2db40c8d25bffe;
-	Wed, 09 Dec 2026 18:11:13 +0000
-X-Mizu-Trace-ID: 2b2db40c8d25bffe
+Received: by mta10.migadu.com with ESMTPS id 2b5b1de3564b1334;
+	Wed, 09 Dec 2026 18:11:19 +0000
+X-Mizu-Trace-ID: 2b5b1de3564b1334
 X-Migadu-Flow: FLOW_OUT
 From: wen.yang@linux.dev
 To: Joel Granados <joel.granados@kernel.org>,
@@ -53,10 +54,12 @@ To: Joel Granados <joel.granados@kernel.org>,
 Cc: Wen Yang <wen.yang@linux.dev>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/6] sysctl: move poll out of struct ctl_table and add priv
-Date: Thu, 10 Dec 2026 02:10:43 +0800
-Message-Id: <cover.1796838508.git.wen.yang@linux.dev>
+Subject: [PATCH 1/6] sysctl: factor out the registration body
+Date: Thu, 10 Dec 2026 02:10:44 +0800
+Message-Id: <5af791fffcd49cc634ff0f718bb1fd3f73d5db48.1796838508.git.wen.yang@linux.dev>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <cover.1796838508.git.wen.yang@linux.dev>
+References: <cover.1796838508.git.wen.yang@linux.dev>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -70,66 +73,118 @@ Content-Transfer-Encoding: 8bit
 
 From: Wen Yang <wen.yang@linux.dev>
 
-Following the feedback on the rfc patch[1], the stride approach is gone
-and the min/max conversion is a separate, later step. This series makes
-the handler context possible without extra1/extra2 in the sysctl core,
-fixes one caller that the current overloading breaks, and adds a check
-for what is left.
+The body of __register_sysctl_table() will also be used by the poll
+registration that follows.  Move it into __register_sysctl() and let
+the existing function be a one line wrapper.  No behaviour change.
 
-Patch 1 only moves the body of __register_sysctl_table() into
-__register_sysctl() so the poll registration can reuse it. No
-behaviour change.
+Signed-off-by: Wen Yang <wen.yang@linux.dev>
+---
+ fs/proc/proc_sysctl.c | 85 +++++++++++++++++++++++--------------------
+ 1 file changed, 46 insertions(+), 39 deletions(-)
 
-Patch 2 keeps poll state out of struct ctl_table. Only utsname's
-hostname and domainname use it, so a pollable table gets a separately
-allocated slot array (one slot per entry), pointed to by the header.
-On 64-bit, struct ctl_table shrinks from 56 to 48 bytes, while struct
-ctl_table_header grows by one pointer - once per registration - and only
-pollable tables pay for table_size slots. Following Joel's suggestion,
-this helps offset the size of priv.
-
-Patch 3 covers patch 2 with a selftest on test_sysctl and depends on
-it.
-
-Patch 4 adds void *priv. extra1 and extra2 stay, so callers can move
-one at a time, and with patch 2 struct ctl_table keeps its current
-size.
-
-Patch 5 is a bug fix that needs priv. parport_proc_register() stores
-the port in extra1 of every per-port entry, including "spintime",
-which uses extra1 and extra2 as its min and max. Moving the port to
-priv leaves the bounds alone.
-
-Patch 6 adds a context mode Coccinelle script that reports the callers
-which still keep context in extra1/extra2.
-
-Based on v7.4-rc6.
-
-[1] https://lore.kernel.org/all/awgj9tL-yAMS14zy@hobbes/
-
-Wen Yang (6):
-  sysctl: factor out the registration body
-  sysctl: move poll state out of struct ctl_table
-  sysctl: test poll wakeups with test_sysctl
-  sysctl: add priv to struct ctl_table
-  parport: keep the port context out of extra1/extra2
-  scripts/coccinelle: add check for ctl_table context in extra1/extra2
-
- drivers/parport/procfs.c                      |  18 +-
- fs/proc/proc_sysctl.c                         | 189 +++++++++++++-----
- include/linux/sysctl.h                        |  42 ++--
- kernel/utsname_sysctl.c                       |  15 +-
- lib/test_sysctl.c                             |  47 ++++-
- .../api/sysctl/sysctl_priv_context.cocci      | 117 +++++++++++
- tools/testing/selftests/sysctl/.gitignore     |   2 +
- tools/testing/selftests/sysctl/Makefile       |   7 +-
- tools/testing/selftests/sysctl/sysctl.sh      |  19 ++
- tools/testing/selftests/sysctl/sysctl_poll.c  |  99 +++++++++
- 10 files changed, 462 insertions(+), 93 deletions(-)
- create mode 100644 scripts/coccinelle/api/sysctl/sysctl_priv_context.cocci
- create mode 100644 tools/testing/selftests/sysctl/.gitignore
- create mode 100644 tools/testing/selftests/sysctl/sysctl_poll.c
-
+diff --git a/fs/proc/proc_sysctl.c b/fs/proc/proc_sysctl.c
+index eeebf813668e..cffc0ee75923 100644
+--- a/fs/proc/proc_sysctl.c
++++ b/fs/proc/proc_sysctl.c
+@@ -1326,6 +1326,51 @@ static struct ctl_dir *sysctl_mkdir_p(struct ctl_dir *dir, const char *path)
+ 	return dir;
+ }
+ 
++static struct ctl_table_header *
++__register_sysctl(struct ctl_table_set *set, const char *path,
++		  const struct ctl_table *table, size_t table_size)
++{
++	struct ctl_table_root *root = set->dir.header.root;
++	struct ctl_table_header *header;
++	struct ctl_dir *dir;
++	struct ctl_node *node;
++
++	header = kzalloc(sizeof(struct ctl_table_header) +
++			 sizeof(struct ctl_node)*table_size, GFP_KERNEL_ACCOUNT);
++	if (!header)
++		return NULL;
++
++	node = (struct ctl_node *)(header + 1);
++	init_header(header, root, set, node, table, table_size);
++	if (sysctl_check_table(path, header))
++		goto fail;
++
++	spin_lock(&sysctl_lock);
++	dir = &set->dir;
++	/* Reference moved down the directory tree get_subdir */
++	dir->header.nreg++;
++	spin_unlock(&sysctl_lock);
++
++	dir = sysctl_mkdir_p(dir, path);
++	if (IS_ERR(dir))
++		goto fail;
++	spin_lock(&sysctl_lock);
++	if (insert_header(dir, header))
++		goto fail_put_dir_locked;
++
++	drop_sysctl_table(&dir->header);
++	spin_unlock(&sysctl_lock);
++
++	return header;
++
++fail_put_dir_locked:
++	drop_sysctl_table(&dir->header);
++	spin_unlock(&sysctl_lock);
++fail:
++	kfree(header);
++	return NULL;
++}
++
+ /**
+  * __register_sysctl_table - register a leaf sysctl table
+  * @set: Sysctl tree to register on
+@@ -1373,45 +1418,7 @@ struct ctl_table_header *__register_sysctl_table(
+ 	struct ctl_table_set *set,
+ 	const char *path, const struct ctl_table *table, size_t table_size)
+ {
+-	struct ctl_table_root *root = set->dir.header.root;
+-	struct ctl_table_header *header;
+-	struct ctl_dir *dir;
+-	struct ctl_node *node;
+-
+-	header = kzalloc(sizeof(struct ctl_table_header) +
+-			 sizeof(struct ctl_node)*table_size, GFP_KERNEL_ACCOUNT);
+-	if (!header)
+-		return NULL;
+-
+-	node = (struct ctl_node *)(header + 1);
+-	init_header(header, root, set, node, table, table_size);
+-	if (sysctl_check_table(path, header))
+-		goto fail;
+-
+-	spin_lock(&sysctl_lock);
+-	dir = &set->dir;
+-	/* Reference moved down the directory tree get_subdir */
+-	dir->header.nreg++;
+-	spin_unlock(&sysctl_lock);
+-
+-	dir = sysctl_mkdir_p(dir, path);
+-	if (IS_ERR(dir))
+-		goto fail;
+-	spin_lock(&sysctl_lock);
+-	if (insert_header(dir, header))
+-		goto fail_put_dir_locked;
+-
+-	drop_sysctl_table(&dir->header);
+-	spin_unlock(&sysctl_lock);
+-
+-	return header;
+-
+-fail_put_dir_locked:
+-	drop_sysctl_table(&dir->header);
+-	spin_unlock(&sysctl_lock);
+-fail:
+-	kfree(header);
+-	return NULL;
++	return __register_sysctl(set, path, table, table_size);
+ }
+ 
+ /**
 -- 
 2.25.1
 
