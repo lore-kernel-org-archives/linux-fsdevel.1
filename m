@@ -1,73 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796853636;
-	b=sNZs/oquU1AFzRpOguposW5euRpV4kfFhga8fe36YGjFlYlZ4IOWyQy0XbsqwmGAtX11
-	 9GPfFmCKQcr50aUbCeQYngkefpkCnZOb9l7QTkuFN1PexysvMabFPnxnfC85bHrJaYZCB
-	 XKJM0fRmrzC/fGuz98KOxiaTnIMFDAPO+7LHdtDvH3AH+9cZvYNV3mtmXSq1Xh3YtCP9y
-	 vzH+O6Ry81zTMfpQCQzccf9pRGGb6FlMNDo686HBZLq1OJhhkDxWTV6fvIrDJaL1Z9L0s
-	 1bAwidmDbrk/seg6LKj5HfC8I+/qy2tQ+LG79HKDISSG+L0nAxk++yotxmdeHeNTCIA==
+	t=1796854063;
+	b=WorA+UeDdk+KPGc2MS7mW3HH2yYnAGhXpCHPUAOYiglIEruyAJdvaGNkGYK6SX+BBgQF
+	 4ElHMHDmvTNjQkKC5wIIz6bBVQeod3FQ+rKqgVxy0aqFpFc4cIk9ou+zefVbT+t5aNZR2
+	 nGmjNDuf61JcczG5aJGufI0lisIjboT3PQZ5/5tUXfrKlJeFHoqccJH7Qt8vEc25ocgGI
+	 xrO4uYyk1zesGaaXyJ6PFRi3QUPbxuqfY8B8V5qiEIk5GqUh4GcUp1Za0JuvPLITxrEpU
+	 tHet8BpCYbmvk544JZG++YTDRlAPWtu07Dza4rpgW8vU6jEDyUg/NBz6w9hWawiELnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796853636;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=60LTTC9bDxfTMVK0Wb2YUPdZ/XtN9mk6vVcWrm4fvE0=;
-	b=CmQNGASh+bBKvPa41lklLrrnGo7108gUwlkQ3qjGtrrsS/cD8CSvOWQd8Creou+BgJX1
-	 m8O6A911X/XFYnMYuNVgqII2k9rA1/o6tTMr39k1/fLUYMZnVBhw75T2vSKjFAK4yo058
-	 rA097SKmr55pEHPeQZWfW5w4n4gRF82ak8NqSjwxHkpwRu6UDyRU0gbEti9vFbMQG8u/1
-	 AdWMXnMWj661jr+yP9SxC0aC/qG35W0Awdxg5GO4/SSHqBR48fOuVOqjNpXYqBowuLks+
-	 hTi1XtJUbLOnuBGRIJfAFnUK9yTHuNVi17o/17mKjkNMM11+fp6RUSVLGIztB2fDwpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796854063;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Date:Message-ID:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=VijhtswuFZOG+ZcbjFYuaS4Wk8AFLqKCM3Z5ql2rArU=;
+	b=VtV+FS570Vtryt17H+tgcrVdU5nR9lBABrSTuMOtPshhnwFExocVWKmEu5a3lwIkf8HC
+	 hrW8YMwQj4/TOvbIIBIPTw9MMWy9wuERN/zto410kppoxNoado2QuVJZ74UdhwjVCTGv9
+	 ZcZ+wsR1lzrHdji4ktd2CHhqcAYz9nBLlTJ4tbr6lUX/l7pjnCAVoigH7v8NDwSjYUiCd
+	 3X8oW1kisyOnVUxtvUXyhAr9tCpOwEBcCEebkY0PLK6ueEmC9vHaRsqErKr4HM/oFWzck
+	 +1vnoZ6dEl7fncf7wHVJQ8dLXQk5bIFzUmaYfIAZcm63UZWx5eHXPuLXW2+M46MGWOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhxqcNub;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=SLmCE3sj;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 449AA606A323;
-	Wed,  9 Dec 2026 22:00:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B0C9606A31D
+	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 22:07:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B0C9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhxqcNub
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33C321F00A04;
-	Wed,  9 Dec 2026 22:00:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796853635;
-	bh=60LTTC9bDxfTMVK0Wb2YUPdZ/XtN9mk6vVcWrm4fvE0=;
-	h=Date:From:To:Cc:Subject;
-	b=fhxqcNubyPGLdSVfLloUmQFDDDgg8I8XvrrbrpKHmkoC89Gq6RnzkWdgOecpct00C
-	 4NTBW7zI4bssTHLSumhC2ROAQCUwSJEXtJx07j19lmUMoBMutYKqadYDE5g/ZGOFBA
-	 t/n/9ptQkCit2juweinYIgcVco8LlFq1plW1pkYjUNG/1BAPGhKd039hvdv6Xn6VuQ
-	 5a2RZ8eKadt/GvTVqzSwVWc7aywIYFY1rdyQzsISwfgM21RsStR78E3b2MIQrh4oOq
-	 UjmHmJvrmQI0AyWRHWFK6Hl996mtLaNcczJ6PO0QyhMxMUWMxq0UqcDEtatpn+udru
-	 iYExsP2e8R3sw==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id BA285780043;
-	Wed,  9 Dec 2026 17:00:34 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 17:00:34 -0500
-X-ME-Sender: <xms:gs8Za1-LEIPiV_KlNlQgPfy-SUTv3ViJ_0qj9g_i9IdpkS6KsiVIgQ>
-    <xme:gs8Za0iFZWQmltvl8RUIYmccgrIk54veBe808svL7NQAkZIaHliRFgJRqfPz5-Sey
-    CKESUigVps2zB5kpqaMak_wzWhuDCCpr_7T8YfQI1YeefCYwISSATKa>
-X-ME-Proxy-Cause: dmFkZTExS02TUr/3uDCkJKNIalRADLLJR8com41Mr1tTuk04ZTi/YkIcpK7MLGT3l801ad
-    Jm0wPeFIWvYFMU2pFrhwIJiQvPT5qyFQvm8wvqP4yol0nbd22HEB07iYKF/jTnCZraYx7Q
-    mk80qTlqzJwMwQwUDetV/oty6cvqfVWSlpD8b21nPEZmcxZ+Akla+0W6sCzBKIZA3TaduD
-    MwJTpmcBa73Hvdf64yEqqEuWLnIcDtkuMDbA5QRmBT8lb0jXPM93hTdYIRGVhrcjwTXr2M
-    fZzBREoLOsxkk0Y9xW/R4Ifzq2xu0SOmGz65RcbYSJ2O5/bTDc+tySla4NP1GeAPSq95i1
-    7kCKUqgpl/dXu45hmJQ3t5LuIaimYp4yG91fiYzaNzLDfIYMK/XSreYnf4+CMWjbJHRZHh
-    cpDEsRhdXeZ2Uwu7oHPM1Vj75nZG5zRjiyP0uKgLQmelFMmrUkgaVv0Jfa2z7C50t0Kodi
-    izJP4q5z+Q+hDGYo9evRS6xudLnWv9AaCs667vCpqPPB95FSgWRDPU1pYtLI7kbztct71A
-    KGS3EtnhYkZm0l6KmBM5f0/1I+5dHr5zKzTfJYojHBPAIhJ488SdYsR5s7PwIc7GCW/+Gr
-    WN3cD/b+1MFnU92Dkifa4/abFHR2T4CO3tQuzVbTppqBJRyNGIWkUKZZ2OAQ
-X-ME-Proxy: <xmx:gs8Za3hFYet3xqAI7fuYyEUBwiKoW8LXATjAMjWvuh2nPz7N1xivFQ>
-    <xmx:gs8Za82gNMJrdgz0v7PKCr0SEbRsvHMEEKPs0c8WUYG9zbW-xrplYw>
-    <xmx:gs8Za9btRY8u4iurSURLr5_4srq9Vony6QhuFgskKVrIQVsOGY7G6g>
-    <xmx:gs8Za679SJvEwZoZereg3sNP8hdcJ9mrjdW6B_HVe8AQsUDCDYwg2w>
-    <xmx:gs8ZazL4YtEj7wl1SLonju77TNUqy9yT2DIVqaCE2rXVj-89n-KD8uK0>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 72748F60088; Wed,  9 Dec 2026 17:00:34 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=SLmCE3sj
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8b2382bf051so846510b3a.3
+        for <linux-fsdevel@vger.kernel.org>; Wed, 09 Dec 2026 14:07:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1796854061; x=1797458861; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:message-id:date:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VijhtswuFZOG+ZcbjFYuaS4Wk8AFLqKCM3Z5ql2rArU=;
+        b=SLmCE3sjXXikfCephLNX+TLAQ/XSUYixX5YlysIxYnxfY/AuLQ/B9+3E0PqsSJLpcF
+         k7E5pDmU3UM5OsVhrDK4BWoKC26M6TqetxLNErbvZ3/kChIQwozRE/OZPlAtnrx3eQSU
+         g6Dr250G0PuXfhl0NLgKxBjiZIpjLDX3HUREI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796854061; x=1797458861;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:message-id:date:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VijhtswuFZOG+ZcbjFYuaS4Wk8AFLqKCM3Z5ql2rArU=;
+        b=xQKR7tKS5bS+2olXLOLpFLQkyrqfzeg5h1pj+ckOQoqDEv2qqd4VGyS/F9jliE7w25
+         9VFCCcvlET1/6aflem72yrgkmHxVskSI7xjlnWiC3XmohsNl0LJORDE+mWpA6Tl+OGXg
+         PJljBwhUJ3x7042tOqWyqGE+l1wT2u4qqBhsQcZbj836iUK2rpEsHydSXVlfCn7u6E3Q
+         myyT8dgjYe1wWfWbyvOd6XqiYJFv8z47gy440p9TBY+v1RS1mJr9+w/0lKAdSi6l/jrY
+         RaLegxGMllc6OYK7Jzmb/5P8mRzN68PpOFA2NRVnUEA6xBTb0HjzkzlhAB6kEqehAFxz
+         z4dw==
+X-Forwarded-Encrypted: i=1; AL+hErEq3JsSq7FOtyfuHMgnW4k/K8FksB2EkhQw67vuCxYp/sSodw2LOvrYbIc+ShnNOz8fAhXc+TbhgOhvrnhf@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIeRpbG30vOfeucuyTx4Q06s9ad898Rayhi1tgdvTxF67ZQg9p
+	lLIDhFNGqW2YT6LHwS+X0dpKN39eN1Ut1HljRQ0wpQb4YTrTXCp9P5erqzDYbhCiI28=
+X-Gm-Gg: AZFdTZcv0Extrvpks72iRcnr05KLVeLL9tCvqAXMHC9/aT9bViAmqopbGSnc+rV8BBs
+	JmxrVgSojuN0Fa6qeL0Hk3Hjd4Mc7kWdUlIw34BusgLnH4KMHGKwL9wXtXjYhrUVoPEh377cFjZ
+	YrMPrZI2sS4Ec81529JVAMHHddREYHCRUjV6MmZG0ncMBANhr9+H7eerPZmeBrTDAtQtBJO5y7S
+	eBkaFaC983ARreCOc6mK+uZrtkLI6M76Sguak4FUdUXeUrjmDHrdRNTeTo7zrl6BNGNw561fy5B
+	gDRF946qCPUgGJzqqxpI6w5AzXlvrgWO6tEHflB58V7U+lSJ/63UyjCsO/r0yVJ7iRLSX4o8S8d
+	uIeK5hBphllxBejysG6aPEU+BNJFg9dFI0DEPVRu1BFdGNvCheJnY/GzMkF1NDnPTNe5zK1YW6q
+	pcd4tD/QfjfbfUYX/+W1pxwxLFWv3NnaB+KSBMolQCzFO2yk8fYkfl7SQfvWNMfbfUHtaK6tfud
+	sBXD5bQGpn6WbX2VLaVj9NUNJFwHQFbZgvjNKZ9Y7Ni/7Mbrb5bDnTx5ZoTYByej81w6aI5junF
+	1KLqsc3IzMkDj5t0fev9fPW3RSdsJcZArEMgC9YBG06qAFfOEAdE9YIGOQs061ZZUhpIR8zX6PV
+	Nk/CYpmccFmNS5L6uPmhTFFjSTQ==
+X-Received: by 2002:a17:90a:1546:b0:3b5:d3fc:20ef with SMTP id 98e67ed59e1d1-3b86f39c63emr3236273a91.6.1796854061213;
+        Wed, 09 Dec 2026 14:07:41 -0800 (PST)
+Received: from localhost (c-71-236-167-169.hsd1.or.comcast.net. [71.236.167.169])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d398a1bsm933953a91.8.2026.12.09.14.07.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 14:07:40 -0800 (PST)
+From: Linus Torvalds <torvalds@linux-foundation.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, linux-fsdevel <linux-fsdevel@vger.kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>
+Date: Wed, 9 Dec 2026 14:07:39 -0800
+Message-ID: <gmail-patch-mxgoihdn.ilzwl7hr41q9@linux-foundation.org>
+Subject: Re: [PATCH] readdir: use a kernel buffer for getdents64 callbacks
+In-Reply-To: <CAHk-=whsgmBJoAxvu2byAYL2s_HAQ2qU-GT8d55Sfac+4pjsrQ@mail.gmail.com>
+References: <gmail-patch-mxfisp81.sq98fpoypdr7@linux-foundation.org> <20261209-verzogen-bewandern-umstand-ac0fb6dfe361@brauner> <CAHk-=why5u8jUX_wRKTu6hFsbScC=gBaM92ZeZOoQ_FNkmAo5w@mail.gmail.com> <20261209-haftbar-rezitieren-zeitdokument-a04be71f339e@brauner> <CAHk-=wgny=0YHw5=ptM1=9V3jVTG4Spm9bcpgUy-017jdwnx9g@mail.gmail.com> <20261209-vertragen-testphasen-morsen-2a898122c40c@brauner> <CAHk-=whsgmBJoAxvu2byAYL2s_HAQ2qU-GT8d55Sfac+4pjsrQ@mail.gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -77,242 +94,289 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AKe_6UP43yc7
-Date: Wed, 09 Dec 2026 17:00:14 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: akpm@linux-foundation.org, david@kernel.org, ljs@kernel.org,
- linux-mm@kvack.org
-Cc: liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, surenb@google.com,
- mhocko@suse.com, jannh@google.com, pfalcato@suse.de, shakeel.butt@linux.dev,
- oleg@redhat.com, kees@kernel.org, peterz@infradead.org, mingo@redhat.com,
- juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com,
- rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
- vschneid@redhat.com, kprateek.nayak@amd.com, tglx@kernel.org, bp@alien8.de,
- dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
- ning.sun@intel.com, ardb@kernel.org, ilias.apalodimas@linaro.org,
- tboot-devel@lists.sourceforge.net, linux-efi@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-Id: <20261209214808.21440-1-mason@kernel.org>
-Subject: [PATCH] mm: make mm_count an atomic_long_t
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Once an mm_struct has more than 2^32 references, mmdrop() frees it
-while it's still in use.
 
-mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow.
-Files like /proc/<pid>/mem hold a reference to the mm while open:
 
-    open 2^32 such files
-      proc_mem_open()
-        mmgrab()               /* mm_count wraps back to 1 */
-    close one of them
-      mem_release()
-        mmdrop()               /* mm_count drops to 0 */
-          __mmdrop()           /* frees the mm while it's in use */
+On Wed, 9 Dec 2026 at 11:04, Linus Torvalds <torvalds@linux-foundation.org> wrote:
+>
+> Honestly, from my "run strace on real loads", I am 100% convinced that
+> it would be a much bigger win to say "add a flag for EOF, and return 0
+> immediately".
 
-The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
+Note that while I'm sure something like the appended should be a more
+noticeable win, I'm not entirely convinced that we need to do this.
 
-Fixes: 6d08f2c71397 ("proc: make sure mem_open() doesn't pin the target's memory")
-Signed-off-by: Chris Mason <mason@kernel.org>
+But here's a test patch in case anybody wants to try it (and find issues
+with it).
+
+NOTE! Making EOF sticky changes behavior: if you do a readdir() to the end,
+and then somebody creates new files in that directory, a second readdir()
+will not see those new files.
+
+That's not a new situation: it's effectively what already happens anyway
+in most cases (new files get put into random hashed positions that the
+readdir already walked over etc), and anybody who expects 'readdir()'
+to see new files is already wrong and will be disappoitned. But this
+test-patch makes it even more obvious.
+
+And by "test patch" I mean "somebody else can test it, please".
+
+This should make the "allocate kernel buffer" less of an issue,
+because we'd not allocate it for that final "you already got
+all the data" case that everybody goes through.
+
+            Linus
 ---
-This is an AI generated fix, on top of v7.4-rc6.
 
- arch/x86/kernel/tboot.c    | 2 +-
- drivers/firmware/efi/efi.c | 2 +-
- fs/proc/task_nommu.c       | 4 ++--
- include/linux/mm_types.h   | 5 ++++-
- include/linux/sched/mm.h   | 8 ++++----
- kernel/fork.c              | 2 +-
- mm/debug.c                 | 4 ++--
- mm/init-mm.c               | 2 +-
- mm/mmap_lock.c             | 2 +-
- mm/mmu_notifier.c          | 4 ++--
- 10 files changed, 19 insertions(+), 16 deletions(-)
-
-diff --git a/arch/x86/kernel/tboot.c b/arch/x86/kernel/tboot.c
-index 46b8f1f16676e..f60bf3a606c70 100644
---- a/arch/x86/kernel/tboot.c
-+++ b/arch/x86/kernel/tboot.c
-@@ -98,7 +98,7 @@ static struct mm_struct tboot_mm = {
- 	.mm_mt          = MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, tboot_mm.mmap_lock),
- 	.pgd            = swapper_pg_dir,
- 	.mm_users       = ATOMIC_INIT(2),
--	.mm_count       = ATOMIC_INIT(1),
-+	.mm_count       = ATOMIC_LONG_INIT(1),
- 	.write_protect_seq = SEQCNT_ZERO(tboot_mm.write_protect_seq),
- 	MMAP_LOCK_INITIALIZER(init_mm)
- 	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
-diff --git a/drivers/firmware/efi/efi.c b/drivers/firmware/efi/efi.c
-index 355d4cb0404e6..40c4df39a28be 100644
---- a/drivers/firmware/efi/efi.c
-+++ b/drivers/firmware/efi/efi.c
-@@ -62,7 +62,7 @@ extern unsigned long primary_display_table;
- struct mm_struct efi_mm = {
- 	.mm_mt			= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, efi_mm.mmap_lock),
- 	.mm_users		= ATOMIC_INIT(2),
--	.mm_count		= ATOMIC_INIT(1),
-+	.mm_count		= ATOMIC_LONG_INIT(1),
- 	.write_protect_seq      = SEQCNT_ZERO(efi_mm.write_protect_seq),
- 	MMAP_LOCK_INITIALIZER(efi_mm)
- 	.page_table_lock	= __SPIN_LOCK_UNLOCKED(efi_mm.page_table_lock),
-diff --git a/fs/proc/task_nommu.c b/fs/proc/task_nommu.c
-index d362919f4f688..6873040da5bac 100644
---- a/fs/proc/task_nommu.c
-+++ b/fs/proc/task_nommu.c
-@@ -37,7 +37,7 @@ void task_mem(struct seq_file *m, struct mm_struct *mm)
- 			size = vma->vm_end - vma->vm_start;
- 		}
- 
--		if (atomic_read(&mm->mm_count) > 1 ||
-+		if (atomic_long_read(&mm->mm_count) > 1 ||
- 		    is_nommu_shared_mapping(vma->vm_flags)) {
- 			sbytes += size;
- 		} else {
-@@ -47,7 +47,7 @@ void task_mem(struct seq_file *m, struct mm_struct *mm)
- 		}
- 	}
- 
--	if (atomic_read(&mm->mm_count) > 1)
-+	if (atomic_long_read(&mm->mm_count) > 1)
- 		sbytes += kobjsize(mm);
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index 95c9530554d0..960696c493a7 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -6359,6 +6359,7 @@ static int btrfs_real_readdir(struct file *file, struct dir_context *ctx)
+ 		ctx->pos = LLONG_MAX;
  	else
- 		bytes += kobjsize(mm);
-diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
-index 1ed35d258d2e3..8bed6e47bd1dc 100644
---- a/include/linux/mm_types.h
-+++ b/include/linux/mm_types.h
-@@ -1224,8 +1224,11 @@ struct mm_struct {
- 			 *
- 			 * Use mmgrab()/mmdrop() to modify. When this drops to
- 			 * 0, the &struct mm_struct is freed.
-+			 *
-+			 * User space can take more references than fit in an
-+			 * int, for example by opening files in /proc/<pid>/.
- 			 */
--			atomic_t mm_count;
-+			atomic_long_t mm_count;
- 		} ____cacheline_aligned_in_smp;
- 
- 		struct maple_tree mm_mt;
-diff --git a/include/linux/sched/mm.h b/include/linux/sched/mm.h
-index d7c6a942aa7e0..2e5ca2b4d61b4 100644
---- a/include/linux/sched/mm.h
-+++ b/include/linux/sched/mm.h
-@@ -34,7 +34,7 @@ extern struct mm_struct *mm_alloc(void);
-  */
- static inline void mmgrab(struct mm_struct *mm)
- {
--	atomic_inc(&mm->mm_count);
-+	atomic_long_inc(&mm->mm_count);
- }
- 
- static inline void smp_mb__after_mmgrab(void)
-@@ -47,11 +47,11 @@ extern void __mmdrop(struct mm_struct *mm);
- static inline void mmdrop(struct mm_struct *mm)
- {
- 	/*
--	 * The implicit full barrier implied by atomic_dec_and_test() is
-+	 * The implicit full barrier implied by atomic_long_dec_and_test() is
- 	 * required by the membarrier system call before returning to
- 	 * user-space, after storing to rq->curr.
- 	 */
--	if (unlikely(atomic_dec_and_test(&mm->mm_count)))
-+	if (unlikely(atomic_long_dec_and_test(&mm->mm_count)))
- 		__mmdrop(mm);
- }
- 
-@@ -74,7 +74,7 @@ static inline void __mmdrop_delayed(struct rcu_head *rhp)
- static inline void mmdrop_sched(struct mm_struct *mm)
- {
- 	/* Provides a full memory barrier. See mmdrop() */
--	if (atomic_dec_and_test(&mm->mm_count))
-+	if (atomic_long_dec_and_test(&mm->mm_count))
- 		call_rcu(&mm->delayed_drop, __mmdrop_delayed);
- }
- #else
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 6d7ca36f26117..e49df08f2d133 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -1076,7 +1076,7 @@ static struct mm_struct *mm_init(struct mm_struct *mm, struct task_struct *p)
- 	mt_init_flags(&mm->mm_mt, MM_MT_FLAGS);
- 	mt_set_external_lock(&mm->mm_mt, &mm->mmap_lock);
- 	atomic_set(&mm->mm_users, 1);
--	atomic_set(&mm->mm_count, 1);
-+	atomic_long_set(&mm->mm_count, 1);
- 	seqcount_init(&mm->write_protect_seq);
- 	mmap_init_lock(mm);
- 	INIT_LIST_HEAD(&mm->mmlist);
-diff --git a/mm/debug.c b/mm/debug.c
-index 655e6bcc0e8d9..d000878154fec 100644
---- a/mm/debug.c
-+++ b/mm/debug.c
-@@ -172,7 +172,7 @@ void dump_mm(const struct mm_struct *mm)
- {
- 	pr_emerg("mm %px task_size %lu\n"
- 		"mmap_base %lu mmap_legacy_base %lu\n"
--		"pgd %px mm_users %d mm_count %d pgtables_bytes %lu map_count %d\n"
-+		"pgd %px mm_users %d mm_count %ld pgtables_bytes %lu map_count %d\n"
- 		"hiwater_rss %lx hiwater_vm %lx total_vm %lx locked_vm %lx\n"
- 		"pinned_vm %llx data_vm %lx exec_vm %lx stack_vm %lx\n"
- 		"start_code %lx end_code %lx start_data %lx end_data %lx\n"
-@@ -198,7 +198,7 @@ void dump_mm(const struct mm_struct *mm)
- 		mm, mm->task_size,
- 		mm->mmap_base, mm->mmap_legacy_base,
- 		mm->pgd, atomic_read(&mm->mm_users),
--		atomic_read(&mm->mm_count),
-+		atomic_long_read(&mm->mm_count),
- 		mm_pgtables_bytes(mm),
- 		mm->map_count,
- 		mm->hiwater_rss, mm->hiwater_vm, mm->total_vm, mm->locked_vm,
-diff --git a/mm/init-mm.c b/mm/init-mm.c
-index a1bb2c2d0284a..c48d3b1b0af65 100644
---- a/mm/init-mm.c
-+++ b/mm/init-mm.c
-@@ -33,7 +33,7 @@ struct mm_struct init_mm = {
- 	.mm_mt		= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, init_mm.mmap_lock),
- 	.pgd		= swapper_pg_dir,
- 	.mm_users	= ATOMIC_INIT(2),
--	.mm_count	= ATOMIC_INIT(1),
-+	.mm_count	= ATOMIC_LONG_INIT(1),
- 	.write_protect_seq = SEQCNT_ZERO(init_mm.write_protect_seq),
- 	MMAP_LOCK_INITIALIZER(init_mm)
- 	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
-diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-index 9f2c66df0a896..e569dfa2f8f21 100644
---- a/mm/mmap_lock.c
-+++ b/mm/mmap_lock.c
-@@ -569,7 +569,7 @@ static void mmdrop_async_fn(struct work_struct *work)
- 
- void mmdrop_async(struct mm_struct *mm)
- {
--	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
-+	if (unlikely(atomic_long_dec_and_test(&mm->mm_count))) {
- 		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
- 		schedule_work(&mm->async_put_work);
+ 		ctx->pos = INT_MAX;
++	ctx->eof = true;
+ nopos:
+ 	ret = 0;
+ err:
+diff --git a/fs/ceph/dir.c b/fs/ceph/dir.c
+index 6eb5b1cb039b..8d94d449ad3d 100644
+--- a/fs/ceph/dir.c
++++ b/fs/ceph/dir.c
+@@ -238,6 +238,7 @@ static int __dcache_readdir(struct file *file,  struct dir_context *ctx,
+ 		dentry = __dcache_find_get_entry(parent, idx++, &cache_ctl);
+ 		if (!dentry) {
+ 			dfi->file_info.flags |= CEPH_F_ATEND;
++			ctx->eof = true;
+ 			err = 0;
+ 			break;
+ 		}
+@@ -611,6 +612,7 @@ static int ceph_readdir(struct file *file, struct dir_context *ctx)
+ 		goto more;
  	}
-diff --git a/mm/mmu_notifier.c b/mm/mmu_notifier.c
-index a7bae5de5fedc..dbd179630bc86 100644
---- a/mm/mmu_notifier.c
-+++ b/mm/mmu_notifier.c
-@@ -852,7 +852,7 @@ void __mmu_notifier_subscriptions_destroy(struct mm_struct *mm)
- void mmu_notifier_unregister(struct mmu_notifier *subscription,
- 			     struct mm_struct *mm)
- {
--	BUG_ON(atomic_read(&mm->mm_count) <= 0);
-+	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
+ 	dfi->file_info.flags |= CEPH_F_ATEND;
++	ctx->eof = true;
  
- 	if (!hlist_unhashed(&subscription->hlist)) {
- 		/*
-@@ -885,7 +885,7 @@ void mmu_notifier_unregister(struct mmu_notifier *subscription,
- 	 */
- 	synchronize_srcu(&srcu);
- 
--	BUG_ON(atomic_read(&mm->mm_count) <= 0);
-+	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
- 
- 	mmdrop(mm);
+ 	/*
+ 	 * if dir_release_count still matches the dir, no dentries
+diff --git a/fs/ext2/dir.c b/fs/ext2/dir.c
+index 5de32c221a83..7417aaa58d27 100644
+--- a/fs/ext2/dir.c
++++ b/fs/ext2/dir.c
+@@ -320,6 +320,7 @@ ext2_readdir(struct file *file, struct dir_context *ctx)
+ 		}
+ 		folio_release_kmap(folio, kaddr);
+ 	}
++	ctx->eof = true;
+ 	return 0;
  }
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+ 
+diff --git a/fs/ext4/dir.c b/fs/ext4/dir.c
+index 43f4f2d451aa..8ba3b235ef09 100644
+--- a/fs/ext4/dir.c
++++ b/fs/ext4/dir.c
+@@ -334,6 +334,7 @@ static int ext4_readdir(struct file *file, struct dir_context *ctx)
+ 		brelse(bh);
+ 		bh = NULL;
+ 	}
++	ctx->eof = true;
+ done:
+ 	err = 0;
+ errout:
+@@ -652,6 +653,7 @@ static int ext4_dx_readdir(struct file *file, struct dir_context *ctx)
+ 	}
+ finished:
+ 	info->last_pos = ctx->pos;
++	ctx->eof = ctx->pos == ext4_get_htree_eof(file);
+ 	return ret < 0 ? ret : 0;
+ }
+ 
+diff --git a/fs/f2fs/dir.c b/fs/f2fs/dir.c
+index 97f7fef6b068..8fdb2251362b 100644
+--- a/fs/f2fs/dir.c
++++ b/fs/f2fs/dir.c
+@@ -1146,6 +1146,7 @@ static int f2fs_readdir(struct file *file, struct dir_context *ctx)
+ 
+ 		n++;
+ 	}
++	ctx->eof = !err;
+ out_free:
+ 	fscrypt_fname_free_buffer(&fstr);
+ out:
+diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
+index 800af10d9511..58c91541c79d 100644
+--- a/fs/kernfs/dir.c
++++ b/fs/kernfs/dir.c
+@@ -2055,6 +2055,7 @@ static int kernfs_fop_readdir(struct file *file, struct dir_context *ctx)
+ 	up_read(&root->kernfs_rwsem);
+ 	file->private_data = NULL;
+ 	ctx->pos = INT_MAX;
++	ctx->eof = true;
+ 	return 0;
+ }
+ 
+diff --git a/fs/libfs.c b/fs/libfs.c
+index 46e0205154e7..023c44f81c46 100644
+--- a/fs/libfs.c
++++ b/fs/libfs.c
+@@ -216,6 +216,7 @@ int dcache_readdir(struct file *file, struct dir_context *ctx)
+ 	spin_unlock(&dentry->d_lock);
+ 	dput(next);
+ 
++	ctx->eof = !next;
+ 	return 0;
+ }
+ EXPORT_SYMBOL(dcache_readdir);
+@@ -532,6 +533,7 @@ static int offset_readdir(struct file *file, struct dir_context *ctx)
+ 		return 0;
+ 	if (ctx->pos < DIR_OFFSET_EOD)
+ 		offset_iterate_dir(file, ctx);
++	ctx->eof = ctx->pos == DIR_OFFSET_EOD;
+ 	return 0;
+ }
+ 
+diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
+index 49437037f948..0eabcd4d249c 100644
+--- a/fs/nfs/dir.c
++++ b/fs/nfs/dir.c
+@@ -1317,6 +1317,7 @@ static int nfs_readdir(struct file *file, struct dir_context *ctx)
+ 	memcpy(dir_ctx->verf, desc->verf, sizeof(dir_ctx->verf));
+ 	spin_unlock(&file->f_lock);
+ out_free:
++	ctx->eof = desc->eof;
+ 	kfree(desc);
+ 
+ out:
+diff --git a/fs/proc/base.c b/fs/proc/base.c
+index 7685660c3624..66748bd98b3c 100644
+--- a/fs/proc/base.c
++++ b/fs/proc/base.c
+@@ -3598,6 +3598,7 @@ int proc_pid_readdir(struct file *file, struct dir_context *ctx)
+ 		}
+ 	}
+ 	ctx->pos = PID_MAX_LIMIT + TGID_OFFSET;
++	ctx->eof = true;
+ 	return 0;
+ }
+ 
+diff --git a/fs/read_write.c b/fs/read_write.c
+index e74f350d13b8..54693e3a6950 100644
+--- a/fs/read_write.c
++++ b/fs/read_write.c
+@@ -368,6 +368,11 @@ loff_t vfs_llseek(struct file *file, loff_t offset, int whence)
+ {
+ 	if (!(file->f_mode & FMODE_LSEEK))
+ 		return -ESPIPE;
++	if (unlikely(file->f_mode & FMODE_DIR_EOF)) {
++		spin_lock(&file->f_lock);
++		file->f_mode &= ~FMODE_DIR_EOF;
++		spin_unlock(&file->f_lock);
++	}
+ 	return file->f_op->llseek(file, offset, whence);
+ }
+ EXPORT_SYMBOL(vfs_llseek);
+diff --git a/fs/readdir.c b/fs/readdir.c
+index 7a7ec816f7a0..50ad472d629a 100644
+--- a/fs/readdir.c
++++ b/fs/readdir.c
+@@ -393,6 +393,13 @@ static bool filldir64(struct dir_context *ctx, const char *name, int namlen,
+ 	return true;
+ }
+ 
++static void dir_set_eof(struct file *file)
++{
++	spin_lock(&file->f_lock);
++	file->f_mode |= FMODE_DIR_EOF;
++	spin_unlock(&file->f_lock);
++}
++
+ SYSCALL_DEFINE3(getdents64, unsigned int, fd,
+ 		struct linux_dirent64 __user *, dirent, unsigned int, count)
+ {
+@@ -400,6 +407,8 @@ SYSCALL_DEFINE3(getdents64, unsigned int, fd,
+ 
+ 	if (fd_empty(f))
+ 		return -EBADF;
++	if (fd_file(f)->f_mode & FMODE_DIR_EOF)
++		return 0;
+ 
+ 	if (count > GETDENTS_BUFSIZE)
+ 		count = GETDENTS_BUFSIZE;
+@@ -417,8 +426,11 @@ SYSCALL_DEFINE3(getdents64, unsigned int, fd,
+ 	};
+ 
+ 	int error = iterate_dir(fd_file(f), &buf.ctx);
+-	if (error >= 0)
++	if (error >= 0) {
+ 		error = buf.error;
++		if (buf.ctx.eof)
++			dir_set_eof(fd_file(f));
++	}
+ 
+ 	count -= buf.ctx.count;
+ 	if (!count)
+diff --git a/fs/xfs/xfs_dir2_readdir.c b/fs/xfs/xfs_dir2_readdir.c
+index 577f7a581043..ead9f8cb460d 100644
+--- a/fs/xfs/xfs_dir2_readdir.c
++++ b/fs/xfs/xfs_dir2_readdir.c
+@@ -130,6 +130,7 @@ xfs_dir2_sf_getdents(
+ 
+ 	ctx->pos = xfs_dir2_db_off_to_dataptr(geo, geo->datablk + 1, 0) &
+ 								0x7fffffff;
++	ctx->eof = true;
+ 	return 0;
+ }
+ 
+@@ -229,6 +230,7 @@ xfs_dir2_block_getdents(
+ 	 */
+ 	ctx->pos = xfs_dir2_db_off_to_dataptr(geo, geo->datablk + 1, 0) &
+ 								0x7fffffff;
++	ctx->eof = true;
+ out_rele:
+ 	xfs_trans_brelse(args->trans, bp);
+ 	return error;
+@@ -487,6 +489,9 @@ xfs_dir2_leaf_getdents(
+ 		bufsize = bufsize > length ? bufsize - length : 0;
+ 	}
+ 
++	/* Only a full buffer stops with a block and short of the end. */
++	ctx->eof = !error && (!bp || curoff >= XFS_DIR2_LEAF_OFFSET);
++
+ 	/*
+ 	 * All done.  Set output offset value to current offset.
+ 	 */
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 016eeea5da5b..e2e35049fda2 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -122,7 +122,12 @@ typedef int (dio_iodone_t)(struct kiocb *iocb, loff_t offset,
+ /* File supports atomic writes */
+ #define FMODE_CAN_ATOMIC_WRITE	((__force fmode_t)(1 << 7))
+ 
+-/* FMODE_* bit 8 */
++/*
++ * Directory: getdents found nothing past f_pos. Set by getdents and cleared
++ * by vfs_llseek(), both under f_pos_lock; f_lock keeps the other bits intact.
++ * Only getdents tests it: in-kernel users may move f_pos by other means.
++ */
++#define FMODE_DIR_EOF		((__force fmode_t)(1 << 8))
+ 
+ /* 32bit hashes as llseek() offset (for directories) */
+ #define FMODE_32BITHASH         ((__force fmode_t)(1 << 9))
+@@ -1866,6 +1871,13 @@ struct dir_context {
+ 	int count;
+ 	/* @actor supports these flags in d_type high bits */
+ 	unsigned int dt_flags_mask;
++	/*
++	 * Set by ->iterate_shared when it ran out of entries. getdents then
++	 * returns 0 without calling it again until the next seek, so entries
++	 * added in between are not seen. POSIX leaves those unspecified, and
++	 * many filesystems already ignored them after EOF.
++	 */
++	bool eof;
+ };
+ 
+ /* If OR-ed with d_type, pending signals are not checked */
