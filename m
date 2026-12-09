@@ -1,116 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819432;
-	b=aaFICK2jbO/FvqepjgyNd+3r5F1ggcAczvrnMr+uwvc8FpcyAxI9bcehEabsQv5lJSer
-	 5ddwxpRtz/sKzuHMDkHYoVi4qF2tszG4Ff+2VqTUIcMaRC/zFtpT/T2AIBlrzYgDupXOi
-	 bCRraIrU41F2ofJgypHtRYfewEmrCqiuzqv04LPtx+3znafpYDb3hDFAfQrbzv4aEM0qL
-	 JewFh7opXWCt/WCVoTUq4oja4l0Ss2yVpBWtGdsAkwzYn0QyJGjmPzfM2C8Flz7R7ir7d
-	 ZKDXVtWPy3T4R5P2kWt8jelbTBUseQuzGXrNv3wFx/x1bUOxkrYj2gM5Ifpgv9BCJNg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819432;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
-	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
-	b=AGiEm5vyG66v0S1dxmbceELJFiQe2OpT4OzlYCtdBTl0syl9rw4W517soTXdteOop49T
-	 vc1lAx+YXU5BBK5vwCsDu4npi+cAjLyX5VuJpRZgg2BixCbpyJVRPtk0CybyZnhpZ/9Lw
-	 0AaxCBgLT7dAvBQn/3P9dKHOHesjIfI5K63XGF1II7kknu2kgdqIH8Q49t04y/8dvGyYo
-	 JZsszX6i4uoJVO5N0AJnBjNDv1bxz4b26Rk1Y5s6f0KSNfaRed9CEMe3mo1O8cotWeo+n
-	 JGftDx1xD/pGA/u5VH1ywHcOes3FiND4n8gZ3iBa6r/K2T5nYuVrQxV1+fRVnPlA6PA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796820231;
+	b=Tjdk5Jdw+bwXj8GFsFb2jr9zTE95O4jZiVo8HC+iL2RPAZQChSWQfZZ3r46neVmka8iM
+	 gKFm0sUJHAt3Q1W16wUu4i+t6H0V7Kjxw70n2IgqAj8pUVMrdZSNamct/EFLuIOw/zR/X
+	 JvJBzpVtoue1lJCIQ+EhJ3jXRhQHra7CgPkzF24TbUu/97Pvy4c0P2a56pbeChBHeWTv2
+	 uJ07ITZ6qtxcXPRyHWqqZb6Rxet8wfT7x+Xblv/6BHPiYiqtzEE7ImiRwrkyidYpypD2F
+	 1Y+D/fouAbpmzBe2teq0tDp/I0iVQ3mw1d7DrQSPgDLDyMZU8KN6s+BTnYRbN1zLjLw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820231;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GhvXemQAgFLLUjmfcckoNJdEVa5sWEzSuyn+/e+cclg=;
+	b=R6q9G0QPbEi+XZMjRnBAkPU9FO/56kvuUxHJn76Q6K83q8WszRskAZ4imo40SOM5sjeS
+	 uZwp3VNxSRdLVTTomYxf4Gzy9K16maSkJ9N7RRjGpfzcSnnblnPxHx4qUhl94+qteUtdE
+	 x/rL7KAXmFbWREHdBkNbUCQEwFef8HKESLcSIrcaSPVaRrCTCNto/Z/6MtizqYrIMkf/V
+	 DZ/z7UFQ9+Bi9JHll9y2gzrqmbIkv0zh15mvV4uCVZPaz7HpP3Gd6yC6yyRMDqlGUnPCF
+	 ftbko7pWFePJliYhxf6U04bhq1L0o/FdNHdtdoDiEt1tNR9mTDbVnat0lhdE44fV68Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c5tb04Y/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A613606A688;
+	Wed,  9 Dec 2026 12:43:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c5tb04Y/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796820230;
+	b=G6STDbd5boyn9iBCp+zeghxL3Fdo7+Rhs9zFtXHPrhKh99DNZA9SL9NWCZ4hC+sn7S8X
+	 2SJwkujk8G7bzcw5eUHutw195NnKIpLAwQ1ILCoSdnC1znXugEFJokRJ6Pl+AReKOB5CQ
+	 VUuEIWEh+pDyidlMOZumfii7lQSoF4gkkbOPoa8zK0p3zlkquELidpth0sPzgq6czcYbB
+	 9SJZ0P95t0WMIrqMq6N6cg2kVhy0nubUFj72n5Z9iYR4JrxqU9oGfLZgBqzjIHAJBc8dc
+	 MgpYR33Zx6LLzqM9Qp4/069QPMKn/JKcg81jK05CnZKMUvXVDcUBYnLjXJPH6TzYn4Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796820230;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GhvXemQAgFLLUjmfcckoNJdEVa5sWEzSuyn+/e+cclg=;
+	b=M7Hl/wmz3l+4hOjzItrXfwEJonDFgijI6uIzJhOvwORiboCzavxLcu+bS2rbBviGhb+j
+	 4xvEpHKGvOgTLqKKqZSVDq7nefgeIY7TF+VzmaFwynQJxE6XJ57dl/JrTyzlHpApMpF8e
+	 xfO0zB0ZRnQKT/Hf9T4k7kBLdKpAKwW638yT022l88cdwqszyUjKY5CeizolQTeA8NxCZ
+	 1/aUP348XKrZZ03vFefqF9eKIGsrGIqGRhLUVyqdZQnZMBNVrbroK4DMJXEwBTs2ukRXe
+	 bfOOu1312YzHvo0+kbmc34GZ7GetS4o8/V0qvcwEKbMf8if85Sgu2STz1Sd5OQj+e7A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2761606A33A;
-	Wed,  9 Dec 2026 12:30:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2761606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id B21971FB30;
-	Wed,  9 Dec 2026 12:30:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796819429; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
-	b=lIJ54+UttYmwNsC4RQM6jvD+bLifaLNUfGgRxwD4AE6mpiJWZwoTJv5UhbjCGjIsLCSiUr
-	CAZ4VgbcoLpelidw4VZ+XQ457IIBLVHCZKAthiG7DBIeg7ncU0lXJgjB4uHT+6bWK71/Mr
-	7zOqXUbcfld6PfZ7miR2qv1ZNbreD5w=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796819429;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
-	b=YYP6Q8Ur7SEdcS6YHp9IEygM/LXxnvO2YhVxrMyRy4uYbKwf/NGkV9tMj0L9WhC4JLSA1M
-	YEuMHVUC7PpwxFAA==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=lIJ54+Ut;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=YYP6Q8Ur
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796819429; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
-	b=lIJ54+UttYmwNsC4RQM6jvD+bLifaLNUfGgRxwD4AE6mpiJWZwoTJv5UhbjCGjIsLCSiUr
-	CAZ4VgbcoLpelidw4VZ+XQ457IIBLVHCZKAthiG7DBIeg7ncU0lXJgjB4uHT+6bWK71/Mr
-	7zOqXUbcfld6PfZ7miR2qv1ZNbreD5w=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796819429;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
-	b=YYP6Q8Ur7SEdcS6YHp9IEygM/LXxnvO2YhVxrMyRy4uYbKwf/NGkV9tMj0L9WhC4JLSA1M
-	YEuMHVUC7PpwxFAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 82633134AB;
-	Wed,  9 Dec 2026 12:30:29 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Jv+OF+VJGWuLPwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 09 Dec 2026 12:30:29 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 0C306C9FC7; Wed, 09 Dec 2026 13:30:29 +0100 (CET)
-Date: Wed, 9 Dec 2026 13:30:29 +0100
-From: Jan Kara <jack@suse.cz>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, 
-	Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
-	David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Darrick J. Wong" <djwong@kernel.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Dev Jain <dev.jain@arm.com>, exfat@lists.linux.dev, netfs@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH RFC] mm/truncate: handle large folios in
- pagecache_isize_extended()
-Message-ID: <hrlwfc7xb57agn4nzeu3vvfyvl645kcs24qtjhbpggb3p2hlcx@tdsybpbhiyzd>
-References: <20261208-isize_extended-v1-1-53c546980e16@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id F3A0B1F00936;
+	Wed,  9 Dec 2026 12:43:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796820230;
+	bh=GhvXemQAgFLLUjmfcckoNJdEVa5sWEzSuyn+/e+cclg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=c5tb04Y/SceWwU79qdYtyDIxk8Sc6mvmJZGmHKLHTboInG3NY6fDCONcu37vZdtHG
+	 n7e1tNOZ3oB42NjWAQcVj0DybaiIpcC1ibTgXPR5lKIgFcq9XoQFSUyH9ejOlCmLMf
+	 bunHe/Mnf1CZ4U+Cf3PIH2eUvjjFCSw/5nsjxDfhEdOwnUpq0oDZ/OHISd81CGzkN2
+	 gAML4NkLIiU8Q5ZO79jcV7b0sHRKiQLBfiCVD0x1FTErO2N3lKB8WspnzQCBuCQz2g
+	 iK2izJLrIBljg+B/AnyxmUjTTHeqr5kTe1X2ajlQqK8xmNc02xukzFtf8ONGmwBbPV
+	 JM9xx+kzmp9bg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 871175191B;
+	Wed,  9 Dec 2026 12:43:49 +0000 (UTC)
+From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
+Date: Wed, 09 Dec 2026 07:43:47 -0500
+Subject: [PATCH RFC v3] iomap: don't stop zeroing for a fatal signal
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -120,167 +82,204 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-isize_extended-v1-1-53c546980e16@kernel.org>
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_COUNT_THREE(0.00)[3];
-	ARC_NA(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWELVE(0.00)[22];
-	MIME_TRACE(0.00)[0:+];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.cz:dkim,suse.com:email]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -13.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: B21971FB30
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-b4-ext4-eintr-v3-1-9257e6d3c8ef@northecho.dev>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3XNTQqDMBBA4auEWTslk/iTuioUeoBuSxfRjDUbU
+ 2IIFvHuBTcFoesH31th5uh5hlasEDn72YcJWqELAf1opxejd9AKUFLVRMpgVyIvqUT2U4roTFO
+ 781AaVdVQCHhHHvyyew+4367wLASMfk4hfvZHpj394TIhoeu1sZ0+O+LmMoWYRu7HcHKcdy2rn
+ 6BkcxQUSqxIk+2qymqpjsK2bV9P3z+v9QAAAA==
+X-Change-ID: 20261128-b4-ext4-eintr-d876d9f48256
+To: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>
+Cc: Christoph Hellwig <hch@infradead.org>, Michal Hocko <mhocko@suse.com>, 
+ Andreas Dilger <adilger.kernel@dilger.ca>, 
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>, 
+ Andreas Gruenbacher <agruenba@redhat.com>, 
+ Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, 
+ Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
+ linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, gfs2@lists.linux.dev, ntfs3@lists.linux.dev, 
+ ntfs@lists.linux.dev, exfat@lists.linux.dev, 
+ Christopher Lusk <clusk@northecho.dev>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796820229; l=8550;
+ i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
+ bh=Y8hIBnGt9LZNqDAl8X3CpQkRL0XMTUFW+0k5auYlYJ8=;
+ b=h1fN97gFRBdZTiR5fioW18sBbWVUKGoBJN/4U3WwM6VlMvxd7JF0JaXwoGKtll3BPsIxZoBl9
+ HEaIbiCsvAIASJYSTagofP1KpO+CZKyhYNfIS+EUp8axwNcluoUmOHl
+X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
+ pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
+X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
+ auth_id=1681
+X-Original-From: Christopher Lusk <clusk@northecho.dev>
+Reply-To: clusk@northecho.dev
+Content-Transfer-Encoding: 7bit
 
-On Tue 08-12-26 10:13:18, David Hildenbrand (Arm) wrote:
-> When growing a file (extending i_size), pagecache_isize_extended()
-> write-protects the folio whose page the old i_size straddles, so the next
-> write access through a shared mapping will properly trigger
-> ->page_mkwrite().
-> 
-> This is required for the filesystem to prepare blocks beyond the old i_size
-> before user space can write to these blocks.
-> 
-> As soon as the folio is dirty, we assume that the entire folio was
-> prepared and can be mapped writable without going through
-> ->page_mkwrite().
-> 
-> However, pagecache_isize_extended() was never updated to handle large
-> folios: it only looks at a single page straddling the old i_size, and does
-> nothing if the block size is at least PAGE_SIZE. With large folios, a
-> single folio can span multiple blocks beyond the old i_size, and we miss
-> these cases.
-> 
-> Consequently, we can end up with writable PTEs mapping pages of a large
-> folio beyond the old i_size, without ->page_mkwrite() having prepared
-> the corresponding blocks. Stores to these pages don't trigger a fault,
-> the blocks remain holes, and writeback cleans the folio without writing
-> the data, resulting in data loss.
-> 
-> Two examples where that can happen:
-> 
-> (1) finish_fault() maps the whole large folio writable after
->     ->page_mkwrite() prepared the folio only up to the i_size it
->     observed, but i_size got extended in the meantime. See
->     set_pte_range(). For PMD-sized folios, finish_fault() maps the
->     folio through do_set_pmd() even before commit 19773df031bc
->     ("mm/fault: try to map the entire file folio in finish_fault()").
-> 
-> (2) change_pte_range() batches PTEs of a large folio when restoring
->     write permissions, and can_change_shared_pte_writable() considers
->     all of them writable if one of them is dirty; but the other PTEs
->     might map pages beyond the old i_size that were mapped read-only
->     after i_size got extended.
-> 
-> Reproduced (1) with ext4 by racing the first write fault in such a folio
-> with a write() beyond the folio that extends the file: after fsync(), the
-> blocks beyond the old i_size remain holes, although the mapping was used
-> to write to them.
-> 
-> Reproduced (2) with XFS with 4 KiB blocks: write 64 KiB to a file to
-> get a 64 KiB folio, truncate the file to 8 KiB while holding a folio
-> reference so the folio is not split, write to the first page through a
-> shared mapping, extend the file to 64 KiB, read from the sixth page, and
-> mprotect() the mapping read-only and back to writable. Writing to the
-> sixth page then does not trigger a fault, and the data is lost after
-> writeback. With CONFIG_MEM_SOFT_DIRTY the soft-dirty bits must be cleared
-> (e.g., through /proc/self/clear_refs) before mprotect(), as PTEs with
-> different soft-dirty bits are not batched.
-> 
-> Let's fix it by write-protecting the folio straddling the old i_size
-> whenever it extends beyond the first block boundary after the old
-> i_size, independent of the block size.
-> 
-> Use the maximum folio order of the mapping to avoid the folio lookup if
-> no folio can extend beyond the first block boundary after the old i_size.
-> In particular, using this, nothing changes for mappings that don't support
-> large folios.
-> 
-> While at it, update the comments in netfs and exfat that refer to the
-> old behavior. Note that netfs_clear_stale_isize() already handles large
-> folios correctly, and exfat does not support large folios yet.
-> 
-> This has low urgency, as it is harder to trigger. Still CC stable, as we
-> can lose data.
-> 
-> Fixes: 6795801366da ("xfs: Support large folios")
-> Fixes: 19773df031bc ("mm/fault: try to map the entire file folio in finish_fault()")
-> Fixes: cac1db8c3aad ("mm: optimize mprotect() by PTE batching")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+From: Christopher Lusk <clusk@northecho.dev>
 
-Good catch and overall this looks OK to me except for one thing:
+iomap_write_begin() returns -EINTR when a fatal signal is pending. The
+check came with commit d1908f52557b ("fs: break out of
+iomap_file_buffered_write on fatal signals"), so that an OOM victim
+doing a large buffered write stops allocating page cache from the
+memory reserves, but it also stops unsharing and zeroing.
 
-> -	folio = filemap_lock_folio(inode->i_mapping, from / PAGE_SIZE);
-> -	/* Folio not cached? Nothing to do */
-> +	/*
-> +	 * Look up the folio containing the last byte of the old i_size.
-> +	 * Nothing to do if there is no such folio.
-> +	 */
-> +	folio = filemap_lock_folio(inode->i_mapping, (from - 1) / PAGE_SIZE);
->  	if (IS_ERR(folio))
->  		return;
+Zeroing is usually one step of a larger operation, such as a truncate
+or a hole punch, which may not be able to back out when the zeroing
+fails. With buffered_iomap, ext4 zeroes the tail of the EOF block this
+way, and a truncate-down does so after it has recorded the new size (and,
+with a journal, added the inode to the orphan list). The -EINTR then
+reaches ext4_setattr(), which reports it through ext4_std_error(): the
+filesystem is marked in error and, with errors=remount-ro, remounted
+read-only. A truncate-up or a truncate to the same size can get the
+same report.
 
-Why have you changed the lookup from 'from' to 'from - 1'? If the old
-i_size happened to be rounded at the folio boundary, we really want to look
-at folio at index from / PAGE_SIZE. Plus in this case we don't really need
-to zero anything which I don't think your conditions now detect (previous
-this was handled by "bail if !(rounded_from & (PAGE_SIZE - 1))".
+Skip the check when zeroing. Writes and unshares keep it. A killed task
+now goes on with a zeroing it has started: for ext4's EOF zeroing that
+is at most one block, but some callers zero much larger ranges, and
+balance_dirty_pages() doesn't keep a killed task throttled.
 
-								Honza
+Found by LLM-driven ext4 concurrency testing.
 
-> +
-> +	/* Nothing to do if the folio does not extend beyond that boundary. */
-> +	if (folio_next_pos(folio) <= rounded_from)
-> +		goto unlock;
-> +
->  	/*
->  	 * See folio_clear_dirty_for_io() for details why folio_mark_dirty()
->  	 * is needed.
-> @@ -931,7 +948,7 @@ void pagecache_isize_extended(struct inode *inode, loff_t from, loff_t to)
->  		end = min_t(loff_t, to - folio_pos(folio), folio_size(folio));
->  		folio_zero_segment(folio, offset, end);
->  	}
-> -
-> +unlock:
->  	folio_unlock(folio);
->  	folio_put(folio);
->  }
-> 
-> ---
-> base-commit: f29bc496032191a1ba7a827124014d40ec2eb8bc
-> change-id: 20261207-isize_extended-99b125cd577c
-> 
-> Best regards,
-> --  
-> David Hildenbrand (Arm) <david@kernel.org>
-> 
+Suggested-by: Christoph Hellwig <hch@infradead.org>
+Fixes: 68738d77ce86 ("ext4: implement partial block zero range path using iomap")
+Signed-off-by: Christopher Lusk <clusk@northecho.dev>
+---
+v2 added a zeroing entry point that skipped iomap_write_begin()'s fatal
+signal check, for ext4's truncate. Christoph suggested the reverse:
+zeroing doesn't stop at that check, and writes and unshares keep it;
+Zhang Yi agreed. This version does that. ext4 then needs no
+change, so the ext4 patch and the new entry point are gone, and this is
+a single iomap patch.
+
+It changes every caller of iomap_zero_range() and iomap_truncate_page()
+(exfat, ext4, gfs2, ntfs, ntfs3 and xfs): a killed task now goes on
+with a zeroing it has started, where it used to fail with -EINTR at the
+next folio it had to write (holes and unwritten extents with no dirty
+folios are skipped either way), and then with whatever the caller does
+next. A buffered write that zeroes first, past EOF or up to an
+initialized size, now goes on with that zeroing and then stops at its
+own check.
+
+A question for Michal: commit d1908f52557b added the check so that an
+OOM victim doing a large buffered write stops allocating page cache from
+the memory reserves. Some zeroing is large too: ntfs3 zeroes from the
+initialized size to the start of a write past it
+(ntfs_extend_initialized_size()), holding i_rwsem, so the range is as
+large as the gap the write leaves. With this patch a killed task goes on
+with that zeroing, and balance_dirty_pages() doesn't keep a task with a
+fatal signal pending throttled. I measured it on ntfs3 (2 GiB VM, a 640
+MiB gap on a loop device, SIGKILL about 110 ms after starting the
+writer, 3 runs each with no limit, memory.max and memory.high): without
+the patch the writer exited within 8 ms of the kill, and 154 to 243 MiB
+was written to the device; with it, the writer exited 205 to 440 ms
+after the kill, and all 640 MiB was. With memory.max at 128 MiB,
+memory.peak was 128 MiB either way, with no OOM kill. With memory.high
+at 128 MiB, it was 128 MiB without the patch and 568 to 636 MiB with
+it, since memory.high reclaim skips a dying task
+(__mem_cgroup_handle_over_high()). Is that acceptable, or does a large
+zeroing need some other way to stop? (Zhan Xusheng's "ntfs: trim the
+sizes after a short write" (v12) zeroes from a workqueue when a fatal
+signal is pending, to get around today's -EINTR.)
+
+Reproducer: I'm posting an fstests test for this separately. It
+suspends the dm device so that the EOF block's writeback stays in
+flight, starts a shrinking truncate, waits until it blocks, and
+SIGKILLs it there. On ext4 the truncate waits for that writeback in
+truncate_pagecache(), before ext4_truncate() zeroes the tail, so the
+signal is pending when the zeroing starts. On
+the ext4 dev tree (aceadbccd428) with buffered_iomap it failed 10 of 10
+runs ("EXT4-fs error ... in ext4_setattr: error 4", and fsck found the
+filesystem inconsistent); with this patch it passed 10 of 10, also
+under KASAN. Without buffered_iomap, and on xfs, it passed 10 of 10
+with and without the patch.
+
+Testing, in a 2-vCPU KVM lab on aceadbccd428 with THP, with and without
+the patch, with a BPF kprobe sending SIGKILL as the zeroing starts or
+just after iomap_write_begin()'s check:
+- ext4 with buffered_iomap (4k with and without orphan_file, no
+  journal, 1k): truncates that grow, keep or shrink an unaligned size,
+  and a hole punch. Before, each truncate marked the filesystem in
+  error; now all complete, the zeroed ranges read as zeros after a
+  remount, and e2fsck -fn is clean. KASAN and PROVE_LOCKING runs
+  reported nothing.
+- xfs (4k and 1k): truncate, punch, zero range, and a write and a
+  reflink past EOF: no XFS reports, data outside the ranges intact,
+  xfs_repair -n clean. Killed as the zeroing starts, the truncates,
+  punch and zero range now complete where they failed with -EINTR.
+- gfs2 and ntfs: a killed shrink (gfs2) or punch (both) now completes
+  where it failed with -EINTR. ntfs: after a killed write into a hole,
+  a later write to that cluster no longer leaves 3584 of its 4096 bytes
+  reading old disk contents. ntfs3: a killed write past the initialized
+  size finishes the zeroing, then fails at its own check, leaving the
+  file extended as before. exfat didn't zero through iomap here.
+- A randomized stress on ext4 with buffered_iomap (truncates SIGKILLed
+  half the time, against mmap writes, O_DIRECT and sync_file_range();
+  12 runs): ext4 errors in every run before, none now; e2fsck -fn clean.
+- xfstests (d07dca72d245): the truncate, fsx, punch and zero range lists
+  used for v2 (192 tests on ext4 with and without buffered_iomap, and
+  with it under KASAN; 323 on xfs) and the quick group without its
+  dangerous tests (684 on ext4 with buffered_iomap, 1024 on xfs): the
+  same failures, not-run tests and kernel messages as without the
+  patch. generic/363 with buffered_iomap passed 100 of 100 runs, and 48
+  of 48 under KASAN.
+- Not tested: a crash part way through, an OOM victim, block sizes
+  larger than PAGE_SIZE, and a signal arriving during a wait inside the
+  zeroing.
+
+The patch, the reproducers and the tests were drafted with LLM
+assistance; I reviewed, tested and edited them.
+---
+Changes in v3:
+- Drop iomap_zero_range_nosigcheck() and the ext4 patch: zeroing no
+  longer stops at iomap_write_begin()'s fatal signal check, and writes
+  and unshares keep it (Christoph Hellwig, Zhang Yi). Now a single
+  iomap patch.
+- An fstests reproducer, posted separately.
+- Link to v2: https://lore.kernel.org/r/20261207-b4-ext4-eintr-v2-0-5131ab55a302@northecho.dev
+
+Changes in v2:
+- Add iomap_zero_range_nosigcheck() and use it for ext4's EOF zeroing
+  after a truncate-down has committed, instead of hiding the error in
+  __ext4_std_error() (Sashiko review); a truncate-up or same-size
+  truncate that gets the -EINTR now returns it without reporting it. Now
+  a two-patch series with new recipients.
+- v1 described the interrupted path as truncate-up; a truncate in any
+  direction whose EOF isn't block-aligned is affected.
+- Link to v1: https://lore.kernel.org/r/20261128-b4-ext4-eintr-v1-1-dc38ab39d1e7@northecho.dev
+---
+ fs/iomap/buffered-io.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index 25915c0f5e1c..02d74e0256ea 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -1045,7 +1045,14 @@ static int iomap_write_begin(struct iomap_iter *iter,
+ 	*foliop = NULL;
+ 	*plen = 0;
+ 
+-	if (fatal_signal_pending(current))
++	/*
++	 * A killed task stops a write or an unshare here, so that it doesn't
++	 * keep allocating page cache from the memory reserves an OOM victim
++	 * gets. Zeroing goes on: callers such as truncate and hole punch zero
++	 * as one step of a larger operation, which may not be able to back
++	 * out at that point.
++	 */
++	if (!(iter->flags & IOMAP_ZERO) && fatal_signal_pending(current))
+ 		return -EINTR;
+ 
+ 	folio = __iomap_get_folio(iter, write_ops, len);
+
+---
+base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
+change-id: 20261128-b4-ext4-eintr-d876d9f48256
+
+Best regards,
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Christopher Lusk <clusk@northecho.dev>
+
+
