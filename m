@@ -1,106 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828030;
-	b=BvdlrkX0Wa6C6VEHNxEgUtNPSWFJArtqaV2G5LbRv0FlppM+FJgGdpJI/0FYO7900ZVE
-	 WurPtJkQ03Hr3xOhwC+jMFnXml2ZgabGT2ZZl0MNhpE0iF4GMJ3GLXwP4bYQ3+8fObpgz
-	 eXM9JVJTOrp1NbKUtEqbGgyn6PkGajAfrz3dcG8goRvgi6665decINB8jnikG/HsvYHiv
-	 Ksxf9D0PbfFRNXgw939CLYDF9aNBl4FVjSzHlHPIy4iwzBR87EKuJVq+UthGQZFXeBKaZ
-	 YFgUUlVHHZVUwCwxSGKT9woHBsN1oEG00+21BeOKa6XdAucFr3BnSOHW16l/ZvsbmSQ==
+	t=1796828032;
+	b=iwUvE4qMkXI06wPFwXbQiC6gjnWMETwKOgW18jB0JKJqueuTKMwyyu88eTR4BGuXFRl4
+	 CTGpKhai+GSDk3qq1NQKuRQUuKI9sem3cZl3Dhvpv1w3eeFCreAxntI+/iLVkzLQn/QOn
+	 Dm258e9jRnax1UVn+gxpPi1uIcV1H7Ym6yJAPS0FxO8nbSClxNIwBnC2ZO3CjlkASTd+l
+	 6PlCo8RsVp0pQEUp4GOayKdkj+koIoIeDO/P1yczx24oGBN6EOA+bJgpVXhRnmGMpA/8C
+	 rraVrwNuChO2YIqX73V2QpfyPfw+cVoqCjM/WmgBB5OYWmnvKGQ+vtoQw9xRgqJ8t3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828030;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=t5j6b4uCsnI75eFi9kcsFaJ/32oUrg0U7Xb+sTBanGA=;
-	b=0T8huuPLUxxDjR0/vrqpM2YRtcnVsuTzpUY0Y7uiRERanja8VYDoKEcNHCjqrLXMfpay
-	 irMD3Nqylzo5LJ+VL4Ilw5Lb/nGbYl3Uq5dNMJ/bdkDHo3jGcLwNTaaIAsgyNAZEccP7H
-	 oARS2qed74S4/CtmZQx4lxGQ3cUi6bnTz7dq2GmEFipAHCut6f/s56ReL3JW1bNvJFo03
-	 0CoFAhhvUu6PVBbl2D8yOnqQKHciiCzY9R8hJ5P7Qqf28a8aeQfpTgcCONiG2aA2F66MR
-	 4mfIZogeSsEiA7RDKS7UhUvWsmKXmkLeDvJMH4CCgUUJbjjLHm+j8kBCcr6q3WOLbQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828032;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=BKFL2lMmBjcPCbCYcZBYsT8jPQ5xExHyYLIC8OKXBeY=;
+	b=4uAQoOJ6n3gnPXNcdD6xYL6+rZMqm/4Xc7HKa2vpFssF+pqPeATQGAS4VXj9T6n12Ev7
+	 iZE22mpcPtea3W7L+AYtXaFdCF9/mgxWR+WixrZwMlLb5amAXESc+H7exVjTZwHYiKpqe
+	 pY/icwEyNAsiGQrs29Kd1LQtnDGXLcxPuefxp0o3Jcn7fVZ97FlHgmatLF+SOtzb0hK5o
+	 JKjYlzfwscK20cyCYdh/jGvyTPoS6Ny8h0dUV5cmmLeJzPMTEJu2SsQiWKKJT12c5EWUV
+	 ZgxjsZyek0E42f/4PtFrNM2AYUxqG+zgaYA93eoyUP0FjX/8aUlRcsMKqWhsNW4xtRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=UlebZgrg;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d31hRmIx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD2BC60A3832
-	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 14:53:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD2BC60A3832
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B5D960A5BCE;
+	Wed,  9 Dec 2026 14:53:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=UlebZgrg
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6bc4867022dso1191953a12.1
-        for <linux-fsdevel@vger.kernel.org>; Wed, 09 Dec 2026 06:53:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796828028; x=1797432828; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=t5j6b4uCsnI75eFi9kcsFaJ/32oUrg0U7Xb+sTBanGA=;
-        b=UlebZgrgwlxGUj9rOKqzcxT9dMyeQ05SXI40i+tOWyETCicNgHY9AeTlvfPml/QKRR
-         HUKYUEo/3+r3/kgW46j+QQAXp0bpui3ifgdQDMyyTC6P8ElJ2osMS2z0tNNCUvLnpX1k
-         6B81WCVJJ3FaBA593ecI29dOHrjAhVtq4cq3TcWs122Rps2MFtrFun12okyP4Bd7ZhJu
-         K4vCxG1i6CKFS6eupCx95MfhZ/UzdlMd5qInS2Ic8N+bGHhcQ7pTymv775wCqlNVUdwz
-         fSg96zYHDZainTylNlRa2+vPZmJZWgTGO4cd3ouwOYHSMjg2VVmL4NP0BfpJ6bjc/4PU
-         CUGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796828028; x=1797432828;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=t5j6b4uCsnI75eFi9kcsFaJ/32oUrg0U7Xb+sTBanGA=;
-        b=IsSTJuycoENs3oVxO/YZH0qVG/+eL3mMLaVlP9r3UoZsA7yjU/EsNNZfE+Xl8JVgfp
-         hcNYQUFxmzBLUeoAweq8SFlJnKquDh8TYwqb3EzjhB0sAawq9jLB0BZJMAekWX3/WdLU
-         4TEVzTC8VmPghQ1dt2dQzNwPcziV45y+vTIM4t2UFoRg7iVqZgiElYFNWB9QjiZtEPn2
-         yMPwiAIoC9URvhaz7M+JJ+XvVebdHasyKzKKtxXrvqkdDwfrvG+OVQkJzVsSpQo0tHKI
-         LL6DM35fz9hLPiEgD49D0x37vGnLmiGLJa03LXQJvRyZfPeEEwZLd42ODqXY5QF0gRXB
-         Tf4w==
-X-Forwarded-Encrypted: i=1; AL+hErEVkunM/Lh7ebBH+BW5O1wfDEFvEnnbE6UGr+7geslGjNiATC9d1kL1UmcOHMNMo4R4lJ/6M30qEjAOO4Fm@vger.kernel.org
-X-Gm-Message-State: AB4q+uGCQFQKMrZ7NL5PNLLju3JvGHR96zAIwX6MoqZ6vbLZbH8MbEzM
-	pR0T3g6Z/AUIaVZ1M6jvo+qHquRjVhXsSLs1UM5TuBVja3joBYi3nTYoCaPqdFmCZDOt
-X-Gm-Gg: AZFdTZdv8p8/KhS7AenWK3cJWtTFAaN0uHVaNoIQRQRhC1HVC0lQV0qFODWhK5dEm1A
-	At8qmDpX9ixTcrpUP854uMCoNeOmZptkgjtdu4Q142SC1rKcIjmKoIIjWUSz2dmfuuXx9tsxPwz
-	Y9oFQYZY8Yb96WS9tQ6N/TJ7CKa0DJ6s5o+Lhs/893YuovlOaE0rHn46nop3tPvPv7w9MOlBYp+
-	FHUh5l4EhVqaPBVjxqy1zF9F8BPFf0jc/vD0ugDxOQUYbFFYTPmD2aM8IwDCOiikwu9Y90zAGwW
-	aENOxWEVISjxJKSjnpmO9ZmA1wY5IdELEOvIaED/DgoWDyX3khgqiwRkWN3VKBQKjd/QgRYcwTf
-	RZIyYo1ruHozKEAG6MAwbSI4Y5gTyc+iG7KcPugr4KSb2VPfGQLaL3j8JOB+1i2CgPgTsOvkPHX
-	OZ1zo7f4fqXo3SGpwgC/VL1G7siajip7pkLHmdz1A+LywFlUVES35JeF8UQMCNkWwTUSYcE6UHH
-	q+ePuAKLFc2/8MRr1Oh+67Ad0m/Yy5Ak1UocXkHj7WgWHu5uuyq8IqXqrK0XxpmJTng1gxt0c61
-	yKz0Z5jtGcMwweD/sTsJWSHyXl8oJQDLmTOj/7CgS1nhwK0zr97jEdOyqjKW2G7ul3c5zOojbfT
-	t/vMrTBM/v6GK1DcJT9uf5e0d
-X-Received: by 2002:a05:6402:2747:b0:6bc:5f9e:cf0c with SMTP id 4fb4d7f45d1cf-6be65dfb3e5mr1783733a12.11.1796828028141;
-        Wed, 09 Dec 2026 06:53:48 -0800 (PST)
-Received: from alex-t14g7.localdomain (tmo-084-240.customers.d1-online.com. [80.187.84.240])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be65e25416sm780299a12.1.2026.12.09.06.53.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:53:47 -0800 (PST)
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: brauner@kernel.org
-Cc: josef@toxicpanda.com,
-	stgraber@stgraber.org,
-	linux-fsdevel@vger.kernel.org,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Seth Forshee <sforshee@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Shuah Khan <shuah@kernel.org>,
-	"Eric W. Biederman" <ebiederm@xmission.com>,
-	Natasha Klaus <natalie.klaus@runtimeverification.com>,
-	Serge Hallyn <serge@hallyn.com>,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH 2/3] fs: refuse IDs unmapped in the filesystem's user namespace on setattr
-Date: Wed,  9 Dec 2026 15:52:02 +0100
-Message-ID: <20261209145227.114323-3-alex@amutable.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209145227.114323-1-alex@amutable.com>
-References: <20261209145227.114323-1-alex@amutable.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d31hRmIx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 317E41F00936;
+	Wed,  9 Dec 2026 14:53:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796828032;
+	bh=BKFL2lMmBjcPCbCYcZBYsT8jPQ5xExHyYLIC8OKXBeY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=d31hRmIx40nlPJfd0D/kJT8FQtugamooakvsveju68wAMwt+InCtyDI9VeHRgYLV0
+	 WytbOMLUr2n5opqX7CZ9Hf99x+iih7BSfi+J7oafldiv1QMD1RZXmTj9pkE29LI0H5
+	 C7A5mD61GOAjpZkMvwGcqxoPSfkoR36Voan69nPndfOtZzQwVCZlbpZcEeOVAUJgIZ
+	 CX3sNYBE/ex3T5lo8R8HmaKavItMqYnoB8Um/gR1O5z0WWmRB5sCCdWboBgbxGYNSs
+	 8+cStkttaLWvMBecUJ5MLpNKTPQHTKCNAWT+opPBVZCBPkb9vxEBfo5PfxVsROC0rW
+	 trr+EK5BJvp8Q==
+From: Christian Brauner <brauner@kernel.org>
+Date: Wed, 09 Dec 2026 15:52:00 +0100
+Subject: [PATCH RFC v3 17/26] selinux: detach the controlling terminal
+ without exec_update_lock held
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -110,52 +53,113 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-work-exec-update_lock-v3-17-c581732d7247@kernel.org>
+References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
+In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: Jann Horn <jannh@google.com>, 
+ Linus Torvalds <torvalds@linux-foundation.org>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
+ selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
+ linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
+ David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3081; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=2/dIIxwMSdteINw+LuFbBX0lbWUzdG0NIQKAEerfK0Y=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsua1QGJABbkmUujkcp2oVu6sd8kDls/f0ry
+ +vYeN4PE6SJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrLgAKCRCOsFbVPuyx
+ LWjZD/9qCB3yuzFWeS43g4bNx+WCpG8/XvaBuuRMQwTodrzHCympIR+7b1TVfgz90jGoLmS61nQ
+ 6diHhI0c+ZFDnZSVY4zTghXdXDZnsVO3eQaU3OseLwXHPOjn9cncKgS10xD2lB2fDw9MZlpk46R
+ sJDH9EM81sdpo4+dfx0F7vBfdNP01BxoJZUVoGfLhqmHfIaSLTqmtv8nflga3YyzMwpnb14srk9
+ 72SnPXl5bQQQOx9moCKRK1BGwccZ+Gf/MiQ1eynZ8g2H+EL22qreOpsfO0YbGd90JYAXuYbT2Zu
+ Fs+pPqb/+J/H/rb3qQKbMjzHDDZKXy8n6ufBMwWxnhS40e53o7+c69kVPHNlVaTuUml1Ev0kTLt
+ emmf9+lXF58W3P60YsrKyw+EzIxS3AQ04ekkt82fENFZNIzxYMonVZioh6lc4Rmfn5behPnsonZ
+ RvveI9Fh3hcRsTnPLe4eyshp8gzz6XcdwGmqAHv7AIyuoDD7DwONj87e5xSLMS2niSHH/kPmGqy
+ g3Mm2ZYYCPb78U6wogREPDv55iFTbSCuhiBvS6OJIqkEIqJntiakUTCbR4p+2CVYqOc91PpM308
+ KGI2Fzfs6Xfkv0bfnvq4obIMH1gUzTAIBbMkxQ0LgwBOdzLE/kjK3yuhXRF2XtVGtu31kYke+uP
+ ZnqAoaTvmgJgxHg==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Since b27c82e12965, chown on a mount without an idmapping no longer
-checks that the new ids are mapped in the filesystem's user namespace.
-Check it again, as fsuidgid_has_mapping() does on creation.
+If the new SID may not use the controlling terminal
+selinux_bprm_committing_creds() takes it away with no_tty(). That runs
+with exec_update_lock held and for a session leader no_tty() takes
+tty_lock() which can be held for a long time.
 
-Fixes: b27c82e12965 ("attr: port attribute changes to new types")
-Signed-off-by: Alexander Mikhalitsyn <alex@amutable.com>
+Use no_tty_hangup() there. It sends SIGHUP and SIGCONT to the foreground
+process group at the same place and with the same credentials as before
+and it doesn't sleep. Record in bprm->tty_detach that the terminal still
+has to be detached and do that with no_tty_detach() from
+selinux_bprm_committed_creds() which is called after exec_update_lock
+has been dropped.
+
+So the terminal is now detached right after the new credentials have
+been committed instead of right before. The task can't use it in
+between as it doesn't return to userspace.
+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- include/linux/mnt_idmapping.h | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ security/selinux/hooks.c | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-diff --git a/include/linux/mnt_idmapping.h b/include/linux/mnt_idmapping.h
-index 78eeef4c2996..3c9a8bb2943f 100644
---- a/include/linux/mnt_idmapping.h
-+++ b/include/linux/mnt_idmapping.h
-@@ -152,7 +152,13 @@ static inline bool vfsuid_has_fsmapping(const struct mnt_idmap *idmap,
- 					struct user_namespace *fs_userns,
- 					vfsuid_t vfsuid)
- {
--	return uid_valid(from_vfsuid(idmap, fs_userns, vfsuid));
-+	kuid_t kuid = from_vfsuid(idmap, fs_userns, vfsuid);
-+
-+	/*
-+	 * Without an idmapping, from_vfsuid() does not look at @fs_userns.
-+	 * See also fsuidgid_has_mapping().
-+	 */
-+	return uid_valid(kuid) && kuid_has_mapping(fs_userns, kuid);
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 77af01716d51..e820695b6684 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -2480,8 +2480,11 @@ static int match_file(const void *p, struct file *file, unsigned fd)
+ 	return file_has_perm(p, file, file_to_av(file)) ? fd + 1 : 0;
  }
  
- static inline bool vfsuid_has_mapping(struct user_namespace *userns,
-@@ -190,7 +196,13 @@ static inline bool vfsgid_has_fsmapping(const struct mnt_idmap *idmap,
- 					struct user_namespace *fs_userns,
- 					vfsgid_t vfsgid)
+-/* Reset the controlling tty if the new task SID isn't authorized to use it. */
+-static void flush_unauthorized_tty(const struct cred *cred)
++/*
++ * Reset the controlling tty if the new task SID isn't authorized to use it.
++ * This only hangs up. Returns true if the tty still has to be detached.
++ */
++static bool flush_unauthorized_tty(const struct cred *cred)
  {
--	return gid_valid(from_vfsgid(idmap, fs_userns, vfsgid));
-+	kgid_t kgid = from_vfsgid(idmap, fs_userns, vfsgid);
-+
-+	/*
-+	 * Without an idmapping, from_vfsgid() does not look at @fs_userns.
-+	 * See also fsuidgid_has_mapping().
-+	 */
-+	return gid_valid(kgid) && kgid_has_mapping(fs_userns, kgid);
+ 	struct tty_struct *tty;
+ 	struct file *file;
+@@ -2509,7 +2512,8 @@ static void flush_unauthorized_tty(const struct cred *cred)
+ 	}
+ 	/* Reset controlling tty. */
+ 	if (drop_tty)
+-		no_tty();
++		return no_tty_hangup();
++	return false;
  }
  
- static inline bool vfsgid_has_mapping(struct user_namespace *userns,
+ /* Derived from fs/exec.c:flush_old_files. */
+@@ -2568,9 +2572,11 @@ static void selinux_bprm_committing_creds(struct linux_binprm *bprm)
+ 	 * A session leader that loses its controlling tty hangs up its
+ 	 * foreground process group and so itself. That has to happen after
+ 	 * the signal handlers have been reset so the tty isn't revalidated
+-	 * together with the inherited files.
++	 * together with the inherited files. Detaching the tty takes tty_lock()
++	 * so that is left to selinux_bprm_committed_creds().
+ 	 */
+-	flush_unauthorized_tty(bprm->cred);
++	if (flush_unauthorized_tty(bprm->cred))
++		bprm->tty_detach = 1;
+ 
+ 	/* Always clear parent death signal on SID transitions. */
+ 	current->pdeath_signal = 0;
+@@ -2644,6 +2650,10 @@ static void selinux_bprm_committed_creds(const struct linux_binprm *bprm)
+ 	read_lock(&tasklist_lock);
+ 	__wake_up_parent(current, unrcu_pointer(current->real_parent));
+ 	read_unlock(&tasklist_lock);
++
++	/* exec_update_lock isn't held anymore so this may take tty_lock(). */
++	if (bprm->tty_detach)
++		no_tty_detach();
+ }
+ 
+ /* superblock security operations */
+
 -- 
-2.47.3
+2.53.0
 
