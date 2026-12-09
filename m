@@ -1,47 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796783756;
-	b=bRNLPK16ppoPRykOaN0ddSitg1lmkvJka7PvKqtch3wNjn7cP4uFayv36M66tB8yDvuH
-	 24CS9Mw27bfefEMqPTbRhrigoj1wurIi4ujuErAXfLfBw/5ykLE/9YcrxPq2HxeMmqwB7
-	 8KZyqsEfTMwYsLucHoRHZK5bzWIrSnZ1rShiIOnuDcCKPujQni1SiO9TGPNvkSf9tOxic
-	 XP5kTmujyop+urYfLq10EtcsMm8yGsdNasFe7ZU7n/SZSja4AQxVWymsLdOxPOxv244sl
-	 LCg1v4OH5+WcFJDfeMU8qH+8+M/UjubTe6/5DJxpNA2Kwag64NSGmQG/K6C6LsBSLYQ==
+	t=1796783996;
+	b=EtOECfu9dld69GmXW6LnTw6nNMXWQ5lzvKLsdDvbkREsNOGNK4k3byWnIa0nRvqjtc8S
+	 oDlBlyq/46mmeNvQMHimjGxHrwc5STAZP6htxZmyty4qafxFcNu8QKJRiYdXs8PRGlGFJ
+	 j6OSM15eDEeNFAQAlnXVafXdgJ7M/xCLvBod7tMy7s2c/UCScyxqqhVwpIXuDaH/kckd6
+	 551cb7wyGpRhp0+ye2ifM4QXbI26NEZ+iDoASp8Y8o7Nj3mqr1w5XWCJlZh/hoFCsHBR0
+	 cpUaxOyXiFzc7Lm27h27Cf+chBYwINAgAIqRNn5j4MqdcEB+s3nH7guoaf38hWD7Sbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796783756;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=zUA1tLDxNILPD48a9Bk+fIJ6tpJVLKEz7Od4MdQKFns=;
-	b=DyAfnERUfeItdRs5iD6T96HROXEPGZmZfX3hs6G3hnKKJqjXrhmNC+T5ANuToZuXtKGh
-	 ltNJvB3+JeWrYNtgQYshO4g005zehMsZyN4ixpNQ9sECTQGZ2ld+RSc0xBqhF1WTu4jrt
-	 AHxhe/g0L5pT1JeKNMYH5CRbyj/2x1xTq9BovNl/qQ3J2BIk+8DwJg8/ufCa5HvW5l1c4
-	 UAwt5WY0b2SUxKhAIQcLv/4lNJjKisxHkHb1EY89TR1i/ol0xX7oLbzgZC2JZvKE5U+qc
-	 U1dWgceXDOf3h0vCVquFJ0CP7rLaeRUcqO0WuukmAiiYmyVQfgz2ltJSOH4te3OkPIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796783996;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Date:
+	 Message-ID:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VD+X5fHXaNF0wmU47J/jWeTMyDY7rwumLAWH30IQmnQ=;
+	b=sAiMVsIxoAFjHidxwZlyyDeOMgAlLDwGMCghekjogpZQcjpkpMrhacAXKWA6SPfkZ/6I
+	 CCBufOfMkG0fcvJEHs9wPVxT/OeOKzUChHiPKJoGIIeOGc0iFP/IME9FK5ZFEU8hJbNjN
+	 082OHXsxeClwIqtuj9D51ziDqQqWWzm5fEMSDYtImuXlqHYCXDiZO8pT8bk0Gml2MaVMr
+	 y/PIGkGTG6lqIdDuMiMWVUNfNpg2Y1Ughut8aMLBRJiSdfp7l+Msvh6iVpU7nVe5GyUKr
+	 BBgIhRm9hOL/t6rSCMQh3OV+gm0ATrUSKcHorjWUDBEMq/5/a4hVIrQmG3qos1e2aIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.94.104
-Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=ZnXWKw8N;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3236B606A31D;
-	Wed,  9 Dec 2026 02:35:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3236B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jkg106zJTz1rrbf;
-	Wed,  9 Dec 2026 10:35:16 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id C22B94056D;
-	Wed,  9 Dec 2026 10:35:44 +0800 (CST)
-Received: from [10.174.179.19] (unknown [10.174.179.19])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgBnUZh_vhhrqFVrAQ--.64940S3;
-	Wed, 09 Dec 2026 10:35:44 +0800 (CST)
-Message-ID: <3d8c380d-20a7-402d-91f2-2becdcadf375@huaweicloud.com>
-Date: Wed, 9 Dec 2026 10:35:43 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED476606A31D
+	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 02:39:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED476606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=ZnXWKw8N
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f045b921caso2968255ad.3
+        for <linux-fsdevel@vger.kernel.org>; Tue, 08 Dec 2026 18:39:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1796783994; x=1797388794; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:subject
+         :message-id:date:cc:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=VD+X5fHXaNF0wmU47J/jWeTMyDY7rwumLAWH30IQmnQ=;
+        b=ZnXWKw8NBeWPnU73Ud1YO8RTJFaH1ugSPw8QC+MCT+2C2l0jeFsAitSdkgYSh56CIn
+         iX0Cf8ERXuUqoiT1hWKjZhTNoYW427k6pyxkI4MNJ/aU3pF8kmKULYTn+OGwiPoKrEN1
+         DkPWUkuZUSA+YlZvfec+idCoEsPu6CBshEnXs=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796783994; x=1797388794;
+        h=content-transfer-encoding:content-type:mime-version:subject
+         :message-id:date:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=VD+X5fHXaNF0wmU47J/jWeTMyDY7rwumLAWH30IQmnQ=;
+        b=zs84PJEDrgxvJva94raROW5yuXSXEdoq9IU/2gEuzyTcmUOwbqW/1omKcRRoB5N3Z0
+         TDXInzTf7vv5PwJJcC6ThZ+BXqI4h141B6gBFYSKKVqnQnDu3oRsE/ibWRMEx4aGIv94
+         RqG6qiYMUPkv5eLZKC1+1RIGS0KWrqxe0/D1vkRqf/OmNkp2sSiixYg8X+Sk82juDcZM
+         bj88x9rsmY67uhv076C2dSJWrhEf7Cl6m6/wR8VsiRtMxETtTNHTwkFzhclQ57YZtKB0
+         9GRtdw6I/Wv85/KgH2X2QKg44wspJ0kgDKpXEq5iXfqdR9ie+meCIkU3sKf7e0s2lSAc
+         FKyg==
+X-Gm-Message-State: APuU4Z9UytqCpNOP7/IiUJCFWNN6sh5TUhnsJ1w+bwy9+iILiiwdEZqw
+	Hau5wqpBjMkTG4YUl0qXUBBCSty0uJ6hGCt+wWKiHGnkGRbF1sTxwpb/2h+F/bNh8yA=
+X-Gm-Gg: AZFdTZcmYPBoBsjgFstKnZ1VTdZmQ6nKyeVOCZx0jjR95tll9YFxcN7H4fGOgs8f5qC
+	/GPavoJm/9VwPGVJJqyR59O497QknPIFsi95FMSYGgg1RJjKT3/rNC3XN6E0ter4NlgsWgT83uD
+	sDdBkIALndEkJ6Bn8JKKTpemqzqmclKfFb18J4lOJHoSwyauGnDdU1Myi7Bs986/Y4N6qNKIRC7
+	skPdn9gPOSeGALw+I2MxOL2S8zB73AsQ/g9TgaUch18y77ZKUtMATn+wtiUV80cGcNMA2hUWwFQ
+	pw9GON7vXZUijuPFzo+S4mObIkzmDUkyiiLszjNV0o3hC33Gtv5gbGWKhhQqfIliLxk+YK8Lh8N
+	wQuBdGekyvuQ0OtUGcDm/xj64AlEpVMqKwVMajN9hKSfoZJjdml+5AwTsB6u2zNhEZyK57V388n
+	y+Uuhd1+FfBgqo9IuhVHGxgwcTkKVANJ6a2jutVd+9i1b5KR/xgwT6LABg1LeofBRLCM11WLVgj
+	vLt6cZET7IzAKkJEh93aIvPp2HSliylKE9wuFU2hNZRn9oDjxZN2RuSuMNMeXWJ7yiOKwYmnh8R
+	XwZDY7zzx7Jhwzsok4ByKrWhDoaw4xp0N3JF3/hznqR93aaAWXEfGWZh//hMzw+6S25a/TPPPo8
+	7Vl+X
+X-Received: by 2002:a17:902:ec81:b0:2f4:2506:fc60 with SMTP id d9443c01a7336-2f42c5725d1mr14566245ad.32.1796783994104;
+        Tue, 08 Dec 2026 18:39:54 -0800 (PST)
+Received: from localhost (c-71-236-167-169.hsd1.or.comcast.net. [71.236.167.169])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c5eb3sm5405955ad.36.2026.12.08.18.39.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 18:39:53 -0800 (PST)
+From: Linus Torvalds <torvalds@linux-foundation.org>
+To: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
+Cc: linux-fsdevel <linux-fsdevel@vger.kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>
+Date: Tue, 8 Dec 2026 18:39:51 -0800
+Message-ID: <gmail-patch-mxfisp81.sq98fpoypdr7@linux-foundation.org>
+Subject: [PATCH] readdir: use a kernel buffer for getdents64 callbacks
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -51,113 +90,259 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iomap: cap DIO reads at the last block of the file
-To: Zizhi Wo <wozizhi@huaweicloud.com>
-Cc: brauner@kernel.org, cem@kernel.org, dgc@kernel.org, jack@suse.com,
- djwong@kernel.org, hch@lst.de, linux-xfs@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
- yangerkun@huawei.com, chengzhihao1@huawei.com, houtao1@huawei.com,
- wozizhi@huawei.com
-References: <20261205011151.3117141-1-wozizhi@huaweicloud.com>
-Content-Language: en-US
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-In-Reply-To: <20261205011151.3117141-1-wozizhi@huaweicloud.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:cCh0CgBnUZh_vhhrqFVrAQ--.64940S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxWw47Wr4rJFWUJrWUZr15XFb_yoW5Wryfpr
-	n8ta4fKrnYgry7Wr1xZF4rAa4S9w48ZF17XryrWry5uFn8Ar17KryFkF9093yrKrs7CF4Y
-	qFsYg34xGw1UX3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvjb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I
-	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
-	x7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
-	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AF
-	wI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
-	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43
-	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I
-	0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWU
-	JVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUrs
-	qXDUUUU
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
+Content-Transfer-Encoding: 8bit
 
-On 12/5/2026 9:11 AM, Zizhi Wo wrote:
-> From: Zizhi Wo <wozizhi@huawei.com>
-> 
-> __iomap_dio_rw() only rejects reads that start at or past EOF. A read
-> that crosses EOF keeps its full length, so the bytes past i_size are
-> still processed, and a hole among them is zero-filled into the caller's
-> buffer with iov_iter_zero(). Those bytes are reverted after the loop and
-> never returned.
-> 
-> The extra work also costs performance for every iterator. For a
-> user-backed iterator it can also fail: if the pages past i_size are not
-> writable, the read returns -EFAULT instead of the bytes it did read.
-> 
-> Cap iomi.len at round_up(dio->i_size, i_blocksize(inode)) - iomi.pos.
-> iomap_length() bounds every extent operation by iomi.len, so nothing
-> past the last block is read or zero-filled.
-> 
-> i_size = 8K, block size = 4K, read at offset 4K with length 8K:
-> 
->              0           4K           8K          12K
->              |            |            |            |
->   file:      [============|============]
->   request:                [============|============]
->   returned:               [============]
->   old:                    [= 4K data ==|= 4K zero ==]   <- extra zero-fill
->   new:                    [= 4K data ==]
-> 
-> Use i_blocksize() and not the device logical block size. With
-> IOMAP_DIO_FSBLOCK_ALIGNED, i_blocksize() is the unit iomap checks.
-> Without it the unit is the bdev logical block size, which is only
-> known inside iomap_begin and can differ between mappings (xfs rtdev,
-> btrfs multi-device). Rounding up to i_blocksize() is still correct:
-> those filesystems reject a block size smaller than the device logical
-> block size, and both are powers of two, so the rounded length is a
-> multiple of it.
-> 
-> Truncating the caller's iterator would give the same bound but is not
-> safe: btrfs and gfs2 reuse it after a partial read and i_size may grow
-> between attempts, so the part beyond i_size must stay in it. Capping
-> iomi.len leaves the iterator untouched.
-> 
-> Signed-off-by: Zizhi Wo <wozizhi@huawei.com>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Tue, 8 Dec 2026 15:46:59 -0800
+Subject: [PATCH] readdir: use a kernel buffer for getdents64 callbacks
 
-Looks good to me.
+This is an attempt at both avoiding nested locking issues due to page
+faults during the getdents loop, and actually improving performance.
 
-Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
+While the extra copy in double-buffering data typically leads to worse
+performance, in the case of getdents the typical case is to copy small
+entries to user space, and the overhead of CLAC/STAC at least on some
+machines is quite noticeable (well, it is on my old Zen2 based
+Threadripper, at least).
 
-> ---
->  fs/iomap/direct-io.c | 10 ++++++++++
->  1 file changed, 10 insertions(+)
-> 
-> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-> index f00b0841fdd0..b1a6583b57fb 100644
-> --- a/fs/iomap/direct-io.c
-> +++ b/fs/iomap/direct-io.c
-> @@ -738,10 +738,20 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
->  
->  	if (iov_iter_rw(iter) == READ) {
->  		if (iomi.pos >= dio->i_size)
->  			goto out_free_dio;
->  
-> +		/*
-> +		 * Reading or zero-filling past the last block of the file is
-> +		 * pointless, and the zero-fill can fail with -EFAULT on an
-> +		 * otherwise valid short read. Cap this call at the end of
-> +		 * that block.
-> +		 */
-> +		iomi.len = min_t(u64, iomi.len,
-> +				 round_up(dio->i_size, i_blocksize(inode)) -
-> +				 iomi.pos);
-> +
->  		if (user_backed_iter(iter))
->  			dio->flags |= IOMAP_DIO_USER_BACKED;
->  
->  		ret = kiocb_write_and_wait(iocb, iomi.len);
->  		if (ret)
+So staging things in a kernel buffer and then copying one whole buffer
+at a time ends up actually improving performance at least on this
+machine.  And at the same time it avoids the issue of the filesystem
+holding locks over the user copy.  Win win.
 
+Important note: going through a kernel buffer changes more than just
+"there's an extra copy".  In particular, it means that the padding both
+inside the 'struct linux_dirent64' and between dirent entries now
+_matters_.
+
+In particular, when writing the dirent directly to user space, we could
+just skip the padding entirely, since it was just whatever contents the
+user space already had.  Same went for the inter-record padding.  That
+is no longer true when we write to a kernel buffer and then copy the
+whole buffer in one fell swoop into user space.  Now we need to clear
+that padding while writing the entries, in order to not have to clear
+the whole buffer before-hand.
+
+That then causes this code to have a couple of unusual patterns. That
+
+	// Use a structure initializer to clear and padding
+	// inside 'struct linux_dirent64'
+	*dirent = (struct linux_dirent64) {
+		.d_ino = ino,
+		.d_reclen = reclen,
+		.d_type = d_type,
+	};
+
+looks like admittedly odd code, but it's intentional: using an
+initializer, together with our use of "-fzero-init-padding-bits=all" is
+what makes something like that write not just the three dirent fields in
+question, but also any padding between them.
+
+[ Side note: I don't think that kind of padding actually happen to be a
+  case for any of our directory entry types, but I was too lazy to
+  check, and so preferred that "defensive programming" kind of strange
+  syntax so that we can use the same pattern for all the cases ]
+
+The kernel buffer is arbitrarily limited to one page.  That said, it may
+be arbitrary, but I looked not only at a real load ("git status" on the
+kernel tree) where one page covered 98% of all cases, but I also ran
+some benchmarks with large directories against the default 32kB buffer
+that glibc uses.
+
+And using a 4k kernel buffer still outperformed the old "copy to a
+larger 32kB user space buffer" code.
+
+Whether that was due to the CLAC/STAC overhead or just because a smaller
+buffer just stays in cache better, or a combination of the two (or some
+other issue entirely) I didn't bother to try to figure out - I was just
+happy to see improved performance with simpler code.
+
+[ The buffer size may not be noticeable - and we could also loop over a
+  smaller buffer in kernel space - but a *real* performance improvement
+  would probably be to teach user space to not do the extra final
+  getdents call at EOF just to see a 0 return value for "no more
+  entries".
+
+  That's a completely separate and independent issue with the getdents
+  interface, though ]
+
+Note that this _only_ does the standard getdents64() system call.  The
+old interfaces - getdents and old_readdir, and their compat
+counterparts, along with the alpha-specific osf_getdirentries() and the
+special VFAT filesystem ioctls - still copy the filesystem directory
+iterator data to user space directly.
+
+Converting them is a separate automated "rinse and repeat" phase.
+
+It's worth noting that there are other users of the directory iterators,
+and while they don't write to user space memory, they can do things like
+allocate memory, take their own locks or wait for user space action:
+overlayfs and ecryptfs both do allocations, and ecryptfs can do things
+like request_key().
+
+But getting rid of user space accesses would be at least one big step,
+and this is the first part of that.
+
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+---
+
+I already sent this patch for comments to Christian earlier, but then
+I wrote a whole commit message for it, so I might as well do this more
+widely and properly.
+
+The impetus was to avoid the nasty lock issues with taking a page fault
+while iterating a directory, but a secondary hope was that it would
+actually improve performance too. It does for me, even if that is
+probably more about a particular microarchitecture than anything more
+fundamental.
+
+It changes EFAULT cases and now writes zeroes into padding, but other
+than that it should not have any behavioural changes.
+
+If this looks good to me, I do have a whole series to change all the
+other cases too, but they are literally just more of the same, being
+a tool-run duplication of this.
+
+And yes, I know this has variable declarations in the middle of 
+code. I don't love it, but the alternative looked worse.
+
+Al? Others?
+
+ fs/readdir.c | 88 ++++++++++++++++++++++++++++------------------------
+ 1 file changed, 48 insertions(+), 40 deletions(-)
+
+diff --git a/fs/readdir.c b/fs/readdir.c
+index f2288841337a..83842dcf6727 100644
+--- a/fs/readdir.c
++++ b/fs/readdir.c
+@@ -338,19 +338,17 @@ SYSCALL_DEFINE3(getdents, unsigned int, fd,
+ 
+ struct getdents_callback64 {
+ 	struct dir_context ctx;
+-	struct linux_dirent64 __user * current_dir;
+-	int prev_reclen;
++	struct linux_dirent64 *curr, *prev;
+ 	int error;
+ };
+ 
+ static bool filldir64(struct dir_context *ctx, const char *name, int namlen,
+ 		     loff_t offset, u64 ino, unsigned int d_type)
+ {
+-	struct linux_dirent64 __user *dirent, *prev;
++	struct linux_dirent64 *dirent, *prev;
+ 	struct getdents_callback64 *buf =
+ 		container_of(ctx, struct getdents_callback64, ctx);
+ 	int reclen = ALIGN(dirent_size(dirent, namlen + 1), sizeof(u64));
+-	int prev_reclen;
+ 	unsigned int flags = d_type;
+ 
+ 	BUILD_BUG_ON(FILLDIR_FLAG_NOINTR & S_DT_MASK);
+@@ -362,59 +360,69 @@ static bool filldir64(struct dir_context *ctx, const char *name, int namlen,
+ 	buf->error = -EINVAL;	/* only used if we fail.. */
+ 	if (reclen > ctx->count)
+ 		return false;
+-	prev_reclen = buf->prev_reclen;
+-	if (!(flags & FILLDIR_FLAG_NOINTR) && prev_reclen && signal_pending(current))
++
++	dirent = buf->curr;
++	prev = buf->prev;
++
++	if (!(flags & FILLDIR_FLAG_NOINTR) && prev != dirent && signal_pending(current))
+ 		return false;
+-	dirent = buf->current_dir;
+-	prev = (void __user *)dirent - prev_reclen;
+-	scoped_user_write_access_size(prev, reclen + prev_reclen, efault) {
+-		/* This might be 'dirent->d_off', but if so it will get overwritten */
+-		unsafe_put_user(offset, &prev->d_off, efault);
+-		unsafe_put_user(ino, &dirent->d_ino, efault);
+-		unsafe_put_user(reclen, &dirent->d_reclen, efault);
+-		unsafe_put_user(d_type, &dirent->d_type, efault);
+-		unsafe_copy_dirent_name(dirent->d_name, name, namlen, efault);
+-	}
+ 
+-	buf->prev_reclen = reclen;
+-	buf->current_dir = (void __user *)dirent + reclen;
++	/* This might be 'dirent->d_off', but if so it will get overwritten */
++	prev->d_off = offset;
++
++	// Clear the padding and update for the next entry
++	void *end = (void *)dirent + reclen;
++	memset(end - sizeof(u64), 0, sizeof(u64));
++	buf->curr = end;
++	buf->prev = dirent;
+ 	ctx->count -= reclen;
+-	return true;
+ 
+-efault:
+-	buf->error = -EFAULT;
+-	return false;
++	// Use a structure initializer to clear and padding
++	// inside 'struct linux_dirent64'
++	*dirent = (struct linux_dirent64) {
++		.d_ino = ino,
++		.d_reclen = reclen,
++		.d_type = d_type,
++	};
++	memcpy(dirent->d_name, name, namlen);
++	return true;
+ }
+ 
++#define GETDENTS_BUFSIZE PAGE_SIZE
++
+ SYSCALL_DEFINE3(getdents64, unsigned int, fd,
+ 		struct linux_dirent64 __user *, dirent, unsigned int, count)
+ {
+ 	CLASS(fd_pos, f)(fd);
+-	struct getdents_callback64 buf = {
+-		.ctx.actor = filldir64,
+-		.ctx.count = count,
+-		.ctx.dt_flags_mask = FILLDIR_FLAG_NOINTR,
+-		.current_dir = dirent
+-	};
+-	int error;
+ 
+ 	if (fd_empty(f))
+ 		return -EBADF;
+ 
+-	error = iterate_dir(fd_file(f), &buf.ctx);
++	if (count > GETDENTS_BUFSIZE)
++		count = GETDENTS_BUFSIZE;
++	void *kbuf __free(kfree) = kmalloc(count, GFP_KERNEL);
++	if (!kbuf)
++		return -ENOMEM;
++
++	struct getdents_callback64 buf = {
++		.ctx.actor = filldir64,
++		.ctx.count = count,
++		.ctx.dt_flags_mask = FILLDIR_FLAG_NOINTR,
++		.curr = kbuf,
++		.prev = kbuf,
++		.error = 0,
++	};
++
++	int error = iterate_dir(fd_file(f), &buf.ctx);
+ 	if (error >= 0)
+ 		error = buf.error;
+-	if (buf.prev_reclen) {
+-		struct linux_dirent64 __user * lastdirent;
+-		typeof(lastdirent->d_off) d_off = buf.ctx.pos;
+ 
+-		lastdirent = (void __user *) buf.current_dir - buf.prev_reclen;
+-		if (put_user(d_off, &lastdirent->d_off))
+-			error = -EFAULT;
+-		else
+-			error = count - buf.ctx.count;
+-	}
+-	return error;
++	count -= buf.ctx.count;
++	if (!count)
++		return error;
++
++	buf.prev->d_off = buf.ctx.pos;
++	return copy_to_user(dirent, kbuf, count) ? -EFAULT : count;
+ }
+ 
+ #ifdef CONFIG_COMPAT
+-- 
+2.56.0.313.g975a75ca90
