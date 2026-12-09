@@ -1,49 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796856499;
-	b=v6JJAn04eQ2Qk3Nw9XHYbZxGpqYaCjhjce34v5XDjsLtu1NHm+QvEdIQPd3Ewdpuz+Rw
-	 /catrlNudv+IF2coqpt/DILJLg5NGLOuh7N7ln7faD8Pqqi27ljd1tH1KcdkcAO67aH2f
-	 QQCvHlWhTT6A1SihX1ILPpvjURd+nWkUxxvevKwJDL13CAZ/C54yxkBIFWANsAHicF0SY
-	 htV0+TE0VBIDjC4Oc+DDlj1nr4AULpFrw8Pn9CKsSLJhaMSaSl8eGT6woAoSeWoaT7LRV
-	 d/dtdJhewP+yLyrX5MIsbTonPaG3sX/jnD1pRK93eHb3aNvAAM+fZEmJo/gUULkRbtw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796856499;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=El7yIJxhwOd9cBx836rN/VvM7mtH3Aielv7sqwq5axo=;
-	b=NbuVwXT3kzG8W3zk1pjhKf0Y1cMrTNk7aTUuJJJ7RTeGTN4Gfv8LHaLjG6XX28N/6Hai
-	 7Q76e6rzpNntM/e1hFZd1iRBHjqv9CQL56vf88sYRUXN0djS7EZucoUL2x3HNgaKCggxq
-	 LK4HvwXmSrnYQSMQXmapApZEOazFQCH4FZUtYObetyprSWeEiVniNiZTk5h8oLUubWFfP
-	 BNPSivuhOSnhyN3Q7+QmYHnrqo+JhzZKTAe0Ru7+1nw4UnkovUckEKhqIsUMQJyp0NGi0
-	 XQCPHjA0cIUZ0kHVHLnerRzj7LRXpKdDChIsEHdJ07zyRnG/zg2rzbObrI6sxv0K2Ag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exAc4KnJ;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796857905;
+	b=JnR+iSDrJu8CJPbFbn5eQNy0Kw3heJPJpQIH5F2dLdJAhznMeYKxnQSvKeePkW+NcDNJ
+	 9ET2akwAE3Jk7tyNVDhgx9wTMoVZy+x2IWqXABO2MAQp2c1Wbq6VPzAk9HTp4rgrE/in+
+	 CPE1j8xJ+Ff8YS6VEGeNHg3ZgcP3uc7uckpZoWI6RaRWcI5ksrji/BcGO6DtrSzYf57an
+	 RXP7zFss/YpnHO+ryWvFCFg/CLC0aP2YH8Cuo45YuJLO1QW1wt6lyFGKfQWo9LihrtrUx
+	 hu60jUrmyHNUTwjs45uOALxfidZEW1RyhdHVBxFKb68Mskb0APaclXzdFLi8Q4hOcdQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796857905;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=S4fH8h+7lJMFfUaD8LzuemUZaM/aCOZDuQxAUdGTPBg=;
+	b=mKRRJkxS0snoWvQNIXdvFaTSC5hrRdJ8qGaG2t7Zia0ZIBTRCegPWtJ8Nw4DQ7xr5qAB
+	 BelOgQD4q4VS08UiHEcnC2eyUEEmNyjLH0BXtvTU/uqX3dbtHd/RF1dNCVZ3GIZf8LFVm
+	 44N0NTcUOQ1VXLu2lDaSge5ThJEegLb2YHCG0Xbft3xNKDvG5n/I6ag4Z0rB9275Jw8k2
+	 B82cJh3HPYiFcmFU7aUp3iEVDWUF22DhNm3qr7bGpLt3Fo7Odzx4RbPPKqu4A48OpHQXX
+	 Bzd2pqOCbRfJPHQLobUgpyP9QEBADfdlCTLNJ2QrCSVPkPpxQ+IKZ6AKEpmMkRsGbDA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZESTzLcD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D94D0606A32F;
-	Wed,  9 Dec 2026 22:48:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3A55606A323;
+	Wed,  9 Dec 2026 23:11:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exAc4KnJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26D221F00A1B;
-	Wed,  9 Dec 2026 22:48:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZESTzLcD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796857904;
+	b=EqKb2pIb3RWzVrkxnOdYQGldL37764fw4OweTFhiSR7xi+pXaMU2l1CtbVEE9xD2xX5g
+	 eL6MzT8x8L5YDw1dJnSCM8pmVQQ6FSRAYcTrEpHEfPl1UDTnIRFbGC7J6P2av+qLe6V/y
+	 ny75xRw6q1DU/cfStmw+/iVsXh751BdbZLzqcMjZNnFBSCb5myLmLUkBeg2w2Zv1t5nDX
+	 eM0E9Fv9jMWlSwFDyvuhknjg+ulNpJsFIMzPdrD+7bW/fBpxRCrkO3A86kO62rtHO3PT/
+	 wkVdGfKfVJpXUS+S2dB6jKKVSdnZ1dscgQ0KASFu1oMXqJ4rjHE5hzk+NCSYbj/gPxQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796857904;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=S4fH8h+7lJMFfUaD8LzuemUZaM/aCOZDuQxAUdGTPBg=;
+	b=u2MxapvladuuPLAgWn2jqeitdcQJP2sZeWIj/OomACbcqj4f9LoeS1pzzK++/+VZmxEH
+	 fG/lGgxpiCWRZCicMN8aiOK204HB8rvKuF6CUlgB+uQ9cJErx6kTdnOcRxomU7ikKV678
+	 96fRWxTrZL2x+Ax4/MoTyXhx7Qwfh1dhRaQSPA7B7v/Du4w9k4EsImu0DUK5uyR9WVPhf
+	 OLIti/wAsUNHB256gDG9V9vqny2dRZ/TtNOCT6wHXrV87LVWNxthF8dL8mmRoxfXeJq22
+	 NxUfqLQMb/LcamJUCWie3UR78cuQ9KNKREh33N+kFxjA+pBGKE4CkZJwcrXOaf6wAGQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8062A1F0092B;
+	Wed,  9 Dec 2026 23:11:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796856499;
-	bh=El7yIJxhwOd9cBx836rN/VvM7mtH3Aielv7sqwq5axo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=exAc4KnJMR57+sQOb9HtVwhQq1kipZaMrPDhj+HtsQNw2+ZJFK00vhZq+8Biu4sZN
-	 +LvqXJJlsDzQWN9OmJks+FN5JD3+fPb7VdPf/IOzww43w7N0MQimURy6ZiXO1LDus8
-	 GM+P4UQG2yzsyZEtZsWty1D+tGSdCcYeZ4f1aZ0QyfzwNiJTud96Mo9vnT2xk1KNyC
-	 v5r5rHW41d+tKUgQGsMRiDMuQj9S+AW62q0Z4+T1IbwY+ukyWcRqiFUrSbQwA7Ax8z
-	 jkeuffqQesSzwlKGo5TxFJ882m3QnFTmNozZtVQmi6C/vaHTK+tB8fmnJAXQimTTlP
-	 fhIkJL7gAmN7Q==
-From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 23:47:33 +0100
-Subject: [PATCH 6/6] selftests: net: test who waits for a close with
- SO_LINGER
+	s=k20260515; t=1796857904;
+	bh=S4fH8h+7lJMFfUaD8LzuemUZaM/aCOZDuQxAUdGTPBg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ZESTzLcD/ZuwZbmJlAQn360M6re6O+kz53FY2yeby8fWMCw1AuO++/RmX4ywpfz7v
+	 gInNY1zeP+eSvtP1aP+V6gLR7VCsW1rI4bu/2S99b8te9816A1XJaos6LeAkjP/I0w
+	 +H0i74XSSX8BNxgAl7gWtsFZmP+wviXa1tFziZdDI8zkgBV44QCKA9MVVBeG54Dgi1
+	 1R9TdJsIemgVCQunRHNrcrokKeRkc7YGclFkFP/mdmjmdyxDa54VIsdM1aI9UmKLzj
+	 xkUICwROtmrp2uQWms5NIBRuVP/bHJfDf1DLLOvAz+cXREKcK9XiTiRio7OIzt2zQe
+	 5IGVVyv3D7Ytg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E773251C53;
+	Wed,  9 Dec 2026 23:11:42 +0000 (UTC)
+From: Nikolas Kraetzschmar via B4 Relay <devnull+dev.nkraetzschmar.xyz@kernel.org>
+Date: Thu, 10 Dec 2026 00:10:43 +0100
+Subject: [PATCH RFC] proc: allow creation of placeholder entries
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -54,645 +83,599 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-proc_placeholders-v1-1-ed4024f8b4e3@nkraetzschmar.xyz>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWNzQrCMBCEX6Xs2dQ2kpZ4FXwAryKSn42NlCRkt
+ Qil726ihznMMPPNCoTZI8GxWSHj4snHUEy/a8BMKjyQeVs88I4PPe8kSzmae5qVwSnOFjOxYTx
+ IKS1yJQSUXcro/OfHvMLlfILbP6S3fqJ5VVqtaUXIdFbBTDVaHO2L2NiKtn44gm37Ava5FpafA
+ AAA
+X-Change-ID: 20261209-proc_placeholders-673999de2a55
+To: Christian Brauner <brauner@kernel.org>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Alexey Gladkov <legion@kernel.org>, Dan Klishch <danilklishch@gmail.com>
+Cc: Aleksa Sarai <aleksa@amutable.com>, 
+ "Eric W. Biederman" <ebiederm@xmission.com>, 
+ Alexey Dobriyan <adobriyan@gmail.com>, Kees Cook <kees@kernel.org>, 
+ Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
+ containers@lists.linux.dev, linux-api@vger.kernel.org, 
+ Nikolas Kraetzschmar <dev@nkraetzschmar.xyz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796857902; l=17873;
+ i=dev@nkraetzschmar.xyz; s=20261209; h=from:subject:message-id;
+ bh=PyLw65vyEXTj7Li73sDpjHSfKuVdq++OWtJd2192zso=;
+ b=ySs2xVbFhsPF5SNQyVCY7y2NmBGR6Z+J9PDvK74JuHcwHmeq8YImoJ36LxcHnWzvG0/SC7Tnw
+ AuCcmizwcFPBc1RY/aNMiXiqJGGXPHyuqZNUDW3Xam/4fz00+4uEtrD
+X-Developer-Key: i=dev@nkraetzschmar.xyz; a=ed25519;
+ pk=msd7A7y3qVY38Ch6mSFheh34XKh6f37xmiJ6UXj6QkU=
+X-Endpoint-Received: by B4 Relay for dev@nkraetzschmar.xyz/20261209 with
+ auth_id=1818
+X-Original-From: Nikolas Kraetzschmar <dev@nkraetzschmar.xyz>
+Reply-To: dev@nkraetzschmar.xyz
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-work-net-linger-v1-6-d45eef1440b2@kernel.org>
-References: <20261209-work-net-linger-v1-0-d45eef1440b2@kernel.org>
-In-Reply-To: <20261209-work-net-linger-v1-0-d45eef1440b2@kernel.org>
-To: Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>
-Cc: linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, 
- Kuniyuki Iwashima <kuniyu@google.com>, 
- "David S. Miller" <davem@davemloft.net>, Al Viro <viro@zeniv.linux.org.uk>, 
- netdev@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
- linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
- virtualization@lists.linux.dev, kvm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=15851; i=brauner@kernel.org;
- h=from:subject:message-id; bh=Va+3P9u8O7FsAe05D5eHrmjIdw59X+hey9q+lcOVW70=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGdqVVe5sHQWYsUWgQOUW8VS/vwfkUNmWUJU5q
- oxRuDRMCjiJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxnalQAKCRCOsFbVPuyx
- LWgYD/4njkO/7evh7cXV5NT9rcOUxlA0/gt4EXCrOhhFDjp/NMOlfn7l84t4borOtWkGf5O3pmS
- JqBNJ7PJNkbPS0K5Gq+sQVHFIh8hjGXeREuUqlpYYSjHJ165tIbsoG+cTF/qnuNHdjfJQ0Mmrzu
- ce7ofcnMGTGtfrB0IZNjKfG+JVGEnGXQVoCz1CTteCDguNEDmq/YS+hMsh2R2mIpWo1VgPP0PT+
- Oi53lvzvhkqR9PNCEzb4CJtbE5bPNzNUdlMKUF4hrsizPfehZgxxoa2aDBrKg96yMh3fBBwfH7A
- q+mxYSQI/mcq4m2u8WCgUDRKORAbwcseDbTlQIRhZYGLroIdN+WZphbGjG0SsU+9c9Iwix0MwMB
- h2OxgZUCXOuWa8HhBsx8NHisbl3po4uEuaWktMa0mnACJXHp66bodjg6nxn9OgRYaHuDERJVD4G
- aPxenpLVMUKeTX4L3E5BU8sy7zB0UmSVEVs2sR2N2Aa90tiOduHTOElgrgheljfRc3UHZ4zFcrM
- xHdPRR2QJZfKtXyUFNFaxXKpBi/ZOA9O2myJX0EVWiUyZ8ETvA3OubtdTQ5VdpEK9HYl05SBPO9
- NCnHTvOG4Wfa/mOHmPubxi2hV6zqvLZ8ezxyKVEiDl4AEjRALF9NWEII7F2zfNy2/h1yDoLQ8Mm
- xbVIABNiKicAG9w==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Add tests for TCP, MPTCP and SCTP sockets that have queued more data
-than the peer takes:
+From: Nikolas Kraetzschmar <dev@nkraetzschmar.xyz>
 
-- a socket that a kernel thread releases doesn't hold up other files
-- the queued data still arrives then (TCP only)
-- a linger time of zero aborts the connection, from a kernel thread too
-- close() waits for the peer (TCP only), the linger time or a signal
-- an exiting task doesn't wait
+Commit 05dab768fc2d ("proc: handle subset=pid separately in userns
+visibility checks") allows mounting procfs with subset=pid even when
+no fully visible procfs instance is available. While this makes it
+possible to mount procfs for a new PID namespace inside an unprivileged
+container, it has limited utility for nested containers because it is
+missing commonly used files such as /proc/meminfo and /proc/cpuinfo.
 
-A kernel thread gets to release the socket by leaving it in a cycle of
-SCM_RIGHTS references that the AF_UNIX garbage collector has to purge.
+Add a new mount option placeholders that can be used in combination with
+subset=pid to allow userspace to create empty files and directories at
+the root of a procfs instance to serve as mountpoints.
+That way a more usable proc instances can be constructed from subset=pid
+plus bind mounts for things like meminfo and cpuinfo from a different
+existing proc instance.
 
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Placeholders do not provide access to any kernel interfaces, so this
+does not bypass any visibility restrictions. But it does allow constructing
+a procfs for a different PID namespace while keeping selected non PID
+entries that were already accessible through an existing mount.
+
+Also allow the creation of symlinks on the procfs root to create entries
+like /proc/mounts and /proc/net pointing to self/mounts and self/net.
+
+Besides unprivileged nested containers this change could also be useful for
+regular container runtimes. Instead of mounting a full proc instance and
+masking individual entries runtimes could then always mount a subset=pid
+instance and only make explicitly allowlisted entries available to the
+container via bind mounts. New top level non PID entries introduced by
+new kernel versions or created by kernel modules would then be excluded
+by default without requiring updates to the container runtime or changes
+to its set of masked paths.
+
+Placeholder creation and removal require CAP_SYS_ADMIN in the user
+namespace owning the procfs superblock. Placeholder files cannot be
+read from or written to, and placeholder directories cannot contain
+additional entries.
+
+Use persistent dentries to represent placeholders and an XArray to
+enumerate them using stable directory offsets in the range reserved
+for non-PID entries.
+
+The placeholders option requires subset=pid and cannot be changed
+after mounting.
+
+Link: https://lore.kernel.org/r/87zh9idu3h.fsf@x220.int.ebiederm.org
+Link: https://lore.kernel.org/r/20251214180254.799969-1-danilklishch@gmail.com
+Signed-off-by: Nikolas Kraetzschmar <dev@nkraetzschmar.xyz>
 ---
- tools/testing/selftests/net/.gitignore  |   1 +
- tools/testing/selftests/net/Makefile    |   1 +
- tools/testing/selftests/net/so_linger.c | 557 ++++++++++++++++++++++++++++++++
- 3 files changed, 559 insertions(+)
+ Documentation/filesystems/proc.rst |  13 +-
+ fs/proc/inode.c                    |   6 +
+ fs/proc/internal.h                 |   1 +
+ fs/proc/root.c                     | 282 ++++++++++++++++++++++++++++++++++++-
+ include/linux/proc_fs.h            |   3 +
+ 5 files changed, 301 insertions(+), 4 deletions(-)
 
-diff --git a/tools/testing/selftests/net/.gitignore b/tools/testing/selftests/net/.gitignore
-index 27761239d069..91d6c86b0052 100644
---- a/tools/testing/selftests/net/.gitignore
-+++ b/tools/testing/selftests/net/.gitignore
-@@ -42,6 +42,7 @@ sk_so_peek_off
- skf_net_off
- socket
- so_incoming_cpu
-+so_linger
- so_netns_cookie
- so_reserve_mem
- so_rcv_listener
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 875ce0443814..437efa66a669 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -203,6 +203,7 @@ TEST_GEN_PROGS := \
- 	sk_connect_zero_addr \
- 	sk_so_peek_off \
- 	so_incoming_cpu \
-+	so_linger \
- 	so_reserve_mem \
- 	tap \
- 	tcp_port_share \
-diff --git a/tools/testing/selftests/net/so_linger.c b/tools/testing/selftests/net/so_linger.c
-new file mode 100644
-index 000000000000..36f3dc1b3538
---- /dev/null
-+++ b/tools/testing/selftests/net/so_linger.c
-@@ -0,0 +1,557 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * With SO_LINGER close() waits for the peer on behalf of the task that closes
-+ * the socket. Test who waits for the close and who doesn't.
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <poll.h>
-+#include <sched.h>
-+#include <signal.h>
-+#include <stdbool.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <time.h>
-+#include <unistd.h>
-+#include <arpa/inet.h>
-+#include <netinet/in.h>
-+#include <sys/socket.h>
-+#include <sys/types.h>
-+#include <sys/wait.h>
+diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
+index fa7a468e8edf..d35fbec5f0ed 100644
+--- a/Documentation/filesystems/proc.rst
++++ b/Documentation/filesystems/proc.rst
+@@ -2396,12 +2396,13 @@ Chapter 4: Configuring procfs
+ 
+ The following mount options are supported:
+ 
+-	=========	========================================================
++	============	========================================================
+ 	hidepid=	Set /proc/<pid>/ access mode.
+ 	gid=		Set the group authorized to learn processes information.
+ 	subset=		Show only the specified subset of procfs.
+ 	pidns=		Specify a the namespace used by this procfs.
+-	=========	========================================================
++	placeholders	Allow creating placeholder entries.
++	============	========================================================
+ 
+ hidepid=off or hidepid=0 means classic mode - everybody may access all
+ /proc/<pid>/ directories (default).
+@@ -2435,6 +2436,14 @@ are not related to tasks. This option cannot be changed on an existing
+ procfs instance because overmounts that existed before the change could
+ otherwise remain reachable after the top level procfs entries are hidden.
+ 
++placeholders allows creating empty files or directories as well as symlinks
++at the root of the procfs. These can be used to combine a subset=pid procfs
++instance with bind mounts from another procfs instance, e.g. to selectively
++make `/proc/cpuinfo` and `/proc/meminfo` available but nothing else.
++This option requires subset=pid to also be set. This option cannot be changed
++on an existing procfs instance. Creating and deleting placeholders requires
++CAP_SYS_ADMIN in the user namespace owning the procfs instance.
 +
-+#include "kselftest_harness.h"
+ pidns= specifies a pid namespace (either as a string path to something like
+ `/proc/$pid/ns/pid`, or a file descriptor when using `FSCONFIG_SET_FD`) that
+ will be used by the procfs instance when translating pids. By default, procfs
+diff --git a/fs/proc/inode.c b/fs/proc/inode.c
+index 02aa3e5f8c93..e0e2df04dbe6 100644
+--- a/fs/proc/inode.c
++++ b/fs/proc/inode.c
+@@ -63,6 +63,7 @@ static struct inode *proc_alloc_inode(struct super_block *sb)
+ 		return NULL;
+ 	ei->pid = NULL;
+ 	ei->fd = 0;
++	ei->placeholder = false;
+ 	ei->op.proc_get_link = NULL;
+ 	ei->pde = NULL;
+ 	ei->sysctl = NULL;
+@@ -76,6 +77,9 @@ static void proc_free_inode(struct inode *inode)
+ {
+ 	struct proc_inode *ei = PROC_I(inode);
+ 
++	if (ei->placeholder && S_ISLNK(inode->i_mode))
++		kfree(inode->i_link);
 +
-+#ifndef IPPROTO_MPTCP
-+#define IPPROTO_MPTCP 262
-+#endif
+ 	if (ei->pid)
+ 		put_pid(ei->pid);
+ 	/* Let go of any associated proc directory entry */
+@@ -184,6 +188,8 @@ static int proc_show_options(struct seq_file *seq, struct dentry *root)
+ 		seq_printf(seq, ",hidepid=%s", hidepid2str(fs_info->hide_pid));
+ 	if (fs_info->pidonly != PROC_PIDONLY_OFF)
+ 		seq_printf(seq, ",subset=pid");
++	if (fs_info->placeholders)
++		seq_puts(seq, ",placeholders");
+ 
+ 	return 0;
+ }
+diff --git a/fs/proc/internal.h b/fs/proc/internal.h
+index 7b9dcbc6fdec..9cced8956a8d 100644
+--- a/fs/proc/internal.h
++++ b/fs/proc/internal.h
+@@ -185,6 +185,7 @@ union proc_op {
+ struct proc_inode {
+ 	struct pid *pid;
+ 	unsigned int fd;
++	bool placeholder;
+ 	union proc_op op;
+ 	struct proc_dir_entry *pde;
+ 	struct ctl_table_header *sysctl;
+diff --git a/fs/proc/root.c b/fs/proc/root.c
+index dfee1caa26f7..a53504423600 100644
+--- a/fs/proc/root.c
++++ b/fs/proc/root.c
+@@ -23,15 +23,20 @@
+ #include <linux/cred.h>
+ #include <linux/magic.h>
+ #include <linux/slab.h>
++#include <linux/fs_dirent.h>
++#include <linux/capability.h>
+ 
+ #include "internal.h"
+ 
++static const struct inode_operations proc_root_placeholder_inode_operations;
 +
-+#define LINGER_LONG	60		/* seconds, longer than any test runs */
-+#define LINGER_SHORT	1		/* seconds */
-+#define PEER_RCVBUF	4096
-+#define SENDER_SNDBUF	131072
-+#define CHUNK		1024
-+#define WAIT_MS		10000
-+#define POLL_MS		50
-+#define SLACK_MS	100
-+#define MAX_BURIED	2
+ struct proc_fs_context {
+ 	struct pid_namespace	*pid_ns;
+ 	unsigned int		mask;
+ 	enum proc_hidepid	hidepid;
+ 	int			gid;
+ 	enum proc_pidonly	pidonly;
++	bool			placeholders;
+ };
+ 
+ enum proc_param {
+@@ -39,12 +44,14 @@ enum proc_param {
+ 	Opt_hidepid,
+ 	Opt_subset,
+ 	Opt_pidns,
++	Opt_placeholders,
+ };
+ 
+ static const struct fs_parameter_spec proc_fs_parameters[] = {
+ 	fsparam_u32("gid",		Opt_gid),
+ 	fsparam_string("hidepid",	Opt_hidepid),
+ 	fsparam_string("subset",	Opt_subset),
++	fsparam_flag("placeholders",	Opt_placeholders),
+ 	fsparam_file_or_string("pidns",	Opt_pidns),
+ 	{}
+ };
+@@ -193,6 +200,10 @@ static int proc_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ 			return err;
+ 		break;
+ 
++	case Opt_placeholders:
++		ctx->placeholders = true;
++		break;
 +
-+FIXTURE(so_linger)
-+{
-+	int cfd;	/* queued data that the peer hasn't taken yet */
-+	int sfd;	/* the peer */
-+	long queued;
-+};
+ 	case Opt_pidns:
+ #ifdef CONFIG_PID_NS
+ 		/*
+@@ -234,12 +245,19 @@ static int proc_apply_options(struct proc_fs_info *fs_info,
+ 	    ctx->pidonly != fs_info->pidonly)
+ 		return invalf(fc, "proc: subset=pid cannot be changed\n");
+ 
++	if ((ctx->mask & (1 << Opt_placeholders)) &&
++	    fc->purpose == FS_CONTEXT_FOR_RECONFIGURE &&
++	    ctx->placeholders != fs_info->placeholders)
++		return invalf(fc, "proc: placeholders cannot be changed\n");
 +
-+FIXTURE_VARIANT(so_linger)
-+{
-+	int family;
-+	int protocol;
-+};
+ 	if (ctx->mask & (1 << Opt_gid))
+ 		fs_info->pid_gid = make_kgid(user_ns, ctx->gid);
+ 	if (ctx->mask & (1 << Opt_hidepid))
+ 		fs_info->hide_pid = ctx->hidepid;
+ 	if (ctx->mask & (1 << Opt_subset))
+ 		fs_info->pidonly = ctx->pidonly;
++	if (ctx->mask & (1 << Opt_placeholders))
++		fs_info->placeholders = ctx->placeholders;
+ 	if (ctx->mask & (1 << Opt_pidns) &&
+ 	    !WARN_ON_ONCE(fc->purpose == FS_CONTEXT_FOR_RECONFIGURE)) {
+ 		put_pid_ns(fs_info->pid_ns);
+@@ -253,6 +271,8 @@ static int proc_fill_super(struct super_block *s, struct fs_context *fc)
+ 	struct proc_fs_context *ctx = fc->fs_private;
+ 	struct inode *root_inode;
+ 	struct proc_fs_info *fs_info;
++	kuid_t uid;
++	kgid_t gid;
+ 	int ret;
+ 
+ 	fs_info = kzalloc_obj(*fs_info);
+@@ -265,6 +285,8 @@ static int proc_fill_super(struct super_block *s, struct fs_context *fc)
+ 	if (ret)
+ 		return ret;
+ 
++	xa_init_flags(&fs_info->placeholder_entries, XA_FLAGS_ALLOC);
 +
-+FIXTURE_VARIANT_ADD(so_linger, tcp)
-+{
-+	.family = AF_INET,
-+	.protocol = IPPROTO_TCP,
-+};
+ 	/* User space would break if executables or devices appear on proc */
+ 	s->s_iflags |= SB_I_NOEXEC | SB_I_NODEV;
+ 	s->s_flags |= SB_NODIRATIME | SB_NOSUID | SB_NOEXEC;
+@@ -295,6 +317,19 @@ static int proc_fill_super(struct super_block *s, struct fs_context *fc)
+ 		return -ENOMEM;
+ 	}
+ 
++	if (fs_info->placeholders) {
++		uid = make_kuid(s->s_user_ns, 0);
++		if (uid_valid(uid))
++			root_inode->i_uid = uid;
 +
-+FIXTURE_VARIANT_ADD(so_linger, tcp6)
-+{
-+	.family = AF_INET6,
-+	.protocol = IPPROTO_TCP,
-+};
++		gid = make_kgid(s->s_user_ns, 0);
++		if (gid_valid(gid))
++			root_inode->i_gid = gid;
 +
-+FIXTURE_VARIANT_ADD(so_linger, mptcp)
-+{
-+	.family = AF_INET,
-+	.protocol = IPPROTO_MPTCP,
-+};
-+
-+FIXTURE_VARIANT_ADD(so_linger, sctp)
-+{
-+	.family = AF_INET,
-+	.protocol = IPPROTO_SCTP,
-+};
-+
-+static long elapsed_ms(const struct timespec *since)
-+{
-+	struct timespec now;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &now);
-+	return (now.tv_sec - since->tv_sec) * 1000 +
-+	       (now.tv_nsec - since->tv_nsec) / 1000000;
-+}
-+
-+static int set_linger(int fd, int secs)
-+{
-+	struct linger ling = { .l_onoff = 1, .l_linger = secs };
-+
-+	return setsockopt(fd, SOL_SOCKET, SO_LINGER, &ling, sizeof(ling));
-+}
-+
-+/* Closing any AF_UNIX socket schedules the garbage collector. */
-+static void kick_gc(void)
-+{
-+	int fd = socket(AF_UNIX, SOCK_DGRAM, 0);
-+
-+	if (fd >= 0)
-+		close(fd);
-+}
-+
-+/*
-+ * Queue @fds together with the receiving socket on that socket's own receive
-+ * queue and close them all. Only the AF_UNIX garbage collector can drop them
-+ * now and it does that from a kernel thread. It drops the last descriptor
-+ * first and a batch of deferred files is released in the reverse order. So
-+ * the first descriptor is released first.
-+ */
-+static int bury(const int *fds, int nr)
-+{
-+	union {
-+		char buf[CMSG_SPACE(sizeof(int) * (MAX_BURIED + 1))];
-+		struct cmsghdr align;
-+	} control = {};
-+	struct iovec iov = { .iov_base = "x", .iov_len = 1 };
-+	struct msghdr msg = {
-+		.msg_iov = &iov,
-+		.msg_iovlen = 1,
-+		.msg_control = control.buf,
-+		.msg_controllen = CMSG_SPACE(sizeof(int) * (nr + 1)),
-+	};
-+	struct cmsghdr *cmsg = CMSG_FIRSTHDR(&msg);
-+	int all[MAX_BURIED + 1], u[2], i;
-+	ssize_t ret;
-+
-+	if (nr > MAX_BURIED || socketpair(AF_UNIX, SOCK_DGRAM, 0, u))
-+		return -1;
-+
-+	memcpy(all, fds, sizeof(int) * nr);
-+	all[nr] = u[1];
-+	cmsg->cmsg_level = SOL_SOCKET;
-+	cmsg->cmsg_type = SCM_RIGHTS;
-+	cmsg->cmsg_len = CMSG_LEN(sizeof(int) * (nr + 1));
-+	memcpy(CMSG_DATA(cmsg), all, sizeof(int) * (nr + 1));
-+	ret = sendmsg(u[0], &msg, 0);
-+
-+	/*
-+	 * Close them before the socket pair. Otherwise the garbage collector
-+	 * could run in between and the last reference would be dropped here.
-+	 */
-+	if (ret == 1) {
-+		for (i = 0; i < nr; i++)
-+			close(fds[i]);
++		root_inode->i_mode |= S_IWUSR;
++		root_inode->i_op = &proc_root_placeholder_inode_operations;
 +	}
-+	close(u[1]);
-+	close(u[0]);
-+	return ret == 1 ? 0 : -1;
++
+ 	s->s_root = d_make_root(root_inode);
+ 	if (!s->s_root) {
+ 		pr_err("proc_fill_super: allocate dentry failed\n");
+@@ -320,6 +355,11 @@ static int proc_reconfigure(struct fs_context *fc)
+ 
+ static int proc_get_tree(struct fs_context *fc)
+ {
++	struct proc_fs_context *ctx = fc->fs_private;
++
++	if (ctx->placeholders && ctx->pidonly != PROC_PIDONLY_ON)
++		return invalfc(fc, "placeholders only supported with subset=pid");
++
+ 	return get_tree_nodev(fc, proc_fill_super);
+ }
+ 
+@@ -360,6 +400,7 @@ static void proc_kill_sb(struct super_block *sb)
+ 
+ 	kill_anon_super(sb);
+ 	if (fs_info) {
++		xa_destroy(&fs_info->placeholder_entries);
+ 		put_pid_ns(fs_info->pid_ns);
+ 		put_cred(fs_info->mounter_cred);
+ 		kfree_rcu(fs_info, rcu);
+@@ -412,26 +453,249 @@ static int proc_root_getattr(const struct mnt_idmap *idmap,
+ 	return 0;
+ }
+ 
++static int proc_root_setattr(const struct mnt_idmap *idmap,
++			     struct dentry *dentry, struct iattr *attr)
++{
++	if (attr->ia_valid & (ATTR_UID | ATTR_GID | ATTR_MODE))
++		return -EPERM;
++	if ((attr->ia_valid & ATTR_SIZE) && attr->ia_size != 0)
++		return -EPERM;
++	return simple_setattr(idmap, dentry, attr);
 +}
 +
-+/* Wait until every writer of the pipe @fd is gone. */
-+static bool wait_released(int fd)
-+{
-+	struct pollfd pfd = { .fd = fd };
-+	struct timespec start;
+ static struct dentry *proc_root_lookup(struct inode * dir, struct dentry * dentry, unsigned int flags)
+ {
++	struct dentry *ret;
 +
-+	clock_gettime(CLOCK_MONOTONIC, &start);
-+	while (elapsed_ms(&start) < WAIT_MS) {
-+		kick_gc();
-+		if (poll(&pfd, 1, POLL_MS) > 0 && (pfd.revents & POLLHUP))
-+			return true;
-+	}
-+	return false;
+ 	if (!proc_pid_lookup(dentry, flags))
+ 		return NULL;
+ 
+-	return proc_lookup(dir, dentry, flags);
++	ret = proc_lookup(dir, dentry, flags);
++	if (ret == ERR_PTR(-ENOENT) &&
++	    proc_sb_info(dir->i_sb)->placeholders &&
++	    name_to_int(&dentry->d_name) == ~0U)
++		return simple_lookup(dir, dentry, flags);
++
++	return ret;
 +}
 +
-+/* Put the write end of a pipe into the ground, return the read end. */
-+static int bury_pipe(void)
++static int proc_placeholder_readdir(struct file *file, struct dir_context *ctx)
 +{
-+	int p[2];
++	struct inode *dir = file_inode(file);
++	struct proc_fs_info *fs_info = proc_sb_info(dir->i_sb);
++	struct dentry *dentry;
++	unsigned long index;
 +
-+	if (pipe(p))
-+		return -1;
-+	if (bury(&p[1], 1)) {
-+		close(p[0]);
-+		close(p[1]);
-+		return -1;
-+	}
-+	return p[0];
-+}
++	lockdep_assert_held(&dir->i_rwsem);
 +
-+/*
-+ * Read at the peer until the connection ends. Return the number of bytes or
-+ * a negative errno.
-+ */
-+static long drain(int fd)
-+{
-+	struct pollfd pfd = { .fd = fd, .events = POLLIN };
-+	struct timespec start;
-+	char buf[CHUNK];
-+	long total = 0;
-+	ssize_t ret;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &start);
-+	while (elapsed_ms(&start) < WAIT_MS) {
-+		if (poll(&pfd, 1, POLL_MS) <= 0) {
-+			kick_gc();
-+			continue;
-+		}
-+		ret = recv(fd, buf, sizeof(buf), MSG_DONTWAIT);
-+		if (ret > 0) {
-+			total += ret;
-+			continue;
-+		}
-+		if (!ret)
-+			return total;
-+		if (errno != EAGAIN && errno != EINTR)
-+			return -errno;
-+	}
-+	return -ETIMEDOUT;
-+}
-+
-+/* 'S' once the task sleeps, 'Z' once it is gone, 0 if it can't be told. */
-+static char task_state(pid_t pid)
-+{
-+	char path[64], buf[256], *p;
-+	ssize_t ret;
-+	int fd;
-+
-+	snprintf(path, sizeof(path), "/proc/%d/stat", pid);
-+	fd = open(path, O_RDONLY);
-+	if (fd < 0)
++	if (!dir_emit_dots(file, ctx))
 +		return 0;
-+	ret = read(fd, buf, sizeof(buf) - 1);
-+	close(fd);
-+	if (ret <= 0)
-+		return 0;
-+	buf[ret] = '\0';
-+	p = strrchr(buf, ')');
-+	if (!p || p[1] != ' ')
-+		return 0;
-+	return p[2];
-+}
 +
-+/* Wait until @pid sleeps. False if it exits instead or never sleeps. */
-+static bool wait_sleeping(pid_t pid)
-+{
-+	const struct timespec ts = { .tv_nsec = 1000000 };
-+	struct timespec start;
-+	char state;
++	xa_for_each_range(&fs_info->placeholder_entries, index, dentry,
++			  ctx->pos, FIRST_PROCESS_ENTRY - 1) {
++		struct inode *inode = d_inode(dentry);
 +
-+	clock_gettime(CLOCK_MONOTONIC, &start);
-+	while (elapsed_ms(&start) < WAIT_MS) {
-+		state = task_state(pid);
-+		if (state == 'S')
-+			return true;
-+		if (state == 'Z' || !state)
-+			return false;
-+		nanosleep(&ts, NULL);
++		ctx->pos = index;
++
++		if (!dir_emit(ctx, dentry->d_name.name, dentry->d_name.len,
++			      inode->i_ino, fs_umode_to_dtype(inode->i_mode)))
++			return 0;
++
++		ctx->pos++;
++		cond_resched();
 +	}
-+	return false;
-+}
 +
-+/* Wait for @pid to exit. Return its exit code or -1. */
-+static int wait_exit(pid_t pid)
++	return 1;
+ }
+ 
+ static int proc_root_readdir(struct file *file, struct dir_context *ctx)
+ {
++	struct proc_fs_info *fs_info = proc_sb_info(file_inode(file)->i_sb);
++
+ 	if (ctx->pos < FIRST_PROCESS_ENTRY) {
+-		int error = proc_readdir(file, ctx);
++		int error;
++
++		if (unlikely(fs_info->placeholders))
++			error = proc_placeholder_readdir(file, ctx);
++		else
++			error = proc_readdir(file, ctx);
++
+ 		if (unlikely(error <= 0))
+ 			return error;
++
+ 		ctx->pos = FIRST_PROCESS_ENTRY;
+ 	}
+ 
+ 	return proc_pid_readdir(file, ctx);
+ }
+ 
++static int proc_placeholder_add(struct inode *dir, struct dentry *dentry,
++				struct inode *inode)
 +{
-+	const struct timespec ts = { .tv_nsec = 1000000 };
-+	struct timespec start;
-+	int status;
++	struct proc_fs_info *fs_info = proc_sb_info(dir->i_sb);
++	u32 index;
++	int ret;
 +
-+	clock_gettime(CLOCK_MONOTONIC, &start);
-+	while (elapsed_ms(&start) < WAIT_MS) {
-+		if (waitpid(pid, &status, WNOHANG) == pid)
-+			return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
-+		nanosleep(&ts, NULL);
++	lockdep_assert_held_write(&dir->i_rwsem);
++
++	PROC_I(inode)->placeholder = true;
++
++	ret = xa_alloc(&fs_info->placeholder_entries, &index, dentry,
++		       XA_LIMIT(2, FIRST_PROCESS_ENTRY - 1),
++		       GFP_KERNEL_ACCOUNT);
++	if (ret) {
++		iput(inode);
++		return ret == -EBUSY ? -ENOSPC : ret;
 +	}
-+	return -1;
++
++	dentry->d_fsdata = (void *)(unsigned long)index;
++	d_make_persistent(dentry, inode);
++
++	return 0;
 +}
 +
-+static void nop_handler(int sig)
++static struct dentry *proc_root_mkdir(const struct mnt_idmap *idmap, struct inode *dir,
++				      struct dentry *dentry, umode_t mode)
 +{
++	struct inode *inode;
++	int ret;
++
++	if (!ns_capable(dir->i_sb->s_user_ns, CAP_SYS_ADMIN))
++		return ERR_PTR(-EPERM);
++
++	inode = new_inode(dir->i_sb);
++	if (!inode)
++		return ERR_PTR(-ENOMEM);
++
++	inode->i_ino = get_next_ino();
++	simple_inode_init_ts(inode);
++	make_empty_dir_inode(inode);
++
++	inode->i_uid = dir->i_uid;
++	inode->i_gid = dir->i_gid;
++
++	ret = proc_placeholder_add(dir, dentry, inode);
++	if (ret)
++		return ERR_PTR(ret);
++
++	inc_nlink(dir);
++
++	return NULL;
 +}
 +
++static const struct file_operations proc_placeholder_file_operations = {};
++
++static const struct inode_operations proc_placeholder_file_inode_operations = {
++	.setattr	= proc_root_setattr,
++};
++
++static int proc_root_create(const struct mnt_idmap *idmap, struct inode *dir,
++			    struct dentry *dentry, umode_t mode)
++{
++	struct inode *inode;
++
++	if (!ns_capable(dir->i_sb->s_user_ns, CAP_SYS_ADMIN))
++		return -EPERM;
++
++	inode = new_inode(dir->i_sb);
++	if (!inode)
++		return -ENOMEM;
++
++	inode->i_ino = get_next_ino();
++	simple_inode_init_ts(inode);
++
++	inode->i_mode = S_IFREG | 0644;
++	inode->i_uid = dir->i_uid;
++	inode->i_gid = dir->i_gid;
++
++	inode->i_op = &proc_placeholder_file_inode_operations;
++	inode->i_fop = &proc_placeholder_file_operations;
++
++	return proc_placeholder_add(dir, dentry, inode);
++}
++
++static const struct inode_operations proc_placeholder_symlink_inode_operations = {
++	.get_link	= simple_get_link,
++	.setattr	= proc_root_setattr,
++};
++
++static int proc_root_symlink(const struct mnt_idmap *idmap, struct inode *dir,
++			     struct dentry *dentry, const char *symname)
++{
++	struct inode *inode;
++
++	if (!ns_capable(dir->i_sb->s_user_ns, CAP_SYS_ADMIN))
++		return -EPERM;
++
++	inode = new_inode(dir->i_sb);
++	if (!inode)
++		return -ENOMEM;
++
++	inode->i_link = kstrdup(symname, GFP_KERNEL_ACCOUNT);
++	if (!inode->i_link) {
++		iput(inode);
++		return -ENOMEM;
++	}
++
++	inode->i_ino = get_next_ino();
++	simple_inode_init_ts(inode);
++
++	inode->i_mode = S_IFLNK | 0777;
++	inode->i_uid = dir->i_uid;
++	inode->i_gid = dir->i_gid;
++	inode->i_size = strlen(symname);
++	inode->i_op = &proc_placeholder_symlink_inode_operations;
++
++	return proc_placeholder_add(dir, dentry, inode);
++}
++
++static void proc_placeholder_remove(struct inode *dir, struct dentry *dentry)
++{
++	struct proc_fs_info *fs_info = proc_sb_info(dir->i_sb);
++	unsigned long index;
++
++	lockdep_assert_held_write(&dir->i_rwsem);
++
++	index = (unsigned long)dentry->d_fsdata;
++
++	xa_erase(&fs_info->placeholder_entries, index);
++	dentry->d_fsdata = NULL;
++}
++
++static int proc_root_unlink(struct inode *dir, struct dentry *dentry)
++{
++	int ret;
++
++	if (!ns_capable(dir->i_sb->s_user_ns, CAP_SYS_ADMIN))
++		return -EPERM;
++
++	if (!PROC_I(d_inode(dentry))->placeholder)
++		return -EPERM;
++
++	ret = simple_unlink(dir, dentry);
++	if (!ret)
++		proc_placeholder_remove(dir, dentry);
++
++	return ret;
++}
++
++static int proc_root_rmdir(struct inode *dir, struct dentry *dentry)
++{
++	int ret;
++
++	if (!ns_capable(dir->i_sb->s_user_ns, CAP_SYS_ADMIN))
++		return -EPERM;
++
++	if (!PROC_I(d_inode(dentry))->placeholder)
++		return -EPERM;
++
++	ret = simple_rmdir(dir, dentry);
++	if (!ret)
++		proc_placeholder_remove(dir, dentry);
++
++	return ret;
++}
++
+ /*
+  * The root /proc directory is special, as it has the
+  * <pid> directories. Thus we don't use the generic
+@@ -452,6 +716,20 @@ static const struct inode_operations proc_root_inode_operations = {
+ 	.getattr	= proc_root_getattr,
+ };
+ 
 +/*
-+ * Fork a child that closes the socket once it holds the last reference to
-+ * it. The child spins until then so that it only ever sleeps in close(). It
-+ * writes to @done once close() has returned.
++ * proc root with placeholders can do a bit more...
 + */
-+static pid_t fork_closer(FIXTURE_DATA(so_linger) *self, int *done, bool catch)
-+{
-+	struct sigaction sa = { .sa_handler = nop_handler };
-+	int go[2], p[2];
-+	pid_t pid;
-+	char c;
++static const struct inode_operations proc_root_placeholder_inode_operations = {
++	.lookup		= proc_root_lookup,
++	.getattr	= proc_root_getattr,
++	.setattr	= proc_root_setattr,
++	.mkdir		= proc_root_mkdir,
++	.create		= proc_root_create,
++	.symlink	= proc_root_symlink,
++	.unlink		= proc_root_unlink,
++	.rmdir		= proc_root_rmdir,
++};
 +
-+	if (pipe2(go, O_NONBLOCK))
-+		return -1;
-+	if (pipe(p)) {
-+		close(go[0]);
-+		close(go[1]);
-+		return -1;
-+	}
-+	pid = fork();
-+	if (pid < 0) {
-+		close(go[0]);
-+		close(go[1]);
-+		close(p[0]);
-+		close(p[1]);
-+		return -1;
-+	}
-+	if (!pid) {
-+		close(go[1]);
-+		close(p[0]);
-+		close(self->sfd);
-+		if (catch && sigaction(SIGUSR1, &sa, NULL))
-+			_exit(2);
-+		while (read(go[0], &c, 1) < 0)
-+			sched_yield();
-+		if (close(self->cfd))
-+			_exit(3);
-+		if (write(p[1], "x", 1) != 1)
-+			_exit(4);
-+		_exit(0);
-+	}
-+	close(go[0]);
-+	close(p[1]);
-+	close(self->cfd);
-+	self->cfd = -1;
-+	close(go[1]);
-+	*done = p[0];
-+	return pid;
-+}
-+
-+/* MPTCP and SCTP need seconds to get the data through the small window. */
-+static bool slow_transfer(int protocol)
-+{
-+	return protocol != IPPROTO_TCP;
-+}
-+
-+static bool pipe_readable(int fd, int timeout_ms)
-+{
-+	struct pollfd pfd = { .fd = fd, .events = POLLIN };
-+
-+	return poll(&pfd, 1, timeout_ms) > 0 && (pfd.revents & POLLIN);
-+}
-+
-+FIXTURE_SETUP(so_linger)
-+{
-+	struct sockaddr_storage ss = {};
-+	socklen_t alen, optlen = sizeof(int);
-+	int lfd, rcvbuf, val, flags;
-+	char buf[CHUNK] = {};
-+	ssize_t ret;
-+
-+	self->cfd = -1;
-+	self->sfd = -1;
-+
-+	lfd = socket(variant->family, SOCK_STREAM, variant->protocol);
-+	if (lfd < 0 && (errno == EPROTONOSUPPORT || errno == ESOCKTNOSUPPORT ||
-+			errno == ENOPROTOOPT || errno == EAFNOSUPPORT))
-+		SKIP(return, "no support for protocol %d", variant->protocol);
-+	ASSERT_LE(0, lfd);
-+
-+	/* The accepted socket inherits the small receive buffer. */
-+	val = PEER_RCVBUF;
-+	ASSERT_EQ(0, setsockopt(lfd, SOL_SOCKET, SO_RCVBUF, &val, sizeof(val)));
-+
-+	if (variant->family == AF_INET) {
-+		struct sockaddr_in *sin = (struct sockaddr_in *)&ss;
-+
-+		sin->sin_family = AF_INET;
-+		sin->sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-+		alen = sizeof(*sin);
-+	} else {
-+		struct sockaddr_in6 *sin6 = (struct sockaddr_in6 *)&ss;
-+
-+		sin6->sin6_family = AF_INET6;
-+		sin6->sin6_addr = in6addr_loopback;
-+		alen = sizeof(*sin6);
-+	}
-+	ret = bind(lfd, (struct sockaddr *)&ss, alen);
-+	if (ret && errno == EADDRNOTAVAIL)
-+		SKIP(return, "no loopback address");
-+	ASSERT_EQ(0, ret);
-+	ASSERT_EQ(0, getsockname(lfd, (struct sockaddr *)&ss, &alen));
-+	ASSERT_EQ(0, listen(lfd, 1));
-+
-+	self->cfd = socket(variant->family, SOCK_STREAM, variant->protocol);
-+	ASSERT_LE(0, self->cfd);
-+	val = SENDER_SNDBUF;
-+	ASSERT_EQ(0, setsockopt(self->cfd, SOL_SOCKET, SO_SNDBUF, &val,
-+				sizeof(val)));
-+	ASSERT_EQ(0, connect(self->cfd, (struct sockaddr *)&ss, alen));
-+	self->sfd = accept(lfd, NULL, NULL);
-+	ASSERT_LE(0, self->sfd);
-+	close(lfd);
-+
-+	/* The peer doesn't read. Queue data until the sender would block. */
-+	flags = fcntl(self->cfd, F_GETFL);
-+	ASSERT_EQ(0, fcntl(self->cfd, F_SETFL, flags | O_NONBLOCK));
-+	for (;;) {
-+		ret = send(self->cfd, buf, sizeof(buf), 0);
-+		if (ret < 0)
-+			break;
-+		self->queued += ret;
-+	}
-+	ASSERT_EQ(EAGAIN, errno);
-+	ASSERT_EQ(0, fcntl(self->cfd, F_SETFL, flags));
-+
-+	/* More must be queued than the peer can take without reading. */
-+	ASSERT_EQ(0, getsockopt(self->sfd, SOL_SOCKET, SO_RCVBUF, &rcvbuf,
-+				&optlen));
-+	if (self->queued <= 4 * rcvbuf)
-+		SKIP(return, "can't queue enough data");
-+}
-+
-+FIXTURE_TEARDOWN(so_linger)
-+{
-+	/* Closing the peer ends any wait for it. */
-+	if (self->sfd >= 0)
-+		close(self->sfd);
-+	if (self->cfd >= 0)
-+		close(self->cfd);
-+}
-+
-+/* A kernel thread that drops the last reference doesn't wait for the peer. */
-+TEST_F(so_linger, kthread_close)
-+{
-+	int marker[2], fds[2], canary;
-+
-+	ASSERT_EQ(0, set_linger(self->cfd, LINGER_LONG));
-+
-+	/*
-+	 * The marker is released right before the socket. Once it is gone
-+	 * the socket is next in line or has been released already.
-+	 */
-+	ASSERT_EQ(0, pipe(marker));
-+	fds[0] = marker[1];
-+	fds[1] = self->cfd;
-+	ASSERT_EQ(0, bury(fds, 2));
-+	self->cfd = -1;
-+	ASSERT_TRUE(wait_released(marker[0])) {
-+		TH_LOG("the marker isn't released");
-+	}
-+	close(marker[0]);
-+
-+	/* Files that are dropped later must not wait for the socket. */
-+	canary = bury_pipe();
-+	ASSERT_LE(0, canary);
-+	EXPECT_TRUE(wait_released(canary)) {
-+		TH_LOG("a kernel thread lingers and holds up other files");
-+	}
-+	close(canary);
-+}
-+
-+/* The data that was queued still arrives when nobody waits for the close. */
-+TEST_F(so_linger, kthread_close_data)
-+{
-+	if (slow_transfer(variant->protocol))
-+		SKIP(return, "slow transfer");
-+
-+	ASSERT_EQ(0, set_linger(self->cfd, LINGER_LONG));
-+	ASSERT_EQ(0, bury(&self->cfd, 1));
-+	self->cfd = -1;
-+
-+	ASSERT_EQ(self->queued, drain(self->sfd));
-+}
-+
-+/* A linger time of zero aborts the connection, from a kernel thread too. */
-+TEST_F(so_linger, kthread_close_abort)
-+{
-+	ASSERT_EQ(0, set_linger(self->cfd, 0));
-+	ASSERT_EQ(0, bury(&self->cfd, 1));
-+	self->cfd = -1;
-+
-+	ASSERT_EQ(-ECONNRESET, drain(self->sfd));
-+}
-+
-+TEST_F(so_linger, close_abort)
-+{
-+	ASSERT_EQ(0, set_linger(self->cfd, 0));
-+	ASSERT_EQ(0, close(self->cfd));
-+	self->cfd = -1;
-+
-+	ASSERT_EQ(-ECONNRESET, drain(self->sfd));
-+}
-+
-+/* close() waits until the peer has taken the data. */
-+TEST_F(so_linger, close_waits_for_peer)
-+{
-+	pid_t pid;
-+	int done;
-+
-+	if (slow_transfer(variant->protocol))
-+		SKIP(return, "slow transfer");
-+
-+	ASSERT_EQ(0, set_linger(self->cfd, LINGER_LONG));
-+	pid = fork_closer(self, &done, false);
-+	ASSERT_LT(0, pid);
-+
-+	EXPECT_TRUE(wait_sleeping(pid));
-+	EXPECT_FALSE(pipe_readable(done, 0));
-+
-+	EXPECT_EQ(self->queued, drain(self->sfd));
-+	EXPECT_TRUE(pipe_readable(done, WAIT_MS));
-+	EXPECT_EQ(0, wait_exit(pid));
-+	close(done);
-+}
-+
-+/* close() gives up when the linger time is over. */
-+TEST_F(so_linger, close_waits_for_timeout)
-+{
-+	struct timespec start;
-+
-+	ASSERT_EQ(0, set_linger(self->cfd, LINGER_SHORT));
-+	clock_gettime(CLOCK_MONOTONIC, &start);
-+	ASSERT_EQ(0, close(self->cfd));
-+	self->cfd = -1;
-+
-+	/* The timeout is in jiffies and a tick can be long. */
-+	EXPECT_LE(LINGER_SHORT * 1000 - SLACK_MS, elapsed_ms(&start));
-+}
-+
-+/* A signal ends the wait. */
-+TEST_F(so_linger, close_waits_for_signal)
-+{
-+	pid_t pid;
-+	int done;
-+
-+	ASSERT_EQ(0, set_linger(self->cfd, LINGER_LONG));
-+	pid = fork_closer(self, &done, true);
-+	ASSERT_LT(0, pid);
-+
-+	EXPECT_TRUE(wait_sleeping(pid));
-+	EXPECT_FALSE(pipe_readable(done, 0));
-+
-+	EXPECT_EQ(0, kill(pid, SIGUSR1));
-+	EXPECT_TRUE(pipe_readable(done, WAIT_MS));
-+	EXPECT_EQ(0, wait_exit(pid));
-+	close(done);
-+}
-+
-+/* An exiting task doesn't wait. */
-+TEST_F(so_linger, exit_does_not_wait)
-+{
-+	int go[2];
-+	pid_t pid;
-+	char c;
-+
-+	ASSERT_EQ(0, set_linger(self->cfd, LINGER_LONG));
-+	ASSERT_EQ(0, pipe(go));
-+	pid = fork();
-+	ASSERT_LE(0, pid);
-+	if (!pid) {
-+		/* Exit once this is the last reference to the socket. */
-+		close(go[1]);
-+		close(self->sfd);
-+		if (read(go[0], &c, 1))
-+			_exit(1);
-+		_exit(0);
-+	}
-+	close(go[0]);
-+	close(self->cfd);
-+	self->cfd = -1;
-+	close(go[1]);
-+
-+	EXPECT_EQ(0, wait_exit(pid));
-+}
-+
-+TEST_HARNESS_MAIN
+ /*
+  * This is the root "inode" in the /proc tree..
+  */
+diff --git a/include/linux/proc_fs.h b/include/linux/proc_fs.h
+index b316a52e4a68..91238998a0f0 100644
+--- a/include/linux/proc_fs.h
++++ b/include/linux/proc_fs.h
+@@ -9,6 +9,7 @@
+ #include <linux/types.h>
+ #include <linux/fs.h>
+ #include <linux/ioctl.h>
++#include <linux/xarray.h>
+ 
+ struct proc_dir_entry;
+ struct seq_file;
+@@ -176,6 +177,8 @@ struct proc_fs_info {
+ 	const struct cred *mounter_cred;
+ 	enum proc_hidepid hide_pid;
+ 	enum proc_pidonly pidonly;
++	bool placeholders;
++	struct xarray placeholder_entries;
+ 	struct rcu_head rcu;
+ };
+ 
 
--- 
-2.53.0
+---
+base-commit: 9cf8c00eb41ff7cbedf3a3ee9ba77fd49d7dfb06
+change-id: 20261209-proc_placeholders-673999de2a55
+
+Best regards,
+--  
+Nikolas Kraetzschmar <dev@nkraetzschmar.xyz>
+
 
