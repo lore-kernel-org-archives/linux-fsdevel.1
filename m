@@ -1,100 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810967;
-	b=XufHze6Za1RpU3uhBBcsfLCD6upNKIC3XNFMA4jYikJGdxLBi8hJxm7HdSM3Hby8Ykmv
-	 TerHlZdO4gXyM9JHIL8aqz+tXbgsEkELcNkRVWCNiUKWw1/g7W5IKqMlYafSOwZ/jGK4T
-	 Yy8GAjvFSVelWgPpSeVDDgRGvAVf7p8jv3oh7YJ/PmekVo4yy0xZT08LI3mbGlpYYP6V/
-	 y/VmqcTgMMFbLyw+TtESt6AFAxQQ/S6wlTlhMrzNMFC8x/wy3mCdmIIrm8P7XLBTzPSgZ
-	 mI/FCaA6L7uJCqr/ey47itR5RzVYCyO8BuvWUKnDps0IFgrA3IfKd+0e41PK++e6WIw==
+	t=1796815539;
+	b=xe8qrzFU0VsX57+tpYCO1dicc9Ye44HkhR3Dv8IFuKLeAd4e1MI6Dn9Gu3vrqamNfpRP
+	 Jo0fw4SshBksQGDjgZDnygmbM3vXSG9hl056iSGN/cWQXqV4sZKFC6X1dsBKiKvHVSJaA
+	 C4+secgPtRHtQEGS0YXn4B5d4bnyj8Is0m6Y7rJhAp3wxUkdBfNtD/DZruuoebYpOeozX
+	 lwfHWXfJRI0lRhYDIz/V8i1WFwhiowtUJcqxmvNt6oAjEOzvV818AyyhRPxtkFo3bzEp+
+	 0R93uSmFZpS/Hj7cV70+UIuZFacsIzZPv0Ght8JrS/Z8oxZha3k/daM6YuepQRwW9Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815539;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=rni092F1AZnhctCKmPLGk+ZVwURPXVdgXRoY73GKtwg=;
-	b=MF24uMt1aHe9s0MJyqEW44+6embcsk5ixUKsLNuwtSMs4J0R3qxS27ACLZJdbAu1n/2S
-	 8JPZStxYneZ4wxeLFIJIOsrBZsLdZ6AVcEQm1oMTAGHodkpZgLZlRrmQaac2cL7+QupLw
-	 9TAJPKQCUDJWneIAhYiuC7BfgvpT4OgtLkBfwIbT/CSD0KO7CaSs+YKzOueVVRUMwRhBZ
-	 7SZYeW4oCxM5UekM4uJlCmucVPU4P6OjzROAwcQ9oxtgw8xPF4Gft5QsDxve1UGDo+bIX
-	 OLw25lNgIhAXYKh8uqRevnCLasFrSwDlktE2Ywz/IaRHF320AK+1ZTtGva569up3RZA==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=xgSMfyXFDPxtZbj/hFkfxGX2vF5BIUw/D0ICJWqQzvc=;
+	b=CAgB9ZZEL1BYxt8N0r9+rYAzj7mqdXFDzlughjYEuWhDRVkK3cGV0aBvKr7jNxGzND68
+	 W5pzBmvicjzDoTZ6ED9VxjAOib4VYXK85GgzQoalUrTkKoEG79yxcxTEj1l9fvKZuMk19
+	 wK2n2QGJ1GuhFVPIbVhCH+KODSHvjxy1BqV8MteprzBnsc/J8cwRnqXNdFgaYQlwfJYqA
+	 cWI5lStRWqYnfrkHqcrX2zKViebkXgroo7ceG/PZ7eTFxT6uTeZLVLFxSVDgEUUF1VuLl
+	 BDOEUBaS2Hh76pdPR1lgjvWXt5fXjJP2eA6CZCTo2FmOdLNLBEJ62aZtvkmgGCIawwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=av+bcvwl;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kVeuMUBT;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD14A606A33C
-	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 10:09:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD14A606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 943D1606A31D
+	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 11:25:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 943D1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=av+bcvwl
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so5227005e9.0
-        for <linux-fsdevel@vger.kernel.org>; Wed, 09 Dec 2026 02:09:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kVeuMUBT
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so559154f8f.3
+        for <linux-fsdevel@vger.kernel.org>; Wed, 09 Dec 2026 03:25:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796810965; x=1797415765; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796815537; x=1797420337; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=rni092F1AZnhctCKmPLGk+ZVwURPXVdgXRoY73GKtwg=;
-        b=av+bcvwlQ2hyZwwWlkfq+CZvx2LMqh0/NcIc9CCpIxtyWktl5emQOWEsUiTMccyDcR
-         Bdadx6FjkfKUqBUbc2VuKrLkzMKA9xCL/gSvhQE168z823im6tnNX/yRWbnh75APEv3i
-         jq5CDbdgSLLdxL0myGQ31e5TgpBAx/c3aT+os6JIJ+Z2GyIYZVO80UgUYEXrG5q+W7mm
-         BEh77XC2QkW+49z7hz67AuVgVeUukF1QWQeI+YeLPoUOham7Q2ICSacocakxSdU71K5V
-         Nn/BOc4n2pIV6CdlzUQNd6f0ErigK1ay0MQUfDzhMy8xkGyzjWSc3xu87T3CHnUU+3V/
-         rBiQ==
+        bh=xgSMfyXFDPxtZbj/hFkfxGX2vF5BIUw/D0ICJWqQzvc=;
+        b=kVeuMUBTk8fmLKA0Eef+2E+36f8Wfx3gSU0IvnG+7dFO2LANWYRhOfqcL16oCCu5ns
+         qGYfaYTR4evOOqum4lyMgn7ENszYEwi7+TSKxa3TldineCzkjhwhUcAbJGNiZca9UJF8
+         OJTvd7poEfBstdhfWrV9ctE1OgplYKMDUkQPANmvAYeWiZCMvAVkGSuIzJOm7ft78S8O
+         JNDPp/KwF7cgVat/jUDsacUXHX4b2m/iTos3de7U2Yalvb1VDvQ/5aAHvH0dsGmGO6wC
+         qGyXDdlIClgop3MA33p/kef+5CbV2p6SeM8993F0ADtVPfJlf4M+p8duZ6s1B9vv2Lul
+         V8Sw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796810965; x=1797415765;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796815537; x=1797420337;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rni092F1AZnhctCKmPLGk+ZVwURPXVdgXRoY73GKtwg=;
-        b=k8tYqKMY6jeN15yPnW5+oHJZKBa7sputpWrTZaw6Kv/nlARziFsKg4jjIlozf8PavX
-         Am9THjn2xu71IsjOcHrXNbYoyOgU/rWm7YgarXlU+FJPuS/g+WL3VApvoLzWxNmKCjHx
-         0v8+1EdTwTKbIObvvKTkvaL+PyuIsgnhsSYliOIZMbrqPwrB5FLBiPjda9HmDHXE0/5w
-         n7iTZg5MPkD+SK5+z14yHwvSRBLaUbrUmwNggRZ1No0p49p7f151JYZ8cUHupAWeTPL6
-         2aUEhm9CAZer4efBgIdDmy+88NpXiMgEcAlQjWwQqTN9pR3AUlt/2fA3V6OyOHRT1C+H
-         vn8g==
-X-Forwarded-Encrypted: i=1; AL+hErGCzpIOCGGgEKPRYFU2OR7ZjI8jVQ2nkxQcuofN42yz+jNwhBUh7fFoNxKwPiKPCEC6/i24MtNAzw3GxabZ@vger.kernel.org
-X-Gm-Message-State: APuU4Z8FRiUVCHak2a+sWbwAN0dhPuR7QTHjAp5FtiaDWqlWXOVK4TAl
-	JRKcqpHvXD1ZjvDlaHp7qVEL2B7233rIr/1xbIED+hD0npLdkViJt4dNBKCD5/2VWYE=
-X-Gm-Gg: AZFdTZc771TfBtGYQa2rbk1AG7h+SfMYlis7GoRnrUz/yn24i391+bWCJkYRA3ENtVc
-	HVs+sJlVocJII+ikSbTYOTq4HNvhAxZwgcfhqFtpX+ZD+g8NE6DW3Y7lDhGWw/LYYILb4g0xJo9
-	k4YzGJjZ0d/h03kOuqBc6jzUpMwk4IAhVGOkss5KBlhHRNjXVC1Fx2l16ivg5tBLfYWgLpOVmsj
-	5ipRQaxlpj+okoxtTdEjZvcR38yBsT2BLZVdftH3oUPdj+mldZGqu5cjQQ3hU9EnNXZ5QVfCcXo
-	nki7PVGd5jsm+vQXdae6tRvCVKhInB5C5tBmOyZDvsFsG2zDcJspiiOQYHoSCPf5PvAIoFY3xYn
-	FH6HuNgd7AfKCfyu0HAj2fb+x/F56cqqYdpodPYr4ir/aoH7GxlAuwQ+Mz89S2WmKpW5rcHmvzA
-	lMVoooSH9tgZlmMoc1MfgnzV/NKEe0pVBQRNXSr7i7FbmRHaxmoDHZOqO8dMeQaYtZuONOK66Ir
-	y7P+zsOFDfp3p5RAB5v36m5kdh8Q7NfHX90bDtsTERBlCvW9kGyc8PSCxv1VbwPv7qkKzN3GpUX
-	mGc4Ia7UWtZTImrhM4OG
-X-Received: by 2002:a05:600c:3b04:b0:4bc:7c4:2348 with SMTP id 5b1f17b1804b1-4bc0ed410f9mr42454135e9.15.1796810964906;
-        Wed, 09 Dec 2026 02:09:24 -0800 (PST)
-Received: from pathway ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6bedsm5684853f8f.1.2026.12.09.02.09.23
+        bh=xgSMfyXFDPxtZbj/hFkfxGX2vF5BIUw/D0ICJWqQzvc=;
+        b=ZndSr9/Z5Ca18X2/wt5dHzSdUxiO/6hvFgA/71ExgYvfFFsr9QIN18pUt72jJj7mio
+         CmuLGGNgDKClhd6zUV8aVNMKZjMjxcUPNBA7k1kqx9PoiHi0dS3WY+G+4PjUiNU/KXPx
+         o6mk5N4XNmpMWEsKq30Qkr1/FNtqPE6QRTC4dbZzMAmePdye6pdXqGTASyqVLjPNYn0P
+         +p7HdpdgBK6bsad8d0FqnhVqmGqMlRaOHZSlhJkK/KPQt3W0wCgjtw95uVZmsT3s2T+7
+         QqcdgcZGL4XVvyT86NrNA71UkyU2zU+O390Ws9QtIUbynLXtbUpOqgmXnhChDh+d5PmW
+         dS+Q==
+X-Forwarded-Encrypted: i=1; AL+hErGkJQhkmZbWkBY64WLEPfNR4Ixfr4scqLjuW0Tt1dwS3KrPmKKx2HJqI92Vw18sHg2fF6ov+jr3MADzk/uI@vger.kernel.org
+X-Gm-Message-State: APuU4Z/dH/qmccHlSeQE/d1NAc/t4Y0Vh1Fmy8ehZSdwSwUudhxlXWJ/
+	A1+jIKYS/5wSEdgTNQTzZ2eDCtdGuTSYzf99sH2TgUYVCQbLceHXFflG
+X-Gm-Gg: AZFdTZcvBBZtUI8SiQtLut9q7kh9VGW+HGPkrznR9i2042UNhDEGpbUtMI5vGASakn+
+	Oi7FcToRLTDSEmHfHokjZCnU9iwC2BoRSFa5qdbMLAD+sEt971keDNZezdFdIMRrAZ6PubKpseU
+	N6KqWOazFtXh+gvUo+DZ8wsW+XlSVoJF7cdI++xTR/G3eg/1c88Oo2IdWEC6cw8qUtLxnrEUZHe
+	et03IwL/jg3wrBebuTIHQ2gcfSVpxN/8EjbACvjvKccFVh3fmOrqd9X54RqjeQXcD6BI2vMbnNh
+	pHj2G+5mCzjS8jb/JcEaN6FxxXN2OqynbDMMsoeT1QC+VJX6Y7iulTpst5M/qwGpDJGwyvWDFBx
+	xy07FAWQORhCyRcCsJryK/pnMQcnnqLz2PYqDsViL7XPWKCbyHVZAuAbVMUupeVO3s5S32kdJ6R
+	sks+D4QeCvqnZelqO0LIaxydYUz9WZAamDYyfXRouCzum0bZYQhgub86gzeYraUeEtuM4Gsfb2o
+	ePEZwwDoPv4apZwl6FtGIoKsItsR+BoI0cmnF1LVGfxwo1ZPCaJMmsTVWF1yw2tv6ukjHO3byRR
+	95vBvU8FAQPjPG5ygO/ZKgaxwfka1K5XULx0s+MsGSI6WWfK6RjxUQsmcbS8a+Br
+X-Received: by 2002:a05:600c:8b17:b0:4bb:db77:2a61 with SMTP id 5b1f17b1804b1-4bc0ed2ef02mr46137895e9.22.1796815536984;
+        Wed, 09 Dec 2026 03:25:36 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e031b150adsm5448295f8f.21.2026.12.09.03.25.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 02:09:24 -0800 (PST)
-Date: Wed, 9 Dec 2026 11:09:22 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Joel Granados <joel.granados@kernel.org>
-Cc: Kees Cook <kees@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Jianlin Shi <shijianlin11@foxmail.com>, akpm@linux-foundation.org,
-	vbabka@kernel.org, hannes@cmpxchg.org, surenb@google.com,
-	mhocko@suse.com, jackmanb@google.com, ziy@nvidia.com,
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	Xuanqiang Luo <xuanqiang.luo@linux.dev>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: Re: [PATCH v2 3/4] sysctl: Disallow partial updates for erroneous
- sysctl vectors
-Message-ID: <axko0hhhbIgjnLfa@pathway>
-References: <20260814-lklm-partial_ctlvec-v2-0-9df50d26e477@kernel.org>
- <20260814-lklm-partial_ctlvec-v2-3-9df50d26e477@kernel.org>
+        Wed, 09 Dec 2026 03:25:36 -0800 (PST)
+Date: Wed, 9 Dec 2026 11:25:35 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Al Viro <viro@zeniv.linux.org.uk>, brauner@kernel.org, jack@suse.cz,
+ gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+ johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
+ linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
+ shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
+ harry@kernel.org
+Subject: Re: [PATCH 2/3] seq_file: let the opener choose the first buffer
+ size
+Message-ID: <20261209112535.1abd1229@pumpkin>
+In-Reply-To: <20261208222408.67218-3-usama.arif@linux.dev>
+References: <20261208222408.67218-1-usama.arif@linux.dev>
+	<20261208222408.67218-3-usama.arif@linux.dev>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -104,111 +108,196 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260814-lklm-partial_ctlvec-v2-3-9df50d26e477@kernel.org>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri 2026-08-14 12:41:14, Joel Granados wrote:
-> When updating the kernel sysctl vectors there is a chance that not all
-> vector elements are updated due to erroneous input. Use a staging
-> variable that holds a copy of the vector and commits to the actual
-> table->data only when all input is successfully updated.
+On Tue,  8 Dec 2026 14:23:33 -0800
+Usama Arif <usama.arif@linux.dev> wrote:
+
+> The first read of a seq_file allocates a PAGE_SIZE buffer, and a record
+> that doesn't fit makes seq_read_iter() free it and try again with twice
+> the size.  sysfs_kf_seq_show() needs PAGE_SIZE for ->show(), and with a
+> smaller buffer it forces that overflow until the buffer has grown to
+> PAGE_SIZE.
 > 
-> The staging is only for vectors; cases where table->data points to a
-> variable should not be staged as they will not be updated on input
-> error. PROC_VEC_UINT is not included because UINT arrays are not
-> allowed.
+> Let the opener set the size of the first buffer and have sysfs ask for
+> PAGE_SIZE, so that the default can shrink without every sysfs read on
+> 64K pages going through 4K, 8K, 16K, 32K and 64K buffers.  Unlike with
+> seq_preallocate(), the buffer is still allocated by the first read or
+> seek, so sysfs files that are opened only for writing, or never read,
+> don't pay for it.
 > 
-> Replace first with nr_conv, incremented where first was cleared. first
-> is exactly nr_conv == 0, and the counter doubles as the number of
-> elements to publish.
+> Since the first allocation now uses m->size when it is set, clear it when
+> growing the buffer fails.  Otherwise the next read would retry the size
+> that just failed, even for a record that fits the default buffer, and
+> fail again where it used to start over at PAGE_SIZE.
+
+If you make the function allocate the buffer then, IIRC, all the 'pre-alloc'
+code can go away for readers.
+That would let a whole lot of 'slightly dubious' duplicated code
+be deleted.
+
+Once the buffer is allocated (by open for pre-alloc, or the first read
+otherwise) it isn't freed until close - so it doesn't really make much
+difference to the amount of kernel memory a user process can keep allocated.
+
+David
+
 > 
-> Example of behavior that is being prevented:
+> No functional change intended.
 > 
->   # echo "4 4 1 7" > /proc/sys/kernel/printk
->   # echo "1 x" > /proc/sys/kernel/printk
->   -bash: echo: write error: Invalid argument
->   # cat /proc/sys/kernel/printk
->   1 4 1 7 <- incorrect
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> ---
+>  fs/seq_file.c            | 32 ++++++++++++++++++++------------
+>  fs/sysfs/file.c          | 10 ++++++++++
+>  include/linux/seq_file.h | 15 +++++++++++++++
+>  3 files changed, 45 insertions(+), 12 deletions(-)
 > 
-> It should be unchanged ("4 4 1 7") on error.
-> 
-> --- a/kernel/sysctl.c
-> +++ b/kernel/sysctl.c
-> @@ -663,22 +683,31 @@ static int apply_conv_on_vec(const union proc_vec_conv conv,
->  			     const size_t buf_nbyte, void *buf,
->  			     size_t *buf_left_final)
->  {
-> -	int vec_left, first = 1, err = 0;
-> -	size_t buf_left;
-> -	char *data, *p;
-> +	int vec_left, err = 0;
-> +	size_t buf_left, nr_conv = 0;
-> +	char *data, *data_stage = NULL, *p;
->  	bool is_unsigned = data_type == PROC_VEC_UINT || data_type == PROC_VEC_ULONG;
+> diff --git a/fs/seq_file.c b/fs/seq_file.c
+> index a4644cdda7e646..f4acbb8f9f2d35 100644
+> --- a/fs/seq_file.c
+> +++ b/fs/seq_file.c
+> @@ -39,6 +39,14 @@ static void *seq_buf_alloc(unsigned long size)
+>  	return kvmalloc(size, GFP_KERNEL_ACCOUNT);
+>  }
 >  
-> -	data = table->data;
-> -	vec_left = table->maxlen / data_size;
->  	buf_left = buf_nbyte;
->  
-> +	data = table->data;
->  	if (SYSCTL_USER_TO_KERN(conv_dir)) {
->  		if (buf_left > PAGE_SIZE - 1)
->  			buf_left = PAGE_SIZE - 1;
->  		p = buf;
+> +static char *seq_alloc_first_buf(struct seq_file *m)
+> +{
+> +	if (!m->size)
+> +		m->size = PAGE_SIZE;
+> +	m->buf = seq_buf_alloc(m->size);
+> +	return m->buf;
+> +}
 > +
-> +		if (table->maxlen > data_size) {
-> +			data_stage = kmemdup(table->data, table->maxlen, GFP_KERNEL);
+>  /**
+>   *	seq_open -	initialize sequential file
+>   *	@file: file we initialize
+> @@ -99,11 +107,8 @@ static int traverse(struct seq_file *m, loff_t offset)
+>  	if (!offset)
+>  		return 0;
+>  
+> -	if (!m->buf) {
+> -		m->buf = seq_buf_alloc(m->size = PAGE_SIZE);
+> -		if (!m->buf)
+> -			return -ENOMEM;
+> -	}
+> +	if (!m->buf && !seq_alloc_first_buf(m))
+> +		return -ENOMEM;
+>  	p = m->op->start(m, &m->index);
+>  	while (p) {
+>  		error = PTR_ERR(p);
+> @@ -137,7 +142,11 @@ static int traverse(struct seq_file *m, loff_t offset)
+>  	kvfree(m->buf);
+>  	m->count = 0;
+>  	m->buf = seq_buf_alloc(m->size <<= 1);
+> -	return !m->buf ? -ENOMEM : -EAGAIN;
+> +	if (!m->buf) {
+> +		m->size = 0;
+> +		return -ENOMEM;
+> +	}
+> +	return -EAGAIN;
+>  }
+>  
+>  /**
+> @@ -207,11 +216,8 @@ ssize_t seq_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+>  	}
+>  
+>  	/* grab buffer if we didn't have one */
+> -	if (!m->buf) {
+> -		m->buf = seq_buf_alloc(m->size = PAGE_SIZE);
+> -		if (!m->buf)
+> -			goto Enomem;
+> -	}
+> +	if (!m->buf && !seq_alloc_first_buf(m))
+> +		goto Enomem;
+>  	// something left in the buffer - copy it out first
+>  	if (m->count) {
+>  		n = copy_to_iter(m->buf + m->from, m->count, iter);
+> @@ -244,8 +250,10 @@ ssize_t seq_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+>  		kvfree(m->buf);
+>  		m->count = 0;
+>  		m->buf = seq_buf_alloc(m->size <<= 1);
+> -		if (!m->buf)
+> +		if (!m->buf) {
+> +			m->size = 0;
+>  			goto Enomem;
+> +		}
+>  		p = m->op->start(m, &m->index);
+>  	}
+>  	// EOF or an error
+> diff --git a/fs/sysfs/file.c b/fs/sysfs/file.c
+> index 02b98c109bbd1b..52be3f93e02b40 100644
+> --- a/fs/sysfs/file.c
+> +++ b/fs/sysfs/file.c
+> @@ -79,6 +79,12 @@ static int sysfs_kf_seq_show(struct seq_file *sf, void *v)
+>  	return 0;
+>  }
+>  
+> +static int sysfs_kf_seq_open(struct kernfs_open_file *of)
+> +{
+> +	seq_set_initial_size(of->seq_file, PAGE_SIZE);
+> +	return 0;
+> +}
+> +
+>  static ssize_t sysfs_kf_bin_read(struct kernfs_open_file *of, char *buf,
+>  				 size_t count, loff_t pos)
+>  {
+> @@ -224,6 +230,7 @@ static const struct kernfs_ops sysfs_file_kfops_empty = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_file_kfops_ro = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  };
+>  
+> @@ -232,6 +239,7 @@ static const struct kernfs_ops sysfs_file_kfops_wo = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_file_kfops_rw = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  	.write		= sysfs_kf_write,
+>  };
+> @@ -253,6 +261,7 @@ static const struct kernfs_ops sysfs_prealloc_kfops_rw = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_no_splice_kfops_ro = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  	.no_splice	= true,
+>  };
+> @@ -263,6 +272,7 @@ static const struct kernfs_ops sysfs_no_splice_kfops_wo = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_no_splice_kfops_rw = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  	.write		= sysfs_kf_write,
+>  	.no_splice	= true,
+> diff --git a/include/linux/seq_file.h b/include/linux/seq_file.h
+> index 834daff48b7da9..a74415e75214af 100644
+> --- a/include/linux/seq_file.h
+> +++ b/include/linux/seq_file.h
+> @@ -90,6 +90,21 @@ static inline void seq_commit(struct seq_file *m, int num)
+>  	}
+>  }
+>  
+> +/**
+> + * seq_set_initial_size - set the size of the first buffer
+> + * @m: the seq_file handle
+> + * @size: buffer size in bytes
+> + *
+> + * For ->show() methods that want at least @size bytes of buffer from the
+> + * start.  Call it from ->open().  The buffer is still allocated by the
+> + * first read or seek.  No effect once the buffer has been allocated.
+> + */
+> +static inline void seq_set_initial_size(struct seq_file *m, size_t size)
+> +{
+> +	if (!m->buf)
+> +		m->size = size;
+> +}
+> +
+>  /**
+>   * seq_setwidth - set padding width
+>   * @m: the seq_file handle
 
-This prevents serializing the update by a spin_lock.
-Have you checked all callers, please?
-
-Honestly, I think that it is a ticking bomb even when all current
-callers are safe.
-
-
-Background:
-
-I am reviewing a patch which wanted to call this code under a mutex,
-see https://lore.kernel.org/r/20261127071548.333115-1-xuanqiang.luo@linux.dev
-
-I was curious why a sleeping lock (mutex) was used to serialize update
-of two integers, e.g.
-
-		mutex_lock(&console_loglevel_lock);
-		if (saved_console_loglevel == LOGLEVEL_DEFAULT)
-			saved_console_loglevel = console_loglevel;
-		console_loglevel = minimum_console_loglevel;
-		mutex_unlock(&console_loglevel_lock);
-
-Xuanqiang Luo explained that it used the lock also when updating
-console_loglevel via sysctl and that it might use "kmemdup()".
-
-It suprised me because I was not aware of allocations in the sysctl
-interface. IMHO, they are not a good idea.
-
-The sysctl interface is asynchronous by default. I believe that it
-creates several problems here and there. And adding a synchronization
-is an obvious solution. And limiting the synchronization to a sleeping
-lock does not look like a good idea.
-
-Alternative:
-
-An alternative solution might be to process the input in two stages.
-1st just try to process the input without updating the give buffer.
-2nd process the input once again and update the kernel buffer.
-
-
-That said:
-
-1. /proc/sys/kernel/printk is used as a motivation for this patch.
-   It is a horrible interface. We are going to get rid of it, see
-   https://lore.kernel.org/r/7ab03b2dd9ea37d81c47502b64bbd59c4b6a9eba.1796617059.git.chris@chrisdown.name
-
-2. We will likely remove "saved_console_loglevel" and won't need
-   a synchronization for the /proc/sys/kernel/printk interface
-   in the end, see
-   https://lore.kernel.org/r/axhNCyVB6UzOxJe9@pathway.suse.cz
-
-Best Regards,
-Petr
