@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796860198;
-	b=qtpq47gP8in6Tf91pfCYiqwrKhiQ0l4FTnoPw08sLsk76Q0kIHgepZIaMn6VNNv7wQ93
-	 Vlr8KjzqdyYJ1EUXo/VQRC0kzssXTbeZFaVknehexhO89wD0mgQnujeqjuIx71Ft6i8IN
-	 o5wccB3f7wgiRweMmj+MjXbJSV2ZM449UIbxoRKZ52LEIk+T2Uf4kRP/iYzBHourbqCJn
-	 57Y1nUwwwfCdwjfuPb4mFzsX9cKWAfakalOxEw9paZKkQ7ViQN8zvxDuL8nZQfUu6Qo9S
-	 QlI5k8pwdBMN4Xo1GixslSEDX/Q9FG/khB6U1yRnIs3qOxnhmG4TRO/4J4usXWoHVwQ==
+	t=1796860424;
+	b=YLFQZvUsincaf6jQmlGZBS0GUzX7ZAS5ranuzCNrHBou4/T+oMImnQQbbqXsy9N7Ui3D
+	 EresfTqWLHDLqcqU7oGjs7ZMu4A9CXU9RA2p7pXQ6Hsh5MRTQOHuQ/CFiMaF5ufoOOdsL
+	 MI+1GtsNOOzyu6BzGFP/DqcFfEraw+6SpD2dKwNTCNk3wVVnY4nLOe82PPvglizgVnGxE
+	 rNDsPEUhSzyRkbvSkFJnztOZ05QYgio3xQ+4cCSs3T8UjBl60gNTfxcnqIx7n2JCdLpic
+	 KBJYiyjwHNEenTiYnlauWdmsADdsrxLyuMGdooK+3BuLActg/iZiarlCtDacIApCErQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796860424;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=oBX5VYJQoZ6bA2jAJAFTLYVlcDzc3ZWJjWIcTF+xCeY=;
-	b=tIC7Q9eaWXvf+uDNULB25NuiWyrjwIB9OFuJte/dKrUcfMq3zYereBqmUfdZNOG2qS5c
-	 JrS9fpfAJX07alZ3f0+DYfpZ0elEdW+p8e9vJGZG8QZvHuQrHHBPkn7QLoxX0bCfgHa5Z
-	 51tSo1d2rqusOo+mG46YohxgOnehPNNGdqk2M578ONj4z/+Bcjwac5zPsK0GaZS0nXfCT
-	 w3hEXMQgXYmrskRHAVTy36iWkF6q23/f45Uz5ZLLlj4AXQgswa5XlBgYZ7VCyJWi9jNJi
-	 yeIsSv90aZA9vsdAybBqC3uT3ZQkeyKlViJAJZPyCvVBbYJnPuLp21eyUjvjE8c+woQ==
+	bh=n+J5OjGvlGeNNZRVwSmmvYEyZJ3qSPLQWlVJ01bnks8=;
+	b=ufLXkUlaj2uCM7AXtxVqU8o65rJbA7q/14nzVbhzb3N3j5wXEB6qfiVybu0XR5Vy9Fjw
+	 lZtvm0Ijg1GkwwTjG6K49+c0bMqyVwAnnznc5lzpSigwYBfvnzMKIC3uAW75zWrro1Bma
+	 tYIKiG8Co1MVaXDUGDNglaXdouU2DZ4EzGDAKZE1ArkA+N3qC0bP2pSGuSNnpQyjlWAQ6
+	 3PpPffCPGKF7IcLNFXOm5Rv8KUeJm9sWNBf3gI+t7sVraJjM5lX/wxaPA684lDaxv+keO
+	 w2mGNnz0io+yIKJRDlZQEr/cqFT572kh061SZ4zQ+l/PgU1p5ZOLNkuU9X/K71MR27w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LhGbeUkm;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jNFTMwIB;
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF72C606A31D;
-	Wed,  9 Dec 2026 23:49:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF72C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B153606A31A;
+	Wed,  9 Dec 2026 23:53:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B153606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LhGbeUkm
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jNFTMwIB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=oBX5VYJQoZ6bA2jAJAFTLYVlcDzc3ZWJjWIcTF+xCeY=; b=LhGbeUkmY5z7qV1QAmlst/nvWK
-	Rm9cPRt/DiQwvXkxu8TeqpBqx6m2LTj+nLrNHB+1RKsH9UXkzRXdh7X52u5W8TLfmvloAb7nHPtKp
-	zo9PgjQ1jkT01F7yUNAIDDmq3y+nvc7fs5Xg44DTNCMGl8rvG6By7l4fAseYvXACFkIv7uHtJ0TDX
-	WdVPLrC62jyuP2kWJkhtq9ywU0ADF+/oidPX6ZM3EFGH9KTgvCRG7Crll+Te2q5T5y0MEmiNY6L5k
-	tK9KVZTapOjIwXkCVuR3OBN/Q+0IOmpxUPf+bAzaQBwwjoIj+wYyIxyh5n8rUlRMX7PZ/ZJduM7UU
-	Gt5fPAZg==;
+	bh=n+J5OjGvlGeNNZRVwSmmvYEyZJ3qSPLQWlVJ01bnks8=; b=jNFTMwIB6HDg+yburCLcpuf8PR
+	CgYqSdoe0gw4m2psT4T4eEIqfCdMUveO3NgJ7tWaecxOf8HV+Ym/JXCA2OMVcC/zAf68k4e+3RKSI
+	0r1Ghb9m2B5B6At1q7HNk3SJlA2c8giEzma4g/PKiTzKxjaiqd9FQOLi13xgrsv++mvCiagMILpX9
+	6zAN5kmbqD4929B32VJfBUA+/D+E3pilX12e7hH5KVDIgn9Ph1Seu7sp/B9luRF9REw/ggCoPKDiU
+	GqCTqllULVKk5YPf00hvDKF+SrHELXxDQK7k0KqoNneJPD+ONMdiJHGtj56GzqzejMq2Df4I/rTSb
+	tmP8irvg==;
 Received: from [50.53.43.113] (helo=[192.168.254.34])
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbRPx-0000000DSjo-3Ul1;
-	Wed, 09 Dec 2026 23:49:49 +0000
-Message-ID: <85d42e70-d38c-45da-aaf1-6b9640347fb3@infradead.org>
-Date: Wed, 9 Dec 2026 15:49:48 -0800
+	id 1xbRTh-0000000DT0D-1USG;
+	Wed, 09 Dec 2026 23:53:41 +0000
+Message-ID: <ef34e7b7-84a8-42d2-aec4-f83e725bcb0f@infradead.org>
+Date: Wed, 9 Dec 2026 15:53:40 -0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -59,62 +59,51 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] docs: filesystems: proc: Document the nbcon flag in
- /proc/consoles
-To: Chris Down <chris@chrisdown.name>, Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- Petr Mladek <pmladek@suse.com>, John Ogness <john.ogness@linutronix.de>,
- printk@lists.linux.dev, kernel-team@meta.com
-References: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
+Subject: Re: [PATCH 4/4] block: move block IO controls from fs.h to blkpg.h
+To: Jan Kara <jack@suse.cz>
+Cc: linux-kernel@vger.kernel.org, Jens Axboe <axboe@kernel.dk>,
+ linux-block@vger.kernel.org, Doug Gilbert <dgilbert@interlog.com>,
+ linux-scsi@vger.kernel.org,
+ "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>, David Howells <dhowells@redhat.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-trace-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>
+References: <20261209011104.2861034-1-rdunlap@infradead.org>
+ <20261209011104.2861034-5-rdunlap@infradead.org>
+ <pfsvqoktzjd47z2fc2wxycmax2db3yq4z4xiuafxckjngqt3dw@7hc7ueo6homz>
 Content-Language: en-US
 From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
+In-Reply-To: <pfsvqoktzjd47z2fc2wxycmax2db3yq4z4xiuafxckjngqt3dw@7hc7ueo6homz>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
-On 12/9/26 1:26 PM, Chris Down wrote:
-> Since commit c83a20662dd0 ("proc: Add nbcon support for
-> /proc/consoles"), /proc/consoles shows an N among the flags of an nbcon
-> console, but the table in proc.rst was never updated. Let's do so.
+On 12/9/26 1:33 AM, Jan Kara wrote:
+> On Tue 08-12-26 17:11:04, Randy Dunlap wrote:
+>> David wrote in 2012 in fs.h
+>> (607ca46e97a1 ("UAPI: (Scripted) Disintegrate include/linux")):
+>>   probably all these _IO(0x12,*) ioctls should be moved to blkpg.h.
+>>
+>> Move the block IO controls from fs.h to a more appropriate place
+>> in blkpg.h.
+>>
+>> After this move, I did multiple cross-ARCH builds and found 3 drivers
+>> that need to include blkpg.h. They are patched separately (prior to
+>> this patch).
+>>
+>> Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
 > 
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+> Makes sense to me although I'm somewhat wondering whether this won't break
+> some userspace compilation (similarly as it broke some in kernel drivers)?
 
-Acked-by: Randy Dunlap <rdunlap@infradead.org>
-Tested-by: Randy Dunlap <rdunlap@infradead.org>
+Yes, sashiko mentioned that also, and then provided a fix as well.
+I'll send a v2...
 Thanks.
-
-> ---
->  Documentation/filesystems/proc.rst | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
-> 
-> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-> index fa7a468e8edf..7286f02369e4 100644
-> --- a/Documentation/filesystems/proc.rst
-> +++ b/Documentation/filesystems/proc.rst
-> @@ -1670,8 +1670,8 @@ To see which character device lines are currently used for the system console
->  /dev/console, you may simply look into the file /proc/consoles::
->  
->    > cat /proc/consoles
-> -  tty0                 -WU (ECp)       4:7
-> -  ttyS0                -W- (Ep)        4:64
-> +  ttyS0                -W- (EC N  a)    4:64
-> +  tty0                 -WU (E   p  )    4:1
->  
->  The columns are:
->  
-> @@ -1685,6 +1685,7 @@ The columns are:
->  | flags              | * E = it is enabled                                   |
->  |                    | * C = it is preferred console                         |
->  |                    | * B = it is primary boot console                      |
-> +|                    | * N = it is an nbcon console                          |
->  |                    | * p = it is used for printk buffer                    |
->  |                    | * b = it is not a TTY but a Braille device            |
->  |                    | * a = it is safe to use when cpu is offline           |
-> 
-> base-commit: a0ead7121d71c55e27bf89e312f26903315c3864
 
 -- 
 ~Randy
+
