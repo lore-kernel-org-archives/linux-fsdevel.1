@@ -1,71 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772753;
-	b=LUbm8l9AkhXzSeT4uv0k2lWF3tso3eSNw7RCvUkpe0xG7nXeJY1Xyp6X84wI/w3TUx0f
-	 qCTIop3gkOe3kziItwefx3+TgrgH8CSSBb6WT2fXdYPF5r185txvj6T8dnqSAAb9VDoRs
-	 9AavuNmVkLnYDrAwjSe/YoK0lg16c8TjwZx8OH6Gbgo9Ch9nyL4mrN/BgAmkKoE9Qiywg
-	 Zkn7Qcr0HO5SFFJ4T6qNJEcLfmD0/NAehmLDPcSlp9A+cTHhMofkoqHcdW9IUbY7M8oI9
-	 fDMqTe+odnVFp3Ysplk9LxgYCQv4Dt5OW4YiSO0q9k1qTtZuQWDu8LKIltOwxKiXZLw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772753;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.216.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796774647;
+	b=m2zLMoJ2o6xNbROkoajLL5cis93HdYViS8TC/LbS+E93Ng5QpJtFGc9NwfTZMP2/8ssB
+	 t9f3eQOZ3dXKyjHAelQfCNx4vu9/kVdOq/zJIiV+1EEoTaWE2TB4x6TmMxzyhkGYNtYN6
+	 4NgNKw9zQNbOU4yst1THSINiTMSOo77ilun3b6iEnYJIQxEcriWkX+JfPpqNxDsWp0Bsm
+	 656Sv+cs/9AZeBcpPeU3s8CIgIVb3RjEuJoV3PzSTmd9T8uVdPYdzabigb/OPz2tgtVsx
+	 +G94F/55FfAXwQfqxDr91+dC9FxDmxTc4Iktp/mZADXw7soPuN+1CuzLfmoCWm2UHDg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796774647;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=EOfY/oyQVO3eMcDfMLDoRlQ/7orTjHXg1FZf56NCpVA=;
-	b=L2psSxM2mG1K9vrWYFvCc3Xk5nn38XxruhPPJr5v4GG/ZVYkL7hpOkXg5w7Er3Jwj6Bd
-	 FmAy9GlGnWakv1hFSrhaNYN6sTdmEs0B5ykI14JDvzRddrRvoobiQXpLfOE42lKQuGQTl
-	 GJ02EQY0e5ybvxiwt8y/34MiivGySyGvG72ByYmySoHi94cntzPaaDZIq1L4Q5oM6NDGh
-	 V8NYJwb+9yx0jdijzljhhAw//DrynW4QANB415cFjDYFpeBRdEoKvxE1FhR1Oka2QPWLG
-	 rOnBvEwHOlX3B9LEEIRYlFR4vjV5m6yXvMS9tm8r4fWbWkOSLocPNVkihoqYo1L4U3A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eeAuxZaU;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=JvjHdv38J5YAsnGpiHxOH8GKgjrNxEXhKpPnH7FarEY=;
+	b=HyFlJGNkM/0AvEj7SHqhyqW2WNii+PwJzH7CLhaVVmVy1ONwxlCleg9XpgN0fmI1QoJI
+	 Bdl01i+0gQ5aGk79DkqGylUOE/xJxuXliterCnurusw7J5R4J+KVMyrjfhyt8RJR7oRed
+	 3BleIuwr3H/pCM2M0bC6LM1Yqv6Wo7Yt8Wz+m/okJ4C4PMczDprmzoi1lw0bobVb6+jyp
+	 w3gR4DHyRES0KChA3Dcb6EhpOSEEPYk7UwBVm25ooLDlorj4xeZstwEyROZjxy9tEeU3H
+	 UYz6MCEYyDOFRGFfuwQUNmG10IlkOspOVXzD1AYm/PkA0ObnZeGVNr038XWyUpCMGUg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=L+PVR4w4;
+	arc=fail smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ABE9606A330
-	for <linux-fsdevel@vger.kernel.org>; Tue,  8 Dec 2026 23:32:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ABE9606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD9FC606A32F
+	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 00:04:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD9FC606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eeAuxZaU
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso490415eec.1
-        for <linux-fsdevel@vger.kernel.org>; Tue, 08 Dec 2026 15:32:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=L+PVR4w4
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b51a9606e8so263113a91.3
+        for <linux-fsdevel@vger.kernel.org>; Tue, 08 Dec 2026 16:04:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796774646; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LGuGgMh0N8PeQCTZJxuWOOcETXljDSfbxL18Sj3fKM2iAtZ/XuY7pRDwVhRnk00Gyi
+         1f2tAbm/YrWFLQdTkTRsTa3064KGpUKhCkHOBPAwD0pc01n7ToVgGES2KhUz10pqVzG5
+         +meCZL6XJJHhe+sH0ScXdvbanIa8j3RirPdhzGsZMiTituSWyhjp4E0X9uch55Ze8tpB
+         m7Pd3bEiow41UiZNS638s0d+zLzceYWBAos16tyemphC8qfrAymLszxUcknqrIR2iAyX
+         sMCrXuYW08S6IugKEM/W/VIxBQtRHeipYJx8VSY/ouY/JbOX/kPujnGnQutyXGwtHW4S
+         +aOg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=JvjHdv38J5YAsnGpiHxOH8GKgjrNxEXhKpPnH7FarEY=;
+        fh=rj45SHNKeCpAUH1sKKKoF1XdwKAuxoll3cUtH2vankg=;
+        b=lNfM+gJ5Ixo7dlz/4HC4difNmdyitfPH3EfB8yQ3amSc1bCTMNc9Sf/dNSdx+frrPp
+         aaECqhLRFlfoA4Gw2jAE4rAgX9b2nZJ/vyu61ARkY7Y2Rck5m09j+v5TOgLTaHY1EWB5
+         hMEnE5cM35qDAOzzddubHJpLk/KSgJsrMeU8fGX0IT+WRfjufg/KZ6v2iSD+pLNCUSHN
+         +hRi6/9Ug085qMUVMgoBeMsyemFDG9qxRNnHesQHfTqB1sPNNRoQelsudxsHqHYIlnFL
+         O1qF8cqkPlAbB9epmOsNfc7Swima/VI2OCQYio7zol7Rcu9jhXOAql5cAJ/B/6PAoy6x
+         bclg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796772752; x=1797377552; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EOfY/oyQVO3eMcDfMLDoRlQ/7orTjHXg1FZf56NCpVA=;
-        b=eeAuxZaUoSiiSCHwgRhzZeYoHIhPAxCM5pQUt4x3px38uSjCMrQ5thzd/p19yLVrCO
-         V/S3K1jDt/xS+0XqjoqCjPY2Kxu5zFUQkWyaFapbX5nWAUBKeQgg1Mz64UZtrVqm8EmE
-         mqk5u9hJ2XRg491/5qsYiXMkjYt8qJvGSngz7WjylQ1el5OYuYLzoMoMkYhKJC8X7Bst
-         oIkOktVNB+cFvmtchsQicJDFbymQqLurmu3NQVyHLP5Q/kY5GwidbxkbCBwS681cnMcV
-         QFN7jsTr8MiVa90hbORK7nv6ukI01BwqklJCAgjY7wdZL84PPn2/TXYmA09MHxTW70r+
-         OcoQ==
+        d=paul-moore.com; s=google; t=1796774646; x=1797379446; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JvjHdv38J5YAsnGpiHxOH8GKgjrNxEXhKpPnH7FarEY=;
+        b=L+PVR4w4ZsRUxy2Ph5xaanzy8XlVNwxBTtAWlpXuwpZc9eHkjQnKMwH+/TjaNkK8ZE
+         4rvnCcOtIb1LSb3LrqXJDLejOj7JzDMcyiChA7WcKXe2sbOCnnIJTkO0O0UsT0sTTg8q
+         O0zOEp5OxjAcTLfB5yXIHsApBBkMkIGfOEsLw7of0lBsRH/+GxFVHFjf/Ab8cCaMoTqr
+         0T5pwbe4fXQXY9j7ApQ0ps69sn9EdkXW1XJOZ6ENVwdraOltwzTWu619nRjPolhhOeny
+         UFUbz/fZ22qS1WzL75BfsMgLclbn8qdEUrl8/3zutlWrO7rFQ8c95H43sti6XaAuwfh1
+         NgAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796772752; x=1797377552;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
+        d=1e100.net; s=20260707; t=1796774646; x=1797379446;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EOfY/oyQVO3eMcDfMLDoRlQ/7orTjHXg1FZf56NCpVA=;
-        b=hIS44CsD3P53Cdry0lP6qTVL4twkSap1UfNrvRm78V1SlrZ1GYSf552Sh4FyXM2J0B
-         F9bjsCokg2yXy1Qa8AsxsLMgmUoOFHWzwf7e36Bf20wYihfEIeZJyLWPnmDfjh+iJoRI
-         VfL2w9bSy94H5rdsRzlsZVgeZ51ErGmD6WTh19qN8FJKYpKqyuvVTcm9OIbuVbTxd553
-         9/MQrvflKri1g8XyzpV6nxPd4oLLgp+znJFsHxflE8XKnZ8D7W/Q6aUWfaIhCSGog+cs
-         SQEpZzZf/a3A+VPopnb0CqkO/uMIj6MoSxRzZS7KvHI0Z8Ju2gMD2sthBfBLnMS78E1H
-         TCdw==
-X-Gm-Message-State: AB4q+uGpqafqEgTdqKdJ8BiSXvhJxqdSU1264chVO/u96eN/vQcOmjwk
-	QkLqY5B7OsenzfjHtlgS9YnHAQ+LwEKUlClY3VKc3x4kLpijuiFFKI4PokkC2jnrweHEVjbz0bh
-	NcA==
-X-Received: from dybts3.prod.google.com ([2002:a05:7300:f583:b0:387:491a:9d74])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:220a:b0:386:b351:d5eb
- with SMTP id 5a478bee46e88-389bc55fad8mr1297070eec.7.1796772751434; Tue, 08
- Dec 2026 15:32:31 -0800 (PST)
-Date: Tue,  8 Dec 2026 23:21:56 +0000
+        bh=JvjHdv38J5YAsnGpiHxOH8GKgjrNxEXhKpPnH7FarEY=;
+        b=n80yfxPAgQTmpn/JQkjJvNvD1H4nTYniu3ipML81xwmjbeKiutaa/0XVm0sSMw5x2R
+         aN+ub+UA7HmTFisx/Dz3HhD1heiSyAvpzYh0Vt/43QXrk4h+/uy+vaxc7bhntnPaBo2c
+         laTIzAWiJlJea/aD7htxL8Qkf1LlPvegirNKx54iWnVi+11v7SYNAxwzw6euEK0uSE2T
+         4E4UMQDkPc6OihQXLZX+EyEp87zls/A4wO59IqN9mlBx9ruiuY2eIa4xdd4ar+wDEDFX
+         DcD9fo0FbWtiw6FdyM1MTodwlECTQDuIP5M2v1ecqSoxmKZVH0/D1Uxn/0B3z7CHuih8
+         50fg==
+X-Forwarded-Encrypted: i=1; AL+hErEnvboV9ZREh/q/TwHwhhcueuWNrN5XRgPtVOJqoc3Y0xU09emyRh3ZFW9gCN2D/OfqINwn+7jBXp1mgU/k@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPwle4mJbbvMvUzOiyv2Yg996oP69dfeEywsNWIZM56cveKVQ0
+	zP1Zj7BpZe4YZiXc10EyjFHvIMHE2zbiu3nG9pp8hkwtYUuEgv3WQ2cugNZzilVabmPz8J/lQ8l
+	csNdWz6so7yfP/xzwCINFw35ZJQVaVU3LIKz2tpoc
+X-Gm-Gg: AZFdTZfLXoQQ7bRE19t0FUgdw5vgiZCl3BwLo8g5eJ+0LG+iRufKTvkQnojyTdNSRCr
+	t5KCw2DD0khY72RR3ZvRBUg2PfvxdhDpLFlbTWwCplUwUry6uROML8ZTxwIsCPzMl9joZiHFct4
+	wZab7FbP+9232RVbaJQ308qQCWEtmVJG+GHTVFRZDN4BjU3QXAEY6KQu9dK8zgTcB+GrpgZqE1N
+	r8Vt/Hc/317F/62gvtQ53e/ZIWe4jRd40H0UxT++nTJZJWgx2pG3Vbn4HTcJCs0PBC+uvrd+Hhi
+	atlbCZBHLMNs7QHmi/3rnNBa3C5c18Z72anwrcjwF2sz55hExuO4ZNsiIfLIuRIRymhoE2cnp1C
+	2HbPKNr3rZyfyeUuhn3nXbg9dWRTxhkkNDH0bYInwEcSlXh5nO9SvqkU/VuOuCJy+xnaccCJRRa
+	swrslME+SaC8kWSg==
+X-Received: by 2002:a17:90b:6cf:b0:3ab:be66:ddbe with SMTP id
+ 98e67ed59e1d1-3b86f5050d7mr1251418a91.28.1796774646093; Tue, 08 Dec 2026
+ 16:04:06 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -74,63 +104,65 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208232156.1868706-1-elkin@google.com>
-Subject: [PATCH] affs: preserve error code on write failure in affs_write_end_ofs()
-From: Elkin Cruz <elkin@google.com>
-To: David Sterba <dsterba@suse.com>
-Cc: linux-fsdevel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
-	linux-kernel@vger.kernel.org, Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
+MIME-Version: 1.0
+References: <481c20b898f003247763475ef417c321@paul-moore.com> <20261121100832.499-1-drifabdelmalekmohamedsaid@gmail.com>
+In-Reply-To: <20261121100832.499-1-drifabdelmalekmohamedsaid@gmail.com>
+From: Paul Moore <paul@paul-moore.com>
+Date: Tue, 8 Dec 2026 19:03:54 -0500
+X-Gm-Features: Aa3M54oyTigGPqYqGkAvZQs9w7bWETqnj7zAD24luJSJ8XQOgjpzimzKh-7eP7M
+Message-ID: <CAHC9VhQJKMfiy6FnFqqviHGcukAguqTW7aytJYk_nuesHZpTYQ@mail.gmail.com>
+Subject: Re: [PATCH v2] lsm: don't call d_path() when current->fs is NULL
+To: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
+Cc: jmorris@namei.org, serge@hallyn.com, linux-security-module@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	sashiko-bot@kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When affs_getemptyblk_ino() or affs_bread_ino() returns an ERR_PTR in bh
-and jumps to err_bh:, bh = prev_bh currently executes before
-if (!written) written = PTR_ERR(bh);. When written == 0, prev_bh is either:
-- NULL (when boff == 0 && bidx == 0), causing affs_write_end_ofs() to
-  return 0 instead of the negative error code, which leaves
-  generic_perform_write() retrying the same zero-progress write in an
-  infinite livelock; or
-- a valid buffer_head from affs_bread_ino(inode, bidx - 1, 0) (when
-  boff == 0 && bidx > 0), causing PTR_ERR(prev_bh) to truncate a kernel
-  pointer into int written and return a bogus value to
-  generic_perform_write() (underflowing iov_iter_revert() or advancing
-  file position past the copy length).
+On Sat, Nov 21, 2026 at 5:08=E2=80=AFAM Drif Abdelmalek Mohamed Said
+<drifabdelmalekmohamedsaid@gmail.com> wrote:
+>
+> Hello Paul,
+> Thanks for the reply,
+>
+> >  static void audit_log_lsm_path(ab, inode, path)
+> >  {
+> >    if (current->fs)
+> >      audit_log_d_path(...);
+> >    else if (inode)
+> >      audit_log_lsm_inode(ab, inode)
+> >    else
+> >      audit_log_format(ab, " path=3D?");
+> >  }
+>
+> I got your intention in your v1's reply, but i think that changes the cur=
+rent behaviour,
+> if current->fs is not NULL, then this would only log path, without inode,=
+ whereas current
+> code for example here:
+>
+> case LSM_AUDIT_DATA_PATH: {
+>         struct inode *inode;
+>
+>         audit_log_d_path(ab, " path=3D", &a->u.path);
+>
+>         inode =3D d_backing_inode(a->u.path.dentry);
+>         if (inode) {
+>                 audit_log_format(ab, " dev=3D");
+>                 audit_log_untrustedstring(ab, inode->i_sb->s_id);
+>                 audit_log_format(ab, " ino=3D%llu", inode->i_ino);
+>         }
+>         break;
+> }
+>
+> if path is logged, and most probably also inode, and your suggested chang=
+e only logs one of them,
+> Is that intentional, or am i not getting something right?
 
-Swap the order at err_bh: so that the error code is extracted from bh
-before restoring bh = prev_bh.
+Nope, you got it right, I got it wrong, my apologies for the noise :)
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Elkin Cruz <elkin@google.com>
----
+I just merged your v2 patch into lsm/stable-7.4 and I'll send that up
+to Linus after it has had some time in linux-next.  Thanks!
 
-I am trying out new Clang static analysis checks for kernel bug
-classes, and they flagged this code as possibly buggy. The findings
-were triaged/fixed and commit descriptions were drafted with help of AI,
-then checked against linux-next (not runtime-tested on hardware).
-
-Thanks,
-Elkin
-
- fs/affs/file.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/fs/affs/file.c b/fs/affs/file.c
-index 23e088a7ed4f..22f7ce88bf69 100644
---- a/fs/affs/file.c
-+++ b/fs/affs/file.c
-@@ -831,9 +831,9 @@ static int affs_write_end_ofs(const struct kiocb *iocb,
- 	return written;
- 
- err_bh:
--	bh = prev_bh;
- 	if (!written)
- 		written = PTR_ERR(bh);
-+	bh = prev_bh;
- 	goto done;
- }
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+--=20
+paul-moore.com
