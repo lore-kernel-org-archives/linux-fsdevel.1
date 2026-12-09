@@ -1,112 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849577;
-	b=IVPrbKYNXOSeym1DzMcgv2ph16jwZ8+u9T24a/P3k7hHdpdwroE5V89KJFj4gD6ByIV2
-	 kOpNrl2wQv0wWQwh5nEL7X7ctLf1UHNhMa6GaHDuoSM5kAsQjzHy1WD2o45yQuPBQAHOt
-	 98QMH/fqMYX5OU0N1E5u7ahYRq5cm8jc2KZrHlL23vVmL37NBlPIDuOmcs5TsRqk+JglM
-	 Df6aN9dfw8HVKbxU5hB2WJ4y0TAprtGrAu/L1h55rhzZR2ZHuieSGSxQg4jlAYuwljqvc
-	 0fZ7NYmGLZTVWf5/UypFWnus7B+ElcLlxIs9zvD5vFttbdcbZxXuvQ52fTCIHMr4YJw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849577;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796849814;
+	b=VqLIO19pUGmx+HoK4CnygCUdNAl+3ianHJJh7TfKW1h6UBLFfCLjA/fSHEKLq68X6gxI
+	 RO4zIvEPah/X89vuACGL+cFfSAevI4KfMeV5c0R87Bxu9TrVFsKi9Ld7BYw0JhE0cRrPw
+	 Ov6WDaodbsdJmHbrxNBYEYy7tLcqxRpIDL3VIjWblVq0p6/P7rsDf67bBo9QDlboreE8z
+	 IecbgCmB+9xdNBEGOhSWj1i2PC3DQwcNSUlUp9G64TRIAt1ELwrXmfupJlYu8mhQ4hBbQ
+	 WvjT2R2lOXESC0g1aCbLghHuGRN91Wwadkw9DUlEnNT5gX4/8vOlQ/FI0guflDY1H2g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849814;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=GO44iWqbjXeCx3BskxEARv0DNMUEJQW/EIpoji7BWoY=;
-	b=s7JcsmPQaklJAH0DX974uJL7iPU69tW9szSlA4Syp5fMN1P+D363A2g4MQWJVTbyv8Gc
-	 g6bEUMFg8w6atH31GxLUZdItvkxD0e6PbSxzAPlUe+NxefiV7SBH32EKb8dYxHJiZQGHZ
-	 PU/uTwgUc59gSt7vPaeCuu4pMvRXFmdklLUeYy0FjKd5ASJRPMEO1GOiz58YLnYrspEI0
-	 sRxx85JeUaitLNG8Q0yJUhZNrC7/e7U40QEGDMynNqwjNjw2Igk01tXnJIpanpsclmt6Z
-	 Jmncbruc1c11ZP01+8QQ2EY4rN4bU6BHQeP0joYcy4Sf/yRAr5xY4MJaSUJ5MT/nEzQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ei6VN6te;
-	arc=none smtp.remote-ip=209.85.217.50
-Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com [209.85.217.50])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=DGt/ITQCPdg3d9HSMUxNGQOsgxp6+y3vtVr5OT1I56s=;
+	b=iJS6gsmxpx5qwr6YHGzhv7m0zdv8GMWMIDXnwBHS4LVbdLy+wpRJi+foWcODyi7PB4XL
+	 AUiD/jSkmyhXCxLvr268HZHUjtSlzevn5WoCDhYpA4bOdYTwUw/0dLU0L3zhxQOv0PKoC
+	 4a036AW7fR94nT8F4GKxpxKPIBVTcIbA7lmJxoGGeII/0RQwB5Tosx6OOEDGRIIKbIoyz
+	 aBxi7QeYWdVz1qmo14HNofhapibs5vMfst+3iV4j7qn4iZFqs23i+sOpast3vyH6aK+j3
+	 pptss7/VtMaO5iU6t8u2Pe0JwF33SUlBXxm6kN1BZOKK7b0OORFdJObRkDyhHqPVVow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jHK6K7Wj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E32C4606A688
-	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 20:52:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E32C4606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89FC8606A32A
+	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 20:56:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89FC8606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ei6VN6te
-Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7777fa8f1ccso472534137.3
-        for <linux-fsdevel@vger.kernel.org>; Wed, 09 Dec 2026 12:52:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jHK6K7Wj
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a9be758734so1128010f8f.1
+        for <linux-fsdevel@vger.kernel.org>; Wed, 09 Dec 2026 12:56:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796849813; cv=none;
+        d=google.com; s=arc-20260327;
+        b=N1Av6HMU2U1M1ybscZWwIdN0lf2sOOoQCxufyRv4Ymkm4KROMEc7EI6erzWqF7uxyI
+         obHKji38eXnSZKSSLxrJj8KseWT4zpULlexDRHsI4abAY6EuSf/MWphqkidFqjeb5Wqf
+         ujbvigNbqIJLd0y89Yo/bMNtcD8UyFRFqMbO4Zn1kBP5juWYn0GkLexCQpzTtM531ou9
+         oPyA5nEnxIIuo0efnhf3ViePY4Cwyz7bjAv5+xjGoXcHo3hNcoqdorRqa1mBv5tDnWCk
+         00GnXtxCo32UCIjezPIvwQFKwx17/F3PP09U2J/DIrCvNDgYBH+JGjuV9PqOiV+3hZ55
+         Mo6Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=DGt/ITQCPdg3d9HSMUxNGQOsgxp6+y3vtVr5OT1I56s=;
+        fh=drDwAEZJpF7UYsnE9QrESD6zwHDoc6fYTwHe0degBdU=;
+        b=DWXxzFpcZIzmX+EcA4zE3z/2cTWDz045pu+fBHyYsK+OQ5yBAJfb7pCRKs0mxG9XIL
+         OJKSEB/iLDEVZLkkymgu4MPoGOepnEa0z9g6d4CZQoM3DaiixM0FPs8GHtL56MXtX0Wj
+         yJBmXd1LK9nvZPaeqaz0j8ofrGWBra3G7OT+FcG1ADA71P0lcqfJJLQ0DtuZ9WE0fWJJ
+         wLkUMBhHSAkkB6mQCMuD8mlQySb/cdq75zkhQZ4B22JGysLGfW2eia+24ICzDZe5pDeI
+         QModOe1tk5KboooCrRM9Mghx7BzCbvsda1RK/nVM97u1Phtm/P5yfFMp23ACz6xSr80L
+         9OjQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796849576; x=1797454376; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+        d=google.com; s=20260707; t=1796849813; x=1797454613; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=GO44iWqbjXeCx3BskxEARv0DNMUEJQW/EIpoji7BWoY=;
-        b=ei6VN6teZqQzEGmRL21VlQjZT6EM8MswN1/YwmurYP2U8+xR8qDFKzftrZngAcVvmI
-         3tnvLkCKKdY+aAI0vUg6+ojzdvGpjwROzQDQ4vtPhP2n+Qv5+5a8q+ek/jKragwDvgSj
-         8nOrPVe00+7p9cC9wCI4mRhd1LNrKo377ncVOmEK5i3XoNb59j1svtqzFyAYlydDMoj3
-         smek+KCDGqrUYvPFhrUeqR5BwY6bAqMCMLEB/Xxhskha0OKbVjcUs5biZ6RDUko4PpUR
-         apNnWpRPsubXzXiuZbW1QpN0OgphzevUB3fVLjuvC5bI77qlyB7qoJvlhhHoaYViUPYO
-         Aovw==
+        bh=DGt/ITQCPdg3d9HSMUxNGQOsgxp6+y3vtVr5OT1I56s=;
+        b=jHK6K7WjmKDY7jUX4WSmarFmoJfbZbhWBshNKTX+wTkDfiF5Fc1TPV9OOllRMwNrRL
+         q18BXETi07dgHbWWGaEl7AKMZKxHq9XOeDK2OicyheGxDWi7T3FD7Yzm18QqrMm0H+1f
+         /i19odcr2Kprm9YOc2Pc7yiMZ7cuCw+RZ3BvIHbBCvYE5yE0gx/1/Q3u3jKxNWrcjNoS
+         F9L/TvFW0Q4gDiDOfPEkVo3qXOFr7WuoLPSbxVvfgI3LqCwQ+WDZa4L/tLL+T59i2Lyl
+         GuMm3OzT+WIJQjhrDa+irwaVyxKp47rsAkJbuKWpR5pR0e1FTXmv/Pkz5HKnQOdoOP/Z
+         gcHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849576; x=1797454376;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1796849813; x=1797454613;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GO44iWqbjXeCx3BskxEARv0DNMUEJQW/EIpoji7BWoY=;
-        b=O2zvetcf7lhxoTjaKmVvox4lYts781hcVxEO6LXGF8bvoc+J/tl0Ntb/5bpDXijBv5
-         Gn+Bgr06go3fHJmURMXBBcvOd9ba1kGkaPfqFWvU5NnZIZ3D6HkY/fH0rjAQITryYJpi
-         j7mJh9lmJf/wPEvQOBpBe2LnCfSN8qYNNanzzY4XKQdjjM/9UrbBXxXhUyWJxrnUdpgR
-         fBI/l7duS9EGOMm/lnw8C/oZTTPnyu/MzYUgyRj7rjH6iv0AhMtRKup7+ckj/IpgTfp5
-         +wT9Hspu41AjXWpKTRfLZWITOj/kK3N68STcEiREpqIaBthZzwgR0JqT49sUM6VeCqef
-         ePYw==
-X-Forwarded-Encrypted: i=1; AL+hErEk1Pvxnornn7EtI3GZj0zGpTyfkPEyPxUZ+oHAql/TmZvHKVwaMGAzRKKuqXj3p35k+4kyOpsXVQFwuPo0@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwV+9ba7W0Gsjxdk+bjdgU5d6Ze9NqlPCNoCj5oSN4EGsdab9O
-	yCoRkhWnvk0GEZrQ1nQIC/OV9azfGguHcQFIMqkYPpg/UdYiMF/FA5oq
-X-Gm-Gg: AZFdTZeYZ/eXW4iECelkYydYhytlsO7VHXBfTIbXrK7HvUFCaVXhSX9zZI16E5PECIl
-	empIXSix4qBRzabCG13rKtX1E6hPiTonFg+kcVUH/cQzawRg4NTVPu8iMkbBD4/q+THdHVoOOV6
-	ALUgJGyZqnzGVNhFUSc+5Bom4KhAfCp6mxj9T1c5VxG0qNa3Gc5jxBrYoF5jOxKVOWUZcNe4cNB
-	1TzhgQKFkUe90syLoTPh2EycKbJHqKldZkPl+67TUtOp21Ms0zA6TP0lATCUsBbgKhikSw+n3nZ
-	IxD+5A1rILul43YphbZ3hoWar99tHJKIrMB/sEjle6iSpeZvftI1ygeK39LabFOJFQgkR3bl6oG
-	OXhiOaFUZoPutD1/2HyC7FOt3mvTeC2j0hQLn1WLsbIft95AtMLVQYvTQYNze7m5H2pWpV8mwuB
-	rE8ZhRgNJwv39MZodYaqNgqczSPOiaR7/O3LWtIGnbNqmRAtfwOJLHR2iNLr4YGLI7RXjq/25GN
-	hp72sGm3BzHckaZRSkbYAA5JK7QtzGc5GU1KqWm/Waabg+GNshvEjY7DC+AZcM3LG9MiK2Clcm7
-	oyULdNvkSgB3d/gnXYc2RNVWKEUCfNui5rf6M7oBrTA1Yicftp50gvQuqZYRrBA4OUxLL25Xw56
-	mfjKtzeA336/vcc7qb/jUfW4ln0IQPDWcjQ==
-X-Received: by 2002:a05:6102:390a:b0:7cc:b162:ea33 with SMTP id ada2fe7eead31-7db48f7e0e3mr1788188137.27.1796849575691;
-        Wed, 09 Dec 2026 12:52:55 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db4851d5f6sm1290768137.7.2026.12.09.12.52.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:52:55 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 12:52:52 -0800
-Message-Id: <DNGI0HTHQOYH.126408EK6MJP9@gmail.com>
-Cc: <akpm@linux-foundation.org>, <viro@zeniv.linux.org.uk>, <arnd@arndb.de>,
- <seanjc@google.com>, <pbonzini@redhat.com>, <jmattson@google.com>,
- <axboe@kernel.dk>, <chleroy@kernel.org>, <david.laight.linux@gmail.com>,
- <david@kernel.org>, <chris@zankel.net>, <jcmvbkbc@gmail.com>,
- <dinguyen@kernel.org>, <schuster.simon@siemens-energy.com>,
- <dsterba@suse.com>, <daniel@iogearbox.net>, <andrii@kernel.org>,
- <eddyz87@gmail.com>, <memxor@gmail.com>, <kpsingh@kernel.org>,
- <matt@bobrowski.net>, <peterz@infradead.org>, <mingo@redhat.com>,
- <acme@kernel.org>, <namhyung@kernel.org>, <rostedt@goodmis.org>,
- <mhiramat@kernel.org>, <linux-mm@kvack.org>,
- <linux-fsdevel@vger.kernel.org>, <linux-block@vger.kernel.org>,
- <linux-btrfs@vger.kernel.org>, <bpf@vger.kernel.org>,
- <linux-trace-kernel@vger.kernel.org>, <linux-perf-users@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <kvm@vger.kernel.org>,
- <io-uring@vger.kernel.org>, <stable@vger.kernel.org>,
- <martin.lau@kernel.org>, <yonghong.song@linux.dev>, <mason@kernel.org>,
- <ihor.solodrai@linux.dev>
-Subject: Re: [PATCH v3 3/9] bpf: Fail sleepable user copy helpers when
- current->mm is NULL
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "James Houghton" <jthoughton@google.com>, <bot+bpf-ci@kernel.org>
-In-Reply-To: <CADrL8HXptMk8uP4CBD2fjOuMXxNxQBx0+9vQ_WuUC1X=UkaAuw@mail.gmail.com>
-References: <20261209163830.476066-4-jthoughton@google.com> <bebae30ad1c86873b94ff81f011ae4da1a01773077e26f3f6c1389be73d16dac@mail.kernel.org> <CADrL8HXptMk8uP4CBD2fjOuMXxNxQBx0+9vQ_WuUC1X=UkaAuw@mail.gmail.com>
-Content-Transfer-Encoding: 8bit
+        bh=DGt/ITQCPdg3d9HSMUxNGQOsgxp6+y3vtVr5OT1I56s=;
+        b=ZwWY1Tv1UpCnmghYwnHMhBaYAcAm35fWTyS5Wc0PDMwKDPh7hx0Sb8pYCgxVj9QYxa
+         RuDIovd6iYUY/h4L9cYpV9u8ueEyKUo4vJsClpdfpR1jmOxPQ4nbwbx5O1rbE7szfZVl
+         13vlKcBqEa/OdtNo2cwUinKpdWDc3leGjtvC2AUj/dGgmVcmkuw0FPB9W3lH/BzdRLww
+         f7GwY22SOe/fjYgh4Iv8+qGZi4uhnL7OXSmAZeDcmKHiZ/hBMBU2bOEkxmiVXyaeONAM
+         F2QRe7jPyOwt1z1NzYY9d0vgggJpbcqqdaIe42R4T2scHaqWWD/fHF03r4bZ3fgnZRWU
+         xv0g==
+X-Forwarded-Encrypted: i=1; AL+hErFV78mAlsBLSQ3tca5yJqGHng6xZToUIn/s/ngzZo7uc8Jzl8Ny/SDojttmmj2MSjIiCr0GE4n4FF5yJFhs@vger.kernel.org
+X-Gm-Message-State: AB4q+uHubFU55oL/1VpwEg/rv2HgZhubV9QJD4yNA0OFFjPOtA8XlizC
+	4SpKw3+oofaNtFl7HIhfpTQuZEQh9dBj84Nbt7094Q7Tlcuw2rLzSH+L3ZrWmO3HqPZ2sSSnNkK
+	qs2ikohjNfrIh0HyO0QVxZebzzfSeL/Pr6t2kgRc=
+X-Gm-Gg: AZFdTZezQlb9kxP4qULzWBel6LpVM5TKp1ZsgFDgXuw+MZ9DYF14w0+dmLRH8VwpBpx
+	UMrxkMfj3P5BeyFZZ4g8PEUBxDV++veSWb88Xf0uJMq3gyYqNApKE2vhethpQwWEz+vyqSK30yC
+	rNHrfnXtiJU/Fa/RYMG7n/j9TxfJHHDdNpO3oK7bC3SFl0MQvz/VFEYRd2jZKpT/BtQLYxEeYqz
+	tXlSeLBqcA6NVC0A8geetx/UO3k7H93nj94oRjz9wysrLozXhaf93REDw0D4C5F39zn6tWQlWve
+	ameOfFahCrqsjlngGaRBOVYu86d8TIsZKbFUr6bFs2Tw9KpMYeW1SN9ZoAwj8i2hoEv/sn+AXbS
+	THgDXvZnweF9BBkFJruc8XQLx4+P6FlPIfmIPBnhop4ZkpIKXkbi4upf6acru8Kz3TJ6RqkTQte
+	dagxsBIFuXwGpRV6Q2bIRohpAzVq+0303bRo/A/aD0hmE9r8PxzbNRGqptpZRhg3F4EQYDzHHzD
+	84hX/HYg7ZJEMs9xYtkhrBI7EDcwqK1bkBO3L8MDwnQy+CZbqotg5Ffg3JCnuQjhpFWoo9pjQs=
+X-Received: by 2002:a05:6000:4b06:b0:4b7:75cf:37fc with SMTP id
+ ffacd0b85a97d-4e047fedb77mr7690642f8f.52.1796849812470; Wed, 09 Dec 2026
+ 12:56:52 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -116,11 +106,88 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w> <20261209183228.1312235-1-liam@infradead.org>
+In-Reply-To: <20261209183228.1312235-1-liam@infradead.org>
+From: John Stultz <jstultz@google.com>
+Date: Wed, 9 Dec 2026 12:56:40 -0800
+X-Gm-Features: Aa3M54qQSDL843Tl_WeqcR2vmInQQ3twCF1P94l5iJdM2U9sVP8VZAR3Lkmoxgs
+Message-ID: <CANDhNCqPNt9bYZeOOu5TLQn1Xjxa8TQ08P3_E8jdqt1EGcS9qw@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/5] mm/madvise: add MADV_UNFREE
+To: "Liam R. Howlett (Google)" <liam@infradead.org>
+Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org, david@kernel.org, 
+	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, 
+	kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, 
+	hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, 
+	shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-arch@vger.kernel.org, cgroups@vger.kernel.org, minchan@kernel.org, 
+	raging@google.com, ishitatsuyuki@google.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 11:02 AM James Houghton <jthoughton@google.com> wrote:
-> Thanks, yeah this is a good catch. I'm not sure if changing the return
-> value in this edge case is a genuine problem, but I'll add `size == 0`
-> checks (two of them) in v4 anyway, unless someone tells me not to.
+On Wed, Dec 9, 2026 at 10:32=E2=80=AFAM Liam R. Howlett (Google)
+<liam@infradead.org> wrote:
+>
+> The volatile ranges RFC [1] wants a cache to be able to give buffers up
+> to reclaim and take them back before use.  The replies pointed to
+> MAP_DROPPABLE, userfaultfd and MADV_FREE, but the only way to undo
+> MADV_FREE today is to write to every page.
+>
+> This series adds MADV_UNFREE to keep whatever MADV_FREE has not freed
 
-Pls stop acting over every bot comment :(
--EFAULT is fine.
+Very cool!
+
+> yet.  It marks the folios dirty, which reclaim already checks, so there
+> is no vma flag, no vma split or merge, no TLB flush and no change to
+> reclaim.  Pages that are already gone can be found with userfaultfd
+> missing faults.
+
+So, my involvement with volatile ranges was about a decade ago, and
+the userfaultd work was just landing back then, so forgive some of my
+ignorance!
+
+I suspect it might be worth adding some extra explanation here on
+expected usage with userfaultd, since a source of contention with the
+old volatile range series was around the different semantic modes it
+might provide so that userland could know if it needed to re-generate
+data.
+
+Initially it was just a binary return value when the range was marked
+non-volatile (UNFREE here) if the entirety of the range was in-tact or
+not. So applications knew if they needed to re-fill the buffer before
+they used it - lets call this the "simple" method..
+
+Then folks proposed an optional "lazy" method where you didn't
+necessarily need to mark a volatile marked range as  non-volatile, you
+just used the range and we'd hit the task with SIGBUS if it traversed
+a discarded page. From there in the signal handler the application
+could mark the range non-volatile (which still would return that pages
+were discarded) and re-fill.  This method seemed very useful, but also
+was also pretty complex to explain and seemed to give reviewers the
+most pause.
+
+It looks with this series, working with userfaultd would require the
+common usage be closer to the second lazy method, as (if I'm reading
+it right) the UNFREE doesn't seem to return any detail as if a page in
+the range was discarded.
+
+This may be a little more complex for applications to utilize. As it
+seems to require them to always have an async design around the task
+being stopped on a fault (potentially even after UNFREE was called)
+and having the userfautltd thread to id the buffer and do the re-fill
+(or I guess have SIGBUS handler with UFFD_FEATURE_SIGBUS?).
+
+So I wonder if it might still be useful to have some return value from
+MADV_UNFREE to signal pages had been discarded?
+
+That might widen its use for folks who are more comfortable with the
+"simple" method managing things on a per-buffer basis rather than the
+more complex page granular "lazy" method.
+
+Though, I may be just reading this wrong, so apologies for jumping in
+with a very out-dated and foggy memory!  Either way, I'm excited to
+see efforts on this sort of feature continue and very happy to see
+others make progress where I couldn't.
+
+thanks
+-john
