@@ -1,69 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796785747;
-	b=pAP7sXIPLI0hFzl1RFQCnFloNZvePwSSstKQLs9RT7bbdRkzJpfX/2NiYHI4B5J9Qii4
-	 7FhTenChNHc2ZJKjHyebY1YodGJ0hd3qM2yN8F4PrfSbZsz9S2+0TmTZ9/kh3+elDDsGF
-	 Bmnwk+Pas7KkOa72GAetm5ydeDYRqWJryEXeAkdrwlvnDPIeA5VVGNdWHrScw3+CB6rAL
-	 vS7c3kJj+aumK9OnPcZ9mRKsVZC5fjUX0kmt5MgT3lEHL72p3sDj7KwkIBpGKXs3ksXk3
-	 DhP0s6EfB2N3duqdLHTbgvZCdBCK/eZvCvklsrzQ4FLCTS0E7ecY0BslVtKj2Fd0xQg==
+	t=1796785925;
+	b=d35paFov+8by7h6qFWes1r8hIlilP8QQ1w6QldbC3vZNfGWaEMf+uzjGSo7DOG7rK7Ok
+	 76s4HGEmax+Mpywpp5oMqs+4udn8Wt2kOCpjVaQrzXkcMPF0kCfpZaT3XPIXrt5NRc1DH
+	 tNLvF6STsg31tHpp3Bv4sI+N0jYG+I7JYX1rhKgGar+amD7iRkpXBSnSO18LyLay9g3r1
+	 NE53seOTRLt6ZDu4Ei0dhaoO8Sps3Ta2udKhKOEtHuLrvDk4+2HFddPBbeQ14Sh4cgqe7
+	 uSV+LAqOPzwof6DZ0ootSDuQPto58IGIHYK5R4pagoby1aBdsT102klWpz+CKqUIa8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796785747;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DaVGxmqCBUQp82fembTkxPH/AbpcpjC7BYi4anIck3Q=;
-	b=WOY51dUSn7cF/J6git6siJupXvZtvdQS0qRyelq1DChwMVmj+zmMGoifF7vX0w8iAq0G
-	 43h9mjkM4z8z9Q4eLoSGQQQ7skqYHzrU3drFauIsUEFkU2fxeU8Zto0Za86ZWiM448xWP
-	 vgg5D6NuoNPAdj4CHmkaHrPulisU48XzwjHcRiOgCQgiTGmSjsaszbpz5WurDgFmTcRHn
-	 8ZwWv+0A91g765asGUK4yTkQbbhRmHYqGfdD3yA4a/OVSg2giSNp3XR7TmnMtD24CIpdD
-	 6JtetIj/hXKd1JAs9uidToyMsRzWF5v1V6Md3nB7I6U8NUXyTPs88zpIHCq+qbN5odw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796785925;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ayPmKlkUUmnyCo0t+2PkX2ZUZWOt6CrY9QZB6VFOYAQ=;
+	b=Q+FqzL2UUUjna0mpJPwzKEJBGPEh0O+v4RXoXOBKyUO7rHv/9ucxZCy7WkUmRyqvKJXR
+	 Pi8qq6fumaJMfbG+jHz9/0SoCgHKwCZRyYdrSjXDQNa/SSuX0zc41G+TJHFOXLPLC3jfJ
+	 MZHNQbfxBVCAAM93nmiIT1dOksb/aW2ugZhxvt3LBoZk7MlioMT4ucakby2CQlqXYagwd
+	 3MVPlX8gKrs7drVP0nGmYWd98Cqv3gmYCy97jHgaUJ1QCAt+4kcYR9lyFGRrUZi2ADrSQ
+	 m4riHykeDllGe1AefqwsMlw0qzaGkG/rvwjTLaU1UuzsnbIVAjR7zPtnlGJ+7kg2M1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d06sqYK4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=xM7oQwNz;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DABFF606A31D;
-	Wed,  9 Dec 2026 03:09:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA8DC606A31D
+	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 03:12:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA8DC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d06sqYK4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09EE81F0092B;
-	Wed,  9 Dec 2026 03:09:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796785747;
-	bh=DaVGxmqCBUQp82fembTkxPH/AbpcpjC7BYi4anIck3Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d06sqYK4w/mIDCN8l8fZ+nR5PWbsCYS1VTs+Fl1hdRUC0wFs90ks4JkWlcdPhEFb4
-	 jZfb+8383X4lShfBKB2wnHeH0glwzJMkg/0NoXhn/zZLzh3bu8HhKRDxzkZFG3dsGJ
-	 lMCxn5326HdXQx5YwauOywqWQloCmLHbuYQFIM18/Y+TS8H2r1OJqB7YXlVUDxr3Et
-	 HQAgRE0cWl5JSnHTFjko55v1UmD3THtySVRdlCUdgAe5cZy8TyJIGz9nzuF8EAYwZL
-	 skggm+Ma+uS87NJFUXM0cB1d5RHMWZHrvncSvq558AT03+3OqjT2dk5pRkgyCABvOy
-	 UclyWkMMapAVw==
-Date: Tue, 8 Dec 2026 19:09:04 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
-	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
-	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
-	samitolvanen@google.com, atomlin@atomlin.com,
-	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
-	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
-	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
-	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
-	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
-	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
-	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
-	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
-	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
-	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
-Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
-Message-ID: <20261209030904.GC2380@sol>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=xM7oQwNz
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-385d8a00598so483308eec.1
+        for <linux-fsdevel@vger.kernel.org>; Tue, 08 Dec 2026 19:12:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796785924; x=1797390724; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ayPmKlkUUmnyCo0t+2PkX2ZUZWOt6CrY9QZB6VFOYAQ=;
+        b=xM7oQwNzdpP/qZXSNlm2jB+c4T0sY7/gbQWbOZLQTUBK7kUj5uh0QudiTTXsksiveY
+         9RK8CFnEdOEqQYHz4cToXK8Nf7oxRQFB2rQe6BKUOy3tfLEBTTui90WD1A6jG+nR0kj9
+         NIKbiTlOOnaR9qmDPi7TAdyupCAcj7yHnFHsu5l6HZlQWVb0rXbrFbF5W/bCeKV9rF7k
+         JsMuIBni40PkBvrZSx4Hlg/x2RUTg/Hv7YwaWkyK28h1vN3P++KuZ6LRE9asifR82Tlh
+         sPue53/KizJGCgcDZqUGBORt0FJDbdzzIMtnXPHw7/9ARX7ILZB0GG6JVmyl42BLepa0
+         xrgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796785924; x=1797390724;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ayPmKlkUUmnyCo0t+2PkX2ZUZWOt6CrY9QZB6VFOYAQ=;
+        b=RM/u6AhlvQ97FkhJ96j07IXY0e4siaFOzoiY+97vZANll6FOepovk+Hzq/gwEat76D
+         M+Ueb5AOdRfK2XYX+6GxhV/pFN3OprGzoGNcXVhkm070Fg+p0luCc26Q5/qD6DNs5B/g
+         t9wvD6eo7obsrWumGnAIqNLL20ITIdziKDqm0oSXY6SbsGdzDdG+4aOoPHsjr34Uyzde
+         3C0EBv7NxFChLsz01B/x9+MgZIob2gQ7wBH/WunHAziz10Rln1AwxqPHbO59q6D24Ha4
+         1TDsa8p15lylArorTnLtsv+fbYRqkIh3OshZFCZy6v3HK0727ALUZfg+70W93SYjHNd7
+         sxqQ==
+X-Forwarded-Encrypted: i=1; AL+hErEIz8L1xsT/yFVuo2iqf3OvO6k9Uql2Xwoohe65pvjyEvI84NJDFMETxx4cAAlnGJpfl4n8TaNChf+e7Y61@vger.kernel.org
+X-Gm-Message-State: AB4q+uHghq5WBp5Z9neZpvoheIgtncY1GdrX0qCG6vlCRE9kQtFvWbeR
+	VbE6Ii3Lb4e8yZ+D9T2OiVtR2NGM2CgdKRGWV2Q+xKoHDO4tDo/Fr47o+meNSuYD65QxxfgixCX
+	wLiL2TQU=
+X-Gm-Gg: AZFdTZf/9jDNQ/Bx8B6wQqViUZJ3RcVVXinMFD2jgbZonLzo+qxQQ3hw1lfRlmrwgcX
+	E/KmM2zUFPwQHVLyDeg8F5X8hg63IU9xbFlY+IOgbORV1BASXxktqn6BIAZWiruyTp6mOhIokS8
+	uukT/hCBl3AmQVOFL9uHfgO4NWfkLOOEq1x7Ua4RzxqHjgBNVWz/ogZCU5x8h88+Ym855NGuJrl
+	YUm57YGf7jOGCNkzPOjnsApWBGZa9SHzB7ATp0nEaihPDCgS67HvrAKEnwEIsGy5h/PA8J4PJgb
+	S3XuUOsEzDbjjHUNqjeYucRTMaiiUB8svUNmt7IfKkAFxUrFIuMM2YaXrAWu4pYkT89D7r/efLY
+	1z477bnhL2B0Z9qLpGGB3NaSK2WHB/kWx0wsi3yoFXHeZ1QAaDjre4mqc3849CbkrrV6HDt10bj
+	zzohHpSKVydK1OUt6uOjLmMKVRlSmXArKEIIFZWUca6xlwnjcsLeR39BUF0MHUxtbvryD+RXSbg
+	rWtUIolwdz+JYDjFnux5iVOM6Ut7p4Bi6UFHF6KyvjrrrS5wugTTAi80FAK4g9huMvJJwPaCWrK
+	3qy6vk0rkMZv1z2iaaJ9D1ntWQlWQtIGBDK+Z+bYCiReDf75JHKcwPjXv06ufgr+jSZUAVqa/MH
+	D+eYtz9VPewjAHkCBiqGZoWtFMwyBiJFFEvc7+MSfyWDjjWk=
+X-Received: by 2002:a05:7301:5091:b0:386:a93c:a637 with SMTP id 5a478bee46e88-389bc39d46amr1398833eec.34.1796785923925;
+        Tue, 08 Dec 2026 19:12:03 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6bacesm2793342eec.13.2026.12.08.19.12.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 19:12:03 -0800 (PST)
+Message-ID: <ebb10665-59e8-42bb-9ba2-7a9eba14b385@kernel.dk>
+Date: Tue, 8 Dec 2026 20:12:02 -0700
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -73,29 +94,76 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2] io_uring: add support for copy_file_range
+To: Henrik Johansson <dahankzter@gmail.com>
+Cc: io-uring@vger.kernel.org, Christian Brauner <brauner@kernel.org>,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261207-cfr-rfc-v2-0-03a205e9c34e@gmail.com>
+ <20261207-cfr-rfc-v2-1-03a205e9c34e@gmail.com>
+ <b15a186d-93fc-4eb5-81a0-63b6ad3b35ad@kernel.dk>
+ <CAKOF694nj6Gi4kkpQC4oj4c9nJVyaSX7N-g9L7ORwvuR4Xr9cQ@mail.gmail.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <CAKOF694nj6Gi4kkpQC4oj4c9nJVyaSX7N-g9L7ORwvuR4Xr9cQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 03:45:40PM +0100, Roberto Sassu wrote:
-> Digest lists are retrieved from the default path, a file or a
-> directory set at build time and changeable at run time through sysfs.
+On 12/8/26 12:07 AM, Henrik Johansson wrote:
+> On Mon, Dec 7, 2026 at 10:09?PM Jens Axboe <axboe@kernel.dk> wrote:
+>>
+>> On 12/7/26 1:56 PM, Henrik Ma Johansson via B4 Relay wrote:
+>>> +int io_copy_file_range(struct io_kiocb *req, unsigned int issue_flags)
+>>> +{
+>>> +     struct io_splice *sp = io_kiocb_to_cmd(req, struct io_splice);
+>>> +     struct file *out = sp->file_out;
+>>> +     loff_t pos_in, pos_out;
+>>> +     struct file *in;
+>>> +     ssize_t ret;
+>>> +
+>>> +     WARN_ON_ONCE(issue_flags & IO_URING_F_NONBLOCK);
+>>> +
+>>> +     in = io_splice_get_file(req, issue_flags);
+>>> +     if (!in) {
+>>> +             ret = -EBADF;
+>>> +             goto done;
+>>> +     }
+>>> +
+>>> +     pos_in = (sp->off_in == -1) ? in->f_pos : sp->off_in;
+>>> +     pos_out = (sp->off_out == -1) ? out->f_pos : sp->off_out;
+>>> +
+>>> +     ret = vfs_copy_file_range(in, pos_in, out, pos_out, sp->len, 0);
+>>> +
+>>> +     if (ret > 0) {
+>>> +             if (sp->off_in == -1)
+>>> +                     in->f_pos = pos_in + ret;
+>>> +             if (sp->off_out == -1)
+>>> +                     out->f_pos = pos_out + ret;
+>>> +     }
+>>
+>> Let's please _not_ touch f_pos at all, it doesn't make any sense for an
+>> async API. Both conceptually, but also because it can race with other
+>> users/writers of it.
+>>
+>> And then the usual complaint on requiring io-wq to perform this, but
+>> probably not a huge issue for something like this where you'd presumably
+>> do larger copies.
+>>
+>> --
+>> Jens Axboe
+> Makes sense, I'll drop the f_pos handling completely and reject negative
+> offsets with -EINVAL in prep.
+> 
+> Before I send a v3 (dropping RFC?), I wanted to ask you about the two
+> small questions from the cover letter:
+>     - failing IOSQE_IO_LINK on short copies (like splice/rw) vs errors only
 
-From what I understand from looking at the actual users of this API in
-your git repo (which were not sent out for some reason), this feature
-opens the file /etc/digest_lists at runtime through LSM hooks for file
-operations (e.g., bprm_check, file_mmap).
+Yes, there's HARDLINK to not do that, and links need to rely on full
+completion to not break the chain.
 
-This seems like a very bad design choice that will cause a huge number
-of problems.
+>     - keeping audit_skip = 1
 
-If this feature is really needed it should work via a "push" model
-instead, where userspace explicitly loads this data ahead of time via a
-UAPI for that purpose.  That's how everything else works.
+Looks correct, don't see other calls doing the audit call.
 
-The concept of dynamically loading "parsers" via a custom in-kernel
-re-implementation of modprobe also seems broken.  If they are so
-critical that they are needed for the real modprobe to work, then they
-should just be built into the kernel.
-
-- Eric
+-- 
+Jens Axboe
