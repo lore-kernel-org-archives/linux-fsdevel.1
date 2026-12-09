@@ -1,65 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796777405;
-	b=Jhxvx0W1AyIHKF3U+wS1HLUfzqPUaAeCdCgYd5D9KrAGbK3IIoFGGHJfTNoxkeCylrjl
-	 mw3/79TG9hSSbtmD+BXvSSIf12nf84aXvg7VN98+RsGHqpsEjrK4bZlP6DokJXh50DCQw
-	 RtCfVXT6CFmZO7v9CY8esr938ly5DwRzGWz/tOnOJm+te9Jx3m4bG9I8ZBnaUup1uEgAZ
-	 Qz6GcKLX1IsB4/nIit/WFv30n65yAZbHz4Y/d88tw+ZLgptycOJsMIcUqZqRDvwCPqZaz
-	 N/YAT/xYCT3ILBI1cirVjhiNR2mImUvDA31s81zmxtRakUESzVrQxnqDdPxis4M0o5g==
+	t=1796778668;
+	b=HzbuaajzkQcEi+Z5wbOG591ygb2Vzze0CoUpRupKbyb9Aq/o+0uxgZV32Xu39Aq52/eC
+	 j/pARBs2gHVnzUqYXQvafM8j2uNQLVE88eA2ClUpD24y68x5Uj3uNXf4m7+wAYoMkWK6M
+	 yTfxasfL3QIOwX7nQrgPj+U29fNaZxzA48UX9u972Lsr8dawKBPN8WaVkPWEj0gbXMfln
+	 fMJiAHTSRtANuxTo/YpW0NnhAPIEArjUkilHRySvlZz7+nFbiIirQPm/2nunQcNhX7VaQ
+	 +VAy0nD6XRbtaQK/nvCWZ6YJ2wTaR7+XA9O2rkt9ONY525cTrN85zZ6eo7qDwdoJbqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796777405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778668;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=2R5r7Qx70Q6zSQ55a+kJP0cf+mQe01UH0h/hfNXwOMQ=;
-	b=shsaZeUlMO2HybLtGOG9CmNC5sOgQ5edp21edUdCQ4ojDjI2RfBZ4LaU9f9rhXs0whXi
-	 ZKtQ9Vm0Hkx3/HMK2i9W4w5ohulsGCthWO3G7maPd3Ko8J/FPSxzahbxqbKiUfFLWlaVF
-	 6bpRVAepvTcT6A62X3CCnFCuFneGlR3QBrb/Pw2EYJsl4bqtmoJeJCMsnQIOQQYoC8nSD
-	 cSpYHZs55OqysfQxCr52tHxQkcWgzrztudAkojtD01hojvEPhyP5OM6GPe64zHsdzlrdt
-	 AAH0YL2UEnpxmLpEA5e4JMZToHl+nmSVJEXg0bUbVCy3qVr1m33wru6rZu+dXnn7q9Q==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KtXsILS36vxtTqaMEAJh6WOUpOEvvAfFsOSuKXZgCDI=;
+	b=Bc0p5pM8sek7j+t+f0WSixbmTGpZy+QJ4cvGVRAZBSX9OELiHgvKvxnb2xQjVVH/CdoM
+	 l6Goxnek4cGSzHzD5RTbCfc0+nuPBKQOa6Ds5tvWMWHhZXaWFkG2DGiRFaIDoglsW+Yo1
+	 g8CRDVah743Hy06Aq2OCKDj9zKAOdGRSBDLxVxI0SmPiNOVOLgY0fK7D9uCqYy19yQy4E
+	 YKlmGm4IRwg4uZjB1M7II29uJOju1cT0MNyReJcnBUcIcTaabS8O4tmi5llPr7OrCIz8M
+	 IR/6uCKCPCSB3gucGBpbfwBFYE4HkIZlSs7u3Ol+UIZpcaBZ2um7ZSaXH0U6UV1HZsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m7VtQWJH;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="lVr/aReo";
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 222DA606A31D;
-	Wed,  9 Dec 2026 00:50:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 222DA606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 368CC606A320;
+	Wed,  9 Dec 2026 01:11:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 368CC606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m7VtQWJH
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lVr/aReo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
-	Content-ID:Content-Description:In-Reply-To:References;
-	bh=2R5r7Qx70Q6zSQ55a+kJP0cf+mQe01UH0h/hfNXwOMQ=; b=m7VtQWJHNA0fBLc0WYCZDLOcjj
-	IvhPy36zRhSTXLy514MD3/Ygr0YudQ88KKagLHrLR/S4xh8XgUTQxjLo3CwpztZKgKCH1dkA92nW4
-	7i8MyytDw2/CDRtaZ1qXWux8EuBaQ+YQVqZFTo0Mt+uKhpHrOAO1zSGPULrnNF/fBdxu3T86Nrz9u
-	f2Rma4c8NSGDzY2DO6OqyNc75cj9+CxtmRjAEFDftgmuE4sc5PLBggykMMPgw07CMLwOaLvFcOo3J
-	wY1sXpkQnTKUhW3RpxWn5yhW+EG3ifD6IvoN4jVKvPqFdCnDuRy39tT68kRTnMR+8pVp+yvnm1S0/
-	4kH6cZ2w==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-Type:Content-ID:Content-Description;
+	bh=KtXsILS36vxtTqaMEAJh6WOUpOEvvAfFsOSuKXZgCDI=; b=lVr/aReoiOdAAyteeXlUeqyTNd
+	WxA8Hxfp/pjR72T3evW93PoOipTzVg0CNFooPB9PgshTWON2YOesp/cAT3PeTTf9bLQQ1C8tYxGun
+	n/kPxB5jMUQAZNHhZyozlrSgJNKhIEu2yCR4KgaD3KbPY3dXVY9rk5/3HwzInHsKM0snfQv0emcL0
+	gYvsOk/C93YQ0onKvkCLGKOMgB4xMUVLhHeTYDS9KeVjGNG7hm/lgiFiCcRkhJoc9FnqX4km3Kv93
+	12E+BtH8M7qiPhdkUuxqc4VtZ6O2W7nh2YQAAMM8NYW5/I1w+FrHtanUjnJW2bKrTiG0vVqK6LeXL
+	xm1XX6SQ==;
 Received: from [50.53.43.113] (helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb5sh-0000000Adze-1shf;
-	Wed, 09 Dec 2026 00:50:03 +0000
+	id 1xb6D5-0000000Af0f-1mnD;
+	Wed, 09 Dec 2026 01:11:07 +0000
 From: Randy Dunlap <rdunlap@infradead.org>
-To: linux-doc@vger.kernel.org
-Cc: patches@lists.linux.dev,
-	Randy Dunlap <rdunlap@infradead.org>,
+To: linux-kernel@vger.kernel.org
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	linux-block@vger.kernel.org,
+	Doug Gilbert <dgilbert@interlog.com>,
+	linux-scsi@vger.kernel.org,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
 	Alexander Viro <viro@zeniv.linux.org.uk>,
 	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: [PATCH] docs: filesystems: api-summary: add more source files & reorganize
-Date: Tue,  8 Dec 2026 16:50:02 -0800
-Message-ID: <20261209005002.2819969-1-rdunlap@infradead.org>
+	Jan Kara <jack@suse.cz>
+Subject: [PATCH 3/4] scsi: sg: add blkpg.h header
+Date: Tue,  8 Dec 2026 17:11:03 -0800
+Message-ID: <20261209011104.2861034-4-rdunlap@infradead.org>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209011104.2861034-1-rdunlap@infradead.org>
+References: <20261209011104.2861034-1-rdunlap@infradead.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -71,109 +82,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Pull in kernel-doc from more source files and reorganize the sections.
+In preparation for moving block IO controls from fs.h to blkpg.h,
+add the blkpg.h header file to prevent build errors.
 
 Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
 ---
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>
-Cc: linux-fsdevel@vger.kernel.org
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org
+Cc: Doug Gilbert <dgilbert@interlog.com>
+Cc: linux-scsi@vger.kernel.org
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>
+Cc: "Martin K. Petersen" <mkp@kernel.org>
 
- Documentation/filesystems/api-summary.rst |   44 ++++++++++++++------
- 1 file changed, 31 insertions(+), 13 deletions(-)
+ drivers/scsi/sg.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- linux-next-20261207.orig/Documentation/filesystems/api-summary.rst
-+++ linux-next-20261207/Documentation/filesystems/api-summary.rst
-@@ -32,6 +32,9 @@ Inode Handling
- .. kernel-doc:: fs/bad_inode.c
-    :export:
- 
-+.. kernel-doc:: fs/anon_inodes.c
-+   :export:
-+
- Registration and Superblocks
- ----------------------------
- 
-@@ -47,9 +50,30 @@ File Locks
- .. kernel-doc:: fs/locks.c
-    :internal:
- 
-+File Attribute & ACL Functions
-+------------------------------
-+
-+.. kernel-doc:: fs/file_attr.c
-+   :export:
-+
-+.. kernel-doc:: fs/attr.c
-+   :export:
-+
-+.. kernel-doc:: fs/xattr.c
-+   :export:
-+
-+.. kernel-doc:: fs/posix_acl.c
-+   :export:
-+
-+.. kernel-doc:: fs/stat.c
-+   :export:
-+
- Other Functions
- ---------------
- 
-+.. kernel-doc:: fs/ioctl.c
-+   :export:
-+
- .. kernel-doc:: fs/mpage.c
-    :export:
- 
-@@ -59,6 +83,9 @@ Other Functions
- .. kernel-doc:: fs/open.c
-    :export:
- 
-+.. kernel-doc:: fs/fs_dirent.c
-+   :export:
-+
- .. kernel-doc:: block/bio.c
-    :export:
- 
-@@ -71,12 +98,6 @@ Other Functions
- .. kernel-doc:: fs/fs-writeback.c
-    :export:
- 
--.. kernel-doc:: fs/anon_inodes.c
--   :export:
--
--.. kernel-doc:: fs/attr.c
--   :export:
--
- .. kernel-doc:: fs/d_path.c
-    :export:
- 
-@@ -86,21 +107,18 @@ Other Functions
- .. kernel-doc:: fs/libfs.c
-    :export:
- 
--.. kernel-doc:: fs/posix_acl.c
--   :export:
--
--.. kernel-doc:: fs/stat.c
--   :export:
--
- .. kernel-doc:: fs/sync.c
-    :export:
- 
--.. kernel-doc:: fs/xattr.c
-+.. kernel-doc:: fs/mnt_idmapping.c
-    :export:
- 
- .. kernel-doc:: fs/namespace.c
-    :export:
- 
-+.. kernel-doc:: fs/fs_parser.c
-+   :export:
-+
- The proc filesystem
- ===================
- 
+--- linux-next-20261207.orig/drivers/scsi/sg.c
++++ linux-next-20261207/drivers/scsi/sg.c
+@@ -41,6 +41,7 @@ static int sg_version_num = 30536;	/* 2
+ #include <linux/idr.h>
+ #include <linux/seq_file.h>
+ #include <linux/blkdev.h>
++#include <linux/blkpg.h>
+ #include <linux/delay.h>
+ #include <linux/blktrace_api.h>
+ #include <linux/mutex.h>
