@@ -1,103 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828001;
-	b=1aikxRwn11ezxY6UY7blVahUfXWZGLEshYAfUHJ9IwBHS+wtv0XSicRv49aymKDctkt7
-	 kDWW+W/pYW5/zUWkNAdklV5umYNvoe7pvvkXaNHunLBAmH8CXCT+3qdGyjQLzJq5/cZdh
-	 rzAWIxoTqqUpX5NaX5Ks53veBehBll3H3l2SqsWvgXC5pDT4ODGr61O/NhzTlh1WOnw+b
-	 cap6BzNfqRwELxPD1qynNOaqKq3vBN+1W34rJVCZc2nfzYmQYtNmYTYpC59WjxaQwlsMh
-	 PYYfMzY3uAne0dj5PNdYQYrV76qeqPeSm68Y0B59fzkz0WORZEhVrFmu6O+AWzADK1g==
+	t=1796827998;
+	b=5bNVfUGoReHouZNs+BoE10Io0Vz4VfgpOz7g1ihyQKqUUA2Fh8Lw4qDi9qEcAUaM93VR
+	 SDmdNJEIkdbF/j6HjW6ahe59sG3l5PpXsVhqhX2gUw616PdzfQs8ot3UqReaTWEnDo5BP
+	 LrielJokR4Qhla0Qd4jOMzpMjc5bL5R2PqXC382yfIT5yvYbdMlyS3MPCMhLHvfL+PdkP
+	 csJWAXaApQguAoQr6/JuJQiet3KJqpbYTCY4qx6g9lB98mFuFYa5Zlm2Wa3wwTWbAqYHk
+	 vTTrV18bw8pSxjXcCkARA1dLgIbCUmqaLbrwm/qKH1RBXhv4bPTKkM6QlHtaSSzQlEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828001;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PkykBZSXXKnA9cvCw2WrCpTCRO0HX6rDFuPkc6J9a3c=;
-	b=i59jqRdprijaEn3fAg0BLyOzzLmy3TQ6qkSE0lFphwSapgZCXP/mFS0Z+Ay9odYSiw7s
-	 Cwx+8hNDWHs3eLku7gqBys4wkDfZmqPf236Ml+JRpPAPzF7gH8smoiWQVIUA5ctZN1fxT
-	 SXMV3ndbmNtCF6fdw+C3g9cHKD5TGIw6XEHI+Gb2VGwgewMpj1MJwHXLgSU5tdu8aJpWM
-	 CAUhhbBJI59Vx8/P424RTT+kZj2lomMIieXpnNiuAKLbvH+x7AUFhIN3cCePSUgeUiwg9
-	 LqiOzalQZPfpBzSKp5dLGPrbmTLLZ2nRUApReA59QNFhGKKQPkLtuQJz3PDC/OYKerA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827998;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=DMm8TAfXhgn+li/L8rikTWiI0lZOOOggXlEgb0n24T0=;
+	b=rLHQFY7GMLmFaW8OXyUrTjbfChhE9y3DTEld864lfZ0qktL6Y8bYtb2+CrGTbcguaKyN
+	 wIwXZAGV0FoIjIxAslzlZw04RwEQR/xSlkFoR+gq6x2mWpqXZGtncE7YsaUsL7wX7nsQ6
+	 FAAnSHsTMfB02Rs9/TWbDMOnIziAWo6nq0ITIt7U7E5TiEi6aiWR9HGP2VOr7MK4qnAAu
+	 5hHJvh+J6qErBRSrvVn0zwFOuFsnd4tJS/y0m9RHfe4Ic6eSWgsK3jWViS7buqw6tSBSX
+	 oyQ374dezssLrrl9pZlU5bJOX44/2gUQr/8yAx8gw20p09bUqss1Kb21FEiXxggNX1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="c/VzUgUj";
-	arc=none smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khLSquFJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49E2C60A2621
-	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 14:53:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49E2C60A2621
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A75AE606A33B;
+	Wed,  9 Dec 2026 14:53:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=c/VzUgUj
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so1243703a12.2
-        for <linux-fsdevel@vger.kernel.org>; Wed, 09 Dec 2026 06:53:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796828000; x=1797432800; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PkykBZSXXKnA9cvCw2WrCpTCRO0HX6rDFuPkc6J9a3c=;
-        b=c/VzUgUjo+N+fzaT34EdnMv9xLj+mAn92Gt7bKNgug8YlawypnnzgdhJfhIAfdY05A
-         eDhMYrC6mKXtMUslft8SOp8xNPkRmIFASCYFmPcupPf1Dp3/yD7LEuWJkE00uNblskBI
-         9PwM+zB2L5unn0TG8YZG6E9e9pPaGw5MJPj81tdamkmz5QD3Umfrq9XGLBJKjaPaPG/Y
-         dgMNeY0hIxDzzKxIs0oF7QwEHbWxaxLzSIKwk2sJF66Rsfp+IMzznLbs/5VDHTp+7o63
-         Ihu1Wm5Eznldb/7Sq1bE/fixT+gbtRGSDltVCGONTjO6PdgN1OHTGVTgfm7Pf2eX0C4j
-         vaww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796828000; x=1797432800;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PkykBZSXXKnA9cvCw2WrCpTCRO0HX6rDFuPkc6J9a3c=;
-        b=Mfh5d1T09fmSc6pepdQxodeUWfg4WfXabKsRhPKCFDP1OXcPk1itvI+NBF7V+VQPUu
-         xQsGlZKsnjwsbgt5fKLAV8wXqdPVzoniNneRvdB+sYEU0ApA2S4oaC+AFLL/yB3E5Vhh
-         bVSsNtJu2AuA0DHnOdRnqM+pATnOsgBs6+DGuTmUjCWeL8LdYpRH9ic3WFcpR6T3oS71
-         s9e9U6o0Z08yifA+p4/RDQMs/EnZ1JzCgfjRzikqh5V42mxSVXBvlQ0lJLEZ4gY1KFMw
-         wZ6eE1hzIrhPutVvuIf3dbHJoHYvvd3ejYY3gBroUoE7LiSvybQ3DMZ4wavF2twBRvXb
-         6ZAQ==
-X-Forwarded-Encrypted: i=1; AL+hErF0EEIzErBGYJtdnZnsNx/xq4T9IxJFwzSb/f+TKvki31kWp54mS/+uY3RpPDV5Bdt3zFm4texFurcW4a7F@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjoqYMcWv7l3qAcEY99KZaReyOWL+2Ishz+daWCnl7ka9x7edu
-	9ycWK8VqS4QqykSlno1RQ0pe917lqO7FAmCZw4M5XcyfpWBPhmNTp+cTThJ+lKMTqcRw
-X-Gm-Gg: AZFdTZcGom8rP+wEkcTrvttzBotMNzvAl3+d5r4J2uKHDbrv7xqetQGQ1EBXC5w36R2
-	LFE4kM2s+ixOOkXS6LOrw1NJG86SXvFciZ6sK9wMiaf0xFVTaXfM8FJSr2Rab19hP373O3hXgko
-	eP+6CGawrbDPbx1bD2NccnCNBf/QlK5jcbaz253TaHCCxRUvTau4Pt9lmcZkRH2ZK/HFcJETwvQ
-	FyTVxEHnFHjnZbJ7uj6iBjjiGDtBVj9XdKEKZR5BvHY2OLxNRNcfs+lVVLImzNssVvQhGcGf07Z
-	8+OA0jB/l26baMken5sEy0gVbbyAojgRc5cjPa0tBiD+O5223qUlacCc8Bzg4Y/PzkXTe0CgVzP
-	BIGsc/Tpsz/OEV0tkd9wyXnQD94uafkeO7ZVakyK5k9YO+rwWwC5tn4+Li+dfadxNJK21quzqzB
-	3c4wq8/wq7stzgDS7CQln06bQZAsd1n7L9hCiupSpNMgUUxgQ0vcRFf0bvmRyIKMPZOkoPLGyfK
-	D3dFvJiDlseb/TQTaRl2xv1t3WeTfii0rhlzWkOI2d1Mrf5MFckw4+I7RRhgh5Ms9f2MUeeLyje
-	Ek6TC9HlN1zYRHPuJAzyre70eYeN81Rx8V6MzVCXk9hbY2Nyqb5FCvPXPhXlGu0/ZpfAlC0UTY0
-	YD+4=
-X-Received: by 2002:a05:6402:234c:b0:6b7:182c:5d4e with SMTP id 4fb4d7f45d1cf-6be5d678f62mr1841086a12.5.1796827999622;
-        Wed, 09 Dec 2026 06:53:19 -0800 (PST)
-Received: from alex-t14g7.localdomain (tmo-084-240.customers.d1-online.com. [80.187.84.240])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be65e25416sm780299a12.1.2026.12.09.06.53.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:53:18 -0800 (PST)
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: brauner@kernel.org
-Cc: josef@toxicpanda.com,
-	stgraber@stgraber.org,
-	linux-fsdevel@vger.kernel.org,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Seth Forshee <sforshee@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Shuah Khan <shuah@kernel.org>,
-	"Eric W. Biederman" <ebiederm@xmission.com>,
-	Serge Hallyn <serge@hallyn.com>,
-	Natasha Klaus <natalie.klaus@runtimeverification.com>,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH 0/3] A few user namespace/idmapping fixes
-Date: Wed,  9 Dec 2026 15:52:00 +0100
-Message-ID: <20261209145227.114323-1-alex@amutable.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khLSquFJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CB311F00A07;
+	Wed,  9 Dec 2026 14:53:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796827998;
+	bh=DMm8TAfXhgn+li/L8rikTWiI0lZOOOggXlEgb0n24T0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=khLSquFJiVWr3w5jW9wEGJCg4zm3NPk2GrChI4vC9+PIwEXhgaJu/ukhPpSZrBXMt
+	 CR6/wJi9qscb6TrorGunnuOmlReW3GiWUU6lHcCNJlHVpdw25xqsS6Pgd2HEeY6apR
+	 B4t4rdx92FUaTbpZC1MJAru/9FWL1tLHWZ9bpFe1iQ085rI6nj/70EkuXgrXVFqdjL
+	 5eU1WytJGZDL26DO2iBd+o+c8NXxGQDoKqxebPJoaXQbWqbALR99VC2T3JypQpYG6d
+	 /iaeF0KhOy0riOluKvE7rjUwlgkBm+0+407rdpn5YaIlWKpvv49Dt8y138lWm7e03g
+	 eTlhWLAVwNb4g==
+From: Christian Brauner <brauner@kernel.org>
+Date: Wed, 09 Dec 2026 15:51:50 +0100
+Subject: [PATCH RFC v3 07/26] exec: move unshare_sighand() before
+ exec_mmap()
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -107,42 +53,100 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-work-exec-update_lock-v3-7-c581732d7247@kernel.org>
+References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
+In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: Jann Horn <jannh@google.com>, 
+ Linus Torvalds <torvalds@linux-foundation.org>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
+ selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
+ linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
+ David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2204; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=pWVPxAwAMw0YvkeIRqynkrF5yt3eHd+5CejAQJ+duu8=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWseajr/ypMmUTFfubYuIrngKkdgQ9VxXk8ll
+ naP5mWB+5qJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrHgAKCRCOsFbVPuyx
+ LSaiEACTxZQdJ5u6TyK0l+efIVTeOZUQYxA7VvU6ukXodMzwJb/qXMul37XGaSmgWOJgKNX2Kwn
+ 7HEFuA6/GgZS/qWf1WKypR/I7E2rzY7g3z7LUR+ynMIeEmM5fKEy1ZWba9LpDA8B28dTipxN4ga
+ r/5S9UCe5R4hryzpetY1Fzkn1bIYg14Zr1BQGeUMexQRXyxA3nNFsKcYMhHhfA0HBsvn2WOJ7yV
+ hk04MzX4Fdrq6lOFvrXCyubOyWaSB3DFD6Itb4CmNessChbtyGF6uv8BulEb0tH3M0WhimkF6yM
+ g8xyaZbIWHCb/RzsriF8EUKmKaAw7Co6MDxbH4V6vH3H+Q+Ml9XBBJuFtWjJptU8lTO3dzZqTZR
+ 1rW8OmY0mtT5PZ9DDoaXfPlZs7CpScCaQTSAtLkGTU8xdg/FJXNo9ehXV0UN/+M3NKb3SCLgUR8
+ XV2epRoghBiAZbmaSrTdOfJty2niw+CiDmOb43PSjM3D1qsSvAVYL0Jp5IrbjvcGWzYiujYK0EF
+ IcQ6uXuPtHF9SzVuY+pYzSDI2MtJoEsuRlVwIUbb8vyPUK4wuMwiWaTaGJkl4NJzuAKEtVXvP7o
+ YpsCgQZgICP7sMStKEAtITKJFIxhlRzUM3sgFkGF2OncuX3D67f50GzKU7LapMIYkxqCgB7YB02
+ Wc/fDD2VqB75wxg==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Dear friends,
+A task that called vfork() sleeps until the child has released the mm.
+During exec that happens in exec_mmap(). A child that was created with
+CLONE_SIGHAND shares its signal table with the parent and
+unshare_sighand() only gives it a private one after exec_mmap(). So the
+parent runs again while the child is still on the table they share. If
+the parent ignores a signal right after vfork() returned the new image
+can end up ignoring it as well.
 
-In this small patchset I suggest 2 sanity fixes to make sure that we
-prevent objects belonging to the user namespace from being owned by
-foreign IDs (i.e UID/GID which are not mapped to the user namespace).
+It used to be the other way around. Commit ccf0fa6be026 ("exec: Move
+exec_mmap right after de_thread in flush_old_exec") moved exec_mmap() in
+front of it for two reasons. bprm->mm was to tell whether exec is past
+the point of no return and everything that can wait for userspace
+indefinitely was to sit in front of the lock that became
+exec_update_lock.
 
-Examples of this principle include:
-- user namespaces themselves (when user namespace is created we do
-                              k{u,g}id_has_mapping() against ns->parent),
-- all filesystems (in generic VFS code we have sanity checks failing
-		   with EOVERFLOW if uid/gid is not representable in
-		   sb->s_user_ns).
+Move it back to where it used to be, right after de_thread() and the
+posix timer cleanup. Nothing in between relies on the signal table still
+being shared. With that the table is private before the parent is woken
+up. And the new table isn't allocated with exec_update_lock held
+anymore.
 
-Kind regards,
-Alex
+Fixes: ccf0fa6be026 ("exec: Move exec_mmap right after de_thread in flush_old_exec")
+Cc: stable@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/exec.c | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-Alexander Mikhalitsyn (3):
-  ipc: refuse ids unmapped in the IPC namespace's user namespace
-  fs: refuse IDs unmapped in the filesystem's user namespace on setattr
-  selftests/namespaces: add tests for IDs unmapped in the owning user
-    namespace
-
- include/linux/mnt_idmapping.h                 |  16 +-
- ipc/msg.c                                     |   2 +-
- ipc/sem.c                                     |   2 +-
- ipc/shm.c                                     |   2 +-
- ipc/util.c                                    |  35 +-
- ipc/util.h                                    |   3 +-
- tools/testing/selftests/namespaces/.gitignore |   1 +
- tools/testing/selftests/namespaces/Makefile   |   3 +-
- .../selftests/namespaces/unmapped_ids_test.c  | 332 ++++++++++++++++++
- 9 files changed, 382 insertions(+), 14 deletions(-)
- create mode 100644 tools/testing/selftests/namespaces/unmapped_ids_test.c
+diff --git a/fs/exec.c b/fs/exec.c
+index 8d2b14e1d455..87b78fce609d 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -1171,6 +1171,14 @@ int begin_new_exec(struct linux_binprm * bprm)
+ 	 */
+ 	posixtimer_exec();
+ 
++	/*
++	 * Make the signal table private before a vfork() parent that shares
++	 * it is woken up.
++	 */
++	retval = unshare_sighand(me);
++	if (retval)
++		goto out;
++
+ 	/* see the comment in check_unsafe_exec() */
+ 	current->fs->in_exec = 0;
+ 
+@@ -1223,13 +1231,6 @@ int begin_new_exec(struct linux_binprm * bprm)
+ 	if (retval)
+ 		goto out_unlock;
+ 
+-	/*
+-	 * Make the signal table private.
+-	 */
+-	retval = unshare_sighand(me);
+-	if (retval)
+-		goto out_unlock;
+-
+ 	me->flags &= ~(PF_RANDOMIZE | PF_FORKNOEXEC |
+ 					PF_NOFREEZE | PF_NO_SETAFFINITY);
+ 	flush_thread();
 
 -- 
-2.47.3
+2.53.0
 
