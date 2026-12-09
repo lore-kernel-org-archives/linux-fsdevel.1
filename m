@@ -1,95 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796856370;
-	b=SGj0SgJjtgSgajn4TRMo+X+CRDtBkcDJDyij4FYZsDtOdguWw9zvO9x23j+uoTql8052
-	 J2zLLIZaEvg9nhkTx+VzJqd1+3sbwauQifyQGb0dJVQBHfC3WPhKeE6ABS9LKdgwAXz+Q
-	 YKaJwESgC4h3hPmjU8RS9+ZNJqiZZKQNY1sjeIfzSSmkxxbYplzfivJXjZPeSdYLOBg6X
-	 oww0WmeNbcYeQ+NA7w4CEjXWL+cBfxeKvO+oqS+3VktMRK/lAiBvXYzCyVfU+w1UnLUaV
-	 ZbnE6pa4OTWiRWKjtX7bv5uQN7np0CKIBzbLBTwEuKV3YNHtSJf8Bk2fZwTfzwL4Hlg==
+	t=1796856476;
+	b=mkrZk+WjEQKp0XhyU6lkkMS1B/jlzAqW2MwGCYgnPW03Qf/sHZdRyyRxGWvbzVO00vlF
+	 46KNLbIXxnj0ODdi2itPtgL2S6mHIoxdAPy/V4SECqoND9av76Uv0L8BidVciSvIJgoBp
+	 qaQS3+3mIYpYjvA/Afji7s/hq1PZrlMHOoGt0VGzTIPzS2eK2QT5J4ZOzB2foUf9ViL4J
+	 jt1QsNsRDwr3HM93tJ3vLyT/tQx9hH/VaBIDUYuHzBs3Pmq+1hQkdQeHORxd8r/iGEZzn
+	 XkjBh8sxLlB2fnENRnuESjKW/8/5+BbLUcyy0iTo82WHYTx9PQgJsoMur1TM+Ec+eGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796856370;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=yEgWxcuuFImJyPsc8hd2nWHSUEu/6HuEfzAuqZC8R0E=;
-	b=taFfJYhDGOQPWUCKE79NEbpO4ieMZZKOo7WGv5uRlJ0HdGzaRt9HZ2lYcWhvjaFc8iQd
-	 3RC9yCO12GMAshlU9EAmdPVQr11yXyOsrpjE73W27rXolAT0Uj7B4m34UiMI8oNrxy81p
-	 DJEJ3YR0o014BVqjYhzLF1UomC2/Eyplot6dfhGYxjBTO5JKe0dZTOwjHcE0dwKAhfprB
-	 qDhWy2S3QAo61+HDkL2xKGsedcrEqgIGBWwkkz/Xa3x5kVGJdJJbpKoxT9yKcUZA1PTii
-	 UQowU6VG7vzUQFToiy5ChgOtzqYsYv2MtslPOC2I595Yh2KQ93mtfxXH/mXiGf/be7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796856476;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=ikomuTsFbatgzoevlwTZytJwKnKp+co4ME/ML8eUd3o=;
+	b=Mr1GUwaKfPYQwSRfXhPxE6e79mKuWNsNQgV4fvWUVmxk/aWfGis3ibLFti3iM6lE8eIW
+	 iz1b7aJBz3rhhK081asASiu4YfkQOS8Cbx6puv9cHBsdX5ufg9hzfqpVtXMJ0EwjEYBn3
+	 PhWsd9BYvZCh7P/ytSLm0jYDkjxTfK1VhV08ybVp3QBr3mR0jYfS6T/JZWVASrFerpyHG
+	 TnoEf9yyHah/L8rxNaXWqBnABRS57A4S2YB3Ba63ZbvKpcmYxceAfTB1sYZeOrYX344F5
+	 eKEbNki9b2tS40DHuNcfe4Vd6kpoGYmLwVq9nNm3Qop3l2zpo+86AzbeCGvf6AaqKLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TYvNdjbG;
-	arc=none smtp.remote-ip=74.125.229.4
-Received: from mail-dy2-f4.google.com (mail-dy2-f4.google.com [74.125.229.4])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgnuCQ5V;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 806DD606A31A
-	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 22:46:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 806DD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754F3606A31A;
+	Wed,  9 Dec 2026 22:47:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TYvNdjbG
-Received: by mail-dy2-f4.google.com with SMTP id 5a478bee46e88-387362aa672so568224eec.0
-        for <linux-fsdevel@vger.kernel.org>; Wed, 09 Dec 2026 14:46:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796856369; x=1797461169; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yEgWxcuuFImJyPsc8hd2nWHSUEu/6HuEfzAuqZC8R0E=;
-        b=TYvNdjbG3F8ZAmPLZsFp7beb6IpYtLXPLrR1uvHAl2wasfGsGr6mw/I7aQSWnkeu/L
-         IPEt7GkcuUtvojZTTzl9zqYcW0xSD1wqcVxLrhTYqGUhYVWNkjgjWDVH3i0tRkCTZIMy
-         KEYilES2bc1H9kEh5DPJ+NeWtOTIO6J2tlXUtopo4kxNnq5ilHyIkl8NCBsmkkRgWSnJ
-         fMT8s/Mk3kVqrsUE+CEmtXdnTTGV1I9C35e/4/tJVlXHtspN+0qeg+j9+WIVCt4zAMjj
-         YVEgU1kX9ZGaB5bqFTUE+viFY7r72vgvZPo0fC2CgiSPKySaz4Xl9j7RJoHTurnDsuuW
-         7pxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796856369; x=1797461169;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yEgWxcuuFImJyPsc8hd2nWHSUEu/6HuEfzAuqZC8R0E=;
-        b=zYnpZdLRNlAhJXda8gwoasPVDfXWcDj4EzD37WCLRmmC+rrhDQkgDs2CIYECU8Sm5l
-         TZ25IWQvMu6d6fgYpdFKCQ4CvRP0Y1tHmResFh3ynkxTkIrEBOO/hk5tSOvzH5ch1dmk
-         Tc2mFVrf8GPs3lAItNLnJsoCISLVVKYHQbkOJ3zSsCtoCPkiORDsZIRz5OFGjE/FN2F/
-         l0du5i/pnTDQTZs6rGESddOUxJB6xBM2JvJXzaeCt/85lroErhjkKE7Xy/rcZrslmUWV
-         ejjLGR6KxwXPvFUAGD3gRVOQh6/w2w95qWnnMiAjlJjV13ST9toVA01sj5CrIhc8zuHv
-         Py2A==
-X-Forwarded-Encrypted: i=1; AL+hErF0ZRQalr6ZlW60oIf0r7rm8U95BPdjZAF79XecgdMHZIZ8FbjKhMeD9vm2+qn34s/SRwQ671/DuT0sOVxp@vger.kernel.org
-X-Gm-Message-State: APuU4Z/voO6/v6CR/rqshrYiKR3H6b7YCJRGLV1jSOK/qsoCZ9ckphmg
-	vbrgUHuVcXErhf/iQpRLGfhEzDf3ZNYx4zJz9EIMbdtQt7QlDBFkVPeW
-X-Gm-Gg: AZFdTZcO9+PfYjphA1hE3c1Hyxj71m9mBJRiBOyR2tPWA4OAAI+YmePYR4DtMSEPto8
-	sLgDmIbuBKaYxDbpbEXOJBCxkmHQbvYj5E/62DqkPBKjA3oVd/gtj+ohYzk0Flve7JZHJyGwqbz
-	MSIboytZTwaTE163xcn3Wku7kEdmA9CpuZf7ez0Zm5uUin9Qo+h82pVWbyfLTOY2GCNJFNyTNVk
-	Z2RehgG62wbajelY2/MX1CJkEQfLkRdHDwS0yZ5W/4mFh9UZJUww95Z8uAgAznflvk5rzR0mwYk
-	tDvzx9VzSclWZEHMDB4vAtsSkMig9x9cu4udkkAdAzU75AM2BhmSC4iemPGq/GpucS7eQHMBMSw
-	NT6OASCLnlnRAvnlWPVlRoehwlrKaXY9j2GJ+1+Zgf2BoA/i+O3MkqCYPaKIbTVqYIJlUlemQto
-	ffQBp32o7EzOPZQtGa2C+CKc2xPMVze5iFxJ2u2gytsnCotG/nrPIhHts3AOhepRF1WGjLHRopD
-	2SCUKudDfvjZW7X46lI2j2Eg2muwmbrqXkBfsY5rBxqI48HwRcH1QjwCnnipj2aYMj+T+1DbMmm
-	MVhHoypiqi4iPRVcYrdBk8RlzAQSk/SpGGrSmem5YPMdmjxg4FKGAb2LE/Ww1Jx97IQm/eL6D5J
-	F4sVSz1UAGNMNCr867xFZqRXF6DlZpjJW3IzhFjk7
-X-Received: by 2002:a05:7022:b1c8:10b0:15e:6541:3099 with SMTP id a92af1059eb24-1b5fe8139e8mr3306876c88.7.1796856369438;
-        Wed, 09 Dec 2026 14:46:09 -0800 (PST)
-Received: from localhost.localdomain ([76.33.234.50])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe65774csm13683067c88.3.2026.12.09.14.46.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:46:09 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Jan Kara <jack@suse.cz>
-Cc: Jens Axboe <axboe@kernel.dk>,
-	Dave Chinner <dchinner@redhat.com>,
-	linux-fsdevel@vger.kernel.org,
-	Hungyu Lin <dennylin0707@gmail.com>
-Subject: [PATCH] splice: also clear FMODE_NOWAIT for io_uring splice and sendfile
-Date: Wed,  9 Dec 2026 22:46:00 +0000
-Message-ID: <20261209224600.4033-1-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgnuCQ5V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A189F1F00936;
+	Wed,  9 Dec 2026 22:47:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796856476;
+	bh=ikomuTsFbatgzoevlwTZytJwKnKp+co4ME/ML8eUd3o=;
+	h=From:Subject:Date:To:Cc;
+	b=NgnuCQ5Vzs8KIK2RLPne3cPKzbNkW6lrvZfPvPCg2sjLPWzy9sRQ+xyZW6jrl0jAh
+	 mNWIATh9asF6EyUqt15QbLCBPZMN81ob/irXfuZzMLSRyjTPXElLW27uVH2iThlU7r
+	 Jzl6423ypR3XtOou0X4VslpWFL/c/iQVKAlQMCeoYrPy/KoIWoEOE+IblGyD7SGkmV
+	 vWIWZ7sc0lvi2/1ZwgJNt0E+U8mBqXOLdwJXnvUNqirivUXvoTWMRMWaMPKctB2kL9
+	 YAmqxwWvEIAvYRcaN5auxm8rXs94Qz8TiomNadY/mR+Az21RN3AK2q0/zZ/9r7ScW+
+	 w+zZ5xbEiP+Jw==
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH 0/6] net: don't linger when no task waits for the close
+Date: Wed, 09 Dec 2026 23:47:27 +0100
+Message-Id: <20261209-work-net-linger-v1-0-d45eef1440b2@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -99,105 +53,120 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSQ7CMAxFr1J5jaMmopXKVRCLxBhqQCmyyyBVv
+ TsJXb4/vAWMVdjg0Cyg/BaTKRfwuwZojPnKKOfCENrQ+9AO+Jn0jplnfEhpFQe/J+bQU5c6KK+
+ n8kW+f+PxtLG90o1prpq6SNEYk8ZMY42q0BWh24Su1rCuP54JZfaaAAAA
+X-Change-ID: 20261209-work-net-linger-914cee26c5b5
+To: Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, 
+ Kuniyuki Iwashima <kuniyu@google.com>, 
+ "David S. Miller" <davem@davemloft.net>, Al Viro <viro@zeniv.linux.org.uk>, 
+ netdev@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
+ linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
+ virtualization@lists.linux.dev, kvm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4054; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=TYSLbV5kaM19vuhHDsCih+TCDir4dP67WLhq6pnQm58=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGdqLFbzVGWHom/UzSTDtxuBwyE11fSaDmP45/
+ QCaFsCP92yJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxnaiwAKCRCOsFbVPuyx
+ LX6jD/wLyQ7zHsKmScn0A8exsXORmDRf2SeczLGQ81iZX6a9FWnivFYqAN85AdTZ4yyXVPwALZP
+ teVqcOKazOswWSLCMPykab0VZvJ+eZ3CqYvb0hCzPuoYFnR1qteISm9Gyeh1GPBmaATD34dF2im
+ LO4Muq+8W54eRJWj64TZMRAsHaTJweqcbpOKQRNv0LiJImXpAtd0orFyLj5dWCPp2siRPr6SRwO
+ H2Pz+uE5GUvhIENL0c3QPz1UgtusJxV/ukPs8sAxMhWsyUPR8wBBxJICo6H9XKM5eD6GXBeD+q6
+ dcMJBnT3un507UZzLH7sUW+rNJ0HKb6+dk/Wa0P7vxIZWLLNdIewiAD8l+FwTnJxLe/xanh+akW
+ WNkN0ew7EeOJ71PKBWUyDEhZCwvGlLwfANBgdxcTCo2kx3iQRfIYBDL2W1g2x0sqVoYGbt4AxS5
+ wmKEBnH40zOsm7cQJvo4tBNCWoF0Jg0gXpfH6ujMciWQtK29L9yt85oqs2wGFhj5HPC/DarqK9/
+ gNapTUwd8kYhXcyIjiGlfZp4vq5kG2xeJXeNUBWAOiEvCYseIJX86d/m+9GqCJ7XOyKl6lAr64j
+ pZ9KvjpkrBNvBtm0vMnxllt9nt5Il7oPMOpdkXCzOHqVnRFPAgootOXczSjCdXtW597jlGsfqXL
+ JbQNMKRmo8cpV0Q==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Splice holds the pipe lock around I/O, so commit 0f99fc513ddd ("splice:
-clear FMODE_NOWAIT on file if splice/vmsplice is used") clears
-FMODE_NOWAIT on a pipe that splice uses. It does this with
-pipe_clear_nowait() in __do_splice(), which only splice(2) goes through.
+With SO_LINGER a close waits for the peer on behalf of the task that
+closes the socket. The protocols know that nobody waits when the task
+is exiting and don't linger then. But the last reference to a socket
+can also be dropped by a kernel thread. And a kernel thread lingers.
 
-do_splice() is also used by io_uring for IORING_OP_SPLICE, and
-sendfile() to a pipe calls splice_file_to_pipe() directly, so neither
-clears the flag. If either one blocks with the pipe locked, e.g. on a
-socket, preadv2() or pwritev2() with RWF_NOWAIT on that pipe sleeps on
-the pipe lock instead of failing with -EOPNOTSUPP as it does after
-splice(2).
+The worst case is the delayed_fput() work. It releases every file that
+a kernel thread or an interrupt dropped the last reference to. There's
+one such work for the whole system and it releases one file after the
+other. So when the AF_UNIX garbage collector purges a cycle of
+SCM_RIGHTS references that contains a TCP socket with SO_LINGER whose
+peer doesn't read, the work sits in sk_stream_wait_close() for the
+linger time that the user picked and no signal can end that. Meanwhile
+no other deferred fput on the system completes. An unprivileged user
+can set this up and AIO poll gets a socket there just as well. That's a
+DoS.
 
-Move the pipe_clear_nowait() calls from __do_splice() to do_splice(), so
-they're done for io_uring as well, and clear the flag on the output pipe
-in do_sendfile().
+It isn't limited to TCP. Everything that goes through inet_release()
+has it and so do Bluetooth, SMC, vsock and af_iucv.
 
-Fixes: afed6271f5b0 ("pipe: set FMODE_NOWAIT on pipes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+The same stall through the kTLS close flush is being fixed in [1]. That
+patch leaves SO_LINGER alone.
+
+So add sock_close_has_waiter() and use it wherever a close lingers. A
+kernel thread and an exiting task don't wait. Such a close behaves as if
+SO_LINGER wasn't set. For TCP, MPTCP and SCTP the data that is queued is
+still sent and a linger time of zero still aborts the connection. A task
+that calls close() lingers as before and so do io_uring workers. The
+last patch adds tests for all of that.
+
+I went through the in-kernel socket users. None of them wants a close
+that blocks. Where they touch SO_LINGER at all they clear it or set a
+linger time of zero.
+
+Everything but af_iucv was triggered and tested on unmodified kernels.
+The patches say how.
+
+A few notes:
+
+- SMC waits two seconds for its send buffer to drain even without
+  SO_LINGER. It skips that for an exiting task and with this series for
+  a kernel thread as well. Whatever is still in the send buffer may be
+  lost then. That's what an exiting task gets today.
+
+- af_iucv lingers for an exiting task, too. With this series it doesn't
+  anymore. It still waits for up to IUCV_DISCONN_TIMEOUT as it does
+  without SO_LINGER. I didn't touch that default as I can't test
+  af_iucv. That patch is only compile tested.
+
+- Some protocols wait in their release for other reasons than SO_LINGER,
+  e.g., L2CAP for acks in ERTM mode, TIPC for a congested connection,
+  CAN isotp and j1939 for a transfer to finish. I left those alone.
+  They hold up the delayed_fput() work as well but that's a different
+  problem. But that also should be fixed.
+
+[1]: https://lore.kernel.org/20261207-ktls-close-v3-v3-1-45861e42ea9f@certik.com
+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/internal.h   |  1 +
- fs/read_write.c |  1 +
- fs/splice.c     | 21 ++++++++++-----------
- 3 files changed, 12 insertions(+), 11 deletions(-)
+Christian Brauner (6):
+      net: don't linger when no task waits for the close
+      Bluetooth: don't linger when no task waits for the close
+      net/smc: don't wait when no task waits for the close
+      vsock/virtio: don't linger when no task waits for the close
+      net/iucv: don't linger when no task waits for the close
+      selftests: net: test who waits for a close with SO_LINGER
 
-diff --git a/fs/internal.h b/fs/internal.h
-index 9580afef293e..843aa79d40ac 100644
---- a/fs/internal.h
-+++ b/fs/internal.h
-@@ -268,6 +268,7 @@ int do_statx_fd(int fd, unsigned int flags, unsigned int mask,
- /*
-  * fs/splice.c:
-  */
-+void pipe_clear_nowait(struct file *file);
- ssize_t splice_file_to_pipe(struct file *in,
- 			    struct pipe_inode_info *opipe,
- 			    loff_t *offset,
-diff --git a/fs/read_write.c b/fs/read_write.c
-index d237393b9104..d981e6bc6ee4 100644
---- a/fs/read_write.c
-+++ b/fs/read_write.c
-@@ -1409,6 +1409,7 @@ static ssize_t do_sendfile(int out_fd, int in_fd, loff_t *ppos,
- 		retval = do_splice_direct(fd_file(in), &pos, fd_file(out), &out_pos,
- 					  count, fl);
- 	} else {
-+		pipe_clear_nowait(fd_file(out));
- 		if (fd_file(out)->f_flags & O_NONBLOCK)
- 			fl |= SPLICE_F_NONBLOCK;
- 
-diff --git a/fs/splice.c b/fs/splice.c
-index afad10adf138..8e89a664285f 100644
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -45,7 +45,7 @@
-  * here if set to avoid blocking other users of this pipe if splice is
-  * being done on it.
-  */
--static noinline void pipe_clear_nowait(struct file *file)
-+noinline void pipe_clear_nowait(struct file *file)
- {
- 	fmode_t fmode = READ_ONCE(file->f_mode);
- 
-@@ -1270,6 +1270,11 @@ ssize_t do_splice(struct file *in, loff_t *off_in, struct file *out,
- 	ipipe = get_pipe_info(in, true);
- 	opipe = get_pipe_info(out, true);
- 
-+	if (ipipe)
-+		pipe_clear_nowait(in);
-+	if (opipe)
-+		pipe_clear_nowait(out);
-+
- 	if (ipipe && opipe) {
- 		if (off_in || off_out)
- 			return -ESPIPE;
-@@ -1364,16 +1369,10 @@ static ssize_t __do_splice(struct file *in, loff_t __user *off_in,
- 	ipipe = get_pipe_info(in, true);
- 	opipe = get_pipe_info(out, true);
- 
--	if (ipipe) {
--		if (off_in)
--			return -ESPIPE;
--		pipe_clear_nowait(in);
--	}
--	if (opipe) {
--		if (off_out)
--			return -ESPIPE;
--		pipe_clear_nowait(out);
--	}
-+	if (ipipe && off_in)
-+		return -ESPIPE;
-+	if (opipe && off_out)
-+		return -ESPIPE;
- 
- 	if (off_out) {
- 		if (copy_from_user(&offset, off_out, sizeof(loff_t)))
-
-base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
--- 
-2.43.0
+ include/net/sock.h                      |  10 +
+ net/bluetooth/iso.c                     |   4 +-
+ net/bluetooth/l2cap_sock.c              |   2 +-
+ net/bluetooth/rfcomm/sock.c             |   2 +-
+ net/bluetooth/sco.c                     |   4 +-
+ net/ipv4/af_inet.c                      |   7 +-
+ net/iucv/af_iucv.c                      |   2 +
+ net/smc/smc_close.c                     |   4 +-
+ net/vmw_vsock/virtio_transport_common.c |   2 +-
+ tools/testing/selftests/net/.gitignore  |   1 +
+ tools/testing/selftests/net/Makefile    |   1 +
+ tools/testing/selftests/net/so_linger.c | 557 ++++++++++++++++++++++++++++++++
+ 12 files changed, 583 insertions(+), 13 deletions(-)
+---
+base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
+change-id: 20261209-work-net-linger-914cee26c5b5
 
