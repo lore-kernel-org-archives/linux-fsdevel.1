@@ -1,75 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834330;
-	b=zUx1NojkJRFN6oJoQAv3wBnly1bmdOl2BaWxSW+rdZIR4gNeq8M44staJfoN/3XpLQMg
-	 pNiGS2eCS3R+kIyWvL1HrWGGZ0l91S7r8CjTTthKVOfXKQ7bJeyofrew3AoJhi70EZIIU
-	 KZX1gbSDG5pWylEEkvMy/OPxEDVn0q/+xbt6dZ25z4dlN5rYzIRepo59VrVtSG04o7uyy
-	 8dDdkB0DJL0ABoNvWORoBKpSU9Q4AGM3Q0r97pvYjQkOz2ajGd06Nir2xcqzZkDYF5xfx
-	 aROTk4A+U7z048Y/9TBpHnEFQI3s1Z86pFiscO+JCmpeitnmGLkWj8V2mC1st9UyRZw==
+	t=1796836655;
+	b=OJ1aiz0KYrdhSrI6Fvg1HOJFjrs0PHBQcsIvnEZMV15aoxJOutBgUth/9p3zuDgr5i6r
+	 weGrNi4ptd2ddP1sTOotMjCi5rXLoo0Qi/oEdpKqHtDOHT3ztvOD18Yt8ucp4W64vHKNA
+	 8VnBHAimVVEqjjUDuLD16CB05NyGsThFbIeW+tW+pw+2QbLNzpeAuOLCUgs7okzOLmCw4
+	 SJI9W8WivH62dJV7o69riuEnjxstu1aoyVhVBH6QN6YTrdq9E3yQLhOrTv+ZgqUltzuVP
+	 RAhiurOvLzWy3JniTIj58REvRpq2EujHXgnLHVgTCubpTao+s1gK/EPSbxUd7lqvSFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834330;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=XhNrP9p31QORtfaVyVITA/L9u8d4QXOKnkLc1OSoMK8=;
-	b=W5ezr4HAzjMQXxnsQM908AlDqzMnj4OOihIgg/9SVMCZnGYUKHnJDTh67u2ySN+afl+i
-	 wlQLCwxOA0NB3de5fkFgVwbbTHmqqGTglFojcbpLbFxky3nHl0z5Hhe8bkvD23a/owQX5
-	 SPsysGSGIaSRNFwUpe/r2TJ6NGfDpW3/KIelrjAVuSUEDfR5qZThQQheh0pK2MhCXKUSd
-	 DZNVvIrONUV9xQYVWwSjsGWvjEy6qOMW0RD62GjX2O3e6Hcb7m2n7Us+5msY2cjZ9KkNr
-	 FNsVrj6zLi47D4IEFdFuHuVUCe5LbISPZL5bC9BfyGdMozkPuUA11DsEJnT5T5s0R+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836655;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=6IHCdjTs7Rx8nFuqDnxt9BvDlmyETU0RW+MMLaAuaFQ=;
+	b=d3z9FytpdMeNoHEAZ4FT4T1FIA5h6XBSKz5LIc1+zxMjJXCcuSeXB3ndXFVuJhxBcAHz
+	 YG5EtI2rpAiZ6CvHZV+WQd5tEHQDlPMAxti4ygLKEBz2XDlO3uHooQXuDhQ0fEtpQg6Vs
+	 F3Mxrm9W6kbypnX6mnMOepuKQ3q/xslGJiX9AHaIrPGpJkRyEsCboMcYVB7cM5JbNDd+p
+	 wJ53/BMD6VHX1yCNF1RpKzAcTgZExDSutRKOjifY+JCD6GUwLVrmFfw1jdGXR/ute0Xwx
+	 HaUJaKdVvfToADvhnsf7S0iorXOjoFLHSGQfbvGR0AXmnoU4AvYvGVR4ksVtusSJZVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NEIMAqIa;
-	arc=none smtp.remote-ip=209.85.215.200
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQMm0KNc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0880606FA54
-	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 16:38:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0880606FA54
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B41606A31D;
+	Wed,  9 Dec 2026 17:17:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NEIMAqIa
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cdea3a64d1bso797708a12.1
-        for <linux-fsdevel@vger.kernel.org>; Wed, 09 Dec 2026 08:38:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796834329; x=1797439129; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XhNrP9p31QORtfaVyVITA/L9u8d4QXOKnkLc1OSoMK8=;
-        b=NEIMAqIayhicW3YiPVbCXmdKOc0zkAJ+NnDDW1pduD5dR/Ti7p3mkEPDDQ2kjgFkYg
-         2mBtqIA2Clc0w5c1w0W04suqqHs09QAFcUWmcQR+mQeSKWmNy+LH6rUfRBb8rMycpysW
-         MZrvFBdNXApdzaPwnUl+ZzTibEB3OEjT42W4Y7N/Bv+laWWY+s2GT/8qQ/lNm8Zf6Gp4
-         HbESvIkAAogjiwu2D0b9Pk/4VUNABqUJp8dICdojfxs7zxdWG3rouwwR0Q1E2noNXVNs
-         qwUbv7tuGvhnBruR28C+in5P6cTiwIkqdSThhbBuiXDN9LI2cMTtfMRya4DOduMllg0G
-         fQtg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796834329; x=1797439129;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XhNrP9p31QORtfaVyVITA/L9u8d4QXOKnkLc1OSoMK8=;
-        b=KerweYFNNNHkwy4NsjLUja7xPrHm5+p+2QbISQWenlN+WRK9J+/rNXlkueYWukEKYX
-         yrXD3uBlVW8L/yJoGAH91Z+UvGosD7527+3GyaDJl4YTWtsbAWrywJjjccC9gYjPneH9
-         GGiMEL/Z1vXltGwFVS3olfJzLtw1jwS2gXHAVOf0Fcikqjpl5KyfCbFDTuiWRbZNA7mf
-         jqr1l5zbkvMm6s2qM/2b9ekBv2/BXw+IszFu4KcoYi0Xy2Y2DAZlkizpCgUQRaKIeyly
-         QeKlFY2H2Y9Xvyq+dhvszmS2c4YdO2YIJWBKUQLFPJBrjQ5xt69bcPS26M4q6u3zDWF3
-         RTew==
-X-Forwarded-Encrypted: i=1; AL+hErH0sMzaqOZjVAUBALdSNPPXXwLNnyuKfX18HHvl+FcSEHiAkyMYmybxa9YPRHiDRlILtMcIujPeGzoPuHEy@vger.kernel.org
-X-Gm-Message-State: APuU4Z/P9v8/2BN6Dvotb+wfxTdCQT1EyqAGE6Ph7cuXFCoPPPW6Y6TQ
-	mmeauZ8XHdVcVCc+M/jPC1bwjN9YimW41rxxEcFm6IlLREbp/EcK+pQRMbNF7jfC7RWaGbhEboQ
-	lMDp1wyxBGF4ftcEBtAY1JA==
-X-Received: from pgaa15-n1.prod.google.com ([2002:a05:6a02:648f:10b0:cde:7fbd:d614])
- (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:468a:b0:3e2:8f64:e4ff with SMTP id adf61e73a8af0-41c5aff5d82mr3461573637.31.1796834328899;
- Wed, 09 Dec 2026 08:38:48 -0800 (PST)
-Date: Wed,  9 Dec 2026 16:38:29 +0000
-In-Reply-To: <20261209163830.476066-1-jthoughton@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQMm0KNc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8423B1F00A04;
+	Wed,  9 Dec 2026 17:17:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796836655;
+	bh=6IHCdjTs7Rx8nFuqDnxt9BvDlmyETU0RW+MMLaAuaFQ=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=YQMm0KNc+uvH5FvkqCCaE3bJeqznxph5+9PIlrzmWcOYhtKQqVta9XCji3jMi4dFD
+	 YcFgYwvvVg8XTIt5KYXUoH//Eepel2JmTLc5iWpoLmJnFxADX9YtWya7niXXzVap8Q
+	 bNQDGDkL1UX/9LMK85LdstXq1lucw8sedf20DO9LM9rwm0mOvWClBPxqsF7MKFZgny
+	 /D7zKlrHfzp0WAEXkFhPh+OqZWJDY31lv3LQEl2HiyH/kZC7bI5oOR+kzo3mPQJT3g
+	 aSIFjXC/gkWh4R68AxmRbl+Z4+zGtsiJvmhaKZvpZG/kqzZUCzR9JoCZ5VmL2Fp5Mq
+	 N+wZlbuQn9ZNg==
+Content-Type: multipart/mixed; boundary="===============0761648592483735517=="
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -78,103 +48,95 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209163830.476066-1-jthoughton@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209163830.476066-10-jthoughton@google.com>
-Subject: [PATCH v3 9/9] uaccess: Move the NULL mm warning out of line
-From: James Houghton <jthoughton@google.com>
-To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>
-Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Laight <david.laight.linux@gmail.com>, 
-	David Hildenbrand <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
-	Dinh Nguyen <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>, 
-	David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org, 
-	James Houghton <jthoughton@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Message-Id: <bebae30ad1c86873b94ff81f011ae4da1a01773077e26f3f6c1389be73d16dac@mail.kernel.org>
+In-Reply-To: <20261209163830.476066-4-jthoughton@google.com>
+References: <20261209163830.476066-4-jthoughton@google.com>
+Subject: Re: [PATCH v3 3/9] bpf: Fail sleepable user copy helpers when current->mm is NULL
+From: bot+bpf-ci@kernel.org
+To: jthoughton@google.com,akpm@linux-foundation.org,viro@zeniv.linux.org.uk,arnd@arndb.de
+Cc: seanjc@google.com,pbonzini@redhat.com,jmattson@google.com,axboe@kernel.dk,chleroy@kernel.org,david.laight.linux@gmail.com,david@kernel.org,chris@zankel.net,jcmvbkbc@gmail.com,dinguyen@kernel.org,schuster.simon@siemens-energy.com,dsterba@suse.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,kpsingh@kernel.org,matt@bobrowski.net,peterz@infradead.org,mingo@redhat.com,acme@kernel.org,namhyung@kernel.org,rostedt@goodmis.org,mhiramat@kernel.org,linux-mm@kvack.org,linux-fsdevel@vger.kernel.org,linux-block@vger.kernel.org,linux-btrfs@vger.kernel.org,bpf@vger.kernel.org,linux-trace-kernel@vger.kernel.org,linux-perf-users@vger.kernel.org,linux-kernel@vger.kernel.org,kvm@vger.kernel.org,io-uring@vger.kernel.org,jthoughton@google.com,stable@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed,  9 Dec 2026 17:17:34 +0000 (UTC)
 
-uaccess_without_mm() is inlined into every user copy, including every
-copy_{to,from}_user() call site on architectures that inline user copies
-(such as arm, arm64, s390 and loongarch). Each inlined WARN_ON_ONCE()
-adds either a __bug_table entry or an inline slowpath call.
+--===============0761648592483735517==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Keep the NULL current->mm check inline, but move the warning into a
-single out-of-line, __cold function, uaccess_warn_without_mm().
+> bpf: Fail sleepable user copy helpers when current->mm is NULL
 
-The trade-off is that only the first offending access in the system
-warns, rather than the first one from each call site. The stack trace
-still identifies the caller, and the access is refused either way.
+TL;DR: Behaviour question: with current->mm NULL, bpf_copy_from_user() and the
+dynptr variant may now return -EFAULT for zero-length copies instead of 0,
+unlike the _str and task variants. Not memory unsafety, but the patch is Cc:
+stable.
 
-Compared to the base of this series (vmlinux total size):
+> diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+> --- a/kernel/bpf/helpers.c
+> +++ b/kernel/bpf/helpers.c
 
-                      inline WARN_ON_ONCE()    out-of-line warning
-  x86_64 (def+KVM)       +894 B (+0.002%)         +919 B (+0.002%)
-  arm64  (defconfig)  +40,948 B (+0.095%)      +24,601 B (+0.057%)
-  riscv  (defconfig)     +888 B (+0.004%)         +881 B (+0.004%)
-  ppc64  (defconfig)   +2,836 B (+0.007%)       +2,413 B (+0.006%)
-  arm    (multi_v7)   +62,832 B (+0.195%)      +18,521 B (+0.057%)
-  s390   (defconfig)  +67,899 B (+0.222%)      +48,896 B (+0.160%)
-  loongarch (defcfg)  +58,496 B (+0.122%)      +51,381 B (+0.107%)
+[ ... ]
 
-This saves 44 KB on arm, 19 KB on s390, 16 KB on arm64 and 7 KB on
-loongarch, while costing essentially nothing on x86_64 (+25 B), riscv
-(-7 B) and ppc64 (-423 B).
+> @@ -664,7 +664,11 @@ const struct bpf_func_proto bpf_event_output_data_proto =  {
+>  BPF_CALL_3(bpf_copy_from_user, void *, dst, u32, size,
+>  	   const void __user *, user_ptr)
+>  {
+> -	int ret = copy_from_user(dst, user_ptr, size);
+> +	int ret = -EFAULT;
+> +
+> +	/* Sleepable programs may run without an mm, e.g. on kernel threads. */
+> +	if (likely(current->mm))
+> +		ret = copy_from_user(dst, user_ptr, size);
+>  
+>  	if (unlikely(ret)) {
+>  		memset(dst, 0, size);
 
-Signed-off-by: James Houghton <jthoughton@google.com>
+Does this change the result of a zero-length copy when current->mm is NULL?
+
+bpf_copy_from_user_proto declares the size argument as ARG_MEM_SIZE_OR_ZERO,
+so the verifier accepts size == 0.  Before this patch, a call such as
+bpf_copy_from_user(dst, 0, ptr) from a bpf_wq callback running in a kworker
+reached copy_from_user(dst, ptr, 0), which returns 0.  Now ret stays
+-EFAULT and the helper returns -EFAULT.
+
+The dynptr path behaves the same way:
+
+kernel/trace/bpf_trace.c:copy_user_data_sleepable() {
+    if (!tsk) { /* Read from the current task */
+        if (unlikely(!current->mm))
+            return -EFAULT;
+    ...
+}
+
+so bpf_copy_from_user_dynptr(dptr, off, 0, ptr) now returns -EFAULT without
+an mm, even though bpf_dynptr_slice_rdwr(dptr, off, NULL, 0) hands back a
+slice and the copy size is 0.
+
+The zero-length result now depends on which variant is called:
+
+- bpf_copy_from_user_str() checks "if (unlikely(!dst__sz)) return 0;"
+  before the new mm check.
+- copy_user_str_sleepable() checks "if (unlikely(size == 0)) return 0;"
+  before its new branch.
+- bpf_copy_from_user_task() returns 0 for !size before it looks at the mm.
+- The tsk branch of copy_user_data_sleepable() returns 0 for size 0
+  without an mm, because access_process_vm() returns 0, which equals
+  size.
+
+This is an edge-case change in the return value, not memory unsafety, but
+the patch is Cc: stable.  Would it make sense to do the size == 0 early
+return before the mm check in these two places?  That would keep the old
+result for them, and it would also avoid the warning that the later uaccess
+patch in this series would trigger if a zero-length copy reached
+copy_from_user() without an mm:
+
+ba06d4e01a1a ("uaccess: Refuse and warn on user copies when current->mm is NULL")
+
+No later commit in the range 322f85d41002..1efb8e5831e0 changes this.
+
+
 ---
- include/linux/uaccess.h | 8 +++++++-
- lib/usercopy.c          | 6 ++++++
- 2 files changed, 13 insertions(+), 1 deletion(-)
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
-index 067f919e4732..bb8f5a111b3f 100644
---- a/include/linux/uaccess.h
-+++ b/include/linux/uaccess.h
-@@ -25,9 +25,15 @@
-  * that keeps user addresses belonging to a specific mm must check
-  * current->mm against that mm itself (see e.g. KVM's kvm->mm checks).
-  */
-+void __cold uaccess_warn_without_mm(void);
-+
- static __always_inline bool uaccess_without_mm(void)
- {
--	return WARN_ON_ONCE(!current->mm);
-+	if (likely(current->mm))
-+		return false;
-+	/* Warn out of line to keep inlined user copies small. */
-+	uaccess_warn_without_mm();
-+	return true;
- }
- 
- /*
-diff --git a/lib/usercopy.c b/lib/usercopy.c
-index 9146c729c47a..3d547ecb74df 100644
---- a/lib/usercopy.c
-+++ b/lib/usercopy.c
-@@ -26,6 +26,12 @@ unsigned long _copy_to_user(void __user *to, const void *from, unsigned long n)
- EXPORT_SYMBOL(_copy_to_user);
- #endif
- 
-+void __cold uaccess_warn_without_mm(void)
-+{
-+	WARN_ON_ONCE(1);
-+}
-+EXPORT_SYMBOL(uaccess_warn_without_mm);
-+
- /**
-  * check_zeroed_user: check if a userspace buffer only contains zero bytes
-  * @from: Source address, in userspace.
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48354561412
+--===============0761648592483735517==--
