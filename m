@@ -1,90 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796785925;
-	b=d35paFov+8by7h6qFWes1r8hIlilP8QQ1w6QldbC3vZNfGWaEMf+uzjGSo7DOG7rK7Ok
-	 76s4HGEmax+Mpywpp5oMqs+4udn8Wt2kOCpjVaQrzXkcMPF0kCfpZaT3XPIXrt5NRc1DH
-	 tNLvF6STsg31tHpp3Bv4sI+N0jYG+I7JYX1rhKgGar+amD7iRkpXBSnSO18LyLay9g3r1
-	 NE53seOTRLt6ZDu4Ei0dhaoO8Sps3Ta2udKhKOEtHuLrvDk4+2HFddPBbeQ14Sh4cgqe7
-	 uSV+LAqOPzwof6DZ0ootSDuQPto58IGIHYK5R4pagoby1aBdsT102klWpz+CKqUIa8w==
+	t=1796788895;
+	b=SKabC9uDvCnvgLuTbJAK2I+kbPyCwyEQolJcKXiDBcU4B3xkMUxGRmBO2jk3jGzV12Ag
+	 UoW1+Uh04sT5kVqQOQnYnR44IiT3gqVspk/Y+sdTzDrW7yfYS98CoYTk3OgnIBKnmRKbj
+	 21YQ63tSbdyyERDa5lyewesbZSGwZdd4weqmfOYPykdhf6a568pnEGG4vmVnrTbrrZP89
+	 sStNbd+c/jLfpCpFOF0tnM//hMr3st/jEsoFdWFdqnnbKJrHUpJ+HWK8pU+Fn3G1ON7Os
+	 msf8GonH3ZLFYWzxeqK+bQK1Po7fcm1Qlk/0HGJZP9Y769fd0nLDOBclFgGisXeTx6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796785925;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ayPmKlkUUmnyCo0t+2PkX2ZUZWOt6CrY9QZB6VFOYAQ=;
-	b=Q+FqzL2UUUjna0mpJPwzKEJBGPEh0O+v4RXoXOBKyUO7rHv/9ucxZCy7WkUmRyqvKJXR
-	 Pi8qq6fumaJMfbG+jHz9/0SoCgHKwCZRyYdrSjXDQNa/SSuX0zc41G+TJHFOXLPLC3jfJ
-	 MZHNQbfxBVCAAM93nmiIT1dOksb/aW2ugZhxvt3LBoZk7MlioMT4ucakby2CQlqXYagwd
-	 3MVPlX8gKrs7drVP0nGmYWd98Cqv3gmYCy97jHgaUJ1QCAt+4kcYR9lyFGRrUZi2ADrSQ
-	 m4riHykeDllGe1AefqwsMlw0qzaGkG/rvwjTLaU1UuzsnbIVAjR7zPtnlGJ+7kg2M1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796788895;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=c5BOM8fiXc0hyFAwn7EH5aLnve5IpvQ/sPpao6+vLN0=;
+	b=JC21tPfZiLObjK2aITUwn0t1GXRRSngQHARTjHQcGCngAO2nTmI6u+CK0JdQ7yvBPSC9
+	 hPfT+/sMyE6fG3anH+M6zrnA/3GUiZ2DGywGjSsPRUo3kUYRqn0h4Vqf/NWkeFQE6Rbfb
+	 HuirdSVa6juij0mjQr2mziHV8UjQT53hri6zfprpeoKzA4G8DpvSfADY+CxaosDf1bZTF
+	 DGTC5iLjRSK201KrV3ovt1FjlW/5uZ71XHjqSK8uRStfkryK20vuiAlZgVb1qxBNU8PBS
+	 v0VncEeemz9WvDvgjCiE1UZfxBxdyzX1wTx5Ti9n7qQZ30k/YFbCoCJ/VZ/tnZEiHBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=xM7oQwNz;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=greenberg.science;
+	spf=pass smtp.mailfrom=greenberg.science;
+	dkim=pass header.d=greenberg.science header.i=@greenberg.science header.a=rsa-sha256 header.s=fm2 header.b=LjSWfYmq;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZkNqLMuJ;
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA8DC606A31D
-	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 03:12:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA8DC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95314606A31D
+	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 04:01:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95314606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=greenberg.science
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=greenberg.science
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=xM7oQwNz
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-385d8a00598so483308eec.1
-        for <linux-fsdevel@vger.kernel.org>; Tue, 08 Dec 2026 19:12:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796785924; x=1797390724; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ayPmKlkUUmnyCo0t+2PkX2ZUZWOt6CrY9QZB6VFOYAQ=;
-        b=xM7oQwNzdpP/qZXSNlm2jB+c4T0sY7/gbQWbOZLQTUBK7kUj5uh0QudiTTXsksiveY
-         9RK8CFnEdOEqQYHz4cToXK8Nf7oxRQFB2rQe6BKUOy3tfLEBTTui90WD1A6jG+nR0kj9
-         NIKbiTlOOnaR9qmDPi7TAdyupCAcj7yHnFHsu5l6HZlQWVb0rXbrFbF5W/bCeKV9rF7k
-         JsMuIBni40PkBvrZSx4Hlg/x2RUTg/Hv7YwaWkyK28h1vN3P++KuZ6LRE9asifR82Tlh
-         sPue53/KizJGCgcDZqUGBORt0FJDbdzzIMtnXPHw7/9ARX7ILZB0GG6JVmyl42BLepa0
-         xrgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796785924; x=1797390724;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ayPmKlkUUmnyCo0t+2PkX2ZUZWOt6CrY9QZB6VFOYAQ=;
-        b=RM/u6AhlvQ97FkhJ96j07IXY0e4siaFOzoiY+97vZANll6FOepovk+Hzq/gwEat76D
-         M+Ueb5AOdRfK2XYX+6GxhV/pFN3OprGzoGNcXVhkm070Fg+p0luCc26Q5/qD6DNs5B/g
-         t9wvD6eo7obsrWumGnAIqNLL20ITIdziKDqm0oSXY6SbsGdzDdG+4aOoPHsjr34Uyzde
-         3C0EBv7NxFChLsz01B/x9+MgZIob2gQ7wBH/WunHAziz10Rln1AwxqPHbO59q6D24Ha4
-         1TDsa8p15lylArorTnLtsv+fbYRqkIh3OshZFCZy6v3HK0727ALUZfg+70W93SYjHNd7
-         sxqQ==
-X-Forwarded-Encrypted: i=1; AL+hErEIz8L1xsT/yFVuo2iqf3OvO6k9Uql2Xwoohe65pvjyEvI84NJDFMETxx4cAAlnGJpfl4n8TaNChf+e7Y61@vger.kernel.org
-X-Gm-Message-State: AB4q+uHghq5WBp5Z9neZpvoheIgtncY1GdrX0qCG6vlCRE9kQtFvWbeR
-	VbE6Ii3Lb4e8yZ+D9T2OiVtR2NGM2CgdKRGWV2Q+xKoHDO4tDo/Fr47o+meNSuYD65QxxfgixCX
-	wLiL2TQU=
-X-Gm-Gg: AZFdTZf/9jDNQ/Bx8B6wQqViUZJ3RcVVXinMFD2jgbZonLzo+qxQQ3hw1lfRlmrwgcX
-	E/KmM2zUFPwQHVLyDeg8F5X8hg63IU9xbFlY+IOgbORV1BASXxktqn6BIAZWiruyTp6mOhIokS8
-	uukT/hCBl3AmQVOFL9uHfgO4NWfkLOOEq1x7Ua4RzxqHjgBNVWz/ogZCU5x8h88+Ym855NGuJrl
-	YUm57YGf7jOGCNkzPOjnsApWBGZa9SHzB7ATp0nEaihPDCgS67HvrAKEnwEIsGy5h/PA8J4PJgb
-	S3XuUOsEzDbjjHUNqjeYucRTMaiiUB8svUNmt7IfKkAFxUrFIuMM2YaXrAWu4pYkT89D7r/efLY
-	1z477bnhL2B0Z9qLpGGB3NaSK2WHB/kWx0wsi3yoFXHeZ1QAaDjre4mqc3849CbkrrV6HDt10bj
-	zzohHpSKVydK1OUt6uOjLmMKVRlSmXArKEIIFZWUca6xlwnjcsLeR39BUF0MHUxtbvryD+RXSbg
-	rWtUIolwdz+JYDjFnux5iVOM6Ut7p4Bi6UFHF6KyvjrrrS5wugTTAi80FAK4g9huMvJJwPaCWrK
-	3qy6vk0rkMZv1z2iaaJ9D1ntWQlWQtIGBDK+Z+bYCiReDf75JHKcwPjXv06ufgr+jSZUAVqa/MH
-	D+eYtz9VPewjAHkCBiqGZoWtFMwyBiJFFEvc7+MSfyWDjjWk=
-X-Received: by 2002:a05:7301:5091:b0:386:a93c:a637 with SMTP id 5a478bee46e88-389bc39d46amr1398833eec.34.1796785923925;
-        Tue, 08 Dec 2026 19:12:03 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6bacesm2793342eec.13.2026.12.08.19.12.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 19:12:03 -0800 (PST)
-Message-ID: <ebb10665-59e8-42bb-9ba2-7a9eba14b385@kernel.dk>
-Date: Tue, 8 Dec 2026 20:12:02 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=greenberg.science header.i=@greenberg.science header.a=rsa-sha256 header.s=fm2 header.b=LjSWfYmq;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZkNqLMuJ
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 88E541301231
+	for <linux-fsdevel@vger.kernel.org>; Tue,  8 Dec 2026 23:01:33 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Tue, 08 Dec 2026 23:01:33 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	greenberg.science; h=cc:cc:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796788892;
+	 x=1796796092; bh=c5BOM8fiXc0hyFAwn7EH5aLnve5IpvQ/sPpao6+vLN0=; b=
+	LjSWfYmqcJQPPLM+C0nHSgyq/mleRjEQ5sB+aIXkUDS1F5Zj9lVYPxmCyA8d90I6
+	vOBwXhGPy3ETvBGmmtq1+ge+iWuh7JLw5ZNgZBecPUrzirb2Csvw9blRku/NBJd7
+	ZzAn+PfgWct1DtbtzWsQ1nUpm8UUf0Z8zKUV1/WWJdGYZy+9EPaOG6T0sJdZ0wU5
+	2/NEz/01J50xDb52zaykOAwuhPxGLB+/ncP4hw81egniLYGwQv769rlNPFuGrVwk
+	iSEZotZZfErpKAiVe/MzBmWFx3irsxjUhC8Y1/UGZ8rN/uw0L4RQcXZa1VzhUU+9
+	DmOoA3au8AMWAnBS8TFzQw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796788892; x=1796796092; bh=c5BOM8fiXc0hyFAwn7EH5aLnve5IpvQ/sPp
+	ao6+vLN0=; b=ZkNqLMuJehq4bCBKUgl73dMUWpawsTuJ5ayzZR/vIOcSYfCKVMR
+	5GEE3F3dZFYxaBFqHw6Egn9jqeot/omkCkNp+pcIOhaIVHspkw9xYi97Rkze4V4v
+	HgfRV6iG/hoVO4anRWPQMwoPQ/TjlOak6zP2f58FnLJgpEPQU6UYP/dVCgxdHQHk
+	ItqEzfVLQeOlbMiC9peB1E0vc213pZEwPbFiu1f2s/lYl7CJWBxrmx2RubddG3Jw
+	Nw8nzc1OumobzGvNKPjhGdIsaNcHSgxrQP70q0VmZMsiwRqRYjCAmPnndayVUGi3
+	oeCzWSxLdoFUWsZ7XMIvlRos2Bv1St+7Oiw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=greenberg.science a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796788892; d=greenberg.science;
+	mf=PG1pY2hhZWxAZ3JlZW5iZXJnLnNjaWVuY2U+;
+	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm2:rsa-sha256:zz/Rw7DprE6UKRnigTlCeYREjCPztzIR3qxWaMNS44noARH
+	0Q6gdnEXrTokSuD4DyqnvUzIOFfhWz4o5lvoe2u30tEBDovMjOz1R5RiNHtIXUEI
+	H7rQ0S/B5T82REL5n0cz96KU12C2xFo9eboyNGTiHsgGgO6Azq8+U5DfpVLWgKzP
+	d6MbvR7MWhIbEsa3Y8Vd7BpZECmmDFVQ8dEVU8L+gb4McamVsNMpPmVXY/5aqfoz
+	084dEo++0skq3nwXdQBJM4Q/a49uUHSiOa+rn+JP/npL1EQA7JtBg4csUVvEaL8V
+	dHXXjnrz1taL94lecvHAoySnXzkKuU7jN2+MmUg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:4Ay4kQOwUdQ57RfXjru98pykczwzj5d1pZz/pV6sVPU=:c5BOM8fiXc0hyFAwn7EH5aLnve5IpvQ/sPpao6+vLN0=;
+X-ME-Sender: <xms:nNIYawG6cGucpb_mf9kZ1Zx7uQR6iRGjDfp6Y1oKzVx1BIa1FJQabw>
+    <xme:nNIYa0xmnqsREyIhieaCOes3Qt6WRwjftOUg4k872cH_OEAJZAfFjknk7aSITYeuE
+    _x7cSY6O-lyPp4DzBNbMxh0mmb51horquMFTyE_u8vmR9JfsC95SzWJ>
+X-ME-Received: <xmr:nNIYa9rpVCBIhh4Az45t3w-L25vop68tXqob_VBH5ZVVOk91ieDW6WVHtJ1Ka-k5guyxmDz0of-X5MyVNQDb26w>
+X-ME-Proxy-Cause: dmFkZTGPNrmooh/47VcyO3aKt0gheieL8ByL1w85CFDZMySxV3d6oKJ41az1OQUrkaPG0M
+    ZuCClZGY+0vUSgKMYnZhEJ32j/FkIuozeGfYgw9rvkMNof6V3IN7/ThGbwViAjNhrPaqCn
+    UtP+yICMWxh3+nsJ00Y5vLHxuCbUIff4Sork8GXgSjJdhl5Tk7ieBAcYViSEIOSeoSZPTh
+    bR2ePP/WuttnjMLa+Fmo0P8MOx2zko2i8q+lOo0DBFS/UqS+GmlhIIQPsiABYYTF0sv1fV
+    LwL40cMIrp9stuBCUmJ6ZcKrfOQZQ3sSUtWDAJFF6Xf0PDfHAxYkFTi6moSULeK+iIXjeY
+    I7VJwWeoaaryf5HUdR8LucTvMca4p8A9y7eNJOarplrgWSV10Ck5bthnYEa6Uc1QhV9S6F
+    TNkdv6CfJKHaHRSC8XEY5xUDvK7BlcHWLj+Iily83GSOxJjMSvO/AQu/GV6EyzRgFkSpFV
+    v3qO41CNJav60tiB1DuqD1cPSWfaZ8w9eKQe+9dBegVXrKliBVQ8vtEBGTHkDsCT307+wH
+    szAZRoA+4I2j3Nu2xKBOVlgKSuXGLQ0/B02or3nF+y7APUZVDyw7Eapeo8Xp1H62RvbGY7
+    2YQAEHjsCLcXzIzvtyVg05L/wRzAfY9ZWFWY7LBW3qrdDNMEf4gVeB4pwxBw
+X-ME-Proxy: <xmx:nNIYa2hUZsq0hIRe__YwkmV4OoyFMBe8PKRVg61HH5inR5ce76vUOA>
+    <xmx:nNIYayjzWcD1Zh3hENlFPkoP_FU5yKSyM7dVW4yz_RLZdJBhZATOlQ>
+    <xmx:nNIYa0iiQxXBI5BwOf9jB0DAnnIxABIL8cqHUYgipmcqdySbT5SwxQ>
+    <xmx:nNIYa6KFDhFW0dQtkipvx2HaoZWeCOhzUsEjkpRy2n4hbtSk-8LEdg>
+    <xmx:nNIYa7rtaFqjhPglcmtFe5toGnOxJZBBynSXu4GSnpqe9cP4fgA7O7BH>
+Feedback-ID: ib2794684:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 23:01:32 -0500 (EST)
+From: Michael Greenberg <michael@greenberg.science>
+To: Al Viro <viro@zeniv.linux.org.uk>
+Cc: Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH] namei: don't count symlinks twice when a lookup restarts
+In-Reply-To: <87o6be5hux.fsf@hippogriff>
+References: <87zeuz5o4j.fsf@hippogriff> <20261124031649.GW989762@ZenIV>
+ <20261124035245.GX989762@ZenIV> <87o6be5hux.fsf@hippogriff>
+Date: Tue, 08 Dec 2026 23:01:32 -0500
+Message-ID: <87pkvbf6g3.fsf@hippogriff>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -94,76 +124,16 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v2] io_uring: add support for copy_file_range
-To: Henrik Johansson <dahankzter@gmail.com>
-Cc: io-uring@vger.kernel.org, Christian Brauner <brauner@kernel.org>,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261207-cfr-rfc-v2-0-03a205e9c34e@gmail.com>
- <20261207-cfr-rfc-v2-1-03a205e9c34e@gmail.com>
- <b15a186d-93fc-4eb5-81a0-63b6ad3b35ad@kernel.dk>
- <CAKOF694nj6Gi4kkpQC4oj4c9nJVyaSX7N-g9L7ORwvuR4Xr9cQ@mail.gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <CAKOF694nj6Gi4kkpQC4oj4c9nJVyaSX7N-g9L7ORwvuR4Xr9cQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On 12/8/26 12:07 AM, Henrik Johansson wrote:
-> On Mon, Dec 7, 2026 at 10:09?PM Jens Axboe <axboe@kernel.dk> wrote:
->>
->> On 12/7/26 1:56 PM, Henrik Ma Johansson via B4 Relay wrote:
->>> +int io_copy_file_range(struct io_kiocb *req, unsigned int issue_flags)
->>> +{
->>> +     struct io_splice *sp = io_kiocb_to_cmd(req, struct io_splice);
->>> +     struct file *out = sp->file_out;
->>> +     loff_t pos_in, pos_out;
->>> +     struct file *in;
->>> +     ssize_t ret;
->>> +
->>> +     WARN_ON_ONCE(issue_flags & IO_URING_F_NONBLOCK);
->>> +
->>> +     in = io_splice_get_file(req, issue_flags);
->>> +     if (!in) {
->>> +             ret = -EBADF;
->>> +             goto done;
->>> +     }
->>> +
->>> +     pos_in = (sp->off_in == -1) ? in->f_pos : sp->off_in;
->>> +     pos_out = (sp->off_out == -1) ? out->f_pos : sp->off_out;
->>> +
->>> +     ret = vfs_copy_file_range(in, pos_in, out, pos_out, sp->len, 0);
->>> +
->>> +     if (ret > 0) {
->>> +             if (sp->off_in == -1)
->>> +                     in->f_pos = pos_in + ret;
->>> +             if (sp->off_out == -1)
->>> +                     out->f_pos = pos_out + ret;
->>> +     }
->>
->> Let's please _not_ touch f_pos at all, it doesn't make any sense for an
->> async API. Both conceptually, but also because it can race with other
->> users/writers of it.
->>
->> And then the usual complaint on requiring io-wq to perform this, but
->> probably not a huge issue for something like this where you'd presumably
->> do larger copies.
->>
->> --
->> Jens Axboe
-> Makes sense, I'll drop the f_pos handling completely and reject negative
-> offsets with -EINVAL in prep.
-> 
-> Before I send a v3 (dropping RFC?), I wanted to ask you about the two
-> small questions from the cover letter:
->     - failing IOSQE_IO_LINK on short copies (like splice/rw) vs errors only
+On 2026-11-24 at 11:12:06 AM, Michael Greenberg wrote:
 
-Yes, there's HARDLINK to not do that, and links need to rely on full
-completion to not break the chain.
+> Would you like a v2 with these comments added? Alternatively, I'd be
+> happy to send a patch with your -1 approach (and similar comments in
+> __set_nameidata() and restore_nameidata()).
 
->     - keeping audit_skip = 1
+I wanted to ping on this; please let me know which variant you might
+prefer, and I'll send a v2. It'd be nice to get the fix into a 7.4-rc,
+since the patch is tagged for stable.
 
-Looks correct, don't see other calls doing the audit call.
-
--- 
-Jens Axboe
+Michael
