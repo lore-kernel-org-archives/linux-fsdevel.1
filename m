@@ -1,78 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796857905;
-	b=JnR+iSDrJu8CJPbFbn5eQNy0Kw3heJPJpQIH5F2dLdJAhznMeYKxnQSvKeePkW+NcDNJ
-	 9ET2akwAE3Jk7tyNVDhgx9wTMoVZy+x2IWqXABO2MAQp2c1Wbq6VPzAk9HTp4rgrE/in+
-	 CPE1j8xJ+Ff8YS6VEGeNHg3ZgcP3uc7uckpZoWI6RaRWcI5ksrji/BcGO6DtrSzYf57an
-	 RXP7zFss/YpnHO+ryWvFCFg/CLC0aP2YH8Cuo45YuJLO1QW1wt6lyFGKfQWo9LihrtrUx
-	 hu60jUrmyHNUTwjs45uOALxfidZEW1RyhdHVBxFKb68Mskb0APaclXzdFLi8Q4hOcdQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796857905;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=S4fH8h+7lJMFfUaD8LzuemUZaM/aCOZDuQxAUdGTPBg=;
-	b=mKRRJkxS0snoWvQNIXdvFaTSC5hrRdJ8qGaG2t7Zia0ZIBTRCegPWtJ8Nw4DQ7xr5qAB
-	 BelOgQD4q4VS08UiHEcnC2eyUEEmNyjLH0BXtvTU/uqX3dbtHd/RF1dNCVZ3GIZf8LFVm
-	 44N0NTcUOQ1VXLu2lDaSge5ThJEegLb2YHCG0Xbft3xNKDvG5n/I6ag4Z0rB9275Jw8k2
-	 B82cJh3HPYiFcmFU7aUp3iEVDWUF22DhNm3qr7bGpLt3Fo7Odzx4RbPPKqu4A48OpHQXX
-	 Bzd2pqOCbRfJPHQLobUgpyP9QEBADfdlCTLNJ2QrCSVPkPpxQ+IKZ6AKEpmMkRsGbDA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZESTzLcD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796858354;
+	b=YDZGIFbkTuwcw5n+2L5iQZkjBiFQd8L2wmqK9F5Vh9gBphdoma4gtYsQd+C5aVZGicDe
+	 ni3v6ywSp+7cvjPhqMQKad6phN4nDZFpIvTJNA27cjik1rqXa/SZ+a6M0Zvqz/QRQROHa
+	 iWpiUSETvdYYyKz9//jCvsaL12jIOjE9ek8L/IBH6RIWicJRHMCxituFq2K2ydGOn3Hci
+	 SqqGIJ0vKMZiBOVhrtXg06UFSIZkAgTAITwjbUVlgBqJ1DBeqUViBJkTMKBUfes1GioZ/
+	 t/wkCUUcXNV773q/jFx0oKu5ZvZ/6LuyELBtlVWhOoKKQbCEgQh65nvrEbQiQn/TBUg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796858354;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5U3u7IyShNSCXo0WJxg4iVq9jj9gE64Wt0M5t5ORdyM=;
+	b=ukBiZrPVKCyRouBXT2pV4iUiEVxUrO1E6N72a2tpEx1aY9Gl4SN9IPoQUxKQkoBQiCsR
+	 QsAq9PajEb842AedN23vlNxxmQuthCCAg5oXTixoqzelNwSldzgBqGqXhrnjKSbl3CzP3
+	 XvX95F3oa9Tbq/MLIjGF/EsmUrP3egm4kZlKE38qRwnJyal3uZoXgPE9vDZSnKiBOen7y
+	 2Kb7uHzr9rZwn1Hj5CBucO9VUJQkTgqU4bmKSNiBft0gFonxvJkC3dDZ2LbnwBuVEj23u
+	 aCCL/jjskTuEeqkcmkecls9nJqCf3F7dArGXTrmGecJed+C3MoMKZm3Hz7YPVXG/yaw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QW8X9SHf;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3A55606A323;
-	Wed,  9 Dec 2026 23:11:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D501D606A31A;
+	Wed,  9 Dec 2026 23:19:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZESTzLcD
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796857904;
-	b=EqKb2pIb3RWzVrkxnOdYQGldL37764fw4OweTFhiSR7xi+pXaMU2l1CtbVEE9xD2xX5g
-	 eL6MzT8x8L5YDw1dJnSCM8pmVQQ6FSRAYcTrEpHEfPl1UDTnIRFbGC7J6P2av+qLe6V/y
-	 ny75xRw6q1DU/cfStmw+/iVsXh751BdbZLzqcMjZNnFBSCb5myLmLUkBeg2w2Zv1t5nDX
-	 eM0E9Fv9jMWlSwFDyvuhknjg+ulNpJsFIMzPdrD+7bW/fBpxRCrkO3A86kO62rtHO3PT/
-	 wkVdGfKfVJpXUS+S2dB6jKKVSdnZ1dscgQ0KASFu1oMXqJ4rjHE5hzk+NCSYbj/gPxQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796857904;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=S4fH8h+7lJMFfUaD8LzuemUZaM/aCOZDuQxAUdGTPBg=;
-	b=u2MxapvladuuPLAgWn2jqeitdcQJP2sZeWIj/OomACbcqj4f9LoeS1pzzK++/+VZmxEH
-	 fG/lGgxpiCWRZCicMN8aiOK204HB8rvKuF6CUlgB+uQ9cJErx6kTdnOcRxomU7ikKV678
-	 96fRWxTrZL2x+Ax4/MoTyXhx7Qwfh1dhRaQSPA7B7v/Du4w9k4EsImu0DUK5uyR9WVPhf
-	 OLIti/wAsUNHB256gDG9V9vqny2dRZ/TtNOCT6wHXrV87LVWNxthF8dL8mmRoxfXeJq22
-	 NxUfqLQMb/LcamJUCWie3UR78cuQ9KNKREh33N+kFxjA+pBGKE4CkZJwcrXOaf6wAGQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8062A1F0092B;
-	Wed,  9 Dec 2026 23:11:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QW8X9SHf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 667081F00936;
+	Wed,  9 Dec 2026 23:19:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796857904;
-	bh=S4fH8h+7lJMFfUaD8LzuemUZaM/aCOZDuQxAUdGTPBg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ZESTzLcD/ZuwZbmJlAQn360M6re6O+kz53FY2yeby8fWMCw1AuO++/RmX4ywpfz7v
-	 gInNY1zeP+eSvtP1aP+V6gLR7VCsW1rI4bu/2S99b8te9816A1XJaos6LeAkjP/I0w
-	 +H0i74XSSX8BNxgAl7gWtsFZmP+wviXa1tFziZdDI8zkgBV44QCKA9MVVBeG54Dgi1
-	 1R9TdJsIemgVCQunRHNrcrokKeRkc7YGclFkFP/mdmjmdyxDa54VIsdM1aI9UmKLzj
-	 xkUICwROtmrp2uQWms5NIBRuVP/bHJfDf1DLLOvAz+cXREKcK9XiTiRio7OIzt2zQe
-	 5IGVVyv3D7Ytg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E773251C53;
-	Wed,  9 Dec 2026 23:11:42 +0000 (UTC)
-From: Nikolas Kraetzschmar via B4 Relay <devnull+dev.nkraetzschmar.xyz@kernel.org>
-Date: Thu, 10 Dec 2026 00:10:43 +0100
-Subject: [PATCH RFC] proc: allow creation of placeholder entries
+	s=k20260515; t=1796858354;
+	bh=5U3u7IyShNSCXo0WJxg4iVq9jj9gE64Wt0M5t5ORdyM=;
+	h=From:To:Cc:Subject:Date;
+	b=QW8X9SHfR+aMHAhJH2VKzla3+qVJ49b0ZPDZatDaRHYr7L91N189kHH3Q9wo1/GAf
+	 zelPO1aG5z1n4ZnsNSzaOZaVtllwRGnRGURDd867NYPWJO5eVkFQd8wzIz/+j+heOq
+	 TsFZ6s+hHM+2OnLPdgcPWbbuv6ZOdom3WNgVd1k+dw+ftwkqS09r5Xd6fEXNv4dM0+
+	 Np+bzESx0QAAhlVVOBXr07XIacAyQvsKBjv8JppI1IVVM9pLAxAEs66D6EMzLO5eDU
+	 YsAWeF5qgJIwaDTcY9IbnxIGP8EN5/cAoi/FcLaACumw8r7LRMszjMBPLD6ZexehTa
+	 xazmKUS09gPsA==
+From: Eric Biggers <ebiggers@kernel.org>
+To: fsverity@lists.linux.dev
+Cc: linux-ext4@vger.kernel.org,
+	linux-f2fs-devel@lists.sourceforge.net,
+	linux-btrfs@vger.kernel.org,
+	linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Andrey Albershteyn <aalbersh@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Eric Biggers <ebiggers@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] fsverity: Hold inode lock while building the Merkle tree
+Date: Wed,  9 Dec 2026 15:17:45 -0800
+Message-ID: <20261209231745.53819-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc0.2.g460126620f
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -82,600 +63,284 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-proc_placeholders-v1-1-ed4024f8b4e3@nkraetzschmar.xyz>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWNzQrCMBCEX6Xs2dQ2kpZ4FXwAryKSn42NlCRkt
- Qil726ihznMMPPNCoTZI8GxWSHj4snHUEy/a8BMKjyQeVs88I4PPe8kSzmae5qVwSnOFjOxYTx
- IKS1yJQSUXcro/OfHvMLlfILbP6S3fqJ5VVqtaUXIdFbBTDVaHO2L2NiKtn44gm37Ava5FpafA
- AAA
-X-Change-ID: 20261209-proc_placeholders-673999de2a55
-To: Christian Brauner <brauner@kernel.org>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, 
- Alexey Gladkov <legion@kernel.org>, Dan Klishch <danilklishch@gmail.com>
-Cc: Aleksa Sarai <aleksa@amutable.com>, 
- "Eric W. Biederman" <ebiederm@xmission.com>, 
- Alexey Dobriyan <adobriyan@gmail.com>, Kees Cook <kees@kernel.org>, 
- Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
- containers@lists.linux.dev, linux-api@vger.kernel.org, 
- Nikolas Kraetzschmar <dev@nkraetzschmar.xyz>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796857902; l=17873;
- i=dev@nkraetzschmar.xyz; s=20261209; h=from:subject:message-id;
- bh=PyLw65vyEXTj7Li73sDpjHSfKuVdq++OWtJd2192zso=;
- b=ySs2xVbFhsPF5SNQyVCY7y2NmBGR6Z+J9PDvK74JuHcwHmeq8YImoJ36LxcHnWzvG0/SC7Tnw
- AuCcmizwcFPBc1RY/aNMiXiqJGGXPHyuqZNUDW3Xam/4fz00+4uEtrD
-X-Developer-Key: i=dev@nkraetzschmar.xyz; a=ed25519;
- pk=msd7A7y3qVY38Ch6mSFheh34XKh6f37xmiJ6UXj6QkU=
-X-Endpoint-Received: by B4 Relay for dev@nkraetzschmar.xyz/20261209 with
- auth_id=1818
-X-Original-From: Nikolas Kraetzschmar <dev@nkraetzschmar.xyz>
-Reply-To: dev@nkraetzschmar.xyz
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Nikolas Kraetzschmar <dev@nkraetzschmar.xyz>
+FS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree,
+relying on deny_write_access() to keep the file from changing.
 
-Commit 05dab768fc2d ("proc: handle subset=pid separately in userns
-visibility checks") allows mounting procfs with subset=pid even when
-no fully visible procfs instance is available. While this makes it
-possible to mount procfs for a new PID namespace inside an unprivileged
-container, it has limited utility for nested containers because it is
-missing commonly used files such as /proc/meminfo and /proc/cpuinfo.
+However, that doesn't exclude operations that take i_rwsem without
+needing a writable fd.  Some of these are available to the file owner
+(or, in the case of F2FS_IOC_SET_PIN_FILE, to anyone who can open the
+file) and interfere with enabling verity:
 
-Add a new mount option placeholders that can be used in combination with
-subset=pid to allow userspace to create empty files and directories at
-the root of a procfs instance to serve as mountpoints.
-That way a more usable proc instances can be constructed from subset=pid
-plus bind mounts for things like meminfo and cpuinfo from a different
-existing proc instance.
+- On ext4, clearing EXT4_EXTENTS_FL on a small file converts it to
+  indirect block mapping.  Yet, enabling verity still completes.  The
+  next time the inode is loaded, EXT4_ERROR_INODE() is called, which can
+  remount the filesystem read-only or panic.
 
-Placeholders do not provide access to any kernel interfaces, so this
-does not bypass any visibility restrictions. But it does allow constructing
-a procfs for a different PID namespace while keeping selected non PID
-entries that were already accessible through an existing mount.
+- On f2fs, F2FS_COMPR_FL or F2FS_IOC_SET_PIN_FILE can be set on a file
+  that has no blocks allocated yet.  That flips its compression or
+  pinning state while the Merkle tree is being written.
 
-Also allow the creation of symlinks on the procfs root to create entries
-like /proc/mounts and /proc/net pointing to self/mounts and self/net.
+Also, ext4 and f2fs write the Merkle tree using buffered writes to the
+pagecache.  That isn't safe without i_rwsem; e.g., concurrently changing
+EXT4_JOURNAL_DATA_FL can corrupt the journal or the tree.
 
-Besides unprivileged nested containers this change could also be useful for
-regular container runtimes. Instead of mounting a full proc instance and
-masking individual entries runtimes could then always mount a subset=pid
-instance and only make explicitly allowlisted entries available to the
-container via bind mounts. New top level non PID entries introduced by
-new kernel versions or created by kernel modules would then be excluded
-by default without requiring updates to the container runtime or changes
-to its set of masked paths.
+Fix this by holding i_rwsem from ->begin_enable_verity() through
+->end_enable_verity().
 
-Placeholder creation and removal require CAP_SYS_ADMIN in the user
-namespace owning the procfs superblock. Placeholder files cannot be
-read from or written to, and placeholder directories cannot contain
-additional entries.
+Since ->read_iter() takes i_rwsem for read for O_DIRECT on ext4 and
+btrfs, read the file data using filemap_read() instead of
+__kernel_read().  Note: a side effect is that these internal reads no
+longer generate fsnotify access events or count towards I/O stats.
 
-Use persistent dentries to represent placeholders and an XArray to
-enumerate them using stable directory offsets in the range reserved
-for non-PID entries.
+This reverses the original decision not to hold i_rwsem during the
+build.  chmod, chown, unlink, O_DIRECT reads, etc. on the file will now
+wait -- possibly long enough to trigger hung task warnings on very large
+files.  That risk is accepted: correctness requires the lock, and
+enabling verity is rare and normally done on files not otherwise in use.
 
-The placeholders option requires subset=pid and cannot be changed
-after mounting.
+A concurrent FS_IOC_ENABLE_VERITY on the same file no longer fails with
+EBUSY, but rather waits on the lock (killably) then fails with EEXIST
+(or continues on, if the first call failed).  This breaks xfstest
+generic/572, which tests the EBUSY case and will need to be updated; it
+isn't known to break any real users.  The now-unreachable EBUSY checks
+in the filesystems will be removed by later commits.
 
-Link: https://lore.kernel.org/r/87zh9idu3h.fsf@x220.int.ebiederm.org
-Link: https://lore.kernel.org/r/20251214180254.799969-1-danilklishch@gmail.com
-Signed-off-by: Nikolas Kraetzschmar <dev@nkraetzschmar.xyz>
+Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
+Link: https://lore.kernel.org/r/20261209073318.GJ2380@sol
+Cc: stable@vger.kernel.org
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- Documentation/filesystems/proc.rst |  13 +-
- fs/proc/inode.c                    |   6 +
- fs/proc/internal.h                 |   1 +
- fs/proc/root.c                     | 282 ++++++++++++++++++++++++++++++++++++-
- include/linux/proc_fs.h            |   3 +
- 5 files changed, 301 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-index fa7a468e8edf..d35fbec5f0ed 100644
---- a/Documentation/filesystems/proc.rst
-+++ b/Documentation/filesystems/proc.rst
-@@ -2396,12 +2396,13 @@ Chapter 4: Configuring procfs
+This applies to v7.4-rc6.  It is targeting fsverity#for-current
+
+ Documentation/filesystems/fsverity.rst |  8 ++-
+ fs/verity/enable.c                     | 83 ++++++++++++++++----------
+ include/linux/fsverity.h               |  9 ++-
+ 3 files changed, 61 insertions(+), 39 deletions(-)
+
+diff --git a/Documentation/filesystems/fsverity.rst b/Documentation/filesystems/fsverity.rst
+index e5d38439bf585..0c6b58f66f38b 100644
+--- a/Documentation/filesystems/fsverity.rst
++++ b/Documentation/filesystems/fsverity.rst
+@@ -153,7 +153,12 @@ FS_IOC_ENABLE_VERITY causes the filesystem to build a Merkle tree for
+ the file and persist it to a filesystem-specific location associated
+ with the file, then mark the file as a verity file.  This ioctl may
+ take a long time to execute on large files, and it is interruptible by
+-fatal signals.
++fatal signals.  The inode lock is held for the duration, so other
++operations on the file that need it (e.g. chmod, chown, unlink, and
++direct I/O reads) will wait until the ioctl finishes.  This includes a
++concurrent FS_IOC_ENABLE_VERITY on the same file, which waits and then
++fails with EEXIST if the first one succeeded.  (Older kernels instead
++fail immediately with EBUSY in this case.)
  
- The following mount options are supported:
+ FS_IOC_ENABLE_VERITY checks for write access to the inode.  However,
+ it must be executed on an O_RDONLY file descriptor and no processes
+@@ -172,7 +177,6 @@ FS_IOC_ENABLE_VERITY can fail with the following errors:
+ - ``EACCES``: the process does not have write access to the file
+ - ``EBADF``: the file descriptor is not open for reading
+ - ``EBADMSG``: the builtin signature is malformed
+-- ``EBUSY``: this ioctl is already running on the file
+ - ``EEXIST``: the file already has verity enabled
+ - ``EFAULT``: the caller provided inaccessible memory
+ - ``EFBIG``: the file is too large to enable verity on
+diff --git a/fs/verity/enable.c b/fs/verity/enable.c
+index fe8493280b77a..364a1d61bc7af 100644
+--- a/fs/verity/enable.c
++++ b/fs/verity/enable.c
+@@ -11,6 +11,7 @@
+ #include <linux/mount.h>
+ #include <linux/sched/signal.h>
+ #include <linux/uaccess.h>
++#include <linux/uio.h>
  
--	=========	========================================================
-+	============	========================================================
- 	hidepid=	Set /proc/<pid>/ access mode.
- 	gid=		Set the group authorized to learn processes information.
- 	subset=		Show only the specified subset of procfs.
- 	pidns=		Specify a the namespace used by this procfs.
--	=========	========================================================
-+	placeholders	Allow creating placeholder entries.
-+	============	========================================================
+ struct block_buffer {
+ 	u32 filled;
+@@ -26,8 +27,8 @@ static int hash_one_block(const struct merkle_tree_params *params,
  
- hidepid=off or hidepid=0 means classic mode - everybody may access all
- /proc/<pid>/ directories (default).
-@@ -2435,6 +2436,14 @@ are not related to tasks. This option cannot be changed on an existing
- procfs instance because overmounts that existed before the change could
- otherwise remain reachable after the top level procfs entries are hidden.
- 
-+placeholders allows creating empty files or directories as well as symlinks
-+at the root of the procfs. These can be used to combine a subset=pid procfs
-+instance with bind mounts from another procfs instance, e.g. to selectively
-+make `/proc/cpuinfo` and `/proc/meminfo` available but nothing else.
-+This option requires subset=pid to also be set. This option cannot be changed
-+on an existing procfs instance. Creating and deleting placeholders requires
-+CAP_SYS_ADMIN in the user namespace owning the procfs instance.
-+
- pidns= specifies a pid namespace (either as a string path to something like
- `/proc/$pid/ns/pid`, or a file descriptor when using `FSCONFIG_SET_FD`) that
- will be used by the procfs instance when translating pids. By default, procfs
-diff --git a/fs/proc/inode.c b/fs/proc/inode.c
-index 02aa3e5f8c93..e0e2df04dbe6 100644
---- a/fs/proc/inode.c
-+++ b/fs/proc/inode.c
-@@ -63,6 +63,7 @@ static struct inode *proc_alloc_inode(struct super_block *sb)
- 		return NULL;
- 	ei->pid = NULL;
- 	ei->fd = 0;
-+	ei->placeholder = false;
- 	ei->op.proc_get_link = NULL;
- 	ei->pde = NULL;
- 	ei->sysctl = NULL;
-@@ -76,6 +77,9 @@ static void proc_free_inode(struct inode *inode)
- {
- 	struct proc_inode *ei = PROC_I(inode);
- 
-+	if (ei->placeholder && S_ISLNK(inode->i_mode))
-+		kfree(inode->i_link);
-+
- 	if (ei->pid)
- 		put_pid(ei->pid);
- 	/* Let go of any associated proc directory entry */
-@@ -184,6 +188,8 @@ static int proc_show_options(struct seq_file *seq, struct dentry *root)
- 		seq_printf(seq, ",hidepid=%s", hidepid2str(fs_info->hide_pid));
- 	if (fs_info->pidonly != PROC_PIDONLY_OFF)
- 		seq_printf(seq, ",subset=pid");
-+	if (fs_info->placeholders)
-+		seq_puts(seq, ",placeholders");
- 
- 	return 0;
+ 	/*
+ 	 * Safety check to prevent a buffer overflow in case of a filesystem bug
+-	 * that allows the file size to change despite deny_write_access(), or a
+-	 * bug in the Merkle tree logic itself
++	 * that allows the file size to change despite deny_write_access() and
++	 * i_rwsem being held, or a bug in the Merkle tree logic itself
+ 	 */
+ 	if (WARN_ON_ONCE(next->is_root_hash && next->filled != 0))
+ 		return -EINVAL;
+@@ -59,6 +60,30 @@ static int write_merkle_tree_block(struct file *file, const u8 *buf,
+ 	return err;
  }
-diff --git a/fs/proc/internal.h b/fs/proc/internal.h
-index 7b9dcbc6fdec..9cced8956a8d 100644
---- a/fs/proc/internal.h
-+++ b/fs/proc/internal.h
-@@ -185,6 +185,7 @@ union proc_op {
- struct proc_inode {
- 	struct pid *pid;
- 	unsigned int fd;
-+	bool placeholder;
- 	union proc_op op;
- 	struct proc_dir_entry *pde;
- 	struct ctl_table_header *sysctl;
-diff --git a/fs/proc/root.c b/fs/proc/root.c
-index dfee1caa26f7..a53504423600 100644
---- a/fs/proc/root.c
-+++ b/fs/proc/root.c
-@@ -23,15 +23,20 @@
- #include <linux/cred.h>
- #include <linux/magic.h>
- #include <linux/slab.h>
-+#include <linux/fs_dirent.h>
-+#include <linux/capability.h>
- 
- #include "internal.h"
- 
-+static const struct inode_operations proc_root_placeholder_inode_operations;
-+
- struct proc_fs_context {
- 	struct pid_namespace	*pid_ns;
- 	unsigned int		mask;
- 	enum proc_hidepid	hidepid;
- 	int			gid;
- 	enum proc_pidonly	pidonly;
-+	bool			placeholders;
- };
- 
- enum proc_param {
-@@ -39,12 +44,14 @@ enum proc_param {
- 	Opt_hidepid,
- 	Opt_subset,
- 	Opt_pidns,
-+	Opt_placeholders,
- };
- 
- static const struct fs_parameter_spec proc_fs_parameters[] = {
- 	fsparam_u32("gid",		Opt_gid),
- 	fsparam_string("hidepid",	Opt_hidepid),
- 	fsparam_string("subset",	Opt_subset),
-+	fsparam_flag("placeholders",	Opt_placeholders),
- 	fsparam_file_or_string("pidns",	Opt_pidns),
- 	{}
- };
-@@ -193,6 +200,10 @@ static int proc_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 			return err;
- 		break;
- 
-+	case Opt_placeholders:
-+		ctx->placeholders = true;
-+		break;
-+
- 	case Opt_pidns:
- #ifdef CONFIG_PID_NS
- 		/*
-@@ -234,12 +245,19 @@ static int proc_apply_options(struct proc_fs_info *fs_info,
- 	    ctx->pidonly != fs_info->pidonly)
- 		return invalf(fc, "proc: subset=pid cannot be changed\n");
- 
-+	if ((ctx->mask & (1 << Opt_placeholders)) &&
-+	    fc->purpose == FS_CONTEXT_FOR_RECONFIGURE &&
-+	    ctx->placeholders != fs_info->placeholders)
-+		return invalf(fc, "proc: placeholders cannot be changed\n");
-+
- 	if (ctx->mask & (1 << Opt_gid))
- 		fs_info->pid_gid = make_kgid(user_ns, ctx->gid);
- 	if (ctx->mask & (1 << Opt_hidepid))
- 		fs_info->hide_pid = ctx->hidepid;
- 	if (ctx->mask & (1 << Opt_subset))
- 		fs_info->pidonly = ctx->pidonly;
-+	if (ctx->mask & (1 << Opt_placeholders))
-+		fs_info->placeholders = ctx->placeholders;
- 	if (ctx->mask & (1 << Opt_pidns) &&
- 	    !WARN_ON_ONCE(fc->purpose == FS_CONTEXT_FOR_RECONFIGURE)) {
- 		put_pid_ns(fs_info->pid_ns);
-@@ -253,6 +271,8 @@ static int proc_fill_super(struct super_block *s, struct fs_context *fc)
- 	struct proc_fs_context *ctx = fc->fs_private;
- 	struct inode *root_inode;
- 	struct proc_fs_info *fs_info;
-+	kuid_t uid;
-+	kgid_t gid;
- 	int ret;
- 
- 	fs_info = kzalloc_obj(*fs_info);
-@@ -265,6 +285,8 @@ static int proc_fill_super(struct super_block *s, struct fs_context *fc)
- 	if (ret)
- 		return ret;
- 
-+	xa_init_flags(&fs_info->placeholder_entries, XA_FLAGS_ALLOC);
-+
- 	/* User space would break if executables or devices appear on proc */
- 	s->s_iflags |= SB_I_NOEXEC | SB_I_NODEV;
- 	s->s_flags |= SB_NODIRATIME | SB_NOSUID | SB_NOEXEC;
-@@ -295,6 +317,19 @@ static int proc_fill_super(struct super_block *s, struct fs_context *fc)
- 		return -ENOMEM;
- 	}
- 
-+	if (fs_info->placeholders) {
-+		uid = make_kuid(s->s_user_ns, 0);
-+		if (uid_valid(uid))
-+			root_inode->i_uid = uid;
-+
-+		gid = make_kgid(s->s_user_ns, 0);
-+		if (gid_valid(gid))
-+			root_inode->i_gid = gid;
-+
-+		root_inode->i_mode |= S_IWUSR;
-+		root_inode->i_op = &proc_root_placeholder_inode_operations;
-+	}
-+
- 	s->s_root = d_make_root(root_inode);
- 	if (!s->s_root) {
- 		pr_err("proc_fill_super: allocate dentry failed\n");
-@@ -320,6 +355,11 @@ static int proc_reconfigure(struct fs_context *fc)
- 
- static int proc_get_tree(struct fs_context *fc)
- {
-+	struct proc_fs_context *ctx = fc->fs_private;
-+
-+	if (ctx->placeholders && ctx->pidonly != PROC_PIDONLY_ON)
-+		return invalfc(fc, "placeholders only supported with subset=pid");
-+
- 	return get_tree_nodev(fc, proc_fill_super);
- }
- 
-@@ -360,6 +400,7 @@ static void proc_kill_sb(struct super_block *sb)
- 
- 	kill_anon_super(sb);
- 	if (fs_info) {
-+		xa_destroy(&fs_info->placeholder_entries);
- 		put_pid_ns(fs_info->pid_ns);
- 		put_cred(fs_info->mounter_cred);
- 		kfree_rcu(fs_info, rcu);
-@@ -412,26 +453,249 @@ static int proc_root_getattr(const struct mnt_idmap *idmap,
- 	return 0;
- }
- 
-+static int proc_root_setattr(const struct mnt_idmap *idmap,
-+			     struct dentry *dentry, struct iattr *attr)
-+{
-+	if (attr->ia_valid & (ATTR_UID | ATTR_GID | ATTR_MODE))
-+		return -EPERM;
-+	if ((attr->ia_valid & ATTR_SIZE) && attr->ia_size != 0)
-+		return -EPERM;
-+	return simple_setattr(idmap, dentry, attr);
-+}
-+
- static struct dentry *proc_root_lookup(struct inode * dir, struct dentry * dentry, unsigned int flags)
- {
-+	struct dentry *ret;
-+
- 	if (!proc_pid_lookup(dentry, flags))
- 		return NULL;
- 
--	return proc_lookup(dir, dentry, flags);
-+	ret = proc_lookup(dir, dentry, flags);
-+	if (ret == ERR_PTR(-ENOENT) &&
-+	    proc_sb_info(dir->i_sb)->placeholders &&
-+	    name_to_int(&dentry->d_name) == ~0U)
-+		return simple_lookup(dir, dentry, flags);
-+
-+	return ret;
-+}
-+
-+static int proc_placeholder_readdir(struct file *file, struct dir_context *ctx)
-+{
-+	struct inode *dir = file_inode(file);
-+	struct proc_fs_info *fs_info = proc_sb_info(dir->i_sb);
-+	struct dentry *dentry;
-+	unsigned long index;
-+
-+	lockdep_assert_held(&dir->i_rwsem);
-+
-+	if (!dir_emit_dots(file, ctx))
-+		return 0;
-+
-+	xa_for_each_range(&fs_info->placeholder_entries, index, dentry,
-+			  ctx->pos, FIRST_PROCESS_ENTRY - 1) {
-+		struct inode *inode = d_inode(dentry);
-+
-+		ctx->pos = index;
-+
-+		if (!dir_emit(ctx, dentry->d_name.name, dentry->d_name.len,
-+			      inode->i_ino, fs_umode_to_dtype(inode->i_mode)))
-+			return 0;
-+
-+		ctx->pos++;
-+		cond_resched();
-+	}
-+
-+	return 1;
- }
- 
- static int proc_root_readdir(struct file *file, struct dir_context *ctx)
- {
-+	struct proc_fs_info *fs_info = proc_sb_info(file_inode(file)->i_sb);
-+
- 	if (ctx->pos < FIRST_PROCESS_ENTRY) {
--		int error = proc_readdir(file, ctx);
-+		int error;
-+
-+		if (unlikely(fs_info->placeholders))
-+			error = proc_placeholder_readdir(file, ctx);
-+		else
-+			error = proc_readdir(file, ctx);
-+
- 		if (unlikely(error <= 0))
- 			return error;
-+
- 		ctx->pos = FIRST_PROCESS_ENTRY;
- 	}
- 
- 	return proc_pid_readdir(file, ctx);
- }
- 
-+static int proc_placeholder_add(struct inode *dir, struct dentry *dentry,
-+				struct inode *inode)
-+{
-+	struct proc_fs_info *fs_info = proc_sb_info(dir->i_sb);
-+	u32 index;
-+	int ret;
-+
-+	lockdep_assert_held_write(&dir->i_rwsem);
-+
-+	PROC_I(inode)->placeholder = true;
-+
-+	ret = xa_alloc(&fs_info->placeholder_entries, &index, dentry,
-+		       XA_LIMIT(2, FIRST_PROCESS_ENTRY - 1),
-+		       GFP_KERNEL_ACCOUNT);
-+	if (ret) {
-+		iput(inode);
-+		return ret == -EBUSY ? -ENOSPC : ret;
-+	}
-+
-+	dentry->d_fsdata = (void *)(unsigned long)index;
-+	d_make_persistent(dentry, inode);
-+
-+	return 0;
-+}
-+
-+static struct dentry *proc_root_mkdir(const struct mnt_idmap *idmap, struct inode *dir,
-+				      struct dentry *dentry, umode_t mode)
-+{
-+	struct inode *inode;
-+	int ret;
-+
-+	if (!ns_capable(dir->i_sb->s_user_ns, CAP_SYS_ADMIN))
-+		return ERR_PTR(-EPERM);
-+
-+	inode = new_inode(dir->i_sb);
-+	if (!inode)
-+		return ERR_PTR(-ENOMEM);
-+
-+	inode->i_ino = get_next_ino();
-+	simple_inode_init_ts(inode);
-+	make_empty_dir_inode(inode);
-+
-+	inode->i_uid = dir->i_uid;
-+	inode->i_gid = dir->i_gid;
-+
-+	ret = proc_placeholder_add(dir, dentry, inode);
-+	if (ret)
-+		return ERR_PTR(ret);
-+
-+	inc_nlink(dir);
-+
-+	return NULL;
-+}
-+
-+static const struct file_operations proc_placeholder_file_operations = {};
-+
-+static const struct inode_operations proc_placeholder_file_inode_operations = {
-+	.setattr	= proc_root_setattr,
-+};
-+
-+static int proc_root_create(const struct mnt_idmap *idmap, struct inode *dir,
-+			    struct dentry *dentry, umode_t mode)
-+{
-+	struct inode *inode;
-+
-+	if (!ns_capable(dir->i_sb->s_user_ns, CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	inode = new_inode(dir->i_sb);
-+	if (!inode)
-+		return -ENOMEM;
-+
-+	inode->i_ino = get_next_ino();
-+	simple_inode_init_ts(inode);
-+
-+	inode->i_mode = S_IFREG | 0644;
-+	inode->i_uid = dir->i_uid;
-+	inode->i_gid = dir->i_gid;
-+
-+	inode->i_op = &proc_placeholder_file_inode_operations;
-+	inode->i_fop = &proc_placeholder_file_operations;
-+
-+	return proc_placeholder_add(dir, dentry, inode);
-+}
-+
-+static const struct inode_operations proc_placeholder_symlink_inode_operations = {
-+	.get_link	= simple_get_link,
-+	.setattr	= proc_root_setattr,
-+};
-+
-+static int proc_root_symlink(const struct mnt_idmap *idmap, struct inode *dir,
-+			     struct dentry *dentry, const char *symname)
-+{
-+	struct inode *inode;
-+
-+	if (!ns_capable(dir->i_sb->s_user_ns, CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	inode = new_inode(dir->i_sb);
-+	if (!inode)
-+		return -ENOMEM;
-+
-+	inode->i_link = kstrdup(symname, GFP_KERNEL_ACCOUNT);
-+	if (!inode->i_link) {
-+		iput(inode);
-+		return -ENOMEM;
-+	}
-+
-+	inode->i_ino = get_next_ino();
-+	simple_inode_init_ts(inode);
-+
-+	inode->i_mode = S_IFLNK | 0777;
-+	inode->i_uid = dir->i_uid;
-+	inode->i_gid = dir->i_gid;
-+	inode->i_size = strlen(symname);
-+	inode->i_op = &proc_placeholder_symlink_inode_operations;
-+
-+	return proc_placeholder_add(dir, dentry, inode);
-+}
-+
-+static void proc_placeholder_remove(struct inode *dir, struct dentry *dentry)
-+{
-+	struct proc_fs_info *fs_info = proc_sb_info(dir->i_sb);
-+	unsigned long index;
-+
-+	lockdep_assert_held_write(&dir->i_rwsem);
-+
-+	index = (unsigned long)dentry->d_fsdata;
-+
-+	xa_erase(&fs_info->placeholder_entries, index);
-+	dentry->d_fsdata = NULL;
-+}
-+
-+static int proc_root_unlink(struct inode *dir, struct dentry *dentry)
-+{
-+	int ret;
-+
-+	if (!ns_capable(dir->i_sb->s_user_ns, CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	if (!PROC_I(d_inode(dentry))->placeholder)
-+		return -EPERM;
-+
-+	ret = simple_unlink(dir, dentry);
-+	if (!ret)
-+		proc_placeholder_remove(dir, dentry);
-+
-+	return ret;
-+}
-+
-+static int proc_root_rmdir(struct inode *dir, struct dentry *dentry)
-+{
-+	int ret;
-+
-+	if (!ns_capable(dir->i_sb->s_user_ns, CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	if (!PROC_I(d_inode(dentry))->placeholder)
-+		return -EPERM;
-+
-+	ret = simple_rmdir(dir, dentry);
-+	if (!ret)
-+		proc_placeholder_remove(dir, dentry);
-+
-+	return ret;
-+}
-+
- /*
-  * The root /proc directory is special, as it has the
-  * <pid> directories. Thus we don't use the generic
-@@ -452,6 +716,20 @@ static const struct inode_operations proc_root_inode_operations = {
- 	.getattr	= proc_root_getattr,
- };
  
 +/*
-+ * proc root with placeholders can do a bit more...
++ * Read file data directly from the pagecache.  ->read_iter() can't be used,
++ * since i_rwsem is already held for write and some ->read_iter()
++ * implementations (e.g. O_DIRECT on ext4 and btrfs) take it for read.  Clear
++ * ki_flags so that IOCB_DIRECT etc. aren't inherited from @filp; this is always
++ * a pagecache read.
 + */
-+static const struct inode_operations proc_root_placeholder_inode_operations = {
-+	.lookup		= proc_root_lookup,
-+	.getattr	= proc_root_getattr,
-+	.setattr	= proc_root_setattr,
-+	.mkdir		= proc_root_mkdir,
-+	.create		= proc_root_create,
-+	.symlink	= proc_root_symlink,
-+	.unlink		= proc_root_unlink,
-+	.rmdir		= proc_root_rmdir,
-+};
++static ssize_t read_data_block(struct file *filp, void *buf, size_t count,
++			       loff_t pos)
++{
++	struct kvec iov = {
++		.iov_base = buf,
++		.iov_len = count,
++	};
++	struct kiocb kiocb;
++	struct iov_iter iter;
++
++	init_sync_kiocb(&kiocb, filp);
++	kiocb.ki_flags = 0;
++	kiocb.ki_pos = pos;
++	iov_iter_kvec(&iter, ITER_DEST, &iov, 1, count);
++	return filemap_read(&kiocb, &iter, 0);
++}
 +
  /*
-  * This is the root "inode" in the /proc tree..
-  */
-diff --git a/include/linux/proc_fs.h b/include/linux/proc_fs.h
-index b316a52e4a68..91238998a0f0 100644
---- a/include/linux/proc_fs.h
-+++ b/include/linux/proc_fs.h
-@@ -9,6 +9,7 @@
- #include <linux/types.h>
- #include <linux/fs.h>
- #include <linux/ioctl.h>
-+#include <linux/xarray.h>
+  * Build the Merkle tree for the given file using the given parameters, and
+  * return the root hash in @root_hash.
+@@ -108,12 +133,11 @@ static int build_merkle_tree(struct file *filp,
+ 	/* Hash each data block, also hashing the tree blocks as they fill up */
+ 	for (offset = 0; offset < data_size; offset += params->block_size) {
+ 		ssize_t bytes_read;
+-		loff_t pos = offset;
  
- struct proc_dir_entry;
- struct seq_file;
-@@ -176,6 +177,8 @@ struct proc_fs_info {
- 	const struct cred *mounter_cred;
- 	enum proc_hidepid hide_pid;
- 	enum proc_pidonly pidonly;
-+	bool placeholders;
-+	struct xarray placeholder_entries;
- 	struct rcu_head rcu;
- };
+ 		buffers[-1].filled = min_t(u64, params->block_size,
+ 					   data_size - offset);
+-		bytes_read = __kernel_read(filp, buffers[-1].data,
+-					   buffers[-1].filled, &pos);
++		bytes_read = read_data_block(filp, buffers[-1].data,
++					     buffers[-1].filled, offset);
+ 		if (bytes_read < 0) {
+ 			err = bytes_read;
+ 			fsverity_err(inode, "Error %d reading file data", err);
+@@ -228,27 +252,25 @@ static int enable_verity(struct file *filp,
+ 	trace_fsverity_enable(inode, &params);
  
+ 	/*
+-	 * Start enabling verity on this file, serialized by the inode lock.
+-	 * Fail if verity is already enabled or is already being enabled.
++	 * Hold the inode lock continuously from ->begin_enable_verity() through
++	 * ->end_enable_verity().  This serializes concurrent enables, and it
++	 * excludes operations that deny_write_access() doesn't, i.e. ones that
++	 * take i_rwsem but don't need a writable fd, such as FS_IOC_SETFLAGS.
++	 * It's also required because ->write_merkle_tree_block() may do
++	 * buffered writes to the pagecache.
+ 	 */
+-	inode_lock(inode);
+-	if (IS_VERITY(inode))
+-		err = -EEXIST;
+-	else
+-		err = vops->begin_enable_verity(filp);
+-	inode_unlock(inode);
++	err = inode_lock_killable(inode);
+ 	if (err)
+ 		goto out;
++	if (IS_VERITY(inode)) {
++		err = -EEXIST;
++		goto out_unlock;
++	}
++	err = vops->begin_enable_verity(filp);
++	if (err)
++		goto out_unlock;
+ 
+-	/*
+-	 * Build the Merkle tree.  Don't hold the inode lock during this, since
+-	 * on huge files this may take a very long time and we don't want to
+-	 * force unrelated syscalls like chown() to block forever.  We don't
+-	 * need the inode lock here because deny_write_access() already prevents
+-	 * the file from being written to or truncated, and we still serialize
+-	 * ->begin_enable_verity() and ->end_enable_verity() using the inode
+-	 * lock and only allow one process to be here at a time on a given file.
+-	 */
++	/* Build the Merkle tree. */
+ 	BUILD_BUG_ON(sizeof(desc->root_hash) < FS_VERITY_MAX_DIGEST_SIZE);
+ 	err = build_merkle_tree(filp, &params, desc->root_hash);
+ 	if (err) {
+@@ -285,13 +307,8 @@ static int enable_verity(struct file *filp,
+ 		goto rollback;
+ 	}
+ 
+-	/*
+-	 * Tell the filesystem to finish enabling verity on the file.
+-	 * Serialized with ->begin_enable_verity() by the inode lock.
+-	 */
+-	inode_lock(inode);
++	/* Tell the filesystem to finish enabling verity on the file. */
+ 	err = vops->end_enable_verity(filp, desc, desc_size, params.tree_size);
+-	inode_unlock(inode);
+ 	if (err) {
+ 		fsverity_err(inode, "%ps() failed with err %d",
+ 			     vops->end_enable_verity, err);
+@@ -300,7 +317,9 @@ static int enable_verity(struct file *filp,
+ 	} else if (WARN_ON_ONCE(!IS_VERITY(inode))) {
+ 		fsverity_remove_info(vi);
+ 		err = -EINVAL;
+-	} else {
++	}
++	inode_unlock(inode);
++	if (!err) {
+ 		/*
+ 		 * Now that verity is enabled, report the signature (if any) to
+ 		 * LSMs.  We tolerate that a process racing with this ioctl can
+@@ -315,8 +334,8 @@ static int enable_verity(struct file *filp,
+ 	return err;
+ 
+ rollback:
+-	inode_lock(inode);
+ 	(void)vops->end_enable_verity(filp, NULL, 0, params.tree_size);
++out_unlock:
+ 	inode_unlock(inode);
+ 	goto out;
+ }
+@@ -367,8 +386,8 @@ int fsverity_ioctl_enable(struct file *filp, const void __user *uarg)
+ 	if (err)
+ 		return err;
+ 	/*
+-	 * __kernel_read() is used while building the Merkle tree.  So, we can't
+-	 * allow file descriptors that were opened for ioctl access only, using
++	 * We need to read the file data while building the Merkle tree, so
++	 * reject file descriptors that were opened for ioctl access only using
+ 	 * the special nonstandard access mode 3.  O_RDONLY only, please!
+ 	 */
+ 	if (!(filp->f_mode & FMODE_READ))
+diff --git a/include/linux/fsverity.h b/include/linux/fsverity.h
+index 61fe96ccdff6a..087a9855a64a1 100644
+--- a/include/linux/fsverity.h
++++ b/include/linux/fsverity.h
+@@ -36,8 +36,7 @@ struct fsverity_operations {
+ 	 * @filp: a readonly file descriptor for the file
+ 	 *
+ 	 * The filesystem must do any needed filesystem-specific preparations
+-	 * for enabling verity, e.g. evicting inline data.  It also must return
+-	 * -EBUSY if verity is already being enabled on the given file.
++	 * for enabling verity, e.g. evicting inline data.
+ 	 *
+ 	 * i_rwsem is held for write.
+ 	 *
+@@ -62,8 +61,8 @@ struct fsverity_operations {
+ 	 * the on-disk inode.  Finally, on success (only when rollback is no
+ 	 * longer possible!) it must set S_VERITY in the VFS inode.
+ 	 *
+-	 * i_rwsem is held for write, but it may have been dropped between
+-	 * ->begin_enable_verity() and ->end_enable_verity().
++	 * i_rwsem is held for write continuously from ->begin_enable_verity()
++	 * through ->end_enable_verity().
+ 	 *
+ 	 * Return: 0 on success, -errno on failure
+ 	 */
+@@ -130,7 +129,7 @@ struct fsverity_operations {
+ 	 * @digest_size: size of zero_digest, in bytes
+ 	 *
+ 	 * This is only called between ->begin_enable_verity() and
+-	 * ->end_enable_verity().
++	 * ->end_enable_verity(), with i_rwsem held for write.
+ 	 *
+ 	 * Return: 0 on success, -errno on failure
+ 	 */
 
----
-base-commit: 9cf8c00eb41ff7cbedf3a3ee9ba77fd49d7dfb06
-change-id: 20261209-proc_placeholders-673999de2a55
-
-Best regards,
---  
-Nikolas Kraetzschmar <dev@nkraetzschmar.xyz>
-
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.98.0.rc0.2.g460126620f
 
