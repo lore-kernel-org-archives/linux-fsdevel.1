@@ -1,65 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839902;
-	b=4JRsMLpOwFLAcAA4CpOIoCDdxaDrRHfrEGX8JZ2XImtbqJ3H7SYp0J3P8QNWmNd9EM7s
-	 Sw2YAdlirsv/C0Yp6o+PlMkWtsStyJdxvt2jOXAIs+SuZ+fesN6N86vdOsglSgqusyACF
-	 IGams50wKqLwUgruzV759H9duqZrC7ZrjuFSpnVZVFLJnmClaDiUuZarQRWkZ7VgnVD8d
-	 /bYLsXPkqujeEcJ0TZ5p5f0TOtp/C7DVCoERg6Fo7PYt2BFoswqeoJ+SQ0EfQvKw0gm17
-	 Ua2u5RTSJz8TRzbmmAJlgSpSbt3eccdkGaaaEj7Bb+yS6b5SRZ4Yx+uKzwL0wP7z2ew==
+	t=1796841173;
+	b=gag7MNGC28iYxK9NdcTATGk1zF8SRU88dIUvn3Az/fVHEyl0H4nyav5g5kAdntbgKihh
+	 4vNvA7Ag15dCTyUMwnuTY4DbU1N54sRPWVvM8R9GITVHA0joSJVMQf8w46MCq4BIzvEPy
+	 2Z7rpmv8NEhjchxXUzLSgr13CM4wZ+2zNZbD3Nzms8o5Wx1VzFNlki7BLwd6twK16xBbR
+	 9s6fBbrZLN0p6RD7SofUwt3Xk7IVFkikXQ4syBzmDA8tba7QXzGI25yvFBEp8WyWvOsIa
+	 u5QW1ug0/UrtTKG3K0Jgq5tsHRMyXMphkwTMk9mMPQCBD7CkxPDrTrDVzE4dgWyEsjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839902;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841173;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nLNSMtLyzInpSZVw+AtSlB5aqpLNJRS8Ap1zyvcCDUo=;
-	b=YndzBvCcDH4PxGAeQwBqCznHdSMVCs/Yj6+ok9l4sC7b1e0TS1hkLnD24PDhZxIcXc4G
-	 B8eS2fa9/TL/MDBoRuIMM0pVDCg0qA/9UMBjAZu+utOp70o4VvNV6bSc7wK8KS7xYMSXm
-	 3Y5YsvfZWBV/rt2sOFsjS4lZpBa5ft2ChD1UqRh8bfm9st39AKF8qn5uWuevM5xjcm3Qa
-	 T8E+T63XXSb0dj7QoNwPBqgPkmE6AJC73/YyFdYMuAmtFGko+ZuZz13D4UqB9I095UIFn
-	 UvA2Ae9ZpEslxjlTtostM4sGiKmzjVH0tSQ4l56PzZ6IEG1x9qgg0PzfgmK1canWvrQ==
+	bh=9TYNdQ3QQ2B69/4hHV0iPBYdrmwTR4+ACI2CqgYKD5E=;
+	b=gRm5Zkvu6FlXgQgl62lGZnObr1T9Fv5yyPyqu256FVsvObQsX+bZyTNz8DoXJfuYmuty
+	 3ZocR5ShmOF8o0QrwxG8ReUP803t5EnEmr/8DU29q7hRTQQwQQDzAXs4aVxPHHAfmlpNL
+	 R7C1/DWjM28g686M1oarHwhHSegAxtIgYH0mbVTUNkNXDtwPI7YgodY5MavT7mfThfGyK
+	 9ZHITmbGQLrJ1cv3ZkzwQ4p45wi9BKRgpDEiBQ/WRwICPdMNNnjcWNKMMHnEoR2pxA3Vr
+	 Lz4/jjm+LeLOj+8aZ5mmsHIRmbrql5DLxOugiRjIbAUjcrnAgw5q/cpmjlgRmV9iZxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ufF9tk+u;
-	arc=none smtp.remote-ip=95.215.58.100
-Received: from mta1.migadu.com (out-100.mta1.migadu.com [95.215.58.100])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YtRlTjZi;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6CA8606A32F
-	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 18:11:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6CA8606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82147606A31D;
+	Wed,  9 Dec 2026 18:32:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82147606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ufF9tk+u
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=86U14wNI9by/fgigaaeRb1UK4IseQTBHNxqK/qKvRX4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796839899; v=1; x=1797444699;
- b=ufF9tk+uXiiYXJE+4EaI60hZpkmgAy1AQ+w/p1CELrrsYzkiNZzd7cPphjc8/Prhyopz11yN
- 2urlkuKzyZp8XvftryhtCGsT+lqEoUDe/kJGZDMT0NKCEfN9knQIdMVOsqHKBEYXUJBspqq/QCH
- u7YtEbVRQxB71VgQ5A+BSvj0=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id ebf1623198679509;
-	Wed, 09 Dec 2026 18:11:39 +0000
-X-Mizu-Trace-ID: ebf1623198679509
-X-Migadu-Flow: FLOW_OUT
-From: wen.yang@linux.dev
-To: Joel Granados <joel.granados@kernel.org>,
-	David Laight <david.laight.linux@gmail.com>,
-	Kees Cook <kees@kernel.org>
-Cc: Wen Yang <wen.yang@linux.dev>,
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YtRlTjZi
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-Type:Content-ID:Content-Description;
+	bh=9TYNdQ3QQ2B69/4hHV0iPBYdrmwTR4+ACI2CqgYKD5E=; b=YtRlTjZiABibCzMkgXD2YsmNDz
+	jHFg+ucGiF1ASu4E4n6SY2NmaWvwijRUr2qSgsFUxTzPn3P/5iufIeS7hW/cxnVVLRa/ynK4Ahekh
+	dWle7wPFU0ti5/ArLtUzQBNeSXNgVMbnnLr8DDmiS85GYSgK8DzCGXGjb3dbS971wkIjrgDunyGye
+	ufoIpv05eVXfa1Mqi4aAnT6pUtod78+b/seQGnbP+C6CCGrqzadLrZcRYWOOEkrXK/rFfPFxy/ije
+	BIpp1CA/G6FMZV5cCB6bbeLzrZjzdNvzPeKfOw8IzJYfoXA1zJOHi0EcSqGh6nN1pz43DE2VH2j0z
+	I9U4DcYA==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbMT9-0000000CyIe-1rvH;
+	Wed, 09 Dec 2026 18:32:47 +0000
+From: "Liam R. Howlett (Google)" <liam@infradead.org>
+To: Hirotaka Yamagata <hiro@pisnp.net>
+Cc: ljs@kernel.org,
+	david@kernel.org,
+	akpm@linux-foundation.org,
+	linux-api@vger.kernel.org,
+	chrisl@kernel.org,
+	kasong@tencent.com,
+	rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	arnd@arndb.de,
+	hannes@cmpxchg.org,
+	mhocko@kernel.org,
+	roman.gushchin@linux.dev,
+	shakeel.butt@linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
 	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 6/6] scripts/coccinelle: add check for ctl_table context in extra1/extra2
-Date: Thu, 10 Dec 2026 02:10:49 +0800
-Message-Id: <ec70e8d14112e603d61928db2b0c7a8c65290f72.1796838508.git.wen.yang@linux.dev>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <cover.1796838508.git.wen.yang@linux.dev>
-References: <cover.1796838508.git.wen.yang@linux.dev>
+	linux-trace-kernel@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	jstultz@google.com,
+	minchan@kernel.org,
+	raging@google.com,
+	ishitatsuyuki@google.com,
+	"Liam R. Howlett (Google)" <liam@infradead.org>
+Subject: [RFC PATCH 0/5] mm/madvise: add MADV_UNFREE
+Date: Wed,  9 Dec 2026 13:32:23 -0500
+Message-ID: <20261209183228.1312235-1-liam@infradead.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -71,150 +90,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Wen Yang <wen.yang@linux.dev>
+The volatile ranges RFC [1] wants a cache to be able to give buffers up
+to reclaim and take them back before use.  The replies pointed to
+MAP_DROPPABLE, userfaultfd and MADV_FREE, but the only way to undo
+MADV_FREE today is to write to every page.
 
-Add a context mode script that reports struct ctl_table users keeping
-handler context in extra1 or extra2. It reports only forms that cannot
-be a range limit:
+This series adds MADV_UNFREE to keep whatever MADV_FREE has not freed
+yet.  It marks the folios dirty, which reclaim already checks, so there
+is no vma flag, no vma split or merge, no TLB flush and no change to
+reclaim.  Pages that are already gone can be found with userfaultfd
+missing faults.
 
- - reads that yield a struct pointer or an index
- - writes of an identifier or of a call result
- - initializers of the form &array[i], in files that already read
-   context, as an address in an initializer can also be a range limit
+Patch 4 keeps the per-vma lock for MADV_FREE and MADV_UNFREE on a
+userfaultfd range, unless UFFD_FEATURE_EVENT_REMOVE is in use.
 
-Reads that are passed on or stored in a void pointer, and writes of an
-address, are not reported for the same reason.
+Patch 5 is an optimisation to skip the folio lock in MADV_FREE for
+exclusive folios.  The race with reclaim needs a close look.
 
-Suggested-by: Joel Granados <joel.granados@kernel.org>
-Signed-off-by: Wen Yang <wen.yang@linux.dev>
----
- .../api/sysctl/sysctl_priv_context.cocci      | 117 ++++++++++++++++++
- 1 file changed, 117 insertions(+)
- create mode 100644 scripts/coccinelle/api/sysctl/sysctl_priv_context.cocci
+Without tests, this is 199 lines added across 9 files.  Volatile ranges
+is 550 lines across 23 files.
 
-diff --git a/scripts/coccinelle/api/sysctl/sysctl_priv_context.cocci b/scripts/coccinelle/api/sysctl/sysctl_priv_context.cocci
-new file mode 100644
-index 000000000000..6e3bd4dbcdde
---- /dev/null
-+++ b/scripts/coccinelle/api/sysctl/sysctl_priv_context.cocci
-@@ -0,0 +1,117 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/// Find struct ctl_table users that keep handler context in extra1/extra2
-+/// instead of priv.  Context and range limits share these fields, so the
-+/// reads and writes of one table must be converted together.
-+///
-+/// Only forms that cannot be a range limit are reported: reads that yield a
-+/// struct pointer or an index, and writes of an identifier or a call result.
-+/// Initializers are checked only in files that already read context, as an
-+/// address in an initializer can also be a range limit.
-+///
-+// Confidence: Moderate
-+// Options: --no-includes --include-headers
-+// Keywords: sysctl, ctl_table, extra1, extra2, priv
-+//
-+// Usage: make coccicheck MODE=context COCCI=<absolute path of this script>
-+
-+virtual context
-+
-+@read_cast depends on context@
-+const struct ctl_table *C;
-+identifier S;
-+@@
-+
-+(
-+* (struct S *)C->extra1
-+|
-+* (struct S *)C->extra2
-+|
-+* (unsigned long)C->extra1
-+|
-+* (unsigned long)C->extra2
-+)
-+
-+@read_decl depends on context@
-+const struct ctl_table *C;
-+identifier S, v;
-+@@
-+
-+(
-+* struct S *v = C->extra1;
-+|
-+* struct S *v = C->extra2;
-+)
-+
-+@write_idx depends on context@
-+expression E, i;
-+identifier V !~ "^SYSCTL_";
-+@@
-+
-+(
-+* E[i].extra1 = V;
-+|
-+* E[i].extra2 = V;
-+)
-+
-+@write_call depends on context@
-+expression E, i;
-+identifier fn;
-+@@
-+
-+(
-+* E[i].extra1 = fn(...);
-+|
-+* E[i].extra2 = fn(...);
-+)
-+
-+@write_ptr depends on context@
-+struct ctl_table *C;
-+identifier V !~ "^SYSCTL_";
-+@@
-+
-+(
-+* C->extra1 = V;
-+|
-+* C->extra2 = V;
-+)
-+
-+@write_val depends on context@
-+struct ctl_table T;
-+identifier V !~ "^SYSCTL_";
-+@@
-+
-+(
-+* T.extra1 = V;
-+|
-+* T.extra2 = V;
-+)
-+
-+@init1 depends on read_cast || read_decl@
-+identifier T;
-+expression A, i;
-+@@
-+
-+struct ctl_table T[] = {
-+	...,
-+	{
-+		...,
-+*		.extra1 = &A[i],
-+		...
-+	},
-+	...
-+};
-+
-+@init2 depends on read_cast || read_decl@
-+identifier T;
-+expression A, i;
-+@@
-+
-+struct ctl_table T[] = {
-+	...,
-+	{
-+		...,
-+*		.extra2 = &A[i],
-+		...
-+	},
-+	...
-+};
+Time in ns to give up and take back a buffer, with both in one kernel
+(v7.3-rc1) on a 4 CPU VM, median of 3 runs:
+
+                                 folios   volatile   MADV_UNFREE
+  64K                                16       1035        481
+  16M                              4096      18288      61266
+  16M on 64K pages                  256          *      17139
+  16M on 2M pages                     8          *        550
+  64K, 3 threads in mmap/munmap      16      11981       1001
+  same, userfaultfd registered       16      13211       1007
+
+  * - not supported, volatile ranges only reclaims order-0 folios
+
+Volatile ranges splits and merges the vma on each call and walks every
+pte to take the buffer back.  MADV_UNFREE does work on the folios so
+there is a per-folio cost, which is faster for small buffers, when the
+mmap lock is contended, and on large folios.  It does not operate as
+well on many small folios.
+
+Reclaim and the fault path were not benchmarked.  Tested on x86_64.
+
+madvise(2) still needs an entry.
+
+[1] https://lore.kernel.org/linux-mm/20261130083407.2669584-1-hiro@pisnp.net/
+
+Liam R. Howlett (Google) (5):
+  mm/madvise: add MADV_UNFREE to keep what is left after MADV_FREE
+  selftests/mm: add a test for MADV_UNFREE
+  docs/proc: say what MADV_UNFREE does to LazyFree in smaps
+  mm/madvise: keep the vma lock for MADV_FREE and MADV_UNFREE under
+    userfaultfd
+  mm/madvise: skip the folio lock for exclusive folios in MADV_FREE
+
+ Documentation/filesystems/proc.rst            |   4 +-
+ arch/alpha/include/uapi/asm/mman.h            |   1 +
+ arch/mips/include/uapi/asm/mman.h             |   1 +
+ arch/parisc/include/uapi/asm/mman.h           |   1 +
+ arch/xtensa/include/uapi/asm/mman.h           |   1 +
+ include/linux/userfaultfd_k.h                 |  18 ++
+ include/uapi/asm-generic/mman-common.h        |   1 +
+ mm/madvise.c                                  | 175 +++++++++-
+ tools/include/uapi/asm-generic/mman-common.h  |   1 +
+ tools/testing/selftests/mm/Makefile           |   2 +
+ .../testing/selftests/mm/ksft_madv_unfree.sh  |   4 +
+ tools/testing/selftests/mm/madv_unfree.c      | 303 ++++++++++++++++++
+ tools/testing/selftests/mm/run_vmtests.sh     |   5 +
+ 13 files changed, 513 insertions(+), 4 deletions(-)
+ create mode 100755 tools/testing/selftests/mm/ksft_madv_unfree.sh
+ create mode 100644 tools/testing/selftests/mm/madv_unfree.c
+
+
+base-commit: e685fdf67323bade713c5f81015eda5094b3261b
 -- 
-2.25.1
+2.47.3
 
