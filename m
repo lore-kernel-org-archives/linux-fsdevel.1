@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828032;
-	b=iwUvE4qMkXI06wPFwXbQiC6gjnWMETwKOgW18jB0JKJqueuTKMwyyu88eTR4BGuXFRl4
-	 CTGpKhai+GSDk3qq1NQKuRQUuKI9sem3cZl3Dhvpv1w3eeFCreAxntI+/iLVkzLQn/QOn
-	 Dm258e9jRnax1UVn+gxpPi1uIcV1H7Ym6yJAPS0FxO8nbSClxNIwBnC2ZO3CjlkASTd+l
-	 6PlCo8RsVp0pQEUp4GOayKdkj+koIoIeDO/P1yczx24oGBN6EOA+bJgpVXhRnmGMpA/8C
-	 rraVrwNuChO2YIqX73V2QpfyPfw+cVoqCjM/WmgBB5OYWmnvKGQ+vtoQw9xRgqJ8t3A==
+	t=1796828039;
+	b=aQjKStncL8E6120dEAJVq11vXVQDLQ7FFn6LsYCRxo08JaUf+0aFYuYqCaX1yxv1Eus7
+	 LPiQbmGLm4TGYLBn3wx0W8CXsVIqzYC6495Vvgl95FyaNwGkl4aHY7G2et/Hb75Xw24zg
+	 3WACkbN0GQ31dJSVMQNJisroLJHto/TqOKliHAlhCnTdd2fMQQNtBuJ4JF1u8uQrSdwqN
+	 TWpZeUYRgmcF8RE6FdWX5c+6s17sev1Su1ffddrAP/GReTWt8ouVGAZJuPNH+YMk+hrfJ
+	 /holt2qeXlFDmy7AnzW0VQZGzIDq8QQmuxcJwD3uvH9uPOM2u2XzBTd042OQCMC4Y6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828039;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=BKFL2lMmBjcPCbCYcZBYsT8jPQ5xExHyYLIC8OKXBeY=;
-	b=4uAQoOJ6n3gnPXNcdD6xYL6+rZMqm/4Xc7HKa2vpFssF+pqPeATQGAS4VXj9T6n12Ev7
-	 iZE22mpcPtea3W7L+AYtXaFdCF9/mgxWR+WixrZwMlLb5amAXESc+H7exVjTZwHYiKpqe
-	 pY/icwEyNAsiGQrs29Kd1LQtnDGXLcxPuefxp0o3Jcn7fVZ97FlHgmatLF+SOtzb0hK5o
-	 JKjYlzfwscK20cyCYdh/jGvyTPoS6Ny8h0dUV5cmmLeJzPMTEJu2SsQiWKKJT12c5EWUV
-	 ZgxjsZyek0E42f/4PtFrNM2AYUxqG+zgaYA93eoyUP0FjX/8aUlRcsMKqWhsNW4xtRw==
+	bh=LiEuh5HMI2UB3v6CorK0Ur193poIfgyxmhak/Aw4FC0=;
+	b=wILXyP+pPFud3mn2+ICx6ujG1ywC/C3SHtzAsuTw6SUmc+70LPEo721RCQGlqYoyJ9zD
+	 ZQhX9tNZcWMpuiXQY91dqhWJ472n13pnHc2GJFIXRlwwUAM/dRoDkRwNElibsU9dngU5b
+	 i926V284t9ZfEmBaTgPJXTTUWrwVrpmQMDKuo/HocN5Xvqogy6MWrmHrYn9oTUlaxP1zk
+	 71T3U8gUAkTEoL145Lt7MKfhWZnylOAHgJ1Ni8a6nJBfAAwOyx/4O+Llqfzn9nW9jSJMO
+	 BwTUoUMA9EVx/A5whv6uMAaUQrjEs4w/1csWWCaIXo7IdJgBenAlfY0QCLRs0NQYxVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d31hRmIx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4BK896o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B5D960A5BCE;
-	Wed,  9 Dec 2026 14:53:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B310606A6AC;
+	Wed,  9 Dec 2026 14:53:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d31hRmIx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 317E41F00936;
-	Wed,  9 Dec 2026 14:53:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4BK896o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA95E1F00A11;
+	Wed,  9 Dec 2026 14:53:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796828032;
-	bh=BKFL2lMmBjcPCbCYcZBYsT8jPQ5xExHyYLIC8OKXBeY=;
+	s=k20260515; t=1796828038;
+	bh=LiEuh5HMI2UB3v6CorK0Ur193poIfgyxmhak/Aw4FC0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=d31hRmIx40nlPJfd0D/kJT8FQtugamooakvsveju68wAMwt+InCtyDI9VeHRgYLV0
-	 WytbOMLUr2n5opqX7CZ9Hf99x+iih7BSfi+J7oafldiv1QMD1RZXmTj9pkE29LI0H5
-	 C7A5mD61GOAjpZkMvwGcqxoPSfkoR36Voan69nPndfOtZzQwVCZlbpZcEeOVAUJgIZ
-	 CX3sNYBE/ex3T5lo8R8HmaKavItMqYnoB8Um/gR1O5z0WWmRB5sCCdWboBgbxGYNSs
-	 8+cStkttaLWvMBecUJ5MLpNKTPQHTKCNAWT+opPBVZCBPkb9vxEBfo5PfxVsROC0rW
-	 trr+EK5BJvp8Q==
+	b=h4BK896o0tYt8ChN7KZOSk4/wvx0jjUdXWI2vA4qz1B/0gKl9MnN0e1RAnH/kVLKE
+	 tm8+GPWaxvaa9yg0hDXrCT3fJYzk4CSVwhtobE+1KXXraTMEmHrNomLOJaUu6147Ix
+	 gItx7V6D8oCLqP/dXHKsHPTSJGOBqxFQpVYe0lbS71yDPiyr3loAzDoXXInWkDM1bv
+	 BjG5B6bzu7TZj9MOnPCmIssYErWD5y0EIeJY8qheWY1vqjayv4OlsZoNS0NzGse0jt
+	 hWX3dOLNJs+Pqz8RdarwJ+MYZPoA7/vXFx4W09NuXXKmodPGTw04ROq/u76ppJXa5l
+	 QeqiJ3hxvdG7w==
 From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 15:52:00 +0100
-Subject: [PATCH RFC v3 17/26] selinux: detach the controlling terminal
- without exec_update_lock held
+Date: Wed, 09 Dec 2026 15:52:02 +0100
+Subject: [PATCH RFC v3 19/26] time/namespace: add timens_on_exec()
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-work-exec-update_lock-v3-17-c581732d7247@kernel.org>
+Message-Id: <20261209-work-exec-update_lock-v3-19-c581732d7247@kernel.org>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -68,97 +67,166 @@ Cc: Jann Horn <jannh@google.com>,
  David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3081; i=brauner@kernel.org;
- h=from:subject:message-id; bh=2/dIIxwMSdteINw+LuFbBX0lbWUzdG0NIQKAEerfK0Y=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsua1QGJABbkmUujkcp2oVu6sd8kDls/f0ry
- +vYeN4PE6SJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrLgAKCRCOsFbVPuyx
- LWjZD/9qCB3yuzFWeS43g4bNx+WCpG8/XvaBuuRMQwTodrzHCympIR+7b1TVfgz90jGoLmS61nQ
- 6diHhI0c+ZFDnZSVY4zTghXdXDZnsVO3eQaU3OseLwXHPOjn9cncKgS10xD2lB2fDw9MZlpk46R
- sJDH9EM81sdpo4+dfx0F7vBfdNP01BxoJZUVoGfLhqmHfIaSLTqmtv8nflga3YyzMwpnb14srk9
- 72SnPXl5bQQQOx9moCKRK1BGwccZ+Gf/MiQ1eynZ8g2H+EL22qreOpsfO0YbGd90JYAXuYbT2Zu
- Fs+pPqb/+J/H/rb3qQKbMjzHDDZKXy8n6ufBMwWxnhS40e53o7+c69kVPHNlVaTuUml1Ev0kTLt
- emmf9+lXF58W3P60YsrKyw+EzIxS3AQ04ekkt82fENFZNIzxYMonVZioh6lc4Rmfn5behPnsonZ
- RvveI9Fh3hcRsTnPLe4eyshp8gzz6XcdwGmqAHv7AIyuoDD7DwONj87e5xSLMS2niSHH/kPmGqy
- g3Mm2ZYYCPb78U6wogREPDv55iFTbSCuhiBvS6OJIqkEIqJntiakUTCbR4p+2CVYqOc91PpM308
- KGI2Fzfs6Xfkv0bfnvq4obIMH1gUzTAIBbMkxQ0LgwBOdzLE/kjK3yuhXRF2XtVGtu31kYke+uP
- ZnqAoaTvmgJgxHg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5347; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=SgLe2pxYaZweozNBGdjI77gex57aWzBdadJebVqOQe8=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsxzCaQ7O0fxfc/iXFZ14Z6fJOz8RlvqsS1N
+ 2KpLmq/tReJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrMQAKCRCOsFbVPuyx
+ LSpfD/9jS0c75ZENYCZHZtbg7hEwdwrfYT05WXsIW90s6v+EcKQNlISXCpWpFjtWu5483bwBGAd
+ r/N0ZSjy2SnEduwWQbkEuIGaTOKj5XX/+XbWwoL65JHeUTmlQyLe1eF597cwmLRX4cGfeqkak6+
+ KmGzSTip+5vsZVVFGGraDHXysSG4QzdMLg2MHmYssPfsEHOBEeMOQrhmuEQ+RBSx0RKr7vhK/Ft
+ roS9oqKpeO/wp9xDo14y5ef0CIb/OJkg7sS9YYJ8msb1rRtTSXUkXnc2MTNiltv2is2xH4MqDCV
+ o+46RGUmy/U9YARBVbCdUSNUqm80ZkvKLcsh0/SAQHxe9irxq9o3g3hclSz00B60LI2Gnr/vfmj
+ zLyH7vnMVg2M1wNSgDYO7COoYMQnXD+lUADbKPEncmgajuYaEEQ31YAzE+SEIrhzurUvddNTqxh
+ ERhzYXJ7VmcZX9hnp1b19B017+d3ReEFzfUfhgHS3R5Q3Z0PO0bYuFAJ9ZaDVa2KYcZ/3/+grFU
+ n5+DtKL1QgS2E+AeHV3nPMJ2wvC6BG+IPkzhbOoSNqJadw0IoFM+2gpFQs93FK7iiVV7Ik/UNk0
+ 9T8Wku9cgT8SJQWtRFidLFKpQ3NaUQCyZp1qc1fHyI+D4qM4h6s/oWEcdQ68B6AtFFZYl4/Haxt
+ rg1G+ugVX/w+gjQ==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-If the new SID may not use the controlling terminal
-selinux_bprm_committing_creds() takes it away with no_tty(). That runs
-with exec_update_lock held and for a session leader no_tty() takes
-tty_lock() which can be held for a long time.
+A task that has unshared its time namespace is moved into the new time
+namespace when it execs. exec uses timens_on_fork() for that. It moves
+the nsproxy into the time namespace of its children, freezes the offsets
+of that time namespace and unmaps the vdso data of the mm the task is on
+so that it's faulted in again for the new time namespace.
 
-Use no_tty_hangup() there. It sends SIGHUP and SIGCONT to the foreground
-process group at the same place and with the same credentials as before
-and it doesn't sleep. Record in bprm->tty_detach that the terminal still
-has to be detached and do that with no_tty_detach() from
-selinux_bprm_committed_creds() which is called after exec_update_lock
-has been dropped.
+But exec doesn't need the vdso data to be unmapped. The task is on its
+new mm when it switches and that mm doesn't have the vdso mapped yet.
+The binfmt maps it later and vvar_fault() picks the page for the time
+namespace the task is in then.
 
-So the terminal is now detached right after the new credentials have
-been committed instead of right before. The task can't use it in
-between as it doesn't return to userspace.
+Add timens_on_exec() which does the same as timens_on_fork() but leaves
+the vdso alone. It doesn't look at the task or its mm so it can be
+called before the mm is switched and it doesn't take the mmap lock.
+
+exec will use it in the next patch. No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- security/selinux/hooks.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ include/linux/time_namespace.h   |  5 +++++
+ kernel/time/namespace.c          | 28 +++++++++++++++++++++++++---
+ kernel/time/namespace_internal.h |  4 ++++
+ kernel/time/namespace_vdso.c     |  5 ++---
+ 4 files changed, 36 insertions(+), 6 deletions(-)
 
-diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index 77af01716d51..e820695b6684 100644
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -2480,8 +2480,11 @@ static int match_file(const void *p, struct file *file, unsigned fd)
- 	return file_has_perm(p, file, file_to_av(file)) ? fd + 1 : 0;
- }
+diff --git a/include/linux/time_namespace.h b/include/linux/time_namespace.h
+index 58bd9728df58..e382d177d5bf 100644
+--- a/include/linux/time_namespace.h
++++ b/include/linux/time_namespace.h
+@@ -53,6 +53,7 @@ struct time_namespace *copy_time_ns(u64 flags,
+ 				    struct time_namespace *old_ns);
+ void free_time_ns(struct time_namespace *ns);
+ void timens_on_fork(struct nsproxy *nsproxy, struct task_struct *tsk);
++void timens_on_exec(struct nsproxy *nsproxy);
  
--/* Reset the controlling tty if the new task SID isn't authorized to use it. */
--static void flush_unauthorized_tty(const struct cred *cred)
-+/*
-+ * Reset the controlling tty if the new task SID isn't authorized to use it.
-+ * This only hangs up. Returns true if the tty still has to be detached.
-+ */
-+static bool flush_unauthorized_tty(const struct cred *cred)
+ static inline void put_time_ns(struct time_namespace *ns)
  {
- 	struct tty_struct *tty;
- 	struct file *file;
-@@ -2509,7 +2512,8 @@ static void flush_unauthorized_tty(const struct cred *cred)
- 	}
- 	/* Reset controlling tty. */
- 	if (drop_tty)
--		no_tty();
-+		return no_tty_hangup();
-+	return false;
+@@ -142,6 +143,10 @@ static inline void timens_on_fork(struct nsproxy *nsproxy,
+ 	return;
  }
  
- /* Derived from fs/exec.c:flush_old_files. */
-@@ -2568,9 +2572,11 @@ static void selinux_bprm_committing_creds(struct linux_binprm *bprm)
- 	 * A session leader that loses its controlling tty hangs up its
- 	 * foreground process group and so itself. That has to happen after
- 	 * the signal handlers have been reset so the tty isn't revalidated
--	 * together with the inherited files.
-+	 * together with the inherited files. Detaching the tty takes tty_lock()
-+	 * so that is left to selinux_bprm_committed_creds().
- 	 */
--	flush_unauthorized_tty(bprm->cred);
-+	if (flush_unauthorized_tty(bprm->cred))
-+		bprm->tty_detach = 1;
- 
- 	/* Always clear parent death signal on SID transitions. */
- 	current->pdeath_signal = 0;
-@@ -2644,6 +2650,10 @@ static void selinux_bprm_committed_creds(const struct linux_binprm *bprm)
- 	read_lock(&tasklist_lock);
- 	__wake_up_parent(current, unrcu_pointer(current->real_parent));
- 	read_unlock(&tasklist_lock);
++static inline void timens_on_exec(struct nsproxy *nsproxy)
++{
++}
 +
-+	/* exec_update_lock isn't held anymore so this may take tty_lock(). */
-+	if (bprm->tty_detach)
-+		no_tty_detach();
+ static inline void timens_add_monotonic(struct timespec64 *ts) { }
+ static inline void timens_add_boottime(struct timespec64 *ts) { }
+ 
+diff --git a/kernel/time/namespace.c b/kernel/time/namespace.c
+index 635f7e544bcc..3229d03b20b2 100644
+--- a/kernel/time/namespace.c
++++ b/kernel/time/namespace.c
+@@ -210,20 +210,42 @@ static int timens_install(struct nsset *nsset, struct ns_common *new)
+ 	return 0;
  }
  
- /* superblock security operations */
+-void timens_on_fork(struct nsproxy *nsproxy, struct task_struct *tsk)
++/* Move @nsproxy into the time namespace of its children. */
++static struct time_namespace *timens_switch(struct nsproxy *nsproxy)
+ {
+ 	struct ns_common *nsc = &nsproxy->time_ns_for_children->ns;
+ 	struct time_namespace *ns = to_time_ns(nsc);
+ 
+ 	/* create_new_namespaces() already incremented the ref counter */
+ 	if (nsproxy->time_ns == nsproxy->time_ns_for_children)
+-		return;
++		return NULL;
+ 
+ 	get_time_ns(ns);
+ 	put_time_ns(nsproxy->time_ns);
+ 	nsproxy->time_ns = ns;
++	return ns;
++}
++
++void timens_on_fork(struct nsproxy *nsproxy, struct task_struct *tsk)
++{
++	struct time_namespace *ns = timens_switch(nsproxy);
++
++	if (ns)
++		timens_commit(tsk, ns);
++}
++
++/*
++ * An exec moves the task into the time namespace of its children. @nsproxy
++ * is the nsproxy the task switches to once it has its new mm. That mm has
++ * no vdso data mapped yet so there's nothing to unmap and this can be
++ * called before the mm is switched.
++ */
++void timens_on_exec(struct nsproxy *nsproxy)
++{
++	struct time_namespace *ns = timens_switch(nsproxy);
+ 
+-	timens_commit(tsk, ns);
++	if (ns)
++		timens_set_vvar_page(ns);
+ }
+ 
+ static struct user_namespace *timens_owner(struct ns_common *ns)
+diff --git a/kernel/time/namespace_internal.h b/kernel/time/namespace_internal.h
+index b37ba179f43b..f037439d12cf 100644
+--- a/kernel/time/namespace_internal.h
++++ b/kernel/time/namespace_internal.h
+@@ -15,6 +15,7 @@ extern struct mutex timens_offset_lock;
+ #ifdef CONFIG_TIME_NS_VDSO
+ int timens_vdso_alloc_vvar_page(struct time_namespace *ns);
+ void timens_vdso_free_vvar_page(struct time_namespace *ns);
++void timens_set_vvar_page(struct time_namespace *ns);
+ #else /* !CONFIG_TIME_NS_VDSO */
+ static inline int timens_vdso_alloc_vvar_page(struct time_namespace *ns)
+ {
+@@ -23,6 +24,9 @@ static inline int timens_vdso_alloc_vvar_page(struct time_namespace *ns)
+ static inline void timens_vdso_free_vvar_page(struct time_namespace *ns)
+ {
+ }
++static inline void timens_set_vvar_page(struct time_namespace *ns)
++{
++}
+ #endif /* CONFIG_TIME_NS_VDSO */
+ 
+ #endif /* _TIME_NAMESPACE_INTERNAL_H */
+diff --git a/kernel/time/namespace_vdso.c b/kernel/time/namespace_vdso.c
+index 5ac7b6a6d3a8..59777131981c 100644
+--- a/kernel/time/namespace_vdso.c
++++ b/kernel/time/namespace_vdso.c
+@@ -83,8 +83,7 @@ struct page *find_timens_vvar_page(struct vm_area_struct *vma)
+ 	return NULL;
+ }
+ 
+-static void timens_set_vvar_page(struct task_struct *task,
+-				struct time_namespace *ns)
++void timens_set_vvar_page(struct time_namespace *ns)
+ {
+ 	struct vdso_time_data *vdata;
+ 	struct vdso_clock *vc;
+@@ -138,7 +137,7 @@ static int vdso_join_timens(struct task_struct *task, struct time_namespace *ns)
+ 
+ void timens_commit(struct task_struct *tsk, struct time_namespace *ns)
+ {
+-	timens_set_vvar_page(tsk, ns);
++	timens_set_vvar_page(ns);
+ 	vdso_join_timens(tsk, ns);
+ }
+ 
 
 -- 
 2.53.0
