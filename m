@@ -1,58 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849421;
-	b=gRUQESPe1FH8cMhuOkySRN4bItAeFaUfkklcpJ+i2yLMgJhNzUA5CS+wX98S76S/ot7q
-	 1d7hmg95ly0y3D6Hz42p5fzOuWPYLUFVHMorbB3P0oL2lYwD2SulISeIZpzFPca5o+NrV
-	 Pd25PQZLKxnuFwTPYc31K3UPGKB+EeVMM6m00xtLFLp/K5UIXhCDsBSIS5FKK07WqB//t
-	 f7nMy3hV2p5go6M4s+AKXb3w+dZ/qGRHjTmLZEpnt+TaBInCj8RIEowNPCLpXg2LRvOAa
-	 JjUjpSWmk0lBPfiHHCcoq/mZhFd21EGKEtljp+DwTagtxkJVgv3kXhDzE6XvCEkC6Dw==
+	t=1796849577;
+	b=IVPrbKYNXOSeym1DzMcgv2ph16jwZ8+u9T24a/P3k7hHdpdwroE5V89KJFj4gD6ByIV2
+	 kOpNrl2wQv0wWQwh5nEL7X7ctLf1UHNhMa6GaHDuoSM5kAsQjzHy1WD2o45yQuPBQAHOt
+	 98QMH/fqMYX5OU0N1E5u7ahYRq5cm8jc2KZrHlL23vVmL37NBlPIDuOmcs5TsRqk+JglM
+	 Df6aN9dfw8HVKbxU5hB2WJ4y0TAprtGrAu/L1h55rhzZR2ZHuieSGSxQg4jlAYuwljqvc
+	 0fZ7NYmGLZTVWf5/UypFWnus7B+ElcLlxIs9zvD5vFttbdcbZxXuvQ52fTCIHMr4YJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849421;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=f5vBMcpFb9XU7ulsRtvzL0VrNFeHXV1Gwj9W0hCxmxA=;
-	b=s9oQYu2pyfX59V0O8o7TQhWKFJmu/mwPV1VtgfvXPNL4HQObJHo9cnui88c/tIlnG+8q
-	 zI6BqelQ8GynE3d34RDa6qs2oj0v8k96NF+gAPdAxVzNPVHpUXa/09lx322vCAxYzAijG
-	 S9kxQaXGovrOp1gqBh8kBrj/zt5UIOrT2AiAjnHvNgU3/90rGRGrIW0DaQQHrQRaysRPD
-	 wahzl8lej74ShK7yEzSA2Gg339EkjaLVhF9sFkoMUdcyeafyLTzYBU4VpEoQ1sw7LhNga
-	 Xtz2hlLPxc1L2bZL6rsHhle3IZ3GShsyw5xbMB452a3G8J6c6NwVnXHTWQpSXCzzK+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849577;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=GO44iWqbjXeCx3BskxEARv0DNMUEJQW/EIpoji7BWoY=;
+	b=s7JcsmPQaklJAH0DX974uJL7iPU69tW9szSlA4Syp5fMN1P+D363A2g4MQWJVTbyv8Gc
+	 g6bEUMFg8w6atH31GxLUZdItvkxD0e6PbSxzAPlUe+NxefiV7SBH32EKb8dYxHJiZQGHZ
+	 PU/uTwgUc59gSt7vPaeCuu4pMvRXFmdklLUeYy0FjKd5ASJRPMEO1GOiz58YLnYrspEI0
+	 sRxx85JeUaitLNG8Q0yJUhZNrC7/e7U40QEGDMynNqwjNjw2Igk01tXnJIpanpsclmt6Z
+	 Jmncbruc1c11ZP01+8QQ2EY4rN4bU6BHQeP0joYcy4Sf/yRAr5xY4MJaSUJ5MT/nEzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLiJT+Kn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ei6VN6te;
+	arc=none smtp.remote-ip=209.85.217.50
+Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com [209.85.217.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4A375606A338;
-	Wed,  9 Dec 2026 20:50:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E32C4606A688
+	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 20:52:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E32C4606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLiJT+Kn
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6114E1F00A06;
-	Wed,  9 Dec 2026 20:50:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796849420;
-	bh=f5vBMcpFb9XU7ulsRtvzL0VrNFeHXV1Gwj9W0hCxmxA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bLiJT+KnBfoJkONetLw5Cobpc9T8CVM/ZoWFTE0RCcIt/T5ZmRdQqjIccXdWrKOIg
-	 YUtY3i9sccTG6VK5tkBKvSLFUVwXfh3Gbj32kdFNfnzhMF4CKlAZSZQNEuLxEOdsvC
-	 yDB0akOCTtEojFoXoA1upei6lqFmra84Up2ycvUKMZut34T3tLklAfeCozdywBH7bF
-	 sr2k96f8sSp8zmijf8r6KyiRXFxoW93mG2smjSd3MPs91OYZd4hfG4QnpVyQQs8ryJ
-	 IVwNzlsD5yFGEj+rmV3v9yvPsH5lvCtqyT6u8LGnkSYyUIrCHrmrsEnz55bwvqPkx1
-	 7LquOfEr/vXuw==
-Date: Wed, 9 Dec 2026 22:50:17 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Josef Bacik <josef@toxicpanda.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	Andrew Halaney <andrew@amutable.com>,
-	Jeremy Bingham <jbingham@gmail.com>,
-	Tahera Fahimi <taherafahimi@linux.microsoft.com>,
-	Serge Hallyn <sergeh@kernel.org>, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC v3 00/90] cells: a container as one kernel object
-Message-ID: <axm_CYprR_TQTAoC@kernel.org>
-References: <20261105-b4-cells-v3-0-bc9095937a84@toxicpanda.com>
- <axmlaLoAthLdmoP9@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ei6VN6te
+Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7777fa8f1ccso472534137.3
+        for <linux-fsdevel@vger.kernel.org>; Wed, 09 Dec 2026 12:52:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796849576; x=1797454376; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GO44iWqbjXeCx3BskxEARv0DNMUEJQW/EIpoji7BWoY=;
+        b=ei6VN6teZqQzEGmRL21VlQjZT6EM8MswN1/YwmurYP2U8+xR8qDFKzftrZngAcVvmI
+         3tnvLkCKKdY+aAI0vUg6+ojzdvGpjwROzQDQ4vtPhP2n+Qv5+5a8q+ek/jKragwDvgSj
+         8nOrPVe00+7p9cC9wCI4mRhd1LNrKo377ncVOmEK5i3XoNb59j1svtqzFyAYlydDMoj3
+         smek+KCDGqrUYvPFhrUeqR5BwY6bAqMCMLEB/Xxhskha0OKbVjcUs5biZ6RDUko4PpUR
+         apNnWpRPsubXzXiuZbW1QpN0OgphzevUB3fVLjuvC5bI77qlyB7qoJvlhhHoaYViUPYO
+         Aovw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796849576; x=1797454376;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GO44iWqbjXeCx3BskxEARv0DNMUEJQW/EIpoji7BWoY=;
+        b=O2zvetcf7lhxoTjaKmVvox4lYts781hcVxEO6LXGF8bvoc+J/tl0Ntb/5bpDXijBv5
+         Gn+Bgr06go3fHJmURMXBBcvOd9ba1kGkaPfqFWvU5NnZIZ3D6HkY/fH0rjAQITryYJpi
+         j7mJh9lmJf/wPEvQOBpBe2LnCfSN8qYNNanzzY4XKQdjjM/9UrbBXxXhUyWJxrnUdpgR
+         fBI/l7duS9EGOMm/lnw8C/oZTTPnyu/MzYUgyRj7rjH6iv0AhMtRKup7+ckj/IpgTfp5
+         +wT9Hspu41AjXWpKTRfLZWITOj/kK3N68STcEiREpqIaBthZzwgR0JqT49sUM6VeCqef
+         ePYw==
+X-Forwarded-Encrypted: i=1; AL+hErEk1Pvxnornn7EtI3GZj0zGpTyfkPEyPxUZ+oHAql/TmZvHKVwaMGAzRKKuqXj3p35k+4kyOpsXVQFwuPo0@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwV+9ba7W0Gsjxdk+bjdgU5d6Ze9NqlPCNoCj5oSN4EGsdab9O
+	yCoRkhWnvk0GEZrQ1nQIC/OV9azfGguHcQFIMqkYPpg/UdYiMF/FA5oq
+X-Gm-Gg: AZFdTZeYZ/eXW4iECelkYydYhytlsO7VHXBfTIbXrK7HvUFCaVXhSX9zZI16E5PECIl
+	empIXSix4qBRzabCG13rKtX1E6hPiTonFg+kcVUH/cQzawRg4NTVPu8iMkbBD4/q+THdHVoOOV6
+	ALUgJGyZqnzGVNhFUSc+5Bom4KhAfCp6mxj9T1c5VxG0qNa3Gc5jxBrYoF5jOxKVOWUZcNe4cNB
+	1TzhgQKFkUe90syLoTPh2EycKbJHqKldZkPl+67TUtOp21Ms0zA6TP0lATCUsBbgKhikSw+n3nZ
+	IxD+5A1rILul43YphbZ3hoWar99tHJKIrMB/sEjle6iSpeZvftI1ygeK39LabFOJFQgkR3bl6oG
+	OXhiOaFUZoPutD1/2HyC7FOt3mvTeC2j0hQLn1WLsbIft95AtMLVQYvTQYNze7m5H2pWpV8mwuB
+	rE8ZhRgNJwv39MZodYaqNgqczSPOiaR7/O3LWtIGnbNqmRAtfwOJLHR2iNLr4YGLI7RXjq/25GN
+	hp72sGm3BzHckaZRSkbYAA5JK7QtzGc5GU1KqWm/Waabg+GNshvEjY7DC+AZcM3LG9MiK2Clcm7
+	oyULdNvkSgB3d/gnXYc2RNVWKEUCfNui5rf6M7oBrTA1Yicftp50gvQuqZYRrBA4OUxLL25Xw56
+	mfjKtzeA336/vcc7qb/jUfW4ln0IQPDWcjQ==
+X-Received: by 2002:a05:6102:390a:b0:7cc:b162:ea33 with SMTP id ada2fe7eead31-7db48f7e0e3mr1788188137.27.1796849575691;
+        Wed, 09 Dec 2026 12:52:55 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db4851d5f6sm1290768137.7.2026.12.09.12.52.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 12:52:55 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 09 Dec 2026 12:52:52 -0800
+Message-Id: <DNGI0HTHQOYH.126408EK6MJP9@gmail.com>
+Cc: <akpm@linux-foundation.org>, <viro@zeniv.linux.org.uk>, <arnd@arndb.de>,
+ <seanjc@google.com>, <pbonzini@redhat.com>, <jmattson@google.com>,
+ <axboe@kernel.dk>, <chleroy@kernel.org>, <david.laight.linux@gmail.com>,
+ <david@kernel.org>, <chris@zankel.net>, <jcmvbkbc@gmail.com>,
+ <dinguyen@kernel.org>, <schuster.simon@siemens-energy.com>,
+ <dsterba@suse.com>, <daniel@iogearbox.net>, <andrii@kernel.org>,
+ <eddyz87@gmail.com>, <memxor@gmail.com>, <kpsingh@kernel.org>,
+ <matt@bobrowski.net>, <peterz@infradead.org>, <mingo@redhat.com>,
+ <acme@kernel.org>, <namhyung@kernel.org>, <rostedt@goodmis.org>,
+ <mhiramat@kernel.org>, <linux-mm@kvack.org>,
+ <linux-fsdevel@vger.kernel.org>, <linux-block@vger.kernel.org>,
+ <linux-btrfs@vger.kernel.org>, <bpf@vger.kernel.org>,
+ <linux-trace-kernel@vger.kernel.org>, <linux-perf-users@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <kvm@vger.kernel.org>,
+ <io-uring@vger.kernel.org>, <stable@vger.kernel.org>,
+ <martin.lau@kernel.org>, <yonghong.song@linux.dev>, <mason@kernel.org>,
+ <ihor.solodrai@linux.dev>
+Subject: Re: [PATCH v3 3/9] bpf: Fail sleepable user copy helpers when
+ current->mm is NULL
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "James Houghton" <jthoughton@google.com>, <bot+bpf-ci@kernel.org>
+In-Reply-To: <CADrL8HXptMk8uP4CBD2fjOuMXxNxQBx0+9vQ_WuUC1X=UkaAuw@mail.gmail.com>
+References: <20261209163830.476066-4-jthoughton@google.com> <bebae30ad1c86873b94ff81f011ae4da1a01773077e26f3f6c1389be73d16dac@mail.kernel.org> <CADrL8HXptMk8uP4CBD2fjOuMXxNxQBx0+9vQ_WuUC1X=UkaAuw@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -62,22 +116,11 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axmlaLoAthLdmoP9@kernel.org>
 
-On Wed, Dec 09, 2026 at 09:01:00PM +0200, Jarkko Sakkinen wrote:
-> PIDFD_EMPTY is a force majeure choice over clone3() as Cells is a
-> namespace group with parametrized constraints. For runfd() using
-> clone3() is the only possible given that it is a launchpad for
-> task_struct. Just addressing this on surface disperancy. Both are right
-> on what they do.
+On Wed, Dec 09, 2026 at 11:02 AM James Houghton <jthoughton@google.com> wrote:
+> Thanks, yeah this is a good catch. I'm not sure if changing the return
+> value in this edge case is a genuine problem, but I'll add `size == 0`
+> checks (two of them) in v4 anyway, unless someone tells me not to.
 
-I think I should have emphasized this. I think that orthogonality is
-useful architectural property to maintain, if possible, because it
-lets to scissor from two orthogonal directions. I.e., I think it is
-better to improve and streamline the current PIDFD_EMPTY path by
-its own means. I've studied the implementation and this my neutral
-opinion on topic, or best understanding ATM.
-
-Br, Jarkko
+Pls stop acting over every bot comment :(
+-EFAULT is fine.
