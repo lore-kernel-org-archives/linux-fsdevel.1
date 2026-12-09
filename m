@@ -1,48 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828025;
-	b=2ZHrnC1cvqVP9kUnmcfxcK+j8s/nreIL523uY4J9ReORXQY+mHK8Bcgjofld9A9saEfn
-	 5yMxPBr3YGjAhVXBYSdXyf2kcy6qGLI0pnLBqLVN5P+cmD2o0/CuL0ojEqSfVI0H6ST1V
-	 7k0hDzpEICM+MZ0CHnFJcRT7PIx7p6lXAY66jQbAnV4HfotyjZ2wn0rNnbaIz7QgFxUro
-	 Qbsz6t8HHWjm/Ce6WxyDZsP7jrJJ3zukjFOsCMqviYK+qpeh2l0cCCHhD7+DIqssz7qW6
-	 ZY9nffWnHEgid1TMnN5mnNJgabYD7+vbnHIzUI6uDB7Uvy5SomLn8MfbXZBZ+0BInNQ==
+	t=1796828030;
+	b=BvdlrkX0Wa6C6VEHNxEgUtNPSWFJArtqaV2G5LbRv0FlppM+FJgGdpJI/0FYO7900ZVE
+	 WurPtJkQ03Hr3xOhwC+jMFnXml2ZgabGT2ZZl0MNhpE0iF4GMJ3GLXwP4bYQ3+8fObpgz
+	 eXM9JVJTOrp1NbKUtEqbGgyn6PkGajAfrz3dcG8goRvgi6665decINB8jnikG/HsvYHiv
+	 Ksxf9D0PbfFRNXgw939CLYDF9aNBl4FVjSzHlHPIy4iwzBR87EKuJVq+UthGQZFXeBKaZ
+	 YFgUUlVHHZVUwCwxSGKT9woHBsN1oEG00+21BeOKa6XdAucFr3BnSOHW16l/ZvsbmSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828025;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=6KVD0cMIWR92CkXbNEihDBwgybSrScUQoCTKRJfQChc=;
-	b=UqF0tX97tuISaHETMFdnaAk25elpR3HF6BTQWuD+C6lotgCkXivBnlBcQ7q/c9022HsW
-	 wAgmyKAY2BeAIu2Ir++yMDLc2T0B5K2RsyNmGZ5hhnO9iCJ9dCfmkZ2Z61cJcW53in3Wt
-	 c22dNQKIporXFSD2ax+Ip9QBrq1DU/i55H+XH4mX0nJnTGpY9MhEvlJlrFYTtExaJ41B/
-	 /2uX4Out4Vh7UdOyg0g2otMCGoxZZi7QND7x8S49aPuLK6NDpg/YDFPSiAgWbhlSxVLnt
-	 JTfLQcaLCWJ5Uh0qucV7T5PAytgiGoxX0Bs5VYqtmChswC/ciDrShCeeqh0UtW/MPvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828030;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=t5j6b4uCsnI75eFi9kcsFaJ/32oUrg0U7Xb+sTBanGA=;
+	b=0T8huuPLUxxDjR0/vrqpM2YRtcnVsuTzpUY0Y7uiRERanja8VYDoKEcNHCjqrLXMfpay
+	 irMD3Nqylzo5LJ+VL4Ilw5Lb/nGbYl3Uq5dNMJ/bdkDHo3jGcLwNTaaIAsgyNAZEccP7H
+	 oARS2qed74S4/CtmZQx4lxGQ3cUi6bnTz7dq2GmEFipAHCut6f/s56ReL3JW1bNvJFo03
+	 0CoFAhhvUu6PVBbl2D8yOnqQKHciiCzY9R8hJ5P7Qqf28a8aeQfpTgcCONiG2aA2F66MR
+	 4mfIZogeSsEiA7RDKS7UhUvWsmKXmkLeDvJMH4CCgUUJbjjLHm+j8kBCcr6q3WOLbQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBV3Eb6R;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=UlebZgrg;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 860CA606ABA6;
-	Wed,  9 Dec 2026 14:53:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD2BC60A3832
+	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 14:53:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD2BC60A3832
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBV3Eb6R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E3BF1F00A10;
-	Wed,  9 Dec 2026 14:53:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796828025;
-	bh=6KVD0cMIWR92CkXbNEihDBwgybSrScUQoCTKRJfQChc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=nBV3Eb6RIcRnh1AK0xsbozvbt1SnKoATQr3eeTDfiQLtzC94DO4z/PErihH31XYJo
-	 qTcGkKwEZUqT2H3vd/m5QBp5UGZrHOrt+K8UGit8EuR/F6pBU8gkwcPJwMApoPIGFj
-	 NR9lh4jt2ruupG4wZRS99TGc+cDuQkNBRwYrEKZnCdpqpnVD+qMCMuleZM97IbDvgz
-	 YAnA3Gs/lLeY10vePPcW4kg5yXS3l897cpmlvIR9q9ngWuJh4DXyWcXNBLLeBJAU0m
-	 CgC37ZiN0N3tUOiEi7zs9NOCPRTRcUhZekOD+cT+MSNk2lRP8nkQlw8JanJWv3YPwC
-	 htJZtHGpx4QDQ==
-From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 15:51:58 +0100
-Subject: [PATCH RFC v3 15/26] tty: add no_tty_hangup() and no_tty_detach()
+	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=UlebZgrg
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6bc4867022dso1191953a12.1
+        for <linux-fsdevel@vger.kernel.org>; Wed, 09 Dec 2026 06:53:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796828028; x=1797432828; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=t5j6b4uCsnI75eFi9kcsFaJ/32oUrg0U7Xb+sTBanGA=;
+        b=UlebZgrgwlxGUj9rOKqzcxT9dMyeQ05SXI40i+tOWyETCicNgHY9AeTlvfPml/QKRR
+         HUKYUEo/3+r3/kgW46j+QQAXp0bpui3ifgdQDMyyTC6P8ElJ2osMS2z0tNNCUvLnpX1k
+         6B81WCVJJ3FaBA593ecI29dOHrjAhVtq4cq3TcWs122Rps2MFtrFun12okyP4Bd7ZhJu
+         K4vCxG1i6CKFS6eupCx95MfhZ/UzdlMd5qInS2Ic8N+bGHhcQ7pTymv775wCqlNVUdwz
+         fSg96zYHDZainTylNlRa2+vPZmJZWgTGO4cd3ouwOYHSMjg2VVmL4NP0BfpJ6bjc/4PU
+         CUGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796828028; x=1797432828;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=t5j6b4uCsnI75eFi9kcsFaJ/32oUrg0U7Xb+sTBanGA=;
+        b=IsSTJuycoENs3oVxO/YZH0qVG/+eL3mMLaVlP9r3UoZsA7yjU/EsNNZfE+Xl8JVgfp
+         hcNYQUFxmzBLUeoAweq8SFlJnKquDh8TYwqb3EzjhB0sAawq9jLB0BZJMAekWX3/WdLU
+         4TEVzTC8VmPghQ1dt2dQzNwPcziV45y+vTIM4t2UFoRg7iVqZgiElYFNWB9QjiZtEPn2
+         yMPwiAIoC9URvhaz7M+JJ+XvVebdHasyKzKKtxXrvqkdDwfrvG+OVQkJzVsSpQo0tHKI
+         LL6DM35fz9hLPiEgD49D0x37vGnLmiGLJa03LXQJvRyZfPeEEwZLd42ODqXY5QF0gRXB
+         Tf4w==
+X-Forwarded-Encrypted: i=1; AL+hErEVkunM/Lh7ebBH+BW5O1wfDEFvEnnbE6UGr+7geslGjNiATC9d1kL1UmcOHMNMo4R4lJ/6M30qEjAOO4Fm@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCQFQKMrZ7NL5PNLLju3JvGHR96zAIwX6MoqZ6vbLZbH8MbEzM
+	pR0T3g6Z/AUIaVZ1M6jvo+qHquRjVhXsSLs1UM5TuBVja3joBYi3nTYoCaPqdFmCZDOt
+X-Gm-Gg: AZFdTZdv8p8/KhS7AenWK3cJWtTFAaN0uHVaNoIQRQRhC1HVC0lQV0qFODWhK5dEm1A
+	At8qmDpX9ixTcrpUP854uMCoNeOmZptkgjtdu4Q142SC1rKcIjmKoIIjWUSz2dmfuuXx9tsxPwz
+	Y9oFQYZY8Yb96WS9tQ6N/TJ7CKa0DJ6s5o+Lhs/893YuovlOaE0rHn46nop3tPvPv7w9MOlBYp+
+	FHUh5l4EhVqaPBVjxqy1zF9F8BPFf0jc/vD0ugDxOQUYbFFYTPmD2aM8IwDCOiikwu9Y90zAGwW
+	aENOxWEVISjxJKSjnpmO9ZmA1wY5IdELEOvIaED/DgoWDyX3khgqiwRkWN3VKBQKjd/QgRYcwTf
+	RZIyYo1ruHozKEAG6MAwbSI4Y5gTyc+iG7KcPugr4KSb2VPfGQLaL3j8JOB+1i2CgPgTsOvkPHX
+	OZ1zo7f4fqXo3SGpwgC/VL1G7siajip7pkLHmdz1A+LywFlUVES35JeF8UQMCNkWwTUSYcE6UHH
+	q+ePuAKLFc2/8MRr1Oh+67Ad0m/Yy5Ak1UocXkHj7WgWHu5uuyq8IqXqrK0XxpmJTng1gxt0c61
+	yKz0Z5jtGcMwweD/sTsJWSHyXl8oJQDLmTOj/7CgS1nhwK0zr97jEdOyqjKW2G7ul3c5zOojbfT
+	t/vMrTBM/v6GK1DcJT9uf5e0d
+X-Received: by 2002:a05:6402:2747:b0:6bc:5f9e:cf0c with SMTP id 4fb4d7f45d1cf-6be65dfb3e5mr1783733a12.11.1796828028141;
+        Wed, 09 Dec 2026 06:53:48 -0800 (PST)
+Received: from alex-t14g7.localdomain (tmo-084-240.customers.d1-online.com. [80.187.84.240])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be65e25416sm780299a12.1.2026.12.09.06.53.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:53:47 -0800 (PST)
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: brauner@kernel.org
+Cc: josef@toxicpanda.com,
+	stgraber@stgraber.org,
+	linux-fsdevel@vger.kernel.org,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Seth Forshee <sforshee@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Shuah Khan <shuah@kernel.org>,
+	"Eric W. Biederman" <ebiederm@xmission.com>,
+	Natasha Klaus <natalie.klaus@runtimeverification.com>,
+	Serge Hallyn <serge@hallyn.com>,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH 2/3] fs: refuse IDs unmapped in the filesystem's user namespace on setattr
+Date: Wed,  9 Dec 2026 15:52:02 +0100
+Message-ID: <20261209145227.114323-3-alex@amutable.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261209145227.114323-1-alex@amutable.com>
+References: <20261209145227.114323-1-alex@amutable.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,253 +110,52 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-work-exec-update_lock-v3-15-c581732d7247@kernel.org>
-References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
-In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: Jann Horn <jannh@google.com>, 
- Linus Torvalds <torvalds@linux-foundation.org>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
- selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
- linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
- David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7211; i=brauner@kernel.org;
- h=from:subject:message-id; bh=NJqvXBqdMhmBMJVeBk1RGuapnB5yAS4aJb+4UUXhJ4w=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWsrJNP3I78zRPBNyyqTVw8PNZCR6B7lUgi6Q
- vRVtQ8UPR2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrKwAKCRCOsFbVPuyx
- LfTPEACdDJPUrQ1cg/9eBG5imtPiF1FZ3YKiORyIHutSWUy3cBTxoj8wNfkR3ReOlYFZWBNsaOk
- lj42IkHyepRiuTyr8nvFlMg2Zlm8RpIScbEKCNuO0DCGzxKPTmUNr476H8BGFTsMQTsxSq0yJsI
- Xtdf65Zz/euDl9m0J8Ab+z0Kl1nvGkO/rEISKI7UZZ7GAGVnbVOdWsAIcWMEn9aeAo2t4tPJq8z
- HZNJLOFyooVtbjSYXdjad4SwDDw8vCFFtwhCuO/eeI5c6TEurbNCoxgAZzK5OdxANZZ75H+YMZx
- fnqBMoky+vF65+hhaOJ1cT1JgM5xOTpStsiAxMUtmLrA58u12SgrS5jgi8VlfQ1DP4WWn6lBK6V
- tBfOLJiW/2bnp3r0kEeM8lR6gHVcHLzeXZcwcKw/uEUbeO+YcvNUTbzhyQztJj5i28LwAmDnM+u
- vF5Jaew3P10dxTm32M1hvA98bMNBeTyCkKvMplb4c8llp8yhQ4OV1xcPgCkjUrDBtySd64njkOX
- 8V4IuK01FTTU25mTPoCLXxCvz9/aZxJVbCACx71zu1hyUfdDsakkqMgoHj+xDWm+3tXBF70ZX1g
- WYHMclqq5uliwxFYFDtjw9xdZAJvFtYtPwdc407VqWauiTbp6IaRPnEVukXAD7bgbO8eFoGGkOJ
- s6WVHKuXE/mDtJA==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
 
-SELinux and AppArmor take the controlling terminal away from a task
-that execs into a context that may not use it. They call no_tty() for
-that with exec_update_lock held. For a session leader no_tty() sends
-SIGHUP and SIGCONT to the foreground process group and then takes
-tty_lock() to detach the terminal from the session.
+Since b27c82e12965, chown on a mount without an idmapping no longer
+checks that the new ids are mapped in the filesystem's user namespace.
+Check it again, as fsuidgid_has_mapping() does on creation.
 
-tty_lock() is a mutex that tty_release() holds across the close method
-of the driver. And tty_port_close_start() waits in there for the output
-to drain, for up to 30 seconds by default. So everyone who needs the
-exec_update_lock of that task waits for that as well.
-
-The signals have to be sent where they are sent now. The task itself may
-be in the foreground process group and its SIGHUP has to meet the signal
-handlers that exec has just reset. But the terminal can be detached once
-exec_update_lock has been dropped.
-
-So allow to do no_tty() in two steps. no_tty_hangup() sends the signals
-and doesn't sleep. no_tty_detach() detaches the terminal. A task that
-isn't a session leader loses its terminal in the first step as that
-doesn't need tty_lock(). no_tty_hangup() returns whether the second step
-is needed.
-
-Split disassociate_ctty() into the two halves for that. No functional
-changes for the callers of no_tty() and disassociate_ctty().
-
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Fixes: b27c82e12965 ("attr: port attribute changes to new types")
+Signed-off-by: Alexander Mikhalitsyn <alex@amutable.com>
 ---
- drivers/tty/tty_jobctrl.c | 121 +++++++++++++++++++++++++++++++++++-----------
- include/linux/tty.h       |   6 +++
- 2 files changed, 99 insertions(+), 28 deletions(-)
+ include/linux/mnt_idmapping.h | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/tty/tty_jobctrl.c b/drivers/tty/tty_jobctrl.c
-index 37929fb56174..642bfe02417b 100644
---- a/drivers/tty/tty_jobctrl.c
-+++ b/drivers/tty/tty_jobctrl.c
-@@ -238,37 +238,15 @@ int tty_signal_session_leader(struct tty_struct *tty, int exit_session)
- 	return refs;
- }
- 
--/**
-- *	disassociate_ctty	-	disconnect controlling tty
-- *	@on_exit: true if exiting so need to "hang up" the session
-- *
-- *	This function is typically called only by the session leader, when
-- *	it wants to disassociate itself from its controlling tty.
-- *
-- *	It performs the following functions:
-- *	(1)  Sends a SIGHUP and SIGCONT to the foreground process group
-- *	(2)  Clears the tty from being controlling the session
-- *	(3)  Clears the controlling tty for all processes in the
-- *		session group.
-- *
-- *	The argument on_exit is set to 1 if called when a process is
-- *	exiting; it is 0 if called by the ioctl TIOCNOTTY.
-- *
-- *	Locking:
-- *		BTM is taken for hysterical raisons, and held when
-- *		  called from no_tty().
-- *		  tty_mutex is taken to protect tty
-- *		  ->siglock is taken to protect ->signal/->sighand
-- *		  tasklist_lock is taken to walk process list for sessions
-- *		    ->siglock is taken to protect ->signal/->sighand
-+/*
-+ * The first half of disassociate_ctty(): hang up the foreground process
-+ * group of the controlling tty. Doesn't sleep unless @on_exit is set.
-+ * Returns false if there's nothing left to detach.
-  */
--void disassociate_ctty(int on_exit)
-+static bool ctty_hangup(int on_exit)
+diff --git a/include/linux/mnt_idmapping.h b/include/linux/mnt_idmapping.h
+index 78eeef4c2996..3c9a8bb2943f 100644
+--- a/include/linux/mnt_idmapping.h
++++ b/include/linux/mnt_idmapping.h
+@@ -152,7 +152,13 @@ static inline bool vfsuid_has_fsmapping(const struct mnt_idmap *idmap,
+ 					struct user_namespace *fs_userns,
+ 					vfsuid_t vfsuid)
  {
- 	struct tty_struct *tty;
- 
--	if (!current->signal->leader)
--		return;
--
- 	tty = get_current_tty();
- 	if (tty) {
- 		if (on_exit && tty->driver->type != TTY_DRIVER_TYPE_PTY) {
-@@ -297,9 +275,21 @@ void disassociate_ctty(int on_exit)
- 			kill_pgrp(old_pgrp, SIGCONT, on_exit);
- 			put_pid(old_pgrp);
- 		}
--		return;
-+		return false;
- 	}
- 
-+	return true;
-+}
+-	return uid_valid(from_vfsuid(idmap, fs_userns, vfsuid));
++	kuid_t kuid = from_vfsuid(idmap, fs_userns, vfsuid);
 +
-+/*
-+ * The second half of disassociate_ctty(): the tty stops being the
-+ * controlling tty of the session and of its tasks. Takes tty_lock() and so
-+ * may sleep.
-+ */
-+static void ctty_detach(void)
-+{
-+	struct tty_struct *tty;
-+
- 	tty = get_current_tty();
- 	if (tty) {
- 		unsigned long flags;
-@@ -331,6 +321,39 @@ void disassociate_ctty(int on_exit)
- 	read_unlock(&tasklist_lock);
++	/*
++	 * Without an idmapping, from_vfsuid() does not look at @fs_userns.
++	 * See also fsuidgid_has_mapping().
++	 */
++	return uid_valid(kuid) && kuid_has_mapping(fs_userns, kuid);
  }
  
-+/**
-+ *	disassociate_ctty	-	disconnect controlling tty
-+ *	@on_exit: true if exiting so need to "hang up" the session
-+ *
-+ *	This function is typically called only by the session leader, when
-+ *	it wants to disassociate itself from its controlling tty.
-+ *
-+ *	It performs the following functions:
-+ *	(1)  Sends a SIGHUP and SIGCONT to the foreground process group
-+ *	(2)  Clears the tty from being controlling the session
-+ *	(3)  Clears the controlling tty for all processes in the
-+ *		session group.
-+ *
-+ *	The argument on_exit is set to 1 if called when a process is
-+ *	exiting; it is 0 if called by the ioctl TIOCNOTTY.
-+ *
-+ *	Locking:
-+ *		BTM is taken for hysterical raisons, and held when
-+ *		  called from no_tty().
-+ *		  tty_mutex is taken to protect tty
-+ *		  ->siglock is taken to protect ->signal/->sighand
-+ *		  tasklist_lock is taken to walk process list for sessions
-+ *		    ->siglock is taken to protect ->signal/->sighand
-+ */
-+void disassociate_ctty(int on_exit)
-+{
-+	if (!current->signal->leader)
-+		return;
+ static inline bool vfsuid_has_mapping(struct user_namespace *userns,
+@@ -190,7 +196,13 @@ static inline bool vfsgid_has_fsmapping(const struct mnt_idmap *idmap,
+ 					struct user_namespace *fs_userns,
+ 					vfsgid_t vfsgid)
+ {
+-	return gid_valid(from_vfsgid(idmap, fs_userns, vfsgid));
++	kgid_t kgid = from_vfsgid(idmap, fs_userns, vfsgid);
 +
-+	if (ctty_hangup(on_exit))
-+		ctty_detach();
-+}
-+
- /*
-  *
-  *	no_tty	- Ensure the current process does not have a controlling tty
-@@ -348,6 +371,48 @@ void no_tty(void)
- 	proc_clear_tty(tsk);
++	/*
++	 * Without an idmapping, from_vfsgid() does not look at @fs_userns.
++	 * See also fsuidgid_has_mapping().
++	 */
++	return gid_valid(kgid) && kgid_has_mapping(fs_userns, kgid);
  }
  
-+/**
-+ *	no_tty_hangup	-	first step of no_tty() for a caller that can't sleep
-+ *
-+ *	A task that isn't a session leader loses its controlling tty right
-+ *	away. A session leader only sends SIGHUP and SIGCONT to the foreground
-+ *	process group. The tty stays the controlling tty of the session until
-+ *	the caller calls no_tty_detach(). That has to happen before the task
-+ *	returns to userspace.
-+ *
-+ *	no_tty_hangup() followed by no_tty_detach() is no_tty().
-+ *
-+ *	Locking: doesn't sleep.
-+ *
-+ *	Return: true if no_tty_detach() has to be called.
-+ */
-+bool no_tty_hangup(void)
-+{
-+	struct task_struct *tsk = current;
-+
-+	if (!tsk->signal->leader) {
-+		proc_clear_tty(tsk);
-+		return false;
-+	}
-+
-+	ctty_hangup(0);
-+	return true;
-+}
-+
-+/**
-+ *	no_tty_detach	-	second step of no_tty()
-+ *
-+ *	Finish what no_tty_hangup() started for a session leader: the tty
-+ *	stops being the controlling tty of the session and of all its tasks.
-+ *
-+ *	Locking: takes tty_lock() and so may sleep.
-+ */
-+void no_tty_detach(void)
-+{
-+	ctty_detach();
-+	proc_clear_tty(current);
-+}
-+
- /**
-  *	tiocsctty	-	set controlling tty
-  *	@tty: tty structure
-diff --git a/include/linux/tty.h b/include/linux/tty.h
-index 833bb7b97ceb..6cb68185c0df 100644
---- a/include/linux/tty.h
-+++ b/include/linux/tty.h
-@@ -344,6 +344,8 @@ void disassociate_ctty(int priv);
- dev_t tty_devnum(struct tty_struct *tty);
- void proc_clear_tty(struct task_struct *p);
- struct tty_struct *get_current_tty(void);
-+bool no_tty_hangup(void);
-+void no_tty_detach(void);
- /* tty_io.c */
- int __init tty_init(void);
- const char *tty_name(const struct tty_struct *tty);
-@@ -366,6 +368,10 @@ static inline void proc_clear_tty(struct task_struct *p)
- { }
- static inline struct tty_struct *get_current_tty(void)
- { return NULL; }
-+static inline bool no_tty_hangup(void)
-+{ return false; }
-+static inline void no_tty_detach(void)
-+{ }
- /* tty_io.c */
- static inline int __init tty_init(void)
- { return 0; }
-
+ static inline bool vfsgid_has_mapping(struct user_namespace *userns,
 -- 
-2.53.0
+2.47.3
 
