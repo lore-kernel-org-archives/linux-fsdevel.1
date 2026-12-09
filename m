@@ -1,107 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819302;
-	b=mLdzTGWkTRopkwnGwS+RWUfhPfRiLuheKYJL9n1Dru8OBM82uXx4VWi4YqF+SjBvkrQk
-	 pJ7wsOLh0elAD5TvB2/QQhDlHfLSJ/MHu2JF4i2U+yngUTtOqYXEow3uqPjOug3lnGu3g
-	 96j7u3HLDEZKS0Hv1eqJL/+vEfUU0JW2Zn4pnCA/qHEp7hnq1z92VP09rtVITqcq6xeEa
-	 Qq130nrV3TcxczUFVBm1w9XSs9Pj141h6BV3USTtAfs5y3Q9427BfmwvterwM3BTNs8I/
-	 y/gXvKggsalreM5GXOS46eP9ikHArO1Lv35j2+maBg2TsAIT0PjXkDPaoWrmfMx1ZiQ==
+	t=1796819432;
+	b=aaFICK2jbO/FvqepjgyNd+3r5F1ggcAczvrnMr+uwvc8FpcyAxI9bcehEabsQv5lJSer
+	 5ddwxpRtz/sKzuHMDkHYoVi4qF2tszG4Ff+2VqTUIcMaRC/zFtpT/T2AIBlrzYgDupXOi
+	 bCRraIrU41F2ofJgypHtRYfewEmrCqiuzqv04LPtx+3znafpYDb3hDFAfQrbzv4aEM0qL
+	 JewFh7opXWCt/WCVoTUq4oja4l0Ss2yVpBWtGdsAkwzYn0QyJGjmPzfM2C8Flz7R7ir7d
+	 ZKDXVtWPy3T4R5P2kWt8jelbTBUseQuzGXrNv3wFx/x1bUOxkrYj2gM5Ifpgv9BCJNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819302;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jsLYP3fbOgtEZ6Pcvl8Elu1/fttUXrbBmNDX3bA+KIM=;
-	b=bh9lbjwfRkhiMXfXg/xCrSHbaxAXx7IJePlEFAdEyas5fMJ4L8A6jnmPlMWS/QU8bqxv
-	 52hCIzFQ1y03thMaGqV7KKfGRXeuYwMVuGQ3Fbrizzznu4JZUsAdoSSA1D0MR70FRyH2/
-	 mEObt1oZ6NuIrc0l+DVLC9xDp3RdAIvDQjw9XCWBZDlfS+OBXTWqlghktHiZ+CrlpFad6
-	 fewk2uEm9g2XyfgxvjLUlB3qyvcEaFE/dpsy8+W5nLT5XouAsKqcbTsjdra68EPn9hHqp
-	 /olWbv+WbFg5tyhlWTzPtgZ8B7pbpGIh/QAgiI/4+Tjv+d/ZS44nR4a0QXps6Srl7Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819432;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
+	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
+	b=AGiEm5vyG66v0S1dxmbceELJFiQe2OpT4OzlYCtdBTl0syl9rw4W517soTXdteOop49T
+	 vc1lAx+YXU5BBK5vwCsDu4npi+cAjLyX5VuJpRZgg2BixCbpyJVRPtk0CybyZnhpZ/9Lw
+	 0AaxCBgLT7dAvBQn/3P9dKHOHesjIfI5K63XGF1II7kknu2kgdqIH8Q49t04y/8dvGyYo
+	 JZsszX6i4uoJVO5N0AJnBjNDv1bxz4b26Rk1Y5s6f0KSNfaRed9CEMe3mo1O8cotWeo+n
+	 JGftDx1xD/pGA/u5VH1ywHcOes3FiND4n8gZ3iBa6r/K2T5nYuVrQxV1+fRVnPlA6PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wkXRJCDL;
-	arc=none smtp.remote-ip=74.125.227.130
-Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19872606A699
-	for <linux-fsdevel@vger.kernel.org>; Wed,  9 Dec 2026 12:28:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19872606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2761606A33A;
+	Wed,  9 Dec 2026 12:30:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2761606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wkXRJCDL
-Received: by mail-pj2-f2.google.com with SMTP id d9443c01a7336-2efc8c9ba9fso3410865ad.0
-        for <linux-fsdevel@vger.kernel.org>; Wed, 09 Dec 2026 04:28:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796819301; x=1797424101; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jsLYP3fbOgtEZ6Pcvl8Elu1/fttUXrbBmNDX3bA+KIM=;
-        b=wkXRJCDLWG52OJQZ0DcJWKi4ic9JQQ+DLIPfPNgv5lfyjyZU8bqjONCOY8nAfq76Ue
-         ULbsZaKNRwHtBE88R/ywaQkSlhxS+sApi7tTzHx3DpFrmL/oUFkO8rKaZ15q47+l3IqX
-         vLxhWkbDWMvBN6Dx7BdXa91yXN36JstNfZKMpgr1f9zUeWxRHxtKivytEu0M5wL93+o0
-         JOaOUxNUEW7uhlmmQEw9yAGQ6hhdm5PQ20YeWwwyCgfqJ7n7tVZEPj5FhVdRLE2NwRn6
-         L1NQpLKsIlsKaoLVNvslHoqScV0rE2hNjpzSKsm0ooiegC8g1qQ8+pvZEjvvD6dJFefp
-         FxLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796819301; x=1797424101;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jsLYP3fbOgtEZ6Pcvl8Elu1/fttUXrbBmNDX3bA+KIM=;
-        b=u68OH5dhrR7Xzqxr0vFez2YxGRsjs2hSfcRA/BQaWZuGcSUz4ICE2Mk/HY0rmHTGGK
-         AiItA8cDbjNzXSuf0TTaWkj6BO9XUEeaf5Ti49aQ+si6x4pt6lm8N4M4w9Er13G+huUw
-         AavPSRNWMbUxOfsyKylnFr0xNL3mhLx0/w6cj13Tx8ZvM7KCgzB9euYcqoEkX8TKDkRV
-         LSlHwdVlSSXYKtmWgSkXgbVAm5L24E5kv7V6W2My7Y56YGyDqYRW8rHkl379FxXAmBMg
-         tnBox1BZE8Lq3TYXlOylZG2DpJupS5AKeg0qW/P9tfVAT/EAj7RmDND73rLNbRBvue+o
-         M6MA==
-X-Forwarded-Encrypted: i=1; AL+hErFUYo/+GTEtu8PcIew9TMp34KXPqWzvTuQ8jyq1H9eeCq6LxlZSxc/arttyOPUvvvRwlHz79p4jPjCu4Sm3@vger.kernel.org
-X-Gm-Message-State: AB4q+uEODprOR+sE8OEHhm1DzkbSifb31uJLVzmCgUm945zPVIBoR+xx
-	Zl49WZ+NK8lp0X9cn5FXFuhClSWCfLsB9phxf88sE6jjPLgOa1miRC6+
-X-Gm-Gg: AZFdTZc+44ab1m0e8g1puIQDjRRYzaGAr+bA5h67m7nfa2uGQaI4Tapq4pJ+WJRMa4H
-	4vRcCDTXk98RmnXLG6lUStGNgLKgGTgrw893AVKYPXrAEurLUDoX+L6tMVIH4Dk97xuiJ35gEli
-	ug8hBMObCzWvncPokLP2EMxeu16xvinyT4ZFzWSAcizPQDKYSx+plhXQIpE5k8qBhl4cCRPHNNI
-	WCCXInWRwMe3TT5Z5k9e20RJLeo8Z56yMHMC39mFoQUZ2WCLAwcX3QcbDiIva6QfRGfts9ArAdh
-	eIR11tRgOh01FTHcAhi4itTOF77jt6quGJeAhRCGwK31Nh3hz4wGnPAbYb/SsDR5xAtDjAWnlKo
-	9TB+I42zj/7xzRqmDD1Darkd/itv2/jdH2bKtwdJ2d6R97znhVcseVziUO3Ijl1OTignRoWsv64
-	yWxbIxuruZTWawaY1Ml7FQgna+suwtr2JMxpJLzHLeo1wnnUOJuishMAjcvi0D8tZEyEoErShSt
-	9za8aAs5VN4aABvdrWYLXLtnjrH+FKgEO4AMg4yXngLdzgTC0eWvPis+Kr0d1RNApXue0pubv/7
-	synK/sGJbUdErEN2Ze1q1aYbpR9TZInSYvd19nKuroSuRh5Vaq3Mmp/JD4vT/Xqr4M3+Gg83Bm6
-	dHANCn8ZBYdYNnjuqHThAP4zkc+Qr36c7xHabrUG7
-X-Received: by 2002:a17:903:3787:b0:2f3:fc8e:25ba with SMTP id d9443c01a7336-2f42c55f55bmr27547375ad.71.1796819301415;
-        Wed, 09 Dec 2026 04:28:21 -0800 (PST)
-Received: from localhost.localdomain ([76.33.234.50])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b5713sm15528725ad.21.2026.12.09.04.28.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 04:28:21 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: jlayton@kernel.org
-Cc: cel@kernel.org,
-	alex.aring@gmail.com,
-	viro@zeniv.linux.org.uk,
-	brauner@kernel.org,
-	jack@suse.cz,
-	mjguzik@gmail.com,
-	dai.ngo@oracle.com,
-	zhaogongyi@bytedance.com,
-	rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mathieu.desnoyers@efficios.com,
-	linux-fsdevel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	dennylin0707@gmail.com
-Subject: [PATCH v3 2/2] filelock: add a tracepoint for refused delegations
-Date: Wed,  9 Dec 2026 12:28:06 +0000
-Message-ID: <20261209122806.87651-3-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209122806.87651-1-dennylin0707@gmail.com>
-References: <20261209122806.87651-1-dennylin0707@gmail.com>
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lIJ54+Ut;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YYP6Q8Ur
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id B21971FB30;
+	Wed,  9 Dec 2026 12:30:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796819429; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
+	b=lIJ54+UttYmwNsC4RQM6jvD+bLifaLNUfGgRxwD4AE6mpiJWZwoTJv5UhbjCGjIsLCSiUr
+	CAZ4VgbcoLpelidw4VZ+XQ457IIBLVHCZKAthiG7DBIeg7ncU0lXJgjB4uHT+6bWK71/Mr
+	7zOqXUbcfld6PfZ7miR2qv1ZNbreD5w=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796819429;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
+	b=YYP6Q8Ur7SEdcS6YHp9IEygM/LXxnvO2YhVxrMyRy4uYbKwf/NGkV9tMj0L9WhC4JLSA1M
+	YEuMHVUC7PpwxFAA==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=lIJ54+Ut;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=YYP6Q8Ur
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796819429; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
+	b=lIJ54+UttYmwNsC4RQM6jvD+bLifaLNUfGgRxwD4AE6mpiJWZwoTJv5UhbjCGjIsLCSiUr
+	CAZ4VgbcoLpelidw4VZ+XQ457IIBLVHCZKAthiG7DBIeg7ncU0lXJgjB4uHT+6bWK71/Mr
+	7zOqXUbcfld6PfZ7miR2qv1ZNbreD5w=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796819429;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=m9hoSFgRQ/JQDx70I7TNrTH6G6LGQSDoK5yaIc66jrU=;
+	b=YYP6Q8Ur7SEdcS6YHp9IEygM/LXxnvO2YhVxrMyRy4uYbKwf/NGkV9tMj0L9WhC4JLSA1M
+	YEuMHVUC7PpwxFAA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 82633134AB;
+	Wed,  9 Dec 2026 12:30:29 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id Jv+OF+VJGWuLPwAAD6G6ig
+	(envelope-from <jack@suse.cz>); Wed, 09 Dec 2026 12:30:29 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 0C306C9FC7; Wed, 09 Dec 2026 13:30:29 +0100 (CET)
+Date: Wed, 9 Dec 2026 13:30:29 +0100
+From: Jan Kara <jack@suse.cz>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, 
+	Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
+	David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+	Andrew Morton <akpm@linux-foundation.org>, "Darrick J. Wong" <djwong@kernel.org>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Dev Jain <dev.jain@arm.com>, exfat@lists.linux.dev, netfs@lists.linux.dev, 
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, stable@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH RFC] mm/truncate: handle large folios in
+ pagecache_isize_extended()
+Message-ID: <hrlwfc7xb57agn4nzeu3vvfyvl645kcs24qtjhbpggb3p2hlcx@tdsybpbhiyzd>
+References: <20261208-isize_extended-v1-1-53c546980e16@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -111,67 +120,167 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-isize_extended-v1-1-53c546980e16@kernel.org>
+X-Spamd-Result: default: False [-13.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
+	ARC_NA(0.00)[];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[22];
+	MIME_TRACE(0.00)[0:+];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.cz:dkim,suse.com:email]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -13.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: B21971FB30
 
-...to see how often F_SETDELEG is refused because the inode was
-recalled recently, or looks like it to the bloom filter.
+On Tue 08-12-26 10:13:18, David Hildenbrand (Arm) wrote:
+> When growing a file (extending i_size), pagecache_isize_extended()
+> write-protects the folio whose page the old i_size straddles, so the next
+> write access through a shared mapping will properly trigger
+> ->page_mkwrite().
+> 
+> This is required for the filesystem to prepare blocks beyond the old i_size
+> before user space can write to these blocks.
+> 
+> As soon as the folio is dirty, we assume that the entire folio was
+> prepared and can be mapped writable without going through
+> ->page_mkwrite().
+> 
+> However, pagecache_isize_extended() was never updated to handle large
+> folios: it only looks at a single page straddling the old i_size, and does
+> nothing if the block size is at least PAGE_SIZE. With large folios, a
+> single folio can span multiple blocks beyond the old i_size, and we miss
+> these cases.
+> 
+> Consequently, we can end up with writable PTEs mapping pages of a large
+> folio beyond the old i_size, without ->page_mkwrite() having prepared
+> the corresponding blocks. Stores to these pages don't trigger a fault,
+> the blocks remain holes, and writeback cleans the folio without writing
+> the data, resulting in data loss.
+> 
+> Two examples where that can happen:
+> 
+> (1) finish_fault() maps the whole large folio writable after
+>     ->page_mkwrite() prepared the folio only up to the i_size it
+>     observed, but i_size got extended in the meantime. See
+>     set_pte_range(). For PMD-sized folios, finish_fault() maps the
+>     folio through do_set_pmd() even before commit 19773df031bc
+>     ("mm/fault: try to map the entire file folio in finish_fault()").
+> 
+> (2) change_pte_range() batches PTEs of a large folio when restoring
+>     write permissions, and can_change_shared_pte_writable() considers
+>     all of them writable if one of them is dirty; but the other PTEs
+>     might map pages beyond the old i_size that were mapped read-only
+>     after i_size got extended.
+> 
+> Reproduced (1) with ext4 by racing the first write fault in such a folio
+> with a write() beyond the folio that extends the file: after fsync(), the
+> blocks beyond the old i_size remain holes, although the mapping was used
+> to write to them.
+> 
+> Reproduced (2) with XFS with 4 KiB blocks: write 64 KiB to a file to
+> get a 64 KiB folio, truncate the file to 8 KiB while holding a folio
+> reference so the folio is not split, write to the first page through a
+> shared mapping, extend the file to 64 KiB, read from the sixth page, and
+> mprotect() the mapping read-only and back to writable. Writing to the
+> sixth page then does not trigger a fault, and the data is lost after
+> writeback. With CONFIG_MEM_SOFT_DIRTY the soft-dirty bits must be cleared
+> (e.g., through /proc/self/clear_refs) before mprotect(), as PTEs with
+> different soft-dirty bits are not batched.
+> 
+> Let's fix it by write-protecting the folio straddling the old i_size
+> whenever it extends beyond the first block boundary after the old
+> i_size, independent of the block size.
+> 
+> Use the maximum folio order of the mapping to avoid the folio lookup if
+> no folio can extend beyond the first block boundary after the old i_size.
+> In particular, using this, nothing changes for mappings that don't support
+> large folios.
+> 
+> While at it, update the comments in netfs and exfat that refer to the
+> old behavior. Note that netfs_clear_stale_isize() already handles large
+> folios correctly, and exfat does not support large folios yet.
+> 
+> This has low urgency, as it is harder to trigger. Still CC stable, as we
+> can lose data.
+> 
+> Fixes: 6795801366da ("xfs: Support large folios")
+> Fixes: 19773df031bc ("mm/fault: try to map the entire file folio in finish_fault()")
+> Fixes: cac1db8c3aad ("mm: optimize mprotect() by PTE batching")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Suggested-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
----
- fs/locks.c                      |  4 +++-
- include/trace/events/filelock.h | 22 ++++++++++++++++++++++
- 2 files changed, 25 insertions(+), 1 deletion(-)
+Good catch and overall this looks OK to me except for one thing:
 
-diff --git a/fs/locks.c b/fs/locks.c
-index 5a3aef8c7519..7d7d0a2bc5b4 100644
---- a/fs/locks.c
-+++ b/fs/locks.c
-@@ -737,8 +737,10 @@ deleg_open_conflict(struct file *filp, const int arg)
- 	list_for_each_entry(fl, &ctx->flc_lease, c.flc_list)
- 		if (fl->c.flc_file == filp)
- 			return lease_open_conflict(filp, arg);
--	if (deleg_blocked(inode))
-+	if (deleg_blocked(inode)) {
-+		trace_deleg_blocked(inode, arg);
- 		return -EAGAIN;
-+	}
- 	return lease_open_conflict(filp, arg);
- }
- 
-diff --git a/include/trace/events/filelock.h b/include/trace/events/filelock.h
-index f11284be01ea..4b2099466875 100644
---- a/include/trace/events/filelock.h
-+++ b/include/trace/events/filelock.h
-@@ -275,6 +275,28 @@ TRACE_EVENT(leases_conflict,
- 		show_fl_type(__entry->b_fl_type))
- );
- 
-+TRACE_EVENT(deleg_blocked,
-+	TP_PROTO(struct inode *inode, int type),
-+
-+	TP_ARGS(inode, type),
-+
-+	TP_STRUCT__entry(
-+		__field(u64, i_ino)
-+		__field(dev_t, s_dev)
-+		__field(unsigned char, type)
-+	),
-+
-+	TP_fast_assign(
-+		__entry->s_dev = inode->i_sb->s_dev;
-+		__entry->i_ino = inode->i_ino;
-+		__entry->type = type;
-+	),
-+
-+	TP_printk("dev=0x%x:0x%x ino=0x%llx type=%s",
-+		  MAJOR(__entry->s_dev), MINOR(__entry->s_dev),
-+		  __entry->i_ino, show_fl_type(__entry->type))
-+);
-+
- #endif /* _TRACE_FILELOCK_H */
- 
- /* This part must be outside protection */
+> -	folio = filemap_lock_folio(inode->i_mapping, from / PAGE_SIZE);
+> -	/* Folio not cached? Nothing to do */
+> +	/*
+> +	 * Look up the folio containing the last byte of the old i_size.
+> +	 * Nothing to do if there is no such folio.
+> +	 */
+> +	folio = filemap_lock_folio(inode->i_mapping, (from - 1) / PAGE_SIZE);
+>  	if (IS_ERR(folio))
+>  		return;
+
+Why have you changed the lookup from 'from' to 'from - 1'? If the old
+i_size happened to be rounded at the folio boundary, we really want to look
+at folio at index from / PAGE_SIZE. Plus in this case we don't really need
+to zero anything which I don't think your conditions now detect (previous
+this was handled by "bail if !(rounded_from & (PAGE_SIZE - 1))".
+
+								Honza
+
+> +
+> +	/* Nothing to do if the folio does not extend beyond that boundary. */
+> +	if (folio_next_pos(folio) <= rounded_from)
+> +		goto unlock;
+> +
+>  	/*
+>  	 * See folio_clear_dirty_for_io() for details why folio_mark_dirty()
+>  	 * is needed.
+> @@ -931,7 +948,7 @@ void pagecache_isize_extended(struct inode *inode, loff_t from, loff_t to)
+>  		end = min_t(loff_t, to - folio_pos(folio), folio_size(folio));
+>  		folio_zero_segment(folio, offset, end);
+>  	}
+> -
+> +unlock:
+>  	folio_unlock(folio);
+>  	folio_put(folio);
+>  }
+> 
+> ---
+> base-commit: f29bc496032191a1ba7a827124014d40ec2eb8bc
+> change-id: 20261207-isize_extended-99b125cd577c
+> 
+> Best regards,
+> --  
+> David Hildenbrand (Arm) <david@kernel.org>
+> 
 -- 
-2.43.0
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
