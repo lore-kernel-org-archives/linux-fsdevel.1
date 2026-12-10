@@ -1,67 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912809;
-	b=ci6dkUipJvGb3YrGk6gqxHZbdtV1nRjxXCPBARd2PtEXXi0oAMwUBQ/l4QLMzpB9ugt6
-	 F3dMP9w375M+oNdXrznU09fsgHGREgoV8eI0PxCU9FEfIRbNgePA4CPj1MJkx2uRFY2Kb
-	 47xTE2toD8CdLIW7GQP9XQTCFb2NnceJaerGRr5oXfULTqQCJk9Cxc/+59Hr9YF4FwSSO
-	 K1BX7FuQjoSU6QGE9u9kNbDH99K/Y9oVssJZXue7qV7Q4+ZwI/p3kp9qlr87MyvMrO9a0
-	 SwFdOpvt+tvjny6eH5l3Q8C7Sml9vaukYVA+xN2mHKX+2lWkv9RvLvgmMWFVPC5p17g==
+	t=1796912880;
+	b=ZR4IlywDeqwDZ0+Vd8V1EbXm7B9K6+l1Njr52bzdl4FGMVrxVYLR2Ym/6I7Y/NnAv7nf
+	 r7kfgQOKGPDBBJW0IbBRFAiTirOvw+1ebzoxs+sV1Ua0cUKhON01fYhavZuwI55AQ5U+y
+	 ZxPuCDKTm7d5aFW7g++rz7ds/7uCUXSk8pmwnwscolGH5hdMVX4bKsfeSp3B32tGCVeUY
+	 t+ZDzm7PZ3verIeX1sxKkoSlSaFfuIRXkaYC+AquelpG2FvEfyNtOxP+X/aDDmnV4wruN
+	 wZK8SQVAmgzOkEudJS+/aJQiZjyPHVs7JDov69LuenUIZObTZhUfsIgalUrsFlk/7Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912809;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pdfLAVvUElXJBks5pHJYj7iBhHUT+OltpLjfnZvcrzw=;
-	b=edNJl0muDDF9C10yZoiIyLPLI89hyK2UtOEpzEzHN5cSp5SuIkZlLKaKyN9iSaqRGjC8
-	 leiHXT0BLv+TGCjrZlAlfKN0heb2LjC/Y+hVaGV2NONFrAlQhIOOqqHZ3cA7VeZCPMnsG
-	 dSLAGpN9bvjQIn+KhbpJD2RcQfQZeykon7liATqkrLOWLjQXZ+dhTA7HDxxTgBBFbbKVr
-	 GR1mO9mJ+v2Tir+qJ7zNsVsEYDFM5IU1wO4SNjIhQh84OSVZAegrmiMZutI1nSn2nmV3V
-	 14kANnar8dB7ZnP7MLM2/93fC5L+aKYAFhd6qBswR7xmPH0RP5TYEGsMWjMpx5zLjHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912880;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=z3cA3JWSWSuMYAGL+M5nZbPJOqSM3KHXOMRNZuqnWpM=;
+	b=L56Owv9AGy+xkv4sPLEIEEZ4Sborww2SxjvryxkO1R8Ph36eVHJlC0YTH9fvMlgknaA9
+	 zaBbJseyXovLZ2FSfvcaOXIW6ctTYQwtknLWCbQEAuvM0hHguUg/A+ZwPYGa2hs7VMQ0j
+	 6MGjK8/kivA3oOCH0ZHp4/s2WlGs3p9aHYVrVcx3aU69oaM4WeWB+ZlMtQ/J6IO0NE9+U
+	 U5YQX7eMNKrJxYyM79n8SlGpBIeLpSkVXwKJZCh5qKxlf99PTg6/ihtyMhA6Nyl0xf4bW
+	 a/SLR60BXYzVXd3RsUafWlenvASHgs+uRei/1pE5DnjW/D2/iZ36XuQ6rU/2VmVWlDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiQ2BERJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SQaUzzeJ;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D9D606A31D;
-	Thu, 10 Dec 2026 14:26:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B4F0606A31D;
+	Thu, 10 Dec 2026 14:27:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B4F0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiQ2BERJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8E4A1F00936;
-	Thu, 10 Dec 2026 14:26:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912809;
-	bh=pdfLAVvUElXJBks5pHJYj7iBhHUT+OltpLjfnZvcrzw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eiQ2BERJ8Xb+c4XKjTh7Mtfb8tdGts/EEFIDKANs9a2YWw9LAfI1Ufj68ORMjeda8
-	 RooYDRzltkccgz5GnQHxGTzpywp+Ek+lDTC3IGN2cyDE4t+2Tsim3yQcA3UrmKHt73
-	 v2SFrqIL/98qrYvaTnKP4r+rmZkFuOaN10Lx2r+wIbNdHObebjneBi2xuVJP9Vhk2/
-	 hKyakbbcb5E+knmf2SmbMR2UyCmVKBUplxoxyM0EiyP/fCXYXHW4/Q/x589Isqqisj
-	 JMVyBR4ykMbT4PAsVAM5yPYaJadRFA7gg+I24uvbnFAhZtA3x8LgPTUVQhVX//RltP
-	 XlnEgw6R3CvIQ==
-Date: Thu, 10 Dec 2026 15:26:41 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Andy Lutomirski <luto@kernel.org>
-Cc: selinux@vger.kernel.org, apparmor@lists.ubuntu.com, 
-	"Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Singh KP <kpsingh@kernel.org>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, Linux API <linux-api@vger.kernel.org>, 
-	containers@lists.linux.dev, keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, 
-	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-Message-ID: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
-References: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
- <20261201-raufen-belieben-seegurke-8f2da01d79b0@brauner>
- <CALCETrUM=gdZBmVkx0T0Vf+hLmqkgPDbUTnLW17dEaiK5DhMdA@mail.gmail.com>
- <CALCETrWV++G_o_NaThrMM7e4AQ4cduBC3bRuiCHpm3MgReW1Wg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SQaUzzeJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796912880; x=1828448880;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=z3cA3JWSWSuMYAGL+M5nZbPJOqSM3KHXOMRNZuqnWpM=;
+  b=SQaUzzeJMKMGkOIXi1i4WO87rV0hMdKf5tP+43e/NEpsg24TvmfUzTap
+   cyznXrO9dCsBm171MOXUsnZl1gpmif8vnYl55r7O97YhOj/101sxLIbDC
+   YcoPbr2uwKNqezVLmQE4Fn7PGuM2jD5fY6FRgQvmUP3gF6YzTUfU5ClRN
+   DcaDTQYq709P6t7MFg1kQsT0J4XAeMBXaksJpX4wjfB/uZB5bBdDCda7v
+   MhHsrQ99yGpZa/rxy8a/WSE9Vd5sb13hAY2t2VospE13NBp8Q3jM+9jE4
+   R4KZzbLYEE0/IIdOzoDdPbGD+LFZ6TZSVzAlpwaJF/43x2cNnJV0dHdB4
+   A==;
+X-CSE-ConnectionGUID: Oibc3OJtQGej7TdSE4d6sw==
+X-CSE-MsgGUID: Ym89wQg1QF6nGzzHEXN/rA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6021671"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="6021671"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:27:46 -0800
+X-CSE-ConnectionGUID: noGvHtt2QYC5SMD9gsG89g==
+X-CSE-MsgGUID: IejK893TQi6QKofg5tTYPw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="15553496"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:27:42 -0800
+Date: Thu, 10 Dec 2026 16:27:40 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	Petr Mladek <pmladek@suse.com>,
+	John Ogness <john.ogness@linutronix.de>, printk@lists.linux.dev,
+	kernel-team@meta.com
+Subject: Re: [PATCH] docs: filesystems: proc: Document the nbcon flag in
+ /proc/consoles
+Message-ID: <axq23AxeeYscXREW@ashevche-desk.local>
+References: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -71,27 +84,29 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CALCETrWV++G_o_NaThrMM7e4AQ4cduBC3bRuiCHpm3MgReW1Wg@mail.gmail.com>
+In-Reply-To: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Tue, Dec 01, 2026 at 02:38:33PM -0800, Andy Lutomirski wrote:
-> I'm thinking that this isn't a problem (except with LSMs, and I have
-> that covered).  So I actually suggest relaxing the rule so that
-> CLONE_PIDFD_AUTOKILL | CLONE_NEWUSER | CLONE_CLEAR_NNP is also
-> allowed, mostly for consistency.  (I'm less comfortable with it
-> without the CLONE_CLEAR_NNP part because that would bypass LSMs, at
-> least the way I've structured it.)
-> 
-> What do you think?
+On Wed, Dec 09, 2026 at 04:26:48PM -0500, Chris Down wrote:
+> Since commit c83a20662dd0 ("proc: Add nbcon support for
+> /proc/consoles"), /proc/consoles shows an N among the flags of an nbcon
+> console, but the table in proc.rst was never updated. Let's do so.
 
-Yeah, that sounds totally fine. The caller owns the new user namespace.
-Which means they have CAP_KILL over everything. So they can already
-kill(2) whatever autokill would kill.
+...
 
-And the child can't circumvent this by exec'ing something setuid.
-bprm_fill_uid() ignores s*id bits when the file's owner isn't mapped and
-an unprivileged caller can't map host root. And fscaps only grant
-capabilities in the child's user namespace.
+>    > cat /proc/consoles
+> -  tty0                 -WU (ECp)       4:7
+> -  ttyS0                -W- (Ep)        4:64
+> +  ttyS0                -W- (EC N  a)    4:64
+> +  tty0                 -WU (E   p  )    4:1
+
+Does this excerpt hold the syntax (exact tab and/or spaces, et cetera)?
 
 -- 
+With Best Regards,
+Andy Shevchenko
+
+
