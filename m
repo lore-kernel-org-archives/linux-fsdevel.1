@@ -1,63 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928318;
-	b=eGONwmY04xi9SP8EFtQQ+TvmvlJlybN2sjgpZLriiVsecxpChIZ5sQYF4lcu4ci6gkAJ
-	 D11gJjO09rllUxRFqulDfpwkIzDqbgShuxYy/9RbhXV53fudGueqfDCB+S6pE5g2y884n
-	 tDQSeYE5uBoqiNsFvWHiq+h7QnrAB6SgXpHzrED6U5r1pYT0ew5xBdSOxoYMMFQzTrfBO
-	 Qp1eKzUnsUPClJO8bvOx6n30vEQZrI71RPW/lJ591kL6182vBzjCoqCnIpJX1Psc+TA/B
-	 Xz8u5EnqyKUF6KrLLxOQ/VC8srjsa1jl9NCBOVHJp9woGJk2SlvLyfUDd3GicBHomTw==
+	t=1796928572;
+	b=VjPaCWxcOdPU5SioRu8ljJZI/mYjUCA68srE2N62GZDhwlYDVunT3b/Q/MXv0y/kvUNV
+	 IcLrmzfHSgYZF5oV2fyttR8hFAVV8k5br/u2LZyQdxc46z0oTr7iSoi8aENhAKq09fQaA
+	 vQOz9yQO+KlQRWtQHsRTpNJ9Mo5lZnhvqnCDybXW2eS7z5EYZlV+ibs0wNuST7PvaMl0q
+	 PH8c4Fm6o/17f5mZX8FJxBYHdeoePUyUAf/XZAE4p/c05kuBkVcuLC7R831cuWo8by15a
+	 IWVbeL/k2RGf01Z8FAm1z0inu+WXUs8PUlo8TtWR8fhRJgUWPhzCR6HRRTpOnygPRrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928318;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rOo2rxHEMfamds8INqIeyVuOZeUZGNZqYMbwuAPOBTA=;
-	b=HiVbS7nD/K8ZDiFa+Su8jvPRGvC4FGylNSySaRcnRgG6JGR78Nhgd5HM0Pe0xbIkvCjE
-	 cv99cAnlC6QycMdj9e+0sUuD+bd2+qwNn3rP/eZH5JNWoYdZTIuQ1ymiiVgdn6q3DEc41
-	 AUzstHaIvFYQz6E4l0+Za1NBisvPcf5UcT7j2/3kz9eptTqEZvJYnxRzwJIdZVE92zI1U
-	 U89NmWiJCM9igeozggaFfX7Pj1yWEvGzRoaKk9kvLfVVNdPgRwMjSYpnICHyszOk67s20
-	 tXnKmznvvO8sbFX+5yeQPMKbF89jOm8sGc/Fkh29H6bc6fTfJFlMJqh/vs56y5U1WEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928572;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1KxABoKVCGP2HYEB1ZzO2ZyFHoWz/ePFT5lo9odz4I4=;
+	b=TkoahaAto0Nl5DlKTte+e2RYu2AN9H5PZA8tZ1gguGNwQGBoC9f1Z97jfxZVdjd/sH5g
+	 yq2OVdnCk57VObyEaVe3FqFp/f62F6THFiNzwLOcz+z9w5n404EEK1oB9H2y4MbdIEmEY
+	 wiJfioOt1oXSIPZuHZyrS2Xw2LYU7tqtftI8z91a2BninhymQHF1Myr009Fo/XRQyZJPA
+	 B4t9k4k7LB+T1jsjLlxtkADYNHHq7BqnSJffNw/vntFOAbg6iZOzSXp95N5sJKks7QUBd
+	 4fBOs8t/w0LgE8WtRmwACfmTunkpKZsoKhU6FkH7xEZFzREa9RFZqJiNcpwdb0VtleA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=o3+dh1gf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YAhY/j/w";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B24606A327;
-	Thu, 10 Dec 2026 18:45:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0BCC2606A31D;
+	Thu, 10 Dec 2026 18:49:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=o3+dh1gf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADC861F0092B;
-	Thu, 10 Dec 2026 18:45:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796928317;
-	bh=rOo2rxHEMfamds8INqIeyVuOZeUZGNZqYMbwuAPOBTA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=o3+dh1gfISAlqzJAWI9gt+BTFwnO00hrzG1bRSmjtBDaoWkir5ZsYFCQNNlpi1nMy
-	 5UBeuFt4+eZ0S2QdcTqTQUg5hJS+D/E1P3+A5jiShTWaWNOY4asgiUCSqwL1UsHw8N
-	 VXg4DNtAPfXUDWh8HUjvs7afacGlF2VIIW/B7VuM=
-Date: Thu, 10 Dec 2026 10:45:16 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Chris Mason <mason@kernel.org>, ljs@kernel.org, linux-mm@kvack.org,
- liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, surenb@google.com,
- mhocko@suse.com, jannh@google.com, pfalcato@suse.de,
- shakeel.butt@linux.dev, oleg@redhat.com, kees@kernel.org,
- peterz@infradead.org, mingo@redhat.com, juri.lelli@redhat.com,
- vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
- bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
- kprateek.nayak@amd.com, tglx@kernel.org, bp@alien8.de,
- dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
- ning.sun@intel.com, ardb@kernel.org, ilias.apalodimas@linaro.org,
- tboot-devel@lists.sourceforge.net, linux-efi@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm: make mm_count an atomic_long_t
-Message-Id: <20261210104516.95c9db0b756099b8c0d9dc6a@linux-foundation.org>
-In-Reply-To: <5a40575a-3340-4daf-a711-f702f6e5f8bc@kernel.org>
-References: <20261209214808.21440-1-mason@kernel.org>
-	<5a40575a-3340-4daf-a711-f702f6e5f8bc@kernel.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YAhY/j/w
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2CB1A1F0092B;
+	Thu, 10 Dec 2026 18:49:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796928571;
+	bh=1KxABoKVCGP2HYEB1ZzO2ZyFHoWz/ePFT5lo9odz4I4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YAhY/j/wl3rComu/KAEDAAAMeFqXS484MfZrocdocS9ySuG9DDbvN0A49yxakJ5iO
+	 Q20ntG6eD6LyYHKEqQA+UphYeMQQVna2UIv2Vp6343X4fphm2jQtO7b1o2BL0fG1My
+	 HFr4QRhT6R4OhIfK9xu/qkXsU3YalB9DUyhuNTLY+ZjIV7O4F5SvuKZ35qIYK5OezH
+	 bS8iV31WbJaHsZDy197/BOZW2xaLytQT6Qbe5O16Lef0hYhbwWtMEPeI12RUZ90x9V
+	 M9w331AU2+wU9LT9FBtsGQliKxMx43wKFI4Vo5o+J1ptZBZAZA4sQLZV1FtLwlE1wN
+	 +85sjk4yUd0aQ==
+Date: Thu, 10 Dec 2026 20:49:27 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
+	containers@lists.linux.dev, linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
+Message-ID: <axr0NyxXtY4UpjH1@kernel.org>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
+ <20261210-navigieren-gondel-sitzgelegenheit-0c14e6f83929@brauner>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -66,56 +115,31 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210-navigieren-gondel-sitzgelegenheit-0c14e6f83929@brauner>
 
-On Thu, 10 Dec 2026 12:54:13 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
+On Thu, Dec 10, 2026 at 01:50:55PM +0100, Christian Brauner wrote:
+> And stop brain-storming solutions on-list.
 
-> On 12/9/26 23:00, Chris Mason wrote:
-> > Once an mm_struct has more than 2^32 references, mmdrop() frees it
-> > while it's still in use.
-> > 
-> > mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow.
-> > Files like /proc/<pid>/mem hold a reference to the mm while open:
-> > 
-> >     open 2^32 such files
-> >       proc_mem_open()
-> >         mmgrab()               /* mm_count wraps back to 1 */
-> >     close one of them
-> >       mem_release()
-> >         mmdrop()               /* mm_count drops to 0 */
-> >           __mmdrop()           /* frees the mm while it's in use */
-> > 
-> > The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
-> 
-> Yeah, requires a bit of work and quite some memory but this should be possible.
+Thanks for the response. I'll go this through and improve the test that
+I've been developing for artificial concurrent runs so that the state
+graph has chance to end up some of the conditions. By doing that the
+feature will improve along the way, or shows that it is not feasible.
 
-mm_count is ____cacheline_aligned_in_smp so this won't grow mm_struct.
+I'll make the test itself run with mainline, with runfd, and later on
+with cells.  I can test runfd and cells even  with the same running
+kernel, which gives fourth test target.
 
-> Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-> 
-> We should definitely CC stable.
+Some of the issues in this patch set that you mentioned have been fixed
+but it is not the main focal point anymore. It can passively improve
+in the process.
 
-How come?
+I have a few possible bugs written down that I need recheck outside of
+this feature (or actually source is yet to be confirmed). One of more
+obvious looking I posted already yesterday for vdso/timens, which popped
+up by reading call traces of test, not through failing test. Sent it
+just in case, not 100% sure but at least Sashiko confirmed it.
 
-It seems pretty theoretical and if someone is permitted to open that
-many files then they can blow up 32-bit counters in vfs (dget(),
-mnt_get()).
-
-Unfortunately systemd went and set /proc/sys/fs/file-max to LLONG_MAX
-so there's no protection there.
-
-> commit 44926897b6c21a5fc2ab034bf0b72d358309655c
-> Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> Date:   Tue Nov 24 12:26:19 2026 +0000
-> 
->     mm/vma: drop mm asynchronously in vma_start_read()
-> 
-> 
-> Which makes this easier to go through Andrew trees. Or I Andrew defers Lorenzo's
-> patch to the second week in the merge window.
-> 
-> @Andrew, just let me know.
-
-I grabbed it - easy merge.
+Br, Jarkko
