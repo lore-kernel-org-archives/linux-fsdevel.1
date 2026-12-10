@@ -1,61 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796874494;
-	b=0mdIgGU2zKmO5silTcCj+WDZfL7nwL9tD7nmk551wqi35kBOcK1K4wCB4xkrwQIk7aHv
-	 ci9S/4CQIz1wHO00f/Uqf/XUTNzNERwwT9zI8bDgOJO01/Xb0esVaMr7pyJM6KfSHJGqf
-	 L97aWfrGlZ1UGSeDPBapSp0Rq7EtW+VLYYUFWDd0QzUbJ+D7UkBzh1Wi6tBCHooI0ri7g
-	 EIKB7XTBpqAL286B/YcXcBRZLdzITp0pHpnNFE30EDGeTG5neiZ5AsR7XOwT+LGqBIU2n
-	 LvavFEm+bKpm3hu2TWytA/yIK75kFOJdStgvPiV2AESLF5YyiQlYe4syWmyWpz+MvNA==
+	t=1796874553;
+	b=V5DZvYTVZjWWo2P7hvzaiybHOHqPN7ZSDkEzb/DFhLN8rRIG6xnKSCRLaQdENNK043Rf
+	 sRq8o+s67FpzkbKwPM9+dZUNUDBNOgnV08TDwuMIuFupe+EwhkxZch8OmTOn7FiUSswo3
+	 KrdBXvAVy5qNHu+p6xQinHdUMEVvmGp/hvFzV7HDeFjcR0kYl+HAZGk+MZgZByuA529pd
+	 gX6NUFRGKhBQOB6a3bg8007QK9x3883COFUfQfUefjA8smWJ4Q8hQ0Uua4DNhUgdB9HC+
+	 BPlUd4+L0l7dn6v2IK9F+u8YOaw6FxYsg0T9mqOS7MTcOpIPk8TQ1kjUUBs7cYxJe9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796874494;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=LKKm9PIW7sdFWs3ijqWHI9R2lBkjwctPRXZGrW84HHY=;
-	b=ZVMTnX4X6JHNf9Tcw63i8lbnJ8tM+YGlG5f/1gSP4bfmDzXi3c/C5oon0pIo8QXlK4b2
-	 XvzY1ZTwzrlbNIlRBz9oFPJssgC8zMfXBHgBcjUyucTjsGhj96evv0bEBdQeNOPpq4kL1
-	 6FzZ7QQVs80K+MuvqCwcPu2vO+/zDtuw/2X2k/PebA4h8naw4ZLPs3b1wV8ZssNErCaLC
-	 ubVqQ759l6b2/0+f8MCMNpOlXg9gg1hf4ATFOx3PxgTVeeaZMcmaBvp8F5UznqWi9nalv
-	 41/W4RYP8HPUschnnMHdMwMTx4bwON4J/aZmkSNch0CY9pODsR3vKr1cVpEj61ktwVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796874553;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=8XRgpeJg4wpelRN7QsiwGuAbPtmziZziSOc5O4i7TR4=;
+	b=NHaxZjsPLS1aTgQpxSakKmbw/7K+IlHHM38qJzL59H7MBsi6e1KNhR+jX6uCqsnHGnvK
+	 Clb5BJHggOtJfMDXrRQdgEch1WSb3yzUTr6Bv7qJ+2MGx9lUg0VBbvoLi0k7Q7/tQ35DB
+	 xEfSwmnzurx+a9y+NZs5fXH45oP60h5tBjuoZwuk4tO0l9M1nYcuSV7/2EqPG4/FEdluO
+	 WGUxy3pUWaM9m48jj7P8nz7u3yHQwA5Iabw23H7v5pjE25uDTPOp0SwvXEDEE7XT22d0D
+	 3fPnl5Be9lFntfzToT7X0fPiYw9yFXPBCOaoSlN07CmdY2M58SaezAL0W3eTbhx3ISg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DRGZXVdD;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=auyqDitS;
+	arc=none smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38EBE606A327;
-	Thu, 10 Dec 2026 03:48:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38EBE606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDDDC606A327
+	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 03:49:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDDDC606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DRGZXVdD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=LK
-	Km9PIW7sdFWs3ijqWHI9R2lBkjwctPRXZGrW84HHY=; b=DRGZXVdDvYvLiD0HEw
-	4Z/oAGyj7T/0M9z52oUypFnOw35LoPufHZw2Rc5A9cmz+fWD9B/BgRc1AXLs2d02
-	VnTBFPDBXdiXXbXAgsgEgpEcIJGeKsFjG8R+CFeK26SC5/dX1+yqRdLTxF1zw7ev
-	0jnD/JqXNryASHJCqZ7lypzys=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3H4btIBprHdudNg--.41985S3;
-	Thu, 10 Dec 2026 11:47:58 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH 1/3] fs/ntfs3: validate redo/undo ranges in log records
-Date: Thu, 10 Dec 2026 11:47:53 +0800
-Message-ID: <20261210034755.18-2-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210034755.18-1-shxzhaosr@163.com>
-References: <20261210034755.18-1-shxzhaosr@163.com>
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=auyqDitS
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67be1e468a8so1248354d50.0
+        for <linux-fsdevel@vger.kernel.org>; Wed, 09 Dec 2026 19:49:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796874552; x=1797479352; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8XRgpeJg4wpelRN7QsiwGuAbPtmziZziSOc5O4i7TR4=;
+        b=auyqDitSt0VDEhOpwkq3K/ZrTJ/SVyyFEQI7INSmasyfa+WZNHifk4k5gWLzGCzGM/
+         hPYJFHR5CwGCVb6l6Xtqs2w39bMk3r198x8wXbQMeq+8BYBjeIV2RKbIvhI28nYJ/SoT
+         W4TM2iRiArCFYxjA8kAIqh7iCjBJTCpZy4t9M=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796874552; x=1797479352;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8XRgpeJg4wpelRN7QsiwGuAbPtmziZziSOc5O4i7TR4=;
+        b=R5qk3WJ+Iq+uu26yRHlTItXkL3c5vDBXorIa7EdAI0pEq7dlKqEW2lKr3RPfBYPfB2
+         QMm3IIBBdv9vho2VcV3US+p8n/OrypjkWlDB55FIpsXAoV1v1j+AxplT7cJa74r5P/FB
+         pDEITil73alx5BvqWMLXULqDeKE3GaEG+vIu/N780sGUgUGgin/bb3GO7sbM+FOcAATT
+         FJrXnkSYwRmLHXEOt076pjg5PocOuG8klKTUA1Ly+4bx8n1jVepT+URH1G7EpoSljVho
+         Yed00yEXghAzpVszqUowJyyvLjVpU9hWrRIyjKPlnM56byoUgTADILL08IRn22LI30wW
+         OFgg==
+X-Forwarded-Encrypted: i=1; AL+hErH7FnrUbHIwOQqKma3xEIptlSKqujtqoyr3Pw0HRo44VExtgLosvokory1fPoi9oHgIeTs7kBaUYJvwnK2s@vger.kernel.org
+X-Gm-Message-State: APuU4Z9D5SQaaQRZl4qrZ3dunfm4T/zRClQ05Aqo4Axefpuv3fsqDTk5
+	EXwH0Z9UfDOhrsMGEKO3XSuEgzpRPeNm6ZfK5Vy9bjziyK0Z83Z7zkcX445nMPAcBdo=
+X-Gm-Gg: AZFdTZcn2KA82F+0l3epT9K60ZQTzoexJmaOEOQQdOlI37Jto2kl+StJ27PUxqiviu5
+	Zn4JWPs3sSpRwvwMLyEmLixD0I8L0jf7pqNejhTKxtQZPp187Y/HDmfwX0XU2dnoW83XtInlz2S
+	SsOiGxrgUOTUJi1LGy5mFO0syk5HS614tdfaQhzbX1SNn9hEnL4M+HEkBrmc+R4IHQ9SrKNcyV8
+	WcPqiDuUTaxXI93s64jsY0otzsv9FQoVAR1jB66sLehJhI2zKkcFJQgH5iP2o0EVVI5k9ImukYp
+	+0Xb5bPp/IFq0D4RacZ47paSw0GaphQ4j44/w9V8Rko7iYn6E+Bxn6DY5nk4qLwe9F7Ipl2QVWj
+	OeUtyyjjVNXG/CDDGxEVWzr5WqSnUngRJF5qDKRGdVWjdgx6Zudp/NV5d1B/u0vyKtfvdd3AFNp
+	N0D7th65hg0DogusT7EyVID2T8yekfcDYxCSwUP+LpvS7fmH0fL5I/M0HdETeMiLBExB76ouFrD
+	PK1HHGm7ipLkTY1dxDHwiu8eSbX+mSuBAC+2loUhMDSimdDtqcmN+AH+Wh7Q0lNH6cJKJkzrxcq
+	SuEJlJJ0ojS6xuqW1BL4TP0e3nrC1zC4BBeNy9IKCX/tThfXx7I0RdCxi33QuIknbIjD8fcs9HX
+	XkRyByu0bnRaHV4rC2u//uB1JXjwGm1FAlaIPvbLZ1UdWJdAoDtoJ2xbTt1VJEkrbGco72qWXVN
+	dr+y1eQI7EcbHwBPAS57Cs65d7EbpS4SVzfPpTo2yEGctq5QPycNuuGKEZjtiGv6FYohVyJFuQ3
+	jjMjFNkpVXN0kNg4nU=
+X-Received: by 2002:a05:690e:4006:b0:679:941a:5b74 with SMTP id 956f58d0204a3-6802d9272e9mr2501265d50.9.1796874551778;
+        Wed, 09 Dec 2026 19:49:11 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cb13cb2sm2372721d50.21.2026.12.09.19.49.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 19:49:11 -0800 (PST)
+Date: Wed, 09 Dec 2026 22:49:08 -0500
+From: Chris Down <chris@chrisdown.name>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org,
+ jack@suse.cz, david@kernel.org, axboe@kernel.dk,
+ Christoph Hellwig <hch@lst.de>, hannes@cmpxchg.org, jlayton@kernel.org,
+ brauner@kernel.org, tz2294@columbia.edu, ritesh.list@gmail.com,
+ chentaotao@didiglobal.com, ziy@nvidia.com, bigeasy@linutronix.de,
+ liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com,
+ apopple@nvidia.com, byungchul@sk.com, gourry@gourry.net,
+ joshua.hahnjy@gmail.com, matthew.brost@intel.com,
+ ying.huang@linux.alibaba.com, clrkwllms@kernel.org, rostedt@goodmis.org,
+ linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com,
+ shakeel.butt@linux.dev, kernel-team@meta.com, stable@vger.kernel.org
+Subject: Re: [PATCH 1/4] mm/migrate: preserve PG_dropbehind across folio
+ migration
+In-Reply-To: <20261202142513.2951661-2-usama.arif@linux.dev>
+References: <20261202142513.2951661-1-usama.arif@linux.dev>
+ <20261202142513.2951661-2-usama.arif@linux.dev>
+Message-ID: <axohNN1Q9qF-xuAy@chrisdown.name>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -65,100 +109,13 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H4btIBprHdudNg--.41985S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAry7ZFyUCw4rCFWDZF18Krg_yoW5tFW3pF
-	Zakry7JrZ5GFn7ZwsxCF4kZ3409rW5uF45Krs3J3W3u3y5try0gFyUKryY93WUXr9akr4I
-	gr45ta42kry7uaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zEpBT7UUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7g6k4msaIO6B1QAA3N
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-check_log_rec() verifies that redo_off and undo_off are 8-byte aligned
-and that the record is large enough for the LOG_REC_HDR and the LCN
-array, but it never checks that the redo and undo descriptors fit in
-the client data.  The replay code then uses redo_off/redo_len and
-undo_off/undo_len as ranges into the client data buffer.
+Thanks, I've reproduced the WB_DONTCACHE_DIRTY leak with RWF_DONTCACHE
+writes on XFS while compaction was running, and have verified that this
+patch fixes it.
 
-The restart table lookup in log_replay() shows the problem:
-
-	t16 = le16_to_cpu(lrh->redo_off);
-	rt = Add2Ptr(lrh, t16);
-	t32 = rec_len - t16;
-	check_rstbl(rt, t32);
-
-A crafted $LogFile record with client_data_len == 0x28 and
-redo_off == 0xfff8 passes check_log_rec() today.  The subtraction
-wraps to 0xffff0030 and check_rstbl() reads rt->size about 64 KiB past
-the record.  For LOG_RECORD_MULTI_PAGE records lcb->log_rec is a
-kmalloc(client_data_len) buffer, so this is a slab out-of-bounds read;
-for single-page records it reads past the log page buffer.  The dirty
-page table lookup uses the same pattern.
-
-Paths that consume redo_len/undo_len bytes have the same issue:
-DeleteDirtyClusters walks LCN_RANGEs, the undo name copy in
-OpenNonresidentAttribute copies undo_len bytes, and redo/undo data is
-passed to do_action().  do_action() bounds only the destination, so
-out-of-bounds source bytes can be copied into MFT records and
-nonresident attribute data and written back to disk, leaking kernel
-memory and corrupting metadata.
-
-Reject records whose redo or undo range does not fit into the client
-data.  The sums are computed in u32 and cannot overflow, and a range
-that ends exactly at client_data_len is still accepted.  Bounding the
-offsets also makes the "rec_len - redo_off" subtraction safe.
-
-This is checked in check_log_rec(), which the analyze, redo and undo
-passes as well as the restart and dirty page table lookups call with
-bytes == client_data_len before using these fields.
-
-This patch does not cover consumers that read a fixed-size structure
-at redo_off without looking at redo_len; the follow-up patches do.
-
-Reachable by mounting a crafted NTFS image that needs log replay.
-
-Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
----
- fs/ntfs3/fslog.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
-
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index bb8d40b..7b02ed6 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -695,6 +695,10 @@ static inline u32 norm_file_page(u32 page_size, u32 *l_size, bool use_default)
- static bool check_log_rec(const struct LOG_REC_HDR *lr, u32 bytes, u32 tr,
- 			  u32 bytes_per_attr_entry)
- {
-+	u32 redo_off = le16_to_cpu(lr->redo_off);
-+	u32 redo_len = le16_to_cpu(lr->redo_len);
-+	u32 undo_off = le16_to_cpu(lr->undo_off);
-+	u32 undo_len = le16_to_cpu(lr->undo_len);
- 	u16 t16;
- 
- 	if (bytes < sizeof(struct LOG_REC_HDR))
-@@ -706,10 +710,18 @@ static bool check_log_rec(const struct LOG_REC_HDR *lr, u32 bytes, u32 tr,
- 	    sizeof(struct TRANSACTION_ENTRY))
- 		return false;
- 
--	if (le16_to_cpu(lr->redo_off) & 7)
-+	if ((redo_off & 7) || (undo_off & 7))
- 		return false;
- 
--	if (le16_to_cpu(lr->undo_off) & 7)
-+	/*
-+	 * Redo and undo data lives in the client data area.  log_replay()
-+	 * and do_action() use both as source ranges and do not bound them
-+	 * against the record size again.
-+	 */
-+	if (redo_off + redo_len > bytes)
-+		return false;
-+
-+	if (undo_off + undo_len > bytes)
- 		return false;
- 
- 	if (lr->target_attr)
--- 
-2.53.0
-
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Tested-by: Chris Down <chris@chrisdown.name>
