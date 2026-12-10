@@ -1,106 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899190;
-	b=kMWISYdhNhu3hRClJqJVR9xJR0ugZBKJWCrkBkRCvP0AOR36+xTct72UsWo+winBC7sq
-	 NIS1RwV5Br8IsUSAnXXkwlqZkr8tVJwvZ9UjHYz2qrR/EmrBlvZNHgJYKWqQYiZ+5BGFx
-	 KiRes5Ew+oYaGaGNltcX2ScGS+QG8sZFfjxIRA6C8/Z766cAxdYdWHDhspDiYuz7b8ru4
-	 vmVcVDN3E/pRPiB3XXZnG+1DspUk/qJ+ImCsvctzziwAw1l7Vc/meuKo6jDEj3UxbV7n9
-	 o3RbWKGLpf6+k7BaPwd/9fNWDkv4CFn6HW/2k3hs21sRbeAC8Gz5rKVg2Nxs0anTBHg==
+	t=1796899621;
+	b=ZHVYhf/0Lz8WThXmPNhkHCnbtwClAtgML8PFAACQAgVg50K6wuxvn+73qKN8EWAsD0zk
+	 fEma1CvQqSYTbZ1B4TMrGV4mmbLW4FSztcbbGe6tEzKKpPEJj9BUJprR1Se6ABzVeM1bm
+	 8JmPCYmMdv7z5k0UqEG5FM7Ui57nuwuMar6GBmNV6RG0ZT/ch4ObKBiP5oBFvuqMvSf3d
+	 p1Bacmwezd58xKKqx2mR8YOq7VnMduPdYdiCsTDWDaZArAGiPRiBid5lkKvAGUIZjl08P
+	 uUIbXWIMOKg5P8Re+nlIhzG372k7w45qe6e3buxEhLVtxd+TZ96eGOTtbCND9pAOeIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899190;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899621;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=pT0mD+xmhOrYifRJR9cldnZFLudBhZ7NGcC897wW6Ic=;
-	b=f9Aeifhzy49XhTUd51H9K2knlxKa6xZWuYGgeha1eDYHmJ/4GARO+7pJ2FO2QZ0VZ+eV
-	 ATQKVFLe/SNvVs3JjT/7Lqjb+WXj5v8N0RckriNRTXJMqvmnrJHaKGdR38/g5AE3eg4t5
-	 /gIB+AYpyn4nYHXsq1P8crLfYa/SvMSDDDiz1r8ecYhgScbts21LzJyKMa/8DmxNwLhd/
-	 FhEykkv7sAW7mQpEsVAxWdNnmIX+hPq9EGH9orqzWUC8s/gpvZTaSR9T6yFTE3dt99orh
-	 7D8TOQ64ZXrJVfQiq+h0XCliPPIenyMVZ+lFQLlqF9vhPY/XSLIApFjt2ply6mmCduw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9PLvh4DlWIPGyPYz4qHTyI7tkgwKIf+/7O9zMDGWJ38=;
+	b=GCu/DJ662jRmGb8TnU1Q6fADTs/OGZMwsGsu8pMdo+E9ZFrmUWi9HDuwxiaaUDFqdWc/
+	 pKgxFSVezCKFfWoa5lCPN9aSidClBqlhJJ8Ig5NCvpJzioO4wyqQOHq3z2R4RDUeMoF1V
+	 9y14j9VZ7XipUHrO2kcFrj9bItocjNDBQDOCAtRl/K90oi2Gukym2S7PWhZSkecYmJuP/
+	 rqBWKA3iDiTbPUJOYd+MoA49m/KqMc2vFYasoZQWKug8Tn3hfvB5BP7jGzJWO062w+e4p
+	 WwxDbT4ZxjyS/0ib2B/q6lGrUv26mX2W/rXrrKvmtf1bwV7vX8n9rE0AljF5byivszA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQGCOzOD;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d0omahgN;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4699E606A31D
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 10:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4699E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0671606A327
+	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 10:47:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0671606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQGCOzOD
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so18962965e9.1
-        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 02:39:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d0omahgN
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce1525052a1so917792a12.2
+        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 02:47:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796899189; x=1797503989; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pT0mD+xmhOrYifRJR9cldnZFLudBhZ7NGcC897wW6Ic=;
-        b=iQGCOzODKnLY8oeP7A6Lzi19ZOletydKO0DNqZhrQFRNvsPtY4DIb1LglY6e3md1k3
-         8NobGUuBDlzmAz3iIj1smTCQyPVH/Wl2CiXQ7ezMWQ7VsmBMkHFfQAF071KU1gdfN0sl
-         +otpjSPgk0GykRypQpoYSmgyZYM1gmD7TNlSK5fJlXxhrPHxflP/FcKogHLbx5xqQoqZ
-         X9tTwaYQGGwlgm74TH54Czjr4dNfd0t/6f3y/QIYdpE8QQg7JyVAx8rLmTg9uHSLiLM0
-         UCoXfNO7op7bjp5tywSS77ZTG7VRBM/Qx0B3KnOleS76arHNm+OTRQ/jiR58NhQhhL1S
-         wbzg==
+        d=gmail.com; s=20260707; t=1796899620; x=1797504420; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9PLvh4DlWIPGyPYz4qHTyI7tkgwKIf+/7O9zMDGWJ38=;
+        b=d0omahgNTlKmhAhtT7/FaiuKnAlspgVPd98zD/RAU4f4MxBvf9M5wHYylwNM6QGFua
+         NptQU4t3AawJCGXKFaPQKkix0JLixVcs9WQsmfKehpST87SHvdpccnhMZGsUSZlja3Ks
+         5gBedyc7t8N6lZZqHDMjdD4VXC6iDXwInEH88X3y2Fr4F34evDrxchmYW17fVmIrCvZu
+         OmzRb/Eus/8LuyAgGEyZKboLjkxdM1gIWPdVES8yLc3dS6zGAgEwipJpQ3vGFsBgrCv8
+         AbzU8eXxBdJ9pntcw0YfzBEa03BCy1FUmAm7iGFDG3ZVyJ88zJHW7Xxk1exhagoWIh4V
+         igew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796899189; x=1797503989;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pT0mD+xmhOrYifRJR9cldnZFLudBhZ7NGcC897wW6Ic=;
-        b=w3N1eNnCkmpcDYsGqpwRncLaM4MeJmxoLJP6xw5NA+gGPFoCKh3TqaK2aKNV3m7EW5
-         BgF8PyIVRdbmeyx1ph0XhRArs6zpAZHRw3nFOypMpf89EFowe3KMFcfs5zEIRAUcr/8C
-         Vr22nhFW3GDcT/GL0Rn+0sLDvFSDllc858DVMUnPcJmG1OmIINIQ55WLTooP9+tTOw2E
-         aRJBHwFIK/8Sa5fCTEHt103aYUiY5RJFrtLnbAt1YieeN3xnLO9vM0Pr/9mNAsT7dXnO
-         MO6mKvcpHGIupOLznm2JDNmw6LojR7s+hDde+gwu/MP62FhdJpX+FWMRYMfED8ZTmjB4
-         5NKg==
-X-Forwarded-Encrypted: i=1; AL+hErGedTTAA40TOPDO+ALdonjZE8+crzcv1RWGmIQ/3HJNxBGvjJ0gJouzuUUXAGEthuUYf369GcXl7UQUZ3KE@vger.kernel.org
-X-Gm-Message-State: APuU4Z9yyJqVXHN9paEatmLzlVAE5LmjZwVWf3yfcow7vg6Vhr8eKrLX
-	TAu/Oj+pup+SUmdFLAk9d+JIWWoVEYv0w69HhdIFc+Ew9kTugYqE+DrP
-X-Gm-Gg: AZFdTZeYvY841u6AbSjA+kv9t9Unb51hQ9lLEL7OOzwAPX7sq763WbRcK7NWA23ua7D
-	iJfHQfDEmWCn2qTDNdv49Rls4RXQkmEFHLxvMEYmCUsiXEoGIgtoZF1aPgwSz4DoMVeJUojvAjy
-	qpsfI/OmCJSaewIV5buVQ1mBtorrkgX8NpABQIwpoVyA7ii52DWXuHOY53nI/Axe6yJEdmX71BX
-	56oA56VNlM4XEp18s3fWBSxxjhcglF+21rOLNclGkXCKgjnKcybuQQzNgeDstHImPySoYlIwjEa
-	NUwDpmrDB79W/8Hb5aJC0bZhwn7u6OWLoJP9+zaoN8QjpMAryCvel6RYWw9KiXSvZstHEy9v36r
-	GhWhYBhcx0yr3RAbm3Ig7CsNkIsa+uzGxvtfZ55sfDTln0dy5UYR1tLZV/FRk+Zx2IDvYaVbSeO
-	Yq4VeR2p320QAQLsFlIr2qAIWKQ2AyEQMyknF+G6vPcl9K8OFBuvU+xyvnOyj4CNJbJqeTpUw3O
-	dxjl5WHcyrHu1ibi6qGYPsM0bnv65/CS5AAmsp3/YAXdMSm2W0VfzLBhsrvhsvo/SwYNwHGmUNf
-	1oukgm5f9uiNcjaTN0yQPKjrux5yVA2kuNpdIWvu1P/3ANcuHIKnHr10rFsVJEihZA==
-X-Received: by 2002:a05:600c:3b0e:b0:4bb:76d9:f81a with SMTP id 5b1f17b1804b1-4bc0ed5d961mr105524545e9.34.1796899188556;
-        Thu, 10 Dec 2026 02:39:48 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4c3b95sm51899235e9.10.2026.12.10.02.39.47
+        d=1e100.net; s=20260707; t=1796899620; x=1797504420;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9PLvh4DlWIPGyPYz4qHTyI7tkgwKIf+/7O9zMDGWJ38=;
+        b=Yo1nDtVffrsCdjGYzbyYom/15s73htz+rLXr0hzLuysqrU7zrnhMHEhPu+k4OwH9NV
+         RBuiiZPw0dMm2qIY1RCQT5mIPz/rdP4oSCffdB/cIRWcsSVaE+6WNMFjiuA1XOr3CU2u
+         B47ObUCzso+ycnAHx3M3UoRbi92EGkvwH1zYMaAzVw48x3J3Fpy8y3Jx588lRwLJVAVb
+         g5uVTCXxkTAenNdYnufXED0WIz2/Qm/icJZCoFgtKlgjO1pfHkfvgNHF4xWHkyJwPitD
+         4xWn1xnV8d6ofgl8yVF+W9hA+LxgL3IKHIalXK8+X0IZHF3LV3gAdezebs9zk6oyeyKU
+         F/AA==
+X-Forwarded-Encrypted: i=1; AL+hErGKShFAA1JfO3radrHR4Iw9bS9G1HleOS87xkS6rtZ51xE6nIlPGCPlGEVrnI3rFpHk3jgDNXEa4FJVjKUA@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkB4nl7hD2xozfhnKuio0DCoo5iEcSCD+swhPNzLN+7PkdBQbF
+	aj9ymdcof051T6BgZuGMTTgxh9Ezx64BdfYpzfyrv0gF47wRZojfgg4k
+X-Gm-Gg: AZFdTZeGrPXthV5BR8qy7JcWoZpUvhc2Gke3KT54W6ndwr2dgZGyZ8QPbSgLwbp3Gti
+	+cV6uutLZLuoFP3cYzbCLidCSjrpTFkOCm0KnEk6KhRszkVdoC4b1Y7A5EOl3iij+2bCRsz7S9f
+	80/Jnt59nOMk72srOPKSLL0vlCTmWPgW6zreSiVB+87ciyqhOv/S6GQCCv2ZkAU8S9BcPYUpWJ1
+	e6OntAV7Bn97F2T5GncBOzse3uhnq7W/K5edum9I6nu5mZu7GroepBbeyN21KlP4jHuIj2eKnM2
+	GFJ7qF1lbNlQBUE/T8Tn4+Q3bylBLpbF+YDWRXsMfTZ+awtW4n89TaT6wJiPLLxx84aWaW4olyg
+	KHyaqrwMxMiE5g0EoJUKp3BIQb5infIZHNl0qbHgNxokf97lqVQ0BL1EKplr2d+niFuJN76zLY9
+	ogwLkUDecBMOCC0CJH6hkQcvFk/Pwz1G82yd3hkEj6vNKJ6PJItGIEW76T5aOHyvFZyIALhMP82
+	MRTijKLc8fv+wiPFJQw2hJK3IPki9HAxTybY6Z8cSXkVxzDgceyvaBihYc2ohHoQtpTqjfFgw4Q
+	xREELWfDQxJOrpjAHMLh+06pXm3OnvQNLHIQ6fTequCE89LlqpA8kj5nXki2in5TzuzPn2ykqct
+	nKep9yKbOsgWY+XQB
+X-Received: by 2002:a17:90b:562f:b0:3ac:17c:6e89 with SMTP id 98e67ed59e1d1-3b86f596ff6mr5094674a91.19.1796899620027;
+        Thu, 10 Dec 2026 02:47:00 -0800 (PST)
+Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a055f9casm2932479a91.14.2026.12.10.02.46.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:39:48 -0800 (PST)
-Date: Thu, 10 Dec 2026 10:39:46 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: Usama Arif <usama.arif@linux.dev>, Al Viro <viro@zeniv.linux.org.uk>,
- brauner@kernel.org, jack@suse.cz, rafael@kernel.org, dakr@kernel.org,
- johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
- linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
- shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
- harry@kernel.org
-Subject: Re: [PATCH 3/3] seq_file: start with a 4K buffer regardless of
- PAGE_SIZE
-Message-ID: <20261210103946.7ba754b2@pumpkin>
-In-Reply-To: <2026121025-yield-irritable-e7ea@gregkh>
-References: <20261208222408.67218-1-usama.arif@linux.dev>
-	<20261208222408.67218-4-usama.arif@linux.dev>
-	<20261210091812.3323044b@pumpkin>
-	<2026121025-yield-irritable-e7ea@gregkh>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        Thu, 10 Dec 2026 02:46:59 -0800 (PST)
+From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+To: David Crawshaw <david@exe.dev>
+Cc: Miklos Szeredi <miklos@szeredi.hu>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Joanne Koong <joannelkoong@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	fuse-devel@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] fuse: fix data loss when writeback races a write-through extending write
+Date: Thu, 10 Dec 2026 18:46:20 +0800
+Message-ID: <20261210104620.2316004-1-ericyunlinchiang@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261210-b4-fuse-wt-eof-v2-0-9d4e15c43dae@exe.dev>
+References: <20261210-b4-fuse-wt-eof-v2-0-9d4e15c43dae@exe.dev>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -110,65 +106,32 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026 11:11:11 +0100
-Greg KH <gregkh@linuxfoundation.org> wrote:
+I ran v2 on v7.4-rc6 in QEMU (TCG, 2 CPUs) on x86_64 (q35) and ARM32
+(ast2600-evb, Cortex-A7), with the same kernel config as for v1.
 
-> On Thu, Dec 10, 2026 at 09:18:12AM +0000, David Laight wrote:
-> > On Tue,  8 Dec 2026 14:23:34 -0800
-> > Usama Arif <usama.arif@linux.dev> wrote:
-> >   
-> > > The first read of a seq_file allocates a PAGE_SIZE buffer: 64K with the
-> > > 64K pages of arm64 and powerpc, 16K with LoongArch's default.  With
-> > > init_on_alloc, all of it gets zeroed.  
-> > 
-> > The sysfs code may well zero it as well.
-> >   
-> > >  Most seq files are far smaller:
-> > > on a 72-CPU arm64 host with 64K pages, 99.4% of the 125K seq files
-> > > closed in 10 seconds had returned less than 4K, mostly /proc/<pid>/stat,
-> > > status and cgroup files, yet nearly all of them had a 64K buffer.
-> > > 
-> > > Start with 4K, as kernels with 4K pages already do.  sysfs still gets
-> > > PAGE_SIZE, which sysfs_kf_seq_show() needs, from seq_set_initial_size().
-> > > A record that doesn't fit grows the buffer by doubling, running ->show()
-> > > again for each step, and a read() of a multi-record file returns about
-> > > 4K at a time.  Both already happen with 4K pages, where nothing changes.  
-> > 
-> > I don't think you can change that copy of PAGE_SIZE unless you also change
-> > all of the other places that PAGE_SIZE is used in association with the
-> > sysfs_code.
-> > ISTR that sysfs_emit() relies on the same allocated buffer.
-> > So the PAGE_SIZE all need changing to (say) SYSFS_BUF_SZ before the value
-> > can be changed.
-> > 
-> > Even after changing all the snprintf() to sysfs_emit() there are a small
-> > number of files in drivers that need extra changes.  
-> 
-> Yeah, let's not go there please.  sysfs files are tied to PAGE_SIZE
-> implicitly.  Let's not change that unless there is a real problem here
-> that this is causing, which I don't see happening here.
+Passes out of 50 runs of write_extend_eof_test (v2 version) per kernel,
+"base" being v7.4-rc6 without the series:
 
-I've a local branch that changed the argument to sysfs_emit() from
-'char *' to 'struct { char c; } *' to find any places where the pointer
-was misused (etc).
-An awful lot of changes to get a kernel to compile, but I didn't find any
-misuse (apart from some crap an amdgpu).
-Having spent ages doing the edits I decided not to send them!
-OTOH just changing the names to sysfs_buf_t and SYSFS_BUF_SZ would make the
-code clearer, even if the definitions can't actually be changed.
+                                       x86_64          ARM32
+                                       base   v2       base   v2
+  extend_beside_writeback              0      50       0      50
+  extend_beside_writeback_multipage    50     50       50     50
+  each of the five older cases         50     50       50     50
 
-Someone would need to do a scripted patch to pick up all the sysctl
-functions that pass their parameter to sysfs_emit() for Linus to
-apply during a merge window - otherwise the 'patch kiddies' will keep
-generating patches.
+None of these 200 runs hung. On the v1 kernel (not in the table),
+extend_beside_writeback_multipage is terminated by the harness
+timeout on both architectures (one run each) while the other cases
+pass, so the new case does catch the v1 deadlock.
 
-David
+The big_writes reproducer from my v1 reply (two dirty pages, EOF in
+page 1, sync_file_range() against pwrite() past EOF) now runs 5 of 5
+runs of 15 s to the end on v2 on both architectures (about 10,400
+writes per run on x86_64, 4,600 on ARM32); v1 hung there.
 
-> 
-> thanks,
-> 
-> greg k-h
+Tested-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com> # x86_64 and ARM32 QEMU
 
+--
+This reply was prepared with the help of an AI coding assistant
+(Claude); I reviewed it.
