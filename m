@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911391;
-	b=V+4hbHyhm9xlmVETtv6esFN00OmPTpGbsYTgslLleBxRd4xMjUHrDpYPaoynIh5kbTuD
-	 iH5c0AJaG+2kuX2ueencOrWRIuNBaILEOJqk3rD0ZAVmhFrSqXJ7EtqU7DBNPz0uxvjHr
-	 Cp7kfEg9CvBo+BN2sprot5DZg1HQW1IoHfLa4y6PowOBgxtKRxilXOQ0t8cZCk3B0PIEu
-	 NKDdpQIlnwHEGp+JeV1LqeVtcYxfr+wkhjrzctopTXCnev5DNe+I2UTSuRS/fNG4mu9rk
-	 tZZfrHXs2/bUCQmiYl0c3kE/L9K3QUt0A2FjNXX6exk7V/f2/Fd+AxSG9MAwJtOvFww==
+	t=1796911392;
+	b=d6+fotmTClehjvx+W0OL+YA5LqKWgV4NOS8R6kXhJaZoQ3OPEth+XpmFwQityEpoC4wK
+	 wRts45Ncu25JMwV4Qn3gA9UM/a9KLg3e9midQi1JiAoZzdVUdUd2NyBK1NdzFXoCucefH
+	 z2jUI8RtBTBnlJrAWh8+JqR8X9gh8b6kQCGjt1QpQHUvlp2DbVfUhrIOrIIKvbCEVW0V3
+	 oOuK6zrZI4BccZRIKvRZzlN6VKCdiQ+l+c6cJm2s2Cp1TVnzGPuzTPvX/KILNK33Gb2Vu
+	 ZMbrFDXAt6lss1UDQ0PmLD5EKOGXq/zscpEb6ASAg2UTWkTP9VvU0GDPvOrVf0wDhhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911392;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=vAQu4C3Q2uQIUflraUyL9KHtM73Ri97f+MuPdhN91Wo=;
-	b=q+WTUbVzyDuv94Y9QuYV09/LZj1Aw/JXLPkzT0EwJ4XI0SxoT4uEcSjq1W42ITSLCH6j
-	 iCggAb4zB3GSSZFBd76RFXru2gk8nar/+41Bd0VG4Cj7QlmEpmJa3SFoa1u6lpMpXe/T9
-	 sFVxT0Xxq72XYZQzr5JM7GJyUiHDq8KINLaZCIcNbJXnHC8sb/C+6lEqgkmD9s394f9Dz
-	 V23JlgUVi1ryy08iOylZSKdPPnkuRgcscrLCBcfuuInO0JEpvG4J09z8dkSnGbkF/BEx6
-	 NrhBBSOuXESxvbQL8SJdYkKzQ04DPb7G+G+v4P/PxB8UEzQc2OmLWJKB+gyUotWDhGQ==
+	bh=JLB5DtMfUeQo9ZRmSHDgixwY7O5VCta54LKfdEVK5M0=;
+	b=Ix7AhBZVAiP0s6b0Fk9Js/3AuegiR/l6T/zgft/1h5+e1OAgBm9PdPw6NNsZS8REzqsp
+	 nrHRkMivcx9sRSgeqM1HP2DbSrlB2bpn0t0w8VU4QAcsZhhEs5GVL0IGM3LvmSLMQGA62
+	 Hrt81n4GMSYMvxEFQdnXieAl4GmMuatkAlYRpitG0W8akPhE+22imVyqNzWDODtNIxpbP
+	 stJKH76kstNFqHURLOKrtNhMhH4w1Y+pFHAaPzP3DP74zCQIqSfsuI5E6f3GpGpUUNoih
+	 RcOZismH05jJgGYN4JU99uI/DzRS8vgnQsGlppDJQ9si2r881AlN7ivCwp5FeUdASLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMpKTWlQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WfocIjjK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3417606A338
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 14:03:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CA0606A32F
+	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 14:03:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMpKTWlQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40E7E1F00936;
-	Thu, 10 Dec 2026 14:03:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WfocIjjK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CF251F00A07;
+	Thu, 10 Dec 2026 14:03:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796911390;
-	bh=vAQu4C3Q2uQIUflraUyL9KHtM73Ri97f+MuPdhN91Wo=;
+	s=k20260515; t=1796911392;
+	bh=JLB5DtMfUeQo9ZRmSHDgixwY7O5VCta54LKfdEVK5M0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=QMpKTWlQQI5LfZFuh2eymyVnV8JUtITKPJeyRZSL5auwoEYex1fqkIO034FC0kz0v
-	 wtlLq7RPn19kg9zKm82dCO/SN6nIDno1vMaogckDEkJRFsJgK+zIVEA9cgmURAv2gz
-	 Ct782bt70Dd3Rssr+Ute8P91/LVdRySpHHBLCpyiVTc219/uMGfv69uULwCLBvto+v
-	 /7kPrxiT1ulxJ5Rx8zko7MHKEkzEr17owyepzqTagNMQUM/q8XGe2PjTYsugyThV50
-	 MmQ7ZYJhJ7TEjyb2kVFe3q7MWJ/DK3JSLjfD9yYp04Xqj1Cfqhmm4iBKIGBxUHCTJ9
-	 kq31A1vDYVadQ==
+	b=WfocIjjKVXYfjzrWEea9F8rfTH2rqM3yWdydHm7Wh2Dbk1EzuF9YGgJojbCy3T5vH
+	 NKqJXznri+ZtRv8S1VKD9Wudd4EyhVg/KH0vV/rucB4JROMM7sI/oGpoWqemtuwfl3
+	 pnLHgk+xO0e0GO4WTwLXpHVdHE6W+XUYa9Yh9yBlW0zUKYqHQZhcQgld04nB5unp5A
+	 aIxKINDQmBIxtpBbnJgTbZxBBTgZogxTa//O+2MxnOFz+wHbSeFL4Vsk/zSFUd4gfa
+	 3WXNwl2kKFwJvquPhmYEWyVsyO2syH9gkLOlAF1bpAkdXybMWGW12DoRukHEXtPkiE
+	 XNbfdxy9xR5uw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Thu, 10 Dec 2026 15:01:25 +0100
-Subject: [PATCH 11/32] readdir: don't truncate getdents to a page
+Date: Thu, 10 Dec 2026 15:01:26 +0100
+Subject: [PATCH 12/32] readdir: look for '/' while copying the name
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-work-readdir-kbuf-eofpos-v1-11-966b75e45e57@kernel.org>
+Message-Id: <20261210-work-readdir-kbuf-eofpos-v1-12-966b75e45e57@kernel.org>
 References: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
 In-Reply-To: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>
@@ -62,190 +62,322 @@ Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
  linux-fsdevel@vger.kernel.org, Shakeel Butt <shakeel.butt@linux.dev>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5336; i=brauner@kernel.org;
- h=from:subject:message-id; bh=ufl85WjqdHh7a43dQQJchD1HFM1Lnowf5kO31m7FYrs=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGrDhNo0oxdeF7scxMbPVTllObXycqqJVrDvjD
- SFtmwQbM7OJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxqw4QAKCRCOsFbVPuyx
- LaKbEACxcSsqPM9dxUjZT+f0y1B2XNzXJkmwT0SPzAObmksyS21MSnhYFFlaplzDEWu+iH5rw1J
- c+XiHr7J8BYYWWrpppvX0MuXPx8sJlyRP8ObAQYeeYxg08n0amWNNjshBllDHjDbdre7EBUqta7
- DDxT1P60PNcZF3YU9ZkeexNz4AZ/YM7CI2LCLrvHodJV7p2/rsz5Bgtovb1jmRwsHLD1ZH/X3RL
- qoUyc9DXSdcAvvijVjNx999of450YvkP0V//nhXv0rzm1ZP26itS4LcjhjDF+gBnK4Q/OoFWbcz
- ZTR1fMnujadHIyC+efU6Bkbpkz2L3Ory9Pbw0rJUeRPw73AHO1js9dUQIB9j/YzkQ2wQRWeFU4X
- +X4fnpX/tTnvbAwdy+7QkdnvrohAzCF3B84nXea3+WH7tcqSs+CfGSkWaHmwjJ0ZXsDKIGNBBME
- rj1sZbrQXMFdKeEbcyHpx/aL0jgLW6BxvYH2S3CW7hncy2xh+SMCegAoUcFQIfuu5z2cVrSmifO
- S0UyitSVbVH0pIKZwqMO2hYm6hm9yr/q+QhpbEjqAVBejyBI2AxEc6K+WxBPKBGS6WgRjQRWj0T
- On/C0ymG0F8mqkEfmWr9+neqIHQqBdlFI26Xnq1mvFrypOPDQ63hyvMk1nrfx1MHQ0WipcpE+IY
- 9f8QcD8+40LvkOg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9830; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=TwsEh+6Dh+N6Gqt1gLOWvmtoxWYIHegv1zd7SAxA7W4=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGrDjIKhqw6rp0TbvNXoYrnQ44a1bW95r/+OMf
+ ms/aHisZT2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxqw4wAKCRCOsFbVPuyx
+ La1SEACG5r9hkoWTEV/tbbE62RQfWN7EcYrUWsVeY6iqhf4d2E7LeyO8gHOf1TY14hMfpLJwnDo
+ tLofyPTA1SuTi0SMr00psUOqq/1J4/bg99YU7KNBDriRY+MXThqd8QvFN4QFlg/GOpjvPcdEk9K
+ 6YH67dMtSZfgVNdSohdxsNyZAHWITf3kCMm0kGvxykMU+tTEn6qQEHBMCJ6rJGtROCYsc+3NAI8
+ oD/sYEAjQLZhdqhPMSvCbXUQnfMZ2YzqFah4A5Tp8Kqa0MeRP3QIYnKE4HiTBrEurHD2Zm8pktN
+ qhJI7BVyTa5ODa8Y32etd+OyHcspuzWaBEt5AhXhyMjnf7mnbR3yvbcEVk7H7wfhcFF1l5BVXTb
+ yeaHKObmvNjzu7/30bwFDiHXa6Q/reXsBc69wQMcxo8qXUr6mpN0r0nk0pugbkzCUE/dwaj5/UB
+ JWwotcAODcrzsYmqPOhDqCB9pQSU3p2v7oHnUZ+N+61RhkLAkLEB3uPxOTRi2uYnp8AC5RSJVko
+ 2VA+aqaluN/Tsex8r+BdxhCLozqSZY4G9uK5fVtnZck7A1s28V4i5aAX150YeAsv1lbu0icrMd6
+ wZbKB55nEbwgw0ku5q+zvXrAEofYXkm6rCkV+onxuQppvaRln0zEf50tzs0hA4/2xiwL9CpgF/c
+ Gy1y5itFy8KEVPg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-The kernel buffer is a page so a getdents call returns at most a page
-of entries however large the caller's buffer is. glibc reads with 32k.
-A listing takes eight calls now where it took one. FUSE sizes its
-requests from the room the caller has and sends 1564 READDIR requests
-for 200000 entries where it sent 197.
+Currently, every name is walked twice. verify_dirent_name() looks for a
+'/' with memchr() and then the actor copies the name with memcpy().
+Names are short and the two calls cost more than the work they do.
 
-So make the buffer as large as what the caller reads with, up to 32k.
-If the caller's buffer is larger go around again for as long as the
-kernel buffer was what stopped the filesystem. Signals are checked
-before each pass.
+Add copy_dirent_name() which copies a name a word at a time and looks
+for a '/' in the words it copies. A bad name is only noticed once some
+of it is in the buffer now. So the actors only advance once the name
+has been copied and an entry with a bad name is never reported, same as
+before. verify_dirent_name() only has the length left to check and
+becomes verify_dirent_namelen().
 
-Listing a directory with getdents64() and a 32k buffer against
-mainline:
-
-                            a page       32k
-  tmpfs   1M entries          -1%       -6%
-  ext4    200k entries        +1%       -2%
-  xfs     200k entries       +22%       -5%
-  btrfs   200k entries       +55%       -4%
-  FUSE    200k entries       +50%       -6%
-
-FUSE returns after a single request unless it has the directory cached.
-So a caller that reads with more than 32k gets at most 32k per call
-there.
-
-A small directory pays for the larger allocation though. An empty one
-takes 50% longer than on mainline where it was 8% with a page, and 94%
-instead of 20% with init_on_alloc. A later patch gets part of that back
-by not asking the filesystem again at the end of a directory.
+Listing a directory with 200000 entries takes 7% less time on ext4 and
+btrfs, 13% less on FUSE and 18% less on xfs. A million entries on tmpfs
+take 10% less.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/readdir.c | 67 +++++++++++++++++++++++++++++++++++++++++-------------------
- 1 file changed, 46 insertions(+), 21 deletions(-)
+ fs/readdir.c | 123 +++++++++++++++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 94 insertions(+), 29 deletions(-)
 
 diff --git a/fs/readdir.c b/fs/readdir.c
-index cec2197ad569..c60efeebfdb8 100644
+index c60efeebfdb8..70fc375b0269 100644
 --- a/fs/readdir.c
 +++ b/fs/readdir.c
-@@ -21,6 +21,7 @@
- #include <linux/unistd.h>
+@@ -22,6 +22,9 @@
  #include <linux/compat.h>
  #include <linux/uaccess.h>
-+#include <linux/sizes.h>
+ #include <linux/sizes.h>
++#include <linux/unaligned.h>
++
++#include <asm/word-at-a-time.h>
  
  #define dirent_size(dirent, len) offsetof(typeof(*(dirent)), d_name[len])
  
-@@ -236,13 +237,17 @@ SYSCALL_DEFINE3(old_readdir, unsigned int, fd,
+@@ -111,6 +114,46 @@ int iterate_dir(struct file *file, struct dir_context *ctx)
+ }
+ EXPORT_SYMBOL(iterate_dir);
  
- #endif /* __ARCH_WANT_OLD_READDIR */
++/*
++ * Names are short and there is one per entry. Copy them inline and look for
++ * a '/' on the way, so that a name is only walked once.
++ */
++static __always_inline bool copy_dirent_name(char *dst, const char *src,
++					     unsigned int len)
++{
++	const struct word_at_a_time constants = WORD_AT_A_TIME_CONSTANTS;
++	unsigned long word, bits, slash = 0;
++
++	while (len >= sizeof(unsigned long)) {
++		word = get_unaligned((const unsigned long *)src);
++		put_unaligned(word, (unsigned long *)dst);
++		slash |= has_zero(word ^ REPEAT_BYTE('/'), &bits, &constants);
++		dst += sizeof(unsigned long);
++		src += sizeof(unsigned long);
++		len -= sizeof(unsigned long);
++	}
++	/* The bytes above a short word are zero and so not a '/'. */
++	if (len & sizeof(u32)) {
++		word = get_unaligned((const u32 *)src);
++		put_unaligned(word, (u32 *)dst);
++		slash |= has_zero(word ^ REPEAT_BYTE('/'), &bits, &constants);
++		dst += sizeof(u32);
++		src += sizeof(u32);
++	}
++	if (len & sizeof(u16)) {
++		word = get_unaligned((const u16 *)src);
++		put_unaligned(word, (u16 *)dst);
++		slash |= has_zero(word ^ REPEAT_BYTE('/'), &bits, &constants);
++		dst += sizeof(u16);
++		src += sizeof(u16);
++	}
++	if (len & sizeof(u8)) {
++		*dst = *src;
++		slash |= *src == '/';
++	}
++	return !slash;
++}
++
+ /*
+  * POSIX says that a dirent name cannot contain NULL or a '/'.
+  *
+@@ -139,13 +182,14 @@ EXPORT_SYMBOL(iterate_dir);
+  * Note the PATH_MAX check - it's arbitrary but the real
+  * kernel limit on a possible path component, not NAME_MAX,
+  * which is the technical standard limit.
++ *
++ * The length is checked before anything is written. The '/' is
++ * looked for by copy_dirent_name() while it copies the name.
+  */
+-static int verify_dirent_name(const char *name, int len)
++static int verify_dirent_namelen(int len)
+ {
+ 	if (len <= 0 || len >= PATH_MAX)
+ 		return -EIO;
+-	if (memchr(name, '/', len))
+-		return -EIO;
+ 	return 0;
+ }
  
--#define GETDENTS_BUFSIZE PAGE_SIZE
-+/* What glibc reads at a time. The entry with the longest name has to fit. */
-+#define GETDENTS_BUFSIZE	SZ_32K
-+static_assert(GETDENTS_BUFSIZE >=
-+	      ALIGN(sizeof(struct linux_dirent64) + PATH_MAX, sizeof(u64)));
+@@ -183,7 +227,7 @@ static bool fillonedir(struct dir_context *ctx, const char *name, int namlen,
  
- /* What a call of the getdents family collects its entries in. */
- struct getdents_buf {
- 	struct dir_context ctx;
- 	void *curr;	/* where the next entry goes */
- 	void *prev;	/* the last entry, @curr if there is none */
-+	int need;	/* size of the entry that didn't fit anymore */
- 	int error;
- };
- 
-@@ -260,33 +265,47 @@ static int do_getdents(unsigned int fd, void __user *dirent, unsigned int count,
- 		.ctx.actor = actor,
- 		.ctx.dt_flags_mask = FILLDIR_FLAG_NOINTR,
+ 	if (buf->result)
+ 		return false;
+-	buf->result = verify_dirent_name(name, namlen);
++	buf->result = verify_dirent_namelen(namlen);
+ 	if (buf->result)
+ 		return false;
+ 	d_ino = ino;
+@@ -191,15 +235,18 @@ static bool fillonedir(struct dir_context *ctx, const char *name, int namlen,
+ 		buf->result = -EOVERFLOW;
+ 		return false;
+ 	}
+-	buf->result++;
+ 	dirent = buf->dirent;
+ 	*dirent = (struct old_linux_dirent) {
+ 		.d_ino = d_ino,
+ 		.d_offset = offset,
+ 		.d_namlen = namlen,
  	};
--	int error;
-+	int len, left, size, copied = 0, error;
+-	memcpy(dirent->d_name, name, namlen);
++	if (unlikely(!copy_dirent_name(dirent->d_name, name, namlen))) {
++		buf->result = -EIO;
++		return false;
++	}
+ 	dirent->d_name[namlen] = 0;
++	buf->result++;
+ 	return true;
+ }
  
+@@ -211,7 +258,7 @@ SYSCALL_DEFINE3(old_readdir, unsigned int, fd,
  	if (fd_empty(f))
  		return -EBADF;
  
--	if (count > GETDENTS_BUFSIZE)
--		count = GETDENTS_BUFSIZE;
--	kbuf = kmalloc(count, GFP_KERNEL);
-+	left = min_t(unsigned int, count, INT_MAX);
-+	size = min(left, GETDENTS_BUFSIZE);
-+	kbuf = kmalloc(size, GFP_KERNEL);
+-	/* verify_dirent_name() limits the name to PATH_MAX - 1 */
++	/* verify_dirent_namelen() limits the name to PATH_MAX - 1 */
+ 	struct old_linux_dirent *kbuf __free(kfree) =
+ 		kmalloc(dirent_size(kbuf, PATH_MAX), GFP_KERNEL);
  	if (!kbuf)
- 		return -ENOMEM;
+@@ -331,7 +378,7 @@ static bool filldir(struct dir_context *ctx, const char *name, int namlen,
+ 	BUILD_BUG_ON(FILLDIR_FLAG_NOINTR & S_DT_MASK);
+ 	d_type &= S_DT_MASK;
  
--	buf.ctx.count = count;
--	buf.curr = kbuf;
--	buf.prev = kbuf;
-+	for (;;) {
-+		buf.curr = kbuf;
-+		buf.prev = kbuf;
-+		buf.need = 0;
-+		buf.error = 0;
-+		buf.ctx.count = min(left, size);
+-	buf->error = verify_dirent_name(name, namlen);
++	buf->error = verify_dirent_namelen(namlen);
+ 	if (unlikely(buf->error))
+ 		return false;
+ 	buf->error = -EINVAL;	/* only used if we fail.. */
+@@ -354,21 +401,26 @@ static bool filldir(struct dir_context *ctx, const char *name, int namlen,
+ 	/* This might be 'dirent->d_off', but if so it will get overwritten */
+ 	prev->d_off = offset;
  
--	error = iterate_dir(fd_file(f), &buf.ctx);
--	if (error >= 0)
--		error = buf.error;
-+		error = iterate_dir(fd_file(f), &buf.ctx);
-+		if (error >= 0)
-+			error = buf.error;
-+		len = buf.curr - kbuf;
-+		if (!len)
-+			break;
+-	// Clear the padding and update for the next entry
++	// Clear the padding
+ 	void *end = (void *)dirent + reclen;
+ 	memset(end - sizeof(long), 0, sizeof(long));
+-	buf->curr = end;
+-	buf->prev = dirent;
+-	ctx->count -= reclen;
  
--	count -= buf.ctx.count;
--	if (!count)
--		return error;
-+		set_off(buf.prev, buf.ctx.pos);
-+		/* These entries are gone, don't report the ones before. */
-+		if (copy_to_user(dirent + copied, kbuf, len))
-+			return -EFAULT;
-+		copied += len;
-+		left -= len;
- 
--	set_off(buf.prev, buf.ctx.pos);
--	if (copy_to_user(dirent, kbuf, count))
--		return -EFAULT;
--	return count;
-+		/* Go on if @kbuf was full and the caller has room for the entry. */
-+		if (!buf.need || buf.need > left)
-+			break;
-+		if (signal_pending(current))
-+			break;
+ 	*dirent = (struct linux_dirent) {
+ 		.d_ino = d_ino,
+ 		.d_reclen = reclen,
+ 	};
+-	memcpy(dirent->d_name, name, namlen);
++	if (unlikely(!copy_dirent_name(dirent->d_name, name, namlen))) {
++		buf->error = -EIO;
++		return false;
 +	}
-+	if (copied)
-+		return copied;
-+	return error;
+ 	// d_type is the last byte, so the NUL can be before the cleared word
+ 	dirent->d_name[namlen] = 0;
+ 	*(char *)(end - 1) = d_type;
++
++	// Update for the next entry
++	buf->curr = end;
++	buf->prev = dirent;
++	ctx->count -= reclen;
+ 	return true;
  }
  
- /*
-@@ -316,8 +335,10 @@ static bool filldir(struct dir_context *ctx, const char *name, int namlen,
- 	if (unlikely(buf->error))
- 		return false;
- 	buf->error = -EINVAL;	/* only used if we fail.. */
--	if (reclen > ctx->count)
-+	if (reclen > ctx->count) {
-+		buf->need = reclen;
- 		return false;
-+	}
- 	d_ino = ino;
- 	if (sizeof(d_ino) < sizeof(ino) && d_ino != ino) {
- 		buf->error = -EOVERFLOW;
-@@ -379,8 +400,10 @@ static bool filldir64(struct dir_context *ctx, const char *name, int namlen,
- 	if (unlikely(buf->error))
- 		return false;
- 	buf->error = -EINVAL;	/* only used if we fail.. */
--	if (reclen > ctx->count)
-+	if (reclen > ctx->count) {
-+		buf->need = reclen;
- 		return false;
-+	}
+@@ -396,7 +448,7 @@ static bool filldir64(struct dir_context *ctx, const char *name, int namlen,
+ 	BUILD_BUG_ON(FILLDIR_FLAG_NOINTR & S_DT_MASK);
+ 	d_type &= S_DT_MASK;
  
- 	dirent = buf->curr;
- 	prev = buf->prev;
-@@ -522,8 +545,10 @@ static bool compat_filldir(struct dir_context *ctx, const char *name, int namlen
+-	buf->error = verify_dirent_name(name, namlen);
++	buf->error = verify_dirent_namelen(namlen);
  	if (unlikely(buf->error))
  		return false;
  	buf->error = -EINVAL;	/* only used if we fail.. */
--	if (reclen > ctx->count)
-+	if (reclen > ctx->count) {
-+		buf->need = reclen;
- 		return false;
+@@ -414,12 +466,9 @@ static bool filldir64(struct dir_context *ctx, const char *name, int namlen,
+ 	/* This might be 'dirent->d_off', but if so it will get overwritten */
+ 	prev->d_off = offset;
+ 
+-	// Clear the padding and update for the next entry
++	// Clear the padding
+ 	void *end = (void *)dirent + reclen;
+ 	memset(end - sizeof(u64), 0, sizeof(u64));
+-	buf->curr = end;
+-	buf->prev = dirent;
+-	ctx->count -= reclen;
+ 
+ 	// Use a structure initializer to clear and padding
+ 	// inside 'struct linux_dirent64'
+@@ -428,7 +477,15 @@ static bool filldir64(struct dir_context *ctx, const char *name, int namlen,
+ 		.d_reclen = reclen,
+ 		.d_type = d_type,
+ 	};
+-	memcpy(dirent->d_name, name, namlen);
++	if (unlikely(!copy_dirent_name(dirent->d_name, name, namlen))) {
++		buf->error = -EIO;
++		return false;
 +	}
++
++	// Update for the next entry
++	buf->curr = end;
++	buf->prev = dirent;
++	ctx->count -= reclen;
+ 	return true;
+ }
+ 
+@@ -470,7 +527,7 @@ static bool compat_fillonedir(struct dir_context *ctx, const char *name,
+ 
+ 	if (buf->result)
+ 		return false;
+-	buf->result = verify_dirent_name(name, namlen);
++	buf->result = verify_dirent_namelen(namlen);
+ 	if (buf->result)
+ 		return false;
  	d_ino = ino;
- 	if (sizeof(d_ino) < sizeof(ino) && d_ino != ino) {
- 		buf->error = -EOVERFLOW;
+@@ -478,15 +535,18 @@ static bool compat_fillonedir(struct dir_context *ctx, const char *name,
+ 		buf->result = -EOVERFLOW;
+ 		return false;
+ 	}
+-	buf->result++;
+ 	dirent = buf->dirent;
+ 	*dirent = (struct compat_old_linux_dirent) {
+ 		.d_ino = d_ino,
+ 		.d_offset = offset,
+ 		.d_namlen = namlen,
+ 	};
+-	memcpy(dirent->d_name, name, namlen);
++	if (unlikely(!copy_dirent_name(dirent->d_name, name, namlen))) {
++		buf->result = -EIO;
++		return false;
++	}
+ 	dirent->d_name[namlen] = 0;
++	buf->result++;
+ 	return true;
+ }
+ 
+@@ -498,7 +558,7 @@ COMPAT_SYSCALL_DEFINE3(old_readdir, unsigned int, fd,
+ 	if (fd_empty(f))
+ 		return -EBADF;
+ 
+-	/* verify_dirent_name() limits the name to PATH_MAX - 1 */
++	/* verify_dirent_namelen() limits the name to PATH_MAX - 1 */
+ 	struct compat_old_linux_dirent *kbuf __free(kfree) =
+ 		kmalloc(dirent_size(kbuf, PATH_MAX), GFP_KERNEL);
+ 	if (!kbuf)
+@@ -541,7 +601,7 @@ static bool compat_filldir(struct dir_context *ctx, const char *name, int namlen
+ 	BUILD_BUG_ON(FILLDIR_FLAG_NOINTR & S_DT_MASK);
+ 	d_type &= S_DT_MASK;
+ 
+-	buf->error = verify_dirent_name(name, namlen);
++	buf->error = verify_dirent_namelen(namlen);
+ 	if (unlikely(buf->error))
+ 		return false;
+ 	buf->error = -EINVAL;	/* only used if we fail.. */
+@@ -564,21 +624,26 @@ static bool compat_filldir(struct dir_context *ctx, const char *name, int namlen
+ 	/* This might be 'dirent->d_off', but if so it will get overwritten */
+ 	prev->d_off = offset;
+ 
+-	// Clear the padding and update for the next entry
++	// Clear the padding
+ 	void *end = (void *)dirent + reclen;
+ 	memset(end - sizeof(compat_long_t), 0, sizeof(compat_long_t));
+-	buf->curr = end;
+-	buf->prev = dirent;
+-	ctx->count -= reclen;
+ 
+ 	*dirent = (struct compat_linux_dirent) {
+ 		.d_ino = d_ino,
+ 		.d_reclen = reclen,
+ 	};
+-	memcpy(dirent->d_name, name, namlen);
++	if (unlikely(!copy_dirent_name(dirent->d_name, name, namlen))) {
++		buf->error = -EIO;
++		return false;
++	}
+ 	// d_type is the last byte, so the NUL can be before the cleared word
+ 	dirent->d_name[namlen] = 0;
+ 	*(char *)(end - 1) = d_type;
++
++	// Update for the next entry
++	buf->curr = end;
++	buf->prev = dirent;
++	ctx->count -= reclen;
+ 	return true;
+ }
+ 
 
 -- 
 2.53.0
