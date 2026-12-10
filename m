@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796874558;
-	b=ojwpRoFBn9CAmxT8dggaDcgq7L/F8EYAoYIsmmba2DBgst1rkKTkN0x0HVc04szm0jgT
-	 +L+hc2xTMg88eH6VrAy1HyH65jNUWRVkUUkDJilPGm/Re5swdOA8Q8rWBlMFEv60uEEvc
-	 WGvOdLx0puDW9w72RtTfSA2xKkJFRIgNlUSmpZpRJCCKDbbOgcuxBZ4a6FY/Gsz2CswXT
-	 LB6Gp73in8a4Q3Z0dbc70cg6Wv4Y4kPpr0LTYFClV0mG9EoV2sgrV7sDJiWMPwkxYTPzd
-	 jkwYG8nP8vWFMDPSEb+B6ijOArKT/9+yxwxemZ6dLjYYfuihSRMUCLkh0CZ5EChgUsg==
+	t=1796874561;
+	b=GezsLB+HXGRfPXs+p3yEZvRczgo1QHuJScgYWDwd1/8cAt9QyM3JA89lUZ7QdtX4R/a6
+	 8OmYHizUoWISLxu6j/hp/AmJG1ZPM2Ef09eJBLbIWJ+9Lh2v+WhVjw/XGI3m7mdZV9OhU
+	 Xycrlf1cAR3+FRvmvx0Q6bQjyNzfGNCtTput7areGrqPj35j/qwDnxDXoiLAtrg9VWlhe
+	 XNkeMtM0dhCpflvmklM8UVastgp1eujQGjVBkXSPjD0LV+BBjT851bqvilaZNt7LttXIN
+	 9kyiTZAzLdA1GRrQbqCVpeu3CkwoqTVIJKoE5621nDinmff0Z3A+ss0SvgO2wBLBaow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796874558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796874561;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=f+UcsNuMg4Yueaqy8xslzDAXYJR5HIy/+gngqmLcoZw=;
-	b=Ew0wMDCmVxkRykCWlHjO2LInFWc0o3adrAFFOuS1yBTi1I+onm6WxrZEgvzWYpOMyjD1
-	 m1AoOzxqVrtxX8HDovR+S73c73zvrWljWY5nrdqNrUUmLevQslrhP6Gqh1lhK+rE3yVgh
-	 PbI6hjfAg3F2Bw8mAznttYVEu3Y8QdTJpMqLWw+7szj2AflcnD93uikaR7TpgiXHy9B6c
-	 bZVUjX0JdNZkWEweI4y/f57wf1NsFFOkNgd/EhiCrI0KAvuxAZYP4ecUs9dQbyfMFaTZD
-	 orgUJoSHMC3iZimbkznD3qJbFO6WeRLZct1ezjXPpSAM1Aq6n8DSzaziotWU8Mp2QSw==
+	bh=tAYaeGXJ8s0+bQmIwONKxmPa/7nQLEpDJ4xFfCvUvmQ=;
+	b=jz8jq+L5WGy6KgmhJ9FtUOgA1RQ76ioK/rtGCBflqqOd2VbqVpO6A5zApfC+orx1PnnE
+	 DV56v39NYmVxL2mKWr306OF3hehhKXcd5NvXovX33A6LYyEFxsFzEpQnvmvaY3UH0abHC
+	 rVgOfr/q+QXNvGFjPO1XcD5TJR+UdlAQa5yZKEhIK0Rgus9T8uCqRKVFEXYog3yQDCXso
+	 uM9QxfNBmzitrQicadIm/GlyQch7Gui6MgbvQlmmxWxE5o+q9Pu/gC5ypbPO+dIx0Zgwh
+	 gVNhCbfZbhe4oY04ypsAHD7kwDtSf3HrA/Sf34Yg9gr7CVx42CTTtnsPd5Pq+GEgJMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=UngIOApT;
-	arc=none smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=xgnMpnfc;
+	arc=none smtp.remote-ip=74.125.224.51
+Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96618606A325
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 03:49:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96618606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1CDF606A31D
+	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 03:49:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1CDF606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=UngIOApT
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b5e346b658so18505367b3.3
-        for <linux-fsdevel@vger.kernel.org>; Wed, 09 Dec 2026 19:49:17 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=xgnMpnfc
+Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67dabd38cdfso1716548d50.2
+        for <linux-fsdevel@vger.kernel.org>; Wed, 09 Dec 2026 19:49:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796874557; x=1797479357; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1796874560; x=1797479360; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:message-id
          :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=f+UcsNuMg4Yueaqy8xslzDAXYJR5HIy/+gngqmLcoZw=;
-        b=UngIOApT3Xsgj7mUV0/dt/6aI1NDHelHk5UT7emdORmv4HBccmJggDSF9vm6oeUf5+
-         cbCMkT/lUQHdBWe3K/zjImpg8uKHVDJVBSu0irKLPvLbP3TwV4NESS6bMSdB77Q6UQi7
-         ZoirozJ2zK+vaFOuR0nbEXRN29MQ9JvtZhmbA=
+        bh=tAYaeGXJ8s0+bQmIwONKxmPa/7nQLEpDJ4xFfCvUvmQ=;
+        b=xgnMpnfcHNWClRXVuZ4WftdwkzwIb4Mw0Mb+nwoJAmCuxF6peWgrm6s9QWmiV3iZ77
+         NOENkBsZQjM96kPqgUwYLG3F+3h56nlYmHzkt+Sr+PQ1ytBuV0pgWhW51xIgjNJ9M2P7
+         VYBeDLgl8XF4i7DegvqkzYu7vrfWI/zr5Q8ZI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796874557; x=1797479357;
+        d=1e100.net; s=20260707; t=1796874560; x=1797479360;
         h=user-agent:content-disposition:content-type:mime-version:message-id
          :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=f+UcsNuMg4Yueaqy8xslzDAXYJR5HIy/+gngqmLcoZw=;
-        b=Xck32vmJY5ot4+1O+Bc/ST/BQzusvi7tCbU4hoamyLp+6P+K/btfk+YOwaYik1VlLg
-         x7Lj41G/B16smeOCQpeJU9uzc4I0gWR0TCdwNEoyhkjroh69hSv7sXX52jodcD7B+Fc/
-         9p1dv+8AsK+0hmVtc1UDb0/94YwXvIylK7pTIrsZjN6K0MYFA/xkzldZthGfO96QmzWw
-         mlhdyogUuHa/RmGN2IEcHlOpICLi+61E74qbQgzh45YIR6PvrHniu/YbtyUE6TNoGOqi
-         AZQoxM4W4IFs0k6p+PehduU/8Boabe1Qt9mZPxf1H4eMGU/8WSCC/0Bh7CrZbkCGQsBF
-         CVKw==
-X-Forwarded-Encrypted: i=1; AL+hErGXneOlhvFK3Goi/Qujfbt03zeILdGsn3tPqTdw/s6uXJmFhoR3Sgsn4UQZVts2a9ahWZFpbsL7txBOynBt@vger.kernel.org
-X-Gm-Message-State: APuU4Z+JkxGJCVS/sFYFn/mKcvzlLrCs+lDfWStuyWlFhRM1z5F4spBx
-	1e6cbvGGzAWZ6r+UJ8sYWKvTUk5iJ7aQzSiWCZ8kmLitSB95QyFuDt2RwD6UAO8veDc=
-X-Gm-Gg: AZFdTZdLsLOoWIMz7xrlMae7nn1opu+eg7NL6l7gxzuVewTiubFr8/G3OXDbRec0y+T
-	YgJfSKGlVks51gpLvDSvpyeSpxxaR2Ra0Hjg0pLbgMKOTk75TUTRFpkx8WjWIitg9+IyeXncWOs
-	k5FKe15ASs0j9esUSR5oBwLgMn0nFPTJjlscsQC9WbEbDFSWSvCVzLiyuCVVHRBMCxmjW+DA+47
-	mY1w+d51i2AAKAe1RYAeRct0PSvN+w5q0fftrzaTGJl3hpFx97BxfYpzwzTcubp9/kMKW+YC7kG
-	uxVEFPAqrRfiIuxCeKki/TQwTh6jsR4HOJl4dt2CxLaFJbTaehhbVPn4JXJbJDfG+hbch7k1ykV
-	Wm0oDhj+ktqSYrVk+uTXOXrCePNqUCMxUF0inLxU32Q5TY7Ow5N1erCde63p9ZHdHXqDCb0r8DI
-	GrlooWlcCKuBC9Jb5uad/wUv6DpvaGyXLL/PgqJTnfyx3PzvA2GU7YQJ2jfgPHl1LqqD0KaO238
-	MJdte1CWfeFqNg2SV6uwiPQaCz9+GYRlbFp3XPggbm1HNX+9yi3EfrSubvDk1PwdjvWedmlzhSa
-	2QY2Ltu0s6Rqo2a0JPp5owlx5c2VP0vJ839RM/CrsjPjM3LZyry6rtPV9xueJ8bXCpLkOGiMGEG
-	ncdo8ga+jI6OSsd8jpqVwMF0CFxnbA3Lq4tfJH+eWx+maeAgxfZUm7I4NrsIfCcE2rYMLiC6mFq
-	5r8CNRKrg5+KOcFAqaCTRL4lrlQ8SlXoKwdS35KxjVjhuMzKrgigwGGfvC0DVW9x1nUlE3ko4pv
-	IdrNkSeS2uNjpUZCL4=
-X-Received: by 2002:a05:690e:168d:b0:67d:a7cb:7a1d with SMTP id 956f58d0204a3-6802db43afcmr2717183d50.64.1796874556565;
-        Wed, 09 Dec 2026 19:49:16 -0800 (PST)
+        bh=tAYaeGXJ8s0+bQmIwONKxmPa/7nQLEpDJ4xFfCvUvmQ=;
+        b=hwQxzNmhz1XNs9OLNR/Nrn3Mygsy4v/lbTss9vKLlcnImwLyE8GH2YmvKLcwCRnjI7
+         5ITTkyCmMrQsMsedLfTgxh9wdkFMxxX+EUA+idtzid1EgnIKoUIUNvAGIx+eM3SX+YK+
+         ViCglcza2s0Urq2s6uTOj13ByGEaBDII8Ot7Apu0LR6i2Q6yEogTsbcctW6AMPs7b+kn
+         quqp9efFW6kdBGx+5PPVinhX0nZAPY68TPItN267959skEaahc5L3R6NfIm2VbmvEVul
+         oaRlEJ94Pncvswj1MSdQ3Ik5FSUgy6fhOH1/HzqXIUV0sXUBerUHOlzEcJqCAZQUzpQi
+         JpQw==
+X-Forwarded-Encrypted: i=1; AL+hErEx3a8tHEHDxk1Vvs5P/9Bc8gI6SNZyD7EFdEKaSy7NFGBUwBakiq6WkikGEEA8FOsvMxH7U/Y8/6OBk9BM@vger.kernel.org
+X-Gm-Message-State: APuU4Z8etTNvItJSpEsM+UdJtyhN4nH4jn7I6uSBoPJCylrUbm8MF1SM
+	aguz4VGkHLuWRlRsyBEzrHfPvBoXYA8wAS53jEE4jK603pOJ1VguE4aGJBb7iUFsY/w=
+X-Gm-Gg: AZFdTZcNMhf6mYeECHhCabC626M2z6i7tPE4LpivbZidRG4lyfHTkeEKUiuWc36eo7X
+	z0l6ejHopc5HOFHgw9bZZ9G22t6kveXqhc0zxKiiKgzjwf4c5gkxEtEakLDboIprZkVzw9WUd1F
+	g35czP3VnRXL5dfC58KZd6yJJ3fj79tNNwRYTCmjHzNR9aZUjULQ8Ut5hggGr3d6b4vsWfmqrvJ
+	sczm0OHOx1lvXNVVyxih0IUB+tUwRXVi247c6H+upABSGl6bVC1yyP61gk+DPvjkGG3E+c0nIW3
+	40pwrylEFfr0T3mxp7+gpVebdhWTY9DVAQI6sABK2MnxZgynTOusQiColQA8FW+bOoq7dDaB8+v
+	Zf2Hrk4RXF+FUblgZXmz7f7n7sR2us7rpnGJuyDdRtJyFhnsv+R3x4ERtxXiX8YJNX5aWOTTTNE
+	FMIb8C48jM8SZpE/hY+2XQiRmczJFLCXYX0d/yJPGs0zglzVe3bvubAxjPWOAtpEfapZRw1Lf51
+	Pzjl7IDfgRKBBmk28hRcITcja5o1s9SgIL/5BX8o1dWr8oesI5/zjZPzrQ75R2Cki66uaitw8B/
+	r0mh7bNqlfCGcSXuDJGQMP9GAEiFUcvwxbbOhD2ubvqMhpow8y9nd9RAX3HgRANNtXZIXDNAyK+
+	FDktiMhpxzLiz4d0EQ1loLAcFHJ0imwxR56HjobtNO99oBa7tkjitCSlEAToPWWah3NItQ1iNG7
+	Hpb2Nxx1S86HuQLSWlV9ARbKfZspDXGlvXfHY688hlgGdVSUAlK2Bp/QHnpskLV+vXzpNc6J8Ev
+	dxqniUFmdbwtQ83s5dsOjt5usC83C3r1wz4Zhty
+X-Received: by 2002:a05:690e:144c:b0:67c:2488:b2e7 with SMTP id 956f58d0204a3-6802db178cfmr2773304d50.62.1796874559811;
+        Wed, 09 Dec 2026 19:49:19 -0800 (PST)
 Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cac6b3asm2366840d50.8.2026.12.09.19.49.14
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b73666793esm19379667b3.14.2026.12.09.19.49.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 19:49:15 -0800 (PST)
-Date: Wed, 09 Dec 2026 22:49:13 -0500
+        Wed, 09 Dec 2026 19:49:18 -0800 (PST)
+Date: Wed, 09 Dec 2026 22:49:15 -0500
 From: Chris Down <chris@chrisdown.name>
 To: Usama Arif <usama.arif@linux.dev>
 Cc: Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org,
@@ -93,13 +93,13 @@ Cc: Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org,
  ying.huang@linux.alibaba.com, clrkwllms@kernel.org, rostedt@goodmis.org,
  linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
  linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com,
- shakeel.butt@linux.dev, kernel-team@meta.com, stable@vger.kernel.org
-Subject: Re: [PATCH 3/4] mm/filemap: don't drop dropbehind folios with
- interrupts disabled
-In-Reply-To: <20261202142513.2951661-4-usama.arif@linux.dev>
+ shakeel.butt@linux.dev, kernel-team@meta.com
+Subject: Re: [PATCH 4/4] mm/fadvise: drop folios under writeback on
+ POSIX_FADV_DONTNEED
+In-Reply-To: <20261202142513.2951661-5-usama.arif@linux.dev>
 References: <20261202142513.2951661-1-usama.arif@linux.dev>
- <20261202142513.2951661-4-usama.arif@linux.dev>
-Message-ID: <axohOZZzSwegDjmb@chrisdown.name>
+ <20261202142513.2951661-5-usama.arif@linux.dev>
+Message-ID: <axohO716m1gKfhXF@chrisdown.name>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -113,4 +113,49 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Reviewed-by: Chris Down <chris@chrisdown.name>
+Hi Usama,
+
+Usama Arif writes:
+>context, where they can be dropped. Folios that were already under
+>writeback and complete in interrupt context stay cached.
+
+I might be off base, but can't the following happen?
+
+1. Mark a folio under writeback as DONTNEED. Let's say its bio was
+   submitted before the mark.
+2. The bio completes in interrupt context, so folio_end_dropbehind() leaves
+   the folio cached with PG_dropbehind still set. The memory is not
+   released when DONTNEED asked for it.
+3. Any later read() of the file then drops the folio through
+   filemap_end_dropbehind_read(), which seems a bit silly.
+
+Tal's patch [0] seems relevant here. I think a folio that DONTNEED marked
+but writeback couldn't drop should end up the same as without the series
+(that is, cached and without the flag) perhaps?
+
+>regular files on filesystems that support RWF_DONTCACHE: those are
+>prepared to drop folios at writeback completion, and unlike block
+>devices, regular files rarely dirty an unmapped folio without its lock,
+>which would race with the WB_DONTCACHE_DIRTY accounting.
+
+I think possibly some negative interactions with NFS here.
+
+NFS sets FOP_DONTCACHE and it also redirties folios that are still under
+writeback from rpciod without taking the folio lock. So the
+PAGECACHE_TAG_WRITEBACK pass can end up like this I think:
+
+    fadvise                             rpciod
+    -------                             ------
+                                        filemap_dirty_folio()
+                                          folio_test_set_dirty()
+    folio_mark_dropbehind()
+      folio_set_dropbehind()
+      folio_test_dirty()
+        WB_DONTCACHE_DIRTY += nr
+                                          __folio_mark_dirty()
+                                            folio_account_dirtied()
+                                              WB_DONTCACHE_DIRTY += nr
+
+Chris
+
+[0]: https://lore.kernel.org/all/20261120-filemap-dropbehind-read-v1-1-a373ac3fd993@columbia.edu/
