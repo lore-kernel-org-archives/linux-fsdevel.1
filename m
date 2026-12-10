@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919707;
-	b=lst7qpsR24NYzGAQTTCZsCDP48WWuRr+igIoQV0QkWZQFSqyMv6fWqGmv9MKm6ItUaSJ
-	 EzKMd1hFvSy9L+baC2Q5GzJvCNLfjnEfNC3MWSu+QUrI6CGWb1u00A1HESJczeLSzCdg+
-	 2Tw6AVg+J37+Rt9SPyI+QOY+CM8qbfv+5g3/ZuzYp6iD0rJT5XsK5Xx9xowAy/610vRAN
-	 oFPvLmb4VHQFnThkSfj0nuiqh2XUaHzPZ5JCeKVgOtvMyA6ZCX5guHCg8bgZEpj6vYNfO
-	 /QgJhGHK70NCkQnm4K9+ITuG6XnA6izZF6qU3mnt6zdbG6INavIokrr8vlvsQ4AKkTA==
+	t=1796920221;
+	b=K0KMqwHwalMSunxqcMmR+820rTbjlxtyiYEVggrvWcYNubbquwjaLUdpEOi5H/7VWWb1
+	 zxDcTuOtimMEAGnffQRx4gdULnZUCQKBwKbzuTWon0JVOHhYzUFeNUCN05O/yp+iVEVlO
+	 Y30QfzfopJRlnhRaKKVrPZhkGOZxY1I/T6Q3CXVCHAFib6Z9nQ4OlJsFIHG0FJjb0Ai3p
+	 oG0Hc4JnpKCFpFEm5PT9NDGnUmtOYFuvoEdtGGluP2MPtmJ0neH5V8hoTMgkyu9op5HZ9
+	 Qqthwi+5ZDQRyi33BiWUAbAeS4fBa43e2mEcS27mITyMMBoV9DZXmxAV7oqsUY5cmCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919707;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=AepZ61Xv4lN3KOB+th7j2A8777E0KTrer5XlcOK9ROs=;
-	b=NVlIYnW96Sh1NauZeZn6XC0NPkUrL9kKieJes1b6YHkuvmZCUFUhQIkr7P/vo2lG92y3
-	 2INVCZvNSWemq6MzzACvCSvKdBtRzCg8+5p2JW6qsVhkHM4FZ2MTuZeDRDKwFgvJt7zq2
-	 2N01SA9NVNWBe9UDv68s4f0q2+RyG4ZKO1sJ7CCKCxmEMmi53feDR/+g6vtf4aEV4XqRU
-	 ix3bR2bXZd3nhnjhgqnfA+2eBG7QfAcWlsI8Zw+iUUtTDp2S2Nqj0L1n3G8LKdJJ53DUc
-	 PcYoxr7Guf4x9P2zTUVPfxu5b1PQgwBefAEv+VY8AAaSu1Ee7UVtD7CKBFvLKOOa7Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920221;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-SRS-Rewrite;
+	bh=kuIDwhhFYI3N+BHAg1gzpK/qhjyMdikSkHuDEWe1rvs=;
+	b=wzE4lgPCy+9rxZDMXsw29qZyCVaczo04TTX6hvXiZBLsSuk1v/waD3sl2UfUYGa9WJKP
+	 YWukevH9rPicIgnsEDQ53BcpZQ9ACqH3VDpOZ0jesKosuBuMlz9hhGtrWphy8j7kJdg2t
+	 FYkiNAfCCq1tv9m6zMTEr1BTG0IxXwIIy952qDLDIGFwZDKBXmYrjVZUSR7c01ZGQd0Hy
+	 Jr8PcCw3Sc4o4fcrFdYltvj4dMixFjG8mEX1aP0DK8Jz1/1Ta4jjJIxUQmQazF5362XXW
+	 tpoSgNJqOnq3bqSBIihqxO4MNNJyE81tVp4sDUoSViJmE6AKJ4aQc48r1+JEuJbuG2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2PsjYLW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=fail header.from=lst.de;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I20HI4s6;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB48606A31A;
-	Thu, 10 Dec 2026 16:21:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 423BA606A329;
+	Thu, 10 Dec 2026 16:30:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 423BA606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2PsjYLW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EAE81F0092B;
-	Thu, 10 Dec 2026 16:21:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796919707;
-	bh=AepZ61Xv4lN3KOB+th7j2A8777E0KTrer5XlcOK9ROs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Y2PsjYLWDkH2fERLcjIrUSPWkL0iFg4ugR1GaBNoeFgiXlL8Vor67HLprEEdh6B0D
-	 KseI8lXZzYxQQZy14+JN/k0DEC4kTl08i+3r5LNRHJzcrweCR6rrL8jfnUVl+xQCN6
-	 oz156OrwGr1x8lLK8O3xOfh6+2PE4Nr91TuSsDiN9yg36qVwxl36XTskckQK6u+hqy
-	 //qmd9FE2JusX/q3s3QPaAR+aXxdrGkHGNRJ1S+M9lzP61txLPBSH/dYSC8riEEPZf
-	 L/9xnj3b50eMXvIBh/7hNWxPyr7yCCdUJG5EXAvBuyNU3ZJPBmo1Q3+rMLY7671Jdr
-	 hDyw2k9UC4eNg==
-Date: Thu, 10 Dec 2026 17:21:43 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	linux-fsdevel@vger.kernel.org, Shakeel Butt <shakeel.butt@linux.dev>, stable@vger.kernel.org
-Subject: Re: [PATCH 00/32] readdir: copy directory entries from a kernel
- buffer
-Message-ID: <20261210-super-platzen-parabel-12ac5c1962f2@brauner>
-References: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
- <CAHk-=wg=snO3LG+f_9gum-maPGJ8SMXugjoN37Z5-epzGwOyTw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I20HI4s6
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
+	Content-ID:Content-Description:In-Reply-To:References;
+	bh=kuIDwhhFYI3N+BHAg1gzpK/qhjyMdikSkHuDEWe1rvs=; b=I20HI4s6pnlI/9yQmCll6c/2O6
+	Z6I7a2nr8BdklWBvlKCbvEcl0SuH4tiagOMavFUPjwZNlQGFFPUt07A/JHc0jAoN2qK+g9G869GUG
+	rhQTjICts5gIKz2pPd61SpokqcL+40mKO89rSyCkSM4VJtDhvUGq05wjCz7/VQZpqn+YWliccn3AQ
+	A3eIGAK4oCQR7uZBXpdAV0otPkdpOyMkPxNJyKdqlVE/U7q2PcdDlB4dyDzxIKFesb1PUUAQaJZtz
+	VRR799bA8Gs3Ptgp8Uo+VljjhnU30cxTpyh8d0RaPJS4aoQtorNF7ZpyHCcLEndFdTAop/1yxF1lD
+	xznNc5KQ==;
+Received: from 2a02-8389-2301-9f00-31e8-efb6-e973-61ca.cable.dynamic.v6.surfer.at ([2a02:8389:2301:9f00:31e8:efb6:e973:61ca] helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbh2B-0000000FylT-1r3K;
+	Thu, 10 Dec 2026 16:30:19 +0000
+From: Christoph Hellwig <hch@lst.de>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Carlos Maiolino <cem@kernel.org>,
+	Joanne Koong <joannelkoong@gmail.com>,
+	linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: always initialize ioends in the core iomap code v2
+Date: Thu, 10 Dec 2026 17:30:08 +0100
+Message-ID: <20261210163016.3875630-1-hch@lst.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -58,10 +66,30 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAHk-=wg=snO3LG+f_9gum-maPGJ8SMXugjoN37Z5-epzGwOyTw@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-> since this is all on you now...
+Hi all,
 
-I feel threatened...
+this series moves initialization of optional ioends from file systems
+code (currently only XFS) into the core iomap code.  This prepares
+for supporting file data checksums in iomap which will be implemented
+in XFS soon, but I think it also generally improves the architecture
+by having a more clear layering.
+
+Changes since v1:
+ - send out based on linux-next as both mainline and the vfs iomap-7.5
+   branch miss critical dependencies
+
+Diffstat:
+ fs/iomap/bio.c         |    3 +--
+ fs/iomap/buffered-io.c |   19 +++++++++++++++----
+ fs/iomap/direct-io.c   |   13 ++++++++++---
+ fs/iomap/internal.h    |    5 +++++
+ fs/iomap/ioend.c       |    1 -
+ fs/xfs/xfs_aops.c      |    5 ++---
+ fs/xfs/xfs_file.c      |   10 ++++------
+ fs/xfs/xfs_ioend.c     |   14 +++++---------
+ fs/xfs/xfs_ioend.h     |    3 +--
+ include/linux/iomap.h  |   22 ++++++++++++++++++++--
+ 10 files changed, 63 insertions(+), 32 deletions(-)
