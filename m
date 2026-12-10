@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897896;
-	b=jjK3+K+1o+x1FG10jVKgG3SDza17ShEXQLdMLNg2QWWTyKwsUO/lQgX+OR4mSFqFB0oL
-	 Ox08gJ99QRY9S668ZelybNgRlpnmehhPHntbEX5ULYVM8omeIHDPS4xANLq2sVLQLjrkd
-	 xaQgn5SH98EIdnXLrRS+3OiTtVWjjOv0oZBnVeGzp+6UrGKYjyG14DcXPh2DH8Is+Pnpv
-	 ppsRBupYeydbhcJLX+1OJxBuYCcAxW1eRhJ+z7Je5n3C8nEV75UbEWoPGXooWZtB2JY/t
-	 cUs4bs1jMkGGFGdTzMnkVhPzeQAopcmXpb4y7uh3KKVS0DLCuadAeAfJZQNFNorrWTA==
+	t=1796898305;
+	b=o4EHfqjSqHyStU/fl4mvlhyyPqch+SAdEMwNhYbLJjQ/WpwS43XLgu0AYOPXu9Jukl4e
+	 Vgyv5vOg0JdHk99VWmu4sYPwmp3Sjy7ChpGYrB//MGwWk6jU59ZvUgYl1mrTktYtsAH4l
+	 JOm+LI+MCODTypaJe49/ytLAml/71Jte2Yy/gwjB8ujfF5nD8U4wAwhOjRGIK/NCdYp5M
+	 Lt93rTC4k8KbF8lgQ4fgzy5Dnzd8bJP3PQp6LuKvHgPGBDVI7mjdMpDL9HE6haFLSGL/h
+	 CN3+s9U8wqDdfb7E4GtycbeUmL13t4VtUAdO+C83wBAb8vODGyKZ9dalYwA+qpiReAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898305;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=PtAn0sPnhUo57wV9Cpz7MpKEQ7tp/Gi3epcq6lRzDBA=;
-	b=wvQwhQRBGBTMZlUKHmv+DMKYBiNsN4x0pVNjzLaHCJGZglfvoLbz4Lqh5h7WmhVyedz0
-	 OsoasdY0Xb16V/3/40FIZiLqKFtdZ2pO8Ft5uRQjdHeUpKebbCLdQjj4bMmvizThbeiqV
-	 tXzIoVnqGHw26W0IKZf3lUroXPeCzNsR8pazrvtZaaZbzpxC24xGPAuQg8aOS8y32DOHz
-	 Xrg2v5KyRwOAiHU128yjlBw1aG8HhTWzibb9t6jwZ/C9r9EA9rChiYcguoOhdIxvciK6m
-	 UhvtSO8ibH1O1WCwjlH6mVZ99hCxwxQ3tI84oMjEqFmt2NtmpOeVIvvz/QLmPRVsKFQ==
+	bh=fXxk7vt+e1u0nd05rOBNqkb00d8RBl0o9fPa4bfHpW4=;
+	b=xGwuo4DQjpwMsJEiv695M/hsUeX2rntBlc5mUwC4yaIMssXDfSfFf7UACkbn7NS1vFid
+	 x2uwaH1C/smFqFn4iIzWUbVnvF8YTxyvZhNTG/Qkj7RDmC3GEdLa4R+G5nV6nFmlCDAjU
+	 xjmp0FP7F38ozUba0WW1njRzOLz2wuc6eSenurczNlyFgkO12jnpaGEuMoTggUYCOC2qs
+	 65EWblqY24hPS1FT2wrqZO8iSMjfaJ/2b/R+fdmu9Gc8H1qvvbpys7vM55fXf1Vv8Drg/
+	 rS5zkZ+cUbZxDGEp9MUfBWG+aEYNpFv1XKUr88T8+bpC9CMSJsivk18syf7FR7NLGUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhvKV3IQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VDxEmutH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E26E4606A329
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 10:18:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F773606A31D;
+	Thu, 10 Dec 2026 10:25:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhvKV3IQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4A511F0092B;
-	Thu, 10 Dec 2026 10:18:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VDxEmutH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E07521F00936;
+	Thu, 10 Dec 2026 10:25:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796897895;
-	bh=PtAn0sPnhUo57wV9Cpz7MpKEQ7tp/Gi3epcq6lRzDBA=;
+	s=k20260515; t=1796898305;
+	bh=fXxk7vt+e1u0nd05rOBNqkb00d8RBl0o9fPa4bfHpW4=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=hhvKV3IQj8j5EVYV9c5L49tjmWhfS5mqPrv3dRmhQFWj/ot/7+1KtMHlgvc7IqxiO
-	 32Jc2T/vXH/B87ZHkFjoErB+RAttbMzZEhWOmNxO2DD1yfg8/IjQMZX2iHywpsewNh
-	 20o0e+nsOdh27MRZiS7ERRp49XQ0I8ctVLqui6wJTAQecKi2JMD/AfUieHtPpojXWW
-	 KC6ACxO8MTs3d3SgOv2ed2J8zgntahRykLFizH8ax3OoLq2elaZRBJ7wz8WK4Y+tTd
-	 2DZS0DB+FtXpqoKw6UtMlvmr223SjRtjjJvjQePnPI4RwPOViZ6lHbIszLo37wMoNZ
-	 1wgZMa6uhDc9A==
+	b=VDxEmutHqLhfdxZb0yNSP8X9X/ikckKmQldcPR+V7FDmQatPnbj0CNDf8he4Muc+R
+	 0JCSzH56eQ90sR6OmUdo0lAea5dQrnfD2cASvyBovtio+P+a7tMfOS2Ppfil4dO0Zt
+	 dkwqc/V6DIETI526csTa0w3SW+zj4C73MtMbrwD7zdVzcgib3ndZTybAD5/FVKI35d
+	 n8mwc4R1w8rSMacaduikRME7S9cO1w+HnaQxQNqGcspC1BqYSn6DMyZdK861QPLSn8
+	 TrGLGoRnTYJ3Hi7nthY6ZGJ81lIDv+P1UzP6Fk3oOZSIxc7WN+SObiS9qbHluYvdwK
+	 329lGm22d2g6A==
 From: Christian Brauner <brauner@kernel.org>
-To: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- Jens Axboe <axboe@kernel.dk>
-Cc: linux-fsdevel@vger.kernel.org
-In-Reply-To: <20261207-nowait-eventfd-v1-1-d9ea2777bbeb@kernel.dk>
-References: <20261207-nowait-eventfd-v1-1-d9ea2777bbeb@kernel.dk>
-Subject: Re: [PATCH] eventfd: convert write to write_iter
-Message-Id: <20261210-pfiff-nachsagen-andeuten-d06044306258@brauner>
-Date: Thu, 10 Dec 2026 11:18:12 +0100
+To: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, 
+ Bryanna Marihugh <bryannamarihugh@manhattantech.edu>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Jan Kara <jack@suse.cz>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261208-fat-flush-isync-v2-1-4c3a831e5c97@manhattantech.edu>
+References: <20261208-fat-flush-isync-v2-1-4c3a831e5c97@manhattantech.edu>
+Subject: Re: [PATCH v2] fat: flush with new writeback_inode() helper that
+ sets I_SYNC
+Message-Id: <20261210-tongebung-betrug-misskredit-956642c5d6d4@brauner>
+Date: Thu, 10 Dec 2026 11:25:02 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -62,19 +65,19 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-79e7b
 
-On Mon, 07 Dec 2026 14:33:27 -0700, Jens Axboe wrote:
-> eventfd sets FMODE_NOWAIT, but only the read side is iter based. A
-> ->write can't be attempted nonblocking, so io_uring hands every write
-> to a blocking eventfd to io-wq. Convert it to write_iter and treat
-> IOCB_NOWAIT like O_NONBLOCK, as the read side already does.
+On Tue, 08 Dec 2026 02:29:12 -0600, Bryanna Marihugh wrote:
+> When FAT is mounted with flush, the current FAT writeback_inode()
+> does not set I_SYNC. The background flusher can begin writing the same
+> inode as the flush on close, causing request sizes to shrink.
 > 
-> Like read, a vectored write now only needs its iovecs to add up to 8
-> bytes.
+> udisks mounts FAT with flush. With cheap USB 3.0 drives this
+> behavior causes write speeds to drop by 2-3x.
+> Nicer drives with UASP and SATA SSD handle smaller writes without issue.
 > 
 > [...]
 
-Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.misc branch should appear in linux-next soon.
+Applied to the vfs-7.5.writeback branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.writeback branch should appear in linux-next soon.
 
 Please report any outstanding bugs that were missed during review in a
 new review to the original patch series allowing us to drop it.
@@ -86,8 +89,8 @@ Note that commit hashes shown below are subject to change due to rebase,
 trailer updates or similar. If in doubt, please check the listed branch.
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.misc
+branch: vfs-7.5.writeback
 
-[1/1] eventfd: convert write to write_iter
-      https://git.kernel.org/vfs/vfs/c/ce8c69d9ec07
+[1/1] fat: flush with new writeback_inode() helper that sets I_SYNC
+      https://git.kernel.org/vfs/vfs/c/4e5e1c6a26a7
 
