@@ -1,103 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796945752;
-	b=Ir32LFDVCiiBf8qxoLrfx0z1pdRFO90Z1xVj6T8gpbr1TyijFdWhOmHn+RztncTxHL8g
-	 evzHvJb0ZKmvH4wuFf8vscij7McN3cL1+STXjrd1ALKCWyVyLmDRLVq3K+cb7JRzFdn6p
-	 2j+vdQaDHPhFQM5ocgbohrQRsX0YIngGFzI9zvrFNaO5zO2K2woSFwZ4p5mo2dDW4Tyn0
-	 HqcK9nDiebSUMruce5yyYENti19swG/aTEUZ4flWeE4jUuMvanYPzJiUkawn3FEbXAehI
-	 9iXzAIy8vlvsl58J7XGdMWIR5n+8PiqSl09oiA7A2N3JfiFktCklMzZg4Gdjnehk03w==
+	t=1796946088;
+	b=wyY09M4FiJWKbjcSedBZyFhJFM0pfDfXk1CLsnvthu3+SO8J3yDZJ5hEUt1B6BnxtCYZ
+	 ZAWmClgXq7vO3P2zWkGE/FYHvtt0hrSLHWrN7RbQyU3P18mm5U3mQIEltQ5C+wTCDGbm9
+	 8u8aZ86qhnJvVxBj+T1D6xXZ9lLrgvPXb76AqdFxpAUh/GO9KxyMqGzaWdouiXumH8rn3
+	 0j9Pi0E29Cz60y/wv2EkMGO2izjG/jq2h8vrQEcQMrV0LnKCrTwqQw8EUoN3x9i9z5nhN
+	 aWchbXb3HWoJ5Yoc/1bF+jXg/1QuRFyOal3CuOkApGObl5cLApRkvVBT7GoFSWuTbJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796945752;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946088;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=EK7fcSypcGJ5irMgNCqs5qHfV5AEyz53U9sc/ahKl8Y=;
-	b=H34QE9/3S51Q5boeCJ4Os9j8bS6u2jGDJ8bFN254HB50iOZRcoRJoxswbQFwqMuOdWkm
-	 nl83Xa9emebfYWP83mcXE4NTJzysSYY27sT09SLbwwK6LbOI7DUVsTx11ZuPambWL93gw
-	 6dHsdF2qECg5EbzQzKUFWvGGcSG3JnJwUnRasnD+CgVFCUSw6X6X3lWpewysmKyct8uEU
-	 TIwrcIf23pUZy6CO6xgPRu6DrAL/k/N2VPo+fO2fW65WP7+aa98zSoaWua24r47tIPxAd
-	 j080NlsgJPtQgWQuSvdkCteh2uLiKxGayyH9jy1VT1d9s86cB46pNBMsE1CWTHvZ47w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=p8nqMMmF3h8V+9lblPJbOY22gu6EUyQNUN/fbG5RMPs=;
+	b=VbbnkryecSsEHS43tP09wEbDPdg8daBRuKa386owLvEavRRv+Qt90H72oQyVM+7idwV5
+	 y6/9T/V2VupfB2w9haQGvgJVy9QwHH2I+lCPMq4m3QCDK9zjn+8hP5hBs+fUWPTv3CUYv
+	 QpnHnbKIymnJmpWmH5celqNrChVu+mVTa3KrUuSdwVOLpnh+YNuepkhpSDiJhzGI6SC2N
+	 opzrDmm6DYDNCDWf63H3NI2xmBhMq8FNM6IgpB0WCpB4ApGqcWZUrkA8GmaHzAeNkejJ2
+	 WPocpKhWRO8EEuBBC4llg+KOY59IVFgrlvKHMu5KVWQWR6skxn2XMfh7yZ3vP0YD3Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mtDZTvjX;
-	arc=none smtp.remote-ip=74.125.229.9
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mIt4tk83;
+	arc=none smtp.remote-ip=74.125.82.193
+Received: from mail-dy1-f193.google.com (mail-dy1-f193.google.com [74.125.82.193])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F80606A681
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 23:35:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0F80606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 166E5606A327
+	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 23:41:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 166E5606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mtDZTvjX
-Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-36a6ce64b95so68196eec.1
-        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 15:35:51 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mIt4tk83
+Received: by mail-dy1-f193.google.com with SMTP id 5a478bee46e88-387609bc451so92730eec.1
+        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 15:41:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796945751; x=1797550551; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EK7fcSypcGJ5irMgNCqs5qHfV5AEyz53U9sc/ahKl8Y=;
-        b=mtDZTvjXuF1U7MXuYbMHEsUtCpGm4JdnLDVjCtmbeZPV9FxFfMEiYuEW95cxzg2ECR
-         i0vcQ/ykiknjbB40oeDJpojxRSVqc4yeeyscdtSXjlZCX7YT2QkHPRk5ZXnM1OchxZ5P
-         DEFY75YduU9YNYn0XvvrbHlhY0U2VKlMj3H515mVkkDqE1BGYLx+O2IGzZ40kiHVkvB2
-         Fi0C1csD6j911u28JnbkFEC6GFYjrBN6zTJ/7ka3Ds/Mp8JwMaDzh+oTP8sbCOKtwv5m
-         DtMoDA/MqhMm4gjzC77mYGFDN6gaPl1eSun4s/r7gsy/CyFNvKhci+ZzpgY9YmzC/C3c
-         TPbw==
+        d=gmail.com; s=20260707; t=1796946087; x=1797550887; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p8nqMMmF3h8V+9lblPJbOY22gu6EUyQNUN/fbG5RMPs=;
+        b=mIt4tk838z2pY+vQ7hd2eE8wcU3Ksk5z8eUb5C4ylsuFHXGjOU/goKn5o9KZdnC/4h
+         PIVe4+MbHECYt2FbQlm9P80q2AIG+VBquPkFNZJTDvxh1x4g6/O6LIHpQ6pqdgtw4uMT
+         4KyhP1xkBgOKP0DKU1PYcBY1q6VtQgwb1NA5t24TCWNz0XnLYpASRc1JpwPu9Sk7gZ2G
+         QObVA/Y5gbQJ9tEtEOkykqqQSikxFCKp7LFKaJtWOQ8t70uUWQnfwU814AaygGWbLugm
+         DgK2L011PSgtIcIT4y76VsY0N1PTze19H2ha4aFbkDm2EO9oOHjcmFYEniNU3uwG1+yE
+         a6Jg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796945751; x=1797550551;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EK7fcSypcGJ5irMgNCqs5qHfV5AEyz53U9sc/ahKl8Y=;
-        b=KeahIwefAlLtZ93cT3ZNpYGXd1PHppDQShzrwgXXc83yVEVEclz/hnhKkh/UxEcZJ4
-         PQ+ejwYpsGSu6ARxflExt1zVaIc/s+rSTbMHMv3ygpzWqtvLNSdGO8yyNujhwWlc1x3z
-         J6jkiDaDcb6uq5ZBqsRgz0a+Ng89+EuMnPedHDV9CWasv3+xbt3Y9jQyFt60ll0H8Uwh
-         CnDNhNPpGgzWvClJbopKxsBQDjXzSZh3TasHBgZVH2qyAkaL2HBz06vRnP8iyOytoj8R
-         xpUh7XeiWCricOInVXJ+2dEvsOFey/+c5oOASeu/6fSzTs+SY/7mYqIQm9wIHYOAst46
-         ypZg==
-X-Forwarded-Encrypted: i=1; AL+hErGaPUvbN0J7YynvY1KzO5/zuURpZqSBtP3GoqUB3qPQPFbxa31NOxNYKgpyFATcGOnU7CfKFPauLJMW7Qjr@vger.kernel.org
-X-Gm-Message-State: AB4q+uF180FYgotnBDnAF/ZXstwoKCqbAuQ9BL1XaGbyexbwaSMgEZqY
-	kVIr4A7iQlMqtT3R9ukquSyOk5ofkteGaALp2OEEwSgqhTdz84mEnIrDePCc7anKc/2zQQ==
-X-Gm-Gg: AZFdTZcDdRyLx1ucTBC4XSI+aIctulhW97OV8lWm3IN2EGKtmzQQ/DAOVBHMRp5CxxD
-	IuWB8GUhhzsf5RUHZ+71/C57DhKudSIfzE1lFYIhBoxTGyzVpIH1SICPQMupHDAMI+PlE1ChMvb
-	9LkaiH+nwDOu7CufbjqUpHSaQh+t2eGLPKLGV1fWWVjIb7SP9e2fzzVipmdle/JrPCWQksgTDze
-	9HZDKg9FTOTkuvqpKw41fd2jPdrY6i2rC0cA/bBq9nfLJhpb3hQ068C3E6ZcCyJOuL7Yw2WmYqx
-	dCkMA4ls89wsm1o8iH7FUhGx5g7YbCA0yXYxEHaW/8QRAARyUB2i3aLxYkmCgyBd32RuHLBYgnA
-	JZoMFT5LmHPCMyi1HGgmm51gTfJ/XnSSXwyk1rQb2burcLZtE8faSm224DkTRj2qB8AJGmFvVOz
-	/LKLhHlW2tOQSJqoIFi36ArFqxrlCEmvDsQXE0N7SnxUbibzL3mdZhdV/uw1a7uTjLShFupjNsW
-	6CudmiEmF2y2l3Bf7htIUa7LEehZ7PlLQ1OCl8VMiA15ZxSypbJl8T1dXRCfVDi/gQukLozBFJB
-	KXEk5Jhqo2kcl8fPO94BWURos0GzlEtOgLE26yrDCzEYg16RuL7irmM71UBSP8XycqZKMsNVXUw
-	ymYEj2VUKY6c0SuK14xBkJQbGl4OaDNT+gfEB/kaW
-X-Received: by 2002:a05:7300:e58b:b0:389:cc57:b225 with SMTP id 5a478bee46e88-389e35d8b0dmr694181eec.10.1796945750652;
-        Thu, 10 Dec 2026 15:35:50 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796946087; x=1797550887;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p8nqMMmF3h8V+9lblPJbOY22gu6EUyQNUN/fbG5RMPs=;
+        b=x75pfnkpSK7fgVpgU6sLh4t5Wn18viuIxuKPYnU1TDf7Mw+Y1n1wtpdCsoKGF0c5tJ
+         lPb2CzzQ1ke+bBuauMGqi5nbmbPO+PTTiFswhQTAZVVT/yxporDKGS5W+NirpKr4wz2w
+         PC62fhF7DhCAvGbQoc+rh3FX9FCAh3l4K9QgFimu6peeD6mg+Hc4e8wi252JdhyT7bHN
+         vR/WxFWEBWHmbdOfmShu2kpDuzSVHx4gNg2TUT1bgafnA4JBNBbLyE73U/8EzkQNUn7B
+         wHdiMQc8WyMeixH1jeV3xFwETe1Mi83K2xgQ8jdTqsIuEBY0wld3dvW3n0PkvJWzyZjG
+         Kj1g==
+X-Forwarded-Encrypted: i=1; AL+hErGOJN4V0ekHVmf5q2vCh/lIZx8zM5eAqpQCBTI7ZqpQ0SbLTHkghDDURNspA1b8MldzT2ZCg+DaUdWUJWxV@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGTB2/DUSloMbbSECy6jpGMqIeEdI2UXUnEEGXeTqoz4+9xlB0
+	+l5hkOGqr/ZcSLXt93xTAB+WK1LQZz5l5hTI+bgCXs6WmTRHH5bN7z26tc3yUV8nwz5BSw==
+X-Gm-Gg: AZFdTZdTDnFMWXurE+vMiU7JVtXfGk0fEs7VWkiTWOfNTjxYEdsERKdwZHt2mAAEJ0S
+	2KgJO6qc2dL07e9yZRfW+Vv5bZ/UYhdYm8sQOuaNK0w3/TrjuuBMF7kA4Xyv4IjdyT6kPyVCODP
+	Q1dhSxKdy8BWl5ftZ3H5S5Je5GiXdxARNPr3hx5q7KPCcHaGg51MgS8h76YXgyPUaoFtMffrmMm
+	IxsfIMOx8YKCs8upjMyLD0PbVxK3lOHzN3//PvT2IIDp/TqrIM9/MitDsfxPkqEV97dMgIdzpzc
+	wSGAX7QD1+7MlSZd4gZZTbn7eLHbEP5Z0Z/zVdbanaX5R+a/fJZPOhp20IFlaARV8lriRQF7oNG
+	GgI8QbpNKbcXN/CM9HH0veLyYjgbX7t7ZU7Wf+gwVc23dZrFJNpAVo80gyddPF63GPNBFPo1aXM
+	nNj/Enz2FGJlS5qUPAyCOLrT4P3k3Al+rr/13xGd3JKUZc5qgsZB+2NZwv2AMkt171Mcb/VxI9T
+	EZ6LTMP5+puDmmFMputXxqAaOYvYXR1tyRYBmd60KCgqicKnPU7qiFdXUPsM2Tho8mLPl4JKuIy
+	SjoEtU3ECIUnGJReyvj31Yks1FEOYkbIEPIuB1uFol0Ihv5TqHHoJ0Po11S1WwqsBCWQoox/0x4
+	HzP9Tw9/u7tXUJz6VYmGRJwFGoUJL3seaq1nVPIAaUA==
+X-Received: by 2002:a05:693c:2213:20b0:386:b4f1:dab0 with SMTP id 5a478bee46e88-389e38d6794mr555838eec.1.1796946086944;
+        Thu, 10 Dec 2026 15:41:26 -0800 (PST)
 Received: from localhost.localdomain ([76.33.234.50])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e471c692sm955180eec.28.2026.12.10.15.35.49
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e46e4dedsm1384339eec.24.2026.12.10.15.41.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 15:35:50 -0800 (PST)
+        Thu, 10 Dec 2026 15:41:26 -0800 (PST)
 From: Hungyu Lin <dennylin0707@gmail.com>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Jann Horn <jannh@google.com>,
-	Alexey Dobriyan <adobriyan@gmail.com>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Paul Moore <paul@paul-moore.com>,
-	Chen Linxuan <me@black-desk.cn>,
+To: jlayton@kernel.org
+Cc: cel@kernel.org,
+	alex.aring@gmail.com,
+	viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	jack@suse.cz,
+	mjguzik@gmail.com,
+	dai.ngo@oracle.com,
+	zhaogongyi@bytedance.com,
+	rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com,
 	linux-fsdevel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Hungyu Lin <dennylin0707@gmail.com>
-Subject: [PATCH 2/2] proc: stop the timers file at a privileged execve()
-Date: Thu, 10 Dec 2026 23:35:38 +0000
-Message-ID: <20261210233538.29552-3-dennylin0707@gmail.com>
+	dennylin0707@gmail.com
+Subject: [PATCH v4 0/2] filelock: don't hand out a delegation that was just recalled
+Date: Thu, 10 Dec 2026 23:41:06 +0000
+Message-ID: <20261210234108.29596-1-dennylin0707@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210233538.29552-1-dennylin0707@gmail.com>
-References: <20261210233538.29552-1-dennylin0707@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -109,113 +110,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-/proc/<pid>/timers can only be opened by the owner of the task but it
-lists the timers the task has at the time of the read. So a file that
-was opened before the task executed a set-user-ID program keeps working
-afterwards:
+With F_SETDELEG the owner of a file can make unlink(), rename(),
+chmod() and chown() of it hang: remove the delegation when it is
+recalled and set it again right away. The new delegation was never
+broken, so __break_lease() keeps waiting for it.
 
-  observer, uid 1000              target, uid 1000
-  f = open("/proc/<pid>/timers")
-                                  execve() of a set-user-ID program
-                                  timer_create()
-  read(f)
-    sigev_value of the new program's timer
+Patch 1 gives F_SETDELEG a lease manager of its own that refuses a new
+delegation on an inode for a while after a recall, the way nfsd does
+for its own delegations. Patch 2 adds a tracepoint for the refusals.
 
-That is what the mode of the file is supposed to prevent.
+Changes in v4:
+- note the inode again when a recalled delegation is given up or times
+  out, and block for two to four lease break times, as the breaker can
+  still be waiting after one to two
+- keep the time the filters were last swapped, like nfsd, instead of
+  dividing the time by lease-break-time, so that a change of
+  lease-break-time only changes how long they are kept
+- don't take the lock when the filters are empty, like nfsd
+- hash s_dev instead of the super_block pointer
+- Link to v3: https://lore.kernel.org/r/20261209122806.87651-1-dennylin0707@gmail.com
 
-Use the exec id helpers and hold exec_update_lock while the timers are
-listed. The file needs its own ->release for that so the exec id can be
-freed. Reading a file that was opened before an execve() now fails with
--EACCES if its opener has no access to the new program.
+Changes in v3:
+- block new delegations after a recall in a lease manager of their own
+  for F_SETDELEG, like nfsd, instead of in __break_lease() and
+  generic_add_lease() (Jeff)
+- block for one to two lease break times (Jeff)
+- add a tracepoint for refused delegations (Jeff)
+- __break_lease(), try_break_deleg(), struct delegated_inode,
+  struct file_lock_context and the trace flags are not changed any more
+- new subject, was "filelock: don't hand out a delegation that is being
+  recalled"
+- Link to v2: https://lore.kernel.org/r/20261204024948.26010-1-dennylin0707@gmail.com
 
-Fixes: 57b8015e07a7 ("posix-timers: Show sigevent info in proc file")
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
----
- fs/proc/base.c | 29 +++++++++++++++++++++++++++--
- 1 file changed, 27 insertions(+), 2 deletions(-)
+Changes in v2:
+- don't lift the block early, set it only once a breaker waits again
+- break the leases that are set while __break_lease() is waiting
+- Link to v1: https://lore.kernel.org/r/20261116061502.44674-1-dennylin0707@gmail.com
 
-diff --git a/fs/proc/base.c b/fs/proc/base.c
-index 91cf64730b15..3478db000513 100644
---- a/fs/proc/base.c
-+++ b/fs/proc/base.c
-@@ -2621,16 +2621,25 @@ struct timers_private {
- 	struct pid		*pid;
- 	struct task_struct	*task;
- 	struct pid_namespace	*ns;
-+	u64			*exec_id;
- };
- 
- static void *timers_start(struct seq_file *m, loff_t *pos)
- {
- 	struct timers_private *tp = m->private;
-+	int err;
- 
- 	tp->task = get_pid_task(tp->pid, PIDTYPE_PID);
- 	if (!tp->task)
- 		return ERR_PTR(-ESRCH);
- 
-+	err = proc_exec_id_lock(m->file, tp->task, tp->exec_id);
-+	if (err) {
-+		put_task_struct(tp->task);
-+		tp->task = NULL;
-+		return ERR_PTR(err);
-+	}
-+
- 	rcu_read_lock();
- 	return seq_hlist_start_rcu(&tp->task->signal->posix_timers, *pos);
- }
-@@ -2647,9 +2656,10 @@ static void timers_stop(struct seq_file *m, void *v)
- 	struct timers_private *tp = m->private;
- 
- 	if (tp->task) {
-+		rcu_read_unlock();
-+		proc_exec_id_unlock(tp->task);
- 		put_task_struct(tp->task);
- 		tp->task = NULL;
--		rcu_read_unlock();
- 	}
- }
- 
-@@ -2695,8 +2705,13 @@ static const struct seq_operations proc_timers_seq_ops = {
- 
- static int proc_timers_open(struct inode *inode, struct file *file)
- {
-+	u64 *exec_id __free(kfree) = NULL;
- 	struct timers_private *tp;
- 
-+	exec_id = proc_exec_id_open(inode, file);
-+	if (IS_ERR(exec_id))
-+		return PTR_ERR(exec_id);
-+
- 	tp = __seq_open_private(file, &proc_timers_seq_ops,
- 			sizeof(struct timers_private));
- 	if (!tp)
-@@ -2704,14 +2719,24 @@ static int proc_timers_open(struct inode *inode, struct file *file)
- 
- 	tp->pid = proc_pid(inode);
- 	tp->ns = proc_pid_ns(inode->i_sb);
-+	tp->exec_id = no_free_ptr(exec_id);
- 	return 0;
- }
- 
-+static int proc_timers_release(struct inode *inode, struct file *file)
-+{
-+	struct seq_file *m = file->private_data;
-+	struct timers_private *tp = m->private;
-+
-+	kfree(tp->exec_id);
-+	return seq_release_private(inode, file);
-+}
-+
- static const struct file_operations proc_timers_operations = {
- 	.open		= proc_timers_open,
- 	.read		= seq_read,
- 	.llseek		= seq_lseek,
--	.release	= seq_release_private,
-+	.release	= proc_timers_release,
- };
- #endif
- 
+Jeff asked whether the inode hash is unique enough, for example with
+btrfs subvolumes, and suggested lifting nfsd's bloom filters into common
+code for both, keyed by file handle. Inodes that collide only get a
+false positive, so I kept the inode hash for now. Sharing the filters
+changes nfsd and how it hashes, so I would rather do that, with file
+handles, as a follow-up on top of this fix, which is meant for stable as
+well.
+
+The delegation tests in xfstests (src/locktest.c, generic/786 and
+generic/787) set a delegation again on the same inode right after a
+recall and fail with this. I will send a change for locktest that gives
+each of those tests a new file.
+
+Hungyu Lin (2):
+  filelock: don't hand out a delegation that was just recalled
+  filelock: add a tracepoint for refused delegations
+
+ fs/locks.c                      | 138 ++++++++++++++++++++++++++++++++
+ include/trace/events/filelock.h |  22 +++++
+ 2 files changed, 160 insertions(+)
+
+
+base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
 -- 
 2.43.0
 
