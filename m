@@ -1,96 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910968;
-	b=uFmrRF7L5v7a6HBbiSJnG2U8Y7XsgyXuyyixf+cFN4itGpwTGE39aXPTMgIKpEYjXw7g
-	 6ZleLSKGMD258L3LPZ87iXb71zgh++3LzI2HhnF6uIRc54paynZrgX6EPr0z2hjzY5yp0
-	 hSZHj0gUWFGC6SydiNa0tn3J6ASk6039+KTdP3BsvFNcoM8baQiFUUpGIPij+oP3T9igr
-	 9xCHcQjhLWpJh7X0CYaGnvHCBCKEBpZSSDZAd1aoRPK3Oox+wElDPZoEDjXDfl58cSZf/
-	 VKqhIPpmyQR+Os785QbVvfjBqf6eYE2V6XDb0NKKq7ywOOvG59fZB4TMz3W3/RqD3IA==
+	t=1796911370;
+	b=BgKZNBSmo00F4LvgSPq9EaLpZEvQe9mGFB/YjY1RX5nCdEVpEZIb/MjfBwVUxe2Da5Qz
+	 O65svjnOS8ppqxIMtHvnFd9+nVVQhFul8QQ6sNVfeNznQnC06JdahwEPG5O5PmRUTiT1V
+	 wFE7R+0ffPOHKT81XKiwU8nniWcU9jmucJK8bw1XzCSsZnS5P/McPjgx/fias9iElTpuV
+	 xPaDSHGcDbZv9+II+CW0HZokTlqxlOOyTLsy9t9H0Mcv24M7P9K94bBaMtM1UqDGOqU7i
+	 ora1MGVFVanY4pAW6DzzVdeDor3LWPXMK8WBQxuPNDs/hlqlgpQ7Pj1RCJz79hYo8jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910968;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Hyxyl423voi5XVyy3Or7Efc+T5CtCp5hcxToWHUFQ5I=;
-	b=lZpY+lWgNij5bIK+EXuAytEipPHI94uhVvFcRAcosKXiTT0ns9V4O8B2UVJlw8K1EfHo
-	 LQqVhiRaiNdsmozWzWH/ZrjhRX8IMzRa0y8BGOnDutpprX6yi5W9a2DPthaRyqLCLvH8n
-	 fTP+lNux7N5oOQra1MhtTPerXMEw4XiJTwG3az/fHls+Lkt/ymTxNs3+SDMB2i24uewaY
-	 HdzE9qDNLrFKdkvJKPmVpyP98MrgEf/UP8zQDTPxRFt76a1a9u7LWTMlMXfcN2hBIGXYx
-	 GK4JdVCWvilPFvAbvqH1NRbUH6OxCaWIRRFB0XPc/WI8YknZlCO9wBEWfMDhdekYpLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911370;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=kJ+Y5nddhhvL655AFnJu7mtrCGVjH9PPgYWNMQNlrR4=;
+	b=js5y+Zboh3j9aNZ99K6AA20evTizQeND/otTq/pMoqmZ+QSc0AWfiZ0j6xqAMAYKqoXy
+	 F+nyVCiuZiYA1FzbsJAC6SfD5BoMJ9USgMdwkV8tzZ8Eb4lHRFV/An2fK3gWyBhxkqeSz
+	 A5vGz/nj3srbFtVWIq/H1mLJKsw/gbbN4ssA63trk01UjN2AtWOpAGRDrSlr8+4txRnzI
+	 bmf+aaVu8fajFOIbTZDTHMqSgC+hc2h+aA6/359mY2dA9BNBI/ToJ/RNmQyglzvxYgVQ6
+	 HBS3blvMkHZG//J9rvU2rdZ5b1sJk0+2Chko8gqGkEtJsOqheKwaAtUZ/26lXnf0ojA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="eJ/uB2y4";
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+5dsI2V;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17FFD606A325
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 13:56:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17FFD606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B09606A31A;
+	Thu, 10 Dec 2026 14:02:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eJ/uB2y4
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4c84abcb549so1797531f8f.1
-        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 05:56:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796910966; x=1797515766; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Hyxyl423voi5XVyy3Or7Efc+T5CtCp5hcxToWHUFQ5I=;
-        b=eJ/uB2y4RTOi+lDGeLThLzf4CyE7YaxMF1iO/azyQxf0qV+jSNDmUZDuhx8mQEJdav
-         Ap75NymfXg5fHFuh4wOP/wv32E8vLybsp7J/aq4oyMYICmKTz76TXcUPGmF17aSEqdUt
-         TLEPWdey1yY6CKFK1+8+D5jFZor+I6q7R/SIbexYsiLMtsPxoXvfj2UUdz/Ts53Y/RCU
-         ac4qXOCOu3vtRi/EQKzZrP9K9c0MSzRT0fY1ULyvFKNVzQuO2uHCocgjYcloCdwYtfr7
-         KqxCQ7NTJEsJCtm3e5sMwGmHPJASfa8W/bQ8l1pruAv3ahIX/TLFqoBMJLcm4voWtl+9
-         NOuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796910966; x=1797515766;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Hyxyl423voi5XVyy3Or7Efc+T5CtCp5hcxToWHUFQ5I=;
-        b=gGwcQ67lijE0Fq4ZmICV6kLQgM9KmI72kFkwCCVesLJvDlVM0wXUWi17CNC9iMsEfP
-         ckPcX6GThxglRL/4nF+rgu1sUjAuINz14v9YQRmq+BIUy3hgETWXo4+1vSCgrRVvji7/
-         7AUDfVXwehNjgy4gm/I3Vzj5FbtLlCVrEARfq/bqyZM21xGdLA6c2mWBvQMgpXI9X2o/
-         ZWCLU2NeisHiVYsI+gDfqz/WFj6IMaNg9/zqDegjmNvn/TcZykfecnkYWjvtfquLGjUA
-         Iu06SDjT3AFxZLDil6D9DOH4+WqTSZeX7cjBZXwgloYAZMPM8T79AZ0Z1VEtt2t3yiwS
-         L92g==
-X-Forwarded-Encrypted: i=1; AL+hErHizgEnzYHdmCAeYbaEvxbNAW3Gf8FVL/Zhvo7JyefavB+5voaFQMf0ahxd3Up9AFmh/8hrNEs4cKLgxcbj@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUFBYGg/Z3ryrMkhbiHmM4plIrlbD9rhN9Iz1MnhHAIbbk+KyN
-	PUxcOjOhDpDEMmpYY01T1+dlj2c6wSJntkC45y308y0Case3RBIODxqv
-X-Gm-Gg: AZFdTZdf80qh4OqbVZuipqYTgC8H9IE+kgDrl3HTRqpGuty6b/FZkZptJAPHhrq1CZM
-	OJGnJirucBniVD+Uk2yEIylpair4YZU1W8toTF+P5eXFOermH8SXT/vvG9A+5ya9mUvdjd//YpG
-	o99fmDJVD1tYCJ6nz37UDHYtreqi6muOsZ1K6jd8k/H3bBYmIZj0xFtDGQtQbzGvESbvqlGciDS
-	k7AtvlOolSrDhV35xVS78Flx1Gt/JkXdrelBSq6xfyQ8iNxHWSAvIsMP6sN7/j0a8vS+MhAjCPj
-	qxB72Zr05u+W8C4U+Xrwa7I8WuEP5/aTyTfmcWTR5WP2tT0Bx6KAek4j3J89JUOwBi4ugC193T8
-	TzpFvsfLD5O2t9MLXRKGyUKG9vLyv+vdma8Yq87QwLBf+j6KSHDHKLCyVA9RCu+bn7Z+aYlaw8+
-	gak88LpfFEeirH6JCPmVAXKg3INLsQUBj+ZFduH0/ZFv2u/CfI6eGC9KYjlKt0Oeojru4KmkEsI
-	pSesYu/w41pR9Q42RI//o9K1tieQvj6A653OsRgEGROPMQ0BTLfEHlPRwRyhd8Po1HgdcywkUbY
-	9KQXPoAEqEL/sWm7qjvtw/KPm/mWUwHH47Vp+OFLULUsLaU=
-X-Received: by 2002:adf:e014:0:10b0:4a5:b0ea:3f5c with SMTP id ffacd0b85a97d-4e0427bda51mr8518621f8f.2.1796910966235;
-        Thu, 10 Dec 2026 05:56:06 -0800 (PST)
-Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02df9eb39sm13307427f8f.36.2026.12.10.05.56.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:56:05 -0800 (PST)
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-To: brauner@kernel.org,
-	linux-fsdevel@vger.kernel.org
-Cc: Anton Protopopov <a.s.protopopov@gmail.com>,
-	bpf@vger.kernel.org,
-	alexei.starovoitov@gmail.com,
-	Daniel Borkmann <daniel@iogearbox.net>
-Subject: [PATCH vfs.bpf 3/3] selftests/bpf: Test xattr kfuncs on new hooks
-Date: Thu, 10 Dec 2026 14:07:32 +0000
-Message-ID: <20261210140734.994655-4-a.s.protopopov@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210140734.994655-1-a.s.protopopov@gmail.com>
-References: <20261210140734.994655-1-a.s.protopopov@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+5dsI2V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1840F1F00936;
+	Thu, 10 Dec 2026 14:02:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796911370;
+	bh=kJ+Y5nddhhvL655AFnJu7mtrCGVjH9PPgYWNMQNlrR4=;
+	h=From:Subject:Date:To:Cc;
+	b=k+5dsI2V3Ojt9HkGtkKO/jZ584lnb0auGyhlZ85K6/yYU6TxnBVTyjdw68LsOtK+q
+	 hPt9uubITVI0NRfshG+Ztn5yCwZEKdUBHWsVElLA8NNNTVitGh1sBQvOWaZb/+l/v2
+	 TuSg3cE2dx5Jy0IFFc/l6ifOAzsufuxp/UxCOtTeAwZ73v3c13xjm+j1hZ2JL9mr0u
+	 iU+jX47FOani6muly6S/YwIKRujOakj10NjTT6Mipcua4ambINFOgOhW57WKuJiMkh
+	 pj1964i8/4fG2/zK0EOZKEjHQW2mhVoocuGfHEEEF18mvmTXYJfJ9LEJB60M4RNvYn
+	 SDb7NQVVSjBzw==
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH 00/32] readdir: copy directory entries from a kernel buffer
+Date: Thu, 10 Dec 2026 15:01:14 +0100
+Message-Id: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -100,354 +53,126 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y3MTQrCMBCG4auUWTuhiRKqVxEX+ZnYWEjKxKpQe
+ ncT6/IdvnlWKMSRCly6FZhescScashDB2406U4YfW1QvdJSyR7fmSdkMt5HxskuASmHORc86cG
+ 5cDwPpDTU95kpxM+Pvt72Lot9kHs2ry2sKYSWTXJjOzVZ/GXRZLHLou1g2748Sv4NrAAAAA==
+X-Change-ID: 20261210-work-readdir-kbuf-eofpos-468ccf398e26
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ linux-fsdevel@vger.kernel.org, Shakeel Butt <shakeel.butt@linux.dev>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5163; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=D+2epGLzV3rZtff10sK7lWo7XqoLjdsXZzQPfWC4i50=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGrDPTptGduGPDtTyikTdKo0kfz4lFSiFT6mhl
+ CHpvtEb+5SJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxqwzwAKCRCOsFbVPuyx
+ LUlXD/0Tge8ABVL/55Gwo4fldcqVJtH5rsH3nZCH6dhMMkBmOfNeUXI2bdgDfyiDaeeAKzR9thz
+ A+9Sgy84E6bT6xXcZCpg3vT/HLH6Kj1f3PqvGYxW5JR+qpajWke9Pri5x7T8OeucOcrGGjbISxL
+ CVOhAPLt/GD1OLVDMq4bmJSvKZaVHZ1fs1gd15Z77eKP/vyVYf9h0k0jeFbmdOR4/9KUQyi8TJq
+ WwzFuBI0sM2CWsc9UYLP2Us3g4bO/F4+rjbKyDp3yBN/OP6NU6Gc9k8HDpp/Cfj7yvD7+f5PTNO
+ 1dAlkL9H2yuGqtKAeFqBGvTANUM3xe3S5fJQs2+E0ayqVloz99tqZaqaRHuSQnAxRDHE7CEZLrd
+ vkqapfc82vBU57stGFjdhQdxxHmhlAEzP4KYpwSrT/CSMTS5TQzbe/ppa3zifnXsjuSbxG78G0G
+ ltKAlgz8Kvby0lUdelmbQTaWjuXVjM3aD7YrrMhRQ7mPVOHeNmwfpFMNG39negSVl5rnjWc4Jow
+ 0TfBnziOT4imZMKomp7vGQNH3yEOCx2Vj2YxPKbtvS8souYfWF7fMCG2OnUaITSl6fDts8UpljE
+ DG+ZySk5cEp88SbSsWf9xd2W6hrHcBhF67U2Khdv738MNNNvO08EAxk272wTkrHZ7E4YIq7Z8sB
+ TicXZVxJwQcvVeg==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Add the inode_xattr subtest to fs_kfuncs. Programs on inode_mkdir and
-inode_link read an xattr of the parent directory with the new
-bpf_get_inode_xattr(). Programs on inode_set_acl, inode_remove_acl
-and inode_file_setattr read an xattr of the file with
-bpf_get_dentry_xattr(). The test clears the buffer of the read value
-before each operation and checks it after.
+This is Linus' series from [1] with what we discussed on top: getdents()
+and friends fill a kernel buffer with the directory locked and copy it
+out once the lock is dropped. So a fault in the caller's buffer no
+longer holds up everyone else on that directory (cf. [2]).
 
-Add to verifier_vfs_accept a program on inode_copy_up which reads an
-xattr, and to verifier_vfs_reject two programs which try to set and
-remove one there.
+On top of Linus' patches:
 
-Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+- a 32k buffer and a loop instead of truncating to a page, so a 32k read
+  is one call again and FUSE sends as many READDIR requests as before
+- names are checked while they're copied, no signal check in the actors
+- btrfs, kernfs and procfs emit under their locks for actors that don't
+  sleep
+- a directory read to its end is parked at a fixed position, as ext4 and
+  btrfs already do privately (cf. [3]). getdents returns 0 from there
+  without allocating, locking or calling into the filesystem.
+- one helper for the 32-bit position rule, shared with ext4 and nfs
+
+Big directories list 10-29% faster than on mainline, 100 entries 19%.
+
+The first patch is a mainline fix: /proc ended before the pids when read
+from a position between its entries and its pids. Linus' patches have
+two fixes folded in, each noted in the commit.
+
+[1]: https://lore.kernel.org/gmail-patch-mxfisp81.sq98fpoypdr7@linux-foundation.org
+[2]: https://lore.kernel.org/axmImqkuJWawV-K1@linux.dev
+[3]: https://lore.kernel.org/CAHk-=wi3eCbtj=PxL2TMLxVunhx-XiRbd2i3ZLyZ5DPCwWev4w@mail.gmail.com
+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- tools/testing/selftests/bpf/bpf_kfuncs.h      |  11 ++
- .../selftests/bpf/prog_tests/fs_kfuncs.c      | 103 ++++++++++++++++++
- .../selftests/bpf/progs/test_inode_xattr.c    |  87 +++++++++++++++
- .../selftests/bpf/progs/verifier_vfs_accept.c |  13 +++
- .../selftests/bpf/progs/verifier_vfs_reject.c |  22 ++++
- 5 files changed, 236 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/progs/test_inode_xattr.c
+Christian Brauner (25):
+      proc: don't end /proc before the pids
+      selftests/filesystems: check that a faulting readdir stalls nobody
+      readdir: add do_getdents()
+      readdir: don't truncate getdents to a page
+      readdir: look for '/' while copying the name
+      readdir: don't check for signals in the actors
+      readdir: tell filesystems when the actor doesn't sleep
+      btrfs: don't buffer directory entries for actors that don't sleep
+      kernfs: add kernfs_dir_next()
+      kernfs: don't drop kernfs_rwsem for actors that don't sleep
+      proc: don't drop proc_subdir_lock for actors that don't sleep
+      fs: add dir_pos_is_32bit()
+      ext4: use dir_pos_is_32bit()
+      nfs: use dir_pos_is_32bit()
+      readdir: move a directory that was read to its end to a fixed position
+      libfs: mark a directory when it has ended
+      ext4: mark a directory when it has ended
+      xfs: mark a directory when it has ended
+      btrfs: mark a directory when it has ended
+      kernfs: mark a directory when it has ended
+      proc: mark a directory when it has ended
+      ovl: mark a directory when it has ended
+      ext2: mark a directory when it has ended
+      selftests/filesystems: check that a rewind brings a listing back
+      selftests/filesystems: check where a directory read to its end is parked
 
-diff --git a/tools/testing/selftests/bpf/bpf_kfuncs.h b/tools/testing/selftests/bpf/bpf_kfuncs.h
-index 1b408fe9e0fb..71601eafae6f 100644
---- a/tools/testing/selftests/bpf/bpf_kfuncs.h
-+++ b/tools/testing/selftests/bpf/bpf_kfuncs.h
-@@ -91,6 +91,17 @@ extern int bpf_set_dentry_xattr(struct dentry *dentry, const char *name__str,
- 				const struct bpf_dynptr *value_p, int flags) __ksym __weak;
- extern int bpf_remove_dentry_xattr(struct dentry *dentry, const char *name__str) __ksym __weak;
- 
-+/*
-+ * Description
-+ *  Returns xattr of an inode, read through a dentry of the inode
-+ * Returns
-+ *  Length of the xattr value, -ENOENT if the inode has no dentry or
-+ *  another negative error code
-+ */
-+struct inode;
-+extern int bpf_get_inode_xattr(struct inode *inode, const char *name__str,
-+			       struct bpf_dynptr *value_p) __ksym __weak;
-+
- /*
-  * Description
-  *  Attach a xattr to an inode that is being created, from a program on the
-diff --git a/tools/testing/selftests/bpf/prog_tests/fs_kfuncs.c b/tools/testing/selftests/bpf/prog_tests/fs_kfuncs.c
-index 43a26ec69a8e..bc9af940bcd4 100644
---- a/tools/testing/selftests/bpf/prog_tests/fs_kfuncs.c
-+++ b/tools/testing/selftests/bpf/prog_tests/fs_kfuncs.c
-@@ -1,17 +1,25 @@
- // SPDX-License-Identifier: GPL-2.0
- /* Copyright (c) 2023 Meta Platforms, Inc. and affiliates. */
- 
-+#include <endian.h>
- #include <stdlib.h>
-+#include <sys/ioctl.h>
-+#include <sys/stat.h>
- #include <sys/types.h>
- #include <sys/xattr.h>
-+#include <linux/fs.h>
- #include <linux/fsverity.h>
-+#include <linux/posix_acl.h>
-+#include <linux/posix_acl_xattr.h>
- #include <unistd.h>
- #include <test_progs.h>
- #include "test_get_xattr.skel.h"
- #include "test_set_remove_xattr.skel.h"
-+#include "test_inode_xattr.skel.h"
- #include "test_fsverity.skel.h"
- 
- static const char testfile[] = "/tmp/test_progs_fs_kfuncs";
-+static const char testdir[] = "/tmp/test_progs_fs_kfuncs_dir";
- 
- static void test_get_xattr(const char *name, const char *value, bool allow_access)
- {
-@@ -194,6 +202,98 @@ static void test_set_remove_xattr(void)
- 	remove(testfile);
- }
- 
-+static void test_inode_xattr(void)
-+{
-+	/* An ACL with a named user, so that it is not folded into the mode */
-+	const struct {
-+		struct posix_acl_xattr_header header;
-+		struct posix_acl_xattr_entry entries[5];
-+	} acl = {
-+		.header = { htole32(POSIX_ACL_XATTR_VERSION) },
-+		.entries = {
-+			{ htole16(ACL_USER_OBJ), htole16(ACL_READ | ACL_WRITE),
-+			  htole32(ACL_UNDEFINED_ID) },
-+			{ htole16(ACL_USER), htole16(ACL_READ), htole32(1) },
-+			{ htole16(ACL_GROUP_OBJ), htole16(ACL_READ), htole32(ACL_UNDEFINED_ID) },
-+			{ htole16(ACL_MASK), htole16(ACL_READ), htole32(ACL_UNDEFINED_ID) },
-+			{ htole16(ACL_OTHER), htole16(ACL_READ), htole32(ACL_UNDEFINED_ID) },
-+		},
-+	};
-+	char child[64], file[64], link_path[64];
-+	struct test_inode_xattr *skel = NULL;
-+	int fd, flags = 0, err;
-+
-+	snprintf(child, sizeof(child), "%s/child", testdir);
-+	snprintf(file, sizeof(file), "%s/file", testdir);
-+	snprintf(link_path, sizeof(link_path), "%s/link", testdir);
-+
-+	if (!ASSERT_OK(mkdir(testdir, 0755), "mkdir testdir"))
-+		return;
-+	fd = open(file, O_CREAT | O_RDONLY, 0644);
-+	if (!ASSERT_GE(fd, 0, "create_file"))
-+		goto out;
-+
-+	skel = test_inode_xattr__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "test_inode_xattr__open_and_load"))
-+		goto out;
-+
-+	err = setxattr(testdir, skel->rodata->xattr_foo, value_foo, sizeof(value_foo), 0);
-+	if (err && errno == EOPNOTSUPP) {
-+		printf("%s:SKIP:local fs doesn't support xattr (%d)\n"
-+		       "To run this test, make sure /tmp filesystem supports xattr.\n",
-+		       __func__, errno);
-+		test__skip();
-+		goto out;
-+	}
-+	if (!ASSERT_OK(err, "setxattr testdir"))
-+		goto out;
-+	err = setxattr(file, skel->rodata->xattr_foo, value_foo, sizeof(value_foo), 0);
-+	if (!ASSERT_OK(err, "setxattr file"))
-+		goto out;
-+
-+	skel->bss->monitored_pid = getpid();
-+	if (!ASSERT_OK(test_inode_xattr__attach(skel), "test_inode_xattr__attach"))
-+		goto out;
-+
-+	/* inode_mkdir and inode_link read the label of the directory */
-+	ASSERT_OK(mkdir(child, 0755), "mkdir child");
-+	ASSERT_EQ(skel->data->mkdir_ret, sizeof(value_foo), "mkdir_ret");
-+	ASSERT_STREQ(skel->bss->mkdir_value, value_foo, "mkdir_value");
-+
-+	ASSERT_OK(link(file, link_path), "link");
-+	ASSERT_EQ(skel->data->link_ret, sizeof(value_foo), "link_ret");
-+	ASSERT_STREQ(skel->bss->link_value, value_foo, "link_value");
-+
-+	/* The ACL and file_setattr hooks read the label of the file */
-+	memset(skel->bss->read_value, 0, sizeof(skel->bss->read_value));
-+	err = setxattr(file, "system.posix_acl_access", &acl, sizeof(acl), 0);
-+	if (ASSERT_OK(err, "set acl")) {
-+		ASSERT_EQ(skel->data->set_acl_ret, sizeof(value_foo), "set_acl_ret");
-+		ASSERT_STREQ(skel->bss->read_value, value_foo, "set_acl_value");
-+
-+		memset(skel->bss->read_value, 0, sizeof(skel->bss->read_value));
-+		ASSERT_OK(removexattr(file, "system.posix_acl_access"), "remove acl");
-+		ASSERT_EQ(skel->data->remove_acl_ret, sizeof(value_foo), "remove_acl_ret");
-+		ASSERT_STREQ(skel->bss->read_value, value_foo, "remove_acl_value");
-+	}
-+
-+	memset(skel->bss->read_value, 0, sizeof(skel->bss->read_value));
-+	if (ASSERT_OK(ioctl(fd, FS_IOC_GETFLAGS, &flags), "FS_IOC_GETFLAGS") &&
-+	    ASSERT_OK(ioctl(fd, FS_IOC_SETFLAGS, &flags), "FS_IOC_SETFLAGS")) {
-+		ASSERT_EQ(skel->data->file_setattr_ret, sizeof(value_foo), "file_setattr_ret");
-+		ASSERT_STREQ(skel->bss->read_value, value_foo, "file_setattr_value");
-+	}
-+
-+out:
-+	if (fd >= 0)
-+		close(fd);
-+	test_inode_xattr__destroy(skel);
-+	remove(link_path);
-+	remove(file);
-+	rmdir(child);
-+	rmdir(testdir);
-+}
-+
- #ifndef SHA256_DIGEST_SIZE
- #define SHA256_DIGEST_SIZE      32
- #endif
-@@ -286,6 +386,9 @@ void test_fs_kfuncs(void)
- 	if (test__start_subtest("set_remove_xattr"))
- 		test_set_remove_xattr();
- 
-+	if (test__start_subtest("inode_xattr"))
-+		test_inode_xattr();
-+
- 	if (test__start_subtest("fsverity"))
- 		test_fsverity();
- }
-diff --git a/tools/testing/selftests/bpf/progs/test_inode_xattr.c b/tools/testing/selftests/bpf/progs/test_inode_xattr.c
-new file mode 100644
-index 000000000000..174a951ce73e
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/test_inode_xattr.c
-@@ -0,0 +1,87 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include "vmlinux.h"
-+#include <errno.h>
-+#include <bpf/bpf_tracing.h>
-+#include "bpf_kfuncs.h"
-+#include "bpf_misc.h"
-+
-+char _license[] SEC("license") = "GPL";
-+
-+__u32 monitored_pid;
-+
-+const char xattr_foo[] = "security.bpf.foo";
-+
-+char mkdir_value[32];
-+char link_value[32];
-+char read_value[32];
-+int mkdir_ret = -1;
-+int link_ret = -1;
-+int set_acl_ret = -1;
-+int remove_acl_ret = -1;
-+int file_setattr_ret = -1;
-+
-+static bool monitored(void)
-+{
-+	return bpf_get_current_pid_tgid() >> 32 == monitored_pid;
-+}
-+
-+static int read_dir_foo(struct inode *dir, char *value, __u32 size)
-+{
-+	struct bpf_dynptr value_ptr;
-+
-+	bpf_dynptr_from_mem(value, size, 0, &value_ptr);
-+	return bpf_get_inode_xattr(dir, xattr_foo, &value_ptr);
-+}
-+
-+static int read_foo(struct dentry *dentry)
-+{
-+	struct bpf_dynptr value_ptr;
-+
-+	bpf_dynptr_from_mem(read_value, sizeof(read_value), 0, &value_ptr);
-+	return bpf_get_dentry_xattr(dentry, xattr_foo, &value_ptr);
-+}
-+
-+SEC("lsm.s/inode_mkdir")
-+int BPF_PROG(test_inode_mkdir, struct mnt_idmap *idmap, struct inode *dir,
-+	     struct dentry *dentry, umode_t mode)
-+{
-+	if (monitored())
-+		mkdir_ret = read_dir_foo(dir, mkdir_value, sizeof(mkdir_value));
-+	return 0;
-+}
-+
-+SEC("lsm.s/inode_link")
-+int BPF_PROG(test_inode_link, struct mnt_idmap *idmap, struct dentry *old_dentry,
-+	     struct inode *dir, struct dentry *new_dentry)
-+{
-+	if (monitored())
-+		link_ret = read_dir_foo(dir, link_value, sizeof(link_value));
-+	return 0;
-+}
-+
-+SEC("lsm.s/inode_set_acl")
-+int BPF_PROG(test_inode_set_acl, struct mnt_idmap *idmap, struct dentry *dentry,
-+	     const char *acl_name, struct posix_acl *kacl)
-+{
-+	if (monitored())
-+		set_acl_ret = read_foo(dentry);
-+	return 0;
-+}
-+
-+SEC("lsm.s/inode_remove_acl")
-+int BPF_PROG(test_inode_remove_acl, struct mnt_idmap *idmap, struct dentry *dentry,
-+	     const char *acl_name)
-+{
-+	if (monitored())
-+		remove_acl_ret = read_foo(dentry);
-+	return 0;
-+}
-+
-+SEC("lsm.s/inode_file_setattr")
-+int BPF_PROG(test_inode_file_setattr, struct dentry *dentry, struct file_kattr *fa)
-+{
-+	if (monitored())
-+		file_setattr_ret = read_foo(dentry);
-+	return 0;
-+}
-diff --git a/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c b/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c
-index 25f37a3dd7cf..38edcf1b34e8 100644
---- a/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c
-@@ -8,8 +8,10 @@
- 
- #include "bpf_misc.h"
- #include "bpf_experimental.h"
-+#include "bpf_kfuncs.h"
- 
- static char buf[64];
-+static const char xattr_name[] = "security.bpf.foo";
- 
- SEC("lsm.s/file_open")
- __success
-@@ -117,4 +119,15 @@ int BPF_PROG(inode_rename, struct inode *old_dir, struct dentry *old_dentry,
- 	return 0;
- }
- 
-+SEC("lsm.s/inode_copy_up")
-+__success
-+int BPF_PROG(inode_copy_up_get_xattr, struct dentry *src, struct cred **new)
-+{
-+	struct bpf_dynptr value_ptr;
-+
-+	bpf_dynptr_from_mem(buf, sizeof(buf), 0, &value_ptr);
-+	bpf_get_dentry_xattr(src, xattr_name, &value_ptr);
-+	return 0;
-+}
-+
- char _license[] SEC("license") = "GPL";
-diff --git a/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c b/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c
-index ed2bd2faebf3..96ad9d895af9 100644
---- a/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c
-@@ -9,8 +9,10 @@
- 
- #include "bpf_misc.h"
- #include "bpf_experimental.h"
-+#include "bpf_kfuncs.h"
- 
- static char buf[PATH_MAX];
-+static const char xattr_name[] = "security.bpf.foo";
- 
- SEC("lsm.s/file_open")
- __failure __msg("invalid mem access 'scalar'")
-@@ -192,4 +194,24 @@ int BPF_PROG(inode_rename, struct inode *old_dir, struct dentry *old_dentry,
- 		return -EACCES;
- 	return 0;
- }
-+
-+SEC("lsm.s/inode_copy_up")
-+__failure __msg("calling kernel function bpf_set_dentry_xattr is not allowed")
-+int BPF_PROG(inode_copy_up_set_xattr, struct dentry *src, struct cred **new)
-+{
-+	struct bpf_dynptr value_ptr;
-+
-+	bpf_dynptr_from_mem(buf, 8, 0, &value_ptr);
-+	bpf_set_dentry_xattr(src, xattr_name, &value_ptr, 0);
-+	return 0;
-+}
-+
-+SEC("lsm.s/inode_copy_up")
-+__failure __msg("calling kernel function bpf_remove_dentry_xattr is not allowed")
-+int BPF_PROG(inode_copy_up_remove_xattr, struct dentry *src, struct cred **new)
-+{
-+	bpf_remove_dentry_xattr(src, xattr_name);
-+	return 0;
-+}
-+
- char _license[] SEC("license") = "GPL";
--- 
-2.43.0
+Linus Torvalds (7):
+      readdir: use a kernel buffer for getdents64 callbacks
+      readdir: fill a kernel buffer in getdents and copy it out afterwards
+      readdir: fill a kernel buffer in compat getdents and copy it out afterwards
+      readdir: fill a kernel buffer in old_readdir and copy it out afterwards
+      readdir: fill a kernel buffer in compat old_readdir and copy it out afterwards
+      alpha: fill a kernel buffer in osf_getdirentries and copy it out afterwards
+      fat: fill a kernel buffer in the VFAT readdir ioctls and copy it out afterwards
+
+ arch/alpha/kernel/osf_sys.c                        |  69 ++-
+ fs/afs/dir.c                                       |   1 -
+ fs/btrfs/inode.c                                   |  24 +-
+ fs/ext2/dir.c                                      |   6 +-
+ fs/ext4/dir.c                                      |  23 +-
+ fs/fat/dir.c                                       |  54 +-
+ fs/fuse/readdir.c                                  |   4 +-
+ fs/kernfs/dir.c                                    |  67 ++-
+ fs/libfs.c                                         |   4 +
+ fs/nfs/dir.c                                       |  15 +-
+ fs/overlayfs/readdir.c                             |  56 +++
+ fs/proc/base.c                                     |   5 +-
+ fs/proc/generic.c                                  |  23 +-
+ fs/proc/proc_net.c                                 |   4 +-
+ fs/proc/root.c                                     |   9 +-
+ fs/readdir.c                                       | 553 ++++++++++++---------
+ fs/xfs/xfs_dir2_readdir.c                          |  17 +-
+ fs/xfs/xfs_file.c                                  |   1 +
+ include/linux/compat.h                             |  14 +
+ include/linux/fs.h                                 |  18 +-
+ tools/testing/selftests/filesystems/.gitignore     |   2 +
+ tools/testing/selftests/filesystems/Makefile       |   5 +-
+ .../selftests/filesystems/readdir_eof_test.c       | 378 ++++++++++++++
+ .../selftests/filesystems/readdir_fault_test.c     |  80 +++
+ tools/testing/selftests/filesystems/readdir_hold.h |   8 +-
+ 25 files changed, 1080 insertions(+), 360 deletions(-)
+---
+base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
+change-id: 20261210-work-readdir-kbuf-eofpos-468ccf398e26
 
