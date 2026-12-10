@@ -1,49 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911428;
-	b=2yqybdBTyvW/g7QUibHZtDFOK86aEK3TJF9ZsclCwNOtHU7X0jsi+1adCBrTS101ZwTZ
-	 GwMwqBHdd6XqPst+5DW4fuLjKMxI1cMBjT3vBTqiGHBMMLWbGNsowfzCpjiU4zwVPu4Nb
-	 lg8tHu7KKQbYq+na+7y4NmgjntaFhXjQN2O61+Nsqq9yBfa52vfCC3W1S21dKZos8Ay/n
-	 q2U4ttY5+BbD2WIjx7n3WLhUj1byFE/pqElZPbi7kUNztMJrT3d0tYFC2Okp9+rnvX8+w
-	 461j8UouNB6NA2QTozUeDxLAIsLAkCqindw3LjaYWDkfglNFDz2qu1x8ZbaXPzPy7oA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911428;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=lgOmYm78JCH31bYPenPSDU344hOvvRnJZxZuSX/HrwA=;
-	b=KKuAY8XVip510mrOyQMzXjz2yU5W7rvqTzjfJk7z9EKgPUN/Xeeqw22siGJv9yqPLiMZ
-	 FRfBF8pQIav/5a/RGsQ1Z7CNmytBiDpUTbRQCxXmS8TvyLDsu5Od6UFd5M7hh3fWSAYBW
-	 o+/MNrtoc/rN9ABWhz8OReAgIVSEe8lx3GPIIUQS1JAqh1k0brGN26ie5AFnrRZsKwEwO
-	 YbTHPLwaZ6icwjuhJ5E6f/tCHELu/MTkzQQ30X2vGQ7dPSmK/PHKwJ+KdNone4ExSpHLH
-	 mvI4WhnFI3gEpDs5cMNn+ySmA0duYQXsE/tWGAU1zYts6+Hy6VerslDNRB3JxzhEfXg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyCvoPi7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796911675;
+	b=fVoZQBZ/ae0A34WaKp5GUiO+lc0dqph7ixLBYFmLNi48r69KXNbtXd7eQIxfb0GQ0rMF
+	 cAXvZUaZjezsxgtGLdT/HUELESep8CjS7LivUA+/Pi7sQSWa2W/UtDvMDoQfNSIVYCBLc
+	 w3iyVmo4MueC7hI5MgQ4/rkEOj0tknzSEznDhXp3MOpp1BbkjDJ0wIC3mDoaGftd3Se9e
+	 gKRoUuXRQzhTB+EdhtXwRbUNowZXHMNtFlEnsq7IL96XXn3G3bpiYdD0gvQd6BPEAsNge
+	 twkAp+0CHjOr8PmjCUzMmzOtJqCjx0/HR2kzC8oWEER1LZ02l00aIzPafxSaJ2PT9UA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911675;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ZCr3agCCzRdE3qXQqEHETkhUb0oEg7UxMIw2tzOw9e8=;
+	b=aPZjPYVdwbVO4rVaOD7si5A3OwqodgF9F3GTexVL0qmnZNklhgkrwWHi2+80m7wcyt+l
+	 nqds8czO9HwgZYT0EAnt4X35un8KasDf5XAyEerjTLq6Jl0o5GXDaQOtIUfTvKO7/49Vt
+	 mJwgBqJnjjrJytwlEgln5eejbQvSUqmToy/t2c9kDhQK/X+KI+d0KRbjn8W0LPBv5t647
+	 vfRJ3QEbhsIeGRo4ibxQXSFc9ait3mmfSPtccFwC96jAMETrlQrr80k/NY2FxsF/zpfXu
+	 9vYblpo9cvhObWgHRxIWNvx/eGHY/AAYrRv9ltuCiNkTSUw6ocJZ+WHz4s0jVTUnv0g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="vco/KLV3";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F230606A32F
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 14:03:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6872E606A329
+	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 14:07:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6872E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyCvoPi7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D19991F00A04;
-	Thu, 10 Dec 2026 14:03:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796911428;
-	bh=lgOmYm78JCH31bYPenPSDU344hOvvRnJZxZuSX/HrwA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=TyCvoPi7g0Vvv1MhqBcSjDCUVNA/SijzKoa52BwuGjPaWguEg99nzZqJ4Vf/bviaU
-	 OP/S5DAk7s9+mlU8ScAGJiMgCtAWMCIDftycWCCPavUR8j4ccJcQVbT8Wmth2Lq/Te
-	 0aUpLROT4l998spmGSWk6jk08xn/fas3EoKGiewmuzNGf3ARnPkCcrMohW00SHTvFK
-	 tyJZ6BdcMZ6QxNElTdnajINJ9gVBCGKjknuwGOwZXfArv06PpXgTyWZeD12wPaAz3e
-	 ZouvjyHYNLAgCLX8HONw2SxFTqrRMKhYDEODsb0SCxSIQt81etQNrAEJxs5ZplNW0X
-	 5OX+unHpCo4ZQ==
-From: Christian Brauner <brauner@kernel.org>
-Date: Thu, 10 Dec 2026 15:01:46 +0100
-Subject: [PATCH 32/32] selftests/filesystems: check where a directory read
- to its end is parked
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vco/KLV3
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b3402105b9so5110847b3.0
+        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 06:07:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796911674; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kuFKGuKF7Z5woTwLGFOeplq/t45MfV0jI0Uagti7cW1iSaLqwxRCsrr/wAwr6IGX/v
+         q197Z+nJ6DXvOvGJuDCe3JiRHZ7cL+ULpm3vJx6Emse0H70hB+Jf4C8bKl12zutsWGRv
+         HYzOt9GTGA58a0ndxQcD7hpI0N9ixnJhoW+GlxCOBl2bd+ZYvBSO8zbosZphNhkCiZpi
+         iPIQ8OJlX61ppnh6QvVIotH1VmDbsdIgWenCfq+YWBi9hWuIreIKQcvxs3yBUsE/rO69
+         9flnNLL64N/a/NcAoUOaNN0rniXX2hmFcKJ8WSziTv2VC4OdX0yyf6DabBxqH1/cWecJ
+         WD4g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ZCr3agCCzRdE3qXQqEHETkhUb0oEg7UxMIw2tzOw9e8=;
+        fh=a5lc961Vilm6e1lJdAlrh3RByjF+fELMslX9hBQHUQE=;
+        b=lvXZeJYi1SsSno99xOVOa/uBh0LytqZcWdnrhZ6cB62HkVuIQEpSt5APEAkuBMggEu
+         p9zn9/92hiuoiHsPPlo1YlQhJVYKJEo6FeJTe4WPXmVV4yfYUtZHi90RehvADwK61eCm
+         AzdflHdjJQhp3gYrQAz17SB045dinpPBjzrNDVhDPd55vLsl8AQ5j8q1MPvvFC3LveEy
+         g8/8QNWNuGUeKDrQAqRgRpSgggcxZ4Q+QJ+IAtxiBk99ru6hr2Z8j7JXQbMdxRkmWfFQ
+         0OMDziA0vNQfCs9lh/wGYUdihnK/dxlLRfzxhtcPFMAfXUHnpd8D2xCLkjqvBGhUDMr/
+         SkQA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796911674; x=1797516474; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZCr3agCCzRdE3qXQqEHETkhUb0oEg7UxMIw2tzOw9e8=;
+        b=vco/KLV3zWJiRK6h2SJeGC+FVa/liriJILuKFLfMAjYUXtLGpKjglQ8CAC8Y5oML4A
+         cLufWgXgaFrtZrSaKBh244II/g3tVeV6Y7hTwINuit+CDiCCC/IcXRFOMC95QgWmNAkX
+         thpykcvBQ6zYL9Ct78CjzlW37SaEXpkLh/r8my2ZnNYZ+S6Oxq7M/hNa9nulWdGAceKu
+         iEw+k8/4YI4d5Smk982/MTH371cTLiV3JdEmRwGt19s2E27TDTE8IHFLfZDUxMSMDCW1
+         gfIGczcMsM/KXgNqNtrEYrQxf0ImR+zDs7geb7VJCYfVPDuvvQc92q99kp5IWmYPqc+R
+         U2Hg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796911674; x=1797516474;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZCr3agCCzRdE3qXQqEHETkhUb0oEg7UxMIw2tzOw9e8=;
+        b=ywF1cry3aEBubUe/L9PsEY5NqQ9zH+kBOvPz2jPaxvIc+hES7/3Y04nUJA+UP6D1Kc
+         zSJ+n1XtxGe/8oRx1caGTtUIPhTsXTrTqImdF4FraWI32fhfK8c16yVDQqJoQWbtOfXs
+         BaS0jh7RkDNedMRnao5P7Nntbe6Gomrtaum5fTLg4zNigIBz3uWC9ZaCOBxaZ6jWYo5T
+         KOLi81+qwRlJN8bqx1wcqRO773dsRaHv2TG4Bwz1gyjm35wxb7AC3ro6qtS3Q3fhLWpR
+         F0JJ9FhVZpJ/cwss2smUMXADajbKt63PNR/dRDBVRONMgCvn3BIus+z6ff1Pr6onW4kQ
+         XcrA==
+X-Forwarded-Encrypted: i=1; AL+hErFFhzivrmLuUpjq1MGEsTGGmM+AegdihJ6Qh7s1nt+rfEMsuC33Zc+VLWaN2jT0N3P7+tE/kPU7I5ULDxjT@vger.kernel.org
+X-Gm-Message-State: APuU4Z+64K83uD/axO7TLOy1t80dYS/pm1ePWDMmUuS1qXSLGd0DJt6W
+	MArAy/psl++wR6Ja98EEqRCXu3CUBb4pxBum6UMH17KGN7ePZ2mtQXQmhzk+Mfte7WK/pkKQEKT
+	oSWsHVxQXa9rLUBAMgIfLXFsFO1ogIMY=
+X-Gm-Gg: AZFdTZf8s4Gc/vOCX0iDAUfVEMLKndJRs6M7WMnSz42GgzXzB5EFcilXBT0Kk+EbMpR
+	Ml/xisiQ0bhAWzQMDMCvM9kWH3Q9C7PVvgGK6G7p30ospqZCksAqAyDtWsHbMETQS5cJuIyV9Zz
+	aio80udxeadsF/VRtc3rVHwD9+mzW9Rrfm+nNKDlCPTQKJNqkiQyYfTA/yh7VK1NkaEhC2JdQBE
+	KIT/BNSIrzCjfeYgZngnsia8V4gcYLg0Kab7L/bSgfT0/sCSYboNjNdYvay/hQ51VvUT9s+69li
+	o6hwnGFs3ar4OySxu23Z7o4Az42hGmIAo4/ykIpqmfsKChblBBk4UJhnPQuqLQhEV7xQf4Qk/0+
+	aASSC6a1HME5QttfP/2s/56PrQjcNUfWeDQykqQ==
+X-Received: by 2002:a05:690c:e3c2:b0:8b3:90df:6264 with SMTP id
+ 00721157ae682-8b7358e7859mr26820457b3.1.1796911674391; Thu, 10 Dec 2026
+ 06:07:54 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -53,254 +104,84 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-work-readdir-kbuf-eofpos-v1-32-966b75e45e57@kernel.org>
-References: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
-In-Reply-To: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- linux-fsdevel@vger.kernel.org, Shakeel Butt <shakeel.butt@linux.dev>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5959; i=brauner@kernel.org;
- h=from:subject:message-id; bh=KKNRVnbZde0YjyrJVcAHgzyd5efF1S/S3z17zvkEqFE=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGrEDJEfz8n7cTcDHEJ3eKYv3tEturTr/tUPkg
- j4yc+eV6ROJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxqxAwAKCRCOsFbVPuyx
- LWQlD/9hJ5QQheVMwEe15YZVk47uCQniIT6dxL3ySLt9Xv3ELOVA02Nf3CGkU06UHmssxomjXdp
- 5X0Da/HWnpO4MGjv4vtJVnI+EnmrLxG9DsCEvB+yPu0wOR46MX75xDXvfp41ZU1j2WEwPTVLo89
- UeMOVA+O0ts5u78B3mbTE9pAvsm2Yq+fFLvGNfgeC9lo3tkPqxRq/FJfCXk1p1jXyAgr2kyYaeZ
- HZ9ordDBQPQ3uqKooJxEkWq8HgsmWIpOp+U5/2fXycv9eLWDe1Msb/lC+zILwKTPSrTpRXuCVL8
- slD6HmcZhrCFqJb0nzkpjQFOSyWsbEzEUWVBrc6JyXitj/cFO0yM8UHOJLLon3WoDis4aCvrocd
- a3jU2EgQIgrqtejldOrHYf2T0asdYdJo5ktidhbni3tFc7SLkeoH6hNGhOKVzfLxr21b/EfoeAb
- zSBGqwpqwd2dE4atGC8cytVuC5i3ufj88fMPyqcseUkMSpZX9JUlui7gp3J7d5iEzVYmOlstE+C
- nbu8GTNfVKRtgJzipcpich6AIWUPWhhWR4+q+zszgzPJF2BxVpAaBVbQau5CgAksVED9Ea/sSWy
- 83eszKt4ATlXSgw4TtnIcMcSRLGGpdrHR8hLsnR0R7ndVwy0bt8ig4YUkTMenqjUPcvIvPxBGRq
- DlfLTJz2dAisFIw==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+References: <20261205143944.45754-1-parri.andrea@gmail.com> <20261210-gefertigt-teleobjektiv-tendieren-cf52429a26e7@brauner>
+In-Reply-To: <20261210-gefertigt-teleobjektiv-tendieren-cf52429a26e7@brauner>
+From: Anton Protopopov <a.s.protopopov@gmail.com>
+Date: Thu, 10 Dec 2026 15:07:43 +0100
+X-Gm-Features: Aa3M54py5V7Dx5Cv4pm7JncY_ANiUyU_fY0Guh9w6eS9ybDVyvggannDckmHXdg
+Message-ID: <CAGn_itz6nf_LK=5PXADYESs0VqVfj9ObWQC9tNQSjsNfiB5-Ew@mail.gmail.com>
+Subject: Re: [BUG] bpf: fs/xattr: bpf_set_dentry_xattr() hangs on path_link
+ and on inode_getxattr from nfsd
+To: Christian Brauner <brauner@kernel.org>
+Cc: Andrea Parri <parri.andrea@gmail.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Jan Kara <jack@suse.cz>, Martin KaFai Lau <martin.lau@linux.dev>, 
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, linux-fsdevel@vger.kernel.org, 
+	bpf@vger.kernel.org, linux-nfs@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-A directory that was read to its end is parked at dir_eof_pos(). Check:
+On Thu, Dec 10, 2026 at 2:35=E2=80=AFPM Christian Brauner <brauner@kernel.o=
+rg> wrote:
+>
+> On Sat, Dec 05, 2026 at 03:39:43PM +0100, Andrea Parri wrote:
+> > On 7.4-rc5 and next-20261204 (x86_64), a sleepable BPF LSM program that
+> > calls bpf_set_dentry_xattr() hangs the calling task in the two cases
+> > below.
+>
+> Yes, that's a known problem. I've been describing that at LSFMM, at LPC
+> and on the list multiple times now. We need a generic bpf solution for
+> this to annotate locking contexts meaningfully.
+>
+> LSM hooks are called from all kinds of contexts. Whether the inode is
+> locked when a hook runs isn't a property of the hook. It depends on the
+> caller:
+>
+> * nfsd calls vfs_getxattr() with the inode lock held shared
+> * getxattr(2) calls it without
+> * in path_link the source can be the very directory that filename_create(=
+) just locked
+> * vfs_link() never locks a directory source because it fails with EPERM b=
+efore that
+>
+> So with a BPF program like this loaded an unprivileged user gets an
+> unkillable task that holds the inode lock of a directory forever with a
+> single link() call.
+>
+> I warned about this.
+>
+> IOW, any kfunc that takes the inode lock from a hook has to know the
+> locking context of every caller of that hook. A static list that
+> guesses it based on the hook can't do that.
+>
+> d_inode_locked_hooks was already wrong in the other direction which is
+> what 35d442ed1f86 ("bpf: fs/xattr: don't assume the inode is locked in
+> path_unlink/path_rmdir") fixed. Fixing up the list for these two cases
+> just means the next report will be about the next hook.
+>
+> I repeat: We need a proper solution for this.
+>
+> These are kfuncs so we're free to restrict them!
+>
+> bpf_set_dentry_xattr() and bpf_remove_dentry_xattr() should only be
+> callable from an explicit list of hooks where the VFS guarantees the
+> locking on every path the same way bpf_fs_kfuncs_filter() already does
+> it for bpf_inode_init_xattr().
+>
+> Everything else gets rejected at load time.
+>
+> Song, or someone else on the BPF side, can you please take care of this?
 
-- that the last entry and telldir() say INT_MAX on tmpfs, procfs and
-  sysfs
+Daniel and I will take a look, as we need some new hooks for shirudo,
+and we will need bpf_set_dentry_xattr at some point soon.
 
-- that a seek to it from the start ends the listing and a rewind brings
-  it back
+(Related, I've just sent [1] which, hopefully, avoids locking from new
+hooks we add by rejecting non-read-only kfuncs from them.)
 
-- that seekdir() to what telldir() said at the end works through a
-  directory stream
-
-- and that /proc goes on with the pids from a position between its
-  entries and its pids.
-
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- .../selftests/filesystems/readdir_eof_test.c       | 167 +++++++++++++++++++++
- 1 file changed, 167 insertions(+)
-
-diff --git a/tools/testing/selftests/filesystems/readdir_eof_test.c b/tools/testing/selftests/filesystems/readdir_eof_test.c
-index babfd998a95a..f67c18f49ec9 100644
---- a/tools/testing/selftests/filesystems/readdir_eof_test.c
-+++ b/tools/testing/selftests/filesystems/readdir_eof_test.c
-@@ -8,10 +8,12 @@
- #include <dirent.h>
- #include <errno.h>
- #include <fcntl.h>
-+#include <limits.h>
- #include <sched.h>
- #include <stdbool.h>
- #include <stdio.h>
- #include <stdlib.h>
-+#include <string.h>
- #include <unistd.h>
- #include <sys/mount.h>
- #include <sys/stat.h>
-@@ -22,6 +24,9 @@
- /* enough for a read with a small buffer to need many calls */
- #define NR_FILES	600
- 
-+/* where tmpfs, procfs and sysfs park a directory read to its end */
-+#define END_POS		((off_t)INT_MAX)
-+
- struct listing {
- 	int nr;
- 	char names[NR_FILES + 8][24];
-@@ -173,6 +178,63 @@ TEST_F(readdir_eof, tell_at_the_end)
- 	EXPECT_EQ(self->again.nr, self->first.nr);
- }
- 
-+TEST_F(readdir_eof, end_position)
-+{
-+	ASSERT_EQ(LIST(self->dfd, &self->first), 0);
-+	ASSERT_EQ(self->first.nr, NR_FILES + 2);
-+
-+	/* the last entry and telldir() say where the end is */
-+	EXPECT_EQ(self->first.offs[self->first.nr - 1], END_POS);
-+	EXPECT_EQ(lseek(self->dfd, 0, SEEK_CUR), END_POS);
-+}
-+
-+TEST_F(readdir_eof, seek_to_the_end)
-+{
-+	ASSERT_EQ(LIST(self->dfd, &self->first), 0);
-+
-+	/* seekdir() to the end from the start */
-+	ASSERT_EQ(lseek(self->dfd, 0, SEEK_SET), 0);
-+	ASSERT_EQ(lseek(self->dfd, END_POS, SEEK_SET), END_POS);
-+	EXPECT_EQ(GETDENTS(self->dfd), 0);
-+	EXPECT_EQ(GETDENTS(self->dfd), 0);
-+	EXPECT_EQ(lseek(self->dfd, 0, SEEK_CUR), END_POS);
-+
-+	ASSERT_EQ(lseek(self->dfd, 0, SEEK_SET), 0);
-+	ASSERT_EQ(LIST(self->dfd, &self->again), 0);
-+	EXPECT_EQ(self->again.nr, NR_FILES + 2);
-+}
-+
-+TEST_F(readdir_eof, dir_stream)
-+{
-+	struct dirent *d;
-+	long end;
-+	DIR *dir;
-+	int fd, nr = 0;
-+
-+	fd = dup(self->dfd);
-+	ASSERT_GE(fd, 0);
-+	dir = fdopendir(fd);
-+	ASSERT_TRUE(dir != NULL);
-+
-+	errno = 0;
-+	while (readdir(dir))
-+		nr++;
-+	ASSERT_EQ(errno, 0);
-+	ASSERT_EQ(nr, NR_FILES + 2);
-+	end = telldir(dir);
-+
-+	/* seekdir() to what telldir() said at the end, after a rewind */
-+	rewinddir(dir);
-+	ASSERT_TRUE(readdir(dir) != NULL);
-+	seekdir(dir, end);
-+	errno = 0;
-+	d = readdir(dir);
-+	EXPECT_TRUE(d == NULL);
-+	EXPECT_EQ(errno, 0);
-+	EXPECT_EQ(lseek(fd, 0, SEEK_CUR), END_POS);
-+	closedir(dir);
-+}
-+
- TEST_F(readdir_eof, shared_with_a_dup)
- {
- 	int fd;
-@@ -208,4 +270,109 @@ TEST_F(readdir_eof, removed_directory)
- 	close(fd);
- }
- 
-+/* Read @fd to its end. Returns the number of entries, looks for @name. */
-+static long read_to_end(int fd, char *buf, size_t bufsz, off_t *last,
-+			const char *name, bool *found)
-+{
-+	struct dirent64 *d;
-+	long ret, pos, nr = 0;
-+
-+	for (;;) {
-+		ret = syscall(__NR_getdents64, fd, buf, bufsz);
-+		if (ret < 0)
-+			return ret;
-+		if (!ret)
-+			return nr;
-+		for (pos = 0; pos < ret; pos += d->d_reclen) {
-+			d = (struct dirent64 *)(buf + pos);
-+			if (name && !strcmp(d->d_name, name))
-+				*found = true;
-+			*last = d->d_off;
-+			nr++;
-+		}
-+	}
-+}
-+
-+/* directories that had no end position of their own */
-+FIXTURE(readdir_eof_pseudo) {
-+	int dfd;
-+	char buf[32768];
-+};
-+
-+FIXTURE_VARIANT(readdir_eof_pseudo) {
-+	const char *path;
-+};
-+
-+/* procfs, a generic directory */
-+FIXTURE_VARIANT_ADD(readdir_eof_pseudo, proc_net) {
-+	.path = "/proc/self/net",
-+};
-+
-+/* procfs, its entries and then the pids */
-+FIXTURE_VARIANT_ADD(readdir_eof_pseudo, proc) {
-+	.path = "/proc",
-+};
-+
-+/* kernfs */
-+FIXTURE_VARIANT_ADD(readdir_eof_pseudo, sysfs) {
-+	.path = "/sys/kernel",
-+};
-+
-+FIXTURE_SETUP(readdir_eof_pseudo)
-+{
-+	self->dfd = open(variant->path, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
-+	if (self->dfd < 0)
-+		SKIP(return, "%s: %s", variant->path, strerror(errno));
-+}
-+
-+FIXTURE_TEARDOWN(readdir_eof_pseudo)
-+{
-+	if (self->dfd >= 0)
-+		close(self->dfd);
-+}
-+
-+TEST_F(readdir_eof_pseudo, end_position)
-+{
-+	off_t last = 0;
-+
-+	ASSERT_GT(read_to_end(self->dfd, self->buf, sizeof(self->buf), &last,
-+			      NULL, NULL), 2);
-+	EXPECT_EQ(last, END_POS);
-+	EXPECT_EQ(lseek(self->dfd, 0, SEEK_CUR), END_POS);
-+}
-+
-+TEST_F(readdir_eof_pseudo, seek_to_the_end)
-+{
-+	off_t last = 0;
-+
-+	ASSERT_EQ(lseek(self->dfd, END_POS, SEEK_SET), END_POS);
-+	EXPECT_EQ(read_to_end(self->dfd, self->buf, sizeof(self->buf), &last,
-+			      NULL, NULL), 0);
-+	EXPECT_EQ(lseek(self->dfd, 0, SEEK_CUR), END_POS);
-+
-+	ASSERT_EQ(lseek(self->dfd, 0, SEEK_SET), 0);
-+	EXPECT_GT(read_to_end(self->dfd, self->buf, sizeof(self->buf), &last,
-+			      NULL, NULL), 2);
-+}
-+
-+/* /proc lists its pids from 256 on, after its own entries */
-+TEST(proc_pids_behind_the_entries)
-+{
-+	char buf[32768], pid[16];
-+	bool found = false;
-+	off_t last = 0;
-+	int fd;
-+
-+	fd = open("/proc", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
-+	if (fd < 0)
-+		SKIP(return, "/proc: %s", strerror(errno));
-+	snprintf(pid, sizeof(pid), "%d", getpid());
-+
-+	/* a position between the two still gets the pids */
-+	ASSERT_EQ(lseek(fd, 255, SEEK_SET), 255);
-+	EXPECT_GT(read_to_end(fd, buf, sizeof(buf), &last, pid, &found), 0);
-+	EXPECT_TRUE(found);
-+	close(fd);
-+}
-+
- TEST_HARNESS_MAIN
-
--- 
-2.53.0
-
+  [1] https://lore.kernel.org/linux-fsdevel/20261210140734.994655-1-a.s.pro=
+topopov@gmail.com/T/#t
