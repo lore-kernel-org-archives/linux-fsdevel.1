@@ -1,48 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796874494;
-	b=OYdwYxyTsU+OhDBkbvEw5pIfknx+/N8yTLU14UdsObqjglqdlF+8Rks8AJzTRZYm7lFG
-	 mBSSwLWIgc54waDlKp6vzGS4DSn8niPzm9NpHgX+8yRgzDvYy4Bwi5lZC+ZYlt6OZhSfd
-	 wBZntRDt7DL/5NoiYW4oVz2AJ3DAlDVFbeV3xQi70njCUnQTg2NU/3n5VIbaqy7IRgCDT
-	 2TJ/5LruyPXNjWMY1sXMxjHUnF5g98yFspEdrPKLLKYocKXI1Pli/AygLp0VRELSNKpXw
-	 0ipMWtcjqBg0beu+t5lDIKocnubdUnb4v0bppar+m0m24nT50MnPnKS+F5pLdK1gubA==
+	b=XQswWWFRs7j2NIGEdO9bTClo9Q28HLtIrZunKU7SuOvwLXncspE1gfOKetFKBX4j84fP
+	 NLTYSoUjxdyM/D0O9bwZoYip0hYd1hmrXSYe9EivOVtlEx2nHw2oV2IHJGc6y2e3yiLc5
+	 513JHB9NlYnVBTYAYWtKgQX6EhOT9n8uvzS2AY2x8y0bzm8ABqvfjb5+7FXOtIXtpfGag
+	 dMhaza/kfcv4n8p1aOxFRWdVJc6uPUk/9hL8yMkqsDDlfz3FO5kTcDBv8qAliUPDZf2gQ
+	 jYeQMGOO1ulsCqNxHiDogLn5/ES+8kTUkP/PYYm5jyEqytP2wXGboAbLrakzeThu+VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796874494;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=bQA1IL5YOTU9LnXwuyoQ44qdhBQ/0U3YtEHe4qWNme0=;
-	b=OuTFJomSKhPZRyaUq0iNPuYznGv1rR9SGbpJlqT98dyhvw/CtkD3rKkYMJz0bOBtZA5x
-	 nR9BzuZb24HLcOvESAMeLqkR9GuHWudiznv9AmvBxhdEYZCq6CVvGXaODDZw7g/d2YB8Z
-	 vhrhSfbBQfmKd5TE7+Yqg36EfIwndGQ7ORXUj+XdFTm5hMwTf7xbHLUJ7WzY94Do/rIb8
-	 uoWKNEvpMZK+Ist8stmU7xJsa2EPfkRxOzRqavEBGxCMwk2UD6L6oR3tjfpcB0jj4iojj
-	 wrtcsMFZ1tfmato1iLR9US5HUzpqB3Br9Asnas0zrMbADCTfpU9kadLq/ycTQ2CtqZg==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=HMeGFT1sgqriw7ncj0urKlPTSPr13jZ0wdve2rIxcLM=;
+	b=l9hkqvWHXU5cZCn7WVGHn42sh8bQ62Nuf5EjcGKZ/3Gf+IqE3gkWxbBpJNIAGX002LjC
+	 D7b23UMv/RCeiFhobOCQBWNO8sFu9nSMBid+zjavOEsZyfaBnzrtEaq3AR54/3N777izF
+	 2EpYOhSBrghi3U7kWNDegEP29QVTypf3OHl1BDPW1CwK/GsvoTwylGhWBe9kq9QDvpEbm
+	 2V+ivcjvOzJWdjxbfUvlUck7VS8jkyRHlJvXWCotmtmvw2AGfEN9RjKLtfevj0uZ/y1qT
+	 D+43l8YH/3N24wkYur0yUENiTXiv+6hInOvzzWuEf0/AbnMWAte+InSDeG1vQSsalGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WpzYBA3F;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Z4uIyZRG;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C5D6606A31A;
-	Thu, 10 Dec 2026 03:48:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C5D6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE6DB606A31D;
+	Thu, 10 Dec 2026 03:48:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE6DB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WpzYBA3F
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Z4uIyZRG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=bQ
-	A1IL5YOTU9LnXwuyoQ44qdhBQ/0U3YtEHe4qWNme0=; b=WpzYBA3F5wKbF8d7xk
-	sth6kHLRu86wiDLC7vgjr4mwo7jZzRZ7F9OR+SSEIKyJH/nm8pQ7z0Z/SFSDj4nK
-	c5mwj49emYcdrLXca5eJ80D279K3IN07WPsVwKVzH4iRraKb+8tUxRMdVv3R61oq
-	WPYs0avR349LIn+prJUHDuuuw=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=HM
+	eGFT1sgqriw7ncj0urKlPTSPr13jZ0wdve2rIxcLM=; b=Z4uIyZRGSbew6KXDea
+	JOolXjpsSdb6KlYw2pNsdRntvz6EEpNcbPwf7PKWUP6NffyWxwZuDXSTmMnIld0U
+	LE72bOKhRpCyr/omyBauhIP5M9zc3iE1FDXfVPYj8HYoZf1jXOJYSLDBoFE3Jo/O
+	hknz2llO6aaKHfTfYD7F1CSBQ=
 Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3H4btIBprHdudNg--.41985S4;
-	Thu, 10 Dec 2026 11:47:59 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3H4btIBprHdudNg--.41985S2;
+	Thu, 10 Dec 2026 11:47:57 +0800 (CST)
 From: Shirong Zhao <shxzhaosr@163.com>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev,
@@ -50,12 +49,10 @@ Cc: ntfs3@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH 2/3] fs/ntfs3: bound the fixed-size open attribute entry read
-Date: Thu, 10 Dec 2026 11:47:54 +0800
-Message-ID: <20261210034755.18-3-shxzhaosr@163.com>
+Subject: [PATCH 0/3] fs/ntfs3: validate $LogFile redo/undo data ranges
+Date: Thu, 10 Dec 2026 11:47:52 +0800
+Message-ID: <20261210034755.18-1-shxzhaosr@163.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210034755.18-1-shxzhaosr@163.com>
-References: <20261210034755.18-1-shxzhaosr@163.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -66,64 +63,39 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H4btIBprHdudNg--.41985S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW7CFyrWFWxKFWkKr18tFyfCrg_yoW8WFWfpF
-	WDCw1rWws5Gw1Skws3AF45u348uryfu3Wjgrs7Cw1xuw45W34fXry0gr1FqFZYvws0gr4r
-	Kr4qqw43GFyUZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRqg4fUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7g+k4msaIO+B9AAA3s
+X-CM-TRANSID:_____wD3H4btIBprHdudNg--.41985S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWruF4fWw4DCw1fAF4kXF48Xrb_yoWDWrb_u3
+	4kta4Dtw18XF4DKayxW34YvrWxJrW5Grn5tayUtF4FgrWDGFyktrs3trZ8XFZFgF95trs8
+	Gws8JrZ7Xr1S9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRE0tA3UUUUU==
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7g2k4msaIO2BsQAA3p
 
-OpenNonresidentAttribute in the analyze pass reads a fixed-size open
-attribute entry at redo_off:
+check_log_rec() accepts log records whose redo/undo descriptors do not
+fit in the client data.  The replay paths then read out of bounds of the
+log record buffer; several operations also read a fixed-size structure
+without looking at the recorded length.
 
-	if (!rst->major_ver) {
-		struct OPEN_ATTR_ENRTY_32 *oe0 = Add2Ptr(lrh, t16);
-		...read fields...
-	} else {
-		memcpy(oe, Add2Ptr(lrh, t16), bytes_per_attr_entry);
-	}
+Patch 1 validates the redo/undo ranges in check_log_rec().
+Patch 2 bounds the fixed-size open attribute entry read in the analyze
+pass.
+Patch 3 rejects redo/undo data that is too short for the fixed-size
+do_action() operations.
 
-Neither branch uses redo_len.  The previous patch ensures that
-redo_off + redo_len fits in the record, but a record with redo_off ==
-client_data_len and redo_len == 0 is still accepted and the fixed-size
-read goes past the log record buffer.  For multi-page records this is
-a kmalloc()ed slab out-of-bounds read; the bytes are then stored in
-the open attribute table and used as attribute metadata.
-
-Check that the fixed-size entry fits in the record.  Bounding the
-actual read instead of requiring a particular redo_len keeps records
-whose writer left redo_len zero replayable as long as the entry is
-present.
+The issues are reachable by mounting a crafted NTFS image that needs
+$LogFile replay.
 
 Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
----
- fs/ntfs3/fslog.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
 
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index 7b02ed6..3dae638 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -4765,6 +4765,17 @@ copy_lcns:
- 	}
- 
- 	case OpenNonresidentAttribute:
-+		/*
-+		 * This operation reads a fixed-size entry at redo_off below
-+		 * without using redo_len, so the entry itself must fit in the
-+		 * record.
-+		 */
-+		t16 = le16_to_cpu(lrh->redo_off);
-+		if (t16 > rec_len || rec_len - t16 < bytes_per_attr_entry) {
-+			err = -EINVAL;
-+			goto out;
-+		}
-+
- 		t16 = le16_to_cpu(lrh->target_attr);
- 		if (t16 >= bytes_per_rt(oatbl)) {
- 			/*
+
+Shirong Zhao (3):
+  fs/ntfs3: validate redo/undo ranges in log records
+  fs/ntfs3: bound the fixed-size open attribute entry read
+  fs/ntfs3: reject short redo/undo data for fixed-size operations
+
+ fs/ntfs3/fslog.c | 57 ++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 55 insertions(+), 2 deletions(-)
+
 -- 
 2.53.0
 
