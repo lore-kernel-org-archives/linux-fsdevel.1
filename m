@@ -1,95 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918746;
-	b=3B9z6fjW+CNTjYBp/aMdr2h6XNVugobO84gajNbcmvK8a3WEVebiN3BKXOAcA1CvWeBL
-	 qLiAwQ/PVw7cWlOUQfL4zgt5664vk/2C2gL18IdOF+dm6Vz9JSpP7KskeRChGN+JpzBk5
-	 KSpAr6JAT8EIdiHDc5m+koXaHhwq6bnffT/TV+R4nczeUe9XxVtMhCcNxYFo1pCm0l5XI
-	 5ELzXh7/8bOrXYtG2EaCbSXxowtb2F6uIzlbtpbmqgriEb+yNstp9IQNZSXcO8pjKaTZy
-	 e2pbwKTedAPPpSCyAt9lxqvrQ+3UtYvvsuasepHehkolzbjgcSPooCZ2rDnqM3+ERLg==
+	t=1796918893;
+	b=Ps55xbZtov1HxF5dMJDLtvovO44RGz0nLQJOZgECO1ZmKBHZsa1NJlATDucJ5R3FwyZF
+	 kUhgcmu9ryeQGQunym0Pllw0D8Z9IZJDY9vo6BC6My9DOl01HcTxMqX9aDK6lZU4muUFT
+	 jsQUqm/D4uTLAmIe944RHLUbAqmLeN/s64faMJA9pQb7pm+7ZLbKh8vf9+cwjJJoCMX08
+	 VmtdRXifhsgExXZbdT2wFv/bSWZrRaDAmtupf3KBdXIxdL/iFj9bDKBjGTD1Th91sXAq3
+	 PPt/lHp4VeJOrv7mH/gqLiXax7lnHPqCnZyqmfvYOKlT6C87jPsSPmYWSuuOtJTaKKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918893;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=B0VM0bkmkLOcUamFnpIBUeZi3S/PPXkvApOsEyb7dXs=;
-	b=B/52vc7ovVjobnSLYMu8GZYHgH5tqEz6+p6bo16yratU28efqSGSNuBfkegE8MefIzAT
-	 Dpy0sjVM7XixOZorp5o4m3XTq1tHlm1l/5WO1AC0yK+L/mm5ahBudfb1yXLruGjvSrUuv
-	 oKr/WDMkHBeylq+WQ+kUnWWKJZNzWCYXUq4/v0JdGmKwG5I4BhN6nfWjqrjVPyUJtRxLT
-	 xtxcBAuhqtlpqr5N38QTN7fTivoD3PvJ7dJnGthhMUfNOey59zIqVvAPbsNAEBOxzMkSa
-	 Ktr5Gi7SDwfalwudVdb0wLYeT1kEbU97oRt5/4Un6nAgD9nf7C2kF2aJiCSf7eZOUFQ==
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=zOEo2qNHdIDHF22Q26+tbFSCnJjy9Pkb+aCuQl2smWc=;
+	b=ZBv/QSQtKesd5w/pJRGPYwP3joRBE5GEghlzfORnTcvdjUDpfyKWsAheM/BXarX6YLjO
+	 y1iVZhzWNcgruG1LFDa8VHv++2qHoZrKSqEOtebJ/fYNrABEWxNPIyMU4kgVZKEPaNPfB
+	 GIKlj3tbo3FuzLOtgzgDWZI2KIIM0EISm6i6TGqxadx+nMwozgSfpdrSmPuWPVlsKuJT3
+	 dbRfJc+Y9+zwCkt4ymhKsw17g5KaiYF7JlI1oSNfRajwRPZDzcVn/eNqQqlYXijdcVns/
+	 bxTdPOqIK6r83x10Pyi5rRvoryoqimldtcA/NnkGUsDyxGTuv21Hv6wTQud5bM9Kquw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e8lxMGyc;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=SuJgwQMa;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C570606A695
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 16:05:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C570606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 486D4606A31A
+	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 16:08:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 486D4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e8lxMGyc
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc1e2f1123so9645875e9.3
-        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 08:05:46 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=SuJgwQMa
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5552751333so360973866b.3
+        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 08:08:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796918745; x=1797523545; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+        d=linux-foundation.org; s=google; t=1796918891; x=1797523691; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=B0VM0bkmkLOcUamFnpIBUeZi3S/PPXkvApOsEyb7dXs=;
-        b=e8lxMGycHSfoZQBLzm4iMhKaYGM1pK8go86zLZYagNnL0d3xJcK4UK5OxPFiyP9fvW
-         zLbokUqiSMwSWAvHbr4fXSFtjy81wK/qIdBLz9jqLgrD3sDAYJoQ254X+8KE5hRB0/bU
-         DvUeGJB7FFw+VBc0IYf2N5PkWBg5iXRMApTvO+PGPUHGbsszqaURA5ILfg2dKDr++KFs
-         INA2b5YUhdmGj6xD2RPy0/2kR540Y9POICfgyEICcuXYc11RyVWD4OXck4I+n1Ug4Id7
-         ktl2Zpzd7Zn6/evPGuA/U9e+fMJPTn4QLd/cfZlKyeT8wkzj0gnIGZQ2Qggnn9ok/JPL
-         HKQg==
+        bh=zOEo2qNHdIDHF22Q26+tbFSCnJjy9Pkb+aCuQl2smWc=;
+        b=SuJgwQMazHDF/C3AScwJQi8bNIAR1CHmvkGHsJsOVMylvqVGTxm1XMvEpw/fmaKWv3
+         FaIUXhlHtWkKb/GyYudNv/rA+k9RRVFd+KIh0NnkC5/zcdGL14AalZNoWB5TZwCfoP0U
+         WUkZUTUAblJkdTrqM8WsvayVtRxmFVqEfoebQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796918745; x=1797523545;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=B0VM0bkmkLOcUamFnpIBUeZi3S/PPXkvApOsEyb7dXs=;
-        b=S/fP5ye5/C2v+S0R09fO0DVeFGE5IWQHMVHIC03H1cktd5tp37toJ2/3anGhxEvc9n
-         xgSFcQQ8Q6gWiQq46ZYqatHZgHHsJVqUFmO9dM48pl0j+ROxNpOMKXrpPE6BQrFR0SDF
-         f4pkd/YIcrt3wJk3YEjZ4aF9hxDqI/VeZsd6hQ8PmWIZQ3s5CdgZMQ0o9gEiRBTj8jC3
-         dwxI1v00v9zFBQ9mOOzKOPuOu+1k2s9WIfh6IVMhYX9nnI2QiC9zWLEYMEjpY0rIWWvl
-         cGh1zax5JRriXfKR8UveQxS/ErBhXCqocHYaDrqcbucdFSEcVofecNdJ7UKrdIZIZHdE
-         JzkA==
-X-Forwarded-Encrypted: i=1; AL+hErFaJRKbxU54BwVKZNoeGLV12aJ84oSCl8etCm/agpw1XvwTAzObZB9u1b4EPd4PCsrmh+q14/unEyKL84oB@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ThdoaZWEyrtqYjHTAruB+Z/hC3X1qVWndjk03OBZyVJSmIIi+
-	N6zthK1bYtxwyjRrIf4os+w6iPJHzEc1RzqIKJ06pYtSKPg1dueK5qB/YjBoqqV2m24=
-X-Gm-Gg: AZFdTZeTniMLRwyBC+Ar5cEuiPXB+TVue45criSEe4uGczIpAhroctuZRi7Cc1zqtAj
-	RnxSAMlNDL35i5KO7gNyBlornkbEnA6MHCJex2cqXEHCsgC5w3XGsSNHUbVVdQcpa/SDWwwdJVi
-	rMOJ59oWeytFzpOjeF6lhci7pE0WrTRMTImUVI55OCKClGKxHMHQM8M88K9brRjMJRk4kZ/cNsK
-	57dm774qnyc4mmOrPA5rhtXSiOzbkrWuuFDnLAPzx8WrqhYKGmpCvpjQoj+JsbYPlXOZtBvTWwE
-	GDQfg2IFu8Y3CVko0M16maM+nQyfy4YlPIVUGWkMYV9LLoJV2fzPi3P5+DQxVBONFsCAcfkGy1C
-	xpwljJOs+PNe2pw6uvdHMUBm+xvGmUJa6xJ55lBDlISUe/a6RgOcBl4pUWuupK+Iwrljd4ZZ5DC
-	fyNIXo2G4Mn+v0d9LLrQE6Gz4uLe+gwW2ehNGKB5icOwX4BeFeMG69LcTi6Rk0sB9VdtInVgjg5
-	PdZ27rcmFhsUsB1hpl5Zr2w+KNEopeecrUaxHn6n55hdzA2ax5EzAHo+lH6YK8fSccrAWOB0NQO
-	/qWt7jc1h+LeUehWael00QRebTSWsyMSLnqiZ4SFX/XLbfr9rVYAfgTrU1/w80/tZSpoCAY+iim
-	+IMA+Sjo7XI+iyGyJ0lIrncDwx5On0u3c
-X-Received: by 2002:a05:600c:506:b0:4a1:fae5:f2e2 with SMTP id 5b1f17b1804b1-4bc0ecc49a4mr77787425e9.4.1796918744429;
-        Thu, 10 Dec 2026 08:05:44 -0800 (PST)
-Received: from localhost (178-84-201-199.dynamic.upc.nl. [178.84.201.199])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029e6baf4sm13665383f8f.53.2026.12.10.08.05.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:05:43 -0800 (PST)
-From: Amir Goldstein <amir73il@gmail.com>
-To: Chuck Lever <chuck.lever@oracle.com>,
-	Jan Kara <jack@suse.cz>,
-	stable@vger.kernel.org
-Cc: Christian Brauner <brauner@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
-	Xin Yin <yinxin.x@bytedance.com>
-Subject: [PATCH 5.15.y] fsnotify: fix inode reference leak in fsnotify_recalc_mask()
-Date: Thu, 10 Dec 2026 17:05:42 +0100
-Message-ID: <20261210160543.1687471-1-amir73il@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1796918891; x=1797523691;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=zOEo2qNHdIDHF22Q26+tbFSCnJjy9Pkb+aCuQl2smWc=;
+        b=PBz1aLVhXgMypYZdnYApDcv52VOTbizVr6WHupsWoocWnJATjxYMOGwHNzTE+Nirbh
+         EV5FKXHILUBf/DktUeYIrOyKm1uU0DDFy+7SPg0HsqLZ8w268NaeHW9mXijNrw4I5R3I
+         Idm71WaSSwAsiACScn8rAzZesjTyC6M/V9wfED3q8DvsKNk4R2ta/mlFjoI1Wx8Qy4H/
+         Pw3zZpkINkk6JVBDsprep0/M9FkMyYc/iE7//7SQ6Q3Ec3thoAluQ3V95s/kAQbvcntq
+         eJv+hBKnd2w0lvMN72qdZznpPQcwc0fOovV655PJD/+vIFcIyP1Vw6ws2sjzggKkMeAX
+         1aZA==
+X-Forwarded-Encrypted: i=1; AL+hErHWfHiULqTMVbTyWo6RbUQzavNj08KjdjRKS7b5ThvYkftUUyaUE+9/yCQjYeIJ5w36Ag6+fNzBcsF2RQBK@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtqLv0DkMp3qcAIi1ZyWjn0XxVdsA6dDySai1Txo0Eyuk35olJ
+	fUFGXTI4Ypz5H45w6D6VaOT8uabLL0jb39h7nzLZ630X/pXzSSmm6QVhQJJm5onRdl0PZx9OpPf
+	2gjV5FV0=
+X-Gm-Gg: AZFdTZeS9zo0H6wwtF/NhAvWUQi6IigYvrCG3jGFudMuARjCEe4op1DkaoljwuvM1CX
+	DltH/NWKwdHRnaEmXV1pKrOTrHX6nhmcmVPiNM6KLf3k4OhlyaUj7IREzA97JVBJl8oW7QV+j5u
+	l5HgVpb4kD3YST/m4M7pmZ0CiVrKuAVvsDMfY82VT53kdTbJ+J8fThWKkHG9Ke1R7OqQa/R7dwK
+	IbFdPiArOR5CRmQvwDhOC8u6w29mXGfI4dvBxPnKXL8Usj8FUoIEvnWo4CUvnjgu3AqeZ2UWLGK
+	AwNjReCIg2CXac879o7Oe8OFcrwmgb8BUE6FRgvK4ticyNdDcFfZ9BR17E15CpXZd2IrsVLlaL+
+	F+ZH31vvyLw83e9IIQnVJ+5oYlWnZHDyUzq/AhDi3FtlZE7ihNrzmpShjoQzKB/LYAK+upaYU4p
+	0BtdhIWgQnPoQQTwQWU15GgivvLohXgWpTxX1pALsChtduO1Z9XsH4Yd0mr+mSrAer36N7QjQGY
+	8nLkHfPXZ4IHRNLCtk42zG1eo80BwU/d7Ovb53p9v9m+PFzvTpbWmp5Bj+xILepfq/02AqTpV7o
+	8dvUVEChxNLuy7qGC9/UxYShWwJ92CMZvg49vNKuEMKaq8yjkkcW8xoCIPP78ofmslN0gDuKTbU
+	DikpI9G5MHdwOt1K9vmQ9Z9wZ
+X-Received: by 2002:a17:906:a3c6:b0:c48:9228:bdcb with SMTP id a640c23a62f3a-c55960f179emr331077966b.3.1796918890545;
+        Thu, 10 Dec 2026 08:08:10 -0800 (PST)
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com. [209.85.208.44])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c4ebd7sm208034566b.63.2026.12.10.08.08.10
+        for <linux-fsdevel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 08:08:10 -0800 (PST)
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6ba380cd8dbso3266029a12.3
+        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 08:08:10 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGXEFJ5WDtyutKZITKzY+ENvpCA72P1DrqMgN11SywXQnDF7+6FAAMKJez+99MeN/KWWQTQznHdWHy2XBRL@vger.kernel.org
+X-Received: by 2002:a05:6402:1589:b0:6ba:3738:aa76 with SMTP id
+ 4fb4d7f45d1cf-6be65f80feamr4451849a12.28.1796918889517; Thu, 10 Dec 2026
+ 08:08:09 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -99,169 +94,29 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
+In-Reply-To: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Thu, 10 Dec 2026 08:07:52 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wg=snO3LG+f_9gum-maPGJ8SMXugjoN37Z5-epzGwOyTw@mail.gmail.com>
+X-Gm-Features: Aa3M54oDufQxFbE5E6Fyftu1VzYjYjCc1nivhsqjLFKtT_xeKi_lleUZUqrRWNY
+Message-ID: <CAHk-=wg=snO3LG+f_9gum-maPGJ8SMXugjoN37Z5-epzGwOyTw@mail.gmail.com>
+Subject: Re: [PATCH 00/32] readdir: copy directory entries from a kernel buffer
+To: Christian Brauner <brauner@kernel.org>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
+	Shakeel Butt <shakeel.butt@linux.dev>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-commit 4aca914ac152f5d055ddcb36704d1e539ac08977 upstream.
+On Thu, 10 Dec 2026 at 06:02, Christian Brauner <brauner@kernel.org> wrote:
+>
+> - a 32k buffer and a loop
 
-fsnotify_recalc_mask() fails to handle the return value of
-__fsnotify_recalc_mask(), which may return an inode pointer that needs
-to be released via fsnotify_drop_object() when the connector's HAS_IREF
-flag transitions from set to cleared.
+I think a smaller buffer (and the loop) would still be a better option
+- 32kB is PAGE_ALLOC_COSTLY_ORDER, so it still *works* from a MM
+standpoint, but it's basically at the cusp of what the page allocator
+considers to be "I will fail this if I have any problems at all".
 
-This manifests as a hung task with the following call trace:
+But the series looks fine, and I've killed my
+'review/readdir-kernel-buffer' branch since this is all on you now...
 
-  INFO: task umount:1234 blocked for more than 120 seconds.
-  Call Trace:
-   __schedule
-   schedule
-   fsnotify_sb_delete
-   generic_shutdown_super
-   kill_anon_super
-   cleanup_mnt
-   task_work_run
-   do_exit
-   do_group_exit
-
-The race window that triggers the iref leak:
-
-  Thread A (adding mark)              Thread B (removing mark)
-  ──────────────────────              ────────────────────────
-  fsnotify_add_mark_locked():
-    fsnotify_add_mark_list():
-      spin_lock(conn->lock)
-      add mark_B(evictable) to list
-      spin_unlock(conn->lock)
-    return
-
-    /* ---- gap: no lock held ---- */
-
-                                      fsnotify_detach_mark(mark_A):
-                                        spin_lock(mark_A->lock)
-                                        clear ATTACHED flag on mark_A
-                                        spin_unlock(mark_A->lock)
-                                        fsnotify_put_mark(mark_A)
-
-    fsnotify_recalc_mask():
-      spin_lock(conn->lock)
-      __fsnotify_recalc_mask():
-        /* mark_A skipped: ATTACHED cleared */
-        /* only mark_B(evictable) remains */
-        want_iref = false
-        has_iref = true  /* not yet cleared */
-        -> HAS_IREF transitions true -> false
-        -> returns inode pointer
-      spin_unlock(conn->lock)
-      /* BUG: return value discarded!
-       * iput() and fsnotify_put_sb_watched_objects()
-       * are never called */
-
-Fix this by deferring the transition true -> false of HAS_IREF flag from
-fsnotify_recalc_mask() (Thread A) to fsnotify_put_mark() (thread B).
-
-Fixes: c3638b5b1374 ("fsnotify: allow adding an inode mark without pinning inode")
-Signed-off-by: Xin Yin <yinxin.x@bytedance.com>
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
-Link: https://patch.msgid.link/CAOQ4uxiPsbHb0o5voUKyPFMvBsDkG914FYDcs4C5UpBMNm0Vcg@mail.gmail.com
-Signed-off-by: Jan Kara <jack@suse.cz>
-[backport: 5.15 has no fsnotify_update_sb_watchers(), so in
- fsnotify_put_mark() only replace __fsnotify_recalc_mask() with
- fsnotify_recalc_mask_clear_iref()]
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
----
-
-Chuck,
-
-Both 5.10.y and 5.15.y are now EOL.
-Since you backported the fanotify patches, I am letting you know about
-this bug in 5.10 and 5.15, in case you want to apply the fix in-house.
-
-The bug, an umount() hang in unkillable sleep, was observed on 5.15.226.
-Upstream commit 4aca914ac152 was backported to 6.1.y, 6.6.y and 6.12.y,
-but not to 5.10.y and 5.15.y, although both have the evictable marks
-backport and the same bug.
-
-The upstream commit does not apply to 5.15.y because of the
-fsnotify_update_sb_watchers() context in fsnotify_put_mark().
-This backport applies cleanly to both 5.15.y and 5.10.y.
-
-Thanks,
-Amir.
-
- fs/notify/mark.c | 39 ++++++++++++++++++++++++++++++++++++---
- 1 file changed, 36 insertions(+), 3 deletions(-)
-
-diff --git a/fs/notify/mark.c b/fs/notify/mark.c
-index 136230a0b0176..465724aafd49b 100644
---- a/fs/notify/mark.c
-+++ b/fs/notify/mark.c
-@@ -153,7 +153,12 @@ static struct inode *fsnotify_update_iref(struct fsnotify_mark_connector *conn,
- 	return inode;
- }
- 
--static void *__fsnotify_recalc_mask(struct fsnotify_mark_connector *conn)
-+/*
-+ * Calculate mask of events for a list of marks.
-+ *
-+ * Return true if any of the attached marks want to hold an inode reference.
-+ */
-+static bool __fsnotify_recalc_mask(struct fsnotify_mark_connector *conn)
- {
- 	u32 new_mask = 0;
- 	bool want_iref = false;
-@@ -173,6 +178,34 @@ static void *__fsnotify_recalc_mask(struct fsnotify_mark_connector *conn)
- 	}
- 	*fsnotify_conn_mask_p(conn) = new_mask;
- 
-+	return want_iref;
-+}
-+
-+/*
-+ * Calculate mask of events for a list of marks after attach/modify mark
-+ * and get an inode reference for the connector if needed.
-+ *
-+ * A concurrent add of evictable mark and detach of non-evictable mark can
-+ * lead to __fsnotify_recalc_mask() returning false want_iref, but in this
-+ * case we defer clearing iref to fsnotify_recalc_mask_clear_iref() called
-+ * from fsnotify_put_mark().
-+ */
-+static void fsnotify_recalc_mask_set_iref(struct fsnotify_mark_connector *conn)
-+{
-+	bool has_iref = conn->flags & FSNOTIFY_CONN_FLAG_HAS_IREF;
-+	bool want_iref = __fsnotify_recalc_mask(conn) || has_iref;
-+
-+	(void) fsnotify_update_iref(conn, want_iref);
-+}
-+
-+/*
-+ * Calculate mask of events for a list of marks after detach mark
-+ * and return the inode object if its reference is no longer needed.
-+ */
-+static void *fsnotify_recalc_mask_clear_iref(struct fsnotify_mark_connector *conn)
-+{
-+	bool want_iref = __fsnotify_recalc_mask(conn);
-+
- 	return fsnotify_update_iref(conn, want_iref);
- }
- 
-@@ -209,7 +242,7 @@ void fsnotify_recalc_mask(struct fsnotify_mark_connector *conn)
- 
- 	spin_lock(&conn->lock);
- 	update_children = !fsnotify_conn_watches_children(conn);
--	__fsnotify_recalc_mask(conn);
-+	fsnotify_recalc_mask_set_iref(conn);
- 	update_children &= fsnotify_conn_watches_children(conn);
- 	spin_unlock(&conn->lock);
- 	/*
-@@ -342,7 +375,7 @@ void fsnotify_put_mark(struct fsnotify_mark *mark)
- 		objp = fsnotify_detach_connector_from_object(conn, &type);
- 		free_conn = true;
- 	} else {
--		objp = __fsnotify_recalc_mask(conn);
-+		objp = fsnotify_recalc_mask_clear_iref(conn);
- 		type = conn->type;
- 	}
- 	WRITE_ONCE(mark->connector, NULL);
--- 
-2.52.0
-
+            Linus
