@@ -1,111 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913167;
-	b=kZ+EBWDNjLTvW78TweCrsgzxM3nQ+EnrTn8iJjLs+ZdyWDiKJvxEKUEIf+8V5gd82axC
-	 deRvOiGMOyKK7Cfr3JvDMCFfRgS9/lsYk5BNA2Q8628zmBjNW9B6gRqojf058iWU6XCiR
-	 9T5mizsZ7as0KiRgwMB9PobdURpXvwW12+5ZVuVwwdrrc4pv+eBJp5S6fb3bAEHy/wmOP
-	 g5YkxVuLYg84eUqFiaZJOt0pm35JgnldtaecSvUITnksiv7NuPMInYRBhvF94YNUJTTYQ
-	 iRxw6sZaTtXWJYsD4Ovftg+D39CUaoXTRiYfUW17vDsjC7rRT9SfJitmeoksI9iZoKQ==
+	t=1796913504;
+	b=Pz9Ws5B5rDxnWovabYZERORqvWB8TkBrT7vHCkJMGR/pA/Jypm/V/UE2qbTVgkYgXJ+M
+	 nPtC00W9GyHpIOt/i7L3ZChB7Wd5HvXBUEcsrUjsRdFuAJ10q5lUUjXN3JmSeTf/+gV0V
+	 kA+qrjvltfDdCwD516urZV9GuwcD3Z7ls79zZMG8S8SV2+5Jk+b9oE7WNO88/NDMVDIMu
+	 tP7PTOh9yAskywp6m2uME0rRuqZXgIVSxUjSu0GvXnCKJaKMFnChvtCVucvv5uOwXJewr
+	 Af5W94EmUbVgo0QqDMrbOVTUqYU5BaYrxQiAlBfesYE2fRjdxsmlERhBrGzjxVMitXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913167;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913504;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=47l3sW+lqqDVAosvB+gkcXa5UMlUnMmHAwEGXerMC4g=;
-	b=2RTXo3T/5sPFRiE7jYgDduu8t4GoeeqUvf9akJR8uSLcYjwQd5BGpAvlJL+jakeJPtww
-	 NeImkQ5YLYqXVv5MsbNzsfAPdTY7fI+LESzcCpILzj/5eHI7h3pu5w9iBFzw9YQaLHL4o
-	 4X7Y83IQvxbOm98mSuHLqgQg0b3b6IKQaOmNYt6l0wufIEvWj+5q0pQnXshpNXY7LLxK5
-	 5Hf14+UyxL/fBsWlIJsZ8m2mUUYz0X5374dkkBp2ArGmG8nuaDED1JwMuORaLnE0TFZRD
-	 68tkazTK5YjjQKOJnZP3QJ1EPOCdWBoeQsIR/kbX+mp1xeZOAt2scg840MXXWHsBZ0g==
+	 In-Reply-To;
+	bh=uZFUsa1N1Se48pOh4QtCY7T0NR7VahQaZdk1T+4Rlo4=;
+	b=NVdlBZQ/eqJQ/Eqb2visU1BOtqaGBkw7AGBUZXkqojTDyVyuJT9fTgPQ0fZd61b0w/GS
+	 2PZGL4Rgd2TWddNrsQZLIEvXr12/5Nom1OKtyq4uN+XSReFHPqtBCRZXuaVZOL8VQ23QD
+	 sK8O0Z5iGGWHVWCEH/sppam+eZzTcL7aRhaRrhbVXqAcsPmfdiLkReGMYtdDO8+eGqZFa
+	 T9nJBv2EX3plTRHWgdhirQcgGYnx90sVCtITMKUdwIehUj0TazsR0BohcLezU+DgW5U+L
+	 4VvXrsjRJYdRjaYBn2XjUD4ye+VIspXRGbUvjbTFyAmoqXySfluQm/k73mXWd8yasGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=wxS32Cfx;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=zcp1ofH6;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="aylX/QbZ";
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Ogzs4ZSk;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="z12B/pnh";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95751606A31A;
-	Thu, 10 Dec 2026 14:32:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95751606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32419606A31A;
+	Thu, 10 Dec 2026 14:38:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32419606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=wxS32Cfx;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=zcp1ofH6;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=aylX/QbZ;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Ogzs4ZSk
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id F2A251FAC0;
-	Thu, 10 Dec 2026 14:32:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796913164; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=47l3sW+lqqDVAosvB+gkcXa5UMlUnMmHAwEGXerMC4g=;
-	b=wxS32Cfxb++i5B5wKwyvNcmmy2lukPGmWs1HOww2Qh66MiqwqYHItGcaT71NAfX26hfi69
-	Nd7ZUL5PV5fPk+ixNVX8U0LlSWOBiTcLKefGdR3OLKUVYq0291DHJsOce/3QQEJKjogG4D
-	gOFcAlVG2x1uVGi5iOTL6XNAxwTo32Y=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796913164;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=47l3sW+lqqDVAosvB+gkcXa5UMlUnMmHAwEGXerMC4g=;
-	b=zcp1ofH6HhMxy9VSiW+h1JUK+1HZeNXtfXAiAe0GCpEIv6ah5qG8bYxrQuMJXFj1stl85F
-	JOH+kB8u4oMLtXCQ==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b="aylX/QbZ";
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=Ogzs4ZSk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796913163; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=47l3sW+lqqDVAosvB+gkcXa5UMlUnMmHAwEGXerMC4g=;
-	b=aylX/QbZceRTGm6Md8RP586Y0tuNi2GlBjoPvfaNqTUZO919fVn1gzbS5hyrBXe8fGNO3c
-	SC9CAIbrxcBGXI4cW0jZQpCuZpYOHEtbNMSgDpFc0H8knZOWTiUN7f+uXUbzD1iCOYol8e
-	kDSB2zuvt64y0t0YDuXshmBRrPoNDTo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796913163;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=47l3sW+lqqDVAosvB+gkcXa5UMlUnMmHAwEGXerMC4g=;
-	b=Ogzs4ZSk2KCzzsaLbllrC68nf6ZcJ3IU97wlYdBPgEH1qrwZdb1OPZQUUeLsj6TE19ZjgR
-	A3z1O7xXZvLsVfAQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A8DB613682;
-	Thu, 10 Dec 2026 14:32:42 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id xepAHwq4GmshdgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Thu, 10 Dec 2026 14:32:42 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 316B2CA0D8; Thu, 10 Dec 2026 15:32:42 +0100 (CET)
-Date: Thu, 10 Dec 2026 15:32:42 +0100
-From: Jan Kara <jack@suse.cz>
-To: Mike Snitzer <snitzer@kernel.org>
-Cc: Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
-	linux-mm@kvack.org, Christian Brauner <brauner@kernel.org>, 
-	linux-fsdevel@vger.kernel.org, Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
-	Christoph Hellwig <hch@lst.de>, linux-nfs@vger.kernel.org
-Subject: Re: [PATCH 4/5] fs: let a DONTCACHE writer that syncs the range
- itself skip the kick
-Message-ID: <tu32a3dokqru22jiktqtpofmntb7btzq46p6pphtqgsozcmfyn@fayqaujkwuvi>
-References: <20261208040551.94273-1-snitzer@kernel.org>
- <20261208040551.94273-5-snitzer@kernel.org>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z12B/pnh
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=uZFUsa1N1Se48pOh4QtCY7T0NR7VahQaZdk1T+4Rlo4=; b=z12B/pnhuQ1w8KjE56psJyma32
+	TeTU4lsMCWoqRWkYJyEpOxWIGS8fXhcOvEADp5GtLJ2zn5fI8qsfkcIzJ+DNbBPzhgbLg9ldDAs60
+	mODC+SSZqO9vFC6ECsEh4r74JFyC+GYdMkzA5yKLyj08VeurrwyXg6XuzyOZHaDn6rON14iaRzjm3
+	H23KRm9XJ/CLM+udS+USI515hb8wCo3tm0t0C/bT0wcZ5gdmtD7gt6pbqv/h/c2Dw9WY4bPAeZBMq
+	tRv4p7jNs10DYDFbjIsP0T3z4qitocLATheWZEFo9kMj4f+YB1nVRHLhZ8esMQQxBC0hYaL7YnbrX
+	4HBHhdUg==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbfHk-0000000FYEk-2f9I;
+	Thu, 10 Dec 2026 14:38:16 +0000
+Date: Thu, 10 Dec 2026 09:38:10 -0500
+From: "Liam R. Howlett (Google)" <liam@infradead.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org, 
+	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, kasong@tencent.com, 
+	rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, 
+	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, cgroups@vger.kernel.org, 
+	jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+Message-ID: <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+ <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -117,104 +75,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208040551.94273-5-snitzer@kernel.org>
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,suse.cz:email,suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
-	MISSING_XM_UA(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_COUNT_THREE(0.00)[3];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[10];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_TLS_LAST(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.cz:+]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -13.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: F2A251FAC0
-X-Spam-Flag: NO
+In-Reply-To: <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
 
-On Mon 07-12-26 23:05:45, Mike Snitzer wrote:
-> generic_write_sync() kicks DONTCACHE writeback after every
-> IOCB_DONTCACHE write that is not IOCB_DSYNC.  Some callers sync once,
-> after writing several segments.  NFSD does this for a WRITE that the
-> client sends as FILE_SYNC or DATA_SYNC.  NFSD splits such a WRITE into a
-> direct middle and buffered DONTCACHE start and end segments.  It takes
-> IOCB_DSYNC off each segment and runs one vfs_fsync_range() over the
-> whole WRITE.  Each buffered segment then kicks writeback for folios that
-> the caller's own sync is about to write.
+On 26/12/10 01:02PM, David Hildenbrand (Arm) wrote:
+> > index 66600e82605c2..35f2c7f2693c6 100644> --- a/mm/madvise.c
+> > +++ b/mm/madvise.c
+> > @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
+> >  		return -EINVAL;
+> >  }
+> >  
+> > +/*
+> > + * madvise_unfree_folio() - Mark an anonymous folio dirty so reclaim keeps it.
+> > + * @folio: The folio
+> > + *
+> > + * Note: MADV_FREE may still have the folio in a per-CPU batch, so it is
+> > + * marked even if it is not lazyfree yet.
+> > + */
+> > +static void madvise_unfree_folio(struct folio *folio)
+> > +{
+> > +	if (!folio_test_anon(folio))
+> > +		return;
+> > +
+> > +	if (!folio_test_dirty(folio))
+> > +		folio_mark_dirty(folio);
 > 
-> Add IOCB_DONTCACHE_NOKICK.  The caller sets it with IOCB_DONTCACHE when
-> it writes the range back itself.  generic_write_sync() then does not
-> kick DONTCACHE writeback for that write.  Nothing else changes: the
-> folios are marked as before, and the caller's sync drops them.  NFSD
-> sets it in a later commit.
+> Marking the PTE dirty might be cheaper. Any reason we go straight to the folio?
 > 
-> Signed-off-by: Mike Snitzer <snitzer@kernel.org>
 
-Looks simple enough. Feel free to add:
+It is, sometimes, but not with threads.  As ASCII tables are awesome, I
+will now use one.
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+                               pte dirty   folio dirty   folio dirty
+                                                          + patch 5
+    64K                              922           683           490
+    1M                              2902          6493          4089
+    16M                            38996        102127         62346
+    64K, 3 other threads           10303          1377          1003
+    1M,  3 other threads           12191         11341          7440
+    16M, 3 other threads           65322        139170         87777
 
-								Honza
 
-> ---
->  include/linux/fs.h | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
-> 
-> diff --git a/include/linux/fs.h b/include/linux/fs.h
-> index 016eeea5da5bf..62a1a9859c2a1 100644
-> --- a/include/linux/fs.h
-> +++ b/include/linux/fs.h
-> @@ -358,6 +358,8 @@ struct readahead_control;
->  /* kiocb is a read or write operation submitted by fs/aio.c. */
->  #define IOCB_AIO_RW		(1 << 22)
->  #define IOCB_HAS_METADATA	(1 << 23)
-> +/* With IOCB_DONTCACHE: the caller writes the range back itself, no kick */
-> +#define IOCB_DONTCACHE_NOKICK	(1 << 24)
->  
->  /* for use in trace events */
->  #define TRACE_IOCB_STRINGS \
-> @@ -375,7 +377,8 @@ struct readahead_control;
->  	{ IOCB_NOIO,		"NOIO" }, \
->  	{ IOCB_ALLOC_CACHE,	"ALLOC_CACHE" }, \
->  	{ IOCB_AIO_RW,		"AIO_RW" }, \
-> -	{ IOCB_HAS_METADATA,	"AIO_HAS_METADATA" }
-> +	{ IOCB_HAS_METADATA,	"AIO_HAS_METADATA" }, \
-> +	{ IOCB_DONTCACHE_NOKICK, "DONTCACHE_NOKICK" }
->  
->  struct kiocb {
->  	struct file		*ki_filp;
-> @@ -2702,7 +2705,8 @@ static inline ssize_t generic_write_sync(struct kiocb *iocb, ssize_t count)
->  				(iocb->ki_flags & IOCB_SYNC) ? 0 : 1);
->  		if (ret)
->  			return ret;
-> -	} else if (iocb->ki_flags & IOCB_DONTCACHE) {
-> +	} else if ((iocb->ki_flags & (IOCB_DONTCACHE | IOCB_DONTCACHE_NOKICK)) ==
-> +		   IOCB_DONTCACHE) {
->  		filemap_dontcache_kick_writeback(iocb->ki_filp->f_mapping);
->  	}
->  
-> -- 
-> 2.52.0
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+
+The pte is cheaper for a large buffer in a single threaded task, but it
+costs a TLB flush on the next MADV_FREE.  With other threads running
+that is ~9us per call regardless of size, so 64K goes from 1.0us to
+10.3us.  The use case in the volatile ranges cover letter is many small
+buffers in a threaded process, so folios seemed to fit better.
+
+I don't have a user for this myself.  Hirotaka, John, does this work for
+what you need?
+
+Faster chromium wbn.. less vma code to do it would also be nice.
+
+Thanks,
+Liam
