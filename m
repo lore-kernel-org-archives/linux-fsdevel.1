@@ -1,72 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919235;
-	b=zRlL2AB0FmVWWjQD2GyznRwnfd8LjvojHyrcIzVQnIu/GBj5qRLotq3qPhyISLZkLntU
-	 jM09VjcaJN3w/bGUZkafDpblAbd1L0UFr14dH/Qq8PAtq+WkCarQu08+AnNEH/3BK1VQ8
-	 37wJJNseowIF+OIN5PkkwRGullFE5YBBS8PZcPcg4cmi0nQ/FTU2+C2MGU1QcsCAezxNW
-	 BpM5if+9oL8pTUdj+94yYHsCMzMf05n22/LiirgmRWPRfgosFaMerN+00b1JtZRw7oJjb
-	 s+Zeqs5HYoFazt8sO2Yf4BPnBZerRR8DgIOJ5N1QIjy357RDK1xbRuRoP8Mvo1JEnew==
+	t=1796919707;
+	b=lst7qpsR24NYzGAQTTCZsCDP48WWuRr+igIoQV0QkWZQFSqyMv6fWqGmv9MKm6ItUaSJ
+	 EzKMd1hFvSy9L+baC2Q5GzJvCNLfjnEfNC3MWSu+QUrI6CGWb1u00A1HESJczeLSzCdg+
+	 2Tw6AVg+J37+Rt9SPyI+QOY+CM8qbfv+5g3/ZuzYp6iD0rJT5XsK5Xx9xowAy/610vRAN
+	 oFPvLmb4VHQFnThkSfj0nuiqh2XUaHzPZ5JCeKVgOtvMyA6ZCX5guHCg8bgZEpj6vYNfO
+	 /QgJhGHK70NCkQnm4K9+ITuG6XnA6izZF6qU3mnt6zdbG6INavIokrr8vlvsQ4AKkTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919235;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=zcdfgH4mVjAGJ93vseOnYdy29kjFeO0oosyX+ax39Go=;
-	b=I//Wc5f83qxwCmmR465b/kcFfVT40ky3f5ZO869mQ8t6741oB2dnwq0rNQPU4lPaNEzH
-	 2Hvy+um8+4AbRFEh10kXsg+mrN0NQaz2seQjovFzhZeSUE6LdyPJt5hk3zX1MIRIkvn6V
-	 wblgigTyH4Xij1JhyIZlEJx8raTcfeycRpPtxTIqDWnlduQZEeXjag6njT91ZWr7afcBh
-	 KGwfbKZ/XZ/Izv0doV6hj40+dhLcejvcnFh6zkWVeeoTEUDrv6fRk2mQWkRfad5qBL4gW
-	 4JlNR4sWRkNTzk6A9BudT5mIxJeEGT6Qb/OE5VQdxOKEoyT7ItMRUrxDXc4PPFodeng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919707;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=AepZ61Xv4lN3KOB+th7j2A8777E0KTrer5XlcOK9ROs=;
+	b=NVlIYnW96Sh1NauZeZn6XC0NPkUrL9kKieJes1b6YHkuvmZCUFUhQIkr7P/vo2lG92y3
+	 2INVCZvNSWemq6MzzACvCSvKdBtRzCg8+5p2JW6qsVhkHM4FZ2MTuZeDRDKwFgvJt7zq2
+	 2N01SA9NVNWBe9UDv68s4f0q2+RyG4ZKO1sJ7CCKCxmEMmi53feDR/+g6vtf4aEV4XqRU
+	 ix3bR2bXZd3nhnjhgqnfA+2eBG7QfAcWlsI8Zw+iUUtTDp2S2Nqj0L1n3G8LKdJJ53DUc
+	 PcYoxr7Guf4x9P2zTUVPfxu5b1PQgwBefAEv+VY8AAaSu1Ee7UVtD7CKBFvLKOOa7Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=o2Y6byIx;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ODaU7UBZ;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2PsjYLW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D8C8606A329;
-	Thu, 10 Dec 2026 16:13:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D8C8606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB48606A31A;
+	Thu, 10 Dec 2026 16:21:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=o2Y6byIx;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ODaU7UBZ
-From: John Ogness <john.ogness@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796919232;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zcdfgH4mVjAGJ93vseOnYdy29kjFeO0oosyX+ax39Go=;
-	b=o2Y6byIx2PLL7YBdUbIHEEsh7jUV43qnMieVuJx1i8o7FtJ4lQ6vAzkHCLo/JVmH83oN+D
-	eIPUdLNb6ZVJUkLp+In0hNaZc7UpHEMuyd4S8BcjP/1c7U6inNM8ZdTBoIt5BW667rqdTb
-	FnMKMfwoV5mnzYgWYwGnkEjnvVflm60G/9Rk4m34nc7SlonMXK7GaSss17zdR9Fa/mZ8ax
-	PdVvIwLGWAx8CW0hvxd522d8fH3ApDSKi8yGbb324F/HXdgY9Xg0gUE78lNbf45Bl3DtBX
-	kJ8WkWHKZNP/Tx2QyPSg+caoGXN+LdJux/HjLUwC0qhFpUU/ghu+p6qHKqNTzw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796919232;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zcdfgH4mVjAGJ93vseOnYdy29kjFeO0oosyX+ax39Go=;
-	b=ODaU7UBZxxNwwCXe3FZ6UrnJ3E8vFxsOFrhn3EezOHumYSij2sO/DQfCJeqhzb4SaiqsfO
-	fl3kpPmAzYCPIRAA==
-To: Petr Mladek <pmladek@suse.com>
-Cc: Chris Down <chris@chrisdown.name>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- printk@lists.linux.dev, kernel-team@meta.com
-Subject: Re: [PATCH] docs: filesystems: proc: Document the nbcon flag in
- /proc/consoles
-In-Reply-To: <axrM6F6kueIpBHzl@pathway>
-References: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
- <871p7pzbn8.fsf@jogness.linutronix.de> <axrM6F6kueIpBHzl@pathway>
-Date: Thu, 10 Dec 2026 17:19:52 +0106
-Message-ID: <87pkv9xge7.fsf@jogness.linutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2PsjYLW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EAE81F0092B;
+	Thu, 10 Dec 2026 16:21:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796919707;
+	bh=AepZ61Xv4lN3KOB+th7j2A8777E0KTrer5XlcOK9ROs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Y2PsjYLWDkH2fERLcjIrUSPWkL0iFg4ugR1GaBNoeFgiXlL8Vor67HLprEEdh6B0D
+	 KseI8lXZzYxQQZy14+JN/k0DEC4kTl08i+3r5LNRHJzcrweCR6rrL8jfnUVl+xQCN6
+	 oz156OrwGr1x8lLK8O3xOfh6+2PE4Nr91TuSsDiN9yg36qVwxl36XTskckQK6u+hqy
+	 //qmd9FE2JusX/q3s3QPaAR+aXxdrGkHGNRJ1S+M9lzP61txLPBSH/dYSC8riEEPZf
+	 L/9xnj3b50eMXvIBh/7hNWxPyr7yCCdUJG5EXAvBuyNU3ZJPBmo1Q3+rMLY7671Jdr
+	 hDyw2k9UC4eNg==
+Date: Thu, 10 Dec 2026 17:21:43 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	linux-fsdevel@vger.kernel.org, Shakeel Butt <shakeel.butt@linux.dev>, stable@vger.kernel.org
+Subject: Re: [PATCH 00/32] readdir: copy directory entries from a kernel
+ buffer
+Message-ID: <20261210-super-platzen-parabel-12ac5c1962f2@brauner>
+References: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
+ <CAHk-=wg=snO3LG+f_9gum-maPGJ8SMXugjoN37Z5-epzGwOyTw@mail.gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -76,14 +58,10 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAHk-=wg=snO3LG+f_9gum-maPGJ8SMXugjoN37Z5-epzGwOyTw@mail.gmail.com>
 
-On 2026-12-10, Petr Mladek <pmladek@suse.com> wrote:
-> Would you prefer to add the 'p' into the example, please?
-> Or is the patch OK after all?
+> since this is all on you now...
 
-Honestly, I do not care. I was just pointing out that the patch makes
-more changes than just adding the nbcon flag. In this case it is
-probably showing results from booting with an early console as well.
-
-John
+I feel threatened...
