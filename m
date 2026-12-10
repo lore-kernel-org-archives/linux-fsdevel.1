@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894323;
-	b=hkxHL4poEzaTdG6MB/EZFWysjkXq/Moz2KH9ZgrNcnXUkDbb6tkebkUEiwky9Qjdi7/B
-	 QECW6eqGzx2oN0NuxU7sbeh8zjZqDSXNBc2VEloBbnmcd7rzhumFOB4plljUkI52Sg00N
-	 T2mgMOrM9CQdvo7HC+ppupju4Mj3GAO73j5mTh+UH51HJ2gcEZOeSHYhW4/P8ZirsHCSl
-	 4HhnRst3bKq8xjbWv1X3d/tPD1DoB8eCUfxH+KO6jTOFRjYdkYloi68UlzbxPnXap5rZG
-	 iCGTIB3pU7r0d4XD+fIG+PBJ0VH42tleY4U4AKOD9bwkkixqROy+JwXmp1BPSFjddbw==
+	t=1796894687;
+	b=R2QkiFTB9KLRg/78cschRa9MTSVA8FqeZPgCQM8ELlbTWCAb9r7BbdVE14m/YtnEwuFZ
+	 hwnh5vWryf9ieR+LvOY6ZsxXyqkm7fx6kfELiTu30eb3vkPZy+mZetuqbEejRnPC/Tno+
+	 NoN/MWSVyQc0nqx8ZoGvErBmqO+PTF3FwS/g2ltkswY0eviYFd1EspWddss1S3BPr8QLI
+	 thTorttpsN2pMZiWw2+ooqYfnAT6swd81AZA6ztAPJ3FvdMvzu0mTnGuc4xLDPj0VzjrG
+	 JO0tBva0VG8LJuEJULdsGylcKIfCAs/sU1gGmcPEFQQwWylp5Quu5ASDOddwSRdCYZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894323;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=JtWTi4tDvunwHy4SrzJEq4vIGtevxf9UPwV+MNP8P/U=;
-	b=QpXTOqNbzOex9M/7XZ1QsJp64z9zgyMf6xZGkw9KagJW+gq40AuGlGRVNcgrJR5SXFFy
-	 UPNpLuwekMPjLfnuIK/Thk6VR1yDpGAnkoRiNJ1ijQDTkDDU0bjOS4LcETb2vMCEYpqvp
-	 FhjQNbNcOY8jec8Blwkln/l6dhixnhz+FO+ak6e1EUgr8JG49CugMV3Pl07IZpf+P99U2
-	 VMM/pGuf5WhpbgKqxY7+n/ZCFzrLsmjWeRjvQgMBtvOP2B3GMfmAhcAyYpcVXsUV/5m3F
-	 bkanMGHTtuGbGPd28WkDgajLjiumLQxcwJfm2lGrJY0gt/hC7PD+tKC3+7K2f6n4dkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894687;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=EDTdTjEURx1g5UPGN85pRTqhs8afC4/YXIVkWncFJOQ=;
+	b=ldtt7Eufp6ALOoehMgv7Nkwuq3ih9248R6TCHHIfwvNnVqvhe3EFGS8GHFH9pchWyh2X
+	 ZSh1zWDsgYOd+whXPL3zSbQzwmvcli6ry0kP35tqHTEEmhumpuVL4+TGgypBvNdBl3618
+	 xj21EvAb0aRYjV6nvQlFssTkTIMRujgsgmfV2w0dnNLMym1hx2xY9MYWjl8PvaQiKqhz9
+	 cA2nlsaN++z9rkMy6wJ0aMrAw+xGRZNEaivQPP6jkXEA8DqC2Uo1W1Bw3FL7nXVuMeDWO
+	 Y8Dgt8nuznC/m9wWIBV6oi7ZUMz7TqbW5yEt01rwhzBw7DhYSoZMw1cgi2+0MpOpYsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k17qC2QV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.94.104
+Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 670C6606A31D;
-	Thu, 10 Dec 2026 09:18:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k17qC2QV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2181B1F00A10;
-	Thu, 10 Dec 2026 09:18:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796894323;
-	bh=JtWTi4tDvunwHy4SrzJEq4vIGtevxf9UPwV+MNP8P/U=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=k17qC2QVtZ0jpAR9EXqgXAc5bFhJ/KcWWOmM8OGEnRXa1a8FxURO19XswGtei98HR
-	 oOffw1vfxAOeC4I7atpCceK9bLI5pFxGwJWl3Dvvy07h1j/cCPZgIt1pfbn4u3bkF9
-	 ZUVe7mMfm6Y8+bhLvFIA63si7+4dNwc/zkXw8mlL0Wu4WEl+1yr6FJO5tHjlIMObZg
-	 nEvke1CmMF4Wz7VfEpuKV8iJk0b/pewPE2kJo6Sm1a+2ccQdBG282dWMGBKFfAOfll
-	 Fya1RyuYavKS/7Do1DbakWaSpg/4oDILZETO7ZjbYxd+6sgmQrkccqP6T/qvqwov6U
-	 +mXe/1weECVMQ==
-Message-ID: <3d18b632-d634-4923-8831-63c062e5c11b@kernel.org>
-Date: Thu, 10 Dec 2026 10:18:35 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB868606A31D;
+	Thu, 10 Dec 2026 09:24:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB868606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jlS2H4YqYz1rqYp;
+	Thu, 10 Dec 2026 17:24:07 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id BE1044056F;
+	Thu, 10 Dec 2026 17:24:37 +0800 (CST)
+Received: from [10.174.178.164] (unknown [10.174.178.164])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpXTbxproJITAg--.22339S3;
+	Thu, 10 Dec 2026 17:24:37 +0800 (CST)
+Message-ID: <cda28297-1e40-4c25-b41b-acbda5562058@huaweicloud.com>
+Date: Thu, 10 Dec 2026 17:24:34 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -51,136 +51,173 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH 6/6] selftests: net: test who waits for a close with
- SO_LINGER
-Content-Language: fr
-To: Christian Brauner <brauner@kernel.org>
-Cc: Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
- linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>,
- Kuniyuki Iwashima <kuniyu@google.com>, "David S. Miller"
- <davem@davemloft.net>, Al Viro <viro@zeniv.linux.org.uk>,
- netdev@vger.kernel.org, linux-bluetooth@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
- virtualization@lists.linux.dev, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261209-work-net-linger-v1-0-d45eef1440b2@kernel.org>
- <20261209-work-net-linger-v1-6-d45eef1440b2@kernel.org>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261209-work-net-linger-v1-6-d45eef1440b2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iomap: cap DIO reads at the last block of the file
+To: Carlos Maiolino <cem@kernel.org>, Zizhi Wo <wozizhi@huaweicloud.com>
+Cc: brauner@kernel.org, dgc@kernel.org, jack@suse.com, djwong@kernel.org,
+ hch@lst.de, linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, yangerkun@huawei.com, chengzhihao1@huawei.com,
+ houtao1@huawei.com, yi.zhang@huawei.com, arsenova@a7snv.com
+References: <20261205011151.3117141-1-wozizhi@huaweicloud.com>
+ <axpeL7ftRbqG0GzY@cronus.toxiclabs.cc>
+From: Zizhi Wo <wozizhi@huaweicloud.com>
+In-Reply-To: <axpeL7ftRbqG0GzY@cronus.toxiclabs.cc>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:cCh0CgDnzpXTbxproJITAg--.22339S3
+X-Coremail-Antispam: 1UD129KBjvJXoW3XrWxXw4kCFykWr4UCr4fuFg_yoW7Cw43pF
+	Z8Ka4SkrnYgry7Gr1xZF48Aa4S9w4rJF1UXryrWry5uws8JF1SgFy8KF90vay8Gr1kCa1Y
+	qFsYga4xGr1UA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvC14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s
+	0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xII
+	jxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr
+	1lF7xvr2IY64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY
+	04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
+	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
+	b7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0x
+	vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAI
+	cVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kf
+	nxnUUI43ZEXa7VUbGQ6JUUUUU==
+X-CM-SenderInfo: pzr2x6tkl6x35dzhxuhorxvhhfrp/
 
-Hi Christian,
 
-On 09/12/2026 23:47, Christian Brauner wrote:
-> Add tests for TCP, MPTCP and SCTP sockets that have queued more data
-> than the peer takes:
+
+在 2026/12/10 16:09, Carlos Maiolino 写道:
+> On Sat, Dec 05, 2026 at 09:11:50AM +0800, Zizhi Wo wrote:
+>> From: Zizhi Wo <wozizhi@huawei.com>
+>>
+>> __iomap_dio_rw() only rejects reads that start at or past EOF. A read
+>> that crosses EOF keeps its full length, so the bytes past i_size are
+>> still processed, and a hole among them is zero-filled into the caller's
+>> buffer with iov_iter_zero(). Those bytes are reverted after the loop and
+>> never returned.
+>>
+>> The extra work also costs performance for every iterator. For a
+>> user-backed iterator it can also fail: if the pages past i_size are not
+>> writable, the read returns -EFAULT instead of the bytes it did read.
+>>
+>> Cap iomi.len at round_up(dio->i_size, i_blocksize(inode)) - iomi.pos.
+>> iomap_length() bounds every extent operation by iomi.len, so nothing
+>> past the last block is read or zero-filled.
+>>
+>> i_size = 8K, block size = 4K, read at offset 4K with length 8K:
+>>
+>>               0           4K           8K          12K
+>>               |            |            |            |
+>>    file:      [============|============]
+>>    request:                [============|============]
+>>    returned:               [============]
+>>    old:                    [= 4K data ==|= 4K zero ==]   <- extra zero-fill
+>>    new:                    [= 4K data ==]
+>>
+>> Use i_blocksize() and not the device logical block size. With
+>> IOMAP_DIO_FSBLOCK_ALIGNED, i_blocksize() is the unit iomap checks.
+>> Without it the unit is the bdev logical block size, which is only
+>> known inside iomap_begin and can differ between mappings (xfs rtdev,
+>> btrfs multi-device). Rounding up to i_blocksize() is still correct:
+>> those filesystems reject a block size smaller than the device logical
+>> block size, and both are powers of two, so the rounded length is a
+>> multiple of it.
+>>
+>> Truncating the caller's iterator would give the same bound but is not
+>> safe: btrfs and gfs2 reuse it after a partial read and i_size may grow
+>> between attempts, so the part beyond i_size must stay in it. Capping
+>> iomi.len leaves the iterator untouched.
+>>
+>> Signed-off-by: Zizhi Wo <wozizhi@huawei.com>
 > 
-> - a socket that a kernel thread releases doesn't hold up other files
-> - the queued data still arrives then (TCP only)
-> - a linger time of zero aborts the connection, from a kernel thread too
-> - close() waits for the peer (TCP only), the linger time or a signal
-> - an exiting task doesn't wait
+> This looks good, but I'm really interested on how this has been
+> identified?!
 > 
-> A kernel thread gets to release the socket by leaving it in a cycle of
-> SCM_RIGHTS references that the AF_UNIX garbage collector has to purge.
+> For the patch:
+> Reviewed-by: Carlos Maiolino <cmaiolino@redhat.com>
 
-Thank you for working on that!
+Thanks for the review!
 
-(...)
+We found this while working on P2PDMA support for AI workloads on our
+platform — similar in spirit to NVIDIA's GDS: letting NVMe DMA directly
+to/from GPU HBM and bypassing DRAM. HBM pages are exposed as PCI P2PDMA
+memory and plumbed through as bvecs, and nvme_queue_rq() does the bus-
+address translation to issue the peer-to-peer transfer.
 
-> diff --git a/tools/testing/selftests/net/so_linger.c b/tools/testing/selftests/net/so_linger.c
-> new file mode 100644
-> index 000000000000..36f3dc1b3538
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/so_linger.c
-> @@ -0,0 +1,557 @@
+The key constraint is that *P2PDMA pages are device memory and must not
+be touched by the CPU*. So we have a patch that makes the generic
+iterator helpers refuse to copy/zero into such pages: iterate_bvec()
+breaks out and returns a short count the moment it sees a P2PDMA page.
+The check applies to every P2PDMA provider unconditionally.
 
-(...)
+Normal DIO never exercises this, since userspace doesn't hand the kernel
+a P2PDMA-backed iter directly. To cover the in-kernel submission path we
+wrote a small .ko that builds a bio with a P2PDMA bvec and submits it
+through DIO. Most cases worked, but one didn't: a read whose length
+extended past i_size returned -EFAULT instead of a short read of the
+valid bytes. Tracing it, iomap was zero-filling the tail past EOF via
+iov_iter_zero() (bytes it then discards after the loop anyway), our
+P2PDMA break fired on the first byte of that tail, and the whole DIO
+read came back as -EFAULT.
 
-> +/* MPTCP and SCTP need seconds to get the data through the small window. */
+Interestingly, the dma-buf DIO series ran into essentially the same EOF
+edge case and dealt with it in iomap_dio_hole_iter() as well — Yun Wang
+reported that reads straddling EOF into a registered dma-buf failed as a
+whole, and fixed it by detecting iter->pos >= dio->i_size in
+iomap_dio_hole_iter() and stepping over the tail hole instead of calling
+iov_iter_zero():
 
-(For MPTCP, that's strange, I thought I fixed that.)
+https://lore.kernel.org/all/20261125171600.4053585-1-arsenova@a7snv.com/
 
-> +static bool slow_transfer(int protocol)
-> +{
-> +	return protocol != IPPROTO_TCP;
-> +}
+That said, I think the real root cause is that iomap is doing
+unnecessary hole processing past EOF in the first place, which is what
+this patch addresses.
 
-(...)
+For a normal userspace read this never shows up: the buffer is almost
+always a plain writable mapping (malloc'd memory, a regular writable
+mmap, etc.), so the "wasted" zero-fill past EOF just silently succeeds
+and the extra bytes get discarded afterwards. You'd only see it on
+exotic buffers — a read-only mmap, an unmapped tail page, etc. — which
+is why the extra work has gone unnoticed. P2PDMA made it visible because
+for us that step is required to fail.
 
-> +/* The data that was queued still arrives when nobody waits for the close. */
-> +TEST_F(so_linger, kthread_close_data)
-> +{
-> +	if (slow_transfer(variant->protocol))
-> +		SKIP(return, "slow transfer");
+Finding it was honestly accidental, but the fix is correct independent
+of P2PDMA :)
 
-(...)
+Thanks,
+Zizhi Wo
 
-> +/* close() waits until the peer has taken the data. */
-> +TEST_F(so_linger, close_waits_for_peer)
-> +{
-> +	pid_t pid;
-> +	int done;
-> +
-> +	if (slow_transfer(variant->protocol))
-> +		SKIP(return, "slow transfer");
+> 
+>> ---
+>>   fs/iomap/direct-io.c | 10 ++++++++++
+>>   1 file changed, 10 insertions(+)
+>>
+>> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+>> index f00b0841fdd0..b1a6583b57fb 100644
+>> --- a/fs/iomap/direct-io.c
+>> +++ b/fs/iomap/direct-io.c
+>> @@ -738,10 +738,20 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+>>   
+>>   	if (iov_iter_rw(iter) == READ) {
+>>   		if (iomi.pos >= dio->i_size)
+>>   			goto out_free_dio;
+>>   
+>> +		/*
+>> +		 * Reading or zero-filling past the last block of the file is
+>> +		 * pointless, and the zero-fill can fail with -EFAULT on an
+>> +		 * otherwise valid short read. Cap this call at the end of
+>> +		 * that block.
+>> +		 */
+>> +		iomi.len = min_t(u64, iomi.len,
+>> +				 round_up(dio->i_size, i_blocksize(inode)) -
+>> +				 iomi.pos);
+>> +
+>>   		if (user_backed_iter(iter))
+>>   			dio->flags |= IOMAP_DIO_USER_BACKED;
+>>   
+>>   		ret = kiocb_write_and_wait(iocb, iomi.len);
+>>   		if (ret)
+>> -- 
+>> 2.52.0
+>>
+> 
 
-FYI, the Netdev CI rejects new tests introducing new SKIP: this "skip"
-status is usually used when the kernel doesn't support a feature or a
-(new) dependence is missing. When validating net-next, the CIs should
-have all required dependences, and testing a kernel supporting all
-required features.
-
-Is it possible not to use "SKIP" here (nor printing "SKIP"), please?
-
-Maybe printing something like: "Not tested, too slow"
-
-Cheers,
-Matt
