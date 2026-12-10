@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893159;
-	b=bQROZtyizQJKuyRxuLlLjTXyblbiba9NJi6d5DpV3ymToUn4+Hos/9ZdN7XS7ypq+KKK
-	 XNdc8vntcnvcu+h2T0pFVFkFMLonssAuok0smaDH/ELuSZbdi6Xpo6iPH3FlsnM374qB/
-	 s2ItqYQdxotzgB9wjC/VtA5WVrQ9Pyv6UH9v34muatX/3fS16OQMoQLdLca5RtD2gVmhS
-	 7Dro4B97Rih00qenY2kmbY1zIsyq3VCHgfSg1rOpDuzgu7pTjgND0gqqNVUeL3DzvsQzD
-	 SgF81zFoMOoMaipDI3CUp4VHKt8fOBVReJONDR0NoC1IrJfBKdpSMyEzOi2a6TeBHnw==
+	t=1796893538;
+	b=stGkNNHD72D2tE5lm1ED36EqN4/0lw4fjNaU6TGLk6D8LPWKdSwxyZ4UABXUIe2zvC1K
+	 QTQsasNPHNvSsDseEdU7AjFFj7F5aVglulYcLtmKTmbFPoi4QfD4dBM4d6MtPIj7OvPXy
+	 Gg+EUgmKgeyrqVXGawtQ8K+k6omFmNc9aHwEhw/dg/fnN7Vq+clMgmPOWamxouUqwbPKf
+	 8CCcdi+Wprm1G0cIJMo0nrWy1nxNCQSJIix82mh434Wq1bFk+ftiZyJnL6cFD1B2TDqYQ
+	 Yx5osYt75gb0UQUFRtDdjPPkQ8Fhy3ODWjVLBTVc0v17sFul2bqL+S3elHmhC6oeRXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893159;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=ebBcRQ8d3Qo3CgcKZS7JltJbckjYv2JR2aLT7mk9jOI=;
-	b=ATq2m1q7GiX6T3ZzZmgOQwQvbKmUFULY9qnMAouY/Ee8punDxQFXJ0JdAjWKebuEy6D0
-	 +UIbKtcw4VtZYGUtpz+QpUy8wniSYQmkAO6Q+toGJNJI1xH/dS51QobvvcN3n34T7dENq
-	 W6tJ4XNdLK5XY4i1OcHRm7KAaNvL3F395Xh763KI9t821fXhWU+tmBdT+XaEIGrOf4H6+
-	 WbF77F+lWl/CqqerrNmzk7JxqSJCRdSkeckHxZmzKsreJleaoPSMZZeV3URgs3KVjdSkS
-	 QgXYBbC54ljfsGArNFyk/WbteBUTBL5w+hw3WPS4gZ/wDuWEl5D3TEzs8JkV6T5i32g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893538;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=i+mozc+swPeKRb4yvmdfF9rgxeFei+txowHjhjyXfHc=;
+	b=AwYbdS7kkYUeh3y54UeCZ8Vq+I8hiUk5iAg3p9dxsKtLGlXlBX7ECfREtCvtmu4RZHzQ
+	 7wQ3q1mXfwxFIFenjVA/cSIt088EyiJPrhwhWKw47LcKJm6dxD+pJm1zswzN06IbcDh7C
+	 sCpkGHQA9sjbBpHOLtK0EEUJldmXF35mm8gCZez90azZhlvivdD0ySk7e4z8j3WWiEuZR
+	 ad6ykN+mHmGdbc4gmH/6WD1RtRwu5f6ew8DFJ2zWkBVAdAOo4BFbhnFQDZmbNMUvF2sA/
+	 XOqYx8pkWUqY+09Ibq395jOLuwK6xngvm+5jmXiIuNQdlgRkfJInRCQjnaf7RSiGctw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=chinamailservice.com;
-	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
-	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=iTjAYXgF;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=o5Shxvv7;
-	arc=none smtp.remote-ip=23.251.234.3
-Received: from e234-3.smtp-out.ap-northeast-1.amazonses.com (e234-3.smtp-out.ap-northeast-1.amazonses.com [23.251.234.3])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLkOljIS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ADBE606A31A
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 08:59:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ADBE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BD95606A327;
+	Thu, 10 Dec 2026 09:05:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=iTjAYXgF;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=o5Shxvv7
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
-	t=1796893157;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
-	bh=ebBcRQ8d3Qo3CgcKZS7JltJbckjYv2JR2aLT7mk9jOI=;
-	b=iTjAYXgFFjBMyfIHdmL8QMiX480tduljDsw2h0t7dyXxIo+qnFwUx2wKLH+/M5Xk
-	xuUGb8qywwdudy/vwnT02F1ppFefelv5HnUD6XX+RzVvKbtqbQZa2Flqe6nEuFA/q0/
-	m19cJ5mcezlZr1Oq5D6nikxMTMDju4LW9bzdaWC3+X5rSllURD4RpRgMusgxklTO/3w
-	ns4GkL4oqfWdWYk2CgzSq1ezcmc6/kBxgftj274U1rX1uRM9nQbe7jbeMqGNULQuLRj
-	THp6FeGdHOhGmvoO5UAyh2NEdjAG/yY+h+FBH498EhWb9+8wnSWTVPl3jBmYA+bYiZC
-	A6S71ohwxA==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796893157;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=ebBcRQ8d3Qo3CgcKZS7JltJbckjYv2JR2aLT7mk9jOI=;
-	b=o5Shxvv72+/Y8LKk/1dKRNNiTkvWKfugermH7HHKEr6rxIGUZsfUMwT1bxPJ38uX
-	V1sM3tZHci6eYt6EK84C3FRIyff40uTxWpI4Y3U6f92BYEpoLRKUaznmmhkME7Hm2Av
-	MJDj+cfRp8CbdUdKOSlwU1nAJ6idG/P010yosUaM=
-From: Customer Care <care@chinamailservice.com>
-To: linux-fsdevel@vger.kernel.org
-Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8B=E2=80=8C?=
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLkOljIS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1651F0092B;
+	Thu, 10 Dec 2026 09:05:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796893537;
+	bh=i+mozc+swPeKRb4yvmdfF9rgxeFei+txowHjhjyXfHc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dLkOljISXMda79BiUGu1SNxj99uEICj/K7bfpNdD3HYJFMV3qYE9f1pLljVrLBmn9
+	 xwy1I/fO/Xz8jXEQdxAab1lNViq2aE2fWti9NRFZESN78pIvCNu7CrIi3IjaURZJr4
+	 setKXSzv/awL8sklrdvS1zjAXa8QidDZhXs6GfNC4uaRYG9HV1LS9MQ6KyQcubCNct
+	 rJ8Xpbi/DlcGjXGTdnAL3gaBT1WqJAgRCZ2qUPeh0NCfwa5WlToSiM9exPdD9cFYyS
+	 97QnHLh+n+F+ou6Njg2CdSxCheb/b/Z8kJ7bdmgxOBoMs+TJypp+i8QRRsOZIyToq0
+	 U673qQMbbucqQ==
+Date: Thu, 10 Dec 2026 10:05:32 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Ramon Nogueira <ramon@echophase.com>, Dan Williams <djbw@kernel.org>, 
+	Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Shiyang Ruan <ruansy.fnst@fujitsu.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	linux-fsdevel@vger.kernel.org, nvdimm@lists.linux.dev, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] fs/dax: do not replace existing shared DAX entry on read
+ faults
+Message-ID: <20261210-halfen-siedeln-sturheit-d91d98754a83@brauner>
+References: <CAMM96J2Ma3gSwZAtF2S2XNWxP4wBtN5VxYRY_KQO3fqNGztrEA@mail.gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -65,24 +60,19 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <010601a25f2da9de-88050226-e893-4f74-a217-c446793dba0d-000000@ap-northeast-1.amazonses.com>
-Date: Thu, 10 Dec 2026 08:59:17 +0000
-Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
-X-SES-Outgoing: 2026.12.10-23.251.234.3
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAMM96J2Ma3gSwZAtF2S2XNWxP4wBtN5VxYRY_KQO3fqNGztrEA@mail.gmail.com>
 
-Hello,
+On Fri, Nov 27, 2026 at 08:32:51AM -0800, Ramon Nogueira wrote:
+> Commit c6f0b395b211 ("fsdax,xfs: set the shared flag when file extent is
+> shared") replaced the write-only cow check in dax_insert_entry() with
+> shared = iter->iomap.flags & IOMAP_F_SHARED so that
+> dax_associate_entry() receives shared=true on read faults of shared
+> extents as well as CoW write faults.
 
-An unpaid balance on your AWS account has placed it in the suspension queue=
-. The suspension takes effect on 15 December 2026.
+Your patch is mangled af. Neither git am nor Sashiko could apply it. I
+fixed it up by hand this time but I will automatically ask for resends
+when that happens again until this is done right.
 
-Sign in to your AWS console to settle the balance and remove the account fr=
-om suspension.
-
-Kind regards,
-Customer Care
-
-https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
-/suspension.html
-=E2=80=8B=E2=80=8D
+-- 
