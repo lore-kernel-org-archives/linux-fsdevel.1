@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911379;
-	b=hYvzVhPOIFsHlUyMlhTV0xw65FvCtGxZjZ+fvQ4FZmTSLfzg871RtV44GfheZRw0f95L
-	 a+y72vdkHJb7iBAjby8QCcQPJ2Y3TFM+us1kwXUE9KaMAQwZVLjFSwlSdbWQhqh9Sjt7a
-	 UTGk9HQK7XDPLgr6WtC0o3Y6EUgWjQk85oyWqjMDDB/QCOtui5w3LzOTBz3HOmKtmuq9B
-	 w0Vna4ahOj4D2GQcthQEOCefaKSuZhfRsXwK+BUNHnuxUgg5AOHdbdevrTV7LXcsNbs3n
-	 T1d1A8JMvd2fMYgmankr//BWs39cWr5g0XtoSy0xFAeDBUGd3xvXL+yR0sPlugmELWQ==
+	t=1796911381;
+	b=cLAwmrOytt0cnt9iZd36D119eFbyWjSN0WNp10dAqC+Sthu945bomVZuPxEjNyQ4GLNl
+	 X/DQ0YQ6ZBkzZ9Hidc2GsO783W+BVKtgaC/7wN7yeRZYt9yLpcm3pETq4GTTaPQFAnr3I
+	 Ukv5EN0oXKv3gZEnldMgd8F6KjNCcO9+VJnn9e+WrGb6Hohw0L+ESTgvDvmQx13/TeXR7
+	 /aKT0ONU0tlAhJy4MWKsz6IpEHcAjr/yn5QV0I0R3pqoz8+5keOt8Akn6PCpojXKfcbr1
+	 qScPWXUiKVF4L1xk1Ur5qma2sSjyHbp72ta95Ud7PIvT5NkbEgUXfXxyrILBelafUlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911381;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=NnDwlYc6GaJc9RinMFimaZTox0T49WgQG4PcfjdPZNU=;
-	b=EPelcTYdWS6G0SGx6uaV/o4WUQCaAxkNeI1w9BDTrBxh+gYc31JfcV5LYjiQjHXuYeSS
-	 H6GwmWjoXJrZm7m2AlRb2JsLWyglfs8a9BwV9+EAB+zokujgi6IqKxy7JAqRwGzxFUCJ8
-	 wQFJQqqMS57Kcz25ahuqdS8fe849A2nssQJXLOBdivAKb+UakUtik6rep43jF2pGZtdzR
-	 CnxxwGzQ2bcQX0aN8XrqKy7L89e8bGW4aDkS4ZP8T1WjwDR/rqTlk2FNFznboEyKMrU7S
-	 FH51N+kCi17kcNQFdBeIkihz+oHSwfE1SvgqicQK7OPHFaEMDWi13DnbE2ooSBCypvg==
+	bh=2FY6rqP/OS+qTfZhahqaFSajDT+F6vBm7th15ZnPNA8=;
+	b=QhLUExHSVMna7AoUwzNaWGRt1jb5PwVXWbcaohPPFCEZGJp4D0E/A2p330ouz80Ea+zz
+	 QEHCP2FwHvfeddBME2UHlhHSvVF13yMpADq/IV/ys5+61yhCsDg8HShH2WgoxJkxKgwro
+	 x1Jga+aTbp7ESgsQrwJrJFs31eDVxzqBY1b0z5TLvuFvr0fx+uOe4rGLZvzWzE6YyjnET
+	 EQn0l/GupyMlE5ENuSOsTKO9aEyIvNT1XkZQHp3Q2qgEZva/py6nTqkYO2u43NLcvFWMJ
+	 NTy7r083rKQr6fp+AummrmdHd1BeggF60LMz04HxnalPHnov38DM8F6P7N27YgYgYrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8fBIB8k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMOwtU+g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D604B606A33C
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 14:02:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22CD606A684
+	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 14:03:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8fBIB8k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BDE71F00A1A;
-	Thu, 10 Dec 2026 14:02:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMOwtU+g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47FFB1F00A22;
+	Thu, 10 Dec 2026 14:03:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796911379;
-	bh=NnDwlYc6GaJc9RinMFimaZTox0T49WgQG4PcfjdPZNU=;
+	s=k20260515; t=1796911381;
+	bh=2FY6rqP/OS+qTfZhahqaFSajDT+F6vBm7th15ZnPNA8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=I8fBIB8kD0XPqSmwjKuRAUZh6gpoj1W8aN9OO27cEtXmYE+mWPYZR83MF0N1fLPJz
-	 UO6TbINiIzrDrgzIjExfhAyT7bLTVdi25u+o54hf36cziMqf1dhARSJIQ5Yu7Cdajb
-	 3+tTXpCcr9xIJLLCStmSMwWjBfE6G6K1TCJB/4rQEMYGJoLmGk5leNogeVmDlUgRNH
-	 MAQneVSk4mckw8/YRPVOs7UuFd6LaE6ScAC3hhhMEB5D2YNjZ9FK86arw+AcvfCEFF
-	 haF3tAwG3DRUIZz9/PGv/Ye59xHLDwqZnWXsTgelFa3u7hrLag1C3w+1YIUz+Vwzxf
-	 WP+uaYjon3RDg==
+	b=VMOwtU+gQkmCEmKzWBjl1p7O6PSRDIJSA8qMclqtZLDlFFVcQGHSl3scI798lkXfB
+	 tZus8Z5a2oPUnWdnT80bfJ6Vg9PzUKxUrZuFDQSSkMJX3EGg2myZyTqSx0cSrDk/P+
+	 67Grs0hmCoV7MNx+PYonw6ODRxYqGcqdx1/Cky/GxilXRJ3xBS1QUrkiCD6zyUGGyu
+	 OcRYkSC2q5pxkTKMbsRuo9SptD/qgtWcEFV3TPIUEckjdSRVtSgTvOH5y+t6yIRRXo
+	 lluvFpeUrWWEBcd2mcL24L9n+1WgwpBysPnebRSdS20qHfXjWbiaBU9OzSfi9qIO7w
+	 NJUMScOA78aTQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Thu, 10 Dec 2026 15:01:19 +0100
-Subject: [PATCH 05/32] readdir: fill a kernel buffer in old_readdir and
- copy it out afterwards
+Date: Thu, 10 Dec 2026 15:01:20 +0100
+Subject: [PATCH 06/32] readdir: fill a kernel buffer in compat old_readdir
+ and copy it out afterwards
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-work-readdir-kbuf-eofpos-v1-5-966b75e45e57@kernel.org>
+Message-Id: <20261210-work-readdir-kbuf-eofpos-v1-6-966b75e45e57@kernel.org>
 References: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
 In-Reply-To: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>
@@ -63,65 +63,82 @@ Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
  linux-fsdevel@vger.kernel.org, Shakeel Butt <shakeel.butt@linux.dev>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3269; i=brauner@kernel.org;
- h=from:subject:message-id; bh=ne6uo+/vaQKyn1aqKhUEGRMev88r5hwc1aoG17sZENw=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGrDX8sWtGjZ+C97k77ipvUwiJ9SV4c3ZHBu3z
- NaS848rACSJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxqw1wAKCRCOsFbVPuyx
- LZZMD/0QUxsqAc3Z3XO78+YPs12VNbF+/kNar70k5PUGl5tBUy4LJwMaK7Kbhq87nKQx8FngkKU
- VD8q4KjIZ8OqRo/tUuavcoR6Cg71486U9CY8LEA2OGHqloq7OBcoGRZe9Ul25/sToii3S5/VdD8
- di+B5XznFlxmnhPH/dCDByhqxTS0mMyTMH++y8YSyxxhUv4u/KUq7Jm6PMZBBEQywATULIVLec8
- cR3HG/pbPKYTcVoADWrcA+scdJz8LSd/J7yZfdDkFByPAggCB46vtib1HTIBY4l48OIG7KsW/iK
- 7NHa4sODAYoZhonugju8aH7LYEXCwSj353wKE2HXFqKzi0q3r0XLwwsBAEF87QqlUPPAbbZfKF3
- JXLTyAghySYWJixA6KzzTf3XT5SS81HArPrlOu7TmgpqJtCoXrGZwvMyVAOcc9rb9X13nr4eiK1
- N3dXoUx7LjBwDng+pzrmEXxEdGVZykuC53MOfZgRwsDXlneYJF/7d/BMD2mVUPvaBsnfhrcXuxy
- jvkN4lgJM9q4ynxhWk0pdoDAvLvvEbHs+LXNEnP5v+PcozVF1Mntu8u3vkN2lWxjNv/hT5D5ZJI
- jIqk9nrf3ZeZDInjxbC1b9Dj4vR8XqxXB7Z470u3GdYrdF8MOMNmcMt8tfOZVXR/3EFlrXFeQJb
- WF6Gt/uBRuSHwow==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3653; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=3xgqxCgt9C6p/Eemq0bcqIwS+fqh280u4dt6CB26g7A=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGrDZUxm4dW8n37iedW62rLUuuNwZZtYzjAnIR
+ nb3V0MuVU2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxqw2QAKCRCOsFbVPuyx
+ LZx7D/0WpeWGXOpYchZwOoGQJWP4ickSGsBykE3OODGO8VJtvQMQTa0c4Bjgg6iwNoSwHemkiVe
+ 22IvQ+UyNZLt5vVC4c2psVasKUS7Rev8trkyZPlgx2K9ch1G8oQiNIsQG2ex4832D2FsbiGtrrr
+ PHk4YvwjHM8sKdFNwjLa//6UkfrQ5p7W/UMJlnh0N1TU0PkRePPPcldS6WHM2Nc6o6QspR7dTv9
+ EcM0L4Lk+8V3C9k9jsYj1MdVB4o7ERsgseNq/i/gciGg/aknc7zNm+yIU2Cd3z7gdeha76vq7+r
+ 5cHruF7qCJKkSVS/ReJZL2zjxRrAYW75bhbRMJ3JJFtPLE7jHeSbFEhDLxJa8r9p/dCL9sKB9FT
+ 8zy+JMm0HiJ/1UtN1HX+yYxESzJRnqSSAliYlY/ZOfaZLffr9dL0ObT/QnP3boTiR1B9WXHxuz5
+ SerOQS4cHLsDI6LlLIzxmSgVStZ3cuJEFUL8PbaTmtpHL287eViE1Ok4nvNUH31+mVrneoYOXUQ
+ 53+LS8qWB8MSX78ZkHSJ+TFn0sigDu8t8DIxspzQETDZfXSGlnYypFWXdNVWxZAPj25kyl2wjEQ
+ Krsk+IbDCjx+S8MO69d3qwYVLiUkJQwy2RE4Amwx7ucbY0zEkuyHI1btOem0TK6NQMyhblEmwB6
+ Uv8ECgQBEEvZEdg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
 From: Linus Torvalds <torvalds@linux-foundation.org>
 
-The single entry is built in a kernel buffer big enough for any name
-verify_dirent_name() accepts, and copied out after iterate_dir().
+Same as the native old_readdir. This was the last user of
+unsafe_copy_dirent_name(), so remove it.
 
 Christian Brauner <brauner@kernel.org> says:
 
-->iterate_shared() can return a positive value without filling in an
-entry. eventfs_iterate() does that at the end of a directory. We would
-then copy out the uninitialized buffer with a length taken from whatever
-is in d_namlen. Only copy out when we actually got an entry. That also
-ends such a listing with 0 instead of returning 1 forever.
+Same fix as for the native old_readdir: only copy out when we actually
+got an entry.
 
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/readdir.c | 49 +++++++++++++++++++++++++++++--------------------
- 1 file changed, 29 insertions(+), 20 deletions(-)
+ fs/readdir.c | 62 ++++++++++++++++++++++++++++--------------------------------
+ 1 file changed, 29 insertions(+), 33 deletions(-)
 
 diff --git a/fs/readdir.c b/fs/readdir.c
-index 18ce6a17cce7..068fd9a5e301 100644
+index 068fd9a5e301..3e4865b6f6be 100644
 --- a/fs/readdir.c
 +++ b/fs/readdir.c
-@@ -181,7 +181,7 @@ struct old_linux_dirent {
+@@ -71,19 +71,6 @@ int wrap_directory_iterator(struct file *file,
+ }
+ EXPORT_SYMBOL(wrap_directory_iterator);
  
- struct readdir_callback {
+-/*
+- * Note the "unsafe_put_user()" semantics: we goto a
+- * label for errors.
+- */
+-#define unsafe_copy_dirent_name(_dst, _src, _len, label) do {	\
+-	char __user *dst = (_dst);				\
+-	const char *src = (_src);				\
+-	size_t len = (_len);					\
+-	unsafe_put_user(0, dst+len, label);			\
+-	unsafe_copy_to_user(dst, src, len, label);		\
+-} while (0)
+-
+-
+ int iterate_dir(struct file *file, struct dir_context *ctx)
+ {
+ 	struct inode *inode = file_inode(file);
+@@ -456,7 +443,7 @@ struct compat_old_linux_dirent {
+ 
+ struct compat_readdir_callback {
  	struct dir_context ctx;
--	struct old_linux_dirent __user * dirent;
-+	struct old_linux_dirent *dirent;
+-	struct compat_old_linux_dirent __user *dirent;
++	struct compat_old_linux_dirent *dirent;
  	int result;
  };
  
-@@ -190,7 +190,7 @@ static bool fillonedir(struct dir_context *ctx, const char *name, int namlen,
+@@ -466,7 +453,7 @@ static bool compat_fillonedir(struct dir_context *ctx, const char *name,
  {
- 	struct readdir_callback *buf =
- 		container_of(ctx, struct readdir_callback, ctx);
--	struct old_linux_dirent __user * dirent;
-+	struct old_linux_dirent *dirent;
- 	unsigned long d_ino;
+ 	struct compat_readdir_callback *buf =
+ 		container_of(ctx, struct compat_readdir_callback, ctx);
+-	struct compat_old_linux_dirent __user *dirent;
++	struct compat_old_linux_dirent *dirent;
+ 	compat_ulong_t d_ino;
  
  	if (buf->result)
-@@ -205,37 +205,46 @@ static bool fillonedir(struct dir_context *ctx, const char *name, int namlen,
+@@ -481,37 +468,46 @@ static bool compat_fillonedir(struct dir_context *ctx, const char *name,
  	}
  	buf->result++;
  	dirent = buf->dirent;
@@ -131,7 +148,7 @@ index 18ce6a17cce7..068fd9a5e301 100644
 -		unsafe_put_user(namlen, &dirent->d_namlen, efault);
 -		unsafe_copy_dirent_name(dirent->d_name, name, namlen, efault);
 -	}
-+	*dirent = (struct old_linux_dirent) {
++	*dirent = (struct compat_old_linux_dirent) {
 +		.d_ino = d_ino,
 +		.d_offset = offset,
 +		.d_namlen = namlen,
@@ -144,8 +161,8 @@ index 18ce6a17cce7..068fd9a5e301 100644
 -	return false;
  }
  
- SYSCALL_DEFINE3(old_readdir, unsigned int, fd,
- 		struct old_linux_dirent __user *, dirent, unsigned int, count)
+ COMPAT_SYSCALL_DEFINE3(old_readdir, unsigned int, fd,
+ 		struct compat_old_linux_dirent __user *, dirent, unsigned int, count)
  {
 -	int error;
  	CLASS(fd_pos, f)(fd);
@@ -154,13 +171,13 @@ index 18ce6a17cce7..068fd9a5e301 100644
 +		return -EBADF;
 +
 +	/* verify_dirent_name() limits the name to PATH_MAX - 1 */
-+	struct old_linux_dirent *kbuf __free(kfree) =
++	struct compat_old_linux_dirent *kbuf __free(kfree) =
 +		kmalloc(dirent_size(kbuf, PATH_MAX), GFP_KERNEL);
 +	if (!kbuf)
 +		return -ENOMEM;
 +
- 	struct readdir_callback buf = {
- 		.ctx.actor = fillonedir,
+ 	struct compat_readdir_callback buf = {
+ 		.ctx.actor = compat_fillonedir,
  		.ctx.count = 1, /* Hint to fs: just one entry. */
 -		.dirent = dirent
 +		.dirent = kbuf,
@@ -185,7 +202,7 @@ index 18ce6a17cce7..068fd9a5e301 100644
 +	return 1;
  }
  
- #endif /* __ARCH_WANT_OLD_READDIR */
+ struct compat_linux_dirent {
 
 -- 
 2.53.0
