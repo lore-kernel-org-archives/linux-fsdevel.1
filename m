@@ -1,54 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916475;
-	b=LIxmLKZNsLs+0ga7roi0lRLxn+6vUzYxiVBbepj9pxVT7m5Ia8ay1aBh/W4AW+CUClmo
-	 U3fTqgQujwRFeNIe/p10ZOckb1bARHosd+c7sWC5hdSw+kCp1MpH46lhMSnvEhIDrQbfC
-	 xGhtk5m5SNqY3drZ+pnfM+zL3mjx/maOpdcN0gKXpT/kr4SmOvhR/OlC8eVXfiqPw9bCX
-	 oTopb4TkX6KqooQexpszpNb1y8MPyqpaweXnR18qcyXv/TupFRKySnZ3OKbkTgrQpCy7p
-	 Y3FhixJ7ey9F9FLFxwdnuM2ZIpkSkcNPDMRl6pb7G4EePzL85/gB0Hy0YprU2Z1IRYA==
+	t=1796916607;
+	b=v/nsS920/4WghPfe9QZwJn/89XIl+A/oNObr29iAE2/jhxwUEdterkERhWf8WL/AcDLo
+	 dcr3PjSPaRviw47vQovjc0j28lEE0ynFglEf0oKzHTnhsuE3yX0S4RoyNEwKLpI6pAQ6a
+	 bLBH64yiBexiPK3e2e5NcLRRjCG2yd41Rr/zVA01GbcSZWXVge0o+F3vehJl5hKmhYBvZ
+	 78vFKpRQoOtOd1fDleSZ8rb3oLu9rCj8xRMD0N3HUj2wky5VH1ATCdnuc3hfrzkhDO9y/
+	 fCVVm11cRH6Y+5vN87r7uXY/N86tQ2HPh4XlNoJpYXeaaBc51FaXpP4ybvHOKHppcCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916475;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5+rCgxjQw6YlH3pLNI39n1+nl1WSxSeOMNTYzf+J/po=;
-	b=tqgvWABDmX/8eggovZIWx8q27VoQ57SFoQdmtJR9UwJRraE1pYna0WoWWjVZ1D60nAwP
-	 NrZXmXvfE9SiZsci1nVUBqVdnqvrCJ32jvJFYYx1CvsJhS7EyE89AMv+UQ1RduayPrZ0e
-	 U8KhZU64sZyYjvLAAuP6G3JfGzxTU+MomjHYVKRiAvQn8CWUHEwHHjcvFBpgy8gKJNnSh
-	 uInvHx96vS1hZwHgOfkp5SQ8TypE/Jd3r+S3ZaG4voUxuP3iGAr06gFMgBWacdPWgtBos
-	 l2ODg//jWXXO01d4oEHG00mjerApcgPKDssIhyW0h5WArPjdMuTSSynVC8mehORaMIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916607;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=/1Zfkcy9VbvevQMIxN5S3PMMjMgbZUqfbwfLAe2myrg=;
+	b=kjIFjPcyRb00i/HagInxI6YroCkGZ3v9SJHtfn3OpGvI19a8qdZPvEk40LSn10vJgCIk
+	 7Ptve7oa9WHDxeJ+hFlyx0DW6MewYtBE2Pl5MSZ8R1Pw/i/Q8grTY7xA0t0v9VCCcryNV
+	 74F9b+B7/JeaPEG+3SO1+pj0ulUsJJEafvMIX9JsGFDHplNJ7fmtc47KvVdOY4f3HIAy6
+	 bkxy2kS2utH7MBLgRVm/usOZoVp/DZ6HRROCGmXKZf2U50SD78JHVjfMwYLHPSpGMA1OW
+	 8NUJQAcWdwbGRQNGOEyf3YltUzEa3/mk2lsyUyWHB1YJWLUp2+wGoeSIfwOUTYWb86g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLevIRQS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=NmsZwheX;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B35606A31A;
-	Thu, 10 Dec 2026 15:27:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D704606A32D
+	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 15:30:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D704606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLevIRQS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DC721F00936;
-	Thu, 10 Dec 2026 15:27:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916475;
-	bh=5+rCgxjQw6YlH3pLNI39n1+nl1WSxSeOMNTYzf+J/po=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QLevIRQSPy3QO99paswJ3gC6tbQdU5zxh6LrKClyxCE8uSerlu4zFZAVnSwjN+kKK
-	 eAFYXgG532RDz2lzHNJcjy/xrN0EHNb1Qlq+72VaRKI95uhmHWUlEbT1wzbJZSdIgX
-	 ZQ9O6HVnQxAY/8sd8cABaPAVceoe3B/gRkICUd9xjF8gwA/YMAImV8VryC/NZELR0Z
-	 iMqFRuRd8Xf00JEeQfxTeYg+gahD2kmJ0jirEjtUhdNA6XOzGpKxkWfB++E16PBM38
-	 3cAVMHyTv+34iIsK6NsvTqbcx5bn4x+slvaSKHs6do6QjkLrLAA6+JFwY2bSPw6OB5
-	 obMMFzFdTjhTA==
-Date: Thu, 10 Dec 2026 16:27:50 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Jori Koolstra <jkoolstra@xs4all.nl>
-Cc: viro@zeniv.linux.org.uk, jack@suse.cz, neil@brown.name, 
-	cyphar@cyphar.com, jlayton@kernel.org, amir73il@gmail.com, shakeel.butt@linux.dev, 
-	gregkh@linuxfoundation.org, tj@kernel.org, linux-fsdevel@vger.kernel.org, 
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=NmsZwheX
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c84abcb549so1903100f8f.1
+        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 07:30:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796916606; x=1797521406; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/1Zfkcy9VbvevQMIxN5S3PMMjMgbZUqfbwfLAe2myrg=;
+        b=NmsZwheX+aFIp42hMrOz8d4wSE2jWhWOZfKQpTbqEPFuFtHH7oA4IIYzE051RDX1TR
+         L27NBKXdOAP0B9o4JO0Db+S1QZhlHoXEgd2lWgU7RM6E1h6DC5VXtllDAvqe0ndikKBN
+         tLmt6Z+mKQHiH+KgjHUyQcG7afl6QM9DPif011Qx2+F7gwxqJPh1m2AuornSAiJYwxDv
+         NeVaP8IvD060yp/2gCtHWeCts6u1PApybdrpRI/Pw5FyPRiOwLAN7mh8avGz3cgxrX2X
+         fCOG5p7VyYivlEf7MlCYX/QtR4Ngs+jBIedxMawmXEN93y8R/mQVwBg9qalwiPYCAA6X
+         oQJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796916606; x=1797521406;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/1Zfkcy9VbvevQMIxN5S3PMMjMgbZUqfbwfLAe2myrg=;
+        b=Smyx6zkPrZuDC0vnRP6ccDwgL0+Fuox3jEZkknWz9H2ht2zgSpbsOs41gel7JSDLs+
+         NSb0hyGBjZRiYYVOkFW5XunJfiBEPN3dkcM/nZKFtwrRcgut2Dz3RbvaThOdzQ38Uh4a
+         zhzW5xPBuU39FP6gACIWWqUlNL3WXHmKd6tl3PPLhoI9PHnXFRT7N2OA+6s7/JtY91RV
+         GuC7Qh36gbSsQ4hXM9yokSMQUkHCSwipOppPnNna6qYRM1L4kpAT+WJ9bYs9Czi+IgKb
+         SALvt6h1Mzuwuwb02YIREDDBFb3SFzJXKxhM67MxIrXEAfLhcafabdwa3qKPuO3muYQD
+         OHPQ==
+X-Forwarded-Encrypted: i=1; AL+hErE0aIUqNj7m3zR5S1ScqkmtjfDiIKn0GoOFAICy5jxqHup8VaUYrV/1ZV/FSqLoAlEtvTbVFUUu6fROY5i2@vger.kernel.org
+X-Gm-Message-State: AB4q+uFiYtvynBLtK1Rk74PyZ8R5c/EQEyW6k/LSpDNwQsQTU2JiWs60
+	m4o9eR0MSiUNUzblnrsTrqcR6q3Jjp0582BrvZG4ax5HgZbYqWUDWUy1iua+Wx34gaU=
+X-Gm-Gg: AZFdTZeTcm8kT4LX0Tf3CX4c56FbSf7oNQZJGGiizj7UFq4yoKA2Y7PDDgJGZcuXuN0
+	Iifbo80tAvQqOgaLWJI16bNNzDMvTwjkIyvzS9ukpd4Yn1FGK+/oJO6RJUT9hcFz7Rypxhxtir4
+	aAS8CPper1qZCWj2fuMhaxYdiVblVHJvn2goI4fmi7Nmx898Lo+IdZqmuxfcFv19dedG4nSL+IK
+	8lHGM7pA5tC7zZ54JbS4dccMDerjoU9kXgiFIU2qm+qDU4oWfHDObuy9e+l+Q/uPDwB0G9Veldx
+	Re+yrgTYy4bJYrWlUwf95W/f5Obkc3O1AdsB3IOd+627I8R7DnPoc0/by/up4ly9mecfhJ0aXAC
+	7FQcZ1mCmEjtLfHhNp7YWFctTtF7Dhu+m4J+i8AWWatDmbm6cGyO4DhR6fhdgr0F/M/++3V8LAT
+	6wR0o/o8CgyFk0a/bO3txxxnWALhwdediWmgzd3ZRjoM/X0s9xVcFdCQZ7s+o7cLyzgsmGSyezb
+	EQ+PncyBTnRMAy9nu6/LUNVnhsm7cuteOz4x46WGXNVS161XfOmYM48n5SAqGubj644StpzVJ+H
+	32hpf2Yfgp1ksx8SxfBT9csxIbbJBCsOiJxgZl6ectXVO8JJ0C3BPOkj++bnyCNF
+X-Received: by 2002:a05:6000:2999:10b0:4b7:8363:682 with SMTP id ffacd0b85a97d-4e04adeb2a8mr8545692f8f.16.1796916605734;
+        Thu, 10 Dec 2026 07:30:05 -0800 (PST)
+Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be63ddsm11204943f8f.19.2026.12.10.07.30.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 07:30:05 -0800 (PST)
+Date: Thu, 10 Dec 2026 16:30:04 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: Chris Mason <mason@kernel.org>
+Cc: akpm@linux-foundation.org, david@kernel.org, ljs@kernel.org,
+	linux-mm@kvack.org, liam@infradead.org, vbabka@kernel.org,
+	rppt@kernel.org, surenb@google.com, jannh@google.com,
+	pfalcato@suse.de, shakeel.butt@linux.dev, oleg@redhat.com,
+	kees@kernel.org, peterz@infradead.org, mingo@redhat.com,
+	juri.lelli@redhat.com, vincent.guittot@linaro.org,
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+	tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com,
+	x86@kernel.org, hpa@zytor.com, ning.sun@intel.com, ardb@kernel.org,
+	ilias.apalodimas@linaro.org, tboot-devel@lists.sourceforge.net,
+	linux-efi@vger.kernel.org, linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8 00/12] vfs: add O_CREAT|O_DIRECTORY to open*(2)
-Message-ID: <20261210-unerheblich-parken-explizit-491e96e8730d@brauner>
-References: <1061093790.3487073.1796219829053@kpc.webmail.kpnmail.nl>
+Subject: Re: [PATCH] mm: make mm_count an atomic_long_t
+Message-ID: <axrFfMK91_KV0HZm@tiehlicka>
+References: <20261209214808.21440-1-mason@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -58,61 +107,234 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1061093790.3487073.1796219829053@kpc.webmail.kpnmail.nl>
+In-Reply-To: <20261209214808.21440-1-mason@kernel.org>
 
-On Wed, Dec 02, 2026 at 02:57:09PM +0100, Jori Koolstra wrote:
-> Hmm, yes, the draining may drop the kernfs_rwsem, but at that point all the kn
-> descendants will have been deactivated under kernfs_rwsem and a racing mkdir
-> will result in -ESTALE. Or mkdir reaches the lookup first and grabs the rwsem,
-> and then the rmdir is as if it never raced but just happened after the mkdir,
-> and you end up with an fd pointing to a removed dir. This is fine because it
-> is still the dir the process created (although not much can be done with it,
-> I think?)
-
-Yes, that's fine.
-
-> So if I am correct then, none of this is protected by the mutexes of cgroup and
-> resctrl, and also not by the inode rwsem. The guarantees run of the kernfs
-> locking itself. If that is true, I think the comment:
+On Wed 09-12-26 17:00:14, Chris Mason wrote:
+> Once an mm_struct has more than 2^32 references, mmdrop() frees it
+> while it's still in use.
 > 
-> 	/*
-> 	 * Find the node that ->mkdir() created.  The parent's i_rwsem is
-> 	 * held, so only a removal from inside the kernel can make it go
-> 	 * away again, and then the open fails like one of a removed
-> 	 * directory.
-> 	 */
+> mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow.
+> Files like /proc/<pid>/mem hold a reference to the mm while open:
 > 
-> may be a bit misleading then. Userspace can trigger removal and race protection
-> does not come from the i_rwsem at all.
+>     open 2^32 such files
+>       proc_mem_open()
+>         mmgrab()               /* mm_count wraps back to 1 */
+>     close one of them
+>       mem_release()
+>         mmdrop()               /* mm_count drops to 0 */
+>           __mmdrop()           /* frees the mm while it's in use */
+> 
+> The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
+> 
+> Fixes: 6d08f2c71397 ("proc: make sure mem_open() doesn't pin the target's memory")
+> Signed-off-by: Chris Mason <mason@kernel.org>
 
-Not quite. i_rwsem keeps rmdir() of the new directory and another mkdir() of
-the same name out while its looked up. Without it we could hand out a different
-directory with the same name.
+Acked-by: Michal Hocko <mhocko@suse.com>
 
-What it doesn't cover is kernfs_remove() of an ancestor, e.g., rmdir() of a
-resctrl control group. That's where the kernfs locking makes the lookup fail.
-I'll replace with:
-
-	/*
-	 * Find the node that ->mkdir() created. Holding the parent's
-	 * i_rwsem keeps rmdir() and the creation of another node
-         * with the same name from interfering. It doesn't keep out
-         * kernfs_remove() of an ancestor, e.g., rmdir() of a resctrl
-         * control group. Then the lookup finds nothing or a deactivated
-         * node that kernfs_get_inode_locked() refuses and the open fails
-         * like one of a removed directory.
-	 */
-
-> OK, the point I wanted to make is stupid because this also happens when any part of
-> the mkdir path does not exist. But, now that I reread all the code, I guess that
-> removing a grandfather in resctrl might end you up with -ENODEV. I think we should
-> get this in line with the -ESTALE return you've added. But this is another patch.
-> Agree?
-
-Sure. As a separate patch, I think. But then maybe to the same for
-kernfs_iop_rmdir() and kernfs_iop_rename() since they return -ENODEV for an
-inactive node the same way?
+> ---
+> This is an AI generated fix, on top of v7.4-rc6.
+> 
+>  arch/x86/kernel/tboot.c    | 2 +-
+>  drivers/firmware/efi/efi.c | 2 +-
+>  fs/proc/task_nommu.c       | 4 ++--
+>  include/linux/mm_types.h   | 5 ++++-
+>  include/linux/sched/mm.h   | 8 ++++----
+>  kernel/fork.c              | 2 +-
+>  mm/debug.c                 | 4 ++--
+>  mm/init-mm.c               | 2 +-
+>  mm/mmap_lock.c             | 2 +-
+>  mm/mmu_notifier.c          | 4 ++--
+>  10 files changed, 19 insertions(+), 16 deletions(-)
+> 
+> diff --git a/arch/x86/kernel/tboot.c b/arch/x86/kernel/tboot.c
+> index 46b8f1f16676e..f60bf3a606c70 100644
+> --- a/arch/x86/kernel/tboot.c
+> +++ b/arch/x86/kernel/tboot.c
+> @@ -98,7 +98,7 @@ static struct mm_struct tboot_mm = {
+>  	.mm_mt          = MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, tboot_mm.mmap_lock),
+>  	.pgd            = swapper_pg_dir,
+>  	.mm_users       = ATOMIC_INIT(2),
+> -	.mm_count       = ATOMIC_INIT(1),
+> +	.mm_count       = ATOMIC_LONG_INIT(1),
+>  	.write_protect_seq = SEQCNT_ZERO(tboot_mm.write_protect_seq),
+>  	MMAP_LOCK_INITIALIZER(init_mm)
+>  	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
+> diff --git a/drivers/firmware/efi/efi.c b/drivers/firmware/efi/efi.c
+> index 355d4cb0404e6..40c4df39a28be 100644
+> --- a/drivers/firmware/efi/efi.c
+> +++ b/drivers/firmware/efi/efi.c
+> @@ -62,7 +62,7 @@ extern unsigned long primary_display_table;
+>  struct mm_struct efi_mm = {
+>  	.mm_mt			= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, efi_mm.mmap_lock),
+>  	.mm_users		= ATOMIC_INIT(2),
+> -	.mm_count		= ATOMIC_INIT(1),
+> +	.mm_count		= ATOMIC_LONG_INIT(1),
+>  	.write_protect_seq      = SEQCNT_ZERO(efi_mm.write_protect_seq),
+>  	MMAP_LOCK_INITIALIZER(efi_mm)
+>  	.page_table_lock	= __SPIN_LOCK_UNLOCKED(efi_mm.page_table_lock),
+> diff --git a/fs/proc/task_nommu.c b/fs/proc/task_nommu.c
+> index d362919f4f688..6873040da5bac 100644
+> --- a/fs/proc/task_nommu.c
+> +++ b/fs/proc/task_nommu.c
+> @@ -37,7 +37,7 @@ void task_mem(struct seq_file *m, struct mm_struct *mm)
+>  			size = vma->vm_end - vma->vm_start;
+>  		}
+>  
+> -		if (atomic_read(&mm->mm_count) > 1 ||
+> +		if (atomic_long_read(&mm->mm_count) > 1 ||
+>  		    is_nommu_shared_mapping(vma->vm_flags)) {
+>  			sbytes += size;
+>  		} else {
+> @@ -47,7 +47,7 @@ void task_mem(struct seq_file *m, struct mm_struct *mm)
+>  		}
+>  	}
+>  
+> -	if (atomic_read(&mm->mm_count) > 1)
+> +	if (atomic_long_read(&mm->mm_count) > 1)
+>  		sbytes += kobjsize(mm);
+>  	else
+>  		bytes += kobjsize(mm);
+> diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
+> index 1ed35d258d2e3..8bed6e47bd1dc 100644
+> --- a/include/linux/mm_types.h
+> +++ b/include/linux/mm_types.h
+> @@ -1224,8 +1224,11 @@ struct mm_struct {
+>  			 *
+>  			 * Use mmgrab()/mmdrop() to modify. When this drops to
+>  			 * 0, the &struct mm_struct is freed.
+> +			 *
+> +			 * User space can take more references than fit in an
+> +			 * int, for example by opening files in /proc/<pid>/.
+>  			 */
+> -			atomic_t mm_count;
+> +			atomic_long_t mm_count;
+>  		} ____cacheline_aligned_in_smp;
+>  
+>  		struct maple_tree mm_mt;
+> diff --git a/include/linux/sched/mm.h b/include/linux/sched/mm.h
+> index d7c6a942aa7e0..2e5ca2b4d61b4 100644
+> --- a/include/linux/sched/mm.h
+> +++ b/include/linux/sched/mm.h
+> @@ -34,7 +34,7 @@ extern struct mm_struct *mm_alloc(void);
+>   */
+>  static inline void mmgrab(struct mm_struct *mm)
+>  {
+> -	atomic_inc(&mm->mm_count);
+> +	atomic_long_inc(&mm->mm_count);
+>  }
+>  
+>  static inline void smp_mb__after_mmgrab(void)
+> @@ -47,11 +47,11 @@ extern void __mmdrop(struct mm_struct *mm);
+>  static inline void mmdrop(struct mm_struct *mm)
+>  {
+>  	/*
+> -	 * The implicit full barrier implied by atomic_dec_and_test() is
+> +	 * The implicit full barrier implied by atomic_long_dec_and_test() is
+>  	 * required by the membarrier system call before returning to
+>  	 * user-space, after storing to rq->curr.
+>  	 */
+> -	if (unlikely(atomic_dec_and_test(&mm->mm_count)))
+> +	if (unlikely(atomic_long_dec_and_test(&mm->mm_count)))
+>  		__mmdrop(mm);
+>  }
+>  
+> @@ -74,7 +74,7 @@ static inline void __mmdrop_delayed(struct rcu_head *rhp)
+>  static inline void mmdrop_sched(struct mm_struct *mm)
+>  {
+>  	/* Provides a full memory barrier. See mmdrop() */
+> -	if (atomic_dec_and_test(&mm->mm_count))
+> +	if (atomic_long_dec_and_test(&mm->mm_count))
+>  		call_rcu(&mm->delayed_drop, __mmdrop_delayed);
+>  }
+>  #else
+> diff --git a/kernel/fork.c b/kernel/fork.c
+> index 6d7ca36f26117..e49df08f2d133 100644
+> --- a/kernel/fork.c
+> +++ b/kernel/fork.c
+> @@ -1076,7 +1076,7 @@ static struct mm_struct *mm_init(struct mm_struct *mm, struct task_struct *p)
+>  	mt_init_flags(&mm->mm_mt, MM_MT_FLAGS);
+>  	mt_set_external_lock(&mm->mm_mt, &mm->mmap_lock);
+>  	atomic_set(&mm->mm_users, 1);
+> -	atomic_set(&mm->mm_count, 1);
+> +	atomic_long_set(&mm->mm_count, 1);
+>  	seqcount_init(&mm->write_protect_seq);
+>  	mmap_init_lock(mm);
+>  	INIT_LIST_HEAD(&mm->mmlist);
+> diff --git a/mm/debug.c b/mm/debug.c
+> index 655e6bcc0e8d9..d000878154fec 100644
+> --- a/mm/debug.c
+> +++ b/mm/debug.c
+> @@ -172,7 +172,7 @@ void dump_mm(const struct mm_struct *mm)
+>  {
+>  	pr_emerg("mm %px task_size %lu\n"
+>  		"mmap_base %lu mmap_legacy_base %lu\n"
+> -		"pgd %px mm_users %d mm_count %d pgtables_bytes %lu map_count %d\n"
+> +		"pgd %px mm_users %d mm_count %ld pgtables_bytes %lu map_count %d\n"
+>  		"hiwater_rss %lx hiwater_vm %lx total_vm %lx locked_vm %lx\n"
+>  		"pinned_vm %llx data_vm %lx exec_vm %lx stack_vm %lx\n"
+>  		"start_code %lx end_code %lx start_data %lx end_data %lx\n"
+> @@ -198,7 +198,7 @@ void dump_mm(const struct mm_struct *mm)
+>  		mm, mm->task_size,
+>  		mm->mmap_base, mm->mmap_legacy_base,
+>  		mm->pgd, atomic_read(&mm->mm_users),
+> -		atomic_read(&mm->mm_count),
+> +		atomic_long_read(&mm->mm_count),
+>  		mm_pgtables_bytes(mm),
+>  		mm->map_count,
+>  		mm->hiwater_rss, mm->hiwater_vm, mm->total_vm, mm->locked_vm,
+> diff --git a/mm/init-mm.c b/mm/init-mm.c
+> index a1bb2c2d0284a..c48d3b1b0af65 100644
+> --- a/mm/init-mm.c
+> +++ b/mm/init-mm.c
+> @@ -33,7 +33,7 @@ struct mm_struct init_mm = {
+>  	.mm_mt		= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, init_mm.mmap_lock),
+>  	.pgd		= swapper_pg_dir,
+>  	.mm_users	= ATOMIC_INIT(2),
+> -	.mm_count	= ATOMIC_INIT(1),
+> +	.mm_count	= ATOMIC_LONG_INIT(1),
+>  	.write_protect_seq = SEQCNT_ZERO(init_mm.write_protect_seq),
+>  	MMAP_LOCK_INITIALIZER(init_mm)
+>  	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
+> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+> index 9f2c66df0a896..e569dfa2f8f21 100644
+> --- a/mm/mmap_lock.c
+> +++ b/mm/mmap_lock.c
+> @@ -569,7 +569,7 @@ static void mmdrop_async_fn(struct work_struct *work)
+>  
+>  void mmdrop_async(struct mm_struct *mm)
+>  {
+> -	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
+> +	if (unlikely(atomic_long_dec_and_test(&mm->mm_count))) {
+>  		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
+>  		schedule_work(&mm->async_put_work);
+>  	}
+> diff --git a/mm/mmu_notifier.c b/mm/mmu_notifier.c
+> index a7bae5de5fedc..dbd179630bc86 100644
+> --- a/mm/mmu_notifier.c
+> +++ b/mm/mmu_notifier.c
+> @@ -852,7 +852,7 @@ void __mmu_notifier_subscriptions_destroy(struct mm_struct *mm)
+>  void mmu_notifier_unregister(struct mmu_notifier *subscription,
+>  			     struct mm_struct *mm)
+>  {
+> -	BUG_ON(atomic_read(&mm->mm_count) <= 0);
+> +	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
+>  
+>  	if (!hlist_unhashed(&subscription->hlist)) {
+>  		/*
+> @@ -885,7 +885,7 @@ void mmu_notifier_unregister(struct mmu_notifier *subscription,
+>  	 */
+>  	synchronize_srcu(&srcu);
+>  
+> -	BUG_ON(atomic_read(&mm->mm_count) <= 0);
+> +	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
+>  
+>  	mmdrop(mm);
+>  }
+> 
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 
 -- 
+Michal Hocko
+SUSE Labs
