@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907893;
-	b=1GKVZBPxETWWb3W/eMyMeh6y8CSJgYcwBgMMXMp9GRy6DySEUyh4gcOgsy/m7b/T6VT+
-	 rvLch2iDTQJEsgo9CQ8TtSxchrB07ZtN6IC+jYLkOv+48NjLqPsnFg6+lQHlMgg6qLUmH
-	 tYerQpUFLDLaX8DbeH3lhZbJfVD8UBN/GbwJShxaaiAiW09csAqEAS+6YpElBeCalZZhM
-	 YcpLuBwWvbhWytGaveTcrcenW4JbRTg4FPfUpzoK2aW+3JQ6Wd/lJox2bCDbPvQ6s7277
-	 tCCT0AKvwIlLEYfOEE5UVoJYMY/P3YGVp0UjkwHBbAtcw3DJfpqfEsij2E8aIEcZViw==
+	t=1796908446;
+	b=0cptosrUIPkcr/qM2IdtNfQerq6pFKQctaW3HFYmoQ4eXddRTFpGKDzxg9M0NweVdwFb
+	 xgwNotDinRROVP0JiDt8tyCnnFs4LOabMBeL/rbK6ZX4iD+LE48dnn8puRSbM2hZEyhWU
+	 GZxUlo4478MoyJ+LuMGKnnBc+NmTAtpEpaXhBGfNFfRGmVjuA1XCDsDeQId0Uiw1fOr1j
+	 SWTGjn0bnEk/o0XWOF82+sBK4vy6QTw2O5iIrmT7PpqDlly3B9VOuDIkIgfkr8xKC2AFI
+	 4Juh+WhNFgSl+VyKA4+TgEVKj2E2f0YQRxpCmiXs358Zz3OSp2WNb01dNweKdM6Xqpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908446;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fojiHgNoV8Ph5Ck7jRe9hEITOJ8SbqTVyLkK8AEElAE=;
-	b=a7uHi7ZM1UzXCRXVYO7nQospMTzz1sd5XL+7T9SqoEX0wb5mJpdZdq7o6CZ9X5Wc5tcC
-	 QDQJBx7Qrd5DDnWYTwkTod7V8uJFK99mGUu08lkNQCuKupq3dZ5K1grx3ELKwSBx+XcN7
-	 A1EBg38cDE765Mj0pfOWeZ32+59uZ2OYi5ukdtc+ru4bZNyDDp0R+dYs9FtLi72eJgZ56
-	 oP2yH0EPH+gZnPGgEjRBZQ0iAABF9FWpDma7tfVjj6NPNIp6gXTMtLJut1vLbXFA6MPYa
-	 HgwIFDVQNb+M+NaQ6NsP7NwzHMVHhqtQL+7NcJAn07zTRGnXDzf4+Lj7nP/+BbR/w2g==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=J1fElbRIZiDNK45WKdOvExvRgE8IIx3TAbUa7GjSyYY=;
+	b=xjJAk3XnCNbSLGFeDZduCcL06zUpk4B+5Cr4uySu9N9lbtesaJUEjpzmDPMad2jWTNwK
+	 oCcB9LHN0Bt/P/AD98OJPC5rT/F8quPcW0bSVvN/1kr6IyM5UQ38z6FsRkxxrRDRfUfCm
+	 9U1ckfYNd1h/l8QIBkUsaLMtY66iQaBzEui9pgtJXf9IJCOgGj/urK58ScRlI+Z4NIIHs
+	 /MwPRM/RFD/lfyTEchmLGBITjpVfGn5u7jKn08ox75bI6DW3YGmYHHtAA3QDIkAPk8Yzx
+	 X0Q/IchCHm2dnkXYnWzkxZK8g1jJaA5plXdEi2eRYwBv5soFEsCev3H+mHFPdGpWtRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWgDhKDo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2xOhs2B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42F9C606A31A;
-	Thu, 10 Dec 2026 13:04:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A35606A32E
+	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 13:14:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWgDhKDo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 164B91F0092B;
-	Thu, 10 Dec 2026 13:04:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2xOhs2B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 236461F00A04;
+	Thu, 10 Dec 2026 13:14:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796907893;
-	bh=fojiHgNoV8Ph5Ck7jRe9hEITOJ8SbqTVyLkK8AEElAE=;
+	s=k20260515; t=1796908446;
+	bh=J1fElbRIZiDNK45WKdOvExvRgE8IIx3TAbUa7GjSyYY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jWgDhKDoVUXCEjU2/X3NV1ODQmWtp65N8Z/518lpgi3sZ8jH4qSFYY48sK6jcz9nB
-	 /NjTRKyHVnNiLLQ6lLInc4OwG+AOr8IANWVQtB7eCqGMwi6n0jf895LNJv2hRXNCeM
-	 BDjvbNStva2dSzKobYWfOlpRw9nl5mlat1YWrFxh7ubXGszqQLRJmseyZE/IuIu1CR
-	 PZH54RzVHgSfQRxjNw4F/jRygxfw3Pv0mvkFFSWWJTuQIdgmG+nenRbk5LVLyV1QE2
-	 W5bw1E0I1S/UflnCl0ZmyIIPC3aGrixMQ3eQEB+rXueFo9SuRsxP12Fsi0pylqyxRz
-	 ezzKv0AqnQq1w==
-Date: Thu, 10 Dec 2026 14:04:48 +0100
+	b=h2xOhs2Bnou4hQKG1PH4TFt68M5zofnSGeNmuDgXdco4NiZx1YMwpsYFM12t105Ev
+	 rToOw6BXeRK3q8DubUkYmpvxVJFzUwutgJRSMEJmS2OFFNFgDg8D28/oBMKrIvSGru
+	 1Zmdt6okWOeXW/hzEWIN6V4XRhP54hQqvJsZwXBhRJ8BJc0nKvuzojUgHQJvLrO1Hi
+	 IFZFaw2Q1A6CjK9kXK1Nj8pskEXe1S5QTgSR/NyOBMBH7fbRpLn0exRAqWWftGH/XR
+	 AnUV/FKy2nvXKJbjrJ9L7HI1ep7cxbsNoqq1jRW6j2slxgj/2pmABkqlyFjVROSvVJ
+	 k1JpYYdhawyYA==
+Date: Thu, 10 Dec 2026 14:14:02 +0100
 From: Christian Brauner <brauner@kernel.org>
-To: Thorsten Leemhuis <regressions@leemhuis.info>, 
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, Linus Torvalds <torvalds@linux-foundation.org>
-Cc: ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Marcin Mennemann <marcin@mennemann.net>, Linux-fsdevel <linux-fsdevel@vger.kernel.org>, 
-	Linux kernel regressions list <regressions@lists.linux.dev>, Senjin <senjin@hatchling.org>
-Subject: Re: [regression] WOF compressed files broken in ntfs3 since 7.0-rc1;
- fixes exists, but are ignored
-Message-ID: <20261210-geowissenschaften-orchester-grinsen-d1ee4b1f64e3@brauner>
-References: <43983966-5807-4267-a81d-02e9fea2d7fc@leemhuis.info>
+To: Erin =?utf-8?Q?Kalouskov=C3=A1?= <erin.kalouskova@nic.cz>, 
+	viro@zeniv.linux.org.uk, jack@suse.cz
+Cc: linux-fsdevel@vger.kernel.org
+Subject: Re: PROBLEM: listmount treats zero file descriptor as sentinel value
+Message-ID: <20261210-behandelbar-skifahren-gesegelt-b6f675f6e8c9@brauner>
+References: <910ce48a-c982-4c6f-91c3-ec723c3c4452@nic.cz>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -61,14 +59,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <43983966-5807-4267-a81d-02e9fea2d7fc@leemhuis.info>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <910ce48a-c982-4c6f-91c3-ec723c3c4452@nic.cz>
 
-On Fri, Dec 04, 2026 at 12:24:26PM +0100, Thorsten Leemhuis wrote:
-> So I thought I'd
-> at least tell you about this, maybe some prodding from your side might
-> help -- or maybe you (or Christian, who's CCed) might know somebody who
-> can evaluate if those changes are safe to merge.
+On Fri, Dec 04, 2026 at 10:33:08PM +0100, Erin Kalousková wrote:
+> When mnt_ns_fd in mnt_id_req is set to zero (which is a valid file
+> descriptor), it gets ignored and current mount namespace is used
+> instead. This behaviour is very much unexpected, considering there are
+> file descriptor sentinel values (negative; e.g. -1).
 
-I've picked up Marcin's fix.
+I think we should add LISTMOUNT_BY_NS_FD and STATMOUNT_BY_NS_FD (same
+bit in both system calls):
 
--- 
+- with the flag mnt_ns_fd is always used, including 0
+- without it nothing changes
+- the flag together with a non-zero mnt_ns_id is -EINVAL
+- STATMOUNT_BY_NS_FD together with STATMOUNT_BY_FD is -EINVAL as
+  mnt_fd and mnt_ns_fd are the same field
+
+Care to send a patch?
