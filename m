@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911414;
-	b=BzjycDn0+ZURMmLisRJilQciiNdUuWXWuLQEdaC7+hQQQg5cWCOkGAVeu0fBE5RLRzT4
-	 7NfpFbebH2GwIatwb6ohB1WiWbThjsi6H9l1BMJmfpuG9rvhVxLDrFYKGWyg8tvObEiPd
-	 B1OjQLfRtHxSpsXv8J4MRkZncFvaRw+cU7MEnduvEr0ZDqNY81cIeg8126oXW7nEqA53z
-	 LzCq+6lEcy3baVD8WDYvh3Y2I/jGIQ/zPkNjWhGPOpxFFhsiKhEJWKP+QATh0SkcjJOMi
-	 Xmr8MbY2aBDI4TgyTUwGb/J6eHCwPiG+MpOEOblEl1ffbd/3DWbtNAozh3I+852ahkg==
+	t=1796911415;
+	b=UOH4a8Z/sNGX2M6pfC4ta/mu1+ltT9QOFsWx2N1i+ZtHiP5fdsuKrLGx32JRvqgjRJto
+	 KZaD24UyoMm4I/A1voavwYcmu/9VR93MihpRx7FhJlzN3WiqyO5pAQIE3CkvppqBf0IHl
+	 2Tk2utf6mGKlLgde2V32onjZ+uD8bLSIG3awjH445BWr0Kzi0IJms4FIEv5Kq5K6j98+N
+	 zj6TPWop4eXkUpzsb4TkB65ZLl3Z/0/NOQ/rdeY1apN0KTxcbJ8XMghET9P1FbUhGSoTB
+	 E4ik04PWge0S11IW8CiJR0hT2uRTuG39mpmtBYfbL1Z26DdrNO2XsZoVBHMgoB+rnjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911415;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=kxRmWV2peopERIRClcHxA8n3KO3V2q+hNKE2r1sLZ5k=;
-	b=lJd/5dWDSl8nkYu+63cDfbSCwZNTSx31DMlFPuN45onMSliKF0qpF/7kNk5pYGdKdzrx
-	 lujSRrlfGoeZFMqNrStG4sKzpK44xkb7+JxUJt3yqjO34mPFoCtNx0RK0m3h8o0ROB7+t
-	 n9zwz1PTb02tP88LqxubiMIqyRZn3mfY57Kn7D2WcsL9rm0fuB1UynvxTurKZlGVTOgmd
-	 GvAllhX6JNIaZez0GUfVKVejz0VQQMCNfhzKDWyTu92T/UnUKIictXlWNBT8PasN34+9a
-	 R0SffkbdQm2ctNj5UZLcAnzLzl/iNdfNhydi9YLLKmBE9TutGrVVn2VUrQ3RST7W1eA==
+	bh=CBb6MOYMHZ3Twm5h/BDOMuLlkR26HR/xXAloexFVW+8=;
+	b=eIp/aGpkY4mxKkN82rhv/R9W1kI62Whpq5JK8fz76DRWJmLr+2rktmrBmM55PEOJZdHP
+	 sANlBkIuiazliUnJ7Vuf4QxsBrbzkeU+Z5RSwUNTP3awfeecLtWcXeRSlQvFYtmkvo+DU
+	 P0H7b03umZg+G6/2PYXpB6bNfWwwsUwW924vm3Z2j/lnAwpLaKYewLuFvx/vtuJ9Zyvq0
+	 8ZdpEJB1Cnns/SH/pND1EiWBJg269/pOnx0FTJL3ol3ZNGWRSbppL4uqN3dhooQVntTJw
+	 2J+oSqI1FQLYQBUg6LCUVKLKnhQJlu5rb5MBz11J26V752YNM4Mfpgi5nzr5kGgxa/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+WzRYNO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsJX8JKS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8CBF606A32E
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 14:03:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B59D0606A32D
+	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 14:03:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+WzRYNO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75E7E1F00A14;
-	Thu, 10 Dec 2026 14:03:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsJX8JKS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C1851F00A20;
+	Thu, 10 Dec 2026 14:03:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796911413;
-	bh=kxRmWV2peopERIRClcHxA8n3KO3V2q+hNKE2r1sLZ5k=;
+	s=k20260515; t=1796911415;
+	bh=CBb6MOYMHZ3Twm5h/BDOMuLlkR26HR/xXAloexFVW+8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=H+WzRYNONrz3gwFyvdUoJTt85QQ8wudwJoIAEUA0R3NuBo/xcFb0zAOIiEhPa1vv+
-	 r26dEy0iYEjYz6sLnLRDE77bV8qRUhxoWG+Ip1CUMJOvA0r7W/I9rwTrhvRR4zXLX7
-	 zNZ9dz2jPSe+oy6HyiGSO9Z+1Nre7HmDwuQAHsPVYfAUVnOgir8gt1s4YwLP961K2y
-	 nSs9WdxKTCJWk7fryoznS13t6LWQA6RxfJBzAPWbSrNPLBAjNNKh9fP/WdwfWVQTrL
-	 beuYzmING2lewO3bEmVnPZ65UPRCAqlPaHuRJQy7fUPVGJjBJn/7+hyqRYunMxuoF/
-	 bsHvJjFarzJNA==
+	b=gsJX8JKS1dei7qRXgJXGYwjsrQAb1l19N7x0v32pjNSxy9epE2byYIr8ZnwPg1GSi
+	 yJfqs5hvwCKf07086IMUxM9d8VPuBTP8idNYn3+PSa5+g1JMOuccMiD6fg0TGjb9mv
+	 RpUdbSTQXyrwe9lvn5KsWkprb6GBHKz/YXx6cTCpYB4fPobwEjfh2wVFygu7+yHJW+
+	 t7+yc4HwlFalba3xuelyvWgd+7SyHMdHAEydF1I+IU2/q3vgkx9zbkjKvgxe3kXIj8
+	 RBc8ygSTkuRhzd5QjWS3tWElBgxnZSnl8+8w6n3JrBqRpoRchHNtExHepKVke/L/CI
+	 o/97+7hcnXuKw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Thu, 10 Dec 2026 15:01:38 +0100
-Subject: [PATCH 24/32] ext4: mark a directory when it has ended
+Date: Thu, 10 Dec 2026 15:01:39 +0100
+Subject: [PATCH 25/32] xfs: mark a directory when it has ended
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-work-readdir-kbuf-eofpos-v1-24-966b75e45e57@kernel.org>
+Message-Id: <20261210-work-readdir-kbuf-eofpos-v1-25-966b75e45e57@kernel.org>
 References: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
 In-Reply-To: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>
@@ -62,62 +62,121 @@ Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
  linux-fsdevel@vger.kernel.org, Shakeel Butt <shakeel.butt@linux.dev>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1461; i=brauner@kernel.org;
- h=from:subject:message-id; bh=5JnsOzX5+zsowijoMjLauDRmrgmV5XBgPgIjdcqK2Bg=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGrD2Kn2zY/iRRnaZTlOyG2TVZrRgorpqwRk/5
- uoj+UfWjmCJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxqw9gAKCRCOsFbVPuyx
- LdthD/4sicxIf9qPhpYkeoouLc+cL1Imoa2WcwoBFS9nJZKfsGH8F1/paZ2XBG30nJxET9RIn/H
- A2Hal2PFL5ZQm9JkGTP9pNawhBs+MiZfewn94bLGjT21ouWeHYeS36anxhEuKwrsydgTVJomn9v
- uDeI4aJVCu4XQd0Nycz0dASew2x+zWnso2EH22dh98T2zmEsCv6X4gzd4ygyobYjmg3slB5xu4v
- y+2FfDjn2quJgmu9muRJOvWOQ6g5CSaEYWbODOY7yxMvsUtJuJFnQaEN4gO0/BPPeFUi6uDGk91
- 2HcuNCn+qWnUbscWxzICTsuBnZyM0Uh10ilpqiLWDBbzDp0EkHUvNgWzfXvjq981gTDubhWcOFU
- /bP1556y8Q0a9k7xDlZazgm2+d6BgQwNdTt+GxReJ9X4YG0d44YXO1aAG0nfpK1ZTU6o6AnCo+N
- ok7gAkS46UYitKHUi2n5D1M435s+VJFhqmb3cpkpgxhB6CNA/v6dv9ct2OkWj+CunI55pNkoS+L
- MJLD2rcR/nLL5AldWLcehfxSdYY3yNq44RBYg6sfErYr9uLC6LBLfkZrAL8kM+WftiYAm7h/JaK
- vEMVRzv7zwkPVQKHd1cWXei8feva1ZTudIdyn2FPIpm1fg4J3lNTV2rbw0wgTdFdslWnlh5plHb
- ed8tNcHeVzuxl+g==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3181; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=v/tBGxtkrm3NiTuis8QpVD0jHEYuz7NDKGo98u30xEs=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGrD4WD3j+bi2oVWY4oDUm6qoKKMQuhbvJPnjj
+ 5eD5EfiLw+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxqw+AAKCRCOsFbVPuyx
+ LWs+D/98i7SbRFwLeeCSDV8mQLRP70DkTjijKHv8kihOzzKpnyJeMZGdEHIvDWeSuTzWDT2V6UQ
+ 3MNV0hMBePWIdxiDkRIop5re1QkG0yEekd1OeNkR6+5N9VGfkUakc7lG8Tz3r1yTmfh9bcnHUFr
+ NQMCMdH0Qpk2HFXe95ioJt0mnLHesu+7Z20gwo0hi2TgDmo5shCnnCHYIPURgjTheVBQzuGiuCS
+ W/DPDbMo1C7mdUKtzTEDHnUKzFigKlCvGtB08mym8frTFzJavpPlOc8aRWfAHmmeKRNZrFGVrGd
+ 7qd/ztZHVq8sEy0LIeR3MRr4M5VWUc8bZ6kmNBuwdSereaQ07XG05bDjW+zNdJdK8z74XCZOV86
+ Oaq/qkvXtXvg5oxBH4tiJ/oVL5syjTYE7ASIeKPcOKam7G45OAuXK4v7DjuxAzVcFoZAzGZqIPp
+ sKUuIohKNXqPPv8xYqV6fOFi2Ffd3wSnouZxPfzKEUabxpCQIE0ajqknJnVZlsY596u1u5JE+We
+ 1PTCgXx02nTKh/YYJ8+Qoz0MGHIATOqp4ofj3jx9jIhp8rirQHkzBw4tQzoHp+JRXU4wi3xBmAx
+ SkmzmEy4FPVZn/uKFl0uhdKdWQKjuMBkH7DQf+P7N5+S/vywScsCedwtr5LPg3vjrAvbF/aNJpS
+ eRp3o5clAgkK+ww==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-ext4_dx_readdir() parks a directory that was read to its end at
-ext4_get_htree_eof(), which follows the same rule as dir_eof_pos() for a
-directory with FOP_DIR_EOF and FOP_DIR_EOF64. Set ctx->eof there and opt
-in with both so getdents doesn't ask again.
+Set ctx->eof where a shortform, block or leaf directory runs out of
+entries or where the position is past its end already, and opt in with
+FOP_DIR_EOF.
 
-What userspace sees doesn't change and ext4_dir_llseek() takes the end
-position of an htree directory already. A linear directory keeps its
-byte offset at the end as ext4_llseek() caps it at s_maxbytes. With
-dir_index a directory that outgrows its first block becomes an htree.
+A directory used to end at the dataptr of the block behind its last
+data block and ends at INT_MAX now. No entry starts there, that would be
+in the last eight bytes of the 16G data space. generic_file_llseek()
+takes it.
 
-The place is from Linus' test patch (cf. [1]).
+The places at the end of the three formats are from Linus' test patch
+(cf. [1]).
 
 [1]: https://lore.kernel.org/gmail-patch-mxgoihdn.ilzwl7hr41q9@linux-foundation.org
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/ext4/dir.c | 2 ++
- 1 file changed, 2 insertions(+)
+ fs/xfs/xfs_dir2_readdir.c | 17 ++++++++++++++---
+ fs/xfs/xfs_file.c         |  1 +
+ 2 files changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/fs/ext4/dir.c b/fs/ext4/dir.c
-index c82e8e6da2b7..c2cc241ddc51 100644
---- a/fs/ext4/dir.c
-+++ b/fs/ext4/dir.c
-@@ -639,6 +639,7 @@ static int ext4_dx_readdir(struct file *file, struct dir_context *ctx)
+diff --git a/fs/xfs/xfs_dir2_readdir.c b/fs/xfs/xfs_dir2_readdir.c
+index 577f7a581043..59685460bf25 100644
+--- a/fs/xfs/xfs_dir2_readdir.c
++++ b/fs/xfs/xfs_dir2_readdir.c
+@@ -65,8 +65,10 @@ xfs_dir2_sf_getdents(
+ 	/*
+ 	 * If the block number in the offset is out of range, we're done.
+ 	 */
+-	if (xfs_dir2_dataptr_to_db(geo, ctx->pos) > geo->datablk)
++	if (xfs_dir2_dataptr_to_db(geo, ctx->pos) > geo->datablk) {
++		ctx->eof = true;
+ 		return 0;
++	}
+ 
+ 	/*
+ 	 * Precalculate offsets for "." and ".." as we will always need them.
+@@ -130,6 +132,7 @@ xfs_dir2_sf_getdents(
+ 
+ 	ctx->pos = xfs_dir2_db_off_to_dataptr(geo, geo->datablk + 1, 0) &
+ 								0x7fffffff;
++	ctx->eof = true;
+ 	return 0;
+ }
+ 
+@@ -154,8 +157,10 @@ xfs_dir2_block_getdents(
+ 	/*
+ 	 * If the block number in the offset is out of range, we're done.
+ 	 */
+-	if (xfs_dir2_dataptr_to_db(geo, ctx->pos) > geo->datablk)
++	if (xfs_dir2_dataptr_to_db(geo, ctx->pos) > geo->datablk) {
++		ctx->eof = true;
+ 		return 0;
++	}
+ 
+ 	error = xfs_dir3_block_read(args->trans, dp, args->owner, &bp);
+ 	if (error)
+@@ -229,6 +234,7 @@ xfs_dir2_block_getdents(
+ 	 */
+ 	ctx->pos = xfs_dir2_db_off_to_dataptr(geo, geo->datablk + 1, 0) &
+ 								0x7fffffff;
++	ctx->eof = true;
+ out_rele:
+ 	xfs_trans_brelse(args->trans, bp);
+ 	return error;
+@@ -368,8 +374,10 @@ xfs_dir2_leaf_getdents(
+ 	 * If the offset is at or past the largest allowed value,
+ 	 * give up right away.
+ 	 */
+-	if (ctx->pos >= XFS_DIR2_MAX_DATAPTR)
++	if (ctx->pos >= XFS_DIR2_MAX_DATAPTR) {
++		ctx->eof = true;
+ 		return 0;
++	}
+ 
+ 	/*
+ 	 * Inside the loop we keep the main offset value as a byte offset
+@@ -487,6 +495,9 @@ xfs_dir2_leaf_getdents(
+ 		bufsize = bufsize > length ? bufsize - length : 0;
  	}
- finished:
- 	info->last_pos = ctx->pos;
-+	ctx->eof = ctx->pos == ext4_get_htree_eof(file);
- 	return ret < 0 ? ret : 0;
- }
  
-@@ -687,6 +688,7 @@ static int ext4_dir_open(struct inode *inode, struct file *file)
- }
++	/* Only a full buffer stops with a block and short of the end. */
++	ctx->eof = !error && (!bp || curoff >= XFS_DIR2_LEAF_OFFSET);
++
+ 	/*
+ 	 * All done.  Set output offset value to current offset.
+ 	 */
+diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
+index f7e474161c22..f11848720717 100644
+--- a/fs/xfs/xfs_file.c
++++ b/fs/xfs/xfs_file.c
+@@ -2250,6 +2250,7 @@ const struct file_operations xfs_file_operations = {
+ };
  
- const struct file_operations ext4_dir_operations = {
-+	.fop_flags	= FOP_DIR_EOF | FOP_DIR_EOF64,
- 	.open		= ext4_dir_open,
- 	.llseek		= ext4_dir_llseek,
+ const struct file_operations xfs_dir_file_operations = {
++	.fop_flags	= FOP_DIR_EOF,
+ 	.open		= xfs_dir_open,
  	.read		= generic_read_dir,
+ 	.iterate_shared	= xfs_file_readdir,
 
 -- 
 2.53.0
