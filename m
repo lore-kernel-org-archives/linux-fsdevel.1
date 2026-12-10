@@ -1,62 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895221;
-	b=1UpRpo1VWTkpyjuZ4UihgDzGg10dQT5j74lfuOAC7qmHUtZNtF4jTB5YxfWOmhxWebho
-	 qUGwln68uxzpO3n3OE98vFPhoVWH/CtjVFZ6ZnmK3xLfVXbTzEwyITXOrYmuMurSa5Jzn
-	 s8J08NXoGrTZtRKxMPcaJTZe4s/pRiLr+FkUqRWMJlTnreAbHVQz7rlSvzl/L8UlmpV9b
-	 YSE7w7INfVBuYJZniYCk3VM9WW5yi8di9lhwfZHUJRVRLDJVKUDDSamut2mJiChKN8moA
-	 Oa7u7cbR8N4uKEcKmg78GceQ2tJyJjEait/PGzG+nVb59PD0O+A69aLk1KDyEXVsIHA==
+	t=1796895259;
+	b=1G6Pa5h3GlCpBjCqn5BT24I6wJLuIa52jvmKyh1DSzEa5uPGSPTpaQav+irw1CeQL/7L
+	 hDZcbMb1FsiCn97nPTpUff4nMmtE5i0z89tMPKN2oW6715MJTqC2GRp7s17DSODcoUTjk
+	 tyWXi9xtn35T2p1hbL2CPcCgiOOZok5z6PTP0XEHhrg5VLwkSPxVIGZRHMJw6Pgcu/x3a
+	 3ejf273NkmFuYMpmXNzlLqaAZIsJlkexhukw+5UJ35rGbibS1hFTdxGCjLyfFOdKysGJR
+	 Vx/Nh671OXmAn5k4YZpxKRfXtXwcNHzmcPL8MM5S3rCT256xzgMPLXSZpYS0s3XeE8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895221;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=dpIb3umezz1RvQpZ68dIXaJyJTplAkRR24VNeKlkoJ4=;
-	b=Q7q8RqsKwhQTJJA2O/stkgXJ1WweAYHfOiH+gbXmfL+tDOeliWc1Ef5xdQaAtqZ0z71d
-	 U0srs1cpQg0tNiWnR5trNU5QBLoxUcidLzlh8Z+dQFNfatSlsdL8ItSQI57RaXbYSnj9W
-	 ZBrtdjepENpcyeVTTC8tCZpbtUREd4nPXGgJSSI4WPMzcCHw3aZFqBB5VsQaXnqeY6uTr
-	 bSOvJl4YFpjuqrkI8vGMpI6pUs7qt+rhpMrR/A4CTy5Xs0wCMGm0+0rM2LVQZLuFfHcbc
-	 w4amCRKRaaRkkNw/MhITIpmbl89WqNj7tzF5U8T3+WBXnokeMOlhlT0UYLHqGKHg1NA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895259;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=dpxsv0eCzNHI+XxRpm+bfAypkzNReVzEVsUjO4sA1qg=;
+	b=KUoaXI+sShNxOnak+VEqZh1bcIiAqClz3zSWKP5zU/cKj4aSWlfyOh8tMLDBe8kkrwMw
+	 IFB7V7VV6xmIRs5fGXD9KDnn6Ii+IGutFi1J/0Aarx3tE7uhxdM6iw09p+1l81NdmxK0X
+	 idPiC2ATB0xh9ZbWqDAoMSPt/Yyt+2Bkb5WBv4MbTexXPgpI7mwv7k8cSPWw43v11ugW4
+	 ecbHKU2xeC9PqBMaV8vFkkxXwQ/uZLzUd45NK5np/ibGw7W3M9OZRb8yv6/Sj/iRei6P0
+	 1Sch02S6pGfaDG6WEfzDu7HtgnnIvz9UBAKgqpAEKp0thRziAOfYWb7A0gVT0ERk/wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDl6HGFV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=14.137.139.23
+Received: from frasgout11.his.huawei.com (frasgout11.his.huawei.com [14.137.139.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2222606A31D;
-	Thu, 10 Dec 2026 09:33:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDl6HGFV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 855C81F00A04;
-	Thu, 10 Dec 2026 09:33:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796895221;
-	bh=dpIb3umezz1RvQpZ68dIXaJyJTplAkRR24VNeKlkoJ4=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=eDl6HGFV5Xjy3yFb7v6ooieqDryEAy8ku9Do3hwWIZ+xxsEo1ArOS+zkaFCGVUOWX
-	 17VcP5MvDcqkExsYbojTk5LN8mdSLOQP0Buwtq2geL9RcLJxWm80Un69o12v4bo2hn
-	 1nhL2rzTLDa6J/X62mbTKQBoVOraAhDHdxDzwXcek1Sf1I2pqLaUkb3XsBQXjHdCct
-	 7CvJi3KaEHi6jCstX0bNohrHHgmaEAIYS3aRqSMsi5zmSrtZxE5qyFQfrdqCyZBOcm
-	 bN5Go1jKtqjlig8iGrGI8ColxmU2ZBWBdUOJIWldk/Pym1z3t6wgsHXs3RWMTFf7Cz
-	 ZASa5NYeiQ76g==
-From: Christian Brauner <brauner@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Tejun Heo <tj@kernel.org>, 
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
- Chengming Zhou <zhouchengming@bytedance.com>, 
- Johannes Weiner <hannes@cmpxchg.org>, 
- Reinette Chatre <reinette.chatre@intel.com>, 
- Babu Moger <babu.moger@amd.com>, driver-core@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, 
- linux-kernel@vger.kernel.org, kernel-team@meta.com, stable@vger.kernel.org
-In-Reply-To: <20261203113949.1415267-1-shakeel.butt@linux.dev>
-References: <20261203113949.1415267-1-shakeel.butt@linux.dev>
-Subject: Re: [PATCH] kernfs: check the active count only before a node's
- first activation
-Message-Id: <20261210-feuerzeug-lieben-anfragen-1cd14c90c7e8@brauner>
-Date: Thu, 10 Dec 2026 10:33:36 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21BF0606A31D;
+	Thu, 10 Dec 2026 09:34:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21BF0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.18.224.196])
+	by frasgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jlSDb36Snz1HCdW;
+	Thu, 10 Dec 2026 17:33:03 +0800 (CST)
+Received: from mail02.huawei.com (unknown [7.182.16.157])
+	by mail.maildlp.com (Postfix) with ESMTP id 6B95C404A2;
+	Thu, 10 Dec 2026 17:34:08 +0800 (CST)
+Received: from [10.224.107.86] (unknown [10.224.107.86])
+	by dep2_app1 (Coremail) with UTF8SMTPA id nRC2B0D2Ot31cRpru6oKAA--.5174S2;
+	Thu, 10 Dec 2026 10:34:07 +0100 (CET)
+Message-ID: <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
+Date: Thu, 10 Dec 2026 10:33:38 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -66,39 +51,126 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+ mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+ samitolvanen@google.com, atomlin@atomlin.com, akpm@linux-foundation.org,
+ wufan@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
+ stephen.smalley.work@gmail.com, omosnacek@gmail.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-api@vger.kernel.org,
+ linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org,
+ selinux@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ bpf@vger.kernel.org, zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+ eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+ pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de, mjg59@srcf.ucam.org,
+ pmatilai@redhat.com, jannh@google.com, dhowells@redhat.com,
+ jikos@kernel.org, mkoutny@suse.com, petr.vorel@gmail.com,
+ lennart@poettering.net, kgold@linux.ibm.com, linux@weissschuh.net,
+ Roberto Sassu <roberto.sassu@huawei.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261209030904.GC2380@sol>
+Content-Language: en-US
+From: Roberto Sassu <roberto.sassu@huaweicloud.com>
+In-Reply-To: <20261209030904.GC2380@sol>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+X-CM-TRANSID:nRC2B0D2Ot31cRpru6oKAA--.5174S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxGFyfAw15GF13ZF43GrWrGrg_yoW5KrW8pa
+	yagry0kwn5try8C3Z7A3W7uF4rZ3yrJ3y3GF18XryrZws8Grn2vr1xKa1j9a4UGr4rXFy7
+	Ars0gFy5KFWqyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxV
+	AFwI0_Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
+	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
+	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AF
+	wI0_Wrv_ZF1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
+	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26rWY6r4U
+	JwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
+	0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
+	Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0
+	EksDUUUUU==
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAgAJDWsaHmtFUQACsU
 
-On Thu, 03 Dec 2026 03:39:49 -0800, Shakeel Butt wrote:
-> Writing 0 and then 1 to cgroup.pressure hides a cgroup's pressure files
-> and shows them again with kernfs_show(). If a PSI trigger is written to
-> one of these files at the same time, the show can hit this warning:
+On 12/9/2026 4:09 AM, Eric Biggers wrote:
+> On Mon, Dec 07, 2026 at 03:45:40PM +0100, Roberto Sassu wrote:
+>> Digest lists are retrieved from the default path, a file or a
+>> directory set at build time and changeable at run time through sysfs.
 > 
->   WARNING: fs/kernfs/dir.c:1480 at kernfs_activate_one+0xe6/0xf0
->   Call Trace:
->    kernfs_show+0xa8/0xe0
->    cgroup_pressure_write+0x17c/0x220
->    cgroup_file_write+0x17f/0x440
->    kernfs_fop_write_iter+0x20c/0x2d0
-> 
-> [...]
+>  From what I understand from looking at the actual users of this API in
+> your git repo (which were not sent out for some reason), this feature
+> opens the file /etc/digest_lists at runtime through LSM hooks for file
+> operations (e.g., bprm_check, file_mmap).
 
-Applied to the vfs.fixes branch of the vfs/vfs.git tree.
-Patches in the vfs.fixes branch should appear in linux-next soon.
+I haven't sent out the use cases patch set, due to the already high 
+number of patches in this patch set, and so that people focus on the 
+actual mechanism before looking at the rest. I can post them together 
+with the next version, if you prefer.
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+Yes, the Integrity Digest Cache internally reads a file or enumerates 
+the entries of a directory when its users query it from their LSM hooks 
+(e.g. bprm_check_security, mmap_file and file_post_open for IMA).
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
+> This seems like a very bad design choice that will cause a huge number
+> of problems.
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
+Could you please be more specific?
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs.fixes
+> If this feature is really needed it should work via a "push" model
+> instead, where userspace explicitly loads this data ahead of time via a
+> UAPI for that purpose.  That's how everything else works.
 
-[1/1] kernfs: check the active count only before a node's first activation
-      https://git.kernel.org/vfs/vfs/c/38b65714c72c
+That is how the old IMA Digest Lists/DIGLIM worked. Unfortunately, it is 
+not the most efficient design, because it forces you to load all the 
+digest lists in memory, since you don't know which ones will be used.
+
+The Integrity Digest Cache solves this problem by loading the digest 
+lists on demand, and by making them evictable at any time together with 
+the inodes.
+
+> The concept of dynamically loading "parsers" via a custom in-kernel
+> re-implementation of modprobe also seems broken.  If they are so
+> critical that they are needed for the real modprobe to work, then they
+> should just be built into the kernel.
+
+It is not a re-implementation of modprobe. It is an alternative way to
+call the finit_module system call, with arguments allocated by the
+kernel rather than user space.
+
+At the very beginning of the boot, modprobe cannot be used, because
+there are no digest lists yet to appraise it and its shared libraries.
+Loading the parser module directly from the kernel solves this, since
+the parser module is verified with its own module signature and does
+not need a digest list.
+
+It would have been great to build all the required parsers into the
+kernel, but Linus objected to parsing RPM files in the kernel [1]. This 
+is why I left the rpm parser [2] out, and allowed it to be loaded from a 
+separate kernel module, so that Linux distributions can keep their 
+existing RPM headers.
+
+In case there was a misunderstanding in the discussion, the RPM parser 
+does not unpack packages or verify signatures: it only reads the file 
+digests and their algorithm from the RPM header that user space stores 
+as a digest list. The parser is minimal (about 200 lines) and was 
+formally verified with Frama-C.
+
+Beyond appraising a full Linux distribution with the rpm parser, the 
+Integrity Digest Cache enables a variety of use cases, as I explained in 
+Documentation/filesystems/digest_cache/use_cases.rst (patch 20). I hope 
+to settle on a good way to support external parsers, so that we can 
+focus more on the Integrity Digest Cache benefits.
+
+[1] 
+https://lore.kernel.org/all/CAHk-=wiU24MGO7LZ1ZZYpQJr1+CSFG9VnB0Nyy4xZSSc_Zu0rg@mail.gmail.com/
+[2] 
+https://github.com/linux-integrity/digest-cache-tools/blob/dev/kernel-parsers/rpm/rpm.c
+
+Roberto
 
