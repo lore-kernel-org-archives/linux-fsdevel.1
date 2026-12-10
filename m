@@ -1,47 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894687;
-	b=R2QkiFTB9KLRg/78cschRa9MTSVA8FqeZPgCQM8ELlbTWCAb9r7BbdVE14m/YtnEwuFZ
-	 hwnh5vWryf9ieR+LvOY6ZsxXyqkm7fx6kfELiTu30eb3vkPZy+mZetuqbEejRnPC/Tno+
-	 NoN/MWSVyQc0nqx8ZoGvErBmqO+PTF3FwS/g2ltkswY0eviYFd1EspWddss1S3BPr8QLI
-	 thTorttpsN2pMZiWw2+ooqYfnAT6swd81AZA6ztAPJ3FvdMvzu0mTnGuc4xLDPj0VzjrG
-	 JO0tBva0VG8LJuEJULdsGylcKIfCAs/sU1gGmcPEFQQwWylp5Quu5ASDOddwSRdCYZA==
+	t=1796895012;
+	b=KjXKQehU7iTRvA+6W9VOejpcRNHj4jlroGEuAlRPh87MOXEB/TuOfVoDvd1/R+e9cSp1
+	 YcDZnp6kWou8u6wXbNyZC+iOOtmFEeZrMJqBecnmWKgBhBpGSBZWwL+SFclA6IpVrKjxg
+	 U+GU0HEUFXsOKLPRytx2xWe8Msibl+i7mjX+sWUQPEEM0gSG8UgtBhoF/E2VibB8bj/Rc
+	 ZNJf1G8NZpNCZJEfmGKWUipCHvR2jIA/Sav9/fPbvS30y4bRlB7fJIyucC3QmIBGTJjsp
+	 i0NSW24s/tY290dTa1QgIHzeY3q9uYZm74rMZwPRZcbPVlqANKKQ5adVn9S85KR2Yog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894687;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=EDTdTjEURx1g5UPGN85pRTqhs8afC4/YXIVkWncFJOQ=;
-	b=ldtt7Eufp6ALOoehMgv7Nkwuq3ih9248R6TCHHIfwvNnVqvhe3EFGS8GHFH9pchWyh2X
-	 ZSh1zWDsgYOd+whXPL3zSbQzwmvcli6ry0kP35tqHTEEmhumpuVL4+TGgypBvNdBl3618
-	 xj21EvAb0aRYjV6nvQlFssTkTIMRujgsgmfV2w0dnNLMym1hx2xY9MYWjl8PvaQiKqhz9
-	 cA2nlsaN++z9rkMy6wJ0aMrAw+xGRZNEaivQPP6jkXEA8DqC2Uo1W1Bw3FL7nXVuMeDWO
-	 Y8Dgt8nuznC/m9wWIBV6oi7ZUMz7TqbW5yEt01rwhzBw7DhYSoZMw1cgi2+0MpOpYsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895012;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=CU1DQxJZjNOZ36D/vlytvU/fmydwegewlHvV++ilOmY=;
+	b=NUyy0UlqLDLZwyrOk81Ha/kKqRyg20THJbN5O0k5PPYM6KJKiP3fGDo2tTixjoUcgxfl
+	 agpsN153OGDrSpAGh7hLcS3HY3iGJHeODef9yoR9QNSXXwWKFJLCWaZhatlfnW7L70tCN
+	 80qGctxKWvOX5wTTKAch+5ZbnW4zg1qcRnPUkuQWQ2iDuGkis2KRZI3upyc1GN7V63531
+	 3SsTE5yunkU2faesz5X4JAWlfVwky6lEMtmubrdaNZUm1z/dRoatFoY+wOcNUy9ibRgYH
+	 9d9daETCI12rC6uxHsFw5zUYEHf3Y52Z855wddojyybcZIbZ8kIdhAhEz6fbODk7Nww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.94.104
-Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAd3LDP9;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB868606A31D;
-	Thu, 10 Dec 2026 09:24:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB868606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jlS2H4YqYz1rqYp;
-	Thu, 10 Dec 2026 17:24:07 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id BE1044056F;
-	Thu, 10 Dec 2026 17:24:37 +0800 (CST)
-Received: from [10.174.178.164] (unknown [10.174.178.164])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpXTbxproJITAg--.22339S3;
-	Thu, 10 Dec 2026 17:24:37 +0800 (CST)
-Message-ID: <cda28297-1e40-4c25-b41b-acbda5562058@huaweicloud.com>
-Date: Thu, 10 Dec 2026 17:24:34 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85903606A331
+	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 09:30:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85903606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAd3LDP9
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-498f5fa5103so1054806f8f.2
+        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 01:30:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796895011; x=1797499811; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CU1DQxJZjNOZ36D/vlytvU/fmydwegewlHvV++ilOmY=;
+        b=qAd3LDP9QQ1O2t7355H8eC5Y5egY5qKcgQ4eAo+qL57ljQYvq7aXBTpcwKefa/LPTD
+         KTlioP5LjUphNftZsw2EkYcAA2FZfoic2/BXs598qBh9V51Ew/TutNtp0abSOpZcC1Qf
+         iwMfWPppeq4N3z+x42df8ERzaDx0c8j5+GpOiqtf2s91p0q4D4klGbw1ECBBMqw6ja5l
+         /IkyWJ8ZZ8Zi46PIPo+0eWZa99yW5kQ2sujOSs/1hdLlxnRTXUE731yGyApBJzWXwU5x
+         aNcRgXjf0ov42dyy+bI+uJtb6PEZcflff1wxEBn7wMnel38goZ+Y8V6QCuNruXP1R7/A
+         Yqrw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796895011; x=1797499811;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CU1DQxJZjNOZ36D/vlytvU/fmydwegewlHvV++ilOmY=;
+        b=o4Hma+Ro0j13NAeyAaN9mQWZ4MCmdWGvvnVWNzAS4tGglf3gHnnGa+sbRjGHL6p+zd
+         fOQgaY07ztii5utA0dXIiLhfKNiDQ4ecTXtZ7PYkxDKTmIv6pa8+MYQrOsFj3nBaV9K2
+         oSl166FKGDIph6/C3rPb3oCgm+Q3hfoDBRVZ9N1l/Xn+pg1HH5H2ENC7xQpgwoe47bcF
+         3id44W9Obo4tai7Yh+eheDedDC4vZ1ui8hPZB6tuKuTXqIelwsML9kIaMPNMAArb/I//
+         vMgGTtlHz6GFzBjbIWqA0PZ38GBMelfeUVVCiYLxVwtRNDHu/bmRwqhq2JS/P68lEp58
+         19EQ==
+X-Forwarded-Encrypted: i=1; AL+hErE1ADs+qY1fOS0hUPgeyu733I8dyUoQbj5oXbu1WLgepUrdoX2qmKNcCGiwwPRio5CEM6DNp6hPcRknPFJ8@vger.kernel.org
+X-Gm-Message-State: AB4q+uEA3KcLR5RNuyNKxzfSYJA9vjdN4hRs9TjrMbQV8BDBqJjSoYMV
+	lHpn6IzGROEsRFDqgoj2x7KRnKY7I89gScU0P639DpkWEdegXuFR2JvU
+X-Gm-Gg: AZFdTZfmGE7QqTgwBFWmgTFnQMvRKJA+OaMcBBWGiysiKA4FYoc8Uti4Cz5hq+H+bzx
+	HjnWGAby8ALfWKDVBKCtNN0GZpxarU4wqA8sZD5CPeIcHRVR030h7GsH6wKp9dJ5x3hIw2pbyS4
+	ZY0mCIWutsmyQg+3GkJEMONZqNnBZQyhrgoIkpXgA+2f5w/XLoehZGH27KFT8Bvy+Mu8/ct8bbl
+	KxvYWEtDZlNk53P6pA3iU1ZdZz1oIuFIJIoPEEcjjM9rIkEfpasODF78Rlhiw35CCX6Q/ckYeq9
+	85vF08WPLntcQtwv/j3T+7MmXl632ueXWaX3hZvm4kAeZN6u9li/f/MHSJ5mNRNpxSSIb885kVv
+	RrC8IjzcQf9iEbFB46jM4ABodpcpGbrdElKrW7mhpE1O/NTWwPuB3pB7/YZSEleGwarEXQQ/H2b
+	DnjEU2deRkc5+QUz46x3kkrD5HXcQFsPQ9l8nTqa7pL6JB9oNRQAQFrUy/kkl8ok9qr6d2Ugwwz
+	zxm/LN2tW3dyhO0su6Z3zmX5fTDNLJN7Mom+RRJnf4LabulDcOKWy4eyeEJMP1zoyj8GX2OMwm7
+	PTBQl+ysx3c8kAWiDjuchfPFfyoj9lGdk5TotccMfpgidQ+rnhV3Zrjgbp400dkdAQ==
+X-Received: by 2002:a05:6000:4509:b0:4dd:f692:abfa with SMTP id ffacd0b85a97d-4e03fc98d1dmr6506491f8f.7.1796895010732;
+        Thu, 10 Dec 2026 01:30:10 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e167dce64dsm6626168f8f.15.2026.12.10.01.30.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 01:30:10 -0800 (PST)
+Date: Thu, 10 Dec 2026 09:30:08 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Al Viro <viro@zeniv.linux.org.uk>, brauner@kernel.org, jack@suse.cz,
+ gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+ johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
+ linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
+ shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
+ harry@kernel.org
+Subject: Re: [PATCH 2/3] seq_file: let the opener choose the first buffer
+ size
+Message-ID: <20261210093008.759315d3@pumpkin>
+In-Reply-To: <20261208222408.67218-3-usama.arif@linux.dev>
+References: <20261208222408.67218-1-usama.arif@linux.dev>
+	<20261208222408.67218-3-usama.arif@linux.dev>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -51,173 +108,201 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iomap: cap DIO reads at the last block of the file
-To: Carlos Maiolino <cem@kernel.org>, Zizhi Wo <wozizhi@huaweicloud.com>
-Cc: brauner@kernel.org, dgc@kernel.org, jack@suse.com, djwong@kernel.org,
- hch@lst.de, linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org, yangerkun@huawei.com, chengzhihao1@huawei.com,
- houtao1@huawei.com, yi.zhang@huawei.com, arsenova@a7snv.com
-References: <20261205011151.3117141-1-wozizhi@huaweicloud.com>
- <axpeL7ftRbqG0GzY@cronus.toxiclabs.cc>
-From: Zizhi Wo <wozizhi@huaweicloud.com>
-In-Reply-To: <axpeL7ftRbqG0GzY@cronus.toxiclabs.cc>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgDnzpXTbxproJITAg--.22339S3
-X-Coremail-Antispam: 1UD129KBjvJXoW3XrWxXw4kCFykWr4UCr4fuFg_yoW7Cw43pF
-	Z8Ka4SkrnYgry7Gr1xZF48Aa4S9w4rJF1UXryrWry5uws8JF1SgFy8KF90vay8Gr1kCa1Y
-	qFsYga4xGr1UA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvC14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s
-	0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xII
-	jxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr
-	1lF7xvr2IY64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY
-	04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
-	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
-	b7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0x
-	vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAI
-	cVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kf
-	nxnUUI43ZEXa7VUbGQ6JUUUUU==
-X-CM-SenderInfo: pzr2x6tkl6x35dzhxuhorxvhhfrp/
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
+On Tue,  8 Dec 2026 14:23:33 -0800
+Usama Arif <usama.arif@linux.dev> wrote:
 
+> The first read of a seq_file allocates a PAGE_SIZE buffer, and a record
+> that doesn't fit makes seq_read_iter() free it and try again with twice
+> the size.  sysfs_kf_seq_show() needs PAGE_SIZE for ->show(), and with a
+> smaller buffer it forces that overflow until the buffer has grown to
+> PAGE_SIZE.
 
-在 2026/12/10 16:09, Carlos Maiolino 写道:
-> On Sat, Dec 05, 2026 at 09:11:50AM +0800, Zizhi Wo wrote:
->> From: Zizhi Wo <wozizhi@huawei.com>
->>
->> __iomap_dio_rw() only rejects reads that start at or past EOF. A read
->> that crosses EOF keeps its full length, so the bytes past i_size are
->> still processed, and a hole among them is zero-filled into the caller's
->> buffer with iov_iter_zero(). Those bytes are reverted after the loop and
->> never returned.
->>
->> The extra work also costs performance for every iterator. For a
->> user-backed iterator it can also fail: if the pages past i_size are not
->> writable, the read returns -EFAULT instead of the bytes it did read.
->>
->> Cap iomi.len at round_up(dio->i_size, i_blocksize(inode)) - iomi.pos.
->> iomap_length() bounds every extent operation by iomi.len, so nothing
->> past the last block is read or zero-filled.
->>
->> i_size = 8K, block size = 4K, read at offset 4K with length 8K:
->>
->>               0           4K           8K          12K
->>               |            |            |            |
->>    file:      [============|============]
->>    request:                [============|============]
->>    returned:               [============]
->>    old:                    [= 4K data ==|= 4K zero ==]   <- extra zero-fill
->>    new:                    [= 4K data ==]
->>
->> Use i_blocksize() and not the device logical block size. With
->> IOMAP_DIO_FSBLOCK_ALIGNED, i_blocksize() is the unit iomap checks.
->> Without it the unit is the bdev logical block size, which is only
->> known inside iomap_begin and can differ between mappings (xfs rtdev,
->> btrfs multi-device). Rounding up to i_blocksize() is still correct:
->> those filesystems reject a block size smaller than the device logical
->> block size, and both are powers of two, so the rounded length is a
->> multiple of it.
->>
->> Truncating the caller's iterator would give the same bound but is not
->> safe: btrfs and gfs2 reuse it after a partial read and i_size may grow
->> between attempts, so the part beyond i_size must stay in it. Capping
->> iomi.len leaves the iterator untouched.
->>
->> Signed-off-by: Zizhi Wo <wozizhi@huawei.com>
-> 
-> This looks good, but I'm really interested on how this has been
-> identified?!
-> 
-> For the patch:
-> Reviewed-by: Carlos Maiolino <cmaiolino@redhat.com>
-
-Thanks for the review!
-
-We found this while working on P2PDMA support for AI workloads on our
-platform — similar in spirit to NVIDIA's GDS: letting NVMe DMA directly
-to/from GPU HBM and bypassing DRAM. HBM pages are exposed as PCI P2PDMA
-memory and plumbed through as bvecs, and nvme_queue_rq() does the bus-
-address translation to issue the peer-to-peer transfer.
-
-The key constraint is that *P2PDMA pages are device memory and must not
-be touched by the CPU*. So we have a patch that makes the generic
-iterator helpers refuse to copy/zero into such pages: iterate_bvec()
-breaks out and returns a short count the moment it sees a P2PDMA page.
-The check applies to every P2PDMA provider unconditionally.
-
-Normal DIO never exercises this, since userspace doesn't hand the kernel
-a P2PDMA-backed iter directly. To cover the in-kernel submission path we
-wrote a small .ko that builds a bio with a P2PDMA bvec and submits it
-through DIO. Most cases worked, but one didn't: a read whose length
-extended past i_size returned -EFAULT instead of a short read of the
-valid bytes. Tracing it, iomap was zero-filling the tail past EOF via
-iov_iter_zero() (bytes it then discards after the loop anyway), our
-P2PDMA break fired on the first byte of that tail, and the whole DIO
-read came back as -EFAULT.
-
-Interestingly, the dma-buf DIO series ran into essentially the same EOF
-edge case and dealt with it in iomap_dio_hole_iter() as well — Yun Wang
-reported that reads straddling EOF into a registered dma-buf failed as a
-whole, and fixed it by detecting iter->pos >= dio->i_size in
-iomap_dio_hole_iter() and stepping over the tail hole instead of calling
-iov_iter_zero():
-
-https://lore.kernel.org/all/20261125171600.4053585-1-arsenova@a7snv.com/
-
-That said, I think the real root cause is that iomap is doing
-unnecessary hole processing past EOF in the first place, which is what
-this patch addresses.
-
-For a normal userspace read this never shows up: the buffer is almost
-always a plain writable mapping (malloc'd memory, a regular writable
-mmap, etc.), so the "wasted" zero-fill past EOF just silently succeeds
-and the extra bytes get discarded afterwards. You'd only see it on
-exotic buffers — a read-only mmap, an unmapped tail page, etc. — which
-is why the extra work has gone unnoticed. P2PDMA made it visible because
-for us that step is required to fail.
-
-Finding it was honestly accidental, but the fix is correct independent
-of P2PDMA :)
-
-Thanks,
-Zizhi Wo
+seq_printf() could try to allocate a larger buffer before calling
+vsnprintf() if there is unlikely to be enough space for the output.
+I'd guess that most seq_printf() output less than 80 chars, so maybe 100?
+Or make seq_printf() be a #define with a loop so that the real function
+can return -EAGAIN to request a retry of the write having allocated
+a larger buffer.
+Clearly the allocate can't sleep so you still need the outer retry as
+a fallback, but it will work most of the time.
+You might need a list of buffers - yes I know the code is complicated
+already.
 
 > 
->> ---
->>   fs/iomap/direct-io.c | 10 ++++++++++
->>   1 file changed, 10 insertions(+)
->>
->> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
->> index f00b0841fdd0..b1a6583b57fb 100644
->> --- a/fs/iomap/direct-io.c
->> +++ b/fs/iomap/direct-io.c
->> @@ -738,10 +738,20 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
->>   
->>   	if (iov_iter_rw(iter) == READ) {
->>   		if (iomi.pos >= dio->i_size)
->>   			goto out_free_dio;
->>   
->> +		/*
->> +		 * Reading or zero-filling past the last block of the file is
->> +		 * pointless, and the zero-fill can fail with -EFAULT on an
->> +		 * otherwise valid short read. Cap this call at the end of
->> +		 * that block.
->> +		 */
->> +		iomi.len = min_t(u64, iomi.len,
->> +				 round_up(dio->i_size, i_blocksize(inode)) -
->> +				 iomi.pos);
->> +
->>   		if (user_backed_iter(iter))
->>   			dio->flags |= IOMAP_DIO_USER_BACKED;
->>   
->>   		ret = kiocb_write_and_wait(iocb, iomi.len);
->>   		if (ret)
->> -- 
->> 2.52.0
->>
+> Let the opener set the size of the first buffer and have sysfs ask for
+> PAGE_SIZE, so that the default can shrink without every sysfs read on
+> 64K pages going through 4K, 8K, 16K, 32K and 64K buffers.  Unlike with
+> seq_preallocate(), the buffer is still allocated by the first read or
+> seek, so sysfs files that are opened only for writing, or never read,
+> don't pay for it.
 > 
+> Since the first allocation now uses m->size when it is set, clear it when
+> growing the buffer fails.  Otherwise the next read would retry the size
+> that just failed, even for a record that fits the default buffer, and
+> fail again where it used to start over at PAGE_SIZE.
+
+Aren't all reads of the same device likely to be the same length?
+
+David
+
+> 
+> No functional change intended.
+> 
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> ---
+>  fs/seq_file.c            | 32 ++++++++++++++++++++------------
+>  fs/sysfs/file.c          | 10 ++++++++++
+>  include/linux/seq_file.h | 15 +++++++++++++++
+>  3 files changed, 45 insertions(+), 12 deletions(-)
+> 
+> diff --git a/fs/seq_file.c b/fs/seq_file.c
+> index a4644cdda7e646..f4acbb8f9f2d35 100644
+> --- a/fs/seq_file.c
+> +++ b/fs/seq_file.c
+> @@ -39,6 +39,14 @@ static void *seq_buf_alloc(unsigned long size)
+>  	return kvmalloc(size, GFP_KERNEL_ACCOUNT);
+>  }
+>  
+> +static char *seq_alloc_first_buf(struct seq_file *m)
+> +{
+> +	if (!m->size)
+> +		m->size = PAGE_SIZE;
+> +	m->buf = seq_buf_alloc(m->size);
+> +	return m->buf;
+> +}
+> +
+>  /**
+>   *	seq_open -	initialize sequential file
+>   *	@file: file we initialize
+> @@ -99,11 +107,8 @@ static int traverse(struct seq_file *m, loff_t offset)
+>  	if (!offset)
+>  		return 0;
+>  
+> -	if (!m->buf) {
+> -		m->buf = seq_buf_alloc(m->size = PAGE_SIZE);
+> -		if (!m->buf)
+> -			return -ENOMEM;
+> -	}
+> +	if (!m->buf && !seq_alloc_first_buf(m))
+> +		return -ENOMEM;
+>  	p = m->op->start(m, &m->index);
+>  	while (p) {
+>  		error = PTR_ERR(p);
+> @@ -137,7 +142,11 @@ static int traverse(struct seq_file *m, loff_t offset)
+>  	kvfree(m->buf);
+>  	m->count = 0;
+>  	m->buf = seq_buf_alloc(m->size <<= 1);
+> -	return !m->buf ? -ENOMEM : -EAGAIN;
+> +	if (!m->buf) {
+> +		m->size = 0;
+> +		return -ENOMEM;
+> +	}
+> +	return -EAGAIN;
+>  }
+>  
+>  /**
+> @@ -207,11 +216,8 @@ ssize_t seq_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+>  	}
+>  
+>  	/* grab buffer if we didn't have one */
+> -	if (!m->buf) {
+> -		m->buf = seq_buf_alloc(m->size = PAGE_SIZE);
+> -		if (!m->buf)
+> -			goto Enomem;
+> -	}
+> +	if (!m->buf && !seq_alloc_first_buf(m))
+> +		goto Enomem;
+>  	// something left in the buffer - copy it out first
+>  	if (m->count) {
+>  		n = copy_to_iter(m->buf + m->from, m->count, iter);
+> @@ -244,8 +250,10 @@ ssize_t seq_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+>  		kvfree(m->buf);
+>  		m->count = 0;
+>  		m->buf = seq_buf_alloc(m->size <<= 1);
+> -		if (!m->buf)
+> +		if (!m->buf) {
+> +			m->size = 0;
+>  			goto Enomem;
+> +		}
+>  		p = m->op->start(m, &m->index);
+>  	}
+>  	// EOF or an error
+> diff --git a/fs/sysfs/file.c b/fs/sysfs/file.c
+> index 02b98c109bbd1b..52be3f93e02b40 100644
+> --- a/fs/sysfs/file.c
+> +++ b/fs/sysfs/file.c
+> @@ -79,6 +79,12 @@ static int sysfs_kf_seq_show(struct seq_file *sf, void *v)
+>  	return 0;
+>  }
+>  
+> +static int sysfs_kf_seq_open(struct kernfs_open_file *of)
+> +{
+> +	seq_set_initial_size(of->seq_file, PAGE_SIZE);
+> +	return 0;
+> +}
+> +
+>  static ssize_t sysfs_kf_bin_read(struct kernfs_open_file *of, char *buf,
+>  				 size_t count, loff_t pos)
+>  {
+> @@ -224,6 +230,7 @@ static const struct kernfs_ops sysfs_file_kfops_empty = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_file_kfops_ro = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  };
+>  
+> @@ -232,6 +239,7 @@ static const struct kernfs_ops sysfs_file_kfops_wo = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_file_kfops_rw = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  	.write		= sysfs_kf_write,
+>  };
+> @@ -253,6 +261,7 @@ static const struct kernfs_ops sysfs_prealloc_kfops_rw = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_no_splice_kfops_ro = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  	.no_splice	= true,
+>  };
+> @@ -263,6 +272,7 @@ static const struct kernfs_ops sysfs_no_splice_kfops_wo = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_no_splice_kfops_rw = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  	.write		= sysfs_kf_write,
+>  	.no_splice	= true,
+> diff --git a/include/linux/seq_file.h b/include/linux/seq_file.h
+> index 834daff48b7da9..a74415e75214af 100644
+> --- a/include/linux/seq_file.h
+> +++ b/include/linux/seq_file.h
+> @@ -90,6 +90,21 @@ static inline void seq_commit(struct seq_file *m, int num)
+>  	}
+>  }
+>  
+> +/**
+> + * seq_set_initial_size - set the size of the first buffer
+> + * @m: the seq_file handle
+> + * @size: buffer size in bytes
+> + *
+> + * For ->show() methods that want at least @size bytes of buffer from the
+> + * start.  Call it from ->open().  The buffer is still allocated by the
+> + * first read or seek.  No effect once the buffer has been allocated.
+> + */
+> +static inline void seq_set_initial_size(struct seq_file *m, size_t size)
+> +{
+> +	if (!m->buf)
+> +		m->size = size;
+> +}
+> +
+>  /**
+>   * seq_setwidth - set padding width
+>   * @m: the seq_file handle
 
