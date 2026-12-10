@@ -1,90 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930934;
-	b=xpgA3NBTklCU0A9uuAMknuDHgRg9s9gh5yCB/gcbyugotIqgsAPHUaJ9fyYGi8PQTpvs
-	 xu/kRyVjbXfx0EDrypYQwgxFd2LjLp9UF6xJYw89V0+ZLkMV1mE/yp/Fn3vZfWb0JbRKs
-	 9d8pVKSlE+D2936wZ7nRa9VNI9QPWEFD3htW5tCm6UavW560RCafrOhrH9euR8hXfHvif
-	 /uYJlcmGQ1JVJQQ+KNpIEtj0ZE6uV5bKgEoGZu8xiBbxM3kDssKoYKpH41eR/x2NPtx4a
-	 R388Ee0l2/XHICcOtS1xOKiWqSdKCVueX9Iu1C2F69Dyuvu+gb2CTjAcvDO+BkVGitw==
+	t=1796930935;
+	b=1PZdx740SEYk65zFYH93EsxJVhRE21R4U+U/bwq2I6A+c8y7xuOJPf3lh3pXdeTNxzyN
+	 gdJQA9rc2Ey3JcIeuuZTIUHZyD3r+JiLWub9lATbrF68omavEh4dUV8lgZ5XCzGr8HaCT
+	 IkUEKu4joVZIFH6uyMx3NA4C4HbXV4al/JjL3bAZGEk2fHuxIPAFgG6oSvQEyW+aXZtm1
+	 GWqabJ0eweFPuz+3ZP6UyP/K4DIiXtq9aAtMNy1xRZwZDYs+gewiIIBmxMV0M7Y+TNhzq
+	 7QxTPEt6vAyPm+VN7CI4VoRhxEqJKBf16hLGGzTo2PsG2YLEcmTYnmOxdYufW9F2ClQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796930935;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=Cpka63E+3eHZG75eI6oTAIFhWBGSDAi7xIQkWuYuF2U=;
-	b=aQpL23sk8UCPwQ3JJIvumtvMUuCKdmJd1ArErm9Hd6UVJRAEJUIssPH8FofLX+bp9OCF
-	 BZD6/Ve08bd9Zo1a2aWkH+E3HNlsDF5Q38Bsbgn5oxOv2c/UU0kyUGURl3etvUVmMzCB+
-	 OMfzv/OhGBIVdoIVT2yb4VnScch8OXA49jwe2CQQkSosyRcf6IYe3QftIdrJPK5FoTDQk
-	 mYe4GjT9DHgRr4pPqxrnp4JD2pRxKKLTmeR1N12pubbzstthRiftL436dj+mdODvu1SXz
-	 UrGNd8/DmH+/o9kyRJGJ/2h0s6XffDLJdy0/ZSEXeYoojHEjkykmkCqHcVqWeeRbSNA==
+	bh=MYte5NuGhNev6eQw1/58t8YpcruOty0r4dz0a2NZSVY=;
+	b=SYahAfGH0sOVAw4VOK9+qALKyOJ89buNnrluPcSpBnanIM+hG31xYNRE5GMh0abhkpjm
+	 +GIaAKKY/sJbEDUvjD6H0UfKVNcO78EDEgf8DGI9YGY5N2UFJF3gnFlIbPuWQUZbw5eFk
+	 veCv5nmx8G9ALhD+v/k41iGIN8O/f/uwesraSEtjcI8+HENv0JWyY99+UZgA8AJuZ8izb
+	 32bjakfBG/VQUrdYNd+ecPE0K6H4e9blrzpbaQBCW6KknTUGjcS8BgmXMjp4Fzwi0+N2x
+	 nbOkFKmdXP210RxkJb32qJrdRRtwq60g64Zjcp+w+ge5ifvawAgAwOZKdOJtPRDwcqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Klty6oyh;
-	arc=none smtp.remote-ip=209.85.160.53
-Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nEhzCAFS;
+	arc=none smtp.remote-ip=209.85.160.54
+Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8717060A3819
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 19:28:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8717060A3819
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 548C060A3822
+	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 19:28:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 548C060A3822
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Klty6oyh
-Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-4cde21f3efcso6118fac.3
-        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 11:28:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nEhzCAFS
+Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-46556b9e02cso9904fac.1
+        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 11:28:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796930932; x=1797535732; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796930934; x=1797535734; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Cpka63E+3eHZG75eI6oTAIFhWBGSDAi7xIQkWuYuF2U=;
-        b=Klty6oyhEoLbo/ynRQLLTm8/ylCB7Y/IVpmS6+XVqeDTbg2JnCasLDiSEmPRfu3N5V
-         mvdXTJ9rtTE0P6ohL6xHwE6FCrERbJ4UoEONGUe4Cq5MKj4iq+3c6WBxgLVyAvA5oRRa
-         VaZwmH+fcENyM1gH7zXpWOgYlDQDgX2931UMoLcApwiWsZFuRbyDa1l4GWoiJBUfSAgi
-         3VHWykcCotnsdx3OEJW6f+QLt8GV5/N3j+M0nsMrA+nNJP6NF3ZhPioowuFivFNuNiXM
-         ts3RpwSdYbwpaYW8unZYbC+huJL7+2t4n8vwZUHdD1YyCcYhHUi4K2w09kOTW8o6m6fK
-         5Gyw==
+        bh=MYte5NuGhNev6eQw1/58t8YpcruOty0r4dz0a2NZSVY=;
+        b=nEhzCAFSg4tv11OSMU1sK7hDj5qAryjlJIf338bonVA6O1PUMX17hVEBErpxoFtSDQ
+         u99tsucHOFaV8ciedUSlYAjwji/Ln6Ke5k0xkfhdIQVzAWrfxAocpbjVqTR43VHfEZQf
+         zw1dbc0xnNi2Bcsh1NoqQK8OueEoIpZQOjakjQJJV99rPVI6k9YFrdN+PTbZQ0LuGzSJ
+         Vd3IwcNByhLSRvyXhm6a1P6qxxyHOq8z557RvBrfbKRcjsQxucp2dpgXXHBnjvwKnezx
+         YoWRHoslmr2FZidnV3YH44BR8WDjsoMVKaEPbohhc6a9Lda/vFTY0eXvavYQEEwo4NdM
+         J73w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796930932; x=1797535732;
+        d=1e100.net; s=20260707; t=1796930934; x=1797535734;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Cpka63E+3eHZG75eI6oTAIFhWBGSDAi7xIQkWuYuF2U=;
-        b=DPA5pGxDgfyK8IkEzc2bbnyh68fTcGDuyEScpm80yBmznE3Tq9yaTGlZ7pDue0Iew8
-         3ZUCTARhcEaUqOnnVAFigRQdybZnWEi/oJRCmISz5vJUpaZPigdFBwNneir5zaf4FoHZ
-         +uDXs2jU+PZpUX3hjpPmp0Mv5+mjGmyIvoNmTQ99sGb+nhw8IYUNMTAORwlJ5O4Kdi2t
-         C/m2JcoW9w6fiFfOCUgbSIfi/qIMZU3dpWDhWtASeymNvq2fDiiyYh1MSLqB52h04bAS
-         p3lYjOC9IXDqFdkFrX9YWJxuN0tTCkWdg+v2iy9JMFQndwl83nMudu1791xFf+401+GL
-         4szg==
-X-Forwarded-Encrypted: i=1; AL+hErGeeynH1JVES2wEdsBy4DuVflcFs07MQClvmQKAE14RONiuJw9X66h44amPlrtr45YYPLHZyEWculBXtVBl@vger.kernel.org
-X-Gm-Message-State: AB4q+uEb8upLBpiUirZvjCBfZFOjVPF2rqdB0e9uR7pdlKs/Y7uNdLEp
-	dGtd2VusVh2xWOaB3RjpxBj4yuEOrmSkCdO2jgWk1e9obtWB3/49xpIO
-X-Gm-Gg: AZFdTZcvFnysVwJ7m+d2hxLsQe6eKShYZVgp6flBdjVQOYfJ9gjJMIf+DEWta/fPenL
-	eUKCP0q2ddBPntaJ5v4OCIR1W/Beok7srmy/7bncTGfeYaCBn1xHC9WeKagI8vrRENIdp9whh3u
-	on5Cjwy/QUYlyJk0XU7zDDtyb7urZIbDE1+Cu+cgD4CzhFQcx5Yz8qQnILd9yt+Tsgnr7D8+C5m
-	Q31ZTTax8tta5QPpKiIWeng6cT4o1Ed7gRVYdRZQ4BUu3AbDwlReFKIY2Wc+SAziUE7q1m8vZQq
-	hUerwdUL9euEsLWgGdpeOsB40WRCteYEnQ84fXYcRbAYsXglCa1JriWyUZUXHcViE5NtYe/JtqX
-	SFS6ql34UqnCDbrAu8X+oJAyA3WO77cuBBFuaMmMNETcC2d2OftkF/XPqtsTd8L24B3ooUvPOmO
-	jtltFOP0l60vjVtyyIS1R85q5eOEAtyCLH7in69zzVI97/e74JgnqZqvRU00L/aYIBJVEJXWmUf
-	kWq9ske1e1ZTFwshojekDUma7bQYTr06Xx2kxtQUE94w9KHCGSUmZflvsuRzPHN3ZsaKvZ5nR6g
-	lQoeWGirf9abrp8npQATayReIeWGAYGRgw/v+BNpZULVtnPaQcVouCT/LCTdADCVi4nX6MQpnbd
-	WD7Sm1Sp6o6EM+16U89GloZSXv/lcXxcQ94xRbGI3X2+vpiXyaiLvYsJkbmXrAmksbFNGFAKRfl
-	rSXt2TrYUO4QJKf9/xLCVgWRxhk8jdWM2enyvFMEGXgjZ0cOZXiCqi7WU86DVCB/Cic2mR1AlhA
-	+AA
-X-Received: by 2002:a05:6870:b020:b0:4bb:350c:c1d2 with SMTP id 586e51a60fabf-4fac3481f97mr104679fac.29.1796930932266;
-        Thu, 10 Dec 2026 11:28:52 -0800 (PST)
+        bh=MYte5NuGhNev6eQw1/58t8YpcruOty0r4dz0a2NZSVY=;
+        b=n/c6Noj9yQYTLoqk8tFpLDfjhJdw7DfnR41Ophnkw52LJFw6KDoGGoXCXmfJvLI1Dv
+         50Tnjc0cU30T9JY0hOTjBXeeck401x00uSlDLq2AIrF8F6aTz8PEqPWstKUHfJdKlQ2b
+         k+TLrczdxITa4APxlS68ZNOlBPxaKA3himRvr1nf7/XJ5XK/AvYO+OTBj/1JIrLOZvXB
+         9inV3jwzkN0VudwYzjshkEKzXYBseUndyBKLpV2GXGbFiULEZdR8UiBtb+Pu5TFbdRr0
+         CW2kf6Gnc8Slv1jiEawVkLTy6Xo6cXvifzxQfTgmFaHFx5BD+Pmswdwo216UdfDneiki
+         Ciig==
+X-Forwarded-Encrypted: i=1; AL+hErFuZuHepZlH4lj/Y52fcr8MouqAzQuAcAhJZDunAlaWZ85QFoOcqhpoTDULI4b4BbHq6GnpPOMxvO5zl7vt@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/U2jPZfMPB1AmTZyJyNw7ci1ZOkj3BntCnmHUY4LiJNyCewZh
+	spG1gAA7XyPkNqjhL1kL+e3i+Y/cz2Qs5vtQC7haKIxWX991+CFSly2N
+X-Gm-Gg: AZFdTZed31lan87r0T0LQsRRYx+UY68OcXisnsr5D+rTKzzO89Xjdv6tYlYR23c/hTc
+	C4nE/YvhHDybpiZlbqTsyxXARbzrB7dvFxL6eCpBAJRcJSqHveMwSSTCk1jQRwa0rtckxCoAgmM
+	bO9swruKSL1frlW7HMZla+QURB6jcfq5pid8pucIJSXXeUIGL1dTrAALxbpDLLShrcaLcLIUFuX
+	rDJrjpwgaxHXCppNatO9W6WhrFiBH+BXtBXBz7oYjzLq44ed97ITfZsjnkuoAOC5hPjX6ZQ6YjU
+	yY9151+/lfwPYr2n/7PrqNmNuQntQ0SmaWobHaLZSDaiQFfbIW+8m561S78TxvX5hX0DxfHtE3o
+	LO6TNkrWkpT5HIEWGckOomdTERnWVGEw8E37Itt4eqXshSg8nAwVqORCUbVhzN2MoHZTXhrxB1X
+	2ICS5vd+/ezTnghHR9mbFTPy5xgKduaCu3BTu/WYFx4j/bQY7qt+HHaHdyLhiBXAsX8GnjSlVjZ
+	Ex5qLlIvXCiLmPNSxNNYDnG9PWGECdKQ9rquNRaRFvShgfpj3W2fUMm+JsRZSKXyI33Fs3lcvaM
+	f9UR+bjkmsTPIKh16gKsY8w+mLuKwhVQrb2+jimyIgzp1kUZ84FuNqnI2ba0q99XP0KQclHjFiN
+	5DAcTedXAEIVmBwgrIX3fqb090Cf3ZGqnQxBiuYtfiwRxzza0o+WdiPadJ1PgbIXkbTdUiwh+Mt
+	gSPWwdIIsCC8eSC1hqjqPf0ENw4T+4k8CdXdDaH6Zto3iWXccIz6qw3B0CwAwGfxJnXscqDg8sk
+	S3M
+X-Received: by 2002:a05:6870:6b06:b0:48f:e0f6:bd51 with SMTP id 586e51a60fabf-4f7af5dc1d3mr2655503fac.38.1796930934222;
+        Thu, 10 Dec 2026 11:28:54 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fad331c452sm845fac.0.2026.12.10.11.28.50
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fad331c452sm845fac.0.2026.12.10.11.28.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:28:51 -0800 (PST)
+        Thu, 10 Dec 2026 11:28:53 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 10 Dec 2026 12:28:36 -0700
-Subject: [PATCH v2 6/8] tty: forward io_uring commands to drivers
+Date: Thu, 10 Dec 2026 12:28:37 -0700
+Subject: [PATCH v2 7/8] io_uring: allow device commands to use unbound
+ workers
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -96,7 +97,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-submit-serial-framed-tx-v1-v2-6-60c1edb6974d@gmail.com>
+Message-Id: <20261210-submit-serial-framed-tx-v1-v2-7-60c1edb6974d@gmail.com>
 References: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
 In-Reply-To: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
 To: Arnd Bergmann <arnd@arndb.de>, 
@@ -128,126 +129,211 @@ Cc: Jens Axboe <axboe@kernel.dk>, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-TTY file descriptors share the TTY core file operations. Add an optional
-tty_operations callback for io_uring commands and dispatch it on TTY
-and console file descriptors, as for ioctls.
+A command that waits for a physical device can occupy a bounded worker
+while unrelated file I/O waits for a worker. Let file operations opt
+their blocking uring commands into the unbound pool. Keep the existing
+classification for regular files, block devices and other commands.
 
-Reject new commands after hangup, but forward cancellation of outstanding
-commands to the driver that accepted them.
+For a linked command, the preceding request can install the fd or
+populate a registered file slot. Look up the file when the command
+becomes runnable and use the same file for worker selection and issue.
+If the lookup fails, complete the command with -EBADF. Cancellation can
+walk a link without looking up files it will never use.
+
+Run an unhashed successor directly on the current worker only if it
+belongs to the same pool. Otherwise enqueue it on its own pool.
 
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/tty/tty_io.c       | 35 +++++++++++++++++++++++++++++++++++
- include/linux/tty_driver.h | 15 +++++++++++++++
- 2 files changed, 50 insertions(+)
+ include/linux/fs.h  |  2 ++
+ io_uring/io-wq.c    | 15 +++++++++++---
+ io_uring/io_uring.c | 58 +++++++++++++++++++++++++++++++++++++----------------
+ io_uring/io_uring.h |  3 ++-
+ 4 files changed, 57 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index ce4702a44d75..cdd7e7134bbc 100644
---- a/drivers/tty/tty_io.c
-+++ b/drivers/tty/tty_io.c
-@@ -90,6 +90,9 @@
- #include <linux/ppp-ioctl.h>
- #include <linux/proc_fs.h>
- #include <linux/init.h>
-+#ifdef CONFIG_IO_URING
-+#include <linux/io_uring/cmd.h>
-+#endif
- #include <linux/module.h>
- #include <linux/device.h>
- #include <linux/wait.h>
-@@ -456,6 +459,29 @@ static void tty_show_fdinfo(struct seq_file *m, struct file *file)
- 		tty->ops->show_fdinfo(tty, m);
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 5b3a100aba77..9cba4d013d30 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -1985,6 +1985,8 @@ struct file_operations {
+ #define FOP_DONTCACHE		((__force fop_flags_t)(1 << 7))
+ /* Never changes and is never removed, readdir of a directory takes no lock */
+ #define FOP_IMMUTABLE		((__force fop_flags_t)(1 << 8))
++/* Blocking ->uring_cmd() may wait on an external device. */
++#define FOP_URING_CMD_UNBOUND	((__force fop_flags_t)(1 << 9))
+ 
+ /* Wrap a directory iterator that needs exclusive inode access */
+ int wrap_directory_iterator(struct file *, struct dir_context *,
+diff --git a/io_uring/io-wq.c b/io_uring/io-wq.c
+index 9609ae50dbd7..717a224ec056 100644
+--- a/io_uring/io-wq.c
++++ b/io_uring/io-wq.c
+@@ -193,6 +193,15 @@ static inline struct io_wq_acct *io_wq_get_acct(struct io_worker *worker)
+ 	return worker->acct;
  }
  
-+#ifdef CONFIG_IO_URING
-+static int tty_uring_cmd(struct io_uring_cmd *cmd, unsigned int issue_flags)
++static bool io_worker_can_run_link(struct io_worker *worker,
++				   struct io_wq_work *work)
 +{
-+	struct file *file = cmd->file;
-+	struct tty_struct *tty = file_tty(file);
++	unsigned int flags = atomic_read(&work->flags);
 +
-+	if (tty_paranoia_check(tty, file_inode(file), "tty_uring_cmd"))
-+		return -EINVAL;
-+	if (!tty->ops->uring_cmd)
-+		return -EOPNOTSUPP;
-+
-+	return tty->ops->uring_cmd(tty, cmd, issue_flags);
++	return !__io_wq_is_hashed(flags) &&
++	       io_work_get_acct(worker->wq, flags) == worker->acct;
 +}
 +
-+static int hung_up_tty_uring_cmd(struct io_uring_cmd *cmd,
-+				 unsigned int issue_flags)
+ static void io_worker_ref_put(struct io_wq *wq)
+ {
+ 	if (atomic_dec_and_test(&wq->worker_refs))
+@@ -679,9 +688,9 @@ static void io_worker_handle_work(struct io_wq_acct *acct,
+ 			kcov_remote_stop();
+ 			io_assign_current_work(worker, NULL);
+ 
+-			last = io_wq_put_work(work, &linked);
++			last = io_wq_put_work(work, &linked, false);
+ 			work = next_hashed;
+-			if (!work && linked && !io_wq_is_hashed(linked)) {
++			if (!work && linked && io_worker_can_run_link(worker, linked)) {
+ 				work = linked;
+ 				linked = NULL;
+ 			}
+@@ -1113,7 +1122,7 @@ static void io_run_cancel(struct io_wq_work *work, struct io_wq *wq)
+ 
+ 		atomic_or(IO_WQ_WORK_CANCEL, &work->flags);
+ 		io_wq_submit_work(work);
+-		if (io_wq_put_work(work, &linked))
++		if (io_wq_put_work(work, &linked, true))
+ 			io_wq_free_work(work);
+ 		work = linked;
+ 	} while (work);
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index d8491f86e480..9320d3d1d6b1 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -358,20 +358,10 @@ static struct io_kiocb *__io_prep_linked_timeout(struct io_kiocb *req)
+ 	return req->link;
+ }
+ 
+-static void io_prep_async_work(struct io_kiocb *req)
++static void io_prep_async_work_file(struct io_kiocb *req)
+ {
+ 	const struct io_issue_def *def = &io_issue_defs[req->opcode];
+ 
+-	if (!(req->flags & REQ_F_CREDS)) {
+-		req->flags |= REQ_F_CREDS;
+-		req->creds = get_current_cred();
+-	}
+-
+-	req->work.list.next = NULL;
+-	atomic_set(&req->work.flags, 0);
+-	if (req->flags & REQ_F_FORCE_ASYNC)
+-		atomic_or(IO_WQ_WORK_CONCURRENT, &req->work.flags);
+-
+ 	if (req->file && !(req->flags & REQ_F_FIXED_FILE))
+ 		req->flags |= io_file_get_flags(req->file);
+ 
+@@ -385,11 +375,27 @@ static void io_prep_async_work(struct io_kiocb *req)
+ 		if (should_hash || (req->flags & REQ_F_IOPOLL))
+ 			io_wq_hash_work(&req->work, file_inode(req->file));
+ 	} else if (!req->file || !S_ISBLK(file_inode(req->file)->i_mode)) {
+-		if (def->unbound_nonreg_file)
++		if (def->unbound_nonreg_file ||
++		    (req->file && io_is_uring_cmd(req) &&
++		     (READ_ONCE(req->file->f_op)->fop_flags & FOP_URING_CMD_UNBOUND)))
+ 			atomic_or(IO_WQ_WORK_UNBOUND, &req->work.flags);
+ 	}
+ }
+ 
++static void io_prep_async_work(struct io_kiocb *req)
 +{
-+	if (issue_flags & IO_URING_F_CANCEL)
-+		return tty_uring_cmd(cmd, issue_flags);
-+	return -EIO;
-+}
-+#endif
++	if (!(req->flags & REQ_F_CREDS)) {
++		req->flags |= REQ_F_CREDS;
++		req->creds = get_current_cred();
++	}
 +
- static const struct file_operations tty_fops = {
- 	.read_iter	= tty_read,
- 	.write_iter	= tty_write,
-@@ -464,6 +490,9 @@ static const struct file_operations tty_fops = {
- 	.poll		= tty_poll,
- 	.unlocked_ioctl	= tty_ioctl,
- 	.compat_ioctl	= tty_compat_ioctl,
-+#ifdef CONFIG_IO_URING
-+	.uring_cmd	= tty_uring_cmd,
-+#endif
- 	.open		= tty_open,
- 	.release	= tty_release,
- 	.fasync		= tty_fasync,
-@@ -478,6 +507,9 @@ static const struct file_operations console_fops = {
- 	.poll		= tty_poll,
- 	.unlocked_ioctl	= tty_ioctl,
- 	.compat_ioctl	= tty_compat_ioctl,
-+#ifdef CONFIG_IO_URING
-+	.uring_cmd	= tty_uring_cmd,
-+#endif
- 	.open		= tty_open,
- 	.release	= tty_release,
- 	.fasync		= tty_fasync,
-@@ -489,6 +521,9 @@ static const struct file_operations hung_up_tty_fops = {
- 	.poll		= hung_up_tty_poll,
- 	.unlocked_ioctl	= hung_up_tty_ioctl,
- 	.compat_ioctl	= hung_up_tty_compat_ioctl,
-+#ifdef CONFIG_IO_URING
-+	.uring_cmd	= hung_up_tty_uring_cmd,
-+#endif
- 	.release	= tty_release,
- 	.fasync		= hung_up_tty_fasync,
- };
-diff --git a/include/linux/tty_driver.h b/include/linux/tty_driver.h
-index 26fd80dc39e2..fdd5334f507f 100644
---- a/include/linux/tty_driver.h
-+++ b/include/linux/tty_driver.h
-@@ -238,6 +238,17 @@ enum tty_driver_subtype {
-  *
-  *	Optional.
-  *
-+ * @uring_cmd: ``int ()(struct tty_struct *tty, struct io_uring_cmd *cmd,
-+ *			 unsigned int issue_flags)``
-+ *
-+ *	Handle an :c:macro:`IORING_OP_URING_CMD` submitted on a TTY file.
-+ *	When %IO_URING_F_NONBLOCK is set, the callback must not sleep. Return
-+ *	%-EAGAIN to have io_uring reissue the command from a blocking context.
-+ *	A driver that marks a command cancelable must also accept
-+ *	%IO_URING_F_CANCEL after hangup, when the port may no longer be live.
-+ *
-+ *	Optional: called only if provided, otherwise %-EOPNOTSUPP is returned.
-+ *
-  * @set_termios: ``void ()(struct tty_struct *tty, const struct ktermios *old)``
-  *
-  *	This routine allows the @tty driver to be notified when device's
-@@ -468,6 +479,10 @@ struct tty_operations {
- 		    unsigned int cmd, unsigned long arg);
- 	long (*compat_ioctl)(struct tty_struct *tty,
- 			     unsigned int cmd, unsigned long arg);
-+#ifdef CONFIG_IO_URING
-+	int (*uring_cmd)(struct tty_struct *tty, struct io_uring_cmd *cmd,
-+			 unsigned int issue_flags);
-+#endif
- 	void (*set_termios)(struct tty_struct *tty, const struct ktermios *old);
- 	void (*throttle)(struct tty_struct * tty);
- 	void (*unthrottle)(struct tty_struct * tty);
++	req->work.list.next = NULL;
++	atomic_set(&req->work.flags, 0);
++	if (req->flags & REQ_F_FORCE_ASYNC)
++		atomic_or(IO_WQ_WORK_CONCURRENT, &req->work.flags);
++	io_prep_async_work_file(req);
++}
++
+ static void io_prep_async_link(struct io_kiocb *req)
+ {
+ 	struct io_kiocb *cur;
+@@ -423,6 +429,17 @@ static __always_inline bool io_assign_file(struct io_kiocb *req,
+ 	return !!req->file;
+ }
+ 
++/* Device commands need the actual file before io-wq selects a worker. */
++static bool io_prep_iowq_file(struct io_kiocb *req)
++{
++	if (io_assign_file(req, &io_issue_defs[req->opcode], 0) ||
++	    !io_is_uring_cmd(req))
++		return true;
++
++	io_req_task_queue_fail(req, -EBADF);
++	return false;
++}
++
+ static void io_req_queue_iowq_tw(struct io_tw_req tw_req, io_tw_token_t tw)
+ {
+ 	struct io_kiocb *req = tw_req.req;
+@@ -456,14 +473,13 @@ void io_queue_iowq(struct io_kiocb *req)
+ 	/*
+ 	 * The file is looked up as late as possible, as it may be the result
+ 	 * of an earlier request of the link. This one is up now, and what kind
+-	 * of work it is depends on the file. If that fails, leave the error
+-	 * handling to the worker.
++	 * of work it is depends on the file.
+ 	 *
+ 	 * Not for a splice: whatever it writes to, it may wait for its input
+ 	 * for ever. It has to remain unbound work that isn't hashed.
+ 	 */
+-	if (req->opcode != IORING_OP_SPLICE)
+-		io_assign_file(req, &io_issue_defs[req->opcode], 0);
++	if (req->opcode != IORING_OP_SPLICE && !io_prep_iowq_file(req))
++		return;
+ 
+ 	/* init ->work of the whole link before punting */
+ 	io_prep_async_link(req);
+@@ -1585,7 +1601,8 @@ int io_poll_issue(struct io_kiocb *req, io_tw_token_t tw)
+  * hands out the next request of the link then. The caller has to make sure
+  * that cancellations can find the latter before it calls io_wq_free_work().
+  */
+-bool io_wq_put_work(struct io_wq_work *work, struct io_wq_work **linked)
++bool io_wq_put_work(struct io_wq_work *work, struct io_wq_work **linked,
++		    bool cancel)
+ {
+ 	struct io_kiocb *req = container_of(work, struct io_kiocb, work);
+ 	struct io_kiocb *nxt = NULL;
+@@ -1604,6 +1621,13 @@ bool io_wq_put_work(struct io_wq_work *work, struct io_wq_work **linked)
+ 
+ 		mutex_lock(&ctx->uring_lock);
+ 		nxt = io_req_find_next(req);
++		/* A predecessor can install the command's fd or fixed file. */
++		if (nxt && !cancel && !nxt->file && io_is_uring_cmd(nxt)) {
++			if (io_prep_iowq_file(nxt))
++				io_prep_async_work_file(nxt);
++			else
++				nxt = NULL;
++		}
+ 		mutex_unlock(&ctx->uring_lock);
+ 	}
+ 	if (nxt)
+diff --git a/io_uring/io_uring.h b/io_uring/io_uring.h
+index c8592f4ef510..1019e30717ea 100644
+--- a/io_uring/io_uring.h
++++ b/io_uring/io_uring.h
+@@ -206,7 +206,8 @@ int io_do_iopoll(struct io_ring_ctx *ctx, bool force_nonspin);
+ __cold void io_iopoll_try_reap_events(struct io_ring_ctx *ctx);
+ void __io_submit_flush_completions(struct io_ring_ctx *ctx);
+ 
+-bool io_wq_put_work(struct io_wq_work *work, struct io_wq_work **linked);
++bool io_wq_put_work(struct io_wq_work *work, struct io_wq_work **linked,
++		    bool cancel);
+ void io_wq_free_work(struct io_wq_work *work);
+ void io_wq_submit_work(struct io_wq_work *work);
+ 
 
 -- 
 2.53.0
