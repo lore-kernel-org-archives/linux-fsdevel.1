@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796945276;
-	b=kKtg+Hy99WjQ1miuh1rVCdLmqYIFRqGKuCo/y3Qy2tPWNxYA498zwbwyL6Fw7WhpVdDE
-	 4kGvxNzGwW5BpYezN/cre5vzScCBvVQPI3eIqtGtkisG8gamYn7FG1uwpxmElNJEh0HR8
-	 bNkmb9T0GU+/Yh7BM9N95VMrHR2G5vvugmdZoGG2+l34ZYOCfmL5bKxHNGWQxB+/3T9w3
-	 +TB11yht+KaVa2nBbQjI6FHPl8v5zJMDxKB1hAcUla2wM0zVIDAFmq7oNXHHWrW8JSuux
-	 V2BULloAEvzwBMwcsGUrRRGYQa+/yaG51wKIJqHLmyCbLPV8oXppSpFYqbtU0WkoGZQ==
+	t=1796945579;
+	b=kzgmJUkmp1s0IioCfiedjjdmje/NSEL4ZCTPi1xgw0mKAj/wjlWbYypTVYtYwgu8bIhd
+	 Vo0kJF9n6MXQ2HK8E/MLf0wYj3YsmDLbVZ4LYLA6tm8w5B9ptNrkyr9fdQsyD14jvxtof
+	 7wZAQc398v22gcUYLG0jNG4L/KjfFjse4i9wuzYj+7kUTkZCrvRbtSf3gxODq6YdqJxIT
+	 iFPtUYjbEDeqq+vyjEl6HZ0Qq3uCUtPhDgo23M9QJD5iAii6P1Ng4BWxtNzQ45gulaTXX
+	 oq6w+/nUa2pUOoCsUI36wVt7rgpeeDaPQjaELx/Ou01VS3G9OAJjW4glWTUZ+OVBBPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796945276;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2tqmJTJuD0wrSo05ZR1Kmv3jyNTV1DTqx5Nzx40rMGI=;
-	b=V1E430ACwywV6RiIIVUimXf+cdkTGg2ygaRaKNi9+uw9PNDDVnGQPTO8ysuujujMU6Qr
-	 +2u8UO0TjxyTF9TGMyV+OGk4Ug9w/vrdnF8fY4YQbBcT6uYwVlxuLLO7iZnj9MI6KCvG4
-	 EQkKHtDrXdAy2gAs6hDyrgSJfukYalGcM1BYnhBUszwAWSJUlERQBsQMYHIlUDMr+5RQx
-	 jvydVQgmYwC8Psw3CJZkG99aOxr4/mm2SR1LLSWD65Zn9Deyd2hgvmfyGrdRbULMcH8Dp
-	 uscJDvXfH+/ggqJhTyQUqDf16LTJcYK/Zmd1dCUN6U+B8+H+vo/7pCTRUVxtlVhOEQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796945579;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=OyXQGVWex5HrAYOo3ej8Yktj3hLZB3cfKjtc9A8OhvI=;
+	b=dqcWkusD0+LkXCAgNF+RcGcLHQtMafZVCMZgRszka5xAZlARRkxo4mWq/OSsfOZY+/om
+	 Dyt15SQS8AWPEX9xN1uerxsgKkixPkBL8KXWHh4P1pY0/6wVXHu1ZGzodl2ycMlz8ypkc
+	 hVvh48Y7mtmnyXhG0s42J6buofGdcT3BioVczwHx6s2KwNIvY4etHJKEfIe6CX3rEUMZY
+	 hcARvdjCOzeQ2VqcrSziWZaIAqeM0e6UifrjICQmI4/IOWaj96VwQRUqXOI2/eOFVSV6U
+	 ZqvFDv2Ueg9oioW7deu1jBwdArgbGovw1RdwxDwm4Mtq3Tl0jUf0lUJwVHAYPszyaQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	arc=none smtp.remote-ip=91.218.175.54
-Received: from mta0.migadu.com (out-54.mta0.migadu.com [91.218.175.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3bOGevf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA961606A327
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 23:27:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA961606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zQYySqKDCMzYhy5b34UHwyEaKPo5W2y7FYgjsn3HBRI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796945268; v=1; x=1797550068;
- b=WWy0iSTe0/K4oNjZGOxhmVpopCVPkYXlZC7QQEOyyTZOpXClNDEu+k5Q1BFp8PJHiSC4blsa
- 8kSF/BXeF/Vl6vsf8o6h9hDNSvd+J3V/mrZjFa4TDsLNe6ypLnXrczZJrSo+aRYgR8/CgFsp5uf
- YVXe0m/PykL/sf18EQdWqZG8=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3731109a462fc978;
-	Thu, 10 Dec 2026 23:27:48 +0000
-X-Mizu-Trace-ID: 3731109a462fc978
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 10 Dec 2026 15:27:47 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Christian Brauner <brauner@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Ian Kent <raven@themaw.net>, 
-	Jori Koolstra <jkoolstra@xs4all.nl>, "T . J . Mercier" <tjmercier@google.com>, 
-	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/3] kernfs: list directories without kernfs_rwsem
-Message-ID: <axsySyCctqaVEBf2@linux.dev>
-References: <20261204211034.3436390-1-shakeel.butt@linux.dev>
- <20261205010131.9a59b80224e5d8a74936c141@linux-foundation.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842C3606A31A;
+	Thu, 10 Dec 2026 23:32:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3bOGevf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAB7A1F0092B;
+	Thu, 10 Dec 2026 23:32:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796945579;
+	bh=OyXQGVWex5HrAYOo3ej8Yktj3hLZB3cfKjtc9A8OhvI=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=n3bOGevfalt+5f+tEwQJ9P0Y1SknCvkCA+YXqQ3k3GSTCazQp5uc7nOOaT6oSAKJC
+	 Fa5W1efgih7/7rq+sqi3Qw+3jMxu2xBaHj/jQyXSwxtXviUCgoZoodhyFeud8PJEUo
+	 Af9qJaVAnloq8eXX78+7yg43CDLwbma0q5ZjymP/PrTtIkSsniNMkkwo8tr1N9vBbs
+	 Fj4VTin3LJ49ibfQRrTC5wVa1qUCCtu6MnZ7Zs0tWsnRPwh+kSFK5lgOnH/JvrcMS7
+	 kh7B5Kiib56QTRXomAPkgiF8jfq76HT6HecQS8h8xZ6ETvuSkXRRDqRclRuX2LJ64c
+	 PWxVCznuqzATg==
+From: Christian Brauner <brauner@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Tejun Heo <tj@kernel.org>, Josef Bacik <josef@bacik.io>
+Cc: driver-core@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261202-b4-kernfs-new-node-v1-0-25b4eb0468a2@bacik.io>
+References: <20261202-b4-kernfs-new-node-v1-0-25b4eb0468a2@bacik.io>
+Subject: Re: [PATCH 0/2] kernfs: fix two races in __kernfs_new_node()
+Message-Id: <20261211-kakadu-tumult-luftig-04f2064714e1@brauner>
+Date: Fri, 11 Dec 2026 00:32:55 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -64,39 +59,41 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205010131.9a59b80224e5d8a74936c141@linux-foundation.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
 
-On Sat, Dec 05, 2026 at 01:01:31AM -0800, Andrew Morton wrote:
-> On Fri,  4 Dec 2026 13:10:29 -0800 Shakeel Butt <shakeel.butt@linux.dev> wrote:
+On Wed, 02 Dec 2026 16:45:13 +0000, Josef Bacik wrote:
+> kernfs_find_and_get_node_by_id() can find a node in the idr while
+> __kernfs_new_node() is still setting it up, and after its error path has
+> freed it.  Patch 1 sets the deactivated bias before the node goes into
+> the idr, and patch 2 frees the node with kernfs_free_rcu() on that error
+> path.
 > 
-
-[...]
-
-> For this series, thumbs up on A/B functionality/correctness testing:
-
-Thanks for the testing.
-
-[...]
- 
-> Not faster:
+> Each bug reproduced in QEMU with KASAN, lockdep and kmemleak only with
+> added delays, plus a forced failure for patch 2, and the same runs are
+> clean with both patches.  kernfs_test and the cgroup test_core,
+> test_kill, test_pids and test_freezer selftests pass.
 > 
-> : On a stable cgroup directory with 2,048 children and one reader, the
-> : three-patch kernel fell from 3,457 to 2,797 listings/s with a 128-byte
-> : getdents64 buffer, a 19% loss.  With a 32 KiB buffer it fell from 6,090
-> : to 5,025 listings/s, a 17% loss.  The earlier 4,096-child A/B run also
-> : found a 19-23% slowdown.
-> : 
-> : The larger regression was in /sys/class/net with 1,001 devices hidden
-> : in other namespaces.  With one reader and a 32 KiB buffer, throughput
-> : fell from 85,008 to 24,595 listings/s, a 71% loss.  Across 1, 8, 32 and
-> : 64 readers and both buffer sizes, B was 56-71% slower than A.  This is
-> : consistent with the new walk searching the rbtree again for each hidden
-> : entry.
+> [...]
 
-It took sometime but I was able to reproduce this. I have to disable security
-mitigations to reproduce this. Somehow the SRSO return thunk was slowing down
-the previous code much more. I will fix in v2.
+Applied to the vfs.fixes branch of the vfs/vfs.git tree.
+Patches in the vfs.fixes branch should appear in linux-next soon.
 
-Shakeel
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
+
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs.fixes
+
+[1/2] kernfs: deactivate a new node before publishing its id
+      https://git.kernel.org/vfs/vfs/c/8046bf58e389
+[2/2] kernfs: RCU free a new node that was already in the idr
+      https://git.kernel.org/vfs/vfs/c/712fb68bfca4
+
