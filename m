@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911383;
-	b=jBJ7owfKuRE5wYJI2YJ8z0OU6fVlIbSF9w5od4xCIxZYdrAik/kVsNMg3WrB/+PXfnNX
-	 /dZUk/csvXi0M7zu7fMqlIaNRKYzumT1EJV/y0EH4Ses+Z03C2RbLg9LMk7UdM5xJx2iC
-	 PbqCK/fO8Q0xlUlXpRbW9WwgvnF0o3ZR9Q9fybEVAyhIPYciijoMg+UMCOrkG3CdDjK4y
-	 YLb8EPdAqUDevMP08QLEZEUKf46FFe4FGInItDzqq4PJ+yxMpwxdSVI73fhR+aH97B+6z
-	 81XTKAvbk9oYYUT4XuEW6dvYmJkQLZITR8WvBq52YzfQFHzOJDrOrC5+QQBLDLR6fpg==
+	t=1796911385;
+	b=SQHWChXklmRFkhSp0w0AyoaMTcwMt7DD7vLg6h9zs1Pi/lRhnOycQmo7Ml2IL/DKpTix
+	 G076r35pXoomppMfzBjhLltYtEkoKa1ktpa8DA5yTyN73VDk4TGQ0bFIdRTPy9qCL1BVG
+	 WNa1mMLeQJVRgug2+YoGQ0O/NLdfv6a3emkr0wcAmibCrwVsmuHQsw07NklxLvnppeAin
+	 0o6Ai/WxC+fRktCCZkiy6Ik3G0q5yNZKx7dmE18GfffdTht5aJkqlqpJ86V1Kfpa4EXBy
+	 OIHtBFXiwbjUreydS7ECurKD4j2reTLsr2ZVVUOqhghQFin6FNzwlQ5RWXXR7ssheMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911383;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911385;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=DjT4dTt+G8L9LAVqy9u+3jmZB6tE9zlrk53tVxl5MxM=;
-	b=NRauNKeeHrGXMNV2Vh01QyzAH0b6zjz+Wv4px97Hke7psDYexSSr3UTyTaj8CO9vW7DQ
-	 Cc6TimLKmjHrPaJK6as2LFbUIIyQYnXmIpOXrlalySeEHA3UECliHvGBPYpB636+b4Xns
-	 XONR3+4aO0E0/Mu9UzBPQXzVLXhd7ybowTu8Rm+UIWwymqWbd3EzpFlP5D/aSBFCrd6v3
-	 y5LNtSiLiAKZi3wSuJ4vVCEuEO3yUKfVDsqoozVBjwA+qOQnXtvX6YcHxR2OPsbym/b4O
-	 pxhfhTfJQxsTLYLOzWgfDnr1kcsknxtSFg2gxEsjhbt8n9ORILbMVOnCholCHmJPcfA==
+	bh=oGI+mdWlGSl5iO2h8zOexA+9VkXAIRhgE4ZVoQ30Mvk=;
+	b=GhfJIUvyLhptINI/vC1u7pmKXXRxRoxmal5nZwPTwPpb9tJrxdZcs/CEReVsfliH5Cgq
+	 w4zHgt+tB27Ptsm3Wh3Vgtt8rIAnbUFD0Us9REDOTMdUc0N6Tv65N6+RlN5N3NZXaK+dU
+	 5DTA7mZiyQj2Kdb4MiiZaOIwlOcFEXkavXUin9Jlq3BFt4/DlRUGs2iVQuoMl+xJe3GUI
+	 4t6m47ZImBQP+kKzGByhnxI0kQlvDo/JoiMtHBGeoX5Pu3j/AiWWzy8VPBYtdAPdyp/0S
+	 gHn+Sy6t9k/6XWen/zJ7BtLmWbKH1GY9upK92B2RThZrtgxtBieSuxoXMFNLsZYVfzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDD3nsfK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VjAPlGwv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F4F3606A32F
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 14:03:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63FD1606A336
+	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 14:03:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDD3nsfK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 163771F0092B;
-	Thu, 10 Dec 2026 14:03:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VjAPlGwv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D763D1F00A07;
+	Thu, 10 Dec 2026 14:03:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796911383;
-	bh=DjT4dTt+G8L9LAVqy9u+3jmZB6tE9zlrk53tVxl5MxM=;
+	s=k20260515; t=1796911385;
+	bh=oGI+mdWlGSl5iO2h8zOexA+9VkXAIRhgE4ZVoQ30Mvk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=lDD3nsfKp9qNwUMGnRGiQoAMpsu9vLSnQwzUEsZR4RFnES046/NWwKdiKGnGl4W5T
-	 RX305PpkdWiBD7d+sYmEqeSr8y1NTYi9y55t7LF6UlUFxW5zKPLzgX108FPb9SGmfD
-	 di9eX3DMsy+QHrMqJbl5DdCsootjc8eGPbYpP4MZimO+eMKbM2wHY6Hy1+FI+TzOWZ
-	 iIaMGMZoRIxUzKIikSM8C26g9gh2Z3krbVAGvJmJK/F+JYepQS2drAnrem8516Vrny
-	 MgphqG1vp/SZC0066lUPfTK5CbVlsnO1PKJ9/NW0ViUlm7mqcinnxmn+Rdha9csLyf
-	 MQikEraeWK3/w==
+	b=VjAPlGwvN3m60Gozx0dguG2Ml+kSNF0h83oR0HsQ0zrHrTcIu6wkE3NPxVQmb42FR
+	 XELfSLVwW3FV+rrclKd7k1pLhlN3Ck3ehWIZdgPJVQgmmiwJNAP3CwuAik73xm2tc4
+	 T8bWa+3bUA7NYH9QfLqf4LXR3MpYyl5up/zDU7j9BCP/wBkExxf7+OvC/F2/4K5w/A
+	 S3aqSjaUnV38hyxbMry9gerxpFKFKNklp+lzT7nw7w2iRDvpfsfgs1sGfiBHZ2y9DG
+	 lOmO547Myfzz70hfGViFMeMrzpPYqpfkQhpiKo62vjrFY4Zk3e2vXeHgXSUrHAVfR1
+	 I7xn+3Hl4utHQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Thu, 10 Dec 2026 15:01:21 +0100
-Subject: [PATCH 07/32] alpha: fill a kernel buffer in osf_getdirentries and
- copy it out afterwards
+Date: Thu, 10 Dec 2026 15:01:22 +0100
+Subject: [PATCH 08/32] fat: fill a kernel buffer in the VFAT readdir ioctls
+ and copy it out afterwards
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-work-readdir-kbuf-eofpos-v1-7-966b75e45e57@kernel.org>
+Message-Id: <20261210-work-readdir-kbuf-eofpos-v1-8-966b75e45e57@kernel.org>
 References: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
 In-Reply-To: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>
@@ -63,151 +63,165 @@ Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
  linux-fsdevel@vger.kernel.org, Shakeel Butt <shakeel.butt@linux.dev>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3516; i=brauner@kernel.org;
- h=from:subject:message-id; bh=/P1EfdEd3uzeoPF0UfOLMVl/6uo4VFqG1jaUV7OTGiE=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGrDbJ7Y7IvJcK/XNgJe4Kh8R0Yi1RX6i+mLl4
- dg/2+fHu/OJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxqw2wAKCRCOsFbVPuyx
- LQCHEADJFbxj3KY0Q4UgRMyB34V/0Zu95mw78P3WCxVUjr+sDRpQSv7gqSqT5sRf/aYQ+6L3CsU
- XDW/dWyGmifXRkevgqMJfPmuHPY7O4XRiC2KxAp05bxXypdPf5gJ78fQhs4Hj4cyrRsowBtXtku
- JPEvjF5ESuupfEornDPFHShN/xVITlGcF0Fk4NlHAfxaDOIbmrgmlENHC8fcp9xKHeeszDXvHQT
- +RV0Jd0it8NxX7j8mBz6NyGyYwnFcFLd21kedAH4aQoL+4idmyh3y5iSvY5Mm+VJk5h66Jrirh9
- vwkvJbj6TpRxZEFCwITtFYrBZkq515P4yY3D+dtaGrRokmeDegFaKru5Yn9JLTyHEOd/cZwZg5r
- jtbCVy23B+GhD7ncLtsaGY2mIE5pziKFoT81pqnrDf9ga1G6NUuAm+Bt50m3RU8CuR3xYaQLjnY
- HoiSHrWsHho/e1xgSyJqnzyUSZzRtA820DsHK7Ec3X3LCo/62Vuz53dpXhxsit47ubTZrRLfThv
- 8lJDX/pONN6tBAdWkYOpJHSjYV32e/L6yeS2LXFVuHXX+RZpAnfIQzjj2Z7GKJH7CPDA+C3DNXw
- 1iKE98i1FkScWhlKOqXW9LQJDDln+lt2lN9tAosmf9jPt8rqPLCDPfNfFBbUJMoVwzhGIVLmFo0
- xGBp8z5a3Zn8NbA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5181; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=FJgjPlfHI2Fzk5Kov4xo3h+Mps6b4eWPJ0e8FNca/j0=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGrDc6RNY7D2OC6Cz4V/rKb1H4h17JUGkmg7wD
+ 0pg3UhIA4qJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxqw3AAKCRCOsFbVPuyx
+ LXHiEACZlyQf38QStaeLk9/PBnNSG5ezRWGu5oBxAZoAyOIuHIcLk4EJ1+TJqhf7hj0BxO7tiIx
+ BSLSynB9VDwiFmE3UQs9GEjOwJlVNdo1bxf2Z2dg4ls+l8A05S4uxlX3O6UfSWx4WhlQoNf0Z+g
+ pFMfUIEfV1XYQU9A3gBpYTMXdzh62zd6WEogm45DVYn7Y2IcCz6Fs8UVpEDXdB3F9iG5jb6zKlt
+ kxub1cpAQdlCs1KT7dg5wRBCvGLPG/xhkB3/ZeUper1QuBS4663ST7eaiTKsw5yhKNKxTqsz8JR
+ 6s8ypaw6vXMtevgO8w1fUAMwinQUJAf8GIhrvPesMZmBoP2oqiAi700u/esKhQ6FrU72sanOveD
+ VmFy7ZjiVxehUgnBRsvXLKH8L1y3MvJmHrHu1zB+f9cN7q8DMWu3zrJSa35P9/QFmTWMPVtdZ5x
+ MNXkteh0jfUshp47jyRSiXWeeXaAixahuzH5N8EQPeeAfjFQyCOR8OZupj5HJzaF1rm9IjG+Zyr
+ WBY2lafVKhQ5lO+wyeKjIjgkpJWRQNN3AczwgavkQYD9byVT0CzA8V/NPjWq82KTeSDkJinf685
+ UfDpki+LUzDt3ns7MtuOvFpWFwsorqknvxSZZ+JDbutsjR3qBGx+29/WbMVYNjhoAkALeC1XHv9
+ s66AiaXhPbBURag==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
 From: Linus Torvalds <torvalds@linux-foundation.org>
 
-Same as getdents: build the entries in a buffer of at most PAGE_SIZE and
-copy it and *basep to user space after iterate_dir() has returned.
+VFAT_IOCTL_READDIR_BOTH/SHORT copy to user space from the filldir
+callback, under the directory's i_rwsem and with a buffer head held.
 
-Christian Brauner <brauner@kernel.org> says:
-
-Same fixup as for getdents64. A failed copy returned 4294967282 instead
-of -EFAULT.
+Fill a zeroed kernel copy of the two dirents instead, and copy it out
+after unlocking. The ioctl now writes the whole of both dirents: the
+fields and name tails it used to leave alone are zero.
 
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- arch/alpha/kernel/osf_sys.c | 68 +++++++++++++++++++++++++++------------------
- 1 file changed, 41 insertions(+), 27 deletions(-)
+ fs/fat/dir.c | 54 +++++++++++++++++++++++++-----------------------------
+ 1 file changed, 25 insertions(+), 29 deletions(-)
 
-diff --git a/arch/alpha/kernel/osf_sys.c b/arch/alpha/kernel/osf_sys.c
-index 61d806176213..fb2f74cb9ba7 100644
---- a/arch/alpha/kernel/osf_sys.c
-+++ b/arch/alpha/kernel/osf_sys.c
-@@ -103,8 +103,8 @@ struct osf_dirent {
+diff --git a/fs/fat/dir.c b/fs/fat/dir.c
+index 0cebcaf82426..49ea9e43fbaa 100644
+--- a/fs/fat/dir.c
++++ b/fs/fat/dir.c
+@@ -580,7 +580,7 @@ EXPORT_SYMBOL_GPL(fat_search_long);
  
- struct osf_dirent_callback {
+ struct fat_ioctl_filldir_callback {
  	struct dir_context ctx;
--	struct osf_dirent __user *dirent;
--	long __user *basep;
-+	struct osf_dirent *dirent;
-+	long *basep;
- 	unsigned int count;
- 	int error;
- };
-@@ -113,7 +113,7 @@ static bool
- osf_filldir(struct dir_context *ctx, const char *name, int namlen,
- 	    loff_t offset, u64 ino, unsigned int d_type)
- {
--	struct osf_dirent __user *dirent;
-+	struct osf_dirent *dirent;
- 	struct osf_dirent_callback *buf =
- 		container_of(ctx, struct osf_dirent_callback, ctx);
- 	unsigned int reclen = ALIGN(NAME_OFFSET + namlen + 1, sizeof(u32));
-@@ -128,49 +128,63 @@ osf_filldir(struct dir_context *ctx, const char *name, int namlen,
- 		return false;
- 	}
- 	if (buf->basep) {
--		if (put_user(offset, buf->basep))
--			goto Efault;
-+		*buf->basep = offset;
- 		buf->basep = NULL;
- 	}
- 	dirent = buf->dirent;
--	if (put_user(d_ino, &dirent->d_ino) ||
--	    put_user(namlen, &dirent->d_namlen) ||
--	    put_user(reclen, &dirent->d_reclen) ||
--	    copy_to_user(dirent->d_name, name, namlen) ||
--	    put_user(0, dirent->d_name + namlen))
--		goto Efault;
--	dirent = (void __user *)dirent + reclen;
--	buf->dirent = dirent;
-+
-+	// Clear the padding and update for the next entry
-+	void *end = (void *)dirent + reclen;
-+	memset(end - sizeof(u32), 0, sizeof(u32));
-+	buf->dirent = end;
- 	buf->count -= reclen;
-+
-+	*dirent = (struct osf_dirent) {
-+		.d_ino = d_ino,
-+		.d_reclen = reclen,
-+		.d_namlen = namlen,
-+	};
-+	memcpy(dirent->d_name, name, namlen);
- 	return true;
--Efault:
--	buf->error = -EFAULT;
--	return false;
+-	void __user *dirent;
++	void *dirent;
+ 	int result;
+ 	/* for dir ioctl */
+ 	const char *longname;
+@@ -743,14 +743,15 @@ static int fat_readdir(struct file *file, struct dir_context *ctx)
+ 	return __fat_readdir(file_inode(file), file, ctx, 0, NULL);
  }
  
- SYSCALL_DEFINE4(osf_getdirentries, unsigned int, fd,
- 		struct osf_dirent __user *, dirent, unsigned int, count,
- 		long __user *, basep)
++/* The dirents are zeroed by fat_ioctl_readdir(): the NULs are implicit */
+ #define FAT_IOCTL_FILLDIR_FUNC(func, dirent_type)			   \
+ static bool func(struct dir_context *ctx, const char *name, int name_len,  \
+ 			     loff_t offset, u64 ino, unsigned int d_type)  \
+ {									   \
+ 	struct fat_ioctl_filldir_callback *buf =			   \
+ 		container_of(ctx, struct fat_ioctl_filldir_callback, ctx); \
+-	struct dirent_type __user *d1 = buf->dirent;			   \
+-	struct dirent_type __user *d2 = d1 + 1;				   \
++	struct dirent_type *d1 = buf->dirent;				   \
++	struct dirent_type *d2 = d1 + 1;				   \
+ 									   \
+ 	if (buf->result)						   \
+ 		return false;						   \
+@@ -761,12 +762,8 @@ static bool func(struct dir_context *ctx, const char *name, int name_len,  \
+ 		if (name_len >= sizeof(d1->d_name))			   \
+ 			name_len = sizeof(d1->d_name) - 1;		   \
+ 									   \
+-		if (put_user(0, &d2->d_name[0])			||	   \
+-		    put_user(0, &d2->d_reclen)			||	   \
+-		    copy_to_user(d1->d_name, name, name_len)	||	   \
+-		    put_user(0, d1->d_name + name_len)		||	   \
+-		    put_user(name_len, &d1->d_reclen))			   \
+-			goto efault;					   \
++		memcpy(d1->d_name, name, name_len);			   \
++		d1->d_reclen = name_len;				   \
+ 	} else {							   \
+ 		/* dirent has short and long name */			   \
+ 		const char *longname = buf->longname;			   \
+@@ -779,36 +776,33 @@ static bool func(struct dir_context *ctx, const char *name, int name_len,  \
+ 		if (short_len >= sizeof(d1->d_name))			   \
+ 			short_len = sizeof(d1->d_name) - 1;		   \
+ 									   \
+-		if (copy_to_user(d2->d_name, longname, long_len)	|| \
+-		    put_user(0, d2->d_name + long_len)			|| \
+-		    put_user(long_len, &d2->d_reclen)			|| \
+-		    put_user(ino, &d2->d_ino)				|| \
+-		    put_user(offset, &d2->d_off)			|| \
+-		    copy_to_user(d1->d_name, shortname, short_len)	|| \
+-		    put_user(0, d1->d_name + short_len)			|| \
+-		    put_user(short_len, &d1->d_reclen))			   \
+-			goto efault;					   \
++		memcpy(d2->d_name, longname, long_len);			   \
++		d2->d_reclen = long_len;				   \
++		d2->d_ino = ino;					   \
++		d2->d_off = offset;					   \
++		memcpy(d1->d_name, shortname, short_len);		   \
++		d1->d_reclen = short_len;				   \
+ 	}								   \
+ 	return true;							   \
+-efault:									   \
+-	buf->result = -EFAULT;						   \
+-	return false;							   \
+ }
+ 
+ FAT_IOCTL_FILLDIR_FUNC(fat_ioctl_filldir, __fat_dirent)
+ 
+ static int fat_ioctl_readdir(struct inode *inode, struct file *file,
+-			     void __user *dirent, filldir_t filldir,
++			     void __user *dirent, size_t size, filldir_t filldir,
+ 			     int short_only, int both)
  {
--	int error;
- 	CLASS(fd_pos, arg)(fd);
--	struct osf_dirent_callback buf = {
--		.ctx.actor = osf_filldir,
--		.dirent = dirent,
--		.basep = basep,
--		.count = count
--	};
-+	long base;
- 
- 	if (fd_empty(arg))
- 		return -EBADF;
- 
--	error = iterate_dir(fd_file(arg), &buf.ctx);
-+	if (count > PAGE_SIZE)
-+		count = PAGE_SIZE;
-+	void *kbuf __free(kfree) = kmalloc(count, GFP_KERNEL);
++	void *kbuf __free(kfree) = kzalloc(size, GFP_KERNEL);
 +	if (!kbuf)
 +		return -ENOMEM;
 +
-+	struct osf_dirent_callback buf = {
-+		.ctx.actor = osf_filldir,
+ 	struct fat_ioctl_filldir_callback buf = {
+ 		.ctx.actor = filldir,
+-		.dirent = dirent
 +		.dirent = kbuf,
-+		.basep = &base,
-+		.count = count,
-+		.error = 0,
-+	};
-+
-+	int error = iterate_dir(fd_file(arg), &buf.ctx);
- 	if (error >= 0)
- 		error = buf.error;
--	if (count != buf.count)
--		error = count - buf.count;
++		.result = 0,
+ 	};
+ 	int ret;
  
--	return error;
-+	count -= buf.count;
-+	if (!count)
-+		return error;
-+
-+	if (basep && put_user(base, basep))
-+		return -EFAULT;
-+	if (copy_to_user(dirent, kbuf, count))
-+		return -EFAULT;
-+	return count;
+-	buf.dirent = dirent;
+-	buf.result = 0;
+ 	inode_lock_shared(inode);
+ 	buf.ctx.pos = file->f_pos;
+ 	ret = -ENOENT;
+@@ -820,6 +814,8 @@ static int fat_ioctl_readdir(struct inode *inode, struct file *file,
+ 	inode_unlock_shared(inode);
+ 	if (ret >= 0)
+ 		ret = buf.result;
++	if (ret > 0 && copy_to_user(dirent, kbuf, size))
++		ret = -EFAULT;
+ 	return ret;
  }
  
- #undef NAME_OFFSET
+@@ -851,8 +847,8 @@ static long fat_dir_ioctl(struct file *filp, unsigned int cmd,
+ 	if (put_user(0, &d1->d_reclen))
+ 		return -EFAULT;
+ 
+-	return fat_ioctl_readdir(inode, filp, d1, fat_ioctl_filldir,
+-				 short_only, both);
++	return fat_ioctl_readdir(inode, filp, d1, 2 * sizeof(*d1),
++				 fat_ioctl_filldir, short_only, both);
+ }
+ 
+ #ifdef CONFIG_COMPAT
+@@ -889,8 +885,8 @@ static long fat_compat_dir_ioctl(struct file *filp, unsigned cmd,
+ 	if (put_user(0, &d1->d_reclen))
+ 		return -EFAULT;
+ 
+-	return fat_ioctl_readdir(inode, filp, d1, fat_compat_ioctl_filldir,
+-				 short_only, both);
++	return fat_ioctl_readdir(inode, filp, d1, 2 * sizeof(*d1),
++				 fat_compat_ioctl_filldir, short_only, both);
+ }
+ #endif /* CONFIG_COMPAT */
+ 
 
 -- 
 2.53.0
