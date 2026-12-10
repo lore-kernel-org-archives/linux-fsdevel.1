@@ -1,74 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916351;
-	b=hq3UZ4G6rGY7WkFzRPkDJrwHUCwekIqGtQf0qaxcRk+P+bYAogymx3ITtyzVh7coshQ1
-	 8nuiHo7t7U8oCUypmkXS4gyCk52RIjHEgdFJSMGQewgeAfaMQDb0j5Ez8x6KInOgEC0O/
-	 8ZY0GxCti6Jbd+HQu1ZCMkcawDGI5y3M7V+r41ZsHssCdJX2Kj0h+QF8HtBCnttN4FLUN
-	 X2KrvKL6pzfgcomMAx9n5MW+WN+I10VYGssLqLDsUu5uVEDphoWujcczVFv6LwlsprCH5
-	 kSZyRN2T/Gv2coUKRdnxObNQvqyOwocDZTWfvfsCtBHiZgeuVDnYYARAEriwvCb/fvQ==
+	t=1796916475;
+	b=LIxmLKZNsLs+0ga7roi0lRLxn+6vUzYxiVBbepj9pxVT7m5Ia8ay1aBh/W4AW+CUClmo
+	 U3fTqgQujwRFeNIe/p10ZOckb1bARHosd+c7sWC5hdSw+kCp1MpH46lhMSnvEhIDrQbfC
+	 xGhtk5m5SNqY3drZ+pnfM+zL3mjx/maOpdcN0gKXpT/kr4SmOvhR/OlC8eVXfiqPw9bCX
+	 oTopb4TkX6KqooQexpszpNb1y8MPyqpaweXnR18qcyXv/TupFRKySnZ3OKbkTgrQpCy7p
+	 Y3FhixJ7ey9F9FLFxwdnuM2ZIpkSkcNPDMRl6pb7G4EePzL85/gB0Hy0YprU2Z1IRYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916351;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=vhdrOWm8N3g0bglw0K0lcvcKUkOL5KqS8Wl5LOTLe+k=;
-	b=BpYyD24T2Io2OVbr0iQ41zhlVZerF9du+mFqhQ6auUaZ67HDpZTo9uoIVC7Bk0u/Fyj2
-	 GEi6c/rZBYQOetFo0d+rZgWgcGEZoK8CSd4Yhqfwq6Rby07e9sI0w+x/Tpe5KOCAgWiGe
-	 q06sXEhorK0k/W1PQrWCs0IouPefGNkzWsMZ4qP3EusrM2OM+o4QrXQ9vW5LVrkmk7lxY
-	 FEL4TMDw++l8o5UOnkp6r3z3eXtI3utsbBhgUh/qeJbLq7dek6TC3qWfvqZFPaKqLP+DF
-	 abUMspgBvCo0EfiMUhL79qAgreAIyG/dqkI5ue1RgTBLjHM+NFjXKSCrm6p7G/BMP+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916475;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5+rCgxjQw6YlH3pLNI39n1+nl1WSxSeOMNTYzf+J/po=;
+	b=tqgvWABDmX/8eggovZIWx8q27VoQ57SFoQdmtJR9UwJRraE1pYna0WoWWjVZ1D60nAwP
+	 NrZXmXvfE9SiZsci1nVUBqVdnqvrCJ32jvJFYYx1CvsJhS7EyE89AMv+UQ1RduayPrZ0e
+	 U8KhZU64sZyYjvLAAuP6G3JfGzxTU+MomjHYVKRiAvQn8CWUHEwHHjcvFBpgy8gKJNnSh
+	 uInvHx96vS1hZwHgOfkp5SQ8TypE/Jd3r+S3ZaG4voUxuP3iGAr06gFMgBWacdPWgtBos
+	 l2ODg//jWXXO01d4oEHG00mjerApcgPKDssIhyW0h5WArPjdMuTSSynVC8mehORaMIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="fk/gkkC+";
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLevIRQS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F139606A327;
-	Thu, 10 Dec 2026 15:25:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F139606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B35606A31A;
+	Thu, 10 Dec 2026 15:27:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fk/gkkC+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=vhdrOWm8N3g0bglw0K0lcvcKUkOL5KqS8Wl5LOTLe+k=; b=fk/gkkC+KnQvdg324WHs5OBPD+
-	5E832WmGaHXf+YJsN6zJ04vVVsm2kHj4Xy13H85uyRx6HtToZB/gmdCNU7AFfp8dlh/RlHY9I4S+B
-	nuWTqFwJSmU3AqoiXJyMSNgUqziNrDuf++3d6Ztae0QUanhDOlAFtTJVWma4wwVksyV8NC1Jph7cd
-	oz/2ncmSHDcWS1z9hxY9ZnwbEtDmgfjsUk4h2Efl02AwBUyMmnkkrdLs6fmfnQWEtRd+rXiaKWXtE
-	YIQqndJdgszJd5eYkHrlp3mQmFUkDpPK2W/cUGa0Reene6+2mq2TggcxpY3ZLImqv/J6Oz0H9FJSV
-	EpjJhnkg==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbg1e-0000000FidY-0eZE;
-	Thu, 10 Dec 2026 15:25:42 +0000
-Date: Thu, 10 Dec 2026 07:25:42 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: clusk@northecho.dev
-Cc: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>,
-	Christoph Hellwig <hch@infradead.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>,
-	Andreas Gruenbacher <agruenba@redhat.com>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Sungjong Seo <sj1557.seo@samsung.com>,
-	Yuezhang Mo <yuezhang.mo@sony.com>, linux-ext4@vger.kernel.org,
-	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	gfs2@lists.linux.dev, ntfs3@lists.linux.dev, ntfs@lists.linux.dev,
-	exfat@lists.linux.dev
-Subject: Re: [PATCH RFC v3] iomap: don't stop zeroing for a fatal signal
-Message-ID: <axrEdoTIm1WjZWJT@infradead.org>
-References: <20261209-b4-ext4-eintr-v3-1-9257e6d3c8ef@northecho.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLevIRQS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DC721F00936;
+	Thu, 10 Dec 2026 15:27:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916475;
+	bh=5+rCgxjQw6YlH3pLNI39n1+nl1WSxSeOMNTYzf+J/po=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QLevIRQSPy3QO99paswJ3gC6tbQdU5zxh6LrKClyxCE8uSerlu4zFZAVnSwjN+kKK
+	 eAFYXgG532RDz2lzHNJcjy/xrN0EHNb1Qlq+72VaRKI95uhmHWUlEbT1wzbJZSdIgX
+	 ZQ9O6HVnQxAY/8sd8cABaPAVceoe3B/gRkICUd9xjF8gwA/YMAImV8VryC/NZELR0Z
+	 iMqFRuRd8Xf00JEeQfxTeYg+gahD2kmJ0jirEjtUhdNA6XOzGpKxkWfB++E16PBM38
+	 3cAVMHyTv+34iIsK6NsvTqbcx5bn4x+slvaSKHs6do6QjkLrLAA6+JFwY2bSPw6OB5
+	 obMMFzFdTjhTA==
+Date: Thu, 10 Dec 2026 16:27:50 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Jori Koolstra <jkoolstra@xs4all.nl>
+Cc: viro@zeniv.linux.org.uk, jack@suse.cz, neil@brown.name, 
+	cyphar@cyphar.com, jlayton@kernel.org, amir73il@gmail.com, shakeel.butt@linux.dev, 
+	gregkh@linuxfoundation.org, tj@kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8 00/12] vfs: add O_CREAT|O_DIRECTORY to open*(2)
+Message-ID: <20261210-unerheblich-parken-explizit-491e96e8730d@brauner>
+References: <1061093790.3487073.1796219829053@kpc.webmail.kpnmail.nl>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -78,24 +58,61 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261209-b4-ext4-eintr-v3-1-9257e6d3c8ef@northecho.dev>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+In-Reply-To: <1061093790.3487073.1796219829053@kpc.webmail.kpnmail.nl>
 
-Can you try to trim the commit log a bit, please?  It has a lot of the
-usual LLM verbosity and would benefit from a human edit to cut to the
-essentials.
+On Wed, Dec 02, 2026 at 02:57:09PM +0100, Jori Koolstra wrote:
+> Hmm, yes, the draining may drop the kernfs_rwsem, but at that point all the kn
+> descendants will have been deactivated under kernfs_rwsem and a racing mkdir
+> will result in -ESTALE. Or mkdir reaches the lookup first and grabs the rwsem,
+> and then the rmdir is as if it never raced but just happened after the mkdir,
+> and you end up with an fd pointing to a removed dir. This is fine because it
+> is still the dir the process created (although not much can be done with it,
+> I think?)
 
-> A question for Michal: commit d1908f52557b added the check so that an
-> OOM victim doing a large buffered write stops allocating page cache from
-> the memory reserves. Some zeroing is large too: ntfs3 zeroes from the
-> initialized size to the start of a write past it
-> (ntfs_extend_initialized_size()), holding i_rwsem, so the range is as
-> large as the gap the write leaves.
+Yes, that's fine.
 
-If that is indeed the case we might have to pass a flag for those
-callers while keeping it the default for everyone else.  Besides
-Michal I'd also love to have the ntfs maintainers chime in on this
-as well.
+> So if I am correct then, none of this is protected by the mutexes of cgroup and
+> resctrl, and also not by the inode rwsem. The guarantees run of the kernfs
+> locking itself. If that is true, I think the comment:
+> 
+> 	/*
+> 	 * Find the node that ->mkdir() created.  The parent's i_rwsem is
+> 	 * held, so only a removal from inside the kernel can make it go
+> 	 * away again, and then the open fails like one of a removed
+> 	 * directory.
+> 	 */
+> 
+> may be a bit misleading then. Userspace can trigger removal and race protection
+> does not come from the i_rwsem at all.
 
+Not quite. i_rwsem keeps rmdir() of the new directory and another mkdir() of
+the same name out while its looked up. Without it we could hand out a different
+directory with the same name.
+
+What it doesn't cover is kernfs_remove() of an ancestor, e.g., rmdir() of a
+resctrl control group. That's where the kernfs locking makes the lookup fail.
+I'll replace with:
+
+	/*
+	 * Find the node that ->mkdir() created. Holding the parent's
+	 * i_rwsem keeps rmdir() and the creation of another node
+         * with the same name from interfering. It doesn't keep out
+         * kernfs_remove() of an ancestor, e.g., rmdir() of a resctrl
+         * control group. Then the lookup finds nothing or a deactivated
+         * node that kernfs_get_inode_locked() refuses and the open fails
+         * like one of a removed directory.
+	 */
+
+> OK, the point I wanted to make is stupid because this also happens when any part of
+> the mkdir path does not exist. But, now that I reread all the code, I guess that
+> removing a grandfather in resctrl might end you up with -ENODEV. I think we should
+> get this in line with the -ESTALE return you've added. But this is another patch.
+> Agree?
+
+Sure. As a separate patch, I think. But then maybe to the same for
+kernfs_iop_rmdir() and kernfs_iop_rename() since they return -ENODEV for an
+inactive node the same way?
+
+-- 
