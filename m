@@ -1,102 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.226.244.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899621;
-	b=ZHVYhf/0Lz8WThXmPNhkHCnbtwClAtgML8PFAACQAgVg50K6wuxvn+73qKN8EWAsD0zk
-	 fEma1CvQqSYTbZ1B4TMrGV4mmbLW4FSztcbbGe6tEzKKpPEJj9BUJprR1Se6ABzVeM1bm
-	 8JmPCYmMdv7z5k0UqEG5FM7Ui57nuwuMar6GBmNV6RG0ZT/ch4ObKBiP5oBFvuqMvSf3d
-	 p1Bacmwezd58xKKqx2mR8YOq7VnMduPdYdiCsTDWDaZArAGiPRiBid5lkKvAGUIZjl08P
-	 uUIbXWIMOKg5P8Re+nlIhzG372k7w45qe6e3buxEhLVtxd+TZ96eGOTtbCND9pAOeIQ==
+	t=1796903044;
+	b=OcyOsFN4GEavZaUQjL5AOYetOTiGAe1lXUgf7qbX1TCXEm8gz7uAywFPywG/2WpL++Rw
+	 h94yvc8EwzV3KsxY9nHv4vuwK1s3sRNENl6Cbb8fKBGujfZjxccc+LCK7VQKIJ5Ww5eRc
+	 zY3lV7GZ6HKVfYz0Q7aqBViW/JMP7xdlKa4ibHwcnyEqk1SH04QZdCKOUMk+j97Icij+S
+	 yUMTPY4PZ9tlHDsnsDIv6bRCBuJeDqFKX+8X6lNJ8GFXopnohYopSJQfdoXc5N3SL4+O+
+	 WDYxsqK3LJLLL0ZhjhpER1DU82+uHB2EtCNsXdOwfHrTsFOiPxUYrRCFtYmuKDQnY7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899621;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9PLvh4DlWIPGyPYz4qHTyI7tkgwKIf+/7O9zMDGWJ38=;
-	b=GCu/DJ662jRmGb8TnU1Q6fADTs/OGZMwsGsu8pMdo+E9ZFrmUWi9HDuwxiaaUDFqdWc/
-	 pKgxFSVezCKFfWoa5lCPN9aSidClBqlhJJ8Ig5NCvpJzioO4wyqQOHq3z2R4RDUeMoF1V
-	 9y14j9VZ7XipUHrO2kcFrj9bItocjNDBQDOCAtRl/K90oi2Gukym2S7PWhZSkecYmJuP/
-	 rqBWKA3iDiTbPUJOYd+MoA49m/KqMc2vFYasoZQWKug8Tn3hfvB5BP7jGzJWO062w+e4p
-	 WwxDbT4ZxjyS/0ib2B/q6lGrUv26mX2W/rXrrKvmtf1bwV7vX8n9rE0AljF5byivszA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903044;
+	h=DMARC-Filter:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:From:
+	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=0T0mEPjbLd/xd9XFRpCpvpTvql9buPLxAhnaOJR1T50=;
+	b=37+czgUbyeEcbkX35SL7uJSlvzjVFRd7XW7aSV1NmO88M3/vfisFIRxY1ZpW1Y+3VH/u
+	 P5gJ5meJqeFYZcAEUMyIR3l81upClo33tYoFbGVvAodWlio99VpSFxINVifL0LgsRX7J5
+	 u0S6KKywRsUc5C+pn621bFbx9XG7jw08zjSQfwI0IuVzxEFVXD23W88s6ceJErqcyCZza
+	 4PQyFEpezZ9Je/g8VIlzD7UWVxRN+bqxRmb7qPeGZMTyuIYuZfvKOGNr+HCdK9BLSfKWP
+	 FHsy9kVNaDQNS0jhXNlstys+tzhxFmZqT3IX/isG/tknTx3Z4zqh3tPtN5SeL9Kz4mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d0omahgN;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0671606A327
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 10:47:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0671606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d0omahgN
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce1525052a1so917792a12.2
-        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 02:47:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796899620; x=1797504420; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9PLvh4DlWIPGyPYz4qHTyI7tkgwKIf+/7O9zMDGWJ38=;
-        b=d0omahgNTlKmhAhtT7/FaiuKnAlspgVPd98zD/RAU4f4MxBvf9M5wHYylwNM6QGFua
-         NptQU4t3AawJCGXKFaPQKkix0JLixVcs9WQsmfKehpST87SHvdpccnhMZGsUSZlja3Ks
-         5gBedyc7t8N6lZZqHDMjdD4VXC6iDXwInEH88X3y2Fr4F34evDrxchmYW17fVmIrCvZu
-         OmzRb/Eus/8LuyAgGEyZKboLjkxdM1gIWPdVES8yLc3dS6zGAgEwipJpQ3vGFsBgrCv8
-         AbzU8eXxBdJ9pntcw0YfzBEa03BCy1FUmAm7iGFDG3ZVyJ88zJHW7Xxk1exhagoWIh4V
-         igew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796899620; x=1797504420;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9PLvh4DlWIPGyPYz4qHTyI7tkgwKIf+/7O9zMDGWJ38=;
-        b=Yo1nDtVffrsCdjGYzbyYom/15s73htz+rLXr0hzLuysqrU7zrnhMHEhPu+k4OwH9NV
-         RBuiiZPw0dMm2qIY1RCQT5mIPz/rdP4oSCffdB/cIRWcsSVaE+6WNMFjiuA1XOr3CU2u
-         B47ObUCzso+ycnAHx3M3UoRbi92EGkvwH1zYMaAzVw48x3J3Fpy8y3Jx588lRwLJVAVb
-         g5uVTCXxkTAenNdYnufXED0WIz2/Qm/icJZCoFgtKlgjO1pfHkfvgNHF4xWHkyJwPitD
-         4xWn1xnV8d6ofgl8yVF+W9hA+LxgL3IKHIalXK8+X0IZHF3LV3gAdezebs9zk6oyeyKU
-         F/AA==
-X-Forwarded-Encrypted: i=1; AL+hErGKShFAA1JfO3radrHR4Iw9bS9G1HleOS87xkS6rtZ51xE6nIlPGCPlGEVrnI3rFpHk3jgDNXEa4FJVjKUA@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkB4nl7hD2xozfhnKuio0DCoo5iEcSCD+swhPNzLN+7PkdBQbF
-	aj9ymdcof051T6BgZuGMTTgxh9Ezx64BdfYpzfyrv0gF47wRZojfgg4k
-X-Gm-Gg: AZFdTZeGrPXthV5BR8qy7JcWoZpUvhc2Gke3KT54W6ndwr2dgZGyZ8QPbSgLwbp3Gti
-	+cV6uutLZLuoFP3cYzbCLidCSjrpTFkOCm0KnEk6KhRszkVdoC4b1Y7A5EOl3iij+2bCRsz7S9f
-	80/Jnt59nOMk72srOPKSLL0vlCTmWPgW6zreSiVB+87ciyqhOv/S6GQCCv2ZkAU8S9BcPYUpWJ1
-	e6OntAV7Bn97F2T5GncBOzse3uhnq7W/K5edum9I6nu5mZu7GroepBbeyN21KlP4jHuIj2eKnM2
-	GFJ7qF1lbNlQBUE/T8Tn4+Q3bylBLpbF+YDWRXsMfTZ+awtW4n89TaT6wJiPLLxx84aWaW4olyg
-	KHyaqrwMxMiE5g0EoJUKp3BIQb5infIZHNl0qbHgNxokf97lqVQ0BL1EKplr2d+niFuJN76zLY9
-	ogwLkUDecBMOCC0CJH6hkQcvFk/Pwz1G82yd3hkEj6vNKJ6PJItGIEW76T5aOHyvFZyIALhMP82
-	MRTijKLc8fv+wiPFJQw2hJK3IPki9HAxTybY6Z8cSXkVxzDgceyvaBihYc2ohHoQtpTqjfFgw4Q
-	xREELWfDQxJOrpjAHMLh+06pXm3OnvQNLHIQ6fTequCE89LlqpA8kj5nXki2in5TzuzPn2ykqct
-	nKep9yKbOsgWY+XQB
-X-Received: by 2002:a17:90b:562f:b0:3ac:17c:6e89 with SMTP id 98e67ed59e1d1-3b86f596ff6mr5094674a91.19.1796899620027;
-        Thu, 10 Dec 2026 02:47:00 -0800 (PST)
-Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a055f9casm2932479a91.14.2026.12.10.02.46.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:46:59 -0800 (PST)
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: David Crawshaw <david@exe.dev>
-Cc: Miklos Szeredi <miklos@szeredi.hu>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Joanne Koong <joannelkoong@gmail.com>,
-	Shuah Khan <shuah@kernel.org>,
-	fuse-devel@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] fuse: fix data loss when writeback races a write-through extending write
-Date: Thu, 10 Dec 2026 18:46:20 +0800
-Message-ID: <20261210104620.2316004-1-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210-b4-fuse-wt-eof-v2-0-9d4e15c43dae@exe.dev>
-References: <20261210-b4-fuse-wt-eof-v2-0-9d4e15c43dae@exe.dev>
+	dmarc=pass header.from=xiaomi.com;
+	spf=pass smtp.mailfrom=xiaomi.com;
+	arc=none smtp.remote-ip=207.226.244.123
+Received: from outboundhk.mxmail.xiaomi.com (outboundhk.mxmail.xiaomi.com [207.226.244.123])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 307D0606A329
+	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 11:44:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 307D0606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=xiaomi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaomi.com
+X-CSE-ConnectionGUID: RyHyH7+QR7mEggjMLofEIA==
+X-CSE-MsgGUID: leNERDmtTB2YR/dTKDN9+w==
+X-IronPort-AV: E=Sophos;i="6.29,89,1794844800"; 
+   d="scan'208";a="198570634"
+From: Hui Dong <donghui@xiaomi.com>
+To: Matthew Wilcox <willy@infradead.org>, Sebastian Andrzej Siewior
+	<bigeasy@linutronix.de>, <linux-rt-devel@lists.linux.dev>,
+	<linux-fsdevel@vger.kernel.org>
+CC: <linux-mm@kvack.org>, Andrew Morton <akpm@linux-foundation.org>,
+	<tianxiaobin@xiaomi.com>, <xiaoyaoli@xiaomi.com>, <ningzuobin@xiaomi.com>,
+	<ningbo1@xiaomi.com>
+Subject: [RFC PATCH v3] mm/filemap: wait for the xarray lock instead of spinning on a frozen folio on PREEMPT_RT
+Date: Thu, 10 Dec 2026 19:43:52 +0800
+Message-ID: <20261210114352.2936-1-donghui@xiaomi.com>
+X-Mailer: git-send-email 2.53.0.windows.2
+In-Reply-To: <20261208101743.Wu0lGvK9@linutronix.de>
+References: <20261208101743.Wu0lGvK9@linutronix.de>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -107,31 +55,191 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: BJ-MBX06.mioffice.cn (10.237.8.126) To YZ-MBX13.mioffice.cn
+ (10.237.88.133)
 
-I ran v2 on v7.4-rc6 in QEMU (TCG, 2 CPUs) on x86_64 (q35) and ARM32
-(ast2600-evb, Cortex-A7), with the same kernel config as for v1.
+Reclaim and migration freeze a folio's refcount while it is still in
+i_pages, under the xarray lock, until it is deleted or replaced.  Without
+PREEMPT_RT that window runs with interrupts disabled, so the lockless
+lookups that fail folio_try_get() on the frozen folio retry only a few
+times.
 
-Passes out of 50 runs of write_extend_eof_test (v2 version) per kernel,
-"base" being v7.4-rc6 without the series:
+On PREEMPT_RT, xa_lock_irq() is an rt_mutex that disables neither
+interrupts nor preemption, so the window is preemptible.  A SCHED_FIFO
+reader can preempt the SCHED_NORMAL holder (reclaim, kswapd) mid-window and
+retry on the frozen folio: it never sleeps, so it never joins the rt_mutex
+wait list and priority inheritance cannot see it.  A SCHED_FIFO task on
+another CPU blocking on the same xarray lock boosts the holder to the
+waiter's FIFO priority; the holder and the spinning reader are then
+equal-priority FIFO tasks on the same CPU, and SCHED_FIFO does not
+round-robin equal priorities, so the holder never runs again.  The reader
+also keeps its RCU read side open, which stalls grace periods.
 
-                                       x86_64          ARM32
-                                       base   v2       base   v2
-  extend_beside_writeback              0      50       0      50
-  extend_beside_writeback_multipage    50     50       50     50
-  each of the five older cases         50     50       50     50
+Make a failed folio_try_get() sync with the xarray lock before retrying: the
+reader blocks on the rt_mutex, priority inheritance boosts the holder, and
+the retry sees the final state of the slot.  This is the same fallback
+mnt_get_write_access() uses for mount_lock.  The lock is taken only on
+PREEMPT_RT, where blocking replaces spinning, and non-RT kernels compile it
+out.  Each lookup annotates the lock up front with might_lock() so lockdep
+can catch a lock-order inversion against anything the caller already holds.
 
-None of these 200 runs hung. On the v1 kernel (not in the table),
-extend_beside_writeback_multipage is terminated by the harness
-timeout on both architectures (one run each) while the other cases
-pass, so the new case does catch the v1 deadlock.
+These four loops are the only ones in mm/filemap.c that go back to the same
+index after a failed folio_try_get(): filemap_get_entry(), find_get_entry(),
+filemap_get_folios_contig() and filemap_get_read_batch().
+next_uptodate_folio() steps to the next entry instead, so it needs no
+change, and ksm_get_folio() has no mapping to wait on.
 
-The big_writes reproducer from my v1 reply (two dirty pages, EOF in
-page 1, sync_file_range() against pwrite() past EOF) now runs 5 of 5
-runs of 15 s to the end on v2 on both architectures (about 10,400
-writes per run on x86_64, 4,600 on ARM32); v1 hung there.
+Tested with a deterministic in-kernel reproducer that forces the race: a
+SCHED_FIFO reader is woken inside the freeze -> removal window and looks up
+the frozen folio through each of the four loops, while a second SCHED_FIFO
+task blocks on the xarray lock and boosts the holder.  Without the patch the
+reader spins forever in every loop; with it, every window hit took the wait
+path (87k-396k hits per loop), the longest wait was 100 us, and no reader
+spun.  A 7.4 hour run under continuous reclaim completed with no stall and
+no warning, and a PROVE_LOCKING kernel that took the wait path several
+hundred thousand times reported no lock-order problem.
 
-Tested-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com> # x86_64 and ARM32 QEMU
+Signed-off-by: Hui Dong <donghui@xiaomi.com>
+---
+Changes since v2:
+- might_lock() is now unconditional and moved ahead of rcu_read_lock(),
+  so it also catches lock-order inversions on non-PREEMPT_RT builds.
+- The helper is reduced to a bare xas_lock_irq()/xas_unlock_irq() pair and
+  renamed filemap_lock_xa_lock(); the xas_reset()/RCU-section dance and
+  the preemptible() wrapper are gone.
+- Everything is now compiled only under IS_ENABLED(CONFIG_PREEMPT_RT), and
+  non-RT kernels compile it out.
+- Commit message rewritten to spell out that the preemptor is a SCHED_FIFO
+  task and that the task boosting kswapd is a FIFO task on a different CPU.
 
---
-This reply was prepared with the help of an AI coding assistant
-(Claude); I reviewed it.
+One thing left as-is per your call, just noting it for the record:
+filemap_get_folios() and filemap_get_folios_contig() are exported, so an
+out-of-tree caller could in principle reach these loops from an atomic
+context and now sleep on the xarray lock where it previously just retried.
+
+__folio_freeze_split_file() already takes xas_lock_irq() before
+folio_ref_freeze() and keeps the folio frozen until the page cache entries
+are updated, so it needs no change.
+---
+ mm/filemap.c | 42 ++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 38 insertions(+), 4 deletions(-)
+
+diff --git a/mm/filemap.c b/mm/filemap.c
+index 5895c9a7b..9d15f8dec 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -1913,6 +1913,28 @@ EXPORT_SYMBOL(page_cache_prev_miss);
+  * folio_put().
+  */
+ 
++/*
++ * PREEMPT_RT: whoever freezes a page cache folio (step A above) holds the
++ * xarray lock until the folio is deleted or replaced and unfrozen.  Without
++ * PREEMPT_RT that lock disables interrupts, so the lookup loops below that
++ * retry on a frozen folio end quickly.  With PREEMPT_RT the holder can be
++ * preempted by the very task that then retries here, and a retry loop that
++ * never sleeps is invisible to priority inheritance: the holder may never
++ * run again.
++ *
++ * So on PREEMPT_RT, when folio_try_get() fails, lock the xarray once before
++ * retrying: the reader blocks on the rt_mutex, priority inheritance boosts
++ * the holder, and the retry sees the final state of the slot.  The lock is
++ * rare, so the loops tell lockdep up front with might_lock().
++ */
++static inline void filemap_lock_xa_lock(struct xa_state *xas)
++{
++	if (IS_ENABLED(CONFIG_PREEMPT_RT)) {
++		xas_lock_irq(xas);
++		xas_unlock_irq(xas);
++	}
++}
++
+ /*
+  * filemap_get_entry - Get a page cache entry.
+  * @mapping: the address_space to search
+@@ -1930,6 +1952,7 @@ void *filemap_get_entry(struct address_space *mapping, pgoff_t index)
+ 	XA_STATE(xas, &mapping->i_pages, index);
+ 	struct folio *folio;
+ 
++	might_lock(&xas.xa->xa_lock);
+ 	rcu_read_lock();
+ repeat:
+ 	xas_reset(&xas);
+@@ -1943,8 +1966,10 @@ void *filemap_get_entry(struct address_space *mapping, pgoff_t index)
+ 	if (!folio || xa_is_value(folio))
+ 		goto out;
+ 
+-	if (!folio_try_get(folio))
++	if (!folio_try_get(folio)) {
++		filemap_lock_xa_lock(&xas);
+ 		goto repeat;
++	}
+ 
+ 	if (unlikely(folio != xas_reload(&xas))) {
+ 		folio_put(folio);
+@@ -2109,6 +2134,7 @@ static inline struct folio *find_get_entry(struct xa_state *xas, pgoff_t max,
+ {
+ 	struct folio *folio;
+ 
++	might_lock(&xas->xa->xa_lock);
+ retry:
+ 	if (mark == XA_PRESENT)
+ 		folio = xas_find(xas, max);
+@@ -2125,8 +2151,10 @@ static inline struct folio *find_get_entry(struct xa_state *xas, pgoff_t max,
+ 	if (!folio || xa_is_value(folio))
+ 		return folio;
+ 
+-	if (!folio_try_get(folio))
++	if (!folio_try_get(folio)) {
++		filemap_lock_xa_lock(xas);
+ 		goto reset;
++	}
+ 
+ 	if (unlikely(folio != xas_reload(xas))) {
+ 		folio_put(folio);
+@@ -2308,6 +2336,7 @@ unsigned filemap_get_folios_contig(struct address_space *mapping,
+ 	if (*start > end)
+ 		return 0;
+ 
++	might_lock(&xas.xa->xa_lock);
+ 	rcu_read_lock();
+ 	for (folio = xas_load(&xas); folio; folio = xas_next(&xas)) {
+ 		if (xas_retry(&xas, folio))
+@@ -2323,8 +2352,10 @@ unsigned filemap_get_folios_contig(struct address_space *mapping,
+ 		if (xa_is_sibling(folio))
+ 			break;
+ 
+-		if (!folio_try_get(folio))
++		if (!folio_try_get(folio)) {
++			filemap_lock_xa_lock(&xas);
+ 			goto retry;
++		}
+ 
+ 		if (unlikely(folio != xas_reload(&xas)))
+ 			goto put_folio;
+@@ -2504,6 +2535,7 @@ static void filemap_get_read_batch(struct address_space *mapping,
+ 	if (index > max)
+ 		return;
+ 
++	might_lock(&xas.xa->xa_lock);
+ 	rcu_read_lock();
+ 	for (folio = xas_load(&xas); folio; folio = xas_next(&xas)) {
+ 		if (xas_retry(&xas, folio))
+@@ -2512,8 +2544,10 @@ static void filemap_get_read_batch(struct address_space *mapping,
+ 			break;
+ 		if (xa_is_sibling(folio))
+ 			break;
+-		if (!folio_try_get(folio))
++		if (!folio_try_get(folio)) {
++			filemap_lock_xa_lock(&xas);
+ 			goto retry;
++		}
+ 
+ 		if (unlikely(folio != xas_reload(&xas)))
+ 			goto put_folio;
+
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+-- 
+2.25.1
+
