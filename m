@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796946720;
-	b=Mpg+EeFQSvp0DB31DBYhB5ckjkxt8J2WqXTpn4FczIzKs/r7RU3Pz4Pka7vFmiU+LWz0
-	 x370oQ7Fmds3u6CzT8tQ11jTev0go35kbbxDAkeO31YnVxnGLA4bv16H0w9e9sPCnObr+
-	 LNXhLpdWeITFYiXVLY6ZdnyatyghnmsB3AaD5usanCNx39QVcFdplx2uRdmxpBMmj2S07
-	 yPPZl8nBgtJyhKz5C65/larFIDeYqQhlMyUj4exGph8NQOemBRbfujkTnNTTGRl4sy/+y
-	 dMw4M9yEoKTGX7+QFJ7INnOCogm+gfDp3V75irhb97PCSKHVp1fkLPbhyIr9FEMs1Cw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946720;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=t3adtMz8IM9lzCLxHVWHxM0qF800v9DEacFLF/xdkgM=;
-	b=R/0/iAfmWQ65jyvGROahZUmtfcPMjdmxflaPTjg10aSRIBK35Kdmbhk5egomxsVeO10M
-	 IPGcp4yhD+YEM6aridvfqBhv2hwAHxoYp4dj9TpXOWoFdh7TU3UjjRgzDthdSzlGm0wSw
-	 3BvzmC3qZ3w5ZSEuM0Xzw+aunQfx+aq3XCbDRUX24NWzf7xY7yLfKap2R66yg5TtJPKV5
-	 gZi2i8mF0TZo/fAvLXc4+X0D69vuiXIszGzh9DtJwAxfjfmv39l0VfTaxVWuf8iULIi95
-	 +o35++CuCBGuGpguCkACi3G6sHjmO7S6HtbivimBCM2zoaMW4tBLOhucCWvDlvAKIIA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9iD3wIQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796946826;
+	b=ykez9lKR3CnPYKBgMOJV3CWpH3tsu9XBduL++Ok9phvSEAgy7S0VtwTA9sbepASobMab
+	 391DjY88wlOHpo+5nbRgfOiRX7R8TR4HYQkWZORV1gBXEDA3C2ENAn+XWt+SJmhWJhZyx
+	 NZyv5i7iVPH74s17JZNZVVl6SSbAOTcCSDMAbHiXFgDtp4WaN0vBuLTjd9zojBsEP1eAr
+	 4AjTBzR5BsOYJKVl0zj2ly3XbVmfT38bww9yr0VpBNdtKX5KH7BlJxeHCbaElBYvMioUT
+	 xVsNI7BIUq6N3tSM8MINtHUn6QvyUy6mx55YnGwXJd08p5/Dkd5zI12JC9dgfbFZ11A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946826;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4CL1uJ1xuGVbUIucOTjimGX6QulHiL4Bd3ya0oL/MpU=;
+	b=3ZYwaZ9XJxpUYz5+ptan14E+iw+//u1AISAn0J0i/zy4ZZqaygqq7KqAvaVE2LXV2EQO
+	 5CaSvCw5sUbhokHszAbjp43eSXanlUdNOmQX0bC39cVKEtxt7nQ7o5O8KudtfNkHAzmJD
+	 eaYRfCZDtF4/exK8z2dmO8gZRyjbna5DlPzZHjrnsqzbBLk2ugumpkZ5ukjcHGcv1rEqC
+	 MftYJB1yKZ92AEyX86MDlpfrUntlcGRwuF9R9fk2Fd8ePDuk5/FAKxkhBS+6Cq/yZxHhk
+	 NBapFZW8lP2xJ7zsfoqeNKrobEsQC1BswdtZi2DNox/Dwe+G7dZHfh+C0+TOBGJY/WQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sjpm1CzI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D501606A31D
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 23:51:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D501606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7044E606A31A;
+	Thu, 10 Dec 2026 23:53:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9iD3wIQ
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso22980f8f.1
-        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 15:51:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796946718; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YV4OVQYb9ogw7T9Wgc9gWum6ZKYJT1D7PPfZv64GaugHHpZTfsnnK08CulT/h7Qhti
-         hIm1UarTR3LnRoqDE9DZj31d0rLRfXkg8e7ofQF1qo81+7YQEYKUkEGzK4NS1z2aZR5g
-         eUhIbAdNNXYV5+v5hhZWxjvkMsBUWPn2MLGw2XR9tZ7Lsj65Otp697eYIWdwXTcYMQNY
-         7sXVD4QO9pmj578rYUl7Vob0BLCt0HFbo/AlFigzfFtzL9Iz+zTvv9hLc0or22z3trRI
-         0gJdHlOPE0ZNlIiKHNSonSaL6pJUGLbTDY7R+YhNqqViGeqkbY6Mrre6F0uRcJ62KtDo
-         sbAQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=t3adtMz8IM9lzCLxHVWHxM0qF800v9DEacFLF/xdkgM=;
-        fh=0liPuzaLiwRp8g174Jy4zQXC9yBhLChvPUPDxPABaoo=;
-        b=gyNebfo982w7Dc2Yn7KCuzGc4WDAyfpgVEhf3GJ1ayYYWZQJCAa5ZIRYIAczHhADnb
-         hViO8HA9wV/cFRgQEXTWZqbEl4hioOwsILVWFlFKYphS/3yZ31kJIHWqFoGsie3BSnjK
-         qWhpB7rcM3jWbPRqj/BL7bihdhUwOxqJObvK6vjWaooQ9yDOHPXKujqfCtFbDe3DZwG0
-         xzcGQHqQDKR40z7TGZZ18jCn30oOcsiSWGT9Dj134MtUBp0rOFKcGpLn1wzW6XMqm2kl
-         8Pb/UXUHfce5nijFI5Rn1wir915tQ14NXtRSj4ugRsUsUbZiF3e2TwT16z/Ni4Eo+ln9
-         rbBg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796946718; x=1797551518; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=t3adtMz8IM9lzCLxHVWHxM0qF800v9DEacFLF/xdkgM=;
-        b=K9iD3wIQBBqZ2oljjwOW2q0fh0IOShW1CxoR/tH4tMSd2XXnSBMxcQF+yP4IxmWXGO
-         iQl/YHt9jEICau19aMWTM7fk/K/IpVzCJVW3fpeDt6fMZs1tHluA+J5csrJh43yVRszi
-         Uj74TGUtjdtwxR2TE4iL0w5nFJCl1WnMYIY5t6iDJkwNTD6vvrb6d1HC3DXM3sgLlaIW
-         wcoig9TYESSQb99015virpd75h+xC5kUftMuI10ofshXYnlh7a8tPSp4fZqImWQWbdYs
-         XDzoc3hp6gzTBSO+alk44eHRDRUw0j0b/VV7yZS8ZJKmyU5TnJL9PgIBiCRgMWLF3sZq
-         I9+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796946718; x=1797551518;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=t3adtMz8IM9lzCLxHVWHxM0qF800v9DEacFLF/xdkgM=;
-        b=bGkZl8DdIZ6FEC/yi77TRe9T6qPuRlLMXbRU5UkTp/E7pQz8MOXGwMqSQZMD7eeAR9
-         stH8IsA4Ft/z9enPCb8z+O8AWnhBNXn3iOtRCWqpCxW6sRxQgy+5RIhAfRBNaALYpcI3
-         BXvx7UOLFfWm/jdOnVspnhI9P81Xk+RD39KOm/ULyNK3obUmLW47NcWblwj0wtU3+Ldh
-         XO8OMgY1vflmFtU40kp3EnlcGJuJrWoKAciIs1rbsoSC3M2ugDcMqZOfeMbOHE4Gdhh5
-         Nqt/wNGxbrCCou1jsKKRp9FRFk31p2t0t3XG2oCFFvSxgWSkV7JFn2rMtjeNcMkebCOb
-         5R2w==
-X-Forwarded-Encrypted: i=1; AL+hErEOYjqOX/2E3Hp97Td5Hi3k1FvRafh6GI0wRMShTbZceg+ZCs0XHeoc4XCApezFvb9mGvUoH1HmlQvLSiqT@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0eewXKyRI+s7l6+GqazEA5kGRif6EUDSYLPQtZBbS5A9fevlt
-	VqyHwy7PXb6lnLUzdaL2Wr/64QOySTUPGfZvcQ5y1zQhBcV2PF0+M5/gfgDAtXuJmFbcqIs0r+8
-	fM2GSUhclFO9Isn6Xt6TqkUF/CnZQE1M=
-X-Gm-Gg: AZFdTZf5K+6OFk5Yo3w1DMzjF+EzmXdWR/jiajbaRnEujorla+K8HghSmjNsetfbwGz
-	8v4P4oetugksRoeiS8mzI8DdmIk6I/tL1sLZjbff8eT3UlmzP4EOO1laTGBqh85ScljnAnYYYGj
-	mKLpwjx5FeYDRi0rmGO8cEGhK5PkARyYlhrQzZ0h1A1eG2Fpg0E8QwGSJHX9VN7ur80bJmia+oN
-	Y26W6pbJ/q+2YLYDftwiA9edLqAlTRBwdSdgwuWsYrs4LMAZWCzZos6lDTkxuwqP8OKXXJa1WP/
-	LXNSXeGvM1k/kblWYZrEubyDdYBGdqsSX478t3U7c7myMjpq+LcRevjLyBVbSnybYMcp/z2fLPM
-	aLF1jPedCtFRGIKquS1gxhc1inycwGfZafKahyinrlkHLIy2cI2WeghoC5mFdMVW+i1ppzjRNZE
-	N6himDAfjtLHgIjOyQYvk=
-X-Received: by 2002:a05:6000:186f:b0:492:b1c5:6db6 with SMTP id
- ffacd0b85a97d-4e3907f0352mr67811f8f.6.1796946718379; Thu, 10 Dec 2026
- 15:51:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sjpm1CzI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C86901F0092B;
+	Thu, 10 Dec 2026 23:53:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796946826;
+	bh=4CL1uJ1xuGVbUIucOTjimGX6QulHiL4Bd3ya0oL/MpU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Sjpm1CzI3mAxeSrKYKTQNb6GcN6kImw2od/FPWZw7VLEG/rU14D9+Jqkweoy6RMfP
+	 ErwZeqzyRTYi00hpcwXyjOQpvb5Jd972zDctPeGHAgvUI/l4Bj1w9br+5AxFkF+iQn
+	 N5R42Wd9aCrA+E61yuEX1gOVRZ/MeYa47adUu/VWXZuCMvecdFIZyH9Ekvec2Jdbkr
+	 mJzd7WD6SohFeya7169ssfeKdIenTwxODmL3fjf75vPqGW/uJRB/+ZB+jWjiYOuCez
+	 d4Bx+msX9WUjZkmayzQBNJvSI8imdiXZwePpxyx8JQBSwf+gW23tuHa/JBR44Aw1yW
+	 aoszHNEjb6qHQ==
+Date: Fri, 11 Dec 2026 00:53:42 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	linux-fsdevel@vger.kernel.org, Shakeel Butt <shakeel.butt@linux.dev>, stable@vger.kernel.org
+Subject: Re: [PATCH 00/32] readdir: copy directory entries from a kernel
+ buffer
+Message-ID: <20261211-gezweifelt-sohlen-verzogen-44326bb1c0e7@brauner>
+References: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
+ <CAHk-=wg=snO3LG+f_9gum-maPGJ8SMXugjoN37Z5-epzGwOyTw@mail.gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -105,31 +58,42 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210163016.3875630-1-hch@lst.de> <20261210163016.3875630-3-hch@lst.de>
-In-Reply-To: <20261210163016.3875630-3-hch@lst.de>
-From: Joanne Koong <joannelkoong@gmail.com>
-Date: Thu, 10 Dec 2026 15:51:46 -0800
-X-Gm-Features: Aa3M54oPzaD9oFd8etrA5ztycGw-HQYBKvrfp6TErUVAkt7C78KHFBs884gjjVc
-Message-ID: <CAJnrk1aOFDM8svcNwDroxfyf+kN2oQQ2n91FCzMXBTKcDA8Tiw@mail.gmail.com>
-Subject: Re: [PATCH 2/2] iomap: move optional ioend initialization to the core
-To: Christoph Hellwig <hch@lst.de>
-Cc: Christian Brauner <brauner@kernel.org>, Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAHk-=wg=snO3LG+f_9gum-maPGJ8SMXugjoN37Z5-epzGwOyTw@mail.gmail.com>
 
-On Thu, Dec 10, 2026 at 8:30=E2=80=AFAM Christoph Hellwig <hch@lst.de> wrot=
-e:
+On Thu, Dec 10, 2026 at 08:07:52AM -0800, Linus Torvalds wrote:
+> On Thu, 10 Dec 2026 at 06:02, Christian Brauner <brauner@kernel.org> wrote:
+> >
+> > - a 32k buffer and a loop
 >
-> For various features that require the file system to hook into the
-> bio submission and completion, and ioend can be overlayed on the
-> bio for direct I/O and buffered reads (buffered writes use the ioend
-> unconditionally).
->
-> Move the code to do this from the file system to the core iomap code
-> by adding a set of flags to the direct I/O / read ops to prepare for
-> passing checksums from the core to the file system in the ioend.
->
-> Signed-off-by: Christoph Hellwig <hch@lst.de>
+> I think a smaller buffer (and the loop) would still be a better option
+> - 32kB is PAGE_ALLOC_COSTLY_ORDER, so it still *works* from a MM
+> standpoint, but it's basically at the cusp of what the page allocator
+> considers to be "I will fail this if I have any problems at all".
 
-Reviewed-by: Joanne Koong <joannelkoong@gmail.com>
+Ok, you made me think again and I played around with this. And dammit, I
+think you're right. Let's start a call with 4k.
+
+But, a directory that has more than that gets up to 32k from the second
+pass on. So small directories never see the larger allocation. And if it
+can't be fulfilled the call returns what it has and the next one starts
+with 4k again. Which seems pretty solid to me and keep the perf well
+with large directories too.
+
+FUSE sucks with 4k though. There's a fix I sent a while ago that makes
+FUSE less braindead in this case and massively bumps readdir perf:
+
+https://lore.kernel.org/all/20261125-work-fuse-readdir-v1-1-44312add01a8@kernel.org/
+
+but it's not enough. So I also added an fop FOP_DIR_ROUNDTRIP flag.
+Without this flag and 4k buffers we are at 1564 READDIR requests for
+200000 entries instead of 197. With FOP_DIR_ROUNDTRIP FUSE starts with
+32k right away and doesn't take the hit.
+
+And with 4k small directories got faster... An empty one is now 5%
+faster than mainline.
+
+So I think this works out nicely.
+
+-- 
