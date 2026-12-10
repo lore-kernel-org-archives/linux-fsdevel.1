@@ -1,104 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894296;
-	b=2KpUIfZcSoBJflpd1Jcw5t1VdmS+J3c8pevV/+k8RgBBSR5Cpc0XjqutzWsITD+eZ5wn
-	 YWuEe+7OPrPTj3uh26/67RUMFt8TUBdRQIHrRKe++bLpsTFcUAxed6JQBXNP9BN4pX5wr
-	 7P0I37xEQUkPjk2cXzLhs9BLn+HVGPn6k4uX1AOsXEAQ4WGQU5DKfeknojwidWbG2ia04
-	 Paeto3pc1QkJ/50hnOEVx33d+WPAcvsQLHW5eKiS384CylPYK5xqlw86TqJXQPlBJ7LKu
-	 Wr6MHBax+RCBGq5TuVExjnka+M8SnC2x4g7nj9L6SBXWOsV2B6x7GB5Nrirx3EpnbmA==
+	t=1796894323;
+	b=hkxHL4poEzaTdG6MB/EZFWysjkXq/Moz2KH9ZgrNcnXUkDbb6tkebkUEiwky9Qjdi7/B
+	 QECW6eqGzx2oN0NuxU7sbeh8zjZqDSXNBc2VEloBbnmcd7rzhumFOB4plljUkI52Sg00N
+	 T2mgMOrM9CQdvo7HC+ppupju4Mj3GAO73j5mTh+UH51HJ2gcEZOeSHYhW4/P8ZirsHCSl
+	 4HhnRst3bKq8xjbWv1X3d/tPD1DoB8eCUfxH+KO6jTOFRjYdkYloi68UlzbxPnXap5rZG
+	 iCGTIB3pU7r0d4XD+fIG+PBJ0VH42tleY4U4AKOD9bwkkixqROy+JwXmp1BPSFjddbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894296;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Heu4xxSyVeIzM11HhccB0m/OTRgAK6XrSIfs3zVzNFc=;
-	b=J8dxHrA4cGJ0JxBeK2ug6PNruce2nFJUjLlEajrj67jvdoQnXp/J9eK+8hk19Qzm79JA
-	 Frr41he8eT5eaX86Pp8V3nCmPvOACGKVkYGz4hAggB8u5qw9sGIA5lf8XuwZPBlvsQHgF
-	 9xEfha1OHsoJ8Jv74IJOWPXMdw0AvWy1h45ERWedGFXdWpAT0B84lSvTjJ0CWuwY6+Jir
-	 Y97nZH2jI6IDGQSngxZtzDVcVwpHDrrVlxBADzONrQXwKrasenaTEFIzXoUwMg+ZRLIt2
-	 jtByAk12fcbXUoL1lgKrpXK5Pmi8C/mtDd20OvzZeJecDxR7wRfEe8v1VCNxC7sD6ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894323;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=JtWTi4tDvunwHy4SrzJEq4vIGtevxf9UPwV+MNP8P/U=;
+	b=QpXTOqNbzOex9M/7XZ1QsJp64z9zgyMf6xZGkw9KagJW+gq40AuGlGRVNcgrJR5SXFFy
+	 UPNpLuwekMPjLfnuIK/Thk6VR1yDpGAnkoRiNJ1ijQDTkDDU0bjOS4LcETb2vMCEYpqvp
+	 FhjQNbNcOY8jec8Blwkln/l6dhixnhz+FO+ak6e1EUgr8JG49CugMV3Pl07IZpf+P99U2
+	 VMM/pGuf5WhpbgKqxY7+n/ZCFzrLsmjWeRjvQgMBtvOP2B3GMfmAhcAyYpcVXsUV/5m3F
+	 bkanMGHTtuGbGPd28WkDgajLjiumLQxcwJfm2lGrJY0gt/hC7PD+tKC3+7K2f6n4dkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N3Q61XY4;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k17qC2QV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F19EA606A327
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 09:18:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F19EA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 670C6606A31D;
+	Thu, 10 Dec 2026 09:18:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N3Q61XY4
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc20334795so2828775e9.3
-        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 01:18:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796894294; x=1797499094; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Heu4xxSyVeIzM11HhccB0m/OTRgAK6XrSIfs3zVzNFc=;
-        b=N3Q61XY4bvZRFM2ZI4n+ywa0CPbu5UuJ7KXdQvGacP9od/qu4hUXRbMkuSDtWBDyNX
-         YS8W2WfFoysnG0NGcF1metOsbbuvuv8SqxBgMABzqqSWpcLvqJn36xZR9p37plSv1t9f
-         qnMxrlrlgoEyIXb9VzQ7PUT93trfgnpDie1ADYdXdOwVsoWySgndHGQzye3nr1OfJmKI
-         l9dwXehxUtgEG2oR4gc1/Zj3Ug6L0Uz+HAprxHN+kRCql0nX+Ec9DYU6RnCNHpPRiix9
-         jsYDDAksvVmUxooz/iRxdQdG/MotLcGVuj19vAh/GhQJvTgyZktVt/wGR0UPYES+pQA3
-         UI+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796894294; x=1797499094;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Heu4xxSyVeIzM11HhccB0m/OTRgAK6XrSIfs3zVzNFc=;
-        b=sOGFYoDsk57cfDHkAL+f1G5zuu1X0GiqFeamAaAIULAvWHJEQbI4qjQJ6OAJYXhfGQ
-         eS2PfvYXbaRTqK5E74nSdsfQMgIIJOLlRqCTNj4TiBgwTFmM+sYaQyhZDaeAJEX33h38
-         9OSABNmHZJEhxs1TT4ZCZ8hXwEGlkkSk79aCWLz3lbgV4xvVnAD0ybVh0jeYbXsn4tni
-         IwIR3sfzKlzIn3roYrMSSeTcDlMiBMc6AYnTRUo25O2YxYk+0GcJQkZJx9GBnOeAIC5H
-         iW0GHljFhAKmrvQlb0drjWzcyNnKvOTOPsn0La32Q9Izcv0BAsTRvB+ukLIPoI4gWJps
-         t6Sw==
-X-Forwarded-Encrypted: i=1; AL+hErGDwm7wPz0ciD++F5xy0+DdeN+NPJkHg636kq4iwyR1ISKa2ZZEekNEyzeMmmXmsVitPKg7Y1BfpNbdZG/5@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Wcv2QbGdoziEKYDjQN1uXeeEaoDkOpJUJI54CIvBNGf++qEBJ
-	KNK09R/6o0bCL1crr6Xr7zFiiRTFR+IMTh6ztg3s2H0gRiVrD0j3ogK+
-X-Gm-Gg: AZFdTZdw+btFVFi5XADQ8MWS6GHKn4kvH9z20INwjeVKUMUFmjzP0wAJ8ADzTOsemv2
-	GfqXMSjM8+orpqF5EGD3MDNvdYNjAx2gRbjJ9wXyBLBS2cGug10qkxIoHke2Ug+P1n8WiJybmaS
-	n7u+K/vxdw7cZFpvZccT3VNpe+2yt3ymoYoVI3PkhJ/qMJx5g1LbRYVMisdOPR5zG2SuNsvJaaq
-	XSIUIsCBmQ8BcwhnwBbRTvfUP9H0sw6rzOhIeXSbBslvjD8fexjU70ETYoPXIUWhCbiZDUuxxCt
-	/cgrE0Zsf/vg8k/uOxmkzO1HZf8aTusWN2KyLHgC7HTza3OUfnNQ0LZUXXLOxLptjhejX5kn4oU
-	Fhsg2jIu2pYakUJOmWnXTItaVgkVauzKqBOvTeFKu4+HeKP9HCWkP5AloL76KU/lvYcquG9qfLj
-	k62oIkbXT1wDowm0WsLVCni9NFsNQ3fiqWKVY9UilSpUw4DleGlnq0E7x5F8OzeUXtvHvV4F/xf
-	xa+2LrmFv+902ruua8GDr6LqpFKcBpOnakUm0VWQjlvFvjcsXpxeOZA30JGRFsraL91HZKX7+yF
-	9NQtoGGruDITsdEIDaFWCJ21SSkgYsjjIW40MmYtzwCamG+fv818KIV3e7LBF3sKzg==
-X-Received: by 2002:a05:600c:3b18:b0:4bb:6f77:1e35 with SMTP id 5b1f17b1804b1-4bc0ed2ed9bmr108066385e9.21.1796894294165;
-        Thu, 10 Dec 2026 01:18:14 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1ab0f803sm19173215e9.3.2026.12.10.01.18.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 01:18:13 -0800 (PST)
-Date: Thu, 10 Dec 2026 09:18:12 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Al Viro <viro@zeniv.linux.org.uk>, brauner@kernel.org, jack@suse.cz,
- gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
- johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
- linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
- shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
- harry@kernel.org
-Subject: Re: [PATCH 3/3] seq_file: start with a 4K buffer regardless of
- PAGE_SIZE
-Message-ID: <20261210091812.3323044b@pumpkin>
-In-Reply-To: <20261208222408.67218-4-usama.arif@linux.dev>
-References: <20261208222408.67218-1-usama.arif@linux.dev>
-	<20261208222408.67218-4-usama.arif@linux.dev>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k17qC2QV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2181B1F00A10;
+	Thu, 10 Dec 2026 09:18:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796894323;
+	bh=JtWTi4tDvunwHy4SrzJEq4vIGtevxf9UPwV+MNP8P/U=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=k17qC2QVtZ0jpAR9EXqgXAc5bFhJ/KcWWOmM8OGEnRXa1a8FxURO19XswGtei98HR
+	 oOffw1vfxAOeC4I7atpCceK9bLI5pFxGwJWl3Dvvy07h1j/cCPZgIt1pfbn4u3bkF9
+	 ZUVe7mMfm6Y8+bhLvFIA63si7+4dNwc/zkXw8mlL0Wu4WEl+1yr6FJO5tHjlIMObZg
+	 nEvke1CmMF4Wz7VfEpuKV8iJk0b/pewPE2kJo6Sm1a+2ccQdBG282dWMGBKFfAOfll
+	 Fya1RyuYavKS/7Do1DbakWaSpg/4oDILZETO7ZjbYxd+6sgmQrkccqP6T/qvqwov6U
+	 +mXe/1weECVMQ==
+Message-ID: <3d18b632-d634-4923-8831-63c062e5c11b@kernel.org>
+Date: Thu, 10 Dec 2026 10:18:35 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -108,66 +51,136 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH 6/6] selftests: net: test who waits for a close with
+ SO_LINGER
+Content-Language: fr
+To: Christian Brauner <brauner@kernel.org>
+Cc: Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
+ linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>,
+ Kuniyuki Iwashima <kuniyu@google.com>, "David S. Miller"
+ <davem@davemloft.net>, Al Viro <viro@zeniv.linux.org.uk>,
+ netdev@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+ linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
+ virtualization@lists.linux.dev, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261209-work-net-linger-v1-0-d45eef1440b2@kernel.org>
+ <20261209-work-net-linger-v1-6-d45eef1440b2@kernel.org>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261209-work-net-linger-v1-6-d45eef1440b2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Tue,  8 Dec 2026 14:23:34 -0800
-Usama Arif <usama.arif@linux.dev> wrote:
+Hi Christian,
 
-> The first read of a seq_file allocates a PAGE_SIZE buffer: 64K with the
-> 64K pages of arm64 and powerpc, 16K with LoongArch's default.  With
-> init_on_alloc, all of it gets zeroed.
-
-The sysfs code may well zero it as well.
-
->  Most seq files are far smaller:
-> on a 72-CPU arm64 host with 64K pages, 99.4% of the 125K seq files
-> closed in 10 seconds had returned less than 4K, mostly /proc/<pid>/stat,
-> status and cgroup files, yet nearly all of them had a 64K buffer.
+On 09/12/2026 23:47, Christian Brauner wrote:
+> Add tests for TCP, MPTCP and SCTP sockets that have queued more data
+> than the peer takes:
 > 
-> Start with 4K, as kernels with 4K pages already do.  sysfs still gets
-> PAGE_SIZE, which sysfs_kf_seq_show() needs, from seq_set_initial_size().
-> A record that doesn't fit grows the buffer by doubling, running ->show()
-> again for each step, and a read() of a multi-record file returns about
-> 4K at a time.  Both already happen with 4K pages, where nothing changes.
-
-I don't think you can change that copy of PAGE_SIZE unless you also change
-all of the other places that PAGE_SIZE is used in association with the
-sysfs_code.
-ISTR that sysfs_emit() relies on the same allocated buffer.
-So the PAGE_SIZE all need changing to (say) SYSFS_BUF_SZ before the value
-can be changed.
-
-Even after changing all the snprintf() to sysfs_emit() there are a small
-number of files in drivers that need extra changes.
-
-David
-
+> - a socket that a kernel thread releases doesn't hold up other files
+> - the queued data still arrives then (TCP only)
+> - a linger time of zero aborts the connection, from a kernel thread too
+> - close() waits for the peer (TCP only), the linger time or a signal
+> - an exiting task doesn't wait
 > 
-> Signed-off-by: Usama Arif <usama.arif@linux.dev>
-> ---
->  fs/seq_file.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/seq_file.c b/fs/seq_file.c
-> index f4acbb8f9f2d35..d3fd283fc43043 100644
-> --- a/fs/seq_file.c
-> +++ b/fs/seq_file.c
-> @@ -18,6 +18,7 @@
->  #include <linux/cred.h>
->  #include <linux/mm.h>
->  #include <linux/printk.h>
-> +#include <linux/sizes.h>
->  #include <linux/string_helpers.h>
->  #include <linux/uio.h>
->  
-> @@ -42,7 +43,7 @@ static void *seq_buf_alloc(unsigned long size)
->  static char *seq_alloc_first_buf(struct seq_file *m)
->  {
->  	if (!m->size)
-> -		m->size = PAGE_SIZE;
-> +		m->size = SZ_4K;
->  	m->buf = seq_buf_alloc(m->size);
->  	return m->buf;
->  }
+> A kernel thread gets to release the socket by leaving it in a cycle of
+> SCM_RIGHTS references that the AF_UNIX garbage collector has to purge.
 
+Thank you for working on that!
+
+(...)
+
+> diff --git a/tools/testing/selftests/net/so_linger.c b/tools/testing/selftests/net/so_linger.c
+> new file mode 100644
+> index 000000000000..36f3dc1b3538
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/so_linger.c
+> @@ -0,0 +1,557 @@
+
+(...)
+
+> +/* MPTCP and SCTP need seconds to get the data through the small window. */
+
+(For MPTCP, that's strange, I thought I fixed that.)
+
+> +static bool slow_transfer(int protocol)
+> +{
+> +	return protocol != IPPROTO_TCP;
+> +}
+
+(...)
+
+> +/* The data that was queued still arrives when nobody waits for the close. */
+> +TEST_F(so_linger, kthread_close_data)
+> +{
+> +	if (slow_transfer(variant->protocol))
+> +		SKIP(return, "slow transfer");
+
+(...)
+
+> +/* close() waits until the peer has taken the data. */
+> +TEST_F(so_linger, close_waits_for_peer)
+> +{
+> +	pid_t pid;
+> +	int done;
+> +
+> +	if (slow_transfer(variant->protocol))
+> +		SKIP(return, "slow transfer");
+
+FYI, the Netdev CI rejects new tests introducing new SKIP: this "skip"
+status is usually used when the kernel doesn't support a feature or a
+(new) dependence is missing. When validating net-next, the CIs should
+have all required dependences, and testing a kernel supporting all
+required features.
+
+Is it possible not to use "SKIP" here (nor printing "SKIP"), please?
+
+Maybe printing something like: "Not tested, too slow"
+
+Cheers,
+Matt
