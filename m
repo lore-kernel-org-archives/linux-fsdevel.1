@@ -1,101 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.72.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796873661;
-	b=b/rbWuMtFqi8TKLNzWAREH68au9huQCdxWF56yeROjS6SlvfYFlbstYhpSeO7ucJz42q
-	 sBnAv4dh4buCuPoxNi+gSu9lFSN7/mlUvXs1UlR894KvKsKllT8EwcFNA5WoaSyoauNgx
-	 cNCVucA1y8Kt/JtY5A67XQB2QyQYF+4QUhcNjHTTsxWEr0bVO8AM4axOvP+Q1fwK1bPyT
-	 r3HNMI9GfXoJWt10zgw0jRA+xiU1oF1wosTHz42jPUSgSPjJ5gDiGEu0me+bGCBWvYq3t
-	 d9T5UapdeUnUomyMrL21GHOAapH7DtaCQBq7lH6Seq5VsB9V2s1Rg2eYJsQr7D4rMCw==
+	t=1796873828;
+	b=F3JkQuJBdGtkx4vtKFUOfWf2VXBoxe3wrmDFEqgEOBwDNquSAeaHEk5e6X8IRL/s+aFe
+	 +RnJlgyyTc2d3y4DiRpPUJX+CZRFBkaX0fOqbcRuaIVZjtodomNozMhVedq6cuUY427jL
+	 /jh1gCLQ2meKr3b2X90JVVnj1aHXB3OTxeDDAa4rbfG7sML4S3WmoCk26ac7WYFQUd6aY
+	 ghdiWec5XsIgx86SN3DDPNBBNBMZfnJg6P10Ij8FfmasyTzn/Y9JL8o4J9IN1DitTvzEd
+	 Du7UsCaWqW06/9gBgAYBia6P4gZd+IdNtVmUdRI7xE694nOCvoMUNzNgmYZH++ad7Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796873661;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hybXMa1WlNjBVDmGnV0kGdda+Aoeg61K0aijBSeJK0M=;
-	b=UpX4rXUpY86ASIY3ZTXknG9fgLVfkhjogXJTl4ARlwUs9W3ngEvaUqnLTGLVo6EKyBGR
-	 CmWBfl1f7pIp5OLEDdzSdkwddw/HsEChC8tNyXJyIGox9YZlqPJP91voO1DCShDxS2M7O
-	 Tq23L1uOgAsQMhmxv8oRimOS1HV5J/TnWPS/fnUqzrFrCj3/I4Cx4P5ZhNENdgcHEHbc3
-	 daT+3pdMzn7sdZ5brgLvPMyL6hR0P8LomX8E/Cj3aUEm1gjJHO7uR3MHumkAkA0AjP9VV
-	 sRkMhVrashbil+Gwk/NhuAhkFgZVYm71VO0yoTTubHZeQIzEB03GLfJuOZ9LWm8fDZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796873828;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:
+	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Date:Subject:
+	 Message-Id:Cc:To:X-Mailer:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Info-Out:X-JNJ;
+	bh=EZUHSwbHpWmKrh1p1uYlYmJ8PhV4cQaa+3l2tKARcvQ=;
+	b=sBkn4ywQLz/die5IReFY4m7bU8ARHwtfywxWTFV1hDI/w0WXOIuPBNwXEsR4bmDA2kzB
+	 Wsj7m0GBfDliSQjruzh+ph/07M7xy4UtXzvjbBEGkn0yPfhWyGVAQB7dY2Kl6+3xyJwOc
+	 4LeBvBKxmx0l25qUGpNMRWwkdpW2l9yZrNd4tXnydDD9nMpkUQPwoQUUDpsu3qxKSunko
+	 n2FvPFiYGdZhKdho2liPS1MZtqPrxOs6fh9XTjX18VVA6qUosZJgdR7qsYzOCR2qrzpuH
+	 DvcoJzEwKu1RIzxWR8z+YELG46QROVuyyO+6Kc4Cw+u333gFOULpmp0W6WyhsCluhSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SUvLc1Dj;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=VZP59iNC;
+	arc=none smtp.remote-ip=57.103.72.18
+Received: from outbound.ms.icloud.com (ms-2005h-snip4-5.eps.apple.com [57.103.72.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2AB1606A323
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 03:34:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2AB1606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBAD5606A325
+	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 03:37:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBAD5606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SUvLc1Dj
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2efddf749e5so2121645ad.1
-        for <linux-fsdevel@vger.kernel.org>; Wed, 09 Dec 2026 19:34:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796873660; x=1797478460; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hybXMa1WlNjBVDmGnV0kGdda+Aoeg61K0aijBSeJK0M=;
-        b=SUvLc1DjBLi1HtYi++LOCDGq5vbhFMe+naCkOO2bPFSd7dd2ybUiFS+DClwgfTzR/H
-         osb9wVwhSUaTp6s3RBJfo9oU9CkXvy7X4IvP1svYpS8ZYSG13/8msSbAbrJWWHxWgoJs
-         RMpkFxv+I6gp8Jp/G4jr5kTEF2d6Y8tYnml88dCT7Y0m20+zib+F+M5yFqhGxRtkN+9B
-         PYdvaQIcEFqco79Jzl4pcFCCxAVpiOyjYkulsvzpUsOIchbKAL2gENZd+ecPDlhiV1U+
-         1F9XINuztyJ0yeqJJUQz2/ZFN2EA237906a+Z6AfCkzhODzPraA/wnc+GziCAeokpGQN
-         9afg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796873660; x=1797478460;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hybXMa1WlNjBVDmGnV0kGdda+Aoeg61K0aijBSeJK0M=;
-        b=yyxd1xviuJ8VeyKhp8Eo7tkS0IfVzjDM0xvwHJCK+PYpKuC+NcTmZOJFslOih7NMox
-         FqiTq7UCpXEIjVc0G1YtOUQJta01qknG0OojvG3QIduvGKKU3LfKAIjLrQnMBuwuU+gl
-         CVlB7HkWdhMnbHK+AQyD+26hTWlJGhlDOwlN1dNDftuToBwuAb6bBRq4WlGSAyUwQPi/
-         Ikvn+0VGq4jFCodoHRH++DgAspHSMRp5GANp/tDPbo2a7pcIXWpktJXBZ6BtpM13i0ix
-         xanUB4xxwWH3ToXtLZh80nIe5SMuDe5HNM0a/IQvNaEZ86MX2hJsAsKg4NErnuffwcgV
-         Me4w==
-X-Forwarded-Encrypted: i=1; AL+hErG2+uVqBTOwc6Bt7s3fRgeCv8KgGAMkBZ0fZ/bhUXqJTvWmY9eGhOsNAktvE/i5AFOmriOVIyDF2JU+ox5i@vger.kernel.org
-X-Gm-Message-State: AB4q+uEViRZ4z0G5HRMR0G585f7rkBSViazIY1Jj3E01/H3YLeevdfqD
-	r83wECdI6Iw5cRZzWnmcP9fUIOd8zb8wYtvq3zR4XYUXNgFyLXgqAWvjRQTS5h0w
-X-Gm-Gg: AZFdTZdtXMtw0bhDrpFxQFdL82UDgbuvfs5SPqhZxlXlfp4u+3a0ucZwlCfleQ2aSb3
-	DV55RrBOIkfWoJYMJnyehgHMfpb2RH7S1MaFIFnsMXl6waz3LnrrkYAtzCDPyP5kc2Semp/Zexo
-	a4VpfQko1kkLF2Vi4+Iw0onvyUqCqfifY+aNR95uhkNf8eBCjYpFQWs7d5jExMvGPCHYdlKsUgR
-	lSF0NeTajeZbICjBA3fwugKdm169ZMf5BTE/rcoMbfyf7UUPlxmVzOdEiED4d0v+YMh+5VO51J1
-	M22m/QTpA2LJ8DkiPI70FI4S7ogbOIoYErwiHUfRCmlqZatKC/xRqqotMdN2Uu5jXVs0MmjxQy0
-	h5qPreKDBa4ZO+aV66vY7PMfhmPTl+rrif1aEU7WV/Vli4bXXosfYJl13xEndqB+ZdpuePfuOOd
-	+Qn6O4sVldOqxYfQooe0rJ16XEychkDyjJgyDVcZPXueWznG2MEQcNYYvFNdK9E/nuNwiKAPF/N
-	oweONHcJqzZUGwrMajwdAV3GxE/jIV5yGOU4PDBs/qufap7Uxs6p5/y1VBuZegZtehs6Jf2AnfH
-	Kq2Ai2/J4iui5UXDi3MHBCozSVAtH+WnZvMXM6LzfMqzmRl4tOBKYRPAeZSkhGA0thk7cQ==
-X-Received: by 2002:a17:903:2acb:b0:2dd:c100:2521 with SMTP id d9443c01a7336-2f457390430mr9808395ad.42.1796873660071;
-        Wed, 09 Dec 2026 19:34:20 -0800 (PST)
-Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3347a3sm28479055ad.1.2026.12.09.19.34.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 19:34:19 -0800 (PST)
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: Miklos Szeredi <miklos@szeredi.hu>
-Cc: david@exe.dev,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Joanne Koong <joannelkoong@gmail.com>,
-	Shuah Khan <shuah@kernel.org>,
-	fuse-devel@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 0/2] fuse: fix data loss when writeback races a write-through extending write
-Date: Thu, 10 Dec 2026 11:33:39 +0800
-Message-ID: <20261210033339.501928-1-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAJfpeguFtWEh0U-f7OOxR=v7bWCx50-Hsgqujn-KyTVrMKoL7g@mail.gmail.com>
-References: <20261127-b4-fuse-wt-eof-v1-0-e055e2af652d@exe.dev> <CAJfpeguFtWEh0U-f7OOxR=v7bWCx50-Hsgqujn-KyTVrMKoL7g@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=VZP59iNC
+Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-3a-100-percent-8 (Postfix) with ESMTPS id 33E0318000AE;
+	Thu, 10 Dec 2026 03:37:06 +0000 (UTC)
+X-ICL-RepId: 01a25e06-af70-7542-940c-a6903e8b93f0
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796873827; x=1828409827; bh=EZUHSwbHpWmKrh1p1uYlYmJ8PhV4cQaa+3l2tKARcvQ=; h=Content-Type:From:Mime-Version:Date:Subject:Message-Id:To:x-icloud-hme; b=VZP59iNCB/jZLDJXls5n9oOW0k/ksHDgbSbGLgD/bPWzYfmpZlIwVzloDbYL6WM+hkv+QWsuYmuEmDBQlVIDO5h+TV370ulfs/gwfITC6YwRyhUuOiV4pIjHWAvkdvUbX2kTlqr+pi/4xI/CoRcnOjLro8mDpo8gHyfox1IDY5HU0qyuPC5dhMsO5mLNKUVXUpfWwDfApmTYyIin8kDRwjxeOboI17PY1K3mTQw5ubepXKrSP0aBEpoa6HJkFk9Gj/XkTQbcv9t7v/2BGNfTs++SARHfvA1AnoqOXKW7H1I8YyxUpsXSl+vR/+ZpWsm3q646b9lfbAlj+KT1Ivj5XA==
+Received: from smtpclient.apple (unknown [17.156.208.39])
+	by p00-icloudmta-asmtp-us-west-3a-100-percent-8 (Postfix) with ESMTPSA id 0FB951800213;
+	Thu, 10 Dec 2026 03:37:05 +0000 (UTC)
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+From: fiizemanperez02@icloud.com
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -104,44 +54,52 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (1.0)
+Date: Wed, 9 Dec 2026 21:36:53 -0600
+Subject: Re: [PATCH v4] man/man2: introduce man page for file_getattr/file_setattr syscalls
+Message-Id: <CC90F483-18DA-441C-B654-5C24643E40FE@icloud.com>
+Cc: alx@kernel.org, djwong@kernel.org, hch@lst.de, linux-api@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-man@vger.kernel.org,
+ linux-xfs@vger.kernel.org
+To: aalbersh@kernel.org
+X-Mailer: iPhone Mail (24B156)
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAxNCBTYWx0ZWRfX3usQcEWR5Zy+
+ /8g9UaO7dXeGFvSuh0FqCEiZ+sTOXiJ1/fFMQV86z+qIwOBCSq3oEFE18bljizwqX1qtw+lmQUR
+ FPf59q9TviJpVh4361OctRsZK5f81ZIPbq/obbeQIA3/JLpuaNrZkJH1Oc+sX8J9QH/1ohvNyZh
+ OE6jLBK8l3qzsZR6BwCYpCJ1To7bldoAcu2naslervj13h85DurXyl1uiMstDSRPwwf+iXsouZM
+ gG+iA+e3U48O8LO+qddZlLnYITJ+Rd0iAvDoKFeB8ThT7WEAjrsRt+WFpGohs1ZPVvw7bBT370d
+ bhcJPkjGyOk8ru/j+r7O3XTRkMXA3xREsJf+jzgju8FJZt+2EWuiopSGgSxzfQ=
+X-Proofpoint-ORIG-GUID: DTZwEZqi6nl756srRyQKC-u0cK-sH-A2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAxNCBTYWx0ZWRfXyn0bMXzmfUdQ
+ dRXlOCvxiEvr8vA66rbspiz1BTasRZgZ7gRlRKjTTpIVHGpYuHnmveKS71DpxKlH8ryuuJufyHm
+ IOK7u1DwcJRq/fHpa8KMJjmphQuFyco=
+X-Proofpoint-GUID: DTZwEZqi6nl756srRyQKC-u0cK-sH-A2
+X-Authority-Info-Out: v=2.4 cv=d4dgWhjE c=1 sm=1 tr=0 ts=6b1a1e62
+ cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
+ a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=USEUNg7xlNMA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=51JdnUhQRHFq8RItG6ly:22 a=H7SFQoNpLJNAuO5utOd4:22 a=FARbIGBttzyj0tAlLVMA:9
+ a=CjuIK1q_8ugA:10
+X-JNJ: AAAAAAABzoGIS26KZS78Kfn9T6wLELlvKmNP/nybtbbhOHeGkgtJpceglHp07xo7qdR2VK
+ 68G/ZZHhRDrBHpsdsSVlyYJQOaysm3y88X7d6kzCt43jTDROp7nd0Uws+WDmRY7VW5rKyt
+ tHXJEBmc7OYjpGxvHbK3uKBB+GEPFGBZipIZhhCvgaS4mEsCWmi/ugEUTbZ3wWBNr8ltUp
+ UywfFzr04mgmp+KIb9kvfxh2ou06reIdZVjrWFTS1E2R4yb4L8oDtkMDvPof1mJ5rPuyGh
+ Ct90xKKYZoD+0J7BseKT2wZYhhXZ4vRJp4R/B+lQeJ5jP282G/fZyMjNp2PCadeUJPHyEc
+ Zc/iHPm5ptC81FoYbHB9/RJyvEVTJAuKRVFRnq2ZHQA3UsKtciLxQ1sw/jIFxNPk/wG8wS
+ AEm1sOAdrIyMtDpXV2kyL7hGLN4kmigSuWaJRp7l3CGhODx68McUeL0zwiaU0QwXD6BrKx
+ 1a5Qz3x6+oRVRG8TONNpCNMK5kggu6omwOSGycOGRyjAE98VzaIxz8262tKSqEnaz4jVuL
+ cqMraUWjz4lqgapBP6dPDF7lSSka2ffaA5Uqo7nr8kghO2JnHhmjtNZPA3m5CHAlJytZtk
+ pO62HXiGRFZkwkBharc9Dd3Ef4y9FHYkUoe6bdNgk9Pveon8lJxmXqimz3iLImqI6aRuAz
+ PxlK5+TjRdJ6uxawBA4zVNGFuxzf07HNGPsqjHaSPRfy3918yCR2LXpzp9JzWjdiQdm8hj
+ qtdcFDM1RIFxyEtQ39X9G1vA5eVB5XfwJTEDpE2XXjz+jael2CjfJX/mEoFwUoAOjo7mPI
+ jXIE+AIYoQiDA3kyZzWcZvHiZsnZCcxoET+LGFrWM2BIkdC1ftI5RFrOHBpIgyw++pTnoL
+ 5krGvdW5Ij6klI+qV7Q9U3e9ylBcR82bT7epVZSdfNn4Imypa70jCd3amxY9OgaBmo7io5
+ lRxdVDo8djzBJlOLCcWVIDH+3LOI4o74ek91xKjnyAXxqhGfWoQO4HWGN5RjiU2viQTtuZ
+ AYqd4iECzrDrLfAKzHx1LrM1pCPbvEg6BRZZoqYUs5zZbFqyQuC4bs4IXIugys5NlhFk8M
+ +L9fzE+QD1zrdokBQQs+HiRoxcdhVXYnkSCpZS7XUVO+HVjs2+D6VNHD9UmANDeyC6DE3P
+ DkBa6Ln3hRFlR+AF3Au36n0DX5tEQQ+jbYY7cQXZiiVkjWd8DmrTeBoPQwUTERlg9+zoM9
+ dlevreCljblDHBeTWbqKZp2I3EQMkYRvt2T+Uo+nBKK5a1+1LWaCtOKDo3uncaHx26vLgR
+ zzOXcF+2Qjo4AkZXaJ3eDlFiexvyEv
 
-The deadlock sashiko describes is real: I can reproduce it on v1, on
-x86_64 and on ARM32, but not with the selftest. Its server does not
-answer FUSE_INIT with FUSE_BIG_WRITES, so fuse_fill_write_pages() never
-builds a multi-folio write.
 
-The reproducer is the selftest's own server with FUSE_BIG_WRITES added
-to its INIT reply, nothing else changed (no delays). The file is 5120
-bytes (4 KiB pages, so EOF inside page 1). One thread loops: store to
-both pages through a shared mmap, then
-sync_file_range(fd, 0, 8192, SYNC_FILE_RANGE_WRITE). The other loops:
-store to both pages, pwrite() of 5120 bytes at offset 100 (page 0 to
-past EOF, still inside page 1), ftruncate() back to 5120. In QEMU (TCG,
-2 CPUs) v1 hangs: on x86_64 (q35) none of 5 runs of 15 s finished, on
-ARM32 (ast2600-evb, Cortex-A7) the one run I made hung. The stuck tasks,
-from sysrq-w on a later x86_64 run and the hung task detector on ARM32,
-are the two in the report:
-
-  pwrite:          folio_wait_writeback <- fuse_perform_write
-  sync_file_range: folio_wait_bit_common <- writeback_iter <-
-                   iomap_writepages <- fuse_writepages
-
-On v7.4-rc6 without the patches, the same test ran 5 of 5 runs to the
-end on both architectures (about 11,000 writes per run on x86_64).
-
-For the data loss itself, passes out of 50 runs of
-write_extend_eof_test per kernel:
-
-                                  x86_64          ARM32
-                                  base   v1       base   v1
-  extend_beside_writeback         0      50       0      50
-  each of the five older cases    50     50       50     50
-
-So it reproduces on ARM32 as well, and v1 fixes it there. I can send
-the deadlock test as a selftest case if it is useful for v2.
-
--- 
-This reply was prepared with the help of an AI coding assistant
-(Claude); I reviewed it.
+Enviado desde mi iPhone
