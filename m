@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895528;
-	b=u7QLz9UioEdnc3orncB5Hh4cJjmPp8ZWUiEXP6fpJGBPzQyeOHCSwfLCYu4+z72PFVp0
-	 KhYTABfJihgjAFgJJaD34uMz3U/Qo8/weKRgKmuOeAFzUcINd2s/NRBZ8PJVovD9u9rYa
-	 05t4a1aS1W+DJtVvqJt9dzevCuKzbjAUxjKpJZ0fmXOZkytcB+LjSsfb/shV/v6BO1Jvb
-	 RTVfz6mey7a4ICNwOJjGpTET5CAB/tDURzWGRP4CEBFq//Ulsdg/BJlBQAQ0L1bhJafSE
-	 9YILSfwK1kb159r7/NUTM70XTHAsuTNkol59eiTJJFnvL+G2v7+jiocOmWEmI9Y/g8w==
+	t=1796896550;
+	b=wxVluqjDomBG5Pj+tqgSZTOX/JL1JP6Oa241TK3s5t14ZfwySHDnI362bOOE+aUbPAPw
+	 Ak7V1ytrxPtV6PzgO+ftnsDAD75jqoJGYkXFcO32SJai94U5PiqEskr0zOVrrmlKeH7nD
+	 kPtI4n0RZ5bagtM1bTuWuKX270ya2yCZRGELT4ExXSs2nqwj7/ZkyG51pewhU++mblH1O
+	 pw59qSON8jNS5uESOmXQ5WNqZWbkEWWJ8xXOwGTa2SmBM48vWP3O0XnjOJGgoj+LJXzaS
+	 1xIsMk9npK81gar6XH0sl2/SILZSIiKbQ6ioDtVditM1HieTC3pBXbaYu+dMGqo616Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895528;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:Sender:X-CM-SenderInfo;
-	bh=dX7m1VlvkdG4x2goPRFqYSXgdC1T3iOkL+MlOauvao0=;
-	b=xDCFGni7ciaH+gY8SULUAb1WbgQb0tTwCnNFU37tkJJ/sh8JX5iKQnbSHLSLvwTBhZbZ
-	 llhR25IWJI8aey1iHNwejVJLe4cCSOocUW+mrAlZt43fFO5Nmuwf/b1Lcf5y7db4SyzGJ
-	 jDHIwEnc5oeuXfLk9DUMWp6yM1PTgX17ZK3oscViLjvununwfiC6Jl3p9KyRvvg3Pet8U
-	 CACEM6GIudoJg8huMnWAZOly8YggpQTpGrGTXP1wKjAZfXiOcrSdYTYbWKFbj0YYhazEj
-	 FMzJHw50u0BTgoGs9vC8QX0xunw8vbUnIValutyLx8n9dnQFqYJOHIgpq5x5QydePoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896550;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=HWaKcTBAxwNKaR789IMZfq5U9ie9q4h5AHoaSFJ3Wcc=;
+	b=B9bZh4fjhqSHBJJ3ZpDEvGzBM5ZdxPdVG4tpIMPiwmVWzOtWqvw8OfbWmy8XWr2SJZCm
+	 DbtT0BcIkBvJ2jMmhYeHneDaY0Xif1KjlEItX0Mcf1/kkH1Fup9yCUBlhlqBrnTntQpT5
+	 EcGu+Ebg6T2yY/U6VLlpkghWFFZfoPApbYmpAJ81u7LuuHzPSCbyNsYY6GxQ6JBQHNPvH
+	 gg2jDHfzBXOl6yCSbOGOmtngVlvtcdZuvQxVaYzSTUScHs947LLq4/X6mb5qQGfmcNPOu
+	 HGHA8cHt0Q/+RpnNaWPWmZHPlRIIz9JPWSiT2P9myyJh+3vUXOr3h15YrsTMUtVQQGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=F+qRUhhe;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjRFoJMB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC95606A31A;
-	Thu, 10 Dec 2026 09:38:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC95606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A96FF606A31A;
+	Thu, 10 Dec 2026 09:55:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=F+qRUhhe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=dX
-	7m1VlvkdG4x2goPRFqYSXgdC1T3iOkL+MlOauvao0=; b=F+qRUhheknAPcacGTT
-	OWjehNJPerQ6uItsW2PeVzIwZwbQaUTEoLD6SvstqA/UKvL0i84r1phrfwzhIlyi
-	+FT4BA0zA65Gg+/djNpEuM/YR04eQCrTVkQ0Dw1ZdWJgrG0lDJcJRxUiy0bnyCDT
-	xSs4hwBnZos0AxncBTOgCNvJ4=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDX_7wDcxpr85LuNA--.33186S2;
-	Thu, 10 Dec 2026 17:38:12 +0800 (CST)
-From: Jiahao Li <lijiahao1@kylinos.cn>
-To: davem@davemloft.net,
-	andreas@gaisler.com,
-	viro@zeniv.linux.org.uk,
-	brauner@kernel.org,
-	jack@suse.cz,
-	linux-fsdevel@vger.kernel.org
-Cc: sparclinux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jiahao Li <lijiahao1@kylinos.cn>
-Subject: [PATCH v1] openpromfs: fix out-of-bounds read in property_show
-Date: Thu, 10 Dec 2026 17:37:45 +0800
-Message-Id: <20261210093745.2895044-1-lijiahao1@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjRFoJMB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43F4B1F00A07;
+	Thu, 10 Dec 2026 09:55:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796896550;
+	bh=HWaKcTBAxwNKaR789IMZfq5U9ie9q4h5AHoaSFJ3Wcc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hjRFoJMBUmRa0QiFCYqMJTH24hvw47RP294+sKUIMR+TczSH1e9FRmzANbZZFykkr
+	 pdn82QDpqrEUnJG/BUkkYBsGcPkNTTzWkwOsKh2uXrZCZblPLTJ7z0JeB5eZ1z66NC
+	 74J2X0aOsHPps9E7UGhrqsPSn4EdO0R2aFtn8iqQ82VjlI28u1BXUZyRoeM0y0IFj2
+	 jCKSAvI4sDT2/g854caEDmtMVGZlFgL8vGJCTlKI0wct7ddjwokeOK80gT8egEKlxF
+	 V6HitMLC8z0K6rmJHWbPcoGOGNU8GpnKnemhG6MZswUqOWW1/qrBZSxY43RvaJiRAA
+	 HYYdXGRJLTrWg==
+Date: Thu, 10 Dec 2026 10:55:46 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Jan Kara <jack@suse.cz>, Jiayi Zhang <zhangjiayi1014@gmail.com>
+Cc: Amir Goldstein <amir73il@gmail.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Miklos Szeredi <mszeredi@redhat.com>, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	syzbot+f968afcac117a84b7f14@syzkaller.appspotmail.com, syzkaller-bugs@googlegroups.com
+Subject: Re: [PATCH v2] fsnotify: use rcu_access_pointer() to test the mark
+ connector pointers
+Message-ID: <20261210-enkel-geraubt-kiesel-2b1c9b4ac9e7@brauner>
+References: <20261204055335.1900438-1-zhangjiayi1014@gmail.com>
+ <hzfay3csh6ozmlgmiybgdqud6statzvl7ndhw2d7lc7hhekcdr@djsjnyv22wbl>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -65,51 +60,16 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDX_7wDcxpr85LuNA--.33186S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJrykJrW5Wr1fuF4rXFW7twb_yoW8XF18pF
-	Z3KFyjgr4DCF1ktF4kZF1v93sYka92yF4DCF1kJw1UXa13Wryjqr17tryjv3WI9FW8KrWY
-	vw4Y9FyxCw47CaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j86pPUUUUU=
-Sender: lijiahao202609@163.com
-X-CM-SenderInfo: 5olmxthkdrjiiswqmqqrwthudrp/xtbC6QQ-HGsacwQ6HgAA3s
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <hzfay3csh6ozmlgmiybgdqud6statzvl7ndhw2d7lc7hhekcdr@djsjnyv22wbl>
 
-is_string() only checks that each byte within prop->length is printable
-ASCII or an internal NUL; it does not require the buffer to be
-NUL-terminated.  When a device tree property value is not
-NUL-terminated, strlen(pval) and the following "%s" in seq_printf()
-scan past the end of prop->value, leaking kernel heap data to
-userspace via read() on /proc/openprom/<node>/<property> (or oopsing
-if the walk crosses into an unmapped page).
+On Mon, Dec 07, 2026 at 05:06:52PM +0100, Jan Kara wrote:
+> Christian, will you take it through your tree? I can take it through mine
+> as well but I don't want to sneak in the mount.h change behind your back
+> ;).
 
-Fix it by bounding the string walk: use strnlen(pval, len) instead of
-strlen(), and replace "%s" with "%.*s" plus the resulting length so
-that neither operation can read beyond prop->length.  NUL-terminated
-properties are printed exactly as before; a non-terminated buffer is
-printed up to its last byte and the loop then terminates.
+Feel free to take it. Amir's fanotify partition series conflicts with it
+and goes through your tree anyway.
 
-Fixes: 3d824a46b721 ("[OPENPROMFS]: Rewrite using in-kernel device tree and seq_file.")
-Signed-off-by: Jiahao Li <lijiahao1@kylinos.cn>
----
- fs/openpromfs/inode.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/fs/openpromfs/inode.c b/fs/openpromfs/inode.c
-index fb8d84bdedfb..bb8b28c28425 100644
---- a/fs/openpromfs/inode.c
-+++ b/fs/openpromfs/inode.c
-@@ -75,9 +75,9 @@ static int property_show(struct seq_file *f, void *v)
- 
- 	if (is_string(pval, len)) {
- 		while (len > 0) {
--			int n = strlen(pval);
-+			int n = strnlen(pval, len);
- 
--			seq_printf(f, "%s", (char *) pval);
-+			seq_printf(f, "%.*s", n, (char *) pval);
- 
- 			/* Skip over the NULL byte too.  */
- 			pval += n + 1;
--- 
-2.25.1
-
+Acked-by: Christian Brauner <brauner@kernel.org>
