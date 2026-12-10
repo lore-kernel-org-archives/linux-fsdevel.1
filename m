@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903668;
-	b=iaQylsBmcJdXR8DOL2sAQTFM1CsqmbCsrPzhppvakhCKMozbwjGS2AedVjZN4Gr5hrn/
-	 wQz1i6vxcRZO/Nb8TXtEEO4c4u6AY7u3HNpyL4YAtLflaJy7PFbiadPctagfzmirLKjxh
-	 NeS1hLW4ot/+Xgrgtva0dnQ+vqJF54RRlJBDSkAPtJuH1c9b3mEhTsNhY8yKB+7Xn70uw
-	 qGQ1TD3KNKOpdXZzv0KKlFregvsPy3i+zHXdu+HInZ6OK2HPcy+UB+dTcNtqDy0cq3vv7
-	 cwAQDbTvfYWD5OSjw3mpUMLN0Hs+iTDHIQHI9YF1ZWT0FXNWVSXCTExANqXpQCdsfTA==
+	t=1796904138;
+	b=xnTwZLCIXQoy1ziRGLgtpjhIKHJFPd22RkWwXAgHnGPSiJEEiO2cOvQLnKenWnpDVwI+
+	 KkZkHKeJo0jY5BHRm8Iacpm3zps1/ug+gKg8oh4kq+7RQiqHQfyT+JKRtflkOsenCfj40
+	 zYxRmwaqtS/1ldrGeI5f7+kY1Qox1zZTWmLhrS5dE9FmeqVap6EzFklaTorx7hGMDc2ZE
+	 fJiSJfl6qgXLe2bVwhmHC7OTreOy7vKdZsLEoppL7ddD7BwFQE6Q0PeLQTWH3oH5BGyKu
+	 AbschoMv6/59W2qtxmGpOO9LuC/sSExw61LeffSeIyW/p6hdmuoBHGPxYp9+ZvotZlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904138;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=o2tBm3iq3sL4//Hu9zpiS/SUL4oOGj/3XtjlX739DnU=;
-	b=CZB2YvI14fTy2IiAcwglQx+ChZ7GO6+tOM293Cw7cRae/z5Ap6K3FIGw8/FwfskwOTrI
-	 RzOaMB+i6S2OtJTNXVyplpKQbwCkjpUM+PnPD1tajPANMGuwYdEJvubn3CE3ubuSX/DvO
-	 ia5nmcgoIfSeJ6nkJn2zgrq3KzzWklA+8otLzdb1t1vOPHmO2CrLZ9ybqdl+ArSw2fTJX
-	 3mFQitByVkki0AFCnUDk0nwsf2zy5DI2+sXpcAus+1K7ep1FWnbegLCZG3Y1hXULl4kc0
-	 mCQPLyjFu5ghwTAxZ+SdzyYGDFdK9Q5RPzx8blorNbmA2XvJi0+n5EMw3V2bZEZKtLw==
+	bh=9jCsT1ebh7ZFbw8sfM/vXdDNvwS20GS9zXEQ8F8/nsY=;
+	b=yVIu4Hyg13ZTmkHKCGjkSsWK/t5mZkm4xcXpy/U0PRxyWfdbkFPI9PgG+3vJ4Nq+wjay
+	 kfaW9/BmgehkKeSY4Jg1/5+w7P08EPqoZ4tTXkeXqzve3Ud3vJ5XcSFYU+HnTVVKAq17y
+	 Y42J9Zp13LALIkL1e6KTiHxdr5+rRfngySRXLQaLGSnlp5rqZ6PBHx2C6ZJzCH4ua4Knx
+	 yrcK1tn0l0hEtB90HwCRM/H8oJMFGeqoD3l9gIRq5a/eeWncgOqARXOgq7SaHj3VyGMu7
+	 6Fqh+u9YTLafrFCsf89iWgxDKTlJbOHn9MA64OhRTtsRfuyk2hmr0g8VyeNbiM7oqmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YudZ/cvz";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhrlc5kp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B862D606A31A;
-	Thu, 10 Dec 2026 11:54:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F2DC606A325;
+	Thu, 10 Dec 2026 12:02:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YudZ/cvz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8799F1F0092B;
-	Thu, 10 Dec 2026 11:54:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhrlc5kp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DD451F00A06;
+	Thu, 10 Dec 2026 12:02:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903668;
-	bh=o2tBm3iq3sL4//Hu9zpiS/SUL4oOGj/3XtjlX739DnU=;
+	s=k20260515; t=1796904137;
+	bh=9jCsT1ebh7ZFbw8sfM/vXdDNvwS20GS9zXEQ8F8/nsY=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=YudZ/cvzECQrI3NKQkF2GpOpRuhCCZQZSAkg5yN3m4JvUMX+FCj/9i2ysC3I58GuX
-	 6I0nN8mKHDvRx7rwA1VRszxH5+g/hsVQ4DsiP4UyWrWHz5+FEkFtu1syn+qfcgbSvU
-	 ufRpSxvZ8vSskRU9IrSjraWIafTX4x9HzWBoTMov8MrIUDpE4Qb6juMND9bIGgKmdC
-	 mSHJiJ0GtEFStKPKk/3AZMRV3sdqb8AZQDBf8XuMcUrylsGUx/bbGNLNOZCRXYL3hE
-	 0Dzfn4+L1KpmX7ahYdxQFU7ayTXiDtiiYsgyy6djDMoOvVd2mO+Ll+ghYP/8gawEZv
-	 Q44HKAC2O17bA==
-Message-ID: <5a40575a-3340-4daf-a711-f702f6e5f8bc@kernel.org>
-Date: Thu, 10 Dec 2026 12:54:13 +0100
+	b=mhrlc5kpBm90Lq76jl4pcxxhzVCVVzbZzJNwRB8S2ORen/tFNEGzx/s7tHF/Akcni
+	 OTW7Pio923ecLSGzxdM5oAfCSRtuO7MQ/Ym4INKoo0EXuoNoTaA1QCELL9q2BqqmwT
+	 w4KmPuAmXiiQbky9vLn5FL5xaaTRGMzdE/GzJn56xdRhzAOC7jVEyymqn0701zAS6A
+	 +/pG69C+gC2C1OfIPIHPBFHSBmgofYKHVu0yrBlCadH7c3FHYZng7k+F77+7Mfht5C
+	 BFO4FQoEAgGyII4Mwb/APQP/z2oMKtf1emqKtUZu9D8eK4O8OZh5Thh9L/yplsBneR
+	 5CvwElKPq+18w==
+Message-ID: <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
+Date: Thu, 10 Dec 2026 13:02:08 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,21 +52,21 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: make mm_count an atomic_long_t
-To: Chris Mason <mason@kernel.org>, akpm@linux-foundation.org,
- ljs@kernel.org, linux-mm@kvack.org
-Cc: liam@infradead.org, vbabka@kernel.org, rppt@kernel.org,
- surenb@google.com, mhocko@suse.com, jannh@google.com, pfalcato@suse.de,
- shakeel.butt@linux.dev, oleg@redhat.com, kees@kernel.org,
- peterz@infradead.org, mingo@redhat.com, juri.lelli@redhat.com,
- vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
- bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
- kprateek.nayak@amd.com, tglx@kernel.org, bp@alien8.de,
- dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
- ning.sun@intel.com, ardb@kernel.org, ilias.apalodimas@linaro.org,
- tboot-devel@lists.sourceforge.net, linux-efi@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261209214808.21440-1-mason@kernel.org>
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+To: "Liam R. Howlett (Google)" <liam@infradead.org>,
+ Hirotaka Yamagata <hiro@pisnp.net>
+Cc: ljs@kernel.org, akpm@linux-foundation.org, linux-api@vger.kernel.org,
+ chrisl@kernel.org, kasong@tencent.com, rostedt@goodmis.org,
+ mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, mhocko@kernel.org,
+ roman.gushchin@linux.dev, shakeel.butt@linux.dev,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-arch@vger.kernel.org, cgroups@vger.kernel.org, jstultz@google.com,
+ minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -113,46 +113,32 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261209214808.21440-1-mason@kernel.org>
+In-Reply-To: <20261209183228.1312235-2-liam@infradead.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/9/26 23:00, Chris Mason wrote:
-> Once an mm_struct has more than 2^32 references, mmdrop() frees it
-> while it's still in use.
-> 
-> mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow.
-> Files like /proc/<pid>/mem hold a reference to the mm while open:
-> 
->     open 2^32 such files
->       proc_mem_open()
->         mmgrab()               /* mm_count wraps back to 1 */
->     close one of them
->       mem_release()
->         mmdrop()               /* mm_count drops to 0 */
->           __mmdrop()           /* frees the mm while it's in use */
-> 
-> The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
+> index 66600e82605c2..35f2c7f2693c6 100644> --- a/mm/madvise.c
+> +++ b/mm/madvise.c
+> @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
+>  		return -EINVAL;
+>  }
+>  
+> +/*
+> + * madvise_unfree_folio() - Mark an anonymous folio dirty so reclaim keeps it.
+> + * @folio: The folio
+> + *
+> + * Note: MADV_FREE may still have the folio in a per-CPU batch, so it is
+> + * marked even if it is not lazyfree yet.
+> + */
+> +static void madvise_unfree_folio(struct folio *folio)
+> +{
+> +	if (!folio_test_anon(folio))
+> +		return;
+> +
+> +	if (!folio_test_dirty(folio))
+> +		folio_mark_dirty(folio);
 
-Yeah, requires a bit of work and quite some memory but this should be possible.
-
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-
-We should definitely CC stable.
-
-There are some smaller contextual things due to
-
-commit 44926897b6c21a5fc2ab034bf0b72d358309655c
-Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Date:   Tue Nov 24 12:26:19 2026 +0000
-
-    mm/vma: drop mm asynchronously in vma_start_read()
-
-
-Which makes this easier to go through Andrew trees. Or I Andrew defers Lorenzo's
-patch to the second week in the merge window.
-
-@Andrew, just let me know.
+Marking the PTE dirty might be cheaper. Any reason we go straight to the folio?
 
 -- 
 Cheers,
