@@ -1,52 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919225;
-	b=XZNAk/PLKm+2ewE2vUqkATQfXXpqrm+mZYXHHCRUE3WDnzwsqjezBJCdFBGmTe5/p6AY
-	 CH8uODYzk2CH7TDJL3Y97DnQVNwKwuLIPezfeScWl9WsalGkuNAZHrsc9tGd2XfpE/vLo
-	 /drQzw/Tpo2yo80hOoLe5OvJUzsYvUzgLHgu8YlqMClFOVUxhcx5rES2rhDITFJdhkXgU
-	 pq4oejE8e2tAPcNqicPREfZkxLYqNjH8Y1YhXRvNjcPH8/4qyUDVjVIyGq+ULVuqvf27C
-	 QwjK2z5kv07te4p1t+RJJ/0qEZLMFG3NNTLUSQscR+I6zQSrkdj9bxXaE27qRUYdFtg==
+	t=1796919235;
+	b=zRlL2AB0FmVWWjQD2GyznRwnfd8LjvojHyrcIzVQnIu/GBj5qRLotq3qPhyISLZkLntU
+	 jM09VjcaJN3w/bGUZkafDpblAbd1L0UFr14dH/Qq8PAtq+WkCarQu08+AnNEH/3BK1VQ8
+	 37wJJNseowIF+OIN5PkkwRGullFE5YBBS8PZcPcg4cmi0nQ/FTU2+C2MGU1QcsCAezxNW
+	 BpM5if+9oL8pTUdj+94yYHsCMzMf05n22/LiirgmRWPRfgosFaMerN+00b1JtZRw7oJjb
+	 s+Zeqs5HYoFazt8sO2Yf4BPnBZerRR8DgIOJ5N1QIjy357RDK1xbRuRoP8Mvo1JEnew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919225;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OjSKNDGvrufOjHcRVvaADxxjd+vwbn/zabvHjfAL7Hk=;
-	b=NILpuQoyuxNDbqddfZegDpD1m3JecnbOcOra19OopRsC7QWKA5XidDe0aZncaA0eCulz
-	 VmpGOSlWuDw3H/Tn0sbnwYEg51qvhvYlQOyaLXalMzjbVsxhz1lTM+9mhZLvZScpJiWFW
-	 gU3V7DmOeclzgDFbUQgpwh63FluTwf7bQ9Lob2bg94+GzH+Dr9Pn4wgSZ7jrQ6e4fxlSN
-	 XWN7lyzj9DQs1w2DCeTZH2YQmKYkLUFVFqKitibEu56KUYgfpSivDeuf7zIcFtJtpv5Oa
-	 hhvrCpiQnozV/yOFEKwRDgkHcMgHcOtcQO9bBV8V6wGKT1jIl6N0YgT/kq7j2rxnpJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919235;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=zcdfgH4mVjAGJ93vseOnYdy29kjFeO0oosyX+ax39Go=;
+	b=I//Wc5f83qxwCmmR465b/kcFfVT40ky3f5ZO869mQ8t6741oB2dnwq0rNQPU4lPaNEzH
+	 2Hvy+um8+4AbRFEh10kXsg+mrN0NQaz2seQjovFzhZeSUE6LdyPJt5hk3zX1MIRIkvn6V
+	 wblgigTyH4Xij1JhyIZlEJx8raTcfeycRpPtxTIqDWnlduQZEeXjag6njT91ZWr7afcBh
+	 KGwfbKZ/XZ/Izv0doV6hj40+dhLcejvcnFh6zkWVeeoTEUDrv6fRk2mQWkRfad5qBL4gW
+	 4JlNR4sWRkNTzk6A9BudT5mIxJeEGT6Qb/OE5VQdxOKEoyT7ItMRUrxDXc4PPFodeng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrVDbACl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=o2Y6byIx;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ODaU7UBZ;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF3A606A338
-	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 16:13:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D8C8606A329;
+	Thu, 10 Dec 2026 16:13:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D8C8606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrVDbACl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A3FD1F00936;
-	Thu, 10 Dec 2026 16:13:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796919225;
-	bh=OjSKNDGvrufOjHcRVvaADxxjd+vwbn/zabvHjfAL7Hk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YrVDbAClpwCX7CNLzoVLJMOFDS97s8Eon/J8o3QEvhefy2wyWNnyOzVB1y8CJ/fae
-	 rCCg0LyzLklYHC4svUszP47o9QZc4CgVE7NZBQq7L+jiO3Hg50B8ljtqL6/+cc+NzH
-	 Ljuxv+XpgjhDpHbJNY6Gk6ICdF0zHmO2ogcBut8T7ukB/dMCALLBVEObMjytNvPLBv
-	 B0mNU26quOjeyZUrmN837sn+utFFKHMK/qG22vQq7yaFCUxABNq1u5BI8a0o+Ipd8/
-	 2+N9lE4JdUqQCHQUGXcNTGTI1ydNTgFou+80+gEjD7vjNE+dTlAp3cVPXAyvW/2VRg
-	 FU3FEvzkJ4iFA==
-Date: Thu, 10 Dec 2026 17:13:41 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Shawn Shao <shawnq1@163.com>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	linux-fsdevel@vger.kernel.org
-Subject: Re: [RFC PATCH] xattr: account for existing values on replacement
-Message-ID: <20261210-lustlos-moped-pochen-2ed772ab510e@brauner>
-References: <20261204140104.834102-1-shawnq1@163.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=o2Y6byIx;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ODaU7UBZ
+From: John Ogness <john.ogness@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796919232;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zcdfgH4mVjAGJ93vseOnYdy29kjFeO0oosyX+ax39Go=;
+	b=o2Y6byIx2PLL7YBdUbIHEEsh7jUV43qnMieVuJx1i8o7FtJ4lQ6vAzkHCLo/JVmH83oN+D
+	eIPUdLNb6ZVJUkLp+In0hNaZc7UpHEMuyd4S8BcjP/1c7U6inNM8ZdTBoIt5BW667rqdTb
+	FnMKMfwoV5mnzYgWYwGnkEjnvVflm60G/9Rk4m34nc7SlonMXK7GaSss17zdR9Fa/mZ8ax
+	PdVvIwLGWAx8CW0hvxd522d8fH3ApDSKi8yGbb324F/HXdgY9Xg0gUE78lNbf45Bl3DtBX
+	kJ8WkWHKZNP/Tx2QyPSg+caoGXN+LdJux/HjLUwC0qhFpUU/ghu+p6qHKqNTzw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796919232;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zcdfgH4mVjAGJ93vseOnYdy29kjFeO0oosyX+ax39Go=;
+	b=ODaU7UBZxxNwwCXe3FZ6UrnJ3E8vFxsOFrhn3EezOHumYSij2sO/DQfCJeqhzb4SaiqsfO
+	fl3kpPmAzYCPIRAA==
+To: Petr Mladek <pmladek@suse.com>
+Cc: Chris Down <chris@chrisdown.name>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ printk@lists.linux.dev, kernel-team@meta.com
+Subject: Re: [PATCH] docs: filesystems: proc: Document the nbcon flag in
+ /proc/consoles
+In-Reply-To: <axrM6F6kueIpBHzl@pathway>
+References: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
+ <871p7pzbn8.fsf@jogness.linutronix.de> <axrM6F6kueIpBHzl@pathway>
+Date: Thu, 10 Dec 2026 17:19:52 +0106
+Message-ID: <87pkv9xge7.fsf@jogness.linutronix.de>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -56,15 +76,14 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261204140104.834102-1-shawnq1@163.com>
+Content-Type: text/plain
 
-On Fri, Dec 04, 2026 at 02:01:04PM +0000, Shawn Shao wrote:
->  fs/xattr.c                                    | 65 +++++++++++++++----
->  .../filesystems/xattr/xattr_sockfs_test.c     | 44 +++++++++++++
->  2 files changed, 96 insertions(+), 13 deletions(-)
+On 2026-12-10, Petr Mladek <pmladek@suse.com> wrote:
+> Would you prefer to add the 'p' into the example, please?
+> Or is the patch OK after all?
 
-Please don't lump selftests and semantic changes together into the same
-patch. Send the change to simple_xattr_set_limited() and the selftest as
-two separate patches.
+Honestly, I do not care. I was just pointing out that the patch makes
+more changes than just adding the nbcon flag. In this case it is
+probably showing results from booting with an early console as well.
+
+John
