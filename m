@@ -1,61 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944580;
-	b=BJ1QqJSZa67DdRKoprgoezNZKOWFcC8ZclTkuoNKeekDFStVAzfgkOCNxL72oUWQw3+k
-	 pNbBCDb1BEeckHpINKuW9utI5FhVAVcxMibpDhwBy4Nnl68kls4YSyed4zRI5wequE2XE
-	 xfsxxkjrYd5qObAewZ2bLMNWGpNBeik5/A522hTuuJ7AMDD1R8+pZ/fZ/f6syXfJhUzSs
-	 YhS5Db4R3svRdcGPv6ZeaMBdvzPqGFYF9WYn9BUI5eSR/lK6XMn3sXI/WnK0UIy5J934o
-	 nLaoiex7vUl2MAdeEFsM1hS4Bbk49ehrR9EiHkeNRcIm++Rt7kYj5WBXlVQhKc/M24w==
+	t=1796945276;
+	b=kKtg+Hy99WjQ1miuh1rVCdLmqYIFRqGKuCo/y3Qy2tPWNxYA498zwbwyL6Fw7WhpVdDE
+	 4kGvxNzGwW5BpYezN/cre5vzScCBvVQPI3eIqtGtkisG8gamYn7FG1uwpxmElNJEh0HR8
+	 bNkmb9T0GU+/Yh7BM9N95VMrHR2G5vvugmdZoGG2+l34ZYOCfmL5bKxHNGWQxB+/3T9w3
+	 +TB11yht+KaVa2nBbQjI6FHPl8v5zJMDxKB1hAcUla2wM0zVIDAFmq7oNXHHWrW8JSuux
+	 V2BULloAEvzwBMwcsGUrRRGYQa+/yaG51wKIJqHLmyCbLPV8oXppSpFYqbtU0WkoGZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944580;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sxRMa+1/FQisFcc2T8dQ8rDt6gIjr27bttDbVHFZwag=;
-	b=kq4HBGXrOH5tfEaBx6WL53dvkgjFw2s8nsIpj8/41G5hplYya0pYE89lfvH701ZhyslS
-	 nZ3jvU2RPoGPfFYnklynpwSYne2y/k6lgDoA+m6tRYospUEGDRgL5mBME0ajKEnkeaVAi
-	 DFKyssrrWKTQd+ftDJHjVp9/3v17VnW9rgMSnCuW208O8XJHalshTF22dpexdRiOalBU2
-	 mHEBWwXYebtz5EOV7PLkxZnuSAkVMdJ+2ldB5U92B/NmG/D2SPctWGtJ9DUXPZ1l8t/RB
-	 eyeP9PLVQDBNgV35qOQu3O9zpofJzzl0hDkgSsBo7XE2BlNtLaHM60+6nDHQQnfw1aA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796945276;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2tqmJTJuD0wrSo05ZR1Kmv3jyNTV1DTqx5Nzx40rMGI=;
+	b=V1E430ACwywV6RiIIVUimXf+cdkTGg2ygaRaKNi9+uw9PNDDVnGQPTO8ysuujujMU6Qr
+	 +2u8UO0TjxyTF9TGMyV+OGk4Ug9w/vrdnF8fY4YQbBcT6uYwVlxuLLO7iZnj9MI6KCvG4
+	 EQkKHtDrXdAy2gAs6hDyrgSJfukYalGcM1BYnhBUszwAWSJUlERQBsQMYHIlUDMr+5RQx
+	 jvydVQgmYwC8Psw3CJZkG99aOxr4/mm2SR1LLSWD65Zn9Deyd2hgvmfyGrdRbULMcH8Dp
+	 uscJDvXfH+/ggqJhTyQUqDf16LTJcYK/Zmd1dCUN6U+B8+H+vo/7pCTRUVxtlVhOEQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUEVxKYu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	arc=none smtp.remote-ip=91.218.175.54
+Received: from mta0.migadu.com (out-54.mta0.migadu.com [91.218.175.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC41606A339;
-	Thu, 10 Dec 2026 23:16:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUEVxKYu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D10FB1F00A12;
-	Thu, 10 Dec 2026 23:16:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796944579;
-	bh=sxRMa+1/FQisFcc2T8dQ8rDt6gIjr27bttDbVHFZwag=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PUEVxKYuIVkEylYDjFN7vN40aF0Y+b97VL92gTQNwmfcuUubm3djOtNJ3hRR4OQ/w
-	 Ql3P40xHjqWZ+RZzrtrvtzRTgtgrYKKmfpX3a6ggkDpqaPkjh6K68oQtZRSgNVSH5Q
-	 mUolQGercLukx5sT7QLlEvAYeXq/2LUuB3RZAdH864k/HnPpufQQjR4J/3sc4lpWdz
-	 BZG9SvDNki96h/mFWEar70+KCG/qEDvJNV91NsCkWCCZXFy+G3+ajyrxjIVwnDqJfv
-	 bEkAkRI6s44uPyKVPGVVmdUbffTTrDmBAJecOAx4BH1zIN+81isNNoO2GFJhoRGJY7
-	 swkDV3LoeXn+g==
-Subject: Re: [PATCH 3/6] net/smc: don't wait when no task waits for the close
-From: netdev-bot+sashiko@kernel.org
-To: brauner@kernel.org
-Cc: edumazet@kernel.org, pabeni@redhat.com, kuba@kernel.org, horms@kernel.org,
- linux-fsdevel@vger.kernel.org, mason@kernel.org, kuniyu@google.com,
- davem@davemloft.net, viro@zeniv.linux.org.uk, netdev@vger.kernel.org,
- linux-bluetooth@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-s390@vger.kernel.org, virtualization@lists.linux.dev,
- kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 23:16:18 +0000
-Message-ID: <179694457838.3148.4987024506707214776@kernel.org>
-In-Reply-To: <20261209-work-net-linger-v1-3-d45eef1440b2@kernel.org>
-References: <20261209-work-net-linger-v1-3-d45eef1440b2@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA961606A327
+	for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 23:27:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA961606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=zQYySqKDCMzYhy5b34UHwyEaKPo5W2y7FYgjsn3HBRI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796945268; v=1; x=1797550068;
+ b=WWy0iSTe0/K4oNjZGOxhmVpopCVPkYXlZC7QQEOyyTZOpXClNDEu+k5Q1BFp8PJHiSC4blsa
+ 8kSF/BXeF/Vl6vsf8o6h9hDNSvd+J3V/mrZjFa4TDsLNe6ypLnXrczZJrSo+aRYgR8/CgFsp5uf
+ YVXe0m/PykL/sf18EQdWqZG8=
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3731109a462fc978;
+	Thu, 10 Dec 2026 23:27:48 +0000
+X-Mizu-Trace-ID: 3731109a462fc978
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 10 Dec 2026 15:27:47 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Christian Brauner <brauner@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Ian Kent <raven@themaw.net>, 
+	Jori Koolstra <jkoolstra@xs4all.nl>, "T . J . Mercier" <tjmercier@google.com>, 
+	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/3] kernfs: list directories without kernfs_rwsem
+Message-ID: <axsySyCctqaVEBf2@linux.dev>
+References: <20261204211034.3436390-1-shakeel.butt@linux.dev>
+ <20261205010131.9a59b80224e5d8a74936c141@linux-foundation.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -65,114 +64,39 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205010131.9a59b80224e5d8a74936c141@linux-foundation.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Sat, Dec 05, 2026 at 01:01:31AM -0800, Andrew Morton wrote:
+> On Fri,  4 Dec 2026 13:10:29 -0800 Shakeel Butt <shakeel.butt@linux.dev> wrote:
+> 
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+[...]
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> For this series, thumbs up on A/B functionality/correctness testing:
 
-- [Medium] With this patch, an SMC socket whose final close runs in a
-  kernel thread no longer pushes out the data still in its send buffer…
+Thanks for the testing.
 
---
+[...]
+ 
+> Not faster:
+> 
+> : On a stable cgroup directory with 2,048 children and one reader, the
+> : three-patch kernel fell from 3,457 to 2,797 listings/s with a 128-byte
+> : getdents64 buffer, a 19% loss.  With a 32 KiB buffer it fell from 6,090
+> : to 5,025 listings/s, a 17% loss.  The earlier 4,096-child A/B run also
+> : found a 19-23% slowdown.
+> : 
+> : The larger regression was in /sys/class/net with 1,001 devices hidden
+> : in other namespaces.  With one reader and a 32 KiB buffer, throughput
+> : fell from 85,008 to 24,595 listings/s, a 71% loss.  Across 1, 8, 32 and
+> : 64 readers and both buffer sizes, B was 56-71% slower than A.  This is
+> : consistent with the new walk searching the rbtree again for each hidden
+> : entry.
 
-net/smc: don't wait when no task waits for the close
+It took sometime but I was able to reproduce this. I have to disable security
+mitigations to reproduce this. Somehow the SRSO return thunk was slowing down
+the previous code much more. I will fix in v2.
 
-This patch makes smc_close_active() and smc_close_shutdown_write() use
-sock_close_has_waiter() instead of checking PF_EXITING. A close or
-shutdown that runs in a kernel thread, such as the delayed_fput() work,
-now gets a zero timeout. It no longer waits for the linger time or for
-SMC_MAX_STREAM_WAIT_TIMEOUT.
-
-> diff --git a/net/smc/smc_close.c b/net/smc/smc_close.c
-> index 736abfbd2aafa..807625479e955 100644
-> --- a/net/smc/smc_close.c
-> +++ b/net/smc/smc_close.c
-> @@ -204,7 +204,7 @@ int smc_close_active(struct smc_sock *smc)
->  	int rc = 0;
->  	int rc1 = 0;
->  
-> -	timeout = current->flags & PF_EXITING ?
-> +	timeout = !sock_close_has_waiter() ?
->  		  0 : sock_flag(sk, SOCK_LINGER) ?
->  		      sk->sk_lingertime : SMC_MAX_STREAM_WAIT_TIMEOUT;
-
-[Severity: Medium]
-Any PF_KTHREAD caller now gets timeout == 0. Does that also skip pushing
-out the data still in the send buffer before the close indication goes
-out?
-
-In smc_close_stream_wait(), the zero timeout check returns before the
-corked data is flushed:
-
-net/smc/smc_close.c:smc_close_stream_wait() {
-	if (!timeout)
-		return;
-
-	if (!smc_tx_prepared_sends(&smc->conn))
-		return;
-
-	/* Send out corked data remaining in sndbuf */
-	smc_tx_pending(&smc->conn);
-	...
-}
-
-So data held back by MSG_MORE, TCP_CORK or autocork is not pushed, even
-when the peer has room for it. Before this patch, a kernel thread close
-without SO_LINGER used SMC_MAX_STREAM_WAIT_TIMEOUT and reached
-smc_tx_pending().
-
-Next, smc_close_active() cancels conn->tx_work, which drops any pending
--EBUSY send retry. It then calls smc_close_final(). When there is no
-unread local data, that sends an orderly close rather than an abort:
-
-net/smc/smc_close.c:smc_close_final() {
-	if (atomic_read(&conn->bytes_to_rcv))
-		conn->local_tx_ctrl.conn_state_flags.peer_conn_abort = 1;
-	else
-		conn->local_tx_ctrl.conn_state_flags.peer_conn_closed = 1;
-	...
-}
-
-After that, any data left in sndbuf can only go out later, from
-smc_cdc_tx_handler() or from a consumer cursor update in
-smc_cdc_msg_recv_action(). By then the peer has already been told the
-connection is closed.
-
-Can the peer see what looks like a normal EOF on a stream that was cut
-short? Can it receive data after the close indication?
-
-One way to reach this is delayed_fput() -> __sock_release() ->
-smc_release() -> __smc_release() -> smc_close_active(). For example, AF_UNIX
-GC purges an SCM_RIGHTS cycle while the socket is in SMC_ACTIVE or
-SMC_APPCLOSEWAIT1/2 and still has data in sndbuf.
-
-smc_close_shutdown_write() has the same early return. A kernel thread
-calling shutdown(SHUT_WR) therefore sends peer_done_writing through
-smc_close_wr() before any corked data is pushed.
-
-The commit message says:
-
-    Note that the data that is still in the send
-    buffer may be lost then, as for an exiting task today.
-
-It leaves out three things. This now also applies to kernel thread
-releases where the peer is alive and reading. The corked data flush is
-skipped. The peer sees an orderly close rather than an abort.
-
-This also seems to differ from the first patch in the series, "net: don't
-linger when no task waits for the close". That patch says the converted
-close "returns right away and the queued data is still sent". This holds
-for TCP, but does it hold for SMC?
-
-Would it make sense to still call smc_tx_pending() when timeout is 0 and
-only skip the blocking wait?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-work-net-linger-v1-0-d45eef1440b2%40kernel.org
+Shakeel
