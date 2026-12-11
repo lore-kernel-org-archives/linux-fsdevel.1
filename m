@@ -1,90 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796950270;
-	b=HhbVk83YbGa1E/+yG/h1vjflj4muHYYYBNf6ccU63f2/8xRCLPjnmMNwNTc6oEQz51Nc
-	 5AxnpKVVDXx6q1ENvtkzCOnEnsK5sWQF0o5bKMtNI4drd4H9V0/upqXn0odSFQ7N9GT0u
-	 SSCnXnkZfNWaoO9wIUv1L+92YPBW2/CoPo0n3tyiUWaAYL/00YQaa2XVaevL/kcty3nUO
-	 IScVFNbgNxOzgZxqf2F2lLLLcHpXq66SdkkVMHwsdRkfMHuRMGPJARPg6DRQOeNACbMF5
-	 XLiIISU4SKWgQrcUurrBwjcKthWJFumXSreuQf3CAjYH4H5QCHZ/TR5SkpPHq4VFw5g==
+	t=1796951206;
+	b=q+IUejnBcn6wYkVJrlMFSkXvdMJXStCsPbICZdw4Wyed9frB8SbEiVFpXkuwyykWykZ6
+	 XgRD8NezT/dmnONvVPwJKiAjfFTjbUaJq8h7CQqaEA7LO22ODyplXS61uH9vcPeJxRP0z
+	 b99HY/YnthwXyBRNAAPOZ+Or/QlJJqyTuajjAjOf2mMwzc+2BRd5CLU3gfFX7Fboz5u6d
+	 7u9Fh0itLL9vaClcUJmZmwEwBl1Hv68S/xVMLAjoLDp9R+LPUJXOdnpb4D28UVWuEnALR
+	 tESLV64ljdxTDcHKh65B/2s0m3Z+bvuLahVkxOz4ZX1DiXszUWxCLowEGOpBhxg7jEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796950270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951206;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=BF0fpqTAkkbDY7Dt2DHfNCdYIWFDLkLnuz8u/iBpy/w=;
-	b=WlAHDD14mbXKzv6jAIhikh9CZqsUtAo01MDwbgupbaC6tcK5K/Nf6E2uwM2cv88Z1SGu
-	 4Fp/qwEJBF/gO32ueUTMiKEgfsgsPw+SmavM3mF+mb/M/+noS7ex7Z3kOgPItzSXvFenh
-	 VHfMBZjURGcI4BMrPTilWHLGtId7Wms/pmgE4OjdvmFRUGTUtsR0b3Db+LpEzK2PST8Qh
-	 0ihkJjqz80DYwlNIwLS+GE0rP20buo50m0vbHVJO4TJ63z1E3sOM6zFTS/hrky3dgR1sC
-	 /uGZFKGH969wmuX2L9bwCS6o+3iisXkpZdI/ILLbzdnabuTqAab075KHvaERRfci1AQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=CP8ICAwfgBaRHCrr5GKBkCjVIhdU2Ndyxl+qwZc8ZvI=;
+	b=XNfvo6OMTtL3BzZ2daHiS/KREq+ClXZrI6RvgzYdkop/orSW/jTnfRAsE5OO12e/bcvO
+	 dvDIuteswT+Siv0UgdwIGG65Ld98F4BKZKmO6oT/es+MaGSXmmUEaMB4oscqyA3mqIeOz
+	 4q225H8kRMhm/SfH5yNnO2kiUcCdyvR/mtLcws2s1hxkvWV38wHDwv1iXu6WYmUKKCM1I
+	 mTvluMeiL25qUNZ8o6kmc0l9hpFcbzT/Snj8J8hLpaMPTiYVm50N+TWDJVr4AdVU8YX6s
+	 dKrUz8TaoyMVHsGWD9mhIroisTumy/b2tQXnv77ltcMbN3UXj5CydmxBJMVnodh5arg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=BXmYFSs5;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qurOzr3o;
+	arc=none smtp.remote-ip=209.85.128.177
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFE7B606A31A
-	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 00:51:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFE7B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE39606A31A
+	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 01:06:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DE39606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=BXmYFSs5
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso38690f8f.1
-        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 16:51:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qurOzr3o
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b6fc6923f7so1667507b3.3
+        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 17:06:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1796950268; x=1797555068; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BF0fpqTAkkbDY7Dt2DHfNCdYIWFDLkLnuz8u/iBpy/w=;
-        b=BXmYFSs55NM0HH+LnmbX0xI2BBmnSrn6d7ln+4gIECIDuil6lQWdlcB41NILC8/e3j
-         kxdLAsj1yAsbEc87J3eSAGQl4veOElJfWIaMDUCjoSeTw8zkaCVepUXaG3mY0vRn9DX4
-         fsnqxzp+Cafgnmky7A+bWwu8dDwleRElvoU1E=
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796951205; x=1797556005; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CP8ICAwfgBaRHCrr5GKBkCjVIhdU2Ndyxl+qwZc8ZvI=;
+        b=qurOzr3oJIFsntY0nAwQ5uM7LfXkx55iEsJ/hPop/GJIuJQWRXA+Y47zi0UbXAoOgu
+         MhKbqABXlvyjRW3aGvMT4IDZhnnS9Y9zneOs7w6Jrm8hZjXvkf/zREdxmppavOVmFfPn
+         81zGO8wLFl6hP23H03CnuezB3Q+OMABifOr7yomN9qd+i4j42fR4+JbWDh5W2n1E3flb
+         /z/SCtz/1WKne0WVcioMxgH2xvRB8Q7d1sDxJB+Jf/ATOlEAX0lN92Ca6e76T8UepIR6
+         mr4xXCq58gd2FGz2TTmhSsi/YCoqhakizYdNYSYQUHQv4Ha+Uumw2+NDhGqk8RGiD1oY
+         AfGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796950268; x=1797555068;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=BF0fpqTAkkbDY7Dt2DHfNCdYIWFDLkLnuz8u/iBpy/w=;
-        b=WGOcBgHAl03WTlqKNQHpXWrZZOHrrcyNNP7CC3LjA/esrAUtIgptUzDagARa4DkSzW
-         RuNWqTr5VZ/vWXfLa1QDWwqAVFJwdV7/58l06hXxdWMFjStxQWdiiKM+Tiu+K47sBlMp
-         neJqzcm3kmjjluoDRxC9RgVtG4HD+fWC9qR6VWkF/JLVhP28YpdxizCskUu2a69zFkbw
-         Sdny8PLHmGqAaSopmRTeQXGYb1G9F7/ouRR8eLZ1lPBfHbMKgL38wmhbmunmA03SSRpg
-         DbOOftrYH/wM1l2bDW00Yk0mpfIzEVUqx0z8vxlVkKSxZfVfWfRuO/hBDIaAU0E+jYJQ
-         xQQw==
-X-Forwarded-Encrypted: i=1; AL+hErHKBwmxdatzp8vSgkT5ADoORw8yEgtNAt+yLOe5LA+9RD4h6Yy4r6TgK8z4Q6X/SZZhgF63kEvmJuHsywpq@vger.kernel.org
-X-Gm-Message-State: AB4q+uGavuDE5/yATwSHI7DKP/YvJVbnlv588qvOjHqSKS4fU31Ul+R5
-	jYjLXZe8iw7H2mu2as1k82Jky3oxzenE6YBZzbeTUGPUXvNPjGkP86Yh5esnm3jCipGuAxMTfYA
-	KoZvk8VU=
-X-Gm-Gg: AZFdTZcUIFYp+8R+1RAh064hMsdJfGq/8XXVWmWipkSjGKLYcpM/E2KpN8awE++w2D1
-	V7gBUhQ9LATJiVDuV9IegSCXtwWrUTngid1mhbBkIMfQgWe+NjqoNm94q7DtOXPT2fSxAyTsotZ
-	15lxNAd7m75Gcn++dNbxcoRwxE732RIt7Em2Dcac3+b2w1/RTi3AXb+YzQvJKksnNCL/hWLZ7oP
-	EzKHySeFkmPGUmd9S4BwvUgu07gsQ3SumUGDmrb7zWB80STOiiNcmeA/zEmL4hGMNrFs/DOrFjj
-	qpgq7SAd17ZtXfSLFSLY329ufD7ITze0deFPsJuePHOvV3FJgfBfkDpDPm1g2Uy+9LYUbUvDN5m
-	gQaYpT6gv0ky/HxZn9XHQy7APcTX67A7JCZCFC42GnF+z3JuMfBGKdahCxAGoZ69f3WjfotQS6T
-	itOlTGR5WrubefunfGtFaEs3QIrCI3g5/CF1ymW5jmqEqcjYyX8HMQmUD3WPu5OlMUO3OKTQO0g
-	twUQaesEVH343GpovUIauIcppEWJFaJgy7N3iWlITQOc8UamfuoURk5iDD9gVFOu2jfU0z1tIZ9
-	0xhS3RNKBcR+jaMzc3wGZUIpCkuuLf9slxnpNgr1ib2mspDVeXCr33QpVM/vZhg3LJMpfISx+Kk
-	w/jg=
-X-Received: by 2002:a05:6000:24c2:b0:4a7:5eea:fd1a with SMTP id ffacd0b85a97d-4e3968298d1mr154594f8f.1.1796950268398;
-        Thu, 10 Dec 2026 16:51:08 -0800 (PST)
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com. [209.85.218.44])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e33f5f9545sm1715924f8f.6.2026.12.10.16.51.08
-        for <linux-fsdevel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 16:51:08 -0800 (PST)
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c554563b826so34750966b.1
-        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 16:51:08 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGX4N/Nm39+WLXAlFebxx9mGx8UsIPYXEhdTsElVA+/HqECvZoe6gJGZ3/BmEUhb+GCUKHTaNzD8T6RQJvY@vger.kernel.org
-X-Received: by 2002:a17:907:7ba9:b0:c55:9f2c:c34c with SMTP id
- a640c23a62f3a-c55d7ea7f81mr2349166b.17.1796950267749; Thu, 10 Dec 2026
- 16:51:07 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796951205; x=1797556005;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CP8ICAwfgBaRHCrr5GKBkCjVIhdU2Ndyxl+qwZc8ZvI=;
+        b=p65wAgocyVJ0fisv4gzAEjsIEsl12ZzknaxRRky0z3hoM3o4VKGYgdioS47+oHOFwo
+         WIM5Ku9rBHKoGr/ZbxQSryR7OvOOmrVRlAdhb78FCx/dcpBDnwx+l6/tttCNmrd5DsrB
+         a9seyoSXJ8x/NsN9SxzLzLSLkC2If/tL3wGmH9+BzIY6h0ufYoURUOMhZnj4+yxxAeiK
+         OluKRQawsSsCqhyX8zxGdYRpElvvAR3ZQKEyTU0cuMbq2t7cj7M2ZTTVH9tr0tv6N3fa
+         iCuDewq73KkCr2cs4/wjj0kIFO3GsZrtzk953t28xsPyGQzKbmGJPQYzACM8iDHgnuKN
+         twXw==
+X-Gm-Message-State: APuU4Z9z9XgKd9NRUk41EFqGd2vaMgzH4+DYIGrE4xJz/mcvngSc/ASR
+	ZvzxY0SZDreO0OvvwRwQNkKTETDTj6sw7AGUYPKtA5F6dyutTueVNkCHlCZhMmpEcW8=
+X-Gm-Gg: AZFdTZfTuB2lWMhl2BcQUbZJlb69PN7g8up0EIcJyhm/cx1zVgAgmiHAx0qUP0dtpQX
+	ixebmlExTHkTNdE96CUhpnUz1bhrt2B+G1UkdKL2F7e23rDnaq8bRnck9Bnn187QnGwf6nO2I+Q
+	GBkgOJmmo6hkLGi43OawQG//cWzuW/UgsjL4WahfQY05m958wMZs7Dr+uXwJ73AAgl5IGq8HLjX
+	z8lfwf2N8yHghQwllZQKFD/597MqlvX6sjoR7DgjDPuLXHlbuxniypL4yhFogRQmf//atHCKmpY
+	jZiAwY6c1eHuyLEotuN/ncHPAub76tUEsPwEo/9cHvY4HoPn9sGULX7OxHk4pOOeItgRJMrPT/L
+	xGKTT0cDPy+WC6UQMFdGQqsSL5mU/CbFM7tZpDkV6gAV2a3WD4NRYPDJJauOjb3fbPRq1ietV8D
+	ls1k2pFKm4keB/NusZ8hGtPeuNKLoCii9cRVI+b5k6zbx+pSvQK6Rp96FkK5vJn9cAi+5SGQbHZ
+	apXFDjUWeZFapl2v+WlIvMjORmQgkJV5ZPs2jnMnqrKLRtq3hIiXJXL6K8jxoOLAN1SbrGmHw69
+	czZoAO5AtA62V8fFQPn1luUgLnWspJ/dgziRPyv2Tvejcx37O0lhVzqo6p0d+yVxJwufMkt2jZF
+	jkAyi9SSkm1kfhuI9SpRWtGC7veSvLYRt5/+YRQONG1FDrkAB6bLigrrXCi3mrWJZNbFi3Ts=
+X-Received: by 2002:a05:690c:a209:20b0:8ab:4c8f:2844 with SMTP id 00721157ae682-8b75ead046emr3995167b3.39.1796951204809;
+        Thu, 10 Dec 2026 17:06:44 -0800 (PST)
+Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:83bb:3d9c:7968:6970])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ec101cesm3744427b3.40.2026.12.10.17.06.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 17:06:44 -0800 (PST)
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: glaubitz@physik.fu-berlin.de,
+	frank.li@vivo.com,
+	hch@lst.de
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	vdubeyko@coreweave.com,
+	brauner@kernel.org,
+	linux-xfs@vger.kernel.org,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	"Darrick J . Wong" <djwong@kernel.org>
+Subject: [PATCH v6 00/11] hfsplus/hfs: convert regular file I/O to iomap
+Date: Thu, 10 Dec 2026 17:06:22 -0800
+Message-ID: <20261211010633.502503-1-slava@dubeyko.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -94,54 +100,101 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
- <CAHk-=wg=snO3LG+f_9gum-maPGJ8SMXugjoN37Z5-epzGwOyTw@mail.gmail.com>
- <20261211-gezweifelt-sohlen-verzogen-44326bb1c0e7@brauner>
- <CAHk-=wg17qzmUOgMRpB=3ophGJ78eus6zENSib6351bLfJ0VJg@mail.gmail.com> <20261211-staunen-biegen-rangordnung-96cb095ec1b1@brauner>
-In-Reply-To: <20261211-staunen-biegen-rangordnung-96cb095ec1b1@brauner>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Thu, 10 Dec 2026 16:50:51 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wg8JvANKnp3fUzAVb0Oixusy6=zdBgyfz9d-VA1H-7Ezg@mail.gmail.com>
-X-Gm-Features: Aa3M54osLbnu_odt3rQNXoxi_3jPmykAC1Zy6hmTPfjO204RsoOD4u0K9egDDpE
-Message-ID: <CAHk-=wg8JvANKnp3fUzAVb0Oixusy6=zdBgyfz9d-VA1H-7Ezg@mail.gmail.com>
-Subject: Re: [PATCH 00/32] readdir: copy directory entries from a kernel buffer
-To: Christian Brauner <brauner@kernel.org>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
-	Shakeel Butt <shakeel.butt@linux.dev>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026 at 16:22, Christian Brauner <brauner@kernel.org> wrote:
->
-> Just letting fuse know the total isn't enough. It can only emit what
-> fits into the current ctx and it drops the rest of the reply.
+Switch the HFS+ and HFS regular file data path from buffer heads and
+blockdev_direct_IO() to iomap.
 
-See, the thing is, I'd rather make *FUSE* do the extra work of
-allocating a bigger area.
+Patches 1-2 add generic iomap helpers. iomap_dio_end_io() is an
+->end_io handler that extends i_size after a direct write.
+iomap_dio_fallback_buffered_write() writes the part of a direct write
+that iomap_dio_rw() could not perform directly through the page cache,
+after waiting for in-flight direct I/O.
 
-So instead of teaching the core readdir code to allocate differently
-sized areas, I'd prefer a model where
+Patches 3-6 convert HFS+. The file operations are moved to file.c,
+the extent lookup/allocation logic is split out of hfsplus_get_block()
+into hfsplus_map_extent(), and hfsplus_map_extent() returns -EIO
+instead of mapping allocation block 0 when no extent covers the
+requested block. Patch 6 converts the regular file I/O to iomap. The
+B-tree files keep the buffer_head-based address space operations.
 
- - the core readdir code just always allocates a fixed area
+Patches 7-11 convert HFS in the same way. Patch 7 makes
+hfs_file_fsync() commit the MDB directly instead of flushing
+mdb_work: the completion of an asynchronous O_DSYNC direct write runs
+on the WQ_MEM_RECLAIM s_dio_done_wq and calls fsync, which must not
+flush a !WQ_MEM_RECLAIM work (generic/113 triggers the warning after
+the iomap conversion). The differences from HFS+:
+- The HFS allocation block size is a multiple of 512 bytes, but not
+  necessarily a power of two (for example, mkfs.hfs uses 131584 bytes
+  for an 8GB volume). So, the file offset is converted into the
+  allocation block number by division, and the physical offset is
+  calculated from fs_start and fs_div.
+- The allocation block numbers are 16-bit.
+- The B-tree files are S_IFREG too. They keep the buffer_head-based
+  hfs_btree_aops, and hfs_file_truncate() distinguishes them by CNID.
+- HFS has no symlinks, so no separate symlink aops are needed.
+- HFS doesn't support holes, so extending writes and truncates
+  zero-fill the gap up to the new end-of-file.
 
- - the core code adds extra information to the iterator context: the
-whole "this is how much I *will* be asking for
+Testing (KASAN and lockdep enabled):
+- HFS+, xfstests -g auto: 8 failures out of 799 (generic/193, 285,
+  294, 405, 563, 631, 634, 740) vs 14 without the series. These 8 fail
+  without the series too, and generic/091, 263, 363, 617, 760 and 803
+  pass now.
+- HFS, xfstests -g quick (with "hfs: fix next unused CNID correction
+  after catalog record delete" applied for testing): 4 failures out
+  of 650 (generic/452, 563, 634, 740) vs 12 without the series; these
+  4 fail without the series too.
+- HFS smoke tests on volumes with 512-byte and 4K logical blocks:
+  buffered and O_DIRECT writes, writes beyond EOF (zero-fill),
+  truncate up/down, fragmented files, O_DIRECT overwrite, mmap writes,
+  SEEK_HOLE, rollback of a failed truncate up, data check after
+  remount, fsck.hfs.
+- No KASAN, lockdep or WARNING reports.
 
- - normal use cases don't care, and do what they always used to do
+Viacheslav Dubeyko (11):
+  iomap: add iomap_dio_end_io() helper
+  iomap: add iomap_dio_fallback_buffered_write() helper
+  hfsplus: move file related operations to file.c
+  hfsplus: rework hfsplus_get_block() logic
+  hfsplus: return -EIO from hfsplus_map_extent() if no extent covers the
+    block
+  hfsplus: convert regular file I/O to iomap
+  hfs: don't flush mdb_work from hfs_file_fsync()
+  hfs: move file related operations to file.c
+  hfs: rework hfs_get_block() logic
+  hfs: return -EIO from hfs_map_extent() if no extent covers the block
+  hfs: convert regular file I/O to iomap
 
- - but something like fuse can look at that "oh, I got a 4k area, but
-was also told that I *will* get more, so I'll be doing the work for
-that full thing, knowing that readdir will call me in a loop,."
+ fs/hfs/Kconfig          |   2 +-
+ fs/hfs/Makefile         |   2 +-
+ fs/hfs/btree.c          |   2 +-
+ fs/hfs/extent.c         | 158 +++++++++++++++-------
+ fs/hfs/file.c           | 240 +++++++++++++++++++++++++++++++++
+ fs/hfs/hfs_fs.h         |  28 +++-
+ fs/hfs/inode.c          | 161 ++++++++--------------
+ fs/hfs/iomap.c          | 265 ++++++++++++++++++++++++++++++++++++
+ fs/hfs/iomap.h          |  17 +++
+ fs/hfsplus/Kconfig      |   2 +-
+ fs/hfsplus/Makefile     |   5 +-
+ fs/hfsplus/extents.c    | 180 +++++++++++++++++--------
+ fs/hfsplus/file.c       | 288 ++++++++++++++++++++++++++++++++++++++++
+ fs/hfsplus/hfsplus_fs.h |  27 +++-
+ fs/hfsplus/inode.c      | 274 +++++++++++---------------------------
+ fs/hfsplus/iomap.c      | 254 +++++++++++++++++++++++++++++++++++
+ fs/hfsplus/iomap.h      |  17 +++
+ fs/iomap/direct-io.c    |  96 ++++++++++++++
+ include/linux/iomap.h   |   5 +
+ 19 files changed, 1615 insertions(+), 408 deletions(-)
+ create mode 100644 fs/hfs/file.c
+ create mode 100644 fs/hfs/iomap.c
+ create mode 100644 fs/hfs/iomap.h
+ create mode 100644 fs/hfsplus/file.c
+ create mode 100644 fs/hfsplus/iomap.c
+ create mode 100644 fs/hfsplus/iomap.h
 
-And normally, fuse would know that yes, it gets called repeatedly: the
-one exception right now is EFAULT. But that could be dealt with either
-by just calling the filesystem *anyway* - it's not exactly a
-performance-critical situation - or we could have some "cleanup
-protocol" in that context too: fuse coudl tell "call this function
-when you're done, because I have those extra allocations I need to
-free".
 
-Hmm?
+base-commit: a3d51b7e9f42337f0a6e6df61e4961e0ebd5868d
+-- 
+2.53.0
 
-I'm handwaving. I haven't actually looked at the fuse code.
-
-          Linus
