@@ -1,73 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004074;
-	b=zoRuphTgHjWpZ2aygqi7cFNVSnNfKj0IYdEkqk6o2ckDekf/GRfv9uTADiHByi1eeacv
-	 61TiwIZTvGECdFgnGJcf/wmCgm2R2UKGjpQtOVi3Jl+am8chLsSvs248iuSNb2bIuDxZD
-	 TOqYazt0gcFjDTjwfLlup/2Fx/oVZ2pySgevxEHnF8RSGS5t9UQKfJWnmy59CjyTEovT6
-	 n7SaC5XJj8fLhMmh0opum+LYiH4D4KroA1QghWKXI9cUkI5+Bn8GQsoQ8GWYxFLcWRRYL
-	 1zeLNxjlNbG5PiFlrnHPLFfKDsWGhWNGC/phjz08qRS0FWGAZcavYfvaY8M8phcP+xw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004074;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=fMmKQYweqcKtb0zSRzOW0SrdkcTdQ7QL63RVIVPkJEU=;
-	b=HBUBW3x0FUUtn/Dg3o1iK9cfPTUOX4BQzM657V4buqrytIljG+OhK4xwbx59aewKsCdl
-	 NbubF5bWlVGC8JwCkIOkghOCLjei6uBv6IZJQ3DPTvT8hjzspfwMWEaFtBLIHxtCSxmrD
-	 mDz//KfVuc3vVd7jSjOuAguG4sCQqWcZIV3EhjOgpqZCPWHLVl2rahnOf85uzinBuu/Rc
-	 HanzgBMGPboV641dJpQhdyr8rsGPiw5jkHJCqAu1/pHPc0043L4MkF9lDbNPSK+8SmjBL
-	 qqSI+/XEMWn6hYhZ2eAoHnI53VB0+RGAhl9gk6UiGf/sCjNZTzC8jHu4tlVcDrpJgFg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Bggte5La;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797004278;
+	b=e61hx7NR/D2BJ8g51f6s5mT8GuizIlRxa+e08seKoxKVwkJpxdgjlatxgP2HxiuVA1O1
+	 sBmRolSXrLnDx4sggtIJBnLapOH1e6/TdEy9ytv1N/oMUegceLNfeEQT4fgInQ1O2ABKb
+	 lovwyPhyhG4sfTZTGT70llZsmfHe6LQmgypTi9zQ876QBa/EXdXdEAoL1LibtSLcMZlgN
+	 74zPHR1w9MR91M7yBQ+IMmb1jmZjNnl0fA/EZ2KWgbyHuIVF7k2yuEv5JXjhVOGr0AOzP
+	 RASP/8ukJ6PIiEgs/cK+3uSD8fkTW+bl4lotqPGPVsrstJns+yLSdF1Sk0XjtQIBJfQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004278;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=OCfHgt+kp56282BRv5JsPVZY1CQw++IBK8Ati3s7JdM=;
+	b=wL8dLfFWCFZA12c/nE7swVPMYVVOVBPs54F7Db2v3JVw1ejaEpJ9buTDpsuNaFXiEwsN
+	 poT8xjnWsA/XsFRIIscUuwHDnbxaCEr3jwRC7u2CAe4+ui7t+s6dqL06s5TcvexlUx3VO
+	 tSOzjJPete7WrlJ5/QVGz0c8eUR/B+ISBkiweqoTTKyhbXKP1gC+CiuNFdg8eb5AUXZxB
+	 BfWhvqHeLJKTUj4C973Tmi8Rwl7pQYDhbH5RCCYu/44ihreFNcJuAgYvqR+UGZJZhhDjM
+	 i39lrJGwwj/ygpqD9xJm/MlNBBxEYQKs+AtScjnjjB7gBFrSMKP+t2qBCyT/3W6dpWw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q+nwdPPt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55148606A33B;
-	Fri, 11 Dec 2026 15:47:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55148606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9418C606A31A
+	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 15:51:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9418C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Bggte5La
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=fMmKQYweqcKtb0zSRzOW0SrdkcTdQ7QL63RVIVPkJEU=; b=Bggte5La5MzTvP/Gl5+1zDNjsN
-	N02n8Y37WnD4plB0agt2SP8a7qySxaBhz++H/9uxZy/gE3UqSXSkmkGdd5dTnRJlcE8ArxBXBCLC6
-	6inwXqWyV8NEuNKgROEaBLO9eAV8676tU0jcuAOp+xu66ox3SyAQ3Xydy9dqWxojxeRsGNtC3OJ0D
-	DYgA4JQODJs9dgLrxM9+fF5tSfP+WvqzE3vqCGZra0f8OQodLkPPObqh1CV7VIdfs4Ct2usmkW4Df
-	fDs4D0sAiVbdYOhXpORgT6bqZRFkAnTLEsGXjHkKwhKZQpYMOQPgchKD1NVykf+g2KnU9v48aAeR4
-	GGEYmHsQ==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc2qa-00000001Dc7-2WGF;
-	Fri, 11 Dec 2026 15:47:48 +0000
-Date: Fri, 11 Dec 2026 07:47:48 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Sungjong Seo <sj1557.seo@samsung.com>,
-	Yuezhang Mo <yuezhang.mo@sony.com>,
-	David Howells <dhowells@redhat.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Jan Kara <jack@suse.cz>, Andrew Morton <akpm@linux-foundation.org>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>,
-	Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
-	exfat@lists.linux.dev, netfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
-	stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH RFC] mm/truncate: handle large folios in
- pagecache_isize_extended()
-Message-ID: <axwbJJ_LoWXBUe5O@infradead.org>
-References: <20261208-isize_extended-v1-1-53c546980e16@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q+nwdPPt
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so2254046c88.1
+        for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 07:51:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797004277; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PWTFEaw/02m/i1Hzw9X3QtaHpAtkW1dFryDEnJVxBqPgUhLJi71SVBZbUk4v0I3h1x
+         7ed54lV/AhBau5wHiM2jj8p0cmo1KrD3aOxi0+Wb5BpQUD1Npe2NxURlCmaLz0ASqZXr
+         20Hdul2JAXb5A05C6/edCCr8dGy1bX4ZYRwDURZJZ7u+KpQ23UzKmZZceN0l9hdqv1cn
+         Hhzi1PuNGaiTKWOB9afhm6y7MLAqCjjAZW920Z7oR08WkEGJ9CFA6uoE1SEYHdZ76tO8
+         JtE+tNmDhGWfMfhqu9nh7jIe/qtA9jfWUxpN+mbh2/13YgfG438ohHx6bMy5fh/xyRCy
+         BWiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=OCfHgt+kp56282BRv5JsPVZY1CQw++IBK8Ati3s7JdM=;
+        fh=4yDMnOmxDZc2yHfYTx5PYURwLZNwhEW7J1824XQ56NE=;
+        b=FMfg1dDY6D59BSVbf8wV5IM30bbML8tPDQK1CNZyV8r4hrBZiaZYPt7vVdEXf1FBl1
+         NX/meXwy9ch2QY5sZblaCUedp1is38YSAvnCqDgQ2q5m4mNQlSQYH59PumDXVm19oxbV
+         clD8OBMy6aQOA8My+2kcedfvf3nBcGxao10Y7pi4KwRejlOJiVaGHMIP49XErK5dSRpm
+         4op31rBjZdL4Dw9UHtrrqIJ5hy70SsuoSkYKI+tbmvhBNrfBqZiiMmJb8rlH+bmGkaJa
+         0/BKvWGb+BhiPPXKXXyfhbLCainCnkp1M7TrJyMnKuxBRLwF7BhmYWfnPkMdldl38b73
+         LIwg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797004277; x=1797609077; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OCfHgt+kp56282BRv5JsPVZY1CQw++IBK8Ati3s7JdM=;
+        b=Q+nwdPPtVFUlAEXG6Agrkqkj5KXj2Z2tdTCyd5X8Ms96USNtlIfNFlZmPuypWWb5Jp
+         e8fjq4LbnvK8CLo9pt49YJwiVBopoqc7e0NrPyqPyMar8vjoykjA9M6zs3KvxYot7g3Q
+         GZbkKcgO0ej6igm4fbNHGcfYtcBApYcVjJNOA8cwriSnUOgQFxN9UgbDVm+BE43lCpZY
+         vtum6K9is2lzlYB1W6GFnyOjUazZHKl1W26TVafGjswRbGjVw8+a0lbgcoYNJvRbUPuB
+         GWbHVwYZ7HwC4lbvRphGB3gqA2FpxJAM6O0e+rLSWJZR8NWASBAdvLX9DI8QO41dXxWW
+         QJog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797004277; x=1797609077;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OCfHgt+kp56282BRv5JsPVZY1CQw++IBK8Ati3s7JdM=;
+        b=Gs1ugGFFCdBpjolnbVaMiu1Z3GBrz+Ch8RMHP7ptbNi8MnTUTQeVT8gDoepRkwnfXi
+         Xbgw4vavAdFAzlXuLFKAEOwZJFB3Yrv5V+d6tG5lLqdF9MTZLmdwfqaQ3YgrpdOGd8WK
+         KKCYQwKGq+F9U++izzWq9SOpZsLW09A6zmJApZ7aTmG69bcWxd8uyMnf6tAY37EQaaqu
+         3liWrJozli1Pj1WVfW9C0pptP6SHuR0X3sDpbnnK41Gvh8+fAxn7JJWjDlyM30RyBzOO
+         yd7MIxCxNW0zkOA4h6pq8LymqhPxRJYDkNiw9SpcqUMUKi5bGqSe7PaTE6G1nViLXE1v
+         rOHQ==
+X-Forwarded-Encrypted: i=1; AL+hErGfDnFOmoM4fDWz57PJCnTB233Yim//yfpavgBtVI6koTTvvKD/5qWR78ySaW2If2wNlQAXFN/4bmGov+3Z@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Tw6Br39A5jTDhIiTR/X9W/ePWDsE/siNp2hQHWldaUZJJ22D+
+	vVggh6jXXzRtv3BS+Q2DLvQDzi3OWkVa0/au4s8AA7jFZRtIxOw4Q5phik503G4dSdEp9HwGlyh
+	zcA+wqVvo7pACYvGcJCKJ5drIkC1O9+Y=
+X-Gm-Gg: AZFdTZf9AcQmzqOvy3WEWWFZ+1nQFmUpD2ieVCB1LAwvsy9Nuu8NE4jV1J0ukFyIcMh
+	KA4QnIkVZN8vDjxQW8c6PB+bijU96loyPIe/LAZR2gjH0C/S3+PqiO+Hf4zVhcGx5/tsb7dGTVO
+	iCn0c4ETaq2k8LozbyDQoX4iiUHZC+q4mMnPfxhVDtKZ7oSRBKqwJddeTAdAWCInSPRQj45kMe/
+	em74Z1Vnu2T1UtJQb8FCnLpapeONiu2E7kAdFsUhuM2cA4PUwj7WPEj/d4112/vfJWK6Z6JgARf
+	C8j+GaY2zCrsiydRZlRPfa3ddpsNdH7foi0VZtkkC1P0gaq5za5empcZT2fe9EuTJ4bFZj3eE+A
+	7Oiks1DQ5ym2hvRzRaS272ijEThtp74A9psLFbv1KDivINCaj43vXv2wvzsnid1LC9NV3QRuzy5
+	49EEaA0pJ5Tz/K0VKXWRPPyK5Isz8a
+X-Received: by 2002:a05:701b:2301:b0:1a3:87c8:7efc with SMTP id
+ a92af1059eb24-1b614e0c5f0mr2225491c88.39.1797004276735; Fri, 11 Dec 2026
+ 07:51:16 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -77,43 +105,59 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-isize_extended-v1-1-53c546980e16@kernel.org>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+References: <20261206214429.50817-1-mjguzik@gmail.com> <axwZuFe_PVDj22yi@infradead.org>
+In-Reply-To: <axwZuFe_PVDj22yi@infradead.org>
+From: Mateusz Guzik <mjguzik@gmail.com>
+Date: Fri, 11 Dec 2026 16:51:04 +0100
+X-Gm-Features: Aa3M54p24R5t2gpwly9pvLid9pWiUEwggfwp9SyeoluCkaFlZdcu3fsXGPAZPGM
+Message-ID: <CAGudoHGZw_sqrnUaq-+iE5b1hNtTWGALfbCgZiJR4M5Wa85rOQ@mail.gmail.com>
+Subject: Re: [PATCH] fs: fix sparse warnings in fs/filesystems.c
+To: Christoph Hellwig <hch@infradead.org>
+Cc: brauner@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	kernel test robot <lkp@intel.com>, linux-sparse@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 08, 2026 at 10:13:18AM +0100, David Hildenbrand (Arm) wrote:
-> 
-> However, pagecache_isize_extended() was never updated to handle large
-> folios: it only looks at a single page straddling the old i_size, and does
-> nothing if the block size is at least PAGE_SIZE. With large folios, a
-> single folio can span multiple blocks beyond the old i_size, and we miss
-> these cases.
+On Fri, Dec 11, 2026 at 4:41=E2=80=AFPM Christoph Hellwig <hch@infradead.or=
+g> wrote:
+>
+> On Sun, Dec 06, 2026 at 10:44:28PM +0100, Mateusz Guzik wrote:
+> > Fixes: 36b3306779ea ("fs: cache the string generated by reading /proc/f=
+ilesystems")
+> > Reported-by: kernel test robot <lkp@intel.com>
+> > Closes: https://lore.kernel.org/oe-kbuild-all/20261205021350.CpVtXk0E-l=
+kp@intel.com/
+> > Signed-off-by: Mateusz Guzik <mjguzik@gmail.com>
+> > ---
+> >  fs/filesystems.c | 5 +++--
+> >  1 file changed, 3 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/fs/filesystems.c b/fs/filesystems.c
+> > index a09f4fd95ac0..319fd02e1667 100644
+> > --- a/fs/filesystems.c
+> > +++ b/fs/filesystems.c
+> > @@ -247,7 +247,7 @@ static void invalidate_filesystems_string(void)
+> >
+> >       lockdep_assert_held_write(&file_systems_lock);
+> >       file_systems_gen++;
+> > -     old =3D rcu_replace_pointer(file_systems_string, NULL,
+> > +     old =3D rcu_replace_pointer(file_systems_string, (struct file_sys=
+tems_string *)NULL,
+>
+> What version of sparse warns here?  I've got v0.6.5-rc1 here, and it
+> does not while it sees the other one.  And casting NULL pointers is
+> so nonsensical that even if sparse warned, we should rather fix sparse.
+>
 
-Urgg.
+I used top of master, at the time:
 
-> Reproduced (1) with ext4 by racing the first write fault in such a folio
-> with a write() beyond the folio that extends the file: after fsync(), the
-> blocks beyond the old i_size remain holes, although the mapping was used
-> to write to them.
-> 
-> Reproduced (2) with XFS with 4 KiB blocks: write 64 KiB to a file to
-> get a 64 KiB folio, truncate the file to 8 KiB while holding a folio
-> reference so the folio is not split, write to the first page through a
-> shared mapping, extend the file to 64 KiB, read from the sixth page, and
-> mprotect() the mapping read-only and back to writable. Writing to the
-> sixth page then does not trigger a fault, and the data is lost after
-> writeback. With CONFIG_MEM_SOFT_DIRTY the soft-dirty bits must be cleared
-> (e.g., through /proc/self/clear_refs) before mprotect(), as PTEs with
-> different soft-dirty bits are not batched.
+commit 0d159c10fe7d2c1478a399b8f842757a8ba4b87b (HEAD -> master,
+origin/master, origin/HEAD)
+Author: Bart Van Assche <bvanassche@acm.org>
+Date:   Sat Oct 3 10:59:53 2026 -0700
 
-Can you wire up your reproducers in xfstests, please?  This is really
-core fs functionality that needs proper coverage.
+    ci: Add Linux kernel GitHub Actions workflow and build script
 
-> There were recently some discussions about page_mkwrite(), and I don't
-> know what the long-term plan for dirty folios vs. page_mkwrite() are.
-> 
-> So if this goes into the wring direction, it would likely be best if
-
-s/wring/wrong?
-
+> We also have lots of other rcu_replace_pointer(, x, NULL, ..) calles
+> that all seems fine..
