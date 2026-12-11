@@ -1,90 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796947565;
-	b=kU+I3ufHPUuxd2nS2pUGKAVT/MRK4jeLClFheps55hLw0PFgKBICza69JJyb7dpnIPMo
-	 M4WRs5gXugmBFXGzrIisuqp8jZdvsKqp1e7esMgpOPP5ymKr8MJLoyqXDJouHxPczm+yR
-	 P/+JGf4cSsZaRsCQ3AtsiF5s71xJzMYty9DI1SHIHzRnL3wUKi496VVpoWvRVLnT2nd94
-	 nQlnFXzUXKraeSWH+qEwp7XR7cfo5RVjCfo4UnsicSMz8rG67qZIacXmxxKvMENzaNB0E
-	 5qJm756hDaZLNQau2O67rvIEiq7eoLkbLsY+zyG7OjAdG+Zk7W0pti1plGzCJAeevsA==
+	t=1796947821;
+	b=jRMtgSaoBwWAdkjkrE7M2m9Lkdigby3FcoB3gwieO/3A1y+4NavLRbaiIjfnBln0F/t+
+	 LIfPjzi6ONVJ3SshnMrvpX7XZlZVmCo4/Q+VWigk5Osmon+kQLU39fnxtiLk5AQHnr0cO
+	 WSUHaXDRbDh7SPXypAxXMqXbc/1ufYkZLLcozlW/9OfCDC3U1Aek0DHeBEutxB9oKhZ/K
+	 sQriYDtJxRtkuoj6VdERTRN30B5KoxDetbp8KzCF9yrb2ZLL4H7YFMGMkm0IKe8mEqM53
+	 JJMuPGRnMbSApsTk4X9dfIbOaD+hkVIIQDkWzFx8+gGwhtuOuEAuYTsh99CwguDwcmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796947565;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=uIDHwiIc1WUILcIDMHc88UOdIbi9UbkPKoLiOEVQMdA=;
-	b=Vc4bIcOTlwTta8FN3jFmKRfXXH695vV+BVG8J4AXnMUnu1XtB3QED/1q3I6z2ZVS0bt2
-	 XCX0osT8hExxSatYkaSJeLuZNGNRFS08k9cuiLS+FBmCXhCcBWxjBjK9xXTS836imw3kX
-	 o2LiOScc4zDIWMcO3Pz4mRbtR2HZI2gWKJ8RlHpkG9A65IqiO+AhrbdzrlglybZNm3bHg
-	 InsliXEirWtFBg+qCgShW65Tndvf0/4zO2HM1XDLCRIbhwrxd6gS9z2Y/BC+zBuyVaAnY
-	 6WzdRDudtwT0PloumrXNQYAqQcJeeVf32sQzztYY1AO2VuHWn+Ktfmw2ZEcOaF018FQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796947821;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sZEYCpM8hrUwW8c4VzeYO47J4E4iDEpfE8HJLvkgMas=;
+	b=ZcpvGdOSi30895WX80KQ5t+8yCwNfk5TnrBSVlSQinqdEvfTMYlJgocLRqiR6RpMRE0J
+	 Ww0k4ivXs9MIPCo4G+iWVnznrJj2pRqSphfxwNAVm6mT0J4A0qpj7cn09I6c46DZ9iv1w
+	 BbC+t85gbGX1ldgtNeUhQJjHI/4DL+1DOdxyxnz83fUb+2JBK2x6tsCxMMXQtS8pOq2gt
+	 hOGo8JjKIyCH8MtajEjYPVokH3OZUD3ySe6MrP+CGiFMOHzE7KcACz7Lr1ToTeMK73CSz
+	 bpx4naNjaSmowl+OVIZVJLvfqWTnmgzWXEMYgE3mFygSi3rfqdJLxjckkSOjYc/JHsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=HzXjRLjs;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chZRPy7z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C8C6606A327
-	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 00:06:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C8C6606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4964A606A31A
+	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 00:10:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=HzXjRLjs
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5552e47aaaso58838066b.0
-        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 16:06:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1796947562; x=1797552362; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uIDHwiIc1WUILcIDMHc88UOdIbi9UbkPKoLiOEVQMdA=;
-        b=HzXjRLjspvlgZ511sx+l1bfjsnF3WOtC1PjiOxC6HXQu9jUgEseuQZENofnqSMvwS5
-         sOSb0gExNH4IP9g8QS3yntjsTwqk+bXscLMM2zzBtCcBFEZc9+kY6pSygZpghJdPM3c8
-         QIXKvghjkOe8LMRDE/4ujwTjDj3x48425wDpU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796947562; x=1797552362;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=uIDHwiIc1WUILcIDMHc88UOdIbi9UbkPKoLiOEVQMdA=;
-        b=uc5gm2jtM47FMMIgNHPaSsKbhfcu/3CIcFIzXvwbjQ6MhRNrCRU7mO3kzgppKiw/fv
-         tx5bZIuQMl2bRqGwriQWGpaVQzw+Gbk70NgqSjJAcjrS9hot+zhHpPX5LL/wn9tlkvty
-         psQcDktA0IfEOrvaK2hl1Eo4CiapAGasLwG4VqoZhyrCZ++I6ABxXikRUGyhdMTAKSSk
-         dJl3TBwgopJCZ5k2fVPKL5l37evYTtneHldgosGYxbsmdFFTNTXVaLOTmvThXTGR4eRZ
-         qK6C6pkutcvX0PRFT8WqZecE77WL1pMtU+CBBOK+NqXsyXrUPLHrqlCWFEKUT9ghegjN
-         bIyA==
-X-Forwarded-Encrypted: i=1; AL+hErEhdMQ3RNcc/58h58ygfR2AiQV+1OMVNpMcr5D2/pFeVQxNknlEOa1kbLVLbE+/QBZ4qN/u5ekTiwamaR7G@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsqYO8tEUr/QBvbYzjhJrHe+Li1DsRLuXuzQfZgvQ0C6mxU4PV
-	z3RZe6VsXCSE/GL37RFkw04OOeaOlxbemXa0fG7umnl36uhyu4tpYobsDa027a8cwtRrw7VgR1X
-	MKxhlH8o=
-X-Gm-Gg: AZFdTZf+x9ZYyf5Q2REp/ku0aMOklWa933IUmOfpo2z9Va3847zdzLkexi3ge4sZD7U
-	Vzus9nDRuLiWczo12GfbPaCs28Nhq+BrEelIWqH10iN4cW/O8BTfXmKuEHlx2IzKU3GWrwtIgw+
-	tATMLR0mnSCFtx9Op5tWP6b2Uy14mHhalxXKzRn54++ZU7yFYRl+JIh0SyJ8xgVYFm6rifVRE1H
-	Ix//iXfcGFSmQZZNcjhVsgCk4gWe+s28knWtd+BPgm7RSDlgc081wtRqy1oXAlh4zsCNkBcpXIV
-	MdF68aBg2+BhxvSrQeJJHYjpvvnEmG717DZ/N94+MjcoC5Y1G7Jzhmxy1FnUUYpTPoWSM9rEe18
-	4NVU2wxee0sgMzcpMTXrUTit7ZXJkiVD5VdiNwByiWZGt4L7QpYIGq3hRsciIb36gv3S9q4gBsw
-	RpyJkK0NkV8jDt2da7H/IQdm/vTVgSUEiJxDGSngPbty2o+fpb42Mu+XeBlIX4YqArOWJ+qkG3X
-	0ibFsQXmK6HrxtjNCvdoVX6UmVwkMhIgXUO0pSA6DKF/VDGaVRjjWPGVdkYrdlQiJYgAegDQy3H
-	MPdZSNOVfXr/os/zgbby+rD4hmbAEqah0bYmIqqgfzgUnHz57nriKJq+exKzT5Ph6XMp4Qgos0J
-	XESrj7qm3VOxQZFANRoesNkBt
-X-Received: by 2002:a17:906:8e17:b0:c55:92a2:9136 with SMTP id a640c23a62f3a-c55d120ca94mr43684566b.37.1796947562306;
-        Thu, 10 Dec 2026 16:06:02 -0800 (PST)
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com. [209.85.208.51])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d065687csm25609966b.1.2026.12.10.16.06.01
-        for <linux-fsdevel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 16:06:01 -0800 (PST)
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso376621a12.1
-        for <linux-fsdevel@vger.kernel.org>; Thu, 10 Dec 2026 16:06:01 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEFp3OctN6lJKri6QZ9/0RWEiwNdA06Wx2g8BXB/9ZVKYAK9YlV1GvPvYjbm2eikoib7quCCGkLEk9r5ly+@vger.kernel.org
-X-Received: by 2002:a05:6402:c4e2:10b0:6ba:85c8:9fd3 with SMTP id
- 4fb4d7f45d1cf-6c16c9b0a1bmr401363a12.31.1796947561719; Thu, 10 Dec 2026
- 16:06:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chZRPy7z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 615AC1F0092B;
+	Fri, 11 Dec 2026 00:10:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796947820;
+	bh=sZEYCpM8hrUwW8c4VzeYO47J4E4iDEpfE8HJLvkgMas=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=chZRPy7zOU7QXsVz2O1s4hceLcc6Z9p79kCQbOz2OgMDLadqqgXFAUWB+qAe4aWM3
+	 QezWfv0lGfrD8yI7SYGfRs6R8MA4JP3PrmSI2ADnZhx58W84aRsQ+x628tI1Qe+iA+
+	 V230T2NAM4pZTGtmC0RLreKLpiZD6Tg+zFLVwLbjazFdnkDG+qtjJJlrCMzlp0DfG2
+	 YnhSIhHDNEnHpiRA18ul/HDbGkX4D45zmpaQ1MGqskzrQPtj6aTZH6sIMgeB9HTErl
+	 28arqXWRkkkXWWNFmEpLvE3XlCU7R1GaE7xWkPbPqQWTa8kWzqnOOwn+fun4cu8xrJ
+	 uwvudNp4/k65w==
+Date: Fri, 11 Dec 2026 01:10:17 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: pavee.zheng@gmail.com
+Cc: Jan Kara <jack@suse.cz>, Alexander Mikhalitsyn <alex@amutable.com>, 
+	Aleksa Sarai <cyphar@cyphar.com>, linux-fsdevel@vger.kernel.org, 
+	Alexander Viro <viro@zeniv.linux.org.uk>
+Subject: Re: [PATCH] namespace: clear DCACHE_MOUNTED on live cant_mount
+ dentries
+Message-ID: <20261211-endpreis-sandalen-punkten-cb337a620b39@brauner>
+References: <20261205-patch-vfs-maybe-free-mountpoint-v1-1-3513519288ae@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -94,31 +58,23 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
- <CAHk-=wg=snO3LG+f_9gum-maPGJ8SMXugjoN37Z5-epzGwOyTw@mail.gmail.com> <20261211-gezweifelt-sohlen-verzogen-44326bb1c0e7@brauner>
-In-Reply-To: <20261211-gezweifelt-sohlen-verzogen-44326bb1c0e7@brauner>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Thu, 10 Dec 2026 16:05:45 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wg17qzmUOgMRpB=3ophGJ78eus6zENSib6351bLfJ0VJg@mail.gmail.com>
-X-Gm-Features: Aa3M54rSX_S2_jEz3zZM5v33uxxujtVt_zZTUhzFEn21CcbHCMXQom3iHVHApUw
-Message-ID: <CAHk-=wg17qzmUOgMRpB=3ophGJ78eus6zENSib6351bLfJ0VJg@mail.gmail.com>
-Subject: Re: [PATCH 00/32] readdir: copy directory entries from a kernel buffer
-To: Christian Brauner <brauner@kernel.org>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
-	Shakeel Butt <shakeel.butt@linux.dev>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261205-patch-vfs-maybe-free-mountpoint-v1-1-3513519288ae@gmail.com>
 
-On Thu, 10 Dec 2026 at 15:53, Christian Brauner <brauner@kernel.org> wrote:
->
-> FUSE sucks with 4k though. There's a fix I sent a while ago that makes
-> FUSE less braindead in this case and massively bumps readdir perf:
+On Sat, Dec 05, 2026 at 08:42:57AM +0800, Pavee Zheng via B4 Relay wrote:
+> A subsequent get_mountpoint() on the same still-linked dentry sees
+> d_mountpoint(dentry) with !d_unlinked(dentry), finds no entry in
+> lookup_mountpoint(), receives -EBUSY from d_set_mounted(), and loops
+> indefinitely while holding namespace_sem for writing.
 
-Could fuse just be taught that we will call it in a loop?
+Thanks for the report! The procfs case you hit is an interaction
+between the mount branch and aad0a8ec0312 ("namespace: allow bind mounts
+of ephemeral procfs files again") in mainline. Neither livelocks on its
+own. The mount branch refuses to bind such a file and mainline clears
+DCACHE_MOUNTED when the mountpoint goes away. When combined this keeps
+DCACHE_MOUNTED end up on a live procfs dentry.
 
-IOW, maybe we could extend the context that iterate_shared takes, and
-let fuse know that we'll call it for up to X bytes in a loop, even if
-the *current* context buffer size is only 4k?
-
-Maybe that's what you man with FOP_DIR_ROUNDTRIP.
-
-           Linus
+I reworked the patch instead so it doesn't keep DCACHE_MOUNTED at all
+anymore. Removed names get DCACHE_UNCOVERED. You're credited with a
+Reported-by.
