@@ -1,111 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003359;
-	b=Y39xbrNB2UGq2gdntmQKAIdPV1D+jcYqn1SHohsBbkKS9cTb61KgygtC70Rrcxb962yL
-	 INYxrldHR6uez0ncpaF6H1/mdtBW7Hgekob3uGdpFFfDQXAMkGuDmhtYWykg6E9L69GUK
-	 ZmxGfMN1xrV2u0zb5SM90jD9SvkrPVXYCY2MzHoK6dvmzj9ypgnHQz0hV07fRrZJ6KV/X
-	 7PV+UBOpMoFSJfvbutkE93v5pg9HfNB1UVYBYpAGwTCa3lI+tbsrmC84vYpyFeXoQCdcd
-	 yh2Au4LhECDkRsGNWwsrXKX+Os7TWHjw7b2GKNV9N3okn/vbFZRKEBk57F8BO6+eeWQ==
+	t=1797003543;
+	b=h9Gj1VerLHT7VVpIHjfIrLrcUvIeqNNrniDo5dhOvr0a7rKoSpd/wK6P/EEZqmDuA1bY
+	 GVTtKrsn6r9tnGH1uHLDxF3yOGNDaoxNz3v3qx3SpxpNozWM8U4L3QoGK0LbEYPr7mFGD
+	 K2UCCILqoPdk6zDFQWVeDbwWT83vxG0cpwUR1tbPr3sYJ/AM0V7fM6WtNRnItD5KfS76C
+	 lwX4gO+yCCmCnNxNMz5pH4F4iGIHG+wrLqQbAnmEu/GHQEHkcn2XQc9ki9i/ZTVE8dQvn
+	 cbn/PvsUeuTl17IiJrvY+iKX8gPRWZSueYVG3cXGQo68cVkCoGLDWFPVKMaRCVIBMqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003359;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=G95JVsVyTi5Cbe7ScnFQHrJq5p+KQ+FgerBo7IniFDA=;
-	b=rrE6XAwpOZLKvgFoDnJFQgPF4SRyBRIaT35CjuDp2yQVYo17BbS8hbmbLYqBBu6j2cSl
-	 ye4aoLE0Sg9AAXVym4CEIqh1BA61ejUoStHYL4XuMF28BOR6P2lv8lcY5RsQvW0pPWJo+
-	 JI3AV8wEWxP8hhtXJqBcw3qRyMVgKqUq6HkppUHVUOj8HlQSFm2uTY1hEw7v4hba0YbAb
-	 TBE5zgtFS6x4xj2lZDrn3kAZVod02EqHdih265yLW77N0YTvmRND8pShmhNdYjrBG5tef
-	 Llr2rt4a16zgmk7Qz66EY+BCSLOVn32gJU1utmz5Mg1yLIDn7seB/VfE9ZIeorrHwZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003543;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9YLJoRli6OQu3Cx0R8wtUasgMFLFMrZ2umWtj+3S5IY=;
+	b=eU4bWTJTfU6vJFd8zEtMe2yOodXp+NvBJodUgFQcxbBChQI1mVVdsdKVGGPCmq6jY+O+
+	 eZZaPI3tPeUv/BnTNmXuAoT6RCufg17xHyCuDOlvik3mHHRpNfue7qiRti0UOx3aj0pAm
+	 Nw31YT7zpNr5liFLGtk6Wq7CZKT+88aYpe9Bzpi8I2FEMDDaV6O+19WBBgjd5Jy9tza0B
+	 T8g41P/+pJLP2+1+yiUeF5xJxqke4SRkJ8QMGI1+ir08dLP0rpJuR2PBhhzj/uIB9UrNW
+	 jZx2+qETM81XGHr36iMHL6D2DvvXo9FZXX39DBv1Cau4rOkCFf9WzPcEfuA9/PVi9/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ekv5uaKa;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zhEez3Ud;
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=niWwvX7F;
+	arc=none smtp.remote-ip=95.215.58.110
+Received: from mta1.migadu.com (out-110.mta1.migadu.com [95.215.58.110])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A32AE606A327
-	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 15:35:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A32AE606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3012606A31A
+	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 15:39:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3012606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ekv5uaKa;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zhEez3Ud
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.stl.internal (Postfix) with ESMTP id CB5D31D001BE
-	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 10:35:57 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 10:35:57 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797003336;
-	 x=1797089736; bh=G95JVsVyTi5Cbe7ScnFQHrJq5p+KQ+FgerBo7IniFDA=; b=
-	ekv5uaKar9J1Ex+HGX953DtdF1ftwRw67Cy6VDRAOiI55UTFCuFjnum4aI+p6y8Y
-	QSwJYggthGuHFiRmGXhpK+2A0C3dwDHbkhbrY0pCTmOHW5bZu6MxzXeGUOl3eJIv
-	7vqSiHxZKlOnxunWsUf8QeF+eEPsW8D6vE59eUtIDlT9dPlJJ7/CNEKEYm32KrH/
-	sMNoyb8WcwtumQcgHWnC3gLMN41fW9a8u28rX4/jnddimEh/kzFipJHCTr9BkIrK
-	pl9XNAoTwSO3/DWso+7Ijzk5l6PeDN0cvA+kd+XGg82IlbNs7mYvwT6nRE4zHb80
-	eLeRkKPL+6vnD5lvOLXDzw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797003336; x=
-	1797089736; bh=G95JVsVyTi5Cbe7ScnFQHrJq5p+KQ+FgerBo7IniFDA=; b=z
-	hEez3Udb9p6vaxFjtFW2eKlldnYb/RIr5/W3EqWVxTTUjc7hSu3qDTpDfSzSmWRl
-	ZZwQvwrAhJ2DYOsF30vk7PvPtBdcIratmq12r6H3yN+7czbVPPbKq1qLysH+rvG9
-	AUci65mdaB5Z4a5jXFsbkRXHvgXgF694EbDUg27+4F9hf1+Ex+WT77wljEHgPyJx
-	71KONlBa1FLIP/ly8y/ZQo6TwUnJJOqXhA4paC67IYPTFZBwbfu1uMyd4yiMKjuQ
-	riokqrr5vDPGL9g53xEUbAw02R7l7Gs/4iO22gExTokR78t5WmAxt3s/bG3P9UfS
-	/DRf2oJu70C2+hQPINl3g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797003336; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:nMJswghOJKkcs6X6HBYInr2pwu2BjQKksgObus//qrV5UiX
-	9qIbkq9CLXlcwKR2SpjfTJgCVdj98coq/Yz/CZZpIbiuTzs6avgZn7tNDxYDwaaE
-	dboMrS4RE6AGRmCJdxQeNFE+A9T7WOBhIF15CoFqEkjTAcyXwAwUGsd4SZMz3LGV
-	/zKji3KNOJlcPfcgno9XmG12anB772ktYQfJn09CyrPenmhnUoY7SFBadQCg3MYc
-	nL7SXg5zRhEoC6eCjVDbJNqZcAMhwTDiq54ytHdcqZK/w/iVi3BY4oM3yH8/82EZ
-	CeXPXSNVz9uRMWCrRJX1IujbULtRtZ0N8XfC0UQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:VIrmWrVCNDpG90AnNiK7GSq90cSs/Z5cmP4D6dUVuT0=:EKBzvZ7SOmO978QtM0gS2I60KClhGkYtKunxa1OEBas=;
-X-ME-Sender: <xms:Phgca1HmsvJNn6sqZ1Yv5AjFT2JP3YDSjEFhXOAQrtBxEBxpOvgI1Q>
-    <xme:Phgca1KqU33gHK-LAz7f1KZqDCNqVSzWYpImRreO4Jgf5B44qukIburiypvynL9qv
-    LExn2OaMDr8liHoVrL69WWAIguDmUqW8jwACtMwt5QWnA7VCTSpQiVK>
-X-ME-Proxy-Cause: dmFkZTGeO2WhjtE90leM6zqAOzrl8qBp43vtjMVxFLFe+B8X5PyhYsEW6IXvTkgnG0XYFc
-    PhExiOWJK8nBBNokR6wUINbhtYopyTVcRZqLSZz3cmnd36H/cOWC9+9VF5uPB41cELqfwU
-    v06qbnbudgxO0+uU7m4vto89j5RFLJ1sDSxFcxm4ihgpCOkPXbDN8rwp6f2QPgs272Jo04
-    9kVz1lwxMvP+a4w7kfC9iyrI08U9b3yZ/ZMWhJqs8tu2dveylSltZ7FaXGwOfN2m7Fa+ZX
-    EPLjaJKU9/HHEpPKqHKBiNVxnsjWRYE0epeASEYi42sCkb8+VqWPxnKMNGhfgdwPQ5dJgJ
-    VukOcEEzYG8xgJPDrzN7ybycyJ3nK95cIgp7e381/laKllbfmGEkOwHs6pnfAivfHChGvZ
-    oYXNyUnyuiB96ukaFukTvgcTq2cLlHEWVn88sY84UHt0cz8bF15hzGhhzBRhk0BIm18fE6
-    Sv8CVTdquh32JS52jnYRz4V5Af4sDxNcWbaOib8I70gzA7wDpAHv6/o8sDI1nE84o0kSjM
-    Cx5uN4pg/Ck+4dddhLvYlluhujaxeU2qOVRFHD0teSnqrg2c6B5C8Jhfz5xX43cSsPSA7N
-    3dmTfmiyJhrq7s7v6SDgAniMrwOaUmI50O1n6WhPd8K1Z/DLwjK+KsBwOUFw
-X-ME-Proxy: <xmx:Qxgcaz8pATNsAk3lmY8WG5rkz_G41R7K93sanlsz4VKYtPFW5CIE5A>
-    <xmx:Qxgca5G74Y612v6vcuWtzieRx3gecqeDlfzxA3gtbZTWV7l-XSUKgg>
-    <xmx:Qxgca6Khb1vuSyvMziaeWNgNxKj9A_k5U96tzWYCwTS6UrlzXMIWAg>
-    <xmx:QxgcayeM9PEUG1N8tpo79zxECpJJn4zRi2zJMOrWKkABUTZI0LKHQg>
-    <xmx:SBgca7iSye0haGi1skgdAv1K60I86WgzfZvV8DMOerh6rODJQrWnNVvi>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id CAF3E32A009C; Fri, 11 Dec 2026 10:35:26 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=niWwvX7F
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=VqIQECi8n+OPQLEzya6Bc4cYekBMwyce/DApS1v6GAU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797003539; v=1; x=1797608339;
+ b=niWwvX7FK8J1QcN4lvLGf0+LtCXEaT4OhMTWe7Wb6YOY9ink7kIE6xwNSKdyuWMwbbx3pMCt
+ Ro8v4z3tSbyOf4jhUmsHnFfI+mK92WV0QayAS/FGjuZOCaaXDURculKRN1gBW8sLEogXPC+J6aJ
+ In3dvMYLXKz9IQdjAxtGH69o=
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 63ff928314f81979;
+	Fri, 11 Dec 2026 15:38:59 +0000
+X-Mizu-Trace-ID: 63ff928314f81979
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 11 Dec 2026 07:38:54 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Tejun Heo <tj@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH] kernfs: fix a race on the count of mmapped files
+Message-ID: <axwY-Ho8-YK1RqED@linux.dev>
+References: <5b475a8cf2754be4ac84cff41030c097.1@linux-foundation.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -115,88 +63,42 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A3GrfuC-YVK7
-Date: Fri, 11 Dec 2026 16:35:06 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "James Houghton" <jthoughton@google.com>
-Cc: "David Laight" <david.laight.linux@gmail.com>,
- "Andrew Morton" <akpm@linux-foundation.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Sean Christopherson" <seanjc@google.com>,
- "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
- "Jens Axboe" <axboe@kernel.dk>, "Christophe Leroy" <chleroy@kernel.org>,
- "David Hildenbrand (Red Hat)" <david@kernel.org>,
- "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
- "Dinh Nguyen" <dinguyen@kernel.org>,
- "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
- "David Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>,
- "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
- "Peter Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>,
- "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
- "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
- linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Message-Id: <af2c6268-c084-4d50-9b49-560262d4dd79@app.fastmail.com>
-In-Reply-To: 
- <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
-References: <20261209163830.476066-1-jthoughton@google.com>
- <20261209163830.476066-8-jthoughton@google.com>
- <20261210100636.08ecfdc4@pumpkin>
- <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
- <a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com>
- <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
-Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when current->mm is
- NULL
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <5b475a8cf2754be4ac84cff41030c097.1@linux-foundation.org>
 
-On Fri, Dec 11, 2026, at 16:32, James Houghton wrote:
-> On Fri, Dec 11, 2026 at 6:00=E2=80=AFAM Arnd Bergmann <arnd@arndb.de> =
-wrote:
->>
->> On Thu, Dec 10, 2026, at 18:00, James Houghton wrote:
->> >
->> > If we could make "runnable without an mm" compile-time enforceable,
->> > then I could get behind the static analysis argument. might_sleep()=
- is
->> > a useful preexisting analogue. If might_sleep() could be made
->> > compile-time-enforceable, then we could make the current->mm check
->> > compile-time-enforceable too.
->>
->> I think I'd also prefer a compile time option here, but perhaps
->> one that is default-enabled. CONFIG_DEBUG_ATOMIC_SLEEP is usually
->> turned off in distros and mostly used for debugging, while
->> CONFIG_HARDENED_USERCOPY is already turned on by a lot of distros
->> and by kernel/configs/hardening.config, though the default is off.
->>
->> I'd also be fine with making it part of CONFIG_HARDENED_USERCOPY
->> itself, as both the current->mm check and the object size check
->> deal with runtime detection of usercopy bugs that can lead
->> to data corruption.
->
-> Putting the new check behind a Kconfig (that generally =3Dy) makes sen=
-se.
->
-> CONFIG_HARDENED_USERCOPY would be a good fit conceptually, but it BUGs
-> on failure (and its checks are more expensive). I think many
-> production kernels will leave CONFIG_HARDENED_USERCOPY off but would
-> want the new check.
->
-> So I think something like USERCOPY_CHECK_CONTEXT (bool "...." if
-> EXPERT, default y, in security/Kconfig.hardening) is probably best.
->
-> (To be clear: this Kconfig only applies to patches 7-9, *not* patch 6,
-> which adds the current->mm check to the nofault helpers. The nofault
-> helpers are meant to be callable in any context, including without an
-> mm. So the check must be there.)
+On Thu, Dec 10, 2026 at 09:23:13PM -0800, Andrew Morton wrote:
+> kernfs can leave a file mapped after the file has been removed.  A
+> process which has mmapped a sysfs binary attribute keeps access to the
+> memory behind it after the driver has removed the attribute, where it
+> should get SIGBUS.  The same race can also fire the WARN_ON_ONCE() at
+> the end of kernfs_drain_open_files().
+> 
+> It is unlikely to be hit: two processes have to mmap or close the same
+> file at the same moment, and the window is a few instructions wide.  I
+> know of no report from the field.  KCSAN reports the race.  With a delay
+> added in the window, the mapping stayed readable after removal in 20
+> attempts out of 20, and the other ordering fired the WARN_ON_ONCE().
+> With this patch the same tests get SIGBUS and no warning.
+> 
+> The cause: kernfs_open_node->nr_mmapped counts the mmapped open files of
+> a node, and kernfs_should_drain_open_files() uses it to decide whether a
+> node which is being removed has anything to unmap.  kernfs_fop_mmap()
+> increments it holding only that file's of->mutex, while close and drain
+> decrement it under the hashed open file mutex.  These are plain
+> increments and decrements under different locks, so an update can be
+> lost.  A lost increment leaves the count at zero with a file still
+> mapped, and removal skips the unmap.  A lost decrement leaves it above
+> zero forever, and the drain finds nothing to do and warns.
+> 
+> Make the count atomic.  Taking the open file mutex in kernfs_fop_mmap()
+> would also do, but that nests it inside of->mutex and mmap_lock, which
+> nothing does today.
+> 
+> Fixes: bdb2fd7fc56e ("kernfs: Skip kernfs_drain_open_files() more aggressively")Cc: Christian Brauner <brauner@kernel.org>
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Shakeel Butt <shakeel.butt@linux.dev>
+> Cc: Tejun Heo <tj@kernel.org>
+> Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
-Sounds good to me.
-
-     Arnd
+Reviewed-by: Shakeel Butt <shakeel.butt@linux.dev>
