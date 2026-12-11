@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972745;
-	b=iCUi5BCUGgjnK/cvj6f7x84nUEAbp27eBvNFaxno66DjdvxkyftxDHNV+lRkfbdmu85q
-	 G42KEmXYPygaMO0A/mcCVRssZVP+eGLb4v3L5wp+9VLjl4deZQwLlMhxuQf0iNFsgHg06
-	 VJ5kwJwLHLGPfju1+s3qcGzAPc2DyFnxoXBRPcJIit1AmwqDSwsL7b7XODjYRsHyjLElh
-	 kjyatUCEI4SE58vcPAGApJHOWrDDA61tIVKL68wyCKq3eBVHguX7JHFW1idpkNGJPKrpf
-	 lzU4NPIx+/Q3Uq3wPuLmBpmfl/QLsyeIb77mRXbZy7ZpuGIHHVtGirWb/1S0xzLO2ng==
+	t=1796972750;
+	b=VPtdaSXCYRu/hwlH9EQ4a50HC/T7IL/7hz54j9qb7W0zM5Ig4ZAlCFNQvs8yDYUAYaT1
+	 o67L++lpME6F5ncyi9S5mznqQcrsF/PcpgsqxBBpeuI26bcn3CqW5lV53Mqj6pVTZdK+6
+	 sOE/sNLiWqpe1allRxZ5/pjHy7hfpq/H/E6nvN/VosnUHDg6NGseqOE0dnKid0dtiJyyb
+	 b90UIgn4pXdOZMIcH82WdBCF+EV2zC59ny3a/c1RaM0FZ1E8DOr+zq/zzsI/Aq0UXo2US
+	 kJwke4UuCSB/iH9eweT5Q2cbXqf51ucdwr9+xWJqkn4/nwdDK+ZSKXMP3PEcEoewrTQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972750;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OhxYQ1t87aw22m4bEo1h8zcjPgEbzQ/GjLT18/2u4TQ=;
-	b=K5kIr6WVABm3amm/du+Z9h19GvqCw2ZXO3JUD0YkVSWRbQSHuwaaT+Le9+0zfjVjQa+z
-	 FU/Ip3XHCMCABwMd/OE5ScRWh/rw34GK/nF0t1ONOwtBy7zNL+JGm8zwguy/k7NgzNLpX
-	 0/Zhohfuq2Vk7wJNJ5zibfZ8O/y2Nu8jhLvPQWE7mLjucLgpQFT0AfmP3Lmj4fn5B2q99
-	 GRD+PB7tsT+aswM4BdyrrZuXHBZBBqEWyDxNs0T1z8SwTxcrDFnhyMfjd79RI/7ldkqqx
-	 UiAlFaQVATioT0dF0QlxH3saRtffNszLxQXMsH5/2YkOvYe2VPfLHxeDpljlsG6nTFA==
+	bh=+y9sMMv1yRwnMz41d3Hm5+Qh5wshZzmXhT1+dV17OZs=;
+	b=tocEzfqnQVLwHhChES8zyRTtiF0l365R9k4EZf9hfJFfk/3+OjndU9e03Nju9t7Hxu0c
+	 mnK/lMTlfbVpOkJquThBDRwcfv5x+mvBP5ttPgXhW7OrcbrFgZAEqZqwtQ3jz4euRm9IX
+	 aFbf3aQS0ch8/2bf5DMCeXmlilczTTcP1s5ETEQpe1NlfpUZOFmBEd203YfIc5Pk8mDSo
+	 2EKYcOC6qHZ1zmfXaAR0KPPnh1xLlTleOtfZsDuNsJiVeyofefuQuvrqWccMyUMxf0WOw
+	 6HrUfDhDwit7QWlgeA7AjkIgA5Y3giAnlsPTXr6M3Y0Wd7w0kKHC6M5sqhkaxeSP8sg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANGUX0Zq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1u6Ypsr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C60F7606B43E;
-	Fri, 11 Dec 2026 07:05:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2ABF606D57D;
+	Fri, 11 Dec 2026 07:05:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANGUX0Zq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1u6Ypsr
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972745;
-	b=Gyj90EenWEPVvehSSy1B98TUII4hdHY+zjwyf+4yyscOGnKuByMFjHyWoR7OfwlFdnA9
-	 tlkoAR5gfUTa0YzxklzZoQwS0q+yLwdR1IibxoCeRjjYxsLKV3pii5DLQXSwvaBMjWUPv
-	 p/lUPSVfbMGUV4anGF8VUBi1Ut3CBVwUB+3OwajEjZW/qqEwFZ5ZCIXaYLE1Mu1rPe+1l
-	 DNnQv4GkzwyYKM20eNC2lZ1QZ5yTXGAfXdg5Fy3LT1vdWe5Db8Y/DTdFih9LsyicPEZrO
-	 xxw8HFFnX1nQDaN3NrCB5JEVSgV1HSrKStkcuVqCJHmpj4xwtZRiuCDL82ks0Sf92xA==
+	t=1796972749;
+	b=hioSowZlOkKR1KI4Jitro+sKP1d4zKOKwKmneGkIExdAq8BEQemvkSgDmeWTrQYZKX2N
+	 AOeUHF/vICfNxgaekYxGKx/PQryuDW8C9+8sMmx5HgsVO0X7KDD+0kV+0sMFam8Qmupix
+	 kMmO1sKeFgC2F4qGg4WjehHpdkSaaijUuaK+RcL99WH20uTQH6pz4MW8Dn4PjFVrlQ/YS
+	 UuRxEjIg3d1ItKf2vyATermACCjeofqyHuLnx/U56VBmJTLybkb5999NJgbKTO3WCqoBq
+	 QkF1rUBoWSoB5l0yFerHlI5fOm+Ltd0XjGelKv/Box6VLEVRNyG4KKyEcvCYRshF4Cw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972745;
+	c=relaxed/relaxed; t=1796972749;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OhxYQ1t87aw22m4bEo1h8zcjPgEbzQ/GjLT18/2u4TQ=;
-	b=DCHSA6qwYuyDqlumDlTHgcQQtKwSXE7pnfHqlq7ojGadhDc11l/pKBsS8wP+yhD6Nqpu
-	 FRbqYED49iRBOKkGDVzeSs7Mxl6gYiEePS2W/ZFAqVCpq+4ggmRb1XcgBz0vsSidRPIDf
-	 oDu9pVf9YUDxmqdPfrOFO1LhVe41xwu5z5kANtG8ppKLkMwgWWtlrLHTTUEPSX9n4ha7I
-	 PWuRwW0mHSr9ij/6KmlIWwAOYJHftQ59YSILODX5aSEPr5YO6G3qb6u4RHbNwyMjWbp2Q
-	 V5dOhgUr6Q28hFunhRske5YrRjaaI3Dr5N+7EtiAjaYcfcW7FTwmQVoBdWREUAaQMWA==
+	bh=+y9sMMv1yRwnMz41d3Hm5+Qh5wshZzmXhT1+dV17OZs=;
+	b=X61Eo0wmIId+bLzCRKWyxVYZSNDDYwOChC3mKQ0pJx9oQZxybilNJaq6ZFqAC89Owymq
+	 fvtcES/bEck0JTEbRI5vyE5ZTB9t6wYASUh5qQVo4mY7K0uhiqGO1FMSG61M0ImnV/kgp
+	 rcD7zj12dmneoUmjZsNpErC8LZFldXH1tkQwHDoGKwjC5Dw3X1KbkK/cwiIs6OpEcAGZy
+	 iB27xE6ObUfzo5yt67j+V8Gactb+nECJWCioN7nWCDM9mkx5vJ3VpRijYcoytDjohZIAk
+	 E0SKLV87HqbcTYDqYqKcSWzYSTDvskVLvsAnntW2DP89FCHElIKwR/js0en0vLNIESw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 31C4C1F00AC6;
-	Fri, 11 Dec 2026 07:05:35 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1E2A81F01831;
+	Fri, 11 Dec 2026 07:05:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972745;
-	bh=OhxYQ1t87aw22m4bEo1h8zcjPgEbzQ/GjLT18/2u4TQ=;
+	s=k20260515; t=1796972749;
+	bh=+y9sMMv1yRwnMz41d3Hm5+Qh5wshZzmXhT1+dV17OZs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ANGUX0ZqUgyyvbjMYdvWCSLOHOu3DFKxal2MxPpdA8ANdk3CvlW2aiU4CMyzh1yG9
-	 /duiAY6aXoRm6j5/W0Iv1zTa3ACV6jg0ujmEP9PWc9YCHutQppY8oqk5swdR+siga3
-	 nxouR/qoey0lFzB+DHiiYSv/i7rlZYK3fnukzoi9rl3oiOyKBB0K828SxoPpbGefad
-	 xvcu1HF8AXZaqW4/cv5r30vK5n1Q70qKb+e44lwC2pizazYOsqylL5z7YAXwEjvIaB
-	 blxjcZWKqN/CACG1NqHh9N1GsKb17uZkbcIVPtcByOVxwy+GFRiqki95io9TEJ7Tpu
-	 BwzyMqadBIxBQ==
+	b=H1u6YpsrayAKSuX1LUWvC7Imyup7hTDrALMNRnzmoKog5D5a78K7979K47GJGlh/y
+	 54kijxCwgXfNt9b/lwALMGlcC/s9+TNZO2vhQKQCHeQRpzJ0bGkYls7bH69WaNxVso
+	 uC+kvaY1w0dcuoTfdv2du13qBumyBS5FThk4lsn+m1pRAL6/D7H5/yZ1Z9loTwNZqc
+	 tcGv3Ig/h3M3P8dZ/mzOXYpECrmijanPwZ8e3wy3e6uLOtFkxD1qD46x8Ln2GACx2H
+	 koaGeA1d0FzEbLw2tg+q3ikHZ7nkF4pkVptntXNXqhbGYM2ahNOnhMpeOwTQSEuDg5
+	 iOCgGZVYTm22g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0E55D52622;
+	by lkml.kernel.org (Postfix) with ESMTP id 7301B5262A;
 	Fri, 11 Dec 2026 07:05:25 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:05 -0500
-Subject: [PATCH v7 19/65] mm: add folio_is_common_memory() and
- page_is_common_memory()
+Date: Fri, 11 Dec 2026 02:05:07 -0500
+Subject: [PATCH v7 21/65] mm/khugepaged: restrict collapse to common memory
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-19-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-21-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +144,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=1535;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=2345;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=UqYFeE2ENFpzhWCfb9a161yFvjMVYDDfXFr/JL0sZAE=;
- b=wcR3UukrfXQxGrZZE+vdkx7PRdC0hmkFlT8W84UzUp57fl18NdMGjwrPBkGaGNLTgyhPktGJw
- zo/xjsB6jBsCK2TrnXlq5mk4G2CEjSdzE3FGGR392KclY+X8F3NbI5e
+ bh=mn83NMQ104XZl4u+X73sgv8id6k/ezSNv/ZGkLOR/ko=;
+ b=ykqd0Fofqw5c3egL8S03U3XRb65j2olqWo0MMBIxgfbRugzhBP4fqT6M9mtAo3BeJi8V+fbOe
+ pbAIpTuhvL8CydkK8IuSc96iqd1nlyrN+TUkR7inZsxL6sKueV+1gTa
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,46 +159,73 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-N_MEMORY_COMMON decides where ordinary allocations and node-scoped
-services go, but MM services that walk folios reach them through page
-tables, physical addresses or LRU lists, whatever node they are on.
+Collapse is an opportunistic MM service and should operate only on
+common memory. The anonymous scan and isolation paths already filter
+zone device for the same reason.
 
-Add folio_is_common_memory() and page_is_common_memory() for those
-services. ZONE_DEVICE folios are never common memory, so the helpers
-can replace the folio_is_zone_device() and page_is_zone_device() checks
-those services already make. Following commits convert them.
+Replace the zone_device check with page_is_common_memory().
+
+collapse_scan_file() gains a folio_is_common_memory() check. Page-cache
+folios are never ZONE_DEVICE, so there it only filters memory outside
+N_MEMORY_COMMON.
+
+collapse_file() rechecks once each folio is locked, since a folio can be
+added or migrated after collapse_scan_file() looked at it.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/internal.h | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ mm/khugepaged.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/mm/internal.h b/mm/internal.h
-index 1503ae305f75..c584651a1115 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -66,6 +66,21 @@ bool madvise_free_try_prepare_folio(struct folio *folio, int nr_mappings);
- void node_set_memory_state(int nid);
- void node_clear_memory_state(int nid);
+diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+index cad9cb7b39ad..f9cc855e4666 100644
+--- a/mm/khugepaged.c
++++ b/mm/khugepaged.c
+@@ -628,7 +628,7 @@ static enum scan_result __collapse_huge_page_isolate(struct vm_area_struct *vma,
+ 			goto out;
+ 		}
+ 		page = vm_normal_page(vma, addr, pteval);
+-		if (unlikely(!page) || unlikely(is_zone_device_page(page))) {
++		if (unlikely(!page) || unlikely(!page_is_common_memory(page))) {
+ 			result = SCAN_PAGE_NULL;
+ 			goto out;
+ 		}
+@@ -1673,7 +1673,7 @@ static enum scan_result collapse_scan_anon(struct vm_area_struct *vma,
+ 		}
  
-+/*
-+ * Common memory is available to generic MM services. ZONE_DEVICE folios do
-+ * not qualify even when their NUMA node is common.
-+ */
-+static inline bool folio_is_common_memory(struct folio *folio)
-+{
-+	return !folio_is_zone_device(folio) &&
-+	       node_state(folio_nid(folio), N_MEMORY_COMMON);
-+}
+ 		page = vm_normal_page(vma, addr, pteval);
+-		if (unlikely(!page) || unlikely(is_zone_device_page(page))) {
++		if (unlikely(!page) || unlikely(!page_is_common_memory(page))) {
+ 			result = SCAN_PAGE_NULL;
+ 			goto out_unmap;
+ 		}
+@@ -2397,6 +2397,12 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
+ 			goto out_unlock;
+ 		}
+ 
++		/* A folio may have been added or migrated since the scan. */
++		if (unlikely(!folio_is_common_memory(folio))) {
++			result = SCAN_PAGE_NULL;
++			goto out_unlock;
++		}
 +
-+static inline bool page_is_common_memory(struct page *page)
-+{
-+	return folio_is_common_memory(page_folio(page));
-+}
+ 		if (!is_shmem && (folio_test_dirty(folio) ||
+ 				  folio_test_writeback(folio))) {
+ 			/*
+@@ -2737,6 +2743,13 @@ static enum scan_result collapse_scan_file(struct mm_struct *mm,
+ 			continue;
+ 		}
+ 
++		if (unlikely(!folio_is_common_memory(folio))) {
++			result = SCAN_PAGE_NULL;
++			failed_pfn = folio_pfn(folio);
++			folio_put(folio);
++			break;
++		}
 +
- /* mm/vmscan.c */
- unsigned long zone_reclaimable_pages(struct zone *zone);
- unsigned long try_to_free_pages(struct zonelist *zonelist, int order,
+ 		if (is_pmd_order(folio_order(folio))) {
+ 			result = SCAN_PTE_MAPPED_HUGEPAGE;
+ 			failed_pfn = folio_pfn(folio);
 
 -- 
 2.56.1
