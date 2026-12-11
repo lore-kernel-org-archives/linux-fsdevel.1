@@ -1,98 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989395;
-	b=imP9Cz3iZRy7Z2z/Kke5OcsFH4/uEL9egCMxsxftHvXTVlE49I/szS3TthE3JMVhcIVE
-	 KM8aiyORXYHJ5oOdnaTMw09a9hzpTmaCjkYp7wWGgs5SpbjDy7kQmbFMMNhd7hohB/Hod
-	 JxF+cI4FWj1QhqmxIG7uPgL1fTgY3y1J9w5F3lXbSxK0hv3rf7CFlK8JjwVoONqSsWWcb
-	 eG9756VWqvhvi5up4F0NSb3rsIiMBK3awwlmmRhz0J1IN9H9AsRtfPFjB5abhrktbJKiL
-	 95jgJTPzGrrSR0NaGAxiVKrlTPDfW52n8JOb/S1gW+uAAJFpa0lIPpQ2uL/67pmrqVw==
+	t=1796989904;
+	b=eXhGf2HlxqT14+srK0ebIiauqtFXUBOHzIQw2qtdum/QzmU+IqgI518kIb6F1vL7Z1jG
+	 ZRdDfpDeEgkof0+AxTRpHkhWrVDyIOb/IB3q1c6dDxgyPpsT4L+w1dwrAzVDn5PLTNVXr
+	 wuP2rDPmUvMTm3hqhZqbHFLYJ1O/s/6qu4TsDjO2sM078egS1WG7KDqtunILvn6tSvldK
+	 dNWWpd4tMHq0/7vri4GiML7RqebrtHa5SIbOTEfift9YCS2ht9RtBdEtfEs9k22oVxNLu
+	 L9Z4Nr8X2c63Cl22Yj0lWROfq5qe+D/GI32aFOfUCcD4UMhpZrSEniFote76EJKudGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989395;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=QEDFPMHa6Xe/Z7DZjK4xoxh2oDzKWaf4wUtm7bm7RG0=;
-	b=j2+9OvNNO75wkRGC/xmWJV1xABoEV2RsJwMbPEnlSB90AkIh2nUKShKGRdn4vVyTR4iL
-	 zjj6DMT8kccjq45yK5/b57Fe6ZtNuKG4Tj+LnP+tKzmK9xDYLaA92GBERNlJqWfr3sW4z
-	 pFHRSGfjiTYFuClDULbrePO7qemJZuaO6hQn5ZYEAhuotGe9bENpGK8TVzkous3syhuOg
-	 hKbFentDTuzKpzUH4s7LPIu/T6p4b7pmIajBf6XJr8amje/SyVpSMdI4HyyTb6jNFZUI8
-	 46L85+P1B7CglrEhBfgFBYvcPfDDNYqo+rEJJZNMdtRdgokqA3yYZkpaOzGKfgSuW5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989904;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=DzljQoM0b5QLt5m4q6Dm1f3YXAZfYACgI2U5dlIF1Yw=;
+	b=T5RHnL+/ToGCOOXOYvmN8eZ7Mvp9nl0x8fVIuryHx+exn9AQhkAnwiLW9Mwl4/ExNLWE
+	 ZGQsWmb2d2Gdr+aptEoRgOt1MH7wxyOu51LYEpCXuWWe9Py9e+LD0GVAKDVdkG8pmgxfu
+	 oCLIb0otQVndJaoWQ9IzjWe/koWjtIu0hIwm3f9dV2qeJFglq9J0J8ye3Hv4IDfCaKTH3
+	 1VZlr5ltwjLLFIj1KiurDYQajnkGNrRkLaLFKqjSoKQufaYpeR+vbA4oKpMmN7CUBlOag
+	 vzV8CUARcz5DujhWD7VzRr8ZTu0jhrqP2/ZGRq/ubMd59BF3g7E3XfbipS8C9tDBTuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="XZk/FKdX";
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNw8wAlr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DA9606A31A
-	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 11:43:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82DA9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3007606A31A;
+	Fri, 11 Dec 2026 11:51:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XZk/FKdX
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so4328625e9.0
-        for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 03:43:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796989393; x=1797594193; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=QEDFPMHa6Xe/Z7DZjK4xoxh2oDzKWaf4wUtm7bm7RG0=;
-        b=XZk/FKdX1pgwR5N2HNn1gxPW9DeVgkcsz75PFhHZ/f/nNJlrWstFN0vWFM/V2zt+ID
-         KtBZDZrBLAspdaKt/LUFZhqlMLxuV9Lu86kLeEdsq5U0t8jreESL/JxqMtaCBbpVhMIY
-         PF6BNF2VKF81BBwQnSGZjz3AqZZUAD/N/DTMZe3s5j7FFJXW6ScHsxfYaM86EYbFPGoS
-         5ocFCM55Jf0iPjZAjnrnK4OhLBXXVsx9wWfom3FM8AAANlhSuQBPqCtGbA2/z9rXUJ6A
-         j9NTiqqBPM/5pTy5IBXUzqgxfWhu/cmMkXxj4iQB2vm6b/eRA96fyO1Tma2BbQzDMD9G
-         C4vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796989393; x=1797594193;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QEDFPMHa6Xe/Z7DZjK4xoxh2oDzKWaf4wUtm7bm7RG0=;
-        b=eDVAfNZErMFpcNpvSDydlZRx+QQYWTN9qWYxky7vLq02zhWPdivyo8rqvS/Z03aIOD
-         +ImmPVRRJsiQCAb53HbFPoL8I52D5sDhG0qN3PBwRqBeHjv4XClUkhVR4IflhDPzc3zO
-         bJWbAI6IZ3mQu9lrccrh1EWnWSwoEed0zlhfEQEg6Uu5L/JjZvGwAfDTc40r0g0Vs3iT
-         x8YMi4dZBgdKqP3lFic6R54t1rMCMPiv8+sJONbX1d8wx4nlrUKJVQFuWfCXMd4FDkrL
-         rvBcp0SUytryREzjJSPcglkCA48K9nyqNsKt3QOMo3x5LGMJwMxSeTYrSddaLdPzcPNX
-         bq7A==
-X-Forwarded-Encrypted: i=1; AL+hErFJcWyNW2DeS3i4dWfGv1T/ClQ9UZp0wmwcTjzdVUVrUGPJX/b1eH5jzbMAu8ImpfwT6F5uiebHHTbtUrgU@vger.kernel.org
-X-Gm-Message-State: APuU4Z8tVNEcWJbte31CEWYVjz13RAYMoc9qFjCvMQFXO9dgTQnnbLES
-	p0stO2hcJbp67XvzzLTiqO+bWxiJHvj7KTrH55WMBwLvtdgFlisi2RxhnTBqwatKzrE3
-X-Gm-Gg: AZFdTZfVGu2g7Pf+nTR16TLZ0yFmw+ajD8oKMRMr5y2c1Hf5yaBru8fGcbJ6ZyiusDV
-	EtQC6pG54NApSsC1dwk2BxTF/YTd7FL7yMmb5QbLLf92qS225SoHAcbbLv3f8ue+XkgNlzdFeK5
-	l29B2ahNklB/Vvf+8Pko+Kc+//oK8LyxqNPxhT2OQCglFC92xDPgkks3rYEd4Qgp8/NFhRPLtH7
-	AHmpq+J/tInkqglECxL5wk/eloaYd2C4hR/Q91Ikb5mKacmwNOSfaqxvFw6cq9yaKXMH1tF3r3a
-	HD5QW+EVhv+yrcbh467otHWUEWNl5lF7pR1Kg6AgzXrRT4+Us6AD35g6nlAzAZHjpydWVbk8dA4
-	aBabzTAOj5vGosfkR55YLZGx4VJdJBNIdZiV17bwNryyZFQ/aJhwAzyal65NiuVYQV5EZ3P6QWG
-	I9ENfP/LXwMLPjcvNPrkYJo0qYftbKVEvAuRmEvXq71M6+q2cA/u4+N8+HJUCuybO+UVVByEIl2
-	Oo0zt3bZCfhoPcgMJPZprZza1LdIcLeY32nBHls0dzs58HtPdYh3kJFcpbwf6ZBTXmCcfJdWYsr
-	ix5MDRcWiGWG7vDZhoyr3ilO4AD3HIM+6l34zMXWdJTOvM4M+aMDUGMmbuRVB7UhMlQKrM4jctd
-	wiw0flQIx
-X-Received: by 2002:a05:600c:5013:b0:4bc:259c:fac4 with SMTP id 5b1f17b1804b1-4bc27a2e996mr41463165e9.22.1796989392898;
-        Fri, 11 Dec 2026 03:43:12 -0800 (PST)
-Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com. [80.187.74.49])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7a2c6sm3816799f8f.27.2026.12.11.03.43.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 03:43:12 -0800 (PST)
-Message-ID: <998c5de1bd5d11d470b127c9ff1dd80a656f4b40.camel@amutable.com>
-Subject: Re: [PATCH v1] openpromfs: fix out-of-bounds read in property_show
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Jiahao Li <lijiahao1@kylinos.cn>, davem@davemloft.net,
- andreas@gaisler.com, 	viro@zeniv.linux.org.uk, brauner@kernel.org,
- jack@suse.cz, 	linux-fsdevel@vger.kernel.org
-Cc: sparclinux@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Fri, 11 Dec 2026 12:43:11 +0100
-In-Reply-To: <20261210093745.2895044-1-lijiahao1@kylinos.cn>
-References: <20261210093745.2895044-1-lijiahao1@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNw8wAlr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 065B81F0092B;
+	Fri, 11 Dec 2026 11:51:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796989904;
+	bh=DzljQoM0b5QLt5m4q6Dm1f3YXAZfYACgI2U5dlIF1Yw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=hNw8wAlrMhrhpIJyVR8u23nyIwYHe4cby5TDroyv5tK9beOtNolMvCTTMdEILSqxg
+	 5V/cp5eKlT5p8JjGPpPGCJH1KrAf4b3/UoqFdCV3NE+PP2FlcYnJ7EPhrNngvxTFhd
+	 0ZbClxgrQdKcizBKcpoA9HDlvA7VkkYu2flO0Wyn4pXy5vHVZ7rC0CEHynRTh5TBUn
+	 xAyGbNQNAIMlehsTfuWSk/V1KhEqfa7dE73N9nCf6IrRJAKnrYw4cPECjPTu2wEZAB
+	 kscMnQQKzC80t1hNd3RpkAJOW4IkuT7iog5QJPHVjIsvzVg7KjbNThve+2qC00/q+m
+	 iLTNulaOQ9Zjg==
+From: Christian Brauner <brauner@kernel.org>
+To: Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
+ Tianyi Chen <hi@tychen.cc>
+Cc: Alexander Aring <alex.aring@gmail.com>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261206065727.16871-1-hi@tychen.cc>
+References: <20261206065727.16871-1-hi@tychen.cc>
+Subject: Re: [PATCH] filelock: trace the conflicting lock when a request is
+ refused or deferred
+Message-Id: <20261211-bebildert-lackmantel-ahnen-a99c0f42e44a@brauner>
+Date: Fri, 11 Dec 2026 12:51:40 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -102,55 +65,40 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
 
-On Thu, 2026-12-10 at 17:37 +0800, Jiahao Li wrote:
-> is_string() only checks that each byte within prop->length is
-> printable
-> ASCII or an internal NUL; it does not require the buffer to be
-> NUL-terminated.=C2=A0 When a device tree property value is not
-> NUL-terminated, strlen(pval) and the following "%s" in seq_printf()
-> scan past the end of prop->value, leaking kernel heap data to
-> userspace via read() on /proc/openprom/<node>/<property> (or oopsing
-> if the walk crosses into an unmapped page).
->=20
-> Fix it by bounding the string walk: use strnlen(pval, len) instead of
-> strlen(), and replace "%s" with "%.*s" plus the resulting length so
-> that neither operation can read beyond prop->length.=C2=A0 NUL-terminated
-> properties are printed exactly as before; a non-terminated buffer is
-> printed up to its last byte and the loop then terminates.
->=20
-> Fixes: 3d824a46b721 ("[OPENPROMFS]: Rewrite using in-kernel device
-> tree and seq_file.")
+On Sun, 06 Dec 2026 15:57:27 +0900, Tianyi Chen wrote:
+> A SQLite writer retrying F_SETLK never joins the kernel wait queue.
+> When a frozen process held the conflicting lock in my test, the writer
+> got EAGAIN but /proc/locks showed no waiter. The new event identified
+> the blocker on byte 120. A later F_GETLK can only describe a conflict
+> at query time, not the one that caused the refusal.
+> 
+> Trace the request and conflicting lock together while fs/locks.c still
+> holds the file-lock context lock. This also records blocking requests
+> that are deferred and POSIX deadlock refusals; it does not change lock
+> or freezer policy. For OFD and flock locks, blocker_pid is the recorded
+> PID, not the identity of every task that can release the lock.
+> 
+> [...]
 
-Hi Jiahao,
+Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.misc branch should appear in linux-next soon.
 
-> Signed-off-by: Jiahao Li <lijiahao1@kylinos.cn>
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-LGTM, please feel free to add:
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
 
-Kind regards,
-Alex
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.misc
 
-> ---
-> =C2=A0fs/openpromfs/inode.c | 4 ++--
-> =C2=A01 file changed, 2 insertions(+), 2 deletions(-)
->=20
-> diff --git a/fs/openpromfs/inode.c b/fs/openpromfs/inode.c
-> index fb8d84bdedfb..bb8b28c28425 100644
-> --- a/fs/openpromfs/inode.c
-> +++ b/fs/openpromfs/inode.c
-> @@ -75,9 +75,9 @@ static int property_show(struct seq_file *f, void
-> *v)
-> =C2=A0
-> =C2=A0	if (is_string(pval, len)) {
-> =C2=A0		while (len > 0) {
-> -			int n =3D strlen(pval);
-> +			int n =3D strnlen(pval, len);
-> =C2=A0
-> -			seq_printf(f, "%s", (char *) pval);
-> +			seq_printf(f, "%.*s", n, (char *) pval);
-> =C2=A0
-> =C2=A0			/* Skip over the NULL byte too.=C2=A0 */
-> =C2=A0			pval +=3D n + 1;
+[1/1] filelock: trace the conflicting lock when a request is refused or deferred
+      https://git.kernel.org/vfs/vfs/c/6108c0ef3fe8
+
