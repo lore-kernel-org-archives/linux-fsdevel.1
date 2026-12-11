@@ -1,59 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991103;
-	b=T6ud4zPbY1pbq9WK+Vxas2vl1Wd2uLsMwmFz4DoA2F6nQ/uAbMuAZYV6z4UD/FTiq6sX
-	 LIxRdA+EhD8+jBEvrvvPP64z14C3F1A5Oh1tb8n560lg0dfrXJpp+a7CorsIebf0vzPhB
-	 0wUaozapN2w9yjQ8Uh35yCuGNZa87vXMm3KM5ff+VcVDp2iMFWP6HUljNsQ/pxZfZZzw4
-	 AMjUmA2idT+wWRe+4Qb0vMt+5ID6a7dQgbIDqY601s0vRRzmmBwC6g8bXbH8UapUX/769
-	 Qpo1rFl72Tmmb8AxltUNxepQ+SDLL6hHsBtSfXJXfGb5Wq8c8xQJzr+4TRWMUD4QpzQ==
+	t=1796991992;
+	b=XGH+o3cQOy6f1/nkRLrY0nTLutAiGZws6YmiaFAJS+Shou/gLBL6XE7FXJ7CuWjdaoQq
+	 bG17iAHe1OmCrG2o5GuYNikM/YA4HwaisJzqwWjOn237luWZjUDqpwrNUikWA3N3b90Kr
+	 PqMQYuE23YDyiS0WGvUBomYNv1QQ7LpGNQIUdWLkSqlVXVtKxaMdkeRITy0+R/9vyvMV3
+	 M+N6Cb/VreAM4QCmouiEL7zOdH5+eC5Qsudr300TreShZs0zeaZMoOSLDqU5zZLqoA9y9
+	 o5T2U3tMzES7nQ7MrX1Mk7PAAk1cgEbZc8Ihlt+VStTBFZAqKEjusg1bam2EUjf8l0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991103;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=jQjLyiztZTnG7y9K5ADKvLwj7LO+ft9NME8Wfn9Jc5E=;
-	b=nm7b7FhAtbpg4f8iN9v2K/5piS0p94H7dwmKWVC3XIxU/In1EIy1p0qWtR0uclXYm2M6
-	 LtWSYE6HTtut66AVHJYhusUOjNUUsfBHKkRRCc7P3d6ZgWWYAfxjxzvLYlyDJClHXd7Cg
-	 KQfh7J+IkXgp7xEJH0mKu29ClWptsl+YnOJoNqFLSWOzEtLnXh+lWoU+DIw7uYepBXLWx
-	 +Q43dSb9farD30cPmUAybkM2ZiL1OzsYiJxTjiywrIqVprzh4bwpZHC+WHSiMJ5evNL3e
-	 o6b0iGFzj6wDq4AGst2usQVlWnjoY5Ltx12sF/jliE76XpGtXfkxqXgtCULP26lC+VA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991992;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=QjB10m+NzEVje35VdLKGRbrEybiUPQmhJdoWshCqWpY=;
+	b=TZ/YHuunpiZvlS5mKeTavzSiS1xt8vth6w2rAOrDTzYq5Nt1IMMMpLAa1zcyeVu9w49Q
+	 Qj9CxvoebalZdk3v5cISzVteN7loQBZA00yFUaiOCi4dGKY2EtshD6/t2YdivlBwWTzf5
+	 p0NcoAOkqnWUvs+P5rrO1NbOI1FabQSgOCfitUrZTQ9O2FL5dgiFF0ePE4kUK4EZO0qN/
+	 euKnYDslPSibmE7mQk8qZ3T7T41GL4v67br2xRvg/MIOyeaUuoQJz6es3P0Bv/7f4t5xv
+	 x+gVqHuouzJ7Iw+cyhEUmuOeVq0c1bz5BdEhmGjLwDRV/HxwqqcGye4NhrpcyH9AWpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BbT5Ru+H;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 05475606A69B;
-	Fri, 11 Dec 2026 12:11:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05475606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7IsLk8O;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6603B606A31D;
+	Fri, 11 Dec 2026 12:26:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BbT5Ru+H
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A49CB1476;
-	Fri, 11 Dec 2026 04:11:39 -0800 (PST)
-Received: from NH27D9T0LF (unknown [10.57.20.66])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 03AFD3F632;
-	Fri, 11 Dec 2026 04:11:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796991102; bh=gQjg2p5L2OSuJg2sWRTrlz/3eqIygEiiwlICvGU3SUg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=BbT5Ru+HWL7PKxOMcjljAhNApwUD5vIAskhDfLuEpZGcdP9OhHmug+wkps+I6Xj5L
-	 OKESZhoiO82lH7aY8yCU0jfCok4zyG0dbf50j5HuqaD/P2sPaV9Xx9bHcHoOqSP1KO
-	 ZZzueVCWGKcXO5d5XO7+uKNrfLw2YqG3XVuj3p0I=
-Date: Fri, 11 Dec 2026 13:11:32 +0100
-From: Emanuele Rocca <emanuele.rocca@arm.com>
-To: Alexander Mikhalitsyn <alex@amutable.com>
-Cc: Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] pidfs: Add assertions about historical versions of
- struct pidfd_info
-Message-ID: <axvodOfmrIlIPo0u@arm.com>
-References: <20261210-pidfd_info-assert-v1-0-ec2389ca24a2@weissschuh.net>
- <0492a03b09ed36e72adf5978df65a41ba47a3682.camel@amutable.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7IsLk8O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80E121F0092B;
+	Fri, 11 Dec 2026 12:26:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796991992;
+	bh=QjB10m+NzEVje35VdLKGRbrEybiUPQmhJdoWshCqWpY=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=R7IsLk8OSo+23JTeaMTR/DdZFtZtn0yIbZUIKp7G+ZPolc2TFZMfqT3JJQG8hRxmN
+	 BQPk/TbCwoVBtKnxRKi1XoV3hQ3AdORap8gxX33cmNOwLsby8BvZ/wfXiJtXxz/+R0
+	 DERPvCOxxcFowUSfuPzzSmOLXI5zF5uQxVt/gybwEQxepnoah+e1duFyl9jS4pajnE
+	 95pU9j2WUO8NemjmNoxpmS6iJFENF9KsoAAjHVZny3SXdGoO2w0ZCsUtJEOQ2+0zey
+	 zg4qE7usmgc1+Bkb3LVBBGpHhBh1BPpK3nJeQ1JzIsJgRFconP/+eecCqwqLlc10rT
+	 UmY13GDc4crRQ==
+From: Christian Brauner <brauner@kernel.org>
+To: Shuah Khan <shuah@kernel.org>, Sasha Levin <sashal@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Nathan Chancellor <nathan@kernel.org>, 
+ llvm@lists.linux.dev
+In-Reply-To: <20261201180855.740952-4-sashal@kernel.org>
+References: <20261201180855.740952-4-sashal@kernel.org>
+Subject: Re: [PATCH] selftests/proc: avoid an ordered comparison of
+ function pointers
+Message-Id: <20261211-sandige-fernsteuern-rausch-24e87635225c@brauner>
+Date: Fri, 11 Dec 2026 13:26:28 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -63,30 +60,35 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <0492a03b09ed36e72adf5978df65a41ba47a3682.camel@amutable.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
 
-On 2026-12-11 12:53, Alexander Mikhalitsyn wrote:
-> On Thu, 2026-12-10 at 23:28 +0100, Thomas Weiﬂschuh wrote:
-> > The compatibility machinery around struct pidfd_info only allow the
-> > addition of new fields at the end of the struct. Any changes in the
-> > middle of the struct will result in garbage data in the fields after
-> > the change.† Currently this is not enforced in code.
-> > 
-> > The invariant was broken before in commit 701f7f4fbabb ("pidfds: add
-> > coredump_code field to pidfd_info"), breaking the supported_mask
-> > field.
-> > 
-> > Add more assertions which will catch such modifications.
+On Tue, 01 Dec 2026 13:08:52 -0500, Sasha Levin wrote:
+> ASSERT_NE() finds out whether its arguments are signed with a relational
+> comparison on their type, which clang flags for function pointers:
 > 
-> > Signed-off-by: Thomas Weiﬂschuh <linux@weissschuh.net>
+>   proc-remove-mapped.c:132:2: warning: ordered comparison of function pointers [-Wordered-compare-function-pointers]
 > 
-> An entire series LGTM, please feel free to add:
+> Check the result of signal() with ASSERT_TRUE() instead.
 > 
-> Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+> [...]
 
-Same, please add:
+Applied to the vfs-7.5.procfs branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.procfs branch should appear in linux-next soon.
 
-Reviewed-by: Emanuele Rocca <emanuele.rocca@arm.com>
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
+
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.procfs
+
+[1/1] selftests/proc: avoid an ordered comparison of function pointers
+      https://git.kernel.org/vfs/vfs/c/6eabf2c664be
+
