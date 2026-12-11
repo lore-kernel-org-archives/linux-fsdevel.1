@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796947182;
-	b=hM4YmtsaAMz8Dl5+2+7uwnk8XAxDkzewviL74qjLGBg2mSnp2i8DOoHrLFQLwaYCGlXr
-	 Nw4y/rfikyFoujJbTTZ9WuGKGDC2jJtyCzm0cJhI8ZfJR2c4+xgo7wdrkUpJaVDISReKp
-	 EJwubf1uV8N+3vd3U5/zbvMtKx/roUU1xP6888RH93IfJOnxJJP3KCNlrVAPzcT0HbZxb
-	 qpY/y+GsC/8fKgRdljECRKia3vl07pMzJvpPb3LS9ATd9jCbR85EIb2d42+3NUYAY5gE1
-	 phqviAN9nbRkaWM346bZgedW7zEmesAPpp0qRw53FO1LW/twUDcLCB3ARXT7pGmr08A==
+	t=1796947518;
+	b=oy7BmziFv7aXQjP1lGqDaPxSExBkH7+az19S2A9IQdoa9Pa/P9QuoMp7Sx/6at7eOd9d
+	 CdcS1+HWlwu2SvswrYokcvfvbJZDJp73FZoaBwgX6iCxxQy7ABRg0Xop2DzSIr68b1rb9
+	 zNq6A6lRnUjNFd+eDGukBTM950GW6VtdXzXLj08sOKiFrU3fVuGi+K0RZjeG2fiUXlvW3
+	 s8gu6bvRAPB23n75Q2o9tdwu7jlvlrqUcbIR56YGlnVEys7lJCqACeS+EY9gqCi6G2epx
+	 4FC7MfFuCRq0MbsFZQVZxtCxXx7SC4oO9Ia7artXjW7FLOQ+fyV2KlqluQqBZuH2K5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796947182;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796947518;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=3MuhpAnbkGQGK1EWdwtk0GnHNtB0iNeOzl3YDNc+zeQ=;
-	b=Pve7LguDY5XNPlJdx0YKAq2JWo3qpHAgJvC6w9klZ4kfowtWEF5cdNU6tgwJRmKWthYW
-	 wJV4kSe54l+w847LQxzkZZrt6jtIwR299GHQFX0XCB/Ai33Ez5OFIhz2ZOKhJdc+7UMxq
-	 ph5BDYPHmG2NNyzA4zfthq9E694a3mjjmWTs8MDBF3q973kxudcDFXw/J+1jWrkap6dvm
-	 wen5H+92/YuhxsBeGLz1NwsQACU40Wz2tTCDbSNJ3SZIb30P4ANigBFpS7YBJljguzmVn
-	 gilkdJwwpVcWZm1E1TmjVknSpdawtBys+wiet+LMPpfyjvYfgCOQRKV4SQuQ/0XTlkQ==
+	bh=ZS/v/1/uxccZEuFCJz/+3jUaOx+suaQyJosl5WV6+lI=;
+	b=y45aRMYjHYVXMyifZ6r8oKw7TuEXT9xFAZhdi5h8VwLYFQXpKDOueiJBnsY24OnPP0TD
+	 m2Tki6esfoUHS6D/i3ih8PAiCi2OoyEgrI3gU3vst0/yI7/sFrG0KDGrVjSmNUHbwjlqB
+	 Qe2pFfZFY7PCoC0FNGOl6s2wJPo4yv9J9ncWLD/Jx7Vf33nPNsYcjqebkzhKQAyYZBPw0
+	 WLFGHFE3zgJ/OrarVPzI5XyVREkeML4hAdk4zVSwNuqSFgwvi9vrV+i5RFqRV8pC10761
+	 Bulz1Dkv269shCY2FkrkPylH3j9qeKv1knxxko0XjlOv3BwOseFuu23NXNAhYM1z81w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9CWHxO8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YFCQ9eLb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4805606A31A;
-	Thu, 10 Dec 2026 23:59:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6FA606A31A;
+	Fri, 11 Dec 2026 00:05:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9CWHxO8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B8821F00936;
-	Thu, 10 Dec 2026 23:59:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YFCQ9eLb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 216001F0092B;
+	Fri, 11 Dec 2026 00:05:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796947182;
-	bh=3MuhpAnbkGQGK1EWdwtk0GnHNtB0iNeOzl3YDNc+zeQ=;
+	s=k20260515; t=1796947518;
+	bh=ZS/v/1/uxccZEuFCJz/+3jUaOx+suaQyJosl5WV6+lI=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=j9CWHxO8FeZlE3QSeaMQESi6aizW+R/5APpo/MYibWSaBSZcnG+XDdox6a3h2axl1
-	 EbGoRMHkUfRvJznICW46yO/phCCX3vlaYgpaVlIFdRxaqlB8mQYQfzOAytP7bCgKdh
-	 wW4+wu9VtA02h30sBuqAYRsRf6cHUHFMPYrQBjaMfHhy0YINq2CWnVzAp0Snf+/yxZ
-	 tFSQy1QlzDW8PijSySgKpz+d8PguIjvtkIn9POWsdH91sSWwBRzUU9Vn61ZsW26Rz8
-	 O3WsMrnG+V7D/7OlJT2hHEipoAcW7TWSxoXq5Ph6eLAh5QtT+FFc0fypGoCdgQCaZN
-	 rNxLCBFux2SAg==
+	b=YFCQ9eLbJzBHNDbdUVI7J8JQfLInKf2fppyznduAX0WQQ3sU8HuFA1CzBgDo58Pqh
+	 mcIYswCVVcd0tjlRI+6ftVu4bWKDFwbxBtTqnLNG188IuIV94aXM9+0iLlADRCSU+I
+	 Ng3/C+TqSzY3dxjBHdbvtH83CH0vKmn0F8Poz5ipfFFcbiP3yZUmYPj7lgxmmggF3P
+	 EJ0HLlpM4CIbsXjum0ohTDHvpXnYg6DEgNixRxWAa/sl2h0V3fSWYyeQcasLzW+IU4
+	 vsk7ugYLdJzFA15CaAk9ZOTYHeY5SVpDnRQkauCPjezX2suuo1Cl+cwmEa9GyjCs6p
+	 9h1M5Cp3xkapw==
 From: Christian Brauner <brauner@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Tejun Heo <tj@kernel.org>, Josef Bacik <josef@bacik.io>
-Cc: driver-core@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261202-b4-kernfs-id-wrap-v1-1-99d9a77c1300@bacik.io>
-References: <20261202-b4-kernfs-id-wrap-v1-1-99d9a77c1300@bacik.io>
-Subject: Re: [PATCH] kernfs: don't take a failed id allocation for a wrap
-Message-Id: <20261211-braumeister-unleserlich-steht-47aacc6bca24@brauner>
-Date: Fri, 11 Dec 2026 00:59:39 +0100
+To: cem@kernel.org, dgc@kernel.org, jack@suse.com, djwong@kernel.org, 
+ hch@lst.de, linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ Zizhi Wo <wozizhi@huaweicloud.com>
+Cc: linux-kernel@vger.kernel.org, yangerkun@huawei.com, 
+ chengzhihao1@huawei.com, houtao1@huawei.com, yi.zhang@huawei.com, 
+ wozizhi@huawei.com
+In-Reply-To: <20261205011151.3117141-2-wozizhi@huaweicloud.com>
+References: <20261205011151.3117141-2-wozizhi@huaweicloud.com>
+Subject: Re: [PATCH] iomap: cap DIO reads at the last block of the file
+Message-Id: <20261211-hautnah-anbot-kaffee-83c1a871472c@brauner>
+Date: Fri, 11 Dec 2026 01:05:13 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -63,14 +65,16 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-79e7b
 
-On Wed, 02 Dec 2026 14:40:46 -0500, Josef Bacik wrote:
-> After one failed id allocation every new node of that kernfs root gets an
-> inode number above 32 bits on a 64 bit kernel, and the 32 bit stat() and
-> getdents() fail on it with EOVERFLOW until the root goes away.
+On Sat, 05 Dec 2026 09:11:51 +0800, Zizhi Wo wrote:
+> __iomap_dio_rw() only rejects reads that start at or past EOF. A read
+> that crosses EOF keeps its full length, so the bytes past i_size are
+> still processed, and a hole among them is zero-filled into the caller's
+> buffer with iov_iter_zero(). Those bytes are reverted after the loop and
+> never returned.
 > 
-> __kernfs_new_node() stores the result of idr_alloc_cyclic() in the u32
-> last_id_lowbits even when it is an errno. The next id is below that
-> value, so id_highbits is incremented as if the low bits had wrapped.
+> The extra work also costs performance for every iterator. For a
+> user-backed iterator it can also fail: if the pages past i_size are not
+> writable, the read returns -EFAULT instead of the bytes it did read.
 > 
 > [...]
 
@@ -89,6 +93,6 @@ trailer updates or similar. If in doubt, please check the listed branch.
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
 branch: vfs.fixes
 
-[1/1] kernfs: don't take a failed id allocation for a wrap
-      https://git.kernel.org/vfs/vfs/c/cf4d2f002615
+[1/1] iomap: cap DIO reads at the last block of the file
+      (no commit info)
 
