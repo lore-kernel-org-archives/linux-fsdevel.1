@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972744;
-	b=5izznVXxaHYzXmXutEv+GJ7hH/8Z/iSiCrwuBUfT6i3ePS0uBV2Txx4kI6Xp40nkgsQX
-	 eYl5iPKYDT8O1kHGMw9t+kqiMrgah/h0fOhgXHYIiMGDw5dDdeWvHfgfgu8LpG/fNUMN3
-	 SVeIJge192HHv7iutzGO4vthvWcKPgSApLxErbIG/Evkr4LkPq6ODgRgkiW0nhjiCsG6i
-	 aYhiy0ZxY3XEq85j00XwTfXEzxlRWnVfUvTsvwm9rseDNN2/5ImHRWwpLPfCy6kr5g2+6
-	 LQjGQ5qh/vVVMXLASrxAlbRCMTNREq4XWFdkwrNoF4D6XkrzDjtL1TqOIH/a0eW+5vA==
+	t=1796972757;
+	b=EWIM560M2nAG9+1a/eqtXBtxtuI8fpqJOZi+nWvj3nFUGsOsdjQoIPj/J5/3aua/SkwG
+	 1rbq34DAywAFkJAwq+FuPgABE8bqQzr9EKKu9pITnHPm++VnFgG3oMhNS8k9UMnB5CeXQ
+	 9wwbFKHgq9lvhhK2bYNFg4lpIao49DCuMCRrmdYiDvlmMtbT6avuHPaTn2hE9UrMdRJPH
+	 +cmZ1lvfZQ4wgjP7ctyIcOacZOtB3bIodoL7CIB6orCpF4cwI2oOzUtT27lG0XTE/O6a/
+	 law/H2QDpN7KiPyv+JqEnwS8o54B5pqzWqNkcebP3CXsMfjKvUZudBVrfJb3yFX+nKA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972757;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gyhtQqWT8OHipB77ny7BjGp/UwSRJNtC/pHbNjF5pZk=;
-	b=M+2NVE54QVVkfxl/cUS8NGc1Ws8yZTQ7rGspNcZTifCk8SPlvxCJpsBd24ESf/Vr4rBh
-	 Wl81YbXnqsjxgAo6MiiXzOkHhFBJh/PaMpp2cJoEJoIC4HptgeU8QQWC+oO6olgc5KUxE
-	 g25WuvniIyMBO0yVW74hoeHZmRaBhuGvsbwQLktOO8gqE7Sm3VFAximFl+1/uBtt9D0Mf
-	 MKrCH/O+bSWhmwyTqDaMfGPe4/ilzMiMljw4jCGulgrwOIt+sbtX4HAQ7cFlUkiBnXJCg
-	 OSD6nQCUwHYMi1jbZ5BvtompmAXbs9yLNB6+4ANDEilobUvRo8nRTfJH32aZDbAP1dQ==
+	bh=eKX0RB14SrO8MSlvAvn7IMjS5/sMIKMxhgrFABjz11A=;
+	b=mBf1ZJ8x3E+yqeBcz+DnelC1wVy6VV7C5hVVtWiufgXI28kLpXEDp0bP0uAzuSHKnl4/
+	 Zmgrtp3zaV/7kpf/W1ktX7sDBrOsGffKuuJtE2mf/oLSHVhejCxa9KrKFNPr3rY6bFdIE
+	 zY2IRvbhbO9jjuWby4G4C/KvkNtOkLcoVwsN8xfUkX38WwgQFbr97MgiZ7CUCf75jeRby
+	 Vbd/WW30jY6WiOEZIoBjtqbzGy74riUJAyE1Q8UUPzw7nA2qSDGOWn1E4PGUJdeM7yubo
+	 9oP82gANwux7djtMS5gPIQrhyAq0QhBufpZIMdLHM3hPPVpuOAcF5FMYFOuymuodnAQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgIi3Ujo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7IO55WW;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF23F60A2631;
-	Fri, 11 Dec 2026 07:05:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C76B860A6F50;
+	Fri, 11 Dec 2026 07:05:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgIi3Ujo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7IO55WW
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972744;
-	b=T2dHO4m0WuHULR0ACh86gmc9nealK4uQCQLK3Lli5FDukV2ahjGuIaTRGeRFdApTD1vN
-	 LXP4czyFOBWvFOCHa2o7vFahVnFt4fpj2PG0o6h74w1/FLVBE176eJgQYQMFc/1Y0bPgk
-	 A78oUpoL9HsGII7Tjm6GxLTTrWUd5ldvGLQ4zejhEmf5CevWejZcf6PzFm6WI6CZYm7H/
-	 uQ1soibaI4eza4700GYgx1NfqPecc0RepvFL+nk6HVziW2GI/hcwRyroIrQXZFoR/ovAk
-	 39zPp3jJN7w7kqYFbXKyj4ai6FN7Uzq2K7TduYOzg29Y5q5Sfcq9I/QAVwXfq25hi/A==
+	t=1796972757;
+	b=XGQiMQDPUtr0K2Ycsw6nSJD2X2GuqeDZ1Lomd8FNZR0mbFa5ZV6KbRk9McQTjM23tv5x
+	 sr7Y8mXUZWWpH1/NSz5oiNguUufiXeESZ0ikod9oLTL9wDUO/7eikvK3+K9Oqh9JeLE0h
+	 PkTa/qx68O2et5c/kzestqFhhWfk/sNXmldq/99AhpC0KTnMIPiDKiz653vbVawF6ZSNj
+	 cq7QdMkpa2GzKLE/17L8y03wGXTIifPCySfeSTFfvKUSthrLzHMUYKKXOtZX41BdF5OW9
+	 qJ9YyDXPE9MIWfQU1Z4KzY44okNZSEgaf0NuldEocdkc6/NJRrCNsSfQa/niNgc272g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972744;
+	c=relaxed/relaxed; t=1796972757;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gyhtQqWT8OHipB77ny7BjGp/UwSRJNtC/pHbNjF5pZk=;
-	b=1HfNgh6E24hee+BbmvmUJOGybJvbWfYb6m9IcTPBU4je4m5+RPt1emFmYxLdfZEGWW2z
-	 C5cyHCXr/DKRZ74ubjsrXQCG5pzI1U6NzPPY0A3QSRZW0cFeKI5zTM04nFdhX1AHwI7Vm
-	 407ZYyr1hQJyaN2tgga7ez1g3CaewsWk2sqihKkkmYoYqvbSgbuQN1Dro/KR8Rf5ZudB1
-	 pXmfQPi4ZudG8frvBI7vlm2WKli8ciDTbpny00XvD2SViZ+eZLle5RjfUjxT4n2J+xY3p
-	 HSxJh4oTP8J40gq3Xwglc0E3XFum3hGmrnEII/+mwi7+0zcQC+ciaJjUvy+y4UxvGDQ==
+	bh=eKX0RB14SrO8MSlvAvn7IMjS5/sMIKMxhgrFABjz11A=;
+	b=R9XJowMCdyFSGaY8A0C1i8owxZqQkGsRCGn6ub/+VRG/TmID/vjBg4A+1Q4WlH9EenLb
+	 w0W1KUBvFAHPoC164Bb8kF3oMp+Ff/Bm3kJ+RiRisHKcRFctvhsmg4mA6wQT6P7z/ePDb
+	 pxcdfi1xrlV72cxbOrEydtg6CKphd2bpBB+ZhlgiStrKgI308mDqHRqcegMY+4gE72oV9
+	 iKglzyaFPZuF165wtwOPXTUO9ZkwcDqkvSAVxvOg9zNUMmXOeXSWt77t+x6rC6eeyRUKj
+	 AWKret4Nn/2qTKJv8U33aUDVEQ3FtZdLXLwm7mlU9wyMu9LPdh3YmfoDpnkY4mBc+GA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 993A21F0181A;
-	Fri, 11 Dec 2026 07:05:30 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 540291F01821;
+	Fri, 11 Dec 2026 07:05:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972744;
-	bh=gyhtQqWT8OHipB77ny7BjGp/UwSRJNtC/pHbNjF5pZk=;
+	s=k20260515; t=1796972757;
+	bh=eKX0RB14SrO8MSlvAvn7IMjS5/sMIKMxhgrFABjz11A=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SgIi3UjoVCORD+67pPeMlyw0Fn1KwxEyeNALmjiDyznjEdlWKwQOxwcBRipbZSedX
-	 s9Zyyj4L4TWsjtaFvlvrdCSQpSFq4UuhHdF1gS3xp1KqIzWZD9452lEx5Y2wHfM4Kw
-	 ZmNUtcBiFTwW5EY+3R+fLhkrEQS7D66xkjDHPHjvvss3RRxArkOz1zfQS9C1Nm5P3M
-	 R9MisHIrhgnSAlqvZqQyGzs0z1/wFITbjpPeEQH4s3W+IpCh/cpO+qT71wcJipSbgB
-	 8g7x8aDUiGmFgzb8jZ1/goJ1yH126qp2yovWXx2M7BlRMaa8k3v8qp2Nh805gxR0DZ
-	 z53+eJa3kSO7Q==
+	b=D7IO55WWfRMH09K3ATrLNUt+blnLR3O+EJWbLDwrWmRozr4fjycaqu+gKgz8bTNTX
+	 2inYsDxgq2hgLJjuFtWuFV5uGXXco7ctSRk9RD6ElKVW1VVUrRNv47Ljri+o1LPZqx
+	 RqfP638SQy+AMthlu3Oct1q/NyKq5oUF0XGOYxXeuiFHXdfjrJndAfGLUpcSATDYxc
+	 laeuponQSSVoJkVtXz6Lxr1876W0IUu7czDw60quwzetXnWR4TiZ7yXGCWa6OOflwV
+	 Q/IkY16RYUgccosNAg5p9ytj2LrA3rfa4mJ4F9ZKx/j29frqw+kDtRMSfFK/sBSbZc
+	 MIvKBSt2Uvvhw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C1E5B5260B;
-	Fri, 11 Dec 2026 07:05:23 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A159052663;
+	Fri, 11 Dec 2026 07:05:28 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:04:59 -0500
-Subject: [PATCH v7 13/65] mm/compaction: restrict compaction to common
- memory
+Date: Fri, 11 Dec 2026 02:05:22 -0500
+Subject: [PATCH v7 36/65] mm/mempolicy: keep private nodes out of
+ migrate_pages() destinations
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-13-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-36-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=2217;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=1091;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=PY1+rJ/Ki+/CdifDuNPRSaWUeqv7r9QPmmzlW55Jscs=;
- b=t+y63RVxjXCrmaBLPlHNoSNJ+hLZ7MFg363uiu1F0Js7tmMMlPZDdsdtSWSJsYfD3qg05fQmw
- V//gky9qK5aAGcRCmykWii3Aue2eqP4KB5A3sTJOiauxSWuk3rSXLVt
+ bh=NRtYak6drFDx+3GcnTACBG5bYeH2j2iCFAqDeg4POEM=;
+ b=cobq0o89+ka6EPjahb3LcHVCa2yTR5joQTix4CMgJBEhTK/8F6tfoj31CyEhkOmLMF2PWgdZv
+ 5d13I/wr4QJBvukyzx9l7F2JX0HkhoqGE/Cu5tuxJxhXoe9Rf/19NfW
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,71 +160,35 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Compaction serves the ordinary allocation domain.
+migrate_pages(2) intersects its destination nodes with the caller's
+cpuset, which can include private nodes.
 
-Restrict it to N_MEMORY_COMMON:
-  - start kcompactd only on common nodes, at boot and hotplug.
-  - compact only common nodes for /proc/sys/vm/compact_memory,
-    and trigger proactive compaction only on common nodes.
+A private destination gets mapped to some source node, and every page
+bound for it attempts a __GFP_THISNODE allocation. A private node is not
+on its own __GFP_THISNODE zonelist, so the allocations cannot succeed.
 
-compact_memory and the proactiveness trigger walked every online node
-before. Memoryless nodes have nothing to compact and no kcompactd, so
-leaving them out changes nothing.
-
-Direct compaction serves an allocation from its own zonelist, so it is
-left alone.
+Leave private nodes out of the destination mask, as move_pages(2)
+already rejects them. Return -EINVAL if filtering leaves the
+destination mask empty.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/compaction.c     | 6 +++---
- mm/memory_hotplug.c | 3 ++-
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ mm/mempolicy.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/mm/compaction.c b/mm/compaction.c
-index f1b2060eb201..99c58dc9e307 100644
---- a/mm/compaction.c
-+++ b/mm/compaction.c
-@@ -2963,7 +2963,7 @@ static int compact_nodes(void)
- 	/* Flush pending updates to the LRU lists */
- 	lru_add_drain_all();
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index bc8c07bf540c..1e3a39e2cced 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -1962,6 +1962,8 @@ static int kernel_migrate_pages(pid_t pid, unsigned long maxnode,
+ 	}
  
--	for_each_online_node(nid) {
-+	for_each_node_state(nid, N_MEMORY_COMMON) {
- 		ret = compact_node(NODE_DATA(nid), false);
- 		if (ret)
- 			return ret;
-@@ -2982,7 +2982,7 @@ static int compaction_proactiveness_sysctl_handler(const struct ctl_table *table
- 		return rc;
+ 	task_nodes = cpuset_mems_allowed(current);
++	/* Private memory is not a migration destination. */
++	nodes_andnot(task_nodes, task_nodes, node_states[N_MEMORY_PRIVATE]);
+ 	if (!nodes_and(*new, *new, task_nodes))
+ 		goto out_put;
  
- 	if (write && sysctl_compaction_proactiveness) {
--		for_each_online_node(nid) {
-+		for_each_node_state(nid, N_MEMORY_COMMON) {
- 			pg_data_t *pgdat = NODE_DATA(nid);
- 
- 			if (pgdat->proactive_compact_trigger)
-@@ -3356,7 +3356,7 @@ static int __init kcompactd_init(void)
- {
- 	int nid;
- 
--	for_each_node_state(nid, N_MEMORY)
-+	for_each_node_state(nid, N_MEMORY_COMMON)
- 		kcompactd_run(nid);
- 	register_sysctl_init("vm", vm_compaction);
- 	return 0;
-diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index a599fcad65d3..6b6873cfbc5a 100644
---- a/mm/memory_hotplug.c
-+++ b/mm/memory_hotplug.c
-@@ -1224,7 +1224,8 @@ int online_pages(unsigned long pfn, unsigned long nr_pages,
- 
- 	if (node_state(nid, N_MEMORY_COMMON))
- 		kswapd_run(nid);
--	kcompactd_run(nid);
-+	if (node_state(nid, N_MEMORY_COMMON))
-+		kcompactd_run(nid);
- 
- 	if (node_arg.nid >= 0)
- 		/* First memory added successfully. Notify consumers. */
 
 -- 
 2.56.1
