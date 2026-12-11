@@ -1,49 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983734;
-	b=1VQx8Ae98KXrQOJOdZURpyLBEIhMN6sEYZLK8pPe3X2IyPz1XeIZbqkDrCBzUHOWs+U0
-	 ThqNDw9MgJW6EG7uxcB5HK4c+MAFqpBmfqityTFZtSfm2e8cYyhfzYKikwcS9QWh5tTeJ
-	 9PA8aVcqPyz5ALybYrtvkvHiv36ZxIo+Vwm7J3VbM7h48XKbScKNXIywUr3i+qwo79Y8n
-	 wtzv9BWnhIaIl6wvnVOvWlcnuYyEnGqhxHyIYhGWcIISvAcbJ+JlFGhlPgE+F6mWmeOxW
-	 QTn9ngaHQaCvSOVY8pfgj/IdANxqtt2eT4WlQ0inLCDS7PibtCfcmoqZlgixL4gwlUg==
+	t=1796986345;
+	b=zYzz2tE9J9lrFZo+PHe9a1BMU335suTLS0rPULDptw9rF97ro3aL3eBMvK9avM6LnhY9
+	 KHSZjRWkxHJW2aqE1dd66VmlIyceOyzlnU62tddkvYGQ25d4xcjv9USnOCr9BGcMJJHR5
+	 j0c1WL7DMAnyVk1AEp6uc1NmCtHGW5sqH+YQeUmpVmAWM/6yZSSb6rxmJguQrU5mTc9uV
+	 0Ardb5wUfBRqXnDYQIPPkU5OJEq3cMfw89Jj8COkXlFZOHONHsfQlrJH8pvlpvvUYf4yE
+	 eArt1P4QaCGWZaQI9GedtkghXPE1et3kiQYTTE7nraMnTi75RUtE1mNreGWfa2nYZ8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983734;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Gcu0HysbPAtCfzw2lgO7Lh1xn5PuVQohBYVPCkdhi9c=;
-	b=v+o5zdZWclgPFYAb7VeCupmMa5LwnTHCuLSMXaWIKwJDPx7KMW7NJHN6JOWYhjqB+Jq9
-	 o9x1rpwrO6EuWnZ4qUp5ORrIJ4zcTkPoJtMClAzKxbpkwHM8hxMCQusW6zDNbi+7NdI0n
-	 hcH8mjlhl1m2Vw2W6MRbXhbhY3A/UMGkMDReWmc0v3ZaKgPnsHnIQ9e/I9mZPEoNvxx8z
-	 ijteLT9nndiHuphXfB6BluDc6wE79unDnpwf7ofMtrRXP4sjzx7690O0LQHbzgSlwj78I
-	 YxpZZOs6EptVNjCLk25cgPa4yTq/Jdej6yrGq7X+6JFKc9MJN6s3BJ+i972c5fUbbUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986345;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=mrh+Ry79eWUJ2P/p1Bnk7jbooo8A2W555ZCwx4v30W0=;
+	b=JEuMG94B/3kJRfeX2hHtsNL8w+PQu9Vy8/aOo5EE5r4LFGow+8N9guRoGeWlkdFE8xmd
+	 Q1QcXJ/dkN0YA6u4BqV+hbYwlYqExt9t46vxZXt6oc36spaq1rjHF/ABZLU4fMpXODKLn
+	 ic3Oq2kaAcz6E1d48spPt8VbJom0vfL5vENXmSfPohYyY9l7NHLnsMpg0Gk+1wNTY0YHj
+	 Z/Xq3CTEckRrk2llN3M8LeikqtknhESRjVUnaz37Vvdb/bMY2F9vUMO9FcQNjFNtqWSHE
+	 O+NjdN6gtEi47wMopC+hn4xYcRIqMt/ld9C6o5ZQBM1QfNlcEESrMQvSrchQnHKGlVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XU4UiNL7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hJ1V0dRI;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0D2A606A325
-	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 10:08:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C19606A32E
+	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 10:52:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69C19606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XU4UiNL7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD59F1F0093B;
-	Fri, 11 Dec 2026 10:08:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796983734;
-	bh=Gcu0HysbPAtCfzw2lgO7Lh1xn5PuVQohBYVPCkdhi9c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XU4UiNL7sXMoNRVIVTTZ0VNos+dgdw1evZtqJCKRo3I/xmekSpBy5XrcPJUSKePd/
-	 ISm+vsf6W/2aVei+4aWmJRuMVOQusz2UWNdS28wHvYg9gLTTJuMX/27M71uQkEKIpK
-	 bA6/7BcDEHfBVSBAMQ4bIbzsTPHiLNbF7d+vzdRw=
-Date: Fri, 11 Dec 2026 11:08:50 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Tejun Heo <tj@kernel.org>, linux-fsdevel@vger.kernel.org,
-	Shakeel Butt <shakeel.butt@linux.dev>
-Subject: Re: [PATCH] kernfs: fix a race on the count of mmapped files
-Message-ID: <2026121137-clapped-settling-7e64@gregkh>
-References: <5b475a8cf2754be4ac84cff41030c097.1@linux-foundation.org>
+	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hJ1V0dRI
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so3874135e9.3
+        for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 02:52:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796986343; x=1797591143; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=mrh+Ry79eWUJ2P/p1Bnk7jbooo8A2W555ZCwx4v30W0=;
+        b=hJ1V0dRIGbsPXCp3+n5azdM72xM1du0Bmt94IpAXok63g94SbwyIhFy2HMxzmhxpDt
+         6OwPXV0cVBtFn/2dx24niPEstK6w4+Bihu9B7M1B1qNpO0WPDzZlviUZmVh25e9ETKhY
+         caWT/Jwyc7lR56JiBMOGv9CIxFXL3NGXwpdoF8cQyWibLk9K9Ix8rSjTug+D7iZCKTOo
+         cAXObPA7siPRKRaoJdnoRM/cS9VdY9Qxi2Xw3BhDJmkcgXvwPPt1B12koY2Bd8Q4L4YF
+         TypSQ7EbtzjkSmLyOVWNxKNX/pzMs1hcIusdTZ0v1RR5i6/p2/IpVgC9lYLSB+5kPzv1
+         2hYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796986343; x=1797591143;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mrh+Ry79eWUJ2P/p1Bnk7jbooo8A2W555ZCwx4v30W0=;
+        b=wMOFJ4OJ+GYr8T04AM3NpYSVVGJYLGGKHHUfZs69qQDUvU41x93Rbo9gj5m85D4HtU
+         Z60ptxd56iZ3FUSFgCuw+mg8LC8jY+NXCjvUMQlF9np23gTvAGlDgeUjPPCXUnHHJIPZ
+         aiVNMK2UMAhV4KssJ6J635x6EDfM1sVH5ntR6dCzNHbL7QFgYy4FvjO0W4VPy1soLbZa
+         W2Au0+/Y5/LDzn9lwrCLwnY7c8bH3s5qZiV7VjfwL5vk/l3HTdiKX71tbJr9SAeO2UYD
+         LLJ6TK5ClWk8LN1GIab3tW5bKsSEQJmJvehfFHshBm+Z1bUG5KJM9nFmYz0qV9xHV5+H
+         vPAA==
+X-Forwarded-Encrypted: i=1; AL+hErGrB7lZciwL/zAVhlcaIljZa8sqm+uUhHql7yr7aaRoFT8fyNgDNdiQ2OSeM2QqQNCo0wBRjaVyf27/p6Hm@vger.kernel.org
+X-Gm-Message-State: APuU4Z/5f4KGv7b4joi9pZa5sG8sgiMjlVEs+J4KmDxtKdH84RcgHce8
+	1sPSJxUsoGa+AJdul+kFezaRhLVHh9kOmWwqV/S1ylOB4rOJAHbcjM/KUkRv5ZZn8/zx
+X-Gm-Gg: AZFdTZfcVjF4ScAhJPitkxHBFi7hR04dEz9jx8DwO1/RQzkDslotAFtWkJrYJj7efA8
+	TGexI+SckqzhCFU75MwSykQRCa6dTARB0M0IVnjZIypNK5InzFubrpg5YOVOE7/WRmkI47egOhr
+	LNpQGPTwijb/yHEqnJ0QjRpJEIhQWngWty2B4rFfwURBBE4kubJIYo03MfvuN2PHD8NncbNrDMY
+	GsAxrechA/svJqq/DcBempUl+O97En8Jn5qJTx+1MeyPdbCJYrYhR5KvhjbGoWBaGI3SlVl1IMv
+	Ov9UgpoKXeY3G9gnnvrWL6AFqC9D9jQi++7rtIR6SAnELko3AhaYEzXRDHZJe+yRRluqQXXA31Y
+	vD9gEqdXdMC0iKSRA1dJrpAM503aflqGdkYbB5ThRa1Oxups3I/nCzqsamTdaZfYAJAJt2ZGWNK
+	Ne0HoZQt9E42fq9FPWc5Eytt9RQsvJUNRh6+2Ni6bMMF8pjyzBZx6/rTnYyxajsngoPufrsPX+F
+	TeMiFo24JvxYTrI/SuCWWV6zxAJlqkS4aZegp6LmBwssto/KohIm0p0G/4yxhGev8HNtyTJh00q
+	IA6bhsU5WtP5w8uoRVG5pLwZf5b6st/tFV6eKt+Dp2kNQTTby0Q06qcm6FlbBZVDgqbwWWz+thS
+	XzKSb2XZV
+X-Received: by 2002:a05:600c:c168:b0:4bc:231e:bfa3 with SMTP id 5b1f17b1804b1-4bc27a1b873mr41666805e9.21.1796986342783;
+        Fri, 11 Dec 2026 02:52:22 -0800 (PST)
+Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com. [80.187.74.49])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b1e7bsm4819185f8f.10.2026.12.11.02.52.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 02:52:22 -0800 (PST)
+Message-ID: <a87d1424d9dbca5cf586cafb5a24d2ea3003bc2a.camel@amutable.com>
+Subject: Re: [PATCH 1/2] proc: restrict access to /proc/<pid>/timers
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: Hungyu Lin <dennylin0707@gmail.com>, Christian Brauner
+ <brauner@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Jann Horn <jannh@google.com>,
+  Alexey Dobriyan <adobriyan@gmail.com>, Oleg Nesterov <oleg@redhat.com>,
+ Thomas Gleixner <tglx@kernel.org>, Jan Kara	 <jack@suse.cz>, Paul Moore
+ <paul@paul-moore.com>, Chen Linxuan <me@black-desk.cn>, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	criu@lists.linux.dev
+Date: Fri, 11 Dec 2026 11:52:20 +0100
+In-Reply-To: <20261210233538.29552-2-dennylin0707@gmail.com>
+References: <20261210233538.29552-1-dennylin0707@gmail.com>
+	 <20261210233538.29552-2-dennylin0707@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -53,57 +107,64 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5b475a8cf2754be4ac84cff41030c097.1@linux-foundation.org>
 
-On Thu, Dec 10, 2026 at 09:23:13PM -0800, Andrew Morton wrote:
-> kernfs can leave a file mapped after the file has been removed.  A
-> process which has mmapped a sysfs binary attribute keeps access to the
-> memory behind it after the driver has removed the attribute, where it
-> should get SIGBUS.  The same race can also fire the WARN_ON_ONCE() at
-> the end of kernfs_drain_open_files().
-> 
-> It is unlikely to be hit: two processes have to mmap or close the same
-> file at the same moment, and the window is a few instructions wide.  I
-> know of no report from the field.  KCSAN reports the race.  With a delay
-> added in the window, the mapping stayed readable after removal in 20
-> attempts out of 20, and the other ordering fired the WARN_ON_ONCE().
-> With this patch the same tests get SIGBUS and no warning.
-> 
-> The cause: kernfs_open_node->nr_mmapped counts the mmapped open files of
-> a node, and kernfs_should_drain_open_files() uses it to decide whether a
-> node which is being removed has anything to unmap.  kernfs_fop_mmap()
-> increments it holding only that file's of->mutex, while close and drain
-> decrement it under the hashed open file mutex.  These are plain
-> increments and decrements under different locks, so an update can be
-> lost.  A lost increment leaves the count at zero with a file still
-> mapped, and removal skips the unmap.  A lost decrement leaves it above
-> zero forever, and the drain finds nothing to do and warns.
-> 
-> Make the count atomic.  Taking the open file mutex in kernfs_fop_mmap()
-> would also do, but that nests it inside of->mutex and mmap_lock, which
-> nothing does today.
-> 
-> Fixes: bdb2fd7fc56e ("kernfs: Skip kernfs_drain_open_files() more aggressively")Cc: Christian Brauner <brauner@kernel.org>
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> Cc: Shakeel Butt <shakeel.butt@linux.dev>
-> Cc: Tejun Heo <tj@kernel.org>
-> Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> 
->  fs/kernfs/file.c |   13 +++++++------
->  1 file changed, 7 insertions(+), 6 deletions(-)
-> 
-> --- a/fs/kernfs/file.c~kernfs-fix-a-race-on-the-count-of-mmapped-files
-> +++ a/fs/kernfs/file.c
-> @@ -23,7 +23,8 @@ struct kernfs_open_node {
->  	atomic_t		event;
->  	wait_queue_head_t	poll;
->  	struct list_head	files; /* goes through kernfs_open_file.list */
-> -	unsigned int		nr_mmapped;
-> +	/* incremented by mmap, which does not hold the open file mutex */
-> +	atomic_t		nr_mmapped;
->  	unsigned int		nr_to_release;
->  };
+On Thu, 2026-12-10 at 23:35 +0000, Hungyu Lin wrote:
+> /proc/<pid>/timers is mode 0444. For each POSIX timer of the task it
+> prints the sigev_value as a raw pointer.
+>=20
+> glibc passes a pointer to a struct it allocated with malloc() as the
+> sigev_value of a SIGEV_THREAD timer. So any user can read heap
+> addresses
+> of tasks that belong to other users. The heap is also shown in
+> /proc/<pid>/maps, but that file can only be read after a ptrace
+> access
+> check.
+>=20
+> Commit ba3edf1f770e ("proc: show si_ptr in /proc/<pid>/timers without
+> hashing") already asked whether the file should be readable by
+> everybody.
+>=20
+> Make it readable by the owner of the task only.
 
-Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Hey Hungyu,
+
+>=20
+> Fixes: 57b8015e07a7 ("posix-timers: Show sigevent info in proc file")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+
+Please CC criu@lists.linux.dev lists too, if CONFIG_CHECKPOINT_RESTORE
+uAPIs are affected, because changes like this can break things.
+Especially, if you also want to land it to stable ;-)
+
+On my side, I did a quick verification that:
+./test/zdtm.py run -t zdtm/static/timers --user -f h --rootless
+
+still works for me with this applied. So:
+
+Tested-by: Alexander Mikhalitsyn <alex@amutable.com>
+
+Kind regards,
+Alex
+
+> ---
+> =C2=A0fs/proc/base.c | 2 +-
+> =C2=A01 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/fs/proc/base.c b/fs/proc/base.c
+> index dc3c58478116..91cf64730b15 100644
+> --- a/fs/proc/base.c
+> +++ b/fs/proc/base.c
+> @@ -3555,7 +3555,7 @@ static const struct pid_entry tgid_base_stuff[]
+> =3D {
+> =C2=A0	REG("setgroups",=C2=A0 S_IRUGO|S_IWUSR,
+> proc_setgroups_operations),
+> =C2=A0#endif
+> =C2=A0#if defined(CONFIG_CHECKPOINT_RESTORE) &&
+> defined(CONFIG_POSIX_TIMERS)
+> -	REG("timers",	=C2=A0 S_IRUGO, proc_timers_operations),
+> +	REG("timers",	=C2=A0 S_IRUSR, proc_timers_operations),
+> =C2=A0#endif
+> =C2=A0	REG("timerslack_ns", S_IRUGO|S_IWUGO,
+> proc_pid_set_timerslack_ns_operations),
+> =C2=A0#ifdef CONFIG_LIVEPATCH
