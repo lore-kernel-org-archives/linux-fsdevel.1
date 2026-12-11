@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972756;
-	b=cXGRYrOn1OkRbWqnKrXHz+5mtLzfZkRYj70qQMrqT/LaWMORreqDlpCICpugsXS1mEKx
-	 SXbzENejPODQ52+YjTKwbyI5IixF8QCsOsLboPhHq97Wl5i57ZZryYJYXEvB2GxYtNEYf
-	 wbigE8SArAjemaZTVGYnuMHpV5naZEc1E/DgKYu9PivkvmUbLOv4+TJGfmIbV0notuoO8
-	 8XAHlwM+G0TlPq+EEG33Uc51MoEZjtBif4V63r3YWvu03OOjCjIiopkUcsBmu20rAE0Le
-	 i27w15drocKbn/zq951+X21B/vxlUmhZqJS1BgbadvQdCNvYgxMSkIQp7/4781S2AKg==
+	t=1796972769;
+	b=PTeyeo6tQxrwX3gHgc8kBMwmwr71yrwT0asZ7ih5zFPKfCa/kQe1TgOIvR/OBJfz4Igb
+	 Og2JRCE37aeaz63v8l44nHjawLUJykKGP7E3AqY16Q/hCCpD3K4cmtsusQ0lAh/H4AolI
+	 IGdxl5qeSL4kunYS7RmDo3uI8TnQn7qKKBElKIxVo+5DKELKQjp6zUpdWteSM6qobbwq8
+	 b9VrFE5T1djlkPANkRYqg6JWOIa4W1mkk1GF9DdKAPLNsrhSZ1oXw8UvcRY8OJMabncy5
+	 JjS4d0DY8aWLmLFG6swt8TIaBQ+ObWkKULde05jhvYz5RpT6YLska/rJQ47fS2AKu/A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972769;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jr415IqmMXg/nIIpzvAU/Cjm2vq2DU47y6/zN10vkI4=;
-	b=e9UoAc+jeqlZj6Cn5lyQERzOk6KcjMeSS4CEHFUBXcHz8TS0gcCDsf+eGEfTXEw84dU9
-	 84hSWTV7lAYZs2Ew+GaSVuXVSv7a44JFXvr1+UDKfJlu/IFklQBKD7HSS4+5/g9H1CZnx
-	 wpGiQsXbU/dudZ1oZdwcpN8vSxzUtLIdGHKIp3Hayi/BTaC53ykX/MWx9GfJ+jO4JXw4Z
-	 Cl8ds4Jm93Zq3LSla1itu6rMCTnMnKVmbP/BJzIco4XfGbl2WVvleiXtk/GXruL2PrIJg
-	 JNNdfWJCQCS61NmfAQQkxLRTDuEBL+CBCiVfYjxSuodLJbwv0TnWWUMxr+wJCDMbmFQ==
+	bh=RGDKEps89lqVsj/EVtbwoEcZBW8tdR2+aV3rRutAvUA=;
+	b=C3tkmAYQdalsbfCvzGOlFijiL+lHqK3qNjy2pgk5T6PkPH8SCD3MaL+rDlq8ai2vqu3r
+	 V6QYe8kdQuZ6mmlW4iktzojBmQEuF20nvvHQoQssFfgw5oZMTXrxbmA/w7XV1eKzyvedl
+	 utQGPyLl67dgUWwz8BtiryDPABmF6F/RUbB4h2AwJ+kg/LduvSj0vi4etoFf69sydmqwc
+	 I2Q3Dp5LYIEBaz7gM9VbA6Dzk5S8V1YPFX/AGK+atS+sCPuBJi5mT8cKMUgD0N0Xcuiat
+	 oHncLq3bd/DdaKhZG3YhVWWA7soQHDOEK+371BfK5POS3AdJ0ikJiXNnY+oBcoYk7Pw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDzV4c2W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpiX6HIK;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10AAD606EF47;
-	Fri, 11 Dec 2026 07:05:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F0A46071DF5;
+	Fri, 11 Dec 2026 07:06:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDzV4c2W
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpiX6HIK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972755;
-	b=xG9AWnaV3pF6ZAUIdzUKMieI4NO7Aq/QsphL4/yuvYEQZmrpmUVKdTrV5dehWYZmuDbS
-	 Vq6J16TBY/KmOdEmmFVDLi2MWUMf29xAZXteJ8oZHnb76cvp8Y+UcBAVtp50DtGbv5C4F
-	 Ft7qQCzSpwL0780L4SEx3LbBwoHPlpyD6QB7pN/eskIN/clj5UXg4AqzrhuzYB9R5pPT3
-	 r89cTMSCzvYOfA8WSwr9+ODqMvs05eYSKALujC2h8B5+yDoVkxILCmNAyPPA7QKjlzdAR
-	 8ZKq1P4b6/8UQB5Cmgr7pK91BaPwT7asfF6kxFFBxvuFWsmU7G/gPwyBY1RbH/imOiA==
+	t=1796972769;
+	b=p8Y9NGwDee8pPrPnMr/yh7ko+tIlMSy9nUHxgBTQJaAddpDBhILjwY5AVXZqMzX+r6ID
+	 HiRkpgnZ9YK9D4FQVGWHF1fR5N+DF1ZhGQjyPWabTjJH9OSShf5QvhJKzWJMnco5dC7D3
+	 QN5OfhxXjADjfA725LDG9bzVbwG6IhcR/XnVS5midCr0JQuDXR0a9TMEgAn86R8P96gxb
+	 u5CLzOChgFxkbYgcOx7EVHePA7E4V2tk11leKDfJnPQ8iEMD83rQYqX8NMWVJafYpMR51
+	 3nWQJzWJS9AHiSkIPJBIjSEp8r5LgJzkp+6TH+M2p8m77Rg0jESr8i0YVt1YfEyUDoQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972755;
+	c=relaxed/relaxed; t=1796972769;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jr415IqmMXg/nIIpzvAU/Cjm2vq2DU47y6/zN10vkI4=;
-	b=NbaP3Fax/Mv/qEvvKN5ydYnuslFFbeGsk76kFXldRrrtn+6KvFmwJ97NyI1oh6LEwV7Z
-	 3aPRJPQX3BhVlvs7gd3EKzQk2cdnbS7onEDVIRf/iehdVQMS09vcnE2H8RL9nuezKgiCf
-	 O/oEZCmdOAS1D5+4lHFg/QBmxe6xo3OHlFDmwPaMsr8QqaEFf4IdVMrrkXU6AQMSnmb9G
-	 /PVDe7I3XBQxAFeVK/aRyTsziP6WXOK+Y8U2ClyIiXviuen1t3LMceSDdEN2Jud/5gUm5
-	 EOf7kNopz+MQXpF1heJTLxLyWh+CNLpZLFKboxZ9zFdnjMJhmR7BbO7bZ2HIF3zsPMg==
+	bh=RGDKEps89lqVsj/EVtbwoEcZBW8tdR2+aV3rRutAvUA=;
+	b=NSzS35lvX4PpKVZi8kZN7N8P5zN29DbzZ/3ACh5xFJh1kzTlj0z/ZP1CfzudjsYDOAeK
+	 IDwBypkpre4+jFofaEyGyvZKgXWlkhRBANX4ucWTkdTt7sG8diNcOTFC2SD9HwiQ0QpMJ
+	 +dO1hSkFHOiZ/SU6li305afkwFsowFCC8tM/ZGsIC6MGFh8YrSaJbUl16w6WNWg3gfEV7
+	 4zQdOeECWXElS06JpWpFK3Zb618kFvDZ8dAY4H3nmGVi3ninN8LdJlPyMy94eMpDtaFMr
+	 X2V3V9sn4w3j4SKWVFxvPkgO+FietmoZ4LZlJSGq3b4uH5XuqrMfQkI9AAYEWlpRrgg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5555E1F02825;
-	Fri, 11 Dec 2026 07:05:46 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DC5371F00ADC;
+	Fri, 11 Dec 2026 07:06:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972755;
-	bh=jr415IqmMXg/nIIpzvAU/Cjm2vq2DU47y6/zN10vkI4=;
+	s=k20260515; t=1796972769;
+	bh=RGDKEps89lqVsj/EVtbwoEcZBW8tdR2+aV3rRutAvUA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LDzV4c2Wcm/LnGusK/gpkfwsB6oOMLuE0QMNuqRdSHVk97lLRD4VpQDgCWHGhcVOM
-	 QPe1hkiZqMfOZVv/VI9sHuuSsn6p7FA44DkhBKX8UbLP4FFTkTjimUNSLzHhOvEUaW
-	 zUn6tQcDYdCUw7AIk3ouTbE7QqCwxUJBfl3r99QeCtaFkzGkU7cDI4qRyygKoDvvbr
-	 2ItSTLLzIhS0bivMiJq28lFt6YvxZdwOcKoYxhTGmSQKLr1jkw78gRYztZt5j5A+6B
-	 c8E3yyGrsLZz5gp93GX4T/J6fAi6ZAIR2KqAgi16Lrnpqmw28AyClr90RvT1B8FlWE
-	 uQ1QkD+TFGNmw==
+	b=VpiX6HIK9oTjmRG+tfHtnx0P+m9kDw0Fab3pnmAucQGDGHdmEoGdn5FNGWW8spWlo
+	 mdjURALvqfrvwsjxC903REZN7w0jvidCKIanRYbaSLw8XMmEp6ZcbKTTVTjZJwoL/b
+	 FWx9t3xwZ5JUikt6avU+9pIuGJBMPKso6Niy6T/+ILJerCh9QoC9yp/2DmeuuF2T63
+	 6IGC85N3O9rWBWjjK0HYObDiwFI4lpZ/V6hiJ7m4V/0ZeGwJvskr4S2MvqwM6xDyaN
+	 XVVaTRKLl0cfgn/BdSzjcNfsmOCkGniQ2BrXKifA1DH3nXcR/NRbI7zbyf1A6l3E7L
+	 bByAbDOsleGDw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 971635264F;
-	Fri, 11 Dec 2026 07:05:27 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id DF00852679;
+	Fri, 11 Dec 2026 07:05:29 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:17 -0500
-Subject: [PATCH v7 31/65] mm/memory_hotplug: keep private memory out of the
- auto-movable ratio
+Date: Fri, 11 Dec 2026 02:05:28 -0500
+Subject: [PATCH v7 42/65] mm/page_alloc: relax a private request whose node
+ becomes ineligible
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-31-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-42-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=3627;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=6823;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=nBIG2xIy/gkdvh7ehrPm1ULRcmZpSUFymSKanSHPr6U=;
- b=7x17S9DEX3VGNW3eOzkQAN0wcaOUi4VZJ77aD0grJ672nqdkO9UP5jelJidTf+tiCna1d7Y6N
- Ixu2mrJxviKC/aHd1mugcMa4wvB2CiLJA9Vo3qzbRqYowZwrq9reSdV
+ bh=SzOmIOHPk9xTopbQAUiM+PknkBXwPDmzcM4M8YBggqY=;
+ b=JQVEolZNY8oF3JvfzdZUA0+elplW81FYdCDq7l9NWeMGKkKZ7hDxelMXCHGDzqCImRcMStM/i
+ rzvYhM/i3LTCa1m9c3RS2QzBNP9hK/ZoRg8d/QWV9bUaQ5ZcO77A8l3
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,96 +160,184 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-The auto-movable online policy keeps ZONE_MOVABLE within
-auto_movable_ratio of the early kernel memory, since kernel memory
-holds the metadata movable memory needs. It counts all populated zones.
+A private request allocates only from its node's private zonelist.
 
-Private memory in ZONE_NORMAL is counted as kernel memory, but ordinary
-kernel allocations cannot use it. The policy can then online more
-ZONE_MOVABLE than kernel memory can support.
+When a cpuset revokes the node or hotplug removes it, dropping the
+nodemask alone leaves the request on an unusable zonelist.
 
-Leave zones and dynamic memory groups on private nodes out of the
-statistics the ratio is computed from, the same as ZONE_DEVICE.
+Split the slowpath's cpuset retry check into a condition check and
+the actual relaxation.
 
-We have to decide based on the node's memory features because the
-first onlined block does this accounting prior to publishing the
-memory node states.
+alloc_constraints_unreachable() keeps the existing cpuset intersection
+test for an ordinary nodemask.
 
-With this change, prefer to online private memory MOVABLE under the
-auto-movable policy, unless the ratio is 0 or a kernel zone takes
-precedence for the group (or for the current unit of a dynamic group).
-
-A user can still request pinnable memory by explicitly asking for
-online_kernel.
-
-Document this under auto_movable_ratio in memory-hotplug.rst.
+check_retry_cpuset_zonelist() then checks the cpuset and zonelist
+cookies from the start of the slowpath attempt, and retries with the
+constraints unchanged if either changed.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- Documentation/admin-guide/mm/memory-hotplug.rst | 11 +++++++++++
- mm/memory_hotplug.c                             | 13 +++++++++++++
- 2 files changed, 24 insertions(+)
+ mm/page_alloc.c | 73 +++++++++++++++++++++++++++++++++++++++++++++------------
+ mm/page_alloc.h |  7 +++---
+ 2 files changed, 62 insertions(+), 18 deletions(-)
 
-diff --git a/Documentation/admin-guide/mm/memory-hotplug.rst b/Documentation/admin-guide/mm/memory-hotplug.rst
-index 0207f8725142..e63bf67be93c 100644
---- a/Documentation/admin-guide/mm/memory-hotplug.rst
-+++ b/Documentation/admin-guide/mm/memory-hotplug.rst
-@@ -523,6 +523,17 @@ The following module parameters are currently defined:
- 				 present, for example, because of some firmware
- 				 allocations.
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index bc19caaa0852..49fef3a6acfe 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -4740,9 +4740,20 @@ should_reclaim_retry(gfp_t gfp_mask, unsigned order,
+ 	return ret;
+ }
  
-+				 Memory on private memory nodes is not
-+				 accounted, like ZONE_DEVICE memory: ordinary
-+				 kernel allocations cannot use it, even in a
-+				 kernel zone.
-+				 The ``auto-movable`` policy onlines it to
-+				 ZONE_MOVABLE, which keeps it offlinable, unless
-+				 the ratio is 0 or its memory group already has
-+				 memory in a kernel zone. Explicit
-+				 ``online_kernel`` and ``online_movable`` are not
-+				 affected.
-+
- 				 Note that ZONE_NORMAL memory provided by one
- 				 memory device does not allow for more
- 				 ZONE_MOVABLE memory for a different memory
-diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index b4d94021d46e..9c442ac0f457 100644
---- a/mm/memory_hotplug.c
-+++ b/mm/memory_hotplug.c
-@@ -782,6 +782,9 @@ struct auto_movable_stats {
- static void auto_movable_stats_account_zone(struct auto_movable_stats *stats,
- 					    struct zone *zone)
+-static inline bool
+-check_retry_cpuset(int cpuset_mems_cookie, struct alloc_context *ac)
++/*
++ * Whether the slowpath must drop its placement constraints to make progress.
++ * A private request is unreachable once no node in its zonelist is in its
++ * nodemask and allowed by the cpuset.
++ */
++static bool alloc_constraints_unreachable(gfp_t gfp,
++					  const struct alloc_context *ac)
  {
-+	if (node_memory_is_private(zone_to_nid(zone)))
-+		return;
++	bool private_zlist;
++	struct zoneref *z;
++	struct zone *zone;
 +
- 	if (zone_idx(zone) == ZONE_MOVABLE) {
- 		stats->movable_pages += zone->present_pages;
- 	} else {
-@@ -808,6 +811,9 @@ static int auto_movable_stats_account_group(struct memory_group *group,
- 	struct auto_movable_group_stats *stats = arg;
- 	long pages;
- 
-+	if (node_memory_is_private(group->nid))
-+		return 0;
++	private_zlist = ac->alloc_flags & ALLOC_ZONELIST_PRIVATE;
 +
  	/*
- 	 * We don't support modifying the config while the auto-movable online
- 	 * policy is already enabled. Just avoid the division by zero below.
-@@ -990,6 +996,13 @@ static struct zone *auto_movable_zone_for_pfn(int nid,
- 		}
- 	}
- 
+ 	 * It's possible that cpuset's mems_allowed and the nodemask from
+ 	 * mempolicy don't intersect. This should be normally dealt with by
+@@ -4754,23 +4765,54 @@ check_retry_cpuset(int cpuset_mems_cookie, struct alloc_context *ac)
+ 	 * when it does not intersect with the cpuset restrictions) or the
+ 	 * caller can deal with a violated nodemask.
+ 	 */
+-	if (cpusets_enabled() && ac->nodemask &&
+-			!cpuset_nodemask_valid_mems_allowed(ac->nodemask)) {
+-		ac->nodemask = NULL;
+-		return true;
++	if (!private_zlist)
++		return cpusets_enabled() && ac->nodemask &&
++		       !cpuset_nodemask_valid_mems_allowed(ac->nodemask);
++
++	/* A strict local private request keeps its allocation domain. */
++	if (gfp & __GFP_THISNODE)
++		return false;
++
 +	/*
-+	 * Private memory is outside the ratio, and a kernel zone on a private
-+	 * node supplies no kernel memory. Online it MOVABLE.
++	 * Any zone type counts: neither a GFP zone restriction nor an
++	 * exhausted node makes a reachable node ineligible.
 +	 */
-+	if (node_memory_is_private(nid))
-+		return &NODE_DATA(nid)->node_zones[ZONE_MOVABLE];
++	for_each_zone_zonelist_nodemask(zone, z, ac->zonelist, MAX_NR_ZONES - 1,
++					ac->nodemask) {
++		if (!cpusets_enabled() ||
++		    node_isset(zone_to_nid(zone), cpuset_current_mems_allowed))
++			return false;
+ 	}
++	return true;
++}
 +
++static bool check_retry_cpuset_zonelist(gfp_t gfp, struct alloc_context *ac,
++					unsigned int cpuset_mems_cookie,
++					unsigned int zonelist_iter_cookie)
++{
++	bool unreachable = alloc_constraints_unreachable(gfp, ac);
+ 
  	/*
- 	 * Online MOVABLE if we could *currently* online all remaining parts
- 	 * MOVABLE. We expect to (add+) online them immediately next, so if
+ 	 * When updating a task's mems_allowed or mempolicy nodemask, it is
+ 	 * possible to race with parallel threads in such a way that our
+ 	 * allocation can fail while the mask is being updated. If we are about
+ 	 * to fail, check if the cpuset changed during allocation and if so,
+-	 * retry.
++	 * retry. A zonelist rebuild is handled the same way. Use the cookies
++	 * from the start of the attempt, so that a change racing with the
++	 * reachability check above also retries with the constraints intact.
+ 	 */
+-	if (read_mems_allowed_retry(cpuset_mems_cookie))
++	if (read_mems_allowed_retry(cpuset_mems_cookie) ||
++	    check_retry_zonelist(zonelist_iter_cookie))
+ 		return true;
++	if (!unreachable)
++		return false;
+ 
+-	return false;
++	ac->nodemask = NULL;
++	if (ac->alloc_flags & ALLOC_ZONELIST_PRIVATE) {
++		ac->alloc_flags &= ~ALLOC_ZONELIST_PRIVATE;
++		ac->zonelist = node_zonelist(ac->preferred_nid, gfp);
++	}
++	return true;
+ }
+ 
+ static void check_alloc_stall_warn(gfp_t gfp_mask, const nodemask_t *nodemask,
+@@ -5051,8 +5093,8 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 	 * infinite retries. No "goto retry;" can be placed above this check
+ 	 * unless it can execute just once.
+ 	 */
+-	if (check_retry_cpuset(cpuset_mems_cookie, ac) ||
+-	    check_retry_zonelist(zonelist_iter_cookie))
++	if (check_retry_cpuset_zonelist(gfp_mask, ac, cpuset_mems_cookie,
++					zonelist_iter_cookie))
+ 		goto restart;
+ 
+ 	if (should_reclaim_retry(gfp_mask, order, ac, alloc_flags,
+@@ -5086,8 +5128,8 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 	 * Deal with possible cpuset update races or zonelist updates to avoid
+ 	 * a unnecessary OOM kill.
+ 	 */
+-	if (check_retry_cpuset(cpuset_mems_cookie, ac) ||
+-	    check_retry_zonelist(zonelist_iter_cookie))
++	if (check_retry_cpuset_zonelist(gfp_mask, ac, cpuset_mems_cookie,
++					zonelist_iter_cookie))
+ 		goto restart;
+ 
+ 	/* Reclaim has failed us, start killing things */
+@@ -5112,8 +5154,8 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 	 * Deal with possible cpuset update races or zonelist updates to avoid
+ 	 * a unnecessary OOM kill.
+ 	 */
+-	if (check_retry_cpuset(cpuset_mems_cookie, ac) ||
+-	    check_retry_zonelist(zonelist_iter_cookie))
++	if (check_retry_cpuset_zonelist(gfp_mask, ac, cpuset_mems_cookie,
++					zonelist_iter_cookie))
+ 		goto restart;
+ 
+ 	/*
+@@ -5164,6 +5206,7 @@ static inline bool prepare_alloc_pages(gfp_t gfp_mask, unsigned int order,
+ 		unsigned int *alloc_flags)
+ {
+ 	ac->highest_zoneidx = gfp_zone(gfp_mask);
++	ac->preferred_nid = preferred_nid;
+ 	ac->zonelist = select_zonelist(preferred_nid, gfp_mask, *alloc_flags);
+ 	ac->nodemask = nodemask;
+ 	ac->migratetype = gfp_migratetype(gfp_mask);
+diff --git a/mm/page_alloc.h b/mm/page_alloc.h
+index c0a0e6abe4cd..3dd73ce641b5 100644
+--- a/mm/page_alloc.h
++++ b/mm/page_alloc.h
+@@ -73,11 +73,11 @@
+  * between functions involved in allocations, including the alloc_pages*
+  * family of functions.
+  *
+- * nodemask, migratetype and highest_zoneidx are initialized only once in
++ * migratetype, preferred_nid and highest_zoneidx are initialized only once in
+  * __alloc_pages() and then never change.
+  *
+- * zonelist, preferred_zone and highest_zoneidx are set first in
+- * __alloc_pages() for the fast path, and might be later changed
++ * zonelist, nodemask, preferred_zone, highest_zoneidx and alloc_flags are set
++ * first in __alloc_pages() for the fast path, and might be later changed
+  * in __alloc_pages_slowpath(). All other functions pass the whole structure
+  * by a const pointer.
+  */
+@@ -85,6 +85,7 @@ struct alloc_context {
+ 	struct zonelist *zonelist;
+ 	const nodemask_t *nodemask;
+ 	struct zoneref *preferred_zoneref;
++	int preferred_nid;
+ 	int migratetype;
+ 
+ 	/*
 
 -- 
 2.56.1
