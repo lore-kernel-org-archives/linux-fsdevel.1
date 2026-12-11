@@ -1,64 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006550;
-	b=jrfU+ajbMVYRi9XZdRSYTWvtcGZ0ZDkTNwFg5AvFTARCF92F/L5dfZJuoxV071G7DptS
-	 JtWDPpV6gdBbWgQb9y4ia5vcsOEebFJetAK6Cw4vggBz42kfYXWdVojWs/BsmCb7dy16W
-	 y5IRjVBfFi43j1AJ5T05Pf24O81fJuYKq9K9OTAkd7r4Iv6FYDxEZVChPj0LNi6ICMQr9
-	 NDinriAwPIRCOKUi2T2vnKV7argBUVedPq4ioULnr/NbmB+9PgXUdKL4t4ZOhhlsYQD//
-	 7jo4DHMLQ5UgkPqYQOFeEncZdNkwA4jDm1/5LmHmJ3NxJON1u3UrnCkBaguUMyGLybQ==
+	t=1797006853;
+	b=1pL0heOWz18WCUppFL5+s4DjuUmErD/pjxirlNnC2+rH6/ec9YJKykSlrxUdGLOz1LgS
+	 ZmAXob/vqvy66a6hU9Mel8LNiIYgUz76GqOQ+5sE5KD9zmAJRWeimLUCFG67ybGYmnvaX
+	 La6XdV5fbGdHtgobMgYupib07r/wDcLr00xGXBEWOe/fQi86m8i0dzaru5Vef11KvNcUa
+	 IQ8pSFb3x7Mw8HUUomVeL7TFcR1g9+PfLy4enTMau6gew4JQANvA4SgMu4BEI6ULU1Ogt
+	 /evEQsvEt8DuUadXZiBuxfkZ7uwynG6ASaOdbJITNgYZ9/Ezv98vWq0lFMQ2f7TusrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006550;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=ZgGVrF4C4ANNhlc6MxNK4muFGvxQmQniFrJTh3PpGds=;
-	b=zLTYMMj5q9ySvFG6scKQZ9Cxdb6tDn3NjIuL+b7juw4Di1nVZCmEb2huYMEeG5J+v38L
-	 ldiKChz5kU3imGpFDVremHIaW1VHQNcR90jNBBKKGC8h85xIt6uQp9ahPrfW4L64W6gfI
-	 DCF8eNtJ7zz6dv1HhvffSkCRn4BXYfgHLpdMQ7sW3bP75mJC8kvjlCOzdsGTh33ScTY1B
-	 jvJBjEt5K4l9FVd8Ll+SNsbQijICpZjHBIfm7G3+kQE05hayOCIEplWjcDV/9SoeSOy9M
-	 zKnk45X4pwaKD0tn4CQLedGQMbTPX33xHbbDbb7uRoMeWqfXUf+t2hVYhdRT+S4/dzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006853;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DtY0SgD/bwUNRtjFMTT1UWU0JCvt+hob9ztlT7m4j5w=;
+	b=IG6YG+Qny85tAIFUNkI5qmKrguwJoe801LOTAcHD3RNiNnigfiKrK+4Liwo+lj99jcG9
+	 qFMlrzlp7L45HlN8yOmuzTHv/bBp2lZcyNjQ63KGr9CB9NRMhGv5M0QJCYnPqcvcw+net
+	 7Z0mCr555EMRQYN3OpZSbOHM+N0/9Z5gvw/+rFu8I99Q15xwwoDXIOxiVqM5EMbfhYy9L
+	 mE8GiC+JU6dSqcV0bX9h7PPDeEOWh6xZf9VAnaHXVXWHiFNWhLRGo0i3MF54KzWnKLtrT
+	 5D0BW98vph46Go3UObRaVjK/U/ai95MMiplPfIMUJ1sOV/A2XXvE02ATzLMfZCqC1eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+AFE37M;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=JD3HeCdD;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77043606A691;
-	Fri, 11 Dec 2026 16:29:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1440F606A31A;
+	Fri, 11 Dec 2026 16:34:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1440F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+AFE37M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76A961F01562;
-	Fri, 11 Dec 2026 16:29:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006550;
-	bh=ZgGVrF4C4ANNhlc6MxNK4muFGvxQmQniFrJTh3PpGds=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q+AFE37M9qiWGoJj3xxxeLQJeOFdKQF/HZ8GHNgHiIoxENDnDgs3CMT8QkFNrRp4g
-	 MQFFeDIXnOBHdE+qGGNiLoK5s0Vnlsz8NFulJZtVNocjDgMOZr3KkDtPrvr6jTXFXU
-	 0I1ex7a/Dxi6LcpLxlXi5qaNFQHo2Wtg8H5q5jZTRdrMY7/gUQBmnZAPV3dgMiVMCg
-	 N5efk5vm74FkOM72VFC41ckSqwoTPA4MpjVzKCNOPgeXyDwnSfQyKKZ9TBOoBGC+4+
-	 pp/Kq5Vf76TIn6U37B3gAyV7SFQOQo2RK1/lTdaX99CrtjsTzwPAmTxPhp5ZAiBWde
-	 WyGONKljUfsWw==
-From: Christian Brauner <brauner@kernel.org>
-To: hch@lst.de,
-	djwong@kernel.org,
-	dgc@kernel.org,
-	cem@kernel.org,
-	jack@suse.cz,
-	hans.holmberg@wdc.com,
-	Kanchan Joshi <joshi.k@samsung.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	anuj20.g@samsung.com,
-	gost.dev@samsung.com
-Subject: Re: [PATCH v8 0/9] write streams and xfs support
-Date: Fri, 11 Dec 2026 17:29:01 +0100
-Message-ID: <20261211-werten-distribuieren-sagte-71f8def036c1@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261125083313.106334-1-joshi.k@samsung.com>
-References: <20261125083313.106334-1-joshi.k@samsung.com>
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=JD3HeCdD
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jmFX43gWvz1XMYJL;
+	Fri, 11 Dec 2026 16:34:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797006848; x=1799598849; bh=DtY0SgD/bwUNRtjFMTT1UWU0
+	JCvt+hob9ztlT7m4j5w=; b=JD3HeCdDksj9pPydxOGHAYvt7dOGO9Z0711eSPXk
+	wfNAHRyApvTOsabwXBsUWuKvpWCoXRie9oA63xMhq4lVkEw0VVx13eO5nQ1o9j0G
+	Et+TY9F0xeD7jmMwj+IFpRycJVEcDw4ZxXsMT82NijGmkbTyBQ1P2sHFgLNZ7iqH
+	8vihwvAnLMIJawJ6apH9ngFO2cfGtJUGOegR49oP2EadK4wjCEYxX7K9Sm++6uK3
+	9oDT9IxW5GrLeLhWW8g0VpYhTHTqrEp+L+Fz6ZYSEuot2rZfVD6JqHDqTN0a6Ika
+	1uJddYqfhi6/7VqCS/nlXon2dRI59Jr4IL3o1hS7o+ZOZA==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id 0RsmcSFEzwaK; Fri, 11 Dec 2026 16:34:08 +0000 (UTC)
+Received: from [100.80.227.187] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jmFX039q7z1XMYJK;
+	Fri, 11 Dec 2026 16:34:08 +0000 (UTC)
+Message-ID: <8a2c69ff-3133-42b9-a03c-1ab4ec1bebed@acm.org>
+Date: Fri, 11 Dec 2026 08:34:07 -0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -68,58 +70,50 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2194; i=brauner@kernel.org; h=from:subject:message-id; bh=7St3IZJ8tKVvQjZf06muL45IDSj3Ud/TDEgD6S4S4/E=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrHCTOXQGIBhQX9T4w0tBTSywAkrkT+sO9CQwBe u4FCkjSaWmJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxwkzgAKCRCOsFbVPuyx Lfw6D/oDX4bKcMRVMS8uiIOc5xPt5J6Qg852wDyEpkXklrmHbaW9SymoJh5u6qB5i4gsf5NO9WF 3xfo5A+wUvLy0F6enYrbaB6a68umaRcDbJ7QkF+yDLfBj7Bs+ZWTtHuc1CLLG5JR0dK2ja+rXzZ 92YkU6ppqp7Hg92oNNzQngpLQ7E88xbkrhrAbnmF7sNLLjLWES0iV/K2FihR/r1NpdwLF28onCi jxa68Gh9So9UcZtD1xj4DEEE3xc16m4RRcIigTZceEKItGMMPjy6ewv1kXhuH6kBo0UMvB07MIH 9yv264QZtr5QF3xjZ6OpR8iIhGuA8lYIBKoNTD+2YIpzlgtp4HQCvqDwyMuJwC+dAcEuBEONB7a PhTQqvKU0dgdsdMxEjFQqTpcpLvsbsa2CbNHiPB7UK941FrSjuH2uW2daPMGw8E7+rxGsgDjQjn NONSWt2wc1pyqTZqjDTVyOr0juwspIR0XoEBJB6omryCEskqRozXfZpryPAqlQ5cqveqjDJgVpy PK+/lC8G6ZdVfbTN+6F8jkYJoZ2Rq7rqgEOjWJPp3pppuXPAaYpS52UBhcjkcv+NokHf4nlvXrk u5O5vzoLECfH+cTjfft0SdflUadnFlQ+sQL/lOA1nHmA8ZQHyMf+N/NE6Mq1w7gbrR6I7UjKwXm 9sJD+bLIis
- ntzsg==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] fs: fix sparse warnings in fs/filesystems.c
+To: Christoph Hellwig <hch@infradead.org>, Mateusz Guzik <mjguzik@gmail.com>
+Cc: brauner@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ kernel test robot <lkp@intel.com>, linux-sparse@vger.kernel.org,
+ Linus Torvalds <torvalds@linux-foundation.org>
+References: <20261206214429.50817-1-mjguzik@gmail.com>
+ <axwZuFe_PVDj22yi@infradead.org>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <axwZuFe_PVDj22yi@infradead.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, 25 Nov 2026 14:03:04 +0530, Kanchan Joshi wrote:
-> This series introduces a generic interface [2,3] for write stream management on
-> files.
-> It enables spatial isolation (at sw and hw level) and concurrency improvments [1]
-> in xfs by
-> (a) steering each write stream to its own set of allocation groups (patch #6)
->     and realtime groups (patch #7).
-> (b) connecting xfs write streams to block write streams (FDP capable NVMe).
+On 12/11/26 7:41 AM, Christoph Hellwig wrote:
+> On Sun, Dec 06, 2026 at 10:44:28PM +0100, Mateusz Guzik wrote:
+>> Fixes: 36b3306779ea ("fs: cache the string generated by reading /proc/filesystems")
+>> Reported-by: kernel test robot <lkp@intel.com>
+>> Closes: https://lore.kernel.org/oe-kbuild-all/20261205021350.CpVtXk0E-lkp@intel.com/
+>> Signed-off-by: Mateusz Guzik <mjguzik@gmail.com>
+>> ---
+>>   fs/filesystems.c | 5 +++--
+>>   1 file changed, 3 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/fs/filesystems.c b/fs/filesystems.c
+>> index a09f4fd95ac0..319fd02e1667 100644
+>> --- a/fs/filesystems.c
+>> +++ b/fs/filesystems.c
+>> @@ -247,7 +247,7 @@ static void invalidate_filesystems_string(void)
+>>   
+>>   	lockdep_assert_held_write(&file_systems_lock);
+>>   	file_systems_gen++;
+>> -	old = rcu_replace_pointer(file_systems_string, NULL,
+>> +	old = rcu_replace_pointer(file_systems_string, (struct file_systems_string *)NULL,
 > 
-> [...]
+> What version of sparse warns here?  I've got v0.6.5-rc1 here, and it
+> does not while it sees the other one.  And casting NULL pointers is
+> so nonsensical that even if sparse warned, we should rather fix sparse.
+The Linux kernel test robot uses the sparse master branch and that
+branch is ahead of v0.6.5-rc1. While adding C23 support in sparse a
+regression was introduced - sparse no longer handles typeof((void *)0)
+correctly. I have a fix ready and plan to publish it later today.
 
-I've taken this now but I looked through it and the xfs bits are missing Acks?
-Christoph?
+Thanks,
 
----
-
-Applied to the vfs-7.5.write_stream branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.write_stream branch should appear in linux-next soon.
-
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
-
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.write_stream
-
-[1/9] fs: add write-stream management ioctls
-      https://git.kernel.org/vfs/vfs/c/8ecf6824c234
-[2/9] fs: add generic write-stream management
-      https://git.kernel.org/vfs/vfs/c/9454f65ce29c
-[3/9] fs: add i_write_stream, exclusive with the write life time hint
-      https://git.kernel.org/vfs/vfs/c/7d42682cc200
-[4/9] fs: handle the write-stream ioctls in common code
-      https://git.kernel.org/vfs/vfs/c/14e2f0ef38a6
-[5/9] xfs: implement software write-stream management
-      https://git.kernel.org/vfs/vfs/c/b5b2a3d2c9f4
-[6/9] xfs: write stream based AG placement
-      https://git.kernel.org/vfs/vfs/c/80ea016f4678
-[7/9] xfs: support write streams on realtime volumes
-      https://git.kernel.org/vfs/vfs/c/88d82ced5bd4
-[8/9] iomap: introduce and propagate write_stream
-      https://git.kernel.org/vfs/vfs/c/c429194dd6a1
-[9/9] xfs: support hardware write streams
-      https://git.kernel.org/vfs/vfs/c/650c832daed3
+Bart.
