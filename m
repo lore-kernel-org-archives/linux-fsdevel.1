@@ -1,72 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981459;
-	b=l+fHsGRJyIk2VrBR9FhUfiKx9l0rFeUzsMIzHI5+f8PMRy0nDmDhRJBg8LfFES8Fg43q
-	 QCVFXI7q4PWCGDAKcb+vLpEe/p9+/CkgKVfNH6q7t3TYZX2uac9F+YIUaLqGT7Uo9rtwV
-	 9yxzfie2PKjVaCqergu/6ZwJcv8s10uUvkhlTmx4VFhWqiYyyB8TNVqpZA7+IhyCCtM5Z
-	 psYOk9THvS45IyRWXHKoqpfJWflnrDC9lAr0AVoWHyvMJDRQerc/0/p2G79qC+PUUsJVm
-	 4AFwvHMk2mJ5gCtT1fydIrbzSg0D4K7Nx96KdVEQSFtKdwFAF8D0AQL0BeKSFxqTSJA==
+	t=1796983734;
+	b=1VQx8Ae98KXrQOJOdZURpyLBEIhMN6sEYZLK8pPe3X2IyPz1XeIZbqkDrCBzUHOWs+U0
+	 ThqNDw9MgJW6EG7uxcB5HK4c+MAFqpBmfqityTFZtSfm2e8cYyhfzYKikwcS9QWh5tTeJ
+	 9PA8aVcqPyz5ALybYrtvkvHiv36ZxIo+Vwm7J3VbM7h48XKbScKNXIywUr3i+qwo79Y8n
+	 wtzv9BWnhIaIl6wvnVOvWlcnuYyEnGqhxHyIYhGWcIISvAcbJ+JlFGhlPgE+F6mWmeOxW
+	 QTn9ngaHQaCvSOVY8pfgj/IdANxqtt2eT4WlQ0inLCDS7PibtCfcmoqZlgixL4gwlUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981459;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=2G49E+qArgAomK8t0Jhww0+c2TLNuNkszHwSTHuxzWk=;
-	b=4iIHtkPQj/z3aPcKVJ841y/fnFS8W5MIhT+aaIXuTHExE8qeNKkYiKemPs07Xw0edXnL
-	 xny7ktSu+2RHHOb5DEb6Ndq7mDHyyLet8or9BrVn22JYux7cxiFlObA6C63aViTr7wH/5
-	 USa4lIwK4+NzpOmfxj71pDHnNe6c4RzJ4oX4lODt6Wk3vgbjNgpNNBXmbBQZmMgavqyjb
-	 SZW75+Ei7Q53/Xz56YVW5TTgv5v6DSVNWNKdhogypAkdBlTegj2esnCDqFCVp5eiirkHZ
-	 rXxcE3i+sFm/2gRhuyezr8s1vvkH9TC2lCkMfvoruwN0l/DdA3P0HzCzXnC/1Sq2S/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983734;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Gcu0HysbPAtCfzw2lgO7Lh1xn5PuVQohBYVPCkdhi9c=;
+	b=v+o5zdZWclgPFYAb7VeCupmMa5LwnTHCuLSMXaWIKwJDPx7KMW7NJHN6JOWYhjqB+Jq9
+	 o9x1rpwrO6EuWnZ4qUp5ORrIJ4zcTkPoJtMClAzKxbpkwHM8hxMCQusW6zDNbi+7NdI0n
+	 hcH8mjlhl1m2Vw2W6MRbXhbhY3A/UMGkMDReWmc0v3ZaKgPnsHnIQ9e/I9mZPEoNvxx8z
+	 ijteLT9nndiHuphXfB6BluDc6wE79unDnpwf7ofMtrRXP4sjzx7690O0LQHbzgSlwj78I
+	 YxpZZOs6EptVNjCLk25cgPa4yTq/Jdej6yrGq7X+6JFKc9MJN6s3BJ+i972c5fUbbUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=h8HV2USv;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Ll1hmkU4;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XU4UiNL7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FD3B606A336;
-	Fri, 11 Dec 2026 09:30:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FD3B606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0D2A606A325
+	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 10:08:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=h8HV2USv;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Ll1hmkU4
-From: John Ogness <john.ogness@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796981456;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2G49E+qArgAomK8t0Jhww0+c2TLNuNkszHwSTHuxzWk=;
-	b=h8HV2USvmSK7XmwB/BirgY5v29LFxhjd1zWXt9wsEF1gH2mhX8LnyR7iTv//deSD1VLzfE
-	/n1UtypglsWMOcoFksVkOhsz6MEpqMon5NuVvoOEnvxJ+qNxcvhAYBreV0zPCPhDl8O5A2
-	9W7d4XNm4haBN/0EeB1tw3sbTEL0tSaMNaKDfqEH3M72NSig57Jzzl9XcAxy/r7fX9h97h
-	hYeBRg/ysPkMJ6HtnCNBQtwyAPXqKKt0RoZeJrSVgjmzWWX4rEP1YgIwtRt0hh0gdQHpJQ
-	kLOMOqWXPpaj2dBq1k+GAf+VD5sBcWb3W9kHHreGDv3oBIKhGPenWhzdL7QGvw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796981456;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2G49E+qArgAomK8t0Jhww0+c2TLNuNkszHwSTHuxzWk=;
-	b=Ll1hmkU4tT7OQjMntJAWor9p8cCktVW8VRIqgamdaT8DQfd/j1Mxw+8bd7YSb/ZB1iLAgA
-	75d75LbSbqz3PZBg==
-To: Randy Dunlap <rdunlap@infradead.org>, Chris Down <chris@chrisdown.name>,
- Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Petr Mladek
- <pmladek@suse.com>, printk@lists.linux.dev, kernel-team@meta.com
-Subject: Re: [PATCH] docs: filesystems: proc: Document the nbcon flag in
- /proc/consoles
-In-Reply-To: <6acc98a8-c73e-4a76-923f-8f6dc4a7bbe9@infradead.org>
-References: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
- <871p7pzbn8.fsf@jogness.linutronix.de>
- <6acc98a8-c73e-4a76-923f-8f6dc4a7bbe9@infradead.org>
-Date: Fri, 11 Dec 2026 10:36:56 +0106
-Message-ID: <87o6asw4dr.fsf@jogness.linutronix.de>
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XU4UiNL7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD59F1F0093B;
+	Fri, 11 Dec 2026 10:08:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796983734;
+	bh=Gcu0HysbPAtCfzw2lgO7Lh1xn5PuVQohBYVPCkdhi9c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XU4UiNL7sXMoNRVIVTTZ0VNos+dgdw1evZtqJCKRo3I/xmekSpBy5XrcPJUSKePd/
+	 ISm+vsf6W/2aVei+4aWmJRuMVOQusz2UWNdS28wHvYg9gLTTJuMX/27M71uQkEKIpK
+	 bA6/7BcDEHfBVSBAMQ4bIbzsTPHiLNbF7d+vzdRw=
+Date: Fri, 11 Dec 2026 11:08:50 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Tejun Heo <tj@kernel.org>, linux-fsdevel@vger.kernel.org,
+	Shakeel Butt <shakeel.butt@linux.dev>
+Subject: Re: [PATCH] kernfs: fix a race on the count of mmapped files
+Message-ID: <2026121137-clapped-settling-7e64@gregkh>
+References: <5b475a8cf2754be4ac84cff41030c097.1@linux-foundation.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -76,45 +53,57 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <5b475a8cf2754be4ac84cff41030c097.1@linux-foundation.org>
 
-On 2026-12-10, Randy Dunlap <rdunlap@infradead.org> wrote:
->>>    > cat /proc/consoles
->>> -  tty0                 -WU (ECp)       4:7
->>> -  ttyS0                -W- (Ep)        4:64
->>> +  ttyS0                -W- (EC N  a)    4:64
->> 
->> What example are you using where CON_PRINTBUFFER (p) is no longer set?
+On Thu, Dec 10, 2026 at 09:23:13PM -0800, Andrew Morton wrote:
+> kernfs can leave a file mapped after the file has been removed.  A
+> process which has mmapped a sysfs binary attribute keeps access to the
+> memory behind it after the driver has removed the attribute, where it
+> should get SIGBUS.  The same race can also fire the WARN_ON_ONCE() at
+> the end of kernfs_drain_open_files().
+> 
+> It is unlikely to be hit: two processes have to mmap or close the same
+> file at the same moment, and the window is a few instructions wide.  I
+> know of no report from the field.  KCSAN reports the race.  With a delay
+> added in the window, the mapping stayed readable after removal in 20
+> attempts out of 20, and the other ordering fired the WARN_ON_ONCE().
+> With this patch the same tests get SIGBUS and no warning.
+> 
+> The cause: kernfs_open_node->nr_mmapped counts the mmapped open files of
+> a node, and kernfs_should_drain_open_files() uses it to decide whether a
+> node which is being removed has anything to unmap.  kernfs_fop_mmap()
+> increments it holding only that file's of->mutex, while close and drain
+> decrement it under the hashed open file mutex.  These are plain
+> increments and decrements under different locks, so an update can be
+> lost.  A lost increment leaves the count at zero with a file still
+> mapped, and removal skips the unmap.  A lost decrement leaves it above
+> zero forever, and the drain finds nothing to do and warns.
+> 
+> Make the count atomic.  Taking the open file mutex in kernfs_fop_mmap()
+> would also do, but that nests it inside of->mutex and mmap_lock, which
+> nothing does today.
+> 
+> Fixes: bdb2fd7fc56e ("kernfs: Skip kernfs_drain_open_files() more aggressively")Cc: Christian Brauner <brauner@kernel.org>
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Shakeel Butt <shakeel.butt@linux.dev>
+> Cc: Tejun Heo <tj@kernel.org>
+> Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+> 
+>  fs/kernfs/file.c |   13 +++++++------
+>  1 file changed, 7 insertions(+), 6 deletions(-)
+> 
+> --- a/fs/kernfs/file.c~kernfs-fix-a-race-on-the-count-of-mmapped-files
+> +++ a/fs/kernfs/file.c
+> @@ -23,7 +23,8 @@ struct kernfs_open_node {
+>  	atomic_t		event;
+>  	wait_queue_head_t	poll;
+>  	struct list_head	files; /* goes through kernfs_open_file.list */
+> -	unsigned int		nr_mmapped;
+> +	/* incremented by mmap, which does not hold the open file mutex */
+> +	atomic_t		nr_mmapped;
+>  	unsigned int		nr_to_release;
+>  };
 
-I am fine with the removal of 'p' in the ttyS0 example.
-
-Reviewed-by: John Ogness <john.ogness@linutronix.de>
-
-(more below...)
-
->>> +  tty0                 -WU (E   p  )    4:1
->>>  
->>>  The columns are:
->>>  
->>> @@ -1685,6 +1685,7 @@ The columns are:
->>>  | flags              | * E = it is enabled                                   |
->>>  |                    | * C = it is preferred console                         |
->>>  |                    | * B = it is primary boot console                      |
->>> +|                    | * N = it is an nbcon console                          |
->>>  |                    | * p = it is used for printk buffer                    |
->> 
->> And this description of p is pretty bad. It should be something like:
->> 
->>    |                    | * p = it is replays printk backlog on registration
->
->                                   it is used to replay ...
-> or
->                                   it replays ...
-
-I would appreciate it if you could also fix this.
-
-    "it replays printk backlog on registration"
-
-looks good to me.
-
-John
+Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
