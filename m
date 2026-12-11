@@ -1,96 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998954;
-	b=l9iPFXryr+BoZA3jjtiMtW6cwUzjTuYZ9HwnOJFKTqiEVsY268RAJ+jLO699QcbaAqst
-	 CEqkzaFzZ/IteO2bBcaSQF4jRCkcJDBjxR71iY3MQOTRqfPb1fUQ+VHyzZ6RgG5uQghlP
-	 HL4ojcGi4Ej5rJrZfNRWLtWL1KfUwaw4S1Iv0unG6UsDt8OaxPxrGXJik6afDrX11fvH7
-	 CANFVzj/FW3+gNzUGrtAjwi4x3TT6pBg3nGUQDK3ZRD7ob0uXBABoBvW1bZD7RSVOP1Fd
-	 HBi5AkA9wN/Rl++KuWIfGGtFc5UlXfvDjxCXlBdMtv+IVHEArl6gnyiGBqu9eretW9g==
+	t=1796998958;
+	b=4+sleFru7ono194HtNyb8bWWv8OVo6V+UOjn4XDffHx4gHEsLvxNcq+c2NZcAFXYe14J
+	 Qgl8Yijf2A1Dlc8CozzCB4A+o+ChX0nTlN+z7o9Uo4TXshpu7McIwtOiWRX8QpI4gB5o5
+	 sM/wxy4UEcij+SV5Cedr1+XUkXZ5UTzc5Ozmru+YLfiiWQY9VeBpGVJ46DkIUvkYqocla
+	 a22XV0lP6F6AexOEAuODYRycxol38zVOc8e+KTBgYH3iWQcOOR+sT1kQzzVQp3WM4jE5i
+	 qts5Po60d6hNr4ibgHzsW1GKzMmlFvYkdoE1ByMeCAnp4d/gT3PeDBsZrOu91xe0vwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998958;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nqj0/EIc9wWaSBVtSOVcMK/X+1pIrMlO23DAKzTO+1c=;
-	b=SqgrM6X9+CfnE8CCYI2UDf+7NcTjmPJ6ChP6Xmm8PWsv6n5nLWuVqtN8gWx13hA6iz7M
-	 11ryKPAjZ0rqIW3dbyR+nBAvS9O/CuNqUHGWNjnlNw2s8hs2teGtXvQf0XlK6zYjDGt3x
-	 vx+PMELe+LqUhVZz1/J8V3N3oW5nkn7UfkfFrOiCvAaGbmEEKfy2buY8B0H0N/8KhELYQ
-	 YKAJ7bV3t1j8SDnRD+ScGlXR1Yzuq2ESJUZhIrds4j43amFkslcqRHiH8cZ1Q2UjkRina
-	 0nWtWEiqqRj9AOG9+U4p9TNy8Wk7JD5TBabCLa1xDRxxtoieL42OLif0qDGJ0Tw/Dkg==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wC4iUfHiWXfPnGRpZpgSptYfBeXUQzpiMc0xlvSh4ws=;
+	b=JAyjJt08HJA0uoa/hOYOgB+DVjGFSEJcyjLirgyGIPjDTmZ5s9YzovqaNGjDOu/z32Pn
+	 1UyXLFFkQLywxtJuMZoeSniz8mC+xpvu1hNpyWcy7ZuzR1aIjB10n1VYl7JatPLmoz3DZ
+	 XqtvxQ8ZCYR+sETe8CbWdiGbv7CZ/BRIraAZn7iQGNFAE3tCrFOwyaYxGrWD118u72Zlj
+	 UFB9qY8SlPFL+XaPjvP4n74tYKzbvxE04PCrlxXplLNL+8oVb5WSBepsPBta2MtM6o67M
+	 7HF9/w52YROhM/YeNicRLfdVzUbOjRnBPUgvPcTP783Dx0TlLtMG67H+J6oohXevUsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YiM1Q5+1;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TeD51C+I;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C168606A327
-	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 14:22:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C168606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43282606A330
+	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 14:22:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43282606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YiM1Q5+1
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b589050416so1590475c88.0
-        for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 06:22:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TeD51C+I
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so946946c88.0
+        for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 06:22:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796998953; x=1797603753; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nqj0/EIc9wWaSBVtSOVcMK/X+1pIrMlO23DAKzTO+1c=;
-        b=YiM1Q5+1Ccwz3/UjBsnI5Iuzmx8TpeR47QGBs4AG/t49xZJdyN2QUymJYsKSBDxNnX
-         wpVaRqBDiVjb5aRcKMwqXF6zbaN+e0L/y75EF+EefWcb5VOcgdUgKiW3S+0KE01uKvXJ
-         sfnxN4x3ecMjTCR1dIJUvKd9MVaX82wE+0+/F1Q1u/8xX5t4KY4mHIIL6EOEkRimAElU
-         gssmWmYrr7fkDnhx3zJlgQjpzk4KE+TP5bFNIl0x1Lqs7/yzqOvIk2YXm0H5BUX87gs6
-         ERz9eCc3NPqe/MA020Ra5v5qUcpb0DoXicB+VOZPf71ZXF+z7Egp+KzP469M24fWGJrV
-         ANCw==
+        d=gmail.com; s=20260707; t=1796998956; x=1797603756; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wC4iUfHiWXfPnGRpZpgSptYfBeXUQzpiMc0xlvSh4ws=;
+        b=TeD51C+IHb+s3/3Zt2C8Pgs1rOnvUC5hDP9gJHuzks2yV5xqUYsQkO3zBHWXHcpL0S
+         +j03a3NwUYroFqGT61XzJzSSyMn7Ylw03zPn7HJQiQnrOPVQUbrhXn/cRopCFkiO82wX
+         vonOYXoQSNdlMeCo6CoRgaUPsKAytwv9GZldUJnpE52zN8LNZxkPCWhJyGBN1P2bOieM
+         C7v/fEr/atFEcG/uff4lJTAEU/HLtyZmXIQoZ+MdQPpMlK/PovLzTNuKNuNi7x70sOMg
+         hLQUKsz43rDJBJ5ruCI+MZGeS07hWQctvag+4eAotNinFI/wurf/3kkC5Iz/vPxlUizc
+         nrYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796998953; x=1797603753;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nqj0/EIc9wWaSBVtSOVcMK/X+1pIrMlO23DAKzTO+1c=;
-        b=nK9jbnGE2DpsvlVYtpfolImsvD9wgUOILP85DiIRhjDQiUIYIyWlaFH1lVUTV78Pm8
-         jEsU8V3ckezZrJE4CNYDgEZaepPbr88KdfgD/v4CAQSbXlHnD0jkHSaBeq/PSFPf9c7m
-         i5o6qHnCXjevU8daEpBeRXjHevf3ucWrXg9aFF4qKQ8lvGnFxOisjKsptZlyFT1ioxjD
-         wVs7tHf+f3LC03Z2U8zLSRVxix+SYVVOOfKOT5075/7V/DOAFFnqHLEOJlfa4QH/HGW3
-         kAaWu3kv1mNleG0cC/SDYYVxcyLjTaG8aiWhyraJ+Le3q1RUDe3MH6pejrp4Q+mrZDgs
-         IUNQ==
-X-Forwarded-Encrypted: i=1; AL+hErGuIaaGv3U3HXuiv0OhlcL1W+TYH26S3VMVMiSnUT037heJEYOJgu9E8qWwiuRSaQXiOHVeVI0HOCbmZLNc@vger.kernel.org
-X-Gm-Message-State: APuU4Z8hsxnvKdZv/Qxjoygxa3wbCY61841cYWIW8yXB1SqSjCwOk70r
-	3RoeDPBU/fEAb7FvxtEysLNxeE2OKTol9QGYcARuX3tuYxDFRnbaE7rZ
-X-Gm-Gg: AZFdTZdVvs4lpodIcpfie4d+51YIKHw6L/VHhpBKMZ5+Q8l37571Qvrj33rcuqYPMO+
-	Hg38YQvSJyN0M6oeMqibRzVr2WpTLDh/KmXXAwTGNSgyAuq7sjMpVjr/hATUtKgIOkQeQL+ljKA
-	ohrv+zB8yLXJYX3tggZ0TdFYR3pK62xmRs4VJ0f6qafTkN492Nm+fSPQFAjnB6jZkWwweZhOYrR
-	4vukUNZ1D6YQNPDVtMdlK5enDxTSt8OxGQAHJQW3rUilupCJvhX15Us/ZIhYp7vHK8QWsoV9/VY
-	Tv+IfQ/qJ0Z/OuvBqzgoBSRpi9svcoMGetpVtrxFrEnTUFCtMf89i6a2vjj8rxFFrfY6+v+LdeK
-	6cvOepbl0zGRJR0fAvmZDrII59g7W4Zdh6Xe+P6lFdMOflAnSpV3hCyHhQUMAayLF1PkBmmI4TH
-	eCgK7EV+NT2/ypb+5kgrLK7gsCYUhgZPxbDA4UoYQZjVsCEeCE6KexnMI2NuwJnKVevitNc6BFN
-	O6C19IYscPeKsddsfYOEHz7KsXtD9+vaXwrrMIQUaPxbX1thqb6FdrGpekkQ+3Gs9XLJSmNm2Ku
-	a1rGprfi4lGZT5LAC7SLOmZx2dxXXBhxZvzx95XF5meTFhFs76G34Aws7WkEXC6lUzcib7XUoSn
-	P+Nqy9WeKpr4Spw1fbAgqkpg=
-X-Received: by 2002:a05:701a:cc91:20b0:1b5:c931:c2e with SMTP id a92af1059eb24-1b614ec2d06mr2312339c88.17.1796998952214;
-        Fri, 11 Dec 2026 06:22:32 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796998956; x=1797603756;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wC4iUfHiWXfPnGRpZpgSptYfBeXUQzpiMc0xlvSh4ws=;
+        b=iEIxeWJPTmOns+9NS65+TijjazwJRkGk+0+ewXvMJw5nnK5p4zhUQvvNlEvP0gjoAm
+         uPxiEPkRbttNaDOAzXp0SUUtxpmSTHNnF4id91xd+WuOZRvZ0dX2EK60YJmOOZjE+P7d
+         gXutw0lDf55NNgC6K4MuEvwvgQcnR/L0nM5ztqTp9VyeLLfegvsHrxbrdUvdz9KB2Fb4
+         UsMtBhYc70J2dvYaeQ7SGS56rcjPUFVn/FME4ow2t0JfgtXIbm0/RYjWlgBgbFfyKHf0
+         Z7pUKmcLbTIF1whcyymWO1esqzF/AcEx3v02V2mDXx3cyC4RjIYO0PX5tHMEKiu/eK/G
+         71xQ==
+X-Forwarded-Encrypted: i=1; AL+hErGe5B93VBnXtCixjHsU2MCG0pwiT0DQkOuV4sp1B4DHIjKDcDcFdBrdSMf2d3vsxed6SB0KBSFn156KSCu5@vger.kernel.org
+X-Gm-Message-State: APuU4Z/8lw3XhVOPsW1v+h8CzrmXDcRB2N4lib92bD0uBQ7uXKh8uSbh
+	8+uxSyo4NqBq/xNBjtXf5CVq9XC78W2caGw2t8leoivStQONJs8aQ+ur
+X-Gm-Gg: AZFdTZe6EDMaLwEwl+73lXVYgcCsg+61eZoHDIQyjjg1/zPRKOH3a9Q6KUc8j63P2vh
+	Z5pAV6MvEafHyFu/OBk6w7Lv8n5vtclXT8BHXp+u2PCBvIvteR6c/itCi5OQ1ROGova9xXxPRFK
+	2tbgC0JScx7QG4f7QOKKnMo1BP18+OvicovOqVHxZ7mTIsU9Dnmag9PcWtr/BZH7Z2Hfx20iozH
+	plLFIsFvtUKYFZLYn9viKFBr6bgLPaC9s7F7l3ozTQpGZc/1HG/iJ5m2NvHz6mrvTidy7zHfblw
+	1Sw3XzoTDsf81IjU82NE73zdtRTjqgSxBG99+Wl0aduT/ERSwXui9axootpebzFOAIuT2ltlJTW
+	7SsE630N0UehsPfXWQmGb6Ho+3Uy7DNekPXMBaZ96GRdi4TJsQhJIJB+LGeyK2m82n3FgU4qeOl
+	06/Y9MJ1VOpiHYXsPbJv53eaap1nZJt0+oClW14mgt/wF6uhBFBM+0woNsr7ebzs6cuy97Gt186
+	g0GvtpgfLW2WNNk2kuCG2V2TJyhuRZUZzVIZRnNn38g8Nizqai0eiVM4M5g19gqlne8lDypWRGE
+	/J91sN9+J3TD7KCOTtqp/3y1SrJmImpATt32DgxgJp+PtoxffSDJ+p3CNtjh5bWdNyNNDO3FJBT
+	aDhUxx6lXHu8mpMKUQfj+tyQ=
+X-Received: by 2002:a05:701a:cc91:20b0:1b6:137f:e2d3 with SMTP id a92af1059eb24-1b614e0f49dmr2326194c88.41.1796998956320;
+        Fri, 11 Dec 2026 06:22:36 -0800 (PST)
 Received: from localhost.localdomain ([2804:7f0:b101:e75a:68b3:965b:6ae8:f2fd])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c3c203sm7324374c88.13.2026.12.11.06.22.30
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c276c1sm6235615c88.9.2026.12.11.06.22.34
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 06:22:31 -0800 (PST)
+        Fri, 11 Dec 2026 06:22:36 -0800 (PST)
 From: Joas Antonio dos Santos <joasantonio108@gmail.com>
-To: almaz.alexandrovich@paragon-software.com
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
 Cc: Joas Antonio dos Santos <joasantonio108@gmail.com>,
-	ntfs3@lists.linux.dev,
+	ntfs@lists.linux.dev,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] fs/ntfs3: reject restart table offsets inside the table header
-Date: Fri, 11 Dec 2026 11:22:26 -0300
-Message-Id: <20261211142226.51573-2-joasantonio108@gmail.com>
+Subject: [PATCH] ntfs: reload the extent inode array after retaking extent_lock
+Date: Fri, 11 Dec 2026 11:22:32 -0300
+Message-Id: <20261211142232.51609-1-joasantonio108@gmail.com>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <20261211142226.51573-1-joasantonio108@gmail.com>
-References: <20261211142226.51573-1-joasantonio108@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -102,25 +100,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-check_log_rec() validates transact_id and target_attr, which are byte
-offsets of entries in the transaction and open attribute tables, with
+map_extent_mft_record() reads base_ni->ext.extent_ntfs_inos into
+extent_nis under extent_lock, drops the lock to allocate and map a new
+extent inode, and then retakes the lock to check whether another task
+attached the same extent in the meantime. That check still walks the
+extent_nis pointer read before the lock was dropped, up to the current
+nr_extents.
 
-	(off - sizeof(struct RESTART_TABLE)) % entry_size
+If another task attached extents in between, the array may have been
+reallocated and the old one freed with kvfree(), or it may not have
+existed at all when nr_extents was 0, so the loop reads freed memory or
+dereferences NULL.
 
-The subtraction is done in size_t, so for an offset below the 24 byte
-table header it wraps around. For 8, 2^64 - 16 is a multiple of 40, so
-transact_id = 8 (and target_attr = 8 with 40 byte attribute entries) is
-accepted. The offset then points into the RESTART_TABLE header itself:
-with an on-disk table that header is treated as an allocated entry and
-overwritten through tr, and with the default table
-alloc_rsttbl_from_idx() walks the free list starting from a header word.
+Reload the array pointer after retaking the lock.
 
-transact_id = 0 was already rejected; reject every offset below the
-header.
+Found by code review; build-tested only, not runtime-tested.
 
-Found by code review; build-tested only.
-
-Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
+Fixes: 115380f9a2f9 ("ntfs: update mft operations")
 Cc: stable@vger.kernel.org
 Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
 ---
@@ -128,36 +124,22 @@ Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
 Notes:
     Found and fixed with the help of an AI assistant; I reviewed the analysis, the reproducer and the fix.
 
- fs/ntfs3/fslog.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ fs/ntfs/mft.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index 68a43c389ed9b..0a9a3357af4b1 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -699,10 +699,8 @@ static bool check_log_rec(const struct LOG_REC_HDR *lr, u32 bytes, u32 tr,
+diff --git a/fs/ntfs/mft.c b/fs/ntfs/mft.c
+index d2852fc68838c..6721e107e7efb 100644
+--- a/fs/ntfs/mft.c
++++ b/fs/ntfs/mft.c
+@@ -350,6 +350,8 @@ struct mft_record *map_extent_mft_record(struct ntfs_inode *base_ni, u64 mref,
+ 	}
  
- 	if (bytes < sizeof(struct LOG_REC_HDR))
- 		return false;
--	if (!tr)
--		return false;
--
--	if ((tr - sizeof(struct RESTART_TABLE)) %
-+	if (tr < sizeof(struct RESTART_TABLE) ||
-+	    (tr - sizeof(struct RESTART_TABLE)) %
- 	    sizeof(struct TRANSACTION_ENTRY))
- 		return false;
- 
-@@ -726,7 +724,8 @@ static bool check_log_rec(const struct LOG_REC_HDR *lr, u32 bytes, u32 tr,
- 		goto check_length;
- 
- 	t16 = le16_to_cpu(lr->target_attr);
--	if ((t16 - sizeof(struct RESTART_TABLE)) % bytes_per_attr_entry)
-+	if (t16 < sizeof(struct RESTART_TABLE) ||
-+	    (t16 - sizeof(struct RESTART_TABLE)) % bytes_per_attr_entry)
- 		return false;
- 
- check_length:
+ 	mutex_lock(&base_ni->extent_lock);
++	/* The array may have been (re)allocated while the lock was dropped. */
++	extent_nis = base_ni->ext.extent_ntfs_inos;
+ 	for (i = 0; i < base_ni->nr_extents; i++) {
+ 		if (mft_no == extent_nis[i]->mft_no) {
+ 			mutex_unlock(&base_ni->extent_lock);
 -- 
 2.39.5 (Apple Git-154)
 
