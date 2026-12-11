@@ -1,47 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796966595;
-	b=vlehCXR41SeRM2hBL8sc/QfShMbaL+NVqw83znDdtlcrdOXrT5uLiAJZyA5Vvo3EcIf+
-	 v3SJje09G8/berSo6bUCFvOkH9eTOJLNhz6axIL2x/ZrxCX5/j1oyw9vwPNAxaW7T4xU/
-	 vPwoxiA9e3h7ugdao4P/CN62gI7/B46n1p/RbZKsqU0KeDK9rBmHuoM0zlmcnJ1sWmSrO
-	 J3XUHSHOXyQnSxM3ClYsco+bsPaiFRQeXp6GHEurTHVt5KcJXaiCIQXq6mH7lc2h+kxmR
-	 MJbqOwRaQetKlsjZSkd//pp5LX0e/xDGrd1HQZ9zNu5WcI5voecmiO67oX/vFfgY4qg==
+	t=1796972289;
+	b=NFlflsHtPRZ48bNlEJRLQ+D6PhowcVeLMIUUQ1Gl5LL8WMk8wbScoLe0B4793L/LxXXP
+	 EKdfPVuT++1AywVjtNZj/nZQhof+QMgGYX7Ex8x0t4RcHY6J/M2tJMgWoKUawiZXeW7x0
+	 3L09/nvIXOQT5YhA0R3uQBiNcq00z1wKJTLEapVuHahFdOkctVnDCACS8PiWAYkzqZ8T/
+	 J6VrGqSCNmdDkoj5IfQDEfnPK8eWWoVY/LUJg8P/9AyhSevPdr50RqUzK2iiIsDJmO9Hl
+	 jjByhxedeS3INTDFsuC8pbqVV90YfgZ7P2/o7DK7x8XAKy2TwXmkeBnz2frMvY/s+gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796966595;
-	h=Received:DKIM-Signature:Date:To:Cc:From:Message-Id:Subject;
-	bh=eNmvKgbA1s2cdz7q4X3OcZRxMAkOT6ciUVk2/4Q8ur4=;
-	b=Kz8KE5zz6YDRx8pInIOnFYVCl94pRrxDkDmGyYYm14G7i7mDMvOMhAfhcpTR+8/1TPWm
-	 CRFYyVhXYU4bTIK00wpOqbg49T6sdzU2wTImEfh+/oE8UO5cxdc5Fjf0paAio4MFFEvsd
-	 QRO+qv/dee7JGFQ2kWE+YXsuTC2b5sZdbMcCvPqRyPgyQNd5EdDXhZg58zJ9ANRkPtcPz
-	 u2V3uwEBxZ0dIAYMzEybrDaZBV4eTtGoFn6AY8F5WIwWCHJuULKgMAf9qsckMoe3wG6Ob
-	 XbfZ8AexQ8jmLQpJ/gFEjZB6QnGxkVklckURVsSfZi5kmwaHptpP7Tk90vcQ2PCXD8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972289;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=PDS+BDAvVONwN1iOzvMFpy0ia/7w1KnwT1YtmIKVcDQ=;
+	b=hnjzg6Gsvn0SOONe08DYaYVXb6QvsfPu4eMsP8AYof2vsrCD7U7gnhck1bCDc9L4DlNC
+	 k8wdp+G11SPC5Nf3W7yyvBGz5+q0lyNCE2p1MLIffY/T2vO9MQkmXHWKxYVQARG3XmWBc
+	 ZuoQOSLIJRqrOxlOFz8Jaiyujaq7ZIDafcub13kQSsuzz2GhcUF1TgIm5PEseMp3mTksT
+	 CQBdhZ6y1h0boTeKvUZn8rBLF/A9SwkWtcc/nyKlnet5weJcCvh1TVcIeag4owapAysCL
+	 EEGay6FBMwPyNkRCA1rXUJS4wRjPD6F3oBOQ5IzPc8ksUPI21OSEMwyBNnQpb2SIAQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yhdOaQBb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B9A606A31A
-	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 05:23:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yhdOaQBb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E59211F00A06;
-	Fri, 11 Dec 2026 05:23:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796966594;
-	bh=eNmvKgbA1s2cdz7q4X3OcZRxMAkOT6ciUVk2/4Q8ur4=;
-	h=Date:To:Cc:From:Subject;
-	b=yhdOaQBbY/JNMOOpPgkkCp593we2PdqYnnkRc7RXkLRF20xmY7kjqLod4iCMOnK76
-	 eKKfhFtbVJV3IlVX6DBV8fxZlyMOBIW4R7p+l1Viz2IjFRFrQLslAmbuEgaZKePCIm
-	 53QELeye0mm8L6NduFBDTzWJL+3x5ef1IYZ2V6EQ=
-Date: Thu, 10 Dec 2026 21:23:13 -0800
-To: Tejun Heo <tj@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-fsdevel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
- Shakeel Butt <shakeel.butt@linux.dev>
-From: Andrew Morton <akpm@linux-foundation.org>
-Message-Id: <5b475a8cf2754be4ac84cff41030c097.1@linux-foundation.org>
-Subject: [PATCH] kernfs: fix a race on the count of mmapped files
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CAE1606A31A;
+	Fri, 11 Dec 2026 06:58:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CAE1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 212BC68BEB; Fri, 11 Dec 2026 07:58:04 +0100 (CET)
+Date: Fri, 11 Dec 2026 07:58:03 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Chris Mason <mason@kernel.org>
+Cc: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Dave Chinner <david@fromorbit.com>, linux-fsdevel@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>, Mike Rapoport <rppt@kernel.org>,
+	John Hubbard <jhubbard@nvidia.com>,
+	David Hildenbrand <david@kernel.org>, Peter Xu <peterx@redhat.com>,
+	linux-mm@kvack.org
+Subject: Re: [PATCH 1/2] xfs: don't retry unaligned dio on every -EAGAIN
+Message-ID: <20261211065803.GA27134@lst.de>
+References: <20261210190441.31702-1-mason@kernel.org> <20261210190441.31702-2-mason@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -50,97 +51,48 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210190441.31702-2-mason@kernel.org>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-kernfs can leave a file mapped after the file has been removed.  A
-process which has mmapped a sysfs binary attribute keeps access to the
-memory behind it after the driver has removed the attribute, where it
-should get SIGBUS.  The same race can also fire the WARN_ON_ONCE() at
-the end of kernfs_drain_open_files().
+> diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
+> index f7e474161c224..1f30aa923d4a4 100644
+> --- a/fs/xfs/xfs_file.c
+> +++ b/fs/xfs/xfs_file.c
+> @@ -920,19 +920,31 @@ xfs_file_dio_write_unaligned(
+>  	if (mapping_stable_writes(iocb->ki_filp->f_mapping))
+>  		flags |= IOMAP_DIO_BOUNCE;
+>  
+> +	/* xfs_file_write_checks() can shorten the write. */
+> +	count = iov_iter_count(from);
+> +
+>  	trace_xfs_file_direct_write(iocb, from);
+>  	ret = iomap_dio_rw(iocb, from, xfs_direct_write_iomap_next,
+>  			   &xfs_dio_write_ops, flags, NULL, 0);
+>  
+>  	/*
+>  	 * Retry unaligned I/O with exclusive blocking semantics if the DIO
+> -	 * layer rejected it for mapping or locking reasons. If we are doing
+> +	 * layer rejected it for mapping or locking reasons.  It only rejects
+> +	 * IOMAP_DIO_OVERWRITE_ONLY I/O, and that can only start over if it has
+> +	 * not used any data yet.
+> +	 *
+> +	 * Any other -EAGAIN is an error.  For example, GUP can return it if the
+> +	 * task is being killed.  Return -EIO instead, because io_uring can
+> +	 * repeat a write for as long as it gets -EAGAIN.  If we are doing
+>  	 * nonblocking user I/O, propagate the error.
 
-It is unlikely to be hit: two processes have to mmap or close the same
-file at the same moment, and the window is a few instructions wide.  I
-know of no report from the field.  KCSAN reports the race.  With a delay
-added in the window, the mapping stayed readable after removal in 20
-attempts out of 20, and the other ordering fired the WARN_ON_ONCE().
-With this patch the same tests get SIGBUS and no warning.
+The XFS overloading of -EAGAIN is a bad enough and we need to fix it,
+but gup randomly returning -EGAIN and propagating it up looks like
+a real problem.  A killed task should not cause -EAGAIN and this probably
+create problems for tons of callers.
 
-The cause: kernfs_open_node->nr_mmapped counts the mmapped open files of
-a node, and kernfs_should_drain_open_files() uses it to decide whether a
-node which is being removed has anything to unmap.  kernfs_fop_mmap()
-increments it holding only that file's of->mutex, while close and drain
-decrement it under the hashed open file mutex.  These are plain
-increments and decrements under different locks, so an update can be
-lost.  A lost increment leaves the count at zero with a file still
-mapped, and removal skips the unmap.  A lost decrement leaves it above
-zero forever, and the drain finds nothing to do and warns.
+Can we please revisit that design decision in the core gup code?
 
-Make the count atomic.  Taking the open file mutex in kernfs_fop_mmap()
-would also do, but that nests it inside of->mutex and mmap_lock, which
-nothing does today.
+AFAICS the real issue here is:
 
-Fixes: bdb2fd7fc56e ("kernfs: Skip kernfs_drain_open_files() more aggressively")Cc: Christian Brauner <brauner@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+b2a72dff85fa ("mm/gup: have internal functions get the mmap_read_lock()")
 
- fs/kernfs/file.c |   13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
-
---- a/fs/kernfs/file.c~kernfs-fix-a-race-on-the-count-of-mmapped-files
-+++ a/fs/kernfs/file.c
-@@ -23,7 +23,8 @@ struct kernfs_open_node {
- 	atomic_t		event;
- 	wait_queue_head_t	poll;
- 	struct list_head	files; /* goes through kernfs_open_file.list */
--	unsigned int		nr_mmapped;
-+	/* incremented by mmap, which does not hold the open file mutex */
-+	atomic_t		nr_mmapped;
- 	unsigned int		nr_to_release;
- };
- 
-@@ -502,7 +503,7 @@ static int kernfs_fop_mmap(struct file *
- 	rc = 0;
- 	if (!of->mmapped) {
- 		of->mmapped = true;
--		of_on(of)->nr_mmapped++;
-+		atomic_inc(&of_on(of)->nr_mmapped);
- 		of->vm_ops = vma->vm_ops;
- 	}
- 	vma->vm_ops = &kernfs_vm_ops;
-@@ -608,7 +609,7 @@ static void kernfs_unlink_open_file(stru
- 				on->nr_to_release--;
- 		}
- 		if (of->mmapped)
--			on->nr_mmapped--;
-+			atomic_dec(&on->nr_mmapped);
- 		list_del(&of->list);
- 	}
- 
-@@ -815,7 +816,7 @@ bool kernfs_should_drain_open_files(stru
- 
- 	rcu_read_lock();
- 	on = rcu_dereference(kn->attr.open);
--	ret = on && (on->nr_mmapped || on->nr_to_release);
-+	ret = on && (atomic_read(&on->nr_mmapped) || on->nr_to_release);
- 	rcu_read_unlock();
- 
- 	return ret;
-@@ -840,14 +841,14 @@ void kernfs_drain_open_files(struct kern
- 		if (of->mmapped) {
- 			unmap_mapping_range(inode->i_mapping, 0, 0, 1);
- 			of->mmapped = false;
--			on->nr_mmapped--;
-+			atomic_dec(&on->nr_mmapped);
- 		}
- 
- 		if (kn->flags & KERNFS_HAS_RELEASE)
- 			kernfs_release_file(kn, of);
- 	}
- 
--	WARN_ON_ONCE(on->nr_mmapped || on->nr_to_release);
-+	WARN_ON_ONCE(atomic_read(&on->nr_mmapped) || on->nr_to_release);
- 	mutex_unlock(mutex);
- }
- 
-_
+not that commit touches the unaligned xfs direct I/O code.
