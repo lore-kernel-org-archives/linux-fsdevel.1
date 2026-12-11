@@ -1,116 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992201;
-	b=LE0jDl5QTlX5Aa76E+p7XSGKw594n+4HqItoWGxSBdLJkDFz6BA1sbdnkD8TjopyQ/R0
-	 GrTAZYEALQNulictlDvCFNZhlF1paFYFipgZiCEv1JOBXHdV7A1yeosf/G6m2QXfZYQ7U
-	 jCZ92e2hl6bqvKe953J7D8Kzhe7oHE+d3LTCj7QopVWvheem62qbY+TB9oKu94274eo4p
-	 LAVknsyhfGlbwb2nzWkUwt1Lawg0hVoaN/k4GQg6p6vrnf9BFUacuSW4YoLkLXgrFAwqy
-	 5QBQ/yB9iznJdGJ6xs7VTeOfUDRgB2wElnXuJunz2p+9kQ1eR/HkeNeXkOgbTGfA9UA==
+	t=1796992917;
+	b=vFLm5IDuroJcAe1gDhHycMkijd3tUiA9o95fkeXqLX7qXOsJG5Y/T2Xy5Og9MkajNgyp
+	 TzYz/DYicwUAlJaJRyNnFOaOVK3wZsdg0RNAgOd44iVrRAO8VfDrO6rRHeP6+oZ1b5kKr
+	 vfWuYqHUMsYFP5S+nH6JilY4vGbsE6vWaGK5SZREgipaTusqjtp7TWpl7x+jT0dP28G6E
+	 gWKlXH1OFj7eeKXauew3mOf4N0ElI9fVQn1Bu6CHTOOCYFQL0bkwp+mICy60aSvXQrGK9
+	 9chXdWN/5E/w2qnnbABI0C+38KajgZ15MhXnA/iVb+CLACiR07KEfpn/DSxkcHOoeFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992201;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9TQrhWwXaP3b6BbWjaYbDe8ylV/fJqg8XgZYW8VS874=;
-	b=wjUUthiovQ//mGCeDEut+39Sv0jQkla/ArMoAz8FFjepw8MmgCRo+4Pe4ksizSxlxUqv
-	 Nq8GrpOqda0x04V29QjrFKYslw3r9RAtY0+oeql+ihvTNIP4PEmbrZ9VP8knaZhE0Ah7O
-	 uoNAl+atXZinQQ7yagJuEd1wgqJZAN36VLYsyKQVqv+uC99mFARvuSpBmkemSLXjhQLgX
-	 s6R7Kh3UzSvUhkckdLXE9it2YGE3sS5E3cE+w6g/rQpnpOPca2j1JFLX6x7y/Wjx5LbLA
-	 3iTwc8Q/ZrN8wS3UJzTuK9TTVhT+o6j/vugJMUtw1d+2owYHucQk03MiRcf47n/Voww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992917;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:
+	 X-Spam-Level;
+	bh=PViX7Kw8Sxb3gThAMmX+pSzsVyN28EIgWt7086hjhXU=;
+	b=X1Wuzj5CHOO6tpcJWmU/zRwjc3BvRiMmQEUStEWXhNiirN5VjE41ObOO0CSPQJyZND0E
+	 bc9x3mFifWIYY0O6wCOUmkOdNbFh0XPc3zUXKuuJ88ZkDOszM6ylpgsTBpnRzGVkMXIRo
+	 lcssDbgJoTa18VQBqxuLP3r/ZjR/olhrXGULJyxHauiq+Vghgd96nfq23CmBhKrQOdJZs
+	 uRAiQa55PkbJNOsb9dncy9OapjYaaJwXtphLlm7/ok9AObd5cjKORAUUaOyP2Mbr+84wk
+	 wTq4qEDR7ss7vWgaYl/ja7S73OlTIzmPQgu7CSqKpQ0GHegL76BAhVqdwug/2mwof9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGwY1yRy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=IywFrhOY;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=IywFrhOY;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C15C4606A32E;
-	Fri, 11 Dec 2026 12:30:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDAC606A31D;
+	Fri, 11 Dec 2026 12:41:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EDAC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGwY1yRy
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B96EC1F0093B;
-	Fri, 11 Dec 2026 12:30:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796992201;
-	bh=9TQrhWwXaP3b6BbWjaYbDe8ylV/fJqg8XgZYW8VS874=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YGwY1yRyq3k2+5vcgmfODNQ7SY/Ubl/wKgdVGWeuN0vTe4afDShmPHPRwFQ2zgwSB
-	 r+jhhmmv2/PTazqDcd82ZyGmbsIJYJ8vB5G06H3G0HRFR/mmPcNiiWVc2mjtkNVM8c
-	 L0OUfjE/fEa1n8FEJn7kpU48nBKIH5trSFtRGpFKjpqD8ZPiPs/Kh8J3yGJHAptMBP
-	 SzCwM5zzi8sWLeam+amJKbyTL7uRiwcTSruLETQcrTbrvguAr8Yd9nnuL7jb9CXazX
-	 9OAt5hAPb+XN/haWXValbNyCvGDZ3tMX13w8VVZTLKdg5J2jfxBnkQlhxZoKuCpy6/
-	 v1qmtYR5K0isA==
-Date: Fri, 11 Dec 2026 14:29:57 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
-	containers@lists.linux.dev, linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axvsxUYFC5hmWSwa@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <20261210-navigieren-gondel-sitzgelegenheit-0c14e6f83929@brauner>
- <axr0NyxXtY4UpjH1@kernel.org>
- <axr1IIQ1PW3blocC@kernel.org>
- <axr7BcCcQtp38e02@kernel.org>
- <axvoeawj1Ct2MGaF@kernel.org>
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=IywFrhOY;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=IywFrhOY
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 921D61FD30;
+	Fri, 11 Dec 2026 12:41:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796992914; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=PViX7Kw8Sxb3gThAMmX+pSzsVyN28EIgWt7086hjhXU=;
+	b=IywFrhOYoGt4BwFzTYbFEcL2KqXNfIa4ExaTeGpKmOUURXEa4ncn4DQcqBsIFQ0CHStDxr
+	pxM7KfKebsWBaJsac2UWLQRqH6f7neOtpGj5E31nJkwcRWGYOcC9V9+Vx8O8U2NRQnfvXX
+	vAV7WV5hR25+zQx1UeFBjyJASApi3eA=
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796992914; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=PViX7Kw8Sxb3gThAMmX+pSzsVyN28EIgWt7086hjhXU=;
+	b=IywFrhOYoGt4BwFzTYbFEcL2KqXNfIa4ExaTeGpKmOUURXEa4ncn4DQcqBsIFQ0CHStDxr
+	pxM7KfKebsWBaJsac2UWLQRqH6f7neOtpGj5E31nJkwcRWGYOcC9V9+Vx8O8U2NRQnfvXX
+	vAV7WV5hR25+zQx1UeFBjyJASApi3eA=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5BA5F134B2;
+	Fri, 11 Dec 2026 12:41:54 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id pF7rDJLvG2uEFgAAD6G6ig
+	(envelope-from <neelx@suse.com>); Fri, 11 Dec 2026 12:41:54 +0000
+From: Daniel Vacek <neelx@suse.com>
+To: Eric Biggers <ebiggers@kernel.org>,
+	linux-fscrypt@vger.kernel.org
+Cc: Daniel Vacek <neelx@suse.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-f2fs-devel@lists.sourceforge.net
+Subject: [PATCH] fscrypt: Don't limit filesystem to 8 devices
+Date: Fri, 11 Dec 2026 13:41:33 +0100
+Message-ID: <20261211124133.758578-1-neelx@suse.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -120,63 +88,262 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axvoeawj1Ct2MGaF@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Score: -11.80
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email];
+	FROM_HAS_DN(0.00)[];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	TO_DN_SOME(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	RCPT_COUNT_FIVE(0.00)[6];
+	RCVD_TLS_ALL(0.00)[]
+X-Spam-Level: 
 
-On Fri, Dec 11, 2026 at 02:11:41PM +0200, Jarkko Sakkinen wrote:
-> On Thu, Dec 10, 2026 at 09:18:29PM +0200, Jarkko Sakkinen wrote:
-> > > Or browsing source code while going to through call graph of successful
-> > > runs to be exact. Not a merit of the test since I just by chance found
-> > > it but good reference point for improving the concurrent version, like
-> > > are all the remarks you made.
-> > 
-> > It would require more time to fully agree or disagree on everything, and
-> > when I do that I use testing route rather than this route. The only part
-> > that I disagree without proper investigation at first is that no effort
-> > was done but it is not relevant and I'm fine for you think to have an
-> > opposite opinion on that. However, I don't think this is 100% true
-> > fact, that's all.
-> 
-> I'll do something harmless to work as progress meter that can be checked
-> or ignored that I'll retain in 'runfd' branch and update when there is
-> need to add an entry, or fix an existing entry:
-> 
-> 1. validate.c: this will have deterministic tests for review comments
->    starting from 2017 up to your response. It exposes couple of aspects:
-> 
->    1. If the test captures the review issue, then it is evidence
->       (note: not using the word 'proof') that review comment having
->       been addressed.
->    2. If the test does not capture the review issue, then it is
->       evidence that I've failed to capture the gist of an issue.
-> 
->    This way the effort is exposed and open for critique. It can be
->    always checked from tools/testing/selftests/runfd/validate.c at
->    'runfd' branch.
-> 2. stress.c: the stress test which I'll. I'm working on improving the
->    state graph model, and making it progressively more concurrent,
->    and doing more dynamic stuff like live mounts etc.
-> 
->    The approach is to try to do recovery on expected failure like it
->    was real software instead of unit test alike assert style. This
->    provides more interesting data from expected failures.
-> 
->    I'm right now uppgrading the test to have runfdless containers,
->    so that I can run it with a mainline or distribution kernel.
-> 
-> This way I can occasionally revisit this branch, and if someone wants
-> re-use or upgrade  e.g., NS_SET_IDMAP, then validation.c can be
-> referenced to check its status.
-> 
-> I'd believe these are for common good and fairplay goals that cannot
-> cause any harm whatsoever. This is what I'll do and submit bug fixes
-> if found during the process.
+When a blk_crypto_key starts being used or is evicted, fs/crypto/ calls
+fscrypt_get_devices() to get the filesystem's list of block devices,
+then iterates over them and calls blk_crypto_start_using_key() or
+blk_crypto_evict_key() on each one.
 
-And it is even formally a good faith approach because if there is a
-mainline race bug or anything, and I'm able to fix it, that formally
-makes runfd *less useful*, and that is exactly my target here. I.e.,
-in order to be critical, you have to find a way to be offensive
-against your own feature.
+Currently, the block device pointers are placed in a fixed stack array
+of 8.  This will be a limitation for btrfs implementation which may
+use more than 8 devices.
 
-Br, Jarkko
+Instead, let the filesystems iterate over their block devices and call
+the given functions themselves.
+
+Signed-off-by: Daniel Vacek <neelx@suse.com>
+---
+To: Eric Biggers <ebiggers@kernel.org>
+To: linux-fscrypt@vger.kernel.org
+Cc: linux-fsdevel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-f2fs-devel@lists.sourceforge.net
+---
+ fs/crypto/block.c       | 59 +++++++++++++++++++++++------------------
+ fs/f2fs/super.c         | 31 +++++++++-------------
+ include/linux/fscrypt.h | 21 ++++++++-------
+ 3 files changed, 57 insertions(+), 54 deletions(-)
+
+diff --git a/fs/crypto/block.c b/fs/crypto/block.c
+index 67df7cdbacaa..c181b05bb6a2 100644
+--- a/fs/crypto/block.c
++++ b/fs/crypto/block.c
+@@ -22,16 +22,6 @@
+ 
+ #include "fscrypt_private.h"
+ 
+-static unsigned int
+-fscrypt_get_devices(struct super_block *sb,
+-		    struct block_device *devs[FSCRYPT_MAX_DEVICES])
+-{
+-	if (sb->s_cop->get_devices)
+-		return sb->s_cop->get_devices(sb, devs);
+-	devs[0] = sb->s_bdev;
+-	return 1;
+-}
+-
+ static unsigned int fscrypt_get_dun_bytes(const struct fscrypt_inode_info *ci)
+ {
+ 	const struct super_block *sb = ci->ci_inode->i_sb;
+@@ -75,6 +65,37 @@ static void fscrypt_log_blk_crypto_impl(struct fscrypt_mode *mode,
+ 	}
+ }
+ 
++static int fscrypt_for_devices(struct super_block *sb,
++			       const struct blk_crypto_key *blk_key,
++			       struct fscrypt_mode *mode,
++			       fscrypt_device_key_func device_key_func)
++{
++	if (sb->s_cop->for_devices)
++		return sb->s_cop->for_devices(sb, blk_key, mode, device_key_func);
++	return device_key_func(sb->s_bdev, blk_key, mode);
++}
++
++static int fscrypt_start_using_key(struct block_device *dev,
++				   const struct blk_crypto_key *blk_key,
++				   void *mode)
++{
++	int err = blk_crypto_start_using_key(dev, blk_key);
++
++	if (err)
++		return err;
++
++	fscrypt_log_blk_crypto_impl(mode, dev, blk_key);
++	return 0;
++}
++
++static int fscrypt_evict_key(struct block_device *dev,
++			     const struct blk_crypto_key *blk_key,
++			     void *mode)
++{
++	blk_crypto_evict_key(dev, blk_key);
++	return 0;
++}
++
+ int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
+ 				     const u8 *key_bytes, size_t key_size,
+ 				     bool is_hw_wrapped,
+@@ -87,9 +108,6 @@ int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
+ 	enum blk_crypto_key_type key_type = is_hw_wrapped ?
+ 		BLK_CRYPTO_KEY_TYPE_HW_WRAPPED : BLK_CRYPTO_KEY_TYPE_RAW;
+ 	struct blk_crypto_key *blk_key;
+-	struct block_device *devs[FSCRYPT_MAX_DEVICES];
+-	unsigned int num_devs;
+-	unsigned int i;
+ 	int err;
+ 
+ 	if (is_hw_wrapped && !inlinecrypt) {
+@@ -118,13 +136,7 @@ int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
+ 	}
+ 
+ 	/* Start using blk-crypto on all the filesystem's block devices. */
+-	num_devs = fscrypt_get_devices(sb, devs);
+-	for (i = 0; i < num_devs; i++) {
+-		err = blk_crypto_start_using_key(devs[i], blk_key);
+-		if (err)
+-			break;
+-		fscrypt_log_blk_crypto_impl(mode, devs[i], blk_key);
+-	}
++	err = fscrypt_for_devices(sb, blk_key, mode, fscrypt_start_using_key);
+ 	if (err) {
+ 		if (err == -EOPNOTSUPP && is_hw_wrapped)
+ 			fscrypt_err(
+@@ -148,9 +160,6 @@ void fscrypt_destroy_inline_crypt_key(struct super_block *sb,
+ 				      struct fscrypt_prepared_key *prep_key)
+ {
+ 	struct blk_crypto_key *blk_key = prep_key->blk_key;
+-	struct block_device *devs[FSCRYPT_MAX_DEVICES];
+-	unsigned int num_devs;
+-	unsigned int i;
+ 
+ 	if (!blk_key)
+ 		return;
+@@ -159,9 +168,7 @@ void fscrypt_destroy_inline_crypt_key(struct super_block *sb,
+ 	 * Evict the key from all the filesystem's block devices.
+ 	 * This *must* be done before the key is freed.
+ 	 */
+-	num_devs = fscrypt_get_devices(sb, devs);
+-	for (i = 0; i < num_devs; i++)
+-		blk_crypto_evict_key(devs[i], blk_key);
++	fscrypt_for_devices(sb, blk_key, NULL, fscrypt_evict_key);
+ 
+ 	kfree_sensitive(blk_key);
+ }
+diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
+index 1071059f2cc2..078f9a006069 100644
+--- a/fs/f2fs/super.c
++++ b/fs/f2fs/super.c
+@@ -3853,27 +3853,22 @@ static bool f2fs_has_stable_inodes(struct super_block *sb)
+ 	return true;
+ }
+ 
+-static unsigned int
+-f2fs_get_devices(struct super_block *sb,
+-		 struct block_device *devs[FSCRYPT_MAX_DEVICES])
++static int
++f2fs_for_devices(struct super_block *sb,
++		 const struct blk_crypto_key *blk_key,
++		 void *mode,
++		 fscrypt_device_key_func device_key_func)
+ {
+ 	struct f2fs_sb_info *sbi = F2FS_SB(sb);
+-	int ndevs;
+-	int i;
+-
+-	static_assert(MAX_DEVICES <= FSCRYPT_MAX_DEVICES);
++	int i, err;
+ 
+-	if (!f2fs_is_multi_device(sbi)) {
+-		devs[0] = sb->s_bdev;
+-		return 1;
+-	}
+-	ndevs = sbi->s_ndevs;
+-	if (WARN_ON_ONCE(ndevs > FSCRYPT_MAX_DEVICES))
+-		ndevs = FSCRYPT_MAX_DEVICES;
++	if (!f2fs_is_multi_device(sbi))
++		return device_key_func(sb->s_bdev, blk_key, mode);
+ 
+-	for (i = 0; i < ndevs; i++)
+-		devs[i] = FDEV(i).bdev;
+-	return ndevs;
++	for (i = 0; i < sbi->s_ndevs; i++)
++		if ((err = device_key_func(FDEV(i).bdev, blk_key, mode)))
++			return err;
++	return 0;
+ }
+ 
+ static const struct fscrypt_operations f2fs_cryptops = {
+@@ -3888,7 +3883,7 @@ static const struct fscrypt_operations f2fs_cryptops = {
+ 	.get_dummy_policy	= f2fs_get_dummy_policy,
+ 	.empty_dir		= f2fs_empty_dir,
+ 	.has_stable_inodes	= f2fs_has_stable_inodes,
+-	.get_devices		= f2fs_get_devices,
++	.for_devices		= f2fs_for_devices,
+ };
+ #endif /* CONFIG_FS_ENCRYPTION */
+ 
+diff --git a/include/linux/fscrypt.h b/include/linux/fscrypt.h
+index ecf825cafa6a..815fcef50914 100644
+--- a/include/linux/fscrypt.h
++++ b/include/linux/fscrypt.h
+@@ -52,11 +52,12 @@ struct fscrypt_name {
+ /* Maximum value for the third parameter of fscrypt_operations.set_context(). */
+ #define FSCRYPT_SET_CONTEXT_MAX_SIZE	40
+ 
+-/* Maximum supported number of block devices per filesystem */
+-#define FSCRYPT_MAX_DEVICES	8
+-
+ #ifdef CONFIG_FS_ENCRYPTION
+ 
++typedef int (*fscrypt_device_key_func)(struct block_device *dev,
++				       const struct blk_crypto_key *blk_key,
++				       void *mode);
++
+ /* Crypto operations for filesystems */
+ struct fscrypt_operations {
+ 	/*
+@@ -181,20 +182,20 @@ struct fscrypt_operations {
+ 	bool (*has_stable_inodes)(struct super_block *sb);
+ 
+ 	/*
+-	 * Retrieve the list of block devices to which the filesystem may write
+-	 * encrypted file contents.
+-	 *
+-	 * This writes the block_device pointers to @devs and returns the count
+-	 * (between 1 and FSCRYPT_MAX_DEVICES inclusively).
++	 * Walk the list of block devices to which the filesystem may write
++	 * encrypted file contents and call the given function on each such
++	 * a device.
+ 	 *
+ 	 * If the filesystem is block-based and can use multiple block devices
+ 	 * (other than block devices that aren't used for encrypted file
+ 	 * contents, such as external journal devices), then it must implement
+ 	 * this function.  Otherwise it's not needed.
+ 	 */
+-	unsigned int (*get_devices)(
++	int (*for_devices)(
+ 		struct super_block *sb,
+-		struct block_device *devs[FSCRYPT_MAX_DEVICES]);
++		const struct blk_crypto_key *blk_key,
++		void *mode,
++		fscrypt_device_key_func device_key_func);
+ };
+ 
+ int fscrypt_d_revalidate(struct inode *dir, const struct qstr *name,
+-- 
+2.53.0
+
