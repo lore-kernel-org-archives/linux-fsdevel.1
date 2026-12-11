@@ -1,79 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797026572;
-	b=rm2nzPMtsFeodTPKVgtG1vHEDjNURibyCCPqd5EWc+HWrZ+AbhOOK4vNBPIGoAdB/7dI
-	 cJ78DMf/P+arIBH/BI3V11/3njKZQfgwLp+H4F1rz3o0IysVZeBOiUkhkX9FpOkcLmcJk
-	 EsJ5cewKElLfYfH3kTNgEiIyHHP6hIbCInUDK/oAJ9tzk9j2GRhHrVjd/tfZqEnt8feS1
-	 ZvQm4j9xsz1K43tRenwsEWCeAvRItzh+71HdBAGVMKbnwzoxk/KavY3QJlz5az6/c0EJG
-	 Mp6DmeYmJROGZATid2VGqqsBffLwzH9CtZpBqyxZ/XPZ6/KYM4m57UzzYRQqj7AUxog==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797026572;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7hl9JhrexR+0wx9RCbV29WJfe+Tm6IMdJZAmNg00TBA=;
-	b=fL8h8EiqYIYQWbSdGOZMmHj7WIf29uPgDq66oIiEswi2637IIrWabh5y1nOwZz4iScNU
-	 qPfnnyue6o7mwp1kh9C1XJQ2/RN9Hbg/N3sIyVmE8Y94ou8ImupEXy4QAt31upwOb4Bt3
-	 YkTw5MlzMX133b1Gxj8+QACJCkoF5UrCEqWoUvJYSUmdys/CFVVxKr+K8Jvj+NbpIyT2c
-	 QvQIUPSFuMCgjFsAGmturqLONF2cJ5W1VPdHXHV2uxJlXEnQN0LuI0t8cPv/zCObTA3p1
-	 TqDoONTAI9Lx0HYFJzTsLyyLAZI3A/79Itq9ExBU5pzKdlCuYmw7nAYaZGr3DZ8Mtvg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WJ/AyhPn";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 828C660A3831;
-	Fri, 11 Dec 2026 22:02:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ/AyhPn
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797026572;
-	b=fi0gSsPmOqxCm1mZDdCBnfRVz6ZscrAD4lVexVizq0b9bD6ZVu8/Lggqqn3fcxVr01cH
-	 Msuynf/4L5exv5L9bhvaRIKVMzJUD7olDpvoO0eBwi9ZaQDyE23Y3SgI+EZ5Zt7AwoXer
-	 xIFOLuBTTrQ4ZMI8n5835WtVr4YnAYZZyn9iY4tLdzjj/lpvX4jnUaENZHB7h6u4EudSV
-	 hsMUYvM1QAF1VVrLyaZD1NEiAM9zpDQ472hu0vcp9WS+PLeDG1bCzVPp4RWzO3VBRsEJi
-	 l7TZve1tBwSv0AaHxhby6Zhx65QBspnDFa19RFK0DLpoIOs1NWBuad9s32ELw67sQHQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797026572;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7hl9JhrexR+0wx9RCbV29WJfe+Tm6IMdJZAmNg00TBA=;
-	b=0hGxhe6b4DJJr4/Qe51xUfdl3SUozR/D5YcTReQFla2Ap4KdWCMCBCsuRL41+EBJ/ooX
-	 9xOvXAUFqONqbEF0MGOMZZdCHB5Hma0bpuaGjaE8W5xt/BfwyGsx6mDyYICny7jYpi289
-	 Ce4zG24a54lOT6arxTXytPRjF7sbTTIpHMRe3HPIiSnEe+f7SL6nmfdcGFyyut0T2Nkns
-	 Ztz9+S/pRQPR8GcWIqV36IWw5TZl47UYs1mg/xHLWw2yYfe/5evqUYIUbHgcjopVMBLRs
-	 GHAVAQ5pyaWkr+7KIxizY8ObSGHopm2xd7WBQgZfAV4/qlIXuNHyaXJJnVsB1KZ6dfg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797027620;
+	b=ZFjxDh/pLlrzMqMxXuaNzY1eaJexqrLCkfli5aLN8cTilQSzQYEoxWp8r161zvb8HTqD
+	 NeSC9VnjE5Fh3gfOVnUQ/W6ZgHsTO4Vb1La7dStrxU05THD8JL72ywb1lSmLjw5Nn7rQR
+	 BOVj57ijF2lW9CAoGaJmBgexpzEJTIX3kKpI/7bA2WqAkmchryVknS0VlmDMcpfuFHEZa
+	 MbDNNfbUFVqmCAYghp+V/SW9Y2QZE+4DNPGk30uffadcUepKsNlmV9kgVpcFDy+Jf1aHQ
+	 kJMX5kFn8q/HSwVQd21fVlyDNZEyAwGah1+F97iTVQ7UAnMHOGfH0cvCBy9rRwX69Hg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027620;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=JUHv1D9ATzQfVMkxyPBP3+lUln75dDu4qcmVEsRcwZ8=;
+	b=uo76O7AEPu52iyQetegqmaNTXplfTr+sEGAKe5YR3HkgdW6Z+uloPvXfbAIIYEFZo3Ob
+	 99j1jL1PcQME+lpanaHM74e4knK4GwsJ9fUJlRvr7TEp0vmXaYH5qjKwTFa+w163sJl4j
+	 eeBGRL3LDRyZD3zcBhLBdD7QXz3qQhAoPJwb5+WOZLBzgtWd1aEj6U9V4L/xMILWZSvRk
+	 UlqBLQprOOzalYLTq7QmK24vTjVjoG/7HxJUvuj0mlxIt3ymyo49s9RmuJDUNJsxVaViy
+	 JyC2dyT56wBJzpvO/j+NqDR9c0ce8zwGdZRn/d/vE3qURlLeLwAL+Ih0DypBp1JwNaA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=rkQTKQsh;
+	arc=none smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 864201F01565;
-	Fri, 11 Dec 2026 22:02:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797026572;
-	bh=7hl9JhrexR+0wx9RCbV29WJfe+Tm6IMdJZAmNg00TBA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WJ/AyhPn+t6ABh5syukQDw2qOZQgAxe8ZNF+0VhkFHolHHjwK9PgjZ50GW9dwmw8g
-	 9V66zjbPvgUDmdMmcgiwSVRbrwd2dKPPeX/FwdMVIL6FoFirYCxHINwkKREleU1ptH
-	 gMo9Pvq0kp4kKe92KuNLJtKKg9+i+5+/rJ+YEv3ECEARz3fuDlglBuAPm0eNMeLGe+
-	 g7UzOcnLl71IdqvwqEeAx1xS+8jk7MabGD1w0ZODwe4Qm4eLTEVpPwGG2Ljb0F4VQ1
-	 ECZP8ih2NMwiQ/TINc0qDam0cyJQvU6N6PSJtHuXfjJvUDAV0TlyTc/ryE3kHMQnXm
-	 2IWbBOFVk8TzQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1B9B152B21;
-	Fri, 11 Dec 2026 22:02:48 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Fri, 11 Dec 2026 23:02:54 +0100
-Subject: [PATCH v9 15/18] ntfs: keep the allocation of a named stream on
- the stream inode
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17205606A31D
+	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 22:20:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17205606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=rkQTKQsh
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b3402105b9so10863667b3.0
+        for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 14:20:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797027619; x=1797632419; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JUHv1D9ATzQfVMkxyPBP3+lUln75dDu4qcmVEsRcwZ8=;
+        b=rkQTKQshNtd58Tr0UYoW/T9BzuxYyGLNHdmkJOjmoReC4v1h49FPzHrMmi6477Jzta
+         AEUlEixH4gY4GAy0b2DTxPQ8z1T6CHGn8GToI12TaG8a1uKHOfNJHEV+RT8ECe2Lcvq0
+         xisPGeB20vOvonzT0Vo8t6UCMnKySwmvH8hMw/GJ3vxyDaQk/OJNUCBXVtOAGdTE0PSA
+         cIjcdTJLkLgHABls6TtyCPt4bCGqHetlEy7qWzypAoVWx9GOpvprRIancFHcVvhCddHY
+         SClKLFgz4ScyiCMug/fFiQS0fOZU+4jEgrScPNAy5BhABT9PZF2VHEa2pbgwC5e4viuV
+         7j5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797027619; x=1797632419;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=JUHv1D9ATzQfVMkxyPBP3+lUln75dDu4qcmVEsRcwZ8=;
+        b=EBEC3YOedov7KYV2yalbcriVLqrhRniKCjaj7lCL89wsWQ64pDidZD0gNir3V1XY/+
+         4/zr88x+KdJzbKzaABZxjRxsScumgSPVg+tam0NKxm2kV6wxjsFQ0LJ0rsunmS9qUWy8
+         /SvMcC0roNqcqZShP0eJbk9Ijhaqmcg1uElQOBtxiPYn4JxZN+GfJphiu5PIyl0yw4wx
+         /4oIZFf9vNSfvNxgeLs5mPFj1bCXAGku/fg/aXoeryg6b3wLQ2szPRxeh1KH2NbcaB6p
+         sLGJ1Mf9n25aUu4rUG2YtLH1PG5K8ieuVqMsPqG9nCqrqT7n3o4qFbSoX6/GAEj35mmc
+         ZgRA==
+X-Forwarded-Encrypted: i=1; AL+hErH0YlX/52ZtP6yyJ+Hn3A6pJ0GGqgCmk7Z28sR97f0UzTaTGfWwZRQL9irBf9OvwRYRmkChJOFHAh+Dt/l1@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOoED6wk6qOfUnNlikTfkNgQc9d1a4akOidmhXi4Oc+6NyWFuH
+	eMtg3X71wuB0IOUg8qjha7silIczxZUrL2Q2byJcMxo+fzjNKNUd3KMhu+hyud4O+bY=
+X-Gm-Gg: AZFdTZecaqD2pTKcZGt/W0ltGCQugkiwHQtPnePW+Bf8CcdoHjqVig2kpZbkpaayVHO
+	KIY60Llb7mn4Gkd923ZIchwzP0hshAsF6vtgKxxzkXNjwhXpp1K3mDHN4F5a7XRLTKV24CPCOB8
+	zsrGZH2VLXK38V220aqo1ScyrD0Uzsmva6hSXZOoA53rQNE0BTYdvzAaE3MkuiistCBMaofJ7dR
+	Dkyzj8P7kX69TPKSEpprGDDvSVJH2ngrDkyj9ZL+WI+/83pFBEzPGSnsgrIZjXB6+b/8L4N4zQA
+	ik+FaIa9BhoIHz+3ySnUUPA16sJPxHNDQr4y+eO2/qAPYSmoXh5IhOXAwkOzTXw+B4EqaHOjeXH
+	tFZXMAtggfFIWpJlUXwsyvFVZ8r9pn2HmUt3K4pXh2EYAlVxJcTDfcv56acxaR1/nRMLpsdT4QN
+	pq7RReSNCqNLdSK+gKC9zupvnx4kz55oOeWZfgYlgGLSOtlXzLH/b9rzyS3LDVi+hw07hENinf4
+	VmQ5ovjZie5z4iCxIpZgk+teuHG1RG6W6CHn+fPAzVaaHr1FD6v646u+txd1wiTfYA1du24hUkB
+	Qd/RE2FzZFH+TMcyqta807AFrendaxO85Kc6WvIe2OaStVjbPepUjY7r8XUoniWPt1JQrWO3B4A
+	GJbk/rhQANhSqDQA9Gt1zfCaDmmQx5My28m+Wi/E7xpNP6nUg3ynNf7G5cy6l2iQR7DSkLDIumW
+	7Mhs+kymOZnsKC9geE
+X-Received: by 2002:a05:690c:dd4:b0:8b4:e2dc:3f11 with SMTP id 00721157ae682-8b75ead2132mr19685827b3.19.1797027619053;
+        Fri, 11 Dec 2026 14:20:19 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:1d2d:7088:668:af4e? ([2600:1700:6476:1430:1d2d:7088:668:af4e])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75eb683bcsm15744787b3.7.2026.12.11.14.20.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 14:20:18 -0800 (PST)
+Message-ID: <bffa4a4e70b859e9c1a28dad0d50c934c938508f.camel@dubeyko.com>
+Subject: Re: [PATCH v6 01/11] iomap: add iomap_dio_end_io() helper
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Christoph Hellwig <hch@lst.de>
+Cc: glaubitz@physik.fu-berlin.de, frank.li@vivo.com, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	vdubeyko@coreweave.com, brauner@kernel.org, linux-xfs@vger.kernel.org,
+ "Darrick J. Wong" <djwong@kernel.org>
+Date: Fri, 11 Dec 2026 14:20:16 -0800
+In-Reply-To: <20261211081743.GA28433@lst.de>
+References: <20261211010633.502503-1-slava@dubeyko.com>
+	 <20261211010633.502503-2-slava@dubeyko.com> <20261211081743.GA28433@lst.de>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -83,141 +138,14 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-b4-ntfs-delalloc-fixes-v9-15-989a44664d2d@proton.me>
-References: <20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me>
-In-Reply-To: <20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me>
-To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Baolin Liu <liubaolin12138@163.com>
-Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
- "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4317;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=dhI/8Isa//DautZdjM9gjCR/EV6ybeZNKM4P1XiMbXU=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyZYiZ3t22zukO6PHpc5LVnXPCfYx14Tzub+zb/nbA3d
- r8P3g7vKGVhEONikBVTZOn4fyPEJ+Tbp2VxWn0wc1iZQIYwcHEKwESm5jEy7Jq7JPE8t4bB/idv
- 5IzbLjS4c71Q6StvapRcOGk60/XjoYwMH2/sWcZ16J6W98qbGXe3cq+OKVvaySTr9N3408lSl4X
- NzAA=
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+On Fri, 2026-12-11 at 09:17 +0100, Christoph Hellwig wrote:
+> As mentioned multiple times, I'd much prefer this to be called
+> directly
+> from the core dio code if no ->end_io handler is set for writes.
 
-A named stream has an inode of its own, and
-ntfs_read_locked_attr_inode() sets its i_blocks from the stream's
-allocated (or compressed) size, while the base inode's i_blocks
-describes the unnamed data stream. Once the stream's runlist changes,
-though, ntfs_attr_update_meta(), ntfs_non_resident_attr_shrink() and
-the rollback in ntfs_non_resident_attr_expand() store the stream's size
-in the i_blocks of the base inode. st_blocks of the stream then stays
-at what it was when the inode was read, and st_blocks of the file shows
-the size of its stream, until the inodes are read again.
+I am happy to follow your suggestion if you would like to share more
+details with me. Could you please explain your vision more clear? :)
 
-Reproducer: write 1 MiB into the named stream of an empty file and
-fsync it. stat of the stream reports 0 blocks and stat of the file 2048,
-and the other way round after a remount.
-
-Set i_blocks on the stream inode for named streams. The other attribute
-inodes keep reporting on the base inode, so a directory still shows
-the size of its index allocation.
-
-Fixes: 48996054b706 ("ntfs: add named stream ioctls support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
- fs/ntfs/attrib.c | 42 ++++++++++++++++++++++++++++++------------
- 1 file changed, 30 insertions(+), 12 deletions(-)
-
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 60fe4a7d4e8..9d09277bc31 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -3771,6 +3771,22 @@ int ntfs_attr_record_move_away(struct ntfs_attr_search_ctx *ctx, int extra)
- 	return err;
- }
- 
-+/*
-+ * Set i_blocks from the allocation of the attribute @ni.  A named stream
-+ * reports its own allocation, like ntfs_read_locked_attr_inode() sets it;
-+ * other attribute inodes (the directory index) report on @base_ni.
-+ */
-+static void ntfs_attr_update_i_blocks(struct ntfs_inode *ni,
-+				      struct ntfs_inode *base_ni)
-+{
-+	struct inode *vi = VFS_I(ntfs_inode_is_named_stream(ni) ? ni : base_ni);
-+
-+	if (NInoSparse(ni) || NInoCompressed(ni))
-+		vi->i_blocks = ni->itype.compressed.size >> 9;
-+	else
-+		vi->i_blocks = ni->allocated_size >> 9;
-+}
-+
- /*
-  * If we are in the first extent, then set/clean sparse bit,
-  * update allocated and compressed size.
-@@ -3889,10 +3905,7 @@ static int ntfs_attr_update_meta(struct attr_record *a, struct ntfs_inode *ni,
- 		a->data.non_resident.compressed_size = cpu_to_le64(new_compr_size);
- 	}
- 
--	if (NInoSparse(ni) || NInoCompressed(ni))
--		VFS_I(base_ni)->i_blocks = ni->itype.compressed.size >> 9;
--	else
--		VFS_I(base_ni)->i_blocks = ni->allocated_size >> 9;
-+	ntfs_attr_update_i_blocks(ni, base_ni);
- 	/*
- 	 * Set FILE_NAME dirty flag, to update sparse bit and
- 	 * allocated size in the index.
-@@ -4738,14 +4751,21 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
- 		/* Prepare to mapping pairs update. */
- 		ni->allocated_size = ntfs_cluster_to_bytes(vol, first_free_vcn);
- 
-+		/*
-+		 * compressed.size can lag behind the clusters a write fault
-+		 * allocated without a mapping pairs update; leave i_blocks
-+		 * alone then, until ntfs_attr_update_meta() recounts it.
-+		 */
- 		if (NInoSparse(ni) || NInoCompressed(ni)) {
- 			if (nr_freed_clusters) {
- 				ni->itype.compressed.size -=
--					ntfs_cluster_to_bytes(vol, nr_freed_clusters);
--				VFS_I(base_ni)->i_blocks = ni->itype.compressed.size >> 9;
-+					ntfs_cluster_to_bytes(vol,
-+							      nr_freed_clusters);
-+				ntfs_attr_update_i_blocks(ni, base_ni);
- 			}
--		} else
--			VFS_I(base_ni)->i_blocks = ni->allocated_size >> 9;
-+		} else {
-+			ntfs_attr_update_i_blocks(ni, base_ni);
-+		}
- 
- 		/* Write mapping pairs for new runlist. */
- 		err = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
-@@ -5115,11 +5135,9 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
- 		if (__ntfs_attr_update_mapping_pairs(ni, 0, ni, true))
- 			ntfs_error(sb, "Failed to restore old mapping pairs");
- 
--		if (NInoSparse(ni) || NInoCompressed(ni)) {
-+		if (NInoSparse(ni) || NInoCompressed(ni))
- 			ni->itype.compressed.size =  org_compressed_size;
--			VFS_I(base_ni)->i_blocks = ni->itype.compressed.size >> 9;
--		} else
--			VFS_I(base_ni)->i_blocks = ni->allocated_size >> 9;
-+		ntfs_attr_update_i_blocks(ni, base_ni);
- 	}
- 	if (!runlist_locked)
- 		up_write(&ni->runlist.lock);
-
--- 
-2.56.1
-
-
+Thanks,
+Slava.
