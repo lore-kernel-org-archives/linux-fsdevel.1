@@ -1,78 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972780;
-	b=dC6LTFdZPHv/4T1C/S0V5qw/YcI705QII27+vmAhFlSA2L6iaCeFHtmsGgvNLLfjVDjm
-	 7dOLAYQJnLaz0rhJjGj+NKS310/2P0bnzWWkEJ0CxZDpuiIxzIfb1BCHphVtYzkAmi0+O
-	 3mtM3SToOxw90/dKDzzSrJ5EZLmjwZPu6p4flFGL6KCzfIKEsUJGIVveRSKuaJXI4vxj8
-	 jcbFzX2KiwdKaOMu5Bz901qyHJusc19Zz3DXSAKVlt730x09aobB3yY6pOVOAI6u+7BHs
-	 eEKJ5dDWABfX1piPpUdZdxbMfXv6yMc65sQoSq6TGJa6+xZ3haK/oROl0WSFAxMX9yg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972780;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qAXA1e2JKKR3+fiFX0wnF3NiakSBaWGUrUKYOlSsYUE=;
-	b=IH0kiRqS1hrcVGQVN07qFyW9Pa79UzZs+a8rGMQtEzbMvpwQNkT0vIrJwXVTZ2WLh5Pr
-	 gMqTqYq6VIiEbE38ULdjGvCVC1JHo0DtSTBqA9u8h9sallGVsogTAtMTkcTfNCZ2aBvXJ
-	 Ga+b3py1VB0THWUjC4eeAsrC8lH7jwuAyI+fKuconvQOHWp8ekMVECcWv3ASDdm+Tt6cX
-	 V+TZJa+RCQt9L4m5K9aNJtkv8TASLetZI22LFNhvxhqTqkCoztXSi+EwzXZIkvYzFtsFT
-	 QfRgvyushibIbvsvJwzoaVPCoULu4g03hNvwXHB4dame3/N+sba49NNDIo8D3pjY9Aw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfcO9D5U;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E1660A262D;
-	Fri, 11 Dec 2026 07:06:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfcO9D5U
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972779;
-	b=qKmM5wkdN5nyu5knThqxeglYry+RSTv40nmsOc3X4LqDU1ZzExoX/IDx6YmL4YWtJT5H
-	 +4OF0t/UvyCmXtDFbimR8dh9zwx2GIZd9yW8eWi5ki9AOXPg5wr4OQnFtFwD0EvvMYorE
-	 sEpeBG+0M+s8PZ1Om+QYJjUhlyt6CWLks6jIusqMqWEwLSyGgoiS/4srgZNPPX7Efl8xg
-	 70E5dj6u88oM+SK2gEFtqtoQabJDl0QV6Voz2VGdSbSeIcQIBOnJr+0QvbQd/aHv+Vv3X
-	 IXxmA91IvWlRzPI/re1lZY0tCQY5tAjpliVTF7i1x32awqrrQvKz5COgKQI3+Aaomwg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972779;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qAXA1e2JKKR3+fiFX0wnF3NiakSBaWGUrUKYOlSsYUE=;
-	b=TIFDia43qzFXSSk0bY3t5lwnWT4u4HD2K5PGMA0hbqIx8V/mQisyF+mQEkeT87PAWQjC
-	 hGynEdcSsIUELQbBZf05fYab0xBxll8T4pUXA24o0kREc+fv7HOnPNa7flMptPxqiyy1m
-	 oL9TaKqH9r4To85/J9QUJoLjaHaV60hiSZfctl1uPgD2sT7YifTIYIR1JWYLfUC3lOWBY
-	 daKgIUa7dqmdRTb+Lf8zeD/qq7yyLLuCGd93pTCssPx/jpYzZuBVd2r9JTWO5bx4yfU+U
-	 KO74yrGjOb4gglWc+yVYBVAIQausP6WyxBmOIad1zS9+XqoH0g+zhxfeyGaSyAeGX4A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796973792;
+	b=iO9vgxu8NS5RQnM/4Uk7jXiijtxLOZxzOfMZplF+5hwejTb2+5voStKPW4nzYdynI/C0
+	 DQVAmhJdzcJ1KNADRH6suxgAtWEhCFT8NOc85b/idP43+jkjOwRPREiTFg8RD4avLcrYS
+	 LcbHuS0HT/am3V29Fhu9A497d05ZRp2AHRJrUSzPZ+mTBWddILRR549MVSA9X794xIrcS
+	 tW2XFT6oo4MB2vYV7dw7Yb8pcEwHhhuzIcWp6+V5cDljmDZGf5qL0ME/STSP3Hp1wjYjZ
+	 Tze21QAbEjVKhiTWkXZIcBepoL1pYvvyrQtcLOuC1PcrOEYLaUYj3YbC3P7rY/hEUMg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973792;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=L3ryz6sn+zJxE44fo5LcJEtfkVaCpk4EqIplbEKldOo=;
+	b=PtSQFJH7doYJPVGYGIJZEXk3gC+t45JTaIGilwY+k1xinfvcpn/NRN4sm8UaSzJYdSxS
+	 DscF6h8zVhC0qbL7jHPoJgZA7/bnRVVfDs96z+LSvWLsJQzjE5e+GUwGEDP27l3PXs+v5
+	 AYljc1tjCf3KpIpcHJyTj/w1SQKUBOBAH31hoU7xIsTedeyCbY2mM+uePPwZEjHvwy/KT
+	 3AVl4N3ZDLuDdqyTpjuTG4N3Yy7hHBk+I5WL+0iFfw+bPRLSzhwTXZLY0xt89M2ca2lOB
+	 B6kH8QA3cJvhqyktx5zAG6jfzggZrRSPwBjCmzpGrAazQ0h7j2vhLk5DHAJ6xeUJyNg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.112
+Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9B27A1F00A13;
-	Fri, 11 Dec 2026 07:06:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972779;
-	bh=qAXA1e2JKKR3+fiFX0wnF3NiakSBaWGUrUKYOlSsYUE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jfcO9D5UryB6EdTuvrPg1HqHMc8f7Wfc88Hcf9qP+9xbScubxgDhjZiGfQ/0TLYO8
-	 hkcIkObzY8XoyZW5SV/s4chtEzBtlltno1fmQIz2RlCCZzaoX7LrBcsQVR5OA1DrBW
-	 IA8PULcE+w5EEd3bN51ZEMi/2N+rRI3Gcrrsscrf0OLzeofbeD3h+1EMf0DrVi1tPZ
-	 kRCALRuO8bUdBu49zeq/HeRiqvJg3B9nuJJZpP1D7njh1Tp9Lrl7OyIXHpJKhxIgOE
-	 KCW8f7lmAoXEn7jryY8oyYmQAb4h42NiudolIDMoiDEN7idvY5Wr6pV1kxr0e/uA4W
-	 u78H5XJBC9blw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D6459526AF;
-	Fri, 11 Dec 2026 07:05:32 +0000 (UTC)
-From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:42 -0500
-Subject: [PATCH v7 56/65] mm: add N_MEMORY_MEMPOLICY node state
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C273606A325;
+	Fri, 11 Dec 2026 07:23:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C273606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jm1HT5DTjz1yYs;
+	Fri, 11 Dec 2026 15:22:29 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id C87C24056B;
+	Fri, 11 Dec 2026 15:23:01 +0800 (CST)
+Received: from [10.174.179.19] (unknown [10.174.179.19])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgA3IZjUpBtrN8qLAg--.41566S3;
+	Fri, 11 Dec 2026 15:23:01 +0800 (CST)
+Message-ID: <0f0b2e1c-0549-4e90-beb4-117e47c8932b@huaweicloud.com>
+Date: Fri, 11 Dec 2026 15:22:59 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -82,189 +51,238 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-56-1be29f58c80f@gourry.net>
-References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
-In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
-To: Yury Norov <yury.norov@gmail.com>, 
- Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
- Harry Yoo <harry@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, Gregory Price <gourry@gourry.net>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
- Juri Lelli <juri.lelli@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Dietmar Eggemann <dietmar.eggemann@arm.com>, 
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
- K Prateek Nayak <kprateek.nayak@amd.com>, Kees Cook <kees@kernel.org>, 
- Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Kairui Song <kasong@tencent.com>, 
- Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- David Rientjes <rientjes@google.com>, Len Brown <lenb@kernel.org>, 
- Pavel Machek <pavel@kernel.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
- Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
- Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>, 
- Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
- Waiman Long <longman@redhat.com>, Ridong Chen <ridong.chen@linux.dev>, 
- Tejun Heo <tj@kernel.org>, 
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
- Dave Chinner <david@fromorbit.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>, 
- Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
- driver-core@lists.linux.dev, damon@lists.linux.dev, 
- linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
- linux-kselftest@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=4477;
- i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=OuDd0bCXNTsLX5MUURrWcVRc+uXa8LF6JhfUbRICvos=;
- b=fRBsd9ZIdlu/0VClORwRxytKWRFHbEyPWJVB/MlaFSQafL3iIO8dLsLvdKjxwnhkjy56Isxs5
- 9l+7X4RBc5eD2Asw4gQ+XZKdM4h5P95dBhQ+epd33FGmGttG6nMUMMq
-X-Developer-Key: i=gourry@gourry.net; a=ed25519;
- pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
-X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
- auth_id=1586
-X-Original-From: "Gregory Price (Meta)" <gourry@gourry.net>
-Reply-To: gourry@gourry.net
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC/Question] ext4: should writeback clear pre-existing dirty
+ folios in emergency state?
+To: Julian Sun <sunjunchao@bytedance.com>
+Cc: linux-ext4@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>,
+ Andreas Dilger <adilger.kernel@dilger.ca>, Jan Kara <jack@suse.cz>,
+ Baokun Li <libaokun@linux.alibaba.com>, linux-fsdevel@vger.kernel.org
+References: <20261210121541.1588704-1-sunjunchao@bytedance.com>
+ <6a2ec228-4da0-4f46-aec9-b1205753e5d5@huaweicloud.com>
+ <5eb52846-5a3a-495e-9080-299db585e74b@bytedance.com>
+Content-Language: en-US
+From: Zhang Yi <yi.zhang@huaweicloud.com>
+In-Reply-To: <5eb52846-5a3a-495e-9080-299db585e74b@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:cCh0CgA3IZjUpBtrN8qLAg--.41566S3
+X-Coremail-Antispam: 1UD129KBjvJXoW3Jr13tr17GFy3ZryrZw1UJrb_yoWfWr47pF
+	Wvk3Wqkr48t3Wq9rn2va4SgF18KryxZr4UXFy3Ganxurn09ryxKFWfK3Wj9FW8Crs3Gw4j
+	qr40yr97XFWjyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUylb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I
+	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
+	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
+	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vI
+	r41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8Gjc
+	xK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0
+	cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8V
+	AvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E
+	14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUwxhLUUUUU
+X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-From: "Gregory Price (Meta)" <gourry@gourry.net>
+On 12/11/2026 11:40 AM, Julian Sun wrote:
+> On 12/11/26 11:28 AM, Zhang Yi wrote:
+>> On 12/10/2026 8:15 PM, Julian Sun wrote:
+>>> Hi all,
+>>>
+>>> We recently ran into an issue in production where ext4 still allowed new
+>>> dirty pages to be created after turning read-only on error, which has
+>>> already been fixed upstream by Baokun Li's series [1].
+>>>
+>>> That led me to wonder about a related question: what should happen to
+>>> *pre-existing* dirty folios that are already in the page cache when ext4
+>>> enters an emergency state (EXT4_FLAGS_SHUTDOWN or EXT4_FLAGS_EMERGENCY_RO)?
+>>>
+>>
+>> Hi Julian,
+>>
+>> IIRC, this topic was discussed before, ext4 does this intentionally,
+>> because we wants users to be able to recover as much data as possible
+>> when the filesystem goes into emergency state. That is, users can read
+>> and back up data from the dirty pagecache, reducing the possibility of
+>> data loss. Then there was a hope to have an independent switch to let
+>> users choose to give up this part of the data, but it seems this has
+>> never been implemented. Maybe Ted and Jan can provide more details and
+>> thoughts. :)
+> 
+> Hi Yi,
+> 
+> Thanks for the explanation. That makes sense: if we cleared PG_dirty
+> and only kept PG_uptodate (as XFS/iomap currently does), kswapd could
+> reclaim those clean folios under mild memory pressure and subsequent
+> reads would silently fall back to stale on-disk data (or zeroes for
+> punched delalloc). Keeping them pinned under EXT4_FLAGS_EMERGENCY_RO
+> unless explicitly opted out is reasonable.
+> 
+> However, what about EXT4_FLAGS_SHUTDOWN? Once the filesystem enters
+> shutdown (e.g. via EXT4_IOC_SHUTDOWN or surprise device removal),
+> ext4_file_open(), ext4_file_read_iter(), ext4_file_splice_read(), and
+> ext4_file_mmap_prepare() all return -EIO directly, so users can no
+> longer read and back up those dirty folios anyway.
+> 
+> In that case, would it make sense to distinguish the two states
+> (similar to how F2FS drops dirty pages on shutdown but keeps them under
+> errors=remount-ro): clear dirty folios on EXT4_FLAGS_SHUTDOWN, while
+> keeping them pinned on EXT4_FLAGS_EMERGENCY_RO (unless an explicit
+> switch is added)?
 
-Add N_MEMORY_MEMPOLICY as an internal state for the nodes that memory
-policy interfaces and explicit migration may target, and
-NODE_MEMORY_FEAT_MEMPOLICY for memory providers to select it.
+Yes, that makes sense to me. It seems that keeping dirty folios really
+doesn't help in the shutdown case. But shutdown is currently used mostly
+in testing, and it seems rarely used in production. Do we really care
+about the leftover pagecache in the shutdown case?
 
-Userspace placement lets ordinary processes use the node like any other
-memory. That assumes the node is reclaimed and compacted, so the feature
-requires both.
+Regards,
+Yi.
 
-Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
----
- Documentation/mm/physical_memory.rst |  3 +++
- include/linux/nodemask.h             | 11 +++++++++--
- mm/page_alloc.c                      |  4 ++++
- 3 files changed, 16 insertions(+), 2 deletions(-)
-
-diff --git a/Documentation/mm/physical_memory.rst b/Documentation/mm/physical_memory.rst
-index 1bafe8c085a3..75752c3a5694 100644
---- a/Documentation/mm/physical_memory.rst
-+++ b/Documentation/mm/physical_memory.rst
-@@ -190,6 +190,8 @@ The following states are internal and not exported through sysfs:
- ``N_MEMORY_RECLAIM``
-   The kernel reclaims the node on its own initiative (kswapd, memcg and
-   explicit reclaim).
-+``N_MEMORY_MEMPOLICY``
-+  Memory-policy interfaces and explicit migration may target the node.
- 
- For each node that has a property described above, the bit corresponding to the
- node ID in the ``node_states[<property>]`` bitmask is set.
-@@ -205,6 +207,7 @@ For example, for node 2 with normal memory and CPUs, bit 2 will be set in ::
-   node_states[N_CPU]
-   node_states[N_MEMORY_COMPACTION]
-   node_states[N_MEMORY_RECLAIM]
-+  node_states[N_MEMORY_MEMPOLICY]
- 
- For various operations possible with nodemasks please refer to
- ``include/linux/nodemask.h``.
-diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
-index be5edbee2b22..c7a1800d9171 100644
---- a/include/linux/nodemask.h
-+++ b/include/linux/nodemask.h
-@@ -414,6 +414,7 @@ enum node_states {
- 	/* Internal states, not exported through sysfs */
- 	N_MEMORY_COMPACTION,	/* mm compaction may operate on the node */
- 	N_MEMORY_RECLAIM,	/* mm reclaim may operate on the node */
-+	N_MEMORY_MEMPOLICY,	/* memory policy may target the node */
- 	NR_NODE_STATES
- };
- 
-@@ -552,14 +553,17 @@ static __always_inline int node_random(const nodemask_t *maskp)
- #define NODE_MEMORY_FEAT_COMMON		BIT(0) /* add to fallback zonelist */
- #define NODE_MEMORY_FEAT_COMPACTION	BIT(1) /* mm compaction */
- #define NODE_MEMORY_FEAT_RECLAIM	BIT(2) /* mm reclaim */
-+#define NODE_MEMORY_FEAT_MEMPOLICY	BIT(3) /* userspace NUMA controls */
- #define NODE_MEMORY_FEAT_ALL		(NODE_MEMORY_FEAT_COMMON | \
- 					 NODE_MEMORY_FEAT_COMPACTION | \
--					 NODE_MEMORY_FEAT_RECLAIM)
-+					 NODE_MEMORY_FEAT_RECLAIM | \
-+					 NODE_MEMORY_FEAT_MEMPOLICY)
- 
- /*
-  * Common memory carries every feature. Private memory needs NUMA: node 0
-  * holds all memory without it. Reclaim leaves high-order requests to
-- * compaction, so it requires compaction.
-+ * compaction, so it requires compaction. Userspace placement assumes the
-+ * node is reclaimed and compacted like any other memory.
-  */
- static inline bool node_memory_features_valid(unsigned long features)
- {
-@@ -570,6 +574,9 @@ static inline bool node_memory_features_valid(unsigned long features)
- 	if ((features & NODE_MEMORY_FEAT_RECLAIM) &&
- 	    !(features & NODE_MEMORY_FEAT_COMPACTION))
- 		return false;
-+	if ((features & NODE_MEMORY_FEAT_MEMPOLICY) &&
-+	    !(features & NODE_MEMORY_FEAT_RECLAIM))
-+		return false;
- 	return IS_ENABLED(CONFIG_NUMA);
- }
- 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 1db222367a41..010c08ed9caf 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -206,6 +206,7 @@ nodemask_t node_states[NR_NODE_STATES] __read_mostly = {
- 	[N_MEMORY_COMMON] = { { [0] = 1UL } },
- 	[N_MEMORY_COMPACTION] = { { [0] = 1UL } },
- 	[N_MEMORY_RECLAIM] = { { [0] = 1UL } },
-+	[N_MEMORY_MEMPOLICY] = { { [0] = 1UL } },
- 	[N_CPU] = { { [0] = 1UL } },
- #endif	/* NUMA */
- };
-@@ -224,10 +225,13 @@ void __meminit node_set_memory_state(int nid, unsigned long features)
- 		node_set_state(nid, N_MEMORY_COMPACTION);
- 	if (features & NODE_MEMORY_FEAT_RECLAIM)
- 		node_set_state(nid, N_MEMORY_RECLAIM);
-+	if (features & NODE_MEMORY_FEAT_MEMPOLICY)
-+		node_set_state(nid, N_MEMORY_MEMPOLICY);
- }
- 
- void __meminit node_clear_memory_state(int nid)
- {
-+	node_clear_state(nid, N_MEMORY_MEMPOLICY);
- 	node_clear_state(nid, N_MEMORY_RECLAIM);
- 	node_clear_state(nid, N_MEMORY_COMPACTION);
- 	node_clear_state(nid, N_MEMORY_PRIVATE);
-
--- 
-2.56.1
-
+> 
+> Looking forward to Ted's and Jan's thoughts as well.
+> 
+>>
+>> Regards,
+>> Yi.
+>>
+>>> Currently, both ext4_writepages() and ext4_iomap_writepages() return
+>>> -EIO/-EROFS immediately when ext4_emergency_state(sb) is set, without
+>>> clearing PG_dirty. As a result, pre-existing dirty folios cannot be
+>>> reclaimed and remain pinned in memory until all open file descriptors
+>>> are closed and the inodes are evicted. I reproduced this locally after
+>>> forced shutdown / emergency RO: large amounts of pre-existing dirty
+>>> pages stay pinned across background writeback and sync, and can trigger
+>>> memcg or system OOM under memory pressure.
+>>>
+>>> Looking at how other filesystems handle this, XFS (iomap), F2FS,
+>>> NILFS2, and Btrfs all clear dirty state rather than leaving dirty
+>>> folios pinned indefinitely:
+>>>
+>>> - XFS / iomap: xfs_vm_writepages() does not short-circuit at entry. It
+>>>   calls iomap_writepages() -> writeback_iter(), which clears PG_dirty
+>>>   before mapping; xfs_map_blocks() then returns -EIO on
+>>>   xfs_is_shutdown(), and iomap clears per-block dirty bits and calls
+>>>   mapping_set_error() while keeping PG_uptodate intact (see commits
+>>>   e9c3a8e820ed "iomap: don't invalidate folios after writeback errors"
+>>>   and 7ea1d9b4a840 "iomap: clear the per-folio dirty bits on all
+>>>   writeback failures").
+>>>
+>>> - F2FS: commit db198ae0f823 ("f2fs: drop page cache after fs shutdown")
+>>>   clears dirty data pages on f2fs_cp_error() to "mitigate memory
+>>>   pressure of whole system, in order to keep other modules working
+>>>   properly", while deliberately keeping dirty data pages in
+>>>   errors=remount-ro mode (commit b62e71be2110).
+>>>
+>>> - NILFS2: commit 8c26c4e2694a clears all dirty pages in the mapping at
+>>>   nilfs_writepages() entry when sb_rdonly(), originally because leaving
+>>>   dirty pages in RO mode led to the flusher spinning indefinitely
+>>>   ("flush kernel thread occupies 50% - 99% of CPU time; system can't be
+>>>   shutdowned without manual power switch off").
+>>>
+>>> - Btrfs: commit 9b2839451dfc ("btrfs: introduce a new shutdown state")
+>>>   deliberately checks btrfs_is_shutdown() inside cow_file_range(),
+>>>   run_delalloc_nocow(), and compress_file_range() rather than returning
+>>>   early at btrfs_writepages(), "so that dirty ranges will still be
+>>>   properly cleaned without being submitted". For metadata,
+>>>   write_one_eb() likewise clears dirty state and fails the bio
+>>>   immediately when BTRFS_FS_ERROR() is set (commit 2618849f31e7).
+>>>
+>>> By contrast, ext4 (similar to exfat and ntfs3) returns early at
+>>> writepages() entry and leaves dirty folios pinned. Notably, on ext4's
+>>> iomap writeback path, the early return in ext4_iomap_writepages() also
+>>> bypasses iomap's standard writeback-failure cleanup.
+>>>
+>>> Before writing a formal patch series, I'd like to get your thoughts on
+>>> two questions:
+>>>
+>>> 1. Policy:
+>>>    Should ext4 clear PG_dirty (while preserving PG_uptodate and
+>>>    recording the error via mapping_set_error()) for pre-existing dirty
+>>>    folios in emergency state so they become reclaimable?
+>>>
+>>>    And should EXT4_FLAGS_EMERGENCY_RO be treated the same as
+>>>    EXT4_FLAGS_SHUTDOWN, or kept distinct like F2FS? Since
+>>>    EXT4_FLAGS_EMERGENCY_RO is irreversible until unmount, pre-existing
+>>>    dirty pages can never be written back anyway; keeping PG_uptodate
+>>>    still lets users read/salvage cached data as long as memory is not
+>>>    under pressure.
+>>>
+>>> 2. Mechanism (legacy ext4_writepages() vs. ext4_iomap_writepages()):
+>>>
+>>>    a) On the iomap path, ext4_iomap_map_writeback_range() already checks
+>>>       ext4_emergency_state(sb), and ext4_iomap_writeback_range() calls
+>>>       ext4_iomap_discard_folio() on error (punching delalloc and
+>>>       clearing DISKSIZE_GROW_PENDING). So simply letting
+>>>       ext4_iomap_writepages() enter iomap_writepages() when the mapping
+>>>       still has dirty folios reuses iomap's standard error path:
+>>>
+>>>         ret = ext4_emergency_state(sb);
+>>>         if (unlikely(ret)) {
+>>>                 if (!mapping->nrpages ||
+>>>                     !mapping_tagged(mapping, PAGECACHE_TAG_DIRTY))
+>>>                         return ret;
+>>>         } else {
+>>>                 ext4_iomap_wb_submit_zeroed_eof(inode, wbc);
+>>>         }
+>>>         /* ... proceed to iomap_writepages(&wpc) ... */
+>>>
+>>>       One caveat with writeback_iter() here is that while WB_SYNC_ALL
+>>>       clears all tagged folios in one pass, WB_SYNC_NONE breaks on the
+>>>       first error and only clears one folio per writepages() call
+>>>       (which XFS also hits when folios are small or below bg_thresh).
+>>>
+>>>    b) On the legacy ext4_writepages() path, we cannot easily fall
+>>>       through into journal handle / mpage allocation, so we would need
+>>>       an explicit cleanup helper at entry, roughly:
+>>>
+>>>         while (filemap_get_folios_tag(mapping, &index, end, tag, &fbatch)) {
+>>>                 for_each_folio(folio, &fbatch) {
+>>>                         folio_lock(folio);
+>>>                         if (folio->mapping != mapping ||
+>>>                             !folio_test_dirty(folio)) {
+>>>                                 folio_unlock(folio);
+>>>                                 continue;
+>>>                         }
+>>>                         if (folio_test_writeback(folio)) {
+>>>                                 if (wbc->sync_mode == WB_SYNC_NONE) {
+>>>                                         folio_unlock(folio);
+>>>                                         continue;
+>>>                                 }
+>>>                                 folio_wait_writeback(folio);
+>>>                         }
+>>>                         if (!folio_clear_dirty_for_io(folio)) {
+>>>                                 folio_unlock(folio);
+>>>                                 continue;
+>>>                         }
+>>>                         /*
+>>>                          * Clear BH_Dirty / BH_Delay on folio buffers
+>>>                          * and release any delalloc reservations
+>>>                          * (extent status tree / s_dirtyclusters_counter).
+>>>                          */
+>>>                         mapping_set_error(mapping, err);
+>>>                         wbc->nr_to_write -= folio_nr_pages(folio);
+>>>                         folio_unlock(folio);
+>>>                 }
+>>>                 ...
+>>>         }
+>>>
+>>>       Here, would you prefer bounding the cleanup by wbc->nr_to_write
+>>>       under WB_SYNC_NONE, clearing the whole mapping in one go (like
+>>>       nilfs_clear_dirty_pages()), or something else? And should the
+>>>       legacy and iomap paths behave consistently?
+>>>
+>>> (As a side note, while investigating this I noticed that
+>>> ext4_page_mkwrite() is missing an ext4_emergency_state() check and can
+>>> still dirty folios through pre-existing writable MAP_SHARED mappings;
+>>> I will send a small standalone patch for that separately.)
+>>>
+>>> [1] https://lore.kernel.org/all/20250122114130.229709-1-libaokun@huaweicloud.com/
+>>>
+>>> Thanks,
+>>> Julian
+>>>
+>>>
+>>
+> 
+> Thanks,
 
