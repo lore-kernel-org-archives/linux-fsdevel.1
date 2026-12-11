@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972764;
-	b=m6Gom96QVf9ueXNPzbjc+j+pqf3qtaEao1r9l0zsHHjNllJCSeENwzVCN59N9PN7jfWo
-	 eJXgQ7Vll6EypPOz5wIBqEivIW5kEDRufm4ZKYKFHrXM59YO69+llQxDwXLZilL0f0g76
-	 s7h9dopC6QwozTuu/Qc/GD+kxjJ24NhNyn8rqvG+JAb5onNNAVXnXe9p/1UOffR/4MeiQ
-	 JDzg03EicLWeQCVB0wmouxUvNni/L2kJzjJN+rBV/IINNOtizIDV2KF/UlauZwhiIZZv9
-	 glzp1Lj6foD9xKTc1wiOwjGttqPdZ7Jgu1IAJn/G6QdCOGOyMCjqq1qELUPZiKTIasA==
+	t=1796972780;
+	b=naMxJMZY27RpaYtpP67dw+Jl6c7kV6MkUh9GaJJxgwcgavgw4bGLSDOvD2pY0ZcaWYKq
+	 tou0o6tfMAVjDSizofne0nGvy9MOWL8gUFWQ8MqVzUpU+5IpyPwnq9/OvIXPXZLzS4EBW
+	 EqKoQTHYE/Rbb7h3dyqRH4jczgnoiw6VUUxxAevndDh00UmVFGKGjddvdGi2pDRZaz1eM
+	 sMoKYgpF/Abz6a2/ibvvF7Yo6d7SHUS2DQvrYChVe1HEXWxcvmJU7w5J9btlnUdq54iyG
+	 BaFSIZmPruwWkz077Sw9Ux/UFdCa8DoWHtKFO67+KsFfWbhzwutmQ4X9GVtnr9g6i1g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972780;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wxChI6M8ZPwSxDHgBnPsOqHi4lHqD0NJGgbsx6iyh7g=;
-	b=r8EASAGyjfDCo5VCXtNZZ2dIOhDQJDCJGbvy3lmFrV5Hk59HIbR74cvL5qfr04NByXMJ
-	 3FugnVaJGfBg/sLUFTKfuqyrmr9LpFCF1Ff/OfORwyI5whOaBQo+y4L7KltWccQhfvADL
-	 m2oYXP6zIlPP8tXXJl3PtKF5vb0TK6KPhUT0+IghUsLLHoihYiqj1r/GTH9fHHupBWxeU
-	 72CzU64BurpOQHWKNG3+EWxm01AYLK0XpPPQTlobwvYSmjys8UBu+tjR8az1M+6C7GIQ3
-	 LvzpXZcQMdbZJISU7EFljdpEzGSFE566kO7Uvw65XpoJXVC4QKNZzC6P3Gnv/1IkvyA==
+	bh=5MMFglpYRIuOa67brpGZe/h3EsRA/qOVh2UqITfnNqc=;
+	b=jQdp+ULYbmFRRCB0tHAa2TBKt/NIjHRwAKk+N1iqIt2HQ0OzLEZ404ZZFSX0pvjh1hhC
+	 Q0SgbvCZ9QlBV029/a2zSETfJqWRXjHsP2jfy3M8VCjdGUco3JhCJzENCZkOf1j/Ti4gx
+	 YNX3UGlj8DqnHgBuWe8SYaCx/BZ1zM/ZZJjgucdMFqUoh2ROxbNNZiYTfw7w1Frkl9B0q
+	 aIdkUoo4apF8RR2LWJQUR907JB5xfJrfaP03d60qu1gd2YC5HMXG/hRcf9gonV3ls2I5Q
+	 sI20cZnEH4p27ff6CSmHFQkkab4zTFS5WRQ57KFU5duy4sFfi/yIA8Rxv6/c+f7gvgA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AO1NnShW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItHItkM+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 668CB60A2622;
-	Fri, 11 Dec 2026 07:06:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E4560A263A;
+	Fri, 11 Dec 2026 07:06:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AO1NnShW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItHItkM+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972764;
-	b=gBTkCELjgSEk2I+idfL4Q/+/NQhqm5cYrC1EX3k4t5f5EuAup+7g9azhXw9nZCERGH20
-	 ecMpSniT3v31PIUeOa4T7ZYFHKIAaAymXeKi345pHH74Ykn87b33SNwxTpg6wNf6Ia8/G
-	 losi1bppLM499Ofpxjfxc90D+Zy1AAMN7o1rh6suYOZmjMNpMIQdPidAGpNtfnuJgbWLp
-	 EToVIO7QbmDDuGJZDQlqVvR4UsVSloxejBIvpJUtm/ZJaKDQZaHUrtjnh+2CHZuN0zBDs
-	 dJ6IdheSLUk0xJixHkSrcZK/hL5LvK6elvXFTvJF/moVk/lSzGF8j/tF3214v12Fkag==
+	t=1796972780;
+	b=u2oUO4q5T0CirsgxapGRDC3ghHQtnyfCmA7HAF5rz41DtKqj4SECRtar4TOjDboVIj6i
+	 yxs2qlIKpbPevcKOssl1O0fVHyZK/oC7/HvHEHuvtZ0y7wPaZ60OGyiIj13uRsi2cxp07
+	 yipYlccRHTwZ9I9Gfe1bISir1TXiz8FMG5T4dQyU63LuwJPRED2olqsFD+oYOi0sk+5v6
+	 6E2HCTLuR+BsiC5Mgab8TraWlxFqarmaHUgJPTv8HELi+kvEVnBvv7kq6lK+AtrqZIvi0
+	 m3j59SeDXTuLQOehJvkY8tQLGO4/V8EDyuAfFPtjWb2zKntdtNnzuo9aU9OCKVmYZhQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972764;
+	c=relaxed/relaxed; t=1796972780;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wxChI6M8ZPwSxDHgBnPsOqHi4lHqD0NJGgbsx6iyh7g=;
-	b=xX/rAgHQeF9Gqcd0jJJn31VBa86Fts2OLXckLnEACtNf3eBUprW83dImNWDQwHWk9VoC
-	 c+u2cfhvBBrlR2nfH6jF8f+hlcGmq/wx6d8ZGqm/lZeRv2VHRfBSZQJrYQsT/KfAsEGtQ
-	 lDuXverNygbcqyWgAjBM6pul5HRW/cU/PogB/kgP16r972hTOPPTf2lr4xQLeKYB4cJtv
-	 NPBHipWqZHakEFIFH2N1stqYNRVNFGH6Wxaly7aYm5T/MUztWlLaQRaHicl3H1FJNoFoI
-	 7aMuF/91SMWXiUaTHf5Lt5Q1i+Y1qWjTHAfJIZVLWMaejf9RDDXVPI+0eIG2P41IcJw==
+	bh=5MMFglpYRIuOa67brpGZe/h3EsRA/qOVh2UqITfnNqc=;
+	b=bitKG2hqjclH5vSfCaPsga6pStDK5WM0VFDBsS8GsI9fzpDZYoHP6PrFayflVx7tpmoR
+	 YKReSeesi3+dFLDHsVmrLZL8q3tlryxxLKwYWfbp3XN70RuiQwuBQYgTOqyloT8lVjmoB
+	 J9GCBReTKoCBo7iQIuzm0HkjJGmucJxJ0PaP2+OAD5Hw+y3HcGW/+YnFFHHRqJITXwXrf
+	 5IYT09a0IuiFLpqee0CmZnlDLi993WSAedQ9zNZxH+w+59IpbAaDdvjchhNOrrpPIxckq
+	 fuJnvTtOtqSPoJuTKw8NVQyO/TlsJOm2FB2QhOC3PO4D1V6Oo7AfPq17ZAKBDG+qbLw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 972451F02EC3;
-	Fri, 11 Dec 2026 07:05:49 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D2D8B1F00A3F;
+	Fri, 11 Dec 2026 07:06:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972764;
-	bh=wxChI6M8ZPwSxDHgBnPsOqHi4lHqD0NJGgbsx6iyh7g=;
+	s=k20260515; t=1796972780;
+	bh=5MMFglpYRIuOa67brpGZe/h3EsRA/qOVh2UqITfnNqc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AO1NnShWpeuxTbPNWxOwaMHkvSmrtLgMYxyBJoa9eMoWaCHlaLC+0Ye95OwVAjNHF
-	 cwWuw5JmdjARHivZOpGUJQjyxeTGagWedjGgh5MaU+U9DYX+jxHiJhprwguszeJvI3
-	 iICtojtDHHdFo7mxYyRy2f7usaz3NjuB+lRW7s5RFYPZhc/8rqwrHT/shjf8XnBfUW
-	 PF94TEjNSeJeOTY/Dv4Hr+DfLjgypRmhXkKrZq+LS38RYoEL6wY1l0ZO2CgwQfaZQ2
-	 OmgcRrWY/Y4XX0ckkHT6e/sIwZEj455JjXewDUFWCcKfR94f0ehJnqx/ouzrpa4N5d
-	 GaZSACxtb/aTw==
+	b=ItHItkM+m60AKyIOoJoIfo/wtWDK5E4SLM4QIjyGizJbPJH3Qh1jNtgkykdCdsfv8
+	 ++PEdjLAbtKGoMSDkmC0iLmTwz8oXGB8YtLZa7AFuJKdCCzMsYhxOFOYiR+e4D0CxJ
+	 /dtIubARKAzxb8XCiDmPiuREB168tQ+vPdij4FOKnnta1EM3UgXD3bmshlZJLh5CT9
+	 sJKsOcYHQBjvn67CqjXYaGKSxEEwVs4xGcxMBwi70boZQUkWWDR2RDylpEBFckr50k
+	 drLLsbTeDom2+PGcuDA+GIKf1s4SQey6MKamY4Mj6STQ4ooKeB6S/oxzBo8wRjMDAc
+	 Y9QRmv+/r0H/g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CA79152653;
-	Fri, 11 Dec 2026 07:05:27 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 48B43526B7;
+	Fri, 11 Dec 2026 07:05:33 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:18 -0500
-Subject: [PATCH v7 32/65] cgroup/cpuset: inherit common memory when a
- nodemask is private only
+Date: Fri, 11 Dec 2026 02:05:44 -0500
+Subject: [PATCH v7 58/65] mm/mempolicy: add MPOL_F_PRIVATE_NODES for
+ private node bindings
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-32-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-58-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=9873;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=12106;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=VsKvePxGpTdE/8GZPovweWsp1DJpP+bvWkYB0KqdpKw=;
- b=wfZXnuxIb+L/7Q2oIu/lzOCaPpvg3I9H7XYJtk0zvE+iIoQmDIJMOfQuCCsiBnYGP03sArZ6E
- EjfZA7Z8UYUBVoA8mNuwiUnXhKtnedzJKuFSkN/Z3KjkXQmHXzyiPoj
+ bh=5SLTW1B1sCAv6Ssankl2YSqIF1Cd6P62SiThg+iJJNE=;
+ b=rQOe6P8u1bli2nHkz2Ld1EuvEo7CpamkoUsDiWsggGN+aHqvftzO4wLkXjZvDzoTMI74RaeRT
+ KlgxWGQNQJDA3+T+DpmSrALeoSbTXk/8LELrqg7Re4VQ0+NO9sdDMTo
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,254 +160,312 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-cpuset.mems governs every N_MEMORY node, but ordinary allocations
-can use only N_MEMORY_COMMON memory.
+Add support for MPOL_BIND on a single private memory node when
+mbind() is called with MPOL_F_PRIVATE_NODES.
 
-An effective mask without N_MEMORY_COMMON nodes creates an unsatisfiable
-condition for ordinary system allocations, such as page tables. This
-can cause an unsatisfiable OOM or an infinite fault retry loop.
+This carries a number of limitations:
+ - Singles nodes only because multi-node fallback is not possible
+   due to zonelist isolation
 
-Treat a cpuset.mems mask without a common memory node as a condition
-to inherit the parent's common memory nodes.
+ - No rebind on cpuset/hotplug can occur. MPOL_F_STATIC_NODES and
+   MPOL_F_RELATIVE_NODES cannot be selected with a private bind.
 
-The inheritance behavior differs subtly between v1 and v2:
+ - cpuset suspending access to the bound node effectively suspends
+   the MPOL_BIND and the allocations will fall back to common memory.
 
-operation                             v1              v2
- write {}, no tasks                 remain empty    inherit all
- write {}, populated                -ENOSPC         inherit all
- write {private}                    -ENOSPC         inherit common
- write {outside parent}             -EACCES         inherit common
- write {common, private}             normal intersection in both modes
- task attach w/ {private}           -ENOSPC         use effective mask
- {common, private}, unplug common   clear & move    keep & add common
+ - Bindings on private memory that exhausts the node results in
+   a SIGBUS instead of an OOM.
 
-In the v2 {private} case, the cpuset inherits only the parent's common
-nodes and gains no access to unrelated private nodes. A request naming
-no node the parent allows does the same. Systems without private nodes
-are entirely unchanged by this commit.
+ - MPOL_F_NUMA_BALANCING cannot be used with MPOL_F_PRIVATE_NODES
+   as numa balancing isn't support for private memory (yet).
 
-An actual empty request still inherits the parent's full effective mask.
+ - HugeTLB mappings are not supported (yet).
 
-Example: (C=common, P=private)
-  parent.cpuset.mems = {C0, C1, P2, P3}
-  child.cpuset.mems  = {C0, P2}
+ - set_mempolicy() (task policies) are not supported because kernel
+   allocations cannot target private nodes.
 
-  /* User sets private-only mask */
-  echo {P2} > child.cpuset.mems
-  child.cpuset.mems  = P2
-  child.cpuset.effective_mems = {C0, C1, P2}
+ - home nodes also cannot be private nodes for similar reasons (this
+   will just always result in fallbacks to common anyway).
 
-      or
+MPOL_F_PRIVATE_NODES can be used to probe a private node for mempolicy
+support.
 
-  /* Hot-unplug removes C0 */
-  hotunplug {C0}
-  child.cpuset.mems  = {C0, P2}
-  child.cpuset.effective_mems = {C1, P2}
+proc/numa_maps now reports private bindings as "private".
 
-      or
-
-  /* User clears the nodemask entirely */
-  echo {} > child.cpuset.mems
-  child.cpuset.effective_mems => {C0, C1, P2, P3}
-
-Private nodes are thus non-inheritable unless the nodemask is empty.
-
-Rejecting a private-only nodemask in v2 would be confusing (-EINVAL
-on a valid node) and inconsistent with hotplug, which can still leave
-a cpuset with only private memory. Resolve every case the same way:
-effective_mems inherits only the common nodes.
-
-Reject a private-only mask in v1 even if no task is attached: there is
-no inherited common fallback for future tasks. If hot-unplug leaves a
-v1 cpuset with only private memory, move its tasks to an ancestor.
-
-Automatic memory migration remaps only common nodes. Private nodes are
-never destinations, and migration does not touch pages on them. Strip
-private nodes from both masks before comparing them: a private node
-left in the source mask would shift the positional remap in
-do_migrate_pages() and move pages off a common node the cpuset still
-allows, and a change of private nodes alone would queue a migration
-with nothing to move.
-
-In guarantee_online_mems(), select an ancestor with effective common
-memory. This keeps the task's mems_allowed usable between offlining
-the last common node and updating the cpuset masks.
-
-Take only the ancestor's common nodes, and keep the cpuset's own
-private nodes. The ancestor's private nodes were never granted to
-the cpuset, so they're not inherited.
+Document the flag in the admin guide.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- kernel/cgroup/cpuset.c | 90 +++++++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 70 insertions(+), 20 deletions(-)
+ .../admin-guide/mm/numa_memory_policy.rst          |  22 +++++
+ include/uapi/linux/mempolicy.h                     |   4 +-
+ mm/mempolicy.c                                     | 100 +++++++++++++++++++--
+ 3 files changed, 116 insertions(+), 10 deletions(-)
 
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index 089f22e4a71a..fd4ed5395359 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -534,22 +534,30 @@ static void guarantee_active_cpus(struct task_struct *tsk,
+diff --git a/Documentation/admin-guide/mm/numa_memory_policy.rst b/Documentation/admin-guide/mm/numa_memory_policy.rst
+index 90ab26e805a9..f2dc59cd6acc 100644
+--- a/Documentation/admin-guide/mm/numa_memory_policy.rst
++++ b/Documentation/admin-guide/mm/numa_memory_policy.rst
+@@ -341,6 +341,28 @@ MPOL_F_RELATIVE_NODES
+ 	MPOL_PREFERRED policies that were created with an empty nodemask
+ 	(local allocation).
+ 
++MPOL_F_PRIVATE_NODES
++	This flag binds a VMA to a single private memory node (see
++	Documentation/mm/numa_private_nodes.rst).  Without it, private
++	nodes in a policy's nodemask are ignored, as nodes outside the
++	task's cpuset are.
++
++	Only mbind() with MPOL_BIND accepts the flag, and its nodemask
++	must name exactly one private node that permits userspace
++	placement.
++	A private binding is never rebound when the task's allowed nodes
++	change.  While its node is ineligible (outside the task's cpuset,
++	or no longer private memory that permits userspace placement),
++	the binding is suspended and allocations use common memory.  It
++	resumes when the node becomes eligible again.  If the node returns
++	as common memory, the binding acts as an ordinary binding to that
++	node.
++	get_mempolicy() reports the original nodemask.
++
++	MPOL_F_PRIVATE_NODES cannot be combined with
++	MPOL_F_STATIC_NODES, MPOL_F_RELATIVE_NODES or
++	MPOL_F_NUMA_BALANCING, and cannot be used on HugeTLB mappings.
++
+ Memory Policy Reference Counting
+ ================================
+ 
+diff --git a/include/uapi/linux/mempolicy.h b/include/uapi/linux/mempolicy.h
+index 7f6fc9599693..4dcdf8f68803 100644
+--- a/include/uapi/linux/mempolicy.h
++++ b/include/uapi/linux/mempolicy.h
+@@ -31,13 +31,15 @@ enum mempolicy_mode {
+ #define MPOL_F_STATIC_NODES	(1 << 15)
+ #define MPOL_F_RELATIVE_NODES	(1 << 14)
+ #define MPOL_F_NUMA_BALANCING	(1 << 13) /* Optimize with NUMA balancing if possible */
++#define MPOL_F_PRIVATE_NODES	(1 << 12) /* mbind() to a private memory node */
  
  /*
-  * Return in *pmask the portion of a cpusets's mems_allowed that
-- * are online, with memory.  If none are online with memory, walk
-- * up the cpuset hierarchy until we find one that does have some
-- * online mems.  The top cpuset always has some mems online. With v2,
-+ * are online, with memory.  If none of them is common memory, walk
-+ * up the cpuset hierarchy until we find one that does have some.
-+ * The top cpuset always has some common memory online. With v2,
-  * effective_mems should always contain online memory nodes except
-  * during the transition period where a memory node hotunplug operation
-  * is in progress.
-  *
-- * One way or another, we guarantee to return some non-empty subset
-- * of node_states[N_MEMORY].
-+ * One way or another, we guarantee to return some subset of
-+ * node_states[N_MEMORY] that includes common memory. Only the common nodes
-+ * of an ancestor are taken: its private nodes were not granted to @cs.
-  *
-  * Call with callback_lock or cpuset_mutex held.
+  * MPOL_MODE_FLAGS is the union of all possible optional mode flags passed to
+  * either set_mempolicy() or mbind().
   */
- static void guarantee_online_mems(struct cpuset *cs, nodemask_t *pmask)
- {
--	while (!nodes_and(*pmask, cs->effective_mems, node_states[N_MEMORY]))
--		cs = parent_cs(cs);
-+	struct cpuset *anc = cs;
-+	nodemask_t private;
+ #define MPOL_MODE_FLAGS							\
+-	(MPOL_F_STATIC_NODES | MPOL_F_RELATIVE_NODES | MPOL_F_NUMA_BALANCING)
++	(MPOL_F_STATIC_NODES | MPOL_F_RELATIVE_NODES | MPOL_F_NUMA_BALANCING | \
++	 MPOL_F_PRIVATE_NODES)
+ 
+ /* Whether the nodemask is specified by users */
+ #define MPOL_USER_NODEMASK_FLAGS (MPOL_F_STATIC_NODES | MPOL_F_RELATIVE_NODES)
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index 42afffa0e740..36a86404c319 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -451,9 +451,13 @@ static int mpol_set_nodemask(struct mempolicy *pol,
+ 	if (!pol || pol->mode == MPOL_LOCAL)
+ 		return 0;
+ 
+-	/* Check N_MEMORY_COMMON */
+-	nodes_and(nsc->mask1,
+-		  cpuset_current_mems_allowed, node_states[N_MEMORY_COMMON]);
++	/* Private bindings name a private node; others use common memory. */
++	if (pol->flags & MPOL_F_PRIVATE_NODES)
++		nodes_and(nsc->mask1, node_states[N_MEMORY_MEMPOLICY],
++			  node_states[N_MEMORY_PRIVATE]);
++	else
++		nsc->mask1 = node_states[N_MEMORY_COMMON];
++	nodes_and(nsc->mask1, nsc->mask1, cpuset_current_mems_allowed);
+ 	/*
+ 	 * Memory hot-remove can leave the cpuset with no common node for a
+ 	 * moment. A relative mask cannot be folded onto an empty set.
+@@ -494,6 +498,13 @@ static struct mempolicy *mpol_new(unsigned short mode, unsigned short flags,
+ 	}
+ 	VM_BUG_ON(!nodes);
+ 
++	/*
++	 * The private zonelist covers a single node, so a private bind must name
++	 * exactly one node; a memoryless bit would later widen the binding.
++	 */
++	if ((flags & MPOL_F_PRIVATE_NODES) && nodes_weight(*nodes) != 1)
++		return ERR_PTR(-EINVAL);
 +
-+	while (!nodes_and(*pmask, anc->effective_mems,
-+			  node_states[N_MEMORY_COMMON]))
-+		anc = parent_cs(anc);
+ 	/*
+ 	 * MPOL_PREFERRED cannot be used with MPOL_F_STATIC_NODES or
+ 	 * MPOL_F_RELATIVE_NODES if the nodemask is empty (local allocation).
+@@ -584,6 +595,9 @@ static void mpol_rebind_policy(struct mempolicy *pol, const nodemask_t *newmask)
+ 
+ 	if (!pol || pol->mode == MPOL_LOCAL)
+ 		return;
++	/* Allocation checks a private binding against the current cpuset. */
++	if (pol->flags & MPOL_F_PRIVATE_NODES)
++		return;
+ 	mpol_rebindable_mems(&mems, newmask);
+ 	if (!mpol_store_user_nodemask(pol) &&
+ 	    nodes_equal(pol->w.cpuset_mems_allowed, mems))
+@@ -1591,6 +1605,21 @@ static long do_mbind(unsigned long start, unsigned long len,
+ 	if (err)
+ 		goto mpol_out;
+ 
++	/* Private nodes cannot hold HugeTLB pages; this is unsupported. */
++	if (new && (new->flags & MPOL_F_PRIVATE_NODES)) {
++		vma_iter_init(&vmi, mm, start);
++		for_each_vma_range(vmi, vma, end) {
++			if (vma_is_hugetlb(vma)) {
++				err = -EINVAL;
++				break;
++			}
++		}
++		if (err) {
++			mmap_write_unlock(mm);
++			goto mpol_out;
++		}
++	}
 +
-+	nodes_and(private, cs->effective_mems, node_states[N_MEMORY_PRIVATE]);
-+	nodes_or(*pmask, *pmask, private);
+ 	/*
+ 	 * Lock the VMAs before scanning for pages to migrate,
+ 	 * to ensure we don't miss a concurrently inserted page.
+@@ -1775,6 +1804,11 @@ static inline int sanitize_mpol_flags(int *mode, unsigned short *flags)
+ 		return -EINVAL;
+ 	if ((*flags & MPOL_F_STATIC_NODES) && (*flags & MPOL_F_RELATIVE_NODES))
+ 		return -EINVAL;
++	/* A private binding is never rebound or balanced. */
++	if ((*flags & MPOL_F_PRIVATE_NODES) &&
++	    (*mode != MPOL_BIND ||
++	     (*flags & (MPOL_USER_NODEMASK_FLAGS | MPOL_F_NUMA_BALANCING))))
++		return -EINVAL;
+ 	if (*flags & MPOL_F_NUMA_BALANCING) {
+ 		if (*mode == MPOL_BIND || *mode == MPOL_PREFERRED_MANY)
+ 			*flags |= (MPOL_F_MOF | MPOL_F_MORON);
+@@ -1855,6 +1889,11 @@ SYSCALL_DEFINE4(set_mempolicy_home_node, unsigned long, start, unsigned long, le
+ 			err = -EOPNOTSUPP;
+ 			break;
+ 		}
++		if ((old->flags & MPOL_F_PRIVATE_NODES) &&
++		    !node_isset(home_node, old->nodes)) {
++			err = -EINVAL;
++			break;
++		}
+ 		new = mpol_dup(old);
+ 		if (IS_ERR(new)) {
+ 			err = PTR_ERR(new);
+@@ -1892,6 +1931,10 @@ static long kernel_set_mempolicy(int mode, const unsigned long __user *nmask,
+ 	if (err)
+ 		return err;
+ 
++	/* A task policy also steers the task's kernel allocations. */
++	if (mode_flags & MPOL_F_PRIVATE_NODES)
++		return -EINVAL;
++
+ 	err = get_nodes(&nodes, nmask, maxnode);
+ 	if (err)
+ 		return err;
+@@ -2128,7 +2171,8 @@ bool apply_policy_zone(struct mempolicy *policy, enum zone_type zone)
+ 	 * if policy->nodes has movable memory only,
+ 	 * we apply policy when gfp_zone(gfp) = ZONE_MOVABLE only.
+ 	 *
+-	 * policy->nodes is intersect with node_states[N_MEMORY_COMMON].
++	 * policy->nodes is intersect with node_states[N_MEMORY_COMMON], or with
++	 * the private N_MEMORY_MEMPOLICY nodes for MPOL_F_PRIVATE_NODES.
+ 	 * so if the following test fails, it implies
+ 	 * policy->nodes has movable memory only.
+ 	 */
+@@ -2486,6 +2530,35 @@ static struct page *alloc_pages_preferred_many(gfp_t gfp, unsigned int order,
+ 	return page;
  }
  
- /**
-@@ -1688,22 +1696,40 @@ static void compute_effective_cpumask(struct cpumask *new_cpus,
- 		cpumask_copy(new_cpus, parent->effective_cpus);
- }
- 
-+/* @mems names private memory nodes but no common memory node. */
-+static bool mems_private_only(const nodemask_t *mems)
++/*
++ * Apply a private binding that policy_nodemask() resolved to @nodemask.
++ *
++ * While the bound node is private memory that permits memory policy, allocate
++ * from its private zonelist. While it is common memory, the binding acts like
++ * an ordinary one. Otherwise, or when policy_nodemask() ignored the binding,
++ * the binding is suspended: drop its nodemask and its home node, and allocate
++ * near @preferred_nid as if there were no policy.
++ */
++static nodemask_t *private_binding_nodemask(struct mempolicy *pol,
++		nodemask_t *nodemask, int preferred_nid, int *nid,
++		unsigned int *alloc_flags)
 +{
-+	return nodes_intersects(*mems, node_states[N_MEMORY_PRIVATE]) &&
-+	       !nodes_intersects(*mems, node_states[N_MEMORY_COMMON]);
++	int bound_nid = first_node(pol->nodes);
++
++	if (nodemask) {
++		if (node_state(bound_nid, N_MEMORY_MEMPOLICY) &&
++		    node_state(bound_nid, N_MEMORY_PRIVATE)) {
++			*nid = bound_nid;
++			*alloc_flags = ALLOC_ZONELIST_PRIVATE;
++			return nodemask;
++		}
++		if (node_state(bound_nid, N_MEMORY_COMMON))
++			return nodemask;
++	}
++	*nid = preferred_nid;
++	return NULL;
 +}
 +
  /**
-  * compute_effective_nodemask - Compute the effective nodemask of the cpuset
-  * @new_mems: the temp variable for the new effective_mems mask
-  * @cs: the cpuset the need to recompute the new effective_mems mask
-  * @parent: the parent cpuset
-  *
-- * For v2, the parent's effective_mems is inherited if nodemask is empty.
-+ * A nodemask whose memory is all private cannot serve an ordinary allocation.
-+ * In v2, a non-empty request retains the requested nodes granted by the parent
-+ * and inherits the parent's nodes other than private ones.
-+ * In v1, cpuset_hotplug_update_tasks() empties such a mask, so the tasks move
-+ * to an ancestor.
-  */
- static void compute_effective_nodemask(nodemask_t *new_mems,
- 				       struct cpuset *cs, struct cpuset *parent)
+  * alloc_pages_mpol - Allocate pages according to NUMA mempolicy.
+  * @gfp: GFP flags.
+@@ -2499,10 +2572,15 @@ static struct page *alloc_pages_preferred_many(gfp_t gfp, unsigned int order,
+ static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
+ 		struct mempolicy *pol, pgoff_t ilx, int nid)
  {
--	bool has_mems;
-+	nodemask_t inherited;
++	unsigned int alloc_flags = ALLOC_DEFAULT;
++	int preferred_nid = nid;
+ 	nodemask_t *nodemask;
+ 	struct page *page;
  
--	has_mems = nodes_and(*new_mems, cs->mems_allowed, parent->effective_mems);
--	if (!has_mems && is_in_v2_mode())
-+	nodes_and(*new_mems, cs->mems_allowed, parent->effective_mems);
-+	if (!is_in_v2_mode())
-+		return;
-+	if (nodes_empty(cs->mems_allowed)) {
- 		nodes_copy(*new_mems, parent->effective_mems);
-+	} else if (nodes_empty(*new_mems) || mems_private_only(new_mems)) {
-+		nodes_andnot(inherited, parent->effective_mems,
-+			     node_states[N_MEMORY_PRIVATE]);
-+		nodes_or(*new_mems, *new_mems, inherited);
-+	}
- }
+ 	nodemask = policy_nodemask(gfp, pol, ilx, &nid);
++	if (pol->flags & MPOL_F_PRIVATE_NODES)
++		nodemask = private_binding_nodemask(pol, nodemask, preferred_nid,
++						    &nid, &alloc_flags);
  
- /*
-@@ -2688,15 +2714,27 @@ static void cpuset_migrate_mm(struct mm_struct *mm, const nodemask_t *from,
+ 	if (pol->mode == MPOL_PREFERRED_MANY)
+ 		return alloc_pages_preferred_many(gfp, order, nid, nodemask);
+@@ -2524,24 +2602,26 @@ static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
+ 		    pol->mode != MPOL_WEIGHTED_INTERLEAVE &&
+ 		    (!nodemask || node_isset(nid, *nodemask))) {
+ 			/*
+-			 * First, try to allocate THP only on local node, but
++			 * First, try to allocate THP only on the selected node, but
+ 			 * don't reclaim unnecessarily, just compact.
+ 			 */
+ 			page = __alloc_frozen_pages_noprof(
+ 				gfp | __GFP_THISNODE | __GFP_NORETRY, order,
+-				nid, NULL, ALLOC_DEFAULT);
++				nid, (alloc_flags & ALLOC_ZONELIST_PRIVATE) ?
++					 nodemask : NULL, alloc_flags);
+ 			if (page || !(gfp & __GFP_DIRECT_RECLAIM))
+ 				return page;
+ 			/*
+ 			 * If hugepage allocations are configured to always
+ 			 * synchronous compact or the vma has been madvised
+ 			 * to prefer hugepage backing, retry allowing remote
+-			 * memory with both reclaim and compact as well.
++			 * memory with both reclaim and compact as well. A
++			 * private binding stays on its local zonelist.
+ 			 */
+ 		}
  	}
  
- 	mwork = kzalloc_obj(*mwork);
--	if (mwork) {
--		mwork->mm = mm;
--		mwork->from = *from;
--		mwork->to = *to;
--		INIT_WORK(&mwork->work, cpuset_migrate_mm_workfn);
--		queue_work(cpuset_migrate_mm_wq, &mwork->work);
--	} else {
-+	if (!mwork) {
- 		mmput(mm);
-+		return;
- 	}
-+
-+	/*
-+	 * Private nodes are never migration destinations, and migration
-+	 * leaves pages on them alone. Remap only common nodes, so a private
-+	 * node in one mask cannot shift the positional remap of the others.
-+	 */
-+	nodes_andnot(mwork->from, *from, node_states[N_MEMORY_PRIVATE]);
-+	nodes_andnot(mwork->to, *to, node_states[N_MEMORY_PRIVATE]);
-+	if (nodes_equal(mwork->from, mwork->to)) {
-+		kfree(mwork);
-+		mmput(mm);
-+		return;
-+	}
-+
-+	mwork->mm = mm;
-+	INIT_WORK(&mwork->work, cpuset_migrate_mm_workfn);
-+	queue_work(cpuset_migrate_mm_wq, &mwork->work);
- }
+-	page = __alloc_frozen_pages_noprof(gfp, order, nid, nodemask, ALLOC_DEFAULT);
++	page = __alloc_frozen_pages_noprof(gfp, order, nid, nodemask, alloc_flags);
  
- static void flush_migrate_mm_task_workfn(struct callback_head *head)
-@@ -2904,6 +2942,14 @@ static int update_nodemask(struct cpuset *cs, struct cpuset *trialcs,
- 			  top_cpuset.mems_allowed))
- 		return -EINVAL;
+ 	if (unlikely(pol->mode == MPOL_INTERLEAVE ||
+ 		     pol->mode == MPOL_WEIGHTED_INTERLEAVE) && page) {
+@@ -3658,12 +3738,14 @@ void mpol_to_str(char *buffer, int maxlen, struct mempolicy *pol)
+ 		p += snprintf(p, buffer + maxlen - p, "=");
  
-+	/*
-+	 * In v1, if a mask has no common memory nodes, it's treated as empty
-+	 * because there is no effective-mems inherited fallback. As a result,
-+	 * we treat this state the same as-if there was no memory at all.
-+	 */
-+	if (!is_in_v2_mode() && mems_private_only(&trialcs->mems_allowed))
-+		return -ENOSPC;
-+
- 	/* No change? nothing to do */
- 	if (nodes_equal(cs->mems_allowed, trialcs->mems_allowed))
- 		return 0;
-@@ -3094,7 +3140,7 @@ static int update_prstate(struct cpuset *cs, int new_prs)
+ 		/*
+-		 * Static and relative are mutually exclusive.
++		 * Static, relative and private are mutually exclusive.
+ 		 */
+ 		if (flags & MPOL_F_STATIC_NODES)
+ 			p += snprintf(p, buffer + maxlen - p, "static");
+ 		else if (flags & MPOL_F_RELATIVE_NODES)
+ 			p += snprintf(p, buffer + maxlen - p, "relative");
++		else if (flags & MPOL_F_PRIVATE_NODES)
++			p += snprintf(p, buffer + maxlen - p, "private");
  
- /*
-  * Check to see if a cpuset can accept a new task
-- * For v1, cpus_allowed and mems_allowed can't be empty.
-+ * For v1, cpus_allowed can't be empty and mems_allowed must have common memory.
-  * For v2, effective_cpus can't be empty.
-  * Note that in v1, effective_cpus = cpus_allowed.
-  *
-@@ -3107,7 +3153,8 @@ static int cpuset_can_attach_check(struct cpuset *cs, struct cpuset *oldcs,
- 	bool cpus_updated, mems_updated;
- 
- 	if (cpumask_empty(cs->effective_cpus) ||
--	   (!is_in_v2_mode() && nodes_empty(cs->mems_allowed)))
-+	   (!is_in_v2_mode() && (nodes_empty(cs->mems_allowed) ||
-+				 mems_private_only(&cs->mems_allowed))))
- 		return -ENOSPC;
- 
- 	if (!oldcs)
-@@ -3992,6 +4039,9 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
- 	parent = parent_cs(cs);
- 	compute_effective_cpumask(&new_cpus, cs, parent);
- 	compute_effective_nodemask(&new_mems, cs, parent);
-+	/* A legacy cpuset left with only private memory moves its tasks. */
-+	if (!is_in_v2_mode() && mems_private_only(&new_mems))
-+		nodes_clear(new_mems);
- 
- 	if (!tmp || !cs->partition_root_state)
- 		goto update_tasks;
+ 		if (flags & MPOL_F_NUMA_BALANCING) {
+ 			if (!is_power_of_2(flags & MPOL_MODE_FLAGS))
 
 -- 
 2.56.1
