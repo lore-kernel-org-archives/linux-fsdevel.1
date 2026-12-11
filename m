@@ -1,54 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994571;
-	b=WixeNR6bDFKTC4R/ACklXQRasprnr9FmE8w9MNpebDYUv7TGaq+QUPiqndWysVodreXX
-	 mBIHTx/AzUYIe5YQc/hz51z+2nvUy7idzRxiFFuJKgdkqnXyGlu9jIU7ylkX9NlEHnU31
-	 OUy7OsuqNZb82Ot5b1OTJLVmW3J+0jq/gUcAjL4l2eUZuwMQ5Dz5yOPNb6sg4CDs3cmLL
-	 8+bat5RwnTyeHJS0lkePNAkapEqawU/yH3W4mWeIqwCl5Gejp+hNJAcJoz7R/Wn0DT4Br
-	 8nqVD3Pkk9xfrSdF7HZIlJLx9U5XsRzhLsRufoypQu6mmXZIuBDXQibNFKVCSXr5jfA==
+	t=1796994685;
+	b=ZXKxawm5QzrKIz71AryHjDqynwvwuU64g5mW8Js1tSiJpeKPLstNIUDlrC5I+0xI9hah
+	 8/EPNoA1XV9EpISHpSKlB11xJZyLK+cjiPbNZFBGf+sO8Qaj0lLF9PACT8taomYvHa3Q7
+	 WVHiosco8TvLoRzPcV+sYB+AN8K7MEimG0xHKqJ4yDITSomjMuJ7TG+6pzWCmR5Y8iU3S
+	 l0THqwkXn6vLVXUNFNLkn4vo6I7gVE3en+CNHCgkUcHV1eF6iS7FhQbiJj67+wkslDhMj
+	 IMxCQSzJcSAORPSJ2VmrPvR1fggfPw0yvqy7AnEOWbjB3wyudDLwzaGbeItsCotkV6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994571;
-	h=Received:DKIM-Signature:From:To:In-Reply-To:References:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994685;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=yaBzYg1BdAXrtxHKvP0Eio9e282/5pQdzeDvhza5dQY=;
-	b=3rkNm0mLGg6Y8st0MH2GJBKNLKIyw/SCNdyLOnvIvVgkFkZihyTohUC/pRiCue6n8oyI
-	 64kzDsPp7zUFSXNm8sJ3BS7wLqtanRcnRHcFCcBtKySWbqqIae9ICfe7/rHqC4jfjEyYw
-	 OQMZoo5nr1AfmpiVYXD6yWo+00sMb5y3SamQbNfEHwp7G9Tm7LcW2kIEwOULfjhY1ok5u
-	 HbtoeUcWjsohCL5O/MlwojW3Og/bbgXG+sBpfWzi91OjpBmSXNjDX+/RlgGr03/o+/EDH
-	 /lUKdI/uvNsa8YFiC13qmcoiYlPU17IRDqPa0Bz65nSpfUyaphT7NWM+rkJZ935WF9A==
+	bh=TtMd6EvpW69OHlEBbK0EUYZF6tP3x8iqM8kartBhklY=;
+	b=r92gwelzrcr1laayZxJfJFM8sYt//9GRr60QF/kvG4FDK/zXqbmmb4AC5tCVK9mdD3CI
+	 CgbZxX+cGG+A6BoiDHpYgvq3rahJC4aIy4XM8VpPcprulyWb7f3Z+aVIxOKq4VFhNW7if
+	 fwXRGQ1xHvHmlUGnZOUJSArtIcwHYXhCi1T81JyC1xPE+JmUBQRSByaQ0YaapOCwBMGDM
+	 QQ8AMaQjNS0m7rJ20xJ7Xfcq2pQLa73jk0IcR8HhBfUQqQA7rpEEdBa/y5IyqlIWrRNu8
+	 +4nWibltukW29vMddVNSjgBIYweXnpTgCCkspoZpslhVl1mcygSNC04eieCsdQCeLsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzkBwPF6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T/PSWmbF";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FE2606A31D
-	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 13:09:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A1C1606A31D;
+	Fri, 11 Dec 2026 13:11:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzkBwPF6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 592361F0093B;
-	Fri, 11 Dec 2026 13:09:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T/PSWmbF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C6461F0093B;
+	Fri, 11 Dec 2026 13:11:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796994571;
-	bh=yaBzYg1BdAXrtxHKvP0Eio9e282/5pQdzeDvhza5dQY=;
-	h=From:To:In-Reply-To:References:Subject:Date;
-	b=FzkBwPF6puKnKQoSVviEDxe9g8a6d0Sn2JwwQBcHrAhOJbo/NqJsvCoww9DC1wLlj
-	 2DVPnmeItCWSmVHH9UVWXtTJ50rD4XnjkhXOn4Se16y4Lyu5h8asgm6gPA4BVmlNBC
-	 Ueie07z+kYOBwMqWTxEnuz/UFdssoh/GEwIbmpixm6GZ3UP/OqOrOvtZLGgvfB6ZQ6
-	 jt45VHQpbORy3AQEHl3bFuOKmFnGcGmJ2D/b5r6eHsLO0F+pqd04fxjGHhcnmGXrvE
-	 2IskF5IhC/GO4l0n3MKuT10fGvMul1Ky0UvslqmqcIchJUnwczNim2aQf5LtkiDA3/
-	 zEpQvlzg+VlYw==
+	s=k20260515; t=1796994685;
+	bh=TtMd6EvpW69OHlEBbK0EUYZF6tP3x8iqM8kartBhklY=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=T/PSWmbFImTnvLOwBetCv9kbyvc2MbFok+xyO+PIITDLHdit8Hx58XLK5Yea+/XXR
+	 uqOJ2BQqsSZLmZ32Kw0Qa02Cw0IkZWJaH+MehXRBZfGNRTfiwpOrkKvYMruwjSKqDj
+	 gmXxhpj2xA3gq7zDuruxeZOB9e5g5pbOcTBjk+a+Iq6JAuWe1U0J6/RiijTHChGiCM
+	 iRa4eX7lnU20ZDBoFglBpyK9wNRAiD/xmLQPyQW7pJuGFpnxmH5IL7NGf2PBnsnqT2
+	 MrQfEe1SOLqBFhK20+t3Z1r54BBJqw79Hdm7wOsCTKAp6NAZOUxXd/dzZ+dYogJ84w
+	 1vWjs3AjMckOQ==
 From: Christian Brauner <brauner@kernel.org>
-To: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- linux-fsdevel@vger.kernel.org, Damien Le Moal <dlemoal@kernel.org>
-In-Reply-To: <20261208072212.370891-1-dlemoal@kernel.org>
-References: <20261208072212.370891-1-dlemoal@kernel.org>
-Subject: Re: [PATCH] fs: change wakeup_flusher_threads_bdi() to a static
- function
-Message-Id: <20261211-herzmuskel-wachleute-geldnot-2338b6cd6394@brauner>
-Date: Fri, 11 Dec 2026 14:09:28 +0100
+To: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+Cc: Giuseppe Scrivano <giuseppe@scrivano.org>, 
+ Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
+ Shuah Khan <shuah@kernel.org>, Chris Down <chris@chrisdown.name>, 
+ Alexander Mikhalitsyn <alex@amutable.com>, linux-unionfs@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, linux-fsdevel@vger.kernel.org
+In-Reply-To: <20261208134131.381639-1-bxrrosbusiness@gmail.com>
+References: <20261208134131.381639-1-bxrrosbusiness@gmail.com>
+Subject: Re: [PATCH] selftests/filesystems: expect EIO for missing
+ overlayfs lowerdata
+Message-Id: <20261211-ermitteln-verruf-anwohner-44ca9a84f350@brauner>
+Date: Fri, 11 Dec 2026 14:11:21 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -62,14 +66,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-79e7b
 
-On Tue, 08 Dec 2026 16:22:12 +0900, Damien Le Moal wrote:
-> wakeup_flusher_threads_bdi() is called only from fs/fs-writeback.c where
-> this function is defined. So there is no need to declare it in
-> include/linux/writeback.h. Change this function to be static.
-> No functional changes.
+On Tue, 08 Dec 2026 13:41:31 +0000, Guilherme Pinto Barros wrote:
+> fuse_passthrough_overlayfs_metacopy_file sets up an overlayfs metacopy
+> file whose data in the data-only layer is missing, and expects the
+> lookup of the data to fail with ENOENT.
+> 
+> Since commit 0d5e729c515f ("ovl: return EIO if the lowerdata is
+> missing"), overlayfs returns EIO in this case, so that the file does
+> not look like it does not exist. Both fuse_backing_path() and open()
+> now fail with EIO, and the test fails on next-20261207:
+> 
+> [...]
 
-Applied to the vfs-7.5.writeback branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.writeback branch should appear in linux-next soon.
+Applied to the vfs-7.5.lookup branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.lookup branch should appear in linux-next soon.
 
 Please report any outstanding bugs that were missed during review in a
 new review to the original patch series allowing us to drop it.
@@ -81,8 +91,8 @@ Note that commit hashes shown below are subject to change due to rebase,
 trailer updates or similar. If in doubt, please check the listed branch.
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.writeback
+branch: vfs-7.5.lookup
 
-[1/1] fs: change wakeup_flusher_threads_bdi() to a static function
-      https://git.kernel.org/vfs/vfs/c/611f5f2bdc22
+[1/1] selftests/filesystems: expect EIO for missing overlayfs lowerdata
+      https://git.kernel.org/vfs/vfs/c/56f89b10b15e
 
