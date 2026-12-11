@@ -1,57 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796987962;
-	b=S7azOKmJLCTZUUPDe60uByh1Qr0URs+BkkYrTjV0ds1ayw6wbKH6qa1gedIihXthqKXk
-	 7jn/HUzmLnl5rNmCsyO5pplQo0HOIjJ/erge+LcMjQ0qzHAYByWSpkdzVQEmBPRuFTvtt
-	 3caMRx/2Y/qGYSi/h76REjJSOaT1vzJslWjuH6OV4FBGTO8Gc75Fc7kJC5NTQjoJL1f4v
-	 c9qWLo3U3BhWgCSuNDMx9cX7LfWEUaI1+DpVz3rSyetrteH8QR5QQoBhI5Ey0kdSWTsGn
-	 Ys4FV4HwVk9IZqqHEz+h+AenGt3W2clk2WextHbMeIiitKdYcqCmuJi60jWBqumOixQ==
+	t=1796988304;
+	b=Cb27qr1ZaA+N+cmahuTabg0AjTBhYGzEdZq3I4TGXKpLObp/+acW7s0b5SFtxhrTR8/C
+	 zOU5wFZjLXXijae38dKD6cj5V96KPMrMmVWQTF5MdTGsMquL1QSdmVx1Q0RW0EFWUerLE
+	 FcC6PH9CL2QfwlDejN02axo8dwcgiTSxRi8EkeHapNjKc2NDG2naKHa1mauVSAuzN4MVn
+	 rfoVG0xBLCAoxqoY4YKgkAh0QkGAf9GqzfXsMlypwogPkj/ZjQ1uVcdqnXl3HotQwb0UA
+	 zGxZgvdkkjxvnSt+g68MTca/Qk6Ib9Yrnd5JfeJFG3/h4lhUTGnxHRZdSoGszMU/Y8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796987962;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=AKRWFum4gzGxT1gjJbJiIP0XqBLR+s4U2KmnTolemvI=;
-	b=gAMncfOuUHOFCnaJe3QvQMIkc4Ze9WtwKK1JhGqmGG2t9lXbGBxvwyHvcKD3RseTwrv4
-	 tFB7WOQHv+c1UcOAJ7HVGeS3ir1tTQg/atyTY3BUI2Y/S6GCKVqTcgl+1H5pFD6h7PQOR
-	 LL438KkuZdo7w+xhENfk7cxQooaDXpxQ35iPlKKy/tLb8JrwwWf4xmpBzVG7usacPSpSx
-	 0sz/DFc/1RKVXJj+DmE1eUX3/2ENxAFbn3Q7tJXLE1Xe3LOkuL+EY52Syj3yvL30VNFZh
-	 lK32csen8VPgEdGjs8jF6d12L9xuZf9p2Fcm+bKPc5k8+A1klruNpAhnwCDOHSb4LpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796988304;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=qq5v+K0SQdufj4KBVGeB+hYYS6pMK6PWWyd6M4vhHx8=;
+	b=tdCJyRnNYOm5XZVZ1Z+vWZ5CsNxg4lTKh0htnhQwL5Xl5Z7qeLrqraDkX0XrgUst7JvT
+	 Ef0o5Txjf2dt/4a0CAUcohuDHyxOHtzQT/WAGySmu/uP45f8Ayk/v4W2a/HLJjl8i1+Zn
+	 EerSuubFuqGZqnpGt1/9JRXbN8xg7XzdF99A0HC/DzblhYBPe73o+NXtIqlor1o4FKC7E
+	 406R88LJpbzCD5wXq7yM+Q/Iix6hw8lcs1DP80e1gAcZ9jPnSCkDjV9tebuE2F0TsigzG
+	 96gGoVEeBFJU3pEoS2fiGNCJJNUT5EnqVfIU5YJ674Q/fBsPEsrTo/1mWUJmE7vB2+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yw0M80fa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CcbB0L3k;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5106606A31A;
-	Fri, 11 Dec 2026 11:19:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 690EE606A31A;
+	Fri, 11 Dec 2026 11:25:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 690EE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yw0M80fa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A12691F00A2C;
-	Fri, 11 Dec 2026 11:19:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796987962;
-	bh=AKRWFum4gzGxT1gjJbJiIP0XqBLR+s4U2KmnTolemvI=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Yw0M80faJrrAH9e9XM4/fYU5knCNT+SVWEaZ4789Syvn9eHexYa5Dqeo3F1oSbk72
-	 UOSuIjXN9Wd88j+oZ7pC52paHJoELnl0mDNqeh/NONvo/67mc7wpMeIZXAYTPNZ+Ex
-	 8JNnXLKMamPX0LnIVtTE6ymu2td6QXMoZvrXjx6ehhDFKztJquBUAP1VrCL3SU+fcV
-	 63ZPMDhAVI/Sy2grYMjj+dlD9Fz+/5gd/26L6Whq6XDMoQTSpINIDCXfEDQ4muu/ae
-	 q35xc2pup5hNL5dz/+9mBFXoa1wMvrwlWHnjMJc+f2K2PGxyY69Dca2lCVFZWxzZET
-	 mDJCg6oXq6rlg==
-From: Christian Brauner <brauner@kernel.org>
-To: Alexander Viro <viro@zeniv.linux.org.uk>, linux-fsdevel@vger.kernel.org, 
- Zhenwen Liang <zhenwenliang@google.com>
-Cc: Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>, 
- Chuck Lever <cel@kernel.org>, Mateusz Guzik <mjguzik@gmail.com>, 
- linux-kernel@vger.kernel.org, Alexander Aring <alex.aring@gmail.com>
-In-Reply-To: <20261208174049.1624612-1-zhenwenliang@google.com>
-References: <20261208174049.1624612-1-zhenwenliang@google.com>
-Subject: Re: [PATCH v2] fs: order the i_readcount increment before the
- break_lease() check
-Message-Id: <20261211-gepokert-infiltrieren-gesendet-33797c9aa513@brauner>
-Date: Fri, 11 Dec 2026 12:19:18 +0100
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CcbB0L3k
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=qq5v+K0SQdufj4KBVGeB+hYYS6pMK6PWWyd6M4vhHx8=;
+	b=CcbB0L3kWuIupoS84/Jm7ohu0YXhavbM4mvKl4wBBTypqAJTOb8mHo4UzaRAmi
+	SK8MAlwc/SUs7ySx8Qi9DDt50UD5LyQhCMt3iALblqdf2qaz/T+yVieXAcVu4Cot
+	7jwdzyQiGPE9iT6LSJremA9N9/3bktT9J2CJO1D/YYIp8=
+Received: from [IPV6:2409:8900:1a93:1297:92ec:52c5:fd1f:3323] (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wDXXzdb3Rtrv01CPA--.51606S2;
+	Fri, 11 Dec 2026 19:24:13 +0800 (CST)
+Message-ID: <324fbe58-f910-44ea-a10e-6aefef830eb0@163.com>
+Date: Fri, 11 Dec 2026 19:24:06 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -61,36 +54,55 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 11/18] ntfs: revalidate a buffered write's mapping
+ after its clusters were allocated
+To: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
+ Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>,
+ "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>,
+ stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
+References: <20261211-b4-ntfs-delalloc-fixes-v8-0-41e2bcd7b099@proton.me>
+ <20261211-b4-ntfs-delalloc-fixes-v8-11-41e2bcd7b099@proton.me>
+ <179697849678.2672791.17424891578865067847.b4-reply@b4>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <179697849678.2672791.17424891578865067847.b4-reply@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDXXzdb3Rtrv01CPA--.51606S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrZFWkGF18uFyxur48XFW5KFg_yoW3CrXEg3
+	s2v34kKw18JFy3JF429a1UJrsaqay0qFyDJrykJ3sFq34xtF1Duay09r93Xr1rtrWvyr1q
+	vryDZF4rGwnxujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUUD3ktUUUUU==
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6R4w+msb3V6pcAAA3X
 
-On Tue, 08 Dec 2026 17:40:49 +0000, Zhenwen Liang wrote:
-> A read-only open increments i_readcount and then calls break_lease(),
-> which returns before its smp_mb() when the inode has no lock context;
-> that check is an acquire load, which orders only later accesses, not the
-> earlier increment. So on weakly ordered CPUs a racing
-> generic_add_lease() can miss the new reader while the opener misses the
-> new context: a write lease is granted although a read-only open is in
-> progress. The lease side is already ordered by its smp_mb().
+
+
+在 2026/12/11 16:41, Ernest Borowski 写道:
+> Hi Baolin,
 > 
-> [...]
+> This patch still carries your Reviewed-by from v4, even though
+> v8 changed the code. I should have dropped the tag.
+> 
+> In v8, ntfs_read_iomap_begin_non_resident() sets a validity cookie
+> on the delalloc mapping that iomap_zero_range() writes through.
+> If writeback allocates the cluster and reclaim drops the folio before
+> it is zeroed, ntfs_iomap_valid() catches the stale mapping, and iomap
+> retries the zeroing. That is the change listed for patch 11
+> in the v8 cover letter.
+> 
+> Could you take another look at v8 of this patch? Until you confirm it,
+> please treat the tag as dropped. I will remove it in v9 unless you do.
+> 
+> Thanks,
+> Ernest
 
-Applied to the vfs.fixes branch of the vfs/vfs.git tree.
-Patches in the vfs.fixes branch should appear in linux-next soon.
+Hi Ernest,
+    Okay, thanks for posting. I'll review this series.
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
-
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs.fixes
-
-[1/1] fs: order the i_readcount increment before the break_lease() check
-      https://git.kernel.org/vfs/vfs/c/92852be9674b
+Thanks,
+Baolin.
 
