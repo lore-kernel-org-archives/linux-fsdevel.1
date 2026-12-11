@@ -1,73 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996239;
-	b=qWDsjtMAPAaQ66ZepR4YPXfOF3brKwlnQ1RSPLRtnHqZuksYiKm3EJDke4nqtAsWKUSy
-	 LvsimCZPDgXed6LAnE1fn2pDDha8mTOSqyeq0kIEIdInrMD6YrprIiQ5blT1sjSxQW+Po
-	 t0nx0j4bnDFiaUQXLmDac5nuW23AvNz8Zle/PTEsoB0jLSHhpQoBawVzqmNisMzh6kVOy
-	 yWazhyGnijyApJMP/ulnnVadGxtZp1C2yXM7bc0B8dGacqbhQxDpTVPQJ17o+ejl+6dgA
-	 C0g0t5qMQh5DxWLtfBICZZUc188G1e1kyM7lYsusQk6WT+clYHfl9O5pr4uAYBbW7lA==
+	t=1796996655;
+	b=nkzSUJfOdB5rV4Wh608c1SxmtiR/ByAj4ut4s3Ahse6c07Cdc5Fo0J3xP/zde1uN5PgH
+	 UGrLTGjzVTU46Va/cXCtyNG3wu8RqpWc3f6tVxQ34GuRzD9p5SeGmDkjeAudRwgpg1dXf
+	 f/k6itG8h3frMRrkKPmRMGDXeYIKfAL2G1ShP929Ii2XFNERuLsKfw/DP7MDqUUvT40ba
+	 cL47bKr8axv7/ai/+xn7wZ7cbTwSuxedmlgJlmZgRJ6+wnjdENCrPRYUiRMTbfq9Xk9es
+	 XhZwveIfgws9HxFqmIaKjTyhSSYIQ3T+EyIZwcGQjDO5yXE8OyJhBdu2aaCzuboHHFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996239;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wsmSv3WAC/09neq3nXlHgxGF8MRyfv9VLrF154pdbbY=;
-	b=I9XT5Z6c6cq8PDtvJ6wNcmilKtV0HT0RP0cDU8l1v1o9O1kPfqLU5fvr51KtFgrFxB+v
-	 F4AVHjzZxtTHEXdEcgr/48b2eEG5GW564apt4Daj0Si7BWJ55PkreIm57JWEifXsfBtKi
-	 p1KR5COBosWEzoGKyK6B8rpdhUObRRf6Kd4rGNRAb6jDQ+B7kNnW5/I6kOGKHmHuOIkJ+
-	 gJaBv5S3OMBw/XojBO8bqg3o0hRAZ8jvrS4YWvhdpYm9jmofaT4jzF3KtpZii1MMVLac/
-	 1qUDwItSy5FkKFwu5HXMo++0P97FK9xpNF6y4FAwbXOYRJvEWamGTAOIzSwFMgjME8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996655;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-Spam-Flag:X-Spam-Score:
+	 X-Spamd-Result:X-Spam-Level;
+	bh=pMW8kJVUfqgF6aYRGWywhvOMebcf3WW8VmKqHHRwGUU=;
+	b=22SVZXfg5s88BIjqhVroLFQ7j1/lpDRhnBLekfdUbZBbYqrYJEJUA8fMYazw2Vxemjud
+	 bMnLTC3/wPm3fTmKXnWmVjlHhCN2uUM74czJThgQUpciz13T8OZtikFrcWn0jHBZZPZVS
+	 lPIkLRo49Y+O47J+ZDSATu5XlfK1LRlsGcoGg/pF6XzNhLf/zKaRW5N5o8POG8mBtMTqK
+	 YCX8C9Un6zLDM+KLqtWv2O1XlhD//xH+FnKeevx/2Je/hGtPZRY8+qXmHK29tdFF6uIwF
+	 LLcrdYg8nbEpObaORff/IaxfnM+ReHzMIvYytxz9aLOJmM45vCDYiJ85Bw6IcbkTWgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bu0xu+YS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vweJWUmB;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ZyuuW9xZ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=TmN2k8bw;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6Ojf9yXy;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52E62606A31A;
-	Fri, 11 Dec 2026 13:37:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D279A606A31A
+	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 13:44:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D279A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bu0xu+YS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B64681F0092B;
-	Fri, 11 Dec 2026 13:37:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796996239;
-	bh=wsmSv3WAC/09neq3nXlHgxGF8MRyfv9VLrF154pdbbY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bu0xu+YS5EOqqn1bislvVnvYBFVZQY7HpJDTQORdOHdadtm7O71yGvvlSvZiWz+rM
-	 v4oSuTRy1UX+awAjnD9WuYOVIyePFZT8Sc6/eHnqPND66FJWWXTYVYJaw8I7Lx4b9T
-	 9O6+sQMyi+PcZh3taZuL48S3ysa4/kMw3LR51AHbxbj9iZ2+OrurnPK6m/qHSaFLN2
-	 QWYYankVOFBSa+SIwVtA8aFDQa7KA/kVx8ZEQ6beUB4G0Lvi6biiH6Z65AlvNKuN0B
-	 fMzxYMZIJt13tuGJjvDwTV6IG3niNmnlH4mbJGoL6KdKxM275kPU2pSb4sPRV9p3pl
-	 LuRkN7MvTcNXw==
-Date: Fri, 11 Dec 2026 14:37:03 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Ye Liu <ye.liu@linux.dev>, Tony Luck <tony.luck@intel.com>, 
-	Reinette Chatre <reinette.chatre@intel.com>, x86@kernel.org, Jann Horn <jannh@google.com>, 
-	Jan Kara <jack@suse.cz>, Al Viro <viro@zeniv.linux.org.uk>, 
-	Andrew Morton <akpm@linux-foundation.org>, Alexey Dobriyan <adobriyan@gmail.com>, Ye Liu <liuye@kylinos.cn>, 
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>, Oleg Nesterov <oleg@redhat.com>
-Cc: Michal Hocko <mhocko@suse.com>, SJ Park <sj@kernel.org>, 
-	Gregory Price <gourry@gourry.net>, Lorenzo Stoakes <ljs@kernel.org>, peterz@infradead.org, 
-	paulmck@kernel.org, mingo@redhat.com, rostedt@goodmis.org, jpoimboe@kernel.org, 
-	mic@digikod.net, tglx@kernel.org, david@kernel.org, linmiaohe@huawei.com, 
-	nao.horiguchi@gmail.com, rafael@kernel.org, gnoack3000@gmail.com, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, rcu@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, rientjes@google.com, shakeel.butt@linux.dev, xu.xin16@zte.com.cn, 
-	chengming.zhou@linux.dev, will@kernel.org, boqun@kernel.org, frederic@kernel.org, 
-	neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com, josh@joshtriplett.org, urezki@gmail.com, 
-	juri.lelli@redhat.com, vincent.guittot@linaro.org, paul@paul-moore.com, 
-	jmorris@namei.org, serge@hallyn.com, pavel@kernel.org, lance.yang@linux.dev, 
-	mhiramat@kernel.org, pmladek@suse.com, longman@redhat.com, 
-	mathieu.desnoyers@efficios.com, jiangshanlai@gmail.com, qiang.zhang@linux.dev, 
-	dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
-	kprateek.nayak@amd.com, mark.rutland@arm.com, Dave.Martin@arm.com, james.morse@arm.com, 
-	babu.moger@amd.com
-Subject: Re: [PATCH v4 13/15] fs: convert process/thread iterators to
- for_each_*_rculock
-Message-ID: <20261211-erfunden-konflikt-hartgesotten-ef2aa0e00025@brauner>
-References: <20260921092101.89285-1-ye.liu@linux.dev>
- <20260921092101.89285-14-ye.liu@linux.dev>
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vweJWUmB;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ZyuuW9xZ;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=TmN2k8bw;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6Ojf9yXy
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id E7E351F790;
+	Fri, 11 Dec 2026 13:44:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796996653; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pMW8kJVUfqgF6aYRGWywhvOMebcf3WW8VmKqHHRwGUU=;
+	b=vweJWUmBzYRO4Bi6ocjsUZ7zFM5CDy7yAncjmYjSICDz5aK23lwf4PAXZpnrLxmBRUBtnU
+	NetpyN86z/oOZwwLIUNsFCrA6E3h1BKzbZsZOvv24pLwn95P2fLo0WpPPOwZvMM4cMKf5q
+	7yVZa7uvu8bJkgGLGcrOGBHIRJkE7tU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796996653;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pMW8kJVUfqgF6aYRGWywhvOMebcf3WW8VmKqHHRwGUU=;
+	b=ZyuuW9xZzuhV9K/YlQzhMU4+2IxXp/CwnhG4juboZGcDHKJVKxKq1ixrO8DTUCdu08eUnG
+	qwrNov/gx3655UDA==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796996652; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pMW8kJVUfqgF6aYRGWywhvOMebcf3WW8VmKqHHRwGUU=;
+	b=TmN2k8bwuvywc81Vmxrkhuc+Ft4eJZWT0K5A33cdSKTSBPaZiBHSRrTit47GzouUk85/Mc
+	BwZv0HvmgEizLKwPof8Dgz01qjm4M1UHfUdSs7SotDG4qd+X/DM11w5zpRo4Cmhv4mKUGL
+	iv5/fHorI0EfqlrELEiQNqvGXohmdCQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796996652;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pMW8kJVUfqgF6aYRGWywhvOMebcf3WW8VmKqHHRwGUU=;
+	b=6Ojf9yXy1cNGCl4UHiqlbZChPMMnEdh3zuUaLv7iksIY2zasS2hQiSpp8Fv+99+1rkgSA+
+	io/hyw9nKDZP/WCA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B406E1344D;
+	Fri, 11 Dec 2026 13:44:12 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 4YjpIyz+G2vlVQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Fri, 11 Dec 2026 13:44:12 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 41F22CA1E8; Fri, 11 Dec 2026 14:44:08 +0100 (CET)
+Date: Fri, 11 Dec 2026 14:44:08 +0100
+From: Jan Kara <jack@suse.cz>
+To: =?utf-8?B?6rmA7KKF7ZiB?= <malhyuk97@gmail.com>
+Cc: linux-fsdevel@vger.kernel.org, jack@suse.cz, amir73il@gmail.com
+Subject: Re: fanotify: show_fdinfo() can self-deadlock on mark_mutex via
+ iput() of an evictable mark's inode
+Message-ID: <5kmp3powphhqt2cvxiiowlsy4z2q3p5u4qx44sdeek5cgc7oii@fsw4g6jsfliz>
+References: <CADQRuqspXHYsz-O=7-7A9H-6MTFCFDJsKGFnzf6=tKykPHVHgg@mail.gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -79,12 +116,216 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20260921092101.89285-14-ye.liu@linux.dev>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CADQRuqspXHYsz-O=7-7A9H-6MTFCFDJsKGFnzf6=tKykPHVHgg@mail.gmail.com>
+X-Spam-Flag: NO
+X-Spam-Score: -12.80
+X-Spamd-Result: default: False [-12.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	MISSING_XM_UA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	URIBL_BLOCKED(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo];
+	RCVD_COUNT_THREE(0.00)[3];
+	RCPT_COUNT_THREE(0.00)[4];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[vger.kernel.org,suse.cz,gmail.com];
+	FREEMAIL_TO(0.00)[gmail.com];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email]
+X-Spam-Level: 
 
-On Mon, Sep 21, 2026 at 05:20:59PM +0800, Ye Liu wrote:
->  fs/proc/base.c        | 4 +---
+Hi!
 
-For the procfs part:
-Acked-by: Christian Brauner (Amutable) <brauner@kernel.org>
+On Thu 10-12-26 11:56:53, 김종혁 wrote:
+> An unprivileged user can hang a task forever in fanotify's fdinfo code.
+> On a kernel with CONFIG_BOOTPARAM_HUNG_TASK_PANIC=y this becomes a panic.
+> 
+> Repro (attached fanotify_fdinfo_deadlock.c, plain uid 1000, 2 CPUs):
+> 
+> gcc -O2 -static -pthread fanotify_fdinfo_deadlock.c -o exp_fdinfo_deadlock
+> ./exp_fdinfo_deadlock 300
+> 
+> On v6.12.118 (kernelCTF LTS build, 2 vCPU) both threads stopped making
+> progress about 1 second after start, and khungtaskd reported:
+> 
+> INFO: task exp_fdinfo_dead:214 blocked for more than 122 seconds.
+> task:exp_fdinfo_dead state:D stack:0 pid:214 tgid:213 ppid:211
+> Call Trace:
+> __schedule+0x473/0x1480
+> schedule+0x20/0x70
+> schedule_preempt_disabled+0xe/0x20
+> __mutex_lock.constprop.0+0x314/0x5d0
+> fsnotify_destroy_marks+0x93/0x1a0
+> __destroy_inode+0x77/0x180
+> destroy_inode+0x2a/0x70
+> fanotify_show_fdinfo+0x145/0x1d0
+> seq_show+0x135/0x200
+> seq_read_iter+0x120/0x480
+> seq_read+0x12d/0x160
+> vfs_read+0xeb/0x370
+> ksys_read+0x6f/0xf0
+> do_syscall_64+0x58/0x120
+> Kernel panic - not syncing: hung_task: blocked tasks
+> 
+> What happens:
+> 
+> show_fdinfo() takes fsnotify_group_lock() (group->mark_mutex) and walks
+> group->marks_list (fs/notify/fdinfo.c:33-39 in current master). For an
+> inode mark, fanotify_fdinfo() does igrab() (fdinfo.c:111) and iput()
+> (fdinfo.c:119) while still holding that mutex.
+
+Thanks for the good report (I especially enjoy it is relatively concise but
+contains all the necessary details). This indeed looks like a bug.
+
+> If that iput() drops the last reference, we go iput_final() -> evict()
+> -> destroy_inode() -> __destroy_inode() -> fsnotify_inode_delete() ->
+> fsnotify_destroy_marks(), which calls fsnotify_destroy_mark(mark,
+> mark->group) for the marks still attached. That takes
+> fsnotify_group_lock() on the same group, so the reader blocks on a
+> mutex it already owns.
+> 
+> Two things make the last iput land in the reader:
+> 
+> - FAN_MARK_EVICTABLE sets FSNOTIFY_MARK_FLAG_NO_IREF, so the connector
+> does not pin the inode. There is no capability check for it, and an
+> unprivileged group only needs FAN_REPORT_FID.
+> - A pipe inode has i_nlink == 1, so dentry_unlink_inode() does not
+> destroy the marks before iput, and pipefs evicts on the last iput.
+> Pipes pass the FID checks (weak fsid is accepted for inode marks,
+> exportfs_can_encode_fid(NULL) is true).
+> 
+> The repro has one thread reading /proc/self/fdinfo/<fanotify fd> in a
+> loop and another doing pipe() + fanotify_mark(FAN_MARK_ADD |
+> FAN_MARK_EVICTABLE, FAN_MODIFY, p[0]) + close() on both ends. When the
+> closes happen between the reader's igrab() and iput(), the reader does
+> the final iput and deadlocks. The marking thread then also blocks on
+> the same mutex in fanotify_mark().
+
+I think the real problem here is in dentry_unlink_inode(),
+inode_notify_dead() in particular. Because when the pipe inode has no
+dentry pointing to it (it is closed), there's no way to get to the inode
+anymore. If there are any standard fsnotify marks (holding inode ref)
+attached to such inode, the inode will be leaked until the marks are
+removed. I think setting i_nlink to 0 for pipe inodes would make sense (and
+would fix these issues) but in this moment I'm not 100% sure whether there
+won't be some unexpected side effects. I'll have to investigate... If this
+won't work for some reason, I'll have to think more but so far I'm
+convinced the right fix is to make dentry_unlink_inode() drop fsnotify
+marks on the last close of the pipe inode.
+
+								Honza
+
+
+> inotify is not affected since its marks always hold an iref. A regular
+> tmpfs file is not affected because the unlink path destroys the marks
+> first.
+> 
+> The code is the same in v6.12.118 and current master (torvalds HEAD
+> 15e8f9651c20, 2026-12-10). git log of fs/notify/fdinfo.c since 2023
+> only has the encode_fid/s_umount and i_ino changes. I could not find
+> an existing report.
+> 
+> A possible fix is to not iput() under mark_mutex, for example by
+> collecting the grabbed inodes and dropping them after
+> fsnotify_group_unlock(), or by skipping igrab() for marks that do not
+> hold an iref. I have not written a patch yet; I am happy to test one.
+
+> 
+> Reported-by: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
+> 
+> Thanks,
+> JongHyuk Kim(MalHyuk)
+
+> // fanotify fdinfo self-deadlock repro: iput() under group->mark_mutex on an evictable pipe mark
+> #define _GNU_SOURCE
+> #include <fcntl.h>
+> #include <pthread.h>
+> #include <sched.h>
+> #include <stdio.h>
+> #include <stdlib.h>
+> #include <string.h>
+> #include <sys/fanotify.h>
+> #include <time.h>
+> #include <unistd.h>
+> 
+> #ifndef FAN_MARK_EVICTABLE
+> #define FAN_MARK_EVICTABLE 0x00000200
+> #endif
+> 
+> static int fan;
+> static volatile unsigned long nread, nmark, nerr;
+> 
+> static void pin(int cpu) {
+> 	cpu_set_t s; CPU_ZERO(&s); CPU_SET(cpu, &s);
+> 	sched_setaffinity(0, sizeof(s), &s);
+> }
+> 
+> static void *reader(void *a) {
+> 	char path[64], buf[65536];
+> 	pin(0);
+> 	snprintf(path, sizeof(path), "/proc/self/fdinfo/%d", fan);
+> 	int fd = open(path, O_RDONLY);
+> 	if (fd < 0) { perror("fdinfo"); exit(1); }
+> 	for (;;) {
+> 		lseek(fd, 0, SEEK_SET);
+> 		while (read(fd, buf, sizeof(buf)) > 0) ;
+> 		nread++;
+> 	}
+> 	return a;
+> }
+> 
+> static void *marker(void *a) {
+> 	int p[2];
+> 	pin(1);
+> 	for (;;) {
+> 		if (pipe(p)) { nerr++; continue; }
+> 		if (fanotify_mark(fan, FAN_MARK_ADD | FAN_MARK_EVICTABLE, FAN_MODIFY, p[0], NULL))
+> 			nerr++;
+> 		close(p[0]);
+> 		close(p[1]);
+> 		nmark++;
+> 	}
+> 	return a;
+> }
+> 
+> int main(int argc, char **argv) {
+> 	int secs = argc > 1 ? atoi(argv[1]) : 120;
+> 	pthread_t t1, t2;
+> 	setvbuf(stdout, NULL, _IONBF, 0);
+> 	fan = fanotify_init(FAN_CLASS_NOTIF | FAN_REPORT_FID, O_RDONLY);
+> 	if (fan < 0) { perror("fanotify_init"); return 1; }
+> 	int p[2];
+> 	pipe(p);
+> 	if (fanotify_mark(fan, FAN_MARK_ADD | FAN_MARK_EVICTABLE, FAN_MODIFY, p[0], NULL)) { perror("fanotify_mark"); return 1; }
+> 	close(p[0]); close(p[1]);
+> 	printf("uid=%d fan=%d mark ok\n", getuid(), fan);
+> 	pthread_create(&t1, NULL, reader, NULL);
+> 	pthread_create(&t2, NULL, marker, NULL);
+> 	unsigned long lr = 0, lm = 0; int still = 0;
+> 	for (int i = 0; i < secs; i++) {
+> 		sleep(1);
+> 		printf("t=%d read=%lu mark=%lu err=%lu\n", i, nread, nmark, nerr);
+> 		if (nread == lr && nmark == lm) {
+> 			if (++still == 5) printf("STUCK: reader and marker made no progress for 5s\n");
+> 		} else still = 0;
+> 		lr = nread; lm = nmark;
+> 	}
+> 	printf("END still=%d\n", still);
+> 	_exit(0);
+> }
 
 -- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
