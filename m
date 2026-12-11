@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972765;
-	b=F9Yre9MVXWfBw4wciYLjYUJu6F/bvwofZn5PbTwCxeEi+uNNx1oOWN/I4TJo3hu/2BOw
-	 pFpdfoOFMnDBZdnJTkTtgtEeD68ryILFp3QpeOhOUKeWH/yiOoI8g+4HhfzlQbJUJOzDs
-	 rh/S43Z2YW92JFeU+5NkQHDNx+z7CQN2EVKkDeLfxAws2oQMR/YKxSY990k6yybwYLvbO
-	 2MPE0OYu0LB0LslmrLK8Dj/briBU0qT7EIrS/ZG34h7alo+sjShbKUrSxUsHbo91sO/nj
-	 czau1tH9C6tqnWEmtgl4BFPcCqqllwtV4BzANLPh/O7MvYn7OVi0T+74v+eTFEkvNAw==
+	t=1796972776;
+	b=Dt5i+Tsp/eG27Tsqqf8+MIBR1cYyuIgMry9sZ2kNfGXOqn+2JbHa2HWdqcDSudxK+P0s
+	 DXfLRjHnFMbfcuwZNzX/GkbieiVcoe7chVF0q0l8YizW+8aE6R9JoeVTtriq9bU9P/umD
+	 kPj61ei/S25QLF6OuaBkNleUV04hMtIHxG8wIbVbQJ3+sNQivKHOkdGje1SwK5gGmdZMC
+	 09vsij2gNY3VLkRLA/gE8hPphlxjqEx9tEpevjzhHsER5DxFuQiohZYwQokSyePwHyLON
+	 oDX+peOygPjVsEYQ1coMToqYwrOGPFiUbklIJUEgoAx+iYd2cbAd9qcp7Y44P7/uSOQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972776;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=veXK37Zsd/XtzZzKICzgTN8BNB7CXw5Lms5e1uMm9Hk=;
-	b=KzUzovYFHnt0v7OI/kmz2ORXpATCMYvB/ZsG3oAQfvcQj+a4lkmDg013edzkfyq2iGUH
-	 2a+TpowgHrhMdHIlHOXhf5siUtrdbKFqQ3IVfFQFQuPBRU6bT6u7w3a4gnhjjHEzy9Ehb
-	 OB2I+gzc0VPIMTPhdKoF0KfIsOPi3NGVPRvmwfhQnlIiqx99P1j4aeUwrChNjm/wPLGpN
-	 GCFa2mUYkxCNQnervDqYSvS9v0PPdbQtYEY+bC7dTa8rx92wfQ3qNYrYnYE3AN0AT5FTP
-	 NO/+OYUDqOsmx8IvitD4SCQ7qAu6og6k7SLIwhRXioEY47A/fOKrtMPGGuMgmPft38w==
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=AoEzeuCktlAkNG75urhzmgGfWZpnsis3Ywi+TMeEWts=;
+	b=Itthrg4ecGQjrXQs/WD47fiEOguKSxRReVOtEmh7RFs4BBQl0aGiRFZT4n6yaHeaKmJX
+	 JakOOc0BNqEccEkqhQFI03IPT7fzv6250vajLY5oGPGYoFtu37I3IIsSHTEEbniH2KKZL
+	 Mf1vPTOvUNSe/RfmpvfIhtTiwx/PCcctQVhfqJCqBFhKaGc0jAf6pkrY/YzcIljRnJ6D0
+	 VHf+l1ExI7L6VKAx8IDahAuJJLbgY8fmGxUtJZiw6lgKjo787oR+8EdKzZCOQYLG64N8S
+	 Xj5UWp8wJssId7uXTYdRVYl2cYhlJmIwtOtuu99YuM39XO+YoNcyOZJCePIkcxhb8/A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POTKDhAf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRiK20v6;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B29106071291;
-	Fri, 11 Dec 2026 07:06:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E65A26076689;
+	Fri, 11 Dec 2026 07:06:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POTKDhAf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRiK20v6
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972765;
-	b=Bht2ILYHLtn5JCvzanYZ5mFhSZQFMqVqDuo+CFamtTLOi1WN4p23jNw00q5f1C4gCt9U
-	 BQqkSsOZnzAnCL0gELyaw3zi3dVRfpoFvXu9EoOi5UyI1b4rVekCbnVgWdU3PTvVjXQIQ
-	 maGW9Gi9s+4hS9FWsVwkVXRGgDbNcf/nyDW1VOw0mYuPGeyFmPD6JQa3OYfpfg1BiYzj1
-	 K1AVLhRGEe4UllYlkxFQviIaA2Mo2/lH+rzZezRI07mr11DoP8M5JtdpQVDOb92yOIMGa
-	 UmDuACBxvWlZ0jBdqw51d4CHEPfd4ODGmYfnZ3USrThvsP9HjdVYik6OSTV6q4Ep3rg==
+	t=1796972775;
+	b=jtC3DGlZvOUvJ3JO7k/P3wU0t9UL15fDDuJ38zqAm73ACyuqkdObc2WzGRD7BmRbRIx9
+	 nctx7Jr0hWBVpznNy7jCFyUaa/o4sX+jwnxmf9UHM4886PuNF3oOF+zknEGoV1w6L3GuS
+	 Z9Hou0M4eWkrqez4HI8VMDMiMmjcpkn0D3xWGL0TtcaM0pFkWpV7FYuZSlK2fyfWbU9Yi
+	 tUkBw5GOv3Pl5zCXrAtqzdCGaZIWRjR+yV3f23S66+hiW+43bVbAidB0x0tx3kmopghWs
+	 dWW4jh2+yuufVRbX37ns9+IW3XEQNerRRxTvpBkh3flzBs1dWODC4xC/AutFr6T3qNw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972765;
+	c=relaxed/relaxed; t=1796972775;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=veXK37Zsd/XtzZzKICzgTN8BNB7CXw5Lms5e1uMm9Hk=;
-	b=D8aTwCgVzP94CIA5CUHZcb6Il+QWqjyfzCebyuAfFMOcDzZPLH4zuNvXQntXTMZ89njX
-	 Dxg/m6+G7XFXj7LacADUpdg4WrYwoCo8UZ0RmcpLbGPiR1flX/eq9lHIchSMQPnTIUabr
-	 NjNid4sB8Qr74ZvvmwZx5QFhXwCUmVss4Scb2t0XEJ3XnH9mXEeh4mazBmoB5AbxGNQSN
-	 kkzs5JHAgiNxNlqH7q2nB58+dy1Nybo9BeKeGAJ7oQ05cUBf0wv9YjGrdjT+HeBNIiZsI
-	 QkDPsyF3r/eMh7x6kusIq7yok5CtfORAKF+r/qgb3rOZ6Oj5w43vnsN3hxuKSjPD+Qw==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=AoEzeuCktlAkNG75urhzmgGfWZpnsis3Ywi+TMeEWts=;
+	b=P+qRM9s2fIKAZNFkCQlyeFaJOnCWJ1oza7f4E7f6PNitAKUVB/BZVESAzkTVIhx9VDzz
+	 5f8if4/MGAVogJNmdAhgqaO5H2HNeasfKa85rlEth2o1t20SEQxMwniFgyZ5+Er9hRjE+
+	 bGk6Dj7V+WbBjXbzYZYvGIhVNXu8lHYpkfGcMXUmC3Bh2uTzwAcju8AZm3KYYhNlglh7Q
+	 cGglFTQmo9FS4i/YZoKP1D+ZyzTQnIHetRft+Ip/lyLQ5iCoIa3gD8KqzCBK1VE3kiXiX
+	 e9ACRn8deIVyjftRD/TXDAlcI9aCfyM49l8jAVwScEaRGcQ6MkfPBUugIjy4w0VATSQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 27B541F00A13;
-	Fri, 11 Dec 2026 07:06:04 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id ACC4E1F00AD8;
+	Fri, 11 Dec 2026 07:06:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972765;
-	bh=veXK37Zsd/XtzZzKICzgTN8BNB7CXw5Lms5e1uMm9Hk=;
+	s=k20260515; t=1796972775;
+	bh=AoEzeuCktlAkNG75urhzmgGfWZpnsis3Ywi+TMeEWts=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=POTKDhAfERYaJWhISd39IS/9jwvznnw54o1xpBakzV771d2N81131kHYii1/GKBTg
-	 gRAdrgGzMdy2bkUS5VMAPIyajsE0dYXDO+IcrUrZllzGzNWTTG3+ImmtVmTSKUdKyr
-	 tphfeOjy+CK9o7kyEA2sUUOQdcHkhrMUEuQN22NTP02mNJ6H3j9PaF0QQZbVhfU6AS
-	 nu/wjuIPLTOHho84uX4PaUfSvzLCuuq46PBifJaxweSYzMdsl9ATJugJOuZ1PQGAeY
-	 AN4abCeWvkT7+Z7+oS0Kc8T7bm02viK0DY+TanXuEJ+3FY2dOmQfUqXWKcX4j0sm4h
-	 YNvlqubtzrzlw==
+	b=dRiK20v6yJgmgUgFpGsT2nD7FQ8m02sxdm/VDDteN7LrIhUmgNUXKoixlkDITlvYC
+	 6UT7xXfz/TWMPvS8LZIS+ayEEtjg87ZytB7hfrrRDmWYAuFFmcjBe4tdsywryfOhA0
+	 Y1AR9DO9/b+aNIQ+oCWHmbfjy7V8R08e0TR045OJsRH2ldLj8vNZg3c+6s8ynuMpXm
+	 2kkcI8Vs9/WWyUl4Vts+hj6rUsxP7jjm9GoIyFluv/yoCa3KkYoIUEaYLkk8vxuS4n
+	 fpFexhZVJ7v86bZDo6yjVR2/TCHMoCN74bI4xlSR2pr7R0Y3pTt0JmszcjLVws6A9k
+	 4vkcJVNzK+Wug==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5111A52681;
-	Fri, 11 Dec 2026 07:05:30 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3622252690;
+	Fri, 11 Dec 2026 07:05:31 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:30 -0500
-Subject: [PATCH v7 44/65] mm/page_alloc: add an alloc_flags-aware folio
- allocator
+Date: Fri, 11 Dec 2026 02:05:34 -0500
+Subject: [PATCH v7 48/65] mm: add N_MEMORY_RECLAIM node state
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -84,8 +83,7 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-private-numa-nodes-v7-44-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-48-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -144,84 +142,126 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  driver-core@lists.linux.dev, damon@lists.linux.dev, 
  linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
- linux-kselftest@vger.kernel.org, 
- Brendan Jackman <brendan.jackman@google.com>
+ linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=2353;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=4233;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=BaCTAMqzNZpBActCglRN9bRwKA+E6RTKET2NkMMYyYE=;
- b=0VaHmVaQDZfIsF0A8ikGQA2eAo2t4+1QwUeGrmHvPxqEAryiJB28JEa0pW4yWWJWVQELDgmPg
- F4ZBCOh5YecAtzYo3ebQrXOlCEhFpireKf2p0364zh73704lWMRL7AY
+ bh=pw0upsOiZ4SaZBrgx1HNWlQ6iXkeRmxWkA8sOtOvsE8=;
+ b=Vc7SmpMOZJRevLSd+XoDFe0u/TZkMDkhkvpJAyEE11w058xRGA/aYZooDCvgfrdkJaXbmKjUZ
+ mHq/pCvQQEsBHkBGm2pPyHVZSE5tIxjzg0805oRcWW2fu0T5ZD9K4KF
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
  auth_id=1586
 X-Original-From: "Gregory Price (Meta)" <gourry@gourry.net>
 Reply-To: gourry@gourry.net
+Content-Transfer-Encoding: 7bit
 
-From: Brendan Jackman <brendan.jackman@google.com>
+From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-The low-level page allocator accepts explicit allocator behavior flags,
-but the folio helper hard-codes ALLOC_DEFAULT.
+Add N_MEMORY_RECLAIM as an internal state for the nodes page reclaim
+may operate on, and NODE_MEMORY_FEAT_RECLAIM for memory providers to
+select it.
 
-Add an MM-internal folio allocator that accepts alloc_flags. Keep the
-exported __folio_alloc_noprof() interface as an ALLOC_DEFAULT wrapper.
+Reclaim frees order-0 pages and leaves high-order requests to
+compaction, so a private node that permits reclaim must permit
+compaction too.
 
-No functional change intended.
-
-Signed-off-by: Brendan Jackman <brendan.jackman@google.com>
-Signed-off-by: Gregory Price <gourry@gourry.net>
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/page_alloc.c | 14 +++++++++++---
- mm/page_alloc.h |  6 ++++++
- 2 files changed, 17 insertions(+), 3 deletions(-)
+ Documentation/mm/physical_memory.rst |  4 ++++
+ include/linux/nodemask.h             | 11 +++++++++--
+ mm/page_alloc.c                      |  4 ++++
+ 3 files changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 927059cdcffc..7d8ece0132ed 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -5642,13 +5642,21 @@ struct page *alloc_pages_node_noprof(int nid, gfp_t gfp_mask, unsigned int order
- }
- EXPORT_SYMBOL(alloc_pages_node_noprof);
+diff --git a/Documentation/mm/physical_memory.rst b/Documentation/mm/physical_memory.rst
+index 5d0a69f6c23c..1bafe8c085a3 100644
+--- a/Documentation/mm/physical_memory.rst
++++ b/Documentation/mm/physical_memory.rst
+@@ -187,6 +187,9 @@ The following states are internal and not exported through sysfs:
+ ``N_MEMORY_COMPACTION``
+   The kernel compacts the node on its own initiative (kcompactd, proactive
+   and explicit compaction).
++``N_MEMORY_RECLAIM``
++  The kernel reclaims the node on its own initiative (kswapd, memcg and
++  explicit reclaim).
  
--struct folio *__folio_alloc_noprof(gfp_t gfp, unsigned int order, int preferred_nid,
--		nodemask_t *nodemask)
-+struct folio *__folio_alloc_flags_noprof(gfp_t gfp, unsigned int order,
-+		int preferred_nid, nodemask_t *nodemask,
-+		unsigned int alloc_flags)
- {
- 	struct page *page = __alloc_pages_noprof(gfp | __GFP_COMP, order,
--					preferred_nid, nodemask, ALLOC_DEFAULT);
-+					preferred_nid, nodemask, alloc_flags);
- 	return page_rmappable_folio(page);
- }
-+
-+struct folio *__folio_alloc_noprof(gfp_t gfp, unsigned int order,
-+		int preferred_nid, nodemask_t *nodemask)
-+{
-+	return __folio_alloc_flags_noprof(gfp, order, preferred_nid, nodemask,
-+					 ALLOC_DEFAULT);
-+}
- EXPORT_SYMBOL(__folio_alloc_noprof);
+ For each node that has a property described above, the bit corresponding to the
+ node ID in the ``node_states[<property>]`` bitmask is set.
+@@ -201,6 +204,7 @@ For example, for node 2 with normal memory and CPUs, bit 2 will be set in ::
+   node_states[N_MEMORY_COMMON]
+   node_states[N_CPU]
+   node_states[N_MEMORY_COMPACTION]
++  node_states[N_MEMORY_RECLAIM]
+ 
+ For various operations possible with nodemasks please refer to
+ ``include/linux/nodemask.h``.
+diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
+index 2757acffff2b..be5edbee2b22 100644
+--- a/include/linux/nodemask.h
++++ b/include/linux/nodemask.h
+@@ -413,6 +413,7 @@ enum node_states {
+ 	N_GENERIC_INITIATOR,	/* The node has one or more Generic Initiators */
+ 	/* Internal states, not exported through sysfs */
+ 	N_MEMORY_COMPACTION,	/* mm compaction may operate on the node */
++	N_MEMORY_RECLAIM,	/* mm reclaim may operate on the node */
+ 	NR_NODE_STATES
+ };
+ 
+@@ -550,12 +551,15 @@ static __always_inline int node_random(const nodemask_t *maskp)
+  */
+ #define NODE_MEMORY_FEAT_COMMON		BIT(0) /* add to fallback zonelist */
+ #define NODE_MEMORY_FEAT_COMPACTION	BIT(1) /* mm compaction */
++#define NODE_MEMORY_FEAT_RECLAIM	BIT(2) /* mm reclaim */
+ #define NODE_MEMORY_FEAT_ALL		(NODE_MEMORY_FEAT_COMMON | \
+-					 NODE_MEMORY_FEAT_COMPACTION)
++					 NODE_MEMORY_FEAT_COMPACTION | \
++					 NODE_MEMORY_FEAT_RECLAIM)
  
  /*
-diff --git a/mm/page_alloc.h b/mm/page_alloc.h
-index 3dd73ce641b5..dd031f5f4b41 100644
---- a/mm/page_alloc.h
-+++ b/mm/page_alloc.h
-@@ -279,6 +279,12 @@ struct page *__alloc_pages_noprof(gfp_t gfp, unsigned int order, int preferred_n
- 		nodemask_t *nodemask, unsigned int alloc_flags);
- #define __alloc_pages(...)			alloc_hooks(__alloc_pages_noprof(__VA_ARGS__))
+  * Common memory carries every feature. Private memory needs NUMA: node 0
+- * holds all memory without it.
++ * holds all memory without it. Reclaim leaves high-order requests to
++ * compaction, so it requires compaction.
+  */
+ static inline bool node_memory_features_valid(unsigned long features)
+ {
+@@ -563,6 +567,9 @@ static inline bool node_memory_features_valid(unsigned long features)
+ 		return false;
+ 	if (features & NODE_MEMORY_FEAT_COMMON)
+ 		return features == NODE_MEMORY_FEAT_ALL;
++	if ((features & NODE_MEMORY_FEAT_RECLAIM) &&
++	    !(features & NODE_MEMORY_FEAT_COMPACTION))
++		return false;
+ 	return IS_ENABLED(CONFIG_NUMA);
+ }
  
-+struct folio *__folio_alloc_flags_noprof(gfp_t gfp, unsigned int order,
-+		int preferred_nid, nodemask_t *nodemask,
-+		unsigned int alloc_flags);
-+#define __folio_alloc_flags(...) \
-+	alloc_hooks(__folio_alloc_flags_noprof(__VA_ARGS__))
-+
- extern void zone_pcp_reset(struct zone *zone);
- extern void zone_pcp_disable(struct zone *zone);
- extern void zone_pcp_enable(struct zone *zone);
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 42059a257fef..a70fe2961d21 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -205,6 +205,7 @@ nodemask_t node_states[NR_NODE_STATES] __read_mostly = {
+ 	[N_MEMORY] = { { [0] = 1UL } },
+ 	[N_MEMORY_COMMON] = { { [0] = 1UL } },
+ 	[N_MEMORY_COMPACTION] = { { [0] = 1UL } },
++	[N_MEMORY_RECLAIM] = { { [0] = 1UL } },
+ 	[N_CPU] = { { [0] = 1UL } },
+ #endif	/* NUMA */
+ };
+@@ -221,10 +222,13 @@ void __meminit node_set_memory_state(int nid, unsigned long features)
+ 		node_set_state(nid, N_MEMORY_PRIVATE);
+ 	if (features & NODE_MEMORY_FEAT_COMPACTION)
+ 		node_set_state(nid, N_MEMORY_COMPACTION);
++	if (features & NODE_MEMORY_FEAT_RECLAIM)
++		node_set_state(nid, N_MEMORY_RECLAIM);
+ }
+ 
+ void __meminit node_clear_memory_state(int nid)
+ {
++	node_clear_state(nid, N_MEMORY_RECLAIM);
+ 	node_clear_state(nid, N_MEMORY_COMPACTION);
+ 	node_clear_state(nid, N_MEMORY_PRIVATE);
+ 	node_clear_state(nid, N_MEMORY_COMMON);
 
 -- 
 2.56.1
