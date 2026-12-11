@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972757;
-	b=Aum3DWkjGilQHs0W3A4eThkEEnDZEtjv6nRvNm07w+8UdICIesg6+PUVH9n4ia+P892I
-	 K6lWIORX9nA3yNJc0M0lfeKu5335jI7G9WlNiKRPsI+ufOerC5qt0S+EBMRAmV3+4/I+m
-	 VYC7bswBz5+u16HonhPSbYyTtItrBELErNpGN6V91mNFD3WjGqdmtpq+PraUATgOjpaK+
-	 O199iQ5JmSopv3ywV+gEEJTNes6uXxaWGg39jGQhU3Dtmmivhfy/GQvX2/+BIWKkRHP1D
-	 bLh+76WwtfrXvTZDDtOvniYTufI3eXhsVylmQE/9sxpn8IRNiya8zGXwtpLf+KXLeqA==
+	t=1796972763;
+	b=sqJ1smSiCPIdij2p67TyClAUGafOXWibdM/zwg0xvqzvTUXQ98qrD7JlnHU7ZUvpedlo
+	 BbMG5ssOJoebduEVSw8ZvXE2xlkigkRyJB3MPNvTpXKPxk0FzmxORKAOUWmkkUGdfiB7d
+	 5pzcE84QfMFB7gsrNxOo8nMvSZB3TEfN1RN/NiLBF6GFWluWIwLMvu60wx8vdw8z+yziE
+	 BawBHFiQ4iGd1YPzOf8CD0tWidRap0IUPrFJJ0w/tqZdviZWxh6epXInRYZeeUU9rKxp6
+	 Qo6v9dHDmuzFf3z5uTOOYRgDikT4LPP8cTJOF+dioo8qQB//J+HMPKbw75we0uYn2bA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972763;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FjV4KDxPS+hFRpDigfD2UKHOZuCWix9jOHsTRLvvJms=;
-	b=DvYI8mQXzT+pbom8aDZpwa0iTIbSbJsSxVxL5Wuxo0Vasn5vcs+eUJSw+qQLLhENT1+T
-	 6D5slyjc1Te9zGUxv8SIRVcfvmvRgSv9VHbayZYuJNqizD0kf4GrG2//nJ/jYXzv6y0eb
-	 ITUwN/gZPfiqBrpAA818tZMEca/2QMLhhjWT9nF/KeORhgwO6eShI52Tn2FGYmEOUGsgS
-	 qJuItDSsfONg1N3avmMCOmlAeV6IIzYLi6A2MNDImXNAmKBNOS4zt2ShPQG3i32DoJ/Gc
-	 ImK33hesC/18enxoIY2HbDQ4/J4Kc2LJ96AhxU7PYe8XD0O4biKMkrWjpVbb1O/DI/w==
+	bh=bpiP+1vTKAbCAG0M/0gI2rHp/ez5mHT/aMqydZggwR8=;
+	b=xjJCVOPIH2rU4NHtlQrCchOs/yO/NZGAwLg3M03NbXfhGdKlZyFgeM6dgSojHI4m+4Bk
+	 OWQlovdgDSEP0MukZRWCTQ0JhhpupxJZSqgvjwhypTuh89mtKrrbL/v0KGLENgI/n52vx
+	 xIrSpKASk6yEWlI1BVn/qJ6oFSAgbczy6LOsnNM/N74jqKZVCqT0kAxTQyur6xRElepVj
+	 ms+rhc4tzOXxHGhp1xI8XKiIUpl3UFEJTYGP8cX+uY+E5502qsOvs6nfFSwqOaSKKuhHb
+	 L03rBbm6lEJQd1fKAvX5rKvNozn9bFWh/Q7nmwfN0QFIdW0cC0pOXwtpcpctZOhnA+Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbitY3Xr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bdX2o1ed;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21181606C30E;
-	Fri, 11 Dec 2026 07:05:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0400606D57D;
+	Fri, 11 Dec 2026 07:06:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbitY3Xr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bdX2o1ed
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972756;
-	b=k+3TWDBJ1QssdefTet4i/kr8Jl7mI6K4gLd0m+qpLWh/HxJPVU8DDHqW5MD1Ns38v9de
-	 GkgPfsDFpkcL+GjYNOO6QLIgkAzp63eJSCkyjNPHq7GAo1DDCqRxbzVJz4+xQiE3Fv+/F
-	 m0JI+aEtn6Boq0ASrO72SY28cDQSbtX/13gYXYhTaD20vKrSdVVwBbq2ezDB0A7sTNO1y
-	 g4xiZvzrb0daTauTPm/qIaj6eRN1Xu7kgXMLvidNqVHINJ8xmr3RaljNToDwv3vEwV6WJ
-	 zpTg1g+TQOHw497I+V+GE5aOm0OI8wMSHRZwdj44lwllfIzIeX1Dfa+/vgc1LB+llhw==
+	t=1796972762;
+	b=y5LgejHCtPVc+nB5uUAWQNUisC7MAUccvWW0s8q4oC0Pka5vzLsvymcXKK/kdwaXq1wd
+	 NxChlVkpxDQLWOR5brUfxrcYrw/ns/PEckF7gSUTSF3WTvI9iajuIIUcXmu8kdBAmyPM4
+	 jhDiaubX+983joTQLO7rDDyEuqedvrkLV8Bul4KtU7lpLrHN7RXmsGpZXbWMxEYwgad5s
+	 whiAFLISDGuMcg4R3rf4PTNs3AdAtGnRX+NDwFbpv7uqAbHnRZwKNAeQf8cCoqAF2t9x5
+	 YS4V5n+VwMv1vih0Izu5uMTjjuvIBZHAWpgO3BbWmEFuma0KFjcXF1d7tSpLNwNHKRQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972756;
+	c=relaxed/relaxed; t=1796972762;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FjV4KDxPS+hFRpDigfD2UKHOZuCWix9jOHsTRLvvJms=;
-	b=NlnjMi0u360UnZAaMJdLu4jQGK7W89jWmtAT9dr/Tg0O4cyXoM+tCutEzqD1p7ML9/LS
-	 C1/YQcKxgXeOX2EIgzdl4tj7QGBq/b+SBBCQxOZhAOECnZLpw0CVrcPhN6uNRf8xAxLqz
-	 iZKAHR5vg30C5GYzFMrI3gQ5Grom0zw2yybxH+Hg3UA2Nr3K0X7IIcCHy/NY852W2XFKq
-	 r/PoJwKxwrFRJZZeZb2mtV0NVRphb+0iidETuYil4pOr1PfOiA6x8vDwHTS5FhPUw/ulj
-	 CaobPaUj0vLyTuqtFvvo0I5VNn5T52lgfnEkndbyyySOY20uciT13yL9paCgcyLQxVg==
+	bh=bpiP+1vTKAbCAG0M/0gI2rHp/ez5mHT/aMqydZggwR8=;
+	b=v5vi2pf8hanMVmlv07sfszMVORJZt1jhdQJSHCGvoZjn5WYtcaRRJolimsOlObs0rI78
+	 5J7z4isxPR6n+QO6QWXUQ4g17bEys0mgItfqxQvWbNnWzMyz6VNi3mLauQKB+kjlUO5D8
+	 en9CIs39UPN5E4xSJmP+IzWgehSIc8kUI9RLq8mqy4ap5LE+ho68LATjWkHMt9PQYS3fq
+	 CeTT0t96tMqGE2vcONY2GrLsnFm9lDIB6SobnKwvqUp+4MIaSlkkf5QAe4XlcFbZeHfmg
+	 /E/E4uKB55dRNPfBBbE/zS6TizyI/ZbMoURtCneY/oDThg1f1jlm6lDiQdnVaQYlHJw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0FFBC1F00A22;
-	Fri, 11 Dec 2026 07:05:45 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id F25A11F00A06;
+	Fri, 11 Dec 2026 07:05:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972756;
-	bh=FjV4KDxPS+hFRpDigfD2UKHOZuCWix9jOHsTRLvvJms=;
+	s=k20260515; t=1796972762;
+	bh=bpiP+1vTKAbCAG0M/0gI2rHp/ez5mHT/aMqydZggwR8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NbitY3Xrlklyg0xh0HyKtPG232eOJaRhXX6xOhhqNhsKl/TFA/Z2Q8Sb4uE0bODDL
-	 ZSfEwQHKv+xjWuU0rGlRbUVBsWm0A13RQ6c8ddSUoB9M4kCpynd3h2rbkuBgw+4z6n
-	 dB6DqpELWpk89tI1Ni8aIgtbmGfZ4CLXxA/nkQqNN53XfpK8HKhgZmXMt3uVgro2tJ
-	 uKTc/Ipu6ZL3jOjLSL5PK4kHuz8iuIPICCJmUPuv7EyJo3FiAeugoejotbWLLV31X5
-	 Q8jQ6KD/8ONg9uPVNqql4VaBC5esVPi7feOn7nnltdFDKc8xtzZClmKhou2TUd6r/r
-	 x1J0ZvCfI2p8g==
+	b=bdX2o1edmzLyGu6jP/y+DwznkBtwB6XIr3lWWiPvXyTBSrwSvdvhLDpo2u64BmxHQ
+	 Ak7KCtPKQ8oitocfNIiyTfbP4GZeQT6cvePbhXmwFskcfqlbS8YjAaMdLJTM2mot/P
+	 bu68YxikbS4E21H2JqG6IdjjPiFWEwNovhgh5lBOtKULxMgikzLi8dJ5w6AxX+G8eg
+	 m3kYjFHhPkv/oeWX/AnmYjrONYu2OYvZOWjRdpkWEOse+9Dr+xcroz+JE+BqLp+dlb
+	 q+g+ZUOtLLSe1v4lFBEzAMngxh9AIvHY+/K2owRGqo9bPKMxY1CcQEKvOWF3qKeo4w
+	 xAK8ALfquI7PQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ED30452644;
-	Fri, 11 Dec 2026 07:05:26 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6CDCA5265F;
+	Fri, 11 Dec 2026 07:05:28 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:14 -0500
-Subject: [PATCH v7 28/65] mm: add the private-memory node state
+Date: Fri, 11 Dec 2026 02:05:21 -0500
+Subject: [PATCH v7 35/65] mm/mempolicy: don't rebind policies onto private
+ nodes
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-28-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-35-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -144,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=5626;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=2633;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=Reb3pjkl2+m7Bp9CmlEOpq9CKqopnFhSV/j9HEvetaI=;
- b=jCY3eBfWgBeidNn0IgNJ/Mno8vQ1SDcCZdgXRGTs78HOLN6/JpjGfOPJAERaNyCG+yE7YpcyN
- VWL3q+QczvwAo3aCTQSnDhjANkdE+BOHvUm7IsHl1HULFClIh0drM19
+ bh=RUlFePA/4OlIiIMYfuYUzSyD2Qamqhq9bdUwqYoK/Mg=;
+ b=qkE/r8k0iFKQluH5t2sYwfSoORAANdfeaK1pJK5+Fq532FnLEyiRb8X8KSJ6xdr6cdxmL+fTt
+ CZslPw86xwlAbYba77MqOditjoubfrI4K7jtIuN85Jil6MBuFPCWvvc
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -159,142 +160,81 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-N_MEMORY_COMMON describes memory that ordinary allocations and MM
-services may use. Some memory is online but is not part of that pool.
+A cpuset can allow private nodes, and rebinding a policy to a new cpuset
+mask can move its nodes onto them:
+  - a static policy reapplies the raw user mask.
+  - relative and remapped policies follow node positions in the cpuset
+    mask.
 
-Add N_MEMORY_PRIVATE for nodes with such memory.
+Ordinary policies cannot use private nodes.
 
-N_MEMORY_COMMON and N_MEMORY_PRIVATE partition N_MEMORY, so a caller can
-drop private nodes from a mask without also dropping memoryless nodes.
+Rebind policies over the cpuset's nodes other than private ones, and
+record the remap base the same way, so adding or removing a private node
+moves no policy.
 
-Expose the state via `has_private_memory`.
+Cpusets keep common memory in every effective mask, so a mask with no
+node left is a bug. Warn, and keep the whole mask rather than leave the
+policy empty.
 
-Without CONFIG_NUMA, node 0 holds all memory and none of it is private.
-Make the !NUMA state queries and iterators treat N_MEMORY_PRIVATE as
-empty, without changing how they handle other states.
+On systems without a private node, rebinding is unchanged.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- Documentation/ABI/stable/sysfs-devices-node | 10 ++++++++++
- Documentation/mm/physical_memory.rst        |  3 +++
- drivers/base/node.c                         |  2 ++
- include/linux/nodemask.h                    | 12 ++++++++----
- mm/page_alloc.c                             |  1 +
- 5 files changed, 24 insertions(+), 4 deletions(-)
+ mm/mempolicy.c | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/ABI/stable/sysfs-devices-node b/Documentation/ABI/stable/sysfs-devices-node
-index 0a2cf3088233..70ab780c6ddf 100644
---- a/Documentation/ABI/stable/sysfs-devices-node
-+++ b/Documentation/ABI/stable/sysfs-devices-node
-@@ -46,6 +46,16 @@ Description:
- 		requesting the node explicitly, and that kernel memory
- 		management services manage.
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index 0e06273efd80..bc8c07bf540c 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -418,6 +418,18 @@ static int mpol_new_preferred(struct mempolicy *pol, const nodemask_t *nodes)
+ 	return 0;
+ }
  
-+What:		/sys/devices/system/node/has_private_memory
-+Date:		November 2026
-+Contact:	Linux Memory Management list <linux-mm@kvack.org>
-+Description:
-+		Nodelist of the memory nodes absent from has_common_memory.
-+		Together the two lists partition has_memory.
++/*
++ * Policies are rebound over the cpuset's nodes other than private ones. A node
++ * removed since the remap base was recorded keeps its position.
++ */
++static void mpol_rebindable_mems(nodemask_t *dst, const nodemask_t *nodes)
++{
++	nodes_andnot(*dst, *nodes, node_states[N_MEMORY_PRIVATE]);
++	/* Cpusets keep common memory in every effective mask. */
++	if (WARN_ON_ONCE(nodes_empty(*dst)))
++		*dst = *nodes;
++}
 +
-+		Ordinary allocations do not use memory on a node listed here.
-+		See Documentation/mm/numa_private_nodes.rst.
+ /*
+  * mpol_set_nodemask is called after mpol_new() to set up the nodemask, if
+  * any, for the new policy.  mpol_new() has already validated the nodes
+@@ -459,7 +471,8 @@ static int mpol_set_nodemask(struct mempolicy *pol,
+ 	if (mpol_store_user_nodemask(pol))
+ 		pol->w.user_nodemask = *nodes;
+ 	else
+-		pol->w.cpuset_mems_allowed = cpuset_current_mems_allowed;
++		mpol_rebindable_mems(&pol->w.cpuset_mems_allowed,
++				     &cpuset_current_mems_allowed);
+ 
+ 	ret = mpol_ops[pol->mode].create(pol, &nsc->mask2);
+ 	return ret;
+@@ -567,13 +580,16 @@ static void mpol_rebind_preferred(struct mempolicy *pol,
+  */
+ static void mpol_rebind_policy(struct mempolicy *pol, const nodemask_t *newmask)
+ {
++	nodemask_t mems;
 +
- What:		/sys/devices/system/node/nodeX
- Date:		October 2002
- Contact:	Linux Memory Management list <linux-mm@kvack.org>
-diff --git a/Documentation/mm/physical_memory.rst b/Documentation/mm/physical_memory.rst
-index 86a7d6080535..ddba7c890418 100644
---- a/Documentation/mm/physical_memory.rst
-+++ b/Documentation/mm/physical_memory.rst
-@@ -174,6 +174,9 @@ nodes with particular properties as defined by ``enum node_states``:
- ``N_MEMORY_COMMON``
-   Ordinary allocations and memory management services may use the node's
-   memory.
-+``N_MEMORY_PRIVATE``
-+  The node has memory but is not on the fallback zonelists. Together with
-+  ``N_MEMORY_COMMON`` it partitions ``N_MEMORY``.
- ``N_CPU``
-   The node has one or more CPUs
- ``N_GENERIC_INITIATOR``
-diff --git a/drivers/base/node.c b/drivers/base/node.c
-index cc6696d1390f..56a1741a6a45 100644
---- a/drivers/base/node.c
-+++ b/drivers/base/node.c
-@@ -966,6 +966,7 @@ static struct node_attr node_state_attr[] = {
- #endif
- 	[N_MEMORY] = _NODE_ATTR(has_memory, N_MEMORY),
- 	[N_MEMORY_COMMON] = _NODE_ATTR(has_common_memory, N_MEMORY_COMMON),
-+	[N_MEMORY_PRIVATE] = _NODE_ATTR(has_private_memory, N_MEMORY_PRIVATE),
- 	[N_CPU] = _NODE_ATTR(has_cpu, N_CPU),
- 	[N_GENERIC_INITIATOR] = _NODE_ATTR(has_generic_initiator,
- 					   N_GENERIC_INITIATOR),
-@@ -980,6 +981,7 @@ static struct attribute *node_state_attrs[] = {
- #endif
- 	&node_state_attr[N_MEMORY].attr.attr,
- 	&node_state_attr[N_MEMORY_COMMON].attr.attr,
-+	&node_state_attr[N_MEMORY_PRIVATE].attr.attr,
- 	&node_state_attr[N_CPU].attr.attr,
- 	&node_state_attr[N_GENERIC_INITIATOR].attr.attr,
- 	NULL
-diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
-index c3b984105bd1..5a9722d57701 100644
---- a/include/linux/nodemask.h
-+++ b/include/linux/nodemask.h
-@@ -403,9 +403,12 @@ enum node_states {
- 	 * to manage per-node meta-data and topology decisions.
- 	 * N_MEMORY_COMMON indicates whether the node can satisfy arbitrary
- 	 * allocations and whether a service should manage that node's folios.
-+	 * N_MEMORY_PRIVATE holds the other memory nodes: together the two
-+	 * partition N_MEMORY.
- 	 */
- 	N_MEMORY,		/* the node has memory */
- 	N_MEMORY_COMMON,	/* common pool (fallback zonelist) */
-+	N_MEMORY_PRIVATE,	/* memory outside the common pool */
- 	N_CPU,		/* The node has one or more cpus */
- 	N_GENERIC_INITIATOR,	/* The node has one or more Generic Initiators */
- 	NR_NODE_STATES
-@@ -478,9 +481,10 @@ static __always_inline void node_set_offline(int nid)
+ 	if (!pol || pol->mode == MPOL_LOCAL)
+ 		return;
++	mpol_rebindable_mems(&mems, newmask);
+ 	if (!mpol_store_user_nodemask(pol) &&
+-	    nodes_equal(pol->w.cpuset_mems_allowed, *newmask))
++	    nodes_equal(pol->w.cpuset_mems_allowed, mems))
+ 		return;
  
- #else
- 
-+/* Node 0 holds all memory, and none of it is private. */
- static __always_inline int node_state(int node, enum node_states state)
- {
--	return node == 0;
-+	return node == 0 && state != N_MEMORY_PRIVATE;
+-	mpol_ops[pol->mode].rebind(pol, newmask);
++	mpol_ops[pol->mode].rebind(pol, &mems);
  }
  
- static __always_inline void node_set_state(int node, enum node_states state)
-@@ -493,13 +497,13 @@ static __always_inline void node_clear_state(int node, enum node_states state)
- 
- static __always_inline int num_node_state(enum node_states state)
- {
--	return 1;
-+	return state != N_MEMORY_PRIVATE;
- }
- 
- #define for_each_node_state(node, __state) \
--	for ( (node) = 0; (node) == 0; (node) = 1)
-+	for ((node) = 0; (node) == 0 && (__state) != N_MEMORY_PRIVATE; (node) = 1)
- 
--#define first_node_state(state)	0
-+#define first_node_state(state)	((state) == N_MEMORY_PRIVATE ? MAX_NUMNODES : 0)
- static __always_inline unsigned int next_node_state(int nid, enum node_states state)
- {
- 	return MAX_NUMNODES;
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 1ec7d8000792..50336eb58edf 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -217,6 +217,7 @@ void __meminit node_set_memory_state(int nid)
- 
- void __meminit node_clear_memory_state(int nid)
- {
-+	node_clear_state(nid, N_MEMORY_PRIVATE);
- 	node_clear_state(nid, N_MEMORY_COMMON);
- 	node_clear_state(nid, N_MEMORY);
- }
+ /*
 
 -- 
 2.56.1
