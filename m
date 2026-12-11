@@ -1,54 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995187;
-	b=q7MHqjXLcFT0fy/vEYJb7aVlDuSmOh90fr8SslW9zDGXoOgkiwElIN7OLiehcAeIsOdi
-	 T2hktiuVmVuCVtrgUBR46VVaJrwMfSOFbhdsy7NSTQjZYXVEN//pYTKR0d7TloS85/C5P
-	 ii4rTq/RyKFc8XmtA7Nu6ESUcOnYZfeaEsWFbEzX/CqnNDGIAgssoQjSTpuRq6AWjCjqu
-	 SW7rqavl+31O4sQAQt1wzxFqBLNPHWsU4foqAz8LQMBBwd/fN7IPCg7fIOfvwGWsSqf+m
-	 +MOP5io0d1RmQInc/GdqKXl0+wT7Yx+e02UNCdGfsHxgHeSeWdv00rrIjnRt7fpGNZQ==
+	t=1796996239;
+	b=qWDsjtMAPAaQ66ZepR4YPXfOF3brKwlnQ1RSPLRtnHqZuksYiKm3EJDke4nqtAsWKUSy
+	 LvsimCZPDgXed6LAnE1fn2pDDha8mTOSqyeq0kIEIdInrMD6YrprIiQ5blT1sjSxQW+Po
+	 t0nx0j4bnDFiaUQXLmDac5nuW23AvNz8Zle/PTEsoB0jLSHhpQoBawVzqmNisMzh6kVOy
+	 yWazhyGnijyApJMP/ulnnVadGxtZp1C2yXM7bc0B8dGacqbhQxDpTVPQJ17o+ejl+6dgA
+	 C0g0t5qMQh5DxWLtfBICZZUc188G1e1kyM7lYsusQk6WT+clYHfl9O5pr4uAYBbW7lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995187;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=eLriKgQxkZok01Ob4qJqWlE5tEgpUh7g9iH14qoFemI=;
-	b=v0m34mr0iQeK0lbAiRX0g9YwLFayuvnUn6uOMwBy3XHuook2/VM/c/wcj0Fk/+m29AOu
-	 RPpmwa9C+A02CByeFyAm6qXCdpNg76S6JOkZStHpAH2I3al3RTBcmmfP5LNiOz6CdIx/Q
-	 60jkXy+xVpMXt9uy08RmXEISQnqYnjZfkPPTXben+tDZ0VLuUy08B5KhShFUKIHx7e8IJ
-	 UTCdoYLwU3qUm79eNj2Bnwsev0GTDNlkU9Ozv71HyoSf/gvndfdcnPLUo1ZuMyne8CPI0
-	 tri4/iVOLaC9Kl3/46SEvYAhimBVbWYWRXGxAkSaSg8xywMOqKCG/8v4Wqsa0ozgvug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996239;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wsmSv3WAC/09neq3nXlHgxGF8MRyfv9VLrF154pdbbY=;
+	b=I9XT5Z6c6cq8PDtvJ6wNcmilKtV0HT0RP0cDU8l1v1o9O1kPfqLU5fvr51KtFgrFxB+v
+	 F4AVHjzZxtTHEXdEcgr/48b2eEG5GW564apt4Daj0Si7BWJ55PkreIm57JWEifXsfBtKi
+	 p1KR5COBosWEzoGKyK6B8rpdhUObRRf6Kd4rGNRAb6jDQ+B7kNnW5/I6kOGKHmHuOIkJ+
+	 gJaBv5S3OMBw/XojBO8bqg3o0hRAZ8jvrS4YWvhdpYm9jmofaT4jzF3KtpZii1MMVLac/
+	 1qUDwItSy5FkKFwu5HXMo++0P97FK9xpNF6y4FAwbXOYRJvEWamGTAOIzSwFMgjME8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8YNTcpI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bu0xu+YS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 899C5606A31A
-	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 13:19:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52E62606A31A;
+	Fri, 11 Dec 2026 13:37:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8YNTcpI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 812B91F0092B;
-	Fri, 11 Dec 2026 13:19:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bu0xu+YS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B64681F0092B;
+	Fri, 11 Dec 2026 13:37:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796995187;
-	bh=eLriKgQxkZok01Ob4qJqWlE5tEgpUh7g9iH14qoFemI=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=N8YNTcpIgEG5EK0KDSHBCi/+d/liq8X+nYorfkxScS7NKKL5ysFzlo8V9xBw1ufDo
-	 cMP4mR4L2G2jzbsr6g/ROGlR3b+9PcOmUsLH13DHhezopLS19tSjPAcbtF9YDX6E5D
-	 R0QDH9cq7MeMimqKz+lZ3OZoRP6OzwJg/YwroavJCHlHvHfNMBMCDycNMCua+Rz87L
-	 +yVVXfXm5P1A3Zs3f1Y1Ooa1soBbDgEU6o4PVoP2tUmdaJOtSaWipZoyCeAhZYAO/f
-	 mzxvckCbQ/4v7rxqAu5vZT3RvzGxJRT+Gc4uZkXOU/3xegOvErccjI7mYSsXUHgqBG
-	 pPTndxaZoxzlw==
+	s=k20260515; t=1796996239;
+	bh=wsmSv3WAC/09neq3nXlHgxGF8MRyfv9VLrF154pdbbY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bu0xu+YS5EOqqn1bislvVnvYBFVZQY7HpJDTQORdOHdadtm7O71yGvvlSvZiWz+rM
+	 v4oSuTRy1UX+awAjnD9WuYOVIyePFZT8Sc6/eHnqPND66FJWWXTYVYJaw8I7Lx4b9T
+	 9O6+sQMyi+PcZh3taZuL48S3ysa4/kMw3LR51AHbxbj9iZ2+OrurnPK6m/qHSaFLN2
+	 QWYYankVOFBSa+SIwVtA8aFDQa7KA/kVx8ZEQ6beUB4G0Lvi6biiH6Z65AlvNKuN0B
+	 fMzxYMZIJt13tuGJjvDwTV6IG3niNmnlH4mbJGoL6KdKxM275kPU2pSb4sPRV9p3pl
+	 LuRkN7MvTcNXw==
+Date: Fri, 11 Dec 2026 14:37:03 +0100
 From: Christian Brauner <brauner@kernel.org>
-To: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
-Cc: linux-fsdevel@vger.kernel.org
-In-Reply-To: <878q1zt21l.fsf@mail.parknet.co.jp>
-References: <878q1zt21l.fsf@mail.parknet.co.jp>
-Subject: Re: [PATCH 7/7] fat: Fix write the inode without applying
- ATTR_HIDDEN
-Message-Id: <20261211-junitag-grube-drohnen-95a65956ee78@brauner>
-Date: Fri, 11 Dec 2026 14:19:44 +0100
+To: Ye Liu <ye.liu@linux.dev>, Tony Luck <tony.luck@intel.com>, 
+	Reinette Chatre <reinette.chatre@intel.com>, x86@kernel.org, Jann Horn <jannh@google.com>, 
+	Jan Kara <jack@suse.cz>, Al Viro <viro@zeniv.linux.org.uk>, 
+	Andrew Morton <akpm@linux-foundation.org>, Alexey Dobriyan <adobriyan@gmail.com>, Ye Liu <liuye@kylinos.cn>, 
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>, Oleg Nesterov <oleg@redhat.com>
+Cc: Michal Hocko <mhocko@suse.com>, SJ Park <sj@kernel.org>, 
+	Gregory Price <gourry@gourry.net>, Lorenzo Stoakes <ljs@kernel.org>, peterz@infradead.org, 
+	paulmck@kernel.org, mingo@redhat.com, rostedt@goodmis.org, jpoimboe@kernel.org, 
+	mic@digikod.net, tglx@kernel.org, david@kernel.org, linmiaohe@huawei.com, 
+	nao.horiguchi@gmail.com, rafael@kernel.org, gnoack3000@gmail.com, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, rcu@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, rientjes@google.com, shakeel.butt@linux.dev, xu.xin16@zte.com.cn, 
+	chengming.zhou@linux.dev, will@kernel.org, boqun@kernel.org, frederic@kernel.org, 
+	neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com, josh@joshtriplett.org, urezki@gmail.com, 
+	juri.lelli@redhat.com, vincent.guittot@linaro.org, paul@paul-moore.com, 
+	jmorris@namei.org, serge@hallyn.com, pavel@kernel.org, lance.yang@linux.dev, 
+	mhiramat@kernel.org, pmladek@suse.com, longman@redhat.com, 
+	mathieu.desnoyers@efficios.com, jiangshanlai@gmail.com, qiang.zhang@linux.dev, 
+	dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
+	kprateek.nayak@amd.com, mark.rutland@arm.com, Dave.Martin@arm.com, james.morse@arm.com, 
+	babu.moger@amd.com
+Subject: Re: [PATCH v4 13/15] fs: convert process/thread iterators to
+ for_each_*_rculock
+Message-ID: <20261211-erfunden-konflikt-hartgesotten-ef2aa0e00025@brauner>
+References: <20260921092101.89285-1-ye.liu@linux.dev>
+ <20260921092101.89285-14-ye.liu@linux.dev>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -58,38 +77,14 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20260921092101.89285-14-ye.liu@linux.dev>
 
-On Wed, 09 Dec 2026 15:12:54 +0900, OGAWA Hirofumi wrote:
-> You looks like FAT's O_TMPFILE applied to vfs-7.5.misc. Please apply the
-> following fix for it.
-> 
-> Thanks.
-> 
-> --------
-> There is the small room to write the inode without ATTR_HIDDEN if
-> inode is already dirty before applying ATTR_HIDDEN.  So this prevent
-> it by applying ATTR_HIDDEN before fat_attach().
-> 
-> [...]
+On Mon, Sep 21, 2026 at 05:20:59PM +0800, Ye Liu wrote:
+>  fs/proc/base.c        | 4 +---
 
-Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.misc branch should appear in linux-next soon.
+For the procfs part:
+Acked-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
-
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.misc
-
-[7/7] fat: Fix write the inode without applying ATTR_HIDDEN
-      https://git.kernel.org/vfs/vfs/c/7309bb37db40
-
+-- 
