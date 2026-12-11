@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797018143;
-	b=eUIL3GJ0AqMeZN1L94P1H1tSgsz4r8Oxv3keDV77wr0E69OrGKV1GCAZBpDv69NhK8aS
-	 6CpEb9/8ojbFja8hek5QqQdZaDChh4tQ7fsmxN806d2/drvgPt9W4RUPtIxS4o2tcDf7S
-	 HiFJDCKihkWv+3HBbzXWEHwwHcqrSgiWwudjVijXVQAtek255v07HCDvuxfzCuK91EZfc
-	 A5CPTrYCU3BmAgUkhGdSFhIypO40UWBs28N1uo0qKueaE6WoAUo0Tr1vW3DQEiAwO/hRF
-	 PV4SRj6zCO7xA+KiH1IMVdrYbl9g9YKNFKDhFHPwY3wCR+mJA+Uls7mdfYh2Orh+iiw==
+	t=1797018148;
+	b=5FpdWYMoeehlVupr32Kg6BQyGdUaUG0FluVXNFcrF9Q2u3K4efsU9JaGRYikzk0aSore
+	 zs2kXQB29gWxC1geeaaKhU6/YFm+3IUYsngEWi/G+h+FtgF2Sc/YBKI/uvMKfsah7yYfX
+	 dOawE02n/jRAwxWGBF40srpvnsQkqHsEdfJqHSQlx01rSBE5jv7aAo2MbDMCQLBq5HmI8
+	 NgsMdJYbPyCuVFi5txc+rrxfPg+MIr12DkZsmeAvRnDBkBF3rEnCRj9rMAxFkrD0xZD1V
+	 GqDuaILYkGqW4ZqC9Mrgmj7uAV1T/A2khyQnDnqLKURid0EdDM8FpNLAAV0R6FuFpHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797018143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018148;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
-	b=PNWgnryi0nFMg2HLj7/AGYpIufTzbJ+V07cVB4Hyeg9Mhr8Aa3pFV+IBPea+AaIQe+Bb
-	 fKganD43AXOtdZPp8yHzs8qseDwistGnIYfD8bdM8f0IJP/GhgKVUtAgNjtcm+2A0j4n2
-	 Ae0MVQQDzGkju0qhsvE+TpZ7Xmt3FS4RKL2bM4+EYXYGzHwRKzy1X8wxmoHZxUvOQXKWq
-	 AAixYpMKXmZDAb8KD4FTae7F9VXFF8CxWB7vyQk+K7OygvlWZkVdF08GFZOVCgmX1nQ+q
-	 nW1TC4VzhinT2d8OceFc5pgYp69drqFJ/mBDEZT4sGSXvr1AToJ8oEzjimLoo6ZiaKw==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=Y0X6KcwSyMpkOJM+waUgt+4+FT7ZJUdgXYJ7UucF6Ek=;
+	b=P/HkhryYSZKjBFkMS3OwUx90sa/nJ5QWzB9lDOgsV4maF/7es+J9nvyn4jwhcDVj+hn6
+	 a1PBOj5ysMGUi8XBWK4x5n2QWUtF1vPJkQMzWM9xF69lqdao/grFgOnfJ4Ldv6Yt8k+MR
+	 4o5xbcJubSpX3FfPhWMWPSYjJobyqseYM/asjAysag/7NuTsbXgmwgyQS4by9lRcm7/Fm
+	 bwjy/CQb9RHaBUVIsEk0zQ63EIgO3Q7wOJjVsKPTp1R8W997Tf+UvrTXEp922v1AkNlp9
+	 5T+fbv+ixedlwIABazfbrIpsUBgVWEScOPNbs7F9xxOQrXsa3xWV5AtpM6yZKE5JLAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="W6l68SI/";
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xR1SOV/u";
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7ED2606A32D
-	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 19:42:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7ED2606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70810606A681
+	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 19:42:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70810606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W6l68SI/
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48dee593f18so949642f8f.3
-        for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 11:42:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xR1SOV/u
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a357b1c649so620112f8f.3
+        for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 11:42:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797018141; x=1797622941; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
-        b=W6l68SI/otdYpwcV43isxXV7bLKrYtldSB45xZ6MJpSWVNBGcwqCVWPt3LftghMWLT
-         J+bWcFBg4s3fqkOzbjjAa9xW4/Y05t0/JmTr/pO2l1lNJZHyBTFYYaR8QPCFwRTqo0ob
-         FVKxGZBMN+xF1VWShbWR2xvDIiVzoKhzJJx311EHflLlLt+ekOX9kIY06E+2BvGknLYw
-         h6XNNXB7kwapMZEgHFqBvYCDyAwKIi0axglFvGdSWn9JEQa+Z8QKLoTX8CZiXaxts/Nd
-         yj4RZQ6OU09Djmv0IlKWna1H9OImmOnBJyXve7zRQ8l3bPC61etd/GsTueCDPxZkmnEf
-         XDpw==
+        d=gmail.com; s=20260707; t=1797018146; x=1797622946; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y0X6KcwSyMpkOJM+waUgt+4+FT7ZJUdgXYJ7UucF6Ek=;
+        b=xR1SOV/u1lUeqw0ycYO8apzcJkT1jDUUAPfghxT3j+vXo3rYg2zT+DEQooPICccfBM
+         9M8BlwcTt2nxD9wX7fZLYr06/yq2WnlS5d6UZyUWVig4slsyG2Olkd+oMBCDIaerhNur
+         uZs5NM3SdUv3aCpRpbxU14Zw7EUYvVbta3BM+hZn5xYHH6ew3iB+6bEdH/+42Xj0rNc0
+         5tyidqS3wlHgrykdOvqhq1HDzzvxPeKbwvKeS9kF/ZGjIj/+9YTu+h9Jqe9Ey4Y8Q6Mc
+         A9TjVAq6bRC7H7V/yyuoh5/5Njl78fAApLiRfWsP0lcvIf1LxiDDjRAwsWU/1dmxCZfL
+         pwhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797018141; x=1797622941;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
-        b=i7Z8jDG4gTLBggE5txhc0xIbhsrajqFmwmVTZtfAoiCB8JVVIVcLI0ttg/aAOFxOm1
-         vcIaMUy1P5dO2wxgYlwrKs6wY6ttugT9MxWHlLcV5m840JxCWukbCrVLrfM/0wGYObYy
-         1QWTkbjoSyay2ENvtO5D+KnxWo31w23m/5AEHivJpMBIj6yrikhnkjQzr59ZEtvLWu1J
-         yIHEWsuyB8eidSWN7GgqZuMrDjF7dfkwywNvWpPeXN3lGm5H4Voox/7A2gq1lTTLRzBS
-         fZxF8NA3+CDdKGdNwhOyb+Zb3X49mKzzlyb4j9OSNGAJYtsVV9FdjVCJIia+ilTovmD8
-         PReQ==
-X-Forwarded-Encrypted: i=1; AL+hErE732NyUxMbQliRug0ryBDybxCg1buWthYPapH0nFQxYJ0I7o1EPJBAhi0CRj8Rck+Jzqeji/g5SheCUyNN@vger.kernel.org
-X-Gm-Message-State: AB4q+uGoAHlufAZlP6PIqzE7QVipS0jYHZziYwEY99WO29j+qj0Ur3Gp
-	QcFlkufjsfIrnwUzUU6dTGHo1COcAzK1lFwlogMVmjI51mv4l2hNufFY+BosEWXaZ4z0KxBg
-X-Gm-Gg: AZFdTZc8nTK4cM8DuWslDkHn5QUJAjRIoFLwKTKKQFwGHOUUgb/sw3n5LaGfK3czZzH
-	FMn25WBf+RqlQFPrVhY0lPPPVCCEtbf5Ipf+jQ5o7K+2Z19NrKj6QxkjLYdUgEM5dZ618IHRaf3
-	Zo+Nn1J7pWE/OInNqU3Yt2QM4V8rFY4RxjlKlWtUw+s8ms9TWYmLB8dzalffieQMOh5wiMv0Z0K
-	omC/BnxDD2XfIRRRVZItnbIEfd9GiOSDIFOq4OOBF0/Zx1unZ/d1eFbKXENP0LFYZFF3o5nZYAG
-	6/eXRhMHC0hxLfSaTM42djMOQJZqXbK/ES9iWUj189gJz/bitm9dNdztamPRqjRx4xLJMFRvqbH
-	Z2zh8MDvNYKC71n7klIqKlIiBRYMdh8vdKt4qhX2a9To8KGCS38s/Y52xd9M5fYawuiVG09zTZI
-	Cfh865A+YdNtFihJtC/FZ/6LB3WlWEUOqOWgVcUHjh+3Nel6aNRNzjnfrd3zVhhFbPBfaxZ5/zZ
-	lt9zhGO7WTpaxHWtXWB70HuKsqTm7ic4HrlY/A6RnpW1+iwztlXcjLZVPf+TwR7TKNJ748BoPLe
-	WeXzAzrTXtTAODP924rP1tVcUbFydFrl3GCUR5rxNkSa6MmHdUU8uCT+Pzi7CSHfrK51EIQPibx
-	T2cXXs8ERGpG1owtO8oTsK5kofpZBhO30zItN7gM7pn2b9+aEVMMAdz7hvNEBHN4TZHRWKlnkhK
-	iruJUJiazcW+6/mYUAKlgzlHkd1N/wFdcEkEd8HCNjNtYu8vKjA7N3QDEz6aTc+HUk8A==
-X-Received: by 2002:a05:6000:2c0c:b0:4ab:6077:32a5 with SMTP id ffacd0b85a97d-4e33ed50aa8mr6575862f8f.30.1797018141021;
-        Fri, 11 Dec 2026 11:42:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797018146; x=1797622946;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y0X6KcwSyMpkOJM+waUgt+4+FT7ZJUdgXYJ7UucF6Ek=;
+        b=O7CEn4b34auX+ufnD7x9ItEM8nMForjJx7dYM2+RaKrHjN0PSacJ0D+OmUyfRpg1WO
+         42RmE4Uhg+ed6hKYFNMXVpPT/1etxFg2unayNksWIpjEUHJBmxJJ07GJiMRZMRBhvoQM
+         PYylcBpWigPHOSqkc6pPOuwTv6BPlAokgXR184v5EvgBsEEEz+f9M2+mtxSvYU5MgJpw
+         a3IY/hKdErpuaMh2jK6W0YHVd3dM62GjdeKs9imMiYnCsudgqG+gczJ3O1dSRKkbMfB/
+         NDShPa7Ak46I6jl40pEKbim0ip62bgR8qiarjKyqpr9YPKnZLmCwsBY5tZ43XtsrR/LL
+         w2eA==
+X-Forwarded-Encrypted: i=1; AL+hErGW7PyT/SIyLkKHyYHRtAEMOEJe5k5STuW4nmSGirW9CXQCtGFGHNzQLpussJUxX0t50X0c7Gj+/HkCf+Ya@vger.kernel.org
+X-Gm-Message-State: AB4q+uFA/w5nvUH0CM2MDIWSSQXp7IZyg4gK0lwn90MpQYzyQZC8Wu90
+	WzBfubgejqMiGbkODiJtwZFOg8m1UDFcsTF6VRwSU14MaRXTQOB1K+HiY/jjL2k2bfPamyH1
+X-Gm-Gg: AZFdTZeFFYXST4tRZbj6zJPLA4/qo35Y4PE3kBOK3s/xtjLRWCqqhMPf1ClTfUh9bOi
+	bUlqPiMuhkExZutfQGHBv2Qm4B49tZ7S27g0KltFOkQ0Wfw6Rm12q6Srrbo7VgY4FaGtcY6iP01
+	i4olNAD3Scur3O/cPPcsknFGqrhuLY3qfqX4dDu9YwVBJ3thMEanoMV9m2moXz8WPrqkgirZbZJ
+	soqbPLn12GTKtilUuoOkrwhRxb92k6SEyvkvC+ecdD9lTD4THM8vL2w5/th7bZw94m9eg1oDhIT
+	yhD9rN1PDbXBAtgaXH0L5tigHMVUmiZpmrS0KlO/LM46icaphvZRN4lFfSP4zKpbvkDsgcOE/78
+	GdL4LztNvYghZj75niHnBwcPSGz1w4czgzHXn26OM/7RT4v3JG0hzassFYTFUctAjy35oMiXcxk
+	w41V8prTn7zMx6Oq1AfE9DrDXf1ZFWp3OfD8sMQH/0c0Fj/A29jW2muxwSiZh5lnA5jwpVZVuiy
+	yrjhSqhhtgO1/5dIrxpmDU+IK3i7ubZID6eYUZfqYlnS+V+35fVUtDP0dhBxyUm+H/RQw9U+oEV
+	vdRigUuglR6+2Ewae4TifuJJUfvkV01rUa4kWdSfVOOuzQO81U9SXaiyRDT5MdHqR65sYxcl0cs
+	i9SiBmLxLqliwiurbSfXMce7VHZP7fgJbDisE3kJxKYubzEcsI8CvwdjTVH+xqIzDsIeceBA44E
+	d3tlJimdocsKSJ53xVnOGCUC6s9mOQsu0B/DIqoV+S0TUv5sC8bv7LdBjqT7f12scCP1s=
+X-Received: by 2002:a5d:4087:0:b0:4a9:dcdb:2e23 with SMTP id ffacd0b85a97d-4e33e4ab1e2mr5573365f8f.56.1797018145637;
+        Fri, 11 Dec 2026 11:42:25 -0800 (PST)
 Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa (adijon-651-1-102-98.w86-204.abo.wanadoo.fr. [86.204.145.98])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b366csm7909878f8f.16.2026.12.11.11.42.19
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b366csm7909878f8f.16.2026.12.11.11.42.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 11:42:20 -0800 (PST)
+        Fri, 11 Dec 2026 11:42:25 -0800 (PST)
 From: Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
-Subject: [RFC PATCH 0/3] fuse, virtiofs: reclaim unused inodes at a
- connection watermark
-Date: Fri, 11 Dec 2026 20:40:06 +0100
-Message-Id: <20261211-inode-budget-send-v1-0-9558180a3c8e@gmail.com>
+Date: Fri, 11 Dec 2026 20:40:08 +0100
+Subject: [RFC PATCH 2/3] virtiofs: expose an inode budget for the mounted
+ connection
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -96,10 +96,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0ND3cy8/JRU3aTSlPTUEt3i1LwUXQsjMxPztFTTJFPLZCWgvoKi1LT
- MCrCZ0UpBbs4gsQDHEGcPpViIbHFpUlZqcgnIWKXaWgBDknuwgwAAAA==
-X-Change-ID: 20261211-inode-budget-send-82647fe5b59c
+Message-Id: <20261211-inode-budget-send-v1-2-9558180a3c8e@gmail.com>
+References: <20261211-inode-budget-send-v1-0-9558180a3c8e@gmail.com>
+In-Reply-To: <20261211-inode-budget-send-v1-0-9558180a3c8e@gmail.com>
 To: Miklos Szeredi <miklos@szeredi.hu>, 
  Alexander Viro <viro@zeniv.linux.org.uk>, 
  Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
@@ -111,111 +110,238 @@ To: Miklos Szeredi <miklos@szeredi.hu>,
 Cc: fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, virtualization@lists.linux.dev, 
  linux-doc@vger.kernel.org, 
- Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>, 
- virtio-fs@lists.linux.dev
+ Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
 X-Mailer: b4 0.16.0
 
-Hi,
+Use inode_budget= on the first mount, or the module parameter when the
+option is omitted. The device's inodes attribute reports live guest
+inode objects. Its inode_budget attribute can change the watermark on
+an existing connection. All three budget inputs use an unsigned 32-bit
+value. Mounts that reuse a connection share the setting. Check explicit
+values at repeated mount and reconfiguration time.
 
-A virtiofs backend can hold a host file open for each node ID until the
-guest drops its lookup references with FUSE_FORGET. These files hold
-vnode references on macOS. In the Virtualization framework setups that
-motivated this work, the VM retained descriptors after guest activity
-ended and applications outside the VM reported ENFILE. The guest can
-still have plenty of memory.
+Hold a per-device mutex while a sysfs callback borrows the connection.
+Publish it after successful setup and withdraw it when its last mount
+is removed, before destroying the connection. Callbacks can thus finish
+while device removal or probe unwind holds virtio_fs_mutex.
 
-A host-side fix could release those resources earlier. Apple supplies
-the affected backend as part of its Virtualization framework. FUSE
-supports FUSE_NOTIFY_PRUNE. The v7.4-rc6 virtiofs guest driver provides
-request queues and a high-priority queue, with no receive queue for
-that notification. A guest-set watermark can initiate ordinary eviction
-on this transport.
+The budget is disabled by default.
 
-FUSE counts live guest inode objects. Above a nonzero watermark it asks
-VFS to scan unused cache entries, aiming for an eighth below the
-watermark. It backs off when the count stays high. Objects in use can
-keep the count above the target. Zero disables budget-driven reclaim.
-A later lookup of a reclaimed inode can cost another server request.
-
-VFS keeps the memory-cgroup walk and checks the remaining demand between
-nodes and cgroups. Each request is limited to the usual superblock scan
-batch. The helper is exported to fuse only. Virtiofs exposes two device
-attributes, inodes and inode_budget. A device-local mutex protects the
-mounted connection while a sysfs callback uses it.
-
-In software-emulated guests with memory cgroups and lock dependency
-checking enabled, arm64 booted with built-in FUSE and virtiofs. Both
-arm64 and 32-bit Arm also loaded fuse.ko and virtiofs.ko.
-With virtiofsd 1.10.0, reading a 16-file fixture left 17 live guest
-inodes. One policy write setting the watermark to 8 brought the count
-to 6 in all three guests.
-Files remained readable. A held submount retained the same connection
-setting after the original mount detached. Final unmount withdrew it.
-
-All measurements are from one MacBook Pro (MacBookPro18,2, Apple M1
-Max, 64 GB). The KVM and macOS guests ran v7.4-rc6 with this series.
-The emulated guests ran the same three patches on v7.4-rc1.
-
-  KVM       Fedora Asahi Remix 45 host, kernel 7.3.4, 16K pages.
-            arm64 guest, 4 vCPUs on the performance cores, 2 GB.
-  macOS     macOS 27.2.1 (26B131) host. arm64 guest on the
-            Virtualization framework (Lima, vmType vz), 6 vCPUs, 8 GB.
-  Emulated  QEMU 8.2.2 TCG in an Ubuntu 24.04 arm64 VM on the same
-            machine, virtiofsd 1.10.0. arm64 guests with -cpu max and
-            a 32-bit Arm guest with -cpu cortex-a15.
-
-On this tree, a 20,000-lookup workload gave the following increases in
-open descriptors above each run's baseline.
-
-  Host measurement                              Off  Watermark 4,096
-  Asahi KVM, virtiofsd 1.15.0, sampled peak  20,032            3,895
-  macOS, VM process, after the walk          20,101            3,925
-
-With 5,000 files held open on KVM and a watermark of 1,000, the guest
-counted 5,005 inodes after the walk and 1,002 at the first sample after
-release. In one run per setting, the first walk took 21 and 16 guest
-system ticks with the watermark and 4 and 14 with the policy off.
-
-Open questions
-
-- Is the scoped VFS reclaim helper an appropriate interface for FUSE?
-- Under software emulation an idle guest stayed above its watermark for
-  30 seconds. A further pass reclaimed entries in a traced run. Should
-  the worker recheck when inodes become unused after backoff?
-- Should inode accounting be limited to transports that expose a budget?
-- Are a connection-wide setting and a live guest inode count the right ABI?
-
-The host observations are discussed in Apple Feedback FB25936171 and
-the linked reports.
-
-https://developer.apple.com/forums/thread/741572
-https://github.com/docker/desktop-feedback/issues/218
-
-Claude opus 5.5 & fable 5.2 assisted with the original implementation
-and measurement tools.
-Codex astra 6.2 assisted with the revision, code review, builds and
-guest checks.
-I've reviewed to the best of my ability.
-
+Signed-off-by: Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
 ---
-Lachlan MacKenzie (3):
-      fuse: reclaim unused inodes above a connection watermark
-      virtiofs: expose an inode budget for the mounted connection
-      Documentation: virtiofs: describe the connection inode watermark
+ fs/fuse/fuse_i.h    |   2 ++
+ fs/fuse/virtio_fs.c | 100 +++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 101 insertions(+), 1 deletion(-)
 
- Documentation/ABI/testing/sysfs-fs-virtiofs |  22 +++++
- Documentation/filesystems/virtiofs.rst      |  27 ++++++
- fs/fuse/fuse_i.h                            |  24 ++++++
- fs/fuse/inode.c                             | 126 ++++++++++++++++++++++++++++
- fs/fuse/virtio_fs.c                         | 100 +++++++++++++++++++++-
- fs/super.c                                  |  68 +++++++++++++--
- include/linux/fs.h                          |   2 +
- 7 files changed, 362 insertions(+), 7 deletions(-)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261211-inode-budget-send-82647fe5b59c
+diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
+index 74a028864e5d..fbcf54605472 100644
+--- a/fs/fuse/fuse_i.h
++++ b/fs/fuse/fuse_i.h
+@@ -425,6 +425,8 @@ struct fuse_fs_context {
+ 	enum fuse_vdax_mode vdax_mode;
+ 	unsigned int max_read;
+ 	unsigned int blksize;
++	u32 inode_budget;
++	bool inode_budget_present:1;
+ 	const char *subtype;
+ 
+ 	/* Virtiofs DAX device, may be NULL */
+diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
+index d247a02cdca9..a7cd6afe86a6 100644
+--- a/fs/fuse/virtio_fs.c
++++ b/fs/fuse/virtio_fs.c
+@@ -72,6 +72,10 @@ struct virtio_fs {
+ 	unsigned int num_request_queues; /* number of request queues */
+ 	struct dax_device *dax_dev;
+ 
++	/* Borrowed until the last mount releases the connection. */
++	struct mutex conn_mutex;
++	struct fuse_conn *mounted_fc;
++
+ 	unsigned int *mq_map; /* index = cpu id, value = request vq id */
+ 
+ 	/* DAX memory window where file contents are mapped */
+@@ -111,11 +115,13 @@ static const struct constant_table dax_param_enums[] = {
+ enum {
+ 	OPT_DAX,
+ 	OPT_DAX_ENUM,
++	OPT_INODE_BUDGET,
+ };
+ 
+ static const struct fs_parameter_spec virtio_fs_parameters[] = {
+ 	fsparam_flag("dax", OPT_DAX),
+ 	fsparam_enum("dax", OPT_DAX_ENUM, dax_param_enums),
++	fsparam_u32("inode_budget", OPT_INODE_BUDGET),
+ 	{}
+ };
+ 
+@@ -137,6 +143,10 @@ static int virtio_fs_parse_param(struct fs_context *fsc,
+ 	case OPT_DAX_ENUM:
+ 		ctx->vdax_mode = result.uint_32;
+ 		break;
++	case OPT_INODE_BUDGET:
++		ctx->inode_budget = result.uint_32;
++		ctx->inode_budget_present = true;
++		break;
+ 	default:
+ 		return -EINVAL;
+ 	}
+@@ -173,6 +183,57 @@ static inline void dec_in_flight_req(struct virtio_fs_vq *fsvq)
+ 		complete(&fsvq->in_flight_zero);
+ }
+ 
++static unsigned int inode_budget;
++module_param(inode_budget, uint, 0644);
++MODULE_PARM_DESC(inode_budget,
++		 "Default inode budget for mounts without inode_budget= (0: none)");
++
++/*
++ * Borrow mounted_fc under conn_mutex for the whole callback. Device
++ * removal drains sysfs while holding virtio_fs_mutex, so sysfs callbacks
++ * must remain independent of it.
++ */
++static ssize_t inodes_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
++{
++	struct virtio_fs *fs = container_of(kobj, struct virtio_fs, kobj);
++	struct fuse_conn *fc;
++
++	guard(mutex)(&fs->conn_mutex);
++	fc = fs->mounted_fc;
++	return sysfs_emit(buf, "%ld\n", fc ? atomic_long_read(&fc->num_inodes) : 0L);
++}
++
++static ssize_t inode_budget_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
++{
++	struct virtio_fs *fs = container_of(kobj, struct virtio_fs, kobj);
++	struct fuse_conn *fc;
++
++	guard(mutex)(&fs->conn_mutex);
++	fc = fs->mounted_fc;
++	return sysfs_emit(buf, "%u\n", fc ? READ_ONCE(fc->inode_budget) : 0);
++}
++
++static ssize_t inode_budget_store(struct kobject *kobj, struct kobj_attribute *attr,
++				  const char *buf, size_t count)
++{
++	struct virtio_fs *fs = container_of(kobj, struct virtio_fs, kobj);
++	struct fuse_conn *fc;
++	u32 budget;
++	int err = kstrtou32(buf, 0, &budget);
++
++	if (err)
++		return err;
++	guard(mutex)(&fs->conn_mutex);
++	fc = fs->mounted_fc;
++	if (!fc)
++		return -ENODEV;
++	fuse_set_inode_budget(fc, budget);
++	return count;
++}
++
++static struct kobj_attribute virtio_fs_inodes_attr = __ATTR_RO(inodes);
++static struct kobj_attribute virtio_fs_inode_budget_attr = __ATTR_RW(inode_budget);
++
+ static ssize_t tag_show(struct kobject *kobj,
+ 		struct kobj_attribute *attr, char *buf)
+ {
+@@ -185,6 +246,8 @@ static struct kobj_attribute virtio_fs_tag_attr = __ATTR_RO(tag);
+ 
+ static struct attribute *virtio_fs_attrs[] = {
+ 	&virtio_fs_tag_attr.attr,
++	&virtio_fs_inodes_attr.attr,
++	&virtio_fs_inode_budget_attr.attr,
+ 	NULL
+ };
+ ATTRIBUTE_GROUPS(virtio_fs);
+@@ -193,6 +256,7 @@ static void virtio_fs_ktype_release(struct kobject *kobj)
+ {
+ 	struct virtio_fs *vfs = container_of(kobj, struct virtio_fs, kobj);
+ 
++	mutex_destroy(&vfs->conn_mutex);
+ 	kfree(vfs->tag);
+ 	kfree(vfs->mq_map);
+ 	kfree(vfs->vqs);
+@@ -1190,6 +1254,7 @@ static int virtio_fs_probe(struct virtio_device *vdev)
+ 	fs = kzalloc_obj(*fs);
+ 	if (!fs)
+ 		return -ENOMEM;
++	mutex_init(&fs->conn_mutex);
+ 	kobject_init(&fs->kobj, &virtio_fs_ktype);
+ 	vdev->priv = fs;
+ 
+@@ -1665,6 +1730,10 @@ static int virtio_fs_fill_super(struct super_block *sb, struct fs_context *fsc)
+ 	/* Previous unmount will stop all queues. Start these again */
+ 	virtio_fs_start_all_queues(fs);
+ 	fuse_send_init(fm);
++	fuse_set_inode_budget(fc, ctx->inode_budget_present ? ctx->inode_budget :
++			      READ_ONCE(inode_budget));
++	scoped_guard(mutex, &fs->conn_mutex)
++		fs->mounted_fc = fc;
+ 	mutex_unlock(&virtio_fs_mutex);
+ 	return 0;
+ 
+@@ -1712,9 +1781,16 @@ static void virtio_kill_sb(struct super_block *sb)
+ 
+ 	/* If mount failed, we can still be called without any fc */
+ 	if (sb->s_root) {
++		struct virtio_fs *vfs = fm->fc->chan->iq.priv;
++
+ 		last = fuse_mount_remove(fm);
+-		if (last)
++		if (last) {
++			scoped_guard(mutex, &vfs->conn_mutex) {
++				if (vfs->mounted_fc == fm->fc)
++					vfs->mounted_fc = NULL;
++			}
+ 			virtio_fs_conn_destroy(fm);
++		}
+ 	}
+ 	kill_anon_super(sb);
+ 	fuse_mount_destroy(fm);
+@@ -1729,6 +1805,21 @@ static int virtio_fs_test_super(struct super_block *sb,
+ 	return fsc_fm->fc->chan->iq.priv == sb_fm->fc->chan->iq.priv;
+ }
+ 
++static int virtio_fs_validate_budget(struct fs_context *fsc, struct super_block *sb)
++{
++	struct fuse_fs_context *ctx = fsc->fs_private;
++	struct fuse_conn *fc = get_fuse_conn_super(sb);
++
++	if (ctx->inode_budget_present && ctx->inode_budget != READ_ONCE(fc->inode_budget))
++		return invalf(fsc, "Use sysfs to change the mounted inode budget");
++	return 0;
++}
++
++static int virtio_fs_reconfigure(struct fs_context *fsc)
++{
++	return virtio_fs_validate_budget(fsc, fsc->root->d_sb);
++}
++
+ static int virtio_fs_get_tree(struct fs_context *fsc)
+ {
+ 	struct virtio_fs *fs;
+@@ -1800,6 +1891,12 @@ static int virtio_fs_get_tree(struct fs_context *fsc)
+ 		}
+ 
+ 		sb->s_flags |= SB_ACTIVE;
++	} else {
++		err = virtio_fs_validate_budget(fsc, sb);
++		if (err) {
++			deactivate_locked_super(sb);
++			return err;
++		}
+ 	}
+ 
+ 	WARN_ON(fsc->root);
+@@ -1816,6 +1913,7 @@ static const struct fs_context_operations virtio_fs_context_ops = {
+ 	.free		= virtio_fs_free_fsc,
+ 	.parse_param	= virtio_fs_parse_param,
+ 	.get_tree	= virtio_fs_get_tree,
++	.reconfigure	= virtio_fs_reconfigure,
+ };
+ 
+ static int virtio_fs_init_fs_context(struct fs_context *fsc)
 
-Best regards,
---  
-Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
+-- 
+2.48.1
 
