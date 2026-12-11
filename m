@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796994369;
-	b=MeYDGDiTWV2OkmezKrO3C63RJEDpA6WiDmDSGc9chKPjJTqHseRXyOC1tW+cXtT6SeMq
-	 TCta3KdG4XVsJCH1vz60krTytlaMtZFQaTnCopPLtMFinTDolGx3JwB4UJ9uc8/IrhrWX
-	 WGi1c9pgxd9dL8ASka0KuWnoYox7BKZ8usoUhMaqaSW/XYuL5+E1Co+e5fVJh/uOZbGl+
-	 WH6Sa2JDZdBflPuwCo5XSGsNP/4PRvoVlyb1pFHakFR/D1NcLnXkOVmKFy460wuTrZFZk
-	 hXNZUhKnQDb3BCDQwGCn3EXQXmCGVVwp4kKDE9wyVEdxYq6ABf8lOOJtTm3wpF60nLQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994369;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=dCsfdreINm6yrMkSa35V5qmgRMDLvy+3oirXbdZA9iQ=;
-	b=Y8odN61tr/2cQj3MMD2ajtrhVdgITDKozY/rTqUoyFkUJv6W7AOxarF8bjtJsszR21OO
-	 lFRgvQkE2GfJY44kMtDBF7/zlp+qGTO3rTBoo1Pw7PNsaczB7ueau4B+MK67YGC1WnpO/
-	 pxK709KtQpuZc54TEhJZI7je+Da+0YAiixyO9k9ntE9S225aUuAGjnN6r85XITAfm+qFG
-	 JeXXvTNfhzHhhNP8GcbTvlyLBDCV73D6nxFNSrkoCelkHz6Ju7Gsy2ve1IcVGhHFONdKE
-	 YcbiRsxJLxMCCPYv0vPJKk0Rg8kP+2obTjOW7BoFGUh7M6x1PECEviXTnVOsFX0DU8A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sw3Pykz6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796994571;
+	b=WixeNR6bDFKTC4R/ACklXQRasprnr9FmE8w9MNpebDYUv7TGaq+QUPiqndWysVodreXX
+	 mBIHTx/AzUYIe5YQc/hz51z+2nvUy7idzRxiFFuJKgdkqnXyGlu9jIU7ylkX9NlEHnU31
+	 OUy7OsuqNZb82Ot5b1OTJLVmW3J+0jq/gUcAjL4l2eUZuwMQ5Dz5yOPNb6sg4CDs3cmLL
+	 8+bat5RwnTyeHJS0lkePNAkapEqawU/yH3W4mWeIqwCl5Gejp+hNJAcJoz7R/Wn0DT4Br
+	 8nqVD3Pkk9xfrSdF7HZIlJLx9U5XsRzhLsRufoypQu6mmXZIuBDXQibNFKVCSXr5jfA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994571;
+	h=Received:DKIM-Signature:From:To:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=yaBzYg1BdAXrtxHKvP0Eio9e282/5pQdzeDvhza5dQY=;
+	b=3rkNm0mLGg6Y8st0MH2GJBKNLKIyw/SCNdyLOnvIvVgkFkZihyTohUC/pRiCue6n8oyI
+	 64kzDsPp7zUFSXNm8sJ3BS7wLqtanRcnRHcFCcBtKySWbqqIae9ICfe7/rHqC4jfjEyYw
+	 OQMZoo5nr1AfmpiVYXD6yWo+00sMb5y3SamQbNfEHwp7G9Tm7LcW2kIEwOULfjhY1ok5u
+	 HbtoeUcWjsohCL5O/MlwojW3Og/bbgXG+sBpfWzi91OjpBmSXNjDX+/RlgGr03/o+/EDH
+	 /lUKdI/uvNsa8YFiC13qmcoiYlPU17IRDqPa0Bz65nSpfUyaphT7NWM+rkJZ935WF9A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzkBwPF6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01829606A325
-	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 13:06:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01829606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FE2606A31D
+	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 13:09:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sw3Pykz6
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67db23d8892so715831d50.2
-        for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 05:06:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796994368; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jw+tWe5slEf73wG+VRkoWpIc5UbQUkZhsYaSqVhbTCbmNoXDms/1VkNVY3Q8E07nih
-         YudScW8lscOuI6L9uvLlux8XS/9w5Rm3HVeo+nHxITLFri91qMer/5j/NnCailJSRzHU
-         yya54S04abmy/gJuaSB9R6TEm7rjxs/C7//v+OULkpxmLiOmeKt4KDogATO2wQNJiew1
-         7g6BPMjK69DdLoamXVW1zLzDy8WBGJPruTcBBTEFWjR5fskg5xsxy+oP5EhZ40ckXtY6
-         oKpj1LspNp0gs5L4V+F2MOS7TZRyneSUS02FVwjpMZAKggwzLuGu+hQxFVZSkAh/tUKR
-         otuA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=dCsfdreINm6yrMkSa35V5qmgRMDLvy+3oirXbdZA9iQ=;
-        fh=cQVp1fLi7UNNpfVQ0m83v741HeBp4tvxy4fJ35AkcAw=;
-        b=tDXZQWbBA74ki4npwayrASrBXxipmKKF6WYautjhLe1axG7o/9NYSknkeX7KnNj3ef
-         6Cl7D026tP3fqe29AJKNLvx+XhYYGIwC3uOUT1GvgVDCh2DU3UZ/OHvwyj5iMxFcbXkE
-         FOjScHKT4tYLeJ/mXmkQYaR4XliWTrTPm6NvqKTgcLYm82lozIth3oKwf+9PZz84TyVN
-         1Bon8H++0/e9eRA64eiz3MwhL+CSCQjAgHM4DEX5o89eYj70hYVIV1KXQg/h3RQv0NdN
-         ZkpPIchrUI5LA3t4aXvuBKlqU+8uMvo4N57FfsHNSAnMKk4YyhdfRSTBGWNumYxggDEH
-         G3vw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796994368; x=1797599168; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dCsfdreINm6yrMkSa35V5qmgRMDLvy+3oirXbdZA9iQ=;
-        b=Sw3Pykz6/T21nvplUyEwljF5F6KNXz6icEtskG3KzKeBXe/q5tZwOAZWazscAty1PO
-         hubTJmalyG16VqlZgiQqNFrH8pYqV9skbaZkyN/Z05pgRw0ARxnZTrKWEBTtGxReD8+x
-         mV9ImqS3iWe9LeYZfSi+Dy0Kc9zFpemSt/sL0I3M+rJ/LecbjJRo4ogCGgMOgeShQE18
-         CcGJIfXZaeSr6QsvOaGuiwAAzpmnEEw3/HxLwexZxwjKxM47FzuVj1rbmNPwjjzavM1S
-         qic7PvDuzLro+SJVG3/wJLwhD/6ij+wY7Sv42PxfavSIrugg6dm779OKp3ODW80WHWLY
-         3v6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796994368; x=1797599168;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dCsfdreINm6yrMkSa35V5qmgRMDLvy+3oirXbdZA9iQ=;
-        b=To5B1S7r9VXHM8J8b1S+zBuNz8PCRpNd1uTzu8Jc3n9DPQUwLAwPgD/M0q1qT5nC+r
-         5E//iS2rxM1LwzX4ajMgdf7swtbVhqJc1Hju0XhFxE28ua4t1D6iRfpbOBo33GmB6Hnv
-         KPNpEM7413O/3I8n1Ht1djtIBR/DvnA1+QiTee6pesbCI01YWuNrGQJRivp8oNmHebQE
-         n5kVtiUFzuL6YXipY1OPcm95lNGBN+5jVy8tAViTvl0DFO+oBXWyuWPt70CSUmpTeWbf
-         R7GLsIAEAwXpJE986fs127u3D59q1YN+QqhfKiIMCWqhDatjsEbThMnztRI/tC2OpPP3
-         vL6Q==
-X-Forwarded-Encrypted: i=1; AL+hErG9LQICQbZtQR8DRvzgX9xOvhS8KJqAMSaSHtNNwmfEUYelJ3Gcr9I2JVVVBSOGm2mqHjGAoHW1kZOT2TAN@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtYbJ/D1hNJeNlPYJ/HAEWYP/hVOoY+asM3peZqnyPITraYitz
-	w1ykoKjz+5g0DitG8ha5eJYRplU7vLAFUTSSW13LFi0Vh/++3dG9k/jM+CsYuXBruESvw6q6uRZ
-	+IA8KtAEOUHugzsq9DK29SW7dZmnJav0=
-X-Gm-Gg: AZFdTZdZ6uvreILneonmVybO2VVOQEnvdmV4TrcHqSMyuOJhRwAdSNfMqInqn/MKc+Z
-	aFaSwYL8wyHG9T2xPT16XFL5yRqfIwnXroDtmcTtUWPuP5CnUDnmc5qAHWatL0angg7njjiobyl
-	YR3EqYjlSFuADsMsLoldxOiJWm7zVk3e++Ebisa+EJNvLQUbQDxD8uBd624YyIrQm2bV9HQF+dE
-	xw60hADSXJI+eXxrqWC8MsbLoaQQW049uXZW/fog1koI6TpYVh22YOzHDgQlnCn01nKHledhKjF
-	JAO0oXUpLWhYdpI+UQSOOrspNfiFVh3k7tphq+zaxxzNqBC64jdZMJFxQABJ4fBurDwOiXfBs29
-	HDfq0mS6e69189ECBsUg7rziloh8cQH2VPtqe+8f6pCZ/cuxoUTFDq/4bjJM=
-X-Received: by 2002:a05:690e:130e:b0:66d:1877:121b with SMTP id
- 956f58d0204a3-680500aa1a8mr2208948d50.32.1796994367701; Fri, 11 Dec 2026
- 05:06:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzkBwPF6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 592361F0093B;
+	Fri, 11 Dec 2026 13:09:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796994571;
+	bh=yaBzYg1BdAXrtxHKvP0Eio9e282/5pQdzeDvhza5dQY=;
+	h=From:To:In-Reply-To:References:Subject:Date;
+	b=FzkBwPF6puKnKQoSVviEDxe9g8a6d0Sn2JwwQBcHrAhOJbo/NqJsvCoww9DC1wLlj
+	 2DVPnmeItCWSmVHH9UVWXtTJ50rD4XnjkhXOn4Se16y4Lyu5h8asgm6gPA4BVmlNBC
+	 Ueie07z+kYOBwMqWTxEnuz/UFdssoh/GEwIbmpixm6GZ3UP/OqOrOvtZLGgvfB6ZQ6
+	 jt45VHQpbORy3AQEHl3bFuOKmFnGcGmJ2D/b5r6eHsLO0F+pqd04fxjGHhcnmGXrvE
+	 2IskF5IhC/GO4l0n3MKuT10fGvMul1Ky0UvslqmqcIchJUnwczNim2aQf5LtkiDA3/
+	 zEpQvlzg+VlYw==
+From: Christian Brauner <brauner@kernel.org>
+To: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ linux-fsdevel@vger.kernel.org, Damien Le Moal <dlemoal@kernel.org>
+In-Reply-To: <20261208072212.370891-1-dlemoal@kernel.org>
+References: <20261208072212.370891-1-dlemoal@kernel.org>
+Subject: Re: [PATCH] fs: change wakeup_flusher_threads_bdi() to a static
+ function
+Message-Id: <20261211-herzmuskel-wachleute-geldnot-2338b6cd6394@brauner>
+Date: Fri, 11 Dec 2026 14:09:28 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -104,43 +58,31 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210140734.994655-1-a.s.protopopov@gmail.com>
- <20261210140734.994655-2-a.s.protopopov@gmail.com> <sashiko-outbox-261260@kernel.org>
-In-Reply-To: <sashiko-outbox-261260@kernel.org>
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-Date: Fri, 11 Dec 2026 14:05:55 +0100
-X-Gm-Features: Aa3M54ohLTyf6AddTCQjb1g624IXfKVK5qZRGvTaZEbefbylxpyraIux3ssaTXQ
-Message-ID: <CAGn_ityq62BLnTtafE51bHNAY1+Xd10VVeUdhNFnALLFFrTthA@mail.gmail.com>
-Subject: Re: [PATCH vfs.bpf 1/3] bpf: Let sleepable LSM programs read xattrs
- on more hooks
-To: sashiko-reviews@lists.linux.dev, Christian Brauner <brauner@kernel.org>, 
-	linux-fsdevel@vger.kernel.org, Daniel Borkmann <daniel@iogearbox.net>
-Cc: bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
 
-Bpf-side sashiko found some issues.
+On Tue, 08 Dec 2026 16:22:12 +0900, Damien Le Moal wrote:
+> wakeup_flusher_threads_bdi() is called only from fs/fs-writeback.c where
+> this function is defined. So there is no need to declare it in
+> include/linux/writeback.h. Change this function to be static.
+> No functional changes.
 
-These will be fixed for the next version:
+Applied to the vfs-7.5.writeback branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.writeback branch should appear in linux-next soon.
 
-> - [Medium] bpf: bpf_fs_kfuncs_filter() breaks non-sleepable LSM async
->   callbacks
-> - [Low] bpf: bpf_lsm_func_proto() needlessly blocks non-sleepable
->   bpf_get_stack()
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-The 'High' all seem to be pre-exisisting, and we need to address them
-as a follow-up in a more general approach, as was asked by Christian
-in other thread in bpf list. (The "read-only hooks" added in this
-series remove the deadlocks which a program on the hook causes by
-itself.)
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
-> - [High] bpf: eCryptfs xattr reads deadlock on newly sleepable LSM hooks
-> - [High] bpf: overlayfs xattr reads bypass read_only_lsm_hooks via
->   inode_getxattr
-> - [High] bpf: read-only LSM hooks leave bpf_copy_from_user*() unfiltered
-> [...]
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
 
-Cut off the full output, it can be found here:
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.writeback
 
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210140734.99=
-4655-1-a.s.protopopov@gmail.com?part=3D1
+[1/1] fs: change wakeup_flusher_threads_bdi() to a static function
+      https://git.kernel.org/vfs/vfs/c/611f5f2bdc22
+
