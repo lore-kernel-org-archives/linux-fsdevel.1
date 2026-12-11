@@ -1,55 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796965168;
-	b=KxsuLWpPLK1LQHzvv+hedwmfQ52b8o8EDYrvru6tVmJqM/o7MDcORoTCbR4mxZw+S/vB
-	 CzWbN5zmcmbp1X6IUuCbiPwcq1TlkvRN3gaqTmeUO4GFsDrEkCvY/MguiV26sk8nAjONd
-	 Eu0GaxvlRLFZl/LqYiSJXqS3JkcxZ/ldPiFQ09rxdHCunydYTVtQ/JCpUQKzvZ5DEj2uU
-	 ewZ+aKuUS4NQSZNxJE4gmFjTIn2O55LGmZOePewLbyBma2w2xTbgZtSBQONJ0roiU8iRf
-	 P/xQYWrlUVpKGbOujk8Gqp+Q7VkHSGUcm2Oq4+TxC6EclzZ37dLUtGruKBMJXEtgl2A==
+	t=1796966595;
+	b=vlehCXR41SeRM2hBL8sc/QfShMbaL+NVqw83znDdtlcrdOXrT5uLiAJZyA5Vvo3EcIf+
+	 v3SJje09G8/berSo6bUCFvOkH9eTOJLNhz6axIL2x/ZrxCX5/j1oyw9vwPNAxaW7T4xU/
+	 vPwoxiA9e3h7ugdao4P/CN62gI7/B46n1p/RbZKsqU0KeDK9rBmHuoM0zlmcnJ1sWmSrO
+	 J3XUHSHOXyQnSxM3ClYsco+bsPaiFRQeXp6GHEurTHVt5KcJXaiCIQXq6mH7lc2h+kxmR
+	 MJbqOwRaQetKlsjZSkd//pp5LX0e/xDGrd1HQZ9zNu5WcI5voecmiO67oX/vFfgY4qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796965168;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=SwkZH29HGpYKiQ2Xd+d3/UM3wnmg3Ogl3HxJ7zJSIRw=;
-	b=Qg+GSYt1PFP5gi6oo4q2ui+Tbp6Zd2yr+590p85fUWFKvMTE3CwPdY1Oksc6/3yuNl93
-	 WsavBSHs3AzoqDowZFcJVTLdZn0nX6PwBBzJATtp2Qga9hxV7nK6Df6qx0XIPqH9l8uoS
-	 el6tMEz/+EDdtmip43Wb0PoLXHh7VjVmrN+P1yRzh3aNjZBkYU/luwZ02JYaq5PLiksus
-	 64m+3SS/dLKQk+D3LVtbtAtzAJWYjjcPiot+Wt/LLZjS8AmVhGDyXyheyrgTyOch3E3Ns
-	 lEMKn22yJkYIANdc721iduX/jE/8T/gvpKUquXtIswWxwvOJLQOovob9ZnQ5DD3DEcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796966595;
+	h=Received:DKIM-Signature:Date:To:Cc:From:Message-Id:Subject;
+	bh=eNmvKgbA1s2cdz7q4X3OcZRxMAkOT6ciUVk2/4Q8ur4=;
+	b=Kz8KE5zz6YDRx8pInIOnFYVCl94pRrxDkDmGyYYm14G7i7mDMvOMhAfhcpTR+8/1TPWm
+	 CRFYyVhXYU4bTIK00wpOqbg49T6sdzU2wTImEfh+/oE8UO5cxdc5Fjf0paAio4MFFEvsd
+	 QRO+qv/dee7JGFQ2kWE+YXsuTC2b5sZdbMcCvPqRyPgyQNd5EdDXhZg58zJ9ANRkPtcPz
+	 u2V3uwEBxZ0dIAYMzEybrDaZBV4eTtGoFn6AY8F5WIwWCHJuULKgMAf9qsckMoe3wG6Ob
+	 XbfZ8AexQ8jmLQpJ/gFEjZB6QnGxkVklckURVsSfZi5kmwaHptpP7Tk90vcQ2PCXD8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=listout.xyz;
-	spf=pass smtp.mailfrom=listout.xyz;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yhdOaQBb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00CF7606A31A;
-	Fri, 11 Dec 2026 04:59:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00CF7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jly6F2mkrz8vpH;
-	Fri, 11 Dec 2026 05:59:17 +0100 (CET)
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=listout@listout.xyz
-From: Brahmajit Das <listout@listout.xyz>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Cyrill Gorcunov <gorcunov@gmail.com>,
-	Andrey Vagin <avagin@openvz.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+1237755f15774cab431f@syzkaller.appspotmail.com
-Subject: [PATCH] kcmp: don't take ep->mtx under exec_update_lock
-Date: Fri, 11 Dec 2026 10:28:57 +0530
-Message-ID: <20261211045857.689640-1-listout@listout.xyz>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B9A606A31A
+	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 05:23:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yhdOaQBb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E59211F00A06;
+	Fri, 11 Dec 2026 05:23:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796966594;
+	bh=eNmvKgbA1s2cdz7q4X3OcZRxMAkOT6ciUVk2/4Q8ur4=;
+	h=Date:To:Cc:From:Subject;
+	b=yhdOaQBbY/JNMOOpPgkkCp593we2PdqYnnkRc7RXkLRF20xmY7kjqLod4iCMOnK76
+	 eKKfhFtbVJV3IlVX6DBV8fxZlyMOBIW4R7p+l1Viz2IjFRFrQLslAmbuEgaZKePCIm
+	 53QELeye0mm8L6NduFBDTzWJL+3x5ef1IYZ2V6EQ=
+Date: Thu, 10 Dec 2026 21:23:13 -0800
+To: Tejun Heo <tj@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-fsdevel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
+ Shakeel Butt <shakeel.butt@linux.dev>
+From: Andrew Morton <akpm@linux-foundation.org>
+Message-Id: <5b475a8cf2754be4ac84cff41030c097.1@linux-foundation.org>
+Subject: [PATCH] kernfs: fix a race on the count of mmapped files
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -58,161 +50,97 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jly6F2mkrz8vpH
 
-syzbot reports a possible circular locking dependency:
+kernfs can leave a file mapped after the file has been removed.  A
+process which has mmapped a sysfs binary attribute keeps access to the
+memory behind it after the driver has removed the attribute, where it
+should get SIGBUS.  The same race can also fire the WARN_ON_ONCE() at
+the end of kernfs_drain_open_files().
 
-  &sig->exec_update_lock --> &ep->mtx --> &xs->mutex --> &dev->lock -->
-  &nft_net->commit_mutex --> &sb->s_type->i_mutex_key (procfs) -->
-  &sig->exec_update_lock
+It is unlikely to be hit: two processes have to mmap or close the same
+file at the same moment, and the window is a few instructions wide.  I
+know of no report from the field.  KCSAN reports the race.  With a delay
+added in the window, the mapping stayed readable after removal in 20
+attempts out of 20, and the other ordering fired the WARN_ON_ONCE().
+With this patch the same tests get SIGBUS and no warning.
 
-kcmp(KCMP_EPOLL_TFD) calls get_epoll_tfile_raw_ptr(), which takes
-ep->mtx, while holding exec_update_lock of both tasks. Everywhere else
-ep->mtx ranks above exec_update_lock: vfs_poll() under ep->mtx can reach
-arbitrary driver/subsystem locks, which in turn can reach VFS inode
-locks, and procfs takes exec_update_lock under the directory inode lock
-(proc_map_files_readdir() -> mm_access()).
+The cause: kernfs_open_node->nr_mmapped counts the mmapped open files of
+a node, and kernfs_should_drain_open_files() uses it to decide whether a
+node which is being removed has anything to unmap.  kernfs_fop_mmap()
+increments it holding only that file's of->mutex, while close and drain
+decrement it under the hashed open file mutex.  These are plain
+increments and decrements under different locks, so an update can be
+lost.  A lost increment leaves the count at zero with a file still
+mapped, and removal skips the unmap.  A lost decrement leaves it above
+zero forever, and the drain finds nothing to do and warns.
 
-exec_update_lock is only needed while checking ptrace access and
-resolving the file descriptors in the target tasks' file tables. Once
-the epoll file is pinned, looking up its target item does not depend on
-the tasks any more. So split kcmp_epoll_target(): resolve the fds and
-take a reference on the epoll file under exec_update_lock, then drop the
-lock before calling get_epoll_tfile_raw_ptr().
+Make the count atomic.  Taking the open file mutex in kernfs_fop_mmap()
+would also do, but that nests it inside of->mutex and mmap_lock, which
+nothing does today.
 
-Error precedence is unchanged: the user slot is still copied after the
-ptrace check.
+Fixes: bdb2fd7fc56e ("kernfs: Skip kernfs_drain_open_files() more aggressively")Cc: Christian Brauner <brauner@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
-The analysis, patch and changelog were drafted with the Claude Code AI
-assistant (claude-opus-5-5) and reviewed by the submitter.
+ fs/kernfs/file.c |   13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Reported-by: syzbot+1237755f15774cab431f@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=1237755f15774cab431f
-Fixes: 0791e3644e5e ("kcmp: add KCMP_EPOLL_TFD mode to compare epoll target files")
-Signed-off-by: Brahmajit Das <listout@listout.xyz>
----
- kernel/kcmp.c | 71 ++++++++++++++++++++++++++++++++++++++-------------
- 1 file changed, 53 insertions(+), 18 deletions(-)
-
-diff --git a/kernel/kcmp.c b/kernel/kcmp.c
-index 76476aeee067..0dd31a63b5e6 100644
---- a/kernel/kcmp.c
-+++ b/kernel/kcmp.c
-@@ -95,26 +95,40 @@ static int kcmp_lock(struct rw_semaphore *l1, struct rw_semaphore *l2)
- }
+--- a/fs/kernfs/file.c~kernfs-fix-a-race-on-the-count-of-mmapped-files
++++ a/fs/kernfs/file.c
+@@ -23,7 +23,8 @@ struct kernfs_open_node {
+ 	atomic_t		event;
+ 	wait_queue_head_t	poll;
+ 	struct list_head	files; /* goes through kernfs_open_file.list */
+-	unsigned int		nr_mmapped;
++	/* incremented by mmap, which does not hold the open file mutex */
++	atomic_t		nr_mmapped;
+ 	unsigned int		nr_to_release;
+ };
  
- #ifdef CONFIG_EPOLL
--static int kcmp_epoll_target(struct task_struct *task1,
--			     struct task_struct *task2,
--			     unsigned long idx1,
--			     struct kcmp_epoll_slot __user *uslot)
-+/*
-+ * Resolve the file descriptors involved in a KCMP_EPOLL_TFD comparison.
-+ * Called with exec_update_lock held for both tasks.  On success a
-+ * reference to the epoll file is returned in @filp_epoll; the caller must
-+ * drop exec_update_lock before calling kcmp_epoll_target() to avoid
-+ * nesting ep->mtx inside exec_update_lock.
-+ */
-+static int kcmp_epoll_get(struct task_struct *task1,
-+			  struct task_struct *task2,
-+			  unsigned long idx1,
-+			  struct kcmp_epoll_slot __user *uslot,
-+			  struct kcmp_epoll_slot *slot,
-+			  struct file **filp, struct file **filp_epoll)
- {
--	struct file *filp, *filp_epoll, *filp_tgt;
--	struct kcmp_epoll_slot slot;
--
--	if (copy_from_user(&slot, uslot, sizeof(slot)))
-+	if (copy_from_user(slot, uslot, sizeof(*slot)))
- 		return -EFAULT;
+@@ -502,7 +503,7 @@ static int kernfs_fop_mmap(struct file *
+ 	rc = 0;
+ 	if (!of->mmapped) {
+ 		of->mmapped = true;
+-		of_on(of)->nr_mmapped++;
++		atomic_inc(&of_on(of)->nr_mmapped);
+ 		of->vm_ops = vma->vm_ops;
+ 	}
+ 	vma->vm_ops = &kernfs_vm_ops;
+@@ -608,7 +609,7 @@ static void kernfs_unlink_open_file(stru
+ 				on->nr_to_release--;
+ 		}
+ 		if (of->mmapped)
+-			on->nr_mmapped--;
++			atomic_dec(&on->nr_mmapped);
+ 		list_del(&of->list);
+ 	}
  
--	filp = get_file_raw_ptr(task1, idx1);
--	if (!filp)
-+	*filp = get_file_raw_ptr(task1, idx1);
-+	if (!*filp)
- 		return -EBADF;
- 
--	filp_epoll = fget_task(task2, slot.efd);
--	if (!filp_epoll)
-+	*filp_epoll = fget_task(task2, slot->efd);
-+	if (!*filp_epoll)
- 		return -EBADF;
- 
--	filp_tgt = get_epoll_tfile_raw_ptr(filp_epoll, slot.tfd, slot.toff);
-+	return 0;
-+}
-+
-+static int kcmp_epoll_target(struct file *filp, struct file *filp_epoll,
-+			     struct kcmp_epoll_slot *slot)
-+{
-+	struct file *filp_tgt;
-+
-+	filp_tgt = get_epoll_tfile_raw_ptr(filp_epoll, slot->tfd, slot->toff);
- 	fput(filp_epoll);
- 
- 	if (IS_ERR(filp_tgt))
-@@ -123,10 +137,18 @@ static int kcmp_epoll_target(struct task_struct *task1,
- 	return kcmp_ptr(filp, filp_tgt, KCMP_FILE);
- }
- #else
--static int kcmp_epoll_target(struct task_struct *task1,
--			     struct task_struct *task2,
--			     unsigned long idx1,
--			     struct kcmp_epoll_slot __user *uslot)
-+static int kcmp_epoll_get(struct task_struct *task1,
-+			  struct task_struct *task2,
-+			  unsigned long idx1,
-+			  struct kcmp_epoll_slot __user *uslot,
-+			  struct kcmp_epoll_slot *slot,
-+			  struct file **filp, struct file **filp_epoll)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int kcmp_epoll_target(struct file *filp, struct file *filp_epoll,
-+			     struct kcmp_epoll_slot *slot)
- {
- 	return -EOPNOTSUPP;
- }
-@@ -136,6 +158,8 @@ SYSCALL_DEFINE5(kcmp, pid_t, pid1, pid_t, pid2, int, type,
- 		unsigned long, idx1, unsigned long, idx2)
- {
- 	struct task_struct *task1, *task2;
-+	struct file *filp = NULL, *filp_epoll = NULL;
-+	struct kcmp_epoll_slot slot;
- 	int ret;
+@@ -815,7 +816,7 @@ bool kernfs_should_drain_open_files(stru
  
  	rcu_read_lock();
-@@ -204,7 +228,9 @@ SYSCALL_DEFINE5(kcmp, pid_t, pid1, pid_t, pid2, int, type,
- #endif
- 		break;
- 	case KCMP_EPOLL_TFD:
--		ret = kcmp_epoll_target(task1, task2, idx1, (void *)idx2);
-+		ret = kcmp_epoll_get(task1, task2, idx1,
-+				     (struct kcmp_epoll_slot __user *)idx2,
-+				     &slot, &filp, &filp_epoll);
- 		break;
- 	default:
- 		ret = -EINVAL;
-@@ -214,6 +240,15 @@ SYSCALL_DEFINE5(kcmp, pid_t, pid1, pid_t, pid2, int, type,
- err_unlock:
- 	kcmp_unlock(&task1->signal->exec_update_lock,
- 		    &task2->signal->exec_update_lock);
-+
-+	/*
-+	 * Look up the epoll target only after dropping exec_update_lock:
-+	 * get_epoll_tfile_raw_ptr() takes ep->mtx, which ranks above
-+	 * exec_update_lock (ep->mtx -> ... -> inode->i_rwsem ->
-+	 * exec_update_lock via procfs).
-+	 */
-+	if (filp_epoll)
-+		ret = kcmp_epoll_target(filp, filp_epoll, &slot);
- err:
- 	put_task_struct(task1);
- 	put_task_struct(task2);
--- 
-2.56.1
-
+ 	on = rcu_dereference(kn->attr.open);
+-	ret = on && (on->nr_mmapped || on->nr_to_release);
++	ret = on && (atomic_read(&on->nr_mmapped) || on->nr_to_release);
+ 	rcu_read_unlock();
+ 
+ 	return ret;
+@@ -840,14 +841,14 @@ void kernfs_drain_open_files(struct kern
+ 		if (of->mmapped) {
+ 			unmap_mapping_range(inode->i_mapping, 0, 0, 1);
+ 			of->mmapped = false;
+-			on->nr_mmapped--;
++			atomic_dec(&on->nr_mmapped);
+ 		}
+ 
+ 		if (kn->flags & KERNFS_HAS_RELEASE)
+ 			kernfs_release_file(kn, of);
+ 	}
+ 
+-	WARN_ON_ONCE(on->nr_mmapped || on->nr_to_release);
++	WARN_ON_ONCE(atomic_read(&on->nr_mmapped) || on->nr_to_release);
+ 	mutex_unlock(mutex);
+ }
+ 
+_
