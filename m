@@ -1,111 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998932;
-	b=qhuZ2kIhF4V2Sld5rBmGm/0s+hQAoPaXMMEbXnz/DKSTxNss8oR9wQDLsRUJe6GR8fNw
-	 xis99p0Y2UBKkj9L5zqwNcXfBV8nJc5uY3rVa1I9CYfkP17QsmhM68hb+Ip90UXNnjlnm
-	 DTGwUzqmgDRzh8JhziiOGyu80o1LCVGL17MCjAKaTFFttQRNf+cU2eHjTlwhS1miDwZPe
-	 97athJ63Vmlj4Zu3Dw1UrbyE9D8m29S56KpmBawsrizzJcyFy4wWyEvxKYWJMFMQBmaF1
-	 ZGJbGm4lzZ2FiDbFHoH4mHih3PRw4254yFXpc5kELhfQH77UJ0SQVlH8exMTLkoNNdQ==
+	t=1796998951;
+	b=0JdyD01rbxNaDA1DgytIYrS3bwdfHXRhzsWN/jeErcVl1cauBqji93uFRpSexdM7WQhS
+	 KHAIitvRfFp8zvqfpEghHDnBvhvxvPobNK/FMxzP1FRrxZq2PD/wGNTM8NwOpwdr5eqzc
+	 nzyLw17+xtIVzybsGMHzFKjbBp+bKaX9PZmbAkPYrtkp2J0vWfPhHb4Ez9ABinwWRSEns
+	 YJK2BlSqBA2YTlrsxlVN2K6Wprg/RAYyQMNAxmf29eBGGGhKCXebo7Dny5IgAIui/epCR
+	 PuDXRZQ7UhrdEnH5nlqdtlu+o37JP6+3MvXwgtWnxeIJpvZPc6LRMM01Yc6Ae99X7aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998932;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=ofOceW6BsDoQpRH49J/VI5SgLVXoevlJTi/Ygk9xoVg=;
-	b=zsZzf8th4KzjDfpvi96W8Omw1TPKANtxvD729/uME/DQ0SSMkgw4ucQYqP6vH2+WY+VR
-	 bPnxUfKOPn0DzcpCL8jluTQeOK57K0FASJm5cKxWRNKnLPI50qsVJj7DDnUHxIFu0tVVB
-	 oLQFVqL34hax0Y8WuWfqFeL4mwBVdlLTkfHq1zCqouQUo0j0bZTK5vGmNJ0DyzUzVM7pI
-	 pglJ44PlSd6C1IfOxk/pQ5jWC9QYKaIqfvzOfAsXwqTJ1hFFyTUKBHu6UCRM9YsQOdHPF
-	 o/0eigQjyhb26JjJSSNP1H9rJyUPRPP/CLHjdqBH6cMSOosNBcO9T8mPG7p4q7gMw5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998951;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ut73UuOMhzy56vsghk0IHra2ZnlNRd9hLloCauOBk5o=;
+	b=WvSJRZ8QwoC29EEeW72z5Z+moZJA/aeH9npwy7k/OTEH1NmjPFbOVoHR0ejuc7108TjC
+	 Y0YzUDwkTZPP5QvcSsEuWF6rgcV9LlsLW4djguoIszsCjxvtx5TJgYb67w659iIg5VWLI
+	 QSd87ZHJ7Z7MkRcVUvjIaqEReru2XgG8k7mIb369QhzzAcKWzMJh3JaEWii4zscvwc1Ok
+	 Jwrh3NPeu+m3d1PFb7nsr4ebtQA1StcytSwWRM3jUFMqQzv6XB+6/JS3vTuVzWJOv2Zu+
+	 MUwu1i6H2s8kOB/ECjm0ppy52xVs+dBWis0jsRptgDkwsMQHBfVztXS3ZBAnn0DmzcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PHmtCRMI;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6jlSctp7;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="XmF/1ywQ";
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=xn1ggj6e;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e0zz+csv;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15ED4606A31D;
-	Fri, 11 Dec 2026 14:22:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15ED4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C38F606A31A
+	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 14:22:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C38F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PHmtCRMI;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6jlSctp7;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XmF/1ywQ;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=xn1ggj6e
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 7F84622484;
-	Fri, 11 Dec 2026 14:22:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796998930; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ofOceW6BsDoQpRH49J/VI5SgLVXoevlJTi/Ygk9xoVg=;
-	b=PHmtCRMIwaa9z4JeORA6ZPoU1qSU/02M2JPaaXrqMKtxI27OxznCTWVQ/HyjpXkL4ri1np
-	ppqy1VwcR3vSWUq9F2z3/krUn5sTe5NGbvCL7Blx6a54eqjyAIhC/asd/UndC7qCZz5SO3
-	ODlhUnkJE9VCxH7JOvxXBw5crD0556A=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796998930;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ofOceW6BsDoQpRH49J/VI5SgLVXoevlJTi/Ygk9xoVg=;
-	b=6jlSctp7ycmLsEOJI0aDBaqwQRC8ywwTcPHH0+yOST90baPd+Mnjkk5U0xGxeyLvZ0iAko
-	qjQ8HCNaa1IwRfDA==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b="XmF/1ywQ";
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=xn1ggj6e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796998927; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ofOceW6BsDoQpRH49J/VI5SgLVXoevlJTi/Ygk9xoVg=;
-	b=XmF/1ywQd/ZCdT3Hk6uheIYUPmUlHt+yH4lnFK/InuU/T1O6zjN997A57XkRBvUPdHp2fu
-	gyBoMzkA9w/97hUzGw919gzDSbwfbeWJttwlf1ETTmSZXVQPcmpOSl7DsZThRWCXtE6uJZ
-	7pb+BY108ezAzT90wVMVPVPzZGPhREk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796998927;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ofOceW6BsDoQpRH49J/VI5SgLVXoevlJTi/Ygk9xoVg=;
-	b=xn1ggj6ehGi/riejLVyevCUi1om2qOOtean2433KglsSTvFtiDRxQL08+X0G54V79jgFAK
-	hU2uNd7A3eBOhoCQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 42723134B2;
-	Fri, 11 Dec 2026 14:22:07 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 93BPCQ8HHGu9fgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Fri, 11 Dec 2026 14:22:07 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id DE920CA205; Fri, 11 Dec 2026 15:22:06 +0100 (CET)
-Date: Fri, 11 Dec 2026 15:22:06 +0100
-From: Jan Kara <jack@suse.cz>
-To: Christoph Hellwig <hch@lst.de>
-Cc: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>, 
-	Carlos Maiolino <cem@kernel.org>, Fengnan Chang <changfengnan@bytedance.com>, 
-	Jan Kara <jack@suse.cz>, linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, Carlos Maiolino <cmaiolino@redhat.com>
-Subject: Re: [PATCH 2/2] iomap: don't use struct iomap_iter for simple dio
- reads
-Message-ID: <dxwmi2t7jltpudacl4am6spklf523hoj5inzxoclmxe3wwf7dw@aq3ewplplwbc>
-References: <20261211075044.4000714-1-hch@lst.de>
- <20261211075044.4000714-3-hch@lst.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e0zz+csv
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1a2761c69fbso1160983c88.0
+        for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 06:22:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796998950; x=1797603750; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ut73UuOMhzy56vsghk0IHra2ZnlNRd9hLloCauOBk5o=;
+        b=e0zz+csv8mCAp+Mu/Cj3SkqrN1aJTBiSpOqCYOVbKZ2aLNkVx7SkVVM3ntLAPohrLi
+         ogOOgUr8fxSd8bMGHsoBczve3sa1+l2+JYCj0+umAWSFVXhrtdRn6yNT49GMqQpgtlFi
+         888BUeWS4x1uOxoff90ptwEG8u9aUzq/LZBJ0DAWq4ED3ftOkpK72Lk+neufKouxkzNY
+         2o8+YM1b8MEz0vW4WSfDNm/yGe52B0yG3ZTvsprccWci/2yqsMtxkj2HxIVsSb31bkmq
+         wPopJ9rgtxPq+KP9Hx6NpalivVeq3aa3JcVOnlT/oXR+ctlh5eVczFzeXUKNdHjs29Hd
+         0BJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796998950; x=1797603750;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ut73UuOMhzy56vsghk0IHra2ZnlNRd9hLloCauOBk5o=;
+        b=1lwOM7FkeeGMQI+CMHqapSFRntUpe8BPFJJd8rYUj9Yvv9JXoTSDKGai8Jwo0Rh0lP
+         m1GctUGKpsXmmNK1x0mksP2DAYqm5agKlAqPJ7+BI4RQ5IJhqe26Ot4G0XFkuZOZzpmf
+         hexu/N33D9izKfons9ilECOCWAaC5Vo1F0ujcPY0qaXhLRrlmLsE/DnlHqmYEzZ8b1Ky
+         0kVC1iMLPaKMhqfOCJIWcmvGL+Z/GMlcjHeoWeBZ4snqlUo/ZA+oU8RmmYjUMQiGSsgv
+         UgUwiNXm9Oa57BhToqkiE8mFgohYMggtBGqLg9uipM77IWZoojh8we6Kh+yKc0uNYbOP
+         7iDw==
+X-Forwarded-Encrypted: i=1; AL+hErEvZvXMQFzgL7TMjlxpEMz4hm08aLW6kSpFUfNyqoh3ve8sRjK7KpbevV71p3jxAf7H5AuHNYr+xRy/hV1B@vger.kernel.org
+X-Gm-Message-State: APuU4Z/5XM54cwHFco8VCgdDqUFbiMcpwcGwPF8m58p0cL4DZBzj37X5
+	qpogDdz+hQQ/ur6ervp0NSjfk1w6pINu8wa5Ib10PDBltc8VemsSzp9u
+X-Gm-Gg: AZFdTZcFmpJAkavMGcv3PawlCI711L5YSdkMSZnBdYEdOOJ5QXDVRrVFkhlJA6/MSKl
+	MM9+HvcnjhvuQtpUl0ijoBMnWyqPf78GtW3p9YlPpwra4ScEchgwpxub7VyODDMmBHh8DgTSKzW
+	9SuuN89qc99KBDvPDGbq0YVM7pMwQrenqByhIwjCBWdL4ZjSLsCAeocLjbgYIy0ZRuEPadgOyeq
+	6d7rA0m37omjMDZ41RZwiaG3RWvXD8mjlEg2ibgXW+5mKl1zH6CMJ/deRtiD88AMe5nAXhlUlA7
+	kGH8rd86FDSTKV9pPDYbm5IzN8C9G6/WIvTt4KP2RgXw0UPZ9Ejb9UV/GX+PtoF7QE5gFZp32oH
+	4tcIFfAVlfxWIOU6Cj6CQCZmlmARIr8fm/JOnCAm8hiTmO+hpOsJ5bTpJILgMUW6JF+p1Kf8EdK
+	dGLjgmW1qJ9KUfdqwVSXsMWzCFJS/pKmdmaxW0YUrfzuZbiuuF8mcoTRKzMC76v8jSiK2ulZxJC
+	EH2CN4kThCxkaD2XnGO3LEF7Sfcj0zMWbgLfFDFnfeTGzlvjmiDH7JfTd0v3KvZcqyIAzLJlnp+
+	6XxIZKrF5Qf/5lnQuR/Uvyx5Oc+KISIZ3RQsTKWECv1jjAl6+KAkBVtSuL9+ayQc+HwFFOFEZHD
+	t/c+jtS88YTH6S3SzG98jZk4StQjZzqRtuyUtDCiP9MUy
+X-Received: by 2002:a05:7023:ce1:20b0:1b5:ff03:a5d6 with SMTP id a92af1059eb24-1b614c1a7camr2515807c88.0.1796998950410;
+        Fri, 11 Dec 2026 06:22:30 -0800 (PST)
+Received: from localhost.localdomain ([2804:7f0:b101:e75a:68b3:965b:6ae8:f2fd])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c3c203sm7324374c88.13.2026.12.11.06.22.28
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 06:22:30 -0800 (PST)
+From: Joas Antonio dos Santos <joasantonio108@gmail.com>
+To: almaz.alexandrovich@paragon-software.com
+Cc: Joas Antonio dos Santos <joasantonio108@gmail.com>,
+	ntfs3@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] fs/ntfs3: check the entry size of the on-disk transaction table
+Date: Fri, 11 Dec 2026 11:22:25 -0300
+Message-Id: <20261211142226.51573-1-joasantonio108@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -115,408 +97,79 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211075044.4000714-3-hch@lst.de>
-X-Spamd-Result: default: False [-9.21 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	SEM_URIBL(3.50)[bytedance.com:email];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	BAD_REP_POLICIES(0.10)[];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	MIME_TRACE(0.00)[0:+];
-	R_DKIM_ALLOW(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	ARC_NA(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[10];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email,suse.cz:dkim,suse.cz:email,lst.de:email,bytedance.com:email]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -9.21
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 7F84622484
-X-Spam-Flag: NO
+Content-Transfer-Encoding: 8bit
 
-On Fri 11-12-26 08:50:35, Christoph Hellwig wrote:
-> Simple dio reads do not use the iter model, but instead always map
-> kust a single extent without calling back into the file system at
-> completion time.
-> 
-> Given that cacheline usage and zeroing costs where one of the main
-> motivations behind the simple dio read code, try to optimize it by
-> not using the relativly large struct iomap_iter, but only a plain
-> undecored iomap and a hand-crafted callback.
-> 
-> The downside of this is a bit of code duplication for the file system
-> callbacks, although even that has the upside of only inlining the
-> smaller special-purpose version compared to the generic one.
-> 
-> Fengnan Chang tested this with the workloads that originally motived
-> the simple dio read code, and the results are encouraging:
-> 
-> Single-core performance improves significantly:
-> 
->   ext4 / IOPOLL:	+4.77% to +6.86%
->   ext4 / IRQ:		+3.51% to +7.73%
->   XFS / IOPOLL:		+4.77% to +12.03%
->   XFS / IRQ:		+8.74% to +9.30%
-> 
-> perf stat reports a reduction by ~201 insns/IO on ext4 (5155.6 -> 4954.2)
-> and by ~365 +insns/IO on XFS (5501.7 -> 5136.7).
-> 
-> Signed-off-by: Christoph Hellwig <hch@lst.de>
-> Reviewed-by: Carlos Maiolino <cmaiolino@redhat.com>
-> Tested-by: Fengnan Chang <changfengnan@bytedance.com>
+log_replay() copies the transaction table from the checkpoint with
+kmemdup() after check_rstbl(), which only requires a non-zero entry
+size. The analysis pass then treats every entry of that table as a
+struct TRANSACTION_ENTRY (0x28 bytes):
 
-Looks good. For iomap & ext4 bits feel free to add:
+	tr = Add2Ptr(trtbl, transact_id);
+	...
+	tr->prev_lsn = tr->undo_next_lsn = cpu_to_le64(rec_lsn);
+	...
+	tr->undo_next_lsn = frh->client_undo_next_lsn;
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+With a table whose entries are smaller than that, e.g. size = 4 with a
+single allocated entry (a 28 byte table, kmalloc-32), a log record with
+transact_id = 24 passes check_log_rec() and the bytes_per_rt() check, and
+these two 8 byte stores land at offsets 0x28 and 0x30 of the 28 byte
+copy, i.e. outside the allocation, the second one with a value taken
+from the log record. The same applies to the other
+updates of tr in the analysis pass. This runs before the read-only check
+in log_replay(), so it is reachable even when the volume is mounted
+read-only.
 
-								Honza
+Reproduced on b3b75d4f18 with a crafted image (only $LogFile changed)
+under KASAN, with both read-only and read-write mounts:
 
-> ---
->  fs/ext4/file.c        | 35 +++++++++++++++++++++++++++++++-
->  fs/ext4/inode.c       |  1 -
->  fs/iomap/direct-io.c  | 26 +++++++++++++-----------
->  fs/xfs/xfs_file.c     | 47 ++++++++++++++++++++++++++++++++++++++++++-
->  fs/xfs/xfs_iomap.c    |  2 +-
->  fs/xfs/xfs_iomap.h    |  4 ----
->  include/linux/iomap.h | 41 +++++++++++++++++--------------------
->  7 files changed, 113 insertions(+), 43 deletions(-)
-> 
-> diff --git a/fs/ext4/file.c b/fs/ext4/file.c
-> index cfb22d0d5728..ea2f23d5c679 100644
-> --- a/fs/ext4/file.c
-> +++ b/fs/ext4/file.c
-> @@ -66,6 +66,39 @@ static bool ext4_should_use_dio(struct kiocb *iocb, struct iov_iter *iter)
->  	return IS_ALIGNED(iocb->ki_pos | iov_iter_alignment(iter), dio_align);
->  }
->  
-> +static int ext4_simple_begin(struct kiocb *iocb, loff_t length,
-> +		struct iomap *iomap)
-> +{
-> +	struct inode *inode = file_inode(iocb->ki_filp);
-> +	loff_t end = iocb->ki_pos + length - 1;
-> +	u8 blkbits = inode->i_blkbits;
-> +	struct ext4_map_blocks map;
-> +	int ret;
-> +
-> +	if (WARN_ON_ONCE(ext4_has_inline_data(inode)))
-> +		return -ERANGE;
-> +
-> +	if ((iocb->ki_pos >> blkbits) > EXT4_MAX_LOGICAL_BLOCK)
-> +		return -EINVAL;
-> +	map.m_lblk = iocb->ki_pos >> blkbits;
-> +	map.m_len = min_t(loff_t, end >> blkbits, EXT4_MAX_LOGICAL_BLOCK) -
-> +			  map.m_lblk + 1;
-> +	ret = ext4_map_blocks(NULL, inode, &map, 0);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	if ((map.m_flags & EXT4_MAP_UNWRITTEN) ||
-> +	    !(map.m_flags & EXT4_MAP_MAPPED))
-> +		return -ENOTBLK;
-> +	iomap->flags = 0;
-> +	iomap->type = IOMAP_MAPPED;
-> +	iomap->bdev = inode->i_sb->s_bdev;
-> +	iomap->addr = (u64)map.m_pblk << blkbits;
-> +	iomap->offset = EXT4_LBLK_TO_B(inode, map.m_lblk);
-> +	iomap->length = EXT4_LBLK_TO_B(inode, map.m_len);
-> +	return 0;
-> +}
-> +
->  static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
->  {
->  	ssize_t ret;
-> @@ -91,7 +124,7 @@ static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
->  		return generic_file_read_iter(iocb, to);
->  	}
->  
-> -	ret = iomap_dio_read_simple(iocb, to, ext4_iomap_begin);
-> +	ret = iomap_dio_read_simple(iocb, to, ext4_simple_begin);
->  	if (ret == -ENOTBLK)
->  		ret = iomap_dio_rw(iocb, to, ext4_iomap_next, NULL, 0, NULL, 0);
->  	inode_unlock_shared(inode);
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 07a62d8569d3..e15b4b001e57 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-> @@ -4012,7 +4012,6 @@ static int ext4_iomap_alloc(struct inode *inode, struct ext4_map_blocks *map,
->  	return ret;
->  }
->  
-> -
->  int ext4_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
->  		unsigned flags, struct iomap *iomap, struct iomap *srcmap)
->  {
-> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-> index 0d6ce1a30b2c..65f2928ef217 100644
-> --- a/fs/iomap/direct-io.c
-> +++ b/fs/iomap/direct-io.c
-> @@ -980,30 +980,32 @@ static void iomap_dio_simple_end_io(struct bio *bio)
->  }
->  
->  ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
-> -		struct iomap_iter *iomi)
-> +		struct iomap *iomap)
->  {
-> -	gfp_t gfp = (iomi->flags & IOMAP_NOWAIT) ? GFP_NOWAIT : GFP_KERNEL;
-> +	gfp_t gfp = (iocb->ki_flags & IOCB_NOWAIT) ? GFP_NOWAIT : GFP_KERNEL;
-> +	struct inode *inode = file_inode(iocb->ki_filp);
-> +	size_t count = iov_iter_count(iter);
->  	struct iomap_dio_simple *sr;
->  	unsigned int alignment;
->  	struct bio *bio;
->  	ssize_t ret;
->  
-> -	if (iomi->iomap.type != IOMAP_MAPPED ||
-> -	    iomi->iomap.offset + iomi->iomap.length < iomi->pos + iomi->len ||
-> -	    (iomi->iomap.flags & IOMAP_F_INTEGRITY)) {
-> +	if (iomap->type != IOMAP_MAPPED ||
-> +	    iomap->offset + iomap->length < iocb->ki_pos + count ||
-> +	    (iomap->flags & IOMAP_F_INTEGRITY)) {
->  		ret = -ENOTBLK;
->  		goto out_dio_end;
->  	}
->  
-> -	alignment = iomap_dio_alignment(iomi->inode, iomi->iomap.bdev, 0);
-> -	if ((iomi->pos | iomi->len) & (alignment - 1)) {
-> +	alignment = iomap_dio_alignment(inode, iomap->bdev, 0);
-> +	if ((iocb->ki_pos | count) & (alignment - 1)) {
->  		ret = -EINVAL;
->  		goto out_dio_end;
->  	}
->  
->  	trace_iomap_dio_rw_begin(iocb, iter, 0, 0);
->  
-> -	bio = bio_alloc_bioset(iomi->iomap.bdev,
-> +	bio = bio_alloc_bioset(iomap->bdev,
->  			       bio_iov_vecs_to_alloc(iter, BIO_MAX_VECS),
->  			       REQ_OP_READ, gfp, &iomap_dio_simple_pool);
->  	if (!bio) {
-> @@ -1014,7 +1016,7 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
->  	sr->iocb = iocb;
->  	sr->dio_flags = 0;
->  
-> -	bio->bi_iter.bi_sector = iomap_sector(&iomi->iomap, iomi->pos);
-> +	bio->bi_iter.bi_sector = iomap_sector(iomap, iocb->ki_pos);
->  	bio->bi_ioprio = iocb->ki_ioprio;
->  
->  	ret = bio_iov_iter_get_pages(bio, iter, BIO_MAX_SIZE,
-> @@ -1023,7 +1025,7 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
->  	if (unlikely(ret))
->  		goto out_bio_put;
->  
-> -	if (bio->bi_iter.bi_size != iomi->len) {
-> +	if (bio->bi_iter.bi_size != count) {
->  		iov_iter_revert(iter, bio->bi_iter.bi_size);
->  		ret = -ENOTBLK;
->  		goto out_bio_release_pages;
-> @@ -1049,7 +1051,7 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
->  	}
->  	bio->bi_end_io = iomap_dio_simple_end_io;
->  	submit_bio(bio);
-> -	trace_iomap_dio_rw_queued(iomi->inode, iocb->ki_pos, iomi->len);
-> +	trace_iomap_dio_rw_queued(inode, iocb->ki_pos, count);
->  	return -EIOCBQUEUED;
->  
->  out_bio_release_pages:
-> @@ -1057,7 +1059,7 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
->  out_bio_put:
->  	bio_put(bio);
->  out_dio_end:
-> -	inode_dio_end(iomi->inode);
-> +	inode_dio_end(inode);
->  	return ret;
->  }
->  EXPORT_SYMBOL_GPL(__iomap_dio_read_simple);
-> diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-> index ad1ce4f99ad8..80408663b990 100644
-> --- a/fs/xfs/xfs_file.c
-> +++ b/fs/xfs/xfs_file.c
-> @@ -189,6 +189,51 @@ static const struct iomap_dio_ops xfs_dio_read_bounce_ops = {
->  	.bio_set	= &iomap_ioend_bioset,
->  };
->  
-> +static int
-> +xfs_read_simple_begin(
-> +	struct kiocb		*iocb,
-> +	loff_t			length,
-> +	struct iomap		*iomap)
-> +{
-> +	struct xfs_inode	*ip = XFS_I(file_inode(iocb->ki_filp));
-> +	struct xfs_mount	*mp = ip->i_mount;
-> +	xfs_fileoff_t		offset_fsb = XFS_B_TO_FSBT(mp, iocb->ki_pos);
-> +	struct xfs_bmbt_irec	imap;
-> +	struct xfs_iext_cursor	icur;
-> +
-> +	if (xfs_is_shutdown(mp))
-> +		return -EIO;
-> +
-> +	if (iocb->ki_flags & IOCB_NOWAIT) {
-> +		if (xfs_need_iread_extents(&ip->i_df))
-> +			return -EAGAIN;
-> +		if (!xfs_ilock_nowait(ip, XFS_ILOCK_SHARED))
-> +			return -EAGAIN;
-> +	} else {
-> +		if (xfs_need_iread_extents(&ip->i_df))
-> +			return -ENOTBLK;
-> +		xfs_ilock(ip, XFS_ILOCK_SHARED);
-> +	}
-> +
-> +	/* Hole, unwritten or dealloc? Pass. */
-> +	if (!xfs_iext_lookup_extent(ip, &ip->i_df, offset_fsb, &icur, &imap) ||
-> +	    imap.br_startoff > offset_fsb ||
-> +	    imap.br_state == XFS_EXT_UNWRITTEN ||
-> +	    isnullstartblock(imap.br_startblock)) {
-> +		xfs_iunlock(ip, XFS_ILOCK_SHARED);
-> +		return -ENOTBLK;
-> +	}
-> +	xfs_iunlock(ip, XFS_ILOCK_SHARED);
-> +
-> +	iomap->flags = 0;
-> +	iomap->type = IOMAP_MAPPED;
-> +	iomap->addr = BBTOB(xfs_fsb_to_db(ip, imap.br_startblock));
-> +	iomap->offset = XFS_FSB_TO_B(mp, imap.br_startoff);
-> +	iomap->length = XFS_FSB_TO_B(mp, imap.br_blockcount);
-> +	iomap->bdev = xfs_inode_buftarg(ip)->bt_bdev;
-> +	return 0;
-> +}
-> +
->  STATIC ssize_t
->  xfs_file_dio_read(
->  	struct kiocb		*iocb,
-> @@ -211,7 +256,7 @@ xfs_file_dio_read(
->  		ret = iomap_dio_rw(iocb, to, xfs_read_iomap_next,
->  				&xfs_dio_read_bounce_ops, 0, NULL, 0);
->  	} else {
-> -		ret = iomap_dio_read_simple(iocb, to, xfs_read_iomap_begin);
-> +		ret = iomap_dio_read_simple(iocb, to, xfs_read_simple_begin);
->  		if (ret == -ENOTBLK)
->  			ret = iomap_dio_rw(iocb, to, xfs_read_iomap_next, NULL,
->  					0, NULL, 0);
-> diff --git a/fs/xfs/xfs_iomap.c b/fs/xfs/xfs_iomap.c
-> index 50eae7ff6145..08bd39294ebf 100644
-> --- a/fs/xfs/xfs_iomap.c
-> +++ b/fs/xfs/xfs_iomap.c
-> @@ -2201,7 +2201,7 @@ xfs_buffered_write_iomap_end(
->  DEFINE_IOMAP_ITER_NEXT_END(xfs_buffered_write_iomap_next,
->  		xfs_buffered_write_iomap_begin, xfs_buffered_write_iomap_end);
->  
-> -int
-> +static int
->  xfs_read_iomap_begin(
->  	struct inode		*inode,
->  	loff_t			offset,
-> diff --git a/fs/xfs/xfs_iomap.h b/fs/xfs/xfs_iomap.h
-> index 071fff666507..975201b7aad0 100644
-> --- a/fs/xfs/xfs_iomap.h
-> +++ b/fs/xfs/xfs_iomap.h
-> @@ -66,10 +66,6 @@ xfs_aligned_fsb_count(
->  	return count_fsb;
->  }
->  
-> -int xfs_read_iomap_begin(struct inode *inode, loff_t offset,
-> -		loff_t length, unsigned flags, struct iomap *iomap,
-> -		struct iomap *srcmap);
-> -
->  DECLARE_IOMAP_ITER_NEXT(xfs_buffered_write_iomap_next);
->  DECLARE_IOMAP_ITER_NEXT(xfs_direct_write_iomap_next);
->  DECLARE_IOMAP_ITER_NEXT(xfs_zoned_direct_write_iomap_next);
-> diff --git a/include/linux/iomap.h b/include/linux/iomap.h
-> index f23e0a4eef73..6c2172249bcd 100644
-> --- a/include/linux/iomap.h
-> +++ b/include/linux/iomap.h
-> @@ -750,23 +750,22 @@ void iomap_dio_bio_end_io(struct bio *bio);
->   * Any other errno is a real result and is propagated as-is, in particular
->   * -EAGAIN for IOCB_NOWAIT must reach the caller.
->   *
-> - * The caller can only provide an iomap begin handler, and the iterator
-> - * is never advanced.
-> + * There is no iomap_iter that can be advanced - the begin callback must map the
-> + * entire I/O and fully initialize @iomap which is not pre-zeroed.
->   */
-> +typedef int (*iomap_simple_begin_fn)(struct kiocb *iocb, loff_t length,
-> +		struct iomap *iomap);
->  ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
-> -		struct iomap_iter *iomi);
-> +		struct iomap *iomap);
->  static __always_inline ssize_t iomap_dio_read_simple(struct kiocb *iocb,
-> -		struct iov_iter *iter, iomap_iter_begin_fn begin)
-> +		struct iov_iter *iter, iomap_simple_begin_fn begin)
->  {
-> -	struct iomap_iter iomi = {
-> -		.inode		= file_inode(iocb->ki_filp),
-> -		.pos		= iocb->ki_pos,
-> -		.len		= iov_iter_count(iter),
-> -		.flags		= IOMAP_DIRECT,
-> -	};
-> +	struct inode *inode = file_inode(iocb->ki_filp);
-> +	size_t count = iov_iter_count(iter);
-> +	struct iomap iomap;
->  	ssize_t ret;
->  
-> -	if (!iomi.len)
-> +	if (!count)
->  		return 0;
->  
->  	/*
-> @@ -774,29 +773,25 @@ static __always_inline ssize_t iomap_dio_read_simple(struct kiocb *iocb,
->  	 * early as it's the most common case to fail for typical direct IO
->  	 * workloads.
->  	 */
-> -	if (iomi.len > iomi.inode->i_sb->s_blocksize)
-> +	if (count > inode->i_sb->s_blocksize)
->  		return -ENOTBLK;
-> -	if (iocb->ki_pos + iomi.len > i_size_read(iomi.inode))
-> +	if (iocb->ki_pos + count > i_size_read(inode))
->  		return -ENOTBLK;
-> -	if (IS_ENCRYPTED(iomi.inode))
-> +	if (IS_ENCRYPTED(inode))
->  		return -ENOTBLK;
->  
-> -	ret = kiocb_write_and_wait(iocb, iomi.len);
-> +	ret = kiocb_write_and_wait(iocb, count);
->  	if (ret)
->  		return ret;
->  
-> -	if (iocb->ki_flags & IOCB_NOWAIT)
-> -		iomi.flags |= IOMAP_NOWAIT;
-> -
-> -	inode_dio_begin(iomi.inode);
-> -	ret = begin(iomi.inode, iomi.pos, iomi.len, iomi.flags, &iomi.iomap,
-> -			&iomi.srcmap);
-> +	inode_dio_begin(inode);
-> +	ret = begin(iocb, count, &iomap);
->  	if (ret) {
-> -		inode_dio_end(iomi.inode);
-> +		inode_dio_end(inode);
->  		return ret;
->  	}
->  
-> -	return __iomap_dio_read_simple(iocb, iter, &iomi);
-> +	return __iomap_dio_read_simple(iocb, iter, &iomap);
->  }
->  
->  #ifdef CONFIG_SWAP
-> -- 
-> 2.53.0
-> 
+  BUG: KASAN: slab-out-of-bounds in log_replay+0x85f8/0xb0b0
+  Write of size 8 at addr fff00000094b7cb0 by task mount/67
+   log_replay+0x85f8/0xb0b0
+   ntfs_loadlog_and_replay
+   ntfs_fill_super
+  Allocated by task 67:
+   kmemdup_noprof
+   log_replay+0x2e08/0xb0b0
+  The buggy address is located 20 bytes to the right of
+   allocated 28-byte region (kmalloc-32)
+
+With this patch the same image mounts read-only without replay and is
+refused read-write, with no KASAN report.
+
+Reject transaction tables whose entry size is smaller than
+struct TRANSACTION_ENTRY, as is already done for the dirty page table.
+
+Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
+Cc: stable@vger.kernel.org
+Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
+---
+
+Notes:
+    Found and fixed with the help of an AI assistant; I reviewed the analysis, the reproducer and the fix.
+
+ fs/ntfs3/fslog.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
+index bb8d40bb58696..68a43c389ed9b 100644
+--- a/fs/ntfs3/fslog.c
++++ b/fs/ntfs3/fslog.c
+@@ -4294,8 +4294,12 @@ int log_replay(struct ntfs_inode *ni, bool *initialized)
+ 	rt = Add2Ptr(lrh, t16);
+ 	t32 = rec_len - t16;
+ 
+-	/* Now check that this is a valid restart table. */
+-	if (!check_rstbl(rt, t32)) {
++	/*
++	 * Now check that this is a valid restart table whose entries are
++	 * large enough to be used as transaction entries.
++	 */
++	if (le16_to_cpu(rt->size) < sizeof(struct TRANSACTION_ENTRY) ||
++	    !check_rstbl(rt, t32)) {
+ 		err = -EINVAL;
+ 		goto out;
+ 	}
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+2.39.5 (Apple Git-154)
+
