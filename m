@@ -1,101 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797013665;
-	b=I7sXBlbzo50vOvJl3APCZT4iNe3QCqbA2peOMjdSFMad3I0CxNaSEmvtFn5o5e/JtOel
-	 Fa1ERJ8ODfyqj+/FlsLOZJgH0UmwvIBlx8xqOl1HGoo1XHiUu8bdx92JNYCv8SbHKR35y
-	 kKBIwU2nA05dh5IZCNAr5T80G58PNXVsDq4sPQVMmHF6CZ29FzZiVYKNE3BfPnSpGh4b+
-	 JVxQGLd7MPJ1ruWEe8lkGkKtl5+MxC7n9RJJpPRgLXTIvKxSIekZNnLc1UddNPWix+29n
-	 twW8I/fWZ3Zs6EhzapVpXSHehTcGHDOz9uuxKIzc3sGDSrJa8TK+IxvuZBboxADu92w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013665;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797014058;
+	b=unj7FZxPJ/LyyUM7xetHwA65alNyKuSSF3D1psGotV6zgj+CGRUUEFmIe2rz1v7NIHjM
+	 1PtkDEylFs3jSkef0a/ubjpn/ix+DoKv0Mg/3bef9oKdAKEgIqqHcRqxTVPzWSp/H2EYA
+	 1TZWzDFZtpAQguSFK1atGtmEbzlj+psEVvpBMyyAmwsH9yUlXEqAUf0BXCdKE/TIWeXhE
+	 3VKKW25bMeyzlS+YjrFs4KD19RTS5f86R+vGTBAkyPTuRRVYexURVYJ8zmsay7KrAA5Nk
+	 SW7tKJoMGf4QeRskr2LpnSpt4pE6XGyM9AkknsTqCWP8drPER1ahm1gAksOLOcmHssQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014058;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IodGmahmUuwoi+NNcq9sqzNSMhophr7vDrwIGMy00UM=;
-	b=CbvXPy2BcABURYVM0N/N4DbMn9ZzxJL1O+t8QH4EcZw5bWLyNbigmzdM+XaqCZWBXrzl
-	 QlHodjmP99FKGE/0GnWJBV35SCUdy+vKdq28FF3KbcdYVBKk3gk1DpmkT6xINb0bA9Nzs
-	 XObvnYPXRkPbDfDxWRFvJIcmh3/cfaXZ+jb0BOBBaiAwk/2z5L2m3NlGtz3mC/bE0aeXZ
-	 D8zpGvuWTIDryZzlisJRcZ6C+6D9OXQ/4uzQhbTja2yIw881CDs6x/28RN9vOy1CNw8CW
-	 wd0DeFuBZedEPckbBA6f+Sm2ce11jPwsMT5hZRLpXWoMSBBDquTs59Rj53SDtgAshEA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scS1LXpI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=ex8TOa68e/HayWY9gdsBdkjW1vsjrVwYi6gqhUu1gEc=;
+	b=YsNEdfJw4k0QfbQFufriLVrB4uieX6Lc+4gOcNrM3wTEBt9yVET26zfc1NnB5lxOV4af
+	 ABLyVzqS+slDZCpe7tS3dm+z6J2x6E47ZPLer+CGbNt5hBZSYkjLPfJENXHvsIN5No4Ez
+	 wcvG85sOir8kv7VQabIaVS+jjpRFBsZU7+amrmcVX///ZNrQv0xcSc2HHc4UF0dx6RYiE
+	 9/Rjj6hZhP4W9hKb50eRWMckmIjSYS6ATkp5RLRE2KT8YkwGcqHIeIgWuE7yzx5HbvwtJ
+	 xq5k2UcJagNhQkiZVNg7cedop90/V9cdYGPBAUuG2gOnGFwzs/FPjM6jHqq7zDGOrUw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="v/6VOyJn";
+	arc=none smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6943D606A32E
-	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 18:27:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6943D606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAABB606A335
+	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 18:34:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAABB606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scS1LXpI
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc309cb7afso2668075e9.2
-        for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 10:27:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797013664; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nsNArPFwtF4OoxeNZReHKXOb4hug/2NWgUY984va11TmGlQZMOAwbitBI1KlaMqLmy
-         GgerylcV5WEnP/X6TF8A/pnLSEBFJ+o1SVDgkQqaiRxlhrBOHXojDsQU9RVdoi9HeOC4
-         ctoXlOstp4DyHng5QFM6pnMAQNZ8eXcHBn0tZo4eKGmvf2zYUGQFD+raRys+g0lkPFCS
-         BXzq6kwsVnUxFIodICJoC98U+nlMQSLJ2i0A1gKEYkFNJFntAP83Qoz1s/r7xnAEMmqp
-         YHnAgy7ZdKiRqPhfXk3CXDQ3PRxaMjlfyKFHBb5DbeQWpcO6H/tAw3xYuGiZlYObTinA
-         uR/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=IodGmahmUuwoi+NNcq9sqzNSMhophr7vDrwIGMy00UM=;
-        fh=QXBNmDLIt+esUicquaLeY/mhvHi7g9VWhx8aT/GrCsU=;
-        b=D6VT3hnrjnSPHp6e+nGG7MlEVjUa3P+9gmqEsbpJhk6fE9uVZu1w45OhUyy/DWSBCr
-         nMy3CpeldgqtRerTsLvSKlzbHwljDQbCgpQtjnihBILX9hkAsYT54oh45fJ+L+Qz9xcR
-         uBTGmr0xALOEvO0EkEggpI2uGRLpTZh/gFCKA7V56SKo3SY9O44mPZD9gLVpddwGXh+6
-         Eg6iCxxG8hb+Y2KkXzKZmVYY8WR2BMW4MU9ZazlkVg7MRfu8jLnX+Pjwd5fYh74AYinN
-         8p6iZFmlQAx5KC++5AOUgIj6PRCbbrh0yRuOJ3PpAkAExcg+EeleaFzyfz1Mi8SzPbW5
-         sPwA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=v/6VOyJn
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4d86f5328so10801977b3.0
+        for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 10:34:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797013664; x=1797618464; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IodGmahmUuwoi+NNcq9sqzNSMhophr7vDrwIGMy00UM=;
-        b=scS1LXpIVvkRf2J1OrLz7Ita5zuLHSi5c/iiFdfyUNCfCykD0xd1i3f4H/dWdYihS4
-         mgSr1BfsBnYpKyJkW8nBhXWMMdh9nl0AL0ey7/OURBUDFto/cO2rGXksr7dnDS6hhIpn
-         b9eq8Mp9nnqlYRoRA3eH/5hNDKeNEg7YC7zMTud2JhteGHGnF9ZMThbbQ/NvJLG9ltId
-         g0wN2DEf2Yl9iLsnQDrKdMNoxyopi5un2Q47zRozbGVDwM/OMUNmOGovW1ae7Iup41BJ
-         smIYX4Hcx1qJ3k6GXaaM7XJJo/TJ3JIP8Iicm27CT20mWoOpQSRgy5Pbp+RyjC8q3D6c
-         WfwQ==
+        d=chrisdown.name; s=google; t=1797014057; x=1797618857; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ex8TOa68e/HayWY9gdsBdkjW1vsjrVwYi6gqhUu1gEc=;
+        b=v/6VOyJnPMKf1RjjYEzptzf5OKGL0RD1yeIrqRjKlXKrLSH0a8cCKMAgYWTBnfVWTl
+         MH1KxBN0eDLwvHkJImQcG0eLP/jLdUpJJoxR18OKLdU2FRXtNf80MhdfHeBr93XWuOyy
+         OocDCRzU+IDvDMErE/6rEJin5yZtEpITKNTMI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797013664; x=1797618464;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IodGmahmUuwoi+NNcq9sqzNSMhophr7vDrwIGMy00UM=;
-        b=rToSBFXZNH52SOhhV58Z733dxI4/zCa4VVBSiFGhDixpzJ/m5s9KiBzS3JYsFgBKCO
-         vT0Q8EceDyrSQU/HY6Jyeb0U9WEajxboDq50Qmk1G/msWRpvsgdjlUz+DoyPkA6TXp6J
-         tTVH+AYp/UJXeg8sW5q8woUO1QeQ8l+dEw+IM63iN9GAf6814BuqQxsVLlW1AvGmvVq2
-         Be302ombBSq+zm/UzFKQuWuDdrn9Sn2ueBrOeTjE1C7Y0F1FJGrFWViDq6Sp00cEQ+Tk
-         b+YTrxgmrWAMgUWJAKLjW7o5iRFXrzex8rN0Y2N9TeIAqjoJstON0g0SLZar3f79S/P7
-         oKuw==
-X-Forwarded-Encrypted: i=1; AL+hErFSFQooky40q98phJnCBzyW5nKyuCvZa2/OFH5Dmo7NENGehkR18pa7GXmgWuhNP0cFTzIp5Pf0JJO3yGoS@vger.kernel.org
-X-Gm-Message-State: APuU4Z+JB2h3cRI+OqNz43Gtpeyf/JYA6c1jzVzoticaCveRcyHh8+Ay
-	oLvwdKRVZjSyQcKOZomW1hvifqeZS+0+2gOVDohmGi8+PFc2FpvMLaaA+FvQddLTQXkyRCnEtnn
-	Z1wH8Nw7QOH8OydIO698AxHfmX45wd9E=
-X-Gm-Gg: AZFdTZe1+KZh8GgJ7KE5Ab6YpMR9BUFi0vYOEYolKWhntUMjC32cX9gFfOm1ICHFpOT
-	ETL36SYYFfbt3XRkW3xmm+By3ZEmCRnxuf/r3SJx894DBVa6m3GT5GQZmqTjh/HhTgDhJztRmO2
-	fpaae0NxB0RvxREjzf2KHBGEJ980lzENRZm6SdlVxPMHzu4hcBgl7+E1EGNKvLcI7dK38rMgRyG
-	e58fJiVMc6hivJ+f3zaQW1UXzGvtxruJmjRpIHY3ab9pbAOotXyGTGIC+g3zLQsdWT0xcb09xQP
-	CidKq+kRxbKu3sAXmyYVx5BM2DaoRdhlqCHivGqkMR5bJ3P3wterxIEmi/vCi4DAsSdGncThTTO
-	CXuWYOHxNXzN+n0ugQVgIClCr6dgUyT8P4tp7fLdLMeU4CT+f2if6cdpqsce+zw9i0WjggSlEGP
-	pFVeRMoRMXnnkuMgQrD2NsEjhjz7rjGd/QIDHsObqGABWUn8y7rm8674uhZ/Jz
-X-Received: by 2002:a05:600c:8010:b0:4bc:2553:87af with SMTP id
- 5b1f17b1804b1-4bc27a4d92amr68946435e9.33.1797013663689; Fri, 11 Dec 2026
- 10:27:43 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797014057; x=1797618857;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ex8TOa68e/HayWY9gdsBdkjW1vsjrVwYi6gqhUu1gEc=;
+        b=DpJ/Dp+XIiTGCClJJb1DoN0ywn59/bGGexc+YXGoamc+XNSwGCv/PsMBZhwQapxz7p
+         /m/cvRY0bBPlOH3N7OhwRuzgVG4HhaJESmhprD+fmYQjvNzh1OFMYt1yS7wfdICDiQ8t
+         enj2DyD9yaAGBDBqpQxie9QMQ/fPCeRV3g4rUi3sAxCIVYWTanLj8O5cBeQv/bgzYEZi
+         iZOMPxeV4kiK3gSNqhbogF6jq8jhrIAPZ8g0FtHtPMek0dK5qYw09CfWhrA6IG7sjvp0
+         nrLDe02gUaE896UZZDGjnTdT4h93bZrL12s+CJH5gLvwyhFjvwqGmtE2T0sgrKln5BPe
+         /+Dg==
+X-Forwarded-Encrypted: i=1; AL+hErEsel1FmQjlE3pgJPLi0/GPAX86bu4vXu2x1KzTMTmB7NU85VY9peJKxvgCQCP2xvHdzqVW3ku6gUPZZqGp@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQg6Fi8O3JTBsTNzubg3Lp0nlaD3jKhxVtOJSu+rY9vcKpkAoM
+	nCcLALRSmHzrCOy4usyBz+D9Jdfj7mI1hNOmL0VE3BHxhmEl2pjuieoF23XkYfUdRgs=
+X-Gm-Gg: AZFdTZfrcqrbtBBgKdJkXL3itVXGPUxXPPC1Mf+URnkSFQb1WYNsmgQYGrKWXxqLgFT
+	0IQe7uCzZgNHF/XlHV1PDIl6xxM+F/KeRoXP+tN83FUl97rMRGNYpdzYWxoqsqlrv3F/TibxGWP
+	7JvWUnvJtIYN5gExSD3s08byaDo6xJu/EBNUC9Hx4hG1C/M2NM8QWlBtTpGsoRjBh7RakRaeSI3
+	p3CFo6GUAs5Cpry+ZIWzyEIcueOgPohstN6jDEo/h7CrxV8XkELWH9LfjvNs1JvVNQuoImdGuNX
+	aeQVAc9eP24clRZwNeXN9a7+oScQRQa9PASLm4Tv0IuXY2Lfq/qkwg/0Q6Q4c3thXKC5enycSGT
+	2DHGRh6hc5iVroLK1omyoAhfct+5kHLNZpN3DbyrShsKXop/Xj8208jX/tmm+A1mxEsYCmSzJyZ
+	rIcdD7c7LXm33PX1h8mK6x6lDGaQBkPmyJjpDQrK0Nxhxe5uPjN9/BQ6+4lkUPQt6gnEyOaICpY
+	CiNUk9Z5gdvoPJio85ncCl1pS7li6Wy/Tbw7FjX9qvWaFnNBdV4zMv4rjjaxfCQmpFSL3ImGr71
+	Vd0suUClI72eFl3VQa51RbNcf28F8gkBSr3neXrfqr+/xquqvfekuf/sIgtdMIupVPrC89iTrVJ
+	qkVgi6U7dr0WPpMMUjn/QHOHSHOQpjiVkFkpbtkLA679Ts1kO6bEtqZvlz1/FXVDCVj6yTE+9sW
+	XvWJnJqNTQq+lSA1L9XmH9WgRlWSiuAERgczzXuMg6GjOBw7wXIe1RQjqmDqcabg0zGiIgQfnZu
+	pkHAHz2vBFURGgeRtI=
+X-Received: by 2002:a05:690c:ec7:b0:8b4:dba5:f12c with SMTP id 00721157ae682-8b75ea9953emr21353627b3.28.1797014056744;
+        Fri, 11 Dec 2026 10:34:16 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75eb959a9sm13793167b3.20.2026.12.11.10.34.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 10:34:16 -0800 (PST)
+Date: Fri, 11 Dec 2026 13:34:14 -0500
+Message-ID: <cover.1797013080.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH v2 0/2] docs: filesystems: proc: Document the nbcon flag in
+ /proc/consoles
+To: Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>,
+    Randy Dunlap <rdunlap@infradead.org>,
+    linux-doc@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    linux-fsdevel@vger.kernel.org,
+    Petr Mladek <pmladek@suse.com>,
+    John Ogness <john.ogness@linutronix.de>,
+    printk@lists.linux.dev,
+    kernel-team@meta.com,
+    Andy Shevchenko <andriy.shevchenko@intel.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -105,59 +103,30 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202001344.2721429-12-wusamuel@google.com>
- <CAEf4BzZKN-dtQ1xzByrDY9HUwWzkcLTQ5MKk9kUAS9r3Y1WtfA@mail.gmail.com>
- <CAG2Kctpx=dB6SvS812Ex+u20MhYqExMHu=jAb+0ix14L3=8HMw@mail.gmail.com> <20261210-unbeschadet-vagabunden-trugbild-319ad196026e@brauner>
-In-Reply-To: <20261210-unbeschadet-vagabunden-trugbild-319ad196026e@brauner>
-From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Date: Fri, 11 Dec 2026 10:27:32 -0800
-X-Gm-Features: Aa3M54p__EgNFNCAsHF2U11xt8-pkK9VikJwdJMFLnCFsEB1SIxgQHjE-QY2Z0I
-Message-ID: <CAEf4BzbVhQRvc4B8CWjnKKrnRf=vVy2ANmSgsCoA471Ha_2gwA@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v4 00/10] kallsyms: Add KALLSYMS_QUERY_BY_NAME
- and KALLSYMS_QUERY_BY_ADDR ioctls
-To: Christian Brauner <brauner@kernel.org>
-Cc: Samuel Wu <wusamuel@google.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Aaron Tomlin <atomlin@atomlin.com>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, david.laight.linux@gmail.com, 
-	pmladek@suse.com, kernel-team@android.com, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-modules@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	llvm@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Thu, Dec 10, 2026 at 2:35=E2=80=AFPM Christian Brauner <brauner@kernel.o=
-rg> wrote:
->
-> On Wed, Dec 09, 2026 at 05:56:35PM -0800, Samuel Wu wrote:
-> > Christian, Andrew: with Reviewed-by from Randy on patch 1 and Petr on
-> > patch 2, would you be okay with the remaining non-bpf patches (patches
-> > 4-6, 8; fs.h, kallsyms.c, selftests/proc) going through bpf-next with
-> > your ack?
->
-> That won't work. vfs-7.5.procfs gives /proc/kallsyms its own
-> file_operations for exactly these ioctls and drops ->proc_ioctl() and
-> ->proc_compat_ioctl() completely:
->
->   7627a0f7e81b ("kallsyms: give /proc/kallsyms its own file_operations")
->   340f92d82f0f ("proc: drop ->proc_ioctl() and ->proc_compat_ioctl()")
->
-> So 4 and 5 don't build on top of it. Both commits are in the middle of
-> the procfs conversion so there's no small stable branch I could hand
-> out either.
->
-> Let's split it instead. Please rebase 1-6 and 8 onto vfs-7.5.procfs and
-> I'll take them through the vfs tree. The rest can go via bpf-next once
-> the kernel side is in mainline.
+Document the N flag in /proc/consoles, and while there, fix the example
+output and the description of p, as John asked.
 
-yeah, works for me, thanks!
+v2:
+
+- Take the example from a boot without an early console, so ttyS0 keeps
+  its p flag (John, Petr)
+- Add a patch rewording the description of p (John, Randy)
+
+v1: https://lore.kernel.org/r/5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name
+
+Chris Down (2):
+  docs: filesystems: proc: Document the nbcon flag in /proc/consoles
+  docs: filesystems: proc: Clarify the p flag in /proc/consoles
+
+ Documentation/filesystems/proc.rst | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+
+base-commit: a0ead7121d71c55e27bf89e312f26903315c3864
+-- 
+2.56.1
+
