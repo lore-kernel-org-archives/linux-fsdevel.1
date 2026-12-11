@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796978104;
-	b=y1nXXgc3wB03Ol8CxYObn+2F36qdtc8CsXauVl9FmXthM8d5VVtjLoD30vpPAu3bc4Gr
-	 dkaQHt0wjDaVtL3yl2wxoMxIxi4eHlQKY+vWU15a87Cxh+tRRArxMc2vGnmqpBz39zX1e
-	 CVDFqR6j27yCXpu2HcEVMHzAQscQFilqh9DlKAPIvaHqqBa8PW6y3jA5PoWs2/GeYqOLy
-	 EB7SsC+dbPd/aOTQvmZDAWXd78m0rpfUcjqsl2zgc5hXCFnJSfmo54mV77CTH+4S3uSpz
-	 Niqu/BKLiu/D/GrnEIiq6m5jgq2CiyoFmC7YcgmLSgKxnKJ55fEwc6YMNIolW77K+vg==
+	t=1796978105;
+	b=Yt9GKSKhSbfZlMub9L1PzA0w90qGD79r6cSI68jJASo9uYcGbOAauWAiasX2eb1XfEKa
+	 zpSLDz3CxHBtGDv5DP9q+D9LGu/Nnd7mQVxyIytkxidMyhhhEIxXzP3E2VllaBn9K8wGz
+	 CxoVcPzcaEa99E97fVyN4F1AJpeCXGi4UV/KJHlr3ssXLcDuECcYlE8j9nYBe/s5b5nxY
+	 Z4eHPWF8oUfJo7NFhPVczW8iAjw2SebOJInbTSBO0g0rVVhcQx5+O0+HeftNPKNHkGhHC
+	 G/sXL1qbj8di4jf8feQfERB7aEbjzM1pC6107ty8wQApAfbwu8xezbyK1b7nlPx2faw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978105;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tnQzVOs2gQ3riWLyNCSx32bLs8hSr8JffqAS+6fnz8w=;
-	b=uhlwphUc0E7kNXhEV4/S9rbs/BG8So7NvDHo0Y3y0oUQOyK9Yx12Pv3zC55t4+SY3XnL
-	 Fy59SueVQRgoNAsGPXPl7UHGWh/rycGiFSfe0M7IZhRtfQceQCzG5FLGAbCf8qOw6Oipt
-	 f0Vtj/MC3Q6Xy8/F7hSuHkjtubic0X5+QfZ0WSXYrYku32JbyVE/pltC8rciqEX38nTyi
-	 GuKpRi21fX6EhVg3X1zUfaKC5/KmDIm0bg5HfHYCIleT41kwzevvu7UUjQVtlz7y7D8ru
-	 mL+PVP0LN/EOA3pmPTTAeuAq1BNypLVUQrJWUh5j/t2P1YlMm2+9UADjdGjl/+r6eMg==
+	bh=h0BEpQtjmwGKZYxuB3iNSMSJ+ElxVuUDehCOLfOnI8U=;
+	b=m/OVps546BtkhW9d6EiN28NSE8ED6BiaEVTKqVeJ9v6HxHqQvRWCsbofS3OsudqG/Qyx
+	 XM/EzHFUOPa8vM5lavES8D4XJ4ZywAaPSP2LgzWBkITfyVLvFAZ81JyHmANSebbTOF6Qx
+	 5dkvg4ge+0SoYfWGS91hwdaV2ajjHplT+xcktkiSUOuNmkC66LG7A6DWqhYQUqglUoCAZ
+	 FNa6koVeuJMLbAItz/Z0n1ZO36NFks0182iSc7GTcHtio0IgnV2+vPaoWpsYpPANUgaQw
+	 30rNS9Rblyab3bTtW3OCc/8vJSKh4r/uvLp+CqagEE7wal1dVur9kwp4vhhX057IGAg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tfu5+wkR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNEfLYVV;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0929607EB62;
-	Fri, 11 Dec 2026 08:35:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10753607EB6E;
+	Fri, 11 Dec 2026 08:35:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tfu5+wkR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNEfLYVV
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796978104;
-	b=UyQrSA9bxgv9QNchBlY38oK3rbdRPaso2KIs0GY0a71rzVoaJPAgGiXHBanAcTt2b6gC
-	 6C8rDNCb+qiUP+WzvFFAk0MbyPfAnD6B6sijDU8/MNT/G6YeyhhedFGI7sNY88KbGa475
-	 4+aqG6Mtb/yRR0w0lyO3yi96V+GQh6kUslHwGaktKJ/cUMZrtnRZiugy4T7Hb97HawayH
-	 +k927McY0Hf+9Fa42dx0wVz8iriJZh44UE2Pr1vLR4ANitUwtcu9HRw1cn+hM37dC2p+B
-	 7Jc/qBhBjGZdkoHOgo6NrHIG/pwyAqSA00H8wqchQfbhZWrZInwcuWzyhBC6IS7ZaTQ==
+	t=1796978105;
+	b=fSo7q9IYnM0jXU/XqX3yCMccuLqOHfOuT4+hd/oI79MHWhuD0prbh4F0pBnfrDggmfn2
+	 o8vhJaGV057jHJhcau0YO86pZkogWIGyxkAnf0s5J17yaLFU6RTnvZOO3JVsysSuCiGUg
+	 dAyIBPpuaOKFVTNvBxAJf4hjWIyD4VBEF0KPeo/dsBm/vQrYKDLYAckJFJ7gLFr3khl7N
+	 exYJ0obkja4XPijdUWHb65u7p3tKpIe+PSd9MeRukffoWm/alJ4GDi3JPOGeLIMa958Gg
+	 l6P0Q4AUcpIOFr8mPLYkBpLSUTl5E+d6DjBZL+seVgkFj6fAJMi82B9QrMoRwF25ZzQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796978104;
+	c=relaxed/relaxed; t=1796978105;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tnQzVOs2gQ3riWLyNCSx32bLs8hSr8JffqAS+6fnz8w=;
-	b=U7ERdHkANTsrx0egO+3497HbCWkhLPgw7uAj0WcFnOhPxf3EGM6tteRURg4LlwYNwLyO
-	 LrGxMxL+gSHRb3y2ys69VQUsdpg3pJN8OGhlGtEWCCuQrtKngAwp4CJAo03N96jHZh8cZ
-	 C4EbHU1Vb4GoDkAnZX/wG8TOS4nZK8/mdyCJP/Uz/te2jYKiLts6Pzv+R9bYxno77OCz2
-	 ud+MxE6BtCgGoFa/CPFTezoW3BNB7hZ4VwXSLI/5cY32a3Ps7Z6KpECiwtKvPdLa+XC9L
-	 3IRkii5vlsWQSOECNunQs1qVObctH5us+xtN+E2Zo3KdIKlVnAL2uhc9aMhZUnjjwgA==
+	bh=h0BEpQtjmwGKZYxuB3iNSMSJ+ElxVuUDehCOLfOnI8U=;
+	b=ZKXFHctqxxLimXBAN2nA9ZG5ehLOBwmRl4DvfJ3yKXNribGw+OwMKHVGTYXGqlQ+DR4E
+	 YjqhYn+f52G1FvEsDmwG977bNNiTceRf+OiJSbyCM9jmkx7+1VgRw3KzXq9srGcpJ2J/h
+	 6uNZa8dqKyyHwfYWpsPmKWkY1mqiE89PiRG3Qy9AlYfAzu2d0g6SHV+XCSlnkcttwie/G
+	 zbL+uoQvxpsptKNoBYtWxQOZD0UQUzQ7by8QMcCdpL83RcIVlysIKef2+Uoj4nPDKZPxV
+	 q/5tSBCCY6Y+0UwvN7WS5VkiFEXL0e5zqAAPeU+Q8LP4sHX+YQBPSZUon0YsNG3LMlg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5E3771F00ACC;
-	Fri, 11 Dec 2026 08:34:58 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 357BC1F00AD6;
+	Fri, 11 Dec 2026 08:35:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796978104;
-	bh=tnQzVOs2gQ3riWLyNCSx32bLs8hSr8JffqAS+6fnz8w=;
+	bh=h0BEpQtjmwGKZYxuB3iNSMSJ+ElxVuUDehCOLfOnI8U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Tfu5+wkRTq4rtJDWHE/eAEJ37JJZCdGtGwB1e+hRqQbglN6minGTGh0YMamZ7YNo5
-	 KLyNq00vNbLp2yqrg6uKdHlw/iW+HlZnnWYhzw/51xOZv874yCEM7m8Wt58kkwG6eQ
-	 vbBGTqkKMpqc8xXnh4rit5+5fetJ6M0kXtQKRhOkOTI8A0xBU2CsI0gWUttfd8H0lK
-	 dyr3tno7RjO7xonUSaxHsGqELAzkXDcWCAamnbERkzO/SRa3zULTbYI1n1HcFfQ/J3
-	 GJRy5P+G1Vl/FO7PV9uwnO82gmYVYJkTdnOx+sWOA2NGmy96wiRMl7TvpJRW3fylLq
-	 /7ONQuZFa99dg==
+	b=gNEfLYVVsopSVGi+KQNJ/C0SeDaMEsNIJfQ0qv40Za0Wg12MVoaIHli3kVQEQ7fJC
+	 C8tUg1mSsrIFguRZGFmlpSMvb/qQWk8H9ocEbDPA19W5ZROi8rXtv1RJgs1+CIfW0S
+	 IX6zyZCch9ypRzAkkREz/Y3tO53sai3G/uqzKyKfA4QVkLtboeDxtRswt5zlLjoLnY
+	 zMcNWHynTYu6RTxtAJvQ3rG33jaR+kl51qP8L+P4ItQT/k8B/BYATz5jd+IOyGoBRr
+	 W1GdsBaYhTTTZM+7xyN0sIFTv9HgkZh31Lgc5F78nqv+BmhbIWnf4AsPhl4K7IlpS+
+	 rBEPu7E23NUDw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D9BC15271B;
-	Fri, 11 Dec 2026 08:34:57 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A4DCA5272A;
+	Fri, 11 Dec 2026 08:34:58 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Fri, 11 Dec 2026 09:35:03 +0100
-Subject: [PATCH v8 14/18] ntfs: allocate delalloc clusters at writeback
- only for dirty folios
+Date: Fri, 11 Dec 2026 09:35:07 +0100
+Subject: [PATCH v8 18/18] ntfs: check and reserve free clusters in one step
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-b4-ntfs-delalloc-fixes-v8-14-41e2bcd7b099@proton.me>
+Message-Id: <20261211-b4-ntfs-delalloc-fixes-v8-18-41e2bcd7b099@proton.me>
 References: <20261211-b4-ntfs-delalloc-fixes-v8-0-41e2bcd7b099@proton.me>
 In-Reply-To: <20261211-b4-ntfs-delalloc-fixes-v8-0-41e2bcd7b099@proton.me>
 To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
@@ -93,15 +92,16 @@ Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>,
  "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
  linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
+ stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>, 
+ Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=25826;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=15200;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=vIlS/kcj4FW/NldekelBA3/k2hJV9+l47OtOJUI/CU0=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzpravfNbl+Kltlt5NrV7eZtr3/vAmna5lbN3u72kZsW
- rxx9xO2jlIWBjEuBlkxRZaO/zdCfEK+fVoWp9UHM4eVCWQIAxenAExkEicjwzkbm4lpnZdFG1Jm
- 11sdqC/5zLDrO89q4+NKmQt55s9jUGBkaAtJeXLK7VbMq62nvzW8iwsoeDbrlKyG+/LlrVbGt1u
- suAE=
+ bh=i94z/d+dhE3QWCW/HN+7jcQEl6Ck705nU1XKiWdIYoY=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzprWuONc1sc/Yp2/3rnfCN4tVzt1ddZFqttDGaRWuXV
+ 4vKrsfZHaUsDGJcDLJiiiwd/2+E+IR8+7QsTqsPZg4rE8gQBi5OAZiItAgjw8SKdUuL2aa+8l/g
+ z7l2ZpXF2f0yq1pefvaefk59i/WxTcsZGSYIXF0b9PYl09IE9yW6yRYb//7u29dqw76XNfy6oIm
+ YLQMA
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
@@ -112,620 +112,378 @@ Content-Transfer-Encoding: 7bit
 
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-A buffered write into a hole maps its whole range as one delalloc run
-in ->iomap_begin() and then copies the data folio by folio. Writeback
-that runs meanwhile (the flusher, sync_file_range(), fadvise(DONTNEED),
-FIEMAP_FLAG_SYNC) asks ntfs_write_da_iomap_begin_non_resident()
-for a mapping from the first dirty folio to the end of the allocation,
-so ntfs_attr_map_cluster() allocates the whole run, also the clusters
-whose data has not been copied yet. Readers that do not take the inode
-lock (page faults, splice()) then map those clusters, find no folio
-in the page cache, and read what the reused clusters held before, data
-of deleted files. The stale folios stay in the page cache.
+ntfs_write_simple_iomap_begin_non_resident() checks how many clusters
+are free with ntfs_available_clusters_count(), but adds the clusters
+it needs to dirty_clusters with ntfs_hold_dirty_clusters() only after
+it has changed the runlist and dropped its locks. Two buffered writes
+to different files can both pass the check for the same free clusters.
+Both writes succeed, and writeback of one of them later fails with
+-ENOSPC, so its data is lost. Calls to ntfs_cluster_alloc() outside
+delayed allocation have the same race. They compare free_clusters minus
+dirty_clusters with the count they need before they take clusters from
+the bitmap, and a buffered write can reserve those clusters in between.
 
-Reproducer: fill the free space with a marker pattern and delete it,
-create a sparse file, and fill its holes with buffered writes of 1
-to 8 clusters while other processes call fadvise(DONTNEED) on the range
-being written and read it through new mappings and splice(). With 4 KiB
-clusters the marker shows up within seconds, with 64 KiB clusters too.
+Replace ntfs_available_clusters_count() with ntfs_reserve_clusters(),
+which checks and reserves in one step under a new spinlock,
+cluster_count_lock. Every change of free_clusters and dirty_clusters now
+takes that lock. The counters stay atomic64_t for the readers that
+do not take it, such as statfs().
+ntfs_write_simple_iomap_begin_non_resident() now reserves its clusters
+before it changes the runlist, and releases the reservation if that
+change fails.
 
-Ask for a mapping only up to the end of the dirty folios that follow
-the one being written back. Clusters larger than a page are allocated
-whole, so with those also stop before a cluster that is only partly
-dirty, and when the folio's own cluster has folios below
-initialized_size that are not dirty, zero it on disk before
-it is mapped, as for a write fault. In the usual case every folio
-of a delalloc cluster is dirty, since the buffered write zeroes
-the parts of its edge clusters it does not cover, so that zeroing only
-happens while a write is copying into the cluster or has stopped short
-in it. The scan for dirty folios runs for every new mapping, so it stops
-at the end of the run being mapped or after 16 MiB. Scanning to the end
-of the allocation made fsync of a fully dirty 1 GiB file of 4000 extents
-take 98 to 172 s instead of 0.36 to 0.63 s. With the bound it takes 0.29
-to 0.57 s (QEMU, RAM-backed loop device, 3 runs each).
+ntfs_cluster_alloc() outside delayed allocation and the extension
+of the MFT bitmap now reserve their clusters with
+ntfs_reserve_clusters() first, so they cannot take clusters that
+a buffered write has reserved. When they set the bit of a cluster,
+ntfs_take_reserved_clusters() subtracts 1 from free_clusters and from
+dirty_clusters in one step, so the free space they leave does not drop
+in between. On exit, ntfs_cluster_alloc() releases the part
+of the reservation it did not use.
 
-With clusters smaller than a page, a dirty folio can hold clean blocks
-that the write in progress has mapped as delalloc but not copied into
-yet. That happens when an earlier write dirtied part of the folio and
-this write maps the rest. The first blocks of the dirty folios that
-follow can be such blocks too. The inode lock allows only one buffered
-write at a time, so the write records its uncopied range in ntfs_inode;
-size_lock protects the two fields. ->iomap_begin() sets the range while
-it holds the runlist lock, before writeback can see the new delalloc
-clusters. ->put_folio() of the copy moves the start of the range past
-the copied bytes (not that of the zeroing in ->iomap_begin(), which runs
-before the copy reaches the clusters it zeroes), and ->iomap_end()
-clears the range after the clusters the write did not reach are punched
-out. Writeback reads the range while it holds the runlist lock. iomap
-marks a folio dirty before ->put_folio() moves the range past it,
-so the scan for dirty folios can reach a cluster that is not fully
-copied. With any cluster size, a mapping that starts before the cluster
-holding the start of the range stops at that cluster. With clusters
-smaller than a folio, a mapping that starts in or after that cluster
-stops after the dirty blocks that iomap passes in. Mapping only
-the dirty blocks of each folio would also close the race, but then fsync
-of a new 256 MiB file with 512-byte clusters took 1.31 to 1.56 s,
-compared to 0.20 to 0.30 s with 4 KiB clusters in the same run. With
-the recorded range it takes 0.31 to 0.50 s, compared to 0.29 to 0.36 s
-with 4 KiB clusters (QEMU, RAM-backed loop device, 5 runs each).
+When __ntfs_cluster_free() fails and sets the bits it has cleared again,
+the rollback no longer adds those clusters to free_clusters and
+the error path no longer subtracts them afterwards. In between,
+a concurrent ntfs_reserve_clusters() could reserve clusters that were
+already in use again.
 
-A copy can also stop inside a cluster when the source buffer runs into
-an unreadable page. iomap keeps a short copy into an uptodate folio,
-so only the copied blocks are dirty. The block size is the sector size,
-512 bytes on most volumes, so this happens with every cluster larger
-than a block. If writeback allocates the cluster and the folio
-is dropped before ->iomap_end(), ntfs_dirty_cluster_tail() finds
-no folio to dirty, and the rest of the cluster reads old data. With
-->iomap_end() delayed after a copy that stopped 512 bytes into a 4 KiB
-page, sync_file_range() and fadvise(DONTNEED) left 1536 old bytes with
-2 KiB clusters, and 3584 old bytes in that page with 4, 16 and 64 KiB
-clusters. So when the uncopied range starts inside a cluster and
-writeback reaches that cluster, the mapping stops at or before the end
-of that cluster. If that cluster is larger than a block and starts below
-initialized_size, writeback also zeroes it on disk before the runlist
-shows it.
+For delayed allocation, ntfs_cluster_alloc() now reads free_clusters
+after taking lcnbmp_lock, which every bitmap allocation and free holds,
+instead of before, so other allocations or frees cannot make the count
+stale while it waits for the lock. The new spinlock is used instead
+of lcnbmp_lock for the reservations because lcnbmp_lock would make
+buffered writes wait for the bitmap search of other allocations and
+for fsync(), which writes $Bitmap under that lock.
 
-Writeback checks the uncopied range again after it takes the runlist
-lock for writing, right before it allocates. Between the two holds
-of the lock, a truncate or a hole punch can turn the clusters into
-a hole and a new write can start. For a run that is allocated already,
-writeback skips the 16 MiB limit and the scan for dirty folios and maps
-the rest of the run, as it allocates nothing there. In ->iomap_valid(),
-the write skips the clusters before the one that holds the start
-of the uncopied range. Writeback may allocate those clusters while
-the write runs, and treating the mapping as stale for that would punch
-out the rest of its delalloc clusters and reserve them again.
+With 8 processes filling holes of their own files one cluster at a time
+on a volume with 32 free clusters, half with buffered writes and half
+with fallocate(), the processes together got 33 clusters within
+25 rounds, and fsync() of one file failed with ENOSPC. With this patch
+they never got more than the 32 free clusters, in over 3000 rounds
+at cluster sizes of 512, 4096 and 65536 bytes.
 
 Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
 Cc: stable@vger.kernel.org
+Reported-by: Baolin Liu <liubaolin@kylinos.cn>
+Closes: https://lore.kernel.org/all/d9e5e344-a073-4c1b-b73d-2f2aaecf4066@163.com/
 Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- fs/ntfs/aops.c  |  12 ++-
- fs/ntfs/inode.c |   2 +
- fs/ntfs/inode.h |   6 ++
- fs/ntfs/iomap.c | 297 ++++++++++++++++++++++++++++++++++++++++++++++++++++----
- fs/ntfs/iomap.h |  14 +++
- 5 files changed, 309 insertions(+), 22 deletions(-)
+ fs/ntfs/iomap.c    |  7 +++----
+ fs/ntfs/lcnalloc.c | 36 ++++++++++++++++++++++++++----------
+ fs/ntfs/mft.c      |  7 ++++---
+ fs/ntfs/super.c    | 48 +++++++++++++++++++++++++++++++++---------------
+ fs/ntfs/volume.h   | 27 ++++++++++++++++++++++++++-
+ 5 files changed, 92 insertions(+), 33 deletions(-)
 
-diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
-index d0d1a8402bc..a9b6a2b3576 100644
---- a/fs/ntfs/aops.c
-+++ b/fs/ntfs/aops.c
-@@ -256,10 +256,12 @@ static int ntfs_writepages(struct address_space *mapping,
- {
- 	struct inode *inode = mapping->host;
- 	struct ntfs_inode *ni = NTFS_I(inode);
--	struct iomap_writepage_ctx wpc = {
--		.inode		= mapping->host,
--		.wbc		= wbc,
--		.ops		= &ntfs_writeback_ops,
-+	struct ntfs_writeback_ctx ctx = {
-+		.wpc = {
-+			.inode		= mapping->host,
-+			.wbc		= wbc,
-+			.ops		= &ntfs_writeback_ops,
-+		},
- 	};
- 	bool need_iput = false;
- 	int ret;
-@@ -287,7 +289,7 @@ static int ntfs_writepages(struct address_space *mapping,
- 	    igrab(inode))
- 		need_iput = true;
- 
--	ret = iomap_writepages(&wpc);
-+	ret = iomap_writepages(&ctx.wpc);
- 
- 	if (need_iput)
- 		iput(inode);
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index b1e3879a261..5dabe2854bf 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -558,6 +558,8 @@ void __ntfs_init_inode(struct super_block *sb, struct ntfs_inode *ni)
- 	ni->linuxflags = 0;
- 	ni->i_dealloc_clusters = 0;
- 	ni->alloc_seq = 0;
-+	ni->uncopied_start = 0;
-+	ni->uncopied_end = 0;
- }
- 
- /*
-diff --git a/fs/ntfs/inode.h b/fs/ntfs/inode.h
-index 9ccaf556823..79e7301de52 100644
---- a/fs/ntfs/inode.h
-+++ b/fs/ntfs/inode.h
-@@ -96,6 +96,10 @@ enum ntfs_inode_mutex_lock_class {
-  * @i_dealloc_clusters: delayed allocated clusters.
-  * @alloc_seq: bumped under the runlist lock whenever clusters are allocated
-  *   for a hole or delalloc run; a buffered write's ->iomap_valid() uses it.
-+ * @uncopied_start: start of the part of the delalloc mapping of the buffered
-+ *   write in progress that the write has not copied into the page cache yet;
-+ *   writeback does not allocate it.  Guarded by @size_lock.
-+ * @uncopied_end: end of that part; none when not above @uncopied_start.
-  * @target: symlink buffer.
-  * @linuxflags: Linux-specific file attributes loaded from the $LINUXFLAGS EA.
-  */
-@@ -147,6 +151,8 @@ struct ntfs_inode {
- 	} ext;
- 	unsigned int i_dealloc_clusters;
- 	unsigned int alloc_seq;
-+	loff_t uncopied_start;
-+	loff_t uncopied_end;
- 	__le32 reparse_tag;
- 	__le32 reparse_flags;
- 	char *target;
 diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index 33e98eca44a..d2351b0ab9f 100644
+index 2c5808e0616..d1bccfa6b8b 100644
 --- a/fs/ntfs/iomap.c
 +++ b/fs/ntfs/iomap.c
-@@ -5,6 +5,7 @@
-  * Copyright (c) 2025 LG Electronics Co., Ltd.
-  */
+@@ -590,7 +590,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 	if (lcn <= LCN_DELALLOC) {
+ 		if (lcn < LCN_DELALLOC) {
+ 			max_clu_count =
+-				ntfs_available_clusters_count(vol, max_clu_count);
++				ntfs_reserve_clusters(vol, max_clu_count, true);
+ 			if (max_clu_count < 0) {
+ 				err = max_clu_count;
+ 				up_write(&ni->runlist.lock);
+@@ -608,6 +608,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 			rlc = kmalloc(sizeof(struct runlist_element) * 2,
+ 					GFP_NOFS);
+ 			if (!rlc) {
++				ntfs_release_dirty_clusters(vol, max_clu_count);
+ 				up_write(&ni->runlist.lock);
+ 				mutex_unlock(&mrec_ni->mrec_lock);
+ 				return -ENOMEM;
+@@ -625,6 +626,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 					&new_rl_count);
+ 			if (IS_ERR(rl)) {
+ 				ntfs_error(vol->sb, "Failed to merge runlists");
++				ntfs_release_dirty_clusters(vol, max_clu_count);
+ 				up_write(&ni->runlist.lock);
+ 				mutex_unlock(&mrec_ni->mrec_lock);
+ 				kfree(rlc);
+@@ -647,9 +649,6 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 		up_write(&ni->runlist.lock);
+ 		mutex_unlock(&mrec_ni->mrec_lock);
  
-+#include <linux/sizes.h>
- #include <linux/writeback.h>
- 
- #include "attrib.h"
-@@ -15,12 +16,74 @@
- /* iomap->flags: ->iomap_begin() turned a hole into this delalloc mapping */
- #define NTFS_IOMAP_F_WAS_HOLE		IOMAP_F_PRIVATE
- 
-+/*
-+ * A buffered write (the inode lock allows one at a time) maps its range as
-+ * delalloc before it copies the data folio by folio.  Record the part of the
-+ * mapping it has not copied yet: writeback must not allocate it, see
-+ * ntfs_writeback_run_end().
-+ */
-+static void ntfs_set_uncopied(struct ntfs_inode *ni, loff_t start, loff_t end)
-+{
-+	unsigned long flags;
-+
-+	write_lock_irqsave(&ni->size_lock, flags);
-+	ni->uncopied_start = start;
-+	ni->uncopied_end = end;
-+	write_unlock_irqrestore(&ni->size_lock, flags);
-+}
-+
-+/*
-+ * Return where a writeback mapping from @offset may end, at most @end, so
-+ * that it allocates no cluster the buffered write in progress has not copied
-+ * into yet.  iomap dirties a folio before ->put_folio() moves uncopied_start
-+ * past it, so dirty folios can reach into such clusters: stop before the
-+ * cluster holding uncopied_start.  When the copy stopped, or is still going
-+ * on, inside that cluster, its blocks after the copy are clean but the
-+ * cluster is allocated whole: map it on its own, and set @zero when it is
-+ * larger than a block and starts below initialized_size, so that it is zeroed
-+ * on disk before the runlist shows it.  With @dirty_end, a mapping from that
-+ * cluster on also stops after the dirty blocks iomap passed in (clusters
-+ * smaller than a folio).  The caller holds the runlist lock: the write records
-+ * the range before it makes the clusters delalloc, and clears it only after
-+ * it punched out what it did not copy.
-+ */
-+static loff_t ntfs_uncopied_limit(struct ntfs_inode *ni, loff_t offset,
-+				  loff_t dirty_end, loff_t end, bool *zero)
-+{
-+	u32 cs = ni->vol->cluster_size;
-+	unsigned long flags;
-+	loff_t cstart;
-+
-+	read_lock_irqsave(&ni->size_lock, flags);
-+	if (ni->uncopied_start >= ni->uncopied_end ||
-+	    offset >= ni->uncopied_end)
-+		goto out;
-+	cstart = round_down(ni->uncopied_start, cs);
-+	if (offset < cstart) {
-+		end = min(end, cstart);
-+		goto out;
-+	}
-+	if (dirty_end)
-+		end = min(end, dirty_end);
-+	if (ni->uncopied_start != cstart && offset < cstart + cs) {
-+		end = min(end, cstart + cs);
-+		if (cs > i_blocksize(VFS_I(ni)) &&
-+		    cstart < ni->initialized_size)
-+			*zero = true;
-+	}
-+out:
-+	read_unlock_irqrestore(&ni->size_lock, flags);
-+	return end;
-+}
-+
- static void ntfs_iomap_put_folio_non_resident(struct inode *inode, loff_t pos,
--					      unsigned int len, struct folio *folio)
-+					      unsigned int len, struct folio *folio,
-+					      bool copy)
- {
- 	struct ntfs_inode *ni = NTFS_I(inode);
- 	unsigned long sector_size = 1UL << inode->i_blkbits;
- 	loff_t start_down, end_up, init;
-+	unsigned long flags;
- 
- 	start_down = round_down(pos, sector_size);
- 	end_up = (pos + len - 1) | (sector_size - 1);
-@@ -61,6 +124,18 @@ static void ntfs_iomap_put_folio_non_resident(struct inode *inode, loff_t pos,
- 				    offset2,
- 				    folio_size(folio));
- 	}
-+	/*
-+	 * [pos, pos + len) is copied and dirty.  Only the copy moves the
-+	 * range: zeroing runs inside ->iomap_begin() of the write too, before
-+	 * the copy reaches the cluster it zeroes.
-+	 */
-+	if (copy && len) {
-+		write_lock_irqsave(&ni->size_lock, flags);
-+		if (ni->uncopied_start < ni->uncopied_end &&
-+		    pos <= ni->uncopied_start && ni->uncopied_start < pos + len)
-+			ni->uncopied_start = pos + len;
-+		write_unlock_irqrestore(&ni->size_lock, flags);
-+	}
- 	folio_unlock(folio);
- 	folio_put(folio);
- }
-@@ -69,16 +144,29 @@ static void ntfs_iomap_put_folio_non_resident(struct inode *inode, loff_t pos,
-  * iomap_zero_range is called for an area beyond the initialized size,
-  * garbage values can be read, so zeroing out is needed.
-  */
--static void ntfs_iomap_put_folio(struct inode *inode, loff_t pos,
--		unsigned int len, struct folio *folio)
-+static void __ntfs_iomap_put_folio(struct inode *inode, loff_t pos,
-+				   unsigned int len, struct folio *folio,
-+				   bool copy)
- {
- 	if (NInoNonResident(NTFS_I(inode)))
- 		return ntfs_iomap_put_folio_non_resident(inode, pos,
--							 len, folio);
-+							 len, folio, copy);
- 	folio_unlock(folio);
- 	folio_put(folio);
- }
- 
-+static void ntfs_iomap_put_folio(struct inode *inode, loff_t pos,
-+				 unsigned int len, struct folio *folio)
-+{
-+	__ntfs_iomap_put_folio(inode, pos, len, folio, false);
-+}
-+
-+static void ntfs_iomap_put_copied_folio(struct inode *inode, loff_t pos,
-+					unsigned int len, struct folio *folio)
-+{
-+	__ntfs_iomap_put_folio(inode, pos, len, folio, true);
-+}
-+
- /* Never 0: a mapping with no cookie is not checked. */
- static u64 ntfs_alloc_cookie(struct ntfs_inode *ni)
- {
-@@ -102,6 +190,8 @@ static bool ntfs_iomap_valid(struct inode *inode, const struct iomap *iomap)
- 	struct ntfs_inode *ni = NTFS_I(inode);
- 	struct ntfs_volume *vol = ni->vol;
- 	struct runlist_element *rl;
-+	unsigned long flags;
-+	loff_t start;
- 	s64 vcn, end;
- 	bool valid = true;
- 
-@@ -109,9 +199,21 @@ static bool ntfs_iomap_valid(struct inode *inode, const struct iomap *iomap)
- 	    iomap->validity_cookie == ntfs_alloc_cookie(ni))
- 		return true;
- 
--	vcn = ntfs_bytes_to_cluster(vol, iomap->offset);
-+	start = iomap->offset;
-+	/*
-+	 * Writeback may allocate the clusters this write has copied into
-+	 * already; only those from the one the copy is in on matter.
-+	 */
-+	read_lock_irqsave(&ni->size_lock, flags);
-+	if (ni->uncopied_start < ni->uncopied_end &&
-+	    ni->uncopied_start > start)
-+		start = ni->uncopied_start;
-+	read_unlock_irqrestore(&ni->size_lock, flags);
-+	vcn = ntfs_bytes_to_cluster(vol, start);
- 	end = ntfs_bytes_to_cluster(vol, round_up(iomap->offset + iomap->length,
- 						  vol->cluster_size));
-+	if (vcn >= end)
-+		return true;
- 	down_read(&ni->runlist.lock);
- 	rl = __ntfs_attr_find_vcn_nolock(&ni->runlist, vcn);
- 	if (IS_ERR(rl))
-@@ -130,6 +232,12 @@ const struct iomap_write_ops ntfs_iomap_folio_ops = {
- 	.iomap_valid = ntfs_iomap_valid,
- };
- 
-+/* For the copy of a buffered write, which moves its uncopied range. */
-+static const struct iomap_write_ops ntfs_iomap_copy_ops = {
-+	.put_folio = ntfs_iomap_put_copied_folio,
-+	.iomap_valid = ntfs_iomap_valid,
-+};
-+
- static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, loff_t length,
- 		unsigned int flags, struct iomap *iomap, bool keep_mrec_lock)
- {
-@@ -528,17 +636,19 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
- 			ni->i_dealloc_clusters += max_clu_count;
- 		}
- 		iomap->validity_cookie = ntfs_alloc_cookie(ni);
--		up_write(&ni->runlist.lock);
--		mutex_unlock(&mrec_ni->mrec_lock);
--
 -		if (lcn < LCN_DELALLOC)
 -			ntfs_hold_dirty_clusters(vol, max_clu_count);
- 
- 		rl_length = ntfs_cluster_to_bytes(vol, max_clu_count);
- 		if (length > rl_length - vcn_ofs)
- 			iomap->length = rl_length - vcn_ofs;
- 		else
- 			iomap->length = length;
-+		/* before writeback can see the new delalloc clusters */
-+		ntfs_set_uncopied(ni, offset, offset + iomap->length);
-+		up_write(&ni->runlist.lock);
-+		mutex_unlock(&mrec_ni->mrec_lock);
-+
-+		if (lcn < LCN_DELALLOC)
-+			ntfs_hold_dirty_clusters(vol, max_clu_count);
- 
+-
  		iomap->flags = IOMAP_F_NEW;
  		if (lcn <= LCN_HOLE) {
-@@ -583,6 +693,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
- 							      iomap->length, 0,
- 							      IOMAP_WRITE,
- 							      iomap);
-+				ntfs_set_uncopied(ni, 0, 0);
- 				return err;
- 			}
- 		}
-@@ -607,6 +718,8 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
- #define NTFS_IOMAP_FLAGS_DIO		BIT(2)
- #define	NTFS_IOMAP_FLAGS_MKWRITE	BIT(3)
- #define	NTFS_IOMAP_FLAGS_WRITEBACK	BIT(4)
-+/* Zero the clusters ->iomap_begin() allocates before mapping them. */
-+#define	NTFS_IOMAP_FLAGS_ZERO_NEW	BIT(5)
+ 			loff_t end = offset + length;
+diff --git a/fs/ntfs/lcnalloc.c b/fs/ntfs/lcnalloc.c
+index 2fbc24e4c64..ba54f9d2878 100644
+--- a/fs/ntfs/lcnalloc.c
++++ b/fs/ntfs/lcnalloc.c
+@@ -189,7 +189,7 @@ struct runlist_element *ntfs_cluster_alloc(struct ntfs_volume *vol, const s64 st
+ {
+ 	s64 zone_start, zone_end, bmp_pos, bmp_initial_pos, last_read_pos, lcn;
+ 	s64 prev_lcn = 0, prev_run_len = 0, mft_zone_size;
+-	s64 clusters, free_clusters;
++	s64 clusters, taken = 0;
+ 	loff_t i_size;
+ 	struct inode *lcnbmp_vi;
+ 	struct runlist_element *rl = NULL;
+@@ -219,14 +219,20 @@ struct runlist_element *ntfs_cluster_alloc(struct ntfs_volume *vol, const s64 st
  
- static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 		loff_t offset, loff_t length, unsigned int flags,
-@@ -633,9 +746,22 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 	 * of a cluster that the folio does not cover has to be zeroed on disk
- 	 * before other readers can map the cluster.
- 	 */
--	zero_new = ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
--		   (offset | length) & vol->cluster_size_mask;
-+	zero_new = (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
-+		    (offset | length) & vol->cluster_size_mask) ||
-+		   ntfs_iomap_flags & NTFS_IOMAP_FLAGS_ZERO_NEW;
- 	down_write(&ni->runlist.lock);
+ 	if (!NVolFreeClusterKnown(vol))
+ 		wait_event(vol->free_waitq, NVolFreeClusterKnown(vol));
+-	free_clusters = atomic64_read(&vol->free_clusters);
++
 +	/*
-+	 * ntfs_writeback_range() checked the uncopied range under an earlier
-+	 * hold of this lock.  A write may have started since and made clusters
-+	 * of this run delalloc again, after a truncate or a hole punch.  Check
-+	 * it again now.
++	 * Delayed allocation has reserved its clusters already. Reserve the
++	 * others here, so that a buffered write cannot reserve the same free
++	 * clusters while the bitmap search below takes them.
 +	 */
-+	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_WRITEBACK) {
-+		length = ntfs_uncopied_limit(ni, offset, 0, offset + length,
-+					     &zero_new) - offset;
-+		max_clu_count = ntfs_bytes_to_cluster(vol, length +
-+						      vol->cluster_size - 1);
++	if (!is_dealloc && ntfs_reserve_clusters(vol, count, false) < 0) {
++		memalloc_nofs_restore(memalloc_flags);
++		return ERR_PTR(-ENOSPC);
 +	}
- 	err = ntfs_attr_map_cluster(ni, vcn, &start_lcn, &lcn_count,
- 			max_clu_count, &balloc, update_mp,
- 			ntfs_iomap_flags & NTFS_IOMAP_FLAGS_WRITEBACK, zero_new);
-@@ -1009,6 +1135,9 @@ static int ntfs_buffered_write_iomap_end(struct inode *inode, loff_t pos,
- 	    !(flags & IOMAP_FAULT) && written < length)
- 		ntfs_write_delalloc_release(inode, pos, length, written, flags,
- 					    iomap);
-+	/* only a buffered write maps delalloc; what it did not copy is gone */
-+	if (iomap->type == IOMAP_DELALLOC)
-+		ntfs_set_uncopied(NTFS_I(inode), 0, 0);
- 	return written;
+ 
+ 	/* Take the lcnbmp lock for writing. */
+ 	down_write(&vol->lcnbmp_lock);
+-	if (is_dealloc == false)
+-		free_clusters -= atomic64_read(&vol->dirty_clusters);
+-
+-	if (free_clusters < count) {
++	if (is_dealloc && atomic64_read(&vol->free_clusters) < count) {
+ 		err = -ENOSPC;
+ 		goto out_restore;
+ 	}
+@@ -416,7 +422,12 @@ struct runlist_element *ntfs_cluster_alloc(struct ntfs_volume *vol, const s64 st
+ 			need_writeback = 1;
+ 			ntfs_debug("*byte 0x%x, need_writeback is set.",
+ 					(unsigned int)*byte);
+-			ntfs_dec_free_clusters(vol, 1);
++			if (is_dealloc) {
++				ntfs_dec_free_clusters(vol, 1);
++			} else {
++				ntfs_take_reserved_clusters(vol, 1);
++				taken++;
++			}
+ 			ntfs_set_lcn_empty_bits(vol, index, 1, 1);
+ 
+ 			/*
+@@ -801,6 +812,9 @@ switch_to_data1_zone:		search_zone = 2;
+ 				vol->data1_zone_pos);
+ 
+ out_restore:
++	/* Release what the bitmap search did not take. */
++	if (!is_dealloc)
++		ntfs_release_dirty_clusters(vol, count - taken);
+ 	up_write(&vol->lcnbmp_lock);
+ 	memalloc_nofs_restore(memalloc_flags);
+ 
+@@ -1005,8 +1019,12 @@ s64 __ntfs_cluster_free(struct ntfs_inode *ni, const s64 start_vcn, s64 count,
+ 		/* Update the total done clusters. */
+ 		total_freed += to_free;
+ 	}
+-	ntfs_inc_free_clusters(vol, real_freed);
++	/*
++	 * A rollback marks clusters in use again that the failed free has
++	 * cleared but not counted as free yet, so the count stays as it is.
++	 */
+ 	if (likely(!is_rollback)) {
++		ntfs_inc_free_clusters(vol, real_freed);
+ 		up_write(&vol->lcnbmp_lock);
+ 		memalloc_nofs_restore(memalloc_flags);
+ 	}
+@@ -1073,8 +1091,6 @@ s64 __ntfs_cluster_free(struct ntfs_inode *ni, const s64 start_vcn, s64 count,
+ 			"Failed to rollback (error %i).  Leaving inconsistent metadata!  Unmount and run chkdsk.",
+ 			(int)delta);
+ 		NVolSetErrors(vol);
+-	} else {
+-		ntfs_dec_free_clusters(vol, delta);
+ 	}
+ 	up_write(&vol->lcnbmp_lock);
+ 	memalloc_nofs_restore(memalloc_flags);
+diff --git a/fs/ntfs/mft.c b/fs/ntfs/mft.c
+index 34fccfaa11c..ded9bb36aa6 100644
+--- a/fs/ntfs/mft.c
++++ b/fs/ntfs/mft.c
+@@ -1406,15 +1406,16 @@ static int ntfs_mft_bitmap_extend_allocation_nolock(struct ntfs_volume *vol)
+ 	tb = 1 << (lcn & 7ull);
+ 	/*
+ 	 * A page skipped by the initial scan has no free bits recorded.
+-	 * Honor that and the space reserved for delayed allocation.
++	 * Honor that, and reserve the cluster like ntfs_cluster_alloc()
++	 * does, so that delayed allocation cannot reserve it meanwhile.
+ 	 */
+ 	if (*b != 0xff && !(*b & tb) &&
+ 	    vol->lcn_empty_bits_per_page[ll >> PAGE_SHIFT] &&
+-	    ntfs_available_clusters_count(vol, 1) > 0) {
++	    ntfs_reserve_clusters(vol, 1, false) > 0) {
+ 		/* Next cluster is free, allocate it. */
+ 		*b |= tb;
+ 		folio_mark_dirty(folio);
+-		ntfs_dec_free_clusters(vol, 1);
++		ntfs_take_reserved_clusters(vol, 1);
+ 		ntfs_set_lcn_empty_bits(vol, ll >> PAGE_SHIFT, 1, 1);
+ 		folio_unlock(folio);
+ 		kunmap_local(b);
+diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+index 39ff56cecf6..dfbc189f87f 100644
+--- a/fs/ntfs/super.c
++++ b/fs/ntfs/super.c
+@@ -2396,10 +2396,13 @@ s64 get_nr_free_clusters(struct ntfs_volume *vol)
+ 		nr_free += 64 - (vol->nr_clusters & 63);
+ 
+ 	/* If errors occurred we may well have gone below zero, fix this. */
+-	if (nr_free < 0)
++	if (nr_free < 0) {
+ 		nr_free = 0;
+-	else
++	} else {
++		spin_lock(&vol->cluster_count_lock);
+ 		atomic64_set(&vol->free_clusters, nr_free);
++		spin_unlock(&vol->cluster_count_lock);
++	}
+ 
+ 	NVolSetFreeClusterKnown(vol);
+ 	wake_up_all(&vol->free_waitq);
+@@ -2407,27 +2410,41 @@ s64 get_nr_free_clusters(struct ntfs_volume *vol)
+ 	return nr_free;
  }
  
-@@ -1029,7 +1158,7 @@ static DEFINE_IOMAP_ITER_NEXT_END(ntfs_write_iomap_next, ntfs_write_iomap_begin,
- 
- ssize_t ntfs_file_buffered_write(struct kiocb *iocb, struct iov_iter *from)
+-/*
+- * @nr_clusters is the number of clusters requested for allocation.
++/**
++ * ntfs_reserve_clusters - reserve free clusters
++ * @vol:	volume to reserve on
++ * @nr_clusters: number of clusters wanted
++ * @partial:	reserve fewer clusters when not @nr_clusters are free
+  *
+- * Return the number of clusters available for allocation within
+- * the range of @nr_clusters, which is counts that considered
+- * for delayed allocation.
++ * Add @nr_clusters to the clusters reserved on @vol if that many are free
++ * and not reserved yet. The check and the update are one step under
++ * cluster_count_lock, and every allocation reserves its clusters before
++ * it takes them from the bitmap, so no two callers can reserve the same
++ * free clusters. ntfs_release_dirty_clusters() drops the reservation, and
++ * ntfs_take_reserved_clusters() turns it into an allocation.
++ *
++ * Return: the number of clusters reserved, at least 1, or -ENOSPC.
+  */
+-s64 ntfs_available_clusters_count(struct ntfs_volume *vol, s64 nr_clusters)
++s64 ntfs_reserve_clusters(struct ntfs_volume *vol, s64 nr_clusters,
++			  bool partial)
  {
--	const struct iomap_write_ops *ops = &ntfs_iomap_folio_ops;
-+	const struct iomap_write_ops *ops = &ntfs_iomap_copy_ops;
- 	struct inode *inode = file_inode(iocb->ki_filp);
+-	s64 free_clusters;
++	s64 avail;
  
- 	/* The inode lock serializes changes to residency. */
-@@ -1061,17 +1190,151 @@ static int ntfs_dio_iomap_begin(struct inode *inode, loff_t offset,
- DEFINE_IOMAP_ITER_NEXT_END(ntfs_dio_iomap_next, ntfs_dio_iomap_begin,
- 		ntfs_write_iomap_end);
+-	/* wait event */
+ 	if (!NVolFreeClusterKnown(vol))
+ 		wait_event(vol->free_waitq, NVolFreeClusterKnown(vol));
  
-+/*
-+ * Longest mapping writeback asks for at a time in a run that is not
-+ * allocated yet.  With the end of the run (ntfs_writeback_run_end()) it
-+ * bounds the scan of ntfs_dirty_range_end(), which runs for every new
-+ * mapping: unbounded, a fully dirty file of many extents is scanned once per
-+ * extent.  It is the largest cluster size (4096 sectors of 4 KiB), so a
-+ * mapping can always cover a whole cluster.
-+ */
-+#define NTFS_WRITEBACK_MAP_MAX		SZ_16M
-+
-+/*
-+ * Return where the mapping for the dirty blocks [@offset, @offset + @len) of
-+ * @folio can end, at most @end: at the end of the run holding @offset, so the
-+ * scan for dirty folios need not go further either.  Set @allocated when that
-+ * run is allocated already: writeback then allocates nothing.  In a delalloc
-+ * run, see ntfs_uncopied_limit(); with clusters smaller than a folio, the
-+ * clean blocks of a dirty folio, and the leading ones of the dirty folios
-+ * that follow, can be delalloc clusters that the buffered write in progress
-+ * has not copied into yet, so stop after the blocks iomap passed in.
-+ */
-+static loff_t ntfs_writeback_run_end(struct inode *inode, struct folio *folio,
-+				     loff_t offset, unsigned int len,
-+				     loff_t end, bool *zero, bool *allocated)
-+{
-+	struct ntfs_inode *ni = NTFS_I(inode);
-+	struct ntfs_volume *vol = ni->vol;
-+	struct runlist_element *rl;
-+
-+	*zero = false;
-+	*allocated = false;
-+	down_read(&ni->runlist.lock);
-+	rl = __ntfs_attr_find_vcn_nolock(&ni->runlist,
-+					 ntfs_bytes_to_cluster(vol, offset));
-+	if (!IS_ERR(rl) && rl->length) {
-+		end = min_t(loff_t, end,
-+			    ntfs_cluster_to_bytes(vol, rl->vcn + rl->length));
-+		*allocated = rl->lcn >= 0;
-+		if (rl->lcn == LCN_DELALLOC) {
-+			loff_t dirty_end = 0;
-+
-+			if (vol->cluster_size < folio_size(folio))
-+				dirty_end = offset + len;
-+			end = ntfs_uncopied_limit(ni, offset, dirty_end, end,
-+						  zero);
+-	free_clusters = atomic64_read(&vol->free_clusters) -
++	spin_lock(&vol->cluster_count_lock);
++	avail = atomic64_read(&vol->free_clusters) -
+ 		atomic64_read(&vol->dirty_clusters);
+-	if (free_clusters <= 0)
+-		return -ENOSPC;
+-	else if (free_clusters < nr_clusters)
+-		nr_clusters = free_clusters;
++	if (avail < nr_clusters) {
++		if (!partial || avail <= 0) {
++			spin_unlock(&vol->cluster_count_lock);
++			return -ENOSPC;
 +		}
++		nr_clusters = avail;
 +	}
-+	up_read(&ni->runlist.lock);
-+	return end;
-+}
-+
-+/*
-+ * Return where the run of dirty folios that follows @folio ends, at most
-+ * @end.  A buffered write maps its whole range as delalloc before it copies
-+ * the data folio by folio, so writeback that runs meanwhile must not allocate
-+ * the clusters past the dirty folios: readers that do not take the inode
-+ * lock (page faults, splice) would map the new clusters and read what they
-+ * held before.
-+ */
-+static loff_t ntfs_dirty_range_end(struct ntfs_writeback_ctx *ctx,
-+				   struct folio *folio, loff_t end)
-+{
-+	struct address_space *mapping = ctx->wpc.inode->i_mapping;
-+	pgoff_t index = folio_next_index(folio);
-+	pgoff_t last = min_t(u64, DIV_ROUND_UP(end, PAGE_SIZE), ULONG_MAX);
-+
-+	/*
-+	 * When the allocation of an earlier mapping came up short, writeback
-+	 * comes back here for a folio inside the range that was found dirty
-+	 * then.  Look only past that range, or a file written into fragmented
-+	 * free space is scanned once per extent.  A folio of the range that
-+	 * is clean by now was written back or truncated, and a buffered write
-+	 * that dirties it again is held off by ntfs_uncopied_limit().
-+	 */
-+	if (folio->index >= ctx->dirty_index && index < ctx->dirty_end)
-+		index = ctx->dirty_end;
-+	while (index < last &&
-+	       xa_get_mark(&mapping->i_pages, index, PAGECACHE_TAG_DIRTY))
-+		index++;
-+	ctx->dirty_index = folio->index;
-+	ctx->dirty_end = index;
-+	return min_t(loff_t, (loff_t)index << PAGE_SHIFT, end);
-+}
-+
-+/*
-+ * With clusters larger than a page, a cluster can be only partly dirty while
-+ * a buffered write is still copying into it.  Return where the mapping for
-+ * the folio at @offset should end so that writeback does not allocate a
-+ * partly dirty cluster other than the folio's own, and set @zero when the
-+ * folio's own cluster has folios below initialized_size that are not dirty:
-+ * it then has to be zeroed on disk before it is mapped.
-+ */
-+static loff_t ntfs_writeback_cluster_end(struct inode *inode,
-+					 struct folio *folio, loff_t offset,
-+					 loff_t end, bool *zero)
-+{
-+	struct ntfs_inode *ni = NTFS_I(inode);
-+	u32 cs = ni->vol->cluster_size;
-+	loff_t cstart = round_down(offset, cs);
-+	loff_t cend = cstart + cs;
-+	loff_t init = round_up(ni->initialized_size, PAGE_SIZE);
-+	pgoff_t index;
-+
-+	*zero = false;
-+	if (cs <= PAGE_SIZE)
-+		return end;
-+	if (end < min(cend, init))
-+		*zero = true;
-+	for (index = cstart >> PAGE_SHIFT; !*zero && index < folio->index &&
-+	     ((loff_t)index << PAGE_SHIFT) < init; index++)
-+		if (!xa_get_mark(&inode->i_mapping->i_pages, index,
-+				 PAGECACHE_TAG_DIRTY))
-+			*zero = true;
-+	if (*zero || end < cend)
-+		return min(end, cend);
-+	return round_down(end, cs);
-+}
-+
- static ssize_t ntfs_writeback_range(struct iomap_writepage_ctx *wpc,
- 		struct folio *folio, u64 offset, unsigned int len, u64 end_pos)
- {
- 	if (offset < wpc->iomap.offset ||
- 	    offset >= wpc->iomap.offset + wpc->iomap.length) {
-+		struct ntfs_writeback_ctx *ctx =
-+			container_of(wpc, struct ntfs_writeback_ctx, wpc);
-+		struct inode *inode = wpc->inode;
-+		loff_t end = NTFS_I(inode)->allocated_size;
-+		int ntfs_iomap_flags = NTFS_IOMAP_FLAGS_WRITEBACK;
-+		bool zero = false, zero_partial, allocated;
- 		int error;
++	atomic64_add(nr_clusters, &vol->dirty_clusters);
++	spin_unlock(&vol->cluster_count_lock);
  
--		error = __ntfs_write_iomap_begin(wpc->inode, offset,
--				NTFS_I(wpc->inode)->allocated_size - offset,
--				IOMAP_WRITE, &wpc->iomap,
--				NTFS_IOMAP_FLAGS_WRITEBACK);
-+		end = ntfs_writeback_run_end(inode, folio, offset, len, end,
-+					     &zero_partial, &allocated);
-+		/* an allocated run is mapped whole, nothing gets allocated */
-+		if (!allocated) {
-+			end = offset + min_t(u64, end - offset,
-+					     NTFS_WRITEBACK_MAP_MAX);
-+			end = ntfs_dirty_range_end(ctx, folio, end);
-+			end = ntfs_writeback_cluster_end(inode, folio, offset,
-+							 end, &zero);
-+		}
-+		if (zero || zero_partial)
-+			ntfs_iomap_flags |= NTFS_IOMAP_FLAGS_ZERO_NEW;
-+		error = __ntfs_write_iomap_begin(inode, offset, end - offset,
-+						 IOMAP_WRITE, &wpc->iomap,
-+						 ntfs_iomap_flags);
- 		if (error)
- 			return error;
- 	}
-diff --git a/fs/ntfs/iomap.h b/fs/ntfs/iomap.h
-index 12721eda51b..46029fcbb4f 100644
---- a/fs/ntfs/iomap.h
-+++ b/fs/ntfs/iomap.h
-@@ -17,6 +17,20 @@ DECLARE_IOMAP_ITER_NEXT(ntfs_seek_iomap_next);
- DECLARE_IOMAP_ITER_NEXT(ntfs_page_mkwrite_iomap_next);
- DECLARE_IOMAP_ITER_NEXT(ntfs_dio_iomap_next);
- extern const struct iomap_writeback_ops ntfs_writeback_ops;
-+
+ 	return nr_clusters;
+ }
+@@ -3010,6 +3027,7 @@ static int ntfs_init_fs_context(struct fs_context *fc)
+ 	NVolSetCaseSensitive(vol);
+ 	init_rwsem(&vol->mftbmp_lock);
+ 	init_rwsem(&vol->lcnbmp_lock);
++	spin_lock_init(&vol->cluster_count_lock);
+ 	mutex_init(&vol->volume_label_lock);
+ 
+ 	fc->s_fs_info = vol;
+diff --git a/fs/ntfs/volume.h b/fs/ntfs/volume.h
+index ed5c0ccb9cd..d9edb7201c3 100644
+--- a/fs/ntfs/volume.h
++++ b/fs/ntfs/volume.h
+@@ -89,6 +89,8 @@
+  * @bad_clusters: Number of clusters recorded in $BadClus:$Bad.
+  * @free_mft_records: Track the free mft records.
+  * @dirty_clusters: Number of clusters that are dirty.
++ * @cluster_count_lock: Serializes changes of @free_clusters and
++ *		@dirty_clusters, so that a reservation sees both in one state.
+  * @sparse_compression_unit: Size of compression/sparse unit in clusters.
+  * @lcn_empty_bits_per_page: Number of empty bits per page in the LCN bitmap.
+  * @precalc_work: Work structure for background pre-calculation tasks.
+@@ -163,6 +165,7 @@ struct ntfs_volume {
+ 	atomic64_t free_clusters;
+ 	atomic64_t free_mft_records;
+ 	atomic64_t dirty_clusters;
++	spinlock_t cluster_count_lock;	/* free_clusters, dirty_clusters */
+ 	u8 sparse_compression_unit;
+ 	unsigned int *lcn_empty_bits_per_page;
+ 	struct work_struct precalc_work;
+@@ -266,14 +269,18 @@ static inline void ntfs_inc_free_clusters(struct ntfs_volume *vol, s64 nr)
+ {
+ 	if (!NVolFreeClusterKnown(vol))
+ 		wait_event(vol->free_waitq, NVolFreeClusterKnown(vol));
++	spin_lock(&vol->cluster_count_lock);
+ 	atomic64_add(nr, &vol->free_clusters);
++	spin_unlock(&vol->cluster_count_lock);
+ }
+ 
+ static inline void ntfs_dec_free_clusters(struct ntfs_volume *vol, s64 nr)
+ {
+ 	if (!NVolFreeClusterKnown(vol))
+ 		wait_event(vol->free_waitq, NVolFreeClusterKnown(vol));
++	spin_lock(&vol->cluster_count_lock);
+ 	atomic64_sub(nr, &vol->free_clusters);
++	spin_unlock(&vol->cluster_count_lock);
+ }
+ 
+ static inline void ntfs_inc_free_mft_records(struct ntfs_volume *vol, s64 nr)
+@@ -300,17 +307,35 @@ static inline void ntfs_set_lcn_empty_bits(struct ntfs_volume *vol, unsigned lon
+ 
+ static __always_inline void ntfs_hold_dirty_clusters(struct ntfs_volume *vol, s64 nr_clusters)
+ {
++	spin_lock(&vol->cluster_count_lock);
+ 	atomic64_add(nr_clusters, &vol->dirty_clusters);
++	spin_unlock(&vol->cluster_count_lock);
+ }
+ 
+ static __always_inline void ntfs_release_dirty_clusters(struct ntfs_volume *vol, s64 nr_clusters)
+ {
++	spin_lock(&vol->cluster_count_lock);
+ 	if (atomic64_read(&vol->dirty_clusters) < nr_clusters)
+ 		atomic64_set(&vol->dirty_clusters, 0);
+ 	else
+ 		atomic64_sub(nr_clusters, &vol->dirty_clusters);
++	spin_unlock(&vol->cluster_count_lock);
+ }
+ 
+-s64 ntfs_available_clusters_count(struct ntfs_volume *vol, s64 nr_clusters);
 +/*
-+ * Writeback context of ntfs_writepages(), the only user of
-+ * ntfs_writeback_ops.
++ * Allocate reserved clusters: they stop being free and reserved in one
++ * step, so the free clusters others see do not drop meanwhile.
 + */
-+struct ntfs_writeback_ctx {
-+	struct iomap_writepage_ctx wpc;
-+	/*
-+	 * The folios from dirty_index up to dirty_end were dirty when
-+	 * ntfs_dirty_range_end() looked at them.
-+	 */
-+	pgoff_t dirty_index;
-+	pgoff_t dirty_end;
-+};
- extern const struct iomap_write_ops ntfs_iomap_folio_ops;
- ssize_t ntfs_file_buffered_write(struct kiocb *iocb, struct iov_iter *from);
- extern int ntfs_dio_zero_range(struct inode *inode, loff_t offset, loff_t length);
++static inline void ntfs_take_reserved_clusters(struct ntfs_volume *vol,
++					       s64 nr_clusters)
++{
++	spin_lock(&vol->cluster_count_lock);
++	atomic64_sub(nr_clusters, &vol->free_clusters);
++	atomic64_sub(nr_clusters, &vol->dirty_clusters);
++	spin_unlock(&vol->cluster_count_lock);
++}
++
++s64 ntfs_reserve_clusters(struct ntfs_volume *vol, s64 nr_clusters,
++			  bool partial);
+ s64 get_nr_free_clusters(struct ntfs_volume *vol);
+ #endif /* _LINUX_NTFS_VOLUME_H */
 
 -- 
 2.56.1
