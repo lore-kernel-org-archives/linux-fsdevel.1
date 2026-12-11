@@ -1,71 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.31.204.67
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797019824;
-	b=07FPPPORzfIt4G7402/nxl5VndelGcZIB0y6E/fapaykZUqy8/SbFXI+my8B9jK87o1T
-	 C3UvtC+cvNG2ZxTeNA7Aseve4P6+2wLk+bm5JoiF/Hwvx+ZIEFhsG2EfyWQgwVWxrCTjl
-	 olGLcYQtiTHF3Ny4Qm6LtcEu6ho8WVgFkWMm8ncAJvvEuZ4oZvcbePZrHeM0Ssu4VgaGv
-	 6sps5GeowMmS4LIDdKxDRI7URIlqBbi+89cEGfOb4RKemp1b/HHZ565BSLGYEMzIyv6Ne
-	 EFbxudJvgfiqLm3IzbtkixLMscMm4+TNKl5ctmKgxnNTYu2V5tEjtusPI1iH/4/x4jg==
+	t=1797020988;
+	b=f7LKU7aoynjEzAgfUmSqbl13fWlQxRLK3C1Kj38el97tH+VbEhPujMMPcQObFfPmLtke
+	 N1rvSncC2kfjR71lyuU3JrP5kb+Q6qBaVT1mAxnh8CVu980Wrc/87lUw0P8j60Rt56M7t
+	 +GEEodAqXDtLJe3GtMdegPKoHamXse0b2OYwoi8bNSCn5bdzIyYOXJ3eoaqenickP6ts2
+	 qtVx/NO0Mf/oV2FQLzn+Rme/yaHG1j1xxnqPMPpG4yJ3QQHJlp2tC5Ca0WL6OSOUWsBf/
+	 FhjzrHISbonVIL8nnFdK/V6NQcyHYLdDGqu40rmryVw77j3YUpcbqXowRG4LPsvXF7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797019824;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=hwoLTWWFPSEGtQJ4lANJOPBYIinDEVb83tvMhbVPW+U=;
-	b=47iotum4QeVUYIeJAtGIx7kYgoDyAB/TpVmJddyInAUkChcsf1CH/h2m70reQBdeVgeF
-	 NlOCetcwOtAKWu/F46DI3QjwfXTa6LIv1ubD+VVZGJul5P3HJLgl5Oq12rMBZCwaxi9sw
-	 qGHSQVnOgedwJ16wmY6kLILc44X/WsaWog70AyzioXxmL/haRVmvcYqu4RrQDcp5++NIs
-	 NijjkNy/uoZoAWumhgove2w//TP7ul1NTkQOnEqVM/s1oej4tLeZsIgHd4/OTpSJYJs2c
-	 dbB7j+vI1fV4PyFwSdcgquO8Ln5rQ53a2IFqjsSIHv+W94D0iiZ6Sif7AXTKwIzrhFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020988;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
+	 X-Rspamd-Action:X-Spamd-Bar:X-Rspamd-Queue-Id:X-Spam-Status;
+	bh=/n1MR9IuonLOzFiG7qiC0j1Ml+J3+fMPyFOZdSGxcJA=;
+	b=vXAG/asoA1jTHMZrpc2Xs8v0cuHbBl9Xs4dS6O2ffEe5UWMbAUcDGJ38O28Fziivdma2
+	 0uBVb8UVbPHNtBqdBjEgyiKL/iWfjUMyukX6iDbbscsn0VdLMgMef/pA/JAKSkkBZAXaT
+	 cS6rGobe1LgeE5mraC6Hy4WcscELG41vrrt2CfFqoKZ7EWr5wuM5OvdqukoocpTAnw6fa
+	 2h6uZ6+t78QP0rIfCGI4iqN9BCN8OWUNgetbQL4zus3sRhTdRxzunZJ0wJykNYhmTZFkN
+	 tyuutq74NoTdH2RfnfuipUz74LgqlknRkcGa3ipMlCQrlndFz4WwgDWJmKaEDJ1meDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uziN462L;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=nic.cz;
+	spf=pass smtp.mailfrom=nic.cz;
+	dkim=pass header.d=nic.cz header.i=@nic.cz header.a=rsa-sha256 header.s=default header.b=FAMfA9+9;
+	arc=none smtp.remote-ip=217.31.204.67
+Received: from mail.nic.cz (mail.nic.cz [217.31.204.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D8B606A31A;
-	Fri, 11 Dec 2026 20:10:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D8B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E302606A31A
+	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 20:29:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E302606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nic.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nic.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uziN462L
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=hwoLTWWFPSEGtQJ4lANJOPBYIinDEVb83tvMhbVPW+U=; b=uziN462LwJIPTyZuZcnxF2c2+f
-	d8xBpxsTn2Gb4iM4KCsoDYytmZ/aJiOZmSe/enZs/dJmEhm8C4yR4iLddtEDr+87MCKXxejWL0b+B
-	TAmVjbVskpi7CO6AzxVoqXvggSZOPoS44F9lus6pC8g/nURQVMPnVXFwiGSzb2klJM8CW58TdJSrH
-	yKRliD5DGB4IRf7umSZ8AXQTBeWMMZWjXwZjjY7yzuohUlUmceesRIRWibzqC4gc48YZASMbbmaoG
-	k0N2RWOVO0sFjhEZU8up+pcg4fCwquNl/rHrk3YMoxKGf2vSu1M/zqR0C3DQ0PAlyJZaeflZlO7pd
-	5MqEp2Ow==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc6wc-00000001syk-2koZ;
-	Fri, 11 Dec 2026 20:10:18 +0000
-Date: Fri, 11 Dec 2026 15:10:14 -0500
-From: "Liam R. Howlett (Google)" <liam@infradead.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org, 
-	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, kasong@tencent.com, 
-	rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, 
-	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, cgroups@vger.kernel.org, 
-	jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
-Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
- after MADV_FREE
-Message-ID: <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
- <20261209183228.1312235-2-liam@infradead.org>
- <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
- <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
- <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=nic.cz header.i=@nic.cz header.a=rsa-sha256 header.s=default header.b=FAMfA9+9
+Received: from yumeko (unknown [IPv6:2a02:e98:80:1610:aef2:3cff:fea2:5ecb])
+	by mail.nic.cz (Postfix) with ESMTPSA id C93401C1140;
+	Fri, 11 Dec 2026 21:29:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nic.cz; s=default;
+	t=1797020985;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/n1MR9IuonLOzFiG7qiC0j1Ml+J3+fMPyFOZdSGxcJA=;
+	b=FAMfA9+95u6EgYu6Mg3gVRKjwxG8574QcmytJo2igsQLVVplmh0+Frn3GUr6Y0FIv04g5k
+	k/cz+QTYYbM0Y2lUDeCu5ZpC+gKWp8CM+GnBrq9UoshNgnwIP3O5N+4xO2iHLz54lpX8uz
+	ZoF0teQ9mHIQ62MejJKf8bJVIzmRbCY=
+Authentication-Results: mail.nic.cz;
+	auth=pass smtp.auth=erin.kalouskova@nic.cz smtp.mailfrom=erin.kalouskova@nic.cz
+From: =?UTF-8?q?Erin=20Kalouskov=C3=A1?= <erin.kalouskova@nic.cz>
+To: Christian Brauner <brauner@kernel.org>,
+	viro@zeniv.linux.org.uk,
+	jack@suse.cz
+Cc: linux-fsdevel@vger.kernel.org
+Subject: [PATCH] fs: introduce explicit STATMOUNT_BY_NS_FD flag
+Date: Fri, 11 Dec 2026 21:28:59 +0100
+Message-ID: <20261211202902.344975-1-erin.kalouskova@nic.cz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210-behandelbar-skifahren-gesegelt-b6f675f6e8c9@brauner>
+References: <20261210-behandelbar-skifahren-gesegelt-b6f675f6e8c9@brauner>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -75,57 +69,29 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [1.97 / 16.00];
+	MID_CONTAINS_FROM(1.00)[];
+	R_MIXED_CHARSET(0.56)[subject];
+	R_MISSING_CHARSET(0.50)[];
+	MIME_GOOD(-0.10)[text/plain];
+	BAYES_SPAM(0.01)[49.26%];
+	MIME_TRACE(0.00)[0:+];
+	ASN(0.00)[asn:24641, ipnet:2a02:e98::/32, country:CZ];
+	LOCAL_OUTBOUND(0.00)[];
+	TO_DN_SOME(0.00)[];
+	ARC_NA(0.00)[];
+	RCVD_COUNT_ZERO(0.00)[0];
+	DKIM_SIGNED(0.00)[nic.cz:s=default];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCPT_COUNT_THREE(0.00)[4];
+	FROM_HAS_DN(0.00)[]
+X-Rspamd-Server: mail
+X-Rspamd-Action: no action
+X-Spamd-Bar: +
+X-Rspamd-Queue-Id: C93401C1140
 
-On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
-> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
-> > On 26/12/10 01:02PM, David Hildenbrand (Arm) wrote:
-> >>> index 66600e82605c2..35f2c7f2693c6 100644> --- a/mm/madvise.c
-> >>> +++ b/mm/madvise.c
-> >>> @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
-> >>>  		return -EINVAL;
-> >>>  }
-> >>>  
-> >>> +/*
-> >>> + * madvise_unfree_folio() - Mark an anonymous folio dirty so reclaim keeps it.
-> >>> + * @folio: The folio
-> >>> + *
-> >>> + * Note: MADV_FREE may still have the folio in a per-CPU batch, so it is
-> >>> + * marked even if it is not lazyfree yet.
-> >>> + */
-> >>> +static void madvise_unfree_folio(struct folio *folio)
-> >>> +{
-> >>> +	if (!folio_test_anon(folio))
-> >>> +		return;
-> >>> +
-> >>> +	if (!folio_test_dirty(folio))
-> >>> +		folio_mark_dirty(folio);
-> >>
-> >> Marking the PTE dirty might be cheaper. Any reason we go straight to the folio?
-> >>
-> > 
-> > It is, sometimes, but not with threads.  As ASCII tables are awesome, I
-> > will now use one.
-> > 
-> >                                pte dirty   folio dirty   folio dirty
-> >                                                           + patch 5
-> >     64K                              922           683           490
-> >     1M                              2902          6493          4089
-> >     16M                            38996        102127         62346
-> >     64K, 3 other threads           10303          1377          1003
-> >     1M,  3 other threads           12191         11341          7440
-> >     16M, 3 other threads           65322        139170         87777
-> > 
-> > 
-> > 
-> > The pte is cheaper for a large buffer in a single threaded task, but it
-> > costs a TLB flush on the next MADV_FREE. 
-> 
-> You'd assume that if you unfree that you actually want to use it and write to it? :)
+Here I made patch (hopefully) implementing this. I am not experienced with Linux kernel deveolpment,
+this is my first patch I send somewhere, sorry if I didn't get some conventions right.
 
-I guess if you want to use it instead of make better numbers for ASCII
-tables.. ;)
-
-Thanks!
