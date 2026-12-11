@@ -1,102 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014059;
-	b=wsKLSSthhR48oTmtz+jtrYwZndgTAaFy+264y5DOmH5J4UAAPJnvZ8as/LxjSGjzqlJY
-	 IPkjnpWCh2pR83ouDDiQmO3/JU7ucMG+d2boOJzelSIkZnY5btqzIkqLDMVRAq+q4Rltx
-	 yOQniRhoBVKmR4FKpmeSIKwqc+bcjDPsquI6xYRM2/d95sYfUa6UOzJl7h2f7gVd5sSaD
-	 vXd3oQeGQDCHsZR98lVYmgjOae3syX/5cz13s71cZMJqELD/AOy0MnZXwDrty4BD4ZCa7
-	 rJKd2ypIexAzWEwB3jSv2qjKe1yJRLPly+J9PnQCXBQQA23AQVHO7mxcoqRHOw/NL0g==
+	t=1797018026;
+	b=Wqs9ukFB3GMWpqcyO2tJ6F/vVWADyE1siOd+o0qmt5PgLoUeGC5sP+5TzBQyvjFTCuz8
+	 kZ7Qm2RCtoDiOqU8XnguwA+BSfNtb8bc7TgHvRRL9nhpYuefGx68QEZ5AS05cIihv8Oc1
+	 uCaZsX6jbhsZlYyqSjHAJLyiyixE+KTjz3dvfOnjNmIZkbR/oxdFYNd3kk8kkDUnk5K1o
+	 MkMChVStBShAwh8tTVPSEl7sUeWHkIarZlnPcgayIkExrjIBhZGaulx6n+SHVov7fmBs+
+	 u0cULggflHtc/RnBrLZx79UK+B/UsqAlhG4WTKsaik5VrYJ7D7THIMPOPh1Uk6Ip2mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014059;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=Hs7OFyeJha/XDwRp002veTm8jbN9exuKeHQCFxPhrIo=;
-	b=Ts+k/now/mg8GUViR1NAhLOCNehRLpjAW6iKbPT/fzfXCLHOL6wDyqyv/k6gtqC4LIvC
-	 arv61jijRTaQTbWWU7/r4SjIt+h96jd3ewoJCKl5W4DdYlLnZ/GDSy/jzJNQtGJkSwmQF
-	 /56kZjtbkV7hHc2ktQK4ip2lH1wVmXuDwSIKwVUpSMBVySBPwP2feMqDhek/Z6ZtzX2fp
-	 9FaISVe9rghi8OQ95WobbGvGGmQtnvf8Uo2w07YEkFAzvHFST/iBj3x0MpPxtF8LT3th5
-	 E2bi5G9DhJc+EngmAVF6PxYf5p5G67Cg0rtXHlmnQR3680457q0pb5bOWBLQPZv28Ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018026;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=slohvWu06bT4bLUzblkG1XuVhBDHXVHmtgSuYNOyp84=;
+	b=1vqegfKQviDepFLzwgyD+ToOyX2aHcB3/2B82+v6S6/iVIgENZfED9jULD6dxyD4f837
+	 SVnJYFl/W8Sqz0Ws+wdQx1MiZ95wC8q5gus4KqAxBlz8awtwwL0ernSX3Bg0aG9S4c1SQ
+	 NdAmWt7VhJSQl4u9djGE+rl1E6XYghnXZThi5kfo+PWsMlXTp5cb9Z13lexQHN8N3Ajcw
+	 nw/Nvzwis6HE1L2HfKviPPzQlBV/bOETTZ0NXebC6hvIKWVYGanyfCtWWFVvXlQoyKNmz
+	 kW1jAHQL72pQfMLjzNLeDYPZ3RzvNpjY87AuHHqXNIsnYw5TiFxo4WOpDa8MPJDQHTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=f0Nlzr34;
-	arc=none smtp.remote-ip=209.85.128.180
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWkLYTnu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 411F2606A33E
-	for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 18:34:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 411F2606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA89D606A329;
+	Fri, 11 Dec 2026 19:40:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=f0Nlzr34
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b4d543b6b6so8567897b3.3
-        for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 10:34:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797014058; x=1797618858; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Hs7OFyeJha/XDwRp002veTm8jbN9exuKeHQCFxPhrIo=;
-        b=f0Nlzr34jE+BOHua1tGnOIhKqJyXxO6eillnXYuu4WvTXWg1O7CeD6GVPpDGwDf/+K
-         m+f8UQNIGu8QWb4/mCDH5Blw8/U7ng8vcanLiOu1V42jK9+RlvPhmIRdop6vXc6Edwxa
-         p7qbC9bcXtwmtTb67m2Ggm+R3bUp5x5V5/Z6o=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797014058; x=1797618858;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Hs7OFyeJha/XDwRp002veTm8jbN9exuKeHQCFxPhrIo=;
-        b=zzKATe9x9D8dDMf8B3dT2Wf9XLj2RBvmGI/+karK9wQVVsnTM74NDicDEbWTAlr99f
-         d/L5ap9qkDClUFLeV/XILwR5qKHZubDkbzxvne9WtJ0oIcc00HWg6OvzHyP116oR1hhN
-         0t7EERvOV9vc9DcGEhERvMCEPwn+bxQboAtDWfrj0cy6wwPsH65xbM7Qf/+NBH+Lim7b
-         v+e96thIEEauUM07UMpFimv/zgwUASVxvk6EXA6s90G9KSMRyQg43AtVy1b0YwvD4F5R
-         MYH0crPy1xkiPRBwPmbXrysuUFc6rHmExkH1uLlJv+6rxLqaKuweLfQd5KG4v7J1zL8V
-         WZSg==
-X-Forwarded-Encrypted: i=1; AL+hErE+fymwePhQExPRLgIMS4qGSTm3OxRxuFsbdMp/ysEEGyUzkkl7jG+8UZSNnHIvP6aLbQktCAWrBDpmtb+4@vger.kernel.org
-X-Gm-Message-State: AB4q+uHs/HA12/YHxIdPZkaIiz9iGwNIXfKvOAK1EK7rgrwa8P4EnMoM
-	MjLFk8+lRGehl2rGIXyKyctPW8y3QLwe/B8V4x8AQnYxzExvnx/nikwVcUIseI5rjNM=
-X-Gm-Gg: AZFdTZdII66cnXaEyc+NJk93FuoKDDFIwHJfTnujqpTCBOpsbSWiW4z1O5aTCakXCXP
-	3sBYctq/OY3t7JHmYt1y5xW2mbX7J8b4bSKKQtZzORI2RL6Ns+3S3QqndMu4w3+wmxlKeECt79g
-	5kaLKUkmVDcyMctQyLGpZJcEsrKTXQbxCRH0I2GniXztNLNGRSMx407kMNLqcn3oxh/PT1kpTEt
-	9c4rNdUIe9XUAdstgOOvUd/dc/ztBHnEPuf5kAWfjbQ9+SClsfHO/ByFCgGLE/rTXh9yBB9KiEQ
-	mBXKbNqO0UNpXbZ/Sr6wobqxvG6QkFStNlo3TeWojRlVkWy+kMjUjZ6FH+H1de5I8995WsKNQuZ
-	B8oaa9TvQ0gr7w8BB3iG32FakwA1zDkKvKv64wm/I/d8iaOhu2EwCGt/8p584q5TH0c17QzpMbq
-	DBqS7nMGPhrb2HNToKatSP4QEC2SSzB2/9Fv2fbFVIFDqGSRm3+AyovwGWvSETTCnBg39hDlchR
-	N1zqM3CcXiW9HxuBqfCh/BtsNFkK3hxta7Fr+591hmmc28TWe463IUeTHxAXD/hFUsyro3FivWf
-	EX3+kNN4X27NgsyOXxi3vFbnboDCDhYReiIADXtcBCZUwd17xyT+G6j/n/3SNJ/wF3rOZhlIqKj
-	G4VwPICnptZTv+TUAfpLFsGBIglBXJD3x1fBwGORDkLtrbkppU9ecq2z+HplFoCTEGxvZ1NvTo2
-	ybIt2+kEl/zaOzSWheBIJSaFGN2yqG3GyC/BZBFBfgSYYy+TWDwpARbXQjhCmfOraQJrWOij/eo
-	Xe2A5lExdkDNkNzPBkEFhOALab1nc/BuVXBEzXM
-X-Received: by 2002:a05:690c:85:b0:8b1:3707:86a7 with SMTP id 00721157ae682-8b75eb0b915mr21353187b3.83.1797014058138;
-        Fri, 11 Dec 2026 10:34:18 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ec1ca10sm13803287b3.44.2026.12.11.10.34.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 10:34:17 -0800 (PST)
-Date: Fri, 11 Dec 2026 13:34:16 -0500
-Message-ID: <503f061c416eb822b051dc2e8607954970c8c6e7.1797013080.git.chris@chrisdown.name>
-In-Reply-To: <cover.1797013080.git.chris@chrisdown.name>
-References: <cover.1797013080.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v2 1/2] docs: filesystems: proc: Document the nbcon flag in
- /proc/consoles
-To: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
-    Randy Dunlap <rdunlap@infradead.org>,
-    linux-doc@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    linux-fsdevel@vger.kernel.org,
-    Petr Mladek <pmladek@suse.com>,
-    John Ogness <john.ogness@linutronix.de>,
-    printk@lists.linux.dev,
-    kernel-team@meta.com,
-    Andy Shevchenko <andriy.shevchenko@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWkLYTnu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD3FA1F01562;
+	Fri, 11 Dec 2026 19:40:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797018026;
+	bh=slohvWu06bT4bLUzblkG1XuVhBDHXVHmtgSuYNOyp84=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SWkLYTnurkCS+eB/DB30Eg+0SEj978rW/uVL7S2a01g8hXi2XViy5KwM7LY7T1+XW
+	 IqOnLEGms8MEEPhAehK2RExXbOYQ/P8J37gvvaWDamTLvtyok/rqRNU3n/4oD/ZUNU
+	 6FErZC84ByTlOIo5++iOCXfbHtoBIKKZFxBXVc8zygbsL31CLERrZaQZKUrHe+UJMD
+	 uiQ5cLJiFvhdyYvVb4xM3OWFX8xPjCybw7MI0Z8oGDcFT6yUrA2EFLc1ws7v+5uWxs
+	 uhSK6mNvRL4EuC1Rc955Wkb1WTt4evXadAYbjWyVwy6tExz8mf+eK1zik+1n/iuBlX
+	 by7O1nODQoYnQ==
+Date: Fri, 11 Dec 2026 19:40:24 +0000
+From: Harry Yoo <harry@kernel.org>
+To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+Cc: Salvatore Dipietro <dipiets@amazon.it>, linux-kernel@vger.kernel.org, 
+	hch@infradead.org, abuehaze@amazon.com, Andrew Morton <akpm@linux-foundation.org>, 
+	alisaidi@amazon.com, blakgeof@amazon.com, brauner@kernel.org, dgc@kernel.org, 
+	dipietro.salvatore@gmail.com, djwong@kernel.org, hannes@cmpxchg.org, 
+	Brendan Jackman <brendan.jackman@linux.dev>, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-xfs@vger.kernel.org, mhocko@suse.com, ritesh.list@gmail.com, rvvandan@amazon.com, 
+	stable@vger.kernel.org, surenb@google.com, vbabka@kernel.org, willy@infradead.org, 
+	ziy@nvidia.com, David Hildenbrand <david@kernel.org>, 
+	Christoph Hellwig <hch@lst.de>, Dmitry Ilvokhin <d@ilvokhin.com>, usama.arif@linux.dev
+Subject: Re: [PATCH v6] mm/page_alloc: avoid direct reclaim and compaction
+ for costly __GFP_NORETRY allocations
+Message-ID: <axxBod5DSY2KjXoV@thinkstation>
+References: <20261001082152.2879289-1-dipiets@amazon.it>
+ <aw12ZA6QugnWNSnX@thinkstation>
+ <axHjfsDZpq0Oj3-W@shutemov.name>
+ <axK6nSmiF7FYG4kM@thinkstation>
+ <axNCXqd77MnUVhlO@shutemov.name>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -108,48 +70,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+In-Reply-To: <axNCXqd77MnUVhlO@shutemov.name>
 
-Since commit c83a20662dd0 ("proc: Add nbcon support for
-/proc/consoles"), /proc/consoles shows an N among the flags of an nbcon
-console, but the table in proc.rst was never updated. Let's do so.
+On Fri, Dec 04, 2026 at 02:45:51PM -0800, Kiryl Shutsemau (Meta) wrote:
+> On Fri, Dec 04, 2026 at 01:12:34PM +0000, Harry Yoo wrote:
+> > On Thu, Dec 03, 2026 at 02:05:24PM -0800, Kiryl Shutsemau (Meta) wrote:
+> > > On Mon, Nov 30, 2026 at 01:27:02PM +0000, Harry Yoo wrote:
+> > > > > @@ -4802,6 +4802,18 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+> > > > >  	bool can_retry_reserves = true;
+> > > > >  	unsigned long alloc_start_time = jiffies;
+> > > > >  
+> > > > > +	/*
+> > > > > +	 * Costly __GFP_NORETRY callers have a cheap fallback, so don't stall
+> > > > > +	 * them in reclaim or compaction. __GFP_THISNODE callers are exempt.
+> > > > > +	 */
+> > > > > +	if (costly_order && (gfp_mask & __GFP_NORETRY) &&
+> > > > > +	    !(gfp_mask & __GFP_THISNODE))
+> > > > > +		gfp_mask &= ~__GFP_DIRECT_RECLAIM;
+> > > > 
+> > > > Does this apply when the order is not costly but reclaim_compact_order
+> > > > is promoted to a costly order by defrag_mode?
+> > > 
+> > > No, the check uses the request order and the promotion happens later.
+> > > 
+> > > I think the question is whether, under defrag_mode, a __GFP_NORETRY
+> > > request whose reclaim and compaction get promoted to pageblock_order
+> > > should skip direct reclaim like a costly one does.
+> > 
+> > Yes, that's what I meant. Thanks.
+> > 
+> > > Such a request of order 1-3 currently compacts at pageblock_order,
+> > > reclaims at pageblock_order and compacts again, then fails without
+> > > dropping ALLOC_NOFRAGMENT.
+> > 
+> > which should be avoided given the purpose of this patch.
 
-The example output also never showed the spaces for unset flags, so
-replace it with what a current kernel booted with "console=tty0
-console=ttyS0" shows.
+Hi Kiryl, sorry for the late response.
 
-Acked-by: Randy Dunlap <rdunlap@infradead.org>
-Tested-by: Randy Dunlap <rdunlap@infradead.org>
-Reviewed-by: Petr Mladek <pmladek@suse.com>
-Reviewed-by: John Ogness <john.ogness@linutronix.de>
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- Documentation/filesystems/proc.rst | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> I am not sure. I can see it both ways.
+> 
+> The request is not costly, but under defrag_mode the only way to serve
+> it is costly work: reclaim and compaction at pageblock_order. That is
+> what this patch spares costly __GFP_NORETRY requests.
 
-diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-index fa7a468e8edf..1afa607a2152 100644
---- a/Documentation/filesystems/proc.rst
-+++ b/Documentation/filesystems/proc.rst
-@@ -1670,8 +1670,8 @@ To see which character device lines are currently used for the system console
- /dev/console, you may simply look into the file /proc/consoles::
- 
-   > cat /proc/consoles
--  tty0                 -WU (ECp)       4:7
--  ttyS0                -W- (Ep)        4:64
-+  ttyS0                -W- (EC Np a)    4:64
-+  tty0                 -WU (E   p  )    4:1
- 
- The columns are:
- 
-@@ -1685,6 +1685,7 @@ The columns are:
- | flags              | * E = it is enabled                                   |
- |                    | * C = it is preferred console                         |
- |                    | * B = it is primary boot console                      |
-+|                    | * N = it is an nbcon console                          |
- |                    | * p = it is used for printk buffer                    |
- |                    | * b = it is not a TTY but a Braille device            |
- |                    | * a = it is safe to use when cpu is offline           |
+Yup.
+
+> On the other hand, non-costly requests are expected to reclaim and
+> compact. If these skip it, block device writes get order-0 folios
+> whenever no free unmovable chunk is around, even when one pass could
+> have made a whole block for them.
+
+Well, the downside is with defrag_mode non-costly unmovable allocation
+will be stuck in compaction trying to create a free pageblock even when
+there is a cheap fallback :(
+
 -- 
-2.56.1
-
+Cheers,
+Harry / Hyeonggon
