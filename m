@@ -1,49 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998980;
-	b=g7GwLxTQeV9f0KXQydI/qdXb8DZtGgDG1r+/iMBjtnPVIAcYAqCDYv0ZOSqDHWSEf+t9
-	 8QAKo64ZVJewdgcdb1qZO/aOp+y+A+UgOhJQNBg2FXPDNcskAUE289qMz1kTlfj+6hDT+
-	 0AWb0b6KdfoShnxk8KQqYbSE5AnIggIDVBzbWCmZeuakT2vYGdzS4cqaG9rUISR11L0aA
-	 x7eMW/rNqLa3O8wtUlogCoHzFZg3IQvXhzvcrgVQ9vDntaKM7zaUdWlwpjgzAAdjXdsTR
-	 Ak24HCpwoJo1bAgUaZC7hW2OXRFzaZUrZ2g6YPEjrWL3JaZDQwvEWUAvfGZgNI88bXQ==
+	t=1796999154;
+	b=igzI+GpYR3PaKMq1okGUhfqJkPUiPXenMtBnKDvnmsUhUJyYX4HX8otmnyWZBAq+d7AE
+	 KXZa+zaGe6kyRkztqkLMX+G0uUQqSqVKpIBr15RhYawjYb2BuM9vP0dfYJHVnEozOyXLj
+	 lFywfgcsBVQPx5gC9CGpxXzxPS0HaJzgVT39dFxsBNdQRKeQrdW144N63z74tPAayatSy
+	 iUXl4kyGRXPiXGEsXoegEWliv/bzbvjsGFr5dU7Ar/5x/4NV3GaXGHLnARZ98fqGLiiMF
+	 3IQl2t+Uk0XhAhlf+BeKNyq5pOy6VLRHBXncWINn7vpm36oy2JpJAfXyJcxJdDzdTYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998980;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QQxY+dRM8p3wjuwYS5lzRyHdhmR+unWPW3rw2H7+Owc=;
-	b=xwMctM1BFlqMFo5xVdExJ++FsSd8a8kR5Ljn0BjCu5Kj3lT4cCODGfhNWn5MDN60iOSp
-	 +WyHyS1usT3oDaYmZ1z6SGDJ+AOpWRy6GcXlIz3p4sejaudfAjCh7c33OYA1JqFqdFofx
-	 Viy/COam/ygiOcfJcQ9c/NivdHwzBHrnuBhJ8od4pzfoCON3s21zB8xxWWJQbdpKbdaTh
-	 pSua5kAWpALTq4QlOH+hEn66Qf28bFSvXqRFWr3SRboUZ5ToTLzW54RiGNiOAqBDpCalA
-	 4nlwF/QaBtKQ8bhpMziFp4VBEzX3K3DCYNHvM0/WIdgrhvyDoPEk2mGvDKUjWAfRxlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999154;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
+	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=8JHYiwTBquzbcVJyJ6UI9nVQWyoNRm6g4etafJt1TAM=;
+	b=ZZnsZx6H/3cVDwtM954/VNc6rv/6NoiWoPpdTPH5SN3yI2tQWvMbl7QLpVfuZ6rMqYhu
+	 WRhD0lxarbMhH+ZlBO6uy1Th/ZbVX3u5ESvbFgL/put22EMH+ZiP+mtzBoAEbHNdTvQGM
+	 7qtTtIVI7hFYKg3vAmZ9mPQ1q4YLgm/WIE/E3jUfHWozIV4eT8Uey+5oTpAM8Xr/6rkJO
+	 guzhR4dWHR9Y0HI9z40xobRejGiKcpCwjFrc+9pxvZy51s3CR5rwre1BsGhS4Xc+quE+w
+	 Xz9Hx8TogurCDtzQhMm83z9jsEsmtVaROg8cSHFRx7XqzKYAFP3pJhXziaAHGVAa9mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlLwpkOp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iOcRZ6HK;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=O6F3+eQf;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iOcRZ6HK;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=O6F3+eQf;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1AC8606A325;
-	Fri, 11 Dec 2026 14:23:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11C63606A31D;
+	Fri, 11 Dec 2026 14:25:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11C63606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlLwpkOp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B34691F0092B;
-	Fri, 11 Dec 2026 14:22:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998980;
-	bh=QQxY+dRM8p3wjuwYS5lzRyHdhmR+unWPW3rw2H7+Owc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=VlLwpkOp550zVAZPefrceYbwg7zJ4SF/txgG/bZL4mu6lhTK9dON7Fg68VFvXQ2Qf
-	 a9Jbg80GQkvtIBSdpjCpoUndYydJ6gb+vX/Wgx6R7iGjaTcD6WRdI51z3CxEUZ9b+V
-	 jiZaJOpw+9ewjb9EvsVadOWU5TPLpJdAGD2LjvYR8BbkKC5iCHrkO1UWBDiLhKf6ZP
-	 8byXZlvTQwCrnVCUAxWelxW0KDBUVOJz26+p4GwzaXKMJY5/veKUM0mQcI6/Ka2GFo
-	 ym9U4Zqf8Vx5H/bHyno9Xn3tSRy1VKxOi2muAsy5fJ8oA6PAF6RIpcFg2cjGDdS2It
-	 Y4S3gYKqG/Ruw==
-From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 11 Dec 2026 15:22:20 +0100
-Subject: [PATCH 4/5] selftests/filesystems: test walks racing
- d_invalidate()
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iOcRZ6HK;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=O6F3+eQf;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iOcRZ6HK;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=O6F3+eQf
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id BF7761F7C3;
+	Fri, 11 Dec 2026 14:25:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796999151; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8JHYiwTBquzbcVJyJ6UI9nVQWyoNRm6g4etafJt1TAM=;
+	b=iOcRZ6HKqRUpl9gmzU85z3uJ07stkOSl+rE8/zNuNxEtBllfumMfxdGkk4Rk/mGSvP9tp0
+	IgVXMSfrpXWlv4BmbEZ8Ieu9lj0dq2eLtQeUyBD5Jl21zykyr0GmXqWEguM35ao/5MRSss
+	IlNdRaQEOpRdo3j526osv/k7whZAk/M=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796999151;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8JHYiwTBquzbcVJyJ6UI9nVQWyoNRm6g4etafJt1TAM=;
+	b=O6F3+eQfkgbsvyY9jQIBBCtnnJHECTUFR1p0P+/OD1kVm8bQ7WD1UG/2nP2IZqBIdLO1BU
+	MnwSbCWi4TLlx6AA==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=iOcRZ6HK;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=O6F3+eQf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796999151; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8JHYiwTBquzbcVJyJ6UI9nVQWyoNRm6g4etafJt1TAM=;
+	b=iOcRZ6HKqRUpl9gmzU85z3uJ07stkOSl+rE8/zNuNxEtBllfumMfxdGkk4Rk/mGSvP9tp0
+	IgVXMSfrpXWlv4BmbEZ8Ieu9lj0dq2eLtQeUyBD5Jl21zykyr0GmXqWEguM35ao/5MRSss
+	IlNdRaQEOpRdo3j526osv/k7whZAk/M=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796999151;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8JHYiwTBquzbcVJyJ6UI9nVQWyoNRm6g4etafJt1TAM=;
+	b=O6F3+eQfkgbsvyY9jQIBBCtnnJHECTUFR1p0P+/OD1kVm8bQ7WD1UG/2nP2IZqBIdLO1BU
+	MnwSbCWi4TLlx6AA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 8ABAC134B2;
+	Fri, 11 Dec 2026 14:25:51 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id I/aBGO8HHGtyBQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Fri, 11 Dec 2026 14:25:51 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 07AEDCA207; Fri, 11 Dec 2026 15:25:51 +0100 (CET)
+Date: Fri, 11 Dec 2026 15:25:50 +0100
+From: Jan Kara <jack@suse.cz>
+To: Julian Sun <sunjunchao@bytedance.com>
+Cc: Zhang Yi <yi.zhang@huaweicloud.com>, linux-ext4@vger.kernel.org, 
+	Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, 
+	Jan Kara <jack@suse.cz>, Baokun Li <libaokun@linux.alibaba.com>, 
+	linux-fsdevel@vger.kernel.org
+Subject: Re: [RFC/Question] ext4: should writeback clear pre-existing dirty
+ folios in emergency state?
+Message-ID: <mahuzcnbhwemfi2ulajerjfsebmo7ktc57gojsaycxtcvbwsir@adwt4l4ygpji>
+References: <20261210121541.1588704-1-sunjunchao@bytedance.com>
+ <6a2ec228-4da0-4f46-aec9-b1205753e5d5@huaweicloud.com>
+ <5eb52846-5a3a-495e-9080-299db585e74b@bytedance.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -53,779 +116,245 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-work-mount-trap-invalidate-v1-4-09daaefa03f1@kernel.org>
-References: <20261211-work-mount-trap-invalidate-v1-0-09daaefa03f1@kernel.org>
-In-Reply-To: <20261211-work-mount-trap-invalidate-v1-0-09daaefa03f1@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: linux-btrfs@vger.kernel.org, fuse-devel@lists.linux.dev, 
- Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=21782; i=brauner@kernel.org;
- h=from:subject:message-id; bh=lH/kx1zWSbbKjLjDPB/0jjmMqYmvkTv/p6Skpin4faY=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrHAc19hMVQ5b7cvTatb88IMDgOz8bisxMqUptb
- RCyJrDiFr+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxwHNQAKCRCOsFbVPuyx
- LZwLD/0f0W85f0NgbeKicg41Z69KygBZzQjE4TyAtbUH2b/LL8ULZjtfSkD0KPap/MLRiKXMpji
- doBtpxuYOZgeCu7vvLacj/I4rHdCQ6eh6OziXDg5lmo1U6wV07D7PWbu6rbGRqZ+ewjbp1lr5jy
- 3g+NBCdLTOY5krAbS/l3ZhflyoaG3n/CYZ4c1ttN87nBbTn7CyyGmXf//yArDZND5gBK2hjANyi
- A0JdDtaUuxkmn5T4Qv1eeSbfosIJFTJmVr5EK5I42pSxkip41bCZqRjYAMBsNCZn75fHMaf+k7f
- v3HDIC+lzB+rEP7aMWYXQQZJa/MSHfWqQoSj0cafHFfoqvrqcBj/8Sjcq7Z29LgI6zGL2Y+65fG
- gnMMtBvdR0cuCSSV5ZfRb7KD1GiqFnLoqS6lEuuJCnKm+LsMICJS3AulrPwH3fR0aeFKEEA3n5v
- MDstTq1Jy5elXlXrz7Iwews4iwkmvzr2TIMl8C9S1+USZVyMh0BNiQUYo92RI/iUtkCf/idbkBi
- +cY3JaT8HJoc3/68T5eyAixsWEUDX6KPhzV6XP9tT2pjyBeIq+Odgj7a4BkvcsupD7qM2HvC2C0
- +JyaNjAxvM0pu/zNMcOYrX0r9DZFCvggtRPlE0dCCjCp5JkyaGKuiV9NuYQTD0tbEuZQXvEygYa
- Cm7OQI/55/KuXIw==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <5eb52846-5a3a-495e-9080-299db585e74b@bytedance.com>
+X-Rspamd-Queue-Id: BF7761F7C3
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-8.21 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	SEM_URIBL(3.50)[bytedance.com:email];
+	BAYES_HAM(-3.00)[100.00%];
+	SUBJECT_ENDS_QUESTION(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	BAD_REP_POLICIES(0.10)[];
+	MX_GOOD(-0.01)[];
+	TO_DN_SOME(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	R_DKIM_ALLOW(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	FROM_HAS_DN(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[8];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MISSING_XM_UA(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,suse.cz:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,bytedance.com:email]
+X-Spam-Level: 
+X-Spam-Score: -8.21
 
-Add a raw fuse server that holds a walk in the revalidation of a name
-until the mount on top of it is gone and check that the walk doesn't
-open what the mount covered when the name is:
+On Fri 11-12-26 11:40:38, Julian Sun wrote:
+> On 12/11/26 11:28 AM, Zhang Yi wrote:
+> > On 12/10/2026 8:15 PM, Julian Sun wrote:
+> >> Hi all,
+> >>
+> >> We recently ran into an issue in production where ext4 still allowed new
+> >> dirty pages to be created after turning read-only on error, which has
+> >> already been fixed upstream by Baokun Li's series [1].
+> >>
+> >> That led me to wonder about a related question: what should happen to
+> >> *pre-existing* dirty folios that are already in the page cache when ext4
+> >> enters an emergency state (EXT4_FLAGS_SHUTDOWN or EXT4_FLAGS_EMERGENCY_RO)?
+> >>
+> > 
+> > Hi Julian,
+> > 
+> > IIRC, this topic was discussed before, ext4 does this intentionally,
+> > because we wants users to be able to recover as much data as possible
+> > when the filesystem goes into emergency state. That is, users can read
+> > and back up data from the dirty pagecache, reducing the possibility of
+> > data loss. Then there was a hope to have an independent switch to let
+> > users choose to give up this part of the data, but it seems this has
+> > never been implemented. Maybe Ted and Jan can provide more details and
+> > thoughts. :)
+> 
+> Hi Yi,
+> 
+> Thanks for the explanation. That makes sense: if we cleared PG_dirty
+> and only kept PG_uptodate (as XFS/iomap currently does), kswapd could
+> reclaim those clean folios under mild memory pressure and subsequent
+> reads would silently fall back to stale on-disk data (or zeroes for
+> punched delalloc). Keeping them pinned under EXT4_FLAGS_EMERGENCY_RO
+> unless explicitly opted out is reasonable.
+> 
+> However, what about EXT4_FLAGS_SHUTDOWN? Once the filesystem enters
+> shutdown (e.g. via EXT4_IOC_SHUTDOWN or surprise device removal),
+> ext4_file_open(), ext4_file_read_iter(), ext4_file_splice_read(), and
+> ext4_file_mmap_prepare() all return -EIO directly, so users can no
+> longer read and back up those dirty folios anyway.
+> 
+> In that case, would it make sense to distinguish the two states
+> (similar to how F2FS drops dirty pages on shutdown but keeps them under
+> errors=remount-ro): clear dirty folios on EXT4_FLAGS_SHUTDOWN, while
+> keeping them pinned on EXT4_FLAGS_EMERGENCY_RO (unless an explicit
+> switch is added)?
 
-- deleted with FUSE_NOTIFY_DELETE
-- removed on the server and invalidated with FUSE_NOTIFY_INVAL_ENTRY
-- removed on the server and caught by a failed revalidation
-- caught by a failed revalidation while unlink() runs
+Yeah, so I have no problem with dropping dirty flags from folios when the
+fs is shutdown. In fact doing that from ext4_writepages() before returning
+the error would be probably the most logical and easy to implement.
 
-Also check that a mount on the root of a bind-mount of the name stays
-and that a mount on a directory that went stale and came back goes away
-once the directory goes stale again.
+								Honza
 
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- .../testing/selftests/filesystems/fuse/.gitignore  |   1 +
- tools/testing/selftests/filesystems/fuse/Makefile  |   2 +
- .../filesystems/fuse/invalidate_reval_test.c       | 690 +++++++++++++++++++++
- 3 files changed, 693 insertions(+)
 
-diff --git a/tools/testing/selftests/filesystems/fuse/.gitignore b/tools/testing/selftests/filesystems/fuse/.gitignore
-index 557330e3ec5c..5c7c9611f430 100644
---- a/tools/testing/selftests/filesystems/fuse/.gitignore
-+++ b/tools/testing/selftests/filesystems/fuse/.gitignore
-@@ -8,3 +8,4 @@ fuse_symlink_cache_test
- fuse_readdir_cache_test
- unlink_reval_test
- revive_removed_dir_test
-+invalidate_reval_test
-diff --git a/tools/testing/selftests/filesystems/fuse/Makefile b/tools/testing/selftests/filesystems/fuse/Makefile
-index dc224fb0a0f5..82f3cfb04b37 100644
---- a/tools/testing/selftests/filesystems/fuse/Makefile
-+++ b/tools/testing/selftests/filesystems/fuse/Makefile
-@@ -6,6 +6,7 @@ TEST_GEN_PROGS := fusectl_test test_syncfs
- TEST_GEN_PROGS += write_extend_eof_test
- TEST_GEN_PROGS += unlink_reval_test
- TEST_GEN_PROGS += revive_removed_dir_test
-+TEST_GEN_PROGS += invalidate_reval_test
- TEST_GEN_PROGS += fuse_acl_cache_test
- TEST_GEN_PROGS += fuse_symlink_cache_test
- TEST_GEN_PROGS += fuse_readdir_cache_test
-@@ -16,6 +17,7 @@ include ../../lib.mk
- $(OUTPUT)/write_extend_eof_test: LDLIBS += -lpthread
- $(OUTPUT)/unlink_reval_test: LDLIBS += -lpthread
- $(OUTPUT)/revive_removed_dir_test: LDLIBS += -lpthread
-+$(OUTPUT)/invalidate_reval_test: LDLIBS += -lpthread
- 
- VAR_CFLAGS := $(shell pkg-config fuse3 --cflags 2>/dev/null)
- ifeq ($(VAR_CFLAGS),)
-diff --git a/tools/testing/selftests/filesystems/fuse/invalidate_reval_test.c b/tools/testing/selftests/filesystems/fuse/invalidate_reval_test.c
-new file mode 100644
-index 000000000000..ff3140ef176f
---- /dev/null
-+++ b/tools/testing/selftests/filesystems/fuse/invalidate_reval_test.c
-@@ -0,0 +1,690 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * A name can lose its mounts in d_invalidate() before anybody called
-+ * dont_mount() on it: in a revalidation that fails because the server has
-+ * the name gone already, or for FUSE_NOTIFY_DELETE and
-+ * FUSE_NOTIFY_INVAL_ENTRY. A walk that found the name before must not step
-+ * onto what the mounts covered, and a mount on the root of a bind of the
-+ * name stays with the bind, as it does for unlink(). A name that went stale
-+ * and came back loses what was mounted on it by name since when it goes
-+ * stale again.
-+ *
-+ * A raw fuse server provides the timing. It holds the revalidation of f1
-+ * by a walker until the mounts on f1 are gone and then tells the walker
-+ * that f1 is still there, an answer it formed before. The mark is mounted
-+ * in the walker's own mount namespace.
-+ *
-+ * Requires root to mount fuse.
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <poll.h>
-+#include <pthread.h>
-+#include <sched.h>
-+#include <signal.h>
-+#include <stdatomic.h>
-+#include <stdbool.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mount.h>
-+#include <sys/stat.h>
-+#include <sys/uio.h>
-+#include <sys/wait.h>
-+#include <time.h>
-+#include <unistd.h>
-+#include <linux/fuse.h>
-+
-+#include "../../kselftest_harness.h"
-+
-+#define NR_SERVERS	4
-+#define WAIT_SECS	5
-+
-+enum {
-+	ROOT_ID = FUSE_ROOT_ID,
-+	F1_ID,		/* /f1 */
-+	D1_ID,		/* /d1, a directory */
-+};
-+
-+/* what nobody may read: the file the mark covered */
-+#define UNDER	"UNDER"
-+#define MARK	"MARK"
-+
-+static int ffd = -1;
-+static char fmnt[128], f1path[160], markpath[128], ppath[128];
-+static char d1path[160], markdir[128], pdir[128];
-+
-+static atomic_int f1_present;
-+static atomic_int walker;		/* the first lookup of f1 by this pid waits */
-+static atomic_ullong held;		/* the lookup that waits */
-+static atomic_int unlink_hook;		/* invalidate f1 while the unlink runs */
-+static atomic_int mark_pid;		/* the child with the mark */
-+
-+/* ---- the fuse server ---- */
-+
-+static void reply(uint64_t unique, int error, const void *data, size_t len)
-+{
-+	struct fuse_out_header oh = {
-+		.len = sizeof(oh) + (error ? 0 : len),
-+		.error = error,
-+		.unique = unique,
-+	};
-+	struct iovec iov[2] = { { &oh, sizeof(oh) }, { (void *)data, len } };
-+
-+	/* errors here are teardown races, the device is gone */
-+	if (writev(ffd, iov, (error || !len) ? 1 : 2) < 0)
-+		return;
-+}
-+
-+static void fill_attr(struct fuse_attr *a, uint64_t id)
-+{
-+	memset(a, 0, sizeof(*a));
-+	a->ino = id;
-+	a->nlink = 1;
-+	a->blksize = 4096;
-+	if (id == ROOT_ID || id == D1_ID) {
-+		a->mode = S_IFDIR | 0755;
-+		a->nlink = 2;
-+	} else {
-+		a->mode = S_IFREG | 0644;
-+		a->size = sizeof(UNDER) - 1;
-+	}
-+}
-+
-+static void reply_entry(uint64_t unique, uint64_t id)
-+{
-+	/* an entry timeout of 0: every ref-walk revalidates f1 */
-+	struct fuse_entry_out e = {
-+		.nodeid = id,
-+		.generation = 1,
-+		.attr_valid = 3600,
-+	};
-+
-+	fill_attr(&e.attr, id);
-+	reply(unique, 0, &e, sizeof(e));
-+}
-+
-+/* the lines of pid's mountinfo that contain s, -1 if pid is gone */
-+static int mounts_with(pid_t pid, const char *s)
-+{
-+	char path[64], line[512];
-+	int n = 0;
-+	FILE *f;
-+
-+	snprintf(path, sizeof(path), "/proc/%d/mountinfo", pid);
-+	f = fopen(path, "re");
-+	if (!f)
-+		return -1;
-+	while (fgets(line, sizeof(line), f))
-+		if (strstr(line, s))
-+			n++;
-+	fclose(f);
-+	return n;
-+}
-+
-+/* mounts of the mark in the child's mount namespace, -1 if it is gone */
-+static int marks_left(void)
-+{
-+	/* the root of a bind of the mark is the file's path in the tmpfs */
-+	return mounts_with(atomic_load(&mark_pid), " /mark ");
-+}
-+
-+static void *stat_f1(void *arg)
-+{
-+	struct stat st;
-+
-+	stat(f1path, &st);
-+	return NULL;
-+}
-+
-+static void lookup(struct fuse_in_header *ih, const char *name)
-+{
-+	int w = atomic_load(&walker);
-+
-+	if (ih->nodeid == ROOT_ID && !strcmp(name, "d1")) {
-+		reply_entry(ih->unique, D1_ID);
-+		return;
-+	}
-+	if (ih->nodeid != ROOT_ID || strcmp(name, "f1")) {
-+		reply(ih->unique, -ENOENT, NULL, 0);
-+		return;
-+	}
-+	if (w && (int)ih->pid == w &&
-+	    atomic_compare_exchange_strong(&walker, &w, 0)) {
-+		atomic_store(&held, ih->unique);
-+		return;
-+	}
-+	if (atomic_load(&f1_present))
-+		reply_entry(ih->unique, F1_ID);
-+	else
-+		reply(ih->unique, -ENOENT, NULL, 0);
-+}
-+
-+static void do_unlink(struct fuse_in_header *ih, const char *name)
-+{
-+	pthread_t t;
-+
-+	if (ih->nodeid == ROOT_ID && !strcmp(name, "f1")) {
-+		atomic_store(&f1_present, 0);
-+		/*
-+		 * f1 is gone here, the unlink isn't done yet: a lookup
-+		 * that comes in now fails the revalidation of f1 and
-+		 * d_invalidate() takes the mark before the remover gets
-+		 * to dont_mount(). The stat() itself then waits for the
-+		 * unlink on the parent's lock.
-+		 */
-+		if (atomic_exchange(&unlink_hook, 0) &&
-+		    !pthread_create(&t, NULL, stat_f1, NULL)) {
-+			pthread_detach(t);
-+			for (int i = 0; i < 400 && marks_left() > 0; i++)
-+				usleep(5000);
-+		}
-+	}
-+	reply(ih->unique, 0, NULL, 0);
-+}
-+
-+static void *server(void *arg)
-+{
-+	size_t size = FUSE_MIN_READ_BUFFER + 65536;
-+	char *buf = malloc(size);
-+	struct fuse_in_header *ih = (void *)buf;
-+	void *in = buf + sizeof(*ih);
-+
-+	if (!buf)
-+		return NULL;
-+	for (;;) {
-+		ssize_t n = read(ffd, buf, size);
-+
-+		if (n < 0 && (errno == EINTR || errno == EAGAIN || errno == ENOENT))
-+			continue;
-+		if (n < (ssize_t)sizeof(*ih))
-+			return NULL;	/* the mount is gone */
-+
-+		switch (ih->opcode) {
-+		case FUSE_INIT: {
-+			struct fuse_init_out o = {
-+				.major = FUSE_KERNEL_VERSION,
-+				.minor = FUSE_KERNEL_MINOR_VERSION,
-+				.max_readahead = 65536,
-+				.max_write = 65536,
-+				.time_gran = 1,
-+			};
-+
-+			reply(ih->unique, 0, &o, sizeof(o));
-+			break;
-+		}
-+		case FUSE_LOOKUP:
-+			lookup(ih, in);
-+			break;
-+		case FUSE_GETATTR: {
-+			struct fuse_attr_out o = { .attr_valid = 3600 };
-+
-+			fill_attr(&o.attr, ih->nodeid);
-+			reply(ih->unique, 0, &o, sizeof(o));
-+			break;
-+		}
-+		case FUSE_OPEN:
-+		case FUSE_OPENDIR: {
-+			struct fuse_open_out o = {
-+				.fh = ih->nodeid,
-+				.open_flags = FOPEN_DIRECT_IO,
-+			};
-+
-+			reply(ih->unique, 0, &o, sizeof(o));
-+			break;
-+		}
-+		case FUSE_READ: {
-+			struct fuse_read_in *ri = in;
-+			size_t len = sizeof(UNDER) - 1;
-+
-+			if (ri->offset >= len)
-+				reply(ih->unique, 0, NULL, 0);
-+			else
-+				reply(ih->unique, 0, UNDER + ri->offset, len - ri->offset);
-+			break;
-+		}
-+		case FUSE_UNLINK:
-+			do_unlink(ih, in);
-+			break;
-+		case FUSE_FLUSH:
-+		case FUSE_RELEASE:
-+		case FUSE_RELEASEDIR:
-+		case FUSE_ACCESS:
-+			reply(ih->unique, 0, NULL, 0);
-+			break;
-+		case FUSE_FORGET:
-+		case FUSE_BATCH_FORGET:
-+		case FUSE_INTERRUPT:
-+			break;
-+		case FUSE_DESTROY:
-+			reply(ih->unique, 0, NULL, 0);
-+			return NULL;
-+		default:
-+			reply(ih->unique, -ENOSYS, NULL, 0);
-+			break;
-+		}
-+	}
-+}
-+
-+static int notify(int code, uint64_t child, const char *name)
-+{
-+	struct {
-+		struct fuse_out_header oh;
-+		union {
-+			struct fuse_notify_inval_entry_out inval;
-+			struct fuse_notify_delete_out del;
-+		};
-+		char name[3];
-+	} __attribute__((packed)) msg = {};
-+	size_t arg;
-+
-+	if (code == FUSE_NOTIFY_DELETE) {
-+		msg.del = (struct fuse_notify_delete_out){
-+			.parent = ROOT_ID, .child = child, .namelen = 2,
-+		};
-+		arg = sizeof(msg.del);
-+	} else {
-+		msg.inval = (struct fuse_notify_inval_entry_out){
-+			.parent = ROOT_ID, .namelen = 2,
-+		};
-+		arg = sizeof(msg.inval);
-+	}
-+	/* the name follows the argument, with its NUL; all names are two long */
-+	memcpy((char *)&msg.inval + arg, name, 3);
-+	msg.oh.len = sizeof(msg.oh) + arg + 3;
-+	msg.oh.error = code;
-+	return write(ffd, &msg, msg.oh.len) == (ssize_t)msg.oh.len ? 0 : -errno;
-+}
-+
-+/* tell the held walker that f1 is valid */
-+static void release_walker(void)
-+{
-+	uint64_t unique = atomic_exchange(&held, 0);
-+
-+	if (unique)
-+		reply_entry(unique, F1_ID);
-+}
-+
-+/* ---- the child: the mark in a mount namespace of its own ---- */
-+
-+struct child {
-+	pid_t pid;
-+	int go;		/* parent -> child */
-+	int res;	/* child -> parent: ready byte, then the result */
-+	int err;
-+	char buf[16];
-+};
-+
-+/*
-+ * by_name: the mark on F/f1. Otherwise F/f1 bound on P and the mark on
-+ * the root of that bind. Once told to go the child opens F/f1 or P and
-+ * reports what it read.
-+ */
-+static void child_main(int go, int res, bool by_name)
-+{
-+	struct { int err; char buf[16]; } r = {};
-+	const char *path = by_name ? f1path : ppath;
-+	char c = 0;
-+	int fd;
-+
-+	if (unshare(CLONE_NEWNS))
-+		_exit(1);
-+	if (by_name) {
-+		if (mount(markpath, f1path, NULL, MS_BIND, NULL))
-+			_exit(2);
-+	} else if (mount(f1path, ppath, NULL, MS_BIND, NULL) ||
-+		   mount(markpath, ppath, NULL, MS_BIND, NULL)) {
-+		_exit(2);
-+	}
-+	if (write(res, &c, 1) != 1 || read(go, &c, 1) != 1)
-+		_exit(3);
-+	fd = open(path, O_RDONLY | O_CLOEXEC);
-+	if (fd < 0)
-+		r.err = errno;
-+	else if (read(fd, r.buf, sizeof(r.buf) - 1) < 0)
-+		r.err = errno;
-+	if (write(res, &r, sizeof(r)) != sizeof(r))
-+		_exit(4);
-+	_exit(0);
-+}
-+
-+static int child_start(struct child *c, bool by_name)
-+{
-+	int go[2], res[2];
-+	char ch;
-+
-+	if (pipe2(go, O_CLOEXEC) || pipe2(res, O_CLOEXEC))
-+		return -errno;
-+	c->pid = fork();
-+	if (c->pid < 0)
-+		return -errno;
-+	if (!c->pid) {
-+		close(go[1]);
-+		close(res[0]);
-+		child_main(go[0], res[1], by_name);
-+	}
-+	close(go[0]);
-+	close(res[1]);
-+	c->go = go[1];
-+	c->res = res[0];
-+	atomic_store(&mark_pid, c->pid);
-+	/* the child's own lookups of f1 are done before it says so */
-+	if (read(c->res, &ch, 1) != 1)
-+		return -EIO;
-+	return 0;
-+}
-+
-+static int child_go(struct child *c)
-+{
-+	return write(c->go, "g", 1) == 1 ? 0 : -errno;
-+}
-+
-+/* 0 once the child reported, -ETIMEDOUT if it is still in open() */
-+static int child_wait(struct child *c, int secs)
-+{
-+	struct pollfd pfd = { .fd = c->res, .events = POLLIN };
-+	struct { int err; char buf[16]; } r;
-+	int ret = -ETIMEDOUT;
-+
-+	if (poll(&pfd, 1, secs * 1000) == 1 && read(c->res, &r, sizeof(r)) == sizeof(r)) {
-+		c->err = r.err;
-+		memcpy(c->buf, r.buf, sizeof(c->buf));
-+		ret = 0;
-+	} else {
-+		kill(c->pid, SIGKILL);
-+	}
-+	waitpid(c->pid, NULL, 0);
-+	close(c->go);
-+	close(c->res);
-+	return ret;
-+}
-+
-+static int wait_held(int secs)
-+{
-+	for (int i = 0; i < secs * 100; i++) {
-+		if (atomic_load(&held))
-+			return 0;
-+		usleep(10000);
-+	}
-+	return -ETIMEDOUT;
-+}
-+
-+FIXTURE(invalidate_reval)
-+{
-+	char dir[64];
-+};
-+
-+FIXTURE_SETUP(invalidate_reval)
-+{
-+	char opts[128], xpath[160];
-+	pthread_t t;
-+	int fd;
-+
-+	if (geteuid() != 0)
-+		SKIP(return, "need root to mount fuse");
-+	if (access("/dev/fuse", R_OK | W_OK))
-+		SKIP(return, "no /dev/fuse");
-+
-+	ASSERT_EQ(0, unshare(CLONE_NEWNS));
-+	ASSERT_EQ(0, mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL));
-+
-+	strcpy(self->dir, "/tmp/invalidate_reval_XXXXXX");
-+	ASSERT_NE(NULL, mkdtemp(self->dir));
-+	ASSERT_EQ(0, mount("tmpfs", self->dir, "tmpfs", 0, "size=1M"));
-+	snprintf(fmnt, sizeof(fmnt), "%s/F", self->dir);
-+	snprintf(f1path, sizeof(f1path), "%s/f1", fmnt);
-+	snprintf(markpath, sizeof(markpath), "%s/mark", self->dir);
-+	snprintf(ppath, sizeof(ppath), "%s/P", self->dir);
-+	snprintf(d1path, sizeof(d1path), "%s/d1", fmnt);
-+	snprintf(markdir, sizeof(markdir), "%s/markdir", self->dir);
-+	snprintf(pdir, sizeof(pdir), "%s/Pdir", self->dir);
-+	ASSERT_EQ(0, mkdir(fmnt, 0755));
-+	ASSERT_EQ(0, mkdir(markdir, 0755));
-+	ASSERT_EQ(0, mkdir(pdir, 0755));
-+	snprintf(xpath, sizeof(xpath), "%s/x", markdir);
-+	fd = open(xpath, O_CREAT | O_WRONLY | O_CLOEXEC, 0644);
-+	ASSERT_GE(fd, 0);
-+	ASSERT_EQ((ssize_t)sizeof(MARK) - 1, write(fd, MARK, sizeof(MARK) - 1));
-+	close(fd);
-+	fd = open(markpath, O_CREAT | O_WRONLY | O_CLOEXEC, 0644);
-+	ASSERT_GE(fd, 0);
-+	ASSERT_EQ((ssize_t)sizeof(MARK) - 1, write(fd, MARK, sizeof(MARK) - 1));
-+	close(fd);
-+	fd = open(ppath, O_CREAT | O_WRONLY | O_CLOEXEC, 0644);
-+	ASSERT_GE(fd, 0);
-+	close(fd);
-+
-+	atomic_store(&f1_present, 1);
-+	ffd = open("/dev/fuse", O_RDWR | O_CLOEXEC);
-+	ASSERT_GE(ffd, 0);
-+	snprintf(opts, sizeof(opts), "fd=%d,rootmode=40000,user_id=0,group_id=0", ffd);
-+	ASSERT_EQ(0, mount("fuse", fmnt, "fuse", MS_NOSUID | MS_NODEV, opts));
-+	for (int i = 0; i < NR_SERVERS; i++)
-+		ASSERT_EQ(0, pthread_create(&t, NULL, server, NULL));
-+}
-+
-+FIXTURE_TEARDOWN(invalidate_reval)
-+{
-+	if (fmnt[0])
-+		umount2(fmnt, MNT_DETACH);
-+	if (self->dir[0]) {
-+		umount2(self->dir, MNT_DETACH);
-+		rmdir(self->dir);
-+	}
-+}
-+
-+enum how {
-+	NOTIFY_DELETE,		/* the server deletes f1 */
-+	NOTIFY_INVAL_GONE,	/* the server removed f1 and invalidates it */
-+	REVAL_GONE,		/* the server removed f1, a lookup notices */
-+	REVAL_UNLINK,		/* a lookup notices while unlink() runs */
-+	NOTIFY_INVAL_STALE,	/* the server invalidates f1, which stays */
-+};
-+
-+static int lose_mounts(enum how how)
-+{
-+	struct stat st;
-+
-+	switch (how) {
-+	case NOTIFY_DELETE:
-+		atomic_store(&f1_present, 0);
-+		/* -EBUSY if a mount stays on the entry, see below */
-+		return notify(FUSE_NOTIFY_DELETE, F1_ID, "f1") == -ENOENT ? -ENOENT : 0;
-+	case NOTIFY_INVAL_GONE:
-+		atomic_store(&f1_present, 0);
-+		return notify(FUSE_NOTIFY_INVAL_ENTRY, 0, "f1");
-+	case REVAL_GONE:
-+		atomic_store(&f1_present, 0);
-+		return stat(f1path, &st) && errno == ENOENT ? 0 : -EIO;
-+	case REVAL_UNLINK:
-+		atomic_store(&unlink_hook, 1);
-+		return unlink(f1path) ? -errno : 0;
-+	case NOTIFY_INVAL_STALE:
-+		return notify(FUSE_NOTIFY_INVAL_ENTRY, 0, "f1");
-+	}
-+	return -EINVAL;
-+}
-+
-+/*
-+ * The walker found f1 with the mark on it and waits in its revalidation.
-+ * Meanwhile the mark goes with f1, without dont_mount() before it. The
-+ * walk must not read what the mark covered: the mount step fails, the walk
-+ * is redone with LOOKUP_REVAL and finds f1 gone.
-+ */
-+static void walk_loses_mounts(struct __test_metadata *_metadata, enum how how)
-+{
-+	struct child c = {};
-+
-+	ASSERT_EQ(0, child_start(&c, true));
-+	atomic_store(&walker, c.pid);
-+	ASSERT_EQ(0, child_go(&c));
-+	ASSERT_EQ(0, wait_held(WAIT_SECS)) {
-+		TH_LOG("the walker never revalidated f1");
-+	}
-+	EXPECT_EQ(0, lose_mounts(how));
-+	EXPECT_EQ(0, marks_left()) {
-+		TH_LOG("the mark is still mounted on f1");
-+	}
-+	release_walker();
-+	ASSERT_EQ(0, child_wait(&c, WAIT_SECS)) {
-+		TH_LOG("open() of F/f1 did not return");
-+	}
-+	ASSERT_NE(0, c.err) {
-+		TH_LOG("read \"%s\" under the detached mark", c.buf);
-+	}
-+	EXPECT_EQ(ENOENT, c.err);
-+}
-+
-+TEST_F(invalidate_reval, notify_delete_walk)
-+{
-+	walk_loses_mounts(_metadata, NOTIFY_DELETE);
-+}
-+
-+TEST_F(invalidate_reval, notify_inval_entry_walk)
-+{
-+	walk_loses_mounts(_metadata, NOTIFY_INVAL_GONE);
-+}
-+
-+TEST_F(invalidate_reval, failed_revalidation_walk)
-+{
-+	walk_loses_mounts(_metadata, REVAL_GONE);
-+}
-+
-+TEST_F(invalidate_reval, failed_revalidation_under_unlink)
-+{
-+	walk_loses_mounts(_metadata, REVAL_UNLINK);
-+}
-+
-+/*
-+ * P is a bind of F/f1 with the mark on its root. The mark is reached by
-+ * crossing onto P, not by the name f1, so it stays when f1 goes or turns
-+ * stale, like it does for unlink().
-+ */
-+static void root_mount_stays(struct __test_metadata *_metadata, enum how how)
-+{
-+	struct child c = {};
-+
-+	ASSERT_EQ(0, child_start(&c, false));
-+	EXPECT_EQ(0, lose_mounts(how));
-+	EXPECT_EQ(1, marks_left());
-+	ASSERT_EQ(0, child_go(&c));
-+	ASSERT_EQ(0, child_wait(&c, WAIT_SECS));
-+	ASSERT_EQ(0, c.err) {
-+		TH_LOG("P: %s", strerror(c.err));
-+	}
-+	EXPECT_STREQ(MARK, c.buf) {
-+		TH_LOG("P reads \"%s\" under the mark", c.buf);
-+	}
-+}
-+
-+TEST_F(invalidate_reval, notify_delete_keeps_root_mount)
-+{
-+	root_mount_stays(_metadata, NOTIFY_DELETE);
-+}
-+
-+TEST_F(invalidate_reval, notify_inval_entry_keeps_root_mount)
-+{
-+	root_mount_stays(_metadata, NOTIFY_INVAL_STALE);
-+}
-+
-+TEST_F(invalidate_reval, failed_revalidation_keeps_root_mount)
-+{
-+	root_mount_stays(_metadata, REVAL_GONE);
-+}
-+
-+/*
-+ * The child binds the directory F/d1 on Pdir and the mark directory on the
-+ * root of that bind. Once told to go it reads Pdir/x.
-+ */
-+static void dir_child_main(int go, int res)
-+{
-+	struct { int err; char buf[16]; } r = {};
-+	char path[160], c = 0;
-+	int fd;
-+
-+	if (unshare(CLONE_NEWNS) || mount(d1path, pdir, NULL, MS_BIND, NULL) ||
-+	    mount(markdir, pdir, NULL, MS_BIND, NULL))
-+		_exit(2);
-+	if (write(res, &c, 1) != 1 || read(go, &c, 1) != 1)
-+		_exit(3);
-+	snprintf(path, sizeof(path), "%s/x", pdir);
-+	fd = open(path, O_RDONLY | O_CLOEXEC);
-+	if (fd < 0)
-+		r.err = errno;
-+	else if (read(fd, r.buf, sizeof(r.buf) - 1) < 0)
-+		r.err = errno;
-+	if (write(res, &r, sizeof(r)) != sizeof(r))
-+		_exit(4);
-+	_exit(0);
-+}
-+
-+static int dir_child_start(struct child *c)
-+{
-+	int go[2], res[2];
-+	char ch;
-+
-+	if (pipe2(go, O_CLOEXEC) || pipe2(res, O_CLOEXEC))
-+		return -errno;
-+	c->pid = fork();
-+	if (c->pid < 0)
-+		return -errno;
-+	if (!c->pid) {
-+		close(go[1]);
-+		close(res[0]);
-+		dir_child_main(go[0], res[1]);
-+	}
-+	close(go[0]);
-+	close(res[1]);
-+	c->go = go[1];
-+	c->res = res[0];
-+	return read(c->res, &ch, 1) == 1 ? 0 : -EIO;
-+}
-+
-+/*
-+ * Pdir is a bind of the directory F/d1 with the mark on its root. The
-+ * server invalidates d1, which stays: the mark stays and d1 is marked as a
-+ * name that lost its mounts. A lookup brings the same dentry back through
-+ * d_splice_alias() and a tmpfs is mounted on it by name, which clears that.
-+ * When d1 is invalidated again the tmpfs goes like any mount on a stale
-+ * name, and the mark on Pdir stays.
-+ */
-+TEST_F(invalidate_reval, revived_name_loses_new_mount)
-+{
-+	char path[200];
-+	struct child c = {};
-+	struct stat st;
-+	int fd;
-+
-+	ASSERT_EQ(0, dir_child_start(&c));
-+	ASSERT_EQ(0, notify(FUSE_NOTIFY_INVAL_ENTRY, 0, "d1"));
-+	EXPECT_EQ(1, mounts_with(c.pid, " /markdir "));
-+
-+	/* back through d_splice_alias(), then mounted on by name */
-+	ASSERT_EQ(0, stat(d1path, &st));
-+	ASSERT_EQ(0, mount("revived", d1path, "tmpfs", 0, "size=1M"));
-+	snprintf(path, sizeof(path), "%s/new", d1path);
-+	fd = open(path, O_CREAT | O_WRONLY | O_CLOEXEC, 0644);
-+	ASSERT_GE(fd, 0);
-+	close(fd);
-+	EXPECT_EQ(1, mounts_with(getpid(), " revived "));
-+
-+	ASSERT_EQ(0, notify(FUSE_NOTIFY_INVAL_ENTRY, 0, "d1"));
-+	EXPECT_EQ(0, mounts_with(getpid(), " revived ")) {
-+		TH_LOG("the tmpfs mounted on the revived d1 stayed");
-+	}
-+	EXPECT_NE(0, stat(path, &st)) {
-+		TH_LOG("a new walk still crosses onto the tmpfs");
-+	}
-+	EXPECT_EQ(1, mounts_with(c.pid, " /markdir "));
-+
-+	ASSERT_EQ(0, child_go(&c));
-+	ASSERT_EQ(0, child_wait(&c, WAIT_SECS));
-+	ASSERT_EQ(0, c.err) {
-+		TH_LOG("Pdir/x: %s", strerror(c.err));
-+	}
-+	EXPECT_STREQ(MARK, c.buf);
-+}
-+
-+TEST_HARNESS_MAIN
-
+> 
+> Looking forward to Ted's and Jan's thoughts as well.
+> 
+> > 
+> > Regards,
+> > Yi.
+> > 
+> >> Currently, both ext4_writepages() and ext4_iomap_writepages() return
+> >> -EIO/-EROFS immediately when ext4_emergency_state(sb) is set, without
+> >> clearing PG_dirty. As a result, pre-existing dirty folios cannot be
+> >> reclaimed and remain pinned in memory until all open file descriptors
+> >> are closed and the inodes are evicted. I reproduced this locally after
+> >> forced shutdown / emergency RO: large amounts of pre-existing dirty
+> >> pages stay pinned across background writeback and sync, and can trigger
+> >> memcg or system OOM under memory pressure.
+> >>
+> >> Looking at how other filesystems handle this, XFS (iomap), F2FS,
+> >> NILFS2, and Btrfs all clear dirty state rather than leaving dirty
+> >> folios pinned indefinitely:
+> >>
+> >> - XFS / iomap: xfs_vm_writepages() does not short-circuit at entry. It
+> >>   calls iomap_writepages() -> writeback_iter(), which clears PG_dirty
+> >>   before mapping; xfs_map_blocks() then returns -EIO on
+> >>   xfs_is_shutdown(), and iomap clears per-block dirty bits and calls
+> >>   mapping_set_error() while keeping PG_uptodate intact (see commits
+> >>   e9c3a8e820ed "iomap: don't invalidate folios after writeback errors"
+> >>   and 7ea1d9b4a840 "iomap: clear the per-folio dirty bits on all
+> >>   writeback failures").
+> >>
+> >> - F2FS: commit db198ae0f823 ("f2fs: drop page cache after fs shutdown")
+> >>   clears dirty data pages on f2fs_cp_error() to "mitigate memory
+> >>   pressure of whole system, in order to keep other modules working
+> >>   properly", while deliberately keeping dirty data pages in
+> >>   errors=remount-ro mode (commit b62e71be2110).
+> >>
+> >> - NILFS2: commit 8c26c4e2694a clears all dirty pages in the mapping at
+> >>   nilfs_writepages() entry when sb_rdonly(), originally because leaving
+> >>   dirty pages in RO mode led to the flusher spinning indefinitely
+> >>   ("flush kernel thread occupies 50% - 99% of CPU time; system can't be
+> >>   shutdowned without manual power switch off").
+> >>
+> >> - Btrfs: commit 9b2839451dfc ("btrfs: introduce a new shutdown state")
+> >>   deliberately checks btrfs_is_shutdown() inside cow_file_range(),
+> >>   run_delalloc_nocow(), and compress_file_range() rather than returning
+> >>   early at btrfs_writepages(), "so that dirty ranges will still be
+> >>   properly cleaned without being submitted". For metadata,
+> >>   write_one_eb() likewise clears dirty state and fails the bio
+> >>   immediately when BTRFS_FS_ERROR() is set (commit 2618849f31e7).
+> >>
+> >> By contrast, ext4 (similar to exfat and ntfs3) returns early at
+> >> writepages() entry and leaves dirty folios pinned. Notably, on ext4's
+> >> iomap writeback path, the early return in ext4_iomap_writepages() also
+> >> bypasses iomap's standard writeback-failure cleanup.
+> >>
+> >> Before writing a formal patch series, I'd like to get your thoughts on
+> >> two questions:
+> >>
+> >> 1. Policy:
+> >>    Should ext4 clear PG_dirty (while preserving PG_uptodate and
+> >>    recording the error via mapping_set_error()) for pre-existing dirty
+> >>    folios in emergency state so they become reclaimable?
+> >>
+> >>    And should EXT4_FLAGS_EMERGENCY_RO be treated the same as
+> >>    EXT4_FLAGS_SHUTDOWN, or kept distinct like F2FS? Since
+> >>    EXT4_FLAGS_EMERGENCY_RO is irreversible until unmount, pre-existing
+> >>    dirty pages can never be written back anyway; keeping PG_uptodate
+> >>    still lets users read/salvage cached data as long as memory is not
+> >>    under pressure.
+> >>
+> >> 2. Mechanism (legacy ext4_writepages() vs. ext4_iomap_writepages()):
+> >>
+> >>    a) On the iomap path, ext4_iomap_map_writeback_range() already checks
+> >>       ext4_emergency_state(sb), and ext4_iomap_writeback_range() calls
+> >>       ext4_iomap_discard_folio() on error (punching delalloc and
+> >>       clearing DISKSIZE_GROW_PENDING). So simply letting
+> >>       ext4_iomap_writepages() enter iomap_writepages() when the mapping
+> >>       still has dirty folios reuses iomap's standard error path:
+> >>
+> >>         ret = ext4_emergency_state(sb);
+> >>         if (unlikely(ret)) {
+> >>                 if (!mapping->nrpages ||
+> >>                     !mapping_tagged(mapping, PAGECACHE_TAG_DIRTY))
+> >>                         return ret;
+> >>         } else {
+> >>                 ext4_iomap_wb_submit_zeroed_eof(inode, wbc);
+> >>         }
+> >>         /* ... proceed to iomap_writepages(&wpc) ... */
+> >>
+> >>       One caveat with writeback_iter() here is that while WB_SYNC_ALL
+> >>       clears all tagged folios in one pass, WB_SYNC_NONE breaks on the
+> >>       first error and only clears one folio per writepages() call
+> >>       (which XFS also hits when folios are small or below bg_thresh).
+> >>
+> >>    b) On the legacy ext4_writepages() path, we cannot easily fall
+> >>       through into journal handle / mpage allocation, so we would need
+> >>       an explicit cleanup helper at entry, roughly:
+> >>
+> >>         while (filemap_get_folios_tag(mapping, &index, end, tag, &fbatch)) {
+> >>                 for_each_folio(folio, &fbatch) {
+> >>                         folio_lock(folio);
+> >>                         if (folio->mapping != mapping ||
+> >>                             !folio_test_dirty(folio)) {
+> >>                                 folio_unlock(folio);
+> >>                                 continue;
+> >>                         }
+> >>                         if (folio_test_writeback(folio)) {
+> >>                                 if (wbc->sync_mode == WB_SYNC_NONE) {
+> >>                                         folio_unlock(folio);
+> >>                                         continue;
+> >>                                 }
+> >>                                 folio_wait_writeback(folio);
+> >>                         }
+> >>                         if (!folio_clear_dirty_for_io(folio)) {
+> >>                                 folio_unlock(folio);
+> >>                                 continue;
+> >>                         }
+> >>                         /*
+> >>                          * Clear BH_Dirty / BH_Delay on folio buffers
+> >>                          * and release any delalloc reservations
+> >>                          * (extent status tree / s_dirtyclusters_counter).
+> >>                          */
+> >>                         mapping_set_error(mapping, err);
+> >>                         wbc->nr_to_write -= folio_nr_pages(folio);
+> >>                         folio_unlock(folio);
+> >>                 }
+> >>                 ...
+> >>         }
+> >>
+> >>       Here, would you prefer bounding the cleanup by wbc->nr_to_write
+> >>       under WB_SYNC_NONE, clearing the whole mapping in one go (like
+> >>       nilfs_clear_dirty_pages()), or something else? And should the
+> >>       legacy and iomap paths behave consistently?
+> >>
+> >> (As a side note, while investigating this I noticed that
+> >> ext4_page_mkwrite() is missing an ext4_emergency_state() check and can
+> >> still dirty folios through pre-existing writable MAP_SHARED mappings;
+> >> I will send a small standalone patch for that separately.)
+> >>
+> >> [1] https://lore.kernel.org/all/20250122114130.229709-1-libaokun@huaweicloud.com/
+> >>
+> >> Thanks,
+> >> Julian
+> >>
+> >>
+> > 
+> 
+> Thanks,
+> -- 
+> Julian Sun <sunjunchao@bytedance.com>
 -- 
-2.53.0
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
