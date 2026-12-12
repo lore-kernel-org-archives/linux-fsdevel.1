@@ -1,92 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797101576;
-	b=jivNObrRpFJnFW6fkOQRHN5iG/J+AB0fuaOblcBuRF6xjFOe3IVXNAoI653+fYPTWPFn
-	 AsRnyB2ojHP/K+GdklyUVAg+wXTdtQQ3S2RVir5uy0doLjSztMHX00BfMQYWccHHBl5ZR
-	 D3WhSU/usXi8GKwKXYryArbRGnO09BN62w/hixomJpzeGT5O/jVUYlivekvMKqQELdV1f
-	 8Fw4Ixq8AiW4vLeQdI0U0phX4vSFxY/sGYLLSNtzVS1az7sK4r/GejCJ48+U3UTXY3dNx
-	 GGrazh+DiCgYZYFsfbpa/t8g5wJn7e3Jf13mjck98Sk8TGK2flcQz2V7dRD52CkdGwg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797101576;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=bH6ZdWfOcPipozzrAnbHaIqjK+u28dgwmpwU9U5jtRY=;
-	b=ZG8kaTUgU1wFm7HKO0nOAG4ds7zwGqVwFF2rfgLIwfFO9//zKquLOtH3JoUs+0LtpPX/
-	 mIB6s3/S1Cv/nutRLxUnk3XNpJvumsfmOqgFqp7fNg9oxfCVI82ux0PW057r42nVgNj5q
-	 tP9/JkN0gD/4MV78EQBlhwOT98R+YTgeVe+W9KioN8IUrWxwZiQgpcmMbcIefyes/sr/F
-	 HMmVWKzyVDe3ydIjazmcLjCIorKSAPEfkNzkzZc/hAwLUX9Clev357QXPfLxpZIHhM/th
-	 B6rxU3uGCzdJPIdze9qWJcLgm3fuokJeTK1D18Coxh4kTO8hmxjavpSbaR05rQSktQw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KfK8nPu5;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797103694;
+	b=NUkheHhGrzSToI3YHz9LIScT+AiEyFuXRWflPAqpBobv5iqpwgwvQwB2qVSXPSeyE19L
+	 qr0HR0L//vxty6BEqSPAI8O9k+iIInjouVkUWBme7yqHBGJWHHx/4NCndN/R1IsCAZope
+	 jQVWLqTopHFpVhWz8GTgwUyWZy8w1yN/cvQCEyfafOXJG9GGEdMq22f87Qm/ZidnOGgU3
+	 ePie6HyMCLZJbgaTovU9O9TKWeBGNWFTxh0rioKbtKZHoTh/7XVRw5V0O/8+ZxcCVjWfZ
+	 M1DXe2axllGgjTgeoRBAONyFfJZbK9N9d9Yewi8367yDVk8i7XvaUBTuye2tVMa7L5w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797103694;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=byun+lmxsDtveicZOYigp+65wTP/GmLibACQxuRrRtI=;
+	b=1F0M93RB3VUCJ4weYZFKPSgUhxtlcgMxFwzSeJjmK19hjBGEuomYyvyX5FIUB9NRgaZ8
+	 4IoJ+tLLic41sG90lJPfMBiWVmFPQhpw77RhR4auqRuAoXByz1+vaqPayJjWqNPS1G2Mp
+	 WIxKjfbjb+NS5A/U5Obd4OHYceCWHY1h/TIomfA/Ny1DFSPeAS8TZZbnh5CWuv+tfzqur
+	 xLapkLJi2oGdbfjaoquXVXsn+pgTsIBSRey4oJYYbPskrE2N1s6oUk1XrY1+0VjVyzOI0
+	 YWgpFdlKfg76PfehDG12VV2pzzQsYdpWYH8N0MUB3pWWd7ffjJsgnvOTzMMcL6T+WzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JUVJef5V;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75FA5606A32D;
+	Sat, 12 Dec 2026 19:28:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JUVJef5V
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797103694;
+	b=BnlTAjJFE0ot2RW/Dsr0oa7nj4Ty+qW4WX7mbjkjj06f6i+6VcEOu12JbxlEdMB48dgj
+	 WTwIACKJYPsPk/zzmmbkBkau2rnnmMogUtVtj41fCBOAAH0XB2KhyHnJxOzWAPudV4ERQ
+	 ZaRcPybYttKyPSB7buUG7Y/SR0eloe0DS00CFl3/rO74ee4nmNtnSBHvyHRwcOQDGA8oz
+	 W94BfE5iszGNFh2f6gNnBX6NiHyXTRIaVyXC3LgxIROQdyfGT2p+CYONZ8czqN9lLeb8c
+	 hlD0QfnyNBSkyh4yt3+tMfNDkvV5Dbqb5usAhMs65Ue+Ln/8JEFwDSBt80fCmUmlqBA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797103694;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=byun+lmxsDtveicZOYigp+65wTP/GmLibACQxuRrRtI=;
+	b=Jdamz51ezXB/YpYqgNiRPgWDH2fsA5cv59MwjxhL+fp3rm3ytmvo2Kiy6pbxgaTYlxQi
+	 Lic0lOiXhnpALBxOGksNuuf5znu0v8ddK8wCADJIcM+JVri1w+T1KYWjP+lsk8Chenl1n
+	 pAMAeuQwh2MBRBBFGtu/h8+ZFaXJnYDJAomHasRll6KGfoVO4aEqwbROaLGYKoIwh7e9n
+	 8IYozSPOTlQ0Q1L0V98cbOHWwEODGYPJ+UuIlKKSlYmRG4JKicVtGqmc67NgW6USWWrn1
+	 79arhP/+wXPRRSpO57BjTfyBerO2X7WHe3wBe63t8i+yLh43Gqhf9zyYAcUh69h+gUg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0023606A31D
-	for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 18:52:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0023606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KfK8nPu5
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc1c1fd5bfso17227555e9.1
-        for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 10:52:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797101574; x=1797706374; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bH6ZdWfOcPipozzrAnbHaIqjK+u28dgwmpwU9U5jtRY=;
-        b=KfK8nPu5enTYrb3AOrZCUUyy8i8CS5Ol8E5hgniMMpe36tFwR6mpyM+kqkVbqD1moZ
-         eKe5mmJzUEgyKw+hix/6wtctWz8ty3jlrbXlVvVei+3Y2EEDh0gQkQiORiaWcaPjsP74
-         Az2rL8ycy7DS9xtRHqHU/FivuMmAt2BUv19oEVJs8jwX342/KBRdn5pLPuHz9yR+/XtZ
-         fbrT9a5t0T0TOOvC1zqtEi8CFmD/KNcC1OUS1sTXmJIKaaSiGepTlIlx4vDM/y3a+0XG
-         0KPHxAcllQuyKP63UMh/xNQWVaRgX04mPUSiiJQGbDVPoYAUCsNK4IcCeLoNVdQOWnxd
-         5roQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797101574; x=1797706374;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bH6ZdWfOcPipozzrAnbHaIqjK+u28dgwmpwU9U5jtRY=;
-        b=I/RcQPANuPJ6PubvT5HVuj/jbnGJbDeSJTzN5mGfuwlUudMhnaATLy5wIGBWknm5SO
-         +SYhXwQOOkRo6vzg4GTThcWol/dj6tNOd13V5SsVwYze6iIfqidYasoe4CemWwKLgx6O
-         +9JL7DpYplHSVy6FBU7vSETKviry1Qlt80YB5iySo/1lC2trofSLYxhN0nsFjVX9WNN3
-         dh9//MzlaMXe5H8KmUFLOplGFNtCm2MynqB095ccRJEs+W8ctWPoSEy7T6uvLWdZfEVo
-         gDhPw7dFdVbMnXrVsXXjPNA1GzeWEZWxTTd1scNdL9bY+4sdOeOpTvP20/badVChfvDs
-         cysA==
-X-Forwarded-Encrypted: i=1; AL+hErEzZhM3hRP/8HshQ+UU6jRhWgz09S2X1OjkUChLhe3cMRARv+p0srmHFdMeoWlznzusUB9x97t+dktJ4V4L@vger.kernel.org
-X-Gm-Message-State: APuU4Z97UOEixcvoMQOBwCG4xq9q8ksRCO1zitaSqCfeHAOU/oB6Y8KM
-	59z2ZjPw6IGaHmwSFh+SP6Eq/WuPoDJ0EciyV+ZR5Ar22xivL0VstQiKOoUV57sevAm/1YjQ
-X-Gm-Gg: AZFdTZeVfynqoLWl+b6R5+mVpyjo6VY5ydb5QUOEelFVqaeid5erdathsIc7aEk+Zn3
-	1KxlHbw0Rt0578IpMGyGVyVAxTn0Jg4H9zv13m9N5osLwQ8l1r/5b+lvA9YqdUy/EBlRLhggf9z
-	639nCTAKfza94s8+NkrN2GrLqLtZ8Ojj+kZ1nAg8VZbcOUP4hQGA+4XDOzLKd8si8rsGm7F4g/Z
-	gvpApYFX+NvlsOdk0j+TBZs/ivMkytLI3ClhqIqIlkqD8z32MiIBbN1U4StV5Oi/BWGwTjMFOWD
-	Pi8w82CBYT85R6s885Yi99D8vdKU7roGh7j0pzJRTrF0/jPw7aSjw6v/hIEXuv2PRDcQdzLlTFm
-	+eiyC4i+FFR0KkNoaZrudEmKfXcWsF7HXVLdJdZAxM7Fp3a2IqZWzzLUdinC2Y2kyTMjuf9Zphc
-	fa+DDfmuOwDJnuInWgbyzmQpqFfM+hm69tEsi0daJSePcTaBekl32EhXtcg/7h6WON5Q2Fj4byP
-	rvpOBJsRRUQyqT8oXHg0TysYhrZaN97ojuVk5K9fOfOB/MUHi0+sAzuRmX3t29NLA02zSSxfdtq
-	MjDo3CgoLAPrBCNSt7weThxxMWC8pa0rg/UyPUZYmcHbQxI=
-X-Received: by 2002:a05:600c:c109:b0:4bc:38f2:7027 with SMTP id 5b1f17b1804b1-4bc38f27160mr14111175e9.24.1797101574213;
-        Sat, 12 Dec 2026 10:52:54 -0800 (PST)
-Received: from i-use-arch-btw ([195.131.251.46])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a469adasm149615205e9.4.2026.12.12.10.52.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 10:52:53 -0800 (PST)
-From: Svechnikov Stanislav <svechnikovstanislav8@gmail.com>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zhan Xusheng <zhanxusheng@xiaomi.com>
-Subject: [PATCH v2] fs/ntfs3: accept $BadClus:$Bad one cluster past volume end
-Date: Sat, 12 Dec 2026 21:52:43 +0300
-Message-ID: <20261212185243.114317-1-svechnikovstanislav8@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 520601F01562;
+	Sat, 12 Dec 2026 19:28:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797103694;
+	bh=byun+lmxsDtveicZOYigp+65wTP/GmLibACQxuRrRtI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=JUVJef5VQH2B+VptGrD+kFM8VrHmnRQoNjX84RvJzFIGcJAxJsgHiUOouW3yYsMKF
+	 9GoWWhGwLbsSruy3Zg1qpW0yS59TA43/8Hf5hKC8gTwTiqomQIkueOT+/uZBVgAZ+4
+	 edJbWuHPfWRwyCkANNSJidGXoWFFk5XEsRuAC4skyAyx+n0EBj+hfzZ6/2ahdQYw2b
+	 zSnYXahIX+w0JUltbGgmxz57z3sDEBY3UrQUjZup3rcC5E0XlYm9zVQoNxb+KYPkY1
+	 vaAfOUwtUsiZHgL6ir2yCA36Q/EWswRlXRShUt4Kt9KHTyxO0O31ThqfE2OxtbuAIK
+	 qmxHzbXMY6I/A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D0EDE5302A;
+	Sat, 12 Dec 2026 19:28:12 +0000 (UTC)
+From: Ramon Nogueira via B4 Relay <devnull+ramon.echophase.com@kernel.org>
+Date: Sat, 12 Dec 2026 14:27:57 -0500
+Subject: [PATCH v4 1/2] fs/dax: downgrade PMD entry on PTE CoW write fault
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -96,145 +82,301 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-dax-shared-read-v2-v4-1-3de41170dc3a@echophase.com>
+References: <20261212-dax-shared-read-v2-v4-0-3de41170dc3a@echophase.com>
+In-Reply-To: <20261212-dax-shared-read-v2-v4-0-3de41170dc3a@echophase.com>
+To: Dan Williams <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, 
+ Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, 
+ Alistair Popple <apopple@nvidia.com>, 
+ Ritesh Harjani <ritesh.list@gmail.com>, 
+ Goldwyn Rodrigues <rgoldwyn@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Alison Schofield <alison.schofield@intel.com>, 
+ Shiyang Ruan <ruansy.fnst@fujitsu.com>, 
+ "Darrick J. Wong" <djwong@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ linux-fsdevel@vger.kernel.org, nvdimm@lists.linux.dev, 
+ linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Ramon Nogueira <ramon@echophase.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797103692; l=11068;
+ i=ramon@echophase.com; s=20261211; h=from:subject:message-id;
+ bh=suKY59fLoZA1RxekNpuVz8FCOKbN8WJfYgF2hikar1Y=;
+ b=NRiypcu8GOM1ZvJh/mVoqmtvzabCTTdgnXxtBJuFByGtKHCIErTX78IApvq34PGBCXlZwSWEs
+ Q86JRMAG+RUAcdL75XZbTAHS9kVDR2bCiEFtFxv8Jh7SOtDoGBs0ozK
+X-Developer-Key: i=ramon@echophase.com; a=ed25519;
+ pk=tmzoYO1G402Qps9rZlcG4vaSDp0y0tqBrj+iSsGq93s=
+X-Endpoint-Received: by B4 Relay for ramon@echophase.com/20261211 with
+ auth_id=1837
+X-Original-From: Ramon Nogueira <ramon@echophase.com>
+Reply-To: ramon@echophase.com
+Content-Transfer-Encoding: 7bit
 
-Windows may create a volume whose size in sectors is not a multiple of
-the cluster size.  In that case the size of the $BadClus:$Bad stream is
-taken from the sector count and its allocation is rounded up to a cluster
-boundary, so the stream legitimately ends one cluster past the last
-cluster of the volume.
+From: Ramon Nogueira <ramon@echophase.com>
 
-For example, a volume with 512-byte sectors and 4096-byte clusters can
-report 500101401 sectors, that is 62512675 full clusters plus one
-leftover sector.  Windows sizes $BadClus:$Bad as usual:
+Commit e5d6df73302c ("fsdax: replace mmap entry in case of CoW") taught
+dax_insert_entry() to replace an existing XArray entry on a CoW write
+fault. However, grab_mapping_entry(&xas, mapping, 0) only downgrades PMD
+zero and empty entries; a real PMD entry (multi-index order PMD_ORDER
+spanning PG_PMD_NR indices) is returned intact.
 
-    Data size:        256,051,917,312  (500101401 sectors)
-    Allocated size:   256,051,920,896  (62512676 clusters)
+When a PTE CoW write fault hits an existing PMD entry (for example after
+dax_iomap_pmd_fault() falls back to PTEs, or through a non-PMD-aligned
+VMA), dax_insert_entry() calls dax_lock_entry(xas, new_entry) with an
+order-0 xas and an order-0 new_entry without first removing the
+multi-index PMD entry via xas_store(xas, NULL). In xas_store(), this
+overwrites the canonical slot of the multi-index PMD entry while leaving
+its sibling slots pointing at it, so all PG_PMD_NR indices in the PMD
+range resolve to the order-0 CoW entry:
 
-Such a volume is valid and both Windows and ntfs-3g mount it without
-complaints.  Two strict checks reject this stream:
+- mapping->nrpages remains inflated by PG_PMD_NR - 1, triggering
+  BUG_ON(inode->i_data.nrpages) in clear_inode() on eviction/unmount.
+- Waiters sleeping on the PMD waitqueue hash key are missed when the
+  replaced entry (now lacking DAX_PMD) is unlocked at a non-zero offset.
+- Subsequent read faults on other pages in the same PMD range load the
+  stale CoW entry via its sibling pointer instead of their own PFN.
+  Previously, because dax_insert_entry() replaced entries on shared read
+  faults too, reading another page triggered WARN_ON_ONCE(folio_ref_count)
+  in dax_folio_put() or SIGBUS depending on the CoW offset. Once shared
+  read faults stop replacing existing entries (in the next patch), any
+  read of another page in the PMD fails with VM_FAULT_SIGBUS because
+  dax_fault_iter() increments the wrong folio's refcount and
+  vmf_insert_page_mkwrite() rejects the unreferenced target page.
 
-    commit c4a8ba334262 ("fs/ntfs3: Add rough attr alloc_size check")
-    commit 20fd9f64c005 ("fs/ntfs3: reject out-of-range evcn in
-                         mi_enum_attr()")
+Note that the shared read-fault variant of the same PMD-to-PTE overwrite,
+introduced by commit c6f0b395b211 ("fsdax,xfs: set the shared flag when
+file extent is shared"), remains until the following patch.
 
-so mounting fails with:
+Add dax_downgrade_pmd_entry() and call it from dax_fault_iter() before
+dax_insert_entry() when a PTE CoW write fault encounters a real PMD
+entry:
 
-    ntfs3(nvme0n1p1): ino=8, mi_enum_attr
-    ntfs3(nvme0n1p1): Mark volume as dirty due to NTFS errors
-    ntfs3(nvme0n1p1): Failed to load $BadClus (-22).
+- Hold dax_read_lock() and verify dax_alive(dax_dev) across the
+  downgrade's unmap, flush (if marked PAGECACHE_TAG_DIRTY or
+  PAGECACHE_TAG_TOWRITE), and dax_disassociate_entry() calls, serializing
+  the downgrade itself against concurrent kill_dax() and memunmap_pages().
+- Split the locked PMD entry in place down to order-0 using
+  xas_try_split() + xas_try_split_min_order(), keeping every split slot
+  locked with the original DAX_PMD entry until the shift-0 leaf slot for
+  xas->xa_index exists. xas_try_split() is used rather than
+  xas_split_alloc()/xas_split() because xas_split_alloc() cannot split
+  orders >= 2 * XA_CHUNK_SHIFT (such as arm64 64K-page PMDs of order 13
+  when XA_CHUNK_SHIFT is 6) and allocates leaf nodes for all chunks in
+  the PMD range rather than only the path to xas->xa_index.
+  If GFP_NOWAIT allocation hits -ENOMEM, all indices in the PMD range
+  remain locked while xas_nomem() allocates a node; on fatal OOM,
+  xas_store() restores the original order-PMD_ORDER locked entry with
+  zero allocations.
+- Under the final i_pages lock section, disassociate the old PMD folio,
+  install a locked order-0 DAX_EMPTY entry at xas->xa_index, clear all
+  other split slots in the PMD range, update mapping->nrpages, and wake
+  all PMD waiters.
 
-chkdsk, including "chkdsk /f /b", does not change the stream: for
-Windows the volume is not corrupt.
+Doing the split in place avoids aborting a live CoW iomap on the normal
+or allocation-retry path (fatal OOM or a dead DAX device still fails the
+fault like every other dax_fault_iter() error), and avoids dropping
+i_pages.xa_lock with the PMD range empty (which would let waiting PMD
+faults re-install a PMD and livelock).
 
-Allow the one-cluster overshoot for the $BadClus:$Bad stream only.  All
-other attributes keep the strict volume boundary checks.  The stream is
-sparse and its initialized size is zero, so no cluster outside the volume
-is ever read or written.
+Note for stable backports: this patch uses xas_try_split() (introduced
+in v6.15) and needs adjustments for <= 6.14.
 
-Tested on a 256 GB volume with 500101401 sectors and 4 KiB clusters: the
-volume mounts, reads and writes work, umount/mount works, and dmesg is
-clean.
-
-Fixes: c4a8ba334262 ("fs/ntfs3: Add rough attr alloc_size check")
-Fixes: 20fd9f64c005 ("fs/ntfs3: reject out-of-range evcn in mi_enum_attr()")
-Reported-by: Jonathan Pitre <jakeld@gmail.com>
-Closes: https://lore.kernel.org/all/CADjMKxV2F-vgD6kVoo58j83p9Cc-xn1U_L6T7V5Y+FNNHaGUNQ@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Svechnikov Stanislav <svechnikovstanislav8@gmail.com>
-Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+Fixes: e5d6df73302c ("fsdax: replace mmap entry in case of CoW")
+Cc: <stable@vger.kernel.org> # see patch description, needs adjustments for <= 6.14
+Reported-by: Alison Schofield <alison.schofield@intel.com>
+Closes: https://lore.kernel.org/all/axyBOB8STos-bqxS@aschofie-mobl2.lan/
+Signed-off-by: Ramon Nogueira <ramon@echophase.com>
 ---
-v2:
-- keep the original bitmap-based limit for all attributes other than
-  $BadClus:$Bad, relax it only for that stream
-- add Reported-by/Closes and Tested-by from Zhan Xusheng
-- add testing details
-- use thousands separators in the byte counts in the commit message
-- note on tooling: the analysis and drafting of this patch were
-  assisted by AI tools (OpenCode with DeepSeek V4.1 Flash, and Claude).
-  I reviewed the change and tested it on real hardware.
+ fs/dax.c | 152 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 146 insertions(+), 6 deletions(-)
 
-v1: https://lore.kernel.org/ntfs3/20261210195757.9654-1-svechnikovstanislav8@gmail.com/
----
- fs/ntfs3/record.c | 37 ++++++++++++++++++++++++++++++++++---
- 1 file changed, 34 insertions(+), 3 deletions(-)
-
-diff --git a/fs/ntfs3/record.c b/fs/ntfs3/record.c
-index d7785f9e8..ee4c073c9 100644
---- a/fs/ntfs3/record.c
-+++ b/fs/ntfs3/record.c
-@@ -189,6 +189,22 @@ int mi_read(struct mft_inode *mi, bool is_mft)
- 	return err;
+diff --git a/fs/dax.c b/fs/dax.c
+index 9d161d7ef3ef..954828311376 100644
+--- a/fs/dax.c
++++ b/fs/dax.c
+@@ -675,7 +675,9 @@ void dax_unlock_mapping_entry(struct address_space *mapping, pgoff_t index,
+  *
+  * The exception to this downgrade path is for PMD entries that have
+  * real storage backing them.  We will leave these real PMD entries in
+- * the tree, and PTE writes will simply dirty the entire PMD entry.
++ * the tree for non-CoW faults, and non-CoW PTE writes will simply dirty
++ * the entire PMD entry.  PTE CoW write faults downgrade real PMD entries
++ * via dax_downgrade_pmd_entry().
+  *
+  * Note: Unlike filemap_fault() we don't honor FAULT_FLAG_RETRY flags. For
+  * persistent memory the benefit is doubtful. We can add that later if we can
+@@ -771,6 +773,135 @@ static void *grab_mapping_entry(struct xa_state *xas,
+ 	return xa_mk_internal(VM_FAULT_FALLBACK);
  }
  
 +/*
-+ * Windows may create a volume whose size in sectors is not a multiple of
-+ * the cluster size.  The size of the $BadClus:$Bad stream is then taken
-+ * from the sector count and rounded up to a cluster boundary, so the
-+ * stream ends one cluster past the volume.  Windows and ntfs-3g accept
-+ * such volumes, so tolerate that single-cluster overshoot for this stream.
++ * Downgrade an existing locked real PMD entry to a locked order-0 DAX_EMPTY
++ * entry at xas->xa_index before inserting a PTE CoW entry, so xas_store()
++ * does not overwrite a multi-index PMD entry with an order-0 entry while
++ * leaving sibling slots and mapping->nrpages stale.  grab_mapping_entry(xas,
++ * mapping, 0) already downgrades zero and empty PMD entries, so *@entryp
++ * always refers to a real PFN.
++ *
++ * Split the entry in place with xas_try_split() while keeping all split
++ * slots locked with the original DAX_PMD entry until the shift-0 leaf slot
++ * for xas->xa_index exists.  That way neither an -ENOMEM retry in
++ * xas_nomem() nor fatal OOM ever drops the entry lock while a CoW iomap is
++ * active, and the order-0 DAX_EMPTY entry is installed under the same
++ * i_pages lock section that wakes PMD waiters so concurrent PMD faults hit
++ * dax_is_conflict() instead of livelocking.
++ *
++ * On success, updates *@entryp to the locked order-0 DAX_EMPTY entry and
++ * returns 0.  On failure (-ENOMEM or -ENXIO), leaves *@entryp as the
++ * original locked PMD entry.
 + */
-+static bool is_badclus_data(const struct mft_inode *mi,
-+			    const struct ATTRIB *attr)
++static int dax_downgrade_pmd_entry(struct xa_state *xas,
++				   struct address_space *mapping,
++				   struct dax_device *dax_dev, void **entryp)
 +{
-+	return mi->rno == MFT_REC_BADCLUST &&
-+	       le32_to_cpu(attr->type) == ATTR_DATA &&
-+	       attr->name_len == ARRAY_SIZE(BAD_NAME) &&
-+	       !memcmp(attr_name(attr), BAD_NAME, sizeof(BAD_NAME));
-+}
++	void *entry = *entryp;
++	void *locked = xa_mk_value(xa_to_value(entry) | DAX_LOCKED);
++	unsigned long index = xas->xa_index;
++	unsigned long pmd_start = index & ~PG_PMD_COLOUR;
++	unsigned long pmd_end = index | PG_PMD_COLOUR;
++	gfp_t gfp = mapping_gfp_mask(mapping) & ~__GFP_HIGHMEM;
++	XA_STATE(split_xas, &mapping->i_pages, index);
++	XA_STATE(clear_xas, &mapping->i_pages, pmd_start);
++	void *new_entry, *tmp;
++	int id;
 +
- /*
-  * mi_enum_attr - start/continue attributes enumeration in record.
-  *
-@@ -202,7 +218,7 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
- 	u32 used = le32_to_cpu(rec->used);
- 	u32 t32, off, asize, prev_type;
- 	u16 t16;
--	u64 svcn, evcn, data_size, alloc_size, tot_size;
-+	u64 svcn, evcn, data_size, alloc_size, tot_size, max_size, max_clst;
- 
- 	if (!attr) {
- 		u32 total = le32_to_cpu(rec->total);
-@@ -310,6 +326,21 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
- 	if (t32 && le16_to_cpu(attr->name_off) + t32 > t16)
- 		goto out;
- 
-+	/*
-+	 * The volume size is normally the upper bound for an attribute, and
-+	 * sbi->used.bitmap.nbits is the number of clusters in the volume.
-+	 * $BadClus:$Bad is the exception: its size is derived from the sector
-+	 * count and rounded up to a cluster boundary, so allow it to end one
-+	 * cluster past the volume.
-+	 */
-+	max_size = mi->sbi->volume.size;
-+	max_clst = mi->sbi->used.bitmap.nbits;
-+
-+	if (is_badclus_data(mi, attr)) {
-+		max_size = ALIGN(max_size, mi->sbi->cluster_size);
-+		max_clst = max_size >> mi->sbi->cluster_bits;
++	id = dax_read_lock();
++	if (!dax_alive(dax_dev)) {
++		dax_read_unlock(id);
++		return -ENXIO;
 +	}
 +
- 	/*
- 	 * Check start/end vcn.  svcn == 0 with evcn == -1 (U64_MAX) is the
- 	 * sentinel for an empty non-resident attribute (no allocated
-@@ -338,7 +369,7 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
- #endif
- 	} else {
- 		/* Check out of volume for normal attribute. */
--		if (evcn != U64_MAX && evcn >= mi->sbi->used.bitmap.nbits)
-+		if (evcn != U64_MAX && evcn >= max_clst)
- 			goto out;
- 	}
++	unmap_mapping_pages(mapping, pmd_start, PG_PMD_NR, false);
++
++	xas_reset(xas);
++	xas_lock_irq(xas);
++	xas_load(xas);	/* Walk the xa_state */
++	if (xas_get_mark(xas, PAGECACHE_TAG_DIRTY) ||
++	    xas_get_mark(xas, PAGECACHE_TAG_TOWRITE)) {
++		xas_unlock_irq(xas);
++		dax_flush(dax_dev,
++			  page_address(pfn_to_page(dax_to_pfn(entry))),
++			  PMD_SIZE);
++		xas_reset(xas);
++		xas_lock_irq(xas);
++		xas_load(xas);	/* Walk the xa_state */
++		xas_clear_mark(xas, PAGECACHE_TAG_DIRTY);
++		xas_clear_mark(xas, PAGECACHE_TAG_TOWRITE);
++	}
++
++	for (;;) {
++		unsigned int cur_order;
++
++		xas_set_order(&split_xas, index, 0);
++		xas_load(&split_xas);
++		cur_order = xas_get_order(&split_xas);
++
++		while (cur_order > 0) {
++			unsigned int split_order =
++				xas_try_split_min_order(cur_order);
++
++			xas_set_order(&split_xas, index, split_order);
++			xas_try_split(&split_xas, locked, cur_order);
++			if (xas_error(&split_xas))
++				break;
++			cur_order = split_order;
++		}
++
++		if (!xas_error(&split_xas))
++			break;
++
++		xas_unlock_irq(xas);
++		if (!xas_nomem(&split_xas, gfp)) {
++			int err = xas_error(&split_xas);
++
++			/*
++			 * Fatal OOM: restore the original locked PMD entry
++			 * (requires no allocations; frees any split subnodes).
++			 */
++			WARN_ON_ONCE(err != -ENOMEM);
++			xas_set_order(&split_xas, pmd_start, PMD_ORDER);
++			xas_lock_irq(xas);
++			xas_store(&split_xas, locked);
++			WARN_ON_ONCE(xas_error(&split_xas));
++			xas_unlock_irq(xas);
++			xas_reset(xas);
++			dax_read_unlock(id);
++			return err;
++		}
++		xas_lock_irq(xas);
++	}
++
++	/*
++	 * index now sits in a shift-0 leaf slot, so installing DAX_EMPTY and
++	 * clearing the remaining split slots in [pmd_start, pmd_end] cannot
++	 * allocate or fail.
++	 */
++	dax_disassociate_entry(entry, mapping, false);
++
++	new_entry = dax_make_entry(0, DAX_EMPTY);
++	xas_reset(xas);
++	dax_lock_entry(xas, new_entry);
++
++	xas_for_each(&clear_xas, tmp, pmd_end) {
++		if (clear_xas.xa_index == index)
++			continue;
++		xas_store(&clear_xas, NULL);
++	}
++
++	mapping->nrpages -= PG_PMD_NR - 1;
++	dax_wake_entry(xas, entry, WAKE_ALL);
++	xas_unlock_irq(xas);
++	xas_destroy(&split_xas);
++	xas_reset(xas);
++	dax_read_unlock(id);
++
++	*entryp = new_entry;
++	return 0;
++}
++
+ /**
+  * dax_layout_busy_page_range - find first pinned page in @mapping
+  * @mapping: address space to scan for a pinned page
+@@ -1063,11 +1194,11 @@ static bool dax_fault_is_synchronous(const struct iomap_iter *iter,
+ }
  
-@@ -370,7 +401,7 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
- 		if (attr->nres.c_unit)
- 			goto out;
+ /*
+- * By this point grab_mapping_entry() has ensured that we have a locked entry
+- * of the appropriate size so we don't have to worry about downgrading PMDs to
+- * PTEs.  If we happen to be trying to insert a PTE and there is a PMD
+- * already in the tree, we will skip the insertion and just dirty the PMD as
+- * appropriate.
++ * By this point grab_mapping_entry() (and dax_downgrade_pmd_entry() for PTE
++ * CoW faults) has ensured that we have a locked entry of the appropriate size
++ * so we don't have to worry about downgrading PMDs to PTEs.  If we happen to
++ * be trying to insert a PTE and there is a PMD already in the tree, we will
++ * skip the insertion and just dirty the PMD as appropriate.
+  */
+ static void *dax_insert_entry(struct xa_state *xas, struct vm_fault *vmf,
+ 		const struct iomap_iter *iter, void *entry, unsigned long pfn,
+@@ -1868,6 +1999,15 @@ static vm_fault_t dax_fault_iter(struct vm_fault *vmf,
+ 	if (err)
+ 		return pmd ? VM_FAULT_FALLBACK : dax_fault_return(err);
  
--		if (alloc_size > mi->sbi->volume.size)
-+		if (alloc_size > max_size)
- 			goto out;
- 	}
++	if (!pmd && write && (iomap->flags & IOMAP_F_SHARED) &&
++	    dax_is_pmd_entry(*entry)) {
++		err = dax_downgrade_pmd_entry(xas,
++					      vmf->vma->vm_file->f_mapping,
++					      iomap->dax_dev, entry);
++		if (err)
++			return dax_fault_return(err);
++	}
++
+ 	*entry = dax_insert_entry(xas, vmf, iter, *entry, pfn, entry_flags);
  
+ 	if (write && iomap->flags & IOMAP_F_SHARED) {
+
 -- 
-2.56.1
+Git-157)
+
 
