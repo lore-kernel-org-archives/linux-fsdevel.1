@@ -1,92 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797036224;
-	b=SGOh1x3b7K0TX7rDqqji8i1oqNGeLBQEDRi6uacUp2S1IH/xIEVRleIqgMDXtrisoxpk
-	 XK1gvfdtLrPZlYPX82qKpQQ8QBmKTMjgFlFjF4qfpw2rHc3ye93y/Jtv4f1WKO3ZkVN3+
-	 OsfzFeshy2Q8FDdYLY/YHshjldY0biZ3CHRIquuCKgypZ1Kldi2infpvHPYFhMAAiKZ5E
-	 3G0wWYSAKBEv/JCnwEA4zpxpqD0V5a4XKDnYBbP09DHAWjO8YD14nZarKNDWzub3Fqoxn
-	 THzX/JiGAWG6oJiZzsHU45hLthuXc7zJ1kVNJcMx2Gtt9Zty20oJFIpFMdwrCNrS58w==
+	t=1797037131;
+	b=oaqKhCTyt8/L36GM0KS1fQBUkWHZzH1cYgiZwD1HyI6IKHfafzKjnbCfyyTmmPxlKBIY
+	 GI98A6i9SCQ4lZkVK/mxhXSLO06W4FKN0Ldt6gm9D8yUxIQVHH2ZwROqrTDLKKAoVQ8fv
+	 muXOB6OjBCOvT8ayqOhh7dBbtyl/6SsJNOwf2LRa3Ousv/8JPQ2cfB4rLKUiwYy1ofCvw
+	 rflAM7jshbAtYEH9pJCVVQ4fLXjB3e1mKIZC9L9QcwDwjGOdiHLPApxO1jna0RquJ/SWO
+	 ijrqDtP42OI8xkfme1azMF/44I81U/850UU4CLtBsd0HEDC48nYcm+Ic34gD74Qmstw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797036224;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=WhGI8Ji9tMJkXgXD7sFotGUdal66OJbP9NAVQ99pyh4=;
-	b=3HXerF+kZT0wc7QAjWnpO/xt0btiHybI7GYXmd14Y23j86ABD6PorFwT8YeLcZyflvqo
-	 xT3wHXwee8PHVa/ag997SQZvQg2IqshFj9ekFBkgancovbFDTKC/zi525uSlPbYQ8HRqI
-	 x46omZguYfA4BKbddPw5HkIo/E91pDxhYJkb3rxmn/kSCdkqC6CBeZGzCcaWm4NTqt+vX
-	 YcoDMfUmoNIO7xvKkWcT+2/FGd20f9E22dJobslhiGP8waU5vP7FHiducvHLdZ4n48z7m
-	 ssIHmdlsRxWvpsuDMD8TAY/t7rsI8k2BYEL5EejO+AkuL6yysMRysVvpeaQ4p7Sn5Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037131;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=x9x/dDJkE6QhYpP1IebZio8VLLNiZaSw8tWUCbgtVS4=;
+	b=zAdLmZR0jL0yk99yHDOsf3PPSuQK4OuMxHdImT1u0XHVWfY7Yj1I9nAqruFO5I3hm9nY
+	 IQDmEW1nRQwqzRTwN2pIw7s9vvnTFISWzeEFcD/EiwaQVH6O3Wsu8/39iVk/OigcFQwl7
+	 YG/Aeqb8cRUUInxcE42eWPUMZsLRpD5J2VTQM4TTryJuzBRGcup9rXf0Ca05l+nbaG0FQ
+	 wMfG7OuBXa9qdxKmtx0pvudpi99RK02Y27Q8dU5ZvB2zRTAzhO1AUkKMgnTm2ExVOLaIh
+	 yvJ6GR3Ekd3vx3Mfk1hXlKNDp44dk58E0tyGw/Bs4/U9Cq2roECZEFise9qA0kMquDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mUj6mNYN;
-	arc=none smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.99
+Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A778606A31D
-	for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 00:43:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A778606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mUj6mNYN
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b595601695so14540907b3.3
-        for <linux-fsdevel@vger.kernel.org>; Fri, 11 Dec 2026 16:43:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797036223; x=1797641023; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WhGI8Ji9tMJkXgXD7sFotGUdal66OJbP9NAVQ99pyh4=;
-        b=mUj6mNYNA/UPgERsAVs7ZLLoshWaYL4IxaUvYhsfGHmnqNRTLfjYrGuyKTnV7an/xw
-         LP1Bc39kRiF8H4QDJN1gs4k1ss2mxM3LV+Ps4SIeOf7mTei51nkM7BJol53zM3Qjbtc7
-         u8BMIxm0hoo+HuuNaVYeSJi7J7preG3F9ZWju66nUODSJDvBuNdDNwp3lu8Fi/ZueKfV
-         gYwQYv9H84P/YmAYTqwTsdMq+SD6yJaGYDg9fcDQ+acNOJafDwChgFJ6b0BgsOXCL3qB
-         GRhDxxQdmuLqmQJW586FzNovt4eGiNisRTLZNhsfk44We7ngaCYgpNdT4dKZ3t1fdftE
-         Ehog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797036223; x=1797641023;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WhGI8Ji9tMJkXgXD7sFotGUdal66OJbP9NAVQ99pyh4=;
-        b=zYrwOPcfMMBEaspWv3Ilc6Cq2Il33OntcJNe+ETX/ENKG8ch2ptooUn3DI+hmTJ5d0
-         p8YXUAlN4am4yby0vNsG9LRu/zE0lg7TAdB/6bbGcV+2fActfmJGeM0yvhb/cOCVMHE0
-         oMyhqB6Lfx4iT5A92bzu0qEh/trDu+ZMnuEp/42VtVTBrjuIb/DOfnio4LaDnU56WRRd
-         hg2342L/1ZZBdH+aNWBm46WCCg0cy5mX5cI2rpObtk9v+KuktGRhl4zY6a0s0CDLg0hv
-         LomvnuK60RCh6Af0Q1916s2B13KNAopmtijwH3oOQo9TFeYl+OhB2YR5AhSbURqvZn9G
-         s/Bg==
-X-Gm-Message-State: AB4q+uGAG+iHUd5JYNr9gR82HSR1TyCbWuoW9TeAv4jVhJyihoxQBMYM
-	3olwYQMzSzAvqqk9qi2/NL+dF/yAj906vEEbcePNvOm8g0OQEsxfgrdPtzSjuyzavGY=
-X-Gm-Gg: AZFdTZdfyuLC8IryiG/pO5nU4shJH9kdEVArFPL1lPYGSJeJlZUrk8QeUNp+BSG7Mwa
-	HuwvTrifgO6tWTt+mM187Kd2sAZDQtMP04Xd2B5ecAMI95kV/ScgP+E1LEyM0CWWex1u0msyAQ4
-	DJemv2Xk1KTGS57Smsn13s+p3W/RX7vju7mTr8nOG4M+mHbkYGEztq4guq+wPC/XewX2c6pgyAf
-	i2k6UOApHy95VgJu+xKK9vIyZGlBNw800hsx86/FbEHISzd/wvMn9heJ5IXuhFGyyCUeFmsXQzp
-	7rtxsUAbazv9hHUQkOmYbDrTFsd8KyijlU+PLnyD2yjjUJelu10U8TakhY9sKIUFf2gIqy9c+57
-	Q3r1EUrtI3JRr/6Aa47V1rdFuOHDubJaPrHIPUudKR4l4fasvNUWcPJwKAjdQaO9BjO8jp02arE
-	w0isw0H6qeyuIl5E7ShdCXSQ5NL55H92msVaw6ZxCQ6CBge/sIxFWl3daV7ue71hZLFfSzLl1vG
-	3OhYntppgOauzIGtV5bgTQWToJICCDdkXaOQ+lrZdnX2TYCFdUjX0449xtgwJDb7/N6bGeQ6HdG
-	B9Tiw2yFHhCXTPSVYqmdHSw3Q/FBl0p8u36H1CbndQbyEw4unXn/kQu+Q+dKGfpmy1SkKe6l5CH
-	Sb86TIVsqjpwL+gmgGUDq34VWzNC3ZvYCA6gsi1mlbPCrLxotnEQpE4wI82KXliD0lk+sFA==
-X-Received: by 2002:a05:690e:11c4:b0:67d:c1b0:5f53 with SMTP id 956f58d0204a3-6804fe95d70mr2102620d50.22.1797036223167;
-        Fri, 11 Dec 2026 16:43:43 -0800 (PST)
-Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:1d2d:7088:668:af4e])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680508248a2sm2044038d50.3.2026.12.11.16.43.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 16:43:42 -0800 (PST)
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: glaubitz@physik.fu-berlin.de,
-	frank.li@vivo.com
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	vdubeyko@coreweave.com,
-	Viacheslav Dubeyko <slava@dubeyko.com>
-Subject: [PATCH] hfsplus: enable cgroup writeback support
-Date: Fri, 11 Dec 2026 16:43:39 -0800
-Message-ID: <20261212004339.2228209-1-slava@dubeyko.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25886606A325;
+	Sat, 12 Dec 2026 00:58:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25886606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.177])
+	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jmSjT2t2Hz1c0Qx;
+	Sat, 12 Dec 2026 08:58:05 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id 4EC0940881;
+	Sat, 12 Dec 2026 08:58:40 +0800 (CST)
+Received: from [10.174.178.164] (unknown [10.174.178.164])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgC3npU+nBxrvujrAg--.50160S3;
+	Sat, 12 Dec 2026 08:58:40 +0800 (CST)
+Message-ID: <9fa8d60d-8138-4add-ae4d-c4267f50a23b@huaweicloud.com>
+Date: Sat, 12 Dec 2026 08:58:37 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -96,49 +51,100 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iomap: cap DIO reads at the last block of the file
+To: Yun Wang <arsenova@a7snv.com>, Zizhi Wo <wozizhi@huaweicloud.com>
+Cc: Carlos Maiolino <cem@kernel.org>, brauner@kernel.org, dgc@kernel.org,
+ jack@suse.com, djwong@kernel.org, hch@lst.de, linux-xfs@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ yangerkun@huawei.com, chengzhihao1@huawei.com, houtao1@huawei.com,
+ yi.zhang@huawei.com, Mengmeng Zhao <mengmeng.zhao@linux.dev>,
+ Anuj Gupta <anuj20.g@samsung.com>
+References: <20261205011151.3117141-1-wozizhi@huaweicloud.com>
+ <axpeL7ftRbqG0GzY@cronus.toxiclabs.cc>
+ <cda28297-1e40-4c25-b41b-acbda5562058@huaweicloud.com>
+ <kYFLZfyVQ-aqQLrD-jr9-7funsfj-XrzWjXIxP--wEa5YQsMaRUTRvLahvBxrGDI412Wsvh22cMyjj15S4vWhEm2gyO9U1enaKCaHoBnjUE=@a7snv.com>
+From: Zizhi Wo <wozizhi@huaweicloud.com>
+In-Reply-To: <kYFLZfyVQ-aqQLrD-jr9-7funsfj-XrzWjXIxP--wEa5YQsMaRUTRvLahvBxrGDI412Wsvh22cMyjj15S4vWhEm2gyO9U1enaKCaHoBnjUE=@a7snv.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:cCh0CgC3npU+nBxrvujrAg--.50160S3
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZFW3Jr15Xr15Jr4ftFy8Grg_yoW5JryUpr
+	93Kws8Cr4DKwnIyr4xAr18GayF9w1fGry5Wr1Sqry3Aws8Wr1SyFWkKF4DZF1UWws5C3y2
+	yan0qay3Zr4jk37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvE14x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
+	6r4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gc
+	CE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E
+	2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJV
+	W8JwACjcxG0xvEwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2Y2ka
+	0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7
+	v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF
+	1VAY17CE14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIx
+	AIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI
+	42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWI
+	evJa73UjIFyTuYvjTRNJ5oDUUUU
+X-CM-SenderInfo: pzr2x6tkl6x35dzhxuhorxvhhfrp/
 
-hfsplus writes file data back with mpage_writepages(), which already
-associates every writeback bio with the cgroup that owns the inode
-(wbc_init_bio()) and charges the written pages to it
-(wbc_account_cgroup_owner()). Its fallback through
-__block_write_full_folio() does the same. But the superblock doesn't
-set SB_I_CGROUPWB, so cgroup writeback is disabled for HFS+. All
-writeback started by the flusher or by fsync() from another cgroup is
-charged to the root cgroup, not to the cgroup that dirtied the pages.
 
-xfstests generic/563 shows it. When a file is written in one cgroup and
-fsync() is called from another, the first cgroup is charged nothing:
 
-  write -> read/write
-  read is in range
-  write has value of 0
-  write is NOT in range 15938355.2 .. 17616076.8
+在 2026/12/11 21:03, Yun Wang 写道:
+> 
+> On Thursday, December 10th, 2026 at 5:24 PM, Zizhi Wo <wozizhi@huaweicloud.com> wrote:
+>> Interestingly, the dma-buf DIO series ran into essentially the same EOF
+>> edge case and dealt with it in iomap_dio_hole_iter() as well — Yun Wang
+>> reported that reads straddling EOF into a registered dma-buf failed as a
+>> whole, and fixed it by detecting iter->pos >= dio->i_size in
+>> iomap_dio_hole_iter() and stepping over the tail hole instead of calling
+>> iov_iter_zero():
+>>
+>> https://lore.kernel.org/all/20261125171600.4053585-1-arsenova@a7snv.com/
+>>
+>> That said, I think the real root cause is that iomap is doing
+>> unnecessary hole processing past EOF in the first place, which is what
+>> this patch addresses.
+> 
+> Agreed, capping the length is the better fix, and it covers the dma-buf
+> case as well.  I tested it against that case.
+> 
+> Setup: v7.4-rc2 with the ext4 dma-buf RFC (2/8 from v3, the rest from
+> v2), ext4 with 4 KiB and 1 KiB blocks on an emulated NVMe namespace in
+> QEMU, reading with IORING_OP_READ_FIXED into a udmabuf registered
+> against the file, and comparing with an O_DIRECT pread() of the same
+> range.  I applied your patch with the EOF step-over from v3 2/8
+> reverted, so that only your patch handles the tail:
+> 
+>                                              without     with your patch
+>    5000-byte file, [4096, 12288)             -EOPNOTSUPP 904
+>      (first read, inline, and IOSQE_ASYNC)
+>    same file, 1 KiB blocks, [4096, 8192)     -EOPNOTSUPP 904
+>    8192-byte file, [4096, 12288)             -EOPNOTSUPP 4096
+> 
+> With your patch every read returns what pread() returns, and the data
+> matches.  A hole that starts before EOF still fails with -EOPNOTSUPP,
+> as it should, since its zeroes would be returned to the caller.
+> 
+> I also left the step-over from v3 2/8 in place and added a printk to
+> it.  With your patch applied it was never taken, neither in the cases
+> above nor in our dma-buf test suite (without your patch it is taken on
+> every read that crosses the last block), because the length is already
+> capped before the loop: for the 5000-byte file, 8192 becomes 4096 with
+> 4 KiB blocks and 1024 with 1 KiB blocks.  So once this lands, that
+> branch can be dropped from the dma-buf series; adding Mengmeng and Anuj
+> for that.
+> 
+> Tested-by: Yun Wang <arsenova@a7snv.com>
+> 
+> Thanks,
+> Yun
+> 
+> 
 
-Set SB_I_CGROUPWB, as ext2 does for the same writeback path.
+Thanks a lot for the testing, and especially for instrumenting the step-
+over branch to confirm it never fires with this patch. :)
 
-Signed-off-by: Viacheslav Dubeyko <slava@dubeyko.com>
-cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-cc: Yangtao Li <frank.li@vivo.com>
-cc: linux-fsdevel@vger.kernel.org
----
- fs/hfsplus/super.c | 1 +
- 1 file changed, 1 insertion(+)
+Thanks,
+Zizhi Wo
 
-diff --git a/fs/hfsplus/super.c b/fs/hfsplus/super.c
-index 71ca14cef3c4..6b23c8285dfc 100644
---- a/fs/hfsplus/super.c
-+++ b/fs/hfsplus/super.c
-@@ -709,6 +709,7 @@ static int hfsplus_fill_super(struct super_block *sb, struct fs_context *fc)
- 	if (!sbi->rsrc_clump_blocks)
- 		sbi->rsrc_clump_blocks = 1;
- 
-+	sb->s_iflags |= SB_I_CGROUPWB;
- 	sb->s_time_gran = NSEC_PER_SEC;
- 	sb->s_time_min = HFS_MIN_TIMESTAMP_SECS;
- 	/*
-
-base-commit: 6ff40fdfc7e4ccc6ba7f64d76591ca2c288e49d8
--- 
-2.53.0
 
