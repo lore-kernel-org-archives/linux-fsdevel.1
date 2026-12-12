@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797083895;
-	b=vDorYbmk9Buv5FA1gFRUHRAZignDIXFw45flgVnYBSeathwPWfzirk+nBBDfgW7f/ZiR
-	 Z/Djk/GWelOsll2TspoYIVkvK6PJmr1OlfOsIpYWeBD+bTRZfPs4dK+QLFFMscVyMnGAV
-	 PYw8lzxUglzxokyEIpf8+iFKqrgHzS47w+LLcYeRKN8U0QXBwI6RW9m/4RESGdvdSLpDg
-	 q/lkrW8zEQca9x09YXL/0lwVgB6RknrxKYWawiB7sJUb0xaL1mV9ga3i8igX/jk8aPc/S
-	 5xT5gh9CtSlCRUFtZr5moQ64ZMDfg4Vik5y/zUShko9H7Hkag1RnRBIEloU6k7wiWsA==
+	t=1797083894;
+	b=ZbykS2xWDew/WN9DXPp0aA/B53ioRO2VGGgtWGwb3rgNV0LV+kNvDc9w7mtlB/wsZ5dV
+	 U6bsyKdu8ANHzeeCPoGMcwp9o120klcbBpgW4fyFDffKB9AsAw8XHa4cQ5xIZM4lFIwnG
+	 1O7DwnazNHCaa7iXrKj/RU4EObU0QW4PcZO5g9kD4Ubq7AN8SFO0IyiEoeI8RXMPdGWhc
+	 C4SEMwJ+Ch4JXnxDJtkUn8Cwzg0zgiBFNM1CvPrjroJbbFC6FH0yAYd6uSaqddSNeled4
+	 Yc2AEnDN9CLBXpc1n/BI1OCSBbrER3gQF0Q5kSI54bKNvyzWrcjA1WWoyZzPHLPl4Gw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797083895;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797083894;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eCba3MNtvk8y3e40+Qi7wMdBYfL5ualzF7zCnuaM48k=;
-	b=lJo2Dwrj4NH85v8slBIyWB+xP8Y8V8byBOwZ+hbJ2SAsX9SB1IbSxMsxs9MvMto/uIr0
-	 42Qu6eIGGYdyhZ4KETBMLnxDOmPp4Uhwzz7jY1dh8HrxRFBR12Dk/kO+pSTVCFd3SJf62
-	 s6V8mBXzCqD6bNj+U2JKeS1XH/P+/5UTvmDeL6Xsns2fOSJU4DwmshKxwcmufRlTW5fLk
-	 wza/ppUJ2hKogHV0HB6oISNS96KuyWH9QQWBXS34Iz0GIGMvo8BBl2jN2ap2t5wNgO2b4
-	 i1zxO9pFO0pvYWiSkrHhA3bXjAfuRuVtyR04FACKEPF4pN8zdS8zi8eNhWF1TrvdfKw==
+	bh=GGo8H6nAOhebNcsY+Ypepss9jFKdmlzEsdkGk7IoTWo=;
+	b=QhW3eartGp6qLuE3BnYgWyh5/6d6PLjkEOlTJl04Spm5FJKN5QRs4Ev5/2Ofl/zstqRt
+	 iulNGH1zPChLIkXetlVOhNzsrI5+h/cWGUUkLen1h+Ou8Pr6+l7HDnS/9TAGoUJOHa0YX
+	 vNgAU80ONqO8vW6kL3+aRLIv0TOR73OTL61AKjtvqssT6SZlVOZc4wpsJoxCBLYefn30E
+	 SAc5CMnkjGkKgcW0Jh3Wj8oy/1+lOgPxs9jgOi6YdzfudQH3AkE+LM99cUg0WC7N8bIBK
+	 X+kkbvdJJpECPDlGgdWGJBXvJdj4oRD+aCsMzxpVEFX7mjlEjIAJWPaMpXBpV0326lQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CVcpaXW7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFaAdpCk;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CB00606A68E;
-	Sat, 12 Dec 2026 13:58:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B8F0606A32F;
+	Sat, 12 Dec 2026 13:58:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CVcpaXW7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFaAdpCk
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797083895;
-	b=vazTOrBqa5SWg+SBPdKXL4DFQo8X525qNwCV2gND19Y0epGKKmYvZDPIMe0kSXEA2SfN
-	 aWQmYcKJ/ZFVhNQubR2joIHaie2EmNL66Ivu0wNqVImhZo+n4OVr3W01qnVSRpFMWZ499
-	 9DNx9j8OCDk9S4YAITlO+NtvDaHeeRfsAuE1nhS9HH0ADR0LRn4wvHgc2zuPKwqP/2x0x
-	 3VFjBVirswNc003It/4mYUuMFR0HnLPdWS9pSyLD+cJ7Uz6R/m8YWpy4LLNGLVKgDltw2
-	 YP4T7zSZQqvUZ9lf0+zLgIgpQGuoORtQ8YlLLhmJ91U9c+PMeAPk/wWOrPfq2SQppDg==
+	t=1797083894;
+	b=tstroRS1yWW7USYAeDpCwkp+3Ll1g7s9KnMkSK/2SBhhTI+Uwjxa2FAW5xvLKl0rrDqs
+	 hR2YaIHdgPIFTbIlFYD8z9dgrruQY6s3d0Q/cO3GWawzTmRgQE1+nSS5HkJHoJcwln6gB
+	 e7iyt9LxzBuJBFOUNXi1xCoe/BVNP30NA4q2wIvh1rpTLTTMWoJTKWmFI2o7fI/fgLRzY
+	 UWM0aT+pq0qxYjmHPc7FOog9sS8ZELEs3dLf3J/192bkIZRSCcoeRqgm0tY+ZnjU2uxzE
+	 PWRKT5IpAnOwUWK/VAcEYkxsBW3DRl1F93kr+vEUsq1hIvubuor72+GCYI97V2Kc44w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797083895;
+	c=relaxed/relaxed; t=1797083894;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eCba3MNtvk8y3e40+Qi7wMdBYfL5ualzF7zCnuaM48k=;
-	b=Bo+oZ+y6baMaOuWUa9e1kvpIq3pk/LftJxeYby3fRk1oVTKdMcCgZye9eHTTbDa2rSF9
-	 +WBcpvSJHHktxslUU0uM3ILHrhjREua2c2hI4ZVIoIGnUEVAo9dO6OMXG95tjImQA4RNO
-	 IIp0p9jJKCo6NA/IBkumMAAciL7qBTYPrMlryqVrAFOqqOasFe6RHLLB+56PiXSBCFeNI
-	 HrXs5KCB+S87se8YL0tmU5zSo0oOeif0wjUNoI0uy1LyL9x89JYRo/M8Cz79WkamMnBa8
-	 hTxrPgq35Ljji8lB8ZlqnXsXMBAHJ6Y9ejNrGdbl4aDuvA5GGHf0ZBxxbV7L4w4H2AA==
+	bh=GGo8H6nAOhebNcsY+Ypepss9jFKdmlzEsdkGk7IoTWo=;
+	b=w2WbVz7jJox0kH0d2hSggyQaUaJJHUPxRJVe7WUzu3hfVTFvKmTwAwLfK2lZmKIUOeBl
+	 Brm/jlmSIRQlHJshNixxdhLLZMjk9Ywui4BRRZH+eR5HHmZUSi9fyny28731Qz944glhA
+	 Jsc8zksGm/D/gSW/XhEbzeEVbKLGkQCwjjh5CEdKZBBzfPm+D+jJPOTEaFBnH3lPg9o6o
+	 pgkdRoVaXgSFgoufmImv82aPmR/UcxTmtLYMTXbP7nMsO9UE0QsW30h1CGgN5/YsH1pRQ
+	 up+KhDo8xz48SPIzVfnS7korQida24e3ECGXFPxE3tXP7yCyomnp7mX35PVUGP6lW9w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C6CF61F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id 670B71F01562;
 	Sat, 12 Dec 2026 13:58:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797083895;
-	bh=eCba3MNtvk8y3e40+Qi7wMdBYfL5ualzF7zCnuaM48k=;
+	s=k20260515; t=1797083894;
+	bh=GGo8H6nAOhebNcsY+Ypepss9jFKdmlzEsdkGk7IoTWo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CVcpaXW7W2FHCUJm5/wI4pezJKyz6/yd7sdIAyCrAVbMKr53IdoGSByrijB5KrP3W
-	 RYT6fxzgFNY98bnqPz2kniyGtUOHjBN/wQqhxxidTWclMTnrcyTUBnKtLQrekLQgFY
-	 v2xDSZ1lrHyBXmanZJcdkkCg3vIs2TjDspSmdX/34b2qUnkE8xnDt3yuqp5emC8fEs
-	 d4BnHeqwIdWs5hycO+1Xv21kNpYMf5SVdETKa+fDiZkBB//WleoaOCeu+jcuZrtfR9
-	 YIt1R7dNssw5BlG5cCPSmnjs9oSSp/NhhcKEWZ1V3X5AdSlScnWYhzQtNW1hhRX5wj
-	 zvn9PFjE2Kmvg==
+	b=HFaAdpCkbRD6B4inK6GOxZgrKbq59sz63tdSF7pZ/jrGgWU78FJyKo5h76+RN68bc
+	 5qbQJtoLoiYdGaLb7/FzI3NHh74xlP2ONxr7GMPoTm6vNhiw80QhGhyh1aVnWJy3xk
+	 jWxtc+vUnkTofoNx6JmUlVESUT/uEua5j9wdGVW77QVEk+MZHABicuo2ofOsKG9caQ
+	 LdoIel4kLXVgr4DdmBB9aj6qnavGdsg9rnabb759j6sTHHgBKjrld7+fjx5WG5zGet
+	 VVbe63L/SCHSAFjhr0anm1cbM9EL6BPce+0hFUmtVE1hZEO26hIWl8JtuR62B8//My
+	 GBmeWiQ4qm+KA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 53B6452EEC;
-	Sat, 12 Dec 2026 13:58:13 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E526452EE5;
+	Sat, 12 Dec 2026 13:58:12 +0000 (UTC)
 From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
-Date: Sat, 12 Dec 2026 08:58:05 -0500
-Subject: [PATCH RFC v4 3/3] iomap: don't stop zeroing for a fatal signal
+Date: Sat, 12 Dec 2026 08:58:03 -0500
+Subject: [PATCH RFC v4 1/3] iomap: add iomap_zero_range_killable()
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-b4-ext4-eintr-v4-3-08bf52277046@northecho.dev>
+Message-Id: <20261212-b4-ext4-eintr-v4-1-08bf52277046@northecho.dev>
 References: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
 In-Reply-To: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
 To: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>, 
@@ -103,11 +103,11 @@ Cc: Christoph Hellwig <hch@infradead.org>, Michal Hocko <mhocko@suse.com>,
  ntfs@lists.linux.dev, exfat@lists.linux.dev, 
  Christopher Lusk <clusk@northecho.dev>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797083892; l=1605;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797083892; l=4148;
  i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
- bh=wSZdZQJCnMoFLG97NhB0zKxlFVZjGGnwRufo29W4Zig=;
- b=pXUwJ88WmphBugbxIKfA47Bql5n0baPF0O0EGRwE3XlgG32Nj/D9Vkj0k7+zAfvgqJvdqRZX7
- EvQQbClgZdRC580kfQdTOvVNWdNPryJ3mXCJsZgDbH+a9Yt5RrBC9+8
+ bh=HpxsiFQnLfUnj/JFlvqWVy5Ol/U4QP4yIYaBAZ8cQbM=;
+ b=k3HbQPkcAnDO8M5Xhkf0U485LpjOelyCcGi7GlAiAkOIZKRK6n+bxMrqNWeWHjt2b+SWvvzKH
+ YLHxnupsarlCcbm3ldl5cke4R40EJ7X0sthxQlW/N2DzAVDC7VY8slB
 X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
  pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
 X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
@@ -118,46 +118,117 @@ Content-Transfer-Encoding: 7bit
 
 From: Christopher Lusk <clusk@northecho.dev>
 
-iomap_write_begin() returns -EINTR when a fatal signal is pending.
-Commit d1908f52557b ("fs: break out of iomap_file_buffered_write on
-fatal signals") added this for large buffered writes, but it also
-stops zeroing.
+Add a variant of iomap_zero_range() whose zeroing stops with -EINTR
+when a fatal signal is pending. It sets a new iter flag,
+IOMAP_KILLABLE.
 
-Zeroing is usually one step of a truncate or hole punch that can't
-back out. With buffered_iomap, an ext4 truncate-down zeroes the EOF
-block after recording the new size, and the -EINTR is reported
-through ext4_std_error(), which can remount the filesystem read-only.
-
-Skip the check when zeroing, unless the caller used
-iomap_zero_range_killable(). Writes and unshares keep it.
-
-Found by LLM-driven ext4 concurrency testing.
+No change yet: iomap_write_begin() already stops zeroing for a fatal
+signal.
 
 Suggested-by: Christoph Hellwig <hch@infradead.org>
-Fixes: 68738d77ce86 ("ext4: implement partial block zero range path using iomap")
 Signed-off-by: Christopher Lusk <clusk@northecho.dev>
 ---
- fs/iomap/buffered-io.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ fs/iomap/buffered-io.c | 34 +++++++++++++++++++++++++++++-----
+ fs/iomap/trace.h       |  3 ++-
+ include/linux/iomap.h  |  4 ++++
+ 3 files changed, 35 insertions(+), 6 deletions(-)
 
 diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-index 9bf7eed9b2b8..21432a7a2692 100644
+index 25915c0f5e1c..9bf7eed9b2b8 100644
 --- a/fs/iomap/buffered-io.c
 +++ b/fs/iomap/buffered-io.c
-@@ -1045,7 +1045,12 @@ static int iomap_write_begin(struct iomap_iter *iter,
- 	*foliop = NULL;
- 	*plen = 0;
+@@ -1767,17 +1767,17 @@ iomap_fill_dirty_folios(
+ }
+ EXPORT_SYMBOL_GPL(iomap_fill_dirty_folios);
  
--	if (fatal_signal_pending(current))
-+	/*
-+	 * Zeroing is often one step of a truncate or hole punch that can't
-+	 * back out, so only stop it if the caller asked for that.
-+	 */
-+	if (fatal_signal_pending(current) &&
-+	    (!(iter->flags & IOMAP_ZERO) || (iter->flags & IOMAP_KILLABLE)))
- 		return -EINTR;
+-int
+-iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
+-		iomap_iter_next_fn next,
+-		const struct iomap_write_ops *write_ops, void *private)
++static int
++__iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
++		iomap_iter_next_fn next, const struct iomap_write_ops *write_ops,
++		void *private, unsigned int flags)
+ {
+ 	struct folio_batch fbatch;
+ 	struct iomap_iter iter = {
+ 		.inode		= inode,
+ 		.pos		= pos,
+ 		.len		= len,
+-		.flags		= IOMAP_ZERO,
++		.flags		= IOMAP_ZERO | flags,
+ 		.private	= private,
+ 		.fbatch		= &fbatch,
+ 	};
+@@ -1816,8 +1816,32 @@ iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
+ 	}
+ 	return ret;
+ }
++
++int
++iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
++		iomap_iter_next_fn next,
++		const struct iomap_write_ops *write_ops, void *private)
++{
++	return __iomap_zero_range(inode, pos, len, did_zero, next, write_ops,
++			private, 0);
++}
+ EXPORT_SYMBOL_GPL(iomap_zero_range);
  
- 	folio = __iomap_get_folio(iter, write_ops, len);
++/*
++ * Like iomap_zero_range(), but a fatal signal stops the zeroing with -EINTR.
++ * For callers that zero a range as large as the user makes it, such as up to
++ * an initialized size, and that can back out when the zeroing fails.
++ */
++int
++iomap_zero_range_killable(struct inode *inode, loff_t pos, loff_t len,
++		bool *did_zero, iomap_iter_next_fn next,
++		const struct iomap_write_ops *write_ops, void *private)
++{
++	return __iomap_zero_range(inode, pos, len, did_zero, next, write_ops,
++			private, IOMAP_KILLABLE);
++}
++EXPORT_SYMBOL_GPL(iomap_zero_range_killable);
++
+ int
+ iomap_truncate_page(struct inode *inode, loff_t pos, bool *did_zero,
+ 		iomap_iter_next_fn next,
+diff --git a/fs/iomap/trace.h b/fs/iomap/trace.h
+index d36a77b854aa..9b7f8a8255bb 100644
+--- a/fs/iomap/trace.h
++++ b/fs/iomap/trace.h
+@@ -104,7 +104,8 @@ DEFINE_RANGE_EVENT(iomap_zero_iter);
+ 	{ IOMAP_UNSHARE,	"UNSHARE" }, \
+ 	{ IOMAP_DAX,		"DAX" }, \
+ 	{ IOMAP_ATOMIC,		"ATOMIC" }, \
+-	{ IOMAP_DONTCACHE,	"DONTCACHE" }
++	{ IOMAP_DONTCACHE,	"DONTCACHE" }, \
++	{ IOMAP_KILLABLE,	"KILLABLE" }
+ 
+ #define IOMAP_F_FLAGS_STRINGS \
+ 	{ IOMAP_F_NEW,		"NEW" }, \
+diff --git a/include/linux/iomap.h b/include/linux/iomap.h
+index 78a1b7603a4f..59b76b3a5481 100644
+--- a/include/linux/iomap.h
++++ b/include/linux/iomap.h
+@@ -212,6 +212,7 @@ struct iomap_write_ops {
+ #endif /* CONFIG_FS_DAX */
+ #define IOMAP_ATOMIC		(1 << 9) /* torn-write protection */
+ #define IOMAP_DONTCACHE		(1 << 10)
++#define IOMAP_KILLABLE		(1 << 11) /* zeroing stops for a fatal signal */
+ 
+ /*
+  * Return the existing mapping at pos, or reserve space starting at pos for up
+@@ -454,6 +455,9 @@ unsigned int iomap_fill_dirty_folios(struct iomap_iter *iter, loff_t *start,
+ int iomap_zero_range(struct inode *inode, loff_t pos, loff_t len,
+ 		bool *did_zero, iomap_iter_next_fn next,
+ 		const struct iomap_write_ops *write_ops, void *private);
++int iomap_zero_range_killable(struct inode *inode, loff_t pos, loff_t len,
++		bool *did_zero, iomap_iter_next_fn next,
++		const struct iomap_write_ops *write_ops, void *private);
+ int iomap_truncate_page(struct inode *inode, loff_t pos, bool *did_zero,
+ 		iomap_iter_next_fn next,
+ 		const struct iomap_write_ops *write_ops, void *private);
 
 -- 
 2.56.1
