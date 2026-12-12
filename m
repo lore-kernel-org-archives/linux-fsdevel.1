@@ -1,55 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797054177;
-	b=JRdIt+Ri1UlZ5/j+B/Fdo3qKBKYWYMP2FK5fGnWy5vP7WbNCiqC6aOQzb5AViD8prDp3
-	 wmHomvDh4j0cEx2xFsFjM8tKZ/baPYfQxXhGh1kJ1yd58NS8iCxbiAUmV4ahN2TtTv7Cx
-	 VdlF6Skf6RsvJODKibMCnyHVDk3lFaO9agfFV4tePiPbbVWOWROyhxFS9aFKuP+nGAjpK
-	 s7VJUlwQR/zRgDF1OKmFOUv98hRhtkQgDAxLBxtfpq1g9rxiI7cedtvSTMs9VZQvkTf75
-	 oTFuZl2aUENfPiKBJ9Qt3izM96ycgb+DX4GWlOhNzj5gDL1rmtWO0N6/4VUfRtis/xw==
+	t=1797061416;
+	b=5CrMQTpE2s527cYQ92xM0mB08Xir93LMNWPzIfmQYvM4SXt3IJsG2CzfOa5MFi2YvQb1
+	 WdisPeBR6OYP3lQ0oNYhUBYS6bZ1Q/ZHs3wkDcDf2vvz1lCQw7H/f73cAk7vz4QowiXeg
+	 HgD9R+78NEDIsHjuM4lvcugiE2mW3QWXhPR7N7LesqPTFvrwB4a6PW6fFSuCv3WF3vLx5
+	 KjUO2YoyN4PcEqB/a1kxUa5MXBxxkSdpBH8BeMb5RRAc8VUvzEo2XuBPapvovY4fgia/9
+	 RKuVDvexunvlskQTb6pAkADfUhquPui2SYECLKeqj16x7WfctfhMKxH/lp2QlfVrvLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797054177;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4QhJ+X0l9qqRZugDjpR26puMfVLit0atqdyTMtW3Arc=;
-	b=Yh2M5oT+qyluaBEDG1tu05HBZKciZUbTpVzboGiHJpjgiK+txgXqpz6LN3526VzzOKt9
-	 VC5A7qTw8nFSFyD2NV6t2EtI6ZZBH9H+Cgn9ApwMhuEpv/tILyNBB2lIiqCUpeX1Nf116
-	 Q3c2dh5JyaDgt+UuNV4lp5snoOlzrrgsGsvDeitOy9Ec7qMlRpy0Dv6zURpdFmsZVcYHF
-	 rm35x9gSN3Vp9tOYf6MOUSoTnTBeFfbbg8D3Fu7WhnKz+8JPOlAizYWOEZYcixmHHY1dJ
-	 o6+vlAaKBk+DdQjO4bG+WdqGfGrvImLXGhP+34v0VT1y8ZsQQaVeLICzTYxMWUQ8OnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061416;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Assisted-by:
+	 Content-Transfer-Encoding:X-Envelope-From;
+	bh=QKmzTAQYDDAJwPUCl1Otbh0LfCg6AdiyuOSI1ONRsEg=;
+	b=O+S/HQyVoM8ypwJLicDYydNapkIYBgezozJ4A8xy1NIeS5mPMVOEiRy+lzqHSvcwwuyd
+	 jmROftx2mbNA9Ha7BJDm4aWkRfeMan6C5g4w6zK97FHb8Q5CQ2SnX7zHgABaokqvSVjd8
+	 q+1B92DT8IzJSfHHxHrFo5U2YMgm9IuiuwNyFWA7eobGHmQgaoXJQFb5vfC732rs9XOlf
+	 tmF7Z5iynmRqyex/zWPbebOyCXmk3kuXv3V37bVTXe10mfhfCj52XrXRSIkvie4imgIWf
+	 NUvxNDXwCxejo7gLnuDFeOkKWG3gmnyBa97hUI+bw5poHWNLe90CauOJ5SwSDNpXGGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AiOOus/d";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=tychen.cc;
+	spf=pass smtp.mailfrom=tychen.cc;
+	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=mB+W4d4c;
+	arc=none smtp.remote-ip=104.207.68.12
+Received: from out-93wp-a12.jellyfish.systems (out-93wp-a12.jellyfish.systems [104.207.68.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ECFB606A31A;
-	Sat, 12 Dec 2026 05:42:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9AD1606A31D
+	for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 07:43:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9AD1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AiOOus/d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E84F1F01562;
-	Sat, 12 Dec 2026 05:42:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797054176;
-	bh=4QhJ+X0l9qqRZugDjpR26puMfVLit0atqdyTMtW3Arc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AiOOus/d941lYz+2OKglVZ6QqWv9HIyx0v6xPiBId7rX8ep5BehBNjQULm5PWe6I/
-	 7itrs60Tx0ZN/au4/FM7JAyxepWkFnTafzi5+2J4meH/t05EyHmz2JBL/MPMBkATAZ
-	 6gnyXZwgLQdqADgYs/TDLMYU5kbO3DASLgmF7NN6IWEwAQfaKbKxNgxv/dJJY86bOy
-	 Y4d++bfrVFpG8xyH9Bv9vXVQ20ae9fp/77ujNxBpvcmKFJlMWH+MxJGKP2auvlZAPL
-	 hROvDgRStlfkLmibPUxGkFGELPhmynppqb606tqMatN65LZc/Klxc+0LaSvqsuouma
-	 t1LRM0j6Y57xQ==
-Date: Fri, 11 Dec 2026 21:42:55 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: fsverity@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=mB+W4d4c
+Received: from fedora (unknown [151.145.76.168])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jmdj508qgz8sWP;
+	Sat, 12 Dec 2026 07:43:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
+	s=spacemail; t=1797061404;
+	bh=QKmzTAQYDDAJwPUCl1Otbh0LfCg6AdiyuOSI1ONRsEg=;
+	h=From:To:Cc:Subject:Date:From;
+	b=mB+W4d4cL6fq/4Ssl9eGgwEuVfyblsKYXxhU2sD3SmFA0OpWEA+Cl3hyPz69zRiqA
+	 INVSVDdozl2kapabcvzJMhf+NDCAT/9x+5HutpXcguMZD0IVsv01b9/UpTTWt0HJHX
+	 lGUtYrV72xZfCGJdnC5pa7cfdJF+2gk+C86VjY+J4U55SeSGY7MOXLLlLKri00lC3M
+	 r16ABzhX6rUO+GXFx6eso/sI2p32EyTreR/PRxfdfOivqOZECTpq0Z8FP6TcrwjbNo
+	 2xNROAqY9PP+ZSah53bfj+6/DpDVS4zdYIAikts71umWFWqrS4ReJqD8jucqPCsM+q
+	 tM+MB6HaUTi3w==
+From: Tianyi Chen <hi@tychen.cc>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Tejun Heo <tj@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>
+Cc: Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Ben Segall <bsegall@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Koutny <mkoutny@suse.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Chuck Lever <cel@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
-	Andrey Albershteyn <aalbersh@kernel.org>,
-	Christoph Hellwig <hch@lst.de>, stable@vger.kernel.org
-Subject: Re: [PATCH] fsverity: Hold inode lock while building the Merkle tree
-Message-ID: <20261212054255.GA15794@sol>
-References: <20261209231745.53819-1-ebiggers@kernel.org>
+	linux-doc@vger.kernel.org
+Subject: [RFC PATCH 0/2] sched/fair, filelock: Advance group runtime on flock contention
+Date: Sat, 12 Dec 2026 16:43:06 +0900
+Message-ID: <20261212074308.558818-1-hi@tychen.cc>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -59,61 +80,57 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209231745.53819-1-ebiggers@kernel.org>
+Assisted-by: LLM
+Content-Transfer-Encoding: 8bit
+X-Envelope-From: hi@tychen.cc
 
-On Wed, Dec 09, 2026 at 03:17:45PM -0800, Eric Biggers wrote:
-> FS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree,
-> relying on deny_write_access() to keep the file from changing.
-> 
-> However, that doesn't exclude operations that take i_rwsem without
-> needing a writable fd.  Some of these are available to the file owner
-> (or, in the case of F2FS_IOC_SET_PIN_FILE, to anyone who can open the
-> file) and interfere with enabling verity:
-> 
-> - On ext4, clearing EXT4_EXTENTS_FL on a small file converts it to
->   indirect block mapping.  Yet, enabling verity still completes.  The
->   next time the inode is loaded, EXT4_ERROR_INODE() is called, which can
->   remount the filesystem read-only or panic.
-> 
-> - On f2fs, F2FS_COMPR_FL or F2FS_IOC_SET_PIN_FILE can be set on a file
->   that has no blocks allocated yet.  That flips its compression or
->   pinning state while the Merkle tree is being written.
-> 
-> Also, ext4 and f2fs write the Merkle tree using buffered writes to the
-> pagecache.  That isn't safe without i_rwsem; e.g., concurrently changing
-> EXT4_JOURNAL_DATA_FL can corrupt the journal or the tree.
-> 
-> Fix this by holding i_rwsem from ->begin_enable_verity() through
-> ->end_enable_verity().
-> 
-> Since ->read_iter() takes i_rwsem for read for O_DIRECT on ext4 and
-> btrfs, read the file data using filemap_read() instead of
-> __kernel_read().  Note: a side effect is that these internal reads no
-> longer generate fsnotify access events or count towards I/O stats.
-> 
-> This reverses the original decision not to hold i_rwsem during the
-> build.  chmod, chown, unlink, O_DIRECT reads, etc. on the file will now
-> wait -- possibly long enough to trigger hung task warnings on very large
-> files.  That risk is accepted: correctness requires the lock, and
-> enabling verity is rare and normally done on files not otherwise in use.
-> 
-> A concurrent FS_IOC_ENABLE_VERITY on the same file no longer fails with
-> EBUSY, but rather waits on the lock (killably) then fails with EEXIST
-> (or continues on, if the first call failed).  This breaks xfstest
-> generic/572, which tests the EBUSY case and will need to be updated; it
-> isn't known to break any real users.  The now-unreachable EBUSY checks
-> in the filesystems will be removed by later commits.
-> 
-> Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
-> Link: https://lore.kernel.org/r/20261209073318.GJ2380@sol
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
-> ---
-> 
-> This applies to v7.4-rc6.  It is targeting fsverity#for-current
+I capped a GDBM writer at 5% of one CPU and left the reader uncapped.
+The reader could still spend most of a 100 ms period retrying LOCK_NB.
+The writer had run out of quota while holding an exclusive flock.
+Deferring throttling until return to userspace doesn't help here:
+the writer needs to run in userspace before it can drop the lock.
 
-Applied to https://git.kernel.org/pub/scm/fs/fsverity/linux.git/log/?h=for-current
+This RFC lets the writer's group draw on its next refill once per
+contended flock. The reader contributes no runtime. Every capped
+level must opt in, and none can advance more than half its quota.
 
-- Eric
+With libgdbm 1.23 on v7.4-rc6 and cpu.max set to 5000 100000, I got
+these results (three boots per kernel, stock tested separately):
+
+                                  read p99 (ms)    >50 ms / 3000
+  stock, cpu.max.burst=5000        81.48-85.66          484
+  patched, advance off             68.97-84.90          488
+  patched, 2500 us advance          2.95-4.11             1
+
+With advances enabled, the writer used 4.99-5.01% of one CPU.
+
+The tradeoff shows up when the writer shares its quota with a busy
+sibling. Reader p99 fell from 193-389 to 83-96 ms. Of 2,250 reads,
+91 took over 100 ms with advances off and none did with them on,
+but the number taking 50-100 ms rose from 195 to 366. The sibling
+got less CPU time in two of the three runs and more in the third.
+
+Would it make sense to let an opted-in group use part of its next
+refill early on a flock conflict, given that tradeoff?
+
+Thanks,
+Tianyi
+
+Tianyi Chen (2):
+  sched/fair: Let a throttled group draw on its next refill
+  filelock: Hint at a throttled flock acquirer on LOCK_NB conflicts
+
+ Documentation/admin-guide/cgroup-v2.rst |  34 ++++-
+ fs/locks.c                              |  69 ++++++++-
+ include/linux/filelock.h                |   7 +
+ include/linux/sched.h                   |   6 +
+ kernel/sched/core.c                     |  82 ++++++++++-
+ kernel/sched/fair.c                     | 179 +++++++++++++++++++++++-
+ kernel/sched/sched.h                    |   5 +
+ 7 files changed, 371 insertions(+), 11 deletions(-)
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.56.1
+
