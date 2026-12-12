@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797039032;
-	b=TrX/6/eUkjs9o2+trjYdvLoQDI1XG0bsLFE3AVkPcMZTvbeljRRaehoQFtF5U3J8bAjl
-	 OyyWQoSAFo7dni1fegwt/C/9XCghSY5JIOHRxQLx0uezri7wfdKE4egITmuPgbJtJldPB
-	 vBciBb/1+9FvS3sej8Io9BjOculGdT8iw1F80uI4Q7OM5zHKoo9PIptA1JCTes8cFIcxW
-	 f9YYdQ05hbX5YZjvkkpcxduzdIZIDb3FGQ/IfUujVanXMF/OfZ+lyEpw0ckrFxajaqEQM
-	 m3VdpNITH97GbnpRqL4kKAftXORCd1Vrpdt03oUYNNNqkFELdRT2J5fz0f1Ai+bCTKg==
+	t=1797039035;
+	b=C+ZYPHKlTSr0k3qKuhrzxxH84egvO1rR1BlK6VL1gGBYc+Eauh40ze6tNBzPx+bAqXW6
+	 t0gMSxOEMyf9ADfZlIR29ttGzVn4QCIm/18JVFQaIs21fYTrZNEL+k6KMlnHaCYJdLNV1
+	 JZO1fI1r6SoOFD6/EC6YT2zzVeMyVHjoRjEZERt4EaRwWAxHvZw+zv4RhfqtLZe5T0zJL
+	 oHM+mWhHA4fnOuRHRwhLg7nbPR1tSjIZ4ZhrsaSNsOkoGOTIUkWkwJ9QMjkySEVuux5/O
+	 HThgnR4TP7rOXUHTqkxFfI4TRdJhiqUfWeGKEKpPhZ3JPunEdlWP142PUAvqtNRdGDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797039032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797039035;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=4QROdpp8st7MhFWIZoc20v3yy3VjG4JT/zMKWbpAXWc=;
-	b=x7X/GKkRJSnWWG+r1Vamy90R/EaW0Z269dj6DKn6vvRIAl6nv6kucXQFPAGx8mPMR8dH
-	 TUJqClFpCmyS5k5Hupfnib9Ig7u4XcZmOfsolmC/z6EgptwH8GD7HXQ7kkQlQrTpI+8+8
-	 d/OgKBIQ5jLuZPS6ITNpAtJT5w+jW1rWTfKm8kBrL/u6EP24mC559HtAm53zAfakuz2Tb
-	 s8WK+GNEZKslz7j7Z0gTmWWeZeHwPAP6dj5FV7B2xrnLpJ1S8ARJDbJdzZET23rCQrnT2
-	 A25wDnPjv9IaT7G+OtTLYYkwLJYTYljA2LjbEdA0JzZulQrBjhJy4VtO8rHQM/gPBLA==
+	bh=uA1RG/UXPvOgWp0nKR7oE8yrO8g3sp4yL7AZeaUO7N0=;
+	b=oVCc2EVjX08IyhQ8U/0KkvGaeXwqisrdo6XO/BFH6hoFhMKVu9CLRWCdz4noZZNcRRbu
+	 eEAMBoAGlW38F0+d8CVExHzZHvuAT1xNLPU61qxS1/OwJ9fY7BcopEXRqcNkOCB4S5LZi
+	 lkTHBAlt1IpU5CRFYvYAOzjx8jXeY1TRcr9xM4SW8f/QBgWNiaKQbMU+B8FcqtdpPg+Ah
+	 FRL0KOC9+hRCzkCRmt6sx+tAhpKPXpHawKmQgnQL6v+Exc7fDXkQ5YTzdKvFl/KlZ2CO3
+	 2b//PnITgpl8gj8Uq/I4lE1duCbwYls7LhpZTFeLOkuCrOjGSZ40LwhUeVJwGpmF2wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BsBWCH6q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iavwxiSs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 190C8606A32D;
-	Sat, 12 Dec 2026 01:30:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1499E606A68C;
+	Sat, 12 Dec 2026 01:30:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BsBWCH6q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 803A11F01569;
-	Sat, 12 Dec 2026 01:30:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iavwxiSs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 870E21F01572;
+	Sat, 12 Dec 2026 01:30:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797039031;
-	bh=4QROdpp8st7MhFWIZoc20v3yy3VjG4JT/zMKWbpAXWc=;
+	s=k20260515; t=1797039034;
+	bh=uA1RG/UXPvOgWp0nKR7oE8yrO8g3sp4yL7AZeaUO7N0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BsBWCH6q05Lgw9zNhnYibRRBJKCi+i3QlE0IYipjqJAluSjQIjYwJgNSLx7ZmwnIU
-	 A6j/yYj1+o4A64d5iD5/slXwQ5rLa9xGmXiJIEowB3wiqxx0P9LeSSctc0dffz5Hiy
-	 AnN7lI47s9P+jrLXr4WPrImePNkAXzLuNrk4MbUm1EXBW1/9iisO2UaaFROF1nOyiW
-	 KI7O92C/FpZH3r4BA369MhpQNETHnD/JJThOEvy7oQG49FyhefdlMiD2XSx9WEFo2u
-	 YyrJZxCNpNHJ++hwCeAJpKMkzrO8nW3Y+RWWCDDF5Np67KjK345yC5rWy5kdt8SRZu
-	 93fs+IQfN5Eiw==
+	b=iavwxiSskxv1FkuTCiJMzffetRtzAlsTnUdSbWBRiUFx9b1YUismez2AE+91fE/Yp
+	 u6o0QOyi170A/VjmiizXA89l5F5XIN4iG7T9h4vZE3WUZ9ZbuQ9tI0ZvZMYayvNt8T
+	 tMHd1FXBApZXLLzpkOL2jVYLA/LLrbPxoIoKGLQ1r12djpYE3FhcqM7NX6I8Z3GO7/
+	 95jeswV8rA/+SNIcPzeHSIypEg6a3tyQHoLzOu/yTX29qn2fJff9kTp9PNvvftsYCl
+	 keArDtX3RW2FTn3G4wJAbKneNFelI3dcp5urXtg0dlkeed706CVHa+bJCLN6dDL7Ur
+	 q81kbFNCawDbw==
 From: Tejun Heo <tj@kernel.org>
 To: Johannes Weiner <hannes@cmpxchg.org>,
 	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
@@ -50,9 +50,9 @@ Cc: cgroups@vger.kernel.org,
 	Oleg Nesterov <oleg@redhat.com>,
 	Zhan Xusheng <zhanxusheng@xiaomi.com>,
 	Tejun Heo <tj@kernel.org>
-Subject: [PATCH 02/13] cgroup: Use signal_struct to track which css_set a process belongs to
-Date: Fri, 11 Dec 2026 15:30:17 -1000
-Message-ID: <20261212013028.2105011-3-tj@kernel.org>
+Subject: [PATCH 05/13] cgroup: Move the css_set iteration state of css_task_iter into its own struct
+Date: Fri, 11 Dec 2026 15:30:20 -1000
+Message-ID: <20261212013028.2105011-6-tj@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212013028.2105011-1-tj@kernel.org>
 References: <20261212013028.2105011-1-tj@kernel.org>
@@ -67,385 +67,342 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cgroup tracks membership per task. Each task points to a css_set and is on
-its task list. On cgroup2, resource domains are per process though. Outside
-of threaded subtrees, all threads of a process are in the same cgroup,
-resources such as memory are consumed by the process rather than by one of
-its threads, and the primary interface, cgroup.procs, lists and moves
-processes.
+css_task_iter walks the css_sets of a css and the tasks on each. Most of its
+state is about the former and about holding a position on a list of the
+css_set being walked, neither of which is specific to tasks.
 
-As cgroup has nothing which stands for the process, it uses the thread group
-leader in its place. A process is in the cgroup which its leader is in, and
-a walk over the processes of a cgroup is a walk over the leaders.
+An iterator over the processes of a css is going to be added and needs the
+same. To prepare for sharing it, move that state into struct css_set_iter
+and embed it in css_task_iter as ->csi. ->task_pos becomes ->csi.pos. No
+functional change.
 
-That breaks down when the leader exits while other threads live on. An
-exiting task is not migrated, so a cgroup.procs write or a
-cgroup.subtree_control change moves the live threads and leaves the leader
-behind. From then on, the process is where its leader was left and not where
-it runs.
-
-- cgroup.procs of the cgroup which the process was moved to doesn't list it,
-  and the one it was moved out of still does.
-
-- The memcg OOM killer finds its victims by walking the processes of a
-  cgroup. An OOM in the cgroup which the process runs in can't find it, and
-  one in the cgroup it left can pick it.
-
-A task_struct can't stand for a process. The leader can exit early and is
-replaced by exec from another thread. signal_struct can. All threads of a
-process share one, and it lasts as long as the thread group does.
-
-Use signal_struct to give the process a membership of its own. Link it to a
-css_set, the domain css_set of the process's live tasks, and move it when a
-migration changes that of a task. As an exiting task isn't migrated, the
-process follows the tasks which are, and stays where it is once no live task
-is left.
-
-On cgroup1 hierarchies, the tasks of a process can be moved one by one and
-to different cgroups. Such a process has no one cgroup which it is in and
-any choice is wrong for some of its tasks. The process follows the task
-which was migrated last.
-
-Tasks keep their own css_sets and nothing changes for controllers.
-
-- In a threaded subtree, the tasks of a process can be in different cgroups.
-  Their css_sets all point to the same domain css_set, which is the one the
-  process is linked to, so the process stays put while its threads move
-  inside the subtree. Exec from a non-leader thread needs nothing either as
-  the new leader's domain css_set is where the process already is.
-
-- The process stays linked until its signal_struct is freed, which can be
-  after its tasks are gone from the css_set task lists. ->cset_nr_tasks
-  counts the tasks which are still on them.
-
-The process holds a reference on its css_set. Count it in the debug
-controller's accounting of css_set references.
-
-Nothing reads the membership yet.
-
-Reported-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
-Link: https://lore.kernel.org/all/20261124033547.2373352-1-zhanxusheng1024@gmail.com/
 Signed-off-by: Tejun Heo <tj@kernel.org>
-Cc: Oleg Nesterov <oleg@redhat.com>
 ---
- include/linux/cgroup-defs.h     |  6 ++++
- include/linux/cgroup.h          | 58 +++++++++++++++++++++++++++++++++
- include/linux/sched/signal.h    |  9 +++++
- kernel/cgroup/cgroup-internal.h |  2 --
- kernel/cgroup/cgroup.c          | 50 ++++++++++++++++++++++++++++
- kernel/cgroup/debug.c           | 14 +++++---
- kernel/fork.c                   |  2 ++
- 7 files changed, 135 insertions(+), 6 deletions(-)
+ include/linux/cgroup.h |  24 ++++++---
+ kernel/cgroup/cgroup.c | 119 +++++++++++++++++++++--------------------
+ 2 files changed, 77 insertions(+), 66 deletions(-)
 
-diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
-index 01b7b6ae1a07..858c615ff0c8 100644
---- a/include/linux/cgroup-defs.h
-+++ b/include/linux/cgroup-defs.h
-@@ -320,6 +320,12 @@ struct css_set {
- 	struct list_head mg_tasks;
- 	struct list_head dying_tasks;
- 
-+	/*
-+	 * The signal_structs of the processes which belong to this css_set,
-+	 * linked through ->cset_node. Protected by css_set_lock.
-+	 */
-+	struct list_head procs;
-+
- 	/* all css_task_iters currently walking this cset */
- 	struct list_head task_iters;
- 
 diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
-index f3c65991acac..da54d86d9070 100644
+index 25445a308e63..ca05a678f222 100644
 --- a/include/linux/cgroup.h
 +++ b/include/linux/cgroup.h
-@@ -10,6 +10,7 @@
-  */
+@@ -57,10 +57,12 @@ enum css_task_iter_flags {
+ 	CSS_TASK_ITER_WITH_DEAD = (1U << 2),  /* include exiting tasks */
+ };
  
- #include <linux/sched.h>
-+#include <linux/sched/signal.h>
- #include <linux/nodemask.h>
- #include <linux/list.h>
- #include <linux/rculist.h>
-@@ -183,6 +184,8 @@ void cgroup_task_dead(struct task_struct *p);
- void cgroup_task_release(struct task_struct *p);
- void cgroup_task_free(struct task_struct *p);
- 
-+void put_css_set_locked(struct css_set *cset);
-+
- int cgroup_init_early(void);
- int cgroup_init(void);
- 
-@@ -607,6 +610,59 @@ static inline struct cgroup *task_dfl_cgroup(struct task_struct *task)
- 	return task_css_set(task)->dfl_cgrp;
- }
- 
-+/**
-+ * signal_css_set - Obtain the css_set a process belongs to
-+ * @sig: the signal_struct of the process
-+ *
-+ * The css_set of a process is tracked separately from those of its tasks and
-+ * tells which cgroup the process is in.
-+ *
-+ * It is the domain css_set of the process's live tasks, which is the same for
-+ * all of them on cgroup2, and changes when a migration changes that of a task.
-+ * Exiting tasks aren't migrated, so the process stays where it is once no live
-+ * task is left.
-+ *
-+ * The pointer is RCU protected and changes under css_set_lock. It is
-+ * init_css_set until cgroup_post_fork() links the process, and stays so for an
-+ * idle task, which is never linked.
+-/* a css_task_iter should be treated as an opaque object */
+-struct css_task_iter {
++/*
++ * Walks the css_sets of a css and, in each, the entries on one of its lists.
++ * Embedded in the iterators below.
 + */
-+static inline struct css_set *signal_css_set(struct signal_struct *sig)
-+{
-+	return rcu_dereference_all(sig->css_set);
-+}
-+
-+/**
-+ * cgroup_signal_fork - Initialize the cgroup fields of a new signal_struct
-+ * @sig: the signal_struct of the new process
-+ *
-+ * Like a new task, @sig points to init_css_set without being linked to it until
-+ * cgroup_post_fork(). An idle task's signal_struct stays that way.
-+ */
-+static inline void cgroup_signal_fork(struct signal_struct *sig)
-+{
-+	RCU_INIT_POINTER(sig->css_set, &init_css_set);
-+	INIT_LIST_HEAD(&sig->cset_node);
-+}
-+
-+/**
-+ * cgroup_signal_free - Unlink a process from its css_set
-+ * @sig: the signal_struct being freed
-+ *
-+ * @sig is not linked if the fork which allocated it failed or if it belongs
-+ * to an idle task.
-+ */
-+static inline void cgroup_signal_free(struct signal_struct *sig)
-+{
-+	if (list_empty(&sig->cset_node))
-+		return;
-+
-+	WARN_ON_ONCE(sig->cset_nr_tasks);
-+
-+	guard(spinlock_irqsave)(&css_set_lock);
-+	list_del(&sig->cset_node);
-+	put_css_set_locked(signal_css_set(sig));
-+}
-+
- static inline struct cgroup *cgroup_parent(struct cgroup *cgrp)
- {
- 	struct cgroup_subsys_state *parent_css = cgrp->self.parent;
-@@ -808,6 +864,7 @@ static inline int cgroupstats_build(struct cgroupstats *stats,
- 				    struct dentry *dentry) { return -EINVAL; }
++struct css_set_iter {
+ 	struct cgroup_subsys		*ss;
+-	unsigned int			flags;
  
- static inline void cgroup_fork(struct task_struct *p) {}
-+static inline void cgroup_signal_fork(struct signal_struct *sig) {}
- static inline int cgroup_can_fork(struct task_struct *p,
- 				  struct kernel_clone_args *kargs) { return 0; }
- static inline void cgroup_cancel_fork(struct task_struct *p,
-@@ -818,6 +875,7 @@ static inline void cgroup_task_exit(struct task_struct *p) {}
- static inline void cgroup_task_dead(struct task_struct *p) {}
- static inline void cgroup_task_release(struct task_struct *p) {}
- static inline void cgroup_task_free(struct task_struct *p) {}
-+static inline void cgroup_signal_free(struct signal_struct *sig) {}
+ 	struct list_head		*cset_pos;
+ 	struct list_head		*cset_head;
+@@ -68,15 +70,23 @@ struct css_task_iter {
+ 	struct list_head		*tcset_pos;
+ 	struct list_head		*tcset_head;
  
- static inline int cgroup_init_early(void) { return 0; }
- static inline int cgroup_init(void) { return 0; }
-diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
-index 612be9ebd1b5..ddf4ce315168 100644
---- a/include/linux/sched/signal.h
-+++ b/include/linux/sched/signal.h
-@@ -230,6 +230,15 @@ struct signal_struct {
+-	struct list_head		*task_pos;
++	struct css_set			*cur_dcset;
  
- #ifdef CONFIG_CGROUPS
- 	struct rw_semaphore cgroup_threadgroup_rwsem;
+-	struct list_head		*cur_tasks_head;
++	/* the css_set being walked and the next entry to look at in it */
+ 	struct css_set			*cur_cset;
+-	struct css_set			*cur_dcset;
+-	struct task_struct		*cur_task;
++	struct list_head		*pos;
+ 	struct list_head		iters_node;	/* css_set->task_iters */
+ };
+ 
++/* a css_task_iter should be treated as an opaque object */
++struct css_task_iter {
++	struct css_set_iter		csi;
++	unsigned int			flags;
 +
-+	/*
-+	 * The css_set the process belongs to and the node on its ->procs.
-+	 * Protected by css_set_lock. See cgroup_post_fork().
-+	 */
-+	struct css_set __rcu *css_set;
-+	struct list_head cset_node;
-+	/* the number of tasks on css_set task lists, see cgroup_post_fork() */
-+	int cset_nr_tasks;
- #endif
- 
- 	/*
-diff --git a/kernel/cgroup/cgroup-internal.h b/kernel/cgroup/cgroup-internal.h
-index 8c6da05ee9bb..1b86bba4e18a 100644
---- a/kernel/cgroup/cgroup-internal.h
-+++ b/kernel/cgroup/cgroup-internal.h
-@@ -189,8 +189,6 @@ static inline bool notify_on_release(const struct cgroup *cgrp)
- 	return test_bit(CGRP_NOTIFY_ON_RELEASE, &cgrp->flags);
- }
- 
--void put_css_set_locked(struct css_set *cset);
--
- static inline void put_css_set(struct css_set *cset)
- {
- 	unsigned long flags;
++	struct list_head		*cur_tasks_head;
++	struct task_struct		*cur_task;
++};
++
+ enum cgroup_lifetime_events {
+ 	CGROUP_LIFETIME_ONLINE,
+ 	CGROUP_LIFETIME_OFFLINE,
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index aa745ca1853d..93a8e6164381 100644
+index 5268f430bf37..f23782536702 100644
 --- a/kernel/cgroup/cgroup.c
 +++ b/kernel/cgroup/cgroup.c
-@@ -721,6 +721,7 @@ struct css_set init_css_set = {
- 	.tasks			= LIST_HEAD_INIT(init_css_set.tasks),
- 	.mg_tasks		= LIST_HEAD_INIT(init_css_set.mg_tasks),
- 	.dying_tasks		= LIST_HEAD_INIT(init_css_set.dying_tasks),
-+	.procs			= LIST_HEAD_INIT(init_css_set.procs),
- 	.task_iters		= LIST_HEAD_INIT(init_css_set.task_iters),
- 	.threaded_csets		= LIST_HEAD_INIT(init_css_set.threaded_csets),
- 	.cgrp_links		= LIST_HEAD_INIT(init_css_set.cgrp_links),
-@@ -955,6 +956,39 @@ static void css_set_move_task(struct task_struct *task,
+@@ -871,7 +871,7 @@ static void css_set_skip_task_iters(struct css_set *cset,
+ {
+ 	struct css_task_iter *it;
+ 
+-	list_for_each_entry(it, &cset->task_iters, iters_node)
++	list_for_each_entry(it, &cset->task_iters, csi.iters_node)
+ 		css_task_iter_skip(it, task);
+ }
+ 
+@@ -895,9 +895,9 @@ static void css_set_splice_mg_tasks(struct css_set *cset)
+ 		return;
+ 
+ 	/* an iterator which is done with ->tasks is at its head */
+-	list_for_each_entry(it, &cset->task_iters, iters_node)
+-		if (it->task_pos == &cset->tasks)
+-			it->task_pos = cset->mg_tasks.next;
++	list_for_each_entry(it, &cset->task_iters, csi.iters_node)
++		if (it->csi.pos == &cset->tasks)
++			it->csi.pos = cset->mg_tasks.next;
+ 
+ 	list_splice_tail_init(&cset->mg_tasks, &cset->tasks);
+ }
+@@ -2159,12 +2159,12 @@ int rebind_subsystems(struct cgroup_root *dst_root, u32 ss_mask)
+ 			 * all css_sets of scgrp together in same order to dcgrp,
+ 			 * patch in-flight iterators to preserve correct iteration.
+ 			 * since the iterator is always advanced right away and
+-			 * finished when it->cset_pos meets it->cset_head, so only
+-			 * update it->cset_head is enough here.
++			 * finished when cset_pos meets cset_head, so only
++			 * update cset_head is enough here.
+ 			 */
+-			list_for_each_entry(it, &cset->task_iters, iters_node)
+-				if (it->cset_head == &scgrp->e_csets[ss->id])
+-					it->cset_head = &dcgrp->e_csets[ss->id];
++			list_for_each_entry(it, &cset->task_iters, csi.iters_node)
++				if (it->csi.cset_head == &scgrp->e_csets[ss->id])
++					it->csi.cset_head = &dcgrp->e_csets[ss->id];
+ 		}
+ 		spin_unlock_irq(&css_set_lock);
+ 
+@@ -5336,16 +5336,17 @@ static void css_task_iter_clear_cur_cset(struct css_task_iter *it)
+ {
+ 	lockdep_assert_held(&css_set_lock);
+ 
+-	if (it->cur_cset) {
+-		list_del(&it->iters_node);
+-		put_css_set_locked(it->cur_cset);
+-		it->cur_cset = NULL;
++	if (it->csi.cur_cset) {
++		list_del(&it->csi.iters_node);
++		put_css_set_locked(it->csi.cur_cset);
++		it->csi.cur_cset = NULL;
  	}
+-	it->task_pos = NULL;
++	it->csi.pos = NULL;
  }
  
-+/**
-+ * css_set_move_proc - Move a process to the domain of a css_set
-+ * @sig: the signal_struct of the process to move
-+ * @to_cset: the css_set whose domain css_set to move it to
-+ *
-+ * Called for every task which is migrated, with the css_set the task is moving
-+ * to. See signal_css_set() for where a process belongs.
-+ *
-+ * On cgroup2, all tasks of a process have the same domain css_set, so following
-+ * any of them is following the process. On cgroup1 hierarchies, the tasks of a
-+ * process can be moved one by one and to different cgroups. A process then has
-+ * no one cgroup which it is in, and whichever its css_set points to is wrong
-+ * for some of its tasks. It follows the task which was migrated last, which is
-+ * as good as any other including the leader. Those css_sets differ only in
-+ * their cgroup1 memberships, so the process is still in the right cgroup on
-+ * cgroup2.
-+ */
-+static void css_set_move_proc(struct signal_struct *sig, struct css_set *to_cset)
-+{
-+	struct css_set *from_cset = signal_css_set(sig);
-+
-+	lockdep_assert_held(&css_set_lock);
-+
-+	to_cset = to_cset->dom_cset;
-+	if (from_cset == to_cset)
-+		return;
-+
-+	get_css_set(to_cset);
-+	rcu_assign_pointer(sig->css_set, to_cset);
-+	list_move_tail(&sig->cset_node, &to_cset->procs);
-+	put_css_set_locked(from_cset);
-+}
-+
- /*
-  * Hash table of css_sets, for finding an existing one. The key is the csses and
-  * the cgroup on the default hierarchy. css_sets which only differ in their
-@@ -1430,6 +1464,7 @@ static struct css_set *find_css_set(struct css_set *old_cset,
- 	INIT_LIST_HEAD(&cset->tasks);
- 	INIT_LIST_HEAD(&cset->mg_tasks);
- 	INIT_LIST_HEAD(&cset->dying_tasks);
-+	INIT_LIST_HEAD(&cset->procs);
- 	INIT_LIST_HEAD(&cset->task_iters);
- 	INIT_LIST_HEAD(&cset->threaded_csets);
- 	INIT_LIST_HEAD(&cset->cgrp_links);
-@@ -2983,6 +3018,7 @@ static int cgroup_migrate_execute(struct cgroup_mgctx *mgctx)
- 			css_set_add_nr_tasks(to_cset, 1);
- 			css_set_move_task(task, from_cset, to_cset, true);
- 			css_set_add_nr_tasks(from_cset, -1);
-+			css_set_move_proc(task->signal, to_cset);
- 			/*
- 			 * If the source or destination cgroup is frozen,
- 			 * the task might require to change its state.
-@@ -6756,6 +6792,7 @@ int __init cgroup_init_early(void)
- 	cgrp_dfl_root.cgrp.self.flags |= CSS_NO_REF;
+ static struct css_set *css_task_iter_next_css_set(struct css_task_iter *it)
+ {
++	struct css_set_iter *csi = &it->csi;
+ 	struct list_head *l;
+ 	struct cgrp_cset_link *link;
+ 	struct css_set *cset;
+@@ -5353,44 +5354,44 @@ static struct css_set *css_task_iter_next_css_set(struct css_task_iter *it)
+ 	lockdep_assert_held(&css_set_lock);
  
- 	RCU_INIT_POINTER(init_task.cgroups, &init_css_set);
-+	cgroup_signal_fork(init_task.signal);
+ 	/* find the next threaded cset */
+-	if (it->tcset_pos) {
+-		l = it->tcset_pos->next;
++	if (csi->tcset_pos) {
++		l = csi->tcset_pos->next;
  
- 	for_each_subsys(ss, i) {
- 		WARN(!ss->css_alloc || !ss->css_free || ss->name || ss->id,
-@@ -7372,6 +7409,18 @@ void cgroup_post_fork(struct task_struct *child,
- 		WARN_ON_ONCE(!list_empty(&child->cg_list));
- 		css_set_add_nr_tasks(cset, 1);
- 		css_set_move_task(child, NULL, cset, false);
-+
-+		/*
-+		 * A process stays linked to a css_set until its signal_struct
-+		 * is freed. ->cset_nr_tasks counts its tasks on css_set task
-+		 * lists, which are the ones the controllers see.
-+		 */
-+		if (!(kargs->flags & CLONE_THREAD)) {
-+			get_css_set(cset->dom_cset);
-+			rcu_assign_pointer(child->signal->css_set, cset->dom_cset);
-+			list_add_tail(&child->signal->cset_node, &cset->dom_cset->procs);
-+		}
-+		child->signal->cset_nr_tasks++;
+-		if (l != it->tcset_head) {
+-			it->tcset_pos = l;
++		if (l != csi->tcset_head) {
++			csi->tcset_pos = l;
+ 			return container_of(l, struct css_set,
+ 					    threaded_csets_node);
+ 		}
+ 
+-		it->tcset_pos = NULL;
++		csi->tcset_pos = NULL;
+ 	}
+ 
+ 	/* find the next cset */
+-	l = it->cset_pos;
++	l = csi->cset_pos;
+ 	l = l->next;
+-	if (l == it->cset_head) {
+-		it->cset_pos = NULL;
++	if (l == csi->cset_head) {
++		csi->cset_pos = NULL;
+ 		return NULL;
+ 	}
+ 
+-	if (it->ss) {
+-		cset = container_of(l, struct css_set, e_cset_node[it->ss->id]);
++	if (csi->ss) {
++		cset = container_of(l, struct css_set, e_cset_node[csi->ss->id]);
  	} else {
- 		put_css_set(cset);
- 		cset = NULL;
-@@ -7462,6 +7511,7 @@ static void do_cgroup_task_dead(struct task_struct *tsk)
- 	cset = task_css_set(tsk);
- 	css_set_move_task(tsk, cset, NULL, false);
- 	css_set_add_nr_tasks(cset, -1);
-+	tsk->signal->cset_nr_tasks--;
- 	/* matches the signal->live check in css_task_iter_advance() */
- 	if (thread_group_leader(tsk) && atomic_read(&tsk->signal->live))
- 		list_add_tail(&tsk->cg_list, &cset->dying_tasks);
-diff --git a/kernel/cgroup/debug.c b/kernel/cgroup/debug.c
-index aba243b5fd5f..c530a635ccde 100644
---- a/kernel/cgroup/debug.c
-+++ b/kernel/cgroup/debug.c
-@@ -37,6 +37,12 @@ static u64 debug_taskcount_read(struct cgroup_subsys_state *css,
- 	return cgroup_task_count(css->cgroup);
+ 		link = list_entry(l, struct cgrp_cset_link, cset_link);
+ 		cset = link->cset;
+ 	}
+ 
+-	it->cset_pos = l;
++	csi->cset_pos = l;
+ 
+ 	/* initialize threaded css_set walking */
+ 	if (it->flags & CSS_TASK_ITER_THREADED) {
+-		if (it->cur_dcset)
+-			put_css_set_locked(it->cur_dcset);
+-		it->cur_dcset = cset;
++		if (csi->cur_dcset)
++			put_css_set_locked(csi->cur_dcset);
++		csi->cur_dcset = cset;
+ 		get_css_set(cset);
+ 
+-		it->tcset_head = &cset->threaded_csets;
+-		it->tcset_pos = &cset->threaded_csets;
++		csi->tcset_head = &cset->threaded_csets;
++		csi->tcset_pos = &cset->threaded_csets;
+ 	}
+ 
+ 	return cset;
+@@ -5417,9 +5418,9 @@ static void css_task_iter_advance_css_set(struct css_task_iter *it)
+ 		 * freed.
+ 		 */
+ 		css_task_iter_clear_cur_cset(it);
+-		if (it->cur_dcset) {
+-			put_css_set_locked(it->cur_dcset);
+-			it->cur_dcset = NULL;
++		if (it->csi.cur_dcset) {
++			put_css_set_locked(it->csi.cur_dcset);
++			it->csi.cur_dcset = NULL;
+ 		}
+ 		return;
+ 	}
+@@ -5441,15 +5442,15 @@ static void css_task_iter_advance_css_set(struct css_task_iter *it)
+ 	 */
+ 	css_task_iter_clear_cur_cset(it);
+ 	get_css_set(cset);
+-	it->cur_cset = cset;
+-	list_add(&it->iters_node, &cset->task_iters);
++	it->csi.cur_cset = cset;
++	list_add(&it->csi.iters_node, &cset->task_iters);
+ 
+ 	/*
+ 	 * Start on ->tasks whether it has tasks or not. css_task_iter_advance()
+ 	 * moves on from an empty list like it does from one it is done with.
+ 	 */
+ 	it->cur_tasks_head = &cset->tasks;
+-	it->task_pos = it->cur_tasks_head->next;
++	it->csi.pos = it->cur_tasks_head->next;
  }
  
-+/* the references that the tasks and processes of @cset hold on it */
-+static int css_set_nr_member_refs(struct css_set *cset)
-+{
-+	return cset->nr_tasks + list_count_nodes(&cset->procs);
-+}
-+
- static int current_css_set_read(struct seq_file *seq, void *v)
+ static void css_task_iter_skip(struct css_task_iter *it,
+@@ -5457,8 +5458,8 @@ static void css_task_iter_skip(struct css_task_iter *it,
  {
- 	struct kernfs_open_file *of = seq->private;
-@@ -52,8 +58,8 @@ static int current_css_set_read(struct seq_file *seq, void *v)
- 	cset = task_css_set(current);
- 	refcnt = refcount_read(&cset->refcount);
- 	seq_printf(seq, "css_set %p %d", cset, refcnt);
--	if (refcnt > cset->nr_tasks)
--		seq_printf(seq, " +%d", refcnt - cset->nr_tasks);
-+	if (refcnt > css_set_nr_member_refs(cset))
-+		seq_printf(seq, " +%d", refcnt - css_set_nr_member_refs(cset));
- 	seq_puts(seq, "\n");
+ 	lockdep_assert_held(&css_set_lock);
+ 
+-	if (it->task_pos == &task->cg_list)
+-		it->task_pos = it->task_pos->next;
++	if (it->csi.pos == &task->cg_list)
++		it->csi.pos = it->csi.pos->next;
+ }
+ 
+ /**
+@@ -5468,7 +5469,7 @@ static void css_task_iter_skip(struct css_task_iter *it,
+  * Return the next task which @it should visit and move @it past it, or %NULL if
+  * the walk is over.
+  *
+- * ->task_pos is the next entry to look at. It isn't looked at until this
++ * ->csi.pos is the next entry to look at. It isn't looked at until this
+  * function gets to it, so it may be a task which is going to be filtered out or
+  * the head of a list which @it is done with. This is what allows
+  * css_task_iter_skip() to just move it to the next entry.
+@@ -5479,28 +5480,28 @@ static struct task_struct *css_task_iter_advance(struct css_task_iter *it)
+ 
+ 	lockdep_assert_held(&css_set_lock);
+ repeat:
+-	if (!it->task_pos)
++	if (!it->csi.pos)
+ 		return NULL;
  
  	/*
-@@ -142,8 +148,8 @@ static int cgroup_css_links_read(struct seq_file *seq, void *v)
- 			}
- 		} else {
- 			seq_printf(seq, " %d", refcnt);
--			if (refcnt - cset->nr_tasks > 0) {
--				int extra = refcnt - cset->nr_tasks;
-+			if (refcnt - css_set_nr_member_refs(cset) > 0) {
-+				int extra = refcnt - css_set_nr_member_refs(cset);
+ 	 * We go through cset tasks, mg_tasks and dying_tasks, when consumed we
+ 	 * move onto the next cset.
+ 	 */
+-	if (it->task_pos == &it->cur_cset->tasks) {
+-		it->cur_tasks_head = &it->cur_cset->mg_tasks;
+-		it->task_pos = it->cur_tasks_head->next;
++	if (it->csi.pos == &it->csi.cur_cset->tasks) {
++		it->cur_tasks_head = &it->csi.cur_cset->mg_tasks;
++		it->csi.pos = it->cur_tasks_head->next;
+ 	}
+-	if (it->task_pos == &it->cur_cset->mg_tasks) {
+-		it->cur_tasks_head = &it->cur_cset->dying_tasks;
+-		it->task_pos = it->cur_tasks_head->next;
++	if (it->csi.pos == &it->csi.cur_cset->mg_tasks) {
++		it->cur_tasks_head = &it->csi.cur_cset->dying_tasks;
++		it->csi.pos = it->cur_tasks_head->next;
+ 	}
+-	if (it->task_pos == &it->cur_cset->dying_tasks) {
++	if (it->csi.pos == &it->csi.cur_cset->dying_tasks) {
+ 		css_task_iter_advance_css_set(it);
+ 		goto repeat;
+ 	}
  
- 				seq_printf(seq, " +%d", extra);
- 				/*
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 674eaa56caf6..9940621091c4 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -764,6 +764,7 @@ static inline void free_signal_struct(struct signal_struct *sig)
- {
- 	taskstats_tgid_free(sig);
- 	sched_autogroup_exit(sig);
-+	cgroup_signal_free(sig);
+-	task = list_entry(it->task_pos, struct task_struct, cg_list);
+-	it->task_pos = it->task_pos->next;
++	task = list_entry(it->csi.pos, struct task_struct, cg_list);
++	it->csi.pos = it->csi.pos->next;
+ 
  	/*
- 	 * __mmdrop is not safe to call from softirq context on x86 due to
- 	 * pgd_dtor so postpone it to the async context
-@@ -1791,6 +1792,7 @@ static int copy_signal(u64 clone_flags, struct task_struct *tsk)
- #ifdef CONFIG_CGROUPS
- 	init_rwsem(&sig->cgroup_threadgroup_rwsem);
- #endif
-+	cgroup_signal_fork(sig);
+ 	 * Hide tasks that are exiting but not yet removed by default. Keep
+@@ -5517,12 +5518,12 @@ static struct task_struct *css_task_iter_advance(struct css_task_iter *it)
+ 			goto repeat;
  
- 	sig->oom_score_adj = current->signal->oom_score_adj;
- 	sig->oom_score_adj_min = current->signal->oom_score_adj_min;
+ 		/* and dying leaders w/o live member threads */
+-		if (it->cur_tasks_head == &it->cur_cset->dying_tasks &&
++		if (it->cur_tasks_head == &it->csi.cur_cset->dying_tasks &&
+ 		    !atomic_read(&task->signal->live))
+ 			goto repeat;
+ 	} else {
+ 		/* skip all dying ones */
+-		if (it->cur_tasks_head == &it->cur_cset->dying_tasks)
++		if (it->cur_tasks_head == &it->csi.cur_cset->dying_tasks)
+ 			goto repeat;
+ 	}
+ 
+@@ -5549,15 +5550,15 @@ void css_task_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
+ 
+ 	spin_lock_irqsave(&css_set_lock, irqflags);
+ 
+-	it->ss = css->ss;
++	it->csi.ss = css->ss;
+ 	it->flags = flags;
+ 
+-	if (CGROUP_HAS_SUBSYS_CONFIG && it->ss)
+-		it->cset_pos = &css->cgroup->e_csets[css->ss->id];
++	if (CGROUP_HAS_SUBSYS_CONFIG && it->csi.ss)
++		it->csi.cset_pos = &css->cgroup->e_csets[css->ss->id];
+ 	else
+-		it->cset_pos = &css->cgroup->cset_links;
++		it->csi.cset_pos = &css->cgroup->cset_links;
+ 
+-	it->cset_head = it->cset_pos;
++	it->csi.cset_head = it->csi.cset_pos;
+ 
+ 	css_task_iter_advance_css_set(it);
+ 
+@@ -5608,14 +5609,14 @@ void css_task_iter_end(struct css_task_iter *it)
+ {
+ 	unsigned long irqflags;
+ 
+-	if (it->cur_cset) {
++	if (it->csi.cur_cset) {
+ 		spin_lock_irqsave(&css_set_lock, irqflags);
+ 		css_task_iter_clear_cur_cset(it);
+ 		spin_unlock_irqrestore(&css_set_lock, irqflags);
+ 	}
+ 
+-	if (it->cur_dcset)
+-		put_css_set(it->cur_dcset);
++	if (it->csi.cur_dcset)
++		put_css_set(it->csi.cur_dcset);
+ 
+ 	if (it->cur_task)
+ 		put_task_struct(it->cur_task);
 -- 
 2.56.1
 
