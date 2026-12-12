@@ -1,99 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797093555;
-	b=FM07r5NLAXf9W8DMoNJK810Zq3fqWuKFsO5flTqwOaqHggb1ViWRSsBvBugJorn6pdy8
-	 MUJEe1BSVdC6gzzRWn2H93WN0fBj8+/RW1HBqVxM5vtNeypYitw8OqcHU/NtHsG0fUL/M
-	 B9UZuo/2BTZdkNUrRqqRj/NubAfqTQOTUDyVhuuZgml2kog/7TSbNlSuJHJPCNiO6GMWK
-	 h7GGzD1w7HxUKnyam3erY6wSPXK/R6YXvM85r7VYsRLjE96C6/N6l+BCtHhNVtkhy01xO
-	 nlZFQrBnM163IrdQdLblhaE8MR2xkDK/3Crh0gtovJiz+zqRIVdcpTksAi/7Xs9+5WQ==
+	t=1797094670;
+	b=KKmg0pyjqixBBec0h0AKcm+orsL9EeK30+6NXY8wi5BfeUfpLFT6StzqDgBKdHa6DO55
+	 A6Y6OL4TDhbK7lkjt/VgfWj6iJn+pu+yQiu5D1kRENmJm3JqgOh3oraTrs00sPITDwaiY
+	 mDNT2iYFPP6y5bgaivGbIfXlQvgz7cLhlXNs7yhnBC4wwWOfIovJLTpYlmtWD7X2KJ3UN
+	 vSmwuCr7NOQjkhrYOU5ULQIBZVyZUrPDqB1Maf8kv5HSZpddG0VA/QV2vmwo84+bNMLM3
+	 hw1F4+RnCeBmg93EAGT1nFo7tcSDM8tHotToBBvK2eFISWAnEsZKJjwRqI0LijtMxzw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797093555;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=ADiqp8Q8oIkNq0Y1YBDqpHDNdroN0uhjxO4Lxx+HINc=;
-	b=Yk2TW3Je7I8BL0AOOSSKAZ1nijBgEb1MTani1kL5FiSvp+e7rn9u188GttxV+SGTT3FF
-	 Fn2Ak6xb489nDHIShVw+v3rNUQ2FKn+q+38xzzc3c5UMcQBfP9Ce0c6W3jyUXKy9Fvq6k
-	 U/MHZGYOM1JA5XWoIGs0jMAQ008cECmTw93IG4U6YhFguNCm6OHE9yUx6zJMGSdjp1OvA
-	 x4ldrovXVG256MNV3Rbt3VlUKZ7P6LbLZleBy2Tfl0aCIpLkNulm2XR7CmTL4vDjsmzIE
-	 JPtzMZR0bZaZtwA0VkrWTJRzPJk3NevBcdwNijezYpcC2+2iH4BUSQfuL3QN3KiDTcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797094670;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=J0ES0PBctHuTuEQp+suNkhfdslSUQspB+wzP56m/xZg=;
+	b=AmlP+duCmqJvqsk/7XsLyZkw//iloIO8jmeQeGplspXy/m2E6QwU+ukEk1zIi2CvSeBk
+	 sw3xKMlb3qaC3FG6wmSgA4Fj8EibbdYfjDLUlIxzFSLoS2ygWIlLZa+4LJDkbbv0MyEBM
+	 X613XOi0/uKi1B4uEN0Iz4Ikf5yNMjjNEmVpHLl3UcqlyvvxVsmYkl0Zz6u22tNS1DRVb
+	 XMzUC+tlha2uTZRrUP/WdXhvXgtJXUrSpVeitbUTr/ci8KjbgZDJrwhYPLZK0/pgkMGfR
+	 /M0qeZ/l8sr2fsoqQjlvEg3pAom4RBnB+W+frA2hVj91xI5gKlHn7QRAqLOQNeyf6KQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=la+ZZYwS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z83PUlxs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9CA5606A31A;
+	Sat, 12 Dec 2026 16:57:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z83PUlxs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797094670;
+	b=g6PbZv5t1Sg56vbGRRkcIkXw15zbA3D1xQFN1CReHwZSduJ4Ad0/DatpHJbxejXqKmzg
+	 nghZRmgZ97OTgxqbUZ75XCzkFD27kJlIYm90yJHijKOwsC1kBAiCbFhuBOOZEhnXDxAXi
+	 mbK33mgi1lPs+c6Uj7gRBLgi77OT/lKSBCoCQmrQMGGaGkDwtI6qA9nOPg2EXR69fWL5h
+	 MlAfLgx8nsxoTrIIb+lnAUevTdtZ+ZhlWvAd9R30+V0bMDcfZt0DMnw4z7xRMlwoYbkzd
+	 DQFidDa78RdCHLtElHm8hQnYrgkl8NWd10MO2BdTdZA1GXwJVzbZMB1Iiyv9ZrB4noQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797094670;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=J0ES0PBctHuTuEQp+suNkhfdslSUQspB+wzP56m/xZg=;
+	b=J++/kGEgTimpTSlzxpC2c/gVwewh5g2EHAxCHEBq5d6nt35Kll/ERcqwTVzfbyx3n3oD
+	 Jb9yKQaegIv38oavWLeanMHLtbha/kLJyanzMqf/twWYl9sJFVFb+l6e1BVMFwJTkz9jk
+	 sv5cAJIdAMjPljoPajUH8d/0ZVq4I5vZMXX55NxM6vRO5hg4fkEo91RsiTDAUQXGpbuCv
+	 z1bo43HUuFCo4oGyReCSNEDK755RU2L4mb7vdkLbPG/ET/+RxOk0Fldg4Yj/Szb/zSTLC
+	 MjCzC0NDCJG0G1H6d1MkosCTrVwjuMhmu3hMmwbvV50Uh2JgFGr7Iu9LpXpy0ORZXnQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DBB606A329
-	for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 16:39:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98DBB606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=la+ZZYwS
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6c413d329e7so240576a12.2
-        for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 08:39:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797093553; cv=none;
-        d=google.com; s=arc-20260327;
-        b=h45ZcU2gwBqrs6QNUUqxeDEvmF57IOfEOkwWbXJLsbYSv+A3W/XVvx2Ie1fEiYraH9
-         lJOoEnVhS9Y3p7BOv7Pu9F8AGtVYPHURd6J8mcS2+uii0dipEBZY92WTwJlCXo06rxVN
-         V1/+0bUdJ6KSELzPA64hplGaf/7xOij1jxOe6JVFccbgNFvIu4IjdM69Ad0tzZQahCLT
-         NZp8McV+iVkBhRq7RAJH2huTYEZSgi+6tmz3t8F/e+IHAyk4BR9GgcjTJ79lMaT7ssfg
-         eS7SgHzjEyJrQjlm7rBsX/LcOGwuQ0/Kz2V6ATFVWCcQIpn9xoal7sqLajyA3kSuOToR
-         fZ4g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ADiqp8Q8oIkNq0Y1YBDqpHDNdroN0uhjxO4Lxx+HINc=;
-        fh=SCVx5tIy0aCoDRpPhfkcaDQD2OUw4/tB/gSTwgpv7/0=;
-        b=f4Y9EGB5UhQHH05KOaE4matY9oWZQxrNzAoBuS6S1L6EEkKUePyXEIERXmGyGNkE4i
-         9Ozz2pkB6tknfhmFN6gvXo01LSJoBcwG+78ijoYn8q6JcKNMbVICI/PzXCR/UMoV8QdO
-         6tjtHxwDWcsoDaHkjnDcDNDNI3FEcIB38XNgwa3T3maA8gR97ClUS9VvkTRoS2iAIbZe
-         arPIeIaG7U2PPSNQQB2BdeWNPHpd9M+C3UyueUTqolXiEA+nrcgFaabMMlPaVvKmdRc8
-         8QdMOfLxNqmp7C1MXzV2tmMoQZ+grIUgnDNWV7GkhFiObMmla0W+qADjFQaMCgAr/mL4
-         vGRw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797093553; x=1797698353; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ADiqp8Q8oIkNq0Y1YBDqpHDNdroN0uhjxO4Lxx+HINc=;
-        b=la+ZZYwSoNSySr6wWppABvj6LMfu4WWn5NnxKjlRM0xQLL+iVTTSDYKVBcMeDXvWBM
-         bz3f+BctxMLJk1rXiARz0TRSPlHY9O5xXe9d3vuy6Xs4SWFtICPuidowZ0rwnX/J+r/6
-         1TwzykM8osBA9DdDAi6ICUwM9c1rz7P5mTWLe8LSHpt2kPt5FMGaugsO+PrGfoSpX4b0
-         zvYJXOnTg6X9bNnSoZr/D60Q2AxmMTfOuy0SMKbVESPx1ZzI44gDwloGwUn9alDgHnpo
-         fJ5Tp2YNAKOVPPnLUvxkqVC3V2qIL9T5GjgbAbNoPlC64hlsHU4xV0iuKK1Sl2dRnqru
-         ZOMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797093553; x=1797698353;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ADiqp8Q8oIkNq0Y1YBDqpHDNdroN0uhjxO4Lxx+HINc=;
-        b=URQm6yOtIQCJLkuH48XiVsNf9TY4toh/RmT1ENNBYwDgZGtTdAqZWWy/UNzf0EQiJL
-         6A3320J9kfjGnFrMm41Ukkbf5tpwoHdkIq1HpQLbVCM37J7xpH7QJF12Oa2NxnyQiePc
-         R1CQIXUnkc9G9h58szJWh/PJ2RENp9Ro2PwBaUsUqUucad+lIYbI89VqI6P2JkVwHI6a
-         U66MzsO+0xJgUZqtvG8Ao7wYt9CV1Jkpen30JZRuVa41OquszKoTP+jPzPxALPx6IDpg
-         PrQISpp/40e1HosZxloupymEsBxitK4vO/dHdq94fP/wnGeBmTXzyU20OW1uesVWWKO3
-         st3w==
-X-Forwarded-Encrypted: i=1; AL+hErFbR5CBNlyoG/ShvRfFiHrl+CUJGhrmf5lomXEeNyrrsRlstGc60i1/5WnnqZHXnlPU+jYvzmEgutvy/ufq@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwEELuaGxv9nRqD3caXzyREgzaZ+TXC5lNdeb0Lpf1VnWZKvKO
-	WkBOeJ/QyJnDyFsLz4qukZOWRI4Ff4ia1ddEjIX46/oB4H31acExfsyWfXiKrjPrTgKAX3GKfUQ
-	K4UIFuBGZeBUyH2eQUlvDCi57h3B9IlU=
-X-Gm-Gg: AZFdTZcDS2Xmj4q+oPylLU0K4Z5IMrZgrZ/enH04WunwWkdpNQSS/nhL5SY7hs3X3FA
-	VUmIAEjWm6GwcAc27hLdh/FfVNpoP5AmZxcJAO26mnfLoTeOQc42BZ1pVN9EmIVjEnjSeuoDTxJ
-	cofngqxAilBNJd3NWPbZaFtG1+UHRd3mKqquAv5AwhGb+/CUypkYd6dLln/l/ggQl67rrr7XJ/y
-	+HSYF64/2A0f91a0C4/O40TF4Tb5x+TcfyN/bu05wMqqU/d/aPoYxEji4t6nDiJtqjqA3FbfNFq
-	OOi3Y3p6KC/EKDdlE6WjD0CEPrpooRMmRaqXnsb7bff3p5rP29GHFJkFTKDqmhsDlicgRX0b6zw
-	smQDSE45q/spJrdpcdyDgDnV7e7g1kLRi2At1kxzrnJI4PjGFAZwW++4gqZ5YaEd/rs2Y5w==
-X-Received: by 2002:a05:6402:90b:b0:6b7:b872:27a0 with SMTP id
- 4fb4d7f45d1cf-6c3c58fc3e1mr638174a12.21.1797093552760; Sat, 12 Dec 2026
- 08:39:12 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9DFD71F00936;
+	Sat, 12 Dec 2026 16:57:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797094670;
+	bh=J0ES0PBctHuTuEQp+suNkhfdslSUQspB+wzP56m/xZg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Z83PUlxsP1tgyacHqZ5hegjcPJjxUDN7rxE5onW3OCMecoNolgrd27i3Nx2hLWkTZ
+	 Emk0WLEb5DFHRXTWRevWSDuvvOqFiKzo2ujBoF4WwgC8cQfgUj1DbQw7JApvVX3djz
+	 EbQOsfQqb7fe5IJWruVcct8IlSPrGQ6BA4eJXfkWSdPto2f6SUsx8svzq7rHk3Mqs7
+	 aZwI7kHNDfNrSmaBHNrtv6NA5elRvO9eyYUARN8GBQbC/p8F4e7mN1ZWEsOXhKOTVf
+	 PqCh0G+oHTIC67n3npPMrrodP/T6aup5qyRK2SEDfJeHw4rE/BUipdQ9T4SGkkr+QK
+	 m6aWH0yORNGRA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EC83F52FA8;
+	Sat, 12 Dec 2026 16:57:48 +0000 (UTC)
+From: Ramon Nogueira via B4 Relay <devnull+ramon.echophase.com@kernel.org>
+Subject: [PATCH v3 0/2] fs/dax: fix PMD downgrade on PTE CoW and shared
+ read fault replacement
+Date: Sat, 12 Dec 2026 11:57:47 -0500
+Message-Id: <20261212-dax-shared-read-v2-v3-0-16e3fcd7d492@echophase.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -103,112 +84,110 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209143951.211723-1-koray.fra@gmail.com> <f55ec025-dad7-479c-8fe4-747a298d8906@app.fastmail.com>
-In-Reply-To: <f55ec025-dad7-479c-8fe4-747a298d8906@app.fastmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Sat, 12 Dec 2026 17:39:01 +0100
-X-Gm-Features: Aa3M54quFMqeV_uvHpb82bOvzbqTD8kjieoRRmgl3VYHZKxMpwonLI9AT0-cEo8
-Message-ID: <CAOQ4uxi5Y3_jgt35JiVkAFOEmKnL0e7Q4Z68_tTkZRTdRBDoEQ@mail.gmail.com>
-Subject: Re: [PATCH v8 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API
-To: Chuck Lever <cel@kernel.org>
-Cc: koraynilay <koray.fra@gmail.com>, Namjae Jeon <linkinjeon@kernel.org>, 
-	Hyunchul Lee <hyc.lee@gmail.com>, Paulo Alcantara <pc@manguebit.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Eric Biggers <ebiggers@kernel.org>, Theodore Tso <tytso@mit.edu>, 
-	Jaegeuk Kim <jaegeuk@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J. Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org, 
-	linux-cifs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32OXWvCMBSG/4rkepElUWd31SoqONp9CHNuiByTY
+ xNR65KsVqX/3bbeDw4HHnjP854rcWgNOvLcuhKLuXEmO1QgHlpEajikSI2qmPBH3mOcMaqgoE6
+ DRUUtgqI5p9BX0BVPgQgUkurwaHFjikb6s7yz+1tvUfraVCe0cT6z56Y1Z3WODKM4DnpTHoNIZ
+ 6fvyI/5jH8l8+Ktcxr4pPtZLD4Wq5f3V7H5TSYXb0dRuAeza6fNltme1F05b2z/vVsNo33sMLk
+ GplBBiFJnRw0O75qyLG/KQ6QIGAEAAA==
+X-Change-ID: 20261211-dax-shared-read-v2-a8da537939de
+To: Dan Williams <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, 
+ Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, 
+ Alistair Popple <apopple@nvidia.com>, 
+ Ritesh Harjani <riteshh@linux.ibm.com>, 
+ Goldwyn Rodrigues <rgoldwyn@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Alison Schofield <alison.schofield@intel.com>, 
+ Shiyang Ruan <ruansy.fnst@fujitsu.com>, 
+ "Darrick J. Wong" <djwong@kernel.org>, linux-fsdevel@vger.kernel.org, 
+ nvdimm@lists.linux.dev, linux-xfs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Ramon Nogueira <ramon@echophase.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797094668; l=3606;
+ i=ramon@echophase.com; s=20261211; h=from:subject:message-id;
+ bh=9j5C43dKDLaes5gn2mtfc3+erBHSr6berNRSLmBBw9M=;
+ b=uHoybEWVdiLZ4T8bTnoGCdXZgFM2lSflv755Hj6UbZXPwiJ3CDSpG90LP57zPO0uDr7KWA+rx
+ 0YEa0TRsQhYDY0EpdmYWKBfBxRvKu0eweb+ADQb5xqG8+51tYtr5Av+
+X-Developer-Key: i=ramon@echophase.com; a=ed25519;
+ pk=tmzoYO1G402Qps9rZlcG4vaSDp0y0tqBrj+iSsGq93s=
+X-Endpoint-Received: by B4 Relay for ramon@echophase.com/20261211 with
+ auth_id=1837
+X-Original-From: Ramon Nogueira <ramon@echophase.com>
+Reply-To: ramon@echophase.com
 
-> These posts are getting to be a nuisance.
->
-> The size of the change logs above suggest this series is not
-> ready to be merged, let alone reviewed.
->
->
-> > 2026-12-09 14:39 [PATCH v8 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
-> > 2026-12-08 17:45 [PATCH v7 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
-> > 2026-12-07 23:51 [PATCH v6 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
-> > 2026-12-05 14:23 [PATCH v5 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
->
-> We have a standing policy on linux-nfs@ that states new series
-> versions should be posted at least 24 hours after the previous
-> version to avoid overloading our reviewers.
->
-> Each time your series is posted, it triggers a bunch of LLM
-> reviewing agents that consume tokens someone has to pay for.
->
+This two-patch series fixes a pre-existing PMD-to-PTE CoW XArray bug
+exposed by testing v2, followed by the original fix to stop replacing
+existing shared DAX entries on read faults.
 
-Hi Chuck,
+1. Patch 1 ("fs/dax: downgrade PMD entry on PTE CoW write fault") fixes
+   a pre-existing bug introduced by commit e5d6df73302c ("fsdax: replace
+   mmap entry in case of CoW") and exposed by Alison Schofield's v2
+   testing. When a 4K PTE CoW write fault hits an existing real PMD
+   entry, dax_insert_entry() overwrote the canonical slot of the
+   multi-index PMD entry with an order-0 CoW entry without first
+   clearing its sibling slots or updating mapping->nrpages. Subsequent
+   reads of other pages in that PMD range then loaded the stale CoW
+   entry (hitting WARN_ON_ONCE in dax_folio_put() before Patch 2, or
+   VM_FAULT_SIGBUS with Patch 2), and eviction triggered
+   BUG_ON(inode->i_data.nrpages) in clear_inode(). Fix this by ending
+   the CoW iomap iteration under the still-locked PMD entry, downgrading
+   the PMD entry to an order-0 entry in dax_downgrade_pmd_entry(), and
+   restarting the fault iteration.
 
-For my part, sorry for not noticing the linux-nfs spam, but for the most
-part, I think this is definitely fsdevel material.
+2. Patch 2 ("fs/dax: do not replace existing shared DAX entry on read
+   faults") is the original v2 fix: restore cow = write && shared in
+   dax_insert_entry() so shared read faults do not zap other VMAs or
+   overwrite existing entries, with a minor comment wording fix noted by
+   Sashiko.
 
-I did ask Koray to slow down a bit and do some offline review cycles
-with me on github before getting back with v9 to the list.
+Testing:
+Tested on x86_64 (QEMU/KVM with 1 GiB E820 pmem via memmap=1G!4G) and
+arm64 (QEMU/HVF with 1 GiB nvdimm) on XFS (mkfs.xfs -d su=2m,sw=1 -m
+reflink=1 -b size=4096, mounted -o dax=always, CONFIG_FS_DAX_PMD=y).
+Verified 4K CoW writes at the start, middle, and end of a 2 MiB
+PMD-mapped reflinked file followed by reading all 512 pages and twin
+verification, multiple sequential 4K CoW writes, 4 concurrent reader
+threads racing with PMD downgrades, 2 concurrent 4K CoW writers racing
+on the same page under CONFIG_FAILSLAB=y injecting GFP_NOWAIT -ENOMEM
+into radix_tree_node (27 injections on x86_64, 24 on arm64), shared
+read-fault PMD preservation with zero ping-pong faults, and non-CoW PTE
+writes into PMDs. All cases pass with zero SIGBUS, zero kernel
+warnings/BUGs, and clean unmount. Also verified CONFIG_FS_DAX_PMD=n
+builds cleanly on x86_64.
 
-I do have a request specifically from you though.
+Signed-off-by: Ramon Nogueira <ramon@echophase.com>
+---
+Changes in v3:
+- Add Patch 1 to downgrade existing PMD entries on PTE CoW write faults,
+  fixing the SIGBUS reported by Alison Schofield (and the accompanying
+  mapping->nrpages leak).
+- In Patch 2, update the dax_insert_entry() comment from "on a read
+  fault" to "on a non-CoW fault" (per Sashiko review) and note the
+  stable backport dependency on Patch 1.
+- Link to v2: https://patch.msgid.link/20261211-dax-shared-read-v2-v2-1-8e41cba1deda@echophase.com
 
-I have prepared a cleanup series to sort out some of the mess around
-the semantics of the api and the new CASEFOLD xflags [1].
+Changes in v2:
+- No code changes; resend uncorrupted via b4 (v1 was line-wrapped by Gmail's REST API).
+- Pick up Reviewed-by from Jan Kara.
+- Add Alistair Popple and Alison Schofield to recipients.
+- Link to v1: https://patch.msgid.link/CAMM96J2Ma3gSwZAtF2S2XNWxP4wBtN5VxYRY_KQO3fqNGztrEA@mail.gmail.com
 
-The main point is a change of behavior I wanted to run by you.
-Moving FS_XFLAG_CASEFOLD out of FS_XFLAG_RDONLY_MASK
-so that ext4 etc could set casefold also via the xflags api.
+---
+Ramon Nogueira (2):
+      fs/dax: downgrade PMD entry on PTE CoW write fault
+      fs/dax: do not replace existing shared DAX entry on read faults
 
-The fs where CASEFOLD cannot be changed already deal with chattr +F/-F,
-and now apply the same rules to the xflags api, so a user trying to set
-it may get an error rather than having the flag silently stripped by
-the vfs.
+ fs/dax.c | 148 ++++++++++++++++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 117 insertions(+), 31 deletions(-)
+---
+base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+change-id: 20261211-dax-shared-read-v2-a8da537939de
 
-Below is the full commit message of this change and a link to the cleanup
-series.
-
-Do you see any problem with this change?
-
-Thanks,
-Amir.
+Best regards,
+--  
+Ramon Nogueira <ramon@echophase.com>
 
 
-
-    fs: make FS_XFLAG_CASEFOLD writable via the xflags APIs
-
-    Commit 3035e4454142 ("fs: Add case sensitivity flags to file_kattr")
-    added FS_XFLAG_CASEFOLD as the counterpart of FS_CASEFOLD_FL, but made
-    it read-only in FS_IOC_FSSETXATTR and file_setattr(), "keeping the new
-    xflags strictly a reporting interface", while FS_CASEFOLD_FL can be
-    changed with FS_IOC_SETFLAGS.
-
-    There is no technical reason for that difference.  FS_XFLAG_RDONLY_MASK
-    is meant for flags that are read-only on every filesystem.  Whether
-    casefold can be changed depends on the filesystem: ext4 and f2fs can
-    change it on empty directories, while on other filesystems it reflects
-    the volume or mount state.  Those filesystems already accept an
-    unchanged FS_CASEFOLD_FL and reject a change, because chattr writes back
-    all the flags that it read, and the same applies to an xflags request,
-    which the VFS translates to ->flags for them.
-
-    Remove FS_XFLAG_CASEFOLD from FS_XFLAG_RDONLY_MASK and from the flags
-    that are kept from the old attributes on an xflags request, so that
-    FS_IOC_FSSETXATTR and file_setattr() can change casefold wherever
-    FS_IOC_SETFLAGS can, with the same rules.  In the UAPI header, replace
-    the block comments of the case handling flags, which say that
-    FS_XFLAG_CASEFOLD is read-only, with trailing comments like those of
-    the other flags, and mark FS_XFLAG_CASENONPRESERVING as read-only.
-
-    A read-modify-write of the xflags passes the bit back unchanged, so it
-    keeps the casefold state as before.  A request that sets or clears the
-    bit, which was silently ignored until now, now changes casefold or
-    fails with the same error as FS_IOC_SETFLAGS.
-
-Thanks,
-Amir.
-
-[1] https://github.com/amir73il/linux/commits/fileattr-fixes
