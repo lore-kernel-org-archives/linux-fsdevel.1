@@ -1,64 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797072797;
-	b=gsVeyOkz98EFgGlw8j90J/07bitojYaBGAEbpNf8I2qobiIj+v3YMaxmwvvSwhPoA63P
-	 m5Zqq11KbpWK3I3lkgJBFD17et+YbQ8EIWm6uEJJo4lpfITiPna0xYPoK3HiIRkbdIYs4
-	 0mdXm5NRavg1djCkSdDKpuSTNzDhae7W89U2rQCWM2Wl8V2A7TwGnKS5DKVqjPuCGjrtR
-	 fM+XNTrfz/iXWHkGYiR5muFedQ4DIzb2cD+/Eo+R9xFspSD/u5XIXpIrOVyin7UPBz3kN
-	 L6wMOrnN/N7neLWqVGZcYOgOpGcGqM4crrngb0SB+xoWYoyw3MvNOyNXjREidgj6YcA==
+	t=1797074048;
+	b=EH8ONQ0Vv1BUeWiuKHksAswDtYyMvV45VjtTz6Lu3B/mDiiDkzZGcVIl18qBHE0AIqBW
+	 J55D8cm/zPMjRh+vZfNiAYiKron0DiyjEVK5ZWmRZuqZ3UD7REcjCtTJyP95j5PqPMJ58
+	 oRQtlce/jBGCnYMX7mTen8n6R2q0rXjeITUltyc6Dhj1ecoh/AiDShdHLhH5xUO7YndHC
+	 IFe8dXrr2qpfwnIh3DIw7YCIsIIoRB5knJv8X1CkHtJf0vgk6/hEBCBhSbOi0hGuSL21a
+	 wY8TCezb5Tmsq92eHsY0Ue8AlBVwOPfp26pEJDgUIy2dwlYllwgKarXFuoyGeiuBOOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797072797;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:X-Envelope-From;
-	bh=V2ctxBAxGu5wS6vLn7QpG3ORLh97W96Aeo448uPT924=;
-	b=m5G77aoRVQbnVeFeqz7j56ifaQdt1U1lYBeHCWWCUG0bmZQ4mvWXBJeIYCG/RYq/v/Aw
-	 rQXZNsfkstlUZARoN7X6ANYsUak4ZoY0MkkYUTZS/b6uZmzWEsCBUz9ZYfGTkUJVrwo68
-	 d1VWw0wl07BUmGeF8DcK05ep+SWzYew0o2UqYvogvhRf2rQyJt1nsMTh7thRqtaycKx2I
-	 xC3O2Kp58W0phv8wJkufgePB8LzM79LjXCgotlKs7/DmSaJ/4eW5FTNlCP3GsWpegDnrH
-	 oB7qdqeDVFao69++SKpoU9lGI44WZB0s4XsBaUZJQq2wraKvThtNNVCB4O3ZBO3kyHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797074048;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4jSGok2b99fg5nSMrs+f36lJycevT2zu+4uF1IX+Wy4=;
+	b=CErdZjYad9+dJk1l8fd6tE7Yh7/h/Ya0zybjK9Sk3lNlA5SNjIhhhrhxRw6uor7OYteg
+	 D78zblZkmlPvJq3/BiYapqZ/nPpXa4oAmPGgbDHEurgfbQ15ZUgDx65HzxLE2svEr0o/X
+	 kxUT/koi5fDiv6BHEE6i9w2U+0H6hOoCjDlahgkE8KH1BhmwZe9fpyAX4ysxHvEA6JIuM
+	 8yV0UHuNveMlkYyIwO8uJGG+5w2ecOf3nWwTX9clq/Jq0zY6RSazEaIMsuxI7ErJ6Lbyx
+	 fgBnyZZ1HIiAgbSfGfdvNke8JOtGecg/t21YePqfSvfJmPNiQreBvrjSXGSfyXbyIaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tychen.cc;
-	spf=pass smtp.mailfrom=tychen.cc;
-	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=nXOZ7l+Q;
-	arc=none smtp.remote-ip=198.54.127.128
-Received: from out-2z4y-a128.jellyfish.systems (out-2z4y-a128.jellyfish.systems [198.54.127.128])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHqrk78c;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28454606A31A
-	for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 10:53:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28454606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 974AE606A325;
+	Sat, 12 Dec 2026 11:14:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=nXOZ7l+Q
-Received: from [10.18.116.108] (unknown [151.145.76.168])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jmjvk0mPjz8sWQ;
-	Sat, 12 Dec 2026 10:52:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
-	s=spacemail; t=1797072772;
-	bh=V2ctxBAxGu5wS6vLn7QpG3ORLh97W96Aeo448uPT924=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=nXOZ7l+Qgheo5DQQT2zMZmJtXHsB5oXTFkSh1c3njSIGIXxeSIpyxkkriCLMRE3oX
-	 vPDhmSqKEhBx+0/ixn4jdRlGIgQmTTX9JqMI7w8SoK00AHdWHIKvzR+PazxiotpLld
-	 130A/iJR88V4caUStxDHzPC88WAdXwfAX7510FNZ8cgjX6Fx9jndjlUa9wZb2FtIwB
-	 zZ6O45s1pPFQubnkAJEHMBs6VzjV+Lulm+mKOlK3BwR2Lj3QReWTo8bRVuO8f/wXLp
-	 3NelWP7YKjTomXxCsH3BPSvD+Gj27PfJ2bFyv8r/PQFPrkxTf1orUJXFgoE00HGH2r
-	 OmC1MOuCGltLg==
-From: Tianyi Chen <hi@tychen.cc>
-To: Tal Zussman <tz2294@columbia.edu>
-Cc: "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
-    Andrew Morton <akpm@linux-foundation.org>, Jens Axboe <axboe@kernel.dk>,
-    linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH] mm/filemap: only drop dropbehind folios on uncached reads
-In-Reply-To: <20261120-filemap-dropbehind-read-v1-1-a373ac3fd993@columbia.edu>
-References: <20261120-filemap-dropbehind-read-v1-1-a373ac3fd993@columbia.edu>
-Date: Sat, 12 Dec 2026 19:52:47 +0900
-Message-ID: <179707276744.690681.11401831144770021602@tychen.cc>
-X-Envelope-From: hi@tychen.cc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHqrk78c
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 65D8F1F00936;
+	Sat, 12 Dec 2026 11:14:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797074048;
+	bh=4jSGok2b99fg5nSMrs+f36lJycevT2zu+4uF1IX+Wy4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PHqrk78cigOhyNcw5muqqQph3HxnST75FM82foQQxW18DfyypsXHhBirD4OB9vJp9
+	 OcLxqvloHexuPMjg+nJjlsMOpr1ckgeEotRfnEuCtek4tXp8b9xMXsQgaz5Je/7vQg
+	 R26XfuUJcw0vwh9jAhYLTR9iXSFFre7Xu5i9kkT82z1+fl45QlFtoDEtQlERjXzj91
+	 TbK+3+T3T3tM4K4NBtwUZfLXv7f/kjZ7mWcGjS96Du6Is5+Izt6t91zk6XdqWx44ly
+	 AAON6QmLCFSxhylcLAmepjRgqs24TVXwGyHtvyZRxJ4tZlk6XUiDCtTtozIYVIbsnw
+	 R/Lr2EUU0zfAQ==
+Date: Sat, 12 Dec 2026 13:11:02 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v12 28/30] selftests/runfd: A model-based kselftest
+Message-ID: <ax0rxlSXK588fGt_@kernel.org>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
+ <20261208144501.1176622-29-jarkko@kernel.org>
+ <ax0lyGNDYdKzEm7R@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -67,18 +117,29 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax0lyGNDYdKzEm7R@kernel.org>
 
-Hi Tal,
+On Sat, Dec 12, 2026 at 12:45:32PM +0200, Jarkko Sakkinen wrote:
+> Progress is made when the last index in the errata increases.
 
-I reran my reproducer on v7.4-rc6 with ext4. A plain pread() of
-the first page prefetched past the 64 KiB RWF_DONTCACHE read
-evicted it in all five runs without the patch and kept it cached
-in all five with the patch.
+Silently for the time being but it can be revisited at 
 
-With RWF_DONTCACHE on the second read too, the page was still
-dropped on both kernels. I didn't test concurrent writes or writeback.
+	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/log/?h=runfd
 
-Tested-by: Tianyi Chen <hi@tychen.cc>
+I'll only make updates to this branch with a reasonable explanation to
+add to the errata and validation test. Further, when I update the code
+or errata, I'll likely sanity check and correct also runfd.rst, if
+there is any need for this.
 
-Thanks,
-Tianyi
+Rebasing the branch at least is definitely worth of the time investment.
+And neither making errata-documented considered updates occasionally
+sounds such a bad idea.
+
+It's not perfect but at least it is small enough that the ways that
+runfd is bad can be pointed out with a stick, and the implementation
+can be radiated through.
+
+Br, Jarkko
