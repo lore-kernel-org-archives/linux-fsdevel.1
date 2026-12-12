@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797090693;
-	b=XB+RjezNyJrvo2trePouPnT+LCVobzlg4vh4a6az5Q4CtYXYv7sQRw+1L5TZwxueF3rk
-	 F9xBCRPIMsCRMFOl4bDtkJ/kTiY/HywqMa+B9sNnbHLNSrnQEyfpibVu6knOzciUDWPFY
-	 Rs9b2JDPDt3IqP7gB5nYqM3e8HlHmRA1DHKZNb5u+caMK8ncexrsZwP8UQBs0AF50a6rx
-	 mLv19XJunvnnzXQL0CcWLjqFIOS3W6snI5wqhr+Jk/mclVJfw2U7Qjxk/O1C97vxs4gQ5
-	 sAH9sv0SgppgxFjdFNfr22SWzo3LLzBMQOalGlkzPM7Et15dN+XpxN9/myrCuX5HAKw==
+	t=1797090934;
+	b=c0vVL4cWGn4Nc6YopXt4cKBGvzFoQs2M1n9EbfVXDxHP/Djppz0uLZ6s80ZVh5zfZuQ5
+	 tBkXKnTXbwPcomFCds91o+yzF/VasxNDYBB4cfOLUoo5V7To/Y1hqIo1EsCvSIIVF4Gdb
+	 UqPWvrN1NhCTOvcMp3v6USyleaI/wwqxTiPVekwFi5IYQdMwNcObbsFvwJYGOX97bRAPV
+	 TsPO6+wMN39wpMqg5AdLUTQLQKcA0agmNEJ/Aa080cQI5C9HKi4hBMW3boM4VBWvouWNI
+	 IqKaEgToHY0KzDFQuDbBZbI3dW5gK8BItoJYerDvgGLbqRKSqGMEH7xZ+bADkZk0N5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797090693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797090934;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=oBJRJDDIUXwTGGlv/+E2cCIa+NtLJPwQ3BFkouHdia4=;
-	b=DqxYtzJn1pHqAcurfVNr4GR5JkeWYa7HGN0qbMLbgTTcNshXmMFnJUBiKkr1UjFAC+Cw
-	 c9Ks/4cTj62SJFa67IM0ME05FdoYBV8+OVskoOe1/QhPqNvHIg84BOeHbDrJ1JjoI4vkh
-	 YcIxCU7pIisVTMU8jJjOnQtyxv0h+idl7zd1Obeh4dIeNX9WTBJkbVqgihbOsE2bfEjnX
-	 zMyuz94zjb809/eqbMn1YtFgf8ngcUX4f8zZWKYWuyijMhOlu36qD/yx8nunHvanxkRtM
-	 cRqlUbGICp8vw8scA6L9WFh+ZS6pODeQXIbJ8rAo57ZFOa1BR4+cyuXNy2T6730l2Gw==
+	bh=cWrOedT4XvE+4CIttsB+9yfZwNyUv3s7Iqq7khqY3kg=;
+	b=0EpAPGPu8Za120Ebb9z+J0CNGDHEKrGyMV4J5BAB4CICqHV5t3xA0YH6JILUoKM0QFpj
+	 leq1J4tiPtE/V+xz3R226nZq8Mogn+g/4r8fcOthQikLxBeyaQnrOXa2aPql+zR0IPilX
+	 8oLZbmqO9YEkL0g/TFXmvttE978fFrARV/cn3ZA/k8gJvWZVa7rEBlDP6YIBzChUowEyW
+	 IiXLcTKR7wQ+9pz6nBo3lUVcY5HVwTXN7e2EkRiqCJdSeNgMZ7VTrId9jt5ksG9OpgIqY
+	 GJdSIFj/dmxcVzemResBKpMlE2gORHysgw9VgAdfNtHwg7fvHtjwI0J5TwxlV1FrN4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtBTTEcB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leW4FJxA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03008606A31A;
-	Sat, 12 Dec 2026 15:51:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF809606A33A;
+	Sat, 12 Dec 2026 15:55:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtBTTEcB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ACD41F00936;
-	Sat, 12 Dec 2026 15:51:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leW4FJxA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E88951F00936;
+	Sat, 12 Dec 2026 15:55:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797090692;
-	bh=oBJRJDDIUXwTGGlv/+E2cCIa+NtLJPwQ3BFkouHdia4=;
+	s=k20260515; t=1797090934;
+	bh=cWrOedT4XvE+4CIttsB+9yfZwNyUv3s7Iqq7khqY3kg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=HtBTTEcBO7ziB0zq8/AptrYyx5bJheZ8ihvmzfkRc/UxuR8j2229WmHyseq6lEMPa
-	 xT49Dmu2JEieGGT97CxPhsZUi74s8KypiqRIdpXtYgbt+SyQWmyhyV3cxQrEc4/4aR
-	 e8bFkyztraXpq7ZosF73peUXrZkVhHqR2hch/rn+5JLDMTNfKAqfEXNJTJlJx9kGm7
-	 hYiSDUhoIQaUB6odIl8ihcLW1sSilyaIWxUr6MmJPmEh5nmHv1aGPtBXeNPiFZKgyE
-	 Td2wUoRWrxm2ITT4hOQ4548RMX8djA4cFiraK793h8CipKyxbmD7+eD4PBzPYNbGtU
-	 mtj3XTbqLPHRQ==
-Message-ID: <f79e210c-c81f-4b77-a240-77442650b5ae@kernel.org>
-Date: Sat, 12 Dec 2026 16:51:24 +0100
+	b=leW4FJxAlqfbJqzD9xuABBYbuDQEcHOFdvfnfai4e4N6soaOONyGuFkEhQi+KJubH
+	 QZzNa5idXEspjtu1/xnE8/XJyACL8GcAQqKUmSpNKCnX9psNR7cItgfHFog8SL+Rqq
+	 ltfvVBJrMaxzrrcpiBqG1ptExLMztVEp5BBOH59YE+MrgC8iFZkLlgoEKZwwlC1xuO
+	 zvmhbEH+BjDF55wKEzWW0k8YEAZtapo5/46zVSQeXCViWgzKngtvbM14J5cAptEheN
+	 RDFH8ol/Eft4IL6K9zzrL8deB6Wjw5lLAFjgZE1S9TETVFaZPsQzNFpniZljLs4I3T
+	 SLXlwSfymf2bQ==
+Message-ID: <fdfc40cc-236b-480c-83bd-6696e7447e58@kernel.org>
+Date: Sat, 12 Dec 2026 16:55:20 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,17 +52,24 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] xfs: don't retry unaligned dio on every -EAGAIN
-To: John Hubbard <jhubbard@nvidia.com>, Christoph Hellwig <hch@lst.de>,
- Chris Mason <mason@kernel.org>
-Cc: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
- "Darrick J. Wong" <djwong@kernel.org>, Dave Chinner <david@fromorbit.com>,
- linux-fsdevel@vger.kernel.org, Jason Gunthorpe <jgg@ziepe.ca>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- linux-mm@kvack.org
-References: <20261210190441.31702-1-mason@kernel.org>
- <20261210190441.31702-2-mason@kernel.org> <20261211065803.GA27134@lst.de>
- <9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com>
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+To: "Liam R. Howlett (Google)" <liam@infradead.org>
+Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org,
+ akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org,
+ kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de,
+ hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev,
+ shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-arch@vger.kernel.org, cgroups@vger.kernel.org, jstultz@google.com,
+ minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+ <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
+ <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+ <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
+ <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -109,60 +116,37 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com>
+In-Reply-To: <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/12/26 03:17, John Hubbard wrote:
-> On 12/10/26 10:58 PM, Christoph Hellwig wrote:
->>> diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-> ...
+On 12/11/26 21:10, Liam R. Howlett (Google) wrote:
+> On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
+>> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
+>>>
+>>> It is, sometimes, but not with threads.  As ASCII tables are awesome, I
+>>> will now use one.
+>>>
+>>>                                pte dirty   folio dirty   folio dirty
+>>>                                                           + patch 5
+>>>     64K                              922           683           490
+>>>     1M                              2902          6493          4089
+>>>     16M                            38996        102127         62346
+>>>     64K, 3 other threads           10303          1377          1003
+>>>     1M,  3 other threads           12191         11341          7440
+>>>     16M, 3 other threads           65322        139170         87777
+>>>
+>>>
+>>>
+>>> The pte is cheaper for a large buffer in a single threaded task, but it
+>>> costs a TLB flush on the next MADV_FREE. 
 >>
->> The XFS overloading of -EAGAIN is a bad enough and we need to fix it,
->> but gup randomly returning -EGAIN and propagating it up looks like
->> a real problem.  A killed task should not cause -EAGAIN and this probably
->> create problems for tons of callers.
->>
->> Can we please revisit that design decision in the core gup code?
+>> You'd assume that if you unfree that you actually want to use it and write to it? :)
 > 
-> Thinking about this, I agree: it seems to me that using -EAGAIN, instead
-> of letting the -EINTR flow back organically and naturally, was in fact a
-> design mistake. Because it introduces an inconsistent, and I think wrong
-> return value for killed tasks.
-> 
-> In other words, something like this seems like the right thing to do:
-> 
-> diff --git a/mm/gup.c b/mm/gup.c
-> index 7d43ce717b24..4dab311c9607 100644
-> --- a/mm/gup.c
-> +++ b/mm/gup.c
-> @@ -1664,8 +1664,9 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
->          * lock must be released when this returns.
->          */
->         if (!*locked) {
-> -               if (mmap_read_lock_killable(mm))
-> -                       return -EAGAIN;
-> +               ret = mmap_read_lock_killable(mm);
-> +               if (ret)
-> +                       return ret;
->                 must_unlock = true;
->                 *locked = 1;
->         }
-> @@ -1998,8 +1999,9 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
->          * lock must be released when this returns.
->          */
->         if (!*locked) {
-> -               if (mmap_read_lock_killable(mm))
-> -                       return -EAGAIN;
-> +               ret = mmap_read_lock_killable(mm);
-> +               if (ret)
-> +                       return ret;
->                 must_unlock = true;
->                 *locked = 1;
->         }
+> I guess if you want to use it instead of make better numbers for ASCII
+> tables.. ;)
 
-We already return -EINTR on pending signals from GUP, so I'd assume this is
-fine. (but we better check the other callers ...)
+;)
 
 -- 
 Cheers,
