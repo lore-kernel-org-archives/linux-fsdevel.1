@@ -1,65 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797064683;
-	b=ZyZwVPD6NkHpOwb6QULxAO41xTBUsynei+pwNHh0gaMQFlxXNTiTwuxSBPhpHftJeCx9
-	 /3hTULH57zRCMIxwSgIe1JFJpKz4o46nKxGUAqXJ0FxsvHMeQWMcxspsXN2kSfpC2+Vea
-	 OSzt8cClTBUc7i2r2ho102+vcAghz547VCu33/Pmn4toY6IAVAo+RqZPCKB5jUYI+1yXu
-	 aP7zOhmpvv0i44Fq7K5W+Rf6WA1vdGNmouhdsQAljm9YNht1EIn+8K+pXX+8BUHsVXbAc
-	 IHXQhHTjw5fRDMNNXa/sfo52CBLQ4E6BhVLZHaoO1bf2uCMI0Z5sRnnRzES3pEuRGGA==
+	t=1797066039;
+	b=eQI0s9KqH80z3y8GrsdhQRkgA3SmDxavZng0Tvj/Dg5prUpCm6LEM+QsJ7FgfJ07SF5k
+	 9LashMvR9cEYElKt6zdfm4p0XcdhWcp0Oua23gVbOXxnepSs7ZyRz4gHPAQ4xrwHfZX3n
+	 tDwObBETbKbX476UhSmc1LN/a2xvj2AuIVssaWR+Ebhb7W59fSTXEkaaIICLTgScPE4gn
+	 uXKovR7ZYLRUA+VKKVl6dN2mG/41b3fxSN1f1eGAwZ7UHvXZ4zQ9WgZqKY881nV4+Fy2E
+	 IK1XfqGQRZxb0alZ1moO11q74TaRxmva632fdFNSmc7jsq80g7+UcRdyNxfo9TP5cCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064683;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1k2AEgnF5FqXI+kYg/CkKxP4sap8CR5tdE85BKD96X8=;
-	b=ClXd6nIMG7AMKhKjTWh/NzRVLpq0eMyrSUgLxprbiU/r3fY+USPUrA/e+hTTlgmmZv91
-	 AqtIScDDl7iGJ7TjBDFg3FivdMKAqrH0uD2umXgy1uv39dDw8Wqr3pw4s4R61X56IWm+a
-	 VkjxkZOZTMB87E0lVv5UAd7yo0rR7mIe4A8/UPiFw3zHr+eVi9Izb5C7jbHplghuRiZDE
-	 /8YtIsDfEGIuWq3S25eR9nHth91ttHWZQEvlejlGz2YqjhzYs6esWVo2Yas1zRzSkTnX5
-	 ARQCJt86WwrI+UIZjhqVNldORltX066+JV9Gd3cQRAgIN2MdWMQVhJ1y6+9YFJqE/ZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797066039;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+haTk1Y3lGGXvPv8BR5Nmy7pS7eoeZWmrXY7qYF20LQ=;
+	b=bMejPUnQytPFRB7mSyrF3jfLqx6XxxshLzKONSDBiMWVD6GgLQvOkBFxH9XyrCsNOug0
+	 hI1Gn0GOT9LqAXZsj6rx31Ec1t0p2X8gKgn33yPe4Ri+d8E6u9O5jPMOtMf2iVtOm6m4Q
+	 pt3HGhCUksx5VkaOJaXA1re5jLJAf0yHm+BrpuOhm/68Ve1jmJMOpwr4vVUJAmyaIfa2G
+	 8LpBaPlJNi6N0XtKPQxJoZ3Z+1bn80ILGrpLD3PYBpzWzhf6SQpjDOtFa0QLPqUAiHjDi
+	 BYrDbUR/E9IsolcRT2H9rpYF/TowkP3lNF2zHlLGG0yaTT3kT1GRmadZ+7S9mChcQnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0LxYjNdU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JX0SQAVR;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF7C606A325;
-	Sat, 12 Dec 2026 08:38:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09660606A31A
+	for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 09:00:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09660606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0LxYjNdU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8DDB1F01562;
-	Sat, 12 Dec 2026 08:38:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JX0SQAVR
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so1161794b3a.3
+        for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 01:00:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797064683;
-	bh=1k2AEgnF5FqXI+kYg/CkKxP4sap8CR5tdE85BKD96X8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=0LxYjNdUaYCJcvugb685E4N20dJW4GBf/N17bRhuTXxX/1SpE9qyzDdS76hyVZ4f1
-	 x8JyMbVrCz2m1DteaFIVfBht7sECnPc50w5M92qpGivDGQozgGfM0CBNI761+5R41d
-	 Ewbj//KaMbp4OPKrG4DJP+uqeCbCr6V7bVMq+dAc=
-Date: Sat, 12 Dec 2026 00:38:02 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Michal Hocko <mhocko@suse.com>
-Cc: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Shakeel
- Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>,
- Muchun Song <muchun.song@linux.dev>, David Hildenbrand <david@kernel.org>,
- Qi Zheng <qi.zheng@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner
- <brauner@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig
- <hch@lst.de>, Greg Thelen <gthelen@google.com>, Greg KH <greg@kroah.com>,
- Ming Lei <tom.leiming@gmail.com>, linux-mm@kvack.org,
- cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RESEND] mm/vmscan: Fix legacy memcg reclaim deadlock
- against filesystem freeze
-Message-Id: <20261212003802.76a21fceda286f65d209d3aa@linux-foundation.org>
-In-Reply-To: <awlMzHMo6_Vj7gmq@tiehlicka>
-References: <17d0d1395c0237d201a1abb2473d51f5@kernel.org>
-	<f188775aea9580f9ab2b477788503434@kernel.org>
-	<20261126180228.9b672a945d480e3d3f301985@linux-foundation.org>
-	<awlMzHMo6_Vj7gmq@tiehlicka>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=gmail.com; s=20260707; t=1797066038; x=1797670838; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+haTk1Y3lGGXvPv8BR5Nmy7pS7eoeZWmrXY7qYF20LQ=;
+        b=JX0SQAVRecVGrGAu1E9TqxH2X6cKLaZ3ZRuuPxA6pj25tw5IYGaGRWx4RK6d/+TAxr
+         BsW92cCIMxlbg+LJlJvVWu1/6ORPNLmLuzMk+jEf11U9rj0NFKUibnGRWl1vYO1a6RaN
+         7C6ejyyRp03wd3bUdsUiY2aacHcVgTNjXqWSRz1jCnC/RgiSySf6XFq4FHHxOFZBSBPg
+         AGRmPAQ+wHRuk2Z+4CN3hqQd0vd29BA/e65kySRwFIJC5TPgmkfP0H9jDpYMTgvygit4
+         xGW6D71x73OwY0c2UAS+YV5nMTK2tTPTrDvXyegWbf6l+4zjlE/kzmGOvCSZmMDsJREL
+         3kmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797066038; x=1797670838;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+haTk1Y3lGGXvPv8BR5Nmy7pS7eoeZWmrXY7qYF20LQ=;
+        b=0c8Uz+xBHLDYhe8iNzKpp8EGzNRgWNRx2xKuaoc1pU6Kfpm063Pbm5IRv9FB8c2LtZ
+         RUwr6yNq5WsL0vp3pKBhyLb5yphAXyEv/jvuC6OTYvXjGsi9Os6t8ZHv4e5Jmmbb3qvv
+         J8eSUCrRJVfruO+M25I5RM/MN6elIhlAXk+Jaxg3LlhEibFw1o6dUl07NpE/dbdsWwbp
+         l4GVJXv7SQwrX7gUKsTe0Qw6K+ML+BdCgS2i2uGJCZzGlo/o5cJ/WIZGRCzW6pHT+Zqv
+         yLm8rMBseyOD/RyyMDSChx6MILQy1MqeaB180BHBeBvaqTE3l9zeeh/soNvrX76NmAcl
+         QrPQ==
+X-Forwarded-Encrypted: i=1; AL+hErFoUfwdeDFVYkLPaPRej0gQ0xOI3/cEKut8BuRgC/Go6HQ9THU6DDJLNBnVpXQAQuDjO+ph24XenVX3ABbh@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnLoaezawvfKH5kwOGUYBsZsxbGjR0Uvb4ETDVRPX0lK/Kekrf
+	CIxL8cOXYx7b/+oKdidJvHDDXJEGxZVsjzCr4NwFgbXIenQzGB77+ZEf
+X-Gm-Gg: AZFdTZcTZ8vDDbp5ftmYDa1wuaCyOJFGT0vySTI4BlKTjla4CY3cz3fQA+QZTvP/KYN
+	NQ2bHHh05U6+J8gTAbK4uquBI4mR+/U1yVWiI8JYKBRCpJ67BaXn7jrWbUDIS5DXW+yxZq7csh6
+	/CUJiy+XX+7S7httYZTX1cNyVve5PjGKQx4LHbDN+SQpmu6YEpa1GSZfsHh1cOfJIDRUlIQnsJd
+	GEULnebn2aKQOKHSaR2X5scMJnxGA/9Sg+WO/z53o1e21urSIHT+yhe+SQadjndYD26OEcxjl7C
+	HjzMsi+1zuXVgTOFPwmDewKDdJpgTHXoYcRhlDSHg1/7THX4vc+ur8t1U5cYtrm0RIRGdOczUSP
+	UgJgtZrU+3o1Diqz7Y6e2h2rABFw5I/178r47sgFCFwaKb464/J0nxSzPGxFETksw8e0rvZIVNa
+	rpy+DKBA3WdVApEMSf+MO/tFzcE/JbJfFgdF3yjnA9B5TdICtxOKmuC7fcLQVQ4pLaJwfTo5LUa
+	Q2zh6He/gsVs+q9TrFRPT/XDIApHC0fwpkD2BLybV677wkoE6OYOZ6b0NHBlRSl39p2j9yCQkdD
+	lS9rUkzR+WdhAU4KwvvX6+FV4+E5V1ev0KB6NYp02y/S4DAQEGHOOzm52Wq6hk1AvhY=
+X-Received: by 2002:a17:90b:5247:b0:3b0:a1af:e4fa with SMTP id 98e67ed59e1d1-3b8ea001e14mr206847a91.24.1797066038335;
+        Sat, 12 Dec 2026 01:00:38 -0800 (PST)
+Received: from osman.mioffice.cn ([43.224.245.178])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90b9cb2sm4495919a91.0.2026.12.12.01.00.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 01:00:37 -0800 (PST)
+From: Zhan Xusheng <zhanxusheng1024@gmail.com>
+To: tj@kernel.org
+Cc: hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	bpf@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	oleg@redhat.com,
+	zhanxusheng@xiaomi.com
+Subject: Re: [PATCHSET cgroup/for-7.5] cgroup: Give processes their own cgroup membership
+Date: Sat, 12 Dec 2026 17:00:33 +0800
+Message-ID: <20261212090033.2034608-1-zhanxusheng1024@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261212013028.2105011-1-tj@kernel.org>
+References: <20261212013028.2105011-1-tj@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -68,206 +103,42 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri, 27 Nov 2026 10:26:36 +0100 Michal Hocko <mhocko@suse.com> wrote:
+Hi Tejun,
 
-> On Thu 26-11-26 18:02:28, Andrew Morton wrote:
-> > On Thu, 26 Nov 2026 02:17:38 -1000 Tejun Heo <tj@kernel.org> wrote:
-> > 
-> > > Hello, Andrew.
-> > > 
-> > > Your follow-up, "mm/vmscan: scope freeze writeback skip to the reclaim
-> > > target", applies on top of this patch and tests fine here.
-> > 
-> > Cool, thanks.  I'd forgotten about that ;) It was a hastily slop-coded
-> > "maybe you'd like to include something like this in your patch" thing.
-> > 
-> > Can people please take a look and suggest whether it should be a
-> > standalone patch, or just fold it into this patch, "mm/vmscan: Fix
-> > legacy memcg reclaim deadlock against filesystem freeze"?
-> 
-> standalone patch. And quite honestly I am not convinced we need this.
-> Let's see what other memcg maintainers think but I would keep the global
-> thing as this is a global situation.
+I ran my tests from [1] and a few new ones on f7169534fa0c and on its
+base 18bafb4ca447, in a 2-CPU guest with KASAN and lockdep.  The
+process has an exited leader and two live threads, and one thread ID
+is written to dst/cgroup.procs:
 
-Other memcg maintainers are shy.
+                                      base           series
+  dst/cgroup.procs                    empty          lists it
+  /proc/PID/cgroup                    src            dst
+  OOM in dst                          no victim      killed
+  OOM in dst, oom.group, another      only the       both
+  process in dst                      other killed   killed
+  OOM in src                          picks it       leaves it
+  test_cgkill_exited_leader_migrated  fails 5/5      passes 5/5
 
-Chris, I'll drop this.  Please pursue if motivated.
+Also with the series:
 
+- When a non-leader thread execs after the move, the process is in
+  dst before and after the exec.  Base has it there only after.
+- In a threaded subtree, /proc/PID/cgroup shows the thread root and
+  /proc/PID/task/TID/cgroup each thread's cgroup, as documented.
+- With del/ delegated to uid 1000, uid 1000 can move such a process
+  from del/x to del/y.  Base fails with EACCES.
 
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: mm/vmscan: scope freeze writeback skip to the reclaim target
-Date: Tue, 17 Nov 2026 14:04:43 -0800
+test_core, test_freezer, test_pids and test_memcontrol match base.  A
+150 second stress run of migrations, controller toggles, exec from
+non-leader threads, cgroup.kill and reads of cgroup.procs and
+/proc/*/cgroup gave no reports.
 
-The freeze workaround sets memcg_wb_wait_skip globally when a memcg's
-writeback wait times out.  While any superblock freeze is pending, this
-makes reclaimers in unrelated memcgs bypass their writeback waits and can
-drive an otherwise recoverable cgroup to OOM.
+Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
 
-Store the flag in the reclaim target memcg instead.  Use
-sc->target_mem_cgroup, not the folio's memcg: reclaim against a parent
-limit scans descendants.  This also keeps the skip across successive
-try_to_free_mem_cgroup_pages() calls in try_charge_memcg(), each of which
-creates a new scan_control.  Reclaim against a different target must first
-time out on its own writeback.
+[1] https://lore.kernel.org/all/20261124033547.2373352-1-zhanxusheng1024@gmail.com/
 
-Reclaimers sharing the target can still OOM early during a freeze.
-
-Reclaimers of the same target can run concurrently, without a lock
-protecting this flag.  Keep READ_ONCE() and WRITE_ONCE() for its lockless
-loads and stores.  The flag does not publish any other data.  As with the
-global flag, a clear racing with a new timeout may cost another 15-second
-wait; the timeout path can set the flag again.
-
-[akpm@linux-foundation.org: update memcg_struct_check(), per Chris]
-Link: https://lore.kernel.org/20261126180228.9b672a945d480e3d3f301985@linux-foundation.org
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: Al Viro <viro@zeniv.linux.org.uk>
-Cc: Christian Brauner (Amutable) <brauner@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Greg Kroah-Hartman <greg@kroah.com>
-Cc: Greg Thelen <gthelen@google.com>
-Cc: Jan Kara <jack@suse.cz>
-Cc: Jens Axboe <axboe@kernel.dk>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Ming Lei <tom.leiming@gmail.com>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-
- include/linux/memcontrol.h |    2 +
- mm/memcontrol.c            |    2 +
- mm/vmscan.c                |   52 ++++++++++++++++++++---------------
- 3 files changed, 35 insertions(+), 21 deletions(-)
-
---- a/include/linux/memcontrol.h~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target
-+++ a/include/linux/memcontrol.h
-@@ -255,6 +255,8 @@ struct mem_cgroup {
- 	struct list_head memory_peaks;
- 	struct list_head swap_peaks;
- 	spinlock_t	 peaks_lock;
-+	/* Legacy writeback wait timed out during a filesystem freeze. */
-+	bool wb_wait_skip;
- 
- 	/* memory.events and memory.events.local */
- 	struct cgroup_file events_file;
---- a/mm/vmscan.c~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target
-+++ a/mm/vmscan.c
-@@ -1057,39 +1057,49 @@ static bool may_enter_fs(struct folio *f
-  *
-  * Reclaim can't tell which filesystem a writeback depends on. As a crude
-  * workaround, memcg_wait_writeback() times out and, if any filesystem is being
-- * frozen at that point, sets memcg_wb_wait_skip. While it is set, legacy memcg
-- * reclaim neither waits for nor throttles on writeback, so that the task a
-- * freeze may be waiting for isn't held up in reclaim and can drop its freeze
-- * protection. This can cause premature memcg OOM kills.
-+ * frozen at that point, sets a skip flag on the reclaim target memcg. While
-+ * it is set, reclaim against that target neither waits for nor throttles on
-+ * writeback, so that the task a freeze may be waiting for isn't held up in
-+ * reclaim and can drop its freeze protection. This can cause premature memcg
-+ * OOM kills in that reclaim target.
-  */
--static bool memcg_wb_wait_skip;
--
--/*
-- * Test memcg_wb_wait_skip. It takes effect only while a filesystem is being
-- * frozen and is cleared here once none is. A freeze that starts before it is
-- * cleared inherits the skip.
-- */
--static bool memcg_skip_wb_wait(void)
-+#ifdef CONFIG_MEMCG
-+/* Retain the skip across separate reclaim attempts against the same limit. */
-+static bool memcg_skip_wb_wait(struct scan_control *sc)
- {
--	if (!READ_ONCE(memcg_wb_wait_skip))
-+	struct mem_cgroup *memcg = sc->target_mem_cgroup;
-+
-+	if (!memcg || !READ_ONCE(memcg->wb_wait_skip))
- 		return false;
- 	if (atomic_read(&sb_nr_freezing))
- 		return true;
--	WRITE_ONCE(memcg_wb_wait_skip, false);
-+	WRITE_ONCE(memcg->wb_wait_skip, false);
- 	return false;
- }
- 
--/* wait for writeback of @folio, see memcg_wb_wait_skip for the timeout */
--static void memcg_wait_writeback(struct folio *folio)
-+/* Wait for writeback, unless a freeze stalls this reclaim target. */
-+static void memcg_wait_writeback(struct folio *folio, struct scan_control *sc)
- {
- 	while (!folio_wait_bit_timeout(folio, PG_writeback, 15 * HZ)) {
- 		if (atomic_read(&sb_nr_freezing)) {
--			WRITE_ONCE(memcg_wb_wait_skip, true);
--			pr_warn("memcg1 writeback wait timed out during fs freeze, skipping waits, may OOM early\n");
-+			WRITE_ONCE(sc->target_mem_cgroup->wb_wait_skip, true);
-+			pr_warn("memcg writeback wait timed out during fs freeze; "
-+				"skipping waits for reclaim target, may OOM early\n");
- 			return;
- 		}
- 	}
- }
-+#else
-+static bool memcg_skip_wb_wait(struct scan_control *sc)
-+{
-+	return false;
-+}
-+
-+static void memcg_wait_writeback(struct folio *folio, struct scan_control *sc)
-+{
-+	folio_wait_writeback(folio);
-+}
-+#endif
- 
- /*
-  * shrink_folio_list() returns the number of reclaimed pages
-@@ -1237,7 +1247,7 @@ retry:
- 
- 			/* Case 2 above */
- 			} else if (writeback_throttling_sane(sc) ||
--			    memcg_skip_wb_wait() ||
-+			    memcg_skip_wb_wait(sc) ||
- 			    !folio_test_reclaim(folio) ||
- 			    !may_enter_fs(folio, sc->gfp_mask) ||
- 			    (mapping &&
-@@ -1263,7 +1273,7 @@ retry:
- 			/* Case 3 above */
- 			} else {
- 				folio_unlock(folio);
--				memcg_wait_writeback(folio);
-+				memcg_wait_writeback(folio, sc);
- 				/* then go back and try same folio again */
- 				list_add_tail(&folio->lru, folio_list);
- 				continue;
-@@ -2025,7 +2035,7 @@ static void handle_reclaim_writeback(uns
- 		 * enough for cgroupv1 writeback throttling to work
- 		 * on a large system.
- 		 */
--		if (!writeback_throttling_sane(sc) && !memcg_skip_wb_wait())
-+		if (!writeback_throttling_sane(sc) && !memcg_skip_wb_wait(sc))
- 			reclaim_throttle(pgdat, VMSCAN_THROTTLE_WRITEBACK);
- 	}
- 
---- a/mm/memcontrol.c~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target
-+++ a/mm/memcontrol.c
-@@ -5923,6 +5923,8 @@ static void __init memcg_struct_check(vo
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
- 				      peaks_lock);
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
-+				      wb_wait_skip);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
- 				      events_file);
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
- 				      events_local_file);
-_
-
+Thanks,
+Zhan Xusheng
