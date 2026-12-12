@@ -1,73 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797080253;
-	b=oI5HFnGBnvGGWCDiQcIbvtYuzpus5NVkITN5VXcZ7/s2N4wrpeD6HRoIOE4jX2EKuTAU
-	 NOi3CFZuLifLntxvy3vLh2um/WF+oUUUBaCbSVWuYxtDdK6DAyhwqPqxRdvv7QRa/YeWS
-	 z9ZDOd0OhIW2Nz3XA2QcO+c1e93U0DZdImiGzjMcdggHCo9BB4pcbIIwcMoiVHcIMxl9f
-	 ExbHn3AsSxV2ACYcb4ie1ZfQCvxSz6uSGX9WsVuWCzo24kMMhQFsWDpVpJvBtM7xy0yYN
-	 Tf7f2usxOjxgYaqH7yd+qlQZ1q2yvwbegfIvkvlsMSNqJzqEQr+CNi5Hpj2LiT34IWQ==
+	t=1797080701;
+	b=TG94Rzf4U9nqwY42wCXMG8V+70wRKWl12EO/VdAJe39YIobETRnqoo8n49ke1u7dsEgu
+	 m/8O3lluJR4b+cSpeMp55gqxbdOeKbNWsw46Qgmae+cmmHAf1rc6D1B16SQXXjWfbD7qq
+	 qkW6Capx1o60Dj8evmdze/ua9q0PJ0hLApNSKW2dJzlUqATUpteU7bY01zmpdz0jpgQcF
+	 9ub2S8P0pyEasA1aGgANPj2jzzDfgAkjELWqEWtt+2+ltImtpjlKFMxv/8teykY5LNxcF
+	 5c9G4iukIskYwM9W36BVPSo0drszAW+7ALcFWT9HnNAVEiS+ziYgvkTfCU46k7WD9Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797080253;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Qez0ZS+R27y+yhRKzIpji9LDiCux49X75InG6c3ustU=;
-	b=FjoLhrZfttOVmTI8hmPPQ/WjiS+7wR5BKTbnFGjYw4Pewfg5wexX4Epr4zhdiNF76HBs
-	 Qs+ZUx38zBrU7I453oSQ38wveINZN2m8Bsvokw7N1Os8lUZLTaoXvRdGYh75mtakafnaE
-	 crpsZinsrgMz381AHuL5Ujc5VzxWwyTfA0QOyMCfMnSw5zPVNEw+Vo+6dmP8sstNalNV+
-	 dum51ufFdnqfyleWIWhuZwL6j1IZ9JQzRLMLe9y0Q5uKkHl43cvtDHsUFPIk6Y44kZ8dB
-	 fHvLu/aFINeRIxjLklIPa//Gz5N9wZhTpS/HOfn58aI1hnPTMQ7UElma5Hk2+oVc54g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797080701;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=w+MOzOr9oNJn5Q+YSzg011aXKt014ix+89S7HODpCzA=;
+	b=lRASdrdTvzVftE47W21flORWNVoL3l7L5HpuyuOHYPwB+kxdAse10ahXW5HU5tlt+/3W
+	 jIePXmVoL3IAAdJRKtG1hBYkZ8AXLsZ1uJlN2xSk8pJMFOTATDPAX78v/1ib0KG8Cg5r6
+	 SAuHLxMIrxz5yCCSj/YR56GzJ6W7sajunz4C+C1nyOVKDC2rb1hr3si6Ym4ERcNL7ZXHs
+	 jZBOj5WD7iNFVxItVhLDNDhSCEGo71OiXkWoVrVS+NuO4Z/P7qBiGSkaZ58/AgHFiARgk
+	 YqivnRj0g+41zR5TZzhkwj+YXs4LJBf2t1pZeYZB82Xnv2Px6tZNk5ZbzIrBsuWM+yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnX9PZdx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b="UTP+R/QB";
+	arc=none smtp.remote-ip=117.135.210.7
+Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E34606A31D
-	for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 12:57:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6031606A31A;
+	Sat, 12 Dec 2026 13:04:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6031606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnX9PZdx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A208E1F01564;
-	Sat, 12 Dec 2026 12:57:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797080252;
-	bh=Qez0ZS+R27y+yhRKzIpji9LDiCux49X75InG6c3ustU=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=lnX9PZdxuihoWdFcDQ5tS+qHRZIZ1L9931oHr/7pai4rlxZemOJtNarzH40sHRZxZ
-	 JSQUk+BH6FphBBDA0OEMRaShnbgChsFAvrI1jQkszFdWfkgbUn78Mr3ubY9EbCWudf
-	 kQg7Py40coIM5IAv95UM2Lb5lqgHKOSBAxKUjNjY8jWaNvsDvbRu8Pnejllia+eatb
-	 FCNzRx3KW/6qNEHmx6S7lzs0Zmu9uovC7JbHCVdM6YJgFull7CV6LD3NgDy6e1Voy9
-	 cEeDvz4V7RnmG718HU5r+SChQrNC48uOJuvvK1VnJH+KiA2x4BpCZVZP4FhMsODw+z
-	 dIE1TCvveX8Pw==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 0826E780043;
-	Sat, 12 Dec 2026 07:57:32 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Sat, 12 Dec 2026 07:57:32 -0500
-X-ME-Sender: <xms:u0QdazoquD96jRdOE6xtwZmMpmSANx3c2x1r9DR9UagdmD_yG0wfIg>
-    <xme:u0Qda4fqYKwtgy6aEha7l0h0ReXJLkTleI_WAQEKO2v_331HheeZV4lxpvBAqjBTI
-    pMAl0EYL0rLhuU7uRrwincicieRyq82E5bkv1wc1nWScFqzDHIfOvPr>
-X-ME-Proxy-Cause: dmFkZTEvdAfvPQB/VKV8fIQoV8GnOFUyGZ4ZdgB/NxQI5PAexH6X8kLwNi9LAHIao0ERbl
-    Zu+2t7oKksHRjpKW7BtIj7rVqeygFBejdX1XRraIWofQAZ8pMCyICd6lzbDM2OkN2BhezM
-    c1VqXFh99Y/7uLOpTq+cFXC2XsMoHmQd2vxQNYXK2HnUMAubcRYd/nij4sesJahCgt2tXO
-    ZQNjU3Pp0IWkKhuCtqmkueKn93XInrOzeY0u7+J4NF7PXY2FV01leQoPrYu63E/aqslVhC
-    nMNehxA57ZlJ0k0d7AhdEufHb6lOkiITR940rhH385KIX2taPrBUezE4qZvMJcncQmCABT
-    z5RNppSme1asjSazEakOUT/RtAQZX1/qYftlGKIFyrOJ6dtPnDtV26jcRP9kc8H+9llINU
-    RQyNnle4XgrYsgkep9qariDkyRN6feyzkDUCqsXHdWVK2lZ+Ofqk6G1HKk5ifMZZRNP/bx
-    5YA8zYc/tZcqtwHygyAg5pgFPwJklfc6F/C/6ekctiaWSPIXy8gS5uheKWhZZd7l3LrYnM
-    NU3NTatwymdMigcSDvpvTV5S5joPlHWCF0wBH0/hLSGnMnVjKCU8tSeAUrqAYNa0JuG30Z
-    m6hienJhKh9iz1hQg0UwsI6jlQgZOVVYPwSLVer3WqIN+dCNatRPdhph780g
-X-ME-Proxy: <xmx:u0Qda4gp_IVBzcyQ4dhlB-O-JIvwyGYG5xJu2kQMcSiD9QihRuxeGw>
-    <xmx:u0Qda5KwDP69hcrCaVIPM54gsY08gGMenEOe2e3mN_mB0KP4dXDorw>
-    <xmx:u0Qda_lnO77OX_lLsW0OjQ0Jju83w2ahkhAzXLzHNpWI8ny8hFybKg>
-    <xmx:u0Qda5N5q3hPuD6H6qzDLnjQSZdXkiMsRaSYxZu1kel2rApFwOBI3Q>
-    <xmx:vEQdax73sHrdniQ2piN-1vKhHN_R_qB91i_dl4F1IqRdNoWwun7JRY7u>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id A50F7F60088; Sat, 12 Dec 2026 07:57:31 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=UTP+R/QB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=w+
+	MOzOr9oNJn5Q+YSzg011aXKt014ix+89S7HODpCzA=; b=UTP+R/QBw1n5h4MD2L
+	dNgImyvam0cX+9QU06zClKLH7C2DmVTt7zuAqayUDTT3u4gSDtArXKQHTGfRXse4
+	rNOKDKg5QhvplGC/hRJzWek/FEvi1m6w2d88tbM9u24s1tVpKF+bwSwU1yt18x5i
+	W7mpwfUANgsly6iz1oq330oSM=
+Received: from pbo.. (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3Nw5rRh1ry_CyFA--.30354S2;
+	Sat, 12 Dec 2026 21:04:44 +0800 (CST)
+From: Zizhen Liu <pointerliu@126.com>
+To: Jan Kara <jack@suse.cz>
+Cc: Ritesh Harjani <ritesh.list@gmail.com>,
+	linux-ext4@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zizhen Liu <pointerliu@126.com>
+Subject: [PATCH] ext2: don't trace the kiocb after direct I/O was queued
+Date: Sat, 12 Dec 2026 21:04:42 +0800
+Message-Id: <20261212130442.1494142-1-pointerliu@126.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -77,47 +62,66 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 07:57:11 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "John Hubbard" <jhubbard@nvidia.com>
-Cc: "Christoph Hellwig" <hch@lst.de>, "Carlos Maiolino" <cem@kernel.org>,
- linux-xfs@vger.kernel.org, "Darrick J. Wong" <djwong@kernel.org>,
- "Dave Chinner" <david@fromorbit.com>, linux-fsdevel@vger.kernel.org,
- "Jason Gunthorpe" <jgg@ziepe.ca>, "Mike Rapoport" <rppt@kernel.org>,
- "David Hildenbrand" <david@kernel.org>, "Peter Xu" <peterx@redhat.com>,
- linux-mm@kvack.org
-Message-Id: <1797043635.1.22966.0@kernel.org>
-In-Reply-To: <9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com>
-References: <20261210190441.31702-1-mason@kernel.org>
- <20261210190441.31702-2-mason@kernel.org> <20261211065803.GA27134@lst.de>
- <9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com>
-Subject: Re: [PATCH 1/2] xfs: don't retry unaligned dio on every -EAGAIN
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3Nw5rRh1ry_CyFA--.30354S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww4Duw47WryrCF45uFyUWrg_yoW8uFykpr
+	98CF9rWr4kJrWS9FyDGa1UG342ya4kA3y5Xr10vw4YvFWUAwn8G3WxtF1Yyw45ZrZrZ3yY
+	vF4vkr98Ar10vrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0ziYL9UUUUUU=
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBqwzOVmsdRmwdeAAA3G
 
-On Fri, Dec 11, 2026, at 9:17 PM, John Hubbard wrote:
-> Thinking about this, I agree: it seems to me that using -EAGAIN, instead
-> of letting the -EINTR flow back organically and naturally, was in fact a
-> design mistake. Because it introduces an inconsistent, and I think wrong
-> return value for killed tasks.
->
-> In other words, something like this seems like the right thing to do:
+ext2_dio_read_iter() and ext2_dio_write_iter() should not dereference iocb
+after iomap_dio_rw() has queued asynchronous direct I/O and returned
+-EIOCBQUEUED.
 
-[ ... ]
+Currently, ext2_dio_read_iter() and ext2_dio_write_iter() unconditionally
+call trace_ext2_dio_read_end(iocb, ...) and
+trace_ext2_dio_write_end(iocb, ...) even when ret == -EIOCBQUEUED. Once
+iomap_dio_rw() queues asynchronous I/O, the completion handler owns iocb
+and callers such as the LIO fileio backend may free the object embedding
+iocb inside ->ki_complete() before iomap_dio_rw() returns. When either end
+tracepoint is enabled, ext2_dio_class TP_fast_assign dereferences
+iocb->ki_filp, iocb->ki_pos, and iocb->ki_flags on freed slab memory,
+matching the bug class fixed in commit a63f17c4caca ("ext4: don't use
+the kiocb after a direct read was queued").
 
-Thanks John.  The bots tested returning -EINTR there, and it keeps a
-killed writer from spinning in XFS.  XFS still needs its own fix, since
-a ublk server can return -EAGAIN too.
+Skip trace_ext2_dio_read_end() and trace_ext2_dio_write_end() when
+iomap_dio_rw() returns -EIOCBQUEUED.
 
-There's one side effect.  iomap_dio_complete() ignores -EAGAIN, but it
-already reports -EINTR to fanotify as a filesystem error.  So a task
-that's killed while waiting for the mmap_lock now raises a false error
-event.  This fixes it in should_report_dio_fserror():
+Discovered by an LLM-driven Linux kernel vulnerability discovery tool
+developed for academic research, and verified in QEMU on mainline v7.4-rc6.
 
- 	switch (error) {
- 	case 0:
- 	case -EAGAIN:
-+	case -EINTR:
- 	case -ENOTBLK:
+Fixes: 6e335cd789be ("ext2: Add direct-io trace points")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zizhen Liu <pointerliu@126.com>
+---
+ fs/ext2/file.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
--chris
+diff --git a/fs/ext2/file.c b/fs/ext2/file.c
+index f4607a039b0b..39a5ebe17f25 100644
+--- a/fs/ext2/file.c
++++ b/fs/ext2/file.c
+@@ -57,7 +57,8 @@ static ssize_t ext2_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 	inode_lock_shared(inode);
+ 	ret = iomap_dio_rw(iocb, to, ext2_iomap_next, NULL, 0, NULL, 0);
+ 	inode_unlock_shared(inode);
+-	trace_ext2_dio_read_end(iocb, to, ret);
++	if (ret != -EIOCBQUEUED)
++		trace_ext2_dio_read_end(iocb, to, ret);
+ 
+ 	return ret;
+ }
+@@ -169,7 +170,8 @@ out_unlock:
+ 	inode_unlock(inode);
+ 	if (status)
+ 		trace_ext2_dio_write_buff_end(iocb, from, status);
+-	trace_ext2_dio_write_end(iocb, from, ret);
++	if (ret != -EIOCBQUEUED)
++		trace_ext2_dio_write_end(iocb, from, ret);
+ 	return ret;
+ }
+ 
+-- 
+2.43.0
+
