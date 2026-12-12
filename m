@@ -1,97 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797077049;
-	b=V5+txO8jURJcPaiCOKqdYUw7C/1t4Xd+xzXghyD9L58irG1VZw1KJ/6Mzhr/UBI1iO7n
-	 J1b6EtaWevP/T7XAOOHN74KRJ4TZCa+sSt3Fkla5ixPzsQ9w9RnTHAImmMdYYuAzRcaKK
-	 rYTo1P0IkDB8FQ3XBWoK4tGuHRlb9QcZrQjJ4IdrWXK4aw3Wg9ITToQPw5q5HCFFBHzP4
-	 Oz8AnHbQN+r/ZfhMnSePVOR6bmbajZf7goGhlIACBxRpoh19kgH3PbJGr94fD82im6kuw
-	 o71kPN0hoeq0LSIZ9Cz7u9NlDlqvQsgCPaFgpscBM/zvjBRrqdYiEXw8VzNg+Wo5x9A==
+	t=1797078431;
+	b=thcjnfmXfypYpAZjNDAOdBwUjRiWWBhkyejG0UjzwQUTjXwwCqSpBIDy0ishLAaJRImG
+	 gsj6R+gRozMfdGYF2YDswqinrKJpITqjqFjCUE8dDc9Ds2JumcBowlNo93of/ZAGMRR8u
+	 IwSSIIV1ZBtDHhWqm0MEd8ct845ugPUqJ9LFfDj8mz1mRBBhc3/x3DYhJglzZ9/k9w24n
+	 GAbMxtc+PwMq0IS31umpgjtbbfvNP2m0+W900/EBW4ojckIZnl7EYhfd7KFDFjzFsXRO5
+	 5xi2HZUlZ948fTuutPC3budKFJr7RzJdSetZ0v587L5Bu0S6rl4FBwz6DsojIpcezuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797077049;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9/JBfkkAHuHas2CenBbcLr4A9m85Op5f5X5xft3Uzao=;
-	b=Ako7VGXJZiAgsBZ3VdlQqnGmVQ7GWFAacIi9j1tSTXb9o9f52gpt/TyqHxqsUOnyRYyM
-	 dBacH7PZ9zaBWR1K1Vv+YBeMRyqrV/l57rXBILj1o8TPY9Khtf9wPNBWAhuzrT7ruvaUE
-	 Dd4P0ljtjbPJp/MblzUZaAu8bmdR2NYuuOsctAc6OTBjNHCxzZnxiTqQUUJ8kLlgsFrMu
-	 OsMrpYJY/if7f55KT/SF2L49Z8viiE7AmAXnsS29g4sXgHI3cSnyo7X0p39vwHNc3h2p0
-	 RpL2+TBwBWdeYzjoAWir6Ay/fqKTOLt0FOfepbY+BjrlIncS4qhCPRwKLRhFMbLNh9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797078431;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:X-Developer-Signature:X-Developer-Key:
+	 Content-Transfer-Encoding;
+	bh=e6HBAS7KOIgumzL0dRt00rLxaGt3uIBeMAHvov9ghJA=;
+	b=oz8WvXJMpA0e3DZCmCbpeN+1EswHrsnysQ2VD2Q6I4dYUT/eP6O6PVi9RZCmq01RcN7r
+	 pFHfgZQkmH1KqZW+6Am7Vuh4icAdiIJLHR3zyskGEQAB6vTfUExAhKKr7cYmEUqxlqIGe
+	 lXDO67Q2Le204Co6PfrqJFacI3fImIhyrz8znttDg6buavqIkQs6Aqw8VLg+qREnRkAqx
+	 5UpixKWItJWztUApxGxPU9yiuW7W1V7BDYyBkR51W3ilwuICK1DEekW5rJQRxbBLdKQB5
+	 tmuA0MGN9+Y92JCXMIlheEPGKiDetq7zDo2G6cjXvs0Lmlmfqm61IaHQ6HOqOPjpe0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CO1kM1LH;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=efooUyDM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC28606A31A
-	for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 12:04:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC28606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA6C606A31A
+	for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 12:27:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CO1kM1LH
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f4b1592265so606925ad.3
-        for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 04:04:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797077048; x=1797681848; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9/JBfkkAHuHas2CenBbcLr4A9m85Op5f5X5xft3Uzao=;
-        b=CO1kM1LHSFjxL1jgQU6x9b/ZSpJQHTK/qswSkapUkR5DZ/KNohEz5cp8ZKdfPyFTip
-         uQCJknBi+j3KVtWixFEHrf7T4BfPJdzT9ZZqMXbdi3kY0dhqSPla9xV3qwT4QFdCgsa7
-         wo0AKHqYtynWJF7bO56mfy2L38HtloGP7T1Cl4frpnS5WiwrgavhZhtYcl7CITtnCok7
-         iYmB6UauokcI/MZ40e53wK8SaAYYEFYeXEu4Jhe9U6hov/6MfiERTG2/HsjJoUh5sveb
-         2La/YjvEXS2aNBlXd9HSB//Tv1aCowW2+h7v6nVTISO77UFDJkrbMTPRNC+O7KZltpw4
-         kJrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797077048; x=1797681848;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9/JBfkkAHuHas2CenBbcLr4A9m85Op5f5X5xft3Uzao=;
-        b=iwRYuNRhB2oc1qB++gPimdEP4I7OCKSSsh0Jo+ShWGoYa8l6/CtFrlMbkHqO2IBa38
-         RoXWFTWepVjNquyNEqd5fBelSiKZovOZY4FZOw0dzlgXJSOPrFmyX3n1gAhE0ov9T/7O
-         3jmiFkJaKrA0JEXBU7T0ywMG7A+SIyqU4yAvz2fECRFckLvBl3RnYQetXuX9/ZiqETdR
-         ID23dP3QNclq15dbDjv4fsWF9VhIZv/5iPkMrRzaj1n1KZAde7wNhq2IGzzYZlWcjvPJ
-         15OqhAr4R29hgChOgK32tUOkI2ooaUpuThILQHipT7UQScy49vLzgUkzToBU3AQUA+48
-         qE5Q==
-X-Forwarded-Encrypted: i=1; AL+hErHlG/GBogWCYQf8trNL9vLo5fh5g3WhqpuW2/dR6eFlrtABGtTR5Q0PINa/pLkQ07YUqcOkjkBczrPifF7h@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwDcdXUanO+UiJ7H+v1HyoIgzF0ZiRdfwhvrYtJeBlBlb9dHza
-	vl+JZUTz4BZlFzUK7xH8+MEnA9Hq5p8LJKbhk3y2uuKcDzwhhX+aAsD3
-X-Gm-Gg: AZFdTZeYbDSVqgMPGEHorolqrZV0LVhGCxm2nySZHqDpu8dcSmPls6Cga4QiJHcGwZC
-	Df5Qon/kgi3XvlzROsCVKbn44+/8DzMMYOsEkqlRpmKmL/PKBnA2GBnRFPFQDrAkFqrIIyJFDaN
-	r1q+z9kcD3uGu8WiCZToBI4s2vo930f5B/vjSkt1d/DzlAoye3n1BP4eRo+ps9ZV7YaSMKzhW8H
-	LnhVk1E6Dtr1R8paiOtquaniyTIxrFIEddy8xSYR0dAZqPNIwgNo3UR6N7e8tSKb8uFFAnbjIBt
-	vs36Z0U087PEMGEh/IKvTlG97RWG2jZof4qjHRJ+B1Fds0fLXglsLXr2ZR/GwQl1gFCw2WasLdj
-	VUWMuaR5HQGycDAYFc1PtvEsDOXpFJZ9SM/lMRj1x9AJ2Q6O/oqueC92B2CtCxg9WkEPfKsRk/E
-	Kxc44JC5C3l+0Jx6kM8Xv1rAdx21EkmkFLxB4gDVzwFjNjMGqqPuaIPHqP7OyICBGtk4BFbGNX5
-	I+r1UW/cV6a14zRrBhBhMI7quEpi4maGzmcY++QehuVRO7R0EewITPkrkMTQ5itACGiXS4A7jeL
-	J1gPIJkS0yzuWiBx3JjyErOOA9lQ6+YfFNjThILLdAGesw3odWetAJqiz53Y4HQQzS8=
-X-Received: by 2002:a17:903:160c:b0:2e9:5c55:c472 with SMTP id d9443c01a7336-2f49f558fc0mr10958635ad.42.1797077048040;
-        Sat, 12 Dec 2026 04:04:08 -0800 (PST)
-Received: from osman.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b71b69sm1902125ad.47.2026.12.12.04.04.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 04:04:06 -0800 (PST)
-From: Zhan Xusheng <zhanxusheng1024@gmail.com>
-To: svechnikovstanislav8@gmail.com
-Cc: almaz.alexandrovich@paragon-software.com,
-	ntfs3@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	zhanxusheng@xiaomi.com,
-	Jonathan Pitre <jakeld@gmail.com>
-Subject: Re: [PATCH] fs/ntfs3: accept $BadClus:$Bad one cluster past volume end
-Date: Sat, 12 Dec 2026 20:04:01 +0800
-Message-ID: <20261212120401.2070230-1-zhanxusheng1024@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210195757.9654-1-svechnikovstanislav8@gmail.com>
-References: <20261210195757.9654-1-svechnikovstanislav8@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=efooUyDM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE20F1F00936;
+	Sat, 12 Dec 2026 12:27:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797078430;
+	bh=e6HBAS7KOIgumzL0dRt00rLxaGt3uIBeMAHvov9ghJA=;
+	h=From:To:Cc:Subject:Date;
+	b=efooUyDMFvx/3U/xOC3vbkdQL4J+PKtGVLgp9kOSOgoiHr3WAM4e2bk8lespuOxF9
+	 JoTdixY4A2PdYlghk/nooAjRncJEvAnW3XXvXYr4SP0Tt5q2TqWnVzH24dscjSD58P
+	 e4rdZZuST2PEKt+12f92YJUE7jLZYBF9KA2tyy7wzH73ft/5xYffN3eparha8t8SI3
+	 TDHflSO5UEU4Sk7DiIGly0juBD235aXsQeIOYmKSFAN3aSNcGfFl71BV22AG2U8oxL
+	 EUPskGWiP/SeinHjmpuIOOqOKIfTzKpKrQPgKWfWJ7kuIrJm9QjLYGO4SirZb1rEDG
+	 ARU8NFO79vEyA==
+From: Thorsten Blum <blum@kernel.org>
+To: Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Rob Herring <robh@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Florian Fainelli <f.fainelli@gmail.com>
+Cc: Thorsten Blum <blum@kernel.org>,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH] init: fix early boot crash with bare initrd/initrdmem params
+Date: Sat, 12 Dec 2026 13:27:04 +0100
+Message-ID: <20261212122703.283531-2-blum@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -101,33 +62,36 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1013; i=blum@kernel.org; h=from:subject; bh=TWI+u7krwqZ+lU6kMJWjAHIqh4m8KKBgOuMq+vWReEA=; b=owGbwMvMwCUWt7pQ4caZUj3G02pJDNmyttO1SiZe/9Xza9srJpknoj1NDvrffn/KTJL+IsAxg +X704VJHaUsDGJcDLJiiiwPZv2Y4VtaU7nJJGInzBxWJpAhDFycAjCRKXqMDJOrOjk433tsWjg7 6G3YNvmG1g2dbeuYdjzolcnjmMijPJHhf2ZBfKkHa+6smTEZp85rMGS3hLNNW2JxsEPx6lr/qq6 jLAA=
+X-Developer-Key: i=blum@kernel.org; a=openpgp; fpr=1D60735E8AEF3BE473B69D84733678FD8DFEEAD4
 Content-Transfer-Encoding: 8bit
 
-Hi Stanislav,
+When a bare initrd or initrdmem parameter is specified on the kernel
+command line without the '=' separator, early parameter parsing passes
+NULL to the corresponding handler, which forwards it to memparse() and
+can crash the system during early boot.
 
-On Thu, Dec 10, 2026 at 10:57:57PM +0300, Svechnikov Stanislav wrote:
-> Allow the one-cluster overshoot for the $BadClus:$Bad stream only.  All
-> other attributes keep the strict volume boundary checks.
+Reject a NULL argument in early_initrdmem() by returning -EINVAL so
+early parameter parsing reports the malformed option instead.
 
-Jonathan Pitre reported this in [1], and I sent a fix in [2] that
-relaxes the bound for all attributes.  Yours is narrower, so I would
-rather see it applied than mine.  A v2 could carry:
+Fixes: 229c55ccb487 ("arch: Move initrd= parsing into do_mounts_initrd.c")
+Cc: stable@vger.kernel.org
+Signed-off-by: Thorsten Blum <blum@kernel.org>
+---
+ init/do_mounts_initrd.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Reported-by: Jonathan Pitre <jakeld@gmail.com>
-Closes: https://lore.kernel.org/all/CADjMKxV2F-vgD6kVoo58j83p9Cc-xn1U_L6T7V5Y+FNNHaGUNQ@mail.gmail.com/
-
-Tested on 6ad211033e3e with 64K-cluster images of 4095 whole clusters
-and $Bad forged in $MFT and $MFTMirr:
-
-  $Bad covers      before     after
-  4095 clusters    mounts     mounts
-  4096 clusters    -EINVAL    mounts, write and remount work
-  4097 clusters    -EINVAL    -EINVAL
-
-Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
-
-[1] https://lore.kernel.org/all/CADjMKxV2F-vgD6kVoo58j83p9Cc-xn1U_L6T7V5Y+FNNHaGUNQ@mail.gmail.com/
-[2] https://lore.kernel.org/all/20261119070319.3803611-1-zhanxusheng1024@gmail.com/
-
-Thanks,
-Zhan Xusheng
+diff --git a/init/do_mounts_initrd.c b/init/do_mounts_initrd.c
+index 892e69ab41c4..8493ef7e13ff 100644
+--- a/init/do_mounts_initrd.c
++++ b/init/do_mounts_initrd.c
+@@ -28,6 +28,9 @@ static int __init early_initrdmem(char *p)
+ 	unsigned long size;
+ 	char *endp;
+ 
++	if (!p)
++		return -EINVAL;
++
+ 	start = memparse(p, &endp);
+ 	if (*endp == ',') {
+ 		size = memparse(endp + 1, NULL);
