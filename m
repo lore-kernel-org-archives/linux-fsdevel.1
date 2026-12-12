@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797079457;
-	b=lNAZO93f7dxL5ARCORGZFDD5Ct215o/MvL0obgcPwS1BnE01+HgjxqeofKEpOf3NRLJW
-	 dgkHK1FMEhFOWGycV/JTsasTkG/uuIjnvdwaeyPH1N83dZg7NUWzIO6rUXnXF9I13go2e
-	 RamJ+Ld/tVjPEClfrzdvxRktX6+lwtNlQ1lfbVnFuiQjGX5efvYpmrBGH03FBmZ1iZGlu
-	 XjxKMQrM4fBmb3SzZnm8Hb1sfNywzkoGnNXQMn5pFvowaNEZWUuW4bsx7K5d9RCrhSwOi
-	 yY9miXTIG7DIUBLaWU/yVIylOEoxodkXNbL9YfaMU9o3cpclkHIL7fSloLi7gNQbtFQ==
+	t=1797079923;
+	b=uh2DjFCA/y+9vxWn8jzfxKFEx5ZMfFTaq2VN4eMk2oAVCBst2AMVncSbEvHiwHLMH7ji
+	 haVHxZwChhAHrj9vtZandRhXnjcLZKBgRvGx0KXIkzumEFeHnA1mQ59ANH96RxE2wX6vy
+	 vAaZ82vFByQFoP+ujvtxG7GqHkn3LqpumJcW96/4keW228FOOcBNZ/Is1AlJ7keTO2A9I
+	 m9Z0F2svUtHEGs88GUoK0BMC8auBciI+bIwpoHn2yWTrj+pFMHLDT08uWzRC4Bbn02fDX
+	 VwuDhiEKzbKXwkswliKzYJPkykVROXLlJPtgKw8zP59ltQ+2ic9rm9QqNp9IMGPJl9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797079457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797079923;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=JIh3lp3/uevUVmH8N+A+EkWGOXn/iPAN4WZ1NHfnMSY=;
-	b=4vuerdGBUOHBhZMDAsTl5KANFAZSewOLyl2QP1O31nZefLBc9A9fAgkGm4Sefyi22khb
-	 7tr0sHW7/pF5kFMyTb0+SJULMlzFPNAZF9fwAsmFsGGCqGOGUAjAfvVb20k68jtoEXJ5H
-	 wInWL9OjH2AEWGNHAMvTp6Ddlaaweiosz03qjUtAGKJZqJIV2fvEE4T7DNBUilB0ag3C0
-	 ZXZba8mZWHMHXtjqfRbDPjj5itPQ7Gf21lyNfWxw/YERN0NFOzovR5yuJz8PnNuWSmVu5
-	 K5UDEcgIc/5zj/oo18JP5iEuMsDBaYN7EAHJxpZR57X2hp7ZncjWsqNjzjjxWsE9F3A==
+	bh=ydPYI7EjPGH5WIdu75T2ZrfJ8y+zqnsLdgmsMLFCX1Y=;
+	b=PqrLdWMYgCH5s1pvrSnDvR9CE+UPzD5wIVbpxiEYBedv0VCmSr1Pzc4nz1w0PJyaDwEm
+	 2EqFQIUgG1YtNaHE+78PScmdA6xhJvPDkd4bVMH4LegRgFA7kwUT9V9IsPaIy71DTK/zU
+	 DfujieMGPtL/NTSjNT5z3pk/QN9zLtjNi5Tg204plV8mCRbAYDDUXIECByqVGzvVyXD2x
+	 Lf0eBTa52Pcr5bd7Tf3kb2/2RpLqM6uHlXZY6mK6BKW7+y/7zduzaICBeCiR2nzAP6EWH
+	 YF/gg/fcVuSskWMWMf9hKjEt0Rfu0AJ9W7R7PMuSh0WcuDliUkYa1ZX7CCZMS2zfHOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=126.com;
 	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=P+U2+RL4;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=jWeNki5W;
 	arc=none smtp.remote-ip=117.135.210.6
 Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E05CA606A31A;
-	Sat, 12 Dec 2026 12:44:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E05CA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF0D6606A31A;
+	Sat, 12 Dec 2026 12:51:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF0D6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=P+U2+RL4
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=jWeNki5W
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=JI
-	h3lp3/uevUVmH8N+A+EkWGOXn/iPAN4WZ1NHfnMSY=; b=P+U2+RL4lE5m2nyS8S
-	bDHepqRm4bVHY25Wrfe36kDNQqkcmPdE5WitZHWZ6x9vmLf8hTontfoVwaTt3iqT
-	zgq1WWOSS6n986yPz42sEVu2D3UnvP9teXKQ8YreIL2uxbwykr208hPRvk7J8nVv
-	vwIgwUZb+oGCIMCryrpSEVAuQ=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=yd
+	PYI7EjPGH5WIdu75T2ZrfJ8y+zqnsLdgmsMLFCX1Y=; b=jWeNki5WKjGJuzYvHH
+	bAOtIn7bQ7h5ZW8Qdbhw27WLMqoyp0R+idhKBM0vaMSOUUSz25jS4evf1YyGDfEf
+	UyWrSg7P+gtWNR9bJUK25QF/tEkpmd+Z9ZGnbMmqDnAqyQzh31elzPAqsxNQrc2y
+	O7ri1+5aC6jYQZRVcWtoh2DUY=
 Received: from pbo.. (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3N7yBQR1rjHl9FA--.8239S2;
-	Sat, 12 Dec 2026 20:43:46 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3t_FVQx1rSE+yFA--.55805S2;
+	Sat, 12 Dec 2026 20:51:34 +0800 (CST)
 From: Zizhen Liu <pointerliu@126.com>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Amir Goldstein <amir73il@gmail.com>
-Cc: Jan Kara <jack@suse.cz>,
+To: Christian Brauner <brauner@kernel.org>
+Cc: Christoph Hellwig <hch@lst.de>,
+	"Darrick J . Wong" <djwong@kernel.org>,
+	linux-xfs@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
-	linux-unionfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Zizhen Liu <pointerliu@126.com>
-Subject: [PATCH] backing-file: don't use the kiocb after a read was queued
-Date: Sat, 12 Dec 2026 20:43:42 +0800
-Message-Id: <20261212124342.1477113-1-pointerliu@126.com>
+Subject: [PATCH] iomap: don't read iocb->ki_pos after queueing a simple direct read
+Date: Sat, 12 Dec 2026 20:51:31 +0800
+Message-Id: <20261212125131.1483327-1-pointerliu@126.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -66,62 +64,54 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3N7yBQR1rjHl9FA--.8239S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJrWkKr45WF4kKF1rWr18Grg_yoW8ur47pr
-	sxCFyfKr48AFs7Gw17JFWDZa4fC3yDJFWUWa48Wa1rAr15Wr1vyryfKF4YyF45ArWkC34x
-	XwsIyas8A3yUCrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zEuc_gUUUUU=
-X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBlwOSGmsdQYO1MAAA3t
+X-CM-TRANSID:_____wD3t_FVQx1rSE+yFA--.55805S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WFWUArW5CrWkAw4xAFW5ZFb_yoW8Zr1DpF
+	4qkF9xKw4xJrWxuwnrXF4kC34Iya4DZrW5Gr18uay3Arn8Cr13WF10kF9Yva15ArsrJ3y2
+	qr4kKa4rtr4YvrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0ziGXdUUUUUU=
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBlhYIj2sdQ1YGZgAA3E
 
-backing_file_read_iter() should not dereference iocb after
-do_backing_file_read_iter() has submitted an asynchronous read to the
-backing file.
+__iomap_dio_read_simple() should not access iocb after calling submit_bio()
+on an asynchronous direct read because the simple direct I/O path holds no
+submitter reference on the kiocb.
 
-Currently, commit 48b50624aec4 ("backing-file: clean up the API") replaced
-the saved user file pointer with iocb->ki_filp in the post-submission
-ctx->accessed(iocb->ki_filp) call. Once do_backing_file_read_iter() queues
-asynchronous I/O (-EIOCBQUEUED), backing_aio_rw_complete() can invoke
-orig_iocb->ki_complete() before do_backing_file_read_iter() returns.
-In-kernel callers such as the LIO fileio backend (fd_async_io=1) free the
-structure embedding iocb inside ->ki_complete(), causing
-backing_file_read_iter() to read iocb->ki_filp from freed slab memory,
-which is the same bug class fixed in commit a63f17c4caca ("ext4:
-don't use the kiocb after a direct read was queued").
+Currently, __iomap_dio_read_simple() calls submit_bio(bio) and then reads
+iocb->ki_pos for trace_iomap_dio_rw_queued(), introduced by
+commit 335d4b6201ac ("iomap: decouple simple direct I/O reads from
+iomap_dio_rw") replacing iomi->pos with iocb->ki_pos. Once submit_bio()
+is called, iomap_dio_simple_end_io() owns the kiocb and invokes
+iocb->ki_complete(), where asynchronous in-kernel callers such as the LIO
+fileio backend free the object embedding iocb, resulting in a slab
+use-after-free read when the tracepoint is enabled. This is the same
+bug class fixed in commit a63f17c4caca ("ext4: don't use the kiocb
+after a direct read was queued").
 
-Save iocb->ki_filp in a local variable before submitting the read and pass
-the saved pointer to ctx->accessed().
+Pass iomi->pos instead of iocb->ki_pos to trace_iomap_dio_rw_queued() so
+iocb is not touched after submit_bio().
 
 Discovered by an LLM-driven Linux kernel vulnerability discovery tool
 developed for academic research, and verified in QEMU on mainline v7.4-rc6.
 
-Fixes: 48b50624aec4 ("backing-file: clean up the API")
+Fixes: 335d4b6201ac ("iomap: decouple simple direct I/O reads from iomap_dio_rw")
 Cc: stable@vger.kernel.org
 Signed-off-by: Zizhen Liu <pointerliu@126.com>
 ---
- fs/backing-file.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/iomap/direct-io.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/backing-file.c b/fs/backing-file.c
-index c601b27f0fd3..2f4b635629db 100644
---- a/fs/backing-file.c
-+++ b/fs/backing-file.c
-@@ -222,6 +222,7 @@ ssize_t backing_file_read_iter(struct file *file, struct iov_iter *iter,
- 			       struct kiocb *iocb, int flags,
- 			       struct backing_file_ctx *ctx)
- {
-+	struct file *user_file = iocb->ki_filp;
- 	ssize_t ret;
+diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+index 1326cb0af0d3..813da51f194f 100644
+--- a/fs/iomap/direct-io.c
++++ b/fs/iomap/direct-io.c
+@@ -1059,7 +1059,7 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
+ 	}
+ 	bio->bi_end_io = iomap_dio_simple_end_io;
+ 	submit_bio(bio);
+-	trace_iomap_dio_rw_queued(iomi->inode, iocb->ki_pos, iomi->len);
++	trace_iomap_dio_rw_queued(iomi->inode, iomi->pos, iomi->len);
+ 	return -EIOCBQUEUED;
  
- 	if (WARN_ON_ONCE(!(file->f_mode & FMODE_BACKING)))
-@@ -238,7 +239,7 @@ ssize_t backing_file_read_iter(struct file *file, struct iov_iter *iter,
- 		ret = do_backing_file_read_iter(file, iter, iocb, flags);
- 
- 	if (ctx->accessed)
--		ctx->accessed(iocb->ki_filp);
-+		ctx->accessed(user_file);
- 
- 	return ret;
- }
+ out_bio_release_pages:
 -- 
 2.43.0
 
