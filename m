@@ -1,53 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797108402;
-	b=i/Q8mh5B+1hC6J4kcEujaTPB3hFu/GSVISMEpsgaXGEqVqfuUK3Qq0moFxIVTHLtcTaN
-	 x/HDUm9EmeP5yhMIoQngIbMzpamG1d7O/g7i/DHT2WU8o0B+u/S4HiNLQ/jO8/7nlCw11
-	 wXQWYzlqFcBaD7V3nVt4OGD8D61FKTE12O11jZqW85QG7F0wNd50ccnmMH09I9uBfXmyR
-	 z1Usc51/91Zpdbwewq/a0+Ovt2FLnUwGYatvBIKcd1hD49+yf0eJdlo3VfG6mYAjPuTN5
-	 A9LgR6OftGb4M6IFmwvoGsOjG8yttEiFSzicKKqL2zuYMdIkJW7kpKWfJTFMc65VrEA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797108402;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
-	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:
-	 Content-Type;
-	bh=EGwIXSKrpYHTmLBXm30BFFOegKudj68+IsYeO0PZ5x0=;
-	b=ZjOxd1PZEThnkFE4oVV9OnEoeNXCcrNDnOAcgJjnBAoRjLzrbkBrd8QqNj8MwH8Za9i9
-	 cXxoRfmCZ9LbPvSvv9bUphzSbQjwa8uDd/t8qHIa3l/tBfZMkcT/xpbIO2fFZWEz7v10Y
-	 3rlvWywJbx2UUxgTd99HqLY00umnYBR29rSq6g3ONZsulvIb/lgWOOcXaBX1EiFMeh/s+
-	 QXTtAsz90hx92lI1/7DdxqBM2hqfFkNTvNITWKwuqpa/ow2bY6SLReF7dfS5b1meaUbLh
-	 UbZytKXRAW/O+dD5ndFyGaswUDKE8SsJnRWGLd62hKaYyyMEk+DsCXwwgvwF9aCL7eQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.201
-Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797110969;
+	b=dhvJlcNlVAd842CiHqqJZ3iFnhktMa2Pj8IXLaXWzF0Gg5BdwrB339pNC3oRpGZ0CpW2
+	 4JketcOrIxqjv6XGPQGit8MKFG8E5MRj+taL1EE1qGBoe2qgBSmOq95tk1g2VV8N0T1fv
+	 4S4TTd00gWjt3OUPBlyb7S/AM43cLjrTFiLuBc6jHgGiNIqxyFyPVqg7fpxtPyK/GbVXQ
+	 +k9O0yhNEWFy1ONJE72EByOqnKacsBHXp4e+siXtebNqd3IIRtLd+PVA+xqjwFruqw6DT
+	 qzT5nWi80A/hJXaL7qji/Z1BwMr5zmIDEsghJRGP71hNKC0CkJyqiKmTib77B4sKX8A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797110969;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Hzy5DRNk/ecSMcI0qKxfqv/Q+pZHjczcWWfmjz1a6uw=;
+	b=LgiN+xJXIi4UL3iAgozUR99OwlNLcizYPxSIQscE8O4auDud/ibpmTnFPrNazZLr3x8z
+	 cg2TPT4ANwt9abPKk5XwOX9BOLX3PFNLB/TVHbVBx3FCiBrv+PoM8gcpZbocRYGDfu2ux
+	 Q3ttYmhmT54jTUU8iwnNIeOrpErqTqJPGbp5sJ7ZIs8cLtDNBNaAAEhF5i+5vKWiRsq3A
+	 Du+VuIYs/uMncGvNI7/SM9DSdKdhGa3GlachbZeMg0xpcl5mNvy5lkGxEX+der2xenp3Z
+	 T1KMTdiBYpA0elq998UaWk7xsSsNv0uPRI8AqQGC0mNSHbx1u+EmMG0RRWZkPN5TL9g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y44kpbGY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5C8E606A31D
-	for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 20:46:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5C8E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-57391a89682so1035194b6e.0
-        for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 12:46:41 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797108400; x=1797713200;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B4A606A31D
+	for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 21:29:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54B4A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y44kpbGY
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5273da69b9so394046466b.0
+        for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 13:29:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797110967; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WNV5v5p2Uxgere+ul6um6GOxX0ppEI9JPDX2jIXKT7UXj6zEckvhflBMxAKVz05FjL
+         NHWfJwAu/Z14d2Nxf5XmnkAcG6B6krJO9DyJ91uuQnkAB42lP4+wx78upx7CsL3b/ICg
+         sKzoxtToNq22xmPw3u47STYi5WwjfkCPu3QyGdBsm6UrvfqM8UpqG9XW/SzgYfbULACV
+         Q6O+/YLDRI/muWAvAfmjPUthfJs4X3TruSccebBMDTvqEEIHDpkGxOr7BmDQIdWRFMTp
+         vPb/fc4vVGXpb2JWrJfd8aWJJXk5wee8RbnDmlSktRBUJVtyFajc9B6AkcE6hC0nPjQe
+         RUWA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Hzy5DRNk/ecSMcI0qKxfqv/Q+pZHjczcWWfmjz1a6uw=;
+        fh=sHHhyOtJezHq4vs23Z1i1B1CymcAWXksZFUuPHwL7lg=;
+        b=BU96dHfqFn4VQ5/f6dRRhpU2YyjCuNh8TRYq+0APASl16DhNL7QD4YGezBCIMXMG2t
+         0wLNk/HdSTMusJ+4PBWHv/TYpHvXoZ8BD/dswJa1utsrbY6oCtoE9/uNV+6da9Yg7OjU
+         5Zt+HU4TpuRmaLtOsCL0vrCKuUSNXb2Gl1vk+e2hw48O/88il6GPJ0BkVDURVJaoI6bC
+         YkSa4DFRiu5v2GTdAwOtUr+OcTz8kipLcodjiIYhPWv39dMJtSKXuhgJQa3Bxb0WiEYm
+         pN+HTtW5SIeuD+gCYOnTBw2SZCp4/whous7W5jZ8jQq+tJ5EHdZ4N0AJFHwtyJVTQT7J
+         6aCg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797110967; x=1797715767; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EGwIXSKrpYHTmLBXm30BFFOegKudj68+IsYeO0PZ5x0=;
-        b=AE/TyeXe7dwPjz9RDDdOsw45wr7dDiDm+moJ8rIlPzHcUTFCvUOidyfcuvxfoemNfn
-         eOYZN3r5uAtsa96eqjM0oYxcX+NICuQZuNb0C2MyWNlpupMeU4VacQQWR4l/Q5KwtMr6
-         JL3uG4l3pQxXlmLkRZ4DxKscU/sTuJTDITyimQAdkf8ECy49uDBBP30rTLjc1HVmFNH2
-         0F6hZhfanB359aoSNNFowKHklSnDewoaTV0bJpdBDwSi/Tvuaw/y13UJuiIl4u4rBraH
-         ZNQIc4U+xR6v5FDazVJAvzlHHC3wRxYlb2QFtbx+yDZC2lHMngbljNln1lvU9N3XaQUL
-         zUbg==
-X-Gm-Message-State: APuU4Z9ZQZebue3Udg/w44KqwjWYymCskeiSRc3ggm9WAHr71nf1DNyf
-	c8BNQXV6+AOG26/FZid11UZtGilfxHDRyQexDMayiZ/HpfrjtSL5Ps9AB648eMXGDn5lTDUFM9H
-	aq54DU982hS9cbedos0dujn3Inv4Nl/zALvVm3skIIwsV3I80A2+R2CgjFh6G7g==
+        bh=Hzy5DRNk/ecSMcI0qKxfqv/Q+pZHjczcWWfmjz1a6uw=;
+        b=Y44kpbGY+xNYrdYOJxpqxfpWaDIm46bqzmmNxT0DgoQMxDZWbMIT+Q9h19gDTl7+lo
+         /7yfojtly2PX+kjZj8vslujnG6Y4DzsXiDbxHREt/3+5nn0szWrocbqdGR+HV7MIkYX4
+         1wb5hmTs+yu2BZ4Tmz6m2ZP+UH/cYY6/eC8TpSJTmLGOyeMxKIVWqBPAUobD0gI27eeE
+         WchIp2SupST1g5136HxLHXWN28xcu31hg3QE7vL3nGVGk3fcwXuh3dMP2z5TVEgLX+lf
+         Acr8xygVeCEys0rl6UDLtzIeDO5dFFUwm2LGsPsFv2IdIrN2xjLqSaQagNLwv8mNSoZA
+         pZ+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797110967; x=1797715767;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Hzy5DRNk/ecSMcI0qKxfqv/Q+pZHjczcWWfmjz1a6uw=;
+        b=1i7rcDfL2hjgopofxct7p9qXoO4IMVvdGhhK2SozaCGikYbWTLndnMiUrFrtdXxyTt
+         TjgdgSVKDglI4ErLpbImeFe7TSILOMa4QGRtzvTML9xxioId6foBF6w5pIwWTXmzieyl
+         RpRan+mkYEVhUxfjKU5gX/gCDH4yTpYW7MEsTDnSsup5PQag7kBuvjvwyASiA6RoO4r5
+         ePQM/pMW4zU6MXPM30kv2fPIQveALL5vD5dXWK5sFm9QHIaF4asrWNJLuoo68m+bqh5q
+         D3uVaigDsQfhmzU34xJp8wVKSP/RSsPTRITD5FprKTCGvTUng+AmWWWrynY66f5rNUGi
+         zhow==
+X-Forwarded-Encrypted: i=1; AL+hErFHqUT2eCKsV+pV8uz8nB4CXYsBDl5T3vSQhWaKbLmQkA2BvM4Rp09ZEXWHuyw8tNwtsD5IEZRTc530d1yQ@vger.kernel.org
+X-Gm-Message-State: AB4q+uGl4TymY0nK03ZdYl3DS6T3++n2lg1pxKSChu7s0+b0NLIYXWPQ
+	6bmIDjuM4Rw6hYqgMt3DnrDNVWPYm9Ryvdg3so+FHW+AXen0ecELPfaXOYpQy/VKJGb0SP1cnOk
+	iPD8EQICelb/IAvjrL4xaGwYE2Y8rJji0TB4NENlD6A==
+X-Gm-Gg: AZFdTZfRlyz2Kfe5q+Fs23mp+gbuH3nm4xnz0lEweRqFTMnw9rsthhj0WUg+46iZz7N
+	MyGChoe/HLUtcDLgNCHyTfW/etTcbxc7yN3L3WDAW8Lt/l1DtMrjGBIqnRev/AasdADUwIm3Ql8
+	al2SHxUn04C2MiqaPsfbnCUXpxAoz8BB4shbHDUoJbZoI4hOcmyyvxPtpu9LIPi2UvNTLtd9dUv
+	wXTdIWrVkPkJe/POKZ5IuGodRF6loTrH8TZuVN4f0AhIvESINfBZI1CbfLeY96c+2p+hbIr0D/3
+	2e0aBXhJEOUa9CADOpGBZRU7WSMDSw0REcUC+tEhaaQxrDsV9t4rRBDjLYPwmrUrFu8CxhNYfxw
+	aSAUwz4AS8rD3Bll6KdDP++8WitNAAr3YrS+/gMx0Q1p6OoVeof5KuZBc6nbDfMHvRLE3RDREWV
+	f3yuwtSw+wdU5hvBZDpONxfMO7aUaBqFl2mOBDd+QSEsXMkcJoAKya+fGw3ZJqiNNsKoUuHS1pO
+	oMH/73/VO+FjK6uBfptxbaT5qmbaPP23FJ57P1P
+X-Received: by 2002:a17:906:c116:b0:c55:4633:c206 with SMTP id
+ a640c23a62f3a-c55f39b3fb9mr123410766b.31.1797110966379; Sat, 12 Dec 2026
+ 13:29:26 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -57,539 +105,93 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1810:b0:57f:965a:feca with SMTP id
- 5614622812f47-57fed813994mr3308588b6e.9.1797108400655; Sat, 12 Dec 2026
- 12:46:40 -0800 (PST)
-Date: Sat, 12 Dec 2026 12:46:40 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1db2b0.77af066b.f53e0.00f6.GAE@google.com>
-Subject: [syzbot] [fs?] [trace?] KCSAN: data-race in HAS_UNMAPPED_ID / tracefs_permission
-From: syzbot <syzbot+2001d5c1c7b202318c13@syzkaller.appspotmail.com>
-To: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, mathieu.desnoyers@efficios.com, 
-	mhiramat@kernel.org, rostedt@goodmis.org, syzkaller-bugs@googlegroups.com
+References: <20261209221145.1259129-1-jarkko@kernel.org>
+In-Reply-To: <20261209221145.1259129-1-jarkko@kernel.org>
+From: Dmitry Safonov <0x7f454c46@gmail.com>
+Date: Sat, 12 Dec 2026 21:29:14 +0000
+X-Gm-Features: Aa3M54qHEkclCMtaybo7awQOeSNQhBigqTpGdlfDiNVyROXEt7DL5oe4mX2Vm7A
+Message-ID: <CAJwJo6YVnuhgxevCZ9zZJOKf2vs7xkCw2Mx0Q2FMnkZ2UzQ1uA@mail.gmail.com>
+Subject: Re: [PATCH RESEND] vdso/timens: Publish frozen offsets after vvar initialization
+To: Jarkko Sakkinen <jarkko@kernel.org>, linux-kernel@vger.kernel.org
+Cc: Andy Lutomirski <luto@kernel.org>, linux-fsdevel@vger.kernel.org, 
+	Andrei Vagin <avagin@gmail.com>, Anna-Maria Behnsen <anna-maria@linutronix.de>, 
+	Frederic Weisbecker <frederic@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+On Wed, 9 Dec 2026 at 22:11, Jarkko Sakkinen <jarkko@kernel.org> wrote:
+>
+> Concurrent time threads can see frozen_offsets before vvar_page is
+> published. Synchronize the froze_offset update with smp_load_acquire()
+> and smp_store_release().
+>
+> Cc: Andrei Vagin <avagin@gmail.com>
+> Cc: Andy Lutomirski <luto@kernel.org>
+> Cc: Anna-Maria Behnsen <anna-maria@linutronix.de>
+> Cc: Dmitry Safonov <0x7f454c46@gmail.com>
+> Cc: Frederic Weisbecker <frederic@kernel.org>
+> Cc: Thomas Gleixner <tglx@kernel.org>
+> Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>
+> Cc: stable@vger.kernel.org # v5.10+
+> Fixes: afaa7b5ac7c8 ("time: Allocate per-timens vvar page")
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-syzbot found the following issue on:
+acquire/release seem optional to me as it's covered by mutex (yet nice
+for static analysis, so why no).
+Yet, moving frozen_offsets assignment to the end of
+timens_set_vvar_page() seems of more importance to me as it in theory
+prevents observing partly initialised time namespace.
 
-HEAD commit:    07aa4b02beee Merge tag 'wq-for-7.4-rc6-fixes' of git://git..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=1451997d580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=56904b035e217f5a
-dashboard link: https://syzkaller.appspot.com/bug?extid=2001d5c1c7b202318c13
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+Reviewed-by: Dmitry Safonov <0x7f454c46@gmail.com>
 
-Unfortunately, I don't have any reproducer for this issue yet.
+> ---
+> I found this while working on multi-threaded stategraph driven randomized
+> and artificial container runs for runfd's kselftests. There was no failing
+> case but out of interest I recorded syscall graphs, and was skimming the
+> functions around the near proximity of CLONE_INTO_RUNFD, and spotted
+> this.
+>
+> It's alien code to me i.e., false positive risk is high. I merely
+> putting this out as "just in case". Be free to nack.
+>  kernel/time/namespace_vdso.c | 8 +++++---
+>  1 file changed, 5 insertions(+), 3 deletions(-)
+>
+> diff --git a/kernel/time/namespace_vdso.c b/kernel/time/namespace_vdso.c
+> index 5ac7b6a6d3a8..a61e5cb63e41 100644
+> --- a/kernel/time/namespace_vdso.c
+> +++ b/kernel/time/namespace_vdso.c
+> @@ -93,8 +93,8 @@ static void timens_set_vvar_page(struct task_struct *task,
+>         if (ns == &init_time_ns)
+>                 return;
+>
+> -       /* Fast-path, taken by every task in namespace except the first. */
+> -       if (likely(ns->frozen_offsets))
+> +       /* Pairs with the release store below. */
+> +       if (likely(smp_load_acquire(&ns->frozen_offsets)))
+>                 return;
+>
+>         guard(mutex)(&timens_offset_lock);
+> @@ -102,7 +102,6 @@ static void timens_set_vvar_page(struct task_struct *task,
+>         if (ns->frozen_offsets)
+>                 return;
+>
+> -       ns->frozen_offsets = true;
+>         vdata = page_address(ns->vvar_page);
+>         vc = vdata->clock_data;
+>
+> @@ -113,6 +112,9 @@ static void timens_set_vvar_page(struct task_struct *task,
+>                 for (i = 0; i < ARRAY_SIZE(vdata->aux_clock_data); i++)
+>                         timens_setup_vdso_clock_data(&vdata->aux_clock_data[i], ns);
+>         }
+> +
+> +       /* Publish the initialized vvar page to fast-path readers. */
+> +       smp_store_release(&ns->frozen_offsets, true);
+>  }
+>
+>  /*
+> --
+> 2.47.3
+>
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/e0065fab70cf/disk-07aa4b02.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/b5ee9585a534/vmlinux-07aa4b02.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/246cd0072561/bzImage-07aa4b02.xz
-
-AI-generated root cause summary:
-`tracefs_permission()` invokes `set_tracefs_inode_owner()` during VFS permission
-checks without holding any lock synchronizing against concurrent lookups, opens,
-unlinks, or permission checks. Because `set_tracefs_inode_owner()`
-unconditionally performs plain writes to `inode->i_uid` and `inode->i_gid` (and
-plain reads of `root_inode->i_uid`/`i_gid`) whenever
-`TRACEFS_UID_PERM_SET`/`TRACEFS_GID_PERM_SET` are not set in `ti->flags`,
-concurrent VFS operations race on `i_uid` and `i_gid`.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=2001d5c1c7b202318c13
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+2001d5c1c7b202318c13@syzkaller.appspotmail.com
-
-==================================================================
-BUG: KCSAN: data-race in HAS_UNMAPPED_ID / tracefs_permission
-
-read to 0xffff88811bc3d534 of 4 bytes by task 11309 on cpu 0:
- i_gid_into_vfsgid include/linux/fs.h:1502 [inline]
- HAS_UNMAPPED_ID+0x90/0xd0 include/linux/fs.h:2191
- may_delete_dentry+0x389/0x4b0 fs/namei.c:3711
- vfs_unlink+0x43/0x4c0 fs/namei.c:5645
- filename_unlinkat+0x1db/0x400 fs/namei.c:5737
- __do_sys_unlink fs/namei.c:5772 [inline]
- __se_sys_unlink+0x2b/0xe0 fs/namei.c:5769
- __x64_sys_unlink+0x1f/0x30 fs/namei.c:5769
- x64_sys_call+0x18ee/0x2550 arch/x86/include/generated/asm/syscalls_64.h:88
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-write to 0xffff88811bc3d534 of 4 bytes by task 11605 on cpu 1:
- set_tracefs_inode_owner fs/tracefs/inode.c:189 [inline]
- tracefs_permission+0x158/0x190 fs/tracefs/inode.c:195
- do_inode_permission fs/namei.c:583 [inline]
- inode_permission+0x2b4/0x3c0 fs/namei.c:653
- may_open+0x25b/0x350 fs/namei.c:4275
- do_open fs/namei.c:4849 [inline]
- path_openat+0xb71/0x11e0 fs/namei.c:5016
- do_file_open+0x16c/0x290 fs/namei.c:5045
- do_sys_openat2+0xa1/0x140 fs/open.c:1443
- do_sys_open fs/open.c:1449 [inline]
- __do_sys_openat fs/open.c:1465 [inline]
- __se_sys_openat fs/open.c:1460 [inline]
- __x64_sys_openat+0xf2/0x120 fs/open.c:1460
- x64_sys_call+0x1f72/0x2550 arch/x86/include/generated/asm/syscalls_64.h:258
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 1 UID: 0 PID: 11605 Comm: syz-executor Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-==================================================================
-==================================================================
-BUG: KCSAN: data-race in tracefs_permission / tracefs_permission
-
-read to 0xffff888100626720 of 4 bytes by task 11309 on cpu 0:
- set_tracefs_inode_owner fs/tracefs/inode.c:160 [inline]
- tracefs_permission+0x3a/0x190 fs/tracefs/inode.c:195
- do_inode_permission fs/namei.c:583 [inline]
- inode_permission+0x2b4/0x3c0 fs/namei.c:653
- lookup_inode_permission_may_exec fs/namei.c:-1 [inline]
- may_lookup fs/namei.c:1967 [inline]
- link_path_walk+0x881/0xde0 fs/namei.c:2610
- path_parentat fs/namei.c:2866 [inline]
- __filename_parentat+0x1ad/0x460 fs/namei.c:2890
- filename_parentat fs/namei.c:2908 [inline]
- filename_unlinkat+0x91/0x400 fs/namei.c:5706
- __do_sys_unlink fs/namei.c:5772 [inline]
- __se_sys_unlink+0x2b/0xe0 fs/namei.c:5769
- __x64_sys_unlink+0x1f/0x30 fs/namei.c:5769
- x64_sys_call+0x18ee/0x2550 arch/x86/include/generated/asm/syscalls_64.h:88
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-write to 0xffff888100626720 of 4 bytes by task 11605 on cpu 1:
- set_tracefs_inode_owner fs/tracefs/inode.c:186 [inline]
- tracefs_permission+0x12b/0x190 fs/tracefs/inode.c:195
- do_inode_permission fs/namei.c:583 [inline]
- inode_permission+0x2b4/0x3c0 fs/namei.c:653
- lookup_inode_permission_may_exec fs/namei.c:-1 [inline]
- may_lookup fs/namei.c:1967 [inline]
- link_path_walk+0x881/0xde0 fs/namei.c:2610
- path_parentat fs/namei.c:2866 [inline]
- __filename_parentat+0x1ad/0x460 fs/namei.c:2890
- filename_parentat fs/namei.c:2908 [inline]
- filename_unlinkat+0x91/0x400 fs/namei.c:5706
- __do_sys_unlink fs/namei.c:5772 [inline]
- __se_sys_unlink+0x2b/0xe0 fs/namei.c:5769
- __x64_sys_unlink+0x1f/0x30 fs/namei.c:5769
- x64_sys_call+0x18ee/0x2550 arch/x86/include/generated/asm/syscalls_64.h:88
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 1 UID: 0 PID: 11605 Comm: syz-executor Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-==================================================================
-==================================================================
-BUG: KCSAN: data-race in HAS_UNMAPPED_ID / tracefs_permission
-
-read to 0xffff88811bc3d530 of 4 bytes by task 11309 on cpu 0:
- i_uid_into_vfsuid include/linux/fs.h:1450 [inline]
- HAS_UNMAPPED_ID+0x41/0xd0 include/linux/fs.h:2190
- may_delete_dentry+0x389/0x4b0 fs/namei.c:3711
- vfs_unlink+0x43/0x4c0 fs/namei.c:5645
- filename_unlinkat+0x1db/0x400 fs/namei.c:5737
- __do_sys_unlink fs/namei.c:5772 [inline]
- __se_sys_unlink+0x2b/0xe0 fs/namei.c:5769
- __x64_sys_unlink+0x1f/0x30 fs/namei.c:5769
- x64_sys_call+0x18ee/0x2550 arch/x86/include/generated/asm/syscalls_64.h:88
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-write to 0xffff88811bc3d530 of 4 bytes by task 11605 on cpu 1:
- set_tracefs_inode_owner fs/tracefs/inode.c:186 [inline]
- tracefs_permission+0x12b/0x190 fs/tracefs/inode.c:195
- do_inode_permission fs/namei.c:583 [inline]
- inode_permission+0x2b4/0x3c0 fs/namei.c:653
- may_open+0x25b/0x350 fs/namei.c:4275
- do_open fs/namei.c:4849 [inline]
- path_openat+0xb71/0x11e0 fs/namei.c:5016
- do_file_open+0x16c/0x290 fs/namei.c:5045
- do_sys_openat2+0xa1/0x140 fs/open.c:1443
- do_sys_open fs/open.c:1449 [inline]
- __do_sys_openat fs/open.c:1465 [inline]
- __se_sys_openat fs/open.c:1460 [inline]
- __x64_sys_openat+0xf2/0x120 fs/open.c:1460
- x64_sys_call+0x1f72/0x2550 arch/x86/include/generated/asm/syscalls_64.h:258
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 1 UID: 0 PID: 11605 Comm: syz-executor Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-==================================================================
-==================================================================
-BUG: KCSAN: data-race in may_delete_dentry / tracefs_permission
-
-read to 0xffff88811bc3d534 of 4 bytes by task 11309 on cpu 0:
- i_gid_into_vfsgid include/linux/fs.h:1502 [inline]
- may_delete_dentry+0x107/0x4b0 fs/namei.c:3698
- vfs_unlink+0x43/0x4c0 fs/namei.c:5645
- filename_unlinkat+0x1db/0x400 fs/namei.c:5737
- __do_sys_unlink fs/namei.c:5772 [inline]
- __se_sys_unlink+0x2b/0xe0 fs/namei.c:5769
- __x64_sys_unlink+0x1f/0x30 fs/namei.c:5769
- x64_sys_call+0x18ee/0x2550 arch/x86/include/generated/asm/syscalls_64.h:88
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-write to 0xffff88811bc3d534 of 4 bytes by task 11605 on cpu 1:
- set_tracefs_inode_owner fs/tracefs/inode.c:189 [inline]
- tracefs_permission+0x158/0x190 fs/tracefs/inode.c:195
- do_inode_permission fs/namei.c:583 [inline]
- inode_permission+0x2b4/0x3c0 fs/namei.c:653
- may_open+0x25b/0x350 fs/namei.c:4275
- do_open fs/namei.c:4849 [inline]
- path_openat+0xb71/0x11e0 fs/namei.c:5016
- do_file_open+0x16c/0x290 fs/namei.c:5045
- do_sys_openat2+0xa1/0x140 fs/open.c:1443
- do_sys_open fs/open.c:1449 [inline]
- __do_sys_openat fs/open.c:1465 [inline]
- __se_sys_openat fs/open.c:1460 [inline]
- __x64_sys_openat+0xf2/0x120 fs/open.c:1460
- x64_sys_call+0x1f72/0x2550 arch/x86/include/generated/asm/syscalls_64.h:258
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 1 UID: 0 PID: 11605 Comm: syz-executor Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-==================================================================
-==================================================================
-BUG: KCSAN: data-race in HAS_UNMAPPED_ID / tracefs_permission
-
-read to 0xffff88811bc3d534 of 4 bytes by task 11309 on cpu 1:
- i_gid_into_vfsgid include/linux/fs.h:1502 [inline]
- HAS_UNMAPPED_ID+0x90/0xd0 include/linux/fs.h:2191
- may_delete_dentry+0x389/0x4b0 fs/namei.c:3711
- vfs_unlink+0x43/0x4c0 fs/namei.c:5645
- filename_unlinkat+0x1db/0x400 fs/namei.c:5737
- __do_sys_unlink fs/namei.c:5772 [inline]
- __se_sys_unlink+0x2b/0xe0 fs/namei.c:5769
- __x64_sys_unlink+0x1f/0x30 fs/namei.c:5769
- x64_sys_call+0x18ee/0x2550 arch/x86/include/generated/asm/syscalls_64.h:88
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-write to 0xffff88811bc3d534 of 4 bytes by task 11605 on cpu 0:
- set_tracefs_inode_owner fs/tracefs/inode.c:189 [inline]
- tracefs_permission+0x158/0x190 fs/tracefs/inode.c:195
- do_inode_permission fs/namei.c:583 [inline]
- inode_permission+0x2b4/0x3c0 fs/namei.c:653
- may_open+0x25b/0x350 fs/namei.c:4275
- do_open fs/namei.c:4849 [inline]
- path_openat+0xb71/0x11e0 fs/namei.c:5016
- do_file_open+0x16c/0x290 fs/namei.c:5045
- do_sys_openat2+0xa1/0x140 fs/open.c:1443
- do_sys_open fs/open.c:1449 [inline]
- __do_sys_openat fs/open.c:1465 [inline]
- __se_sys_openat fs/open.c:1460 [inline]
- __x64_sys_openat+0xf2/0x120 fs/open.c:1460
- x64_sys_call+0x1f72/0x2550 arch/x86/include/generated/asm/syscalls_64.h:258
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 0 UID: 0 PID: 11605 Comm: syz-executor Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-==================================================================
-==================================================================
-BUG: KCSAN: data-race in tracefs_permission / tracefs_permission
-
-write to 0xffff888100626720 of 4 bytes by task 11309 on cpu 0:
- set_tracefs_inode_owner fs/tracefs/inode.c:186 [inline]
- tracefs_permission+0x12b/0x190 fs/tracefs/inode.c:195
- do_inode_permission fs/namei.c:583 [inline]
- inode_permission+0x2b4/0x3c0 fs/namei.c:653
- lookup_inode_permission_may_exec fs/namei.c:-1 [inline]
- may_lookup fs/namei.c:1967 [inline]
- link_path_walk+0x881/0xde0 fs/namei.c:2610
- path_openat+0x142/0x11e0 fs/namei.c:5012
- do_file_open+0x16c/0x290 fs/namei.c:5045
- do_sys_openat2+0xa1/0x140 fs/open.c:1443
- do_sys_open fs/open.c:1449 [inline]
- __do_sys_openat fs/open.c:1465 [inline]
- __se_sys_openat fs/open.c:1460 [inline]
- __x64_sys_openat+0xf2/0x120 fs/open.c:1460
- x64_sys_call+0x1f72/0x2550 arch/x86/include/generated/asm/syscalls_64.h:258
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-read to 0xffff888100626720 of 4 bytes by task 11605 on cpu 1:
- set_tracefs_inode_owner fs/tracefs/inode.c:160 [inline]
- tracefs_permission+0x3a/0x190 fs/tracefs/inode.c:195
- do_inode_permission fs/namei.c:583 [inline]
- inode_permission+0x2b4/0x3c0 fs/namei.c:653
- may_open+0x25b/0x350 fs/namei.c:4275
- do_open fs/namei.c:4849 [inline]
- path_openat+0xb71/0x11e0 fs/namei.c:5016
- do_file_open+0x16c/0x290 fs/namei.c:5045
- do_sys_openat2+0xa1/0x140 fs/open.c:1443
- do_sys_open fs/open.c:1449 [inline]
- __do_sys_openat fs/open.c:1465 [inline]
- __se_sys_openat fs/open.c:1460 [inline]
- __x64_sys_openat+0xf2/0x120 fs/open.c:1460
- x64_sys_call+0x1f72/0x2550 arch/x86/include/generated/asm/syscalls_64.h:258
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 1 UID: 0 PID: 11605 Comm: syz-executor Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-==================================================================
-==================================================================
-BUG: KCSAN: data-race in link_path_walk / tracefs_permission
-
-write to 0xffff88811bcdee28 of 4 bytes by task 11309 on cpu 0:
- set_tracefs_inode_owner fs/tracefs/inode.c:186 [inline]
- tracefs_permission+0x12b/0x190 fs/tracefs/inode.c:195
- do_inode_permission fs/namei.c:583 [inline]
- inode_permission+0x2b4/0x3c0 fs/namei.c:653
- lookup_inode_permission_may_exec fs/namei.c:-1 [inline]
- may_lookup fs/namei.c:1967 [inline]
- link_path_walk+0x881/0xde0 fs/namei.c:2610
- path_openat+0x142/0x11e0 fs/namei.c:5012
- do_file_open+0x16c/0x290 fs/namei.c:5045
- do_sys_openat2+0xa1/0x140 fs/open.c:1443
- do_sys_open fs/open.c:1449 [inline]
- __do_sys_openat fs/open.c:1465 [inline]
- __se_sys_openat fs/open.c:1460 [inline]
- __x64_sys_openat+0xf2/0x120 fs/open.c:1460
- x64_sys_call+0x1f72/0x2550 arch/x86/include/generated/asm/syscalls_64.h:258
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-read to 0xffff88811bcdee28 of 4 bytes by task 11605 on cpu 1:
- i_uid_into_vfsuid include/linux/fs.h:1450 [inline]
- link_path_walk+0xc4a/0xde0 fs/namei.c:2652
- path_parentat fs/namei.c:2866 [inline]
- __filename_parentat+0x1ad/0x460 fs/namei.c:2890
- filename_parentat fs/namei.c:2908 [inline]
- filename_unlinkat+0x91/0x400 fs/namei.c:5706
- __do_sys_unlink fs/namei.c:5772 [inline]
- __se_sys_unlink+0x2b/0xe0 fs/namei.c:5769
- __x64_sys_unlink+0x1f/0x30 fs/namei.c:5769
- x64_sys_call+0x18ee/0x2550 arch/x86/include/generated/asm/syscalls_64.h:88
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 1 UID: 0 PID: 11605 Comm: syz-executor Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-==================================================================
-==================================================================
-BUG: KCSAN: data-race in inode_permission / tracefs_permission
-
-read to 0xffff88811bcdee28 of 4 bytes by task 11309 on cpu 0:
- i_uid_into_vfsuid include/linux/fs.h:1450 [inline]
- HAS_UNMAPPED_ID include/linux/fs.h:2190 [inline]
- inode_permission+0xba/0x3c0 fs/namei.c:649
- may_delete_dentry+0x1b7/0x4b0 fs/namei.c:3703
- vfs_unlink+0x43/0x4c0 fs/namei.c:5645
- filename_unlinkat+0x1db/0x400 fs/namei.c:5737
- __do_sys_unlink fs/namei.c:5772 [inline]
- __se_sys_unlink+0x2b/0xe0 fs/namei.c:5769
- __x64_sys_unlink+0x1f/0x30 fs/namei.c:5769
- x64_sys_call+0x18ee/0x2550 arch/x86/include/generated/asm/syscalls_64.h:88
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-write to 0xffff88811bcdee28 of 4 bytes by task 11605 on cpu 1:
- set_tracefs_inode_owner fs/tracefs/inode.c:186 [inline]
- tracefs_permission+0x12b/0x190 fs/tracefs/inode.c:195
- do_inode_permission fs/namei.c:583 [inline]
- inode_permission+0x2b4/0x3c0 fs/namei.c:653
- lookup_inode_permission_may_exec fs/namei.c:-1 [inline]
- may_lookup fs/namei.c:1967 [inline]
- link_path_walk+0x881/0xde0 fs/namei.c:2610
- path_parentat fs/namei.c:2866 [inline]
- __filename_parentat+0x1ad/0x460 fs/namei.c:2890
- filename_parentat fs/namei.c:2908 [inline]
- filename_unlinkat+0x91/0x400 fs/namei.c:5706
- __do_sys_unlink fs/namei.c:5772 [inline]
- __se_sys_unlink+0x2b/0xe0 fs/namei.c:5769
- __x64_sys_unlink+0x1f/0x30 fs/namei.c:5769
- x64_sys_call+0x18ee/0x2550 arch/x86/include/generated/asm/syscalls_64.h:88
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 1 UID: 0 PID: 11605 Comm: syz-executor Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-==================================================================
-==================================================================
-BUG: KCSAN: data-race in HAS_UNMAPPED_ID / tracefs_permission
-
-write to 0xffff88811bc3d534 of 4 bytes by task 11309 on cpu 1:
- set_tracefs_inode_owner fs/tracefs/inode.c:189 [inline]
- tracefs_permission+0x158/0x190 fs/tracefs/inode.c:195
- do_inode_permission fs/namei.c:583 [inline]
- inode_permission+0x2b4/0x3c0 fs/namei.c:653
- may_open+0x25b/0x350 fs/namei.c:4275
- do_open fs/namei.c:4849 [inline]
- path_openat+0xb71/0x11e0 fs/namei.c:5016
- do_file_open+0x16c/0x290 fs/namei.c:5045
- do_sys_openat2+0xa1/0x140 fs/open.c:1443
- do_sys_open fs/open.c:1449 [inline]
- __do_sys_openat fs/open.c:1465 [inline]
- __se_sys_openat fs/open.c:1460 [inline]
- __x64_sys_openat+0xf2/0x120 fs/open.c:1460
- x64_sys_call+0x1f72/0x2550 arch/x86/include/generated/asm/syscalls_64.h:258
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-read to 0xffff88811bc3d534 of 4 bytes by task 11605 on cpu 0:
- i_gid_into_vfsgid include/linux/fs.h:1502 [inline]
- HAS_UNMAPPED_ID+0x90/0xd0 include/linux/fs.h:2191
- may_delete_dentry+0x389/0x4b0 fs/namei.c:3711
- vfs_unlink+0x43/0x4c0 fs/namei.c:5645
- filename_unlinkat+0x1db/0x400 fs/namei.c:5737
- __do_sys_unlink fs/namei.c:5772 [inline]
- __se_sys_unlink+0x2b/0xe0 fs/namei.c:5769
- __x64_sys_unlink+0x1f/0x30 fs/namei.c:5769
- x64_sys_call+0x18ee/0x2550 arch/x86/include/generated/asm/syscalls_64.h:88
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 0 UID: 0 PID: 11605 Comm: syz-executor Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-==================================================================
-==================================================================
-BUG: KCSAN: data-race in tracefs_permission / tracefs_permission
-
-write to 0xffff88811bc3d534 of 4 bytes by task 11309 on cpu 1:
- set_tracefs_inode_owner fs/tracefs/inode.c:189 [inline]
- tracefs_permission+0x158/0x190 fs/tracefs/inode.c:195
- do_inode_permission fs/namei.c:583 [inline]
- inode_permission+0x2b4/0x3c0 fs/namei.c:653
- may_open+0x25b/0x350 fs/namei.c:4275
- do_open fs/namei.c:4849 [inline]
- path_openat+0xb71/0x11e0 fs/namei.c:5016
- do_file_open+0x16c/0x290 fs/namei.c:5045
- do_sys_openat2+0xa1/0x140 fs/open.c:1443
- do_sys_open fs/open.c:1449 [inline]
- __do_sys_openat fs/open.c:1465 [inline]
- __se_sys_openat fs/open.c:1460 [inline]
- __x64_sys_openat+0xf2/0x120 fs/open.c:1460
- x64_sys_call+0x1f72/0x2550 arch/x86/include/generated/asm/syscalls_64.h:258
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-write to 0xffff88811bc3d534 of 4 bytes by task 11605 on cpu 0:
- set_tracefs_inode_owner fs/tracefs/inode.c:189 [inline]
- tracefs_permission+0x158/0x190 fs/tracefs/inode.c:195
- do_inode_permission fs/namei.c:583 [inline]
- inode_permission+0x2b4/0x3c0 fs/namei.c:653
- may_open+0x25b/0x350 fs/namei.c:4275
- do_open fs/namei.c:4849 [inline]
- path_openat+0xb71/0x11e0 fs/namei.c:5016
- do_file_open+0x16c/0x290 fs/namei.c:5045
- do_sys_openat2+0xa1/0x140 fs/open.c:1443
- do_sys_open fs/open.c:1449 [inline]
- __do_sys_openat fs/open.c:1465 [inline]
- __se_sys_openat fs/open.c:1460 [inline]
- __x64_sys_openat+0xf2/0x120 fs/open.c:1460
- x64_sys_call+0x1f72/0x2550 arch/x86/include/generated/asm/syscalls_64.h:258
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 0 UID: 0 PID: 11605 Comm: syz-executor Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-==================================================================
-==================================================================
-BUG: KCSAN: data-race in tracefs_permission / tracefs_permission
-
-write to 0xffff88811bcdee2c of 4 bytes by task 11309 on cpu 0:
- set_tracefs_inode_owner fs/tracefs/inode.c:189 [inline]
- tracefs_permission+0x158/0x190 fs/tracefs/inode.c:195
- do_inode_permission fs/namei.c:583 [inline]
- inode_permission+0x2b4/0x3c0 fs/namei.c:653
- lookup_inode_permission_may_exec fs/namei.c:-1 [inline]
- may_lookup fs/namei.c:1967 [inline]
- link_path_walk+0x881/0xde0 fs/namei.c:2610
- path_parentat fs/namei.c:2866 [inline]
- __filename_parentat+0x1ad/0x460 fs/namei.c:2890
- filename_parentat fs/namei.c:2908 [inline]
- filename_unlinkat+0x91/0x400 fs/namei.c:5706
- __do_sys_unlink fs/namei.c:5772 [inline]
- __se_sys_unlink+0x2b/0xe0 fs/namei.c:5769
- __x64_sys_unlink+0x1f/0x30 fs/namei.c:5769
- x64_sys_call+0x18ee/0x2550 arch/x86/include/generated/asm/syscalls_64.h:88
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-write to 0xffff88811bcdee2c of 4 bytes by task 11605 on cpu 1:
- set_tracefs_inode_owner fs/tracefs/inode.c:189 [inline]
- tracefs_permission+0x158/0x190 fs/tracefs/inode.c:195
- do_inode_permission fs/namei.c:583 [inline]
- inode_permission+0x2b4/0x3c0 fs/namei.c:653
- lookup_inode_permission_may_exec fs/namei.c:-1 [inline]
- may_lookup fs/namei.c:1967 [inline]
- link_path_walk+0x881/0xde0 fs/namei.c:2610
- path_openat+0x142/0x11e0 fs/namei.c:5012
- do_file_open+0x16c/0x290 fs/namei.c:5045
- do_sys_openat2+0xa1/0x140 fs/open.c:1443
- do_sys_open fs/open.c:1449 [inline]
- __do_sys_openat fs/open.c:1465 [inline]
- __se_sys_openat fs/open.c:1460 [inline]
- __x64_sys_openat+0xf2/0x120 fs/open.c:1460
- x64_sys_call+0x1f72/0x2550 arch/x86/include/generated/asm/syscalls_64.h:258
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 1 UID: 0 PID: 11605 Comm: syz-executor Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-==================================================================
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Thanks,
+             Dmitry
