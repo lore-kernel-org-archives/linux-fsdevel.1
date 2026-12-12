@@ -1,71 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797089703;
-	b=mIOduZ1VOXGT3VyV0o48MRv+79ZK2oa6Vb3a29IHeppATcwnXdD1gx5TXL9I3D9Yu8bV
-	 pedn4K2ejHtbC9VGEhEZME6fZuRwqIho5GW6cFRJyUrmQkXlkpUME4QRwALSZJZUFKi8v
-	 ZaHU2+BPzqlypOzmaTblR2adcitwq0NJNFgli+5ihzEnDR2oNTRXdTCi4g0VVV3rRGzZU
-	 qB76H4JRR9Km1Qchpecdq69EANVFp/kPqQ1MShAB1cxKdpA19fJS9XFTWp5WMJ0QEJfKo
-	 S5/sp/7DAVTFL2tQZLEiJQP2IibiFQlr0SedbBSMlves/0tonqu2c0kyppwPENB8CEw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089703;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=cJvK5rNs6sH9GfLyOiKqotECPNke/vdXKrbq3zAy99E=;
-	b=c8JWB3jUwTJQDkwmCtZcFmADK3Y7HTtfFG9hWnsRHBMxo3z1MfFaqYVt3hChbdT04kE9
-	 HaiQuequRbetCkywNCbd7bBzFid3dZnKgg7umfQ+7CxDPTDqkOMgGH6NAlHwU0ZVlc8JF
-	 DGoTYa2OMBvRu6j6FIImVosjCPcDwpEXxE2aHLVeoDAo3uAbwvvKcDXEFsa70wxN1X3gN
-	 A+GoplF3bzXpQEQXnzOnHZ1UtVKtlpPVoFdID7T4vp+3NMSBjnUHMCoffPrfByhUW/fnO
-	 IsiHCK0Tzs760MZMh8U3RbVRXhnGOCfs51bF7DXzV93UAJFwXJeXfrX4rC0xAHq8R1g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=CXnSv7Qn;
-	arc=none smtp.remote-ip=203.205.221.221
-Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797089982;
+	b=vB0reEmzXDL5uy24uZReHcsMCv92vGjEvRzJcKyrRQ4QpiEyTsL5YZQ/VQazaftDtUiq
+	 or5dvJZtwzjyqLO3R/OugO71cGmbMID8LTL5femun1F0mv8Jdp3ImdOHWh5o6zrKG47dB
+	 c/ko5duXZYflF2xN8j3tCkGgmNXkLwLSOtNcavaesKrkmeyDPEwMkv6483Z1vflA6GE2E
+	 Yxzp0n0I05ijIgSMQGc7nBTVT1E0QPkSi5WIfD6OzkMOS1Mddm9aavD0/tlQ9YdaSHCpi
+	 5GhB74eZqh3el0r9KC+WtoUeAgpRF5nQfVz2Y5fQkOifKrLRmrockvwxiObHXh9AWrw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797089982;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=YeDAUPnKMpZsoOIkj9HAhIKQRBh0NuGvGCyFgnf8y5k=;
+	b=HZxZ9SAwrRjswwa6/7PPJvIz5jQ+/aKYW8F3itSdfKd4fMYtxNam40IT3eQCobUzG2wm
+	 Oiy5Kth14V1L+60ovNFfAKdCjfuFjq2Y+5c84vXpt9KoTxWl8gzQU3SFbnyOOjRd6s18m
+	 D12P52fgnYwyUcApzTrfNKNHFIo97MRHiP4B3IbiIKmWBVe+17XqLqc6Uovgbp9y6UAId
+	 UqSBhddk5XK2vmpJpLmWHsrrw+9vsF8d0dtYmuzuSpp1ChQcLdpfCxFq9cpjam5jvtRms
+	 91nL2Zz9CClGWpyANJKztQTmgTAJkaVlpFnFE7jGQ8EWcYmwRLoG5LVXt/3FOxTP2Ww==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=osxtUmCa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F27606A329
-	for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 15:35:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50F27606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C1F606A330
+	for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 15:39:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0C1F606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=CXnSv7Qn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797089698; bh=cJvK5rNs6sH9GfLyOiKqotECPNke/vdXKrbq3zAy99E=;
-	h=From:To:Cc:Subject:Date;
-	b=CXnSv7QnzIwMNiUPV+eggbH62eWeEyOY9D93X3q7WT1gNQLDLDIqFlRNLJ+l308pP
-	 uJ83bzMLzvdDIL4G7xrg08bblW/jKkQT9j4BkSbdthJ14+4OHz+cjAyHv1hwtT992a
-	 UEZDzJBNnAnHCjTegbc6MsJt1zBqWmOq5926c+hU=
-Received: from kkU1444.localdomain ([182.90.223.54])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 8B81DAF8; Sat, 12 Dec 2026 23:34:56 +0800
-X-QQ-mid: xmsmtpt1797089696tv0lg5e92
-Message-ID: <tencent_998AEA7300D27CB5F1BE7673606D8BB92509@qq.com>
-X-QQ-XMAILINFO: MzNwb/pqyJTk3v8LTyckX8kGJoMo50Js5WuSoR6zk5KDP+PRnDpXNySV/hGdsV
-	 XewnpEe5boohceSBRBE8IcAUkYVOhmKu+bJ5rcy6m5M7pfhGPBauaHVfHNrQhIBhYjG59aKJ2Vx0
-	 ctw2hvwMo+C6fKDq70qN//IpU3i9yEzmR+LT1F/1tkKzmNgGok6QYRmGdwyAzZ4gwJ4D/+7VgSm3
-	 j2Z09LPQ9uv+lQEdu90iugZhUHYNHC9pTextoxJ5mn4vX0IhSv4ALbBoePmgnw8bOoT6zyuzszpZ
-	 C4V/MQt1fT3kiB+RVKMxI4WJFYjQ6f4wz4wgzELlsse+FwRvLygkUkeYdU32mVF1R/usY6QN8cWA
-	 wyX7wiZ+fxUHjbioCZ7C3pF+GWCSldneSsyaAWtTYaOph+fVaYr/+ZCBE0YGHV1h+8olUje60tTn
-	 zS6klcsq4FvscXm/Uso/NbVD24TuJMA0AZotobi3ZgFQygUvZ0E4ndqOwF3Q7B6UqrE/ZOYRWpd7
-	 PinFN1UMKSAGKkzLi42ZqNw+N7gMZ6p6GSc0xKK8Frg/EWCBkocZj1dFXoe56xgB3KSujcJBVVjI
-	 uxXVObLv/ykwjeLt4srELynqvAUZXZLR6qf7F+huXWuw16vLBwU5QfPaaMvQQeLWGgF4QuEVVxYA
-	 aihwWh/76kS3pBQKO+2Ltz4aWv6bXSK5MqrXXhgzLWSnwUZZAnI2nc5J7857JLrd2Ns1Qsya6VXY
-	 J4lj7naT3erb/J3CiVU2NopdcNDssyNJ0vaWjV+xccyl6TcGDW4aY/gwB3hkaDtbfA2JuP+U0zKG
-	 lG48A0mx8mRD67TsccKcrt7hIkIiN0gAjtuyKiUXzNXE3OpDaQJRf42q9+J2wdJ4FL++Ve9M3/5T
-	 lpdjTW4GLPaVwa9luQ/vy1dyyWHOvRVx9CU0OxVz8OtAmpz4U25Ij5uHtDlJvYuAsu8OI1GymtAN
-	 E7uI7qyY7sVfYSqaH8K7iVqXMBId8wsgLG4XG0e0I=
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: kkU1444 <1691565877@qq.com>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org
-Subject: [PATCH] ntfs3: validate index entry bounds before updating VCN
-Date: Sat, 12 Dec 2026 23:34:55 +0800
-X-OQ-MSGID: <1797089695.3276.patch@qq.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=osxtUmCa
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so2033182a12.2
+        for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 07:39:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797089980; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Nn7I6p1dc2BmIj5Na4/Nre4kWX1uodz96WmdUZGquMJU7eL/j/oEoFgrczS/Fui/lC
+         g5lX3Hz5qW/+OdO32R7lPBrl1MwBF1Mg+P4kA3PWkd8z8ZT1TwN+M55r+1/glGmPic8n
+         JRec2noBzkXapam/88zVxYzjRJFyVKsJLTXTuTs+Jc3xsgF2pxiaoK5qnciF3EBTdHHh
+         XOHWdyaGD5yprVH9Nkz4Z0+PM2KIvitrleUiazVuhezdSCPL8FBc1IfxehyiXuvxImdd
+         2TqTtclAQY/KvccZIi3e9trlYRCnTsheX/NIkxmSWZ5amOmhQS4zvt6cnGKqS/Qw6RXI
+         oB5Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=YeDAUPnKMpZsoOIkj9HAhIKQRBh0NuGvGCyFgnf8y5k=;
+        fh=ZQIOvuioDQYp6SNkrU8BiLRyXp38hcNPPJOz29nvu8c=;
+        b=GgHesGMvwjirJCsNdTbWPH1Taz+aTQiul7qCevpIrEVzWgONnmzN+tzl5iIebXJFdi
+         MRy8oqqnInA4AoOiZrF8VeDHe39UyNppIY9VXlHuTgE03Uxl7TaCFPO16FGVq2idzmeM
+         dAD+/pqEHsBbxc5nsB2IlLEgEqp+mZkxoapN5kUWyB8rEOT7rzUI42JmNvdSJfiXw9k7
+         WU8Z7SuhDqujKOD0qfLVvOLgmnmtn/NNDi2966sJFEin34LMoPXqae9jBk66WMCKqWYl
+         KBvr/FbWGxRLMRBv60CvwhCZy7Z840FKxvjSVcIkLENkD8vyTXmK2PS28OjXwAOnQOu1
+         6e9Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797089980; x=1797694780; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YeDAUPnKMpZsoOIkj9HAhIKQRBh0NuGvGCyFgnf8y5k=;
+        b=osxtUmCacBF7j5C1iX395DDrsb1tAMDlfBf1o6Q9AYTzTURfVo34j7CJHtvReAZvTI
+         jDuTAEqbMt7cvD00R/Jx2gewGrHi6ZRJj2aU/wkuZApjasfBJWzLR4mC5kXfeNYNCX9P
+         4pxkduzOqn4vIeV4UaRuxti3pXibp0c6serTaxGtrRc4hdOszaPgXYgxLLCQIKRclAiW
+         aJvrByI/y3sX8LPhje4/mikOM1cl5DNmq7IxI+RCOfEDs96VApSjrs9a+IAbaAMU0QGU
+         g9Nh7w/fPrxZsXOC0p/+R+nULYq2yhgmWvqRZCG6T6zL4fB+MgxGUG4MZrFCBH5rSv2u
+         4fFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797089980; x=1797694780;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YeDAUPnKMpZsoOIkj9HAhIKQRBh0NuGvGCyFgnf8y5k=;
+        b=Alhd35UlKhvs+dBHk/NdDSjHdex4mM6/CM0Jr/BLwnCBLPZWVw3suIwhUo5Z1sO3mh
+         T+jlcRElFUtYQY0yspTikcgWVJZre3lTTcBlFByqipsrV+wk6EO8L516VHEE5C9DBcFi
+         25PAI0sI9aDT/fSRfZGL43UeCgah5gkW/uLYnEhwZOPkXGGiHsyUhbQM3fzuzi/jHkU7
+         9d/LSBsvuoChUFB9zu4jDjO8lhJJp07QAybImqBybbfQ3iCjFZX2XztW+Ch2aqrH5IKf
+         oFnflAB015IaWiTBgp1eLuSHhoR7aU01OIXQIvIqpghjxq2eQOfe1WhMwkhau+/a01fJ
+         oGpQ==
+X-Forwarded-Encrypted: i=1; AL+hErGMWBs7jF40Abk8rgWqjf67+ZHrHrxm2FpD7PibrGH6tcwTBowCtF7yb25d83wRlmOIkFRuykdwdav1uo2p@vger.kernel.org
+X-Gm-Message-State: AB4q+uGHxMc2Rmhyhm2hvddOV0sTR65iFSCN7rTHV0YRPTqC7TA4WryP
+	OANNvzuCPBoFoRRTivSGWa/TRz66BmE3zZfQ0uvAffxvvAS3R76Op1rnAMdUExWHKBP/NcHpr67
+	5yHAjzzJvfdN4CnPvjsrLnsuJNcbUy9c=
+X-Gm-Gg: AZFdTZfLd5bwPSU6u/Y2QWTNfWmp0Iu5Yn/w/ulBOwbi/c/GmBCOzlXxR++aZ/RKo9l
+	/9SX3s/x62mB81dvKedHjdYfaTmWJ4TnBvFt5c3EDvT5v+7rSN8jdWMpSDYPLu5AVrmxDmAFWvs
+	0UnFicyAdntoOIT2BDAk8Jy6FE4egPy3PJ6Ogjm5Jnd3Jp4lm3jnLr4YKc//ST2ki2RYJJAjmfq
+	XGEEQYd8eAr6MfNHEO8otUEU9+WjJOUE8IjoN8lr1LD8yFg6P28MyioqhGUG2B89pvv/x97+IaX
+	vZKSn8n/nfewOPdI9srK70C6fUM62qkRIjXZUWtY50q7pKsGIBvMZUKHqVwRX0zXPa4R4CN81V2
+	p5BKwYlIEeLI0uEwevChgWBja7kHtPFbzV4iMOsoyOJTjGAwLq6W/zr+e+AT5K3ia1u7kkg==
+X-Received: by 2002:a05:6402:2403:b0:6c2:ff6c:9377 with SMTP id
+ 4fb4d7f45d1cf-6c36c194ffcmr868248a12.17.1797089979914; Sat, 12 Dec 2026
+ 07:39:39 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -75,123 +104,125 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261209143951.211723-1-koray.fra@gmail.com> <20261209143951.211723-10-koray.fra@gmail.com>
+In-Reply-To: <20261209143951.211723-10-koray.fra@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sat, 12 Dec 2026 16:39:28 +0100
+X-Gm-Features: Aa3M54qjrbY4kMtXsgksW5Ri0swhuUFuHNuO9fE_0_OODls1EsENC--EpKCVesM
+Message-ID: <CAOQ4uxg6H4b9AHLbQ9vRGOxS=E5hR9ciFrp1f7KJRYP4dQ82Ag@mail.gmail.com>
+Subject: Re: [PATCH v8 09/12] fs: advertise COMPR/ENCRYPT xflags in file_getattr()
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Paulo Alcantara <pc@manguebit.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org, 
+	linux-cifs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When a log record replays SetIndexEntryVcnAllocation or
-UpdateFileNameAllocation, do_action() takes attr_off from the record,
-checks with check_if_alloc_index() that it is a boundary of the entry
-chain, and dereferences the entry at that offset.
+On Wed, Dec 9, 2026 at 3:40=E2=80=AFPM koraynilay <koray.fra@gmail.com> wro=
+te:
+>
+> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT and update
+> fileattr_fill_*() helpers so file_getattr() and FS_IOC_FSGETXATTR
+> advertise them too, in preparation for upgrading ntfs to the masks
+> API ([1] and newer versions).
+>
+> Since FS_COMPR_FL is read-write only with FS_IOC_SETFLAGS for some
+> filesystems, put it in FSX_RDONLY_MASK but not in FSX_COMMON,
+> following the FS_XFLAG_CASEFOLD example.
+>
+> Since FS_ENCRYPT_FL is read-only with both FS_IOC_SETFLAGS and
+> FS_IOC_FSSETXATTR/file_setattr(), put it in both FSX_RDONLY_MASK and
+> FSX_COMMON, following the FS_XFLAG_VERITY example.
+>
+> Since during FS_IOC_FSSETXATTR and file_setattr() (with or without masks)
+> the VFS strips FS_XFLAG_ENCRYPT and FS_ENCRYPT_FL (because they're in
+> FSX_RDONLY_MASK and FS_COMMON_FL), ntfs sees this as a change on already
+> encrypted files and rejects the operation. Fix this by checking for
+> fa->flags_valid. (This doesn't happen with COMPR because it's preserved
+> by not being in COMMON).
+>
+> Also add FS_XFLAG_COMPR in cifs' cifs_fileattr_get() so it is reported.
+>
+> Link: https://lore.kernel.org/20261122000856.536902-1-koray.fra@gmail.com=
+/ [1]
+> Signed-off-by: koraynilay <koray.fra@gmail.com>
+> ---
+> v7 changes:
+> - add FS_XFLAG_COMPR to cifs_fileattr_get();
+> - correct commit message for fa->flags ntfs fix.
+> - (drop RVB because of these changes)
+>
+> v6 changes:
+> - remove ",ntfs" from title.
+>
+>  fs/file_attr.c           | 8 ++++++++
+>  fs/ntfs/file.c           | 3 ++-
+>  fs/smb/client/cifsfs.c   | 4 +++-
+>  include/linux/fileattr.h | 9 +++++----
+>  include/uapi/linux/fs.h  | 2 ++
+>  5 files changed, 20 insertions(+), 6 deletions(-)
+>
+> diff --git a/fs/file_attr.c b/fs/file_attr.c
+> index a56363299b57..42abed47e1ec 100644
+> --- a/fs/file_attr.c
+> +++ b/fs/file_attr.c
+> @@ -39,6 +39,10 @@ void fileattr_fill_xflags(struct file_kattr *fa, u32 x=
+flags)
+>                 fa->flags |=3D FS_VERITY_FL;
+>         if (fa->fsx_xflags & FS_XFLAG_CASEFOLD)
+>                 fa->flags |=3D FS_CASEFOLD_FL;
+> +       if (fa->fsx_xflags & FS_XFLAG_COMPR)
+> +               fa->flags |=3D FS_COMPR_FL;
+> +       if (fa->fsx_xflags & FS_XFLAG_ENCRYPT)
+> +               fa->flags |=3D FS_ENCRYPT_FL;
+>  }
+>  EXPORT_SYMBOL(fileattr_fill_xflags);
+>
+> @@ -71,6 +75,10 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 fl=
+ags)
+>                 fa->fsx_xflags |=3D FS_XFLAG_VERITY;
+>         if (fa->flags & FS_CASEFOLD_FL)
+>                 fa->fsx_xflags |=3D FS_XFLAG_CASEFOLD;
+> +       if (fa->flags & FS_COMPR_FL)
+> +               fa->fsx_xflags |=3D FS_XFLAG_COMPR;
+> +       if (fa->flags & FS_ENCRYPT_FL)
+> +               fa->fsx_xflags |=3D FS_XFLAG_ENCRYPT;
+>  }
+>  EXPORT_SYMBOL(fileattr_fill_flags);
+>
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 50be49f4c913..7882e256133e 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -227,7 +227,8 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, =
+struct dentry *dentry,
+>                 readonly |=3D FS_COMPR_FL;
+>         if (NInoEncrypted(ni))
+>                 readonly |=3D FS_ENCRYPT_FL;
+> -       if ((fa->flags ^ readonly) & (FS_COMPR_FL | FS_ENCRYPT_FL))
+> +       if (fa->flags_valid &&
+> +           ((fa->flags ^ readonly) & (FS_COMPR_FL | FS_ENCRYPT_FL)))
+>                 return -EOPNOTSUPP;
+>         allowed |=3D readonly;
+>
 
-check_if_alloc_index() walks the entries and returns true when the walk
-ends exactly on attr_off.  That includes the end of the used region,
-which is the offset AddIndexEntryAllocation() uses to insert a new
-entry.  For the two update actions there is no entry at that offset:
-de_set_vbn_le() reads e->size from outside the used region and stores to
-e + e->size - 8, and UpdateFileNameAllocation() writes the duplicated
-information at e + 1.
+I included this patch in my prep series [1].
+After some simplifications of the api, it becomes very simple and boring
+as it should be, without any of these hacks.
 
-With attr_off at the end of a 4096-byte index buffer and e->size left at
-0x20, the store in de_set_vbn_le() lands 8 bytes past the allocation:
+Thanks,
+Amir.
 
-  BUG: KASAN: slab-out-of-bounds in do_action.isra.0
-  Write of size 8 at addr ffff88800b2e3008 by task mount/758
-  The buggy address is located 8 bytes to the right of
-    allocated 4096-byte region
-
-Reject attr_off unless it addresses a complete NTFS_DE that fits in the
-used region and is large enough for the part of the entry the action
-touches, and route such a record to dirty_vol.
-
-Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
-Signed-off-by: kkU1444 <1691565877@qq.com>
----
-Tested on 7.3.7 with CONFIG_KASAN=y, same reproducer image and mount path
-before/after this patch:
-
-  before: BUG: KASAN: slab-out-of-bounds in do_action+0x6fb4/0x7c90
-          Write of size 8 at addr ffff8880037c1008 by task mount/75
-          MOUNT_RC=0
-  after:  no KASAN report
-          ntfs3(vda): Mark volume as dirty due to NTFS errors
-          MOUNT_RC=0
-
-A regular NTFS volume still mounts (MOUNT_RC=0, no dirty marking).  The
-reproducer image is not included; I can send it to the maintainers on
-request.
----
- fs/ntfs3/fslog.c | 46 ++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 44 insertions(+), 2 deletions(-)
-
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index 2dc12e7..3c1a693 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -2999,6 +2999,44 @@ static inline bool check_if_alloc_index(const struct INDEX_HDR *hdr,
- 	return o == attr_off;
- }
- 
-+/*
-+ * Bytes of an allocation index entry that UpdateFileNameAllocation()
-+ * writes through a struct ATTR_FILE_NAME pointer.
-+ */
-+#define SIZEOF_DE_FILE_NAME_DUP					\
-+	(sizeof(struct NTFS_DE) + offsetof(struct ATTR_FILE_NAME, dup) +	\
-+	 sizeof(((struct ATTR_FILE_NAME *)NULL)->dup))
-+
-+/*
-+ * check_existing_alloc_index - Check that attr_off addresses a complete
-+ * NTFS_DE inside the used region of an allocation index buffer.
-+ *
-+ * check_if_alloc_index() accepts the offset of the end of the entry chain
-+ * as well, which is what AddIndexEntryAllocation() needs for an insert.
-+ * The actions that update an existing entry must not accept it: there is
-+ * no NTFS_DE at that offset, so e->size and the destination computed from
-+ * it point past the used region.  min_size is the part of the entry the
-+ * caller is going to touch.
-+ */
-+static inline bool check_existing_alloc_index(const struct INDEX_BUFFER *ib,
-+					      const struct INDEX_HDR *hdr,
-+					      u32 attr_off, u32 min_size)
-+{
-+	u32 off = offsetof(struct INDEX_BUFFER, ihdr);
-+	u32 used = le32_to_cpu(hdr->used);
-+	const struct NTFS_DE *e;
-+	u32 esize;
-+
-+	if (attr_off < off || attr_off - off > used ||
-+	    used - (attr_off - off) < min_size)
-+		return false;
-+
-+	e = Add2Ptr(ib, attr_off);
-+	esize = le16_to_cpu(e->size);
-+
-+	return esize >= min_size && esize <= used - (attr_off - off);
-+}
-+
- static inline void change_attr_size(struct MFT_REC *rec, struct ATTRIB *attr,
- 				    u32 nsize)
- {
-@@ -3729,7 +3767,9 @@ move_data:
- 		if (!check_lsn(&ib->rhdr, rlsn))
- 			goto out;
- 		if (!check_index_buffer(ib, bytes) ||
--		    !check_if_alloc_index(hdr, aoff)) {
-+		    !check_if_alloc_index(hdr, aoff) ||
-+		    !check_existing_alloc_index(ib, hdr, aoff,
-+						sizeof(struct NTFS_DE))) {
- 			goto dirty_vol;
- 		}
- 
-@@ -3750,7 +3790,9 @@ move_data:
- 		if (!check_lsn(&ib->rhdr, rlsn))
- 			goto out;
- 		if (!check_index_buffer(ib, bytes) ||
--		    !check_if_alloc_index(hdr, aoff)) {
-+		    !check_if_alloc_index(hdr, aoff) ||
-+		    !check_existing_alloc_index(ib, hdr, aoff,
-+						SIZEOF_DE_FILE_NAME_DUP)) {
- 			goto dirty_vol;
- 		}
- 
--- 
-2.47.3
-
+[1] https://github.com/amir73il/linux/commits/fileattr-fixes
