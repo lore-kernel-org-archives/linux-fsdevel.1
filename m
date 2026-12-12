@@ -1,114 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797074048;
-	b=EH8ONQ0Vv1BUeWiuKHksAswDtYyMvV45VjtTz6Lu3B/mDiiDkzZGcVIl18qBHE0AIqBW
-	 J55D8cm/zPMjRh+vZfNiAYiKron0DiyjEVK5ZWmRZuqZ3UD7REcjCtTJyP95j5PqPMJ58
-	 oRQtlce/jBGCnYMX7mTen8n6R2q0rXjeITUltyc6Dhj1ecoh/AiDShdHLhH5xUO7YndHC
-	 IFe8dXrr2qpfwnIh3DIw7YCIsIIoRB5knJv8X1CkHtJf0vgk6/hEBCBhSbOi0hGuSL21a
-	 wY8TCezb5Tmsq92eHsY0Ue8AlBVwOPfp26pEJDgUIy2dwlYllwgKarXFuoyGeiuBOOQ==
+	t=1797075447;
+	b=Kf1ihsFuPeZGfegfb76kpOR7JCYN3Nq4kkk7dS1uFeZQPy2OPPfIYx6OpEQqrpny9lj2
+	 UB4lEJqN3EGwUb51lRzFIJlOu0NCssOs+ABc9QadqnJpUvWf6qdg6cjjKWoDdx/32COER
+	 QNE8nOZCIh+mUcY4yiJxFkqy98UGxyDg10Hhf3RXldZVj2J2114h5A7wwM8pnIQGyNKcO
+	 bGhvcE3wW63WxAppxMUe9n+1plb1NZ6LC9vzP26R3P7FywX3OV9ry++1mg9eUN9b5aDOE
+	 I9KWuGyyo2d9MbXrOYZtv4HoxZ5FSfYJcsC0SRPm8Tip+SAy6dY1LsXKJNRkunxnNJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074048;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4jSGok2b99fg5nSMrs+f36lJycevT2zu+4uF1IX+Wy4=;
-	b=CErdZjYad9+dJk1l8fd6tE7Yh7/h/Ya0zybjK9Sk3lNlA5SNjIhhhrhxRw6uor7OYteg
-	 D78zblZkmlPvJq3/BiYapqZ/nPpXa4oAmPGgbDHEurgfbQ15ZUgDx65HzxLE2svEr0o/X
-	 kxUT/koi5fDiv6BHEE6i9w2U+0H6hOoCjDlahgkE8KH1BhmwZe9fpyAX4ysxHvEA6JIuM
-	 8yV0UHuNveMlkYyIwO8uJGG+5w2ecOf3nWwTX9clq/Jq0zY6RSazEaIMsuxI7ErJ6Lbyx
-	 fgBnyZZ1HIiAgbSfGfdvNke8JOtGecg/t21YePqfSvfJmPNiQreBvrjSXGSfyXbyIaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797075447;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=bOwHQUX2Em+ruafxEoywNvWC0ITwz8Rdvfe4mxxcoVg=;
+	b=S/tQev9+1b0eZ/aTzUA31PnhGb3AdJUNPPYoSWC3MSvS8sKVGJbWT6c+eq9Q9ddvqKeA
+	 x5dr85uOz1WQuPk7HxLD0ZOn+EqADteLYa469CYqYPwZYtms0yPplStIQQLtLapX8SxYB
+	 68qGfIMuGd+b2lfitXLGiEzJeW6eo7XDSczyBskKjEkerAJmW2Xruw7MdLILY6/sdqNMB
+	 /PNFFzOiOX7NfnTN3SrPWV/uLIxNL12VVbybVE3XrvuKcI5KO5UCrczV3JWT2z2RgNgck
+	 VDuPBU5vHUYz1niSLHu4WED7aNarprmX4VKFJTOSgDCmqZwLpDQWAlQ5h2sbQJOLy+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHqrk78c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4jrpAeK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 974AE606A325;
-	Sat, 12 Dec 2026 11:14:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0338606A31A;
+	Sat, 12 Dec 2026 11:37:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHqrk78c
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 65D8F1F00936;
-	Sat, 12 Dec 2026 11:14:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4jrpAeK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 306961F00936;
+	Sat, 12 Dec 2026 11:37:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797074048;
-	bh=4jSGok2b99fg5nSMrs+f36lJycevT2zu+4uF1IX+Wy4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PHqrk78cigOhyNcw5muqqQph3HxnST75FM82foQQxW18DfyypsXHhBirD4OB9vJp9
-	 OcLxqvloHexuPMjg+nJjlsMOpr1ckgeEotRfnEuCtek4tXp8b9xMXsQgaz5Je/7vQg
-	 R26XfuUJcw0vwh9jAhYLTR9iXSFFre7Xu5i9kkT82z1+fl45QlFtoDEtQlERjXzj91
-	 TbK+3+T3T3tM4K4NBtwUZfLXv7f/kjZ7mWcGjS96Du6Is5+Izt6t91zk6XdqWx44ly
-	 AAON6QmLCFSxhylcLAmepjRgqs24TVXwGyHtvyZRxJ4tZlk6XUiDCtTtozIYVIbsnw
-	 R/Lr2EUU0zfAQ==
-Date: Sat, 12 Dec 2026 13:11:02 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 28/30] selftests/runfd: A model-based kselftest
-Message-ID: <ax0rxlSXK588fGt_@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <20261208144501.1176622-29-jarkko@kernel.org>
- <ax0lyGNDYdKzEm7R@kernel.org>
+	s=k20260515; t=1797075447;
+	bh=bOwHQUX2Em+ruafxEoywNvWC0ITwz8Rdvfe4mxxcoVg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=F4jrpAeK0gsTTmiozSXZZLGPv2/kegpqZkjjPUf9O9zF/0RezTBSBP+4OF9VVlniL
+	 DVCsa2wXqF6T3U3TOORV4aOV8rDVNCZy+CZU2nqParvUoDdmAXx7socnliIvdklokw
+	 nj7hxk+qOTarybwuW4VagcBAm5bspa27NBry+9YXEgdj9KrT8Y9Gqhk1aD+iOS9ot8
+	 0nAI+C3LcvO8n7UmcSjlIIEs9Sz4qHomAWiMzk1nlAZW3jMiYaqlzuRH6JANJGUbP0
+	 Y0qGCdFtkhkMgpRNNMyRbw29eu+8kEa4EbNg3TG/B9hPtswiQm97sb8fNgZjIZ37f/
+	 XHdsqthYxGEaw==
+From: Tejun Heo <tj@kernel.org>
+To: Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	bpf@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Oleg Nesterov <oleg@redhat.com>,
+	Zhan Xusheng <zhanxusheng@xiaomi.com>,
+	Tejun Heo <tj@kernel.org>
+Subject: [PATCH v2 10/13] cgroup: Show the cgroups of the process in /proc/PID/cgroup
+Date: Sat, 12 Dec 2026 01:37:26 -1000
+Message-ID: <20261212113726.2771882-1-tj@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261212013028.2105011-11-tj@kernel.org>
+References: <20261212013028.2105011-11-tj@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -118,28 +65,156 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ax0lyGNDYdKzEm7R@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 12:45:32PM +0200, Jarkko Sakkinen wrote:
-> Progress is made when the last index in the errata increases.
+/proc/PID/cgroup shows the cgroups of the thread group leader. On the
+default hierarchy, that is not always the cgroup which the process is in and
+cgroup.procs lists it in.
 
-Silently for the time being but it can be revisited at 
+- When a process is migrated after its leader started exiting, the leader,
+  exiting or already a zombie, stays in the old cgroup. cgroup.procs now
+  lists the process in the cgroup it was migrated to while /proc/PID/cgroup
+  keeps showing the one it left.
 
-	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/log/?h=runfd
+- In a threaded subtree, the process is in the thread root while the leader
+  can be in any cgroup of the subtree.
 
-I'll only make updates to this branch with a reasonable explanation to
-add to the errata and validation test. Further, when I update the code
-or errata, I'll likely sanity check and correct also runfd.rst, if
-there is any need for this.
+Show the cgroups which the process belongs to. /proc/PID/task/TID/cgroup
+keeps showing the cgroups of the task, the leader's included. Nothing
+changes for a process with a live leader outside of threaded subtrees.
+Document it.
 
-Rebasing the branch at least is definitely worth of the time investment.
-And neither making errata-documented considered updates occasionally
-sounds such a bad idea.
+The same applies on cgroup1 hierarchies, where it only matters for a process
+whose threads were moved to different cgroups one by one.
 
-It's not perfect but at least it is small enough that the ways that
-runfd is bad can be pointed out with a stick, and the implementation
-can be radiated through.
+/proc/TID/cgroup of a thread which isn't the leader keeps showing the
+cgroups of that thread.
 
-Br, Jarkko
+v2: Show the cgroups of the thread for /proc/TID/cgroup of a non-leader.
+
+Signed-off-by: Tejun Heo <tj@kernel.org>
+---
+ Documentation/admin-guide/cgroup-v2.rst |  4 +++
+ fs/proc/base.c                          |  2 +-
+ include/linux/cgroup.h                  |  2 ++
+ kernel/cgroup/cgroup.c                  | 37 +++++++++++++++++++++----
+ 4 files changed, 38 insertions(+), 7 deletions(-)
+
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index 0c4f50e19aed..58d5593329c7 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -401,6 +401,10 @@ and the writer needs write access to "cgroup.procs" of the threaded
+ domain cgroup. Threads can be moved inside a delegated part of a
+ threaded subtree through "cgroup.threads".
+ 
++Likewise, "/proc/$PID/cgroup" shows the threaded domain cgroup for a
++process in a threaded subtree. "/proc/$PID/task/$TID/cgroup" shows the
++cgroup which each of its threads is in.
++
+ Only threaded controllers can be enabled in a threaded subtree.  When
+ a threaded controller is enabled inside a threaded subtree, it only
+ accounts for and controls resource consumptions associated with the
+diff --git a/fs/proc/base.c b/fs/proc/base.c
+index c9aebee0a338..4eb5c703a667 100644
+--- a/fs/proc/base.c
++++ b/fs/proc/base.c
+@@ -3705,7 +3705,7 @@ static const struct pid_entry tid_base_stuff[] = {
+ 	ONE("cpuset",    S_IRUGO, proc_cpuset_show),
+ #endif
+ #ifdef CONFIG_CGROUPS
+-	ONE("cgroup",  S_IRUGO, proc_cgroup_show),
++	ONE("cgroup",  S_IRUGO, proc_task_cgroup_show),
+ #endif
+ #ifdef CONFIG_PROC_CPU_RESCTRL
+ 	ONE("cpu_resctrl_groups", S_IRUGO, proc_resctrl_show),
+diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+index 9ee92daf6c9f..e6c15e904bd9 100644
+--- a/include/linux/cgroup.h
++++ b/include/linux/cgroup.h
+@@ -200,6 +200,8 @@ void cgroup_file_show(struct cgroup_file *cfile, bool show);
+ int cgroupstats_build(struct cgroupstats *stats, struct dentry *dentry);
+ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 		     struct pid *pid, struct task_struct *tsk);
++int proc_task_cgroup_show(struct seq_file *m, struct pid_namespace *ns, struct pid *pid,
++			  struct task_struct *tsk);
+ 
+ void cgroup_fork(struct task_struct *p);
+ extern int cgroup_can_fork(struct task_struct *p,
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index b17fd0dd13dd..2ff432cf4e4a 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -7188,16 +7188,16 @@ struct cgroup *cgroup_get_from_id(u64 id)
+ EXPORT_SYMBOL_GPL(cgroup_get_from_id);
+ 
+ /*
+- * proc_cgroup_show()
+- *  - Print task's cgroup paths into seq_file, one line for each hierarchy
+- *  - Used for /proc/<pid>/cgroup.
++ * Print the cgroup paths of @tsk into @m, one line for each hierarchy. If
++ * @proc, show the cgroups which the process of @tsk belongs to instead of
++ * @tsk's own.
+  */
+-int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+-		     struct pid *pid, struct task_struct *tsk)
++static int __proc_cgroup_show(struct seq_file *m, struct task_struct *tsk, bool proc)
+ {
+ 	char *buf;
+ 	int retval;
+ 	struct cgroup_root *root;
++	struct css_set *cset;
+ 
+ 	retval = -ENOMEM;
+ 	buf = kmalloc(PATH_MAX, GFP_KERNEL);
+@@ -7207,6 +7207,8 @@ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 	rcu_read_lock();
+ 	spin_lock_irq(&css_set_lock);
+ 
++	cset = proc ? signal_css_set(tsk->signal) : task_css_set(tsk);
++
+ 	for_each_root(root) {
+ 		struct cgroup_subsys *ss;
+ 		struct cgroup *cgrp;
+@@ -7215,7 +7217,7 @@ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 		if (root == &cgrp_dfl_root && !READ_ONCE(cgrp_dfl_visible))
+ 			continue;
+ 
+-		cgrp = task_cgroup_from_root(tsk, root);
++		cgrp = cset_cgroup_from_root(cset, root);
+ 		/* The root has already been unmounted. */
+ 		if (!cgrp)
+ 			continue;
+@@ -7267,6 +7269,29 @@ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 	return retval;
+ }
+ 
++/*
++ * /proc/PID/cgroup shows the cgroups which the process belongs to, see
++ * signal_css_set(). On the default hierarchy, that is the cgroup whose
++ * "cgroup.procs" lists it. It differs from the leader's own cgroup in a
++ * threaded subtree, where the process is in the thread root, and when the
++ * leader, exiting or already a zombie, was left behind by a migration.
++ *
++ * The file can also be opened with the ID of a thread which isn't the leader,
++ * and then shows the cgroups of that thread.
++ */
++int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns, struct pid *pid,
++		     struct task_struct *tsk)
++{
++	return __proc_cgroup_show(m, tsk, thread_group_leader(tsk));
++}
++
++/* /proc/PID/task/TID/cgroup shows the cgroups of the task */
++int proc_task_cgroup_show(struct seq_file *m, struct pid_namespace *ns, struct pid *pid,
++			  struct task_struct *tsk)
++{
++	return __proc_cgroup_show(m, tsk, false);
++}
++
+ /**
+  * cgroup_fork - initialize cgroup related fields during copy_process()
+  * @child: pointer to task_struct of forking parent process.
+-- 
+2.56.1
+
