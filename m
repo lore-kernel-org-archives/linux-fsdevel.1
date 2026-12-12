@@ -1,98 +1,92 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797098799;
-	b=bZjJTAorbkdkWvL9re+/Ta4/X9NorcWO/YGKuT6nTNKdi3u3wLMqR2LlndgL2CmBn1Ie
-	 6RZYdU22iXbYIZTJkrNxtpGHFl3cZIDQGNChIaorDh818PsdUIBDfz612/MKHHQ+PgiDl
-	 mJNWV3NKUYKmb2VeJcLZoR8YA06qf8hA8hJaNY4hJeQUFpYdoCuWU05jI5ycwL4+22BDu
-	 YTreJ2TIwnwDroOu3Fh0Rt+7q+d1pe42Xf5V5RDxWwd906oJX3WhNrxeCuBpnZi4UdH+j
-	 dJ6o44pZmNvtW7KOJ8BQvfa5OkdvxNI7g4NYgfJ8X1703nT03hPGcQRyKnwUUCB5vIg==
+	t=1797101576;
+	b=jivNObrRpFJnFW6fkOQRHN5iG/J+AB0fuaOblcBuRF6xjFOe3IVXNAoI653+fYPTWPFn
+	 AsRnyB2ojHP/K+GdklyUVAg+wXTdtQQ3S2RVir5uy0doLjSztMHX00BfMQYWccHHBl5ZR
+	 D3WhSU/usXi8GKwKXYryArbRGnO09BN62w/hixomJpzeGT5O/jVUYlivekvMKqQELdV1f
+	 8Fw4Ixq8AiW4vLeQdI0U0phX4vSFxY/sGYLLSNtzVS1az7sK4r/GejCJ48+U3UTXY3dNx
+	 GGrazh+DiCgYZYFsfbpa/t8g5wJn7e3Jf13mjck98Sk8TGK2flcQz2V7dRD52CkdGwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797098799;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797101576;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=i2eBa82A7LrAvNsFeBQSeFGRFRLF9ivKrSwzJBQ/9R0=;
-	b=Ux0SC67KPaFouXR4tUphChC9dOliW18Iz60fDLaZ8P1WzupJDmxdhCpRqIa/Syf5ACMz
-	 SN2hKNxLbh0fZw4xStSf9nTPYHOYHNWs01XH/YJOyiEBuXRaWgUjiuL+3+dp46hNBfzZj
-	 ffduPD8In3nWcDJcjbLWMw4ghk6K7nM6UEXCjf+lfcr3Sp6Gn/QqERpW1wUjvl7sfQHNY
-	 uD9ZMET/dGSG3VButafLot6aN9lk3cKpyRSRfv/J140aD9fiZqamE7DxVpjY/dFuRvtTI
-	 qgoVs9J9lZeMWK7qwTFzX6cO3G3RP8G86W2mvAZS9JBE3uG+W2CvFH90kyAFURsJiKg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bH6ZdWfOcPipozzrAnbHaIqjK+u28dgwmpwU9U5jtRY=;
+	b=ZG8kaTUgU1wFm7HKO0nOAG4ds7zwGqVwFF2rfgLIwfFO9//zKquLOtH3JoUs+0LtpPX/
+	 mIB6s3/S1Cv/nutRLxUnk3XNpJvumsfmOqgFqp7fNg9oxfCVI82ux0PW057r42nVgNj5q
+	 tP9/JkN0gD/4MV78EQBlhwOT98R+YTgeVe+W9KioN8IUrWxwZiQgpcmMbcIefyes/sr/F
+	 HMmVWKzyVDe3ydIjazmcLjCIorKSAPEfkNzkzZc/hAwLUX9Clev357QXPfLxpZIHhM/th
+	 B6rxU3uGCzdJPIdze9qWJcLgm3fuokJeTK1D18Coxh4kTO8hmxjavpSbaR05rQSktQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mzl5Yfqd;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KfK8nPu5;
 	arc=none smtp.remote-ip=209.85.128.50
 Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54253606A31A
-	for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 18:06:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54253606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0023606A31D
+	for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 18:52:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0023606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mzl5Yfqd
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so19215925e9.3
-        for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 10:06:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KfK8nPu5
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc1c1fd5bfso17227555e9.1
+        for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 10:52:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797098798; x=1797703598; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=i2eBa82A7LrAvNsFeBQSeFGRFRLF9ivKrSwzJBQ/9R0=;
-        b=Mzl5YfqdOvWDBL2ltdWcp7sCM5bVjY2zOU44r1YG3u5PVoVLI6iXuZOa6vJxHpYk81
-         +x+HYZdwSA5CcFd6YOYi+xoCPDh9JkQSDgU3mVDb6RpNq1oNgBV+UMMf7fKFxaGxR7Qi
-         hSMk4H2mT17NaMZcD8o3QqgiOe5/E/AbpSI3C0qrRvS7SO5xwLqK7LCd2Pi+rigbjqf7
-         0szxY/JSwA4chll3gB916J91BIr09A51hNFRsq6JpEkeg73PPZQLLd+/d/xC5x/lSEtA
-         TnR1PJLWh7pjQiFQ4lhcgIfj80iOsH7XOsBgHXZ2HhxIegPPW9Pe9LDJC5kYLxVBnxtJ
-         81TA==
+        d=gmail.com; s=20260707; t=1797101574; x=1797706374; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bH6ZdWfOcPipozzrAnbHaIqjK+u28dgwmpwU9U5jtRY=;
+        b=KfK8nPu5enTYrb3AOrZCUUyy8i8CS5Ol8E5hgniMMpe36tFwR6mpyM+kqkVbqD1moZ
+         eKe5mmJzUEgyKw+hix/6wtctWz8ty3jlrbXlVvVei+3Y2EEDh0gQkQiORiaWcaPjsP74
+         Az2rL8ycy7DS9xtRHqHU/FivuMmAt2BUv19oEVJs8jwX342/KBRdn5pLPuHz9yR+/XtZ
+         fbrT9a5t0T0TOOvC1zqtEi8CFmD/KNcC1OUS1sTXmJIKaaSiGepTlIlx4vDM/y3a+0XG
+         0KPHxAcllQuyKP63UMh/xNQWVaRgX04mPUSiiJQGbDVPoYAUCsNK4IcCeLoNVdQOWnxd
+         5roQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797098798; x=1797703598;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=i2eBa82A7LrAvNsFeBQSeFGRFRLF9ivKrSwzJBQ/9R0=;
-        b=XIDiIPAM0L8EGVxQwYF/1qiERjX19y+IWcwiv2H2EQD+jbd+jsqhlbNJltILB+dG27
-         ahj5nCulWVYHI5B61HZWPS2y4P8Fub1GD9Y2zTO/LqxjbTQMGeMHxfsKDzjN5a2OeooM
-         zTc4FPb6i+HqZnrXhjabLcjy7HJDguBhBfXEIE5474zwgQDAyijlGFhsg34nSP+8S7E5
-         8vBp6sVG23x6ntH1wpsOyfOj2toKyx1+eMh2JW7amjf6/+zo6C6eaEiiTfPIxqBVOEXy
-         bRwSOBrPR24LikWgod5nnYxP1eYJOHM4ngjeb7VA3gAHt45aFQuj1tsWe1FpwJUSRz7R
-         vRgg==
-X-Forwarded-Encrypted: i=1; AL+hErGnFxAMGdobHi3HpUPKWgwW3nfHqux8p4jJlD6ux5+CGsVF7vFLcG6DMXpN6tjft29qDex0sEVO+46N1HP3@vger.kernel.org
-X-Gm-Message-State: APuU4Z+CkaYr52gXiDMfvtFp+Nh6dUJdOGNY3AgfXxmqIWpSL93ZCNLu
-	TbXxGEMCgN8bEuSU3hgz4nHAFx3SUEVVi9O3cEmnticH8g8qFuESGo4z
-X-Gm-Gg: AZFdTZeu3GpU/g5UHTl7vepxmT2v8jY4EyzY9WyGBI+TYX0Em/Sg2jku2DpmG+8F0Ta
-	eq6W1NKACh/qfPQn+VWIX2eq0CmpxWBKVyM2dzsUdS12R+DHF2hSEmvUWpYMpMgcTVU90eNnR9k
-	YpJUY/9kNyEWifoJoXKBiqhyP/GdloSj+Bg3riy/GCxg6ecXb6pGYP+U/3dTmyrjRoXAmqeWyBm
-	UbYp5hLT8y9EYAhFDpXetnYRM0AvhAXH956sXZskuzMXREk7Xj7NK23Jy7+bKO04pVTqNfJy1t7
-	zQ38pN43reItom8yPWbGotVHpetbC2/109VJGZhnAQueB///+QB9BrOOhBCm65mD13nzVk3CSsU
-	yN4Z1LhaqYuNeKzExZllXtl1JFehX8vdS/3OFjPTOpewlp43VlcFzG5B+1bPIlUX4CtezWo6VHl
-	X1AK0JKBX7jYQtu8gFwNFtzAU2c3fGkkjxEkBbGuD5EVyDc+mt+I3s1QP4HMeraIV2sfUG9s2bS
-	2eEaxCCcO1NcfK14RcNnLvJ5DkIjVj5pxoS+3jLvARrkDfyfFgs4L/bVY+EvOeUExzR4lKpisn6
-	VuGNhGmp7kGlNzBxp3RIVvxLTvzWAwe/JcJQMlsc3NumlpSLtMbfOtDhEqiQwlNZ/Q==
-X-Received: by 2002:a05:600c:1d29:b0:4bc:319b:358 with SMTP id 5b1f17b1804b1-4bc3686d34emr38805095e9.6.1797098797558;
-        Sat, 12 Dec 2026 10:06:37 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342fc23f8sm15225474f8f.51.2026.12.12.10.06.37
+        d=1e100.net; s=20260707; t=1797101574; x=1797706374;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bH6ZdWfOcPipozzrAnbHaIqjK+u28dgwmpwU9U5jtRY=;
+        b=I/RcQPANuPJ6PubvT5HVuj/jbnGJbDeSJTzN5mGfuwlUudMhnaATLy5wIGBWknm5SO
+         +SYhXwQOOkRo6vzg4GTThcWol/dj6tNOd13V5SsVwYze6iIfqidYasoe4CemWwKLgx6O
+         +9JL7DpYplHSVy6FBU7vSETKviry1Qlt80YB5iySo/1lC2trofSLYxhN0nsFjVX9WNN3
+         dh9//MzlaMXe5H8KmUFLOplGFNtCm2MynqB095ccRJEs+W8ctWPoSEy7T6uvLWdZfEVo
+         gDhPw7dFdVbMnXrVsXXjPNA1GzeWEZWxTTd1scNdL9bY+4sdOeOpTvP20/badVChfvDs
+         cysA==
+X-Forwarded-Encrypted: i=1; AL+hErEzZhM3hRP/8HshQ+UU6jRhWgz09S2X1OjkUChLhe3cMRARv+p0srmHFdMeoWlznzusUB9x97t+dktJ4V4L@vger.kernel.org
+X-Gm-Message-State: APuU4Z97UOEixcvoMQOBwCG4xq9q8ksRCO1zitaSqCfeHAOU/oB6Y8KM
+	59z2ZjPw6IGaHmwSFh+SP6Eq/WuPoDJ0EciyV+ZR5Ar22xivL0VstQiKOoUV57sevAm/1YjQ
+X-Gm-Gg: AZFdTZeVfynqoLWl+b6R5+mVpyjo6VY5ydb5QUOEelFVqaeid5erdathsIc7aEk+Zn3
+	1KxlHbw0Rt0578IpMGyGVyVAxTn0Jg4H9zv13m9N5osLwQ8l1r/5b+lvA9YqdUy/EBlRLhggf9z
+	639nCTAKfza94s8+NkrN2GrLqLtZ8Ojj+kZ1nAg8VZbcOUP4hQGA+4XDOzLKd8si8rsGm7F4g/Z
+	gvpApYFX+NvlsOdk0j+TBZs/ivMkytLI3ClhqIqIlkqD8z32MiIBbN1U4StV5Oi/BWGwTjMFOWD
+	Pi8w82CBYT85R6s885Yi99D8vdKU7roGh7j0pzJRTrF0/jPw7aSjw6v/hIEXuv2PRDcQdzLlTFm
+	+eiyC4i+FFR0KkNoaZrudEmKfXcWsF7HXVLdJdZAxM7Fp3a2IqZWzzLUdinC2Y2kyTMjuf9Zphc
+	fa+DDfmuOwDJnuInWgbyzmQpqFfM+hm69tEsi0daJSePcTaBekl32EhXtcg/7h6WON5Q2Fj4byP
+	rvpOBJsRRUQyqT8oXHg0TysYhrZaN97ojuVk5K9fOfOB/MUHi0+sAzuRmX3t29NLA02zSSxfdtq
+	MjDo3CgoLAPrBCNSt7weThxxMWC8pa0rg/UyPUZYmcHbQxI=
+X-Received: by 2002:a05:600c:c109:b0:4bc:38f2:7027 with SMTP id 5b1f17b1804b1-4bc38f27160mr14111175e9.24.1797101574213;
+        Sat, 12 Dec 2026 10:52:54 -0800 (PST)
+Received: from i-use-arch-btw ([195.131.251.46])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a469adasm149615205e9.4.2026.12.12.10.52.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 10:06:37 -0800 (PST)
-Date: Sat, 12 Dec 2026 18:06:36 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Oleg Nesterov <oleg@redhat.com>
-Cc: David Carlier <devnexen@gmail.com>, Christian Brauner
- <brauner@kernel.org>, Shuah Khan <shuah@kernel.org>, Josh Triplett
- <josh@joshtriplett.org>, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [RFC PATCH 1/2] pidfd: add PIDFD_GETFD_NO_SELF to pidfd_getfd()
-Message-ID: <20261212180636.3074997d@pumpkin>
-In-Reply-To: <ax1lx9ZxCvE1bRCo@redhat.com>
-References: <20261129212732.805592-1-devnexen@gmail.com>
-	<20261129212732.805592-2-devnexen@gmail.com>
-	<ax1lx9ZxCvE1bRCo@redhat.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        Sat, 12 Dec 2026 10:52:53 -0800 (PST)
+From: Svechnikov Stanislav <svechnikovstanislav8@gmail.com>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: ntfs3@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zhan Xusheng <zhanxusheng@xiaomi.com>
+Subject: [PATCH v2] fs/ntfs3: accept $BadClus:$Bad one cluster past volume end
+Date: Sat, 12 Dec 2026 21:52:43 +0300
+Message-ID: <20261212185243.114317-1-svechnikovstanislav8@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -102,37 +96,145 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Sat, 12 Dec 2026 16:18:31 +0100
-Oleg Nesterov <oleg@redhat.com> wrote:
+Windows may create a volume whose size in sectors is not a multiple of
+the cluster size.  In that case the size of the $BadClus:$Bad stream is
+taken from the sector count and its allocation is rounded up to a cluster
+boundary, so the stream legitimately ends one cluster past the last
+cluster of the volume.
 
-> On 11/29, David Carlier wrote:
-> >
-> > +static bool pidfd_shares_files(struct task_struct *task)
-> > +{
-> > +	bool same;
-> > +
-> > +	task_lock(task);
-> > +	same = task->files == current->files;
-> > +	task_unlock(task);
-> > +	return same;
-> > +}  
-> 
-> Do we really need task_lock() ? I guess
-> 
-> 	return data_race(task->files) == current->files;
-> 
-> can work just fine.
+For example, a volume with 512-byte sectors and 4096-byte clusters can
+report 500101401 sectors, that is 62512675 full clusters plus one
+leftover sector.  Windows sizes $BadClus:$Bad as usual:
 
-Someone (or some bot) might decide you need READ_ONCE() (twice) to
-stop the compiler tearing the reads - which it never does.
+    Data size:        256,051,917,312  (500101401 sectors)
+    Allocated size:   256,051,920,896  (62512676 clusters)
 
-David
+Such a volume is valid and both Windows and ntfs-3g mount it without
+complaints.  Two strict checks reject this stream:
 
-> 
-> Oleg.
-> 
-> 
+    commit c4a8ba334262 ("fs/ntfs3: Add rough attr alloc_size check")
+    commit 20fd9f64c005 ("fs/ntfs3: reject out-of-range evcn in
+                         mi_enum_attr()")
+
+so mounting fails with:
+
+    ntfs3(nvme0n1p1): ino=8, mi_enum_attr
+    ntfs3(nvme0n1p1): Mark volume as dirty due to NTFS errors
+    ntfs3(nvme0n1p1): Failed to load $BadClus (-22).
+
+chkdsk, including "chkdsk /f /b", does not change the stream: for
+Windows the volume is not corrupt.
+
+Allow the one-cluster overshoot for the $BadClus:$Bad stream only.  All
+other attributes keep the strict volume boundary checks.  The stream is
+sparse and its initialized size is zero, so no cluster outside the volume
+is ever read or written.
+
+Tested on a 256 GB volume with 500101401 sectors and 4 KiB clusters: the
+volume mounts, reads and writes work, umount/mount works, and dmesg is
+clean.
+
+Fixes: c4a8ba334262 ("fs/ntfs3: Add rough attr alloc_size check")
+Fixes: 20fd9f64c005 ("fs/ntfs3: reject out-of-range evcn in mi_enum_attr()")
+Reported-by: Jonathan Pitre <jakeld@gmail.com>
+Closes: https://lore.kernel.org/all/CADjMKxV2F-vgD6kVoo58j83p9Cc-xn1U_L6T7V5Y+FNNHaGUNQ@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Svechnikov Stanislav <svechnikovstanislav8@gmail.com>
+Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+---
+v2:
+- keep the original bitmap-based limit for all attributes other than
+  $BadClus:$Bad, relax it only for that stream
+- add Reported-by/Closes and Tested-by from Zhan Xusheng
+- add testing details
+- use thousands separators in the byte counts in the commit message
+- note on tooling: the analysis and drafting of this patch were
+  assisted by AI tools (OpenCode with DeepSeek V4.1 Flash, and Claude).
+  I reviewed the change and tested it on real hardware.
+
+v1: https://lore.kernel.org/ntfs3/20261210195757.9654-1-svechnikovstanislav8@gmail.com/
+---
+ fs/ntfs3/record.c | 37 ++++++++++++++++++++++++++++++++++---
+ 1 file changed, 34 insertions(+), 3 deletions(-)
+
+diff --git a/fs/ntfs3/record.c b/fs/ntfs3/record.c
+index d7785f9e8..ee4c073c9 100644
+--- a/fs/ntfs3/record.c
++++ b/fs/ntfs3/record.c
+@@ -189,6 +189,22 @@ int mi_read(struct mft_inode *mi, bool is_mft)
+ 	return err;
+ }
+ 
++/*
++ * Windows may create a volume whose size in sectors is not a multiple of
++ * the cluster size.  The size of the $BadClus:$Bad stream is then taken
++ * from the sector count and rounded up to a cluster boundary, so the
++ * stream ends one cluster past the volume.  Windows and ntfs-3g accept
++ * such volumes, so tolerate that single-cluster overshoot for this stream.
++ */
++static bool is_badclus_data(const struct mft_inode *mi,
++			    const struct ATTRIB *attr)
++{
++	return mi->rno == MFT_REC_BADCLUST &&
++	       le32_to_cpu(attr->type) == ATTR_DATA &&
++	       attr->name_len == ARRAY_SIZE(BAD_NAME) &&
++	       !memcmp(attr_name(attr), BAD_NAME, sizeof(BAD_NAME));
++}
++
+ /*
+  * mi_enum_attr - start/continue attributes enumeration in record.
+  *
+@@ -202,7 +218,7 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
+ 	u32 used = le32_to_cpu(rec->used);
+ 	u32 t32, off, asize, prev_type;
+ 	u16 t16;
+-	u64 svcn, evcn, data_size, alloc_size, tot_size;
++	u64 svcn, evcn, data_size, alloc_size, tot_size, max_size, max_clst;
+ 
+ 	if (!attr) {
+ 		u32 total = le32_to_cpu(rec->total);
+@@ -310,6 +326,21 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
+ 	if (t32 && le16_to_cpu(attr->name_off) + t32 > t16)
+ 		goto out;
+ 
++	/*
++	 * The volume size is normally the upper bound for an attribute, and
++	 * sbi->used.bitmap.nbits is the number of clusters in the volume.
++	 * $BadClus:$Bad is the exception: its size is derived from the sector
++	 * count and rounded up to a cluster boundary, so allow it to end one
++	 * cluster past the volume.
++	 */
++	max_size = mi->sbi->volume.size;
++	max_clst = mi->sbi->used.bitmap.nbits;
++
++	if (is_badclus_data(mi, attr)) {
++		max_size = ALIGN(max_size, mi->sbi->cluster_size);
++		max_clst = max_size >> mi->sbi->cluster_bits;
++	}
++
+ 	/*
+ 	 * Check start/end vcn.  svcn == 0 with evcn == -1 (U64_MAX) is the
+ 	 * sentinel for an empty non-resident attribute (no allocated
+@@ -338,7 +369,7 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
+ #endif
+ 	} else {
+ 		/* Check out of volume for normal attribute. */
+-		if (evcn != U64_MAX && evcn >= mi->sbi->used.bitmap.nbits)
++		if (evcn != U64_MAX && evcn >= max_clst)
+ 			goto out;
+ 	}
+ 
+@@ -370,7 +401,7 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
+ 		if (attr->nres.c_unit)
+ 			goto out;
+ 
+-		if (alloc_size > mi->sbi->volume.size)
++		if (alloc_size > max_size)
+ 			goto out;
+ 	}
+ 
+-- 
+2.56.1
 
