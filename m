@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797095512;
-	b=f+Ka6pzUji3us1iTeziJ0uMCf4ycgd5Lrz0IIecZnnsPBi81YCPCGiCah+2j20WD15Pj
-	 WaxQlnjMhJ1tDsr38ZUrRuYC6uPq8hHRNAeexU1UXk0C8mGwjQVUVAUdBH4tLAH6PdKJ8
-	 JL+XZ1VYwL6kosbEvFyZVASAkR8aR+AxM0QLb6urZpoM3V4Z4v6RtDIJK3ZCfTwWQbDZS
-	 EoKodmhAdNf3qUW4j8/UD/QSRiB+QF2agoyMrMIXmN9Z6f8+e0rF7fBWibQKYAvv26qvJ
-	 o4hkezOHAY8njl38WO+MeCHF1gzo+z60aauETnWdOWy4/8SYNkAoRP3kFIk3mzsSaYA==
+	t=1797095608;
+	b=0I1u8Yj43hdsyexCXIKRxHs0ZqIbTX80HliWrA16qBKgPiUzjVvIphAD2alUO1Wj8Lse
+	 oRTe2PmH73Nmv9ManWyMB2Fjz6rFruGWF431bylJkYHZ40wGTvB1njGLENWK6h4b6LNow
+	 fQaUZTIOhTH14eJguk3tzCIzwTcrtpRBaK8vztSSlZq6bxe8eYaBAUrH1BhP94xZVh2gr
+	 O5Dkwq5T+s9ODN5Kj9sq4xnXxDiAY2EXeAzgqhsqQGSPA9chaU0NOynENnfxd41B4OewI
+	 KtKwESlMQEJhY/p9/Kle30tVJUYjX13EmHPNvzTL4AumkTgeR8CusvMX3J7W8Z+I+Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797095512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797095608;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4gHW3EaALXFrcUN1du+NBbdQ59bAkWa6xA/AUUfwAJk=;
-	b=MCDvZoexaExgYcReaVzqgzHUTSz/hBvz0NMMr6Q25mr+kxGrfIrmSWIHa2REunt3TvjU
-	 H8qaxkkvUceRUecG3prprgN8A617kmECw0Y+M6MK5OZqzTy4hKJEFCK+E1OMTyOv034cm
-	 XJBiRp6XR6tYIhK6ago/HuvNRDN85/2DB2FdYJSb52QjJSLozj1FbrBX1baBg3BLKL3qp
-	 YFvBGrJ8EKQAiZgz+pDldPkNstZeteX0aHG5wp9o/othB11IzKvm+kTpKUA8JPN7jXBtu
-	 j4ihKbdhPSvbO5scQ7Sx0zxWC0WX9LoXMaC321/yddZklcF+15+s5sNAuCX9t47ncwg==
+	bh=+wc/gT7/owW/vmUEWLpTuKufuG/Nor17ElBhDh6R/zQ=;
+	b=RrYtMA16X9vAPZAUXpwIjJqZ8CZjv0TFitmjBkE+zatj276Uo+s/RgkulDPNyDGltZ2D
+	 N9ADd2DkQWPX/wLk9bj98+5SNt3Nf4PTBpnIVMbVI8qnPrBztfZhOMFzPTytYKHKh+HmO
+	 ZPXBAm6xzmILQDZvLYsa0aysBZwpcWzHhso7lbysGX43o553HtzoK7LPb/+CGIq+4JPG3
+	 e0xxP3feQ1HSArHUwk1sqxCVDwgjKulmTdGqVKHxV2SVv8OJEieXctPQKnHeTvr1P0jB8
+	 KN2sVYlyA7T/KIEyxzlScTMKJmxvJ8Vi8MrvjmD9ZWIt++XyJ6zkiClGPzO8Sw3TkSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O4dA5M4B;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JldW1qB4;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A46C606A31D
-	for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 17:11:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A46C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A58A1606A325
+	for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 17:13:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A58A1606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O4dA5M4B
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38190551625so2957979eec.1
-        for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 09:11:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JldW1qB4
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-387486ad5abso3616767eec.0
+        for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 09:13:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797095512; x=1797700312; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797095607; x=1797700407; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4gHW3EaALXFrcUN1du+NBbdQ59bAkWa6xA/AUUfwAJk=;
-        b=O4dA5M4B9GxF6XT+so4NeP1I+SqEzV6fl/98j1WLHwv3j83kLwCLKNcqSK+Xda5wm6
-         szYzdzbPZ1Se+Vhr0sPsTTmU8Lp3kEERBS76CW+N9+8Rv8hB14cySTo7ONnTMBJmyn1W
-         W/nLq0nIxJWoyD2m7ajD1IT1Whz5Y20KkF4RmVzSGaz7uyB/eJz3qD3FH6e6FuxzOY79
-         oKEWMjHtugGZeUuQJFTyjl4WejfI9gQgOLxgBsW0sfJO2T1cH9MYCLPfZ8U7piKVabEf
-         J4/6C3H4FyIo7Q7a/HJ59l/ugGeymmrVSodWdNrGaTh/MdJBJO+qNZorkUgRmTMZEtYk
-         X4Lw==
+        bh=+wc/gT7/owW/vmUEWLpTuKufuG/Nor17ElBhDh6R/zQ=;
+        b=JldW1qB47tr6hKvkdRZMVTE+tGl+C6j+ZbrJLWk0tDATVLD3pUlEmHxxn4/jds1xEG
+         mW7TEjoK/sjuqVMgLxiAQwQG2wL/EfLWxXvfKTJqKpx2TWPFZTmBrjfTyT3adLNmTLyY
+         OteGxvtphB9w8P5fLVOXyQInnJwqYvPJJc83SxPDLYLc9XOat5Z6uOEpLYG1L055Px1h
+         uimoOO46QY6WrGGaEKXGzl1g8eMFjSQNHrYiUObTCzin7Bd2JP2d/Rov+VSdp0QPz3Jw
+         UKa6FTzJuvTOZNAIiT4G+i/t4Qi6vTT3XSLE4ZK1nNtKc4xcvXtvYV5p0Zz0HBTDtUEW
+         /6HQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797095512; x=1797700312;
+        d=1e100.net; s=20260707; t=1797095607; x=1797700407;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4gHW3EaALXFrcUN1du+NBbdQ59bAkWa6xA/AUUfwAJk=;
-        b=KSLReba5PCKisxt6EBohTiWuI7tqrachSxaZL9LzgnT4Z/9o4+7PAn8BqTWjYNpZwk
-         06OsgrqnZM0FdAa1XLToDc4u6q1BSP3X0YbFliSsg+5fO1Da6guGe9uW+jl4uXfW/vq+
-         41CmoUhq4PhOwwJVxrIzGxjqwmEN7OzBA/gP17Y+YZ3jSHT2Xl8sG+YJrPSFHvZM5MNN
-         Ix5rtCfQ9yjMe2T5rcjMudgVbSyyF5ojCKSIuaJqeZemRBQqsmenbqQbbt9s/Xwr2nMR
-         0SOmpTdpGsR0nNdXKg7LIt7aMgUmUlePLYVniwjlj1RL380hondyZyRiDrC84OjK+hi2
-         G/vQ==
-X-Forwarded-Encrypted: i=1; AL+hErEwtzykEmlliPBABTNKavnb77Q+t3igHlu0WD+h5EfaD+PbIKpmEMtEt/1MbT0oYttZ5iRuXn9+5/28Q3rd@vger.kernel.org
-X-Gm-Message-State: AB4q+uGA3d9h/OC/rP90FB8WVnlf5vVjReC7Sgx+dIETmHLCEnn/IIur
-	G1GYfG2xMvalD36ZrqTEDnkfbc3/qHFRlV0DXqMKDct6Fh+6VSLuS5ob
-X-Gm-Gg: AZFdTZfZfs/okF++o5Q9YSQyCFT1qoipBetOpaed6zwmLhTj/DdU8GfPiqszTzu3Mn0
-	ED+GACg7JcnycILeOwoLDlRlRovtpQr2atKCND3L1k907et5x2iG2zST4IZHM0qJRKN4EQRWGn+
-	LUmvmoDuyM7976RVcxAWv2cX8ov+FHOaQoHOCg+1IRVAAkOz4cBhA7fJ1SBQH4sJkPffuLvKSEM
-	pm/1svMSK2BvoFX59Qnn3CTZMwP6IyBY5Dbqk6qAVPC9lNXo99pD0qwayVxkTlTpeF3rMfYH8NU
-	X0Ez7wenw3uoWSsbyal5U3taSqMjoNp/+vKq65fQU2Eq0Vwbu6msVexI1jCnJD/QnXnOsieMFQm
-	/OaVatvawDGmOXNdnwqF7/M8uk09v7F/SQXJwlja7SOSXqlmUyJhS0SH7Pcw9Im2Vd6EruELUGE
-	U1NbBK1zWKcA5IfdrVrtmXiIXkudN2r0IGpW4tYFjVqIg/4VDNm8hM0cnMhnnNkyOpyav6OMnHb
-	yw13F6pUM4Mx11NoxCmAvDvFcU5A4HRfr1fuPJxtlMxvP4wsFdIWt8hjsoxUl7li4AG1dLiXwM3
-	wlbm6++KXNkY8U2zvLq3EURoJT2dZPyzEf2jIvks65EU
-X-Received: by 2002:a05:7301:60c:b0:389:ebb6:7d48 with SMTP id 5a478bee46e88-389f6413c5emr2378832eec.22.1797095511521;
-        Sat, 12 Dec 2026 09:11:51 -0800 (PST)
+        bh=+wc/gT7/owW/vmUEWLpTuKufuG/Nor17ElBhDh6R/zQ=;
+        b=pLmYs6oi6UjCtm+wRyfT23L7oX+/56YBtPZ7sXRLY5UhO1hIGqgoTTqS7XUTz604NW
+         gU7TeteSYm6zHSMgENsa7QjNhwynF0LB+Bi9WQV6h0X7EkEDxm7v6uRZrJJKImGjaWNK
+         ruljyb6FRyBSPuRYQuEYl4u9XIXNr0jvG4oU0lFK/dyBnLSi9PG2OnWYDXi4WUkYftgo
+         LtkRWfYrSmwHmqFSywPQrltARv3nxf0yhFR22Z9tnPJtP8BOS3cVasDU6o1puDl0aqqR
+         h/o0e9VI3gx5lgrVBuxLKWrZeTtHOO9BnY5kBJ+uwXtwMvJbBKfxkXwUjYKBi9wwSfm1
+         xVug==
+X-Forwarded-Encrypted: i=1; AL+hErFf5mBs7Vpgq63pyotogJFaI+zlaW1slpOPC96CV1v7C10DOJ4W7RzAl677cy7JkHnc3qmr3uWV8+OGF6Tf@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYnLle6gj/8fwsfBl8VPjXLTtXJkreh8KxlSeeUJ4fleAk5dGh
+	8rMroZRTAZ+NbJs7873D1qLUBE9rqBHFM2SCzx4e3O951Go5Shj+WLAX
+X-Gm-Gg: AZFdTZcKcIBnxNSCABUWvc76soHWBnHqrY9GBT6+owKEzHzjBf2dHnNDMZySBEZyQs+
+	3fx6AWGiCajx63GRGA3qh7nLshLtxGjR+riu6NexVYrJ9222ZoiZxmiRvShmEQeXD/v2dlNE1FK
+	rL3OVWnG8mkE4Q+nMeCuEC7jextMVWN1XNe7u+XkAXMavucOhw1JJ4vC411OlcKYrKjBY1F6E9x
+	+3Zdb8tOy5TMsdMufr0+2KM4YqClb1IMBuZk3INBfz779OECG00RJDm03HSZRr/e20ysyD2iVJF
+	d/3Nzo5y+gCHzEUlEyRPURbiYuetPn7Y+h5cDbSwmdEFuFrYBUecgqkkdWWPG4CnoY5KE2fHV43
+	JImm+mL29kzk+Zs/o86YoX5jt4ML7vigERPe41DShdIrpFjEmXUVCuZweSKGEViF7IVEnOEmdMF
+	AzuNh1YAc6XX0u1XiatOBrZMmiqauvfTErqdXk0c5r2dYkitRVLDo/6vOq5JHXkdX66HU66PE5h
+	Fi2jJ68rMT4ILyaRHRswGP9sq3i50juGVH6rN0FXeP0xdN5GGasLSrfGQZL/PP3PAlTcx2sQ9ZW
+	tUFDHfAKGNq2mGk+39RUbATm6+jzOz5FoLvZgJHJpMfp
+X-Received: by 2002:a05:7300:1911:b0:387:49fa:acd with SMTP id 5a478bee46e88-389f648ef1amr2735080eec.41.1797095606744;
+        Sat, 12 Dec 2026 09:13:26 -0800 (PST)
 Received: from localhost.localdomain ([61.255.248.240])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm10244515eec.3.2026.12.12.09.11.49
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm10244515eec.3.2026.12.12.09.13.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 09:11:51 -0800 (PST)
+        Sat, 12 Dec 2026 09:13:26 -0800 (PST)
 From: Song jeonghak <thdwjdgkr123@gmail.com>
 To: Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
@@ -88,9 +88,9 @@ Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
 	linux-kernel@vger.kernel.org,
 	syzbot+2bf21610eea63cb2ce93@syzkaller.appspotmail.com,
 	Song jeonghak <thdwjdgkr123@gmail.com>
-Subject: [PATCH v2 1/2] hfsplus: keep a corrupted volume read-only on remount
-Date: Sun, 13 Dec 2026 02:09:14 +0900
-Message-ID: <20261212170915.92524-2-thdwjdgkr123@gmail.com>
+Subject: [PATCH v2 2/2] hfs: keep a corrupted volume read-only on remount
+Date: Sun, 13 Dec 2026 02:09:15 +0900
+Message-ID: <20261212170915.92524-3-thdwjdgkr123@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212170915.92524-1-thdwjdgkr123@gmail.com>
 References: <20261212170915.92524-1-thdwjdgkr123@gmail.com>
@@ -105,104 +105,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 8ad2c6a36ac4 ("hfsplus: validate b-tree node 0 bitmap at
-mount time"), hfs_btree_open() forces the volume read-only when the map
-record of a b-tree is invalid or does not mark the header node (node 0)
-as used.
+hfs_btree_open() forces the volume read-only when the map record of a
+b-tree is invalid or does not mark the header node (node 0) as used. As
+in hfsplus, that decision is only kept in SB_RDONLY and
+hfs_reconfigure() does not check it again, so "mount -o remount,rw"
+makes the volume writable.
 
-That decision is only kept in SB_RDONLY. On "mount -o remount,rw",
-reconfigure_super() replaces SB_RDONLY with the value in fc->sb_flags,
-and hfsplus_reconfigure() does not know about the corruption, so the
-volume becomes writable. When the b-tree then needs a new node, the
-allocator can hand out node 0 while the header node is still hashed, as
-with the syzbot reproducer:
+When the b-tree then needs a new node, the allocator can hand out node 0
+while the header node is still hashed. hfs_bnode_create() returns that
+node without taking a reference. On a volume with a damaged catalog map,
+a mkdir hit the BUG_ON() in hfs_bnode_put() that way:
 
-  hfsplus: new node 0 already hashed?
-  WARNING: fs/hfsplus/bnode.c:642 at hfsplus_bnode_create+0xa8/0x2d0
-   hfsplus_bmap_alloc+0x45d/0x4b0
+  hfs: new node 0 already hashed?
+  WARNING: fs/hfs/bnode.c:491 at hfs_bnode_create+0xa8/0x2c0
+   hfs_bmap_alloc+0x486/0x4f0
    hfs_bnode_split+0x4e/0x4c0
-   hfsplus_brec_insert+0x104/0x500
-   hfsplus_create_cat+0x212/0x6b0
-   hfsplus_mknod+0xea/0x1f0
+   hfs_brec_insert+0x104/0x4d0
+   hfs_cat_create+0x3dc/0x4a0
+   hfs_mkdir+0x5b/0xd0
+  kernel BUG at fs/hfs/bnode.c:536!
 
-Remember the corruption in a new HFSPLUS_SB_CORRUPTED flag and leave the
-volume read-only in hfsplus_reconfigure() when it is set. Check it before
-the force option, which only skips the checks for locked and journaled
-volumes.
+Remember the corruption in a new HFS_FLG_CORRUPTED flag and leave the
+volume read-only in hfs_reconfigure() when it is set. Also set it for the
+CNID count check in hfs_mdb_get(), so that both mount-time corruption
+checks are handled the same way.
 
 Claude (Anthropic) was used for the root cause analysis, the test images
 and scripts, and drafting this changelog.
 
-Fixes: 8ad2c6a36ac4 ("hfsplus: validate b-tree node 0 bitmap at mount time")
-Reported-by: syzbot+2bf21610eea63cb2ce93@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=2bf21610eea63cb2ce93
+Fixes: b4160f6325a8 ("hfs: port HFS+ b-tree bitmap corruption check")
+Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
 Signed-off-by: Song jeonghak <thdwjdgkr123@gmail.com>
 ---
-v2:
-- rename HFSPLUS_SB_BAD_BTREE_MAP to HFSPLUS_SB_CORRUPTED and make the
-  message in hfsplus_reconfigure() generic
-- shorten the commit message and move the test details here
+v2: new patch
 
-Tested in QEMU (x86_64) on for-next, with a volume of 301 files in which
-only the node 0 bit of the catalog, extents or attributes map record was
-cleared. Without the patch, "remount,rw" makes the volume writable. With
-it, the volume stays read-only after "remount,rw", "remount,rw,force"
-and a remount following "mount -o ro", the image is unchanged and all
-files have the right checksums. The warning only showed up with the
-damaged catalog map. An undamaged volume can still be remounted
-read-write and back, and fsck.hfsplus reports it as OK.
+Tested in QEMU (x86_64) on for-next, with an HFS volume of 301 files in
+which only the node 0 bit of the catalog or extents map record was
+cleared. Without the patch, "remount,rw" makes both volumes writable and
+the catalog one hit the BUG above. With it, both stay read-only after
+"remount,rw" and after a remount following "mount -o ro", the images are
+unchanged and all files have the right checksums. An undamaged volume
+can still be remounted read-write and back, and the damaged ones can be
+used read-write again after fsck.hfs repaired them.
 
-for-next rejects the syzbot image at mount since d4821af67733 ("hfsplus:
-reject special files larger than their allocation at mount"), so I ran
-the syzbot reproducer with v1 ported to next-20261130: the warning showed
-up in 3 of 3 runs without the change and in 0 of 5 with it. The trace
-above is from those runs. Compared to v1, the code only differs in the
-flag name, its comment and the message.
+The CNID count path is not tested: hfs_mdb_get() fills the counters from
+32-bit fields, so they cannot exceed U32_MAX at that point.
 
- fs/hfsplus/btree.c      | 1 +
- fs/hfsplus/hfsplus_fs.h | 1 +
- fs/hfsplus/super.c      | 4 ++++
- 3 files changed, 6 insertions(+)
+ fs/hfs/btree.c  | 1 +
+ fs/hfs/hfs_fs.h | 1 +
+ fs/hfs/mdb.c    | 1 +
+ fs/hfs/super.c  | 4 ++++
+ 4 files changed, 7 insertions(+)
 
-diff --git a/fs/hfsplus/btree.c b/fs/hfsplus/btree.c
-index 0a9b32d5c5bf..3c6f185adc76 100644
---- a/fs/hfsplus/btree.c
-+++ b/fs/hfsplus/btree.c
-@@ -412,6 +412,7 @@ struct hfs_btree *hfs_btree_open(struct super_block *sb, u32 id)
- 				sb->s_id, hfs_btree_name(id), id);
- 		pr_warn("Run fsck.hfsplus to repair.\n");
+diff --git a/fs/hfs/btree.c b/fs/hfs/btree.c
+index 21ab54585889..d26ef7f0b82f 100644
+--- a/fs/hfs/btree.c
++++ b/fs/hfs/btree.c
+@@ -269,6 +269,7 @@ struct hfs_btree *hfs_btree_open(struct super_block *sb, u32 id, btree_keycmp ke
+ 			sb->s_id, id == HFS_EXT_CNID ? "extents" : "catalog", id);
+ 		pr_warn("Run fsck.hfs to repair.\n");
  		sb->s_flags |= SB_RDONLY;
-+		set_bit(HFSPLUS_SB_CORRUPTED, &HFSPLUS_SB(sb)->flags);
++		set_bit(HFS_FLG_CORRUPTED, &HFS_SB(sb)->flags);
  	}
  
  	hfs_bnode_put(node);
-diff --git a/fs/hfsplus/hfsplus_fs.h b/fs/hfsplus/hfsplus_fs.h
-index dd8f7179431a..db9ea81f6f89 100644
---- a/fs/hfsplus/hfsplus_fs.h
-+++ b/fs/hfsplus/hfsplus_fs.h
-@@ -187,6 +187,7 @@ struct hfsplus_sb_info {
- #define HFSPLUS_SB_NOBARRIER	5
- #define HFSPLUS_SB_UID		6
- #define HFSPLUS_SB_GID		7
-+#define HFSPLUS_SB_CORRUPTED	8	/* metadata corruption found at mount */
+diff --git a/fs/hfs/hfs_fs.h b/fs/hfs/hfs_fs.h
+index a07675e29fe6..7f4c53282be6 100644
+--- a/fs/hfs/hfs_fs.h
++++ b/fs/hfs/hfs_fs.h
+@@ -143,6 +143,7 @@ struct hfs_sb_info {
+ #define HFS_FLG_BITMAP_DIRTY	0
+ #define HFS_FLG_MDB_DIRTY	1
+ #define HFS_FLG_ALT_MDB_DIRTY	2
++#define HFS_FLG_CORRUPTED	3	/* metadata corruption found at mount */
  
- static inline struct hfsplus_sb_info *HFSPLUS_SB(struct super_block *sb)
- {
-diff --git a/fs/hfsplus/super.c b/fs/hfsplus/super.c
-index 71ca14cef3c4..895b317f22cd 100644
---- a/fs/hfsplus/super.c
-+++ b/fs/hfsplus/super.c
-@@ -566,6 +566,10 @@ static int hfsplus_reconfigure(struct fs_context *fc)
- 		pr_warn("filesystem was not cleanly unmounted, running fsck.hfsplus is recommended.  leaving read-only.\n");
+ /* bitmap.c */
+ extern u32 hfs_vbm_search_free(struct super_block *sb, u32 goal, u32 *num_bits);
+diff --git a/fs/hfs/mdb.c b/fs/hfs/mdb.c
+index d17d7f9ac4f5..1512515cdebd 100644
+--- a/fs/hfs/mdb.c
++++ b/fs/hfs/mdb.c
+@@ -238,6 +238,7 @@ int hfs_mdb_get(struct super_block *sb)
+ 	if (!is_hfs_cnid_counts_valid(sb)) {
+ 		pr_warn("filesystem possibly corrupted, running fsck.hfs is recommended. Mounting read-only.\n");
  		sb->s_flags |= SB_RDONLY;
- 		fc->sb_flags |= SB_RDONLY;
-+	} else if (test_bit(HFSPLUS_SB_CORRUPTED, &sbi->flags)) {
-+		pr_warn("filesystem is corrupted, running fsck.hfsplus is recommended.  leaving read-only.\n");
-+		sb->s_flags |= SB_RDONLY;
-+		fc->sb_flags |= SB_RDONLY;
- 	} else if (test_bit(HFSPLUS_SB_FORCE, &sbi->flags)) {
- 		/* nothing */
- 	} else if (vhdr->attributes &
++		set_bit(HFS_FLG_CORRUPTED, &HFS_SB(sb)->flags);
+ 	}
+ 
+ 	/* TRY to get the alternate (backup) MDB. */
+diff --git a/fs/hfs/super.c b/fs/hfs/super.c
+index f4983e39daf5..3aab71023c88 100644
+--- a/fs/hfs/super.c
++++ b/fs/hfs/super.c
+@@ -135,6 +135,10 @@ static int hfs_reconfigure(struct fs_context *fc)
+ 			pr_warn("filesystem was not cleanly unmounted, running fsck.hfs is recommended.  leaving read-only.\n");
+ 			sb->s_flags |= SB_RDONLY;
+ 			fc->sb_flags |= SB_RDONLY;
++		} else if (test_bit(HFS_FLG_CORRUPTED, &HFS_SB(sb)->flags)) {
++			pr_warn("filesystem is corrupted, running fsck.hfs is recommended.  leaving read-only.\n");
++			sb->s_flags |= SB_RDONLY;
++			fc->sb_flags |= SB_RDONLY;
+ 		} else if (HFS_SB(sb)->mdb->drAtrb & cpu_to_be16(HFS_SB_ATTRIB_SLOCK)) {
+ 			pr_warn("filesystem is marked locked, leaving read-only.\n");
+ 			sb->s_flags |= SB_RDONLY;
 -- 
 2.43.0
 
