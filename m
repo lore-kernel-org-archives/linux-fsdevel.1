@@ -1,58 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168028;
-	b=5KpS0lNLzcBbBc5v+iDFsKtC8+bSqtxIDeI0G9J+7KpmvW6qJYQhkVBQw+X3p3YP0g8B
-	 BwjT47RQM5dJCrbYSbu2kAgfHYpNMkKX47ZoHNgR1EcLunDwwYHlGKb7q78QANDJKcw1u
-	 bBB0NMe/L8idDDrYOyU0oJhHjNCjYaIbS0Eaw4zpQ5ZvCUc6mM8s464IKa19TN0ZXuUv3
-	 TZgEp/4GOps5ihkjKqKZ+d79GBN2k4HPxIJJyoKNBf+jufLvynZLSqQTZln8JKxCmc79U
-	 2DeRs+6/cBAp5muDj4yQviWs3KFR/96oQKDsN7DPFN+wuvCP6CgqjAX5Ts4h89Fob8w==
+	t=1797171362;
+	b=zOTDn1eaVnHWR4oTymlGif7XWlHJU7wRzAItJTGl2EM88xO7g+rw1SYeYYMYe/dhuVb1
+	 TlYUFu/r2BupRuNP8Hlwj44raHpFNYq5HoEKNre22Sbk6o2tvCL/dFMscT6S/PAjz5BW6
+	 NfrMzCGqpXnR5ynUKiXxPqViEHC8FLJNiXU9boc2NrX1nvia2h5gIXHQ02PFM92YuA+9j
+	 6MBnm6fY6Q5n6O/w57Eq5Y5tRP6un9DmpzOGhHrllvq79QPLImWFOP/OnFxSNJLQifJSN
+	 WjZLjj0JRuh/eiwTDj+DtvwgOdY8Wb2arXVxxKcbKMjgGDMx0Iy+/wHtu+RvwvCeFeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168028;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pl4Sb2RLmnW6GHfkD7cVC1HFiNl7HDxuDRr/8B/V+pM=;
-	b=czOLDJG6I2NQPUAEIdZC81n6maMI02VaTaDfDj+Y7sVHTIdXrkpeB5xOija9NbuJlGzF
-	 LfcHcfPaRMbFRbBF7+D+jGIY3Q/UPaG93ZB8xoLbRzcP6T+/AdOjaiWiLaQoOxDvhrIm2
-	 Ma8tDuAqB2LUysxDnfPHVmFa3EH1zc+794uYXVXN3R8FYpvzBNAyFVdCk2ZAIAQrH6eMl
-	 3/QibweRJXKalsjz7PwcMpu0a/dUkIE31Jd0fVrOd/EAeDM+hCTsFojW7f7GXmjNGXvkZ
-	 TmyXaTfOruj1iEEdi7Ds86rjumvizGFCA8wabOTRIscAo2/M9k8fLZ/iGQph7voJKtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171362;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=O3RjvmXfW2SQBCcuEqin80qDsLnrGbqzZ1R//pjmrRE=;
+	b=SWk7k+0ipN3YT8raDmSvd5LB/AK4bB5iowCa0xpjFQgIhnNUFzmE533a9V9w1xw6QUjO
+	 yYK+C3PKGVKwZGcp7mfetIdUEe1hGRotGsmnytWbKTM4hoVZwU6zf4dsuSFoUq9fB6rvn
+	 UbVEdh3mzp7v53ll27ua5q91YiNG9Q2LaG/Nh+9CgbB54rbZ2ICjF3hBOsUs1JAghbXpj
+	 dOJt4XR9512oTu3x5N7L5UtuXsNNeS7Kg837lebTStft6mHNZ9y0XwJr94t124sx4MFIn
+	 DgPRDocjE0/IFKSkfevRtiGSfI2c3mzzWSRuL8LmweubB9u/ZnE9yQnyZKkJHzn/T4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mRVQJ+Ac;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FIrZ6372;
+	arc=none smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E005606A32F;
-	Sun, 13 Dec 2026 13:20:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE31606A329
+	for <linux-fsdevel@vger.kernel.org>; Sun, 13 Dec 2026 14:16:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EE31606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mRVQJ+Ac
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 243191F00936;
-	Sun, 13 Dec 2026 13:20:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168027;
-	bh=pl4Sb2RLmnW6GHfkD7cVC1HFiNl7HDxuDRr/8B/V+pM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mRVQJ+AcR1wMuwgTvV6EjntpOu9RXKp/mnPHS5tdPWUGT2ndCMwb1GNPsRGnvx+3P
-	 FksBUeql9tEjyutK4DWZRa3K5lWQv0JFkL47ZPNeD4J3j4DMzqCARnD6V7OYO0fofw
-	 B612Prof7bkUReSDpWIER5lS9tINvINkBj+q7IsEzauCwgoT9Dt/SUgkgr7QDOc3hy
-	 +dBFybLumeL1jvx89qWcGWfAQtRR0fKgR8tQ0Een6pjkPC8EnJMvGsNt+pzoQCuc3S
-	 uDDFc0xYSibDQJgA+NzHUBDFAdm+8/LZ5dkTnIIQJ3R22aOkOrrWJMboe2xF2yDerY
-	 Lw8JbDfWbNEeQ==
-Date: Sun, 13 Dec 2026 14:20:21 +0100
-From: Alexey Gladkov <legion@kernel.org>
-To: dev@nkraetzschmar.xyz
-Cc: Christian Brauner <brauner@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FIrZ6372
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so1122584a12.1
+        for <linux-fsdevel@vger.kernel.org>; Sun, 13 Dec 2026 06:16:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797171362; x=1797776162; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=O3RjvmXfW2SQBCcuEqin80qDsLnrGbqzZ1R//pjmrRE=;
+        b=FIrZ63728aGWtr+UlrUZzlfq5xD3tEAtKUKlFM+RqIfcB9wPm3KB2pjE3qLGcUN/NQ
+         vmy7QwpR1tx+EirMwXr0XCQzygzLB7x5d500+T14jHvfmh8PdmaideLakRgHgW2AzYm5
+         MImD9RzhxZPzPBJv8qKhRKu2aToD3PVfY8BwmgSOwk5h1zqksY2ERIez5tkHk/SCFpYa
+         4+x2IEUeCNq4F/VoZAhJAd0Q2ANK4B854wbfqbT9Kq+/UHVSncHwIZ/YN3nEaKgdDX9D
+         tDWeDt+vOA6vJq86i/TJjZD5HQXJEfysZIcsFeuGfi7zShGSJchCq4kY8Vca6aLFqwId
+         ssfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797171362; x=1797776162;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=O3RjvmXfW2SQBCcuEqin80qDsLnrGbqzZ1R//pjmrRE=;
+        b=TS7q2d7w+cG3LtZirmseuIERIsgmDcMBZ46kw7Dcy2vsNXw6RCxix35mJ1NwkyCM81
+         ebcFM2iLkNGOH8tBw0XnS713kBSvBFWo1IREsNrMiDlTKbau3PYiezZdRvcIPJMOi6La
+         vF82XK4JTL7VtlzhJIz0rhasNn6a4QY+AIF888Kb0A5G5liGgLvGMKFMLcMhjSksHEvx
+         Flsq+UPNE2GAV9c/ug1Vs60N7d0OpJuoVMGWb17mhzlp8muc6DHr/DIgkKH2Vc8vOMgh
+         6oxDyGGsJfDQG/pgx+mZ6bol1Pi8AsfDcFlmRn1NkNAXic9J9/cK/42pfUasbz/o3114
+         uTuA==
+X-Forwarded-Encrypted: i=1; AL+hErHTJZha6OCLr1htQgxE/TiItjnsSwYDpllh74+Gk+n8xm5sCbiXnB6XDLbHQcpPGMYUXTYR+WWXpNr1kTRU@vger.kernel.org
+X-Gm-Message-State: APuU4Z+HNdqEzGOWnwVZp3/qTvu8CJgZTfBxUTMcymxrxNXeQeLP6+e4
+	QD9NwiG9ULgTMCz0pbQ8G8S5+QPNiVRup+hd8T/Rn1JJWLzKZRjj4zmg
+X-Gm-Gg: AZFdTZfjyHmnvOQQLQhQ/lB3TTvpoF20eErS4LwWatCGcsJ/h8GTt14UG0dVEFt6mDS
+	X6MSyVLOQM2C0h+etAjkiQpqZb/jK7gU1y8Q4XVpBXyAq4ca713atVI7yV1amy2jK4uBxhn9hQR
+	3bLT8b/TV5qQdcGFhCN/x+a8GPsllk0CuNXstxr9Zfsum9NSCggWRzbduLgDdaWLl56j4cZkxxB
+	YzYQBCy+7BsC2ed23RnMD+NtYSXp29YCzJB1ZqdH2huthrHcCq4E8w6CPnYHD8Eibri6hNe+xAg
+	KemMipUqHUVVI2Cf8mDQq5R3ksydfeRPgDOLv84hyFwzBpUDZ28WOAlh8iHf+Y8NearIqMaQCmL
+	7ORrzfZq6OiogtolZ+6W6YKWyKw5XGdCFUpe2KjB76iokwuv7YUNyqy8o34AwSRyynQxLDQisyg
+	btaSPZumSXZ+5sJW8q6zlMOmkZ98+6tY8YsnWWJvSYZG0Af80i6uiipGbWLiFGup3p1B/MhLNxc
+	MkKiZfZVnnegzo8/B0kEN/ee71tIGKsavV2/HTsTk97wLOoD1BaYgX7WwupVZ9myu+2vKO/L/4V
+	1mTon0BkIauo3UKZCrvtPwTUDxW4OHHvtw94/s7/FyhiEFSR
+X-Received: by 2002:a05:6a20:c894:b0:3eb:818f:619a with SMTP id adf61e73a8af0-42341610f84mr2729481637.33.1797171361608;
+        Sun, 13 Dec 2026 06:16:01 -0800 (PST)
+Received: from localhost.localdomain ([2a09:bac5:55f0:18be::277:27])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbc0064csm1064696a12.28.2026.12.13.06.15.49
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 13 Dec 2026 06:16:01 -0800 (PST)
+From: Ding Feng <dingf3ng@gmail.com>
+To: Christian Brauner <brauner@kernel.org>
+Cc: "Eric W . Biederman" <ebiederm@xmission.com>,
 	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Dan Klishch <danilklishch@gmail.com>,
-	Aleksa Sarai <aleksa@amutable.com>,
-	"Eric W. Biederman" <ebiederm@xmission.com>,
-	Alexey Dobriyan <adobriyan@gmail.com>, Kees Cook <kees@kernel.org>,
-	Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org,
-	containers@lists.linux.dev, linux-api@vger.kernel.org
-Subject: Re: [PATCH RFC] proc: allow creation of placeholder entries
-Message-ID: <ax6blSNjc8TbQmOI@example.org>
-References: <20261210-proc_placeholders-v1-1-ed4024f8b4e3@nkraetzschmar.xyz>
+	Jan Kara <jack@suse.cz>,
+	Kees Cook <kees@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Anna-Maria Behnsen <anna-maria@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH] ucount: tell a failed allocation from a reached limit
+Date: Sun, 13 Dec 2026 22:15:40 +0800
+Message-ID: <20261213141540.86693-1-dingf3ng@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -62,584 +120,342 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210-proc_placeholders-v1-1-ed4024f8b4e3@nkraetzschmar.xyz>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 12:10:43AM +0100, Nikolas Kraetzschmar via B4 Relay wrote:
-> From: Nikolas Kraetzschmar <dev@nkraetzschmar.xyz>
-> 
-> Commit 05dab768fc2d ("proc: handle subset=pid separately in userns
-> visibility checks") allows mounting procfs with subset=pid even when
-> no fully visible procfs instance is available. While this makes it
-> possible to mount procfs for a new PID namespace inside an unprivileged
-> container, it has limited utility for nested containers because it is
-> missing commonly used files such as /proc/meminfo and /proc/cpuinfo.
-> 
-> Add a new mount option placeholders that can be used in combination with
-> subset=pid to allow userspace to create empty files and directories at
-> the root of a procfs instance to serve as mountpoints.
-> That way a more usable proc instances can be constructed from subset=pid
-> plus bind mounts for things like meminfo and cpuinfo from a different
-> existing proc instance.
-> 
-> Placeholders do not provide access to any kernel interfaces, so this
-> does not bypass any visibility restrictions. But it does allow constructing
-> a procfs for a different PID namespace while keeping selected non PID
-> entries that were already accessible through an existing mount.
-> 
-> Also allow the creation of symlinks on the procfs root to create entries
-> like /proc/mounts and /proc/net pointing to self/mounts and self/net.
+inc_ucount() returns NULL both when the ucounts cannot be allocated and
+when a limit is reached. Its callers take NULL for the limit. So when
+memory is short, unshare(), clone() and open_tree(OPEN_TREE_CLONE) can
+fail with ENOSPC, and inotify_init() and fanotify_init() with EMFILE,
+although no limit is reached. The man pages give ENOMEM for a lack of
+memory.
 
-A few years ago, I tried to implement /proc/self/meminfo (and later
-cpuinfo) or to create an allowlist to extend the subset=pid option.
+Return ERR_PTR(-ENOMEM) or ERR_PTR(-ENOSPC) instead, and pass the error
+on. inotify_init() and fanotify_init() still turn a reached limit into
+EMFILE. They also store the ucounts in the group only once it is valid,
+because freeing the group drops whatever is stored there.
 
-But Christian and the other guys didn't like any of those ideas.
+Found with the help of our verification tool and the AI coding assistant
+Claude. Claude was also used to write the patch, the tests and this text.
 
-> Besides unprivileged nested containers this change could also be useful for
-> regular container runtimes. Instead of mounting a full proc instance and
-> masking individual entries runtimes could then always mount a subset=pid
-> instance and only make explicitly allowlisted entries available to the
-> container via bind mounts. New top level non PID entries introduced by
-> new kernel versions or created by kernel modules would then be excluded
-> by default without requiring updates to the container runtime or changes
-> to its set of masked paths.
-> 
-> Placeholder creation and removal require CAP_SYS_ADMIN in the user
-> namespace owning the procfs superblock. Placeholder files cannot be
-> read from or written to, and placeholder directories cannot contain
-> additional entries.
-> 
-> Use persistent dentries to represent placeholders and an XArray to
-> enumerate them using stable directory offsets in the range reserved
-> for non-PID entries.
-> 
-> The placeholders option requires subset=pid and cannot be changed
-> after mounting.
-> 
-> Link: https://lore.kernel.org/r/87zh9idu3h.fsf@x220.int.ebiederm.org
-> Link: https://lore.kernel.org/r/20251214180254.799969-1-danilklishch@gmail.com
-> Signed-off-by: Nikolas Kraetzschmar <dev@nkraetzschmar.xyz>
-> ---
->  Documentation/filesystems/proc.rst |  13 +-
->  fs/proc/inode.c                    |   6 +
->  fs/proc/internal.h                 |   1 +
->  fs/proc/root.c                     | 282 ++++++++++++++++++++++++++++++++++++-
->  include/linux/proc_fs.h            |   3 +
->  5 files changed, 301 insertions(+), 4 deletions(-)
-> 
-> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-> index fa7a468e8edf..d35fbec5f0ed 100644
-> --- a/Documentation/filesystems/proc.rst
-> +++ b/Documentation/filesystems/proc.rst
-> @@ -2396,12 +2396,13 @@ Chapter 4: Configuring procfs
->  
->  The following mount options are supported:
->  
-> -	=========	========================================================
-> +	============	========================================================
->  	hidepid=	Set /proc/<pid>/ access mode.
->  	gid=		Set the group authorized to learn processes information.
->  	subset=		Show only the specified subset of procfs.
->  	pidns=		Specify a the namespace used by this procfs.
-> -	=========	========================================================
-> +	placeholders	Allow creating placeholder entries.
-> +	============	========================================================
->  
->  hidepid=off or hidepid=0 means classic mode - everybody may access all
->  /proc/<pid>/ directories (default).
-> @@ -2435,6 +2436,14 @@ are not related to tasks. This option cannot be changed on an existing
->  procfs instance because overmounts that existed before the change could
->  otherwise remain reachable after the top level procfs entries are hidden.
->  
-> +placeholders allows creating empty files or directories as well as symlinks
-> +at the root of the procfs. These can be used to combine a subset=pid procfs
-> +instance with bind mounts from another procfs instance, e.g. to selectively
-> +make `/proc/cpuinfo` and `/proc/meminfo` available but nothing else.
-> +This option requires subset=pid to also be set. This option cannot be changed
-> +on an existing procfs instance. Creating and deleting placeholders requires
-> +CAP_SYS_ADMIN in the user namespace owning the procfs instance.
-> +
->  pidns= specifies a pid namespace (either as a string path to something like
->  `/proc/$pid/ns/pid`, or a file descriptor when using `FSCONFIG_SET_FD`) that
->  will be used by the procfs instance when translating pids. By default, procfs
-> diff --git a/fs/proc/inode.c b/fs/proc/inode.c
-> index 02aa3e5f8c93..e0e2df04dbe6 100644
-> --- a/fs/proc/inode.c
-> +++ b/fs/proc/inode.c
-> @@ -63,6 +63,7 @@ static struct inode *proc_alloc_inode(struct super_block *sb)
->  		return NULL;
->  	ei->pid = NULL;
->  	ei->fd = 0;
-> +	ei->placeholder = false;
->  	ei->op.proc_get_link = NULL;
->  	ei->pde = NULL;
->  	ei->sysctl = NULL;
-> @@ -76,6 +77,9 @@ static void proc_free_inode(struct inode *inode)
->  {
->  	struct proc_inode *ei = PROC_I(inode);
->  
-> +	if (ei->placeholder && S_ISLNK(inode->i_mode))
-> +		kfree(inode->i_link);
-> +
->  	if (ei->pid)
->  		put_pid(ei->pid);
->  	/* Let go of any associated proc directory entry */
-> @@ -184,6 +188,8 @@ static int proc_show_options(struct seq_file *seq, struct dentry *root)
->  		seq_printf(seq, ",hidepid=%s", hidepid2str(fs_info->hide_pid));
->  	if (fs_info->pidonly != PROC_PIDONLY_OFF)
->  		seq_printf(seq, ",subset=pid");
-> +	if (fs_info->placeholders)
-> +		seq_puts(seq, ",placeholders");
->  
->  	return 0;
->  }
-> diff --git a/fs/proc/internal.h b/fs/proc/internal.h
-> index 7b9dcbc6fdec..9cced8956a8d 100644
-> --- a/fs/proc/internal.h
-> +++ b/fs/proc/internal.h
-> @@ -185,6 +185,7 @@ union proc_op {
->  struct proc_inode {
->  	struct pid *pid;
->  	unsigned int fd;
-> +	bool placeholder;
->  	union proc_op op;
->  	struct proc_dir_entry *pde;
->  	struct ctl_table_header *sysctl;
-> diff --git a/fs/proc/root.c b/fs/proc/root.c
-> index dfee1caa26f7..a53504423600 100644
-> --- a/fs/proc/root.c
-> +++ b/fs/proc/root.c
-> @@ -23,15 +23,20 @@
->  #include <linux/cred.h>
->  #include <linux/magic.h>
->  #include <linux/slab.h>
-> +#include <linux/fs_dirent.h>
-> +#include <linux/capability.h>
->  
->  #include "internal.h"
->  
-> +static const struct inode_operations proc_root_placeholder_inode_operations;
-> +
->  struct proc_fs_context {
->  	struct pid_namespace	*pid_ns;
->  	unsigned int		mask;
->  	enum proc_hidepid	hidepid;
->  	int			gid;
->  	enum proc_pidonly	pidonly;
-> +	bool			placeholders;
->  };
->  
->  enum proc_param {
-> @@ -39,12 +44,14 @@ enum proc_param {
->  	Opt_hidepid,
->  	Opt_subset,
->  	Opt_pidns,
-> +	Opt_placeholders,
->  };
->  
->  static const struct fs_parameter_spec proc_fs_parameters[] = {
->  	fsparam_u32("gid",		Opt_gid),
->  	fsparam_string("hidepid",	Opt_hidepid),
->  	fsparam_string("subset",	Opt_subset),
-> +	fsparam_flag("placeholders",	Opt_placeholders),
->  	fsparam_file_or_string("pidns",	Opt_pidns),
->  	{}
->  };
-> @@ -193,6 +200,10 @@ static int proc_parse_param(struct fs_context *fc, struct fs_parameter *param)
->  			return err;
->  		break;
->  
-> +	case Opt_placeholders:
-> +		ctx->placeholders = true;
-> +		break;
-> +
->  	case Opt_pidns:
->  #ifdef CONFIG_PID_NS
->  		/*
-> @@ -234,12 +245,19 @@ static int proc_apply_options(struct proc_fs_info *fs_info,
->  	    ctx->pidonly != fs_info->pidonly)
->  		return invalf(fc, "proc: subset=pid cannot be changed\n");
->  
-> +	if ((ctx->mask & (1 << Opt_placeholders)) &&
-> +	    fc->purpose == FS_CONTEXT_FOR_RECONFIGURE &&
-> +	    ctx->placeholders != fs_info->placeholders)
-> +		return invalf(fc, "proc: placeholders cannot be changed\n");
-> +
->  	if (ctx->mask & (1 << Opt_gid))
->  		fs_info->pid_gid = make_kgid(user_ns, ctx->gid);
->  	if (ctx->mask & (1 << Opt_hidepid))
->  		fs_info->hide_pid = ctx->hidepid;
->  	if (ctx->mask & (1 << Opt_subset))
->  		fs_info->pidonly = ctx->pidonly;
-> +	if (ctx->mask & (1 << Opt_placeholders))
-> +		fs_info->placeholders = ctx->placeholders;
->  	if (ctx->mask & (1 << Opt_pidns) &&
->  	    !WARN_ON_ONCE(fc->purpose == FS_CONTEXT_FOR_RECONFIGURE)) {
->  		put_pid_ns(fs_info->pid_ns);
-> @@ -253,6 +271,8 @@ static int proc_fill_super(struct super_block *s, struct fs_context *fc)
->  	struct proc_fs_context *ctx = fc->fs_private;
->  	struct inode *root_inode;
->  	struct proc_fs_info *fs_info;
-> +	kuid_t uid;
-> +	kgid_t gid;
->  	int ret;
->  
->  	fs_info = kzalloc_obj(*fs_info);
-> @@ -265,6 +285,8 @@ static int proc_fill_super(struct super_block *s, struct fs_context *fc)
->  	if (ret)
->  		return ret;
->  
-> +	xa_init_flags(&fs_info->placeholder_entries, XA_FLAGS_ALLOC);
-> +
->  	/* User space would break if executables or devices appear on proc */
->  	s->s_iflags |= SB_I_NOEXEC | SB_I_NODEV;
->  	s->s_flags |= SB_NODIRATIME | SB_NOSUID | SB_NOEXEC;
-> @@ -295,6 +317,19 @@ static int proc_fill_super(struct super_block *s, struct fs_context *fc)
->  		return -ENOMEM;
->  	}
->  
-> +	if (fs_info->placeholders) {
-> +		uid = make_kuid(s->s_user_ns, 0);
-> +		if (uid_valid(uid))
-> +			root_inode->i_uid = uid;
-> +
-> +		gid = make_kgid(s->s_user_ns, 0);
-> +		if (gid_valid(gid))
-> +			root_inode->i_gid = gid;
-> +
-> +		root_inode->i_mode |= S_IWUSR;
-> +		root_inode->i_op = &proc_root_placeholder_inode_operations;
-> +	}
-> +
->  	s->s_root = d_make_root(root_inode);
->  	if (!s->s_root) {
->  		pr_err("proc_fill_super: allocate dentry failed\n");
-> @@ -320,6 +355,11 @@ static int proc_reconfigure(struct fs_context *fc)
->  
->  static int proc_get_tree(struct fs_context *fc)
->  {
-> +	struct proc_fs_context *ctx = fc->fs_private;
-> +
-> +	if (ctx->placeholders && ctx->pidonly != PROC_PIDONLY_ON)
-> +		return invalfc(fc, "placeholders only supported with subset=pid");
-> +
->  	return get_tree_nodev(fc, proc_fill_super);
->  }
->  
-> @@ -360,6 +400,7 @@ static void proc_kill_sb(struct super_block *sb)
->  
->  	kill_anon_super(sb);
->  	if (fs_info) {
-> +		xa_destroy(&fs_info->placeholder_entries);
->  		put_pid_ns(fs_info->pid_ns);
->  		put_cred(fs_info->mounter_cred);
->  		kfree_rcu(fs_info, rcu);
-> @@ -412,26 +453,249 @@ static int proc_root_getattr(const struct mnt_idmap *idmap,
->  	return 0;
->  }
->  
-> +static int proc_root_setattr(const struct mnt_idmap *idmap,
-> +			     struct dentry *dentry, struct iattr *attr)
-> +{
-> +	if (attr->ia_valid & (ATTR_UID | ATTR_GID | ATTR_MODE))
-> +		return -EPERM;
-> +	if ((attr->ia_valid & ATTR_SIZE) && attr->ia_size != 0)
-> +		return -EPERM;
-> +	return simple_setattr(idmap, dentry, attr);
-> +}
-> +
->  static struct dentry *proc_root_lookup(struct inode * dir, struct dentry * dentry, unsigned int flags)
->  {
-> +	struct dentry *ret;
-> +
->  	if (!proc_pid_lookup(dentry, flags))
->  		return NULL;
->  
-> -	return proc_lookup(dir, dentry, flags);
-> +	ret = proc_lookup(dir, dentry, flags);
-> +	if (ret == ERR_PTR(-ENOENT) &&
-> +	    proc_sb_info(dir->i_sb)->placeholders &&
-> +	    name_to_int(&dentry->d_name) == ~0U)
-> +		return simple_lookup(dir, dentry, flags);
-> +
-> +	return ret;
-> +}
-> +
-> +static int proc_placeholder_readdir(struct file *file, struct dir_context *ctx)
-> +{
-> +	struct inode *dir = file_inode(file);
-> +	struct proc_fs_info *fs_info = proc_sb_info(dir->i_sb);
-> +	struct dentry *dentry;
-> +	unsigned long index;
-> +
-> +	lockdep_assert_held(&dir->i_rwsem);
-> +
-> +	if (!dir_emit_dots(file, ctx))
-> +		return 0;
-> +
-> +	xa_for_each_range(&fs_info->placeholder_entries, index, dentry,
-> +			  ctx->pos, FIRST_PROCESS_ENTRY - 1) {
-> +		struct inode *inode = d_inode(dentry);
-> +
-> +		ctx->pos = index;
-> +
-> +		if (!dir_emit(ctx, dentry->d_name.name, dentry->d_name.len,
-> +			      inode->i_ino, fs_umode_to_dtype(inode->i_mode)))
-> +			return 0;
-> +
-> +		ctx->pos++;
-> +		cond_resched();
-> +	}
-> +
-> +	return 1;
->  }
->  
->  static int proc_root_readdir(struct file *file, struct dir_context *ctx)
->  {
-> +	struct proc_fs_info *fs_info = proc_sb_info(file_inode(file)->i_sb);
-> +
->  	if (ctx->pos < FIRST_PROCESS_ENTRY) {
-> -		int error = proc_readdir(file, ctx);
-> +		int error;
-> +
-> +		if (unlikely(fs_info->placeholders))
-> +			error = proc_placeholder_readdir(file, ctx);
-> +		else
-> +			error = proc_readdir(file, ctx);
-> +
->  		if (unlikely(error <= 0))
->  			return error;
-> +
->  		ctx->pos = FIRST_PROCESS_ENTRY;
->  	}
->  
->  	return proc_pid_readdir(file, ctx);
->  }
->  
-> +static int proc_placeholder_add(struct inode *dir, struct dentry *dentry,
-> +				struct inode *inode)
-> +{
-> +	struct proc_fs_info *fs_info = proc_sb_info(dir->i_sb);
-> +	u32 index;
-> +	int ret;
-> +
-> +	lockdep_assert_held_write(&dir->i_rwsem);
-> +
-> +	PROC_I(inode)->placeholder = true;
-> +
-> +	ret = xa_alloc(&fs_info->placeholder_entries, &index, dentry,
-> +		       XA_LIMIT(2, FIRST_PROCESS_ENTRY - 1),
-> +		       GFP_KERNEL_ACCOUNT);
-> +	if (ret) {
-> +		iput(inode);
-> +		return ret == -EBUSY ? -ENOSPC : ret;
-> +	}
-> +
-> +	dentry->d_fsdata = (void *)(unsigned long)index;
-> +	d_make_persistent(dentry, inode);
-> +
-> +	return 0;
-> +}
-> +
-> +static struct dentry *proc_root_mkdir(const struct mnt_idmap *idmap, struct inode *dir,
-> +				      struct dentry *dentry, umode_t mode)
-> +{
-> +	struct inode *inode;
-> +	int ret;
-> +
-> +	if (!ns_capable(dir->i_sb->s_user_ns, CAP_SYS_ADMIN))
-> +		return ERR_PTR(-EPERM);
-> +
-> +	inode = new_inode(dir->i_sb);
-> +	if (!inode)
-> +		return ERR_PTR(-ENOMEM);
-> +
-> +	inode->i_ino = get_next_ino();
-> +	simple_inode_init_ts(inode);
-> +	make_empty_dir_inode(inode);
-> +
-> +	inode->i_uid = dir->i_uid;
-> +	inode->i_gid = dir->i_gid;
-> +
-> +	ret = proc_placeholder_add(dir, dentry, inode);
-> +	if (ret)
-> +		return ERR_PTR(ret);
-> +
-> +	inc_nlink(dir);
-> +
-> +	return NULL;
-> +}
-> +
-> +static const struct file_operations proc_placeholder_file_operations = {};
-> +
-> +static const struct inode_operations proc_placeholder_file_inode_operations = {
-> +	.setattr	= proc_root_setattr,
-> +};
-> +
-> +static int proc_root_create(const struct mnt_idmap *idmap, struct inode *dir,
-> +			    struct dentry *dentry, umode_t mode)
-> +{
-> +	struct inode *inode;
-> +
-> +	if (!ns_capable(dir->i_sb->s_user_ns, CAP_SYS_ADMIN))
-> +		return -EPERM;
-> +
-> +	inode = new_inode(dir->i_sb);
-> +	if (!inode)
-> +		return -ENOMEM;
-> +
-> +	inode->i_ino = get_next_ino();
-> +	simple_inode_init_ts(inode);
-> +
-> +	inode->i_mode = S_IFREG | 0644;
-> +	inode->i_uid = dir->i_uid;
-> +	inode->i_gid = dir->i_gid;
-> +
-> +	inode->i_op = &proc_placeholder_file_inode_operations;
-> +	inode->i_fop = &proc_placeholder_file_operations;
-> +
-> +	return proc_placeholder_add(dir, dentry, inode);
-> +}
-> +
-> +static const struct inode_operations proc_placeholder_symlink_inode_operations = {
-> +	.get_link	= simple_get_link,
-> +	.setattr	= proc_root_setattr,
-> +};
-> +
-> +static int proc_root_symlink(const struct mnt_idmap *idmap, struct inode *dir,
-> +			     struct dentry *dentry, const char *symname)
-> +{
-> +	struct inode *inode;
-> +
-> +	if (!ns_capable(dir->i_sb->s_user_ns, CAP_SYS_ADMIN))
-> +		return -EPERM;
-> +
-> +	inode = new_inode(dir->i_sb);
-> +	if (!inode)
-> +		return -ENOMEM;
-> +
-> +	inode->i_link = kstrdup(symname, GFP_KERNEL_ACCOUNT);
-> +	if (!inode->i_link) {
-> +		iput(inode);
-> +		return -ENOMEM;
-> +	}
-> +
-> +	inode->i_ino = get_next_ino();
-> +	simple_inode_init_ts(inode);
-> +
-> +	inode->i_mode = S_IFLNK | 0777;
-> +	inode->i_uid = dir->i_uid;
-> +	inode->i_gid = dir->i_gid;
-> +	inode->i_size = strlen(symname);
-> +	inode->i_op = &proc_placeholder_symlink_inode_operations;
-> +
-> +	return proc_placeholder_add(dir, dentry, inode);
-> +}
-> +
-> +static void proc_placeholder_remove(struct inode *dir, struct dentry *dentry)
-> +{
-> +	struct proc_fs_info *fs_info = proc_sb_info(dir->i_sb);
-> +	unsigned long index;
-> +
-> +	lockdep_assert_held_write(&dir->i_rwsem);
-> +
-> +	index = (unsigned long)dentry->d_fsdata;
-> +
-> +	xa_erase(&fs_info->placeholder_entries, index);
-> +	dentry->d_fsdata = NULL;
-> +}
-> +
-> +static int proc_root_unlink(struct inode *dir, struct dentry *dentry)
-> +{
-> +	int ret;
-> +
-> +	if (!ns_capable(dir->i_sb->s_user_ns, CAP_SYS_ADMIN))
-> +		return -EPERM;
-> +
-> +	if (!PROC_I(d_inode(dentry))->placeholder)
-> +		return -EPERM;
-> +
-> +	ret = simple_unlink(dir, dentry);
-> +	if (!ret)
-> +		proc_placeholder_remove(dir, dentry);
-> +
-> +	return ret;
-> +}
-> +
-> +static int proc_root_rmdir(struct inode *dir, struct dentry *dentry)
-> +{
-> +	int ret;
-> +
-> +	if (!ns_capable(dir->i_sb->s_user_ns, CAP_SYS_ADMIN))
-> +		return -EPERM;
-> +
-> +	if (!PROC_I(d_inode(dentry))->placeholder)
-> +		return -EPERM;
-> +
-> +	ret = simple_rmdir(dir, dentry);
-> +	if (!ret)
-> +		proc_placeholder_remove(dir, dentry);
-> +
-> +	return ret;
-> +}
-> +
->  /*
->   * The root /proc directory is special, as it has the
->   * <pid> directories. Thus we don't use the generic
-> @@ -452,6 +716,20 @@ static const struct inode_operations proc_root_inode_operations = {
->  	.getattr	= proc_root_getattr,
->  };
->  
-> +/*
-> + * proc root with placeholders can do a bit more...
-> + */
-> +static const struct inode_operations proc_root_placeholder_inode_operations = {
-> +	.lookup		= proc_root_lookup,
-> +	.getattr	= proc_root_getattr,
-> +	.setattr	= proc_root_setattr,
-> +	.mkdir		= proc_root_mkdir,
-> +	.create		= proc_root_create,
-> +	.symlink	= proc_root_symlink,
-> +	.unlink		= proc_root_unlink,
-> +	.rmdir		= proc_root_rmdir,
-> +};
-> +
->  /*
->   * This is the root "inode" in the /proc tree..
->   */
-> diff --git a/include/linux/proc_fs.h b/include/linux/proc_fs.h
-> index b316a52e4a68..91238998a0f0 100644
-> --- a/include/linux/proc_fs.h
-> +++ b/include/linux/proc_fs.h
-> @@ -9,6 +9,7 @@
->  #include <linux/types.h>
->  #include <linux/fs.h>
->  #include <linux/ioctl.h>
-> +#include <linux/xarray.h>
->  
->  struct proc_dir_entry;
->  struct seq_file;
-> @@ -176,6 +177,8 @@ struct proc_fs_info {
->  	const struct cred *mounter_cred;
->  	enum proc_hidepid hide_pid;
->  	enum proc_pidonly pidonly;
-> +	bool placeholders;
-> +	struct xarray placeholder_entries;
->  	struct rcu_head rcu;
->  };
->  
-> 
-> ---
-> base-commit: 9cf8c00eb41ff7cbedf3a3ee9ba77fd49d7dfb06
-> change-id: 20261209-proc_placeholders-673999de2a55
-> 
-> Best regards,
-> --  
-> Nikolas Kraetzschmar <dev@nkraetzschmar.xyz>
-> 
-> 
+Fixes: f6b2db1a3e8d ("userns: Make the count of user namespaces per user")
+Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+---
+Tested on v7.4-rc6 in QEMU, by failing each allocation of a call in turn:
+open_tree(OPEN_TREE_CLONE), unshare() of the eight namespace types,
+inotify_init1() and fanotify_init(). For unshare(CLONE_NEWNET) these were
+the first 399 allocations. Without the patch, one allocation of every call
+gives ENOSPC, or EMFILE for inotify_init1(). With it, that allocation
+gives ENOMEM. A limit of 0 still gives ENOSPC or EMFILE.
 
+fanotify_init() was tested for this only with the patch.
+
+With a limit of 1, inotify_init1(), fanotify_init(), inotify_add_watch(),
+fanotify_mark() and a binfmt_misc registration with the F flag behave the
+same with and without the patch: the first call passes, the second hits
+the limit, and once the first is undone the next one passes again.
+
+The calls fail either way, only with a misleading error, so I did not add
+a stable tag. I can send the tests.
+
+ fs/binfmt_misc.c                   |  4 ++--
+ fs/namespace.c                     |  4 ++--
+ fs/notify/fanotify/fanotify_user.c | 18 +++++++++++-------
+ fs/notify/inotify/inotify_user.c   | 19 +++++++++++--------
+ ipc/namespace.c                    |  4 ++--
+ kernel/cgroup/namespace.c          |  4 ++--
+ kernel/pid_namespace.c             |  4 +++-
+ kernel/time/namespace.c            |  5 +++--
+ kernel/ucount.c                    | 10 +++++++++-
+ kernel/user_namespace.c            |  4 +++-
+ kernel/utsname.c                   |  5 +++--
+ net/core/net_namespace.c           |  4 ++--
+ 12 files changed, 53 insertions(+), 32 deletions(-)
+
+diff --git a/fs/binfmt_misc.c b/fs/binfmt_misc.c
+index d945b4f..aa8afd2 100644
+--- a/fs/binfmt_misc.c
++++ b/fs/binfmt_misc.c
+@@ -334,8 +334,8 @@ static int entry_attach_interpreter(struct binfmt_misc_entry *e,
+ 	/* The binding keeps a file open, so charge it to whoever binds it. */
+ 	ucounts = inc_ucount(current_user_ns(), current_euid(),
+ 			     UCOUNT_BINFMT_MISC_INTERPRETERS);
+-	if (!ucounts)
+-		return -ENOSPC;
++	if (IS_ERR(ucounts))
++		return PTR_ERR(ucounts);
+ 
+ 	/* One allocation, both strings in it, like the entry's own buffer. */
+ 	interp = kmalloc_flex(*interp, name, nlen + plen + 2,
+diff --git a/fs/namespace.c b/fs/namespace.c
+index 229b9be..6c99ec0 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -4412,8 +4412,8 @@ static struct mnt_namespace *alloc_mnt_ns(struct user_namespace *user_ns,
+ 		ns_flags |= NS_COMMON_KERNEL;
+ 
+ 	ucounts = inc_mnt_namespaces(user_ns);
+-	if (!ucounts)
+-		return ERR_PTR(-ENOSPC);
++	if (IS_ERR(ucounts))
++		return ERR_CAST(ucounts);
+ 
+ 	new_ns = kzalloc_obj(struct mnt_namespace, GFP_KERNEL_ACCOUNT);
+ 	if (!new_ns) {
+diff --git a/fs/notify/fanotify/fanotify_user.c b/fs/notify/fanotify/fanotify_user.c
+index 63c9759..5a1a870 100644
+--- a/fs/notify/fanotify/fanotify_user.c
++++ b/fs/notify/fanotify/fanotify_user.c
+@@ -1414,9 +1414,12 @@ static struct fsnotify_mark *fanotify_add_new_mark(struct fsnotify_group *group,
+ 	 * in the limited groups account.
+ 	 */
+ 	BUILD_BUG_ON(!(FANOTIFY_ADMIN_INIT_FLAGS & FAN_UNLIMITED_MARKS));
+-	if (!FAN_GROUP_FLAG(group, FAN_UNLIMITED_MARKS) &&
+-	    !inc_ucount(ucounts->ns, ucounts->uid, UCOUNT_FANOTIFY_MARKS))
+-		return ERR_PTR(-ENOSPC);
++	if (!FAN_GROUP_FLAG(group, FAN_UNLIMITED_MARKS)) {
++		ucounts = inc_ucount(ucounts->ns, ucounts->uid,
++				     UCOUNT_FANOTIFY_MARKS);
++		if (IS_ERR(ucounts))
++			return ERR_CAST(ucounts);
++	}
+ 
+ 	fan_mark = kmem_cache_alloc(fanotify_mark_cache, GFP_KERNEL);
+ 	if (!fan_mark) {
+@@ -1589,6 +1592,7 @@ DEFINE_CLASS(fsnotify_group,
+ SYSCALL_DEFINE2(fanotify_init, unsigned int, flags, unsigned int, event_f_flags)
+ {
+ 	struct user_namespace *user_ns = current_user_ns();
++	struct ucounts *ucounts;
+ 	int f_flags, fd;
+ 	unsigned int fid_mode = flags & FANOTIFY_FID_BITS;
+ 	unsigned int class = flags & FANOTIFY_CLASS_BITS;
+@@ -1676,11 +1680,11 @@ SYSCALL_DEFINE2(fanotify_init, unsigned int, flags, unsigned int, event_f_flags)
+ 		return PTR_ERR(group);
+ 
+ 	/* Enforce groups limits per user in all containing user ns */
+-	group->fanotify_data.ucounts = inc_ucount(user_ns, current_euid(),
+-						  UCOUNT_FANOTIFY_GROUPS);
+-	if (!group->fanotify_data.ucounts)
+-		return -EMFILE;
++	ucounts = inc_ucount(user_ns, current_euid(), UCOUNT_FANOTIFY_GROUPS);
++	if (IS_ERR(ucounts))
++		return PTR_ERR(ucounts) == -ENOSPC ? -EMFILE : PTR_ERR(ucounts);
+ 
++	group->fanotify_data.ucounts = ucounts;
+ 	group->fanotify_data.flags = flags | internal_flags;
+ 	group->memcg = get_mem_cgroup_from_mm(current->mm);
+ 	group->user_ns = get_user_ns(user_ns);
+diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
+index 5f19c24..3fed786 100644
+--- a/fs/notify/inotify/inotify_user.c
++++ b/fs/notify/inotify/inotify_user.c
+@@ -579,6 +579,7 @@ static int inotify_new_watch(struct fsnotify_group *group,
+ 			     u32 arg)
+ {
+ 	struct inotify_inode_mark *tmp_i_mark;
++	struct ucounts *ucounts;
+ 	int ret;
+ 	struct idr *idr = &group->inotify_data.idr;
+ 	spinlock_t *idr_lock = &group->inotify_data.idr_lock;
+@@ -597,9 +598,10 @@ static int inotify_new_watch(struct fsnotify_group *group,
+ 		goto out_err;
+ 
+ 	/* increment the number of watches the user has */
+-	if (!inc_inotify_watches(group->inotify_data.ucounts)) {
++	ucounts = inc_inotify_watches(group->inotify_data.ucounts);
++	if (IS_ERR(ucounts)) {
+ 		inotify_remove_from_idr(group, tmp_i_mark);
+-		ret = -ENOSPC;
++		ret = PTR_ERR(ucounts);
+ 		goto out_err;
+ 	}
+ 
+@@ -642,6 +644,7 @@ static struct fsnotify_group *inotify_new_group(unsigned int max_events)
+ {
+ 	struct fsnotify_group *group;
+ 	struct inotify_event_info *oevent;
++	struct ucounts *ucounts;
+ 
+ 	group = fsnotify_alloc_group(&inotify_fsnotify_ops,
+ 				     FSNOTIFY_GROUP_USER);
+@@ -665,14 +668,14 @@ static struct fsnotify_group *inotify_new_group(unsigned int max_events)
+ 
+ 	spin_lock_init(&group->inotify_data.idr_lock);
+ 	idr_init(&group->inotify_data.idr);
+-	group->inotify_data.ucounts = inc_ucount(current_user_ns(),
+-						 current_euid(),
+-						 UCOUNT_INOTIFY_INSTANCES);
+-
+-	if (!group->inotify_data.ucounts) {
++	ucounts = inc_ucount(current_user_ns(), current_euid(),
++			     UCOUNT_INOTIFY_INSTANCES);
++	if (IS_ERR(ucounts)) {
+ 		fsnotify_destroy_group(group);
+-		return ERR_PTR(-EMFILE);
++		return PTR_ERR(ucounts) == -ENOSPC ? ERR_PTR(-EMFILE) :
++						     ERR_CAST(ucounts);
+ 	}
++	group->inotify_data.ucounts = ucounts;
+ 
+ 	return group;
+ }
+diff --git a/ipc/namespace.c b/ipc/namespace.c
+index 69a7c94..90b8576 100644
+--- a/ipc/namespace.c
++++ b/ipc/namespace.c
+@@ -43,10 +43,9 @@ static struct ipc_namespace *create_ipc_ns(struct user_namespace *user_ns,
+ 	struct ucounts *ucounts;
+ 	int err;
+ 
+-	err = -ENOSPC;
+  again:
+ 	ucounts = inc_ipc_namespaces(user_ns);
+-	if (!ucounts) {
++	if (IS_ERR(ucounts)) {
+ 		/*
+ 		 * IPC namespaces are freed asynchronously, by free_ipc_work.
+ 		 * If frees were pending, flush_work will wait, and
+@@ -54,6 +53,7 @@ static struct ipc_namespace *create_ipc_ns(struct user_namespace *user_ns,
+ 		 */
+ 		if (flush_work(&free_ipc_work))
+ 			goto again;
++		err = PTR_ERR(ucounts);
+ 		goto fail;
+ 	}
+ 
+diff --git a/kernel/cgroup/namespace.c b/kernel/cgroup/namespace.c
+index 7666033..b78bf7b 100644
+--- a/kernel/cgroup/namespace.c
++++ b/kernel/cgroup/namespace.c
+@@ -63,8 +63,8 @@ struct cgroup_namespace *copy_cgroup_ns(u64 flags,
+ 		return ERR_PTR(-EPERM);
+ 
+ 	ucounts = inc_cgroup_namespaces(user_ns);
+-	if (!ucounts)
+-		return ERR_PTR(-ENOSPC);
++	if (IS_ERR(ucounts))
++		return ERR_CAST(ucounts);
+ 
+ 	/* It is not safe to take cgroup_mutex here */
+ 	spin_lock_irq(&css_set_lock);
+diff --git a/kernel/pid_namespace.c b/kernel/pid_namespace.c
+index 127a5fd..f2f16ab 100644
+--- a/kernel/pid_namespace.c
++++ b/kernel/pid_namespace.c
+@@ -89,8 +89,10 @@ static struct pid_namespace *create_pid_namespace(struct user_namespace *user_ns
+ 	if (level > MAX_PID_NS_LEVEL)
+ 		goto out;
+ 	ucounts = inc_pid_namespaces(user_ns);
+-	if (!ucounts)
++	if (IS_ERR(ucounts)) {
++		err = PTR_ERR(ucounts);
+ 		goto out;
++	}
+ 
+ 	err = -ENOMEM;
+ 	ns = kmem_cache_zalloc(pid_ns_cachep, GFP_KERNEL);
+diff --git a/kernel/time/namespace.c b/kernel/time/namespace.c
+index 635f7e5..f452cc4 100644
+--- a/kernel/time/namespace.c
++++ b/kernel/time/namespace.c
+@@ -85,10 +85,11 @@ static struct time_namespace *clone_time_ns(struct user_namespace *user_ns,
+ 	struct ucounts *ucounts;
+ 	int err;
+ 
+-	err = -ENOSPC;
+ 	ucounts = inc_time_namespaces(user_ns);
+-	if (!ucounts)
++	if (IS_ERR(ucounts)) {
++		err = PTR_ERR(ucounts);
+ 		goto fail;
++	}
+ 
+ 	err = -ENOMEM;
+ 	ns = kzalloc_obj(*ns, GFP_KERNEL_ACCOUNT);
+diff --git a/kernel/ucount.c b/kernel/ucount.c
+index 94b7050..52e8fb4 100644
+--- a/kernel/ucount.c
++++ b/kernel/ucount.c
+@@ -215,12 +215,20 @@ static inline bool atomic_long_inc_below(atomic_long_t *v, long u)
+ 	return true;
+ }
+ 
++/*
++ * Return: the charged ucounts, ERR_PTR(-ENOMEM) if it cannot be allocated, or
++ * ERR_PTR(-ENOSPC) if a limit of @ns or of one of its ancestors is reached.
++ */
+ struct ucounts *inc_ucount(struct user_namespace *ns, kuid_t uid,
+ 			   enum ucount_type type)
+ {
+ 	struct ucounts *ucounts, *iter, *bad;
+ 	struct user_namespace *tns;
++
+ 	ucounts = alloc_ucounts(ns, uid);
++	if (!ucounts)
++		return ERR_PTR(-ENOMEM);
++
+ 	for (iter = ucounts; iter; iter = tns->ucounts) {
+ 		long max;
+ 		tns = iter->ns;
+@@ -235,7 +243,7 @@ fail:
+ 		atomic_long_dec(&iter->ucount[type]);
+ 
+ 	put_ucounts(ucounts);
+-	return NULL;
++	return ERR_PTR(-ENOSPC);
+ }
+ EXPORT_SYMBOL_FOR_MODULES(inc_ucount, "binfmt_misc");
+ 
+diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+index 5b04619..247e201 100644
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -97,8 +97,10 @@ int create_user_ns(struct cred *new)
+ 		goto fail;
+ 
+ 	ucounts = inc_user_namespaces(parent_ns, owner);
+-	if (!ucounts)
++	if (IS_ERR(ucounts)) {
++		ret = PTR_ERR(ucounts);
+ 		goto fail;
++	}
+ 
+ 	/*
+ 	 * Verify that we can not violate the policy of which files
+diff --git a/kernel/utsname.c b/kernel/utsname.c
+index 1ebf87e..486e124 100644
+--- a/kernel/utsname.c
++++ b/kernel/utsname.c
+@@ -40,10 +40,11 @@ static struct uts_namespace *clone_uts_ns(struct user_namespace *user_ns,
+ 	struct ucounts *ucounts;
+ 	int err;
+ 
+-	err = -ENOSPC;
+ 	ucounts = inc_uts_namespaces(user_ns);
+-	if (!ucounts)
++	if (IS_ERR(ucounts)) {
++		err = PTR_ERR(ucounts);
+ 		goto fail;
++	}
+ 
+ 	err = -ENOMEM;
+ 	ns = kmem_cache_zalloc(uts_ns_cache, GFP_KERNEL);
+diff --git a/net/core/net_namespace.c b/net/core/net_namespace.c
+index 217021e..1fe3980 100644
+--- a/net/core/net_namespace.c
++++ b/net/core/net_namespace.c
+@@ -565,8 +565,8 @@ struct net *copy_net_ns(u64 flags,
+ 		return get_net(old_net);
+ 
+ 	ucounts = inc_net_namespaces(user_ns);
+-	if (!ucounts)
+-		return ERR_PTR(-ENOSPC);
++	if (IS_ERR(ucounts))
++		return ERR_CAST(ucounts);
+ 
+ 	net = net_alloc();
+ 	if (!net) {
 -- 
-Rgrds, legion
+2.56.1
 
