@@ -1,76 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.3.242.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193002;
-	b=0v3EAWNK0Rg9TN8C2lNqdys+JabjzY4NLiKNOPRABu3Ji4FBmzjs+0Y6r2g8gavoabbn
-	 XaRyKhnF/iAtS0PaVSiIYU5tswcPmVp/l/hiPJx5mtywNkVIlHZLXWwsaJTqQCarmygM8
-	 okXB6ooEnpqTYhcaetqg1tJh/ezCuUWT6Ab7x1yr9WQbWsAY5DdJHYaug4c4Y+pgbUXFD
-	 DKAzd1b/IjDi0Iz1Kp42B1V1/dZyGIADcXYo9Do/mokiZRCnzQmUzLNpxebkZRz7WsrqO
-	 K8IhJ+JDfLXFDhvgFCKqzqTe2mOsZAPE5jez386f6bp+gVKKA5M+jQbQEY4yh2WteYw==
+	t=1797193187;
+	b=tm9FsfYjwlFeQi0fb/NLho9Wwoc2KgGj4y9Z5yeAgNf3AZfMaTbZa8zO/mJw5Nd+oRll
+	 7EYwsIj3dqH9j4yCIWuK+V/zwyU3p90P+nPOnR071HRGMe1mN+K40CTR7XZfZ9cWzh48D
+	 prSLNzmHaoHrxgBTa+NYhNMsfoeLk1kAwdeUHCTo//BcBi/uNk+1RrISwt4wlLAzqh0Km
+	 HFrlfP3+JyCwq6XqaHCLHOkhfwUUvliLwIs2YgBq3C/lbQAEClgbfSt22r0ypDvI9FiFd
+	 Imp683AQRgcfQOzPOTQNqRZUC4vKxNqriG0Q4RRyawYcrGIwGcFMhIxmQTjBaW3O0Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193002;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CO-INDEX;
-	bh=KFJk3XMLf4d44U0/jOHxr6Si+vX8zmmjiUXwh97g6A0=;
-	b=C9AMhvlLVa1ncrhforFNTO3nrfUeE/l5stdXrIB2wc3nu+fx6U1q0iEDdBd4iHCSUSPW
-	 awdmJ+MSU4WnI9VDwUExQCNwZY+y1b38LAmdL3RAyfnTOd357OZt34dKOxh7EI78060xA
-	 WzzFqbyulspfMWDPmrjWJqAJg2i4zpohLq6hFZGcQRvxIg6Yl9+MIIqaQRlXArlyF5f0B
-	 NA5W8PeX4V/RtDCnA06xOcWBAspMn5MwjAFEqbRYiEpO/U8+zf404ehjPz6iXkyzyNB8v
-	 NbhxvauVDC+8k3TIDyOSanp/Tf5BeHDVngFAuVCJoPjNeK36BMwZujyIssxjZw6jCdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193187;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8YZxWm/G9xd7KIUg/zxwCGYlY0XEm5MRo8Zpm8ynoE8=;
+	b=pjJcuGW7ZcRElhbALIFDgQRJOuxgrbNpjPtFJaIRUTZ/+4QuE4LBJ1OCc/W08ckhMdq6
+	 nsqCZ5nZoJNqJsSdUBVvA+Tq600qamPjEdEqjiiTrqLR1/mYPw+kn3dZnoCNlWkeZwXb0
+	 adase0THUH6VojVIZMWwe/zyjq9u2/I1Mf3x4DLUesegowJAT/smuLdOP0FyN8Y8LcGTc
+	 Kh+eXK4MuYR55jsJ9aZ7hXnZwSPb5UFFERXRICo5v2h3vy2OI4KnoNwlBTfx2k2HgZG6W
+	 sZ64f+1N0mPtSsnwJ9K08pyTDmQEsloq8ZJmZMnRi5jAlGpG58cp/bZJ0DUj7bsaywg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailfence.com;
-	spf=pass smtp.mailfrom=mailfence.com;
-	dkim=pass header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=bc8NiSYg;
-	arc=none smtp.remote-ip=212.3.242.97
-Received: from mailout-l3b-97.contactoffice.com (mailout-l3b-97.contactoffice.com [212.3.242.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XshmSSCo;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22F8606A334;
-	Sun, 13 Dec 2026 20:16:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D22F8606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailfence.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailfence.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E42606A329
+	for <linux-fsdevel@vger.kernel.org>; Sun, 13 Dec 2026 20:19:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63E42606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=bc8NiSYg
-Received: from smtpauth2.co-bxl (smtpauth2.co-bxl [10.2.0.24])
-	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id 3A51029BF;
-	Sun, 13 Dec 2026 21:16:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1797192991;
-	s=20240605-akrp; d=mailfence.com; i=brianwitte@mailfence.com;
-	h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
-	bh=KFJk3XMLf4d44U0/jOHxr6Si+vX8zmmjiUXwh97g6A0=;
-	b=bc8NiSYgyt5KSntFqmfWgjolTipSmShkrdpelJjQ8nnsjPhUvioPn6Ohe79KyfRh
-	epUOwFnnS4fJpK35mKW0RbbLC/jBwqZ1BI9vCokj+91iOlzI/xxsQkNzAPGhh7i4mJc
-	qVW+d5XHC+rUqplcuBXj+FIb1AK+WpAAv/7QeHY9xDKlKDQdJOSavi5DteGKPsD/+QU
-	IHD7Ql8QYaDFvzj+egWiVVwk9IMVoqYcMjgsHJFS6vOk9ObjtFY0j7TbKUMmlgE/B1Q
-	KZXTedbLY4vR5/ExNuMB0db6CwDUov7o3H16JPAcmNu9H8CQKPuPJLt5EkfV+i41caS
-	eIvn+kYCkA==
-Received: by smtp.mailfence.com with ESMTPSA ; Sun, 13 Dec 2026 21:16:30 +0100 (CET)
-From: Brian Witte <brianwitte@mailfence.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Kees Cook <kees@kernel.org>,
-	Rik van Riel <riel@surriel.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Jann Horn <jannh@google.com>,
-	Helge Deller <deller@gmx.de>,
-	Justin Stitt <justinstitt@google.com>,
-	Daniel Micay <danielmicay@gmail.com>,
-	Shuah Khan <shuah@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XshmSSCo
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-93f2f2edb19so228888885a.0
+        for <linux-fsdevel@vger.kernel.org>; Sun, 13 Dec 2026 12:19:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797193186; x=1797797986; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8YZxWm/G9xd7KIUg/zxwCGYlY0XEm5MRo8Zpm8ynoE8=;
+        b=XshmSSCokmy2//4U+pTyrKypwEQwBqiAbRJebvnodnN+XKm2sDM7Yajr4Ge56lnaZf
+         zHgGx7Wb/kOFHNczllcWYGj7+sQtSuDgIJ1BmYESmRdHDlyXuv5TBNuJSQZ66m4ronIi
+         V324Wdo5fWRLe0drOxdvhwa9DVoX4c7munqOw7D7aAFBR34n7dUwrF6BcJIdQg6voZnJ
+         fPy+eN2NjkEv67rEExNVuVi7gUxKaPCi1y7v5B1yjQXXPD3ezMObxBXOhrXvcIIFJesG
+         HRS1EPSg823Yvj+7bhUKUEBZhOSPLOwDl6NWQqk4/Yxs9HwgHhhZ27hFHlTDh+QA8VTk
+         RSVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797193186; x=1797797986;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8YZxWm/G9xd7KIUg/zxwCGYlY0XEm5MRo8Zpm8ynoE8=;
+        b=MwJJk3BVTWECsXOmzXM/32qZaKdoaRjXsRztrFMmRkRPGTzrqQCgP2bvfppnuAyVfW
+         27eYbqXqnPRa/FbnPELKo+3BELRUsBFcm5oBw7lItcOTKLNRRLpKHA106qP5mMZ6DctT
+         GdNtO24IM8xxod1bCQDcGfBxz8zWEzctfDCxdJpJvgfwmosMOvctN8cuKQHodk2UxWKZ
+         E5yKoL6GehAdJ+OOu+wy4RRVESTNfEJJQKUVlDA3FCpm2f6sifmPvAj7BzNP+ZLw7y3n
+         AlsWPilfaqjZoBRdcH7bWjXqWUm0cTFv4ikOwFxnkhtyGS53Q5mgdE3MfH48dCarNJxL
+         Y/GQ==
+X-Forwarded-Encrypted: i=1; AL+hErGD36xaEUE//I2uRDfoXdeFq+SCidqyDWeY3VncbWws5P2Uh5ODPPgAYU5YrefECytuZSzLcaAtMSi4jQgi@vger.kernel.org
+X-Gm-Message-State: APuU4Z+6rpJOC6kHLdhksq1E24TE8B+A3QritI0bkSm1G6b81P5VSZWK
+	3mi5vB/I61xZVYH9qN7t9ZwuvceVw8axQqknOQX+2lcxvcyEAQYWjaEU
+X-Gm-Gg: AZFdTZctz/LPwaDK7A1dqQa5M3nkOzUBwy1lgO0GsmXjYR/8GCIWrhPfMZnMqU2unMT
+	j2R/VS133ex+gEs4pAcz+JK7TuHGx+4gmqVyK+pk3cCjBzNC307HCeDgJWbJzlqDC0x81GIiV9m
+	D4Ab1W97UhntoyxJc1yH0gCgNrydAzgLEKWUTxY5QRt28Yt9It2Q3y74VDZAaOuENi5tOgvBneD
+	iphvEV4ta/+Px3q4YKRfNCrYDUwgoZkETSmv6Ovl3HYDnIvyyMPb8gDo+PU+t/+RxK51qHH2cBF
+	17WmcZcbVaw/JmKMWhU36hDgu6iPoyDKKbuVkuEsnxhqk7z4vxbLAV+UHqeWalXnTR4vawuHW22
+	myIRvzZAklGPAWqEjXGC6fVEQHNilcxYycPiZ3/230zLw7NkvJWM94S28YIbxUfw4WcS88T+WF+
+	6cj9nqrBP0PsM9Kf13Z/ts5zJhbURYbhho6wBepSS/L9G4IStA2x24Wv8m2YvMXhgMHAbILgo5S
+	vzVG6HeLk8im/bHB4PeM74nmwGa20UL2WWtdtAmzJZT7yGDAr7jgzF6E7hYhwPFUNtD94NiyxUr
+	evfzSOL3mcNAu2RUMpI0aDlNEMhyCHKDdvyuf4FHsiwWD1Au1zK583R3Vt27q9eKmtQUvmISev8
+	DdcqqSiNLjtfOg3PO7Yl5hR0IGc+v8TQ7X2ZjHUIGS5JYHLMF0Ajv0GDqkp6hzyOdCLuu20kV
+X-Received: by 2002:a05:620a:701b:b0:94a:8f4c:7d97 with SMTP id af79cd13be357-94afdefb038mr857463585a.51.1797193186295;
+        Sun, 13 Dec 2026 12:19:46 -0800 (PST)
+Received: from localhost.localdomain (c-107-3-155-154.hsd1.ca.comcast.net. [107.3.155.154])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94c27325ebbsm224996685a.16.2026.12.13.12.19.44
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 13 Dec 2026 12:19:45 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>
+Cc: Baolin Liu <liubaolin12138@163.com>,
+	Ernest Borowski <ernest.borowski.git@proton.me>,
+	ntfs@lists.linux.dev,
 	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] selftests/exec: add an address randomization test
-Date: Sun, 13 Dec 2026 21:16:31 +0100 (CET)
-Message-ID: <20261213201612.113812-1-brianwitte@mailfence.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-258087@kernel.org>
-References: <20261208060257.644536-1-brianwitte@mailfence.com> <20261208060257.644536-2-brianwitte@mailfence.com> <sashiko-outbox-258087@kernel.org>
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ntfs: discard freed clusters before releasing lcnbmp_lock
+Date: Sun, 13 Dec 2026 12:19:40 -0800
+Message-Id: <20261213201940.32534-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -81,79 +102,77 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CO-INDEX: iuisH7UHdKxY6azihV8HfAkbXxEpPSNabXWeu/j8XHA=
 
-v3 will fix six of the seven; the timeout one depends on the target.
+On a volume mounted with the discard option, __ntfs_cluster_free()
+clears the bits of the freed clusters in the cluster bitmap, releases
+lcnbmp_lock and only then discards the clusters.  In between,
+ntfs_cluster_alloc() can give the same clusters to another file.  When
+the data of that file reaches the disk before the discard does, the
+discard destroys it.
 
-> Does RANDOM_MIN account for PT_LOAD alignment masking on 32-bit ARM and
-> MIPS?
+Discard the clusters before releasing lcnbmp_lock, so that they cannot
+be allocated again until the discard is done.
 
-It does not. With 8 bits of mmap_rnd_bits, 4K pages and a 64K p_align,
-load_bias has 16 possible values. Chance of a false failure in 64
-samples:
+Fixes: 11ccc9107dc4 ("ntfs: update runlist handling and cluster allocator")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+---
+On ntfs-next (b327e561ac1e). Tested in QEMU (arm64, virtio-blk with
+discard). One process truncates a file of 1500 one-cluster runs on a
+full volume while another one writes and fsyncs 1200 one-cluster files.
+Without the patch 64 to 70 of them read back as zeros after an unmount
+and a mount (three rounds); with it, none. The same 1500 discard
+requests are sent. Four writers and fstrim for 40 seconds, and both
+tests on a kernel with KASAN and lockdep: no report, no hang.
+The first hunk is next to a line that "[PATCH v9 18/18] ntfs: check and
+reserve free clusters in one step" changes; the two patches do not
+depend on each other.
+Found and written with the help of an AI coding assistant.
 
-  RANDOM_MIN   false failure
-  16 (v2)      23.5%
-   8 (for v3)  1e-19
+ fs/ntfs/lcnalloc.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-v3 will lower RANDOM_MIN to 8 and fix the comment, which only counts
-mmap_rnd_bits. In QEMU (multi_v7), 1000 execs gave exactly 16
-placements; the v2 check failed 7 of 40 runs, RANDOM_MIN 8 none.
+diff --git a/fs/ntfs/lcnalloc.c b/fs/ntfs/lcnalloc.c
+index 7e00016f42ad..149faf08ab0e 100644
+--- a/fs/ntfs/lcnalloc.c
++++ b/fs/ntfs/lcnalloc.c
+@@ -1007,10 +1007,6 @@ s64 __ntfs_cluster_free(struct ntfs_inode *ni, const s64 start_vcn, s64 count,
+ 		total_freed += to_free;
+ 	}
+ 	ntfs_inc_free_clusters(vol, real_freed);
+-	if (likely(!is_rollback)) {
+-		up_write(&vol->lcnbmp_lock);
+-		memalloc_nofs_restore(memalloc_flags);
+-	}
+ 
+ 	WARN_ON(count > 0);
+ 
+@@ -1019,8 +1015,11 @@ s64 __ntfs_cluster_free(struct ntfs_inode *ni, const s64 start_vcn, s64 count,
+ 		u32 gran = bdev_discard_granularity(vol->sb->s_bdev);
+ 
+ 		rl = ntfs_attr_find_vcn_nolock(ni, start_vcn, ctx);
+-		if (IS_ERR(rl))
++		if (IS_ERR(rl)) {
++			up_write(&vol->lcnbmp_lock);
++			memalloc_nofs_restore(memalloc_flags);
+ 			return real_freed;
++		}
+ 		rl_off = start_vcn - rl->vcn;
+ 		while (rl->length && total_discarded < total_freed) {
+ 			s64 to_discard = rl->length - rl_off;
+@@ -1050,6 +1049,10 @@ s64 __ntfs_cluster_free(struct ntfs_inode *ni, const s64 start_vcn, s64 count,
+ 			rl_off = 0;
+ 		}
+ 	}
++	if (likely(!is_rollback)) {
++		up_write(&vol->lcnbmp_lock);
++		memalloc_nofs_restore(memalloc_flags);
++	}
+ 
+ 	/* We are done.  Return the number of actually freed clusters. */
+ 	ntfs_debug("Done.");
 
-> Can this compile-time check distinguish native x86 from User Mode Linux
-> (ARCH=um)?
+base-commit: b327e561ac1e6a63d6a718ea05534089d68a1534
+-- 
+2.39.3 (Apple Git-146)
 
-No. arch/um does not select ARCH_HAS_ELF_RANDOMIZE, and the test is the
-same x86 binary on both. Under UML the executable never moved in 1000
-execs and v2 fails 6 cases; v3 will look for "User Mode Linux" in
-/proc/cpuinfo and skip them.
-
-> Can waitpid() fail here and leave status uninitialized?
-
-Yes, v3 will check the return value as have_userns() does.
-
-> Could this fork+execve fan-out hit runner.sh's 45-second timeout on
-> slower targets?
-
-On a debug kernel under emulation, yes. Whole binary, worst of 5 or 10
-runs:
-
-  Cortex-A720                                 1.1 s
-  Cortex-A520                                 1.8 s
-  arm64, QEMU TCG                             9.9 s
-  arm32, QEMU TCG                             9.0 s
-  arm64, QEMU TCG, KASAN + UBSAN + lockdep     65 s
-
-(Cortex: a phone's 7.3 distribution kernel; QEMU: 7.4-rc6 with this
-series; all with the test as changed above.)
-
-runner.sh kills the last at 45 s; that is what --override-timeout is
-for, or exec/settings with timeout=180 if the default should cover it.
-
-Teardown still runs after that kill: each case has its own process
-group, so the case in flight finishes, and no aslr-tmp.* remained. Only
-the harness's 30 s per-case kill would skip it; the slowest case there
-took 2.2 s.
-
-I would keep one region per case: skips are per region (the heap at
-randomize_va_space=1, the ELF regions on UML), and shared samples would
-fold them into one result.
-
-> Will this skip message blame randomize_va_space when the architecture
-> lacks ARCH_HAS_ELF_RANDOMIZE?
-
-Yes, v3 will say which of the two is missing.
-
-> Should setid_ignores_addr_no_randomize also skip when no_new_privs is
-> already set in the test environment?
-
-Yes, v3 will skip it when PR_GET_NO_NEW_PRIVS returns 1.
-
-> Can these two tests silently pass on a nosuid mount without exercising
-> no_new_privs or user-namespace mapping checks?
-
-Yes: bprm_fill_uid() returns at mnt_may_suid() first, so from a nosuid
-/tmp both pass. v3 will skip them on a nosuid mount, and skip the
-fixed-placement tests when the region is not randomized at all.
-
-Brian
