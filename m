@@ -1,97 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797122099;
-	b=H1qDXVYp0js8ottNBlrcWZt3G+Fo/BL9XfILanX743uR4VQgOzxhmRHhDQFM5mfLwzMD
-	 OBLwP8CvladGj9S3EFnFo/wCQ0l7TmdKgyEF621PAqBIDrPg2AcrW0Qg66Nxg7It1sBU7
-	 lM+aHxJGl/sDQ2Nrx9PLUxB/NY3G94axGUkJRzUIygtMhLLYD0Wg1ty/P266RosHAk4aj
-	 RiiDfARjU9FvXgvC0m2cX45CinTBLeOtkLSbXa+dlyanifkrUu9rjOD+31vj/zXWA+Ui5
-	 nDJReUVHCKeaf3s1IrmHJRxeWsxQG5HN+zcNFwy5JSKemH9c3DSy2Zu9xKnGb0gbMog==
+	t=1797122197;
+	b=clLQwEU7tFP2o96nMlFV5hgJMfTlQzrAFkUF9Kuw6kudUxu69Z/ISp2rKjomXzhiOeka
+	 sDEYEn8Z40UFsAwuk0dXQrZS6+QWu9zAdXJSyTSg18U+huD4ZbQm/mXeYMONzpt5fq3Gh
+	 9w8l995nzDbMoPTbr0+6VflB0YaiuGBZq5ySgNZ4pRrEEPd0CLqGjzJD7t9puebxwixo8
+	 MGthfC5CdcnGK96vmjZg/7LsmqFw9llQXWW/z3HbtsSiKcaEuRs/HGFEcLxKpfouv6epv
+	 MZOcxfHc4mIXwiLh9X+ozU3pwzEEyViqcb0Ll1E0s5+fPc64Xt82QNj4GSLJcsGtfHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797122099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797122197;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:CC:Subject:User-Agent:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=PsluPg0AwoyfnWno5s0pHFJQz8Aq8G/Fa1go1jxdVUM=;
-	b=xUJ5rJrMFZ7iUpogb+bd8DlERrT0wpY+xsXCV6IXejaNHkFfdzgd5ygsoTKo5SISD4wJ
-	 cQpPC9tYf/seveua/Lnvh3ROGkgAxk8ei5HSYZAxLZ6l9eT351yuLBMb91beo7T/zm3xu
-	 O7Wal40HUGfNCCZ6QfINA0LNmQNrXs+uxcghfdoJ12TiqrCsiFoH+TMiosIQZc0GKiDv7
-	 V3QFdg/LMHzl0+qxHZXMTN8oGX6H+fBUS8MgmfYbeB/ia0vUdgVHh1iOy/XgK+BcVYZEL
-	 p335WYbdqPDJMU8xOYWynHgssEBn+HZaiTxGjgXdzIfpweKrDFSligjm0A89X+HEKQQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=J8+p12TFv8chuublNVfJDgBlLhnAOAIcnmPr9T3WguU=;
+	b=GKic5d/lEuF6zf+ZIriLiXTUkN+wxzyWF0gc0c3lqyl3v7dSCPkNauFyxO41imP2/2mb
+	 PfaJOdDoqb8KsF2ZaGCge2QmJv+TU+YYUJuhr6sZCw7R2fsUUwoBBvaVRBsMZBWSBMmyQ
+	 1T3wJVo6uCACXSrghZ/M5ubV9GMojM4sGmIX/rGyBPmDfbxfnGgooOvzNcoJ/1B97Oqkc
+	 6ltmTsVG/HRVvHkFAL/6z4nshkAdCc160j0iB4mpQpC9M9dJvBEN5UXlt0wBEztggQBE5
+	 ggmn4XSkM74oq/zbI8gXnQcsOiD7NEf1sfnv82WFk+imSoYLTZ0uLzYafiXiwNNemYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="o9/FpeV4";
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LomtB2AK;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C99C606A338
-	for <linux-fsdevel@vger.kernel.org>; Sun, 13 Dec 2026 00:34:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C99C606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F6C6606A32F
+	for <linux-fsdevel@vger.kernel.org>; Sun, 13 Dec 2026 00:36:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F6C6606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o9/FpeV4
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5272b99fabso309397666b.2
-        for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 16:34:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LomtB2AK
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f04bea9a93so19882885ad.3
+        for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 16:36:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797122097; x=1797726897; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:user-agent:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=PsluPg0AwoyfnWno5s0pHFJQz8Aq8G/Fa1go1jxdVUM=;
-        b=o9/FpeV4BfkKw1NUQE4kdZiBiMqJRkK+sjkGTGo5GIOyNW/elaidCejp8jo5g7thM6
-         zSk525U3G5XjHAa6xF09sLOHeIOTzK0u6yDydEns7jw1lwflrHFA74b7WOyu1FQzbH6c
-         mevII3zLt23GPe/TZOAJf4oR/byOWcfT7FMCQQnYtSlIFe3jjCbFvrkZh94AUujrT6RC
-         snEzRa49EWsvhBjDJ6q9IuYrRdTr0k1gzROEVDmDlLKI7I/sX8CQrkPLmrv3Mxb32WQL
-         igaGjqYHpC57Kdt4NVRMNXSKrZJQZfueuKcJ4kqVMvoYHjy2WN9UTKycEQhyUfWTby8D
-         gzug==
+        d=gmail.com; s=20260707; t=1797122196; x=1797726996; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=J8+p12TFv8chuublNVfJDgBlLhnAOAIcnmPr9T3WguU=;
+        b=LomtB2AKmNQJfqdKuXF+dxmMrjw5QlzA06D3tzQaOPawNCQrgitR2nn9xst/VoEaBr
+         hG6kYOxLSTQaGoe2dj90L3gE3UxJWUQ2qNWCjEP0/sRVCadUoV+GUu4f9fmk1MqtsBGH
+         J79QcA9OAOA7Uuqj4ohboKXLPwIcNu+NtZY64VPsi8lQHpbGsEm9JdkJSQK/ogo6Lk3H
+         bkTW4j0ky/8GBENRrIloDkmnQkiAjcwzyoYzt8j7oAGKgCuNtWWk5kKl5MEHeMO6BOI2
+         FjHQ6X2O2UwITJ+bo2NchzEXZhAYbOuzy0IHwe2aznL8OYtl6WBB9dy/LoSgZwIx8K64
+         9tqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797122097; x=1797726897;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:user-agent:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PsluPg0AwoyfnWno5s0pHFJQz8Aq8G/Fa1go1jxdVUM=;
-        b=WHlteho3b4dN/tFs1sAvrv81uJmwwmbIm8UZeZpinNchFPHYlSlWWpAsRiE/a5f/n3
-         byXDhkwogNbGeVGRCNrW3Ppvs3+7SQ9Wp5Wqu9LDwQZ/33khjM7Bmtum9r8EPE+QNbk1
-         XVxY5lu2XJQI9BW1Q6W0RgUjMIEy91qaKujHOlbRUcxdrUCepH2KvuszHYyqZpwdfSe5
-         vZmFh7wM56ufVLLgnzgdhaEwvtxNrd6mJHjwTxQQc1WIlhbR1WpMWBUrSduUyaBj7PQd
-         lvP1ZrrVJTekVC0hWyVuHZQWVk46ifLTgPcaob78s59ZmlwRP190uUdEGjwEF5o0+Gu8
-         rheg==
-X-Forwarded-Encrypted: i=1; AL+hErF/Mcd+6tEbzLnGsCuT/eZ+1pAeu962g8E3tXGfJJoiVZCtti7/Y02SOL5/iiUfpshR2HD7Y4gEAaKzKPKf@vger.kernel.org
-X-Gm-Message-State: AB4q+uHaUelaoJ0kJZkTyZdZzu1Qu4lOyVBs4GWxj9GPlA5IeZrCSWDz
-	SUd6pP0h/yWWbpMSoqTuOrf+HN76oz0tMhGQjK4CXqkKovmfE8Xf2cOH
-X-Gm-Gg: AZFdTZdO7Jeyh12kKR8d3drdD4FB3vCQmnXnea4x/4R+aoGRvHMscI3uz8tnIUDBFhu
-	eptuqjB7yPbrAnXy9/DbBoI7CIjxkH5xTchNnjxJPnumDBG4K800DlqwNQPruUsfyR4Q3S+VrBO
-	5fDzSu+h1skyHXvSjtoa+23IsPew8nCylzxVSk20f4bdqmFLna/vsi57a4bCfZinKCet5KFGLcU
-	vmDXXYpZtCh0zDGuw17cM/Cd2owpryy7M6hl2LNHACw/SohOGul3P+tQWti0WMBKsx5263V5A+q
-	H4sdZ2MC2wq/J8ZTqK1QPXkcdDAKZVWY9NG6KXMsXBOrNZuSxVZLYCL+No6MSyQC0x/TrHdaZgF
-	GgqGIokHO+aYj9OWdA+O2gQYIJRwR9BMftGdfqM4Q6Ie4+viy3H2TSET/jcRQkr/GAafW0y9ojb
-	Ewm/vBEz6DPIQHBGJW5TLPbtM0+/zHIMavfX8LOGmZdCWjC88RF8ZrKwVbME/jC1a6xjeJrKISj
-	DaTH+wN6heYMiFDiF5KVHmiD9awo6osd1fetcUhZvHUAAJSjAcPmjskUUlj7YYxcfhjwiPvBjRp
-	LwDwFJ3zsNhiorrF0DuaiG61YAnftVD6KR/NiqdbiadrROmU9zQ24E+u1xKjohVJ2IcsSY2des7
-	tqg==
-X-Received: by 2002:a17:907:8511:b0:c4d:906:e979 with SMTP id a640c23a62f3a-c55ed8da033mr154697966b.3.1797122097355;
-        Sat, 12 Dec 2026 16:34:57 -0800 (PST)
-Received: from ehlo.thunderbird.net ([194.48.141.234])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017b68b5sm9799466b.51.2026.12.12.16.34.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 16:34:56 -0800 (PST)
-Date: Sun, 13 Dec 2026 03:34:52 +0300
-From: test <svechnikovstanislav8@gmail.com>
-To: Zhan Xusheng <zhanxusheng1024@gmail.com>
-CC: almaz.alexandrovich@paragon-software.com, ntfs3@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
- zhanxusheng@xiaomi.com, Jonathan Pitre <jakeld@gmail.com>
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_fs/ntfs3=3A_accept_=24BadCl?=
- =?US-ASCII?Q?us=3A=24Bad_one_cluster_past_volume_end?=
-User-Agent: Thunderbird for Android
-In-Reply-To: <20261212120401.2070230-1-zhanxusheng1024@gmail.com>
-References: <20261210195757.9654-1-svechnikovstanislav8@gmail.com> <20261212120401.2070230-1-zhanxusheng1024@gmail.com>
-Message-ID: <E6A7D503-B7CD-491B-BBC8-ED3CF43CBB66@gmail.com>
+        d=1e100.net; s=20260707; t=1797122196; x=1797726996;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=J8+p12TFv8chuublNVfJDgBlLhnAOAIcnmPr9T3WguU=;
+        b=ht/fmWX7H0qe+RAFyO2CnVFVuqjDGnaldCFqDOVhdERs0EC/9l9PqZgp/eKTGWm7ZT
+         f+iueB8NejuGQ+t506bXgMnLl2+otSCk3qsFiNXCTTxTQm0K/kR/Um874xudt8fquVSE
+         O/uaKilawuEMBfVeSTsUU9vmbJJe8HkIIfMhSqlPoYPG19S+bjnB0uIpi1mXylwZrC9H
+         YAQ284Z4xr69JkPDDxWhsckGrcw8VgH+J+L4E5ogcLGwFbJK1jCAnP7EcEp0UC50fPOr
+         V1Z9wVroDi8ord4abD5hMlgWxrJPBbVnOAxZFLuKtd2Nj7FLAs0Fcen2yZdKrDD+dxec
+         +K3A==
+X-Gm-Message-State: AB4q+uGoijISkHE1j+IZJI2+YDU54cIcPGVRUlUMiTGzwXumqa3OfsPe
+	ORKVZtUHTfaK5oh1QEq+sfFqSwpHjrvBMpMRNmwa4gFjNbaF71QgESHO
+X-Gm-Gg: AZFdTZe+6FvMz8m7QX+9tYSb5bjAj8uawHOkN/qmUGCgt1VQOvagOQM0J7i/kkFnBxv
+	JqMRj5GK+zvHh/08ZI22F49l+8vanuDF39oFmtxmgfdLHIepCutS36chREN46zuHcR9lO/2ITE3
+	JtiaQ02/Dkg+SLopWD+SxPrhD+brerI+P1pfD6iuKTCnQKGXD/zH9FCi/gpdBTaqFC/fYYNsF71
+	Czp/TqCohgZxJeiPbtnC03QVqbUdhmK+K6P5YNAGYCr1TUAbtIvX16OiQW2LJZOn1aGdyBzx6AT
+	fspcxTLY2srGxEUwKL+WrQgYl5brFcaYJMocvB90QCWROt0L0RKfvECfc9WJKYDnRAH88nEy68u
+	lvlsJhBbYX6Ydr/oBcBfz2/d1DVOij5cGAjvSDw+TMgvUMdE9BO7ma+UHp4y5hb5S91nQFMJYhh
+	sBUWdijV6AVJgCii03Wuatt1B9DHfyVwC6Z1MZzJMh5exFxEUyp2GNIcws/eOD2rCtM8sFZFztR
+	vFDHSP3sssQ4bHkNP/HyddPMKs5B7J1u2j70zHU9quvXZgt521+xN4ATNLpq9DevXCcoJxLoZjf
+	/ia97jthGNzkSjpd8SSlmY43HB/6V5ulJ0v8PGEt5Az1tlLcGTI=
+X-Received: by 2002:a17:902:d548:b0:2f4:9703:a118 with SMTP id d9443c01a7336-2f4a93e8df3mr16571885ad.18.1797122196483;
+        Sat, 12 Dec 2026 16:36:36 -0800 (PST)
+Received: from localhost.localdomain ([2a09:bac5:55f0:18be::277:27])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9c04dsm9360165ad.62.2026.12.12.16.36.21
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 12 Dec 2026 16:36:36 -0800 (PST)
+From: Ding Feng <dingf3ng@gmail.com>
+To: Jeff Layton <jlayton@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org,
+	NeilBrown <neil@brown.name>,
+	Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>,
+	Matthew Wilcox <willy@infradead.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Benjamin LaHaise <bcrl@kvack.org>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	Chuck Lever <cel@kernel.org>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Tyler Hicks <code@tyhicks.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Jan Harkes <jaharkes@cs.cmu.edu>,
+	Dan Williams <djbw@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	linux-nfs@vger.kernel.org,
+	linux-unionfs@vger.kernel.org,
+	ecryptfs@vger.kernel.org,
+	linux-cifs@vger.kernel.org,
+	codalist@coda.cs.cmu.edu,
+	linux-block@vger.kernel.org,
+	io-uring@vger.kernel.org,
+	linux-aio@kvack.org,
+	linux-mm@kvack.org,
+	nvdimm@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-ext4@vger.kernel.org
+Subject: Re: [RFC PATCH] fs: report writeback errors to fsync after a synchronous write
+Date: Sun, 13 Dec 2026 08:36:11 +0800
+Message-ID: <20261213003611.85837-1-dingf3ng@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <9be145a514f2d784195d978bd2e28ed2613c1fd5.camel@kernel.org>
+References: <20261212150819.32498-1-dingf3ng@gmail.com> <9be145a514f2d784195d978bd2e28ed2613c1fd5.camel@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -101,60 +130,37 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-
-
-12 =D0=B4=D0=B5=D0=BA=D0=B0=D0=B1=D1=80=D1=8F 2026 =D0=B3=2E 15:04:01 GMT+=
-03:00, Zhan Xusheng <zhanxusheng1024@gmail=2Ecom> =D0=BF=D0=B8=D1=88=D0=B5=
-=D1=82:
->Hi Stanislav,
+On Sat, 2026-12-12, Jeff Layton wrote:
+> I don't think you want a separate errseq_t for this.
 >
->On Thu, Dec 10, 2026 at 10:57:57PM +0300, Svechnikov Stanislav wrote:
->> Allow the one-cluster overshoot for the $BadClus:$Bad stream only=2E  A=
-ll
->> other attributes keep the strict volume boundary checks=2E
->
->Jonathan Pitre reported this in [1], and I sent a fix in [2] that
->relaxes the bound for all attributes=2E  Yours is narrower, so I would
->rather see it applied than mine=2E  A v2 could carry:
->
->Reported-by: Jonathan Pitre <jakeld@gmail=2Ecom>
->Closes: https://lore=2Ekernel=2Eorg/all/CADjMKxV2F-vgD6kVoo58j83p9Cc-xn1U=
-_L6T7V5Y+FNNHaGUNQ@mail=2Egmail=2Ecom/
->
->Tested on 6ad211033e3e with 64K-cluster images of 4095 whole clusters
->and $Bad forged in $MFT and $MFTMirr:
->
->  $Bad covers      before     after
->  4095 clusters    mounts     mounts
->  4096 clusters    -EINVAL    mounts, write and remount work
->  4097 clusters    -EINVAL    -EINVAL
->
->Tested-by: Zhan Xusheng <zhanxusheng@xiaomi=2Ecom>
->
->[1] https://lore=2Ekernel=2Eorg/all/CADjMKxV2F-vgD6kVoo58j83p9Cc-xn1U_L6T=
-7V5Y+FNNHaGUNQ@mail=2Egmail=2Ecom/
->[2] https://lore=2Ekernel=2Eorg/all/20261119070319=2E3803611-1-zhanxushen=
-g1024@gmail=2Ecom/
->
->Thanks,
->Zhan Xusheng
+> What we should do instead is just take a sample of the inode's errseq_t
+> before doing the synchronous write and then check for errors vs. that
+> sample after doing the writeback.
 
+That's better, struct file stays as it is. I'll do that in v2.
 
+I think the sample has to be advanced, though. If nobody has seen an older
+error yet, errseq_sample() returns 0, and errseq_check() against 0 would fail
+every synchronous write until somebody calls fsync(). With
+errseq_check_and_advance() on the local sample, only the first one fails.
+fsync() still returns the error, because f_wb_err has not moved.
 
+> The main difficulty is that the vfs_fsync_range() call in
+> generic_write_sync needs a mechanism to tell the ->fsync() op not to
+> check_and_advance because you plan to do it yourself for that case.
 
+Would a flag in the datasync argument be OK? It already reaches every
+->fsync(), and the filesystems could pass it on to
+file_write_and_wait_range() and file_check_and_advance_wb_err(), which have
+about 35 callers. But many filesystems test datasync as a bool, so they
+would have to mask the flag, or an O_SYNC write would turn into O_DSYNC
+there. Or do you have something else in mind?
 
+By the way, QEMU can hit this bug. Since 10.0, with aio=io_uring and
+cache=writeback, it sends plain writes, RWF_DSYNC writes and fsync on the
+same open file. When I made a plain write fail in writeback, the next
+RWF_DSYNC write returned EIO, its retry worked, and the fsync returned 0.
 
-Hi Zhan,
-
-Thanks for testing and for the pointers=2E I sent v2 with the
-Reported-by/Closes tags and your Tested-by, and kept the original
-bitmap-based limit for all attributes other than $BadClus:$Bad=2E
-
-v2: https://www=2Espinics=2Enet/lists/ntfs3/msg06043=2Ehtml
-
-Thanks,
-Stanislav
+Ding Feng
