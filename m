@@ -1,99 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797143362;
-	b=uggj64AmeGpkDgSNyJHSIUBP80a91Ihx35pHn9o7vDRJZm6ONxvsltGiTj8+xDAhntJY
-	 H+kS9K+/aU4UWuFgf2V+/LJR+IXRM+0evXx+3ph6AjdlE/7MFVJ3rx9zEHDB+9DQN0FGs
-	 7YACVEhig8jLq40PGncC8s70ugnmiqR7u/AzCZV7zywGLLIzo0KdhTuzZqaW95uL6xb4k
-	 N7oaaAUVJxVuAmQjm/PMx/2aBNG+0VuIzq4dVs9nCTZIwadoMxivSpvx4bCs4SRRYDqxx
-	 v5U1V5gHqbRzY6gc1awB/MX/Ypc+UsDz5e2GJxpBvYATfapwXOVjcGTv3R72B6Vqh7A==
+	t=1797153260;
+	b=Orhvjar8Jr/aIHl1JxqQNqxw8BzuhAnu61HLjouihdztkbxtlN3Zq+3+AfjyTgWjfWpv
+	 dsB/tJUGwF3YkaPGLCknvD5JHiurKcQlXEepg6yuvdvJRwL882Ba7wmyGnFNOGVBbNRl6
+	 +hDQVL4lsgQFZlyQjSaxf6cSWJDWDOlm+2q2/EWruqHCqEg9tXRySldgBZRd1M2MEiJqU
+	 fB1TtFMchRdrX+w+Mq29mgdt2R72mfh8kQK70KgjBAJVJEcbt1eZJLUfYAHRVP9ib1R+a
+	 8Vv3tak5CV9PuvB9PwcrgAmPkyu5+x9zltFQe444EhW6tus6tqTIWEppQCO9GGiGzRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797143362;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797153260;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6dK0JusrdSC9E16bjwWsK+h+H/YkEPmDStUD3MvOOyo=;
-	b=1guQKpe2bwfuf2N4ecfWjj9w4CCGToLy6nhc8EcoTVDdEHY3Hr+xleNwLv2BawWkX/fO
-	 Bn1ZjecuofJlW2uhay9z2cbENIqpTn0L+d23WjR2q2NbabnazvlsCyFB7VsPJliwKixqJ
-	 2xipuIZ16vToLJzPZPO28KwfNFRDCvBxeo9jPZXoj23Iic0ScaSmiMPBinhRvTeQEMo1w
-	 Lsl9ubidUJuGeKPtWQs8XPuX922XltajBSbK5aZ0kBrxBufzQ6lrrUanqt7913dPRFs+E
-	 LD9mFdVT0I7NcP72usgt7qZnMDHGDWj+S1VhHlNNwZPWM0qV6rzq86cdPPHu/sPjgzw==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=tG3ZPZpdYtgZlQ7NKxeZDZQ1hqOOUNn9gVCnNAWD6Sc=;
+	b=WEM+pLpl6ZCus0Q+sc3rOYfdCyvGR7e+sioMTmtItzbzJJfYesV5CF/gyi1szyV3DXyk
+	 KiNPxpZ9SxZC5fmrv9gHSvW1W3NjRO1vaW3SQmA/Mm9fYgGkvWkJFS0BXvQTtr7gJBTRo
+	 JyjGrfUujm4RqRvsKGPCWdAykgQJj0O+FKfXvtdG+JMb0rdDapMuNwDOO2wPxhWmfwhV/
+	 60GWkLaYCa8wJpjechlKsnnNdwb4F5L009BYnXxdKlFav1nToXAv+U+wTk7O/AD6HtaHi
+	 nLv5gfDcnEAYKDv0gk84maT850YnUpHr+hKbueQcjnQmxy9XcnISIlkLvtRA0f9xwsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zmh7qZsQ;
-	arc=none smtp.remote-ip=209.85.161.49
-Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NHgiOthx;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F05B606A32F
-	for <linux-fsdevel@vger.kernel.org>; Sun, 13 Dec 2026 06:29:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F05B606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D24BB606A32D
+	for <linux-fsdevel@vger.kernel.org>; Sun, 13 Dec 2026 09:14:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D24BB606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zmh7qZsQ
-Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-71bb0f27587so1550100eaf.0
-        for <linux-fsdevel@vger.kernel.org>; Sat, 12 Dec 2026 22:29:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NHgiOthx
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-490d59c3edaso1342993f8f.1
+        for <linux-fsdevel@vger.kernel.org>; Sun, 13 Dec 2026 01:14:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797143361; x=1797748161; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6dK0JusrdSC9E16bjwWsK+h+H/YkEPmDStUD3MvOOyo=;
-        b=zmh7qZsQrfV9l+j7wA7CD5yUqfnnnMDrpKok/SGrIjFfESZJq3oGP+t/kHsxXVSc6T
-         0J8vS4J7DOTf/7lPeDb8UEsKtLLdEastVwL64HQ+uuertDKqrSRVzA7HJYn2rUMyZA61
-         iyuXG3LT+p5bFCk2MDPjIcRPmo+nA4dbpznH50ZH7JmBTz6Vkbp5LDJulhWyy6afPwgI
-         5zWqiEkm4FjK5G9PtMG/15jg/nZIG7kpMWlXsiWgOcBb/T0XC2TI+gIJtkJ5avUQFRKe
-         rLP1QHPeHnvIKQ7HMk43zx5MA3nFxTfV9+YVDfKt6S4Dj7qpc8oe0neGEW1rGJuiIppX
-         wevA==
+        d=gmail.com; s=20260707; t=1797153258; x=1797758058; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tG3ZPZpdYtgZlQ7NKxeZDZQ1hqOOUNn9gVCnNAWD6Sc=;
+        b=NHgiOthxL7Zmj4iGubNq6US3OiMdYQM97hOEYfAUG5tz9eRVFNPnmdupedE4K7SRa6
+         kCxu+ZHkZlfxxYiCVB1ojR80sFUWIOCSb8RAbXHNN9QuDQWWHCf+1IJkJQyEL1+z8pF8
+         CCrMj/h5Xri++EBnxpWGHzNyow9N5nZ/OhuXJfPT2JrK4mgMBPxXQ/3WUICMF76eITME
+         SP7adLU7zPXTpRPs+Kqn+n7DhImvx6bYaLo4lbzghZ8o83x4z4h5jjrqwuGXBmopQ0lD
+         4FkTnXVMFky6CedIJgVoq782oSGfG4jy1nCo0/huSDdJU2OVeWtV6rJaQ8cxU8AwDkid
+         p2/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797143361; x=1797748161;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6dK0JusrdSC9E16bjwWsK+h+H/YkEPmDStUD3MvOOyo=;
-        b=AUWQnqEvdym2VNquMYE9zqH2xyo/OONqJYOgk56csfAuRl0a2kJjdeQEY1tcacXrJx
-         Y+NceufXlcYF+RD1IWTMMtzWWNRhvQGxcTYfZBuLaXxHSckXaDYeCQh+oIUpc7gEOuxf
-         Ayde0QQOESYjKthp05k65ocgTj0WbHZZo8HPuAhUFssuQEOtrfJI/kf/+/94tGD6Dljd
-         1syHf/yVTFzaoDA452pWPwtmTpQEnLPbtm6FREOsK+A0Cnn9oxaC0IGupavbNSu0OPGJ
-         RskSep67FiXK+ppSAiU81DdUFKMBPpqk1WJ/TrqK2aZNcpN1Csz9b5Rd7IvoEIzSQVYj
-         vRgQ==
-X-Forwarded-Encrypted: i=1; AL+hErG4DFL2EOb4b07w49A2XbGAVoQ9Ukymq/tdj8GAVKS/qad+wUfgD6Q5Hync2xqugam9tR+29UD8KmBJoCbu@vger.kernel.org
-X-Gm-Message-State: APuU4Z98eJrx76+rfRiFL//iyNUQ2ElVMj+dza6SpsxXeeKMZ//Rk3Ym
-	7bZv+dJT7cPHCbjFZcsuxvZ9wIIYeOVx8nTKYcGq7Ywp/lIW7SvOblWW
-X-Gm-Gg: AZFdTZe9dFj3EIqha2tIlhz4a0TgnAUGOvmuDeDmFHr6kZ52AeMHlYbRESGHFW/j2sD
-	rNQoc92Ai9OCyR0/bJ02L82j6xoSsGCRVqx5RSwaJughG+b3mV8zPYbMlhHJGlEfG6xHV9aRYtb
-	rm7nk1iFUh58Zo8nDX5TTkMCFCYpA+W+WG/prUtdRKvrPB96X09kJEseyyK1mQJNNNN/RBQ3amX
-	RSsC7zpIPFuOJ5q//tzw/dKuN6QuYjKTcnpVrNu9t9riLiS6foBbIGNhpDaKhY4wCr51D/s8Wje
-	+kGEthbUjpEZk+pfW96QDgTBdnQPtfi9EFJzX8sUon5zZofmLisnGLE8rRWrIYhzh5Ytc3zUm5P
-	EffdrnVgfycUd6g4pqMV4eUBwUGnR6h/IjBISzCGJDCoHDhu57M49/Wta0ypEw3f51QEtKCh7l7
-	YQvkwlDawtT8MckghyZwkCIL8PVR3vnSd4/P2C8t/V2m8CWMXe35Gc0O98FODnHptdLhHN/Bd+z
-	614rcGGaJeJOBOxM6eHWOa8256emPJf0QBPBAM2CvVVM8WRjBlR5vMz0yPmZkCTqMqQBKc3AFSl
-	2eZ7N0duXV4S6xVLVjB0jTBtb4c/V1ZCN31tDviysxcridLm0paJCf6vCpP8sdDV7zvzWsUROjA
-	QI4AhogC17zNiZXriqL8d90JeKCYRs5QjMe1qVaSmMG5b+qJKM0qRUqFfiX4IWOXQPdSs+Iaul1
-	ck5fcePP8zTzDt
-X-Received: by 2002:a05:6820:4def:b0:71b:416d:eb26 with SMTP id 006d021491bc7-71c6236241amr2868902eaf.24.1797143360934;
-        Sat, 12 Dec 2026 22:29:20 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5daa0a88sm3943337eaf.3.2026.12.12.22.29.19
+        d=1e100.net; s=20260707; t=1797153258; x=1797758058;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tG3ZPZpdYtgZlQ7NKxeZDZQ1hqOOUNn9gVCnNAWD6Sc=;
+        b=XL45rUPCUULa66CT9QpLHRn0DgcwLwhW4Hv2kiiu9cM0pDOwdes/tx98X9JxXfjo9r
+         6G6c7m//f8IykGJIafPhnACG6G/oSYr8Fx7MQ0+czWP/04f/leBeu/OWmrZwy5sQuGPx
+         JNwt+2nFRi1HLwGKcwZoC2jYlMUUuMN2p61Yi3SAELk+Fs5FFORWuG1XwtbFd6hNi4Ru
+         JyFEdm+pdu5Ny/o+oeedRpmtXG9YHpbAEQLt5IjYOm+eUGXDL0hdiGOXAggW3k9IVofe
+         ZsHRS3/pNXCllrPC2YnAPy6FVavAImSQz1SKggZ0OwZ1BRXGr4aBqqaqmbUa3Ou/DU+J
+         Q8vg==
+X-Forwarded-Encrypted: i=1; AL+hErF28/hoOHGzROiUTU1DwzZdY5m++kgAnaanYsYdHafJkSBsUYNvlv/5GCyh+mzQaJt8oKhPDtQ8M2VsY+T5@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNpiq3qm6t5kw0Hpk38qC8rFZecvJde2LWC0Hv7EAEc/t+/Ws6
+	YITREtf+ZXDcOlNELaf0wo818SbZ0g3u5WMckdIAa75QSyzvAsDHIUc=
+X-Gm-Gg: AZFdTZe7/6bWve5Uol2Dqpg1I+YBKIPrUZFA0GaINYzB/uOqIUmgQPnlT2MJ6OiyiQm
+	v5fqpiapgifrK6Vdb45rOkzO6ENg9UX6I6b8nHSDVaAt7JPHpPUs5MFkDOauR9RAYrWsSSr9R4U
+	iM0bhuzjYj2cJ4mbkJvhFCyYd80oJy3GS0ZHsLoUpvgSou+MTCtdLCr/kpVurv7BeRNlXrCp8Xi
+	kz+DCsZiblDUMI4z/GguMrqDzt51axbAMFk2+d+96zWpj+193GdLC/WMRVWnkU5MgCq2+fX7DOC
+	dVkkxKt00arRbHu/anaOf2miD0eVIW6WiBBkwx4twOt4l1atg82Kpbp7DoNTEhC7ovDtCswDwxF
+	BbsPaDGWuVSt2xRes7e9MdenjCcvCmadJqL+AtiLma2wLwi1WfVtFsgRVQ7LfZvis6SOWA+EqrT
+	XFqjQ/9G65wXybIg6Yi2TD/RdGG+zqgiziOdRUulvpto7sxjimbb+xpqGOmo6hfFotq3T24cWyT
+	MEKKXEI+9jcvtwMc+byFaBjRPHUmz3E4edb7F69FghYTu8t4lCNdRPeq0hZdX+8SE/2ftTFx7WE
+	2JE7ZE1MpE3LaZ30KA==
+X-Received: by 2002:a05:6000:200c:b0:4b7:6dcb:e909 with SMTP id ffacd0b85a97d-4e4b71019b9mr7694394f8f.8.1797153258151;
+        Sun, 13 Dec 2026 01:14:18 -0800 (PST)
+Received: from p183 ([178.172.147.205])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9cdf9sm2767757f8f.39.2026.12.13.01.14.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 22:29:20 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: German Maglione <gmaglione@redhat.com>,
-	Vivek Goyal <vgoyal@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	Miklos Szeredi <miklos@szeredi.hu>
-Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	virtualization@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	fuse-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] virtiofs: flush the done works again after resetting the device
-Date: Sun, 13 Dec 2026 06:29:02 +0000
-Message-ID: <20261213062917.1520799-2-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Sun, 13 Dec 2026 01:14:17 -0800 (PST)
+Date: Sun, 13 Dec 2026 12:14:15 +0300
+From: Alexey Dobriyan <adobriyan@gmail.com>
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Jann Horn <jannh@google.com>, Oleg Nesterov <oleg@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Jan Kara <jack@suse.cz>,
+	Paul Moore <paul@paul-moore.com>, Chen Linxuan <me@black-desk.cn>,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] proc: stop the timers file at a privileged execve()
+Message-ID: <825ff0e6-d2c0-4209-a2f7-43394650a298@p183>
+References: <20261210233538.29552-1-dennylin0707@gmail.com>
+ <20261210233538.29552-3-dennylin0707@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -103,70 +101,20 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261210233538.29552-3-dennylin0707@gmail.com>
 
-virtio_fs_remove() flushes each queue's done_work while draining, and
-only then resets the device.  A broken or malicious device can interrupt
-in between, so done_work is queued again and can run after the
-virtqueues, and with nothing mounted fs itself, have been freed.
+On Thu, Dec 10, 2026 at 11:35:38PM +0000, Hungyu Lin wrote:
+>  static int proc_timers_open(struct inode *inode, struct file *file)
+>  {
+> +	u64 *exec_id __free(kfree) = NULL;
+>  	struct timers_private *tp;
+>  
+> +	exec_id = proc_exec_id_open(inode, file);
+> +	if (IS_ERR(exec_id))
+> +		return PTR_ERR(exec_id);
 
-Flush the done works again after virtio_reset_device(), before the
-virtqueues are deleted.
+This can (and should!) be merged into
 
-Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-An LLM helped me write and run this reproduction test.
-
-Tested on 09a36f3815fa (v7.4-rc6) with KASAN, in a QEMU/KVM guest with
-vhost-user-fs-pci. Test-only parts: a fake vhost-user backend that answers
-every kick with a used entry for a buffer it never got; a hook that kicks
-the hiprio queue just before virtio_reset_device() and waits until the
-callback has queued done_work; and an RT task on the CPU that takes the
-interrupt, so the kworker runs only after the remove is done. Unbinding
-the device (nothing mounted) without this patch (3/3):
-
-  BUG: KASAN: slab-use-after-free in __queue_work+0x12e8/0x1580
-  Freed by task 1:
-   kfree+0x129/0x3c0
-   virtio_fs_ktype_release+0x74/0xa0
-   kobject_put+0x101/0x1e0
-   virtio_fs_remove+0x395/0x5c0
-  Last potentially related work creation:
-   queue_work_on+0x6e/0x80
-   vring_interrupt+0x204/0x560
-
-followed by more reports from virtio_fs_hiprio_done_work. With it, the
-work runs before the virtqueues are deleted and nothing is reported (3/3).
-I did not test the mounted case.
-
- fs/fuse/virtio_fs.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
-index 6ddb2f181a16..e28aa6defb7c 100644
---- a/fs/fuse/virtio_fs.c
-+++ b/fs/fuse/virtio_fs.c
-@@ -1242,6 +1242,7 @@ static void virtio_fs_stop_all_queues(struct virtio_fs *fs)
- static void virtio_fs_remove(struct virtio_device *vdev)
- {
- 	struct virtio_fs *fs = vdev->priv;
-+	int i;
- 
- 	mutex_lock(&virtio_fs_mutex);
- 	/* This device is going away. No one should get new reference */
-@@ -1253,6 +1254,9 @@ static void virtio_fs_remove(struct virtio_device *vdev)
- 	virtio_fs_stop_all_queues(fs);
- 	virtio_fs_drain_all_queues_locked(fs);
- 	virtio_reset_device(vdev);
-+	/* Callbacks before the reset may have queued done_work again */
-+	for (i = 0; i < fs->nvqs; i++)
-+		flush_work(&fs->vqs[i].done_work);
- 	virtio_fs_cleanup_vqs(vdev);
- 
- 	vdev->priv = NULL;
-
-base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
--- 
-2.56.1
-
+	u64 *exec_it __free(kfree) = proc_exec_id_open();
