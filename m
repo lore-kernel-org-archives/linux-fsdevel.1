@@ -1,116 +1,236 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171362;
-	b=zOTDn1eaVnHWR4oTymlGif7XWlHJU7wRzAItJTGl2EM88xO7g+rw1SYeYYMYe/dhuVb1
-	 TlYUFu/r2BupRuNP8Hlwj44raHpFNYq5HoEKNre22Sbk6o2tvCL/dFMscT6S/PAjz5BW6
-	 NfrMzCGqpXnR5ynUKiXxPqViEHC8FLJNiXU9boc2NrX1nvia2h5gIXHQ02PFM92YuA+9j
-	 6MBnm6fY6Q5n6O/w57Eq5Y5tRP6un9DmpzOGhHrllvq79QPLImWFOP/OnFxSNJLQifJSN
-	 WjZLjj0JRuh/eiwTDj+DtvwgOdY8Wb2arXVxxKcbKMjgGDMx0Iy+/wHtu+RvwvCeFeQ==
+	t=1797171919;
+	b=kmt7+hr4u0H4nlEtxBUFgPREZA/Uqi3aJjVbRxMAzhu9CD5UFmgFoEb0nT0/C5LChZM4
+	 kdGE8N6GjMGLNvPkLzRSpPXMRDwp4vJyia6/N1XOVyxq/YrZWMhTGcW6I5IyTNgoOwwdv
+	 nYhvNFhlZ/avdaBIv7s+WkYN3NGd5UvBvBOyGPS1rbJhtDJ8rrsYFJsG/X9YwQnDxxg4W
+	 UOhHuqwKvHISNuBVeENloDVcj0pMZNWy3t3sPKKMqalHM0X686evfO1j2R+iKMLzBqB6r
+	 TD6uJb7q7SjrNGte+P0F0EErv/Qeca7EU+oVasJSe/R5U/mDBczcWIFopDKA8ibaNSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171362;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=O3RjvmXfW2SQBCcuEqin80qDsLnrGbqzZ1R//pjmrRE=;
-	b=SWk7k+0ipN3YT8raDmSvd5LB/AK4bB5iowCa0xpjFQgIhnNUFzmE533a9V9w1xw6QUjO
-	 yYK+C3PKGVKwZGcp7mfetIdUEe1hGRotGsmnytWbKTM4hoVZwU6zf4dsuSFoUq9fB6rvn
-	 UbVEdh3mzp7v53ll27ua5q91YiNG9Q2LaG/Nh+9CgbB54rbZ2ICjF3hBOsUs1JAghbXpj
-	 dOJt4XR9512oTu3x5N7L5UtuXsNNeS7Kg837lebTStft6mHNZ9y0XwJr94t124sx4MFIn
-	 DgPRDocjE0/IFKSkfevRtiGSfI2c3mzzWSRuL8LmweubB9u/ZnE9yQnyZKkJHzn/T4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171919;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:
+	 X-Spam-Level;
+	bh=2b+hCmuIpqbj6PUTdX8/clUuBwA5Rc2BJUde3vBHEwQ=;
+	b=2odOEW4B/dhYv0BJ/hCVaBmJm5qF8fFUb6MsoMDARm94yprozTwJEZjMDvxlo5GJzozd
+	 VSGii87AnszYjkD8lYb5gh/m31U3AZCQb61GAo0PxIVGen9rKDDAE0XdnwEPa3IB3uqrH
+	 8czta2TEBpTgu5c/5lJH7JDKd/pGKMKDPbaIDsV/R0mf2FAzDCi5ArXxAi7CuA/Rt0Z77
+	 ckkYL/nhlvHRdam+YM1qf0DL8glFevfUPd4NC7kEiRAZfrlEf0xJ4eQRhmahSD7hnMwsq
+	 1G/8bvZA5nMaDp2CfuuHvqjiJ/sQzmIEisBlt/h+RUok5HtLvBkDGqqcqbIaXgZs87A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FIrZ6372;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="FCmrtw/F";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ZwQlnT73;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JDvgwDT0;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=NFkgRHB9;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE31606A329
-	for <linux-fsdevel@vger.kernel.org>; Sun, 13 Dec 2026 14:16:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EE31606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 682C6606A31D;
+	Sun, 13 Dec 2026 14:25:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 682C6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FIrZ6372
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so1122584a12.1
-        for <linux-fsdevel@vger.kernel.org>; Sun, 13 Dec 2026 06:16:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797171362; x=1797776162; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O3RjvmXfW2SQBCcuEqin80qDsLnrGbqzZ1R//pjmrRE=;
-        b=FIrZ63728aGWtr+UlrUZzlfq5xD3tEAtKUKlFM+RqIfcB9wPm3KB2pjE3qLGcUN/NQ
-         vmy7QwpR1tx+EirMwXr0XCQzygzLB7x5d500+T14jHvfmh8PdmaideLakRgHgW2AzYm5
-         MImD9RzhxZPzPBJv8qKhRKu2aToD3PVfY8BwmgSOwk5h1zqksY2ERIez5tkHk/SCFpYa
-         4+x2IEUeCNq4F/VoZAhJAd0Q2ANK4B854wbfqbT9Kq+/UHVSncHwIZ/YN3nEaKgdDX9D
-         tDWeDt+vOA6vJq86i/TJjZD5HQXJEfysZIcsFeuGfi7zShGSJchCq4kY8Vca6aLFqwId
-         ssfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797171362; x=1797776162;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=O3RjvmXfW2SQBCcuEqin80qDsLnrGbqzZ1R//pjmrRE=;
-        b=TS7q2d7w+cG3LtZirmseuIERIsgmDcMBZ46kw7Dcy2vsNXw6RCxix35mJ1NwkyCM81
-         ebcFM2iLkNGOH8tBw0XnS713kBSvBFWo1IREsNrMiDlTKbau3PYiezZdRvcIPJMOi6La
-         vF82XK4JTL7VtlzhJIz0rhasNn6a4QY+AIF888Kb0A5G5liGgLvGMKFMLcMhjSksHEvx
-         Flsq+UPNE2GAV9c/ug1Vs60N7d0OpJuoVMGWb17mhzlp8muc6DHr/DIgkKH2Vc8vOMgh
-         6oxDyGGsJfDQG/pgx+mZ6bol1Pi8AsfDcFlmRn1NkNAXic9J9/cK/42pfUasbz/o3114
-         uTuA==
-X-Forwarded-Encrypted: i=1; AL+hErHTJZha6OCLr1htQgxE/TiItjnsSwYDpllh74+Gk+n8xm5sCbiXnB6XDLbHQcpPGMYUXTYR+WWXpNr1kTRU@vger.kernel.org
-X-Gm-Message-State: APuU4Z+HNdqEzGOWnwVZp3/qTvu8CJgZTfBxUTMcymxrxNXeQeLP6+e4
-	QD9NwiG9ULgTMCz0pbQ8G8S5+QPNiVRup+hd8T/Rn1JJWLzKZRjj4zmg
-X-Gm-Gg: AZFdTZfjyHmnvOQQLQhQ/lB3TTvpoF20eErS4LwWatCGcsJ/h8GTt14UG0dVEFt6mDS
-	X6MSyVLOQM2C0h+etAjkiQpqZb/jK7gU1y8Q4XVpBXyAq4ca713atVI7yV1amy2jK4uBxhn9hQR
-	3bLT8b/TV5qQdcGFhCN/x+a8GPsllk0CuNXstxr9Zfsum9NSCggWRzbduLgDdaWLl56j4cZkxxB
-	YzYQBCy+7BsC2ed23RnMD+NtYSXp29YCzJB1ZqdH2huthrHcCq4E8w6CPnYHD8Eibri6hNe+xAg
-	KemMipUqHUVVI2Cf8mDQq5R3ksydfeRPgDOLv84hyFwzBpUDZ28WOAlh8iHf+Y8NearIqMaQCmL
-	7ORrzfZq6OiogtolZ+6W6YKWyKw5XGdCFUpe2KjB76iokwuv7YUNyqy8o34AwSRyynQxLDQisyg
-	btaSPZumSXZ+5sJW8q6zlMOmkZ98+6tY8YsnWWJvSYZG0Af80i6uiipGbWLiFGup3p1B/MhLNxc
-	MkKiZfZVnnegzo8/B0kEN/ee71tIGKsavV2/HTsTk97wLOoD1BaYgX7WwupVZ9myu+2vKO/L/4V
-	1mTon0BkIauo3UKZCrvtPwTUDxW4OHHvtw94/s7/FyhiEFSR
-X-Received: by 2002:a05:6a20:c894:b0:3eb:818f:619a with SMTP id adf61e73a8af0-42341610f84mr2729481637.33.1797171361608;
-        Sun, 13 Dec 2026 06:16:01 -0800 (PST)
-Received: from localhost.localdomain ([2a09:bac5:55f0:18be::277:27])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbc0064csm1064696a12.28.2026.12.13.06.15.49
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 06:16:01 -0800 (PST)
-From: Ding Feng <dingf3ng@gmail.com>
-To: Christian Brauner <brauner@kernel.org>
-Cc: "Eric W . Biederman" <ebiederm@xmission.com>,
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=FCmrtw/F;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ZwQlnT73;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JDvgwDT0;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=NFkgRHB9
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 956151F390;
+	Sun, 13 Dec 2026 14:25:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797171915; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2b+hCmuIpqbj6PUTdX8/clUuBwA5Rc2BJUde3vBHEwQ=;
+	b=FCmrtw/F3mP+wzc7waqMooyXCZ7fsHuj21wyx2TfJBNwAlp5y/YMZr/HvnnfZl55m1rLIV
+	ZL3/SFdOQ/JdhLixumykWL9zBdCzkeexhlsxSVeXMq/Z3SAfOPpl75NtBdkSJu8/uXUh5c
+	zprqnzSFzLSWp2nTaQzVeu2YP4Cm5Mw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797171915;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2b+hCmuIpqbj6PUTdX8/clUuBwA5Rc2BJUde3vBHEwQ=;
+	b=ZwQlnT73YORcL/ictBgGNkmiVFaO5eFEdllcoGDJ8+yzP+wVxeQfgoHv0v9FmZYCaM4NzC
+	gtPJvnMolkkP41CA==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797171914; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2b+hCmuIpqbj6PUTdX8/clUuBwA5Rc2BJUde3vBHEwQ=;
+	b=JDvgwDT0Czku3L6geVwr/CWyGXKUd1UPt8zUNTOkYWLGcoIWuRWCq0EAMIZ/Y4nkG+yGjr
+	iHUZYi2H669cdnvA+kTGj2eaGZjI/Tq6OetdbM8+GVxCSt/Zp3z39cUZe91fnsB9JfojAC
+	GzGw5tCBIQB9PVKtfyLc9JP7pKmVpwc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797171914;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2b+hCmuIpqbj6PUTdX8/clUuBwA5Rc2BJUde3vBHEwQ=;
+	b=NFkgRHB9mlcBlQvo1mDrCVXnJVgbwhHFbyjwlezUMaJf03IBKnDZddvLlneSkQVkopoTZU
+	OwGQG2CchvnjFoCw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id EE1DE13353;
+	Sun, 13 Dec 2026 14:25:07 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id Df81GruqHmumKwAAD6G6ig:T2
+	(envelope-from <fmancera@suse.de>); Sun, 13 Dec 2026 14:25:07 +0000
+From: Fernando Fernandez Mancera <fmancera@suse.de>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	kuba@kernel.org,
+	edumazet@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	Fernando Fernandez Mancera <fmancera@suse.de>,
+	Chuck Lever <cel@kernel.org>,
+	Allison Henderson <achender@kernel.org>,
+	Andy Moreton <andy.moreton@amd.com>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Nagamani PV <nagamani@linux.ibm.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>,
+	Zhu Yanjun <zyjzyj2000@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Elad Nachman <eladv6@gmail.com>,
+	Saeed Mahameed <saeedm@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Petr Machata <petrm@nvidia.com>,
+	Steen Hegelund <Steen.Hegelund@microchip.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	UNGLinuxDriver@microchip.com,
+	Jiri Pirko <jiri@resnulli.us>,
+	Alex Austin <alex.austin@amd.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Arend van Spriel <arend.vanspriel@broadcom.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Keith Busch <kbusch@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	Alexandra Winter <wintera@linux.ibm.com>,
+	Aswin Karuvally <aswin@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Varun Prakash <varun@chelsio.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
 	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
 	Jan Kara <jack@suse.cz>,
-	Kees Cook <kees@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Anna-Maria Behnsen <anna-maria@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	David Howells <dhowells@redhat.com>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>,
 	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
+	Marek Lindner <marek.lindner@mailbox.org>,
+	Simon Wunderlich <sw@simonwunderlich.de>,
+	Antonio Quartulli <antonio@mandelbit.com>,
+	Sven Eckelmann <sven@narfation.org>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	Mat Martineau <martineau@kernel.org>,
+	Geliang Tang <geliang@kernel.org>,
+	Julian Anastasov <ja@ssi.bg>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	"D. Wythe" <alibuda@linux.alibaba.com>,
+	Dust Li <dust.li@linux.alibaba.com>,
+	Sidraya Jayagond <sidraya@linux.ibm.com>,
+	Mahanta Jambigi <mjambigi@linux.ibm.com>,
+	Tony Lu <tonylu@linux.alibaba.com>,
+	Wen Gu <guwen@linux.alibaba.com>,
+	Jon Maloy <jmaloy@redhat.com>,
+	Tung Quang Nguyen <tung.quang.nguyen@est.tech>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Casey Schaufler <casey@schaufler-ca.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Qingfang Deng <qingfang.deng@linux.dev>,
+	Julian Braha <julianbraha@gmail.com>,
+	Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	David Disseldorp <ddiss@suse.de>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Tim Fuechsel <t.fuechsel@gmx.de>,
+	Martin KaFai Lau <martin.lau@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Amery Hung <ameryhung@gmail.com>,
+	Alyssa Ross <hi@alyssa.is>,
+	linux-rdma@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-net-drivers@amd.com,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-nvme@lists.infradead.org,
+	linux-s390@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH] ucount: tell a failed allocation from a reached limit
-Date: Sun, 13 Dec 2026 22:15:40 +0800
-Message-ID: <20261213141540.86693-1-dingf3ng@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	linux-afs@lists.infradead.org,
+	linux-nfs@vger.kernel.org,
+	b.a.t.m.a.n@lists.open-mesh.org,
+	bridge@lists.linux.dev,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	mptcp@lists.linux.dev,
+	lvs-devel@vger.kernel.org,
+	rds-devel@oss.oracle.com,
+	linux-sctp@vger.kernel.org,
+	tipc-discussion@lists.sourceforge.net,
+	ipsec@lists.linux.dev,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple the IPv4 stack
+Date: Sun, 13 Dec 2026 15:24:06 +0100
+Message-ID: <20261213142444.4623-2-fmancera@suse.de>
+X-Mailer: git-send-email 2.51.0
+In-Reply-To: <20261213142444.4623-1-fmancera@suse.de>
+References: <20261213142444.4623-1-fmancera@suse.de>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -120,342 +240,1249 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-8.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	FORGED_RECIPIENTS(2.00)[m:davem@davemloft.net,m:kuba@kernel.org,m:edumazet@kernel.org,m:horms@kernel.org,m:cel@kernel.org,m:achender@kernel.org,m:andy.moreton@amd.com,m:matttbe@kernel.org,m:nagamani@linux.ibm.com,m:leon@kernel.org,m:zyjzyj2000@gmail.com,m:andrew+netdev@lunn.ch,m:anthony.l.nguyen@intel.com,m:przemyslaw.kitszel@intel.com,m:eladv6@gmail.com,m:saeedm@nvidia.com,m:tariqt@nvidia.com,m:mbloch@nvidia.com,m:idosch@nvidia.com,m:petrm@nvidia.com,m:Steen.Hegelund@microchip.com,m:daniel.machon@microchip.com,m:UNGLinuxDriver@microchip.com,m:alex.austin@amd.com,m:maxime.chevallier@bootlin.com,m:mcoquelin.stm32@gmail.com,m:alexandre.torgue@foss.st.com,m:arend.vanspriel@broadcom.com,m:miriam.rachel.korenblit@intel.com,m:kbusch@kernel.org,m:axboe@kernel.dk,m:hch@lst.de,m:sagi@grimberg.me,m:kch@nvidia.com,m:wintera@linux.ibm.com,m:aswin@linux.ibm.com,m:hca@linux.ibm.com,m:gor@linux.ibm.com,m:agordeev@linux.ibm.com,m:borntraeger@linux.ibm.com,m:svens@linux.ibm.com,m:varun@chelsio.com,m
+ :James.Bottomley@HansenPartnership.com,m:mkp@kernel.org,m:brauner@kernel.org,m:marc.dionne@auristor.com,m:trondmy@kernel.org,m:anna@kernel.org,m:jlayton@kernel.org,m:neil@brown.name,m:Dai.Ngo@oracle.com,m:willemb@google.com,m:marek.lindner@mailbox.org,m:antonio@mandelbit.com,m:sven@narfation.org,m:razor@blackwall.org,m:pablo@netfilter.org,m:phil@nwl.cc,m:martineau@kernel.org,m:geliang@kernel.org,m:jhs@mojatatu.com,m:marcelo.leitner@gmail.com,m:lucien.xin@gmail.com,m:alibuda@linux.alibaba.com,m:dust.li@linux.alibaba.com,m:sidraya@linux.ibm.com,m:mjambigi@linux.ibm.com,m:tonylu@linux.alibaba.com,m:guwen@linux.alibaba.com,m:tung.quang.nguyen@est.tech,m:herbert@gondor.apana.org.au,m:paul@paul-moore.com,m:jmorris@namei.org,m:serge@hallyn.com,m:krzk@kernel.org,m:qingfang.deng@linux.dev,m:julianbraha@gmail.com,m:enelsonmoore@gmail.com,m:gregkh@linuxfoundation.org,m:ebiggers@kernel.org,m:ardb@kernel.org,m:t.fuechsel@gmx.de,s:linux-stm32@st-md-mailman.stormreply.com,s:linux-fsdevel@vger.kern
+ el.org,s:linux-nfs@vger.kernel.org,s:linux-rdma@vger.kernel.org,s:linux-s390@vger.kernel.org,s:linux-scsi@vger.kernel.org,s:linux-sctp@vger.kernel.org,s:linux-security-module@vger.kernel.org,s:linux-wireless@vger.kernel.org,s:lvs-devel@vger.kernel.org,s:netfilter-devel@vger.kernel.org,s:target-devel@vger.kernel.org];
+	SUSPICIOUS_RECIPS(1.50)[];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[amd.com:email,suse.de:email,imap1.dmz-prg2.suse.org:helo];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_CC(0.00)[davemloft.net,kernel.org,redhat.com,suse.de,amd.com,linux.ibm.com,ziepe.ca,gmail.com,lunn.ch,intel.com,nvidia.com,microchip.com,resnulli.us,bootlin.com,foss.st.com,broadcom.com,kernel.dk,lst.de,grimberg.me,chelsio.com,HansenPartnership.com,zeniv.linux.org.uk,suse.cz,auristor.com,brown.name,oracle.com,talpey.com,google.com,mailbox.org,simonwunderlich.de,mandelbit.com,narfation.org,blackwall.org,netfilter.org,strlen.de,nwl.cc,ssi.bg,mojatatu.com,linux.alibaba.com,est.tech,secunet.com,gondor.apana.org.au,schaufler-ca.com,paul-moore.com,namei.org,hallyn.com,linux.dev,linuxfoundation.org,gmx.de,alyssa.is,vger.kernel.org,lists.osuosl.org,lists.infradead.org,st-md-mailman.stormreply.com,lists.linux.dev,lists.open-mesh.org,oss.oracle.com,lists.sourceforge.net];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_GT_50(0.00)[129];
+	FROM_HAS_DN(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TAGGED_RCPT(0.00)[netdev];
+	R_RATELIMIT(0.00)[to_ip_from(RL1yi4eibxyuqr9bk9uzz84wed)];
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_TLS_ALL(0.00)[]
+X-Spam-Score: -8.30
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-inc_ucount() returns NULL both when the ucounts cannot be allocated and
-when a limit is reached. Its callers take NULL for the limit. So when
-memory is short, unshare(), clone() and open_tree(OPEN_TREE_CLONE) can
-fail with ENOSPC, and inotify_init() and fanotify_init() with EMFILE,
-although no limit is reached. The man pages give ENOMEM for a lack of
-memory.
+Historically, the IPv4 protocol has been linked to the core INET
+subsystem. Because shared infrastructure like the TCP/UDP engine,
+routing or INET hashtables live inside net/ipv4/, it has been impossible
+to compile a kernel with only IPv6 support.
 
-Return ERR_PTR(-ENOMEM) or ERR_PTR(-ENOSPC) instead, and pass the error
-on. inotify_init() and fanotify_init() still turn a reached limit into
-EMFILE. They also store the ucounts in the group only once it is valid,
-because freeing the group drops whatever is stored there.
+This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
+'def_bool y' for now. This does not allow to completely disable the
+IPv4 stack yet but it lays the necessary build-system work for that
+goal.
 
-Found with the help of our verification tool and the AI coding assistant
-Claude. Claude was also used to write the patch, the tests and this text.
+In addition, multiple subsystems Kconfig symbols across networking
+features like tunnels, drivers and filesystems have been adjusted to
+depend on IPv4. Keep on mind that follow-up work is required to convert
+the Kconfig symbol to bool and remove the dependency on IPv4 where it
+makes sense.
 
-Fixes: f6b2db1a3e8d ("userns: Make the count of user namespaces per user")
-Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+Acked-by: Chuck Lever <cel@kernel.org>
+Acked-by: Allison Henderson <achender@kernel.org> # rds
+Acked-by: Andy Moreton <andy.moreton@amd.com> # sfc
+Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
+Reviewed-by: Nagamani PV <nagamani@linux.ibm.com> # s390
+Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
 ---
-Tested on v7.4-rc6 in QEMU, by failing each allocation of a call in turn:
-open_tree(OPEN_TREE_CLONE), unshare() of the eight namespace types,
-inotify_init1() and fanotify_init(). For unshare(CLONE_NEWNET) these were
-the first 399 allocations. Without the patch, one allocation of every call
-gives ENOSPC, or EMFILE for inotify_init1(). With it, that allocation
-gives ENOMEM. A limit of 0 still gives ENOSPC or EMFILE.
+ drivers/infiniband/Kconfig                    |  2 +-
+ drivers/infiniband/sw/rxe/Kconfig             |  2 +-
+ drivers/net/Kconfig                           | 23 ++++++++++---------
+ drivers/net/ethernet/chelsio/Kconfig          |  2 +-
+ drivers/net/ethernet/intel/Kconfig            |  2 ++
+ drivers/net/ethernet/marvell/prestera/Kconfig |  1 +
+ .../net/ethernet/mellanox/mlx5/core/Kconfig   |  2 +-
+ drivers/net/ethernet/mellanox/mlxsw/Kconfig   |  1 +
+ drivers/net/ethernet/microchip/sparx5/Kconfig |  1 +
+ drivers/net/ethernet/qlogic/Kconfig           |  2 ++
+ drivers/net/ethernet/rocker/Kconfig           |  1 +
+ drivers/net/ethernet/sfc/Kconfig              |  1 +
+ drivers/net/ethernet/stmicro/stmmac/Kconfig   |  1 +
+ drivers/net/ethernet/sun/Kconfig              |  2 +-
+ drivers/net/ethernet/via/Kconfig              |  1 +
+ drivers/net/ppp/Kconfig                       |  1 +
+ .../broadcom/brcm80211/brcmfmac/Kconfig       |  1 +
+ drivers/net/wireless/intel/iwlwifi/Kconfig    |  1 +
+ drivers/nvme/host/Kconfig                     |  2 +-
+ drivers/nvme/target/Kconfig                   |  2 +-
+ drivers/s390/net/Kconfig                      |  1 +
+ drivers/scsi/cxgbi/cxgb3i/Kconfig             |  2 +-
+ drivers/scsi/cxgbi/cxgb4i/Kconfig             |  2 +-
+ drivers/target/iscsi/Kconfig                  |  2 +-
+ drivers/target/iscsi/cxgbit/Kconfig           |  2 +-
+ fs/Kconfig                                    |  1 +
+ fs/afs/Kconfig                                |  2 +-
+ fs/nfs/Kconfig                                |  2 +-
+ fs/nfsd/Kconfig                               |  2 +-
+ net/Kconfig                                   | 12 ++++++----
+ net/batman-adv/Kconfig                        |  6 ++---
+ net/bridge/Kconfig                            |  2 +-
+ net/bridge/netfilter/Kconfig                  |  3 ++-
+ net/ipv4/Kconfig                              | 21 ++++++++++++++---
+ net/ipv4/Makefile                             | 21 ++++++++---------
+ net/ipv4/netfilter/Kconfig                    |  2 +-
+ net/ipv6/Kconfig                              | 17 ++++++++++----
+ net/ipv6/netfilter/Kconfig                    |  2 +-
+ net/l2tp/Kconfig                              |  2 +-
+ net/mptcp/Kconfig                             |  2 +-
+ net/netfilter/Kconfig                         |  2 +-
+ net/netfilter/ipset/Kconfig                   |  2 +-
+ net/netfilter/ipvs/Kconfig                    |  2 +-
+ net/rds/Kconfig                               |  1 +
+ net/rxrpc/Kconfig                             |  2 +-
+ net/sched/Kconfig                             |  2 +-
+ net/sctp/Kconfig                              |  2 +-
+ net/smc/Kconfig                               |  2 +-
+ net/sunrpc/Kconfig                            |  2 +-
+ net/tipc/Kconfig                              |  1 +
+ net/xfrm/Kconfig                              | 10 ++++++--
+ security/smack/Kconfig                        |  1 +
+ 52 files changed, 120 insertions(+), 66 deletions(-)
 
-fanotify_init() was tested for this only with the patch.
-
-With a limit of 1, inotify_init1(), fanotify_init(), inotify_add_watch(),
-fanotify_mark() and a binfmt_misc registration with the F flag behave the
-same with and without the patch: the first call passes, the second hits
-the limit, and once the first is undone the next one passes again.
-
-The calls fail either way, only with a misleading error, so I did not add
-a stable tag. I can send the tests.
-
- fs/binfmt_misc.c                   |  4 ++--
- fs/namespace.c                     |  4 ++--
- fs/notify/fanotify/fanotify_user.c | 18 +++++++++++-------
- fs/notify/inotify/inotify_user.c   | 19 +++++++++++--------
- ipc/namespace.c                    |  4 ++--
- kernel/cgroup/namespace.c          |  4 ++--
- kernel/pid_namespace.c             |  4 +++-
- kernel/time/namespace.c            |  5 +++--
- kernel/ucount.c                    | 10 +++++++++-
- kernel/user_namespace.c            |  4 +++-
- kernel/utsname.c                   |  5 +++--
- net/core/net_namespace.c           |  4 ++--
- 12 files changed, 53 insertions(+), 32 deletions(-)
-
-diff --git a/fs/binfmt_misc.c b/fs/binfmt_misc.c
-index d945b4f..aa8afd2 100644
---- a/fs/binfmt_misc.c
-+++ b/fs/binfmt_misc.c
-@@ -334,8 +334,8 @@ static int entry_attach_interpreter(struct binfmt_misc_entry *e,
- 	/* The binding keeps a file open, so charge it to whoever binds it. */
- 	ucounts = inc_ucount(current_user_ns(), current_euid(),
- 			     UCOUNT_BINFMT_MISC_INTERPRETERS);
--	if (!ucounts)
--		return -ENOSPC;
-+	if (IS_ERR(ucounts))
-+		return PTR_ERR(ucounts);
+diff --git a/drivers/infiniband/Kconfig b/drivers/infiniband/Kconfig
+index 086195758a8a..e9302002b6ea 100644
+--- a/drivers/infiniband/Kconfig
++++ b/drivers/infiniband/Kconfig
+@@ -3,7 +3,7 @@ menuconfig INFINIBAND
+ 	tristate "InfiniBand support"
+ 	depends on HAS_IOMEM && HAS_DMA
+ 	depends on NET
+-	depends on INET
++	depends on INET && IPV4
+ 	depends on !ALPHA
+ 	select DMA_SHARED_BUFFER
+ 	select IRQ_POLL
+diff --git a/drivers/infiniband/sw/rxe/Kconfig b/drivers/infiniband/sw/rxe/Kconfig
+index 1ed5b63f8afc..e4272f863944 100644
+--- a/drivers/infiniband/sw/rxe/Kconfig
++++ b/drivers/infiniband/sw/rxe/Kconfig
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ config RDMA_RXE
+ 	tristate "Software RDMA over Ethernet (RoCE) driver"
+-	depends on INET && PCI && INFINIBAND && 64BIT
++	depends on INET && IPV4 && PCI && INFINIBAND && 64BIT
+ 	depends on INFINIBAND_VIRT_DMA
+ 	select NET_UDP_TUNNEL
+ 	select CRC32
+diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
+index cb4d4bb87afc..cfee984cbc64 100644
+--- a/drivers/net/Kconfig
++++ b/drivers/net/Kconfig
+@@ -40,7 +40,7 @@ if NET_CORE
  
- 	/* One allocation, both strings in it, like the entry's own buffer. */
- 	interp = kmalloc_flex(*interp, name, nlen + plen + 2,
-diff --git a/fs/namespace.c b/fs/namespace.c
-index 229b9be..6c99ec0 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -4412,8 +4412,8 @@ static struct mnt_namespace *alloc_mnt_ns(struct user_namespace *user_ns,
- 		ns_flags |= NS_COMMON_KERNEL;
+ config BONDING
+ 	tristate "Bonding driver support"
+-	depends on INET
++	depends on INET && IPV4
+ 	depends on TLS || TLS_DEVICE=n
+ 	help
+ 	  Say 'Y' or 'M' if you wish to be able to 'bond' multiple Ethernet
+@@ -73,7 +73,7 @@ config DUMMY
  
- 	ucounts = inc_mnt_namespaces(user_ns);
--	if (!ucounts)
--		return ERR_PTR(-ENOSPC);
-+	if (IS_ERR(ucounts))
-+		return ERR_CAST(ucounts);
+ config WIREGUARD
+ 	tristate "WireGuard secure network tunnel"
+-	depends on NET && INET
++	depends on NET && INET && IPV4
+ 	select NET_UDP_TUNNEL
+ 	select DST_CACHE
+ 	select CRYPTO_LIB_CURVE25519
+@@ -102,7 +102,7 @@ config WIREGUARD_DEBUG
  
- 	new_ns = kzalloc_obj(struct mnt_namespace, GFP_KERNEL_ACCOUNT);
- 	if (!new_ns) {
-diff --git a/fs/notify/fanotify/fanotify_user.c b/fs/notify/fanotify/fanotify_user.c
-index 63c9759..5a1a870 100644
---- a/fs/notify/fanotify/fanotify_user.c
-+++ b/fs/notify/fanotify/fanotify_user.c
-@@ -1414,9 +1414,12 @@ static struct fsnotify_mark *fanotify_add_new_mark(struct fsnotify_group *group,
- 	 * in the limited groups account.
- 	 */
- 	BUILD_BUG_ON(!(FANOTIFY_ADMIN_INIT_FLAGS & FAN_UNLIMITED_MARKS));
--	if (!FAN_GROUP_FLAG(group, FAN_UNLIMITED_MARKS) &&
--	    !inc_ucount(ucounts->ns, ucounts->uid, UCOUNT_FANOTIFY_MARKS))
--		return ERR_PTR(-ENOSPC);
-+	if (!FAN_GROUP_FLAG(group, FAN_UNLIMITED_MARKS)) {
-+		ucounts = inc_ucount(ucounts->ns, ucounts->uid,
-+				     UCOUNT_FANOTIFY_MARKS);
-+		if (IS_ERR(ucounts))
-+			return ERR_CAST(ucounts);
-+	}
+ config OVPN
+ 	tristate "OpenVPN data channel offload"
+-	depends on NET && INET
++	depends on NET && INET && IPV4
+ 	select DST_CACHE
+ 	select NET_UDP_TUNNEL
+ 	select CRYPTO
+@@ -198,7 +198,7 @@ config IPVLAN_L3S
  
- 	fan_mark = kmem_cache_alloc(fanotify_mark_cache, GFP_KERNEL);
- 	if (!fan_mark) {
-@@ -1589,6 +1592,7 @@ DEFINE_CLASS(fsnotify_group,
- SYSCALL_DEFINE2(fanotify_init, unsigned int, flags, unsigned int, event_f_flags)
- {
- 	struct user_namespace *user_ns = current_user_ns();
-+	struct ucounts *ucounts;
- 	int f_flags, fd;
- 	unsigned int fid_mode = flags & FANOTIFY_FID_BITS;
- 	unsigned int class = flags & FANOTIFY_CLASS_BITS;
-@@ -1676,11 +1680,11 @@ SYSCALL_DEFINE2(fanotify_init, unsigned int, flags, unsigned int, event_f_flags)
- 		return PTR_ERR(group);
+ config IPVLAN
+ 	tristate "IP-VLAN support"
+-	depends on INET
++	depends on INET && IPV4
+ 	help
+ 	  This allows one to create virtual devices off of a main interface
+ 	  and packets will be delivered based on the dest L3 (IPv6/IPv4 addr)
+@@ -229,7 +229,7 @@ config IPVTAP
  
- 	/* Enforce groups limits per user in all containing user ns */
--	group->fanotify_data.ucounts = inc_ucount(user_ns, current_euid(),
--						  UCOUNT_FANOTIFY_GROUPS);
--	if (!group->fanotify_data.ucounts)
--		return -EMFILE;
-+	ucounts = inc_ucount(user_ns, current_euid(), UCOUNT_FANOTIFY_GROUPS);
-+	if (IS_ERR(ucounts))
-+		return PTR_ERR(ucounts) == -ENOSPC ? -EMFILE : PTR_ERR(ucounts);
+ config VXLAN
+ 	tristate "Virtual eXtensible Local Area Network (VXLAN)"
+-	depends on INET
++	depends on INET && IPV4
+ 	select NET_UDP_TUNNEL
+ 	select GRO_CELLS
+ 	help
+@@ -244,7 +244,7 @@ config VXLAN
  
-+	group->fanotify_data.ucounts = ucounts;
- 	group->fanotify_data.flags = flags | internal_flags;
- 	group->memcg = get_mem_cgroup_from_mm(current->mm);
- 	group->user_ns = get_user_ns(user_ns);
-diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
-index 5f19c24..3fed786 100644
---- a/fs/notify/inotify/inotify_user.c
-+++ b/fs/notify/inotify/inotify_user.c
-@@ -579,6 +579,7 @@ static int inotify_new_watch(struct fsnotify_group *group,
- 			     u32 arg)
- {
- 	struct inotify_inode_mark *tmp_i_mark;
-+	struct ucounts *ucounts;
- 	int ret;
- 	struct idr *idr = &group->inotify_data.idr;
- 	spinlock_t *idr_lock = &group->inotify_data.idr_lock;
-@@ -597,9 +598,10 @@ static int inotify_new_watch(struct fsnotify_group *group,
- 		goto out_err;
+ config GENEVE
+ 	tristate "Generic Network Virtualization Encapsulation"
+-	depends on INET
++	depends on INET && IPV4
+ 	select NET_UDP_TUNNEL
+ 	select GRO_CELLS
+ 	help
+@@ -259,7 +259,7 @@ config GENEVE
  
- 	/* increment the number of watches the user has */
--	if (!inc_inotify_watches(group->inotify_data.ucounts)) {
-+	ucounts = inc_inotify_watches(group->inotify_data.ucounts);
-+	if (IS_ERR(ucounts)) {
- 		inotify_remove_from_idr(group, tmp_i_mark);
--		ret = -ENOSPC;
-+		ret = PTR_ERR(ucounts);
- 		goto out_err;
- 	}
+ config BAREUDP
+ 	tristate "Bare UDP Encapsulation"
+-	depends on INET
++	depends on INET && IPV4
+ 	select NET_UDP_TUNNEL
+ 	select GRO_CELLS
+ 	help
+@@ -271,7 +271,7 @@ config BAREUDP
  
-@@ -642,6 +644,7 @@ static struct fsnotify_group *inotify_new_group(unsigned int max_events)
- {
- 	struct fsnotify_group *group;
- 	struct inotify_event_info *oevent;
-+	struct ucounts *ucounts;
+ config GTP
+ 	tristate "GPRS Tunneling Protocol datapath (GTP-U)"
+-	depends on INET
++	depends on INET && IPV4
+ 	select NET_UDP_TUNNEL
+ 	help
+ 	  This allows one to create gtp virtual interfaces that provide
+@@ -288,7 +288,7 @@ config GTP
  
- 	group = fsnotify_alloc_group(&inotify_fsnotify_ops,
- 				     FSNOTIFY_GROUP_USER);
-@@ -665,14 +668,14 @@ static struct fsnotify_group *inotify_new_group(unsigned int max_events)
+ config PFCP
+ 	tristate "Packet Forwarding Control Protocol (PFCP)"
+-	depends on INET
++	depends on INET && IPV4
+ 	select NET_UDP_TUNNEL
+ 	help
+ 	  This allows one to create PFCP virtual interfaces that allows to
+@@ -301,7 +301,7 @@ config PFCP
  
- 	spin_lock_init(&group->inotify_data.idr_lock);
- 	idr_init(&group->inotify_data.idr);
--	group->inotify_data.ucounts = inc_ucount(current_user_ns(),
--						 current_euid(),
--						 UCOUNT_INOTIFY_INSTANCES);
--
--	if (!group->inotify_data.ucounts) {
-+	ucounts = inc_ucount(current_user_ns(), current_euid(),
-+			     UCOUNT_INOTIFY_INSTANCES);
-+	if (IS_ERR(ucounts)) {
- 		fsnotify_destroy_group(group);
--		return ERR_PTR(-EMFILE);
-+		return PTR_ERR(ucounts) == -ENOSPC ? ERR_PTR(-EMFILE) :
-+						     ERR_CAST(ucounts);
- 	}
-+	group->inotify_data.ucounts = ucounts;
+ config AMT
+ 	tristate "Automatic Multicast Tunneling (AMT)"
+-	depends on INET && IP_MULTICAST
++	depends on INET && IP_MULTICAST && IPV4
+ 	select NET_UDP_TUNNEL
+ 	help
+ 	  This allows one to create AMT(Automatic Multicast Tunneling)
+@@ -471,6 +471,7 @@ config NETKIT
  
- 	return group;
- }
-diff --git a/ipc/namespace.c b/ipc/namespace.c
-index 69a7c94..90b8576 100644
---- a/ipc/namespace.c
-+++ b/ipc/namespace.c
-@@ -43,10 +43,9 @@ static struct ipc_namespace *create_ipc_ns(struct user_namespace *user_ns,
- 	struct ucounts *ucounts;
- 	int err;
+ config NET_VRF
+ 	tristate "Virtual Routing and Forwarding (Lite)"
++	depends on IPV4
+ 	depends on IP_MULTIPLE_TABLES
+ 	depends on NET_L3_MASTER_DEV
+ 	depends on IPV6_MULTIPLE_TABLES || IPV6=n
+@@ -604,7 +605,7 @@ source "drivers/net/hyperv/Kconfig"
+ config NETDEVSIM
+ 	tristate "Simulated networking device"
+ 	depends on DEBUG_FS
+-	depends on INET
++	depends on INET && IPV4
+ 	depends on PSAMPLE || PSAMPLE=n
+ 	depends on PTP_1588_CLOCK_MOCK || PTP_1588_CLOCK_MOCK=n
+ 	depends on TLS || TLS=n
+diff --git a/drivers/net/ethernet/chelsio/Kconfig b/drivers/net/ethernet/chelsio/Kconfig
+index 96d7779cd2f0..c738820688e0 100644
+--- a/drivers/net/ethernet/chelsio/Kconfig
++++ b/drivers/net/ethernet/chelsio/Kconfig
+@@ -48,7 +48,7 @@ config CHELSIO_T1_1G
  
--	err = -ENOSPC;
-  again:
- 	ucounts = inc_ipc_namespaces(user_ns);
--	if (!ucounts) {
-+	if (IS_ERR(ucounts)) {
- 		/*
- 		 * IPC namespaces are freed asynchronously, by free_ipc_work.
- 		 * If frees were pending, flush_work will wait, and
-@@ -54,6 +53,7 @@ static struct ipc_namespace *create_ipc_ns(struct user_namespace *user_ns,
- 		 */
- 		if (flush_work(&free_ipc_work))
- 			goto again;
-+		err = PTR_ERR(ucounts);
- 		goto fail;
- 	}
+ config CHELSIO_T3
+ 	tristate "Chelsio Communications T3 10Gb Ethernet support"
+-	depends on PCI && INET
++	depends on PCI && INET && IPV4
+ 	select FW_LOADER
+ 	select MDIO
+ 	help
+diff --git a/drivers/net/ethernet/intel/Kconfig b/drivers/net/ethernet/intel/Kconfig
+index 780f113986ea..ce1c68e9cdf6 100644
+--- a/drivers/net/ethernet/intel/Kconfig
++++ b/drivers/net/ethernet/intel/Kconfig
+@@ -195,6 +195,7 @@ config IXGBE_IPSEC
+ 	bool "IPSec XFRM cryptography-offload acceleration"
+ 	depends on IXGBE
+ 	depends on XFRM_OFFLOAD
++	depends on IPV4 || !INET
+ 	default y
+ 	select XFRM_ALGO
+ 	help
+@@ -221,6 +222,7 @@ config IXGBEVF_IPSEC
+ 	bool "IPSec XFRM cryptography-offload acceleration"
+ 	depends on IXGBEVF
+ 	depends on XFRM_OFFLOAD
++	depends on IPV4 || !INET
+ 	default y
+ 	select XFRM_ALGO
+ 	help
+diff --git a/drivers/net/ethernet/marvell/prestera/Kconfig b/drivers/net/ethernet/marvell/prestera/Kconfig
+index f2f7663c3d10..257afbb3c434 100644
+--- a/drivers/net/ethernet/marvell/prestera/Kconfig
++++ b/drivers/net/ethernet/marvell/prestera/Kconfig
+@@ -7,6 +7,7 @@ config PRESTERA
+ 	tristate "Marvell Prestera Switch ASICs support"
+ 	depends on NET_SWITCHDEV && VLAN_8021Q
+ 	depends on BRIDGE || BRIDGE=n
++	depends on IPV4 || !INET
+ 	select NET_DEVLINK
+ 	select PHYLINK
+ 	help
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/Kconfig b/drivers/net/ethernet/mellanox/mlx5/core/Kconfig
+index 925ee25d05b4..79f84bf1d6c7 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/Kconfig
++++ b/drivers/net/ethernet/mellanox/mlx5/core/Kconfig
+@@ -28,7 +28,7 @@ config MLX5_FPGA
  
-diff --git a/kernel/cgroup/namespace.c b/kernel/cgroup/namespace.c
-index 7666033..b78bf7b 100644
---- a/kernel/cgroup/namespace.c
-+++ b/kernel/cgroup/namespace.c
-@@ -63,8 +63,8 @@ struct cgroup_namespace *copy_cgroup_ns(u64 flags,
- 		return ERR_PTR(-EPERM);
+ config MLX5_CORE_EN
+ 	bool "Mellanox 5th generation network adapters (ConnectX series) Ethernet support"
+-	depends on NETDEVICES && ETHERNET && INET && PCI && MLX5_CORE
++	depends on NETDEVICES && ETHERNET && INET && PCI && MLX5_CORE && IPV4
+ 	select PAGE_POOL
+ 	select PAGE_POOL_STATS
+ 	select DIMLIB
+diff --git a/drivers/net/ethernet/mellanox/mlxsw/Kconfig b/drivers/net/ethernet/mellanox/mlxsw/Kconfig
+index 2229a2694aa5..fb3028600724 100644
+--- a/drivers/net/ethernet/mellanox/mlxsw/Kconfig
++++ b/drivers/net/ethernet/mellanox/mlxsw/Kconfig
+@@ -53,6 +53,7 @@ config MLXSW_I2C
  
- 	ucounts = inc_cgroup_namespaces(user_ns);
--	if (!ucounts)
--		return ERR_PTR(-ENOSPC);
-+	if (IS_ERR(ucounts))
-+		return ERR_CAST(ucounts);
+ config MLXSW_SPECTRUM
+ 	tristate "Mellanox Technologies Spectrum family support"
++	depends on IPV4 || !INET
+ 	depends on MLXSW_CORE && MLXSW_PCI && NET_SWITCHDEV && VLAN_8021Q
+ 	depends on PSAMPLE || PSAMPLE=n
+ 	depends on BRIDGE || BRIDGE=n
+diff --git a/drivers/net/ethernet/microchip/sparx5/Kconfig b/drivers/net/ethernet/microchip/sparx5/Kconfig
+index a4d6706590d2..a2921c9081b6 100644
+--- a/drivers/net/ethernet/microchip/sparx5/Kconfig
++++ b/drivers/net/ethernet/microchip/sparx5/Kconfig
+@@ -6,6 +6,7 @@ config SPARX5_SWITCH
+ 	depends on ARCH_SPARX5 || ARCH_LAN969X || COMPILE_TEST
+ 	depends on PTP_1588_CLOCK_OPTIONAL
+ 	depends on BRIDGE || BRIDGE=n
++	depends on IPV4 || !INET
+ 	select PHYLINK
+ 	select PHY_SPARX5_SERDES
+ 	select RESET_CONTROLLER
+diff --git a/drivers/net/ethernet/qlogic/Kconfig b/drivers/net/ethernet/qlogic/Kconfig
+index 1203353238e5..aed78311ecaf 100644
+--- a/drivers/net/ethernet/qlogic/Kconfig
++++ b/drivers/net/ethernet/qlogic/Kconfig
+@@ -29,6 +29,7 @@ config QLA3XXX
+ config QLCNIC
+ 	tristate "QLOGIC QLCNIC 1/10Gb Converged Ethernet NIC Support"
+ 	depends on PCI
++	depends on IPV4 || !INET
+ 	select FW_LOADER
+ 	help
+ 	  This driver supports QLogic QLE8240 and QLE8242 Converged Ethernet
+@@ -68,6 +69,7 @@ config QLCNIC_HWMON
  
- 	/* It is not safe to take cgroup_mutex here */
- 	spin_lock_irq(&css_set_lock);
-diff --git a/kernel/pid_namespace.c b/kernel/pid_namespace.c
-index 127a5fd..f2f16ab 100644
---- a/kernel/pid_namespace.c
-+++ b/kernel/pid_namespace.c
-@@ -89,8 +89,10 @@ static struct pid_namespace *create_pid_namespace(struct user_namespace *user_ns
- 	if (level > MAX_PID_NS_LEVEL)
- 		goto out;
- 	ucounts = inc_pid_namespaces(user_ns);
--	if (!ucounts)
-+	if (IS_ERR(ucounts)) {
-+		err = PTR_ERR(ucounts);
- 		goto out;
-+	}
+ config NETXEN_NIC
+ 	tristate "NetXen Multi port (1/10) Gigabit Ethernet NIC"
++	depends on IPV4 || !INET
+ 	depends on PCI
+ 	select FW_LOADER
+ 	help
+diff --git a/drivers/net/ethernet/rocker/Kconfig b/drivers/net/ethernet/rocker/Kconfig
+index 2318811ff75a..2f994bd6f9bd 100644
+--- a/drivers/net/ethernet/rocker/Kconfig
++++ b/drivers/net/ethernet/rocker/Kconfig
+@@ -19,6 +19,7 @@ if NET_VENDOR_ROCKER
+ config ROCKER
+ 	tristate "Rocker switch driver (EXPERIMENTAL)"
+ 	depends on PCI && NET_SWITCHDEV && BRIDGE
++	depends on IPV4 || !INET
+ 	select CRC32
+ 	help
+ 	  This driver supports Rocker switch device.
+diff --git a/drivers/net/ethernet/sfc/Kconfig b/drivers/net/ethernet/sfc/Kconfig
+index e2898ec2e6e9..2bf5c2a185d2 100644
+--- a/drivers/net/ethernet/sfc/Kconfig
++++ b/drivers/net/ethernet/sfc/Kconfig
+@@ -18,6 +18,7 @@ if NET_VENDOR_SOLARFLARE
  
- 	err = -ENOMEM;
- 	ns = kmem_cache_zalloc(pid_ns_cachep, GFP_KERNEL);
-diff --git a/kernel/time/namespace.c b/kernel/time/namespace.c
-index 635f7e5..f452cc4 100644
---- a/kernel/time/namespace.c
-+++ b/kernel/time/namespace.c
-@@ -85,10 +85,11 @@ static struct time_namespace *clone_time_ns(struct user_namespace *user_ns,
- 	struct ucounts *ucounts;
- 	int err;
+ config SFC
+ 	tristate "Solarflare SFC9100/EF100-family support"
++	depends on IPV4 || !INET
+ 	depends on PCI
+ 	depends on PTP_1588_CLOCK_OPTIONAL
+ 	select MDIO
+diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/ethernet/stmicro/stmmac/Kconfig
+index c6559e749c0c..3facf3e02898 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
++++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ config STMMAC_ETH
+ 	tristate "STMicroelectronics Multi-Gigabit Ethernet driver"
++	depends on IPV4 || !INET
+ 	depends on HAS_IOMEM && HAS_DMA
+ 	depends on PTP_1588_CLOCK_OPTIONAL
+ 	depends on ETHTOOL_NETLINK
+diff --git a/drivers/net/ethernet/sun/Kconfig b/drivers/net/ethernet/sun/Kconfig
+index b0d3f9a2950c..75cde07dedd5 100644
+--- a/drivers/net/ethernet/sun/Kconfig
++++ b/drivers/net/ethernet/sun/Kconfig
+@@ -73,7 +73,7 @@ config CASSINI
+ config SUNVNET_COMMON
+ 	tristate "Common routines to support Sun Virtual Networking"
+ 	depends on SUN_LDOMS
+-	depends on INET
++	depends on INET && IPV4
+ 	default m
  
--	err = -ENOSPC;
- 	ucounts = inc_time_namespaces(user_ns);
--	if (!ucounts)
-+	if (IS_ERR(ucounts)) {
-+		err = PTR_ERR(ucounts);
- 		goto fail;
-+	}
+ config SUNVNET
+diff --git a/drivers/net/ethernet/via/Kconfig b/drivers/net/ethernet/via/Kconfig
+index 00773f5e4d7e..dbb24d35dfbd 100644
+--- a/drivers/net/ethernet/via/Kconfig
++++ b/drivers/net/ethernet/via/Kconfig
+@@ -45,6 +45,7 @@ config VIA_RHINE_MMIO
  
- 	err = -ENOMEM;
- 	ns = kzalloc_obj(*ns, GFP_KERNEL_ACCOUNT);
-diff --git a/kernel/ucount.c b/kernel/ucount.c
-index 94b7050..52e8fb4 100644
---- a/kernel/ucount.c
-+++ b/kernel/ucount.c
-@@ -215,12 +215,20 @@ static inline bool atomic_long_inc_below(atomic_long_t *v, long u)
- 	return true;
- }
+ config VIA_VELOCITY
+ 	tristate "VIA Velocity support"
++	depends on IPV4 || !INET
+ 	depends on (PCI || (OF_ADDRESS && OF_IRQ))
+ 	depends on HAS_DMA
+ 	select CRC32
+diff --git a/drivers/net/ppp/Kconfig b/drivers/net/ppp/Kconfig
+index 4047f13b83dc..c5200fae5e4a 100644
+--- a/drivers/net/ppp/Kconfig
++++ b/drivers/net/ppp/Kconfig
+@@ -160,6 +160,7 @@ config PPPOE_HASH_BITS
  
-+/*
-+ * Return: the charged ucounts, ERR_PTR(-ENOMEM) if it cannot be allocated, or
-+ * ERR_PTR(-ENOSPC) if a limit of @ns or of one of its ancestors is reached.
-+ */
- struct ucounts *inc_ucount(struct user_namespace *ns, kuid_t uid,
- 			   enum ucount_type type)
- {
- 	struct ucounts *ucounts, *iter, *bad;
- 	struct user_namespace *tns;
+ config PPTP
+ 	tristate "PPP over IPv4 (PPTP)"
++	depends on IPV4 || !INET
+ 	depends on NET_IPGRE_DEMUX
+ 	select PPPOX
+ 	help
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Kconfig b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Kconfig
+index 32794c1eca23..01a5b3310e1e 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Kconfig
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Kconfig
+@@ -1,6 +1,7 @@
+ config BRCMFMAC
+ 	tristate "Broadcom FullMAC WLAN driver"
+ 	depends on CFG80211
++	depends on IPV4 || !INET
+ 	select BRCMUTIL
+ 	help
+ 	  This module adds support for wireless adapters based on Broadcom
+diff --git a/drivers/net/wireless/intel/iwlwifi/Kconfig b/drivers/net/wireless/intel/iwlwifi/Kconfig
+index 153a8368b412..3719fa0727c2 100644
+--- a/drivers/net/wireless/intel/iwlwifi/Kconfig
++++ b/drivers/net/wireless/intel/iwlwifi/Kconfig
+@@ -2,6 +2,7 @@
+ config IWLWIFI
+ 	tristate "Intel Wireless WiFi Next Gen AGN - Wireless-N/Advanced-N/Ultimate-N (iwlwifi) "
+ 	depends on PCI && HAS_IOMEM && CFG80211
++	depends on IPV4 || !INET
+ 	depends on IWLMEI || !IWLMEI
+ 	select FW_LOADER
+ 	help
+diff --git a/drivers/nvme/host/Kconfig b/drivers/nvme/host/Kconfig
+index 31974c7dd20c..6e119cf475de 100644
+--- a/drivers/nvme/host/Kconfig
++++ b/drivers/nvme/host/Kconfig
+@@ -82,7 +82,7 @@ config NVME_FC
+ 
+ config NVME_TCP
+ 	tristate "NVM Express over Fabrics TCP host driver"
+-	depends on INET
++	depends on INET && IPV4
+ 	depends on BLOCK
+ 	select CRC32
+ 	select NET_CRC32C
+diff --git a/drivers/nvme/target/Kconfig b/drivers/nvme/target/Kconfig
+index 69bde270115e..f731a043f6a9 100644
+--- a/drivers/nvme/target/Kconfig
++++ b/drivers/nvme/target/Kconfig
+@@ -86,7 +86,7 @@ config NVME_TARGET_FCLOOP
+ 
+ config NVME_TARGET_TCP
+ 	tristate "NVMe over Fabrics TCP target support"
+-	depends on INET
++	depends on INET && IPV4
+ 	depends on NVME_TARGET
+ 	help
+ 	  This enables the NVMe TCP target support, which allows exporting NVMe
+diff --git a/drivers/s390/net/Kconfig b/drivers/s390/net/Kconfig
+index 0fd700c5745a..bfaedd228425 100644
+--- a/drivers/s390/net/Kconfig
++++ b/drivers/s390/net/Kconfig
+@@ -62,6 +62,7 @@ config QETH_L3
+ 	def_tristate y
+ 	prompt "qeth layer 3 device support"
+ 	depends on QETH
++	depends on IPV4 || !INET
+ 	help
+ 	  Select this option to be able to run qeth devices in layer 3 mode.
+ 	  To compile as a module choose M. The module name is qeth_l3.
+diff --git a/drivers/scsi/cxgbi/cxgb3i/Kconfig b/drivers/scsi/cxgbi/cxgb3i/Kconfig
+index 143e881ec77e..abb4a462cb37 100644
+--- a/drivers/scsi/cxgbi/cxgb3i/Kconfig
++++ b/drivers/scsi/cxgbi/cxgb3i/Kconfig
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ config SCSI_CXGB3_ISCSI
+ 	tristate "Chelsio T3 iSCSI support"
+-	depends on PCI && INET
++	depends on PCI && INET && IPV4
+ 	select NETDEVICES
+ 	select ETHERNET
+ 	select NET_VENDOR_CHELSIO
+diff --git a/drivers/scsi/cxgbi/cxgb4i/Kconfig b/drivers/scsi/cxgbi/cxgb4i/Kconfig
+index dd1c8ff36b00..04b3e7b053dc 100644
+--- a/drivers/scsi/cxgbi/cxgb4i/Kconfig
++++ b/drivers/scsi/cxgbi/cxgb4i/Kconfig
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ config SCSI_CXGB4_ISCSI
+ 	tristate "Chelsio T4 iSCSI support"
+-	depends on PCI && INET
++	depends on PCI && INET && IPV4
+ 	depends on PTP_1588_CLOCK_OPTIONAL
+ 	depends on THERMAL || !THERMAL
+ 	depends on ETHERNET
+diff --git a/drivers/target/iscsi/Kconfig b/drivers/target/iscsi/Kconfig
+index 44bbf1f32859..9488050028d1 100644
+--- a/drivers/target/iscsi/Kconfig
++++ b/drivers/target/iscsi/Kconfig
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ config ISCSI_TARGET
+ 	tristate "SCSI Target Mode Stack"
+-	depends on INET
++	depends on INET && IPV4
+ 	select CRC32
+ 	select CRYPTO_LIB_MD5
+ 	select CRYPTO_LIB_SHA1
+diff --git a/drivers/target/iscsi/cxgbit/Kconfig b/drivers/target/iscsi/cxgbit/Kconfig
+index bdeefa75f29e..7a2e585d76d7 100644
+--- a/drivers/target/iscsi/cxgbit/Kconfig
++++ b/drivers/target/iscsi/cxgbit/Kconfig
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ config ISCSI_TARGET_CXGB4
+ 	tristate "Chelsio iSCSI target offload driver"
+-	depends on ISCSI_TARGET && CHELSIO_T4 && INET
++	depends on ISCSI_TARGET && CHELSIO_T4 && INET && IPV4
+ 	select CHELSIO_LIB
+ 	help
+ 	To compile this driver as module, choose M here: the module
+diff --git a/fs/Kconfig b/fs/Kconfig
+index 70a1d0760d28..c2847bcb5e8b 100644
+--- a/fs/Kconfig
++++ b/fs/Kconfig
+@@ -357,6 +357,7 @@ config GRACE_PERIOD
+ 
+ config LOCKD
+ 	tristate
++	depends on IPV4 || !INET
+ 	depends on FILE_LOCKING
+ 	select CRC32
+ 	select GRACE_PERIOD
+diff --git a/fs/afs/Kconfig b/fs/afs/Kconfig
+index 682bd8ec2c10..e7ed46426f81 100644
+--- a/fs/afs/Kconfig
++++ b/fs/afs/Kconfig
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ config AFS_FS
+ 	tristate "Andrew File System support (AFS)"
+-	depends on INET
++	depends on INET && IPV4
+ 	select AF_RXRPC
+ 	select DNS_RESOLVER
+ 	select NETFS_SUPPORT
+diff --git a/fs/nfs/Kconfig b/fs/nfs/Kconfig
+index fd430718d02b..5d7c431082e1 100644
+--- a/fs/nfs/Kconfig
++++ b/fs/nfs/Kconfig
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ config NFS_FS
+ 	tristate "NFS client support"
+-	depends on INET && FILE_LOCKING && MULTIUSER
++	depends on INET && FILE_LOCKING && MULTIUSER && IPV4
+ 	select CRC32
+ 	select LOCKD
+ 	select SUNRPC
+diff --git a/fs/nfsd/Kconfig b/fs/nfsd/Kconfig
+index ffb76761d6a8..153a9918214d 100644
+--- a/fs/nfsd/Kconfig
++++ b/fs/nfsd/Kconfig
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ config NFSD
+ 	tristate "NFS server support"
+-	depends on INET
++	depends on INET && IPV4
+ 	depends on FILE_LOCKING
+ 	depends on FSNOTIFY
+ 	select CRC32
+diff --git a/net/Kconfig b/net/Kconfig
+index 102c7daeb9fc..6f65a45e905d 100644
+--- a/net/Kconfig
++++ b/net/Kconfig
+@@ -135,9 +135,12 @@ config INET
+ if INET
+ source "net/ipv4/Kconfig"
+ source "net/ipv6/Kconfig"
+-source "net/netlabel/Kconfig"
+ source "net/mptcp/Kconfig"
+ 
++if IPV4
++source "net/netlabel/Kconfig"
++endif # if IPV4
 +
- 	ucounts = alloc_ucounts(ns, uid);
-+	if (!ucounts)
-+		return ERR_PTR(-ENOMEM);
+ endif # if INET
+ 
+ config NETWORK_SECMARK
+@@ -232,6 +235,7 @@ config BRIDGE_NETFILTER
+ 	depends on BRIDGE
+ 	depends on NETFILTER && INET
+ 	depends on NETFILTER_ADVANCED
++	depends on IPV4
+ 	select NETFILTER_FAMILY_BRIDGE
+ 	select SKB_EXTENSIONS
+ 	help
+@@ -385,7 +389,7 @@ menu "Network testing"
+ 
+ config NET_PKTGEN
+ 	tristate "Packet Generator (USE WITH CAUTION)"
+-	depends on INET && PROC_FS
++	depends on INET && IPV4 && PROC_FS
+ 	help
+ 	  This module will inject preconfigured packets, at a configurable
+ 	  rate, out of a given interface.  It is used for network interface
+@@ -452,7 +456,7 @@ config LWTUNNEL
+ 
+ config LWTUNNEL_BPF
+ 	bool "Execute BPF program as route nexthop action"
+-	depends on LWTUNNEL && INET
++	depends on LWTUNNEL && INET && IPV4
+ 	default y if LWTUNNEL=y
+ 	help
+ 	  Allows to run BPF programs as a nexthop action following a route
+@@ -474,7 +478,7 @@ config NET_IEEE8021Q_HELPERS
+ 
+ config NET_SELFTESTS
+ 	def_tristate PHYLIB
+-	depends on PHYLIB && INET
++	depends on PHYLIB && INET && IPV4
+ 
+ config NET_SOCK_MSG
+ 	bool
+diff --git a/net/batman-adv/Kconfig b/net/batman-adv/Kconfig
+index 58c408b7a7d9..5c66122c137c 100644
+--- a/net/batman-adv/Kconfig
++++ b/net/batman-adv/Kconfig
+@@ -33,7 +33,7 @@ config BATMAN_ADV_BATMAN_V
+ 
+ config BATMAN_ADV_BLA
+ 	bool "Bridge Loop Avoidance"
+-	depends on BATMAN_ADV && INET
++	depends on BATMAN_ADV && INET && IPV4
+ 	select CRC16
+ 	select NET_CRC32C
+ 	default y
+@@ -46,7 +46,7 @@ config BATMAN_ADV_BLA
+ 
+ config BATMAN_ADV_DAT
+ 	bool "Distributed ARP Table"
+-	depends on BATMAN_ADV && INET
++	depends on BATMAN_ADV && INET && IPV4
+ 	default y
+ 	help
+ 	  This option enables DAT (Distributed ARP Table), a DHT based
+@@ -56,7 +56,7 @@ config BATMAN_ADV_DAT
+ 
+ config BATMAN_ADV_MCAST
+ 	bool "Multicast optimisation"
+-	depends on BATMAN_ADV && INET && !(BRIDGE=m && BATMAN_ADV=y)
++	depends on BATMAN_ADV && INET && !(BRIDGE=m && BATMAN_ADV=y) && IPV4
+ 	default y
+ 	help
+ 	  This option enables the multicast optimisation which aims to
+diff --git a/net/bridge/Kconfig b/net/bridge/Kconfig
+index 318715c8fc9b..c7737d3ebac8 100644
+--- a/net/bridge/Kconfig
++++ b/net/bridge/Kconfig
+@@ -36,7 +36,7 @@ config BRIDGE
+ config BRIDGE_IGMP_SNOOPING
+ 	bool "IGMP/MLD snooping"
+ 	depends on BRIDGE
+-	depends on INET
++	depends on INET && IPV4
+ 	default y
+ 	help
+ 	  If you say Y here, then the Ethernet bridge will be able selectively
+diff --git a/net/bridge/netfilter/Kconfig b/net/bridge/netfilter/Kconfig
+index 4fd5a6ea26b4..31e388ce503f 100644
+--- a/net/bridge/netfilter/Kconfig
++++ b/net/bridge/netfilter/Kconfig
+@@ -28,6 +28,7 @@ endif # NF_TABLES_BRIDGE
+ config NF_CONNTRACK_BRIDGE
+ 	tristate "IPv4/IPV6 bridge connection tracking support"
+ 	depends on NF_CONNTRACK
++	depends on IPV4 || !INET
+ 	default n
+ 	help
+ 	  Connection tracking keeps a record of what packets have passed
+@@ -188,7 +189,7 @@ config BRIDGE_EBT_VLAN
+ #
+ config BRIDGE_EBT_ARPREPLY
+ 	tristate "ebt: arp reply target support"
+-	depends on BRIDGE_NF_EBTABLES && INET
++	depends on BRIDGE_NF_EBTABLES && INET && IPV4
+ 	help
+ 	  This option adds the arp reply target, which allows
+ 	  automatically sending arp replies to arp requests.
+diff --git a/net/ipv4/Kconfig b/net/ipv4/Kconfig
+index 3545fb0a045b..f34e31f06c7f 100644
+--- a/net/ipv4/Kconfig
++++ b/net/ipv4/Kconfig
+@@ -2,6 +2,9 @@
+ #
+ # IP configuration
+ #
++config IPV4
++	def_bool y
 +
- 	for (iter = ucounts; iter; iter = tns->ucounts) {
- 		long max;
- 		tns = iter->ns;
-@@ -235,7 +243,7 @@ fail:
- 		atomic_long_dec(&iter->ucount[type]);
+ config IP_MULTICAST
+ 	bool "IP: multicasting"
+ 	help
+@@ -62,7 +65,7 @@ config IP_FIB_TRIE_STATS
  
- 	put_ucounts(ucounts);
--	return NULL;
-+	return ERR_PTR(-ENOSPC);
- }
- EXPORT_SYMBOL_FOR_MODULES(inc_ucount, "binfmt_misc");
+ config IP_MULTIPLE_TABLES
+ 	bool "IP: policy routing"
+-	depends on IP_ADVANCED_ROUTER
++	depends on IPV4 && IP_ADVANCED_ROUTER
+ 	select FIB_RULES
+ 	help
+ 	  Normally, a router decides what to do with a received packet based
+@@ -105,6 +108,7 @@ config IP_ROUTE_CLASSID
  
-diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-index 5b04619..247e201 100644
---- a/kernel/user_namespace.c
-+++ b/kernel/user_namespace.c
-@@ -97,8 +97,10 @@ int create_user_ns(struct cred *new)
- 		goto fail;
+ config IP_PNP
+ 	bool "IP: kernel level autoconfiguration"
++	depends on IPV4
+ 	help
+ 	  This enables automatic configuration of IP addresses of devices and
+ 	  of the routing table during kernel boot, based on either information
+@@ -161,6 +165,7 @@ config IP_PNP_RARP
  
- 	ucounts = inc_user_namespaces(parent_ns, owner);
--	if (!ucounts)
-+	if (IS_ERR(ucounts)) {
-+		ret = PTR_ERR(ucounts);
- 		goto fail;
-+	}
+ config NET_IPIP
+ 	tristate "IP: tunneling"
++	depends on IPV4
+ 	select INET_TUNNEL
+ 	select NET_IP_TUNNEL
+ 	help
+@@ -185,12 +190,14 @@ config NET_IPGRE_DEMUX
  
- 	/*
- 	 * Verify that we can not violate the policy of which files
-diff --git a/kernel/utsname.c b/kernel/utsname.c
-index 1ebf87e..486e124 100644
---- a/kernel/utsname.c
-+++ b/kernel/utsname.c
-@@ -40,10 +40,11 @@ static struct uts_namespace *clone_uts_ns(struct user_namespace *user_ns,
- 	struct ucounts *ucounts;
- 	int err;
+ config NET_IP_TUNNEL
+ 	tristate
++	depends on IPV4
+ 	select DST_CACHE
+ 	select GRO_CELLS
+ 	default n
  
--	err = -ENOSPC;
- 	ucounts = inc_uts_namespaces(user_ns);
--	if (!ucounts)
-+	if (IS_ERR(ucounts)) {
-+		err = PTR_ERR(ucounts);
- 		goto fail;
-+	}
+ config NET_IPGRE
+ 	tristate "IP: GRE tunnels over IP"
++	depends on IPV4
+ 	depends on NET_IPGRE_DEMUX
+ 	select NET_IP_TUNNEL
+ 	help
+@@ -219,7 +226,7 @@ config IP_MROUTE_COMMON
  
- 	err = -ENOMEM;
- 	ns = kmem_cache_zalloc(uts_ns_cache, GFP_KERNEL);
-diff --git a/net/core/net_namespace.c b/net/core/net_namespace.c
-index 217021e..1fe3980 100644
---- a/net/core/net_namespace.c
-+++ b/net/core/net_namespace.c
-@@ -565,8 +565,8 @@ struct net *copy_net_ns(u64 flags,
- 		return get_net(old_net);
+ config IP_MROUTE
+ 	bool "IP: multicast routing"
+-	depends on IP_MULTICAST
++	depends on IP_MULTICAST && IPV4
+ 	select IP_MROUTE_COMMON
+ 	help
+ 	  This is used if you want your machine to act as a router for IP
+@@ -267,6 +274,7 @@ config IP_PIMSM_V2
  
- 	ucounts = inc_net_namespaces(user_ns);
--	if (!ucounts)
--		return ERR_PTR(-ENOSPC);
-+	if (IS_ERR(ucounts))
-+		return ERR_CAST(ucounts);
+ config SYN_COOKIES
+ 	bool "IP: TCP syncookie support"
++	depends on IPV4
+ 	help
+ 	  Normal TCP/IP networking is open to an attack known as "SYN
+ 	  flooding". This denial-of-service attack prevents legitimate remote
+@@ -303,6 +311,7 @@ config SYN_COOKIES
  
- 	net = net_alloc();
- 	if (!net) {
+ config NET_IPVTI
+ 	tristate "Virtual (secure) IP: tunneling"
++	depends on IPV4
+ 	select INET_TUNNEL
+ 	select NET_IP_TUNNEL
+ 	select XFRM
+@@ -315,11 +324,13 @@ config NET_IPVTI
+ 
+ config NET_UDP_TUNNEL
+ 	tristate
++	depends on IPV4
+ 	select NET_IP_TUNNEL
+ 	default n
+ 
+ config NET_FOU
+ 	tristate "IP: Foo (IP protocols) over UDP"
++	depends on IPV4
+ 	select NET_UDP_TUNNEL
+ 	help
+ 	  Foo over UDP allows any IP protocol to be directly encapsulated
+@@ -338,6 +349,7 @@ config NET_FOU_IP_TUNNELS
+ 
+ config INET_AH
+ 	tristate "IP: AH transformation"
++	depends on IPV4
+ 	select XFRM_AH
+ 	help
+ 	  Support for IPsec AH (Authentication Header).
+@@ -353,6 +365,7 @@ config INET_AH
+ 
+ config INET_ESP
+ 	tristate "IP: ESP transformation"
++	depends on IPV4
+ 	select XFRM_ESP
+ 	help
+ 	  Support for IPsec ESP (Encapsulating Security Payload).
+@@ -393,6 +406,7 @@ config INET_ESPINTCP
+ 
+ config INET_IPCOMP
+ 	tristate "IP: IPComp transformation"
++	depends on IPV4
+ 	select INET_XFRM_TUNNEL
+ 	select XFRM_IPCOMP
+ 	help
+@@ -759,7 +773,7 @@ config TCP_AO
+ 	select CRYPTO_LIB_SHA1
+ 	select CRYPTO_LIB_SHA256
+ 	select CRYPTO_LIB_UTILS
+-	depends on 64BIT # seq-number extension needs WRITE_ONCE(u64)
++	depends on IPV4 && 64BIT # seq-number extension needs WRITE_ONCE(u64)
+ 	help
+ 	  TCP-AO specifies the use of stronger Message Authentication Codes (MACs),
+ 	  protects against replays for long-lived TCP connections, and
+@@ -770,6 +784,7 @@ config TCP_AO
+ 
+ config TCP_MD5SIG
+ 	bool "TCP: MD5 Signature Option support (RFC2385)"
++	depends on IPV4
+ 	select CRYPTO_LIB_MD5
+ 	select CRYPTO_LIB_UTILS
+ 	help
+diff --git a/net/ipv4/Makefile b/net/ipv4/Makefile
+index e8a0e9605b90..361868ad9252 100644
+--- a/net/ipv4/Makefile
++++ b/net/ipv4/Makefile
+@@ -3,18 +3,17 @@
+ # Makefile for the Linux TCP/IP (INET) layer.
+ #
+ 
+-obj-y     := route.o inetpeer.o protocol.o \
+-	     ip_input.o ip_fragment.o ip_forward.o ip_options.o \
+-	     ip_output.o ip_sockglue.o inet_hashtables.o \
+-	     inet_timewait_sock.o inet_connection_sock.o \
+-	     tcp.o tcp_input.o tcp_output.o tcp_timer.o tcp_ipv4.o \
++obj-y     := inetpeer.o protocol.o inet_hashtables.o inet_timewait_sock.o \
++	     inet_connection_sock.o tcp.o tcp_input.o tcp_output.o tcp_timer.o \
+ 	     tcp_minisocks.o tcp_cong.o tcp_metrics.o tcp_fastopen.o \
+-	     tcp_recovery.o tcp_ulp.o \
+-	     tcp_offload.o tcp_plb.o datagram.o raw.o udp.o \
+-	     udp_offload.o arp.o icmp.o devinet.o af_inet.o igmp.o \
+-	     fib_frontend.o fib_semantics.o fib_trie.o fib_notifier.o \
+-	     inet_fragment.o ping.o ip_tunnel_core.o gre_offload.o \
+-	     metrics.o netlink.o nexthop.o udp_tunnel_stub.o
++	     tcp_recovery.o tcp_ulp.o tcp_offload.o tcp_plb.o raw.o udp.o \
++	     udp_offload.o af_inet.o inet_fragment.o ping.o ip_tunnel_core.o \
++	     gre_offload.o metrics.o netlink.o nexthop.o udp_tunnel_stub.o
++
++obj-$(CONFIG_IPV4) += route.o ip_input.o ip_fragment.o ip_forward.o ip_options.o \
++		      ip_sockglue.o tcp_ipv4.o datagram.o icmp.o arp.o devinet.o \
++		      igmp.o fib_notifier.o ip_output.o fib_frontend.o \
++		      fib_semantics.o fib_trie.o
+ 
+ obj-$(CONFIG_NET_IP_TUNNEL) += ip_tunnel.o
+ obj-$(CONFIG_SYSCTL) += sysctl_net_ipv4.o
+diff --git a/net/ipv4/netfilter/Kconfig b/net/ipv4/netfilter/Kconfig
+index 7dc9772fe2d8..ab4fa6a6d453 100644
+--- a/net/ipv4/netfilter/Kconfig
++++ b/net/ipv4/netfilter/Kconfig
+@@ -4,7 +4,7 @@
+ #
+ 
+ menu "IP: Netfilter Configuration"
+-	depends on INET && NETFILTER
++	depends on INET && NETFILTER && IPV4
+ 
+ config NF_DEFRAG_IPV4
+ 	tristate
+diff --git a/net/ipv6/Kconfig b/net/ipv6/Kconfig
+index c3806c6ac96f..f83efc1505cc 100644
+--- a/net/ipv6/Kconfig
++++ b/net/ipv6/Kconfig
+@@ -47,6 +47,7 @@ config IPV6_OPTIMISTIC_DAD
+ config INET6_AH
+ 	tristate "IPv6: AH transformation"
+ 	select XFRM_AH
++	depends on IPV4
+ 	help
+ 	  Support for IPsec AH (Authentication Header).
+ 
+@@ -61,6 +62,7 @@ config INET6_AH
+ 
+ config INET6_ESP
+ 	tristate "IPv6: ESP transformation"
++	depends on IPV4
+ 	select XFRM_ESP
+ 	help
+ 	  Support for IPsec ESP (Encapsulating Security Payload).
+@@ -101,6 +103,7 @@ config INET6_ESPINTCP
+ 
+ config INET6_IPCOMP
+ 	tristate "IPv6: IPComp transformation"
++	depends on IPV4
+ 	select INET6_XFRM_TUNNEL
+ 	select XFRM_IPCOMP
+ 	help
+@@ -111,6 +114,7 @@ config INET6_IPCOMP
+ 
+ config IPV6_MIP6
+ 	tristate "IPv6: Mobility"
++	depends on IPV4
+ 	select XFRM
+ 	help
+ 	  Support for IPv6 Mobility described in RFC 3775.
+@@ -119,6 +123,7 @@ config IPV6_MIP6
+ 
+ config IPV6_ILA
+ 	tristate "IPv6: Identifier Locator Addressing (ILA)"
++	depends on IPV4
+ 	depends on NETFILTER
+ 	select DST_CACHE
+ 	select LWTUNNEL
+@@ -149,6 +154,7 @@ config INET6_TUNNEL
+ 
+ config IPV6_VTI
+ 	tristate "Virtual (secure) IPv6: tunneling"
++	depends on IPV4
+ 	select IPV6_TUNNEL
+ 	select NET_IP_TUNNEL
+ 	select XFRM
+@@ -161,6 +167,7 @@ config IPV6_VTI
+ 
+ config IPV6_SIT
+ 	tristate "IPv6: IPv6-in-IPv4 tunnel (SIT driver)"
++	depends on IPV4
+ 	select INET_TUNNEL
+ 	select NET_IP_TUNNEL
+ 	select IPV6_NDISC_NODETYPE
+@@ -198,6 +205,7 @@ config IPV6_NDISC_NODETYPE
+ 
+ config IPV6_TUNNEL
+ 	tristate "IPv6: IP-in-IPv6 tunnel (RFC2473)"
++	depends on IPV4
+ 	select INET6_TUNNEL
+ 	select DST_CACHE
+ 	select GRO_CELLS
+@@ -209,6 +217,7 @@ config IPV6_TUNNEL
+ 
+ config IPV6_GRE
+ 	tristate "IPv6: GRE tunnel"
++	depends on IPV4
+ 	select IPV6_TUNNEL
+ 	select NET_IP_TUNNEL
+ 	depends on NET_IPGRE_DEMUX
+@@ -256,7 +265,7 @@ config IPV6_SUBTREES
+ 
+ config IPV6_MROUTE
+ 	bool "IPv6: multicast routing"
+-	depends on IPV6
++	depends on IPV4 && IPV6
+ 	select IP_MROUTE_COMMON
+ 	help
+ 	  Support for IPv6 multicast forwarding.
+@@ -285,7 +294,7 @@ config IPV6_PIMSM_V2
+ 
+ config IPV6_SEG6_LWTUNNEL
+ 	bool "IPv6: Segment Routing Header encapsulation support"
+-	depends on IPV6
++	depends on IPV4 && IPV6
+ 	select LWTUNNEL
+ 	select DST_CACHE
+ 	select IPV6_MULTIPLE_TABLES
+@@ -316,7 +325,7 @@ config IPV6_SEG6_BPF
+ 
+ config IPV6_RPL_LWTUNNEL
+ 	bool "IPv6: RPL Source Routing Header support"
+-	depends on IPV6
++	depends on IPV4 && IPV6
+ 	select LWTUNNEL
+ 	select DST_CACHE
+ 	help
+@@ -327,7 +336,7 @@ config IPV6_RPL_LWTUNNEL
+ 
+ config IPV6_IOAM6_LWTUNNEL
+ 	bool "IPv6: IOAM Pre-allocated Trace insertion support"
+-	depends on IPV6
++	depends on IPV4 && IPV6
+ 	select LWTUNNEL
+ 	select DST_CACHE
+ 	help
+diff --git a/net/ipv6/netfilter/Kconfig b/net/ipv6/netfilter/Kconfig
+index 81daf82ddc2d..f99a2176bf3d 100644
+--- a/net/ipv6/netfilter/Kconfig
++++ b/net/ipv6/netfilter/Kconfig
+@@ -4,7 +4,7 @@
+ #
+ 
+ menu "IPv6: Netfilter Configuration"
+-	depends on INET && IPV6 && NETFILTER
++	depends on INET && IPV6 && NETFILTER && IPV4
+ 
+ # old sockopt interface and eval loop
+ config IP6_NF_IPTABLES_LEGACY
+diff --git a/net/l2tp/Kconfig b/net/l2tp/Kconfig
+index 0de178d5baba..e92cf6d94135 100644
+--- a/net/l2tp/Kconfig
++++ b/net/l2tp/Kconfig
+@@ -5,7 +5,7 @@
+ 
+ menuconfig L2TP
+ 	tristate "Layer Two Tunneling Protocol (L2TP)"
+-	depends on INET
++	depends on INET && IPV4
+ 	select NET_UDP_TUNNEL
+ 	help
+ 	  Layer Two Tunneling Protocol
+diff --git a/net/mptcp/Kconfig b/net/mptcp/Kconfig
+index be71fc9b4638..c5b660fdda4c 100644
+--- a/net/mptcp/Kconfig
++++ b/net/mptcp/Kconfig
+@@ -1,7 +1,7 @@
+ 
+ config MPTCP
+ 	bool "MPTCP: Multipath TCP"
+-	depends on INET
++	depends on INET && IPV4
+ 	select SKB_EXTENSIONS
+ 	select CRYPTO_LIB_SHA256
+ 	select CRYPTO_LIB_UTILS
+diff --git a/net/netfilter/Kconfig b/net/netfilter/Kconfig
+index 09874c26fd13..857af95fbb48 100644
+--- a/net/netfilter/Kconfig
++++ b/net/netfilter/Kconfig
+@@ -1,6 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ menu "Core Netfilter Configuration"
+-	depends on INET && NETFILTER
++	depends on INET && IPV4 && NETFILTER
+ 
+ config NETFILTER_INGRESS
+ 	bool "Netfilter ingress support"
+diff --git a/net/netfilter/ipset/Kconfig b/net/netfilter/ipset/Kconfig
+index 6c4d54758106..e6537c842a45 100644
+--- a/net/netfilter/ipset/Kconfig
++++ b/net/netfilter/ipset/Kconfig
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ menuconfig IP_SET
+ 	tristate "IP set support"
+-	depends on INET && NETFILTER
++	depends on INET && IPV4 && NETFILTER
+ 	select NETFILTER_NETLINK
+ 	help
+ 	  This option adds IP set support to the kernel.
+diff --git a/net/netfilter/ipvs/Kconfig b/net/netfilter/ipvs/Kconfig
+index 7724cb44e6de..fb09218d84d0 100644
+--- a/net/netfilter/ipvs/Kconfig
++++ b/net/netfilter/ipvs/Kconfig
+@@ -4,7 +4,7 @@
+ #
+ menuconfig IP_VS
+ 	tristate "IP virtual server support"
+-	depends on INET && NETFILTER
++	depends on INET && NETFILTER && IPV4
+ 	depends on (NF_CONNTRACK || NF_CONNTRACK=n)
+ 	help
+ 	  IP Virtual Server support will let you build a high-performance
+diff --git a/net/rds/Kconfig b/net/rds/Kconfig
+index f007730aa2bb..af5632b37dd7 100644
+--- a/net/rds/Kconfig
++++ b/net/rds/Kconfig
+@@ -17,6 +17,7 @@ config RDS_RDMA
+ config RDS_TCP
+ 	tristate "RDS over TCP"
+ 	depends on RDS
++	depends on IPV4
+ 	depends on IPV6 || !IPV6
+ 	help
+ 	  Allow RDS to use TCP as a transport.
+diff --git a/net/rxrpc/Kconfig b/net/rxrpc/Kconfig
+index 2cebb666dc07..2029d2d1065f 100644
+--- a/net/rxrpc/Kconfig
++++ b/net/rxrpc/Kconfig
+@@ -5,7 +5,7 @@
+ 
+ config AF_RXRPC
+ 	tristate "RxRPC session sockets"
+-	depends on INET
++	depends on INET && IPV4
+ 	select CRYPTO
+ 	select CRYPTO_LIB_DES if RXKAD
+ 	select KEYS
+diff --git a/net/sched/Kconfig b/net/sched/Kconfig
+index 537717dff85c..f14131fc32a0 100644
+--- a/net/sched/Kconfig
++++ b/net/sched/Kconfig
+@@ -795,7 +795,7 @@ config NET_ACT_SKBEDIT
+ 
+ config NET_ACT_CSUM
+ 	tristate "Checksum Updating"
+-	depends on NET_CLS_ACT && INET
++	depends on NET_CLS_ACT && INET && IPV4
+ 	select NET_CRC32C
+ 	help
+ 	  Say Y here to update some common checksum after some direct
+diff --git a/net/sctp/Kconfig b/net/sctp/Kconfig
+index fc989a3791b3..eb3e2bf1ec3a 100644
+--- a/net/sctp/Kconfig
++++ b/net/sctp/Kconfig
+@@ -5,7 +5,7 @@
+ 
+ menuconfig IP_SCTP
+ 	tristate "The SCTP Protocol"
+-	depends on INET
++	depends on INET && IPV4
+ 	select CRYPTO_LIB_SHA1
+ 	select CRYPTO_LIB_SHA256
+ 	select CRYPTO_LIB_UTILS
+diff --git a/net/smc/Kconfig b/net/smc/Kconfig
+index 277ef504bc26..faac6586b848 100644
+--- a/net/smc/Kconfig
++++ b/net/smc/Kconfig
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ config SMC
+ 	tristate "SMC socket protocol family"
+-	depends on INET && INFINIBAND && DIBS
++	depends on INET && IPV4 && INFINIBAND && DIBS
+ 	help
+ 	  SMC-R provides a "sockets over RDMA" solution making use of
+ 	  RDMA over Converged Ethernet (RoCE) technology to upgrade
+diff --git a/net/sunrpc/Kconfig b/net/sunrpc/Kconfig
+index e7808e5714dc..58e6f6db3100 100644
+--- a/net/sunrpc/Kconfig
++++ b/net/sunrpc/Kconfig
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ config SUNRPC
+ 	tristate
+-	depends on MULTIUSER
++	depends on MULTIUSER && IPV4
+ 
+ config SUNRPC_GSS
+ 	tristate
+diff --git a/net/tipc/Kconfig b/net/tipc/Kconfig
+index 18f62135e47b..2db479597c79 100644
+--- a/net/tipc/Kconfig
++++ b/net/tipc/Kconfig
+@@ -30,6 +30,7 @@ config TIPC_MEDIA_IB
+ config TIPC_MEDIA_UDP
+ 	bool "IP/UDP media type support"
+ 	depends on TIPC
++	depends on IPV4
+ 	select NET_UDP_TUNNEL
+ 	default y
+ 	help
+diff --git a/net/xfrm/Kconfig b/net/xfrm/Kconfig
+index 4a62817a88f8..203188b05be4 100644
+--- a/net/xfrm/Kconfig
++++ b/net/xfrm/Kconfig
+@@ -4,7 +4,7 @@
+ #
+ config XFRM
+ 	bool
+-	depends on INET
++	depends on INET && IPV4
+ 	select GRO_CELLS
+ 	select SKB_EXTENSIONS
+ 
+@@ -13,6 +13,7 @@ config XFRM_OFFLOAD
+ 
+ config XFRM_ALGO
+ 	tristate
++	depends on IPV4
+ 	select XFRM
+ 	select CRYPTO
+ 	select CRYPTO_AEAD
+@@ -23,6 +24,7 @@ if INET
+ config XFRM_USER
+ 	tristate "Transformation user configuration interface"
+ 	select XFRM_ALGO
++	depends on IPV4
+ 	help
+ 	  Support for Transformation(XFRM) user configuration interface
+ 	  like IPsec used by native Linux tools.
+@@ -42,7 +44,7 @@ config XFRM_USER_COMPAT
+ 
+ config XFRM_INTERFACE
+ 	tristate "Transformation virtual interface"
+-	depends on XFRM && IPV6
++	depends on XFRM && IPV4 && IPV6
+ 	help
+ 	  This provides a virtual interface to route IPsec traffic.
+ 
+@@ -83,6 +85,7 @@ config XFRM_STATISTICS
+ # RFC 8221 lists as MUST be implemented.
+ config XFRM_AH
+ 	tristate
++	depends on IPV4
+ 	select XFRM_ALGO
+ 	select CRYPTO
+ 	select CRYPTO_HMAC
+@@ -92,6 +95,7 @@ config XFRM_AH
+ # algorithms that RFC 8221 lists as MUST be implemented.
+ config XFRM_ESP
+ 	tristate
++	depends on IPV4
+ 	select XFRM_ALGO
+ 	select CRYPTO
+ 	select CRYPTO_AES
+@@ -105,12 +109,14 @@ config XFRM_ESP
+ 
+ config XFRM_IPCOMP
+ 	tristate
++	depends on IPV4
+ 	select XFRM_ALGO
+ 	select CRYPTO
+ 	select CRYPTO_DEFLATE
+ 
+ config NET_KEY
+ 	tristate "PF_KEY sockets (deprecated)"
++	depends on IPV4
+ 	select XFRM_ALGO
+ 	help
+ 	  PF_KEYv2 socket family, compatible to KAME ones.
+diff --git a/security/smack/Kconfig b/security/smack/Kconfig
+index 5a8dfad469c3..b4e6d0168bd1 100644
+--- a/security/smack/Kconfig
++++ b/security/smack/Kconfig
+@@ -3,6 +3,7 @@ config SECURITY_SMACK
+ 	bool "Simplified Mandatory Access Control Kernel Support"
+ 	depends on NET
+ 	depends on INET
++	depends on IPV4
+ 	depends on SECURITY
+ 	select NETLABEL
+ 	select SECURITY_NETWORK
 -- 
 2.56.1
 
