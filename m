@@ -1,110 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277088;
-	b=hCfGs0JwZap6zzCZAi7a6h4CSIAKsAnrI8oXZiePNVxur2ZCpimmrbB9+KT/UTj9JkW6
-	 WkQRTSkv8HE0DjnLDK5lYqu6A38QV4c+6Xh29SPGBc2ZjovUHYOy6JxQorJ3ISr6svjAW
-	 dCyIyKnQ1mJVZ9wN9A+TPtkICqisgIo1gox7Ny+7gMrmRvISJCrTXDKG05oP4X3D+hElH
-	 kZbUkSq+n3DXPuL8pAdUNJG31HM6bQC3F2cqiMpo7Wn261p2T8OmEjbBosUk8gyehwW8l
-	 Wwkm130e4cpVx8r+OEVJxOrQjl+anPtiFYQIPZyj+Cd0BLAD27PcnDd5bKj0w7TPzvw==
+	t=1797277096;
+	b=EpwW3hnXGJf19gX/sskwGbSPoDGUzi1VhCX8TtOVfeD08WutiHLPPpkzaGVnpaAgUyiz
+	 gX8aR8twCoUA5F9iRe8omglzpTGuwXK2hqK4zse4yaeGMciP2Q8ulwDpdStxLbI8lYjNy
+	 9nIWfsZxEuUk0R5LKxYs6POXkGDsGvXMb6QtrNXjw6Z7T1yrW6w9Pvw/3XXH6x/d6AL0B
+	 Y3U8OFtCr9TopR0Qsc+UhXjco4Kil4XLWkrRuQSQhmIcCVXh0l4wymVtAvECepxgEwpee
+	 QcCQdNYQUEhM7WMsaCsElUcvYGSL+1R7qNheFPVx0YScOy/4vlMZq85bs2S9JKB76lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277088;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277096;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=YlyG2xpQUn79WDJGKqO+y+G4Jw85clU5rwHxVjs3sbI=;
-	b=DYFWi6Ujtlbi+0DOcyTCtY7HNPwFCG6PW+8OyPp68zwTPhNCVj/iawJO8HcontCKskEb
-	 DBfvvAE2fS06wir/iNtE0AxPSBhinn+ZjCv+xcrPrX+tmp+eFHwxrKMMk76cjmWU+Ggrr
-	 MYQog6x7ASFLhF/hFc6HgKHnlFY+PxIROvH8sDMNu9NAVOARoIcmco0+1oNPAuZ1n8rgG
-	 Za8oEqB2wp1d4G/v4TEuoaaiq/3akiq930cyV3ZVhgyRvwdeJokwPOeZFa9QXv4X+hT3k
-	 Tl4HUS/ugNq4Xuk01HwIXE1RS0b7JrdgoUTFwtqk+klujVkSRN/wDrBTj8rEz2mnM1g==
+	bh=5MJVqRk0O30AxD35P2OlSUEHyX1Y52Z+pyx4JML+hlA=;
+	b=0sL4R+vMgpllAp66pMo3YhiiFkabKlj5OylYGtGqltn68ZesHpqaKkEqNrNg2A5lB4SV
+	 lGKBjWytLu9kMVOSdeEeGAJBU/5ESuSSdZx/bMoIinrCIPJQ/LqUJGY18rphVRH7cCAKL
+	 B1fdN9NgXZH/aMqkndeHOruk4G1E6D/B2b3mJ3RVYIR0omiQhNPZBGyIKbrpxCeMXLMDf
+	 GTU2+STBCTLh35Z9Za24H1VZX9/jjcGmXDT+UIJ0gLvdC2kZ+/eSQbPl7qCywm/g9IhTO
+	 ZPQt3f2bUh60bdpx6Ynl9TRKLfxYr8DUD85CziOHG7Sp+4JS7aEF58DEMyZrDjV7nLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bacik.io;
 	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="gGvd/DOi";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YTjAxMyE;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="K57f9xD/";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3jVPeO2o;
 	arc=none smtp.remote-ip=103.168.172.142
 Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEC9606A31F
-	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 19:38:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFEC9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C32A606A697
+	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 19:38:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C32A606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=gGvd/DOi;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YTjAxMyE
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=K57f9xD/;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3jVPeO2o
 Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.phl.internal (Postfix) with ESMTP id 2B62D138032E
-	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 14:38:06 -0500 (EST)
+	by mailflow.phl.internal (Postfix) with ESMTP id 96607138033A
+	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 14:38:14 -0500 (EST)
 Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 14:38:06 -0500
+  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 14:38:14 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797277086;
-	 x=1797280686; bh=YlyG2xpQUn79WDJGKqO+y+G4Jw85clU5rwHxVjs3sbI=; b=
-	gGvd/DOiy17R1pn2VTw/ZWkC4zfG8Cm8yxBOVRWqYbErF3LMrs3D+bXir82RWghV
-	Xl6Dza3hETItnB30ksuohypKA3pG5MYojMk1hpefCxJhlnX/HZWCZslR7Ext7xjc
-	XRJkaLTlrW7UE8HMDfPgIkTuRHe5O6iXkfk5mi83WoAZsH32V8mVffOed7d+POQN
-	EpyZ7egbdiXerCaMUExVoXxzQ0Pw8yu/Po/19uOU+sIdPtWVUsxaME5wfR95KLyJ
-	XxKH2Pn/AL/FIhEEc3DsDPc8kkzjCND/wNgfydsaHaHpQ9hihPBxq2KFcwlrf8NV
-	4B33CdsQkgH3ircwpUEW0Q==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797277093;
+	 x=1797280693; bh=5MJVqRk0O30AxD35P2OlSUEHyX1Y52Z+pyx4JML+hlA=; b=
+	K57f9xD/1u7aMtB2tZ9WeMgGGz3ZslGhTJW6cKxbv/DPARZQCkxt2xqoNTecyEkh
+	L132ZIBb6m6Mq2s6/buf9m1c+SRNXykH86dnWf+FRR3IknNgSLgSwhKJN5/6gffV
+	IiKYPm7wDOz55W9KUARELR4EkFszzuRk8scUoqLPQG20+eyyM/Wv3OgAehN13HLY
+	leXtADGSJd547XCC96RYjus3wbDAsPDWJ2VPits5lZI79RYiH1BCm258tSGL0DPK
+	k4AO9JhZrbQYfIYS2scOJsxkYeuVlPSEUOwjmTfw0VqDrsW1D6E3jiEu2Hi5UAmn
+	VstFhxjZayiKavx3V9NlPg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797277086; x=
-	1797280686; bh=YlyG2xpQUn79WDJGKqO+y+G4Jw85clU5rwHxVjs3sbI=; b=Y
-	TjAxMyEVu2FSBTAyPgewVNqZRXBbJ2SOIZBv4DnkKbBJr8vfKRb5PwE/+hIYh8i2
-	Rr6daxo27m9KGzAdThHqLLr711VXETHgUmuESUm0AFF7dTwWzokI6RhFypMM4zT0
-	3i2nWgsI9Hn/a77HQrgRNNYuqqSfL8x0Uf3dacfrOuNfH11B02277lUaHtoMp2s8
-	8BQYCY3nrIIUN+pqeexeHrAFNgOk/muyxL648mdWN+oCb+vBJfmIAmGu3/0Rqcth
-	0+cZ8giA2yXM6ge1F6AxEzYxV/684/XMxLXMd48RoSHoazL3oJo4llT2E6WmGzqO
-	ROFMByaT8jGy9pByQR2fw==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797277093; x=
+	1797280693; bh=5MJVqRk0O30AxD35P2OlSUEHyX1Y52Z+pyx4JML+hlA=; b=3
+	jVPeO2oedO0jkculsJiEjwLBqgJUq8XxuWfD0jyN/SNQGLi+90BLjeFVh71/OlVo
+	NwzMNIHjxlEBts6wPFmx7c9fDY6l2yPnYyfyhN2BtgmdrK3TDDV73s6Uiw+I5TqD
+	fve0GKHWPco7PwL5GhkERReH2gnZlFwmb0X/5LhkSNIAIzBOAgi8h6wkGt5rdWzm
+	XaN1R7TFvwdophMSYT3c3J7etPM6yH9SPiU8G64NKuT5XR5iX/qzCQ2zvsZaWY85
+	I3S8t4vthPgGZhP0yKxMvqgGhpH0Qxm73kPEJ3fGYcjchnO1QsYsuX8ctL0acyHn
+	Pgvhs1AqcAN1GcxIOdnKQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797277086; d=bacik.io;
+DKIM2-Signature: i=1; m=1; t=1797277093; d=bacik.io;
 	mf=PGpvc2VmQGJhY2lrLmlvPg==;
 	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:dhNogsC3QzHHNaOC7S1zBU1Xb0H55bjB01TgGuCTinj3p2h
-	UwGAaeM1wySgHXE32q4HoGf9ZGMbCqOolRynWU6PrldF0wGehlLSy+48opvJhX7S
-	gPIK4lS+0MYpDpY3LjdrivCOzh7FohtM9aTp96x7y8dH54P+TMCzpDt5IHxEUJPh
-	I3N0DsBTjjjbft+Fb7g/h09ElObSSYGBQm/PbJlQnnUTRdpGfDTKIGJt/A5xv1GX
-	FAnLWD9vd/TcLFVC5mp1yxskfEfWkIqxdCKaW+5PD+xfp+VRAWtuuqqy+MxUZiNs
-	bqQAZRb859DJDFwwrKPF42ja4iZkvwYKBPCFBeQ==;
+	s=fm1:rsa-sha256:R4DFBult6IM9c/VR3J0RN0aUJDGbYMDYS/mhFAGRque+1Sh
+	2dEk8JHgIDXinT8j/UuqH2/DDnzfDD3pGNLAeTR9OCjDnOS6twClcBgGMnCSHlpE
+	qGQH6hU/O8vJsFhfCd4xarbV15cpHdevjPWodzEIwfrWcKU5UX4VazFE4AvkBInP
+	M4bJlgzXm9k4OmodsmhpHuEupfUNs7rbLwgQx4+EPQNn9dTBl42NWwBAdo4v42uL
+	Ans0Vzx6P1J1Q0mnS1kwV4pf6cAvfl2yiurukmNqoBQ7thx7XtfTJbjyxM0Z9VK+
+	b37uo0b9uU2figxlAt67TCtH9Ak9OdM+HSzJAEg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:toQL4f+jKF8avr9prkA5dOgiTwzeKe4DoFQLkuQcyIs=:3awgejJPehs1iEG4dUPO/tGYZFwfI/r0kIuHkThycu0=;
-X-ME-Sender: <xms:nUUga17lQSeh7xm7mttSwrD4uKpccD9YYL_A8leAqhf58Q7rg2tJbA>
-    <xme:nUUga9vwV72N_72ciw6kGk98oNAb3v-9n0TjfheVt90C93Yi5oIBcvhd5nAo63Myz
-    3RxIBCXCwK6qBeu2KdwbckDF7Vq3_147vaZOKiGp5K3PBlJIV-pKdkN>
-X-ME-Proxy-Cause: dmFkZTEsoPoeDMgEEHQd3wCCZnXHxzg+/S4G0AwmLm43pUqHff5KkAeQmibNveYl1BInQe
-    TyzCPlNAjcqBQISQrFuj4rUWbUm1TaJ9WCihjdNXHyUoZRUD/h167xzEgJdhwNqUSKfmoB
-    zKQYwkydWqHtkhsuOaFU77LETpnJTEvHshrU4EAzlbYvhcFoXdJJkGl7sGnOiQ6X5XHR4f
-    pkufqHT4COGXjugE6ndkrsB/6KHYHIMqo2Fp0Ix6NmOWYN2xuJ1lXk3VNda37ENp0ym3kn
-    ljH2G82rsOePcOjqIzQEnSLNl6OKEp6ndFm3zVX4GHBG4r+BQ9EOf2rCOLcVlZKzfjmXpG
-    i9tKc0fHVMgNWC0VusD5+RvNjHxypSG/dcs03AfMUgwMcwyaDO61+QWw9vblT/e7aLmhBi
-    EzOg2T1HmLt7/bIwpCnCicvsPsHITn04sTq+jGUvRaKg30Dr/pxJYx8hEf3LosDVesXaBd
-    bvrt22XBXZ1F6nRx5LX8R4uRKV0ndpMTe9KiCaBNYWPAU/BXl9FB1Cwif60v/VpZetZv6h
-    Qbmhn7c9QIu1gCfeY3ioLfx8kEHAuZoQsEkN+ptmzl91rPkSmxmZ3G5ZbrjF3+f592AWhF
-    L/r3Z1rsUs1rZLceTOvI+QRp63r6/uGAHZ4j45ZQ2ku1Ac9XBAXFX6a4CNVw
-X-ME-Proxy: <xmx:nUUgaxeU_iJg1wwGFCIvqdzM3dla-z6NOxxAFV4xFcj40LkqjHW9uw>
-    <xmx:nUUga0jtGOFXtus6vAlmHLtHWl-bPLACH6MxKh6nHsFg10jHyCsshw>
-    <xmx:nUUga2mv-ceu1lrCSgfQ-Zo_ol0muSVBc5vHMN9brirYhD6lRExsxw>
-    <xmx:nUUga3joQBnoofIWRSwmjeQ84UrRwZx7Ke-wh4qLiAla1GVz67Sxyw>
-    <xmx:nUUga2G2qTaCzUizbPxsZcyukE994dB_eBWljR6ZL_d4vAEMxiFeQhM0>
+Message-Instance: m=1; h=sha256:GknhLkPBVMspnjm8mZ8JTaHQA+8p/OjbfJqRufP+O8Q=:xPO/BDFt42Kbqe3FycrCKTV30LtSoTVhZcWN6lHw+fc=;
+X-ME-Sender: <xms:pUUgaztUM_ma4NbiyPbeHzpfb-cNxGXa347jCJbrHz702BPfvXKwGw>
+    <xme:pUUga_SyeuSfBDASxw_6kC1Sou1vTe8sz3eveXOcifaHEd9cV-VLMC8XBLsv197rK
+    jzCLovRYoMoefAC2fTX4heJHDkPawS63mvu7sB2kSxErk51B8L6XZ4yFQ>
+X-ME-Proxy-Cause: dmFkZTE70UNQ5CRTgmhBIpSp+OVcSdKA1dR6IvbUalCOiCyAeDeJAhrxB8fdm4B+y4eY7S
+    JeU561+6H1I93ZXmwM5GRTKASg8EZqyiqJWWzlLhf7QA8zmQCVvY0P9r3M5KfkX0NrTo10
+    kxXxcJUFpw81bmMQQqhogSxfQMAhN5hYK6Tm2z/Wk/jbUdkDeVxIIw3BJF7mWFSzgtGgX0
+    fHIZxhtUFoCBGxZ2776z3NrlvXSDeI7xhl9wbU+ohqLlELta3R/sFA5Uv936d3OtBsJhTY
+    HG/WEAk7dF5sAzwKv1P9Woq1zVMWa6DJm0bgja5C8Dq0hRQzI80IchDC6eIgs/pNzEVcZ3
+    GJsNiyC+RXyjkpK0pV4X2kyILku6hLcmFYYIJZwOEAJt7mRfs8eVszXZP9Cp1K6rbvLR98
+    MglVuCXVuO4/t9/V1imH5auJpGTQqiTwQP2yfPXlC8zMIWbQZ3fRg+oOk/Bjjy1VgE3mVp
+    RX2xp47uj1z6Jn+i/bNkjjGWwz+sLmQMRHji79w33qwuKttV56cjA6B0WEKX6Zep9QBNzj
+    zjPYGgrY8xCNNa81WcldfklnytQ1SUefA8MHot5s01e+cBG3qsDrHw6b67q2L8Fh++Xcri
+    beNA3Mkk/Mp39BPKWJEtnoNMxwNNvFAkL8yj3tPLhL+X+NtOwV4FD7tez8vA
+X-ME-Proxy: <xmx:pUUgawwLrtmYgbwE7j9YPdP1QjlyAHKP6x4svpg1pVXvd7L3j25QvA>
+    <xmx:pUUga5mxim58WHLj_ANV1INiZpnzpZDQAJuqI4hnBl3Ab7kZ2Lq4LA>
+    <xmx:pUUga-YLd3BvP11iqIkKmkhtxwqiCkb1DBWusBFdL6GVoxDrnrMhYg>
+    <xmx:pUUga7GX9SBPXoZCt8Khx46XiDUrOrhs2ODihemKj5fCvVP1IyA8Tg>
+    <xmx:pUUga86T-KQX9O_zdorJsvH3ayJpclDvhKhSjV1LG0PlA4kg3pxPZ3da>
 Feedback-ID: i236e4a9b:Fastmail
 Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id B352EB6006E; Mon, 14 Dec 2026 14:38:05 -0500 (EST)
+	id A2C84B6006E; Mon, 14 Dec 2026 14:38:13 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -116,7 +116,7 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-ThreadId: AB-iJVyrODcZ
-Date: Mon, 14 Dec 2026 14:37:39 -0500
+Date: Mon, 14 Dec 2026 14:37:53 -0500
 From: "Josef Bacik" <josef@bacik.io>
 To: "Christian Brauner" <brauner@kernel.org>,
  "Alexander Viro" <viro@zeniv.linux.org.uk>
@@ -138,308 +138,38 @@ Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>,
  linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
  netdev@vger.kernel.org, io-uring@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Message-Id: <20261214-b4-ofd-seals-v1-2-568b92b95aa7@bacik.io>
+Message-Id: <20261214-b4-ofd-seals-v1-6-568b92b95aa7@bacik.io>
 In-Reply-To: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
 References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
-Subject: [PATCH RFC 02/13] fs: add F_OFD_SEAL_REOPEN
+Subject: [PATCH RFC 06/13] fs: take mount_lock in path_is_under() only if needed
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-Whoever has a file can open it again through /proc/self/fd or with an empty
-path, and only the mode of the inode decides how.  So the read end of a
-pipe can become a write end, and a file that was passed read-only can
-become writable.  The new open file doesn't have the seals either.
+path_is_under() takes mount_lock so that it can walk up from the mount of
+the first path to the one of the second.  If they're the same, there's
+nothing to walk, and is_subdir() doesn't need the lock.
 
-Add F_OFD_SEAL_REOPEN, which makes that fail with EPERM.  If a lookup gets
-to an open file without walking a name, nd_lands_on_file() checks for the
-seal.  stat(), readlink() and access() with F_OK still work, because they
-pass LOOKUP_INSPECT.
-
-move_mount(), FUSE_DEV_IOC_CLONE and PR_SET_MM_EXE_FILE don't do a lookup,
-but can also lead to another open file, so they check for it too.
-/proc/pid/map_files still works, it needs CAP_CHECKPOINT_RESTORE and
-tracers use it.
-
-Every other seal now adds this one, or it would be easy to get around.  The
-exception is F_OFD_SEAL_SEAL, so that a task can share a file without any
-seals and make sure that it stays like that.
+This is for F_OFD_SEAL_BENEATH, which makes every lookup that starts at a
+sealed directory call path_is_under(), like RESOLVE_BENEATH does.
 
 Signed-off-by: Josef Bacik <josef@bacik.io>
 ---
- fs/fuse/dev.c                  |  5 +++++
- fs/namei.c                     | 31 ++++++++++++++++++++++++++++++-
- fs/namespace.c                 |  4 ++++
- fs/ofd_seals.c                 | 10 +++++++++-
- fs/open.c                      |  3 +++
- fs/proc/fd.c                   |  1 +
- fs/stat.c                      |  4 ++--
- include/linux/namei.h          |  4 +++-
- include/uapi/linux/ofd_seals.h |  2 ++
- kernel/sys.c                   |  5 +++++
- 10 files changed, 64 insertions(+), 5 deletions(-)
+ fs/namespace.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
-index b198cc729cbae..fc1c1dc049b65 100644
---- a/fs/fuse/dev.c
-+++ b/fs/fuse/dev.c
-@@ -16,6 +16,7 @@
- #include <linux/miscdevice.h>
- #include <linux/pagemap.h>
- #include <linux/file.h>
-+#include <linux/ofd_seals.h>
- #include <linux/slab.h>
- #include <linux/pipe_fs_i.h>
- #include <linux/swap.h>
-@@ -2181,6 +2182,10 @@ static long fuse_dev_ioctl_clone(struct file *file, __u32 __user *argp)
- 	if (fd_file(f)->f_op != file->f_op)
- 		return -EINVAL;
- 
-+	/* The clone would be a second open file of the same connection. */
-+	if (file_sealed(fd_file(f), F_OFD_SEAL_REOPEN))
-+		return -EPERM;
-+
- 	fud = fuse_get_dev(fd_file(f));
- 	if (IS_ERR(fud))
- 		return PTR_ERR(fud);
-diff --git a/fs/namei.c b/fs/namei.c
-index 895dfe2a9ef8b..81af41d36e220 100644
---- a/fs/namei.c
-+++ b/fs/namei.c
-@@ -33,6 +33,7 @@
- #include <linux/capability.h>
- #include <linux/file.h>
- #include <linux/fcntl.h>
-+#include <linux/ofd_seals.h>
- #include <linux/device_cgroup.h>
- #include <linux/fs_struct.h>
- #include <linux/posix_acl.h>
-@@ -760,6 +761,7 @@ struct nameidata {
- #define ND_ROOT_PRESET 1
- #define ND_ROOT_GRABBED 2
- #define ND_JUMPED 4
-+#define ND_SEALED_FILE 8
- 
- static void __set_nameidata(struct nameidata *p, int dfd, struct filename *name)
- {
-@@ -1205,6 +1207,23 @@ int nd_jump_link(const struct path *path)
- 	return error;
- }
- 
-+/**
-+ * nd_lands_on_file - tell the current walk that it gets to an open file
-+ * @file: the open file that the walk starts at or is about to jump to
-+ *
-+ * If @file has F_OFD_SEAL_REOPEN, only a lookup with LOOKUP_INSPECT may end
-+ * there.  Does nothing if there is no walk, as for readlink() of a link in
-+ * /proc/pid/fd.
-+ */
-+void nd_lands_on_file(const struct file *file)
-+{
-+	struct nameidata *nd = current->nameidata;
-+
-+	/* a directory does not take the seal */
-+	if (nd && file_sealed(file, F_OFD_SEAL_REOPEN))
-+		nd->state |= ND_SEALED_FILE;
-+}
-+
- static inline void put_link(struct nameidata *nd)
- {
- 	struct saved *last = nd->stack + --nd->depth;
-@@ -2740,8 +2759,10 @@ static const char *path_init(struct nameidata *nd, unsigned flags)
- 	else
- 		nd->seq = nd->next_seq = 0;
- 
--	nd->flags = flags;
-+	/* only path_lookupat() needs LOOKUP_INSPECT */
-+	nd->flags = flags & ~LOOKUP_INSPECT;
- 	nd->state |= ND_JUMPED;
-+	nd->state &= ~ND_SEALED_FILE;
- 
- 	/*
- 	 * Restart the count for every attempt so that a retry after -ECHILD
-@@ -2814,6 +2835,9 @@ static const char *path_init(struct nameidata *nd, unsigned flags)
- 		if (*s && unlikely(!d_can_lookup(dentry)))
- 			return ERR_PTR(-ENOTDIR);
- 
-+		if (!*s)
-+			nd_lands_on_file(fd_file(f));
-+
- 		nd->path = fd_file(f)->f_path;
- 		if (flags & LOOKUP_RCU) {
- 			nd->inode = nd->path.dentry->d_inode;
-@@ -2886,6 +2910,9 @@ static int path_lookupat(struct nameidata *nd, unsigned flags, struct path *path
- 	if (!err && nd->flags & LOOKUP_DIRECTORY)
- 		if (!d_can_lookup(nd->path.dentry))
- 			err = -ENOTDIR;
-+	if (!err && unlikely(nd->state & ND_SEALED_FILE) &&
-+	    !(flags & LOOKUP_INSPECT))
-+		err = -EPERM;
- 	if (!err) {
- 		*path = nd->path;
- 		nd->path.mnt = NULL;
-@@ -4930,6 +4957,8 @@ static int do_open(struct nameidata *nd,
- 		if (error)
- 			return error;
- 	}
-+	if (unlikely(nd->state & ND_SEALED_FILE))
-+		return -EPERM;
- 	if (!(file->f_mode & FMODE_CREATED))
- 		audit_inode(nd->name, nd->path.dentry, 0);
- 	idmap = mnt_idmap(nd->path.mnt);
 diff --git a/fs/namespace.c b/fs/namespace.c
-index 33d3d44a4a7d6..07a5e47ff1675 100644
+index 07a5e47ff1675..aa51ee0e68618 100644
 --- a/fs/namespace.c
 +++ b/fs/namespace.c
-@@ -30,6 +30,7 @@
- #include <linux/sched/task.h>
- #include <uapi/linux/mount.h>
- #include <linux/fs_context.h>
-+#include <linux/ofd_seals.h>
- #include <linux/shmem_fs.h>
- #include <linux/mnt_idmapping.h>
- #include <linux/pidfs.h>
-@@ -4978,6 +4979,9 @@ SYSCALL_DEFINE5(move_mount,
- 		CLASS(fd_raw, f_from)(from_dfd);
- 		if (fd_empty(f_from))
- 			return -EBADF;
-+		/* Once it is attached, the file could be opened again by name. */
-+		if (file_sealed(fd_file(f_from), F_OFD_SEAL_REOPEN))
-+			return -EPERM;
+@@ -5015,6 +5015,10 @@ bool is_path_reachable(struct mount *mnt, struct dentry *dentry,
  
- 		return vfs_move_mount(&fd_file(f_from)->f_path, &to_path, mflags);
- 	}
-diff --git a/fs/ofd_seals.c b/fs/ofd_seals.c
-index 85b3e3ab56717..24db4bab494cb 100644
---- a/fs/ofd_seals.c
-+++ b/fs/ofd_seals.c
-@@ -18,7 +18,7 @@
- #include <linux/uidgid.h>
- #include <linux/user_namespace.h>
- 
--#define OFD_SEALS_FILE		(F_OFD_SEAL_SEAL)
-+#define OFD_SEALS_FILE		(F_OFD_SEAL_REOPEN | F_OFD_SEAL_SEAL)
- 
- /*
-  * The seals that this kind of file takes.  A directory takes none, because
-@@ -54,6 +54,14 @@ int file_add_seals(struct file *file, unsigned int seals)
- 	if (seals & ~known)
- 		return -EINVAL;
- 
-+	/*
-+	 * Opening the file again gives an open file without seals, so the other
-+	 * seals need F_OFD_SEAL_REOPEN.  F_OFD_SEAL_SEAL alone only protects
-+	 * this open file from being sealed.
-+	 */
-+	if (seals & ~F_OFD_SEAL_SEAL)
-+		seals |= F_OFD_SEAL_REOPEN & known;
-+
- 	guard(spinlock)(&file->f_lock);
- 	old = file->f_seals;
- 	if ((old & F_OFD_SEAL_SEAL) && (seals & ~old))
-diff --git a/fs/open.c b/fs/open.c
-index 6c85a78fd5db5..132e5c2fa01e6 100644
---- a/fs/open.c
-+++ b/fs/open.c
-@@ -475,6 +475,9 @@ static int do_faccessat(int dfd, const char __user *filename, int mode, int flag
- 	if (mode & ~S_IRWXO)	/* where's F_OK, X_OK, W_OK, R_OK? */
- 		return -EINVAL;
- 
-+	if (mode == 0)		/* F_OK */
-+		lookup_flags |= LOOKUP_INSPECT;
-+
- 	if (flags & ~(AT_EACCESS | AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH))
- 		return -EINVAL;
- 
-diff --git a/fs/proc/fd.c b/fs/proc/fd.c
-index 09ca4a5916d37..5d87993462be8 100644
---- a/fs/proc/fd.c
-+++ b/fs/proc/fd.c
-@@ -191,6 +191,7 @@ static int proc_fd_link(struct dentry *dentry, struct path *path,
- 	if (fd_file) {
- 		*path = fd_file->f_path;
- 		path_get(&fd_file->f_path);
-+		nd_lands_on_file(fd_file);
- 		ret = 0;
- 		fput(fd_file);
- 	}
-diff --git a/fs/stat.c b/fs/stat.c
-index 1dc5bf04ea738..258da08fd1493 100644
---- a/fs/stat.c
-+++ b/fs/stat.c
-@@ -292,7 +292,7 @@ int vfs_fstat(int fd, struct kstat *stat)
- 
- static int statx_lookup_flags(int flags)
+ bool path_is_under(const struct path *path1, const struct path *path2)
  {
--	int lookup_flags = 0;
-+	int lookup_flags = LOOKUP_INSPECT;
- 
- 	if (!(flags & AT_SYMLINK_NOFOLLOW))
- 		lookup_flags |= LOOKUP_FOLLOW;
-@@ -579,7 +579,7 @@ static int do_readlinkat(int dfd, const char __user *pathname,
- {
- 	struct path path;
- 	int error;
--	unsigned int lookup_flags = 0;
-+	unsigned int lookup_flags = LOOKUP_INSPECT;
- 
- 	if (bufsiz <= 0)
- 		return -EINVAL;
-diff --git a/include/linux/namei.h b/include/linux/namei.h
-index 09868fda71ab6..2aae71fb39093 100644
---- a/include/linux/namei.h
-+++ b/include/linux/namei.h
-@@ -25,7 +25,8 @@ enum { MAX_NESTED_LINKS = 8 };
- #define LOOKUP_RCU		BIT(8)	/* RCU pathwalk mode; semi-internal */
- #define LOOKUP_CACHED		BIT(9) /* Only do cached lookup */
- #define LOOKUP_PARENT		BIT(10)	/* Looking up final parent in path */
--/* 5 spare bits for pathwalk */
-+#define LOOKUP_INSPECT		BIT(11)	/* Caller won't use the file, only look at it */
-+/* 4 spare bits for pathwalk */
- 
- /* These tell filesystem methods that we are dealing with the final component... */
- #define LOOKUP_OPEN		BIT(16)	/* ... in open */
-@@ -195,6 +196,7 @@ static inline umode_t __must_check mode_strip_umask(const struct inode *dir, umo
++	/* mount_lock is only for going up to the parent mounts */
++	if (path1->mnt == path2->mnt)
++		return is_subdir(path1->dentry, path2->dentry);
++
+ 	guard(mount_locked_reader)();
+ 	return is_path_reachable(real_mount(path1->mnt), path1->dentry, path2);
  }
- 
- extern int __must_check nd_jump_link(const struct path *path);
-+void nd_lands_on_file(const struct file *file);
- 
- static inline void nd_terminate_link(void *name, size_t len, size_t maxlen)
- {
-diff --git a/include/uapi/linux/ofd_seals.h b/include/uapi/linux/ofd_seals.h
-index f706662b4a3d8..38d6736a74cce 100644
---- a/include/uapi/linux/ofd_seals.h
-+++ b/include/uapi/linux/ofd_seals.h
-@@ -16,6 +16,8 @@
- 
- /* every seal that the running kernel has for this kind of file */
- #define F_OFD_SEAL_ALL		0x0001
-+/* the file cannot be opened again through /proc/pid/fd or an empty path */
-+#define F_OFD_SEAL_REOPEN	0x0002
- /* no more seals can be added */
- #define F_OFD_SEAL_SEAL		0x0080
- 
-diff --git a/kernel/sys.c b/kernel/sys.c
-index b341910f24ee5..044ca24f20383 100644
---- a/kernel/sys.c
-+++ b/kernel/sys.c
-@@ -38,6 +38,7 @@
- #include <linux/ptrace.h>
- #include <linux/fs_struct.h>
- #include <linux/file.h>
-+#include <linux/ofd_seals.h>
- #include <linux/mount.h>
- #include <linux/gfp.h>
- #include <linux/syscore_ops.h>
-@@ -1979,6 +1980,10 @@ static int prctl_set_mm_exe_file(struct mm_struct *mm, unsigned int fd)
- 	if (!S_ISREG(inode->i_mode) || path_noexec(&fd_file(exe)->f_path))
- 		return -EACCES;
- 
-+	/* It could be opened again with /proc/pid/exe or PIDFD_GET_EXE. */
-+	if (file_sealed(fd_file(exe), F_OFD_SEAL_REOPEN))
-+		return -EPERM;
-+
- 	err = file_permission(fd_file(exe), MAY_EXEC);
- 	if (err)
- 		return err;
 
