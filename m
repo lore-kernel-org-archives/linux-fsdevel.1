@@ -1,99 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797278062;
-	b=SfPQdRQRGi/nO/e1Wvxf/ZluVWOKjV8O4Mnbe3Hk1IUToWMlgkDN6Tgcz4g+0EF2k9Fd
-	 n+uqcs7Qbt4rZeb8Tc8lziAbcKrTkwschlVyzm7Qfe94KntscFnF3Y5V7TSupA0z6iIxu
-	 XNeEILO+nHDc4DiDENIiRaT+AuEYr4QQdCU16YUqsk8lhr/1k2/QBaI03LPP0hC3a8lCZ
-	 cEC9LmefDpvji8I6wUzHLlg8VepQMzxywd6W9QrBvoc3SNhgDjhsaz1CM8mmrourZ/ryg
-	 gi83qrWdtIUvXVUg1nDI9jzWJMlnlKo9butVMBle/3HdX9+jbQuHYQ4HY2auznWJj7A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278062;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797278465;
+	b=uPHII7B2O7bzrRBikpR2PXCuopF+VXIvEWB9MOxBoAuRUMOqtNP587Lesr51nLzrRwIa
+	 qiMCLbLJ3eIq2VPj4hqgbv5H5+OUwYdy7qXgmAHd3Zaok4lEne3rB8JJ3DXvxHYaNchqP
+	 +gkiE3Xdit7QwOgzYlFX0jvM9iWgC7DDCu68EwwN23dO4z4WIkKTsIdlqxLUwx1LWKxkQ
+	 AecAZ9IDqNxFX+QmtHPgB1ZLprYRachTUkGg6JQsX89LDeWYGn6ljHnSr68K6NbZTyTJg
+	 rKtm4QUpEHgKqD39fHbYW5CLwsU0EOAfO6DDWHXWQRz9nB0AYw9jySeeucW6b14ooIA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278465;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
-	b=fXA2kfLFM05Eg6KapsHxe/E5AsN4xs5Vuh2nRv9o7UwMBiHFjkbWfTJgM63XMDOfLoa0
-	 eVkz2XTBPB9act+TAKd85w7XN7+7m1X3T7O/eFkpiQIYDgzYi6JZvmnHra69e3EK4zWU6
-	 96ZlmbULVXdBn24vG7Z4D4LSflcX0no9McLv5jhpnPyOCtNlsXmE5R/kiVk6WNZyCtEDg
-	 PeoP1j16Bx/FiTSlOaRe4aZL6r0cRrP+wDTHHsGR8m83tHJwa22cbY0jBzb3iSZR/k6SB
-	 0f10HLif01sjfHJ2cnNiGuWxl4WeZ3PVTiTNN9AET0YW/HFW7VXA3YkAJBUyPuFwocw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGzkVjqk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.51
-Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=hCeInPB0OH3ZCVf0Lah49AENSeHGbcwzHBHQrsQgI48=;
+	b=c9J/LmwufekVPwXtsTRz1oyHmF8Lx+tmWHwLpE9cA/jU/mSKQWkhwld6wS/J+qtEVzTC
+	 sUvmYiJgNP2gpgxnijQ1iMDzmSpjaQlGqvZztOgsPpIHN1U6NvwUv4TavSRyRCbzgdskt
+	 cmUQakL1cmAMsigbLYdv/CfEoZndcG41+mvT/2DeINOc5RNAnklVED5tZaAtgNykqjUu/
+	 wE0qvjRTwQDGDTX5EZRSUHl/mgVZlHcpSnjCNL443kVgSybaXpHcem5evV9V/X3LTiZbh
+	 W5wQJ8mVpJtc+85E+nHSF+UNSDpB/y6LcahC6MS4W5/+sFNMTRe79KTRUzgE9tnU38Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="B5p1nh/8";
+	arc=none smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829BD606A321
-	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 19:54:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 829BD606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEA0E606A32C
+	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 20:01:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEA0E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGzkVjqk
-Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-4d113bb814eso387566fac.0
-        for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 11:54:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797278060; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QU7W+Liv9MeWsOFfRnoudV8SusL3UGQ6I5rdvcpUVYbrtn8rDsl//2ZgXCFupNRz6G
-         18f+jc1W5Z1dpY+pWtaKJqR5DMIZqcoy64HvPndSbCqU1wVVRQ9RKIYOVVEFZDnKZNsK
-         LsX9u4MQnHKgGYFjqIizJEfd1M2n4JIQwqdzf16ga//hogzk++RcC+4/b/V6zxazInZj
-         Y4bX9KX1iaMotca8bPcJ9UXjYWHh43pffafL7Iz8bBaOTOBVsOI695jKLPcUtL7026ls
-         mIBrQ0TiUc7KEH6f2XyRyqd+jfOripVsQAQIZJkwvpDInlTDJ9f7oBSbjbdrCGPgB4CX
-         0Uhg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
-        fh=xmFtQfKUXGypUrHUEjoJ5WLz2/TcQMDu/SzX1A+EPGE=;
-        b=DmNAIldTUi5/ALrYvlPuYD/3oyMCubRJSvYO71uiRw2vFDxycFWUHwrj5zmML/wix9
-         oiGsflKP6xoQyFTmmgLJuBXRp+r/cLXUsRHl7TkZAobLwFzgx3Ij+SNW7MWkr5ak0kiw
-         9uSLNhKKcFJBWiu3RQ35zRwjjY4Rv0JRQesGSQQ3utvKd3s1fQP/q7GR3TZxywNjN6Ic
-         aHy7hpxR0oCX3WlXJi+eMG3j2msNQC7+CZjRY1BJsiGTsJfPs+OrdzAINDM2ibyoP4sm
-         j1kGFFBRcKEJNkQTjyLp27JqWyhEYBhySloLlUtC23cQb4TkNqf9M7ELmvNHZPQLy07B
-         dy5Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=B5p1nh/8
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-679aeeddc6bso51752d50.2
+        for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 12:01:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797278060; x=1797882860; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
-        b=CGzkVjqkaNcnRgx0GU+9D3pNHm0NxY+C0zY2qf3YoUC4KDPox5lVkmd+6B0MnqGSFp
-         fP0fn+fkgkqWUMiH/kYu2ZlqGdzpuYg1ncnfe0kORB7qE9fxSl5ajfi810nB6LOVJHwA
-         yIZlDquLnrtDM8Y777rJHwJhrEJNV5SWrTKl42cRIgAq074Jh8KdfBB+eYZAyniwyK+W
-         NjzXgJffRgVZ0Lp35LkigcGL5kBDXakcaYZkPrbpIZ48L3XeILtSxTuKkSllCoJYILPY
-         5Mx4xfK79273gKF0JRG5OJuQABL1ZHn6QYiKqCkHcX1ttjx+4YcDgpaGtQHWPucaBEfF
-         5SAw==
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797278464; x=1797883264; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hCeInPB0OH3ZCVf0Lah49AENSeHGbcwzHBHQrsQgI48=;
+        b=B5p1nh/8lOTBS1jzoU3cht2u2tq/Jno+o2s8AgSU35LhR9Q5IyYZckHdQ5qqGIil4j
+         /gZUz7YKtVE7re59pDGzWZHPk55bYWlswo3g3RexHh68SAx8nCCLyZZ/oKtAh6/NZd9G
+         kK8AXlCaqy/CdhuWH9KSakGC5URyoDXN0ou0FRuxqK0u86G0Bx1I7ryAa0s0OTI386ih
+         lR+M/jCdIbu9xMXlURxbVPsmE38CfUCS6LSEZn1Z5tACn0oReknRkkAkOmAWgXBXoo5k
+         I2LVI8Gju7Z9aQC/sWLVUBOE5duFMxTjDPinftgEUW9yLYGb0p5yflPQwCnGWIZ1mGGZ
+         OohA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797278060; x=1797882860;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
-        b=PebuMbeJshukieEueD+X7TOEHhnRcnGzkI4oylueEqBrPLy2wdv7zOsLUua6IVqwoW
-         x46ksEWEhsTwvf/pL9zWG1Kanqt84zd4nLDv5SJK8rAJ/Y0aW0IUVYm4RaEGpCllTFLP
-         xIx60gm85cf4dRSm0MsJtPgvhhUIdo1Ys1T7aDxQPVvlipYYiMTOYwtyWgM00PkSVV86
-         zZMeK/wiIS/3awB4d7rybyA/1QMBrLEG2Iwj7HjkEWrqymGjRKgB+Xb2rmA2Cs4TKf99
-         GH2fUwlXGDUFQ+ewZUrbCv6i0Kf5e2iCxW2jBvrlGeLpAmLJxWm3R8Y2kz0dbELwggc5
-         vBxw==
-X-Forwarded-Encrypted: i=1; AL+hErEr7G5T8oITVtC6Buu13X8riqUEwYVbkGaNebt83vO0bDfihaiuWo2g1//Ay6WnzzbzCN9BAyfrRGMThHTR@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGktNetJJaVzmohtZzJml7BJ40OMPcYRf7cEtAppmezzDz3hmd
-	6zQPzpcfzxtxBnR/dRoKRb65eSEHL6lbqW8fpYbl7KRV7SM7YLUcC+Hnqvcz/X2ZTgamG/dqmVB
-	oCX/71GVM48ljKcnW+bGWgjSAvZLeQWY=
-X-Gm-Gg: AZFdTZdHssFto5GysP93Jn5hEGpZYdFPmLMaTtxmF+RsQL0qhvf2s/mMLD8A/wnakHc
-	FwyYK2pLSE+ExEickKVifhzFXs31vRON6WzTTJvW7/WN6YjYTsDmniyys5sPIOhInDATgdtVrn3
-	xepTibRoMygiI8fm7H3I4qsmX4lewzmPAnDs4LGndeQGB5R0cpYL0hB3xVZ3XQY5iPo26pxLueB
-	/EWTdh9Au9/XhzYzF9EaTaDXAFxQa4bwdWmy8TMoyl5wgxNnWSuKWsQTJnA6xprADAJvo+2tvny
-	yhRjyw1NtDOflnKT6zfOukxhNy1bKghbiM5lZbg63Zp0vuHdC23pSVmsCnv+iCWTod/Hlc7hlsY
-	jx9rOJqLC2ln3EC6hz28/32Xcr29x0/AI6aIQ+oxS
-X-Received: by 2002:a05:6870:610a:b0:4a7:1eed:e440 with SMTP id
- 586e51a60fabf-5064d71934bmr13216fac.42.1797278060406; Mon, 14 Dec 2026
- 11:54:20 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797278464; x=1797883264;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=hCeInPB0OH3ZCVf0Lah49AENSeHGbcwzHBHQrsQgI48=;
+        b=IB97JFLg44r4WsbKuSk2qD+W3x3yfH99ABs7gnDNrGqFaWp0BYVzxymc1aZH1TsiMY
+         esf0ANt09RElXoz2MvDMPZx/3ithX3Nse/HTUjCpFzh2kDuWcHTVIVtzHa1ZlkRWhF0G
+         PQUwUuUeN96eR94BjUA63NEgCybzv5dIIdX0tLpyz9amnRofd88rx8aS2RqJSvud1P0h
+         Ecaba1aBR5y2TgeSjz4ZaQEabpy5iWFey75S2+MkkTc8bcBcfdwufhvr9eRyIzIQsjlc
+         TcJ1OIp3PbKcHrPGjKg9VbbP0sJrD7pYAD65qm+vn9It+igfCCa2/XPKHEg+FVpE8r9X
+         jFeQ==
+X-Forwarded-Encrypted: i=1; AL+hErEye2vE47wo3wT+ADnVu5lyuzKhNNNbEUfmeh8O14p0FHyH6+HA8f/RMf/uENUT5klSNxwwD8a8mVtJCdSV@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmxhit6CPaNXNrmffmJ8A7UHbhOwluRG4NL6W4m0kSNhqG8UXq
+	Bm0nPnOBlXOuLx45/RWVzvTycl6obxEcRwIsBd14XmaFx4eKApoSBRf5PD690sADgL0=
+X-Gm-Gg: AZFdTZctqVzy2BBg8NDX5JZ3ZTKns53Gay1foPuvprdYjZYX4gIoMfajj6z7G/mT3j5
+	uvtfE7YQ81ltaNvi24JnB/GBD6icpuyYFvH7AdapRfm8Zu7cJSzTfppNBFHJr8WQNdji4ndjyzI
+	mZkpQKug36r/XPkudGvaK4YkID71hmRyIP38J/O5sFkdXmnsVJUzubIVvyWifsnPF5rUImiNXBT
+	PTlV4uaGiYR7WCeHAEHk9vTylYfTNNF+tTd8N955iRntq97lyIfCKW8afY3tF9ntnuw9qMYO9X4
+	U6bDuFTt1R++6It29CqijS8l1n2HJdIMIo1w5wgYCeZKxQGp3vPdqdDnetYQexQK+mROZb6iyFF
+	PUnQEw0mJARojz7bcL9htMbBXH06RltuRnKZOIJp0IXx7tswPNcaCHXR8D8gh7SFlka32AngHf5
+	sBczVeZubDG/v553Y26J93gIQmrJUvvlGOMKjYfW26uKR6K+F90lT9hFD7nIT+DiyAb4Kr69UbL
+	xH6RYQ47uFTn1LPQu42gTxszQgzWahw8TRnvl+7tZkKwndrpBIlBg94ef9F8ZLYvBLeS2VAburE
+	XcRiNjHEK5nkA70HGezP7Ds55ET/kVa4eVKQ/xN8nm61/Bwz5n81RrwPCWXFpCJBzPkYPXnoTcY
+	0RPF8dABTXEYsXWMGrRbzCzD2QI7dd1YVCbwBWaeDcLdsIUVW6sdXBjKOrORxtZxXaYl7TBDVLm
+	JiNNbG+Fiw4NKx9PfmXg8=
+X-Received: by 2002:a05:690e:11cc:b0:67d:ab75:a921 with SMTP id 956f58d0204a3-68067dc8160mr2727259d50.34.1797278463467;
+        Mon, 14 Dec 2026 12:01:03 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:bfed:7aa0:59e3:d6a4? ([2600:1700:6476:1430:bfed:7aa0:59e3:d6a4])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6806965d9e8sm3483912d50.10.2026.12.14.12.01.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 12:01:02 -0800 (PST)
+Message-ID: <d2309ff773f9a544dc462a21b848ad7baa24cf37.camel@dubeyko.com>
+Subject: Re: [PATCH v2 2/2] hfs: keep a corrupted volume read-only on remount
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Song jeonghak <thdwjdgkr123@gmail.com>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li	
+ <frank.li@vivo.com>, Shardul Bankar <shardul.b@mpiricsoftware.com>, Aditya
+ Prakash Srivastava <aditya.ansh182@gmail.com>,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	syzbot+2bf21610eea63cb2ce93@syzkaller.appspotmail.com
+Date: Mon, 14 Dec 2026 12:01:01 -0800
+In-Reply-To: <20261212170915.92524-3-thdwjdgkr123@gmail.com>
+References: <20261212170915.92524-1-thdwjdgkr123@gmail.com>
+	 <20261212170915.92524-3-thdwjdgkr123@gmail.com>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -103,145 +139,195 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214030448.2826328-1-souravpanda@google.com>
-In-Reply-To: <20261214030448.2826328-1-souravpanda@google.com>
-From: Pankaj Gupta <pankaj.gupta.linux@gmail.com>
-Date: Mon, 14 Dec 2026 20:54:08 +0100
-X-Gm-Features: Aa3M54q96tM2bYagFaWSFPwtIA8JkImyBarIzKcm17Wo_qKB19kEuUnbEOx4u6E
-Message-ID: <CAM9Jb+hB97Z6Rr2seusZKAw1it-MnqW0Jg_8VaHX7oOonaYWHg@mail.gmail.com>
-Subject: Re: [PATCH 0/7] virtio-pmem & device-dax: host-backed range discard
- via fallocate() / MADV_REMOVE
-To: Sourav Panda <souravpanda@google.com>
-Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, mst@redhat.com, jasowangio@gmail.com, 
-	eperezma@redhat.com, viro@zeniv.linux.org.uk, brauner@kernel.org, 
-	iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, shuah@kernel.org, 
-	david@kernel.org, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-> Device-dax on top of virtio-pmem is a cheap way to give an application
-> in a guest a large heap.  With 1G alignment the guest spends about 4K
-> of struct page per GiB instead of 16M, the mappings are PUD entries, and
+On Sun, 2026-12-13 at 02:09 +0900, Song jeonghak wrote:
+> hfs_btree_open() forces the volume read-only when the map record of a
+> b-tree is invalid or does not mark the header node (node 0) as used.
+> As
+> in hfsplus, that decision is only kept in SB_RDONLY and
+> hfs_reconfigure() does not check it again, so "mount -o remount,rw"
+> makes the volume writable.
+>=20
+> When the b-tree then needs a new node, the allocator can hand out
+> node 0
+> while the header node is still hashed. hfs_bnode_create() returns
+> that
+> node without taking a reference. On a volume with a damaged catalog
+> map,
+> a mkdir hit the BUG_ON() in hfs_bnode_put() that way:
+>=20
+> =C2=A0 hfs: new node 0 already hashed?
+> =C2=A0 WARNING: fs/hfs/bnode.c:491 at hfs_bnode_create+0xa8/0x2c0
+> =C2=A0=C2=A0 hfs_bmap_alloc+0x486/0x4f0
+> =C2=A0=C2=A0 hfs_bnode_split+0x4e/0x4c0
+> =C2=A0=C2=A0 hfs_brec_insert+0x104/0x4d0
+> =C2=A0=C2=A0 hfs_cat_create+0x3dc/0x4a0
+> =C2=A0=C2=A0 hfs_mkdir+0x5b/0xd0
+> =C2=A0 kernel BUG at fs/hfs/bnode.c:536!
+>=20
+> Remember the corruption in a new HFS_FLG_CORRUPTED flag and leave the
+> volume read-only in hfs_reconfigure() when it is set. Also set it for
+> the
+> CNID count check in hfs_mdb_get(), so that both mount-time corruption
+> checks are handled the same way.
+>=20
+> Claude (Anthropic) was used for the root cause analysis, the test
+> images
+> and scripts, and drafting this changelog.
+>=20
+> Fixes: b4160f6325a8 ("hfs: port HFS+ b-tree bitmap corruption check")
+> Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+> Signed-off-by: Song jeonghak <thdwjdgkr123@gmail.com>
+> ---
+> v2: new patch
+>=20
+> Tested in QEMU (x86_64) on for-next, with an HFS volume of 301 files
+> in
+> which only the node 0 bit of the catalog or extents map record was
+> cleared. Without the patch, "remount,rw" makes both volumes writable
+> and
+> the catalog one hit the BUG above. With it, both stay read-only after
+> "remount,rw" and after a remount following "mount -o ro", the images
+> are
+> unchanged and all files have the right checksums. An undamaged volume
+> can still be remounted read-write and back, and the damaged ones can
+> be
+> used read-write again after fsck.hfs repaired them.
+>=20
+> The CNID count path is not tested: hfs_mdb_get() fills the counters
+> from
+> 32-bit fields, so they cannot exceed U32_MAX at that point.
+>=20
+> =C2=A0fs/hfs/btree.c=C2=A0 | 1 +
+> =C2=A0fs/hfs/hfs_fs.h | 1 +
+> =C2=A0fs/hfs/mdb.c=C2=A0=C2=A0=C2=A0 | 1 +
+> =C2=A0fs/hfs/super.c=C2=A0 | 4 ++++
+> =C2=A04 files changed, 7 insertions(+)
+>=20
+> diff --git a/fs/hfs/btree.c b/fs/hfs/btree.c
+> index 21ab54585889..d26ef7f0b82f 100644
+> --- a/fs/hfs/btree.c
+> +++ b/fs/hfs/btree.c
+> @@ -269,6 +269,7 @@ struct hfs_btree *hfs_btree_open(struct
+> super_block *sb, u32 id, btree_keycmp ke
+> =C2=A0			sb->s_id, id =3D=3D HFS_EXT_CNID ? "extents" :
+> "catalog", id);
+> =C2=A0		pr_warn("Run fsck.hfs to repair.\n");
+> =C2=A0		sb->s_flags |=3D SB_RDONLY;
+> +		set_bit(HFS_FLG_CORRUPTED, &HFS_SB(sb)->flags);
+> =C2=A0	}
+> =C2=A0
+> =C2=A0	hfs_bnode_put(node);
+> diff --git a/fs/hfs/hfs_fs.h b/fs/hfs/hfs_fs.h
+> index a07675e29fe6..7f4c53282be6 100644
+> --- a/fs/hfs/hfs_fs.h
+> +++ b/fs/hfs/hfs_fs.h
+> @@ -143,6 +143,7 @@ struct hfs_sb_info {
+> =C2=A0#define HFS_FLG_BITMAP_DIRTY	0
+> =C2=A0#define HFS_FLG_MDB_DIRTY	1
+> =C2=A0#define HFS_FLG_ALT_MDB_DIRTY	2
+> +#define HFS_FLG_CORRUPTED	3	/* metadata corruption found
+> at mount */
+> =C2=A0
+> =C2=A0/* bitmap.c */
+> =C2=A0extern u32 hfs_vbm_search_free(struct super_block *sb, u32 goal, u3=
+2
+> *num_bits);
+> diff --git a/fs/hfs/mdb.c b/fs/hfs/mdb.c
+> index d17d7f9ac4f5..1512515cdebd 100644
+> --- a/fs/hfs/mdb.c
+> +++ b/fs/hfs/mdb.c
+> @@ -238,6 +238,7 @@ int hfs_mdb_get(struct super_block *sb)
+> =C2=A0	if (!is_hfs_cnid_counts_valid(sb)) {
+> =C2=A0		pr_warn("filesystem possibly corrupted, running
+> fsck.hfs is recommended. Mounting read-only.\n");
+> =C2=A0		sb->s_flags |=3D SB_RDONLY;
+> +		set_bit(HFS_FLG_CORRUPTED, &HFS_SB(sb)->flags);
+> =C2=A0	}
+> =C2=A0
+> =C2=A0	/* TRY to get the alternate (backup) MDB. */
+> diff --git a/fs/hfs/super.c b/fs/hfs/super.c
+> index f4983e39daf5..3aab71023c88 100644
+> --- a/fs/hfs/super.c
+> +++ b/fs/hfs/super.c
+> @@ -135,6 +135,10 @@ static int hfs_reconfigure(struct fs_context
+> *fc)
+> =C2=A0			pr_warn("filesystem was not cleanly
+> unmounted, running fsck.hfs is recommended.=C2=A0 leaving read-only.\n");
+> =C2=A0			sb->s_flags |=3D SB_RDONLY;
+> =C2=A0			fc->sb_flags |=3D SB_RDONLY;
+> +		} else if (test_bit(HFS_FLG_CORRUPTED, &HFS_SB(sb)-
+> >flags)) {
+> +			pr_warn("filesystem is corrupted, running
+> fsck.hfs is recommended.=C2=A0 leaving read-only.\n");
+> +			sb->s_flags |=3D SB_RDONLY;
+> +			fc->sb_flags |=3D SB_RDONLY;
+> =C2=A0		} else if (HFS_SB(sb)->mdb->drAtrb &
+> cpu_to_be16(HFS_SB_ATTRIB_SLOCK)) {
+> =C2=A0			pr_warn("filesystem is marked locked,
+> leaving read-only.\n");
+> =C2=A0			sb->s_flags |=3D SB_RDONLY;
 
-This is interesting use case.
+I tested it the same way as the HFS+ patch, on top of the current
+for-next (a3d51b7e9f42), clearing the node 0 map bit of the catalog and
+extents trees:
 
-Is there host side code (QEMU or another VMM) to try this with?
+- Without the patch, "remount,rw" made both volumes writable and
+changed the images. With the damaged catalog map, mkdir triggered "new
+node 0 already hashed?", the WARNING at fs/hfs/bnode.c:491, and "kernel
+BUG at fs/hfs/bnode.c:536!".
+- With the patch, both volumes stayed read-only after "remount,rw" and
+after "mount -o ro" followed by "remount,rw". The images were unchanged
+and all files had the right checksums.
+- After fsck.hfs -y, each volume mounted read-write again.
 
-The RFC said the virtio side needs a spec change that would be sent
-separately. Has that been posted somewhere?
+xfstests -g quick on HFS showed the same 11 failures as the baseline
+(generic/091 113 263 412 452 563 634 647 729 740 760), and the only
+WARNING was the known flush_mdb workqueue one from generic/113.
+
+While testing, I found another issue in hfs_reconfigure(). It isn't
+caused by your patch (the base kernel behaves the same way), but you're
+already working in this code. Could you look at it, as a separate patch
+as a follow-up?
+
+On HFS, a read-write to read-only remount never marks the MDB as
+cleanly
+unmounted:
+
+  mkfs.hfs img; mount -o loop img /mnt     # mount marks the MDB in use
+  mount -o remount,ro /mnt                 # MDB still marked in use
+  mount -o remount,rw /mnt
+    hfs: filesystem was not cleanly unmounted, running fsck.hfs is
+    recommended.  leaving read-only.
+  umount /mnt; mount -o loop img /mnt
+    hfs: filesystem was not cleanly unmounted, ... Mounting read-only.
+
+fsck.hfs reports the volume as OK, but it stays read-only until it is
+repaired.
+
+hfs_mdb_get() clears HFS_SB_ATTRIB_UNMNT and sets
+HFS_SB_ATTRIB_INCNSTNT when it mounts the volume read-write.
+hfs_reconfigure() has no branch for going from read-write to read-only.
+After that remount, hfs_mdb_close() returns early because of
+sb_rdonly(), so nothing restores the clean state.
+
+HFS+ had the same problem, and hfsplus_reconfigure() now handles it
+with hfsplus_commit_clean_volume_header(). I'd expect the HFS fix to
+work the same way:
+
+- On a read-write to read-only remount, set HFS_SB_ATTRIB_UNMNT, clear
+  HFS_SB_ATTRIB_INCNSTNT, and write the MDB synchronously.
+- On a read-only to read-write remount, mark the MDB in use again, as
+  hfs_mdb_get() does.
+
+The HFS_FLG_CORRUPTED flag from this patch would then make sure we
+never mark a corrupted volume clean, since such a volume can never be
+read-write in the first place.
+
+The patch looks good to me.
+
+Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Tested-by: Viacheslav Dubeyko <slava@dubeyko.com>
 
 Thanks,
-Pankaj
-
-> the guest physical layout never changes.  What it cannot do is give
-> memory back: fallocate() on /dev/daxX.Y fails with -ENODEV, so once the
-> application has touched a page the host backs it until the device goes
-> away.
->
-> This series lets userspace punch holes in a device-dax instance, with
-> fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) or
-> madvise(MADV_REMOVE), and passes them to the host through a new
-> virtio-pmem discard request.  The host frees the backing, for example by
-> punching a hole in the backing file, and the range reads back as zeroes.
->
->   Guest
->   userspace     fallocate(PUNCH_HOLE) / madvise(MADV_REMOVE)
->        |
->        v
->   vfs           vfs_fallocate()                              [patch 5]
->        |
->        v
->   device-dax    dax_fallocate()                              [patch 6]
->        |          1. block page faults on the device
->        |          2. zap the align-sized mappings covering the range
->        |          3. -EBUSY if any page is still referenced
->        v
->   libnvdimm     nvdimm_discard() -> nd_region->discard()     [patch 2]
->        |
->        v
->   virtio-pmem   VIRTIO_PMEM_REQ_TYPE_DISCARD {offset, len}   [patch 4]
->   =====|==============================================================
->        v
->   Host VMM      punch a hole in the backing file
->
-> The granularity of a discard is whatever the host can free, 2M for a
-> hugetlbfs-backed region say, and has nothing to do with the size of the
-> guest mappings.  Device-dax only has mappings of dev_dax->align, so a
-> discard zaps the entries that cover it and lets them fault back in at
-> full size.  Guest mappings are never split:
->
->   guest mapping   |<------------------ 1 GiB ----------------->|
->   host backing    | 2M | 2M | 2M | .. | 2M | 2M | .. | 2M | 2M |
->                                         ^^
->                     released to the host; zero-filled on next touch
->
-> Patch 1 fixes an existing bug in the mmap() offset check.  Patches 2
-> to 4 add a ->discard() hook to the nd_region and the virtio-pmem request
-> behind it, patch 5 lets a character device implement ->fallocate(),
-> patch 6 is the device-dax side and patch 7 a selftest.
->
-> Changes since the RFC:
->
->  - Patch 5: let every character device through instead of only those
->    that implement ->fallocate().  One without it now gets -EOPNOTSUPP
->    instead of -ENODEV.  (Jan Kara)
->
->  - Patch 7: the selftest no longer defaults to /dev/dax0.0.  It
->    overwrites device data, so it now skips unless DAXDEV names the
->    device.  (Sashiko)
->
->  - Patches 2 to 4 were one patch.  It is now split into the nd_region
->    hook, a refactor of the request path and the new feature.  The
->    ranges are checked in one place, nvdimm_discard(), which also
->    refuses a read-only region.
->
->  - Patch 6: reject misaligned requests before taking the per-device
->    lock for write, clear the device_dax binding flag before waiting
->    for readers on unbind, and fail a request that the ranges of the
->    device do not cover contiguously.
->
->  - Patch 7: use 64-bit file offsets on 32-bit builds, and skip on a
->    device that is too small.
->
->  - Rebased on current mainline.
->
-> RFC: https://lore.kernel.org/linux-mm/20261130012354.1894611-1-souravpanda@google.com/
->
-> Sourav Panda (7):
->   dax/device: validate mmap offset alignment against dev_dax->align
->   libnvdimm: add a discard operation to nd_region
->   virtio_pmem: factor request submission out of virtio_pmem_flush()
->   virtio_pmem: add VIRTIO_PMEM_F_DISCARD
->   vfs: allow fallocate() on character devices
->   dax/device: add fallocate() discard support
->   selftests/dax: add devdax_discard tests
->
->  Documentation/ABI/testing/sysfs-bus-dax      |  10 +
->  drivers/dax/bus.c                            |  42 +++
->  drivers/dax/bus.h                            |   5 +
->  drivers/dax/dax-private.h                    |  17 ++
->  drivers/dax/device.c                         | 195 +++++++++++++-
->  drivers/dax/pmem.c                           |  15 ++
->  drivers/nvdimm/nd.h                          |   3 +
->  drivers/nvdimm/nd_virtio.c                   | 153 +++++++++--
->  drivers/nvdimm/region_devs.c                 |  45 ++++
->  drivers/nvdimm/virtio_pmem.c                 |  31 +++
->  drivers/nvdimm/virtio_pmem.h                 |   7 +-
->  fs/open.c                                    |   3 +-
->  include/linux/libnvdimm.h                    |  19 ++
->  include/uapi/linux/virtio_pmem.h             |  49 +++-
->  tools/testing/selftests/dax/.gitignore       |   2 +
->  tools/testing/selftests/dax/Makefile         |   3 +-
->  tools/testing/selftests/dax/devdax_discard.c | 259 +++++++++++++++++++
->  17 files changed, 818 insertions(+), 40 deletions(-)
->  create mode 100644 tools/testing/selftests/dax/.gitignore
->  create mode 100644 tools/testing/selftests/dax/devdax_discard.c
->
->
-> base-commit: 368c8aaaef5e76664339c54d364cd65e0a1970b0
-> --
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
->
+Slava.
