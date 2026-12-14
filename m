@@ -1,110 +1,109 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260863;
-	b=n9LEPdvkGsMv8Pp+tNbk1BPauIE1Vzauv0ZhQz4FKqqIIPym/CaxbQDOzjBWKn8Ak9iF
-	 Yrr+SKZk4pAx+CVpi1U+jR/Hve1bCQYpPg5GcRogv9KvggbRZTZ6bj1mxjz33xLtJRTpP
-	 9j2j/5yurU8UPyxKTucdUJwIeMgsXgVQJhZFJdjXW6GhtTfU1TanWbD/9+DIHBbNhsBAH
-	 +gBlD6FK/NkyIDha6woKEG4fvnNBb6KMMkK6trWN5ZwvrAtVGAPCF+Gi6/TnkPSTQQKnl
-	 PFE89NsV2Jbcg2ETgu5xohy8QRS82yWr+KuQUUGNsMAmBhyLBSjfPYNy4UpnmgThh+w==
+	t=1797260988;
+	b=A4fGZPT7gns0Ko5QU9BzsZQRg6U6PTBwXuAgR4CmqJ0v3VY/k7OF5FkZabtK5HqgIGBP
+	 4dJelVtMI5QmnWVU1UuK66qNIyR3KssnXGoiWTVA5N74rj1hsCKoUSsrZ7dXcrQeG6Gzo
+	 BU0uwGshOnLm2v110+SfG+CKS0FwUCk0cef5gEmXH1OGd+tmIUDj4Jj3EX/h9ycoXhs4J
+	 2IsX0RPkeMm3vYsSQTDLt5RpjIUtydKgyX/HFo8MYebKwdvg2GR+9m5E79uZjiE9DxKMc
+	 /BuX53sto3sp3PXUDsJKPPqHU8eZgilkl9fr4MD3lu4iEUmlDGqG4pX2tk9u7vjHTvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260988;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Mxu3xrkWgxvIfAN0WiW+2lQ5uVjKJ6XWpgTiP0yGusM=;
-	b=br6L7KAfyOACTZJoVoSReuYq12Lx794X+xLq7M0R6mX/dzNwpeCozuf1cYBK9/ruOXU3
-	 SSdVwiAONsQyUddlueuUCsHfBGP1yLGgPAoU7JOwT5p49RrMcSlk8Hd+rv2ZjwfnZlXZV
-	 AXuY0h1A9QITJ0KBS+n5iOwomIV3UsriyDgWRnY5xUSMLNBHGsXSd9KLLlaFU4J5Os+B3
-	 vCCEfgHDJvQKenrVo3cKgu/pfbajpoJjEhZpTckOLWZg/WY+HNtbDscBlLCM+DwizblxC
-	 bykOGwRwUSj6WZd/diFdcOJAAUP1eLVSgZByBVNezqlgXfchKWszyykyQNJV/DzYdhA==
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=0KpK5EgBvk6j/OxLiuilNbQZcpVEc0exZo2A2GFaBoc=;
+	b=Ng691epdu79xx+om7py13EILrH6zpRUUfoxzYzSdEblSl5lJglClawEJ9CTqP1SmtFLS
+	 J/4aagN+sM6HXqEWzIcGvl5JbAWjyrHhvuKYt4oU3jr/mfAXFnBM0oXjBi+Ev5bpazzdw
+	 Ks1kBqVFyGzBlFytYTHGnaykbv3b653wRZT7LugOktLGclThj5VZSajzVbPwSYOFK002g
+	 /BXkuAVP27rfU015DgsmKB6KJuCRIdhR0wayFFA2acLOm0AX34oIsArJ1KmhvleDA3iq/
+	 NQfoBF6JPiKXY5oos9oqIhpLOh+9p0hrrCcUyvJ6vAEqATtEBg1qOpy8enpgNrbNnFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bacik.io;
 	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Kvp8uJJM;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=do5U5Icz;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=KfV4CyX8;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Rqj7Orha;
 	arc=none smtp.remote-ip=103.168.172.137
 Received: from flow-a2-smtp.messagingengine.com (flow-a2-smtp.messagingengine.com [103.168.172.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 598A0606A330
-	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 15:07:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 598A0606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC869606A338
+	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 15:09:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC869606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Kvp8uJJM;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=do5U5Icz
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=KfV4CyX8;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Rqj7Orha
 Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.phl.internal (Postfix) with ESMTP id 8642E13802A2
-	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 10:07:42 -0500 (EST)
+	by mailflow.phl.internal (Postfix) with ESMTP id 120A413802CA
+	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 10:09:47 -0500 (EST)
 Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 10:07:42 -0500
+  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 10:09:47 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797260862;
-	 x=1797264462; bh=Mxu3xrkWgxvIfAN0WiW+2lQ5uVjKJ6XWpgTiP0yGusM=; b=
-	Kvp8uJJM5QRGrrcIWrPHkNqoPFPKjIdnnx6WVuAUUcLV2wywE6k7o19f3Rpw/56c
-	YpF0WDMkkT7kWrV+P5FWgsPMzsVWDLRcU3fTK6PbPX6wfneeBOLU4DXNGfCgcVDL
-	FdO6pMSky0ZpUF8Zvqma7ey4vOy3jouMnDi34/TiyjHyBvCrh0ZOR/nSgBMn21AA
-	Xz63qc2Wq30rkfr7Y7I9+Ez3ipA0j/RDj0/XlOyPIFoneneh5LCOH7ClCPUa8+RZ
-	Z7yEHwtnHazrmv0ptsFg3jhUrQ/0p0V0GQOlzLosKocAsAQrujhaieSsbMUTgCnb
-	FoIAQX7sIZhLzufQXW2Iig==
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797260986; x=1797264586; bh=0K
+	pK5EgBvk6j/OxLiuilNbQZcpVEc0exZo2A2GFaBoc=; b=KfV4CyX8qcbdZ8BpaA
+	mwEEfgNPVAt0MMLmk5Tcc/m9GAEA3LotIbtwuiUV+TOmnac6hG/SK/DV9AgWUSHY
+	qis048tBE9nHBwSzvVVsMbunYtnJ1hR1w7WmexWw/wG9x5oEM/3CYQXaZNIZ66ld
+	QSzdoHAyG8DuSKILsz3V/YjmctD0cIqrJFHhX0IyKLiMyFGLWWqpUjoJ9+lI5EOT
+	Neq6nj2e0drlO26Rk5rBKcsY//gsgyG1FZ7cJWi+okN3Th1E/RFA72ChHmlwOsYY
+	/y0LZQMx2X4dZWwCs20fr1APvuvjekxqcCS2oiSfh9MnvURZ5FjMFqNY8HpkzcR9
+	kfDw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797260862; x=
-	1797264462; bh=Mxu3xrkWgxvIfAN0WiW+2lQ5uVjKJ6XWpgTiP0yGusM=; b=d
-	o5U5Icz8rb4Ym6NjXuMY/fSvsh84Te4mG73gxx7fpRo0SJGOQ0hc5yPkzI1DNR38
-	zmIryhzjBs8WGuTEYhE3MpoVETEdQTPPc2dGShVVaXwFXYyNy6lviuTL3x3H+PlB
-	2Tj3X5L60teYN+sZdn2eTHy1lhI7F8tHRevaU9M/oN+yXLf110KSK5VlwdUXkaRJ
-	rojIRuLYAtnKWGt85Ac6Gi3DwC3TsL3yvOisgYFsAQZB6GTkPqGgtilO7Az8O+cI
-	qapvITzq9/I/wEpLrNs+VMkUwxl0csnTZjPQLsgADmNiv9glQmN1PrVCBBQeI1rc
-	l7rtmyEqVByoPYTwDsA/A==
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797260986; x=1797264586; bh=0KpK5EgBvk6j/OxLiuilNbQZcpVE
+	c0exZo2A2GFaBoc=; b=Rqj7OrhaymG9KtFF7cxhAi3ISpNPftc9FQU9HZM8DKPz
+	rohcmuV6aSfALMmRGymPwXNAWGXMULD6y/97W4PzjZtRwkHyHG7hXZw4GWA59c2e
+	sDaH0XWZswj1PYo3uxTbA2cAVyE1IaIBkRgBIM66W9yn932reqxHsGb1pSX8ERvq
+	AFhO2+bIBatMgidF1eOxD+Oal8qgr7YabtyYfcNyDAf9CZxXDl7N0Aj7PUacQf+x
+	6bf/FOLdRVw46Ru0rDYbu7vi6i+MDJK7gPKAozLXC2Bhtlsp9SqJtlgSzKgRwL7Z
+	ul2JRoAvKIASQ2lCdVFjsHqOgf6e0XCTpdZCR0KedQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797260862; d=bacik.io;
+DKIM2-Signature: i=1; m=1; t=1797260986; d=bacik.io;
 	mf=PGpvc2VmQGJhY2lrLmlvPg==;
 	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:ai6zvLidNZvWqg6onpTSlsMl47AHam1SRVxSrzvt3v6h9iD
-	dL/4k/F1psVEDIDIt2ExQEll8RY2BE3sfrObp6UZ3JvSHHLeHdV/AuehBxfn21YD
-	bm/NSXczieJ1QOk6UIx4MdNFog3OlA1BhqmiEIDVlEc7seKUFztUA+Gdd4Ju6Ux3
-	V+0GI+z6NAbEWtQqeyNIF2Yew2EdPt+0WpCv3f8rK1uEdXtnowU4uM8WWur4S0Em
-	3r8j91Wk53RGFmL0EgkrDqzfPrgyvDO+Dmbc9rfJYry4NlgaJ8zMXaCuA0lseAuu
-	/nzFEClyC1b+n40RvyNBThKNLkHaBRH3WBxNe0Q==;
+	s=fm1:rsa-sha256:JlFmRVkuyIZFXTML2JTGuGJ+bSPu39kfiDg9pq+W/zLP04Z
+	B/LqaNiiM3BBmCbQo5n55xGIsdq0x3fWCSKnKoSv4jRIcguN+d89L9anJJofHxQB
+	EcFU27AsrZ6lGTWGMqiLf9ajtmla0583xJ+sWvLEVJekJojEftRecLQpzqtRhL/J
+	FVGNPeJ5xpO6AMSLYO89OW8jfmegb63cvDyZv3zNz4Q59+7gdK88JsNK5EfH74r6
+	e3RPbbaSJiRf0QIi009UhU9CrD6/LyUNnFjLU24JO++ycwuluD/aPl8sulOaYmq4
+	kPy64dDqAYBkLwqr3MPZD2+symSQTU/MEosVyYQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
+	action=mi-m=1; hc=10;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:gpRZZN8Y7b7TF0dXwVxHmTZI/QXb/WoP2msio7XlcpY=:FPC46p2Rg/sQD9u+3XekiBYyloPddfvKLXt1TvWbKWM=;
-X-ME-Sender: <xms:PgYgaxzinaWYzh-ySAajYcZ-ENGaWxQwDUsjQApV1bsiH_BUlGVtkg>
-    <xme:PgYga8FBvfKrSYj22PSkQ_iFdR_60ZhV__Sv_oGvWC7oX1098pTT-No9bpuPhImpL
-    ykWSZDPUs22QT_wh8qvTPD2K2NZY2ZzTf08fzfAQoDvGmayz-ASoMf_>
-X-ME-Proxy-Cause: dmFkZTFR0Ef1G7lPq+3gkMnpfjVbHCBPUnAAPJnIhVeuAtOjL5e0c18iVBD9dMvwWcda0t
-    iPAWv7pHCrRUG+NHpTq8yltJkNUJtc5Dd3B+d2MgB1wYg1054GuRG/UW9VfSIl5ZhaPJO7
-    ytBQJZF/TbyveJMZOe7ldfetuXr566Uc5COAojdRiz0z7YpOhXkgOZQSi/yjp6O+mBLJsQ
-    QVgUls1Vl0L1nevh2Y2Ghl+OGUZZmHmmW3RnI96Y9DWgB5xkMcTbsFfL2odMsZJBIt7L9Y
-    ZmQfAWv49EU/XEZqxppEMOzcxivohxP37N/QjeTYIXhbQ/eOXeln32TkpQpy8DeRhuF/eD
-    q6AzO3cgyrpCy/UjdB0/8MrmuFNmXXMTsviUX60P5rTK8MnweonEagxFkl5FTy0dL/XxbT
-    Skbf37G/CsntFnXBO14J6SUtQ1GIL/fwswejQUmTk+Lk4o6AwUzppb7EHfx4uVNdskL13e
-    yFJ+8slYQ23lMtBKQ9p9keeiEdHIRapKgNnzp3jsmYnak+EbaYKB9Jy47oTXwkiT/VXPHK
-    AYSOiWSZWADp/clz37we+ZnWhjm/CpiQwHsA+mjAy0/L8y4G93+rI4YgSaVwGjHkEEFpA/
-    KOwIWNVktAPpVqt6YdvV2mL9zcnGA599p8G7Lwl5uxFhd529PJSdEyuXcWxw
-X-ME-Proxy: <xmx:PgYga0_nqR5YRKlN52POL9f9WJMdnT-2qNt_6N0pdYsUPaOSiodzrQ>
-    <xmx:PgYga1rQ-Hbo-1IEOp5r1SxsxAsjaH99tYtBu7_Mw0naoSJx6cP-xw>
-    <xmx:PgYga1naUqgulDaJzO8QhJhL0SXDK-4iqfO4GwRzeoOCYco1GLDkQA>
-    <xmx:PgYga0gv8Ip6qa7pTUw-SprqFJTC8x3ypTyoFlFUkmDpA4_2hO5SDw>
-    <xmx:PgYga15BO2iCFatUPAaVIjEe15zh1_6cUmrk4_37-ZMzRtUK6Kuo1qUk>
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:Z3xclXFIrxUPuBjOyU8AoT6nGh0eMLOUxvP3BZW5kAc=:QIvjB5UrcGuTekVB9+LgUUc1cksB//nxfUH1SXvODj4=;
+X-ME-Sender: <xms:uQYga9cefZOnkIn5HfvNsHaHGObB2wD0uajIJ4GedAFmXYQ4QuPfsA>
+    <xme:uQYga2AfvvGG3t_VkKow1s1xZlZKHMLhlsHgdKCOmCrHQ-xyWkeoubVoR1yCihhwx
+    kbpg_m6xLf3UGTyTUkEWAAf04Itcwaovag2O39T7C5Ja3bUNya7YN8>
+X-ME-Proxy-Cause: dmFkZTERtR6QjeMJr57pqfnnzs6tdBrOPDYnPdBrA8hAGcYpVYsJ6Zg8yziugHiFCSA/7t
+    Ys1uQRRSJpNMpAbHjqf6MUs/ub8XBXWhy3DvV/C1mP/EsYdsxxNMZklFTi10gj6bOXKeDv
+    5/jIti0CR/97XS5KirLZf1ndJemapwvM6cv2mV/7QclzepI4+8se3KL/RX7PbKD0NcTmUO
+    O0I1nGWAWp25TYurw+KzdCStaMHA2AcmJsCL+91RfC1hsRxVUcA3+wSHeWZvj/S1WR/Edl
+    cFOdZEf6ZlBHNY3xFCtgAbwzNpMXx1P/EamvzBZ/zbPo5emgHSdrRtPo1JqvflvncZytp2
+    k0r7Er4TSqM2IjJ2gMjMMY212IWQEE3WsXs+b5th2dMbUQ1UFIK17MzBCTDu0//jmNycl0
+    5YLVfdcZo/mOLTMziFQsyPoHKuSQlLAOu+ZTmUcUpKvgHm1vFoKfajdZtpQypfJtYfwLoX
+    6Gn2aWvcf6zOAxnd/jiPX5ZmQ8ofMwlIf5SFwqs8UrttMpws7sS2lQf/XEHh/HRnLZjqrg
+    HgBws1UhyO4NL6Rnora0Hm9Jdfy5u2TpFwLPNQdIXQtc+Obv/muSSaL29YYGDoCGkwf1Lj
+    UxrzS3+NoXlbfkD7JvQicqpYzGgNPJRZPVbl+qmvqAjDXQLkIccNMgBi+Hkg
+X-ME-Proxy: <xmx:ugYga-dU2e2vnBKa8C2FJqMzHfhw-UtvZHeJOpszXsVtupSVulSuwQ>
+    <xmx:ugYga9GjFSHzBadbDlNYoMPXw9FGW_qIqA1VwKvR9aG5XLdbnVFLXw>
+    <xmx:ugYga9GWPCL8iMIBAKRMFc-JrIXm0JD_sVqYzZdrLCD17nY3I3bYxA>
+    <xmx:ugYga-DMmlbeMBknuLv0YYFImfxQ1CaeQfKhRELEqkmgul0CzS70aA>
+    <xmx:ugYga8w679T-hnGd-aH6xc81qEp2HcHLStBVhT71XJibXJ69HPcfqC1v>
 Feedback-ID: i236e4a9b:Fastmail
 Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id EF753B6006E; Mon, 14 Dec 2026 10:07:41 -0500 (EST)
+	id DF3AFB6006E; Mon, 14 Dec 2026 10:09:45 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -115,35 +114,81 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AUWvruQBb7yg
-Date: Mon, 14 Dec 2026 10:07:21 -0500
+X-ThreadId: ALwhaNyRGprN
+Date: Mon, 14 Dec 2026 10:09:25 -0500
 From: "Josef Bacik" <josef@bacik.io>
-To: "Oleg Nesterov" <oleg@redhat.com>
-Cc: "Christian Brauner" <brauner@kernel.org>, "Jan Kara" <jack@suse.cz>,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-Id: <1797091728.c26794b4cf627c7a@bacik.io>
-In-Reply-To: <ax1vQOdPl869mgXc@redhat.com>
-References: <20261211-b4-pidfs-ppid-v1-1-222cf81f958f@bacik.io>
- <ax1vQOdPl869mgXc@redhat.com>
-Subject: Re: [PATCH] pidfs: don't report ppid 0 for a task being reaped
+To: "Alexei Starovoitov" <ast@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>,
+ "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>
+Cc: "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>,
+ "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "Emil Tsalapatis" <emil@etsalapatis.com>,
+ "Ihor Solodrai" <ihor.solodrai@linux.dev>,
+ "Mykyta Yatsenko" <yatsenko@meta.com>,
+ "Shakeel Butt" <shakeel.butt@linux.dev>,
+ "Christoph Hellwig" <hch@infradead.org>,
+ "Matthew Wilcox" <willy@infradead.org>,
+ "Darrick J. Wong" <djwong@kernel.org>,
+ "Christian Brauner" <brauner@kernel.org>, "Jan Kara" <jack@suse.cz>,
+ "Shuah Khan" <shuah@kernel.org>, bpf@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <20261211-b4-bpf-file-readahead-v2-0-4a0e6325a0fb@bacik.io>
+Subject: [PATCH bpf-next v2 0/2] bpf: add a kfunc that starts readahead
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 12, 2026 at 04:58:56PM +0100, Oleg Nesterov wrote:
-> Confused... can't pidfs_task_owns_pid() simply check
-> 
-> 	task_pid(task) == pid;
-> 
-> ?
+v1: https://lore.kernel.org/all/20261210-b4-bpf-file-readahead-v1-0-16e5cdd35dfd@bacik.io/
 
-That would fix this, but then we can spin on exec.  exchange_tids() swaps
-the lists before it updates ->thread_pid, so if we find the new leader in
-between, we start over until the exec'ing thread has done the update.  On
-PREEMPT_RT we may be the RT task that preempted it, and then that never
-happens.
+v1->v2:
+- The selftest calls fstat() before it unlinks the file.  After that it
+  fails on 9p with an older QEMU, which is what happened in the BPF CI.
+- The selftest doesn't unlink the file twice any more.
 
-Starting over on NULL is fine, because __change_pid() has already taken the
-task off the list by then.  I can move the pid_alive() check into
-pidfs_task_owns_pid() if you think that's clearer.  Thanks,
+--- Original email ---
+
+Hello,
+
+I want systing [1] to run without root.  It can't open the programs of
+other users then, so it has to read their symbols from BPF, with
+bpf_dynptr_from_file().  If a sleepable program does that, it waits for
+the file system under rcu_read_lock_trace(), and everybody who wants to
+detach a kprobe waits with it.  If the file is on FUSE and the server
+doesn't answer, that's forever.
+
+The program can also create the dynptr under bpf_rcu_read_lock().  Then it
+only reads what's in the page cache, so it never waits, but with a cold
+cache we only had symbols for about 30% of the user space frames.
+
+So add bpf_file_readahead(), which has a worker start readahead, just like
+readahead(2), and let the program try again later.  With this we have
+symbols for 98% of the frames.
+
+IOCB_NOWAIT would be simpler, but it doesn't guarantee that we never wait
+[2], and FUSE doesn't support it.  A bpf_wq doesn't help either, because
+its callback runs under rcu_read_lock_trace() as well.
+
+The file_reader selftests pass on ext4 and xfs.
+
+[1] https://github.com/josefbacik/systing
+[2] https://lore.kernel.org/all/aRxunCkc4VomEUdo@infradead.org/
+
+This is against bpf-next.  Thanks,
 
 Josef
+
+---
+Josef Bacik (2):
+      bpf: add bpf_file_readahead()
+      selftests/bpf: test bpf_file_readahead()
+
+ kernel/bpf/helpers.c                               | 190 +++++++++++++++++++++
+ .../testing/selftests/bpf/prog_tests/file_reader.c | 175 +++++++++++++++++++
+ tools/testing/selftests/bpf/progs/file_reader.c    |  63 +++++++
+ .../testing/selftests/bpf/progs/file_reader_fail.c |  39 +++++
+ 4 files changed, 467 insertions(+)
+---
+base-commit: b44c1fbc3808f72bebf59bad1cc1a00594b7d715
+change-id: 20261210-b4-bpf-file-readahead-6fa464647987
