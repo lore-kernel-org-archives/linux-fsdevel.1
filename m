@@ -1,46 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238230;
-	b=L4gKj2DB+ozqV9URhoTLMd6i1+Z8oqBk84VWO94z2k+jDI0MAxQc5Rr4URWbiV0BwLBb
-	 9XT8Lrt3OzkF7IUsiWrI75GqbB5YOGFFOsQkfd4QpepuRs3AmW8vWHmgVsmN0fKI31BID
-	 wW376CyIATfoUYr0+t1JZKzXvVFBWwNEHesrwYQD5Z4H07etlHZo3bh6VeJ7A/L7fOL3m
-	 5W0KoBCuy7XeJnfZy+lFHv3JMZ95LnImPcrEn9C0tUrNBchoajD9M/o7hcWvxv4k+t1k+
-	 Wje/z6zxN0MelPrNqRtu/ngbmqHVfX+95xgq9v0aQtiYZS0sV5YEOsKo/6pEmaxJxhg==
+	t=1797238317;
+	b=moBUl01rlMQp+OKnCzjTJpB9C8PNEjniWiYoF1TbYI3aiLp9M/10t3D6zHP8JE0ctGTj
+	 x6qTWKUSPEu4pppG41XNsK5eQwXt3Vajs9bEsGxNEFuef8xk05weD9+eBWJ7ogQzhn2H9
+	 7DcmDE4e2Zsk03Xa+BQ0RygfUCCjQX03pbYFWmJt3xMkEayVOeHxwOAOVAGlr/a92ZmlM
+	 lzUpfWVRlP7bZs7Ir3BTv37xEG/RlOibC+sd1fLvQcblijjwl7K5ZbBzfLYlgTgfGEG7O
+	 4E++jey33rNHWx2nncXD3Y3k9j5TujQdWA0ITc7Hxd34s5SZfl3iufwsnMiVHfmvzFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238230;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=pouGHjPfUlwSMJwodXDzQecdK16cZTCejzBR8oEiWzk=;
-	b=lyoITH+D2SW1MfBGQqgZhuSJFSQiebD2sXQkCGlsgLXQEBQwwi/5gb/5ljnNgsvzUSvk
-	 pcVJNmdgLERt49Ym2pZ0zxZbANLILWOiSZ3QYQ4OoG1kUwFG7mqKNmhLU+0PB0UKkcxS+
-	 73vsW+9nVzKyIVgCBAMq4Sqan2paPStGux77dzQbXXw11QAYAPyRlyRYibjEXFij765Qt
-	 xtYLAWDWR9E6ckaeVk9Z7+z++z3LaNNBj+d6J2AXq1B65qpZY00KUMDz/22HOP4B30Y9l
-	 yb9Oq408ncL2YOSVD5Gj3dhyFFjyJHgYmwgIUVC8Is0NV7Y/L9K65glDQsWw51yWXeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238317;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2+UUhMV/Ru6tPbSOIcgf4rR94m4fQWxivTsyzpY0aX0=;
+	b=cItKyJuFbUP8KZ86ruvzegE2o9Gokd3mKIxt8EZn8m+Rxc9W4oDtjRMA+0WlMjsPGOXN
+	 GQBAi0NFyRiWeeBGkRz2vKeXy36a7PwWzlvHWuNwetvRCSsgvcHVYUBizOWyxyaGHUG5J
+	 e9SJMYGMT8IyHSHqx0r9eaVlsY+6LbxVyjt1UGXu2n5pD4bX8lh887RRz6P4HbjuHvtkm
+	 r186tP7/JDoYbfNq5Mbw1kzyq3ocruzPQNf34OtUIwhq0qRLe5tjIQyhFzj6o3Gy+P1Ns
+	 GiXR1GpfR7Q6oqmUNYjwdp/EzHQqCJlYr2mNQ5DTwKytGa2Ml/NRIm9970kSCPPQp+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VrCV3r4Q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE563606A31D;
-	Mon, 14 Dec 2026 08:50:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE563606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 67EDA68C7B; Mon, 14 Dec 2026 09:50:26 +0100 (CET)
-Date: Mon, 14 Dec 2026 09:50:26 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Christoph Hellwig <hch@lst.de>, glaubitz@physik.fu-berlin.de,
-	frank.li@vivo.com, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, vdubeyko@coreweave.com,
-	brauner@kernel.org, linux-xfs@vger.kernel.org,
-	"Darrick J. Wong" <djwong@kernel.org>
-Subject: Re: [PATCH v6 01/11] iomap: add iomap_dio_end_io() helper
-Message-ID: <20261214085026.GA10752@lst.de>
-References: <20261211010633.502503-1-slava@dubeyko.com> <20261211010633.502503-2-slava@dubeyko.com> <20261211081743.GA28433@lst.de> <bffa4a4e70b859e9c1a28dad0d50c934c938508f.camel@dubeyko.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DF14606A31D;
+	Mon, 14 Dec 2026 08:51:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VrCV3r4Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 466881F00936;
+	Mon, 14 Dec 2026 08:51:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797238317;
+	bh=2+UUhMV/Ru6tPbSOIcgf4rR94m4fQWxivTsyzpY0aX0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VrCV3r4QD5dwTo2NHPz71s+SMHSW8EjCmDTd4tcRKgGdYAtz43hnmTjDmS4uTN4hX
+	 BsN+wM4GfAcnW+CUNfI7Sj3CXujZZD1oGOTfNrZyOJpU5kSHCShJe898MBKnL5c/0M
+	 /79eU96hp+Bbs8fIprziL64tYArkOUdNhnbQJkgYE0R86l7XUPvABREMq3mLZ+/9Xf
+	 X/f3d6wD4cK10pJU2CnOPXtG5KLrmD09TLWGDjPgPPZwm2ZMSq89bg5H5Cu5Wp9hCW
+	 BeGW9+1HLqLqnWK9JvF20X66MLJhiixOXd/vMtIwKb2iVghr/KV0CNArl830rMyJ77
+	 26JcNjkx89QWQ==
+Date: Mon, 14 Dec 2026 09:51:52 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Oleg Nesterov <oleg@redhat.com>
+Cc: David Carlier <devnexen@gmail.com>, Shuah Khan <shuah@kernel.org>, 
+	Josh Triplett <josh@joshtriplett.org>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Subject: Re: [RFC PATCH 1/2] pidfd: add PIDFD_GETFD_NO_SELF to pidfd_getfd()
+Message-ID: <20261214-walzwerk-volldampf-reiben-80f9326a9bd3@brauner>
+References: <20261129212732.805592-1-devnexen@gmail.com>
+ <20261129212732.805592-2-devnexen@gmail.com>
+ <ax1lx9ZxCvE1bRCo@redhat.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -50,34 +59,32 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <bffa4a4e70b859e9c1a28dad0d50c934c938508f.camel@dubeyko.com>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+In-Reply-To: <ax1lx9ZxCvE1bRCo@redhat.com>
 
-On Fri, Dec 11, 2026 at 02:20:16PM -0800, Viacheslav Dubeyko wrote:
-> On Fri, 2026-12-11 at 09:17 +0100, Christoph Hellwig wrote:
-> > As mentioned multiple times, I'd much prefer this to be called
-> > directly
-> > from the core dio code if no ->end_io handler is set for writes.
+On Sat, Dec 12, 2026 at 04:18:31PM +0100, Oleg Nesterov wrote:
+> On 11/29, David Carlier wrote:
+> >
+> > +static bool pidfd_shares_files(struct task_struct *task)
+> > +{
+> > +	bool same;
+> > +
+> > +	task_lock(task);
+> > +	same = task->files == current->files;
+> > +	task_unlock(task);
+> > +	return same;
+> > +}
 > 
-> I am happy to follow your suggestion if you would like to share more
-> details with me. Could you please explain your vision more clear? :)
+> Do we really need task_lock() ? I guess
+> 
+> 	return data_race(task->files) == current->files;
+> 
+> can work just fine.
 
-Something like the whiteboarding below to wire it up, plus marking
-the helper static and then dropping the iomap_dio_ops for exfat and
-ext2.
+Sorry Oleg, I should have included this in my applied message from a few
+days ago:
 
-diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-index f00b0841fdd0..b24aa7e446d9 100644
---- a/fs/iomap/direct-io.c
-+++ b/fs/iomap/direct-io.c
-@@ -120,6 +120,8 @@ ssize_t iomap_dio_complete(struct iomap_dio *dio)
- 
- 	if (dops && dops->end_io)
- 		ret = dops->end_io(iocb, dio->size, ret, dio->flags);
-+	else if (dio->flags & IOMAP_DIO_NEED_SYNC)
-+		iomap_dio_end_io(iocb, dio->size, ret, dio->flags);
- 	if (should_report_dio_fserror(dio->error))
- 		fserror_report_io(file_inode(iocb->ki_filp),
- 				  iomap_dio_err_type(dio), offset, dio->size,
+    [brauner: rename to PIDFD_GETFD_NO_SHARED_FILES and drop task_lock()]
+
+I dropped that when I applied because we don't need it at all here.
