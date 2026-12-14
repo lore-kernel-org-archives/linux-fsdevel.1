@@ -1,62 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236566;
-	b=c5K/rNlZ3L6tzm+eonUIK6/CYmE31mAa+uiw8X6/bVuO5zu7ukZzCOjgVVLSSgO7uFcB
-	 zd6WvT7azY+uKzrtj1N4UXD06Bi/GhiBfbQfgMX1WrvmvYwsyc7dAYkQeVdRHLKCoYq5Q
-	 Ru6GOXwImnCJn07XvQFnFd34SXvtGwIV+1QCyfKMKBTEhSb2JBZuUesk40SrSbwPeu6Fb
-	 yXqX3fWBOBPZuAAtxGlVWTADQ5PstQpr/+PfbSoC03OaqOKTuz4VMYv2B+e2IBKVsE0h4
-	 k0MkBI7RR/1dKv7TYNyBelZoTZ68rZHD7KZMmx4hxce5+wYuDr17RzrbAABJqmyr25Q==
+	t=1797237293;
+	b=5t1ZNMPOvXatoo+fNtHMp2KFR+9mFj8Mvf1l3LylvuaWuNl1dG1HNprb0s7fqW0tQ+xN
+	 /2BSIJDF4Jr5flnh45n0wzp3JQ7L2ULycIdKTRWd0KnvsKRfuxi11agwbfCocoF+csLXb
+	 HtKjg4VlTwmr25gCa09h//4zMshGjCQdXR2Ku9jUilbg9vvxpCBcpMTt/EX/4UrWrEGth
+	 A+1v/M0/K0E6XKEJytegDZU+fGaNDttIKW79F6vnAsWjPN42CXa6dsguZiMBsOQbKiHov
+	 Oq2CBlCqvGVKG5DEX6J6fz7ivD9joWujTDkbBptYO9p8otE11ogZSPqoq1akJ45Klhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236566;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9UTmzOp/1A1QjmYpbQJD22WlHFwoQ9aS6vePG2QY7bQ=;
-	b=RdK+u2jPofza8uGmMO2TYmX4EQsIzbkb/kdGYl7JdLS+rew1zzRrhiZQda3/KJCfp25C
-	 lflcj6mqUHKToavf9Vt6nafB1EKbmdH5Ztn2GGE6z8SGbk1GqGXaaViw8g8Qv5E3SExkk
-	 yglu3NO0f5/skVtv+L5VP1WPbML2Yk7hiBEpRSFQOG8POtNLd+EQhMDzT0lHvsme+f9Hz
-	 nU940TC7a9MyAmKtFSflbBfH2Df5eN7zV/FRy2gUQwLoTPWGSVQUwHpDhs3EsUil4s/Z5
-	 ptpy3gzftshF3JYqcEMscAFXfungfhtNkRhHHtKZq6FN3qpmBhqKqs2/EYYCJm4tk7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237293;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=rKI/wO+6P3GMICD/xcgqyOIXoHuCbngTqz417NmVv08=;
+	b=LsMYuTgqydzYuE0uI0xJFJCEPv13xvtjNMLmwbIi/BatYoi7i+k+HC+0FtU07pw1FGiM
+	 Iyyaui5OOzem3Y0fUdO9lDZEpuGx+GF/fv7UKZeju9qE5x1UUiKteFowf4XbTOKcgNshf
+	 hM94JmyLG3spinoaNCJ8XLfERyeTyC8Ucru4rGJtlmwLAdGEoRH2tiQYsqpj6T+UxEf5L
+	 e0mYTI+1FXHPPG3dhF69iMfvV3nKd5A8MqKNG4MZ52t9vHTOUDQJKvmXZQhzXUYqo3agt
+	 H9+uHUDHzx/haYJCla0n08idzN2HMFdrw4kQTDjjQ4iZgcFr2/nd9sMo83eSH3ORSfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=q0zowJ8r;
-	arc=none smtp.remote-ip=115.124.28.73
-Received: from out28-73.mail.aliyun.com (out28-73.mail.aliyun.com [115.124.28.73])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B565E606A6B6;
-	Mon, 14 Dec 2026 08:22:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B565E606A6B6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=q0zowJ8r
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797236557; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=9UTmzOp/1A1QjmYpbQJD22WlHFwoQ9aS6vePG2QY7bQ=;
-	b=q0zowJ8rOBdch0G+HOMkssFlfHIP5y4g8Ck5ZGqAVwS+08P0Nhil2et4EYtLOLWOQnaRDzzjPvl4W5mAK3rcGrV31ZtwmFOMZB3tUxI7P6UgRExyI14d1t2N4h1TGT7VfDwqvdmx/7I7izIH/KVx70MQfeONSoF/c5osdOa2/dY=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07440437|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0117834-0.00409601-0.984121;FP=16814250834382079583|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kNQmeE6_1797236556;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kNQmeE6_1797236556 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 16:22:36 +0800
-From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Baoquan He <baoquan.he@linux.dev>
-Cc: Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	kexec@lists.infradead.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] fs/proc/vmcore: refresh elfcorebuf pointers after realloc
-Date: Mon, 14 Dec 2026 16:22:36 +0800
-Message-ID: <20261214082236.52823-1-zhugl3@xiaopeng.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211101649.1859747-1-zhugl3@xiaopeng.com>
-References: <20261211101649.1859747-1-zhugl3@xiaopeng.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F51606A31D;
+	Mon, 14 Dec 2026 08:34:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0F51606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id A0A1668C7B; Mon, 14 Dec 2026 09:34:48 +0100 (CET)
+Date: Mon, 14 Dec 2026 09:34:48 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Christian Brauner <brauner@kernel.org>
+Cc: hch@lst.de, djwong@kernel.org, dgc@kernel.org, cem@kernel.org,
+	jack@suse.cz, hans.holmberg@wdc.com,
+	Kanchan Joshi <joshi.k@samsung.com>, linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, anuj20.g@samsung.com,
+	gost.dev@samsung.com
+Subject: Re: [PATCH v8 0/9] write streams and xfs support
+Message-ID: <20261214083448.GA9610@lst.de>
+References: <20261125083313.106334-1-joshi.k@samsung.com> <20261211-werten-distribuieren-sagte-71f8def036c1@brauner>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -66,52 +50,16 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-werten-distribuieren-sagte-71f8def036c1@brauner>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-From: Liu Chao <liuc63@xiaopeng.com>
+On Fri, Dec 11, 2026 at 05:29:01PM +0100, Christian Brauner wrote:
+> I've taken this now but I looked through it and the xfs bits are missing Acks?
+> Christoph?
 
-vmcore_add_device_ram_elf64() caches the ELF header and the first program
-header in local variables before resizing the buffer.
-vmcore_realloc_elfcore_buffer_elf64() may then free the old buffer and
-allocate a new one, which happens whenever the rounded up size crosses a
-page order boundary. Both cached pointers still refer to the freed buffer
-and are dereferenced afterwards: e_phnum is read from the header to locate
-the new entries and the program header pointer is written with the PT_LOAD
-data of every device RAM range, so the new entries end up in freed memory.
-
-Recompute both pointers from the current elfcorebuf once the reallocation
-succeeded. The header contents are copied over by the reallocation, so
-e_phnum is still valid, and the new size was calculated while the old
-buffer was still alive.
-
-Fixes: 7ad4d1f6e6ef ("fs/proc/vmcore: introduce PROC_VMCORE_DEVICE_RAM to detect device RAM ranges in 2nd kernel")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
----
- fs/proc/vmcore.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-Resent to the addresses listed in the current MAINTAINERS entry, as
-the previous copy sent to bhe@redhat.com was not delivered.  No change to
-the code.
-
-Compiled in an x86-64 allmodconfig build (zero warnings).  Requires a kdump kernel with device RAM ranges; not exercised at runtime.
-
-diff --git a/fs/proc/vmcore.c b/fs/proc/vmcore.c
-index 1fe70c4ec..68638f533 100644
---- a/fs/proc/vmcore.c
-+++ b/fs/proc/vmcore.c
-@@ -1623,6 +1623,9 @@ static int vmcore_add_device_ram_elf64(struct list_head *list, size_t count)
- 	/* Modify our used elfcore buffer size to cover the new entries. */
- 	elfcorebuf_sz = new_size;
- 
-+	ehdr = (void *)elfcorebuf;
-+	phdr_start = (void *)(elfcorebuf + sizeof(*ehdr));
-+
- 	/* Fill the added PT_LOAD entries. */
- 	phdr = phdr_start + ehdr->e_phnum;
- 	list_for_each_entry(cur, list, list) {
--- 
-2.43.0
+Please don't rush it in.  There's still outstanding issues form Hans'
+review, the zoned xfs bits are missing and I really need to do a proper
+review which I won't be able to rush in this week.
 
