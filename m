@@ -1,33 +1,33 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258961;
-	b=BZ7vn9TmvjDnRYaPYX57mI03uCeDFc/1DOhUwj+N43CZDv0JpKtGhgRmSvLqleikIiUO
-	 +vRsiYArYs4lyRRA92QTddF2pnqev/s97sjLylBX7MJR67uxYMUWWaMQLqlaR9hF7bqU4
-	 FjyHOKnZYXsgqTFf7WFo2g1OFItwDHC4l4J+mzK9MQIN+/6sSP/tqOKZ+2B3OAm3Wr2ph
-	 KvzCiw/HLqWklH5ZHksWIkwied2/2jvavYUw3SmJ+1jVYOhK/XlKX2A6DEjvxqkQ/pnXG
-	 7pknBT0Rin54mw4RScL4rTyk/tDkJ/lVNEKwpOoVdp/ZzORheM3dNVbvFCO1hp/RpnA==
+	t=1797258967;
+	b=YxcA8oyOGGPkYb7dmRbcPfw/TLbyRxPkVaA+1d8tS06YSr/U9iepJ7yuM/av3oEA+AA2
+	 euzLEG6tCUHfVPclZaMWTFCcgASo8aLccPDJbTlagkWB96a0pPvlC+h0nCbHxqoR4ZPsB
+	 /cVBRk8mT0GoRRKqGWY+Hqbddr3FqRnLVPTarLelQ/emvdPZJCTAfry4g0oXkQRS+DtwS
+	 hw9jMIwIfw+M79i4nBSl16/zkzZnEip93DM8zSoa97ktnnleiPz01p1J8HkJOgVNpffEc
+	 bErV6E22y9eM0VBa9DlGjp5f4i6ahWkqm1AAfwUpn1sycFb/5XsecVILoTCcUtT3mBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258967;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Message-ID:In-Reply-To:
 	 References:Date;
-	bh=t5EFln6lfxHDnPaBmV3YpWrrhRXuQu0aI7T/nQKR4r0=;
-	b=SmQZwkgIkXW1qk9Bh/hOJHVj4GT5Dp/ii+kw3Liq/sgwUHIs1/uV4ajZ53W2h73lWEeS
-	 fq10GpAJ/MaPVO6jDL//lo1yTGu5JkMndQkpR80Vp91EzVNJ9YI2YELCSg5L8T4qMIxq5
-	 oZvCDl+Lmxo4KnkgpREnwCtS+n6n0wNkmdKzJrtJVz2kPOHrmrPfsd/1tkTgFvIGq52H4
-	 dfCAgvOJkiEXHcz5LDY47Ez3BwCAM/e3Lc07tTXnj6TUws6aGGDG9PBLYESnBGK0o9X+u
-	 3BKfw/xCkTbO4wKM8uKdZ7LoR1Xtyc+LM3F0AhDuoVPhz01mPEHrlDnRec6SvnE5Acg==
+	bh=fqj2yfMVC/GIJdygdY43WC1yT17B1JgMpgd2llXb7kU=;
+	b=3jQTHT/NBYBTVRI7ezmrZjtonnmuo5hHA5YVTD6HlNYW/QiG4XWvPjmb8WojBazXmiRy
+	 yuH8H9C38vYAiyHvN9gyRyuo/oG0B8NRNML0UsULlYsZ24bwW7xfUkoWvGlANSLGQCTyZ
+	 T1MkiW5g3rryItVjNbCvTyztB2TCctrzhY8c/tdiz3ZfYdDhEgf7duGwZOIk29W0EdJmO
+	 3Clf2D/5e3MGUuZQdSxSiyD8nz/72WMinOIepmm1ZO7QbvvedG6tqxpEArTe9K2rWAK7G
+	 cSZzhofDZyHj/z9Fl0v27Z92DExZ9nycPJoa54bgcO3wgypsB+d6adGzVnvcnxIfL2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BD6A9606A329;
-	Mon, 14 Dec 2026 14:36:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD6A9606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E08D9606A68A;
+	Mon, 14 Dec 2026 14:36:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E08D9606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 0568DC92FA; Mon, 14 Dec 2026 23:36:00 +0900 (JST)
+	id 32348C92FA; Mon, 14 Dec 2026 23:36:05 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev,
@@ -35,11 +35,11 @@ Cc: ntfs3@lists.linux.dev,
     linux-kernel@vger.kernel.org,
     linux-doc@vger.kernel.org,
     Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH 1/2] fs/ntfs3: mark a new symlink absolute only for a full path on a drive
-Message-ID: <20261214-ntfs3-symlink-1@snowrabbit.org>
+Subject: [PATCH 2/2] fs/ntfs3: add native_symlink=rel to follow absolute symlinks
+Message-ID: <20261214-ntfs3-symlink-2@snowrabbit.org>
 In-Reply-To: <20261214-ntfs3-symlink-0@snowrabbit.org>
 References: <20261214-ntfs3-symlink-0@snowrabbit.org>
-Date: Mon, 14 Dec 2026 23:36:00 +0900 (JST)
+Date: Mon, 14 Dec 2026 23:36:05 +0900 (JST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -49,58 +49,180 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 
-ntfs_create_reparse_buffer() takes any target whose second character is
-':' for an absolute Windows path: it clears SYMLINK_FLAG_RELATIVE and
-puts \??\ in front of the substitute name.  That includes "a:b" and
-"C:x", which are not full paths.
+A symlink that Windows made to a full path, T:\dir, reads back as
+T:/dir and cannot be followed.  A junction has the same kind of target,
+and ntfs_translate_junction() already turns that into a path relative
+to the link.
 
-Do this only for a drive letter, a ':' and a separator, as in C:/dir.
-ntfs_reparse_set_native_symlink() in fs/ntfs makes the same test.
+Add the mount option native_symlink=raw|rel, named as in fs/ntfs.  With
+"rel", a symlink without SYMLINK_FLAG_RELATIVE whose target starts with
+a drive letter is translated the same way (MS-FSCC 2.1.2.4).  "raw" is
+the default and leaves readlink() as it is, so a link made on Linux to
+C:/x still reads back as it was written.  Junctions are translated with
+either value, as before.
 
-"ln -s C:data.txt l" used to store the substitute name \??\C:data.txt
-without SYMLINK_FLAG_RELATIVE and now stores C:data.txt with it.  A
-link to C:/Windows/System32/drivers/etc/hosts is stored as before, and
-Windows Server 2025 opens the file through it.
+On a volume made on Windows Server 2025, symlinks to T:\src\target_dir
+and T:\src\small read back as T:/src/target_dir and T:/src/small and
+gave ENOENT.  With native_symlink=rel they read back as
+./../src/target_dir and ./../src/small and can be followed.  A relative
+symlink reads the same with both values.  Without the option, 43
+symlinks made on Linux, C:/x among them, read back as written.
 
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- fs/ntfs3/inode.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ Documentation/filesystems/ntfs3.rst |  8 +++++++
+ fs/ntfs3/inode.c                    | 33 ++++++++++++++++++++++++++---
+ fs/ntfs3/ntfs_fs.h                  |  1 +
+ fs/ntfs3/super.c                    | 19 +++++++++++++++++
+ 4 files changed, 58 insertions(+), 3 deletions(-)
 
+diff --git a/Documentation/filesystems/ntfs3.rst b/Documentation/filesystems/ntfs3.rst
+index e1d86dcc3..e79a6b940 100644
+--- a/Documentation/filesystems/ntfs3.rst
++++ b/Documentation/filesystems/ntfs3.rst
+@@ -124,6 +124,14 @@ this table marked with no it means default is without **no**.
+        Creating a file together with a stream in a single call, and
+        renaming a stream, are not supported. Enabled by default.
+ 
++   * - native_symlink=
++     - How readlink() gives the target of a symlink made by Windows to a
++       full path on a drive, such as C:\\dir. With ``raw``, the default, it
++       is given as it is stored, C:/dir, which cannot be followed. With
++       ``rel`` it is given as a path relative to the link, on the
++       assumption that the drive is this volume, as is always done for
++       junctions.
++
+    * - nocase
+      - Perform file name lookups case-insensitively.
+ 
 diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-index a428f3f9f..fe67ff62f 100644
+index c1ae02774..c5eec4a19 100644
 --- a/fs/ntfs3/inode.c
 +++ b/fs/ntfs3/inode.c
-@@ -1311,6 +1311,20 @@ static inline u32 ntfs_reparse_bytes(u32 uni_len, bool is_absolute)
- 			SymbolicLinkReparseBuffer.PathBuffer);
+@@ -2057,7 +2057,8 @@ void ntfs_evict_inode(struct inode *inode)
+ /*
+  * ntfs_translate_junction
+  *
+- * Translate a Windows junction target to the Linux equivalent.
++ * Translate the target of a Windows junction, or of a symlink to a path
++ * on a drive, to the Linux equivalent.
+  * On junctions, targets are always absolute (they include the drive
+  * letter). We have no way of knowing if the target is for the current
+  * mounted device or not so we just assume it is.
+@@ -2237,6 +2238,27 @@ static int ntfs_strip_nt_prefix(char *name, int len)
+ 	return len - prefix_len;
  }
  
 +/*
-+ * ntfs_path_on_drive - Is this a full path on a drive, such as C:/dir?
++ * ntfs_symlink_on_drive - Is a symlink target a full path on a drive?
++ * @rp:		reparse data of the link.
++ * @target:	link target, already with '\' turned into '/'.
 + *
-+ * Windows always has a separator after the colon of a full path.  Without
-+ * it the colon is just a character of a name, as far as Linux is
-+ * concerned.
++ * MS-FSCC 2.1.2.4: without SYMLINK_FLAG_RELATIVE the target is a full
++ * path name.  Windows writes it with a drive letter, as in C:/dir, which
++ * means nothing on this side.  A full path without a drive letter, such
++ * as a UNC name, is not one of these.
 + */
-+static bool ntfs_path_on_drive(const char *path)
++static bool ntfs_symlink_on_drive(const struct REPARSE_DATA_BUFFER *rp,
++				  const char *target)
 +{
-+	return ((path[0] >= 'A' && path[0] <= 'Z') ||
-+		(path[0] >= 'a' && path[0] <= 'z')) &&
-+	       path[1] == ':' && (path[2] == '/' || path[2] == '\\');
++	if (rp->ReparseTag != IO_REPARSE_TAG_SYMLINK)
++		return false;
++	if (le32_to_cpu(rp->SymbolicLinkReparseBuffer.Flags) &
++	    SYMLINK_FLAG_RELATIVE)
++		return false;
++	return ntfs_path_on_drive(target);
 +}
 +
- static struct REPARSE_DATA_BUFFER *
- ntfs_create_reparse_buffer(struct ntfs_sb_info *sbi, const char *symname,
- 			   u32 size, u16 *nsize)
-@@ -1321,7 +1335,7 @@ ntfs_create_reparse_buffer(struct ntfs_sb_info *sbi, const char *symname,
- 	typeof(rp->SymbolicLinkReparseBuffer) *rs;
- 	bool is_absolute;
+ static noinline int ntfs_readlink_hlp(const struct dentry *link_de,
+ 				      struct inode *inode, char *buffer,
+ 				      int buflen)
+@@ -2368,8 +2390,13 @@ static noinline int ntfs_readlink_hlp(const struct dentry *link_de,
+ 	if (nt_path)
+ 		err = ntfs_strip_nt_prefix(buffer, err);
  
--	is_absolute = symname[0] && symname[1] == ':';
-+	is_absolute = ntfs_path_on_drive(symname);
+-	/* If this is a junction, translate the link target. */
+-	if (rp->ReparseTag == IO_REPARSE_TAG_MOUNT_POINT)
++	/*
++	 * If this is a junction, translate the link target.  With
++	 * native_symlink=rel, also that of a symlink to a path on a drive.
++	 */
++	if (rp->ReparseTag == IO_REPARSE_TAG_MOUNT_POINT ||
++	    (sbi->options->native_symlink_rel &&
++	     ntfs_symlink_on_drive(rp, buffer)))
+ 		err = ntfs_translate_junction(sb, link_de, buffer, err, buflen);
  
- 	rp = kzalloc(ntfs_reparse_bytes(2 * size + 2, is_absolute), GFP_NOFS);
- 	if (!rp)
+ out:
+diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
+index d5cc19cf4..b5ce93e3f 100644
+--- a/fs/ntfs3/ntfs_fs.h
++++ b/fs/ntfs3/ntfs_fs.h
+@@ -114,6 +114,7 @@ struct ntfs_mount_options {
+ 	unsigned delalloc : 1; /* delay allocation. */
+ 	unsigned ads : 1; /* ads support. */
+ 	unsigned ugm : 1; /* store user/group/mode in xattr. */
++	unsigned native_symlink_rel : 1; /* Translate absolute symlinks. */
+ };
+ 
+ /* Special value to unpack and deallocate. */
+diff --git a/fs/ntfs3/super.c b/fs/ntfs3/super.c
+index 29aabdc8a..09ef5ff48 100644
+--- a/fs/ntfs3/super.c
++++ b/fs/ntfs3/super.c
+@@ -259,6 +259,17 @@ static void put_mount_options_rcu(struct rcu_head *head)
+ 	put_mount_options(container_of(head, struct ntfs_mount_options, rcu));
+ }
+ 
++enum {
++	NATIVE_SYMLINK_RAW,
++	NATIVE_SYMLINK_REL,
++};
++
++static const struct constant_table ntfs_native_symlink_enums[] = {
++	{ "raw",	NATIVE_SYMLINK_RAW },
++	{ "rel",	NATIVE_SYMLINK_REL },
++	{}
++};
++
+ enum Opt {
+ 	Opt_uid,
+ 	Opt_gid,
+@@ -285,6 +296,7 @@ enum Opt {
+ 	Opt_ads_bool,
+ 	Opt_ugm,
+ 	Opt_ugm_bool,
++	Opt_native_symlink,
+ 	Opt_err,
+ };
+ 
+@@ -315,6 +327,8 @@ static const struct fs_parameter_spec ntfs_fs_parameters[] = {
+ 	fsparam_bool("ads",		Opt_ads_bool),
+ 	fsparam_flag("ugm",		Opt_ugm),
+ 	fsparam_bool("ugm",		Opt_ugm_bool),
++	fsparam_enum("native_symlink",	Opt_native_symlink,
++		     ntfs_native_symlink_enums),
+ 	{}
+ };
+ // clang-format on
+@@ -461,6 +475,9 @@ static int ntfs_fs_parse_param(struct fs_context *fc,
+ 	case Opt_ugm_bool:
+ 		opts->ugm = result.boolean;
+ 		break;
++	case Opt_native_symlink:
++		opts->native_symlink_rel = result.uint_32 == NATIVE_SYMLINK_REL;
++		break;
+ 	default:
+ 		/* Should not be here unless we forget add case. */
+ 		return -EINVAL;
+@@ -850,6 +867,8 @@ static int ntfs_show_options(struct seq_file *m, struct dentry *root)
+ 		seq_puts(m, ",delalloc");
+ 	if (opts->ads)
+ 		seq_puts(m, ",ads");
++	if (opts->native_symlink_rel)
++		seq_puts(m, ",native_symlink=rel");
+ 
+ 	return 0;
+ }
 -- 
 2.54.0 (Apple Git-157)
 
