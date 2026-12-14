@@ -1,73 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258453;
-	b=AyPtMXLbbaEs7G9a/F+MgCCOV62abTGcCSnS301zlzXupoHEyGDoQt2qW1aFIWSMcdjU
-	 PDZxwnro3+EVv44U4qfuj/no3MxXE3ZHd2HXgg9KrVwqcoEKp8/Kl2O3PAW1s/duMsilm
-	 JOIbi4Z8ikEh4y+hLsX38gPNfJH/sEZdGP2nJOUmn0Jp14u7T/BtS3j2aWQSI/3E/M+fw
-	 2HA/u1BYB0P9CsiEpY699It7Svp7iEYb5wNZzGhgP7KZ+Yxz04PK1cI+JcZSJVDz9hVR5
-	 uZJYYtyfluOuQdLGWtEXAxuPrU8+n45TZx3VH/iXevVj4oY3ZTXRLKvr8aw/hg8GXdg==
+	t=1797258543;
+	b=4mXAfftqNth59YtwNIudAe+3L+aZfSsheAuocmigCTwmVkmPS0/Jwe1OJR8foyUSJFsZ
+	 14nGLoNcthHGA092BulEv+IoxNFzwT7ibXK1z5g3ja/32uZJPd1PPRebILHn0G0PNbCTL
+	 hRdfFzXfWGiigQjcFqRzJQNkZ9KUAfyeKebmCB7pdaCsur0MuC2zNOd9Wm7eBN2ZQjTJX
+	 dFEMZzby9jgXaGfDQITtKMPi/pCU1FwcWAA6WpE5XqFm2nn0Q3DhqvykF3sfzJLzu2wFf
+	 2u03W/xnlJ2gE+6UdnThHFIi6Uoa8hEN4kKMKJZERL2KBZ7CU3xvw6lJumM8Eq2URPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258453;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=HaBwu2HWo5CPOlmXbMYYD/4o8xjSSE5jqinnAEjlLVA=;
-	b=HzWRtdPFmPiGkPlJ1ZvLStJOTOHbMBloQeE+TB8d8YD+SCLyV3keg6oGaZVD4PjLmz33
-	 dhEiFOggjWfZAqqDjcGOpdttbgv5ZLXksgZGJ5R8KL/Tg4mzjqhTEiFYfvVm19WFGpo7I
-	 nlkW8FlssttdYuMzCeh1s6l+8BpC9MiZIrKqHucA2I6DBnrAt6Yu1Nl/2B1GA/n01DrsN
-	 ncw9TU+Y/MJRQa/I1iJ8w4hyLphaH922klp0xdFO+4VXpZcc+w5vOpY49VGc7+UIlJBa/
-	 Y2RXu1kc47rQVShggh4IZe5qIaEsIzGEOGUg+iH/V0pUr8WmGJu0RwRBdPdEKhGC6pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258543;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=Dr73e+60MZOEhOzzXbX+fAr1/5RHpjSaQvawx4epJnE=;
+	b=pH22MG45ggSRGvBTCydd4NmADEvJCy+oTUTUvCAtOIDqbLGS8TM0PfB1ZkPtHlKkBirW
+	 HNzDk0L1Xfr7/g5syT/xDWCgC0Te3YZZWDy8ak3MiEgr6ldO/O8JQc3akZqe6vpxJx/eU
+	 RUPsGpRO9TA3UhNk2GJjvjKsVW6rXkzy35l8744exeAHjF0s22KTXt8+EQaffJOAwirUV
+	 n4p2ZE/CMu7ni/fJSPrj6M11+0j4Sd47j1qItjZX5njd3fRYbduU6mAvOaSITpjt8kYUu
+	 rtqiALpKt7gDiDyeRzaS29yuwRY3sivM+/7/TcJ/g5zPVllvyJza3wbGv1S2qHv7rUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ff/kmZQA";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSi31LIY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C82BA606A31D;
-	Mon, 14 Dec 2026 14:27:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E353606A31D;
+	Mon, 14 Dec 2026 14:29:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ff/kmZQA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 148621F01563;
-	Mon, 14 Dec 2026 14:27:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSi31LIY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 895F71F01565;
+	Mon, 14 Dec 2026 14:28:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797258453;
-	bh=HaBwu2HWo5CPOlmXbMYYD/4o8xjSSE5jqinnAEjlLVA=;
-	h=Date:From:To:Cc:Subject;
-	b=ff/kmZQAo9dCxv2ZxcDLqzKezblhDdRzE77IZvlFIk1bmCF+z5Z47/Q3RlNRkH7ti
-	 Zlg7gA5UDhAsfoifJcUx9hfN/nJd/NkXS25ku/U/WQF2Kw4vnpTZ9cSIVZVhJzxP8I
-	 c8MWO1zqKGOeVtxNzjKghbCbVXgfUTbe5YBBNSoSXpuFZqCG7I3Baggu0tqhY5U5Fu
-	 40DU90s2MJHsdhuzYWqY4tZIVbW37T/58bpnReuJYaxJbmC6Ltfov6kL2YrOOoAXzr
-	 V2t6HBYrbbOygkUvp2KnmEyGkwjq7mrcc+7jfFz1Ftv1lmR70JPNFP6z0XAvb45/EI
-	 O0diXRoEoh7uw==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 9FD31780043;
-	Mon, 14 Dec 2026 09:27:32 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 09:27:32 -0500
-X-ME-Sender: <xms:1Pwfa3iwpLvOXFWxwqElngCKJ0udYPuPVQJMR-Uxg2l0EQI7-t6aSw>
-    <xme:1Pwfa-3G2XWEkAoq-BmjZeanfAyAMZ1mFoIq82B5PZ3rFc43N-kgWGj6_8FD0E-wU
-    K_wlIT4m1G2yJ-PW7mPSu2Mrv-HqmLN97DUztBExd2OLiYlz2wtbLfQ>
-X-ME-Proxy-Cause: dmFkZTEnE0q5Xd3wdHETPtFZ3SmSGjQIMgvXU8cGzA3YRZsnNGkSY9EdoVUvMuGSgh6HsQ
-    l0qFq68vZHBp27i5s3kfTrlo/9CJzLvvenBky5nf7LQSENNKniKGVBTMSeCEsk12OjMz2F
-    uPOy9TpgWqI3D8y0qky0+8JVw1slfE4tJf0s6j/8ud0w2ab7TyyLTltr0AYssmDWSBrtvp
-    cS0psriRW2eF49OGSuA+qKEH9y97wPxKObpUPdjMnsLJ1P0siF7kKIZzBGhs9aP2BspLOp
-    kChLFr7LyiZykMCzGpLrzPtsUU5/lmNdm8npCvb0JCGg2HbVo6eOPUKn5M8M9TUzjGIrMl
-    exslb4VAtoSe7cQYxpdmQA9Cq5/0rkO7q9Lima3gIkkrRxTh5Eg1cUhviKrph9VNpYXGdZ
-    KqPaWa/kbICcVIZNHIbJYzWZrc2GN1RFjVht5jMJMNfbqe+T0DVXoJB24evmsmIxxNm1G8
-    bpIvZswhM66KIrnZefwT/Wj3aevtArLUsM6ejyw98teiYQwru8sf5X/uEAsSUwCM4pKM8S
-    tysQUuUk3S+TaDKY64ZYHDpjxO3W6UUp+wR8UhYDclB+5NNHpkpxtoh4f2e0DI5f7RB+G6
-    MqBbOioVwsPSHQOqTHIItMw6suSkn89sCuo7gEi6iDODHuCf0cGxNPBOGYiQ
-X-ME-Proxy: <xmx:1Pwfa1E8ox-JTosKnLUJTKAWBvzFwD95AxLeFjAZ_IC42Qezvfwy-g>
-    <xmx:1Pwfa2NHQvB_RYaQA4ho1CClJtuzOGwUT-i6e9VjfLt3NunnKIQtag>
-    <xmx:1Pwfa0JyalFaTHqHwTXxYGgQfOT00BQg7t5hFJP0wG_YqgII41cRXg>
-    <xmx:1Pwfa_9cA5tkVbiuTz52efqNN5rBPZmFBoCNi0r8f42EJPFSHfAl2Q>
-    <xmx:1PwfawHsYKshhkiyXORv7uldi7GWDkAVIFR50mL0JR0Sj0Z_-jHoo2on>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 6B47BF6008B; Mon, 14 Dec 2026 09:27:32 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797258542;
+	bh=Dr73e+60MZOEhOzzXbX+fAr1/5RHpjSaQvawx4epJnE=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=LSi31LIYlVorxe7ExEx8fiNmETEn3OGgePUcBBFiruO1dvkwDIpTelNbeFYcxA+Au
+	 j24w1CsLSMFaCEFoB2pIso6S69JVj1hHaQDdSj26j+Vx2su5Eil5lxbBB6bfp32fvT
+	 Anat3166gitcicxnZoYlAQCpQyqDctYpvpIRFoEmW7prop8/y0E/Q6CPN02M0sh0G0
+	 e2cwrOweTg4Kl81ODLSao2Q6Q3btqyYTwc0d0z9/RhhYD1lFoj67q5ow+jSY1v3s+T
+	 UUCzFHxT/OMrAJS+OZNSpmkzZ7R0xW7u8HRtG5QYnd9K4dv67AMjRfBjXBUQg5Sxhm
+	 7YXLuS0ZmvR9w==
+From: Christian Brauner <brauner@kernel.org>
+To: hch@lst.de, david@kernel.org, axboe@kernel.dk, 
+ akpm@linux-foundation.org, viro@zeniv.linux.org.uk, 
+ Naman Jain <namjain@linux.microsoft.com>
+Cc: osalvador@suse.de, logang@deltatee.com, leon@kernel.org, 
+ kbusch@kernel.org, ssengar@linux.microsoft.com, linux-block@vger.kernel.org, 
+ linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261203084315.3776182-1-namjain@linux.microsoft.com>
+References: <20261203084315.3776182-1-namjain@linux.microsoft.com>
+Subject: Re: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec
+ extraction
+Message-Id: <20261214-altglas-stock-erzfeind-2ceb222d4c2e@brauner>
+Date: Mon, 14 Dec 2026 15:28:57 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -77,78 +63,39 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AvVVN66ni9b3
-Date: Mon, 14 Dec 2026 09:27:12 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "David Hildenbrand" <david@kernel.org>, linux-mm@kvack.org
-Cc: "Andrew Morton" <akpm@linux-foundation.org>,
- "John Hubbard" <jhubbard@nvidia.com>, "Jason Gunthorpe" <jgg@nvidia.com>,
- "Peter Xu" <peterx@redhat.com>, "Mike Rapoport" <rppt@kernel.org>,
- "Christoph Hellwig" <hch@lst.de>, "Carlos Maiolino" <cem@kernel.org>,
- linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
-Message-Id: <20261214091555.2661-1-mason@kernel.org>
-Subject: [PATCH] mm/gup: don't return -EAGAIN to a killed task
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
 
-XFS writes data to the wrong offset or spins a CPU if a task is killed
-while its direct write waits for the mmap_lock.
+On Thu, 03 Dec 2026 08:43:15 +0000, Naman Jain wrote:
+> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
+> in a single bio") made bio_add_page() reject pages from different
+> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
+> with compatible DMA mapping requirements.
+> 
+> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
+> compatible zone device pages") allows these pages in separate bvecs.
+> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
+> prevents physically contiguous bvecs from different pgmaps from being
+> merged into one segment.
+> 
+> [...]
 
-__get_user_pages_locked() returns -EAGAIN if a fatal signal interrupts
-its initial wait for the lock. XFS retries a blocking write on -EAGAIN,
-so it spins while another task holds the lock. If part of the buffer was
-already written and GUP-fast can now pin the rest, the retry puts the
-rest at the original file offset.
+Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.misc branch should appear in linux-next soon.
 
-The fix used here is to return -EINTR, as GUP does elsewhere for a fatal
-signal.
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-Without "iomap: don't report -EINTR from direct I/O to fserror", iomap
-reports this -EINTR to fanotify, as it already does with GUP's others.
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
-Fixes: b2a72dff85fa ("mm/gup: have internal functions get the mmap_read_lock()")
-Suggested-by: Christoph Hellwig <hch@lst.de>
-Suggested-by: John Hubbard <jhubbard@nvidia.com>
-Signed-off-by: Chris Mason <mason@kernel.org>
----
-This is an AI generated fix, on top of v7.4-rc7.  John sketched the same
-change here:
-https://lore.kernel.org/all/9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com/
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
 
-XFS used to only retry unaligned writes like this, but since v7.4-rc6 it
-retries aligned ones too.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.misc
 
-It looks like no caller needs the -EAGAIN.  For example, KVM handles
-both errors the same way, and io_uring now fails the request instead of
-queueing it again.
+[1/1] iov_iter: Allow DMA-compatible device pages in bvec extraction
+      https://git.kernel.org/vfs/vfs/c/f66bc2d09e4f
 
-The iomap patch is here:
-https://lore.kernel.org/all/20261214091555.2643-1-mason@kernel.org/
-
- mm/gup.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/mm/gup.c b/mm/gup.c
-index 7605da0e06d8d..b87bfbd1a634c 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -1679,7 +1679,7 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
- 	 */
- 	if (!*locked) {
- 		if (mmap_read_lock_killable(mm))
--			return -EAGAIN;
-+			return -EINTR;
- 		must_unlock = true;
- 		*locked = 1;
- 	}
-@@ -2013,7 +2013,7 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
- 	 */
- 	if (!*locked) {
- 		if (mmap_read_lock_killable(mm))
--			return -EAGAIN;
-+			return -EINTR;
- 		must_unlock = true;
- 		*locked = 1;
- 	}
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
