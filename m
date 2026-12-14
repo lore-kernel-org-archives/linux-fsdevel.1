@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797252390;
-	b=gygIz6tcZ1oDmbpOJz56Z48FCxuj9CZ30lSoB51x0+4C4M350BsefQlIwIWE+U7NbVaw
-	 P03KUA0TKkaQog8jhnUG/PAFc0/TdOcYrV8K+Mtneqy4HgRgt12hguHFs8g6VFbJbRxlH
-	 btMe8qd7Zj+4mzXl0TTRyHMx1PnqEpiX0vH52MjRoQPpKXfKM9irDrrpgTq1mm2ENKb0Z
-	 ma7nZN1B4cqix7oaaXls505Ax3se5D4z0RpKZGCq/n7pJJiPbF3JPuOJigeElC7AGXGq9
-	 mef9Vu9+ayLil1IZn9AzTkh3W9yFXrXOalvH0Vq4ibZyCVQ+4V7iJxbJ6As04HwevzQ==
+	t=1797252557;
+	b=i+XxwAdNph6UmYs8CJHW+Cz6vUxuedBg2773cbfvJtSGUV1eyozbpbcasqoqWD1yPkK/
+	 3w1ApjG+u8yK7uHWufqsIlBCQ5qfpo1nSgAMF43uX85UABJ6oo69hRnGOpm+F3dH30yN1
+	 xrPLCHQWm+IRZy5U/mhV1Ov6iHBp+rGPoYoRjk9N21vBXB10GEdhrD+/6hkLOQxR9Pact
+	 uHdUPAwrBhXaj8flWWO8oXNAR96ne+Szk2u/StB8eeDyPeXEmE03XQych1Ur8lrXO234Q
+	 /QUKLLYrswLQSRjR/Ij3x9nkv6xAnW/WQx3ffaYPqLv8yLQM+fFk3EwVVqL/SzdmEyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797252390;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0fwLITvMRzRQhZoIUceiliqlbt4fJ8FQIJ8u0bvLYgY=;
-	b=VPLCVauIC42CPmosQrgKC30TzXQD2TqLRXcHQh0GkK3sMeF62Ft4OnaARkBzFPFuF7oa
-	 JRjm4LWPF/THNDskUx5lpefnYxOTZS3fpYb47h4iRyM7Vhpvk6xiOhVAlRq/Osh312yY+
-	 99nQsl+JuOjMrBkHCdX4pcYyt8F3CnvpYf8iXhJs5ev0jse9LvwUYvC9Yr1WR+U9XgwKh
-	 8dR7TeBDxzmzrcI4yo4VuARuLSAv8wBOc/KusTw4g94zYxhwuh7NFwtx1Pk4dCKDUB0Qi
-	 RJUK139JMb+ZWGHZuBQb7HRxxCV9lh7Cyk/N0yF1vf0bCsIk8Ksg0uU7uZN4dwuIjRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797252557;
+	h=DMARC-Filter:DKIM-Signature:To:Message-Id:Content-Type:Cc:Date:
+	 X-Mailer:X-Original-From:X-Lms-Return-Path:Subject:
+	 Content-Transfer-Encoding:From:Mime-Version;
+	bh=C5+xXPbsUHCXHfGNyDMjT37yLZoo6XFh83uu25G1hO4=;
+	b=cQax3TbYv9ddFjZKwkXYqWlxI/FNJsiE+oGcfQ6NdjS68vsNZ22Y9N4Vf800BesW9f++
+	 OiEpT3ieCTBsH010y3e5qpkcQT9b5uzNdfBGFmlcnkk3yeyzdCIFM4C3e3ZUTZdzFJiWg
+	 jKLmOLbgvuKKttdqanbiRkk7eRM0yhTD3A7iLTSaPyEXuUobup4UhpW5kCrsAW0uA5H5+
+	 bVNtSVtqCf6wqkv+O39cYsqr7wL9vrDCNIUqXP2psJ0relPPZMK3E7ohaZmAE4XrzUU5M
+	 BP7fWqrHJQdV6Q+Tt3B0gXpdiWQyKtOkBj/iEXplgV1JX61pw9IOKdm/R5fQgI/7sYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDivPYJF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Lys6kbxf;
+	arc=none smtp.remote-ip=209.127.231.114
+Received: from va-2-114.ptr.blmpb.com (va-2-114.ptr.blmpb.com [209.127.231.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8F5606A31D;
-	Mon, 14 Dec 2026 12:46:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCD06606A327
+	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 12:49:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCD06606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDivPYJF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B16B1F00936;
-	Mon, 14 Dec 2026 12:46:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797252390;
-	bh=0fwLITvMRzRQhZoIUceiliqlbt4fJ8FQIJ8u0bvLYgY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oDivPYJFFLCXw/uw73UP14h0rlzfRbWVtNBXSnswuwJkStnsnV3wTpRMGepEHPcp4
-	 HRGoAT7ShgYQfFh1/MVYCZXcq5PMdmUEwKsEZSFjUs49aK1Arc3Bbb1n/SZ8xbNQ/i
-	 3i2X0bgtPZB24ZR844sl3cjZgyqW0cK2YgVHyqK3lL76eQqwhtGKirgXkl9iMi748l
-	 sfNzc1kVDtGwHGDCsQ+Wz7Wl0bIFsIzJLGaAvNpA0SWjzkgGdC4ZaPhPnTQEpS+cCp
-	 89TrwKKjPJbmr6rW1WCMVzltXGjkqXMcOGXDpHtmWEhbqt6tGDeMyC1IFv09uhPX/I
-	 ArRO44o62omFw==
-Date: Mon, 14 Dec 2026 13:46:26 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Jiayi Zhang <zhangjiayi1014@gmail.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>
-Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	syzbot+76819c64ceed92d01ea7@syzkaller.appspotmail.com, syzkaller-bugs@googlegroups.com
-Subject: Re: [PATCH] pipe: annotate lockless accesses to pipe->readers and
- pipe->writers
-Message-ID: <20261214-zugreifen-truthahn-zeitmanagement-02ab306adf6e@brauner>
-References: <20261202175830.4135657-1-zhangjiayi1014@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Lys6kbxf
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797252551; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=C5+xXPbsUHCXHfGNyDMjT37yLZoo6XFh83uu25G1hO4=;
+ b=Lys6kbxfy8lyz+YFxgfb6ol/h1foWRlCUWGOzMvqjump29t2cS6xwuckmYI5NUrU2o6f4e
+ tYcGZgTjOIMPx5NKaMWtNf9a43drSorgvlp+R+ZygLB1zhwN4VA7rP2DrCS0TLSQP3A6wX
+ 3kXoT5G51nKNzGis2EqH8hoOiewBwRtUzpqxKO5oNNhb9LZmlGxaAOVuIS3hzZwdE/6BxQ
+ kuBCaEg24SWYmhuQDDPL65YpmV6sYnv017GoDUznFcyBzFTC9yygctgIWNM9TZcRaAtbfL
+ Z3Q5c/R4XUyZsPcOqKz/TSNLS+48VfPFALLWGDd0Me0UBKQ7MKbycXcOtaQ/pw==
+To: "Christian Brauner" <brauner@kernel.org>, "Jan Kara" <jack@suse.cz>, 
+	"Tejun Heo" <tj@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>
+Message-Id: <20261214124906.60735-1-zhujia.zj@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+Cc: <linux-fsdevel@vger.kernel.org>, <cgroups@vger.kernel.org>, 
+	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>, 
+	"Jia Zhu" <zhujia.zj@bytedance.com>
+Date: Mon, 14 Dec 2026 20:49:06 +0800
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
+X-Lms-Return-Path: <lba+26b1fe5c5+626cc5+vger.kernel.org+zhujia.zj@bytedance.com>
+Subject: [PATCH] writeback: yield wb_switch_rwsem in process_inode_switch_wbs()
+Content-Transfer-Encoding: 7bit
+From: "Jia Zhu" <zhujia.zj@bytedance.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -57,19 +65,122 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261202175830.4135657-1-zhangjiayi1014@gmail.com>
+Mime-Version: 1.0
 
-On Wed, Dec 02, 2026 at 05:58:30PM +0000, Jiayi Zhang wrote:
-> pipe->head and pipe->tail follow the same pattern: more than 15 plain
-> stores in fs/pipe.c, fs/splice.c and fs/fuse/dev.c against
-> READ_ONCE(pipe->head_tail). This patch does not change them; I can
-> annotate them in a separate patch if that is wanted. pipe->w_counter,
-> read in the same pipe_poll() condition, is also left as it is.
+process_inode_switch_wbs() holds bdi->wb_switch_rwsem for read across an
+entire isw batch, keeping it held across mid-loop cond_resched() and any
+preemption between unlocking the wb list_locks and up_read().
 
-I have a bigger rework of the pipe locking coming that should also take
-care of all of this. Thanks for the analysis though!
+On busy storage/container colocation and short-lived container hosts, a
+batch of up to 126 inodes with many dirty folios can be rescheduled or
+preempted repeatedly while scanning i_pages. The accumulated runqueue
+delays keep wb_switch_rwsem held for seconds, or even trigger hung-task
+warnings under heavy CPU contention, stalling sync_inodes_sb() writers,
+subsequent switch workers, and cgroup_writeback_umount().
 
+When need_resched() is set with inodes remaining, break out of the loop,
+drop both list_locks and wb_switch_rwsem under preempt_disable(),
+finalize the processed chunk, and cond_resched() before resuming.
+
+4-vCPU KVM (PREEMPT_LAZY, 8 ms dm-delay, 8 CPU hogs, 10 ms syncfs):
+
+                                        Before           After
+  sched_switch holding read lock            49               0
+  wb_switch_rwsem hold p99/max   5.9 / 12.8 ms    0.7 / 1.6 ms
+  sync_inodes_sb() wait p99/max  3.0 / 17.3 ms        3 / 3 us
+
+Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
+---
+ fs/fs-writeback.c | 44 ++++++++++++++++++++++++++------------------
+ 1 file changed, 26 insertions(+), 18 deletions(-)
+
+diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
+index 15260cf2a29b0..1f6da3b9eeaed 100644
+--- a/fs/fs-writeback.c
++++ b/fs/fs-writeback.c
+@@ -524,17 +524,14 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
+ {
+ 	struct backing_dev_info *bdi = inode_to_bdi(isw->inodes[0]);
+ 	struct bdi_writeback *old_wb = isw->inodes[0]->i_wb;
+-	unsigned long nr_switched = 0;
+-	struct inode **inodep;
++	struct inode **inodep = isw->inodes;
++	struct inode **donep = isw->inodes;
++	unsigned long nr_switched;
+ 
+ 	/*
+ 	 * If @inode switches cgwb membership while sync_inodes_sb() is
+ 	 * being issued, sync_inodes_sb() might miss it.  Synchronize.
+-	 */
+-	down_read(&bdi->wb_switch_rwsem);
+-
+-	inodep = isw->inodes;
+-	/*
++	 *
+ 	 * By the time control reaches here, RCU grace period has passed
+ 	 * since I_WB_SWITCH assertion and all wb stat update transactions
+ 	 * between unlocked_inode_to_wb_begin/end() are guaranteed to be
+@@ -544,7 +541,10 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
+ 	 * gives us exclusion against all wb related operations on @inode
+ 	 * including IO list manipulations and stat updates.
+ 	 */
+-relock:
++again:
++	nr_switched = 0;
++	down_read(&bdi->wb_switch_rwsem);
++
+ 	if (old_wb < new_wb) {
+ 		spin_lock(&old_wb->list_lock);
+ 		spin_lock_nested(&new_wb->list_lock, SINGLE_DEPTH_NESTING);
+@@ -558,31 +558,39 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
+ 		if (inode_do_switch_wbs(*inodep, old_wb, new_wb))
+ 			nr_switched++;
+ 		inodep++;
+-		if (*inodep && need_resched()) {
+-			spin_unlock(&new_wb->list_lock);
+-			spin_unlock(&old_wb->list_lock);
+-			cond_resched();
+-			goto relock;
+-		}
++		if (*inodep && need_resched())
++			break;
+ 	}
+ 
+ 	wb_io_lists_depopulated(old_wb);
++	/*
++	 * Release wb_switch_rwsem before enabling preemption so a pending
++	 * reschedule on spin_unlock() does not preempt us with the read lock
++	 * still held.
++	 */
++	preempt_disable();
+ 	spin_unlock(&new_wb->list_lock);
+ 	spin_unlock(&old_wb->list_lock);
+-
+ 	up_read(&bdi->wb_switch_rwsem);
++	preempt_enable();
+ 
+ 	if (nr_switched) {
+ 		wb_wakeup(new_wb);
+ 		wb_put_many(old_wb, nr_switched);
+ 	}
+ 
+-	for (inodep = isw->inodes; *inodep; inodep++) {
+-		struct super_block *sb = (*inodep)->i_sb;
++	for (; donep < inodep; donep++) {
++		struct super_block *sb = (*donep)->i_sb;
+ 
+-		iput(*inodep);
++		iput(*donep);
+ 		cgroup_writeback_unpin(sb);
+ 	}
++
++	if (*inodep) {
++		cond_resched();
++		goto again;
++	}
++
+ 	wb_put(new_wb);
+ 	kfree(isw);
+ 	atomic_dec(&isw_nr_in_flight);
 -- 
+2.39.5 (Apple Git-154)
