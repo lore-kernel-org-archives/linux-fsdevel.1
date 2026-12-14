@@ -1,46 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237293;
-	b=5t1ZNMPOvXatoo+fNtHMp2KFR+9mFj8Mvf1l3LylvuaWuNl1dG1HNprb0s7fqW0tQ+xN
-	 /2BSIJDF4Jr5flnh45n0wzp3JQ7L2ULycIdKTRWd0KnvsKRfuxi11agwbfCocoF+csLXb
-	 HtKjg4VlTwmr25gCa09h//4zMshGjCQdXR2Ku9jUilbg9vvxpCBcpMTt/EX/4UrWrEGth
-	 A+1v/M0/K0E6XKEJytegDZU+fGaNDttIKW79F6vnAsWjPN42CXa6dsguZiMBsOQbKiHov
-	 Oq2CBlCqvGVKG5DEX6J6fz7ivD9joWujTDkbBptYO9p8otE11ogZSPqoq1akJ45Klhg==
+	t=1797237784;
+	b=koTE/2IQsZHyxBXRWH6aJJVyVprjPPP9+s83EkYQCBXOcrg5beCaUuWYyLh1ykjbCzw6
+	 DtlJtLF1hlU3LfCamnID40E4uvLHBf2ytXe80v/FHGxuX9T2cMU+Jg2D1LTgPqIcdC75z
+	 udr8JggyAUXaGGgzR0cJXIJ1GPh3qxsI9mz9Hbhw3FgU7DIUh7j1aRi3AwCPx6O0lfj8S
+	 g1EllFPBliqfQ3MHxP02OtygGHlWbI8XnlTRkrq4Z4ZWWYZ95wIkm0f2P8MDJDRvB+Kbr
+	 K1QPOzIDGFSoxlAHK/SKwiJjm9NfoJE3YuUvoY4nFyrIFsU0gHquwH0qBBUC4oTICTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237293;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=rKI/wO+6P3GMICD/xcgqyOIXoHuCbngTqz417NmVv08=;
-	b=LsMYuTgqydzYuE0uI0xJFJCEPv13xvtjNMLmwbIi/BatYoi7i+k+HC+0FtU07pw1FGiM
-	 Iyyaui5OOzem3Y0fUdO9lDZEpuGx+GF/fv7UKZeju9qE5x1UUiKteFowf4XbTOKcgNshf
-	 hM94JmyLG3spinoaNCJ8XLfERyeTyC8Ucru4rGJtlmwLAdGEoRH2tiQYsqpj6T+UxEf5L
-	 e0mYTI+1FXHPPG3dhF69iMfvV3nKd5A8MqKNG4MZ52t9vHTOUDQJKvmXZQhzXUYqo3agt
-	 H9+uHUDHzx/haYJCla0n08idzN2HMFdrw4kQTDjjQ4iZgcFr2/nd9sMo83eSH3ORSfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237784;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=vkEPOuTr5RUTP7jOuN/5MQAgo/a46DKiUuxwbkRFcv4=;
+	b=fKXZRZEpq1otdA2i0j5unMNlzIPV52zxXIQTCgjehLF+zaN9mPB1jazTcABwGAVBadm6
+	 Xh2YrvMGt6fAT0ZUI/sl6jbq+ax7T5FmriVi+X33e0baFd2J/VhJG8KwfMy14J7jJM9/0
+	 Sc05m/wTNMc3mwTpBX7/QLM2zJDW5KP5HGAaN9kYE6cRcvT5+roPDufUDkgY96a7xGL/l
+	 0/QgaVEenig5EmU48zbbizq0PM1mc3vBcgN7+DiEzni5DcQt9wuDzycaHIoLO+BQY5s41
+	 /xLf69HCMibXzxsE5dPc7gE2T0t9ehagsDNwxelbQdnxarwNxNCXVqmaU/t6Q4k/Ekg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGqGwCGP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F51606A31D;
-	Mon, 14 Dec 2026 08:34:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0F51606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id A0A1668C7B; Mon, 14 Dec 2026 09:34:48 +0100 (CET)
-Date: Mon, 14 Dec 2026 09:34:48 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Christian Brauner <brauner@kernel.org>
-Cc: hch@lst.de, djwong@kernel.org, dgc@kernel.org, cem@kernel.org,
-	jack@suse.cz, hans.holmberg@wdc.com,
-	Kanchan Joshi <joshi.k@samsung.com>, linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, anuj20.g@samsung.com,
-	gost.dev@samsung.com
-Subject: Re: [PATCH v8 0/9] write streams and xfs support
-Message-ID: <20261214083448.GA9610@lst.de>
-References: <20261125083313.106334-1-joshi.k@samsung.com> <20261211-werten-distribuieren-sagte-71f8def036c1@brauner>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C6C606A31D;
+	Mon, 14 Dec 2026 08:43:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGqGwCGP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C51221F00936;
+	Mon, 14 Dec 2026 08:43:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797237784;
+	bh=vkEPOuTr5RUTP7jOuN/5MQAgo/a46DKiUuxwbkRFcv4=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=dGqGwCGPQGlc8ZjRjeM081TlWRWsoaYF0/LzFU056wgSWyQwuD39Krhh6s4ol19Aq
+	 6M6g5ZqFsWf6A3+NFMu1ulKbRv3uuILrPnHZD+UvPp8CL/85zJSy31Ft7Oox7XpUQ8
+	 dI85O8zTiQfPSYOhwW5oiHLFWFcnFFhnk9/Se3DKgVsz4KHNibB555eLMnwTnHvoAN
+	 b8Qjp13+D4OoklihdFaoD1rAcIGCsXpfl9u5hWOn8N1CKs8lDyRLRcUyOCIdB+pMq6
+	 UDNjCjSQHQkyTvZ30pAL0Oxg6xXm36NHMFwDMjJNxShhr91KJMhM7NKS6Zi1yMEClK
+	 tUgms48xEDCgA==
+From: Christian Brauner <brauner@kernel.org>
+To: code@tyhicks.com, Alexander Mikhalitsyn <alex@amutable.com>
+Cc: ecryptfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ =?utf-8?q?Frank_Hsiao_=E8=95=AD=E6=B3=95=E5=AE=A3?= <frankhsiao@qnap.com>, 
+ Thorsten Blum <blum@kernel.org>, linux-kernel@vger.kernel.org
+In-Reply-To: <20261124195315.105369-1-alex@amutable.com>
+References: <20261124195315.105369-1-alex@amutable.com>
+Subject: Re: [PATCH] ecryptfs: refuse pseudo filesystems as a source
+Message-Id: <20261214-belustigen-jenseits-ansichten-a7c039ab0604@brauner>
+Date: Mon, 14 Dec 2026 09:43:00 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -50,16 +59,30 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-werten-distribuieren-sagte-71f8def036c1@brauner>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
 
-On Fri, Dec 11, 2026 at 05:29:01PM +0100, Christian Brauner wrote:
-> I've taken this now but I looked through it and the xfs bits are missing Acks?
-> Christoph?
+On Tue, 24 Nov 2026 20:53:14 +0100, Alexander Mikhalitsyn wrote:
+> We shouldn't allow pseudo filesystems to be used as a data layer
+> for ecryptfs the same way as we have forbidden this in many other
+> places like loop, erofs, nvmet and acct [1].
 
-Please don't rush it in.  There's still outstanding issues form Hans'
-review, the zoned xfs bits are missing and I really need to do a proper
-review which I won't be able to rush in this week.
+Applied to the vfs-7.5.lookup branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.lookup branch should appear in linux-next soon.
+
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
+
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.lookup
+
+[1/1] ecryptfs: refuse pseudo filesystems as a source
+      https://git.kernel.org/vfs/vfs/c/b995f0935b59
 
