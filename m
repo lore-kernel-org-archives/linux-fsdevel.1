@@ -1,61 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797288310;
-	b=YSmTs7wDuhqU0Y404lpRBf2E/cxntrQ7OXdJLQQc6kJTorSZpfffkuL35ZtTKvZmdloY
-	 fMiXwf+x0l/Pn0xuCDCUp6lGsvbSN3tIcXoCC1+NxJjMe22c4RAeSzT9zFbyE1BmcBAry
-	 IymQmXcqLxqfxcbWG+bNJP1u7s8vb252/ulw2vgQc28vsyjBftKlfe4x1JrvYw46O4m+q
-	 u+bYBCl69qkuxlFXODOpEdDlfhOZdGgTXEP3z30uQZ1TNejXa01Ndx2CNxqDW0M2utGWc
-	 fU4eyyfVJggwRyKJxwohPZItHlzzH+pv8clpEL9+7rR7SJ0vpKzrFv4T8+i/dH293aQ==
+	t=1797288995;
+	b=GtQYWAlfP+qgawx+FALuHB9/pmUb583F3Vj+RG323C5ZLFfPjxuiHLABKHgqyNS/UV3e
+	 beW7JdWsE05xFzkOJjVOATTDdHfClaGtmmkzdg15Czy/yQ5iNNCC+F2K4eOVhvlmMaBao
+	 Qm4auUw8S+frhBZhBdy6i8DOSLj/g2/LpPlKWD26yqs1ofDwNvJuZwz5tseAOZ9R4wTQg
+	 ecJhqhYCXOTL8MFSiHZh7FqzRJGpTzfEJ/PIg1ys1wjkimH+GNU8nj/G5AV59F/05K1Iw
+	 KruwvSqwceTu8SZdur2Szvj8jhZBgEPXx7zMkZWGaSHrm/x326FqJdvVbrpoefMsWmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288310;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=f5Ht1XW8bTYirImQgwVmYdb5RzlNebDlHMHBamYcK1o=;
-	b=SUDY3XMAklCVaisxqLIqrqfXehYIY7tiNGTlHcul2KedEL3OfvDr8hRMBW5udcccfUnb
-	 93qway6EN9L7LJVZM7wqRMROktM7GEQa2DQgmcsbKHOr7U2l31j+R8dDCuWPZZGfj1zD8
-	 PL7hbpvhNj/iptG2GBd42h7kxoVtc32EuhtPtgNmPZ3JAhAVG/hNelSVeri1Unh6h5Imy
-	 SxLNnqioHi0PUsTR6aNajAE4fETvIyGetWuZMmFEiiMv/NALNaKd3QAc4HRD36giLYO9w
-	 qGigWd2a0Z42AOYR75juKuCXn6xo8QOyvNLrmFOezP7ZNuRpwtZ/12u8A8kdsHlj2sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797288995;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=AgvCbtlT8YMrABaKK2KwpqFp+7SmhowFFWB9k0k7usw=;
+	b=ejXWT0zR1iWIJf0ZzJH8ChVk4TS7RRSJh6TtZyWEPVgJTki2gKZQDbp/ocfDuJ6FuzrE
+	 uPm0OkWTZmtZhjhXcYVlpxqwQ8oK6e4HWgl6R8mkEwIWQi+Ie3XPrdaun3KdgybgpA0ZG
+	 RRXFL/eMr1bd/KECuXWozibCgYyhq6otKJb9Ygtyehcv1ADjt6QaaUy648Rsw+6Na3uLL
+	 gfZRO6XVuC8asrz1E1M6XwHMId7H2QboH0h4+zlvkBysnkI6I3TE/1MEiaJQ7oQfmIhqg
+	 QrG8eJ/xz/l5AKVhE7Pz6Xz4ShGNsyvky14Rm1M/AjG2wMmk3Or7h/YOwCQ5PFw4iNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gpk6UTmk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zmn6P0U2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02194606A31D;
-	Mon, 14 Dec 2026 22:45:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1017606A31D;
+	Mon, 14 Dec 2026 22:56:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gpk6UTmk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96C521F00936;
-	Mon, 14 Dec 2026 22:45:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zmn6P0U2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 751E11F01564;
+	Mon, 14 Dec 2026 22:56:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797288309;
-	bh=f5Ht1XW8bTYirImQgwVmYdb5RzlNebDlHMHBamYcK1o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Gpk6UTmkdBzr6vLOeKulls9JLiTx6W9sMcKucTYEzLBFgz1rmJyjunbyPnIr9drbv
-	 Bu4TZn/UgaHx5HjuyuTEPiG9XKiPCKVRpEzJwa8wjdlbEi0JaDY214Hjijnp5yP+zn
-	 8oIuiLv8096ZvypUd5GsagidmddXYG3YmwOXIt5q8v1/Onz9CJH1EyhvGH5OX8BVc2
-	 G+xETMG/95EgvNO+kB/4jQQuUXlWNrHd+o8GU4W+/LCoULQ/9ePxSPe+s1TYZ1cWJW
-	 s1Gk/kGHbyOdpcHs3fdzjBoPqXEQsI9G/dSr6ScekJ0fnkLlSfFE8pilGbofjwYe9Q
-	 4nQNfdcHpJSog==
-Date: Mon, 14 Dec 2026 23:45:03 +0100
+	s=k20260515; t=1797288995;
+	bh=AgvCbtlT8YMrABaKK2KwpqFp+7SmhowFFWB9k0k7usw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=Zmn6P0U2ecX5wi0g5btRy/iInUWhCQmcBdxCVtbxbavTJMFe7CKJE+qsmibRi4Qtd
+	 fKpx/CKWXbdEEqdnS+c1q0g7WV7bON5tgH+l/G2fvK7dnUhfs9Py2sgD+qxUbNlqKG
+	 V4WC9jpOdT4e+1fISsX444m/nyrUAjwFgdov+e66za+pISfCokCctUurHr+fBhi4jg
+	 jJlGnCCbAVsbwRszVIqK9Mmim2UzqPCAelTFbTjGG9BIWLQFuoO0u+Zbn8Xo3qKItD
+	 1J2r/cfP+wNUmgT7fpukeDlFA+zdmP1mWHxn7uE9hwv020ES64IoBmLdIEBs9Fd1SQ
+	 Ac/tTzND1LgLg==
 From: Christian Brauner <brauner@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
-	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
-	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
-	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
-Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
- locks
-Message-ID: <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
- <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
- <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
+Date: Mon, 14 Dec 2026 23:56:05 +0100
+Subject: [PATCH 1/6] fs: update outdated struct file comments
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -65,33 +52,90 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-work-fmode-cleanups-v1-1-5ca8e0129dc6@kernel.org>
+References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
+In-Reply-To: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: Christoph Hellwig <hch@lst.de>, Jan Kara <jack@suse.cz>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Amir Goldstein <amir73il@gmail.com>, Jeff Layton <jlayton@kernel.org>, 
+ Chuck Lever <cel@kernel.org>, linux-nfs@vger.kernel.org, 
+ linux-block@vger.kernel.org, linux-mm@kvack.org, 
+ Linus Torvalds <torvalds@linux-foundation.org>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1925; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=5tth0Pgc79s/4+XrIlIQcKoJuKlMJC/ss+gjMxJlvP8=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIHQR6ZeI2HSDV6HU6XU8lCCybDIEdP7zArvJn
+ 6DG8iEZTP2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayB0EQAKCRCOsFbVPuyx
+ LZRsD/9ro9wtt7ecRVfk3ZNtfT9uJAj1wNM+OnM+aE5J8vHPwa37xTcrkrRErOT65hkjRuDWn4x
+ +FAYd4KH9JG1NMBE/qU5A6IKCV01Ap6fx0foIT97oJm4mhFY19VzNdIjohlCM4fvslRwJNlCsV3
+ PBIQ6GyH/AXovVTXr4UVsgnbtOkwmBfUme45TmTAYTKS1IsKmkDNMrr/Z+4w5f88+7YFTqU5EyX
+ V/wlsEXPKjoWj8oxWin614/dZpBd/wnNcJ5scBSwzZ9Oh2qc284w/9fASpkzZ0b1RBvyVq0Zpmk
+ lgtKh8JCYjibTQwLl0pgkBQw3thTcIUzmeAg53bHCi/lzWxjWVe0anLX87yRrQldzGLQoDELK2m
+ ywQnEiVke8lnShmr12XI5jx7YFpb7l6rHo47yk9p8eWdsGK4naIMiMKkZt6fMezw5UqYXVV8riH
+ 8iQLhi4VdpxYIU3OL1oUT25FM5HIABBsNfYZtrbEqysZPo9eHFDOecU6AJ3uTfC+km65vjkXA9q
+ bqGPHH7R/5m1FaOdds5GGRugJ0xhJQ0MXI8fQ2TGap2Wm2kYvFksp6n0yLEQ7cR5Ca+hPSGfJIw
+ Ynbi8lfd8ics3pvXTKLmj5Hb+fOX9v7aGG3NXySAjvAb964tktfz3sefwT8diFG45thnzJT65dw
+ bVLd3fZq/ffFbLg==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-On Mon, Dec 14, 2026 at 02:26:43PM -0800, Linus Torvalds wrote:
-> On Mon, 14 Dec 2026 at 12:53, Christian Brauner <brauner@kernel.org> wrote:
-> >
-> > It would be great if we could get this. But I have zero idea how likely
-> > it is that this gets done in a workable state in a reasonable amount of
-> > time and I'm swamped enough as it is.
-> 
-> I've wanted a "specialized cscope for the kernel that knows to follow
-> indirect branches" anyway.
-> 
-> Something that is more of a text grepping tool than a compiler, so
-> that it generates call chain graphs that are independent of
-> architecture and config options.
-> 
-> I asked claude to prototype something, with your "user copies under
-> namespace_sem" as a first hacky trial.
-> 
-> I'm expressly limiting it to our normal "operation structures" kind of
-> model for indirect branches: not trying to do anything truly generic,
-> but something that recognizes our common "VFS function pointer" kind
-> of patterns.
-> 
-> No guarantees. But I feel this is the perfect kind of thing for our
-> automated overlords to help with before they kill us all.
+The comments marking the cachelines in struct file are outdated. Commit
+11068e0b64cb ("fs: remove f_version") shrunk struct file to 184 bytes
+and commit 25500ba7e77c ("locking/mutex: Remove the list_head from
+struct mutex") shrunk f_pos_lock by another 8 bytes. So f_wb_err and
+f_sb_err are in cacheline 1 now and struct file ends at 176 bytes, not
+at 192 bytes.
 
-Great, if you're doing this I'm all here for it.
+While at it, add a comment for FMODE_* bits 30 and 31. Commit
+210a03c9d51a ("fs: claw back a few FMODE_* bits") freed them up but
+didn't add a comment for them. So it looks like bit 8 is the only free
+bit left.
+
+No functional changes.
+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ include/linux/fs.h | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 0b638cb096e5..352fb2c31471 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -190,6 +190,8 @@ typedef int (dio_iodone_t)(struct kiocb *iocb, loff_t offset,
+ /* File does not contribute to nr_files count */
+ #define FMODE_NOACCOUNT		((__force fmode_t)(1 << 29))
+ 
++/* FMODE_* bits 30 to 31 */
++
+ /*
+  * The two FMODE_NONOTIFY* define which fsnotify events should not be generated
+  * for an open file. These are the possible values of
+@@ -1283,9 +1285,9 @@ struct file {
+ #ifdef CONFIG_SECURITY
+ 	void				*f_security;
+ #endif
+-	/* --- cacheline 2 boundary (128 bytes) --- */
+ 	errseq_t			f_wb_err;
+ 	errseq_t			f_sb_err;
++	/* --- cacheline 2 boundary (128 bytes) --- */
+ #ifdef CONFIG_EPOLL
+ 	struct hlist_head		*f_ep;
+ #endif
+@@ -1296,7 +1298,7 @@ struct file {
+ 		freeptr_t		f_freeptr;
+ 	};
+ 	file_ref_t			f_ref;
+-	/* --- cacheline 3 boundary (192 bytes) --- */
++	/* --- 176 bytes, 16 bytes left before cacheline 3 (192 bytes) --- */
+ } __randomize_layout
+   __attribute__((aligned(4)));	/* lest something weird decides that 2 is OK */
+ 
+
+-- 
+2.53.0
+
