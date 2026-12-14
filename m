@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280880;
-	b=43G3R8Yf21+d4t4NeIvg43VKPg1tQw1sdzC+gTV4tHzHCBMTaTTg7Lnpmsns6zcM2XNc
-	 ek/CQgUUS8PwTGR9ApEOFg2VsI5JTqllSjsNha1+abue6lvIBJXZHFsPNzMzqmBSRWTuh
-	 P7NLjgdVpbwzAhw91RJDIxXSlhoMTI1Zn+YylPt9W9QmYDPF06SzPxoxe3MgQDDAisjS8
-	 36bYJksMthpZcJyMPqHtTYBpJpWS1OQmZjumzLxz0HA6htNJeeLvMmB3hTtKIoLFAp8Im
-	 0Usr5Vp0eIGOHUcSIyB3YHtsOAxqwUewlPoPcuFEIZGhxfjCRGLMzLVs/z2xWDm8G1Q==
+	t=1797281593;
+	b=DiEh61oH9Sp9o+X0596x5q+BaC/GE1BA8McR3GczYun/YJSPvu+J/pAbaPIYLHNT/MKF
+	 0mDlgjA2PNrBUZkGnqMLUO+ub/ItWi7EJMa62fupulPzGT7NkIBtI0oTXm1pzOR+qrbTz
+	 JhAtMYrmrkigY1DvFkmU0/1FODEA5Q1T0Ns5J2zpk9Rk7pIyphGV09tZSXRDRY9FDeUHw
+	 DePO03cvbXu+BUa/PcWD05b8W7q713S+rU10lSXfaikwR+V3JkdQITOootAJFKsRQXtBE
+	 zOM3Z6/8eb9u6lX3Vh76nQpxQu64+nfwkysrcxpzNRIuuiiVo14sFUFJcr58wCTY7SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281593;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QRcg3AvjzZ/wAw4Qazc7ChKC4zzJUOBr3tdlK1ijAZU=;
-	b=fQfjfLyiWPZ//WVatUVIzFbC8EWwsDKFBu/GgvDdp4V7hqdOYms35RFFP1NfupR2VvSI
-	 sAPMZmI2icqGsPV9W5wRr29SnIJAR3yRfmn8u7b5q9hhh0qj7feSZgbLrZ0I+vjUPrPg7
-	 DB8oTGEk3Jmj9ufK9gWFN30l2k08zsX8oPmLQosQPiegG9kU/xZKXFYFZWcsu6CW3BecG
-	 PNhoZ0Pazc9O4GuqrO8FOl6iY0CJKV8p9IlR2fLnBRj6mAC4U7JBSe3vuI2Zkdw8tOuY7
-	 GoIVnhM6vgT+ZbC8cQYObsyeBEpEDxQ4Gos8BA6mXDUv0idO84LoDRHPwSnc2kLF0Bw==
+	bh=foTvaFFqBk53HoKXoQjNbEcDhWbrlSlY0Up572Zbb4E=;
+	b=qZXT3Jvl1mS9EFQcbSQ8KxZU7jVphMyMGBq0D5gQ+z2EHwBEoXeZ9JwaCmL3NLn9goLP
+	 uFH8Z3YmAuwiVjt9pOlEQWArkMdcsIJExlRwMq4+tajFwaDQusKOx0hgR6+zoC7YICZrS
+	 csxGyiX1FawrYkckJ0U3M5685467UqOTN1GaTGQYqw3bqA32xccBCj5NwU357/buaZIRb
+	 0HTSSE5m0/ijpDJ8sz/5pfNNgxvbW24UEGeVZQ5kVLJ/SJz9ru+dCiNqOcLL+TBXiCLN7
+	 Rx9pQ/oI9lQItEjxMUQB8t2AYv80ZHEq91w0KbNqj/LnRbTQGksKRTs4kpMTrChjlnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LMxJrypP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6xj8BwH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E09606A31D;
-	Mon, 14 Dec 2026 20:41:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E69606A33B;
+	Mon, 14 Dec 2026 20:53:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LMxJrypP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F5071F00936;
-	Mon, 14 Dec 2026 20:41:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6xj8BwH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACEEC1F01565;
+	Mon, 14 Dec 2026 20:53:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280879;
-	bh=QRcg3AvjzZ/wAw4Qazc7ChKC4zzJUOBr3tdlK1ijAZU=;
+	s=k20260515; t=1797281593;
+	bh=foTvaFFqBk53HoKXoQjNbEcDhWbrlSlY0Up572Zbb4E=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LMxJrypPPtvSBy+mAKFhNklNfI1ByZqREUEg8QhwWcNRXaopwZysAJfJwBdbHjYo3
-	 SntnLdHRbW61iLlY5LyWE2zgY9NR+A93Y9Pk24VJdCXIEVpWaZo4I8cecxKid1oZUa
-	 iAqDpx4H/mYUuEwwu7QcEfBtHw5TGEZsvBRquleTUMznv5lCf4KTptIt03c+4A2sQz
-	 HHhqfN9T0/gpQe21HV5Nuo/baurQO76FvJduh3KE/1F5vWGCH2t0Vamr6KsvgPvOrk
-	 +xdzJQzRJkGSV/+TL/fHr5SLdrs6Qaij5psNw1YXOuQ/2S8FbzEEtWxhJ+5HyJy8Om
-	 UyJNH7hURMgVA==
-Date: Tue, 15 Dec 2026 07:41:09 +1100
-From: Dave Chinner <dgc@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: hch@lst.de, djwong@kernel.org, cem@kernel.org, jack@suse.cz,
-	hans.holmberg@wdc.com, Kanchan Joshi <joshi.k@samsung.com>,
-	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	anuj20.g@samsung.com, gost.dev@samsung.com
-Subject: Re: [PATCH v8 0/9] write streams and xfs support
-Message-ID: <ayBUZVZY3_BdfMtd@dread>
-References: <20261125083313.106334-1-joshi.k@samsung.com>
- <20261211-werten-distribuieren-sagte-71f8def036c1@brauner>
+	b=G6xj8BwHsYOmvr8zwfU7oBjTT73LHuWM8TYA0g65xE6A/mgaza/ppGGyMmbYr9WN2
+	 rXoZiQL8u0hEfIOdG9kYAHfKIGQDv0T0sjJFBjads33+AIk2npzCdKpKSe9r96u+o+
+	 snw7hg68UQ25c/d0ZXHRyCoLhXwRPN1B4l8h7DTvSnIFqN5WId00dI/uIop5w3BiXa
+	 dtjOAZrTNacrkT7qqIA+m8NfuQERPBZBBeGinLNy0rQv3DVkNGOH3ES+dX50MdpoXr
+	 QQ15eQqz/Pl1Cir1DuJ3OVkYSx4NvoyWuftHS2+V6uI9OGdl1P68oJbPUjtBcxu2Pi
+	 eKivZUEpFeurw==
+Date: Mon, 14 Dec 2026 21:53:07 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
+	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
+	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
+	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
+Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
+ locks
+Message-ID: <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -59,48 +63,53 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211-werten-distribuieren-sagte-71f8def036c1@brauner>
+In-Reply-To: <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
 
-On Fri, Dec 11, 2026 at 05:29:01PM +0100, Christian Brauner wrote:
-> On Wed, 25 Nov 2026 14:03:04 +0530, Kanchan Joshi wrote:
-> > This series introduces a generic interface [2,3] for write stream management on
-> > files.
-> > It enables spatial isolation (at sw and hw level) and concurrency improvments [1]
-> > in xfs by
-> > (a) steering each write stream to its own set of allocation groups (patch #6)
-> >     and realtime groups (patch #7).
-> > (b) connecting xfs write streams to block write streams (FDP capable NVMe).
-> > 
-> > [...]
+On Mon, Dec 14, 2026 at 10:52:39AM -0800, Linus Torvalds wrote:
+> On Mon, 14 Dec 2026 at 10:39, Christian Brauner <brauner@kernel.org> wrote:
+> >
+> > I'm not attached to how we solve this. This was the most obvious
+> > approach to me but I'm not a lockdep expert. So guidance welcome.
 > 
-> I've taken this now but I looked through it and the xfs bits are missing Acks?
-> Christoph?
+> Honestly, I'd prefer something that works on a source code level
+> rather than with lockdep.
+> 
+> Don't get me wrong - lockdep has been an integral part to getting our
+> lock ordering working at all, but at the same time the whole "test at
+> runtime" has always been a source of serious holes in the coverage
+> because it only gets those common paths that actually get test
+> coverage.
+> 
+> So it would be really nice to have some *static* checks that don't
+> depend on particular hardware or configurations.
+> 
+> The whole "lockdep didn't know about X" is just one random example of
+> that kind of lack of coverage.
+> 
+> I wonder if we could have our automated friend simply build a full map
+> of "this functions XYZZY calls functions A, B and C while holdsing
+> locks X, Y and Z", and then just generate a complete lock map across
+> all architectures (and all drivers).
+> 
+> And then statically see "look, function Q  does a user access, and it
+> was called from P -> R, and P took lock X which you should *not* be
+> holding over a user access".
+> 
+> It wouldn't have to cover all locks - you wanted to mark the
+> particular locks you wanted checked anyway.
+> 
+> Hmm? Wouldn't it be nice to also catch those random ioctl calls that
+> nobody actually tests because they are special cases that are only
+> used for some odd thing that isn't run on the test servers?
 
-I haven't acked the XFS parts because the author has not been
-responsive to requests to change the XFS allocator alogirhtms that
-he is hard coding into the write streams interface. I have use cases
-where being able to direct the write stream to specific XFS
-locations are required and the hard coded allocation policy would be
-harmful.
+It would be great if we could get this. But I have zero idea how likely
+it is that this gets done in a workable state in a reasonable amount of
+time and I'm swamped enough as it is.
 
-Hence both the userspace API for write stream vs allocator hints and
-hte XFS allocator policy/algorithm for hints do not actually have
-agreement or consensus for being generically useful.
-
-I also note that someone recently posted a whole 'XFs allocator
-policy via write stream control with BPF code' interface for XFS,
-which largely smashes over the top the hard coded XFS
-allocator/write hint stuff in this patch, as well as adds a bunch of
-new XFS specific ioctls to manage.
-
-Hence I'd say none of the XFS side of this series is settled code -
-there are competing implementations, no consensus on allocator
-alogirhtms, multiple user APIs, etc - and so I'm not sure any of
-this should be merged at this point...
-
--Dave.
--- 
-Dave Chinner
-dgc@kernel.org
+So can we maybe do this in the interim? It's very painful to chase after
+people introducing more of these issues. And syzbot and so on is pretty
+good at excercising even rather odd cases. I would gladly take a
+heuristic know and will happily git rm -rf it as soon as we have
+something as pleasant as you describe.
