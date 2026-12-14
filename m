@@ -1,46 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797231994;
-	b=gFwPLp+UcKMuynCeiT4owpkvBXXE28v3Yp8x243RU+BV9Nv/sjkgVmKyk853mddtMlbX
-	 7nMod5NzqkHCv1nhAzbXZyjrXVfFPBHyRXZtaQoGbN8Qr4xdKIdXCMsRyPXJMAdOuS8V7
-	 +VwkbjookFC9KZdWyhEbhZyFilUgZewbFCD1LAR8gk8Mv6SsZfxTSMdrW3FueO/bo7Sdo
-	 Ag/so7t7MiS4EI7U7AkSn/EE5BtsObr+YQwDjPYyZSuxSsDn9WV8ByXLM+Obggp6xPxf4
-	 rNOQrKbEX1iFJiCWw4z4d28T6PpA8GBzFtxauPwTleLwC23yXnPO6YrlvBIU/Z8tvvQ==
+	t=1797233910;
+	b=UdlPGoz2gjiLHTWu8JmAcMenba+hJB3cJgLgq8iv9oJmyGLJHgdu/17FvhxBrmlZNFCh
+	 Xb7+g3SA7PJpV9zA8CMdx+hBPsAfIXBkxAJzYnpMzJiN3eumu8P0w8jmMVFMwqMW6t7sP
+	 3asIEIh4plbrVoCQPF3cwC2l6wjO20qxpz0+5tnChLFmbfT19u8wVHpHYQOkU7KtKDZB4
+	 7F6BzCNRmU+d06DJlw2DrPTbqBR+cyIIhZO7d1vvzgB3IXqQkDGlK3f9FbKXdnO6a1X6x
+	 bUmZ8EL9FSQwgdAUrtLBqEBluHqcWzS8ZfssKP24+NYyc4EVSsNQ5b1H6HhiVK7JUzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797231994;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=0gMM4brV41qPE6j83T/rZgulPN0WhKwi4vsj5DDLxkg=;
-	b=giIuJmwgG2CqSdYyKMU9BJSt2XychjvR7fsTuU5N8ER8okULbeSfGRMC608PW0oFWSQX
-	 WIX5273L9ZULGnquMbGhO8+SBYqSABhaf6nvLaeYsPc8TSheXfTHDGbOLJGPx2bK6sRW2
-	 ea/MQy6jcyHPwMdexhSNAP+mq19Oql47tr5ifxZNXLfn2ErsC96j9dOGdoI6VBXpMGsbW
-	 f4Q8dEesh6G0VH+roFU0cbntxppHZkz9d1um9sOy4Tklf1+u0e4rhXa25FW2y0oe50F29
-	 llANSk4DghJvBX20HF1vl1UiwCbDaXuj8cYNEyecG/C44ddAI/rghL3fEjNAIXqbcRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233910;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=r8FzoYSnIOGjqKEz9LnXco3AxK8+/8tFsfyHiz24eNs=;
+	b=em7Jh5ah8BtjTL/AnNmiEV/EM7itKiWfmO2kQXdFkCNLK32oBFo0u7NPp1eUqYZzOZVc
+	 NqG3108toOYAaW8iVoeDA51qYvMXoDTQlc4kukt8SdJsG+RlThfd6P3ZAXhwjK669MQzH
+	 e3658rAgPbIZehHOF8UUn/AtnpsLNOG5T6wdpCAW/FSnCAZ7fmuNCDqFk7Ruh0iI76Hkk
+	 HyK28/Ly/s0+v7un6JBbX1svdShZ9H2ZT1onmj3TQ8ywFobYVxsXfB7a4rqxVLDfSq7Zq
+	 7JoCLhPpufWEgfV8GEzeZPhmBhh4al9080wWU6uQZfeRA6ZMu7LuXeNam2iYhCG727g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x8egGy9x;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5008C606A31D;
-	Mon, 14 Dec 2026 07:06:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5008C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 93DEF68BEB; Mon, 14 Dec 2026 08:06:30 +0100 (CET)
-Date: Mon, 14 Dec 2026 08:06:30 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Josef Bacik <josef@bacik.io>
-Cc: Carlos Maiolino <cem@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>,
-	Christoph Hellwig <hch@lst.de>, Dave Chinner <dgc@kernel.org>,
-	Jan Kara <jack@suse.cz>, Amir Goldstein <amir73il@gmail.com>,
-	Daejun Park <daejun7.park@samsung.com>, linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] xfs: don't take the IOLOCK for POSIX_FADV_WILLNEED
-Message-ID: <20261214070630.GB7781@lst.de>
-References: <20261210-b4-xfs-fadvise-v1-0-2386dc16f74f@bacik.io> <20261210-b4-xfs-fadvise-v1-2-2386dc16f74f@bacik.io>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE0F3606A31D;
+	Mon, 14 Dec 2026 07:38:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE0F3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x8egGy9x
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=r8FzoYSnIOGjqKEz9LnXco3AxK8+/8tFsfyHiz24eNs=; b=x8egGy9x98p6+Q8FZdXenrsBYU
+	3CA46oLEkyJBSB/NH+Ua6bNxWFthH3pbrbotCjz99AkuySVKujpijx0pju3nLgFY1hB9hY8yxMKzT
+	uOUSF9L+KVfrD2AkbnGitKTuZFA7ZMZrTZYXm1WPixNRTCauEU/grUvaYcAONyOzp7MN1MmKqsVEp
+	k3ER5gJ7u1ywfEqoa7g4mEx2ItJ/jgtu6D2zmByR2ASHPyCYBuMd9Jy7Ja9nxiPT1MOJdZy9vJ3/J
+	FcvhODaAHN83YEbrnFngNKd3seDeYE7cQOWRC1Cz5C1qakv4CDpvG1Jfn6YhevL95E/oQ3zSfLEgT
+	wpe7uHvQ==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd0dR-00000006WcL-2fNV;
+	Mon, 14 Dec 2026 07:38:13 +0000
+Date: Sun, 13 Dec 2026 23:38:13 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: clusk@northecho.dev
+Cc: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>,
+	Andreas Gruenbacher <agruenba@redhat.com>,
+	Sungjong Seo <sj1557.seo@samsung.com>,
+	Yuezhang Mo <yuezhang.mo@sony.com>,
+	Zhan Xusheng <zhanxusheng1024@gmail.com>,
+	linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+	gfs2@lists.linux.dev, ntfs3@lists.linux.dev, ntfs@lists.linux.dev,
+	exfat@lists.linux.dev
+Subject: Re: [PATCH RFC v4 1/3] iomap: add iomap_zero_range_killable()
+Message-ID: <ax-c5cVS47CHB1_8@infradead.org>
+References: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
+ <20261212-b4-ext4-eintr-v4-1-08bf52277046@northecho.dev>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,21 +83,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210-b4-xfs-fadvise-v1-2-2386dc16f74f@bacik.io>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+In-Reply-To: <20261212-b4-ext4-eintr-v4-1-08bf52277046@northecho.dev>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Fri, Dec 11, 2026 at 11:19:57AM -0500, Josef Bacik wrote:
-> posix_fadvise(POSIX_FADV_WILLNEED) and readahead(2) wait for buffered
-> writes to the file, because xfs_file_fadvise() takes the IOLOCK shared.
-> On a file that another task kept writing to, 40 calls took 54 seconds in
-> an emulated guest, and 0.1 seconds without the lock.
-> 
-> Commit 40144e49ff84 ("xfs: Fix stale data exposure when readahead races
-> with hole punch") added it, but since commit 2433480a7e1d ("xfs: Convert
-> to use invalidate_lock") readahead and hole punch take the same lock
-> anyway, so remove it.
+On Sat, Dec 12, 2026 at 08:58:03AM -0500, Christopher Lusk via B4 Relay wrote:
+> -int
+> -iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
+> -		iomap_iter_next_fn next,
+> -		const struct iomap_write_ops *write_ops, void *private)
+> +static int
+> +__iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
+> +		iomap_iter_next_fn next, const struct iomap_write_ops *write_ops,
+> +		void *private, unsigned int flags)
 
-Nice one!
-
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+Please just make this the new signture of __iomap_zero_range instead
+of adding wrappers.  And resplit the patches a bit - the initial
+patch just adds the flags argument, and then later we make the killing
+opt-in.  Also please add a WARN_ON_ONCE that checks for the allowed
+flags: initially none, then later the killable one.
 
