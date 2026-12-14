@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797228937;
-	b=Bty9dvg6HbITsYsyoUnYFG4o8w5rfirl1HbJfudi5QvsEOWTXRtQz+fxMKxoVeMMOpGL
-	 0HXYM82fLjAuEOd07/ySZstMGPbNP7dTBbg09xv84VDIA5N10PO2nqekKjgqLS4TjS3dl
-	 kQAjC8f3duQwfipMZektOXf7IQ0DwO3Tr1vpIMS8R8vDGGxOmX7nsuxAHiC9ZtAWd2vna
-	 m5EwCtTVtuubOrKwplTI3DGCykufa8LE/7TfLP3l8Oxehs+ehx/m6UTWbE5yYsR9FyDJF
-	 MJTUPHUqtfU/XyTWIo2RaBpedwhCWDjhs3WO/jxhoAAnf0LrIJ+gkZLTb2fcp/0QtTA==
+	t=1797228938;
+	b=1fC1Gzadhds+uTgqoF2k1LlamTF4nD5cVK0AxOPW6XyXvYtVLpulxRglYzVpbxC3aQSC
+	 dRWVbS3AVtXsAzGq69Atac/0NhhXubbJH6wEIqAQFGZt8tGHhDZBzqFk4Kqzlss1x64iD
+	 rdNP7tVqAuU73vGNROVuQaNQEa7uVV27bHxZbdNlO6oWQ25ovkKZL+jNt5DjETBAHWkLF
+	 bmi/n8sjzaPTQ/XqvPUyb7nRVZ5zRDdpJuF1N5QMhxmHtv7WuuGPEnN7p8b0zjNuKeOBP
+	 u1TB1RfsnzNFqlx9HnCEW+qm3F6m5dAQkVZYYM7tVWijTB990Jy++rfCcJ34634eXMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797228937;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797228938;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lNdUauSAbeCsKxhJ9vOQNm1gO48jckgvZopn+nJUjcM=;
-	b=SafUQYyWZ0ZKUMNf9S2nN8yNIRKyv10pw/4iE4/Fg2iICIevwPuZTthQ3cIJvGm6M4zU
-	 SjUEQ37tsDkdc/tm1//z58PHywXTa+P4SylQTxnagh/rBbjtEYgYdGbc9f6rp5wlv9Xs1
-	 ltef/Oany9fB6xgH/YyhliqsZElhyc7k6VENuvXseloalJbJOIpjO0xhtZ4UnszxmfI9A
-	 8vicuCHnD8j5rWF4xYVIFlk7dn+NNeeWJkdWQa+RdnCpRMgrOj+ElXXPEL0FaO+HVuHE+
-	 SOmMVoN4Et7e8idsS9lVXspJB4udnkopujuwR59Vzlns6SQ3B5wg1iQhWxMrh5YnKLg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UmYhDR6/kNd7ee9ZwcF7A5Of9hfYuP/W9L5LBHoDh+E=;
+	b=25MbIAwY2rRMp+2DWDypIY13w4CZS9vHk1dwpS5ZAc4AgBmhLniNB/E7IDa+dUpUlTGd
+	 8LQuW5yE9bYPf7sft9q4MwyczNA/HjLp1ZzBXRgEWXbdnJ2m487vjq7amkNtA+1M947kM
+	 SG2JyH7zX+BrdKI1o9AFoTSKpq6U4/O7DKFEE6NJdp6Y1u44rfrCISEiryUoeOh0V0l1D
+	 IXPdQjGWdtOgCaewch03rKXCKOWHr7+4msLFzzG5OB/U2VmOFGhAWVHo/AjR9CDV4xL7C
+	 XOXxzMXq7pqGUraBefe66OaswIKlapLR1fV3+wCs1tJ6LtOnecojvCUbdBZxs3ZctKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fG/kYjbi";
-	arc=none smtp.remote-ip=74.125.229.135
-Received: from mail-dl2-f7.google.com (mail-dl2-f7.google.com [74.125.229.135])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p0+BwgSJ;
+	arc=none smtp.remote-ip=74.125.82.193
+Received: from mail-dy1-f193.google.com (mail-dy1-f193.google.com [74.125.82.193])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8ED5606A32E
-	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 06:15:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8ED5606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7990A606A338
+	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 06:15:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7990A606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fG/kYjbi
-Received: by mail-dl2-f7.google.com with SMTP id a92af1059eb24-1b5e3f5d364so573333c88.0
-        for <linux-fsdevel@vger.kernel.org>; Sun, 13 Dec 2026 22:15:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p0+BwgSJ
+Received: by mail-dy1-f193.google.com with SMTP id 5a478bee46e88-386c336eab8so2895968eec.0
+        for <linux-fsdevel@vger.kernel.org>; Sun, 13 Dec 2026 22:15:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797228936; x=1797833736; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lNdUauSAbeCsKxhJ9vOQNm1gO48jckgvZopn+nJUjcM=;
-        b=fG/kYjbiN2HC4B0OUY/0fYimOoAAq+8svxRtyr/iKGr1ZSelv/Vm9mr3GZlZSR8P11
-         DaJxtM7k7hzSG0eHHtr3BnrbuR3gnGSbujWhY4MCKnEJmjNXjbBEhE8p+3jLdNTdsXcz
-         DVRTbgNaNgrZSErxrS+pplg8O0py1wphb8BzWULBhWDfOPw4oDBeFIGxT3N8hG+avX33
-         4Mrwq11Xfk9Y/ezAxEtyv5C6TsY+g5LzfscHojEaHALzjf9ow5G2BaDjUO/i6HNT7mwY
-         FoVtPdc7UKcRLh/nTjeYLWLRL+2WoMI/O0UAoVL8WOGHuuvJWvQQMiSNEhUg3Wo7NyAo
-         RNjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797228936; x=1797833736;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797228937; x=1797833737; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lNdUauSAbeCsKxhJ9vOQNm1gO48jckgvZopn+nJUjcM=;
-        b=mdzb7ZI0ry5UnwaOV0/aH8BwBeLNWoivPLg7tsc4XKWhPcCCOLQme/OxDp6ekXnJBY
-         HJlW+LjwHrmoH8Co4HKUAZI5UNgAh60/Q8YZZA3hAKGR3zMJW77NSJ9HP4khpLyAV8hd
-         VZJ3lVDx1YUVOYMuO6XvJoKd0ZL4NfSf7zTrvwnpZZcVlZQojEP9+1ort//TWO7e2yeZ
-         XQibsW51OkqCpfNtMSH4R0BcdfxtJiirKMli7DM3WxyJpFgHNealYo69PeNeosaTWF7o
-         1gWBbmhaFcgRo4Ztc6A22epg1ZW2qqb6axjVm7dYTIWPVL91vLP0DnVFSzphsDlpIkET
-         IvCA==
-X-Forwarded-Encrypted: i=1; AL+hErFvDiEtroZbKRxrnSKnVS/o1WqRSgwMMUVKpvNtAeN3fjPOoKFNenuiLViRiU8KvLH03/8MHHdM91kBTWjT@vger.kernel.org
-X-Gm-Message-State: AB4q+uENkWmTLMbiTr6lsiNL8j/GFR6u3Wn5gdAgvaOvHx8wDdvBtGAL
-	fZXCbIxKLQcefZOW0jHFGvrdU2FhXrW5nzbAO0n51ZEMC4h9UO5hSonr
-X-Gm-Gg: AZFdTZfbHh3IpCPOmdsE7yENfxG5u515BzJvbS3GcWNl9flbjPqCk954hpsqnBzy0U8
-	DXIVU5hXYWj4ZGI2PvSZqpxrE3L1VqX1MH/3XtHWgg7LIeOOcHk5rK/IMa/Z8bonzazIgJm1vs7
-	4u5rhbnJa+y2Gq+jRHWOFYKLkygaJ+Xc5oRnlpm1UK7IFYu82IK11qi0ZKDbUBZSt55sJFFQWyH
-	obQMSpXgr8Rf3nOL4YuGzN/NA/BLmJ2+zUjJs/zmXSneR1cReKHNSjvd+HsCSDxvHRfqSBAU/T3
-	mGHXNNPH3/HYRBEfL5grNQUiYQaBInFNLaNsb0jWgDDb4y8FYU5rU1eFuxYBsBxXSgMK6RqI8IM
-	/D2ZBAJH6k4gcSA0d46k1HiF/3budXMuapDCFXrZadUWbjak27j0mvOgr6KnTcJxO95R75pdxdT
-	TvBPtSHMZmBpOD0sUCo4rd04Uz/Jqotg4m8QORCNKF2IL446x1gM25a/nwx9JIrHuaL/mfEKAYt
-	wflALzDp9fsCiYPLIaf8+lP7ESYsrIB1cihbLVM0nXMcxgd0OjPbY9mzEBoqjvap00h+zeTcixV
-	sz+Hj8Z75rN7r5PY8q/8jihiMLeHUmtU/GXUhyotkLoikdpb0T9wJVN2N5TgYxdmYtOCs/vhDp/
-	4OJSHffqRkV/+J1gF5YRQX4Y4TPCICLI0M5bAQA==
-X-Received: by 2002:a05:693c:3b07:b0:381:d92e:ecab with SMTP id 5a478bee46e88-389fc9305b5mr7306604eec.11.1797228935779;
-        Sun, 13 Dec 2026 22:15:35 -0800 (PST)
+        bh=UmYhDR6/kNd7ee9ZwcF7A5Of9hfYuP/W9L5LBHoDh+E=;
+        b=p0+BwgSJ4aApk8Rt8cqGUnPcbBFrLwQY+HFVOz2asZb6168lEV//x9koSti4PRITkN
+         EEz2NNvX0MYyaILYrItRKcvikSoiK9VmdIS/ABreJxRSGtNg0Hx5ka8kUw0XX4BDA3EB
+         6HOgNEJnMPqOM2+vnTBxLc7Knkmyk4iXii4e9nD2tK8Uazq2eJ6c273GxhUyNf/eVhBw
+         Ike/2AXGt4uKbxlmMCG49dwDB8f7nkE80bsZYojc1nGknVNGzBlEHOAUPLGC2mfb+lA0
+         b3sdzos02iCUx3Hu+JqIq0NmBg37T0QQG2HP7rV2R01u0aqgzRNO1SdMf8KlTMF7eZoJ
+         VVng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797228937; x=1797833737;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UmYhDR6/kNd7ee9ZwcF7A5Of9hfYuP/W9L5LBHoDh+E=;
+        b=ZABR0V97C3mny2LbfjbDqty5D0K/mjxMBXxyq/khTPelZkiS21+i3H1K27IBVVfESH
+         TgZowQLDx2VUi1S37UF98fn6T9EYkmqSrxCFwUpZpo02X1GGtXxgCIG/oxpmD2Xswtsa
+         CWsK72ILCeht3H+IA8A1GMYD2B/S6TQajFSRGHaxXxeFFanOhW2hyg1lzn9S4xrzBrMx
+         +/dsJKjR71/RZs1z2GnDNCESCOR7Uar+NEkP3EEVSLv/20amIHrG4d60XlW92HO1ChV8
+         dbWEI+GjpMBEtJIkGVkDMqv6OKZcXbbN0iuWk+hWGsBT30F6HFKG7fg8DPxd6eRVeTEn
+         lL7Q==
+X-Forwarded-Encrypted: i=1; AL+hErFhbLYbNgPG6q3mMTUePKbTabJaqVA6dQfXrOgFGXm3bmW6XuYVZQ+enYI7hQFmDMHLno3bhTwuZeRf93S+@vger.kernel.org
+X-Gm-Message-State: AB4q+uGaKOWRzGA1HaDS2fmA045BKLK3dl1Zp6dZA1eVRCYS1RXrx0/f
+	SsH/sSXX85pe1ccQfnfFxJCsqqlTCvvjaKbzto1p7TFAZ0/PjYdIiHSN
+X-Gm-Gg: AZFdTZfygb96NtBsnc3EtOlAa3U0CYKgl76jU6ns+in63JD6G68Y4oCVLF2fcLBl3cd
+	LXzE/X7FgWSCzu0I8kMeip805Ixpj+4YeMW35F2aHIvVPDvNi0N5ZkkZOwwzlPsnOVLFptxKcUv
+	gFAfb6e5xt21p5z1CYvHd4GqS/Gh6Mygu2o8V9sE7+ferDWvwIr+yQLbOKiKdlZL4XpLtcIT02Y
+	IgwwYamUtDffC0TrgkOZmqANiD5UAVxOMeije3T1zy8kfRnGBD8XTrwWfR3sUNzjPblR+5+A1RW
+	tDbRwO1XuDWEaaa+A/4qpnBPfj2Nrk3ROCrsHFw6t7MeAuMql6IZdHgsMkV3VfOEXQu229UiAAm
+	8jtUl8NCcWT7urW4PQYJAFaJ7Exm8o7HHYG3ZA7P+N2DHdOIg7Dc4xatPB0e+QVw899fjWaJvTs
+	skwPEgrrYc1YkyrsyzREKtHDJ7isd+WVi8qqA/AfwyH6EdSDDJqdiidhLMJZ9nrDVJp1lQZ+OWm
+	taMgIXdbuLNHVUdQYfkRR46m9kAMc2gIMBiA4Y4Q3SZB3DToHsXjn9hLviQe0DOlYCDbWiZPbkZ
+	n8sIUIEd+Jr/iJ1XQ9rYCgNDOP0XStdW4ZljVsJVWyL52n8zqYmTsu6PumWqLzpM3/xmHvza7U0
+	4MBgA4HSVg+UpX3PbCyTPHuaR558TuN8u7/zaiQ==
+X-Received: by 2002:a05:693c:65d6:b0:386:a75c:4a78 with SMTP id 5a478bee46e88-389f48f7ed3mr6137162eec.15.1797228936575;
+        Sun, 13 Dec 2026 22:15:36 -0800 (PST)
 Received: from localhost.localdomain ([76.91.113.9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76daffdsm29174687eec.19.2026.12.13.22.15.34
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76daffdsm29174687eec.19.2026.12.13.22.15.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 22:15:35 -0800 (PST)
+        Sun, 13 Dec 2026 22:15:36 -0800 (PST)
 From: Hungyu Lin <dennylin0707@gmail.com>
 To: Christian Brauner <brauner@kernel.org>
 Cc: Andrew Morton <akpm@linux-foundation.org>,
@@ -93,10 +94,12 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Hungyu Lin <dennylin0707@gmail.com>
-Subject: [PATCH v2 0/2] proc: restrict access to /proc/<pid>/timers
-Date: Mon, 14 Dec 2026 06:15:23 +0000
-Message-ID: <20261214061525.98810-1-dennylin0707@gmail.com>
+Subject: [PATCH v2 1/2] proc: restrict access to /proc/<pid>/timers
+Date: Mon, 14 Dec 2026 06:15:24 +0000
+Message-ID: <20261214061525.98810-2-dennylin0707@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214061525.98810-1-dennylin0707@gmail.com>
+References: <20261214061525.98810-1-dennylin0707@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -108,30 +111,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-/proc/<pid>/timers prints the sigev_value of each timer as a raw
-pointer, and everybody can read it.
+/proc/<pid>/timers is mode 0444. For each POSIX timer of the task it
+prints the sigev_value as a raw pointer.
 
-Patch 1 makes the file readable by the owner of the task only.
+glibc passes a pointer to a struct it allocated with malloc() as the
+sigev_value of a SIGEV_THREAD timer. So any user can read heap addresses
+of tasks that belong to other users. The heap is also shown in
+/proc/<pid>/maps, but that file can only be read after a ptrace access
+check.
 
-Patch 2 makes a file that was opened before a set-user-ID execve() stop
-working, the same way commit 77b9b342af64 ("proc: stop the ksm files at
-a privileged execve()") does it for the ksm files.
+Commit ba3edf1f770e ("proc: show si_ptr in /proc/<pid>/timers without
+hashing") already asked whether the file should be readable by
+everybody.
 
-Changes in v2:
-- Patch 2: define exec_id and call proc_exec_id_open() in one statement
-  (Alexey)
-- Pick up Tested-by for patch 1
-- Link to v1: https://lore.kernel.org/r/20261210233538.29552-1-dennylin0707@gmail.com
+Make it readable by the owner of the task only.
 
-Hungyu Lin (2):
-  proc: restrict access to /proc/<pid>/timers
-  proc: stop the timers file at a privileged execve()
+Fixes: 57b8015e07a7 ("posix-timers: Show sigevent info in proc file")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+Tested-by: Alexander Mikhalitsyn <alex@amutable.com>
+---
+ fs/proc/base.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- fs/proc/base.c | 30 +++++++++++++++++++++++++++---
- 1 file changed, 27 insertions(+), 3 deletions(-)
-
-
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+diff --git a/fs/proc/base.c b/fs/proc/base.c
+index dc3c58478116..91cf64730b15 100644
+--- a/fs/proc/base.c
++++ b/fs/proc/base.c
+@@ -3555,7 +3555,7 @@ static const struct pid_entry tgid_base_stuff[] = {
+ 	REG("setgroups",  S_IRUGO|S_IWUSR, proc_setgroups_operations),
+ #endif
+ #if defined(CONFIG_CHECKPOINT_RESTORE) && defined(CONFIG_POSIX_TIMERS)
+-	REG("timers",	  S_IRUGO, proc_timers_operations),
++	REG("timers",	  S_IRUSR, proc_timers_operations),
+ #endif
+ 	REG("timerslack_ns", S_IRUGO|S_IWUGO, proc_pid_set_timerslack_ns_operations),
+ #ifdef CONFIG_LIVEPATCH
 -- 
 2.43.0
 
