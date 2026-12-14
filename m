@@ -1,78 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243280;
-	b=2jt4qFHRA2mWfQJyp9pqvacnx3gXC130ewXj/Q2n2y2JGOp4vkG154cCWErWKyuhpEuA
-	 T92YflX74ZeBQY2b7pGA6+ejJajfsFemrIdPV6J0Ut6EuwmEBUWREgnmkYUEZfeLd5QtE
-	 P3QXkpAmr6DsC5J/WvK7DTsjpwKMjKcZNDWtCeidJpmVQXyDCEUM8eQ14PUQIkCQ82l+/
-	 /Xkid9ZC3z+eo9lQ1AdxUKFUNJVbKpWcl60HfVFk/+dC+LnPKRgzp/SBQFHhcl002dQzR
-	 +8Kt3V4UwVcjQaB1bdyFwZgPlKhEW2hyPt00JBkJ7Q6XMrux5+RSROTSBaC7bdyFyfg==
+	t=1797245705;
+	b=j6ioDCtNtKkABcMxUf6IJ03zk3I3/74kdBAvxRZ10sXhZhaMVFX/3RJUg2u6VFmxd73w
+	 76XDvn2jXg6aWCoGRFV5u1sVtUYkDvJiNDzsYBlgCvmUOtUqk9pfM5WmKSHNEnG0oXc7P
+	 lejYSIe3S4++zEQ5CgDBwkwI4INzUhJ/xBaZOYVUF7FYsSXNyJ8MXKael0oq6vDl339yN
+	 j08m62RURWNVrs7vBbpN8EuPkppBY9PIYCexPukVqfDXXmhlM2n+KR+YQnlv2/jwlljbm
+	 EhkywZYXMGeygYEM2Wr+6p4UCwvbEGrHNyakgILI+ZTPInlA1c1zb3wFoI8H0b6upjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243280;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=yNGIkaFZrWwM4LUv90k05hSflE9eZNT1d2Mt2e+MN0M=;
-	b=mySlZ8IfJ95EGJW+OzUU74gS2PQu3WDydIcPGmPVWVmGAEQoiJMV+TT4gO5qpnUDoA5S
-	 6f9PdjimQAizrCtKazmWgNerF6UoILofC3WF8yk9hGxcySK0ZX0Vi/hf3EsacqVPoz76k
-	 btuxn6OZlarX8AQLtbNMSTo8xGBa2jsLdPjZv+3wkragqRuzE2tjSFPtvn44AdJdVaK0v
-	 VkFB88UKWC8OGKLyczf43ovUJwNhACqCjfMIiYYLy6erl6qutkmY5Wi59zrMOymveb2Xq
-	 fz3lmZMwbZ/kZQy0fNfEkG6sU8xBwkoA6vG6KrJeuAUmXEnjoTpewcK2TSd+U9UZuXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245705;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=CKDzd3SpOv3T11Q+2FYGFvpR8hqRtI3WFsDF8Oro05M=;
+	b=J6Vkza/70cKRIZ1pFIU6vZGhxNLIHx09SCedW1t/dXBsBWmUZ69kHQdMqGoGp7Cw/0HP
+	 9Kdlvp0OOg59VNr0BC5RNsuZju9SHRTVCTL1Y8+0Dy5qYrjvZBSqEVBRhzJQR8AqdP8U6
+	 NfVpBb18zSUKPg+PqVtmV2PjNeosOz1RK6ThP9D3FGmi8QeYy5E9SBddBSN4HuUuZWMB2
+	 qyOncYT6sjIqo7SEc5qxd+BcQflx2IdCimGuQOJ35W218+BBPyMYRaEcJXdVdWjCOXPxV
+	 WCoeNI52NhID/PjuA/9DYXHhKrKduSwzq/RFCi4u+4Wjgg+v5ivmlQc2AK7hT7eIJMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ms8t3sy8;
-	arc=none smtp.remote-ip=43.163.128.49
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=apB2Da1B;
+	arc=none smtp.remote-ip=95.215.58.18
+Received: from mta1.migadu.com (out-18.mta1.migadu.com [95.215.58.18])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AED9606A327;
-	Mon, 14 Dec 2026 10:14:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AED9606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0610606A329
+	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 10:55:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0610606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ms8t3sy8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797243277; bh=yNGIkaFZrWwM4LUv90k05hSflE9eZNT1d2Mt2e+MN0M=;
-	h=From:To:Cc:Subject:Date;
-	b=ms8t3sy8tRpsQCl1+EfDxPrq1rTc+dsYBgwroTlKNJyGdsEpew09QzOO22p+tAvOM
-	 t/1FbMcABwpLTpMio06xVX/qmWrBbqGKj+D8+EVYzlH2DP4g5yXGSFAP/63eFPBsJx
-	 jaIer/HDhYvXWwra4Zad92vSx81NMo8Mhw/ET6Ik=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 39D06AD4; Mon, 14 Dec 2026 18:14:29 +0800
-X-QQ-mid: xmsmtpt1797243269tm2baizwl
-Message-ID: <tencent_66672DB6A7D1EE57BA0D15B642CFF0456808@qq.com>
-X-QQ-XMAILINFO: OVFdYp27KdlJ36INDcNSd9uH2l+K/mLoMXM2zy9b8M1DGn+1vs9TbPRvv4rdgv
-	 6b1rUa7vajuACFpzCRIn+/urVCJvQJg0GsskZIKhrosAt8V3hE8E0/Q4exlM+MjW8xrOuupT/AqN
-	 k3nI9QT5d7n+t3GrMD06ZpbkXecV2d/SFoGTzxjih6cSdfPfbyOA7DHtl2VeWRPERzSGWehiyScQ
-	 xNHdo/joyNMp3+QXVb+8pWIOb0D9Q6O9r6964Wv6Yzcwjyv+SIwv84VGJpdhrVBVKEuHxvfRjX94
-	 9THC+A2M+ut5E5CZt874Bx76KlQM8WQdEx9KoFt7m9595zVn9GFQoYrgUi+/0YKTXs8SL4Zzzxdd
-	 6LGUKfbzEy1TpGxh+KDbbT8QY7Q9iVjAUbk5GxwTF6B/l2IgQVUmGgrN1+3zVnHpCwLBw0cLHgjM
-	 42OMRIcjO+em4x5mrvg+h9rlRM82nqCWiXNo9ufepyJMHsI2hr3+MY6A6StlHi8GwpyFFm6sWY+r
-	 +hhDtJG+g7iUqmvmdneRdfh0XXtDmWQeAEvgmjpNje5DxdoUAqTwZEchwo7KsV3auk+zUpZVTG60
-	 GR2IFo+1C0Nvier+sFw58a72wU/nC7jKmkCjknQasAnxsaiHrXmSEAXau/Es+rcynrmldbjT0xaz
-	 JgJuWqdXI20BHhSaCEqODgZTPNg9wDZqD4hID4MsGz048rN90H1eLajuInplLpBAy5/bgbhEzd9U
-	 to4vKWMJuAoKswSMNnWj6wS/1j6t3QT3gAVpB4PyNvLv/JrdFzAa8IB69O6XwG1sasqTXw3tSgLI
-	 1GKYdmlf+HO6q9KIFwvtF7wHnF1kTaN39X4Vepr2RI256rSan1DJWcH0Jjf5ttdJUjfEKRWZY1FG
-	 HaMouUjy4KJCh/JG+AKdEDP7U8xcsPzpYqgJkXZtfBtcOAy5IcXMTu4PEUG1oC4wVqKq2jjk+oHc
-	 d+xA9GbhLMueQ+W0fa9+BlhNnAbvHnsyMUqy5EXm37LJ1H7iBpT2NHIDKSMiaEcg41CoIC4BwH/S
-	 KKOciXKCJjFlR381EWvW2bpZYSWdAN7gRMVazRPxsHMe9aW6+4g7wijOHbrPY/WoG1s9fL7APvRV
-	 ibRent
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Jingyi Sun <1045704958@qq.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Jan Kara <jack@suse.cz>,
-	Matthew Wilcox <willy@infradead.org>
-Cc: linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jingyi Sun <1045704958@qq.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] mm/page-writeback: avoid 32-bit overflow in node_dirty_limit()
-Date: Mon, 14 Dec 2026 18:14:26 +0800
-X-OQ-MSGID: <20261214101426.109344-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=apB2Da1B
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=C/O1lp26yb6r+nh3CuWv9z6ZAOEdvDsKeMsbf7SbOW0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797245702; v=1; x=1797850502;
+ b=apB2Da1BcsnzjphBTc5kpCiRJtEfYiIYEefIz0EUoLYvZoUVURy/lUQ/PHamCbWDCwr682Oh
+ ONuFzkWLAHCRzeMKZSib7RCW7AioCfzwkAhGCu+L/9yhgcnhmPQ6zXw5b7NGxtBVEEy/+lQZTSR
+ Be6oo/Ta65GWbSvCTN/8FQUQ=
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 472748cb5a39c839;
+	Mon, 14 Dec 2026 10:55:02 +0000
+X-Mizu-Trace-ID: 472748cb5a39c839
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Mon, 14 Dec 2026 05:54:54 -0500
+Subject: [PATCH] aio: overlap the grace periods of the kioctx refcounts
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -82,46 +59,83 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-feat-aio-kill-reqs-early-v1-1-927b7ae7d7d5@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAP3KH2sC/x3MywqDMBBG4VeRWXfABG/0VUoXE/unHQzaTqRYx
+ HdvcPktztkpwxSZrtVOhq9mXeYCd6lofMn8BOujmHztO+ddwxGysujCk6bEhk9miKUfIwzB962
+ MoY1U8rch6naub/fj+APzjAKLagAAAA==
+To: Benjamin LaHaise <bcrl@kvack.org>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
+Cc: linux-aio@kvack.org, linux-fsdevel@vger.kernel.org, 
+ Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-In node_dirty_limit(), when vm_dirty_bytes is set, the expression
-DIV_ROUND_UP(vm_dirty_bytes, PAGE_SIZE) * node_memory /
-global_dirtyable_memory() multiplies two page counts in unsigned long
-arithmetic before dividing.
+io_destroy() and exit_aio() tear a kioctx down through two percpu
+refcounts. kill_ioctx() kills ctx->users; once that drops to zero,
+free_ioctx_users() cancels the remaining requests and kills ctx->reqs,
+whose release wakes the waiter. LVM tools set up and destroy a libaio
+context in every command.
 
-On 32-bit systems (including single-node UMA machines, since
-node_dirty_ok() is called from get_page_from_freelist()), even modest
-configurations overflow 32-bit unsigned long. For example, with
-200,000 dirtyable pages (~800 MiB) and vm.dirty_bytes = 100 MiB
-(25,600 pages), 25,600 * 200,000 wraps modulo 2^32 and yields 4,125
-pages (~16 MiB) instead of 25,600 pages (and can collapse to 0 when
-the product is near a multiple of 2^32).
+Killing a percpu_ref waits for an RCU grace period before the release
+callback can run, and ctx->reqs is only killed from the release of
+ctx->users. io_destroy() and the exit of a process with a live context
+thus wait for two grace periods back to back.
 
-Use mul_u64_u64_div_u64() to avoid intermediate multiplication
-overflow on both 32-bit and 64-bit architectures.
+Kill ctx->reqs in kill_ioctx() right before ctx->users so that both
+switches to atomic mode share one grace period. ctx->reqs is only
+taken with percpu_ref_get(), which works on a killed ref, and
+free_ioctx_users() still drops its initial reference, so ctx->reqs
+cannot be released before ctx->users drops to zero and the remaining
+requests are cancelled.
 
-Fixes: a756cf590853 ("mm: try to distribute dirty pages fairly across zones")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
+On a 32-vCPU VM, booting each kernel three times alternately, median
+of the per-boot medians (30 calls per boot, 21 for the LVM commands),
+range of the per-boot medians in parentheses:
+
+  operation             before (ms)          after (ms)           change
+  io_destroy()          11.58 (11.43-11.67)  5.78 (5.77-5.82)     -50%
+  fork() + exit_aio()   12.60 (12.38-12.79)  6.90 (6.82-9.78)     -45%
+  lvcreate              77.95 (74.58-78.23)  65.98 (63.83-68.85)  -15%
+  lvremove              55.59 (55.56-57.18)  47.42 (44.34-48.62)  -15%
+
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
- mm/page-writeback.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ fs/aio.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/mm/page-writeback.c b/mm/page-writeback.c
-index 0694ec4098f6..e2ee17f18f81 100644
---- a/mm/page-writeback.c
-+++ b/mm/page-writeback.c
-@@ -441,8 +441,8 @@ static unsigned long node_dirty_limit(struct pglist_data *pgdat)
- 	unsigned long dirty;
+diff --git a/fs/aio.c b/fs/aio.c
+index 8cf02878a3cce..90de03393c0d9 100644
+--- a/fs/aio.c
++++ b/fs/aio.c
+@@ -724,7 +724,6 @@ static void free_ioctx_users(struct percpu_ref *ref)
  
- 	if (vm_dirty_bytes)
--		dirty = DIV_ROUND_UP(vm_dirty_bytes, PAGE_SIZE) *
--			node_memory / global_dirtyable_memory();
-+		dirty = mul_u64_u64_div_u64(DIV_ROUND_UP(vm_dirty_bytes, PAGE_SIZE),
-+					    node_memory, global_dirtyable_memory());
- 	else
- 		dirty = vm_dirty_ratio * node_memory / 100;
+ 	spin_unlock_irq(&ctx->ctx_lock);
  
+-	percpu_ref_kill(&ctx->reqs);
+ 	percpu_ref_put(&ctx->reqs);
+ }
+ 
+@@ -940,6 +939,12 @@ static int kill_ioctx(struct mm_struct *mm, struct kioctx *ctx,
+ 		vm_munmap(ctx->mmap_base, ctx->mmap_size);
+ 
+ 	ctx->rq_wait = wait;
++	/*
++	 * Kill both refs now so that their grace periods overlap.
++	 * free_ioctx_users() drops the initial ctx->reqs reference, so
++	 * ctx->reqs cannot be released before ctx->users.
++	 */
++	percpu_ref_kill(&ctx->reqs);
+ 	percpu_ref_kill(&ctx->users);
+ 	return 0;
+ }
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261214-feat-aio-kill-reqs-early-eb8b275acb5f
+
+Best regards,
 -- 
-2.43.0
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
