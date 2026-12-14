@@ -1,67 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262343;
-	b=UHRVbaKjx2m3FSDpHIwoW7Ez/JAJsidkJ3cQsHzt3iowgCL5pBS2xLqXE//Aycz1o54m
-	 UGxPbxrZDRhmcbqG+ZYx/5bpEbfKTxQwYTFGH0YQhvUaP9QDN0/jv9qpk/jvrKDkBjMJh
-	 /Ao+EJD9ndBykcc416q8gAx5+3n7V+oxHP/UJXl6JzB/zpvQc1Wl51nFhWfBWyqKPJTcJ
-	 RvndgW7uIUMqS93eroBi99MHMjTCSGivDoGOmXFG2erhd6mQKosK4JwiOfzTz6DfesW56
-	 le5+x2JAyo3wkEQpK2hhy6QV/7sfWKHhcT0aMCDuIeRuCxrJ9FEh9jSwazvPC3GznDg==
+	t=1797262581;
+	b=rXz5WmGWtLy9lpUOF+/po2CP1t2QPedOp6KdEJySd7QCrHtiJTbEDJduHLYm+YDDEIFI
+	 g4IQ28cKT03Ql8QeaTZOrBmyelgBszdUIc/kqGLQdG/GIiAIlZ+vdlFO/Whe/0vZdZ7Ph
+	 0HcA/rO29qa8UBg1wi5Edl0b0RgQ8tn1Pg2OAAOD0VMnyxV9dKDGu+bXmH1UxFinHi4Ch
+	 LxWmq72gHGSfpI1YArszdzlUO5Nrls+t7CNaM+m12bRJDZPbPKKyNsUOp5jFjppnOVdbd
+	 bRs9xx+NuW5ehzh/mWayVQ6HSVii6jLpI+1J+9mWQQx5E9594AqiMXYTnHJAbTAD9Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262343;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=c89Jm1gH/1YqqkHZYIXv1JQLA9cHrkCO1y/h328vnOM=;
-	b=p/QTeMmaiB4ZwSh4l/0FgxATE1N5yCKR5AzkLulq2pyPjbpN72pm7iFu+/tO0aZFqQrd
-	 qHewoAthp79z4F1wEvu0R+5SZAQ54hp16muJ10mCuCIlo/y5x2hYpejjNQ773J7ATitDq
-	 OclP2SiQwKNGB25OJQGDTUDAaD7f/zfniBSbBuUlanNouTKTZ0k/CA0ieImtkmUrzVPpl
-	 o22oX/U/CgMoMpdWVP3wrhcxMTETcuQEg01oNF8EAkkx6+82jN2NtuKPZwyTubDxt2k2T
-	 /no7h208ru3Z2kc0IEpp6KRw0ogDy/tcWgYfX7QiQjNnDaS2ZIbSHa6qoQRbVsQpSdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262581;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=8cbrivEJfb59sEYkKoUlpu+pLpll3rr829v5tesHTP8=;
+	b=lfv79cnigg16VWEAJ9KO568OhYy7e5/hFu37IGgdQ1HrhjmM7N6x++8oVdPyLB9yVRJt
+	 uCxqXYsTwQbVyJul+GklcVuw3ZnuDCimPapSrM2xjEaho9BIjhLbtL40vT0NydIiRufoY
+	 8/fda4iNP04kJmJJMcu74JajBevrDyqTrkvkR/j8IDEow1wLUALzexe+wKKFlp1iYJhQQ
+	 odeHgqlpJit2JtDZQgTRPMbbfiAwOJLHZsoifTdL+lOMuzizWyg4mMh3hOFVwqgMRSYA4
+	 5Iy0ZFHiKYmZztinkftQu2vaMT8MdjPuFTj73AFyGkpspEJ3hjMD7uHHVcUPYX2jPig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hnp7FTBP;
-	arc=none smtp.remote-ip=91.218.175.147
-Received: from mta0.migadu.com (out-147.mta0.migadu.com [91.218.175.147])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Zy0cHZbl;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=gDiGzBY2;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Zy0cHZbl;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=gDiGzBY2;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31A6C606A32C
-	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 15:32:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31A6C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D8D606A31D
+	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 15:36:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95D8D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hnp7FTBP
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=4dJtMqCVBpM474tyvDTWtVsF6wGfRLxmul9iPIxLNVQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797262339; v=1; x=1797867139;
- b=hnp7FTBPmwhPUbNe7EUmPvvbDlqm7M7bd/77i1/RqNbLwEr512GzLBqF7KSYuU3/g/uVHiMz
- wb/2mIhKZLCnjuRr/yw/wEpgfRze/yC897eu1NOiHWNOCWnwQGpjy5AWvX1y5Blu3Dpe7ROm/tL
- ZvFl6oaZ6kgr7mFqb/UVla6U=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5241e7974b6e7728;
-	Mon, 14 Dec 2026 15:32:18 +0000
-X-Mizu-Trace-ID: 5241e7974b6e7728
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-To: Jeff Moyer <jmoyer@redhat.com>
-Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
-	Benjamin LaHaise <bcrl@kvack.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	linux-aio@kvack.org,
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Zy0cHZbl;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=gDiGzBY2;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Zy0cHZbl;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=gDiGzBY2
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id A114322755;
+	Mon, 14 Dec 2026 15:36:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797262578; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8cbrivEJfb59sEYkKoUlpu+pLpll3rr829v5tesHTP8=;
+	b=Zy0cHZblXSGhKTNQocq8UWdxFgLNreUs7vJVatE2ftNpNjYmaUBMeG/w1mOweCV8eG1nYs
+	3HEB+ekYrHU7NR10x3br5A7MBv5kQDfF92wUeBzmkUHUL0ax1+GhgO+HM1Rv3SMFW8zLyh
+	TrCxAtW8LBFWxrNSugyoe6dzu4NywrA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797262578;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8cbrivEJfb59sEYkKoUlpu+pLpll3rr829v5tesHTP8=;
+	b=gDiGzBY2c8a5rGhCfV9miSF58PnHuckGDJorLxxshkRAESu2fo/8tkoY8okT51W8xQxXpT
+	ftnKFCzhDZJsIgBQ==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797262578; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8cbrivEJfb59sEYkKoUlpu+pLpll3rr829v5tesHTP8=;
+	b=Zy0cHZblXSGhKTNQocq8UWdxFgLNreUs7vJVatE2ftNpNjYmaUBMeG/w1mOweCV8eG1nYs
+	3HEB+ekYrHU7NR10x3br5A7MBv5kQDfF92wUeBzmkUHUL0ax1+GhgO+HM1Rv3SMFW8zLyh
+	TrCxAtW8LBFWxrNSugyoe6dzu4NywrA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797262578;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8cbrivEJfb59sEYkKoUlpu+pLpll3rr829v5tesHTP8=;
+	b=gDiGzBY2c8a5rGhCfV9miSF58PnHuckGDJorLxxshkRAESu2fo/8tkoY8okT51W8xQxXpT
+	ftnKFCzhDZJsIgBQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 6D44313353;
+	Mon, 14 Dec 2026 15:36:18 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id fd1dEvIMIGtQfwAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 14 Dec 2026 15:36:18 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id F213711E736; Mon, 14 Dec 2026 16:36:13 +0100 (CET)
+Date: Mon, 14 Dec 2026 16:36:13 +0100
+From: Jan Kara <jack@suse.cz>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Jan Kara <jack@suse.cz>, Amir Goldstein <amir73il@gmail.com>, 
+	Matt Bobrowski <matt@bobrowski.net>, Christian Brauner <brauner@kernel.org>, 
 	linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH] aio: overlap the grace periods of the kioctx refcounts
-Date: Mon, 14 Dec 2026 10:32:10 -0500
-Message-ID: <20261214153210.3815102-1-qiliang.yuan@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CAJruOm_WbGhF1vM+T1NCQgPR10YOmohui1rObaDHxKs8sVexvw@mail.gmail.com>
-References: <20261214-feat-aio-kill-reqs-early-v1-1-927b7ae7d7d5@linux.dev> <CAJruOm_WbGhF1vM+T1NCQgPR10YOmohui1rObaDHxKs8sVexvw@mail.gmail.com>
+Subject: Re: [PATCH 1/2] inotify: convert read to read_iter
+Message-ID: <phta5npniz6ti6bdys6cimq4vmwr2iaog5j2n6h46e7wj2vjpc@i5yw5dva2tc2>
+References: <20261207-nowait-fsnotify-v1-0-9dfc0957f143@kernel.dk>
+ <20261207-nowait-fsnotify-v1-1-9dfc0957f143@kernel.dk>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -71,28 +111,69 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-nowait-fsnotify-v1-1-9dfc0957f143@kernel.dk>
+X-Spamd-Result: default: False [-12.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[suse.cz,gmail.com,bobrowski.net,kernel.org,vger.kernel.org];
+	RCPT_COUNT_FIVE(0.00)[6];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email]
+X-Spam-Score: -12.80
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-On Mon, Dec 14, 2026 at 10:01:24AM -0500, Jeff Moyer wrote:
-> On Mon, Dec 14, 2026 at 5:55 AM Qiliang Yuan <qiliang.yuan@linux.dev> wrote:
-> > [...] LVM tools set up and destroy a libaio
-> > context in every command.
->
-> Why do the LVM tools do this?  This is about the worst possible way you
-> could use aio if your goal is any kind of performance.
+On Mon 07-12-26 14:33:54, Jens Axboe wrote:
+> inotify reads go through ->read, which can't be told about IOCB_NOWAIT,
+> so io_uring has to hand every read of a blocking inotify fd to io-wq.
+> Convert it to read_iter, treat IOCB_NOWAIT like O_NONBLOCK, and create
+> the file with FMODE_NOWAIT.
+> 
+> Cc: Jan Kara <jack@suse.cz>
+> Cc: Amir Goldstein <amir73il@gmail.com>
+> Cc: linux-fsdevel@vger.kernel.org
+> Signed-off-by: Jens Axboe <axboe@kernel.dk>
 
-Each lvm command is a separate process that scans the device labels at
-startup, and lvm2 reads them through its bcache, whose default I/O
-engine is libaio (lib/device/bcache.c). The context therefore lives for
-a single command. On lvm2 2.03.31, one "lvs" does:
+Looks ok, just one question:
 
-  io_setup(256, ...)
-  io_submit(...)   x5
-  io_destroy(...)
+> @@ -696,12 +692,15 @@ static int do_inotify_init(int flags)
+>  	if (IS_ERR(group))
+>  		return PTR_ERR(group);
+>  
+> -	ret = anon_inode_getfd("inotify", &inotify_fops, group,
+> -				  O_RDONLY | flags);
+> -	if (ret < 0)
+> +	FD_PREPARE(fdf, O_RDONLY | flags,
+> +		   anon_inode_getfile_fmode("inotify", &inotify_fops, group,
+> +					    O_RDONLY | flags, FMODE_NOWAIT));
+> +	if (fdf->fd < 0) {
+>  		fsnotify_destroy_group(group);
+> +		return fdf->fd;
+> +	}
+>  
+> -	return ret;
+> +	return fd_publish(fdf);
 
-The libaio engine is there to read the labels of many devices in
-parallel, so the setup and teardown are paid once per command. The same two grace periods are paid at exit by any short-lived
-process that leaves a context behind, through exit_aio().
+Why do you use FD_PREPARE / fd_publish() scheme instead of simple FD_ADD()?
 
-Thanks,
-Qiliang
+								Honza
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
