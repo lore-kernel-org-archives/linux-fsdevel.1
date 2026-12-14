@@ -1,90 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266509;
-	b=gHrOPyMyjSFtRLpz5qr/dB8WIcJSsiFOsE1lUklJxxoBJ2YrxyR0KjHiQl1GWJ7/m34F
-	 eyChG5ZpZS0ZQt/IvMHnxaSLxRxOrYqnyy5HRO3AbhSP4gawSZoqxq592cW6IDAERjwtg
-	 I+L21e6wqMk3pg+NbGbBpw0kmJB3eTWPNGxft/g5CDk5731UM/kCJnMc9PxGmmhofOi8F
-	 b1M5FCE6emS2uUHjflvUTEcxktFiQJmKNsLAb0AD4YmZASdr/KbcwihU50kCStikdcVim
-	 s2OjAPL/m7aZPBy+ZQihaLQ5IlFXlmB4WXN5lVd3MCxrz+VqW5KHz6Aczf9cR8Or4dw==
+	t=1797267168;
+	b=uJdJfgUalDoW2K4MWXwCajwqpFbt3T47iVhh2NkKlwa92j+ipWLgBkbDiRdPS0DN4Jl+
+	 NgUqybNtoE7BEyJa8q7xDI2HqEoNeqRz6nz+e2CguZ9l+n/LzbPjP2r9UagBcDSo/3cVc
+	 e9prRMUxLfKO6jNNOHEpCwdKwCSTgtCHpTBiyjj+SaANg6I5uNGgVzjoeyPRp3ah2KKW2
+	 3TK3ZnGB4UF47Uv/h35YVk96VYI8e8lmkjurBTlZYicdty4wtkKY0VJKTVqtLjMcttHqw
+	 gsCegqpjk43HqJXJkyorZKpKcELHe/uw1yQ/B58k0g7N9YOVQWZDUzrE3aXeo1FOeqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266509;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267168;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZqhNuV2RxnjSaAw5l8Ang+bMliew8hGFG38pZOMK5/Q=;
-	b=d5J9bW8HrDXZIHxnvHxgv0ObDhfasKkak0ObPjOS8/C7vzlEqxEpKVSUaoMFH4JS61v1
-	 1aQsvrSClTKWkkq6ZLE+05+9mLL9sdeKgz87ilqaowDbu25EMc25L77aj/rnFL0Y65pIU
-	 82BO276TOKgH1ArArsj0bIWPiqdxxeyxw7ChAzdA/iZmMqCKdJYJtRxqqRzZ6jHsoqnVq
-	 PJvcqWmrLAfLBznjUMYqDcfquDYpE1MzWVkviFe2S7/xRQPhcT2flTi/psOxOx6b4OqK1
-	 1kdgT3yaxyTkoj4PVCJvIqIeQs/Zf3KzTU4GuR2ATOBwQpazQbZric6tjFMuSg5WNtA==
+	bh=mYusrD3uElio2dQu11/wCGVTTFlxva9+zKvDTH6oNMM=;
+	b=Oc3x3JxL4vrNxc4RdRCUaW8fS0KeG/MD9oXco59OTq+yCgzrwsSjIy04j9jATb0OUQ3t
+	 QIgU9xa+UrPWSuf66l44WmyNnw5Ea7PKqZHX/CRT5/HBkPxnSM2xdmsr2x/ebD4fQhwKN
+	 Y94ZIhYhtJi9+bY+mN10zkD2t2iLSoYkeFH/Pk6/ZIzN+gEsogOqRzxhYcbZKcrKBKNoL
+	 Z0cYUqQ5d+BMYyyqt3lKqC4siL82k48UNc+74Oo/fuh35iDb0kYdFTbyG3CDBlKDW5l4o
+	 m907B6sRXpSs2a7GAIj6KpOxhMAeXTtuzoaHGr1NmPPyXeD6+qunOi3ZCMvhchk4R1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=KRQAT7bH;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sTGY47Xh;
+	arc=none smtp.remote-ip=91.218.175.19
+Received: from mta0.migadu.com (out-19.mta0.migadu.com [91.218.175.19])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6286C606A31D
-	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 16:41:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6286C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D1F606A327
+	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 16:52:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4D1F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=KRQAT7bH
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-15ea896ddc8so4725609c88.0
-        for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 08:41:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797266507; x=1797871307; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZqhNuV2RxnjSaAw5l8Ang+bMliew8hGFG38pZOMK5/Q=;
-        b=KRQAT7bHRQ54wLmwnuClid6BmZLYX3hCMMB2+fKaI3G+u82wuKmNSnjs0kb8/SBVDa
-         ynHTK05aFVhvhdt7V/jiglHvugKW3fqOtm4JTRLQNc9AhcQHzQtlH0Ov5WvNXQGbdeW8
-         g3Y01YamTn+RXhFp6ZA0+SnmJPEwYAJH7BUWz3ft6R4qKIKMlWR57KSnZqQ/0sjj2ylT
-         Sp6JvlEdJkSxo8Z0lKSVgMtPSZgaFKBiPA5ERCI2cOm/ZK1HUYaGRBOmQ19l2rsMyZvf
-         UtZ60RxD1tS0UnLUZGZMKUdn9mfHtigCW6l3EXvbw+pNTjw20GXpp5apKaJAksb/OquY
-         TERg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797266507; x=1797871307;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZqhNuV2RxnjSaAw5l8Ang+bMliew8hGFG38pZOMK5/Q=;
-        b=BOejH+MRP9zVMYiJTU/HLS826nWsJMlmgYClD/CXxvFU0Jz194g6lo3duYstPLwVVn
-         0aFNQgvlA8ZalH8ySdEYZVhKyTk4ymFiSgoLcjn21ZE7NKTLhvZ7IMGzUxLx6/iG/AJ/
-         k5nqpCb9Q7su8udenfe/sb9z3fkqHvwF0nXBPVlAnUns8Ac9uZHmzgszwWdvRpOc0OfX
-         1cP2CT0sHwNoGny9yT+3nj/Xlg1kcEUyNhMO+NsL6AzV0jJA/GE4I1PEaLelFeYy3GWS
-         eto1lI6kwywvkgvGbVRuS8fXPtJEK37qBNTi8xhRSpVKLdMLLwHIpTUy0YtYWaHRIlqc
-         4mcg==
-X-Forwarded-Encrypted: i=1; AL+hErGe3QSkgTDOhoOfYpv0dMsbySlT6tDrs/HsMkZpC0tx/ZpzbRnMRaGARp0YquXcPYVPj3KW7ldP5CM/7OqX@vger.kernel.org
-X-Gm-Message-State: APuU4Z9U3Ej2xWURk8xRXb7j8Ya4CFEQ/nEqQFo4pJoVD2wGnFR9KBMA
-	4YahlI6lh1Sz1Nteqy0S+hpwiA1N9VXmu6XDbF+agKSe/iq/TnIQtSjA3Q7ggbI2AWJuRMx10PQ
-	i+5yrsqY=
-X-Gm-Gg: AZFdTZc8ZIXXlkT2NVMJ10BbnSTNkSFMGmXf4JiXyLaUUHIFnb6DFBLGGb8RFPYirC4
-	/crnFaGlnxOQg84ofTq1CRU015I0jvpG9vsXKT/9ze+GBpMVkh+STaT2xM/1NQKMbd+y1a7p50b
-	GKQajfYlBcdWCZNTG8ug0KUGXfadJlKELogEUnts0XNyeZEQ7fs9VAEErLr75v1a8ytjwjp4y6h
-	AoseJIYMB+lPP9lSRo6X2xzqQrK05wlOE7RO8Zy375Ix3G6EcqtvjoPBjC8e/DSkOiOmxYoClIz
-	0JG37yfQnV7MEJYzWo4lhhCx45WOqmD9MRCFBDSsTvhv2F8iUVbVarYrmsZUx8CFLHTrcFksoQy
-	gKYEUQpcRtD1B4ZSkG3888MTNa/7JYuu/gx8L9W18SZDUDJA0lSSPlSs6EzBNlVnfn02XbtB43g
-	pXuFAdK99IchyfOhM0lBk9myiNqOEYbgqYzvHcp/keZmNBMVbx9C7uALuGvLA2U5uRBzSVZ9iUp
-	IajL6BXg89/E97m3Kqi/dOJfL5uFNJcebrBBayhRwe+pm5csKNHATV5J/dgGJFJNg12MUzG0WP1
-	xnBLYSKglmoBfVKrGtvIGaFAi1o6LiJ7FJqlnqyRFtBSrlKEUDTXap8M0RRJFRKTW2Us63Yd+gs
-	8czN9IDXfKuo5cHWx0SD2gMDYQPZYmLdLyga+vKbiioH73/Rl
-X-Received: by 2002:a05:701b:20de:10b0:1b6:2d35:8635 with SMTP id a92af1059eb24-1b62d358833mr3819447c88.21.1797266507396;
-        Mon, 14 Dec 2026 08:41:47 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b621faf433sm21839742c88.0.2026.12.14.08.41.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 08:41:46 -0800 (PST)
-Message-ID: <4e12dab4-c007-44bd-8d5f-d5a2c56e1ba7@kernel.dk>
-Date: Mon, 14 Dec 2026 09:41:45 -0700
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sTGY47Xh
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Mt9q1BhYpmiZ9Rx+iBLi4dZL2Pzbh6OWqA7v6tczAlE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797267166; v=1; x=1797871966;
+ b=sTGY47XhC1tus6Jk1OEYAN/2QknzD5ecelFqL1kwDF8DbYn78ZZee/xDqsGCOhdGCSkM1385
+ /OReRr9ILyrIBef3RGWQqMWj9YEfInA6G19WoFdx2BHEfvYFvBzm9COxlRR/7zpqADGDF1patNN
+ G/4+yqsRoS8P+NdmnRv3xENk=
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 43c03d95c99d6902;
+	Mon, 14 Dec 2026 16:52:45 +0000
+X-Mizu-Trace-ID: 43c03d95c99d6902
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: David Laight <david.laight.linux@gmail.com>,
+	Al Viro <viro@zeniv.linux.org.uk>,
+	brauner@kernel.org,
+	jack@suse.cz,
+	rafael@kernel.org,
+	dakr@kernel.org,
+	johan@kernel.org,
+	pablo@netfilter.org,
+	fw@strlen.de,
+	phil@nwl.cc,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	hawk@kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	kas@kernel.org,
+	harry@kernel.org
+Subject: Re: [PATCH 3/3] seq_file: start with a 4K buffer regardless of PAGE_SIZE
+Date: Mon, 14 Dec 2026 08:52:40 -0800
+Message-ID: <20261214165242.3180345-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <2026121025-yield-irritable-e7ea@gregkh>
+References: <20261208222408.67218-1-usama.arif@linux.dev> <20261208222408.67218-4-usama.arif@linux.dev> <20261210091812.3323044b@pumpkin> <2026121025-yield-irritable-e7ea@gregkh>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -94,56 +92,68 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] inotify: convert read to read_iter
-To: Jan Kara <jack@suse.cz>
-Cc: Amir Goldstein <amir73il@gmail.com>, Matt Bobrowski <matt@bobrowski.net>,
- Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org
-References: <20261207-nowait-fsnotify-v1-0-9dfc0957f143@kernel.dk>
- <20261207-nowait-fsnotify-v1-1-9dfc0957f143@kernel.dk>
- <phta5npniz6ti6bdys6cimq4vmwr2iaog5j2n6h46e7wj2vjpc@i5yw5dva2tc2>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <phta5npniz6ti6bdys6cimq4vmwr2iaog5j2n6h46e7wj2vjpc@i5yw5dva2tc2>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/14/26 8:36 AM, Jan Kara wrote:
-> On Mon 07-12-26 14:33:54, Jens Axboe wrote:
->> inotify reads go through ->read, which can't be told about IOCB_NOWAIT,
->> so io_uring has to hand every read of a blocking inotify fd to io-wq.
->> Convert it to read_iter, treat IOCB_NOWAIT like O_NONBLOCK, and create
->> the file with FMODE_NOWAIT.
->>
->> Cc: Jan Kara <jack@suse.cz>
->> Cc: Amir Goldstein <amir73il@gmail.com>
->> Cc: linux-fsdevel@vger.kernel.org
->> Signed-off-by: Jens Axboe <axboe@kernel.dk>
-> 
-> Looks ok, just one question:
-> 
->> @@ -696,12 +692,15 @@ static int do_inotify_init(int flags)
->>  	if (IS_ERR(group))
->>  		return PTR_ERR(group);
->>  
->> -	ret = anon_inode_getfd("inotify", &inotify_fops, group,
->> -				  O_RDONLY | flags);
->> -	if (ret < 0)
->> +	FD_PREPARE(fdf, O_RDONLY | flags,
->> +		   anon_inode_getfile_fmode("inotify", &inotify_fops, group,
->> +					    O_RDONLY | flags, FMODE_NOWAIT));
->> +	if (fdf->fd < 0) {
->>  		fsnotify_destroy_group(group);
->> +		return fdf->fd;
->> +	}
->>  
->> -	return ret;
->> +	return fd_publish(fdf);
-> 
-> Why do you use FD_PREPARE / fd_publish() scheme instead of simple FD_ADD()?
+On Thu, Dec 10, 2026 at 11:11:11AM +0100, Greg KH wrote:
+> On Thu, Dec 10, 2026 at 09:18:12AM +0000, David Laight wrote:
+> > On Tue,  8 Dec 2026 14:23:34 -0800
+> > Usama Arif <usama.arif@linux.dev> wrote:
+> >
+> > > The first read of a seq_file allocates a PAGE_SIZE buffer: 64K with the
+> > > 64K pages of arm64 and powerpc, 16K with LoongArch's default.  With
+> > > init_on_alloc, all of it gets zeroed.
+> >
+> > The sysfs code may well zero it as well.
 
-No particular reason, it'll work the same. Just saw your other reply,
-sounds good, and yes making that change is obviously fine. Thanks!
+It does, and that stays: sysfs_kf_seq_show() still clears the whole
+PAGE_SIZE buffer before calling ->show().  The timings in the cover
+letter are for /proc/self/stat, /proc/self/status and cgroup.stat,
+none of which go through sysfs.
 
--- 
-Jens Axboe
+> >
+> > [...]
+> >
+> > > Start with 4K, as kernels with 4K pages already do.  sysfs still gets
+> > > PAGE_SIZE, which sysfs_kf_seq_show() needs, from seq_set_initial_size().
+> > > A record that doesn't fit grows the buffer by doubling, running ->show()
+> > > again for each step, and a read() of a multi-record file returns about
+> > > 4K at a time.  Both already happen with 4K pages, where nothing changes.
+> >
+> > I don't think you can change that copy of PAGE_SIZE unless you also change
+> > all of the other places that PAGE_SIZE is used in association with the
+> > sysfs_code.
+> > ISTR that sysfs_emit() relies on the same allocated buffer.
+> > So the PAGE_SIZE all need changing to (say) SYSFS_BUF_SZ before the value
+> > can be changed.
+
+sysfs keeps its PAGE_SIZE buffer, so none of that changes.
+sysfs_kf_seq_show() refuses any buffer smaller than PAGE_SIZE before
+it calls the attribute's ->show(), so no ->show() or sysfs_emit() can
+see less than PAGE_SIZE, whatever the seq_file default is.  The
+fs/sysfs/file.c hunk in patch 2 keeps sysfs reads at the single
+PAGE_SIZE allocation they do today.  Without it, a sysfs read on 64K
+pages would first go through 4K, 8K, 16K and 32K buffers.  Outside
+sysfs, nothing passes a seq_file buffer to sysfs_emit().
+
+> Yeah, let's not go there please.  sysfs files are tied to PAGE_SIZE
+> implicitly.  Let's not change that unless there is a real problem here
+> that this is causing, which I don't see happening here.
+
+Agreed, and the series isn't meant to change that.
+
+What patch 3 changes is the default first buffer of the other seq
+files: procfs, cgroup, debugfs and so on.  They already start at 4K on
+x86 and on 4K-page arm64, and the buffer doubles when a record doesn't
+fit.  A ->show() that can't cope with that is already broken on 4K
+pages; patch 1 fixes xt_hashlimit's.
+
+The point is the cost outside sysfs.  With 64K pages, every open and
+read of /proc/<pid>/stat, status or a cgroup file allocates 64K, zeroed
+with init_on_alloc, for a few hundred bytes of output, where a 4K-page
+kernel allocates 4K.
+
+Greg, would you be OK with the fs/sysfs/file.c hunk in patch 2 going
+through the VFS tree?
+
+Thanks,
+Usama
