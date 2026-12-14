@@ -1,105 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797228938;
-	b=1n6XnPs+zAActe0MYlJ05AAfJ+629CqAXxGR2VS6H8+0aLn/Jtw1iVJZaHV1GPJicy2s
-	 BmgrfRab4QIV/giyBaEwNz9JSsYGLd06thUTxM19NoD8FKH/uKUBR7RYaJhPF3ByyyhPz
-	 Iojvo+6u8oj2oYHQW/G1qLFcLuxx6PZ10sc2cXvo5V3KcZ+oNUKYGwbslhn06ZDawEtPg
-	 9JyDwn2cXs7T/Lqw4MMd5dh/peH5sjaQWWpglO8DEPZVCHEXkqFtKZYkzhNUNd/rlTFuz
-	 S/HP4I5mwAU3zHnUibV8wsW4AlYhLS5ykw4IbvGX8qKf4U7vUAUoqSLQ6lmRDaA4Vog==
+	t=1797228945;
+	b=JDCLRCRngrIMEU7ITDae8S+R+p8/Ps+RZlCkzAUWbn6Os4fc4BvUp2yZLNwbym5/DASX
+	 d4gw8d7PPuVTrNX26MxsuKl8dgp5Yz8ETMLzWN3sZG9e4zGSpBIEh+1idi+Z12SeGtgOO
+	 rQ0riEmyHihCJVy1mC84ZrRuX17hcdKk6n1QNs4XqTRNQoUDKGxiDaPTaw1NKVuVD7meD
+	 sFYMkYB5/f6cK4SKCj6S5QNf2r/Znvp5lurg86g4yhl7Zlci8Za4gxTvMRH25Dnw9UYeR
+	 8dY/Z8vKLAADP6r2S8Y1JEF/g4FnAz8oGDotIGjyzkHj7kzRHARmC/FdXIIVdmSTv0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797228938;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DTx1DSmB7j/CnOGlmR8bFi25JqwKw7v0SAHUQy8L/34=;
-	b=He6YTeQyDoMA0jQS9PgqTiN6Gj8CCOzSZUl+IeAQR6mkAWpufbE+jfXb7t+UGPsys6z8
-	 MnpbDUQtpizXHsPOskNQ7A6Rh3yIxXV1BYn7LvhM2LS3ZswlV/ISI+ENZK5EZaXtTSBlU
-	 aaLO0WrN4+QrwU14xj3Jh67kJTFyfw10mTC6TAkV9STyF+hboxzYPOCVYwUJsZ60cYDuK
-	 enpOeNAq/xFjy+OvSsFHEBno8NLMBDDQe5DxSsqU4+X9u8woFTy+5FP85sS9qp+1cKIVU
-	 wLjagKS4X23LIDWHRmXqtjSJOlzJ5E9hnWe7RE31aJgkozCWYpwgxPQxmZ4AS1qbyNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797228945;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=N2c3sCpBGtEcTZAQlwUY8R4yxwQCJYplvp3onSJbrzQ=;
+	b=Ea5JMaZioYKY7vSrY0396uRYHqTDmAgL46IRkzC/Kkxz9ysCEnUwmelTj0J6cSdDYKoE
+	 4kFAOn58P7wgDTs1NAWImrO0np05hjRtFGbFxywS5Al4Vnwm9f16w9ZWtRK+ZPzqeuBQB
+	 dH2DnBp/mmWO4HYIMo1EvSqj6L6lEdc65kM0YLbbIZc+fOumxRqKBhQJkz4144ADuj3F3
+	 HTha43Fngqs0oYElT8gXBoPMyMne7wR+qfxQoy8sH+/UjP+qtBwGmJj7PktMejBJksh5U
+	 ifCPkrqpVOtc7Pbr8tlL+OMWps9scVJoaNAWwDDNApvNOuLf6PUqAjOtXE7tR2jGzZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JHCOFvRu;
-	arc=none smtp.remote-ip=74.125.229.5
-Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.133
+Received: from mail-oo2-f5.google.com (mail-oo2-f5.google.com [74.125.231.133])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D69D606A32E
-	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 06:15:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D69D606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JHCOFvRu
-Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38748027e51so1267405eec.0
-        for <linux-fsdevel@vger.kernel.org>; Sun, 13 Dec 2026 22:15:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797228937; x=1797833737; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DTx1DSmB7j/CnOGlmR8bFi25JqwKw7v0SAHUQy8L/34=;
-        b=JHCOFvRu/DpTztgWuJPaxNfL/0wAsKZryEvc/WUecsjt+/gLQLDIAdv6Gx0xy7GBMZ
-         uenJVdua5mw4BzdCGk+gIRV+m5A0coxGYGZIyk2saVqVzyujqyQxt2txkFRrcKa7sgK9
-         8WVXfn2pczvpg7n1D0gD5yP2YzjE2l2xQV/5/aN2hBKOVtNqgKglE1Lacc9AmkjQlQ+c
-         pii/vuKq5ncz462hova+TFcrbkeGhAWIiHHE6HvDHQaOrf/KVUjhCDuCN7BG3s0Z1pDa
-         NYekNXaB3JSrVcfnqYYMU19ZtNKlx/OSV13ZaydFQfrHxX/KKdhPHh8ar+nfIjP9v3Mt
-         nWTw==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95629606A329
+	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 06:15:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95629606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f5.google.com with SMTP id 006d021491bc7-7033e26cb19so1031468eaf.0
+        for <linux-fsdevel@vger.kernel.org>; Sun, 13 Dec 2026 22:15:44 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797228937; x=1797833737;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DTx1DSmB7j/CnOGlmR8bFi25JqwKw7v0SAHUQy8L/34=;
-        b=BHw5vZu+bN7iaWlCReWsEluAKcO4YWB5q57KQ805osGyZxVaFO0i1ek9mDErFQ2/TZ
-         1Ki01vOKejE53+L5dDXDfVUY9wUOLa1XeXkHXjBAQqZdckNnMMaJLDL70JXUexbLQTSt
-         ynlKcQVJb8vgbTOa5WZD5oiB4nOcqGm4jDdcDh1PluZkH+EumJ/Nwlx9RaIbF9l08wFG
-         fEeK7/xE86OCc2ZLeudvAtzNNtnr8vZW4M/n0vnd5vYi5bx4m2cmrDR/R6zNnx3kbA3k
-         /ecFWrHZkdREF8qqk9AIj+9yqYnwcQy7eWpw4mYQTIQdFAM5oNHrxMIFQYAomi7zQFYI
-         F/gw==
-X-Forwarded-Encrypted: i=1; AL+hErFCXjZtZhWg7kEw3zgkcy33QvcfQ2N6lXCM4/gqYJXMTjEYOh/YBzXz6udgfUppCEdnh1mEcRU5nHjCedlf@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhpLWsByCYkveTYYfc19OqXywGufdmu+zE7LePmH3OaNQ4Q9ZZ
-	6mNTg4jKs3gtsk+wqX1HNlhSu3q7nAv+fJn+5TMTY0XjkVHyeCg2H9sq
-X-Gm-Gg: AZFdTZd2JWJ5MiXi2HloFNTnLadU9crinZMytUuyRvftM3MpJYlXjwn7Bd72gUxwykz
-	42YZU+prfVbbdGIDHuC90arWpajSRIyLwBF3qYE7/fRLER1KUsxUvshqaQWSejYth9HhdUud2+S
-	dHAMfQKlaa2Gx9bCS6WQbPXlB0Lq4eHWdFH/LW+2uaihPswO6qMvBktiKbnQ0T47VWfoaqsBeT0
-	o2WS7UpP39XKgmgcB0/lLH3+kzZ3BMU9KffcuEC0WwfdY3G6BPB81+hV/L+01eZzMMzXajiCrNw
-	GfotbvoRCOYj56l/HoqTJi9Eb4p8xWXo2qqIPQFsvG6LJYJAue4sBAfeFNY8KVUcGv3wlVIGQwk
-	4lukRlkx7uCr1hewvrZivvFIK8euQLEfUofkMCO8FrGspOtbO43IPANQdvrtPOeKM7zyATMAMcm
-	WBPMshvOLHyyp4fyFB4zN+hB4szmtsKBiEAD5LI0/QkjauCgxudfTQ6kFzswWGl3LBw9eXhORYO
-	lXDVwMYCi+lVeDKLoKR69oiQmw40KHItOx545iq3s5nTQPuDuYB0oRdpQDYtTvpCV5al8aCXE+i
-	70tdvf7PPgRPm/p4XfUwFUORjpDA4M8tp0De6wnoiCd1/1bWs8pSb0UUHuPIbOl5CmKS/SsShJ5
-	ijtRI4ypB05WBSGc9FUYep+SW0Bc0Q+ywZFDRtQ==
-X-Received: by 2002:a05:7300:3b1f:b0:358:3426:d601 with SMTP id 5a478bee46e88-389f61e2e97mr7712423eec.2.1797228937480;
-        Sun, 13 Dec 2026 22:15:37 -0800 (PST)
-Received: from localhost.localdomain ([76.91.113.9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76daffdsm29174687eec.19.2026.12.13.22.15.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 22:15:37 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Jann Horn <jannh@google.com>,
-	Alexey Dobriyan <adobriyan@gmail.com>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Paul Moore <paul@paul-moore.com>,
-	Chen Linxuan <me@black-desk.cn>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	criu@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hungyu Lin <dennylin0707@gmail.com>
-Subject: [PATCH v2 2/2] proc: stop the timers file at a privileged execve()
-Date: Mon, 14 Dec 2026 06:15:25 +0000
-Message-ID: <20261214061525.98810-3-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214061525.98810-1-dennylin0707@gmail.com>
-References: <20261214061525.98810-1-dennylin0707@gmail.com>
+        d=1e100.net; s=20260707; t=1797228943; x=1797833743;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=N2c3sCpBGtEcTZAQlwUY8R4yxwQCJYplvp3onSJbrzQ=;
+        b=mKyeNIhcGKihppHFtp+VLe1QoyBnHCMSgpHzkfKiZPLV1At9kl4qsxlp2asjwUOS40
+         Vp55w0jRe9CPWupudLsc+x6hL7Yqf7r0eKjN6EyuYd+yVg0w2uw2/HYDd0Fbf/Wg2Bx8
+         YKZbU2diULVgbRLifCgf+ZnjBvKsaboKfABJ6268NLd8q2PLN5gJOuuLoxAT/uTilZNu
+         6/8annr1xIPlf7izS/UJyQSui2Nwm7L+QB3entITK7cf9R3UM9HxsU6Tz3T0iIYJHRZu
+         k9bRMhvtZGXMcZEtDBFXOfr0a737trBDHI14+TJe/0ENc84iXe0sS083WPMwqUDWSZPy
+         NIEA==
+X-Forwarded-Encrypted: i=1; AL+hErFnZJymJXXPL8dR9sBu1Wz+M/4xR6+suEghzzw6hL4W1EERs21jhIiTgq0WYkFWmk8w6KKZWHNP0jlhd9vF@vger.kernel.org
+X-Gm-Message-State: APuU4Z8CVG15NUFPCVAjCbA8V6NrygkCKJ0X7lcC7ezq05bDFhUSKIjw
+	h2cHPLN7/3ke70sAN2qr8bZOqGHTwxYikm+HIqXQwe3vN2cFqCDVFHHpKov75+xpbIgG0VIWVkO
+	mBqlXxHlpjrdr5V9EndMVI4jV+TczJAgCwGTHBUC2BA3N9VmGeaBtws/b9AU=
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -109,114 +58,134 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6820:6ac3:b0:6ff:3c22:3053 with SMTP id
+ 006d021491bc7-71c5fc70438mr5761163eaf.51.1797228943618; Sun, 13 Dec 2026
+ 22:15:43 -0800 (PST)
+Date: Sun, 13 Dec 2026 22:15:43 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b1f898f.77af066b.f53e0.01e7.GAE@google.com>
+Subject: [syzbot] [fs?] [mm?] KCSAN: data-race in xas_create / xas_find_marked (8)
+From: syzbot <syzbot+3a6ef48975242c6cabb2@syzkaller.appspotmail.com>
+To: akpm@linux-foundation.org, jack@suse.cz, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	syzkaller-bugs@googlegroups.com, willy@infradead.org
+Content-Type: text/plain; charset="UTF-8"
 
-/proc/<pid>/timers can only be opened by the owner of the task but it
-lists the timers the task has at the time of the read. So a file that
-was opened before the task executed a set-user-ID program keeps working
-afterwards:
+Hello,
 
-  observer, uid 1000              target, uid 1000
-  f = open("/proc/<pid>/timers")
-                                  execve() of a set-user-ID program
-                                  timer_create()
-  read(f)
-    sigev_value of the new program's timer
+syzbot found the following issue on:
 
-That is what the mode of the file is supposed to prevent.
+HEAD commit:    c7e6e95444f8 Merge tag 'ksmbd-for-7.4-rc7' of git://git.ke..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=12119d6d580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=56904b035e217f5a
+dashboard link: https://syzkaller.appspot.com/bug?extid=3a6ef48975242c6cabb2
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-Use the exec id helpers and hold exec_update_lock while the timers are
-listed. The file needs its own ->release for that so the exec id can be
-freed. Reading a file that was opened before an execve() now fails with
--EACCES if its opener has no access to the new program.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-Fixes: 57b8015e07a7 ("posix-timers: Show sigevent info in proc file")
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/9d876320e666/disk-c7e6e954.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/7205595b4e60/vmlinux-c7e6e954.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/a6b3a010537e/bzImage-c7e6e954.xz
+
+AI-generated root cause summary:
+In `lib/xarray.c`, `xas_expand()` writes `xa_to_node(head)->offset = 0` under
+`xa_lock` concurrently with lockless RCU walkers such as `xas_find_marked()`
+reading `xas->xa_node->offset` before `xa_parent()`. Because `xas_alloc()`
+leaves `node->offset` uninitialized (retaining any prior slab value) when
+allocating a root node with `parent == NULL`, and `xas_find_marked()` reads
+`node->offset` without `READ_ONCE()` or ordering against `xa_parent()`, a
+lockless RCU reader ascending from a root node as the tree expands triggers a
+KCSAN data race and can observe a stale `offset` alongside the newly installed
+`parent`.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3a6ef48975242c6cabb2
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+3a6ef48975242c6cabb2@syzkaller.appspotmail.com
+
+loop1: detected capacity change from 0 to 49152
+EXT4-fs (loop1): Filesystem with casefold feature cannot be mounted without CONFIG_UNICODE
+==================================================================
+BUG: KCSAN: data-race in xas_create / xas_find_marked
+
+write to 0xffff8881073f7241 of 1 bytes by task 18004 on cpu 0:
+ xas_expand lib/xarray.c:621 [inline]
+ xas_create+0x685/0xbf0 lib/xarray.c:662
+ xas_store+0x6f/0xd20 lib/xarray.c:796
+ __filemap_add_folio+0x704/0xa30 mm/filemap.c:914
+ filemap_add_folio+0x1e0/0x3c0 mm/filemap.c:970
+ page_cache_ra_unbounded+0x1a4/0x3f0 mm/readahead.c:293
+ do_page_cache_ra mm/readahead.c:348 [inline]
+ force_page_cache_ra+0x190/0x1d0 mm/readahead.c:378
+ page_cache_sync_ra+0x133/0x580 mm/readahead.c:602
+ filemap_get_pages+0x314/0x1020 mm/filemap.c:2743
+ filemap_read+0x20d/0x8d0 mm/filemap.c:2853
+ blkdev_read_iter+0x29c/0x390 block/fops.c:892
+ new_sync_read fs/read_write.c:473 [inline]
+ vfs_read+0x6ac/0x7d0 fs/read_write.c:554
+ ksys_read+0xdc/0x1a0 fs/read_write.c:696
+ __do_sys_read fs/read_write.c:705 [inline]
+ __se_sys_read fs/read_write.c:703 [inline]
+ __x64_sys_read+0x40/0x50 fs/read_write.c:703
+ x64_sys_call+0x2135/0x2550 arch/x86/include/generated/asm/syscalls_64.h:1
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+read to 0xffff8881073f7241 of 1 bytes by task 18368 on cpu 1:
+ xas_find_marked+0x42f/0x650 lib/xarray.c:1500
+ find_get_entry mm/filemap.c:2116 [inline]
+ filemap_get_folios_tag+0xf8/0x420 mm/filemap.c:2382
+ __filemap_fdatawait_range mm/filemap.c:522 [inline]
+ filemap_write_and_wait_range+0x202/0x2f0 mm/filemap.c:691
+ filemap_write_and_wait include/linux/pagemap.h:64 [inline]
+ sync_blockdev+0x35/0x50 block/bdev.c:275
+ kill_block_super+0x3c/0x70 fs/super.c:1854
+ ext4_kill_sb+0x66/0x80 fs/ext4/super.c:7638
+ deactivate_locked_super+0x89/0x150 fs/super.c:558
+ get_tree_bdev_flags+0x2b3/0x300 fs/super.c:1823
+ get_tree_bdev+0x1f/0x30 fs/super.c:1844
+ ext4_get_tree+0x1c/0x30 fs/ext4/super.c:5989
+ vfs_get_tree+0x57/0x1d0 fs/super.c:1881
+ fc_mount fs/namespace.c:1282 [inline]
+ do_new_mount_fc fs/namespace.c:3941 [inline]
+ do_new_mount+0x288/0x730 fs/namespace.c:4017
+ path_mount+0x4ad/0xba0 fs/namespace.c:4368
+ do_mount fs/namespace.c:4381 [inline]
+ __do_sys_mount fs/namespace.c:4608 [inline]
+ __se_sys_mount+0x28c/0x2e0 fs/namespace.c:4585
+ __x64_sys_mount+0x67/0x80 fs/namespace.c:4585
+ x64_sys_call+0xc3b/0x2550 arch/x86/include/generated/asm/syscalls_64.h:166
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Reported by Kernel Concurrency Sanitizer on:
+CPU: 1 UID: 0 PID: 18368 Comm: syz.1.5353 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
+==================================================================
+
+
 ---
- fs/proc/base.c | 28 ++++++++++++++++++++++++++--
- 1 file changed, 26 insertions(+), 2 deletions(-)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/fs/proc/base.c b/fs/proc/base.c
-index 91cf64730b15..99bec2a22369 100644
---- a/fs/proc/base.c
-+++ b/fs/proc/base.c
-@@ -2621,16 +2621,25 @@ struct timers_private {
- 	struct pid		*pid;
- 	struct task_struct	*task;
- 	struct pid_namespace	*ns;
-+	u64			*exec_id;
- };
- 
- static void *timers_start(struct seq_file *m, loff_t *pos)
- {
- 	struct timers_private *tp = m->private;
-+	int err;
- 
- 	tp->task = get_pid_task(tp->pid, PIDTYPE_PID);
- 	if (!tp->task)
- 		return ERR_PTR(-ESRCH);
- 
-+	err = proc_exec_id_lock(m->file, tp->task, tp->exec_id);
-+	if (err) {
-+		put_task_struct(tp->task);
-+		tp->task = NULL;
-+		return ERR_PTR(err);
-+	}
-+
- 	rcu_read_lock();
- 	return seq_hlist_start_rcu(&tp->task->signal->posix_timers, *pos);
- }
-@@ -2647,9 +2656,10 @@ static void timers_stop(struct seq_file *m, void *v)
- 	struct timers_private *tp = m->private;
- 
- 	if (tp->task) {
-+		rcu_read_unlock();
-+		proc_exec_id_unlock(tp->task);
- 		put_task_struct(tp->task);
- 		tp->task = NULL;
--		rcu_read_unlock();
- 	}
- }
- 
-@@ -2695,8 +2705,12 @@ static const struct seq_operations proc_timers_seq_ops = {
- 
- static int proc_timers_open(struct inode *inode, struct file *file)
- {
-+	u64 *exec_id __free(kfree) = proc_exec_id_open(inode, file);
- 	struct timers_private *tp;
- 
-+	if (IS_ERR(exec_id))
-+		return PTR_ERR(exec_id);
-+
- 	tp = __seq_open_private(file, &proc_timers_seq_ops,
- 			sizeof(struct timers_private));
- 	if (!tp)
-@@ -2704,14 +2718,24 @@ static int proc_timers_open(struct inode *inode, struct file *file)
- 
- 	tp->pid = proc_pid(inode);
- 	tp->ns = proc_pid_ns(inode->i_sb);
-+	tp->exec_id = no_free_ptr(exec_id);
- 	return 0;
- }
- 
-+static int proc_timers_release(struct inode *inode, struct file *file)
-+{
-+	struct seq_file *m = file->private_data;
-+	struct timers_private *tp = m->private;
-+
-+	kfree(tp->exec_id);
-+	return seq_release_private(inode, file);
-+}
-+
- static const struct file_operations proc_timers_operations = {
- 	.open		= proc_timers_open,
- 	.read		= seq_read,
- 	.llseek		= seq_lseek,
--	.release	= seq_release_private,
-+	.release	= proc_timers_release,
- };
- #endif
- 
--- 
-2.43.0
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
