@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797218999;
-	b=q6rm/oRExffo/97jCu8YYCMiv4QPWpit4L3BdToSJ8rVsrKd/O2MwpdQK94WYZK945/b
-	 FsGPmOIIoK0XjH5fdU6ks1ArAE2zIbHyK+SvJ9YzOuGasvdaaJh908GM5ghQ40QC7qEVj
-	 1Vf0w5yNyCp1OE9/fRdutfAoViXHlVhb0Hn7/ppfSD/iWsiRNyqKPTqeAa4gbln5EMjaD
-	 QDkvWizcK2tqaTJO9bWDFuRMtPBIdR4RVTetVcJ31xnt9714wu/vLErwnKDhnBCrEBQLa
-	 0lexuuOYs64M3UcNcDClJO1ZwV1WEJsE02fXSsALvBvgzFhEJ7meWgbVFMwJevXeqGQ==
+	t=1797220671;
+	b=2K0wvjU1u64pDq2c87NJfVO6nEEToNMqaMX6jHBmz267oIycF73L1wEsLXwSOw92YSNv
+	 zOrRaOWnO8jaQnky5iF/9+9ZqH9xw+5bbGeaZQWy8bepsSlJj58PD6aZbLVQcXbL4pOLu
+	 QtWXftnqDWvNpIVMYbcKV2nfHi4K6eljgg5y0oZdGfmCBMAQ387Jwr7wdGb5AfPyC9Idh
+	 2kOLrY2tpmMlkkpUaqsX8HkvewMjJ8OtPEG2J6PGYD9rbSWPOXQvwJj1Q7JLSniUH5TYl
+	 1d4oNWhzdV2Dye40M2bu5BhdS/nM0Mmnt++RUujzf1H/Q9fWTAKpZCKsuSYxwBqaSDA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797220671;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MdBoBQ/AAKmgZMC8iakmlgDYoq3z3p8FWAmC0PVWLZs=;
-	b=yfcWJAsRACecSPOaTfZOcOsOOf3MZsz0buyC9iN476hmlC+KMLopt8QzZioNN5QKgQ/5
-	 tvSqpDMHOZ4PFV1rQ2u0hH+//XNtFToxV5ePIpRE2egYMzeySVP9XARxjV4+XxMzklksr
-	 OICsTt5q3SgO7ByYQpWxlyQ+c5TqxP2QgagbRht2s8wOIk8EL3+4Ej6TZ+hHs/KoVlk4b
-	 I1ghsHnbwnPTKI2OpcMsY3/REEzTYgla3NTm3fjbFHTBgJXBmREtQ8kyGXaBHUnXoMJFI
-	 nh7379DRUZrgtBHMF5q9Pkp9lMSyzO662UdBkoZbKrZs7Zx6doyhv7huN8+j+2qABkQ==
+	bh=WRfEc+yR2WaA5vM53SaLoKaBnTILKV68P4avbWiKjP8=;
+	b=XvZ0K32yFaKxHvwWZTJpY6f4i9Bxfnct+67SJdusmQLu4InAHggBmFvNh76tv3Djm6gc
+	 WCOSlkistzLXOD21rbSER0/sl6fckg3Z+LpdjPQcQrgCmCLa9zzCn2fS/mSvXs12eE/fE
+	 AElDYJ0MWAXGXdpoPsMHY2TTYOHggS3LZQKk2sumC/qr5m/4xGGGUfY+JPwWGgVOLH5Ps
+	 eAfvbONOiqBqLlhMuUFSl0iVER0yCjeeU+RXh6HYJ2H8EHa5JhfW1gdVi35zJYVrQD5XM
+	 ce4vFjy9Wj1dUrfobd7T9j7f3OnOgcEJqbFF+vwBLWUddC3jWnyyRbUuH31bdtEb+Zw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVe5QQ6X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAkb9zDo;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B47BF606A31D;
-	Mon, 14 Dec 2026 03:29:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D075606A31D;
+	Mon, 14 Dec 2026 03:57:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVe5QQ6X
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAkb9zDo
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797218999;
-	b=zvGjBNi672e/ntheygNMj90IYhw6cnEfXVmwQRxyIp7+fvM/2Wcm9ZBkjR2sfuHr3QpV
-	 wkjmiKJWZhMYWd4LuNZCCB5eCNhKmOtHa/G7o7N0vPDgGHjFldyna7H3unCc1vemgYMQe
-	 4w+iGy/dQhosYjG4713MUb9K+BvZMXWG7jf4M10Iyc3yAFHKNW6Eofbzn9aupNlXas2A3
-	 yylxf54FxTRkTujl6pss2zkMRP9scghJl3XqUJ48XzEJhu0/8CxaBQhpauWCHbBaVO+JZ
-	 YcMOqZZi5cA4MbjnRgE92XZDIZSpLrFIk2lpPe/yBU2dDtGcijSAjktOCExoUrB07pg==
+	t=1797220670;
+	b=v8C3ny4fCiLUuINLr2cmXdIyleIbrdUgWNZzXGmZiqlEUzT2pZUknth5tf4vzBvWpwqd
+	 B40LqZIFDBFvghESWYugWyqlT9DnelHCbQUvBdKtZ1y4k10EWarhMLzPy3Oi8twKZXEie
+	 SBJ5Wmp63eRRagiTtuAOdlfJmJvhnqr+Ii6JBXkMF2VVmgIr51f9ScCbOFMHRgrGfMmPh
+	 e5k+YpMxB+ZHZlePfC51rVHqnupbzEEPM+vIYJvMy43RHyP4BF6D66BOts9XYMJrW/Z5w
+	 OcKRVnDgCSGGo7yDZZEor4IDetA6qkZPfwWjNGzq1wNouzf6V3rS3KDZRflwdmyD45A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797218999;
+	c=relaxed/relaxed; t=1797220670;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MdBoBQ/AAKmgZMC8iakmlgDYoq3z3p8FWAmC0PVWLZs=;
-	b=Z4/fqepgauAnt5tKBh/ZSxiDfX3wTX5MBG0wXoqelLhgTEL0AymSJW5eW2YU81zIKRv2
-	 5UJLd2rtJrlkJgDlr52TZ6SRKduYdrDtTjKuMLsZGrbzWxyMP/UySWLZhE7iiiuoTfx2G
-	 VNK2gvyBBkxiADJDmKadCSrlAQFCnlmaKsiNEj1xyUNyltDdhG/5irdXaKvrlmiKAKwTg
-	 YGW5HgriEVD+M47LbziSj4sO3i9BPyXj0b1GUyYItoihCq9OX6b02FcNMeuyZ9SmiubUf
-	 crnThyE2vZtUijWjEHaCwu2rsv9+siR8n8YtSHrwjG4+4waV+tIuU1XkwQm4ii086qQ==
+	bh=WRfEc+yR2WaA5vM53SaLoKaBnTILKV68P4avbWiKjP8=;
+	b=hzaMJB5Jlk3XlLy1KF0sI6l2RJ/34DNwPIBnZ5dbmGyj6oyiTc/esvA4srzbdctGtjlO
+	 xQ8bsJu0dwql4bsXrFhswJwRq2vDW3VErW+tkhh9w7rqiWbgY6KEmlb9sdrS9XRqXqYV9
+	 OQLp22z6xcIoPNA61X8LNieU7g44cK8fKYtZL/qZFibbEGC2zKjk/vkI7DdcIAfj5WZWR
+	 n2NdWM7PGqdCAApZKDo0D+Puk+hrjK8VrTi2xdu9UhNEi+A4otjjll6yNmhvNMMOJVXxj
+	 zXSeRvZIa0JAxDVApMpgrKTcbCki6ZPL8Obmv4HDIfIUcBQoafgeGA0AvfKAa4SVtLA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 799511F01563;
-	Mon, 14 Dec 2026 03:29:58 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A00D31F01563;
+	Mon, 14 Dec 2026 03:57:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797218999;
-	bh=MdBoBQ/AAKmgZMC8iakmlgDYoq3z3p8FWAmC0PVWLZs=;
+	s=k20260515; t=1797220670;
+	bh=WRfEc+yR2WaA5vM53SaLoKaBnTILKV68P4avbWiKjP8=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=DVe5QQ6X4ExUbu5MlLzWL3P9+aeN+3TdJ8DaMRaheCYlMl5Yt6S9moOe/7QtJJLzw
-	 PBrR0Tv+5pY/6XngEAQkzJ6iPt5Y0s2SHPvM1OyL4g0apZmM1UA0Ytzyhf9R0ybaXg
-	 w2D4bf/8yg+Ko9TQiEqAAvNYUOapWoBwh3MaSBpYnZVX4gSGuXYbmY38APwo0KZGlX
-	 4oFAxkCgi/mE9KMlDHFBEtyREWWdCMs93U0lifPJgVWKkVuJUNd8R8hC/URDckXULn
-	 54U0Y7GNkY9Ikjt7ms5blQzktQOXr3csEIObQAq465AZCWBDWZ/QYO0Pn///+uNTOh
-	 WRVV8A+2fN/Yw==
+	b=BAkb9zDoIBi1Qx3BP/we0Ukd9TDA5nmZn3WQzaixcFYEsCjLPlFwZvspINpfDoaKp
+	 8wJoqT7T5t27PdqF+SnkaJRc8uRuB1OlA1tY1k9ceVcN/xTBOEscYPIQlxS4P6IKK2
+	 wLlucyJ9txGncFvkoPb446GIzJJmw4AOJXRWV1Lxbnf/PwQ+FkCJAbgGHW0MdYY+dM
+	 MfhXZX9Y9bKHEE5KeMA21+j8n6IJ4GB0EuRdXpasovBW+8UuhBJZ2zntj7KX2TbLf0
+	 6XsVrvs3D2silUEeKDTeE2rwbOnNpX71Qb3c7h/tLbjdj4/oLYaHuXfD1DRuqPVSdS
+	 LoGBPJX+1e9og==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D170653880;
-	Mon, 14 Dec 2026 03:29:57 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Mon, 14 Dec 2026 04:29:36 +0100
-Subject: [PATCH] netfs: Mark copy-to-cache folios from the subrequest's
- iterator
+	by lkml.kernel.org (Postfix) with ESMTP id 3047653909;
+	Mon, 14 Dec 2026 03:57:49 +0000 (UTC)
+From: Samridh via B4 Relay <devnull+samridh.modal.com@kernel.org>
+Date: Sun, 13 Dec 2026 22:57:36 -0500
+Subject: [PATCH] fuse: advance the file position of async direct I/O
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -84,203 +83,132 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-netfs-copy-to-cache-cursor-v1-1-7787f28ca470@clyso.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMOw7CMAwA0KtUnrHUhI9UroIYgutQMySVnVSgq
- ncnhfEtbwVjFTa4disoL2KSU4M7dEBTSE9GGZvB9/7ivDth4hINKc8fLBkp0MRIVS0rUk8UhhC
- Poz9DC2blKO9ffrv/bfXxYir7CNv2Be7OYwB+AAAA
-X-Change-ID: 20261214-netfs-copy-to-cache-cursor-c0cca9af3d25
-To: David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-Cc: netfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Xiubo Li <xiubo.li@clyso.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797218996; l=6504;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=im4hB8Sm1kmor+A/Hlyq/SFWXYfWTudB3En3U3+goTc=;
- b=A7vPdtEj8TADn72+MWwtom96WyD1oxyfPdklDAKAwg+cGtFsFbzKOvoHVi6WTlOMznWB4wuBx
- VUXlPLkTu8vAgoEdwdAWJlbXwPdfNERO0fVot/zWhFYOh9a11MYMjgr
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
+Message-Id: <20261213-samridh-fuse-async-dio-pos-v1-1-290d1ea29082@modal.com>
+X-B4-Tracking: v=1; b=H4sIADBpH2sC/yXMwQqDMAwA0F+RnA2YKrL5K+Kha9OZwVpp5piI/
+ 263Hd/l7aCchRWGaofMb1FJsYDqCtxs451RfDGYxvRkqEW1zyx+xrAqo9UtOvSScEmKPVFjLlf
+ bBRegBEvmIJ9fPk5/63p7sHt9RziOE92uYYV+AAAA
+X-Change-ID: 20261213-samridh-fuse-async-dio-pos-6110289a4fcf
+To: Miklos Szeredi <miklos@szeredi.hu>
+Cc: fuse-devel@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Hang Zhengyang <hang.zhengyang1010@gmail.com>, 
+ Jens Axboe <axboe@kernel.dk>, io-uring@vger.kernel.org, 
+ stable@vger.kernel.org, Samridh <samridh@modal.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797220669; l=3755;
+ i=samridh@modal.com; s=20261208; h=from:subject:message-id;
+ bh=0Plj/gQtCEuIqQQz5I68KF5p4Iv7BFDMqUmBF501g0Y=;
+ b=reQrQ2Oej4Pz6UpHSQb7soAKHOmt1hhbgfAgHPlr/4OpmMujaw6i6RL1kTVAgT6LVcQIy5Eb3
+ 9PVErzJnKtCC+vC9uRyQv/fGvBmwuoip/XSwj0/y0wmcPNSxSdFSTYO
+X-Developer-Key: i=samridh@modal.com; a=ed25519;
+ pk=I3ItLRmIPxYynrapgTe5NRG+jJC28D50c6S+4At2r4I=
+X-Endpoint-Received: by B4 Relay for samridh@modal.com/20261208 with
+ auth_id=1789
+X-Original-From: Samridh <samridh@modal.com>
+Reply-To: samridh@modal.com
 Content-Transfer-Encoding: 7bit
 
-From: Xiubo Li <xiubo.li@clyso.com>
+From: Samridh <samridh@modal.com>
 
-netfs_read_to_pagecache() walks the rolling buffer with its own
-folio_queue cursor to mark the folios that are to be copied to the
-cache.  The cursor starts at rreq->buffer.tail and is only moved on to
-the next segment lazily, at the next call: when a subrequest ends at
-the end of a full segment, the cursor stays on that segment with slot ==
-folioq_count().
+fuse_direct_read_iter() and fuse_direct_write_iter() don't advance
+iocb->ki_pos for an async kiocb. fuse_aio_complete() also calls
+->ki_complete() without updating it. The block layer and iomap advance
+ki_pos before completing a request.
 
-That subrequest is then issued.  Once it and the earlier ones complete,
-the segment is spent, and as soon as the next segment has been linked
-in, the collector is free to delete it (see rolling_buffer_make_space()).
-The next call then reads ->next and the folio count from the freed
-segment.  With KASAN, under fsstress on CephFS (no fscache, so nothing
-is even marked; the walk runs anyway):
+io_uring reads and writes at offset -1 take the new file position from
+ki_pos. On virtiofs with cache=never, two 4 KiB io_uring writes at the
+end of a 64 KiB file leave it at 68 KiB instead of 72 KiB. The second
+write lands on top of the first.
 
-  BUG: KASAN: slab-use-after-free in netfs_read_to_pagecache+0x17ef/0x1dd0
-  Read of size 1 at addr ffff8881264f8400 by task fsstress/327337
-  ...
-  Allocated by task 327337:
-   netfs_folioq_alloc+0x78/0x4b0
-   rolling_buffer_bulk_load_from_ra+0xee/0x8a0
-   netfs_readahead+0x4d7/0xb90
-  Freed by task 328813:
-   kfree+0x272/0x6e0
-   rolling_buffer_delete_spent+0xff/0x2b0
-   netfs_read_unlock_folios+0x535/0xae0
-   netfs_collect_read_results+0x458/0x2310
-  ...
-  UBSAN: array-index-out-of-bounds in include/linux/folio_queue.h:250:23
-  UBSAN: shift-out-of-bounds in include/linux/folio_queue.h:264:19
+Advance ki_pos by the number of bytes transferred in both paths.
 
-The read at offset 0 of the freed segment is folioq_count(); the UBSAN
-reports follow from the garbage count and slot.
+I wrote this patch with help from an AI coding assistant (Claude Code),
+then reviewed and tested it.
 
-Walk from the subrequest's own io_iter instead, which
-netfs_prepare_read_iterator() has just set to the start of the slice
-and which never points at a segment that can be deleted, and only when
-the subrequest is to be copied to the cache.  No cursor is kept across
-the issue of a subrequest.
-
-Fixes: 533203c41831 ("netfs: Mark folios with COPY_TO_CACHE whilst issuing subreqs")
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+Fixes: bcba24ccdc82 ("fuse: enable asynchronous processing direct IO")
+Fixes: 23c94e1cdcbf ("fuse: Switch to using async direct IO for FOPEN_DIRECT_IO")
+Cc: stable@vger.kernel.org
+Signed-off-by: Samridh <samridh@modal.com>
 ---
-netfs_read_to_pagecache() keeps a folio_queue cursor across the issue
-of a subrequest and can read a segment that the collector has already
-freed.  KASAN catches it under fsstress on CephFS.
+Hang Zhengyang's patch [1] fixes the io_uring side. Each patch applies
+without the other. This one alone fixes extending writes and the
+async_dio=0 path. Queued requests also need [1].
 
-To check the fix, a test-only delay after netfs_issue_read() (not part
-of this patch) widens the window; 8 x 512 MiB files are read in a loop
-with drop_caches on a CephFS kernel mount, 10 minutes per variant:
+I tested with a program that compares io_uring reads and writes at
+offset -1 with read(2) and write(2). On a libfuse passthrough with
+direct_io, 30 of 34 cases fail on mainline. With this patch alone none
+fail when async_dio is off and 22 fail when it is on. With this patch
+and [1] none fail, and the same holds on virtiofs.
 
-  +-----------------------+--------+-------+-------+
-  | netfs.ko              | rounds | KASAN | UBSAN |
-  +-----------------------+--------+-------+-------+
-  | v7.4-rc2 + delay      |     20 |     0 |     2 |
-  | patched + delay       |     47 |     0 |     0 |
-  | patched, no delay     |    101 |     0 |     0 |
-  +-----------------------+--------+-------+-------+
-
-The UBSAN reports on the base are the ones in the commit message
-(folio_queue.h:250 and :264), from the same call site.
+[1] https://lore.kernel.org/io-uring/20261206093438.2059689-1-hang.zhengyang1010@gmail.com/
 ---
- fs/netfs/buffered_read.c | 54 +++++++++++++++++++++++++-----------------------
- 1 file changed, 28 insertions(+), 26 deletions(-)
+ fs/fuse/file.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/fs/netfs/buffered_read.c b/fs/netfs/buffered_read.c
-index 69e68ef0652a..6ee944472867 100644
---- a/fs/netfs/buffered_read.c
-+++ b/fs/netfs/buffered_read.c
-@@ -213,33 +213,39 @@ static void netfs_issue_read(struct netfs_io_request *rreq,
-  * Mark folios that we want to copy to the cache.  For filesystems that use
-  * netfslib fully, we set folio->private to NETFS_FOLIO_COPY_TO_CACHE;
-  * otherwise we set the deprecated PG_private_2.
-+ *
-+ * Walk the folios from the subrequest's own iterator, before the subrequest
-+ * is issued: nothing can free its folio_queue segments yet.  A cursor kept
-+ * across the issue of earlier subrequests may point at a segment that the
-+ * collector has already freed.
-  */
- static void netfs_mark_copy_to_cache(struct netfs_io_request *rreq,
--				     struct folio_queue **fq,
--				     unsigned int *offset,
--				     int *slot,
--				     size_t len,
--				     bool copy)
-+				     const struct iov_iter *iter,
-+				     size_t len)
- {
-+	struct folio_queue *fq = (struct folio_queue *)iter->folioq;
-+	unsigned int slot = iter->folioq_slot;
-+	size_t offset = iter->iov_offset;
-+
- 	while (len > 0) {
- 		struct folio *folio;
- 		size_t fsize, overlap;
- 
--		if (!*fq)
-+		if (!fq)
- 			break;
--		if (*slot >= folioq_count(*fq)) {
--			*fq = (*fq)->next;
--			*slot = 0;
--			*offset = 0;
-+		if (slot >= folioq_count(fq)) {
-+			fq = fq->next;
-+			slot = 0;
-+			offset = 0;
- 			continue;
- 		}
- 
- 		/* Determine how much the subreq overlaps the folio, if at all. */
--		fsize = folioq_folio_size(*fq, *slot);
--		overlap = min(len, fsize - *offset);
-+		fsize = folioq_folio_size(fq, slot);
-+		overlap = min(len, fsize - offset);
- 
--		if (overlap > 0 && copy) {
--			folio = folioq_folio(*fq, *slot);
-+		if (overlap > 0) {
-+			folio = folioq_folio(fq, slot);
- 			if (netfs_using_pgpriv2(rreq)) {
- 				if (!folio_test_private_2(folio))
- 					folio_start_private_2(folio);
-@@ -251,10 +257,10 @@ static void netfs_mark_copy_to_cache(struct netfs_io_request *rreq,
- 		}
- 
- 		len -= overlap;
--		*offset += overlap;
--		if (*offset >= fsize) {
--			*slot += 1;
--			*offset = 0;
-+		offset += overlap;
-+		if (offset >= fsize) {
-+			slot++;
-+			offset = 0;
- 		}
- 	}
+diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+index c64b2a8b5e04..7d55413b8bca 100644
+--- a/fs/fuse/file.c
++++ b/fs/fuse/file.c
+@@ -659,6 +659,17 @@ static ssize_t fuse_get_res_by_io(struct fuse_io_priv *io)
+ 	return io->bytes < 0 ? io->size : io->bytes;
  }
-@@ -275,11 +281,9 @@ static void netfs_read_to_pagecache(struct netfs_io_request *rreq)
- 		.cached_to[1]	= ULLONG_MAX,
- 	};
- 	struct fscache_occupancy *occ = &_occ;
--	struct folio_queue *fq = rreq->buffer.tail;
--	unsigned int offset = 0;
- 	ssize_t size = rreq->len;
- 	uoff_t start = rreq->start;
--	int ret = 0, slot = 0;
-+	int ret = 0;
  
- 	do {
- 		int (*prepare_read)(struct netfs_io_subrequest *subreq) = NULL;
-@@ -408,11 +412,9 @@ static void netfs_read_to_pagecache(struct netfs_io_request *rreq)
- 		if (size <= 0)
- 			netfs_all_subreqs_queued(rreq);
++/*
++ * The submitter doesn't advance ki_pos for a queued request, so do it here,
++ * like the other direct I/O implementations do before ->ki_complete().
++ */
++static void fuse_aio_ki_complete(struct fuse_io_priv *io, ssize_t res)
++{
++	if (res > 0)
++		io->iocb->ki_pos = io->offset + res;
++	io->iocb->ki_complete(io->iocb, res);
++}
++
+ static void fuse_aio_invalidate_worker(struct work_struct *work)
+ {
+ 	struct fuse_io_priv *io = container_of(work, struct fuse_io_priv, work);
+@@ -668,7 +679,7 @@ static void fuse_aio_invalidate_worker(struct work_struct *work)
+ 	pgoff_t end = (io->offset + res - 1) >> PAGE_SHIFT;
  
--		if (fq) {
--			/* See if the cache indicated this should be cached. */
--			copy = test_bit(NETFS_SREQ_COPY_TO_CACHE, &subreq->flags);
--			netfs_mark_copy_to_cache(rreq, &fq, &slot, &offset, slice, copy);
--		}
-+		/* See if the cache indicated this should be cached. */
-+		if (test_bit(NETFS_SREQ_COPY_TO_CACHE, &subreq->flags))
-+			netfs_mark_copy_to_cache(rreq, &subreq->io_iter, slice);
+ 	invalidate_inode_pages2_range(mapping, start, end);
+-	io->iocb->ki_complete(io->iocb, res);
++	fuse_aio_ki_complete(io, res);
+ 	kref_put(&io->refcnt, fuse_io_release);
+ }
  
- 		trace_netfs_sreq(subreq, netfs_sreq_trace_submit);
- 		netfs_issue_read(rreq, subreq);
+@@ -728,7 +739,7 @@ static void fuse_aio_complete(struct fuse_io_priv *io, int err, ssize_t pos)
+ 			return;
+ 		}
+ 
+-		io->iocb->ki_complete(io->iocb, res);
++		fuse_aio_ki_complete(io, res);
+ 	}
+ 
+ 	kref_put(&io->refcnt, fuse_io_release);
+@@ -1834,6 +1845,8 @@ static ssize_t fuse_direct_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 
+ 	if (!is_sync_kiocb(iocb)) {
+ 		res = __fuse_direct_IO(iocb, to, true);
++		if (res > 0)
++			iocb->ki_pos += res;
+ 	} else {
+ 		struct fuse_io_priv io = FUSE_IO_PRIV_SYNC(iocb);
+ 
+@@ -1858,6 +1871,8 @@ static ssize_t fuse_direct_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 		task_io_account_write(res);
+ 		if (!is_sync_kiocb(iocb)) {
+ 			res = __fuse_direct_IO(iocb, from, exclusive);
++			if (res > 0)
++				iocb->ki_pos = pos + res;
+ 		} else {
+ 			struct fuse_io_priv io = FUSE_IO_PRIV_SYNC(iocb);
+ 
 
 ---
-base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-change-id: 20261214-netfs-copy-to-cache-cursor-c0cca9af3d25
+base-commit: a316cba8eb36442d3a7a9d077cae2ff0d23d5942
+change-id: 20261213-samridh-fuse-async-dio-pos-6110289a4fcf
 
 Best regards,
 --  
-Xiubo Li <xiubo.li@clyso.com>
+Samridh <samridh@modal.com>
 
 
