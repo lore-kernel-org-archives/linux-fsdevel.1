@@ -1,55 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238317;
-	b=moBUl01rlMQp+OKnCzjTJpB9C8PNEjniWiYoF1TbYI3aiLp9M/10t3D6zHP8JE0ctGTj
-	 x6qTWKUSPEu4pppG41XNsK5eQwXt3Vajs9bEsGxNEFuef8xk05weD9+eBWJ7ogQzhn2H9
-	 7DcmDE4e2Zsk03Xa+BQ0RygfUCCjQX03pbYFWmJt3xMkEayVOeHxwOAOVAGlr/a92ZmlM
-	 lzUpfWVRlP7bZs7Ir3BTv37xEG/RlOibC+sd1fLvQcblijjwl7K5ZbBzfLYlgTgfGEG7O
-	 4E++jey33rNHWx2nncXD3Y3k9j5TujQdWA0ITc7Hxd34s5SZfl3iufwsnMiVHfmvzFA==
+	t=1797238485;
+	b=Z9KcA+fr8sLBUjB8BIQtcmkx5g7m9HmT4n9vEw3KJhjF++VnsjKzP5fFioesSuRnB/9f
+	 IKSnTqfiUblOsTPXFIK8RYFXIMHzOKQNMi1FQr27fnuDuG82GvAgsgMMdqH4wDePgKVZn
+	 LYUNkwZvLwM5+V8tytT07rpnieKLSOiPllYbAM4J5MQK108BbwPmGVAw8U0OmUZSTye/V
+	 LWIV6t1ZYJzCnnjuCnLH3taHi636hi0zWl6y+t7Kd8hf4bkkkypQfvWBF1rtyZE+/6f3c
+	 MRGezG7PyUbr1u/ldmTnW+n0Us8z1hBZ81Z1FVpiltvfzsVhjueKIc8Mgkfjf510x6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238317;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2+UUhMV/Ru6tPbSOIcgf4rR94m4fQWxivTsyzpY0aX0=;
-	b=cItKyJuFbUP8KZ86ruvzegE2o9Gokd3mKIxt8EZn8m+Rxc9W4oDtjRMA+0WlMjsPGOXN
-	 GQBAi0NFyRiWeeBGkRz2vKeXy36a7PwWzlvHWuNwetvRCSsgvcHVYUBizOWyxyaGHUG5J
-	 e9SJMYGMT8IyHSHqx0r9eaVlsY+6LbxVyjt1UGXu2n5pD4bX8lh887RRz6P4HbjuHvtkm
-	 r186tP7/JDoYbfNq5Mbw1kzyq3ocruzPQNf34OtUIwhq0qRLe5tjIQyhFzj6o3Gy+P1Ns
-	 GiXR1GpfR7Q6oqmUNYjwdp/EzHQqCJlYr2mNQ5DTwKytGa2Ml/NRIm9970kSCPPQp+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238485;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=4RmsYAP39IAH7AXsdPQgvid005kxZVIsMGL1UosRvps=;
+	b=L+7HI6PSW+h03QFGa5R3vm6QHh07bN5hG0OlrB/6qptZjyLJ3fWJt8e9Lrr35TEjW7+y
+	 58yLBv1wRx1ik8EIDbwy9cG1eUkIY1rOF0WTtXASoMng8sLcooV1ejC1pgbY/RyGjmK8T
+	 QxnIRR4xGxiR69vaPODWQ3T3p3EFPfFbN83qCR5lgVzaz3nV6oMhulhKfAVNMBE9jhNvm
+	 IK5UA3V2/EAslQoUa4TfABps2uEMNLM4ClVFrix2GLsnoHt/Th6de+tqsvh3yLjShX2EY
+	 wJIqVpSOCj8sxY1Osesv88aHXV7NiAiL5KwrgpKofhJQ7rxnuRfx6t+BcXT88gwZOwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VrCV3r4Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=36ZFcAre;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DF14606A31D;
-	Mon, 14 Dec 2026 08:51:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68522606A31D;
+	Mon, 14 Dec 2026 08:54:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68522606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VrCV3r4Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 466881F00936;
-	Mon, 14 Dec 2026 08:51:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797238317;
-	bh=2+UUhMV/Ru6tPbSOIcgf4rR94m4fQWxivTsyzpY0aX0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VrCV3r4QD5dwTo2NHPz71s+SMHSW8EjCmDTd4tcRKgGdYAtz43hnmTjDmS4uTN4hX
-	 BsN+wM4GfAcnW+CUNfI7Sj3CXujZZD1oGOTfNrZyOJpU5kSHCShJe898MBKnL5c/0M
-	 /79eU96hp+Bbs8fIprziL64tYArkOUdNhnbQJkgYE0R86l7XUPvABREMq3mLZ+/9Xf
-	 X/f3d6wD4cK10pJU2CnOPXtG5KLrmD09TLWGDjPgPPZwm2ZMSq89bg5H5Cu5Wp9hCW
-	 BeGW9+1HLqLqnWK9JvF20X66MLJhiixOXd/vMtIwKb2iVghr/KV0CNArl830rMyJ77
-	 26JcNjkx89QWQ==
-Date: Mon, 14 Dec 2026 09:51:52 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Oleg Nesterov <oleg@redhat.com>
-Cc: David Carlier <devnexen@gmail.com>, Shuah Khan <shuah@kernel.org>, 
-	Josh Triplett <josh@joshtriplett.org>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Subject: Re: [RFC PATCH 1/2] pidfd: add PIDFD_GETFD_NO_SELF to pidfd_getfd()
-Message-ID: <20261214-walzwerk-volldampf-reiben-80f9326a9bd3@brauner>
-References: <20261129212732.805592-1-devnexen@gmail.com>
- <20261129212732.805592-2-devnexen@gmail.com>
- <ax1lx9ZxCvE1bRCo@redhat.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=36ZFcAre
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=4RmsYAP39IAH7AXsdPQgvid005kxZVIsMGL1UosRvps=; b=36ZFcAreBNszNSvNwncBSOqghp
+	iem09fLSG+eLHOsrbKToSehgKzCCplOTPfszuTV/TAnet4qBSpCYAMjcylQFOpJJUdK/Wi49Ne6Sx
+	Y6nqPjxnziH3NIuT04Y6PILecccW2OLuEcHg31eGrXmMX/owcTSGQHHpzX8xyIvPcQZhdR1erjXsk
+	s2Uk2sNJh2qu6lhDQZ4YqVAQobnR2N21Pii2/gaShP7e+JYnkFytFY9FnfaEw+cUCmOBebd8vX5Ou
+	Oj6axl/aRJ1xDkcbITRsl93p1TAkzGpNWfy/pTBs4DPICRCy4+H0siEKHmvaDnLHTzV90c5wLcsr3
+	JfXOfajA==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd1pU-00000006m2g-3TTa;
+	Mon, 14 Dec 2026 08:54:44 +0000
+Date: Mon, 14 Dec 2026 00:54:44 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Qu Wenruo <wqu@suse.com>
+Cc: linux-btrfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-xfs@vger.kernel.org
+Subject: Re: [PATCH v4 1/2] iomap: don't rely on bi_vcnt when copying back
+ bounced reads
+Message-ID: <ax-u1Jj5uPnElfiU@infradead.org>
+References: <cover.1796980162.git.wqu@suse.com>
+ <9eb539b16166a7d18f4cf1e4bc282a7fa3deb564.1796980162.git.wqu@suse.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -59,32 +65,16 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ax1lx9ZxCvE1bRCo@redhat.com>
+In-Reply-To: <9eb539b16166a7d18f4cf1e4bc282a7fa3deb564.1796980162.git.wqu@suse.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Sat, Dec 12, 2026 at 04:18:31PM +0100, Oleg Nesterov wrote:
-> On 11/29, David Carlier wrote:
-> >
-> > +static bool pidfd_shares_files(struct task_struct *task)
-> > +{
-> > +	bool same;
-> > +
-> > +	task_lock(task);
-> > +	same = task->files == current->files;
-> > +	task_unlock(task);
-> > +	return same;
-> > +}
-> 
-> Do we really need task_lock() ? I guess
-> 
-> 	return data_race(task->files) == current->files;
-> 
-> can work just fine.
+Looks good:
 
-Sorry Oleg, I should have included this in my applied message from a few
-days ago:
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 
-    [brauner: rename to PIDFD_GETFD_NO_SHARED_FILES and drop task_lock()]
+But you forgot to include the iomap maintainer, and this probably should
+be a separate series / individual patch given that noting in your patch
+2 relies on it.
 
-I dropped that when I applied because we don't need it at all here.
