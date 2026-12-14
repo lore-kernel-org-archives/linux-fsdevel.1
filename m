@@ -1,54 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273354;
-	b=dbnwpJ6w9Eur0tyRTq1W44tvSrVTBwJEkipPEIIyKI7agZowdlwD0aVX1hNMmQI5h9Te
-	 vRJvjN/g/hqv/BNxGsXgnheP3/GzwyAcyVzC3qtEg30BCALLMNn05Mdaiva1qWyUfjtw7
-	 ELCPdixs3iRbiv05EGYunM29ERZQrR+zw15W4vYVtFNHD3861IW5CfkQxgBAigPifqoEU
-	 +hUIONgc6EDxy7plcDmSOn5C1GIpeXGOAh0DlmjqQna+qqYFMd9Ef6WtfLvM0FSF2UgOt
-	 eDzk2pri8wuINn9ugdwhzwQJMu1xYEq/xQY2kndxCfKcDghw4yb9bzOVhCok+OdrDvw==
+	t=1797273536;
+	b=XxongYzhUmqk/2TFecIEBOesqIrx09cCpWNQ3NKhQ4PKK9eLB+a6UTCLtU3Mk78GnqcE
+	 e4a4DxOlBwCCT3/fKCGW90EfLksRrtRMB1/itT0qIGSAZ8RfmhToKxRwgrUkhrZyajyFF
+	 STk4h/LlokRbPVhpmy2lHOcCX7wWOTx8iR7tUDGJ/2N7mR/6V1dFg36Iq97fI5lpgfkJI
+	 /2KSw9snTZ4yOHOlVuegHtlBaY/TaUn+26MlRlmT2sOfngEqGk8tUyUH0EY1NDHieFZd7
+	 QCvihPHaVL2W/uu5LOJ7YbeM75Id0RbbjLLOFuWZa2gp617twLaACFomt/Tc2Q0NE8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273354;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=zh2iHkJsa6dnvMsuBLdXfwpNQa4FSLZQ0eZozFcxkjE=;
-	b=TUm4WAhlybU1KCaLnLYlY5sBZXam8s/1hxlO72VGu3rQssTC4zKEPPCrBEx4lq1hA/25
-	 4aZ+DW6q0TNTmQtm5iZcFqEgwu/nY6oy9Vh20xETBT8fejV7i3OWqCMuXPJ+/LAMr/3Zw
-	 im1XEMAGT9OLzD7ZzFbXrGSQbFH3zawmTx7WEMpCkWrbXEa5iSJPg8goNG/KRFLVPxeD7
-	 u/Pj4+J5VBcJcTrjgD/hoxzYmp4qN71Qk7UNb/ROzq5qS4nrIcLKgq6CHuKweB9I0XN7t
-	 fJTHDrMQILwdw0kqmct2GiS3wCoXaLkZWBGS+xRO0TXD1mwi1N/+boTGFz3XzQQGvJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273536;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=U6T5d5WegADc8pcoV1EsM3531d0yE/TN1HWIiy1hX4g=;
+	b=Y5jgLQhomJWISRTQkP97sjKmLnYEbiu4USamcc0u+tYNmDkkYjrdTRaFFmIJIBm9lrTG
+	 ca+so3immzPzHcmFH4AbHoLnSwLNzqFx37iG2pIOAM4fGSo6ApYM3khG1IjbowEik7FYa
+	 4AclB69fnCA98Pro5SzGUSpSZTkhKAr8rZqNjArIJRwaY2AfDAayc8fRsS2GDZwuvdWgI
+	 r46wMnNMRSrNY7WUe6XVeO8X923MQ1bYumBttciqEWy/wZ4D/MlOTJcw6NxgqoNXmF3LF
+	 E7ZA8mgSgZL3UvmfInpUvYWN3eMqw3XmZpFMcbvG/1x115I8b3qBMTnDZg036wN/tZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.71
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bug08enB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 611BE606A31D
-	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 18:35:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 611BE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-84c4dce8182so4326289a34.2
-        for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 10:35:54 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797273353; x=1797878153;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zh2iHkJsa6dnvMsuBLdXfwpNQa4FSLZQ0eZozFcxkjE=;
-        b=KGdOmrQKx5YLhzbiCDuWNUVZFmTge4ZbgE4Rtm18oyraxcPKsQgwEmhv5fMd4n3zk+
-         DTQuA9O2797yzaj2X5w9z/QxGj2qXFevQ41Q1EWCi6vJsCRicZ9+s6dqTdYZdlGH4bTI
-         mqqdfbIiezhKPn8wtf62HSDC6Xh02865z4Su+c2Du4Mw/ho/Y5GPgnjW+4FnzuYzoTkj
-         KVf3z3ppiujiAXwrC+0khZ3Dv2yhxfI1FMHbGR4ggF48X9nz3o2TCCQ4OztmLRKKuMA+
-         CLOpk3diRAZ7p03jkV2C8UOTiMPQVad5qni/Tm9ccEWuW8NeUmmx58rZcm0MFxghqEFS
-         +z3w==
-X-Forwarded-Encrypted: i=1; AL+hErGwo6fFy/c5VXD+cExYvgHom2V8WxXR/O2i5OjPFgoibuTVSlR3osDJFtIhDRq5dWnTdD43PpDdQh03g5Na@vger.kernel.org
-X-Gm-Message-State: APuU4Z9xzEMlobAgdD1zESi6HjboYOg46q2CAnugwIq+NyrOc+eUaU4i
-	Lct8VMM1fjFFZjvqQGW/DplkDXhfozFCGEtuDT6ZbWEaIRKDZf8gprOAvVuOdRTHJHtC/UysXqw
-	ifbltOGEfp4MLlTQF1cnZl/iq+y+AVU49YnYt4vTDBKFVDAZZdpyjObwWTs4=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E5E7606A31D;
+	Mon, 14 Dec 2026 18:38:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bug08enB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 821B01F00936;
+	Mon, 14 Dec 2026 18:38:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797273536;
+	bh=U6T5d5WegADc8pcoV1EsM3531d0yE/TN1HWIiy1hX4g=;
+	h=From:Subject:Date:To:Cc;
+	b=Bug08enBIDnNfS/7NUFZ+gIBLKJ0d0RgM7x9vU6RGUEIjf1zW2sYBu1n0oFXVle0F
+	 qI1D8EvkEokalJhVaQmeOSZB6ma5EBs4nhbqNIg2ZaADv9cNtOy0fRQuHYw3gqf0zj
+	 Yg/fohlDeFAUgQzd6CisCRkCliWald7Q6j54STe5/9N32pll1Kzr51z995zMRojF8J
+	 uRGALzcYDaFPNimNw8ogdSttqBWxrqSo4+DeBYZRvJs6D/Ak0u6S3NjBWhul7dXls0
+	 Zs5G6a60PVah6V7JMLSB99bIiHhVq8TqMHPasb+v19p3ThvBQ/9AP3RqOTV6DTDq69
+	 QS0PvrdH+GsiQ==
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
+ locks
+Date: Mon, 14 Dec 2026 19:38:13 +0100
+Message-Id: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -58,260 +54,161 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a4a:ee0f:0:b0:71a:e7ba:8ae8 with SMTP id
- 006d021491bc7-71c5fa11a1dmr6685800eaf.1.1797273353506; Mon, 14 Dec 2026
- 10:35:53 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:35:53 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b203709.a1cee5ca.f58e.01f8.GAE@google.com>
-Subject: [syzbot] [fs?] possible deadlock in uvcg_color_matching_b_transfer_characteristics_show
-From: syzbot <syzbot+d1b161ed093f317301cd@syzkaller.appspotmail.com>
-To: a.hindborg@kernel.org, k.opasiak@samsung.com, leitao@debian.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	nab@linux-iscsi.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y3MwQrCMBAE0F8pe3ZDE0XBq+AH9Coeks3WxpakJ
+ K0Kpf9uoj3OMPMWSBwdJzhXC0R+ueSCz0HuKqBO+wejszmDqtVRKnnAd4g9DoF6yyP60Op5mHB
+ vTopMTVYqA/k6Rm7d58feoLle4P4v02yeTFMBy8zoxGii9tSVqtBio8VGi7KBdf0CBHb42KkAA
+ AA=
+X-Change-ID: 20261214-work-lockdep-nofault-3b72cb0cd12b
+To: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
+ linux-fsdevel@vger.kernel.org
+Cc: Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, 
+ linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
+ x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-riscv@lists.infradead.org, linux-mm@kvack.org, 
+ linux-rt-devel@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
+ Michal Hocko <mhocko@suse.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ bpf@vger.kernel.org, Linus Torvalds <torvalds@linux-foundation.org>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5552; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=lISwbvhQm8vVw0E+vDFLSSehofV9MYEV6X/S0yJgIcg=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDeoXROGg2fW7e1OUojRVP/6A9L2jzbVDHX5o
+ nP2tc8LD7uJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3qAAKCRCOsFbVPuyx
+ LUVoEACTCzMuU+TSs5Vmnj0eOxaRZRUTX9m0NEznDJwV8r/89Qheqtbx4EKxhEvRpjl53L59DIN
+ MDQgDOSHRiN2x3ZfJrkrhNt3SGPOm6559EH7nenGbj0F5RqqEzrDWJXCvacWywE9eNeV/vFECcz
+ Z96zySDgB8gU1+RhSO/IhHD2Yj/N8qLkr6AktHJsw++TQy1zv3vAU+g5CPKKdUcR9VOJuUUPOBf
+ Nvi30ckF+an7Q4s7tk/fzBHqMq7CeSCCd7btoQaD/ZYPc7jTetcof2w67sDpL6IP16+JkftGMmF
+ fTpO6fz94QUYbHWv6akFu1AI8sY4TQpq6Fkes0oRFWzQQ1fTsAhvEP9RmE52+n/+iiPm3XoPVa0
+ s/KSVYLwquUaPgG1zR7F6jd7u/AQj2EZxv76wo0EZZxMPEXs1lAVVHyX95xHabVG4sAXgwfwQbS
+ GQSTYfOUqX9bgnWaisQCKgLuebO+vt4CeDi6h0CRSUmf3zO6WtxapO3z02rCKn+DKHyPeDZfJIZ
+ 5jDio+0oMC9KhtsFNZwvMllImtxVRRl5x+GRxwpH9Vo4GJu5wCnEuX11WoVKEKwynp3El9BqSk4
+ ytFm/SWVIR0lRUH/Hist1tr2iNGeIki+PdGClKfgoKC7dEZK60XmAT+rouaiOSTbj2Ish6bptOX
+ 280eAvbRqJYRY9w==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Hello,
+Hey,
 
-syzbot found the following issue on:
+I'm not attached to how we solve this. This was the most obvious
+approach to me but I'm not a lockdep expert. So guidance welcome.
 
-HEAD commit:    9c9253b2eda8 Merge branch 'for-next/core' into for-kernelci
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=15123d6d580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=17a56a55036ef4ac
-dashboard link: https://syzkaller.appspot.com/bug?extid=d1b161ed093f317301cd
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-userspace arch: arm64
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=16bea9bb580000
+A page fault on user memory can take arbitrary amounts of time. If the
+memory is backed by a FUSE filesystem or registered with userfaultfd the
+fault only returns when userspace wants it to. A dead NFS server does
+the same. A lock that's held across such a fault is held just as long
+and everyone who needs it is blocked.
 
-The issue was bisected by AI to:
+We've fixed the same bug over and over by moving the copy outside of
+the lock:
 
-commit d79d75b5c5182fd94225996db71e06f9cbc7faed
-Author: Krzysztof Opasiak <k.opasiak@samsung.com>
-Date:   Fri Dec 11 15:06:12 2015 +0000
+- commit 5820f140edef ("userns: move user access out of the mutex")
+- commit 0da74120c534 ("selinux: move user accesses in selinuxfs out of
+  locked regions")
+- commit a3fdd924d88c ("net/smc: fix sleep-inside-lock in
+  __smc_setsockopt() causing local DoS")
 
-    fs: configfs: Add unlocked version of configfs_depend_item()
+The list really goes on. vfs-7.5.procfs and the recent getdents series
+deal with the same bug class.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=53526fbf-acc6-43b2-8859-1947674ebacd
+Currently we have to go and remember which locks must never be held
+across a page fault and nothing notices when we don't. So let's teach
+lockdep about it.
 
-AI-generated root cause summary:
-Lockdep reports a false-positive circular locking dependency because configfs
-does not assign a distinct lockdep class to the configfs root inode
-(configfs_root), causing it to share the default superblock
-&sb->s_type->i_mutex_key class with removable non-default configfs directories.
-As a result, lockdep conflates configfs_depend_item_unlocked() locking
-configfs_root->i_rwsem (under tpg_instances_lock -> func_lock ->
-gadget_subsys.su_mutex) with vfs_rmdir()/configfs_rmdir() locking a removable
-directory's i_rwsem before acquiring frag->frag_sem, forming a spurious cycle
-with uvc_configfs attribute show() taking gadget_subsys.su_mutex under
-frag->frag_sem.
+I want to mark a bunch of locks that way that simply should never ever
+be taken across page faults. And we have seen that bug over and over.
+I want to add infrastructure to start enforcing this. For the VFS it is
+especially crucial but there's other kernel consumers as well.
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=d1b161ed093f317301cd
+might_fault() already takes mmap_lock for lockdep and the wait types
+make sure that a mutex isn't taken under a spinlock. So add a wait type
+for page faults above LD_WAIT_SLEEP. Taking mmap_lock needs it and
+sleeping locks still allow it while they're held. A lock that's marked
+with lockdep_set_nofault() doesn't:
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+d1b161ed093f317301cd@syzkaller.appspotmail.com
+	mutex_init(&foo->lock);
+	lockdep_set_nofault(&foo->lock);
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: d79d75b5c518 ("fs: configfs: Add unlocked version of configfs_depend_item()")
+Other sleeping locks can still be taken while it's held. But if
+mmap_lock is taken or might_fault() is called lockdep reports an
+invalid wait context:
 
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-syz-executor904/5074 is trying to acquire lock:
-ffff80008a53ac28 (gadget_subsys.su_mutex){+.+.}-{4:4}, at: uvcg_color_matching_b_transfer_characteristics_show+0x54/0x120 drivers/usb/gadget/function/uvc_configfs.c:3052
+	[ BUG: Invalid wait context ]
+	foo/123 is trying to lock:
+	(&mm->mmap_lock){++++}-{5:5}, at: __might_fault+0x3f/0x90
+	locks held by foo/123: 1
+	 #0: (&foo->lock){+.+.}-{4:4}, at: foo_write+0x42/0x100
 
-but task is already holding lock:
-ffff0000c38f7770 (&p->frag_sem){++++}-{4:4}, at: fill_read_buffer fs/configfs/file.c:66 [inline]
-ffff0000c38f7770 (&p->frag_sem){++++}-{4:4}, at: configfs_read_iter+0x18c/0x508 fs/configfs/file.c:88
+Lockdep doesn't see all page faults though:
 
-which lock already depends on the new lock.
+(1) The unsafe user access helpers don't call might_fault() on x86,
+    arm64 and riscv. So user accesses between user_access_begin() and
+    user_access_end() are invisible to lockdep. powerpc already does
+    this. Do the same everywhere else.
 
+(2) A page fault in kernel mode takes mmap_lock with
+    mmap_read_trylock() and lockdep skips its checks for that. So call
+    might_lock_read() first.
 
-the existing dependency chain (in reverse order) is:
+Both are compiled out unless PROVE_LOCKING or DEBUG_ATOMIC_SLEEP is
+set.
 
--> #4 (&p->frag_sem){++++}-{4:4}:
-       down_write_killable+0xb0/0x2d0 kernel/locking/rwsem.c:1643
-       configfs_rmdir+0x350/0x6b8 fs/configfs/dir.c:1543
-       vfs_rmdir+0x354/0x5e4 fs/namei.c:5533
-       filename_rmdir+0x208/0x3fc fs/namei.c:5590
-       __do_sys_unlinkat fs/namei.c:5765 [inline]
-       __se_sys_unlinkat fs/namei.c:5758 [inline]
-       __arm64_sys_unlinkat+0xcc/0x108 fs/namei.c:5758
-       __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
-       invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
-       el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
-       do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
-       el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
-       el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
-       el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
+This also marks namespace_sem. It's a single lock for the whole system.
+Every mount operation takes it and so does anything that walks the
+mount tree: mount(), umount(), move_mount(), pivot_root(),
+unshare(CLONE_NEWNS), statmount(), listmount() and /proc/<pid>/mount*.
+A page fault while it's held would block all of them. statmount() and
+listmount() copy to userspace after they dropped it (cf. commit
+cb54ef4f050e ("fs: don't copy to userspace under namespace semaphore"))
+and seq_read_iter() copies after ->stop(). So let lockdep enforce that.
 
--> #3 (&sb->s_type->i_mutex_key#22){+.+.}-{4:4}:
-       down_write+0xac/0x2a8 kernel/locking/rwsem.c:1631
-       inode_lock include/linux/fs.h:1027 [inline]
-       configfs_depend_item_unlocked+0x154/0x344 fs/configfs/dir.c:1268
-       usbg_make_tpg+0x218/0x4a0 drivers/usb/gadget/function/f_tcm.c:1701
-       target_fabric_make_tpg+0x98/0x518 drivers/target/target_core_fabric_configfs.c:947
-       configfs_mkdir+0x374/0x7d4 fs/configfs/dir.c:1369
-       vfs_mkdir+0x2ec/0x4cc fs/namei.c:5428
-       filename_mkdirat+0x228/0x420 fs/namei.c:5461
-       __do_sys_mkdirat fs/namei.c:5482 [inline]
-       __se_sys_mkdirat fs/namei.c:5479 [inline]
-       __arm64_sys_mkdirat+0x9c/0xc0 fs/namei.c:5479
-       __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
-       invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
-       el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
-       do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
-       el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
-       el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
-       el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
+I'd like to mark exec_update_lock next. We really shouldn't take any
+page fault while holding it. exec takes it for writing while it
+switches the mm and the credentials. Most of /proc/<pid>/,
+perf_event_open(), kcmp(), pidfd_getfd(), process_vm_readv() and
+friends take it for reading. A page fault while it's held stalls exec
+of that process and, once exec waits for it, everyone who looks at the
+process. It was added in the first place because cred_guard_mutex was
+held over waits for userspace, page faults included (cf. commit
+eea9673250db ("exec: Add exec_update_mutex to replace
+cred_guard_mutex")).
 
--> #2 (tpg_instances_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x164/0x10b8 kernel/locking/mutex.c:821
-       mutex_lock_nested+0x24/0x30 kernel/locking/mutex.c:874
-       tcm_alloc_inst+0x6c/0x190 drivers/usb/gadget/function/f_tcm.c:2696
-       try_get_usb_function_instance+0xe4/0x164 drivers/usb/gadget/functions.c:28
-       usb_get_function_instance+0x24/0xb0 drivers/usb/gadget/functions.c:44
-       function_make+0x110/0x300 drivers/usb/gadget/configfs.c:626
-       configfs_mkdir+0x374/0x7d4 fs/configfs/dir.c:1369
-       vfs_mkdir+0x2ec/0x4cc fs/namei.c:5428
-       filename_mkdirat+0x228/0x420 fs/namei.c:5461
-       __do_sys_mkdirat fs/namei.c:5482 [inline]
-       __se_sys_mkdirat fs/namei.c:5479 [inline]
-       __arm64_sys_mkdirat+0x9c/0xc0 fs/namei.c:5479
-       __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
-       invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
-       el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
-       do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
-       el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
-       el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
-       el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
-
--> #1 (func_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x164/0x10b8 kernel/locking/mutex.c:821
-       mutex_lock_nested+0x24/0x30 kernel/locking/mutex.c:874
-       try_get_usb_function_instance+0x38/0x164 drivers/usb/gadget/functions.c:18
-       usb_get_function_instance+0x24/0xb0 drivers/usb/gadget/functions.c:44
-       function_make+0x110/0x300 drivers/usb/gadget/configfs.c:626
-       configfs_mkdir+0x374/0x7d4 fs/configfs/dir.c:1369
-       vfs_mkdir+0x2ec/0x4cc fs/namei.c:5428
-       filename_mkdirat+0x228/0x420 fs/namei.c:5461
-       __do_sys_mkdirat fs/namei.c:5482 [inline]
-       __se_sys_mkdirat fs/namei.c:5479 [inline]
-       __arm64_sys_mkdirat+0x9c/0xc0 fs/namei.c:5479
-       __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
-       invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
-       el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
-       do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
-       el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
-       el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
-       el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
-
--> #0 (gadget_subsys.su_mutex){+.+.}-{4:4}:
-       check_prev_add kernel/locking/lockdep.c:3209 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x1660/0x2b08 kernel/locking/lockdep.c:5288
-       lock_acquire+0x13c/0x320 kernel/locking/lockdep.c:5942
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x164/0x10b8 kernel/locking/mutex.c:821
-       mutex_lock_nested+0x24/0x30 kernel/locking/mutex.c:874
-       uvcg_color_matching_b_transfer_characteristics_show+0x54/0x120 drivers/usb/gadget/function/uvc_configfs.c:3052
-       fill_read_buffer fs/configfs/file.c:68 [inline]
-       configfs_read_iter+0x234/0x508 fs/configfs/file.c:88
-       new_sync_read fs/read_write.c:473 [inline]
-       vfs_read+0x498/0x8c8 fs/read_write.c:554
-       ksys_read+0x12c/0x228 fs/read_write.c:696
-       __do_sys_read fs/read_write.c:705 [inline]
-       __se_sys_read fs/read_write.c:703 [inline]
-       __arm64_sys_read+0x84/0x98 fs/read_write.c:703
-       __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
-       invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
-       el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
-       do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
-       el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
-       el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
-       el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
-
-other info that might help us debug this:
-
-Chain exists of:
-  gadget_subsys.su_mutex --> &sb->s_type->i_mutex_key#22 --> &p->frag_sem
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  rlock(&p->frag_sem);
-                               lock(&sb->s_type->i_mutex_key#22);
-                               lock(&p->frag_sem);
-  lock(gadget_subsys.su_mutex);
-
- *** DEADLOCK ***
-
-locks held by syz-executor904/5074: 2, on CPU#0:
- #0: ffff0000d22c3280 (&buffer->mutex){+.+.}-{4:4}, at: configfs_read_iter+0x78/0x508 fs/configfs/file.c:86
- #1: ffff0000c38f7770 (&p->frag_sem){++++}-{4:4}, at: fill_read_buffer fs/configfs/file.c:66 [inline]
- #1: ffff0000c38f7770 (&p->frag_sem){++++}-{4:4}, at: configfs_read_iter+0x18c/0x508 fs/configfs/file.c:88
-
-stack backtrace:
-CPU: 0 UID: 0 PID: 5074 Comm: syz-executor904 Not tainted syzkaller #0 PREEMPT 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-Call trace:
- show_stack+0x2c/0x3c arch/arm64/kernel/stacktrace.c:499 (C)
- __dump_stack+0x30/0x40 lib/dump_stack.c:94
- dump_stack_lvl+0xd8/0x12c lib/dump_stack.c:120
- dump_stack+0x1c/0x28 lib/dump_stack.c:129
- print_circular_bug+0x328/0x330 kernel/locking/lockdep.c:2087
- check_noncircular+0x158/0x174 kernel/locking/lockdep.c:2219
- check_prev_add kernel/locking/lockdep.c:3209 [inline]
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x1660/0x2b08 kernel/locking/lockdep.c:5288
- lock_acquire+0x13c/0x320 kernel/locking/lockdep.c:5942
- __mutex_lock_common kernel/locking/mutex.c:646 [inline]
- __mutex_lock+0x164/0x10b8 kernel/locking/mutex.c:821
- mutex_lock_nested+0x24/0x30 kernel/locking/mutex.c:874
- uvcg_color_matching_b_transfer_characteristics_show+0x54/0x120 drivers/usb/gadget/function/uvc_configfs.c:3052
- fill_read_buffer fs/configfs/file.c:68 [inline]
- configfs_read_iter+0x234/0x508 fs/configfs/file.c:88
- new_sync_read fs/read_write.c:473 [inline]
- vfs_read+0x498/0x8c8 fs/read_write.c:554
- ksys_read+0x12c/0x228 fs/read_write.c:696
- __do_sys_read fs/read_write.c:705 [inline]
- __se_sys_read fs/read_write.c:703 [inline]
- __arm64_sys_read+0x84/0x98 fs/read_write.c:703
- __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
- invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
- el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
- do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
- el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
- el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
- el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
-
-
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Christian Brauner (10):
+      uaccess: add might_fault() to user_access_begin()
+      x86/uaccess: add might_fault() to user_access_begin()
+      arm64: uaccess: add might_fault() to user_access_begin()
+      riscv/uaccess: add might_fault() to user_access_begin()
+      mm: tell lockdep about page faults in kernel mode
+      lockdep: add a wait type for page faults
+      lockdep: add lockdep_set_nofault()
+      mm: give mmap_lock the page fault wait type
+      lockdep/selftests: test the page fault wait type
+      namespace: don't allow page faults under namespace_sem
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+ arch/arm64/include/asm/uaccess.h  |   1 +
+ arch/riscv/include/asm/uaccess.h  |   1 +
+ arch/x86/include/asm/uaccess.h    |   1 +
+ arch/x86/include/asm/uaccess_64.h |   1 +
+ fs/namespace.c                    |   2 +
+ include/linux/lockdep.h           |  33 ++++++++
+ include/linux/lockdep_types.h     |   1 +
+ include/linux/mutex.h             |   3 +-
+ include/linux/rtmutex.h           |   3 +-
+ include/linux/rwsem.h             |   3 +-
+ include/linux/uaccess.h           |   9 ++-
+ include/linux/ww_mutex.h          |   5 +-
+ kernel/fork.c                     |   2 +
+ kernel/locking/lockdep.c          |  32 ++++++++
+ kernel/locking/mutex.c            |   3 +-
+ kernel/locking/rtmutex_api.c      |   6 +-
+ kernel/locking/rwsem.c            |   6 +-
+ lib/locking-selftest.c            | 162 ++++++++++++++++++++++++++++++++++++++
+ mm/mmap_lock.c                    |   4 +
+ 19 files changed, 267 insertions(+), 11 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261214-work-lockdep-nofault-3b72cb0cd12b
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
