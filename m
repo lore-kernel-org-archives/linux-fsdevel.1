@@ -1,48 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289008;
-	b=b+7SR68ScvCodfIr8SeArrXu07AszfX++ZxkGCJ7b3LuaXDgo85/nn+X/b0ODCr3c+TB
-	 5cEIJ2sqes6WitnyMG9BnL2sc0QaJt7IopL6XpGv0wheIDIGJWhnaXrclkPjlCZ+7WEpr
-	 /OiuwNhcfE5AxXiLHkRr1Z2poU1QgJ1O8+GNslfEuTmakU4eAwrl0cAax8cYa4i+/4xsv
-	 3BMOD9BW6lhaCLVUilLrLdPiSsISny2luh1rJNatq2fNBrRZUOa5i1yHobnJj42mZWXmy
-	 B6KinZ9Ow4staIW2eZ9LlK+cbvJqoYInEkF/bRUUbkxJallQSyvwrmr9p4rOqzS9+Dw==
+	t=1797289756;
+	b=5FJ1Vz6zImm1GEU4V1KfxPqwd16QyrWEvZCO5tpyLz5LVCojnmOcgg6qXAVA9AivJP5C
+	 LFtCaQt9kbSzEeldzZlfmaELTJLcEZkraEvXdw3UdzBBG0b3ok0CNFootza8kRyC/iCkh
+	 HYyBseSsCz0lRefXO3Ujbx/SYeBnAAkFBFrMNlr3o1JlNRmVZopV4jlNoqTyCcnralmVt
+	 6HtSmHXli2Pu0qTEVc3GbBQSvx6CVP17JVRjI3ZqVlPYp3Dbm4jHIdxpb0zNkoF7edfwn
+	 a22jmBmVdivx+/JynrhkbGI4mx+3FuH1Ng2hTbWhom9AjkquXQatv4GvzK2J/ozWMRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289008;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=3A/g2cLflmPReWfY4oT1B94HhefmEVPTqwr/g56VnQw=;
-	b=gv41GCq/Om2jSLu/bnGsVTyztHyknh6o882nn+m58azuUZRIXBAomup33NHMv9qULalD
-	 950eEEF6SOrkQYZbk6H8lEWY3YBFwOZe7uODez0p+0+HHFGfefoCQ2lP1pUp5099xVGpS
-	 IKPluqfEEOs7ufVEvKYwZu6WB2kZaXa7CiIa2YssJI6DBWHtrBsW/ibJqlytoSNLowtSy
-	 gFxhRfx7UpJqKacbBo6+o9IqDzB/Oqotb2Nd9WSFxhzwmy3/mPLdscPCUL03OUTkHIqPz
-	 Cad36HqFf+Uh42VVaMuF5EsZqyEVXSHKPhD5BwUHnyqw+lI+iMNMHuaA5pHqWsrMDXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289756;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=y9vbM/xGR3d07mmQandtqwykeaPqAPwykANF27ZFwo0=;
+	b=KB0DE+L1mYKxKrVzEF+4eyu/UlthecfgM4qUtPZzP93EZf17XY7ocbCOH5+dY4P+hUNu
+	 IEvKOu88OHpxj5WSqNr1DFubGxuVw3fqZqDUqJkssoU1Pv1qr2r8AULRVjj0myNX1uABb
+	 a9Ivz4+51hLzBsdh5KN++q8M7BHeT3sNT5245f5lRRHDxjiopZttKABSeLz1e6vCMbPgv
+	 NTN43AYqEEFnaqe+e69LyiMLc/At/Hbld1f1Rd66QUj3TThBO1do80qEjx2tUGjGSxycQ
+	 a9KmkAQUe+hh3uUvjJ24qbHQHfaZ9MxyeY0ZexEbDHdZTSHVvcZPgKNBPiXoacUQMbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oS1dcvmx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=hFSiT95m;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF542606A31F;
-	Mon, 14 Dec 2026 22:56:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE938606A322
+	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 23:09:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE938606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oS1dcvmx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4101F00936;
-	Mon, 14 Dec 2026 22:56:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797289008;
-	bh=3A/g2cLflmPReWfY4oT1B94HhefmEVPTqwr/g56VnQw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=oS1dcvmx4WaAIff1cIY2Ixd5GRpyPhFMdRbMV1vm8S7FDKYogUOPTNfVwpK3BFdqd
-	 qjjwGGS+GJLSOCahfIvjlsMuqmKdE041xW/iMhQXxLPCxaRPQ2z5EqPqqzAfiWwj2O
-	 yLucAOLNJfRnbfNpdSgUTz6IztoDVq50yzkDJ+fyZzKOPgK9prmsYc+gkohAsDguSy
-	 n0bIe5x8+y/IB9Ja+fSxZBLktnyqAxHqMZV1QFzG465vSXg60Z+IJjagep24xiOVai
-	 3NW6D/IEXfXkw+b7cbfvRUiNrIABXxr5g9iNt4usjOTM3l0UQmgzfTtYqP5ykAfhW2
-	 XonwOGZWmKRXg==
-From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 14 Dec 2026 23:56:09 +0100
-Subject: [PATCH 5/6] docs/vfs: document where flags of an open file go
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=hFSiT95m
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5588e01920so101983966b.0
+        for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 15:09:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1797289754; x=1797894554; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=y9vbM/xGR3d07mmQandtqwykeaPqAPwykANF27ZFwo0=;
+        b=hFSiT95mAbc7g6hC+bjwbyT1tL0qSg0KQqzW3KYQLUQdVdBMlzmaYKVT6HMWywKkGC
+         lK2q8OJtRoFdU2YnaXq5qhwK8i7eJj7dm62DFydxpAFDhqimQvZqOQHm1pzHEy8EAOPt
+         jrbYWrnh4EUjBl7g5ZRuKausf++Ei0tGdb67s=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797289754; x=1797894554;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y9vbM/xGR3d07mmQandtqwykeaPqAPwykANF27ZFwo0=;
+        b=vZd8IOaHl/Obuwu59zfaWgV6SEuZ4yYOHkvgEwJ9PIzKZDAOKEpBIb/VWP+Z7lgcDz
+         6dnl0uX4NsPnt0/Nr6WomyYMOWuqt8OPi4KAD0wpVzF8hXK95j94hRZ25d841hF415hS
+         s2Ehc4gABqkprvkTpKwBcSkFqHdHTUcTAHQO0OYy06EnyL3wSoqiVNGToxdv4bqGFAS+
+         cXnp9CMEs4esk9IahZ7De/GpFrarvr/Fia+VOF5O87Y8YQWuyYdOW9iBckHxXUZEf6AX
+         b0nPSzTCK6qpCVXVcewKp0DTACObOPRI6MsSBQ9YEAvvTNqtBxr1rqPxjXhLnzcgESX+
+         iapg==
+X-Forwarded-Encrypted: i=1; AL+hErHmetEgRi374SvPfAnKb+QiVKUSLypxJY6Cs1y1mnBjFH0YGF2Qjd+niuafJUZWZl0AGzKOajjbfVr3m16H@vger.kernel.org
+X-Gm-Message-State: APuU4Z9P9LQcGSQMiyr+xQiE+QnT1qwZdIZZV3YviT7LGAwUQcBBVZgA
+	oh/ll+wiwiXTrclD8tQE4btCZayvRy7qG6Ng+Cl3N/xM28sJjTDy1+6MQfiEQn7AP6SEVTwBCYq
+	9Czg45Dc=
+X-Gm-Gg: AZFdTZflc3cQoT7Ce5o8527zEJcFTM+NYJMdP0nbWp2EQ/5CKYrM98tTqlM3/hE11Rq
+	U0nVw94e3JkDj9HPVgCl1Ji73AL2UxSxireeaRiNS0w6UWawwxdOZZDMMvmTFf1LUrlDyh5k+yI
+	kmx+7ojnpAsY/Fzk6GlLcIMpuGPyw5iu/kIwkWPuo06OxMA5Kv6KOcNYm2zVsSsDiolmJEcqKcI
+	7q9o9zcoW69S1ZhMD1kDodu/khgn8CURIG/tkm4Uc7FPFUnqB2/z147tNsC7Y4QUCoI9A3LeBQ3
+	sIRayCFaq5nDh5yIhdmGi8ooWXVCxRLn5zrJflNY9Na4kD9E0jGP8A1bIIlzpoRO5yI7SqPoOQV
+	8na7HH0owuO4qfCoyRVG5Lsqq8vfsYZPf37k/ukIyRUtb9fqzvPNI3Dpk/85nF/mzwNK2+FLiiq
+	4TI8w3smyoMA6S8hpKauOUUbi7VX/HQYWoLE1HuOMt3JQqniWiBr8CHaIQ4UPGrV47dS0wzJ9Vm
+	fOSZiaO0QAemFjqkydNDmTSY09i4kNSbtcfw/zjiTprkBQnO4nQgVH++dkU9ZJumViVWvdo9JDl
+	OzjH1BU5bcOde5BuKr8fBZedi5nNEEPht+Y0Ano6VlJmuSG53Gr94jPBbPquu21jtPcBm5EjD4t
+	fRgQ=
+X-Received: by 2002:a17:906:100f:20b0:c55:88ad:b4 with SMTP id a640c23a62f3a-c564b297b60mr23473866b.1.1797289754207;
+        Mon, 14 Dec 2026 15:09:14 -0800 (PST)
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com. [209.85.208.47])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c564f30212csm5392466b.11.2026.12.14.15.09.13
+        for <linux-fsdevel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 15:09:13 -0800 (PST)
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6c36a47e20fso79219a12.0
+        for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 15:09:13 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEydaCaguOtFcv8Mh8SbTjw9eVpdK2+PGLZOryL6kM+4+mOPchs3/a2b0bg/OZrNaoVXnY8Sv58pe65wGxp@vger.kernel.org
+X-Received: by 2002:a05:6402:c742:b0:6bb:82a:eb9 with SMTP id
+ 4fb4d7f45d1cf-6c7c5fdb4c5mr292523a12.5.1797289753457; Mon, 14 Dec 2026
+ 15:09:13 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,112 +95,103 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-work-fmode-cleanups-v1-5-5ca8e0129dc6@kernel.org>
-References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
-In-Reply-To: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: Christoph Hellwig <hch@lst.de>, Jan Kara <jack@suse.cz>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, 
- Amir Goldstein <amir73il@gmail.com>, Jeff Layton <jlayton@kernel.org>, 
- Chuck Lever <cel@kernel.org>, linux-nfs@vger.kernel.org, 
- linux-block@vger.kernel.org, linux-mm@kvack.org, 
- Linus Torvalds <torvalds@linux-foundation.org>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3472; i=brauner@kernel.org;
- h=from:subject:message-id; bh=pa97FoaoM2MHMT5rtvs4ZPtflYOi4eNJBRTEIYT3ZUM=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIHQYencQIZWGIAWAeqWs5BOIvpsJ0SdjPCZtR
- EOZQ5l9Y52JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayB0GAAKCRCOsFbVPuyx
- LUshEADHdHVPEVwUuygU6uosd/O+ZlOv/p6L/64b/iupUUAgvhcY+WACjZ5TehCU3EtaMtii8ps
- +HE2N2aZ4winCh3dny5wQnowKLyLDf0GCjW4kGasBCgZk6ixGXXRMBgheHNwMXgY3OtBt1B2y8Q
- +oWUCstYkWUAaL1bukmjerob5OKY83xg65nJsLDLKB3eFMtywJB/hsQhcGGzhn+YAxE6fyNiFk5
- whhdqM8d+VSseO/1pLgvmJmm0dVEQ1UE2hYeA8kyjmdZTLnJ1+OaaqCYeU6aSybSAdpkzzxAEzY
- riHtI9LNL0oogQjreu3D6v3zLTpQbJPDldFzkThf6kOYtvmj4uSyASnmwxorSy4SfVbg6oLzEcj
- sM3mPCeo5Xwe+R0hkwORnwP1Eul8qYxRvV657pamXqwzVeJHTUR1d1u3ELrYpME4ijq7qzNGsez
- huNE1zUxNDQPDU1tSKJu+gmP3wy3jgR2gWoxDWIsM4PWTjSVGogRyzTkpP+qRCQOmh45D2o7K9C
- 19yfiMUXQSCHgfGWjxxEb+C4cbxOO1QQe/7H1QKx5Dh80zqAKSEzdHdqOMCRuoXCiYYYJRNk2IL
- A8gqrOnYeO2Vbvcgl+OQGlFu79Ef9/yQib8chUinohiLZ2h0MJtnWarm9t74LGcSzFAUcAe0+/h
- 8FR67IiPhucUjDA==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
+ <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner> <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
+ <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
+In-Reply-To: <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Mon, 14 Dec 2026 15:08:56 -0800
+X-Gmail-Original-Message-ID: <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
+X-Gm-Features: Aa3M54rrlXzloHepkaK1TiTCyOO6FWyUhzuCTx_wc7LfB3WdzqoVKydby9lXH1k
+Message-ID: <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
+Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked locks
+To: Christian Brauner <brauner@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
+	Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, 
+	linux-rt-devel@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-We keep getting requests for new FMODE_* bits for flags that have a
-better home. Let's document where a new flag for an open file should go
-so that FOP_* flags, internal open flags, inode and mapping flags and
-private_data are considered first.
+On Mon, 14 Dec 2026 at 14:45, Christian Brauner <brauner@kernel.org> wrote:
+>
+> Great, if you're doing this I'm all here for it.
 
-The examples are the requests we got this year: keeping the mappings
-of a file out of the reverse mapping, telling ->atomic_open() about the
-intent of an open, marking files that support dma-buf I/O, and the
-directory EOF handling that ended up as FOP_DIR_EOF.
+So the first prototype was a fairly simple python script that scans
+the whole kernel from the git tree - so you can scan different
+versions without checking things out - and caches things by git blob
+ID so that it doesn't have to re-do all the work every time.
 
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- Documentation/filesystems/vfs.rst | 48 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
+It takes under a minute to scan the whole tree (ok, my git tree is
+always in memory, so no IO) to generate the cscope-like list of calls,
+and then a few minutes to analyze it. Part of that is scanning can be
+done in parallel, the analysis is single-threaded.
 
-diff --git a/Documentation/filesystems/vfs.rst b/Documentation/filesystems/vfs.rst
-index 9ab182dbbd73..5c5df3e74cd6 100644
---- a/Documentation/filesystems/vfs.rst
-+++ b/Documentation/filesystems/vfs.rst
-@@ -1201,6 +1201,54 @@ in the filesystem eventually ends up calling the device driver open()
- method.
- 
- 
-+Flags of an open file
-+---------------------
-+
-+There are several places to keep a flag for an open file and they serve
-+different purposes.  ``f_mode`` is a single 32 bit field that the VFS
-+tests in hot paths and we're short of FMODE_* bits.  So before adding a
-+new one go through these questions in order:
-+
-+1. Is the flag the same for every file that uses a given struct
-+   file_operations?  Then it belongs in ``fop_flags`` as a FOP_* flag.
-+   For example, FOP_DIR_EOF tells the VFS that a directory can be
-+   parked at a fixed position once it was read to its end.  Whether a
-+   file supports a feature at all can also be expressed by the
-+   presence of a method, the way ``->init_dma_buf_io_ctx()`` does for
-+   dma-buf I/O.  Anything that can change after the file was opened
-+   (O_DIRECT, the layout of the file, ...) has to be checked for each
-+   I/O anyway.
-+
-+2. Is the flag only needed while the file is opened, e.g., to tell
-+   ``->atomic_open()`` about the intent of the open?  Then pass it down
-+   with the open as a kernel internal open flag like __O_REGULAR and
-+   don't keep it around for the lifetime of the file.  The internal
-+   open flags share their bits with the O_* flags of all architectures
-+   so we're short of them as well.
-+
-+3. Is the flag a property of the inode or of the mapping rather than of
-+   the open file?  Then it belongs in the inode flags or in the flags
-+   of the address_space.  For example, keeping the mappings of a file
-+   out of the reverse mapping is a property of the mapping no matter
-+   which file it was opened through.
-+
-+4. Is the flag private to the code that provides the file operations?
-+   Then keep it in ``private_data``.
-+
-+5. Is the flag per open file and set or tested by the VFS?  Only then
-+   does it belong in ``f_mode``.
-+
-+That leaves flags that are per open file and passed between other
-+subsystems without the VFS ever looking at them, e.g., set by a
-+filesystem and tested by io_uring.  None of the above fits those.
-+Bring them up on linux-fsdevel before taking an FMODE_* bit for them.
-+
-+Flags that aren't open flags never go into ``f_flags``.  fcntl(F_GETFL)
-+returns ``f_flags`` to userspace, the values of the O_* flags are uapi
-+and differ between architectures, and fcntl(F_SETFL) changes some of
-+the bits.
-+
-+
- Directory Entry Cache (dcache)
- ==============================
- 
+It took your known bugs that you had mentioned, and verified that the
+tool found the bug before the commit, and didn't mark it afterwards.
 
--- 
-2.53.0
+It follows the known operation structures, and also knows about the
+special seq_operations rules.
 
+Let my try to make it a bit more generic - right now it was *only*
+looking for that namespace_sem -> user access pattern. And as you
+already thought, it didn't find any remaining ones, at least with the
+normal call sequence rules.
+
+(Note: that tool does not find stranger patterns like the ones we have
+where we do token pasting to generate the function names - things that
+tracing and bpf etc do, for example)
+
+But I already made it find a few other global locks, notably RTNL:
+
+ - getsockopt(IP_MSFILTER / MCAST_MSFILTER): do_ip_getsockopt() takes
+rtnl_lock() and then does copy_from_sockptr()/copy_to_sockptr() on the
+user buffer. This dates from 87e9f0315952 (2015, a fix for a
+lock-order deadlock). IPv6's MCAST_MSFILTER takes only the socket
+lock.
+
+ - ioctl(SIOCGIFCONF): dev_ifconf() =E2=86=92 rtnl_net_lock() (which is
+rtnl_lock() plus a per-netns lock) =E2=86=92 inet_gifconf() does a
+copy_to_user per address.
+
+ - ioctl(SIOCGIFBR, BRCTL_GET_BRIDGES): br_ioctl_stub() takes
+rtnl_lock(), then copies the arguments in and the index list out.
+There's no capability check, and the bridge module is autoloaded.
+
+ - With ns_capable(CAP_NET_ADMIN): the SIOCADDRT device-name copy and
+the ethtool setters. The capability is per-namespace, but RTNL is
+still global.
+
+So honestly, I think that tool is *already* better than hacking up
+some random lockdep test and then running things to try to find them.
+It found exactly the kinds of things I mentioned: random ioctl calls
+(or getsockopt) that may or may not be things that then get run in
+testing.
+
+This is why I like a static approach: it may miss call sequences that
+it doesn't undserstand when the code is written to be too grotty, but
+for the kinds of things it finds it doesn't require you to know to run
+them.
+
+Look what it also points out based on reading your notes:
+
+ - exec_update_lock: proc_ns_readlink() copies the name out with
+readlink_copy() while holding the target's exec_update_lock. name[] is
+already a stack buffer, so the fix is to move one line after
+up_read(). Christian's planned lockdep marking of this lock would
+splat here first, so he should know.
+
+ - cred_guard_mutex, a regression from this year: 4a9b16541ad3 ("lsm:
+hold cred_guard_mutex for lsm_set_self_attr()", May 2026, Cc stable)
+wraps security_setselfattr() in the mutex "just as
+proc_pid_attr_write() already does". But security_setselfattr() does
+memdup_user() internally, while proc_pid_attr_write() copies before
+taking the mutex. So the locking was copied but not the order. This is
+exactly the "people keep reintroducing these" problem.
+
+Let me see if I can make it something that would be usable in general.
+
+               Linus
