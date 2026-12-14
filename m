@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797217495;
-	b=Qz8L0EefnrJoAZrjdkJBloimYP7kuzU+p+8DFYOs+9Gpckpd4Jqy2ygAaZDX494S3ole
-	 cJKp6ldOIZqpWnqFb/OktHeRPE1oTMKulOXY4R7S7VWBnoEkixj7lCrGSfdmB1aRo6N6Z
-	 gT5kT2X/3UOm3EEldM2HSQMqioqkcc1Vgx9h7uMP6U80hixDaXA5nMoi2YD5HEPd11Jvu
-	 Di92l0al1qcuW/KcUvtHuUGgFHGdt1Z2i2DLNhiofMPALCWPPHYnCU1ey4VM/PvnVXfxz
-	 qdwoMi/fD/otDp0G1HTt9ZY9KX4XLXn0oaocdJEshnVY4RvoTdzQSX++wQ3UxJD6+dw==
+	t=1797217498;
+	b=4kuJrT8d9sSCq0BekI/r6l8i6U6c4J7+fK8G8RH85hQZ5u272RIYD7t79ebEw8Ya+fM9
+	 Y2ezFo7NjANO0ZWtZfT4pFQFe9SbHqVRxwOCmlJNbCHXXRut0IKn46/zrfG+y7vtrF++l
+	 KS0hvwKTQZYiO0vcfnk+e+S0gFuV0rxDvd1Vj7qoHTNyt57yo7fxGxyY2RLnBbPweTqSC
+	 17DNpAxEMlbQhM3RggPjDVwLWV1Iiz9ns+uHWtZi0zpcowNJk5M1tLyifxcZwMfApgPOI
+	 I8jdQRNYEBKmaHszZqmn/v/gt8JbKB8//qioqvMOmDUk5u9oSF5nnNe54OQ3GUG23Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797217495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797217498;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=6YNU7mOS54XaN+vsYtKqh23K6LTisd72iW1ACTWoB+I=;
-	b=tuzs11CNOpl4PmoORjZGnvTIhKnHr8Aa8kjqmZ1wZD/8mJboSlUBj/gAZXF2DtnUWH3U
-	 agJw3avZSTNmEdNm2sBoUyfhJtb1riUfYMRQa1/P3ZRQcCof6UJffWO4ifoIwl1o8vyYx
-	 ma6r19xSQmh5eA4cpPh++jS9g1tQ7A00I9ww1XbM9k75EwOvet0QbRiONEvkZ8uKotXHW
-	 K22T2alPsijBgdNw8p+rIdLBmwGUFAnvTxe4Axd94YnRbqG9dMv+TAF7XoAOyoXOnxfUl
-	 Q09gu93YqdCM1X+r73QTWIF5vKLzJ4mBLD6pBuSR5r7q4XwxcB35e6ZjAL/oKiWOGoQ==
+	bh=1AnTCqwO30GlIxH6rfEXdrKiYZGnipkx64h7GBapVuc=;
+	b=mTBsus/qc1K+Jm5VLtJfGJdZUiHph2mUFz6ziOEzBObtnLpqYHLhotTYoXNGXNM2C3De
+	 yN4A7nXEF0JJ/1nUdLSrNqrkyi0JYLzHTXLLCWFSwueL1li0VFW/YXKDhZ2O+Ql70Fmj7
+	 5QVjNTn1REZC07j/BV7JR/OXvJbM+DiCFo3IRpaxxZ2LkyggDfyEuWHPNHQYjVZEhtt1F
+	 LnakJkVvyccR+gnFYBrpZYk6KMNXBPIb5B53QYPtRDVDTGJU+1dZs8/YC1rFuHXlWA7m5
+	 mt18vcFkygLL4flI/QBahMWlkS+v0m9ELkHkrDOnF4VxSg/H7n5ETG/nfqFKpGaAOSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OuwwPAS+;
-	arc=none smtp.remote-ip=209.85.160.71
-Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KaCxAqBY;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 507D1606A6B9
-	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 03:04:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 507D1606A6B9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCD360A261B
+	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 03:04:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FCD360A261B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OuwwPAS+
-Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-4a68926c8c4so2542624fac.0
-        for <linux-fsdevel@vger.kernel.org>; Sun, 13 Dec 2026 19:04:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KaCxAqBY
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-574ae6cc614so2705379b6e.1
+        for <linux-fsdevel@vger.kernel.org>; Sun, 13 Dec 2026 19:04:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797217494; x=1797822294; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797217497; x=1797822297; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6YNU7mOS54XaN+vsYtKqh23K6LTisd72iW1ACTWoB+I=;
-        b=OuwwPAS+ngHU6Fk1W13VN2nqLC5rKdtVEmIcp8Q4H8p5YHeqFbqacBGqgUbqDJ3CCD
-         uirls1JftAZeTtiQAEItzA3RKHwCuL2ChYAKj9ApWoGvhsTJjwcWitCO9cf1z+cIf6a1
-         QoSTYiVdSv6uYJxcE1kUUy3+NjdIdhdK40nJk3x2qvfibk2Ym7z24MU0RBAu7sP63oq+
-         lMhKOPtlVsM8Wxu0095bGVaaTgMwfEN5RRQ35MEtDpRDgAKvQn29AN1Pl0D5O/I2ITeQ
-         aM00waFiv7J0DM4A/T+j/oGYklqCU0r3hJjtxA4OLQVNJt5TwuRmJYNyfVA3pMJ0OxHp
-         Oarg==
+        bh=1AnTCqwO30GlIxH6rfEXdrKiYZGnipkx64h7GBapVuc=;
+        b=KaCxAqBYw/bt5Hq3DahFWOknHuHU3ZkobSDJ2FNy951ASBIclqqDjD4FkfrLpvxOBA
+         VaEBgXxyDXB8HI8I3UnmW6DEXrzeH0k5J2dtp43tB9+bWiZv4ng0XKW8VdnKsduHDQcM
+         Yij2fdQPKj8YXpyXZ7RFjyREnr4kf+qdOMtHsillZ9T8vhBGIrYFEeX1idzMptJCtqO+
+         NXXQzJdc2Esgv89Mku5cpo6F8nZfMj9hZc7QBz1wtibB+0yjMHkOb3KspaVu49buWN/e
+         l+mXu9UAnUg67HEe5E6+FsW0fJgf5/Zxh0Usg4oe516JJ0s3F4ZtvIkCz4zV8H6wACNe
+         SZNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797217494; x=1797822294;
+        d=1e100.net; s=20260707; t=1797217497; x=1797822297;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6YNU7mOS54XaN+vsYtKqh23K6LTisd72iW1ACTWoB+I=;
-        b=iZtVMB2O9t6EyuRoOOBNkZt/PK6Y7+GNRO89p79gV9QES9jwjsPBkP5IHuoYF8muX/
-         OJ/QGk7XcVrAvHch/IF++E9sCiaO/OVDP9UH6AO2M1Xjxggon4fFiWNMlVEY8yRbE13l
-         sFHJ5gO/E7zmou9QV72Tn+gnjN3y1Jdtd0Bf1vigcTs99m+uKyaM5Qt71wkGM4wGlkOk
-         P6N8CJ0kU0klA7k+DYJTWZ4VJQjp7+pIEOd1ZKgdpXMtGRurm5TJHYQK7CFZvkNxRDjR
-         fuCPvaExR4D05SmEuC90wxfy8mza/x8735B8v7Uh9La1x+Hn9AwTtANsKWJiwx53zWvR
-         PPcA==
-X-Forwarded-Encrypted: i=1; AL+hErH2frONrne2kiNozmISMiOGkynlvx3ZnaWXlpvOJmY03hPKfSozJUHsQ6s+IrQ4YRdPVI0BVB0uikW1h+zb@vger.kernel.org
-X-Gm-Message-State: APuU4Z/2QCPIpLGcRR5jf2jdQkXtvCBIOVLIf0ZcQxqfmiO63cXIljVN
-	dU+Key7I9ya6+UwmxrA5DCaTyytKZs6IgncTqjMG+qfPUIpIiNmwhySws3NOhaeEEfgvmXKPAxI
-	VCQCiFSUSex84hFIjTlIhzAZKcg==
-X-Received: from jafm23-n2.prod.google.com ([2002:a05:6638:8c57:20b0:620:1989:fc1c])
+        bh=1AnTCqwO30GlIxH6rfEXdrKiYZGnipkx64h7GBapVuc=;
+        b=ygz4E2Tlsmtj/L6ZruJ2e3zVR2J4Fy9i+dTXo7pSKm4c6e2XGXAR7zTaag34tmd4Ek
+         4ndSj2iaP8AIH2d6AutpYywXjiSwC3eZV1U78ItbAsaUOzX6QzdCXkvfdumr3WdR7hyD
+         SWGG4mg3Kd149GunsZ16wsbkdUwya5oP7e1s3hDxXo/CnKpi+EYVRNEnjttKdWRwRaiT
+         zCs/hc3deRISssksyLn0/7883H8k5P/s1IJQDuV8LBvFHWv51A4x5ly9HFECADZILqtx
+         m2voQ8DnB86AQioF8QjkG3EN7z10FPWuff48drEnf9hqohHKNkJ4q/1mv/Dui4FZwtkj
+         Ezrw==
+X-Forwarded-Encrypted: i=1; AL+hErFX/113b63Q2RgEIv83Nb8/tsdtB8v0D8hWaWqvsn6ubEvvYLqzcZkQh5XLjAB+/0ikZOysJp+sK/zlEXEz@vger.kernel.org
+X-Gm-Message-State: APuU4Z90bnS4lqXyxha5Ms42G97QnHusYN1L25TO1zqtQGZzFOLSwYbJ
+	wrWiXrRjl6VDM6awAhhrWCrABnGHg9S8a+SFbE5hIclNqUtqdJwq/PgsGvX/YrWH3C5zcNqFvAt
+	RhprBdwz2JvDV3QgcE6bkwL/isw==
+X-Received: from iohf2-n1.prod.google.com ([2002:a05:6602:a5c2:10b0:9ea:d3e5:958d])
  (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:1690:b0:71c:2198:c586 with SMTP id 006d021491bc7-71c5fb50e44mr5530372eaf.27.1797217494063;
- Sun, 13 Dec 2026 19:04:54 -0800 (PST)
-Date: Mon, 14 Dec 2026 03:04:44 +0000
+ 2002:a05:6820:4dcd:b0:71a:eb80:7546 with SMTP id 006d021491bc7-71c5b4a38c7mr5284173eaf.35.1797217496566;
+ Sun, 13 Dec 2026 19:04:56 -0800 (PST)
+Date: Mon, 14 Dec 2026 03:04:46 +0000
 In-Reply-To: <20261214030448.2826328-1-souravpanda@google.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214030448.2826328-1-souravpanda@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261214030448.2826328-4-souravpanda@google.com>
-Subject: [PATCH 3/7] virtio_pmem: factor request submission out of virtio_pmem_flush()
+Message-ID: <20261214030448.2826328-6-souravpanda@google.com>
+Subject: [PATCH 5/7] vfs: allow fallocate() on character devices
 From: Sourav Panda <souravpanda@google.com>
 To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
 	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
@@ -96,170 +96,45 @@ Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com,
 	linux-mm@kvack.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-virtio_pmem_flush() allocates a flush request, queues it, waits for the
-host and returns the status.  Everything after the allocation is the
-same for any request, so move it to virtio_pmem_submit(), which takes
-the request buffer and its length from the caller.
+vfs_fallocate() returns -ENODEV for anything that is not a regular file
+or a block device, before it looks at f_op->fallocate.  Let character
+devices through as well, so that a driver can implement ->fallocate().
 
-No functional change intended.  A second request type is added in the
-next patch.
+No character device in the tree implements ->fallocate() today.  For
+those the only change is the error.  Instead of -ENODEV they now get
+what the checks further down return, which for an otherwise valid
+request is -EOPNOTSUPP from the f_op->fallocate test, as for a regular
+file on a filesystem without ->fallocate().
+
+The first user is device-dax, in a later patch, where punching a hole
+releases device memory.  An ioctl could do that too, but
+madvise(MADV_REMOVE) is implemented by calling vfs_fallocate() with
+FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE on the mapped file.  Going
+through ->fallocate() lets an allocator release part of a device-dax
+mapping with the madvise() call it already uses for shmem.
+
+The permission and sanity checks in vfs_fallocate() are unchanged and
+still run before the driver is called.
 
 Signed-off-by: Sourav Panda <souravpanda@google.com>
 ---
- drivers/nvdimm/nd_virtio.c   | 74 +++++++++++++++++++++++-------------
- drivers/nvdimm/virtio_pmem.h |  2 +-
- 2 files changed, 48 insertions(+), 28 deletions(-)
+ fs/open.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/nvdimm/nd_virtio.c b/drivers/nvdimm/nd_virtio.c
-index 3b8be79a20a0f..b99679611f5c8 100644
---- a/drivers/nvdimm/nd_virtio.c
-+++ b/drivers/nvdimm/nd_virtio.c
-@@ -138,16 +138,22 @@ void virtio_pmem_host_ack(struct virtqueue *vq)
- }
- EXPORT_SYMBOL_GPL(virtio_pmem_host_ack);
+diff --git a/fs/open.c b/fs/open.c
+index bb484b07390ac..95ae2d2c1f075 100644
+--- a/fs/open.c
++++ b/fs/open.c
+@@ -321,7 +321,8 @@ int vfs_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
+ 	if (S_ISDIR(inode->i_mode))
+ 		return -EISDIR;
  
-- /* The request submission function */
--static int virtio_pmem_flush(struct nd_region *nd_region)
-+/*
-+ * Submit one request buffer to the device and wait for the host to complete
-+ * it.  Takes ownership of @req_data and drops the caller's kref before
-+ * returning.  On a 0 return, @status holds the host wire status.
-+ */
-+static int virtio_pmem_submit(struct virtio_pmem *vpmem,
-+			      struct virtio_pmem_request *req_data,
-+			      void *req, size_t req_len, u32 *status)
- {
--	struct virtio_device *vdev = nd_region->provider_data;
--	struct virtio_pmem *vpmem  = vdev->priv;
--	struct virtio_pmem_request *req_data;
-+	struct virtio_device *vdev = vpmem->vdev;
- 	struct scatterlist *sgs[2], sg, ret;
- 	unsigned long flags;
- 	int err, err1;
+-	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))
++	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
++	    !S_ISCHR(inode->i_mode))
+ 		return -ENODEV;
  
-+	kref_init(&req_data->kref);
-+
- 	guard(mutex)(&vpmem->flush_lock);
- 
- 	/*
-@@ -156,23 +162,20 @@ static int virtio_pmem_flush(struct nd_region *nd_region)
- 	 */
- 	if (vdev->config->get_status(vdev) & VIRTIO_CONFIG_S_NEEDS_RESET) {
- 		dev_info(&vdev->dev, "virtio pmem device needs a reset\n");
--		return -EIO;
-+		err = -EIO;
-+		goto out_put;
- 	}
- 
--	if (READ_ONCE(vpmem->broken))
--		return -EIO;
--
--	req_data = kmalloc_obj(*req_data, GFP_NOIO);
--	if (!req_data)
--		return -ENOMEM;
-+	if (READ_ONCE(vpmem->broken)) {
-+		err = -EIO;
-+		goto out_put;
-+	}
- 
--	kref_init(&req_data->kref);
- 	WRITE_ONCE(req_data->done, false);
- 	init_waitqueue_head(&req_data->host_acked);
- 	init_waitqueue_head(&req_data->wq_buf);
- 	INIT_LIST_HEAD(&req_data->list);
--	req_data->req.type = cpu_to_le32(VIRTIO_PMEM_REQ_TYPE_FLUSH);
--	sg_init_one(&sg, &req_data->req, sizeof(req_data->req));
-+	sg_init_one(&sg, req, req_len);
- 	sgs[0] = &sg;
- 	sg_init_one(&ret, &req_data->resp.ret, sizeof(req_data->resp));
- 	sgs[1] = &ret;
-@@ -245,15 +248,39 @@ static int virtio_pmem_flush(struct nd_region *nd_region)
- 		wait_event(req_data->host_acked,
- 			   virtio_pmem_req_done(req_data) ||
- 			   READ_ONCE(vpmem->broken));
--		if (virtio_pmem_req_done(req_data))
--			err = le32_to_cpu(req_data->resp.ret);
--		else
-+		if (virtio_pmem_req_done(req_data)) {
-+			*status = le32_to_cpu(req_data->resp.ret);
-+			err = 0;
-+		} else {
- 			err = -EIO;
-+		}
- 	}
- 
-+out_put:
- 	kref_put(&req_data->kref, virtio_pmem_req_release);
- 	return err;
--};
-+}
-+
-+/* The flush request submission function */
-+static int virtio_pmem_flush(struct nd_region *nd_region)
-+{
-+	struct virtio_device *vdev = nd_region->provider_data;
-+	struct virtio_pmem *vpmem  = vdev->priv;
-+	struct virtio_pmem_request *req_data;
-+	u32 status;
-+	int err;
-+
-+	req_data = kmalloc_obj(*req_data, GFP_NOIO);
-+	if (!req_data)
-+		return -ENOMEM;
-+
-+	req_data->req.type = cpu_to_le32(VIRTIO_PMEM_REQ_TYPE_FLUSH);
-+	err = virtio_pmem_submit(vpmem, req_data, &req_data->req,
-+				 sizeof(req_data->req), &status);
-+	if (err)
-+		return err;
-+	return status ? -EIO : 0;
-+}
- 
- static void virtio_pmem_flush_work(struct work_struct *work)
- {
-@@ -262,8 +289,6 @@ static void virtio_pmem_flush_work(struct work_struct *work)
- 
- 	flush = container_of(work, struct virtio_pmem_flush_work, work);
- 	err = virtio_pmem_flush(flush->nd_region);
--	if (err > 0)
--		err = -EIO;
- 	if (err)
- 		flush->bio->bi_status = errno_to_blk_status(err);
- 	bio_endio(flush->bio);
-@@ -277,7 +302,6 @@ int async_pmem_flush(struct nd_region *nd_region, struct bio *bio)
- 	struct virtio_pmem *vpmem = vdev->priv;
- 	struct virtio_pmem_flush_work *flush;
- 	unsigned long flags;
--	int err;
- 
- 	if (bio && bio->bi_iter.bi_sector != -1) {
- 		flush = kmalloc_obj(*flush, GFP_NOIO);
-@@ -299,11 +323,7 @@ int async_pmem_flush(struct nd_region *nd_region, struct bio *bio)
- 		return NVDIMM_FLUSH_ASYNC;
- 	}
- 
--	err = virtio_pmem_flush(nd_region);
--	if (err > 0)
--		return -EIO;
--
--	return err;
-+	return virtio_pmem_flush(nd_region);
- };
- EXPORT_SYMBOL_GPL(async_pmem_flush);
- MODULE_DESCRIPTION("Virtio Persistent Memory Driver");
-diff --git a/drivers/nvdimm/virtio_pmem.h b/drivers/nvdimm/virtio_pmem.h
-index 0b90777d7658b..81082a4a215b3 100644
---- a/drivers/nvdimm/virtio_pmem.h
-+++ b/drivers/nvdimm/virtio_pmem.h
-@@ -43,7 +43,7 @@ struct virtio_pmem {
- 	/* Virtio pmem request queue */
- 	struct virtqueue *req_vq;
- 
--	/* Serialize flush requests to the device. */
-+	/* Serialize requests to the device. */
- 	struct mutex flush_lock;
- 
- 	/* Complete asynchronous FUA flushes outside the submit path. */
+ 	/* Check for wraparound */
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
