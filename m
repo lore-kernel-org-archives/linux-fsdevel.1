@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237784;
-	b=koTE/2IQsZHyxBXRWH6aJJVyVprjPPP9+s83EkYQCBXOcrg5beCaUuWYyLh1ykjbCzw6
-	 DtlJtLF1hlU3LfCamnID40E4uvLHBf2ytXe80v/FHGxuX9T2cMU+Jg2D1LTgPqIcdC75z
-	 udr8JggyAUXaGGgzR0cJXIJ1GPh3qxsI9mz9Hbhw3FgU7DIUh7j1aRi3AwCPx6O0lfj8S
-	 g1EllFPBliqfQ3MHxP02OtygGHlWbI8XnlTRkrq4Z4ZWWYZ95wIkm0f2P8MDJDRvB+Kbr
-	 K1QPOzIDGFSoxlAHK/SKwiJjm9NfoJE3YuUvoY4nFyrIFsU0gHquwH0qBBUC4oTICTw==
+	t=1797237913;
+	b=XqbYh5x4auFjMJRNeMr6lggcxz9QkFwDauiZ3LYiFrF8jmjCN+PQiJzlqhz19m8KNnl5
+	 +AfGKhX6po2/hhmS1kBrmnosWwHoDbZ0yWwz5A/Y2V5GuKCFGZO2MRTRcASGlqIQxYO+/
+	 +Ln4Rt0aDdp4YAT4tm++jGGSW/dcvmmMl+tmpRyb+BFaj3lOcmOzRuoSLshGw2doP1YFE
+	 16PrLhj8W7i+2EEJyEcBoTQwGXOM3N8Nov1Sf4BfCaQ8kfbsXipBIHXHkM9Fi3qFoZLFW
+	 SvYBaR+mLW18PvUi02UQqOc17PYoc8t53a7MDd3+lq0Ja0yoA6Y35hXEAXhKSZFYNYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237784;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=vkEPOuTr5RUTP7jOuN/5MQAgo/a46DKiUuxwbkRFcv4=;
-	b=fKXZRZEpq1otdA2i0j5unMNlzIPV52zxXIQTCgjehLF+zaN9mPB1jazTcABwGAVBadm6
-	 Xh2YrvMGt6fAT0ZUI/sl6jbq+ax7T5FmriVi+X33e0baFd2J/VhJG8KwfMy14J7jJM9/0
-	 Sc05m/wTNMc3mwTpBX7/QLM2zJDW5KP5HGAaN9kYE6cRcvT5+roPDufUDkgY96a7xGL/l
-	 0/QgaVEenig5EmU48zbbizq0PM1mc3vBcgN7+DiEzni5DcQt9wuDzycaHIoLO+BQY5s41
-	 /xLf69HCMibXzxsE5dPc7gE2T0t9ehagsDNwxelbQdnxarwNxNCXVqmaU/t6Q4k/Ekg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237913;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GQuCwF1ouMXNVsWfSV1b4f0ojN+JOT+SeLgEI6CPZgs=;
+	b=5O7VPpkh3jw+n/FtcyWU1/3BopxOK/KJXgf4GmN3iyy95xAr8yqwaGORJdP8YtVEAOsU
+	 hRe2mKtES8G0nKaxHBk9BmmqAt8tVqjuR3cpJg/P2k9XYq5ZYihxG7Byz0mdNszpwVdNy
+	 c3BOALd0SjuEtMu0Y/+3utc5F1CInGuueVZQoNYR40dS/zbVYrciA/m7K3piUEKnycMo3
+	 kIXebVJbsvZYa4rNFxPX3Yq5wbyXsa+oqJrCz/BkyaKEWzdDsrBfHiFY7uzE13FzYwPZw
+	 CRdSH9SNHA1Alhw/mg74MS6dzNVDtxma18+560c21kHPqT3llZw3S4RaaCToB/i497w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGqGwCGP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BtWS/Pv5";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C6C606A31D;
-	Mon, 14 Dec 2026 08:43:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1E4606A32C;
+	Mon, 14 Dec 2026 08:45:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGqGwCGP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C51221F00936;
-	Mon, 14 Dec 2026 08:43:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BtWS/Pv5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4F671F00936;
+	Mon, 14 Dec 2026 08:45:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797237784;
-	bh=vkEPOuTr5RUTP7jOuN/5MQAgo/a46DKiUuxwbkRFcv4=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dGqGwCGPQGlc8ZjRjeM081TlWRWsoaYF0/LzFU056wgSWyQwuD39Krhh6s4ol19Aq
-	 6M6g5ZqFsWf6A3+NFMu1ulKbRv3uuILrPnHZD+UvPp8CL/85zJSy31Ft7Oox7XpUQ8
-	 dI85O8zTiQfPSYOhwW5oiHLFWFcnFFhnk9/Se3DKgVsz4KHNibB555eLMnwTnHvoAN
-	 b8Qjp13+D4OoklihdFaoD1rAcIGCsXpfl9u5hWOn8N1CKs8lDyRLRcUyOCIdB+pMq6
-	 UDNjCjSQHQkyTvZ30pAL0Oxg6xXm36NHMFwDMjJNxShhr91KJMhM7NKS6Zi1yMEClK
-	 tUgms48xEDCgA==
-From: Christian Brauner <brauner@kernel.org>
-To: code@tyhicks.com, Alexander Mikhalitsyn <alex@amutable.com>
-Cc: ecryptfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- =?utf-8?q?Frank_Hsiao_=E8=95=AD=E6=B3=95=E5=AE=A3?= <frankhsiao@qnap.com>, 
- Thorsten Blum <blum@kernel.org>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261124195315.105369-1-alex@amutable.com>
-References: <20261124195315.105369-1-alex@amutable.com>
-Subject: Re: [PATCH] ecryptfs: refuse pseudo filesystems as a source
-Message-Id: <20261214-belustigen-jenseits-ansichten-a7c039ab0604@brauner>
-Date: Mon, 14 Dec 2026 09:43:00 +0100
+	s=k20260515; t=1797237913;
+	bh=GQuCwF1ouMXNVsWfSV1b4f0ojN+JOT+SeLgEI6CPZgs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BtWS/Pv5OMQeN8F83QmR4qkUMQcwC3utW0pxfR50MAZC+75KafLNQHPTEqUEvAPEO
+	 2v/+ktmEZTeM6RARLbOYXc20jdgk8DXpENZMnZnB58XGZBJfCHHEEEgaDmXcm3Afnq
+	 juZA0ONPJHD2xGvnDDxtw7LnQ0x3czo16M7pZU96auZ2A4qHiWVE4Bb8dqIOxZwcG8
+	 PL+nWaPfL+3aTl56HrT8q40jF7lK+khTnWRb1dNxo4DIO0SFhNO1kJ5lGtkO4qNXU6
+	 y9p18yW7z+4pkomTWkjJqrWQYkNY8RP2fuOM1+q+qUKG+qKewv5yxc9IeZEPfmKVzI
+	 9/CfHFjeOKfPA==
+Date: Mon, 14 Dec 2026 09:45:07 +0100
+From: Andrey Albershteyn <aalbersh@kernel.org>
+To: Christoph Hellwig <hch@lst.de>
+Cc: fsdevel <linux-fsdevel@vger.kernel.org>, 
+	linux-ext4 <linux-ext4@vger.kernel.org>, linux-btrfs <linux-btrfs@vger.kernel.org>, 
+	linux-f2fs <linux-f2fs-devel@lists.sourceforge.net>, Eric Biggers <ebiggers@kernel.org>, 
+	Carlos Maiolino <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>, 
+	linux-xfs <linux-xfs@vger.kernel.org>, Christian Brauner <brauner@kernel.org>, david@fromorbit.com
+Subject: Re: [PATCH v22 04/26] fs,fsverity: add I_VERITY_BUILDING inode state
+ flag
+Message-ID: <ax-kdI1FrU4IVEkL@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+References: <20261211233232.76047-1-aalbersh@kernel.org>
+ <20261211233232.76047-5-aalbersh@kernel.org>
+ <20261214074455.GA8589@lst.de>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -59,30 +62,53 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214074455.GA8589@lst.de>
 
-On Tue, 24 Nov 2026 20:53:14 +0100, Alexander Mikhalitsyn wrote:
-> We shouldn't allow pseudo filesystems to be used as a data layer
-> for ecryptfs the same way as we have forbidden this in many other
-> places like loop, erofs, nvmet and acct [1].
+On 2026-12-14 08:44:55, Christoph Hellwig wrote:
+> On Sat, Dec 12, 2026 at 12:32:10AM +0100, Andrey Albershteyn wrote:
+> >  	trace_fsverity_enable(inode, &params);
+> >  
+> > +	if (fsverity_is_building(inode)) {
+> > +		err = -EBUSY;
+> > +		goto out;
+> > +	}
+> 
+> As pointed out by Sashiko the unlocked test is kinda racy.  But with
+> the new locking from Eric, we probably don't really need it anyway.
 
-Applied to the vfs-7.5.lookup branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.lookup branch should appear in linux-next soon.
+Yes, but make sense for me to still have to return early. On a large
+file calling enable() again would return immediately instead of
+waiting for the original enable() to finish and then just fail. The
+early return here is probably a much more common than the race found.
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+> 
+> >  	err = vops->begin_enable_verity(filp);
+> > -	if (err)
+> > +	if (!err) {
+> > +		spin_lock(&inode->i_lock);
+> > +		inode_state_set(inode, I_VERITY_BUILDING);
+> > +		spin_unlock(&inode->i_lock);
+> > +	} else {
+> >  		goto out_unlock;
+> > +	}
+> 
+> Not sure if I missed this last time, or it is new, but the structure
+> here is a bit odd.  Please stick to the normal goto on error and not
+> hide it in an else:
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
+sure
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
+> 
+> 	if (err)
+> 		goto out_unlock;
+> 
+> 	spin_lock(&inode->i_lock);
+> 	inode_state_set(inode, I_VERITY_BUILDING);
+> 	spin_unlock(&inode->i_lock);
+> 
+> 
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.lookup
-
-[1/1] ecryptfs: refuse pseudo filesystems as a source
-      https://git.kernel.org/vfs/vfs/c/b995f0935b59
-
+-- 
+- Andrey
