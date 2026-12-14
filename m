@@ -1,79 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248883;
-	b=5M4wGfegQDrijyV/9zKzx1CRhq3g5zeF+V5nuwB5lJ73bJFMnXmoSENz/4UEgyZhITtD
-	 J+7NVRyTlK3xmY6CaeEDg4wTBDiMska6umlps+qXn8SDe3FEEmqs6i25RLO2dI6hIUZsk
-	 ZhfZzQyh+GvvieUb+tKh16JEiqgS//+s9F7HPRXZfwbYR6HRnrkFHuepGGgiTTFVHs/49
-	 VngQwjz0Suc16IC1lnyd8k6aXkqukZInsHLWgDJaMY/PkqbapLXAKQ6RaVTEtueHgdMpU
-	 NkNvwxOL/xF62zbjCr0tlao0ugvQdQMZn5Vo5KdSlezDJEQFE8IZjfjJkqCScfq1r0A==
+	t=1797249318;
+	b=YgjxHRt0fC514N/lU6VkhUxNh6rsnmqeqNy2IGMNoK1rCflW4U+shyq6SZAgySeq4DWM
+	 TswGsndjhn/HhV9FkPk3xLcXlgL8pM7vTGbCRsA+2/0edMe+B85g7yNtDZQEj94I5Z0Iw
+	 Af/CC5U3RjvENmokPxLMCrGzhjeXndBp/uS2BQ7luDJxqQYkJ98y+zavOtJ/hpYkypXSD
+	 q6/s6mlrEiNCx79qv2jQ3UouO6DPfWxytz65aduqItnL0oQEH0T0B+oTOnOhCbcZ4Y0bI
+	 +hXxLizUVIZAQzL1l4e6f1vUTlp1SYrNPd0k8pfpIMKnnJ/H9dsfNecT9pkTbiafOTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248883;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=oERasN8E3sWiy5NVH4f99gp1ngWySdzS3XfbPotJMh4=;
-	b=Zt+aKoIRGWJ2hutdXXRH2GomI9IOBtTvSPZBqsUVdQ7xNj0cC8Wr453/xfCYF2Qn8ku/
-	 wA5Jv6QXCyMEVlvAXD4vvw1rR1XUc1eIgxHW91DG8cLbmN38HreQJZopPxU6CZ186glHd
-	 8AqGij90OeX5RsvCnW16WRCtXSY131jvQO3hcTyZwU7t8hKaRG33FMjlvLMUSX9EjiWfm
-	 XhcCiGj6ugg3IHj4eAAUlSRyvsakvunXb4Kl5WonVdZe68yLTEVTsbtsCCAxKsYXjFxfY
-	 MVXsy6Y15WNX87x2SPQRRhb/GUEOLU+23FNy3dpQVS4AM6GUu+td2NV1lRKNWMXXo6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249318;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=27HeSrsjtCQxJkHMMylJm7hMoGbvv5T/i4y2PgtI5l4=;
+	b=vXCEbDsTTYdNL/uIBHn9VMsTNsLCdWhi4z/WZe6jDgchBLgdkmlEetpcIGaR3IVSIy23
+	 MhHdqY2xsN4Wg7uhmG3DEWDACheKVpP0UputWnbDM6c8jxKfAbY8J4El83fv1/hDVU27J
+	 JeM6P0DpOdSIrMIutLZmjwE9t9NkLgt4Gh0anRugW7HhmvTae1Xb9LS20yNyGmLpHKHTB
+	 x3J5BLnsfV0It77cNwUohYxrD+LBYUjXM9BQkSTSlN8pMhS7TfdI5kuGSmA+6Tl6je9fT
+	 YLzg7UjJt88FRxVO91u3iQLqzp4jLD7Ar3S8LtGksfjJXT1eMOpYBVyuUE0wnuH1SKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kh2+ch3U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Laud6QyH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC568606A31D;
-	Mon, 14 Dec 2026 11:48:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA17606A31D;
+	Mon, 14 Dec 2026 11:55:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kh2+ch3U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE1A51F00936;
-	Mon, 14 Dec 2026 11:47:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Laud6QyH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B18E91F00936;
+	Mon, 14 Dec 2026 11:55:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797248883;
-	bh=oERasN8E3sWiy5NVH4f99gp1ngWySdzS3XfbPotJMh4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kh2+ch3UvUn0kHXT0W81CNZ3mmyx2LioC2vsjxIBBBue9wsftWLfHzshaAotbY0Q2
-	 X5o8NK/A5S7dvE6LOMMDQQHEETWsLnU62SM1OLwjt42wISGBPjS9sJLQ3NHZhzfeJ5
-	 1SVJuoC2KK2uQWKjyOCjcOUAupUhfaRiRwebQq3PCNrIXP/IJ8/Bel0BvvtHwbd+k0
-	 Y3RltiM5GXKtC6cijA4ubhSF8kUEeR695MPsUERjR6ByeJXHjI1dE5RJdqNQsITu3G
-	 PJNRNUkWFsbPQUsXaocOHpQeGg86lCqXEn7wjqgzGnUjECVQHzhTWOjZ86Is/u1l05
-	 WnQEJut08cZJg==
+	s=k20260515; t=1797249318;
+	bh=27HeSrsjtCQxJkHMMylJm7hMoGbvv5T/i4y2PgtI5l4=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Laud6QyHemzXaiLlZXln237Nu267/FMXXs8PdmlU4SFUps3o8GMr7PsXCx9zrzjHe
+	 TlD8nnxH/1uDKWgSnw7eKWlnimLBQTLjKOdgXCoBtlemzalwVfF0ct/IHj1N8zKNWm
+	 o8Fkl1XHvZEzrayF0mpe9FiBl/P3Rq2gcFK/JmSmPlFlsjRJAU1f5aKB0nwkjIdg4q
+	 NPY1gOUQdB/sFTefL3zB36Z98RodJwXgNeTvHetXJJfv/KlNeoFFUp2PgF+xhhNMmT
+	 v9ee4MrNX+CvgwR2p6V1eawfaO0cV+Hy3LFLpRMreZCgBNJY8b1f7X3vPDQhaKKP3h
+	 zyrJlLIK0oNzg==
 From: Christian Brauner <brauner@kernel.org>
-To: Andreas Gruenbacher <agruenba@redhat.com>,
-	Christoph Hellwig <hch@infradead.org>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Huang Shijie <huangsj@hygon.cn>,
-	viro@zeniv.linux.org.uk,
-	jack@suse.cz,
-	axboe@kernel.dk,
-	gnoack@google.com,
-	paul@paul-moore.com,
-	jmorris@namei.org,
-	serge@hallyn.com,
-	legion@kernel.org,
-	aleksa@amutable.com,
-	libaokun@linux.alibaba.com,
-	ebiggers@kernel.org,
-	djwong@kernel.org,
-	sandeen@redhat.com,
-	zhongyuan@hygon.cn,
-	fangbaoshun@hygon.cn,
-	yingzhiwei@hygon.cn,
-	wujianyong@hygon.cn,
-	shijie8@gmail.com,
-	wangfengyu@hygon.cn,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	gfs2@lists.linux.dev
-Subject: Re: [PATCH v5 02/10] vfs: add for_each_inode()
-Date: Mon, 14 Dec 2026 12:47:50 +0100
-Message-ID: <20261214-zupft-beinbruch-arztbesuch-4483b55a9075@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAHc6FU5L5oc7gnsDZb-TwMDYhg1Ha9Oi5qUyB_0hCtSbFGz5Dg@mail.gmail.com>
-References: <20261201064639.811114-1-huangsj@hygon.cn> <20261201064639.811114-3-huangsj@hygon.cn> <aw6GYtXXhsLm3Eox@infradead.org> <CAHc6FU5L5oc7gnsDZb-TwMDYhg1Ha9Oi5qUyB_0hCtSbFGz5Dg@mail.gmail.com>
+To: linux-fsdevel@vger.kernel.org, Alejandro Colomar <alx@kernel.org>
+Cc: linux-api@vger.kernel.org, linux-man@vger.kernel.org, 
+ Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>
+In-Reply-To: <331f241755a20df4801e3545514c1dbdaaf908ba.1796128105.git.alx@kernel.org>
+References: <331f241755a20df4801e3545514c1dbdaaf908ba.1796128105.git.alx@kernel.org>
+Subject: Re: [RFC v1] include/uapi/linux/sched.h: Add UNSHARE_* flags for
+ consistency
+Message-Id: <20261214-ankurbeln-quecksilber-intolerant-f70f76f59976@brauner>
+Date: Mon, 14 Dec 2026 12:55:14 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -83,52 +59,35 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2236; i=brauner@kernel.org; h=from:subject:message-id; bh=XOrxF6kpHllrM8x6h6aP1z6C8/tNC+eCoOpMD//ejvg=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrH9doMHyz6t/EK2/pRTtQeO7T8qxggz9MmdUBE X68f/AcUKWJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCax/XaAAKCRCOsFbVPuyx LVM1EADN2kK99RIsz/G/JnDLfHwiyKTRNsXW87xzTKTfbLZMhv9EPE/3Ee3VIkk9ekdNx1bRNtn 63RK1Veu/Y3KtcnFUMvuvwCD2oTGyqHeVUmuK1DugNzc2W4T1cd1io+PByiWslZK/KJXGduaoRL RYjOwuFbkA01JqToYjQFdf0SHRSmFeqknmvqFfSthm7XwXHLxtplikYhJIzr0aWbhPGdEqXj2Eh alQG0L3Y9yN/Hyf2s3u/+0cnSuW1bLpO9lTvxrKHtn+6dUOTn8RaM/eTey7058r9/7YeVWGQ5B5 NwtkAvKDD63UQqEBan9RVnH1etlhbZDhW20N2EpU0XbVksaYXMvs3uWz5cDFjTjk7f1gvhVtcur uM9E96I/vsAB9AEMDiJ17APPlRLpvs9PlUmq5WQ+dl0+DkW47MM10MWWSUNyAu9dN8xfxriv4vG WAKSc5GSLeTkxOtarma5zMG5n4JdidELBPoc+HUBo9YdrpgTyzz9rCMKSYOGKdZaPmxvinN33aL 50f5D0SE6IVbgOTwuM1i4raZtWdO6UvmpfGnw3eYxkROC8kw3QuT3uUoHLBbxCKc5MUdxRpwzRd hLy+KTUlXt4M6K4t0ylfFEzu2sQoXyFi8toCpU2TRaWDsYalIDGzbVPGee227masIuRTtki6zZp IOZgL1fe9T
- wGWXg==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
 
-On Tue, Dec 01, 2026 at 12:36:48PM +0100, Andreas Gruenbacher wrote:
-> The problem is that in some of those loops, we need a custom
-> precondition checked while the inode is locked. In the
-> for_each_inode() implementation from this posting, that precondition
-> is macro expanded. In a writeback_iter() type approach, that
-> precondition needs to go into a callback, and that is a really, really
-> bad idea we should rather avoid. A "simple" writeback_iter() interface
-> simply doesn't work here.
+On Tue, 01 Dec 2026 13:37:15 +0100, Alejandro Colomar wrote:
+> These are just aliases for the same bits from CLONE_* flags (except for
+> UNSHARE_EMPTY_MNTNS), but they make unshare(2) read consistently, and
+> make it easier to document.
+> 
+> User-space doesn't need to worry about implementation-details concerning
+> bits shared between system calls.
+> 
+> [...]
 
-I don't think a callback is that bad here. It's also what Jan could get behind
-on v1 (cf. [1]). That way drop_pagecache_sb() can keep skipping inodes without
-pages without a pointless __iget()/iput() roundtrip. It isn't a callback that
-does the actual work for the caller.
+Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.misc branch should appear in linux-next soon.
 
-> On top of that, we still have evict_inodes() with a
-> for_each_inode_locked() type loop with an additional precondition that
-> is checked before the inode is locked, and hook_sb_delete() with a
-> for_each_inode() type loop with the same kind of precondition. We
-> could leave those as they are, or we could complicate the iterator
-> infrastructure to make it fit those cases as well.
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-Leave them as they are for now. They look at i_count before they take
-i_lock and Jan already said that evict_inodes() is special enough to
-leave it alone.
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
-> So what's the conclusion: that we don't really want to change things
-> at all? Or that we want to change things towards a filesystem specific
-> iterator construct as a first step towards eliminating the inodes
-> list?
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
 
-Neither. Let's go back to the plain iterator I sketched on v2 (cf. [2])
-that v4 implemented but without the cleanup class and without the
-flags. So it takes s_inode_list_lock, grabs a reference to the next
-eligible inode, drops the lock again and hands the inode out:
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.misc
 
-	while ((inode = sb_inode_iter_next(&iter))) {
-		/* inode is referenced and unlocked */
-	}
-	sb_inode_iter_end(&iter);
+[1/1] include/uapi/linux/sched.h: Add UNSHARE_* flags for consistency
+      https://git.kernel.org/vfs/vfs/c/bbbd23b32717
 
-with the optional ->eligible() callback from above as the only extra.
-
-[1]: https://lore.kernel.org/all/wrknznlm52ffratfpdoe3otqhkgyd45vgmvtjkixrvurwpplyu@sfpz3yiwhidy
-[2]: https://lore.kernel.org/all/20261120-mitverantwortlich-drehbaren-kantholz-241300d20168@brauner
