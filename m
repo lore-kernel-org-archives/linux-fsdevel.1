@@ -1,105 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261605;
-	b=wMqByhlfsIqUFukwtc9c6U9r4YqUvK9H51Z3l/6gEVgZAmW0DPryGcUdGudGQ0vKoWGf
-	 rS89HN3jV74TbWVhdWlDmpRQ+lMwNlUZKKC9dMxJnzcQPCA/j6DBXbNHkKueIEsBr4rWR
-	 HT9IggLB4LDTY74zuFpbCsFL96OSjIEfa1w+UhLiyB/2xvJShDC8ehowTNC/YYiEDs759
-	 E2/HBSOy9/tAAcP8OAhvwGsJaa8TfkIiHMnMfzEQJbb4OM+T2vTNLHcqwHUC96TrtFe0v
-	 2TL3uRYmV4cXiS1lFChP6Q0OtKoGbG/g5rCae6USSAvK3Y5sn7ErUZ41kTxuULVnARQ==
+	t=1797262033;
+	b=4uBijxaFd7tZ2y7sA25k2oXic7pJAADYGGdVDWsZPlugrxaIpaODnJ1ru9dQhoYVjLeV
+	 Dvlh3HZ5pVOJAGeznq/TOKlA13EI7gyZHWRxfMMc58nwWfw3F8pS3N0G8k36kkChN8fdf
+	 TPGBELSm2K7vKZL/R1xFsTtc8DMJYOGna/BhaCXU6JxRN3N6H4pmNMGkQy8kLapqREtob
+	 b0tgswI4hXWJHaBDpOQIZkO4/P3EKeIc6vIRMs1IAqBBS7gcD4vOnZWojnB955Cd7hOxu
+	 2HaHW2Cq6/d71bzH9FMmwC/safiMqhfFWERVgNQvk7C/3ocKJoO5WIX0+KMELtgkiCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261605;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=K6LKSNCMxtQ2xx6amTGLDrPTd5/bEYQjuGvhAa999uw=;
-	b=aF9bx8w0SDgE5Kk8nwYXtWhtvp3ow+KWnkTrcdrlz5ppU7fBo7y4mBsoDFcuIzxfGMru
-	 erd7cfssbJ5p0N7POgnHgUp/M96nlpx9sBrfrcs7Ieh9tgMaVUWvvsKNAhYpx/f4jRBNg
-	 8jtNUSFSsOXT6OhaQgcvfrcHBH+LR4cgcjzyuRtZOLqX9sSCxlo9V5ai7+byrj6jt0tVV
-	 GR9wHV/UvvkAjBVxtTPhO5jl5/IQUY+wG1vtLoCWBdHUR/YuI/9+kCpNfH10ZlWof5HfA
-	 InAaXiUB3AnvCj6cIczzivgQui8s9M64RIbRQYxTBwy5Lnqh98qZdEwyjXOaIiQNUVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262033;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hKnXIsZi+j+WqXn3jbbaBJGKMd4jPCVz5pOrSAfz7zk=;
+	b=MTo8/nkcjPpzOjFd1OPL8McurupEUAOIcjStc5f4ATX+9f7lWe6XJU0E5ScyWfjXiiKM
+	 WqFOND3fkxVHWItogjTNH0VjW2hqwDgJ9n3Hqht36nv2axBOJdYR3s055kSaogwRXmjDa
+	 5vlAEETKREOl3NuV4t+63YwTmz2xUb1qECK5Kb3WXqR8j3HCKXopfCwgmTZZnTsKjXSxi
+	 4MXr1JuGpKc6hzJn1desLorAr+il9WiHRfaAUZrPhlaI2PA3+p5EvcViObqYEixxedDJ8
+	 bc8sB1HuP7c5dRSsjH9/oW3/uHTXPhdlNV5/9YX7zMeB0iHF49Mau57irxbA6tLNYIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1dFoxxLY;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=soq3t3hv;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1dFoxxLY;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=soq3t3hv;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XaJBdlki;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595A2606A31D;
-	Mon, 14 Dec 2026 15:20:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 595A2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C85606A31D;
+	Mon, 14 Dec 2026 15:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1dFoxxLY;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=soq3t3hv;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1dFoxxLY;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=soq3t3hv
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 560141FCE1;
-	Mon, 14 Dec 2026 15:20:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797261603; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=K6LKSNCMxtQ2xx6amTGLDrPTd5/bEYQjuGvhAa999uw=;
-	b=1dFoxxLYBUqZTFbAx93TrTH4z4qMAS07ydFqhLWtlN/D1lGko42DFF8RyyC2EChMuNBidA
-	oPcagCwy8oJ5VXoyq492ySQ7UXlPJ9hpOUZlBUA98ERYWP8o9M3Ly2lRVvejWr3vuZ2om3
-	7bwSQH/s1+rIwU5mbBltxHUfkeNdX44=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797261603;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=K6LKSNCMxtQ2xx6amTGLDrPTd5/bEYQjuGvhAa999uw=;
-	b=soq3t3hvo+jBYg8Z0y32W4CFcrFEkHMTgtY0gUOHcMNXMBhpWYbE0lO9DThzdGpEWfZAkc
-	lz6oxI11lUEzV4DA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797261603; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=K6LKSNCMxtQ2xx6amTGLDrPTd5/bEYQjuGvhAa999uw=;
-	b=1dFoxxLYBUqZTFbAx93TrTH4z4qMAS07ydFqhLWtlN/D1lGko42DFF8RyyC2EChMuNBidA
-	oPcagCwy8oJ5VXoyq492ySQ7UXlPJ9hpOUZlBUA98ERYWP8o9M3Ly2lRVvejWr3vuZ2om3
-	7bwSQH/s1+rIwU5mbBltxHUfkeNdX44=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797261603;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=K6LKSNCMxtQ2xx6amTGLDrPTd5/bEYQjuGvhAa999uw=;
-	b=soq3t3hvo+jBYg8Z0y32W4CFcrFEkHMTgtY0gUOHcMNXMBhpWYbE0lO9DThzdGpEWfZAkc
-	lz6oxI11lUEzV4DA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 27528134E6;
-	Mon, 14 Dec 2026 15:20:03 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id d11fNyIJIGsabwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 14 Dec 2026 15:20:03 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 948AE11E72A; Mon, 14 Dec 2026 16:20:02 +0100 (CET)
-Date: Mon, 14 Dec 2026 16:20:02 +0100
-From: Jan Kara <jack@suse.cz>
-To: Zizhen Liu <pointerliu@126.com>
-Cc: Jan Kara <jack@suse.cz>, Ritesh Harjani <ritesh.list@gmail.com>, 
-	linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ext2: don't trace the kiocb after direct I/O was queued
-Message-ID: <jx5dvs6cwu2t2ezlkk74p225oxhc7dxvw26epchm5c2whb3nj7@ys46lvpvtl2l>
-References: <20261212130442.1494142-1-pointerliu@126.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XaJBdlki
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A66481F01564;
+	Mon, 14 Dec 2026 15:27:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797262033;
+	bh=hKnXIsZi+j+WqXn3jbbaBJGKMd4jPCVz5pOrSAfz7zk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XaJBdlki6QaBcdjF1OG0hCMXEbx/0dA2IpxfxW4th34eDMjS6BzWLDP5HGIfELQiJ
+	 5JWbuTb0ryHnE/fBmwDOU7dDWjd3NrxoU20/tNoKKh9l93e6W68Oix5J1eLxmcHz6g
+	 ItEfyZbhz5FEsIkBYLKHEviLGFmPCj52OrSeGmo5D6w5tAAue0kNNQ7biwLtGOBWHc
+	 Qh93SOldTxw33G9D4TO0mp6EWh4CF+VOfdSBf+ETzSYimPooSwNRbSEwRraRrJMjAM
+	 Dxeu8dKKm90tinOIeSI5KSbwFEpDnXbEoaX4ipgD31Jcpp2IPTmBAVe4X9F9elbhoB
+	 PohDkrBklzvSg==
+Date: Mon, 14 Dec 2026 15:27:06 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "Liam R. Howlett (Google)" <liam@infradead.org>
+Cc: Hirotaka Yamagata <hiro@pisnp.net>, david@kernel.org, 
+	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, kasong@tencent.com, 
+	rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, 
+	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, cgroups@vger.kernel.org, 
+	jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
+Subject: Re: [RFC PATCH 0/5] mm/madvise: add MADV_UNFREE
+Message-ID: <ayAGSYq74ol43VN9@gremlin>
+References: <20261209183228.1312235-1-liam@infradead.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -111,100 +63,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261212130442.1494142-1-pointerliu@126.com>
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_TO(0.00)[126.com];
-	FREEMAIL_ENVRCPT(0.00)[126.com,gmail.com];
-	RCPT_COUNT_FIVE(0.00)[6];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[suse.cz,gmail.com,vger.kernel.org];
-	RCVD_COUNT_THREE(0.00)[3];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -11.30
-X-Spam-Flag: NO
-X-Spam-Level: 
+In-Reply-To: <20261209183228.1312235-1-liam@infradead.org>
 
-On Sat 12-12-26 21:04:42, Zizhen Liu wrote:
-> ext2_dio_read_iter() and ext2_dio_write_iter() should not dereference iocb
-> after iomap_dio_rw() has queued asynchronous direct I/O and returned
-> -EIOCBQUEUED.
-> 
-> Currently, ext2_dio_read_iter() and ext2_dio_write_iter() unconditionally
-> call trace_ext2_dio_read_end(iocb, ...) and
-> trace_ext2_dio_write_end(iocb, ...) even when ret == -EIOCBQUEUED. Once
-> iomap_dio_rw() queues asynchronous I/O, the completion handler owns iocb
-> and callers such as the LIO fileio backend may free the object embedding
-> iocb inside ->ki_complete() before iomap_dio_rw() returns. When either end
-> tracepoint is enabled, ext2_dio_class TP_fast_assign dereferences
-> iocb->ki_filp, iocb->ki_pos, and iocb->ki_flags on freed slab memory,
-> matching the bug class fixed in commit a63f17c4caca ("ext4: don't use
-> the kiocb after a direct read was queued").
-> 
-> Skip trace_ext2_dio_read_end() and trace_ext2_dio_write_end() when
-> iomap_dio_rw() returns -EIOCBQUEUED.
-> 
-> Discovered by an LLM-driven Linux kernel vulnerability discovery tool
-> developed for academic research, and verified in QEMU on mainline v7.4-rc6.
-> 
-> Fixes: 6e335cd789be ("ext2: Add direct-io trace points")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zizhen Liu <pointerliu@126.com>
+On Wed, Dec 09, 2026 at 01:32:23PM -0500, Liam R. Howlett (Google) wrote:
+> The volatile ranges RFC [1] wants a cache to be able to give buffers up
+> to reclaim and take them back before use.  The replies pointed to
+> MAP_DROPPABLE, userfaultfd and MADV_FREE, but the only way to undo
+> MADV_FREE today is to write to every page.
+>
+> This series adds MADV_UNFREE to keep whatever MADV_FREE has not freed
+> yet.  It marks the folios dirty, which reclaim already checks, so there
+> is no vma flag, no vma split or merge, no TLB flush and no change to
+> reclaim.  Pages that are already gone can be found with userfaultfd
+> missing faults.
 
-I believe the same as Amir [1] replied holds here and this fix is not
-necessary.
+Hmm interesting approach.
 
-								Honza
+I do find the whole lazyfree 'mark it once and hey maybe you get to reuse
+it again maybe not who knows bye' thing a bit weird, so having some means
+of undoing it isn't too crazy.
 
-[1] https://lore.kernel.org/all/CAOQ4uxg_UtLjxHjr-sj_4J8BoLLoZfMx0dsy1Zhx-P8nTXT0ag@mail.gmail.com
+>
+> Patch 4 keeps the per-vma lock for MADV_FREE and MADV_UNFREE on a
+> userfaultfd range, unless UFFD_FEATURE_EVENT_REMOVE is in use.
+>
+> Patch 5 is an optimisation to skip the folio lock in MADV_FREE for
+> exclusive folios.  The race with reclaim needs a close look.
+>
+> Without tests, this is 199 lines added across 9 files.  Volatile ranges
+> is 550 lines across 23 files.
 
-> ---
->  fs/ext2/file.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/ext2/file.c b/fs/ext2/file.c
-> index f4607a039b0b..39a5ebe17f25 100644
-> --- a/fs/ext2/file.c
-> +++ b/fs/ext2/file.c
-> @@ -57,7 +57,8 @@ static ssize_t ext2_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
->  	inode_lock_shared(inode);
->  	ret = iomap_dio_rw(iocb, to, ext2_iomap_next, NULL, 0, NULL, 0);
->  	inode_unlock_shared(inode);
-> -	trace_ext2_dio_read_end(iocb, to, ret);
-> +	if (ret != -EIOCBQUEUED)
-> +		trace_ext2_dio_read_end(iocb, to, ret);
->  
->  	return ret;
->  }
-> @@ -169,7 +170,8 @@ out_unlock:
->  	inode_unlock(inode);
->  	if (status)
->  		trace_ext2_dio_write_buff_end(iocb, from, status);
-> -	trace_ext2_dio_write_end(iocb, from, ret);
-> +	if (ret != -EIOCBQUEUED)
-> +		trace_ext2_dio_write_end(iocb, from, ret);
->  	return ret;
->  }
->  
-> -- 
-> 2.43.0
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Nice :)
+
+>
+> Time in ns to give up and take back a buffer, with both in one kernel
+> (v7.3-rc1) on a 4 CPU VM, median of 3 runs:
+>
+>                                  folios   volatile   MADV_UNFREE
+>   64K                                16       1035        481
+>   16M                              4096      18288      61266
+>   16M on 64K pages                  256          *      17139
+>   16M on 2M pages                     8          *        550
+>   64K, 3 threads in mmap/munmap      16      11981       1001
+>   same, userfaultfd registered       16      13211       1007
+>
+>   * - not supported, volatile ranges only reclaims order-0 folios
+
+Also nice!
+
+>
+> Volatile ranges splits and merges the vma on each call and walks every
+> pte to take the buffer back.  MADV_UNFREE does work on the folios so
+> there is a per-folio cost, which is faster for small buffers, when the
+> mmap lock is contended, and on large folios.  It does not operate as
+> well on many small folios.
+>
+> Reclaim and the fault path were not benchmarked.  Tested on x86_64.
+>
+> madvise(2) still needs an entry.
+
+Yup, the perennial follow-up... :)
+
+>
+> [1] https://lore.kernel.org/linux-mm/20261130083407.2669584-1-hiro@pisnp.net/
+>
+> Liam R. Howlett (Google) (5):
+>   mm/madvise: add MADV_UNFREE to keep what is left after MADV_FREE
+>   selftests/mm: add a test for MADV_UNFREE
+>   docs/proc: say what MADV_UNFREE does to LazyFree in smaps
+>   mm/madvise: keep the vma lock for MADV_FREE and MADV_UNFREE under
+>     userfaultfd
+>   mm/madvise: skip the folio lock for exclusive folios in MADV_FREE
+>
+>  Documentation/filesystems/proc.rst            |   4 +-
+>  arch/alpha/include/uapi/asm/mman.h            |   1 +
+>  arch/mips/include/uapi/asm/mman.h             |   1 +
+>  arch/parisc/include/uapi/asm/mman.h           |   1 +
+>  arch/xtensa/include/uapi/asm/mman.h           |   1 +
+>  include/linux/userfaultfd_k.h                 |  18 ++
+>  include/uapi/asm-generic/mman-common.h        |   1 +
+>  mm/madvise.c                                  | 175 +++++++++-
+>  tools/include/uapi/asm-generic/mman-common.h  |   1 +
+>  tools/testing/selftests/mm/Makefile           |   2 +
+>  .../testing/selftests/mm/ksft_madv_unfree.sh  |   4 +
+>  tools/testing/selftests/mm/madv_unfree.c      | 303 ++++++++++++++++++
+>  tools/testing/selftests/mm/run_vmtests.sh     |   5 +
+>  13 files changed, 513 insertions(+), 4 deletions(-)
+>  create mode 100755 tools/testing/selftests/mm/ksft_madv_unfree.sh
+>  create mode 100644 tools/testing/selftests/mm/madv_unfree.c
+>
+>
+> base-commit: e685fdf67323bade713c5f81015eda5094b3261b
+> --
+> 2.47.3
+>
+
+(Also I'd be inconsistent if I didn't ask for a new series to be sent as a
+separate mail :P replying in-thread kinda breaks b4 and other tooling +
+makes it easier to miss)
+
+--
+Cheers, Lorenzo
