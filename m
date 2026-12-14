@@ -1,90 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274774;
-	b=gaJjOQfCZBTmu6VXFAjvGYyw5bXQGuj+YlXL7dxc+7CdhKONU16h82lsHfxBIVe7nnmf
-	 xsPTfBG5DqGWb16EixVikm9VvzF34wYoLV/f4HQeqccNGaupvVd4TUuUJRCy8+PbfC/zl
-	 tndY3yt+2npM86swsUmC890XN01YDI3vvdphJEUWMJ730IDLZREQD3dQGb3QuYEsdToVY
-	 JKeBwtB8AKGZnXqQbWu16NwCz+drFBo7AJb9mOl0hnwIduoI+DNTaJWoyPMerxhg3oGG7
-	 e7NUaFvnT9WFV82v70hlxOvN1+cL6e1arinAAwKeaUnhtff9DpqRGnF93CZUxi67J2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274774;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=/wgbGu5oLbk7ijOiXn0oZFE7R5q/ZEiWC2ywU9tz5CE=;
-	b=nIgGBmybCispduWXxubYjJep6ziyCrNt8GGUkqqyY0d046hw5vzf1lmuKeKlyRSpAGZw
-	 BbU05hveCU04QxLmJRSNgajD9tJ4jP4mO+P6HH+xryeK/gCdwMMWA0KV9cy/Ge8LUsShq
-	 QAOn7IAPUyM5UbiVldGUj+AIawBZnpTgBzSZ7Ico30bZknAcyQfuaBUSzQWHiza9uqYMh
-	 wutQO/vgQEHMtKwVUP8R1O8GozaXl/QHYZsSkP0XlhzI0fSUpEWjiCQ8pOJOMHbJbwvE0
-	 Z0OEaEijWSd2ShSmAJYtB6ZVK0h1IURKInPNhmRFySS+UlIUcHDtCdfn0qZ9sgy2GJw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b="WV/QIWYC";
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797275258;
+	b=fJD4LQL8TUMrOuEmewpTIypm4zaTAqAke9dYrPP1ORi0DLGk9ESlYpeAkiRY5yrmJQCj
+	 7bbaHDFFYOzKzS9sQ7hJO/hjk7PZuNF2eWk0EoJXkC8EJ/SXV2b3NMjNhLSgre5SIFNnF
+	 NeyjqY0GcjjdtnVPaxB2NDEDX87JJ/c6fy+VhjL4HT+EBmXi8pOUk9BVDpzIQ5lKlm0q3
+	 qUkqlXIMZUiJLAuC930xawj5r+49/zZ+3W2sW6ui6Jt5UDWqN3o+a5PIHRiIq4kAICwDP
+	 rWAeqmhbaa1iwYzPVHq88fVK9y282RpNzaPcZ1R76POFIoqOHlVbLZX5uxwr74ZYMTg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275258;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=sVIVsf5b+QqP9iZVl1gawTR4dKO4D1FljHC9EdVcIbg=;
+	b=qGKKcciaJUWf4X1WIYvptSnxnigkvq8XQO+vf2WT+JBtDht420OQHlnKFj9YpKUlPc83
+	 l61vdKcRsqdYB0ze55v73m0eq5CvIlVqhyexDnlr6LEUCVXLVWMZ7PIUrmppsHNnmZax3
+	 r9sxD3eAgCh/E2zM3Z3IAKIhLQP2qvTSlospp1j4C1w8DGfrc0edIX00/GbZQNpNJ2qxx
+	 labCjwKKdTyyfHzc1cgY2a5KSwoUG/mAV8yQ5o1zMl9n/U4LX3kZTRzapnF4QxX5nUphN
+	 xuxSjDDylzF6Iyv0WU5HMmD5RoQeMWoViOJtHTJtDpEP+tNg9P9LHycCJS3JesqUoSw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RTeLVNJ8;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=R8pKYfjJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E68606A322
-	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 18:59:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24E68606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA37606A324
+	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 19:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CA37606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=WV/QIWYC
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso4617473a12.1
-        for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 10:59:32 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RTeLVNJ8;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=R8pKYfjJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797275256;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=sVIVsf5b+QqP9iZVl1gawTR4dKO4D1FljHC9EdVcIbg=;
+	b=RTeLVNJ8a4woN4kIpKh7BrkAz85j18r5t86hO8Y/Dd/Pfq4iCWoWDCbEBW2Wd1EELpP1BX
+	V+/196GAROdX2M1tG/JWbA69Nq89wQTzWqUgXXRWGt9TqDRzrcXQgTBV61YXiKHmdFTM07
+	dRixed4nSLP3hEVKQ/jtUFqTU3qSWD8=
+Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com
+ [74.125.224.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-186-KDPM3u6cO_m-MRate9xOag-1; Mon, 14 Dec 2026 19:07:34 +0000
+X-MC-Unique: KDPM3u6cO_m-MRate9xOag-1
+X-Mimecast-MFC-AGG-ID: KDPM3u6cO_m-MRate9xOag_1797275254
+Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-6803d3bdd31so36955d50.0
+        for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 11:07:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797275254; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Fk8bzzyrsrlV9FEoQ2Sp8lyOo6Kc3EVbvvMW1j4RPT1pxXN/kTDrrjMUSOiKQrXhyU
+         m1moRAi+6L6i2N4an0H5BrwgBcthaTvYVnThvVNQeVPAS+cTdk+Iiavg8+tfgrVV/oh6
+         dK8bRifi5ANmwv1rJs5eBWhTYihltDdRc4MRkrogL3Q3oQt68qpB2VTkE1mxArFsg6rE
+         WvhMy0a91teYgz1v/CdR8wU8XcZZtYKyWhC7rwifcgROY6T2mueVythshP17YeQR6cyj
+         Vmj6gG/Ol6/H3s2mjE9XEeJIZKZPYK2oRnFRlwZL6egiuu9lgxyfowRYDwqPHC7OACz8
+         9gbw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=sVIVsf5b+QqP9iZVl1gawTR4dKO4D1FljHC9EdVcIbg=;
+        fh=YD4ukjLFYb95lcMVX8F04Uk/EWCi0VG2PKBR3W4EVTU=;
+        b=YMe8sf+ZGw4Drp9z1Hl/whuBRHtT1t2xgz4UH7Xsn1I3tQGHdzTerViILhprCKenyF
+         2h3TMbln+gkvgs8OVoo1Bt9KYgfkfsQs4/ZBK5Y3hyGLtzWeTWC1lwSW6fR5LeqI/eJs
+         7O2bx1vF7kxK6UioipNFwuruUi9tYorjYyNS7lBZorCSJroh5BBevwgaYAUp6G+CKZl0
+         i5tUtmK+IoVwXnWJ/G5+F7fCHyvsOH1rTqY9thBiEwU+s1jFVDvi9fVaD4VrPT/pNjOt
+         7dHczdObhMlrml7wGHe7EHILQ0dzGpyEzpEZwcASmc4wLhvj8JZnkShozmDwmZtg8BEO
+         w5sw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1797274771; x=1797879571; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1797275254; x=1797880054; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/wgbGu5oLbk7ijOiXn0oZFE7R5q/ZEiWC2ywU9tz5CE=;
-        b=WV/QIWYCKhnLm8zs0WP/UI+y888/bDn8f3grgqhhK2u3AT6dcGt4go//6KdyTRRMkQ
-         9LHtkFwBVKb1I8FyUw9uCTyww2TWHe28Pzh8Fwd8d1jzHHPKI3LQKLQTCFQllhBMnil1
-         oxiD3xkRoQwROAmiMHSo42kHJysaVVmhZ1AWg=
+        bh=sVIVsf5b+QqP9iZVl1gawTR4dKO4D1FljHC9EdVcIbg=;
+        b=R8pKYfjJDiwP1m5s4yYIH/21Yqow3ZHkJ0Ku7jffj0T87d+8AU0igum3LMdYT9qKw7
+         uiVOQD2WgFECS7o/ucKilYZdv3sfGu9ZXxqpbTLQUsThQ0KAgI8eihXxuiTy7YFXZi/l
+         EY2tcOkjzX3t/QrbnqFIudSD5NgF+QXAzN0WG6b3fP3ql6Fxsanb/bJir50YSiGh3/mS
+         W8yBli8MHd6H1XWD4QlP31lIcPabX1h6+jjVW/cV06UmPPvY3hUtbymcdHLzaeLfMccT
+         E2laPcuR6TT2WihDM8jD8VfFuDkt2vIaiL4vP8VESukspiZWUPSy3bpVBlWF60D03b5f
+         RYMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797274771; x=1797879571;
+        d=1e100.net; s=20260707; t=1797275254; x=1797880054;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=/wgbGu5oLbk7ijOiXn0oZFE7R5q/ZEiWC2ywU9tz5CE=;
-        b=kJ5v0dqboz/jmGL4K/gW7WBj4flifj/2HovyCBQbl7NEXVSSIufvOAFDIalFlJovB2
-         /XkHXXZeIjZIt7M1LLVXq1ozy1wBTjphgriLrcu5hrTVzKlQ3NhTaBeWq/7uL9f1LvmC
-         bpHc2a0Ruk/vgCOvnTCb1Bs5laJQXQ6MQZpIEOWda4w2dAcE2GMJf3gxHRswYL1K9g76
-         vksL3jHHycSH5oqX6bE3jOOESDm+Zyr1A2vQ0sqMS3GvSzqIz792SICiEAF7TGA7J0Xp
-         XrWbYn6sQ6UkpJsb9glnuXeXRjbYzBp9OgU8zUtL7moaCGGtC7xqBDsGWQBdQs9iRskD
-         cO6w==
-X-Forwarded-Encrypted: i=1; AL+hErGyNi0+a7OuVmjkUq3i2tM1JxB2F+teRNjhiG4ISFu0GQGD3pTs1GJMrGa1aODrpyn+K2ZHf7ZPOAW4elP4@vger.kernel.org
-X-Gm-Message-State: AB4q+uHW8wjOUgcSNv57ippJnj04y3/A9y0UIEf3JrUNl8+tTvJBC+iw
-	bRXrfT3xqZsHvS5mTG6qDI6egnKdz/z4lHr+poQxCS7FpIR+HKt++PCF5bwn+9qHPKYKPa57A86
-	O0vQuD2c=
-X-Gm-Gg: AZFdTZcgVn5fZPGyjZGhOENTmPb1r3dCmyFuc1pGcl5C+wUJV8OmvLsgOu2kkXxxOcs
-	vBeYfw3//8z91xG44gFDPg3/6/IQLAESvOVfPyUclIFsvyj6+rSPjdPxD6H6FCweplqrgJGYe4t
-	gqpHEwL9lJXTwy5DsGquxoTZdgECKc455XI4mCXBcnmq9aGnQgPWx80gMg/heu4dqXhP6AgOZTG
-	PpipKBsxyyu4CtQDp6fBt2Hwwu5blUNItS1adrGNj13G8OSsn0/j36SxoNatvhjf6mOozQX40hr
-	haILM4EBXaF/8VWDmajG3OrJ8O9A9XZuzDIs0BG9VrkBISMpVJIg+9KHuaP5F1yRxKMEPQ5cXVX
-	ri5YSCoyeDZ5jO1iN6hUgqzEUpE7mzEO8ifJ0U43FrfaMeuRXKiYEnmxjqZGXMPfb6pEMbDV+El
-	L5tkWiwv9r/DFhJP7RDawPYgi0CWj0IBtHlb1wpsmNBWbet+qTtn41b/CGla5+0YIZnqoa9Mmbu
-	mg1DOYWS7lwktkeMZ/b8Pd+eiH/JcLscc5cHazzlyw2mGPFqpYLHGTXPDXdXZx32HcX7atBJhPU
-	2MRLwBSposCibVkRPAOxqysJXwdgXiMn9eliTR4phAk0PW2prUOsVtVwPeVnL2s7XIHaQ4mC/4D
-	Il74=
-X-Received: by 2002:a05:6402:4052:20b0:6bc:7784:9499 with SMTP id 4fb4d7f45d1cf-6c3c7511917mr3337294a12.38.1797274771459;
-        Mon, 14 Dec 2026 10:59:31 -0800 (PST)
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com. [209.85.218.46])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40dcfd693sm2403543a12.25.2026.12.14.10.59.31
-        for <linux-fsdevel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 10:59:31 -0800 (PST)
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c52748f6330so529656966b.1
-        for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 10:59:31 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH/C95Qkgtf+IWPN0e1vpfQp9UKeXSdd9qM0MH71NGFs7/cm8+T/0jLHwi3yYtusjSW9rqtxQdEcuXESnXq@vger.kernel.org
-X-Received: by 2002:a17:907:c490:b0:c51:ab6:1c73 with SMTP id
- a640c23a62f3a-c55f384cea9mr466715266b.23.1797274376076; Mon, 14 Dec 2026
- 10:52:56 -0800 (PST)
+        bh=sVIVsf5b+QqP9iZVl1gawTR4dKO4D1FljHC9EdVcIbg=;
+        b=nncMs2aKbKT4NkoKi2HmAD+xB/jP7vr0+a397Pl6C+O+lJZvPZHHEgNLNPKGmL38Vz
+         uM9Jmw1+mJ0CA1EoGWAby5Iu8sJon6oiX1hSf5dTZCrdXjMZW9UusXonf6O2WeasZpUE
+         0mGCNkUVfGKwjEeJcdeME2BzlGciA+rGsWo6oViyguYCKvcMncHIfjpeC4kk4E0Atf1r
+         kA204tQFvre0zzuw6GDTszud1c3qRSj37zOjjfahHQckBLYC5MPN+KfCG1vsCerxZeCe
+         kG+2ndYPTRW/ymGaS+UwsSzjVXXu25QHSg10EFTr11D1i9g6uIX+16BTWaaQcEipXCeI
+         Tm5w==
+X-Forwarded-Encrypted: i=1; AL+hErFkyZJdru0nUfDsBU+bfjkr0wcHnhgxb0BL01OqghYkZ1ejAS0riX60b6DhAk0b+jwakMDUYGfYthUfB2h5@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3ZzfUe7+f/jCKmcJj5SNfkEIF80dKH/h1mwGX7S60/JL5TulD
+	aMOhInAOQ9ln5xXEb4yaZZrtWY8U9v2cqRqf/PB8LT9/FKeDvZHsBsgCrGHFVtLroEM1xnspKuD
+	Jl3Iqn3pMakVpRaPfX57TX7psBcc/5+bHc7F7oHLveRO5BITk7I9Ww4WXXjUYNqAflfjz/Xacg0
+	QwshFHsNs1MMRbnfOc4DO7t84h47julanM/2wOowj9wg==
+X-Gm-Gg: AZFdTZfG4+OV2HWiFih+fb4hWwddc/LZs4vuC2yWAmzBN99m5wyB9QOj2q//9B4HGjc
+	NHJfsMByUy+KCWOS7mJFTkVeaZPhbiQspA3tyDQKInB478Vas0IuVpSMJQg0BwUtBLogu+WnUzI
+	9aTomrwCmbcdMdZApJ9lCEBHbTHzyLfIpIAZ2GlbBLf/RtKc0YDeIwAuL9e+/vDkEo9Ehdwjt86
+	ZJOEl7hBtVTh4CkIgsRSaEd9FlqeN5xnimipz9dYO0b/A==
+X-Received: by 2002:a05:690e:1907:b0:67d:e499:b287 with SMTP id 956f58d0204a3-68067dc8439mr3393926d50.22.1797275253785;
+        Mon, 14 Dec 2026 11:07:33 -0800 (PST)
+X-Received: by 2002:a05:690e:1907:b0:67d:e499:b287 with SMTP id
+ 956f58d0204a3-68067dc8439mr3393910d50.22.1797275253066; Mon, 14 Dec 2026
+ 11:07:33 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -94,57 +122,139 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
-In-Reply-To: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Mon, 14 Dec 2026 10:52:39 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
-X-Gm-Features: Aa3M54rod09SwOamxAWp4bzvJZxeybNbDfk6rOZy_4JsSLVgURuXPOSHPsjFtSA
-Message-ID: <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
-Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked locks
+References: <20261214-work-fiemap-kbuf-v1-0-f7b64765130b@kernel.org>
+In-Reply-To: <20261214-work-fiemap-kbuf-v1-0-f7b64765130b@kernel.org>
+From: Andreas Gruenbacher <agruenba@redhat.com>
+Date: Mon, 14 Dec 2026 20:07:21 +0100
+X-Gm-Features: Aa3M54q5pm0-xqBWdvQTfNuQvtbcEH2PmDlPArE2c80WlRFrgq6p8sbD-1Yzu3g
+Message-ID: <CAHc6FU75hJ6UpOO5KUmLJpXsNSwiVug5=o9iChpxSsbH=W+6ew@mail.gmail.com>
+Subject: Re: [PATCH 0/9] fs: don't copy fiemap extents to userspace under
+ filesystem locks
 To: Christian Brauner <brauner@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
-	Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
-	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org, 
-	linux-rt-devel@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
+Cc: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, linux-fsdevel@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, linux-btrfs@vger.kernel.org, 
+	linux-ext4@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, gfs2@lists.linux.dev, 
+	ocfs2-devel@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 14 Dec 2026 at 10:39, Christian Brauner <brauner@kernel.org> wrote:
+On Mon, 14 Dec 2026 at 17:44, Christian Brauner <brauner@kernel.org> wrote:
+> FS_IOC_FIEMAP copies every extent to userspace from inside ->fiemap().
+> So the copy and with it any page fault on the caller's extent array
+> happens under whatever the filesystem holds at that point. For ext4
+> that's inode_lock_shared(), for xfs it's the iolock, nilfs2 even holds
+> inode_lock(). And ext4, f2fs, nilfs2 and gfs2 support fiemap on
+> directories so there it's the i_rwsem of the directory.
 >
-> I'm not attached to how we solve this. This was the most obvious
-> approach to me but I'm not a lockdep expert. So guidance welcome.
+> We should avoid taking page faults under filesystem locks. A page fault
+> can take a very long time. It can wait for reclaim, for a memcg that's
+> at its limit, for a FUSE server or for userfaultfd. And everyone who
+> needs the lock waits.
+>
+> And the page fault can end up in the same filesystem again. The extent
+> array can be a mapping of the file that is being mapped. We've been
+> fixing bugs caused by this in individual filesystems for a while now:
+>
+> * commit b0ad381fa769 ("btrfs: fix deadlock with fiemap and extent locking")
+> * commit 04100f775c2e ("ocfs2: fix recursive semaphore deadlock in fiemap call")
+> * commit e411d74cc5ba ("gfs2: fiemap page fault fix")
+>
+> That's three different workarounds for the same bug in three
+> filesystems and none of them helps anyone else. The gfs2 one doesn't
+> even help gfs2 with the directory case because it faults the array in
+> with i_rwsem held. Everyone else is still exposed and the next
+> filesystem that takes a new lock in ->fiemap() will run into the same
+> problem.
+>
+> So let's fix this in the VFS for all filesystems.
 
-Honestly, I'd prefer something that works on a source code level
-rather than with lockdep.
+Thanks, this is a much appreciated improvement.
 
-Don't get me wrong - lockdep has been an integral part to getting our
-lock ordering working at all, but at the same time the whole "test at
-runtime" has always been a source of serious holes in the coverage
-because it only gets those common paths that actually get test
-coverage.
 
-So it would be really nice to have some *static* checks that don't
-depend on particular hardware or configurations.
+> fiemap_fill_next_extent() stores the extents in a kernel buffer and we
+> copy them to userspace after ->fiemap() returned when the filesystem
+> doesn't hold any locks anymore. The buffer is a single page, same as the
+> buffer btrfs uses. I'm not allocating anything based on fm_extent_count.
+> Userspace can ask for 76 million extents.
+>
+> If the caller's array has room for more extents than fit into the page
+> and the filesystem stopped because the page was full we call ->fiemap()
+> again for the range behind the last extent. That is what userspace has
+> to do anyway when its array is too small. filefrag, xfs_io and e4defrag
+> all do it and btrfs and cifs already do it internally. A request that
+> only counts extents doesn't need a buffer and nothing changes for it.
+>
+> Unfortunately two filesystems get continuing behind the last extent
+> wrong today:
+>
+> * btrfs reports the same extents again if the range starts in the
+>   middle of a prealloc extent or a hole that has delalloc ranges in it.
+>   That's already a bug without this series. filefrag gets duplicates
+>   and never gets past that extent. And btrfs does the same to itself
+>   when it restarts after it flushed its own buffer. With 100 delalloc
+>   ranges in a prealloc extent a single fiemap call returns 100000
+>   extents of which 99872 are duplicates and a request that only counts
+>   extents spins in the kernel until writeback got rid of the delalloc
+>   ranges.
+>
+> * EXT4_IOC_GET_ES_CACHE reports nothing if it starts in a gap of the
+>   extent status cache.
+>
+> What changes for userspace:
+>
+> * A caller with a large array could rely on most filesystems mapping
+>   all extents without dropping i_rwsem. Now it's dropped after each
+>   page of extents, i.e., after 73 extents with 4k pages. So the file can
+>   change in between just like it can between two calls. I don't think
+>   that's a problem. It was never a snapshot as neither writeback nor
+>   mmap writes care about i_rwsem and all the tools I looked at have to
+>   continue across calls anyway.
+>
+> * If the extent array is bad we only notice after a page of extents has
+>   been mapped. It's still -EFAULT.
+>
+> * btrfs reports a prealloc extent from the start of the range if the
+>   range starts in the middle of it. That's what ext4 and xfs do for all
+>   extents.
+>
+> I've compared the fiemap output of v7.4-rc1 and this series for files
+> and directories on ext4, ext2, xfs, btrfs, f2fs, nilfs2, gfs2, ocfs2,
+> ntfs3 and overlayfs from the same images. It's identical apart from the
+> things above. The fstests fiemap group gives the same results on ext4,
+> xfs, btrfs and f2fs. And there's a selftest.
+>
+> Mapping a file with 100000 extents is about 6% faster on ext4 and about
+> 12% faster on xfs because we do one copy_to_user() per page of extents
+> instead of one per extent. btrfs is unchanged.
+>
+> The workarounds in btrfs, ocfs2 and gfs2 are removed in this series.
+>
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> ---
+> Christian Brauner (9):
+>       btrfs: don't report ranges in front of the fiemap range
+>       ext4: continue EXT4_IOC_GET_ES_CACHE behind a gap in the cache
+>       fs: add vfs_fiemap()
+>       ext4: use vfs_fiemap() for EXT4_IOC_GET_ES_CACHE
+>       fs: copy fiemap extents to userspace after ->fiemap() returned
+>       gfs2: don't handle page faults in gfs2_fiemap()
+>       ocfs2: don't drop ip_alloc_sem in ocfs2_fiemap()
+>       btrfs: remove the fiemap extent buffer
+>       selftests/filesystems: add fiemap tests
+>
+>  Documentation/filesystems/fiemap.rst              |  17 +-
+>  fs/btrfs/fiemap.c                                 | 165 ++----------
+>  fs/ext4/extents.c                                 |  16 +-
+>  fs/ext4/ioctl.c                                   |  29 +--
+>  fs/gfs2/inode.c                                   |  16 --
+>  fs/ioctl.c                                        | 163 +++++++++---
+>  fs/ocfs2/extent_map.c                             |   6 -
+>  include/linux/fiemap.h                            |   8 +-
+>  tools/testing/selftests/filesystems/.gitignore    |   1 +
+>  tools/testing/selftests/filesystems/Makefile      |   2 +-
+>  tools/testing/selftests/filesystems/fiemap_test.c | 297 ++++++++++++++++++++++
+>  11 files changed, 489 insertions(+), 231 deletions(-)
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20261214-work-fiemap-kbuf-9bc1be299b5f
 
-The whole "lockdep didn't know about X" is just one random example of
-that kind of lack of coverage.
-
-I wonder if we could have our automated friend simply build a full map
-of "this functions XYZZY calls functions A, B and C while holdsing
-locks X, Y and Z", and then just generate a complete lock map across
-all architectures (and all drivers).
-
-And then statically see "look, function Q  does a user access, and it
-was called from P -> R, and P took lock X which you should *not* be
-holding over a user access".
-
-It wouldn't have to cover all locks - you wanted to mark the
-particular locks you wanted checked anyway.
-
-Hmm? Wouldn't it be nice to also catch those random ioctl calls that
-nobody actually tests because they are special cases that are only
-used for some odd thing that isn't run on the test servers?
-
-              Linus
+Andreas
