@@ -1,55 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797252079;
-	b=3qa+vyB1YKahhMVo3KHhrGrdFf+cehFKBPZF+6f1nu4zwgdrk5hT9G/pWXdPeD/rBUDv
-	 AGp1JPx/X6jAk49L8r0LpnYCO4IyJLRppaRegnxSJnauyQ8Nv+Zrd7xTUdpUeyf5KQ8h/
-	 2z9JOXVGjl1Ml8OfJDHDUF77T9dQNiqdvPPx6BATzsZqmydKe+/bhGUUkpU1zI6OdRd8L
-	 6wnFkqcTkK4PYmsiQlvHu5/ZvJ1FWHyohBPsgh76aiBBe8DhTFB5lO3iyvq3/FaAxzSGF
-	 gl0yAR696a7STVf2j5v5tsRhRPnocjChvu4SzC2/Et//WdukczYG7FJQody2Qi35k2g==
+	t=1797252107;
+	b=RgzuWvr8wcUGoc1GOK1EYG4Q0u4tWlGi0Wolq5XVxOQ8Mbaxc1JBjyghnEUOVD2hwOtW
+	 wEvXNb/JQb/SEMuelbjKSfGgDJ4grfurB5SJnag0DsEv7T4ynIX151HsuTP8C+DZuXd/r
+	 rPK7hBVXGgXVtImAn+emYmlirJrYlAwosZEicu9njbJtzb6NUkyzWknTV2ZKRwrIMrtf8
+	 u3uEeqwgZZuG2lNGXG/01pc1HRvI89FM818vBR4frtnbkGbqHDy+l85wOaTWsOGYEVMjq
+	 H+RFuF9gf89PYuMVgvpzqw8ub6FNphkeh95xFc0+rjXayNmIt8IsHTT/d/1ONk1ydCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797252079;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=Nk95pUULtMr1pognbGPTwm4GnCKm8pRdryKnoifyul4=;
-	b=hbf2M7xkXI4NdsihyFkb9tFNKROi5sWIYEoL3msiEBYmOCevAxPYi2WRWMVa4/mNG/py
-	 OfnzQpUjoUOHRGCNIhhZdm/1HME6xhIEtkSFSsNBLN17PSyYiy6/pm6mQcHwYwEJTqBAD
-	 CsdXpyVmsKG108DnHWc+XxJ8LwUsq9fT2wyWg81ZD0ZhVfuTApfm3wWxSg0uBACz1xDTg
-	 +8NdMeTWacqtyxxya2WnF99fXbZhPgYwnzetNba52YS8Lm9idHuU2a4zfFrEqvHmTVWz4
-	 y3942Sm/tuyj2val+QPHk2aNZvV+bsjAOynzAyqFTxrX4g3H6S/UZmepua2v8LS1jGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797252107;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MIUv2WSBPKEQ7SnQg4ie8P/TtmUhnGIr4u8XP6WbGHQ=;
+	b=2IbinBxdqybUaeC7XslisrLH4sGyOfdtRNYIxHGxSCzIaKCyIOtlFfEvE+tiCgXSxqcd
+	 Adr+fi39DAWLxSrWx7hcHovibkOfdRukCdi9w/LuyGyTs7GNPrjLgiiT1w2EeGHlpHS7U
+	 k2AX7tlvPnbkk4t8JmFUuhGmgrvyKy04DjeQS8/J65pNc03vMi8A7XgAGwpAtrcRGx+9P
+	 8PJz/mZqQaVA1fuaWRZTB2+xGh2U7oFOQ0QwDs9cxwNqqsNY+Lk+EKV3l2tNgGl73N6nd
+	 rB0OzW75QUeP2PCTdUmaTowvRaGfNe730zDzF+Qjg8ZFiMyPnzcq3xvkaJXNMrgbqgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DMD63Z85;
-	arc=none smtp.remote-ip=95.215.58.52
-Received: from mta1.migadu.com (out-52.mta1.migadu.com [95.215.58.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXSTDedL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DF8B606A31D
-	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 12:41:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DF8B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E06C9606A31D;
+	Mon, 14 Dec 2026 12:41:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DMD63Z85
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BgOAHfR7F4xeun2WaNbAsBuoIk2ZBR9me3d0dxufAhk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797252076; v=1; x=1797856876;
- b=DMD63Z85vlLBxH0HxzHKqjzX6g1UdrKShPCZJmAv9QUFcQ3JjL2J+B7e2ozGWF2rvSqBpe4p
- icoGfSz9VEEJ8gmM3Pg44NoGBNs9PEWc9y0XVJgTsUof2dSvYPvhHThTr37Q8kvsslVcvOPx2hp
- ZnXSbLluBKldpn6TrWqXZFoc=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d42be52f1b9cea9d;
-	Mon, 14 Dec 2026 12:41:16 +0000
-X-Mizu-Trace-ID: d42be52f1b9cea9d
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Mon, 14 Dec 2026 07:40:44 -0500
-Subject: [PATCH 2/2] fs: overlap the grace periods of the freeze levels
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXSTDedL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 801B61F00936;
+	Mon, 14 Dec 2026 12:41:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797252106;
+	bh=MIUv2WSBPKEQ7SnQg4ie8P/TtmUhnGIr4u8XP6WbGHQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WXSTDedLYjb5b2B8tVJFpCP3p0+Q7+0VHhx5Gx+LBYAShioasLZ1SywRJfSnz6doq
+	 RoviTy8dBSNNw0ko5L6CagqrOt6qeZTWjO2W+rtZ5Sj+eUG9KNX5hDz8DQxfdILlmt
+	 VVU6hV4qLRzcIYTViVEYtMpQtFlENHKfYFLNIOPRwroJ9BmZVaXGNeiS3eVn0r7Eql
+	 18+QN29OKtDXVL1hxivDvEYg5geYW8wUGlnAHZiutMmGsagwovSuDWATrfOy6sIWow
+	 j3YPMU2ABk/kbC09WVsBBcUbLO5PYNVlfm+b/nr+7yzfWg6vET1swqmRnEmrLju+ho
+	 I56b6d6DI5Uqw==
+Date: Mon, 14 Dec 2026 12:41:36 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org, 
+	vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
+	rppt@kernel.org, mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
+	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
+	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
+	memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev, 
+	emil@etsalapatis.com, brauner@kernel.org, jack@suse.cz, adobriyan@gmail.com, 
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org
+Subject: Re: [PATCH 1/4] mm/vma: do not drop the RCU read lock in
+ vma_start_read()
+Message-ID: <ax_iNXG7NLCezZ9v@gremlin>
+References: <20261214022125.150073-1-surenb@google.com>
+ <20261214022125.150073-2-surenb@google.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -59,108 +66,189 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-feat-freeze-gp-v1-2-8d918c36ad7f@linux.dev>
-References: <20261214-feat-freeze-gp-v1-0-8d918c36ad7f@linux.dev>
-In-Reply-To: <20261214-feat-freeze-gp-v1-0-8d918c36ad7f@linux.dev>
-To: "Paul E. McKenney" <paulmck@kernel.org>, 
- Frederic Weisbecker <frederic@kernel.org>, 
- Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, 
- Joel Fernandes <joelagnelf@nvidia.com>, 
- Josh Triplett <josh@joshtriplett.org>, Boqun Feng <boqun@kernel.org>, 
- Uladzislau Rezki <urezki@gmail.com>, Steven Rostedt <rostedt@goodmis.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- Lai Jiangshan <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, 
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
-Cc: rcu@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214022125.150073-2-surenb@google.com>
 
-freeze_super() blocks the three sb_writers levels in turn: new writes,
-then page faults, then, after syncing the filesystem, internal writers.
-Each sb_wait_write() takes a percpu_rw_semaphore for writing, whose
-rcu_sync_enter() waits for an RCU grace period before the semaphore can
-be taken.
+On Sun, Dec 13, 2026 at 06:21:22PM -0800, Suren Baghdasaryan wrote:
+> vma_start_read() must be called with the RCU read lock held, but it
+> releases that lock if it fails to lock the VMA. Callers therefore
+> have to track whether they are still inside an RCU read-side critical
+> section depending on the return value, and the two callers compensate
+> in different ways: lock_vma_under_rcu() drops the RCU lock only on
+> success, while lock_next_vma() has to re-acquire it before retrying a
+> detached VMA.
+>
+> The RCU lock was dropped on failure by commit 0b16f8bed19c ("mm: change
+> vma_start_read() to drop RCU lock on failure") because mmdrop() had to be
+> called outside of the RCU read-side critical section. In the current
+> code, the mm is dropped via mmdrop_async(), so this is no longer needed.
+>
+> Make vma_start_read() always keep the RCU read lock locked. This makes
+> the locking simpler. Simplify its users.
+>
+> No functional change intended.
+>
+> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
 
-The three grace periods are independent but elapse back to back, so
-they make up most of the time it takes to freeze an idle filesystem.
+LGTM, so:
 
-Start the grace periods of the page fault and internal levels with
-rcu_sync_enter_nowait() before blocking writes, so that they elapse
-while freeze_super() waits for the first level and syncs the
-filesystem. Readers of those levels take their slow path from then on,
-and the extra rcu_sync references are dropped once each level is held
-or the freeze fails.
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-On a 32-vCPU VM, freezing an idle filesystem on a 1 GiB null_blk disk
-one second after a small write, booting each kernel three times
-alternately, median of the per-boot medians of 15 freezes, range of the
-per-boot medians in parentheses:
+> ---
+>  mm/mmap_lock.c | 49 ++++++++++++++++++-------------------------------
+>  1 file changed, 18 insertions(+), 31 deletions(-)
+>
+> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+> index cadd85b304ea..e2651ebfd689 100644
+> --- a/mm/mmap_lock.c
+> +++ b/mm/mmap_lock.c
+> @@ -220,8 +220,7 @@ static bool vma_seqcount_is_write_locked(unsigned int vma_seq, unsigned int mm_s
+>   * Returns the vma on success, NULL on failure to lock and EAGAIN if vma got
+>   * detached.
+>   *
+> - * IMPORTANT: RCU lock must be held upon entering the function, but upon error
+> - *            IT IS RELEASED. The caller must handle this correctly.
+> + * The RCU read lock must be held by the caller.
+>   */
+>  static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  					     struct vm_area_struct *vma)
+> @@ -241,10 +240,8 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  	 */
+>  	vma_seq = READ_ONCE(vma->vm_lock_seq);
+>  	mm_seq = READ_ONCE(mm->mm_lock_seq.sequence);
+> -	if (vma_seqcount_is_write_locked(vma_seq, mm_seq)) {
+> -		vma = NULL;
+> -		goto err;
+> -	}
+> +	if (vma_seqcount_is_write_locked(vma_seq, mm_seq))
+> +		return NULL;
+>
+>  	/*
+>  	 * If VM_REFCNT_EXCLUDE_READERS_FLAG is set,
+> @@ -257,8 +254,7 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  	if (unlikely(!__refcount_inc_not_zero_limited_acquire(&vma->vm_refcnt, &oldcnt,
+>  							      VM_REFCNT_LIMIT))) {
+>  		/* return EAGAIN if vma got detached from under us */
+> -		vma = oldcnt ? NULL : ERR_PTR(-EAGAIN);
+> -		goto err;
+> +		return oldcnt ? NULL : ERR_PTR(-EAGAIN);
+>  	}
+>
+>  	__vma_lockdep_acquire_read(vma);
+> @@ -288,14 +284,9 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  	mm_seq = raw_read_seqcount(&mm->mm_lock_seq);
+>  	if (unlikely(vma_seqcount_is_write_locked(vma_seq, mm_seq))) {
+>  		vma_refcount_put(vma);
+> -		vma = NULL;
+> -		goto err;
+> +		return NULL;
+>  	}
+>
+> -	return vma;
+> -err:
+> -	rcu_read_unlock();
+> -
+>  	return vma;
+>  err_unstable:
+>  	/*
+> @@ -309,7 +300,6 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  	mmgrab(other_mm);
+>  	vma_refcount_put(vma);
+>  	mmdrop_async(other_mm);
+> -	rcu_read_unlock();
+>
+>  	return NULL;
+>  }
+> @@ -328,14 +318,13 @@ struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
+>  	if (!IS_ENABLED(CONFIG_MMU))
+>  		return NULL;
+>  retry:
+> +	/* RCU is only required for the lookup and the lock attempt. */
+>  	rcu_read_lock();
+>  	vma = mas_walk(&mas);
+> -	if (!vma) {
+> -		rcu_read_unlock();
+> -		goto inval;
+> -	}
+> +	if (vma)
+> +		vma = vma_start_read(mm, vma);
+> +	rcu_read_unlock();
+>
+> -	vma = vma_start_read(mm, vma);
+>  	if (IS_ERR_OR_NULL(vma)) {
+>  		/* Check if the VMA got isolated after we found it */
+>  		if (PTR_ERR(vma) == -EAGAIN) {
+> @@ -345,18 +334,18 @@ struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
+>  			goto retry;
+>  		}
+>
+> -		/* Failed to lock the VMA */
+> +		/* No VMA at this address, or we failed to lock it */
+>  		goto inval;
+>  	}
+> +
+>  	/*
+>  	 * At this point, we have a stable reference to a VMA: The VMA is
+>  	 * locked and we know it hasn't already been isolated.
+>  	 * From here on, we can access the VMA without worrying about which
+>  	 * fields are accessible for RCU readers.
+> +	 *
+> +	 * Check if the vma we locked is the right one.
+>  	 */
+> -	rcu_read_unlock();
+> -
+> -	/* Check if the vma we locked is the right one. */
+>  	if (unlikely(address < vma->vm_start || address >= vma->vm_end)) {
+>  		vma_end_read(vma);
+>  		goto inval;
+> @@ -473,7 +462,6 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+>  		if (!vma_rcu_iter_may_have_skipped(rvmi, from_addr, ULONG_MAX))
+>  			return NULL;
+>
+> -		rcu_read_unlock();
+>  		goto fallback;
+>  	}
+>
+> @@ -486,7 +474,6 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+>  		 */
+>  		if (PTR_ERR(vma) == -EAGAIN) {
+>  			/* reset to search from the last address */
+> -			rcu_read_lock();
+>  			vma_iter_set(vmi, from_addr);
+>  			goto retry;
+>  		}
+> @@ -496,7 +483,7 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+>
+>  	/* Verify the vma is not behind the last search position. */
+>  	if (unlikely(from_addr >= vma->vm_end))
+> -		goto fallback_unlock;
+> +		goto fallback;
+>
+>  	/*
+>  	 * vma can be ahead of the last search position but we need to verify
+> @@ -506,14 +493,14 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+>  	 */
+>  	if (from_addr < vma->vm_start &&
+>  	    vma_rcu_iter_may_have_skipped(rvmi, from_addr, vma->vm_start - 1))
+> -		goto fallback_unlock;
+> +		goto fallback;
+>
+>  	return vma;
+>
+> -fallback_unlock:
+> -	rcu_read_unlock();
+> -	vma_end_read(vma);
+>  fallback:
+> +	rcu_read_unlock();
+> +	if (!IS_ERR_OR_NULL(vma))
+> +		vma_end_read(vma);
+>  	vma = lock_next_vma_under_mmap_lock(mm, vmi, from_addr);
+>  	rcu_read_lock();
+>  	/* Reinitialize the iterator after re-entering rcu read section */
+> --
+> 2.56.1.987.g2ec0ab4260-goog
+>
 
-  filesystem  before (ms)          after (ms)           change
-  ext4        30.20 (29.38-30.94)  14.99 (14.86-15.70)    -50%
-  xfs         31.78 (30.44-31.96)  16.00 (15.40-16.54)    -50%
-
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
- fs/super.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/fs/super.c b/fs/super.c
-index c5a0658f7aaf3..1c417bd94c5a1 100644
---- a/fs/super.c
-+++ b/fs/super.c
-@@ -2000,6 +2000,17 @@ static void lockdep_sb_freeze_acquire(struct super_block *sb)
- 		percpu_rwsem_acquire(sb->s_writers.rw_sem + level, 0, _THIS_IP_);
- }
- 
-+/* Start the grace period that sb_wait_write() at @level will need */
-+static void sb_prepare_write(struct super_block *sb, int level)
-+{
-+	rcu_sync_enter_nowait(&sb->s_writers.rw_sem[level - 1].rss);
-+}
-+
-+static void sb_unprepare_write(struct super_block *sb, int level)
-+{
-+	rcu_sync_exit(&sb->s_writers.rw_sem[level - 1].rss);
-+}
-+
- static void sb_freeze_unlock(struct super_block *sb, int level)
- {
- 	for (level--; level >= 0; level--)
-@@ -2238,16 +2249,21 @@ int freeze_super(struct super_block *sb, enum freeze_holder who, const void *fre
- 	sb->s_writers.frozen = SB_FREEZE_WRITE;
- 	/* Release s_umount to preserve sb_start_write -> s_umount ordering */
- 	super_unlock_excl(sb);
-+	/* Let the grace periods of all levels run concurrently */
-+	sb_prepare_write(sb, SB_FREEZE_PAGEFAULT);
-+	sb_prepare_write(sb, SB_FREEZE_FS);
- 	sb_wait_write(sb, SB_FREEZE_WRITE);
- 	__super_lock_excl(sb);
- 
- 	/* Now we go and block page faults... */
- 	sb->s_writers.frozen = SB_FREEZE_PAGEFAULT;
- 	sb_wait_write(sb, SB_FREEZE_PAGEFAULT);
-+	sb_unprepare_write(sb, SB_FREEZE_PAGEFAULT);
- 
- 	/* All writers are done so after syncing there won't be dirty data */
- 	ret = sync_filesystem(sb);
- 	if (ret) {
-+		sb_unprepare_write(sb, SB_FREEZE_FS);
- 		sb->s_writers.frozen = SB_UNFROZEN;
- 		sb_freeze_unlock(sb, SB_FREEZE_PAGEFAULT);
- 		wake_up_var(&sb->s_writers.frozen);
-@@ -2258,6 +2274,7 @@ int freeze_super(struct super_block *sb, enum freeze_holder who, const void *fre
- 	/* Now wait for internal filesystem counter */
- 	sb->s_writers.frozen = SB_FREEZE_FS;
- 	sb_wait_write(sb, SB_FREEZE_FS);
-+	sb_unprepare_write(sb, SB_FREEZE_FS);
- 
- 	if (sb->s_op->freeze_fs) {
- 		ret = sb->s_op->freeze_fs(sb);
-
--- 
-2.43.0
-
+--
+Cheers, Lorenzo
