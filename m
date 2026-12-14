@@ -1,59 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258543;
-	b=4mXAfftqNth59YtwNIudAe+3L+aZfSsheAuocmigCTwmVkmPS0/Jwe1OJR8foyUSJFsZ
-	 14nGLoNcthHGA092BulEv+IoxNFzwT7ibXK1z5g3ja/32uZJPd1PPRebILHn0G0PNbCTL
-	 hRdfFzXfWGiigQjcFqRzJQNkZ9KUAfyeKebmCB7pdaCsur0MuC2zNOd9Wm7eBN2ZQjTJX
-	 dFEMZzby9jgXaGfDQITtKMPi/pCU1FwcWAA6WpE5XqFm2nn0Q3DhqvykF3sfzJLzu2wFf
-	 2u03W/xnlJ2gE+6UdnThHFIi6Uoa8hEN4kKMKJZERL2KBZ7CU3xvw6lJumM8Eq2URPQ==
+	t=1797258580;
+	b=Ptv4bQh51G3Tt+MoivQH0AclM9JvoNQgvr1OqsjWiwy10p4IvioTXSuKhG2veN/T+lc4
+	 AsZYy1Kem+qP6A02OV74KgXftxUqyeblS1ICCVdsRJddr6Tw9BgY9tK3KKOAL0TCjfqXj
+	 RkMi7aCgsUmoYi/YkHlb6Tl4/8oJC/RkoSRLHp6ClVZ9Ubo3HxfbPAK9x3a62ZU9vS7J8
+	 ew0yT4GSF1MUa8LLGAti/vPwSDh/kM9au5Kx9tqnXpuagajoOQLKk2p0x1aW4OEl6wvOK
+	 KL2AnyqiGLpD7WNp/6zDu0blbXO/PgOsHCTmNzyJIjeIrV3fucOkCCirrWSyp1NCLjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258543;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=Dr73e+60MZOEhOzzXbX+fAr1/5RHpjSaQvawx4epJnE=;
-	b=pH22MG45ggSRGvBTCydd4NmADEvJCy+oTUTUvCAtOIDqbLGS8TM0PfB1ZkPtHlKkBirW
-	 HNzDk0L1Xfr7/g5syT/xDWCgC0Te3YZZWDy8ak3MiEgr6ldO/O8JQc3akZqe6vpxJx/eU
-	 RUPsGpRO9TA3UhNk2GJjvjKsVW6rXkzy35l8744exeAHjF0s22KTXt8+EQaffJOAwirUV
-	 n4p2ZE/CMu7ni/fJSPrj6M11+0j4Sd47j1qItjZX5njd3fRYbduU6mAvOaSITpjt8kYUu
-	 rtqiALpKt7gDiDyeRzaS29yuwRY3sivM+/7/TcJ/g5zPVllvyJza3wbGv1S2qHv7rUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258580;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=zpmx7aYizT0M6G3FvrOpNgFl0pPekOduKQKH8wC0g0s=;
+	b=m+FNwDH83PBhqNaNSqWO4/M0UlDI+a4ykhNIm9CZadNGQ3elAyOcqg6z5+u1hOIPiE4w
+	 gSaW5qoC+q5929M4xb5U0CMs6z7AdpntWTcxbbSaaCpwYOLvrjS2px+wGlkbgfKQ28HVx
+	 2DKWUtOxITp7uAeAjPKoQAE8mgrLcwbHKgif9T3ar+n7oCT3VSfxrHrPgLWB1q12VOQVf
+	 IlUTwAZ2EbRQHBwPmGv3D6M3PDdZiOsPAn35vZmQCKV+Da0tH5mTIH17Jq0gY2oUcUm9+
+	 X+gWviYHAeyb3NppvFGMu2xly0AR6ZIFZoK30nzSU1JRZmg65ZYq8qrQ2L7eZ0YZ72g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSi31LIY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=N3mN27SJ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oBOXpWaZ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=IjSHgEE3;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iW2WwaUv;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E353606A31D;
-	Mon, 14 Dec 2026 14:29:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2148606A31D
+	for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 14:29:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2148606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSi31LIY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 895F71F01565;
-	Mon, 14 Dec 2026 14:28:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797258542;
-	bh=Dr73e+60MZOEhOzzXbX+fAr1/5RHpjSaQvawx4epJnE=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=LSi31LIYlVorxe7ExEx8fiNmETEn3OGgePUcBBFiruO1dvkwDIpTelNbeFYcxA+Au
-	 j24w1CsLSMFaCEFoB2pIso6S69JVj1hHaQDdSj26j+Vx2su5Eil5lxbBB6bfp32fvT
-	 Anat3166gitcicxnZoYlAQCpQyqDctYpvpIRFoEmW7prop8/y0E/Q6CPN02M0sh0G0
-	 e2cwrOweTg4Kl81ODLSao2Q6Q3btqyYTwc0d0z9/RhhYD1lFoj67q5ow+jSY1v3s+T
-	 UUCzFHxT/OMrAJS+OZNSpmkzZ7R0xW7u8HRtG5QYnd9K4dv67AMjRfBjXBUQg5Sxhm
-	 7YXLuS0ZmvR9w==
-From: Christian Brauner <brauner@kernel.org>
-To: hch@lst.de, david@kernel.org, axboe@kernel.dk, 
- akpm@linux-foundation.org, viro@zeniv.linux.org.uk, 
- Naman Jain <namjain@linux.microsoft.com>
-Cc: osalvador@suse.de, logang@deltatee.com, leon@kernel.org, 
- kbusch@kernel.org, ssengar@linux.microsoft.com, linux-block@vger.kernel.org, 
- linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261203084315.3776182-1-namjain@linux.microsoft.com>
-References: <20261203084315.3776182-1-namjain@linux.microsoft.com>
-Subject: Re: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec
- extraction
-Message-Id: <20261214-altglas-stock-erzfeind-2ceb222d4c2e@brauner>
-Date: Mon, 14 Dec 2026 15:28:57 +0100
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=N3mN27SJ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oBOXpWaZ;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=IjSHgEE3;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iW2WwaUv
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id E6A921F74D;
+	Mon, 14 Dec 2026 14:29:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797258572; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zpmx7aYizT0M6G3FvrOpNgFl0pPekOduKQKH8wC0g0s=;
+	b=N3mN27SJX+ti4VX7gVip4VE/9VgvHWGFS7Y6zDoTRWcm+bADgO5M19qF+3UmHK2E7BnUXO
+	Db06jVSZyMf62ErTV5YMAokI3z4GkIvuiiOXmWn6cmVnJGJBp0s9V4iHK9qIZbUitQNV+d
+	kIWQaGatslt7CVA47C5TiKzb2Pt27Rs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797258572;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zpmx7aYizT0M6G3FvrOpNgFl0pPekOduKQKH8wC0g0s=;
+	b=oBOXpWaZcwFDvCIVkMzSIqrkhiiXdsto8dcmG/A9ZDpgZ0arqiwnKITBHoYcGsOpvjRgsH
+	ZZtyzUqK4fDSL7Bw==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=IjSHgEE3;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=iW2WwaUv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797258570; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zpmx7aYizT0M6G3FvrOpNgFl0pPekOduKQKH8wC0g0s=;
+	b=IjSHgEE3gPGMXYl+JyhbWupn19xlgCk6STSnRPdi31HMaM53DZ1iPa+XSSibDUGfMumgIU
+	oZMjYePCMCIiRPVJwLbITT55C0BjRk5ncSSN5zmKf16he+ftuQXsLGUuWObsfDx+3arGEt
+	foOy2LGBdQI/rEpahZGqB2Fbno9Q2OM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797258570;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zpmx7aYizT0M6G3FvrOpNgFl0pPekOduKQKH8wC0g0s=;
+	b=iW2WwaUvYOJaU1fQi37F2eXGcVwSm4j0A+fux3HIcNCQmOwR49tmo9bzm59k2GFHSa7vGG
+	udxatw3dx0iRoiAA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id BC07B1344F;
+	Mon, 14 Dec 2026 14:29:30 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id AGfYJ0r9H2vLOwAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 14 Dec 2026 14:29:30 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 4A38D11E706; Mon, 14 Dec 2026 15:29:26 +0100 (CET)
+Date: Mon, 14 Dec 2026 15:29:26 +0100
+From: Jan Kara <jack@suse.cz>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: Benjamin LaHaise <bcrl@kvack.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+	linux-aio@kvack.org, linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH] aio: overlap the grace periods of the kioctx refcounts
+Message-ID: <hogvgg77nwwfiayobq6keyt7hqfkofj5a53ztap7acmg4hazqc@vv6e4yritdlp>
+References: <20261214-feat-aio-kill-reqs-early-v1-1-927b7ae7d7d5@linux.dev>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -63,39 +112,118 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-feat-aio-kill-reqs-early-v1-1-927b7ae7d7d5@linux.dev>
+X-Spamd-Result: default: False [-13.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
+	ARC_NA(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	DWL_DNSWL_BLOCKED(0.00)[suse.cz:dkim];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,linux.dev:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -13.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: E6A921F74D
+X-Spam-Flag: NO
 
-On Thu, 03 Dec 2026 08:43:15 +0000, Naman Jain wrote:
-> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
-> in a single bio") made bio_add_page() reject pages from different
-> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
-> with compatible DMA mapping requirements.
+On Mon 14-12-26 05:54:54, Qiliang Yuan wrote:
+> io_destroy() and exit_aio() tear a kioctx down through two percpu
+> refcounts. kill_ioctx() kills ctx->users; once that drops to zero,
+> free_ioctx_users() cancels the remaining requests and kills ctx->reqs,
+> whose release wakes the waiter. LVM tools set up and destroy a libaio
+> context in every command.
 > 
-> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
-> compatible zone device pages") allows these pages in separate bvecs.
-> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
-> prevents physically contiguous bvecs from different pgmaps from being
-> merged into one segment.
+> Killing a percpu_ref waits for an RCU grace period before the release
+> callback can run, and ctx->reqs is only killed from the release of
+> ctx->users. io_destroy() and the exit of a process with a live context
+> thus wait for two grace periods back to back.
 > 
-> [...]
+> Kill ctx->reqs in kill_ioctx() right before ctx->users so that both
+> switches to atomic mode share one grace period. ctx->reqs is only
+> taken with percpu_ref_get(), which works on a killed ref, and
+> free_ioctx_users() still drops its initial reference, so ctx->reqs
+> cannot be released before ctx->users drops to zero and the remaining
+> requests are cancelled.
+> 
+> On a 32-vCPU VM, booting each kernel three times alternately, median
+> of the per-boot medians (30 calls per boot, 21 for the LVM commands),
+> range of the per-boot medians in parentheses:
+> 
+>   operation             before (ms)          after (ms)           change
+>   io_destroy()          11.58 (11.43-11.67)  5.78 (5.77-5.82)     -50%
+>   fork() + exit_aio()   12.60 (12.38-12.79)  6.90 (6.82-9.78)     -45%
+>   lvcreate              77.95 (74.58-78.23)  65.98 (63.83-68.85)  -15%
+>   lvremove              55.59 (55.56-57.18)  47.42 (44.34-48.62)  -15%
+> 
+> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 
-Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.misc branch should appear in linux-next soon.
+Looks good. Feel free to add:
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
+								Honza
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.misc
-
-[1/1] iov_iter: Allow DMA-compatible device pages in bvec extraction
-      https://git.kernel.org/vfs/vfs/c/f66bc2d09e4f
-
+> ---
+>  fs/aio.c | 7 ++++++-
+>  1 file changed, 6 insertions(+), 1 deletion(-)
+> 
+> diff --git a/fs/aio.c b/fs/aio.c
+> index 8cf02878a3cce..90de03393c0d9 100644
+> --- a/fs/aio.c
+> +++ b/fs/aio.c
+> @@ -724,7 +724,6 @@ static void free_ioctx_users(struct percpu_ref *ref)
+>  
+>  	spin_unlock_irq(&ctx->ctx_lock);
+>  
+> -	percpu_ref_kill(&ctx->reqs);
+>  	percpu_ref_put(&ctx->reqs);
+>  }
+>  
+> @@ -940,6 +939,12 @@ static int kill_ioctx(struct mm_struct *mm, struct kioctx *ctx,
+>  		vm_munmap(ctx->mmap_base, ctx->mmap_size);
+>  
+>  	ctx->rq_wait = wait;
+> +	/*
+> +	 * Kill both refs now so that their grace periods overlap.
+> +	 * free_ioctx_users() drops the initial ctx->reqs reference, so
+> +	 * ctx->reqs cannot be released before ctx->users.
+> +	 */
+> +	percpu_ref_kill(&ctx->reqs);
+>  	percpu_ref_kill(&ctx->users);
+>  	return 0;
+>  }
+> 
+> ---
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> change-id: 20261214-feat-aio-kill-reqs-early-eb8b275acb5f
+> 
+> Best regards,
+> -- 
+> Qiliang Yuan <qiliang.yuan@linux.dev>
+> 
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
