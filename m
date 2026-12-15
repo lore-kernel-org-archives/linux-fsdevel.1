@@ -1,114 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328517;
-	b=W+tl6iEGkKFr9Ri02Fbr22zbA56eSv/B0NYp44pM7W/jy1I1oDS55P/i3s7UI15UMEph
-	 n6E9owULKMSi4VV10GogMY15mlHIQzNSYAkr9Bk8uZxT7zdLYJAWmlsZnOWhBhGHboiZy
-	 ZArFn1t+saDqtBHsYuGJ5aBFq7qXbWfSnXgFOUzO32jK7021dQby3p1aFoUZTLBS4mibP
-	 Ozw8rSAy83WH9PnQc2eZg1VfGiDjbhNbDvm8Yg6yl4PppxqyAMXb8Voyh9IFOnKeeaA+c
-	 ud7xo0FQWat3c/zD9M/TSc3ZTuIVqx+4BvW8AlM5F6SO4UOIlDRBgr+bxcFrulSnlVQ==
+	t=1797328692;
+	b=uXokwAK7rgYg02Bd2FtqiYt/+CRDvC43ox7zLNpvW2AClKMWZOgpWlmVtZYQh+6GB4dO
+	 IzA5DtKjuskk5lnkXrAl+J5E3JTHDnPMzfhubBrPknywje3O5aR1tkKGsFIE+Kdhh315U
+	 we68Lh6L83/mJgwecbNfm0H1yz0GEpKcxvb5jskuZgEac+kxpfbFKjVwpY7wFBDuDo/1B
+	 SmjCniUkRo8vbNdEFBGazSyteyvIoItN2e3iUqzoBuVR2A2gyi/053kxjqwxFC9SwptKm
+	 YaEmwO9d37PBVr0D87+LeNa4jUGWQ9+zXfgiG9zby4LS6mrTjpyTs0BZE0n/UfRzVqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328517;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:
-	 X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=ALGHt4ITRXY/R8lIDMhOb2/2yI0RnWg+oJQ0oVs/0Wg=;
-	b=iJMe72s8RebJ+M+9PKi0FRzscoWXOKEGu/ZW+nLP+fopWKhXnAQKR/9u6kF29UFw900q
-	 IrpAvt6IycL5CWkoixcgnZxSJE8ufCF3/x2aE8AJ7jcD2xbJYq+GlfvKA4oT784FGAKJe
-	 vJEv0mOlE0sIMrup8fDXTdrwSP8XQ2jySDCA9X/ASidcZWIidZ2Eni8xVokKl1cGjYaVA
-	 xKu2BaTXXaGaJnLlcZCacmN8D49CvMUkM1JVMIXV+J0r9QUXdDQbV0MpDweC2qZ4PoETD
-	 GQYU/+V0miQ8to1XOooJEU7mNL11aKITZ4IwFDqIZALuDn43t3w3gsIPtO5KzBetPAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328692;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=bEbKkAUuM2T/BaaXloc/eh9RKEso0lpi7O0ZtoI1q8I=;
+	b=oRI6AugJphdgfmAO+nJGVSiwnetLEQuaoKJOMFXW0fLxPtDkTF4mhC5hKTmV0ijVQY02
+	 +6IEm4aiZ8eaBhRfHXckimUxxQhm4HpA7IlTSxGjPuGvW3t7f7l8Eb4TpzH5lc0Rckv8f
+	 GpgVpppy3GvkYTyz4/NcnVFCTZ5di2Gw8b4z1dWbwrnyRBbeYUIxDzadFB7kEJCkvbxcS
+	 //g9cAy0zhm0NzqV2kqU3aJjd0hd6mIHQn7IXmiLy9pAqR9RSzzLWipbqUgB5NR95touD
+	 +lCtHjmaPuvvxOV+HOIeu3yrdLue86EyNojJF3dyYny3vRKPSSSXLZXK76IsUoQFS2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=xksm7Fur;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pIrVqr5D;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=xksm7Fur;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pIrVqr5D;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B3tRrXft;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2DAA606A33C;
-	Tue, 15 Dec 2026 09:55:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2DAA606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45378606A326;
+	Tue, 15 Dec 2026 09:58:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45378606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=xksm7Fur;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pIrVqr5D;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=xksm7Fur;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pIrVqr5D
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 34E671F799;
-	Tue, 15 Dec 2026 09:55:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797328515; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ALGHt4ITRXY/R8lIDMhOb2/2yI0RnWg+oJQ0oVs/0Wg=;
-	b=xksm7FurW7NTJwUGBer9UzN62OGOjZFlNu58bNv8U3InrbYr2S+3w8A5uwMiPH5bVNfCms
-	H0LGM42djMaFrtg/EKT7ZmYgwMybgHwEKD59+doXUWNbW4u49aluZPGJJFg4UPerB/M/zC
-	94gry+Sv6S8w/IYHWRssR/31NkGmS2I=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797328515;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ALGHt4ITRXY/R8lIDMhOb2/2yI0RnWg+oJQ0oVs/0Wg=;
-	b=pIrVqr5DjSt8EM8mJfh2tN2gftlW074J/xXIvmp97k2z+3TakfNZc/d2zeosgOy1QqqI6F
-	T4+An4CQ1snp+YBQ==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=xksm7Fur;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=pIrVqr5D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797328515; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ALGHt4ITRXY/R8lIDMhOb2/2yI0RnWg+oJQ0oVs/0Wg=;
-	b=xksm7FurW7NTJwUGBer9UzN62OGOjZFlNu58bNv8U3InrbYr2S+3w8A5uwMiPH5bVNfCms
-	H0LGM42djMaFrtg/EKT7ZmYgwMybgHwEKD59+doXUWNbW4u49aluZPGJJFg4UPerB/M/zC
-	94gry+Sv6S8w/IYHWRssR/31NkGmS2I=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797328515;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ALGHt4ITRXY/R8lIDMhOb2/2yI0RnWg+oJQ0oVs/0Wg=;
-	b=pIrVqr5DjSt8EM8mJfh2tN2gftlW074J/xXIvmp97k2z+3TakfNZc/d2zeosgOy1QqqI6F
-	T4+An4CQ1snp+YBQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1B3F813408;
-	Tue, 15 Dec 2026 09:55:13 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id OcEDAIEOIWsRQAAAD6G6ig
-	(envelope-from <pfalcato@suse.de>); Tue, 15 Dec 2026 09:55:13 +0000
-Date: Tue, 15 Dec 2026 09:55:11 +0000
-From: Pedro Falcato <pfalcato@suse.de>
-To: Kees Cook <kees@kernel.org>
-Cc: Chris Mason <mason@kernel.org>, akpm@linux-foundation.org, 
-	david@kernel.org, ljs@kernel.org, linux-mm@kvack.org, liam@infradead.org, 
-	vbabka@kernel.org, rppt@kernel.org, surenb@google.com, mhocko@suse.com, 
-	jannh@google.com, shakeel.butt@linux.dev, oleg@redhat.com, peterz@infradead.org, 
-	mingo@redhat.com, juri.lelli@redhat.com, vincent.guittot@linaro.org, 
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, 
-	vschneid@redhat.com, kprateek.nayak@amd.com, tglx@kernel.org, bp@alien8.de, 
-	dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, ning.sun@intel.com, 
-	ardb@kernel.org, ilias.apalodimas@linaro.org, tboot-devel@lists.sourceforge.net, 
-	linux-efi@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm: make mm_count an atomic_long_t
-Message-ID: <ayEOMdGBVMyJO97P@pedro-suse.tail5790ac.ts.net>
-References: <20261209214808.21440-1-mason@kernel.org>
- <202612142045.45B97A1B0@keescook>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B3tRrXft
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797328682; x=1828864682;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=bEbKkAUuM2T/BaaXloc/eh9RKEso0lpi7O0ZtoI1q8I=;
+  b=B3tRrXftuaBK33/wFYaDJ4nQQRWS+fV1ABQpirgIlO60Sf3yVmsU7vX5
+   uGB7cPD3rjXBbWSdevMy1/ozrPpH/kgi37myQzixQGmymcf7SrDD/dkDo
+   3d24F/CC2LZt99CiJQg6KNBl9XFcPUida0MDSxgOh8qu8cqB5qPDjv8mk
+   invNK8svX24of2Q+9jem3crDpKKO5sERcByyso8p/jVr/A5k/lYPPwLEO
+   qY/NV0FwayiObzY1FJs94giPEr5M8nXN/o1p0fFLt6pNLZNkRW0nNgO+Q
+   f96R5RgVmW/5h+JfvHfDNci0XBQz3VzGOvR31bhkLrv/VqLAVpVtAj9U1
+   g==;
+X-CSE-ConnectionGUID: hZ62sP/RQsiPLKruvhtr/A==
+X-CSE-MsgGUID: KEeZv6h0SvCJJWlNpbzmfw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6345974"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6345974"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 01:58:01 -0800
+X-CSE-ConnectionGUID: cNAuvs95SbapDLmOHxIPdA==
+X-CSE-MsgGUID: NdAKSMwSTiOi7Hj7f+P8HA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="16762038"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa005.jf.intel.com with ESMTP; 15 Dec 2026 01:57:59 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdPIB-00000000Iit-2HcV;
+	Tue, 15 Dec 2026 09:57:55 +0000
+Date: Tue, 15 Dec 2026 17:57:30 +0800
+From: kernel test robot <lkp@intel.com>
+To: Christoph Hellwig <hch@lst.de>, Eric Biggers <ebiggers@kernel.org>,
+	Christian Brauner <brauner@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Al Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Andrey Albershteyn <aalbersh@kernel.org>,
+	linux-fsdevel@vger.kernel.org, linux-ext4@vger.kernel.org,
+	fsverity@lists.linux.dev
+Subject: Re: [PATCH 2/3] fs: use fsverity_bio_complete_in_task for
+ buffer_head fsverity processing
+Message-ID: <20261215174548.5ReaLLJ5-lkp@intel.com>
+References: <20261214144609.436320-3-hch@lst.de>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -120,61 +90,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <202612142045.45B97A1B0@keescook>
-X-Rspamd-Queue-Id: 34E671F799
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-13.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[36];
-	MISSING_XM_UA(0.00)[];
-	ARC_NA(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	R_RATELIMIT(0.00)[to_ip_from(RLziudqfrzo6b7hzgpxksh1d9i)];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Spam-Level: 
-X-Spam-Score: -13.51
+In-Reply-To: <20261214144609.436320-3-hch@lst.de>
 
-On Mon, Dec 14, 2026 at 08:46:51PM -0800, Kees Cook wrote:
-> On Wed, Dec 09, 2026 at 05:00:14PM -0500, Chris Mason wrote:
-> > Once an mm_struct has more than 2^32 references, mmdrop() frees it
-> > while it's still in use.
-> > 
-> > mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow.
-> > Files like /proc/<pid>/mem hold a reference to the mm while open:
-> > 
-> >     open 2^32 such files
-> >       proc_mem_open()
-> >         mmgrab()               /* mm_count wraps back to 1 */
-> >     close one of them
-> >       mem_release()
-> >         mmdrop()               /* mm_count drops to 0 */
-> >           __mmdrop()           /* frees the mm while it's in use */
-> > 
-> > The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
-> 
-> If we gain another such 64-bit user, perhaps we need refcount_long_t?
+Hi Christoph,
 
-At what point do we just saturate refcounts? refcount_t should already handle
-this correctly, and take it from a UAF to just a simple DoS by memory
-exhaustion (eventually).
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on tytso-ext4/dev]
+[also build test ERROR on fsverity/for-next fsverity/for-current brauner-vfs/vfs.all linus/master v7.4-rc7 next-20261214]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Christoph-Hellwig/fs-use-fsverity_bio_complete_in_task-for-buffer_head-fsverity-processing/20261214-154541
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/tytso/ext4.git dev
+patch link:    https://lore.kernel.org/r/20261214144609.436320-3-hch%40lst.de
+patch subject: [PATCH 2/3] fs: use fsverity_bio_complete_in_task for buffer_head fsverity processing
+config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261215/20261215174548.5ReaLLJ5-lkp@intel.com/config)
+compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215174548.5ReaLLJ5-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215174548.5ReaLLJ5-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> fs/buffer.c:365:3: error: call to undeclared function 'fsverity_bio_complete_in_task'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+     365 |                 fsverity_bio_complete_in_task(bio);
+         |                 ^
+   fs/buffer.c:365:3: note: did you mean '__bio_complete_in_task'?
+   include/linux/bio.h:391:6: note: '__bio_complete_in_task' declared here
+     391 | void __bio_complete_in_task(struct bio *bio);
+         |      ^
+   1 error generated.
+
+
+vim +/fsverity_bio_complete_in_task +365 fs/buffer.c
+
+   350	
+   351	/*
+   352	 * I/O completion handler for block_read_full_folio() - folios
+   353	 * which come unlocked at the end of I/O.
+   354	 */
+   355	static void bh_end_async_read(struct bio *bio)
+   356	{
+   357		struct buffer_head *bh = bio->bi_private;
+   358		struct inode *inode = bh->b_folio->mapping->host;
+   359		bool uptodate;
+   360	
+   361		/* Verify (with fsverity) if needed - needed by ext4. */
+   362		if (!bio->bi_status && fsverity_active(inode) &&
+   363		    bh->b_folio->index < DIV_ROUND_UP(inode->i_size, PAGE_SIZE)) {
+   364			bio->bi_end_io = bh_verity_end_io;
+ > 365			fsverity_bio_complete_in_task(bio);
+   366			return;
+   367		}
+   368	
+   369		uptodate = bio_endio_bh(bio, &bh);
+   370		end_buffer_async_read(bh, uptodate);
+   371	}
+   372	
 
 -- 
-Pedro
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
