@@ -1,53 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797368555;
-	b=uiN7Y4EvfNmt9UkF/6ISsk/bEeXaYQk6ClcqAK/0RRJgwR5J/Si8h9CcrW1tiUspXlt/
-	 s15Vd3GWzejTPdINxkBHQkbGvry0ZAwEKwdCv0hNjDq7ERxtGsgYrA82uHLLCOGrzCEOe
-	 SFUJzJmGOGwieLAEJpSh61LDXZkDMFNmbiyQePV1eeKc587a1HGD+lSE1Pw6rHqa66fr+
-	 qypd7BxXJVVI5um5ECmp0VEl/5HXD498hcX3j2WBLIJydjdnVaL9YiRBA4eiK8mLVvHSR
-	 WSO3yHEz05wQbDqARXTjdKDhGJx9bnZJOUMhDGqFFFOZVMJ1iZOP7Qrl3Y4Fy+uB3xQ==
+	t=1797371286;
+	b=fnGmeoUvNpjVcW/V/IMGhgC72ue1Wg3Sf6XU1m48Q/hpQTutoLTeVyV/kDVdfeLzl6aP
+	 cFlCMG48n643Etgu5jbqLxuzDmiJdCWJxDF5pzFyM8hUPlduC2Hup3HxPyVX0jEEhc2X1
+	 ov7MFKdU+4BK8zmPxHBykBz39gD44wHYi9Kh7kQcKnBIphdGLzLZzxlrtDM3mPsvURHCS
+	 /r/2BfjuxR4x7ccro1P5QjGgZOAifmVuKAO54Ege1UC6ImP0pQ7i/BkPYtS7P/UJZIOPa
+	 wP8SXPa4Aw6CPR3Dj/z3BekvLbojCnqkpbtaKQLop4a8nzqvWx/NCu5Pq7hObWIzhHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797368555;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=A3uBwy3E35QNc4pctSg4cjOZLwLaL4YTz9StGdNYLF0=;
-	b=IrcWie+/F8TPqORkXMoKY1j5LoOxdWctqtUizdn4KGZiPX4R80gsN8OsSRnWuUkCc3Q6
-	 Z7gn0TgiDaq8/ie1VmhTd5jW5tc7H2U0QuB7y8vJjybR54nSvat3a5LzgpGknI9WCDDUA
-	 c17O5s2AE1yKl751VAspnEwel0h01EVUXGYwx/dTc/PXkjWpGnn+4ysWT/hm3qOiT3LSr
-	 DCRH7Mo0e2FzzUlczapP7bw7d+OXCC9ugmzJL5AEC8gIvxMuyKgAu05aZ2fLIyEqneXuc
-	 4W7daRZ0x1WSEg+5uKyry4U7bSOFbiN2gZSBDVCltzPMLdXaqjGXamvVR1qOJMNBSAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371286;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=iFUz6FqQzMB75xZ0WrHfr45iZNn5U2UrIOh0K27cGw4=;
+	b=JUa0dplM7YL6Wi3pXmaQqPQiJ0CX6wM7ffR4xtZbuHdBeZcb1n/iv8GtCf55eD2hYjvD
+	 NhSXryxL0wV0G2tIywQeYFLCE8gVeW9LuNCF0OKJ05KJvN7Zi4aaf7J+5aZvH7s6OULMU
+	 d1tWxrV2bl9aYjIqFTN2Yq2DZmJjZu8erwTOAUGyXa3TzK8g8yJ/tbzzaQSr7G4I5mldM
+	 KPYmitUYONu3J07qp3m6zDduccP2KWoXZsQyLgoV7Tq19rGbe92mgqC+Y20aRkzQpLVBM
+	 +k4lWFADrTPf2EMgvtJmQYwrBpBk2vhOooMaeJUnaDntjbS6ys72pejEJpyGCZ3ExXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+9luetS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=k8+ugP6Q;
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A92B606A6A3;
-	Tue, 15 Dec 2026 21:02:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AFEC606A683
+	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 21:48:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AFEC606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+9luetS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C23801F00936;
-	Tue, 15 Dec 2026 21:02:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797368555;
-	bh=A3uBwy3E35QNc4pctSg4cjOZLwLaL4YTz9StGdNYLF0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=P+9luetSkStnuBmC3S2za3hdM/NVU4gdpANUFKKfjIK0h/XepsliT8Hv/okb2gGkW
-	 GiTNqmoTO7BmUyRYxcxknUTUYeb1/bZmOJ/dIz1fUNLRoQQBVrXp2xRm1hhuckpoaM
-	 31UBVhqeKm1RXqWq5hjf2PJR7x4gXcdgGXjVGCgm1kb6yRlL2NuxmZSurFK1dwLgow
-	 KIAOmGB8AhTAT0MofntrQ0nigapXsorw5ghXmYRSExRRzcAu/k9M7H3BpnGYUpoLXE
-	 8y1uU2ml2EqlWhUQgfkDmYSp2zJLagTsDQXeIknLev1bvmNxztbvtsCMqx1r5QJCEt
-	 n8N5dUy7I4tsA==
-Date: Tue, 15 Dec 2026 11:02:34 -1000
-Message-ID: <1dd6da5f56a33902f81eacdb9ea05af4@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Pavee Zheng <pavee.zheng@gmail.com>
-Cc: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, Baokun Li <libaokun@linux.alibaba.com>, Liz Fong-Jones <lizf@honeycomb.io>, linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] writeback: pin bdi in inode_switch_wbs_work_fn() for root wb
-In-Reply-To: <20261212-writeback-pin-bdi-root-wb-v1-1-7d677ac2f421@gmail.com>
-References: <20261212-writeback-pin-bdi-root-wb-v1-1-7d677ac2f421@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=k8+ugP6Q
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-53644ab1f7bso9721931cf.3
+        for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 13:48:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1797371280; x=1797976080; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=iFUz6FqQzMB75xZ0WrHfr45iZNn5U2UrIOh0K27cGw4=;
+        b=k8+ugP6Q+kroOokcPxjv76ERdJXZ7kSWE2QFW2LIUL5KmbuXogIlxhF4B41uYUHpQm
+         AmbvWdjb5+QhVgvQNP7NUMLHwj3Zz+641bqEfmEHaINLn95SBLF8Jx2EQ6egV6WZzTXH
+         vnkaIoX83Z2yteF927+iQpTl3/z2yvpiH0ybQEU1mPleXQwxF1lRpGl5/VMOtz6GwiDJ
+         7x0FbPZ9FQWMduEe5fKqj7BB9u0nJtjG+x+iYh94cVqgjLrBoPjV17foOQZeandUGJKO
+         ONsz/gwHD4AId6TgwujZ8+Xyt6AFPHwLMtsns0pY2Zu6ZpA4DJUh5lkaCyjNF/5hwRV4
+         RE2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797371280; x=1797976080;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iFUz6FqQzMB75xZ0WrHfr45iZNn5U2UrIOh0K27cGw4=;
+        b=INT5r6DiSPVS1+3sK7G5zIRn0gOV/ABpCBHTCyZ3wmcUr6LHuUhnPvbyDKCSV9Swna
+         zsJa0B2f0QdtkPKHozMZAbwXhMmXEqeesQkoewIV0U20SBrXTs4h/UxSaM3d8TwEJx4Y
+         YrYprqO5vojxREilNa+hB5+yItCjWkGHdTbcR8T92Smdp/l5q4WyXnu13gniz6rMS6+I
+         2OCO6Fk6fS/W6zoZ34siOd7VaWgOhMGBGvG6isBEGLeIwkMy6BrZI0ir+JrQ2Y8pvlSq
+         qNMoZIkwBoWFVru7FQokQ6w8Le/en/LbCzdgjI/xduFghZ0qUOHQhb4WTu4Aad5qj+2R
+         TohQ==
+X-Forwarded-Encrypted: i=1; AL+hErG2C6unbThHpKppb/H93d+OXRCzcN++UTNLZdLMYMNxATlJb71c1e2C03wC1jtHsQ5BpgLDwyXxMNlXZEs2@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVpjGbx/Pz/wvDAHbsFHbSpO81dIlvMyfHXxiihh7OJb4UILpG
+	JFtLYmy/xa0dRgSgp26843Opu9Iz4t8/pzXTZFq7+0QbJpyo47BJ42TDp8+eVV2HDsA=
+X-Gm-Gg: AZFdTZfUogXDgD9TeR5clTCK34+df/t8n1l0YYrtiR8UDB/AoaHDwjHBk3tCIdXuVkd
+	sewUc8rdV4KCBaALyTdUiZo4OtR4RCv6y04d/djWkTrWIv7SiR8keovYnx8sIAX7Jwo4mGFyaLY
+	J4jKGy4Arwt8x6jFv6MEq+VInk4KiaRw53DHwG2IU+uqA7g9IRnVUYRqz1eYnAM+B+37lzLYy5S
+	JuG1ANKPNt8f728yHLZpjWRpRcFeSLNb3kWcqvjRB7SAzhtd7RPwsJ5QRJuuvQhqOHmoIwjwt+v
+	VPYcIi6Xk9KXldsyLe4FLN0f1LWEjepHAJBXqqk0AjJI6l/20e9Fp9sJqX8OPhUUPEHn7Y4agVo
+	2N/rlKOSXiueaURjOckVNX9v5MIEZKqyaQqsSY22maE4hViLFsoiehNNjpuzqLu0n6OlWHqSRkb
+	kvMxV78QYl3qqNJHgpoSxdkk1ljF8ApCzrnl9O1L1Y9Q2Zq3MYtujckiDrZKhv6dSHxryvFGkvA
+	KBh2S6EmvWJ4/1KIDjn3XCh9YlHOdgcyJYdL+Fyxu9m/7w7baJ5cUk94ThVocDyyz+e4WFAk3pC
+	9kLBW8yg8ie6Led9kZCMuTl5v4Jm8uA5LWnLGMUyShNBDam7vZtWHM+A1B48HW8f7FP+KJ9/G8k
+	pdoe6jJKeXGVUZvkc5cg15/1Wqho=
+X-Received: by 2002:a05:620a:a808:b0:94c:9152:66c2 with SMTP id af79cd13be357-94d49342b79mr84008885a.57.1797371280081;
+        Tue, 15 Dec 2026 13:48:00 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e554883sm41593685a.18.2026.12.15.13.47.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 13:47:59 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -57,57 +89,52 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 4/4] fs/proc/task_mmu: do not read young/dirty bits of
+ non-present PMDs
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, James Houghton <jthoughton@google.com>, 
+ Peter Xu <peterx@redhat.com>, 
+ =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
+ Muhammad Usama Anjum <usama.anjum@arm.com>, Arnd Bergmann <arnd@arndb.de>, 
+ Andrei Vagin <avagin@gmail.com>, Stephen Rothwell <sfr@canb.auug.org.au>, 
+ Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ Ying Huang <huang.ying.caritas@gmail.com>, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>
+In-Reply-To: <20261215-sashiko-bug-fixups-v1-4-8973fe8293d6@kernel.org>
+References: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
+ <20261215-sashiko-bug-fixups-v1-4-8973fe8293d6@kernel.org>
+Date: Tue, 15 Dec 2026 16:47:58 -0500
+Message-Id: <179737127894.1830275.15131915959803548290.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Sat, Dec 12, 2026 at 11:08:06PM +0800, Pavee Zheng wrote:
-> Commit 31c1d19ead2c ("writeback: use a per-sb counter to drain inode wb
-> switches at umount") replaced flush_workqueue(isw_wq) in
-> cgroup_writeback_umount() with a per-sb counter drained via
-> cgroup_writeback_unpin(sb).  However, process_inode_switch_wbs() calls
-> cgroup_writeback_unpin(sb) before calling wb_put(new_wb), and
-> inode_switch_wbs_work_fn() subsequently calls wb_put(new_wb).
->
-> For non-root cgwbs, inode_switch_wbs_work_fn() grabs a percpu_ref on
-> new_wb via wb_get(new_wb), which pins new_wb->bdi until
-> cgwb_release_workfn() drops it.  For the root writeback (&bdi->wb),
-> wb->refcnt is unused, so wb_get() and wb_put() do not keep bdi alive
-> (while wb_put() still dereferences wb->bdi).  Once
-> cgroup_writeback_unpin(sb) wakes umount, generic_shutdown_super() can
-> unregister and free bdi via bdi_put(sb->s_bdi) -> release_bdi() ->
-> kfree(bdi) before process_inode_switch_wbs() and
-> inode_switch_wbs_work_fn() finish accessing &bdi->wb:
->
->   BUG: KASAN: slab-use-after-free in inode_switch_wbs_work_fn+0xf9c/0x1330
->   Read of size 8 at addr ffff00000c632068 by task kworker/0:2/67
->   Workqueue: inode_switch_wbs inode_switch_wbs_work_fn
->   Call trace:
->    __asan_load8
->    inode_switch_wbs_work_fn
->    process_one_work
->   Freed by task 93:
->    kfree
->    release_bdi
->    bdi_put
->    generic_shutdown_super
->    kill_anon_super
->    btrfs_kill_super
->
-> In inode_switch_wbs_work_fn(), when new_wb is &bdi->wb and list is
-> non-empty (at which point every queued isw still holds
-> cgroup_writeback_pin(sb) and pinned inodes referencing a non-root
-> old_wb, keeping bdi alive), pin bdi directly with bdi_get() instead of
-> wb_get(), and drop it with bdi_put() after processing all items.
->
-> Fixes: 31c1d19ead2c ("writeback: use a per-sb counter to drain inode wb switches at umount")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
+On 2026-12-15 14:22 +0000, Lorenzo Stoakes (ARM) wrote:
+> smaps_pmd_entry() handles both present huge PMD entries and non-present
+> ones such as migration entries, but invokes pmd_young() and pmd_dirty()
+> unconditionally.
+> 
+> For a non-present entry these bits are not meaningful, so the referenced,
+> dirty and lazyfree statistics reported in /proc/$pid/smaps[_rollup] may be
+> incorrect.
+> 
+> Fix this by only reading these bits if the entry is present, as
+> smaps_pte_entry() already does.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Fixes: c94b6923fa0a ("/proc/PID/smaps: Add PMD migration entry parsing")
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-Acked-by: Tejun Heo <tj@kernel.org>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
-The simplified version Jan suggested would be fine too.
-
-Thanks.
-
---
-tejun
+-- 
+Gregory Price (Meta) <gourry@gourry.net>
