@@ -1,76 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348100;
-	b=X/DTNp8Y6ScSAAOrD5E/KMngLcdmdrQW3oQ1PjicIFDaBd1uld6aP8+XPze4NfBCBZiu
-	 WJBJn2DRgnPNLMgtvF/89uiyXkDGhaT8Gc5t/VQgn85Mf0siSmsenT/xyIv6/gIJUnHHy
-	 G2LhUywhL9i/AmnacYJHoKGo9ecKSydXTS+ImC87IBlQNourhOSekIuargKjQni8gCkm/
-	 Bbm0UqwUhjVSsdhg0pueBY5ptDrsOdl2JWXQ0xOVnnRvn0iQCzGrWs4rD8ZiKQxy/1EOK
-	 z9Hphz0N7aKbOdJyy7qnGUM0vjJu+Lul4mggR4U+XrnBLxYEA4wA4Zb3WcaRyhfDxCw==
+	t=1797349100;
+	b=JWpH4jaFXoK4WSF6zHTqfJNHaubtLWKhCI/mVX3fhdIgBm2TpuMmuL5ReJCoJzCauJdK
+	 LfAIJsQsgrVnKI6eqhnXiRRf8mdKWLNJFDLLok62jxFkzIObcoOkjqnKPJH8G60Cq1Q96
+	 rAfp24qNBD0WnuADl0jOAgxHlyM89JeNrXnw04J5kBo0Ebv/8mL0YJBvQrVyverbEQ+lH
+	 ELDPXMf89GUmohbATJpITorGMvG/0eAGs2+W6EcTeqyXuqOjHnyzg9OZGJWSPkwS7oS/Q
+	 WJGYnHkO9X1U0OtOIG+OXHUnnEOMHHA8p4s5kwh4Z6igUh02CezwKEhgeFpk3p2hVEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348100;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bmgbgpPQ5cVA1KqRgQkbChd44AKCzrnga+dJ2qSS4is=;
-	b=CaTEMDS8s4Rl2tf4iafFiVmkATh4SKV0BjnGk90Gz2KaSmweBZjo817OOhTETbAyWqxu
-	 5EjBuCxGqTJs/5Q/CiVIV7bUWHMKPFcSWiY5uB9Lfh2PtzB5SoqYSXfvZA7b0KMaQGWOW
-	 lBiUodCUEVmzokyt0XzvAsr7Woa+inWyYkR5032msYLcyE4oaTXRyIqXZkFVYfRcEV60A
-	 NDbbZH6GBYVI8RiDUj0PkgAqVqSUfcqwJkZj9+nvAOVMKeEcM5d2jc/iBEJy+ktXhYYT7
-	 QXkkzZvXmsta4+lW7DZ6YHhWXnfxlGgGwxm6SomjUc6yvUtjoGcnMHg6Jm7WzF7CZ0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349100;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=byIs53HPdPDAymz10j4DLQaNTxYp2JRMAIN6rcFlHgc=;
+	b=efLvwDUKaANaTgW75vHSHp5y65xltkZXkiymtygX26E6Uy9oGeSXy+Sy4hjEnM6FhDL7
+	 V2cPUf+XezDNDoLC0D8/c5iriWBaq+fCwik0Ycx9FC75GwaRBxLtBpeKqJFIIdQEvepdM
+	 60dzEFVgmcsPikJVx0NFda77JLMlNRaRgk9+N+0SNygrcvmTpcFId8w4ptnxKwX+5ZD/8
+	 F55KrvpjZGS5xA5LQOrSMFs4K1gktUR8xkTboq4hypYICmtq/vHGvsqgNUnbBpq2clVv+
+	 2SlzA6JD31CzPvX2OMSMyEIKPadC1cid9kDKFK5gHn8sZqkEqK28ZyN6lTrLf7r3pCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--gnoack.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aitVIF4q;
-	arc=none smtp.remote-ip=209.85.218.72
-Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gow1ytIp;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B383606A321
-	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 15:21:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B383606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--gnoack.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65BCE606A31D;
+	Tue, 15 Dec 2026 15:38:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65BCE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aitVIF4q
-Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c56131d881eso89830066b.0
-        for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 07:21:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797348098; x=1797952898; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bmgbgpPQ5cVA1KqRgQkbChd44AKCzrnga+dJ2qSS4is=;
-        b=aitVIF4qOuKPiI1nIsSWqHOJvw4DMEgj7IGoTczrvznxf1yD2CayW+tr+lW4xtNSc9
-         Ksn6YokfliD3stGDJSo/knmomMiOZot5RuyDSEQHQPbhDa1FkqXY9QxrcgPFA8P3aePg
-         YXGneqrUgmwi/9FO6NG3q+0izEbi8OWUkgfAGASKx75cPQyygYJ7nzmhBM/D25ZvP2ln
-         qKerpPxG56eyTgQfucoRTXgvrK71VikyRdEeo4hRiS++KYW1p3azi5JX61WSAmSkP3jq
-         zr0X9OqK/f57oR/t6axrdOMVJTVcr/SoZnyBfBGw48O2VnlGbGkdGVWvf9+JoWxOmEy9
-         1KZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797348098; x=1797952898;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bmgbgpPQ5cVA1KqRgQkbChd44AKCzrnga+dJ2qSS4is=;
-        b=VDU0B7qgTrc8xlATJDVjzH+uxlEIAA/6US7CRKlebd1vzuwxNjgdhbY/PE3wJtx60T
-         s39FQbmlOVcTxfMEy3/eiZzM6lRuoFkl+Qaw6BmMNyhklmBybt0oFPyuvgc/A6n57oea
-         VS0SNXRRfMbDZc//iWuA3HOWRT2BK20+LyDuFcsl8YBFllTPZjs7+bIxgMPUtw5qojCF
-         FpcdfDvpOLowG9bedxOFCunbwOoYYsor6IPWU+lbeiXzkftOxNFe7c3j4XI3AM4T0vL8
-         L2dJT5pG8PFkjdHDFl5W0rfXF2rI5F/TXFdtyE3aYW6X3DXQVZOAW2UDg1lwY9nPQTQ5
-         pRjA==
-X-Forwarded-Encrypted: i=1; AL+hErHaE3cyme12N9bFhJnHz3K17NO/Plu4c9aXiAqYU+ksnA+YAyu41UnFHMPXpQgR7/G/3dTCgCgQz1TBZiDo@vger.kernel.org
-X-Gm-Message-State: APuU4Z9p4jB3tPmauc1tKUf7AflGAI4piXKre1jSYFrC+jYAglZ7Asn4
-	4egNKwg9jkiT+bCvE5NztQBvxRRXDn2Hm+NO8y3QCKn7qCLTsyJfM7bybFngbR+NkWQATiw4p/F
-	AweG9aw==
-X-Received: from wrri6.prod.google.com ([2002:adf:fc06:0:b0:4a3:6d62:8107])
- (user=gnoack job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:5190:b0:c55:a097:ae23
- with SMTP id a640c23a62f3a-c564b7c6002mr240438566b.15.1797348097160; Tue, 15
- Dec 2026 07:21:37 -0800 (PST)
-Date: Tue, 15 Dec 2026 16:21:34 +0100
-In-Reply-To: <20261214-b4-ofd-seals-v1-5-568b92b95aa7@bacik.io>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gow1ytIp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=by
+	Is53HPdPDAymz10j4DLQaNTxYp2JRMAIN6rcFlHgc=; b=gow1ytIpgFsTwe0rjx
+	sQ6SpD4OJJWpkiTi6yqYP8tELC7hPccJEzsuvfP0dy6vv+F6qNGoIL0vJUZMKcZy
+	BGDWBRb9QhDCb/T8AQSOUMCETqyqFtZ0PCSLE33nV2qSWX3hPq1jAIZHH8WTzXss
+	FGadcaJ3LG59f8ZV3LGCsG6q4=
+Received: from user-ThinkStation-P920.. (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3_6DLXiFrcx81OA--.46479S2;
+	Tue, 15 Dec 2026 23:37:47 +0800 (CST)
+From: Forest Huang <foresthhys@163.com>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] pidfs: preserve PIDFD_THREAD across normal reopen
+Date: Tue, 15 Dec 2026 23:37:46 +0800
+Message-ID: <20261215153746.4083898-1-foresthhys@163.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -79,141 +60,101 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io> <20261214-b4-ofd-seals-v1-5-568b92b95aa7@bacik.io>
-Message-ID: <ayFa_gNSr8VDK6lt@google.com>
-Subject: Re: [PATCH RFC 05/13] fs: add F_OFD_SEAL_IOCTL
-From: "=?utf-8?Q?G=C3=BCnther?= Noack" <gnoack@google.com>
-To: Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
-	Andy Lutomirski <luto@kernel.org>, "=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?=" <mic@digikod.net>, Jens Axboe <axboe@kernel.dk>, 
-	Eric Dumazet <edumazet@kernel.org>, Kuniyuki Iwashima <kuniyu@google.com>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
-	io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3_6DLXiFrcx81OA--.46479S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJF48Xr15Cr43Ar1UKF47twb_yoWrJFWDpF
+	Z5JayrKa1UGF4UJws2yay0ga1093srAa15GrZ5W34Fqr43CrZaqF92qF1YvFy3ZrZ5K3y2
+	qFnFkry5XFWkXr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jyWlgUUUUU=
+X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC8Q3t9GshXs3Q9QAA3Z
 
-On Mon, Dec 14, 2026 at 02:37:50PM -0500, Josef Bacik wrote:
-> A task that's only supposed to read and write a file can also use it for
-> all the ioctls that the driver has, for example to reconfigure a tap
-> device.
->=20
-> Add F_OFD_SEAL_IOCTL, which makes ioctl() fail with EPERM before the file
-> system or the driver sees it.  IORING_OP_URING_CMD fails as well, except
-> for sockets, where it's for socket calls.
->=20
-> Only a few ioctls that don't do any harm still work, such as FIONBIO,
-> FIONREAD and those that isatty() needs.  Some drivers just look at the
-> number of an ioctl, so FIONREAD and the tty ones could mean something els=
-e
-> to them.  So only let these through to files that are known to have them,
-> and add file_is_tty() for that.
->=20
-> Signed-off-by: Josef Bacik <josef@bacik.io>
-> ---
->  drivers/tty/tty_io.c           | 12 ++++++++
->  fs/ioctl.c                     | 52 ++++++++++++++++++++++++++++++++++
->  fs/ofd_seals.c                 |  3 +-
->  include/linux/tty.h            |  3 ++
->  include/uapi/linux/ofd_seals.h |  2 ++
->  io_uring/uring_cmd.c           |  6 ++++
->  6 files changed, 77 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-> index 150052f6d9dbf..fc16d9f8fa10e 100644
-> --- a/drivers/tty/tty_io.c
-> +++ b/drivers/tty/tty_io.c
-> @@ -739,6 +739,18 @@ int tty_hung_up_p(struct file *filp)
->  }
->  EXPORT_SYMBOL(tty_hung_up_p);
-> =20
-> +/**
-> + * file_is_tty - is an open file a tty?
-> + * @filp: the open file
-> + *
-> + * Return: true if @filp is a tty, even if it was hung up
-> + */
-> +bool file_is_tty(const struct file *filp)
-> +{
-> +	return filp->f_op->unlocked_ioctl =3D=3D tty_ioctl ||
-> +	       filp->f_op =3D=3D &hung_up_tty_fops;
-> +}
-> +
->  void __stop_tty(struct tty_struct *tty)
->  {
->  	if (tty->flow.stopped)
-> diff --git a/fs/ioctl.c b/fs/ioctl.c
-> index b3a9eee7f1d73..95b29f8e41a0f 100644
-> --- a/fs/ioctl.c
-> +++ b/fs/ioctl.c
-> @@ -24,6 +24,8 @@
->  #include <linux/fscrypt.h>
->  #include <linux/fileattr.h>
->  #include <linux/ofd_seals.h>
-> +#include <linux/termios.h>
-> +#include <linux/tty.h>
-> =20
->  #include "internal.h"
-> =20
-> @@ -590,6 +592,48 @@ static int do_vfs_ioctl(struct file *filp, unsigned =
-int fd,
->  	return -ENOIOCTLCMD;
->  }
-> =20
-> +/*
-> + * F_OFD_SEAL_IOCTL only allows what is known to be harmless, so that it=
- also
-> + * covers the commands that somebody adds later.
-> + */
-> +static int ioctl_sealed(const struct file *filp, unsigned int cmd)
-> +{
-> +	const struct inode *inode;
-> +
-> +	if (!file_sealed(filp, F_OFD_SEAL_IOCTL))
-> +		return 0;
-> +
-> +	switch (cmd) {
-> +	case FIOCLEX:
-> +	case FIONCLEX:
-> +	case FIONBIO:
-> +	case FIOQSIZE:
-> +	case FIGETBSZ:
-> +	case FS_IOC_FIEMAP:
-> +		return 0;
-> +	/*
-> +	 * Some drivers only look at the number of a command, so the rest is
-> +	 * only for files that are known to mean the same thing by it.
-> +	 */
-> +	case FIONREAD:
-> +		inode =3D file_inode(filp);
-> +		if ((S_ISREG(inode->i_mode) && !IS_ANON_FILE(inode)) ||
-> +		    S_ISFIFO(inode->i_mode) || S_ISSOCK(inode->i_mode) ||
-> +		    file_is_tty(filp))
-> +			return 0;
-> +		return -EPERM;
-> +	/* isatty() and the window size */
-> +	case TCGETS:
-> +#ifdef TCGETS2
-> +	case TCGETS2:
-> +#endif
-> +	case TIOCGWINSZ:
-> +		return file_is_tty(filp) ? 0 : -ENOTTY;
-> +	default:
-> +		return -EPERM;
-> +	}
-> +}
+pidfs: preserve PIDFD_THREAD across normal reopen
 
-FYI we are solving a similar allow-listing issue for IOCTLs in Landlock as =
-well,
-where we allow "harmless" IOCTLs: See documentation for
-LANDLOCK_ACCESS_FS_IOCTL_DEV at
-https://docs.kernel.org/userspace-api/landlock.html#filesystem-flags.
+Normal opens clear O_EXCL after calling the filesystem open
+operation.  pidfs uses that flag to record PIDFD_THREAD, so reopening
+a pidfd through /proc/self/fd loses its thread scope.  A later
+pidfd_send_signal() without an explicit scope then targets the whole
+thread group.
 
-=E2=80=94G=C3=BCnther
+Allow a filesystem to request preservation of O_EXCL as file state
+after open, and enable that behavior for pidfs.  A pidfd reopened
+from procfs with PIDFD_THREAD retains the requested thread scope.
+
+Fixes: cb12fd8e0dabb9a1c8aef55a6a41e2c255fcdf4b ("pidfd: add pidfs")
+Signed-off-by: Forest Huang <foresthhys@163.com>
+
+---
+The patch was prepared with assistance from DeepSeek.
+
+Environment:
+- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+- Kernel: Linux 7.4.0-rc7, x86-64.
+- Compiler: GCC 14.2.0.
+
+Testing:
+- Unpatched: reopening through procfs lost O_EXCL and signaled the
+  group.
+- Patched: the reopened pidfd retained thread scope.
+
+Reproduction materials:
+https://gist.githubusercontent.com/ForestHYS/214bc4155e7aafd5b00b2518141eb305/raw/3ad8bf5a60ca5b41f9316cd7c2fb0769c8293c59/console-output.txt
+https://gist.githubusercontent.com/ForestHYS/214bc4155e7aafd5b00b2518141eb305/raw/3ad8bf5a60ca5b41f9316cd7c2fb0769c8293c59/kernel-config.txt
+https://gist.githubusercontent.com/ForestHYS/214bc4155e7aafd5b00b2518141eb305/raw/3ad8bf5a60ca5b41f9316cd7c2fb0769c8293c59/poc.c
+
+diff --git a/fs/open.c b/fs/open.c
+index bb484b073..ea1d1b3a9 100644
+--- a/fs/open.c
++++ b/fs/open.c
+@@ -1013,7 +1013,9 @@ static int do_dentry_open(struct file *f,
+ 	if (f->f_mapping->a_ops && f->f_mapping->a_ops->direct_IO)
+ 		f->f_mode |= FMODE_CAN_ODIRECT;
+ 
+-	f->f_flags &= ~(O_CREAT | O_EXCL | O_NOCTTY | O_TRUNC | __O_REGULAR);
++	f->f_flags &= ~(O_CREAT | O_NOCTTY | O_TRUNC | __O_REGULAR);
++	if (!(f->f_op->fop_flags & FOP_PRESERVE_EXCL))
++		f->f_flags &= ~O_EXCL;
+ 	f->f_iocb_flags = iocb_flags(f);
+ 
+ 	file_ra_state_init(&f->f_ra, f->f_mapping->host->i_mapping);
+diff --git a/fs/pidfs.c b/fs/pidfs.c
+index 872945229..569c24ea8 100644
+--- a/fs/pidfs.c
++++ b/fs/pidfs.c
+@@ -753,6 +753,7 @@ static int pidfs_file_release(struct inode *inode, struct file *file)
+ }
+ 
+ static const struct file_operations pidfs_file_operations = {
++	.fop_flags	= FOP_PRESERVE_EXCL,
+ 	.release	= pidfs_file_release,
+ 	.poll		= pidfd_poll,
+ #ifdef CONFIG_PROC_FS
+@@ -1009,9 +1010,12 @@ static struct file *pidfs_dentry_open(const struct path *path,
+ {
+ 	struct file *file;
+ 
+-	/* pidfds are always O_RDWR. */
++	/*
++	 * pidfds are always O_RDWR. do_dentry_open() retains O_EXCL for
++	 * pidfs via FOP_PRESERVE_EXCL but strips O_TRUNC, so restore both
++	 * requested pidfd flags explicitly here.
++	 */
+ 	file = dentry_open(path, flags | O_RDWR, cred);
+-	/* do_dentry_open() strips O_EXCL and O_TRUNC. */
+ 	if (!IS_ERR(file))
+ 		file->f_flags |= flags & (PIDFD_THREAD | PIDFD_AUTOKILL);
+ 	return file;
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 016eeea5d..d6a5e8b3d 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -1987,6 +1987,8 @@ struct file_operations {
+ #define FOP_DONTCACHE		((__force fop_flags_t)(1 << 7))
+ /* Never changes and is never removed, readdir of a directory takes no lock */
+ #define FOP_IMMUTABLE		((__force fop_flags_t)(1 << 8))
++/* Filesystem uses O_EXCL as per-file state; keep it in f_flags after open */
++#define FOP_PRESERVE_EXCL	((__force fop_flags_t)(1 << 9))
+ 
+ /* Wrap a directory iterator that needs exclusive inode access */
+ int wrap_directory_iterator(struct file *, struct dir_context *,
+
