@@ -1,57 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349100;
-	b=JWpH4jaFXoK4WSF6zHTqfJNHaubtLWKhCI/mVX3fhdIgBm2TpuMmuL5ReJCoJzCauJdK
-	 LfAIJsQsgrVnKI6eqhnXiRRf8mdKWLNJFDLLok62jxFkzIObcoOkjqnKPJH8G60Cq1Q96
-	 rAfp24qNBD0WnuADl0jOAgxHlyM89JeNrXnw04J5kBo0Ebv/8mL0YJBvQrVyverbEQ+lH
-	 ELDPXMf89GUmohbATJpITorGMvG/0eAGs2+W6EcTeqyXuqOjHnyzg9OZGJWSPkwS7oS/Q
-	 WJGYnHkO9X1U0OtOIG+OXHUnnEOMHHA8p4s5kwh4Z6igUh02CezwKEhgeFpk3p2hVEg==
+	t=1797349176;
+	b=QmmiFVwIqOIw7h0wHwmVHMZLv2kG43qsluQxXbMaDVOV+badcDfWAIFaBMEaLmwf5oc+
+	 y/LCPHk7SliSXb47eFhoFTeeb/0Nw/uML/UDmS6VpXn4djhQHQbjKWJeqn7lRQQpvBndg
+	 Z12AC9z6pZFa2qyGNp9VH/iEht8BvisN7au0q9zke37Bs2ET88kNFdYhXQ79s/OF2ZFnn
+	 EoV6+q4IQHHiQsoNZPcqm0PXIsn+1ULpR7fNle8w9CJXDUKcPfvVxvVcGxLuIG3ukfw+a
+	 Fi0rGMQvgCXuTqa9nIcQ3dP8mLNpfwp7np1egXbWyXRdn2WKAl7eI9ORPB68XuK6ccw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349100;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=byIs53HPdPDAymz10j4DLQaNTxYp2JRMAIN6rcFlHgc=;
-	b=efLvwDUKaANaTgW75vHSHp5y65xltkZXkiymtygX26E6Uy9oGeSXy+Sy4hjEnM6FhDL7
-	 V2cPUf+XezDNDoLC0D8/c5iriWBaq+fCwik0Ycx9FC75GwaRBxLtBpeKqJFIIdQEvepdM
-	 60dzEFVgmcsPikJVx0NFda77JLMlNRaRgk9+N+0SNygrcvmTpcFId8w4ptnxKwX+5ZD/8
-	 F55KrvpjZGS5xA5LQOrSMFs4K1gktUR8xkTboq4hypYICmtq/vHGvsqgNUnbBpq2clVv+
-	 2SlzA6JD31CzPvX2OMSMyEIKPadC1cid9kDKFK5gHn8sZqkEqK28ZyN6lTrLf7r3pCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349176;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=pt+xTTISKNX/fX/i+kCyvKgHhoXF8sHZqnkH3CCO9zI=;
+	b=1qh7GT/7NtutU486pQSmbw9izRsb0/vZdz7KjooZQcGCrnpQ4+y6Bc6Bip4R1FZwjWKx
+	 s1Zme6O0Z37mCNP0TCpdTOlpJUemZubPI7Zn4TCaplAkKZsICyPb2DkE56p0EBStJexB4
+	 9mjnXS11zGyJ6FSPaIAm6HwcMObSicqxKVghnlERof2qmZU1ESqLGOEJw/0QZJ5WYLZut
+	 KZ7joMV/cYczhP9Fnbg/kp2Igp2krzImIU9Bvv9UlRIJN49zFHgcaG3CJIuG/tKGYcZum
+	 iP5SAdrNnw2JepPP/c1ZSQDqxGcKvRjpXmTgNuUJe8IK3Nfr0gs7tVkFmmqZGhu6RTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gow1ytIp;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rzDCQyXF;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=O1ppdd4P;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rzDCQyXF;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=O1ppdd4P;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65BCE606A31D;
-	Tue, 15 Dec 2026 15:38:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65BCE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83050606A326;
+	Tue, 15 Dec 2026 15:39:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83050606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gow1ytIp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=by
-	Is53HPdPDAymz10j4DLQaNTxYp2JRMAIN6rcFlHgc=; b=gow1ytIpgFsTwe0rjx
-	sQ6SpD4OJJWpkiTi6yqYP8tELC7hPccJEzsuvfP0dy6vv+F6qNGoIL0vJUZMKcZy
-	BGDWBRb9QhDCb/T8AQSOUMCETqyqFtZ0PCSLE33nV2qSWX3hPq1jAIZHH8WTzXss
-	FGadcaJ3LG59f8ZV3LGCsG6q4=
-Received: from user-ThinkStation-P920.. (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3_6DLXiFrcx81OA--.46479S2;
-	Tue, 15 Dec 2026 23:37:47 +0800 (CST)
-From: Forest Huang <foresthhys@163.com>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] pidfs: preserve PIDFD_THREAD across normal reopen
-Date: Tue, 15 Dec 2026 23:37:46 +0800
-Message-ID: <20261215153746.4083898-1-foresthhys@163.com>
-X-Mailer: git-send-email 2.45.2
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rzDCQyXF;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=O1ppdd4P;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rzDCQyXF;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=O1ppdd4P
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 9F64B1F453;
+	Tue, 15 Dec 2026 15:39:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797349173; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pt+xTTISKNX/fX/i+kCyvKgHhoXF8sHZqnkH3CCO9zI=;
+	b=rzDCQyXFK9pWiDZIlLDVZLnTU1FiYYD1iBzR86iSGcc7A4Q62SXe2elJjnwk0rFDKAIbhR
+	vbmJAYcrMu5/esSqSaeFg7Qzy0YAWDzY9/sQU11R02Malnny0Gc/HK2tOOQAVjTmY8kctS
+	36v7cgTT3Bjx1dNJgOzdGkAFf5paP+0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797349173;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pt+xTTISKNX/fX/i+kCyvKgHhoXF8sHZqnkH3CCO9zI=;
+	b=O1ppdd4PBcao2ziZcGPL/vh0ED/2QTBgeNHHuLdBI/fItqN2URyWlOXqn/LqBN1QUhCb+D
+	wpZNhyzmC17K7cCg==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797349173; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pt+xTTISKNX/fX/i+kCyvKgHhoXF8sHZqnkH3CCO9zI=;
+	b=rzDCQyXFK9pWiDZIlLDVZLnTU1FiYYD1iBzR86iSGcc7A4Q62SXe2elJjnwk0rFDKAIbhR
+	vbmJAYcrMu5/esSqSaeFg7Qzy0YAWDzY9/sQU11R02Malnny0Gc/HK2tOOQAVjTmY8kctS
+	36v7cgTT3Bjx1dNJgOzdGkAFf5paP+0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797349173;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pt+xTTISKNX/fX/i+kCyvKgHhoXF8sHZqnkH3CCO9zI=;
+	b=O1ppdd4PBcao2ziZcGPL/vh0ED/2QTBgeNHHuLdBI/fItqN2URyWlOXqn/LqBN1QUhCb+D
+	wpZNhyzmC17K7cCg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 8B19513518;
+	Tue, 15 Dec 2026 15:39:33 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id uwZKHzVfIWs3JwAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 15 Dec 2026 15:39:33 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 2D43811EA4E; Tue, 15 Dec 2026 16:39:29 +0100 (CET)
+Date: Tue, 15 Dec 2026 16:39:29 +0100
+From: Jan Kara <jack@suse.cz>
+To: Diangang Li <diangangli@gmail.com>
+Cc: viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz, 
+	tytso@mit.edu, linux-fsdevel@vger.kernel.org, linux-ext4@vger.kernel.org, 
+	Diangang Li <lidiangang@bytedance.com>
+Subject: Re: [PATCH 0/2] ext4: avoid synchronous writeback wait in
+ ext4_nonda_switch()
+Message-ID: <7vhdc53wisqb4bqivjkrns4vklbzgy2xcdisemcx3xcf7ax6kq@hq7vscgczdnz>
+References: <20261207141250.120253-1-diangangli@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -61,100 +111,87 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3_6DLXiFrcx81OA--.46479S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJF48Xr15Cr43Ar1UKF47twb_yoWrJFWDpF
-	Z5JayrKa1UGF4UJws2yay0ga1093srAa15GrZ5W34Fqr43CrZaqF92qF1YvFy3ZrZ5K3y2
-	qFnFkry5XFWkXr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jyWlgUUUUU=
-X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC8Q3t9GshXs3Q9QAA3Z
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207141250.120253-1-diangangli@gmail.com>
+X-Spamd-Result: default: False [-9.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	SEM_URIBL(3.50)[bytedance.com:email];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RCVD_COUNT_THREE(0.00)[3];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[8];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_TLS_LAST(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com]
+X-Spam-Score: -9.30
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-pidfs: preserve PIDFD_THREAD across normal reopen
+On Mon 07-12-26 22:12:48, Diangang Li wrote:
+> From: Diangang Li <lidiangang@bytedance.com>
+> 
+> On nearly full ext4 filesystems, ext4_nonda_switch() calls
+> try_to_writeback_inodes_sb(), which waits synchronously on a
+> tagged_writepages=1 (LONG_MAX chunk) writeback work item while callers
+> hold inode->i_rwsem or mmap_lock.  With a large dirty file on a nearly
+> full disk, writers can stall for minutes and block unlink() trying to
+> free space.
+> 
+> This series exports wakeup_flusher_threads_bdi() and switches
+> ext4_nonda_switch() to use it for async writeback instead.
 
-Normal opens clear O_EXCL after calling the filesystem open
-operation.  pidfs uses that flag to record PIDFD_THREAD, so reopening
-a pidfd through /proc/self/fd loses its thread scope.  A later
-pidfd_send_signal() without an explicit scope then targets the whole
-thread group.
+No, this is going to result in hitting ENOSPC too early in quite some
+cases. In particular there's no guarantee any writeback will happen with
+wakeup_flusher_threads_bdi() - that depends solely on dirty limits etc.,
+not on amount of free space vs dirty data on the fs.
 
-Allow a filesystem to request preservation of O_EXCL as file state
-after open, and enable that behavior for pidfs.  A pidfd reopened
-from procfs with PIDFD_THREAD retains the requested thread scope.
+But I agree that try_to_writeback_inodes_sb() could be stalling one process
+for too long, in particular if there's some cgroup IO throttling involved.
+Maybe we could just do a variant of try_to_writeback_inodes_sb() that
+submits only some amount (say 64M) of data so that the submission time is
+reasonably limited. Would that fix your issue?
 
-Fixes: cb12fd8e0dabb9a1c8aef55a6a41e2c255fcdf4b ("pidfd: add pidfs")
-Signed-off-by: Forest Huang <foresthhys@163.com>
+								Honza
 
----
-The patch was prepared with assistance from DeepSeek.
-
-Environment:
-- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-- Kernel: Linux 7.4.0-rc7, x86-64.
-- Compiler: GCC 14.2.0.
-
-Testing:
-- Unpatched: reopening through procfs lost O_EXCL and signaled the
-  group.
-- Patched: the reopened pidfd retained thread scope.
-
-Reproduction materials:
-https://gist.githubusercontent.com/ForestHYS/214bc4155e7aafd5b00b2518141eb305/raw/3ad8bf5a60ca5b41f9316cd7c2fb0769c8293c59/console-output.txt
-https://gist.githubusercontent.com/ForestHYS/214bc4155e7aafd5b00b2518141eb305/raw/3ad8bf5a60ca5b41f9316cd7c2fb0769c8293c59/kernel-config.txt
-https://gist.githubusercontent.com/ForestHYS/214bc4155e7aafd5b00b2518141eb305/raw/3ad8bf5a60ca5b41f9316cd7c2fb0769c8293c59/poc.c
-
-diff --git a/fs/open.c b/fs/open.c
-index bb484b073..ea1d1b3a9 100644
---- a/fs/open.c
-+++ b/fs/open.c
-@@ -1013,7 +1013,9 @@ static int do_dentry_open(struct file *f,
- 	if (f->f_mapping->a_ops && f->f_mapping->a_ops->direct_IO)
- 		f->f_mode |= FMODE_CAN_ODIRECT;
- 
--	f->f_flags &= ~(O_CREAT | O_EXCL | O_NOCTTY | O_TRUNC | __O_REGULAR);
-+	f->f_flags &= ~(O_CREAT | O_NOCTTY | O_TRUNC | __O_REGULAR);
-+	if (!(f->f_op->fop_flags & FOP_PRESERVE_EXCL))
-+		f->f_flags &= ~O_EXCL;
- 	f->f_iocb_flags = iocb_flags(f);
- 
- 	file_ra_state_init(&f->f_ra, f->f_mapping->host->i_mapping);
-diff --git a/fs/pidfs.c b/fs/pidfs.c
-index 872945229..569c24ea8 100644
---- a/fs/pidfs.c
-+++ b/fs/pidfs.c
-@@ -753,6 +753,7 @@ static int pidfs_file_release(struct inode *inode, struct file *file)
- }
- 
- static const struct file_operations pidfs_file_operations = {
-+	.fop_flags	= FOP_PRESERVE_EXCL,
- 	.release	= pidfs_file_release,
- 	.poll		= pidfd_poll,
- #ifdef CONFIG_PROC_FS
-@@ -1009,9 +1010,12 @@ static struct file *pidfs_dentry_open(const struct path *path,
- {
- 	struct file *file;
- 
--	/* pidfds are always O_RDWR. */
-+	/*
-+	 * pidfds are always O_RDWR. do_dentry_open() retains O_EXCL for
-+	 * pidfs via FOP_PRESERVE_EXCL but strips O_TRUNC, so restore both
-+	 * requested pidfd flags explicitly here.
-+	 */
- 	file = dentry_open(path, flags | O_RDWR, cred);
--	/* do_dentry_open() strips O_EXCL and O_TRUNC. */
- 	if (!IS_ERR(file))
- 		file->f_flags |= flags & (PIDFD_THREAD | PIDFD_AUTOKILL);
- 	return file;
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 016eeea5d..d6a5e8b3d 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -1987,6 +1987,8 @@ struct file_operations {
- #define FOP_DONTCACHE		((__force fop_flags_t)(1 << 7))
- /* Never changes and is never removed, readdir of a directory takes no lock */
- #define FOP_IMMUTABLE		((__force fop_flags_t)(1 << 8))
-+/* Filesystem uses O_EXCL as per-file state; keep it in f_flags after open */
-+#define FOP_PRESERVE_EXCL	((__force fop_flags_t)(1 << 9))
- 
- /* Wrap a directory iterator that needs exclusive inode access */
- int wrap_directory_iterator(struct file *, struct dir_context *,
-
+> Tested with CONFIG_EXT4_FS=m build, ext4 KUnit (562/562 passed,
+> including ext4_nonda_switch_test), xfstests ENOSPC/delalloc cases
+> (generic/015, 083, 102, 127, 224, 231, 273, 274, 275, 324 and ext4/033
+> on 4k ext4; ENOSPC/delalloc subset on bigalloc), and a 20 GiB 40 MB/s
+> QEMU reproducer:
+> 
+>   unpatched: writer hung >92s at 50% full (6737 MiB dirty) in
+>              ext4_nonda_switch() -> wb_wait_for_completion();
+>              small write in another cgroup and unlink() both timed out
+>              (>45s).
+>   patched:   writer filled to 99.92% (18666 MiB dirty) and hit ENOSPC
+>              in 12.1s; small write in another cgroup returned ENOSPC in
+>              0.1 ms; unlink() finished in 25.4s; no hung tasks.
+> 
+> Diangang Li (2):
+>   writeback: export wakeup_flusher_threads_bdi()
+>   ext4: use wakeup_flusher_threads_bdi() in ext4_nonda_switch()
+> 
+>  fs/ext4/inode.c   | 2 +-
+>  fs/fs-writeback.c | 1 +
+>  2 files changed, 2 insertions(+), 1 deletion(-)
+> 
+> -- 
+> 2.39.5
+> 
+> 
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
