@@ -1,111 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374361;
-	b=kX1/pu7dTV0ZQK1+KC5OKBNPZzVuPBsLJhtRX268H5Za+3EYmPLSIn101jTo8y88NPsU
-	 JBQWfmBuameqk+8eLnyCBdGI93tdML6c6r+q2OXGS/2BC/cPCPmGT+9dsffJPMhXDyLfM
-	 mF8RH0ro5xBHcGg0N0Y/JziTilOpKWoI/KZLG3v52BIGoIf43uq4jiLXKioTCo4YPVXxr
-	 m30y0MZNEsscM0OTfbw8E2qk0tuyoevso7mDmPeYlY5TZHJe6JC56BaYpKPvcIJXEQnfB
-	 JFkzpDhgxmHxo/WPqXiK4bVXSZK0AqKGPScdiRb8Ga2fg9CvSmJmhc6+p2kR1I32bVQ==
+	t=1797375676;
+	b=3xvj9bycGhJEOD3OX6vLrk/mwvMWfSaVDHzQEA+jtKZYwAsB8VrgS2/d5r2aH4JOTAqF
+	 JbWVhgyTG1QC4e0icBjI8lkCJPvcp6x1p+fcbhdgVrgx/hVjYgmMcVdMHqv5KiuArqwvj
+	 O4DyC8vgilBAkNKDyA9T1tDwz4RnRgml+USJkVz99kNAe4bKo4AtirVOxx9QaUlCkOSUY
+	 pJO6zNMKs5XY9vkybB2b6CF5KXhckC8gXZnQ2NssaPQa8iJyHRXFyK9O71cMR3xi/u/Iu
+	 DSUmGWEp25tcMfhbbHP/EpN2gjf0cdsABf6T18SJpFdA95sOKfulFcIix3l/sFRLAfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374361;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=+530cR98HAsLdTsL5d+K5KHDMAtcr8+RbBPVedbAodU=;
-	b=g+OlUUZiiIGKMpcyJbjzS0HVFX4RtZ1wYKDpw23ApgMQ0mTgt6VZ5JiUlmgjRqLLCb+g
-	 Khnsf/pwBfeNy5MrEVId2IkfVQrdRKd+SrqJYSr/5G65SftGecMWtmZw7NvzNfT6JhFdS
-	 Xsmh6SqxZUs5iDQyknovH7rl46x+pJLGBA6toZhMF5UCRDMCw0IUEV1WpcrKn7Gih1UH2
-	 dm+SVRGyVaeeYQmLXQA8sGyeaJ/s0+rJfjbLhFM3GFz4/Qp0w5vOo8buXNNb44KHfp9x1
-	 zH12qrXzzk/erpD5NuqL4+PrfcDhmxvipP8gLF5GULjajsbTLSF3dNRUczoMjAWMv1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797375676;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=cBb8oJEX4KFul0cUmxOUxQr8zBv6qnKbq3kUsSUKKD0=;
+	b=z/xcXDdaocOeUUgo0i0yQ074gFKTWXGYTq70yEG5zBsHYifSIqZf2YIdrXRMeKBynqVk
+	 9u3teyWRORkmFLs4ruQovK9uKfnK+yoJt5fw6F4KvG2TsJuAHSWoNaKhjTtoMqgLyZG0S
+	 N9Ng9OVjb2kSeWDgjnhHvBD5qs2UhUxIHEFNCSmpYS5pJVsiE4bQsDpSx5BZZRhFCZh/g
+	 Lxwe/kF1idOn5I1IBlHJjjKqr98YTp+0y97OSNqM/Bu+ot32xse/0OKIGFykgkGwwfQ8T
+	 A3c5/4NM0iBVOqInrl0CDhM6ZruEsy07cXPTMgy+zL6+l58hxwGMlhy+J8qnTsb0lvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=verbum.org;
-	spf=pass smtp.mailfrom=verbum.org;
-	dkim=pass header.d=verbum.org header.i=@verbum.org header.a=rsa-sha256 header.s=fm1 header.b=ZRSQRtNF;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Jr0bWmyG;
-	arc=none smtp.remote-ip=202.12.124.140
-Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cq3sLZmL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF5860A2612
-	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 22:39:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF5860A2612
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verbum.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verbum.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECDC8606A31D;
+	Tue, 15 Dec 2026 23:01:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=verbum.org header.i=@verbum.org header.a=rsa-sha256 header.s=fm1 header.b=ZRSQRtNF;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Jr0bWmyG
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailflow.stl.internal (Postfix) with ESMTP id 780B41300622
-	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 17:39:20 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 17:39:20 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verbum.org; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797374356;
-	 x=1797381556; bh=+530cR98HAsLdTsL5d+K5KHDMAtcr8+RbBPVedbAodU=; b=
-	ZRSQRtNFRdJiSTaE+xXYcUZmvlmdUD3a7SpWjOwMUocJktCw40KyqRL1yZtsHtOt
-	FU/w3LrtAR0BZ3g+BcknIzDcFTZl+MKgMXNN24kNUK/kTald3VJdTCW3nwPIyv2M
-	wDWctWOfa9jOCMUjWQ+eQ0w77RplsNMo2+FJk/RoUCJSZwJiyz8/id4CRrIGBLnZ
-	ZTEoY29n1jifV5tFCA6zdne6k2jAwHjHazlaRBtnXIV3XraG7qc8nev3CtstfLc7
-	Iz4Mt9BVXf9nhj272CKkaIcCxzD3gHX5Q00vKTjbK2ES0Z0qGjhVxGD1Ktvr/1T3
-	7pPIiVWO8AbSHMa1/Fazzg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797374356; x=
-	1797381556; bh=+530cR98HAsLdTsL5d+K5KHDMAtcr8+RbBPVedbAodU=; b=J
-	r0bWmyGoUEvQAHo2TOhA2NH055thb2Yu2edQpNgJAj0Uzo2GbAzp+z2JxbwqBuqk
-	zCohf0d+GDol+UDlmeRycmm8YrQCgASUVabrL8Y1c6W9eDKfdcrPuH5x3s7wRgZf
-	9D4gAPwRL5zfwzhseh7CNr6rlyGW+8q3RlcIHCGwEutfHSI/jCZXo7DgjYeaNAJx
-	KsA7E2uGnZH8ad4KnXrJ8iUqDMEUaYYQ/lmM/ndOAGyv8entYWeMuWrMbSLYxuew
-	QcZRzCKEv69YbicGvP9D5HWhlgZUE8Y81ItlZbb+uP9qm4n41cVPK0YsIvA/8I/c
-	YU1Mnew0obe+pJLvXcauw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=verbum.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797374356; d=verbum.org;
-	mf=PHdhbHRlcnNAdmVyYnVtLm9yZz4=;
-	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:lOUN/DIcvUIa1YFMcKOPWuMxwX+ny1lhdWBYpkFKxnP3y16
-	RLls1BU9wrZ5DgSbWUqjGjLNX6snhiPsIXWwupEdIp8PTJCWKoZlPDDsgQngEWSU
-	D8HpFQHPYFCSpk7fvkJGitFQ9dc78s+NsJGFQFyMgv33CSGeYFKdicRbap4vXIg/
-	NBo0KdGreSw4WVA7Xb13Gdt2nLEGd8wiADzGUX9c3pFeWo0V2CxsLu3Byg+OCzYM
-	iHsTf/zVsRHZBgneN4PABj+Dfw9kTHIdpkNXya6xAOJQthoJYTxRKSQQErcJMmbC
-	B/74rBjKC15q8fzaKKXTwDYPAYMXe7zgagcoscA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:SzEUFsp3Pf5+Uq8e7coRhaTcUcFTnq0Ee4+X7jao70k=:SqnpQGcZrpINL95WLwNPXFHGnbgwesdz7h617gZPbLE=;
-X-ME-Sender: <xms:k8Eha4_B0GhzuLlapYKlewWwLS7pw7m_YxJeFeqENV7Rv-CauLbs0A>
-    <xme:k8Eha7i3K3zqZBJT0IB5O7Jh-NuVda5GlyhzS87NvaCfPCZwftQmR1hRzRn2K2fCf
-    Uol3RDz8ndfmcdBYC_5_KnnxdOMG3lVXyAn8nDry6nb7m97euGh9Q>
-X-ME-Proxy-Cause: dmFkZTE7aljwx1BjqsAS0liR/OnF+XSlEZAOVeoJ5V4tWfhnj/BWLtQWSBbZogGlKEaY7X
-    zyRU2ahADeMNHCZ4Dy67kr0gcF4DGcyUq8PZ+dvDTim5BmCgzlOJiS1cybyGWVhUow5TxJ
-    wRNc98nj30ub20RSWIgQK47/IUMIjvkEMoKHzWvFuQQyoVSquz/NjktJsdX/hGiKgmDSuF
-    VJcJLch4lSoU7hM2uwSYTx1u95u931gMUq41nyTS4p0P0oqFrmY+6qdssBKG6aRJUc9jRi
-    fVz+Q+zz5Gob+9YFkRuCyRZY0vtzS49OqhRGgvzyo6h17r9PL+SGk+ZnUv+k6u3ZzwaXjr
-    g5/VzAc+17Fh1kMdkR64h8wBtNEYP5t3qW4ILo70aYHGPsBUx3gHWlqJ6BFYW/g/Prtkz+
-    CTDL2yELO3We0uXtoa1Kan+bLZx4t02b2I+3hdNG5ec/dUTtJKh82qYsictFXANnlvayMN
-    QLiJxm3gMhpP76eVLw6Oa+jhJ9tqPYOLQdbOPwFUeUEbR+F7rpSysLj9x4D+2jpMCPXJ6A
-    r8DjjfGwTDwXi2GBDdK8A+wXtdMBlsd5eL8ZPgocOrxYm7t6eN2WUC3BCwCw0fpCH5CLhn
-    vWWZI+5btwj+2WFx1IDLWXlpwyHNv72e/JVkVpBVkyZ7b9KwFER4XdGYowaQ
-X-ME-Proxy: <xmx:k8Eha_Q1y_rppRUK28Eoz74mCwYYF2TgNYfjGYb5WS38vZTr_XHHtg>
-    <xmx:k8EhazHV6EwJQLXCqQDuHSelrrBvlXCI0JjUibg0g5iO1ooUVcPtZg>
-    <xmx:k8EhazgprBLLGrPhIfJVh4R_15oDZgv7NVN2_O2Eqg3kGJaefeA9gQ>
-    <xmx:k8Eha7_yIqliV5RQO8TQgSIydpN3tz-dMbZ0ei66I7eVZla1WbXcOQ>
-    <xmx:lMEha3TAqtk5uxI6NQFRO139gTWogWsV4sTeDX5yCLL91cJOS_kceslp>
-Feedback-ID: ibe7c40e9:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 06EB9780070; Tue, 15 Dec 2026 17:39:15 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cq3sLZmL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 125461F00936;
+	Tue, 15 Dec 2026 23:01:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797375675;
+	bh=cBb8oJEX4KFul0cUmxOUxQr8zBv6qnKbq3kUsSUKKD0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Cq3sLZmLZOeycio+WNZayUDd5vzke3hnLi10F7PnoeN1i/9P/oqINq9PAXRGsUghC
+	 k+AJQ+NlzzeXWY6oP4HoSqsD+1vQQPRe4qut1q+TDaeJFWsnuuMvRwIQdAKZFvpPJj
+	 kyfFs1bvc4750DSHqEsVK7Djuv9e4xKUrZOz01S1c3+znFzegoNMRiz0J4TpTmvgsL
+	 Qsmhv8mbXDapie9O/KR/DjzgAT1sngfqD/xMg4e1ajEglErWo7UR5NiTBSOsJrUiM3
+	 KlO1ybvOFw8bcFItYY3oCKn+rjDBnH5RLFsoeJjY7IG2SdnqQhHueK+ceqcDWv2Oks
+	 YwRI9n4GTMP/Q==
+From: Christian Brauner <brauner@kernel.org>
+To: Zizhen Liu <pointerliu@126.com>
+Cc: Christoph Hellwig <hch@lst.de>, "Darrick J . Wong" <djwong@kernel.org>, 
+ linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261212125131.1483327-1-pointerliu@126.com>
+References: <20261212125131.1483327-1-pointerliu@126.com>
+Subject: Re: [PATCH] iomap: don't read iocb->ki_pos after queueing a simple
+ direct read
+Message-Id: <20261216-selten-ewigkeit-filmt-5d79644bdf2d@brauner>
+Date: Wed, 16 Dec 2026 00:01:11 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -115,83 +60,43 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A5hSfy1xyA4-
-Date: Tue, 15 Dec 2026 17:38:54 -0500
-From: "Colin Walters" <walters@verbum.org>
-To: "Josef Bacik" <josef@bacik.io>,
- =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>
-Cc: "Christian Brauner" <brauner@kernel.org>,
- "Al Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
- "Jeff Layton" <jlayton@kernel.org>, "Chuck Lever" <cel@kernel.org>,
- "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi" <miklos@szeredi.hu>,
- "Aleksa Sarai" <aleksa@amutable.com>,
- "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
- "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
- "Andy Lutomirski" <luto@kernel.org>,
- =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- "Jens Axboe" <axboe@kernel.dk>, "Eric Dumazet" <eric.dumazet@gmail.com>,
- "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
- "Willem de Bruijn" <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
- "Simon Horman" <horms@kernel.org>, "Greg KH" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@gmail.com>,
- "linux-fsdevel@vger.kernel.org" <linux-fsdevel@vger.kernel.org>,
- linux-api@vger.kernel.org,
- "LSM List" <linux-security-module@vger.kernel.org>, netdev@vger.kernel.org,
- io-uring@vger.kernel.org,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Message-Id: <71d875d8-029a-4300-901a-3b97e23ef32a@app.fastmail.com>
-In-Reply-To: <1797349608.06d0fd44ccfeebdf@bacik.io>
-References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
- <ayFabYutgXp3UohF@google.com> <1797349608.06d0fd44ccfeebdf@bacik.io>
-Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-61706
 
+On Sat, 12 Dec 2026 20:51:31 +0800, Zizhen Liu wrote:
+> __iomap_dio_read_simple() should not access iocb after calling submit_bio()
+> on an asynchronous direct read because the simple direct I/O path holds no
+> submitter reference on the kiocb.
+> 
+> Currently, __iomap_dio_read_simple() calls submit_bio(bio) and then reads
+> iocb->ki_pos for trace_iomap_dio_rw_queued(), introduced by
+> commit 335d4b6201ac ("iomap: decouple simple direct I/O reads from
+> iomap_dio_rw") replacing iomi->pos with iocb->ki_pos. Once submit_bio()
+> is called, iomap_dio_simple_end_io() owns the kiocb and invokes
+> iocb->ki_complete(), where asynchronous in-kernel callers such as the LIO
+> fileio backend free the object embedding iocb, resulting in a slab
+> use-after-free read when the tracepoint is enabled. This is the same
+> bug class fixed in commit a63f17c4caca ("ext4: don't use the kiocb
+> after a direct read was queued").
+> 
+> [...]
 
+Applied to the vfs.fixes branch of the vfs/vfs.git tree.
+Patches in the vfs.fixes branch should appear in linux-next soon.
 
-On Tue, Dec 15, 2026, at 10:56 AM, Josef Bacik wrote:
-> On Tue, Dec 15, 2026 at 04:19:09PM +0100, G=C3=BCnther Noack wrote:
->> I assume that "mode" is considered part of flags here?  (Might be wor=
-th
->> mentioning)
->
-> You can only change that by opening the file again, and that's what
-> F_OFD_SEAL_REOPEN is for.
->
->> (a) Aspirationally, I wish it was possible for the child to seal the =
-file even
->>     further for its own use case, without that affecting the parent's=
- use.
->>     (Dropping the things that you can do yourself feels generally lik=
-e a good
->>     thing for sandboxing.)
->>
->> (b) How about programs that already do file descriptor sharing across=
- processes
->>     today?  Does that mean that they would now have a spooky sealing =
-interaction
->>     that they would need to fix by adding SEAL_SEAL?
->
-> Yeah, good point.  How about only letting the process that opened the =
-file
-> seal it, instead of everybody with the same uid?  Then a child can't b=
-reak its
-> parent's files anymore, and I can drop F_OFD_SEAL_SEAL.  For (a), it c=
-an open
-> the file again and seal that, unless it's a socket.
->
-> I'd put an id for the process into struct cred, so f_cred says who ope=
-ned the
-> file, and struct file doesn't have to grow again.
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-How about "transferring ownership" during this operation of the fd to th=
-e Linux kernel instead? The kernel verifies that it has the sole referen=
-ce before applying the seals, returning -EBUSY otherwise. During the ope=
-ration the fd would be temporarily invalid, but the number would remain =
-reserved.
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
-I can't imagine a use case where we need to support concurrent
-operations on the fd while sealing is in progress. This avoids pid/owner=
- checks entirely right?
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs.fixes
+
+[1/1] iomap: don't read iocb->ki_pos after queueing a simple direct read
+      https://git.kernel.org/vfs/vfs/c/b503d87d9804
 
