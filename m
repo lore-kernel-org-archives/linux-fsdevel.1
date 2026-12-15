@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351706;
-	b=qUoTLlZImatY68822LesGYAILKmTaxfTjCDQKUo4FDsPsLOEj52F0LWK4gLLgG/4uIFU
-	 t0I9M9ssUzei2nclLkru5fxjR1YRY5D7rHK43ZwdnfEcWNHpOjAAcjCO6g9OD0Tqamms5
-	 1w44tuyOEBjwfEm5DoZ+CVbFPreUt84FjVPpC/jiKcFbY3qpcrm/UOtxOdpzSRIsqjXME
-	 XWmt5KEGfsmySC77j1cRw3Hewv8BN6zg2ZwVsz2wCkQ2L2W8O5R7rPa1zJfcaVk2ebGjD
-	 1/MVTyOPEESu+12iXDUeP3Brrok1LS2qEee2TaPx/m5j+g/l3m0f9dimilkckUF540g==
+	t=1797351708;
+	b=WY/JvdCrqaeMt47YznagxJ435LhRWWQ1NveqPmXBwtGEFpwH9p8tl5hjduQMnc7WjGTb
+	 dEdZvoLtUjIVAisOCW3JURjHWzL+7wPEqQpsoxdOsJmsc3NHl607rDi67kh/TThatoNvE
+	 6EXQQ7RswC1NZ1ZH2Hqt6shcIUZcfNLRHFhuQ+SdPWj5fMMMCrE61QjD8P2BsXVz6PzsY
+	 FRFSeuwMX22hfBHP2buTB6d5tyk+BAwSN8XiJOvBwdkkhPPZQAowEQnCiZuLTGosn/dLg
+	 DeoLVyVwSLPwfeOLsfmzswDpjXVT57+PydYyun01Xu1AGRX8AmETD/+ZRZzSh3pSebQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351706;
-	h=Received:DKIM-Signature:From:To:In-Reply-To:References:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351708;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=6+YQM5I6TtxgWQFpcnUi45IpFI+h4t61J0hki30Rl18=;
-	b=eThVb2hQcNXdR/o4f+YVhx50EBso4TJb/YJ/aac2PDAiM6HMN+doMfhjQO5wuA1xlJAs
-	 +E0sUGhUh61Q/lsnVgBKKVYK1k3PEqaoOwpO0PaDXapmWldM6B1+4h8M6M1lOdr+72nC4
-	 c5YwpeiDNTBYuiEJeG5sS4AoR0zqT/TApFHVyvowfXMxAwisptpt4fcpt0DvMgLkRZFFT
-	 Thy6izHHelkxePexAa/ZnYlxHW9pV6wuzOQeo22DE8gdPMqXVnR4iHOMQlWQozHhEBCkk
-	 KszfjXg0UIatxJRDsDy0WHalQLK3K7+HnhIYZFS5FnjOtrZ9TO4VizvLRB7JfH0ei7A==
+	bh=Crh0+qODbkdcz2cflSfAy06ZBJcft/OrbPv/rB/dY48=;
+	b=Tzhy22c/YPmBk55qU+/VmrxdJxu0vAI//BLQ+ZKam3s3HHHQagUqFZpt6wNV8YuBY75r
+	 5gXEKbVd7VSzu1AHNPPoi90scnAYwRAeGIHzYCJB5mmJ4UZEt8llWpTcRFnYlhl/gM2TM
+	 48GgPITFXMwBqS0x+IzMfMzq8uw1e3pIlMRVPutS3Q8TqrZ7CWpYnA8KhzKwK7xQ8L3Ao
+	 JRDOAN3Qlo9/H7rK14epP///dgGfya/rQ5Qislc0PgcQ5H7tiBNjzaz2fTG/TZlVXWyLz
+	 wTsSfKagHoBdQCVD6NfFtwgf302Dfpul2tyG0TH7yHW2ve9ArN9bnPXLXZX8bvEnh0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkVTwmsY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ctCH/K0Y";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9571606A31D;
-	Tue, 15 Dec 2026 16:21:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D5F5606A324;
+	Tue, 15 Dec 2026 16:21:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkVTwmsY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F1101F00936;
-	Tue, 15 Dec 2026 16:21:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ctCH/K0Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2E1A1F00936;
+	Tue, 15 Dec 2026 16:21:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797351706;
-	bh=6+YQM5I6TtxgWQFpcnUi45IpFI+h4t61J0hki30Rl18=;
-	h=From:To:In-Reply-To:References:Subject:Date;
-	b=AkVTwmsYuxsiFO52Juqahb/lGJ9nnnAP2J6Hw3JtGl7QlLqinNLOx0Q/5t57KQzBe
-	 PcNxUdImeYrBGgjUiq0dBihEWSFTXRiHpOsR0rQoAOwBcb7qivCIyiYTzgUv4aOqCi
-	 STr363/g/f3V/LS8hLuHnXmXsLRycq6uNv2G3LKfM6cEJN7kGEMxJfPTNo9qRrsTxJ
-	 UyiO11UkPjsTC7NiqBHgH+eng7h3D1dgMczKHLwNSPVli8ohAcrQwGwitSgXSA4aZ+
-	 ltCnRtwRTCwro+T+qlW0lazWbu+9QP+SBtBwlqkpOmfxJht+hb2pN0rJ3FQLl8LcnQ
-	 ktJ1ryD0g/vfA==
+	s=k20260515; t=1797351708;
+	bh=Crh0+qODbkdcz2cflSfAy06ZBJcft/OrbPv/rB/dY48=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ctCH/K0YRAlQaGV1Mu05xJq0t8L18URgiE//ysb+nSbNDrzpHygp1IGj2CkctaVgj
+	 URphlg794q3+3va9cdgSlljDlVF7CvZBkSlntshUJALCzNxqXyzhTFbSJPxUNPQGNA
+	 Vb8rMTkq662TuDgmqNDxW5PhVFoS84jGWahFO4f9HZQ3Ntzd7k2tz6i+hFIrUe7IAr
+	 3kHFSLIKFwTRJA0NCZVdAEzMTOulpIWQLBV7cysqZdDbIl9r1zvoyn6C+MjFamgUHt
+	 yYfsU6Cie3HCy2VGEWwtA2WFtfPms1pybG1t+EA4A9KdYTz2L/oiaCHvIn449oDbHm
+	 n48dkcRn57Dcw==
 From: Christian Brauner <brauner@kernel.org>
-To: linux-btrfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- linux-xfs@vger.kernel.org, Qu Wenruo <wqu@suse.com>
-In-Reply-To: <cover.1796980162.git.wqu@suse.com>
-References: <cover.1796980162.git.wqu@suse.com>
-Subject: Re: (subset) [PATCH v4 0/2] btrfs: always bounce direct reads for
- inodes with data checksum
-Message-Id: <20261215-kursrutsch-zumutbar-dabei-6431ed3095aa@brauner>
-Date: Tue, 15 Dec 2026 17:21:43 +0100
+To: Josef Bacik <josef@bacik.io>
+Cc: Oleg Nesterov <oleg@redhat.com>, Jan Kara <jack@suse.cz>, 
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261211-b4-pidfs-ppid-v1-1-222cf81f958f@bacik.io>
+References: <20261211-b4-pidfs-ppid-v1-1-222cf81f958f@bacik.io>
+Subject: Re: [PATCH] pidfs: don't report ppid 0 for a task being reaped
+Message-Id: <20261215-blutzellen-herunter-latzhose-d9edfa7eebf4@brauner>
+Date: Tue, 15 Dec 2026 17:21:46 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -62,16 +62,14 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-79e7b
 
-On Fri, 11 Dec 2026 19:45:06 +1030, Qu Wenruo wrote:
-> [CHANGELOG]
-> v4:
-> - Simplify the fix in iomap_ioend_unbounce()
->   Follow Christoph's advice, with a minor change: only call
->   bio_iter_iovec() after checking to.bi_size.
+On Fri, 11 Dec 2026 11:18:20 -0500, Josef Bacik wrote:
+> On arm64 PIDFD_GET_INFO can succeed with a ppid of 0 for a task that is
+> being reaped.
 > 
-> - Rebased to the latest btrfs/for-next branch
->   There is a minor conflict related to the recent direct write extent
->   size change.
+> __change_pid() takes the task off the list of its pid and then clears
+> ->thread_pid.  The ppid reads as 0 once that is NULL.  But nothing orders
+> the two stores or the two loads, so pidfs_task_owns_pid() can still find
+> the task on the list, and then we don't start over.
 > 
 > [...]
 
@@ -90,6 +88,6 @@ trailer updates or similar. If in doubt, please check the listed branch.
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
 branch: vfs.fixes
 
-[1/2] iomap: don't rely on bi_vcnt when copying back bounced reads
-      https://git.kernel.org/vfs/vfs/c/3562b8643749
+[1/1] pidfs: don't report ppid 0 for a task being reaped
+      https://git.kernel.org/vfs/vfs/c/49949c2d3acc
 
