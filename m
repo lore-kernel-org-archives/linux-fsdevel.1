@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797297421;
-	b=MBfLHkyQ9hzTOo0vzO2iaywpirwSgRy654CR5+75Wj9pL8h5s5T+tAbOUdLfVWehdNvB
-	 kz/0t3Mab/n+56ZP+y+lavBU51mvt1MdlxqQp7B3PmgZ+2Ob9JQtKD7Ef3BDEBqgl7BA0
-	 i9ZcMUWQmWXXUZoFsFshhguWPKhFYbTq6RZzw3gzPQ7W4RKGIZLO7ljccY4WGlljHB59B
-	 4a2tF5jYEuiHcnLPhngzRJh8Jg23UZutKF7FxAnXjL4bcn8ZuLDOP8tggF3uEtWXOCwNu
-	 35/EePPdp3shmKKZKIddv4zLNHuMdhTLjWCk4OOs9eE2bwE2Do1GSKRxjwT8rXtv//w==
+	t=1797297486;
+	b=xsXLaYifFUOKapkpaseTGuuJI2f0VJ4eudlnBHRohyd2Z8OJG3HIedA8ilJxEaIYc4yC
+	 bJOYFG3oKGFSta0ReJT7Jd+VIXPYZmEl8V/N8beNEObmftYs51pSQyi0anXDjmzcNovHv
+	 VBcYyr4xPmdOBqpAfPRCQW629QTWCwnRDFhmdlztcJTn3ikbPcQ+/77SeYuWFAo09Zm2C
+	 r6z5BbOWiYviJO8SVgyHDrCOAs5kpdIsuJcpFGP22UdmFyWRLsNcUmhrAKVLFmKCFd6MH
+	 hK+ROwqnYm3ZSRhZbQ3zJ4JBQ/mBT1GPdJE/uqtGI/s+lTgFq77kyxdlv3LuC7R+RSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297486;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=9pyVcxQGLJMr0LoZzcNf6lhBUnzqTs2hPQR+pSz33JI=;
-	b=QXzvH/f+L7fDKvKu3MuLj37eMR7Qeo+V3sYis9af0Tcgfejqlj5f/ZMc4rZwdwwVJSdj
-	 L0mwVfAMxVzk92DWRZsKQqRmKeGWbAGtYBvSix1Mz4CmAWParBdHn9LAxu+PBSXSy0Ssd
-	 HBs8OU7Ka/7/JeurtV5ETukOY45Fy91DNXIPR5NihM+Uc6jE/1ytzfRJPrWqFQEcKKguc
-	 OcO/Gb9byNSv4dApwskH9vg7VGOb13aya3JsmnNfwV1y+a+VwRLNJmcenw9n+eAs8hQzG
-	 g3aKZOi1Pyoq5cUI6G4grYx5nAfKb2MosXEvR9mTQY0F0Hhh56iUPsGrLv3D2/G22Uw==
+	bh=iwkCOS6Tlh9iNNOg/RYfNn0/oAN5RrvxazcADRDFY4c=;
+	b=q6hAoPtY/w81+XBl8JaR93m0x+beNz3IWSzLjQGz+NHObl9sdaAxYRR2Qig7nRHpF9Db
+	 MXXH1LgNGpsVqYeEtCN2Y8yZ+2LIsu+46dwtpfq2xVkM9yvK9UxfQrh1nPCEY7rVpMPrW
+	 dJjVgCTjUAuB7oaJevEzf34lLEPU6w/oc/kAAJPbyjYs4IAQPosy5ubzE+PAxCm4MkYBG
+	 i/9HMpGb120F5YsYOH11/Vu0K9mGpVpyE6RK8enfcwqFAYnpSwWdClttbidOSWwI+j0ug
+	 W9dtQHKESY5c6WUcxTDa84EVZHVZDvMKhyVNC+zixaf0yce51T7RxfsPY1gccnkGpXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Wle14pYd;
-	arc=none smtp.remote-ip=109.224.244.25
-Received: from mail-24425.protonmail.ch (mail-24425.protonmail.ch [109.224.244.25])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=nnix56md6zh4jjavubu4q34jam.protonmail2 header.b=FCYuuaL8;
+	arc=none smtp.remote-ip=185.70.43.25
+Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1274606A31D
-	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 01:17:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1274606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088C1606A322
+	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 01:18:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 088C1606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Wle14pYd
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=nnix56md6zh4jjavubu4q34jam.protonmail2 header.b=FCYuuaL8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797297418; x=1797556618;
-	bh=9pyVcxQGLJMr0LoZzcNf6lhBUnzqTs2hPQR+pSz33JI=;
+	s=nnix56md6zh4jjavubu4q34jam.protonmail2; t=1797297484;
+	x=1797556684; bh=iwkCOS6Tlh9iNNOg/RYfNn0/oAN5RrvxazcADRDFY4c=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=Wle14pYdFTR4qgs/4E1OuHF+UPVwVzXku7Y5oFYpx+pcarb6AYUNdOJ+efxKwL9iP
-	 d3Y1uTTFdaQcit6bDQjhaGd8aDXM5ucBQqbSf+mIkXZN827humaoTpUNQzLmHw56aF
-	 LTSnZgXjms4DkuGUkT/ygfcwBdwLcZ2kpmFvsIxShBAxksWIZY5q0IF01lcCu/vLvf
-	 5N48exeyscvwE2vBjAkGvpmCJxgfMAx/5o0iADwgbIi0J0B4G2tPYjEcY86wXeE3im
-	 1PGjnF8wR/66hqnF6N4WSpv9+sfIa30FPe3MLgYNR4cFqDozr0gvRHur57KN1qq9xH
-	 49VUYriXm1DEw==
-Date: Tue, 15 Dec 2026 01:16:51 +0000
+	b=FCYuuaL8Ul6SdxG/vEIL9KMqUdRgIWxNS2jtTU2bepzjeWwkQZhiJwA14xwb33H3Z
+	 Zp78LeDv5O5TGtBm7yxOAOKpI6VuSp2zku3V4/QVHLOYbLh4U1d+kn2g69hzGHJTu7
+	 bug9ua/sAKG/irBN2P/6i10+Cp27VK3uyzGvMxdaXpGOhtJ6aznz3A6QJuOHicckW7
+	 XqN0InoMhIQltq8Gump0G52M/oW1PwywROw/wutQPHyWnn5LhJAID5FY3/AeL6fsjE
+	 DMPEoqftDD9hyFwqVtw/t9Jv1Km/dGcvdW+zz6zxK5DkJ2TL2nMLR+E/kAslvpvgLz
+	 q3YogTb9dlU0A==
+Date: Tue, 15 Dec 2026 01:18:00 +0000
 To: liubaolin <liubaolin12138@163.com>
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v9 13/18] ntfs: zero a write fault's new cluster before the runlist shows it
-Message-ID: <179729739995.1263229.8546643500075211404.b4-reply@b4>
-In-Reply-To: <ac9b6f2b-9edb-42d4-9a27-d22b2b65a44b@163.com>
-References: <20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me> <20261211-b4-ntfs-delalloc-fixes-v9-13-989a44664d2d@proton.me> <ac9b6f2b-9edb-42d4-9a27-d22b2b65a44b@163.com>
+Subject: Re: [PATCH v9 16/18] ntfs: write through the page cache when direct I/O hits a hole
+Message-ID: <179729747704.1294763.6544279161872705338.b4-reply@b4>
+In-Reply-To: <fe5dbec7-e870-4da8-93a2-7078ee17cc00@163.com>
+References: <20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me> <20261211-b4-ntfs-delalloc-fixes-v9-16-989a44664d2d@proton.me> <fe5dbec7-e870-4da8-93a2-7078ee17cc00@163.com>
 Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: 7fa0fc3f1ac26202681537b4661e181b6626f76c
+X-Pm-Message-ID: 954200b0c2843fb7553dc4cbc96ec0b6ab2b3d2b
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -69,19 +69,9 @@ Content-Transfer-Encoding: quoted-printable
 
 Hi Baolin,
 
-I agree, and I prefer a separate patch too. I reproduced the bug with
-dm-flakey. Without the patch, when every write fails while fallocate()
-fills a hole of 896 KiB, fallocate() returns EIO, and the whole hole
-then reads back data from a deleted file, even after a remount.
-
-The patch passes zero_new =3D true and drops the later
-ntfs_dio_zero_range(), as you suggested. The zeroing now runs under
-mrec_lock and the runlist lock, so the patch fills a large hole in steps
-of at most 16 MiB, the limit writeback uses for one mapping. I sent
-it on top of v10 with your Reported-by tag:
-
-https://lore.kernel.org/all/20261215-ntfs-fallocate-zero-v1-1-6f331bc982b8@=
-proton.me/
+You are right, the check above returns -EAGAIN for such a write under
+the same hold of the lock. v10 returns -ENOTBLK there and has a new
+comment.
 
 Thanks,
 Ernest
