@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797373254;
-	b=SaEXXxLpg73xTMds4IGEPMEN824xdwdhqX+oFtM4I9rydj60afOmCwgYfyNT4fXDVs0q
-	 vKVI3DkJem/wK5js2pqu9hthzRJxOKTRazU4KXO0grwSW+qlPfthzxioJUvJKxeXvnkRe
-	 HBWm8YJU3ATa403GxZpQGGqymzawDcQf9yLgx/nLFKBHRX27VcDvlUflm7bRpOmk1FFcq
-	 dk/T46/Q0CSRljZhMIAnX9jD9i7mxxewgM9yPpDZOaZcgoil8FxeyjRxwHdmWNGFUId/W
-	 LHrhHcWJ5Y2G2grBrkmgz600gwV4OCcLlemBeG5ZcBVRyC0kmLoLUgbLkkmOfIG/9vg==
+	t=1797373284;
+	b=hhAFPnwlMzypYa4lKUGnzfPjNMTSo7F2EGYY1t484z/ni3SjDqIK4zlw+ndkL8HvlGNd
+	 R/KXapG8yws+6XnrQV89hAF3KGviGbOSJSLPs+fpT4UmAaNHRc/PzA7hZH9sKKp+WhjOP
+	 huE6qfJwF8393td1G9aw4RKCbwUXai4uKt9+jr2LMgjQUEqzEXEb6FHLFQZ44OL+Owy1Z
+	 t9eBwWwQfn9mFyk2g0GVfZK/EkgviIStuepCssFcHRUIfT/vYjuZW7w/z8EK/lGMTcfGB
+	 kl/F6YhUi3v6rsVNMcIOyYNrGvvkv9sXdZvEY+fIMQwbjwn376EGdM4k1MwSFf1DFDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797373254;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797373284;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=T0dRMiM1WUQG8LuvxrhIp1iPo+/8Mi3PV5Jeaz1whYo=;
-	b=TDn8SIXmMIryycJ86/fIRP8O+4XhRm7D7h5VNUdPjIIpljRkfLd9gKZ3ZkiwsoRke4ws
-	 hVmwWdNefqh86kSxtkeWefMDBeT7vpAFtonc5qv4T/fpQUO4QQp6631AR1qFBG2UpROXc
-	 /yp7IZPOub4aUTrGXrsY1itNmU6r8qrzJ4CAzfpqJTnBYoR3PbZX1+4671OsXUY1qDbNS
-	 kO8E1jL6iEv0PuVWEJQ30jUZNIS2eU1QK7kc/REUpu5Eg5p5u7y8zWr7m6SpAEkrMHg18
-	 rE0fKx/ps2Czj6NpN58n8GxCR6Xw/ZJRuvlkmSkwh9qpHNq1HInGaHx8v/cwhjW/HIA==
+	bh=MT2yLXrLnyGVGokIP3E3RQynAoh3+Ff6AJ7w7L/7wNk=;
+	b=TkoFY/FUScmAhaJShGFc8+vDluBes3m/fbXq3SyUDQSj3sCrqBcJDrycPwusryEW3ZMM
+	 fX1dGUO61lwFTYQ6Ozl+ASwZ/lmgodqyK89akb7NZbcGhgtaDlQt6Ptu70Awv7ipGxlDA
+	 NlFF/+XQvKMUXKc3W0YAjO7dzwHFz/hzMccTvXwKp3sOh8iMeQKjpQo7y8ZzGq924IgmR
+	 ALKh9uhj/NFKrrUjdZeT3lK4TmBXlYmHsL35ovHKS4rK7qfg6PI9JD7Izeva73CZeXmcu
+	 apb4zycJMAfy74fOHluCN81KJO4CH0KS8XMsOvNEu8OYAgAUlqn75Le5xMTmGRK3NfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWh+y8aU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=haoJjshC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E0B606A31D;
-	Tue, 15 Dec 2026 22:20:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3B9606A31D
+	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 22:21:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWh+y8aU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F9901F00936;
-	Tue, 15 Dec 2026 22:20:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=haoJjshC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336231F00936;
+	Tue, 15 Dec 2026 22:21:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797373253;
-	bh=T0dRMiM1WUQG8LuvxrhIp1iPo+/8Mi3PV5Jeaz1whYo=;
+	s=k20260515; t=1797373284;
+	bh=MT2yLXrLnyGVGokIP3E3RQynAoh3+Ff6AJ7w7L/7wNk=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=NWh+y8aUD5xiLB+7O2llMv8eZLfGpbCGsBgypccpdduzrnzPDC7joh9oaldIAK7GN
-	 2JahW5e+XNbiqYp0p5ifZ2mb+bXDvFTNbwntPCA49M4aFPaEGTG+R1lsiRBuDolRAk
-	 mNzEn/1Y9qCDsKvw8eYVjkQEr+aVHgkm+u6WtcCRo8PSJ63roGLcGNv4n7L8/5ZE4e
-	 P7/75iYRWeEx0cPvMDMEKXLDXIL1DJw8tSARN800xTia5KHHjoHfb0P0Q61yAfd+7a
-	 hozZcDgllKDzWSIV372yNZUahOBXu4t7xoL8ijHvTuTFwj1jHiIb9YKuj6qRqXv/ux
-	 I+6CqkR9VFF6Q==
+	b=haoJjshC75Pn+wNzujRKkXBYwlpPszLJHiOjiYhw9oZ2CJOMFHL6yFtEFXTgGsmen
+	 p+8YqjMvXdxyOLB2K1OGdKxSTKDQBdUkyO2ynnn1jaeeyOg2urO5VQ/aOZ4uJXyIuO
+	 290rT54G5LTHKF2/OknfUEJbKaZK54+9Nw+V2NfJBkth/QdSSksq0W+FpcFHzpGua9
+	 hHaMI8EpHFlHMZsa3Z1lRbn9NFi0jRtcbA4QHKZp2+i6xO3DvCAWovmmEspbX4rFVk
+	 KegNAIRRIP3lvpGPcVWxXYZBMcwdviWke9abjW81zkOJzsi0NHaVU8QhSqCl1likXt
+	 w/pJDXQnHRUmA==
 From: Christian Brauner <brauner@kernel.org>
-To: Kelvin Zhang <zhangkelvin@google.com>
-Cc: linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org
-In-Reply-To: <20261210213222.490217-1-zhangkelvin@google.com>
-References: <20261210213222.490217-1-zhangkelvin@google.com>
-Subject: Re: [PATCH] iomap: mark iomap_folio_state allocations as
- __GFP_RECLAIMABLE
-Message-Id: <20261215-pilzbefall-leitsatz-bergregion-13dd47222b1d@brauner>
-Date: Tue, 15 Dec 2026 23:20:51 +0100
+To: Benjamin LaHaise <bcrl@kvack.org>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: linux-aio@kvack.org, linux-fsdevel@vger.kernel.org
+In-Reply-To: <20261214-feat-aio-kill-reqs-early-v1-1-927b7ae7d7d5@linux.dev>
+References: <20261214-feat-aio-kill-reqs-early-v1-1-927b7ae7d7d5@linux.dev>
+Subject: Re: [PATCH] aio: overlap the grace periods of the kioctx refcounts
+Message-Id: <20261215-rufnummer-amnesie-stollen-c3326267a4e4@brauner>
+Date: Tue, 15 Dec 2026 23:21:21 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -62,19 +63,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-61706
 
-On Thu, 10 Dec 2026 13:32:22 -0800, Kelvin Zhang wrote:
-> ifs_alloc() allocates per-folio struct iomap_folio_state metadata when
-> the filesystem block size is smaller than the folio size (such as 4KB
-> blocks on 16KB-page kernels or large folios). Because its lifetime is
-> tied to the reclaimable page cache folio and freed via ifs_free() on
-> folio release, allocating it without __GFP_RECLAIMABLE mixes
-> reclaimable metadata into unmovable slabs and pageblocks, inflates
-> SUnreclaim, and undercounts MemAvailable.
+On Mon, 14 Dec 2026 05:54:54 -0500, Qiliang Yuan wrote:
+> io_destroy() and exit_aio() tear a kioctx down through two percpu
+> refcounts. kill_ioctx() kills ctx->users; once that drops to zero,
+> free_ioctx_users() cancels the remaining requests and kills ctx->reqs,
+> whose release wakes the waiter. LVM tools set up and destroy a libaio
+> context in every command.
+> 
+> Killing a percpu_ref waits for an RCU grace period before the release
+> callback can run, and ctx->reqs is only killed from the release of
+> ctx->users. io_destroy() and the exit of a process with a live context
+> thus wait for two grace periods back to back.
 > 
 > [...]
 
-Applied to the vfs-7.5.iomap branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.iomap branch should appear in linux-next soon.
+Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.misc branch should appear in linux-next soon.
 
 Please report any outstanding bugs that were missed during review in a
 new review to the original patch series allowing us to drop it.
@@ -86,8 +90,8 @@ Note that commit hashes shown below are subject to change due to rebase,
 trailer updates or similar. If in doubt, please check the listed branch.
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.iomap
+branch: vfs-7.5.misc
 
-[1/1] iomap: mark iomap_folio_state allocations as __GFP_RECLAIMABLE
-      https://git.kernel.org/vfs/vfs/c/2b2e2103461c
+[1/1] aio: overlap the grace periods of the kioctx refcounts
+      https://git.kernel.org/vfs/vfs/c/2415fbf8ddc2
 
