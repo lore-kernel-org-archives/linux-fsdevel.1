@@ -1,98 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.121
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797359664;
-	b=kDwHueP22a5YsuRR+4hXbUh/WVSSUQiARedme9m3FZJLO1ezqqNoGH50dxJNMgXEepCe
-	 TId9hL3EsopH0mxn9Rrg0p9QsnEBBt4XscANj6oKvW0Qh9hg2gb1fQu1tARHn4QWEup1T
-	 2leHVvnH7B4SRg+ZIBxbShQ/iLXuIXkNFjgkYMp0Md07GNltCXf+PEDSK5VuFw1/qae2O
-	 AY88Kzgx+VerWZZOva71+nck9+eujZOCsVClQ24Cl359ljbWUaRT01nBkRiG+ls6OMk3g
-	 I+XsP6kyi+uVjUSvT9OyYAtmcKydcZIAXIGdqahtzcwMctJ5lqBgaCAjEqAHL/ZjR6Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359664;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=b16rsuUGMyEPTkVASBG2hkRyEyh6s0968yPW6Dlc84g=;
-	b=XrPAJSetU1t/PLCghD0Z+coQwigdiJhF82uZC/AE69BFUGX4Pj7djNWou4Z4rOLrHzUG
-	 i/02XqqFWyzxK1jYVoNHpgl3G62ucEQdmfVYdh43MAedfIGXdbGTE5BnlotQe+cVCm5TU
-	 0noI6AHucITxB62xrQtEW42sPwG27STSEi6sbpD+WvU3+RA6IdlnADOHjfyCpZpJ0jxtH
-	 YOYBQLTdot7d+nKwcs4cI3SLF2J8+wd2rYRVD9ek4VasciktBHSbZhRmzohIoMsyyOIET
-	 kZpQiu59S9JfGuQ42Ywh6EYpUR3d32t8c9b7CnYINssgokcdnO3TBmn7fez51IXDsvA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=21sw.us;
-	spf=pass smtp.mailfrom=21sw.us;
-	dkim=pass header.d=21sw.us header.i=@21sw.us header.a=rsa-sha256 header.s=selector1 header.b="o/kGfevk";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.121
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11022121.outbound.protection.outlook.com [40.107.200.121])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.132
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797360571;
+	b=k9hpSIVMoYF/HseWn8QJOePiIcxXI3CvV/8YIiiXG1HCK6oPLaMTYJfTuB/xGIkAmTQs
+	 IvBF8REfkh0HulI5wrQ57bG+j2ofk0cZjDamWRQzUTB/FU6x4JxCIcRzRTkhOO6suV7P4
+	 lsEl0+6TcR2NjVINC+XNUIeDZcGbKbkpCvk6d9Ndh5JSrVjSuhQNyhCYfgzCPAbycFTUr
+	 5zHdvRqUV+pdMOuca8JM3oEzaiQ3GJCmlW9bCCitIXI/tCxpl3rQgJmKGYrF7ierETseN
+	 xk6bidVYzH2q6JgLVYOy4seGg6onO1dLF1/S9TE7W5tRKAIn0HVYe9MeclL1TAmq+tw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360571;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KNYtuobKdzz/xFYG/tvHY8UtHcC/zHXWNUbIUJ7pmuc=;
+	b=QrwvN1bnkLVUXtugsU2LNLD70vtrVPiG12A7gzyrqEh8iHIXvGqQVJV+vBfZSrYON7Rl
+	 2Tfx+DRiP2blwQLsbz0ffAKwMGXbSoIStfE80104t3mdifbEvuiOJOimb9Im5/VONrtem
+	 m8GywKe88VvOXZKGVeYXw2iWhgGO/DgmItIm+qx9CY3XDAmAvd6GT3bkl0sNj/Da6uHAS
+	 gc2PL1PYVYen/3NC+nkboz1S2pgJdguumm8gYuVldfvRAC3dekdyxIraegpgKVZ1eTVPw
+	 DPtcjRhyH0J930PWC57fxk4qt1j5+YFZsloZS4TS4ya8uKCJFnGIMJjR3lxT2JEbGzg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="BqT/V025";
+	arc=none smtp.remote-ip=91.218.175.132
+Received: from mta0.migadu.com (out-132.mta0.migadu.com [91.218.175.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 383D3606A69C;
-	Tue, 15 Dec 2026 18:34:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 383D3606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=21sw.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=21sw.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C91F6606A32C
+	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 18:49:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C91F6606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=21sw.us header.i=@21sw.us header.a=rsa-sha256 header.s=selector1 header.b=o/kGfevk
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oIwwJFA3Athhu0c9LCNrKotcO3D14t7ElMWWkbVt2EhY2pyt48lNyVdJzylcVrrIePpSzWSD5ID28VqgcDYHhBII2LITcsN1OoKJo0yoiE/3iWFWKIK9RBOJ/oMcUihkPgCG5O51qu982OiedpWvDzz7J//tHzi1Kkfh1+8M5/fo5BnIvnRgkKHT39OPf8YMi0qz2Tw6QILgGjagAGr0AL1DIBpsc047c61/4rEzkMhBVOlQnEeYmgSm2WSiTp1en0IT1WQ/AfKjCEoXaKivTL6ycDvF37PqFl1n+V0Orr5Rya1fNVIuwx4jKeMd6r4exBgSsQrHxP7tSJqKFagY4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=b16rsuUGMyEPTkVASBG2hkRyEyh6s0968yPW6Dlc84g=;
- b=wnsfntfOR7NzwFtikc2O/T7X7VaDCOFj5SufmjxOrEIoo5g7fIhQ0Ylw86Q24hlbjwN5xe5Kn97PV13ejXJ1+ZVQnecJnMKzLHSpcACucqgOWs25b1jXtHhQhafT7kVfdAct56IEOWBOnIjM5CWsiyWm6qKrH+lmpHYQOvkHiFcyayxWSL7NeFYu50VCgJnuE0/+HClBilT6yaJjA2OriXMLyv5Hu0V50hMvHXcXMpBVI7o5RO/ST+LoTqXPWRGiRMCudx4plTg8WB4pm5TpOWjcxM2mb+nuvSHnc6rEh2jLVmK7SM0QT3dHxvDRdyqe+38r1DOu48DfhpIijoCq8w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=21sw.us; dmarc=pass action=none header.from=21sw.us; dkim=pass
- header.d=21sw.us; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=21sw.us; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=b16rsuUGMyEPTkVASBG2hkRyEyh6s0968yPW6Dlc84g=;
- b=o/kGfevkO27b4oMuTNR9Og2jLeu/QM3T4VxdVDl9QhazH8x3fuYQE4pA8Eip3hYmlSj1tr6Di7uyGAJ9bpUMCyYbDiJM2nrsU9PQwYXNsfvtIFHtPtvzDb0f43jzT7PJQ0qww/n/+s4uk5Ief7KxURRh4tuaOrCkaurXuhIZCZ1VEU6ggNMYmHayXaZXMeBsgu1x9RYst2HveQVVRxD3wX+rku131WKHRLSmBo1QHR4GDc718iacLKAaM4eLs2SliDQs9dNNGxJ32jfY+xvga3JRHx41q4HYcdawF9DYUemXPSWG1wwekXuLIw232uaCll4CeOCJ2cDnUBOXXNR1Fw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=21sw.us;
-Received: from SA1PR22MB4335.namprd22.prod.outlook.com (2603:10b6:806:386::16)
- by DM3PPFC410516CC.namprd22.prod.outlook.com (2603:10b6:f:fc00::e47) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Tue, 15 Dec
- 2026 18:34:19 +0000
-Received: from SA1PR22MB4335.namprd22.prod.outlook.com
- ([fe80::6342:9aa2:333e:ce13]) by SA1PR22MB4335.namprd22.prod.outlook.com
- ([fe80::6342:9aa2:333e:ce13%5]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
- 18:34:19 +0000
-From: John Day <jday@21sw.us>
-To: stable@vger.kernel.org
-Cc: majortomtosourcecontrol@gmail.com,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
-	Josef Bacik <jbacik@fb.com>,
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>,
-	Sasha Levin <sashal@kernel.org>,
-	Julian Sun <sunjunchao@bytedance.com>
-Subject: [PATCH 6.12.y 2/2] fs: avoid repeated scans in evict_inodes()
-Date: Tue, 15 Dec 2026 10:34:06 -0800
-Message-ID: <20261215183406.4039478-3-jday@21sw.us>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215183406.4039478-1-jday@21sw.us>
-References: <20261215183406.4039478-1-jday@21sw.us>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: BL1P223CA0005.NAMP223.PROD.OUTLOOK.COM
- (2603:10b6:208:2c4::10) To SA1PR22MB4335.namprd22.prod.outlook.com
- (2603:10b6:806:386::16)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BqT/V025
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=tkPZM8jYzpETnWE+9DgaRbSF9ttsduHbTh2VB/yN0BQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797360569; v=1; x=1797965369;
+ b=BqT/V025CHrEATFaoG5ypjH237dsQlg7lCow/sTvM/tpJpzChr9ragaHfHckoxAyLd3kbmbw
+ rJrLtUuNyaRj7bW7v3WY9g37dCtaSkv+72RlYhBNCwjA8L//KgcLCeWDD8XiH00nqbHbTlg7LoS
+ tRl/emYBzaIKUBKtmm5l/src=
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 62ff0bc1d206a7b8;
+	Tue, 15 Dec 2026 18:49:26 +0000
+X-Mizu-Trace-ID: 62ff0bc1d206a7b8
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9527b084-2764-42aa-b4be-f56e62e0daef@linux.dev>
+Date: Tue, 15 Dec 2026 10:49:08 -0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -102,165 +58,196 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR22MB4335:EE_|DM3PPFC410516CC:EE_
-X-MS-Office365-Filtering-Correlation-Id: 77e51f93-d531-4686-0b2b-08df5ada07f3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|19092799006|23010399003|1800799024|366016|6133799003|261022105027099003|261021121427099003|261021123027099003|261022075727099003|261009223027099003|3023799007|18002099003|22082099003|80162021|56012099006|261026121527099003|261028144727099003|261026140227099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	zd4KG6HaCqceaXEHekfNrEdOsZG8KnrFlBulVmu5aJ6LpvXwjmW2k1u22dEG2f+z5l43dhm22OCEr85xa5V5nX+ME8n6IAKeqF4ekPaOkiwIpLVTdCpEDrAnR4NqvW8Wpru+1LOJ8YBNIZW9BPd0IfK//31asdfWAEdvPBFiC6ppHLD1PL2oNASgsk2be6s6niWp4CvXxIlJ7/qFTBPSdUqF2LjhPNsmNWIUTMHkP92iGE7g2FQdYA7F452ouI4kVrcslYZtVKGsAPx537UKtC904mAboNR/o2UcFEJYxuu+woC40o9Gu7KJHWojbjgy5N2hVEG2Tk7u+qHlZL5SG+hPhUnEZf9xcdd2zuhnr8PNE2uhnJf/NzgJrAYoUKBiul0ZwEJHOYxEvBM/jgJPDL5P+l/AR7qA/kI6/ffW3hRs4JzSwqbvVJXjLCk9eL9wSjoCpDBwozKYLPeTP/1y4y5dBhpC0TjuxXGEfRMZF/rZAuhqqDjJw4zpCVeo4eTnFzsOH8ZUqPl8aJfBw6JcyV7p4m4/nRJ3gYSbrxQct8NRClGjo9OOCjesRyQtQ9YHgci1X33Dw2miASzLHd44IO5+RFCaySBbKsKdtr212qXXARfhgrPSIiwZNtDAKxD2P3aH59oQpJWkZ6nxboYtimbHLSmaF9u1gKmp3BhRpik=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR22MB4335.namprd22.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(19092799006)(23010399003)(1800799024)(366016)(6133799003)(261022105027099003)(261021121427099003)(261021123027099003)(261022075727099003)(261009223027099003)(3023799007)(18002099003)(22082099003)(80162021)(56012099006)(261026121527099003)(261028144727099003)(261026140227099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?hB5FBOaIxeUzltKKQOBkUBHoNNh2+8iJdU202i/v+oxRu7OQSG6uWWYCRlsy?=
- =?us-ascii?Q?a2roV3QmhgzKxEYeNnLgkUGA5QUcnispFP65MPVRGXI4EHWa/SwBl10vrehP?=
- =?us-ascii?Q?6/ehj8CKibjs+gCRHYgCsivOMJIQbJ177ghU2ulkhMTgxYf9psEDU5AiSEwP?=
- =?us-ascii?Q?KbLYZfPeUDDI8nBgfOMo2bA3ffxcJrmTvpfZUgUAMsOc3SlF0DgPdjdjMEqa?=
- =?us-ascii?Q?XYjHpYUypu4SvxMJZxHM2b1vLLGOzu+kuVOKAmKEfLOg35Q2vNXLCSSH9xKl?=
- =?us-ascii?Q?kS4/zWsCsg5U/rv6stqn7b4tjyKYpBtXx2AYKCvYOgIGVUE8DXLn/kyYo9ay?=
- =?us-ascii?Q?UpvCnoxM8PfnYUZUJCTzFZzyRBbhVjJZQDSKpm8yNifB+TGxBa2ouGRp0tI0?=
- =?us-ascii?Q?Ai9JyBWo/XI0E3n2SGPUr10kBDteRWEBa3RsxyxWnxQe5NeUPQ7Tt7PPGQSY?=
- =?us-ascii?Q?y4eU9WkD8iQGIMqvaOg372eviKtRlK4hc5QHWyO0IFMkFrYrQZxywDSd9gJT?=
- =?us-ascii?Q?4O406XxVgvVfQ6JQuemUCLa4IzFe4qT29Zf1bhN4MmBygGHn/n2KD+CvPlSU?=
- =?us-ascii?Q?HEjnqk1WkkRyzouV8EruZ1oWP0x+1M+CYUSCB/DnfowiBn3kjLm2akHNsv0/?=
- =?us-ascii?Q?4tL6LPkM05pc23UvNn5/+HFgh8pEnlo3+okyEXhbXjTBpcTWlerbE19uGxwe?=
- =?us-ascii?Q?NKAlnvCyqFLyPCSF1YIjpFDA/okUUL2dWTFpWCFibfEkEF0EaBEfCGvYPl7M?=
- =?us-ascii?Q?gpFNyaoVIXmJEux7pXAiy9avG56JOKiCqkTEpyXS6gqm8JSmU/vLBMQUNrFa?=
- =?us-ascii?Q?3h57vlcPLnTsO7o/0TIiQoBv1c8VnF4VzwOF8BIQlWZjcVRqg4YjuBbSbjqz?=
- =?us-ascii?Q?ReV0VtupochCKp+xouoF8CPpama+wSPfe9TqTnAkiya2Z7kcX2JX2PUHuxfK?=
- =?us-ascii?Q?/7WGGkeSYHgZ4r0MXlYXDzV85CKKunIdqLYnhZ1DdRXmpRequJQcLqqwcle+?=
- =?us-ascii?Q?fbtIWzSvbw4BMuXwrC5WJ8GSmoNDBTdR7B6I6TKLYStPezPgkp0OCTnazPGA?=
- =?us-ascii?Q?Hg7EwvTODwj55l7aTTfuvmsktWBywudVUCejsdjRr6MtVRFgYVzvHig1ag3N?=
- =?us-ascii?Q?iRLBcuHhdmJ03u+ABX2TiczgY12iGdQTH7zQbdAlHKjNIvgMwgFqGq/VND40?=
- =?us-ascii?Q?OVkyUQEihfsoUuXRp/xhqnmEm/tQJi0COpuQu/AzWyUI6GnSOxfFyzeYMJek?=
- =?us-ascii?Q?+/UCS7U8HfAu+55Vf0pVYrDxnGEMeX2LHiKGCiSpjzjCXFmBSogUc+8gIoZg?=
- =?us-ascii?Q?nhenhzDO3bzcPgX5SNg2B3SEd1oxZxH50FLP53bQWWCqVA5O4xX/T202n17p?=
- =?us-ascii?Q?fcl8+RKg/8pCKL0H74RQ6kvwjzS53qLeySc25F97JbKeLQ5NXzSq0aSAVZeN?=
- =?us-ascii?Q?/q2Br4slOOtjND09KzZxjMBbmD6PQHEe27O7pBJ7no54vozoEDPeHSzYKmAg?=
- =?us-ascii?Q?2R9zEsD1COkFfr0ljBoQVbG5QmyxUH/4SuYvaKoDlGeYPwVHfKh4/9eGUJCH?=
- =?us-ascii?Q?ueGKmJWto/loKTRltDZWmr9471WpXmd9klBn4g/yDiodepTbW+ZL3FmJCJFF?=
- =?us-ascii?Q?3yRRg8KqnHud+ww2j9+7BX/IGoLU1Cm/1EnQzGXgRNVZmYfDFLqFsLZ7z2Id?=
- =?us-ascii?Q?HawsNfK3TM63M3JLIL454vQJqfM1cXPDtZoB1H/OuVWMile+?=
-X-OriginatorOrg: 21sw.us
-X-MS-Exchange-CrossTenant-Network-Message-Id: 77e51f93-d531-4686-0b2b-08df5ada07f3
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR22MB4335.namprd22.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 18:34:19.4774
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 5f4ac144-0fc5-4d2d-b796-d7cf051f555a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: uYd6esBnna7d2OuKk8HfeEdsVO2yjHvFvAyhWHK04Muyo1BMr/FUhJ/5+Yj4ySZ6
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PPFC410516CC
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
+ the IPv4 stack
+To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>,
+ Allison Henderson <achender@kernel.org>, Andy Moreton
+ <andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+ Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
+ <anthony.l.nguyen@intel.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>,
+ Petr Machata <petrm@nvidia.com>,
+ Steen Hegelund <Steen.Hegelund@microchip.com>,
+ Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
+ Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Arend van Spriel <arend.vanspriel@broadcom.com>,
+ Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
+ <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+ Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
+ Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
+ Marek Lindner <marek.lindner@mailbox.org>,
+ Simon Wunderlich <sw@simonwunderlich.de>,
+ Antonio Quartulli <antonio@mandelbit.com>,
+ Sven Eckelmann <sven@narfation.org>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
+ Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>,
+ linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com,
+ linux-stm32@st-md-mailman.stormreply.com, linux-wireless@vger.kernel.org,
+ brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com,
+ linux-nvme@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-afs@lists.infradead.org,
+ linux-nfs@vger.kernel.org, b.a.t.m.a.n@lists.open-mesh.org,
+ bridge@lists.linux.dev, netfilter-devel@vger.kernel.org,
+ coreteam@netfilter.org, mptcp@lists.linux.dev, lvs-devel@vger.kernel.org,
+ rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org,
+ tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev,
+ linux-security-module@vger.kernel.org
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-2-fmancera@suse.de>
+From: Zhu Yanjun <yanjun.zhu@linux.dev>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-From: Julian Sun <sunjunchao@bytedance.com>
+在 2026/12/13 6:24, Fernando Fernandez Mancera 写道:
+> Historically, the IPv4 protocol has been linked to the core INET
+> subsystem. Because shared infrastructure like the TCP/UDP engine,
+> routing or INET hashtables live inside net/ipv4/, it has been impossible
+> to compile a kernel with only IPv6 support.
+> 
+> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
+> 'def_bool y' for now. This does not allow to completely disable the
+> IPv4 stack yet but it lays the necessary build-system work for that
+> goal.
+> 
+> In addition, multiple subsystems Kconfig symbols across networking
+> features like tunnels, drivers and filesystems have been adjusted to
+> depend on IPv4. Keep on mind that follow-up work is required to convert
+> the Kconfig symbol to bool and remove the dependency on IPv4 where it
+> makes sense.
+> 
+> Acked-by: Chuck Lever <cel@kernel.org>
+> Acked-by: Allison Henderson <achender@kernel.org> # rds
+> Acked-by: Andy Moreton <andy.moreton@amd.com> # sfc
+> Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
+> Reviewed-by: Nagamani PV <nagamani@linux.ibm.com> # s390
+> Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
+> ---
+>   drivers/infiniband/Kconfig                    |  2 +-
+>   drivers/infiniband/sw/rxe/Kconfig             |  2 +-
+>   drivers/net/Kconfig                           | 23 ++++++++++---------
+>   drivers/net/ethernet/chelsio/Kconfig          |  2 +-
+>   drivers/net/ethernet/intel/Kconfig            |  2 ++
+>   drivers/net/ethernet/marvell/prestera/Kconfig |  1 +
+>   .../net/ethernet/mellanox/mlx5/core/Kconfig   |  2 +-
+>   drivers/net/ethernet/mellanox/mlxsw/Kconfig   |  1 +
+>   drivers/net/ethernet/microchip/sparx5/Kconfig |  1 +
+>   drivers/net/ethernet/qlogic/Kconfig           |  2 ++
+>   drivers/net/ethernet/rocker/Kconfig           |  1 +
+>   drivers/net/ethernet/sfc/Kconfig              |  1 +
+>   drivers/net/ethernet/stmicro/stmmac/Kconfig   |  1 +
+>   drivers/net/ethernet/sun/Kconfig              |  2 +-
+>   drivers/net/ethernet/via/Kconfig              |  1 +
+>   drivers/net/ppp/Kconfig                       |  1 +
+>   .../broadcom/brcm80211/brcmfmac/Kconfig       |  1 +
+>   drivers/net/wireless/intel/iwlwifi/Kconfig    |  1 +
+>   drivers/nvme/host/Kconfig                     |  2 +-
+>   drivers/nvme/target/Kconfig                   |  2 +-
+>   drivers/s390/net/Kconfig                      |  1 +
+>   drivers/scsi/cxgbi/cxgb3i/Kconfig             |  2 +-
+>   drivers/scsi/cxgbi/cxgb4i/Kconfig             |  2 +-
+>   drivers/target/iscsi/Kconfig                  |  2 +-
+>   drivers/target/iscsi/cxgbit/Kconfig           |  2 +-
+>   fs/Kconfig                                    |  1 +
+>   fs/afs/Kconfig                                |  2 +-
+>   fs/nfs/Kconfig                                |  2 +-
+>   fs/nfsd/Kconfig                               |  2 +-
+>   net/Kconfig                                   | 12 ++++++----
+>   net/batman-adv/Kconfig                        |  6 ++---
+>   net/bridge/Kconfig                            |  2 +-
+>   net/bridge/netfilter/Kconfig                  |  3 ++-
+>   net/ipv4/Kconfig                              | 21 ++++++++++++++---
+>   net/ipv4/Makefile                             | 21 ++++++++---------
+>   net/ipv4/netfilter/Kconfig                    |  2 +-
+>   net/ipv6/Kconfig                              | 17 ++++++++++----
+>   net/ipv6/netfilter/Kconfig                    |  2 +-
+>   net/l2tp/Kconfig                              |  2 +-
+>   net/mptcp/Kconfig                             |  2 +-
+>   net/netfilter/Kconfig                         |  2 +-
+>   net/netfilter/ipset/Kconfig                   |  2 +-
+>   net/netfilter/ipvs/Kconfig                    |  2 +-
+>   net/rds/Kconfig                               |  1 +
+>   net/rxrpc/Kconfig                             |  2 +-
+>   net/sched/Kconfig                             |  2 +-
+>   net/sctp/Kconfig                              |  2 +-
+>   net/smc/Kconfig                               |  2 +-
+>   net/sunrpc/Kconfig                            |  2 +-
+>   net/tipc/Kconfig                              |  1 +
+>   net/xfrm/Kconfig                              | 10 ++++++--
+>   security/smack/Kconfig                        |  1 +
+>   52 files changed, 120 insertions(+), 66 deletions(-)
+> 
+> diff --git a/drivers/infiniband/Kconfig b/drivers/infiniband/Kconfig
+> index 086195758a8a..e9302002b6ea 100644
+> --- a/drivers/infiniband/Kconfig
+> +++ b/drivers/infiniband/Kconfig
+> @@ -3,7 +3,7 @@ menuconfig INFINIBAND
+>   	tristate "InfiniBand support"
+>   	depends on HAS_IOMEM && HAS_DMA
+>   	depends on NET
+> -	depends on INET
+> +	depends on INET && IPV4
+>   	depends on !ALPHA
+>   	select DMA_SHARED_BUFFER
+>   	select IRQ_POLL
+> diff --git a/drivers/infiniband/sw/rxe/Kconfig b/drivers/infiniband/sw/rxe/Kconfig
+> index 1ed5b63f8afc..e4272f863944 100644
+> --- a/drivers/infiniband/sw/rxe/Kconfig
+> +++ b/drivers/infiniband/sw/rxe/Kconfig
+> @@ -1,7 +1,7 @@
+>   # SPDX-License-Identifier: GPL-2.0-only
+>   config RDMA_RXE
+>   	tristate "Software RDMA over Ethernet (RoCE) driver"
+> -	depends on INET && PCI && INFINIBAND && 64BIT
+> +	depends on INET && IPV4 && PCI && INFINIBAND && 64BIT
+>   	depends on INFINIBAND_VIRT_DMA
+>   	select NET_UDP_TUNNEL
+>   	select CRC32
+For RDMA_RXE
 
-[ Upstream commit 7459c021874246c196f397686e100702f059b9e7 ]
+Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
 
-We observed hung tasks when users attempted to unmount a filesystem
-after its disk had been removed while still in use. During device
-removal, fs_bdev_mark_dead() calls evict_inodes() while holding s_umount.
-
-Each time evict_inodes() drops s_inode_list_lock to reschedule, it
-restarts the walk from the head of s_inodes. With many referenced inodes
-at the head of the list, these restarts repeatedly scan the same inodes
-without reclaiming them. This can keep s_umount held for a long time,
-blocking concurrent umount attempts and triggering hung-task reports.
-
-Keep the current inode, already marked I_FREEING, out of the disposal
-batch until s_inode_list_lock is reacquired. Resume the walk from this
-inode and dispose of it in a later batch or at the end of the walk.
-
-The zero-refcount and state checks under i_lock allow this walker to
-claim the inode by setting I_FREEING and removing it from the LRU.
-Other reclaimers skip the inode, leaving this walker responsible for
-eviction. Only evict() removes it from s_inodes, so keeping it out of
-the disposal batch ensures that it remains on the list while the lock
-is dropped. After reacquiring the lock, reading its current next pointer
-accounts for concurrent removal of following inodes.
-
-The existing inode lifetime rules prohibit acquiring a reference to an
-inode marked I_FREEING or I_WILL_FREE. __iget() requires its caller to
-hold i_lock and establish that taking a reference is valid. Inode lookup
-and igrab() check these flags under i_lock when acquiring a reference
-from zero. ihold() requires an existing reference, which would keep
-i_count nonzero and prevent this walker from claiming the inode. These
-rules already allow iput_final() and the inode shrinker to release
-i_lock after setting I_FREEING and before eviction completes.
-
-A temporary __iget() reference would also keep the inode on the list,
-but its release must preserve last-reference handling. Another user can
-acquire a reference, update lazy timestamps and drop its reference while
-the pin is held. If the pin becomes the last reference, dropping it with
-atomic_dec_and_test() and evicting directly bypasses iput()'s lazytime
-handling and can lose those timestamp updates.
-
-Releasing the pin with iput() preserves that handling, but does not
-guarantee eviction. fs_bdev_mark_dead() runs with SB_ACTIVE set, so iput()
-may retain the inode in cache, whereas evict_inodes() must evict eligible
-zero-reference inodes. The inode may also have been freed when iput()
-returns, so the walker cannot then use it to force eviction. Using
-I_FREEING preserves the existing eviction behavior without introducing
-an additional last-reference transition.
-
-The xfstests auto group passed on ext4 and XFS with known unrelated
-failures excluded. No new issues were observed, and the previously
-reproducible hung task no longer occurs with this patch.
-
-Fixes: ac05fbb40062 ("inode: don't softlockup when evicting inodes")
-Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
-Link: https://patch.msgid.link/20260915044912.3183440-1-sunjunchao@bytedance.com
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
-
-Notes:
-    Backport to 6.12.y of upstream commit 7459c0218742 (mainline since v7.3-rc5).
-    It fixes CVE-2026-98924.
-    The upstream commit applies without changes.
-    6.18.y: has it since v6.18.55.
-    Compile-tested on arm64. Not runtime-tested.
-
- fs/inode.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
-
-diff --git a/fs/inode.c b/fs/inode.c
-index 79f5f39a6ec2..2310ba055b52 100644
---- a/fs/inode.c
-+++ b/fs/inode.c
-@@ -786,7 +786,6 @@ void evict_inodes(struct super_block *sb)
- 	struct inode *inode;
- 	LIST_HEAD(dispose);
- 
--again:
- 	spin_lock(&sb->s_inode_list_lock);
- 	list_for_each_entry(inode, &sb->s_inodes, i_sb_list) {
- 		if (atomic_read(&inode->i_count))
-@@ -805,19 +804,19 @@ void evict_inodes(struct super_block *sb)
- 		inode->i_state |= I_FREEING;
- 		inode_lru_list_del(inode);
- 		spin_unlock(&inode->i_lock);
--		list_add(&inode->i_lru, &dispose);
- 
- 		/*
--		 * We can have a ton of inodes to evict at unmount time given
--		 * enough memory, check to see if we need to go to sleep for a
--		 * bit so we don't livelock.
-+		 * Keep this inode out of dispose so it stays on s_inodes while
-+		 * the list lock is dropped. I_FREEING prevents new references
-+		 * and leaves eviction to us, so we can resume the walk from it.
- 		 */
- 		if (need_resched()) {
- 			spin_unlock(&sb->s_inode_list_lock);
- 			cond_resched();
- 			dispose_list(&dispose);
--			goto again;
-+			spin_lock(&sb->s_inode_list_lock);
- 		}
-+		list_add(&inode->i_lru, &dispose);
- 	}
- 	spin_unlock(&sb->s_inode_list_lock);
- 
+ZhuYanjun
+> diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
+> index cb4d4bb87afc..cfee984cbc64 100644
+> --- a/drivers/net/Kconfig
+> +++ b/drivers/net/Kconfig
+> @@ -40,7 +40,7 @@ if NET_CORE
+>   
+>   config BONDING
+>   	tristate "Bonding driver support"
+> -	depends on INET
+> +	depends on INET && IPV4
+>   	depends on TLS || TLS_DEVICE=n
+>   	help
+>   	  Say 'Y' or 'M' if you wish to be able to 'bond' multiple Ethernet
+> @@ -73,7 +73,7 @@ config DUMMY
+>   
