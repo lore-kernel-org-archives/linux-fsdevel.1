@@ -1,107 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352333;
-	b=H7Tdg8L1HOFfqcf0MFG9/EwhVP36iZFU4z6dws5GAmSJmA806qhY+tyR3v1WaZ8xn13h
-	 BaNrP4S3/7yLwDBbd3iy2wzJ8Ja+1rPbXjZNN5uN0BRz9s/RrkPtNNiyIqsU0Evnrdaav
-	 Rd8jJ8lkqFWYOsOWeCQKMxzgTEfszXu/YQEWhZ8PkvV4kjkh9zy2HqJysajh5fF8dwfuD
-	 5/jK+ZXXo43KkA8YXz5SAwemhqSxOickZ2C4iQ1iXn+GGgRri5XGkseG1KfzNbFG710Le
-	 nzvohbmRAk0CmPngdDGAJ8UGeqdSktxuEl0uGarc3yLYeCW0pUChM2jqKa0y3uX6WDA==
+	t=1797355214;
+	b=gDMQixVqASy+QpEpGp0xX9uiqNHJnl5zkZ3uf17qTvdngXLI/352WxnD6LfNZwSVw1rc
+	 RZdl9nCsOiVQ7xYlOHeawpdEvOK6YGTEZCf7vVzK8sliwIDAw/PHn3nCA1vEs2rTaDHmd
+	 0a61vhL9jzflKWH6vcop0vOm3gF2WupNLBEPALs+6300BWp1iLTy0zJqevYq1wAmkkQdb
+	 G9PDAe2TZaoNOO/N2YyTgf93l1u2o/lnyd2rhoR0QqMgMH+GPCPARxaqs+9NGok+GzYDQ
+	 869IdsiA6+CnZeuPZHBZ/cpkAVx/pemiWfYgcdK3bFi2zwOeQs280GIjZ+wiZ9jtKBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352333;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355214;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=uFRs/Ubtk3RXIKMvMMeImsnzeYyuoGCJZ3RfTMV4O4s=;
-	b=Gu3y/qlsiuEYTg8Q+5kRQauo4VGQBhJ7/dlTLGxvVJWiNUgVkGxMyEfYJSXRx5QXvDBs
-	 P3VXNXMYDoU9DS0529Sxaerz9Tkh+RAeUX1apoAL5E6NLRz9vftj1VOi7RInMzg653kDJ
-	 r0dSE10+p3hXCEVl0/1SL9dD0rC0MhU/s4XU0Nhbs5ykn/oNpLtp05nTR6+1hHaoI/63y
-	 vIJ2kiJGku+ouaR5Cs50veM9deeoxclS8EXJLdQuhva8AU1vFHyJxdluatnMkcoDZYJwq
-	 TQj5iVE202X08lbPYSsJLXq5aVJzeHWZLSRKXaL2WCMS9yXIFfZ/JpSZeHPGEcTuj9g==
+	 In-Reply-To;
+	bh=EcC08TyvqnuHng//pGCLh/b6WVNfQatnddg0kCeGf14=;
+	b=VXAouxsM0qSZv1kV02OsB627UW/eAVcdLKnvM5mzudWbETXpaZzIeEC5NC1GD0OQeD3F
+	 YjoObbiEi56Td9FfwjzYTnX7+ggXopw23J3/3fxVa213kj3pBBt9YPHs7L7wB1HIHZkaa
+	 KFJbUGVrLK4sB+aXL7/IRCQFx2MbJQtls7Js+k0fNB1p8zLBFaxgQXeF4bXsfya0o4pgB
+	 RGgEf70l8ErgEqrZJAO6jr8+DPga8S77ftgaw0Y/M9a9y/FMAQyaGkq4Q/sptXQI8Pnuw
+	 WNzLFF+e/8v41zjmGBFScdGX1ODFUzz2/YXE3Lyaghm7j/LBy/JmckbJHKnnnfhpyuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PZg4Y7PR;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6YP5NliY;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PZg4Y7PR;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6YP5NliY;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="lWJ1XU/8";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A0E9606A31D;
-	Tue, 15 Dec 2026 16:32:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A0E9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 301CA606A321;
+	Tue, 15 Dec 2026 17:20:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 301CA606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PZg4Y7PR;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6YP5NliY;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PZg4Y7PR;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6YP5NliY
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id A2EA7226FB;
-	Tue, 15 Dec 2026 16:32:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797352329; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=uFRs/Ubtk3RXIKMvMMeImsnzeYyuoGCJZ3RfTMV4O4s=;
-	b=PZg4Y7PRsnrbCVDSthDaRM4bN20Vb2PDYNM2J2gM0bHFKeoG7FJ3AOsvPQw2yKSXu+iek/
-	HWIx8eSnG62vLG1iSVLXop2Jt0nQHxRlEN7WSrWxmysUiSTNQs7/rpW6mvhV60qYPTD3N0
-	ef++pvdgCIuFfDBYM+e44mLOjxJYLGI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797352329;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=uFRs/Ubtk3RXIKMvMMeImsnzeYyuoGCJZ3RfTMV4O4s=;
-	b=6YP5NliYjyR51qE5XRSyiUAmBb8VlZGvOe71756cgqr1pW+EMb5/uowSMEeA3BBsWTUPrI
-	XXu66lp2InqFKMBw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797352329; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=uFRs/Ubtk3RXIKMvMMeImsnzeYyuoGCJZ3RfTMV4O4s=;
-	b=PZg4Y7PRsnrbCVDSthDaRM4bN20Vb2PDYNM2J2gM0bHFKeoG7FJ3AOsvPQw2yKSXu+iek/
-	HWIx8eSnG62vLG1iSVLXop2Jt0nQHxRlEN7WSrWxmysUiSTNQs7/rpW6mvhV60qYPTD3N0
-	ef++pvdgCIuFfDBYM+e44mLOjxJYLGI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797352329;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=uFRs/Ubtk3RXIKMvMMeImsnzeYyuoGCJZ3RfTMV4O4s=;
-	b=6YP5NliYjyR51qE5XRSyiUAmBb8VlZGvOe71756cgqr1pW+EMb5/uowSMEeA3BBsWTUPrI
-	XXu66lp2InqFKMBw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3585713408;
-	Tue, 15 Dec 2026 16:32:07 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id gS5hCodrIWuoDgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 15 Dec 2026 16:32:07 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id C93E611EA6E; Tue, 15 Dec 2026 17:32:06 +0100 (CET)
-Date: Tue, 15 Dec 2026 17:32:06 +0100
-From: Jan Kara <jack@suse.cz>
-To: Seiji Nishikawa <snishika@redhat.com>
-Cc: Jan Kara <jack@suse.cz>, Amir Goldstein <amir73il@gmail.com>, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] fsnotify: fix races on mark mask, flags and
- ignore mask
-Message-ID: <b5g3nervh4mdymf5vbxda5xsmgruyaui4erz2hf7mwkqyhxcps@k3rkbohjeov3>
-References: <20261206080650.1945355-1-snishika@redhat.com>
- <20261215035200.4040678-1-snishika@redhat.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lWJ1XU/8
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=EcC08TyvqnuHng//pGCLh/b6WVNfQatnddg0kCeGf14=; b=lWJ1XU/8DIgJhSXi+wHG/OmNRc
+	vQBiyfoYoDUc4pZVvYZ5rGWLolAIuYCFXwumDMoWT8l8vEyU2Av8ZN0epPJnC59N6xi5MzU6atuM8
+	ngiThl2bWqSOfCAGzbudvinpE36aXWXPLxGaNyLKGd3MWBBEImuwKELBZIlnvYKreH9zSKifhpl8k
+	YJfp/ls/0Zdu3aU3m44eSsvExWc9DZqHXcpYJqOqOBj7s/RJRYrbDNb6yg5LMk3VH79GxRwNjC5KP
+	LayuVWLHs3b1iVa532NCSnwlsvac8Ctp9xGmpCEGiC51yiIml9zIF7kkHAr+9x9MgVhE7SdyITyoK
+	07yyuz8Q==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdWC7-0000000BG0I-0RUT;
+	Tue, 15 Dec 2026 17:20:07 +0000
+Date: Tue, 15 Dec 2026 12:20:02 -0500
+From: "Liam R. Howlett (Google)" <liam@infradead.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Hirotaka Yamagata <hiro@pisnp.net>, akpm@linux-foundation.org, linux-api@vger.kernel.org, 
+	chrisl@kernel.org, kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, 
+	arnd@arndb.de, hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, 
+	shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
+	cgroups@vger.kernel.org, jstultz@google.com, minchan@kernel.org, raging@google.com, 
+	ishitatsuyuki@google.com
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+Message-ID: <vjmebl6dtxlgwhv3thvuxy2pdbkn5gj2464u2yjhnasznvozul@z4wbsgvmmhcn>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+ <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
+ <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+ <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
+ <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
+ <fdfc40cc-236b-480c-83bd-6696e7447e58@kernel.org>
+ <ayAK8nY1eVuuVirb@gremlin>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -113,46 +81,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261215035200.4040678-1-snishika@redhat.com>
-X-Spam-Flag: NO
-X-Spam-Score: -12.80
-X-Spamd-Result: default: False [-12.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[suse.cz,gmail.com,vger.kernel.org];
-	RCPT_COUNT_FIVE(0.00)[5];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Level: 
+In-Reply-To: <ayAK8nY1eVuuVirb@gremlin>
 
-Hello,
-
-On Tue 15-12-26 12:52:00, Seiji Nishikawa wrote:
-> This is a gentle reminder for this patch series.
+On 26/12/14 03:42PM, Lorenzo Stoakes (ARM) wrote:
+> On Sat, Dec 12, 2026 at 04:55:20PM +0100, David Hildenbrand (Arm) wrote:
+> > On 12/11/26 21:10, Liam R. Howlett (Google) wrote:
+> > > On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
+> > >> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
+> > >>>
+> > >>> It is, sometimes, but not with threads.  As ASCII tables are awesome, I
+> > >>> will now use one.
+> > >>>
+> > >>>                                pte dirty   folio dirty   folio dirty
+> > >>>                                                           + patch 5
+> > >>>     64K                              922           683           490
+> > >>>     1M                              2902          6493          4089
+> > >>>     16M                            38996        102127         62346
+> > >>>     64K, 3 other threads           10303          1377          1003
+> > >>>     1M,  3 other threads           12191         11341          7440
+> > >>>     16M, 3 other threads           65322        139170         87777
+> > >>>
+> > >>>
+> > >>>
+> > >>> The pte is cheaper for a large buffer in a single threaded task, but it
+> > >>> costs a TLB flush on the next MADV_FREE.
+> > >>
+> > >> You'd assume that if you unfree that you actually want to use it and write to it? :)
+> > >
+> > > I guess if you want to use it instead of make better numbers for ASCII
+> > > tables.. ;)
+> >
+> > ;)
 > 
-> Besides the inotify replace case, it covers the ignore mask clear in
-> send_to_group() and the lockless accesses to mark->mask, mark->flags and
-> mark->ignore_mask in fsnotify, dnotify, inotify and fanotify.
+> Yeah I think this is best overall, both ways get the lazyfree'd range to be
+> not-freed, but khugepaged will collapse a pte_dirty()'d range (not dirty folio
+> range if pte clean), and NUMA balancing will also not skip if pte_dirty().
+> 
+> So get some 'bonus' properties too that way.
 
-Thanks. The patches look good to me, I've just trimmed changelog of the
-first one a bit to me more manageable. They are now in my tree.
+That'll be addressed in v2, it marks the ptes as dirty.
 
-								Honza
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+> 
+> And yeah, the flush might be pricey but obviously as David says you would expect
+> somebody to be wanting to write to that range afterwards.
+> 
+> I guess there's also a bit of a philosophical problem here  - if I may (sorry
+> :P) - presumably MADV_UNFREE has no way or rather doesn't at least see value in
+> failing if it encounters already-freed parts of the range.
+> 
+> So what does it mean if a tree fal... err, a range is 'un' freed having been
+> freed?
+
+In v2 it will return 1 to let you know, or you use the uffd to keep
+track yourself.  The return of 1 seems to be a good 'simple' use.
+
+> 
+> I guess as long as you manage expectations - if there's stuff still there it
+> saves it from lazyfree, if it was already freed tough luck right?
+> 
+> But the invariant being that after you've done it, nothing more in that range
+> will be lazyfreed.
+> 
+> Actually, how does it work in terms of ranges that are currently non-present,
+> e.g. undergoing migration?
+
+v2 will wait for migrations to finish, it was a bug here.
+
+> 
+> Because if it skips those, then that invariant doesn't hold, so I think the
+> series really should be clear about establishing that invariant.
+> 
+> For me I'd find it very confusing if I marked a range as 'unfreed' only to find
+> that some of it got migrated, retaining lazyfree, then got freed later.
+> 
+> I think that would have to definitely be locked down right?
+
+Yes, that has to hold.  When you say you need the data it cannot
+disappear because you said you can live without it sometime in the past.
+
+Thanks for looking at this,
+Liam
+
+
