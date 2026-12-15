@@ -1,54 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339855;
-	b=J0FJSl9fmfDFb/9Mgf+lAo5bIk0JA8g+cEfYDeDJ6nmbxaAdQNu/kCVEtAvunLFtuvZl
-	 kPte1h/OT2Hj4DBL/sTVnim1x6y3+l952coM3qbvg+cCHklG2g84NadVZV9c4ALSLiqGy
-	 xu3OJetWMuGSmuyXu42uEKiZFtmTXJH/j/YjighbfNf3irNYwk8PJNQz3AirGo41zRKRQ
-	 WZjLdnHbPOsh75tfv6u9Wom8CLpNTHfYj1TcuGNT1WkcXwHJXW1IXCPVJiFuioMUFIa9m
-	 odpphU+Kjm5FasWfSNkVCPGDR7csUJxGAg/b6lHyKdGB93x1h4TqNWpWv7AMLLygCEg==
+	t=1797340002;
+	b=kkL8ECrrYX+FWEXeHQq1K8XBwzxNAKzgpnVxSc8eQHN+ZzYkLo5q19RvjITcQgUcmUkn
+	 afDXO8SuaPxXxNjwQNomrC5qlEeTArhWZAD0DRgLWbfMUbPE6mpo+EtfVVk3k5ppVEvwz
+	 d5KnuudpkhlISajZP29bdRSXYaleLubjWXIG1bLEWY/d0KeZbS4Glf9caNIl6rjEjkbVH
+	 YDKJUy5b3tqCElTLOl3VYhllUJCyfVu5qsfqKuM9KN+qJ4aRcQGiSQapvPpMtIibOeJL2
+	 dSdDzDjDzNX4bdxtpG1XPRE7IbXd4EyYB/YVR+ul4Lkjuy8LkdYiA2cubiGYargA1ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339855;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=urKbY9v8Jxjuv/6docVPkgrUjRwUUTwPA7dXFE+qMd0=;
-	b=qqkYa4VkABZ27WY/MJidNBg4CTWSNosWH7SYFRJO5MWytK35RAv5/GsHoP1yNcA75A/2
-	 b8BVgWRF/zgwYg7z7Ckcqs5CyWN7rXjn5nhDvBCQWUgijTQsxjMkGBESNekxj8iEGD1V+
-	 vv2NZLmuYuMEcAYb5iNUMby5Urw/hqyWswQtHg8q+jd3kTxOePg0Bg5m5/bUlosx4dB9E
-	 WnlJCmaH64IAH65rOxncj0ywlAIziMshvZPGZtVA5qouI65aThkpPn0SWR5nLY/jwfUY3
-	 2UfheD4OjhdECL/yGb9//7zRtaYbNPLdchMxUjQTg5iAxjHsBXFnDYS0C9CSN5c5K6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340002;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
+	 Cc:Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:CMS-TYPE:cpgsPolicy:
+	 X-CFilter-Loop:X-CMS-RootMailID:References;
+	bh=FL6EMg5mLvpmQa6zIZdV7KtFNXWxS7NyuaTYuQV9c7M=;
+	b=aWhpd+S08ijUufpIeaRDVLSg2BpIUFmQoXqjtFjp271fkfsM9GJXRRJmwQE7t28mJAv8
+	 461rRFr8eMoQztCbvnX9SSU76RmcCCcmsvbz6fGLdM5yLJx4uJ/PFEKqHt6sFUFwEQBKW
+	 qcCJHjIU97SG24CqsC+alLOkYsY3HGKsgvHME685osRCp7iNr2zwXHM/TAJQl30hDI7We
+	 Y/8NJghbgHQKMKm1cyTYGUYp/lWQlcZLuW2srLqe5kj1c0MGBjm8zyjj7N4zCebWj9+se
+	 iPTHJyc9KIcFkDO+k5BYyP1zmy7wq1y1ri363b0EpygwNz0Ukp1JxkH6Uurp9BGsQcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QswSSscr;
-	arc=none smtp.remote-ip=95.215.58.1
-Received: from mta1.migadu.com (out-1.mta1.migadu.com [95.215.58.1])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FpgmBzMt;
+	arc=none smtp.remote-ip=203.254.224.24
+Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A781606A31D
-	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 13:04:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A781606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79EB606A321
+	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 13:06:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C79EB606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QswSSscr
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=xeQQKuGeZHfcQAXNpzvaonIa2BAyDWKFJDnww+POJ8E=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797339851; v=1; x=1797944651;
- b=QswSSscriOyO0R6xJTSs03qoYjW7rfAKVoEVB1iT1T7CKPiEYSs66HSStljgAJgt7NV/KHQl
- Ufwivrfa3F2sLQl+OeQOG/IfWR86er/V2ByCL8QgxIW/RIwUoKALxnMaeqcediXrkAP4UO0n5JW
- L7rDxYVxfUQe0ojR6mJO3Hy0=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 68bf40a72f28cbce;
-	Tue, 15 Dec 2026 13:04:11 +0000
-X-Mizu-Trace-ID: 68bf40a72f28cbce
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <1420ab1e-f7aa-4eca-ad47-4cff983aae37@linux.dev>
-Date: Tue, 15 Dec 2026 13:04:09 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FpgmBzMt
+Received: from epcas5p3.samsung.com (unknown [182.195.41.41])
+	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261215130638epoutp01880e0eddd17c5f10001f7b266abef056~xbzS_gFN50310703107epoutp01F
+	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 13:06:38 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261215130638epoutp01880e0eddd17c5f10001f7b266abef056~xbzS_gFN50310703107epoutp01F
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797339998;
+	bh=FL6EMg5mLvpmQa6zIZdV7KtFNXWxS7NyuaTYuQV9c7M=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=FpgmBzMtMXJXapOX276Od4WX7K2xXaTrHVjgdWURWDc4pnu6qeQxFo1RywBDQIeAy
+	 eoTXYBr0ZwkYWfUtriEDZXCQNnxXcWpQWViFaEKsVR2jhnmUy97Tdd5n0VMOH0Vu7Q
+	 GxdjbC6iUtt5Cnpzck1IwihTtcBl2EWYWKZZwZXo=
+Received: from epsnrtp01.localdomain (unknown [182.195.42.153]) by
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
+	20261215130638epcas5p18d36eaa1f111025361e3a6f5bc940964~xbzSc4VPS0549305493epcas5p1G;
+	Tue, 15 Dec 2026 13:06:38 +0000 (GMT)
+Received: from epcas5p3.samsung.com (unknown [182.195.38.87]) by
+	epsnrtp01.localdomain (Postfix) with ESMTP id 4jpckj2RPVz6B9m4; Tue, 15 Dec
+	2026 13:06:37 +0000 (GMT)
+Received: from epsmtip2.samsung.com (unknown [182.195.34.31]) by
+	epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
+	20261215130636epcas5p35f99f7871d90dc79fa548f3915cd4711~xbzRWzKOo0601106011epcas5p3Y;
+	Tue, 15 Dec 2026 13:06:36 +0000 (GMT)
+Received: from [107.122.11.51] (unknown [107.122.11.51]) by
+	epsmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261215130635epsmtip224a11f5933ff07d60429869dfdd38316~xbzPtwKYC2799527995epsmtip2f;
+	Tue, 15 Dec 2026 13:06:34 +0000 (GMT)
+Message-ID: <8f754dde-7f2a-42d7-9d98-a709b151a8e4@samsung.com>
+Date: Tue, 15 Dec 2026 18:36:34 +0530
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -59,52 +72,76 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] seq_file: start with a 4K buffer regardless of
- PAGE_SIZE
-To: Christian Brauner <brauner@kernel.org>
-Cc: Al Viro <viro@zeniv.linux.org.uk>, jack@suse.cz,
- gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
- johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
- linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
- shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
- harry@kernel.org
-References: <20261208222408.67218-1-usama.arif@linux.dev>
- <20261215-auspacken-wenden-teppich-bc6ae50a2770@brauner>
+Subject: Re: [PATCH v8 0/9] write streams and xfs support
+To: Dave Chinner <dgc@kernel.org>, Christian Brauner <brauner@kernel.org>
+Cc: hch@lst.de, djwong@kernel.org, cem@kernel.org, jack@suse.cz,
+	hans.holmberg@wdc.com, linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, anuj20.g@samsung.com, gost.dev@samsung.com
 Content-Language: en-US
-From: Usama Arif <usama.arif@linux.dev>
-In-Reply-To: <20261215-auspacken-wenden-teppich-bc6ae50a2770@brauner>
-Content-Type: text/plain; charset=UTF-8
+From: Kanchan Joshi <joshi.k@samsung.com>
+In-Reply-To: <ayBUZVZY3_BdfMtd@dread>
 Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261215130636epcas5p35f99f7871d90dc79fa548f3915cd4711
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+CMS-TYPE: 105P
+cpgsPolicy: CPGSC10-542,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261214204122epcas5p4366c99ecc9cce8a0f94b6d8cd8f86b01
+References: <20261125083313.106334-1-joshi.k@samsung.com>
+	<20261211-werten-distribuieren-sagte-71f8def036c1@brauner>
+	<CGME20261214204122epcas5p4366c99ecc9cce8a0f94b6d8cd8f86b01@epcas5p4.samsung.com>
+	<ayBUZVZY3_BdfMtd@dread>
 
-
-
-On 15/12/2026 04:30, Christian Brauner wrote:
-> On Tue, Dec 08, 2026 at 02:23:31PM -0800, Usama Arif wrote:
->> Patch 1 fixes xt_hashlimit, whose ->show() fails reads with EPERM
->> instead of letting the buffer grow once a hash bucket prints more than
->> the first buffer.  That already happens at 4K with 4K pages, and would
->> happen at 4K everywhere after patch 3.  It can go through the netfilter
->> tree, as long as it lands before patch 3.
+On 12/15/2026 2:11 AM, Dave Chinner wrote:
+> I haven't acked the XFS parts because the author has not been
+> responsive to requests to change the XFS allocator alogirhtms that
+> he is hard coding into the write streams interface. I have use cases
+> where being able to direct the write stream to specific XFS
+> locations are required and the hard coded allocation policy would be
+> harmful.
 > 
-> I think 1/3 could go through netfilter right away? That seems like a bug that
-> should be fixed.
+> Hence both the userspace API for write stream vs allocator hints and
+> hte XFS allocator policy/algorithm for hints do not actually have
+> agreement or consensus for being generically useful.
+Have you seen the response I posted at that time (in v5)?
+https://lore.kernel.org/linux-xfs/ef9844a0-3a9f-48e4-8092-2de2e03db1c8@samsung.com/
+
+In short, generic write-stream interface is for fs-agnostic 
+applications. Xfs tool specific usecases should rather be served by xfs 
+specific ioctl that can take agno/rgno as input.
+Something like:
+
+XFS_IOC_SET_GROUP(fd, AG/RG no, flags);
+To set the 'hard' allocation-directive so that all allocations happens
+from that AG/RG no and ENOSPC if not.
+
+Given the separate requirements/contract, it is a separate project 
+outside of write-stream (but above new xfs-only ioctl can reuse some 
+code that we add here).
+
+If not, do you see a way to reconcile different usecases and serve them 
+with a single interface which is both opaque/generic (ongoing direction) 
+and explicit (xfs_fsr like usecases).
+
+
+> I also note that someone recently posted a whole 'XFs allocator
+> policy via write stream control with BPF code' interface for XFS,
+> which largely smashes over the top the hard coded XFS
+> allocator/write hint stuff in this patch, as well as adds a bunch of
+> new XFS specific ioctls to manage.
 > 
+> Hence I'd say none of the XFS side of this series is settled code -
+> there are competing implementations, no consensus on allocator
+> alogirhtms, multiple user APIs, etc - and so I'm not sure any of
+> this should be merged at this point...
 
-Yes.
+Maybe you are talking about Naohiro's series [1].
+It is not a competing implementation. It sets write-hint (and 
+write-stream) on files using a BPF policy rather than application. For 
+cases when modifying applications is not realistic. But write-stream 
+placement is still done by the filesystem allocator code (AG/RG 
+allocator) that comes from this series.
 
->> Patch 2 lets the opener choose the first buffer size and has sysfs ask
->> for PAGE_SIZE, which sysfs_kf_seq_show() needs.  Patch 3 makes 4K the
->> default first buffer for the rest, as kernels with 4K pages already do;
->> larger records grow the buffer by doubling, as they do there.  Patches 2
->> and 3 are for the VFS tree; patch 2 also covers the SYSFS_NO_SPLICE ops
->> from vfs-7.5.kernfs.
-> 
-> It's pretty late in the cycle so I'm going to put this onto vfs-7.6.seqfile.
-> You don't need to resend unless there's any big disagreement.
-
-Sounds good, Thanks for queueing it!
-
+[1] 
+https://lore.kernel.org/linux-xfs/20261201043452.3866039-1-naohiro.aota@wdc.com/
