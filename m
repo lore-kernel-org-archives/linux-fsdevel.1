@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344659;
-	b=rqfoAplsf6hrD78MIHhVKOhRRwicj9Hc2q9EJpE3S+oFtdM0dGugsJwbSkc86xY4w7ed
-	 eh6D2hkOAAdbCa2RixuQDsVOVyUMXqNxndf2thEgcRImcFMEAPN72klViE6KTP0jGBdsT
-	 8uTE6TUD77AWshTRj9ipndqPAom059ymXLat3nSiwpZMiSyiO5LDXdC+kE3vko4x38XBA
-	 3qiac3Cf2uBOWDfJ4oa/KqUdTJOlfQvuy9jME8611f5OGI6o1vg95qist+Aj3WysomPt5
-	 SkLS7g3jqYfoQ9t9BghUtmQwhh12Co7CREkKUHYvfnFMYZRfz/p/MRYQUzZ0IzBsPmg==
+	t=1797344666;
+	b=4cjisYzYPNMsCaGGfrmZ0MbRu/yx+0vTpYWJld2dIegZIsS3bEUxBhlWDcq0CroCp3Vn
+	 LB9xhGlIYmDd779RH/OSgY0KIyDaJCLtFrAa+mpEYfnX7t7iMalt/20spVJS9Ji0lUm/I
+	 UW1MmCACOwchrBrF5zq72wTc50XDy6NWylr/489kYAc1tVLwkHGP06UvqSIu7XJwCDe4D
+	 iIE1z42V1r9yQ1VWY441a2uq01XGWTTh1OAZXy7EifaBqhc44vJ7DTMPlt17hw6bkKCqU
+	 i37Zpu3jZHXDOcQqVucKW2IRe/20Xsgl2WyIh5At05CEuc/MGt3dunDAkSKqagA9KOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344659;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344666;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=q3/5GSAEh19Cmb0aBXE6r60oVwGjR6PO0xNjcwKtGOM=;
-	b=l32VVe9FBPB2OpfutdFByWnlbk0jSvwFkauMRXnJ5ISvP5ovmhRus49qT5PPyZAzgj6a
-	 gyORso7EQGCmT4RmhYzdCkfcmbMGa/bxrev+vkqCL6PhzFxHOJtpVBWYmZ2V4B37QABqM
-	 3xxTtAtvtpqDlu90jd0mSze3I3WpCiyky1mlSs5reXPMqvg7UqGe7PXY16eyBS6SkiMXl
-	 7Ab+OcJcpSSl4Z2Ce/Hbgm5O1MVenMBF06R6uLt0mjdYSTDGpB54zYjBR5yqHITneUAiR
-	 nHw+nYmgKdkvf4UJocVVlCZ1r7wK92P/v9UvCg7DxkMW/nOGmKz1cb9dxIRPr3xL3gQ==
+	bh=e9E8ain0sPTmbn4V9ZctaCPVpGfmxpW/vtq4B61cSMc=;
+	b=xYw0JD16Xm2wvWmzTTzfCItgTupQOdezwObxFunRvslO0UfhKpuPO4mWMACbYGolNyJh
+	 J8O8JAm2FwKXbvGIsa1xNjm/0AxOx+We7+8s5mUt31qucbedj2E5RgrEL8G1jiP2ekAVv
+	 qX2uf7uUO+7h5nFFsp0n3KG1ITDWEbhQVj/CaxHke0JxpgNOkC/KxN2RMrdsgJMhcao4X
+	 ERGEpC4uInmwVesHZm2/gbNL4kTHf3yX0jXRwNsU3xPxCA+2oWNYyb4FPHBX5mLW+1n/7
+	 o8odvn3Y0AXQGczNeHeFXmTktPZUNSqqk/KHMRPjzFyn+u7xhpA/U4QlTpny2TCRK7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NknQIFlN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FrwKaAp/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04244606A31D;
-	Tue, 15 Dec 2026 14:24:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E01606A31D;
+	Tue, 15 Dec 2026 14:24:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NknQIFlN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E86AF1F01564;
-	Tue, 15 Dec 2026 14:24:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrwKaAp/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A5E11F01564;
+	Tue, 15 Dec 2026 14:24:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797344658;
-	bh=q3/5GSAEh19Cmb0aBXE6r60oVwGjR6PO0xNjcwKtGOM=;
+	s=k20260515; t=1797344665;
+	bh=e9E8ain0sPTmbn4V9ZctaCPVpGfmxpW/vtq4B61cSMc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=NknQIFlN2JbCnveEoNUWnWO3my0CJIggFlxagY/5h5QKYd+u7YJcv91vLcE4cYr/3
-	 BQUk/EqWTsyCLTSdtOArovObW/npwQvqDtKfNvkL4YAwaWAunmu+JCshrLQj6nihd9
-	 /3DuP2lbZyRHoRCWBoqbBhAwXNoml8dhnbkEtt5O/6yfAPo42Vd7krcTyURUcCzeek
-	 Gb/3KBT0690ZZQGxdgu4QLbNySy6akJUAKFEnNRf7o9eM0EdW0NzPksX+MfCAOJOmh
-	 pv2wm00O66vaFGQBHTfjNYsrpHA3kjgYpJLlyVA1A/0ArwiM6ktX+a7SiDaLJHpVSI
-	 Rq+DSmmW1PhGA==
+	b=FrwKaAp/gZEqrLq0Wu0xvAY6GviWigP5P715mVPPt46hXGaHjkO7Ms53sV2NxX5oe
+	 LU2QyWHnsbxknWvyJci4vP8/LrlHuUTrwCm9wrumfulOG5Pg0njrp20oUpqcB03lvX
+	 z1i8dAwd+nJ+ijDiYdMtvXaP7JCQGMhfQFhY4HCrNwD8kyV03OtPO5ShlQbpY/aA6I
+	 uNyFuOYQ0O02T5gaGYhB/sBD73ffN6RCx7RpRllLJvoVXnvsWSx1CtkkrZuNeK7wMe
+	 CCHj1nstA7A9ZSiIQdj/+5nC06dduNnmN5t5brMXKUPpLL5Zb6YctjEhJzE6fMxJ3t
+	 piIOQ9UNrCEgA==
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Tue, 15 Dec 2026 14:22:49 +0000
-Subject: [PATCH 3/4] fs/proc/task_mmu: stop PAGEMAP_SCAN walk on partial
- hugetlb page
+Date: Tue, 15 Dec 2026 14:22:50 +0000
+Subject: [PATCH 4/4] fs/proc/task_mmu: do not read young/dirty bits of
+ non-present PMDs
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-sashiko-bug-fixups-v1-3-8973fe8293d6@kernel.org>
+Message-Id: <20261215-sashiko-bug-fixups-v1-4-8973fe8293d6@kernel.org>
 References: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
 In-Reply-To: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
 To: David Hildenbrand <david@kernel.org>, 
@@ -75,65 +75,64 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
  Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1948; i=ljs@kernel.org;
- h=from:subject:message-id; bh=Rb1NYV0aLsu7e2pMYazsegfniQLUhYDgq297Sp2GQq4=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVfUunr1/V+8n7+vuwiZ3XAnWdbxjL2/iKvss9Ne9Di
- QK/ttqZjlIWBjEuBlkxRZbnX8T3B4mEzeu84O8GM4eVCWQIAxenAEwkzJORYbve/wmdWz3zov1W
- WzP5XJXu38fzNvXKjykdmi8sXhS0lTP89+76eeHNO56Ir5MNJbUNjpo9uFlkKz4t8bHFLdZHVSH
- szAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1834; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=B6eJL5R+V6ENO8zOXGR3QCpiBUeu3/zK4mTxGYqesAo=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVfUuXv02Z9qLJtMxFtHKr/BuR/GevFxf92fhI5p+Kj
+ duNqiK1jlIWBjEuBlkxRZbnX8T3B4mEzeu84O8GM4eVCWQIAxenAEyk5A3D/7hA5ybfw/dmFx1e
+ umln+c1ZRg47Pp4uqrzLfXBGY/jFqMmMDJ9+7xdt8n97tLvBa1bSlfcSU3bP3iw1oc/x+/8T7V2
+ M5qwA
 X-Developer-Key: i=ljs@kernel.org; a=openpgp;
  fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-When using the PAGEMAP_SCAN ioctl specifying PM_SCAN_WP_MATCHING, hugetlb
-pages cause a bit of a headache in do_pagemap_scan().
+smaps_pmd_entry() handles both present huge PMD entries and non-present
+ones such as migration entries, but invokes pmd_young() and pmd_dirty()
+unconditionally.
 
-This ultimately calls (via the pagewalk API) pagemap_scan_hugetlb_entry(),
-and if a written hugetlb page does not fit within the remaining
-max_pages budget (i.e. a partial hugetlb page), it skips the range by
-resetting walk_end to the start of the page.
+For a non-present entry these bits are not meaningful, so the referenced,
+dirty and lazyfree statistics reported in /proc/$pid/smaps[_rollup] may be
+incorrect.
 
-However, when it does this, it still returns 0, so the walk continues.
-
-Subsequent smaller entries may still fit, meaning that pages beyond
-walk_end are reported and write-protected, and walk_end may then be
-overwritten such that the hugetlb page is skipped altogether.
-
-Fix this by returning -ENOSPC to stop the walk.
-
-Since the range was reset, do_pagemap_scan() would then retry from the
-same hugetlb page indefinitely, so also terminate the loop there if the
-walk made no progress.
+Fix this by only reading these bits if the entry is present, as
+smaps_pte_entry() already does.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Fixes: 52526ca7fdb9 ("fs/proc/task_mmu: implement IOCTL to get and optionally clear info about PTEs")
+Fixes: c94b6923fa0a ("/proc/PID/smaps: Add PMD migration entry parsing")
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 ---
- fs/proc/task_mmu.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ fs/proc/task_mmu.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-index e3d894ed2b91..4fb8f26985d2 100644
+index 4fb8f26985d2..5aa0f757c812 100644
 --- a/fs/proc/task_mmu.c
 +++ b/fs/proc/task_mmu.c
-@@ -2896,7 +2896,7 @@ static int pagemap_scan_hugetlb_entry(pte_t *ptep, unsigned long hmask,
- 		/* Partial HugeTLB page WP isn't possible. */
- 		pagemap_scan_backout_range(p, start, end);
- 		p->arg.walk_end = start;
--		ret = 0;
-+		ret = -ENOSPC;
- 		goto out_unlock;
- 	}
+@@ -1014,13 +1014,15 @@ static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
+ 	struct vm_area_struct *vma = walk->vma;
+ 	bool locked = !!(vma->vm_flags & VM_LOCKED);
+ 	struct page *page = NULL;
+-	bool present = false;
++	bool present = false, young = false, dirty = false;
+ 	struct folio *folio;
  
-@@ -3178,7 +3178,8 @@ static long do_pagemap_scan(struct mm_struct *mm, unsigned long uarg)
- 		if (ret != -ENOSPC)
- 			break;
+ 	if (pmd_none(*pmd))
+ 		return;
+ 	if (pmd_present(*pmd)) {
+ 		page = vm_normal_page_pmd(vma, addr, *pmd);
++		young = pmd_young(*pmd);
++		dirty = pmd_dirty(*pmd);
+ 		present = true;
+ 	} else if (unlikely(thp_migration_supported())) {
+ 		const softleaf_t entry = softleaf_from_pmd(*pmd);
+@@ -1040,8 +1042,7 @@ static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
+ 	else
+ 		mss->file_thp += HPAGE_PMD_SIZE;
  
--		if (p.arg.vec_len == 0 || p.found_pages == p.arg.max_pages)
-+		if (p.arg.vec_len == 0 || p.found_pages == p.arg.max_pages ||
-+		    p.arg.walk_end == walk_start)
- 			break;
- 	}
- 
+-	smaps_account(mss, page, true, pmd_young(*pmd), pmd_dirty(*pmd),
+-		      locked, present);
++	smaps_account(mss, page, true, young, dirty, locked, present);
+ }
+ #else
+ static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
 
 -- 
 2.56.1
