@@ -1,95 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797294773;
-	b=WuV051TFq8Nlh5DKM7B1DBUBZCJ+b7yNURpa16+j5d+AMm9jHs9h/xG5bJ6vee4ye8x5
-	 vN6Rwn9kD7qkZti4orV74vzLpyILtA+qAmShXMZLce/q3sU1wlxdnBHWjgXiqRRm2XtpJ
-	 XzRhj62PJtuauYZoIPK6m/J5Gl/3IrwNu1yCQj1LYkM6cH0HH5iBu5FFFSju65i806orM
-	 KHJNR4rLAQT9osOK3QZgbMvuBNtglFOFg63sem8+GV+2Xx6v7Yz1C/aj9JQPYZXUfFnnJ
-	 kUP6s1te549PHIJhHl+SOJtDAqDvuk5pxdVhoL0inw6KIgbixFUgYLlqOtvi4NVutzg==
+	t=1797294962;
+	b=IHynMEH+S6ZrZQVekSQf2wIGZdXXQkZDi1Pl9U2p/pxzZ+r/8LHoEO2sUbTnLV+cwK93
+	 h3qJamKu+gZcf0b3INsNZekOoQzOwCQxR0IMyYKgGnx6h9Wc1kLKuBeGZiSQDd+3Ol41W
+	 cmIlk3+vRlmq++nyYp7EWvi1Yeo74cYw27YxvWKVbnGc0yKzG7GKOIU2CswZ4NhgO7VjQ
+	 jtZdPgJvymx3SMTq3wQ5zBoEFdEfAvMpbc+o46C0IVAenAtS6Of/bVHIO/lqnzDTouYPF
+	 MvFXxrRMUuUxzWG0u77SUxnLPfYEtK2UB3dguODWjvXDOvjXb32yix77jjT8FrZ9exA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797294962;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BFAY487cdotb+pVadB0z2s3qkIXX3rXYfnAzppjPn6k=;
-	b=grGLqPhAOJhQpmI0DfKtAWZqyCVwwzTcymh7cxgRCtIZ5BX+EZN3JT24JRX/r7/VJdzh
-	 QzSl2F8eM2m8zO78qW0kOhnMneIT+pGVtwjRQ4dB1KxI11P4HwQqKaKXG8hpmvzAJkTJW
-	 Yr4t82oZLsC9b83fcNd5PBQ4LtzPfKrUcGeXmiw0fIz699hDVRA1uaG/o+JY/vKcbX3LH
-	 MetCd6YxzqhIaOvhM3e0b2C5WqefHF0PY135Xoc0CsJSKrw8Xowdbxj2pYaVvA9DVf88u
-	 V1+SkZojCoym4EKGHmohfmayhvcxwW7XIXKw/RzyYgNA61EpxGc9DtDfmC0XIh6z6IQ==
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=+SvJxEUMOwzeM5u6+GYNwOrUql43931Uql29uvOSdC8=;
+	b=K/afscYWk6weKJLWrNldx/fafHLi2/22s870glu7nkFDuu9aAxTYwFRs/5Jd5tnNB4QE
+	 YfSQZj5rJwMO6c0KPvc59ZkNJz70IFkAyRuY+zRuWFZiHDYIK013iOAjq1KzC8sw2egJ/
+	 cWONBMyMRGVG0Ua2GWNHaB38pKjg1djdsavBRwu6FxUUo2gDoDBoXhgGAhd+o/xlj7WTD
+	 mJpWqJcrdU46bAi2Do2RNS7BZMNy+IOuRFQ1mkphFLX0wsD84Q7MHI2fzkS53XCkGkbwC
+	 0qeNOLpSH72daMIHKuE46YTWlfjSQxOzCx66HinIPMGXVShhWQCgESBOwWiqD9zse2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z4xZ+0fe;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FUAi54yH;
+	arc=none smtp.remote-ip=209.85.128.169
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640E8606A321
-	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 00:32:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 640E8606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20B63606A31D
+	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 00:36:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20B63606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z4xZ+0fe
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-389abda70cbso233084eec.0
-        for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 16:32:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FUAi54yH
+Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b4c2da74c0so1723167b3.1
+        for <linux-fsdevel@vger.kernel.org>; Mon, 14 Dec 2026 16:36:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797294772; x=1797899572; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BFAY487cdotb+pVadB0z2s3qkIXX3rXYfnAzppjPn6k=;
-        b=z4xZ+0fe6vZ1bQsE9eS4SUD+AYOGSSfzU8vlmNRqYZNjTP61Pj74eb65rjIySK+3+/
-         /Luiefk8pobanYoldsovteMEIsACoPr36wzFUvKb4f9UuBEOqiFmss9X7157+JVMsvUX
-         zyc/EiQE4ETvhegUnkyzRwjCdm3eScvPsRqpPCYC2zVs1ANeRFVzJgXA4JQIEFhNjcbW
-         TTdE1HPJhZO1DDjR30z9qL8flcNUQ8Pj+uXRMWJgVhgFSEb70t/Im5OyfQI2lMWa7VjB
-         rqcLUdDbNevzO2eR/OAgdrrlfOQ27qACMvH8I5WMJx5GlK7vbQFZSP4/4rV1hvOrmFMI
-         N3cA==
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797294960; x=1797899760; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+SvJxEUMOwzeM5u6+GYNwOrUql43931Uql29uvOSdC8=;
+        b=FUAi54yHRfeEiCEcWed/N3PvHG87v7IFRo3VwJL4Y0Rseqs/emutgie06RoxxdYrjp
+         TqG9M8G8BM1SU+uRqMDqP1X6X3scIAaeNK6+gfFrN3Rvy0KlW7uWN1WHnY46V0Vfr8ve
+         jNlZvPMPh1bdBzEah/YMDEERkr7O54PSZErFxY7Kq22UF53LtQ7dGQFMK9vmLg4Lc5Qc
+         RRWCGouvU789gty/VSYVQ+i+tW3YdyTfystm9xOMjIjumJgM0jQRYtZzx3MhV3vmWxNw
+         1NwkGCrnZL+Tvh9/wF+KULbJAtPIOcK2DDOzqYUfZYcq8OXDaHMmfQBjb58x953CnphU
+         T2PQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797294772; x=1797899572;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BFAY487cdotb+pVadB0z2s3qkIXX3rXYfnAzppjPn6k=;
-        b=IK4bjrKZUxVMC9clJ2SD4Gdd8AZjyVUSf+PmyWmFs21fy5gLpNw7C3UvUT1p5hbaQ9
-         7+FVSvn9pwQyT4lhgHdyurW/o7YNAavq++D46lPQJj8seJSaVLovEhU0rdyRVAGkLFIo
-         xGZvCsG2b77qywdGobWPvmPVpApEgLKr2JjnBAmG85XBakZJmPqOln/0jCzTI8yOo9P1
-         0bKXDoy/Fy0Ui1DZ7uMkLNYvoor2Kl2YF/DuqQRYHcRNULwkOgu+yy4VGRlVNfNXOfk1
-         5oZhPY2+4kQEoPqgfSqnMtC5Cn4XYnoN7IbGt3t9rMB5K18WR5LTWes/N+aqbg8IVx1f
-         pbtA==
-X-Forwarded-Encrypted: i=1; AL+hErEhBgQGFj4ZYlwVKR3MCruRsRDh7Dszv5mOumckGh9VOgYQsQoUY4XSDTHcTanM4ZQZBvZypmMi9+TGBWXS@vger.kernel.org
-X-Gm-Message-State: AB4q+uESXnN462Zqovn1AQlkMgWDrcHSRb5Zbn2DJT4zcqm1yayRX7sa
-	IMSnpgS7qY1/fSYZl6pjZpzhzBnTPnu4HgGRzjWA31AXbJWnAjmbawM/
-X-Gm-Gg: AZFdTZeFT/dK2/KOOgJnb63c410KeGJcBFfnIIv5sSeEdc/Kv3cSX+eLR0pbQEb0pZf
-	zOFvxXUgt8vdhUpOaCC+fS7IMr+G4+oYhGMsn/YeL0BHKd7zlisim25aCvH8rSwj16HfxaLylvf
-	3KdFH7xAiEIH8758PmxQzijA0kn+/17aq1wS6nDW2+MnQ+q9Q0h14VtU51wQf38BJZYYiqNX39w
-	mCkPDZOkjuYZ2VwMTDLwWNS3ccqkLXezyKvvcrNOHM0U7tE5wbwamWTDt4c+Y6VSXBGG2BIjJCt
-	Cg7dRbxUZ88HFDOOG8Xmk8T/FHHzy42WQNkdvhze0/Bv4zZ9hl4YM+P6w0imdi/NuprUxxDgNWM
-	Rjmzl/P5hRVeioviKGSHFCps5yhTLtVe6icWjSo971+GYn7NAIvjvOvzK/e1xlcD3ljPd5ZApZ7
-	BcMjTn3gfKKrDu12TN4QdoTYuyX0uCU3MUEApzB/uUhXkr0dP6m5TsHZGGUmDBJR/cx89hKxp/M
-	tMFKsJ7d7zm/OxYmdqxOpEK7ogarGIwVQHaWKvOM6okjSmoBBfQpPgWaEccCTswAP8vE4harDnu
-	PTYnGRPhGdqAdRbU9+nVI13gb6J4nAWdjmDd2bLlnAPr3N26SDmwWcnPDvzIepC61WOuoP+cbxR
-	pA6+b2XWHcMHAHbm0DklipZNJdXXODl4DUUjZrg==
-X-Received: by 2002:a05:7300:5388:b0:36f:2e77:93e2 with SMTP id 5a478bee46e88-38a40b4216emr492754eec.28.1797294771964;
-        Mon, 14 Dec 2026 16:32:51 -0800 (PST)
-Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a025f0sm572379eec.15.2026.12.14.16.32.50
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 14 Dec 2026 16:32:51 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>
-Cc: Baolin Liu <liubaolin12138@163.com>,
-	ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH] ntfs: discard the clusters of deleted files and punched holes
-Date: Mon, 14 Dec 2026 16:32:42 -0800
-Message-Id: <20261215003242.89205-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+        d=1e100.net; s=20260707; t=1797294960; x=1797899760;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=+SvJxEUMOwzeM5u6+GYNwOrUql43931Uql29uvOSdC8=;
+        b=NdZSiLWkqOAXt4zyHxWlfSf7kvqPv5aRh1M1WpI7luwoTY5KknHm9BULXkwiFBHw/b
+         JB9BKOaV1+JqXwZ+xIKxBHJnaL8z9Mzf6iizPvq9Q3b9Il5jwFGm+At7EpwbfpF1TPNp
+         f7SXjBTPzRw2+OejysqK1peLdfqk/bvBoAKEcq3sM2/tr/Xpc2507X81ien+y8y8Dd58
+         7V+hsyBk0MCbVJmeHEH59lY4qB4vnaB57nGnAyq6pj6yWYwfGI85Nya+PPw9eYiT0F15
+         Dxtg66I9TNxt2xpATEkR/s8zUcH+LBKsYxxoN2bYlkLdkQ+lctIJeIKxf5ZLLY6qzAVI
+         6GwQ==
+X-Forwarded-Encrypted: i=1; AL+hErGmoS9dO/sRND8Dd44+4odWW8FFhXtXJV4vnfks7Ql25ChBdsbmryjjbqMSuuDNVktB10JvqgVTv7u9bEgs@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3kQ9kcYFLTFVQ+96aOeM3SSPovJK0+sV/qAEa6qgCWOmpHtc3
+	USgfzLtyhALIgpqAVqnnc0OuDFT8BEsa7x8ofud1EshzGoI41RZBrxHYIFTgncVSMbQ=
+X-Gm-Gg: AZFdTZeUdlRzKo7OVqnfqw/Aos5yML3Av4unYsMZSW40E74GRHpFKU5JmJtzOXek2TC
+	jxad2lYEwekmMhZIx83PK9G8lSNIBIZpeaxfGWFH6BwAOenWF4K89Y69Jk+MyvmTeat1IGAPr5b
+	9IHmFNtvFkUkZaC62jyoMwcPUG2S0Q6AD+Ruqq9GAg3qtIknaPEft3PEQSdZTkw7J8m2w5PfgiZ
+	zwmEeIdpw1f1AXIVbEvwY7TudD2wO8Iwiw9K8lYnIPoGRuNNirvVpwwKPWaLl9eSzuMNuyMFhH+
+	aN05ASSLGZKcNRDfp2sz3rp7CI5QK9mo2AUe3AOG/4cl32D0lx3WLzwCufe9Mmg0NE5/efcsOmU
+	FGPLGY+CJVlMNKF4Q+MOOQNFRhZVuMS3Clu6aL8ADtwAzGZP4ru1Kbe9UOfq/Pj3ifSqPmLZQil
+	ZxK7oeJOj+WdA/7ZDuKalPVU0bftuuNdlY+gjp7XjW/k4M17GL6LC5F0LKKgqvrz9oZBtEvYpEF
+	beZfRweRB89cqKIDa3bOwBs8T0WghhNmVoHzdrXdoW7+0yKK1vDI2+myVKmcqVh5k5IuVxV0JYt
+	BtswsWL0j+zhlooazfgwe8CMusmF+f4rnTGhcLVib03ETJgXvAIZWCA4NBqbrjQPzDp1nG2P0IJ
+	TSJa3xEoik61Bdpbobsq/sP7OkW4pox93WJIVGg1gk7Xn/iL2WrI0xxhSO6nT8dA+bEFuWinXnZ
+	5TDanFJOj50BwbCHtOi4w=
+X-Received: by 2002:a05:690c:112:b0:8b5:6b8d:13fa with SMTP id 00721157ae682-8b7776c9f0cmr23938777b3.63.1797294959863;
+        Mon, 14 Dec 2026 16:35:59 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:bfed:7aa0:59e3:d6a4? ([2600:1700:6476:1430:bfed:7aa0:59e3:d6a4])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8356042sm1408887b3.5.2026.12.14.16.35.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 16:35:58 -0800 (PST)
+Message-ID: <9a9becf8354554cea62943dc519afdb5957eb7db.camel@dubeyko.com>
+Subject: Re: [PATCH v6 1/2] hfsplus: check the parent lookup after a node
+ split
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>, John Paul Adrian Glaubitz
+	 <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>
+Cc: Ozgun Kultekin <ozgunkultekin@gmail.com>, Andrew Morton
+	 <akpm@linux-foundation.org>, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Mon, 14 Dec 2026 16:35:57 -0800
+In-Reply-To: <6af0abe1941ea8587df84abccda25c742151b4b9.1796980840.git.kyuwon.cho@skku.edu>
+References: <cover.1796980840.git.kyuwon.cho@skku.edu>
+	 <6af0abe1941ea8587df84abccda25c742151b4b9.1796980840.git.kyuwon.cho@skku.edu>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -99,80 +139,132 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-With the mount option discard, only a truncate discards the clusters it
-frees, in __ntfs_cluster_free().  The clusters of a deleted file, of a
-punched hole and of a collapsed range are freed through
-ntfs_cluster_free_from_rl(), which never discards, although the
-documentation promises a discard "for clusters freed on file
-deletion/truncation":
+On Sat, 2026-12-12 at 06:12 +0900, Kyuwon Cho wrote:
+> hfs_brec_insert() and hfs_brec_update_parent() look up the parent of
+> a
+> newly split node with hfs_bnode_find() and pass the result to
+> __hfs_brec_find() without checking it for an error pointer. They also
+> ignore the result of __hfs_brec_find(), which fails with -EINVAL on
+> an
+> invalid record or key in the parent. fd->record is then -1, and the
+> new index record is inserted at record 0 of the parent, out of key
+> order.
+>=20
+> Return both errors instead, and leave fd->bnode on a node the caller
+> holds: hfs_brec_insert() puts the old node only after the lookup
+> succeeded, and hfs_brec_update_parent() resets fd->bnode to the node
+> it
+> holds, as on its other exits. -ENOENT from __hfs_brec_find() only
+> means
+> that the key has no exact match, so it is not an error here, as at
+> the
+> start of hfs_brec_update_parent().
+>=20
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Fixes: 9250f925972d ("hfsplus: handle more on-disk corruptions
+> without oopsing")
+> Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> ---
+> =C2=A0fs/hfsplus/brec.c | 32 ++++++++++++++++++++++++++++----
+> =C2=A01 file changed, 28 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/fs/hfsplus/brec.c b/fs/hfsplus/brec.c
+> index c56ca7a852b1..6663a6a79954 100644
+> --- a/fs/hfsplus/brec.c
+> +++ b/fs/hfsplus/brec.c
+> @@ -78,6 +78,7 @@ int hfs_brec_insert(struct hfs_find_data *fd, void
+> *entry, u32 entry_len)
+> =C2=A0	int data_off, end_off;
+> =C2=A0	int idx_rec_off, data_rec_off, end_rec_off;
+> =C2=A0	__be32 cnid;
+> +	int res;
+> =C2=A0
+> =C2=A0	tree =3D fd->tree;
+> =C2=A0	if (!fd->bnode) {
+> @@ -154,12 +155,19 @@ int hfs_brec_insert(struct hfs_find_data *fd,
+> void *entry, u32 entry_len)
+> =C2=A0	}
+> =C2=A0
+> =C2=A0	if (new_node) {
+> -		hfs_bnode_put(fd->bnode);
+> +		struct hfs_bnode *parent;
+> +
+> =C2=A0		if (!new_node->parent) {
+> =C2=A0			hfs_btree_inc_height(tree);
+> =C2=A0			new_node->parent =3D tree->root;
+> =C2=A0		}
 
-  # mount -t ntfs -o discard /dev/vda /mnt
-  # dd if=/dev/urandom of=/mnt/f bs=1M count=8 status=none
-  # sync; rm /mnt/f; sync
-  # awk '{ print $12, $14 }' /sys/block/vda/stat
-  0 0
+The return value of hfs_btree_inc_height() is ignored here, and the
+same happens in hfs_brec_update_parent(). If it fails, new_node->parent
+is set to the old tree->root. The code already behaved this way before
+your patch, so it can be fixed in a later patch.
 
-Discard each run in ntfs_cluster_free_from_rl_nolock() once its bits
-are cleared.  Its callers hold lcnbmp_lock, so the clusters cannot be
-allocated again before the discard is done.
+> -		fd->bnode =3D hfs_bnode_find(tree, new_node->parent);
+> +		parent =3D hfs_bnode_find(tree, new_node->parent);
+> +		if (IS_ERR(parent)) {
+> +			hfs_bnode_put(new_node);
+> +			return PTR_ERR(parent);
+> +		}
+> +		hfs_bnode_put(fd->bnode);
+> +		fd->bnode =3D parent;
+> =C2=A0
+> =C2=A0		/* create index data entry */
+> =C2=A0		cnid =3D cpu_to_be32(new_node->this);
+> @@ -169,7 +177,11 @@ int hfs_brec_insert(struct hfs_find_data *fd,
+> void *entry, u32 entry_len)
+> =C2=A0		/* get index key */
+> =C2=A0		hfs_bnode_read_key(new_node, fd->search_key,
+> =C2=A0				=C2=A0=C2=A0 HFS_BNODE_FIRST_REC_OFF, fd-
+> >key_capacity);
+> -		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
+> +		res =3D __hfs_brec_find(fd->bnode, fd,
+> hfs_find_rec_by_key);
+> +		if (res && res !=3D -ENOENT) {
+> +			hfs_bnode_put(new_node);
+> +			return res;
+> +		}
+> =C2=A0
+> =C2=A0		hfs_bnode_put(new_node);
+> =C2=A0		new_node =3D NULL;
+> @@ -466,12 +478,24 @@ static int hfs_brec_update_parent(struct
+> hfs_find_data *fd)
+> =C2=A0			new_node->parent =3D tree->root;
+> =C2=A0		}
+> =C2=A0		fd->bnode =3D hfs_bnode_find(tree, new_node->parent);
+> +		if (IS_ERR(fd->bnode)) {
+> +			res =3D PTR_ERR(fd->bnode);
+> +			hfs_bnode_put(new_node);
+> +			fd->bnode =3D node;
+> +			return res;
+> +		}
+> =C2=A0		/* create index key and entry */
+> =C2=A0		hfs_bnode_read_key(new_node, fd->search_key,
+> =C2=A0				=C2=A0=C2=A0 HFS_BNODE_FIRST_REC_OFF, fd-
+> >key_capacity);
+> =C2=A0		cnid =3D cpu_to_be32(new_node->this);
+> =C2=A0
+> -		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
+> +		res =3D __hfs_brec_find(fd->bnode, fd,
+> hfs_find_rec_by_key);
+> +		if (res && res !=3D -ENOENT) {
+> +			hfs_bnode_put(fd->bnode);
+> +			hfs_bnode_put(new_node);
+> +			fd->bnode =3D node;
+> +			return res;
+> +		}
+> =C2=A0		hfs_brec_insert(fd, &cnid, sizeof(cnid));
+> =C2=A0		hfs_bnode_put(fd->bnode);
+> =C2=A0		hfs_bnode_put(new_node);
 
-Fixes: 11ccc9107dc4 ("ntfs: update runlist handling and cluster allocator")
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
----
-On ntfs-next (b327e561ac1e). Tested in QEMU (arm64, virtio-blk with
-discard) on a volume made by mkntfs, mounted with discard. Before:
-rm, fallocate -p and fallocate -c send no discard. After: rm of an
-8 MiB file sends 1 request for 16384 sectors, a punched 4 MiB hole
-8192 sectors, a collapsed 1 MiB range 2048 sectors, rm of a file with
-40 runs 40 requests; the rest of a punched or collapsed file reads
-back unchanged after a remount. Without the option nothing is sent.
-A file of 1500 runs deleted while another process writes and fsyncs
-1200 files into the freed clusters: all 1200 read back as written.
-Four writers and fstrim for 40 seconds, and all of the above on a
-kernel with KASAN and lockdep: no report, no hang.
-Independent of "ntfs: discard freed clusters before releasing
-lcnbmp_lock" (sent 2026-12-13): the two apply in any order.
-Found and written with the help of an AI coding assistant.
+I tested the series on the hfs tree for-next branch (a3d51b7e9f42), on
+top of Ozgun Kultekin's key buffer size patches, in a KASAN/lockdep VM.
+xfstests -g quick on HFS+ has the same 8 failures as the baseline, with
+no new KASAN or lockdep reports, and the attributes tree tests pass.
 
- fs/ntfs/lcnalloc.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Tested-by: Viacheslav Dubeyko <slava@dubeyko.com>
 
-diff --git a/fs/ntfs/lcnalloc.c b/fs/ntfs/lcnalloc.c
-index 7e00016f42ad..d1e8a3569f7a 100644
---- a/fs/ntfs/lcnalloc.c
-+++ b/fs/ntfs/lcnalloc.c
-@@ -19,6 +19,18 @@
- #include "bitmap.h"
- #include "ntfs.h"
- 
-+static void ntfs_discard_clusters(struct ntfs_volume *vol, s64 lcn, s64 count)
-+{
-+	u32 gran = bdev_discard_granularity(vol->sb->s_bdev);
-+	sector_t start = ALIGN(NTFS_CLU_TO_B(vol, lcn), gran) >> SECTOR_SHIFT;
-+	sector_t end = ALIGN_DOWN(NTFS_CLU_TO_B(vol, lcn + count), gran) >>
-+		       SECTOR_SHIFT;
-+
-+	if (start < end)
-+		blkdev_issue_discard(vol->sb->s_bdev, start, end - start,
-+				     GFP_NOFS);
-+}
-+
- /*
-  * ntfs_cluster_free_from_rl_nolock - free clusters from runlist
-  * @vol:	mounted ntfs volume on which to free the clusters
-@@ -57,6 +69,8 @@ int ntfs_cluster_free_from_rl_nolock(struct ntfs_volume *vol,
- 			nr_freed += rl->length;
- 		else if (!ret || ret == -ENOMEM)
- 			ret = err;
-+		if (!err && NVolDiscard(vol))
-+			ntfs_discard_clusters(vol, rl->lcn, rl->length);
- 	}
- 	ntfs_inc_free_clusters(vol, nr_freed);
- 	ntfs_debug("Done.");
-
-base-commit: b327e561ac1e6a63d6a718ea05534089d68a1534
--- 
-2.39.3 (Apple Git-146)
-
+Thanks,
+Slava.
