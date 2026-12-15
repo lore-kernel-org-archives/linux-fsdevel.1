@@ -1,63 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339831;
-	b=2QYt1qImSWhF1mBPAYXSa+aykNOKFkbV+CuoReMHhW3mBDaN6uFx/VCEBbT0qsTH2yKJ
-	 cXy7E8D3/uaPhcakEldy6Qh/NCCRlvqUt4a/xVSI01vD2iLgSELbx5nhERItdbK3f9JrK
-	 roFxKqm9XZkEVqJoY2IiZcmNsUJvmdTFLqud9sbGTNe0YNoSKVWO9uzbOxJCwhJnCSJGk
-	 3PcGWsNCaefYuHWOHL2nbymjkcZNWn8i3IjQ7SMGcrE2r8muVFXPAEm81m2QMMDDWcsjX
-	 icGk0Twi2UT/TTxvCUuWwKelJ7CaakMe9aBjj90y3we6h6YJV4mNJpxn43d9bUBwKCA==
+	t=1797339855;
+	b=J0FJSl9fmfDFb/9Mgf+lAo5bIk0JA8g+cEfYDeDJ6nmbxaAdQNu/kCVEtAvunLFtuvZl
+	 kPte1h/OT2Hj4DBL/sTVnim1x6y3+l952coM3qbvg+cCHklG2g84NadVZV9c4ALSLiqGy
+	 xu3OJetWMuGSmuyXu42uEKiZFtmTXJH/j/YjighbfNf3irNYwk8PJNQz3AirGo41zRKRQ
+	 WZjLdnHbPOsh75tfv6u9Wom8CLpNTHfYj1TcuGNT1WkcXwHJXW1IXCPVJiFuioMUFIa9m
+	 odpphU+Kjm5FasWfSNkVCPGDR7csUJxGAg/b6lHyKdGB93x1h4TqNWpWv7AMLLygCEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339831;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=hnkG4BYRn+BPwOe3wobK/CWJzdbITG90EyRbX1E02a0=;
-	b=q8uZKdwcNiWkIK60wb4C/F+yK5XDrpa2tK+LjEFhtYvkmAqdCPDDoHUcLoOHeRa5S1/3
-	 soSDFRBgSHo/sJweRd4SuXUXPHM5vNGgsbPoPEOWJZRar7vIHQ8EcymSPleVYKxbIdCG6
-	 sRp/sYMZoYaK5xWv3M/rXDrYWAkyrJygc8njxPww7MZ0RTTN0aaM27PRPgYANK5RVHOW8
-	 pybPIB2oxTV7Gv9Gj9hrgiz2EmgozsMYrHf57hkJ7DtfUbxrJ3/8Pgj3HlOuw1u/ew1n8
-	 IMt0I+V8RaMOUE1jENRzhr5B+/oh3WlUqVi39hVwV3aviLayXN9G5UU7rmPOdDj3mSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339855;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=urKbY9v8Jxjuv/6docVPkgrUjRwUUTwPA7dXFE+qMd0=;
+	b=qqkYa4VkABZ27WY/MJidNBg4CTWSNosWH7SYFRJO5MWytK35RAv5/GsHoP1yNcA75A/2
+	 b8BVgWRF/zgwYg7z7Ckcqs5CyWN7rXjn5nhDvBCQWUgijTQsxjMkGBESNekxj8iEGD1V+
+	 vv2NZLmuYuMEcAYb5iNUMby5Urw/hqyWswQtHg8q+jd3kTxOePg0Bg5m5/bUlosx4dB9E
+	 WnlJCmaH64IAH65rOxncj0ywlAIziMshvZPGZtVA5qouI65aThkpPn0SWR5nLY/jwfUY3
+	 2UfheD4OjhdECL/yGb9//7zRtaYbNPLdchMxUjQTg5iAxjHsBXFnDYS0C9CSN5c5K6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUMwn6JD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QswSSscr;
+	arc=none smtp.remote-ip=95.215.58.1
+Received: from mta1.migadu.com (out-1.mta1.migadu.com [95.215.58.1])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98878606A31D;
-	Tue, 15 Dec 2026 13:03:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A781606A31D
+	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 13:04:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A781606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUMwn6JD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E43201F01564;
-	Tue, 15 Dec 2026 13:03:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797339831;
-	bh=hnkG4BYRn+BPwOe3wobK/CWJzdbITG90EyRbX1E02a0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UUMwn6JDyJITBofVSZvHQDsc7QscGJ/nB7R7129cc5r0DwHkT6d4P4OmbS6dd1+N+
-	 tdSM2ui+h+MZF5hX9sUIT1o2BOkjI4Ysh+4OIxHyGgpZmLxMyEiE1eJM2BmPGukcs6
-	 iYxZpDRHI0LBpShGdFDLF8C8sh3c/QHE3E4nyXVy2zl7TngcnZzjJMVvawynmJQZMl
-	 mXHhdaMO29AXLTzdpFhuiMCz0dNbqQkoUueHZ+ORqWjMsx6SkkMhD3103YmtU2t2p6
-	 btCPwtJP7Y/8RbZjzhl9Q5YYyWuelXeO/KU7SQW+Ll2PnUX81gVhK1LYvJkRlTEaGJ
-	 +o0uisFUb08wA==
-From: Christian Brauner <brauner@kernel.org>
-To: Christoph Hellwig <hch@lst.de>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
-	Chris Mason <mason@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	linux-btrfs@vger.kernel.org,
-	linux-ext4@vger.kernel.org,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	gfs2@lists.linux.dev,
-	ocfs2-devel@lists.linux.dev
-Subject: Re: [PATCH 5/9] fs: copy fiemap extents to userspace after ->fiemap() returned
-Date: Tue, 15 Dec 2026 14:03:42 +0100
-Message-ID: <20261215-losging-dielenboden-blumen-d3471c9c0552@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215080337.GC26944@lst.de>
-References: <20261214-work-fiemap-kbuf-v1-0-f7b64765130b@kernel.org> <20261214-work-fiemap-kbuf-v1-5-f7b64765130b@kernel.org> <20261215080337.GC26944@lst.de>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QswSSscr
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=xeQQKuGeZHfcQAXNpzvaonIa2BAyDWKFJDnww+POJ8E=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797339851; v=1; x=1797944651;
+ b=QswSSscriOyO0R6xJTSs03qoYjW7rfAKVoEVB1iT1T7CKPiEYSs66HSStljgAJgt7NV/KHQl
+ Ufwivrfa3F2sLQl+OeQOG/IfWR86er/V2ByCL8QgxIW/RIwUoKALxnMaeqcediXrkAP4UO0n5JW
+ L7rDxYVxfUQe0ojR6mJO3Hy0=
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 68bf40a72f28cbce;
+	Tue, 15 Dec 2026 13:04:11 +0000
+X-Mizu-Trace-ID: 68bf40a72f28cbce
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <1420ab1e-f7aa-4eca-ad47-4cff983aae37@linux.dev>
+Date: Tue, 15 Dec 2026 13:04:09 +0000
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -67,39 +58,53 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1668; i=brauner@kernel.org; h=from:subject:message-id; bh=Ezi4rNdVrKze0R/Mud3RKkIhlhH64tKRj2DrI9BNXJQ=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrITqwhfSpGDz7uXVuSzzFdqx/Sw3G1hFG6Ot1a Sn1WznncM+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayE6sAAKCRCOsFbVPuyx LTXvEACjUsctE3Y9F1Btft/1Jzq9LHe2sSPVMBh9uKXrB/WQsLM6Lf2gxe4dxPb+6QHR+OZKlhH qxvdXxfP5npd37bojDkB4Nqr3RHq/A3d8BtQWGM0rf6EIy1opHyJ0bD2HwXXZTW9LePUSp1IZk4 8QOPYceSoessh4vASHGQFQn1xh3WKzbLsMpD2oyZlfeCJU01y8ydF25s0DY0ciBb6GGLP+QLAmR OnPSZH5dEfaBQxgZpITLFzo+xBWgzS+gwuwPsMtRrtrrOiMF4PEEvudtRe3FB0APK1Ycxz1alQt Lvmmavs/fzrNWOJa9MFoM/DS+v0/dg3HcHHai7c3u5iYtrrSiH4gXa0PDHVCvJYzvd5AbYu9LwO DfJhbfbr1ykiqlHdDX4jAKRln9Zj9cB0J7CkmMx0RDwWBqKa7ZoVsq1yA1oa+vTEKtEWwkpi2ZR cWaN6ypQok+ymU4+i2ceinrgMOt0FTXo7cQ2d6hQWUgbCl7XANNpqaVpcs5sf/1osOEQALtOu00 ADNvIbEkqfawDwRHRaPCl10nDAsduitwVWDjCeHDHiAh20mVNQsx4DmyU/w91yEKp7urgn9igpa yRvfRMuQSlz0ne7sokE5YkdZEDTbUs0UYfdXSApunytZqjiE6QlL5eVjBdKFUMvk/Hhx9ofimqF iMnUbv4rYR
- X6KoA==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] seq_file: start with a 4K buffer regardless of
+ PAGE_SIZE
+To: Christian Brauner <brauner@kernel.org>
+Cc: Al Viro <viro@zeniv.linux.org.uk>, jack@suse.cz,
+ gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+ johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
+ linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
+ shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
+ harry@kernel.org
+References: <20261208222408.67218-1-usama.arif@linux.dev>
+ <20261215-auspacken-wenden-teppich-bc6ae50a2770@brauner>
+Content-Language: en-US
+From: Usama Arif <usama.arif@linux.dev>
+In-Reply-To: <20261215-auspacken-wenden-teppich-bc6ae50a2770@brauner>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 09:03:37AM +0100, Christoph Hellwig wrote:
-> That is a fairly low limit.  And at the same time a really large
-> allocation.  File systems generally have a count of extents per inode
-> that could help with sizing - it would not be correct for range queries,
-> but for the common all file query it is very useful.
->
-> For that we'd need to keep the user copy logic inside the method, which
-> seems relatively easily doable.
 
-I don't think that works:
 
-* xfs has a per-inode extent count but ext4, btrfs, f2fs, gfs2, ocfs2
-  and nilfs2 don't. So most filesystems have nothing to size the buffer
-  with.
-* Whoever can write to the file controls the count. Punch every other
-  block and you've got millions of extents. So we need a cap anyway and
-  with a cap we need to continue behind the last extent anyway.
-* Keeping the copy in ->fiemap() means every filesystem has to drop its
-  locks before copying on its own again. For iomap the filesystem takes
-  its lock around iomap_fiemap() so iomap_fiemap() can't do it for them.
-  That's how we ended up with three different workarounds in btrfs,
-  ocfs2 and gfs2.
+On 15/12/2026 04:30, Christian Brauner wrote:
+> On Tue, Dec 08, 2026 at 02:23:31PM -0800, Usama Arif wrote:
+>> Patch 1 fixes xt_hashlimit, whose ->show() fails reads with EPERM
+>> instead of letting the buffer grow once a hash bucket prints more than
+>> the first buffer.  That already happens at 4K with 4K pages, and would
+>> happen at 4K everywhere after patch 3.  It can go through the netfilter
+>> tree, as long as it lands before patch 3.
+> 
+> I think 1/3 could go through netfilter right away? That seems like a bug that
+> should be fixed.
+> 
 
-The page isn't large either. btrfs has allocated one for every fiemap
-call since 978b63f7464a ("btrfs: fix race when detecting delalloc
-ranges during fiemap"). And 73 extents per pass isn't slow. Mapping
-100000 extents is 6% faster on ext4 and 12% faster on xfs than mainline
-because it's one copy_to_user() per page instead of one per extent. The
-exception is btrfs on files shared with a snapshot because it sets up
-its backref cache again for every call. I'll let btrfs keep that across
-calls in v2.
+Yes.
+
+>> Patch 2 lets the opener choose the first buffer size and has sysfs ask
+>> for PAGE_SIZE, which sysfs_kf_seq_show() needs.  Patch 3 makes 4K the
+>> default first buffer for the rest, as kernels with 4K pages already do;
+>> larger records grow the buffer by doubling, as they do there.  Patches 2
+>> and 3 are for the VFS tree; patch 2 also covers the SYSFS_NO_SPLICE ops
+>> from vfs-7.5.kernfs.
+> 
+> It's pretty late in the cycle so I'm going to put this onto vfs-7.6.seqfile.
+> You don't need to resend unless there's any big disagreement.
+
+Sounds good, Thanks for queueing it!
+
