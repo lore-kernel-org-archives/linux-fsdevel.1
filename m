@@ -1,49 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344666;
-	b=4cjisYzYPNMsCaGGfrmZ0MbRu/yx+0vTpYWJld2dIegZIsS3bEUxBhlWDcq0CroCp3Vn
-	 LB9xhGlIYmDd779RH/OSgY0KIyDaJCLtFrAa+mpEYfnX7t7iMalt/20spVJS9Ji0lUm/I
-	 UW1MmCACOwchrBrF5zq72wTc50XDy6NWylr/489kYAc1tVLwkHGP06UvqSIu7XJwCDe4D
-	 iIE1z42V1r9yQ1VWY441a2uq01XGWTTh1OAZXy7EifaBqhc44vJ7DTMPlt17hw6bkKCqU
-	 i37Zpu3jZHXDOcQqVucKW2IRe/20Xsgl2WyIh5At05CEuc/MGt3dunDAkSKqagA9KOg==
+	t=1797346711;
+	b=ZSvfbiL+fOxGgLbUNSxBait9R/UseTsK0H1N8ghC7BAFEr81UHaTcTe8oU+TODmD6vSA
+	 HH8lI3uY/yr0j9iXo1Mbw5rwanGSCTYdHxckzfx+7hPzKGUGlGJJnS8l93A8/5I1SCkRM
+	 93BlclhV0slZxakxCIVHUsoTl9+mrCifOn0AekhJZeOf4pnAtNq4S3HLTrtHuuvubo7Nr
+	 z6OrCxiBEfkqoRexJYnptkpz+UPV82xWIZUsPlHpavAzjT8tXH7+KjGzFY56wgPpjZcU2
+	 r1fyh7VMLXwf2aYADRekJhpUO1XnlaU8lQ321l1h5C2NqIyhjuwi2/2Q7aKdMx0TFow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344666;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=e9E8ain0sPTmbn4V9ZctaCPVpGfmxpW/vtq4B61cSMc=;
-	b=xYw0JD16Xm2wvWmzTTzfCItgTupQOdezwObxFunRvslO0UfhKpuPO4mWMACbYGolNyJh
-	 J8O8JAm2FwKXbvGIsa1xNjm/0AxOx+We7+8s5mUt31qucbedj2E5RgrEL8G1jiP2ekAVv
-	 qX2uf7uUO+7h5nFFsp0n3KG1ITDWEbhQVj/CaxHke0JxpgNOkC/KxN2RMrdsgJMhcao4X
-	 ERGEpC4uInmwVesHZm2/gbNL4kTHf3yX0jXRwNsU3xPxCA+2oWNYyb4FPHBX5mLW+1n/7
-	 o8odvn3Y0AXQGczNeHeFXmTktPZUNSqqk/KHMRPjzFyn+u7xhpA/U4QlTpny2TCRK7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346711;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=huVWHzTjBMQyL249bnR2ZJNDFGici83gSgLalLbVpRA=;
+	b=aNbsSrdSrqrG8T+cfLQw+eyE25zGc9yvzZmq15kNcUpVV3eOXStr0H/3RzZ1C2RVRyb+
+	 P1DcDgE2uQ/FiB92GarVU1Z9NZW1R0KPQbYSR14zvfjvHKyWb/SqbjTEgiEX0w3HaE/gE
+	 w8QpXxMdjRVCaeqQGzB9jh8PJJhgUokbcpooHBFztN8ysC7OSC4bJhbC8EDI7gEnsyo+7
+	 b3LKvuZqK/EhxxizazjuPuVl+ZEFAqBTqQDMX4hZDBLrsvNHkhSoDy9lqhwwy0noo//ql
+	 zI5Em1NEoHMjvFnHYDQcC5sFOOQMKjK+bmH2k84dCZclQqhrjPKdPqZD1tA4otnDnmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FrwKaAp/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dJGc07kr;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1T9pSbdE;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=aQM6tT+z;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=y6aO3qJq;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E01606A31D;
-	Tue, 15 Dec 2026 14:24:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D27B8606A322;
+	Tue, 15 Dec 2026 14:58:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D27B8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrwKaAp/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A5E11F01564;
-	Tue, 15 Dec 2026 14:24:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797344665;
-	bh=e9E8ain0sPTmbn4V9ZctaCPVpGfmxpW/vtq4B61cSMc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=FrwKaAp/gZEqrLq0Wu0xvAY6GviWigP5P715mVPPt46hXGaHjkO7Ms53sV2NxX5oe
-	 LU2QyWHnsbxknWvyJci4vP8/LrlHuUTrwCm9wrumfulOG5Pg0njrp20oUpqcB03lvX
-	 z1i8dAwd+nJ+ijDiYdMtvXaP7JCQGMhfQFhY4HCrNwD8kyV03OtPO5ShlQbpY/aA6I
-	 uNyFuOYQ0O02T5gaGYhB/sBD73ffN6RCx7RpRllLJvoVXnvsWSx1CtkkrZuNeK7wMe
-	 CCHj1nstA7A9ZSiIQdj/+5nC06dduNnmN5t5brMXKUPpLL5Zb6YctjEhJzE6fMxJ3t
-	 piIOQ9UNrCEgA==
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Tue, 15 Dec 2026 14:22:50 +0000
-Subject: [PATCH 4/4] fs/proc/task_mmu: do not read young/dirty bits of
- non-present PMDs
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dJGc07kr;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1T9pSbdE;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=aQM6tT+z;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=y6aO3qJq
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id DEC5A22764;
+	Tue, 15 Dec 2026 14:58:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797346707; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=huVWHzTjBMQyL249bnR2ZJNDFGici83gSgLalLbVpRA=;
+	b=dJGc07krHvRWjYh0Cwfa41z/2z133uNmI5EmQCz4VCgaFihtGUqkCZKtUphnidHTOJDNkf
+	QXsFNXgYcKCMo69cz6TrlaefdDkyim76arKqHJyJqiMUM2t7pPAJ3xDJVYIueIoR+KNS79
+	kW6aomWN3ZOhZkpc7JOKeFAwIfpoEUA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797346707;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=huVWHzTjBMQyL249bnR2ZJNDFGici83gSgLalLbVpRA=;
+	b=1T9pSbdE8nivV1wqxkkucFahTLfxCwqJ4sMJpwbI3WSUXYwXu6BiAsbzsmkQtwX8l1DR1m
+	0UvGcdazi5ItZvCw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=aQM6tT+z;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=y6aO3qJq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797346706; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=huVWHzTjBMQyL249bnR2ZJNDFGici83gSgLalLbVpRA=;
+	b=aQM6tT+zEzCZ7rlpGUtFQRXKZ89Lpt8fR6tpCtzEFvGXJiVeufB943v67K6q0YQPmDOi4x
+	nnV0dY45kgZhw83+poVhsFE994BTCUdlZsLEXQVIMB8CzAz0LqTaMp3YXX2odFrKyF17Dl
+	Dkoq3j0BZQOXi22z2yURrV6D0gQqoNQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797346706;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=huVWHzTjBMQyL249bnR2ZJNDFGici83gSgLalLbVpRA=;
+	b=y6aO3qJqoYqwn8Uj2G2O0YNNyXLNDBa1m2pZNjAUjSsZHz8iXos61WzZzQ+xjOqM4unzB0
+	LY7EgJnOGM1jayAA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A3F9013408;
+	Tue, 15 Dec 2026 14:58:26 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id Iw0gJJJVIWtvfAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 15 Dec 2026 14:58:26 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 3E8BC11EA37; Tue, 15 Dec 2026 15:58:26 +0100 (CET)
+Date: Tue, 15 Dec 2026 15:58:26 +0100
+From: Jan Kara <jack@suse.cz>
+To: pavee.zheng@gmail.com
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, Tejun Heo <tj@kernel.org>, 
+	Baokun Li <libaokun@linux.alibaba.com>, Liz Fong-Jones <lizf@honeycomb.io>, 
+	linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] writeback: pin bdi in inode_switch_wbs_work_fn() for
+ root wb
+Message-ID: <vvijyq5e45g5bpljsxq3bpgx7mlcwmgyohrqurcw3b57ucjd76@f3mwcnxd2fj3>
+References: <20261212-writeback-pin-bdi-root-wb-v1-1-7d677ac2f421@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -53,87 +114,156 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-sashiko-bug-fixups-v1-4-8973fe8293d6@kernel.org>
-References: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
-In-Reply-To: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
-To: David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, James Houghton <jthoughton@google.com>, 
- Peter Xu <peterx@redhat.com>, 
- =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
- Muhammad Usama Anjum <usama.anjum@arm.com>, Arnd Bergmann <arnd@arndb.de>, 
- Andrei Vagin <avagin@gmail.com>, Stephen Rothwell <sfr@canb.auug.org.au>, 
- Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- Ying Huang <huang.ying.caritas@gmail.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
- Sashiko <sashiko-bot@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1834; i=ljs@kernel.org;
- h=from:subject:message-id; bh=B6eJL5R+V6ENO8zOXGR3QCpiBUeu3/zK4mTxGYqesAo=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVfUuXv02Z9qLJtMxFtHKr/BuR/GevFxf92fhI5p+Kj
- duNqiK1jlIWBjEuBlkxRZbnX8T3B4mEzeu84O8GM4eVCWQIAxenAEyk5A3D/7hA5ybfw/dmFx1e
- umln+c1ZRg47Pp4uqrzLfXBGY/jFqMmMDJ9+7xdt8n97tLvBa1bSlfcSU3bP3iw1oc/x+/8T7V2
- M5qwA
-X-Developer-Key: i=ljs@kernel.org; a=openpgp;
- fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212-writeback-pin-bdi-root-wb-v1-1-7d677ac2f421@gmail.com>
+X-Spamd-Result: default: False [-11.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_TLS_LAST(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FREEMAIL_TO(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[10];
+	TAGGED_RCPT(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.cz:dkim]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -11.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: DEC5A22764
+X-Spam-Flag: NO
 
-smaps_pmd_entry() handles both present huge PMD entries and non-present
-ones such as migration entries, but invokes pmd_young() and pmd_dirty()
-unconditionally.
+On Sat 12-12-26 23:08:06, Pavee Zheng via B4 Relay wrote:
+> From: Pavee Zheng <pavee.zheng@gmail.com>
+> 
+> Commit 31c1d19ead2c ("writeback: use a per-sb counter to drain inode wb
+> switches at umount") replaced flush_workqueue(isw_wq) in
+> cgroup_writeback_umount() with a per-sb counter drained via
+> cgroup_writeback_unpin(sb).  However, process_inode_switch_wbs() calls
+> cgroup_writeback_unpin(sb) before calling wb_put(new_wb), and
+> inode_switch_wbs_work_fn() subsequently calls wb_put(new_wb).
+> 
+> For non-root cgwbs, inode_switch_wbs_work_fn() grabs a percpu_ref on
+> new_wb via wb_get(new_wb), which pins new_wb->bdi until
+> cgwb_release_workfn() drops it.  For the root writeback (&bdi->wb),
+> wb->refcnt is unused, so wb_get() and wb_put() do not keep bdi alive
+> (while wb_put() still dereferences wb->bdi).  Once
+> cgroup_writeback_unpin(sb) wakes umount, generic_shutdown_super() can
+> unregister and free bdi via bdi_put(sb->s_bdi) -> release_bdi() ->
+> kfree(bdi) before process_inode_switch_wbs() and
+> inode_switch_wbs_work_fn() finish accessing &bdi->wb:
+> 
+>   BUG: KASAN: slab-use-after-free in inode_switch_wbs_work_fn+0xf9c/0x1330
+>   Read of size 8 at addr ffff00000c632068 by task kworker/0:2/67
+>   Workqueue: inode_switch_wbs inode_switch_wbs_work_fn
+>   Call trace:
+>    __asan_load8
+>    inode_switch_wbs_work_fn
+>    process_one_work
+>   Freed by task 93:
+>    kfree
+>    release_bdi
+>    bdi_put
+>    generic_shutdown_super
+>    kill_anon_super
+>    btrfs_kill_super
+> 
+> In inode_switch_wbs_work_fn(), when new_wb is &bdi->wb and list is
+> non-empty (at which point every queued isw still holds
+> cgroup_writeback_pin(sb) and pinned inodes referencing a non-root
+> old_wb, keeping bdi alive), pin bdi directly with bdi_get() instead of
+> wb_get(), and drop it with bdi_put() after processing all items.
+> 
+> Fixes: 31c1d19ead2c ("writeback: use a per-sb counter to drain inode wb switches at umount")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
 
-For a non-present entry these bits are not meaningful, so the referenced,
-dirty and lazyfree statistics reported in /proc/$pid/smaps[_rollup] may be
-incorrect.
+Ho, hum, ok. I was thinking about it and yes, I think grabbing the bdi ref
+is the cleanest way out of this. But I just wouldn't bother with the
+conditional and do bdi_get() / bdi_put() unconditionally with a comment
+that this keeps root wb alive as well.
 
-Fix this by only reading these bits if the entry is present, as
-smaps_pte_entry() already does.
+								Honza
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Fixes: c94b6923fa0a ("/proc/PID/smaps: Add PMD migration entry parsing")
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
----
- fs/proc/task_mmu.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-index 4fb8f26985d2..5aa0f757c812 100644
---- a/fs/proc/task_mmu.c
-+++ b/fs/proc/task_mmu.c
-@@ -1014,13 +1014,15 @@ static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
- 	struct vm_area_struct *vma = walk->vma;
- 	bool locked = !!(vma->vm_flags & VM_LOCKED);
- 	struct page *page = NULL;
--	bool present = false;
-+	bool present = false, young = false, dirty = false;
- 	struct folio *folio;
- 
- 	if (pmd_none(*pmd))
- 		return;
- 	if (pmd_present(*pmd)) {
- 		page = vm_normal_page_pmd(vma, addr, *pmd);
-+		young = pmd_young(*pmd);
-+		dirty = pmd_dirty(*pmd);
- 		present = true;
- 	} else if (unlikely(thp_migration_supported())) {
- 		const softleaf_t entry = softleaf_from_pmd(*pmd);
-@@ -1040,8 +1042,7 @@ static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
- 	else
- 		mss->file_thp += HPAGE_PMD_SIZE;
- 
--	smaps_account(mss, page, true, pmd_young(*pmd), pmd_dirty(*pmd),
--		      locked, present);
-+	smaps_account(mss, page, true, young, dirty, locked, present);
- }
- #else
- static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
-
+> diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
+> index 15260cf2a29b..af2e2bf3e0d3 100644
+> --- a/fs/fs-writeback.c
+> +++ b/fs/fs-writeback.c
+> @@ -593,7 +593,9 @@ void inode_switch_wbs_work_fn(struct work_struct *work)
+>  	struct bdi_writeback *new_wb = container_of(work, struct bdi_writeback,
+>  						    switch_work);
+>  	struct inode_switch_wbs_context *isw, *next_isw;
+> +	struct backing_dev_info *bdi;
+>  	struct llist_node *list;
+> +	bool is_root;
+>  
+>  	list = llist_del_all(&new_wb->switch_wbs_ctxs);
+>  	/*
+> @@ -603,11 +605,18 @@ void inode_switch_wbs_work_fn(struct work_struct *work)
+>  	if (WARN_ON_ONCE(!list))
+>  		return;
+>  
+> +	bdi = new_wb->bdi;
+> +	is_root = (new_wb == &bdi->wb);
+> +
+>  	/*
+>  	 * Grab our reference to wb so that it cannot get freed under us
+> -	 * after we process all the isw items.
+> +	 * after we process all the isw items.  For the root wb, wb_get()
+> +	 * is a no-op, so pin its parent bdi directly instead.
+>  	 */
+> -	wb_get(new_wb);
+> +	if (is_root)
+> +		bdi_get(bdi);
+> +	else
+> +		wb_get(new_wb);
+>  	/*
+>  	 * In addition to synchronizing among switchers, I_WB_SWITCH
+>  	 * tells the RCU protected stat update paths to grab the i_page
+> @@ -619,7 +628,11 @@ void inode_switch_wbs_work_fn(struct work_struct *work)
+>  
+>  	llist_for_each_entry_safe(isw, next_isw, list, list)
+>  		process_inode_switch_wbs(new_wb, isw);
+> -	wb_put(new_wb);
+> +
+> +	if (is_root)
+> +		bdi_put(bdi);
+> +	else
+> +		wb_put(new_wb);
+>  }
+>  
+>  static bool inode_prepare_wbs_switch(struct inode *inode,
+> 
+> ---
+> base-commit: 0ca54c94c5b1c4280fe344ac848faec1e425f095
+> change-id: 20261212-writeback-pin-bdi-root-wb-14e1e7fe5f30
+> 
+> Best regards,
+> --  
+> Pavee Zheng <pavee.zheng@gmail.com>
+> 
+> 
 -- 
-2.56.1
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
