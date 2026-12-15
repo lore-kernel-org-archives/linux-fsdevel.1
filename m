@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344651;
-	b=mw24yMA2La2vULW4JMgej27Ps7ig9fDInGhrNNYCfrZwVUkVPYArxjQVwg0Ei1fv7V2v
-	 fd9jn5+3jMLk+IgQ7k4hl1k7BH5W8YiGDcQsk2d5IiPFx13n6HoappUb454i1iLeYRySH
-	 f89k5lN42SMhAYwaZUwobRnN9uzEMsE1f1VBGvNf4HcvvT4YGPZ2GDZffqwEAkNyLvfIr
-	 8zHInTJbvcqOqaCCc6fkFRAq9gGS3DiBqcIMpeho8S4vfpD2V+o+j1C/LLOX0+YaH8XCK
-	 LIYfVyOwQKUDjBlpH5g+aO4NjVQaDs2wcSwm5S0SJ4WOG+1qqJKNq8X1tZ+f4HvV4lA==
+	t=1797344659;
+	b=rqfoAplsf6hrD78MIHhVKOhRRwicj9Hc2q9EJpE3S+oFtdM0dGugsJwbSkc86xY4w7ed
+	 eh6D2hkOAAdbCa2RixuQDsVOVyUMXqNxndf2thEgcRImcFMEAPN72klViE6KTP0jGBdsT
+	 8uTE6TUD77AWshTRj9ipndqPAom059ymXLat3nSiwpZMiSyiO5LDXdC+kE3vko4x38XBA
+	 3qiac3Cf2uBOWDfJ4oa/KqUdTJOlfQvuy9jME8611f5OGI6o1vg95qist+Aj3WysomPt5
+	 SkLS7g3jqYfoQ9t9BghUtmQwhh12Co7CREkKUHYvfnFMYZRfz/p/MRYQUzZ0IzBsPmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344651;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344659;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=GhBLdxr57mVTIICaZbI29XCejiC1KJ33LyXDQy4Jqlk=;
-	b=4dXrDi5Nm6nI+jdJTTOfmwdSvOKytM0J3qq17mbOb7ZInhTlU01zFfHWCKkok4nXDUoW
-	 TfyP7QHTwzPVAjFQeJarQazdkt8pEznU4UrahcZ9i4AzsZTEiE0tvwZyVGza3h8DoAkmp
-	 gOgt07jMPBKzYEe8HOJ9pT0BX2IkgA81tDmaNOGMrtphJV0ZR+a+xhWI3asHvFVsqIXH1
-	 LCJkMgkamEbnNES4lHYQLPkZUYuvO+iAQ8+z9GY9rpDxUmkiuFj5ehPyODqoNwR6wAWzd
-	 0Qy2o/bSyrf0UKeS1HcfcmIpIjC65w/i0+VRlIMLFXvpyf5DGjzRcuFXYtKGgXpYxxQ==
+	bh=q3/5GSAEh19Cmb0aBXE6r60oVwGjR6PO0xNjcwKtGOM=;
+	b=l32VVe9FBPB2OpfutdFByWnlbk0jSvwFkauMRXnJ5ISvP5ovmhRus49qT5PPyZAzgj6a
+	 gyORso7EQGCmT4RmhYzdCkfcmbMGa/bxrev+vkqCL6PhzFxHOJtpVBWYmZ2V4B37QABqM
+	 3xxTtAtvtpqDlu90jd0mSze3I3WpCiyky1mlSs5reXPMqvg7UqGe7PXY16eyBS6SkiMXl
+	 7Ab+OcJcpSSl4Z2Ce/Hbgm5O1MVenMBF06R6uLt0mjdYSTDGpB54zYjBR5yqHITneUAiR
+	 nHw+nYmgKdkvf4UJocVVlCZ1r7wK92P/v9UvCg7DxkMW/nOGmKz1cb9dxIRPr3xL3gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YODeVGk0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NknQIFlN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8DBF606A31D;
-	Tue, 15 Dec 2026 14:24:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04244606A31D;
+	Tue, 15 Dec 2026 14:24:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YODeVGk0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97A8E1F01566;
-	Tue, 15 Dec 2026 14:24:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NknQIFlN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E86AF1F01564;
+	Tue, 15 Dec 2026 14:24:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797344651;
-	bh=GhBLdxr57mVTIICaZbI29XCejiC1KJ33LyXDQy4Jqlk=;
+	s=k20260515; t=1797344658;
+	bh=q3/5GSAEh19Cmb0aBXE6r60oVwGjR6PO0xNjcwKtGOM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=YODeVGk0QqK5fBFk1E3uNeNUqBwToily7N+KtB1DCDKS1/XgWyjgjUuSdfl3z++/p
-	 Y2DGwVTupiq92b+AHLPgMUuWARwo0HTBOTvouWq/zmopWtPIKnDSldutP4iu3T5OZu
-	 KpDg2RZvrpFw15Yw74o1CjcBn+T0Cao1Kj1yF9Lhe3qA0jbrQNrXuwJRtAIpUX9fCn
-	 8uxnAbHCpvZmcH6w/lmudq3ZPpdw9Xi6Ood5k1VFS+q1g3GAhO3uIRsSLMk0WfRCPb
-	 pQs4OK6vhyvbwxnuqp6K37omYemcPczteV1tL3wxXquDWwjOWfJwiMKLvoikZR+VLD
-	 LFIeEZO8FjVIA==
+	b=NknQIFlN2JbCnveEoNUWnWO3my0CJIggFlxagY/5h5QKYd+u7YJcv91vLcE4cYr/3
+	 BQUk/EqWTsyCLTSdtOArovObW/npwQvqDtKfNvkL4YAwaWAunmu+JCshrLQj6nihd9
+	 /3DuP2lbZyRHoRCWBoqbBhAwXNoml8dhnbkEtt5O/6yfAPo42Vd7krcTyURUcCzeek
+	 Gb/3KBT0690ZZQGxdgu4QLbNySy6akJUAKFEnNRf7o9eM0EdW0NzPksX+MfCAOJOmh
+	 pv2wm00O66vaFGQBHTfjNYsrpHA3kjgYpJLlyVA1A/0ArwiM6ktX+a7SiDaLJHpVSI
+	 Rq+DSmmW1PhGA==
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Tue, 15 Dec 2026 14:22:48 +0000
-Subject: [PATCH 2/4] mm/mprotect: do not add error to page count on page
- table alloc failure
+Date: Tue, 15 Dec 2026 14:22:49 +0000
+Subject: [PATCH 3/4] fs/proc/task_mmu: stop PAGEMAP_SCAN walk on partial
+ hugetlb page
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-sashiko-bug-fixups-v1-2-8973fe8293d6@kernel.org>
+Message-Id: <20261215-sashiko-bug-fixups-v1-3-8973fe8293d6@kernel.org>
 References: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
 In-Reply-To: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
 To: David Hildenbrand <david@kernel.org>, 
@@ -75,86 +75,65 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
  Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2363; i=ljs@kernel.org;
- h=from:subject:message-id; bh=Mw/xKepR85WRy1jh81mOyeQfSKf4kJRprk3wb1CK874=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVfUtXVkfderbc03Rn8JlpisFbrT482aR1ve+PxT7bq
- e8lin6t7ChlYRDjYpAVU2R5/kV8f5BI2LzOC/5uMHNYmUCGMHBxCsBEuI8z/FNqqo0+saue8+TJ
- mMM6G7uilpdmOv84nzC5YcPrjV77SzQZGfaHW2l4MDZtlFr1f+vqyt83DW1FI4S81/74cHIWg7z
- kY14A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1948; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=Rb1NYV0aLsu7e2pMYazsegfniQLUhYDgq297Sp2GQq4=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVfUunr1/V+8n7+vuwiZ3XAnWdbxjL2/iKvss9Ne9Di
+ QK/ttqZjlIWBjEuBlkxRZbnX8T3B4mEzeu84O8GM4eVCWQIAxenAEwkzJORYbve/wmdWz3zov1W
+ WzP5XJXu38fzNvXKjykdmi8sXhS0lTP89+76eeHNO56Ir5MNJbUNjpo9uFlkKz4t8bHFLdZHVSH
+ szAA=
 X-Developer-Key: i=ljs@kernel.org; a=openpgp;
  fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-Since commit d1751118c886 ("mm/uffd: detect pgtable allocation failures"),
-change_pmd_range(), change_pud_range() and change_p4d_range() can return
--ENOMEM if a page table allocation fails when populating uffd-wp markers.
+When using the PAGEMAP_SCAN ioctl specifying PM_SCAN_WP_MATCHING, hugetlb
+pages cause a bit of a headache in do_pagemap_scan().
 
-However their callers add the returned value to the running page count and
-continue the walk.
+This ultimately calls (via the pagewalk API) pagemap_scan_hugetlb_entry(),
+and if a written hugetlb page does not fit within the remaining
+max_pages budget (i.e. a partial hugetlb page), it skips the range by
+resetting walk_end to the start of the page.
 
-This means that the error is either reported to userspace as a bogus error
-code or, if enough pages were otherwise updated for the sum to be
-non-negative, not reported at all, leaving part of the range without
-uffd-wp markers on apparent success.
+However, when it does this, it still returns 0, so the walk continues.
 
-Fix this by checking for an error at each level and propagating it.
+Subsequent smaller entries may still fit, meaning that pages beyond
+walk_end are reported and write-protected, and walk_end may then be
+overwritten such that the hugetlb page is skipped altogether.
+
+Fix this by returning -ENOSPC to stop the walk.
+
+Since the range was reset, do_pagemap_scan() would then retry from the
+same hugetlb page indefinitely, so also terminate the loop there if the
+walk made no progress.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Fixes: d1751118c886 ("mm/uffd: detect pgtable allocation failures")
+Fixes: 52526ca7fdb9 ("fs/proc/task_mmu: implement IOCTL to get and optionally clear info about PTEs")
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 ---
- mm/mprotect.c | 25 +++++++++++++++++++------
- 1 file changed, 19 insertions(+), 6 deletions(-)
+ fs/proc/task_mmu.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/mm/mprotect.c b/mm/mprotect.c
-index e18d4e12fc34..f14edae98602 100644
---- a/mm/mprotect.c
-+++ b/mm/mprotect.c
-@@ -620,8 +620,13 @@ static inline long change_pud_range(struct mmu_gather *tlb,
- 			}
- 		}
+diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
+index e3d894ed2b91..4fb8f26985d2 100644
+--- a/fs/proc/task_mmu.c
++++ b/fs/proc/task_mmu.c
+@@ -2896,7 +2896,7 @@ static int pagemap_scan_hugetlb_entry(pte_t *ptep, unsigned long hmask,
+ 		/* Partial HugeTLB page WP isn't possible. */
+ 		pagemap_scan_backout_range(p, start, end);
+ 		p->arg.walk_end = start;
+-		ret = 0;
++		ret = -ENOSPC;
+ 		goto out_unlock;
+ 	}
  
--		pages += change_pmd_range(tlb, vma, pudp, addr, next, newprot,
--					  cp_flags);
-+		ret = change_pmd_range(tlb, vma, pudp, addr, next, newprot,
-+				cp_flags);
-+		if (ret < 0) {
-+			pages = ret;
-+			break;
-+		}
-+		pages += ret;
- 	} while (pudp++, addr = next, addr != end);
+@@ -3178,7 +3178,8 @@ static long do_pagemap_scan(struct mm_struct *mm, unsigned long uarg)
+ 		if (ret != -ENOSPC)
+ 			break;
  
- 	if (range.start)
-@@ -646,8 +651,11 @@ static inline long change_p4d_range(struct mmu_gather *tlb,
- 			return ret;
- 		if (p4d_none_or_clear_bad(p4d))
- 			continue;
--		pages += change_pud_range(tlb, vma, p4d, addr, next, newprot,
--					  cp_flags);
-+		ret = change_pud_range(tlb, vma, p4d, addr, next, newprot,
-+				cp_flags);
-+		if (ret < 0)
-+			return ret;
-+		pages += ret;
- 	} while (p4d++, addr = next, addr != end);
+-		if (p.arg.vec_len == 0 || p.found_pages == p.arg.max_pages)
++		if (p.arg.vec_len == 0 || p.found_pages == p.arg.max_pages ||
++		    p.arg.walk_end == walk_start)
+ 			break;
+ 	}
  
- 	return pages;
-@@ -674,8 +682,13 @@ static long change_protection_range(struct mmu_gather *tlb,
- 		}
- 		if (pgd_none_or_clear_bad(pgd))
- 			continue;
--		pages += change_p4d_range(tlb, vma, pgd, addr, next, newprot,
--					  cp_flags);
-+		ret = change_p4d_range(tlb, vma, pgd, addr, next, newprot,
-+				cp_flags);
-+		if (ret < 0) {
-+			pages = ret;
-+			break;
-+		}
-+		pages += ret;
- 	} while (pgd++, addr = next, addr != end);
- 
- 	tlb_end_vma(tlb, vma);
 
 -- 
 2.56.1
