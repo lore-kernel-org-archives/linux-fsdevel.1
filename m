@@ -1,70 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338453;
-	b=FTVyG7Hzr9NwAgrkfaiNtbGTjK9eL2+I39ZO+5hkqHzkOtLvDhfUNiWtqMUqF4hC7AQF
-	 Qx1Xnuso4ATPBhshhIfIYybaKAFqBxPbWDNriPHz0+qWwO9wk9ByG7hvz25iQyW+v7aDo
-	 G8iKzIMDXeOOXU3Arv375o86zS3jt1LPccXUNALvansCl0MsCL6kV7p86lsidQSpYfRaU
-	 JdEMNScynm/vL4LqsLaoRWNgxzCZeP4+gQSWD2eIRER4TkBuVelSlriTsHiOn20zuE/iY
-	 6jU5EUEl7++B5rnPJM4snvuDzUTOXQa+SW/lPQ7C8eQOjh7w3rv8Rd6NRHJU2jD+pDA==
+	t=1797338589;
+	b=EPP+bz0qSb3iSWzb3E1gztkwe5JT42NHLyuEFUSxdXLHxcLYZyprRXVo4PG9zMxol1yh
+	 4HjwlQJKDcB+9IywwtEd0t9jGF9svgE+FjxuUJR+94xscGvqgBVGqQcWEoFFHlTpCJDfj
+	 pPHpCImaQ30TjWAuJluBRKIbZTVvUHb7JjUR+jER+/mKPX6AJw5icxCCiP9EifMk648gc
+	 fyO+wJAQylMEhsH991lPrHzG4Y7yBf0z3weGW2zka4HYlZYvURanxeJD8YpA1es+CyfAe
+	 tqezp3msGeaZvZKw2wxKSdMm4mevT1yChIAcDb5vbbb/ue/MzU/3uSQdPGfcLqGtHNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338453;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
-	bh=S/B8ah76mSLbJPCgU4pYVIANEWQrtl5LhPWEQH7id3A=;
-	b=jI4QtupT36//Ld3p0HwsAK6ckAKv9DjSOH7Tc924V8/Wdz4HN3E0K2SCzImVVFsSHdxZ
-	 3cvp0J0JBze8niwHGazNQ8juq7oKr5wIQQiBsx+fi8ZoGbjjHYYh7LgPfHOI7qOH+I5eO
-	 KVjk/5jAkXHL5zoL1jcg25G8cWd55eHlPG0GnE2S5Anz+cgP6l1jTljkwPBiRixHVkXNT
-	 e+bykkwcPkjuDOO3VE9zesHH31uUo5qh5bthIj346QaimJH5xI3nR+VIyKpmvxajB4Pni
-	 1epQ2GacC45woRIx9Xo2hz+vz3UY0HrDaSaO8hZhhea4F5pngL2ymhJL8C+nSaCUT3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338589;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sfNsPwpYo1s9ciXmF/Y1C1FK/AUDHE8HRdfnzGR64q4=;
+	b=SmZjRiamn+osnnRXXzCsaKHacZXK4APsKSsw6GLptkGcKzpz2sPG9AI/MaCLDnmKKcLp
+	 AgbAux9Ty83+ASFLce1q5TcXuMytHtV30GLd1h+gBME4ydExVqkE+TjfUL33KQeUD/J/e
+	 dOlYwkbIPQlgtynmpxBhfdAU0HlxmdPkpPZrMRdwE5R/Z29oMl0ibE+vRRr9v1KWo9uZy
+	 tEjxfmIrWuGFG6z8tuH6vm4U0mE2RgME3tB6FKpFUubFvSClJStoau+BtEGDEs5GtzGat
+	 WdZ7G1tO76J9IV9YYcQjbTmZJTulg5Xlx6cx1u97SgP51t7JUxC861D54adO3fsBWMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=WNcsC5fJ;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QLN/JC3V";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 344C1606A31D;
-	Tue, 15 Dec 2026 12:40:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 344C1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD7C606A322;
+	Tue, 15 Dec 2026 12:43:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=WNcsC5fJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1797338449;
-	bh=S/B8ah76mSLbJPCgU4pYVIANEWQrtl5LhPWEQH7id3A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=WNcsC5fJq21jGa2zG7R0Sq2p5Gc/A0xE9Dcn+gB7ElqzboFoqGAyuTVikpYMgtQED
-	 z+lhnAlzztLBDX/D7FpyFyLGddW8ftV+6VqubPnITfaQATxjr+hcTM1x3ABXRggkRT
-	 1DElGkP/rBNpMzJnpjZ9j24JXYYQna+vgoyv+1aKhv3plerq+ns386S5pr+8JAre1g
-	 KwBkrfwEiJoLbAUcjx49jyhbendJKtjFDthhykEWqXfF1Y15GxCtFiBHoLLCN9ceuv
-	 2O9/JQRo1mwZbNUP+02Tuj48p8RleipKD4W46ZkRWQJa63/1+rk8s7oVrtC5tNP4wY
-	 uhVef45a6Fxdg==
-Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 6F45860074;
-	Tue, 15 Dec 2026 13:40:49 +0100 (CET)
-Date: Tue, 15 Dec 2026 13:40:46 +0100
-From: Pablo Neira Ayuso <pablo@netfilter.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLN/JC3V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C50A91F00936;
+	Tue, 15 Dec 2026 12:43:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797338589;
+	bh=sfNsPwpYo1s9ciXmF/Y1C1FK/AUDHE8HRdfnzGR64q4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QLN/JC3VuvRzp1xAY7h2/Oj97bJ0QsOQ/zTm5QBeYcRumCYB9mqY5gAzltpILtUA/
+	 qDp3n+uYT78yHnC+mDWEp4L80g7Oy3EGjmIYBzSrJfzjFsY7J02Wb8eWEK8iiXr9Ib
+	 ZalBQJp3Rywd5Eit6AsNJab+xyHcXtE6clpTMnH83RGSt0Rq6hTfgdZfuTrcLkRfVf
+	 Fdr92zpfFy3EbfE0HNOD/EH54uO4kUufnSDq+B4eOm4YhNkeGCPGXBshvJ3+TzrXUd
+	 Nj0qvTniMMAh7PWVTkZOCIUI9SpqM7/MPieOKMYi0NugKRovTd8ePCy0lfUqleJDUb
+	 Z30OQkmaJDlEA==
+Date: Tue, 15 Dec 2026 12:43:00 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
 To: Christian Brauner <brauner@kernel.org>
-Cc: Usama Arif <usama.arif@linux.dev>, Al Viro <viro@zeniv.linux.org.uk>,
-	jack@suse.cz, gregkh@linuxfoundation.org, rafael@kernel.org,
-	dakr@kernel.org, johan@kernel.org, fw@strlen.de, phil@nwl.cc,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
-	hawk@kernel.org, linux-fsdevel@vger.kernel.org,
-	driver-core@lists.linux.dev, netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, riel@surriel.com,
-	shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
-	harry@kernel.org
-Subject: Re: [PATCH 0/3] seq_file: start with a 4K buffer regardless of
- PAGE_SIZE
-Message-ID: <ayE1TgVDXfZbfGkv@chamomile>
-References: <20261208222408.67218-1-usama.arif@linux.dev>
- <20261215-auspacken-wenden-teppich-bc6ae50a2770@brauner>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
+	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
+	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
+	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, 
+	Linus Torvalds <torvalds@linux-foundation.org>
+Subject: Re: [PATCH RFC 05/10] mm: tell lockdep about page faults in kernel
+ mode
+Message-ID: <ayEwt50fJJelS42B@gremlin>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <20261214-work-lockdep-nofault-v1-5-0c9180dc78a5@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -74,30 +64,75 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261215-auspacken-wenden-teppich-bc6ae50a2770@brauner>
+In-Reply-To: <20261214-work-lockdep-nofault-v1-5-0c9180dc78a5@kernel.org>
 
-On Tue, Dec 15, 2026 at 01:30:21PM +0100, Christian Brauner wrote:
-> On Tue, Dec 08, 2026 at 02:23:31PM -0800, Usama Arif wrote:
-> > Patch 1 fixes xt_hashlimit, whose ->show() fails reads with EPERM
-> > instead of letting the buffer grow once a hash bucket prints more than
-> > the first buffer.  That already happens at 4K with 4K pages, and would
-> > happen at 4K everywhere after patch 3.  It can go through the netfilter
-> > tree, as long as it lands before patch 3.
-> 
-> I think 1/3 could go through netfilter right away? That seems like a bug that
-> should be fixed.
+On Mon, Dec 14, 2026 at 07:38:18PM +0100, Christian Brauner wrote:
+> A page fault in kernel mode takes mmap_lock with mmap_read_trylock()
+> and only sleeps on it when that fails. Lockdep doesn't record a
+> dependency for a trylock. So it only learns that the locks of the
+> faulting task are held across mmap_lock when the fault happens to race
+> with a writer.
+>
+> Use might_lock_read() before the trylock. The fault may sleep on
+> mmap_lock after all.
 
-I guess this is a LLM finding, ie, noone has hit in production is spurious
-EPERM, then I'm inclined to follow nf-next for this patch.
+It's only really by convention that kernel-mode faults take the mmap lock
+via get_mmap_lock_carefully() (though I don't imagine that's going to
+change).
 
-> > Patch 2 lets the opener choose the first buffer size and has sysfs ask
-> > for PAGE_SIZE, which sysfs_kf_seq_show() needs.  Patch 3 makes 4K the
-> > default first buffer for the rest, as kernels with 4K pages already do;
-> > larger records grow the buffer by doubling, as they do there.  Patches 2
-> > and 3 are for the VFS tree; patch 2 also covers the SYSFS_NO_SPLICE ops
-> > from vfs-7.5.kernfs.
-> 
-> It's pretty late in the cycle so I'm going to put this onto vfs-7.6.seqfile.
-> You don't need to resend unless there's any big disagreement.
+But if VMA locks were used this assumption would break, is worth saying so
+in the commit msg in any case.
+
+>
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> ---
+>  mm/mmap_lock.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+>
+> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+> index 83b7d3ded0dc..9cf9706c872b 100644
+> --- a/mm/mmap_lock.c
+> +++ b/mm/mmap_lock.c
+
+This file has listed maintainers who weren't cc'd :)
+
+> @@ -536,6 +536,10 @@ EXPORT_SYMBOL(__mm_reset_vma_seqcounts);
+>
+>  static inline bool get_mmap_lock_carefully(struct mm_struct *mm, struct pt_regs *regs)
+>  {
+> +	/* A fault in kernel mode sleeps on mmap_lock if the trylock fails. */
+
+Only if there's an exception table entry.
+
+> +	if (regs && !user_mode(regs))
+> +		might_lock_read(&mm->mmap_lock);
+> +
+
+I think you should only do this if it's not a kernel bug i.e. only if
+there's an exception table entry.
+
+Because, otherwise, you get a confusing, spurious lockdep report ahead of
+the oops every time that happens in a kernel with lockdep enabled.
+
+Also obviously, you can't sleep in that situation:
+
+>  	if (likely(mmap_read_trylock(mm)))
+>  		return true;
+
+	if (regs && !user_mode(regs)) {
+		unsigned long ip = exception_ip(regs);
+		if (!search_exception_tables(ip))
+			return false;
+	}
+
+>
+>
+> --
+> 2.53.0
+>
+>
+
+--
+Cheers, Lorenzo
