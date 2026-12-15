@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344637;
-	b=ycecEIZ1MDi7g8M1TISWD51+KXK7zJs0tZVHsJKLZptlAAF9xrUSzgad6zk69ddfdL/p
-	 UVaS5U1Byi2uhydJ1Si7YWMK6df2doA1TWBNpjAJUo4WOagN6ibVoND3dRdW7jgnGBh+/
-	 P9Q/cbJ9tG5skATcmDxEchQBkIWPi00TVUr5QaSLorlTNGqgdbqX+rnx/4Av1UkUoKSnL
-	 lhq2DfS9fw5/qqHvkZtvawAqvbHcNyTmCQAc/Xp3lONQbEBC9cE9lsRsYze2pk7uQ4S2X
-	 cE8ON11htyCNnnc5OkgXm3bmpxwp7Yj81VjUfrK6OyitDiH5f4YBzN4FbzpSf1Yz92A==
+	t=1797344644;
+	b=1CLTBvbEiqCdf2vTr5r0UI14RLVCc/76EbVUGUgjmplqGAH3/CK9hGJlAMF9Qz29YghQ
+	 AjK7YKJhmjlXXXxoh4PLWleSM6oTIiR+jTVLXR5eHZ0XbrIA7LtSc8oK7+Nau01uQM2FF
+	 4+VUDKnMSIfnAjDabsfe40pEPGuDKGBnfnsX7txTqiBmiC2QiKBvMlzABukdcp55MISRn
+	 paBsx1sDNvcW8viCBiZaHqC4QTXqxU772F5OkwD2sUKsLLg4cx3zh3EbhEhb52VFV2KPA
+	 fSqZSV+pXHNeKIN1xueaxyI5w6UjQkGMlOA1rT9a1aUVac909OuzGlyvVFxFeGFKZew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344637;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Patjl2LJ5qibv2ZILRafv7PDllBadQ1MNI3Aw9DgOoE=;
-	b=RAFERug1rv+/98DqdIOlDXG9e/7ZExtUKeX7BXbQwEESV3SekGpUV7NBGk5JeUeVftdt
-	 en0KoG953zwqv/Zo/XYcjPQYNbuwCv1LQvylJSH+oA6XAiMZ3v3lRyGp8v+xIFWgfujiS
-	 YqIhZHMsICIvojKPvGkEBYoSEdr4SM9LimavBQRC/Nui92YFlnMSBV2jFVODb2wuBcQ3E
-	 VUJ3yJRdfUdL42RujNlMe6RwNK7bdYoLIMW9wcQnGF+0uDU+7wmkiNqO4sG+cnC5yPi75
-	 Skr4kZZjriq1T0pI8CNhcXsyc5c7TdYYcIqpeBigz7hcTCmAnLCM9ZYuwLOZJPEAWjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344644;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=O3i1+71/hVoKWeFiD3MBodRoOBG3cptGwH9QbkREu/M=;
+	b=WaSWJyoszNpvHBBiL9f+WHU4l5OoRNeldELkfacZRVkgmPLM5Nv9sqmikPyesOyyaMRK
+	 ubTpJUpVDo+FPeVoPrkcYm+bj11LQBtYbh1qW+vn/e3HNeboznNCVJMQDR+sqRT+wSG47
+	 XxCfmBAQfKg74GYFIjJ+erFFDbt7rwBlAKY8Poe0uOMyR0+yuPeCYVSpdm1OLlb+Ub4i8
+	 6VVDCuAEFMG8uC+eurRd62Wc09nt5+pgeFBdJzdZEI6+svZD3J9wKoDCVQPIsLXmiT/VN
+	 SE/mSC6xdRhTWvFB8VaX8lwuzPkNhypIOV3mBGblTVO4lHua7ZtzQvuhGW8NucaHjpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXOmWeDX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JSPRKiWt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A47606A31D;
-	Tue, 15 Dec 2026 14:23:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD9E606A324;
+	Tue, 15 Dec 2026 14:24:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXOmWeDX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 070851F00936;
-	Tue, 15 Dec 2026 14:23:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JSPRKiWt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A6451F01564;
+	Tue, 15 Dec 2026 14:23:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797344636;
-	bh=Patjl2LJ5qibv2ZILRafv7PDllBadQ1MNI3Aw9DgOoE=;
-	h=From:Subject:Date:To:Cc;
-	b=NXOmWeDXa3O1zEth2tAACiYXUbTjhig9Ntpwyg+WrNaCjdVpuVgWDQ+E/C4c6lUDB
-	 p8FryMrXf6F2x6Z8pEafc5tk49oPEJLRko+cgRsBf85B5I0qoq4018EbLu5cLtM6HT
-	 ktn55is1XEzyHma4IJLcV4CNnMjjGm6mI9wuquba8f3R1YpJ11jr3Kaf8QTvkUg4MP
-	 nY5xeebF9PDc2o8mtXVUH4CM/WtXoxyB6CiVw5Vvo++qeQx0s6jOySf1+jj38VuPax
-	 +MZZ3swjef8ytQha6GV3NVksZv8BnUFyEeNg1TS9QrYAQG6PkZd/PS53GUumXsYdag
-	 C7oiG51/1gHaQ==
+	s=k20260515; t=1797344644;
+	bh=O3i1+71/hVoKWeFiD3MBodRoOBG3cptGwH9QbkREu/M=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=JSPRKiWtaizxpHeXbUMsVPm59/ZZwWjK7rGAxyelP+22QoR/ACChxGX3wCaRuCwfq
+	 IUzSi3WFzZle+L4YSul9mdXEG5p+G8gEpjwweOD+91TymgGeZDK6MmLEZzz7xyvhDn
+	 ctYXE0+YG6+UlrZ+ioTcvcetfAmiR7tAviff0XeghDXKdAkIy6o8nU8ACOEh0q8lA8
+	 YWmB23OTTVtT5xnlIYs9LCEQt8S9Sr8GJAk/pPgAdNEkPLL0nA+njcpGNPRwl8wWnU
+	 AkyMSmYZ0MLfiOPwCxM4gVPzZqD8qkGuonEU/tOqF8MeFjvgT5lVal77D1J9riwCXI
+	 TjHhcaA5aXV0A==
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: [PATCH 0/4] mm: various sashiko bug report fixes
-Date: Tue, 15 Dec 2026 14:22:46 +0000
-Message-Id: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
+Date: Tue, 15 Dec 2026 14:22:47 +0000
+Subject: [PATCH 1/4] mm: support PFN remap mmap actions on nommu
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,10 +54,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf+1AE43WXEW6UDvRoaCSwSKId
- xd8B3gnTLKKIdKJLH81XRdEcgVhnPtlEtYvIsG/fO28C2y9zfpbedgnTnrsm3GZmrqVNoR3NaI
- gbFmSHk/afa7rBt1RSNJkAAAA
-X-Change-ID: 20261215-sashiko-bug-fixups-3f769e95584c
+Message-Id: <20261215-sashiko-bug-fixups-v1-1-8973fe8293d6@kernel.org>
+References: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
+In-Reply-To: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
 To: David Hildenbrand <david@kernel.org>, 
  "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
  Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
@@ -76,45 +74,80 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
  Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1164; i=ljs@kernel.org;
- h=from:subject:message-id; bh=sgOP9tQKJwinpM9daymSgJjNy5Oc5dYhhzqDHq73mJk=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVfUsKgoPZRJ88zBb7eWDzaa6P5Wu+ccYdVd7utbenb
- w3D15oJHaUsDGJcDLJiiizPv4jvDxIJm9d5wd8NZg4rE8gQBi5OAZhItyfDbzaHy9mWx1zUGP7c
- nCTP/7NZ59qc3kP/w2Nmea56tPDFlHuMDNtvf/s45dcVD3+ZadIWrw3mbVfolOv/07G98MXkqjU
- RsRwA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2226; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=fhanKn23CLDvbS1b+cWg03W5Q8V8UUov/wIXuOCesVI=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVfUtzYgwLfmmZBXDzsjXumCb61dptSbjEVWbBnoepd
+ +Z1Jb3sKGVhEONikBVTZHn+RXx/kEjYvM4L/m4wc1iZQIYwcHEKwESOtzP8FWE69Oj3+RvaNXWR
+ 0h9fX2iMcFX5V8Qn+cfky2+B1JWsYYwMV3ZYurz7UrOqrbgn5emXileGhRrbX5robFzOtfaW/I5
+ cfgA=
 X-Developer-Key: i=ljs@kernel.org; a=openpgp;
  fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-A miscellaneous set of sashiko bug report fixes, various edge case stuff,
-probably the most interesting one is that I seem to have accidentally
-broken nommu with the mmap_prepare work and seemingly nobody noticed
-again :)
+Commit ab04945f91bc ("mm: update mem char driver to use mmap_prepare")
+converted /dev/mem to specify a PFN remap mmap action rather than invoking
+remap_pfn_range() directly.
 
-But that is fixed here.
+However, on nommu, mmap_action_prepare() and mmap_action_complete() treat
+PFN remap actions as unsupported, issuing a warning and failing the mapping
+with -EINVAL.
 
-That one is probably the only one worth sending out sooner rather than
-later.
+This is despite nommu providing remap_pfn_range(), which simply checks that
+the address matches the PFN and sets the appropriate VMA flags.
 
-But since the merge window is literally around the corner, maybe
-easier to just take all together then?
+As a result, mmap() of /dev/mem on nommu, which previously worked, now
+fails.
 
+Fix this by having the nommu mmap action handlers invoke remap_pfn_range()
+and io_remap_pfn_range() for these actions.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Fixes: ab04945f91bc ("mm: update mem char driver to use mmap_prepare")
+Cc: stable@vger.kernel.org
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 ---
-Lorenzo Stoakes (ARM) (4):
-      mm: support PFN remap mmap actions on nommu
-      mm/mprotect: do not add error to page count on page table alloc failure
-      fs/proc/task_mmu: stop PAGEMAP_SCAN walk on partial hugetlb page
-      fs/proc/task_mmu: do not read young/dirty bits of non-present PMDs
+ mm/util.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
- fs/proc/task_mmu.c | 12 +++++++-----
- mm/mprotect.c      | 25 +++++++++++++++++++------
- mm/util.c          | 13 +++++++++++--
- 3 files changed, 37 insertions(+), 13 deletions(-)
----
-base-commit: c5432ea017cfbbed6509b8a666d6c91c0edd0477
-change-id: 20261215-sashiko-bug-fixups-3f769e95584c
+diff --git a/mm/util.c b/mm/util.c
+index 8073af6708fb..f918d4f47e2e 100644
+--- a/mm/util.c
++++ b/mm/util.c
+@@ -1600,14 +1600,14 @@ int mmap_action_complete(struct vm_area_struct *vma,
+ 	return mmap_action_finish(vma, action, err, is_compat);
+ }
+ EXPORT_SYMBOL(mmap_action_complete);
+-#else
++#else /* CONFIG_MMU */
+ int mmap_action_prepare(struct vm_area_desc *desc)
+ {
+ 	switch (desc->action.type) {
+ 	case MMAP_NOTHING:
+-		break;
+ 	case MMAP_REMAP_PFN:
+ 	case MMAP_IO_REMAP_PFN:
++		break;
+ 	case MMAP_SIMPLE_IO_REMAP:
+ 	case MMAP_KERNEL_PAGES:
+ 	case MMAP_DISCONTIG_KERNEL_PAGES:
+@@ -1628,8 +1628,17 @@ int mmap_action_complete(struct vm_area_struct *vma,
+ 	switch (action->type) {
+ 	case MMAP_NOTHING:
+ 		break;
++	/* Simply use nommu helpers in these cases. */
+ 	case MMAP_REMAP_PFN:
++		err = remap_pfn_range(vma, action->remap.start,
++				action->remap.start_pfn, action->remap.size,
++				action->remap.pgprot);
++		break;
+ 	case MMAP_IO_REMAP_PFN:
++		err = io_remap_pfn_range(vma, action->remap.start,
++				action->remap.start_pfn, action->remap.size,
++				action->remap.pgprot);
++		break;
+ 	case MMAP_SIMPLE_IO_REMAP:
+ 	case MMAP_KERNEL_PAGES:
+ 	case MMAP_DISCONTIG_KERNEL_PAGES:
 
-Cheers,
 -- 
-Lorenzo Stoakes (ARM) <ljs@kernel.org>
+2.56.1
 
