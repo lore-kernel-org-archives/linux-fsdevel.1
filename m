@@ -1,65 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377137;
-	b=vcV5T9L2rmMfXbmw61vzlE57PAMvH7FMfGjx+arFjyuZqhhCnvzwYzVLMzjDbHJ9ZuLm
-	 I7gN4tj74ayafXrpfRaIMlSXiZCcpyLSrPNBAt0gR+mmvaU0w4wl4M9SpynC9zKhOIDFm
-	 DUPDvpPe7bK9qsO5qAB20mPGTz+Lulae7fAXAcxX0we/9YQoIxX8RzMH1Ugg05YsFtTho
-	 lujjF3zp0+uVkyWs4mX92EvCWhwYUffllx1XNHH0b0p+iH8BVsOMsPVNTi/2fKq8Ill4B
-	 pmL67HllC3RW4oGe4yqaJv5nO9OeQOkKMSKXqtM/1UVyQ4ls8RBgFyBTIMCXUrAev8Q==
+	t=1797377529;
+	b=CzSyE4ys775K/EkO+HTssHGrkLEkNdZEP2ADWOxk58LYfuf6xGrfMcGbdZXI8IB6c9HU
+	 4Je3tQ8ToVkWutammiFFPAgSzvoyckQkPE7JDZIMtutMBrr713ffSBeAxCrmdCSOR53an
+	 ZwPmQDSxET9TGHcn4wqmoCvLT0SDNu98i4MBADnUVS2jvoORfWtx3Zy1//1txTHf5Roup
+	 JlVVN1JK5+ukVn1yfUYBcqimXGbNoHjSiY23QZ0el0x9CxTcPYALnmSjU07vVwK1JkpT6
+	 jh2vP4/L2T9vhPTs25q0PWkwE+Ffr0uUOQE+r2WwxWNzpVnxjLzpIl7ziEQqV01dfXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377137;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Content-Language:To:
-	 Cc:From:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Lm6pjvKw+vfa2w6UlofaRXxlcyGtcpdx18/Pp2HHbzo=;
-	b=GI9sXTwdztFUUETArWkUSM0+Ep8JBbvFvdrq2/wcNVYj/pJJ/XEt0CNpDMAXsVM4Nypu
-	 DGoM3VgHiZGBR3BT1Ru043mLMEtAelLF1U6BetbIjr+BP9wBPq0cthOB3m+N+a/2kNDfc
-	 DevIJhel01BBnHhYTjrTQo2DGFBNlyvy+5dKNp8FdG2QI5i+Ken8yQdrSQzSoEWrVabPO
-	 crQs95Qg9ZsdYK+6sW0JzsqlGcRgqA9Op+2s7hOZULSVtHmRGvCl4QwlCzilqV7WDGngg
-	 hP06BwWjKg1/I2ZpVsFjtaKKYsG+BXOu53Zi8FBc0oJd8F2palA0LG7Q7ijOFy92VHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377529;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uidmqZJvZVxLtWKEHgthlGb9iukzIHsX9V7qu4BVaB8=;
+	b=oJnOD67IA1LC3OtezNweYW8QtrC82cI5uuCCpb7XGVSRuv03PBzN7rtbavjPLeMjDRrY
+	 MAKvl1QUgvHcwIOIUSMZHMb5GldKJhXTRkU14ojnty95m9qBe9Mqlq77zyGMiss8swiBC
+	 Fd5zhIadDgL8oI5FxzssE0IKlwriYRPJPxXJ/XTO7U6iLeyGyW89WssOk+rpL53Z2xK00
+	 AOdaQechZHAO+ATLku1EW0kDhSell9Z3WJ/dVbPivjyuecg54nM5pZCCsN2ca4lFJWojf
+	 kC89yNgx5tZJxb6cDMRWscY2TnVCjnCjZMlYCt5ZKY+xZxkFdmVzswHN+qGxdpt9d+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b="JC4/vVgb";
-	arc=none smtp.remote-ip=199.89.1.14
-Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Kn++bKKu;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC42606A31F;
-	Tue, 15 Dec 2026 23:25:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EC42606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6509A606A321
+	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 23:32:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6509A606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=JC4/vVgb
-Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jptSv6FZLz1XLX6n;
-	Tue, 15 Dec 2026 23:25:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:subject
-	:subject:from:from:content-language:user-agent:mime-version:date
-	:date:message-id:received:received; s=mr01; t=1797377129; x=
-	1799969130; bh=Lm6pjvKw+vfa2w6UlofaRXxlcyGtcpdx18/Pp2HHbzo=; b=J
-	C4/vVgbf2qsSL6fWKWKCWUYSU+U0GyUoCBF2yIxgEkTmUSJ4cuCBknrnVxLyJB0l
-	Ehjc4IA9VHS+ny6qmkJCvyiElWINvaIhZCEHuiiuwpn99KdDKCSWR5lG9ZwBlKHg
-	rf+5bZRpPCRrEy6T8qFxLaYMvTqb6nyyCGBHHVEDahOIz6xKUhzlV/Rg24/uSyZJ
-	7Sl4m28pELG0r0LFNjfOYF4ytgAKV9zH8d6AM8Ous/aaiWGaF90RSO2rxLHdbnbP
-	iwDI4JYObzHdnp/Crsssi5Sh1FsyDVRE749zKhV3DjWThO4w1uU+wChGzV38Iy6k
-	lpx3EsdMJWKEwPcyutFZA==
-X-Virus-Scanned: by MailRoute
-Received: from 011.lax.mailroute.net ([127.0.0.1])
- by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id C2Igkf9o3_2s; Tue, 15 Dec 2026 23:25:29 +0000 (UTC)
-Received: from [IPV6:2a00:79e0:2ed2:d:572e:9480:39b:1543] (unknown [104.135.182.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jptSn07yVz1XMYJp;
-	Tue, 15 Dec 2026 23:25:28 +0000 (UTC)
-Message-ID: <3666576e-e12f-4811-8ebe-8c501691d463@acm.org>
-Date: Tue, 15 Dec 2026 15:25:28 -0800
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Kn++bKKu
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38699cf08dfso2069758eec.1
+        for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 15:32:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797377528; x=1797982328; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uidmqZJvZVxLtWKEHgthlGb9iukzIHsX9V7qu4BVaB8=;
+        b=Kn++bKKujRm1C5caVKddANnAZ/KoEFrp/0P19BDLNyMUEbq/jk8zVX/z/FnKjoYuC3
+         9IaT4Q6D1hnhrqPxfg0QiZeaw2ikKKz1Xvek1m9JOVr7tAautgdw1T+fxeg33Vc64JM3
+         LU8ecCZmFDFCBQw21PYHtdQ3f/tj+0YRUjaHpSU0xLWJ6YyGg3IYWz2mpGKzyJtCaeEt
+         Su+3ceKLoR9PmnnUjr7F5h8fWpnc50BqcOK+nJvD1OjV5q35cJgmlL0rjnMX7mI4VPSl
+         UFhTHL+ERTjASiKfwVSi00V1ygwd/YFtEHpbV3KoFdjCZ11mvbR4kp3FtGqRKu1wmHuY
+         SMIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797377528; x=1797982328;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uidmqZJvZVxLtWKEHgthlGb9iukzIHsX9V7qu4BVaB8=;
+        b=HXwr5ultH8+yyCwF0lO/DA5tf0xRZbabOXIQ2NSyFxPBlh5ftZXm3NWUAY2NvWVK3q
+         WWVtNBRvz6zQv/oVlJjHuxbySaiRpwzDtK7rlqHhtifXUhP7b7L7tu4gEpT8o3DB73m4
+         UewmVHS3bMW7lYHhIRMUJISYm0KekpdUY9S4C7Uvl6JsTWzga8gWujLr5ZMNM+WZIW5R
+         22mJAcS/kO14FgzTkwnj5AtYBR4dAh4+vccZszltHmW4nm2Y9rpWWRSuG5cQm9FIVUtR
+         jnUFV5VqYlKARP+kvMV2SyEG+p0PWkZfISXQ8PEBVgxqUJZw12VqV1y1/3PvDMC9I3fp
+         amFQ==
+X-Forwarded-Encrypted: i=1; AL+hErGyiSXXq56kT1nI/z+gPQYJbq2i13m62Kz8D/WdyLJq2EbgpGGALTwjgJ07lYghdEqSBSPd2JlIbieD0uoP@vger.kernel.org
+X-Gm-Message-State: AB4q+uEuV539CrHuBV0k/fhQ+mnuzriBVwxi4hj+bMa80BpmuxgaAV22
+	0hX0lLU4USxzhOICI4ZQwvuMiv//XQ9Z2iBwJ/y5xnfkPL6WmJgtLbA3ztGrc64jlCZw6FybeP4
+	QA8UjC8I=
+X-Gm-Gg: AZFdTZf4c8CDw79n2as1t9944A0zxz6KKqdDgS/e0kp9ow0aGq11KEvOCo1bgBIFJRl
+	AOUoDZBCShpVQr5Q56p3RlwFhS3EVmg4aJB7fomoeFC5ljD4Tq5wuQ5VVLm10XvrE63WdgUk0bF
+	HccHZXzIltYfJr1xXCJJr+ltTkwEYMJyWWFWJ4SMv855ymhR8wigP6J4poywzuJ4t+IFbuwoiOB
+	oiBJasppraiRfEc1uFYBJV70rpR/E79NEN69dRz29J/sB/FUqdZ1eBwPjnljYAtt50cxmXUisIi
+	8X7GPare5Q/V7ozlBEEEIPJvoRGbbBRFzOTIohpMb3B7JtHlLfZCZ1YaPC0hdpJKhQYiGn6FZ2A
+	NIRaC0zf3rwztYO5DaHWqQa9eXCLlgR+nJVFlUVSASzqtIEVy7iC8xhAGyyJEUf6AoGHk4wgJy6
+	+AhiZ+8XOLZ5ilynYT3uVc6n7FNpYewQ9t4SNVJ2pPxqK6jBCSzUfrfcCgHRTUkaBS/TErwPbG3
+	VfBMaOf2Yi3+1xYZKR5Wq0TsCg1JXt/bAEUt8NGIDuEjvWV0gUTD6hZNB8QKz83uSRdyt20kIie
+	O+ywhadmo2Aj1JhNxPTAH5S/DXJFawxC9yUNoCSwqClV4/RT/iB76X3NBhaKkKL/1i9Ovrl1kjJ
+	khFmlZilggvHoRt9f3qk3bLk+Bc6N7pCDNbeIQTuQV/0LfERD
+X-Received: by 2002:a05:7300:478f:b0:386:bc40:1508 with SMTP id 5a478bee46e88-38a57668e92mr321126eec.14.1797377528352;
+        Tue, 15 Dec 2026 15:32:08 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a64d9dsm7684889eec.23.2026.12.15.15.32.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 15:32:07 -0800 (PST)
+Message-ID: <be04a081-d2ef-41f3-add1-0ac63097f20b@kernel.dk>
+Date: Tue, 15 Dec 2026 16:32:06 -0700
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -70,121 +95,108 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
+To: dahankzter@gmail.com
+Cc: io-uring@vger.kernel.org, brauner@kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261209-cfr-rfc-v3-1-5384314fa09b@gmail.com>
+Subject: Re: [PATCH v3] io_uring: add support for copy_file_range
 Content-Language: en-US
-To: "lsf-pc@lists.linux-foundation.org" <lsf-pc@lists.linux-foundation.org>
-Cc: linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
- linux-block@vger.kernel.org, linux-scsi@vger.kernel.org,
- linux-ide@vger.kernel.org, linux-nvme@lists.infradead.org,
- llvm@lists.linux.dev, Marco Elver <elver@google.com>,
- Peter Zijlstra <peterz@infradead.org>
-From: Bart Van Assche <bvanassche@acm.org>
-Subject: [LSF/MM/BPF TOPIC] Advancing compile-time thread-safety analysis
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261209-cfr-rfc-v3-1-5384314fa09b@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-During the Linux 7.0 merge window compiler-based context and locking
-analysis was merged into Linus' master branch [1, 2]. That series
-replaced the Sparse context tracking with Clang's more advanced 
-capability analysis. In addition to the existing __acquires(),
-__releases() and __must_hold() annotations, __cond_acquires() has been
-improved significantly and __guarded_by() has been introduced to support
-capability analysis. Since my 2026 LSF/MM/BPF topic on this subject [3],
-adoption has grown from 7 Makefiles to more than 70, including block/,
-drivers/scsi/, drivers/ata/, drivers/nvme/host/, drivers/ufs/, and fs/ext2/.
+What follows below is an LLM review of the patch.
 
-While Clang's capability analysis has already proven useful for
-finding locking bugs at compile time, experience with enabling it
-across more subsystems has revealed that several features considered
-essential by the Linux kernel community are still missing from Clang's
-thread-safety analysis. These features are:
-    * Annotating functions that return an ERR_PTR() value. ERR_PTR() error
-      values fall in the range [(unsigned long)-MAX_ERRNO, (unsigned 
-long)-1].
-      This is not yet supported by Clang. Today Clang only supports two 
-sets of
-      return values for conditional locking functions: zero and not zero.
-    * Supporting idiomatic return value checks such as
-      `if (mutex_lock_interruptible(&lock) < 0)` without having to
-      rewrite existing callers to test `!= 0`.
-    * Verifying that the implementation of a function annotated with
-      __cond_acquires() or __cond_acquires_shared() is consistent with
-      its annotation. Even with the latest development version of Clang,
-      annotating a function with __cond_acquires*() suppresses analysis of
-      the function body, just like when adding the __context_unsafe()
-      annotation.
-    * Expressing that a function requires that at least one of a set of
-      synchronization objects is held. Since Clang 23, __guarded_by() 
-accepts
-      multiple arguments for variables.
-      Reads require holding at least one listed lock (shared or exclusive),
-      while writes require holding all listed locks exclusively. By 
-contrast,
-      __must_hold(...) and __must_hold_shared(...) already accept multiple
-      arguments on functions with AND semantics; what is missing for 
-functions
-      is OR (disjunctive) semantics.
+Applied to axboe/for-next (f99d7b73ddac). io_uring/ builds clean with
+W=1, checkpatch --strict is clean. Verdict: has issues - the one point
+from my v2 review is unchanged (length clamp vs links), the rest of v3
+looks correct.
 
-To support the first three use cases, I am proposing to (a) modify Clang
-and (b) add support for two new thread-safety attributes and the 
-return_range
-attribute in Clang. A Clang prototype that verifies the consistency of
-conditional locking code with conditional locking annotations is 
-available in
-[4]. Additionally, I'm proposing to add the following Clang attributes:
+v3 does what you asked for on the list: f_pos is not read or written
+any more, and negative offsets (including -1) get -EINVAL in prep. The
+two questions you answered (short copy breaks a link, audit_skip) are
+as you answered them. The clamp point below only went to you in the v2
+review, it was not raised on the list, so the author has not seen it.
 
-* try_acquire_capability_range(first, last, cap, ...) and
-     try_acquire_shared_capability_range(first, last, cap, ...)
-   Declare that the listed capability or capabilities are acquired
-   exclusively or shared if and only if the function's return value lies
-   in the closed range [first, last]. For example functions that return
-   an ERR_PTR() value can use [0, (unsigned long)-MAX_ERRNO - 1] so callers
-   checking IS_ERR() are analyzed accurately. Functions
-   returning non-negative values on success and -errno on failure can use
-   [0, INT_MAX].
-* return_range(first, last)
-   Declare that a function's integer or pointer return value is always 
-in the
-   closed range [first, last]. For example, combining 
-return_range(INT_MIN, 0)
-   with try_acquire_capability_range(0, 0, lock) on
-   mutex_lock_interruptible() tells the analyzer that positive return
-   values are impossible, so both `if (ret < 0)` and `if (ret != 0)`
-   work without modifying callers. A range cannot express that
-   mutex_lock_interruptible() only returns 0 or -EINTR, so callers that
-   test `ret == -EINTR` still have to be converted.
+[PATCH v3] io_uring: add support for copy_file_range
 
-During the session I would like to discuss:
+> +	sp->len = min_t(u32, READ_ONCE(sqe->len), MAX_RW_COUNT);
+[ ... ]
+> +	ret = vfs_copy_file_range(in, sp->off_in, out, sp->off_out, sp->len, 0);
+[ ... ]
+> +done:
+> +	if (ret != sp->len)
+> +		req_set_fail(req);
 
-* The design and semantics of try_acquire_capability_range,
-   try_acquire_shared_capability_range, return_range, and a syntax for
-   expressing that a function requires holding at least one of a set
-   of synchronization objects.
-* Next steps toward broader adoption across storage, filesystems,
-   memory management, and eventually tree-wide checking.
-* Whether or not to introduce support for OR (disjunctive) semantics for
-   annotating functions.
+Should the comparison be against the length userspace passed, rather
+than the clamped one? As it stands a request for more than
+MAX_RW_COUNT that copies MAX_RW_COUNT bytes is not marked failed, and
+an IOSQE_IO_LINK chain carries on after a copy that was short of
+sqe->len. That is the case you described on the list as "links need
+to rely on full completion to not break the chain".
 
-Linux kernel code annotated with try_acquire_capability_range*
-annotations is available in [5] (return_range() annotations have not yet
-been added).
+Confirmed by test, same result as on v2: 3G source, sqe->len =
+0xfffff000, the CQE is 0x7ffff000 and the linked nop completes with 0
+instead of -ECANCELED ("3G sparse" line of each section in
+cfr-test.log). Read/write and splice compare against the unclamped
+length. The commit message says "(clamped)", so it is deliberate, but
+it becomes ABI once merged. Keeping sqe->len in sp->len and clamping
+only the argument would make it behave like the others:
 
-Thanks,
+	ret = vfs_copy_file_range(in, sp->off_in, out, sp->off_out,
+				  min_t(u64, sp->len, MAX_RW_COUNT), 0);
 
-Bart.
+Not blocking:
 
-References:
-[1] Marco Elver, [PATCH v5 00/36] Compiler-Based Context- and
-     Locking-Analysis, LKML, 2025-12-19
-  
-(https://lore.kernel.org/lkml/20251219154418.3592607-1-elver@google.com/).
-[2] Jonathan Corbet, Capability analysis for the kernel, LWN.net, 2025-03-10
-     (https://lwn.net/Articles/1012990/).
-[3] Bart Van Assche, [LSF/MM/BPF TOPIC] Compile-time thread-safety analysis
-     for C code, 2026-02-27
-  
-(https://lore.kernel.org/linux-block/d132a95f-8a24-4cea-b09f-68db804c137b@acm.org/).
-[4] [clang][ThreadSafety] Add try_acquire_capability_range, trylock body
-     verification, and return_range
-     (https://github.com/llvm/llvm-project/pull/250738)
-[5] Bart Van Assche, Linux kernel annotated with thread-safety attributes,
-     November 2026 (https://github.com/bvanassche/linux/tree/thread-safety).
+> The length is clamped to MAX_RW_COUNT, as the CQE result is 32 bits and
+> ->copy_file_range() and ->remap_file_range() may otherwise return more
+> than INT_MAX.
+
+Only ->copy_file_range() can. vfs_copy_file_range() already clamps
+len to MAX_RW_COUNT when the output file has no ->copy_file_range(),
+which is the only case where ->remap_file_range() is called. The
+clamp in the patch is still needed for the ->copy_file_range() case.
+
+There is still no liburing test or man page posted for the new
+opcode; the notes say they follow once this lands.
+
+What I checked and found fine:
+
+- Offsets: sqe->off and sqe->splice_off_in are rejected if negative
+  before anything is set up, so nothing needs undoing. -1 is not a
+  "use f_pos" value any more, which differs from splice with the same
+  SQE layout; the commit message says so.
+- Unused SQE fields: addr3, __pad2[0] and buf_index are rejected in
+  prep, ioprio by io_init_req() as the opdef doesn't set .ioprio.
+- Fixed input file: the rsrc node is taken under the submit lock and
+  dropped via io_splice_cleanup(), as for splice/tee.
+- Restart codes don't reach userspace: io_issue_sqe() fixes up
+  cqe.res via io_req_fail_on_error() for IOU_COMPLETE.
+- Efficiency: nothing on the submit or completion fast path changes,
+  struct io_splice and the opdef structs don't grow. Always io-wq, as
+  you noted on the list.
+- The two commits the changelog cites (33e97a6c6080, 1e035297ffda)
+  exist and say what it claims. Sign-off has a real name.
+
+Runtime: KASAN + PROVE_LOCKING kernel in vng, tmpfs, XFS (reflink) and
+btrfs. cfr-test.c is the v2 test adapted to v3: each case goes through
+the syscall and through the new opcode on fresh files, with normal and
+with fixed files. Results match the syscall for all non-negative
+offsets (short and zero copies at EOF, len 0, wrong open modes,
+O_APPEND, huge offsets, cross-fs, pipes, same-file overlap,
+RLIMIT_FSIZE, bad flags and fds); -1, -2 and LLONG_MIN offsets give
+-EINVAL and a broken link; f_pos of both files is unchanged after
+every ring op, also when it was non-zero beforehand. New in this run:
+a 768M byte copy (unaligned, so no reflink) is stopped by
+IORING_OP_ASYNC_CANCEL within 50ms and completes with a short positive
+count, and a ring closed with such a copy in flight exits right away.
+No splats in dmesg.
+
+Attachments: cfr-test.c (the test, links against liburing),
+cfr-test.log (its output from the guest).
+
+-- 
+Jens Axboe
+
+
