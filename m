@@ -1,52 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343983;
-	b=WcssdpEER8SgXg9Ng3uS94Qhxws6P2mRFfIW9qVZWOP6b7ewrGLUfn6Uv9HsgvzlJ666
-	 w/E+CwGJEww21EKnjj8ik35DvoTqP3ilLQie9KYeXVNIyYA3CwQvf651d/ZvfPZwgat2c
-	 qDbggkt3iNrfG2+imfan+0nKjyVFJOQMxjWXgPbnDgacQrfZ28BlpY9oVytuJTR469Ed0
-	 14Z4UfsBkjCSgciBV+roZ00EHRVunBBQa0BBYx9o3kLBY/7d/5E8nZx9dnWp23GVj18oj
-	 jvjpGgFf402cedMGXMB6HvVJN0gQbU7AOd5TdoB9xSkhAc/+JuBOjis344JGW4svUAQ==
+	t=1797344089;
+	b=GlSP1dbXYRWyaPzWAJ/+R1evp17vx3TbuCNMTZgtRO80ywij40lz1gMQnJjPLSR9CSRI
+	 g5TuK8lL7c8xvLixCtgr6ZIyjuShtDztkfZ+Xs2YIeRCaoL8ATBCcfB+WwOlSjwd13muu
+	 wSfsXwtOPcuXPchJXLg4qBHb+lUTf6cH5M3L8Rz3mqA7bhIpfuft7NB3LjZcU9/CUwZmq
+	 o2zhw+mAntkj3p60+dwaJvE3jditl9bLJyvZOkvC0LIe1F2k6QpGX0t/tzajD2ZaXQ8rl
+	 8AftZcziH5l04dlYNiavANBuf6JrlTrMMwqJcOxwnlETzPA97YpyK7zDK5Qmp8qorjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343983;
-	h=DMARC-Filter:DKIM-Signature:Message-Id:References:X-Mailer:Date:
-	 Mime-Version:Content-Transfer-Encoding:In-Reply-To:To:Cc:From:Subject:
-	 X-Original-From:X-Lms-Return-Path:Content-Type;
-	bh=UvnfpHbHC9zguuaw/EXKnR26xFs1ricX6JW+/qrcyo4=;
-	b=ZWxkdlcmJ73iD62wpmWK72h5LtqWe7vxmpxgwr0JmKqfTltPTt2zH/+m5EU3NAqzjILj
-	 TCBjm5oI6WyrG2CbwKuM7LhZ9mgBk4W1CbvRTv/37dAVY0ts+Ww6fngHWKo7MD2nCZr/v
-	 qfMRf3esZk9SAf7mzgIm/polQ1sp2YmjArMxc8Q1w37IG/imDVQMq2+8NjwYTZOGsA6e8
-	 Xmuc/qJNakMDwW2Rivkllsr1leaTcoLvCbPUOcBDZJto5j0UBLu14ejd7Bqq+PHJHj4n4
-	 1OfZW4nyK12Eu5nrOM++rS8P+gZF/0AkwZTFiqPAqoz77vvgiZ3vdnp0rfcDfhE0eFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344089;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=rhV2NNTsX9de2I7i5jQxN6AkUdotN6N+FC49J0kucfw=;
+	b=qgXyhb3ZYI1na+wAk3m0m0HDf/210+9nZZknd/r+TDY9Dg8sCZZiG8wF0DOebxoQJvok
+	 tCYGtKI3r7UHwMidX1eW+Kvu6hL1gMJumE5k4sqgGOOMy3Rv+3dJ4Ty//mryGIUSPRbph
+	 ieQk2CUezq2UtXgbrnYM3K3x+tvbg/3jtCCAUxsg5KPRjDG29yFrPC3bVotypfrpP7mU9
+	 KwSyo++m1FKdxAKjxeb2Q0NCs92M3Wo8Hf5/eWD7xzlIbn5HiNSStp65DBzQZmZm1p/iU
+	 HJskBBxbGRVSlRCuqOIAq6P31p1PCL4fmpuHTCvR/CdIi7IyIdCG84FgBO8axwsCnpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=agwekykJ;
-	arc=none smtp.remote-ip=209.127.230.114
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Nf+aQMs1;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2BBE606A324
-	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 14:13:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2BBE606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89643606A322
+	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 14:14:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89643606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=agwekykJ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797343978; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=UvnfpHbHC9zguuaw/EXKnR26xFs1ricX6JW+/qrcyo4=;
- b=agwekykJ7RHuAvRcGjFTzNhxzOwE9E17L9usNvNyKbX9SQovs0gK+y9j9VhUR6P7nV0nqu
- 70MkWW/wMcWkFC2CLMv+3o7VUB8uLxNJ83OFhkbHmDh43XtMkKnrO/bhqeJhoF1Pz54217
- GZ1RMI/FtUHPwDBzRBOdZ7LwV9x1IO757Te2UHdI4rcBcUkxFbWpZLj6tNQDkVgx0KxrpF
- c2hY/PCsU6dO6zU+ounP/4iQJcOi0sZk1Zrw/1qqX2Xq5GSUh75bDYo7H4CefKGRfUY/Ts
- p43bpVIeRBIVbj6cZvhn5KFcP513oNWI/sMUOg2RdKLxvaXGvfKjxSAG08MinQ==
-Message-Id: <20261215141252.22749-1-zhujia.zj@bytedance.com>
-References: <20261214124906.60735-1-zhujia.zj@bytedance.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Date: Tue, 15 Dec 2026 22:12:52 +0800
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Nf+aQMs1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=rh
+	V2NNTsX9de2I7i5jQxN6AkUdotN6N+FC49J0kucfw=; b=Nf+aQMs1/5saucp9oh
+	lecXCPI28ioM4p2zOV9fH/13Vj8Daz+nTvRO/BLGEnOkldXR0OolaGoAsXJWohoF
+	AJgdk7Bmty+m2yIybDBSH6ZVPTu2tt+UEjqjV2dY3/7xvM2E4miHV0xy2yFeyrY0
+	DXhaJB9XzOioWn8fwY3oATdPM=
+Received: from user-ThinkStation-P920.. (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgAnVXlDSyFr6QHyKg--.31371S2;
+	Tue, 15 Dec 2026 22:14:28 +0800 (CST)
+From: Forest Huang <foresthhys@163.com>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH] fs: reject O_CREAT with O_EMPTYPATH
+Date: Tue, 15 Dec 2026 22:14:27 +0800
+Message-ID: <20261215141427.3978374-1-foresthhys@163.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,122 +59,92 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: 7bit
-In-Reply-To: <20261214124906.60735-1-zhujia.zj@bytedance.com>
-To: "Christian Brauner" <brauner@kernel.org>, "Jan Kara" <jack@suse.cz>, 
-	"Tejun Heo" <tj@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>
-Cc: <linux-fsdevel@vger.kernel.org>, <cgroups@vger.kernel.org>, 
-	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>, 
-	"Jia Zhu" <zhujia.zj@bytedance.com>
-From: "Jia Zhu" <zhujia.zj@bytedance.com>
-Subject: [PATCH v2] writeback: yield wb_switch_rwsem in process_inode_switch_wbs()
-X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
-X-Lms-Return-Path: <lba+26b214ae8+12abf2+vger.kernel.org+zhujia.zj@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgAnVXlDSyFr6QHyKg--.31371S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxArW7Gr47tryUZw1DCw4kJFb_yoW5ur48pF
+	WkC3WYya1DKF4UZr4vyF1vqayIgrnxJ3yDt3Z5Zas0vF43KF17XF1SyF1YvFyagr4Yv3ya
+	vayxXr1UW3y8CF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jya09UUUUU=
+X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC8QUHDmshS0WYRgAA3n
 
-process_inode_switch_wbs() holds bdi->wb_switch_rwsem for read across an
-entire isw batch, keeping it held across mid-loop cond_resched() and any
-preemption between unlocking the wb list_locks and up_read().
+fs: reject O_CREAT with O_EMPTYPATH
 
-On busy storage/container colocation and short-lived container hosts, a
-batch of up to 126 inodes with many dirty folios can be rescheduled or
-preempted repeatedly while scanning i_pages. The accumulated runqueue
-delays keep wb_switch_rwsem held for seconds, or even trigger hung-task
-warnings under heavy CPU contention, stalling sync_inodes_sb() writers,
-subsequent switch workers, and cgroup_writeback_umount().
+An empty pathname resolves an existing object pinned by the supplied
+descriptor.  Combining it with O_CREAT leaves namei without a containing
+directory for the sticky-directory creation checks.  This allows
+O_EMPTYPATH|O_CREAT to bypass fs.protected_regular and
+fs.protected_fifos.
 
-When need_resched() is set with inodes remaining, break out of the loop,
-drop both list_locks and wb_switch_rwsem under preempt_disable(), and
-cond_resched() before reacquiring the locks for the remaining inodes.
+O_CREAT cannot create anything through an empty pathname.  Reject the
+combination while constructing open flags so openat(2), openat2(2), and
+internal callers all fail with -EINVAL before path resolution.
 
-4-vCPU KVM (PREEMPT_LAZY, 8 ms dm-delay, 8 CPU hogs, 10 ms syncfs):
+Fixes: 31cf44efa6df72a524b40adefb80539f3a4e13ba ("vfs: add O_EMPTYPATH to openat(2)/openat2(2)")
+Signed-off-by: Forest Huang <foresthhys@163.com>
 
-                                        Before           After
-  sched_switch holding read lock            51               0
-  wb_switch_rwsem hold p99/max   4.7 / 11.4 ms    0.5 / 0.8 ms
-  sync_inodes_sb() wait p99/max   3.5 / 8.7 ms     11 / 181 us
-
-Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
 ---
-Changes in v2:
-- Defer wb_wakeup(), wb_put_many(), iput(), and cgroup_writeback_unpin()
-  until the full batch finishes instead of running them per chunk,
-  avoiding redundant flusher wakeups/refcnt updates and mid-batch iput()
-  blocking while I_WB_SWITCH remains set on unswitched inodes. (Sashiko)
-- Link to v1: https://lore.kernel.org/r/20261214124906.60735-1-zhujia.zj@bytedance.com
+The patch was prepared with assistance from DeepSeek.
 
- fs/fs-writeback.c | 33 +++++++++++++++++++--------------
- 1 file changed, 19 insertions(+), 14 deletions(-)
+Reproducer and logs:
+https://gist.github.com/ForestHYS/6d050d49c51aacae796f7665ba2e1be6
+https://gist.githubusercontent.com/ForestHYS/6d050d49c51aacae796f7665ba2e1be6/raw/89e4bced6145bbd92693cbb6bb99d60239b50668/console-output.txt
+https://gist.githubusercontent.com/ForestHYS/6d050d49c51aacae796f7665ba2e1be6/raw/89e4bced6145bbd92693cbb6bb99d60239b50668/kernel-config.txt
+https://gist.githubusercontent.com/ForestHYS/6d050d49c51aacae796f7665ba2e1be6/raw/89e4bced6145bbd92693cbb6bb99d60239b50668/poc.c
 
-diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-index 15260cf2a29b0..de1ba8dbafd50 100644
---- a/fs/fs-writeback.c
-+++ b/fs/fs-writeback.c
-@@ -524,17 +524,13 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
- {
- 	struct backing_dev_info *bdi = inode_to_bdi(isw->inodes[0]);
- 	struct bdi_writeback *old_wb = isw->inodes[0]->i_wb;
-+	struct inode **inodep = isw->inodes;
- 	unsigned long nr_switched = 0;
--	struct inode **inodep;
+Environment:
+- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+- Kernel: Linux 7.4.0-rc7, x86-64, built out of tree.
+- Compiler: GCC 14.2.0.
+
+Testing:
+- Unpatched: openat(2) and openat2(2) accepted O_EMPTYPATH|O_CREAT for
+  a protected regular file, while a pathname O_CREAT returned EACCES.
+- Patched: both calls returned EINVAL; ordinary O_EMPTYPATH reopens and
+  normal pathname permission checks retained their previous behavior.
+
+diff --git a/fs/open.c b/fs/open.c
+index bb484b073..b4c1479f8 100644
+--- a/fs/open.c
++++ b/fs/open.c
+@@ -1261,6 +1261,15 @@ inline int build_open_flags(const struct open_how *how, struct open_flags *op)
+ 	if ((how->resolve & RESOLVE_BENEATH) && (how->resolve & RESOLVE_IN_ROOT))
+ 		return -EINVAL;
  
- 	/*
- 	 * If @inode switches cgwb membership while sync_inodes_sb() is
- 	 * being issued, sync_inodes_sb() might miss it.  Synchronize.
--	 */
--	down_read(&bdi->wb_switch_rwsem);
--
--	inodep = isw->inodes;
--	/*
-+	 *
- 	 * By the time control reaches here, RCU grace period has passed
- 	 * since I_WB_SWITCH assertion and all wb stat update transactions
- 	 * between unlocked_inode_to_wb_begin/end() are guaranteed to be
-@@ -544,7 +540,9 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
- 	 * gives us exclusion against all wb related operations on @inode
- 	 * including IO list manipulations and stat updates.
- 	 */
--relock:
-+again:
-+	down_read(&bdi->wb_switch_rwsem);
-+
- 	if (old_wb < new_wb) {
- 		spin_lock(&old_wb->list_lock);
- 		spin_lock_nested(&new_wb->list_lock, SINGLE_DEPTH_NESTING);
-@@ -558,19 +556,26 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
- 		if (inode_do_switch_wbs(*inodep, old_wb, new_wb))
- 			nr_switched++;
- 		inodep++;
--		if (*inodep && need_resched()) {
--			spin_unlock(&new_wb->list_lock);
--			spin_unlock(&old_wb->list_lock);
--			cond_resched();
--			goto relock;
--		}
-+		if (*inodep && need_resched())
-+			break;
- 	}
- 
- 	wb_io_lists_depopulated(old_wb);
 +	/*
-+	 * Release wb_switch_rwsem before enabling preemption so a pending
-+	 * reschedule on spin_unlock() does not preempt us with the read lock
-+	 * still held.
++	 * An empty pathname always refers to an existing object.  O_CREAT cannot
++	 * create anything and would leave sticky-directory creation checks
++	 * without a containing directory.
 +	 */
-+	preempt_disable();
- 	spin_unlock(&new_wb->list_lock);
- 	spin_unlock(&old_wb->list_lock);
--
- 	up_read(&bdi->wb_switch_rwsem);
-+	preempt_enable();
++	if ((flags & (O_EMPTYPATH | O_CREAT)) ==
++	    (O_EMPTYPATH | O_CREAT))
++		return -EINVAL;
 +
-+	if (*inodep) {
-+		cond_resched();
-+		goto again;
-+	}
+ 	/* Deal with the mode. */
+ 	if (WILL_CREATE(flags)) {
+ 		if (how->mode & ~S_IALLUGO)
+diff --git a/tools/testing/selftests/filesystems/openat2/emptypath_test.c b/tools/testing/selftests/filesystems/openat2/emptypath_test.c
+index be37ccba5..4e703b86b 100644
+--- a/tools/testing/selftests/filesystems/openat2/emptypath_test.c
++++ b/tools/testing/selftests/filesystems/openat2/emptypath_test.c
+@@ -74,4 +74,19 @@ TEST_F(emptypath, reopens_opath_fd)
+ 	close(fd);
+ }
  
- 	if (nr_switched) {
- 		wb_wakeup(new_wb);
--- 
-2.39.5 (Apple Git-154)
++TEST_F(emptypath, create_rejected)
++{
++	int fd = openat(self->opath_fd, "",
++			O_RDONLY | O_CREAT | O_EMPTYPATH, 0400);
++
++	if (fd >= 0)
++		close(fd);
++	ASSERT_LT(fd, 0) {
++		TH_LOG("O_EMPTYPATH|O_CREAT unexpectedly succeeded");
++	}
++	EXPECT_EQ(errno, EINVAL) {
++		TH_LOG("expected EINVAL, got %s", strerror(errno));
++	}
++}
++
+ TEST_HARNESS_MAIN
+
