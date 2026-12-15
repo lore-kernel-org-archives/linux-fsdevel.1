@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.132
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797322861;
-	b=H8nMvXKMlPmwunKG97P3MkmrAOWtQ6hxYy4cSvaa3ImQ0D5tZHctgtZMcMG1Xz5OzH2o
-	 M7k7kxyKRsHWxW2w8+c8P61xqQ7Zh7IfM4Tv8Uz4pYDxvQF1vmf7vGZ419Ybzth8LfwV7
-	 0kiJzylQ1MaAeI+g5Jci2o0H/M5trXlqZ2OIBNFmUV8DBOqvRKPmM372ii/5JmxI9irKC
-	 xMrTSHBTo+ftQEK0LstARMPlhTZVxa15IYnrNjDvG7oJ1DbEH6Pi+AYh7jBOVHUnSB/6q
-	 ahRewPJEbfWduetDYXG+9g5Y9J2YKrYLDRUqTtpUvDhQfdJg7L8hsK9b+/AOPGuz1Jg==
+	t=1797323017;
+	b=L3wxwQsXpobPXbovXU5jzuIxYtCN2Xpm7VXwTLIIl1NJ5IGSI2jQqgGRzld7Lj83rowS
+	 WaMkEuaVIP5fJU/QS4qTTYpYnkaZGd0XNycrj37ATD7gKSfBlXDp3pZKjXYGVg6mwQWgj
+	 0CHhtLQqzNIgRPFPYqMEcOhEvwGSNiVjG+sEQ6JB+mjteP/tORle1aeIWskJbrtt8fin0
+	 5VMCcone9eoQF8acqxrAe1HgtYabq/wocCAi+v60nQRetYjAlt/cpC02v/hqCZ5x/ltXb
+	 ortX9VmdqjhwmKKZNeGsp/rNANVH9gG+HZ4Y5iKIS8YItpbP73q7tdkA+n1XC/63NOA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323017;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=JzEMMrITfKg3gHHa+GxbIFonynLi58NSlER3ufSVOpY=;
-	b=vtW+e9sr+RKQPPVwK5xHGajI8OIOhi/RG2QOqEbP8KDvlRSBFBRjj/MftX1F+lgANkRF
-	 ozjjHknNGLO8bYV8mkmSyU2Br2+fmBqTDYIO0CH1TY9dHVMzmlgl2A0PwnUZtCeseLekQ
-	 lL+dFZgPfZ2tUah9RuKt+ThbNafv4nOvKfoVHhfaNw1/uHdNYy/Fw46HslBBKlXCY/SJS
-	 MSKcnNqY1y80PuDhuucTDQVsR4A2+XyaSlO5YFXE6kIoDNMaBpqRmOPC5WPqdiy0dS0QA
-	 hXHQRsHWHUspt5WNt1GDBDbwVnOHPMuRUOwa2/pC7EsIC3qLdhE2G0tocaZXa1sl9lg==
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=2fq06cOmJQXO1755hpPcDPFtsNXE9k8Rk9bGwy3W4AY=;
+	b=t+/Lfj5sUC7PuZQwuCyZ0yWEdtb5fcKhNR17agdqcx8ahGK3baqgSSFzRBwDd/gVhdXZ
+	 sJGWYw607azLliKEH9Mcd05vHMDEu7VXpSIUeEb7L2jviSjZAFXYE2NeNjPRysDMRaa1L
+	 a8iT08HNVs1T9t/ND34v5kavHMyijPk3ZCrVi1bn46BbEzUVWtqIFipLZHGBER3CjaqUB
+	 AZLU7Ph/tFvIilMOXcBUPrcrOosOI8hpwvvd6c/XBuvDHY5rj1olbVo6Na6zR9zpT+oH+
+	 kOMLnmS7NTwFOvw2LfVdIeXLIx13xJgkFEzpxngqtnHFISsW43nd31aN+3EHDIRP5Hg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rjk337EW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.132
-Received: from mail-oo2-f4.google.com (mail-oo2-f4.google.com [74.125.231.132])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JtxfKjEI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16215606A33A
-	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 08:21:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16215606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C02B0606A31D
+	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 08:23:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C02B0606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rjk337EW
-Received: by mail-oo2-f4.google.com with SMTP id 006d021491bc7-70399d7f076so203726eaf.1
-        for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 00:21:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797322859; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JtxfKjEI
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b60545f313so157317b3.1
+        for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 00:23:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797323016; cv=none;
         d=google.com; s=arc-20260327;
-        b=hX+ZKNX3tq2VtV8zOLCBq0u7rS13UPEG2ekQPMJrESLeBBElbK3/oglb084H6MQHS3
-         FfT/tf5FE9rtJ9MNlP5xS/bIwdNn36fHYvzTW47oqxjgLet2I/7vBvxEHlerNYeKz/hL
-         BkTI9iNQ3xBY5SnY0+BI/9bB/8+eRbCwo+/AXprfHyFI9/NE9EUqpJ42uixJcQkYDQpp
-         JtxYUNwX7joxX2LDzmcuJZaJIZFyz7AR/BrkKwKRRr35y9iqGEewc4kNZk/IQetucLUd
-         0JRRa4oT5pUKFzOTUhgPA9vMrCyb6IWCiw4tkxKGo8Pw6vOrfG7oFy5FSSh7i8M9A3Di
-         Ty9g==
+        b=orGdBponshpQrYk2bs7joyfPd337jvJWQ3XAq6rcZwseSAkKN1uZq/y9lsSixfELHY
+         LXjtHCONHxBucjIVAbQF32v5RE4XRY0WQK+ui0dV16BFSI0mkdHs9wfkTvGv+TgtKHxp
+         lM96Vt7Cv16qBbIRTfL+hmNwwdX4FtzVCcKhafIFGsYXmuALUkFyTTZ7yT8WpkIKd86n
+         MBruysoj6eHGIz/qqA23CnZ5ZPEmN9OrJgsxWS2A4g5Ay+uDnscwwoi+vOzrLFN7Xodv
+         WJ//Cdru0lKmLR/NvBy907QTyFEeHhaOpb6rZibA3yJaG/MSfDFt+GHo1lPdT3TmTjii
+         TyEw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=JzEMMrITfKg3gHHa+GxbIFonynLi58NSlER3ufSVOpY=;
-        fh=lNwUx2KrUOwp7RDgdCMO+K391W9Ib7FfbxuOEwcMoTo=;
-        b=d/p8t9VQl1PhQsklGcqJ3jKKCPv3rK/0VfF4iXNhgac7jX4ypUhYTNIFy1ykrxbE4d
-         xUysO5yjNOlr93yCV+sW6LbX8N8F5M7xQCAGC9A3LjiC8HcHKgdQY9D0ReWBt8yJtJgF
-         q3lQDnp39bfVQd8w06x5KUsVix8LjN+K6ya48koshNfrnAtJYWBch/aXQfx9Fnr9texb
-         66S+wXL9ZBRJcTU9VaQ15DuBqqnfmQ2/PLCLweNhibZi9HXbqjOjOXl48Hk69XwpZAAr
-         IOuZLuagK2a+JMN7a1qRWX5fGyVVlYhSJX4KFd5XgP85Gy+vzUUQ1wHTVKXGgM9yBA9g
-         KJEA==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=2fq06cOmJQXO1755hpPcDPFtsNXE9k8Rk9bGwy3W4AY=;
+        fh=Qwk59oSb46nC1i7Tj2S6in4SPwS4GtSkad+TGxZ18Q4=;
+        b=RVy4Z2D2285d99ZrNjbphfPNsZZf8rvv3FNSokqYq38pO21lW+vg2Xeoywz5qEq0CV
+         0Io+/jpJEukP4ouumujHyO+FEdZrlEQjkd5qVfljtpcQJ+FXrYpNMXXXffTDSHxVInCH
+         EAtfeuE4/u87eOet87iN7PVkR0977clffy5b+liFSpO+jsiS3DpPdQpl993LI7unGiF3
+         EVZrgap/gQ82MOdrtA7tLVunHgvnVzFcEC6cChunj9DZ2QlhtKyeNGSe/KmELl/bh5cc
+         OFwEr7GN9kS+kgtSWVqiigX5vEpdcCW6eSJ6jAEFqJlNn4W2GKIDaI4GoQ7+VNSVMUi/
+         cBXw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797322859; x=1797927659; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JzEMMrITfKg3gHHa+GxbIFonynLi58NSlER3ufSVOpY=;
-        b=Rjk337EW2gtR8UMgHKJTYWEwFaDmwrphpZsoKwTpVixelQY0Vmhah6rbNn54HiEvTj
-         DPlOJU1LtO/bu56ay8l4+HhrtoNsosOFFTRYOg6wfZbnls7jIL4Lv9hU9Qt2c/K9vZlv
-         MatXknHne4e+vLhUNZa/wDoW+L4yYW5fNboSKM3cR6zH4dBzoamerzvjb9b3q1Tuga8C
-         2ZsCBdbKJSfdX2Ad6t3yDQsF7QyIZXyBfxWtRA6qKz3LNPonontZbsUGqVFZeiJhEzcL
-         YazO3S0V0G1ClrssIk+pNOLfJ5inVtSsnfgxRnHpHW1uL6FRLJ/eNF0WlI8W8fPT/UiR
-         VWbw==
+        d=gmail.com; s=20260707; t=1797323016; x=1797927816; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2fq06cOmJQXO1755hpPcDPFtsNXE9k8Rk9bGwy3W4AY=;
+        b=JtxfKjEIJ0Ci0yb3E3vvYo+s8ha3nsJx+5y7SXn1FQYalcYGDlzuK0tPHfHSS4Z/w4
+         cfof+BuDmKGY9cEOESEz9JVvdWymXXd5UOVlhNDb1PWzt1iEopYx+4M2iBieio6xesP+
+         bXzK/vmbrFsKpOtnbljZgE/kuwPm5wgUgaaHQF2J5XbQCNZoGtD4ttpmOu02gsKdqJ/D
+         FPNKABSQ7pIluXHqZXDdLVTp7FWzcuFUo4Op0N7bzaxULJ+pDtPdWdP5qPHkhNGsB2ae
+         mOrBQvFMojf53mrzm9i+xuvfZvs/ndqjRCfqnRMYfKt06T/7z5awnofebVURV/MdaveE
+         opfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797322859; x=1797927659;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=JzEMMrITfKg3gHHa+GxbIFonynLi58NSlER3ufSVOpY=;
-        b=JpAGQnaGEOWl79MOU14JKm+xzYZ0uwKccq7DjxcnCOoJtmAtkgDiSlWplDyw6Hb499
-         lwlY+UJLfgDNDIjHL/uUuxgDczaQ25btJmmB3katonT6iVK2SH5pwsqXZd/1EOf9MQ4e
-         TsMtcBAlavPs9HyLEPhkK/F6+X2OvJnlPB9ab+qP+/xUnAeQ3wJIB6S7q4AXAxQS63Le
-         slC56RYBk0uVpE/P1Z9SMuFvCIwkxIeB7ld83VKqOTLBtKE1Y/EIs5G2xO6sxSXWzpBN
-         tbgs9ItPCw/LwjWPVr0KWpAQYvSqjsynJG0Gr27XYyyVmIVnua+K9obVQ3YPOY7lVnId
-         Tn3A==
-X-Forwarded-Encrypted: i=1; AL+hErH+Nh2zJCyjyGo1dkLiK3iwHmu/66XCppJmMbdOQdbxkFRltmseD/DoSq35c89CGdXPhqROeiGwXY5duCli@vger.kernel.org
-X-Gm-Message-State: APuU4Z9oti0aSWyayIipUhIOvxgrwG2xWuJtjFS32CZoMQeB1XXs6XxH
-	rs0SvZTbzQTam1g0Bxj8r59RmYhFw3dZWs0g2ej3rKP89eWfV4Z5B97toVV3OxT4h5K9RQgF5XZ
-	XI/Zdr9asYFZMAwYYylqWnPKzk18pxCSZoHWqwhkBNg==
-X-Gm-Gg: AZFdTZeSiZzM3Yt1Hp6E1xrrmCI8o+zSB0ZhgDf6YEUIX4WiMvECfL2saEMVPrR6IOr
-	SvHmh66V3Q7aPPIKP/sprEDa2UuGQuYaRWFBPiF0veVjfqsPxgnWddHfRMFfmnm7tFRF2YpgoUR
-	biTEhyiLw/C1jJWv7KFtk7vB/zjAGA/gXLHeySh7gkZPuzOJLXDZUhnXoA2jkeSTJB3lc+BpuAN
-	a0sea1sUC7x+7zcnOpSm3E69mcpII1rU1DE6soH351tNlql4xWA3gBChjROMPjfsIwP7L1lhpv0
-	j6F4cBzm6Nx/Id76FLoMYioQmjqvt8nSAEreXkjYf+YVo6yypvUPHfZrV0JAcg2S9QfJa1/1nU/
-	IebmCTnJPIhGy8PeSdXJE/OkzDjI/JWioqB2Ly7nfu/cmf5jVSUr9M44S5/sE+2lQCNMgJ5tB3G
-	UIGfMLIAvl+qZkdrHgQ1r42xvH/7Abj6crMd30lnNHststf3pbbLMO5RTMchrZhGasWFi4vSQuX
-	6nBZvmcA8ao0GK8DVNgTyc=
-X-Received: by 2002:a05:6820:2915:b0:71a:f794:49cd with SMTP id
- 006d021491bc7-71c623d86aamr7748052eaf.65.1797322859397; Tue, 15 Dec 2026
- 00:20:59 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797323016; x=1797927816;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2fq06cOmJQXO1755hpPcDPFtsNXE9k8Rk9bGwy3W4AY=;
+        b=GYHh8oV6MRMP0q4v5PZ454kwv7s8QSdcRILHlhIOJBM7sdVcJNUsrmDoM3xLFrdC8v
+         e2q6UF9DCcp3p+0ZTMH5pt7WkJFnX7Lb001znbj6ENVWis7MJkF4ltHKBus8yls8mv1U
+         O+quXmQUApxZvUurjfvEW+cOYF8NlJP2SI2SXsU4uqoXTSYRPR9D8eeBIX+bxsS2K5Ll
+         xIHi3TPymjYRroCi2SNieWKXgjtJGgMnnppGSeimTPOEZZt4BiGWWyTM7ScTR4JJpZy5
+         SMib4Zcv3Otk2HXFZYdo04TYgUEhaBe1MK8RpwABcl/yihOZC2YOIdJFykqBid64ClTl
+         LB8g==
+X-Forwarded-Encrypted: i=1; AL+hErH09+QOi2ehtm4urw3EDTl7AXtdcDemfq2cTqlroT16dsFur8BU0YIir7+PKJj0zoIVMmfm14BgZ1A/fHAB@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqdbES2BsV4xcAUe3MZqsCk8EDGON8NjuXWGOzq86eQsFtEbBa
+	rupB6Z6aGFOqWC84WjGiP7N2xnqY8EFGkO6ft5JVf6QH25ZWgkfeOqWoWbiv4KTQtfIxBf0MjTn
+	qDgwJw5A8ReyMK7ZIwQABA4dnLYIC/Qc=
+X-Gm-Gg: AZFdTZenhOKwLQykor/L6M8Yc73J+kCHqEkAYKXh1jnTe62KT31/cY4Fgg6L6oYTbIw
+	TdK+HYYCRgu5lrv3oZj4dWEUUHQTYwVrYpq+u3vg+BXTXJ4ix8LJMB+Jj2djGSA3Nt2aY92On3L
+	vjmdbUUZogtLRlKCyRcKert2zz10+CJv3C0d2TAsj1RRLSKpvuzT9A6Ne2WJ4AQlYNI00das3cn
+	cVYSYfc5CdAlLMQgVMBpWpg6rHOoKn4PM/8j+wV4E/mqrVcYkdX93QVYqo8+gmbIdhL3V2i/Qdm
+	WVf+OFAlmQt9lc+L9gFGHJ4ztxZK2fVJdqAz50eGUcPsTBHoo4O/3lTbcYO7UkphuyqTMucXj6E
+	91F5i7gXa9EQeL8Yk9AD+wrWGurc3IJN/rqA5w1Y=
+X-Received: by 2002:a05:690c:8001:10b0:8b6:f56c:d548 with SMTP id
+ 00721157ae682-8b7a549327fmr8890177b3.1.1797323015697; Tue, 15 Dec 2026
+ 00:23:35 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -105,30 +104,90 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210234108.29596-1-dennylin0707@gmail.com>
- <20261210234108.29596-2-dennylin0707@gmail.com> <c24c7682ce79bb8e60810c78e4234304a51720a9.camel@kernel.org>
-In-Reply-To: <c24c7682ce79bb8e60810c78e4234304a51720a9.camel@kernel.org>
-From: Hungyu Lin <dennylin0707@gmail.com>
-Date: Tue, 15 Dec 2026 00:20:48 -0800
-X-Gm-Features: Aa3M54pAmhdY6DH01EBQ7qUP4JDnxXWps_cpAH-z6yBC_VyRJAYxiRoz_K9vj5U
-Message-ID: <CAGEkeHdgbtk=9MnHTBEJgDH9cDyJtzPsy0RQoLJ8DPyrFLWdZg@mail.gmail.com>
-Subject: Re: [PATCH v4 1/2] filelock: don't hand out a delegation that was
- just recalled
-To: Jeff Layton <jlayton@kernel.org>
-Cc: cel@kernel.org, alex.aring@gmail.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org, jack@suse.cz, mjguzik@gmail.com, dai.ngo@oracle.com, 
-	zhaogongyi@bytedance.com, rostedt@goodmis.org, mhiramat@kernel.org, 
-	mathieu.desnoyers@efficios.com, linux-fsdevel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261215050512.547015-1-hyc.lee@gmail.com>
+In-Reply-To: <20261215050512.547015-1-hyc.lee@gmail.com>
+From: CharSyam <charsyam@gmail.com>
+Date: Tue, 15 Dec 2026 17:23:24 +0900
+X-Gm-Features: Aa3M54rshoH-_ak4N0qqZES7y3TOqt6sr9dgkyEQVW2WJDGKENheamFc7VabCz4
+Message-ID: <CAMrLSE55X1S_wU1oa-iRGVwQoMZVyP_DupTz=zthcr4o2OStow@mail.gmail.com>
+Subject: Re: [PATCH] ntfs: require the root inode to be a directory
+To: Hyunchul Lee <hyc.lee@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee.gemini@gmail.com>, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	cheol.lee@lge.com
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 4:54 AM Jeff Layton <jlayton@kernel.org> wrote:
-> The more I think about this, the more I think we need to unify the
-> bloom filters. Would you be amenable to lifting the bloom filter code
-> out of nfsd and into the filelock code?
+Hi Hyunchul,
 
-Yes, v5 does that:
-https://lore.kernel.org/all/20261215081231.96219-1-dennylin0707@gmail.com/
+I tested this patch by itself on b327e561ac1e using an x86_64 QEMU/KVM
+kernel with KASAN, UBSAN, and lockdep enabled. A normal NTFS image
+mounted successfully.
+
+I also tested two corrupted images: one with the directory flag cleared
+in the FILE_root MFT record, and one with FILE_root replaced by a valid
+regular-file record. Both were rejected on mount.
+
+For the regular-file case, the unpatched kernel attempted the directory
+lookup before failing:
+
+    ntfs_lookup_inode_by_name(): Index root attribute missing in
+directory inode 0x5.
+    check_windows_hibernation_status(): Failed to find inode number
+for hiberfil.sys.
+
+With this patch, the same image failed before that lookup:
+
+    load_system_files(): Failed to load root directory.
+
+I saw no KASAN, UBSAN, or lockdep reports. This confirms that the patch
+rejects a non-directory root inode before using it for a lookup. My
+corrupted image did not reproduce the crash in the Sashiko report on the
+unpatched kernel, so this test does not establish that the reported
+crash is fixed.
+
+I found no issue with the patch in this review.
+
+Tested-by: Daemyung Kang <charsyam@gmail.com>
 
 Thanks,
-Hungyu
+Daemyung
+
+2026=EB=85=84 12=EC=9B=94 15=EC=9D=BC (=ED=99=94) =EC=98=A4=ED=9B=84 2:05, =
+Hyunchul Lee <hyc.lee@gmail.com>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
+>
+> During mount, load_system_files() uses the root inode to look up
+> hiberfil.sys. A successful ntfs_iget() does not guarantee that
+> FILE_root is a directory.
+>
+> Check the root inode mode before the first lookup, as we already do
+> for $Extend. The existing error path drops the inode reference and
+> fails the mount if the type is wrong.
+>
+> Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
+> Closes: https://sashiko.dev/#/bug/linux-c99fd534-dc40-4d03-8dfe-0d19b8854=
+2e7
+> Signed-off-by: Hyunchul Lee <hyc.lee@gmail.com>
+> ---
+>  fs/ntfs/super.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+> index c091825e2c70..1e60d68e376d 100644
+> --- a/fs/ntfs/super.c
+> +++ b/fs/ntfs/super.c
+> @@ -1902,7 +1902,8 @@ static int load_system_files(struct ntfs_volume *vo=
+l)
+>         kvfree(rp);
+>         /* Get the root directory inode so we can do path lookups. */
+>         vol->root_ino =3D ntfs_iget(sb, FILE_root);
+> -       if (IS_ERR(vol->root_ino)) {
+> +       if (IS_ERR(vol->root_ino) ||
+> +           !S_ISDIR(vol->root_ino->i_mode)) {
+>                 if (!IS_ERR(vol->root_ino))
+>                         iput(vol->root_ino);
+>                 ntfs_error(sb, "Failed to load root directory.");
+> --
+> 2.43.0
+>
+>
