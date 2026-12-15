@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331686;
-	b=WDfK9NNcz9hrQzDUPegloA5LTbM6CBsBHGrQAm/NppMwoCd8iOiigD5UMF1QGfr8clx4
-	 cql5B8NvAFQlkm0E4CbSpxN1jwiknrQBkGwClfappmDWuJEZtOzwqKKEMu5jYU0Ji7yCa
-	 c+ynO3C37roSb/IjWJniZMVnZyP7SSYe0UB2shWjMkYqtDCIn7r3GDtkyasgIouAAVfLz
-	 PuoEUZpwAHZzZKYRSb0E29IFI83idwIsM2kD2cnmLXi2LTZK4VBWDQWeBlHp3Lgq90O3e
-	 c9lPC+0xXKGC1iaHT1ReFSk4EHSKfT5o5ZY/3orzAUXdG0ZrgTr/PHENbIF/xjg9/sw==
+	t=1797331687;
+	b=OCnj+0kGWTfbRAQeotQ7SyoXlnSHFENtosHYLgRbnqRkKZiR9I6d0JyDdyPgPTfk1fES
+	 AR9I8dNHiTH3kZF560ee4/r2hPxrrMzDi2Zuj/IDmzOdPnX2A9XVfX8wWsEEFnWuRLtDx
+	 LjQmOynr8+vDB/6FJBdixTceS3u6OPdGv1p/RueCnnek7jr6ZG3c7rdOooZyHCUyB0woH
+	 JppsPgE0SruZruECg/tryIHCczd6C+ybmA2doeuGGYtKS9ZyWtsmvktdkAR/Gm3R51BWF
+	 hca3Y+X2G2FUFSevhZIsH5KhxUk/M+afsPhyEzCa5KJByJmHwbRaBNIRjc6tFYB7VmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331687;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
 	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sTOEGVstPhY4fQNOgQDxek6wkPLg21h78ATR0DvbTX0=;
-	b=2pQLgZRIQ8EeGLGHjeEzUwaIsiG8xfVjQDXQuaTonKFPgph6SLkr04F0NouYkTChXN/o
-	 z0lq4WmvPwf9Pkqqi/LsJDitVn8xiiInpXKiqnvlVLfTLqrvKtG69NtGI39/6TAwTudF0
-	 ChL8LqDdJoVotBeHZRBGOIJBhEL7b98kGvPDMBXEO0Agzsj+ZU7WuDOt5lYf4VL9RipAu
-	 B+Ffrily/HL/v//6luseKsZC2vWDarSuKOLZ+I3EVieGfg2Qt5mBsDrYCwXXCS4p3X8FK
-	 axTsLTg5ZFCqmdU/NA6JnszaH58fZi9qS97wQt/Bk3PuyT8Ov/VyohhRtvsduJQJ5Zw==
+	bh=dF1KCKxhcHgHTZ9JhPKEK7Z2UEeZI13J6Cke2d6QjxE=;
+	b=tdDf2HAGkyc4hBI5nNq4JfjCPO0zHTDGU25U4Dx5a3W6uRGSl/ysRUU3Zb9pa1t6k6kJ
+	 O9NOWqLWt0fvDPawMbqajFyi0DBddHgRpxGQfniizIQdXcSQN+gYtIJdAgre6k1qyWkaA
+	 f387qsvnt7Pz6FebUI2eyJyEw+pjG0GGUOkHikcwyZokEv7M+foRA9Iit425ilHPqIoz2
+	 DGowl50S77cShZLwBJ8vzoSOzTNbj6wrbAJLUcmRMWrbS2MfK8SDzqQ6DJNJ6TKaAtitL
+	 PRRH8y4b0eat8udMxY0v6rT8mHq+cJ2x06yKGIYAgCyouZGYJebNLJb6/4DWVPyr20w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=I1LfKAnJ;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=FlnWjc01;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=u+IP39I+;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=fhA2r7AL;
 	arc=none smtp.remote-ip=125.209.209.39
 Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81F34606A6B4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 253FF606A691
 	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 10:48:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81F34606A6B4
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 253FF606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=I1LfKAnJ;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=FlnWjc01
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=u+IP39I+;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=fhA2r7AL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
 	s=s20171120; t=1797331684;
-	bh=pacpSKG0ubK/oYXi9+IhQucjxG1Jd5MmUmrGwzIn7pY=;
+	bh=FOZT5tWgmA75y4hsk7pf7QdiLcN8gBod0kJEKEHBuKg=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=I1LfKAnJTqUIX7rLjLr9JLloQUsxkUEL10wQy5ZjlWY1v3e36ZrstJxGWd6TWRm0/
-	 CuhxOmWtoXNzN04gkK3VQTHvg4u6TgkLbCuVihytefudpIbXkPbRaa7Q0cNt/kA/TB
-	 30UQjI9jxmnPA4/cfVEOZjVOgyzk+FxtaBet1n8ajNGMm1WEt/bMrSUaRXvYiILMOT
-	 0dkPgl+ULG8M4qEAbn4wFqtIio0xiR3N4GgL5IRFaOoTJcGgMXmKl0BaoCY9ogRpkE
-	 n5Rl/uoL+cTpiuEFTrMzL2Y7TIRb1fvNS3g+P3+jhy+Jfmpj75LBU7ca6ovB5mvdXv
-	 xxNBdFEhRK0bQ==
-Received: from kr1-hmac-real-1 ([10.174.201.129])
-  by cvsmtppost101.wmail.worksmobile.com with ESMTP id 7-XY6M8PQi6IW5dOoRmtSg
+	b=u+IP39I+cuMVFw1fHaTjVghCxzf03UdhJCCTkxEw4d+cU1wBMxNmUQXpD/dhbSa6J
+	 L5YsZxKs3xdji43WcAnz6DOIvUDVh690wAPKafvqcjJehegSzg1z6ENwkeQYO0t300
+	 aPtv10e6RBR4S7Eu9vgPNE9ysH94T06JsWHBLXBCv0SDuROyv2VdHJYH5SJAErcWM8
+	 +6BTzPJ2kNmiLYC3qPD11MJk/oGM9mIfBpC0+70aerd7/h0dPly1aQKRpOFX46hr28
+	 jUT1TEul9nhU08CYFQwE/BDs6uwqN71azRxGgYUuuapG/E5Ne0L5gaZrebqMmhoC8h
+	 fs16Fnx5+dsWA==
+Received: from kr1-hmac-real-4 ([10.174.201.129])
+  by cvsmtppost101.wmail.worksmobile.com with ESMTP id 6DQilLX7Taqxo4Zx7oTBXQ
   for <linux-fsdevel@vger.kernel.org>;
   Tue, 15 Dec 2026 10:48:04 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1797331684; bh=pacpSKG0ubK/oYXi9+IhQucjxG1Jd5MmUmrGwzIn7pY=;
+	t=1797331684; bh=FOZT5tWgmA75y4hsk7pf7QdiLcN8gBod0kJEKEHBuKg=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=FlnWjc01scZjn3gU3Mquz0itVnB+AJ9PxU5F/ENSRE7d4DJE4oGlZtqTWSXcuDZRN
-	 TsrNAl9GZomjrPODLA4GIX1lLKKvU6XKsIofME5BlHwZZH/gDNldts2hEwe1Oi5Ee2
-	 fJ0UxfB6EMbIVQxHAiy6xQkPDn7OpBpyQTY1oSXvmIyFibTsFvkmrboFxff738w/0c
-	 8A7fDAqMiPq/V5cRG+fy2DXgecqboNxb6dDwguY/oGFF51Hq9VZUxeyOvPRWxnE7ID
-	 +CRyRqg3mp2sgCRu4SEcOsaEDCqghY8KWwI27HQw+0cOcWs1sAmAgfg8TCLTYT/UG+
-	 ozOIkF/EkAtFg==
-X-Session-ID: j0ajJ0RcSvikfW41qi1k4Q
+	b=fhA2r7ALdEannzeTIXsWU5XEDKwQ4jyP7g+UnwY3+JbFlJOcTjgHHU8A+wrP7kcqV
+	 Yx6EgpmdHVEIIFo4Qqt4fKBU4+4zvLvtRUb9qjRiCec46ZE72PRXiiukIkHRCcLM1Q
+	 2TZLmOMmKLwxDTOV69s3lQVT0xdvA36TlnTQcpRGDlUvCgv+PUXWkV/yDEpw9ZJ1Kq
+	 aP1UuwkCT/cE8zp+j/+ITduyNLxWlZpySFIGAOB5MvC8uTUniCiMJjmAFPtNjrCNY4
+	 PjGQWnAXUHnLR64tVicGef8BwHX5qRJCyLmJ+lYTPS61fj3X/6FzS+6WOMcGoDcrut
+	 wya73aLNMcA9Q==
+X-Session-ID: bxCiL3avTcihpXa6TotBxg
 X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: AdnlKoblFqJZ+HmqaAUl+6E=
+X-Works-Smtp-Source: AdYlKoblFqJZ+HmdaAUl+6E=
 Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id j0ajJ0RcSvikfW41qi1k4Q
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id bxCiL3avTcihpXa6TotBxg
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Tue, 15 Dec 2026 10:48:03 -0000
+  Tue, 15 Dec 2026 10:48:04 -0000
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
 To: Viacheslav Dubeyko <slava@dubeyko.com>,
 	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
@@ -77,9 +77,9 @@ Cc: Sergei Antonov <saproj@gmail.com>,
 	Hin-Tak Leung <htl10@users.sourceforge.net>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] hfsplus: descend to the first leaf for a key before every index key
-Date: Tue, 15 Dec 2026 19:48:01 +0900
-Message-ID: <0a0d37fa3c501dfd58756b92a2ccc8ccba935601.1797302738.git.kyuwon.cho@skku.edu>
+Subject: [PATCH 2/2] hfs: descend to the first leaf for a key before every index key
+Date: Tue, 15 Dec 2026 19:48:02 +0900
+Message-ID: <76ef69d3edc5beab4f218243adce0f25e6d257b3.1797302738.git.kyuwon.cho@skku.edu>
 In-Reply-To: <cover.1797302738.git.kyuwon.cho@skku.edu>
 References: <cover.1797302738.git.kyuwon.cho@skku.edu>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
@@ -96,58 +96,48 @@ Content-Transfer-Encoding: 8bit
 hfs_brec_find() stops at an index node when the search key sorts before
 the first key of the node, and returns -ENOENT with fd->bnode == NULL.
 hfs_brec_insert() then inserts the record at the start of the first leaf
-(tree->leaf_head). This changes the first key of the leaf, so
-hfs_brec_update_parent() has to update the index key above it. But a
-bnode gets its ->parent only when hfs_brec_find() descends through it.
-After mount, nothing has descended to the first leaf yet, so ->parent is
-0 and hfs_brec_update_parent() returns without updating anything. The
-index node keeps the old first key, and every later lookup of the new
-key stops at the index node again. Later inserts of keys that sort
-before the old first key also go to position 0 of the leaf, whatever
-their order.
+(tree->leaf_head), but the leaf has no known parent after mount, so
+hfs_brec_update_parent() returns without updating the index key above
+it. The index node keeps the old first key, and every later lookup of
+the new key stops at the index node again. Later inserts of keys that
+sort before the old first key also go to position 0 of the leaf,
+whatever their order.
 
-This happens on a valid volume, after mount, when a file whose CNID is
-smaller than that of every file in a multi-level extents overflow tree
-gets its first overflow extent record. The next extension of the file
-fails with -ENOENT, reading it after a remount fails with -EIO, and
-fsck.hfsplus reports "Invalid index key". In a multi-level attributes
-tree, the first xattrs of such a file are set without an error but
-cannot be listed or read, also after a remount, and fsck.hfsplus
-reports "Keys out of order". Once a lookup has gone through the first
-leaf, the same inserts work.
+On a valid volume with a multi-level extents overflow tree, the first
+overflow extent record of a file whose CNID is smaller than that of
+every file in the tree is inserted this way after mount. Later
+extensions of the file fail with -ENOENT, reading it after a remount
+fails with -EIO, and fsck.hfs reports "Invalid index key".
 
-Commit 98cf21c61a7f ("hfsplus: fix B-tree corruption after insertion at
-position 0") fixed the key that hfs_brec_insert() passes to
-hfs_brec_update_parent() for such an insert, but the update still
-needs the parent of the leaf to be known.
+Commit b4cc0efea4f0 ("hfs: fix B-tree corruption after insertion at
+position 0") fixed the key passed to hfs_brec_update_parent() for such
+an insert, but the update still needs the parent of the leaf to be
+known.
 
-Keep descending through the first record instead of giving up. When the
-key sorts before every key of the node, __hfs_brec_find() leaves the
-offsets of record 0 in fd, so the child pointer read below is that of
-record 0. Errors from __hfs_brec_find() still end the lookup.
+As in HFS+, keep descending through the first record: __hfs_brec_find()
+leaves the offsets of record 0 in fd when the key sorts before every
+key of the node. hfs_brec_find() then returns -ENOENT with the first
+leaf, fd->record == -1 and the parent chain set, as it already does for
+a one-level tree, and hfs_brec_insert() updates the index keys.
 
-hfs_brec_find() then returns -ENOENT with the first leaf, fd->record ==
--1 and the parent chain set. This is what it already returns for a
-one-level tree, so the callers handle it: an insert goes to the start
-of the leaf and updates the index keys, lookups map -ENOENT to their
-own error or check the key they get (__hfsplus_ext_read_extent()), and
-hfs_brec_remove() is called only after an exact match. The leaf_head
-fallback in hfs_brec_insert() is now taken only for an empty tree.
+Check the result of __hfs_brec_find() instead of fd->record to stop on
+an error: unlike the HFS+ version, __hfs_brec_find() does not reset
+fd->record when it fails, so fd->record does not tell an error apart.
 
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
 A reproducer is available on request.
 
- fs/hfsplus/bfind.c | 9 ++++++++-
+ fs/hfs/bfind.c | 9 ++++++++-
  1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/fs/hfsplus/bfind.c b/fs/hfsplus/bfind.c
-index ca9813f58a6d..1a0d6a4e7f67 100644
---- a/fs/hfsplus/bfind.c
-+++ b/fs/hfsplus/bfind.c
-@@ -192,8 +192,15 @@ int hfs_brec_find(struct hfs_find_data *fd, search_strategy_t do_key_compare)
- 		res = __hfs_brec_find(bnode, fd, do_key_compare);
+diff --git a/fs/hfs/bfind.c b/fs/hfs/bfind.c
+index d56e47bdc517..391f25ca41bb 100644
+--- a/fs/hfs/bfind.c
++++ b/fs/hfs/bfind.c
+@@ -147,8 +147,15 @@ int hfs_brec_find(struct hfs_find_data *fd)
+ 		res = __hfs_brec_find(bnode, fd);
  		if (!height)
  			break;
 -		if (fd->record < 0)
