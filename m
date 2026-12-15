@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797373284;
-	b=hhAFPnwlMzypYa4lKUGnzfPjNMTSo7F2EGYY1t484z/ni3SjDqIK4zlw+ndkL8HvlGNd
-	 R/KXapG8yws+6XnrQV89hAF3KGviGbOSJSLPs+fpT4UmAaNHRc/PzA7hZH9sKKp+WhjOP
-	 huE6qfJwF8393td1G9aw4RKCbwUXai4uKt9+jr2LMgjQUEqzEXEb6FHLFQZ44OL+Owy1Z
-	 t9eBwWwQfn9mFyk2g0GVfZK/EkgviIStuepCssFcHRUIfT/vYjuZW7w/z8EK/lGMTcfGB
-	 kl/F6YhUi3v6rsVNMcIOyYNrGvvkv9sXdZvEY+fIMQwbjwn376EGdM4k1MwSFf1DFDA==
+	t=1797373305;
+	b=B2xlOcBEQIYaWfWef0EswDj6Z75dY+li4iqvsGPHNidvaVaXyZ22A3YcrRWhqorPqbKc
+	 pdG/KT4ySYY1Xw1BfAd8xYcwOyCZFtq5H1ve5Mb3Nhzvs50+2JqH1om6j3ha2lygdy9Ci
+	 3ITMtwWjujtmDHlDJxUJMBmus3oPA3RDaICdDCTt2NdRFzSuS8t2JZuq93qO7X2UUsOn7
+	 lxZYaVtMmwzXltD2xNqa0QEyfFKRLgDzMeOxE4hBZyTaY8ST2X1We9HC1HS98E8+UF/pO
+	 +tKGy8ExSHc+CxkM+i8L11ZqymfVqJpgTINbJ+TGN1XrQfq9KjGp6uxfh9YHWr1HrBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797373284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797373305;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=MT2yLXrLnyGVGokIP3E3RQynAoh3+Ff6AJ7w7L/7wNk=;
-	b=TkoFY/FUScmAhaJShGFc8+vDluBes3m/fbXq3SyUDQSj3sCrqBcJDrycPwusryEW3ZMM
-	 fX1dGUO61lwFTYQ6Ozl+ASwZ/lmgodqyK89akb7NZbcGhgtaDlQt6Ptu70Awv7ipGxlDA
-	 NlFF/+XQvKMUXKc3W0YAjO7dzwHFz/hzMccTvXwKp3sOh8iMeQKjpQo7y8ZzGq924IgmR
-	 ALKh9uhj/NFKrrUjdZeT3lK4TmBXlYmHsL35ovHKS4rK7qfg6PI9JD7Izeva73CZeXmcu
-	 apb4zycJMAfy74fOHluCN81KJO4CH0KS8XMsOvNEu8OYAgAUlqn75Le5xMTmGRK3NfA==
+	bh=hxtSAUHxey7fDN5AezIVT+6S/h20z1il7oBOpWrt4R0=;
+	b=U1hxl4NQ7Is2rYhtpD3kCIjeat2dzmjaZla1hsZMUQLD8wcTWv00ww5+v7b6n3C/qFQP
+	 6skUFrW+5iPjudVt1Eoa8vdfB4qeXxrblR4DOPLhs7LkkW/NVeyesDpowblPWKlZsDHkh
+	 /qFHcpELkb1J3j13UFhCVbob+GZb6hvAzQBtcKxFt2rLZOxvILYj9wTCvkvC8khpGOmJj
+	 Tb6vw3pe2cPZvjef1NRuw3SmkU8IjCkCboaSkxO5Q/Q1KfpWOqe7lf9pb1IVC9AQY/z53
+	 SYDhvdKjoS8ASTouzoyg+HhMvmnzbAqgwc2FiwybNa0TMhjXfc8cxsqlvxHeGLhNl/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=haoJjshC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVZ4qkqS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3B9606A31D
-	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 22:21:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B03B4606A31D;
+	Tue, 15 Dec 2026 22:21:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=haoJjshC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336231F00936;
-	Tue, 15 Dec 2026 22:21:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVZ4qkqS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 993C51F00936;
+	Tue, 15 Dec 2026 22:21:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797373284;
-	bh=MT2yLXrLnyGVGokIP3E3RQynAoh3+Ff6AJ7w7L/7wNk=;
+	s=k20260515; t=1797373305;
+	bh=hxtSAUHxey7fDN5AezIVT+6S/h20z1il7oBOpWrt4R0=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=haoJjshC75Pn+wNzujRKkXBYwlpPszLJHiOjiYhw9oZ2CJOMFHL6yFtEFXTgGsmen
-	 p+8YqjMvXdxyOLB2K1OGdKxSTKDQBdUkyO2ynnn1jaeeyOg2urO5VQ/aOZ4uJXyIuO
-	 290rT54G5LTHKF2/OknfUEJbKaZK54+9Nw+V2NfJBkth/QdSSksq0W+FpcFHzpGua9
-	 hHaMI8EpHFlHMZsa3Z1lRbn9NFi0jRtcbA4QHKZp2+i6xO3DvCAWovmmEspbX4rFVk
-	 KegNAIRRIP3lvpGPcVWxXYZBMcwdviWke9abjW81zkOJzsi0NHaVU8QhSqCl1likXt
-	 w/pJDXQnHRUmA==
+	b=bVZ4qkqSSBPcnA/2a12ukvUp5tMwMDkOb+08Ek6fDEIhwcIgFnM837v+4Mu5Ld9EE
+	 vhg7BOz2G0xVVnf/p3EyfI3FJ32Of7JiNBgXcyhwKHf5qJPiOb791a5w9FPIfbNWZ3
+	 xULkKNrwOe9djimMspICSHyWBDJ7gB4uPGVejRpu824pz+SA6+nPmmV+8+asQ15Abf
+	 84PeZnvyoUlsonigON7VgwL1ZpCHMkJox9iTLM7k1JlHF7d+l5H1jsZH5Qqb2k4rQS
+	 9h6F9zhTptJX8mZgRQ0+VKEXNwM3ZAxvyiyapuYv+egxLjjmCJL60caD3nHdS+7rl8
+	 4P4WufVs58ZEw==
 From: Christian Brauner <brauner@kernel.org>
-To: Benjamin LaHaise <bcrl@kvack.org>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: linux-aio@kvack.org, linux-fsdevel@vger.kernel.org
-In-Reply-To: <20261214-feat-aio-kill-reqs-early-v1-1-927b7ae7d7d5@linux.dev>
-References: <20261214-feat-aio-kill-reqs-early-v1-1-927b7ae7d7d5@linux.dev>
-Subject: Re: [PATCH] aio: overlap the grace periods of the kioctx refcounts
-Message-Id: <20261215-rufnummer-amnesie-stollen-c3326267a4e4@brauner>
-Date: Tue, 15 Dec 2026 23:21:21 +0100
+To: Christoph Hellwig <hch@lst.de>
+Cc: Theodore Ts'o <tytso@mit.edu>, Carlos Maiolino <cem@kernel.org>, 
+ Fengnan Chang <changfengnan@bytedance.com>, Jan Kara <jack@suse.cz>, 
+ linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org
+In-Reply-To: <20261211075044.4000714-1-hch@lst.de>
+References: <20261211075044.4000714-1-hch@lst.de>
+Subject: Re: speed up 4k dio reads by up to 12% v4
+Message-Id: <20261215-rennwagen-wehrhaft-keimen-0ad798a38c13@brauner>
+Date: Tue, 15 Dec 2026 23:21:41 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -63,22 +64,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-61706
 
-On Mon, 14 Dec 2026 05:54:54 -0500, Qiliang Yuan wrote:
-> io_destroy() and exit_aio() tear a kioctx down through two percpu
-> refcounts. kill_ioctx() kills ctx->users; once that drops to zero,
-> free_ioctx_users() cancels the remaining requests and kills ctx->reqs,
-> whose release wakes the waiter. LVM tools set up and destroy a libaio
-> context in every command.
+On Fri, 11 Dec 2026 08:50:33 +0100, Christoph Hellwig wrote:
+> this series remove a bit of dead code and then optimizes the iomap
+> simple dio read path.
 > 
-> Killing a percpu_ref waits for an RCU grace period before the release
-> callback can run, and ctx->reqs is only killed from the release of
-> ctx->users. io_destroy() and the exit of a process with a live context
-> thus wait for two grace periods back to back.
+> Changes since v3:
+>  - use a sensational subject to get more reviewer interest
+>  - rebased to vfs-7.5.iomap now that is has all the requirenents
+>  - fix an overflow added to the ext4 simple map helper in the last
+>    version
 > 
 > [...]
 
-Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.misc branch should appear in linux-next soon.
+Applied to the vfs-7.5.iomap branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.iomap branch should appear in linux-next soon.
 
 Please report any outstanding bugs that were missed during review in a
 new review to the original patch series allowing us to drop it.
@@ -90,8 +89,10 @@ Note that commit hashes shown below are subject to change due to rebase,
 trailer updates or similar. If in doubt, please check the listed branch.
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.misc
+branch: vfs-7.5.iomap
 
-[1/1] aio: overlap the grace periods of the kioctx refcounts
-      https://git.kernel.org/vfs/vfs/c/2415fbf8ddc2
+[1/2] iomap: don't call sb_init_dio_done_wq from the simple dio read path
+      https://git.kernel.org/vfs/vfs/c/fdf0246dc013
+[2/2] iomap: don't use struct iomap_iter for simple dio reads
+      https://git.kernel.org/vfs/vfs/c/676ccb3f23a9
 
