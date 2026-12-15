@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344089;
-	b=GlSP1dbXYRWyaPzWAJ/+R1evp17vx3TbuCNMTZgtRO80ywij40lz1gMQnJjPLSR9CSRI
-	 g5TuK8lL7c8xvLixCtgr6ZIyjuShtDztkfZ+Xs2YIeRCaoL8ATBCcfB+WwOlSjwd13muu
-	 wSfsXwtOPcuXPchJXLg4qBHb+lUTf6cH5M3L8Rz3mqA7bhIpfuft7NB3LjZcU9/CUwZmq
-	 o2zhw+mAntkj3p60+dwaJvE3jditl9bLJyvZOkvC0LIe1F2k6QpGX0t/tzajD2ZaXQ8rl
-	 8AftZcziH5l04dlYNiavANBuf6JrlTrMMwqJcOxwnlETzPA97YpyK7zDK5Qmp8qorjA==
+	t=1797344637;
+	b=ycecEIZ1MDi7g8M1TISWD51+KXK7zJs0tZVHsJKLZptlAAF9xrUSzgad6zk69ddfdL/p
+	 UVaS5U1Byi2uhydJ1Si7YWMK6df2doA1TWBNpjAJUo4WOagN6ibVoND3dRdW7jgnGBh+/
+	 P9Q/cbJ9tG5skATcmDxEchQBkIWPi00TVUr5QaSLorlTNGqgdbqX+rnx/4Av1UkUoKSnL
+	 lhq2DfS9fw5/qqHvkZtvawAqvbHcNyTmCQAc/Xp3lONQbEBC9cE9lsRsYze2pk7uQ4S2X
+	 cE8ON11htyCNnnc5OkgXm3bmpxwp7Yj81VjUfrK6OyitDiH5f4YBzN4FbzpSf1Yz92A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344089;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=rhV2NNTsX9de2I7i5jQxN6AkUdotN6N+FC49J0kucfw=;
-	b=qgXyhb3ZYI1na+wAk3m0m0HDf/210+9nZZknd/r+TDY9Dg8sCZZiG8wF0DOebxoQJvok
-	 tCYGtKI3r7UHwMidX1eW+Kvu6hL1gMJumE5k4sqgGOOMy3Rv+3dJ4Ty//mryGIUSPRbph
-	 ieQk2CUezq2UtXgbrnYM3K3x+tvbg/3jtCCAUxsg5KPRjDG29yFrPC3bVotypfrpP7mU9
-	 KwSyo++m1FKdxAKjxeb2Q0NCs92M3Wo8Hf5/eWD7xzlIbn5HiNSStp65DBzQZmZm1p/iU
-	 HJskBBxbGRVSlRCuqOIAq6P31p1PCL4fmpuHTCvR/CdIi7IyIdCG84FgBO8axwsCnpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344637;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Patjl2LJ5qibv2ZILRafv7PDllBadQ1MNI3Aw9DgOoE=;
+	b=RAFERug1rv+/98DqdIOlDXG9e/7ZExtUKeX7BXbQwEESV3SekGpUV7NBGk5JeUeVftdt
+	 en0KoG953zwqv/Zo/XYcjPQYNbuwCv1LQvylJSH+oA6XAiMZ3v3lRyGp8v+xIFWgfujiS
+	 YqIhZHMsICIvojKPvGkEBYoSEdr4SM9LimavBQRC/Nui92YFlnMSBV2jFVODb2wuBcQ3E
+	 VUJ3yJRdfUdL42RujNlMe6RwNK7bdYoLIMW9wcQnGF+0uDU+7wmkiNqO4sG+cnC5yPi75
+	 Skr4kZZjriq1T0pI8CNhcXsyc5c7TdYYcIqpeBigz7hcTCmAnLCM9ZYuwLOZJPEAWjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Nf+aQMs1;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXOmWeDX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89643606A322
-	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 14:14:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89643606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A47606A31D;
+	Tue, 15 Dec 2026 14:23:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Nf+aQMs1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=rh
-	V2NNTsX9de2I7i5jQxN6AkUdotN6N+FC49J0kucfw=; b=Nf+aQMs1/5saucp9oh
-	lecXCPI28ioM4p2zOV9fH/13Vj8Daz+nTvRO/BLGEnOkldXR0OolaGoAsXJWohoF
-	AJgdk7Bmty+m2yIybDBSH6ZVPTu2tt+UEjqjV2dY3/7xvM2E4miHV0xy2yFeyrY0
-	DXhaJB9XzOioWn8fwY3oATdPM=
-Received: from user-ThinkStation-P920.. (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgAnVXlDSyFr6QHyKg--.31371S2;
-	Tue, 15 Dec 2026 22:14:28 +0800 (CST)
-From: Forest Huang <foresthhys@163.com>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH] fs: reject O_CREAT with O_EMPTYPATH
-Date: Tue, 15 Dec 2026 22:14:27 +0800
-Message-ID: <20261215141427.3978374-1-foresthhys@163.com>
-X-Mailer: git-send-email 2.45.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXOmWeDX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 070851F00936;
+	Tue, 15 Dec 2026 14:23:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797344636;
+	bh=Patjl2LJ5qibv2ZILRafv7PDllBadQ1MNI3Aw9DgOoE=;
+	h=From:Subject:Date:To:Cc;
+	b=NXOmWeDXa3O1zEth2tAACiYXUbTjhig9Ntpwyg+WrNaCjdVpuVgWDQ+E/C4c6lUDB
+	 p8FryMrXf6F2x6Z8pEafc5tk49oPEJLRko+cgRsBf85B5I0qoq4018EbLu5cLtM6HT
+	 ktn55is1XEzyHma4IJLcV4CNnMjjGm6mI9wuquba8f3R1YpJ11jr3Kaf8QTvkUg4MP
+	 nY5xeebF9PDc2o8mtXVUH4CM/WtXoxyB6CiVw5Vvo++qeQx0s6jOySf1+jj38VuPax
+	 +MZZ3swjef8ytQha6GV3NVksZv8BnUFyEeNg1TS9QrYAQG6PkZd/PS53GUumXsYdag
+	 C7oiG51/1gHaQ==
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Subject: [PATCH 0/4] mm: various sashiko bug report fixes
+Date: Tue, 15 Dec 2026 14:22:46 +0000
+Message-Id: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -60,91 +53,68 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgAnVXlDSyFr6QHyKg--.31371S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxArW7Gr47tryUZw1DCw4kJFb_yoW5ur48pF
-	WkC3WYya1DKF4UZr4vyF1vqayIgrnxJ3yDt3Z5Zas0vF43KF17XF1SyF1YvFyagr4Yv3ya
-	vayxXr1UW3y8CF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jya09UUUUU=
-X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC8QUHDmshS0WYRgAA3n
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf+1AE43WXEW6UDvRoaCSwSKId
+ xd8B3gnTLKKIdKJLH81XRdEcgVhnPtlEtYvIsG/fO28C2y9zfpbedgnTnrsm3GZmrqVNoR3NaI
+ gbFmSHk/afa7rBt1RSNJkAAAA
+X-Change-ID: 20261215-sashiko-bug-fixups-3f769e95584c
+To: David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, James Houghton <jthoughton@google.com>, 
+ Peter Xu <peterx@redhat.com>, 
+ =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
+ Muhammad Usama Anjum <usama.anjum@arm.com>, Arnd Bergmann <arnd@arndb.de>, 
+ Andrei Vagin <avagin@gmail.com>, Stephen Rothwell <sfr@canb.auug.org.au>, 
+ Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ Ying Huang <huang.ying.caritas@gmail.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1164; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=sgOP9tQKJwinpM9daymSgJjNy5Oc5dYhhzqDHq73mJk=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVfUsKgoPZRJ88zBb7eWDzaa6P5Wu+ccYdVd7utbenb
+ w3D15oJHaUsDGJcDLJiiizPv4jvDxIJm9d5wd8NZg4rE8gQBi5OAZhItyfDbzaHy9mWx1zUGP7c
+ nCTP/7NZ59qc3kP/w2Nmea56tPDFlHuMDNtvf/s45dcVD3+ZadIWrw3mbVfolOv/07G98MXkqjU
+ RsRwA
+X-Developer-Key: i=ljs@kernel.org; a=openpgp;
+ fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-fs: reject O_CREAT with O_EMPTYPATH
+A miscellaneous set of sashiko bug report fixes, various edge case stuff,
+probably the most interesting one is that I seem to have accidentally
+broken nommu with the mmap_prepare work and seemingly nobody noticed
+again :)
 
-An empty pathname resolves an existing object pinned by the supplied
-descriptor.  Combining it with O_CREAT leaves namei without a containing
-directory for the sticky-directory creation checks.  This allows
-O_EMPTYPATH|O_CREAT to bypass fs.protected_regular and
-fs.protected_fifos.
+But that is fixed here.
 
-O_CREAT cannot create anything through an empty pathname.  Reject the
-combination while constructing open flags so openat(2), openat2(2), and
-internal callers all fail with -EINVAL before path resolution.
+That one is probably the only one worth sending out sooner rather than
+later.
 
-Fixes: 31cf44efa6df72a524b40adefb80539f3a4e13ba ("vfs: add O_EMPTYPATH to openat(2)/openat2(2)")
-Signed-off-by: Forest Huang <foresthhys@163.com>
+But since the merge window is literally around the corner, maybe
+easier to just take all together then?
 
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 ---
-The patch was prepared with assistance from DeepSeek.
+Lorenzo Stoakes (ARM) (4):
+      mm: support PFN remap mmap actions on nommu
+      mm/mprotect: do not add error to page count on page table alloc failure
+      fs/proc/task_mmu: stop PAGEMAP_SCAN walk on partial hugetlb page
+      fs/proc/task_mmu: do not read young/dirty bits of non-present PMDs
 
-Reproducer and logs:
-https://gist.github.com/ForestHYS/6d050d49c51aacae796f7665ba2e1be6
-https://gist.githubusercontent.com/ForestHYS/6d050d49c51aacae796f7665ba2e1be6/raw/89e4bced6145bbd92693cbb6bb99d60239b50668/console-output.txt
-https://gist.githubusercontent.com/ForestHYS/6d050d49c51aacae796f7665ba2e1be6/raw/89e4bced6145bbd92693cbb6bb99d60239b50668/kernel-config.txt
-https://gist.githubusercontent.com/ForestHYS/6d050d49c51aacae796f7665ba2e1be6/raw/89e4bced6145bbd92693cbb6bb99d60239b50668/poc.c
+ fs/proc/task_mmu.c | 12 +++++++-----
+ mm/mprotect.c      | 25 +++++++++++++++++++------
+ mm/util.c          | 13 +++++++++++--
+ 3 files changed, 37 insertions(+), 13 deletions(-)
+---
+base-commit: c5432ea017cfbbed6509b8a666d6c91c0edd0477
+change-id: 20261215-sashiko-bug-fixups-3f769e95584c
 
-Environment:
-- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-- Kernel: Linux 7.4.0-rc7, x86-64, built out of tree.
-- Compiler: GCC 14.2.0.
-
-Testing:
-- Unpatched: openat(2) and openat2(2) accepted O_EMPTYPATH|O_CREAT for
-  a protected regular file, while a pathname O_CREAT returned EACCES.
-- Patched: both calls returned EINVAL; ordinary O_EMPTYPATH reopens and
-  normal pathname permission checks retained their previous behavior.
-
-diff --git a/fs/open.c b/fs/open.c
-index bb484b073..b4c1479f8 100644
---- a/fs/open.c
-+++ b/fs/open.c
-@@ -1261,6 +1261,15 @@ inline int build_open_flags(const struct open_how *how, struct open_flags *op)
- 	if ((how->resolve & RESOLVE_BENEATH) && (how->resolve & RESOLVE_IN_ROOT))
- 		return -EINVAL;
- 
-+	/*
-+	 * An empty pathname always refers to an existing object.  O_CREAT cannot
-+	 * create anything and would leave sticky-directory creation checks
-+	 * without a containing directory.
-+	 */
-+	if ((flags & (O_EMPTYPATH | O_CREAT)) ==
-+	    (O_EMPTYPATH | O_CREAT))
-+		return -EINVAL;
-+
- 	/* Deal with the mode. */
- 	if (WILL_CREATE(flags)) {
- 		if (how->mode & ~S_IALLUGO)
-diff --git a/tools/testing/selftests/filesystems/openat2/emptypath_test.c b/tools/testing/selftests/filesystems/openat2/emptypath_test.c
-index be37ccba5..4e703b86b 100644
---- a/tools/testing/selftests/filesystems/openat2/emptypath_test.c
-+++ b/tools/testing/selftests/filesystems/openat2/emptypath_test.c
-@@ -74,4 +74,19 @@ TEST_F(emptypath, reopens_opath_fd)
- 	close(fd);
- }
- 
-+TEST_F(emptypath, create_rejected)
-+{
-+	int fd = openat(self->opath_fd, "",
-+			O_RDONLY | O_CREAT | O_EMPTYPATH, 0400);
-+
-+	if (fd >= 0)
-+		close(fd);
-+	ASSERT_LT(fd, 0) {
-+		TH_LOG("O_EMPTYPATH|O_CREAT unexpectedly succeeded");
-+	}
-+	EXPECT_EQ(errno, EINVAL) {
-+		TH_LOG("expected EINVAL, got %s", strerror(errno));
-+	}
-+}
-+
- TEST_HARNESS_MAIN
+Cheers,
+-- 
+Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
