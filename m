@@ -1,60 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338589;
-	b=EPP+bz0qSb3iSWzb3E1gztkwe5JT42NHLyuEFUSxdXLHxcLYZyprRXVo4PG9zMxol1yh
-	 4HjwlQJKDcB+9IywwtEd0t9jGF9svgE+FjxuUJR+94xscGvqgBVGqQcWEoFFHlTpCJDfj
-	 pPHpCImaQ30TjWAuJluBRKIbZTVvUHb7JjUR+jER+/mKPX6AJw5icxCCiP9EifMk648gc
-	 fyO+wJAQylMEhsH991lPrHzG4Y7yBf0z3weGW2zka4HYlZYvURanxeJD8YpA1es+CyfAe
-	 tqezp3msGeaZvZKw2wxKSdMm4mevT1yChIAcDb5vbbb/ue/MzU/3uSQdPGfcLqGtHNA==
+	t=1797338746;
+	b=fl/Q+lSAZcm4oQo9qR/SrVdMPCG3mvIhE9JV48F+tqml9QCHzySA3cb9wdV5ds6fPjtC
+	 sMfW6bQrvJeXSwAu09t0CSL57kczjTjXxlrLsybgUSKVVLqSPZB0rc5x/pmx1I1LJyfFF
+	 ibpf2JpSw1YgqTsQ01iX1KZzX17pxmRjEyHgmsEe3ouk7NIvW9HeYgJBUvJv/n5YtY0m3
+	 t73ttlC788lvyjtDdGRGah+Utm0Z+O/XTly9BO1jFxmNqMSXPu2lJgp1c2ptqwVA+3DbW
+	 GmebHCAKVzU1Gbbelk0MdbrUy+vD8d8mQqpe4Z31Bg8KYarYhu10mq2a/TYs9b1rzkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338589;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sfNsPwpYo1s9ciXmF/Y1C1FK/AUDHE8HRdfnzGR64q4=;
-	b=SmZjRiamn+osnnRXXzCsaKHacZXK4APsKSsw6GLptkGcKzpz2sPG9AI/MaCLDnmKKcLp
-	 AgbAux9Ty83+ASFLce1q5TcXuMytHtV30GLd1h+gBME4ydExVqkE+TjfUL33KQeUD/J/e
-	 dOlYwkbIPQlgtynmpxBhfdAU0HlxmdPkpPZrMRdwE5R/Z29oMl0ibE+vRRr9v1KWo9uZy
-	 tEjxfmIrWuGFG6z8tuH6vm4U0mE2RgME3tB6FKpFUubFvSClJStoau+BtEGDEs5GtzGat
-	 WdZ7G1tO76J9IV9YYcQjbTmZJTulg5Xlx6cx1u97SgP51t7JUxC861D54adO3fsBWMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338746;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UpcSK47SKQ9Jm7XXG8jYI16DQH6Nfa7xeg1ykRqzMSg=;
+	b=wXQPJJ13d5PaYEy0ljmAkqnEJDuUnYHyu+sRoIWFEoV4320C8APSIIB6FUKJn3CvMQls
+	 LqAUmAdtnOdv7zKIMYc+/uiXq71hE/2OXxaYFIKNvcmiumfQPGkbVfbYAlpMMGn8V7UA2
+	 Kp/pME/VzNVaMged995O+/4szxS4A0rBNld0Pv8w7r6rtzpdPohEwDliYSH1dX1MXulEX
+	 rpTsKhQdOElRtDulzoK1eMSpO5vqWJgy/v3C74t+n6kRJCu2v39b043r02Xh9O0veoQb8
+	 HthYfa7OKkkatrVX3M2NPrWLTHJvUNQCLL+uXzb98+77rIqLf6O9nvwPHdSkbu9uQ7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QLN/JC3V";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=OZAswz2C;
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD7C606A322;
-	Tue, 15 Dec 2026 12:43:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6A5F606A321
+	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 12:45:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6A5F606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLN/JC3V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C50A91F00936;
-	Tue, 15 Dec 2026 12:43:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338589;
-	bh=sfNsPwpYo1s9ciXmF/Y1C1FK/AUDHE8HRdfnzGR64q4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QLN/JC3VuvRzp1xAY7h2/Oj97bJ0QsOQ/zTm5QBeYcRumCYB9mqY5gAzltpILtUA/
-	 qDp3n+uYT78yHnC+mDWEp4L80g7Oy3EGjmIYBzSrJfzjFsY7J02Wb8eWEK8iiXr9Ib
-	 ZalBQJp3Rywd5Eit6AsNJab+xyHcXtE6clpTMnH83RGSt0Rq6hTfgdZfuTrcLkRfVf
-	 Fdr92zpfFy3EbfE0HNOD/EH54uO4kUufnSDq+B4eOm4YhNkeGCPGXBshvJ3+TzrXUd
-	 Nj0qvTniMMAh7PWVTkZOCIUI9SpqM7/MPieOKMYi0NugKRovTd8ePCy0lfUqleJDUb
-	 Z30OQkmaJDlEA==
-Date: Tue, 15 Dec 2026 12:43:00 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
-	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
-	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
-	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, 
-	Linus Torvalds <torvalds@linux-foundation.org>
-Subject: Re: [PATCH RFC 05/10] mm: tell lockdep about page faults in kernel
- mode
-Message-ID: <ayEwt50fJJelS42B@gremlin>
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <20261214-work-lockdep-nofault-v1-5-0c9180dc78a5@kernel.org>
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=OZAswz2C
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso743482a12.3
+        for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 04:45:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1797338744; x=1797943544; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UpcSK47SKQ9Jm7XXG8jYI16DQH6Nfa7xeg1ykRqzMSg=;
+        b=OZAswz2Ch59yOQM6sP4bf/RZsRd4UvCFDQdQ3+Ed6NovKfYWW4SFM1Yi8KqwFcizq+
+         0L4RsnaO2ScPmyQAD4nLddAXrn9WZeGGTZ/aYEjh2mgx3LHarBEX1Dqp5zaz2i0Zxec3
+         qwJ+vqd9JHIoIT8kcoOvaagvmqNPBce5pjowerFbqj76MPf3iY4vaGBIjOuMHLCydTUh
+         IG+PecMmqpwm34OJ5bIaVV+3PKEm0sMY55HHXSKzDtfoWmRoFsqPNmELojlGFwK5axpb
+         TDaYZ1U0AYSRsvoJsjNmVbuP7iZiCi02BLjUqsx8UZEtFa85lJjxLuNOeMxWIVucakh0
+         dejg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797338744; x=1797943544;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UpcSK47SKQ9Jm7XXG8jYI16DQH6Nfa7xeg1ykRqzMSg=;
+        b=ME0HYH5v7XEYCQgbOSBzH1Mo1nir5Ac3ay6NzZAy0tU89yy0pP8wmkIk4BpK/XXAnF
+         qHudQaD3IAJM0g5MuwRRWQWoeWEYyu4PLRISOLJnJQwf63vsLYVJq84Vac8fTLCDuecv
+         X5IPN0hmvSdZy3fGqf3jQTm/EBqG+3N7UG73rrYSpfZ20ZQzrJ1pkjiJdIG7VP69ya0J
+         aNjxM/hAm18uw0xQl1FEUUwjrPQelFq0JG/RISdUnUTu/pdGoOYWzDiB4eSxCWf0jOFc
+         TK1+NUcn0FzYhSO0sAT3WvyRP5zrdlhWvFwPrc8ZgCP8wIYwtiYeiSnQxBrqNev5BhMj
+         Kldw==
+X-Forwarded-Encrypted: i=1; AL+hErG8vUt0QBLNNLQjIsXZBVloAOFx2ccCfy5p/a533myHT81M6Xd62hDB3qTA49Yz+pZTAyoV38aV7zdjpmWh@vger.kernel.org
+X-Gm-Message-State: AB4q+uFO0CGdet5hHwpDpWwfit9sUKwdmhHxX8Y/gqCK1wo/ylFHxC+K
+	8HJtQxs5n6RV/KHTRvIycW2xQJFbIqiFCr50fZASuz9NzZBiH3avJZaWcQYbpkgh/Oo=
+X-Gm-Gg: AZFdTZeZ3VgVD29wKnz/CvcSP7cNoOtjl6QxdQEnP+krl04Ghl7s/rQm4LNgdQOmVkj
+	dibHRivCwa4PJV+c95IeIlTqHcqXdLX1WLu5oQ6vNwAd7HYV8FBYMij4V0c8b1UlF7ZIYUaGN/b
+	ad9i0ZXqNTozldxe2udGtgu8gvrwVadPORTErlRlmyyv2oUnG68CuGk2VM9rPrkJKe1o2APjjt1
+	T/UHsHIQK/MgULBXuJVLmV83WMD51VXSYvIoier9KzeYRw71ZGyPKJI0WdUQSrJ6hoIGP0R5VgZ
+	J9I9sMUD6VRQwfU2UbYSBTD8wwVWq7BsakGdhQVfi2cKJ5yTsW40d1t8aVMPTTyhpFcTjx1SWLN
+	zEZ2mNkDsppHVZHA+W/KjjZqPYSIa0LIMZBH0uU25VEgpXApfNIppq4nLiAFo4us71tuciIJJ4u
+	MxT7YEb8gC5WizWisKIUuzRjIq+ELdPuHVDLC43SCmsXU4zJXKxb1JlNpTykJgL6HdW85qJaN6S
+	Ii6Htxdr72zU/9okyt/fibnuSSSnnf2I8zF6gW8HjEPf3mFbAOcevEo8axeC3XTeNfAXmqkobpH
+	5OdzzwckF4D57S5F2QBwyXxhgNDZSjw+9zqgH/vCvVc8PkK4J4C9VOyzQ6zsIbQFV0FHOgeWxvE
+	3k4EX6rOvGpoAM/Q6Kf1E1pSt9xKetpyIW/o26wear8vvyY567c6abj+FygCKbJ4nLoCgqabB3i
+	bzIyatHYg=
+X-Received: by 2002:a05:6402:2b91:b0:6c2:fca6:f8f6 with SMTP id 4fb4d7f45d1cf-6c3c72294d2mr5659362a12.37.1797338744112;
+        Tue, 15 Dec 2026 04:45:44 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d7715sm3713480a91.3.2026.12.15.04.45.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 04:45:43 -0800 (PST)
+Message-ID: <0d4cc3b9-6a17-49ad-ac72-de6ea769f0fb@clyso.com>
+Date: Tue, 15 Dec 2026 13:45:34 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -64,75 +94,47 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-work-lockdep-nofault-v1-5-0c9180dc78a5@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] libceph, mm: remove the last users of
+ __page_cache_alloc()
+To: Aditya Merchant <adityamerchant08@gmail.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+ Viacheslav Dubeyko <slava@dubeyko.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Suren Baghdasaryan <surenb@google.com>, Tal Zussman <tz2294@columbia.edu>,
+ David Howells <dhowells@redhat.com>, ceph-devel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+References: <20261214041917.2370-1-adityamerchant08@gmail.com>
+ <1659c2d1-d80c-46ff-a13c-361ed547d01d@clyso.com>
+ <20261215112346.12098-1-adityamerchant08@gmail.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261215112346.12098-1-adityamerchant08@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 07:38:18PM +0100, Christian Brauner wrote:
-> A page fault in kernel mode takes mmap_lock with mmap_read_trylock()
-> and only sleeps on it when that fails. Lockdep doesn't record a
-> dependency for a trylock. So it only learns that the locks of the
-> faulting task are held across mmap_lock when the fault happens to race
-> with a writer.
->
-> Use might_lock_read() before the trylock. The fault may sleep on
-> mmap_lock after all.
+Hi Aditya,
 
-It's only really by convention that kernel-mode faults take the mmap lock
-via get_mmap_lock_carefully() (though I don't imagine that's going to
-change).
+On 12/15/26 12:23 PM, Aditya Merchant wrote:
+> Hi Xiubo,
+> 
+> Thanks for testing this on CephFS and RBD. Holding the requests open
+> so you could see the pages in /proc/allocinfo was especially helpful.
+> 
+>> You could drop it in the same patch, but I am fine either way.
+> 
+> Agreed, <linux/pagemap.h> can go. If a v2 is needed, I'll drop it
+> from patch 1 and carry your Reviewed-by and Tested-by on both patches.
+> 
 
-But if VMA locks were used this assumption would break, is worth saying so
-in the commit msg in any case.
+Yeah, since the sashiko-bot also reported it as a warning. To be safe 
+it's better to send a V2  to address this.
 
->
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-> ---
->  mm/mmap_lock.c | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-> index 83b7d3ded0dc..9cf9706c872b 100644
-> --- a/mm/mmap_lock.c
-> +++ b/mm/mmap_lock.c
+Thanks
+- Xiubo
 
-This file has listed maintainers who weren't cc'd :)
+> Thanks,
+> Aditya
 
-> @@ -536,6 +536,10 @@ EXPORT_SYMBOL(__mm_reset_vma_seqcounts);
->
->  static inline bool get_mmap_lock_carefully(struct mm_struct *mm, struct pt_regs *regs)
->  {
-> +	/* A fault in kernel mode sleeps on mmap_lock if the trylock fails. */
-
-Only if there's an exception table entry.
-
-> +	if (regs && !user_mode(regs))
-> +		might_lock_read(&mm->mmap_lock);
-> +
-
-I think you should only do this if it's not a kernel bug i.e. only if
-there's an exception table entry.
-
-Because, otherwise, you get a confusing, spurious lockdep report ahead of
-the oops every time that happens in a kernel with lockdep enabled.
-
-Also obviously, you can't sleep in that situation:
-
->  	if (likely(mmap_read_trylock(mm)))
->  		return true;
-
-	if (regs && !user_mode(regs)) {
-		unsigned long ip = exception_ip(regs);
-		if (!search_exception_tables(ip))
-			return false;
-	}
-
->
->
-> --
-> 2.53.0
->
->
-
---
-Cheers, Lorenzo
