@@ -1,53 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797306668;
-	b=yAkPrIOsLlFH19O5le0V5eDyNluRFZ5pksfgBsfVngFAeJsQCv0a8lYakGyNQemYeRua
-	 d12PI4/oQUaY8S3oZEA3j9G55wVZZohdwZD/jcw7njkYTyuzW9XFQ7Rwgz9XnvHMfpien
-	 GYT1Vuf7liCX+ZAfgUy29GAp7uGdcL9HK9vXGuvjMRPkt5SnentqkeVsI9hORls/9dOfo
-	 U0OJJn9S99QbdR1WXoX+FVAmYWzkfcfulH6WyyUPpWjBph9vP+FEQhn85omKCEAMTCcXa
-	 yWYT03feBnI7JatE5ryThP5xeolkhbwDKGCIyHBM/sGeuwS5wIaI6kmct3R0mlzUsgw==
+	t=1797306747;
+	b=o981OTR7WElnZan2avx2NYO4zcdV/Nq2dw8eUlwSmVputlIpqLg7i0Se5Abo0yIKanhK
+	 mtjid6W1sG/2TbteJeTFIJv81Pbnwztle/vhQPtgSC44zpdR2Sf9aEfJVGjqQplEGVGo2
+	 3Q5nPNa7UaUxbYVqn3MDQBKF4XQBJ1379t4ho6yftIu/6/CXYfUvNJ5MEqqdrNDGG5ZTL
+	 6X3GZJaq5hdq9+a7iV/0E75vHVKgICW0Jj4LUALsPoJkmGJrGW0s+v2R6IEFC9tMryfYU
+	 MykCtwI5IjcF9h+1NZvTbpibblOjFy9BB8u4cZ+zqE7KLeiNsmU7NU6KTGJlGnjXx2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797306668;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=RPv63hH7VUBK8L47PphmIlKtvtiUTe+uit9xaLIrraU=;
-	b=q7idAZMHTTwuBylFuVElJvdY+Pgl2IggRGO8FPYBPdzs1ojniGfXGan5xRCQYXXIKOop
-	 wGlSHsynaUjjog0qKueLmMwg3nSTYmBtgQm/0w97yXU4I5jOCE6xKYBwWKUgMzjhnRO2U
-	 jyyy6q2VH6nY+qfLeOTTgpVQf6AwrWuLB4sRJG3m1qj3acz0mJ0uXxhzrJOrHuYgO9c3F
-	 js9T9QX9yGak9uxklX2w5zH+Jvl8tVdPrGgRv7Z+NL+iaudLlfPNpaXKNxEMM8tyYO4Xj
-	 3nCmUZgPYEHR1vIWhSrp1FFiBkXBgfy84M7F35FPZvCNjVzFxgAj5/+lL2Koq6oLPWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797306747;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=69BELgKS5walxr9D8hGv4xWgLDP4R6BYYlReLtc1G1o=;
+	b=SRF7nVnzf+PU9HD7UM0lyPBBvLUzwwNQRknMaFob6vqVHLRoBpJRwMoFZ40g1ixSMeiL
+	 ucezyPwiU1saaYcZ/t5KWgDRlMBKHOncj8E3cmVwRJNl7MIvQYDDPUSNsYNWTE5tkzkhf
+	 QKIkn60fhRxMCs7aokKTBEtWPcWAstlPK0CvWYTKH0CHZWfcot/rWWHxFCGJ974pCqBJL
+	 9ACldUrpqOkEqbPO7svmgeXSi27PI0Bsuavzm/V/Br7W148ocP3SXkBCwD90rLqv6b6fZ
+	 cFvpJQkk7AdbqwG3Awn9hv2dFqoqLC1dsJtoigmHxFcqymuTE+53sq48SlkisdhTNrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D5r71wOI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26DAF606A31D;
-	Tue, 15 Dec 2026 03:51:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D5r71wOI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 759731F00936;
-	Tue, 15 Dec 2026 03:51:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797306667;
-	bh=RPv63hH7VUBK8L47PphmIlKtvtiUTe+uit9xaLIrraU=;
-	h=Date:From:To:Cc:Subject;
-	b=D5r71wOI0Tca6YlvmV62TodAXYZawEnPqAXgNxGlaG4Ix8s60gEbALXC6ZELk7K+M
-	 8dOgYNsSytDHpYlthayrQWMkHpa2UUIWMn3iNuBKt3dkdXey9MkuDNjlrN5WoutFA7
-	 Qixs2S6BDNvefIPA2DaPeDsgjiCFau6yPdj57ZDG1gRrLcO5/J5Teuf1DrAr3ZRKzu
-	 JiXBH+qr+dI64VoOXGcCVQ4EhRNNp3DDEjAvdaNftJKSDK7tHNgaa8yGocLrtDN1ot
-	 FAb6EPPFzd+KBC4w/9lADTb9BwQ+KiZxBdtFSgfisX4gtFbCU4pu2Qm2jeFuPtA7mo
-	 8In6f4Be/WVKg==
-Date: Mon, 14 Dec 2026 19:51:06 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: fsverity@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>,
-	Andrey Albershteyn <aalbersh@kernel.org>,
-	Christoph Hellwig <hch@lst.de>
-Subject: [GIT PULL] fsverity fix for 7.4-final
-Message-ID: <20261215035106.GB2830@sol>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C308606A322
+	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 03:52:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C308606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797306736;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=69BELgKS5walxr9D8hGv4xWgLDP4R6BYYlReLtc1G1o=;
+	b=SJBGhasc/gdxcPucrJWSSmjUooQ0LVmUYV4ZQAQVJEF5RaPh+kaJV/Nc7JlHYRGj8YgNTb
+	QQgV9GwfRVbcPp+PfmJGfa/WULCOa0zMwXJOTjSQ6F8nd5MXZxuN1mW9JZR7jdvrptLPad
+	xX1LxisOUbyMKxy5ZuAZOl8QDDFAUSU=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-664-HbuEQ80zM16s50gQnr4vBg-1; Tue,
+ 15 Dec 2026 03:52:12 +0000
+X-MC-Unique: HbuEQ80zM16s50gQnr4vBg-1
+X-Mimecast-MFC-AGG-ID: HbuEQ80zM16s50gQnr4vBg_1797306731
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 3DE9E1956044;
+	Tue, 15 Dec 2026 03:52:11 +0000 (UTC)
+Received: from snishika-thinkpadp16vgen1.tokyo.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 41225421;
+	Tue, 15 Dec 2026 03:52:08 +0000 (UTC)
+From: Seiji Nishikawa <snishika@redhat.com>
+To: Jan Kara <jack@suse.cz>
+Cc: Amir Goldstein <amir73il@gmail.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Seiji Nishikawa <snishika@redhat.com>
+Subject: Re: [PATCH v2 0/3] fsnotify: fix races on mark mask, flags and ignore mask
+Date: Tue, 15 Dec 2026 12:52:00 +0900
+Message-ID: <20261215035200.4040678-1-snishika@redhat.com>
+In-Reply-To: <20261206080650.1945355-1-snishika@redhat.com>
+References: <20261206080650.1945355-1-snishika@redhat.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -57,37 +77,12 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
+This is a gentle reminder for this patch series.
 
-  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
+Besides the inotify replace case, it covers the ignore mask clear in
+send_to_group() and the lockless accesses to mark->mask, mark->flags and
+mark->ignore_mask in fsnotify, dnotify, inotify and fanotify.
 
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/fs/fsverity/linux.git tags/fsverity-fix-for-linus
-
-for you to fetch changes up to dd909128b1cd7866516c8e1874f849d2d441a0bb:
-
-  fsverity: Hold inode lock while building the Merkle tree (2026-12-10 13:12:20 -0800)
-
-----------------------------------------------------------------
-
-Fix race conditions between FS_IOC_ENABLE_VERITY and various other
-ioctls (which can cause filesystem errors or corruption) by holding
-the inode lock while building the Merkle tree.
-
-FS_IOC_ENABLE_VERITY was originally designed to need the lock only at
-the beginning and end. However, there are too many races that were
-overlooked and are hard to fix in any other way. XFS's upcoming
-fsverity support would have added more as well.
-
-----------------------------------------------------------------
-Eric Biggers (1):
-      fsverity: Hold inode lock while building the Merkle tree
-
- Documentation/filesystems/fsverity.rst |  8 +++-
- fs/verity/enable.c                     | 83 +++++++++++++++++++++-------------
- include/linux/fsverity.h               |  9 ++--
- 3 files changed, 61 insertions(+), 39 deletions(-)
