@@ -1,47 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797401825;
-	b=xoPwZX9dIapxV9fGYXwlmRvb+vdxqnCGrtU31/Oor4f8Wo9XB1MdKV431jwQbc7ME7Dl
-	 aZ78/FmjbR2xnIVivpSHQTAzLuhFI0uVr7jmEmM96rWJNarR+ZHMMadMGC02qTIBkSfB9
-	 sP3+F6QBFrwfgMqau4FHItLhzc+2tR0mgzJPtW4Knbvi1hSok1oQZmWsXtLrjGPSLLzqC
-	 mZtYrMnQLOLzpyA2KtXjxau405E6PjwT2sieeV/+yC8w4qx7ZJaBV3PJ7aasVMhvE3i7z
-	 +428Bi3f9j+1ci+tPM24oVCAJ3vL9m4w4bu+jxaLyr3nVwXqfl5IhxuPKM3vpFTboTQ==
+	t=1797401907;
+	b=MVVXzdLGahp6sCPX9tVcwVrRavFmdi2rPBNy4PmK1w9HgNU9BaWcr1jt6Dotome3K7+4
+	 2XVFDo1Z2Cqj/g6XG3WLR/tCg7H4gLRjXectotyhiQY2oSBfjaOKKP0oI5rlxUxDBvrqZ
+	 c8w+ok80Xnr47GCaPq4RsrRkuw1hWB3U8Im71w74r39In+yze4BquRuQ1qGg2cYLa3ERu
+	 HmMUCKK8XlD8Paye7NPBxjYRUMYdt60XBlKjjICKJOYk1121Af7e4xdAeEsL4GvX9edHl
+	 f+bNKWXa3UIAuTyRevELBPhWTMdGNLnHbG6QT7CC8qkA9R02K4oARcIeEcvMnMstsvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797401825;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=JSXZ4YgndEdFXkqMh5k1+IpGB38qfu6p7QSDNcddsow=;
-	b=Bha74GyoZn7HlpTX+ArJuAgsQBRGRdD3uvfPmF7gk+q3pkeG94HhhLtB+gbmJ4a8kU9O
-	 iXHYmDNCgunHD0GNyhrw/Ysw5H36PiCuKdc6hjwCy07Oocy4+9Jbi9xkQCiTdN/UxyK9X
-	 DlTt5f3/3KOc5ChyU7hQrNzVpZzvqPrJUoeiwA38BlRZOZpZqp6ahzfJWNIHy6zcZMj9j
-	 xgJ+gjeudvlP1mv8zh9CViTP3jaMI6/zc43nmWqxwo+b0QKP7nJjEXSSoumUJvKQJhXQM
-	 pt7c+eI8aHgBAWPfxZ8Ioi1PBTYIIc7n2Adn6wSnYn6jPdYxTQsP3XzYr6VYlDp1efA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797401907;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-SRS-Rewrite;
+	bh=cA7Uar1obPS7mM0czC8SjiCqhHBnOAIWkhHSFeB2oeY=;
+	b=I4WamLY6w3DmIMvJqGzNESij8QIlAEpQ9rg+xvLcCERD/vBe9zWh4YMC3PqL/TlA3MbY
+	 KIhjvIGeh/hHN0wJkjiHBETisO20euJIPRILpWaYXE/+NbxLdLyqr84m/IZLQzxvn6FsK
+	 gMYoDh7dUqB1RRpK8IZIHNKoQ2675AFluFVs8fnXNT+ROLcQcXS78DJ+c510oW2XgS+6w
+	 u7eke5HPgM833Mmezg+2NnuyjyGzXWLykK6pI6+43FTP5uoAvWqcIY1rz09J9LtXNE8Jf
+	 mAx2lmYjLPl/8RVhaRbQ3TST7JwkmcjnRQbox67rD7QvTm9sAZ0jJ3ajLfeKEmSC5Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=lst.de;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s+uDml6m;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5FA606A31D;
-	Wed, 16 Dec 2026 06:17:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C5FA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 05F3568D1C; Wed, 16 Dec 2026 07:16:59 +0100 (CET)
-Date: Wed, 16 Dec 2026 07:16:58 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64E30606A322;
+	Wed, 16 Dec 2026 06:18:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64E30606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s+uDml6m
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-Type:Content-ID:Content-Description;
+	bh=cA7Uar1obPS7mM0czC8SjiCqhHBnOAIWkhHSFeB2oeY=; b=s+uDml6mTM4SCz3RMTPvcBUWpk
+	F+uqQnYTt+0z44q5vhos6m2EEsWdkAZxe2RvhusrBtODkDmIE6DRKLlB9L0S2dHM8gYl7yVfq5b+B
+	llvlqfbU+T6i9Z/6tB2+ZFq6UVUghsTEWzrMftVQpU+81mywFko46q4az+AdBpfJf1Fj4AEiJSbjC
+	H8LbHZl9iVsg/h9iJkCms1MBx7WWIXaEs0FPzU5py799K6tTBN31WuJjznFS5YpTdgBhv6swPpmI4
+	lbw0E2MKkSgsXIL2TEunJkj6Gap2QmC0ncARssuQeC7dU+jVMdiMc2QMO8F1XgT5YmNRG8L+SN5N+
+	/qdMwZHQ==;
+Received: from [2a02:8108:9781:7300:7c08:be4b:c4cc:c822] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdiLK-0000000ChAY-2cnZ;
+	Wed, 16 Dec 2026 06:18:27 +0000
 From: Christoph Hellwig <hch@lst.de>
 To: Christian Brauner <brauner@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>, linux-fsdevel@vger.kernel.org,
-	Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,
-	linux-nfs@vger.kernel.org, linux-block@vger.kernel.org,
-	linux-mm@kvack.org, Linus Torvalds <torvalds@linux-foundation.org>
-Subject: Re: [PATCH 0/6] fs: free up FMODE_* bits
-Message-ID: <20261216061657.GD19999@lst.de>
-References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org> <20261215080803.GA27604@lst.de> <20261215-unqualifiziert-willen-aufprallen-73eabe8318d4@brauner>
+Cc: Carlos Maiolino <cem@kernel.org>,
+	Joanne Koong <joannelkoong@gmail.com>,
+	linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH 1/2] iomap: factor out a iomap_read_submit helper
+Date: Wed, 16 Dec 2026 07:18:13 +0100
+Message-ID: <20261216061820.783762-2-hch@lst.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216061820.783762-1-hch@lst.de>
+References: <20261216061820.783762-1-hch@lst.de>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -51,51 +68,83 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215-unqualifiziert-willen-aufprallen-73eabe8318d4@brauner>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Transfer-Encoding: 8bit
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Tue, Dec 15, 2026 at 11:45:08AM +0100, Christian Brauner wrote:
-> On Tue, Dec 15, 2026 at 09:08:03AM +0100, Christoph Hellwig wrote:
-> > Theres some other relatively low hanging fruit.
-> >
-> >  - FMODE_LSEEK should be able to go away now that the no_llseek
-> >    madness is gone
-> 
-> You suggested that already in 2022 and we pointed out in [1] that ->open() can
-> clear FMODE_LSEEK even though ->llseek is set. That hasn't changed:
-> 
-> * nonseekable_open() and stream_open() users that still have ->llseek:
->   - 19 file_operations, mostly noop_llseek or generic_file_llseek
->   - DEFINE_SIMPLE_ATTRIBUTE() with 72 users and the spufs variant
-> * fuse and xillybus call nonseekable_open() only for some opens
-> * proc_reg_open() clears FMODE_LSEEK for entries without ->proc_lseek
->   and proc_reg_llseek() relies on that
+Prepare for adding more submit code by de-duplicating the logic around
+the method call.
 
-Ah, right we haven't kill noop_llseek yet, I grepped for no_lseek,
-which wen't away.
+Signed-off-by: Christoph Hellwig <hch@lst.de>
+---
+ fs/iomap/bio.c         |  3 +--
+ fs/iomap/buffered-io.c | 13 +++++++++----
+ fs/iomap/internal.h    |  3 +++
+ 3 files changed, 13 insertions(+), 6 deletions(-)
 
-> >  - FMODE_32BITHASH / FMODE_64BITHASH are a weird side-band to
-> >    pretend nfsd is a compat process for ext4 and now the nfs
-> >    client.  If nfs is switched to only look at them in readdir
-> >    and store the plain offset in seek only like ext4 it could
-> >    simply be passed in the readdir context.  If not we could
-> >    either shoehorn this into task_struct similar to the actual
-> >    compat tasks, or look into also passing flags into lseek,
-> >    which would be a bit ugly.
-> 
-> ext4 doesn't just store the offset in ->llseek() though.
-> ext4_dir_llseek() validates the offset against the width and nfsd
-> seeks before it calls iterate_dir().
-> 
-> So for the readdir context to work ext4_dir_llseek() would have to
-> accept offsets up to the 64 bit EOF unconditionally and
-> nfs_llseek_dir() would have to leave the cookie vs index decision to
-> nfs_readdir().
-> 
-> IOW, not cheap wins.
+diff --git a/fs/iomap/bio.c b/fs/iomap/bio.c
+index 659697406029..d6eb390d1e5a 100644
+--- a/fs/iomap/bio.c
++++ b/fs/iomap/bio.c
+@@ -75,8 +75,7 @@ static void iomap_read_alloc_bio(const struct iomap_iter *iter,
+ 	struct bio *bio;
+ 
+ 	/* Submit the existing range if there was one. */
+-	if (ctx->read_ctx)
+-		ctx->ops->submit_read(iter, ctx);
++	iomap_read_submit(iter, ctx);
+ 
+ 	/* Same as readahead_gfp_mask: */
+ 	if (ctx->rac)
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index 6b520e4f30f8..dd6ef2990539 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -554,6 +554,13 @@ static void iomap_read_end(struct folio *folio, size_t bytes_submitted)
+ 	}
+ }
+ 
++void iomap_read_submit(const struct iomap_iter *iter,
++		struct iomap_read_folio_ctx *ctx)
++{
++	if (ctx->read_ctx && ctx->ops->submit_read)
++		ctx->ops->submit_read(iter, ctx);
++}
++
+ static int iomap_read_folio_iter(struct iomap_iter *iter,
+ 		struct iomap_read_folio_ctx *ctx, size_t *bytes_submitted)
+ {
+@@ -675,8 +682,7 @@ void iomap_read_folio(iomap_iter_next_fn next, struct iomap_read_folio_ctx *ctx,
+ 	while ((ret = iomap_iter(&iter, next)) > 0) {
+ 		iter.status = iomap_read_folio_iter(&iter, ctx,
+ 				&bytes_submitted);
+-		if (ctx->read_ctx && ctx->ops->submit_read)
+-			ctx->ops->submit_read(&iter, ctx);
++		iomap_read_submit(&iter, ctx);
+ 	}
+ 
+ 	if (ctx->cur_folio)
+@@ -751,8 +757,7 @@ void iomap_readahead(iomap_iter_next_fn next, struct iomap_read_folio_ctx *ctx,
+ 	while (iomap_iter(&iter, next) > 0) {
+ 		iter.status = iomap_readahead_iter(&iter, ctx,
+ 					&cur_bytes_submitted);
+-		if (ctx->read_ctx && ctx->ops->submit_read)
+-			ctx->ops->submit_read(&iter, ctx);
++		iomap_read_submit(&iter, ctx);
+ 	}
+ 
+ 	if (ctx->cur_folio)
+diff --git a/fs/iomap/internal.h b/fs/iomap/internal.h
+index 4c9a720e8e07..12036e3ecbe4 100644
+--- a/fs/iomap/internal.h
++++ b/fs/iomap/internal.h
+@@ -29,4 +29,7 @@ static inline bool iomap_bio_has_room(const struct iomap *iomap,
+ u32 iomap_finish_ioend_buffered_read(struct iomap_ioend *ioend);
+ u32 iomap_finish_ioend_direct(struct iomap_ioend *ioend);
+ 
++void iomap_read_submit(const struct iomap_iter *iter,
++		struct iomap_read_folio_ctx *ctx);
++
+ #endif /* _IOMAP_INTERNAL_H */
+-- 
+2.53.0
 
-The slightly more ugly suggestion about to just use the task_struct
-would still be pretty easy and fit how this is done for the compat
-ABIs.
