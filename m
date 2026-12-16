@@ -1,94 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797387075;
-	b=qw4hMrjWGjYYkI7ao7VTQ2QftInUPpNkoMbSpQC9JOKiD/HvmSM1Ir2nsheBcFXqOIB/
-	 LnD0r1JHUVIHc9dCc1cm4HcF5C7ONDIQFswU+nBa4aEaKWiK81Gj8eABnldAzPTEBfZrr
-	 GOx5jKzFfMkqSwweZEAsXNjPvHxVT9W4HlwyYoQ9K3RwJsqsqYYzatKe6GURgFYBMxUqG
-	 UrYU6CcTeVRnvqcdgauiRzEkqZ/YWi7M2Z5IFkKdXcqj9bGRrxgKih6ATykYLe0OgsgeW
-	 qwai4UJdKReXy5Q7TWb2cprqBjzUPmQ6j0z9cgTs4CYAyqNWHyyBC8WaflWYkhAhh4A==
+	t=1797387383;
+	b=a8pQhFiy1/LD6waJ5BW95S56DzCx0n5fpcF/LuBYERK0dT921w6waBTUBa2+YaxK7Eoc
+	 Wm9j3Fe4A8Xf0+aOetA+EwE3EpQH8IRYyJZZ68EQJC0ggNWhPgMb+S4j0RkmwwLhBPle6
+	 ut79NopuOde+i/TS3EKblAgjZndtiYaxFCLboCB8MfT+Bc0XlrKJEcoFO3rS9JZokIbWb
+	 PIB2KrLOZ5UEpAGqWeYUBrGA17trS//m3zEZJAB1cSldEIm5bug5Z0WY+nV+Bsm7B8TMK
+	 yjVrXOlaUUVlAxDPrd+YnklmuNdaYenmVosFdf0Qrcslt5XyxEVC6OE+IBJFbOiv1ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797387075;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=l1SWtmF2T199SKJJh+Wr4Agx/cGqKi8xoHsku9DSWTo=;
-	b=0RQiGoBAdS0tC0x0TNO3Z7f2KG2PRCKXLyw7WQgZgwMKoPB8gxYrlm66Aa9w4oxbcJYN
-	 mdD59GGqitDWC6aPofbWIDaEgVNWVlcfme1ggGJqe2jdKa/efKTvPt54DhxHoWf/RugOH
-	 pqEhO+TBREbkGJ+lzIESPMCPhqvtgj5xrOd56ofMiPkRJ+mAFO8vvDWAQ+mw3PPl5wPG5
-	 VE0Fsq+Bq1AxIh1QgqKLe/ONO1MLbvSv85FvWbxwjO1z+6GL23sCFAppBTwnKdH/HD6x8
-	 vfUpDKhISmxwNpqmRTR9QssCoEi5SkFsyjygdeKLCSicAOeP/L6WXnOJl6tGzZuw7kQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797387383;
+	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=ehQeMh+UqYy7uIg0L4ebE7kH0a7Qux9OZnXiAzQQqe4=;
+	b=OgRzg37GF/K7EKt6/oAWPqVj+WS09+dKrLfLObaqhHef7xQ6RlKYI0dCOTRlhgcC0raG
+	 enP41V/0f/7E4mCn9ZSIPqNkq/PqIjEQ60P1YnDVYnqJzJr7S3mwOtwjx33CG8X+eN5x9
+	 mC4QLzK9Z+NE0SqfPaaSdnvfTMPy+kjSrOd4/vZb+7v0wOtKJ6f3Uo/+TWCgXIky7s369
+	 h05nuj0pp8os5Dj3hypMXOKHzstK3qNAP1sX9B4O3sRno4bLpquwJju5X4KdaJqi1o9z4
+	 GpaEzUpPgQvlgRLOyQFzw7e+3bn+Sg+UGyI9LYSnQ9GCxwtgs+YE749erMYMQ6+xo8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=KirMXxGa;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E73606A321
-	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 02:11:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0E73606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=KirMXxGa
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b53db3d0a5so750627a91.0
-        for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 18:11:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797387073; x=1797991873; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=l1SWtmF2T199SKJJh+Wr4Agx/cGqKi8xoHsku9DSWTo=;
-        b=KirMXxGa2omIIgKAS610at0x2uU522UpCquGC+c6fiP7MIPxzkwipIXDV2LP0DwRwe
-         Y+ekEr5vRmamXLNyx7jIlSx21vbXhXIHZy5Wy9VVWfK9RlahVJngcOqiP5fufDbtz1BF
-         3l2WZ0nY2MKamrjB6Scfsn0E9C5cJr6Tfil3YGzYaX3+YVI6F7e4N/NDIi7vgUypSnn2
-         UiT9N2qER+SCa/oR9RANGHsb2B2Ut24YHldVTCJXUBJj/GWaqxkPBLn3RdTBGNCs4t+O
-         yDVbGj9IcZO8msIsV+RKfR4a+sEDX9KoKGqT6UnwOlHfHiBCqR6TfQ8UaqD29IfU5bUm
-         K7ag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797387073; x=1797991873;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=l1SWtmF2T199SKJJh+Wr4Agx/cGqKi8xoHsku9DSWTo=;
-        b=RXOmJ7cXvC1hU9oMpBTjd67g4weYxR0TCPKufsETsVe8NEm+Q5MJ/4dHos5IRBt5ga
-         AVmN3s8vYxquRdtm+Xhxo7P6nBnvVgtfKlIQhzC5Re5B6M2hZ0cYUbOa+Jjd8fce0iFw
-         C16a8r5KMsKsvl8J1P/Ti7U04l2pIfBaKitVaqVyTV9N/TclCh9FZdgoUZJ6G2gqCSXX
-         0jULq9DBdSo5eVpev2XGDDkyjKsdQdEnkCkP8inDyxOOgEqZ1kpcsMpb/qrz1o4B7oRY
-         8TMiPJtrxvTQgoqXRGGdQH0xERY6t7cS34pa1E9Ml0fmgxwgW+n56Fdr5F66VSj57OgA
-         VIeA==
-X-Forwarded-Encrypted: i=1; AL+hErHVcIt+dTpa7j9os5CBpbq9hszIRXhn3WJVDDwtZfKCbZRgUXcAwMBAjDXluKMFFMTfZMnOGsNRsWEn9m9b@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPkIXULr3ZQ3ZE9F1RRZJO/BpV81A93RvefnylAZOXByk9U9fM
-	5K3HXpJj7yanAezNNroHgHxIfc21QhkP1WhlUdEB12y/Pl6zH6xMncWIV3yj0aGq6rI=
-X-Gm-Gg: AZFdTZfQJdU7VDhaDnEQIYGFI0M8uVeG9V1TkL27rrvB4Z/imu8wfeKplkQ9m4onnrv
-	IKbSAiUCgV/BbMab91JCoQt3xzDhQ5x7YlEbrIDEGu0anxWYRA/OPbo2cykiC0m4S6hhPIE4WLc
-	dgDbkXlzRVpSyfSwmhmEPDuXXEqF74oY3qSS68yT1M4dAnA4BnBPrwWga0JShoPklMEOs2bvPH3
-	txhutUntado4lMQ/DXGGG+wZOq5m1j3Q9xQBgjO3O7KaN3dqBvIA3P+GsaE8Hw9bIat/Actb/vz
-	owa7W/VqAW5maJjCMgXidVWpzVuWUoT/FxEmKsxDa/8capRlqL1vXoWlR7pJJDacsuvsFXZyj/X
-	yE+ZunqNzTRP8dAHqVW7j+hRLvzlFqKnsolJOCTg0/5RiNrrh3b7scwjyOkhkp+4Po+f/YeRNh7
-	/wI9jeoF5nsZE1gzCCXDafipoA8mfCFvq99OFwD2qPSlosA7TiTDj8k6PecbuS3Me2meppoh6wO
-	zcqK608uvznpwGRmknuFTWsX+5uBNOr1yBUHUq/POqzhzWYYfuGBASh6a/EVP0Oa+xQOqOEXeSH
-	CogqH4Pq9r45G0tHTcRkHEDoglaw/Gn4KGyjYnmoaW6yPPsH3Edq+I+J0tNhKHqOOVAEuSyV01R
-	M93o5teHOlogkRRfJEQ0PNjO0WfUt8kb6/1+S6wPG7D9EmTY6k0Np9c/QG2GWqB80oST7gQ==
-X-Received: by 2002:a17:90b:2709:b0:3b8:23d1:bb48 with SMTP id 98e67ed59e1d1-3b94ca1508amr450658a91.49.1797387072553;
-        Tue, 15 Dec 2026 18:11:12 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e34e1asm6889913a91.2.2026.12.15.18.11.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 18:11:11 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: io-uring@vger.kernel.org, Henrik Ma Johansson <dahankzter@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261216-cfr-rfc-v4-1-1e603baadf6d@gmail.com>
-References: <20261216-cfr-rfc-v4-1-1e603baadf6d@gmail.com>
-Subject: Re: [PATCH v4] io_uring: add support for copy_file_range
-Message-Id: <179738707153.229277.16793728288773354883.b4-ty@b4>
-Date: Tue, 15 Dec 2026 19:11:11 -0700
+	dmarc=pass header.from=hygon.cn;
+	spf=pass smtp.mailfrom=hygon.cn;
+	arc=none smtp.remote-ip=101.204.27.37
+Received: from spam01.hygon.cn (unknown [101.204.27.37])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D5AA1606A326;
+	Wed, 16 Dec 2026 02:16:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5AA1606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
+Received: from maildlp2.hygon.cn (unknown [127.0.0.1])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFp3FsbzTTKy;
+	Wed, 16 Dec 2026 10:16:14 +0800 (CST)
+Received: from maildlp2.hygon.cn (unknown [172.23.18.61])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFn5km5zVbqZ;
+	Wed, 16 Dec 2026 10:16:13 +0800 (CST)
+Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
+	by maildlp2.hygon.cn (Postfix) with ESMTPS id 5414631FA171;
+	Wed, 16 Dec 2026 10:14:25 +0800 (CST)
+Received: from hsj-2U-Workstation.hygon.cn (172.19.24.226) by
+ cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.1544.36; Wed, 16 Dec 2026 10:16:12 +0800
+From: Huang Shijie <huangsj@hygon.cn>
+To: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <jack@suse.cz>,
+	<hch@infradead.org>, <agruenba@redhat.com>, <axboe@kernel.dk>
+CC: <gnoack@google.com>, <paul@paul-moore.com>, <jmorris@namei.org>,
+	<serge@hallyn.com>, <legion@kernel.org>, <aleksa@amutable.com>,
+	<libaokun@linux.alibaba.com>, <ebiggers@kernel.org>, <djwong@kernel.org>,
+	<sandeen@redhat.com>, <zhongyuan@hygon.cn>, <fangbaoshun@hygon.cn>,
+	<yingzhiwei@hygon.cn>, <wujianyong@hygon.cn>, <shijie8@gmail.com>,
+	<wangfengyu@hygon.cn>, <linux-fsdevel@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-block@vger.kernel.org>,
+	<gfs2@lists.linux.dev>, Huang Shijie <huangsj@hygon.cn>
+Subject: [PATCH v6 2/5] block: convert sync_bdevs() to sb_inode_iter
+Date: Wed, 16 Dec 2026 10:15:58 +0800
+Message-ID: <20261216021601.2270609-3-huangsj@hygon.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216021601.2270609-1-huangsj@hygon.cn>
+References: <20261216021601.2270609-1-huangsj@hygon.cn>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -98,28 +67,107 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: cncheex06.Hygon.cn (172.23.18.116) To cncheex04.Hygon.cn
+ (172.23.18.114)
 
-On Wed, 16 Dec 2026 01:06:22 +0100, Henrik Ma Johansson wrote:
-> copy_file_range(2) lets the filesystem decide how to copy: XFS, Btrfs and
-> OCFS2 share extents instead of copying data (reflink), and NFS, CIFS and
-> Ceph can have the server copy without data crossing the network. Neither
-> is reachable through io_uring today. IORING_OP_SPLICE requires one end to
-> be a pipe, so the only io_uring alternative is two linked splices through
-> a pipe, which always copies bytes.
-> 
-> [...]
+Convert sync_bdevs() to sb_inode_iter.
+No functional change.
 
-Applied to for-7.5/io_uring, thanks!
+Signed-off-by: Huang Shijie <huangsj@hygon.cn>
+---
+ block/bdev.c | 47 ++++++++++++++---------------------------------
+ 1 file changed, 14 insertions(+), 33 deletions(-)
 
-[1/1] io_uring: add support for copy_file_range
-      commit: e2497e33c45ad8ab8368a92b8160f68f8b18b730
-
-Best regards,
+diff --git a/block/bdev.c b/block/bdev.c
+index c9a3d7832c42..7d35e142ebb1 100644
+--- a/block/bdev.c
++++ b/block/bdev.c
+@@ -1333,50 +1333,34 @@ void bdev_mark_dead(struct block_device *bdev, bool surprise)
+  * that needs this for historical reasons. For example, the DASD driver has
+  * historically had a shutdown to offline mode that doesn't actually remove the
+  * gendisk that otherwise looks a lot like a safe device removal.
+  */
+ EXPORT_SYMBOL_GPL(bdev_mark_dead);
+ 
++static bool sync_bdev_eligible(struct inode *inode, void *priv)
++{
++	return inode->i_mapping->nrpages != 0;
++}
++
+ void sync_bdevs(bool wait)
+ {
+-	struct inode *inode, *old_inode = NULL;
++	struct inode *inode;
++	struct sb_inode_iter iter = {
++		.sb		= blockdev_superblock,
++		.eligible	= sync_bdev_eligible,
++	};
+ 
+-	spin_lock(&blockdev_superblock->s_inode_list_lock);
+-	list_for_each_entry(inode, &blockdev_superblock->s_inodes, i_sb_list) {
+-		struct address_space *mapping = inode->i_mapping;
+-		struct block_device *bdev;
+-
+-		spin_lock(&inode->i_lock);
+-		if (inode_state_read(inode) & (I_FREEING | I_WILL_FREE | I_NEW) ||
+-		    mapping->nrpages == 0) {
+-			spin_unlock(&inode->i_lock);
+-			continue;
+-		}
+-		__iget(inode);
+-		spin_unlock(&inode->i_lock);
+-		spin_unlock(&blockdev_superblock->s_inode_list_lock);
+-		/*
+-		 * We hold a reference to 'inode' so it couldn't have been
+-		 * removed from s_inodes list while we dropped the
+-		 * s_inode_list_lock  We cannot iput the inode now as we can
+-		 * be holding the last reference and we cannot iput it under
+-		 * s_inode_list_lock. So we keep the reference and iput it
+-		 * later.
+-		 */
+-		iput(old_inode);
+-		old_inode = inode;
+-		bdev = I_BDEV(inode);
++	while ((inode = sb_inode_iter_next(&iter))) {
++		struct block_device *bdev = I_BDEV(inode);
+ 
+ 		/*
+ 		 * The inode does not keep the gendisk of a partition alive, the
+ 		 * device does.
+ 		 */
+-		if (!kobject_get_unless_zero(&bdev->bd_device.kobj)) {
+-			spin_lock(&blockdev_superblock->s_inode_list_lock);
++		if (!kobject_get_unless_zero(&bdev->bd_device.kobj))
+ 			continue;
+-		}
+ 
+ 		mutex_lock(&bdev->bd_disk->open_mutex);
+ 		if (!atomic_read(&bdev->bd_openers)) {
+ 			; /* skip */
+ 		} else if (wait) {
+ 			/*
+@@ -1388,17 +1372,14 @@ void sync_bdevs(bool wait)
+ 			filemap_fdatawait_keep_errors(inode->i_mapping);
+ 		} else {
+ 			filemap_fdatawrite(inode->i_mapping);
+ 		}
+ 		mutex_unlock(&bdev->bd_disk->open_mutex);
+ 		put_device(&bdev->bd_device);
+-
+-		spin_lock(&blockdev_superblock->s_inode_list_lock);
+ 	}
+-	spin_unlock(&blockdev_superblock->s_inode_list_lock);
+-	iput(old_inode);
++	sb_inode_iter_end(&iter);
+ }
+ 
+ /*
+  * Handle STATX_{DIOALIGN, WRITE_ATOMIC} for block devices.
+  */
+ void bdev_statx(const struct path *path, struct kstat *stat, u32 request_mask)
 -- 
-Jens Axboe
-
+2.53.0
 
 
