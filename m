@@ -1,99 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414734;
-	b=ljZSQuv7dqloRjVJfVxnJqBODnilo0PuPxpsRjN9PNDwB9bwAHqm5qMuYVJ3cjoPE3Il
-	 XIrCv/J6xInATK9xYOWzDZSSB5zY+Y9xCaM9zkSv68sLKjkrm1gaMmIDaAp8Wz5x4sA+9
-	 UW0QpxeBThFNZXg+Ajxf9JQzFgAbs/Gkdv/ixThAxi7N01FYrT51csLOSRidtkBgdKFeG
-	 XauIAn+8UZ3LjdGkt/vsp1TY42kBteRging3/ajrAmKlpDi6ZAV0zg/Xe9zQ/6dvvxP3N
-	 Y0J39bVkwNCe4qBY/vcGknU/D4NcDTy9OuPXxilOi2MOXDpSc2MzxCz6AHyA52LHh1Q==
+	t=1797418196;
+	b=akFOu5TvMkjNxN+sfohbaQ/+FirFOGSm9XZfzO4jv6OFQ7GR855z4U2MlEn3Otfq+kYI
+	 h36KFFGjBPiY2BmIsnkFknMSzZoCRt4Uwup1Q6X7XPfbFeop0cRnX/asEHiZAj98pwXQ8
+	 WHgCLBT2OyDKyKqy3X3uwW2lrcDVnRCi41pe6816ScSYE1sed/RxdUMEFuN8f7azWY6MA
+	 V8CVYW49RiHi+N536AD/pfhqBAjZY/bSIcKQzbdMZZTkBU/+Pf+Hyg12FsnGcMb5SRyyf
+	 c5X1BBlM4AziUKVLwUtm2v6FX84pDA8WCj2a8FGEwRIGAfm2Yp+lOg9naVNHvrMK3fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414734;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=NDdzTUHmo72g5RJH+FYiORBaHzD3WNghny7/DnDqqTo=;
-	b=pYw56qwROJQiLpTCfkVN0u9OtK1eE4/GKlzZ6izG9IHqrvv9WoE1jKbSN/Kngrq1ftwA
-	 J5hZwp36L80GVBQ12eRePuMbB7zIWdTxG2PK+PsEIP0DmXuwYLXCYRH8AQgfT5lDguRMT
-	 3GDn4yEiRHerg6xDu9fp1ISI/pilFzs7cc7l5aKYGKnU606C3Gf4ohzyc+45Bq9S2f8I1
-	 twG7eiY9VXGLGjUpXXGEmekgPJIBXRnWafbRS5The8YpHr5uDKb7UBaYzHE8RhXiOPBYW
-	 FfzLhisNHvEfaciHmOMdvA43NoChRLw1FV9Ei7/SGtwzU8CRdMlz91jeg4IUoD1shBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418196;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=p5+FwNvlhp8MT0/E0yZbvS2olH4dFenMHu2IHvJl9eI=;
+	b=KEknQYzXR2rLOAjUwsRKXsm9cmAXZVdR3yiIVpMxrqTns3pNQeIH+cp7ODKtf0k8LB4b
+	 ZJt4bkAUif7pUPGL5tYpK/33V3trLaa0jf3+iAaWo4fQboz2QLizur5i2PRk1Fjj9/cgU
+	 ozRBQA1k6xCipxAvSy7naOMJwhXxzFyiYgmZLvM7QFIpiuE+h5cmbogz2fhL/PVVN+LQy
+	 A4UkDnKPLIvk7VGwdjKG96MRHvg0eP31fbPdvIx6OwWUkRw+2IppbxrvDDm+0Bxar62To
+	 if5rkGgT+oQ1qBQP0BCAZKmiGCoOwbS1szrZ97lrIVhGysVGNuSKcEDJ+Xd05pEY97Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=qgIPSMxq;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.94.104
+Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25093606A33F
-	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 09:52:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25093606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=qgIPSMxq
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-48dee593f18so1322268f8f.3
-        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 01:52:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797414731; x=1798019531; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=NDdzTUHmo72g5RJH+FYiORBaHzD3WNghny7/DnDqqTo=;
-        b=qgIPSMxqC/wk3LyilgANVkJTMOvzEDrB7CvI8qh76XctVO4D0cnUXbhgSjBDNMjEF5
-         KGBT/O8+KkJ+1DVvHvIGxJFaagplkyXL2XPPtNypY6KTut7qtoHw5ULGa+ROYiwQUatC
-         Ciu7LyAMSvPldEKUjVqj6THHFG25Aj3QSpTUc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797414731; x=1798019531;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=NDdzTUHmo72g5RJH+FYiORBaHzD3WNghny7/DnDqqTo=;
-        b=DzuuX7ZEhWhDRU+gjVYA2pVl7v5EyjHhcomEI+MM8sYULeY3pqWr0h35K0fhzMs6kx
-         PArT6PIu1CklflMrocs5n1jO16PIUIh4jO5zQF1e5vF7lXzuioWOpV1kYLMwFjG4xA2F
-         3DOj7XAh1sSjmnAfXuJe/eaXpesin4pBQp7EmLtzTmnbucVFlydqlTBT1vZqJ91ipQBZ
-         PdtGz1mf+BxwLHxubRk4v/fqP++qgjQG9MyTMOJqdgFL93cvUdRJbZl5qxl24dW8H23j
-         7F1+nR/WPKF6lb4PKkFqKnvC3TeXX73M1ZGlq8hYpytncdcwfMUlkPmYG65vTc/NRZh8
-         58Tw==
-X-Forwarded-Encrypted: i=1; AL+hErE3pSWsmLWgtDA7MSTGcI3R8RXJJvuDC44t5RT7SSeSLNkW5grvNfwaFY3eWkxBCblmRqfgvvhfsauAxNqZ@vger.kernel.org
-X-Gm-Message-State: AB4q+uEKfie/ihcfbbuKdQwKADAM4a1RcGvh6UIZE5vMdkjEAqQnFY7O
-	kTIMPzeaJ9cpw6OHtbX6XF/pr8/G8Q3T0r1luPz5zq20Pch8d6/aOOW1A0Q7O9spQ3U=
-X-Gm-Gg: AZFdTZfv8L+OHVZ9fPNgSIJaql2JUwJeIYIuBmwcv/FWJWXGa88wP/Zp4YvoENtnmMr
-	ZtVESXMkz6cAMdt4g7uRozuPezyvlBYcRg6KTpPkBLx+RKuOzUyVU7GHMez7ko1ZGuIUivmxN7N
-	/2lw3SeUpjzABVQTNEL8jqmviqH6IGk5kKGUuhrhN2sla/4SQD/lD+xGD2liX1nFYjOhOYTRGm/
-	EDCYpe3y969iBh1NXFP3FpaRmt6MH358oYSIZxFtsHsfbVvJhr3onAWj9zeCdm28hE+ML6D3WOy
-	Eqda0N1dbFu3WPlDFRj507U7kJK00+yWtQIfLXTdw+QM1WaXOky8fHLTanRncoOFBSMJlZNWFLD
-	L+2d+q6NZKwLjhp4MRf/FJZkFxRTd4myxzBffeErGSNW3rpB9CRt6RsILxDk7n1/5nzINjrIO9Y
-	VbDhhQlbOl7E9Kvya7fxe3iJJCVPy52ygP/cfPHzX9G2qse4dEPZ2BDlW4S9KhVFgdMZya9KFlB
-	GZZlH8nzYm4K09QNPLkJm1urpw1PDwX27vP56+bOlVbiBBseRrQG+FDqt1H/ngaHBke+w9mR6xY
-	Ea7B8NnmjMgb0LwUfMwXKZW3uxOTc68yPbFjwy4wEQsss48N1dsdkJhBLQMG9ZbNchJ3Z+bWSSv
-	tribdAehPiNMWchZms5CjrqomB68Cy+Q/qGUeKOB66lwiYPXPd+ZR+PW0dnE67uFRvucxXYBd2r
-	cwEyvzrGTPRuNy67hAMshZAae5YnNLtQjOGlko6z4UEDMQtvM2KbjM/JEtQJdFAXEc8pHEAJC7D
-	f3yVays8uosHyvzHvNxJw78nUOR+wcohsGiN/5tMP4k+yF4FXQX0YuhFQldqzBkxw==
-X-Received: by 2002:a05:6000:388:b0:492:ac00:b3b7 with SMTP id ffacd0b85a97d-4ea7e8f82e5mr3061084f8f.27.1797414731482;
-        Wed, 16 Dec 2026 01:52:11 -0800 (PST)
-Received: from localhost (host-87-1-29-97.retail.telecomitalia.it. [87.1.29.97])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm4654905f8f.40.2026.12.16.01.52.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:52:10 -0800 (PST)
-Date: Wed, 16 Dec 2026 09:52:09 +0000
-Message-ID: <1a943c2043cb8298f7394e2cec553f994bad8d70.1797414657.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH] virtiofs: don't allocate with __GFP_NOFAIL when reclaim sends
- a FORGET
-To: Miklos Szeredi <miklos@szeredi.hu>,
-    German Maglione <gmaglione@redhat.com>,
-    Vivek Goyal <vgoyal@redhat.com>,
-    Stefan Hajnoczi <stefanha@redhat.com>
-Cc: =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
-    fuse-devel@lists.linux.dev,
-    virtualization@lists.linux.dev,
-    linux-fsdevel@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    liwang@kylinos.cn,
-    kernel-team@meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C117606A31F;
+	Wed, 16 Dec 2026 10:49:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C117606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jq9df5RCCz1rrtx;
+	Wed, 16 Dec 2026 18:49:10 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id CBAEC4056D;
+	Wed, 16 Dec 2026 18:49:51 +0800 (CST)
+Received: from huaweicloud.com (unknown [10.50.85.155])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgBnUZjHbCJr3LYtBQ--.8987S5;
+	Wed, 16 Dec 2026 18:49:51 +0800 (CST)
+From: Zhang Yi <yi.zhang@huaweicloud.com>
+To: linux-ext4@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Cc: linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	agruenba@redhat.com,
+	tytso@mit.edu,
+	adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com,
+	jack@suse.cz,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	hch@infradead.org,
+	brauner@kernel.org,
+	yi.zhang@huawei.com,
+	yi.zhang@huaweicloud.com,
+	yizhang089@gmail.com,
+	chengzhihao1@huawei.com,
+	yangerkun@huawei.com,
+	yukuai@fnnas.com
+Subject: [PATCH 1/3] iomap: materialize ifs when partially invalidating a dirty folio
+Date: Wed, 16 Dec 2026 18:39:09 +0800
+Message-ID: <20261216103911.3301249-2-yi.zhang@huaweicloud.com>
+X-Mailer: git-send-email 2.52.0
+In-Reply-To: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
+References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -103,158 +75,81 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:cCh0CgBnUZjHbCJr3LYtBQ--.8987S5
+X-Coremail-Antispam: 1UD129KBjvJXoW7tF1DJFy5Ar45Xry8KF13twb_yoW8Kr18pF
+	Z8Kr4DGF4DXrnruw17uFyxXF10k398XFWUCFW3Ga13uFs0yrnFg3WDK3WjvFWxJrn5Ar1I
+	vF4jvFW0qFy5AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmqb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUGw
+	A2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+	W8JVWxJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx
+	0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWU
+	JVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxV
+	A2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC
+	6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWw
+	C2zVAF1VAY17CE14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_
+	JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJV
+	WUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIY
+	CTnIWIevJa73UjIFyTuYvjTRLIDzUUUUU
+X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-While running memory pressure tests in VMs with a virtiofs root for
-another series, I saw this warning from both kswapd and direct reclaim:
+From: Zhang Yi <yi.zhang@huawei.com>
 
-    WARNING: mm/page_alloc.c:4837 at __alloc_frozen_pages_noprof+0x1766/0x1900, CPU#1: sh/3712
-    Call Trace:
-     new_slab+0x1e7/0x2d0
-     refill_objects+0xdf/0x2f0
-     __pcs_replace_empty_main+0x215/0x430
-     __kmalloc_cache_noprof+0x330/0x380
-     virtio_fs_send_forget+0x39/0x90
-     evict+0x133/0x2e0
-     dentry_kill+0x99/0x330
-     shrink_dentry_list+0x87/0xf0
-     prune_dcache_sb+0x59/0x80
-     super_cache_scan+0x17b/0x200
-     shrink_slab+0x209/0x4a0
-     shrink_node+0x29a/0x6b0
-     do_try_to_free_pages+0xc0/0x3f0
-     try_to_free_pages+0xe5/0x200
+A folio dirtied by a buffered write that covered the whole folio may
+have no iomap_folio_state (ifs) attached. Partially invalidating such a
+folio, for example when punching a hole, cannot clear the dirty bits of
+the invalidated blocks because iomap_clear_range_dirty() has no
+per-block state to update.
 
-I reproduced this in a guest by looking up about 200k files on the
-virtiofs root, then growing a SCHED_FIFO task's anonymous memory with a
-SCHED_FIFO spinner on another CPU, so that the hiprio completion work
-runs late and FORGETs pile up.
+When the folio is written back afterwards, iomap_writeback_folio()
+allocates an ifs and marks the whole folio dirty, so it submits
+writeback for the blocks that the punch hole is about to free. If the
+I/O completes after those blocks have been freed and reallocated, it
+silently corrupts the data of another file. Most filesystems drain
+writeback before punching a hole to avoid this race. ext4 originally
+did not do so, but adopted the same approach as a temporary measure in
+commit 3c612a5720942 ("ext4: drain writeback before removing extents on
+the iomap path") when converting its I/O path to iomap.
 
-The reason is that virtio_fs_send_forget() allocates the FORGET request
-with GFP_NOFS | __GFP_NOFAIL, and the dcache shrinker gets there through
-fuse_evict_inode(). Reclaim runs with PF_MEMALLOC, so once the reserves
-are empty that allocation can't reclaim anything itself and can only
-loop until someone else frees memory.
+Materialize the ifs in iomap_invalidate_folio() before clearing the
+range, preparing for ext4 to drop the writeback drain in
+ext4_punch_hole().
 
-Let's allocate the request without __GFP_NOFAIL, and if that fails, hand
-the link to the hiprio dispatch worker.
-
-Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Down <chris@chrisdown.name>
+Co-developed-by: Andreas Gruenbacher <agruenba@redhat.com>
+Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
+Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
 ---
- fs/fuse/virtio_fs.c | 66 ++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 51 insertions(+), 15 deletions(-)
+ fs/iomap/buffered-io.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
-index 6ddb2f181a16..f6d5d6914224 100644
---- a/fs/fuse/virtio_fs.c
-+++ b/fs/fuse/virtio_fs.c
-@@ -52,6 +52,7 @@ struct virtio_fs_vq {
- 	struct work_struct done_work;
- 	struct list_head queued_reqs;
- 	struct list_head end_reqs;	/* End these requests */
-+	struct fuse_forget_link *deferred_forgets; /* Left to dispatch_work */
- 	struct work_struct dispatch_work;
- 	struct fuse_dev *fud;
- 	bool connected;
-@@ -609,6 +610,22 @@ static void virtio_fs_request_dispatch_work(struct work_struct *work)
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index 5d789655b8600..883b2afda1247 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -830,8 +830,9 @@ EXPORT_SYMBOL_GPL(iomap_release_folio);
+ 
+ void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
+ {
+-	trace_iomap_invalidate_folio(folio->mapping->host,
+-					folio_pos(folio) + offset, len);
++	struct inode *inode = folio->mapping->host;
++
++	trace_iomap_invalidate_folio(inode, folio_pos(folio) + offset, len);
+ 
+ 	/*
+ 	 * If we're invalidating the entire folio, clear the dirty state
+@@ -842,6 +843,8 @@ void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
+ 		folio_cancel_dirty(folio);
+ 		ifs_free(folio);
+ 	} else {
++		if (folio_test_dirty(folio))
++			ifs_alloc(inode, folio, 0);
+ 		iomap_clear_range_dirty(folio, offset, len);
  	}
  }
- 
-+static void virtio_fs_init_forget(struct virtio_fs_forget *forget,
-+				  struct fuse_forget_link *link, u64 unique)
-+{
-+	struct virtio_fs_forget_req *req = &forget->req;
-+
-+	req->ih = (struct fuse_in_header){
-+		.opcode = FUSE_FORGET,
-+		.nodeid = link->forget_one.nodeid,
-+		.unique = unique,
-+		.len = sizeof(*req),
-+	};
-+	req->arg = (struct fuse_forget_in){
-+		.nlookup = link->forget_one.nlookup,
-+	};
-+}
-+
- /*
-  * Returns 1 if queue is full and sender should wait a bit before sending
-  * next request, 0 otherwise.
-@@ -673,9 +690,27 @@ out:
- static void virtio_fs_hiprio_dispatch_work(struct work_struct *work)
- {
- 	struct virtio_fs_forget *forget;
-+	struct fuse_forget_link *link, *next;
- 	struct virtio_fs_vq *fsvq = container_of(work, struct virtio_fs_vq,
- 						 dispatch_work);
- 	pr_debug("virtio-fs: worker %s called.\n", __func__);
-+
-+	spin_lock(&fsvq->lock);
-+	link = fsvq->deferred_forgets;
-+	fsvq->deferred_forgets = NULL;
-+	spin_unlock(&fsvq->lock);
-+
-+	for (; link; link = next) {
-+		next = link->next;
-+		forget = kmalloc_obj(*forget, GFP_NOFS | __GFP_NOFAIL);
-+		virtio_fs_init_forget(forget, link,
-+				      fuse_get_unique(&fsvq->fud->chan->iq));
-+		kfree(link);
-+		spin_lock(&fsvq->lock);
-+		list_add_tail(&forget->list, &fsvq->queued_reqs);
-+		spin_unlock(&fsvq->lock);
-+	}
-+
- 	while (1) {
- 		spin_lock(&fsvq->lock);
- 		forget = list_first_entry_or_null(&fsvq->queued_reqs,
-@@ -1299,25 +1334,26 @@ static struct virtio_driver virtio_fs_driver = {
- static void virtio_fs_send_forget(struct fuse_iqueue *fiq, struct fuse_forget_link *link)
- {
- 	struct virtio_fs_forget *forget;
--	struct virtio_fs_forget_req *req;
- 	struct virtio_fs *fs = fiq->priv;
- 	struct virtio_fs_vq *fsvq = &fs->vqs[VQ_HIPRIO];
--	u64 unique = fuse_get_unique(fiq);
--
--	/* Allocate a buffer for the request */
--	forget = kmalloc_obj(*forget, GFP_NOFS | __GFP_NOFAIL);
--	req = &forget->req;
- 
--	req->ih = (struct fuse_in_header){
--		.opcode = FUSE_FORGET,
--		.nodeid = link->forget_one.nodeid,
--		.unique = unique,
--		.len = sizeof(*req),
--	};
--	req->arg = (struct fuse_forget_in){
--		.nlookup = link->forget_one.nlookup,
--	};
-+	forget = kmalloc_obj(*forget, GFP_NOFS | __GFP_NOWARN);
-+	if (!forget) {
-+		spin_lock(&fsvq->lock);
-+		if (!fsvq->connected) {
-+			spin_unlock(&fsvq->lock);
-+			kfree(link);
-+			return;
-+		}
-+		link->next = fsvq->deferred_forgets;
-+		fsvq->deferred_forgets = link;
-+		inc_in_flight_req(fsvq);
-+		schedule_work(&fsvq->dispatch_work);
-+		spin_unlock(&fsvq->lock);
-+		return;
-+	}
- 
-+	virtio_fs_init_forget(forget, link, fuse_get_unique(fiq));
- 	send_forget_request(fsvq, forget, false);
- 	kfree(link);
- }
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-2.56.1
+2.52.0
 
