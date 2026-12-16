@@ -1,55 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459952;
-	b=VK/8XmSNYOvU6Nums21XFFXwtzKju9Bvr6sUhVa4dY07SIEggsyX561YKJagRPqNN5H/
-	 jXnlXX09HLaRUZJcYqNX46QePZSDqyjhibC416ti6piPc9q71fdfu+QQHqUcj1Qs5unRZ
-	 +AJffhLJw1Gbo0AbFnKDWqY8vYTJjbzVRDZlciEnN0zeQ482Qn9XZaUJJ3wpq3rvCngYn
-	 fqY9WdWxQwHoiRJB93Df+Szdesfyo6AeOK0t2wdKlxzpCy2xUuVVxLcJShVJjP9yLbGFV
-	 XFwT6CPaYPGC8/VxdikOZyQKwPUPJDWIfa+vqQSTXVoA2I4LhrvHxmyeJImSy6Ic9hw==
+	t=1797462619;
+	b=X5QQFZSrDrzSJeKEI3wLBKDwrjewDiRnaGT2ZAfaRTxttN1OR6S4KT2mNl9f4zbD41kI
+	 ATqWjI5I46KJKxUZfcDV8Qc5306G/b6gPmJMDKcNIWMOIV2bPIUAxuAonUgtZQT6LkMFY
+	 sZNm04XyLcs6jolF/DqmmGKaaHi6Gmbwi50mSG991qFXP6OvH/MScwXEeWOBLMDosWsfe
+	 NiD1xvrdSV9SRPdsb+BoZaepsj1XlomfQacvwo0+KFKuLY11GqedrWh4kElMGQG3DpAAB
+	 EdqcH0Eg6HEwEzNikj15uUlXvkA5CwqQE4i76d52wjZ82AVonDPtQzjv8Nyl0RcqykA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459952;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=RjyyCEXlD79xUdc/vCZZM7nOxcXXPE/U8OULsn8GfEE=;
-	b=uo5gcwmQ0UM5XUsBpxvz2AWoff+5RfZ9cKBFuzvKXbOLVBAsfxMCDVJq9+KK+yPcIfYJ
-	 Zab48dh4g2AIxx/pkKJyZJKnqB1d8T/NP5GK78SPwB7S5ht5l6ZuCJgOk8BxHoqHqXVh6
-	 RSSUq8EL/a2Xr6q5SfisoWFV23OfQCaUcMdyXocjXYglj0ZGWQ2TznlBwiBbFbG9n5uxK
-	 nhSVSzQwE9R4bhzO3twMnhhJTrXlwKSyctSpqZEP1HMFjgb55KKyD1l0dhJHp/HWHsVGH
-	 3wpGmNwaBJdESjOs+JPcoacsKp85YYoYufs9/RDV1zpYPbv7zQThkQA327wXFw63Qsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797462619;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=gVYliRiI9I4lJfHYJnmi7aPkP6YAKoKpOXfkU0y9Gxs=;
+	b=r700pKq4FKyFgAk4SiH9ybxP54jQhiKCLyXqhcb74IRxBywx8C2KHa6t6KQgQm/Gqc0a
+	 9E09YxmQ+2WuoyOtWPqopuzbMVqxXI3uIvxAGzAvw6ufDEEHAG8iUK0G4eRweIVZrRgOe
+	 LggcHb3a+5maEO5BJQ4tBntjrDVkdZajt8d6d4hr/Q+WceBm2piradyoqq2sYW1IbQ0Z1
+	 vPBCLX6KDQDHI5pIHFSkd8iTLXxEoshn6BHI1dKS6M9RILLDk3Dy7Wx/q5hpenGRpgHgy
+	 93afgj0hhandI3KBU6xr4+8ExI4G9CpUnPRInT62qE53wPJx73UdWAM5fmT960Kntyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npEhjdDL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EovyjU9B;
+	arc=none smtp.remote-ip=209.85.222.48
+Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 129D8606A320
-	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 22:25:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C68606A31D
+	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 23:10:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72C68606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npEhjdDL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6A861F01566
-	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 22:25:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797459951;
-	bh=RjyyCEXlD79xUdc/vCZZM7nOxcXXPE/U8OULsn8GfEE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=npEhjdDL3Sl/vBsR22lhSASvKE6biLzMoc3jRwyMcnOnvzLrOEr4F0xPMcbWq1koD
-	 caFYpAMgMXyZuqtfyuopB94uVF7pzk5cpoQzNjCSIspHw2F4P1erNhdkY5gjKGvG9e
-	 5ivSj0Dl7oKYmApeJJmHnaqq7w3XOQJ59+VX5ouYrch7wsx1lsTbPnDPEJnb4sA4Fn
-	 zY13yjl9BsvYUznFt74j8ODlT39VNYLtvRpvcoFwgkCAuYzxO0ldnyYve/kzxBV+GR
-	 4JSTYN1juiogOxA8++Eh3AODCMISVzvm8GVC+FJXuHhy8XMIde8QiC1S1EN0teVLhq
-	 FApG1xUb/MkxA==
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so1450081fa.2
-        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 14:25:51 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGCgxLnUlR0l05+dmRW6cx9k+th7Y1bV8VCy/QvN5M6oSgcsxUCLArZjCmIwz+BzSjqFJmY3z2/Riubqcjk@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqPb4Bjrc+BXDCGRTrS2eJcJsmFAa5clrY/DtbjhWXnqoBwPPg
-	EmStitHhtl7MQeBqNVWgnyU6+1EJZFjlFluDJNXxEmV0jCQrSzy897D/d0+FndJFH6y7BJws9NN
-	kmzzQtAf8NHqwRMcmiFfHPbu/2ancSJXUuaQU4QBM
-X-Received: by 2002:a05:6512:110c:b0:5c3:3ec5:8ee3 with SMTP id
- 2adb3069b0e04-5c55ae8ecaamr2557e87.37.1797459950309; Wed, 16 Dec 2026
- 14:25:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EovyjU9B
+Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-9a1861ba29dso29159241.1
+        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 15:10:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797462618; x=1798067418; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gVYliRiI9I4lJfHYJnmi7aPkP6YAKoKpOXfkU0y9Gxs=;
+        b=EovyjU9B02PDZQSRi+a9Ldf1c9WS9xqdyO+5v4f5WQV7MNdE7pvwezySdc2I0sanIA
+         EwCn2zpz89HK+FE5OukeXYT4/JekkRe+GcrA8NZDvw/FQ5eKnUdL8Cg0gr9JKkb/+aGh
+         CeL38oCKZbQn3mg5MhEudG6o9fr/2t/iQ4x4pipjna/8bbegizIkMoJ4qj0ljFSV1tDT
+         piwfcCTrwFnqB9DsZJak/5lOjdjN2P9d4Y+/tIKVMnPLPL1+NZ8ccEGxQWmqYkvxwixp
+         U01XPu4CyeQrk3b/MZUgKKQlUkjumEwh6iI2YoqqT4xOqW2Gv7F761dc23PeFwjlYHaW
+         qPwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797462618; x=1798067418;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gVYliRiI9I4lJfHYJnmi7aPkP6YAKoKpOXfkU0y9Gxs=;
+        b=HW6PI4HeXFY5ICYnqkfratx/ikLP/kcGyOFQvLRObC7lIBcG6qf1VzbjMrTtMQh2bC
+         QgPGht3s7blLUHq5yepjXT9wJJP0AmMoSTrZNqtddVWVFRkAzu66EC66bhTiIJM5RJiE
+         KQnzp/hG6dJBZ5HOrjaW/7cifiTJr3XjC0YsWBeiPq6YMsLsgr/yajeffhVYuXd7tPzB
+         mliEH+8I6mS6/P4mQytly8rswV2BfSYZ94/lr1bABWGLRHq/i3Ms5rEoUmnwdkEHFABS
+         2fjkUpdftgd6DJeVbWgOz0AQGSRuuMIxT8b37tmaBsJgeQUTqq1doKSYHtB/lfAaUocL
+         phWg==
+X-Gm-Message-State: AB4q+uEHVNgeNTFpXNwEVRTPauM8busSvA+B6diyZC9GqneUO0OqG+CU
+	Fuz4W2rmOka6qhGUUrEPeSrxJ5hUfke0fnI2xwwuUFl9ce7K5bdcaljM
+X-Gm-Gg: AZFdTZdaH79zmS89zAvcJrb8h3NeZi6xBg0YWW1rMGMZfvCbH8xpBHWjV2Z4t+pH95a
+	yAOFX8phaDeThKeSZcv1Xy0xzT6jhlkS3zT1PsuGc2uhs9Zx2kePS7iJ3b0g3+t0Hvv6nQXxwOF
+	PuPQUQYtimfSkGH2i5t81OmmYdn2GW/nRkUWWQvl0gA/wr0h76Kl+/pOQMMWbS8MRCJlI83FsRB
+	5pwmH614sD33UokMagDj4zaP+A0QZy3Xg0FSvx63XaXjtRjJ6iop5khlYOjFBCvQXFNFnVS/3RY
+	l1LzfpKfgCvub/u9lERDJt57ScMu3ExeW7g+tWSI0r5ENKAMIpeQBXBs+Npsk1NwibZ7tK0PjHS
+	UuqvDRUUL6MjfRVezrnzHL6whvAirrwOidE3s5UW6NZdBBi/RNEpBMJcHEW+PEokJ2YlHJCLJa1
+	Ez4JjJA8s9h2MDt7Tj3putY0jL/p5M1jRzPnDimlTZFk5Fa5zyUE/nv4/FUGBSu1MExzzgKb2P+
+	mA37J2YMMp2jUHSlOYBFisId0np8q5bTLKkkaL6eqB+OxksBr+jqSEagWs3Gg8OhHRYBcuxdhes
+	wajrOXhMAqjAYqI74EzcoaUgZ4huh44pnms/9gOC6hy0AudPWokRVItKiiIc0HwyteRwsg8FqVf
+	03ynT2UUPCeK9eWyQUPJWCDT2rFsfrqZ5ZdwFn6qvHXzbZqsdGBwxRBfBMUu8xD5irA1ZdUEef5
+	d8/j1BWw2a4KGOKwc=
+X-Received: by 2002:a05:6102:41a9:b0:7db:1b97:9798 with SMTP id ada2fe7eead31-7dd5fb38090mr569071137.16.1797462618319;
+        Wed, 16 Dec 2026 15:10:18 -0800 (PST)
+Received: from instance-20261216-142028.us-east1-c.c.amd-fftz-genesis.internal (101.203.231.35.bc.googleusercontent.com. [35.231.203.101])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a1701e6f91sm2229317241.10.2026.12.16.15.10.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 15:10:18 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: Viacheslav Dubeyko <slava@dubeyko.com>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>
+Cc: linux-fsdevel@vger.kernel.org,
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Subject: [PATCH 0/2] hfs/hfsplus: check hfs_bnode_find() return value in brec.c
+Date: Wed, 16 Dec 2026 23:09:14 +0000
+Message-ID: <20261216230916.100451-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -59,110 +96,41 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
- <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io> <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
- <1797454996.4f95cbce3746e521@bacik.io>
-In-Reply-To: <1797454996.4f95cbce3746e521@bacik.io>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Wed, 16 Dec 2026 14:25:38 -0800
-X-Gmail-Original-Message-ID: <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
-X-Gm-Features: Aa3M54q8_CAz7oI2GbTaECX2GWbboLLaJpZ6M_wAkbivgXSxjvLfUIuTodJUa9o
-Message-ID: <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
-To: Josef Bacik <josef@bacik.io>
-Cc: Andy Lutomirski <luto@kernel.org>, Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>, 
-	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
-	Aleksa Sarai <aleksa@amutable.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
-	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, 
-	Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@gmail.com>, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org, 
-	netdev@vger.kernel.org, io-uring@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 2:07=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
->
-> On Wed, Dec 16, 2026 at 12:32:30PM -0800, Andy Lutomirski wrote:
-> > Doesn't the fact that execve doesn't change it (and setuid doesn't
-> > change it, etc) seem like a further indication that this design is
-> > problematic?
->
-> You're right about execve().  The new program didn't open the file, it
-> inherited it, just like a child does.  It already gets a new process keyr=
-ing
-> there, so in v3 it'll get a new cookie too.
->
-> setuid() should keep it.  That's still the same program, and it did open =
-the
-> file.
+Hi Viacheslav, John Paul, and Yangtao,
 
-I don't get it.
+During static code review of fs/hfs and fs/hfsplus, I found four places
+where hfs_bnode_find() is assigned directly to fd->bnode after a B-tree
+node split without checking IS_ERR():
 
-Scenario A:
+- fs/hfsplus/brec.c: hfs_brec_insert() and hfs_brec_update_parent()
+- fs/hfs/brec.c: hfs_brec_insert() and hfs_brec_update_parent()
 
-fd =3D open(whatever);
-if (fork() =3D=3D 0) {
-  //  hey, I'm the child
-  seal;  <- not allowed
-}
+Since hfs_bnode_find() returns ERR_PTR(-ENOMEM) or ERR_PTR(-EIO) on
+failure, passing fd->bnode directly to __hfs_brec_find() and
+hfs_bnode_put() leads to an ERR_PTR dereference.
 
-Okay, I guess if I open it, I'd better be the one to seal it.
+Both patches check IS_ERR(fd->bnode), release new_node, avoid leaving
+an ERR_PTR in fd->bnode (which callers pass to hfs_find_exit()), and
+propagate the error code.
 
-Scenario B:
+Validation:
+- Compile-tested fs/hfs/brec.o and fs/hfsplus/brec.o with W=1 (0 warnings).
+- Checked with scripts/checkpatch.pl --strict (0 errors, 0 warnings).
+- Not runtime-tested (found via static inspection).
 
-fd =3D open(whatever);
-if (fork() > 0) {
-  //  hey, I'm the parent
-  seal;  <- allowed!
-}
+Thanks,
+David
 
-Okay, maybe, but surely the right thing to do is to seal the file
-right after opening it.
+David Maximiliano Hermitte (2):
+  hfsplus: check hfs_bnode_find() return value in brec.c
+  hfs: check hfs_bnode_find() return value in brec.c
 
-Scenario C:
+ fs/hfs/brec.c     | 14 ++++++++++++++
+ fs/hfsplus/brec.c | 14 ++++++++++++++
+ 2 files changed, 28 insertions(+)
 
-fd =3D open(whatever);
-int pid =3D fork();
-if (pid > 0) {
-  setuid(10);  // drop privileges (and check return value!)
+-- 
+2.43.0
 
-  // I'm the now-unprivileged parent!
-  seal;  <-- allowed!
-} else if (pid =3D=3D 0) {
-  // I'm the privileged child.
-  // use the fd.
-}
-
-To me, this makes no sense at all.  You could check the whole cred,
-but I think this is getting a bit silly.
-
-I still think that there are two models that actually make sense:
-
-1. If you want a restricted OFD, use a new syscall/API to create a
-restricted OFD.  This completely sidesteps all possible issues where
-we need to understand what happens if you seal an OFD that someone
-else is using.
-
-2. Only allow sealing an OFD if it has no other users.
-
-The issues in #1 are actually real, IMO.  If I seal metadata, then
-read the metadata, then I would like to be able to rely on the
-metadata not subsequently changing via the OFD.  But if we allow
-seal-after-create, then I don't think this actually holds, as the
-fchmod caller might check the seal, sleep, and then update metadata.
-
-
-There's a reason that my brain dump does not permit actually mutating
-an *existing* capability into a more restrictive capability.
-
---Andy
