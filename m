@@ -1,103 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433158;
-	b=Ckfn+sUbvzhJ4omyu81wM0UV/VZ5pGf+s+r11IPCWl/UGWiBjwSyrXgOhNszUelNt6j3
-	 hJNEq8l17jbW06IWiCz+wV8A9JKGIGIonAgYkJp5z3UydjTJ5JeIKoBrT0bsxe6hWw+v6
-	 qSSeyldmxkPiESlL88AxGipizLbavde0UubLDHU2qS0ejVgiZS09P5pgWSCah1WGiHOoH
-	 CjBJPRF9NgAMu78mEfVzk6iep6M4V1kOBFZcfnv9QdBD1qVelIaqAdjMWATr3fNOzKWpj
-	 5S73tPGjsTl2DztNu2q+PE0Yntvj1kJOCZjRdovf3B6uY8FokXG8X0potVJzv9MEdXA==
+	t=1797433662;
+	b=w1gpqc02Qa0qwaaAW4v3x5gGoUBEVLkPN4fRHf7m9n8aOMzwTVNptxZaiKcSx5bU6AcG
+	 enIxFrTTuGdEDN7d4mc+DBWWVvT+mm/yonScSYIcU9wHdd6aRJizQz8tNpdaEDKFODGL6
+	 Hf0O9ej/PeoJiHy082CKljNfWrHy6w8TGIX0jgWE++Qt0YvNuDyQhSlZXpm0MZUzNRC4b
+	 +jHbOpFnEPtI/XIVfRyqtUd37Ru2l65wTKlaDpyYibXcX6x1P+PJAtSooTSREiDQvCZnE
+	 hBv7dTcJyhBlDDRR5mFtqDddWhaXWHydAubye1HqUoLA+xzRmxhQ9EMMJUuK72VXRVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433662;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=Dxgi5gO3pLWKDPRDolt7ThIDSKgul4KWZbTLYCzEtN0=;
-	b=B9QmXHWneI2t0+r0Tx3dViXHRPvBx+1c6nNaTnnc0UQl9oRm8CLkHcdM5G1P0G/Pfz73
-	 ZPb/GRtfpqQy5HpxrOVifDQgf7JigfUE1YueOH/8F+JFn2hDTA/51jEI4JoCfxs6T7EZv
-	 OY7cni+h+Q/RWTfJBcKqdevmDktRtsXGCxven4HXZ91x0h4VSuDq3MK5AbCqhSxILmIab
-	 fVfPVJAd1QdbXKdLM9F/zDiyUaLSJdVqvnlNUiU+QPUZ0SAsyRqk0xF/4Jd2rPxmHCbFf
-	 VT/5FeBWOX3NUBTKg/V2nXEADV5H27fq95xa3fa0U62QbpzmnoUkzyBBY6Pc2omFkiA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tH5AVIazaoYTqt7McwusB5X1aBkVBu7Uz1Hd5zza8Ak=;
+	b=FsEaBFiFdNBBI6h0742rauj7ac3X5AYBcZHEPnxcQNF8k5727EXw0671RL2Zl6Z6T4iU
+	 Ob+CcdPTsAZAZdzunBI8iThBFnt/grgnewlZc8mA8e0pKHKHCrh22VzHa56FtQmD2WnWK
+	 rPP7u6k7A2HbVi9xSYy4hnds0W2Z75Ztz45tex1+8mUQSK7iP6RBNcslvVhVHcrgM3vE1
+	 qnmPrgBf8OJr2hNAVPbwDSRefOpZxqMaC4mylJ3g+8dXYdSzShZB7Wwsxe9YjqfRP3sU9
+	 ovlTB+ggGztu8vnhVFIbZonfldt8iIHxRJMkqpd+ITqs4i9s9Mbbeh4k5JRJWhemlUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ihQBwQWS;
-	arc=none smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="IO5yCh/s";
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6089606A320
-	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 14:59:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6089606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF772606A31D
+	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 15:07:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF772606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ihQBwQWS
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so206621a12.1
-        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 06:59:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IO5yCh/s
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-386a9c93b4eso1384564eec.1
+        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 07:07:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797433156; x=1798037956; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Dxgi5gO3pLWKDPRDolt7ThIDSKgul4KWZbTLYCzEtN0=;
-        b=ihQBwQWSUrvddqC7P9YGByzbq50Ut6GsFV83RevMelwkwFzFQhfPlmJqZojn8UJwtr
-         eq5CWp/dONN4u9JjZEyoX7aiFykKYh19DG/9ZxuddYPyATh08RbKoA7tDm/kZ0aptQEt
-         P0vfravAADDLj2X3No8mRxkxuPTG5e3S/eQYu1KPYKs5Bo1Zr+w9BctXwTTQoiVdqKKA
-         D53mnm7XBhVWWCruyuN3Pcv4d2iTMWwWsGheBOYXE7Pm0RH+9wOUrRVlkCdrZ/dD1pnT
-         hch1gmGKtdecUk8lHDvj4cwRG468jBv3D36bZe3bBoA0lDzmTxi2HXHr3OZdFViPJ0Op
-         csEQ==
+        d=gmail.com; s=20260707; t=1797433661; x=1798038461; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tH5AVIazaoYTqt7McwusB5X1aBkVBu7Uz1Hd5zza8Ak=;
+        b=IO5yCh/sZ63cCo4KBGkUcWm7eErHQMu0vZaYKHdxNev22PHmL55gU4LaetP1JNg410
+         JqfBGgKhck/grArgbjjcsZ4S2TFQRYFohzBbR53fjfx4ut8U/KYVaEG0DIfmAJ/U5RWr
+         v7OxR0dkdxnoDBesjAWasElUfKS1PiZh/ehs2q+HLSjntR9bAsDcr0hr/X4rb+JSLLUV
+         uqZmnLVJx/40eGraekAQyfVsqAnPnfacGEfhU/0Mm4IRx2xiA37ViFGoj2Er13Z8poe8
+         +VPtrtgGcjdLxD0kk5Dlur23dAu5z6OWzcsma+lBl2ms13/jcmrukzXyjgy5AelT1ROc
+         1ewA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797433156; x=1798037956;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Dxgi5gO3pLWKDPRDolt7ThIDSKgul4KWZbTLYCzEtN0=;
-        b=jKcQfHLal41HFbXLF47u9D37uqPh/85xzL2uWQ/sNu3gsdfdnOTVWVraY/lSCHD4Cd
-         vIgM7nX217MY8Gd7CX7gTejCovR/kT0Dnk78TwDFm6gq6v+YGVYrtmBczP9fp1mwaaLe
-         dh2cGy0kJOtipc29Q4PlNZa/v/0ELkZWl3NOmBq3S9x4jpmyx2vfbmu7rIEfJu3dt36U
-         0I0aKF7TEWNNofv10oOephdroVi6dqnu3nClbqRTzHpBFsdpZDoFvrdttEKt6br+pIuW
-         gzOceSItoYdcCTez3czjR4LmCKoiF5ZfssLflzOkvFihP4vkFki0VZzYV/4eLGBMCzRj
-         TfUQ==
-X-Forwarded-Encrypted: i=1; AL+hErFRQClyHMr+iiIoBoW6ukookNx8UCLGmmc+RRk2lrVgvuI/wfpDlJZVXU8dIfuDj0md4efGsSLYScj4WrED@vger.kernel.org
-X-Gm-Message-State: AB4q+uEss+hA8aP5PibsQliDPZqGujvifLbkM3Nqufrj8XjQqzoKxRJB
-	Y0hPA5BDaNxijCDtO1X6xyaRLWyulMwSYBKndsxgOY/p6Zbj/mD8F/PrbvhdDAIQhKCgqpfclEk
-	IfK7J9lpM
-X-Gm-Gg: AZFdTZfX3KhhuZJEUvAN2zIzz5lswUqGZPWIiCzHcB2aDl+yst4YDmDaws7TXD0vQyH
-	c4ueBn10YfewwL5y0UIsNlVroXw1M4HhCJnH3+KRPW5XyW+xIIsxquPf2zdG/MH6RsEWyCNscNV
-	WavE7Zzm6iwuj2nGHYRpMf7YeaG0y4KyVXwbn6pDMHVXmIXPvuqSG0wJbr6SQORDV4kvO7Yb/Mu
-	FzBQ5KVua4DTlTEHJ8ji8+XzS5ZJW7qlkP5aiMMSrEPTHMU0vdJf+TGrDLLL4feyoAUYh7NU7ra
-	il51Uy49mT3X5b+bBZ7wLT58r/0VFNLdNDTGlM/e3TSPgqs2PgAzmrMPMwZLlX16mXSrmhME7Za
-	Ilcx+jNDIP7jIfchuRlqSAyqW6SMQhc2mx0fTf/g3Ox3rsqD9MFufQ5jXeOy08xJ5LGaCxiI17z
-	8EzpeJKirifJHx9TKjxKB0Y7dchfprtQYC1AZaHApLOo17iHgeNaZsq3FfR36Z+emzaL8NO7sgh
-	/v3uYTZKnTRgEBjPc42rVyxQAA4ADDWgPRNp19Wcz3R2jID/DLfPm7FY2HHMbQj0E2gBjk1PrB8
-	VM5dq0wMdnfjP5EeNShlWvzFfQS3+2hGO6JlT7FGxBARGJKNhSXM1shwc5AZjaJnQdUMWWPmssL
-	OfU4aq/LnQ69FbTnG5ioe1yHv+Xsj7j2U4h87EkBrdwvTZ+XpEgFfY6jDNNadBx3d2s/kxdD3OS
-	H3Dg==
-X-Received: by 2002:a05:6402:454b:b0:6c2:89ac:db0f with SMTP id 4fb4d7f45d1cf-6ca907a75aamr201057a12.6.1797433155757;
-        Wed, 16 Dec 2026 06:59:15 -0800 (PST)
-Received: from ?IPv6:2003:cf:5713:9e00:258f:9364:3a86:9fb8? (p200300cf57139e00258f93643a869fb8.dip0.t-ipconnect.de. [2003:cf:5713:9e00:258f:9364:3a86:9fb8])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b28464sm1846514a12.14.2026.12.16.06.59.14
+        d=1e100.net; s=20260707; t=1797433661; x=1798038461;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tH5AVIazaoYTqt7McwusB5X1aBkVBu7Uz1Hd5zza8Ak=;
+        b=RPF54Qt7JztmfowvNLXURh1H7ry2N3wCaDoH/RxbNm2OQmsBrz5Xde2qU2Kp8n1Qni
+         k1i6/SoOcgo7wiw1TLpFIPlaaLusOCPN4OhdD4INsj9b3NQivnOmgdU5wEGP7ug0XjwE
+         c59IXUi8xXMLmkQyeBQejx6Q7dtaTMSUr0r0z/XGeXIKMDp9jfjomyk9E4qWFUmwjDJp
+         kRY1BQQaDhx/yPTTKYzWzX5Ti9GjEpEmV0eLkzjGSUL20wEPqdrw/8jONz5J9LvXUN66
+         eYORWAzXoST0XC3e8d2gaPapE5jTaxBgOZfJEI7PlC7zlCvLzzIL4dXUDMUBR8PCMl3Y
+         +FuQ==
+X-Forwarded-Encrypted: i=1; AL+hErFCqY9rFWb3XkS2/n8GG2F9+eKq0pEz/SAklFCyPKEAacxB8VvNCvoQDpId41QBamoLK5mfaWSgka8TboFB@vger.kernel.org
+X-Gm-Message-State: AB4q+uF9t6tq3EHvV7nvGtaqgV+btIA+/6xtcHyDI8JsfjbNaP0z6Iif
+	bJfUhuijt4Sqfe3Yu0JuIIuI4R+BjbUJQ+1A/gXVzOPWKSjh1mNaBhlksALqBBYctI4=
+X-Gm-Gg: AZFdTZcKhNfrOO2hnLMLYJsay2fcZbrZ87pDKKsmIJf9RH8bHAWkppOlfgS8ZzLKLct
+	4hoPChda36oZw/Bt/APR3SX+VnVDsR5+k4dtkLfLerihhp9qngowsjDl8K7IX7yrl/KtXwuh8i6
+	D97jjNZIEQBveC1qQFw8ZYrUISld3DNWC1O2QAvsOQ7TpgQ+FrHIfQS3Kc6juMxgIF5MrgbkBEK
+	pjM6XLXVSKTkFPwXvEd/rPkSzXG4nyX1COVcfs/Ey7G4NEf833Vf2T1iHhwkVLK+MbLSBiW3RPb
+	hcn3saXf3Cqbk9xRLDSNORJg1uMDxki0M7NODzxU3SRswEZ/coWaek5JlOn+qd2Aizdc0dMz4jc
+	LPW3Cth1qfacvVQw3GVZlvZqYZBSFb05JHtUefsYBPyUtMBiq6nTfa9dMqM9PTmpGj1DVbCJnFk
+	+KZpiiC5iVT17apwTyGDZ2LMaLUZNoYWvQQ2bVTZugzcY2aMF93LmVCIDTxL6/yhOD+i7zaz1ci
+	6i5dUfeGdeeQWPifbaMU4ucgPDWfVFLprI9cSQmObmI4yiR/LX3oil3Igj6RVhtAwAvvgsRDUrU
+	A6XatdbOYLgkWZ2WzRHFGMfKZ4pm6I178WYz/7MjnZ+N4JkUs0uIlM65wOnVf/s9lg8Z8A2KguC
+	agwc205icH4ImCdg8kYLmhTd0Rlg0oIQP3/Lfh16Ta4NR9j7S6LPe0CszAoM=
+X-Received: by 2002:a05:7300:430d:b0:382:8358:9e03 with SMTP id 5a478bee46e88-38a57696ad2mr3412880eec.17.1797433660857;
+        Wed, 16 Dec 2026 07:07:40 -0800 (PST)
+Received: from localhost.localdomain ([76.91.113.9])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a6622fc84sm273477eec.23.2026.12.16.07.07.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 06:59:15 -0800 (PST)
-Message-ID: <457e4ca187409f73164f8b8eb9c17d8af58a516b.camel@amutable.com>
-Subject: Re: [PATCH RFC v5 2/9] pidfs: add inode ownership and permission
- checks
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
- Jann Horn <jannh@google.com>
-Cc: Alexander Mikhalitsyn <alexander@mihalicyn.com>, Alexander Viro
-	 <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	linux-kernel@vger.kernel.org, Lennart Poettering <lennart@poettering.net>
-Date: Wed, 16 Dec 2026 15:59:14 +0100
-In-Reply-To: <20261207-work-pidfs-inode-owner-v5-2-0ed934e3fd23@kernel.org>
-References: <20261207-work-pidfs-inode-owner-v5-0-0ed934e3fd23@kernel.org>
-	 <20261207-work-pidfs-inode-owner-v5-2-0ed934e3fd23@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+        Wed, 16 Dec 2026 07:07:40 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: jlayton@kernel.org
+Cc: cel@kernel.org,
+	alex.aring@gmail.com,
+	viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	jack@suse.cz,
+	tytso@mit.edu,
+	adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	yi.zhang@huawei.com,
+	neil@brown.name,
+	okorniev@redhat.com,
+	dai.ngo@oracle.com,
+	tom@talpey.com,
+	rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com,
+	mjguzik@gmail.com,
+	zhaogongyi@bytedance.com,
+	hi@tychen.cc,
+	linux-fsdevel@vger.kernel.org,
+	linux-nfs@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	dennylin0707@gmail.com
+Subject: [PATCH v6 00/10] filelock: share nfsd's delegation recall filter
+Date: Wed, 16 Dec 2026 15:07:20 +0000
+Message-ID: <20261216150730.96063-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -107,337 +120,163 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Mon, 2026-12-07 at 15:36 +0100, Christian Brauner wrote:
-> Right now we only support trusted.* xattrs which require
-> CAP_SYS_ADMIN
-> which doesn't really require any meaningful permission checking. But
-> in
-> order to support user.* xattrs and custom pidfs.* xattrs in the
-> future
-> we need permission checking for pidfs inodes. Add baseline permission
-> checking that can later be extended with additional write-time checks
-> for specific pidfs.* xattrs.
->=20
-> Make the {u,g}id of the task the owner of the pidfs inode. The
-> ownership
-> is set when the dentry is first stashed and reported dynamically via
-> getattr since credentials may change due to setuid() and similar
-> operations. For kernel threads use root, for exited tasks use the
-> credentials saved at exit time.
->=20
-> The inode's ownership is dynamically updated via pidfs_update_owner()
-> which is called from the getattr() and permission() callbacks. It
-> writes
-> the uid/gid directly to the inode via WRITE_ONCE(). This doesn't
-> serialize against inode->i_op->setattr() but since pidfs rejects
-> setattr() this isn't currently an issue. A seqcount-based approach
-> can
-> be used if setattr() support is added in the future [1].
->=20
-> Save the task's credentials and thread group pid inode number at exit
-> time so that ownership and permission checks remain functional after
-> the
-> task has been reaped.
->=20
-> The permission callback updates the inode's ownership via
-> pidfs_update_owner() and then performs standard POSIX permission
-> checking
-> via generic_permission() against the inode's ownership and mode bits
-> (S_IRWXU / 0700).
->=20
-> This is intentionally less strict than ptrace_may_access() because
-> pidfs
-> currently does not allow operating on data that is completely private
-> to
-> the process such as its mm or file descriptors. Additional checks
-> will
-> be needed once that changes.
->=20
-> Link:
-> https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git/log/?h=3Dwork=
-.inode.seqcount
-> =C2=A0[1]
-> Signed-off-by: Christian Brauner <brauner@kernel.org>
-> ---
-> =C2=A0fs/pidfs.c | 116
-> ++++++++++++++++++++++++++++++++++++++++++++++++++++---------
-> =C2=A01 file changed, 100 insertions(+), 16 deletions(-)
->=20
-> diff --git a/fs/pidfs.c b/fs/pidfs.c
-> index 114d2713a79e..2566b69facdd 100644
-> --- a/fs/pidfs.c
-> +++ b/fs/pidfs.c
-> @@ -47,21 +47,30 @@ void pidfs_get_root(struct path *path)
-> =C2=A0}
-> =C2=A0
-> =C2=A0enum pidfs_attr_mask_bits {
-> -	PIDFS_ATTR_BIT_EXIT	=3D 0,
-> -	PIDFS_ATTR_BIT_COREDUMP	=3D 1,
-> +	PIDFS_ATTR_EXIT		=3D (1U << 0),
-> +	PIDFS_ATTR_COREDUMP	=3D (1U << 1),
-> +	PIDFS_ATTR_KTHREAD	=3D (1U << 2),
-> =C2=A0};
-> =C2=A0
-> -struct pidfs_anon_attr {
-> -	unsigned long attr_mask;
-> -	struct /* exit info */ {
-> -		__u64 cgroupid;
-> -		__s32 exit_code;
-> -	};
-> +struct pidfs_exit_attr {
-> +	__u64 cgroupid;
-> +	__s32 exit_code;
-> +	kuid_t exit_uid;
-> +	kgid_t exit_gid;
-> +};
-> +
-> +struct pidfs_coredump_attr {
-> =C2=A0	__u32 coredump_mask;
-> =C2=A0	__u32 coredump_signal;
-> =C2=A0	__u32 coredump_code;
-> =C2=A0};
-> =C2=A0
-> +struct pidfs_anon_attr {
-> +	struct pidfs_exit_attr;
-> +	atomic_t attr_mask;
-> +	struct pidfs_coredump_attr;
-> +};
-> +
-> =C2=A0static struct rhashtable pidfs_ino_ht;
-> =C2=A0
-> =C2=A0static const struct rhashtable_params pidfs_ino_ht_params =3D {
-> @@ -106,6 +115,9 @@ struct pidfs_attr {
-> =C2=A0	};
-> =C2=A0};
-> =C2=A0
-> +/* pidfs_attr_cachep is SLAB_HWCACHE_ALIGN so stay within 64 bytes.
-> */
-> +static_assert(sizeof(struct pidfs_attr) <=3D 64);
-> +
-> =C2=A0#if BITS_PER_LONG =3D=3D 32
-> =C2=A0
-> =C2=A0static DEFINE_SPINLOCK(pidfs_ino_lock);
-> @@ -409,7 +421,7 @@ static long pidfd_info(struct file *file,
-> unsigned int cmd, unsigned long arg)
-> =C2=A0		smp_rmb(); /* pairs with smp_mb__after_atomic() in
-> pidfs_exit() */
-> =C2=A0
-> =C2=A0	if (mask & PIDFD_INFO_EXIT) {
-> -		if (test_bit(PIDFS_ATTR_BIT_EXIT, &attr->attr_mask))
-> {
-> +		if (atomic_read(&attr->attr_mask) & PIDFS_ATTR_EXIT)
-> {
-> =C2=A0			smp_rmb();
-> =C2=A0			kinfo.mask |=3D PIDFD_INFO_EXIT;
-> =C2=A0#ifdef CONFIG_CGROUPS
-> @@ -421,7 +433,7 @@ static long pidfd_info(struct file *file,
-> unsigned int cmd, unsigned long arg)
-> =C2=A0	}
-> =C2=A0
-> =C2=A0	if (mask & PIDFD_INFO_COREDUMP) {
-> -		if (test_bit(PIDFS_ATTR_BIT_COREDUMP, &attr-
-> >attr_mask)) {
-> +		if (atomic_read(&attr->attr_mask) &
-> PIDFS_ATTR_COREDUMP) {
-> =C2=A0			smp_rmb();
-> =C2=A0			kinfo.mask |=3D PIDFD_INFO_COREDUMP |
-> PIDFD_INFO_COREDUMP_SIGNAL | PIDFD_INFO_COREDUMP_CODE;
-> =C2=A0			kinfo.coredump_mask =3D attr->coredump_mask;
-> @@ -784,6 +796,8 @@ void pidfs_exit(struct task_struct *tsk)
-> =C2=A0{
-> =C2=A0	struct pid *pid =3D task_pid(tsk);
-> =C2=A0	struct pidfs_attr *attr;
-> +	const struct cred *cred;
-> +	unsigned int mask;
-> =C2=A0#ifdef CONFIG_CGROUPS
-> =C2=A0	struct cgroup *cgrp;
-> =C2=A0#endif
-> @@ -813,17 +827,23 @@ void pidfs_exit(struct task_struct *tsk)
-> =C2=A0	 * is put
-> =C2=A0	 */
-> =C2=A0
-> -#ifdef CONFIG_CGROUPS
-> =C2=A0	rcu_read_lock();
-> +#ifdef CONFIG_CGROUPS
-> =C2=A0	cgrp =3D task_dfl_cgroup(tsk);
-> =C2=A0	attr->cgroupid =3D cgroup_id(cgrp);
-> -	rcu_read_unlock();
-> =C2=A0#endif
-> +	cred =3D __task_cred(tsk);
-> +	attr->exit_uid =3D cred->uid;
-> +	attr->exit_gid =3D cred->gid;
-> +	rcu_read_unlock();
-> =C2=A0	attr->exit_code =3D tsk->exit_code;
-> =C2=A0
-> =C2=A0	/* Ensure that PIDFD_GET_INFO sees either all or nothing. */
-> =C2=A0	smp_wmb();
-> -	set_bit(PIDFS_ATTR_BIT_EXIT, &attr->attr_mask);
-> +	mask =3D PIDFS_ATTR_EXIT;
-> +	if (unlikely(tsk->flags & PF_KTHREAD))
-> +		mask |=3D PIDFS_ATTR_KTHREAD;
-> +	atomic_or(mask, &attr->attr_mask);
-> =C2=A0	/*
-> =C2=A0	 * Whoever sees that the task is unhashed must see the bit,
-> see
-> =C2=A0	 * pidfd_info(). Taking tasklist_lock does not order the two
-> stores.
-> @@ -851,7 +871,7 @@ static void pidfs_coredump_pid(struct pid *pid,
-> =C2=A0	attr->coredump_signal =3D cprm->siginfo->si_signo;
-> =C2=A0	attr->coredump_code =3D cprm->siginfo->si_code;
-> =C2=A0	smp_wmb();
-> -	set_bit(PIDFS_ATTR_BIT_COREDUMP, &attr->attr_mask);
-> +	atomic_or(PIDFS_ATTR_COREDUMP, &attr->attr_mask);
-> =C2=A0}
-> =C2=A0
-> =C2=A0void pidfs_coredump(const struct coredump_params *cprm)
-> @@ -864,6 +884,50 @@ void pidfs_coredump(const struct coredump_params
-> *cprm)
-> =C2=A0
-> =C2=A0static struct vfsmount *pidfs_mnt __ro_after_init;
-> =C2=A0
-> +static int pidfs_update_owner(struct inode *inode)
-> +{
-> +	struct pid *pid =3D inode->i_private;
-> +	struct task_struct *task;
-> +	struct pidfs_attr *attr;
-> +	const struct cred *cred;
-> +	unsigned int mask;
-> +
-> +	VFS_WARN_ON_ONCE(!pid);
-> +
-> +	attr =3D READ_ONCE(pid->attr);
-> +	VFS_WARN_ON_ONCE(!attr);
-> +
-> +	guard(rcu)();
-> +	task =3D pid_task(pid, PIDTYPE_PID);
-> +	if (task) {
-> +		/* Kernel threads don't have an owner. */
-> +		if (unlikely(task->flags & PF_KTHREAD))
-> +			return -EPERM;
-> +		cred =3D __task_cred(task);
-> +		WRITE_ONCE(inode->i_uid, cred->uid);
-> +		WRITE_ONCE(inode->i_gid, cred->gid);
-> +		return 0;
-> +	}
-> +
-> +	/*
-> +	 * During copy_process() with CLONE_PIDFD the task hasn't
-> been
-> +	 * attached to the pid yet so pid_task() returns NULL and
-> there's
-> +	 * no exit information as the task obviously hasn't exited.
-> If
-> +	 * copy_process() fails it never will be. Nobody owns the
-> inode
-> +	 * then.
-> +	 */
-> +	smp_rmb(); /* pairs with smp_mb__after_atomic() in
-> pidfs_exit() */
-> +	mask =3D atomic_read(&attr->attr_mask);
-> +	if (!(mask & PIDFS_ATTR_EXIT))
-> +		return -ESRCH;
-> +	if (unlikely(mask & PIDFS_ATTR_KTHREAD))
-> +		return -EPERM;
-> +	smp_rmb(); /* pairs with smp_wmb() in pidfs_exit() */
-> +	WRITE_ONCE(inode->i_uid, attr->exit_uid);
-> +	WRITE_ONCE(inode->i_gid, attr->exit_gid);
-> +	return 0;
-> +}
-> +
-> =C2=A0/*
-> =C2=A0 * The vfs falls back to simple_setattr() if i_op->setattr() isn't
-> =C2=A0 * implemented. Let's reject it completely until we have a clean
-> @@ -879,6 +943,9 @@ static int pidfs_getattr(const struct mnt_idmap
-> *idmap, const struct path *path,
-> =C2=A0			 struct kstat *stat, u32 request_mask,
-> =C2=A0			 unsigned int query_flags)
-> =C2=A0{
-> +	struct inode *inode =3D d_inode(path->dentry);
-> +
-> +	pidfs_update_owner(inode);
-> =C2=A0	return anon_inode_getattr(idmap, path, stat, request_mask,
-> query_flags);
-> =C2=A0}
-> =C2=A0
-> @@ -890,10 +957,22 @@ static ssize_t pidfs_listxattr(struct dentry
-> *dentry, char *buf, size_t size)
-> =C2=A0	return simple_xattr_list(inode, &pid->attr->xattrs, buf,
-> size);
-> =C2=A0}
->=20
+With F_SETDELEG the owner of a file can make unlink(), rename(),
+chmod() and chown() of it hang: remove the delegation when it is
+recalled and set it again right away. The new delegation was never
+broken, so __break_lease() keeps waiting for it. nfsd already keeps
+recently recalled delegations in a bloom filter, but that filter is
+private to nfsd.
 
-Hi Christian,
+Move nfsd's filter to fs/locks.c and use it for both nfsd and
+F_SETDELEG, with one pair of filters per superblock. When a delegation
+being broken is removed, record its key; refuse a new delegation while
+its key is in the filter. Refuse changes to an existing delegation once
+an unlock is pending. The record and lookup for the local lease path
+are serialized by the inode's flc_lock.
 
-> =C2=A0
-> +static int pidfs_permission(const struct mnt_idmap *idmap, struct
-> inode *inode,
-> +			=C2=A0=C2=A0=C2=A0 int mask)
-> +{
-> +	int ret;
-> +
-> +	ret =3D pidfs_update_owner(inode);
-> +	if (ret)
-> +		return ret;
-> +	return generic_permission(&nop_mnt_idmap, inode, mask);
+Changes in v6:
+- key the filters on a hash of the filehandle that exportfs_encode_fid()
+  returns, and of the inode number and i_generation only if it returns
+  none, so files in btrfs snapshots no longer share a key (Tianyi, Jeff)
+- compute the key only where sleeping is allowed and keep the hash in
+  nfs4_file and in a new file_lease field, fl_deleg_hash (Jeff)
+- FILE_LOCKING selects EXPORTFS
+- keep the filters per superblock, so that filling them on one
+  filesystem no longer refuses delegations on the others (Jeff)
+- inode_set_generation() also gives the delegations on the inode the new
+  key, and carries a blocked key over when the inode has no lock context
+- check the filter after leases_enable, so F_SETDELEG still fails with
+  -EINVAL when leases are disabled
+- say in patch 3 that F_SETDELEG now fails with -EAGAIN for 30 to 60
+  seconds after a recall
+- delegation_blocked() takes the key along with the inode
+- Link to v5: https://lore.kernel.org/r/20261215081231.96219-1-dennylin0707@gmail.com
 
-I really like the idea of this series, but what worries me is that
-we start using CAP_DAC_{OVERRIDE, READ_SEARCH} caps basically, against
-process object.
+Changes in v5:
+- move nfsd's bloom filter into fs/locks.c and share it with
+  F_SETDELEG (Jeff)
+- drop the lease manager of its own for F_SETDELEG and check the
+  filter in generic_add_lease() for every delegation (Jeff)
+- use an inode-based key for both callers and carry a blocked key across
+  ext2/ext4 SETVERSION changes
+- age the filters by elapsed time
+- refuse changes to a delegation pending unlock
+- move the refusal trace into the shared lookup so nfsd refusals are
+  counted too
+- make the shared filters 1024 bits; nfsd's were 256
+- no Cc: stable any more, see below
+- new subject, was "filelock: don't hand out a delegation that was just
+  recalled"
+- Link to v4: https://lore.kernel.org/r/20261210234108.29596-1-dennylin0707@gmail.com
 
-For IPC namespace, for example, we have CAP_IPC_OWNER (allows to bypass
-uid/gid-based checks).
+Changes in v4:
+- note the inode again when a recalled delegation is given up or times
+  out, and block for two to four lease break times, as the breaker can
+  still be waiting after one to two
+- keep the time the filters were last swapped, like nfsd, instead of
+  dividing the time by lease-break-time, so that a change of
+  lease-break-time only changes how long they are kept
+- don't take the lock when the filters are empty, like nfsd
+- hash s_dev instead of the super_block pointer
+- Link to v3: https://lore.kernel.org/r/20261209122806.87651-1-dennylin0707@gmail.com
 
-On procfs, we sometimes rely on ptrace_may_access() checks and it in
-turns depends on CAP_SYS_PTRACE (also, allows to bypass uid/gid-based
-checks).
+Changes in v3:
+- block new delegations after a recall in a lease manager of their own
+  for F_SETDELEG, like nfsd, instead of in __break_lease() and
+  generic_add_lease() (Jeff)
+- block for one to two lease break times (Jeff)
+- add a tracepoint for refused delegations (Jeff)
+- __break_lease(), try_break_deleg(), struct delegated_inode,
+  struct file_lock_context and the trace flags are not changed any more
+- new subject, was "filelock: don't hand out a delegation that is being
+  recalled"
+- Link to v2: https://lore.kernel.org/r/20261204024948.26010-1-dennylin0707@gmail.com
 
-I'm not against this, but just want to make sure that we thought about
-this. ;-)
+Changes in v2:
+- don't lift the block early, set it only once a breaker waits again
+- break the leases that are set while __break_lease() is waiting
+- Link to v1: https://lore.kernel.org/r/20261116061502.44674-1-dennylin0707@gmail.com
 
-Kind regards,
-Alex
+nfsd's key changes from a hash of its knfsd_fh to a hash of the
+filehandle that exportfs_encode_fid() returns for the inode. That one
+depends neither on the export nor on the parent directory, so nfsd and
+F_SETDELEG get the same key for an inode, and the knfsd filehandles of
+one inode share it. Like the knfsd_fh, it tells files in btrfs snapshots
+apart. Encoding may sleep, so nfsd computes the key before taking
+inode->i_lock and generic_add_lease() before taking flc_lock.
 
-> +}
-> +
-> =C2=A0static const struct inode_operations pidfs_inode_operations =3D {
-> =C2=A0	.getattr	=3D pidfs_getattr,
-> =C2=A0	.setattr	=3D pidfs_setattr,
-> =C2=A0	.listxattr	=3D pidfs_listxattr,
-> +	.permission	=3D pidfs_permission,
-> =C2=A0};
-> =C2=A0
-> =C2=A0static void pidfs_evict_inode(struct inode *inode)
-> @@ -952,7 +1031,10 @@ static struct pid *pidfs_ino_get_pid(u64 ino)
-> =C2=A0	attr =3D READ_ONCE(pid->attr);
-> =C2=A0	if (IS_ERR_OR_NULL(attr))
-> =C2=A0		return NULL;
-> -	if (test_bit(PIDFS_ATTR_BIT_EXIT, &attr->attr_mask))
-> +	if (atomic_read(&attr->attr_mask) & PIDFS_ATTR_EXIT)
-> +		return NULL;
-> +	/* Not attached yet, e.g., during copy_process() with
-> CLONE_PIDFD. */
-> +	if (!pid_has_task(pid, PIDTYPE_PID))
-> =C2=A0		return NULL;
-> =C2=A0	/* Within our pid namespace hierarchy? */
-> =C2=A0	if (pid_vnr(pid) =3D=3D 0)
-> @@ -1136,7 +1218,8 @@ static struct dentry *pidfs_stash_dentry(struct
-> dentry **stashed,
-> =C2=A0					 struct dentry *dentry)
-> =C2=A0{
-> =C2=A0	int ret;
-> -	struct pid *pid =3D d_inode(dentry)->i_private;
-> +	struct inode *inode =3D d_inode(dentry);
-> +	struct pid *pid =3D inode->i_private;
-> =C2=A0
-> =C2=A0	VFS_WARN_ON_ONCE(stashed !=3D &pid->stashed);
-> =C2=A0
-> @@ -1144,6 +1227,7 @@ static struct dentry *pidfs_stash_dentry(struct
-> dentry **stashed,
-> =C2=A0	if (ret)
-> =C2=A0		return ERR_PTR(ret);
-> =C2=A0
-> +	pidfs_update_owner(inode);
-> =C2=A0	return stash_dentry(stashed, dentry);
-> =C2=A0}
-> =C2=A0
+The key is only as precise as the filesystem's filehandle. Filesystems
+without export operations, such as cifs and exfat, and handles larger
+than MAX_HANDLE_SZ get the inode number and i_generation, as in v5. A
+filesystem that fails to encode a handle only some of the time, as
+overlayfs can when an allocation fails, gives that inode two keys, and
+a request under the other key is not refused, as before this series.
+
+The owner can change i_generation with FS_IOC_SETVERSION on ext2, or
+on ext4 without metadata_csum, and the filehandle contains it. The
+SETVERSION paths go through inode_set_generation(), which gives the
+delegations on the inode the new key and records the new key if the old
+one is blocked. A real generation change starts the 30 to 60 seconds
+again; setting the same value does not.
+
+A recall that nfsd starts on its own, without a VFS break, records the
+key kept in nfs4_file, which is still the one from before a generation
+change, so a request under the new generation can miss it. The previous
+knfsd_fh key contained i_generation as well and had the same boundary.
+When a delegation is removed after a VFS break, lease_modify() records
+the key kept in its file_lease, which follows the generation.
+
+Patch 9 enlarges each filter from 256 to 1024 bits to reduce false
+positives with both callers adding entries. Patch 10 gives each
+superblock its own filters; they are allocated the first time a
+delegation is requested on the superblock or nfsd hashes an nfs4_file
+for one of its files, and nfsd holds a reference to them for its recall
+callback. The filters remain approximate, and the users of one
+filesystem can still fill its filters with repeated recalls.
+
+Nothing is marked for stable: the fix needs patch 1, which is larger
+than the stable rules allow. A backport would need patches 1 to 4 and
+6 to 8.
+
+The delegation tests in xfstests (src/locktest.c, generic/786 and
+generic/787) set a delegation again on the same inode right after a
+recall and fail with this. I will send a change for locktest that gives
+each of those tests a new file and retries F_SETDELEG for a while when
+it gets EAGAIN, since an unrelated inode can now hit the filter too.
+
+The series is based on nfsd-testing, because "NFSD: Report
+WND4_CONTENTION for a recently recalled file" changes the line that
+patches 1 and 5 touch in __alloc_init_deleg(). On mainline, only that
+line of context differs.
+
+Hungyu Lin (10):
+  filelock: move nfsd's delegation bloom filters into file locking
+  filelock: age delegation bloom filters by elapsed time
+  filelock: block new delegations after a recalled one is removed
+  filelock: reject changes to delegations pending unlock
+  filelock: trace delegation grants blocked by the bloom filter
+  filelock: add inode_set_generation() helper
+  ext2: use inode_set_generation() for EXT2_IOC_SETVERSION
+  ext4: use inode_set_generation() for EXT4_IOC_SETVERSION
+  filelock: enlarge the shared delegation bloom filters
+  filelock: keep the delegation bloom filters per superblock
+
+ fs/Kconfig                      |   1 +
+ fs/ext2/ioctl.c                 |   3 +-
+ fs/ext4/ioctl.c                 |   3 +-
+ fs/locks.c                      | 267 ++++++++++++++++++++++++++++++++
+ fs/nfsd/nfs4state.c             |  98 ++----------
+ fs/nfsd/state.h                 |   2 +
+ fs/super.c                      |   2 +
+ include/linux/filelock.h        |  41 +++++
+ include/linux/fs/super_types.h  |   4 +
+ include/trace/events/filelock.h |  20 +++
+ 10 files changed, 357 insertions(+), 84 deletions(-)
+
+
+base-commit: b333863075709f5f14764c4cbd580a6873f74619
+-- 
+2.43.0
+
