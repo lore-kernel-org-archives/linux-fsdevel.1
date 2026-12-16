@@ -1,111 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435019;
-	b=vd4vDTgrlCd10qpgX+k/9WXAUfKBq5JRJMHpTDR0CYqtLt6Bfxr1gN2smP3ioT07ikIS
-	 8bd37meyhIadDUWzq7CPw+FV2bqTPPxIA1D6pTooFJ9AXBOXVD4qMGMecgfy+k5fndniP
-	 zFagpZ3J70q/oiEvz38dhn4BQSdb6xD0TOc2hK3O7xYju46wASw21Lx8XguWJFTS7lvir
-	 LVBUG6rrDQWsDdkV/QYfdnwxLp80zD+/UhQp5VLe+a2j9Zq3cHVtweDt56+TFa81VVvx3
-	 i/R/zEYyY1H+QCFqlZrLkM/fhnq061q1kSHWwTgae6OkvpPwtrbn4qrc8Hl4G3iQlUQ==
+	t=1797435453;
+	b=FbSznNph/wZSiBpfw8QTCfqJfe9L45QvU4Htj0bcn4/uu8P7EpP0s9s+lImt17Kj4Qel
+	 jSJO2e8yUamSkLNLNfhloyiUsCMmhbuSP2N9ohIy80c2lEHiBnQmB8B0DkPV4pXaMI/kV
+	 Tqx4Cq4v2oYZgosOn3gbi+f4swO+NFW1qQZphMHfvpmhFXEveRhG8MoKyqlXxBAN6eefk
+	 O3W8iWCEc6Jt/WQtO4pCRB8CpgPnxYsbKMLFanunocODBcsH1PyyMobFPbnkCoMthtvAH
+	 1ZdIvjs9PIoIk1JuQsxVP18sufWopkuS83FRYXhwBEGDqmNuNQcQKGq+4ggczAHX4mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435019;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435453;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
-	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=OAPjMpVbmmRZxVyjotaEK3CkSy9SLIBW0dPHvafM1OY=;
-	b=vHg4SXnFD9LYX/Z4+dMWC/Q/nAQ+ksOV1XwKgPXVLjP6kdhaSxMQc/vqQZFiKV4to0Px
-	 zqLSXxScbCQTI8qcNc2dXhhAjL+PkVZZH0A1L2V/2CuJK+aJ1Pvd2kMdkj4kNRLmk2PiH
-	 Mg17DRzXgNaKSMZgCbJv+sx4/DLsTVozi8kE9LcJEuaW84dJhGaYhyTDPALBXdQJFwnMA
-	 hlC54zfLeHW3i8yg1IBU+sC2AaYi6B6VaWHnyAvqWMy/Di9PNr4MW31kRMIcof9daxqIl
-	 8KP0SgillXkhYD3lMiqufnmrcuEevBWfNB3OneWFndKX6KBFzUjQigiq4ZhD06C2PEA==
+	 In-Reply-To:X-Scanned-By;
+	bh=cUqvx2m0F7lZNd2ArWWgtmObGwAGo0NMq6itk37QVPg=;
+	b=QfmI4RdfSJX+93MiJjyS7uEs+UVMrUyj9huOJGoOwAw/9eDrIzw+Hvb/l15Rcg7cRmEZ
+	 tVRz9eqXtsujzTfykIcEL2yWptTId75kjyTZTontSvzGEV1GgYcqry4ffs0d8nwaOkfRu
+	 2qAmwdJ4gtclYOlh0cTsfIVH9moiuV5qKMVfQ3mPD7uXXu68Xr8NWEkXZEYCxhuCKXND0
+	 9sng0VIU3GwllmI4GYZX2KhJdg1O2KrukegsEV9UETznukhC5ZqqUzm8sEtYntKpDExzZ
+	 RY7oDq+MzXZltkzk7YWfjqgAsorkQv2rKVrkBW8IR9htWMN3cr60xynXdB9y9SWf2Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=2PiF3BZK;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9DFLM4c8;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=2PiF3BZK;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9DFLM4c8;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TWtsd91o;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E0FE606A327;
-	Wed, 16 Dec 2026 15:30:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E0FE606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C5DF606A320
+	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 15:37:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C5DF606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=2PiF3BZK;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9DFLM4c8;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=2PiF3BZK;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9DFLM4c8
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TWtsd91o
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797435452;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=cUqvx2m0F7lZNd2ArWWgtmObGwAGo0NMq6itk37QVPg=;
+	b=TWtsd91og213L5N/KR29Z7yDhlGp4Yq+Cx93LMdvAticaQeQMpug31gy5tj5igdn0aYhsr
+	UCg6+xI97pwlVZB08SgfQG6jq7KBkLkgaNDMvWCASRwtLcUBCV521dGu4fmdFFO77k3KTU
+	uID8stlsz8XzIndNqlwYGu5kaUt0iRw=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-383-xqScmiqLOdy0qwkvPnXzpg-1; Wed,
+ 16 Dec 2026 15:37:29 +0000
+X-MC-Unique: xqScmiqLOdy0qwkvPnXzpg-1
+X-Mimecast-MFC-AGG-ID: xqScmiqLOdy0qwkvPnXzpg_1797435448
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 6DE6322593;
-	Wed, 16 Dec 2026 15:30:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797435016; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OAPjMpVbmmRZxVyjotaEK3CkSy9SLIBW0dPHvafM1OY=;
-	b=2PiF3BZK+toRR1KH/RPS5yLr3ttug+wY7jNda2AVP995d1XtZkKAsEyNjUAvNfMHiTdtDg
-	0ut/v3uoc6uBes5KiVq0xnJkZ3mnPkijDx9yRGnFLb3HHiOD3H3h5pZRYkVAOh+1VRecAv
-	wuCKNy8Ieaywn+W1qdrC7DhZRg+ksEg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797435016;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OAPjMpVbmmRZxVyjotaEK3CkSy9SLIBW0dPHvafM1OY=;
-	b=9DFLM4c87zx42H9fjtK//2uGaYTkk/pce+whUywR79mB4hCLtvHuJ83cGLPyBRaO/lbZg2
-	ISlr5i2xKfUTVoDw==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=2PiF3BZK;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=9DFLM4c8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797435016; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OAPjMpVbmmRZxVyjotaEK3CkSy9SLIBW0dPHvafM1OY=;
-	b=2PiF3BZK+toRR1KH/RPS5yLr3ttug+wY7jNda2AVP995d1XtZkKAsEyNjUAvNfMHiTdtDg
-	0ut/v3uoc6uBes5KiVq0xnJkZ3mnPkijDx9yRGnFLb3HHiOD3H3h5pZRYkVAOh+1VRecAv
-	wuCKNy8Ieaywn+W1qdrC7DhZRg+ksEg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797435016;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OAPjMpVbmmRZxVyjotaEK3CkSy9SLIBW0dPHvafM1OY=;
-	b=9DFLM4c87zx42H9fjtK//2uGaYTkk/pce+whUywR79mB4hCLtvHuJ83cGLPyBRaO/lbZg2
-	ISlr5i2xKfUTVoDw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 504AB13408;
-	Wed, 16 Dec 2026 15:30:15 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 87meEoeuIms5YwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 16 Dec 2026 15:30:15 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id EC8D513D9D0; Wed, 16 Dec 2026 16:30:14 +0100 (CET)
-Date: Wed, 16 Dec 2026 16:30:14 +0100
-From: Jan Kara <jack@suse.cz>
-To: Christian Brauner <brauner@kernel.org>
-Cc: linux-fsdevel@vger.kernel.org, Christoph Hellwig <hch@lst.de>, 
-	Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Amir Goldstein <amir73il@gmail.com>, Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
-	linux-nfs@vger.kernel.org, linux-block@vger.kernel.org, linux-mm@kvack.org, 
-	Linus Torvalds <torvalds@linux-foundation.org>
-Subject: Re: [PATCH 2/6] nfs: don't use FMODE_EXEC
-Message-ID: <b6vouxlllbg3ggmqymcjtza3u73pdarj3iycdpaatuivydmf4c@22mnwq5c3rkg>
-References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
- <20261214-work-fmode-cleanups-v1-2-5ca8e0129dc6@kernel.org>
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 443051800365;
+	Wed, 16 Dec 2026 15:37:28 +0000 (UTC)
+Received: from bfoster (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D5B531800257;
+	Wed, 16 Dec 2026 15:37:26 +0000 (UTC)
+Date: Wed, 16 Dec 2026 10:37:24 -0500
+From: Brian Foster <bfoster@redhat.com>
+To: Christoph Hellwig <hch@lst.de>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Carlos Maiolino <cem@kernel.org>,
+	Joanne Koong <joannelkoong@gmail.com>, linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: Re: always initialize ioends in the core iomap code v3
+Message-ID: <ayKwNHlGgpl4iKi-@bfoster>
+References: <20261216061820.783762-1-hch@lst.de>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -117,75 +80,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214-work-fmode-cleanups-v1-2-5ca8e0129dc6@kernel.org>
-X-Rspamd-Queue-Id: 6DE6322593
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	ARC_NA(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	RCPT_COUNT_TWELVE(0.00)[12];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_TLS_LAST(0.00)[];
-	FREEMAIL_CC(0.00)[vger.kernel.org,lst.de,suse.cz,zeniv.linux.org.uk,gmail.com,kernel.org,kvack.org,linux-foundation.org];
-	TO_DN_SOME(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DWL_DNSWL_BLOCKED(0.00)[suse.cz:dkim];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,suse.cz:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email]
-X-Spam-Level: 
-X-Spam-Score: -13.01
+In-Reply-To: <20261216061820.783762-1-hch@lst.de>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-On Mon 14-12-26 23:56:06, Christian Brauner wrote:
-> FMODE_EXEC is never set in file->f_mode. The only place the bit is ever
-> raised is in the open flags as __FMODE_EXEC. NFS copies it from the open
-> flags into nfs_open_context->mode and tests it there. So NFS is the only
-> user of FMODE_EXEC as an fmode_t value and we can't reuse the bit for
-> something else as long as it does that.
+On Wed, Dec 16, 2026 at 07:18:12AM +0100, Christoph Hellwig wrote:
+> Hi all,
 > 
-> Add NFS_FMODE_EXEC for nfs_open_context->mode. It uses the same value as
-> FMODE_EXEC so nothing changes. That includes the trace output. The trace
-> events that print nfs_open_context->mode use a new NFS specific helper
-> that knows about NFS_FMODE_EXEC and the generic helper doesn't print the
-> exec bit anymore as it's never set in f_mode.
+> this series moves initialization of optional ioends from file systems
+> code (currently only XFS) into the core iomap code.  This prepares
+> for supporting file data checksums in iomap which will be implemented
+> in XFS soon, but I think it also generally improves the architecture
+> by having a more clear layering.
 > 
-> No functional changes.
+> Changes since v2:
+>  - trivial rebase to vfs iomap-7.5
 > 
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-...
-> --- a/include/linux/nfs_fs.h
-> +++ b/include/linux/nfs_fs.h
-> @@ -103,6 +103,8 @@ struct nfs_open_context {
->  	struct rpc_cred __rcu *ll_cred;	/* low-level cred - use to check for expiry */
->  	struct nfs4_state *state;
->  	fmode_t mode;
-> +/* Opened by execve(); private to NFS, never set in file->f_mode */
-> +#define NFS_FMODE_EXEC		((__force fmode_t)(1 << 5))
+> Changes since v1:
+>  - send out based on linux-next as both mainline and the vfs iomap-7.5
+>    branch miss critical dependencies
+> 
 
-What if we just used __FMODE_EXEC here? Because that's what fs/exec.c uses
-and what we have to match... Otherwise the patch looks good so feel free to
-add:
+Looks reasonable to me:
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+Reviewed-by: Brian Foster <bfoster@redhat.com>
 
-								Honza
+> Diffstat:
+>  fs/iomap/bio.c         |    3 +--
+>  fs/iomap/buffered-io.c |   19 +++++++++++++++----
+>  fs/iomap/direct-io.c   |   13 ++++++++++---
+>  fs/iomap/internal.h    |    5 +++++
+>  fs/iomap/ioend.c       |    1 -
+>  fs/xfs/xfs_aops.c      |    5 ++---
+>  fs/xfs/xfs_file.c      |   10 ++++------
+>  fs/xfs/xfs_ioend.c     |   14 +++++---------
+>  fs/xfs/xfs_ioend.h     |    3 +--
+>  include/linux/iomap.h  |   22 ++++++++++++++++++++--
+>  10 files changed, 63 insertions(+), 32 deletions(-)
+> 
 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
