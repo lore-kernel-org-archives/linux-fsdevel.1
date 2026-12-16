@@ -1,103 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421543;
-	b=joB3Djr3phE+t5zx2mVFyIESpP/mebVHhhP4KLO5SJn8BGPN7P6syYVl7RtMAJLP9by1
-	 gxSqJ1og51aTWgsN44UeY+tgZYWP6j0xIjpqJBOIFCtPP0ytxNCCiYu2tXuGONAkIV+5S
-	 qjfDFAQ9vXvaTY+GbvU8lq53Y92vP0srg3yFI6GHcn2wxk/M8JE8Hx/D/TyzAIyaPGmti
-	 07lKF5pGJGwYaP7fJu6oEBHROxPYHh7WTT8VN9rV6cKX/Bfe8Ptm95gIpaQclWNPYzqS4
-	 aAtOtIpykDCEOPpFGIW8sAQPkc+T5R5zwKPTpNOGT53ys49SVWgWKQLYePyGwyZeW9w==
+	t=1797423029;
+	b=TH3SzgxqQ1tpAseY1owW+HoFnAkCr1zUUxsxtb4aniluN0KS6mQiXpRj2U2KN2Ce+BFy
+	 rPRg6P7BFCHWv5LgRM9L5AMn6TZ2qbudBaWJszjfWL4lnRqGVEVFQShcQ8/XGJzy0azfv
+	 E6o8K8HjADQlALQvqVSu8ukOxZzSHBp1dj67HUvl4AeZJwbMU9t1RXlzraJNMhT9O94u5
+	 kuJr+Lr6J6uTjtpbXvpoSRBUrKkLfoYsXQZ0OJU+RgClJFMsrmNo+66FJuHc5c/eGY+Jx
+	 Zrjn6RCGL9m6pgb8j39/ctWROjjt9IXy7wmlWGy1GJhlsCg39Na0Pd9tFlVBYhMlvPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423029;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=6hAy/VuHvMar5yonYCfkQXYYmrvrPeEgfNgL60R4ZFY=;
-	b=oQTy1EzPOPFfQb+8+R3yyr94XJ/YvU/3Qq1ps4GdgVKcoH1hM+aVxR8eS7IGHEjn9hW2
-	 LTeKzFFJzmK75K83ZMMIRi5bRb+UVgVa4vXNFLi6r0VypH8qIEo4FgwuYrLE41UmaY19Y
-	 Ce733XuoaIxP+0kFL+9XBYROfQK3WWus884BOOY4hsXUjG6c44YYnKaJVH4aFMgVWswoP
-	 j/eYYH/jw3Sh+FWwJxek6ABA6vEBlAuy/Ds+s1T7NVu7cDrhB3+cMHN0wgDk2bzUiJlwp
-	 VkQU+6z1/0k8SP+PqA1UJCesI4WIxd00OvaAhx5ECW4GCGU7a7Kj6/oMcFAwDUyua7g==
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=aOJJ8E/Q+L5xBPikuAc35emdKVskPI7hR1B4UW14T7Y=;
+	b=GZSfWAu+Y/Mv1/Lp+o63F9O3Nk6XjFMuXt3wHfEdjp9Iwpu1sL8RTQfFHCbFin6q8ccD
+	 LsuDM5B2tlvM0jdVQ/lEl0Bqq/EfBsohxKs7FDBv+eyzm66EEgl/s5Y1U/4g0fsiHf7Qm
+	 akowOdt+Wv9VmJqJAR2pMafjCKVCEPitVaN5zRz8YLRH66gFG62XFXqMuiIxUod43ysq9
+	 wRRzLIZ0Ll/lWqPut5zSJdTgO7TGZwd4tHuZ0eWIwFpnrCKaNo2s1PcHLrDFy/XMvctv2
+	 rseSGT7s9Qjyakiz17Aukff5bt9MYjaupHqFU3ThWxNZ4l2zj9cTIm/+y6+QL07QUrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TjlFQhC+;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0XvCmwup;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE407606A31D
-	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 11:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE407606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6C9606A32D
+	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 12:10:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD6C9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TjlFQhC+
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1303151f8f.0
-        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 03:45:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0XvCmwup
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so1101960b3a.1
+        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 04:10:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797421540; x=1798026340; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=6hAy/VuHvMar5yonYCfkQXYYmrvrPeEgfNgL60R4ZFY=;
-        b=TjlFQhC+Ifshf5jYX4RYHsxnfnaC15YKlD9OXEZ4QULEALd/TFEYGZu/hvIMS+VO7v
-         6Xk9KowVk5Y6QJuJq7m74PqI852/7HLARQ8VFYL7XLbbCwkREpCl9ahHCgud3H91V0Sa
-         S0qN27DckOZSgW55uQYc4Y+Fqx3xATpsWHou5LWPrMwleYFevGVen/ZX+1PFXTozw799
-         e07SoAaaXTWqtSJttIKfquWhw0vDqD9PJQJXF2j3iRYBBm8U+IT1uW0+IeyWAYxzaLiL
-         flFJtbsHtTYaenR5LfiMLTK2tZxX1hNGTC5JnG75PNxDYKmUSas7Y91aEf4IVg3uvcG6
-         FF6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797421540; x=1798026340;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797423028; x=1798027828; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6hAy/VuHvMar5yonYCfkQXYYmrvrPeEgfNgL60R4ZFY=;
-        b=kQ+fOA07j7e/WvtkGAWg0mm3Z4NpUb28L5urNlA1Qj82/892qrXfk9v8gfE+97+u8+
-         veKaibw1ok5pFK53GJCF1URsp+W7uswVhjKWaO5/4e1QR6dvK3HruMrjwTKC99g2ge1w
-         CnaEmDSSIoJ3rBaNOs7B/jrKkat1v0Lq/l03CY5RaW4SvC2kEoJMfP+b3gtrPkI04dLj
-         gjhUwsVMFLnm3pE60Gjxhe1YEHWMn/qyCFMiXXNl7v//D3NS9NBi9gisXWoeH5/Glx+s
-         cLcTMFTxqGQsc57RCiFtqu/iJAfsf8Vm9hiY9hyBn0gCqnNl8cVDCyO4zr6X80QUse8N
-         y2fg==
-X-Forwarded-Encrypted: i=1; AL+hErFTNVJeZVfW+2kPy9j/DPd8n4R1Uh1mbic9nt9N/1Y2Sk7eRrjFvWINwWb+Pzbfu72zvCQtbSfFc4jKp7En@vger.kernel.org
-X-Gm-Message-State: AB4q+uGylljlIXLtEJrWHmQXK2ZWzXvXCXhXr72Isb6HERCVZV8xQVav
-	L6XV2qQwHNl/SNKvzuO5Y+mtwIhoS5Wvxe8Oze3szyyL21frhCyJykuR9pArNkx8nf1Yhp/Tkgo
-	hcR1dsPZq
-X-Gm-Gg: AZFdTZfJoP4uyyLbeOxmYKZIgpG7cCjVEocasvLfTGXoZKJ78MsE8H8IptQtOgwtWLy
-	X5XUKDPUzPhmZQEC70k2a3sQmwecDfDbgnC59YH+cahcw5zrmo99AxCMxrPx0UBmEXVLtHFTsYo
-	/ZNE8/Sc72ZF4B5HWgRe0p/oITgVVBikZnYFTnPC8S65ZpG/aee8F2il9tatV+IutwLmHaTT/GF
-	RbYHjJFl5I3nsWv0m0rzP7SJgzECzbaqN3GBqwm00IFwLskByo6ZEZHTt62wvG5DMRP5aeyOT6U
-	uwhAuuar9boGSFHI9ndulo4/8IDNvulnrqN6VD8NpzuGrylYJsl7qxqg+8yNcY7g6qVnisES74m
-	zCb4n2qA+eKDGrs/wV/Xe+V/Vc8xhuRqNmeS8+YwhjE//EZq+Va/Bpiwt1lm/BbI+5kKLBIlmKr
-	n3zJ0GcFoFiY1su76ESExFYelnYnJAwKekjZ32UgEzOFulxgLKqIwfZB9mii+aPlkaP0HIuMePz
-	D5uTQAHy1mGEDyxRlaM5mZrm9tuVY9bpilXccd8yxu8ItHcQNhOT793VibqRuF5k22Oq9PA7ffi
-	spKbv8rK2PldB/bO955NYI5vibe5nMv02OrT977HfpdJ/Ny5UwL5yd2P/EZE+ioCSJMeuCp6u+M
-	6eOSk7M4Q
-X-Received: by 2002:a05:6000:38f:b0:4ea:ee80:7fb1 with SMTP id ffacd0b85a97d-4eaee808109mr2529301f8f.44.1797421537122;
-        Wed, 16 Dec 2026 03:45:37 -0800 (PST)
-Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com. [80.187.74.49])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccc00b5sm5375998f8f.59.2026.12.16.03.45.35
+        bh=aOJJ8E/Q+L5xBPikuAc35emdKVskPI7hR1B4UW14T7Y=;
+        b=0XvCmwupe67z83/OL4o3R1iE34YPdChcgbI7gc3S2j1gs7j5fqO5SNt0Fgw/KxJ04K
+         JCw2C+QMRgwuV46T8FCNYtILZN/jVO6yTzi40f6IWQvngmFFASaSXlROQr8IkpJW0rpD
+         uoqNLgcS4DUij1uN6Jxmobro3goVBdYcM2sXK5Q90pj+BeK8jGfrHIsmUwEKDxmxXPPL
+         exnbFWROPq/YUZ0wkiuu1LvlQgZG0jqBLlkJvBxxPBh/qCGJvnnWnvNj9/l6EK+8YaIg
+         NhM09Yig3+VIdHiiIJutZ8r3Uiyo5GHU6K+8GAqkvmun/qwwzP+cMmz+UFkCKLOxNynL
+         mywQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797423028; x=1798027828;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=aOJJ8E/Q+L5xBPikuAc35emdKVskPI7hR1B4UW14T7Y=;
+        b=vRTESj9mjzcujbGpzEKLEnMq5YKDznfwiZshkZeatnQp87hdlhcfrSbOVb0HvP8Ukh
+         ZcAN4653ENrt1iAdJGIOARyTc37q8zqtWWKg/vd2vXR6XeqPvMp6AqizONLn16NZXzwc
+         L2LVwOh45NMHSll8V4z1q6GV3GSFpr/OK6329bXwjertIQqPlCA8FHlkrkT5fM+PGmjw
+         MkMyGKlsS6PIDTsPttWXfykYpnY4z/MzGtu6hAze04TIN9yBAJW0UPzTFxoYarwFZU4x
+         lCc+cf1t3y8TJLYgbrTxnXETVodyMlu4+KS219XsknUqzIbk83Ei7DhbMiA2JLpqfVlu
+         k+Yw==
+X-Forwarded-Encrypted: i=1; AL+hErFB5RPKqzqDpQ9AsDPCGK4xB6ZYhYAZXvTbYtg76yrdY0ikrYqD2QdBYriM/zYq9Pqh7cnRmyAUL14Jcanl@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFA9VpQntioX2TXlQxvKg/ghM664fFX+PVvDvBZXFqIlePuoDH
+	76bi3HhrVsIPrOGCRWxHnv3Y4wYC4Is++jFRS/1DKEtDAE3ltr9KgwuXy1R02AxRxBE=
+X-Gm-Gg: AZFdTZe/X+ZTfM8D/X61ScbjKsmuwcI5uPOvyunnHu2T3iSRNGrNgmExGVNXqaiNJXG
+	ilIV95cOmNy4G8rlJjAI51dZmnzyNm0jE0rdcGvc9ueOOmIe+MdamMxqCjJGdcGFu2hn5Km1thf
+	1QZI30gtuOzPw70a4RYhyJCfezQPa6C8msehWiLxQ5udwN7EDZ7248hygMscqeyAkgDGJEq0LFa
+	OeJxYqWj84S7IhTx4gqshuxeMGZT7m6jjvHlD6IgrFv8JaJQPeRnkiqe9bLNmuPloBJbEEjJGDH
+	n4zjMzntt/ev6zpF401xOa07fbWj95fNTFtPk63EvaD0bm6nkh/BoejOTaGsF6xuWdnVXirSJ14
+	7Mo2IViviyJzJRoR2nSsL33yxpvHLPJQtkxRryYno4QhpGredEhoNvWfL7QhfT1AhvB8saB56ca
+	0QBksAw7W9uddJmTc8SlmB5di829U6ar29KF+sMcYvd7Yx+6qI5FuB3+Lx8Vd3DzQqSkljbCk3S
+	XI8HUwtO5BZcgzgO5/jbWXT9KjL1m2TeFcPTGMnutdLNoCzghLm7my+soKa7o6rPhsSTiAO3VeF
+	LFZupyZPGqNzka/hfOLDV5m3Ye8Y0VHU7zJ8VwzkCvk8HqM/qam5Jg==
+X-Received: by 2002:a05:6a00:a118:b0:8e9:301c:89d1 with SMTP id d2e1a72fcca58-8f09ee3454fmr1698036b3a.1.1797423027958;
+        Wed, 16 Dec 2026 04:10:27 -0800 (PST)
+Received: from [127.0.0.1] ([2402:8780:100c:3f3b:e1da:93f6:1942:af0a])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1aede0sm5079827b3a.35.2026.12.16.04.10.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:45:36 -0800 (PST)
-Message-ID: <32bdbc6d0c4b199359326124160dab8fe310d320.camel@amutable.com>
-Subject: Re: [PATCH RFC v5 1/9] xattr: retry inserting simple xattrs while
- the hashtable is resized
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
- Jann Horn <jannh@google.com>
-Cc: Alexander Mikhalitsyn <alexander@mihalicyn.com>, Alexander Viro
-	 <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	linux-kernel@vger.kernel.org, Lennart Poettering <lennart@poettering.net>, 
-	stable@vger.kernel.org
-Date: Wed, 16 Dec 2026 12:45:34 +0100
-In-Reply-To: <20261207-work-pidfs-inode-owner-v5-1-0ed934e3fd23@kernel.org>
-References: <20261207-work-pidfs-inode-owner-v5-0-0ed934e3fd23@kernel.org>
-	 <20261207-work-pidfs-inode-owner-v5-1-0ed934e3fd23@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+        Wed, 16 Dec 2026 04:10:27 -0800 (PST)
+From: Wahyu Febri Tamtomo <wahyuzeros@gmail.com>
+To: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org
+Subject: [PATCH] eventpoll: pack struct eventpoll to 192 bytes
+Date: Wed, 16 Dec 2026 20:10:06 +0800
+Message-ID: <20261216121006.23893.0defeb1b@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -107,104 +93,76 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-Mailer: send_lkml_patch.py
 
-On Mon, 2026-12-07 at 15:36 +0100, Christian Brauner wrote:
-> Setting user.* xattrs on sockets fails with EBUSY when enough
-> processes
-> do it at the same time. With 16 processes each setting and removing
-> an
-> xattr on its own socket for 10 seconds fsetxattr() failed in 11 of
-> them:
->=20
-> =C2=A0 task 14 iteration 101445: fsetxattr: Device or resource busy
-> =C2=A0 task 5 iteration 463913: fsetxattr: Device or resource busy
->=20
-> Since commit 1e7cd8a53b72 ("simpe_xattr: use per-sb cache") all
-> simple
-> xattrs of a superblock live in a single hashtable. For sockfs that's
-> one
-> table for all sockets on the system. rhashtable_insert_fast() fails
-> with
-> -EBUSY if it races with a resize of the table. When the table it
-> inserts
-> into is above 100% load it wants to grow it. But if a concurrent
-> removal
-> has brought the table back below 75% by then and another resize is
-> still in progress it gives up. Before the switch to a shared table
-> writers to a table were serialized so the number of elements couldn't
-> change underneath an insertion. Now any user can make other users'
-> setxattr() calls fail. Automatic shrinking makes it a lot more likely
-> as
-> constant insertions and removals keep the table resizing.
->=20
-> The failure is transient. Retry the insertion just like
-> lib/test_rhashtable.c does. All callers can sleep as they allocate
-> the
-> xattr with GFP_KERNEL.
->=20
-> Fixes: 1e7cd8a53b72 ("simpe_xattr: use per-sb cache")
-> Cc: stable@vger.kernel.org=C2=A0# v7.2+
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Commit 18e2bf0edf4d ("eventpoll: Add epoll ioctl for epoll_params")
+added busy_poll_usecs, busy_poll_budget, and prefer_busy_poll at the
+end of struct eventpoll under CONFIG_NET_RX_BUSY_POLL. With a 3-byte
+hole after loop_check_depth before refcount, placing busy_poll_budget
+(2 bytes) and prefer_busy_poll (1 byte) at the tail spills 3 bytes
+into a fourth cacheline and grows struct eventpoll to 200 bytes.
 
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+Move prefer_busy_poll and busy_poll_budget (bool first so u16 stays
+naturally aligned at offset 162) into the 3-byte hole right after
+loop_check_depth under CONFIG_NET_RX_BUSY_POLL. All busy-poll fields
+stay in cacheline 2 (bytes 128..191) alongside refcount without
+touching the mutex/waitqueue or lock/rbtree cachelines.
 
-> ---
-> =C2=A0fs/xattr.c | 22 ++++++++++++++++++----
-> =C2=A01 file changed, 18 insertions(+), 4 deletions(-)
->=20
-> diff --git a/fs/xattr.c b/fs/xattr.c
-> index 0705801a62cc..9e55a1a0bc8b 100644
-> --- a/fs/xattr.c
-> +++ b/fs/xattr.c
-> @@ -1313,6 +1313,22 @@ static const struct rhashtable_params
-> simple_xattr_params =3D {
-> =C2=A0	.automatic_shrinking =3D true,
-> =C2=A0};
-> =C2=A0
-> +/*
-> + * rhashtable_insert_fast() fails with -EBUSY if it races with a
-> resize of
-> + * the table. That's transient so just try again.
-> + */
-> +static int simple_xattr_insert(struct rhashtable *ht, struct
-> simple_xattr *xattr)
-> +{
-> +	int err;
-> +
-> +	for (;;) {
-> +		err =3D rhashtable_insert_fast(ht, &xattr->hash_node,
-> simple_xattr_params);
-> +		if (err !=3D -EBUSY)
-> +			return err;
-> +		cond_resched();
-> +	}
-> +}
-> +
-> =C2=A0/**
-> =C2=A0 * simple_xattr_get - get an xattr object
-> =C2=A0 * @cache: anchor for the hash table
-> @@ -1485,9 +1501,7 @@ struct simple_xattr *simple_xattr_set(struct
-> simple_xattr_cache *cache, struct l
-> =C2=A0		 * new value simply insert it.
-> =C2=A0		 */
-> =C2=A0		if (new_xattr) {
-> -			err =3D rhashtable_insert_fast(ht,
-> -						=C2=A0=C2=A0=C2=A0=C2=A0 &new_xattr-
-> >hash_node,
-> -						=C2=A0=C2=A0=C2=A0=C2=A0
-> simple_xattr_params);
-> +			err =3D simple_xattr_insert(ht, new_xattr);
-> =C2=A0			if (err)
-> =C2=A0				return ERR_PTR(err);
-> =C2=A0
-> @@ -1673,7 +1687,7 @@ int simple_xattr_add(struct simple_xattr_cache
-> *cache, struct list_head *xattrs,
-> =C2=A0		return PTR_ERR(ht);
-> =C2=A0
-> =C2=A0	new_xattr->parent =3D xattrs;
-> -	err =3D rhashtable_insert_fast(ht, &new_xattr->hash_node,
-> simple_xattr_params);
-> +	err =3D simple_xattr_insert(ht, new_xattr);
-> =C2=A0	if (err)
-> =C2=A0		return err;
-> =C2=A0
+On x86_64_defconfig (CONFIG_NET_RX_BUSY_POLL=y), this removes the
+hole and tail padding, shrinking struct eventpoll from 200 bytes
+(4 cachelines) to 192 bytes (3 cachelines) and moving ep_alloc()
+from kmalloc-256 into kmalloc-192:
+
+  Before: size 200, cachelines 4, sum members 192, holes 1 (3 B), pad 5
+  After:  size 192, cachelines 3, sum members 192, holes 0, pad 0
+
+With CONFIG_NET_RX_BUSY_POLL=n, the layout is unchanged at 184 bytes.
+
+Signed-off-by: Wahyu Febri Tamtomo <wahyuzeros@gmail.com>
+---
+Testing: compiled fs/eventpoll.o cleanly with W=1 on x86_64_defconfig
+with CONFIG_NET_RX_BUSY_POLL=y, CONFIG_NET_RX_BUSY_POLL=n (CONFIG_NET=n),
+and CONFIG_DEBUG_LOCK_ALLOC=y; verified layout with pahole before/after.
+Base: vfs.all at 534b41ecc785.
+
+AI assistance (Documentation/process/generated-content.rst): the padding
+hole was flagged with pahole / static layout analysis; git history
+checks, compile/pahole verification, and patch wording were assisted by
+Gemini. I reviewed all of it and take responsibility for it.
+---
+ fs/eventpoll.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/fs/eventpoll.c b/fs/eventpoll.c
+index 951b808..c52eea0 100644
+--- a/fs/eventpoll.c
++++ b/fs/eventpoll.c
+@@ -338,6 +338,11 @@ struct eventpoll {
+ 	u64 gen;
+ 	struct hlist_head refs;
+ 	u8 loop_check_depth;
++#ifdef CONFIG_NET_RX_BUSY_POLL
++	bool prefer_busy_poll;
++	/* busy poll packet budget */
++	u16 busy_poll_budget;
++#endif
+ 
+ 	/* usage count, orchestrates "struct eventpoll" disposal */
+ 	refcount_t refcount;
+@@ -350,9 +355,6 @@ struct eventpoll {
+ 	unsigned int napi_id;
+ 	/* busy poll timeout */
+ 	u32 busy_poll_usecs;
+-	/* busy poll packet budget */
+-	u16 busy_poll_budget;
+-	bool prefer_busy_poll;
+ #endif
+ 
+ #ifdef CONFIG_DEBUG_LOCK_ALLOC
+
+base-commit: 534b41ecc78558cd4c5bd32b4f92f8ba20666eae
+-- 
+2.55.0
+
