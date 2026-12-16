@@ -1,47 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453734;
-	b=QSU9piDzm8g078CXnnBqSWYDmqFNgl0EUI1DQb9JXnaFMcWs/piW/Yo5bHnQzyWOzZeT
-	 11cGjNLuCXwKhg9J9zCWuc715MiD3w19JQwS0HG4xGAjH6wcxSuDGzkBnXxfuYZLg3Yon
-	 CCh75CeGwLEqHUtU49ipzzLnPL8/f3yjPotblR3lrETWJwKSspMmdnh45V6+Wy0ebtEki
-	 Si3EWB9M1CuWf/AMFfu7061/eYOE3C0VK5aw8j3dnZqq4L8wyYNpjMLlQvVG2MpfigQ0S
-	 wID/8WfLkJJzUWhmfnwwmLHwy3O8mKpW+1VEx4LuSPOlR7SBDLDFecWOfYVPHeGP9eA==
+	t=1797454207;
+	b=DzQW2BKKdGy6G6+yrEAuurvygpZ/TdI2sXvJKKE3JOjXoWyLZPNYmZuGND4wgtdukDev
+	 HFPCB8+C5GqnfZTUeDEg8xv/LI3dSHzeYJY4vD4egQelKRPY87jKveYsGUQIPJQggjJZx
+	 vZjb28d7DAXbnRVg39HN4JDIFm1VSVExsFqb1PXyPwKaVYCOGgW85/FGKezoFPdBiNPqH
+	 YgMIUdL1g77cw61geNudi3a/yMrf8yRM8JdhBVIk685eWo8JN/obn9N0iY8VphG310h9q
+	 ow0cxOkYI/sXfho7rL3DODTlU2B4Iji8fTjqSyJ9Mq+ooR9DRhRobRPEBriuA6jE2AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453734;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454207;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=cLCyGU1k7w7Cmopnb03YRlzvwnnBo1qgTc9oe7tn0wo=;
-	b=bFkMO1UiXBU4G9UxCPuNi/Ttt1Y8VhSZJ7d2UaVPnRxp6MEBYluWf3hmVxIyCNupTFMX
-	 SVqSaHUdI4CAsokzMZed0OW+/MP4wG/2IGHsr7l5iekBj4+5yiSgW/jhOUIvdIJhmEQRx
-	 8hBt6t4HbBGCQFpkHCEkqyNvUS3+mhqi91fmDJk9jBrdJF7Y1Me+atqBp+eM+UkLuq+3s
-	 cPb8pE3KaX+YXUH5Vfs4UsPG9g+8j40PnR3dS0eC2U5/F37S6BoQezs60JTsEi0zkeR9a
-	 6a7PsdK+lS+xhQyHgYaJdFZl6xmI70RzABzQbu3bmHLm2A3k30smGbKwQsIwn4Y3/bg==
+	bh=aD7H12JSWhpfgcbTIlERbkM+RPbiR3e8Hl1BPpE19og=;
+	b=gMoAkWDXHdBzxQZL8+UimX6+zXIYyZbDyJgzOObIN6E7yeqN5cka04CXRWUy980YErrB
+	 RB4cwPpOtenx6n8LbLTLyQQRis4EQklvcwdiC1MwS0D64REtd5xdV+kOp3I9TdXofKm3y
+	 lLTKfbSDEMEyKhJJPYnrbKjAm17cYQHKBlTeSs/I+cBiNdV02qHdflhW/fa0WvsyMgntG
+	 97pxY1F8hBJHLi0ZL9htltu5lpzZa2rmc69rUMPyP2oxzJpMzDb0NUi6KDPFYxTd2KzSn
+	 4u9bnd4vAnoEa+QUmxojDAuVfZRiK05qXhaUlAtaH2Km3F4qF4T72SKA9jvamLyjHlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJKCSbYi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9x3DOuX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C016C606A6A1;
-	Wed, 16 Dec 2026 20:42:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0236B606A33C;
+	Wed, 16 Dec 2026 20:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJKCSbYi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D54A41F00936;
-	Wed, 16 Dec 2026 20:42:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9x3DOuX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 577C91F01562;
+	Wed, 16 Dec 2026 20:50:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797453734;
-	bh=cLCyGU1k7w7Cmopnb03YRlzvwnnBo1qgTc9oe7tn0wo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=AJKCSbYi0IlmUbENA9ygaKqh70lQqqZ0i8GcjJ+JwK49ZjERnqtaJDP2coHiwUUY4
-	 d2NwwInYxyHRU6nKsDSHXNqwjkRouYA9WOTnjqHg9BjfXGgSzJUdkE2bgllGpdxVIg
-	 CSX92Gpl/stCYaClSFC+pQXH+WoDEld7+xzfIjCsvwvP7yk4ULNAtw4CTultXluKzR
-	 UEoaDLjIsDqjVWPFN44h8IZJ5hO25egy0qVLnkPBXzAUPKzWjbVelt9dJZugA8/5c3
-	 gIEICQkdWGilgjjk9bECQEBL1JLip66ewU4Jc526q2tuzotVTSMsHFfl6as1jiNJdB
-	 7FXib3wd/Bsvg==
-Message-ID: <0905a1a6-a05d-4cd0-a58c-ce338ee9c667@kernel.org>
-Date: Wed, 16 Dec 2026 21:42:07 +0100
+	s=k20260515; t=1797454206;
+	bh=aD7H12JSWhpfgcbTIlERbkM+RPbiR3e8Hl1BPpE19og=;
+	h=Date:From:To:Cc:Subject;
+	b=P9x3DOuXL9udeu6mZGv/ObRYDWBtb9HW+FLsX6fi70mNC8EGywz/4GW8q9qWF5Xhu
+	 f01VhOAknVa0rKcaQsXOrRJIcsjIcr2veZJ9eOrdHJLkWqT/fzPIvpppRZmAYdTx5P
+	 05nj7ALrR7VULH7r7QrdTGD5D1z/nx1FUuKPaqrFFoRyP7loIU4cwYX653XTU0U94y
+	 4LRBW/3YGKlHX1d73HhHxNmU/Zej8DpYQLCipVOVqb72f0o4u+ePX8dPp106HmMZb3
+	 3dHj45B/obM2FDi+xf9FKyL6CWYvQsxZm8Y7tySf3ln1COkXOamvqwVWqYv2GnsEh5
+	 xwsLIQRExV+Nw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id D9F40780043;
+	Wed, 16 Dec 2026 15:50:05 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 15:50:05 -0500
+X-ME-Sender: <xms:ffkia-MAJHEVjWnadt3PRtC7i_uuouNnimwUldmRuki8fIChd1hWDg>
+    <xme:ffkia3wm8wsnGlD8I1fnFNvV9OTiov__LP4n8Db7AZUh_34M72WKF587bMkRMxcUM
+    j7m7ENAWiklw5WWhxTkqJ5mzXQZE_DQxQ5qGAKfJCqZoe_vY-vbR3s>
+X-ME-Proxy-Cause: dmFkZTF8eiOijoU8OWzvaoj1GmNZAas+yAJpw1zFAsOBSRNbijERURLMdrnNWM2YkYiC6f
+    zwQaQ85mTTB1gLLSKBB00JPGPbDxobkmK8yhRNGPDAENQjojqvTH3nA4UX3B2dr6v5WO2b
+    G6sBRZpmsne3do3Z2XVJWDGtJLbIYR6L1j4oIN92yoDlTUpOEk3oF2F3m4RSYYyALvPOEk
+    iT74TVefnPAtsYAB4YbYD70OeEPvfN2HEDUU1AaqfPzd5Egc3MZx2+5d61gQsBsbG+Sz2V
+    Y1FpieG4/imMVp7cbn6Z5v1bkNfEnWtJezvNQr9LeIUgvtOrW0FuXhOkpf5rtWFV9NOtKZ
+    /tq+zLZFEDIj93VRAayusJw44fn12BQ0hHWqpi+J3tV1CO49qxOLMeQaHcLMY/sN3VibOm
+    IxVVqxjNsblP6yhiEvaZLKIJLpmEK75FdG1n3dXVEIbNrVWKMnwYzU2pZ01TnS8AVhM+rg
+    jLBV4DUb59kQJoOdygUv4G+w898lqvwcxr5YomwTGbTjCoT/Q9o624siJxlvuh/pJBOqdC
+    FcOM2CCgqd67oM/ZqDxXu+zPeWlfbYVSqqChLGva5acyFut5HSDhGgCcYICAghVhvaTEOf
+    u7fev+wrewJ0c07LaSzoPYdZcRCk9+PIGsAbx9s62Na25wSQost8zKA3YmRA
+X-ME-Proxy: <xmx:ffkia-LLDcpxHYFSuyncJkekLpY4zSTMNwNdxe6rVPQobCuYr4GlKQ>
+    <xmx:ffkia8hZz6_aof1GL0uD7BpzhiFm3sH4zNhrsz6s6jfPeEArMt4nBA>
+    <xmx:ffkia68LQ9exxwligMEsXgXwbzqatRIhwedFRw5IDDN3vKxbCfOh_g>
+    <xmx:ffkiaxPTzNCgDjDTW5i2kaIAQN9x_EFgqk39xy7jkJVbMxMVna6aNQ>
+    <xmx:ffkia-D7RpUAtcUPU_oUbqxt7HoxfITxCvvGH_sAKO9ci10oCAcUnoB8>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 93CE6F6008E; Wed, 16 Dec 2026 15:50:05 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -51,117 +77,85 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/gup: don't return -EAGAIN to a killed task
-To: Chris Mason <mason@kernel.org>, John Hubbard <jhubbard@nvidia.com>,
- linux-mm@kvack.org
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Matthew Wilcox <willy@infradead.org>, Jason Gunthorpe <jgg@nvidia.com>,
- Peter Xu <peterx@redhat.com>, Mike Rapoport <rppt@kernel.org>,
- Christoph Hellwig <hch@lst.de>, Carlos Maiolino <cem@kernel.org>,
- linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
-References: <20261216185153.1391-1-mason@kernel.org>
- <b2427dbc-1fdb-423c-9da0-215983a0942c@kernel.org>
- <1797453046.1.2.0@kernel.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <1797453046.1.2.0@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+X-ThreadId: A3Rb3oC_hpxV
+Date: Wed, 16 Dec 2026 15:49:45 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Carlos Maiolino" <cem@kernel.org>, "Christoph Hellwig" <hch@lst.de>,
+ linux-xfs@vger.kernel.org
+Cc: "Christian Brauner" <brauner@kernel.org>,
+ "Darrick J. Wong" <djwong@kernel.org>, "Dave Chinner" <david@fromorbit.com>,
+ "John Hubbard" <jhubbard@nvidia.com>, "Namjae Jeon" <linkinjeon@kernel.org>,
+ "Sungjong Seo" <sj1557.seo@samsung.com>,
+ "Yuezhang Mo" <yuezhang.mo@sony.com>, exfat@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org
+Message-Id: <20261216185153.1450-1-mason@kernel.org>
+Subject: [PATCH v2 0/2] xfs: fix direct write retries after -EAGAIN
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On 12/16/26 21:34, Chris Mason wrote:
-> On Wed, Dec 16, 2026, at 3:02 PM, David Hildenbrand (Arm) wrote:
->> On 12/16/26 20:13, Chris Mason wrote:
->>> XFS writes data to the wrong offset or spins a CPU if a task is killed
->>> while its direct write waits for the mmap_lock.
->>>
->>> __get_user_pages_locked() returns -EAGAIN if a fatal signal interrupts
->>> its initial wait for the lock. XFS retries a blocking write on -EAGAIN, and
->>> if part of the buffer was already written, the retry may land the rest in the
->>> wrong place (the original file offset).
->>>
->>> The fix used here is to pass on the lock's own error. Today that's
->>> always -EINTR, which GUP already returns elsewhere for a fatal signal.
->>>
->>> Without "iomap: don't report -EINTR from direct I/O to fserror", iomap
->>> reports this -EINTR to fanotify, as it already does with GUP's others.
->>>
->>> Fixes: b2a72dff85fa ("mm/gup: have internal functions get the mmap_read_lock()")
->>> Suggested-by: John Hubbard <jhubbard@nvidia.com>
->>> Link: https://lore.kernel.org/all/9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com/
->>> Signed-off-by: Chris Mason <mason@kernel.org>
->>
->> Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
->>
->> I'm trying to figure out how urgent that is for 7.4, as the interaction with the
->> other commits below confuse me.
->>
->> The commit it fixes is 3 years old and you didn't cc stable. That's the
->> confusing bit if this actually belongs with another fix.
->>
->> So how urgent is this?
-> 
-> Strictly speaking 3779fe1637ab made it possible for XFS to hit this in
-> the more common aligned case, and that's a 7.4-rc regression I added.
+Hi everyone,
 
-If it fixes a 7.4 regression, then the fixes tag is incomplete I am afraid.
+This is v2 of the AI generated fixes for XFS's direct write retries.  v1
+still retried on -EAGAIN, and v2 stops overloading that errno.
 
-> 
-> I really don't like slipping in changes late, so I personally would wait
-> for 7.5. I'll defer to the xfs crew on cc:stable vs trying to put this
-> in now.
+Patch 1 is for aligned writes, where my 3779fe1637ab added this bug in
+v7.4-rc6.  v1 needed both patches to fix that regression, because it
+could still retry those writes on the unaligned path.  v2 doesn't, so
+the aligned patch is enough, and it now comes first.
 
-I can ask Linus to pick this directly, but then the Fixes tag and the commit
-message really must describe why this needs to be in 7.4.
+Patch 2 is for the unaligned path, where the retry goes back to v5.12.
+Since -rc6, that path also gets writes that O_APPEND or RLIMIT_FSIZE
+made unaligned.  This patch changes iomap too.
 
-The fix itself is trivial. But fixing something 3 year old that nobody cared
-about so far is misleading.
+Here's what came of Christoph's comments on v1:
 
--- 
-Cheers,
+- XFS's overloading of -EAGAIN needs fixing [1].  That's this series.
 
-David
+- GUP shouldn't return -EAGAIN to a killed task [1].  John wrote the
+  fix [2], and Christian has applied the iomap patch that keeps its
+  -EINTR out of fserror.
+
+- The real issue is GUP's b2a72dff85fa, and not the commit that v1
+  blamed for unaligned writes [1].  So [2] has that Fixes tag, and
+  patch 2 has none.
+
+- A driver's BLK_STS_AGAIN is only valid with REQ_NOWAIT [3].  loop,
+  zloop and ublk returned it anyway, and [4] fixes them.
+
+- iomap shouldn't return a spurious -EAGAIN, even if GUP can't be
+  fixed [5].  [2] and [4] fix that for GUP and those three drivers.
+  iomap still passes one on from other drivers, like rnbd, and I can add
+  a check if you want one.
+
+Where v1 gave up with -EIO, v2 passes the -EAGAIN back to the caller.
+Aligned writes did that before -rc6 too, but it's new for unaligned
+ones.  Without [2] and [4], that includes the -EAGAIN from GUP and those
+three drivers.
+
+I've cc'd exfat because it sets IOMAP_DIO_OVERWRITE_ONLY in linux-next.
+It looks like exfat only gets patch 2's new 0 after a failed truncate
+with errors=continue, where that write fails with -EAGAIN today.
+
+This is on top of v7.4-rc7.  The bots tested patch 1 alone and both
+together, with reproducers and fstests.
+
+v1: https://lore.kernel.org/all/20261210190441.31702-1-mason@kernel.org/
+
+[1] https://lore.kernel.org/all/20261211065803.GA27134@lst.de/
+[2] https://lore.kernel.org/all/20261216185153.1391-1-mason@kernel.org/
+[3] https://lore.kernel.org/all/20261214065427.GB7743@lst.de/
+[4] https://lore.kernel.org/all/20261216185153.1409-1-mason@kernel.org/
+[5] https://lore.kernel.org/all/20261211070000.GB27134@lst.de/
+
+Chris Mason (2):
+      xfs: don't retry aligned direct writes on -EAGAIN
+      iomap, xfs: don't retry unaligned direct writes on -EAGAIN
+
+ Documentation/filesystems/iomap/operations.rst |  9 ++++++++-
+ fs/iomap/direct-io.c                           |  4 ++--
+ fs/xfs/xfs_file.c                              | 19 +++++++++----------
+ fs/xfs/xfs_iomap.c                             | 16 ++++++++--------
+ include/linux/iomap.h                          |  5 +++--
+ 5 files changed, 30 insertions(+), 23 deletions(-)
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
