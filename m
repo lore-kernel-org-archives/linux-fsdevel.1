@@ -1,102 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797453514;
-	b=MygqJQ0PxOCKmnBH92JpkyoeIEJ4UWrRAp8BLKYVP0Yly/lHZ2PU2WfjXJsUNrC3SCgV
-	 xaJX+rcIQ96PXrzn2WqtrReVT8lc2mykAPHHBafvIAVyAdX4Bn4k6+5ranSBtB7QbHGWj
-	 zWLtwpjnXjZG8KMYFLB/TlY9Ke5cml59LRFCBeMsmlTQfE8zgI4hy5uyjOl8waRpNydKZ
-	 m4TCt1Dmy4CdaOvNs6WcuCZxIzbVETTk14KgvHglKDTDTEnOuM0SjybiZmi6iK65Fn0in
-	 D+tazmr6DVtxTaEYsK5gyjOpuJl4of2y/MaDS/KVC+Iq3rZV6MEeKcwfM/vI3ihRIYA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453514;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mgbKx63/iev4PDeTfrs5/jM8d95K/5TwmeJMFIEcx8s=;
-	b=otoVyNQyiRtOZjfNn+3qXk9jSD8nJIveqh/O2s6aYB+EmuVKYaACv2pKTKlHKiCsKa5I
-	 GxX2wsm02dB5Vlb1HcNd7IzE0vtGuOv1zK69yfWB/x1c0VC1/9M4ZpZnAM3PN4tHMy/mc
-	 S+KgyD8GHoBeBSHOtYfxuIMtOJmmFH8KXODjBAbPCbCX1lEIIDuUWjSGJKq6GZBHqq/9x
-	 kQI9aN31Ne/E+TGB59V5SeaImKFYQEP4AHLQlFB+JtsUbbnUxUJ0PwT7h1KZmzam/YOUU
-	 bQAuwOULrmKeHiYjcbr+jIthYQkEqSiI3Y9uFW7soSiJWDOSZGBxcKxHnOnWqvdcKyQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PXcwLc8y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797453734;
+	b=QSU9piDzm8g078CXnnBqSWYDmqFNgl0EUI1DQb9JXnaFMcWs/piW/Yo5bHnQzyWOzZeT
+	 11cGjNLuCXwKhg9J9zCWuc715MiD3w19JQwS0HG4xGAjH6wcxSuDGzkBnXxfuYZLg3Yon
+	 CCh75CeGwLEqHUtU49ipzzLnPL8/f3yjPotblR3lrETWJwKSspMmdnh45V6+Wy0ebtEki
+	 Si3EWB9M1CuWf/AMFfu7061/eYOE3C0VK5aw8j3dnZqq4L8wyYNpjMLlQvVG2MpfigQ0S
+	 wID/8WfLkJJzUWhmfnwwmLHwy3O8mKpW+1VEx4LuSPOlR7SBDLDFecWOfYVPHeGP9eA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453734;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=cLCyGU1k7w7Cmopnb03YRlzvwnnBo1qgTc9oe7tn0wo=;
+	b=bFkMO1UiXBU4G9UxCPuNi/Ttt1Y8VhSZJ7d2UaVPnRxp6MEBYluWf3hmVxIyCNupTFMX
+	 SVqSaHUdI4CAsokzMZed0OW+/MP4wG/2IGHsr7l5iekBj4+5yiSgW/jhOUIvdIJhmEQRx
+	 8hBt6t4HbBGCQFpkHCEkqyNvUS3+mhqi91fmDJk9jBrdJF7Y1Me+atqBp+eM+UkLuq+3s
+	 cPb8pE3KaX+YXUH5Vfs4UsPG9g+8j40PnR3dS0eC2U5/F37S6BoQezs60JTsEi0zkeR9a
+	 6a7PsdK+lS+xhQyHgYaJdFZl6xmI70RzABzQbu3bmHLm2A3k30smGbKwQsIwn4Y3/bg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJKCSbYi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1454606A6B4
-	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 20:38:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1454606A6B4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C016C606A6A1;
+	Wed, 16 Dec 2026 20:42:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PXcwLc8y
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b7d25a7276so1730457b3.3
-        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 12:38:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797453510; cv=none;
-        d=google.com; s=arc-20260327;
-        b=V1vdPOhDuDK5rK+ySSYsoUCH/hIvlc7x9KB/zs1zImKbphH9T4yqHIhedC+cI6VNU0
-         77JfKxJZkICAXnjW3HB7/a61G6ICnvB6HF2czAMfy6hgu8YfPL+1OgG41wfaF3cH6+78
-         UldNI/vS5KX7PS1AXfbPyXmZF94CTlXoup5pI+vWM2njSp6/5n+kV15smBIh52PLuLMi
-         q4bbIqxbTktmLFHPrdGnqFdaCNqFS5AUEn8UDFtsqVjPi4c5M0qBWg5zJDFyr8zMp8hx
-         2lzcdNYM/IfUI8lGpPZk/6Lx6H3cq6vSpwlRtfViLlO8GnJ0qFHRawiAiKtwRohxGHov
-         ChBA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=mgbKx63/iev4PDeTfrs5/jM8d95K/5TwmeJMFIEcx8s=;
-        fh=Wb9hxFQBSEBzQciqMrox370s9FPwP2D+HGscsV4y8/g=;
-        b=OMRiacJ51YmljN+35UcnIhjQj09CkZ5V/3ie1g2Z2FrDNzQMx6F8JHXeq8piUNSw8L
-         mmxndOQNnF0UGEjfE7tELUgwBgxqp8ZIDrv0hRnRKLKDe1oSad2OfYlnLhc+2MhzqBUf
-         SgKRVh49Ys7qoHJEbA0IdlPEK7DYbWJJIAMmDRRc7aKr88Xe55+wOMUrvrGkSo/c9zor
-         E3Kq9ENvKM5xBH5WRme/d6Y7TuyRuJPFT0VffhqyldSKCtqXMJBeLvn0Cn3t/KBtsydO
-         ApM+4dn8poQ8H/G5hGIlO/QZCQTcN8XhABpdXojLt8mr6QMMyzI9/v92gn40emk1cYNT
-         Ze0g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797453510; x=1798058310; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mgbKx63/iev4PDeTfrs5/jM8d95K/5TwmeJMFIEcx8s=;
-        b=PXcwLc8y3vxN/Kf6J7ddSD8Q0InkryRxLV/XgemFu1Pzzd7tylTa5Egaf005r7y1k9
-         PdOZzwp0Q5p3c9QqmzCvVpDlvJLzI0v/u//gg0ZK3uN7KAZHpJnhNXq3Jhi9Ayq0oa7d
-         XMzSR6QbvZcDNPZCEfdMTMkIpXHaAVUVX77p0rSQdb0aReVe/nV8yprjU3Rxptalcdwx
-         ZC6WVuMxwXKqc6TGVi6LfPbJ6Cl8whsciL7gsHuQZSALcHjpz1HPfu2DXy9bDNjn3FBl
-         XtFPTbKl1qVf8pSGW2yZEzWBiMkBnfTVtgSVnRK4Cnd4A/OVbyjNv3PmHDN9+S65vWHJ
-         iyyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797453510; x=1798058310;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mgbKx63/iev4PDeTfrs5/jM8d95K/5TwmeJMFIEcx8s=;
-        b=dsw3J7it720OVr0kO96c5a4ox0tr0ukeWI7vGtx6Wiri/eiPZZUwdpLa3I5FRLZkLy
-         lPtjXwzpbcHf2bd+NQkwcdM2ODVc6vsd5eCmPeO8mdy4xzMjqPfZzEgD5/AyPntA3rqO
-         zeoWQfHfNb9js8G6qgZ9nm4SWg2iOIraynb/vPIYf3Ntu5eKi5yVlj9aawOyMuJZGkfk
-         xnjEIdk2ITjzH2hctwtbgYR+3KWcdrOcWq/Nk4Pq6+89IsSO/543qUix2hxnsYt1GtcV
-         GgSHblFp7vgCfjh639p0fpVmtq9qlPe8zoLOWM7jn0EgXSvwNA+ScW1COiq91XvQIHqK
-         OSBQ==
-X-Forwarded-Encrypted: i=1; AL+hErGYXRQ4clEyw1vgEO6CpMEWXKj17DncBs8kdZYKOrbiX23ZtQferDwI3f1YxCfKGQL+0+SHScOsR+kqI96w@vger.kernel.org
-X-Gm-Message-State: AB4q+uEt9LGoCYjbO8bKAMi6S/IWy3QkbNuS3Zc62Aaw3EosDscpqMTW
-	dIVebiJuamHgwU+5UDos1W51JwvQxUKY5ZAYb5sadZpNNv8OUSqpD3G3zEZyuEzIpsJf7PS8gXx
-	ROCUXQxZshqQUg342yfG0HcYZf/yuO3o=
-X-Gm-Gg: AZFdTZf6w2lZA3gaCqHJ+8xi3xjT5rpa7uD2vqwHAVkEr0yQ9Kd9Fg31Zec/8j061Xs
-	KGfsBMKriA28l38Szb1YvVN4oDPLEr1wgRc+9HIStvJxBL05O+gunvCWFgjpAMN4xv1WejiRJTp
-	9etwqSP36+RFoqybnoJej1mT2vNjOtgYq7XgSCxsv5+Br0Q+2glxZ6BSpR1962gaDsYFuULnlWZ
-	ILD2yVS3uQRW8pszVjIfFTN4GTUK77qAtyxg6o/DG3QngBGsh9iA54ZZ7OCfQEVGihPgBTapaWx
-	I5cRFXha+SyCAmfUnXmOEE0EuUqSmUOYPmPS1U7MjOVAXdcbShaPVteXobUISWkHUf0E8PVGKo5
-	vgCYXsVlbJjEB/vIit54Rk/0YcVQOnfSrLyoGOnqhiysHZcLjhoDT1LmZyZPbN5iZjuIBoM3lf3
-	DhthNL+OHHCp7lJaGYRHMw6xPCdNkC4rdHPkTlw2hqSanxoX5dVtvJtRiK1/vmyRf9OZDfTBs3w
-	1Tw1tMu
-X-Received: by 2002:a05:690c:a206:10b0:8b7:a371:193a with SMTP id
- 00721157ae682-8b7bedaeeb7mr9240927b3.1.1797453510669; Wed, 16 Dec 2026
- 12:38:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJKCSbYi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D54A41F00936;
+	Wed, 16 Dec 2026 20:42:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797453734;
+	bh=cLCyGU1k7w7Cmopnb03YRlzvwnnBo1qgTc9oe7tn0wo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=AJKCSbYi0IlmUbENA9ygaKqh70lQqqZ0i8GcjJ+JwK49ZjERnqtaJDP2coHiwUUY4
+	 d2NwwInYxyHRU6nKsDSHXNqwjkRouYA9WOTnjqHg9BjfXGgSzJUdkE2bgllGpdxVIg
+	 CSX92Gpl/stCYaClSFC+pQXH+WoDEld7+xzfIjCsvwvP7yk4ULNAtw4CTultXluKzR
+	 UEoaDLjIsDqjVWPFN44h8IZJ5hO25egy0qVLnkPBXzAUPKzWjbVelt9dJZugA8/5c3
+	 gIEICQkdWGilgjjk9bECQEBL1JLip66ewU4Jc526q2tuzotVTSMsHFfl6as1jiNJdB
+	 7FXib3wd/Bsvg==
+Message-ID: <0905a1a6-a05d-4cd0-a58c-ce338ee9c667@kernel.org>
+Date: Wed, 16 Dec 2026 21:42:07 +0100
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -106,52 +51,117 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203120210.2-1-kim@sondrup.io>
-In-Reply-To: <20261203120210.2-1-kim@sondrup.io>
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Wed, 16 Dec 2026 15:38:20 -0500
-X-Gm-Features: Aa3M54qWItUFe-gbmag2K1V_wYuEXpKUEeK24bKbrBs2suF1kRM3VC29E5gV3yE
-Message-ID: <CAEjxPJ6hyWRTDdritUpRCNzq=_pxU3N861Sy2H3r4+CxOVy4rw@mail.gmail.com>
-Subject: Re: [PATCH] cachefiles: Use the cache's credentials for reads and writes
-To: Kim Sondrup <kim@sondrup.io>
-Cc: David Howells <dhowells@redhat.com>, Christian Brauner <brauner@kernel.org>, 
-	Paulo Alcantara <pc@manguebit.org>, Jeff Layton <jlayton@kernel.org>, Paul Moore <paul@paul-moore.com>, 
-	=?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
-	netfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, selinux@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mm/gup: don't return -EAGAIN to a killed task
+To: Chris Mason <mason@kernel.org>, John Hubbard <jhubbard@nvidia.com>,
+ linux-mm@kvack.org
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Matthew Wilcox <willy@infradead.org>, Jason Gunthorpe <jgg@nvidia.com>,
+ Peter Xu <peterx@redhat.com>, Mike Rapoport <rppt@kernel.org>,
+ Christoph Hellwig <hch@lst.de>, Carlos Maiolino <cem@kernel.org>,
+ linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
+References: <20261216185153.1391-1-mason@kernel.org>
+ <b2427dbc-1fdb-423c-9da0-215983a0942c@kernel.org>
+ <1797453046.1.2.0@kernel.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <1797453046.1.2.0@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 3, 2026 at 7:02=E2=80=AFAM Kim Sondrup <kim@sondrup.io> wrote:
->
-> When a confined task (such as a container or VM running under
-> container_t) reads from a network filesystem with fscache under SELinux
-> enforcing, every cache read fails and data is refetched from the server.
-> Furthermore, since commit e2d46f2ec332 ("netfs: Change the read result
-> collector to only use one work item"), in-task copy-to-cache writes
-> (such as through memory mappings) are denied as well. Each failure logs
-> an SELinux denial:
->
->   avc:  denied  { read } for  pid=3D... comm=3D...
->     scontext=3Dsystem_u:system_r:container_t:s0:c355,c657
->     tcontext=3Dsystem_u:object_r:cachefiles_var_t:s0 tclass=3Dfile
->
-> Cachefiles opens backing cache files with the cache's credentials, and
-> Documentation/filesystems/caching/cachefiles.rst ("Security Model and
-> SELinux") specifies that it should switch to those credentials when
-> accessing the cache. However, cachefiles_read() and __cachefiles_write()
-> do not switch, so vfs_iocb_iter_read() and vfs_iocb_iter_write()
-> revalidate access against the calling task's SID via
-> security_file_permission(), which gets denied.
->
-> Switch to the cache's credentials around the read and write operations,
-> matching cachefiles_prepare_write() and cachefiles_issue_write(). Primary
-> access checks remain enforced on the network filesystem inode, so the
-> task gains no unauthorized access. With this change, cache reads and
-> writes succeed under SELinux enforcing with zero denials.
->
-> Fixes: 047487c947e8 ("cachefiles: Implement the I/O routines")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Kim Sondrup <kim@sondrup.io>
+On 12/16/26 21:34, Chris Mason wrote:
+> On Wed, Dec 16, 2026, at 3:02 PM, David Hildenbrand (Arm) wrote:
+>> On 12/16/26 20:13, Chris Mason wrote:
+>>> XFS writes data to the wrong offset or spins a CPU if a task is killed
+>>> while its direct write waits for the mmap_lock.
+>>>
+>>> __get_user_pages_locked() returns -EAGAIN if a fatal signal interrupts
+>>> its initial wait for the lock. XFS retries a blocking write on -EAGAIN, and
+>>> if part of the buffer was already written, the retry may land the rest in the
+>>> wrong place (the original file offset).
+>>>
+>>> The fix used here is to pass on the lock's own error. Today that's
+>>> always -EINTR, which GUP already returns elsewhere for a fatal signal.
+>>>
+>>> Without "iomap: don't report -EINTR from direct I/O to fserror", iomap
+>>> reports this -EINTR to fanotify, as it already does with GUP's others.
+>>>
+>>> Fixes: b2a72dff85fa ("mm/gup: have internal functions get the mmap_read_lock()")
+>>> Suggested-by: John Hubbard <jhubbard@nvidia.com>
+>>> Link: https://lore.kernel.org/all/9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com/
+>>> Signed-off-by: Chris Mason <mason@kernel.org>
+>>
+>> Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+>>
+>> I'm trying to figure out how urgent that is for 7.4, as the interaction with the
+>> other commits below confuse me.
+>>
+>> The commit it fixes is 3 years old and you didn't cc stable. That's the
+>> confusing bit if this actually belongs with another fix.
+>>
+>> So how urgent is this?
+> 
+> Strictly speaking 3779fe1637ab made it possible for XFS to hit this in
+> the more common aligned case, and that's a 7.4-rc regression I added.
 
-Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+If it fixes a 7.4 regression, then the fixes tag is incomplete I am afraid.
+
+> 
+> I really don't like slipping in changes late, so I personally would wait
+> for 7.5. I'll defer to the xfs crew on cc:stable vs trying to put this
+> in now.
+
+I can ask Linus to pick this directly, but then the Fixes tag and the commit
+message really must describe why this needs to be in 7.4.
+
+The fix itself is trivial. But fixing something 3 year old that nobody cared
+about so far is misleading.
+
+-- 
+Cheers,
+
+David
