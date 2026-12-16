@@ -1,97 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447947;
-	b=yS8a+iObTcXbF92zEtAe8KfWC7oRFV0kXntiWh7EgICYfR8+x4lJoNnD5f5jtfvTUCrU
-	 04GgITzizebmdVeALWBdfZ0V6QiiWctNQSxJ9lFcDoRMvAnsqiZNRYJ4vwXpbtQW6XHwV
-	 pYPrnYjeheKEON/uPae2Cjfwizm4YxP9uz1iK5QMCeViTDT0+mgGsKEoH1jwMSSrPsIbp
-	 QRkkD0GE48J+UOFMtbGEJJedCGsIFBPkzRTl4L3Fupqf+/szpS5hsgqoE7AkP/hkxz5FD
-	 bDVVDZRVckAyYcNWpTINzK3bqY0C9wSMxddo1/B5CAmjldAdHSZYCZPTZ5EMYmOCsPw==
+	t=1797448405;
+	b=1H4DcaMOQsanwrhcRTjZsNu8R17NwSBipy9zluafyYw+rYltvD033Vv7zZhIqc4mtTqK
+	 JjizVlAMRaK6fx5ak/akiiRl9e10yFVB9xc9pFMppZsAgxZTxWpIuZ6KPDGQlKrqBE6/0
+	 GWFKo/oD4+N3K6ozgv2z2ZrXcOFN7IIuyzRqfuCtImLXHID5ySKGFBsvqfCoOLRgTEKbM
+	 JFIcJ0CnCGOfAhRCppjyfWZqYBPxiVl/oglsrfRYJgW7x2KWEeOoE39gj+iM8ojLfz91t
+	 ZC1pYvLzkoZUPaQjhCuHjCGTrwT1u98OG5Gz08T52yVHGAJ8BXhiqW4lvyYNKIz1GJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447947;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=j1ES1PgrRWFIxCR+X24vlCPhkrQj0m4KOeuPNBe1INc=;
-	b=k64nzKvN0ZvcgwpubM6G/ZIYq/X09s3NAn/NkggpwRcHyjYqRBSy6BXRTiFK6LTzkjYZ
-	 +ebSIBK+DIbD4zIyQ7Lyiw+O3jirpL5w2nnrc71UuhkBzRgrLQghBmCXYTkbMaoFvpYCK
-	 j4tgC8njgIXgukw90STBgJl9IH0W5iN4iVBd8tRFA/TLcLRbwQDjUmm9mFNWvUB4No8ih
-	 3YdTrylowA9ghUp25k3bEEqOPpfS8JfUFqIue3MM6QnMF3nKfXnNUrw4sLPpJgB9F29Ap
-	 GDqgooHlmwrxAJwc0PJorbeXEtQKDmbGsIQ2fOtmaoyqWb9M4wI5Jy3HxwGlSsjWteA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797448405;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=O+d+3WGvFykzzJcL4mvMFbOMhw3z45sYuP+e0kP5j7s=;
+	b=5kp9U9OVRVFviHrvtKxd5GckBU4NfZ+xw3HYt2EiAWYFwWu/h61MCzycEbm57qGdUClh
+	 BZ800UgPTopRHx7ADb9QcPBfo+emiancPwvkG5FAThih+drF0X9QbeYPxP7GPa5YSDNj6
+	 RTbTjBFmLxp/r/NFpfVAVRvciY3NSl/RMAbsjOcHS50WysAGETgXSsg6B7mJXrXWN3zBK
+	 VhhYSOHPJALvEGOBStq86OPSkXldV0bSENSXEbHfjcJHXlnx8N7qPugHh62ijZkIBpFUo
+	 GIKQlpgM4nOn1h87zl11c3YhrUosvYhaiT/kctZyfRk8fx5CQhP1sDXeCtI1Cn2YQ+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=vGz8hYtC;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiWSQRYy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12BBA606A321
-	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 19:05:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12BBA606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9C5606A31D;
+	Wed, 16 Dec 2026 19:13:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=vGz8hYtC
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4eb2bb4c578so659575f8f.0
-        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 11:05:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797447945; x=1798052745; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=j1ES1PgrRWFIxCR+X24vlCPhkrQj0m4KOeuPNBe1INc=;
-        b=vGz8hYtCL2/nxSXXFB0qKdvV1YjjNDYewK0pKuzNqr/QXPdQ2FDwxCl3eyz8eqT9Xa
-         Eb0SC+FJC0PTBI09Z/wfvA7OZUJ3PYUZ6M+dKG5P1+5svlljrItIwMT9UJre5zUnk7iP
-         IvBLnZFI8H1pilCRC+d+sZckusoR+x0TYwaoc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797447945; x=1798052745;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=j1ES1PgrRWFIxCR+X24vlCPhkrQj0m4KOeuPNBe1INc=;
-        b=QjiaYJtD0lDyIqHXDqTI9WSee/LSEBj72PK19v1CA+ZebFOi5muMe0Rl0nbumL40wT
-         reJIMGivckduIDT45yM4ukzNpFFLlWHBzcOMowdISHR/D+lpZ9EsueiIxti+tCcT/cXV
-         RbHxhOBmWEvRUtb8Joo7c72/Yk2a0uBHs2kJX2UcF8ErDP0+bi2URkNOqe5JkKzjWeCh
-         WKs49XMH76S0emctT6/hhCFvmNxSxtEQdiQTjQnVWVnNMOJgoNFFg7FMzeVDfCUucMA8
-         p/0YmvAlxD+sy04nIINmOxZ91EtP1S/JV6qzGMLA+kqyCDtYwsi5D2bOZFLAkMR5gMmW
-         5Zuw==
-X-Forwarded-Encrypted: i=1; AL+hErH19i/gjfNNIMv4PN9QoGDSUDpies6LXw8jQCOsNG/UsxxF8b19KHByZ0j29tA5Zw9Qk95NSBeUc8h1Y6hI@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKH28khf3AwonRKI3RhhR+pamOm+Od1dCF4+zmQqZua4yjsV4y
-	wGVXTHN2AONWfYMaTR5UdKY0Ugf4BK3YarWBvEAhicqPVmu7hwIKa2ZXoV3zrR/hhxk=
-X-Gm-Gg: AZFdTZeC7CFPd6Bi7BP3B85byBi6K5dkHxROQjlAH/DwZljTWeZofTe4D250qzAXW6W
-	QsK/gegZGtmvZYf6tzPTqMg4rHExe17RS0MY14z+5IPcciCEPCsKVgFPbEtB5ZLPIkDtUgNwSto
-	r3uCMjnf3kKAIHaoGi4pcLq6jXLZ20roYtcunSnKT28BBIpbtKmdhQIMVrAHZSCYwvErWAJK5SM
-	RkLLSTmx+zAFKE88y8yhOVC6MxVlKMOHKGypNf7aE7xbVohvAnaJfXavLSbgu9Fw00tSbltUaR0
-	P+O7cCid6AV02twNsMwi0B2d1M1nUu0yBE/M2movzb1WKJUo7HfAoFn90XIp7HqZJruWQa3Wi99
-	Af4+oroyPlow66MdYwudcpsUlsynFwAInKb/jx8KK0FuMV0AtD4VtyFCjYM5fcr/ECkev9cmgTY
-	QQA5qno+K5fmkBILXFkq/Jdv3pnDS7dPjYfnHjo8sJXQ6muQ3RviwN3N2dZSKPlJCwwIakysxqD
-	DSY5YtqBIwzZro2Mwrh6a+jNZZcS0UdrVf4Im/QpccNfM+OI16IIYNt2lZQe0MT0iYgEF2DkWV2
-	PDOPtRGca9FypjyHtjFwhpP5rk+oFvSGcWWMjtU96ClUXcYieQcZGfUTLBqemLwrbecgqCx9MWg
-	+s+joqmQIU5lo1d0CCG9UZChCMTP+U4DH2wp6do9338WlCJWQGILzXBeB5hknxcMxmPTQ4iXuAC
-	jxE6lZIg1KMIhYKLZl/JQQAafvNZ6ogKd4a6YnS3CuUUb//ZkJOHrA/1tJkFSY96p7KDjzntqt7
-	ll1eQkHPZzelWYLXC8D04rmWxy8YEG8jppBOZhdY2O3DWWW
-X-Received: by 2002:a05:6000:2289:b0:4a3:8b21:51c1 with SMTP id ffacd0b85a97d-4ea807b34a5mr7031979f8f.53.1797447945379;
-        Wed, 16 Dec 2026 11:05:45 -0800 (PST)
-Received: from localhost (host-79-32-238-46.retail.telecomitalia.it. [79.32.238.46])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89f134sm8612604f8f.19.2026.12.16.11.05.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 11:05:44 -0800 (PST)
-Date: Wed, 16 Dec 2026 19:05:43 +0000
-From: Chris Down <chris@chrisdown.name>
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: miklos@szeredi.hu, gmaglione@redhat.com, vgoyal@redhat.com,
- stefanha@redhat.com, eperezma@redhat.com, fuse-devel@lists.linux.dev,
- virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org, liwang@kylinos.cn, kernel-team@meta.com
-Subject: Re: [PATCH] virtiofs: don't allocate with __GFP_NOFAIL when reclaim
- sends a FORGET
-In-Reply-To: <OS3PR01MB10251C872AA0E03BEE6F52BD2E75E2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-References: <1a943c2043cb8298f7394e2cec553f994bad8d70.1797414657.git.chris@chrisdown.name>
- <OS3PR01MB10251C872AA0E03BEE6F52BD2E75E2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-Message-ID: <ayLhBzc-b5uZvNlj@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiWSQRYy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1D5D1F00936;
+	Wed, 16 Dec 2026 19:13:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797448405;
+	bh=O+d+3WGvFykzzJcL4mvMFbOMhw3z45sYuP+e0kP5j7s=;
+	h=Date:From:To:Cc:Subject;
+	b=NiWSQRYyaL09IzQEaDrHAXN5Ls94GrihfBdUxHuLujwlikhS8cif3ZV2CZzMqJCGo
+	 NK3rUIKG6PoNuZSpQeQK+OWLWPiDJW6A1mJvbnAmyv5JCpQeyjlQy4mfQxuRDBkrXS
+	 HKmlyz1Z83/lJd5Xd8cBfJWVJBOq8qMfS+204TsXz+VZ6elb+5cXJjaTFDQiWL+fd9
+	 gojqHNvnDvdvKlQpZoKvHAGKVxitkc2Gx3p9UAjynq1cV04kGNoy9LxFPAevBCFBqe
+	 25ryaanbqEc7DIYn0mAcYlO3J5MRrMnaKMJVeCE3joHRfIu1LQdd36EvZps0ETX7po
+	 dUsKpazX5H+cw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 88F18780043;
+	Wed, 16 Dec 2026 14:13:24 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 14:13:24 -0500
+X-ME-Sender: <xms:1OIiayCiD01THtt_4LyNXRmY14FeQJIBihgRuhLWGBaZCTFIUi8FkQ>
+    <xme:1OIia3WbX-zX2-46xkHXVLDj61C-0Nnx3XhK_ErlGemw4hiIX6sAdckognnBRK9JS
+    4M_3fy3ewTCTKbrkFpQJRZNaQoP-vnPxEumUqoVuJdIZhAJBJiEDi8>
+X-ME-Proxy-Cause: dmFkZTF1ofUeTWkPREwbJkIgGjhtYU9NVZmobmZUzRMd9Rrw3Xrw8fW4PR3qTS9SoaqQ0F
+    iN3z3XseNiu6hh5+kPcn0nYWq5BKLEyPiHJw2J4UWoAJN12NyO+BsYrtv2sr1b89HIKNnl
+    wpGLXOrAA1llfIAoYrtQ/q9jVC1F2geuoAwaqLzNksdk/yXPdyudBizRHttH3+nzJCNWDI
+    pvSDZr+a+pD69wObjR7RnC3oG0Bzek8j/Xxp5/sOhK44EkyEwFN89sCpWUYZvMxw0BUkk/
+    S6Cpi4XnXxGebyCBATkYl5MTNnXhXHq31DIsz+lvD0krocWgBIdiIE67lkjpgG+X1J87Fg
+    /AQFTzzo470omYYPgRUSEWnXQxx8B2f9LkLUOlKHpumAsa3cNrY+DJj1f+otilSwcY8v3P
+    8ZvLuKwlC2c7AKMIAvgxl+fG+FseMFvxNtfzG95SkkW+kjFdA2qaxjdVvdWonNca8IoyTA
+    JiJFJlYecousryjP8u35o/SeWt1cFBLmOVNXQwgDLF+SIlysES7idUFOe8bVooaXlW6upM
+    Us8HM+pX7odTGVi0ab4E57IRGssGSvRaaQFgw3EqoY5jSXtckx62+j8fAYOIFDN4gfcAJC
+    YhpdUDSfPlad1QiJhMdJXhmb4Hs8ZQqMRBm4beoOc74bcbClUNguCXe6AjLg
+X-ME-Proxy: <xmx:1OIia_5YvolHCer1I2ade-k5-AvqCB7EDj41ezHmJ4MsKl65YC-JXg>
+    <xmx:1OIia9DpJiNvkA-zEYnhqnsqhc3ZyO1WuemXbtA0dsjJBV21TRUcdA>
+    <xmx:1OIia197-6KihDI_fagvnGetg8U4HcQb2cAP4BbWxXbKJpjr0jsvNA>
+    <xmx:1OIiawFg6cWvUe_Sz1r9_5RQnl18Qah1vfyzZ00W5JbODYdo35w7QA>
+    <xmx:1OIia_TnesyNSthHRaydxhxMN24s6QvCHPuIqbagy8CE0zW1PKLQfhX3>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 2FEAAF6008E; Wed, 16 Dec 2026 14:13:24 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -101,36 +77,90 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+X-ThreadId: ASwDAVbeNHj7
+Date: Wed, 16 Dec 2026 14:13:03 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "David Hildenbrand" <david@kernel.org>,
+ "John Hubbard" <jhubbard@nvidia.com>, linux-mm@kvack.org
+Cc: "Andrew Morton" <akpm@linux-foundation.org>,
+ "Matthew Wilcox" <willy@infradead.org>, "Jason Gunthorpe" <jgg@nvidia.com>,
+ "Peter Xu" <peterx@redhat.com>, "Mike Rapoport" <rppt@kernel.org>,
+ "Christoph Hellwig" <hch@lst.de>, "Carlos Maiolino" <cem@kernel.org>,
+ linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Message-Id: <20261216185153.1391-1-mason@kernel.org>
+Subject: [PATCH v2] mm/gup: don't return -EAGAIN to a killed task
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Jiaming,
+XFS writes data to the wrong offset or spins a CPU if a task is killed
+while its direct write waits for the mmap_lock.
 
-Thanks for the review!
+__get_user_pages_locked() returns -EAGAIN if a fatal signal interrupts
+its initial wait for the lock. XFS retries a blocking write on -EAGAIN, and
+if part of the buffer was already written, the retry may land the rest in the
+wrong place (the original file offset).
 
-Jiaming Fan writes:
->> Let's allocate the request without __GFP_NOFAIL, and if that fails, hand
->> the link to the hiprio dispatch worker.
->So if there is a worker, why not defer all FORGET requests to the worker instead of maintaining two paths?
+The fix used here is to pass on the lock's own error. Today that's
+always -EINTR, which GUP already returns elsewhere for a fatal signal.
 
-Fair enough, I did this in this patch to make it easier for stable. I also
-wanted it to leave the case that works today alone rather than poking the
-bear, but yes, that may be reasonable :-)
+Without "iomap: don't report -EINTR from direct I/O to fserror", iomap
+reports this -EINTR to fanotify, as it already does with GUP's others.
 
-The allocation only fails once memory has really run out, so in practice
-FORGETs still go out straight from the caller as they do now. The worker
-only sees the ones where the old code would have looped in the allocator.
+Fixes: b2a72dff85fa ("mm/gup: have internal functions get the mmap_read_lock()")
+Suggested-by: John Hubbard <jhubbard@nvidia.com>
+Link: https://lore.kernel.org/all/9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com/
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+Thanks John, here's the v2 with your diff, retested this on v7.4-rc7.
 
-This also is what virtio_fs_send_req() has done on -ENOMEM since
-bf1dd4fbe5b9 ("virtiofs: retry request submission from the worker on
--ENOMEM").
+Changes since v1:
+- Use John's diff, which forwards the error instead of hardcoding
+  -EINTR.  Matthew suggested the same, and David agreed.
 
-That said, sending every FORGET from the worker would keep the allocation
-out of eviction altogether, and there would be no fallback that only runs
-once memory is gone (which is hard to test). So if you'd still prefer that,
-I'll switch to it for v2, just let me know.
+v1: https://lore.kernel.org/all/20261214091555.2661-1-mason@kernel.org/
 
-Thanks!
+David wanted the other callers checked, and it looks like none of them
+needs the -EAGAIN.  For example, KVM handles both errors the same way,
+and io_uring now fails the request instead of queueing it again.
 
-Chris
+XFS used to only retry unaligned writes like this, but my 3779fe1637ab
+added aligned ones in v7.4-rc6.  Christoph also wanted XFS to stop
+overloading -EAGAIN.  I'm sending that separately, and this patch
+doesn't depend on it.
+
+Christian has applied the iomap patch:
+https://lore.kernel.org/all/20261214091555.2643-1-mason@kernel.org/
+
+ mm/gup.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/mm/gup.c b/mm/gup.c
+index 7605da0e06d8d..76dcef484597f 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -1678,8 +1678,9 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
+ 	 * lock must be released when this returns.
+ 	 */
+ 	if (!*locked) {
+-		if (mmap_read_lock_killable(mm))
+-			return -EAGAIN;
++		ret = mmap_read_lock_killable(mm);
++		if (ret)
++			return ret;
+ 		must_unlock = true;
+ 		*locked = 1;
+ 	}
+@@ -2012,8 +2013,9 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
+ 	 * lock must be released when this returns.
+ 	 */
+ 	if (!*locked) {
+-		if (mmap_read_lock_killable(mm))
+-			return -EAGAIN;
++		ret = mmap_read_lock_killable(mm);
++		if (ret)
++			return ret;
+ 		must_unlock = true;
+ 		*locked = 1;
+ 	}
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
