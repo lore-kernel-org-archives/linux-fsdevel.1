@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797378524;
-	b=Cten/auUwwrXXwspJH8ZtuU35w0y4Bf6fIcqctpLhplda/F7G+OwY7bFUHQTTYR3zrzj
-	 yoj4uzDjwFHbyxhkkRWGOvqy/k+DCwhMSkgLbKzi79hDraz/peUj4inNF47j/S3kpOq5n
-	 sm8n65/zIzvisqVO7sDRYlzK2+YGfyR4inaTnzspIBMg9fUteXARxmhAWoyCGJnWkbzeh
-	 bm2FP6S4Aod/uvWVznnTLcdDaz9kscCX4SdXjVX4W7EhQL9m3emi6N5lZwKNCs1fIu0Si
-	 jWvDA5VmwU9GwiEkGxNRCeNZS9cWgNQ0uode2jPqiA1J7+oQuLEsf4qebkCDI9H1Hfw==
+	t=1797379585;
+	b=RfusZPTbjEufcHYb6n4IR3eNPDahtHxs+keh6QtYhx6mRfOd7gxfv63j89X0Xy6rLNTY
+	 t8cCmfs2PUC585ksESgoyf3QbjMgHkkjHTtYoDg1J3nh8NVWrx6IC/0Q6suIV1tQVP1BR
+	 +4lE9EIr89TQP4on8Amq7MrruKaCN2Gtc9Qn1lu4j4VSMP4vW985oZ9pU6qHopmGFRyQX
+	 zK5VHOO6Glpe35XJMDCJnEMtWHlfI+k3euyKtbkan/GNPIFMpfAgfc12WB9FFCotsTkhN
+	 lWbegG+PydevrYHeu3mjIAUkLfXGU0KtPM6dvJBmoVvzGM1rxNd7x5XiZfKvFtFkoSQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378524;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=AwLS5GHeUZ5dykTqVRpiDjROrao0cjU956GwXTOYJ34=;
-	b=kyIV4fvn81P7BAFC4tl4Glb7EBqLxSKHcGr2o0IFJDo4Irs8NjzLHop465WyqYsL3i/G
-	 IGOgTh7Ye7wUp69IHQG6vSe567mr/42WpwcGi5XokWO5tXWQPR3M2stnfL64GctYTYKsA
-	 2NYQkWzD75bTRy/5Qm8JscxWx/u7UuTg7Cf+s+pwIj+P1+3OO2881B6DWUbF5FtrnX2nA
-	 r7/elvTKOJZrYeASt3FouDyfqDdy/hELfez/IJsms6Ov5iFKXUvSnBqVygfo8SOvdChMn
-	 RKAokXcaEFKKcdOeLDI4bRdGZ6tvec1kwzln8YNOidwRWlgOAl+NNcL6sYLcvY2BC3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379585;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PRVaeTOF9TmCUGBQgioxyp4DmjHvo9UHOewz22jQSKM=;
+	b=pJ/U6slyR8dOdR+iJUZZSU5dVOd91JaS7OMKoVaa5jtuori3RXTnNfqpm0nimDkAMykX
+	 IwBvNnSfS3ImI6XS0qrN9LBfHYFCJvJEpbnEmcY4yDFNJY4LM94Mcvj9FetRzVvFarQVB
+	 AB8R2Jza8JWKN74OyFduGXRFAdD4M2NfYu2vZqbXzHtvHeP9WW3XxUuFqPBF/EmHUhK2x
+	 bkEkHMzY4TRNJlH/fe3yp4fQ00L7kPD6NoQyMnhwgfzpfdPThF36df//IYHrmpaHXzHc+
+	 nnkuq4cg0yW+wKoAi5kPWImDwYaxvlZBQdOBqCUk8J76hvk1pGO3So7rsF6qKdv8T3g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fX+MnfoI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8ggjXZ3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEA99606A31D;
+	Wed, 16 Dec 2026 00:06:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8ggjXZ3
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797379584;
+	b=GBJKf8KEEuipj/XIShPKnvcE4ULsvqWDYv/NtUDIQ8NnpiAXq/pDau1Z0PpnohKaOvp/
+	 D4mdmoA/C5BzAPl01YWkIKna2JcP4GszQlp2ZkICDejQqUAyNZKBi01botg/UYl7axyV0
+	 dOdvZDDSTESPi3cg1wTFhV/j4XCR7Zh/+6v/B2lGjvEewRZbIn+Yi7+kwF8rBojodL03B
+	 5CWJ7pRkFF9nPMbs6jd8Nl2sB2F81+7xrPfoca4nA9GQzxinjvSRVQTL6rCqZf0vSSQ36
+	 8ql53S4grojDF5bdbCaQwXJrM3IceVhWkBsmNm+j69MjYB6TeYhFSUv+eJRa7nU32vg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797379584;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PRVaeTOF9TmCUGBQgioxyp4DmjHvo9UHOewz22jQSKM=;
+	b=gHgEYWpVc+0kbpO9ALSPZ1ZBdFv2MRPKT9bfpn1v6Y5wKmv5btUE6OF83yN9IX+ClAg6
+	 RWZugtdGAn8qXOYS/992Kc7iTgoZmUOURjTxSVx3xQWu0EGBn9NcRFoT3C+abe9h6aTF+
+	 GvDzEBLt2uznxMh2TPg1m+VdS0jPOFXRrNmyYQsr5E2Z3y9UjVc5p+/Tt4F7QqcYvvo8X
+	 6qxOKhXqahvBN8LnrKnJ+ge4JnO4q1fQbOyd4WTG8g/1AhAFWJi9klF/fLJ5LVXSFunaI
+	 Mg9yqhM0OVrUk62awUqc6JpWYN8odBOKnL6GFKb7PkIQhG7pvJ7g6x1v2bgtgKtT+Jg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C2CE606A337
-	for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 23:48:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C2CE606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fX+MnfoI
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso12060165e9.0
-        for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 15:48:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797378522; cv=none;
-        d=google.com; s=arc-20260327;
-        b=iHX62Fc2CZ2OYwpc0AA3FLwCKqO4+QszotzmNr8qp62mX/Vtbm3eZWdAKL8ng+hzHa
-         fQFPqVsX0FNsUZz6Wv3uKj9/AyoKDvO80PHU54e3RTapH4HJf2LOkYzyuMhHRen2xJu/
-         2KpQahxcDkqxhK0BswPMLYJGZdHsz1XrTF+bAoRQikvD4uCeDiFtr23uT4XKGOHc5bJo
-         a7V6Ktlv/oLAWZl6doxhmAm+RcxPN5juCYsnQBb8eexlnAsP1gO8q5/CvE2n30SpSDG+
-         f1uVbjJ63U6dQRZ0BGkhLAxZ9upJX1vL49waW++6J2B0mzmCsMFOe4iOu5A1BQYswc8p
-         PBfQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=AwLS5GHeUZ5dykTqVRpiDjROrao0cjU956GwXTOYJ34=;
-        fh=p7eePw8gt5CanmyAgJJ9xb2ySOrkpfDn4U7pBauB12A=;
-        b=BJTS7PsvTq50zOkMNd9gnoY+IRtR/zBHYqPlYX0yNkIFmutkEuD1Ck3+klJ3oOa5cu
-         FyxGMPpYxbzxxhDCZkvwL7mYsvSX9qqFbf2guDFSddZ8/wij9LhxDmMHUPUWhOKu/1xa
-         om1hxfBr+pmnKGYoOtPZx5tC75gPOBWKr3yqHxttQQZHD79VUrf4zguA5YIIi+5Qay6x
-         0FaB3PTocL/k84JKbwb0XLpr5z2O0mq+2FHdCjSxoxZK6AgMN2AqiCYj3uTBmEwLPy2j
-         ihKE0NxomgIyHCwhtqgG9JWKY2xITD6XO517phkSjfTHLV2TfMuZTVZOke5GGwmhgZF7
-         Cm2Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797378522; x=1797983322; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AwLS5GHeUZ5dykTqVRpiDjROrao0cjU956GwXTOYJ34=;
-        b=fX+MnfoIwHOwZXU5WeKwu+4liBSbRwa9XiCBjCiMnsRPXHsJsG1lnOVDLJX6ZVYP7f
-         FTjG+9lRL8dV9TlvVfun4a85NgJfLltlcwrDeLfzHdXX2dXAeBdn41JiSMaUeBrM6wjZ
-         07BszG27jYV353S9g0Mz05VrJ/6upsUrOSpGFD9WSx9getOmeKvEf/pzFXVMxLMGR8UB
-         ZgZc5/Z14l5cUdmbtC5fu+6AfDzF7cmGOAAYyM9GpJbx8+qlfuDJUK8OxExCE1LKVphV
-         k1tyv3bWEnygWQWgFcBnvak3PoKM6UbmaCa7UPhXhJXLcpPJqvn0Ki9pf/pniFVoRVZ4
-         rfLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797378522; x=1797983322;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AwLS5GHeUZ5dykTqVRpiDjROrao0cjU956GwXTOYJ34=;
-        b=ZjkJfTK0Kb1tqJlymWZstNNA6OJoC+Ojc9GBIRYyb4BY8zm2wqon/cQQXv37F7TIdN
-         6IBy2WTT3xIYPUYYbkx6cPCmWQmQFtCCEYmngbCr8PDLZD25Qisv6VhPd6O7xsuDANqb
-         xqcn3G1yZABwRTkvSV6h9beHsdEOGuCnDDyE1Jp8igwLm4+P68ECSiUks7MQEMFPkwZ+
-         hKlsM4AW1cFr66DAIa0fdoiQrRIpE4xs2oT11yUqtZ52iEW5jj1JGB7iLSwAkSFND9rx
-         9FfZObPariCvB5lDYYH+jZpUBSp6cOwiRAu+VCyg00/9pgHaUXzLUPNVSUZnYLVb83tT
-         klUQ==
-X-Forwarded-Encrypted: i=1; AL+hErHlK9PBB7CnptZnSjkgzo7G68+0Ff15x8jusEQ3aISMzGYNhTBKK28JLplp6Y8oZWU/LR6C7EuOq+wgIVz2@vger.kernel.org
-X-Gm-Message-State: AB4q+uFAZWkpS9Ii3lg3bH1LOYAcogPPMQFUoDc+vsB0A9NQ6KrhDdWN
-	BraJiIK0GBEo4spxsaWkXhyEuJU9Ben8ccMf16Qpf33eKsRHOsJVWdqN5zILMQmT7sGPHXbcVFB
-	9Qvx3nWKIopQlYfxJeHXCoX64Rf+HQFgRll+b
-X-Gm-Gg: AZFdTZcUI95ZsuxrpZxQh9KA+wvcT8Ca5PlYOeXk35QSe4DAJdZcZ+kIeoJEBrfCeMb
-	dIGCly6aVsF3DdQ1bJSFZ/QomxvgDzHJwV937mBqF3jJ4HBzhSs8ETlF3OTQ7YkIP0ANeFtUqyF
-	06AAancSnHW9lBbBemJvWy4P+IGE1zC2yTwk+ooSObbpHBEeznZHL6Hag0GW45z1nSv0CR/xhEW
-	Ry+MBORrfBjO86rKm2m+EslfYWEbOPgtFAgK1dH2gjOBiECtyX65PJ5mMB4srY85wJin9CmbzXn
-	U3KTs01ofw8Le0Vhc4oW7S//QjkSKfjrBIU1hEeGX3Yxg1mvKQMrGZaKgKe2p45kaqpdQ65/m6Z
-	Z+SdWoHHfex7Vm4IQ78Pdl/4tDNSex1cNanDit1WUqu8aDiPUKOlaU6lwIsTCxClaaxeX5sZ77T
-	xhT13UfEqWHFYTyKOBiuo=
-X-Received: by 2002:a05:600c:698e:b0:4bc:1cc8:9500 with SMTP id
- 5b1f17b1804b1-4bd936aba30mr10312345e9.15.1797378521789; Tue, 15 Dec 2026
- 15:48:41 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id D08761F00936;
+	Wed, 16 Dec 2026 00:06:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797379584;
+	bh=PRVaeTOF9TmCUGBQgioxyp4DmjHvo9UHOewz22jQSKM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=N8ggjXZ3TwNKvChujjpaDETFhox8Jtj1IE6jLLg3glUo2/fRGz+rSP4oe518KKqZ8
+	 UjGXk1GNMyjT3RgZ5zoDdfNGWwMqPMsBAYdPlk6bVoK7z893q255XGygsoLdBfpe6z
+	 TOcf2NcCU+aSsTuqgAikfi2rWYDXCywFG0zOWsD6vFfJW4SQJZmnJJGpTlHIi3i/Gx
+	 nqFIOK9XbByuIn8+tlCcKyP7A5ad6K5v5iDRBBb9Cul6cTcRZkiH4JYdvMr4sQZ6zJ
+	 M26E9cEO7chABpEJOa5Yf1KnkRmBnhl/W2nXl7JzPCTbyYytrw8mTyjEqChjTJdixd
+	 c7axPHF/qICMg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 50700417EE;
+	Wed, 16 Dec 2026 00:06:23 +0000 (UTC)
+From: Henrik Ma Johansson via B4 Relay <devnull+dahankzter.gmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 01:06:22 +0100
+Subject: [PATCH v4] io_uring: add support for copy_file_range
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -105,189 +82,226 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-b4-fuse-wt-eof-v2-0-9d4e15c43dae@exe.dev> <20261210-b4-fuse-wt-eof-v2-1-9d4e15c43dae@exe.dev>
-In-Reply-To: <20261210-b4-fuse-wt-eof-v2-1-9d4e15c43dae@exe.dev>
-From: Joanne Koong <joannelkoong@gmail.com>
-Date: Tue, 15 Dec 2026 15:48:29 -0800
-X-Gm-Features: Aa3M54pgnnjP5kmUa4PhIk5lDqahqVl4Vjbjo-NBXHwAZVZ-TpyJYfmviu4gbHg
-Message-ID: <CAJnrk1bC9aVCUceP2FQ=K=GsbdJ50O3+AGqh1t7pnqKr9dCDpA@mail.gmail.com>
-Subject: Re: [PATCH v2 1/3] fuse: update i_size before unlocking the EOF folio
- in write-through writes
-To: david@exe.dev
-Cc: Miklos Szeredi <miklos@szeredi.hu>, "Darrick J. Wong" <djwong@kernel.org>, 
-	Christian Brauner <brauner@kernel.org>, Shuah Khan <shuah@kernel.org>, fuse-devel@lists.linux.dev, 
-	linux-kselftest@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	regressions@lists.linux.dev, Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-cfr-rfc-v4-1-1e603baadf6d@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2XNTQ6CMBQE4KuQrq15/QGtK+9hXLTlFWoETIuNh
+ nB3ARMlupxkvpmBRAweIzlkAwmYfPRdOwW5yYitdVsh9eWUCQdegOI7al2gwVkqkIlCW+0KiWR
+ q3wI6/1iWTud3jndzQdvPfG7UPvZdeC5Xic29/9XEKNDcqLI0CFKBO1aN9tet7Royryb+cYzDy
+ vHJgdAcclRWSPx1Yu3U1wnKaC72UjDpNCizduM4vgBVgXcRIAEAAA==
+X-Change-ID: 20260927-cfr-rfc-3e136acaf64e
+To: Jens Axboe <axboe@kernel.dk>, io-uring@vger.kernel.org
+Cc: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Henrik Ma Johansson <dahankzter@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7657;
+ i=dahankzter@gmail.com; h=from:subject:message-id;
+ bh=6J9uCtaAJro/Btfqd+Wl5Z4omPmljRvyZHna0uqsB08=;
+ b=owGbwMvMwCXG83nVLZlv8sKMp9WSGLIVr/67GymbrBIk8+u+m9j8SYr7I2R2MZUeLFkV8mBSb
+ ORPvUtWHaUsDGJcDLJiiiyXalwXnmO4keuY8iEBZg4rE8gQBi5OAZjI/iqG/24SpWf7HyXeXV38
+ r2fiErc+p6nTBKr3alfWPnP1OWJ5axYjw8w9Lz55/Jf6Y1npr3yXqebly0U57MeVMpS+dD1VeHd
+ RnRUA
+X-Developer-Key: i=dahankzter@gmail.com; a=openpgp;
+ fpr=D27C45A1CE00D86D4164F0600CF3AADA1CF61F13
+X-Endpoint-Received: by B4 Relay for dahankzter@gmail.com/default with
+ auth_id=1067
+X-Original-From: Henrik Ma Johansson <dahankzter@gmail.com>
+Reply-To: dahankzter@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 9, 2026 at 10:21=E2=80=AFPM David Crawshaw via B4 Relay
-<devnull+david.exe.dev@kernel.org> wrote:
->
-> From: David Crawshaw <david@exe.dev>
->
-> Since FUSE writeback was converted to iomap, a write-through write
-> that extends the file within the folio holding the current EOF can
-> lose its data if writeback of that folio starts while the FUSE_WRITE
-> request is in flight.
->
-> fuse_perform_write() copies the data into the page cache folio, unlocks
-> it in fuse_fill_write_pages(), sends FUSE_WRITE, and only updates
-> i_size after the reply has arrived.  If the folio is dirty, writeback
-> can lock it in between, and iomap_writeback_handle_eof() zeroes the
-> folio from the old i_size to its end.
->
-> Depending on timing:
->
->  - the page cache is left with zeroes where the write's data should be,
->  - the FUSE_WRITE request itself carries zeroes, as its pages are the
->    page cache folios and are only copied when the server reads the
->    request, so the server stores zeroes,
->  - a later writeback of the zeroed folio overwrites the server data.
->
-> In each case the write returns success.  Before iomap, FUSE writeback
-> never modified the folio and cropped the request to i_size at send time,
-> so this window was harmless.  iomap, on the other hand, expects i_size
-> to cover the data in a folio before the folio is unlocked, as
-> iomap_write_iter() does for the writeback cache path.
->
-> Fix it the same way for write-through writes: keep a folio that
-> straddles i_size locked over the request when the write extends the
-> file within it and update i_size from fuse_send_write_pages() before
-> the folios are unlocked.
->
-> The locked folio must be the only folio of its request.  The earlier
-> folios of a request are unlocked, and fuse_send_write_pages() waits
-> for their writeback with the locked folio held; writeback locks the
-> folios in order and does not send a batch until it has the next folio,
-> so with a big_writes request spanning a dirty folio below i_size and
-> the EOF folio, the two would wait for each other.  So a request stops
-> before such a folio when it already holds some, and the folio starts
-> the next one.
->
-> Reproducer: a thread repeatedly stores into the EOF page through a
-> shared mapping and calls sync_file_range(SYNC_FILE_RANGE_WRITE) on it,
-> while another thread pwrite()s a few bytes past EOF within that page;
-> with a server that delays FUSE_WRITE by 200us the data was lost in
-> 493/500 runs (the selftest added in the next patch fails reliably), and i=
-n
-> 0/3000 runs with this patch.
->
-> This patch written with an AI coding assistant (Shelley using Opus 5.5).
-> I reviewed and tested it.
->
-> Fixes: ef7e7cbb323f ("fuse: use iomap for writeback")
-> Cc: stable@vger.kernel.org # v6.17+
-> Signed-off-by: David Crawshaw <david@exe.dev>
-> ---
->  fs/fuse/file.c | 37 ++++++++++++++++++++++++++++++++++++-
->  1 file changed, 36 insertions(+), 1 deletion(-)
->
-> diff --git a/fs/fuse/file.c b/fs/fuse/file.c
-> index 993a1d2b315..6bf9bbda623 100644
-> --- a/fs/fuse/file.c
-> +++ b/fs/fuse/file.c
-> @@ -1287,6 +1287,15 @@ static ssize_t fuse_send_write_pages(struct fuse_i=
-o_args *ia,
->         if (!err && ia->write.out.size > count)
->                 err =3D -EIO;
->
-> +       /*
-> +        * Extend i_size before unlocking the last folio, so that writeba=
-ck
-> +        * cannot see the newly written data beyond i_size and zero it.  =
-See
-> +        * fuse_fill_write_pages().
-> +        */
-> +       if (!err)
-> +               fuse_write_update_attr(inode, pos + ia->write.out.size,
-> +                                      ia->write.out.size);
-> +
->         for (i =3D 0; i < ap->num_folios; i++) {
->                 struct folio *folio =3D ap->folios[i];
->
-> @@ -1305,6 +1314,7 @@ static ssize_t fuse_fill_write_pages(struct fuse_io=
-_args *ia,
->  {
->         struct fuse_args_pages *ap =3D &ia->ap;
->         struct fuse_conn *fc =3D get_fuse_conn(mapping->host);
-> +       loff_t isize =3D i_size_read(mapping->host);
->         size_t count =3D 0;
->         unsigned int num;
->         int err =3D 0;
-> @@ -1334,6 +1344,22 @@ static ssize_t fuse_fill_write_pages(struct fuse_i=
-o_args *ia,
->                 folio_offset =3D offset_in_folio(folio, pos);
->                 bytes =3D min(folio_size(folio) - folio_offset, num);
->
-> +               /*
-> +                * A folio that straddles i_size and that this write exte=
-nds
-> +                * the file within is kept locked over the request (see
-> +                * below).  It must then be the only folio of the request=
-:
-> +                * the earlier folios of a request are unlocked, and
-> +                * fuse_send_write_pages() waits for their writeback with=
- the
-> +                * locked folio held, while writeback locks the folios in
-> +                * order and does not send a batch until it has the next =
-one.
-> +                */
-> +               if (ap->num_folios && folio_pos(folio) < isize &&
-> +                   pos + bytes > isize) {
-> +                       folio_unlock(folio);
-> +                       folio_put(folio);
-> +                       break;
-> +               }
-> +
->                 tmp =3D copy_folio_from_iter_atomic(folio, folio_offset, =
-bytes, ii);
->                 flush_dcache_folio(folio);
->
-> @@ -1366,7 +1392,16 @@ static ssize_t fuse_fill_write_pages(struct fuse_i=
-o_args *ia,
->                 if (tmp =3D=3D folio_size(folio))
->                         iomap_folio_mark_uptodate(folio);
->
-> -               if (folio_test_uptodate(folio)) {
-> +               /*
-> +                * Keep the folio locked until the reply if it is not upt=
-odate,
-> +                * or if it straddles i_size and this write extends the f=
-ile
-> +                * within it: writeback zeroes a folio beyond i_size
-> +                * (iomap_writeback_handle_eof()), which would wipe the d=
-ata
-> +                * just copied, both in the page cache and in the request=
-,
-> +                * while i_size has not yet been updated.
-> +                */
-> +               if (folio_test_uptodate(folio) &&
-> +                   !(folio_pos(folio) < isize && pos > isize)) {
->                         folio_unlock(folio);
->                 } else {
->                         ia->write.folio_locked =3D true;
->
+From: Henrik Ma Johansson <dahankzter@gmail.com>
 
-I think ideally we want to limit how long a folio stays locked,
-especially across server round trips and especially with large folios.
-The EOF folio having to be alone in its request also adds an extra
-FUSE_WRITE server round-trip for writes that extend beyond it, which
-if we could avoid having to do that, would be preferable.
+copy_file_range(2) lets the filesystem decide how to copy: XFS, Btrfs and
+OCFS2 share extents instead of copying data (reflink), and NFS, CIFS and
+Ceph can have the server copy without data crossing the network. Neither
+is reachable through io_uring today. IORING_OP_SPLICE requires one end to
+be a pipe, so the only io_uring alternative is two linked splices through
+a pipe, which always copies bytes.
 
-imo the cleaner fix is to have iomap skip the zeroing for fuse. afaict
-iomap zeroes the EOF folio beyond i_size because block filesystems
-write whole blocks and anything past EOF in that block would otherwise
-end up on disk but that doesn't apply to fuse, as FUSE_WRITE is byte
-granular and writeback already guarantees nothing past EOF reaches the
-server.
+Add IORING_OP_COPY_FILE_RANGE, eliminating the need for applications to
+keep a thread pool or offload mechanism just to issue copy_file_range
+without blocking. The SQE is packed like splice: fd_out in fd, off_out in
+off, off_in in splice_off_in and fd_in in splice_fd_in, where
+SPLICE_F_FD_IN_FIXED selects a registered file. Both offsets must be
+explicit and non-negative; f_pos is never read or updated. No
+copy_file_range flags exist, so splice_flags accepts only
+SPLICE_F_FD_IN_FIXED.
 
-Or another option I see is to just update i_size in
-fuse_fill_write_pages() before the folio is unlocked and roll it back
-if the server fails or shortens the write.
+There is no nonblocking path for copy_file_range, so the request is
+always punted to io-wq, like splice, fallocate and ftruncate. Writes to
+the same output file are serialized through hash_reg_file, as for those
+ops. As with other data transfer opcodes, auditing is skipped; the
+copy_file_range syscall is in no audit class either.
 
-WDYT?
+The length passed to vfs_copy_file_range() is clamped to MAX_RW_COUNT, as
+the CQE result is 32 bits and ->copy_file_range() may otherwise return
+more than INT_MAX. A short copy is allowed by copy_file_range semantics;
+callers loop, as they do for the syscall. As for other transfer opcodes,
+a result that doesn't match the requested length fails the request for
+the purpose of links. A zero length is passed through, as
+vfs_copy_file_range() does its checks before returning 0, so errors match
+the syscall.
 
-Thanks,
-Joanne
+Signed-off-by: Henrik Ma Johansson <dahankzter@gmail.com>
+---
+Testing: the liburing copy-file-range test passes on xfs, btrfs, ext4,
+tmpfs and loopback NFSv4.2 on both release and KASAN+lockdep kernels
+(including > MAX_RW_COUNT IOSQE_IO_LINK/IOSQE_IO_HARDLINK checks on xfs
+and btrfs); io_uring/ builds clean with W=1. A liburing helper, man page
+and test are ready to follow once this lands. Base: for-7.5/io_uring at
+9ab21fe7c722.
+
+AI assistance (Documentation/process/generated-content.rst): v1 was
+drafted with Claude; the v2 rebase and v3/v4 cleanups were assisted by
+Gemini. I reviewed all of it and take responsibility for it.
+---
+Changes in v4:
+- Keep unclamped sqe->len in sp->len and clamp only the length passed to
+  vfs_copy_file_range() to MAX_RW_COUNT, so requests with len > MAX_RW_COUNT
+  break IOSQE_IO_LINK chains (matching read/write and splice).
+- Fixed commit message: only ->copy_file_range() can return > INT_MAX
+  (vfs_copy_file_range() already clamps before ->remap_file_range()).
+- Rebased onto for-7.5/io_uring (9ab21fe7c722).
+- Link to v3: https://patch.msgid.link/20261209-cfr-rfc-v3-1-5384314fa09b@gmail.com
+
+Changes in v3:
+- Dropped f_pos handling; both offsets must be explicit and non-negative
+  (negative offsets are rejected with -EINVAL in prep).
+- Dropped RFC tag.
+- Link to v2: https://patch.msgid.link/20261207-cfr-rfc-v2-0-03a205e9c34e@gmail.com
+
+Changes in v2:
+- Rebased onto for-7.5/io_uring (ed5396dbee6e).
+- Switched req->flags assignment to io_req_set_flags() per commit
+  33e97a6c6080 ("io_uring: use io_req_{set,clear,switch}_flags()").
+- Dropped local -ERESTARTSYS -> -EINTR mapping (and RFC question #4)
+  now that io_issue_sqe() calls io_fixup_restart_res() on IOU_COMPLETE.
+- Also reject non-zero sqe->__pad2[0] in prep.
+- Dropped Assisted-by tag from the patch commit message per commit
+  1e035297ffda; tool disclosure stays in the cover letter.
+- Link to v1: https://patch.msgid.link/20260927-cfr-rfc-v1-0-5b9ddbe0490f@gmail.com
+---
+ include/uapi/linux/io_uring.h |  1 +
+ io_uring/opdef.c              | 11 ++++++++++
+ io_uring/splice.c             | 49 +++++++++++++++++++++++++++++++++++++++++++
+ io_uring/splice.h             |  3 +++
+ 4 files changed, 64 insertions(+)
+
+diff --git a/include/uapi/linux/io_uring.h b/include/uapi/linux/io_uring.h
+index 5225eb736bf5..401b33422f7b 100644
+--- a/include/uapi/linux/io_uring.h
++++ b/include/uapi/linux/io_uring.h
+@@ -319,6 +319,7 @@ enum io_uring_op {
+ 	IORING_OP_PIPE,
+ 	IORING_OP_NOP128,
+ 	IORING_OP_URING_CMD128,
++	IORING_OP_COPY_FILE_RANGE,
+ 
+ 	/* this goes last, obviously */
+ 	IORING_OP_LAST,
+diff --git a/io_uring/opdef.c b/io_uring/opdef.c
+index 702875f8639e..9e29638ccd77 100644
+--- a/io_uring/opdef.c
++++ b/io_uring/opdef.c
+@@ -593,6 +593,13 @@ const struct io_issue_def io_issue_defs[] = {
+ 		.prep			= io_uring_cmd_prep,
+ 		.issue			= io_uring_cmd,
+ 	},
++	[IORING_OP_COPY_FILE_RANGE] = {
++		.needs_file		= 1,
++		.hash_reg_file		= 1,
++		.audit_skip		= 1,
++		.prep			= io_copy_file_range_prep,
++		.issue			= io_copy_file_range,
++	},
+ };
+ 
+ const struct io_cold_def io_cold_defs[] = {
+@@ -852,6 +859,10 @@ const struct io_cold_def io_cold_defs[] = {
+ 		.sqe_copy		= io_uring_cmd_sqe_copy,
+ 		.cleanup		= io_uring_cmd_cleanup,
+ 	},
++	[IORING_OP_COPY_FILE_RANGE] = {
++		.name			= "COPY_FILE_RANGE",
++		.cleanup		= io_splice_cleanup,
++	},
+ };
+ 
+ const char *io_uring_get_opcode(u8 opcode)
+diff --git a/io_uring/splice.c b/io_uring/splice.c
+index efa341c4fc55..e2564b4e9ac8 100644
+--- a/io_uring/splice.c
++++ b/io_uring/splice.c
+@@ -147,3 +147,52 @@ int io_splice(struct io_kiocb *req, unsigned int issue_flags)
+ 	io_req_set_res(req, ret, 0);
+ 	return IOU_COMPLETE;
+ }
++
++int io_copy_file_range_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe)
++{
++	struct io_splice *sp = io_kiocb_to_cmd(req, struct io_splice);
++
++	if (READ_ONCE(sqe->addr3) || READ_ONCE(sqe->__pad2[0]) ||
++	    READ_ONCE(sqe->buf_index))
++		return -EINVAL;
++
++	sp->off_in = READ_ONCE(sqe->splice_off_in);
++	sp->off_out = READ_ONCE(sqe->off);
++	if (sp->off_in < 0 || sp->off_out < 0)
++		return -EINVAL;
++	sp->len = READ_ONCE(sqe->len);
++	sp->flags = READ_ONCE(sqe->splice_flags);
++	if (unlikely(sp->flags & ~SPLICE_F_FD_IN_FIXED))
++		return -EINVAL;
++	sp->splice_fd_in = READ_ONCE(sqe->splice_fd_in);
++	sp->rsrc_node = NULL;
++	io_req_set_flags(req, REQ_F_FORCE_ASYNC);
++	return 0;
++}
++
++int io_copy_file_range(struct io_kiocb *req, unsigned int issue_flags)
++{
++	struct io_splice *sp = io_kiocb_to_cmd(req, struct io_splice);
++	struct file *out = sp->file_out;
++	struct file *in;
++	ssize_t ret;
++
++	WARN_ON_ONCE(issue_flags & IO_URING_F_NONBLOCK);
++
++	in = io_splice_get_file(req, issue_flags);
++	if (!in) {
++		ret = -EBADF;
++		goto done;
++	}
++
++	ret = vfs_copy_file_range(in, sp->off_in, out, sp->off_out,
++				  min_t(size_t, sp->len, MAX_RW_COUNT), 0);
++
++	if (!(sp->flags & SPLICE_F_FD_IN_FIXED))
++		fput(in);
++done:
++	if (ret != sp->len)
++		req_set_fail(req);
++	io_req_set_res(req, ret, 0);
++	return IOU_COMPLETE;
++}
+diff --git a/io_uring/splice.h b/io_uring/splice.h
+index b9b2848327fb..83138fab8fe8 100644
+--- a/io_uring/splice.h
++++ b/io_uring/splice.h
+@@ -6,3 +6,6 @@ int io_tee(struct io_kiocb *req, unsigned int issue_flags);
+ void io_splice_cleanup(struct io_kiocb *req);
+ int io_splice_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe);
+ int io_splice(struct io_kiocb *req, unsigned int issue_flags);
++
++int io_copy_file_range_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe);
++int io_copy_file_range(struct io_kiocb *req, unsigned int issue_flags);
+
+---
+base-commit: 9ab21fe7c72251c1deb3c8ae0ca57fae815ea2a9
+change-id: 20260927-cfr-rfc-3e136acaf64e
+
+Best regards,
+--  
+Henrik Ma Johansson <dahankzter@gmail.com>
+
+
