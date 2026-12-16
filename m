@@ -1,89 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391215;
-	b=s+TclwL/Ea51QWUPKPtvcKJXK+KsPrFnaZOT6bDnWEnTZLFyX5qQQYSrPbW02EeWZyZo
-	 lnrdmPxt7Rgx/hOBHqcr8eojvF3O+nA9FLVrqUwi3CI2nxnooi7c0c/U46ipuoAaQFpiX
-	 iqEyiISAZ9wLLa6fQB1Db3hXCY33sDoCH241Oz1qQiu0N1XXRWa4w2ePmpkq4w7s/u1+T
-	 qww/GZ90WwOoKW/0+maS4nji+V7tDHb7IxsVEz7tm+9YBHAAslg0AOH2doE67G0ifvdp1
-	 EdtXOHt+uioxC6FrF4VJPlP/bL0gMyWpYaia+lPp+ikTXU/aBPuGIz730wg3YlFyhug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391215;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=hJ5vYLezm8hWVNbwl9pD04NNGtiB8JzeW4F2T1qihfY=;
-	b=F737iF+pB9AIbivuQiOPC64El86CJ2YXNDxZFGg9H3fS4OQrwIr1mkJN8nte/ZUUKCrP
-	 ZKad9mLrpml3ON8DHQZMNTebLNkm+qc+cOuBG7x4gR0CojO8V+OvqfdPy7jZIHjWTxicI
-	 GUvwgxKAK+bF2OF99KtU+0kexD8Ol3eY5aHl8CQq2ViYWDogVCIOb5w15FwImz+HDz+30
-	 IbPVIpwN8wgLLcr0xVIqPU5kYxvT3g7Ep/OTcOs3mT/TRfHbMsMUaLBHwxeFdQUptVPvs
-	 MNJwXXYwl13vEporJgb3m2eBKeOHoeS/rmbL+/087d75/nzvecRFTcE625qBtgGUfIQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.227.130
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797391835;
+	b=U4W3BhKOPV5K5PGPM1sg496RAYanBxkEeK3haZ99W/80czrl9NHxnG/UnKm80LiomT44
+	 6G/ubJFpdOISWp/U49a2AatZ4YNBpvF53WYWcPUQW+U0dIpO9z/FLiv5gG/zq2yjUypj0
+	 KvyP+m6jO62cJy7RWbS/RHI0BMaavKlENmNFFxyjHgUUq2Xs5wAjjYscI7Z6ACmmppWq7
+	 8cMsXhU7lenrUTHUZbHSoYvvEahX3T+o04ZgD5jEcPPTXv+NAHAQL4vBB0VPN/NvWlegG
+	 oBu4d80yf7pAhhC7e5IIkB5x46pJ/U+N7OleLsQ0WdrVqaqZT0j7yjGVQKJpLi+A8DA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391835;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=fl0Pxap9cbdftBYlYDjYZZT+HHLIfvVW6F1rCgq8dTw=;
+	b=zFyuEazrLObNI7gTxqfezVT6nF2BqVDqD6hCylFuKt/iSIVVPpYpnZdMetajNLjwfgop
+	 1g5kj2sZZuqGbpffMajEDqs7CMpwl/CCqMseYoVwVr4+0hL/onjKzncqwoFPwnnwJ1Z8t
+	 LyaW3E0XHm/8rBNdu6jkzUl6XBPjYzweQC0dO2mLwd6Fj6Kn1vjL5uZNdwM3aaolVhAah
+	 FlYHDtvdhw7yoSrBtsT//d9tgAW7m8JrEfbOpLFJJU/YlZW57FpOIz/Fl8JxvNSJIc4zY
+	 d40+diAQ45ikPJn6EZaWHmEIpsYw21pEoUbETtxJKssS+dB/7h30y/pMVx9rjW39pPg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fPzcSO0J;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.227.130
+Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90702606A31F
-	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 03:20:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90702606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 96ff4880f8ff11f19a56ed5b684f684d-20261216
-X-CTIC-Tags:
-	HR_CC_CHARSET, HR_CC_CHARSET_NUM, HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME
-	HR_CC_NO_NAME, HR_CHARSET, HR_CHARSET_NUM, HR_CTE_8B, HR_CTT_MISS
-	HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME, HR_SJ_DIGIT_LEN
-	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
-	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NAME
-	IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED, SA_EXISTED, SN_EXISTED
-	SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS, UD_TRUSTED, CIE_BAD
-	CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD
-	ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:79599727-1f69-4a02-af00-301288952220,IP:10,
-	URL:25,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
-	ION:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:79599727-1f69-4a02-af00-301288952220,IP:10,UR
-	L:25,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:94d42e20199539767f6120da37d248bc,BulkI
-	D:2612161120104J6BSQ2J,BulkQuantity:0,SF:17|19|38|66|78|81|82|102|127|153|
-	865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2|1,URL:11|95|82|1,File:nil,R
-	T:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DK
-	P:0,BRR:1,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_IBB,
-	TF_CID_SPAM_ULN
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 96ff4880f8ff11f19a56ed5b684f684d-20261216
-X-User: liwang@kylinos.cn
-Received: from computer.. [(116.128.244.169)] by mailgw.kylinos.cn
-	(envelope-from <liwang@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1446271185; Wed, 16 Dec 2026 11:20:05 +0800
-From: Li Wang <liwang@kylinos.cn>
-To: Miklos Szeredi <miklos@szeredi.hu>,
-	German Maglione <gmaglione@redhat.com>,
-	Vivek Goyal <vgoyal@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>
-Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"Michael S . Tsirkin" <mst@redhat.com>,
-	fuse-devel@lists.linux.dev,
-	virtualization@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	virtio-fs@lists.linux.dev,
-	Li Wang <liwang@kylinos.cn>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH v2] virtiofs: fix lost reply due to unaligned cache line sharing
-Date: Wed, 16 Dec 2026 11:19:39 +0800
-Message-Id: <20261216031939.9219-1-liwang@kylinos.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261125093908.48619-1-liwang@kylinos.cn>
-References: <20261125093908.48619-1-liwang@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34389606A31F
+	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 03:30:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34389606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fPzcSO0J
+Received: by mail-pj2-f2.google.com with SMTP id 98e67ed59e1d1-3b542ebfbf1so513670a91.0
+        for <linux-fsdevel@vger.kernel.org>; Tue, 15 Dec 2026 19:30:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797391834; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Bj/uaZGhNerdx6OtkVYSQcwRZK9P/O41v5r6NKrNtiF1vkVVXfm5+3a8of8NVLURG7
+         bqukCd7d23tMtfcokIPERO4cv7rCgkjzQN2GStPG+2CWXSX81TmQr6gQLjsz+m/M/tHr
+         owxmzVci403HxPMM5xW4DKRW5EKup54HPLZkUXYERnbA8O7mxJ30w3j4pbITUkNuEzLX
+         kT7S1+iex5ZY2hiWV6OTw6rfjPbvCodOnLXB9VL4Yuv+gRGzQWQfAn9FCmaqxddDfw73
+         cooR3gI0bYJQOuh+LYpBqZe7287If8Qr+Ruwax3Dw0u4kg3U5i8jxRS/HBKCQzuVLJy6
+         2M8w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=fl0Pxap9cbdftBYlYDjYZZT+HHLIfvVW6F1rCgq8dTw=;
+        fh=ytFfKqzTJnW4Vm89jBs4RvAUUGRheCvaRLSC68+kfkk=;
+        b=Af0juX5crMnoX/H05xYF8bzjSPfKpUd9A/PVKpGjbVN2MJct2o40BJsvI1wJMPU8Nb
+         8uxsBPsfk6o0/GDN6Z9W93V7lkS502S+4mdsHnMpCXHswoci8opxabpX96uDzN97uLMF
+         fVRQ3JGW6Me0KGqFl5DwKh20yQsFADzwv48/NB5glqk/pWvz5i/Mo80dJbv6vx/oTgka
+         rLWNxd78aY+dkN/9kdYkNKrtzYM1zXio4N1w1vK9otdyWNrbWKJCmusbrGAQ1TIQOUbm
+         MnqpMazLOEkCFQg1tBa3shikNhB4qYcUVN8sO1yh8Zr8cVybOqdTqXKpsLlKgs4RLvBl
+         lsSw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797391834; x=1797996634; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fl0Pxap9cbdftBYlYDjYZZT+HHLIfvVW6F1rCgq8dTw=;
+        b=fPzcSO0JDTCdxVZL6Gr6Cih4LQYA6Dc8SFXEfqfPHUe2SyCcdB5Q/uQZ3xdGdmuBa7
+         8n3PN2zNq2F/xKU3H62CP6hid6hdGOHESxn7A1pCQ+sFYA/mpjuF7mmerh0TeUPfoYl1
+         tqq5U4xCuBEpuRovEOHVYGNs1UcbytdtwbxOVlPL/vOypawNeGHHZcGDCrbCOrVue3ub
+         IOAkXp1lvEmhTXIIfN2QcyyX9F34KNGKEOxvXT/2XAzIvSqyDEof+nIivJnpNtYilb77
+         DJD3btXLNAbAj7+iseipF5AaRwo7unuB6xicgrtETzg4UICudzt3lPQ9fA9NZfKvIT0o
+         oAlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797391834; x=1797996634;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=fl0Pxap9cbdftBYlYDjYZZT+HHLIfvVW6F1rCgq8dTw=;
+        b=J+S/wQkU/WsDZ/UWMjD0zUdSLI8G1quCbrHHm/A3Wx7YAfeqCxridRiOzRP1QajmZy
+         nPVTQg/NubijtR/sWIj+0gOfRravPx6/GGhM7PVagmevafA87bFb/G5Ae6gINtixGIzs
+         U+6e5Grw1QtfVwwWAMQ6Vk0mgQK2ADCYnEmJs69sXt/l1oT8f6PCDG2QTYeKlQxaA8Uv
+         X1EjlklE7bBEF9zoKgWAA5vN89xWNqc57EKeu4G1qbknoUanKL55+FFiedsS7DA6k+xM
+         fuc8kmfLj6o5LL2GWCH1Uo7Ujcc5+sb0SkOi9TYAFSceOxd1/iaLJjOtAaFjIvxCgCzp
+         9Row==
+X-Forwarded-Encrypted: i=1; AL+hErGx5BCXRm4Qy6VfAzzhfsKSLH7wzUV0duDGUCNN7PzMdYItMDl1lFCCWgFHbADNBZkCPI6WFCmuReqcumLj@vger.kernel.org
+X-Gm-Message-State: AB4q+uFITS7A2xdQ+w414zGNpojw3KrqgrwH7Y4ur5wQKhF7ZzaGs9aq
+	x+CxP4MrNcPNt0oYYCkRl0POS5904Nxk7WLjKfl2Ob/6LpkSLPzdpiMzwk66qws7U1yC9kscCPE
+	gTkdZ8D8h50rQyfoiZ6s/Wz2/x2Ns4bg=
+X-Gm-Gg: AZFdTZc0GycmRqWsZOaN93ac+SZRUIJnMefppo/4lsqv5KJDWjQE2knyu1wNMHVtJgZ
+	xfQKxM4dh3uhzD3EipOLsyvPecU0IdjLKVxokRD+hKwESg3DoyvvbcfztpmKb2RZzSLqwNn8Ofn
+	Jr6NlQtpcDvuZ3asdLXZcK5pXLo9dTsm43EE9NBfFMuJK9Qm9us5jGgsXLZmmTvKVl2alm7HtLU
+	4cgz8PGPglkDg1rR3z1pnjEtBteuxPSfUxa2r2k6VR5HdMCgjwCULAUdQPJ/mLreOzhERbLwVKV
+	7RJ01WrwCywn0UsfWsCKd6lqOmWsRhjL9KJqK4P8++AYXmLUHhmGZ8x98zZzfZsNxRBznCOggdp
+	smCPhyyGBaFULAgg2MWzIs499mlRzrVCmAbAr0/ASm0T0z0sokRtFUFNPcP2TGfWlOV0=
+X-Received: by 2002:a05:6a21:e113:b0:428:53d7:1233 with SMTP id
+ adf61e73a8af0-428614b2350mr955046637.74.1797391834452; Tue, 15 Dec 2026
+ 19:30:34 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -93,91 +103,42 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261212-writeback-pin-bdi-root-wb-v1-1-7d677ac2f421@gmail.com> <20261216-unmoralisch-fehlalarm-hierbei-247a9f159fc9@brauner>
+In-Reply-To: <20261216-unmoralisch-fehlalarm-hierbei-247a9f159fc9@brauner>
+From: Pavee <pavee.zheng@gmail.com>
+Date: Wed, 16 Dec 2026 11:30:23 +0800
+X-Gm-Features: Aa3M54oLfQDhNlkqMHBEHvXjlm1aCos9kgavLDAqcglN5RliuoweCQBCRKnkZkM
+Message-ID: <CA+razEM8aBaEDTk-rt9J3FCSkrV9gfHVNgMCxppiJkZtZBjaNw@mail.gmail.com>
+Subject: Re: [PATCH] writeback: pin bdi in inode_switch_wbs_work_fn() for root wb
+To: Christian Brauner <brauner@kernel.org>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Tejun Heo <tj@kernel.org>, 
+	Baokun Li <libaokun@linux.alibaba.com>, Liz Fong-Jones <lizf@honeycomb.io>, 
+	linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Currently virtio_fs_enqueue_req() maps fuse_req::out.h in place for
-DMA_FROM_DEVICE. The object comes from the fuse_request slab, created
-with alignment 0, so the allocator only guarantees ARCH_SLAB_MINALIGN.
-out.h is 16 bytes and therefore shares a cache line with waitq.
-request_wait_answer() updates waitq while that DMA mapping is active.
+On Wed, 16 Dec 2026 00:03:23 +0100, Christian Brauner wrote:
+> Suggested fix from Jan folded in.
+>
+> ---
+>
+> Applied to the vfs.fixes branch of the vfs/vfs.git tree.
 
-On a non-coherent DMA path, unmap of this partial line writebacks the
-dirty cache line and then invalidates it. The waitq update stays, but
-the reply the device stored in out.h is overwritten by the previous
-contents of that line. Those contents are still the initial zeros of
-the header. virtio_fs_verify_response() rejects the header, and the
-request finishes with -EIO.
+Thanks for folding in Jan's idea and applying this -- looks great!
 
-A virtio-fs device with cache-coherent DMA does not require that cache
-maintenance. Losing the reply requires the device to write the buffer
-through non-coherent DMA.
+One quick thing on the Fixes tag: Sashiko has a good point that the
+root-wb UAF goes back to e1b849cfa6b6 (v6.18), where
+process_inode_switch_wbs() drops isw_nr_in_flight before
+inode_switch_wbs_work_fn() finishes (letting umount skip
+flush_workqueue(isw_wq) while wb_get() is a no-op on the root wb).
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-41eaaf0f-0eb9-4809-99cf-5f83439eb848
-Signed-off-by: Li Wang <liwang@kylinos.cn>
-Reviewed-by: Michael S. Tsirkin <mst@redhat.com>
----
-Verified the issue and fix using a helper script that extracts the actual
-struct fuse_req layout (offsetof, sizeof, alignof, and ARCH_DMA_MINALIGN)
-from the kernel build configuration and simulates a non-coherent cache-line
-writeback ("dc civac") when out.h and waitq share a 128-byte granule:
-without the fix, a dirty line on waitq overwrites the response header;
-with 128-byte alignment/isolation, the header is preserved.
+Mind updating it to:
 
- fs/fuse/dev.c        | 7 ++++++-
- fs/fuse/fuse_dev_i.h | 7 +++++++
- 2 files changed, 13 insertions(+), 1 deletion(-)
+  Fixes: e1b849cfa6b6 ("writeback: Avoid contention on wb->list_lock
+when switching inodes")
 
-diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
-index b198cc729cba..6ac1cdf15a21 100644
---- a/fs/fuse/dev.c
-+++ b/fs/fuse/dev.c
-@@ -2340,9 +2340,14 @@ static struct miscdevice fuse_miscdevice = {
- int __init fuse_dev_init(void)
- {
- 	int err = -ENOMEM;
-+	/*
-+	 * The DMA group on out.h raises the struct alignment to
-+	 * ARCH_DMA_MINALIGN where that exists.
-+	 */
- 	fuse_req_cachep = kmem_cache_create("fuse_request",
- 					    sizeof(struct fuse_req),
--					    0, 0, NULL);
-+					    __alignof__(struct fuse_req),
-+					    0, NULL);
- 	if (!fuse_req_cachep)
- 		goto out;
- 
-diff --git a/fs/fuse/fuse_dev_i.h b/fs/fuse/fuse_dev_i.h
-index a8eba46a3e51..aa817842ebd5 100644
---- a/fs/fuse/fuse_dev_i.h
-+++ b/fs/fuse/fuse_dev_i.h
-@@ -12,6 +12,7 @@
- #include <linux/wait.h>
- #include <linux/workqueue.h>
- #include <linux/fs.h>
-+#include <linux/dma-mapping.h>
- 
- /* Ordinary requests have even IDs, while interrupts IDs are odd */
- #define FUSE_INT_REQ_BIT (1ULL << 0)
-@@ -90,11 +91,17 @@ struct fuse_req {
- 		struct fuse_in_header h;
- 	} in;
- 
-+	/*
-+	 * virtiofs maps @out.h in place for DMA_FROM_DEVICE. Keep that
-+	 * header on its own DMA granule and start @waitq on the next one.
-+	 */
-+	__dma_from_device_group_begin(out);
- 	/** @out: The request output header */
- 	struct {
- 		/** @out.h: The request output header */
- 		struct fuse_out_header h;
- 	} out;
-+	__dma_from_device_group_end(out);
- 
- 	/** @waitq: Used to wake up the task waiting for completion of request */
- 	wait_queue_head_t waitq;
--- 
-2.34.1
+so v6.18+ gets it too? Happy to send a v2 if you'd like the commit
+message updated as well.
 
+Thanks!
+Pavee
