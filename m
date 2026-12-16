@@ -1,99 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797431325;
-	b=Dy3WR6x7gQGVWRL/C1jdqII+/Kw0oDGVl0UqEp4kUuhmwHvLY1aNJH66yfFwFnBK1/6S
-	 Bm6nKshL/CBghiBlMlA9Ng3lDOyMs8qse9ppamV7Gans/cF0G6n1AB48xJrkFvNYm6qcj
-	 wex2MLPkYOTy07oR29xKAS5XFxB/Q+soquRLC80slDbN3roNHX8oySESsPzJhAsrjGCRt
-	 +CgKGDiuJ2I+Bt9cc4GgKWxyRqgDcYeot8cfi3z6jLjokfmpGflCZdlF71H5FJ19NOZlD
-	 3jCIPlYKZonajZpTXWBa3zG0mrkDA3NzQNbLKyipHZxHL0SreyV2uY9v+rBe4yyBAcQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431325;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=H2XyqJVIdsuUDWhSRDvf0wTSAK/S0CwW7Bdqii96l4Y=;
-	b=nbrGRdsbPHlOd2XsAlBal61kYkE4HKSJJmaw5P+w4net4Frt5Vf4iIOdB88v5KM+IMVa
-	 CbO+RA5Cltd/Zh5HcEOMux6GNanMynDUl6AcuKfDlUKJGJM6anSvBt/5a8iTw/FFL0HsW
-	 dxBWNZ76GqHPt30pw7G23tCpPj/HyIy8rg8RULChCZkke1+Amg/XsPENRsCILcPuh0uYl
-	 BLHXFdMqTIhuPg2knCMi1PO/WRUOiUd/KSxtGLxgVJ4j/KVjqC+MG4iRdFaYa5ySgEtbB
-	 u5LhVGSLXV6NbE2UFUsyeloSXZ19mVU0Rw8HvYUm+W82zQTB8RPxgQ30yY7UWa/BLhw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W4dEffjL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797431643;
+	b=fO/IN0pzDrKVw7pT80ecY6HzEM3AGW/00GgoAFbQG9ZgIWkibpRLhhMQAyooCFtJ958K
+	 XbBpKjtRebwuiu6+3N/8JsRn0cc/8WxE64FqLjXBl+o5XfVQ6C7uioJgJeW01dwA+0pIS
+	 JEpR5eZA2hw4NLn83x/KWbeMmuYJysCl/DJA5bnx6MYBDbXdcA3ilMGzejax+MxlNEcrn
+	 86qhlYSNetyz2phWQ1O2pF3EWZ7RDEwswCY8Efi/Iqw1gKHb+M2GHj92HtDMmdJPXpuB9
+	 Ui14+6ffLJCtLa/QTPlRWjJEin9GKdCA+wTP6fQoVAAFV7rksNI9Mvm5fLDiWF84Yiw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431643;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=Y2NL0Fx1q5GoD3A1Ek5MK0A10DmDk26DL4X/3tTHgxs=;
+	b=a9KhWQDCWQFqzS3uLIOaAnktlUfI/fGR8WgCNN0f6T84oAtQclOVJ7uNdC0VWkQw0UfL
+	 +ZzouaKO6VTzZ7895xs04u6SaxIDk4DbFRNhuWaOi+p7k4sxn/s6kLXJeroXYo7S052nF
+	 GZUthrUlUBGz7ymmQoXZesQ0JrIS2p3BniLzI/SOH9ihTj2KfaDQAa8SjTwyQT26ZQpJP
+	 SWXXwgXEQn5Sgyez0WPno9zRxewbASg4q46PZDt9tvaEZOITTtfnlDgRzNE6eKDfij7H8
+	 dVu3eY0lgYAOd8ND9Pd4f0H1tGxzOu810VDlmd0oQzEO48Qg6tB3ykZ6bmCz1CucdkQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=FAOq82iT;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=TFo9OnwT;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=FAOq82iT;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=TFo9OnwT;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC96606A321
-	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 14:28:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DC96606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC89606A31D
+	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 14:34:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFC89606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W4dEffjL
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a18d15c4cso3084267eec.1
-        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 06:28:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797431325; cv=none;
-        d=google.com; s=arc-20260327;
-        b=G09bIHGh9bJyL1LACtwdyEvIDBtibuWljB2KIo8QwAvYvjmRA56LQB0XHQ56tR9TA0
-         yh3A9MHvPQAg3C6nh+n+FQJ3ScgDkvatA+ym/gOFruKbfMibBowUyaL0l3ZnDkIKR7is
-         bTzBiuHI9xgyaqj5E2PhnW/kQFfsE0HUfEBV/RMh/aeO9rt9xceGbcsu/2Nbn3+BSDXS
-         N3zldU0UqAkk73bPIHa4yzpJk20I5sB7EO2gzPeMHYd1PEqZnLBASToJ7Riu8qtyk0En
-         KW05UBr8F6bRXgIkzjfs4u1CCdnVFZdr2/J0GYPEbvbD1IpPrmX7Wrm3lgzFLedi6gN/
-         /XYw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=H2XyqJVIdsuUDWhSRDvf0wTSAK/S0CwW7Bdqii96l4Y=;
-        fh=TJa9Zwb5/725zZJWW1itm2/6ltFeFhe1hdceUc3MBQI=;
-        b=oieuSif4p5nUDkGFMxxUW+Yr9+yqT79U2yJNNkzkAdixP5HYhpbWQAOaeIfYgzjkgI
-         dVOASyaMWCnui7V4a9oR6WMsnIB+vLOf0Cmb9NerUAZi8C527HmO8L81kBR12yA7WI6C
-         0fHEYzd1yvKoPK//2AUDIsA/D2L66ulSm/30anUHg0WQ3Ujfiv7y+BUReFyJSXSIVeaE
-         hz9GN/2ntRIY5p/NTZOtXp8YLE6y1YOCBztg//fhWRakwYcLeVLIm1/Q1ON1B8pOj4KO
-         jfjFRtphOmCW/9c8F8/hwUZ8h7DkfxfJmXsoehncQCnPYScI3xyZqNuJjLyYWrubpiZn
-         A20Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797431325; x=1798036125; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H2XyqJVIdsuUDWhSRDvf0wTSAK/S0CwW7Bdqii96l4Y=;
-        b=W4dEffjLjec0CBlk5MA05MCdSbY9lxNeEWk6l13QveSFF7WNTBxo/WN3pUXbbhTSfq
-         kl+f/o3/jYJekgiDrFnIZG1smPiO/ZUaCLOQbDCzja8+AlygIke50yCpEu+po0Y4crzR
-         U+pKIzIxD/HMM87Gimaf1jRomrcxNAYMid9T5vabhI/3w4cnvYN/ds+w+nd2KYUv9UhY
-         1yv4zl1yylibeau8OJp24sldVBne9yf5spLSwled0T9qEGS0/YYbRNz8y9x7Or3U4ym1
-         bTU/pRlvNXxlbDbjqrIyseE4g78t+p7rqrr56sJCAN8kcHpA/JdmyZTZUCSmdBxpbOHj
-         Jhfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797431325; x=1798036125;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=H2XyqJVIdsuUDWhSRDvf0wTSAK/S0CwW7Bdqii96l4Y=;
-        b=xdgGmsPn1rwA+2nkvW7afsINwjpK4jvFmY5QzRfrTtasCWv7S5M+WSTQJkUAQ06RYb
-         gfhrXf7+ffYmh1azdsMk/m8C6SziPnJgkNQnUuMq9kvdBlTs5IuCMHnwldZ3RkpTyF99
-         oHPxjBDGtFWv52tWks8OZLKIQwo2I8RU7KeiHDIIRZxbLGcnZ6USUmdHzJHOnjpebqQZ
-         MUD9uVixBGKQbWa4u1X90T8Ttz00la2bho9VOUyq8rp+qUrm/13bm4aGtq8kQDOSHPad
-         fub9q90KIxyBOhjqO47pMJ0zyDM/oD5/zjd0dzkbT+5QN0uzPfnhBnEAe9mNWQXfaiDt
-         RljA==
-X-Forwarded-Encrypted: i=1; AL+hErG0Xaj0GIVUdj4DpScUqO9jrJY+Ggl6pC1G+/70odCH6tB8jVM9I5iAK98Nk3sykPgVb5ekSy+Q2AEup48G@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9esZgpjdoFY4PVu82bTgzkq4QJs6PcrQMFZrI06G0d1Z9YvnA
-	58DjZ3rDqjMAqFlLTCmcETTekRvuN86sFZ79U9ZADcCUK6RFj3v/4lZAvMz+k5MDQ/bKX67s7R5
-	H7/5FzO2jw2Wtkp7BpvQZw1LmwXIVAXI=
-X-Gm-Gg: AZFdTZc4wTBBi+JhEav+zffIvA/9EPkTCa1VRfugkKdticq5PkWTXn6ZsVqpUOxt95V
-	8QYQZR/UqnVqMhrhU/hoAtP9BSNEODZm5UgmzuWwN5kBHSbummg7EmWumkhLjKsOi1qYGcwDzKi
-	KIqxCTH93YbXEKQm6sm3VnjqzMfho3Y4Tz0KQD10EOZkOtw14YmW0XOJjW007B0QgfrJkgKC8t0
-	qo5DpPlxCQ+PRYcKhKHhRoW28Y2+OF9rmvx3B6pKcJCbKUbB5QbBClWPMEgUnavWTF90n+yBfZI
-	uBTLj2wrBaNst+XB6Dl9zCmVOJCgcbcxJKDJum/tujI5TgTSCWeX7+bgcQ6hwnEaj8iOOVwLjnA
-	dwpKEClImBhNmb5UXXF5IRoMiSuoGQ0sCR2I1L+O2tlM9NsC05ypriFNY9Q==
-X-Received: by 2002:a05:7300:2201:b0:38a:4b1b:1b3 with SMTP id
- 5a478bee46e88-38a542fb013mr4543872eec.20.1797431324593; Wed, 16 Dec 2026
- 06:28:44 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=FAOq82iT;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=TFo9OnwT;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=FAOq82iT;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=TFo9OnwT
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 2C13C22049;
+	Wed, 16 Dec 2026 14:34:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797431640; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Y2NL0Fx1q5GoD3A1Ek5MK0A10DmDk26DL4X/3tTHgxs=;
+	b=FAOq82iTxM10Hp5wQkTpzB0t75atPDHbVHufhwhabkjIIaDzyRFusy0QocR86r+nFQoHkP
+	OqvakmJDZqD6BLMB23J6WVPT3GIZE0XlG3Beub7mpmHkDkAk9RPMArQax7/jkDLjk3i6Ug
+	/73kPM5WPSHZDgG4c9xXIr2sgln5UB8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797431640;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Y2NL0Fx1q5GoD3A1Ek5MK0A10DmDk26DL4X/3tTHgxs=;
+	b=TFo9OnwTap34uLr95HbUwcDz9wVtZY+RVugbyjlLjj9wE1k4uTfTY7xknsysguAHwj5Rvv
+	7TonIFNFtteurvBA==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=FAOq82iT;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=TFo9OnwT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797431640; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Y2NL0Fx1q5GoD3A1Ek5MK0A10DmDk26DL4X/3tTHgxs=;
+	b=FAOq82iTxM10Hp5wQkTpzB0t75atPDHbVHufhwhabkjIIaDzyRFusy0QocR86r+nFQoHkP
+	OqvakmJDZqD6BLMB23J6WVPT3GIZE0XlG3Beub7mpmHkDkAk9RPMArQax7/jkDLjk3i6Ug
+	/73kPM5WPSHZDgG4c9xXIr2sgln5UB8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797431640;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Y2NL0Fx1q5GoD3A1Ek5MK0A10DmDk26DL4X/3tTHgxs=;
+	b=TFo9OnwTap34uLr95HbUwcDz9wVtZY+RVugbyjlLjj9wE1k4uTfTY7xknsysguAHwj5Rvv
+	7TonIFNFtteurvBA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id EA16413505;
+	Wed, 16 Dec 2026 14:33:59 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 7UeVNlehImt9KgAAD6G6ig
+	(envelope-from <jack@suse.cz>); Wed, 16 Dec 2026 14:33:59 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 8F7F713D9AE; Wed, 16 Dec 2026 15:33:55 +0100 (CET)
+Date: Wed, 16 Dec 2026 15:33:55 +0100
+From: Jan Kara <jack@suse.cz>
+To: shaos <shawnq1@163.com>
+Cc: brauner@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, 
+	linux-fsdevel@vger.kernel.org
+Subject: Re: [RFC PATCH v2 1/2] xattr: account for existing values on
+ replacement
+Message-ID: <tw3u2lzqvfjupr37p56ljkyxej65codwsh7g2q54jrbjdztdvo@lskt6wvw7glj>
+References: <20261214055753.835121-1-shawnq1@163.com>
+ <20261214055753.835121-2-shawnq1@163.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -103,25 +113,187 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213062917.1520799-2-oss.patchbox@gmail.com> <5e28ef30-c8e9-4e86-be0a-910c7a4179a2@kylinos.cn>
-In-Reply-To: <5e28ef30-c8e9-4e86-be0a-910c7a4179a2@kylinos.cn>
-From: Yuho Choi <oss.patchbox@gmail.com>
-Date: Wed, 16 Dec 2026 09:28:33 -0500
-X-Gm-Features: Aa3M54qH5NAIwpxXdKIJtKianOcK-bQT7h1TLYBIxgJFgeFRfr0mZ22FUKnSZe4
-Message-ID: <CAGG=RgCvT=xNPQKvJ3voWStxpRY8USx2Y0iZB4azRoJYfTguMw@mail.gmail.com>
-Subject: Re: [PATCH] virtiofs: flush the done works again after resetting the device
-To: Li Wang <liwang@kylinos.cn>
-Cc: German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>, 
-	Stefan Hajnoczi <stefanha@redhat.com>, Miklos Szeredi <miklos@szeredi.hu>, 
-	=?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214055753.835121-2-shawnq1@163.com>
+X-Spamd-Result: default: False [-13.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	ARC_NA(0.00)[];
+	FREEMAIL_TO(0.00)[163.com];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_ENVRCPT(0.00)[163.com];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[5];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -13.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 2C13C22049
+X-Spam-Flag: NO
 
-On Wed, 16 Dec 2026 at 06:01, Li Wang <liwang@kylinos.cn> wrote:
->
-> So I suggest rephrasing this to: between the end of drain and reset,
-> the device can still raise interrupts for completed requests and queue
-> done_work again.
+On Mon 14-12-26 05:57:52, shaos wrote:
+> From: Shawn Shao <shawnq1@163.com>
+> 
+> Replacing a user.* xattr in simple_xattr_set_limited() charges the full
+> new value and an additional xattr before the old value is looked up.
+> At either limit, this can return -ENOSPC even when the resulting xattr
+> count and value size remain within the limits.
+> 
+> Look up the old value while the caller serializes updates. Charge a
+> count only for a new xattr and charge only the size increase for a
+> replacement. Release reservations if simple_xattr_set() fails, and
+> account for size decreases after a successful replacement.
+> 
+> Fixes: 4fbe9e78bb41 ("xattr: move user limits for xattrs to generic infra")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
 
-Thank you for the review. I will send a v2 incorporating your suggestion.
+Hum, and is this a practical problem for you? Because frankly the
+complications you are adding in this patch are not nice and it doesn't look
+like running at the brink of xattr limits is really sensible setup anyway.
+And you can always just delete the xattr and create it again...
+
+								Honza
+
+> ---
+> Changes in v2:
+> - Split the sockfs selftest into a separate patch.
+> 
+> Tested: sockfs replacement reproducer on Linux 7.4-rc6 baseline and fixed
+> kernels.
+> 
+>  fs/xattr.c | 66 +++++++++++++++++++++++++++++++++++++++++++-----------
+>  1 file changed, 53 insertions(+), 13 deletions(-)
+> 
+> diff --git a/fs/xattr.c b/fs/xattr.c
+> index 0acea1ad77a94..c58ef4b207563 100644
+> --- a/fs/xattr.c
+> +++ b/fs/xattr.c
+> @@ -1511,6 +1511,17 @@ static inline void simple_xattr_limits_dec(struct simple_xattr_limits *limits,
+>  	atomic_dec(&limits->nr_xattrs);
+>  }
+>  
+> +static inline int simple_xattr_limits_inc_size(struct simple_xattr_limits *limits,
+> +					       size_t size)
+> +{
+> +	if (atomic_add_return(size, &limits->xattr_size) <=
+> +	    SIMPLE_XATTR_MAX_SIZE)
+> +		return 0;
+> +
+> +	atomic_sub(size, &limits->xattr_size);
+> +	return -ENOSPC;
+> +}
+> +
+>  static inline int simple_xattr_limits_inc(struct simple_xattr_limits *limits,
+>  					  size_t size)
+>  {
+> @@ -1519,11 +1530,11 @@ static inline int simple_xattr_limits_inc(struct simple_xattr_limits *limits,
+>  		return -ENOSPC;
+>  	}
+>  
+> -	if (atomic_add_return(size, &limits->xattr_size) <= SIMPLE_XATTR_MAX_SIZE)
+> -		return 0;
+> -
+> -	simple_xattr_limits_dec(limits, size);
+> -	return -ENOSPC;
+> +	if (simple_xattr_limits_inc_size(limits, size)) {
+> +		atomic_dec(&limits->nr_xattrs);
+> +		return -ENOSPC;
+> +	}
+> +	return 0;
+>  }
+>  
+>  /**
+> @@ -1537,8 +1548,9 @@ static inline int simple_xattr_limits_inc(struct simple_xattr_limits *limits,
+>   * @flags: XATTR_CREATE, XATTR_REPLACE, or 0
+>   *
+>   * Like simple_xattr_set(), but enforces per-inode count and total value size
+> - * limits for user.* xattrs. Uses speculative pre-increment of the atomic
+> - * counters to avoid races without requiring external locks.
+> + * limits for user.* xattrs. New attributes are charged before insertion;
+> + * replacements reserve only any increase in value size. As with
+> + * simple_xattr_set(), callers must serialize writes to @xattrs.
+>   *
+>   * Return: On success zero is returned. On failure a negative error code is
+>   * returned.
+> @@ -1549,22 +1561,50 @@ int simple_xattr_set_limited(struct simple_xattr_cache *cache, struct list_head
+>  			     size_t size, int flags)
+>  {
+>  	struct simple_xattr *old_xattr;
+> -	int ret;
+> +	size_t reserved_size = 0;
+> +	bool reserved_count = false;
+> +	int old_size, ret;
+>  
+>  	if (value) {
+> -		ret = simple_xattr_limits_inc(limits, size);
+> -		if (ret)
+> -			return ret;
+> +		old_size = simple_xattr_get(cache, xattrs, name, NULL, 0);
+> +		if (old_size >= 0) {
+> +			if (flags & XATTR_CREATE)
+> +				return -EEXIST;
+> +
+> +			if (size > old_size) {
+> +				reserved_size = size - old_size;
+> +				ret = simple_xattr_limits_inc_size(limits,
+> +								   reserved_size);
+> +				if (ret)
+> +					return ret;
+> +			}
+> +		} else {
+> +			if (old_size != -ENODATA)
+> +				return old_size;
+> +			if (flags & XATTR_REPLACE)
+> +				return -ENODATA;
+> +
+> +			ret = simple_xattr_limits_inc(limits, size);
+> +			if (ret)
+> +				return ret;
+> +			reserved_size = size;
+> +			reserved_count = true;
+> +		}
+>  	}
+>  
+>  	old_xattr = simple_xattr_set(cache, xattrs, name, value, size, flags);
+>  	if (IS_ERR(old_xattr)) {
+> -		if (value)
+> +		if (reserved_count)
+>  			simple_xattr_limits_dec(limits, size);
+> +		else if (reserved_size)
+> +			atomic_sub(reserved_size, &limits->xattr_size);
+>  		return PTR_ERR(old_xattr);
+>  	}
+>  	if (old_xattr) {
+> -		simple_xattr_limits_dec(limits, old_xattr->size);
+> +		if (!value)
+> +			simple_xattr_limits_dec(limits, old_xattr->size);
+> +		else if (size < old_xattr->size)
+> +			atomic_sub(old_xattr->size - size, &limits->xattr_size);
+>  		simple_xattr_free_rcu(old_xattr);
+>  	}
+>  	return 0;
+> -- 
+> 2.34.1
+> 
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
