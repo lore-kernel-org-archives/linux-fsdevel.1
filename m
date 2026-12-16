@@ -1,97 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797434104;
-	b=Ciyfcm1YkHlLLFzW2z3TFKWidCa0LpDZK821BlZeEUhzXJ09lJvreaa/bisHH2MKSNAb
-	 Yn8E4aAHXVQ80ponfIv3xNuqOt4VYAwv50VtaLsvdTb0NmvnDesnye+iKJ8AuHmXTswXI
-	 VOkC5rcVpaFfu85gIMTf9RtWK7vHXpA1M6DWME+cpNgBMB9x0gXU7v1it1N7ir5gL1FzU
-	 D81J/SsyxhHz6cuBF7swM5APg5CAC3jSCIn+Pd1plV69GRmIFbZCEdxUQ3Nu5Oc9+8F+K
-	 y+7005IM353uMCNcjNZaw2cSCjrv0SxHD/6XUSyIGpHsHIP2/aPf2iqC/SnTYy5d86g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434104;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=JQ8IF32sO3IylQ2lQdoTuiaYxfmG73F1e0mj2pvr+rY=;
-	b=gV/FOdJ1HWqfHu2GRBYpuiPiHHoTmqeSs2HXRnhcB7IzEjrR2L/yLKUEe45Anyf9GyjT
-	 LSNUtqy0hq2XvPloCUVBcO+vDAE9OiuY0VEHH7HoBN96VRsptdnri8zHW71vZ5bw+TDwG
-	 pIjPcCRejgr7xtOfRqfyfkPb5DcAC7qKa64kWo47wCiX4lYnMOFIUEGRMJj6RB3lx1mOT
-	 MKVXly5paKR97hM7YfFmKaaVhJS1AVPn/IXg+3Pj9K/pBhOBfqf1jrFaluKxmxw3En3RN
-	 Lz7Hjd0tIrVDJDip9vP4IefvIBwbstV9AzabzbBjGPdWQS5NA+ScfzyiV1oAU2WEYsA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mihalicyn.com;
-	spf=pass smtp.mailfrom=mihalicyn.com;
-	dkim=pass header.d=mihalicyn.com header.i=@mihalicyn.com header.a=rsa-sha256 header.s=mihalicyn header.b=LZugxboY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797434150;
+	b=hGnPPjanDPza3CRfLemXDAqAyg8nN4WOyrAeW9McooFmu7nJWFiPpgcSmrYT3JokeR8B
+	 u09AxBJ/gPzpnouJv+22tBPvwYNpXn+1z4IHz5mYDAOXrkxd7nCgglAg7FylnZY6hRAJq
+	 aTh5vRPPqCp4iFwAQxaJ0AmCCbYb/x4Ge6Im6qQXfhhKNzNA2JbvtWAmOswiCex7HH1U8
+	 sNhPHGY0tUzHGs96IPN5fIqeePq+AS+9OTbFiti7k8HUXQu1jJI7NwUlrCQEU20cQBlmi
+	 QiHsqMdhmgLdCTmZ+bkIW88n0AQQKYeHDiUP8y78aEf9sHFt/Ogc1YzHpkdtqzmZuTw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434150;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
+	bh=vjrFfFbkoZfFVaMB/YUrtPCfU9ksXKynX9imxOLOdlw=;
+	b=cyZSn/xrJFCCGUz+UZjeOo20VigFqLtRYI3Tz9eTdyXzZoawz6M6bsIfVX1ey1WCc7S7
+	 Uj3B5jfpswB22qp3IgzWZ70UkeD5vwvbpBaMgE7lr9QSsfMRa9rasMzC4o0BFMbbHeWhB
+	 UMJC7js1y95j07jCFaBN4uzX2fwOVi950Cl3dprQKPTUiJquWActd3S8twwCvhzk+ZVL/
+	 Db0nXFcfMU7dXZgZMOL9ruj0c7RPIoeYiGscq4fo8svMo+X78o4MR1P2flL2fw5hiQP4g
+	 V8irsLTamo6ZK5tbdiQP9qv5pbBegeaKB3Ag0ahSiYqiJooNsE0kerEW2aeZIKtl0PQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=NcdIl9x4;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FpqplyWc;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=2szUzmy4;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=WVaiGnQH;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4284C606A31D
-	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 15:15:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4284C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mihalicyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mihalicyn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47906606A320;
+	Wed, 16 Dec 2026 15:15:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47906606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mihalicyn.com header.i=@mihalicyn.com header.a=rsa-sha256 header.s=mihalicyn header.b=LZugxboY
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c55410acdb0so297865766b.1
-        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 07:15:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797434101; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UGGQjN42VYgDodyLV7sh+RYuvu7B5wa3ZnX7aRbJ9lJyVFoaLc3jFtRmnuqUNYDrTE
-         7X4UuncGXg0jbheBzOUI3FQ+z73g6lQeB6VOB77ufcY40lKo5nIssbf1mDbvbeT+LZV3
-         ccNqwGaVZ6fS//5Pk6h0+68NSptIQrQjE1eTcaSs/NR6GfwxaaGJGJsUSbp93LWeLGRq
-         dM5Ph0ht56DISpcIMc9D8G43yoo3ChjWDoAY9B0EBZZSbZS5dZJE5LJU88VhsUSjpGF/
-         DGcFA4FZqkEYeyG/8AP2NC2CQfjXCAyBW9S+jDdnTItDHCPXumGWGHpL7heaFg3+PLub
-         v9Ow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=JQ8IF32sO3IylQ2lQdoTuiaYxfmG73F1e0mj2pvr+rY=;
-        fh=hwa6zEEOgE8rfDr+MqCPCm1Ljv4A/b81LVUJeOI9RVo=;
-        b=qvDQ5XUUlole71IS/aWiRjwNoDFHMzrfGJtoMUirH/q25QSumD+2dKCOTEqVK+84gi
-         d/PiDKNNhAj6qJr4RasE4g4jrJCeDeu9Cl0BSi95/5Sp6CQpPyn8zdfmEmPDX4NUXGRL
-         8mM0wra2KFJ5N9MbkrCgsBmDEDRtKbVdqzGEscat60b8EpelFEfAXs97tACAIeTeRjXj
-         0jDGFch/mNgtkmtAdJ+gu860+WGnhQh46YwEm94/bgZchte6ZnAD/m2o2W9WuWTUMPF1
-         yjCWsDRZWshK/MlL3x07WeCBFuy2BLYlvaA37XeyhKwojeNtMRI50CjImYpw3rLMQG9h
-         bigA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mihalicyn.com; s=mihalicyn; t=1797434101; x=1798038901; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JQ8IF32sO3IylQ2lQdoTuiaYxfmG73F1e0mj2pvr+rY=;
-        b=LZugxboYHWJYRkcZ5vxOGfVfwZee5Mo6rf/RN9Xf2L8t1CrY/dLnN6KDaDiZNbA8JH
-         pqTrZGCxt8+N2kj4ww1gWK0azq5k9hLUz99vT11flAUgar2GtNcqULO8Vh/CxGFuee2k
-         Yofu6tkkVtC2aObOZUfTFkOHYKZp+Pil5enfs=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797434101; x=1798038901;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=JQ8IF32sO3IylQ2lQdoTuiaYxfmG73F1e0mj2pvr+rY=;
-        b=VZnfi9bWG2A8WZNaj0WpvaU2L0mAp7aqCircwZ0lpcFNc2Qw9xCJZaQJNLa3Fgfg6l
-         crgR7lZVB9kKEb8DrAs2lyDunk771V8baINNRdPliGbkQAJYwJIcGISakCJ6/56KHZf/
-         HpovR8691HPv3XFq+rYB+zGogwCKQ+hKZgShQypKeWXEZ36IjrsOP90pSmqQM0LZE8vJ
-         H8u7OHUgmwyfk3yQXf9KTO7SoDuan/THd4//R/UrDPzd5Pzp5i0cktH0PfEYIK4zjjz4
-         hcxrjgvhqjannVST22jAQc++ewjhre8IDLlddh+qGVvicPS1e9cOJcurjOgqFhT5mt3P
-         0yJA==
-X-Forwarded-Encrypted: i=1; AL+hErFlSEwpGe0whiAvuGg4+PiNbvABEBgdyYA7Kmg7Vx06g7e9VK+8eujq4zSACGSHBbugRmcCiqygNL9PPFiA@vger.kernel.org
-X-Gm-Message-State: AB4q+uGRiKyIf5e5DBGlPX2iUqEAuv2PdEiXCB19JwCfxgHT4MuckiAQ
-	DZoHVQMliK9b1xb2+73cLAtptmt9j6KJZ8QKBJs4movbZAf9v2hitMYZv0ecsLCRh5Mvy4E1pLD
-	dfwSrgRjuT25+6TSpJIN4Su0gke+Np4AMMoNNH9YyLQ==
-X-Gm-Gg: AZFdTZd7UX70kmHKeWV9NGSMCJtqke3BbxA6gAY7v9I39grKhsd8wwf/bhqb6Dwa40l
-	DUWlqEZ7DGla+e44NzQUAOZ+fqEMl9pHFZer8EFS4ni1sExImAfWZnknCQKCArgxXCfJMo1hHTP
-	zEBge0ryBt5RQVapIaMnL+VprO6QInGOT8qKXDsuIfiC4o1Cy0c2+EeWfRn7pvzU6X8o/18OPcC
-	sYrU8zuxWFVK/Ow+JTINlYOGvDRqo27bGxeorlMD3WJw0GEiPkOr4OG4Gz0To3ZYqT3TkeMNkdF
-	1DBzOLkTobQ28ziQBkTfN3d6unSmSLVGL0RtHZKIz6DITGF3tvu1LSoUS4mKzxuyCw1kbYwex72
-	P1hkOobMmJp4mLl5rwe7LJX5oRURgR8+hS3CVBu+5T5K+HMAREIBTMmaz5kPXWayierDJPLn6jt
-	zFWo6MO/tblcKYU35ybPhoz49/p4uxVGA2OzlLspmmUjKeYPXL5g==
-X-Received: by 2002:a17:907:d0a:b0:c55:a0c8:f8fb with SMTP id
- a640c23a62f3a-c5674a5e003mr179082566b.7.1797434101336; Wed, 16 Dec 2026
- 07:15:01 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=NcdIl9x4;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FpqplyWc;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=2szUzmy4;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=WVaiGnQH
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 2B05C220E1;
+	Wed, 16 Dec 2026 15:15:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797434148; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vjrFfFbkoZfFVaMB/YUrtPCfU9ksXKynX9imxOLOdlw=;
+	b=NcdIl9x4MXdoIheT1p9KdIoeSWQjnSzOnWgvH2iZoJ4nYuwYt3cpvQkrZ3mz1kuBL1RBhX
+	TrcdhtRFdBUtAeHDN5FzQ3kxKfgqDLFPHUqlgZAdPtK2UxaGVbk0Je/Kea5+y5GLhBhq6i
+	ZE+XEwj1UPUgnR7Rq2yy8iwE+pwr+8c=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797434148;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vjrFfFbkoZfFVaMB/YUrtPCfU9ksXKynX9imxOLOdlw=;
+	b=FpqplyWcOqkwY9diIRmY9lqiQVqLDn3bS13v7I5H4/OJ1FuDnv54144EjfpmrPvJEr3hsn
+	NYi7OzLsz+Y+24Cg==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797434147; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vjrFfFbkoZfFVaMB/YUrtPCfU9ksXKynX9imxOLOdlw=;
+	b=2szUzmy42yuROKgUhblvFm+J9XEOVVsK+YMD4XT2RhgH0xSLGCNWAjESYLalvV5J0NNMUG
+	/KmdOpLHv0tJFmTHzOZRllhaD1mUgQ1zG7gxtjv1YDC6z7Zbt5JLII/eA0tOSX+C7ZxHPt
+	Xvl73tZAFvFeHBSjGQ1aAOCb1BKMbeU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797434147;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vjrFfFbkoZfFVaMB/YUrtPCfU9ksXKynX9imxOLOdlw=;
+	b=WVaiGnQH6aNfZz2Wb/ZKL7Spb+bVSdGmOD4U2CclPmgh1hidFQu2I4VG9wRa0TWp4ujPKO
+	sNeMT0pkZCiPmICw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CB80513408;
+	Wed, 16 Dec 2026 15:15:46 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id plkyLyKrIms7VQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Wed, 16 Dec 2026 15:15:46 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 7491F13D9C8; Wed, 16 Dec 2026 16:15:46 +0100 (CET)
+Date: Wed, 16 Dec 2026 16:15:46 +0100
+From: Jan Kara <jack@suse.cz>
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, Christoph Hellwig <hch@lst.de>, 
+	Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Amir Goldstein <amir73il@gmail.com>, Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
+	linux-nfs@vger.kernel.org, linux-block@vger.kernel.org, linux-mm@kvack.org, 
+	Linus Torvalds <torvalds@linux-foundation.org>
+Subject: Re: [PATCH 3/6] fs: free up FMODE_EXEC
+Message-ID: <5gjoischotxgtyngl52l7cgpdxhhbsgghhizobd4bs2hwegazm@p6ndk4fkibbg>
+References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
+ <20261214-work-fmode-cleanups-v1-3-5ca8e0129dc6@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -101,360 +113,178 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-work-pidfs-inode-owner-v5-0-0ed934e3fd23@kernel.org>
- <20261207-work-pidfs-inode-owner-v5-2-0ed934e3fd23@kernel.org> <457e4ca187409f73164f8b8eb9c17d8af58a516b.camel@amutable.com>
-In-Reply-To: <457e4ca187409f73164f8b8eb9c17d8af58a516b.camel@amutable.com>
-From: Alexander Mikhalitsyn <alexander@mihalicyn.com>
-Date: Wed, 16 Dec 2026 16:14:49 +0100
-X-Gm-Features: Aa3M54o-TGIaD_ys_xq0fnz6vi24qiK9t5nET6lGGKXLQv1Gdg1eusRvuljr6ac
-Message-ID: <CAJqdLro0HFDDKChmByDei8KwDhyzAhkr-v4vSPqYWiOO8b2jXg@mail.gmail.com>
-Subject: Re: [PATCH RFC v5 2/9] pidfs: add inode ownership and permission checks
-To: Alexander Mikhalitsyn <alex@amutable.com>
-Cc: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
-	Jann Horn <jannh@google.com>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	linux-kernel@vger.kernel.org, Lennart Poettering <lennart@poettering.net>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-work-fmode-cleanups-v1-3-5ca8e0129dc6@kernel.org>
+X-Spam-Flag: NO
+X-Spam-Score: -12.80
+X-Spamd-Result: default: False [-12.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-0.999];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[12];
+	RCVD_COUNT_THREE(0.00)[3];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[vger.kernel.org,lst.de,suse.cz,zeniv.linux.org.uk,gmail.com,kernel.org,kvack.org,linux-foundation.org];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,suse.cz:email]
+X-Spam-Level: 
 
-Am Mi., 16. Dez. 2026 um 15:59 Uhr schrieb Alexander Mikhalitsyn
-<alex@amutable.com>:
->
-> On Mon, 2026-12-07 at 15:36 +0100, Christian Brauner wrote:
-> > Right now we only support trusted.* xattrs which require
-> > CAP_SYS_ADMIN
-> > which doesn't really require any meaningful permission checking. But
-> > in
-> > order to support user.* xattrs and custom pidfs.* xattrs in the
-> > future
-> > we need permission checking for pidfs inodes. Add baseline permission
-> > checking that can later be extended with additional write-time checks
-> > for specific pidfs.* xattrs.
-> >
-> > Make the {u,g}id of the task the owner of the pidfs inode. The
-> > ownership
-> > is set when the dentry is first stashed and reported dynamically via
-> > getattr since credentials may change due to setuid() and similar
-> > operations. For kernel threads use root, for exited tasks use the
-> > credentials saved at exit time.
-> >
-> > The inode's ownership is dynamically updated via pidfs_update_owner()
-> > which is called from the getattr() and permission() callbacks. It
-> > writes
-> > the uid/gid directly to the inode via WRITE_ONCE(). This doesn't
-> > serialize against inode->i_op->setattr() but since pidfs rejects
-> > setattr() this isn't currently an issue. A seqcount-based approach
-> > can
-> > be used if setattr() support is added in the future [1].
-> >
-> > Save the task's credentials and thread group pid inode number at exit
-> > time so that ownership and permission checks remain functional after
-> > the
-> > task has been reaped.
-> >
-> > The permission callback updates the inode's ownership via
-> > pidfs_update_owner() and then performs standard POSIX permission
-> > checking
-> > via generic_permission() against the inode's ownership and mode bits
-> > (S_IRWXU / 0700).
-> >
-> > This is intentionally less strict than ptrace_may_access() because
-> > pidfs
-> > currently does not allow operating on data that is completely private
-> > to
-> > the process such as its mm or file descriptors. Additional checks
-> > will
-> > be needed once that changes.
+On Mon 14-12-26 23:56:07, Christian Brauner wrote:
+> FMODE_EXEC is never set in file->f_mode. OPEN_FMODE() only keeps the
+> access mode of the open flags so the bit never makes it from the open
+> flags into f_mode. execve() passes it as __FMODE_EXEC in the open flags
+> and that's where the LSMs, fsnotify and NFS test for it, in
+> file->f_flags.
+> 
+> Now that NFS doesn't use FMODE_EXEC anymore define __FMODE_EXEC as a
+> kernel internal open flag next to __O_REGULAR and free up FMODE_* bit 5.
+> __FMODE_EXEC keeps its value so nothing changes for the open flags and
+> fcntl_init() still makes sure that it doesn't alias an open flag.
+> 
+> No functional changes.
+> 
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
-Ah, and another important thing here. ptrace_may_access() checks capability
-against task's credentials user namespace, while VFS checks capabilities against
-current user ns (with extra check that UID/GIDs are mapped into
-current user_ns).
+Looks good. Feel free to add:
 
-This is also something semantically very different.
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-> >
-> > Link:
-> > https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git/log/?h=work.inode.seqcount
-> >  [1]
-> > Signed-off-by: Christian Brauner <brauner@kernel.org>
-> > ---
-> >  fs/pidfs.c | 116
-> > ++++++++++++++++++++++++++++++++++++++++++++++++++++---------
-> >  1 file changed, 100 insertions(+), 16 deletions(-)
-> >
-> > diff --git a/fs/pidfs.c b/fs/pidfs.c
-> > index 114d2713a79e..2566b69facdd 100644
-> > --- a/fs/pidfs.c
-> > +++ b/fs/pidfs.c
-> > @@ -47,21 +47,30 @@ void pidfs_get_root(struct path *path)
-> >  }
-> >
-> >  enum pidfs_attr_mask_bits {
-> > -     PIDFS_ATTR_BIT_EXIT     = 0,
-> > -     PIDFS_ATTR_BIT_COREDUMP = 1,
-> > +     PIDFS_ATTR_EXIT         = (1U << 0),
-> > +     PIDFS_ATTR_COREDUMP     = (1U << 1),
-> > +     PIDFS_ATTR_KTHREAD      = (1U << 2),
-> >  };
-> >
-> > -struct pidfs_anon_attr {
-> > -     unsigned long attr_mask;
-> > -     struct /* exit info */ {
-> > -             __u64 cgroupid;
-> > -             __s32 exit_code;
-> > -     };
-> > +struct pidfs_exit_attr {
-> > +     __u64 cgroupid;
-> > +     __s32 exit_code;
-> > +     kuid_t exit_uid;
-> > +     kgid_t exit_gid;
-> > +};
-> > +
-> > +struct pidfs_coredump_attr {
-> >       __u32 coredump_mask;
-> >       __u32 coredump_signal;
-> >       __u32 coredump_code;
-> >  };
-> >
-> > +struct pidfs_anon_attr {
-> > +     struct pidfs_exit_attr;
-> > +     atomic_t attr_mask;
-> > +     struct pidfs_coredump_attr;
-> > +};
-> > +
-> >  static struct rhashtable pidfs_ino_ht;
-> >
-> >  static const struct rhashtable_params pidfs_ino_ht_params = {
-> > @@ -106,6 +115,9 @@ struct pidfs_attr {
-> >       };
-> >  };
-> >
-> > +/* pidfs_attr_cachep is SLAB_HWCACHE_ALIGN so stay within 64 bytes.
-> > */
-> > +static_assert(sizeof(struct pidfs_attr) <= 64);
-> > +
-> >  #if BITS_PER_LONG == 32
-> >
-> >  static DEFINE_SPINLOCK(pidfs_ino_lock);
-> > @@ -409,7 +421,7 @@ static long pidfd_info(struct file *file,
-> > unsigned int cmd, unsigned long arg)
-> >               smp_rmb(); /* pairs with smp_mb__after_atomic() in
-> > pidfs_exit() */
-> >
-> >       if (mask & PIDFD_INFO_EXIT) {
-> > -             if (test_bit(PIDFS_ATTR_BIT_EXIT, &attr->attr_mask))
-> > {
-> > +             if (atomic_read(&attr->attr_mask) & PIDFS_ATTR_EXIT)
-> > {
-> >                       smp_rmb();
-> >                       kinfo.mask |= PIDFD_INFO_EXIT;
-> >  #ifdef CONFIG_CGROUPS
-> > @@ -421,7 +433,7 @@ static long pidfd_info(struct file *file,
-> > unsigned int cmd, unsigned long arg)
-> >       }
-> >
-> >       if (mask & PIDFD_INFO_COREDUMP) {
-> > -             if (test_bit(PIDFS_ATTR_BIT_COREDUMP, &attr-
-> > >attr_mask)) {
-> > +             if (atomic_read(&attr->attr_mask) &
-> > PIDFS_ATTR_COREDUMP) {
-> >                       smp_rmb();
-> >                       kinfo.mask |= PIDFD_INFO_COREDUMP |
-> > PIDFD_INFO_COREDUMP_SIGNAL | PIDFD_INFO_COREDUMP_CODE;
-> >                       kinfo.coredump_mask = attr->coredump_mask;
-> > @@ -784,6 +796,8 @@ void pidfs_exit(struct task_struct *tsk)
-> >  {
-> >       struct pid *pid = task_pid(tsk);
-> >       struct pidfs_attr *attr;
-> > +     const struct cred *cred;
-> > +     unsigned int mask;
-> >  #ifdef CONFIG_CGROUPS
-> >       struct cgroup *cgrp;
-> >  #endif
-> > @@ -813,17 +827,23 @@ void pidfs_exit(struct task_struct *tsk)
-> >        * is put
-> >        */
-> >
-> > -#ifdef CONFIG_CGROUPS
-> >       rcu_read_lock();
-> > +#ifdef CONFIG_CGROUPS
-> >       cgrp = task_dfl_cgroup(tsk);
-> >       attr->cgroupid = cgroup_id(cgrp);
-> > -     rcu_read_unlock();
-> >  #endif
-> > +     cred = __task_cred(tsk);
-> > +     attr->exit_uid = cred->uid;
-> > +     attr->exit_gid = cred->gid;
-> > +     rcu_read_unlock();
-> >       attr->exit_code = tsk->exit_code;
-> >
-> >       /* Ensure that PIDFD_GET_INFO sees either all or nothing. */
-> >       smp_wmb();
-> > -     set_bit(PIDFS_ATTR_BIT_EXIT, &attr->attr_mask);
-> > +     mask = PIDFS_ATTR_EXIT;
-> > +     if (unlikely(tsk->flags & PF_KTHREAD))
-> > +             mask |= PIDFS_ATTR_KTHREAD;
-> > +     atomic_or(mask, &attr->attr_mask);
-> >       /*
-> >        * Whoever sees that the task is unhashed must see the bit,
-> > see
-> >        * pidfd_info(). Taking tasklist_lock does not order the two
-> > stores.
-> > @@ -851,7 +871,7 @@ static void pidfs_coredump_pid(struct pid *pid,
-> >       attr->coredump_signal = cprm->siginfo->si_signo;
-> >       attr->coredump_code = cprm->siginfo->si_code;
-> >       smp_wmb();
-> > -     set_bit(PIDFS_ATTR_BIT_COREDUMP, &attr->attr_mask);
-> > +     atomic_or(PIDFS_ATTR_COREDUMP, &attr->attr_mask);
-> >  }
-> >
-> >  void pidfs_coredump(const struct coredump_params *cprm)
-> > @@ -864,6 +884,50 @@ void pidfs_coredump(const struct coredump_params
-> > *cprm)
-> >
-> >  static struct vfsmount *pidfs_mnt __ro_after_init;
-> >
-> > +static int pidfs_update_owner(struct inode *inode)
-> > +{
-> > +     struct pid *pid = inode->i_private;
-> > +     struct task_struct *task;
-> > +     struct pidfs_attr *attr;
-> > +     const struct cred *cred;
-> > +     unsigned int mask;
-> > +
-> > +     VFS_WARN_ON_ONCE(!pid);
-> > +
-> > +     attr = READ_ONCE(pid->attr);
-> > +     VFS_WARN_ON_ONCE(!attr);
-> > +
-> > +     guard(rcu)();
-> > +     task = pid_task(pid, PIDTYPE_PID);
-> > +     if (task) {
-> > +             /* Kernel threads don't have an owner. */
-> > +             if (unlikely(task->flags & PF_KTHREAD))
-> > +                     return -EPERM;
-> > +             cred = __task_cred(task);
-> > +             WRITE_ONCE(inode->i_uid, cred->uid);
-> > +             WRITE_ONCE(inode->i_gid, cred->gid);
-> > +             return 0;
-> > +     }
-> > +
-> > +     /*
-> > +      * During copy_process() with CLONE_PIDFD the task hasn't
-> > been
-> > +      * attached to the pid yet so pid_task() returns NULL and
-> > there's
-> > +      * no exit information as the task obviously hasn't exited.
-> > If
-> > +      * copy_process() fails it never will be. Nobody owns the
-> > inode
-> > +      * then.
-> > +      */
-> > +     smp_rmb(); /* pairs with smp_mb__after_atomic() in
-> > pidfs_exit() */
-> > +     mask = atomic_read(&attr->attr_mask);
-> > +     if (!(mask & PIDFS_ATTR_EXIT))
-> > +             return -ESRCH;
-> > +     if (unlikely(mask & PIDFS_ATTR_KTHREAD))
-> > +             return -EPERM;
-> > +     smp_rmb(); /* pairs with smp_wmb() in pidfs_exit() */
-> > +     WRITE_ONCE(inode->i_uid, attr->exit_uid);
-> > +     WRITE_ONCE(inode->i_gid, attr->exit_gid);
-> > +     return 0;
-> > +}
-> > +
-> >  /*
-> >   * The vfs falls back to simple_setattr() if i_op->setattr() isn't
-> >   * implemented. Let's reject it completely until we have a clean
-> > @@ -879,6 +943,9 @@ static int pidfs_getattr(const struct mnt_idmap
-> > *idmap, const struct path *path,
-> >                        struct kstat *stat, u32 request_mask,
-> >                        unsigned int query_flags)
-> >  {
-> > +     struct inode *inode = d_inode(path->dentry);
-> > +
-> > +     pidfs_update_owner(inode);
-> >       return anon_inode_getattr(idmap, path, stat, request_mask,
-> > query_flags);
-> >  }
-> >
-> > @@ -890,10 +957,22 @@ static ssize_t pidfs_listxattr(struct dentry
-> > *dentry, char *buf, size_t size)
-> >       return simple_xattr_list(inode, &pid->attr->xattrs, buf,
-> > size);
-> >  }
-> >
->
-> Hi Christian,
->
-> >
-> > +static int pidfs_permission(const struct mnt_idmap *idmap, struct
-> > inode *inode,
-> > +                         int mask)
-> > +{
-> > +     int ret;
-> > +
-> > +     ret = pidfs_update_owner(inode);
-> > +     if (ret)
-> > +             return ret;
-> > +     return generic_permission(&nop_mnt_idmap, inode, mask);
->
-> I really like the idea of this series, but what worries me is that
-> we start using CAP_DAC_{OVERRIDE, READ_SEARCH} caps basically, against
-> process object.
->
-> For IPC namespace, for example, we have CAP_IPC_OWNER (allows to bypass
-> uid/gid-based checks).
->
-> On procfs, we sometimes rely on ptrace_may_access() checks and it in
-> turns depends on CAP_SYS_PTRACE (also, allows to bypass uid/gid-based
-> checks).
->
-> I'm not against this, but just want to make sure that we thought about
-> this. ;-)
->
-> Kind regards,
-> Alex
->
-> > +}
-> > +
-> >  static const struct inode_operations pidfs_inode_operations = {
-> >       .getattr        = pidfs_getattr,
-> >       .setattr        = pidfs_setattr,
-> >       .listxattr      = pidfs_listxattr,
-> > +     .permission     = pidfs_permission,
-> >  };
-> >
-> >  static void pidfs_evict_inode(struct inode *inode)
-> > @@ -952,7 +1031,10 @@ static struct pid *pidfs_ino_get_pid(u64 ino)
-> >       attr = READ_ONCE(pid->attr);
-> >       if (IS_ERR_OR_NULL(attr))
-> >               return NULL;
-> > -     if (test_bit(PIDFS_ATTR_BIT_EXIT, &attr->attr_mask))
-> > +     if (atomic_read(&attr->attr_mask) & PIDFS_ATTR_EXIT)
-> > +             return NULL;
-> > +     /* Not attached yet, e.g., during copy_process() with
-> > CLONE_PIDFD. */
-> > +     if (!pid_has_task(pid, PIDTYPE_PID))
-> >               return NULL;
-> >       /* Within our pid namespace hierarchy? */
-> >       if (pid_vnr(pid) == 0)
-> > @@ -1136,7 +1218,8 @@ static struct dentry *pidfs_stash_dentry(struct
-> > dentry **stashed,
-> >                                        struct dentry *dentry)
-> >  {
-> >       int ret;
-> > -     struct pid *pid = d_inode(dentry)->i_private;
-> > +     struct inode *inode = d_inode(dentry);
-> > +     struct pid *pid = inode->i_private;
-> >
-> >       VFS_WARN_ON_ONCE(stashed != &pid->stashed);
-> >
-> > @@ -1144,6 +1227,7 @@ static struct dentry *pidfs_stash_dentry(struct
-> > dentry **stashed,
-> >       if (ret)
-> >               return ERR_PTR(ret);
-> >
-> > +     pidfs_update_owner(inode);
-> >       return stash_dentry(stashed, dentry);
-> >  }
-> >
+								Honza
+
+> ---
+>  fs/notify/fanotify/fanotify_user.c |  2 +-
+>  include/linux/fcntl.h              | 11 +++++++++++
+>  include/linux/fs.h                 |  7 +++----
+>  include/uapi/asm-generic/fcntl.h   |  4 ++--
+>  security/apparmor/lsm.c            |  2 +-
+>  security/tomoyo/tomoyo.c           |  2 +-
+>  6 files changed, 19 insertions(+), 9 deletions(-)
+> 
+> diff --git a/fs/notify/fanotify/fanotify_user.c b/fs/notify/fanotify/fanotify_user.c
+> index 63c9759fc3b0..29be75b8660b 100644
+> --- a/fs/notify/fanotify/fanotify_user.c
+> +++ b/fs/notify/fanotify/fanotify_user.c
+> @@ -200,7 +200,7 @@ static void fanotify_perm_watchdog_group_add(struct fsnotify_group *group)
+>   *
+>   * Internal and external open flags are stored together in field f_flags of
+>   * struct file. Only external open flags shall be allowed in event_f_flags.
+> - * Internal flags like FMODE_EXEC shall be excluded.
+> + * Internal flags like __FMODE_EXEC shall be excluded.
+>   */
+>  #define	FANOTIFY_INIT_ALL_EVENT_F_BITS				( \
+>  		O_ACCMODE	| O_APPEND	| O_NONBLOCK	| \
+> diff --git a/include/linux/fcntl.h b/include/linux/fcntl.h
+> index 204e16bbe263..ff0c3e04e1b3 100644
+> --- a/include/linux/fcntl.h
+> +++ b/include/linux/fcntl.h
+> @@ -16,6 +16,17 @@
+>  /* List of all valid flags for openat2(2)'s how->flags argument. */
+>  #define VALID_OPENAT2_FLAGS	(VALID_OPEN_FLAGS | OPENAT2_REGULAR)
+>  
+> +/*
+> + * Kernel-internal open flag for files opened for execution by execve() and
+> + * execveat(), including interpreters and AT_EXECVE_CHECK. It propagates
+> + * through op->open_flag into f->f_flags where LSMs and fsnotify test it. It
+> + * is never set in f->f_mode.
+> + *
+> + * Bit 5 is not claimed by any O_* flag on any architecture. fcntl_init()
+> + * enforces that it never aliases an open-flag bit.
+> + */
+> +#define __FMODE_EXEC		(1 << 5)
+> +
+>  /*
+>   * Kernel-internal carrier for OPENAT2_REGULAR. The UAPI bit lives in the
+>   * upper 32 bits of open_how::flags so open()/openat() cannot encode it.
+> diff --git a/include/linux/fs.h b/include/linux/fs.h
+> index 352fb2c31471..687c609b0086 100644
+> --- a/include/linux/fs.h
+> +++ b/include/linux/fs.h
+> @@ -115,8 +115,9 @@ typedef int (dio_iodone_t)(struct kiocb *iocb, loff_t offset,
+>  #define FMODE_PREAD		((__force fmode_t)(1 << 3))
+>  /* file can be accessed using pwrite */
+>  #define FMODE_PWRITE		((__force fmode_t)(1 << 4))
+> -/* File is opened for execution with sys_execve / sys_uselib */
+> -#define FMODE_EXEC		((__force fmode_t)(1 << 5))
+> +
+> +/* FMODE_* bit 5 */
+> +
+>  /* File writes are restricted (block device specific) */
+>  #define FMODE_WRITE_RESTRICTED	((__force fmode_t)(1 << 6))
+>  /* File supports atomic writes */
+> @@ -3689,8 +3690,6 @@ ssize_t simple_attr_write_signed(struct file *file, const char __user *buf,
+>  
+>  int __init list_bdev_fs_names(char *buf, size_t size);
+>  
+> -#define __FMODE_EXEC		((__force int) FMODE_EXEC)
+> -
+>  #define ACC_MODE(x) ("\004\002\006\006"[(x)&O_ACCMODE])
+>  #define OPEN_FMODE(flag) ((__force fmode_t)((flag + 1) & O_ACCMODE))
+>  
+> diff --git a/include/uapi/asm-generic/fcntl.h b/include/uapi/asm-generic/fcntl.h
+> index 883cfd7de2ef..b716764b2914 100644
+> --- a/include/uapi/asm-generic/fcntl.h
+> +++ b/include/uapi/asm-generic/fcntl.h
+> @@ -5,7 +5,7 @@
+>  #include <linux/types.h>
+>  
+>  /*
+> - * FMODE_EXEC is 0x20
+> + * __FMODE_EXEC is 0x20
+>   * These cannot be used by userspace O_* until internal and external open
+>   * flags are split.
+>   * -Eric Paris
+> @@ -22,7 +22,7 @@
+>  /* (1 << 2) must not be used -- it collides with flags on alpha, sparc */
+>  /* (1 << 3) must not be used -- it collides with flags on alpha, mips, parisc, sparc */
+>  /* (1 << 4) must not be used -- it collides with flags on mips */
+> -/* (1 << 5) is free */
+> +/* (1 << 5) must not be used -- it is the kernel-internal __FMODE_EXEC */
+>  #ifndef O_CREAT
+>  #define O_CREAT		(1 << 6)	/* not fcntl */
+>  #endif
+> diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
+> index c5f4abc4eab8..b9c526dcd9af 100644
+> --- a/security/apparmor/lsm.c
+> +++ b/security/apparmor/lsm.c
+> @@ -477,7 +477,7 @@ static int apparmor_file_open(struct file *file)
+>  	 * implicit read and executable mmap which are required to
+>  	 * actually execute the image.
+>  	 *
+> -	 * Illogically, FMODE_EXEC is in f_flags, not f_mode.
+> +	 * Illogically, __FMODE_EXEC is in f_flags, not f_mode.
+>  	 */
+>  	if (file->f_flags & __FMODE_EXEC) {
+>  		fctx->allow = MAY_EXEC | MAY_READ | AA_EXEC_MMAP;
+> diff --git a/security/tomoyo/tomoyo.c b/security/tomoyo/tomoyo.c
+> index c66e02ed8ee3..6453669bdd7e 100644
+> --- a/security/tomoyo/tomoyo.c
+> +++ b/security/tomoyo/tomoyo.c
+> @@ -328,7 +328,7 @@ static int tomoyo_file_fcntl(struct file *file, unsigned int cmd,
+>  static int tomoyo_file_open(struct file *f)
+>  {
+>  	/* Don't check read permission here if called from execve(). */
+> -	/* Illogically, FMODE_EXEC is in f_flags, not f_mode. */
+> +	/* Illogically, __FMODE_EXEC is in f_flags, not f_mode. */
+>  	if (f->f_flags & __FMODE_EXEC)
+>  		return 0;
+>  	return tomoyo_check_open_permission(tomoyo_domain(), &f->f_path,
+> 
+> -- 
+> 2.53.0
+> 
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
