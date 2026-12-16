@@ -1,55 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453163;
-	b=5ERBFYHDUkF38pRO2U9saHjv2/YBwrPDsnz3/JwPkOrOzISUxzs9Sgp+zlHKnc/wGQlk
-	 O7x79WIZw3rfbvktYlNEXE1CHrRbopb2Ycht+cg/4J/LAo9Q9cUCS1YBxt1pJXENaaLh7
-	 bc2LmTszu4bCbsML0YizUWD+bdy8RvfIZWjs+gIGWgShd9h97w91gawB8ggDDOm6Oa5hS
-	 f4lhpBZ5Hkzlw/e7NiMJzGXY7+LiQC8m8l6s8ErlwSyH4u8m73wjEvWkY12/ZGkzqBJ1d
-	 5ubKhKZnZYBq0THAwoJ6p/B85sFk8kNQQDDykkvY9ucvgpgyVm6iNfT4ZyzIChkv7FQ==
+	t=1797453293;
+	b=cEXWCSeb5VFjxT6hOZLrnqq0MLfBftMV5uBOVFyx55xFhz6SE2qJUeSr3ha2glyO/Bf1
+	 7fyJ+sRYPu6sUg8eu4VFyVaBFzZ1ObM1yMP/2yGOOjJ1NOsBNqx0ppSoF0vwNGwIR7wAT
+	 quAEvzIMOWtXJ1ifTqJ5KBcBu5e7TQz6HDnfBB/vNNDNDnaZcxeUoHQQ3GoEgfKhDd7YS
+	 gI7rVl09tTuU+yx9/b9VdiFZ7Fh54jeuP1KzuE4hvBB3NRMZZiYBl6hxdEf1eT9kzPKDg
+	 JyZqtyqyY4/kZ9MHYQh6xZC48UAtfFucodjBAKoX8dGFIlbQTRqKxohN5DXOwxR9fTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453163;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GNUVRjytzC2x7rNu+P+JstTJIMfIiKA8O6SecKDxPGY=;
-	b=wsKVcYnD2NtgIoZHo70kWdW1AfjJDEzLcJhptqTqLAuqgsPSpR8ROVOK4HCXix3FdGTV
-	 YpjwzelH2yB9kWYuCu3roEd7X6w7oWXMgtLAdZ5xWpExw0gFYnkcTCwFQDHsxEDxHRlks
-	 Envscywyk88WIxIz/COWVdqEm+qr0ZQqSMsQRFBD4HmShDGYp3XFsurZNcbUqIbm3x3D9
-	 gZgC8dOZ7fcaaGq53LDIU0kBTHGx3bUnwVSRrOb82XwRsIR2JIYTSWaiLyvrprwnMIVW4
-	 EIsFDFrTaHP279pmNCdLMr7QoDy5IZMXL/lc7zw5XI5tARPwpggjA/6CJKTCSK3DuYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453293;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=SZE2QQh9DPd044epMhWcp5GK09jH/WTZ/FglmMEQ5s8=;
+	b=Z9cNEtCp/fWFttYMf+JDlkPO1BgEl//7DGYp92/D5RvYz51+w/eAmK8f/us3j+EBYWBA
+	 av4ct7Mf8KSECWQKA/2kF5XD+GP2Na5yAnGkk+/vmpQ/ChHpNdBXV8TkbSLnehENL9/4H
+	 MfLzu8OD3H/Zd3oT4K/U9s267O49TKhdd2JEHRJlVPKrzJFQNHJJYfAFkxdbP5AV72mkZ
+	 BnBiLejJT1Il2T2hiadZfqk/f4VMQdTNzd9QJ1y4GB4oKXHO5M4NFdP9auVEv9KCvBZtf
+	 6SJ2T5myKH86WBunbgUU9FAuhtTupnOGLFNcGGZt0Od7JgmOaZ/lquQEKaozTLgZLUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxzdV4kw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XaXweGmt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61DD4606A698
-	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 20:32:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B56A606A681
+	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 20:34:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxzdV4kw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25A161F01806
-	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 20:32:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XaXweGmt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9008D1F01565;
+	Wed, 16 Dec 2026 20:34:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797453163;
-	bh=GNUVRjytzC2x7rNu+P+JstTJIMfIiKA8O6SecKDxPGY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=FxzdV4kwHuya491fc9U28cSIZWobYppfkOvJjT2jIoWkmGUIZTZ5r9I3rdsHdcSNR
-	 5dMn4vh5KRjgFjLaHH8XHLHu65VEf+3X+sKaPFXTaZQeklRlfx7Lhitg7x34xAAmAF
-	 eL8KNuweIpq8TEbsIwvj0rLnO3jS08Um8CqCnEru0wWilFQldKXanl5X85dg/DAcnC
-	 jsRSoFSHhybzM/6uw4LjtLPpysZqzHIV406dTTqRRIhbFgT5OKWsk1SGzPrY5tjeZ/
-	 j17NtBzye1L6djpw6f8Enna72lRqQDqjB5m7DQ9iseoE8PkD4rjHUBcDRBfyXta0mN
-	 MoZySDRiO+urw==
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3b03815c0f9so677411fa.2
-        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 12:32:42 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHYIckDJrK4rZUOObULnALcdzBj/mTyoAG7vFo5VzG7XkhliwpuxBr2qdvdgZjqgB/3kqESNoyVyTR77oAQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCM3mzNy4lceuTgkMRLrDDaO60SHn1gOYW/9kc4qO8Lt/uGKa5
-	DaUArTc8ruyO9hTa6FbNt+UKz97eVuXh1UAeDzHY4cB4zF4EFNdVRMuXCRWXc4d/zCBkL0n9v7K
-	Zdif5O6V1R+i9CSGCMi+IY8nPwvskAlFEdmXmpcSp
-X-Received: by 2002:a05:6512:3ca9:b0:5c3:994a:404f with SMTP id
- 2adb3069b0e04-5c54bfdb85emr1333981e87.46.1797453161464; Wed, 16 Dec 2026
- 12:32:41 -0800 (PST)
+	s=k20260515; t=1797453292;
+	bh=SZE2QQh9DPd044epMhWcp5GK09jH/WTZ/FglmMEQ5s8=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=XaXweGmtRNAARTWS5fY3RS1yN3AflUM7bzBAd89nwi0IWoMCyrK1jSZKNZwbCjBGO
+	 DXGqWDwje5BSeUxDlgc+Y8HP9O9Hd0orkVU4NxPqh3N1rOvY/Ehtq5IBNpgnjgUOAy
+	 IJeIXJ7eUNgzctZXhZB1KMrceGrJM9jTgq4Bjvfcc4oRwGcQjxKM9UUh0lGYra14Nh
+	 6HljhF21Wv46ucOMmMrqEiL9BwXJcRxgQ7AH/mzYl/tSq3LfL8WbAqAMXe9Sj9aoYz
+	 NEO6gdZ2nlv1Zy8ph5xyqUQHQaIkcC4n/sz1IJLqR2ke6TbRP4e7uhlDqrj11qBXGK
+	 mKzy6vWL9bZLA==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 02DC0780043;
+	Wed, 16 Dec 2026 15:34:51 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 15:34:52 -0500
+X-ME-Sender: <xms:6_Uia18h4y-idJfejdKXfYmzub_o2V9Vh0Y96Hp7NGQSy8MtlacjMw>
+    <xme:6_Uia0hj03T044mKVRtcU88t5v2FY7-a_455Jo6aqVRCab1vhyabFpPqBsbpvIyIv
+    69QjzZyub1yvxfAchX7nZwAQ_hz1vZxFAD4NHpakIGXKehDayu7D0k>
+X-ME-Proxy-Cause: dmFkZTFI5pqv/jNsdD0dQc57M8xCM4ILEq/kacy1DFG4zbWWqkqWQtnKdPF7fd0QUqr7w9
+    6qSoXR5nteu2qN1E5auTyzpA2T7ATGah7G7TniYj5EdqixMwoLf41dLsjnu+9/coASoxay
+    lrh51yLR9YYV3qtvlyHE2hFZxhUPDVO/VpaHCVXU7PzTmnaN+NKv66jmSp1koBmA56Ve1r
+    Jo8mqB9xZBZXW42NzieZZaJKmSDQMVRcvlSPq97oCGBozLtU5PZu7LytAhkBkGyb17Jjl+
+    HohBREs9rCS0I4H1cQY4GatTod8VYLz4rTRyD35BrwKW1DtaP3CjGblUaWL0fknC2NcFOj
+    +URwVJvkhuz34L5OaHbrxVtq36QyR0jmdrV/TY7oJcUjAzzkQRmW7TlN01IDPjGtRBLL79
+    ykrmL4yTNlHsRz2m2roon7Eov1MyeSeAQseH6sNgdpZPr5x9H7xZb7LytVPx1NkTasJ2m2
+    nnXBQsw4trdVpvOW+ZsmTHsf+e1TE93hYhwU8/kSgjGE1AOoqHNKNx4387btzOU9rmxCV/
+    p5zFvi0RlPt47UZaLzkhnmCNnXBDhixFe5rvniJoXUleGszTmzMwcHGWTzF5afRTHcQGpt
+    Vp/k7d95+Kw8P7y5pz6X0j5mqSQpQhTTQ3a6bGwPXDQ8cmvFc+bYzWmf7qoA
+X-ME-Proxy: <xmx:6_UiayX3lIfpjVXyg0oucSQMHMsx4MZ-5VAT4IpAMPEwoSxf2zyqPQ>
+    <xmx:6_Uia2tKk6eAdO08Nc45zKyEC2uNWcgtePPq_xpanPYMd5kNJKdt0Q>
+    <xmx:6_Uia17fz9yGx1znLqf6yx9WSIWVJdde-nc2dByRubzTLcG54835xw>
+    <xmx:6_Uia5QNQ4h_3vABEEQQfN-rERy4CcW817_UMqnczLZKpidFIA5fNw>
+    <xmx:6_Uia4vhH5whH_NIWN1OdymlB0dcgPqr5yCbT51dDsKY7cb2Hrr5fpWV>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id B8D17F6008E; Wed, 16 Dec 2026 15:34:51 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -59,47 +77,60 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io> <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
-In-Reply-To: <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Wed, 16 Dec 2026 12:32:30 -0800
-X-Gmail-Original-Message-ID: <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
-X-Gm-Features: Aa3M54pUPwfOcU-SVvyjqDFQ3B9ugD-fyifVBLIu4DuXvMrRregMKgE6M5wmQQs
-Message-ID: <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
-To: Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
-	Andy Lutomirski <luto@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, 
-	Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@gmail.com>, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org, 
-	netdev@vger.kernel.org, io-uring@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: ASwDAVbeNHj7
+Date: Wed, 16 Dec 2026 15:34:31 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ "John Hubbard" <jhubbard@nvidia.com>, linux-mm@kvack.org
+Cc: "Andrew Morton" <akpm@linux-foundation.org>,
+ "Matthew Wilcox" <willy@infradead.org>, "Jason Gunthorpe" <jgg@nvidia.com>,
+ "Peter Xu" <peterx@redhat.com>, "Mike Rapoport" <rppt@kernel.org>,
+ "Christoph Hellwig" <hch@lst.de>, "Carlos Maiolino" <cem@kernel.org>,
+ linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Message-Id: <1797453046.1.2.0@kernel.org>
+In-Reply-To: <b2427dbc-1fdb-423c-9da0-215983a0942c@kernel.org>
+References: <20261216185153.1391-1-mason@kernel.org>
+ <b2427dbc-1fdb-423c-9da0-215983a0942c@kernel.org>
+Subject: Re: [PATCH v2] mm/gup: don't return -EAGAIN to a killed task
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 12:20=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote=
-:
+On Wed, Dec 16, 2026, at 3:02 PM, David Hildenbrand (Arm) wrote:
+> On 12/16/26 20:13, Chris Mason wrote:
+>> XFS writes data to the wrong offset or spins a CPU if a task is killed
+>> while its direct write waits for the mmap_lock.
+>> 
+>> __get_user_pages_locked() returns -EAGAIN if a fatal signal interrupts
+>> its initial wait for the lock. XFS retries a blocking write on -EAGAIN, and
+>> if part of the buffer was already written, the retry may land the rest in the
+>> wrong place (the original file offset).
+>> 
+>> The fix used here is to pass on the lock's own error. Today that's
+>> always -EINTR, which GUP already returns elsewhere for a fatal signal.
+>> 
+>> Without "iomap: don't report -EINTR from direct I/O to fserror", iomap
+>> reports this -EINTR to fanotify, as it already does with GUP's others.
+>> 
+>> Fixes: b2a72dff85fa ("mm/gup: have internal functions get the mmap_read_lock()")
+>> Suggested-by: John Hubbard <jhubbard@nvidia.com>
+>> Link: https://lore.kernel.org/all/9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com/
+>> Signed-off-by: Chris Mason <mason@kernel.org>
 >
-> F_OFD_ADD_SEALS needs to know if it was the current process that opened a
-> file.  f_cred has the credentials that it was opened with, but they don't
-> say which process they're from.
+> Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 >
-> struct cred already has the keyring of the process, so add a cookie to it
-> too.  fork() sets a new one, and threads, execve() and everything that
-> changes the credentials keep it.
+> I'm trying to figure out how urgent that is for 7.4, as the interaction with the
+> other commits below confuse me.
+>
+> The commit it fixes is 3 years old and you didn't cc stable. That's the
+> confusing bit if this actually belongs with another fix.
+>
+> So how urgent is this?
 
+Strictly speaking 3779fe1637ab made it possible for XFS to hit this in
+the more common aligned case, and that's a 7.4-rc regression I added.
 
-Doesn't the fact that execve doesn't change it (and setuid doesn't
-change it, etc) seem like a further indication that this design is
-problematic?
+I really don't like slipping in changes late, so I personally would wait
+for 7.5. I'll defer to the xfs crew on cc:stable vs trying to put this
+in now.
+
+-chris
