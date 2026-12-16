@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797424783;
-	b=pi3ulDKhThu1pvu4RiefKG94YKSuP5EBoAY7ByuIJb4TBaRZBaxdGDAt6hnyFcZn/0US
-	 faUd2stP+OxhU95oI0bSq995aCj53A9/G9fJx3F2Vsh0gbIwCwstNS78MNwOQUXH7PHGQ
-	 DaB97+cOhALJWZLDoeVA7YQsFX4qkBK54Ii6y74vOZ9O+prlrhxKO0Gh3v5t64H2+wLV2
-	 FrKsebRVhvUT+5qjX4TQpgR8Z96C4Xs9azVh47iKt7D/natSXAmbOQ3i6+z0yvp4HBmMY
-	 T/b1oKMMgvkxZ4qHk4E2dKq69cpJbrD4oLz+3EdaV82cjrG3Llsl14xLD4NCiX2AtCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797424783;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797431325;
+	b=Dy3WR6x7gQGVWRL/C1jdqII+/Kw0oDGVl0UqEp4kUuhmwHvLY1aNJH66yfFwFnBK1/6S
+	 Bm6nKshL/CBghiBlMlA9Ng3lDOyMs8qse9ppamV7Gans/cF0G6n1AB48xJrkFvNYm6qcj
+	 wex2MLPkYOTy07oR29xKAS5XFxB/Q+soquRLC80slDbN3roNHX8oySESsPzJhAsrjGCRt
+	 +CgKGDiuJ2I+Bt9cc4GgKWxyRqgDcYeot8cfi3z6jLjokfmpGflCZdlF71H5FJ19NOZlD
+	 3jCIPlYKZonajZpTXWBa3zG0mrkDA3NzQNbLKyipHZxHL0SreyV2uY9v+rBe4yyBAcQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431325;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=jBdKS67+hp4uOhVkvpHbboeHrS2B1WMNkuKgfGiv99o=;
-	b=nUN3rUvQpPD3d+KQwIjaY/uVmCBBd8ssef4igh61J9fRnuHTYHXOk0004YVwroB2gNfx
-	 h0B+GBj1XG+R301izKxnL7JzV4beqsDiX1z/30E1CUHT4+AVmIEXL00Ea9MpmAhAsINEp
-	 8YvWiBR1Wt9SHdc6SmrjaJuycV7A7YzQ2vkMqcb4N7gj44BjhuAwYjJprJB06c88ghCqU
-	 l0iPUEABwH+QMWUGgZ+YWWc5SUxeRswhnO5mzF3206ltRIj17/EWS3BY7/yO6fLeKyq2w
-	 3KTQH8rSUxZyI1rw1Bi0taGqW/0w6goSUMFa9NGBCWS388o3mJ/rvZN8uTQERErZPYw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=coAHMpNA;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=H2XyqJVIdsuUDWhSRDvf0wTSAK/S0CwW7Bdqii96l4Y=;
+	b=nbrGRdsbPHlOd2XsAlBal61kYkE4HKSJJmaw5P+w4net4Frt5Vf4iIOdB88v5KM+IMVa
+	 CbO+RA5Cltd/Zh5HcEOMux6GNanMynDUl6AcuKfDlUKJGJM6anSvBt/5a8iTw/FFL0HsW
+	 dxBWNZ76GqHPt30pw7G23tCpPj/HyIy8rg8RULChCZkke1+Amg/XsPENRsCILcPuh0uYl
+	 BLHXFdMqTIhuPg2knCMi1PO/WRUOiUd/KSxtGLxgVJ4j/KVjqC+MG4iRdFaYa5ySgEtbB
+	 u5LhVGSLXV6NbE2UFUsyeloSXZ19mVU0Rw8HvYUm+W82zQTB8RPxgQ30yY7UWa/BLhw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W4dEffjL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5AF3606A31D
-	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 12:39:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5AF3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC96606A321
+	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 14:28:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DC96606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=coAHMpNA
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so1253465f8f.3
-        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 04:39:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W4dEffjL
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a18d15c4cso3084267eec.1
+        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 06:28:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797431325; cv=none;
+        d=google.com; s=arc-20260327;
+        b=G09bIHGh9bJyL1LACtwdyEvIDBtibuWljB2KIo8QwAvYvjmRA56LQB0XHQ56tR9TA0
+         yh3A9MHvPQAg3C6nh+n+FQJ3ScgDkvatA+ym/gOFruKbfMibBowUyaL0l3ZnDkIKR7is
+         bTzBiuHI9xgyaqj5E2PhnW/kQFfsE0HUfEBV/RMh/aeO9rt9xceGbcsu/2Nbn3+BSDXS
+         N3zldU0UqAkk73bPIHa4yzpJk20I5sB7EO2gzPeMHYd1PEqZnLBASToJ7Riu8qtyk0En
+         KW05UBr8F6bRXgIkzjfs4u1CCdnVFZdr2/J0GYPEbvbD1IpPrmX7Wrm3lgzFLedi6gN/
+         /XYw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=H2XyqJVIdsuUDWhSRDvf0wTSAK/S0CwW7Bdqii96l4Y=;
+        fh=TJa9Zwb5/725zZJWW1itm2/6ltFeFhe1hdceUc3MBQI=;
+        b=oieuSif4p5nUDkGFMxxUW+Yr9+yqT79U2yJNNkzkAdixP5HYhpbWQAOaeIfYgzjkgI
+         dVOASyaMWCnui7V4a9oR6WMsnIB+vLOf0Cmb9NerUAZi8C527HmO8L81kBR12yA7WI6C
+         0fHEYzd1yvKoPK//2AUDIsA/D2L66ulSm/30anUHg0WQ3Ujfiv7y+BUReFyJSXSIVeaE
+         hz9GN/2ntRIY5p/NTZOtXp8YLE6y1YOCBztg//fhWRakwYcLeVLIm1/Q1ON1B8pOj4KO
+         jfjFRtphOmCW/9c8F8/hwUZ8h7DkfxfJmXsoehncQCnPYScI3xyZqNuJjLyYWrubpiZn
+         A20Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797424781; x=1798029581; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=jBdKS67+hp4uOhVkvpHbboeHrS2B1WMNkuKgfGiv99o=;
-        b=coAHMpNA506DyFSlxmvim99XWBgC5JSwSYEnmCjHYKnqJ+H1wZtTP1ap7Fg1cJFv+A
-         7M7zsdgF3cD3Uw6XPnsEX7jF59LQ32falOoNGUbmNMb9YzLIde8WMlPe7f/Iqb/wCqso
-         cDpwkWPXkQ+WH9uOhv3CWEab0tHbmOSNhTZmik+UHCOKFtFhdMwthEpB4sI14x8X2t7a
-         WZk63pFhDqIb4sMveSBuRiWltErvc4/pTXxVjT6Y6b6hJyMkwE/akdEDppsChAaJePRI
-         vFgBmIQHGmv3Vzujdm+DaoOy3cE5lMyAi7uMkkTJ5ermXZ19sdeW6xSRVQV4rAHSpcv4
-         ZH+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797424781; x=1798029581;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797431325; x=1798036125; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jBdKS67+hp4uOhVkvpHbboeHrS2B1WMNkuKgfGiv99o=;
-        b=zLmDiQ+VxXzRKOLJdAo8iyYpjBLHhKgmIQ3OWRetGjBTu9hxtpqiLP20rgxAO/jxfH
-         3LNanmYjEHKY+uLmnm14csBZmRkLr2NDvJUEhwmitHcA4TnnqBxn4uVB1FkUD1M1xuCa
-         zqyWZPSIjhX2G3o9QIVR35KIx50DpIMPH/jFJABQFL/4KyEASvoagbjQChzcGmcDMWDC
-         yMJRRlWuvRcsseYWgzBy1CZXkB9hhb2986cGhwC9YMnRYc4vtFwZYk6Tb28PtiK9AIYS
-         cvUJdINL7K1h5YUCm/C3p+pnSZc8u2VrOEgtJ+96RYQeUpupmtkfvVqgIJ6Zptu5v08J
-         tmSw==
-X-Forwarded-Encrypted: i=1; AL+hErFJzdmGNCmFAQ8WGo4VJPec1WTPXf7mILQLJokg/fC7ZlRCCjf5rA9oyaFBKHZ1mZRPnNRJ+HLXPOvBbSA2@vger.kernel.org
-X-Gm-Message-State: AB4q+uFU+0wiLHClqXifL58iKbrtmhm+l+EvqmlFYRQqfO/bpBg6C7uV
-	DWSHDt+wTLBjq/yDFWH8Rf9M38WvBnboCgBs0mw6PrDaO/pM0F6JSd3Xf9dUFsuf++uo
-X-Gm-Gg: AZFdTZcHO1ipEjTjOxep7LiXJuWHbPplpw251sa/4Z2FRpk5NQKEPASVzIizEKHE8kZ
-	xm/eL4LQ7tbkBZxJNfSOEgaYAAphBRnQHk4z8F/dpVVRCYAxEtjWeginm8e4PqBpXhPqO199Can
-	LWpZzy3JmNC5/Qe2HcAiWvxXqv9xHoXTEZ5trVq2yN8jDrCw6no4qY+VkXtrznmyF+w+7g9qK/K
-	kh/wQM9nNcR6wKWZeRjyIGa1ZwqsRAcmwimq98mVxUEZpK/ySizkw1ZjBm0VVvrKquCFmJ15Hgr
-	HsfkiOElkYNHRN2Zq8sf5TQF1XWTG0C7724PZDMT33Rx0ln87BWPADHg9pjR8+aAf6+WYkMB8DI
-	EWcHI3MlS2am4QpkA+v2BXBM02yj95Hk//cjtCkKUdoXTfuVpwXCbNLLP0fuzxt0fqulD6uV+eb
-	sKNGHIYa/KKWxSUT+HH+zqO/gCUuHQ+9gDAAZyUr+AcVxcWnNKNsxjKfxPZV239p0LcrN+w4VYv
-	8tKL/T813zbICDdpXuRdrHQ3CzaKAkj9+55FIaEkU9BqzZ0NHkkhV90uhqNLwxEi/pSQvFFSjTS
-	I8NNfhYHKc2fUmevR0IC/qN5g/JihflfeXsmJbAMwt0fMx+78IaMLuuAXTjVS/cmbt1whRc6oQ2
-	RPjQ630QA
-X-Received: by 2002:a05:6000:4b0f:b0:4a7:73d5:703a with SMTP id ffacd0b85a97d-4ea7f0a7f7dmr4347011f8f.23.1797424781004;
-        Wed, 16 Dec 2026 04:39:41 -0800 (PST)
-Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com. [80.187.74.49])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm6184203f8f.4.2026.12.16.04.39.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 04:39:40 -0800 (PST)
-Message-ID: <7d9e8b74ddcb2816c15c2b556cdbdd7708069121.camel@amutable.com>
-Subject: Re: [PATCH] fcntl: don't report a live thread owner as dead in
- F_GETOWN(EX)
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Hungyu Lin <dennylin0707@gmail.com>, Christian Brauner
- <brauner@kernel.org>,  Alexander Viro <viro@zeniv.linux.org.uk>, Jeff
- Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>
-Cc: Jan Kara <jack@suse.cz>, Alexander Aring <alex.aring@gmail.com>, Pavel
- Tikhomirov <ptikhomirov@virtuozzo.com>, linux-fsdevel@vger.kernel.org
-Date: Wed, 16 Dec 2026 13:39:38 +0100
-In-Reply-To: <20261209112917.29044-1-dennylin0707@gmail.com>
-References: <20261209112917.29044-1-dennylin0707@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+        bh=H2XyqJVIdsuUDWhSRDvf0wTSAK/S0CwW7Bdqii96l4Y=;
+        b=W4dEffjLjec0CBlk5MA05MCdSbY9lxNeEWk6l13QveSFF7WNTBxo/WN3pUXbbhTSfq
+         kl+f/o3/jYJekgiDrFnIZG1smPiO/ZUaCLOQbDCzja8+AlygIke50yCpEu+po0Y4crzR
+         U+pKIzIxD/HMM87Gimaf1jRomrcxNAYMid9T5vabhI/3w4cnvYN/ds+w+nd2KYUv9UhY
+         1yv4zl1yylibeau8OJp24sldVBne9yf5spLSwled0T9qEGS0/YYbRNz8y9x7Or3U4ym1
+         bTU/pRlvNXxlbDbjqrIyseE4g78t+p7rqrr56sJCAN8kcHpA/JdmyZTZUCSmdBxpbOHj
+         Jhfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797431325; x=1798036125;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=H2XyqJVIdsuUDWhSRDvf0wTSAK/S0CwW7Bdqii96l4Y=;
+        b=xdgGmsPn1rwA+2nkvW7afsINwjpK4jvFmY5QzRfrTtasCWv7S5M+WSTQJkUAQ06RYb
+         gfhrXf7+ffYmh1azdsMk/m8C6SziPnJgkNQnUuMq9kvdBlTs5IuCMHnwldZ3RkpTyF99
+         oHPxjBDGtFWv52tWks8OZLKIQwo2I8RU7KeiHDIIRZxbLGcnZ6USUmdHzJHOnjpebqQZ
+         MUD9uVixBGKQbWa4u1X90T8Ttz00la2bho9VOUyq8rp+qUrm/13bm4aGtq8kQDOSHPad
+         fub9q90KIxyBOhjqO47pMJ0zyDM/oD5/zjd0dzkbT+5QN0uzPfnhBnEAe9mNWQXfaiDt
+         RljA==
+X-Forwarded-Encrypted: i=1; AL+hErG0Xaj0GIVUdj4DpScUqO9jrJY+Ggl6pC1G+/70odCH6tB8jVM9I5iAK98Nk3sykPgVb5ekSy+Q2AEup48G@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9esZgpjdoFY4PVu82bTgzkq4QJs6PcrQMFZrI06G0d1Z9YvnA
+	58DjZ3rDqjMAqFlLTCmcETTekRvuN86sFZ79U9ZADcCUK6RFj3v/4lZAvMz+k5MDQ/bKX67s7R5
+	H7/5FzO2jw2Wtkp7BpvQZw1LmwXIVAXI=
+X-Gm-Gg: AZFdTZc4wTBBi+JhEav+zffIvA/9EPkTCa1VRfugkKdticq5PkWTXn6ZsVqpUOxt95V
+	8QYQZR/UqnVqMhrhU/hoAtP9BSNEODZm5UgmzuWwN5kBHSbummg7EmWumkhLjKsOi1qYGcwDzKi
+	KIqxCTH93YbXEKQm6sm3VnjqzMfho3Y4Tz0KQD10EOZkOtw14YmW0XOJjW007B0QgfrJkgKC8t0
+	qo5DpPlxCQ+PRYcKhKHhRoW28Y2+OF9rmvx3B6pKcJCbKUbB5QbBClWPMEgUnavWTF90n+yBfZI
+	uBTLj2wrBaNst+XB6Dl9zCmVOJCgcbcxJKDJum/tujI5TgTSCWeX7+bgcQ6hwnEaj8iOOVwLjnA
+	dwpKEClImBhNmb5UXXF5IRoMiSuoGQ0sCR2I1L+O2tlM9NsC05ypriFNY9Q==
+X-Received: by 2002:a05:7300:2201:b0:38a:4b1b:1b3 with SMTP id
+ 5a478bee46e88-38a542fb013mr4543872eec.20.1797431324593; Wed, 16 Dec 2026
+ 06:28:44 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -104,203 +103,25 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261213062917.1520799-2-oss.patchbox@gmail.com> <5e28ef30-c8e9-4e86-be0a-910c7a4179a2@kylinos.cn>
+In-Reply-To: <5e28ef30-c8e9-4e86-be0a-910c7a4179a2@kylinos.cn>
+From: Yuho Choi <oss.patchbox@gmail.com>
+Date: Wed, 16 Dec 2026 09:28:33 -0500
+X-Gm-Features: Aa3M54qH5NAIwpxXdKIJtKianOcK-bQT7h1TLYBIxgJFgeFRfr0mZ22FUKnSZe4
+Message-ID: <CAGG=RgCvT=xNPQKvJ3voWStxpRY8USx2Y0iZB4azRoJYfTguMw@mail.gmail.com>
+Subject: Re: [PATCH] virtiofs: flush the done works again after resetting the device
+To: Li Wang <liwang@kylinos.cn>
+Cc: German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>, 
+	Stefan Hajnoczi <stefanha@redhat.com>, Miklos Szeredi <miklos@szeredi.hu>, 
+	=?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Dear Hungyu,
+On Wed, 16 Dec 2026 at 06:01, Li Wang <liwang@kylinos.cn> wrote:
+>
+> So I suggest rephrasing this to: between the end of drain and reset,
+> the device can still raise interrupts for completed requests and queue
+> done_work again.
 
-On Wed, 2026-12-09 at 11:29 +0000, Hungyu Lin wrote:
-> Since commit cc4a3f885e8f ("fcntl: make F_GETOWN(EX) return 0 on dead
-> owner task"), f_getown() and f_getown_ex() report the owner only if
-> pid_task(pid, pid_type) finds a task. For PIDTYPE_TGID this finds a
-> task only when the pid is a thread group ID.
->=20
-> F_SETOWN accepts the ID of any thread and stores it as PIDTYPE_TGID,
-
-And this is where the problem is, isn't it?
-
-Man page says that F_SETOWN can take process ID or process group ID,
-if somebody puts TID instead we should either:
-1. fail with EINVAL [ probably not acceptable as we might break
-existing
-                      users relying on this very-very old behavior ]
-2. for a given TID, figure out a corresponding TGID and stash it
-
-> and F_NOTIFY and F_SETLEASE store task_pid(current) as PIDTYPE_TGID.
-> When that thread is not the thread group leader, F_GETOWN,
-> F_GETOWN_EX
-
-same, IMHO
-
-Something like this (not tested) should do the trick:
-
----
-diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index 941a6a9..5b70172 100644
---- a/drivers/net/tun.c
-+++ b/drivers/net/tun.c
-@@ -3612,7 +3612,7 @@ static int tun_chr_fasync(int fd, struct file
-*file, int on)
- 		goto out;
-=20
- 	if (on) {
--		__f_setown(file, task_pid(current), PIDTYPE_TGID, 0);
-+		__f_setown(file, task_tgid(current), PIDTYPE_TGID, 0);
- 		tfile->flags |=3D TUN_FASYNC;
- 	} else
- 		tfile->flags &=3D ~TUN_FASYNC;
-diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index 913484f..a8e23f1 100644
---- a/drivers/tty/tty_io.c
-+++ b/drivers/tty/tty_io.c
-@@ -2204,7 +2204,7 @@ static int __tty_fasync(int fd, struct file
-*filp, int on)
- 			pid =3D tty->ctrl.pgrp;
- 			type =3D PIDTYPE_PGID;
- 		} else {
--			pid =3D task_pid(current);
-+			pid =3D task_tgid(current);
- 			type =3D PIDTYPE_TGID;
- 		}
- 		get_pid(pid);
-diff --git a/fs/fcntl.c b/fs/fcntl.c
-index 9b71bc9..53c114a 100644
---- a/fs/fcntl.c
-+++ b/fs/fcntl.c
-@@ -150,6 +150,21 @@ void __f_setown(struct file *filp, struct pid
-*pid, enum pid_type type,
- }
- EXPORT_SYMBOL(__f_setown);
-=20
-+/*
-+ * F_SETOWN and SIOCSPGRP name a process, but have always accepted the
-ID of
-+ * any of its threads. Use the thread group's pid instead, so that the
-owner
-+ * stays valid for as long as the process lives, and F_GETOWN reports
-the
-+ * process ID.
-+ *
-+ * Must be called under rcu_read_lock().
-+ */
-+static struct pid *f_owner_tgid(struct pid *pid)
-+{
-+	struct task_struct *task =3D pid_task(pid, PIDTYPE_PID);
-+
-+	return task ? task_tgid(task) : pid;
-+}
-+
- int f_setown(struct file *filp, int who, int force)
- {
- 	enum pid_type type;
-@@ -177,6 +192,8 @@ int f_setown(struct file *filp, int who, int force)
- 		pid =3D find_vpid(who);
- 		if (!pid)
- 			ret =3D -ESRCH;
-+		else if (type =3D=3D PIDTYPE_TGID)
-+			pid =3D f_owner_tgid(pid);
- 	}
-=20
- 	if (!ret)
-@@ -250,6 +267,11 @@ static int f_setown_ex(struct file *filp, unsigned
-long arg)
- 	pid =3D find_vpid(owner.pid);
- 	if (owner.pid && !pid)
- 		ret =3D -ESRCH;
-+	else if (pid && type =3D=3D PIDTYPE_TGID &&
-+		 pid_has_task(pid, PIDTYPE_PID) &&
-+		 !pid_has_task(pid, PIDTYPE_TGID))
-+		/* F_OWNER_PID takes a process ID, F_OWNER_TID is for
-threads */
-+		ret =3D -EINVAL;
- 	else
- 		 __f_setown(filp, pid, type, 1);
- 	rcu_read_unlock();
-diff --git a/fs/locks.c b/fs/locks.c
-index 6e4ff7f..7816c68 100644
---- a/fs/locks.c
-+++ b/fs/locks.c
-@@ -592,7 +592,7 @@ lease_setup(struct file_lease *fl, void **priv)
- 	if (!fasync_insert_entry(fa->fa_fd, filp, &fl->fl_fasync, fa))
- 		*priv =3D NULL;
-=20
--	__f_setown(filp, task_pid(current), PIDTYPE_TGID, 0);
-+	__f_setown(filp, task_tgid(current), PIDTYPE_TGID, 0);
- }
-=20
- /**
-diff --git a/fs/notify/dnotify/dnotify.c b/fs/notify/dnotify/dnotify.c
-index 9fb73ba..862960c 100644
---- a/fs/notify/dnotify/dnotify.c
-+++ b/fs/notify/dnotify/dnotify.c
-@@ -366,7 +366,7 @@ int fcntl_dirnotify(int fd, struct file *filp,
-unsigned int arg)
- 		goto out;
- 	}
-=20
--	__f_setown(filp, task_pid(current), PIDTYPE_TGID, 0);
-+	__f_setown(filp, task_tgid(current), PIDTYPE_TGID, 0);
-=20
- 	error =3D attach_dn(dn, dn_mark, id, fd, filp, mask);
- 	/* !error means that we attached the dn to the dn_mark, so
-don't free it */
-
----
-
-WDYT?
-
-Kind regards,
-Alex
-
-> and SIOCGPGRP return 0, which says that no signal will be sent. But
-> send_sigio() and send_sigurg() look a PIDTYPE_TGID owner up with
-> PIDTYPE_PID and keep sending signals to the process.
->=20
-> Look the owner up the same way send_sigio() and send_sigurg() do, so
-> that 0 is returned only when no signal will be sent.
->=20
-> Fixes: cc4a3f885e8f ("fcntl: make F_GETOWN(EX) return 0 on dead owner
-> task")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-> ---
-> =C2=A0fs/fcntl.c | 13 +++++++++++--
-> =C2=A01 file changed, 11 insertions(+), 2 deletions(-)
->=20
-> diff --git a/fs/fcntl.c b/fs/fcntl.c
-> index 3b2fb2fa6a4b..1e49041ca63a 100644
-> --- a/fs/fcntl.c
-> +++ b/fs/fcntl.c
-> @@ -192,6 +192,15 @@ void f_delown(struct file *filp)
-> =C2=A0	__f_setown(filp, NULL, PIDTYPE_TGID, 1);
-> =C2=A0}
-> =C2=A0
-> +static struct task_struct *f_owner_task(struct fown_struct *f_owner)
-> +{
-> +	enum pid_type type =3D f_owner->pid_type;
-> +
-> +	if (type <=3D PIDTYPE_TGID)
-> +		type =3D PIDTYPE_PID;
-> +	return pid_task(f_owner->pid, type);
-> +}
-> +
-> =C2=A0pid_t f_getown(struct file *filp)
-> =C2=A0{
-> =C2=A0	pid_t pid =3D 0;
-> @@ -203,7 +212,7 @@ pid_t f_getown(struct file *filp)
-> =C2=A0
-> =C2=A0	read_lock_irq(&f_owner->lock);
-> =C2=A0	rcu_read_lock();
-> -	if (pid_task(f_owner->pid, f_owner->pid_type)) {
-> +	if (f_owner_task(f_owner)) {
-> =C2=A0		pid =3D pid_vnr(f_owner->pid);
-> =C2=A0		if (f_owner->pid_type =3D=3D PIDTYPE_PGID)
-> =C2=A0			pid =3D -pid;
-> @@ -269,7 +278,7 @@ static int f_getown_ex(struct file *filp,
-> unsigned long arg)
-> =C2=A0	if (f_owner) {
-> =C2=A0		read_lock_irq(&f_owner->lock);
-> =C2=A0		rcu_read_lock();
-> -		if (pid_task(f_owner->pid, f_owner->pid_type))
-> +		if (f_owner_task(f_owner))
-> =C2=A0			owner.pid =3D pid_vnr(f_owner->pid);
-> =C2=A0		rcu_read_unlock();
-> =C2=A0		pid_type =3D f_owner->pid_type;
+Thank you for the review. I will send a v2 incorporating your suggestion.
