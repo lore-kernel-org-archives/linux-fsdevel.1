@@ -1,49 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451832;
-	b=Pp2Jg0rCDvrbnxfKPmIyM6ukpLBM2laSzY3/90y4LDItDfDu7Ue0jjH87JLkMf90vHnD
-	 /ij0qBhlJT/o35BZ6b0CshSMXfzoY5sas+vKfYQzZebki7jJ0n70ywOs04yYjiCMDBp3F
-	 /RKhtmRzQBtC3ZUu09hYWKvh3/22J52Qccm2dsEuzsmfMSWmM4YI4qHBm3AsbmS2uvwy3
-	 LO6gXWOENdjxXp85j6FgxroXGWJ0s/73iNzp03JuuiqGSN4LJ6KCP5uegHDPRtinmA9QH
-	 ngJgvYc6KYTKFbLBcjo/1MnQZzeJXhSqEa/xCe3QijPCp1nn0h8UoZjV2BGj2CGzxAg==
+	t=1797452279;
+	b=RF9Gk8yseYNDWOxgYdqmLxDGNV3a+ER3YEI1maiX6KNBQOdqvq+4fazc4y27O5uXt02j
+	 +dTbAYZ65V1yLBmFOEhZsSYa57l6GjuF4suLYdKaVuwWuR0fTbJDBImJrFIZZWvhmcqVf
+	 +cV+b1tlikn2LO6mrzV5EWMTLjuBkHUkP2n5+ZhnznNcOqcIlB3TjQqIcA4cOmKvgDEkh
+	 0+/CvnoiQuF9pd2bimLdF+qQVMydKpqSKJazGjbWVTlyr5k9B4dYSRv66plc9s9p9RrP7
+	 yMD8Z7mtfosKZZKOtAX+JHg6t7wGXE/S7WufS4sI7em4YHKxhCJcbXW3F2tPpAZqnMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451832;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mSaES+05V4uDuj4GMdJlXEPiLKJ6Ok8FviwxQ/g5vNI=;
-	b=zdSnU+L7dAMCyyCrnD+nGZ8xM/2cMirpX6+9+fSAgU+kfUlB6bpKP92Su9nXXDooBJXl
-	 gtV1waZPSYARq506ma5XcnPBssC81yjxsqBVERSto3i8r4KyM+l315uyyRzfvWnG4oDGu
-	 Avoz3IArz7loDmtRgk/pTnkPCTCjUPyytDxRUW7NTkVwQtwQPonHtccYLQgrE2e/hnQQM
-	 fDbsleEXGC14nR2Zi/JGKErfLNp3VQlVV0Qu0O175rnI9CmWIlAX6GaohkPOS1+OkPfRt
-	 1SZQr9MhJNF0ft8XgmEiCB3MNRuf2S/QMfgNTvvM7PfgJ/WPye8qHCMHpRlH+DnRfbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452279;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=sc3RxihWw0luYzKkIIzoQ2IiZ23x9z7dMWctInuRAz8=;
+	b=jwbDWDD5MI1i41uX14uvuBEOm2L9SKQJrhRveaGEnoUw6UmwToctVnvTBohYhbIRpgF9
+	 dXGYgE4wzs5VNKesqzjvcNj8SEpTropCOOf55XGUkbv4afeSFnR6K/eBQmHcgyMEp17LM
+	 WaY87zTN92+8PdpUtu6qN1FQdGSMfm9tEUdHw0uOOv2e7eu2/VJ/AIei/LGmO5FOtRCyp
+	 L2k0FgMN8jVpF2j6feyFmLdqkSY81jUzdvKz8dBhQfkCdMnWcl9yjHwQAfMja8cB3D2VY
+	 AICaiSzJbvqscvk6yFGCuPnr/kGBMXhsbLW9hwKuO5WrwJs4MxfL9khDTCMz1Y1ir5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbwV7mDj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=MUDQVvds;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="zTIB/c9p";
+	arc=none smtp.remote-ip=202.12.124.143
+Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC7D606A6A5;
-	Wed, 16 Dec 2026 20:10:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F001B606A6A9
+	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 20:17:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F001B606A6A9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbwV7mDj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0FF71F00936;
-	Wed, 16 Dec 2026 20:10:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451832;
-	bh=mSaES+05V4uDuj4GMdJlXEPiLKJ6Ok8FviwxQ/g5vNI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=FbwV7mDjV7JTuVw60jz1G/N58uPQTNG/Kd4RfIDhd+AEiPpq13gtREy+aYKOF/6eU
-	 UC9/4fJ4SJUcyZTrwAktG25Zt4U132jGKgajOwsa1Za5Ae2UOJiR+KRK397NtJIpuI
-	 uboF/RntH9XYaxSOXAT24k7hsUMCgINQW4npcVY+ddwGWaR6kSvWFTL52kXhdgJJk0
-	 3YfDZeqtN1WRdJJFMhUi5WvyGcawIJXOnXzaGgzn8na8Ha8eo4S3s5rEdm8gnuKeI4
-	 YdTclIK2d7YDWr0GBukFQKnM5kmnrMgVq0gBMksZDXMjU36cr/txvIotpP9LJ3CT/n
-	 BedqV6ooyvpPg==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:28 +0100
-Subject: [PATCH 28/28] mm/backing-dev: remove debugfs files before shutting
- down wbs
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=MUDQVvds;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zTIB/c9p
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 4BF7A130017E
+	for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 15:17:56 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:17:56 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797452275; x=1797455875; bh=sc
+	3RxihWw0luYzKkIIzoQ2IiZ23x9z7dMWctInuRAz8=; b=MUDQVvds9X1T9A1ecS
+	9ST04AElNlXkvgnSbST/d9BsJ+i59eTy0h4RfEHPPD/PDNV0jnl/igFDZHH0AbjB
+	n2mG5kvvUcGHMC79x1guSfIOljghvvvTNFX1xUXBenOxjGnDUiVzpNYnsVvy4fvg
+	Xjzmr/OMVvagKx+nR2IYs/tiZHe5efWk7NxBVxjqT9dN4rg33bx+mBNGT49zczF9
+	nf0eMYbWJV8jXjGm0tyjKBcgc81N0KjGrDx8VkfcGdRKLhIaV5EMuUbSZXW0HXOE
+	NOt13A2OPUjrU/NKaNx/lY8wftSe8//ERwDiV+u9k24wdbfI3xFBBqx1ibhuOvnf
+	7Cvg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797452275; x=1797455875; bh=sc3RxihWw0luYzKkIIzoQ2IiZ23x
+	9z7dMWctInuRAz8=; b=zTIB/c9pAaGHUaWfvkQgYpmL6eT4o1aSp+SJ4htOuBCQ
+	uotIDEcDU2OTYPxoI7528l2eSdhM4dnFInhxwW5F5nvyqNBYeHy6tpT51NRijKJq
+	mMRTYZUcQio3Gpj8on6XrFwx0f1UeNIjrPKvp8JROt2kjuDOWU0z5cUKMSlWgp80
+	0n6hcUEOo9fOLKfPoKmsfelHGSk2DrK7xmZNbHi4k2UGPVFnDoVwAWYR4DDSnycu
+	Ft8jIRwP0A3ODJgv72H0xkWYccCEtwdJinnsMEYKEwGsm863Qyn53Jc3n39HwlMA
+	qmWiQAvmZxMXlX3Hg/t7NJBmTLWxeFW4ATFHkajGOg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797452275; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:BB7QWS2pBcJ1sM054qDGqQRvDIIC3TIaRGh7sgYUqxfOHV/
+	keMmI+C/3EIepbZBG/vQFYGWsJQ8gJ71jVZhmziapW0Axn+6YpXYvnPdEmTu2+/6
+	HFKGQfWFauIx/aBt4j2AqILlqo/Zf1Lfywvxb5BLv3sa8MOeQo/1DJYyU32qjdb/
+	Ek65pdf65BYgoZUmQN6wIOi9TPJYZGUipKdnjAFFEqXLufMnKKLSCV3s3vfTJ+K9
+	5gbpMeUkLwhpkZmXQZ7y6KawUO6U5pUfrh+i7GnB2NjC1Dur/3Ha3JSXsGx00OK4
+	MnDM1XI8yWQFaiRhYNTIrujCOW+jNnIA/1Wug9g==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:j5O6hQaX2+veifEvBZ9jA2FuG2W1k8W7B/LUX+FB5KY=:0LPvw+pEN0lZ+NlG4QoX9Rz0LrRqsBktEgLu241mFhg=;
+X-ME-Sender: <xms:8vEia4mlFAUtaOtqvlk_oc2hZalAnG7kZeGIfuk9mw1zYj7pluJ1lA>
+    <xme:8vEiayplXvo6IRCkltWJJoT8-WAnB5ObsqYaf2CWpSbNLdX1b3z-R7jsY9G-2OrZC
+    PrSiz7sFCMYXD_jm6pLS2BLY-ZvxlqxZrZEabiJ13ZwMNmfEndDniE>
+X-ME-Proxy-Cause: dmFkZTFh2ftxj+xG15Jvmk3qVgEPbvz2FUqWxRu7JHPURh6xvQeE8/vvWkMVrqKn0rG7HA
+    ilv0orhz/EIfDWHLJTDX1U3FCfEsWsb8hJt/1CkmpkO6tV+UmJa1RB6JsTX+zl8kAL5hxx
+    tV64k5WVMschMG13f/YqLuvJOfaxKUpX10pCVcBPPCVADyqLywqSMBw/5KgA2Z9r7Fwp0R
+    hQce11SLBZRHo/Dxq5cCB7bfiGgMZkUkhUGnb00cgfnMWPHBOCb5YUWLLia4LbDquJ9Nwp
+    4HZIbQnnhHDPUFIFxnk4wIdGHhlL7HRXQWgCEd0Y6/uW2xYrBhB0wupaavAnOtcb8XOdf8
+    tooq83Yztdf6alu1ZnzMwT/EgMfC7kcknSoUVfF4+aJomY7r74DoXrrm8pqoMH3jumJ57t
+    KGZVeIvqzJDnpM44J9P2XyFRzbg2IoJZL5pPVRfxFr4OBYdXnFr/xK2XZeXyLJcUqo/0K2
+    WDGp1yg5JPZC3Pao67vuf/KN/gb6mgC++NigXrvrI7nX48g6aW4O/gE5+0lB+sZoy1NxOr
+    kUk8cwTx/kcb6uJ7HVf0sDc52nqc0FKoWrtazDda1/pTcpXbwfNIMz11QOY+SRHHQ6OBeC
+    ELjmPn/zw7kaTiA8+SfUvryCpeuURYAL5CXfx3LLHOw9dnPHeJ++QZ/3N9nA
+X-ME-Proxy: <xmx:8vEia_7fJiZTuVdUG1momYDymTguenWbtm98MKdfN--a3UNsR_3Gzw>
+    <xmx:8vEia-6w3GKQ23EA0V7cyt2d-GteFVa2dZiNM63swxtMWeUbwCiv5A>
+    <xmx:8vEia9G3kwb9jqYV2oBlfdCj1Ysgk-7xPsWkZUElRtRF09CmaHI2cA>
+    <xmx:8vEia-UHbxfxP-6o-vvyG6fRviH9aYWDdymhU4yh1hukmrBPWAAFdg>
+    <xmx:8_Eia8VuvXY5KHw0ZykqkHbn-yGd0UBkzTu_zR8PSfsVMMl467uhe-qD>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id AB66AB6006E; Wed, 16 Dec 2026 15:17:54 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -53,103 +114,50 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: ApRlyPfEQTVo
+Date: Wed, 16 Dec 2026 15:17:34 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Christian Brauner" <brauner@kernel.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>
+Cc: "Jan Kara" <jack@suse.cz>, "Seth Forshee" <sforshee@kernel.org>,
+ "Alexander Mikhalitsyn" <alex@amutable.com>, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <20261215-b4-rename-whiteout-v1-1-5e646a093c03@bacik.io>
+Subject: [PATCH] fs: refuse RENAME_WHITEOUT if the caller isn't mapped
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-28-294d43c772ab@kernel.org>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
-In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
-To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, 
- Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
- Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
- Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
- Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
- Naman Jain <namjain@linux.microsoft.com>, 
- Michael Kelley <mhklinux@outlook.com>, 
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
- Gerd Hoffmann <kraxel@redhat.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
- Anshuman Khandual <anshuman.khandual@arm.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, 
- Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
- Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1678; i=david@kernel.org;
- h=from:subject:message-id; bh=3WIkgxBbEwUjMHzn4ylnjrD65BfcEgbnon35DAZN894=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jW5xRSJ1rWm1L6rV5ctFtt7OSHVXOmMypxzGcmXz
- +nPNZ/eUcrCIMbBICumyBIUfN/g5ct1tdVufMwwc1iZQIYwcHEKwES41zAyrGD72Vd9pOLsgsks
- exi9jJY8/N4bfajg6WHeLyvfXvsuzc/IMDu+i5Up1qB358d+84sbfcLvGubp1mz4lf/njRzX8Zu
- H+AE=
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-cgwb_debug_stats_show() drops the RCU read lock while iterating
-bdi->wb_list, relying on a reference to keep the current wb on the list.
+may_create_dentry() makes sure that the caller's fsuid and fsgid are
+mapped in the filesystem, but vfs_rename() only calls it if there's no
+target.  RENAME_WHITEOUT always creates an inode though.  For example, on
+an idmapped mount, a user who isn't mapped can rename a file over another
+one and leave a whiteout without a valid owner.  Then nobody can unlink it
+until root changes the owner, they just get -EOVERFLOW.
 
-However, cgwb_bdi_unregister() removes all wbs from the list before
-bdi_unregister() removes the debugfs files. Consequently, the next wb can
-get freed while the reader dropped the RCU read lock, and the reader
-continues with that freed wb: it modifies its reference count and reads
-its stats, which can corrupt memory or crash.
+Check the caller's ids for RENAME_WHITEOUT too.
 
-Let's fix it by removing the debugfs files first, which waits for running
-readers and blocks new ones.
-
-This has low urgency, as it requires root reading the debugfs wb_stats
-file with cgroup writeback while the bdi gets unregistered. Still CC
-stable, as it is a use-after-free.
-
-Fixes: 4b5bbc39d7a6 ("writeback: support retrieving per group debug writeback stats of bdi")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Cc: stable@vger.kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Fixes: 036d523641c6 ("vfs: Don't create inodes with a uid or gid unknown to the vfs")
+Signed-off-by: Josef Bacik <josef@bacik.io>
 ---
- mm/backing-dev.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ fs/namei.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/mm/backing-dev.c b/mm/backing-dev.c
-index fad1495d3b200..1a9c9b815fdc9 100644
---- a/mm/backing-dev.c
-+++ b/mm/backing-dev.c
-@@ -1159,11 +1159,13 @@ void bdi_unregister(struct backing_dev_info *bdi)
- {
- 	/* make sure nobody finds us on the bdi_list anymore */
- 	bdi_remove_from_list(bdi);
-+	/* debugfs readers expect all wbs to stay on the wb_list */
-+	if (bdi->dev)
-+		bdi_debug_unregister(bdi);
- 	wb_shutdown(&bdi->wb);
- 	cgwb_bdi_unregister(bdi);
+diff --git a/fs/namei.c b/fs/namei.c
+index 895dfe2a9ef8b..78c8bae0c00ec 100644
+--- a/fs/namei.c
++++ b/fs/namei.c
+@@ -6231,6 +6231,11 @@ int vfs_rename(struct renamedata *rd)
+ 	if (error)
+ 		return error;
  
- 	if (bdi->dev) {
--		bdi_debug_unregister(bdi);
- 		device_unregister(bdi->dev);
- 		bdi->dev = NULL;
- 	}
-
--- 
-2.56.1
-
++	/* The whiteout is a new inode that the caller owns. */
++	if ((flags & RENAME_WHITEOUT) &&
++	    !fsuidgid_has_mapping(old_dir->i_sb, rd->mnt_idmap))
++		return -EOVERFLOW;
++
+ 	if (!old_dir->i_op->rename)
+ 		return -EPERM;
+ 
+---
+base-commit: 4ee2c390d71c910f9d981bd18b895e6b85f572b4
+change-id: 20261215-b4-rename-whiteout-824271c706e1
