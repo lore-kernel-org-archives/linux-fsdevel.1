@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797471152;
-	b=btX/YKugCu2Zt05tcA9ZVF+Zqaj4po6OTcaHiph3wQZTLrOC3ccfeJNkCUAmMhrJn/xQ
-	 ZHkTQTp3oXNUpkHKaNZ169ZfeWs8PR620zEpoYlxySGHKTF0y3V7PPWUMNwAAFpncFXMK
-	 s3TJOj6Yitf8Emcefp/S1pj5r/z7FVnrQxagfl0pVs4DHxweFEoU4SgB4j/Bmzt/IwWyI
-	 MQDUsfO2HLsf+7TJcS02edAI/HCtWFx+IOaI3ItX4G9m8VwcwbhdArIoUYEv11ObCzHHr
-	 4ol5y+OWePvssojop812Ek8QZnQhlLs3ULkiqyTHg5/aMCikRBUDr9TLjPk+CzNVVJg==
+	t=1797471657;
+	b=onksLi0HZ9GZaUSOq+Tkx0/qv2JOUZCAk3GLcYbE6UWhHPMfLfxmaRjQ1pqznFj+HGgu
+	 +77L/OZj133tmrQXhbB7DvLpRIELXVltBW2/zicvkf7QXiS4Ki5AsFml50f+yNgVRbQSD
+	 qJgSnQHyvCjt5Q8/STaIGvgjTNGjCeP7D7ZTgZ5vYsR7mp5EowihSeN9bbSqWXsugGX/C
+	 JwM1S6oJDpekpW+deUOnVNMnZRwFAd3MCD9za95106Ay/4iLrpNpWMKKvlhhF1O6k028g
+	 /pqmQDPJR+gmsIEtTnFqQVQKO1LtwcH+ygVT4yOr2dMJcBgmLKFWJi3miw8cvXz3ZmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797471152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797471657;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
-	 From:To:Cc:Date:Autocrypt:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=AZQeazXUFCBHkZfEUxbsj4XVTiQs2103iuCaTOXtvGc=;
-	b=O16bj/GgjYGisEtyuL+JDyXnL7doyx3gCLSaADAUDthgvKPXZ4BcGjlcEXA0BKIPN5YF
-	 RXIBLK9IBV4WbYA9jpuAO8nqVhv9JOCh1Y6EZ+8U+zMSdwgKNqAu6QZDtD9HgmYuVaCvn
-	 EOZUknL+P/IHhcgd6Nc/sU+XapQXSretWXBAWwYpQtYpTRM1khGYXNaDaZq6VSX8ipans
-	 w3Ipapwll1qyvcTo0aj9nNu6yKw2pe3JIFKm4vm+qZsBcihc16aW9lt+MhZ6ANjR2s8Rh
-	 hTSQs76TbMaQKteZvoeH+mHKg3yP6mPGaALX8BHoojseIhjWJ9ObYTDR4U5cbgTBuAw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=izTetQDxOB95agwZseoN0osKXxoddsjy94mIynoMXGo=;
+	b=ibOz2zcPrIWpigrTrvsfaXQCsvVRl5M9les7sm9d279OZvg2hEK+ywQ6L3Rjj5Y7yW3q
+	 4cPop/+jhW92vb5BrV0uAwEE85N6XCrRmIrIVQkVuef2tzQMgfub6VUxmFeAGf6FzogsE
+	 KWXa0UFd30NmfYJjVbQv74BKzTkETlArMEFwvaMNHqR+ftDlnFcJqxp+rNdmeFIbT/LEj
+	 5BIS2KyCkharx2FSvs+7nl+m44bsdNPjAl8GH7mgllbEYwbZcah+7o6hEApMStwNOQdmd
+	 0WPEoq4fFm8MzKJbJZKiAOWRr3StomiYu6rJFiCuxnKecR0tcMMAIDwCS9Z7tGNtrVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dubeyko.com;
 	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=my91lUoA;
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NvTmGK3s;
+	arc=none smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC17606A338
-	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 01:32:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AC17606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF043606A321
+	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 01:40:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF043606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=my91lUoA
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4e2fcc300so1657987b3.2
-        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 17:32:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NvTmGK3s
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b7a47e4595so2217097b3.0
+        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 17:40:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797471151; x=1798075951; darn=vger.kernel.org;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797471656; x=1798076456; darn=vger.kernel.org;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :autocrypt:date:cc:to:from:subject:message-id:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=AZQeazXUFCBHkZfEUxbsj4XVTiQs2103iuCaTOXtvGc=;
-        b=my91lUoAWGk/C7IeXtLZwlZuWR0ChrQ+1Pvt6/D/D/Q7AV/2ebbIC+Wtj5Wy5nY39o
-         O03pKz7SwEecKQGfOTqgVauxDoz3isRv1n7438WbPVGWbeB1Yl8HSAcqox4WJiSAPEoe
-         4h9ZLy9OisB28IDjCaVLRwOuanx5XQCAT/KNWgkuou7QtycGRd1Jrge7jGA/zNpoYlw8
-         Q8s37rJH+2/jr626des1umVoF0WDLXtN8PSrjhhNz8IzMl+6ufI+MLRdOtfwqf9yQblP
-         JzcJbFC2eE8K/nRKDFGCG3puy4ItmP/OgIHCHKgZZHNEOZOYI8FwiB0ZSQhhnezGOu4A
-         RpTg==
+        bh=izTetQDxOB95agwZseoN0osKXxoddsjy94mIynoMXGo=;
+        b=NvTmGK3sG9bczcYSbcqQ86L9Hum7kb7+icyGxWKghwnelIoFBZFzCqlg1ZSLFr9N8T
+         w2DqUlleqTBkqmeWFa5NXkiewZfcXDqNv5GctJhM+0oByVoQRpA3PTI/LGaG/wgya83C
+         QGou62n121gw3SZUAfk1YLGPy/aAu3lSK2KVQmtN0OyndOOFXLckgdDRwDhtuQv9Ezbu
+         x2ayhs556+2v+eciAn7v9IXXCIDReS03ouNlWp2iKu1KUZUBcKXnTOBC0TAtz1UtMRDE
+         3V2qNNl1hfSNUsUOtNou0sSV5cUAI47rFAFM4GmGivBa4ruZb1/a3guNcpdu33VqFKSE
+         Dvdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797471151; x=1798075951;
+        d=1e100.net; s=20260707; t=1797471656; x=1798076456;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :autocrypt:date:cc:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AZQeazXUFCBHkZfEUxbsj4XVTiQs2103iuCaTOXtvGc=;
-        b=Ugbiwaana4AaZE1LVgqoFXhMtQXX2lagrjGcvz9B1bC5+KciqbIBu1WvoJhdzjPDuu
-         SpMKNbStSO23j4qRVNuAqcW3bXiiJUvE2/v4j+tOpgTGDD9DdHsClvh/ivjxykrIDtA2
-         hDj8tUtoD7hk4JILAVFt9QWgR4+5ptEA0+JlQ28JtIA3XEiM/sZM0ySrMQF3HhFBvmAX
-         lhngfPRC7dAV18gQWrgRtVXDOlWXyN7hNRnSaRkCLIP0TtnhrQGmFQQtLKx308n49kE8
-         6ZChqqnf065j0PqefNUWawNhETRdknovHGg9TBS2XoEbAahyAVnwAjQE+2yq5HGtkb+Z
-         md1A==
-X-Gm-Message-State: AB4q+uFKNorBBDPuHbpXIJ0sMXIzDA7TVy6nXgYKiNu8v+UehGzpbCnG
-	CiS+h05ueWowzZPVbXnQoVs2zLx3p66P+/m1UxGOwaGlm9EoBnp9nneM/YBGwZP+PkQ=
-X-Gm-Gg: AZFdTZeeNPIoIhosgcXv3kBZGK9PYixCNYrhqf+wmqTHiYPy2Qo3fzGP7yHC6CPeqCR
-	Udf4JPJS4nn0oTwMd3jlAHlyXXTYiwHkh9KPklbiMkXzoLze/MlkCc+NbTLaL/pOJQhudBloaEj
-	dVV2gs7xq6wVcbgb5IiDzPSbapwdX3PWb1TcW1jmUY6okGU0Ym3QvlqFcAwVYIk/4RU5eI2HYC0
-	YewABV++voQzpBPfxqva7lT+I0p2kgXqqtQC9cOZQwB4EzNQtQVx0Pb2OSpZwWhmJI/E587BHnl
-	YUk4jQ0aEYMDHOm+/fGTn/a7YCGReyMErLGoWSOZP0NmReTnikz8zM9zX8kllU3ws/Y+m5inRRb
-	ynu+codAbCT2oai0hUbvjqgPyB1zCEN1ey9LS0na1j1U4vEgjoewLP786esEUUzcP4SlYLqCb9n
-	S0ADW84UFGLlrZ6p2hUAfjf+IzL9Bd5Vg9rfuKKcNelzD3edZVmeTK8snIpHFgTt1UE6juSy+Ao
-	vkb0kwyj8yArorT3tuT+I/zLyN33k2opNBG3oj5zTWixnA0bvU5NOokMHcrSll7ISo0uTjvKWle
-	m4heKyW+e8Z+ibkd5vmXJRQ0U04K4VXF6gCD4qh5eamNy3cOWKPd8LgdUGV2IUDrucXU6zj3XaH
-	O4rOeDHaKtApsKwvikoelJXXcAo3uFuE3FoK5I7pyYBsnNLRLFCo1/RG2CbkktVImviYGqnDyRa
-	FjEnqYkXDwaCRsmhgzb6yd6iD4uhDG8s5PX5uhHqT1
-X-Received: by 2002:a05:690c:a417:20b0:8b4:a39e:484a with SMTP id 00721157ae682-8b7d88d6530mr293187b3.3.1797471150600;
-        Wed, 16 Dec 2026 17:32:30 -0800 (PST)
+        bh=izTetQDxOB95agwZseoN0osKXxoddsjy94mIynoMXGo=;
+        b=T40syyI0cLcdsFjQdxigUTwYCRbYDwtWqeWYP01RhSVCXuAkCa3WdQEf5nUPh++VxT
+         jqUcaDPGVmcIcboey0MopYKN/a/4P8JUhVnc+wwClQPztvFyvZUHuCAL9XQWGK/ZEp53
+         fwjJ+xCIfzNUJPskb2oQeMNXMI2+75dth28BZR144GhInUGwHJerakiwmkuUFxdxsKmh
+         bvFzlTTpFglJ3Zs4hNGuWPVJtcGpcaFDKIIRnag1iaD2Gl9E8KfNEmLVtsDU6DQakdI+
+         LFJ908G+ooDdtHk2EWCNxSVFk49IPmc9YziOfyva7H8jYWWWqG4cMEMazHKGTl9jIlM3
+         Vw8w==
+X-Forwarded-Encrypted: i=1; AL+hErFw+zxcbJbFClTPl6mQQElgyiiT0/CrHpWxWOVk2ubzyUcH4fS7+HuZMIUG5S9DjWN6oLU3TTVZjpOQb/z1@vger.kernel.org
+X-Gm-Message-State: AB4q+uHp6z79jZ24XNnWlMSEyQmmZajPQ9ITW2i9WyipS4JK9md31N19
+	XuoKdfvqtz97RJGoCEU5eScR++b5lIQnBIo2q9YjSCyHc82rWwjeLC95Wp03AqvfvaA=
+X-Gm-Gg: AZFdTZcl8s6sVlEsi53nWR2sHz5MWy1Lv0V9J9qwsdC/XS5YyOBQtXaL4PaztftsoNe
+	Xq/2/lRJd+8KDMgl0UbTDJfwm3LNm3EikmdsSv/ccyfk3gh3GgZ9zhezJ2bqBUVpr//L4Pf3ot7
+	4x+iYHMJUEuo9LmoT8+RUT1zJRuYQdTD7TN2RgNbWj/8HBhUIYuzuBWZ4vED51xCxKGHlqEoJME
+	RgbkOMEMnQWsSeUphJl6OQdtRN1DqLjf8u4IUYfjGIQ3ZcYmPWgBD98hRzdWY0Fz3qSnUv7b6tB
+	roy/q0MzhfCkhAz+lQ/6EBs/LojVvJ8xIl7iDTnSjD7f/aSwGC5veGvn8IThWje2k6zUwv10k0n
+	y8DWf6uRLW4EW9rhgjjevJ+783jX8A9e77p2ZcKR7+etCTzQEt+fvMqt3wawAdKGyYR4CmpADT3
+	/0H1MKN2Ox75klRyTRYjl1/K9C/wAaXx7U6Ayjq2RDpcgwuMq9WWNYGYqaEYzuFVot14rFGFky3
+	OZfo+5BVcUFYw/M88cNnjh58Aswwwqn3szzW/VjwoWU8ZIDlzaFE4HPIhItbNk7cgRj93HDX+4N
+	GgNVcWesBJhzyV0V0p2PqMldl0V9I/qVqva4vM5o0TaqTzEEruWtiMJNrJkvJCgojes+mwFIEmd
+	ex3xUiWDUGYCjKXAA5qkF6Fcs06eUvBHuxX7MWE+U5J/iTJ3EHYxF0AwtiQvAsWNgRyJoqdgZ56
+	WHbA1mS/eoOIrWdnmAjrp61EmT+BPeOR6LxdfQmwCv
+X-Received: by 2002:a05:690c:698b:b0:8b5:6dba:d1db with SMTP id 00721157ae682-8b7d89a7eb6mr493647b3.15.1797471655724;
+        Wed, 16 Dec 2026 17:40:55 -0800 (PST)
 Received: from ?IPv6:2600:1700:6476:1430:bb6a:76a6:480f:5b93? ([2600:1700:6476:1430:bb6a:76a6:480f:5b93])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8462fd7sm32771677b3.27.2026.12.16.17.32.27
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7cc5acdf2sm10538157b3.32.2026.12.16.17.40.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 17:32:29 -0800 (PST)
-Message-ID: <d32e6e6cf81f5d45f6e8d825f0b3f9e5cbf0077c.camel@dubeyko.com>
-Subject: [GIT PULL] hfs/hfsplus changes for 7.5-rc1
+        Wed, 16 Dec 2026 17:40:55 -0800 (PST)
+Message-ID: <3031a4676f6ef13206da8130763b0783ec44bf37.camel@dubeyko.com>
+Subject: [GIT PULL] nilfs2 changes for 7.5-rc1
 From: Viacheslav Dubeyko <slava@dubeyko.com>
 To: torvalds@linux-foundation.org
-Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	glaubitz@physik.fu-berlin.de, frank.li@vivo.com, vdubeyko@coreweave.com, 
-	ozgunkultekin@gmail.com, kyuwon.cho@skku.edu, thdwjdgkr123@gmail.com, 
-	mar@talkjune.com, guvenlik@noroxi.com, yangguikun19@qq.com,
- kartikey406@gmail.com, 	750592120@qq.com, hengyul@cs.unc.edu,
- maurycy@maurycy.com
-Date: Wed, 16 Dec 2026 17:32:27 -0800
+Cc: linux-nilfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, konishi.ryusuke@gmail.com,
+ vdubeyko@coreweave.com, 	akpm@linux-foundation.org, hengyul@cs.unc.edu,
+ kyuwon.cho@skku.edu, 	evanfengff@gmail.com, x-professor@outlook.com,
+ wangjianjian3@huawei.com
+Date: Wed, 16 Dec 2026 17:40:53 -0800
 Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
  keydata=mQINBGgaTLYBEADaJc/WqWTeunGetXyyGJ5Za7b23M/ozuDCWCp+yWUa2GqQKH40dxRIR
  zshgOmAue7t9RQJU9lxZ4ZHWbi1Hzz85+0omefEdAKFmxTO6+CYV0g/sapU0wPJws3sC2Pbda9/eJ
@@ -139,86 +139,37 @@ MIME-Version: 1.0
 
 Hello Linus,
 
-This pull request contains fixes of syzbot and fuzzing reported
-issues in HFS/HFS+, fixes of xfstests failures, more strict
-validation of on-disk metadata of crafted images, and support of
-timestamps after February 2040 in both file systems.
+Andrew Morton has fixed the issue of reporting mapping errors from
+fsync(). nilfs_sync_file() never looked at the error state of the
+file's mapping, so an error recorded by mapping_set_error() was
+never reported to the application.
 
-Ozgun Kultekin, Kyuwon Cho and Viacheslav Dubeyko have reworked
-the logic of reading keys in HFS/HFS+ b-tree code.
+Hengyu Liang has fixed the issue of counting dirty blocks after
+a short copy.
 
-Kyuwon Cho has fixed the slab-out-of-bounds read in hfs_strcmp().
-The HFS catalog key comparison trusted the embedded Pascal string
-lengths. Now, these lengths are clamped by the HFS_NAMELEN limit
-and the corruption is reported.
+Kyuwon Cho has fixed the validation of segment summary sizes before
+recovery. A corrupted ss_bytes value larger than the block size
+reached the BUG_ON() in nilfs_read_summary_info(), and ss_sumbytes
+could place the recovered data beyond the logical segment. Now, both
+sizes are validated before roll-forward recovery.
 
-Song Jeonghak has fixed the syzbot reported issue: HFS and HFS+
-force a volume read-only when they find a corrupted b-tree map at
-mount time, but "mount -o remount,rw" undid it. As a result, the
-following modification of the volume hit the BUG() in HFS case.
-Now, the corrupted volume stays read-only on remount.
+Yifan Feng has fixed the issue of losing mount options on remount.
+After the conversion to the new mount API, nilfs_reconfigure()
+installed the default options, so a remount that did not repeat
+nobarrier, errors=3D, order=3Dstrict and discard reset them. Now,
+a remount starts from the options in use.
 
-Mar Dominguez has fixed the issue of HFS b-tree node size
-validation. HFS b-tree nodes are always 512 bytes, but
-hfs_btree_open() accepted any power of two node size. On a crafted
-image with nodes larger than PAGE_SIZE, the node modification
-methods could write up to 28 KiB beyond the page. Now, any node
-size other than 512 bytes is rejected. Also, Mar Dominguez has added
-KUnit tests for 512-byte b-tree node operations.
+Yingjie Wang has fixed the slab-use-after-free on unmount.
 
-Mahmut Emin Kurhan has fixed the B-tree node leak on the
-hfs_btree_open() error path in HFS and HFS+: the errored head node
-stayed in tree->node_hash and it was never freed.
+Ryusuke Konishi, Wang Jianjian and Viacheslav Dubeyko have introduced
+persistent atime support.
 
-Yangguikun has fixed the issue of HFS B-tree inodes that were left
-with i_mode =3D=3D 0. A crafted catalog record with CNID 3 or 4 could
-return one of these inodes through hfs_iget() and trigger
-VFS_BUG_ON_INODE() in may_open(). Now, B-tree inodes are initialized
-before publishing them, and catalog CNIDs and record types are
-validated before the inode cache lookup. Also, hfs_iget() returns
-ERR_PTR() so that the callers can distinguish corruption (-EIO) from
-allocation failure (-ENOMEM).
+Ryusuke Konishi and Wang Jianjian have reworked the error handling
+of garbage collection.
 
-Deepanshu Kartikey has fixed the HFS+ issue of the hidden directory
-that was not created on remount read-write if the volume was
-mounted read-only. Also, the transition read-write -> read-only now
-marks the volume header as cleanly unmounted.
-
-Lei Qiu has fixed the validation of uid and gid mount options in
-HFS/HFS+. After conversion to the new mount API, invalid ID
-4294967295 was accepted and IDs supplied through fsconfig() in a
-non-initial user namespace were not translated.
-
-Hengyu Liang has fixed the HFS issue of extending a file by setattr:
-ftruncate() could return zero while the file remained not extended.
-Now, EFBIG or ENOSPC is reported. Also, the HFS+ listxattr() now
-preserves osx.com.apple.FinderInfo in the list of extended
-attributes. Maurycy Pawlowski-Wieronski has fixed the HFS+
-listxattr() that dropped the last character of every osx. name.
-
-Viacheslav Dubeyko has fixed several issues:
-- The mount of crafted images could loop forever (and mount(2)
-  could not be killed) if an HFS wrapper or an Apple partition map
-  had zero start value.
-- syzbot reported a lockdep "possible recursive locking" warning on
-  extents_lock in HFS+. It was fixed by rejecting special files larger
-  than their allocation at mount time.
-- s_maxbytes is set from the volume capacity, so the VFS returns
-  EFBIG instead of the long zero-filling that ends with ENOSPC.
-- Preallocated blocks are released on truncate, because the deleted
-  file could leave its blocks marked as used in the bitmap.
-- inode_lock is not taken in fsync anymore.
-- HFS+ takes the bitmap page lock for allocate/free operations.
-- The hidden directory name in HFS+ is independent from the nls of
-  the mount (with nls=3Dcp437, the hidden directory was created with
-  garbled name).
-- HFS+ holds vh_mutex while deleting an unlinked file on last close,
-  because the race corrupted the volume file count.
-- cgroup writeback support has been enabled for HFS/HFS+
-  (xfstests generic/563).
-- The fixes of HFS+ b-tree logic have been ported to HFS (logic of
-  alloc/free b-tree node, orphaned b-tree node in hfs_bnode_split()
-  (xfstests generic/013), and race conditions on tree_lock).
+Ryusuke Konishi has also fixed two other issues:
+- Zero-fill post-EOF data on mmap write and size extension.
+- Prevent stale B-tree node pages from lingering in page cache.
 
 The following changes since commit
 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
@@ -227,203 +178,100 @@ The following changes since commit
 
 are available in the Git repository at:
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/vdubeyko/hfs.git
-tags/hfs-v7.5-tag1
+  git://git.kernel.org/pub/scm/linux/kernel/git/vdubeyko/nilfs2.git
+tags/nilfs2-v7.5-tag1
 
 for you to fetch changes up to
-2c73838e66db9c6fd50f85cda6d1b1fc26b7ae83:
+124a4904ee3a18a6e98b386d711fa55ecc12c597:
 
-  hfsplus: return the error of inserting a new extent record (2026-12-
-16 13:00:03 -0800)
-
-----------------------------------------------------------------
-hfs/hfsplus updates for v7.5
-
-- hfsplus: return the error of inserting a new extent record
-- hfsplus: validate attribute key name length on every read path
-- hfsplus: check the parent lookup after a node split
-- hfs: stop when hfs_bnode_read_key() finds an invalid key
-- hfs/hfsplus: name the node descriptor size and the first record
-offset
-- hfs: pass the key buffer size to hfs_bnode_read_key()
-- hfsplus: pass the key buffer size to hfs_bnode_read_key()
-- hfs: keep a corrupted volume read-only on remount
-- hfsplus: keep a corrupted volume read-only on remount
-- hfsplus: enable cgroup writeback support
-- hfs: enable cgroup writeback support
-- hfsplus: hold vh_mutex while deleting an unlinked file on last close
-- hfs: clamp catalog key name lengths during comparison
-- hfs: add KUnit tests for 512-byte b-tree node operations
-- hfs: reject b-tree node sizes other than 512 bytes
-- hfs: stop at the first matching entry of the old partition map
-- hfs: validate the partition map entry before following it
-- hfs: look for the MDB in the order of the on-disk layout
-- hfsplus: validate the partition map entry before following it
-- hfsplus: validate the HFS wrapper before following it
-- hfsplus: look for the volume header in the order of the on-disk
-layout
-- hfs: add KUnit tests for date/time conversion
-- hfs: store timestamps after February 2040 in spare catalog fields
-- hfs: fix timestamp wrapped issue
-- hfsplus: add KUnit tests for date/time conversion
-- hfsplus: store timestamps after February 2040 in xattrs
-- hfsplus: fix timestamp wrapped issue
-- hfsplus: name the constants of the allocation bitmap check
-- hfsplus: reject an allocation bitmap that does not cover the volume
-- hfsplus: give the special files their own extents_lock lockdep class
-- hfsplus: map the allocation file without the extents B-tree
-- hfsplus: reject special files larger than their allocation at mount
-- hfs/hfsplus: validate uid and gid mount options
-- hfs: don't take inode_lock in hfs_file_fsync()
-- hfsplus: don't take inode_lock in hfsplus_file_fsync()
-- hfs: release preallocated blocks in hfs_file_truncate()
-- hfsplus: release preallocated blocks in hfsplus_file_truncate()
-- hfsplus: take the bitmap page lock for allocate/free
-- hfs/hfsplus: exchange hardcoded number of extents on named constants
-- hfs: set s_maxbytes from the volume capacity
-- hfsplus: set s_maxbytes from the volume capacity
-- hfsplus: add KUnit check for hidden directory name
-- hfsplus: make hidden directory name independent from mount's nls
-- hfsplus: create hidden directory on remount read-write
-- hfs: fix potential race conditions in b-tree functionality
-- hfs: fix orphaned b-tree node in hfs_bnode_split()
-- hfs: fix logic of alloc/free b-tree node
-- hfsplus: fix truncated xattr names in listxattr()
-- hfsplus: preserve FinderInfo when listing extended attributes
-- hfs: report errors when extending files with setattr
-- hfs: return ERR_PTR() from hfs_iget()
-- hfs: initialize B-tree inodes and validate catalog CNIDs
-- hfs: fix B-tree node leak on hfs_btree_open() error path
-- hfsplus: fix B-tree node leak on hfs_btree_open() error path
+  nilfs2: wait for sysfs kobject release before freeing containers
+(2026-12-07 12:18:13 -0800)
 
 ----------------------------------------------------------------
-Deepanshu Kartikey (1):
-      hfsplus: create hidden directory on remount read-write
+nilfs2 updates for v7.5
 
-Hengyu Liang (2):
-      hfs: report errors when extending files with setattr
-      hfsplus: preserve FinderInfo when listing extended attributes
+- nilfs2: wait for sysfs kobject release before freeing containers
+- nilfs2: validate segment summary sizes before recovery
+- nilfs2: keep the current mount options on remount
+- nilfs2: prevent stale B-tree node pages from lingering in page cache
+- nilfs2: report mapping errors from fsync()
+- nilfs2: count new blocks that a short copy leaves dirty
+- nilfs2: avoid infinite retry loop on GC failure
+- nilfs2: free virtual block numbers just before collecting DAT changes
+- nilfs2: restore removed DAT entries when aborting GC
+- nilfs2: save DAT entry blocks to shadow mapping before freeing
+- nilfs2: drop redirected buffer flag from DAT when clearing shadow map
+- nilfs2: restore segment usage from the save buffer when aborting GC
+- nilfs2: cancel the relocation of GC-targeted blocks if log writing
+fails
+- nilfs2: fix leak of gc inodes on error
+- nilfs2: introduce atime support
+- nilfs2: add atime compat_ro feature
+- nilfs2: zero-fill post-EOF data on mmap write and size extension
 
-Kyuwon Cho (4):
-      hfs: clamp catalog key name lengths during comparison
-      hfsplus: check the parent lookup after a node split
-      hfsplus: validate attribute key name length on every read path
-      hfsplus: return the error of inserting a new extent record
+----------------------------------------------------------------
+Andrew Morton (1):
+      nilfs2: report mapping errors from fsync()
 
-Lei Qiu (1):
-      hfs/hfsplus: validate uid and gid mount options
+Hengyu Liang (1):
+      nilfs2: count new blocks that a short copy leaves dirty
 
-Mahmut Emin Kurhan (2):
-      hfsplus: fix B-tree node leak on hfs_btree_open() error path
-      hfs: fix B-tree node leak on hfs_btree_open() error path
+Kyuwon Cho (1):
+      nilfs2: validate segment summary sizes before recovery
 
-Mar Dominguez (2):
-      hfs: reject b-tree node sizes other than 512 bytes
-      hfs: add KUnit tests for 512-byte b-tree node operations
+Ryusuke Konishi (9):
+      nilfs2: zero-fill post-EOF data on mmap write and size extension
+      nilfs2: cancel the relocation of GC-targeted blocks if log
+writing fails
+      nilfs2: restore segment usage from the save buffer when aborting
+GC
+      nilfs2: drop redirected buffer flag from DAT when clearing shadow
+map
+      nilfs2: save DAT entry blocks to shadow mapping before freeing
+      nilfs2: restore removed DAT entries when aborting GC
+      nilfs2: free virtual block numbers just before collecting DAT
+changes
+      nilfs2: avoid infinite retry loop on GC failure
+      nilfs2: prevent stale B-tree node pages from lingering in page
+cache
 
-Maurycy Pawlowski-Wieronski (1):
-      hfsplus: fix truncated xattr names in listxattr()
+Viacheslav Dubeyko (1):
+      nilfs2: introduce atime support
 
-Ozgun Kultekin (3):
-      hfsplus: pass the key buffer size to hfs_bnode_read_key()
-      hfs: pass the key buffer size to hfs_bnode_read_key()
-      hfs/hfsplus: name the node descriptor size and the first record
-offset
+Wang Jianjian (2):
+      nilfs2: add atime compat_ro feature
+      nilfs2: fix leak of gc inodes on error
 
-Song jeonghak (2):
-      hfsplus: keep a corrupted volume read-only on remount
-      hfs: keep a corrupted volume read-only on remount
+Yifan Feng (1):
+      nilfs2: keep the current mount options on remount
 
-Viacheslav Dubeyko (34):
-      hfs: fix logic of alloc/free b-tree node
-      hfs: fix orphaned b-tree node in hfs_bnode_split()
-      hfs: fix potential race conditions in b-tree functionality
-      hfsplus: make hidden directory name independent from mount's nls
-      hfsplus: add KUnit check for hidden directory name
-      hfsplus: set s_maxbytes from the volume capacity
-      hfs: set s_maxbytes from the volume capacity
-      hfs/hfsplus: exchange hardcoded number of extents on named
-constants
-      hfsplus: take the bitmap page lock for allocate/free
-      hfsplus: release preallocated blocks in hfsplus_file_truncate()
-      hfs: release preallocated blocks in hfs_file_truncate()
-      hfsplus: don't take inode_lock in hfsplus_file_fsync()
-      hfs: don't take inode_lock in hfs_file_fsync()
-      hfsplus: reject special files larger than their allocation at
-mount
-      hfsplus: map the allocation file without the extents B-tree
-      hfsplus: give the special files their own extents_lock lockdep
-class
-      hfsplus: reject an allocation bitmap that does not cover the
-volume
-      hfsplus: name the constants of the allocation bitmap check
-      hfsplus: fix timestamp wrapped issue
-      hfsplus: store timestamps after February 2040 in xattrs
-      hfsplus: add KUnit tests for date/time conversion
-      hfs: fix timestamp wrapped issue
-      hfs: store timestamps after February 2040 in spare catalog fields
-      hfs: add KUnit tests for date/time conversion
-      hfsplus: look for the volume header in the order of the on-disk
-layout
-      hfsplus: validate the HFS wrapper before following it
-      hfsplus: validate the partition map entry before following it
-      hfs: look for the MDB in the order of the on-disk layout
-      hfs: validate the partition map entry before following it
-      hfs: stop at the first matching entry of the old partition map
-      hfsplus: hold vh_mutex while deleting an unlinked file on last
-close
-      hfs: enable cgroup writeback support
-      hfsplus: enable cgroup writeback support
-      hfs: stop when hfs_bnode_read_key() finds an invalid key
+Yingjie Wang (1):
+      nilfs2: wait for sysfs kobject release before freeing containers
 
-yangguikun (2):
-      hfs: initialize B-tree inodes and validate catalog CNIDs
-      hfs: return ERR_PTR() from hfs_iget()
-
- fs/hfs/Makefile                                    |   2 +-
- fs/hfs/bfind.c                                     |  11 +-
- fs/hfs/bnode.c                                     |  31 +-
- fs/hfs/brec.c                                      |  98 +++--
- fs/hfs/btree.c                                     | 103 +++---
- fs/hfs/btree.h                                     |   4 +-
- fs/hfs/catalog.c                                   |  21 +-
- fs/hfs/dir.c                                       |   2 -
- fs/hfs/extent.c                                    |  13 +-
- fs/hfs/hfs_bnode_test.c                            | 343
-++++++++++++++++++
- fs/hfs/hfs_fs.h                                    |  88 ++++-
- fs/hfs/hfs_time_test.c                             | 400
-+++++++++++++++++++++
- fs/hfs/inode.c                                     | 203 +++++++++--
- fs/hfs/mdb.c                                       |  32 +-
- fs/hfs/part_tbl.c                                  |  54 ++-
- fs/hfs/super.c                                     |  29 +-
- fs/hfsplus/Makefile                                |   2 +-
- fs/hfsplus/attributes.c                            |  85 ++++-
- fs/hfsplus/bfind.c                                 |   6 +-
- fs/hfsplus/bitmap.c                                |  22 +-
- fs/hfsplus/bnode.c                                 |  31 +-
- fs/hfsplus/brec.c                                  | 232 +++++++++---
- fs/hfsplus/btree.c                                 |  52 +--
- fs/hfsplus/catalog.c                               | 191 ++++++++--
- fs/hfsplus/dir.c                                   |  50 ++-
- fs/hfsplus/extents.c                               | 158 +++++++-
- fs/hfsplus/hfsplus_fs.h                            | 107 +++++-
- fs/hfsplus/hfsplus_time_test.c                     | 354
-++++++++++++++++++
- .../{unicode_test.c =3D> hfsplus_unicode_test.c}     |  55 +++
- fs/hfsplus/inode.c                                 | 325
-+++++++++++++++--
- fs/hfsplus/options.c                               |   4 +-
- fs/hfsplus/part_tbl.c                              |  48 ++-
- fs/hfsplus/super.c                                 | 398
-+++++++++++++++-----
- fs/hfsplus/wrapper.c                               | 172 +++++++--
- fs/hfsplus/xattr.c                                 | 222 ++++++++++--
- fs/hfsplus/xattr.h                                 |  32 +-
- include/linux/hfs_common.h                         |  53 ++-
- 37 files changed, 3466 insertions(+), 567 deletions(-)
- create mode 100644 fs/hfs/hfs_bnode_test.c
- create mode 100644 fs/hfs/hfs_time_test.c
- create mode 100644 fs/hfsplus/hfsplus_time_test.c
- rename fs/hfsplus/{unicode_test.c =3D> hfsplus_unicode_test.c} (96%)
+ fs/nilfs2/Kconfig                  |   2 +-
+ fs/nilfs2/alloc.c                  |  14 ++-
+ fs/nilfs2/alloc.h                  |   3 +-
+ fs/nilfs2/bmap.c                   |  19 ++--
+ fs/nilfs2/bmap.h                   |  29 +++++-
+ fs/nilfs2/btree.c                  |  62 +++++++++----
+ fs/nilfs2/dat.c                    | 181
+++++++++++++++++++++++++++++++++++++-
+ fs/nilfs2/dat.h                    |   5 +-
+ fs/nilfs2/direct.c                 |  22 +++--
+ fs/nilfs2/file.c                   |  11 ++-
+ fs/nilfs2/inode.c                  |  92 +++++++++++++++----
+ fs/nilfs2/ioctl.c                  |  36 +-------
+ fs/nilfs2/mdt.c                    |  41 +++++++--
+ fs/nilfs2/nilfs.h                  |   5 -
+ fs/nilfs2/page.c                   |  41 +++++++++
+ fs/nilfs2/page.h                   |   4 +
+ fs/nilfs2/recovery.c               |  16 +++-
+ fs/nilfs2/segment.c                | 139 ++++++++++++++++++++++++----
+ fs/nilfs2/segment.h                |   7 ++
+ fs/nilfs2/sufile.c                 |  27 ++++--
+ fs/nilfs2/sufile.h                 |  37 ++++----
+ fs/nilfs2/super.c                  |  19 ++--
+ fs/nilfs2/sysfs.c                  |   8 +-
+ fs/nilfs2/the_nilfs.h              |   6 ++
+ include/uapi/linux/nilfs2_ondisk.h |  12 ++-
+ 25 files changed, 670 insertions(+), 168 deletions(-)
