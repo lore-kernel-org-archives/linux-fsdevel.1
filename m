@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797483306;
-	b=TIWwGM+UruDw61LYORPe1wWEiN+TkeKZvnED+fb6ZaUs2asK6kIkhO4sdkibG43Ndhke
-	 ZagXunJ7hqzoxg/Nn7vMvEzrYmc9pHVZs/4wi2F1tXl9gT8Bf76ManIYwKLdtpaenYyEP
-	 el6SazgjqfaB6O8mpAcpg827t/+r/h1Cyw74zigxI4HGHJiLTqo/rkrR+2XvFSnC3nqVa
-	 9pSUVlJfm0FBoJW0MPYHKqvWsgt53Pg7tJl9XgRwus/2x8kSNmaXqz8l3/NCn7gSdB8HN
-	 IlfzaQiFFdyutlodsA+B/fpQidH4lanO6+GWO92sIjMKJ9vkm3jUbA0B0Bx0M8QjDFA==
+	t=1797483717;
+	b=RI6cJMVDm7YGl5l+xpEG5mitKrCD+QBIJfaeKkz4UaeR4ovLnmY83rGXHl8jDp0t0TnL
+	 1OXcWdiMKCYEN7bNyc1H3ujrqeNjTsi4t1kulydxfGYySqIidufLdwRt5Lp8ycfbvo/+X
+	 qH+nHE3XF6r/yjKjZhV2jlTemZODwdIuHG382nqXe3zLqfcbHC3QBcIq9lBC7KlSL2rQP
+	 YcjDe/ClgMk3aqrEAIhqvtR7pTxHAvDdFTPrw0sffsZeJvxjd+XuDDDGfYhZiDwINO0x5
+	 7LhkBq3oHlQgFldih3eeBXClF9zOFpdp9jGsEFqBivrJnqETx+2lq9vmBANbZqJn4PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797483306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797483717;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
 	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=0TsCdJdrQvHionUJl5Hq1OMpaVY8/CRUo5edZR5nOJg=;
-	b=wu/VHS3Aalt7DhzTHCxOuL2v4DiQ0g5GJVciJzJyTR1AxHbpmv+Y2TNou7AA4FHguAsB
-	 wY3rxaH/VWa2nvEKKeaRTAI1zL9pFrAgPrjARTJmQNwG//pAQZ3lSdVCBkIH8OyAZpIFS
-	 kuc+U9q43/JVDVezPCzHlIG3APz74JHBiHsTecaml+58mUYW9NKvaUjDl2uu9qktc/6kE
-	 9VRZBrXL2mTOAaPVSs5zn3v9PM10yITrAJbiw8vVSRbS4iixC1zcmwEPI5cIsVtLW12W5
-	 LEosGFa9L6rFwNpryNEgklR0K7UZD6J8DAEZPdoahHyxa1B2Cw8KeLMQJQkXO9BQpcQ==
+	bh=gpYTgew4SJeNwRkWfm8ENvFhT3nQ9btRpThQUV3aaOs=;
+	b=CWuyUs68DUPx4Yb8SFA/syO8CMJMOzhSS8VcuoO5wpsYCc38LQZtMKMk8W3zUnDL+e0q
+	 97Smnqs9tMJuWW6Z7zx7O5+HLH1I0inbRdoVMyuWjENh0c+iAsNQBVmuAjdG6Qfp3Qy+/
+	 UgGQ9nPkp1nrLu1ZDt7SYW+yH6fPCeq4wRM2sD39kNGx9NstfXipNCVTZc6i6T40FXjw9
+	 NCKlO4RUI1jKnjWcOuuF4frTPlfhxZR8aRTuJgycT4ADTdWhPkvInLWUsMCpwhwfOXE/i
+	 zvMHocvhsjQtZ634nCLmKEDdUAh1R7kNO/1JaPWY0gmMnTIHL35AVuhPF6d24OXSCPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=XOTQewkh;
-	arc=none smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=f0elHlR5;
+	arc=none smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 611C0606A321
-	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 04:55:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 611C0606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D972606A31D
+	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 05:01:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D972606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=XOTQewkh
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-93f3c616c84so33208085a.1
-        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 20:55:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=f0elHlR5
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-5365d26ccbdso4814041cf.0
+        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 21:01:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797483305; x=1798088105; darn=vger.kernel.org;
+        d=gourry.net; s=google; t=1797483716; x=1798088516; darn=vger.kernel.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=0TsCdJdrQvHionUJl5Hq1OMpaVY8/CRUo5edZR5nOJg=;
-        b=XOTQewkh31LQKZoOoj3ywq5INqPKHeXinTnAwKy60+Sa6g6CqmfaFGXO6h8p5HYChf
-         47n2plW4qhpN/45NUyVk9N85gGV9f433Pbu0RHOPSfLdAFJuL8Yyi0Cc4FFg8EDVyK+N
-         0Ikzr/WMHTI9t8kmOWtU0mOZImpE0l7sqzJrWqZXbMFCps6Q8ucdkpquCHkWcX65lkkU
-         IMmq75XRVKVNnHqc8EYtaoeX6lQ8zvvEifTw3mXrq3aiwIe5X0t0+A7n6rwHrCsUIXQ8
-         HVNQURv9ZygPquaKGyC/VTRXc1/ETwv6Szrqb3phspNKuaIqEclReEYY2bv/fgZib2h0
-         cmpA==
+        bh=gpYTgew4SJeNwRkWfm8ENvFhT3nQ9btRpThQUV3aaOs=;
+        b=f0elHlR5GVpP2Sv8WgenVFf7RfXxBKqPSJsMIJAbrwzoNVYlEpYO1p5u9YYKW9J0XI
+         46AyFFDHTPqwKBO1yyK9Lpaag5BEOisPKhQ7KFizcGZRmceOKZ6OuaRwJlc/wcZPymSH
+         B1kjS21VRPbJOhGSucxfSPPfHTgY276+8fSz+0gkvscOk80dwauoI9bMzZNBfhvLjWSX
+         TT/fHOmUYZ15i82aho0sM3bzCZWm5LiUIa3GHgXyyxxfpDjAflzCzpt8LqW9SGe/C0EV
+         udsGkDYJLfEyFYPTDt9FMckVp7os0J3spSOW2Y5S4SfWW3XHwd4+BfbmcJJ+A7Mc7B6A
+         YvMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797483305; x=1798088105;
+        d=1e100.net; s=20260707; t=1797483716; x=1798088516;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0TsCdJdrQvHionUJl5Hq1OMpaVY8/CRUo5edZR5nOJg=;
-        b=iEFTqdgtlxYbEU2RSlRzUEDrZpOaSTNcqvMpPd1cO/4mVircNfO8fuxL7XJUJbCOew
-         gtMlgv3QHg4FvFlyYL+BzmlqAAR9jfckuSGp161pDzk4p/HU7ph2ktdm++UBVmQZc1wl
-         t8cCrEZDNVmC4216/VvgX9g7qcdpCv8qUpZvrUAqkh001Vor6gDiatzZNSrpdZ5r70kL
-         /8noAIkXGAXtmY1xF4XCV9e1H1AvhBgW8wBhiaTvNuGv6KyabkYyxYHJuYXCC+PgrwNK
-         Ye8bPqu78neJ40Ov8hg5ykNOZUkvxUY34VA/vQS0NrpIfr0yxsvABJ23TrOK7wUICFUZ
-         QZHA==
-X-Forwarded-Encrypted: i=1; AL+hErG0TzXAqce/B2s85G9c7v5orix/w5mh6fa/FWGIRTmmEEcKeHQO5SgznLzjA94sLJUHfcFiYPp3u+9F9TvU@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpGkj2BMC/VrzAYqDUOv0Zt/XBIjE7KfSLhcmur7heDbYYYxMo
-	wbbPupLZ++03UYU91S1qJCiHY/i+wRXbVJsTkc+kqXrgZzwiJQV+GRB+4ZEZfuHw2Pg=
-X-Gm-Gg: AZFdTZd4wjrER/lfymJBu5GotSePdWt3+ItqcdsJSnJaqoslPI6f2dVUZ+APsMztKmq
-	jObyd3/VQbfJkt65pJh+OpIH6bKnKcGX3czC72vrQAbAijI3Wfs8oB7hV8mV+8ZzwREt4Ilo+qM
-	RhZAXSIfeGw/QQQ7pBpgwk/B7yuIc0at58w0EBlPR4sOby0ymu/RtIrUiI6K2/Fh3CRXBbKY1j6
-	UI1UcmkVRrmYO+YKMV+tZGhZsrzylpqpfGo613A0dYlLFLrnzYc5jGZt366ZD+Keq8xAfuRLzhp
-	FISGe9c520o060wC8AgmRLWlkHWk+5yEE4nfx16JsvaAcUtwzAUmHHocjHmN/OjkeSi1hkurwih
-	ERmYkd52W54BDz+gg59xwyTXZvVco6q39qhcd+/c3UPr1a0LziTxFbJFvopqeVdAgmzwfPvSdKp
-	YczWmIbyPiDpPPWMz3gPpvXklRWT1522fcznNUioim9IenVDomZ3pswaZJwoynW8d6OGqOqCRA0
-	fstEiskcpmdTDbxi/KDrJhDpKhZSwExDI8gcUVm7/X/OJSmQK3ezT9bDAOOHiaLX9vLcSn6+unU
-	vyOMBxlS67+SvM9XtRgPAXK8+axFoIJLjulO/88G7D8peo95gAGTCEXSO+lh7JziCj3Xsdj2S+V
-	pivH69ip8Ga2aa8Jec6bumoeOr8M0SI99sdPOIV1m9SoR0g9b
-X-Received: by 2002:a05:620a:288d:b0:94c:9063:a9ed with SMTP id af79cd13be357-94f0b74d5acmr111958985a.0.1797483305294;
-        Wed, 16 Dec 2026 20:55:05 -0800 (PST)
+        bh=gpYTgew4SJeNwRkWfm8ENvFhT3nQ9btRpThQUV3aaOs=;
+        b=SqBZMfDd4+uYqSHwkkkPmj3V2Trh/c2hOPwO4F1tNYNtweu9lXoPtfjn3KLQa6aa3L
+         xTghLlL0MBLvN9SHO5OQyse3YTsahRrJzoH0arSoCAjA7bFJRLDq6FkwzlRn+GfgiY6w
+         I+dE5E/sJsji2/sHUGgJNs52Buiibff6mU6HbsDjl6QsO9gGJRSL9LzHKhyGPvi1mrwc
+         82NYs9f3pSwcVAMTzNt38uLjxtXtd5lfIgeWEXZOWAQEQf2kbmPZK18Gvv6mpO2vNKnG
+         ZwKVlAHLxY1tcNBMP344Jr+xQ8tBWt00eOySIoC0NzFPUyqpQqJIIlbLigg6LL4kQ7PH
+         GV9A==
+X-Forwarded-Encrypted: i=1; AL+hErH02kOdNAOG+4I8Cw7+KF5ta/vHuT9g7MNX+ikH+FIB+0WlklnCBOEL+1Q5zaY8MspU7LMNAHKE8sUd+NPL@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQtWGAF9V54d+eQbWzjwWMtm+seAjYIhsT3LpWGjZcaP9uIrG/
+	RC1vEOK5yGbrPmP4dZqTpj96jehAU8CGlAwy8azGywTIzlGWhx81rqwjlAHMN9gc7Lk=
+X-Gm-Gg: AZFdTZf2e+cYWy8ARtJn4+QgvQcm1khCRjhdD50ctc730vrkw7+FtZZfZsB0m2oxlDZ
+	KT9QFRwK0Ntx81rPciKvryZ+sz5jpVJeDPzXY71Xf4le4OaJawVZ5yMIDd7ngp5zwt17OISE6LJ
+	+5aBaeI9g2UDwr6B+kDoplH+nBR7YiUcpC2VUnW2y++PkOB9QLMQUG+Of2Ga/uut5pIk1le/EzJ
+	Vl6gpI4cRnMKppJjY4YgsJQXJK6G4SjXPS3T/2T5PyVuKZlVJ/4/yXZtwDbBhkqYh+dHKLwXav0
+	7IZFak7C4n5sLmNTYYdzZms/oX12/MJKsppjouD4Qup3al6mWmmz3M1uBjnvpVXRofrew/+Nd6u
+	R2+na0tlqJbll4RtebhNkbBzqC36GEUX1WWPV5Zi18WJBCsl2OU7WqwUh4hqvCadSFb+jcYEKat
+	yWuNhVx64eK4+GiWKMzcT3frvvlokmRrxkQRDiHujJvwOZk+fzfTIB2be1bQuW6o/S9+JO5isai
+	LrHcsVeWmv8F/vTGo+Q1vAmGiFaZGqeqjF63I1WtD18SwRFIalR7B2gsFuYr/ADNsxL3HgW9C/x
+	ztD0SgkZjhHLMg5XeVgcILmXVAqA7b8jqcUZTaDHrS8fui802AR3NlybZ/DvvpRhVPeKFGFAw1l
+	j9zMad9pd2e9gj5sloPVH+hAw35Y=
+X-Received: by 2002:ac8:650d:0:b0:536:691f:b7a7 with SMTP id d75a77b69052e-56050a346aemr7310651cf.29.1797483716171;
+        Wed, 16 Dec 2026 21:01:56 -0800 (PST)
 Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9244fc4d319sm10399336d6.37.2026.12.16.20.55.04
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0b01f9sm36876321cf.16.2026.12.16.21.01.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 20:55:04 -0800 (PST)
+        Wed, 16 Dec 2026 21:01:55 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -91,8 +91,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 02/28] mm/migrate_device: split PMD migration entries
- of all processes
+Subject: Re: [PATCH 06/28] mm/zone_device: clear stale page flags on reuse
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -130,48 +129,50 @@ Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
  linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-In-Reply-To: <20261216-fixes_core_4-v1-2-294d43c772ab@kernel.org>
+ Chris Mason <mason@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-6-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-2-294d43c772ab@kernel.org>
-Date: Wed, 16 Dec 2026 23:55:03 -0500
-Message-Id: <179748330376.2329398.4656512806978071581.b4-reply@b4>
+ <20261216-fixes_core_4-v1-6-294d43c772ab@kernel.org>
+Date: Thu, 17 Dec 2026 00:01:54 -0500
+Message-Id: <179748371445.2329398.18221404190271996307.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
 On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
-> Ordinary folio migration allocates the destination before unmapping
-> the folio, which installs migration entries. If it fails allocating a THP,
-> it splits the source folio while it is still mapped, and only afterwards
-> unmaps the source folio.
+> From: Chris Mason <mason@kernel.org>
 > 
-> Device migration, however, installs the migration entries first, and
-> the driver allocates the destination pages afterwards. If the driver
-> falls back to small folios, migrate_vma_split_unmapped_folio() splits the
-> folio and the single PMD, but leaves PMD migration entries in other
-> mappings in place.
+> The page allocator clears the page flags when freeing a page.
+> For ZONE_DEVICE folios, however, zone_device_page_init() only clears the
+> lowest flag bits when a driver reuses a page.
 > 
-> If the THP is shared with other processes, for example, after fork(),
-> remove_migration_ptes() then finds PMD migration entries with a folio
-> that is not pmd-mappable, triggering the VM_BUG_ON_FOLIO() in
-> remove_migration_pte(), and installing a PMD that maps a small folio.
+> Consequently, some flags can survive. Even though ZONE_DEVICE folios
+> don't participate in LRU, we can still inherit some flags, for example,
+> during migration.
 > 
-> Let's fix it by splitting the PMD migration entries of all processes
-> through an rmap walk.
+> For example, migration only ever sets PG_swapbacked on the destination
+> folio. So if a device folio that was previously an ordinary anonymous folio
+> (PG_swapbacked) is reused for a MAP_DROPPABLE folio, the folio becomes
+> swapbacked when migrating it back, and reclaim swaps it out instead
+> of dropping it.
 > 
-> Reproduced with test_hmm by migrating a THP shared with a child process to
-> device memory with HMM_DMIRROR_FLAG_FAIL_ALLOC set:
+> While setting some of these flags on ZONE_DEVICE folios is nonsensical
+> and should be cleaned up, let's fix it by just clearing the same flags as
+> the page allocator when reusing a page. Note that we have to keep
+> PG_reserved set.
 > 
->   kernel BUG at mm/migrate.c:377!
+> Reproduced with test_hmm by migrating an anonymous page to device
+> memory and unmapping it, followed by migrating a MAP_DROPPABLE page to
+> device memory and back: according to /proc/kpageflags, the MAP_DROPPABLE
+> page is swapbacked afterwards.
 > 
-> This has medium urgency, as it requires migrating a THP shared with a
-> child to device memory and failing to allocate a destination THP.
+> This has low urgency, as it only affects device memory. No need to CC
+> stable.
 > 
-> Fixes: 4265d67e405a ("mm/migrate_device: add THP splitting during migration")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
+> Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: simplify description ]
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-reproduced and fix validated
+Reproduced and validated the fix with test_hmm and kpageflags.
 
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
