@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531270;
-	b=un+3kQ/L0086c/CjZCpELosYrN//FBeODMEke8CfPUGq8fOXgoS1HnOO1cbDsZ7YqPiv
-	 HHVurRTMr3V0J1wObEaG9ClIgs0SDoz2NFSSTfaw6n2+SznGjncHd4xeh9naZU8Cud25X
-	 ojrNxzeJMXgRrSUzAThppDWs/88nNoDZ4XECq83R2i24q6Q1RZMy1FTj6HPV/1Nu+/TSA
-	 r/jHKFTs2mdrF5pkY7sZ9dKr8HM3WCXKOE5F4yGxY4DxmVn9yE5B5bH8m3iHj5mou6oMp
-	 vbRfyNHdjIzE43fb5whHLilM/aBWn+lFzVSB2iDnbVgcEBgLC7zjxvPR1QWkFmIoAqw==
+	t=1797531275;
+	b=afo2Ox+EmTkFSEFQBebRpBVc9fCG5U+d+R7QBnpxQHVMgsDfUzfmOlAWbXunfpRoIf1y
+	 xzLIuwQi5lyPdhIOps0lu78SXu9beIKfrAjMFd9oKxTwM5i/u+26k9muPfTgJljVYMOxG
+	 oC8QyZL3deagmgp2UQKK212fbehZUaZwzAkZDzGbw6bGU24zE2Xj8Hv3TGNdr2LdXboOf
+	 akpqz6ztlwTArvt7Wyz4AZwVWOrBBJ7ev3s/hsfr5OmgVoRB74yr/WICR9uuJsz+I99Lz
+	 wJxdKMNMpA9GxdKH4H2rkLBaxXxqttZBbyc5NNCZgilMv2FabkM3aY6KlNAzDwSkkbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531275;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=xWJXf+Vn0hU972w4hVZVHHeGvrYciz6bdHVeEMMINYg=;
-	b=3VAEqHRfJCM6pZQG7EjAKg321UPWMKoTZWFiqSH07FQ2wntceKEokX5OzzGWwwx/nObI
-	 E36eKYcFXYSue/2u7jPWezWfD0Nq31dbs8+uyBvDImMOW9S2Ez4ia202ZpqeEorH3roTC
-	 Ny3cwjc3Zfs1F6lY30lwEoMPvYIupeHsjGmT0+8cbC4Jo7K1xrIPRi+VVJbOV8ixB2fiK
-	 Yu9CuZJbUXICof0/n4I/y+m4eiE00rHPTtEw4PfGjRK6w3CbjYVypZqnle+SqHfycCcvt
-	 uVqga2DHoDUTOTEMQhTThRjfZpA8LiECZ9IXDGrtzJcxBUQ6LCNMnNfQKf5GmmuluiQ==
+	bh=XkvPj2PO99yckwgjt0NRH6WParhSvNJWiArgnnnsMvk=;
+	b=ZJJRqFJvixCwpquXqsSkuH699hBqsV0zRHchD8yhqQ5iKMXqjVk42YABHJ4cyF5BNVLd
+	 55DEHZ8fQUmu7lga23SDWDX+OiPQhiI0/d6/QG6ouchrucGXoYK/zYaBYgfCyG6pUjfbG
+	 2LpzOsKEP0rtdB7wMYozXuA/WPfn6A1ix6FYl2jBOzIypCReOnjhVimSv4Ej/iTQ/jiXh
+	 LdKzChjRm0gIa7AM3/jK1eDf1vnWEYdmz035RV33oe2sUvRLSlNHcw0wvdsoGf8puCoa4
+	 yM5qCHHqHazlfDoUIvCKIWtcqNswj1FOgE8PuWJBDylCeWgRN6eRH4nAh6nw1kwltDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mv/rJajL";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IF+mqxNR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADE28606A31D;
-	Thu, 17 Dec 2026 18:14:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2C02606A32D;
+	Thu, 17 Dec 2026 18:14:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mv/rJajL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17FC21F000DA;
-	Thu, 17 Dec 2026 18:14:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IF+mqxNR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B537E1F000E7;
+	Thu, 17 Dec 2026 18:14:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797531270;
-	bh=xWJXf+Vn0hU972w4hVZVHHeGvrYciz6bdHVeEMMINYg=;
+	s=k20260515; t=1797531274;
+	bh=XkvPj2PO99yckwgjt0NRH6WParhSvNJWiArgnnnsMvk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=mv/rJajLdPQ9q/g274B7/Ia/bx9z3/9fLhEvIO6xokuD3EqYmVpNGAF2/7xenSHt2
-	 dWD9qQMsjgRXmNifEJWVCedGfCeYyJPMoCefnvMXU+32bHRtv5hzG4T2FlgLc97xSp
-	 uJW/w/xFM66QzPxgstY0OO0bYXoOJm/hg82BqD8XP0UJ6trpVx+Nuc07wAB1+5vew2
-	 TqEWej9rITAW73hbZupCXHpPdbT5w3iuyLjE8jEdziCrecMq3gK+rhJyYci7hiIarP
-	 FC3GxkKPxH4IhaZEB7AvHtxZd7n5rmrxmBDfx6JOFtP19KMbeOuK0P1HJTAqTN9Plm
-	 eGDk0H71phPpw==
+	b=IF+mqxNRFyTrCSr+VFsE2IiwfWAWMnHrpbNLdr5h1Lk87ScEG5TzRcyw1g3F0TRKX
+	 QnC9NcFa9MoN9nft7opnSM+YEWHVXve255XXba8bRnpl5svvfp73SxR+Pl7NEYyzGk
+	 quDykgpg/iZ+wqEvlJp3xPnYp//yP76s5+hQdtEF7RpwyjAMPPaaFJytpMoQj0ONO5
+	 33ubi9B9//2Ncec0G7rKFapzlKRLq7DRnIsplE7sW3TwTouQVJS3dlxSxgDJFgiOgy
+	 upo2tiknOvjl3AD+JCqzbJYZMnSgeKOKAYKpUkXzz2ZrzP6e1bgu0usRF3+3/j2MjZ
+	 9AbPOZ4JBgpyw==
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Thu, 17 Dec 2026 18:14:14 +0000
-Subject: [PATCH v2 1/4] mm: support PFN remap mmap actions on nommu
+Date: Thu, 17 Dec 2026 18:14:15 +0000
+Subject: [PATCH v2 2/4] mm/mprotect: do not add error to page count on page
+ table alloc failure
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-sashiko-bug-fixups-v2-1-87011d1a841f@kernel.org>
+Message-Id: <20261217-sashiko-bug-fixups-v2-2-87011d1a841f@kernel.org>
 References: <20261217-sashiko-bug-fixups-v2-0-87011d1a841f@kernel.org>
 In-Reply-To: <20261217-sashiko-bug-fixups-v2-0-87011d1a841f@kernel.org>
 To: David Hildenbrand <david@kernel.org>, 
@@ -72,84 +73,91 @@ To: David Hildenbrand <david@kernel.org>,
  Ying Huang <huang.ying.caritas@gmail.com>
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>, 
  "Gregory Price (Meta)" <gourry@gourry.net>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2334; i=ljs@kernel.org;
- h=from:subject:message-id; bh=3aAe/wb5eaD56gHyf7dhWu6ZpggI9s2uYi2IL6PP9L0=;
- b=kA0DAAoWz53NioHifxQByyZiAGskJnzI6dGjeNh/s8jPAoKxqRh55luzDUxhYHUdrbOk+AUG0
- Yh1BAAWCgAdFiEE5/QXv1IUVp6J0E9Gz53NioHifxQFAmskJnwACgkQz53NioHifxSNxwD9GIy/
- kU2V4dKvPCMomlHayYCQIIhhOskfhtsu0hxzqNMBAJluF486bXGdvzKw58HbzUHlug7tb1XGvW1
- CWzxoEzoP
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2471; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=FBhra+d6ywhKHmjNowOzWIrCLYt+ug1nYo//TQzqkWU=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLJV1GqUVoilVYuw1C6VkIi4wpxmdI3t4vPJC12yV5q7L
+ 15txfaho5SFQYyLQVZMkeX5F/H9QSJh8zov+LvBzGFlAhnCwMUpABP5ycvIMGNh+/eGJJ2KNz9y
+ /RfeMQltyO739vDXeXq1VtPupMfeYEaG/gvT13Tc2r3gfsuVYsutt4pv3ou9OHX9rOtb9kr+a1v
+ DywYA
 X-Developer-Key: i=ljs@kernel.org; a=openpgp;
  fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-Commit ab04945f91bc ("mm: update mem char driver to use mmap_prepare")
-converted /dev/mem to specify a PFN remap mmap action rather than invoking
-remap_pfn_range() directly.
+Since commit d1751118c886 ("mm/uffd: detect pgtable allocation failures"),
+change_pmd_range(), change_pud_range() and change_p4d_range() can return
+-ENOMEM if a page table allocation fails when populating uffd-wp markers.
 
-However, on nommu, mmap_action_prepare() and mmap_action_complete() treat
-PFN remap actions as unsupported, issuing a warning and failing the mapping
-with -EINVAL.
+However their callers add the returned value to the running page count and
+continue the walk.
 
-This is despite nommu providing remap_pfn_range(), which simply checks that
-the address matches the PFN and sets the appropriate VMA flags.
+This means that the error is either reported to userspace as a bogus error
+code or, if enough pages were otherwise updated for the sum to be
+non-negative, not reported at all, leaving part of the range without
+uffd-wp markers on apparent success.
 
-As a result, mmap() of /dev/mem on nommu, which previously worked, now
-fails.
-
-Fix this by having the nommu mmap action handlers invoke remap_pfn_range()
-and io_remap_pfn_range() for these actions.
+Fix this by checking for an error at each level and propagating it.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Fixes: ab04945f91bc ("mm: update mem char driver to use mmap_prepare")
-Cc: stable@vger.kernel.org
+Fixes: d1751118c886 ("mm/uffd: detect pgtable allocation failures")
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 ---
- mm/util.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ mm/mprotect.c | 25 +++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/mm/util.c b/mm/util.c
-index 8073af6708fb..f918d4f47e2e 100644
---- a/mm/util.c
-+++ b/mm/util.c
-@@ -1600,14 +1600,14 @@ int mmap_action_complete(struct vm_area_struct *vma,
- 	return mmap_action_finish(vma, action, err, is_compat);
- }
- EXPORT_SYMBOL(mmap_action_complete);
--#else
-+#else /* CONFIG_MMU */
- int mmap_action_prepare(struct vm_area_desc *desc)
- {
- 	switch (desc->action.type) {
- 	case MMAP_NOTHING:
--		break;
- 	case MMAP_REMAP_PFN:
- 	case MMAP_IO_REMAP_PFN:
-+		break;
- 	case MMAP_SIMPLE_IO_REMAP:
- 	case MMAP_KERNEL_PAGES:
- 	case MMAP_DISCONTIG_KERNEL_PAGES:
-@@ -1628,8 +1628,17 @@ int mmap_action_complete(struct vm_area_struct *vma,
- 	switch (action->type) {
- 	case MMAP_NOTHING:
- 		break;
-+	/* Simply use nommu helpers in these cases. */
- 	case MMAP_REMAP_PFN:
-+		err = remap_pfn_range(vma, action->remap.start,
-+				action->remap.start_pfn, action->remap.size,
-+				action->remap.pgprot);
-+		break;
- 	case MMAP_IO_REMAP_PFN:
-+		err = io_remap_pfn_range(vma, action->remap.start,
-+				action->remap.start_pfn, action->remap.size,
-+				action->remap.pgprot);
-+		break;
- 	case MMAP_SIMPLE_IO_REMAP:
- 	case MMAP_KERNEL_PAGES:
- 	case MMAP_DISCONTIG_KERNEL_PAGES:
+diff --git a/mm/mprotect.c b/mm/mprotect.c
+index e18d4e12fc34..f14edae98602 100644
+--- a/mm/mprotect.c
++++ b/mm/mprotect.c
+@@ -620,8 +620,13 @@ static inline long change_pud_range(struct mmu_gather *tlb,
+ 			}
+ 		}
+ 
+-		pages += change_pmd_range(tlb, vma, pudp, addr, next, newprot,
+-					  cp_flags);
++		ret = change_pmd_range(tlb, vma, pudp, addr, next, newprot,
++				cp_flags);
++		if (ret < 0) {
++			pages = ret;
++			break;
++		}
++		pages += ret;
+ 	} while (pudp++, addr = next, addr != end);
+ 
+ 	if (range.start)
+@@ -646,8 +651,11 @@ static inline long change_p4d_range(struct mmu_gather *tlb,
+ 			return ret;
+ 		if (p4d_none_or_clear_bad(p4d))
+ 			continue;
+-		pages += change_pud_range(tlb, vma, p4d, addr, next, newprot,
+-					  cp_flags);
++		ret = change_pud_range(tlb, vma, p4d, addr, next, newprot,
++				cp_flags);
++		if (ret < 0)
++			return ret;
++		pages += ret;
+ 	} while (p4d++, addr = next, addr != end);
+ 
+ 	return pages;
+@@ -674,8 +682,13 @@ static long change_protection_range(struct mmu_gather *tlb,
+ 		}
+ 		if (pgd_none_or_clear_bad(pgd))
+ 			continue;
+-		pages += change_p4d_range(tlb, vma, pgd, addr, next, newprot,
+-					  cp_flags);
++		ret = change_p4d_range(tlb, vma, pgd, addr, next, newprot,
++				cp_flags);
++		if (ret < 0) {
++			pages = ret;
++			break;
++		}
++		pages += ret;
+ 	} while (pgd++, addr = next, addr != end);
+ 
+ 	tlb_end_vma(tlb, vma);
 
 -- 
 2.56.1
