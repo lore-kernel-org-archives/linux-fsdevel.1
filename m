@@ -1,122 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797488150;
-	b=UJr3oO6y+oaA33a1BN0tVQ527DwpKD+oAg5dajKcS3xnps1g6GxmW5KOC+MgzlrAL2B3
-	 TRJUguAts7asgUNA7IFIAmqfzsvrqe1eLB823Ag/D9E/J2oLAIOFf7mnyTUvYu+MUuUc8
-	 HPqUh4owNPCvWw/7pf9Lrx6ZT8KGAh0ZL9gsVFCkkQHq9ifX1LtRPtq4/Ox2oz6c38Gh+
-	 r5FyGKvm618qrL6Oe1zsD/OEE57oNvc+aaIXC74XvuYupHjvFl/X+PPn1kZNGFytvubTP
-	 ci43X2Mbt0+zUUeJvj/M78xnaMwW+Pyc5r0pXhBmo/Flor3DRVhCHTdciHc2rqmGQ+w==
+	t=1797488154;
+	b=kQqxqCgCjYqpSwSyWPan8MiUtJDIFR02CxyphT3+ZS3BXgGHeSIhhUEWcks8tL0RAiZk
+	 63CT/0WUwa+wEpDSj6hTNMQMHLqbjDRhF30Qsh16ayoPL+MIq6kN2a7QguTUbZE5Y4TNx
+	 7FMfTzx0YlA7RyqK97cXYf76cREJ5UdmyHEcX7Njh1xy+u8Og1R6h2ZbH9+sif3FZ8wFf
+	 HhBV6mvYRXb7jUOfHOpuYAxSiVcF1M5E7IS+tKgcqnylOcmjKaKD5quRJn+NxmzRkE2VU
+	 8pvq3GOcmgjUXGfaJR2PGz+DKxMEZ3qLTUhl+aH4EXsXqxuScYiBMvO0K2sJYgZfVxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797488150;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Z8j2koAsjR5VLkUQH7e3MSyN15HjnnIDnZAk4kIfyqU=;
-	b=L8/HdWkSQUqfSSVbw/YNKfW9XGHh3jlxeeymecu6chTVy8cNFURLA0sYRN89nmM6+4DS
-	 GhJ7Il+QhgFXkvzAcu5JBJWr31CyzVMNmfBejR9kkhKMXHmx0tjaYdHrYloI5FeGxsg4+
-	 TjNf+DV5yCFJ861fKEr5PliAhjaOQZuYicLMoXvQFK6KtHfUqz3/KDs1gyCPJmGgdf+Wf
-	 s2iQlH/kTwIEG1Otx3iKimhBgsombEc8NZvMdtBOmPyWmc90yY1rAWiTVT6Op3ik7W8XT
-	 ps3UGObwlu9VLXzD9vVx7xWdYOvTXnG8ls3MdjXTlFmYMEszcJycgnIHKUZLetuVAkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797488154;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=aSsf/TJgnVhF7JWcZUTbT/InUKaNiTQ5Lj2h2NZr0KM=;
+	b=BYM3kSONgiaPGvwFNYb0HXa0jGMuG2N3eTNwZHIPtwHumzdBfrouc+ITdewxhjjjtju/
+	 N9RsZPZcy1eermkv9HHY9znQ2YXvcyXjwS4UdabS0Bas/NNMmK9Zq5yWgYZz69qrzVr11
+	 gYMybvq5CR6kq6k9pQW6exdIRRS6L5y3ktX2rJ6zgSYZcdDDZohKHSTwlL8HoYT8APjpY
+	 z8fraA00L9uTm+A9Q+Kshl8KpAMfDNahC+s5NIq/iaYosnOH9ABQlQtfkf9hvbxsuHmEd
+	 3Uqv8Wd3jBvlOspxrFSV8vetZcuuQKwvHjtgsMjOTxyT57j6Jd+qnEXA4/DxsQVf/Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hSUDFR8p;
-	arc=none smtp.remote-ip=95.215.58.149
-Received: from mta1.migadu.com (out-149.mta1.migadu.com [95.215.58.149])
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=Z781fj0z;
+	arc=none smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B62F606A31D
-	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 06:15:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B62F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B59606A31D
+	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 06:15:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73B59606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hSUDFR8p
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=eVDPwLHbQMSqAYPO4CGxdSahotC8xY+HIMB9AQOWPDw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797488146; v=1; x=1798092946;
- b=hSUDFR8pVxihgERAwhKmN5TDwTNu20e4cRmGOU6U+LEeW2eU801xAGLf2l3WbgD4k4GcMQHo
- EAGdYvdV5JjBnqDBBJan9y/rZhk4VRHUCbJhc4Rp7btobI7riJ9RzjZprw4XCftdZe7FiEjBD/E
- cSzRHSLxFUBhN3hUwOfnoPs8=
-X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1613460a3e6866a4;
-	Thu, 17 Dec 2026 06:15:45 +0000
-X-Mizu-Trace-ID: 1613460a3e6866a4
-X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: david@kernel.org
-Cc: ziy@nvidia.com,
-	matthew.brost@intel.com,
-	joshua.hahnjy@gmail.com,
-	byungchul@sk.com,
-	gourry@gourry.net,
-	ying.huang@linux.alibaba.com,
-	apopple@nvidia.com,
-	akpm@linux-foundation.org,
-	balbirs@nvidia.com,
-	yang.yang29@zte.com.cn,
-	xu.xin@linux.dev,
-	ran.xiaokai@zte.com.cn,
-	osalvador@suse.de,
-	djbw@kernel.org,
-	ryabinin.a.a@gmail.com,
-	rppt@kernel.org,
-	peterx@redhat.com,
-	surenb@google.com,
-	chengming.zhou@linux.dev,
-	hughd@google.com,
-	jgg@ziepe.ca,
-	jhubbard@nvidia.com,
-	ssengar@linux.microsoft.com,
-	wei.liu@kernel.org,
-	namjain@linux.microsoft.com,
-	mhklinux@outlook.com,
-	romank@linux.microsoft.com,
-	airlied@redhat.com,
-	kraxel@redhat.com,
-	baolin.wang@linux.alibaba.com,
-	liam@infradead.org,
-	nico.pache@linux.dev,
-	ryan.roberts@arm.com,
-	dev.jain@arm.com,
-	baohua@kernel.org,
-	lance.yang@linux.dev,
-	usama.arif@linux.dev,
-	kas@kernel.org,
-	anshuman.khandual@arm.com,
-	vbabka@kernel.org,
-	mhocko@suse.com,
-	axboe@kernel.dk,
-	dhowells@redhat.com,
-	willy@infradead.org,
-	jack@suse.cz,
-	muchun.song@linux.dev,
-	dave.jiang@intel.com,
-	steven.price@arm.com,
-	rakie.kim@sk.com,
-	mgorman@suse.de,
-	rientjes@google.com,
-	aneesh.kumar@kernel.org,
-	shikemeng@huaweicloud.com,
-	linux-mm@kvack.org,
-	linux-cxl@vger.kernel.org,
-	vivek.kasireddy@intel.com,
-	ljs@kernel.org,
-	richard.weiyang@gmail.com,
-	linux-fsdevel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	sashiko-bot@kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 09/28] mm/ksm: don't merge a migrated KSM folio into another KSM folio
-Date: Thu, 17 Dec 2026 14:15:38 +0800
-Message-ID: <20261217061538.60478-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261216-fixes_core_4-v1-9-294d43c772ab@kernel.org>
-References: <20261216-fixes_core_4-v1-9-294d43c772ab@kernel.org>
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=Z781fj0z
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-9215934a14cso3723846d6.0
+        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 22:15:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1797488153; x=1798092953; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=aSsf/TJgnVhF7JWcZUTbT/InUKaNiTQ5Lj2h2NZr0KM=;
+        b=Z781fj0zpww61p1HwFXkLxQCsEpEUo5r15i47S6yRScYbT9J+qpY3gnvxTujo1WPFc
+         36E7u3YonyCh3rYP7aTgM1sDehmZsReBU3dzrb5jSkGKTOF7xTTbxM11N8UNwdtAPezD
+         emnLsFONG4t1WCRVDNLYBdMobfY+79PsPNSGOr2HTqx+hhajtRc22qs9wATvOOFkSTLv
+         HRFUM1q1GISnWjCccN5gbijBlKK7m9wBDGIv8kbh46bN1wu6RtKl4429dAC336Bpy8OF
+         Jq5puaYid84xO9Zn4iUT/rs+Ha60+WlwFWhJPt+EuRHF/vi68GNVOoA6zuvZBAqBYLO0
+         PtFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797488153; x=1798092953;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aSsf/TJgnVhF7JWcZUTbT/InUKaNiTQ5Lj2h2NZr0KM=;
+        b=Ib3Oh3Tpz90UFC2hyfwuoe8pKRWx/jEgMIlyjOFUxieyPP2utd5KpsQ5f9qX52ez1v
+         OXXZuzSv76y5Jt5zieWdE+fl3rWrB/55u8qOYGh/I4esk/hOGBhPijyF1i3wqZbes2Q+
+         tC1G8Eh/PffUUX/CRJaJTKEc2o1dVgFiTRae2bDGXpSa2J72k0quYFnyuuBYqMCgohnb
+         WWauTIQjJVdhhp9nxx2QbcPdj39nMBDXQez5SfnnimCnynfKLY5BTgVCGAQEtd9TgCNZ
+         x2fk8tUyvJvZKiqPHSqvzynXlf4o37oxzj+Lv4Rzm1Eh7RUgWB0qptAdgIYZDUNwzA/a
+         pSlQ==
+X-Forwarded-Encrypted: i=1; AL+hErHXAydMJrlpC5e3rQ2BeQSwu1FPL8kyzQK6ktYRLOD52OMkzFKNoa98L15EtNoVgsk5KsvfziuIHew/lRQV@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+c7m+gddfIrswYAyvl7s7ncimVMoDIzEG8hx0VUbcGmnx3R7v
+	TwiYbTSSsyDyjwjecenwIQz7y8gD1Cc0EHIsaxevHN13vucIF5DKt2zIaq8JWcIpOlk=
+X-Gm-Gg: AZFdTZeUCj3m+oDX2inlOtRf1gQRZCqZ6Fd+yaR98q0Wrcwf6NHsUq7VdzXaa2MQaLi
+	ca7xm4HgsuX4Die8jwW3PcJlsRio89jX5UQ2SPKbnhhJtMDm4pDPLXyBMKg2495pWaC/H7KsVVi
+	lHEQ7/zR28fp9R85SwDMYhXp6O2XFbqjknIVnyJ2h/A3G010KzoYpCyqrzcwoD5xyom9jFZGqm4
+	qfgmVS0JR3Xw15G+NoKxvKJK2/ywfwKn7MkttY+dSMDSHUYoR/YYCWOd1Ye+ZO+kGP4LcKC8XfK
+	X6/Dv94OzcU2zu98ICsmAWZ09Q56zoNA+SMXn26SYBF2FYb/MpyeU82eFfqbfFLESoHKJadIg8s
+	8th26dYym1tBX+ijMlofIQgrpRxA/OQFwYRvP2nZCpx02Mwjynf3gZH9Ks2d4sSWVCrCdcVepjy
+	WIA3QqVWdAmxDwsyZfyqyioZs1MXtLGT2vTIEVMWRwP7pcElhqcaPnlUlj9mSp8OyPxC8nRFBaX
+	UD98tTx6m6e2C8lKMgNDCLRBt9v7YeqtLHCGmjotdOu/KyTeIfA+R/48DpypR4De8s7oTFe7RE1
+	tz7kXXmunMD0dsh7NuwIIXf2AjdanVjTkbgbI8acIDpS4Cx0Nn2fzri4LH0Ed1qLQfB++jArQnk
+	1oKIC6q15x4613LPEohe5Jfz7QVc=
+X-Received: by 2002:ad4:576c:0:b0:921:7815:2632 with SMTP id 6a1803df08f44-924533bbf82mr15180136d6.57.1797488153333;
+        Wed, 16 Dec 2026 22:15:53 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92455fd410csm1810426d6.24.2026.12.16.22.15.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 22:15:52 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -126,89 +89,89 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 25/28] mm/pagewalk: only walk PTE tables we observed
+ without a VMA
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, 
+ Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
+ Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
+ Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+ Naman Jain <namjain@linux.microsoft.com>, 
+ Michael Kelley <mhklinux@outlook.com>, 
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
+ Gerd Hoffmann <kraxel@redhat.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Anshuman Khandual <anshuman.khandual@arm.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
+ Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, 
+ linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ Sashiko <sashiko-bot@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-25-294d43c772ab@kernel.org>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-25-294d43c772ab@kernel.org>
+Date: Thu, 17 Dec 2026 01:15:51 -0500
+Message-Id: <179748815160.2329398.14679420506482638529.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-
-On Wed, Dec 16, 2026 at 09:03:09PM +0100, David Hildenbrand (Arm) wrote:
->With merge_across_nodes disabled, stable_tree_search() inserts the stable
->node of a KSM folio that was migrated to another NUMA node into the
->stable tree of the new node.
->
->If it finds an identical KSM folio and the migrated folio is mapped at
->most once, it returns that KSM folio, so the caller will try merging
->the migrated folio into it.
->
->However, that never worked as intended: try_to_merge_one_page() always
->fails for a KSM folio, because it has no anon_vma. While that wouldn't
->be the end of the world, cmp_and_merge_page() already removed the rmap_item
->from our stable node.
->
->Consequently, the folio stays mapped without the stable node tracking
->it, so rmap walks no longer find the mapping; it can no longer get
->reclaimed, migrated, ... Further, the KSM statistics will be imprecise.
->
->Reproduce in a VM with two NUMA nodes: merge two identical folios on node
->0 and two on node 1, zap one of the mappings on node 1 and migrate the
->remaining folio (mapcount == 1) from node 1 to node 0. After ksmd scanned
->it, pages_shared drops from 2 to 1 and migrating the folio back to node 1
->fails.
->
->Let's fix it by always adding the stable node of a migrated KSM folio to
->the chain, like we already do if it is mapped more than once.
->
->This has low urgency, but let's CC stable.
->
->Fixes: 4146d2d673e8 ("ksm: make !merge_across_nodes migration safe")
->Reported-by: Sashiko <sashiko-bot@kernel.org>
->Cc: stable@vger.kernel.org
->Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
->---
-> mm/ksm.c | 15 +++++----------
-> 1 file changed, 5 insertions(+), 10 deletions(-)
->
->diff --git a/mm/ksm.c b/mm/ksm.c
->index 251aa801483d2..58490a1a0e5e3 100644
->--- a/mm/ksm.c
->+++ b/mm/ksm.c
->@@ -1975,18 +1975,13 @@ static struct folio *stable_tree_search(struct page *page)
-> 			new = &parent->rb_right;
-> 		else {
-> 			if (page_node) {
->-				VM_BUG_ON(page_node->head != &migrate_nodes);
->+				VM_WARN_ON_ONCE(page_node->head != &migrate_nodes);
-> 				/*
->-				 * If the mapcount of our migrated KSM folio is
->-				 * at most 1, we can merge it with another
->-				 * KSM folio where we know that we have space
->-				 * for one more mapping without exceeding the
->-				 * ksm_max_page_sharing limit: see
->-				 * chain_prune(). This way, we can avoid adding
->-				 * this stable node to the chain.
->+				 * We cannot merge a migrated KSM folio into
->+				 * another KSM folio, so add its stable node to
->+				 * the chain.
-> 				 */
->-				if (folio_mapcount(folio) > 1)
->-					goto chain_append;
->+				goto chain_append;
-
-Hm, what if alloc_stable_node_chain() fails?
-
-We'd still end up removing the rmap_item from the stable node in
-cmp_and_merge_page(), leaving us with a mapped KSM folio that
-rmap_walk_ksm() can no longer find any mappings for ...
-
-Can't we simply leave the stable node on the migrate_nodes list with its
-rmap_items intact and retry on the next scan?
-
-Cheers, Lance
-
-> 			}
+On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
+> Without a VMA, walk_pmd_range() reads the PMD multiple times to check
+> whether it points to a page table, and walk_pte_range() then reads it
+> again to walk that page table.
 > 
-> 			if (!is_page_sharing_candidate(stable_node_dup)) {
->
->-- 
->2.56.1
->
->
+> However, ptdump only excludes page table freeing, not vmalloc clearing a
+> huge PMD and installing a new one. So the PMD can turn from none into a
+> huge mapping in between, and we walk the huge mapping, such as an
+> ioremap'ed PCI BAR, as a PTE table.
+> 
+> Let's fix it by reading the PMD only once when walking kernel page
+> tables, and retrying if it does not point to a page table, like
+> pte_offset_map() does.
+> 
+> This has low urgency, as it requires ptdump racing with vunmap and vmap
+> of huge mappings. No need to CC stable.
+> 
+> Fixes: 488ae6a2b933 ("mm: pagewalk: allow walking without vma")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+
+one question below, though i don't think it makes a difference
+
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+
+> +		if (walk->mm == &init_mm || addr >= TASK_SIZE) {
+> +			/* The PMD might change concurrently: read it once. */
+> +			pmd_t pmdval = pmdp_get(pmd);
+> +
+
+I think there's a preference for pmdp_get_lockless() here isn't there?
+
+silly things like x86 PAE will tear the read, but also I'd like to
+forget about x86 PAE some day bleugh... some day.
+
+-- 
+Gregory Price (Meta) <gourry@gourry.net>
