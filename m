@@ -1,101 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.60
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797541904;
-	b=2P5eBL9Gf2FiBcqqWKNBG1bfLAdxlw8sSG9vKJmNRxEw919yzlh1lF/l6TNAn1ZI0Syp
-	 pQu4nwhLD09gCSANS/KE+D/s3xiv6/rGmovLiSZZu9xGDyycTv3cnWC0Zm68eDl+gWl4O
-	 RymgbS0JhZwNIvH5MGg4k6mi1+P55kYdz89PHkDB0dQoo7Erg0WLdvZTHgcimJR1J9ESM
-	 sbigqD+a5iGhv7FfvC/XugHTneMFayqb2pE+cP5LMSiDAsIz6k1te6da8kyBsKRNDfhn5
-	 mPOqzp1iu+vjGShP9Dj5apXIL8lyO6LCORmEPYLZhr41GyxyJbL9qQdZthYeM2EGTJQ==
+	t=1797544499;
+	b=1uLDaSmcfg9LM5cbZUtzaWZNE+ajIUTrWzL3BLP/MpNpSUMUy1z/hM/BO5xadUEWWBjX
+	 JHcHplyjD1ViHcXo68LzLcEGTl+rZ1n9faAjcbVk/TOG/hvZBSVWVv0iM/lcN27ay7HuJ
+	 BwY3Xh1ZbNo3w812jAU6hM3AyQpmimUTJD+eqx8QCJ9KFlITNOSJ7RuhZDd3w/7De5lA4
+	 kZ7QJsIYblRujZsH9fMKcsRw4BlOQBRdI7MIizarcrqMDQYbC8wq6XgoxWYbdAzix9YwN
+	 L319RFuircAz9U4Nu0bSc2e3uZUbsSSZqdFiuKxGoGzcjK0zk5ec902kqV0Gq2PLU5g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797541904;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Jd2+AG+wgrYYfGdFihtqFExlWwbbM614fwjhufr2CmI=;
-	b=bYVWw7iYOJl/M1KRf5II+LoDjN52xk/9G0Pyerfn8ZhI+JIqAXfGu33ikyesz9HJKU9y
-	 m6PqGe25ArBoASTX5/70qItMxRFbaHlm2beUcWfZa+ciFb2BLi6+9pFniYTw2kc1qAG7L
-	 IHg169dO7dmP9+zkYIsHpjRjyiBgd+s9vNYnTquczN4SDWDPUkDZJ4DR3ivvOYeTLy6sb
-	 Md/meURecyMLJMNFxpFQgino/RZYWi3d9OFS75sndLHBmh+ufkov/9yhfs0zhsSaWo8A3
-	 iu8rctcZI6tpn8KB5D7xocjHMNZrz1PlJ38o7wdd00eMJs1L+1xWp/dA8bz2urlFIWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797544499;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4eL/4VyFNgSaVg2/6hS9rVB10CE5fe4NWJ038PkQMl4=;
+	b=TR1ULFjnthR19U4NsQ0mTZ3a2HbRxBG4xIn/9wR1Ey95vnmM690i65c0tdI3RibhFpPJ
+	 kikIPKMi2U3pvj82owgdwxrufpK+wwKE4ts/p2HKCzQHz6sa0FzVSkjZXLaaKOdU+PRXg
+	 qgoEnkvX/yh4PtPEyDnE6uhOEbK2ueGO6s5hTzdOdaRv+6G93ygFi2uzU6Aw73IXUOd7q
+	 /FBbbeKSlaCAk29JQ4bYBkOalpQbdaoPvnQkusnHXTPXDzwyVUjRiBym9oF/e7MeilgRL
+	 wy5JaB3h1bZ1QWST84L92PKXReWHmVzkHVejyyyxVkAN6SyyrLcPmeW05d+BmPE8CZg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pn97U5di;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dP6vDPzQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.60
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010060.outbound.protection.outlook.com [40.93.198.60])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52CDC606A31D
-	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 21:11:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52CDC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65E48606A31D;
+	Thu, 17 Dec 2026 21:54:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65E48606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pn97U5di
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso1590779a12.2
-        for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 13:11:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797541902; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HVUYnzvtMTXPfu8ZV4pEpUCAWmvpA+Iz5EyDxUrWUuVoVouOtT6LU1ooo/XDQ9Uk2W
-         /vOXx7Lm6PXt6nHtw97327pSRfvQq/kmw8Kf6MdBHphSvUtvPGfIfRQf2UhA08Y4gfKr
-         5cjwqxRiYcKWgBlF09MfAbcjiRgbIsEKSwiNlFCWeim6fpYO7Wdk3KyKgutn9huJGvOH
-         GP94VHNkfDyWN/CupAPL++gubPrDb52dO+O1s1z0bN6yRqyH434zrYg34/vdFd8YBKFz
-         WUquYgxOVVwLiKoIE9/MBdXCwOKQjyS7+ajmcHZPYYp/Fx7x4UhLMJC60GDzi3oGfLsZ
-         QGCg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Jd2+AG+wgrYYfGdFihtqFExlWwbbM614fwjhufr2CmI=;
-        fh=QL4Gug+/ajDn6HPgTus2HlIBSkOsFLjHvS4LyCCHdjc=;
-        b=NJcx82+a8nIJBQkMhBRy0X7rUm2SX8ebUf1eGwdX0rWsgQkAMk3TNckpLJ2wXUk9IJ
-         9OYdfTEWQOMchkN1/VD6FYXUVryO2VHQW5A2UZBi+IfO6llWtPtvzysZB7zUwnUIjWcS
-         UCsMOsI96Quj4UOJtVWtVOpHEqMxYc//hqqjVtL3YAycJzJsNLYIJVt9DsOURzObL07m
-         VXQ0dnZ/YRLSd/Ev8WROXl+R3YUb5wd85GIpwqX8XugLQbpYEJqpmku7iQwNW9hWDhRe
-         Hk+kVvsb2yl8/5IRLQCqc/76Ju6yjU7RuVZ4UlKMKXagdL/p/r/SXb7J6L2W7UJRQYMR
-         D5cg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797541902; x=1798146702; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Jd2+AG+wgrYYfGdFihtqFExlWwbbM614fwjhufr2CmI=;
-        b=pn97U5dieSP6SyvgpIiPsRYBHbvW16oLo4IPhnIVic19aWh9JpZ9HO2z2wpHpI4T5g
-         TnpD/gaI1+QUiLXAG1hOI8u1mZpnEFwA0ZKITnsiaK8ECp3I+oqDNrlkogCrsmxCO8gw
-         O/d394rVdw3obpwCH3V7TfvObNYQ2xutchm5BQSegHuavFq3IL6IvlROarzVuK7SGQLF
-         c6BIwEGp9CbuMKJE6sdPrhmcPTlOlJLyaDvsoJ6Ft3RUws4EwpjIA63Oi4SpEfW9NM/7
-         sm+DzsptDJmK2HnHGhUxWiaKcWrN8DgQi4jLXg3BKpCDhsQiVy8SeXcSdUbl0odhGhMR
-         B5vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797541902; x=1798146702;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Jd2+AG+wgrYYfGdFihtqFExlWwbbM614fwjhufr2CmI=;
-        b=HVteHmLk0NOW+1t7YbrBrYrHpf9uqvPIEizXW3L10NMBHKiEG+c3hfpBBf9DybRZJv
-         LwJ+bDyGM5aV+r+TJy30tv1CbXR8kTPdyPJlMAaGqb+14tk02jqLVrrQ8blVeb4U2nOy
-         RBYqqs6AOCxugzvUT/XXgZtGgExej3KEwVF1PkgezqGVnhdDc1AlOSJG5urQzHgiNgtp
-         GgIVxTx5nmFClkOtbHGWSHMlwy0cSdeS8CgMrhj41Wi+oz0Hda66B5X9yDN/ucDJ3QB0
-         hvKCAI9+35BsL8H9Znk8mIpxgW9/ytczP8cBrZKqspaTJgh67K3rNeciSVSoAmpy3MGA
-         wKzg==
-X-Forwarded-Encrypted: i=1; AL+hErF1M9J6eNsqc3ep2DXUdl2LhZBUmaf7hi8p7KCC5fb4cOhOngDWB4ggm3ZeitwvKkzWy5XbLPRiMpy2om3B@vger.kernel.org
-X-Gm-Message-State: AB4q+uGayjP28+k9x4gdPp4rT6G+lcy0xsxgIiC4S2JhnojaSqrk9KTr
-	ZmSKLxx5IAmOdQsCtIq22pFruRmQqaxtGgHhnOl7C9V05gKF49f+xIdm91+6eLyayGt8NlcjPEl
-	8Q+EJllGt2Bmjbh2VIT1DnSJwfNOcKnQ=
-X-Gm-Gg: AZFdTZdQH1cp2jQDB9EZkF0fjFMyXiOOy8ejvcRkAqd4QIYPmIt++4wALiBqnIpRWZh
-	hRleQvnOIF9i1bxQOgvEVYldFwlzwwtPvaJA1f1j65RbNsbOv+kS7RfJlM19FK/b4I36F2Cwsax
-	XgEQ4+BbgGawN1iSN6ARFneLfxYYnKAzlSHPIkXLRpQa70KrIiGOJs3I3lgJb+xBedtzHJWeSeE
-	N2yf4rXN8mfD2D4+DVoEej6NPf7pdnVMWRt+VYkF7yuct2MmilLt67Q49aERGm0EkTdkscV8osT
-	UlYT4qsiPe3f/86d+XGuCOZSGYL4xvv0vCMMd93MxwRSgYnii5gQ9K1VUAptJzs2YqtT8HzMuXk
-	TszSkAMrzn8JvKIkJsjTxMtNUIcni/EyqtJalWkNy2BoeAM9J7jSnOrvHeSfkB1K7WI9y8osElb
-	tAu3NXn732vMmlkGw=
-X-Received: by 2002:a05:6402:c51f:20b0:6c7:721b:9d72 with SMTP id
- 4fb4d7f45d1cf-6cb349b838amr1477549a12.19.1797541901485; Thu, 17 Dec 2026
- 13:11:41 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dP6vDPzQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=v/honD6mhOoCklMUJmBA+DhV06vVMWNH0lBRmfwDYld/LoPJcEafhp6D8Z6/niatBQtv6TUeY0idDMAQAiq/hW8z9+GkgkaaerMQ+Jr6Nvkl7aMB1rfdBnaDquzRi0bowE2Z18udpj88+pvN8lu7wEY1SpyRfvuQyjTyuCBlS3ZTVFlsCA6AmpnOQe6TnsTedTNBe2Ep9e05LVZCbIWaw/TW4m8WTFHSI9WU5DRiCMKhoj+tyX3crKKmUxJPLe2OvengeIPkTxDpZ0DB7tscGYjhJ649AhPTN0iFt8ahNNkx8c8ze+iMzMfV1w2TpRIbTeCPhwNWHtAm+BYtwswF4g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4eL/4VyFNgSaVg2/6hS9rVB10CE5fe4NWJ038PkQMl4=;
+ b=UUULRE0rBm/9boueLUVKaBp9lqnXYa0gkPqALiFJDJp+TJZAQcPdU4fdbyP9eZLVEs+qWtKCkQwnRjKE1U3Dw62nL8dZLsWwPAJGJD7FcTIk8f5TtH2PNZvGBlgVzytTEtLvpxYVRrr5nuYps/8fG4MEYFcmm6YC/F+k6P3ibt4pYG6HQjqOQ//DMP6c0m3Yj8yuI7KPVybfIFQB0MJQSwHT+lJgUG6igZpUhBgtkFLvKuepBDUtR3yQU7SK9WYJeTf99yXoxvlFMDB58afBkOjZQnm/l77sQ4JqWVQ6hnN4yf50MufaNXDnaLDW6aWLjbSShEx+Rl3ntnzBsX1hDQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4eL/4VyFNgSaVg2/6hS9rVB10CE5fe4NWJ038PkQMl4=;
+ b=dP6vDPzQ/UsC/1l1JuYiTB5BmOadiSWBIvwkCNRurjQebSRm5Htk0XZOPhux+etQd3TnsaLueRhIRdOPXNicfuQPpYUX1HKfQqitsVc76n9qw4ZTu2YfiFJbo8lD4QWwYGmXolmxqiKfoIhxkPW9ieVkkOpUAoqac0XJkuuXAJ3wDgPgUEyoz6fV7cw1DLhiDScjOv4WPAOXhZ61h4wJArF/P+a0lkUUUyLGUznTjDqxPyaz4IZwXhBC6QqaE86wHtAcwAeN87Jo0499goP71rt74JcAigN8MDk1LxPPZEE8m2qB7IX42BFO/b1AkBDfr4YWCAxv16/rmC68m24qOw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA1PR12MB9739.namprd12.prod.outlook.com (2603:10b6:208:465::9)
+ by IA0PR12MB8350.namprd12.prod.outlook.com (2603:10b6:208:40d::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
+ 2026 21:54:52 +0000
+Received: from IA1PR12MB9739.namprd12.prod.outlook.com
+ ([fe80::769e:ca66:82fa:aaf7]) by IA1PR12MB9739.namprd12.prod.outlook.com
+ ([fe80::769e:ca66:82fa:aaf7%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 21:54:52 +0000
+Message-ID: <62134689-4849-4757-92cc-0aa7956988f5@nvidia.com>
+Date: Fri, 18 Dec 2026 08:54:29 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/28] mm: various (non-urgent) fixes, part 4
+To: Andrew Morton <akpm@linux-foundation.org>,
+ "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>,
+ Xiaokai Ran <ran.xiaokai@zte.com.cn>, Oscar Salvador <osalvador@suse.de>,
+ Dan Williams <djbw@kernel.org>, Andrey Ryabinin <ryabinin.a.a@gmail.com>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>,
+ Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Naman Jain <namjain@linux.microsoft.com>,
+ Michael Kelley <mhklinux@outlook.com>,
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Anshuman Khandual <anshuman.khandual@arm.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
+ Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org,
+ linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org,
+ Chris Mason <mason@kernel.org>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216230418.a0b8c6d572679fdecfea72ef@linux-foundation.org>
+Content-Language: en-US
+From: Balbir Singh <balbirs@nvidia.com>
+In-Reply-To: <20261216230418.a0b8c6d572679fdecfea72ef@linux-foundation.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: ME3P282CA0006.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:220:80::16) To IA1PR12MB9739.namprd12.prod.outlook.com
+ (2603:10b6:208:465::9)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -105,116 +133,208 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io> <20261211-b4-ovl-containerized-sync-v8-6-38df60ef4bec@bacik.io>
-In-Reply-To: <20261211-b4-ovl-containerized-sync-v8-6-38df60ef4bec@bacik.io>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Thu, 17 Dec 2026 22:11:28 +0100
-X-Gm-Features: Aa3M54owFACQq7OEZMQnXVzNWhTcKqoE5oh5t1H0WOc2vZ53Y74-a-dTqx-uT08
-Message-ID: <CAOQ4uxjOsu1PbvQO=Xn9fLNa8P0cJWjckxg6mV1i_DHio0hR7Q@mail.gmail.com>
-Subject: Re: [PATCH v8 6/9] ovl: keep i_nlink above zero while the file has a name
-To: Josef Bacik <josef@bacik.io>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Christoph Hellwig <hch@infradead.org>, Chris Mason <mason@kernel.org>, 
-	Chengguang Xu <cgxu519@mykernel.net>, OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, 
-	linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA1PR12MB9739:EE_|IA0PR12MB8350:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1577d3ab-bf2c-4141-e804-08df5c886145
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|10070799003|7416014|376014|18002099003|22082099003|10067099003|261022115727099003|260925021311599003|260925021911599003|260925022911599003|261009223027099003|261102123227099003|261021130227099003|261021123027099003|261028144727099003|261026121527099003|261026140227099003|261022113327099003|261022075727099003|261021121427099003|261022105027099003|6133799003|11063799006|4143699003|5023799004|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	UnZtlKU+i4af1LfWiLfyaMpfEdxTdxD/cRZh5YkhWnoEKt8eVOypWqaUB13Hxb19oMG3jwpxZCbre8zVF9tHFLLaaV4HAu5W/r0a0oSqCvfCeMPiPEKZjUsml5swoLxrLxXbUE0hgS/Oo+tuXer1Bwm3Z6PsnU0Pj7wTknIINCf8btMIPVwHGdiGS0sKwM0vHzUQ8XWFd/j9l5JvVSlEshdVY2TTAz7UuxEAp9VSLMmxbdpRWwM35r7+fK3cE6erQZqSlJpvJZMTWWZ4k3lqIIQe/c1R4tPij/pmidIYetX7JGRSogwZrVO8dZK3Io+tyOdG2I5rIUj4tTg4qN/z1scbmoNRw09lgFuBiHScfhJjYXf9xTgA33K2PVpmGfgRsBQTXuuWwXcHolxAnlZtv/6ATp97XwwxNaPDT5KGDCGZbQjJsxzNKGtR4XaDaYlLFYcfCYcOSuNoz6jhQwuMcBhjFMPFoWJ22co4QLEEMo84N0GfHR7Yjw4h/ZU9fCmAGEe3ivlZc4Oj0bfFI8JJzXn/hDPR5H1Qg+uyGK89+Yi+WCvG1Aoyi0QffVUeyUG7naw/zL/nF41fJwPkxceokrHd7FE8mc+1xaDMCNgZ5wXcqfN/FjpXrwgcbwha2aRTwr9WuUtYBasW0nX5BZ4GVwGXSBFnOJdbQZUBby9Qf5I=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR12MB9739.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(10070799003)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261022115727099003)(260925021311599003)(260925021911599003)(260925022911599003)(261009223027099003)(261102123227099003)(261021130227099003)(261021123027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022113327099003)(261022075727099003)(261021121427099003)(261022105027099003)(6133799003)(11063799006)(4143699003)(5023799004)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NkpqNjBZenFSbWNBRU5EMWUvdTd0RDRicDVIdDhHL1JvOEc1QS9qMFRWUVZy?=
+ =?utf-8?B?NFRXVTFCbFF6VklUWitWd2dTYTBOQnZtM1dQdjU3cEsrVktrOFhlYW1ILyto?=
+ =?utf-8?B?b0ViT1dHSmVmK3RRVW1iYzZ0TDNvSjBXb2paVVdHY3pqdlJEOVRXeVNiMnhZ?=
+ =?utf-8?B?bjc2ejZiTk5BNFZRUXUrOTBVMGxIK3NDcnVETE5XY2VwMm04MDdQaUt3OHZi?=
+ =?utf-8?B?ejhrY3ZmblEyY0FYR0RqMTBmRkxxelRIbVFrVm91V2tFYjBoWXhadWN2ZTZ4?=
+ =?utf-8?B?M0psZEcyQmNwOHplc2FSQXNqL2xveTBkbGt0QjV5b21GMjRBYmVReC9OQXg4?=
+ =?utf-8?B?R2lsSTBhOHY0YnB3eEw3SDVxOXh3Q1RBcURDWkJjK3dDQWZPc0M5MitGWjBm?=
+ =?utf-8?B?Sm54QXoyRG5kelV6N2J2dTR2MGpMU0dDdkc0SzQwVGpzVkVTN1dlZ0NZUHEr?=
+ =?utf-8?B?a290VzFQYmxaVXY0TnJKRU0rMWoxZDdjYTNlR0FocDBiQjYrMU1KSWxkTmVJ?=
+ =?utf-8?B?dUFUVEx2dy9Semt3amEyaVNWdjFkUkNNbmdjbEliWjBUaHhyM3VQeE0rNWNL?=
+ =?utf-8?B?eGdtU1lkRU12VHBiYmxZa1A3TnJLRmRyUGs1QUhPeVFYU3ppRWcrUGhOaGxH?=
+ =?utf-8?B?TmM5STBHM3BmckM4bG9qVjhlakl5Uk9XMzNxbmlBRmkzUXVjd2lkeVh1ck9O?=
+ =?utf-8?B?ZUhVbmpKeCs2cUFuWnBSUWVZMDBXbzBhNUM2SnNLTzVueVlRT0dKaFRoaks4?=
+ =?utf-8?B?NDA1d1Y2TEg1Q2cySWk0Z0NtZWlGS21qcUZNR1d0b1djSXJ3SU1id2ZOaEcv?=
+ =?utf-8?B?S05tNjE0L2dEM0FWVTdWdkV1QzU5eHVxMzdIYkNVNjdxLzMvVm03aDBPaG1F?=
+ =?utf-8?B?djBwRXRXRmsycEM0ZEJCcUFPSEZuSkdCdnlnamZ5bmU4WmhiTXcyWkw3NzRm?=
+ =?utf-8?B?aUd2U05PQVozQlhzTW4xb2FuS2pwNzVmSDhFYmc4SkVldDByeStQeTZJR25Q?=
+ =?utf-8?B?R2pBeUdlRFIrSktWbHRqYjFSS1hVQjVXODVxaktLNTI0SE8reWRmZFNxbkN2?=
+ =?utf-8?B?TVluc0IxZFhXdVVrU2ZRTFcwemVYQ3IzMk4rZFU5NnphY1FWMlN5aTRQWVJ1?=
+ =?utf-8?B?U1pnWHE3TURwVDVBR3Q3V0Jlc0JQRU9XK01oa1Y4eDZPVlYrSmVscmxUSC81?=
+ =?utf-8?B?RVlETCtNeTZURjBnLzU4OXg2ODRHd0VHK1c5YzUrK2hZM2NldXFLVTRrQ0ZK?=
+ =?utf-8?B?b1AwK0V1bklVTmpyQ2VPd1R1VlcrU0tpMVFOUUU0SFMreVlyVU8zL3ZnbVBy?=
+ =?utf-8?B?dDgzQ29OeGF4MlAyTUhRM0d0UE5kS1RCOHBhWXFCRmkxYnRNay81bmpra3dL?=
+ =?utf-8?B?ZFRpaEM1Z0ZpMjhpMHdTdTg1R1NHVHlTakFaK3RmeVNsdjZNY1pTQ1hTQWtS?=
+ =?utf-8?B?RU1VaHE2S0F0c09LR2pJMElpSkN2cHE0MUw5d2M3aFovemJJMThGQ09DVGht?=
+ =?utf-8?B?NEpzb3FndmUwVzRBcE83K2dHbTVUVU1RMkZQY2ZlS05NcW02b0lBY2FRaTY3?=
+ =?utf-8?B?WmVydGVXMlV4R2Y4QVFTRmE0S01WenkyVGZyc1RMR3IrMXQ3QzhXTXNxSUNz?=
+ =?utf-8?B?dFNMWkdIOXZRamdZZjdxaUxPNWpBL1BkZDNJeFhpb3BnNzJRWXZmeVI4ODJa?=
+ =?utf-8?B?SFJ1NzlZRzN2SnVCQXlKWEVSL3BLdTU1bkJhV2pONHJSQjFib0htOU5hS0Jw?=
+ =?utf-8?B?MzJjSC9kK3RHRE5ycjVYR2c0QkRhRmhUWWUwSVhtUlhFSFRvc1o2OXlwL2JE?=
+ =?utf-8?B?d2t3RHpmWStvRjl4ZTR5elI4UHdRbGw5RS9nSld4ZWpBTHh2RUl1ZHlGd2tl?=
+ =?utf-8?B?T3hRcEJlYVNmTTFSb21JQnRTSmJyRzdYcDQwYWJsUmFwUHRUWWlSYWhxaUU5?=
+ =?utf-8?B?cVIrbnBLdEpnM2E2akxzWldhbnBWYUxJeit4ZlU4VExpK0RSZkhzb0ZvQjNZ?=
+ =?utf-8?B?dXRhU01FSFI2WUIyY25aUUJRWVpVSXpUL3lObER6OERuMDhqMVZxU3BSakNH?=
+ =?utf-8?B?WitsMlQvMisySWtSeWI5WENJQzlJUllLWjAvdjBhR1BoOVoreFBQd0xXSXhZ?=
+ =?utf-8?B?cmhsUzBjdnd4SW80SW4zRHdlZFo4ZXh3MTBEeWNqVDdoWFpuRWV0aUpwL21r?=
+ =?utf-8?B?WjRPbmVNbzFGNUpoY3kvSUh5YmpSVkU1MW05UTZIODlXRGk2NWZnY2ZyR1Qr?=
+ =?utf-8?B?YmlzNEpub1RwcU1qREVsYktta0pSR1UrekZoK0lELzd3bWVtSDdybEZuY3Z3?=
+ =?utf-8?B?aGl0ZXI2Z2E5UHhjUUF0TEZXVTdDbHdHb1BJZkFZLzNpRmVlYWpWSmRrMG94?=
+ =?utf-8?Q?9YaiV7FAE8FF1LCZW/QEuO8/rdtD5607MT8htHD0GcjE+?=
+X-MS-Exchange-AntiSpam-MessageData-1: 60fcWZPqPuoP7A==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1577d3ab-bf2c-4141-e804-08df5c886145
+X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB9739.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 21:54:52.8561
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: b2aIsczoqHG4sZ6XZnevLLGJotzhN8Yv+0S5I/QNEs4PZsfXzeETRmhom4IT6D9UALZBQIF112ElMevGND03TQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8350
 
-On Thu, Dec 17, 2026 at 6:31=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
->
-> An overlay inode can have a link count of zero while its upper inode stil=
-l
-> has a name.  Two ways were reproduced:
+On 12/17/26 6:04 PM, Andrew Morton wrote:
+> On Wed, 16 Dec 2026 21:03:00 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
+> 
+>> here is another set of fixes for core MM that I will pick up once
+>> ready. Nothing really urgent, mostly just low-priority things we should
+>> be fixing.
+>>
+>> Primarily fixes for AI-reported issues, with some fixes found while
+>> redoing some of them properly. I include 3 patches that I rather consider
+>> improvements than real fixes.
+>>
+>> There are some nasty migrate_device issues, but they either need OOT
+>> drivers or are harder to trigger with selected devices:
+>>
+>> - "mm/migrate_device: don't block on folio locks when splitting"
+>> - "mm/migrate_device: split PMD migration entries of all processes"
+>>
+>> And some nasty GUP corner cases:
+>>
+>> - "mm/gup: don't follow special PMDs and PUDs"
+>> - "mm/gup: fail memfd_pin_folios() if folios overlap"
+>>
+>> I did a bunch of testing (selftests, some targeted reproducers/tests).
+>> More testing is always appreciated.
+> 
+> I fed the whole series to testbot.  Seven hours, oh my tokens.
+> 
+> Rock solid.  22 of 28 bugs were reproduced and confirmed fixed.  No
+> functional regressions detected, no performance regressions measured. 
+> And it was just brutal - check the first couple of paras of the below
+> report.  Please add
+> 
+> 	Tested-by: Andrew Morton <akpm@linux-foundation.org>
+> 	  Link: <this email>
+> 
+> to all 28.
+> 
+> As usual it found a bunch of unrelated, pre-existing bugs along the
+> way:
+> 
+> - mm/kasan/init.c: zero_p4d_populate(), zero_pud_populate() and
+>   kasan_populate_early_shadow() drop -ENOMEM from the level below, so
+>   kasan_add_zero_shadow() returns 0 and memremap_pages() proceeds with
+>   no shadow for part of the range.
+> - debugfs split_huge_pages with new_order=1 on anon THP hits
+>   VM_WARN_ONCE "Tried to split an unsplittable folio".
+> - lib/test_hmm.c: two lockdep splats, from memremap_pages() called
+>   under mmap_lock and devmem_lock in dmirror_allocate_chunk().
+> - KSM, max_page_sharing=2: a migrated two-mapping KSM folio ended up
+>   with three mappings.
+> 
+> I'll prepare, review and test patches for these, toss them onto my
+> bewilderingly large pile of drive-by bugfixes.
+> 
+> 
+> 
+> Six x86_64 kernels were built (KASAN, lockdep and CONFIG_DEBUG_VM; the
+> same plus race-widening instrumentation; and a non-debug performance
+> build), plus a pair of powerpc64le hash-MMU kernels for the one patch
+> whose bug only shows there.  Tests ran in 64-CPU, 32G guests with
+> slab_debug.  Each patch's claimed failure was attacked on the unpatched
+> kernel and checked again with the series.  That took 21 targeted
+> reproducers and 15 race tests in which the race window was widened by
+> delays scoped to the test's own tasks, with counters proving that both
+> sides met.  Nine uninstrumented race runs followed as controls.  Every
+> KASAN route got a fresh boot.  The guests were set up to reach each
+> changed path: device-private memory through test_hmm, an emulated
+> NVDIMM placed high in the physical address space with 1G-aligned
+> devdax, ACPI DIMM hot-add and eject, iommufd, udmabuf, memfd_secret,
+> AF_PACKET rings, KSM, UFFDIO_MOVE and uffd-wp markers, 1G hugetlb, swap
+> on a loop device over tmpfs under memcg pressure, and the kernel page
+> table dump.
+> 
+> With the series applied, 28 adversarial tests tried to break each fix:
+> opposing race orders, partial progress, teardown and bounds.  Thirteen
+> fault-injection runs used failslab, fail_page_alloc and staged one-shot
+> fault points to fail the added and changed error paths at their real
+> boundaries.  Each run checked the caller's recovery, not only that the
+> fault fired.  The mm selftests (run_vmtests.sh, including hmm-tests,
+> ksm, userfaultfd, hugetlb and THP) ran with and without the series. 
+> Thirteen performance suites (25 measurements) ran on CPU-pinned guests
+> with the host idle: GUP-fast and pin-fast, slow GUP of THP and 1G
+> devdax, blkdiscard and O_DIRECT over mapped pages, HVO, ptdump, device
+> migration, shmem read and splice, file THP split with reader latency,
+> anon fault rate, MADV_COLLAPSE, udmabuf, kpageflags, move_pages and
+> populate.  Each was measured over at least two boots per kernel and
+> five trials per boot.
+> 
+> Result: no defect found in any of the 28 patches.
+> 
+> Claimed failures reproduced without the series and gone with it:
+>   [1/28]  ioctl blocked 1.8-11.9 s on a folio lock; 0.4 ms with it
+>   [2/28]  kernel BUG in remove_migration_pte() after fork
+>   [3/28]  fault folio split (instrumented); uninstrumented not seen
+>   [4/28]  unaligned range accepted; -EINVAL with it
+>   [5/28]  ksm_zero_pages leaked 1024
+>   [6/28]  stale page flags on device page reuse
+>   [7/28]  KASAN use-after-free in walk_pgd_range(), then a GPF
+>   [8/28]  UFFDIO_MOVE moved a KSM zero page; -EBUSY with it
+>   [9/28]  migrated KSM folio merged into another
+>   [10/28] GUP followed a special PMD/PUD, refcounts corrupted
+>   [11/28] vmsplice of memfd_secret pages: 5073 of 14553 succeeded;
+>           all rejected with it (the oops itself was not reproduced)
+>   [13/28] populate kept going after SIGKILL: 50005 -EINTR vs 1
+>   [14/28] khugepaged collapsed memory in a reaped mm
+>   [16/28] 256 pages of data lost past old EOF in a racing file split
+>   [17/28] snapshot_page() copied a third page
+>   [19/28] [20/28] splice and read returned zeros for a filled hole
+>   [21/28] guard marker dropped
+>   [23/28] poweroff hung behind offlining; aborted cleanly with it
+>   [24/28] GPF, KASAN null-ptr-deref in the PUD fault path
+>   [25/28] page table walk race (instrumented)
+>   [26/28] mmap_lock write wait not killable
+>   [27/28] move_pages() of 2^31 pages returned -2147483648; -E2BIG
+>   [28/28] KASAN slab-use-after-free in cgwb_debug_stats_show()
+> 
+> Not reproduced without the series (tested with it, no problem):
+>   [12/28] overlap is unreachable through udmabuf (inode lock); the
+>           iommufd route gave -EBUSY with the series
+>   [15/28] 120 s UFFDIO_MOVE on powerpc64le hash MMU, 88k moves, clean
+>           on both
+>   [18/28] no deadlock in 165 s on either kernel
+>   [22/28] needs a folio of 4G or more; a hugetlb control passed
+> 
+> Performance: no change beyond noise (within about 3%) in 24 of the 25
+> measurements.  GUP-fast over a packet ring, whose folios have no
+> mapping and so hit the check added by [11/28], took about 405 us per
+> 512 pages with the series against 190 or 370 us without (bimodal
+> without it, cause unknown).  mm selftests: identical results with and
+> without the series.
 
-How was #1 reproduced? changes to upper fs while overlayfs is mounted?
-In that case please see my suggestion about ovl_warn_tampered()
+Andrew,
 
->
->  1. i_nlink is lower than that of the upper inode, and an unlink finds no
->     other hashed alias, so ovl_drop_nlink() lets it reach zero.
->  2. A fuse lower reports a link count of zero, and copy up keeps that.
->
-> So far such an inode is evicted with its last dentry, but a modified inod=
-e
-> is about to stay in memory until a sync.  Until then a read-only remount
-> would fail with EBUSY, and link() with ENOENT.
->
-> In the first case a watch gets IN_DELETE_SELF too early.  With the count
-> kept at one, it may not get that event at all.
->
-> Fix by keeping the last link while a non-indexed upper inode has one, and
-> by setting a link count of zero to one at copy up.
->
-> Signed-off-by: Josef Bacik <josef@bacik.io>
-> ---
->  fs/overlayfs/dir.c  | 9 +++++++--
->  fs/overlayfs/util.c | 4 ++++
->  2 files changed, 11 insertions(+), 2 deletions(-)
->
-> diff --git a/fs/overlayfs/dir.c b/fs/overlayfs/dir.c
-> index 8fec18dc5fc75..f1c23dda2f06d 100644
-> --- a/fs/overlayfs/dir.c
-> +++ b/fs/overlayfs/dir.c
-> @@ -926,7 +926,9 @@ static bool ovl_pure_upper(struct dentry *dentry)
->  static void ovl_drop_nlink(struct dentry *dentry)
->  {
->         struct inode *inode =3D d_inode(dentry);
-> +       struct inode *upper =3D ovl_inode_upper(inode);
->         struct dentry *alias;
-> +       bool linked;
->
->         /* Try to find another, hashed alias */
->         spin_lock(&inode->i_lock);
-> @@ -939,9 +941,12 @@ static void ovl_drop_nlink(struct dentry *dentry)
->         /*
->          * Changes to underlying layers may cause i_nlink to lose sync wi=
-th
->          * reality.  In this case prevent the link count from going to ze=
-ro
-> -        * prematurely.
-> +        * prematurely.  The remaining name may not be cached, so ask the=
- upper
-> +        * inode as well, unless one of its links is the index.
->          */
-> -       if (inode->i_nlink > !!alias)
-> +       linked =3D alias ||
-> +                (upper && upper->i_nlink && !ovl_test_flag(OVL_INDEX, in=
-ode));
-> +       if (inode->i_nlink > linked)
->                 drop_nlink(inode);
->  }
->
-> diff --git a/fs/overlayfs/util.c b/fs/overlayfs/util.c
-> index da704878293c6..735707768a65a 100644
-> --- a/fs/overlayfs/util.c
-> +++ b/fs/overlayfs/util.c
-> @@ -595,6 +595,10 @@ void ovl_inode_update(struct inode *inode, struct de=
-ntry *upperdentry)
->
->         WARN_ON(OVL_I(inode)->__upperdentry);
->
-> +       /* A fuse lower can report no links, but the upper inode has one =
-*/
-> +       if (!inode->i_nlink)
-> +               set_nlink(inode, 1);
-> +
+Thanks! I am wondering if it is worth converting any of your lib/test_hmm
+changes and other tests into a permanent fixture, do we need a new security test
+suite for mm or should we get a new updated skill?
 
-Not very happy about dealing gracefully with bas fs which
-vfs treats with WARN_ON(inode->i_nlink =3D=3D 0).
+Balbir
 
-I would feel much better if we could say this is out of scope, but in any
-case, fixing this in ovl_inode_update() covers only an inode that is
-already cached when it is copied up.  A fresh lookup still gets the zero fr=
-om
-the lower in ovl_get_inode(), and ovl_get_nlink() does not treat 0 like 1,
-so it looks for an nlink xattr that a non-indexed file does not have and
-warns on every lookup.
-
-so if you feel that this must be fixed, how about:
-use max(realinode->i_nlink, 1) for a non-dir in ovl_get_inode(),
-and goto fail in ovl_get_nlink() for nlink <=3D 1?
-
-Thanks,
-Amir.
