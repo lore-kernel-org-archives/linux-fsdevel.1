@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797550865;
-	b=DgmsDGIjAbLy1ludSmbmnkei/urogflNotpZHHUnwKyMcyhNPZ8aRNRR/LXyUJhf0jkB
-	 KLNg1aXXwCBEQTJX3QinHVNAo8o+TQ2Xr30pvHr+NGanNe5TzxzdH3M+qvLW4mayw1vEY
-	 L8c4Kf1+db1puLHn7s0Ux4g94p6HumfiS60to7KI/NsfJhzHJ8/J03ESyI6HUo/R3oXiS
-	 Vm6hqX7IIaXb4QlXqS0ukM0MfNiu2hYgzhtf9BJZfkO+gNquPROsVHQTLy5I7M5xdty/a
-	 OcbouULg98LT+RPRppYBsZelAbOz9oCjIpwxdRDPdT4ZJYOEgRv5T5p3TzaLopgnlIA==
+	t=1797550868;
+	b=Wmv9yEP+eIlLjFPKjh3hpy0mXXUwLkCn6IF/QnVp/qzhGLDfn3BLTezkqgb3Xn8wGs+6
+	 qdZFa/U/BX8jKSEjc8/T1JWuw95Nt9CQvK20ukgsimuwdSiCWlR5S6mffbVQBdfZnGj8Y
+	 3STGjfCdO+dSR/X8cyvF1XCXWrm/01TlSh+I4wRSdgMwMz4ItkBTDLwwBlnaMp5kvBgwC
+	 3INstf0iWpoIk10pjW6FJ3cocSv5Bqs+SXOw+J8jpoZo8jdfl2AiS1oiKOts5YLF0St63
+	 aPP0z0QIsoEtJ42FQ3YRvCTwh6v+9gSVomzdw0JEeSkLhvVPNrr7woJk6j3qcr4VFcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797550865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797550868;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RmraRFsORPqBZdVGy6qOLVKBJCMkB+cX244nyrHTdtA=;
-	b=HHGH+TOEtNBlLT4yraxRzR9YWJSF5kSTxchxJ8jwlUEr828xZuX7dMLuHrXhCuIREvcv
-	 PTCaFxZriYWTzS+vVYsh/iYnGfUEndnjDrnlVNjC4QnJWD7QOxSJOWHy8mTMJW0hwORWw
-	 emX3lx1I8jACXFmMaiAD+Mac+B2beRaU2lSAV0ZqixVuSochr6YEWj6+1ZP/oOl1sJhFA
-	 q6SyYjK/YWZ7DcgXLLS1SjjwS0boXjA5ko9OjVqI8XNMlq7mx7TEkkbBORUU9X5dGjc41
-	 WF/alh+4gEusePlMz0V+wk5N0N5+ew98jwj1MKcYoJoxbL42igfQufIXojGa/xill6Q==
+	bh=B/hIsrXuxSmMLADB5TyPP0ERRKiO5O5FQZqGEgMMz38=;
+	b=Tx7dHfXCO9LmdIDBDu2kwTO0wEWL2V1WnmM3ccNQhi3+Uagvl2K9h9owM7qv0Ruira1f
+	 Ip2tIMGxdPJKtvAHXdk1mkjc1Dj1up0G8YETcEOb9hRsmBKi5zfpb+TfaTDbnGIXoPhQQ
+	 4KlDbCxTkj3gEJ8klNm6sgGvDtc5pHLXTj50UKrNhnkxCd16K00wKukRjIMO9fUG7aZjW
+	 isQUamIbaV2W7rGceeCed64MK6b+YQhTcYjR+QYDgbzM2KtisZuYFLeBzXRCxp2UcKy92
+	 XoEpcyoqcghvT0HcR2/HqjMPf/d5gT7tEotim1rmTInA1OlWlBtXUpAGBZjxp8mEofg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nJ6kpQ98;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ipOSyt6K;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C08DE606A32E
-	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 23:41:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C08DE606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DEA0606A337
+	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 23:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DEA0606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nJ6kpQ98
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1777172c88.1
-        for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 15:41:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ipOSyt6K
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1777255c88.1
+        for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 15:41:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797550864; x=1798155664; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797550867; x=1798155667; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RmraRFsORPqBZdVGy6qOLVKBJCMkB+cX244nyrHTdtA=;
-        b=nJ6kpQ98wFwRoXEhSvfr0UriOgbV6RhwDV9XR2UxRkWNujukgvg58mZefDAyJc8/IU
-         PQunco/qcAxFWO6XQ3LaxuWj8zhB0ynSL3esuDk1eXSLVEtf7rFweCr8jykskKFCRDag
-         YIRz0YByCr5feFutcrJq5J0G+HDtI3o+ZFj1sRKcI0kOsItyXMPVFksSqtPl59roqJ28
-         nY4kpZTZ2z7zo++N5rEEK/9saBXOfooMRSOCvFc0/yZLl6NLgd31qYbxUacHPGvy+77g
-         W7o7ptWJJpPV7siYG/2q+NL8R3AunnxfyG76KwMfoyekRNLEl8PI4uURNZAwqBFtUTEp
-         3xeQ==
+        bh=B/hIsrXuxSmMLADB5TyPP0ERRKiO5O5FQZqGEgMMz38=;
+        b=ipOSyt6KLYxF6cTd9xcv+SSwKol6Mtrnz36m7OJKbrTJEbAI+Kn/NFzv1suLjoFJ1P
+         HT10oZ+54GRFx1JDwyk0Yy0KI4J0dcKPjOThbP7KGpuRouN5WVAXlRFiz5RXGupf5SIl
+         Yg7DHMqKoJzev4e7r1knf4p8FVkX9DeyjUnMw5OJlWrHlsYgWz3egUdHhu5a3eq2WS/m
+         ELna1bBAkdeHOVu8AF2v7jxGurEjCYyQl8UZ2M9blbVXNUb5+asVjOhMEtmXkz8yqeq5
+         FwLS9HvkKN2vgTFzF5Os8d0TaAouCKvgbixc61IlChg+jeYO8qmsW7hSxZnL8XfaToeT
+         dCGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797550864; x=1798155664;
+        d=1e100.net; s=20260707; t=1797550867; x=1798155667;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RmraRFsORPqBZdVGy6qOLVKBJCMkB+cX244nyrHTdtA=;
-        b=EgpA1OtV3UXULIgrCkMmFo+o6+JMC17xVk9HJLmy/7XR/w8yBAz5F0wyCKuXtcrp4I
-         D3L3Uu2KM0Ea+CGFiHNIPBsP5yBedNQMuiJpZ8CbVfrzxxba157IYQObDDY5E/UFTTWC
-         acBy6Cot0gCvT2kudK88GkV8dCuVHNzB5wSyaoSq8ox+0iGpfj6d1k06BiyEs04Z9Qy7
-         ypcgJTIUBGCza5gFShHn8nu1BlehIkqN9eEn0AeuuVceS3CIP3r/PzRvHlZzq1Hpcluq
-         2VsHR1W7Mgu6J6nlLoMaEq+8MHjKgWol7w35OSgoaSeVCGorZ7wHhurgTKXYCwV1zO0H
-         6gzg==
-X-Forwarded-Encrypted: i=1; AL+hErFveYjA6V4r5z8I0giqSKtBccvSfhwnst1xEhmn7Pm+0QpA8UMB99AJ4UoEx2POBGbl4w86GrYkNFUzBGWK@vger.kernel.org
-X-Gm-Message-State: AB4q+uGyP0+wKr9WjFtFuOyFMsdS+iuTEL4di78pdPLoGsf4022gTMdH
-	HPTkuURpEbV5yQEslakxKnYfZARoZLoHzk/XsxVnX6900aApRqg+ywP+
-X-Gm-Gg: AZFdTZc4rzyLNQ4lBVfcf11aLZ3GPzzNropC5OrRDvJRYjUHVXDp9A+3kOgQc2E42Hf
-	njMrz2X1TBw60KkCtbCUQjVBAgR7lzI3LI7Hf8NhxI0fVlSWdLeIQHaEbwj+HcEYH66OvWqd8rA
-	JnAxluxjuQstyUDcg3UZAxcj4MPjcSfhXbWEEKvWEhdBx6dEzP09mP5G0a3Hb+c71P98KMXe2DH
-	ds/94Mtdo5LdykTYSrZrdQgtNcGsDbdnlXn+q2TIvog0z9GcU8ru9ARDuA08wgEAEW/DdzIyIfM
-	Ve8KWxude/Os+4ApWM3RHj6NV0Ayf02QhvTGhlwzF/PD0KOXaofguH3HvhrFJgMYmbbfeRFdMET
-	R0I2LNJjvaefHCdp2tZ4pRVyulM32uPXOfnRvNJFNKqrM3JqcHioYcku+kWcVK1ECZDQ8DKXYsj
-	4mS2gbgtmakxZ4p+XYIAEdySGFO/XkckR04xrWzggUdZGfrU/6GivBkAGuOb28JuX5SfxRe+Pp0
-	I45DPsUVQq9SJMmOVVYxXQHGDBD1Oc2CB/iB7ZU/PCJZtk1a9Vq+crdiYWE5vQ7AwsN4gaBBNuk
-	Wi/h102NhF1y86t9agqkTabADTZA0tkiNKbVuEUQ4CJc+JtgqIKsmCTKd2c8aoDQ8I5ZhgfytvC
-	HEaeQcCRVMaFJ48GkKoogWCSogQzq
-X-Received: by 2002:a05:7300:a145:b0:387:4c40:b7a0 with SMTP id 5a478bee46e88-38a725b3710mr4172747eec.14.1797550863719;
-        Thu, 17 Dec 2026 15:41:03 -0800 (PST)
+        bh=B/hIsrXuxSmMLADB5TyPP0ERRKiO5O5FQZqGEgMMz38=;
+        b=h6T/AuYnwp79evFB/A95piPbrowaBNlYVYq7CRN02cJ7YFTMYRMTGfyAqhofGvoSed
+         fRIXrCWYvoZWiX2l2cpynLj3AQC5NqcheWm1OXBBdh8j/YuwJM/UHmBQQvF4yhecJdcG
+         HNiRTe8ZNQfZIKmZb+gLCXsFnJSzls+RAQsVO+WjzUDsvDnChLnoy0PlfUTSaOCPEErK
+         Zb3P2/DmvY4o12JEMy6FLhw2S4+3dWcWi2u6Z6oRdOZZYQ58O4BJxrUtkSlARsv6vbBA
+         UBepy+hCT+fCczuWpTV0O/PQkyZj8A14IEOSEv4vms0yggAtfHEoR32WRAaQMqqQ2d5P
+         VN0w==
+X-Forwarded-Encrypted: i=1; AL+hErFS5HCe4yfJmWHkuTjjFxPNulAiO7YqT5BP340AA+eG47VWN3SIKD/SMuG5wUYWyC6rVJaBHrgSuvFNr+wi@vger.kernel.org
+X-Gm-Message-State: AB4q+uHE+V/tgQEkf/bNewzpW5Q+4QxtAjs1wuZj99tu5yil07u6GLrD
+	5BOP50FxZyHYY2h1pkeJF4Qcq6REcIbp91OF8Dg9zptqoQY1KWMPfopt
+X-Gm-Gg: AZFdTZcZBySnJO/AncT/E6oi43PgNE/znQ8BxWn/3L5QkeT5BI4veKe3HDC9bSsbBwF
+	apTtqvJU+55S2F86+6GDPKJUFzCl9hieYKESMHkV5wQQUgT6Bzfv4/TtWccJvfAUHb/0qm15xX+
+	pmmYaGdaARXgn/poXrILNNl8+6iXoeNNwApTJcrdn86R/ooj8qs16ipzMhUBz/N+uR8A6+qHgRk
+	kZ+CqvpWr2nj9P2xgpcMok6Y5woifFyIYKmbtoMJNIdKKYM6BVQHHwzB3GeEHTZwoI+ZExbW0uj
+	dJaczs8+JZTwahmh391nhjvxZTCKLK/Nqljrdr0lYHGdFsjJgAkhn56N1vCm66oufdvO40bUtNi
+	BMIAjapYYmK+XLFsKGLh95hub9ns2ndexs/yWUmmYaOJyvQOouWniNV6RJhpowO4xkF346qbo2A
+	ZA/OAG6ie/+7ge2PkenQRpi5Sy5bNa2zOfypH3ARPFEDvFAZreg9W3/fJmpaZ+eRhXSsuraQa9T
+	u6B0BoU41BIU+V+AhSRLZ/oeKsdP1SbaNiATZoJIYc46iuVoRKP8cfBCO0ywYIxXMzxHnnoFPaX
+	UCLsD+R9av5+2qfa7YZrZtMXX9mCj2KyLBARgWKQ9zUmNboGAI5RQZ4itiK/P5BOUzAXk1jrKPs
+	8AilHZNA2SRhtb459nwbAcgqbnT34
+X-Received: by 2002:a05:7300:5408:b0:387:13e7:d0bf with SMTP id 5a478bee46e88-38a725b2c9fmr3837069eec.12.1797550867222;
+        Thu, 17 Dec 2026 15:41:07 -0800 (PST)
 Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a77fadeffsm5002586eec.29.2026.12.17.15.41.00
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a77fadeffsm5002586eec.29.2026.12.17.15.41.04
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 15:41:03 -0800 (PST)
+        Thu, 17 Dec 2026 15:41:06 -0800 (PST)
 From: Jingbo Fan <fanjingbo1@gmail.com>
 To: Bernd Schubert <bernd@bsbernd.com>,
 	Joanne Koong <joannelkoong@gmail.com>,
@@ -88,9 +88,9 @@ Cc: fuse-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Luis Henriques <luis@igalia.com>,
 	Pavel Begunkov <asml.silence@gmail.com>
-Subject: [PATCH 1/2] fuse-uring: reject interrupt-bit replies to COMMIT_AND_FETCH
-Date: Fri, 18 Dec 2026 07:40:48 +0800
-Message-Id: <20261217234049.29580-2-fanjingbo1@gmail.com>
+Subject: [PATCH 2/2] fuse-uring: keep active rings enabled after REGISTER errors
+Date: Fri, 18 Dec 2026 07:40:49 +0800
+Message-Id: <20261217234049.29580-3-fanjingbo1@gmail.com>
 X-Mailer: git-send-email 2.40.0
 In-Reply-To: <20261217234049.29580-1-fanjingbo1@gmail.com>
 References: <20261217234049.29580-1-fanjingbo1@gmail.com>
@@ -105,96 +105,170 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fuse_uring_commit_fetch() looks up the request by commit_id before
-fuse_uring_commit() calls fuse_uring_out_header_has_err() on the
-userspace-supplied struct fuse_out_header. For a reply with
-oh->error == 0, fuse_uring_out_header_has_err() strips FUSE_INT_REQ_BIT
-from oh->unique before comparing against req->in.h.unique, allowing an
-otherwise matching ID with bit 0 set to hit
-WARN_ON_ONCE(oh->unique & FUSE_INT_REQ_BIT) and still return 0. On a
-connection with negotiated, active FUSE-over-io-uring, this lets the
-daemon trigger a kernel warning (crashing hosts configured with
-panic_on_warn=1) and have the malformed reply accepted if the output
-payload is valid. For a nonzero reply ID, a valid negative error such as
--EAGAIN bypasses the comparison with req->in.h.unique and the
-interrupt-bit warning, completing the request with the supplied error.
+When fuse_uring_register() returns an error (such as -EINVAL, -EFAULT,
+or -ENOMEM), fuse_uring_cmd() unconditionally clears fch->io_uring and
+wakes fch->blocked_waitq without locking or checking ring->ready.
 
-FUSE_IO_URING_CMD_COMMIT_AND_FETCH does not support interrupt replies.
-Reject replies with FUSE_INT_REQ_BIT set before processing oh->error
-with pr_warn_once() and return -EINVAL, remove the WARN_ON_ONCE(), and
-compare oh->unique directly against req->in.h.unique. This completes the
-selected FUSE request with -EINVAL while COMMIT_AND_FETCH continues
-fetching the next request as usual. Also clean up two stale comments
-that implied fuse_uring_out_header_has_err() stored req->out.h.error
-directly (fuse_uring_req_end() does).
+Clearing fch->io_uring on a fuse_uring_register() failure is only valid
+during initial setup before ring->ready becomes true, so blocked
+ordinary request allocations can fall back to /dev/fuse. Once
+ring->ready is true, fiq->ops has already been switched to
+&fuse_io_uring_ops and requests continue to be queued to the ring.
+Since commit 1f59015e9581 ("fuse: Fix the condition to enable
+over-io-uring"), which shipped in v7.3, a cleared fch->io_uring causes
+all subsequent FUSE_IO_URING_CMD_COMMIT_AND_FETCH commands to fail with
+-EOPNOTSUPP even when enable_uring remains enabled, leaving requests
+stalled until the connection is aborted.
 
-Fixes: c090c8abae4b ("fuse: Add io-uring sqe commit and fetch support")
+Checking ring->ready without synchronization also races with a
+concurrent fuse_uring_do_register() finishing the final queue: fallback
+can clear fch->io_uring and unblock classic /dev/fuse allocation while
+the concurrent registration still switches fiq->ops and publishes
+ring->ready = true, or vice versa.
+
+Serialize startup fallback and ring activation under fch->lock so
+whichever transition acquires the lock first prevents the other:
+- In fuse_uring_cmd(), clear fch->io_uring with WRITE_ONCE() and wake
+  fch->blocked_waitq only when fch->io_uring && !fuse_uring_ready(fch)
+  under fch->lock.
+- In fuse_uring_do_register(), reject registration with -EOPNOTSUPP if
+  !fch->io_uring under fch->lock, and guard switching fiq->ops and
+  publishing ring->ready with fch->connected && fch->io_uring &&
+  !ring->ready under fch->lock.
+- Pair WRITE_ONCE(fch->io_uring, 0) with READ_ONCE(fch->io_uring) in
+  fuse_uring_cmd() and fuse_block_alloc().
+
+A REGISTER that passed the admission check may still queue its entry
+after fallback. Accepted registrations remain pending and cancelable
+until IO_URING_F_CANCEL or channel abort (fuse_uring_abort()) drains
+them.
+
+Fixes: 3393ff964e0f ("fuse: block request allocation until io-uring init is complete")
 Cc: stable@vger.kernel.org # needs adaptation for 6.18.y
 Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
 ---
- fs/fuse/dev_uring.c | 23 +++++++++--------------
- 1 file changed, 9 insertions(+), 14 deletions(-)
+ fs/fuse/dev.c        |  3 ++-
+ fs/fuse/dev_uring.c  | 50 +++++++++++++++++++++++++++++---------------
+ fs/fuse/fuse_dev_i.h |  2 ++
+ 3 files changed, 37 insertions(+), 18 deletions(-)
 
-diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
-index 460776cd6..c3a0e9dc2 100644
---- a/fs/fuse/dev_uring.c
-+++ b/fs/fuse/dev_uring.c
-@@ -615,7 +615,7 @@ static void fuse_uring_prepare_cancel(struct io_uring_cmd *cmd, int issue_flags,
+diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
+index b198cc729..c8067c299 100644
+--- a/fs/fuse/dev.c
++++ b/fs/fuse/dev.c
+@@ -96,7 +96,8 @@ static bool fuse_block_alloc(struct fuse_chan *fch, bool for_background)
+ 		return true;
+ 
+ 	return (for_background && fch->blocked) ||
+-	       (fch->io_uring && fch->connected && !fuse_uring_ready(fch));
++	       (READ_ONCE(fch->io_uring) && fch->connected &&
++		!fuse_uring_ready(fch));
  }
  
- /*
-- * Checks for errors and stores it into the request
-+ * Checks for errors in the out header
-  */
- static int fuse_uring_out_header_has_err(struct fuse_out_header *oh,
- 					 struct fuse_req *req)
-@@ -629,6 +629,11 @@ static int fuse_uring_out_header_has_err(struct fuse_out_header *oh,
- 		goto err;
- 	}
+ static void fuse_drop_waiting(struct fuse_chan *fch)
+diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
+index c3a0e9dc2..08f929048 100644
+--- a/fs/fuse/dev_uring.c
++++ b/fs/fuse/dev_uring.c
+@@ -1365,13 +1365,15 @@ static int fuse_uring_do_register(struct fuse_ring_ent *ent,
+ 	struct fuse_iqueue *fiq = &fch->iq;
  
-+	if (oh->unique & FUSE_INT_REQ_BIT) {
-+		pr_warn_once("interrupt reply through fuse-io-uring not supported\n");
-+		goto err;
-+	}
+ 	spin_lock(&fch->lock);
+-	/* abort teardown path is running or has run */
+-	if (!fch->connected) {
++	/* abort teardown path is running or has run, or io-uring was disabled */
++	if (!fch->connected || !fch->io_uring) {
++		int err = !fch->connected ? -ECONNABORTED : -EOPNOTSUPP;
 +
- 	if (oh->error <= -ERESTARTSYS || oh->error > 0)
- 		goto err;
- 
-@@ -638,20 +643,12 @@ static int fuse_uring_out_header_has_err(struct fuse_out_header *oh,
+ 		spin_unlock(&fch->lock);
+ 		if (atomic_dec_and_test(&ring->queue_refs))
+ 			wake_up_all(&ring->stop_waitq);
+ 		kfree(ent);
+-		return -ECONNABORTED;
++		return err;
  	}
+ 	spin_unlock(&fch->lock);
  
- 	err = -ENOENT;
--	if ((oh->unique & ~FUSE_INT_REQ_BIT) != req->in.h.unique) {
-+	if (oh->unique != req->in.h.unique) {
- 		pr_warn_ratelimited("unique mismatch, expected: %llu got %llu\n",
--				    req->in.h.unique,
--				    oh->unique & ~FUSE_INT_REQ_BIT);
-+				    req->in.h.unique, oh->unique);
- 		goto err;
+@@ -1386,9 +1388,18 @@ static int fuse_uring_do_register(struct fuse_ring_ent *ent,
+ 		bool ready = is_ring_ready(ring, queue->qid);
+ 
+ 		if (ready) {
+-			WRITE_ONCE(fiq->ops, &fuse_io_uring_ops);
+-			smp_store_release(&ring->ready, true);
+-			wake_up_all(&fch->blocked_waitq);
++			bool wake = false;
++
++			spin_lock(&fch->lock);
++			if (fch->connected && fch->io_uring && !ring->ready) {
++				WRITE_ONCE(fiq->ops, &fuse_io_uring_ops);
++				/* Pairs with smp_load_acquire() in fuse_uring_ready() */
++				smp_store_release(&ring->ready, true);
++				wake = true;
++			}
++			spin_unlock(&fch->lock);
++			if (wake)
++				wake_up_all(&fch->blocked_waitq);
+ 		}
  	}
+ 	return 0;
+@@ -1679,15 +1690,12 @@ int fuse_uring_cmd(struct io_uring_cmd *cmd, unsigned int issue_flags)
+ 	if (!fch->connected)
+ 		return -ENOTCONN;
  
--	/*
--	 * Is it an interrupt reply ID?
--	 * XXX: Not supported through fuse-io-uring yet, it should not even
--	 *      find the request - should not happen.
--	 */
--	WARN_ON_ONCE(oh->unique & FUSE_INT_REQ_BIT);
--
- 	err = 0;
- err:
- 	return err;
-@@ -1168,10 +1165,8 @@ static void fuse_uring_commit(struct fuse_ring_ent *ent, struct fuse_req *req,
- 	req->out.h = out_header;
- 
- 	err = fuse_uring_out_header_has_err(&req->out.h, req);
--	if (err) {
--		/* req->out.h.error already set */
-+	if (err)
- 		goto out;
+-	/* Once a connection has io-uring enabled on it, it can't be disabled */
+-	if (!enable_uring && !fch->io_uring) {
+-		pr_info_ratelimited("fuse-io-uring is disabled by module parameter\n");
+-		return -EOPNOTSUPP;
 -	}
+-
+-	if (!fch->io_uring) {
+-		pr_info_ratelimited(
+-			"fuse-io-uring not enabled on this connection\n");
++	/* Disabling enable_uring at runtime does not disable an enabled channel */
++	if (!READ_ONCE(fch->io_uring)) {
++		if (!enable_uring)
++			pr_info_ratelimited("fuse-io-uring is disabled by module parameter\n");
++		else
++			pr_info_ratelimited("fuse-io-uring not enabled on this connection\n");
+ 		return -EOPNOTSUPP;
+ 	}
  
- 	err = fuse_uring_copy_from_ring(req, ent, issue_flags);
- out:
+@@ -1695,10 +1703,18 @@ int fuse_uring_cmd(struct io_uring_cmd *cmd, unsigned int issue_flags)
+ 	case FUSE_IO_URING_CMD_REGISTER:
+ 		err = fuse_uring_register(cmd, issue_flags, fch);
+ 		if (err) {
++			bool wake = false;
++
+ 			pr_info_once("FUSE_IO_URING_CMD_REGISTER failed err=%d\n",
+ 				     err);
+-			fch->io_uring = 0;
+-			wake_up_all(&fch->blocked_waitq);
++			spin_lock(&fch->lock);
++			if (fch->io_uring && !fuse_uring_ready(fch)) {
++				WRITE_ONCE(fch->io_uring, 0);
++				wake = true;
++			}
++			spin_unlock(&fch->lock);
++			if (wake)
++				wake_up_all(&fch->blocked_waitq);
+ 			return err;
+ 		}
+ 		break;
+diff --git a/fs/fuse/fuse_dev_i.h b/fs/fuse/fuse_dev_i.h
+index a8eba46a3..8eaf48f5c 100644
+--- a/fs/fuse/fuse_dev_i.h
++++ b/fs/fuse/fuse_dev_i.h
+@@ -194,8 +194,10 @@ struct fuse_chan {
+ 	/** Lock protecting:
+ 	    - devices
+ 	    - connected
++	    - io_uring (post-INIT fallback/activation)
+ 	    - ring
+ 	    - ring->queues[qid]
++	    - ring->ready
+ 	 */
+ 	spinlock_t lock;
+ 
 -- 
 2.53.0
 
