@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502408;
-	b=RhseKaFMlEpcclDdDN7cxhp4SPTwfTyXUcRlxtCZkoaHQivZW9GgmkmKnUAv4kXhc0SA
-	 RO/4JE04mC7M9tzBLC88WywXwLTOWWb0oTzgQ3Vmzw8qNaeJQOA/i1ZDjyMZ0ZaJPasmg
-	 VRps1Ac39h/miB50GfMGvYwCZSqTDD0xqNWMigl2Eu50Xuv3uX/ClPPy/GhXGH8mKlVNk
-	 jUsH4NELez0G+GOEp77EaRt9oWRA5vzL8UBdNfPtSfcCdE5HqnwFKZRhYhAjIT40y20pk
-	 YKoO2UfokbXJjpyjFrVKJK6ygSZvjCPhfE3fz4cPC6pcFkLFCBJ+b8cIcqWx5AeRNpQ==
+	t=1797502414;
+	b=LVFbPU7ykO16TjzLe6J8/ctBiUdEWbSsLbsXkDrP657+/NCt7k7REFOmv77t1EJjloe+
+	 Htx4Wz7NSQ+fP4g/MC1HSVgpyAVd2fb5he/9BV1uiak3JiCGg9xJOtfTWbL27UPr/ajr4
+	 FPjAvyWPAfc2GuRxAHV929JT+fHtqB0+dI9wYE56kVnK1EdCmAh5xzs3G/doITQsUXkKu
+	 oP2Jhkcl2aCE6Rs4nZcHKV79bvX5/dPYpJtlceD7FmL5/vN8Judoh8w9q7yp3yPMfxKIZ
+	 EcYa/r6mBqEhsgOLJkij3QOPW+Y0VnU4GAt04hmJy8V/303QdzaySFCTe4Fxs3gfibw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502414;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=T7bbxI+mkMZpBN9wDVut3eeGw7tUrzKI37GpqVxK7WY=;
-	b=3DCdlNs9RVfl6y3AdzPJ8z/lBJFhEqAPmSNc7Mr6NniYhQk8xkvl71pWRA4XWogaM6tx
-	 3hz+AT8EGkfEoCyuEJ9a9d4kB42GlmbL2cRNzi5NOrmlq3d4ym3OJu+eZqQwTRXxL1Nst
-	 tXeTVk3Pgboa0Iq6w3gwRrDvTOXv2TV3HP5dGv3LecFqrjMrDrHnhwMxTLeF0s3fff8jx
-	 6cVAIoJzwU9LVQN6tVhXo/ww12LDJdLSBNwnRyNXO9nYB9/C3ZKCruaJV8PGSV8JabXZ1
-	 KMTc3I0CfbmCgQrwh+CyS0FeH6ucuOeW/n9eTjQBhEOVLCOufrgyHvFhHSDTZkU0Qhw==
+	bh=AhNzSDPRUE+9rcbafehdEv/cuHoeBk/b95oxJgUvez0=;
+	b=qavqmCodMvuXSYmjw0zO3A9OgHXJ8/w91a8hazCJvt83UBwNaOO4MUULZkW7rzf+OsCB
+	 K+f/gCHmqs8+mVI5Sm1ULvHc8BhbyiahVeFEBfud8G+mrh3vuu7ag945qfypssHgcZuGQ
+	 j8Sg98IeOFGHitZcJ/jH4PsiWVID15FfsX7Zryy/IvLSdyqglp29deubfBHWb/fJOcCIM
+	 Y+vjLnYLDTDi2K5yTnHE0PoCAKdEhZWWaiWB39PZcguhuPF9w3pUKITzGxmANlRCe/WZD
+	 lqielHG+Nw4/uBDo4Gc+cyKRVjqEK50EDyvkdqoz+U4+XJ3j/CCgn2QMlz7fztqH9Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rm1OnQ6u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMV8wiNl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDAF2606A32E;
-	Thu, 17 Dec 2026 10:13:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E894606A333;
+	Thu, 17 Dec 2026 10:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rm1OnQ6u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 763FC1F00936;
-	Thu, 17 Dec 2026 10:13:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMV8wiNl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D72C01F01565;
+	Thu, 17 Dec 2026 10:13:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502408;
-	bh=T7bbxI+mkMZpBN9wDVut3eeGw7tUrzKI37GpqVxK7WY=;
+	s=k20260515; t=1797502414;
+	bh=AhNzSDPRUE+9rcbafehdEv/cuHoeBk/b95oxJgUvez0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Rm1OnQ6uefsVNP/eIv8ijsdLPSqPuRfPPx5kKrhj6owvgp2ruHOvpQvIh29VIFB88
-	 6Ge+dYjlEs5BzPhQvY83aWL9eikVoc+GQylBE+5ZEdGzJXHS9vmkcpkUq/VUXrAqA8
-	 UZ04Iy4FE1vm0FaM+FOREZDMENT8AYIyenApB9uHvIWH+jh1+vhW2Ru9t6SbcfcK+O
-	 JZTEey+H20IWEZALG9DvIBtcDZXQLQiB6hXb0E6bOO31ZBaSyAa3LWiDiAupZWCmm2
-	 39zfYvQmTE4uxwKZN7VsClfU5nT6UjwNKATcJTjSLeYeNeYq+WJPz9qzf2zJqDqtNQ
-	 l5bNb5GH6MkLA==
+	b=VMV8wiNlcElJC5DCLvmMSL85heUDEynGWhr2k4Zgrgrnt0tTr6ITZkd5qzXTmTSfV
+	 7U4iIqcep6Dh0BVgucQXW5KxMuk4aUXEOGEYrm0ZypaRjaLv+53OVrMT2hv8h5nlox
+	 ptcwZBzDifG9tCU5jilIsMQj0Ks7AyN6YZQJabnqwS5j/mTmzcqnjMo5GSLTNra8KX
+	 jjA1hBwIH07YwJHUhU9qBLzGPkuOrdBAoXcmDzCSXHr+J0cZHWZKYS5Nb0PPQcrcJZ
+	 uHU8bXUvaldNIDiWi6BwdkRSxcKR3RiYvLdbBpS1OBJTVv76VeE/1WuUaUqmB80Mia
+	 H7F2PK9JN8mUw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Thu, 17 Dec 2026 11:12:37 +0100
-Subject: [PATCH v2 03/12] f2fs: fix fiemap starting inside a compressed
- cluster
+Date: Thu, 17 Dec 2026 11:12:39 +0100
+Subject: [PATCH v2 05/12] hpfs: stop fiemap at a hole past EOF
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-work-fiemap-kbuf-v2-3-2ee947d01c84@kernel.org>
+Message-Id: <20261217-work-fiemap-kbuf-v2-5-2ee947d01c84@kernel.org>
 References: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
 In-Reply-To: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
 To: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, 
@@ -66,75 +65,62 @@ Cc: Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
  ocfs2-devel@lists.linux.dev, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2045; i=brauner@kernel.org;
- h=from:subject:message-id; bh=VvnJ7XDXcfMmiMg96F+EnwcEk3jfeeJKsl18PoOLL9o=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrI7WrZh9TI3YrhCsxmf0PSrX4D3jGzxMpSCYY5
- ueOsFgL9ISJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayO1qwAKCRCOsFbVPuyx
- LeynEADe1NVIIlNaHw3cRpaUU9VpxDEQ/9hPQFaEfszuL6EsH3f8+p+K7JmawxYMIostD8lh+6y
- a88aVSQJ6l+IVUCSfLw9UwrYjLUN/yW2mbdcITf8Z7SdUM83RlawNkTOm/zlRucFQaCqf0YYYZV
- auweJIGVbQo/iVpYfwdHGr4tDhpr0kKPweksWkKKmomLxtfn58qFOeugDNDb/iVzRGlCEgA2D05
- 2Oq0mXD/MlapXCGUCzYcWz7hAolHqb4VRWCJD1cF/CLmaCwpITAbVIEXitthJPt2WMi9wphhlB2
- Hes+dSs3Sys3+d0Nvbs3YdWgGKWaFLP4xIZiF1ZrmfEs+uvqboKIXAelCajwvDZGYIP4FeJeHmx
- huO68lbWkXkQBPrFT7Pv0TKXvc5XYnw5outruQWhNw8J02rJKRrg1RLardqjCvgM+eG7U5/jdfx
- o+eY9CR8q+USrrbZpzCAt59fcb2nVT6mVGak1ckQ/2Pdthu8Qy0NyZhP8Csv5x0PIHHjGFq4m/v
- y/wQ0bkBxrvZrAJVGfHnlmSJ41JpdtKQdDAeHHQIirTUAmxUj4EG6w4HOtZm57B4v8yLTzSPGNZ
- 4jnoZcRCucO1n20tp2gT2JFuOp17W/Es+4KrZG9CnUohQkg7v6yQGEB/5MgePYcU4EtBYNc0bSc
- ihm1qb9kp7DXuyA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1434; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=cfpxg9Y69D8YKLrmq8zCygbfu8d4YgG4j0YaYtyIiHk=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrI7WuDJe6Ni1Ngc/GvYIESxMnFYVufoLwMwn6o
+ qYP4s2cwh2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayO1rgAKCRCOsFbVPuyx
+ LYrRD/9W9qQJgocpmYXlpNXRFYCyO2q/X9+28XLomr5EvMyRLygGbXlQphKOonxhyXc5KGbGZUA
+ mla195d6htI4uaAPmaoGnYbuAuoV39oFxyknqiQeZgpuAJwEkGzaQS2l9FjWHe6OsKdqPcOpj9i
+ jGZtf0ZC3PTX/2zOJ+h/q0/Eqbn+pbmen9Nn6x7YHhaLuOp/QcoH7yMVf0mlHcFN+qOyoRXoIT1
+ 6bxL0yeos1WWV3ryM+qpJSCxF0FmLP0o7XqBGIiwT6SM06uRIhqTC0xB1CspbXGUrUEbcKy6swx
+ SIfoymNaNuTFoE13c2UEKRpXWc3qQQIM6RGF6qeDwC3kgmvnAUMQZKUMG+9yvU/OERBdB/hXGC/
+ U9gd6s5U22JDoJfuNCz55jj4xnOOtye+OY/zk4J8H3QaDnbpf0SynmA/TwwD3vSR4szXT5KvSd1
+ wZ3PQkt9QD1IdKX1foevuIrHYqoXD7zlqOpUdieAQZcYVsR1wP/6XzSeHpiyVmgl+3IiKYIVi9z
+ S2Az8Q2zoWaC+u/93E5rVOnWui7BTHbmhdyhGEK7ESxD2gLaHH68QDoi4gWa6dMbCUE4t3tA8QH
+ aV6IF3456SZIZmajzjS5O/CitXWYv5Eetqb1B9K1Ld1m5Druhr1GHDQyUN6aZOJ88zuaklImcVi
+ pIa9zVKjHjzKuQA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-f2fs_fiemap() can only map a compressed cluster from its first block. If
-the range starts inside a compressed cluster the blocks of the cluster
-are reported as regular extents without FIEMAP_EXTENT_ENCODED. Blocks
-that were already reported are reported again and the unused blocks of
-the cluster show up as unwritten extents at physical address 0. That
-can happen when the caller continues after the last extent it got like
-filefrag does.
+hpfs_fiemap() limits the length of the range to i_size but doesn't take
+the start of the range into account. So a request that starts at offset
+N maps up to N bytes past EOF and takes hpfs_lock() for each sector in
+there with the inode lock held. Every caller that continues after the
+last extent it got runs into this. And fiemap on an empty file fails
+with EINVAL because the length becomes 0.
 
-Fix this by starting at the first block of the cluster and skipping the
-extents of that cluster that end before the range. So a request that
-starts inside a compressed cluster gets the extents of the whole
-cluster. That's how btrfs and erofs report compressed extents as well.
+Similar to gfs2 let's stop at a hole at or past EOF in
+hpfs_iomap_begin() and drop the limit.
 
-Fixes: bf38fbad12b3 ("f2fs: support fiemap on compressed inode")
+Fixes: e0cba89d22b7 ("hpfs: use iomap_fiemap to implement ->fiemap")
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/f2fs/data.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ fs/hpfs/file.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-index 7c5aa95b7da8..b901dcbd59c7 100644
---- a/fs/f2fs/data.c
-+++ b/fs/f2fs/data.c
-@@ -2321,6 +2321,17 @@ int f2fs_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
- 
- 	start_blk = F2FS_BYTES_TO_BLK(sbi, start);
- 	last_blk = F2FS_BYTES_TO_BLK(sbi, start + len - 1);
-+
-+	/* A compressed cluster can only be mapped from its first block. */
-+	if (f2fs_compressed_file(inode) &&
-+	    !IS_ALIGNED(start_blk, cluster_size)) {
-+		ret = f2fs_is_compressed_cluster(inode, start_blk);
-+		if (ret < 0)
-+			goto out;
-+		if (ret)
-+			start_blk = round_down(start_blk, cluster_size);
-+	}
-+
- 	blk_len = last_blk - start_blk + 1;
- 	max_len = F2FS_BYTES_TO_BLK(sbi, maxbytes) - start_blk;
- 
-@@ -2369,6 +2380,10 @@ int f2fs_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
- 		goto skip_fill;
+diff --git a/fs/hpfs/file.c b/fs/hpfs/file.c
+index ef7eb601be09..3f709e0bbd6f 100644
+--- a/fs/hpfs/file.c
++++ b/fs/hpfs/file.c
+@@ -153,6 +153,10 @@ static int hpfs_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
  	}
  
-+	/* Skip extents of the first cluster that end before the range. */
-+	if (size && logical + size <= start)
-+		size = 0;
+ 	hpfs_unlock(sb);
 +
- 	if (size) {
- 		flags |= FIEMAP_EXTENT_MERGED;
- 		if (IS_ENCRYPTED(inode))
++	/* Stop at a hole past EOF instead of walking it sector by sector. */
++	if (!s && offset >= i_size_read(inode))
++		return -ENOENT;
+ 	return 0;
+ }
+ 
+@@ -233,7 +237,6 @@ static int hpfs_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
+ 	int ret;
+ 
+ 	inode_lock(inode);
+-	len = min_t(u64, len, i_size_read(inode));
+ 	ret = iomap_fiemap(inode, fieinfo, start, len, hpfs_iomap_next);
+ 	inode_unlock(inode);
+ 
 
 -- 
 2.53.0
