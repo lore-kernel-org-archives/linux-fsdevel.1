@@ -1,66 +1,40 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524206;
-	b=h6FOYv3gl1WCYyMae+xA8MLPMcHECmwcVmDuSv4D6bAX/TDQCH8jkkP79/DKhBIFWcKQ
-	 s335MXES+menKn7ZiK7SMvE1I2xH+LMN11llZKMKLm4BOEQkk78nYlmqi4qQ2AFV48OzS
-	 h41oK3Go62fjkqdh8EkBhtVjAXLdkEna1GVNyqzGOtxRVGQaAa7vsBQR6p4iLMLsJMjcE
-	 Fnl5aXGRtQhHNGM9nTEmCi6qIPCkuFTlsT+JTqgJWrGw7V+79jCc+3+X4F1rpbcBe9CQu
-	 ceseR4yrYU9c0SIXhrLpF438rnxfwR7bul4IaCgsnS3/LW0VwzqON5ukC7sv1EBHgLg==
+	t=1797525695;
+	b=u4HLcMX2s4VMQEjMoTtcUTBlDRQ205Dp6c36YDPG8rKZTUtpk00nQE6wESFmJYYnQfdo
+	 D1UIpPLXcOEqiMCK4NNxtBgNt7RB0vf2w4nCr97Cz9EimzSkS936vd7427212OKKwaQ/C
+	 26F+mXWKyMJc9ZPGHkWU+2/SFu64nJqmATBgGj5aCBThnfev/0xj2UQHvBUowNwEh9CIJ
+	 hASlqzc5t6fHx9HzE7k1FtWHMWR4lnAy+ehny+D4SA1wwMxiSXbHFN2Qrg6SpEfsSCj6h
+	 OE3idRf3cQFoAqu+Bxtu72py3SD731ru24ugykpCxiaRlEoeFNH1aa1Qw6yK/WrYVrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524206;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GYKxWLgnIT5qriFWNfChz/EtT7dyQk3dBldvo9ZLQeE=;
-	b=VHgfwZ1EOKDvVK64JkEAAIp+dZpARxqNaWnR+mdOW0yAieCz8vasIioN8Fqjo1KQLoYn
-	 Z5fCC2ooXzzUp20HBrDtDi0suvd2pRhf7QxDS24Ni4MkU5FLgF/7ZT8XxHOH42pw4/wCf
-	 C2HtYHTl/pIzjGQLPd3KGVqXdOlg53WRbauJ79Ii+xAys5itFDikBwCOghX15x2B2XKFE
-	 UuD8m7MEZVCwBgr0AnG53TKkRqYYyQNyEmizJhQsMlR40QRBeyVB//lqgB1tdJvPPAtJM
-	 qYi7RR5+YADtyxl0VZjOvgCuaxKc9GZzGJUYScJraovKUihfOHetBZ71mf+OJg4fV0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525695;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:In-Reply-To:References:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:Date;
+	bh=SocnvJxBQ7FySkTeMuqm+3Pp7TklqkyFPxOdaFQI9E0=;
+	b=5bG7/PtxAkyX8lPjPHA1VZH8INHN6YCY/llksuZaZrZvdmSyoSlAZ3pqj2shXwV3eOyr
+	 iibxoFYY/iEa03OMrykW61n40Zq0ektkdviMDsdKCfFKbz/534aiI4xMyryLDoXCwTNzj
+	 uDmnbPcx0/D2nzjkGJZiTxNXLpd4YboyGFVBCTT3nQjhLVC5gLMb0jCbmsEktSYBIX9gx
+	 yBaB94SQguc9rMnd330MQ6jdm/9heK/Jj1+yKnyvvFgnARge6zE2Up6jyCXy8JevziU3T
+	 wzRnMDtch416JaCkItuEM3otw8ytng4j9d/D4nYIDALyUxlcEox3/Nd7eW1L/zikbDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtnrpAXH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E502606A32E;
-	Thu, 17 Dec 2026 16:16:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtnrpAXH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03AEB1F000E4;
-	Thu, 17 Dec 2026 16:16:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797524205;
-	bh=GYKxWLgnIT5qriFWNfChz/EtT7dyQk3dBldvo9ZLQeE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CtnrpAXHc8uEH7W90wW6lobWTvcMwYqKPBPmZihUWnaz6PyrpXMu/D4+AwlOTCeoy
-	 lyraX6ikVPG3eMGPVWCdwqMBQrKOsu9LEn9dXwN2o25LmFiomuyap40b8KFpNXD8Ha
-	 884jGZ10Bktp+kxYdL2XrQHTk3CugH3i29abV4ksoXoGQuDT8fPlB2mxCaYfp1MO6w
-	 88S1ubVKpH1t8dc3k+afZfDBwOW1hWZFz+6QdsyKyaI9ZpO0O7usjEIpYv/v65ZR9Y
-	 HG9lwCfAyTP+ipUbuaxUJZvMDNue5MM6l/8gWmqvX/nF7K/lifECyLKBxXaYULlidM
-	 WCEdv1etQ1Png==
-Date: Thu, 17 Dec 2026 16:16:37 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org, 
-	vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
-	rppt@kernel.org, mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
-	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
-	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
-	memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev, 
-	emil@etsalapatis.com, brauner@kernel.org, jack@suse.cz, adobriyan@gmail.com, 
-	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org
-Subject: Re: [PATCH 4/4] mm/vma: add struct vma_read_ctx for VMA lock or
- mmap_lock readers
-Message-ID: <ayQK2UNk6GkEtYC0@gremlin>
-References: <20261214022125.150073-1-surenb@google.com>
- <20261214022125.150073-5-surenb@google.com>
- <ax_nj1cPvx4MHd2E@gremlin>
- <CAJuCfpHqPZ=_XkEo0aovvNPHJ+MKnTL7R-rTiUze-UjrSBov3A@mail.gmail.com>
- <ayAkJw0BH3Z2ryUJ@gremlin>
- <CAJuCfpFHeGPUDwihZN5_tSDdhWogoT1arZ-AdQJK=Wh-rEkmZA@mail.gmail.com>
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9FDDD606A31D;
+	Thu, 17 Dec 2026 16:41:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FDDD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 27C42C92FA; Fri, 18 Dec 2026 01:41:33 +0900 (JST)
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, cel@kernel.org, neil@brown.name, okorniev@redhat.com, Dai.Ngo@oracle.com, tom@talpey.com, brauner@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, trondmy@kernel.org, anna@kernel.org, agruenba@redhat.com, bfields@fieldses.org, zakinko@snowrabbit.org
+Subject: Re: [RFC PATCH 0/3] NFSv4 ACLs between filesystems and nfsd
+In-Reply-To: <39870f9de27903fdb6a6731ad691ba0e6e4ad33b.camel@kernel.org>
+References: <20261217113808.16536-1-zakinko@snowrabbit.org> <39870f9de27903fdb6a6731ad691ba0e6e4ad33b.camel@kernel.org>
+Message-ID: <20261218-acl-reply-jlayton-1@snowrabbit.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -71,22 +45,47 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAJuCfpFHeGPUDwihZN5_tSDdhWogoT1arZ-AdQJK=Wh-rEkmZA@mail.gmail.com>
+Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 01:41:33 +0900 (JST)
 
-On Thu, Dec 17, 2026 at 08:02:04AM -0800, Suren Baghdasaryan wrote:
-> Hi Lorenzo,
-> I looked into it and could not find a good way of reusing the APIs in
-> this patchset to simplify uffd locking. They are different enought
-> that it's not a drop-in replacement. I plan on deeper refactoring of
-> that code but it will be a separate patchset. In the meantime I posted
-> v2 of this patchset here:
-> https://lore.kernel.org/all/20261217155756.3506853-1-surenb@google.com/
-> Thanks,
-> Suren,
+On Thu, 2026-12-17 at 14:46 +0000, Jeff Layton wrote:
+> It might be more palatable to do this with export_operations instead of
+> inode_operations. This mainly be of interest to nfsd anyway.
+
+Thank you for reading it. For these three patches on their own, I think
+you are right: nfsd is the only caller, and an export operation would do.
+
+I went with inode operations because of what I would like to send after
+this. One part has the VFS present system.nfs4_acl and its dacl and sacl
+siblings from the same operations, so a local nfs4_getfacl sees what a
+client sees. The other has setattr_prepare() ask the filesystem, rather
+than the owner check, whether a chmod or chown is allowed when its ACL
+says so. AFS-style directory ACLs are the case I have in front of me:
+there a writer of the directory may chmod a file it does not own. Both
+need the inode, not the export.
+
+If you would rather keep it to nfsd until those are worth discussing, I
+can rework this round around export_operations.
+
+> Quite a few sashiko comments on this, fwiw. You should probably have a
+> look.
+
+Thanks, I am going through them. Some are real, the ACL cache on the
+client in particular, and I will fix those before the next posting.
+
+> The main question I have is what your use case is. What are you
+> planning to do with this?
 >
+> Are you reexporting NFS from a 3rd party server with nfsd and want to
+> pass through native v4 ACLs? Or are you doing this to get access to
+> native v4 acls with an out-of-tree filesystem like ZFS?
 
-Ack, fair enough!
+The second. What I want is ZFS with its native ACLs exported by nfsd,
+without the round trip through POSIX ACLs that loses deny entries and
+inheritance. ZFS is out of tree, so I looked for an in-tree user, and
+the NFS client is the one I could build and test with: a re-export now
+passes an ACL through unchanged. I do not have a deployment that needs
+the re-export by itself.
 
 --
-Cheers, Lorenzo
+Showta Ishizaki
