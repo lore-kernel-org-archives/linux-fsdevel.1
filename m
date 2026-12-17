@@ -1,98 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529823;
-	b=DU4aokH7i3uI2KZb4sjR6EDU63yEULgBbXtAf2jH0f21GI0P4gHjuEFO7QiBG/1IzWFz
-	 ifJni9UvdN8lLtF3g6yEtvdaaEiSzPK0RQmY3+571kAy1fugbzlgu1qw9qFS+toGbNmqH
-	 B5ViqY3+bkKx8SDnmAIXtPK83OBdqu0buOIdKf7qu1NOFLjTS3DJYCaCdBkvX3Hr1FWT7
-	 n3KHWMs48NQzR2pQM4if0nwC7Br7ZDIN2/T9NahAKVsxf2RlQrwFwjA5Lv5CQflw4HsYO
-	 1Kp5Nh/X7yT+To4SFDg7qw5bmyWLM1aoJqw21kD+qFWvcZhc3ZGB1jm8AU6Y74Atxtw==
+	t=1797529864;
+	b=YaKP+ywqIY9GCgNY8iNQ5jjQcVcikasS7OeZ2z3osYNyeqDg1j5UnFFkqdTE2xOyrBnt
+	 bASbHrlnupwMi/8Mmpak4ASwvqmEt2JTi97Kjx9YANWxrJtRpJeIECwhZvCMiEOXyfquS
+	 3Tp68MGFCtzEBpqU50pncigbT2+swXiMDA6xUSlSLL2DGxF7hu3/2j7QnvN/N46sIm/uw
+	 wSODC2UdZr5DujMOlysNAffbYoJbCBHWxnY9r2HJY4lUzaqUossk51ND5Sqxw8FXMatr8
+	 Rust2moOBv1cKlbZLcVnA76xCHF0bfBPNhFHji8j1glTvx/NSRw86u7DU2I3QQecvCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529864;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=RrtLuZ6BDHVzQktfjatattjqPjngt+5bnyuCCfGGTXc=;
-	b=ePSDbC5qh4on0doF+ZkazD0z/Mvgr2rZzGI7VOlLfN3qg1j4EhRECN7UXE0ztj8DrM07
-	 OC9gZXkVjOv/hNWGCktNVhglysGVYvhcPTpLMP0/iw/CS9gSz9cDRUUrqWmCMS6alUFkW
-	 rCy5mtryZkRUcbyn4Egs1DyyHaBm4d5d4T6SFt3a83TW4Hh1sPH1jODV0n8fEKFX3Ck26
-	 yPxKJNG4S3Glz5H37T7RWW1FweL8RLOmz17d0hDqkbI7iS3eW1YBy4/Wzekf67jvvVANc
-	 JVW6MKZ+T0kHrJIL4XLoTg47MRl/M6bwmyqUI0aXT7GHP8rLSEjvdmyfJijmhUMdWpA==
+	bh=Tkgu0Qf0Yeb3FqzdOkEkLB7V8ATPQxqRWtTTC0PSXlY=;
+	b=PKeYWSGHll/+S34ZHIo04LJ8dihWtV7doiRWzi+fe5zUEJ3rhJjPYDfJ6cSfI4Ha/S/l
+	 tgw+hPVcVVtFiJh8VCMjDVJK6lKsZqaUtWNgo3esDpW0r2RFsJe2dMMf496qr3tX0ooLu
+	 udlMJv7Zr1WvoSJNJfnSeJmixSotazAL/HF6V3nKCjqhQd4LLdZMGGzj0IKckjBHaZkm+
+	 mACiZ3yj03ltjI/FBNK3aZTYi6RPCjvPYjYBlnDFKix4+fjV4UUjgacXH4MnnVjo/l10W
+	 s4jc1NgIO1seJMiZkZvAhaqLjvYc48l9knJ1IkIwYQeV0bGxDrpFeFrLclLIboz90+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E4LPDWuI;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="amQ6z/3u";
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1075606A32C
-	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 17:50:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1075606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D5DA606A31D
+	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 17:51:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D5DA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E4LPDWuI
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso10089285e9.0
-        for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 09:50:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=amQ6z/3u
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a32576da88so641763f8f.3
+        for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 09:51:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797529821; x=1798134621; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797529863; x=1798134663; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=RrtLuZ6BDHVzQktfjatattjqPjngt+5bnyuCCfGGTXc=;
-        b=E4LPDWuIiCJ04udW/pCLDp+t2cr4PNd/BFSy+PZ5yo1E8kTJKx9yOLpLw8xA+ISWjr
-         PUmXK4+Earwj4O+RP4UXtz4U8sBcP1RCOc/W0Sw3bp6d83ikAE6Ue5uGapR+2clxv73m
-         jZpFwH2VaXbKS+ZbpC2ryuzx9vQdEjmNzx2yfMVea0aNx7sHsuVe17HoA0iNiOLdkRNo
-         FcqJ/9iBnbyvF/gczoNhFl8ZfYiCwuDNpizx6EZUkEiek68xxq24tVQfb+9ZPjDqOMUr
-         h5fVs4qNt7jSIbfDwkTfJh2ypm6go9AH+zSUPH0z+L/h7Vh4L3mD0v8Mvz56RtgU2NMa
-         bh6Q==
+        bh=Tkgu0Qf0Yeb3FqzdOkEkLB7V8ATPQxqRWtTTC0PSXlY=;
+        b=amQ6z/3uwO90dnQc3N+Us8KaAdWOgQm3UWfKBV2wXKMH5+LAk4i/N4GGvJwHRaxXqW
+         Db/fHt8bQvDq848AoIHbAhUhAURdaiaCqCdTiS19rpE+BzTNFQchdWHORtJZSJqvENfN
+         zuwLyzTxSEXf2aaVMnPVsVO95ojHTbAtcnl/xj9KfBCRkiXe3q7wEFWQn1G3SbNAe4xB
+         q6zVd0Oc1rizoe1HlaaugvSn4H67exxalVjaCsXvJKljBucHe3xYJGjb1hnYtPDXeP0o
+         KmFG2ekt5Ww/DtZaEgxJCzEA7ijEaftCRWJmopWwuqbUlSZ3vsgDqR5s4jNzF3QoNgE7
+         mX3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797529821; x=1798134621;
+        d=1e100.net; s=20260707; t=1797529863; x=1798134663;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RrtLuZ6BDHVzQktfjatattjqPjngt+5bnyuCCfGGTXc=;
-        b=SeZAXlwygR/lLZIQ4q2kfTPKBY24gL8rB/1Iw4w8ncsdU+0S5aVIoS/prRI7O4hwlm
-         yy2FFhyv3J+F2B8M3RJvMJ+rrXzdHxgsKH5jEAu5oTRqmZcJKi/tTZuB9WUmt6FvftWd
-         2s6bVX5J9KL/siwbMoq52vIpiBUxrjyNMaHaofjDAWPxwG8paikVaOmxp3G47YwqPrXu
-         BxTe0jVs/H4wekAVcN7ThANOXGRObuMJ1ukw+0EpkBcPiM812Z515mD8GBLo9kP2DfhL
-         8FA2+sOLyZ1xlt0FxLC+wP1ZMlxx6eCAZwOVeJaqGTP2YuUx+g/56lCjUIPg2X38A2dK
-         q9kw==
-X-Forwarded-Encrypted: i=1; AL+hErEJ6N8+KfPwk8tmbIWWQsaLR8b3a7YeTb+AWfGj/zStguhTBtJVb/zoh93xp38u9aL8sg5PIongrUPBqrJz@vger.kernel.org
-X-Gm-Message-State: AB4q+uG63QaY5X8LXc07yK92b67sdhNTtujjcP+mM2r6iEy/9LibGdkh
-	6ACgGanlHAVZNNR3wwktaFV4fPD26mHQEGOM8eft9JgWxn/qLCYKfmkZ
-X-Gm-Gg: AZFdTZfXKa/wS+IRifSj3EBvZUZYngJIfqO6t/xA1YaPrvvv3SwuLmWa53RBJSqkbal
-	gHTkpUAPYz7gu/OIaUMsmjBJcCuYNuOGspCIFrONBzvwt+kzTrJb6hGF6Zx8+NrVPSK7YbOxKaf
-	K8s8gOieXsJ5HKLF9whG9E2cUyvYpXzMt02uEKXHLha0F1eCtE5Ilb9CyqYLarVvHiVxqpzg+BV
-	WtAVLc4E+Mq1wQnhtSuUnXELYs/dumVXE2IiGSNCplp+CNVooAR2FjdlevHcv0+h1okwsXU4ZH0
-	nUrTM6LoFUDqfDtqjzT/VKo+K/1n5PcfdfkEPK190pPU1SuaNtVjbVYTsetxf6pQwpNe2hkEntH
-	/7MnRnKo33WQGkdDGLSM3v+omP4+XS2mXgBjQZOmFDFMIqC52slqXzuq9j80HEkSit3kjDlJM9K
-	jW/vilAVmPmR46nlHILkHFMr3YNbXy+a/c1H8oSijjoJ7nS+hYmrdSU5ph41uLrfcq0UV7vgXdQ
-	gIT/3zwq5wFY1yZFcCme1CgsVqPJOAZq2hShbuwXlTgVG5WcgI/6KhJxiKtD+PBdVIv3xOLQ8Cj
-	qPpwQhyQbohmPJSQEqACgYfO8eaDfhXqM5arqgsmf3ZO3VAR5NnPK92vJ5nIZtALrELHqKwjOEC
-	OApDkIsjQpVYq96BZ0ITVmjQMmRG1x13OAwqJ+EkSwGdeWUg71H5vxmc=
-X-Received: by 2002:a05:600c:4410:b0:4bb:7f4a:63eb with SMTP id 5b1f17b1804b1-4bd99002897mr62655385e9.9.1797529820925;
-        Thu, 17 Dec 2026 09:50:20 -0800 (PST)
-Received: from f (cst-prg-93-56.cust.vodafone.cz. [46.135.93.56])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb639015a1sm9188024f8f.25.2026.12.17.09.50.18
+        bh=Tkgu0Qf0Yeb3FqzdOkEkLB7V8ATPQxqRWtTTC0PSXlY=;
+        b=meSPTXc8XTTa/Tzp2VMpgwv7my4y34GqzdN+fpfnENURxnJaF9wBNwlYIUV6maym33
+         UKBpiiyrwr0NdMXHZWPLWWHYNVIOmnkADFri2jMx5awZKQxamVfjpPmLQh++A0K+L8Bb
+         UogsX+fW7JhMQynhmn+LnU6HfblqcpzNM083H82oSwc1Yt/my9g3yHLAMC2zXo+/FMeU
+         X2WwNF6ov5YweXmivhxKzQRJMA6HwX9Gv/e5ek8KfDWbzZqSm3MjWlra/f1zlFBH6Y4a
+         PBI3pGoaQSX++JpdulajNr9Hm1MeP/trqW/cMztvyRshOsPRpgrkh7wji3CllUXpko6A
+         oosA==
+X-Forwarded-Encrypted: i=1; AL+hErEHFcHmJbdHgohExz8TobvgRxKKzZCe59g/ExeCnGgwfmHXAMpNqh5azc4Pcf1Xx9n86PJTYqIdz4AP6dQC@vger.kernel.org
+X-Gm-Message-State: AB4q+uGV1XxdMjDSYWdq0o5hmJxgspdZJ3FoMjh7gFJoq0YbODsCvEjF
+	kMcKb+aHBVheYtx2P+MZad3OLLAey4E2c1NNkk/ZisK5lFQTB/j9CExI
+X-Gm-Gg: AZFdTZfBSukyR3qrdUXB8GNgscIRo86hlsctjK+BIeFjPkTXHgRz4Lg6JHxgTA195r3
+	zlxBTaVGAjhtd3v+SGKjeA1iQe67Nh35XTPBUXw5DMfdKpRct70tMelSWycEt6vhJDcexzJKEeB
+	pzBYwI0fcKfSzXBgU43fZ5u4hTcPgOadh1Hn0roMQGuQztFmGhp4ihJnOyeXcRnFu2ea7diIewF
+	LXEOOf+Nzgrk54We0Yk9tuQLJiEJsnPnrUZauRnqB40RN9yTVl6BFYRGpiefISZL2rgj/54fpCR
+	c8tQtC9tzxoDvNDwMkLlPsFzbpJu03POTGrX1ZgPV5YjgEGXJKCP96WO9VzKAReO9CZwT0yB1A9
+	m6Ewl4ML+8+rbDsPA5T8VxkYHHh9NaQiTIfpg5T/aQGP3rZ1RVPSctR/+q5fg9B2+dlBqzHI7rT
+	+/HIOx8NSJmzaB45DEa6sCNVzElo57siaj4co9NbDlMFT2fj2WJ6LqQwG2iGcWUYZS37biPjXfw
+	F0dwrvWnawi6aaC1la5zYyGbJBK0aF5rIw/HIV4xP7XrSOCJOT9G22nTEuthvutEOUrRNRN3hvW
+	9QgMbDhBuXIHQa38GwWgaelqRvhr1JwLeAh0Sb7/JG1mak1emtd3XKsPJwjCI0zLIEo95JngvVW
+	rB6f3Ymz2xRaf9308GCEB68WLYtrPC7P6+A==
+X-Received: by 2002:a05:6000:22c6:b0:4a6:e1ed:771 with SMTP id ffacd0b85a97d-4ec1d5ac680mr4479069f8f.34.1797529862751;
+        Thu, 17 Dec 2026 09:51:02 -0800 (PST)
+Received: from localhost (178-84-201-199.dynamic.upc.nl. [178.84.201.199])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb41f07ccdsm9621199f8f.3.2026.12.17.09.51.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:50:20 -0800 (PST)
-Date: Thu, 17 Dec 2026 18:50:11 +0100
-From: Mateusz Guzik <mjguzik@gmail.com>
-To: Jan Kara <jack@suse.cz>
-Cc: Matteo Croce <technoboy85@gmail.com>, linux-fsdevel@vger.kernel.org, 
-	Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Ding Feng <dingf3ng@gmail.com>, Paul Eggert <eggert@cs.ucla.edu>, Jens Axboe <axboe@kernel.dk>, 
-	Benjamin LaHaise <bcrl@kvack.org>, linux-aio@kvack.org, io-uring@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v3] fs: shorten I/O that would extend past the maximum
- file offset
-Message-ID: <cqaoez6rlwqbt6emfcywzsclmpqker4a2l65b3c4ebpiklyov4@ibzosp5vg5ds>
-References: <20261216165236.49641-1-technoboy85@gmail.com>
- <gulnztskwjkmdrupnmgaci45iie2nrhfy56qhwb2cxcmwidddt@png77tel5r5a>
+        Thu, 17 Dec 2026 09:51:02 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:51:00 +0100
+From: Amir Goldstein <amir73il@gmail.com>
+To: Josef Bacik <josef@bacik.io>, Christian Brauner <brauner@kernel.org>
+Cc: Miklos Szeredi <miklos@szeredi.hu>,
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+	Christoph Hellwig <hch@infradead.org>,
+	Chris Mason <mason@kernel.org>,
+	Chengguang Xu <cgxu519@mykernel.net>,
+	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>,
+	linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8 1/9] ovl: fail syncfs() if an error made upper fs
+ read-only
+Message-ID: <ayQhBOP-jIU_fgCz@gmail.com>
+References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
+ <20261211-b4-ovl-containerized-sync-v8-1-38df60ef4bec@bacik.io>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -102,47 +105,73 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <gulnztskwjkmdrupnmgaci45iie2nrhfy56qhwb2cxcmwidddt@png77tel5r5a>
+In-Reply-To: <20261211-b4-ovl-containerized-sync-v8-1-38df60ef4bec@bacik.io>
 
-On Thu, Dec 17, 2026 at 05:49:53PM +0100, Jan Kara wrote:
-> On Wed 16-12-26 17:52:36, Matteo Croce wrote:
-> > rw_verify_area() fails with -EINVAL any read or write where
-> > pos + count would exceed LLONG_MAX, even when pos itself is valid.
-> > Such a request should not fail: a read should return the bytes that
-> > are there up to the maximum offset, or 0 at end of file, and a write
-> > should write what fits and return a short count.
-> > 
-> > This breaks ordinary programs that read a file up to an end at or near
-> > LLONG_MAX, even with ordinary buffer sizes. For example, dd fails on
-> > the last block, where it should get a short read, and cat fails where
-> > it should get end of file:
-> > 
-> >   $ truncate -s $((2**63 - 1)) hugefile
-> >   $ dd if=hugefile of=/dev/null bs=1M skip=$((2**43 - 2))
-> >   dd: error reading 'hugefile': Invalid argument
-> >   1+0 records in
-> >   1+0 records out
-> >   1048576 bytes (1,0 MB, 1,0 MiB) copied, 0,103536 s, 10,1 MB/s
-> > 
-> >   $ (dd bs=1 skip=$((2**63 - 1)) count=0 status=none; cat) < hugefile
-> >   cat: -: Invalid argument
+On Thu, Dec 17, 2026 at 11:13:15AM -0500, Josef Bacik wrote:
+> syncfs() on an overlay returns 0 without writing anything once an error has
+> made the upper filesystem read-only.  With an ext4 upper, dirty data and a
+> write to trigger_fs_error, syncfs() returns:
 > 
-> Err, guys, is there a *real* usecase for this? It's hard to imagine some
-> application just for fun accesses a file close to 2^64 boundary, has larger
-> length and expects things to work... I understand that theoretically things
-> should be working like what you write but IMHO it complicates the code for
-> no practical benefit and only opens avenue for bugs where the shortening
-> will surprise some other code in the kernel.
+>                     on ext4    on the overlay
+>     v7.4-rc1        EROFS      EROFS
+>     now             EROFS      0
 > 
-> 								Honza
+> In the generic emergency read-only state, which ext4 uses since commit
+> 0f366307f44b ("ext4: use the generic emergency read-only state"),
+> sync_filesystem() returns 0 instead of calling ->sync_fs().  syncfs() turns
+> that into EROFS, but only checks the superblock that it was called on.
+> 
+> Fix by making the same check on the upper superblock in ovl_sync_fs(),
+> which still lets a read-only remount of the overlay succeed.
+> 
+> Fixes: 0f366307f44b ("ext4: use the generic emergency read-only state")
+> Signed-off-by: Josef Bacik <josef@bacik.io>
 
-I think maintaing a list of things which are technically bugs but are
-not considered an actual problem would be prudent, but I'm not sure if
-anywhere in the repo specifically is the right place.
- 
-Perhaps somewhere under Documentation?
+This is not specific to ext4.
+Both the early return in sync_filesystem() and the EROFS check in
+syncfs(2) come from commit 1e05d7077d1e ("fs: add a generic emergency
+read-only state"), and the overlay misses that EROFS with any upper fs
+that calls sb_set_emergency_ro() (btrfs, ext2, ubifs, ...).
+ext4 is just the one whose own ->sync_fs() used to return EROFS before.
 
-One another thing which immediately comes to mind is the fact that stat
-et al can return an inconsistent result vs parallel chmod/chown etc.
+So I think it should be:
+
+Fixes: 1e05d7077d1e ("fs: add a generic emergency read-only state")
+
+Christian,
+
+both commits are only in vfs-7.5.super, so maybe take this as a fix
+for that branch, independent of the rest of the series?
+
+Thanks,
+Amir.
+
+> ---
+>  fs/overlayfs/super.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+> index 7268391894c29..1a5efb2d07800 100644
+> --- a/fs/overlayfs/super.c
+> +++ b/fs/overlayfs/super.c
+> @@ -286,6 +286,10 @@ static int ovl_sync_fs(struct super_block *sb, int wait)
+>  	ret = sync_filesystem(upper_sb);
+>  	up_read(&upper_sb->s_umount);
+>  
+> +	/* syncfs(2) only checks the superblock of the overlay for this */
+> +	if (!ret && sb_emergency_ro(upper_sb))
+> +		ret = -EROFS;
+> +
+
+Style wise, it would be nice to keep this before up_read()
+for line by line parity with the syncfs() syscall code
+which ovl_sync_fs() mimics.
+
+Otherwise:
+
+Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+
+Thanks,
+Amir.
