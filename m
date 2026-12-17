@@ -1,101 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529864;
-	b=YaKP+ywqIY9GCgNY8iNQ5jjQcVcikasS7OeZ2z3osYNyeqDg1j5UnFFkqdTE2xOyrBnt
-	 bASbHrlnupwMi/8Mmpak4ASwvqmEt2JTi97Kjx9YANWxrJtRpJeIECwhZvCMiEOXyfquS
-	 3Tp68MGFCtzEBpqU50pncigbT2+swXiMDA6xUSlSLL2DGxF7hu3/2j7QnvN/N46sIm/uw
-	 wSODC2UdZr5DujMOlysNAffbYoJbCBHWxnY9r2HJY4lUzaqUossk51ND5Sqxw8FXMatr8
-	 Rust2moOBv1cKlbZLcVnA76xCHF0bfBPNhFHji8j1glTvx/NSRw86u7DU2I3QQecvCQ==
+	t=1797530946;
+	b=bWVfZB+WcsnhZPKiKd6doYlPLSPIwQkeGQpB0FJgCsZZXnCW9Og4QMoZijBR+UQjRMl4
+	 hWxGzwBH0r+TNdqgSkgwo+8jtvj0UAr7xEeUhkoMbzWxrF+i4oWC/7Y5GvwYzchPmCTs2
+	 /fAzJrqtDdly/kum05bTt5BlIgiKpjH904+D4GST3+Di2gempwpscuAkN1wxru+LbWb2r
+	 S2/IMbsHkhotY9SkvdGEdhnponmM4uvU5U4gWNyi5AWOO1rrocQnzcVBk6UIIxCWR9ynE
+	 cdw0qSk1iDfBIwL+1Sc0fC23OsX5+6I5bxdgBhkUT/NTP1JxrYKkvXl4r/2d3k4Jj2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529864;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Tkgu0Qf0Yeb3FqzdOkEkLB7V8ATPQxqRWtTTC0PSXlY=;
-	b=PKeYWSGHll/+S34ZHIo04LJ8dihWtV7doiRWzi+fe5zUEJ3rhJjPYDfJ6cSfI4Ha/S/l
-	 tgw+hPVcVVtFiJh8VCMjDVJK6lKsZqaUtWNgo3esDpW0r2RFsJe2dMMf496qr3tX0ooLu
-	 udlMJv7Zr1WvoSJNJfnSeJmixSotazAL/HF6V3nKCjqhQd4LLdZMGGzj0IKckjBHaZkm+
-	 mACiZ3yj03ltjI/FBNK3aZTYi6RPCjvPYjYBlnDFKix4+fjV4UUjgacXH4MnnVjo/l10W
-	 s4jc1NgIO1seJMiZkZvAhaqLjvYc48l9knJ1IkIwYQeV0bGxDrpFeFrLclLIboz90+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530946;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=/mR0blHC8ld6ySdkwcx2sKaZ8drEoqLMrMSKhlhAtqg=;
+	b=yrz3bbxf67gDLibDNrzVbQrvLsCodAqWEA1y4z2vsww48y1XPnNapRnWRGZ5fcX4wVN7
+	 jlRrTOj70cbxvOrpRRGCk4v4TwbouVU7r7uIXlPjD/nvWevETtBLr/5elK4DCxlI7XaU/
+	 00akvGc/PU6k3ZYTA7z5iqDd80i0FA5iW0U8ybm8jlSfnRQNmg6QiznRL3ESmrL5bAQ4N
+	 gS3nLyihIVSQLol6IE4/NC2EEXXpDDue7OPAQm8cxywbjtr6KN0lG8r6FvDcL3dxwDuJv
+	 tEZSRuM9wH4fyFLR2eMgq9FGP5y/K4uKnNFxuBJe7mv197RHO0I7Vzml5PN98zBebbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="amQ6z/3u";
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h78QMlSy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D5DA606A31D
-	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 17:51:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D5DA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C99606A31D;
+	Thu, 17 Dec 2026 18:09:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=amQ6z/3u
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a32576da88so641763f8f.3
-        for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 09:51:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797529863; x=1798134663; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Tkgu0Qf0Yeb3FqzdOkEkLB7V8ATPQxqRWtTTC0PSXlY=;
-        b=amQ6z/3uwO90dnQc3N+Us8KaAdWOgQm3UWfKBV2wXKMH5+LAk4i/N4GGvJwHRaxXqW
-         Db/fHt8bQvDq848AoIHbAhUhAURdaiaCqCdTiS19rpE+BzTNFQchdWHORtJZSJqvENfN
-         zuwLyzTxSEXf2aaVMnPVsVO95ojHTbAtcnl/xj9KfBCRkiXe3q7wEFWQn1G3SbNAe4xB
-         q6zVd0Oc1rizoe1HlaaugvSn4H67exxalVjaCsXvJKljBucHe3xYJGjb1hnYtPDXeP0o
-         KmFG2ekt5Ww/DtZaEgxJCzEA7ijEaftCRWJmopWwuqbUlSZ3vsgDqR5s4jNzF3QoNgE7
-         mX3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797529863; x=1798134663;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Tkgu0Qf0Yeb3FqzdOkEkLB7V8ATPQxqRWtTTC0PSXlY=;
-        b=meSPTXc8XTTa/Tzp2VMpgwv7my4y34GqzdN+fpfnENURxnJaF9wBNwlYIUV6maym33
-         UKBpiiyrwr0NdMXHZWPLWWHYNVIOmnkADFri2jMx5awZKQxamVfjpPmLQh++A0K+L8Bb
-         UogsX+fW7JhMQynhmn+LnU6HfblqcpzNM083H82oSwc1Yt/my9g3yHLAMC2zXo+/FMeU
-         X2WwNF6ov5YweXmivhxKzQRJMA6HwX9Gv/e5ek8KfDWbzZqSm3MjWlra/f1zlFBH6Y4a
-         PBI3pGoaQSX++JpdulajNr9Hm1MeP/trqW/cMztvyRshOsPRpgrkh7wji3CllUXpko6A
-         oosA==
-X-Forwarded-Encrypted: i=1; AL+hErEHFcHmJbdHgohExz8TobvgRxKKzZCe59g/ExeCnGgwfmHXAMpNqh5azc4Pcf1Xx9n86PJTYqIdz4AP6dQC@vger.kernel.org
-X-Gm-Message-State: AB4q+uGV1XxdMjDSYWdq0o5hmJxgspdZJ3FoMjh7gFJoq0YbODsCvEjF
-	kMcKb+aHBVheYtx2P+MZad3OLLAey4E2c1NNkk/ZisK5lFQTB/j9CExI
-X-Gm-Gg: AZFdTZfBSukyR3qrdUXB8GNgscIRo86hlsctjK+BIeFjPkTXHgRz4Lg6JHxgTA195r3
-	zlxBTaVGAjhtd3v+SGKjeA1iQe67Nh35XTPBUXw5DMfdKpRct70tMelSWycEt6vhJDcexzJKEeB
-	pzBYwI0fcKfSzXBgU43fZ5u4hTcPgOadh1Hn0roMQGuQztFmGhp4ihJnOyeXcRnFu2ea7diIewF
-	LXEOOf+Nzgrk54We0Yk9tuQLJiEJsnPnrUZauRnqB40RN9yTVl6BFYRGpiefISZL2rgj/54fpCR
-	c8tQtC9tzxoDvNDwMkLlPsFzbpJu03POTGrX1ZgPV5YjgEGXJKCP96WO9VzKAReO9CZwT0yB1A9
-	m6Ewl4ML+8+rbDsPA5T8VxkYHHh9NaQiTIfpg5T/aQGP3rZ1RVPSctR/+q5fg9B2+dlBqzHI7rT
-	+/HIOx8NSJmzaB45DEa6sCNVzElo57siaj4co9NbDlMFT2fj2WJ6LqQwG2iGcWUYZS37biPjXfw
-	F0dwrvWnawi6aaC1la5zYyGbJBK0aF5rIw/HIV4xP7XrSOCJOT9G22nTEuthvutEOUrRNRN3hvW
-	9QgMbDhBuXIHQa38GwWgaelqRvhr1JwLeAh0Sb7/JG1mak1emtd3XKsPJwjCI0zLIEo95JngvVW
-	rB6f3Ymz2xRaf9308GCEB68WLYtrPC7P6+A==
-X-Received: by 2002:a05:6000:22c6:b0:4a6:e1ed:771 with SMTP id ffacd0b85a97d-4ec1d5ac680mr4479069f8f.34.1797529862751;
-        Thu, 17 Dec 2026 09:51:02 -0800 (PST)
-Received: from localhost (178-84-201-199.dynamic.upc.nl. [178.84.201.199])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb41f07ccdsm9621199f8f.3.2026.12.17.09.51.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:51:02 -0800 (PST)
-Date: Thu, 17 Dec 2026 18:51:00 +0100
-From: Amir Goldstein <amir73il@gmail.com>
-To: Josef Bacik <josef@bacik.io>, Christian Brauner <brauner@kernel.org>
-Cc: Miklos Szeredi <miklos@szeredi.hu>,
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
-	Christoph Hellwig <hch@infradead.org>,
-	Chris Mason <mason@kernel.org>,
-	Chengguang Xu <cgxu519@mykernel.net>,
-	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>,
-	linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h78QMlSy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FFA21F000D9;
+	Thu, 17 Dec 2026 18:08:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797530945;
+	bh=/mR0blHC8ld6ySdkwcx2sKaZ8drEoqLMrMSKhlhAtqg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=h78QMlSyH2F8jEiBYMrtxOvtZQdbKfje3mH2L3jiffEGIGLSLYyi9l/8vQpDBEFxT
+	 OYtVDhFuhpWplgwZbGZm8XdfdVtpqyCIoBdxAQQd4ZthUgeME01j1uuKMDZ1XmMAzI
+	 4klRblXEQ4h+rCdHOvO/oXW6IDP9Lqusf9+IRJfj/p/2NQg0hHv3JhnB5Kzuup0xID
+	 jhXHqhdL8oPmDLGqQwYBqJNzSZoX0ZQt10Egyhq5yNdn8tbdaObolmziegO83u1llj
+	 1R36yz3WQJoXr7K5LngIIRd2NY8fVqjxWJdi0Z3JAw4PthxN3wjD4Q8r0FRavMjVDI
+	 OHNpOFfZe7fDA==
+Date: Thu, 17 Dec 2026 19:08:53 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Chris Mason <mason@kernel.org>, ljs@kernel.org, linux-mm@kvack.org, liam@infradead.org, 
+	vbabka@kernel.org, rppt@kernel.org, surenb@google.com, mhocko@suse.com, 
+	jannh@google.com, pfalcato@suse.de, shakeel.butt@linux.dev, oleg@redhat.com, 
+	kees@kernel.org, peterz@infradead.org, mingo@redhat.com, juri.lelli@redhat.com, 
+	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org, 
+	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
+	tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, 
+	hpa@zytor.com, ning.sun@intel.com, ardb@kernel.org, ilias.apalodimas@linaro.org, 
+	tboot-devel@lists.sourceforge.net, linux-efi@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8 1/9] ovl: fail syncfs() if an error made upper fs
- read-only
-Message-ID: <ayQhBOP-jIU_fgCz@gmail.com>
-References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
- <20261211-b4-ovl-containerized-sync-v8-1-38df60ef4bec@bacik.io>
+Subject: Re: [PATCH] mm: make mm_count an atomic_long_t
+Message-ID: <20261217-tannenwald-medium-elegant-b8894a080777@brauner>
+References: <20261209214808.21440-1-mason@kernel.org>
+ <5a40575a-3340-4daf-a711-f702f6e5f8bc@kernel.org>
+ <20261210104516.95c9db0b756099b8c0d9dc6a@linux-foundation.org>
+ <7b2c23cb-12d3-45ee-8235-81bde37dcdbf@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -105,73 +69,65 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211-b4-ovl-containerized-sync-v8-1-38df60ef4bec@bacik.io>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <7b2c23cb-12d3-45ee-8235-81bde37dcdbf@kernel.org>
 
-On Thu, Dec 17, 2026 at 11:13:15AM -0500, Josef Bacik wrote:
-> syncfs() on an overlay returns 0 without writing anything once an error has
-> made the upper filesystem read-only.  With an ext4 upper, dirty data and a
-> write to trigger_fs_error, syncfs() returns:
+> > and if someone is permitted to open that
+> > many files then they can blow up 32-bit counters in vfs (dget(),
+> > mnt_get()).
 > 
->                     on ext4    on the overlay
->     v7.4-rc1        EROFS      EROFS
->     now             EROFS      0
-> 
-> In the generic emergency read-only state, which ext4 uses since commit
-> 0f366307f44b ("ext4: use the generic emergency read-only state"),
-> sync_filesystem() returns 0 instead of calling ->sync_fs().  syncfs() turns
-> that into EROFS, but only checks the superblock that it was called on.
-> 
-> Fix by making the same check on the upper superblock in ovl_sync_fs(),
-> which still lets a read-only remount of the overlay succeed.
-> 
-> Fixes: 0f366307f44b ("ext4: use the generic emergency read-only state")
-> Signed-off-by: Josef Bacik <josef@bacik.io>
+> The dentry's are per file and multiple ones can target the same MM. But yeah,
+> maybe they need similar care? @Christian?
 
-This is not specific to ext4.
-Both the early return in sync_filesystem() and the EROFS check in
-syncfs(2) come from commit 1e05d7077d1e ("fs: add a generic emergency
-read-only state"), and the overlay misses that EROFS with any upper fs
-that calls sb_set_emergency_ro() (btrfs, ext2, ubifs, ...).
-ext4 is just the one whose own ->sync_fs() used to return EROFS before.
+For dentries we have know about this for a very long time and it was
+never as straightforward as just widening the count because the spinlock
+and the int share one cmpxchg'd u64 and struct dentry is exactly 192 B.
 
-So I think it should be:
+And you will all notice very very quickly if we just widen that. The
+problem is that our unbounded source used to be trivial due to negative
+dentries. I have patches from Neil in vfs-7.5.lookup which changes the
+rules so the number of children no longer touches the parent's count at
+all - something we've done for mounts years ago.
 
-Fixes: 1e05d7077d1e ("fs: add a generic emergency read-only state")
+Other sources are references per struct file and references due to mount
+copies. Mount copies cost twice as struct file in terms of memory.
+Practically it's limited by RLIMIT_NOFILE, file-max, and nr-open. Even
+with that completely lifted you'd be looking at 1 TB of files to wrap
+it twice that for mounts. So I'm assuming worst case: every unprivileged
+user has no limits whatsoever.
 
-Christian,
+TL;DR for dentries it's not a convenient "just widen" it but the problem
+is a little less pronounced and we're fixing the one direct source.
 
-both commits are only in vfs-7.5.super, so maybe take this as a fix
-for that branch, independent of the rest of the series?
+Then:
 
-Thanks,
-Amir.
+(1) mnt->mnt_count (per-cpu, 32-bit sum)
+   Cheapest unprivileged avenue: files open on a mount you own in a
+   userns ~1 TiB and only if all limits are completely lifted
 
-> ---
->  fs/overlayfs/super.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
-> index 7268391894c29..1a5efb2d07800 100644
-> --- a/fs/overlayfs/super.c
-> +++ b/fs/overlayfs/super.c
-> @@ -286,6 +286,10 @@ static int ovl_sync_fs(struct super_block *sb, int wait)
->  	ret = sync_filesystem(upper_sb);
->  	up_read(&upper_sb->s_umount);
->  
-> +	/* syncfs(2) only checks the superblock of the overlay for this */
-> +	if (!ret && sb_emergency_ro(upper_sb))
-> +		ret = -EROFS;
-> +
+(2) pipe->files (unsigned int)
+    Cheapest unprivileged way, cost: FIFO opens ~1 TiB and only if all
+    limits are completely lifted 
 
-Style wise, it would be nice to keep this before up_read()
-for line by line parity with the syncfs() syscall code
-which ovl_sync_fs() mimics.
+(3) inode->i_count (atomic_t)
+    Cheapest unprivileged way, cost: tmpfs hard links in a userns tmpfs
+    ~1 TiB the shared anon inode ~2 TiB
 
-Otherwise:
+(4) sb->s_active
+    Cheapest unprivileged way cost: 2–15 TiB
 
-Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+(5) inode->i_readcount
+    Cheapest unprivileged way, cost: 2^31+1 read-only opens with similar
+    costs as above.
 
-Thanks,
-Amir.
+(6) struct file, cred, pid, namespaces, ucounts, fs_struct, files_struct
+    unaffected
+
+Easy fixes - even though it's unlikely to be a problem - for the
+non-dentry case: s_active, i_count, pipe->files and the mount counts can
+just widen without incurring cost (at least on 64-bit).
+
+Now please all go away for Christmas Holidays and leave the LLM
+spectacle alone for a couple of weeks.
