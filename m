@@ -1,102 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497647;
-	b=R/vt3RgVBPpvXTUAK08EKJeimKsNWA3IyGdndveifvMcbe/GB1Xk5oYHBEymkkCYPbhK
-	 JHR9OqBvcXNncEzmndowFn+gfNXBb8yNNenz6kKV/Hlpe7Gw4gkfb5WVNpyDANaUbvqY4
-	 bePietXTgF2hJ8ugIOGl2JHyqK5U6K9h+pnA+Y2RyPqSdxsqXJbm0nmiXbUpNliQkbAAm
-	 vT18ancqqOGSVSrnAyXZuvBRRJ3ZK2yYYI7kMKF9d0bGOk6IpOBbf2LzDaBWfq5yGBTP2
-	 4FQEGIaSGlp9BD7i+rBFNkDl0NvagLLfXHBig+hToQmWsGwfSXBL1rUr414hRjumfCg==
+	t=1797497922;
+	b=vIdHGq9jMFZu3+ZyjvqaDf3UH0lAH1/ezqbCf9F8N69uACG2ikVUEz4gQaNDvIXn3lkB
+	 Rsd3hrZhfFpF7QOjQTjcH9YZu94DENjlK62TAk5rMUZMZzGJyF/8sCmP0OqYnM5zTOpyw
+	 oNKP6uk0mzonGH7lePDGTfZxCVYHkiA3xGQ0xh6gDS+zWT8wsirZR3R7XDdrImiUeA9wZ
+	 H4S3CBqDNSFNLaZWYjhkbn5SgvxtshIADS9nQujQlZpLkd06MubZZsi/wxdySqtliybGZ
+	 U+aeXlD8br+RDtm9CWMRs4c06ivoNiQAgvJq33dSa2E400xfdkccOB8eF9c0wEh4CkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497647;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YJ5xkpI7xF1mLv2/8UqlbSQc1stmu8zv+KK5J0+HnI0=;
-	b=NBlp4ES2VGdePBYLfzUa8RZXXV/ohKohb/ErYY2W+irZOtvBOoi3sQUNQNKqjv+PQqUW
-	 1kwjEst2Ecw4/5wynuY6fxu/h+M9DP2SXP/QvdMJRz3z5JwwxMIg6IzCNOjzhdmWNeayl
-	 eafgMz9YxitTVHFwqkn0+5O8Ov0TeOsdIXjUtCf6qvLZrLzZNAwlFvnVYmhUL5jgBKyNB
-	 DWs3+xnDaii6k+gnmpJtv7Q05E5SP5+Rr3T17VPbhhK8ejoa8l+II90QajpHJPR4aHhdk
-	 Sg7w/EzpsOcs2VQqNB++wTaVbSvoeKJ0t++nb8KvJY5gVPP/HtW9n71lOtpVgHgxUYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497922;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4ZehWbE3pthRScX/XKWuAgtqZQxIP+sqDsx57G1hEWo=;
+	b=Oz8NX6vCcc70l0j7T8c61lSeF8mJfWMdhzxJyHIBh7ud4Aky+7C2K5W7DxMpqQgQzIFd
+	 dcP5P2n+z9avsmehFQ6zSeBIxz5BfrBvXUbYWNlgYGaT0Kgml/igAy4uSf+ZRJF+JE/5E
+	 oip98b3jabcpczIDicJ5CzNPGVhg572Km+7oZ4RGV3j2mlwKwip7Gvj89dzjaQL4vGN9T
+	 unIjU/0tbdHutvQxYqKbFks6lLBqyoPV1NQ5Fo09mXfd0JE8YlUqssuwFr1CQD+wGZrE8
+	 YPsgzlCgZ4B8kMt9DJ5kK1QlHkb6lU2+tHVbGzseQl8AjOC0/kQWTI8FItB9X3APVjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhW2wv7x;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8B6606A339;
-	Thu, 17 Dec 2026 08:54:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhW2wv7x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AD2A1F01565;
-	Thu, 17 Dec 2026 08:53:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797497647;
-	bh=YJ5xkpI7xF1mLv2/8UqlbSQc1stmu8zv+KK5J0+HnI0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UhW2wv7x0fz8yCAZrVVeANkIf2bR4Zax98MHuRrKIFFsE/NdOs4ny3MOqO+DEstMF
-	 Pgmnq3RX6PtuP2xHknvePZWOrun9ajqxRGVj2M7HzWJuCG0J3Njz7CX/0+LfoHoO0w
-	 gQz3tJTjJ+Ywq8AWssChAd6uzGFWS6xpAW9OQPmRT8G4VXHcL47p7FM060nWNzwZeA
-	 bvODBp97uA2dG6eLnaJ/NOXiVXjaiedQ831dXLVkP5f9ZgR/JIZyH81SN1CJJMqZ56
-	 c30Joo00yt45z17qTBY0hVFzYx5aGw9v1N5bFgnwJbR8IZPNSWfYnjwbVBhgRJe44u
-	 luOCk4MoLq3Kw==
-Date: Thu, 17 Dec 2026 09:53:50 +0100
-From: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Hongfu Li <lihongfu@kylinos.cn>,
-	Jinmeng Zhou <jinmengzhou22@gmail.com>,
-	Mina Almasry <almasrymina@google.com>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Naoya Horiguchi <nao.horiguchi@gmail.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Mel Gorman <mgorman@suse.de>, Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Andy Whitcroft <apw@canonical.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Andrea Arcangeli <aarcange@redhat.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
-	Guillaume Morin <guillaume@morinfr.org>,
-	Yang Shi <shy828301@gmail.com>,
-	James Houghton <jthoughton@google.com>,
-	Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Peter Xu <peterx@redhat.com>, Sasha Levin <sashal@kernel.org>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
-	Hongbo Li <lihongbo22@huawei.com>,
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Andi Kleen <ak@linux.intel.com>,
-	David Rientjes <rientjes@google.com>,
-	Joern Engel <joern@lazybastard.org>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-mm@kvack.org,
-	linux-doc@vger.kernel.org, Gerd Hoffmann <kraxel@redhat.com>,
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: Re: [PATCH v3 21/33] hugetlbfs: seal SHM_HUGETLB files against growth
-Message-ID: <ayOjHh1nQCVdbKVM@localhost.localdomain>
-References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
- <20261208-hugetlb_fixes_2-v3-21-c58829b0625c@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC8F606A32D;
+	Thu, 17 Dec 2026 08:58:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DC8F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 07f2ca00f9f811f19a56ed5b684f684d-20261217
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:d8caf51d-1c41-472d-b97e-4b0beab852ca,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:1bb75ed0dc6314a88f40a03a84968b04,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
+	M:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
+	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 07f2ca00f9f811f19a56ed5b684f684d-20261217
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1499503541; Thu, 17 Dec 2026 16:58:30 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	liubaolin@kylinos.cn,
+	zhongling0719@126.com,
+	Hongling Zeng <zenghongling@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v7 6/7] ntfs: read initialized_size under size_lock in the mmap prepare path
+Date: Thu, 17 Dec 2026 16:58:21 +0800
+Message-Id: <20261217085822.1713956-7-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261217085822.1713956-1-zenghongling@kylinos.cn>
+References: <20261217085822.1713956-1-zenghongling@kylinos.cn>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -106,53 +74,54 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-21-c58829b0625c@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 03:50:13PM +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> The size of a SysV shared memory segment is fixed at shmget(), and
-> do_shmat() relies on that by mapping i_size bytes of the backing file.
-> 
-> However, with SHM_HUGETLB, the hugetlbfs file can be grown through an
-> fd obtained from /proc/<pid>/map_files with ftruncate() or fallocate().
-> Also, remap_file_pages() with a pgoff beyond the segment can grow it,
-> because hugetlbfs_file_mmap() grows the file to the end of a writable
-> mapping:
-> 
->     shmget(key, 4M, SHM_HUGETLB)            i_size = 4M
->     addr = shmat(id, NULL, 0)
->     remap_file_pages(addr, 2M, 0, 6M >> PAGE_SHIFT, 0)
->                                             i_size = 8M
->     shmat(id, NULL, 0)                      maps 8M
-> 
-> Later calls to shmat() will map the bigger size.
-> 
-> Using /proc/<pid>/map_files requires CAP_CHECKPOINT_RESTORE, but
-> remap_file_pages() does not require any privileges, so we focus on the
-> latter.
-> 
-> Let's fix it by setting F_SEAL_GROW on the inode when creating it for a
-> segment. remap_file_pages() beyond the segment still succeeds, like for
-> shmem segments, but accessing pages there now correctly results in
-> SIGBUS.
-> 
-> This has low urgency, and likely nobody ever ran into this in practice.
-> Let's not CC stable.
-> 
-> Fixes: c8d78c1823f4 ("mm: replace remap_file_pages() syscall with emulation")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: adjust description ]
-> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+ntfs_file_mmap_prepare() reads ni->initialized_size without the
+size lock when deciding whether a shared writable mapping needs
+its initialized size extended before the faults start. The field
+is published under size_lock, so the read is a data race on the
+protocol the other readers follow: a stale low value causes a
+redundant call that __ntfs_extend_initialized_size() re-checks
+under the lock, and a stale high value skips the extension and
+leaves it to the write faults.
 
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+Take the snapshot under size_lock like the other readers.
 
+Fixes: 9c87959601e8 ("ntfs: update file operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
+---
+ fs/ntfs/file.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 8b948b946f61..b5b851b35364 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -1266,14 +1266,20 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
  
-
+ 	if (vma_desc_test_all(desc, VMA_SHARED_BIT, VMA_MAYWRITE_BIT)) {
+ 		struct inode *inode = file_inode(file);
++		struct ntfs_inode *ni = NTFS_I(inode);
+ 		loff_t from, to;
++		loff_t initialized_size;
++		unsigned long flags;
+ 		int err;
+ 
+ 		from = ((loff_t)desc->pgoff << PAGE_SHIFT);
+ 		to = min_t(loff_t, i_size_read(inode),
+ 			   from + desc->end - desc->start);
+ 
+-		if (NTFS_I(inode)->initialized_size < to) {
++		read_lock_irqsave(&ni->size_lock, flags);
++		initialized_size = ni->initialized_size;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++		if (initialized_size < to) {
+ 			err = ntfs_extend_initialized_size(inode, to, to);
+ 			if (err)
+ 				return err;
 -- 
-Oscar Salvador
-SUSE Labs
+2.25.1
+
