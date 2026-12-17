@@ -1,107 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523585;
-	b=FfSXGYs4dcMayWNcC6N2kVzk10X/c6pm4kk/C0moq/wfBzgZAIMZGn1W1IBbI4CuSoWh
-	 SqIWCL5akRkTUIxBpWpXCw9rBvZYGrrBxWnkb5FMATFhR5UrYfCdhI7kwH3Ml7CQq8bNx
-	 8o0VVgYlyu3j2e9+GtNPhPqTj3HXZ0Pyhn0PxzTfITo3l7xIJwYq7TD1xMHFuw6OfiEzL
-	 aizbAxNQFH5OtfZmi0JkLDUw6n0uoSWeioto4iEY4xYUgs/90mxl9lXnJi9LLpN9qaP+k
-	 jUSXMcFE3zQWzesYPVZfcwEDgdiDBFKwm7gmJFBRDaZ5ao9vTGgGhYisXR/3ityxVgA==
+	t=1797524018;
+	b=l7UavUBIoChZdB/iIZMxYQFA3ntvpGsYxrD02hcf0bJGC/SS7sUUrgW1VGWAi44r6wO8
+	 i/bXH9NcckWrNnX9orz7QSKnaVRsyG4tgiwme6WT+sB6tpDXMPSmjZGA0oOCcs6PXODp6
+	 7Aadk8Cw4DSO9Uvx+HkgbvFrA+k59XljIBqStpsPYLpMX3tvZRPz1VOz6oFI8RzC9XkcG
+	 950B/JHASbtpqFXIbmHOomwggaG8nYnjX90gizdfkZKuJH4KB5YcLrr0c4Ul7AstK83iP
+	 fkZjyJ5hWONO6+FSvcrZuV40ZPFOBZ0dENRVR5Ug3IBnMteQmE2MFShcabc+awdz5Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523585;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=1QbJMcihOwbI8EMOQhVemT5OvPvzD8VNDBEU9SUe8NA=;
-	b=Rl6O/FYd2GUJEj6bitdTt252ly6qPxy8sZSHqgzetnTqN0OC8gku7WwDqJqqKdHV5H3x
-	 I6MB8HB2yNLhKGFgOwLUFd/WhxPmGxSY4GFhodPYN1QWnkeM1Hvw+imCUds64LDUFKAjF
-	 xHYVVM/taoHqk5VuDpgS7y+KpmsSW9f2h/OK7yVBMadKv7rHUfFORa2XLeOwdm4hlj+BQ
-	 85tJB0xEXbW5wsDan58ro0m8zJzSJ2GaYjtzT6T2vtE8ieEYGwwhBDkFjdUBfzIAtFk3B
-	 5feM5vXEyFzNTMgj8K9saTorElJYdcQEBtX/aD1ID90wStSV1VFFQmewLDbFDK1WLwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524018;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=EMUBVisNC3lxct26rIpK9gbDXi9uNQ9C/yczePYxhhE=;
+	b=Z0WQetvXelXTrVeP0LtXgy6Q8iWVrlW0bGv8HAksUkzFfC0XJlvJS8JVZ+9owiUOka6g
+	 M2uAQYu5gN/nf7w+JhspO0QxsiR867NLfm1fOKiE9RQP4Wm0L8zPLH28SrgWblogYed6W
+	 +NjI5VKx+J90bE/kVHjRHrWRSxIl7b/NgMbFwAu1xE/C6bu9HIKNozQBwRcm+t1juBey8
+	 1h2eNBTCR9h/sy51NNlzyzaZyF8X1erPxkcPRLFbPgASsDLdWZWPtnO6mA0Rnq325ufxc
+	 9+LqTRvN2SzAmHkYRc7nZQ3JahSXDb+uBR4+uu1mlXwCCIZaIt3VS5Z4qPSDmhHF3oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vThlHOh1;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=23JvPxnm;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=EKh2JSb3;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=HCoIZB9C;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=J5xeSFdS;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SBcWBQ5x;
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E986B606C246;
-	Thu, 17 Dec 2026 16:06:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E986B606C246
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E73606A32E
+	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 16:13:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56E73606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vThlHOh1;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=23JvPxnm;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=EKh2JSb3;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=HCoIZB9C
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 1E18A22336;
-	Thu, 17 Dec 2026 16:06:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797523582; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1QbJMcihOwbI8EMOQhVemT5OvPvzD8VNDBEU9SUe8NA=;
-	b=vThlHOh1MC4bB3H9Ve/1X33hJuOfHvLivv9FarAS1QUTQJJkrsjCdva6MYJ6/5+AzJO57G
-	DOhxsUXDevNj9kd2HYF0gnaHyNUrMxTFmFQSJJqwXGHV/G5+jaVVOtEeFAHUcFu8LgH5nH
-	d7FaMqNObXKxKo7VMI0BfMC9GVbG7pQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797523582;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1QbJMcihOwbI8EMOQhVemT5OvPvzD8VNDBEU9SUe8NA=;
-	b=23JvPxnmI1cccO4vdJDyHO7qX3bhkcENKrUEn0IXeXjzSGuA/r0ZVu5uB3BUDQemqrHo3W
-	EAHVVzT4M2vwYaCg==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797523581; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1QbJMcihOwbI8EMOQhVemT5OvPvzD8VNDBEU9SUe8NA=;
-	b=EKh2JSb3Vep173+z2Ma6qQ8HJeEN6TEOpa4OTHMGPKj+fm9bwegW8neVGt6vueT2ouG+fm
-	Ull8d0D3frgqgxClXS5Qtsuf8fb4QHw683/0MpKAobp37des0BU1FTS1bQz4GYwytPgoiH
-	DH1dIVnH7guPb/K6a0LvDZhCCCP1AXs=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797523581;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1QbJMcihOwbI8EMOQhVemT5OvPvzD8VNDBEU9SUe8NA=;
-	b=HCoIZB9CEif90aOxj/94M2SNiH0P+svFCCHttmpzXmMXKfQi69BzSlzIS+929Kz+cYON2/
-	8HDHCLRysIJKJXAg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E0B6A13408;
-	Thu, 17 Dec 2026 16:06:20 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id dVYrNHwIJGuffgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Thu, 17 Dec 2026 16:06:20 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 7DD84190998; Thu, 17 Dec 2026 17:06:20 +0100 (CET)
-Date: Thu, 17 Dec 2026 17:06:20 +0100
-From: Jan Kara <jack@suse.cz>
-To: Kerem KIRMACI <kerem300yt@gmail.com>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, syzbot+fcf9c67a6e09a80570cc@syzkaller.appspotmail.com
-Subject: Re: [PATCH v2] buffer: annotate concurrent bh->b_mmb accesses for
- KCSAN
-Message-ID: <nvrn7h474dxfubpapw2ukvyybb7tyr3loevsfiehwerraxbyyl@lez6aypiulu5>
-References: <20261217085119.317654-1-kerem300yt@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=J5xeSFdS;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SBcWBQ5x
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id D51A41300189
+	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 11:13:37 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 11:13:37 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797524015;
+	 x=1797527615; bh=EMUBVisNC3lxct26rIpK9gbDXi9uNQ9C/yczePYxhhE=; b=
+	J5xeSFdSIwbg1+gAnwHk5EGgls1Y3p4nuhyFxFjiBeoArFARjduVioGNoizxJb2O
+	6vwnH0CGcg5miOfG2DF54K751M0uYDgG4Ktx6OIYxArldNN3aApnPlDBvb0leaIb
+	36VEt88osS875c/C6HveEMynSYPXUzqi6CIsr2Taz82U8kd+S3Ix/6Lw2QOQPg8u
+	lN/skcQAyiWRyM8IvYfV1pxIaLKhyeIdCdAMdE8VuIHL4yXTq0rUpEAuzBJYiuzF
+	UYDsYRLEBGWdq2XqQ5rWsXfLyn3rxM5vMgj4wd/Ab45JuJCmqx1+mOJ07EPnBTUC
+	8lvRktZpjD1pxo7WymMIBw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797524015; x=
+	1797527615; bh=EMUBVisNC3lxct26rIpK9gbDXi9uNQ9C/yczePYxhhE=; b=S
+	BcWBQ5xa8vXtCwksN4ZBfM7V8ANJbILSjGHX5bb36TeiJOhSEVRwpleOu4JfFvPR
+	kKH+qK0AlnaSYpUkzc7thCFxeRbxSlnIkFnMsHOWAFZ6+4jX2tJYauciWKakiz61
+	UARkIX5/5D1mwG5dh78ruucNpez1GHGt+Ml3swHPdbueTL0DnqJ/dPtWzh2alv3c
+	8rVuNx9xT+g2s4kV9XgLwxVw4SJQwiOEIxDsJpV+0ObEw2DtEEHJiTIBjajqCsqr
+	9+DwjF5y5shmlIsc8Y1bhjnPRGm99ZZw9313nFnqIf2DLNQ7Bgi6g8osZ6fOFgBz
+	rig7KpQhpBS9SJyJgxtVw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797524015; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:hVSFu26JZCZ5NtIjNEyqzTioVSm7s0M8nPS5Rh5J4TnUNUv
+	KBAcoSEkRzSh46Pzo3OepNZiN5G6Quy70AZhgL97dEVe7ZwHi6J3+AoH9W7jNyYv
+	S78NywKawvyFoLcc33ufze/HT8UHSJxOWowAE4s8NbKRaSFL42gUocx4UDFXO3XP
+	P569hrEOziM6ceKYYeMZfyYoYnpgkzsOk7SG0HYAi99+uEb/bj9H1BKlOJ4Fw3Pi
+	DFJEP5fMsA5vORO7re+UaKqC2014rNJtmqOVEazUk9LHSQWA5QgncY2Q7H6QTZ07
+	V3dwIXgDXczYSFgZICli/gFZe2qBFdeTJeRrRCA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ORrQXYwFtc2K75WAtuW1ksahcFI3kPG3vzEuIBGsa8g=:74Meq7UyOH1sKje0anPuKI9KAKZpFnD4iJoWzO3xBI8=;
+X-ME-Sender: <xms:Lwoka25_hHLsboL6vxWl8SYbP3bGh6N8YOy0hCxEFJM_vwsWrSYQeg>
+    <xme:Lwoka6vp3YXCuZOl37QQQJd0eGDvRFP3zCoNQXF1IvCVer17L6nl3oa4tzsLW5rV_
+    GeCmVu3mRPfoVCElmgoQQm7amdMardMdTqWpmG7IBzUqRor-Rp9s-JOfA>
+X-ME-Proxy-Cause: dmFkZTGvKY1twps3BLgmSRU0An5lxpdYRLZ1979nnrjkkH7XI45Nq6y0MWSCtIxW6f2KYv
+    7Vpm1lJ9o/laWuI6OzgBGuafQdMxSXKysYVlbUOzyfOmiEx8rGc+Pw/qB+u8ZOKrewhnRa
+    5Nr01tw0y/gQ+RlktXDMgdPktGQ/7JfWFRHKGAC/L+wEKywp0HBglrsnRVo0AMxsgXov+J
+    O+nrUnsXD/lS+oGx6lvMEP1rYl2VA9+f0V/cgxTuCmN3I34igo6zDwpVzvEWmy9D0jeJoi
+    9yA0zNrQLTjNh2Rt4yp5ekvOoxcUMy3S7Ctt+YLcUfJGHaXuXED7gWAikbQnV5p8O4oZSp
+    au2SdJ/KUcA+0JByHvdZRLUkQgqauCzR+EsNQV/1V9VPskXj+CZd/IdX1T6Cz/RN5xPlKc
+    QcY/SVt56CEhPRZdqUiI/kBRscOx/cmxs8jkbD/FKWyhkDrqrnvznkffonYJ/466siH15u
+    QbG0YTN50a0GDOseItLgG3ure6A85htfDQJro7mgK2wyfTuvlDf7ISG7nuATucR6trFgkZ
+    86aFUhl41ESDOclk0n892aSL5uQcn/Q2nC+AG6Xoa0uWPqNYM9nSdzI+e/gs7zdC8rqDdE
+    RgRmqjJ6n6nI5Xr9E45anf1EmWT7vx+mpXBcEIqukN7A0Xc5HJoJX+/S03DA
+X-ME-Proxy: <xmx:Lwokax1tVd2UqFzfT0jmdpn9riVlxTNEv_EdxoDeVaJ8peT5kcx0rQ>
+    <xmx:Lwoka9TKo-qQREXK1Zap9W3hbJkJzNAXYSjuCnXpitXQ8brDSdOcmQ>
+    <xmx:Lwoka1Rc0gJgSt-OiZ6FG4N6zDimuHPZHXiT-hgwblu0z0Evc-QOQQ>
+    <xmx:Lwoka-UGE8YNWTovx3qiWzL5KGa5NTaJUYeyZ0ZZ4wVkIi0qVuKDUw>
+    <xmx:LwokayXPK34obbp2jd0dJ2hYyo1YvR3cX_cy-PbptZP6ns7IZnUaJmZV>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id B06BAB6006F; Thu, 17 Dec 2026 11:13:35 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -111,156 +115,60 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217085119.317654-1-kerem300yt@gmail.com>
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MISSING_XM_UA(0.00)[];
-	TAGGED_RCPT(0.00)[fcf9c67a6e09a80570cc];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_TO(0.00)[gmail.com];
-	RCVD_COUNT_THREE(0.00)[3];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[appspotmail.com:email,suse.cz:email,syzkaller.appspot.com:url,suse.com:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -11.30
-X-Spam-Flag: NO
-X-Spam-Level: 
+X-ThreadId: A9ZMF3vZ4Uro
+Date: Thu, 17 Dec 2026 11:13:15 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Miklos Szeredi" <miklos@szeredi.hu>,
+ "Amir Goldstein" <amir73il@gmail.com>,
+ "Christian Brauner" <brauner@kernel.org>
+Cc: "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
+ "Christoph Hellwig" <hch@infradead.org>, "Chris Mason" <mason@kernel.org>,
+ "Chengguang Xu" <cgxu519@mykernel.net>,
+ "OGAWA Hirofumi" <hirofumi@mail.parknet.co.jp>,
+ linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <20261211-b4-ovl-containerized-sync-v8-1-38df60ef4bec@bacik.io>
+In-Reply-To: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
+References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
+Subject: [PATCH v8 1/9] ovl: fail syncfs() if an error made upper fs read-only
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Thu 17-12-26 11:51:19, Kerem KIRMACI wrote:
-> Syzbot reported a KCSAN data race on bh->b_mmb between mmb_sync()
-> (calling __remove_assoc_queue()) and mmb_mark_buffer_dirty():
-> 
->   BUG: KCSAN: data-race in mmb_mark_buffer_dirty / mmb_sync
-> 
->   write to 0xffff888105e1c350 of 8 bytes by task 3644 on cpu 0:
->    __remove_assoc_queue fs/buffer.c:473 [inline]
->    mmb_sync+0x14d/0x5f0 fs/buffer.c:544
->    fat_file_fsync+0xa0/0x100 fs/fat/file.c:197
-> 
->   read to 0xffff888105e1c350 of 8 bytes by task 3643 on cpu 1:
->    mmb_mark_buffer_dirty+0x2d/0x140 fs/buffer.c:625
->    fat12_ent_put+0x118/0x180 fs/fat/fatent.c:173
-> 
->   value changed: 0xffff8881181c8f18 -> 0x0000000000000000
-> 
-> A similar race also occurs between mmb_mark_buffer_dirty()'s lockless
-> check of bh->b_mmb and a concurrent cmpxchg(&bh->b_mmb, NULL, mmb) from
-> another task calling mmb_mark_buffer_dirty().
-> 
-> While remove_assoc_queue() and mark_buffer_write_io_error() already use
-> READ_ONCE(bh->b_mmb) when reading bh->b_mmb locklessly, plain reads
-> remain in mmb_mark_buffer_dirty() and remove_assoc_queue(), and plain
-> writes remain in __remove_assoc_queue() and mmb_sync().
-> 
-> Use WRITE_ONCE() when updating bh->b_mmb in __remove_assoc_queue() and
-> mmb_sync(), READ_ONCE() for the recheck in remove_assoc_queue(), and
-> data_race() for the lockless boolean checks in remove_assoc_queue() and
-> mmb_mark_buffer_dirty() whose values are not used again.
-> 
-> Reported-by: syzbot+fcf9c67a6e09a80570cc@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=fcf9c67a6e09a80570cc
-> Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
+syncfs() on an overlay returns 0 without writing anything once an error has
+made the upper filesystem read-only.  With an ext4 upper, dirty data and a
+write to trigger_fs_error, syncfs() returns:
 
-Looks good. Feel free to add:
+                    on ext4    on the overlay
+    v7.4-rc1        EROFS      EROFS
+    now             EROFS      0
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+In the generic emergency read-only state, which ext4 uses since commit
+0f366307f44b ("ext4: use the generic emergency read-only state"),
+sync_filesystem() returns 0 instead of calling ->sync_fs().  syncfs() turns
+that into EROFS, but only checks the superblock that it was called on.
 
-								Honza
+Fix by making the same check on the upper superblock in ovl_sync_fs(),
+which still lets a read-only remount of the overlay succeed.
 
-> ---
-> Changes in v2:
-> - Use data_race() instead of READ_ONCE() for the lockless boolean checks
->   in remove_assoc_queue() and mmb_mark_buffer_dirty(), as suggested by
->   Jan Kara.
-> - Add a brief comment explaining the data_race() check in
->   mmb_mark_buffer_dirty().
-> v1: https://lore.kernel.org/all/20261214183131.1314-1-kerem300yt@gmail.com/
-> 
-> Reproduced locally on linux-next (b9e6e5246) in QEMU/KVM (-smp 4) with
-> CONFIG_KCSAN=y using the syzbot C reproducer (3 rounds x 5s):
-> - Before fix: 24x KCSAN data-race in mmb_mark_buffer_dirty / mmb_sync
->   and 1x in mmb_mark_buffer_dirty / mmb_mark_buffer_dirty.
-> - After v2:   0 mmb_* / remove_assoc_queue KCSAN data-race reports across
->   all 3 rounds.
-> 
->  fs/buffer.c | 13 +++++++------
->  1 file changed, 7 insertions(+), 6 deletions(-)
-> 
-> diff --git a/fs/buffer.c b/fs/buffer.c
-> index 5b8d488a2..d5555e6cc 100644
-> --- a/fs/buffer.c
-> +++ b/fs/buffer.c
-> @@ -469,7 +469,7 @@ static void __remove_assoc_queue(struct mapping_metadata_bhs *mmb,
->  	lockdep_assert_held(&mmb->lock);
->  	list_del_init(&bh->b_assoc_buffers);
->  	WARN_ON(!bh->b_mmb);
-> -	bh->b_mmb = NULL;
-> +	WRITE_ONCE(bh->b_mmb, NULL);
->  }
->  
->  static void remove_assoc_queue(struct buffer_head *bh)
-> @@ -484,12 +484,12 @@ static void remove_assoc_queue(struct buffer_head *bh)
->  	 * opportunistically acquire the lock and then recheck the bh
->  	 * didn't move under us.
->  	 */
-> -	while (bh->b_mmb) {
-> +	while (data_race(bh->b_mmb)) {
->  		rcu_read_lock();
->  		mmb = READ_ONCE(bh->b_mmb);
->  		if (mmb) {
->  			spin_lock(&mmb->lock);
-> -			if (bh->b_mmb == mmb)
-> +			if (READ_ONCE(bh->b_mmb) == mmb)
->  				__remove_assoc_queue(mmb, bh);
->  			spin_unlock(&mmb->lock);
->  		}
-> @@ -546,7 +546,7 @@ int mmb_sync(struct mapping_metadata_bhs *mmb)
->  		smp_mb();
->  		if (buffer_dirty(bh) || buffer_locked(bh)) {
->  			list_add(&bh->b_assoc_buffers, &tmp);
-> -			bh->b_mmb = mmb;
-> +			WRITE_ONCE(bh->b_mmb, mmb);
->  			if (buffer_dirty(bh)) {
->  				get_bh(bh);
->  				spin_unlock(&mmb->lock);
-> @@ -584,7 +584,7 @@ int mmb_sync(struct mapping_metadata_bhs *mmb)
->  		smp_mb();
->  		if (buffer_dirty(bh)) {
->  			list_add(&bh->b_assoc_buffers, &mmb->list);
-> -			bh->b_mmb = mmb;
-> +			WRITE_ONCE(bh->b_mmb, mmb);
->  		}
->  		spin_unlock(&mmb->lock);
->  		wait_on_buffer(bh);
-> @@ -632,7 +632,8 @@ void mmb_mark_buffer_dirty(struct buffer_head *bh,
->  	struct inode *inode = mmb->mapping->host;
->  
->  	mark_buffer_dirty(bh);
-> -	if (!bh->b_mmb) {
-> +	/* Lockless check; races are resolved under mmb->lock via cmpxchg(). */
-> +	if (!data_race(bh->b_mmb)) {
->  		spin_lock(&mmb->lock);
->  		/*
->  		 * For a corrupted filesystem with multiply claimed blocks this
-> -- 
-> 2.53.0.windows.1
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Fixes: 0f366307f44b ("ext4: use the generic emergency read-only state")
+Signed-off-by: Josef Bacik <josef@bacik.io>
+---
+ fs/overlayfs/super.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+index 7268391894c29..1a5efb2d07800 100644
+--- a/fs/overlayfs/super.c
++++ b/fs/overlayfs/super.c
+@@ -286,6 +286,10 @@ static int ovl_sync_fs(struct super_block *sb, int wait)
+ 	ret = sync_filesystem(upper_sb);
+ 	up_read(&upper_sb->s_umount);
+ 
++	/* syncfs(2) only checks the superblock of the overlay for this */
++	if (!ret && sb_emergency_ro(upper_sb))
++		ret = -EROFS;
++
+ 	return ret;
+ }
+ 
+
