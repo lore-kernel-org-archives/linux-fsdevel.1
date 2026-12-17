@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797484403;
-	b=ETSUcCnGoB3KSDigjXwL3Lr8SnEP/hb3ewQD9T9DU1dnJw7Dynry2hHA3HS1pYPg7Z1Q
-	 azUVNJRc4W3XGRAJID5bCOs/ONG35TlT5NdaFz5lJYLrIuMPgUnaab6CppzuiCGfqIbU2
-	 2apmJwduUjBhgmY4EzD9G30xkheJwKi6aPeKokjpIP85+joDKzin4PtCv+q2bQaN5gDMv
-	 9QEcEbYLQC9T5pDo1jEJJXlLc3kRdIHUDK72uIlqkuCsCLKDkSLYoMiDMMyEINZT+P4E6
-	 //dmLYMO9535IGNohNaEFnobl/CXGMRRLwOrHLnVCvMTDdcq6QWQZdXq9pMIeaneK7w==
+	t=1797485251;
+	b=Un6LkHtdujzay47SMCpZd6Plrn8D7rjPSP0+kCCFU7kwJxdSTbN9/+01HeNInKF1D9Ac
+	 LVbiRTLhEiPaYMhVYiqDrXpRkokO/1wmCdTd9UJ7xJLf2VocG9bz2p4YYmKkuE+svj3AP
+	 o9/u3CL7PEbtALtVr4ZUhKa2PJqpj5fUqQMjHFZN4aCY9zyvkyOhcgCbiN+C1itOa5i2s
+	 oITx9gJgH2uKyKeIZ4LM3DXUPeC3sv1vq18Gpurj/tW0WM7/hBbqMqM66ttzbuOoQ4dLa
+	 8LWPj+RGwnzsjCO+HOwrZ6kuX3he0QrKkoq7O3kBeuUeg7//hnh66roo0uWgpY1MfGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797484403;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797485251;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
 	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=yFzVu7c2F1kqMEdV+yyhRZYy9b40plvcnh8TvwybuCg=;
-	b=dTeJBO+qmJziMamjlZNiIoHwgfKPARKrEjAIcjEBAujKKkAmSZccQfu0HxOqnB88KkDM
-	 PC/rqrOoga0TqjXwIoXEWc7xzI765W5sCRdx30qe8MYHbjXMqR0rWrsqx53w14n635fZx
-	 +/fovif0XfSfsUCC5p8ciUL8FPv6FDypZ0owkmxwxcICooTGRntj5SqBT2uA73KDuXGU+
-	 H3p0hiIJeYTIKcDzHIko99rzzEmfwaNSNT4V0+9XWdEgFe4H2w7PtO+OZxxKCCp0wU2ha
-	 5Gg0DqtZZQqFiNtGJ8uuRg7suj7AZa2BjW/02zfleKeOJKw/rhMqh4QL/3fVu1XwAkw==
+	bh=6N3eHfZtoAYOMzvwwLi1H6Bk7Wp6Lrer1Pdk0ZFgePc=;
+	b=Q58ZXrc0s1MFLxaNwvRs6mPhGgqsDT/WKbhZC2KHT2GakVDd2XoSEC0cv2BW6H2WG82y
+	 NUAeAYyU0UQEXgvhAQwZNgVj+HqWBpbAUI/y14BCKze+J+kKLhXX5Ps5VHVZSTs8WJ9Sw
+	 TQuYD/CulKbxFP/RsqkTf35bXcFJlNxYhv2IlIjXmBoE1JpkSN9/u2tsw9z1EaWJ13CFg
+	 4XGlSspgA4inNwVCXj2CaXHWvZMARBaKhZJoFy/cD7zsshL3Zw6HIFHNMt1+ZtE7RReAc
+	 pB08TnwRxYbZ1OD9VPPt6+M7Y49Kx9uFygK1GwFF3Sgef4wLk61O3Fi3XSrniKGIgWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b="UgBPG/4H";
-	arc=none smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=OzwCPLoS;
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717A1606A321
-	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 05:13:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 717A1606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51901606A320
+	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 05:27:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51901606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=UgBPG/4H
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55eb0cae896so4043141cf.3
-        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 21:13:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=OzwCPLoS
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94c95320a9fso50168385a.3
+        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 21:27:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797484402; x=1798089202; darn=vger.kernel.org;
+        d=gourry.net; s=google; t=1797485249; x=1798090049; darn=vger.kernel.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=yFzVu7c2F1kqMEdV+yyhRZYy9b40plvcnh8TvwybuCg=;
-        b=UgBPG/4HKMB62smoHQloP2lOwQpIMPo+OFFCeAUR7p7h6JJDPj/AlDRjD5pGI7xisQ
-         bkDaud7V5HGLrKYcAuAUU2ByHXoAtNAbvtv9gIFgDGymmm/g4q4mZNNQZQYp4kK3knN+
-         rJl5Y9Cgv1FE9vjdwprjEysE4nGGrnSRCZOkOaPlgiz3Nh38bxyb1KMl3So9THD+u3VP
-         kbOdCiPSp3hFtRmHmSOyuvnmqlO06bNB4Lf0diKfYoAQcUaB8RWDiTCCItkfp6rNUT0z
-         ifgXWrPg4sajxVAO/xBII8ATAOL6pCZtBH/vRS6SH7HwMd3nYyhbiSGm1L8QxzO/Y3+d
-         K0nA==
+        bh=6N3eHfZtoAYOMzvwwLi1H6Bk7Wp6Lrer1Pdk0ZFgePc=;
+        b=OzwCPLoSPRHvDMZ1Q+LeIbMxJImo8SbhYn9qBmO2DC8OcahOoyrZxI57NgtTbG6a5r
+         LIjp73GExKCFFgsPFiUTcL3Q7zmJkaLmeCUHrc06603RH5wAql1Pl2B40HPBbpBhp/En
+         Pfvc/yINg3J1NOAusBmujKOWkwVXz+oFhGEcdFbPN7fhGyUpDx6v0Dr1NZT+0a8nDol7
+         ww8J5PJILSp/Kr44lnSAq1gpuSBKbiES+wxU8Uq/4VtyWLDHbDPgnaqlxeLlch8iW0X5
+         jvrdiIRHkVqt/eOenkYdZzfxuqyr2rl1FisAZgSLj7L33b+cMK+0CQXOc9Xn2VlSLI/7
+         7LUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797484402; x=1798089202;
+        d=1e100.net; s=20260707; t=1797485249; x=1798090049;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yFzVu7c2F1kqMEdV+yyhRZYy9b40plvcnh8TvwybuCg=;
-        b=xVtqzu9BeNTExbWTyLJX1ZVgeUQRrcLADH0UDEUUEQGJAf86yBNXf4yYIiTGDaCiE/
-         0tdQ4pbbyExUMfMpqiophdNKolG1FpVET44AeUiQAgnB3tcLmX+odNqvujqxjVVX8oCa
-         9X2jNMcqa92V582ZUyoVVI2N8RSs69nPZQjaxVPuSPFIy1YuEGgVqTZW5ckyqbEE6RWK
-         LpWjb8HNjB+Us1f2K7hxT4jcIeXJjW/E22n3l/J6AkEokd3iViBmsE0YYKIPQm3GnqLA
-         IuDTqNKNr2aRSHYYSdwtOhILPLjiGx2mdy+k5dRc+2kXfySJpo8thaUoYk+pgu2bDlfd
-         4b2g==
-X-Forwarded-Encrypted: i=1; AL+hErEMylmAGMHG7aNsISNuRu3fHDTvhfmV8BrQ+w4moQKIDAYxKo8Jy/aOVlK4Ny4QnfT4ZfpMfOOFhyaGUTe+@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0dridsaKG8DR0r/LVN5mHPuz5xss9/J+Mx256T8LjtYoRc+Xq
-	R7MmkkjipZa2v9UeHX83fBRObl3xVMB5UGYHk/F/O4CxfbUZ2v5KVfnh6BlWiO+mnE8=
-X-Gm-Gg: AZFdTZeO1deeyHPgJr3qznrXyPA3+OU40mvV9H7laYkmBJemvJinT8/38xh6j86gTks
-	NmVdRPoBQ59Asx4J3xZNFq6s/iTlRn4ivauwp0Fl04KA0xYUa2rsTzqpS3yvmgQbbjU4mLqzA+L
-	uzmouScqukgpkghd/naHmrXeXRxUElSeBmoeeWDR/w58d4eHx7R10U4jrt5YiTeSnft8Vv/9jsl
-	TudMojJaWOb2tImh80wIBEDRl0cwetS6yboIPDfkkviLgMMj4ZGu/+uBtidqQOXKacMaKLnvGc8
-	pwGmVSaReDJoHJ2H1I2LYhoKQf9iNOIvmreq/orq7aEyV7uRpXA5agrnFsibpj6YuJMgfn39gE/
-	AhERM6NKmcDSXP6zOoJ5EVBe5pF8tcaTYheGHO+O2ScaWIyo39j81u/z03t9axogBmYpXwMTM3w
-	WyrghVknGB4vLZ/xgLGWEt9D9VstEe0vbZLImX1H2VV+Qs5CL1SRxcMXt+AWS0yUJgd5iZkEZnM
-	6NeMIWqdhK1IkESkzJbyEIXQH1yWYp99zhKgfHVq2OE+veg9a/26YE5G4kUkQcYKG+cMtHp5XM6
-	1UDa+f68xHnoNMjI3ID5L+z422b90feXeAO24fAEq0XrZdEMhsjRfWP3F98EtaK1/PsB5O7aoLf
-	/vwrYzDgroeOw60KhqdFAaNzvYHoJFHAVepvMtQwnXflnrOA0
-X-Received: by 2002:a05:622a:1a95:b0:560:2999:ed49 with SMTP id d75a77b69052e-56050acb4b7mr8490871cf.38.1797484402437;
-        Wed, 16 Dec 2026 21:13:22 -0800 (PST)
+        bh=6N3eHfZtoAYOMzvwwLi1H6Bk7Wp6Lrer1Pdk0ZFgePc=;
+        b=dvG2YHjS5S0gRH7+fuMLjWEQWTtwldte5jimX4ES7hQdkqF3xoGk7RZ5kiPtJ7/CRf
+         zKVZnqO6YbL3ETGuRghnYTAUFlyZghASl8+rJVRCfrRWWQnqXfRw46rmEFngPQvKjepc
+         DvQ1JK0l7FSpQ4wWFCeqQJ6+eZu926doMlOwP//TzgOAnoKcsu7lWTZvSV8R48It9yqw
+         /WWCEjJ3Jr2TZ27F51/wgrwgav+jgvZxska0ZE7KPAUqljuAI/ipAwo9Ap4MgHwelhva
+         K+Ni/nb6tJ9IVPeyOq1dK+Jw7ACJV+fxcIwEamf+9V8mafJ8gm0AmlFePQR+fN+33gh8
+         ctmQ==
+X-Forwarded-Encrypted: i=1; AL+hErGWIvXV8jI/ryzoNl7Cq4Cr3KZnG0XH89lXL7vAn0753i4RNZNVtJszbNIyVqRP/At12Cap1/xh5TRfNgMI@vger.kernel.org
+X-Gm-Message-State: AB4q+uEwX/8azL69n38AD22aCHqeHfH6AKr4Kcn8vFBUT3SgLSEOZoJq
+	lT6xCSsDLbxoRENOBwhVj6VNWdMf06X6q1KLV/WUqqWEP7rOZ2SJmaZx0x/Z/WI84EI=
+X-Gm-Gg: AZFdTZd0gezbS9fCEoOGtfXgb3uATToWLUUGG+GdRuaVthxo167Iw2Un4gQqjGBKwtY
+	PPtibGC7Oy+rkhlvJHw8cgb4tsvMS1XxWR+kts6oeWH33BgfyHoq4kX01kCZM4VPCN0fawnonA4
+	I5qFK29gKFrtphIu2GO73s4EUrlMdjDKzXY8XTzv1g2egEztKvtPOWTbmMZc6id9aIbtWV+hhd5
+	DmXnkX4kON8MTZZE72aorfIMy5fTgCvh6L2jrcXIY3rzVYOghqDkss0FzstuRjKTKxzDgYxIBxz
+	6bGT0LM8Jy+dqN5y2uucbP7RujeMBBroXxMplN9uZtICYtHUVUpFs2Zhk0BWfFwND4xZf3k8i4l
+	BS+Clqc/lgv+MFOJ1s6Z+Mr8IN+CzzixBi3ctsPnVvMwzYvVaGdRxZ/z31zV1Yb5HFXx5V5+n22
+	y/h1iVFWf3xzF0q+E+YSNQr8J5Q1E8MH6VSz5hYAjq7R2eTZQj1IHNAAbE7TPmpBp1ml0u8j8iN
+	YwYNzQrqYrQIScPRz1LJFpYKAsf0dtqEXlR7Kf63Ufs9gRdiFplLpZO1U5c4CCtNRf7LKdnxjDE
+	vP4qd/BjyqE85DNQmwc8+YtNPg0Nj3MM7RHE2KDN0PA/BpzrFSsBuIAMCCVQHiTMP8o96il0Qaj
+	mpbk8y7Te6EzwazkBytwbk+/PUzEeAdt09M+v78riDJNfFnj7
+X-Received: by 2002:a05:620a:2888:b0:93e:9292:1b96 with SMTP id af79cd13be357-94f0f3281d3mr134864085a.3.1797485249286;
+        Wed, 16 Dec 2026 21:27:29 -0800 (PST)
 Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9244fc4d319sm10673036d6.37.2026.12.16.21.13.21
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357fd3c9sm35661856d6.22.2026.12.16.21.27.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 21:13:22 -0800 (PST)
+        Wed, 16 Dec 2026 21:27:28 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -91,8 +91,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 27/28] mm/migrate: reject move_pages() of more than
- INT_MAX pages
+Subject: Re: [PATCH 09/28] mm/ksm: don't merge a migrated KSM folio into
+ another KSM folio
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -129,35 +129,114 @@ Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
  Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, 
  linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
-In-Reply-To: <20261216-fixes_core_4-v1-27-294d43c772ab@kernel.org>
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+In-Reply-To: <20261216-fixes_core_4-v1-9-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-27-294d43c772ab@kernel.org>
-Date: Thu, 17 Dec 2026 00:13:20 -0500
-Message-Id: <179748440089.2329398.10969677620995808648.b4-reply@b4>
+ <20261216-fixes_core_4-v1-9-294d43c772ab@kernel.org>
+Date: Thu, 17 Dec 2026 00:27:27 -0500
+Message-Id: <179748524767.2329398.3161392343075495502.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
 On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
-> move_pages(2) accepts nr_pages as unsigned long, but do_pages_move() uses
-> int for the page indices and for the number of non-migrated pages.
+> With merge_across_nodes disabled, stable_tree_search() inserts the stable
+> node of a KSM folio that was migrated to another NUMA node into the
+> stable tree of the new node.
 > 
-> However, we never check nr_pages. Consequently, with nr_pages > INT_MAX,
-> move_pages(2) can return bogus values without updating the status array.
+> If it finds an identical KSM folio and the migrated folio is mapped at
+> most once, it returns that KSM folio, so the caller will try merging
+> the migrated folio into it.
 > 
-> As we only access user memory through get_user() and put_user(), this
-> only causes trouble for the caller.
+> However, that never worked as intended: try_to_merge_one_page() always
+> fails for a KSM folio, because it has no anon_vma. While that wouldn't
+> be the end of the world, cmp_and_merge_page() already removed the rmap_item
+> from our stable node.
 > 
-> Let's fix it by failing with -E2BIG for nr_pages > INT_MAX when moving
-> pages, as documented in the man page.
+> Consequently, the folio stays mapped without the stable node tracking
+> it, so rmap walks no longer find the mapping; it can no longer get
+> reclaimed, migrated, ... Further, the KSM statistics will be imprecise.
 > 
-> This has low urgency, as it requires an absurd nr_pages. No need to CC
-> stable.
+> Reproduce in a VM with two NUMA nodes: merge two identical folios on node
+> 0 and two on node 1, zap one of the mappings on node 1 and migrate the
+> remaining folio (mapcount == 1) from node 1 to node 0. After ksmd scanned
+> it, pages_shared drops from 2 to 1 and migrating the folio back to node 1
+> fails.
 > 
-> Fixes: a49bd4d71637 ("mm, numa: rework do_pages_move")
+> Let's fix it by always adding the stable node of a migrated KSM folio to
+> the chain, like we already do if it is mapped more than once.
+> 
+> This has low urgency, but let's CC stable.
+> 
+> Fixes: 4146d2d673e8 ("ksm: make !merge_across_nodes migration safe")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Cc: stable@vger.kernel.org
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+
+bit of cleanup below, but 
+
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+
+>  		else {
+>  			if (page_node) {
+... snip ...
+> -				if (folio_mapcount(folio) > 1)
+> -					goto chain_append;
+> +				goto chain_append;
+>  			}
+
+since `goto chain_append` is unconditional now, this kills two
+checks in the later `replace:` label.
+
+basically if you make it to replace: now, page_node is always
+NULL.  It's a bit non-obviously because of the out: guarding the exit
+
+tl;dr: i think you can delete more code here
+
+diff --git a/mm/ksm.c b/mm/ksm.c
+index d24b129932bf..3b211e58bba5 100644
+--- a/mm/ksm.c
++++ b/mm/ksm.c
+@@ -2004,36 +2004,12 @@ static struct folio *stable_tree_search(struct page *page)
+                VM_BUG_ON(is_stable_node_chain(stable_node_dup));
+                VM_BUG_ON(is_stable_node_dup(stable_node_dup));
+                /* there is no chain */
+-               if (page_node) {
+-                       VM_BUG_ON(page_node->head != &migrate_nodes);
+-                       list_del(&page_node->list);
+-                       DO_NUMA(page_node->nid = nid);
+-                       rb_replace_node(&stable_node_dup->node,
+-                                       &page_node->node,
+-                                       root);
+-                       if (is_page_sharing_candidate(page_node))
+-                               folio_get(folio);
+-                       else
+-                               folio = NULL;
+-               } else {
+-                       rb_erase(&stable_node_dup->node, root);
+-                       folio = NULL;
+-               }
++               rb_erase(&stable_node_dup->node, root);
++               folio = NULL;
+        } else {
+                VM_BUG_ON(!is_stable_node_chain(stable_node));
+                __stable_node_dup_del(stable_node_dup);
+-               if (page_node) {
+-                       VM_BUG_ON(page_node->head != &migrate_nodes);
+-                       list_del(&page_node->list);
+-                       DO_NUMA(page_node->nid = nid);
+-                       stable_node_chain_add_dup(page_node, stable_node);
+-                       if (is_page_sharing_candidate(page_node))
+-                               folio_get(folio);
+-                       else
+-                               folio = NULL;
+-               } else {
+-                       folio = NULL;
+-               }
++               folio = NULL;
+        }
+        stable_node_dup->head = &migrate_nodes;
+        list_add(&stable_node_dup->list, stable_node_dup->head);
 
 -- 
 Gregory Price (Meta) <gourry@gourry.net>
