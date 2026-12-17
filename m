@@ -1,57 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507947;
-	b=0zaTHaeQqPvn1xHf+X6O/8Jb4t0ibUeegh60gep1h8vsoqRfxZ9aevTSGYcYXEN0CzVi
-	 a122Wec590/RzP/rNbikgCKJRsZXej7EYaUkHT5AdzeVnKEJDKsR5EI80hvU/J6q96Izz
-	 nrkUaW6cY/GT2XXIO0YJN+CEqq6dIn0+9pBz22w7zOrkr0SpJYZ0F9cuXV5Gj85/2MSHv
-	 GyAYFIoi01hFUFPSHHgrBBdhMIIA2o32KiIPWqqvwpgaQRg74SJH1q3bo05Y2hbVaw/PK
-	 gS70vSuk8EmTDPwyDlX0tdNfR2P4TozSBx9+zzvjq+T16+Iq+t1DLV+24+wPz3a+HUg==
+	t=1797508928;
+	b=gIkBqnXkFLcY1ieapkbeHPZLZjftv/4vayVN3hMeGYVeoXdKYmh+UqiTgdjD6IXEGQyu
+	 wn5NV9PUxkmD5Tn4puceWYzkO2BhhjtNzL179yjnmEss2D/cjCB435WJ03WuzxS/Ugfvl
+	 8WhyWsU7ILxE0y4Ga9/+Z4OevnDMIPO4qJg6tK/ZNBCbdJjyt3xVcH+Ieb8lHP7zR4E/l
+	 wCBoMLNGDORcCSX+VGnS1Ur27VdRBwFgRvBjKjKylWLpA9mtAsv0aQ0pw703+QUzKtglR
+	 SbNcTucKjV4U24HqgOpMkbHzJ2mxhC6qGKKLRmeoxMk5i8fAjmf3n5m4Xmb4lHVyEjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507947;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=S+23DuAu+DXOrw0DTUI2B45KXY9Hcfhe/c3PokCjlBc=;
-	b=y+G+PW9g7bkUJU2XP4pNZkBlUYKu8vlDpHsto+3YwqyS3SU8HdaiDu4fZ2m6TXpuOR0H
-	 CxY3EASNYncJBHcdF8aYvePRkoT9x2Ys2Q4J4hPBUuwdyw4Xk7odKtT2gzczmHAVg0lly
-	 sBhB3fd0jqwfeQArrfurMKyemE+VVfAHVySelI16g6ilVreO6kS0MYTfXxe2SRbw94OS6
-	 TKHDGFDY9GM5QMya4wGTvrNDfjdCEVioRLjRNyFWRbWuXNp083Scy0dQ7c9e2PD3OSSq3
-	 bGEU1nSpKVx8KHLMiwynyNQdCPFEuoIxPdUHVl2sLV8XsjM5aga2M0lLbqbXjVjucWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797508928;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=ppKH1p486V6f9K7NWfWBDcCQKDgTI6xTZStex7HjUdk=;
+	b=4MvUhnU3yJpvtuN1TTD19xfT1F7GmNIxuuMLziynmi2Jx7oHglqC0HQRNuBXTmpIu+mf
+	 pxAY0y0QwE3LJsaoUeF5ExgFMuw9hNjQKKmGJ4XrZWYy27PfiLrELv3PCIa6Hfuv8OzQE
+	 mOTteo/JPuD390YxipTmt7PWDpj03hfudWVZ5nhEK0IJJasSC+jNaxKvAypLwOAolb+Vi
+	 Mmii3OrsGwblKxgDTMJCnkKaXSwseNxUPGnJLuNc1Vx/7ZBCSk+gdxDHRRZGKchT4BKiX
+	 mVQQOKWdUiKNVgRSAF+kukRuDxSFCbquXS6n2MwRnkmFwZwDlQ1bDXliOD54+5M2rJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c7Pl/2LK";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="v7Kyz/V5";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=PhP4P+pV;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3C1C606A31D;
-	Thu, 17 Dec 2026 11:45:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52055606A337;
+	Thu, 17 Dec 2026 12:02:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52055606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7Pl/2LK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BB2D1F00936;
-	Thu, 17 Dec 2026 11:45:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797507946;
-	bh=S+23DuAu+DXOrw0DTUI2B45KXY9Hcfhe/c3PokCjlBc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=c7Pl/2LKrOCiaaIsOhX88VfmbJ8BIQ0j5aABtdoDZHi0rbuyCV+GfSzm8PVH2iYD2
-	 DksM/cQCCEdScRjz/okAqL8VMF/s1s4HiC0pbHpwDcpNR62jck+AtiEqL+2HGN1bXw
-	 1Gp/lEiyFjHBbCM3D1KlKn7hBGNrPUBfDTsQFeq+XaCORH+q/FAvtIsOjY1qDe2VUf
-	 XoZSwbbNRUG0zf9c9gGjzkWgMg8+2gQkvA6hdzLCMWgb3APm/CoamnQLR+NwCP9Lj7
-	 EYWT5AzYUFiKerx7qp8R/tWijx0hIiqGrgjNwhvBOqgYL+lLL7wZyDOvSUk5MYI28T
-	 zS7m3Gwc8SeQA==
-Date: Thu, 17 Dec 2026 12:45:41 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Pavee <pavee.zheng@gmail.com>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Tejun Heo <tj@kernel.org>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Liz Fong-Jones <lizf@honeycomb.io>, linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] writeback: pin bdi in inode_switch_wbs_work_fn() for
- root wb
-Message-ID: <ayPGASnT_q_8MzVm@so61>
-References: <20261212-writeback-pin-bdi-root-wb-v1-1-7d677ac2f421@gmail.com>
- <20261216-unmoralisch-fehlalarm-hierbei-247a9f159fc9@brauner>
- <CA+razEM8aBaEDTk-rt9J3FCSkrV9gfHVNgMCxppiJkZtZBjaNw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=v7Kyz/V5;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=PhP4P+pV
+Date: Thu, 17 Dec 2026 13:02:03 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797508925;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ppKH1p486V6f9K7NWfWBDcCQKDgTI6xTZStex7HjUdk=;
+	b=v7Kyz/V5pRbeNwk2fsV2amyFoj3X9NM+hTyG2xyELqRL2lHoXokPM0WU9SY5nEJ6fS6WTS
+	NOGa9Ltmeuqh2zt+xkepyy3w6NTT1CyqseWAcm7UPK9J0L7VxdVYB1TRC3XCpQZ9Rcy3qg
+	6Nm335VqEH7Qyi+/Ty1qla6RfXYjyx3tMUJJIXA0+qz8bq00quBP/+1Hlmhvn8L22pump4
+	yrgUFr1uMELnI3r8x4NNgXvmCoG7+A+17dOxlAjDPZAPXrLFDI71erGN2uBLCkIg8RqbKa
+	rKPipWDWdDUDKQIDIfC3EPIADO/5I0bSB+CC2pCSwoWIS0SiDZzt7Sj9cO/6OA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797508925;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ppKH1p486V6f9K7NWfWBDcCQKDgTI6xTZStex7HjUdk=;
+	b=PhP4P+pVmj0mtozTjzlyk5ufqAYXS12LoAHXO4K3qebX7LazohsAnEIgcw1k88R+a/fs2L
+	WW5ecn0UT487cVCg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>,
+	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>,
+	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org,
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org,
+	linux-rt-devel@lists.linux.dev,
+	David Hildenbrand <david@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
+Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
+ locks
+Message-ID: <20261217120203.TVg4xz6O@linutronix.de>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
+ <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
+ <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
+ <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
+ <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
+ <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
+ <CAHk-=wiga0c0GSkx4ZEGN86BT=aE-83K9Pyy+u-==MavJuhPtQ@mail.gmail.com>
+ <20261215-degradieren-barrikaden-beflissen-1e23cab20140@brauner>
+ <20261216-verbal-kakao-unbefangen-d31537778a62@brauner>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -63,15 +92,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CA+razEM8aBaEDTk-rt9J3FCSkrV9gfHVNgMCxppiJkZtZBjaNw@mail.gmail.com>
+In-Reply-To: <20261216-verbal-kakao-unbefangen-d31537778a62@brauner>
 
-On Wed, Dec 16, 2026 at 11:30:23AM +0800, Pavee wrote:
-> Mind updating it to:
->
->   Fixes: e1b849cfa6b6 ("writeback: Avoid contention on wb->list_lock
-> when switching inodes")
->
-> so v6.18+ gets it too? Happy to send a v2 if you'd like the commit
-> message updated as well.
+On 2026-12-16 17:07:32 [+0100], Christian Brauner wrote:
+> Fwiw, I've PoCed another approach that allows us to catch this at
+> compile time using clang 23's context analysis. It's quite obviously
+> limited to one compiler right now and a rather new one at that but it
+> does catch it during compilation which I find quite appealing. I guess
+> we could also do this via the script though.
 
-Done. No need for a v2.
+I was about to suggest this while started to read the thread but you did
+already. I take this as we don't proceed the lockep approach any
+further.
+While context analysis is clang only it is a bit better than what sparse
+did and generally the preferred way.
+That lockdep suggestion would be probably limited to architectures
+supporting PREEMPT_RT (due to PROVE_RAW_LOCK_NESTING) while this
+(context analysis) does not have this limitation.
+
+Sebastian
