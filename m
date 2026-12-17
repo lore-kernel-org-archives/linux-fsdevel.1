@@ -1,113 +1,142 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520569;
-	b=WPZ6CawUI1Ru0gABz1xNiOAvT4ha5e/uva8GogB4ZvYjcZeD1jO7MJnxvkQ7kb6HVTJo
-	 Qo6vG8OJu15LqANEC6Kv8in1iklud3iwXAdD4qgmNNfpL3JIZEAU+Wkixb9juFOkQJxza
-	 iRIFJQ2aq3DWqVrZ7lAYLTz/Wdb0MOAQ51JCg8U1Gaxp9x39ekNeetnhoaiS42JEQoLIb
-	 tydpT+lj+6/Nbfp9BczkKlF7+oPx5cq/CmxDmXRipUntpIQ9GdhZ2+sIEk9Msvdri91Sq
-	 newNzhit3D8SK5zfKQE3dUPPuRA1tWJZM58iFx70LsSjGART9G4yIy63KPWwtIyDfYg==
+	t=1797521336;
+	b=09zT7k/rqtrl6uqP+6AMucPQtEQcww0KUXgIk9X1/X7XM+h89YDadh+KD8IMAdqxoO4p
+	 8x7xEn+/3Xdo0Cp+UyjckrCAeRBfSFgjo36g3Zbb7FaaMh8X1h2033wyDeVraYrI7C1nf
+	 M+BpqfbNKFX7jxGUFa9Hmv/pv2Ikz71WfoQ1UJ1g/EVjVTNRDLmc4wiCpo7HBARbPxFFr
+	 UeND6P2q6bfjf4NYvaAS0mctA1BP/a8Lc5RuOB4nN2es0arETu3VsgjyCcC8omtZBnzUJ
+	 v+36uH+epDXMTf6RfG67yUw03NS12SfNvmILI3ImIHZr//bxk3SDyEKXjo1bM3criAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520569;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
-	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=TepqfjXEncuoAMMxHCPcSLGLpy4ZwGcBykhRRUxjc4o=;
-	b=3XVu5fgG34nMRMi+mLLq3Y91iKoYrIspWHrTr8yDipiXqb1HYh82MSckO+xxZ9t+TauE
-	 8h9Z6uFFs4R6ilICgc6o1nueBHoQhqB5mRfObX4Gmz3ZUNwuKOs0tQO/u9iLaQ5MWXXaX
-	 n6GoHCLH4ItL4dB4PiRXi5gmiTcuK30NZUshc92Rr3RRpcTk+fjTFPZIQ0AR24taLrkUv
-	 Fk+03voFiI2kEPtTrp+ZH6pBtcFLn6iVss7psD3RxioOG8QZfnN0q9RGc3uPn62s8GxUg
-	 zKcNoE+Eg6ofN+MAP3tiqHtpAC7Rfk6y+lBvyJATAYx0Z+Wk6tJgvquEkE0dhkDP6xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521336;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=5hcUHAqn8Ikh0o7LVyckb0UrENjFxTKGkXn6yFk4Hxg=;
+	b=2z0GpXhV5PgKX/PxSNiwR0EWd637usZ4CPUOyGdkzXXUXzS3548pmY6xjvhPlJSFNlWh
+	 Yz6PP9KXV1AC8xMKfSL1u6pow2KQeOzOzrbVfxSFYkShWowxPxQ93KfeiNwmloBJKdLxn
+	 awC/VMzRHQZ9q6ihoCVkv64LxnePx+1JSY3658JU4Tbmf9tYkVW58xQrb78om6kfUjuVV
+	 Uf+NAzN0U6ogTlJ6hz0hjdCUBy/bLVOJCpDhccT2LLtcqUoKOPD8e5YxaymMLOHZnT+Ej
+	 2Zzy+boSuSSHySJj8NJorTxGuH/yHcLVN59cZEIKfQsaDNlRWzLdVJCpt0aGPYjHpVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=O+01Gkoo;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=cbbGDw9q;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=tefuFTXP;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=lGSD2odp;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=SdHPJfG2;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nU4v08VT;
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 185C9606A31D;
-	Thu, 17 Dec 2026 15:16:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 185C9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF2B5606A32C
+	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 15:28:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF2B5606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=O+01Gkoo;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=cbbGDw9q;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=tefuFTXP;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=lGSD2odp
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 8D8D82232C;
-	Thu, 17 Dec 2026 15:16:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797520566; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TepqfjXEncuoAMMxHCPcSLGLpy4ZwGcBykhRRUxjc4o=;
-	b=O+01GkooC/Kz037q1BRvaQ8+ROfnWLRXhhzTMyXUc7dS1VSxsrJbkc+egDg7Y78522yTTh
-	BSmRhEcXAiK373e/U+IHR9T03PsOYoMCNnj4qvOyBjCqsTHFgGFhpDAgVxBdGlZk0DbVju
-	pv6nL0j0UqZzyccvjYwN1cq02Xe205I=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797520566;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TepqfjXEncuoAMMxHCPcSLGLpy4ZwGcBykhRRUxjc4o=;
-	b=cbbGDw9qRvCzGBv4Uyy70jgefj/Wcw0j4BGT1F/1CsqX5vPFd8n6VS3iA9J5uCMFJogL0T
-	wRgp70DB16tETnAg==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=tefuFTXP;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=lGSD2odp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797520565; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TepqfjXEncuoAMMxHCPcSLGLpy4ZwGcBykhRRUxjc4o=;
-	b=tefuFTXPYpERqeIFEoP4SbxUplaIqQrhcimbYU8KyLRRo/HNZ7vafM3K8QeGbE+gpdHd4b
-	G6+4GrDI1Q1n7rpgXfBi7LpW5kw9G4lplN0LO21ztz2D+4eQZ7c4urykigvXc7jVQwrLes
-	Bi4o8LyJ1kMpXSxI3yzjU8gLZq9Fhds=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797520565;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TepqfjXEncuoAMMxHCPcSLGLpy4ZwGcBykhRRUxjc4o=;
-	b=lGSD2odpifZrtHFoN90Q29094YNZY+fSwkKC2AEdtt30nYQ+1K9YdJIudFvxOOrFIiorhO
-	UzPZQHDgadkTZaDA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1DDE91348F;
-	Thu, 17 Dec 2026 15:16:05 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id S/LOBLX8I2vpSwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Thu, 17 Dec 2026 15:16:05 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id BDDE8190977; Thu, 17 Dec 2026 16:16:04 +0100 (CET)
-Date: Thu, 17 Dec 2026 16:16:04 +0100
-From: Jan Kara <jack@suse.cz>
-To: Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: "Paul E. McKenney" <paulmck@kernel.org>, 
-	Frederic Weisbecker <frederic@kernel.org>, Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, 
-	Joel Fernandes <joelagnelf@nvidia.com>, Josh Triplett <josh@joshtriplett.org>, 
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	Lai Jiangshan <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
-	rcu@vger.kernel.org, linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH 0/2] Run the freeze_super() grace periods concurrently
-Message-ID: <vrvwakcmvvxy5imxiwqirpziaqni73r4qvuyhlns4z3hhl3rle@sszu6txywvcq>
-References: <20261214-feat-freeze-gp-v1-0-8d918c36ad7f@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=SdHPJfG2;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nU4v08VT
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 6CFD0130047E
+	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 10:28:55 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:28:55 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797521329;
+	 x=1797524929; bh=5hcUHAqn8Ikh0o7LVyckb0UrENjFxTKGkXn6yFk4Hxg=; b=
+	SdHPJfG2mH5lGjXYADfFgUet/98yHfMmVx1HQHHc0goupDrBxT1PrGgSCalWMnpB
+	kNRM1oV/Tj9a+RtyF3ELYVwei3ygHh430gAprsC/rBTCEgDTCn9hJTYxl2vW5QdX
+	3FTQ7KL/1becb/Udw18qdXF+P4SeVTcTnoxrkLXF4b9w6JBf2H8TJNpBPF168VoZ
+	Z6rmFTZRXnSBh9j6/nsg9K/Kr1GVQUeBAAsx41uY6ECe3l1Ws6V3Ebn5SouPwuAf
+	sQ5KoegRnMaOUtBUkJAFM6h+mpD4SM4jefCYzrZqMio+D4j8Fnz4xljhGYwoTNSh
+	0lUe6T1O+qai7aZXjcR0bA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797521329; x=
+	1797524929; bh=5hcUHAqn8Ikh0o7LVyckb0UrENjFxTKGkXn6yFk4Hxg=; b=n
+	U4v08VT0Y0vuX2bTzNKykoQguh8qSxnuHNoRANGoDhPkKYxTxkCKKZgQys5lIAML
+	S1EfQ9WGymZw43G+j6E2v9QC8Qf2+JbUZnY4aNZcLuTYebKwU3CK5U+e5qpBnAXs
+	G5qb1/Y0v5IX3A4tZ/izI2H/yY+eZ7fCACrRRdQ4FhR+hZhSOicK1siVR5DxAuZD
+	FG/NycYtqamWvAHRjeM7AfI/PUwE4p/Yuge6EuDWaOYtYQKXVToH1vMs9zNvy8T+
+	xSdUfbF8LeJt/x/f/GExl/Cfx/Y/lI2JZu+1hxKxmRB7c1WScgI6zD24DbQ7MT2B
+	8F2+wLfe7VTz+bgfQB14Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797521329; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:j7y22Xu2a8DpdZjmn2TEYuYTayNDv9jV96tn0Uz+eMxlYkr
+	Ljsp8Pol+6agT8g0iayacFvrzhcDmQnL/wTKP9S7yJgKcuxnOVcktFuWJPp7Jvk/
+	1oqPDe9ADCgq0oPRzp9nONBMQCGXFBILYhTuRiwvmuK72R+RHj8BNVAA8OU+rdWm
+	Rda8oYhYubGDDPj0xFfXddd1wc0TZaQyD6N7vGq9+1qswFkGIg8BzM9DTgtX49dG
+	/r7JuLlfIK8xzVYbsQIosBXMDR6dH716fUp5RRlMeX9rpixyL3SnyapM3WMeJnac
+	0SJCmiNrt2457xDSWJGMF3MdVnipG+D5KTRBbZA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:VquqD3iZXJcOWpnUVP1xJjbD+isBhsrhyTw48/0NiFs=:6NxL2IlapEFxjY7aMrTjuB1sBHe0QFvg4gUE0lSImZ0=;
+X-ME-Sender: <xms:sP8ja8nYWxhcgMAf_B-RUkbQl4bBVeb9jsyhh0rx2mNslgTI4OPI8g>
+    <xme:sP8ja2q3uuZhsNi6yjRiLktoIp0pUcklxwuAj6n8kXDFa9FOcicQJVMunlXgq5h2t
+    qY2c1kRNgGEhl5y7oosjlfgmm9ZbFnD1FRjGJXsKT3ulvux5My84dpn>
+X-ME-Proxy-Cause: dmFkZTEXtCKqN0MAyIfCnVe0GVbAD2R9MCXoEXp11h+vqLKsys/rSXr5Y26m5Zgca4xWEj
+    FST4qxBiD9ylrQBXJsvro/5X0p4ZgMBac7xj6Hb/7VDMx0dtEtetIINV/CJCVw3uhSm4D6
+    +1pHQryJmZOle7RN5PL/L5lItleW7zgRTpQmU9HeF8+/pSytzmuj1l9kTNV7r8eHx0i463
+    snm9FxUAE8oEAu/V8T2xwdIGoU2650v9aT2V1oo5XT9QWWOqfJzfx707qib6QxnAScFTrD
+    Q9DnnOiJsX0B834oXw2uXZyuallDGFWOIP3UnbIYIkff0IyQ0txoROE0D4T5RDPbmdcRU2
+    FlI/QyrrwS50m1e3dO6GHI6Qs87XHYecuaD68HhfYghegWx4yekihuqAYbBE0QtOApxAIZ
+    LudY7ozAVsgwJZ/rtq2tK43CpHUvU6zImEUiRibWUlpkTH/VT+4o2+0qaaAl8wObIGKwAs
+    ATpIkr8QCkcJfydL1KWnX9QPb8cq+BqQwKxCMP8M3Pt7J+7JDsYChx6iqYZ6jOUL/ndPEu
+    zxr6kKmv79+IXjOuZVtEVyrk7WWS+3KAsUcEzPeUPH81zDkeuiHIVwd+SsvkaX7Wy0DCX0
+    PoFOUjgOuPZKuotTjYILTNtu4lgX9RcSXaQY0GkdWGXS8yB14+t9DhSzlKiA
+X-ME-Proxy: <xmx:sP8ja_MU3ozBnTRZbxvzY7Gamr_bg8l7ZVpw2bL4zqYfxdPqXpqIdg>
+    <xmx:sP8ja1GgzxJKbFqwViPwkEEcV4fQwd6WYzurc_hSe1IXyoyDUrXsmQ>
+    <xmx:sP8ja9pM9en8qGPDA0khoDjcdHRM9bV7sEypobxG_Yxu3btJrJ51GA>
+    <xmx:sP8jay-DB9xMvh5Qu4bvNEEMX0cqfiPnZE6-fvXg3_QZMrx9T0JrlQ>
+    <xmx:sf8ja6NFPsQlS4HEnbReP67Mzy-5oWVdLrydF8cIhlm38W1ifX274mpn>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 17B3CB6006E; Thu, 17 Dec 2026 10:28:48 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
+From: Josef Bacik <josef@bacik.io>
+To: Matthew Wilcox <willy@infradead.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+ Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,
+ Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>,
+ Aleksa Sarai <aleksa@amutable.com>,
+ Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>,
+ Kees Cook <kees@kernel.org>, Andy Lutomirski <luto@kernel.org>,
+ =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?utf-8?q?G=C3=BCnther?= Noack <gnoack@google.com>,
+ Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
+ Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Simon Horman <horms@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
+ linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
+ keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
+Date: Thu, 17 Dec 2026 15:27:04 +0000
+Message-ID: <1797466330.dfa579543106@bacik.io>
+In-Reply-To: <ayMfV-aASdqJgqus@casper.infradead.org>
+References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+ <ayMfV-aASdqJgqus@casper.infradead.org>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -117,76 +146,20 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-feat-freeze-gp-v1-0-8d918c36ad7f@linux.dev>
-X-Rspamd-Queue-Id: 8D8D82232C
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	ARC_NA(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	URIBL_BLOCKED(0.00)[linux.dev:email,suse.cz:dkim,suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
-	RCPT_COUNT_TWELVE(0.00)[17];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	MISSING_XM_UA(0.00)[];
-	FREEMAIL_CC(0.00)[kernel.org,nvidia.com,joshtriplett.org,gmail.com,goodmis.org,efficios.com,linux.dev,zeniv.linux.org.uk,suse.cz,vger.kernel.org];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,suse.com:email,linux.dev:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
-X-Spam-Level: 
-X-Spam-Score: -13.01
 
-On Mon 14-12-26 07:40:42, Qiliang Yuan wrote:
-> freeze_super() waits for three RCU grace periods back to back, one for
-> each sb_writers level, and they make up most of the time it takes to
-> freeze an idle filesystem.
+On Wed, Dec 16, 2026 at 11:31:35PM +0000, Matthew Wilcox wrote:
+> so we go from 23 objects per 4KiB page to 22 objects.  That may be a
+> price worth paying; I just want to make it explicit what the cost is.
 
-True, but why does it matter? You don't freeze filesystem that often...
+It's 21 with and without this, because the filp cache has SLAB_HWCACHE_ALIGN.
+From /sys/kernel/slab/filp, before and after:
 
-								Honza
+    object_size=176 slab_size=192 objs_per_slab=21
+    object_size=184 slab_size=192 objs_per_slab=21
 
-> 
-> Patch 1 adds rcu_sync_enter_nowait() to start the grace period of an
-> rcu_sync without waiting for it. Patch 2 uses it to start the grace
-> periods of the page fault and internal levels when the freeze begins,
-> which halves the time to freeze an idle ext4 or xfs filesystem.
-> 
-> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
-> ---
-> Qiliang Yuan (2):
->       rcu/sync: Add rcu_sync_enter_nowait()
->       fs: overlap the grace periods of the freeze levels
-> 
->  fs/super.c               | 17 +++++++++++++++++
->  include/linux/rcu_sync.h |  1 +
->  kernel/rcu/sync.c        | 20 ++++++++++++++++++++
->  3 files changed, 38 insertions(+)
-> ---
-> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-> change-id: 20261214-feat-freeze-gp-65b5c152e807
-> 
-> Best regards,
-> -- 
-> Qiliang Yuan <qiliang.yuan@linux.dev>
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+What it does cost is that there are only 8 bytes left until it's 256.  I'll say
+that in the cover letter of v3.
+
+Thanks,
+
+Josef
