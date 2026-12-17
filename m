@@ -1,111 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521511;
-	b=EJ2OtPT4ztQddeOsiP4qcAcO0DsNPoyHmdcx9oP056lI1s/HF2zf+fIm7QIwh/jAcds4
-	 bl/sVFbHyiX+ASe8MHGImoqLNdxlyj4KhMu2LNrGeENRsvoSu/wp47HfVmOymImxiQ97W
-	 ZTzgUwXJKTaTsOuTnpPJD14jl9x2XJuQi6/F6o3jI1DjEtVQNso48iTfgPG7+t/8v8L+N
-	 VhskyHECgS/3zNxV6jQWFWTpk6RIg6YRv3N9HknNIYQtUxUKb69sxoRpwVNe6hH75AqXt
-	 zhSkHoNlY7KQpB1IZozMQw1vkJBvvi5eKjUYfFLs7r39VbScPn2+mZWhGoChseNBo2g==
+	t=1797523090;
+	b=iEFdODrQmuyErnL3N7hC8F3gx06UKJ+VPAsJnErB17oLAWPLnXuTMaiRsH35fbB5TFfa
+	 FVRGFkxtof9NXSZOB5tuRdFbgWmmHJPIvNHA3hS3C/pYcD1agRICWtUr4BQpZuKT6fWZx
+	 5nu85NWvw+MtNV9xNUDFht7nuzI7kr1AvpaGJXlTIWaftS20oSWcgjHa8ssdo23HxHJbu
+	 DO1Ufn9kaEQBom4aWP4tDcByM6/igUv4ZJEmAiCWYvHfos8HS3yVzeM4MpusFOFUc2aFY
+	 01uxpK9bASjRFFTp+80rN8nRtOxLVjTpOnDl4RalLWh9KgK2WLkQtsoWhy1b1GKW0Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521511;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=fDKh+N5QGMAHLOrXgfSlrZNhi2DmL0VNqLqO3mlq6v8=;
-	b=LKTllT5Q/vZGwMUp60mdGLZra/nTE4XPmcKShIsSrJLJ9LocNLtU/3u1kQB5TLWoSMx0
-	 ayytdvouxqohM5biBRJnOg5mj9JiLhLPfhzILpRRQ0tnWdCyX4tMQj1OaTSotKzwDjyf3
-	 1eGUx0zxh1ZU9+5YTmmG2spW3RX58wIkDWuB+b/M0rdekb5F2UHSSPJyR+NulJgBemWVZ
-	 N3cgHWtBS9KrrdM6uYq8R2W2TPvHSDZaAqTn8CIq5YUCvffyjY/LA+SCFAoSYxvgJKNQT
-	 /Y1eEZ/I7bzHkQ//V64A2DOqUF4oNCpWG3tSIk4YRbE+9Sb+/twWr/phv9r4apJo6Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797523090;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=7F8SDuZzuJR67kOaZDfLf/TFsYKxaaghCpfX7QLYnoA=;
+	b=fYpn9BaEPdSSPhvMgbYMq6g00akPxcSDGdcw7Ge457Uo3xPljSlnsK7QH6HkRThXgCfo
+	 Ght74gDCAgM5b7eVPHoXdYKykT8TQhjPV30EZSgKX96JFW0NpHbyEgHiQVtTBy/tLgfJl
+	 HmqEgPOK2VWjRyAOa3apjhNRCdH4/eNGc+aYUSmVKK7Tlue7qObdoRbN0lULjZIrEOgkP
+	 UgxioDL97yqWYBlq23+vAlTGzaVfjL+4Ve2fgY9TsTMoXf/Q7YJPcO3kkmqQxUnDLczw/
+	 48w1Q4kZXXIFKY6kxv0moJ0EPKImWyTwL17CvhpsSa+EzAtpk6ZrBWqMx3EKrRiEQNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=U5gJXQHm;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rDuGcRTH;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--surenb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="ig/QQHe8";
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C508F606A32D
-	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 15:31:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C508F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24A5D606A336
+	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 15:58:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24A5D606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--surenb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=U5gJXQHm;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rDuGcRTH
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 52F4813000D5
-	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 10:31:50 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:31:50 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797521505;
-	 x=1797525105; bh=fDKh+N5QGMAHLOrXgfSlrZNhi2DmL0VNqLqO3mlq6v8=; b=
-	U5gJXQHmIbHvhww8vVCaR/358wl6kaYvM29nhGwcVgEUgvXXOUVdgLK+njSNpDnp
-	Rd8Kla71TwJU0RExazT1u5I/V8MYQxWBm9JD6fyo8c3VXMWnizBRTXjJhwDq+0Bz
-	ud8oeWaToMztw2X3zuDbmgCOgM4Nuq51bR5CPl+q7r1GwbaUnQI+PEoAAnE2gxoI
-	ZahFmZkm7qv2MUk2rLjeDG6FA1idMeK00N4wk6dEy+/WQXqxQ57SFj8m84uHsoxd
-	wl6EvaOiuG1xubmGkzKjm1gmCkfUOYwr7ks5Pl9pO3CA0xEjwCQDrfdKVum6Z+FW
-	RO42VFjmiqjKQzdJPMQ41A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797521505; x=
-	1797525105; bh=fDKh+N5QGMAHLOrXgfSlrZNhi2DmL0VNqLqO3mlq6v8=; b=r
-	DuGcRTHxtcYi00pFj74MExJKox6Q28mntifBp1ihPZpJUtp0rTe3cF0REfSq05Q9
-	ix/MgV/osHaVJDe5/J1N7YSV0Xnme1Vu+SeSTq6NFsQpVrbQbFrvs+7AofV2GKjl
-	4bfgwgyflKVoHA4UHFjRUD5TUqkNOL6rLP6ZvRTS5qgYtYKCzTpvDYe3bqloVvmD
-	awjpY/A8fSGozrTSrpSDAXB5SG67Eo5eSWMUIVw9YZocCzibL0bC0nIDF8vcjuo+
-	VDB88ilHg08faT+NIaBDEwRKOw5DXaPLAwJdB39r+SPrHqPiHIxg7OYhjbYohaXI
-	FMM07jZUs89R4di5tPjcQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797521505; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:Qdjb8Wy6LH6YL5ssTJKGWi18lytJVr1fbY/XAEkePzMAqER
-	0EISXFASq//j7k0Sl8S13zGogSHZTrvolMl6q6IGjbFNJzEaNwNJAuD8kzCD8Z/o
-	w875gs/YPyZptNpbejhSoaRT0417f/W4nlPdmia46ocVNUrSWM1fUueSK5lsYasm
-	ZV1zeoik/5DokMiNZ3gmAINXNjtoSLMo4Ku/fQS9UpjwFeCxHeMUt6p4v8gKspvv
-	lnt5xARsTrJBXvhVEG/Ml4MqlIXnd+I1ij9jmchyfcpLqtPSWOT7EzV9csgm52sl
-	D7hBZeMob2HNT0FLNtGaqqHmS83uBDENGOXOQRw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:58Am6szVW01JxmW1SetFd2WAnujLBpzX3aCbEt2ZXOA=:0zJOsbFDEaS/6ajGmsC0j78Tpl9CzdPEJj92jEmQhmY=;
-X-ME-Sender: <xms:YAAka-agl4GMhM9ENmzJWf_S7xW7vJxCCsD4WU-qPDwhpuYwb-iD3w>
-    <xme:YAAka8P5tAsEgKJw1zmmKDOyRMSddpXYhdjV5sZICRAPtvDHCQivqgJDJJRB--dJE
-    BB7_OuiOuEJQKI88OeuCtss_J48ggB0XxhOEhhroCcohcHNZcysDdvO>
-X-ME-Proxy-Cause: dmFkZTEKE4w8YUzJ6r6QMVakO8zdmlk+0Up2JWXp5wrciaMgxwJ/pQtEOvMn+QM8DerUhR
-    PyLfrLWw1hi6xlhNzUf7lEOiXHeOF/Q0YBj+HNpFT9o3Ebd7soubHpuVp9AfWe1Kukfu4C
-    uiwGDcLii7GnrGPSXaqCRIOMpS5XCtQGBw+B6HALAAmp9wACerhBa3oW3DC3hALeNVu40U
-    +N2GWRfIa+umThCSxFOlluLXHuol5sXkkSShJolNLJF2bS3b0U4sJhxtiZ18aiqqPmDRxq
-    X5uV8N2fPgsQE91deZYZxOXce/vKSJLAxiDw3OBUCrCrRyiwkhD6KnmCSQSkV7gUO6Bmno
-    s2U6HqgBCqdR34HEglwnVRomijRXEjhXks0p6F6zuWdyAyfMxf5Rmor10aa9UoI7BSUmmK
-    hfpuYWBpdKC6e6yZo3/hZUq4dZUNWT235HoVCmDAbrXs4+dEY5bVBmaTh80GP3JcODkM2W
-    uT9w1pO4PrbcOoTvVbmoHwY0QQTOdGtMEPn7GZM4q+JL/0rDMuNfZmuuWcF94RvVsK15Sz
-    SUYOyVFzmInzpjP1S7fV38kqe8iqWexiKOPB+LkOLQcZERTV8AxW/fWRVT6NxsI5CqqRyX
-    /q4PqIrpW52UMjOY4gjVcTTwo0aFwk/igPy89kgKZVTL3ThoaqW9aYfYQocA
-X-ME-Proxy: <xmx:YAAka2m9iGIeCyS5neIM5dFkO0GLgeERuOtzHMhaypYTXPi3zaHGFw>
-    <xmx:YAAka5MacJc-VI0ycUssvZBO_1nMUpOmEFRhZ7bEv3LFpkEBdmwHkw>
-    <xmx:YAAka-Bo0FgrY8djShjPFSdpzX81iEckTbbBrsyWB-iWoFjidZkYag>
-    <xmx:YAAkayUv4XD-DWUAeLW3tZiQPIlxVIYKIH0f__VfdtbAVdYy-kGFMw>
-    <xmx:YQAka6oB2bHQzhR67ZvIe_wYOmb0v34QHbYAuyAl-Hpdr4TI-sM-MEkk>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id A8FC6B6006E; Thu, 17 Dec 2026 10:31:44 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ig/QQHe8
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-57489477aabso875262b6e.1
+        for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 07:58:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797523088; x=1798127888; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7F8SDuZzuJR67kOaZDfLf/TFsYKxaaghCpfX7QLYnoA=;
+        b=ig/QQHe8HR1aKkSLuNHF0kY941tLzLhwOMy2QF9Zk7+XBqldCbYaItcHHZ/VOimQbH
+         4ntHKPr6oqBwL/Uf7lRLkWMVAhhIpC8oZ+jEtqqXG9qNewl7zVk31rhjv1LHEOAjZQ2j
+         0TtlQebLiJQ7aWCEETNTscbw8nMT3/l0WT4Z31cgmY1k/EXuLs4AexxnO6+kT3E5yxRQ
+         rEluazwgwvoAeTkoffL/N1eb0yM1SS0e9iTr9ddNHR0Gv7ncnSvpS+BwbL1cOlKGyVxb
+         0cPdwbmUY7BdTJOL0zIPHsGiokwZBDdzU9+iP9xOtgM0nDIamPxe0y/FzP69IDd9/Twl
+         T3Fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797523088; x=1798127888;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7F8SDuZzuJR67kOaZDfLf/TFsYKxaaghCpfX7QLYnoA=;
+        b=GNOXkxUwSbbsRRht+BOGlHBCZkrUrGBFznuRTC2L1iddw1Zc3LEtldTpd/zeuCB6hs
+         KLqf7Wn7IDIFNH/jSQUSIVpIbQK4mQw9BcAzY7t0k0dRUY6ZqQaIEf4JatfzLiyHZ8Tf
+         XQUU/CxisZAxSI9VzSUHRz+nsBAOQA05tdUJZygtvTbcdZwIelfBnwj5+p5Gn1HkKTgp
+         7ZYqNc78J35Azte0DyxTe29ZTYZ+hPZP+3gjPZ0yB1s2WCm3hBld7nG7GlR3cfDFVhye
+         N/iu42PyN0SlTi6+PFhoXOU0qXyDQ5QinfUSLMcr0CU29KDEA6X3NBzYGVq+TN9U8h0/
+         tL7Q==
+X-Forwarded-Encrypted: i=1; AL+hErFc9bKeDpra3qAavd01Ax9jFDAzbrcKBG5RehZNaydRUTyNJ3N3Dw64TxNVH4gR7VLFLIbxIP6YXTJtxp6b@vger.kernel.org
+X-Gm-Message-State: AB4q+uFk9cXxsFxe9zytv42H/oK/HFeFg7kd6PIjoh9mPUuTyvRJwD4T
+	gHCzhxfExGN+3U9hsSLsxy3uXFQpcpv0kW8Jj5llaW7VlbX+Zf4y1vMgrQuEzQtQnBQ6gUmRZei
+	XOQ3Giw==
+X-Received: from ilhh16.prod.google.com ([2002:a92:d090:0:b0:555:286b:8b92])
+ (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:14c4:b0:4f0:1b0b:4dae
+ with SMTP id 5614622812f47-58272c9e3a0mr1644450b6e.20.1797523087730; Thu, 17
+ Dec 2026 07:58:07 -0800 (PST)
+Date: Thu, 17 Dec 2026 07:57:52 -0800
+In-Reply-To: <20261217155756.3506853-1-surenb@google.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -114,75 +78,200 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: AaL02cyoLW3g
-Date: Thu, 17 Dec 2026 10:31:24 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Andy Lutomirski" <luto@kernel.org>
-Cc: "Christian Brauner" <brauner@kernel.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
- "Jeff Layton" <jlayton@kernel.org>, "Chuck Lever" <cel@kernel.org>,
- "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi" <miklos@szeredi.hu>,
- "Aleksa Sarai" <aleksa@amutable.com>,
- "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
- "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
- =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
- "Colin Walters" <walters@verbum.org>, "Paul Moore" <paul@paul-moore.com>,
- "Serge Hallyn" <sergeh@kernel.org>, "David Howells" <dhowells@redhat.com>,
- "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens Axboe" <axboe@kernel.dk>,
- "Eric Dumazet" <eric.dumazet@gmail.com>,
- "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
- "Willem de Bruijn" <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
- "Simon Horman" <horms@kernel.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
- linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
- keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <1797461358.2684fedb7c28@bacik.io>
-In-Reply-To: 
- <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
- <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
- <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
- <1797454996.4f95cbce3746e521@bacik.io>
- <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261217155756.3506853-1-surenb@google.com>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261217155756.3506853-2-surenb@google.com>
+Subject: [PATCH v2 1/5] mm/vma: do not drop the RCU read lock in vma_start_read()
+From: Suren Baghdasaryan <surenb@google.com>
+To: akpm@linux-foundation.org
+Cc: david@kernel.org, ljs@kernel.org, liam@infradead.org, vbabka@kernel.org, 
+	shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, rppt@kernel.org, 
+	mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
+	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
+	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, 
+	eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, 
+	yonghong.song@linux.dev, emil@etsalapatis.com, brauner@kernel.org, 
+	jack@suse.cz, adobriyan@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org, 
+	rdunlap@infradead.org, surenb@google.com, linux-mm@kvack.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org, 
+	Chuanhua Han <hanchuanhua@xiaomi.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 16, 2026 at 02:25:38PM -0800, Andy Lutomirski wrote:
->   setuid(10);  // drop privileges (and check return value!)
->
->   // I'm the now-unprivileged parent!
->   seal;  <-- allowed!
+vma_start_read() must be called with the RCU read lock held, but it
+releases that lock if it fails to lock the VMA. Callers therefore
+have to track whether they are still inside an RCU read-side critical
+section depending on the return value, and the two callers compensate
+in different ways: lock_vma_under_rcu() drops the RCU lock only on
+success, while lock_next_vma() has to re-acquire it before retrying a
+detached VMA.
 
-Yup, fixed for v3.
+The RCU lock was dropped on failure by commit 0b16f8bed19c ("mm: change
+vma_start_read() to drop RCU lock on failure") because mmdrop() had to be
+called outside of the RCU read-side critical section. In the current
+code, the mm is dropped via mmdrop_async(), so this is no longer needed.
 
-> 1. If you want a restricted OFD, use a new syscall/API to create a
-> restricted OFD.  This completely sidesteps all possible issues where
-> we need to understand what happens if you seal an OFD that someone
-> else is using.
+Make vma_start_read() always keep the RCU read lock locked. This makes
+the locking simpler. Simplify its users.
 
-Yes, but there's the socket usecase. I'll add an openat() API for this, but we still have to use the fcntl path.
+No functional change intended.
 
-> 2. Only allow sealing an OFD if it has no other users.
+Signed-off-by: Suren Baghdasaryan <surenb@google.com>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+---
+ mm/mmap_lock.c | 49 ++++++++++++++++++-------------------------------
+ 1 file changed, 18 insertions(+), 31 deletions(-)
 
-That fails randomly.  If another thread forks, or somebody looks at
-/proc/<pid>/fd at the wrong time, it has another user.
+diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+index cadd85b304ea..e2651ebfd689 100644
+--- a/mm/mmap_lock.c
++++ b/mm/mmap_lock.c
+@@ -220,8 +220,7 @@ static bool vma_seqcount_is_write_locked(unsigned int vma_seq, unsigned int mm_s
+  * Returns the vma on success, NULL on failure to lock and EAGAIN if vma got
+  * detached.
+  *
+- * IMPORTANT: RCU lock must be held upon entering the function, but upon error
+- *            IT IS RELEASED. The caller must handle this correctly.
++ * The RCU read lock must be held by the caller.
+  */
+ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+ 					     struct vm_area_struct *vma)
+@@ -241,10 +240,8 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+ 	 */
+ 	vma_seq = READ_ONCE(vma->vm_lock_seq);
+ 	mm_seq = READ_ONCE(mm->mm_lock_seq.sequence);
+-	if (vma_seqcount_is_write_locked(vma_seq, mm_seq)) {
+-		vma = NULL;
+-		goto err;
+-	}
++	if (vma_seqcount_is_write_locked(vma_seq, mm_seq))
++		return NULL;
+ 
+ 	/*
+ 	 * If VM_REFCNT_EXCLUDE_READERS_FLAG is set,
+@@ -257,8 +254,7 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+ 	if (unlikely(!__refcount_inc_not_zero_limited_acquire(&vma->vm_refcnt, &oldcnt,
+ 							      VM_REFCNT_LIMIT))) {
+ 		/* return EAGAIN if vma got detached from under us */
+-		vma = oldcnt ? NULL : ERR_PTR(-EAGAIN);
+-		goto err;
++		return oldcnt ? NULL : ERR_PTR(-EAGAIN);
+ 	}
+ 
+ 	__vma_lockdep_acquire_read(vma);
+@@ -288,14 +284,9 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+ 	mm_seq = raw_read_seqcount(&mm->mm_lock_seq);
+ 	if (unlikely(vma_seqcount_is_write_locked(vma_seq, mm_seq))) {
+ 		vma_refcount_put(vma);
+-		vma = NULL;
+-		goto err;
++		return NULL;
+ 	}
+ 
+-	return vma;
+-err:
+-	rcu_read_unlock();
+-
+ 	return vma;
+ err_unstable:
+ 	/*
+@@ -309,7 +300,6 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+ 	mmgrab(other_mm);
+ 	vma_refcount_put(vma);
+ 	mmdrop_async(other_mm);
+-	rcu_read_unlock();
+ 
+ 	return NULL;
+ }
+@@ -328,14 +318,13 @@ struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
+ 	if (!IS_ENABLED(CONFIG_MMU))
+ 		return NULL;
+ retry:
++	/* RCU is only required for the lookup and the lock attempt. */
+ 	rcu_read_lock();
+ 	vma = mas_walk(&mas);
+-	if (!vma) {
+-		rcu_read_unlock();
+-		goto inval;
+-	}
++	if (vma)
++		vma = vma_start_read(mm, vma);
++	rcu_read_unlock();
+ 
+-	vma = vma_start_read(mm, vma);
+ 	if (IS_ERR_OR_NULL(vma)) {
+ 		/* Check if the VMA got isolated after we found it */
+ 		if (PTR_ERR(vma) == -EAGAIN) {
+@@ -345,18 +334,18 @@ struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
+ 			goto retry;
+ 		}
+ 
+-		/* Failed to lock the VMA */
++		/* No VMA at this address, or we failed to lock it */
+ 		goto inval;
+ 	}
++
+ 	/*
+ 	 * At this point, we have a stable reference to a VMA: The VMA is
+ 	 * locked and we know it hasn't already been isolated.
+ 	 * From here on, we can access the VMA without worrying about which
+ 	 * fields are accessible for RCU readers.
++	 *
++	 * Check if the vma we locked is the right one.
+ 	 */
+-	rcu_read_unlock();
+-
+-	/* Check if the vma we locked is the right one. */
+ 	if (unlikely(address < vma->vm_start || address >= vma->vm_end)) {
+ 		vma_end_read(vma);
+ 		goto inval;
+@@ -473,7 +462,6 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+ 		if (!vma_rcu_iter_may_have_skipped(rvmi, from_addr, ULONG_MAX))
+ 			return NULL;
+ 
+-		rcu_read_unlock();
+ 		goto fallback;
+ 	}
+ 
+@@ -486,7 +474,6 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+ 		 */
+ 		if (PTR_ERR(vma) == -EAGAIN) {
+ 			/* reset to search from the last address */
+-			rcu_read_lock();
+ 			vma_iter_set(vmi, from_addr);
+ 			goto retry;
+ 		}
+@@ -496,7 +483,7 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+ 
+ 	/* Verify the vma is not behind the last search position. */
+ 	if (unlikely(from_addr >= vma->vm_end))
+-		goto fallback_unlock;
++		goto fallback;
+ 
+ 	/*
+ 	 * vma can be ahead of the last search position but we need to verify
+@@ -506,14 +493,14 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+ 	 */
+ 	if (from_addr < vma->vm_start &&
+ 	    vma_rcu_iter_may_have_skipped(rvmi, from_addr, vma->vm_start - 1))
+-		goto fallback_unlock;
++		goto fallback;
+ 
+ 	return vma;
+ 
+-fallback_unlock:
+-	rcu_read_unlock();
+-	vma_end_read(vma);
+ fallback:
++	rcu_read_unlock();
++	if (!IS_ERR_OR_NULL(vma))
++		vma_end_read(vma);
+ 	vma = lock_next_vma_under_mmap_lock(mm, vmi, from_addr);
+ 	rcu_read_lock();
+ 	/* Reinitialize the iterator after re-entering rcu read section */
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
-> But if we allow
-> seal-after-create, then I don't think this actually holds, as the
-> fchmod caller might check the seal, sleep, and then update metadata.
-
-Right, a call that has already started can still succeed, and the documentation
-says so.  You have to seal it before you fork or pass it on, and then nobody
-else can have started one.  With openat2() you don't have to think about it.
-
-You were also right about F_OFD_SEAL_ALL, I'll drop it in v3.
-
-Thanks,
-
-Josef
