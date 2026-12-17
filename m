@@ -1,122 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498801;
-	b=qMSbf5CA45sbwJin1oQrCoSDJq/VGIgr9ZNsuNaXyPYE/6wjmlp8elAyWRD8N4BWtLuv
-	 5QVawUzzygHJoak2aH0nReuVFKTTVY/SVY6LZIVnSGb5ZWpGs20skrtIVifUHl++GtP7Z
-	 Q7Icwgu3wQ/a1qWLV3zpMBvcaI3oBlkWpnwJe3BEGH7FMnWHtov6TckKvl3qhhNNhnU5k
-	 8o41LSbicxr23dYaW104miXuyLMjRvpuqGIBL+mGprcnjAgqCpMq9w5BkONFibM9vj3rT
-	 sF6UQ/wiRZknE1z59GzV4p2Xi6HQX23PjqQId0hyaRnMRuwQIoRM0v0snxMwQYF/sjg==
+	t=1797498845;
+	b=MJqoBAvb9UoxhcuDwsYzn3AS35kn8CkSSpOvLLdpcTap+jOeTW4OwP2QLihOSsxeWvlJ
+	 6P9q9LpQkZJyN8nVOvcLiT+QNIn3mTBRkHHSHOW8UKpmD7EwOJaldYdcRvc4LQ/g0lSWZ
+	 9dIzUZDM+nHhXkdaplAxSTPvlHaKqiYWAsgpTfUbERKX7HEaf+D2pDeVm1zgsEhVrkY32
+	 kRIdjaWsY8Skp1nOEzvCDqkS20f6SFL102TaKJekolFhEFX4+08aGoelxDvWzOjxbsIDl
+	 NzcWnFHf5AEsFOWhQ4bSVEGq6gxlaEoNp/gGzTQd+Acmb2Sk8J3VDMrOMUV3GyrgY0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498801;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=npDgGfoCRD7v1jThRA30oAr9yoMae2uSmiJsJiMgfhw=;
-	b=WWyvyALk12o9C7GdbmmHktgyU7o7fSHUCDE1UR1nAa9tEyFMgQ2FGJdNd9LMmd+UIv1W
-	 uKWgAY3aEdIjcvY1XeZVSBHa3WiK8EYKJJ/BZQAq0HlF2uhCp7ZGvUiEAFfR0xjYUJsxZ
-	 vk3FXt19ZpUtEOsRpLxrkoPSshqk+DE4nfRVGV/Bf4o4Ost6R1ZY9rJRseMKROLwx0vDH
-	 +JGkZZcAMNyrRM8GIezqO5OYxwAXzKUw3X/Vq2Qa9SzSFgWoXL8+2dGzNkX5FVvG9e5zP
-	 uJ5B+ELgwkRxR+l2p9lZ02r962IBGUDdj1ILnsamMXlQLRepQPeSGjgrBir+Vx0CI7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498845;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=KPkTHqe48Da8LYXlfkxLgeQOpQmJrS8MkhfbUuP3LIg=;
+	b=SVLI5JmzN1kM5cQYpchOaLB9W0IWvuRY0VBGB5UGO5JY3U97vKuaYWVx6oIRRd1lRCDr
+	 zMyROgXbu8Q/PimutOVbaZUd5RKdS0ep5/w+LAZg8GIBqxrbqknh4lTJcl7VyABMBLQGa
+	 +GLLsBEhC/pmbLKvuamBg8G6zUfiYNcB52Uj4QCmASVy+gFVp/P8RoOlZf9LtPEUEgRfO
+	 4fJpdhrPWLtnZwFHZfs0XBFB2+zdfMWVDOP5yk3VtliP9QebnSHGBjAapZa0QuXigi75P
+	 ur8ADz1jRcq/eLOikP29uIqcuAIfIswg3KoLPnuzx77UXGPQH6ilgKx/2+j+hOKCCZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Hg8FRTAm;
-	arc=none smtp.remote-ip=115.124.30.130
-Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="J1yXk/GH";
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5EFF606A329;
-	Thu, 17 Dec 2026 09:13:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5EFF606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A99B8606A31D
+	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 09:14:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A99B8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Hg8FRTAm
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797498796; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=npDgGfoCRD7v1jThRA30oAr9yoMae2uSmiJsJiMgfhw=;
-	b=Hg8FRTAmIK/Ud8j/6HyxyA0Wl0MdZm/7QSlSjiEPZ9FPdXbTdKJlwal1Fu/joumXK9ueuX8HvFyPoFU3gv1YCy62pH0mxnphwFPirOkWS2TNIZzh/brtz2qR1CpQ1LsoXkR1JshFM92QBGG9qdRD244NahUsVGbZclvQCrLRdTw=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R691e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=87;SR=0;TI=SMTPD_---0XHbE8LX_1797498788;
-Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XHbE8LX_1797498788 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 17:13:11 +0800
-Date: Thu, 17 Dec 2026 17:13:07 +0800
-From: YinFengwei <fengwei_yin@linux.alibaba.com>
-To: Zi Yan <ziy@nvidia.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Hugh Dickins <hughd@google.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>,
-	Alistair Popple <apopple@nvidia.com>,
-	Balbir Singh <balbirs@nvidia.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Barry Song <baohua@kernel.org>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
-	Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
-	Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Nico Pache <nico.pache@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
-	Rakie Kim <rakie.kim@sk.com>, Rik van Riel <riel@surriel.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
-	dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
-	linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
-	linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	nvdimm@lists.linux.dev, linux-mips@vger.kernel.org,
-	linux-sh@vger.kernel.org, linux-doc@vger.kernel.org,
-	Phillip Lougher <phillip@squashfs.org.uk>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
-	David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Felix Kuehling <Felix.Kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Dan Williams <djbw@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Yoshinori Sato <ysato@users.sourceforge.jp>,
-	Rich Felker <dalias@libc.org>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Pasha Tatashin <tatashin@kernel.org>,
-	Lyude Paul <lyude.paul@maintainer.cc>
-Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
- and their pages
-Message-ID: <ayOno1uFQGmStsxV@U-V2QX163P-2032.local>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+	dkim=pass (2048-bit key, unprotected) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=J1yXk/GH
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd81927addso4137795e9.2
+        for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 01:14:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797498843; x=1798103643; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=KPkTHqe48Da8LYXlfkxLgeQOpQmJrS8MkhfbUuP3LIg=;
+        b=J1yXk/GH9neVb/wHo/ib+5BmXPJGh4mfSZhiaKOsFJUdqGZjYR228X8yLNUhbcGvg6
+         XifJHRboqvtIumKwQWO84ceWVsBJAwKj5xxrlbzgsXH786U3caqiylh6CPH2e10XpIVU
+         8Sg4Kuoy3dlAHf3hzbRAXc/qPNyxC1oHP0sQxcisCaUkIZH+xOFLbT8YmjHOD39J2MJP
+         4gzeFbgRe2OvvkLec2FeyglwM0h/Z7F6dlbs6Gutilyti9QI7iEJd1YiX0MhUmWzcBmn
+         MmEImGBcm66tEBthmxcT1OOcmCUgtE+Q8wwuM3Z4huV/3ehJisSvJf2nul5GuXkgfzkv
+         LpWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797498843; x=1798103643;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KPkTHqe48Da8LYXlfkxLgeQOpQmJrS8MkhfbUuP3LIg=;
+        b=IeaMlOoyxnS9V1AxGlLvFF93zoi6BrfART7z0jRRHgCtIZIsZU/lCQ2OCY3f2Qo1dR
+         Zep7CqgtsdNkf1yZ/ceC8MkmmePWRbE/2tI4z0CEFhTHT0pJ7snQi/WBIwe27G6KcW+u
+         XO72l/tCIh+uNRiW1E7PWp04T2Qv1HVAPBzZSRVzVOqjMbNTpkvwJxQ3LwZKRVr1ea7/
+         G2wBe0yWIjb2RLHDLZgmnB8XC9JnvrZctaGySbeY7UW6FX5Cj52h8UgxgJQIpevShRVm
+         fxhb20EwzYVI+APKeJ6xoE2Ay/QtxFt+H+xNN2qIRkUNaTS93P4Wib3GRBWHFv35huPf
+         5zhA==
+X-Forwarded-Encrypted: i=1; AL+hErHUdA0Km4nSg3vgVVgxFcyzhC+E3dzFLVMSsZ9SmuEtt5lxmNJvAicSu4pBQyhq0CPlzMH0kMxGLuCioXar@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwa/Q9lQoV9ZtlFPo+sNCMMdQ3pEFQErDf7P6DD9KiK1LeX4gL
+	gG9rW31SSQZ8bfQkIRo3lR0zF6rZfVHzQzm3GW82GlVNlcqYZBvuXEEMenurWTI+Xs+1
+X-Gm-Gg: AZFdTZdRhRuHsnOOyuzpsCZnwikdRlKcCO1ogPABsl72HAoAMz8WYsrjkc/uEZnuMfg
+	x5hIrZK7QW/2fVnKEKzFRi4UtJifZTgCw4zddPGbBpFsWOzrIeATgq1SoDczjeL6s587coj3kNX
+	q1oot+19Kvg0qoEQ5SZCjKrbgrPg0MU8rT1SrHkPto7m/CSCRMoodjiCjzGbTjWxN/IuEcHmw3D
+	2BBFfviKny4i92gToHyYSFuMq0D2iun8x3DmBMwP6z/8ZB3//YqmOe7Ufv11SNPQ9M1F1T/xBCo
+	4Fa9QOOqGNYaAExMiPifVCdWRQ2aH4VGjOT7Sss6eB+ru6KuvzFFhmtXpn7IzQ9o/hg0096u1xI
+	Jetau/M1h+Qk3CoqVAkrLTcDUCewIlQqq0EHTQeC1daBxIFAd1YyBU/RdogvEth9AWQkBFsMkwn
+	eh+CvVyOz+W5S8Es0U0ZEtL0nzWEe68oJ5VFI5F7xV82rQKtzh6MXcUPuvaOM3oRhXLbaYFKEI2
+	bJvcFhUrINzWl7f4cgVh2JAo2fIaSS9FlCHumaoJLp/zjPEXYWQ1HuOa73VbskEOWUpoIS6Cy1R
+	hbvQbsobJ52pKyuZU40khk4AowhoeBuLCykdyJBU4H0RO23IEsZVShziuCftGQSpzATcxm8j+EG
+	sA/0U8NVe7nAirsG/adPizMYSwZRXLwFT5D07r+X2jtPHmzLlHQB0ncQK5BbAwaELaVhdQWdIL3
+	gr+w==
+X-Received: by 2002:a05:600c:3110:b0:4bd:a137:ec20 with SMTP id 5b1f17b1804b1-4bda137ec52mr8989745e9.26.1797498842988;
+        Thu, 17 Dec 2026 01:14:02 -0800 (PST)
+Received: from ?IPv6:2003:cf:5713:9e00:c5a4:667f:7303:bece? (p200300cf57139e00c5a4667f7303bece.dip0.t-ipconnect.de. [2003:cf:5713:9e00:c5a4:667f:7303:bece])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93499b26sm46759585e9.4.2026.12.17.01.14.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 01:14:02 -0800 (PST)
+Message-ID: <38c4871c9bc995008fe966b876a9a2c6e6dac127.camel@amutable.com>
+Subject: Re: [PATCH] fs: refuse RENAME_WHITEOUT if the caller isn't mapped
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: Josef Bacik <josef@bacik.io>, Christian Brauner <brauner@kernel.org>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>
+Cc: Jan Kara <jack@suse.cz>, Seth Forshee <sforshee@kernel.org>, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 17 Dec 2026 10:14:00 +0100
+In-Reply-To: <20261215-b4-rename-whiteout-v1-1-5e646a093c03@bacik.io>
+References: <20261215-b4-rename-whiteout-v1-1-5e646a093c03@bacik.io>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -126,22 +103,56 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
 
-Hi,
+On Wed, 2026-12-16 at 15:17 -0500, Josef Bacik wrote:
+> may_create_dentry() makes sure that the caller's fsuid and fsgid are
+> mapped in the filesystem, but vfs_rename() only calls it if there's
+> no
+> target.=C2=A0 RENAME_WHITEOUT always creates an inode though.=C2=A0 For
+> example, on
+> an idmapped mount, a user who isn't mapped can rename a file over
+> another
+> one and leave a whiteout without a valid owner.=C2=A0 Then nobody can
+> unlink it
+> until root changes the owner, they just get -EOVERFLOW.
+>=20
+> Check the caller's ids for RENAME_WHITEOUT too.
+>=20
+> Fixes: 036d523641c6 ("vfs: Don't create inodes with a uid or gid
+> unknown to the vfs")
+> Signed-off-by: Josef Bacik <josef@bacik.io>
 
-On Wed, Dec 16, 2026 at 03:02:51PM -0500, Zi Yan wrote:
-> This series uses the PG_folio page flag (reserved by commit b26c65bedbff4
-> "mm/page-flags: remove PG_private") to identify pages belonging to
-> non-hugetlb rmappable folios, and stops calling into rmap for user-mapped
-> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
-> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
+Hi Josef,
 
-For pages inserted via vm_insert_page(), memory_failure() can locate the mapping
-task through rmap. Why are these pages being filtered out here? Thanks.
+Good catch! ;-)
 
-Regards
-Yin, Fengwei
+Please feel free to add:
 
+Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+
+Kind regards,
+Alex
+
+> ---
+> =C2=A0fs/namei.c | 5 +++++
+> =C2=A01 file changed, 5 insertions(+)
+>=20
+> diff --git a/fs/namei.c b/fs/namei.c
+> index 895dfe2a9ef8b..78c8bae0c00ec 100644
+> --- a/fs/namei.c
+> +++ b/fs/namei.c
+> @@ -6231,6 +6231,11 @@ int vfs_rename(struct renamedata *rd)
+> =C2=A0	if (error)
+> =C2=A0		return error;
+> =C2=A0
+> +	/* The whiteout is a new inode that the caller owns. */
+> +	if ((flags & RENAME_WHITEOUT) &&
+> +	=C2=A0=C2=A0=C2=A0 !fsuidgid_has_mapping(old_dir->i_sb, rd->mnt_idmap))
+> +		return -EOVERFLOW;
+> +
+> =C2=A0	if (!old_dir->i_op->rename)
+> =C2=A0		return -EPERM;
+> =C2=A0
+> ---
+> base-commit: 4ee2c390d71c910f9d981bd18b895e6b85f572b4
+> change-id: 20261215-b4-rename-whiteout-824271c706e1
