@@ -1,111 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524035;
-	b=IMu3NVeQVwETK6EKdZMgNVGDq7fzzUter+auCUQZrDWvB9k4sToIjiwCXeGbKlL5eroj
-	 tQBnvzuC2lAwWH2gvEAu92VMU+24Jcu9j6bif8JEJRoNYHjExGh7LYcs2lKPZsUGLKTfR
-	 4RgoUnirqD5MUNjBhgEBj6LtppqRezNAqHKR0CtuEGAMx3MtTqpMuD4SXI2LvSIbNgI0G
-	 dZAxZTqachFOBqme1UBYIBLG70gm+2Gqa0QeiQbLLDNO1R5DAa8TNSNg6j7W77981siQ7
-	 dNzjooums2j1cSaZJbWvwelYHgz+NnVMYY+ZubxBX9aV6nmSOLeFjaM3pAHvyg6/KRg==
+	t=1797524206;
+	b=h6FOYv3gl1WCYyMae+xA8MLPMcHECmwcVmDuSv4D6bAX/TDQCH8jkkP79/DKhBIFWcKQ
+	 s335MXES+menKn7ZiK7SMvE1I2xH+LMN11llZKMKLm4BOEQkk78nYlmqi4qQ2AFV48OzS
+	 h41oK3Go62fjkqdh8EkBhtVjAXLdkEna1GVNyqzGOtxRVGQaAa7vsBQR6p4iLMLsJMjcE
+	 Fnl5aXGRtQhHNGM9nTEmCi6qIPCkuFTlsT+JTqgJWrGw7V+79jCc+3+X4F1rpbcBe9CQu
+	 ceseR4yrYU9c0SIXhrLpF438rnxfwR7bul4IaCgsnS3/LW0VwzqON5ukC7sv1EBHgLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524035;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=YO+3VdlBDC5S2q7B4u1gPVrWgylW+PK5raPAYhjiz7k=;
-	b=AtT37cw4NVGA+pqL+f/GJBw/JOaCKXnrexvqwMJjCV6R91m/9bloq9b4wHcYVXvLEKPR
-	 +pMzVfsR9kx83cmGIyGS7gjnmZpgrOqc4E528MzB/q7RH2Bm2pmU9j/57iQIT/JbGsqmK
-	 yhj/gEWntBKKEieY8XKapVVvsdNpBhHGL5fDEjLe0DMxFPzjzoemVOlcHjSwrV31iNp0N
-	 qHiPZOG8/+a/AvwsGNcuYowUmve4KQNwYV9mNb63l/Gg9l4A7RKX86ljeWzHwmdHchmpw
-	 aEduSg5MXdMUHTZ8BL4USXJNFXHqVa3S/YxS768Cje0L89eZnmPaW4WFmABl2ghLr+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524206;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GYKxWLgnIT5qriFWNfChz/EtT7dyQk3dBldvo9ZLQeE=;
+	b=VHgfwZ1EOKDvVK64JkEAAIp+dZpARxqNaWnR+mdOW0yAieCz8vasIioN8Fqjo1KQLoYn
+	 Z5fCC2ooXzzUp20HBrDtDi0suvd2pRhf7QxDS24Ni4MkU5FLgF/7ZT8XxHOH42pw4/wCf
+	 C2HtYHTl/pIzjGQLPd3KGVqXdOlg53WRbauJ79Ii+xAys5itFDikBwCOghX15x2B2XKFE
+	 UuD8m7MEZVCwBgr0AnG53TKkRqYYyQNyEmizJhQsMlR40QRBeyVB//lqgB1tdJvPPAtJM
+	 qYi7RR5+YADtyxl0VZjOvgCuaxKc9GZzGJUYScJraovKUihfOHetBZ71mf+OJg4fV0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=BaeYJbnE;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=oaUC8brZ;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtnrpAXH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F2460A3806
-	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 16:13:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2F2460A3806
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E502606A32E;
+	Thu, 17 Dec 2026 16:16:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=BaeYJbnE;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=oaUC8brZ
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 1F66C1300172
-	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 11:13:54 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 11:13:54 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797524032;
-	 x=1797527632; bh=YO+3VdlBDC5S2q7B4u1gPVrWgylW+PK5raPAYhjiz7k=; b=
-	BaeYJbnETA/VnCNV6jZqJEMZWuXRauQNBJWfj1CsBfZ6GcxYgeBWtVZ4Qdepxsjh
-	+jk9m6jyHUWS5DtZ1ElyX4uIUoLvk0rDGYzlZN12Pi4T8M+O4xY0DECAN9jD2S6u
-	sqQN+aAj50tw2BGPKc/Y4zsyJA4iqNiYBz/AYBw33wF6+r5EsDlSKnIjM7agjRTB
-	6rgaIyhINLPR/fpPd4yBGshu9NecEP83Y/IwH/cCTC5Jok1ajeWF7TM6nqKUK44W
-	MJ+QBNYO1RMoi3vfRItHb58XLROqtXgUlsyU3looY7oNxpjNtahscM+JMUmCzJ53
-	6k9uLwhzlxXcEtmsobXQ4A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797524032; x=
-	1797527632; bh=YO+3VdlBDC5S2q7B4u1gPVrWgylW+PK5raPAYhjiz7k=; b=o
-	aUC8brZFKJKw1KlT/WuiNS1Tzf1t55kJ227iAkTufVap+f+nlfnK7r1/8f//zv4m
-	iOH6jAHzVRvjGJBhFWLQPOuzwPPjYYpapTz9mW7jbLFbp+269ibZv+D6Y1uvsN5p
-	f3Oa94AoS53DwnDSysjKv5xcV0hlnJPe94FQscA1prEhZoCAccai4WZiyktlbfo2
-	1v0U95yWKeieF9j/M37RMXmBF8JroaDK7NTfIZ8AHYBiESVUyZEjXj2QWyQ9PVAH
-	3AEmh4XKaY6XJtQTyVw90cTPThfqvQ7VkCshXwjo2qcwV+nPrnJBY3IR+qgYPESS
-	HoHBERZ8MWjjziBRDdP5w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797524032; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:I7MnfTpS5/K1H78tsiTu2IVDTiZRHDJtTaX12bCNVAyNT61
-	ZOje//wMBUgE47Q340NAoGg7aGwNJm34ElC2yab8K6iu3r10slHFaxAArkDkO84n
-	0qoaBFXFm2KWlRg4JHq9OzwPsTTooo7jAl70cgvLiPJaw8ougVCEZ0/80br4zMXW
-	dhEcgX7yjhyLK7ClR+z5TBjODiA+sk9U+EbvRJImSuMNZMeLt4jvNp6Gp/2UEaKF
-	M4jrTIJr7LIMaSrvaVlPgjt2AJP0BPABuSQY0s3svWDZ8RtufUAYeF4a0gxPcLIS
-	bD/Y4KYka5zrJJS3rcDbvtVQoj9ri+SaKvCbN5g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:tXXhq/Y82/jmQeJ5uezPvd+ZB9LxeFJuWM2J8+4XfB4=:XZHAO8IGBvWtfZT3uY410Q3CyUIW+Ll6PtmTmbu7dHo=;
-X-ME-Sender: <xms:QAoka7C_hMR1SocGInpY80K0YWdIAj0KAaYWN_flIjTn6RkFE6FPIw>
-    <xme:QAoka8WRjCKbi9c4grRSqhRgzVJhh7rP0VEpqfuYotJFiAFlplezI5wuqZVdCzN-6
-    i81JTquLJ6OSSid2rlZUSsAlPzFrFXViowgZw_LAx6itC0jcV3dpaKS>
-X-ME-Proxy-Cause: dmFkZTFjG7i9tIk40+sU4/WMRDO4OJYdyLXXaksjxv6OspiXmu+o8CghAToHwPUx+U9EwK
-    mQSL0NHDDy6TmAO9Xd6HXAYjCi8CibbxDoLe9UR9XhE/rilMwP9WqgDvFuKFdkVe4UZck9
-    koN4vypZOVMrGgi5X5ski5EUwKxRE6Q572Ef1WKQUQszHXQFWWPEFpmDY5IbnaCKaIHmlJ
-    ViBAhaWcLs70v5AmLCPKb2tauM66hRT90pdYgrM+LmfPeuGqOpYOataYj/Wb9tvlERrA9a
-    aY8uo8x3b8ZNQDaBQM19J02mzqQ8VbXqoeHVQdHj1Hz4K37QGEOFL26lYTuNphwuSOATRD
-    x8b/9opdyTBy+6m2v0+PcfeZ0L3Y6pPCTvqAgPK9T80lTMZ7/6bY5pEhf8gHX3I9ek6/Qx
-    gYGtSfDC7H11wZsbLLLT+C4isVdl6tEsNGtQS70M6HH6bTFbzUB1/vzoch/X4atm1swJs1
-    1lq1s0RLOC8raYzz4EFlrF7Oyq94xTpjk/5tCryvWz06X3z8uL5Tj9uHy28QpKOFS89zhh
-    P3kWrio12qSjCGv3ct72IFmflE2GiBrSFnYVwU92RkI6XsQrlXOseuW67IwNUq4H7usDRI
-    PTZW6kYZl+ZXVhjH7yYMEiyYVMK89ZDY2hwefXYEA3NrEthixzC8jvmbNIxg
-X-ME-Proxy: <xmx:QAokax8qdzPoQ6ApSYpHz5UEfFZpSm0L2Md4QUEU5mXwVGuXRk7L2g>
-    <xmx:QAoka64QqeAGKGvXwo97E8f5xRscWI2595fDfCxZ5iawNf2N5Yu6Ug>
-    <xmx:QAokayb2yvB5YR3Gf1t_BK5EH6rOegZdhaY_sTKZIbwxOtOoQHaQ8A>
-    <xmx:QAoka08xt1wtBIUFCnhv54NILRpJyzqbEwBSve7SWs7c2D_dHTMLKg>
-    <xmx:QAoka1dmnscIdJGOcuZsSc9skFrIx_H7PBRdxzhhVvIKOQvmgR-l7fme>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 7164DB6006F; Thu, 17 Dec 2026 11:13:52 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtnrpAXH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03AEB1F000E4;
+	Thu, 17 Dec 2026 16:16:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797524205;
+	bh=GYKxWLgnIT5qriFWNfChz/EtT7dyQk3dBldvo9ZLQeE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CtnrpAXHc8uEH7W90wW6lobWTvcMwYqKPBPmZihUWnaz6PyrpXMu/D4+AwlOTCeoy
+	 lyraX6ikVPG3eMGPVWCdwqMBQrKOsu9LEn9dXwN2o25LmFiomuyap40b8KFpNXD8Ha
+	 884jGZ10Bktp+kxYdL2XrQHTk3CugH3i29abV4ksoXoGQuDT8fPlB2mxCaYfp1MO6w
+	 88S1ubVKpH1t8dc3k+afZfDBwOW1hWZFz+6QdsyKyaI9ZpO0O7usjEIpYv/v65ZR9Y
+	 HG9lwCfAyTP+ipUbuaxUJZvMDNue5MM6l/8gWmqvX/nF7K/lifECyLKBxXaYULlidM
+	 WCEdv1etQ1Png==
+Date: Thu, 17 Dec 2026 16:16:37 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org, 
+	vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
+	rppt@kernel.org, mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
+	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
+	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
+	memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev, 
+	emil@etsalapatis.com, brauner@kernel.org, jack@suse.cz, adobriyan@gmail.com, 
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org
+Subject: Re: [PATCH 4/4] mm/vma: add struct vma_read_ctx for VMA lock or
+ mmap_lock readers
+Message-ID: <ayQK2UNk6GkEtYC0@gremlin>
+References: <20261214022125.150073-1-surenb@google.com>
+ <20261214022125.150073-5-surenb@google.com>
+ <ax_nj1cPvx4MHd2E@gremlin>
+ <CAJuCfpHqPZ=_XkEo0aovvNPHJ+MKnTL7R-rTiUze-UjrSBov3A@mail.gmail.com>
+ <ayAkJw0BH3Z2ryUJ@gremlin>
+ <CAJuCfpFHeGPUDwihZN5_tSDdhWogoT1arZ-AdQJK=Wh-rEkmZA@mail.gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -115,142 +70,23 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A9ZMF3vZ4Uro
-Date: Thu, 17 Dec 2026 11:13:31 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Miklos Szeredi" <miklos@szeredi.hu>,
- "Amir Goldstein" <amir73il@gmail.com>,
- "Christian Brauner" <brauner@kernel.org>
-Cc: "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
- "Christoph Hellwig" <hch@infradead.org>, "Chris Mason" <mason@kernel.org>,
- "Chengguang Xu" <cgxu519@mykernel.net>,
- "OGAWA Hirofumi" <hirofumi@mail.parknet.co.jp>,
- linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <20261211-b4-ovl-containerized-sync-v8-9-38df60ef4bec@bacik.io>
-In-Reply-To: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
-References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
-Subject: [PATCH v8 9/9] ovl: warn about a dirty upper inode that is not tracked
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAJuCfpFHeGPUDwihZN5_tSDdhWogoT1arZ-AdQJK=Wh-rEkmZA@mail.gmail.com>
 
-If a call to ovl_track_inode() is missing, syncfs() and unmount silently
-skip that inode, and the loss only shows after a crash.
+On Thu, Dec 17, 2026 at 08:02:04AM -0800, Suren Baghdasaryan wrote:
+> Hi Lorenzo,
+> I looked into it and could not find a good way of reusing the APIs in
+> this patchset to simplify uffd locking. They are different enought
+> that it's not a drop-in replacement. I plan on deeper refactoring of
+> that code but it will be a separate patchset. In the meantime I posted
+> v2 of this patchset here:
+> https://lore.kernel.org/all/20261217155756.3506853-1-surenb@google.com/
+> Thanks,
+> Suren,
+>
 
-To find such calls, warn when an untracked inode is evicted while its upper
-inode is dirty.  Use pr_warn_once() and not WARN_ON(), since others can
-dirty the upper inode as well.
+Ack, fair enough!
 
-Avoid the two kinds of false warning that fstests runs into:
-
- - Decoding a file handle can change the atime of an upper directory, so
-   ignore an upper inode that only has dirty timestamps.
- - The upper directory can be filled before the mount, so track an inode
-   whose upper inode is already dirty at lookup.  A sync then writes that
-   inode too.
-
-Suggested-by: Amir Goldstein <amir73il@gmail.com>
-Signed-off-by: Josef Bacik <josef@bacik.io>
----
- fs/overlayfs/inode.c     |  2 ++
- fs/overlayfs/overlayfs.h |  2 ++
- fs/overlayfs/super.c     |  1 +
- fs/overlayfs/sync.c      | 40 ++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 45 insertions(+)
-
-diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
-index 6d4ca6f3dd2a2..02cbd4dd82bb5 100644
---- a/fs/overlayfs/inode.c
-+++ b/fs/overlayfs/inode.c
-@@ -1330,6 +1330,8 @@ struct inode *ovl_get_inode(struct super_block *sb,
- 
- 	if (inode_state_read_once(inode) & I_NEW)
- 		unlock_new_inode(inode);
-+
-+	ovl_track_if_dirty(inode);
- out:
- 	return inode;
- 
-diff --git a/fs/overlayfs/overlayfs.h b/fs/overlayfs/overlayfs.h
-index 37a810478327b..da35740910a5d 100644
---- a/fs/overlayfs/overlayfs.h
-+++ b/fs/overlayfs/overlayfs.h
-@@ -911,6 +911,8 @@ void ovl_track_init(struct ovl_fs *ofs);
- void ovl_track_exit(struct ovl_fs *ofs);
- void ovl_track_inode(struct inode *inode);
- void ovl_untrack_unlinked(struct inode *inode);
-+void ovl_track_if_dirty(struct inode *inode);
-+void ovl_check_tracked(struct inode *inode);
- void ovl_drop_tracked(struct ovl_fs *ofs);
- long ovl_nr_cached_objects(struct super_block *sb, struct shrink_control *sc);
- long ovl_free_cached_objects(struct super_block *sb, struct shrink_control *sc);
-diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
-index b0a508d812b56..7f0d6d20a4d2d 100644
---- a/fs/overlayfs/super.c
-+++ b/fs/overlayfs/super.c
-@@ -249,6 +249,7 @@ static void ovl_destroy_inode(struct inode *inode)
- {
- 	struct ovl_inode *oi = OVL_I(inode);
- 
-+	ovl_check_tracked(inode);
- 	dput(oi->__upperdentry);
- 	ovl_stack_put(ovl_lowerstack(oi->oe), ovl_numlower(oi->oe));
- 	if (S_ISDIR(inode->i_mode))
-diff --git a/fs/overlayfs/sync.c b/fs/overlayfs/sync.c
-index d204daabc1c72..c34eda3894125 100644
---- a/fs/overlayfs/sync.c
-+++ b/fs/overlayfs/sync.c
-@@ -164,6 +164,45 @@ void ovl_untrack_unlinked(struct inode *inode)
- 		ovl_untrack_if(inode, ovl_unlinked);
- }
- 
-+/*
-+ * Timestamps alone do not count.  A read can change the atime with no call into
-+ * overlayfs, as when exportfs reads a directory to decode a file handle.
-+ */
-+static bool ovl_upper_dirty(struct inode *inode)
-+{
-+	struct inode *upper = ovl_inode_upper(inode);
-+
-+	if (!upper || !upper->i_nlink)
-+		return false;
-+
-+	return inode_state_read_once(upper) & (I_DIRTY_DATASYNC | I_DIRTY_PAGES);
-+}
-+
-+/*
-+ * @inode is new.  Its upper inode can be dirty already, from before the mount
-+ * for example.  Track @inode then, or ovl_check_tracked() would take that for a
-+ * modification that overlayfs has missed.
-+ */
-+void ovl_track_if_dirty(struct inode *inode)
-+{
-+	if (ovl_upper_dirty(inode))
-+		ovl_track_inode(inode);
-+}
-+
-+/*
-+ * @inode is being evicted.  If it is not tracked and its upper inode is dirty,
-+ * a call to ovl_track_inode() may be missing.  This is not a WARN_ON(), because
-+ * others can dirty the upper inode as well, like a task that uses the upper
-+ * filesystem directly.  fstests looks for this message.
-+ */
-+void ovl_check_tracked(struct inode *inode)
-+{
-+	if (ovl_tracks_dirty(OVL_FS(inode->i_sb)) &&
-+	    !ovl_test_flag(OVL_TRACKED, inode) && ovl_upper_dirty(inode))
-+		pr_warn_once("upper inode is dirty and not tracked (%pd2)\n",
-+			     ovl_i_dentry_upper(inode));
-+}
-+
- /*
-  * Get a reference to the first inode on @from, and move it to the end of @to.
-  * It stays tracked.
-@@ -307,6 +346,7 @@ void ovl_drop_tracked(struct ovl_fs *ofs)
- 	cancel_work_sync(&ofs->release_work);
- 
- 	list_for_each_entry_safe(oi, next, &ofs->tracked, track_list) {
-+		/* OVL_TRACKED stays set, for ovl_check_tracked() */
- 		list_del(&oi->track_list);
- 		iput(&oi->vfs_inode);
- 		cond_resched();
+--
+Cheers, Lorenzo
