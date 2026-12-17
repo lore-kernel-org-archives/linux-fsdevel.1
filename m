@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527040;
-	b=Jb5muJwTWuxIQ77XiYzlrxPkhaPHJqRT6cfqKRXMy1H65k5OeUeXLJbIt3F1J8+2ib5x
-	 7FkMipD5tdA/3iWvr1wcoSX+oCRuswGVVmKJsAArbrBAy+gfNVgEhT9UyRZMF0XAmEe/q
-	 AHOzrwhkyPYJYY2uVs2fZOPz6N9Ul5iYAva9swiXteoAbEaUBjlhRvaAwrh0u1gQ2z6CY
-	 M1NbXrv3H7pEL30NKIdHPsARHTe3mMYeLp823a8apy+zHgIvSg8ZkWRNdJGLneBPIOPNZ
-	 3xThzkSl9GGigTy5GosdHTNBBmcKjwCqlHATOYi/H5oOXRKBtDT85wuJqwDpfPaO9Mg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527040;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797527119;
+	b=xvtlTPUDuICpP5vEIy/i7I4hca28TlSl1Wl2EdRrKD6IDaug9VFa8GCtjZKzjw9Mbnxc
+	 2cnSCE6qI61IkiD03OK4A9qago5IzIvK2WIFHrSPLToxED6xab4jbf31bI/M+XX5Hhsaz
+	 OOtiMSf8kMjDzWuHoAwUkzh4EgDQzs3Ptxy67Dhe6cTGutW/ty6LzLHS1mhPBngLlm8Ru
+	 FFup9ECCYWfnKUJUJTJA/Ip/htzHe6FX+C4Gyym2wDLci8A6lnzfte470lW7n6n6UPl0Z
+	 Qwh1061ag3OgGcvHH5+Eu+46ucjBfZJmizkUMkqu2qaRX4OKRc5+Vs/Np3a0NeBb7ow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527119;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OTN4QTd9ngSs6yj85E4ftu5BkbLnA5Fi1vP6EjBVnHE=;
-	b=rgkac4WSnC2aEgMQRwm5ELCyEDErsDZSSs0bnrLq5ddPQjjY2Lc10TDvknJE1GMqRd+7
-	 88Kfh+qyCeeg8Fhs8Ty9i7Uj3V7gyl2zqTpJ3g+ufsdsQAwPN6HkZnVuQPuXNqZkgVwC2
-	 rIAM+GHf5cFH4NErC3HPBaKHfDEeCB37hcE41g41Y3mEpLlFZz5lttO8HYFmheTP36q/Z
-	 2oNopfjVumPc1wXypmyCiBxE+FeD2McOVxXtAIr1lG7SKs8WtCV9XQDlhl3QalSu+lwUW
-	 NU+fqOXtsXVZtUFoFfVZnb4ATViMoTpx6ykxnmA4UfVjT9lQ3ozWWzjv8fKddXxJCXA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cs.unc.edu;
-	spf=pass smtp.mailfrom=cs.unc.edu;
-	dkim=pass header.d=cs.unc.edu header.i=@cs.unc.edu header.a=rsa-sha256 header.s=google header.b=bNHTiO0j;
-	arc=none smtp.remote-ip=209.85.160.54
-Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=xbQcT1O5bTsn3OKLBsICjjOSk8bnxOndEpRQtXmlm5c=;
+	b=U7L63XYujOx5GBkZSwX3gmyZYXkexRNgm9d+KZhlHmozsv75hluu4l6QzC5oDuNCuGvt
+	 CAXDdFVNuBmakAasBfShhOhPycnpGyzYgr3cmvpiU5MoKfNX38GMZkcW0fpQYwelj8br8
+	 cTA9f/XLaEgnhwGS3rm9Wi/YR9ifbaFeKekcQx6oQXhWGSk9pqg5twJQBNW80dyNSMgOV
+	 j7PFVlNhiRNvX2GSBL9Rvyzd0uysvFQZz6VBvX7bzN5SnH90MsthljNiUr0cR916nZ04E
+	 5WiLrRHXAibcLMCx5S6W0T35KEmmCRUcDWp4ZqAnib1GQP7Wev6EVIXywhQ04UjBTIA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gh5iyWMm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A2D606AA02
-	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 17:03:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63A2D606AA02
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cs.unc.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.unc.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AC69606A684
+	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 17:05:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AC69606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cs.unc.edu header.i=@cs.unc.edu header.a=rsa-sha256 header.s=google header.b=bNHTiO0j
-Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-475920b9ca2so333721fac.1
-        for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 09:03:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gh5iyWMm
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c56ac34384bso111737766b.0
+        for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 09:05:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797527118; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DWEvmsn1ieCE+KQLTJ7+9lta77ek/05TWgwffVXHMdoq16ooVghaDZavkRxKeANkty
+         +61fBr8lBQx9rxWV651xq/nM4ysKcBzK2t2ErgzDgumVVujilwbh6SiPaPpkURuS5c5c
+         Th/xrr86XzJ9Ab0DoVcUgIGOyE+uKkBhiiPYF7wRVVUiuHwBu3g7z0FXQccAIUYNhPTe
+         tVFU0/PopeRA8wwSzIKXgSAnuE3Zga5eXimJGtUjklkMRyGnHfKqeERNXx0zEYniRK8n
+         BJI6LcX9fUsx73ymm7pXgxqci8aYz/zhBWhWNxFGDc6DvkiGbdP402q4XgLk6lR19+ZM
+         IePw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=xbQcT1O5bTsn3OKLBsICjjOSk8bnxOndEpRQtXmlm5c=;
+        fh=8QUx87t9E3BIalKxKJPuTIohWQFEmFCk5VBRpvFH1mA=;
+        b=pnkd7MC6JVv0G/kc6e3rO/GbxF8FGdwLoBV774FW9bxL+OznG14I8Ke4TLfcxk+58B
+         oeSdIcHagJXa3pSDWs+oyjVOVaJQucX/4mVmFvKkEaaeew4DFP/hMFD954Ogvx3VZkgR
+         NxoQvaNS/8kYFLjoEhVPKbbzx54bSRQZKqEwVPGhRC+XOxtyNahIS28cZEFfW8DYhUzd
+         094eVlaeIHlkJWZ22KaZykcoVstJqtoMj2mO9n1GxWUZDiFoOdvA9IsjcNmrFiskCWOG
+         onsL6b5Tx4rpiFxtl4UpMfu4JR81waC3pD0VWiGTd9bZ9lyPkwbkeAq4xd/j/s+uuwm0
+         PWqg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cs.unc.edu; s=google; t=1797527038; x=1798131838; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OTN4QTd9ngSs6yj85E4ftu5BkbLnA5Fi1vP6EjBVnHE=;
-        b=bNHTiO0jV8EuFGrdcOhlxjz870XedVFTCrlGt2Rh0Fu0LjUjGNE1FZKVTzWB165Z16
-         lAZAmvQAd8TT06R/w4OYJ4P7pIa5FWVG3I8VLv/ApX/zionHmGJsHGKCujENx3rW8bNa
-         YdA8el3TUeuHcJVgh8wsDTYXgamX0QmBzsSuRSLi/HD1+aaJEpjDY1qeyVfMzSl4ALDF
-         8BqBFIF5ZYX84wddkfmU/jAp4m/KE/wLR73ygCKtAKVdumMy0albqR5igOtwt8zT6lT5
-         InDdfkZQmVHmu23XqbeBbH5CQtK4EQFJ8x1MVr5Rob3T6bnIfL5N5J/ciV3AAktejwJS
-         KWeA==
+        d=gmail.com; s=20260707; t=1797527118; x=1798131918; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xbQcT1O5bTsn3OKLBsICjjOSk8bnxOndEpRQtXmlm5c=;
+        b=Gh5iyWMmkINvi/fWs2dGH9z2UOryfYopDsIPBNgtJQ72KrQ8CB6yUDVvSBJBtanBga
+         lzNgpQ4ugotr6p4bBtyBSlRsBPGp89wXjV3QqKMHhJok+jsnRDJvw5aWZsjUvxGVR3p3
+         VsFGbGj+MXCUYLvbVQiCFTx4Jor9WFOUXNRlnd36dgbSlIPfncOCoXE6N9QeG9MUMcek
+         ucZmhA23HfP2ZZm6QFiYlXoSj1wf2MlDBGPdDXCFVDF3D6Kb4so03tK78TUXPQrxO369
+         HQqzoCB1HnPf3rHp+TTL4yJx9hlylcVYuBEnau26r7hAEv5GegMPZzg/bGhm+nXthIWm
+         LX3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527038; x=1798131838;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OTN4QTd9ngSs6yj85E4ftu5BkbLnA5Fi1vP6EjBVnHE=;
-        b=yZouKstgRUKUL8tA27TgVIahwQ40xkhezCHMj5AqeiwupFQ7eUElK0e1R8U2U76ZIC
-         MvCyb4aqka38+sBp6Dtj4sP92K1IbYwA/yJRqUk6HDrV2CTRM89JkKL/eIbfkMaelsWu
-         /sqmKgTDgMf45aHNZyvPBWCLwenF7oLI1g2z2ZFN9XcbYwkDNFX62Inl93+q4BRgoTDX
-         G8o29XwI1FdMKRko3h1OGa8ED4iBzqfUPWbk0Jvmf0JCbvi/ql+5vz/mUZeJZAr83Ub7
-         mp/tssX2xAs6FTMHlVgUbk/3+07YHvADad2EvbXR/B4hT23x0HjL1lBx0yjgWutZmIdK
-         Md4A==
-X-Forwarded-Encrypted: i=1; AL+hErF1qPNmxTMI2kwMxKMBlwchJDZGANMdh1cyRMAioYO/a1eI3n7ZfykIXxsGcKCM3gT+Dw2VncPDle65DwI1@vger.kernel.org
-X-Gm-Message-State: AB4q+uEiN7ZacAJrfAUw28fbHkJiXZSZCm4LDNmnhVvH69V0UmRoQv1d
-	GtktizlhjYsbCkhhaqsc3Iih9noqrck8OIw+vuVvqAEplvoLO8kDUAfXKFxVVQA5jA==
-X-Gm-Gg: AZFdTZfEq0TIusA/+TnHts/lfOhdvWXP0zuLK3GIKHhZub/2JCACVoOaZdNtdAVxNpx
-	i/0WTZ3ctNziE5nZtP9DG8AH6Rx+yZq2Ww15tqSZIa3YjoNHRi8M+qiyoR2fc5025QD7ZhHx6ye
-	UyCxneBNOOHyrjQfwuGNZNWat2Jf92rqiLCeFdhkxbvqU5Y3DpW1POPxk8YIL3/mZjnrAoZI2r4
-	+tKovWeA8Ieh+6BvYjtPAdKlb2EKdilgzrNootXM1ssl9i51qROi70xfWYgYfEZB84yjtG/uiNN
-	fQHNcHwwyZxemJTWtaSBviZZZWPLTEiyCto/SvyapiTdAvXwiv1L9sdrlsjMiwbFJEHuCBsz9+3
-	355SkFHT1RnsEsU50N9TGIbILIolXYAp1StIbKJOhMd76qPDeCqyAw9GWMGWiOBVe7nsFmBKgny
-	daE7DIgfvO041qAz/mL9KYhKId6b3GCDtN8OqM057lLZ2dqv1sVO8pbWstJJDTg5TvD4W2LNDX+
-	vaqWLI1VbkOaYK0LJlMhpSBU4pJZ4kiCybHWpcF4vhGBrHBMMX8b2SAtrWlAxItTanXgBcs2bQU
-	d7wkL/NgxbOVexkWxwBqCe+60VrspOnWm1LkZgdaSd/T5jCZiO1ggkck/9Bbq9fHyIDN46uQ
-X-Received: by 2002:a05:6808:30a4:b0:4c4:9f7e:92ce with SMTP id 5614622812f47-582733d2691mr1837101b6e.38.1797527038082;
-        Thu, 17 Dec 2026 09:03:58 -0800 (PST)
-Received: from cobra01.cs.unc.edu (cobra01.cs.unc.edu. [152.2.130.143])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92435841e7asm48590326d6.34.2026.12.17.09.03.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:03:57 -0800 (PST)
-From: Hengyu Liang <hengyul@cs.unc.edu>
-To: slava@dubeyko.com
-Cc: glaubitz@physik.fu-berlin.de,
-	frank.li@vivo.com,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] hfs: avoid reusing occupied CNIDs after deletion
-Date: Thu, 17 Dec 2026 12:03:48 -0500
-Message-ID: <20261217170348.2297781-1-hengyul@cs.unc.edu>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <5c95b15019a6a446deb05c83a20461213388c0f1.camel@dubeyko.com>
-References: <5c95b15019a6a446deb05c83a20461213388c0f1.camel@dubeyko.com>
+        d=1e100.net; s=20260707; t=1797527118; x=1798131918;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xbQcT1O5bTsn3OKLBsICjjOSk8bnxOndEpRQtXmlm5c=;
+        b=EID/oPM0w+olwl9A5PxguG2fP92I4Li1VfiP+muhkXVZ4QrvdmPRUZSJVX7VUMMcW3
+         kV1tbUP9L3jbPSsrP8iX2WxFZVYaniq9Q2sQ772JzeCC1A5iC+TxNMPg5rFfZt5TY116
+         QCdp+emDLxM7+qd8p5wcr6Df1VRVyoKDWyzE7ztKZARBPCRS4dv1EIxALMs2Vz8jEdUp
+         i/FseJYI5oHTgDSBAKVGDWSlZJshcggoxPuWfywohSfqcNuWe3HWbJ3V0CrMuB7ovU/T
+         6/HToowyWOomkXjw0oCaQLEgxVV/JdD+2Iipd3PFAQWEUTD1Da6SRwlxtYpUIOO7coAI
+         oB0g==
+X-Forwarded-Encrypted: i=1; AL+hErFZGVReuMpbtKobD+Ics0BU6iF8gGPzOsoYZN2k789749ll1DYMPpktExH4lC5iyi4cadUV91yMllOhgZiU@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5rE3yk6By5vom7HJdChdObj8IAVf0pZKOQHZWSK/ckaL6OXqE
+	qFJ55COpJ782Fl7DLib64q62iOk3jL0IwTZGQwUOX8/8WRFkR9ZJeUj5bSU0NJGClw4Y8Apu4Jr
+	j2bwZEHUsE1k7wDnL1wzPtFX5gckS8po=
+X-Gm-Gg: AZFdTZfbO7ZfjKkZH1TV2Vywpr9AROsXeEqJnUC2BCeAiswoSwPargLEIR67qMds4ax
+	OVT98biZ3U4qBtSV15ZOngv69gytXiSWITh6EhMPR+FRAekx006/WjbC8hUfktxLH6nAO3uUrpO
+	vuwWfyk498tOkhcjsr4doFxQbiXla3h/qdhmYht6ln0ern+uwAbB5NdCWodlhYUlT89JTcWkSJ0
+	3j0ackU/JziL7EPcotH9s/YAW1uAFv+SE77vjCgAQnbzVtk11LhrL/jR3Rqeho9AcYrpc2hME7N
+	xwPrfAH1VjVZNya+ZAit+iCc0JJIBKrHM5D8OkwCajBQn7athMnpyfr9eRiH3xiJDdx58O2R1yO
+	crqO6l9/eLErIegfAZ5BDt6h7Jbbl8pDXrAipsUnUdDLYxBYoQoVD7FDpYA==
+X-Received: by 2002:a17:907:3f9a:b0:c52:4f3a:bb15 with SMTP id
+ a640c23a62f3a-c56a35bce43mr190464966b.19.1797527117491; Thu, 17 Dec 2026
+ 09:05:17 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -100,201 +104,64 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261217113808.16536-1-zakinko@snowrabbit.org>
+ <39870f9de27903fdb6a6731ad691ba0e6e4ad33b.camel@kernel.org> <20261218-acl-reply-jlayton-1@snowrabbit.org>
+In-Reply-To: <20261218-acl-reply-jlayton-1@snowrabbit.org>
+From: Takeshi Nishimura <takeshi.nishimura.linux@gmail.com>
+Date: Thu, 17 Dec 2026 18:04:40 +0100
+X-Gm-Features: Aa3M54qUYnHsKp5urXVEdPojQVWoGB_2COVfylXCBZ6r6OcnxbkrxTixb-DNU-Q
+Message-ID: <CALWcw=EWkgPGdg2tAU9Egj=3XP8awv8G6jf-BsfGwUGkX3AUvA@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/3] NFSv4 ACLs between filesystems and nfsd
+To: Showta Ishizaki <zakinko@snowrabbit.org>
+Cc: Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, cel@kernel.org, 
+	neil@brown.name, okorniev@redhat.com, Dai.Ngo@oracle.com, tom@talpey.com, 
+	brauner@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, trondmy@kernel.org, 
+	anna@kernel.org, agruenba@redhat.com, bfields@fieldses.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Slava,
-
-Thanks for the review. I agree with the remarks; the answers are
-below. There is one point I would like to check with you before v4
-(the uncomputed argument).
-
-On Tue, 2026-12-15 at 14:28 -0800, Viacheslav Dubeyko wrote:
-> > +static inline bool hfs_bnode_is_catalog_leaf(struct hfs_bnode *node)
-> > +{
-> > +	return node->tree->cnid == HFS_CAT_CNID && node->type == HFS_NODE_LEAF;
+On Thu, Dec 17, 2026 at 5:41=E2=80=AFPM Showta Ishizaki <zakinko@snowrabbit=
+.org> wrote:
 >
-> I would like to check that node and node->tree is valid pointers for
-> any case.
-
-OK, I will add the checks.
-
-> > +static int hfs_brec_calc_max_cnid(struct hfs_bnode *node, u32 *uncomputed)
+> On Thu, 2026-12-17 at 14:46 +0000, Jeff Layton wrote:
+> > It might be more palatable to do this with export_operations instead of
+> > inode_operations. This mainly be of interest to nfsd anyway.
 >
-> I do not very like this uncomputed argument. Could we rework it? Maybe,
-> we need to keep it into some structure that is not currently argument
-> here?
-
-Yes. I will remove the uncomputed argument and keep the state of the
-walk in a structure, as you suggest. hfs_btree_max_cnid() will have an
-array of these, one entry for each level of the tree:
-
-	struct hfs_max_cnid_level {
-		u32 node_id;	/* node at this level */
-		u16 rec;	/* next record of the node */
-		u32 max_cnid;	/* largest value found so far */
-	};
-
-The walk starts at the root and works like this:
-
-- Leaf node: its max_cnid is the largest CNID of its file and folder
-  records.
-- Index node: look at its records one by one. Each record points to a
-  child node. If max_cnid of the child is already computed (it is not
-  HFS_INVALID_CNID), the entry keeps the larger of its own max_cnid
-  and max_cnid of the child. If it is not computed, the walk goes down
-  one level, computes max_cnid of the child in the same way, comes
-  back and uses this value. Then it continues with the next record.
-- When all records of an index node are done, max_cnid of its entry is
-  stored in node->max_cnid.
-
-So hfs_brec_calc_max_cnid() does not need to tell its caller which
-child is not computed, and the uncomputed argument goes away. The leaf
-node case becomes a function of its own, and
-hfs_brec_update_max_cnid() calls this function directly.
-
-Would this work for you?
-
-> > +	struct hfs_bnode *cnode;
+> Thank you for reading it. For these three patches on their own, I think
+> you are right: nfsd is the only caller, and an export operation would do.
 >
-> I don't if it's better. But, maybe, found_node?
-
-[...]
-> > +	__be32 data;
+> I went with inode operations because of what I would like to send after
+> this. One part has the VFS present system.nfs4_acl and its dacl and sacl
+> siblings from the same operations, so a local nfs4_getfacl sees what a
+> client sees. The other has setattr_prepare() ask the filesystem, rather
+> than the owner check, whether a chmod or chown is allowed when its ACL
+> says so. AFS-style directory ACLs are the case I have in front of me:
+> there a writer of the directory may chmod a file it does not own. Both
+> need the inode, not the export.
 >
-> You are extracting node ID. So, node ID will be better than data name.
-> Because, who knows what is data?
-
-[...]
-> > +		if (!keylen || keylen + sizeof(data) > len)
+> If you would rather keep it to nfsd until those are worth discussing, I
+> can rework this round around export_operations.
 >
-> keylen == 0?
-
-OK to all three.
-
-> > +			hfs_bnode_read(node, &rec, off,
-> > +				       min_t(u16, len, sizeof(rec)));
+> > Quite a few sashiko comments on this, fwiw. You should probably have a
+> > look.
 >
-> Is it some error processing?
-
-No. hfs_cat_rec is a union, and folder and thread records are shorter
-than it, so this reads only the bytes that the record has, and never
-more than hfs_cat_rec. I will write it like the code that this patch
-removes from catalog.c: a record longer than hfs_cat_rec is an error,
-and otherwise all bytes of the record are read.
-
-> > +				if (len < sizeof(rec.dir))
+> Thanks, I am going through them. Some are real, the ACL cache on the
+> client in particular, and I will fix those before the next posting.
 >
-> Do we have some check already for this?
-
-Not on this path. hfs_cat_validate_found_cnid() checks the length of a
-record found by a lookup, and is_hfs_bnode_range_valid() needs a
-struct hfs_find_data, but here all records of the node are read
-directly. I will write the checks here in the same way as in
-hfs_cat_validate_found_cnid().
-
-> Do we need default case here?
-
-Yes, I will add it. Thread records have no CNID of their own, so they
-get their own cases and are skipped. Any other record type is an
-error.
-
-> Should we consider this logic as a function?
-[...]
-> This flow looks bad for my taste. Let's have something like this:
+> > The main question I have is what your use case is. What are you
+> > planning to do with this?
+> >
+> > Are you reexporting NFS from a 3rd party server with nfsd and want to
+> > pass through native v4 ACLs? Or are you doing this to get access to
+> > native v4 acls with an out-of-tree filesystem like ZFS?
 >
-> switch (node->type) {
-> case HFS_NODE_LEAF:
->    <logic>
->    break;
->
-> case HFS_NODE_INDEX:
->    <logic>
->    break;
->
-> default:
->    return error;
-> }
+> The second. What I want is ZFS with its native ACLs exported by nfsd,
 
-OK, I will do both: this switch, and a function for the logic of each
-case.
-
-> > +/* Forget max_cnid of all nodes of the tree */
-> > +static void hfs_btree_drop_max_cnid(struct hfs_btree *tree)
->
-> When do we need this logic? Which case require this?
-
-When max_cnid of the nodes above a changed leaf node cannot be
-updated. node->parent exists only in memory. If one of the nodes above
-was freed under memory pressure and is read from disk again, its
-node->parent is 0, so the walk up stops there and cannot reach the
-root. Then the nodes that were not reached may keep an old max_cnid.
-If it is too small, next_id could be lowered to a CNID that is in use.
-So max_cnid of all nodes in memory is reset to HFS_INVALID_CNID, and
-the values are computed again when they are needed.
-
-> > +static void hfs_brec_update_max_cnid(struct hfs_bnode *node)
->
-> Can we survive without returning error?
-[...]
-> > +		hfs_btree_drop_max_cnid(tree);
->
-> Why should we drop everything? If we cannot calculate, then it sounds
-> like serious issue. No?
-
-You are right. In v4 the function returns the error here instead of
-calling hfs_btree_drop_max_cnid(), and hfs_brec_insert() and
-hfs_brec_remove() return this error to their callers.
-
-> > +	if (new_max == old_max)
->
-> If there is no change, then why have we done the searching of new max
-> CNID?
-
-The function gets only the node, so it does not know which record was
-added or removed. It computes max_cnid of the leaf node again (this is
-one node that is already in memory) and compares the new value with
-the old one. In most cases they are equal, and the function returns
-without touching the parents.
-
-> > +			node->max_cnid = HFS_INVALID_CNID;
->
-> If we have valid max CNID, then why have we changed it to
-> HFS_INVALID_CNID?
-
-Because max_cnid of the parent may not be valid anymore. max_cnid of
-the leaf node became smaller (new_max < old_max), and max_cnid of the
-parent is not larger than old_max. So the value of the parent may come
-from the record that was removed. The right value for the parent is
-the largest max_cnid of all its children. Instead of reading all
-children on every such delete, the parent is marked as not computed.
-It is computed again only when it is needed: hfs_btree_max_cnid() is
-called only when the deleted CNID was the newest one. I will add a
-comment.
-
-> > +	/* a parent could not be reached */
-> > +	if (this != tree->root)
-> > +		hfs_btree_drop_max_cnid(tree);
->
-> Ditto. Why?
-
-This is the case described above: one of the nodes above was freed
-and read from disk again, so the walk up stops before the root. It is
-not an error.
-
-> > + * hfs_btree_max_cnid()
->
-> This is useless. Let's remove it.
-
-OK.
-
-> > +int hfs_btree_max_cnid(struct hfs_btree *tree, u32 *max_cnid)
->
-> Why not return max_cnid? If we have error, then we can return
-> HFS_INVALID_CNID.
-
-OK, I will change it.
-
-If this looks fine to you, I will send v4 based on the discussion here.
-
-Thanks,
-Hengyu
+Please add Linux NTFS here too. NTFS has WinNT ACLs, which are like
+NFSv4/ZFS ACLs, and direct 1:1 ACL access would be preferable. The
+POSIX-draft ACLs to WinNT ACLs API always ruin them.
+--=20
+Internationalization&localization dev / =E5=A4=A7=E9=98=AA=E5=A4=A7=E5=AD=
+=A6
+Takeshi Nishimura <takeshi.nishimura.linux@gmail.com>
