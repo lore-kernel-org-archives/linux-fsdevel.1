@@ -1,78 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797514507;
-	b=JV6X+eMSkf029nGgilzUxRzXKe8MucPHUKufaWYXxUy73CMTjczrmvPjcqiunhzmlzRe
-	 /CY5in5XKlXrBN8qbj62utLjmeHsnyaCvDzVWiHNtgP52dC8wxE74GF353BlNROFU6ifE
-	 /gmXp+aGoagkDrYpWPQgnrjtswdGUfj+Iz8et0ZtIsiC0arKo8jQUDK2IhMp0crIJnnaC
-	 SFWKJkYPetxRWI0bFnfoGTxas+4nOXOoHel2BZaW8pcUgpN/RA6W8gbKQ6rUf4hsD3p1+
-	 FmynjjiCpzJP8SkrEEcuwzcQoETN3OH7Lw2DdpRI4qT9F7HtyaONzAGvPRCOvxLQ3zQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514507;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4PUvMGglw77E8a/QZfvtxdWxlaCy/KEyh1GJ4965Ib8=;
-	b=DJ2cw82soLsV4wWvODTgWRdYkVxjJZW8gr8NUWaImZ91Q2mr++BmcV2mog0plWexwfC2
-	 QsePIprHb7foHK3ueVzwPedvqCH9oprVrDKxq+JRlBT8XdlG0zlwHGguVQ/g/QoUUQZgV
-	 B3tSQX6eX9WYszyZ3RBO+IEocUXxHcYOGSo5ywvTTr/Hnhgq4KrwbICavrpzoMd/LTrUm
-	 Mr7Jj4ngpEx/yOGFdg2I0leFua0fDhl96YKf6A3V09XSBA5CU+Afj4WH6YOm8LKZ15UbW
-	 fG7oJxcnGrwjAnZrFueO9EUf1vyTorHeNxUVcWKmylFyIDbtzZriD+P+ozK51+q2TiQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSVhmRI+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C83606A688;
-	Thu, 17 Dec 2026 13:35:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSVhmRI+
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797514506;
-	b=zEKZoMCUVzj8dDTrqKdFJGy9jkHRXxSkJls/XXLeIE7dwsXwkvoUIPYXhBt7CYRHXFWk
-	 qbICT4vjw4/keZyck5P4wFLGMVx/VaNviWf3TdqXR80bckxvakjRmrRNv+gyCZdK6xQaJ
-	 V1zJYjNV3vzp+jtTIRD4a2F0s4V5+tyUNHq8vMDXxFYtJDPDC8q/Ybgw5H8q/EiDKKXKB
-	 6n6Gdlp42GdrF7xJRqB2cMohLUb0tBEmdrXvIQj+M5TNNgObzyggjgN1YjMNS74oDobuU
-	 JYe1/ZqmuerfK9GXLUG4fXaFB7VtTnL3FfJGx8XaSarN29Kdwev6W7Tf4mtUZnaFaFQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797514506;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4PUvMGglw77E8a/QZfvtxdWxlaCy/KEyh1GJ4965Ib8=;
-	b=eWR+8WMRYY72arnR6F0WqGdKCQQZZWv4AyPR6xTscMhRV3JL4WTOZoiVsmW2OhdehEU1
-	 Jt/SFeMMXH0y+AeMcfJQqJUJZHV0SmSEb3cEpIgJaW2KphMqeszMhxRAWRapENkbB1H8s
-	 gJ9V+QoKEL13xzo6urR3QYBcVVmihTaCC1MvJYuucmTBasdI2vQWtBdQHkDD1+OF5MTMZ
-	 g8Yto0sw6gABlReXTin1OVco2xIhW1Z6Jt+0pzdnnnyvGbcqazrGC2D/91KeAT/xeEE0y
-	 tDq0inTWPJDdZAVpELp096aoPlXjs5Rs1Re+XvOo17j/4ND2ada3XgKI0ANLKOpyY/A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797515698;
+	b=GAWNv/ZWSzR9GbOUiXq9yDqcsJ28n9W3vnbKlWSmlTKMHdRXjFyMj5PEYz+HtvdKQweW
+	 KidXk6RStzpbmkYZkf7ZWDokhMhmk0S5wfMKMNmfqNRLmi3CtiiF0xrzXEHd9WVpNQoWB
+	 vdVRGcGpzn8rNIb9dC8hHsJ9NcYH7RcmVF6YTiKhKcwt5/djrBUS5JBzUaxKe9mZ6PteY
+	 pq3uF159sBpxxOSmuFZ/KDq/FcIVu8j2wcsunAjAzqzn9oSsUO1AXoA7TOjEFwFL34I4g
+	 Fc3Al8TVTAHTHIUxIxJok0T6oLn2o4VwC6FfrxenkMGPnrVsdlCVkZ7nuQbh9ADKRQQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515698;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
+	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=8Wn/dt5zsK2Pu3StebH6H8ygKxSBxjwGYd12baMSHCg=;
+	b=V4Ce/gS5/VGZgU7cRy8YjCedu5EePpN9bjRzE1e7VEtnPfPXAYrYYdNYaCo37S/oRU2Z
+	 UrF47fSAhdPMEzvkVhmLa2eCbDgje2SpNr0w/OWXBY1bvZxQcNEEnxJkx941BITHlF6RB
+	 JiNCxtxBOKM9tYcjVY5b93OgGM9ekRdeD8I9MPdOnXVY7kR+9n8ZMn/g+wy1Gu4L1BUd8
+	 NRNpvX7pLmd0JUl49dvXagnBqAeJzx7DGTHaJVk3aGZq6ZEiVxL71yQ/ID6bWV75JNAzU
+	 GpPLBThdnlVPK/1sL9mTY28Hs59VHx/SRPvAzEEVWLK3fP/frRYmxk52dCCdHpLo3Kw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dgqh2u2U;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=F3DKBJbV;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dgqh2u2U;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=F3DKBJbV;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5D5FC1F01565;
-	Thu, 17 Dec 2026 13:35:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514506;
-	bh=4PUvMGglw77E8a/QZfvtxdWxlaCy/KEyh1GJ4965Ib8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=iSVhmRI+ii3q0z6hIGib1hU0DF6hwpz2k+LqkqoUsVGLvSw4gO41BmQ6b7kZeKLlk
-	 a5Ce0425cyAKeeTfOsL98VdLmFr9buveTOfnoh5SAzMk0+gPYoXi37KV2G9ZxPKW5d
-	 j7O3IF5TxZt8vSeMjxLl/5isWJqtbWpG1bXu/M597F6GFBX947qYv72v0i4xDqWC6y
-	 CfIq9fuKExDc32VHZUJCllXu+5UEMZ5IkQ7E3wgcghj8GKE3sLtsCG/sbpRo7RCt0A
-	 FOkhZ6NobsFLWgY/QKiWPU6bW1lIglTQugSDkSN5hJYKhkgLiyRoHMUVYVetCOZyzn
-	 eLsHDAjoB+Ukw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DA35D54CC2;
-	Thu, 17 Dec 2026 13:35:04 +0000 (UTC)
-From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
-Date: Thu, 17 Dec 2026 08:34:55 -0500
-Subject: [PATCH v6 1/4] iomap: add a flags argument to iomap_zero_range()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 836B3606A31D;
+	Thu, 17 Dec 2026 13:54:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 836B3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dgqh2u2U;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=F3DKBJbV;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dgqh2u2U;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=F3DKBJbV
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 7653222348;
+	Thu, 17 Dec 2026 13:54:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797515695; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8Wn/dt5zsK2Pu3StebH6H8ygKxSBxjwGYd12baMSHCg=;
+	b=dgqh2u2UjqWQDnKWJU0+NnnDYvJbNbZodMnaNvtR5HRsLcYR2KAxSrFDB7aTJQduKd2ABI
+	NQCG3s+CVW1AdrrWZlWJ738IPNUf5vEzLEnuf0fUclguk+Jhd5Sm2/AWkG1BX+8Zbgicgh
+	sFAX5E7zICsFaIdRisHOJ9O5maOCDwk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797515695;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8Wn/dt5zsK2Pu3StebH6H8ygKxSBxjwGYd12baMSHCg=;
+	b=F3DKBJbVpaalLoohu67xd6cK449j1Ezgvid3A+pxsF8kYAc0LWOoZq7F9IAmL7WyZlpGl9
+	bZtzPzzCuZAZzbBw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=dgqh2u2U;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=F3DKBJbV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797515695; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8Wn/dt5zsK2Pu3StebH6H8ygKxSBxjwGYd12baMSHCg=;
+	b=dgqh2u2UjqWQDnKWJU0+NnnDYvJbNbZodMnaNvtR5HRsLcYR2KAxSrFDB7aTJQduKd2ABI
+	NQCG3s+CVW1AdrrWZlWJ738IPNUf5vEzLEnuf0fUclguk+Jhd5Sm2/AWkG1BX+8Zbgicgh
+	sFAX5E7zICsFaIdRisHOJ9O5maOCDwk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797515695;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8Wn/dt5zsK2Pu3StebH6H8ygKxSBxjwGYd12baMSHCg=;
+	b=F3DKBJbVpaalLoohu67xd6cK449j1Ezgvid3A+pxsF8kYAc0LWOoZq7F9IAmL7WyZlpGl9
+	bZtzPzzCuZAZzbBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3F43613408;
+	Thu, 17 Dec 2026 13:54:55 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id RZbrDK/pI2sUeAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Thu, 17 Dec 2026 13:54:55 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id DDE5A19093C; Thu, 17 Dec 2026 14:54:54 +0100 (CET)
+Date: Thu, 17 Dec 2026 14:54:54 +0100
+From: Jan Kara <jack@suse.cz>
+To: Zhang Yi <yi.zhang@huaweicloud.com>
+Cc: linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, agruenba@redhat.com, tytso@mit.edu, 
+	adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com, 
+	ritesh.list@gmail.com, hch@infradead.org, brauner@kernel.org, yi.zhang@huawei.com, 
+	yizhang089@gmail.com, chengzhihao1@huawei.com, yangerkun@huawei.com, yukuai@fnnas.com
+Subject: Re: [PATCH 1/3] iomap: materialize ifs when partially invalidating a
+ dirty folio
+Message-ID: <3k3bbzy656rr45t3kxlautihjnkyixvqstej5sarej6hbp7m5q@nba6q3tnx7c2>
+References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
+ <20261216103911.3301249-2-yi.zhang@huaweicloud.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -82,239 +116,112 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-b4-ext4-eintr-v6-1-f54730d2cbb5@northecho.dev>
-References: <20261217-b4-ext4-eintr-v6-0-f54730d2cbb5@northecho.dev>
-In-Reply-To: <20261217-b4-ext4-eintr-v6-0-f54730d2cbb5@northecho.dev>
-To: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>, 
- Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: Christoph Hellwig <hch@infradead.org>, Michal Hocko <mhocko@suse.com>, 
- Andreas Dilger <adilger.kernel@dilger.ca>, 
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
- Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>, 
- Andreas Gruenbacher <agruenba@redhat.com>, 
- Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
- Zhan Xusheng <zhanxusheng1024@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
- linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
- linux-doc@vger.kernel.org, gfs2@lists.linux.dev, ntfs3@lists.linux.dev, 
- ntfs@lists.linux.dev, exfat@lists.linux.dev, 
- Christopher Lusk <clusk@northecho.dev>, Christoph Hellwig <hch@lst.de>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797514504; l=6900;
- i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
- bh=gqhbR80Cgw2PeioFAyO5yzHzyskPUAlhzkSqksfhxJ4=;
- b=Pry4eFu/0vwA5vHVHujvR8w122Zj81+9B9IW9X9Fgw8JLAUQ3wKz1rRETsscIN97oKDlJRUH2
- bKoMmhylsYCA1rQHe4fLdTj5Hps9Rqnff+j2lWqC2SEQJvFnmeptnhU
-X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
- pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
-X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
- auth_id=1681
-X-Original-From: Christopher Lusk <clusk@northecho.dev>
-Reply-To: clusk@northecho.dev
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216103911.3301249-2-yi.zhang@huaweicloud.com>
+X-Rspamd-Queue-Id: 7653222348
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-11.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_TLS_LAST(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCVD_COUNT_THREE(0.00)[3];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[19];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_CC(0.00)[vger.kernel.org,redhat.com,mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,infradead.org,kernel.org,huawei.com,fnnas.com];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DWL_DNSWL_BLOCKED(0.00)[suse.cz:dkim];
+	TAGGED_RCPT(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,suse.cz:dkim,suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
+X-Spam-Level: 
+X-Spam-Score: -11.51
 
-From: Christopher Lusk <clusk@northecho.dev>
+On Wed 16-12-26 18:39:09, Zhang Yi wrote:
+> From: Zhang Yi <yi.zhang@huawei.com>
+> 
+> A folio dirtied by a buffered write that covered the whole folio may
+> have no iomap_folio_state (ifs) attached. Partially invalidating such a
+> folio, for example when punching a hole, cannot clear the dirty bits of
+> the invalidated blocks because iomap_clear_range_dirty() has no
+> per-block state to update.
+> 
+> When the folio is written back afterwards, iomap_writeback_folio()
+> allocates an ifs and marks the whole folio dirty, so it submits
+> writeback for the blocks that the punch hole is about to free. If the
+> I/O completes after those blocks have been freed and reallocated, it
+> silently corrupts the data of another file. Most filesystems drain
+> writeback before punching a hole to avoid this race. ext4 originally
+> did not do so, but adopted the same approach as a temporary measure in
+> commit 3c612a5720942 ("ext4: drain writeback before removing extents on
+> the iomap path") when converting its I/O path to iomap.
+> 
+> Materialize the ifs in iomap_invalidate_folio() before clearing the
+> range, preparing for ext4 to drop the writeback drain in
+> ext4_punch_hole().
+> 
+> Co-developed-by: Andreas Gruenbacher <agruenba@redhat.com>
+> Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
+> Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
 
-Add a flags argument that is ORed into the iter flags. All callers pass
-0, and any other value is rejected for now.
+Looks good to me. Feel free to add:
 
-No functional change.
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-Suggested-by: Christoph Hellwig <hch@infradead.org>
-Signed-off-by: Christopher Lusk <clusk@northecho.dev>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
----
- fs/ext4/inode.c        |  2 +-
- fs/gfs2/bmap.c         |  2 +-
- fs/iomap/buffered-io.c | 10 +++++++---
- fs/ntfs/file.c         |  4 ++--
- fs/ntfs/inode.c        |  2 +-
- fs/ntfs/iomap.c        |  2 +-
- fs/ntfs3/file.c        |  7 ++++---
- fs/xfs/xfs_iomap.c     |  2 +-
- include/linux/iomap.h  |  3 ++-
- 9 files changed, 20 insertions(+), 14 deletions(-)
+								Honza
 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d8569d3..109eebfe87d3 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -4906,7 +4906,7 @@ static int ext4_block_iomap_zero_range(struct inode *inode, loff_t from,
- 
- 	ret = iomap_zero_range(inode, from, length, did_zero,
- 			       ext4_iomap_zero_next, &ext4_iomap_write_ops,
--			       NULL);
-+			       NULL, 0);
- 	if (ret)
- 		return ret;
- 
-diff --git a/fs/gfs2/bmap.c b/fs/gfs2/bmap.c
-index 09884f698d91..b233e6eb3745 100644
---- a/fs/gfs2/bmap.c
-+++ b/fs/gfs2/bmap.c
-@@ -1321,7 +1321,7 @@ static int gfs2_block_zero_range(struct inode *inode, loff_t from, loff_t length
- 		return 0;
- 	length = min(length, inode->i_size - from);
- 	return iomap_zero_range(inode, from, length, NULL, gfs2_iomap_next,
--			&gfs2_iomap_write_ops, NULL);
-+			&gfs2_iomap_write_ops, NULL, 0);
- }
- 
- int gfs2_clear_beyond_eof(struct inode *inode, loff_t end)
-diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-index 25915c0f5e1c..06d64417b18c 100644
---- a/fs/iomap/buffered-io.c
-+++ b/fs/iomap/buffered-io.c
-@@ -1770,14 +1770,15 @@ EXPORT_SYMBOL_GPL(iomap_fill_dirty_folios);
- int
- iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
- 		iomap_iter_next_fn next,
--		const struct iomap_write_ops *write_ops, void *private)
-+		const struct iomap_write_ops *write_ops, void *private,
-+		unsigned int flags)
- {
- 	struct folio_batch fbatch;
- 	struct iomap_iter iter = {
- 		.inode		= inode,
- 		.pos		= pos,
- 		.len		= len,
--		.flags		= IOMAP_ZERO,
-+		.flags		= IOMAP_ZERO | flags,
- 		.private	= private,
- 		.fbatch		= &fbatch,
- 	};
-@@ -1785,6 +1786,9 @@ iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
- 	int ret;
- 	bool range_dirty;
- 
-+	if (WARN_ON_ONCE(flags))
-+		return -EINVAL;
-+
- 	folio_batch_init(&fbatch);
- 
- 	/*
-@@ -1830,7 +1834,7 @@ iomap_truncate_page(struct inode *inode, loff_t pos, bool *did_zero,
- 	if (!off)
- 		return 0;
- 	return iomap_zero_range(inode, pos, blocksize - off, did_zero, next,
--			write_ops, private);
-+			write_ops, private, 0);
- }
- EXPORT_SYMBOL_GPL(iomap_truncate_page);
- 
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 1861d0f07fef..7f7f4ca8ac52 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -1323,7 +1323,7 @@ static int ntfs_punch_hole(struct ntfs_inode *ni, int mode, loff_t offset,
- 				   end_offset);
- 			err = iomap_zero_range(vi, offset, to - offset,
- 					       NULL, ntfs_seek_iomap_next,
--					       &ntfs_iomap_folio_ops, NULL);
-+					       &ntfs_iomap_folio_ops, NULL, 0);
- 			if (err < 0)
- 				goto out;
- 		}
-@@ -1339,7 +1339,7 @@ static int ntfs_punch_hole(struct ntfs_inode *ni, int mode, loff_t offset,
- 		if (from < ni->initialized_size) {
- 			err = iomap_zero_range(vi, from, end_offset - from,
- 					       NULL, ntfs_seek_iomap_next,
--					       &ntfs_iomap_folio_ops, NULL);
-+					       &ntfs_iomap_folio_ops, NULL, 0);
- 			if (err < 0)
- 				goto out;
- 		}
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index b799e6668a69..6a12ea170280 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -2597,7 +2597,7 @@ static int __ntfs_extend_initialized_size(struct inode *vi,
- 			err = iomap_zero_range(vi, old_init_size,
- 					       offset - old_init_size,
- 					       NULL, ntfs_seek_iomap_next,
--					       &ntfs_iomap_folio_ops, NULL);
-+					       &ntfs_iomap_folio_ops, NULL, 0);
- 			if (err)
- 				goto out;
- 		}
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index b459d3e6e5fa..8b4941c10339 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -368,7 +368,7 @@ static int ntfs_zero_range(struct inode *inode, loff_t offset, loff_t length)
- 				NULL,
- 				ntfs_zero_read_iomap_next,
- 				&ntfs_zero_iomap_folio_ops,
--				NULL);
-+				NULL, 0);
- }
- 
- static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_t offset,
-diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
-index 6c84a3e1c7fe..91c7ebd40378 100644
---- a/fs/ntfs3/file.c
-+++ b/fs/ntfs3/file.c
-@@ -319,7 +319,8 @@ static int ntfs_extend_initialized_size(struct file *file,
- 	}
- 
- 	err = iomap_zero_range(inode, valid, new_valid - valid, NULL,
--			       ntfs_iomap_next, &ntfs_iomap_folio_ops, NULL);
-+			       ntfs_iomap_next, &ntfs_iomap_folio_ops, NULL,
-+			       0);
- 	if (err) {
- 		ni->i_valid = valid;
- 		ntfs_inode_warn(inode,
-@@ -559,7 +560,7 @@ static long ntfs_fallocate(struct file *file, int mode, loff_t vbo, loff_t len)
- 		if (tmp > from) {
- 			err = iomap_zero_range(inode, from, tmp - from, NULL,
- 					       ntfs_iomap_next,
--					       &ntfs_iomap_folio_ops, NULL);
-+					       &ntfs_iomap_folio_ops, NULL, 0);
- 			if (err)
- 				goto out;
- 		}
-@@ -577,7 +578,7 @@ static long ntfs_fallocate(struct file *file, int mode, loff_t vbo, loff_t len)
- 		if (vbo < end_a && end_a < end) {
- 			err = iomap_zero_range(inode, end_a, end - end_a, NULL,
- 					       ntfs_iomap_next,
--					       &ntfs_iomap_folio_ops, NULL);
-+					       &ntfs_iomap_folio_ops, NULL, 0);
- 			if (err)
- 				goto out;
- 		}
-diff --git a/fs/xfs/xfs_iomap.c b/fs/xfs/xfs_iomap.c
-index 50eae7ff6145..5e334cb6df18 100644
---- a/fs/xfs/xfs_iomap.c
-+++ b/fs/xfs/xfs_iomap.c
-@@ -2392,7 +2392,7 @@ xfs_zero_range(
- 				      xfs_dax_write_iomap_next);
- 	return iomap_zero_range(inode, pos, len, did_zero,
- 			xfs_buffered_write_iomap_next, &xfs_iomap_write_ops,
--			ac);
-+			ac, 0);
- }
- 
- int
-diff --git a/include/linux/iomap.h b/include/linux/iomap.h
-index 78a1b7603a4f..6d1146890911 100644
---- a/include/linux/iomap.h
-+++ b/include/linux/iomap.h
-@@ -453,7 +453,8 @@ unsigned int iomap_fill_dirty_folios(struct iomap_iter *iter, loff_t *start,
- 		loff_t end, unsigned int *iomap_flags);
- int iomap_zero_range(struct inode *inode, loff_t pos, loff_t len,
- 		bool *did_zero, iomap_iter_next_fn next,
--		const struct iomap_write_ops *write_ops, void *private);
-+		const struct iomap_write_ops *write_ops, void *private,
-+		unsigned int flags);
- int iomap_truncate_page(struct inode *inode, loff_t pos, bool *did_zero,
- 		iomap_iter_next_fn next,
- 		const struct iomap_write_ops *write_ops, void *private);
-
+> ---
+>  fs/iomap/buffered-io.c | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+> index 5d789655b8600..883b2afda1247 100644
+> --- a/fs/iomap/buffered-io.c
+> +++ b/fs/iomap/buffered-io.c
+> @@ -830,8 +830,9 @@ EXPORT_SYMBOL_GPL(iomap_release_folio);
+>  
+>  void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
+>  {
+> -	trace_iomap_invalidate_folio(folio->mapping->host,
+> -					folio_pos(folio) + offset, len);
+> +	struct inode *inode = folio->mapping->host;
+> +
+> +	trace_iomap_invalidate_folio(inode, folio_pos(folio) + offset, len);
+>  
+>  	/*
+>  	 * If we're invalidating the entire folio, clear the dirty state
+> @@ -842,6 +843,8 @@ void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
+>  		folio_cancel_dirty(folio);
+>  		ifs_free(folio);
+>  	} else {
+> +		if (folio_test_dirty(folio))
+> +			ifs_alloc(inode, folio, 0);
+>  		iomap_clear_range_dirty(folio, offset, len);
+>  	}
+>  }
+> -- 
+> 2.52.0
+> 
 -- 
-2.56.1
-
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
