@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497540;
-	b=5G54oEUIubW+19/3kW8yRLrt9pIsII/P32YNuT89qGjo4mCUnsOYvdYX+/M9HNY8LPYa
-	 5LqboshjhlFiQMgkfxjm/jfDr3M3XuA3Nm1hLKU7GB60RVfAlSHDqH7CXofRtrEIvCMQ2
-	 zKiidc+Km20aFL+e2zPbH/0bWc3Nto0HcPLCbTqtTOxVUZPps5QniMD/7x0WDSCg4NKnz
-	 9ER/btud7XkRh4d9nBBiNQYDq66C/UtCDT+2YQ4X4m8SEcxh/mYfXsYhaVrqt0hKXjTsR
-	 13J1MBkcpL1sa4l/erhRAWG0BjLOlAb/KoZhyNTfPS+TAR8mcrA6vImUgyuSyOELHeg==
+	t=1797497647;
+	b=R/vt3RgVBPpvXTUAK08EKJeimKsNWA3IyGdndveifvMcbe/GB1Xk5oYHBEymkkCYPbhK
+	 JHR9OqBvcXNncEzmndowFn+gfNXBb8yNNenz6kKV/Hlpe7Gw4gkfb5WVNpyDANaUbvqY4
+	 bePietXTgF2hJ8ugIOGl2JHyqK5U6K9h+pnA+Y2RyPqSdxsqXJbm0nmiXbUpNliQkbAAm
+	 vT18ancqqOGSVSrnAyXZuvBRRJ3ZK2yYYI7kMKF9d0bGOk6IpOBbf2LzDaBWfq5yGBTP2
+	 4FQEGIaSGlp9BD7i+rBFNkDl0NvagLLfXHBig+hToQmWsGwfSXBL1rUr414hRjumfCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497647;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bDx5RZ8rajYJLWmhPgmInnSU2EzSj5UgvOUbzl/RCnI=;
-	b=fBCr/5fC0I1gc5t5sssTvc5UX9MFfUO51rolGC3ETurH6ZrwgStH6k54NmUn390coVOV
-	 7MuvM234G+MdvElDDtbrmrOhXhYRFYvqAtnMoV1AUIOEE7kIFRNz9PCRitLhLqe2/BXgk
-	 U0t8QC+xHagC1WniUxZnShGtlaEppdBpC79YO8jHvlA8saToxW1aTbgaxhvY/YjpKSlUA
-	 HSn7aXIC/mvLFvKJJHab5Pd5zhpd/aGJ+HXJQpysRrq+CcOsxbVZT0CV/5g9Tc3/xuPoS
-	 XMxvLg/cn2yBxVx6UdCvuE3Q815fzgMW6AKbC0G49dnXBZajJwfvZEmGpKhWgU6DI9w==
+	bh=YJ5xkpI7xF1mLv2/8UqlbSQc1stmu8zv+KK5J0+HnI0=;
+	b=NBlp4ES2VGdePBYLfzUa8RZXXV/ohKohb/ErYY2W+irZOtvBOoi3sQUNQNKqjv+PQqUW
+	 1kwjEst2Ecw4/5wynuY6fxu/h+M9DP2SXP/QvdMJRz3z5JwwxMIg6IzCNOjzhdmWNeayl
+	 eafgMz9YxitTVHFwqkn0+5O8Ov0TeOsdIXjUtCf6qvLZrLzZNAwlFvnVYmhUL5jgBKyNB
+	 DWs3+xnDaii6k+gnmpJtv7Q05E5SP5+Rr3T17VPbhhK8ejoa8l+II90QajpHJPR4aHhdk
+	 Sg7w/EzpsOcs2VQqNB++wTaVbSvoeKJ0t++nb8KvJY5gVPP/HtW9n71lOtpVgHgxUYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LeU/VUfM";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhW2wv7x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E7C3606A683;
-	Thu, 17 Dec 2026 08:52:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8B6606A339;
+	Thu, 17 Dec 2026 08:54:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeU/VUfM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB9BE1F00936;
-	Thu, 17 Dec 2026 08:52:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhW2wv7x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AD2A1F01565;
+	Thu, 17 Dec 2026 08:53:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797497540;
-	bh=bDx5RZ8rajYJLWmhPgmInnSU2EzSj5UgvOUbzl/RCnI=;
+	s=k20260515; t=1797497647;
+	bh=YJ5xkpI7xF1mLv2/8UqlbSQc1stmu8zv+KK5J0+HnI0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LeU/VUfMErzt92cRzzEMo6jVIo0GYmPJsRJvXmL4rTkA1+oTTcfspz1oN/KgutIZ7
-	 NAx0J5uJmc9hSuYPtK2AyMvA08VCDWPe/nZvnkEoAx9Qyn9LPSvBaP6y5Urn++HRRv
-	 OHtDSdAUfEFF1qfaM8SlmBpFxNEEn3e9iQFBiBSKA/jW6U0u4YOU4itjO5tuuHnyh3
-	 uD8diwmP4wb/ciy4OImbWdCgTsdpJNj6OaKKck9J8nmGA4ttQKDI68ox7ukjx6ibW2
-	 AHm0aJIROwXij/3UlbiKk5qXwDxhfvMfWWvlICiwv0siLX4leBf8/TgttLcS87+2b4
-	 Z2w8EqAKpv+Og==
-Date: Thu, 17 Dec 2026 09:52:03 +0100
+	b=UhW2wv7x0fz8yCAZrVVeANkIf2bR4Zax98MHuRrKIFFsE/NdOs4ny3MOqO+DEstMF
+	 Pgmnq3RX6PtuP2xHknvePZWOrun9ajqxRGVj2M7HzWJuCG0J3Njz7CX/0+LfoHoO0w
+	 gQz3tJTjJ+Ywq8AWssChAd6uzGFWS6xpAW9OQPmRT8G4VXHcL47p7FM060nWNzwZeA
+	 bvODBp97uA2dG6eLnaJ/NOXiVXjaiedQ831dXLVkP5f9ZgR/JIZyH81SN1CJJMqZ56
+	 c30Joo00yt45z17qTBY0hVFzYx5aGw9v1N5bFgnwJbR8IZPNSWfYnjwbVBhgRJe44u
+	 luOCk4MoLq3Kw==
+Date: Thu, 17 Dec 2026 09:53:50 +0100
 From: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Muchun Song <muchun.song@linux.dev>,
@@ -93,11 +93,10 @@ Cc: Muchun Song <muchun.song@linux.dev>,
 	Johannes Weiner <hannes@cmpxchg.org>,
 	Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
 	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: Re: [PATCH v3 19/33] mm/hugetlb: don't zap non-present entries when
- unmapping a folio
-Message-ID: <ayOis6w7msA5Hd8M@localhost.localdomain>
+Subject: Re: [PATCH v3 21/33] hugetlbfs: seal SHM_HUGETLB files against growth
+Message-ID: <ayOjHh1nQCVdbKVM@localhost.localdomain>
 References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
- <20261208-hugetlb_fixes_2-v3-19-c58829b0625c@kernel.org>
+ <20261208-hugetlb_fixes_2-v3-21-c58829b0625c@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -109,34 +108,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-19-c58829b0625c@kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-21-c58829b0625c@kernel.org>
 
-On Tue, Dec 08, 2026 at 03:50:11PM +0100, David Hildenbrand (Arm) wrote:
+On Tue, Dec 08, 2026 at 03:50:13PM +0100, David Hildenbrand (Arm) wrote:
 > From: Chris Mason <mason@kernel.org>
 > 
-> When the owner of a private hugetlb mapping fails to allocate a folio
-> for COW, unmap_ref_private() unmaps the old folio from the forked
-> children, and marks them with HPAGE_RESV_UNMAPPED, so they get a SIGBUS
-> on their next access.
+> The size of a SysV shared memory segment is fixed at shmget(), and
+> do_shmat() relies on that by mapping i_size bytes of the backing file.
 > 
-> hugetlb_unmap_range() is supposed to only unmap that folio, but it
-> clears non-present page table entries unconditionally.
+> However, with SHM_HUGETLB, the hugetlbfs file can be grown through an
+> fd obtained from /proc/<pid>/map_files with ftruncate() or fallocate().
+> Also, remap_file_pages() with a pgoff beyond the segment can grow it,
+> because hugetlbfs_file_mmap() grows the file to the end of a writable
+> mapping:
 > 
-> A child can silently lose its COWed folio while it is getting migrated,
-> or a hwpoison entry or uffd poison marker, without HPAGE_RESV_UNMAPPED
-> getting set. Consequently, it would not SIGBUS on the next access.
+>     shmget(key, 4M, SHM_HUGETLB)            i_size = 4M
+>     addr = shmat(id, NULL, 0)
+>     remap_file_pages(addr, 2M, 0, 6M >> PAGE_SHIFT, 0)
+>                                             i_size = 8M
+>     shmat(id, NULL, 0)                      maps 8M
 > 
-> Let's fix it by ignoring non-present entries when unmapping a folio. As
-> the folio is locked, migration entries of that folio do not apply.
+> Later calls to shmat() will map the bigger size.
 > 
-> This has low urgency, as it requires a failing COW allocation in the
-> owner racing with migration or memory failure in the child. Let's not CC
-> stable.
+> Using /proc/<pid>/map_files requires CAP_CHECKPOINT_RESTORE, but
+> remap_file_pages() does not require any privileges, so we focus on the
+> latter.
 > 
-> Fixes: 8c4894c6bc79 ("hwpoison, hugetlbfs: fix "bad pmd" warning in unmapping hwpoisoned hugepage")
+> Let's fix it by setting F_SEAL_GROW on the inode when creating it for a
+> segment. remap_file_pages() beyond the segment still succeeds, like for
+> shmem segments, but accessing pages there now correctly results in
+> SIGBUS.
+> 
+> This has low urgency, and likely nobody ever ran into this in practice.
+> Let's not CC stable.
+> 
+> Fixes: c8d78c1823f4 ("mm: replace remap_file_pages() syscall with emulation")
 > Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: adjust comment and description ]
-> Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> [ david: adjust description ]
+> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 > Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
