@@ -1,47 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493924;
-	b=YRI5XbO+BrzvI6LCwFIy5BEKU3/R+7zlG5fj7l/F/5YMgxN+2pPyFJi14tEOPypdlhuV
-	 OMcxYM+WjCdzH7fyyoxjbrt/TKt63FJTK+i64SIoLgEdVydcKKwqkYXQckDWiyLKytpaR
-	 MUWJqoQUGWVbYp310dn1C+/1hXlKkVOE9Ce2FqE6/Aybf6lkX2rkY5jgCzLlg3yF1ahQf
-	 ML1IIR6gk4mke9XMaWbz5l/SoMA7LQ7f9reqZIu3zecUaakteAh/NHvxNXY3sfXUtN29o
-	 Bxhp7HY1TJwAxOLQGg31eafd1uVn8KJUYrRP15Mlz4VKWb27XJFaEpvxrFQOX7VMUTA==
+	t=1797494085;
+	b=ty2AgPQPxljXc77PD/1gi99Of3kImrY2m5v0VbcqAoJiwaf0zxAxx3tIW+hbws/oqIh2
+	 nXXNTeXXTZZZoh4N4QlenWu3D3QbUS4B1GuCjWD+n6lJBo/7AcLAwPttcpKxEcvUZMfNY
+	 d19Ki6KB4tskF7Miu0U5w/t9Fv+IOyg2sP/pMK1ack3z0D+ClGVuyJqAbbOK6wHpUKDOt
+	 JtSwR9ZgGsUbv0+GPHi8Slmuxf9CFSJEdtnq8KFlB/lqPlaaNMcoPStJzgRb0WStVAvF9
+	 SEvnGJVQ0bLF2P8SrPFw4mroHGNywX59D8WHa1zJmi4BhMBpy+a+1tg6CYa6kp4F5+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493924;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=zKWMgitjhVzl7etz0Zmeo1OPKHWyZtn0UC8ALo+J0Ew=;
-	b=dIRmBxuUotO88OuOQngfjzs9sf/DRqvSBoRXz7KSUDlXyw2CpeiD197l+klFxz8AtDzG
-	 ddV2HmFYg4ilk1AYSAYdtPcBary/GkQkyPgcJAR2A5KqVY9PSc+uw6XimGCZ2+xEd0oJU
-	 SQ858m+szuqWQfQRKGQNeXPRJECJVTpdL0Xu2CB9QU7uSZFf11/QslZ9ONIxWy0zsDLaJ
-	 PJWAGVORmOLQo+VcrOp4GbrJLxeoyLtGhFqUnFCPAsELm3YgrtVDne5nofSeVwxsZOsDv
-	 8TWmpLdE+JKBxySfq6t5ACPm6xrRE6ENRUjEKoFhcXedY9LJtJIfzBCuUZasGr0ovng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494085;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xk1iY2bBM7eTYTHjZp4v3o+Bd1wxhA31no2CStIrSJY=;
+	b=AG2cYIpcQXkkrcciYWK4nxCmjc0Mv7+dr1AgD5mYTErEDafBMrEs9y/4y10SxmYQtBkM
+	 1h/bF766ySDJGniL6o4apSujZNmYVjD8BvvDYaJdK/SM9jgxAQbdMsktWksFJmE2uQl90
+	 t8zsILEpKAgxcHwYqVDAIhgK4+AuhZcku79bm5voDsMbxFStZPPGOkAPDn/d6+gyBJaqD
+	 sHLKnJtG4MKgj0YG025rxqwS3416IzL2kqBV252tQ5Z3FLl38aKaayNSCTFKtOTwhxX8s
+	 T/FVSr2G4ooMWKdKMHp4KxRZE1HWjNjuS021moLm6nznTSZTzog/GotDvqCqgzUDWGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbSbWNTM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=go6osGHl;
+	arc=none smtp.remote-ip=209.85.167.45
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2DF8606A32D;
-	Thu, 17 Dec 2026 07:52:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F717606A31D
+	for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 07:54:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F717606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbSbWNTM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 427361F01564;
-	Thu, 17 Dec 2026 07:51:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493924;
-	bh=zKWMgitjhVzl7etz0Zmeo1OPKHWyZtn0UC8ALo+J0Ew=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=RbSbWNTMmKJz6EdI5HytzPEmRB6tZBFRyamnJpHO2TyAEBbx+/QltiX1zik9lT9pL
-	 GIXdngOpIsiX83crUsyvPOhmxnwgJsC6M1qKmR7VaQhY6MrzXgQek0Hty3PcifyrCy
-	 Nz0lYhVLp5LWLOlOjfho37lqOSV28LRB+PA0u27WjzLZJPG8hcJXrox9UeNFndPhzD
-	 bKCbIv2kjCy3yWcdsqSOw72wldU17g7VcOSK0nOFEH7Zt0HDKk88M6jD04mTDzYYBN
-	 RQjq8pBOjmQmwn1K37aKoov0mw9behU6StB09qHKmHT8a4eGEP3MAKYBkohYTejHqi
-	 Slfp+uqXD6K1A==
-Message-ID: <a9d48838-9f3d-4005-8e56-0b99190f1131@kernel.org>
-Date: Thu, 17 Dec 2026 08:51:41 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=go6osGHl
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c344258d79so919310e87.0
+        for <linux-fsdevel@vger.kernel.org>; Wed, 16 Dec 2026 23:54:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797494084; x=1798098884; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xk1iY2bBM7eTYTHjZp4v3o+Bd1wxhA31no2CStIrSJY=;
+        b=go6osGHllXCogUq8v6b6sDptMc3soWJZrCudutzgCDz7ZRcpZS1wwb3S+JjcXfJeAP
+         et124M6rlJQhj50a8RqNc5SIX0VKUzOedjPTPgfWl416GVxNqzqTFuDX/lMI6Row6AQ/
+         Bb+c/d0257Cz9dbNk90qAdR8KKB5KULOKGrSEIa/3+q87GfbsxyggFkK5LOTY4EaNx/w
+         6HsU/n/IlrE/d5zSsqPg0BV+0CN35puuD9jIBa3EoS8c8FlI72pn65mYBgsKRNxOHcAj
+         J8L3U3Y286naZ77gKPXErGtpxO1CAvaUL+9lifbiRCsVAGDi7EimlhRJISjCIFYTaqJO
+         yqPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797494084; x=1798098884;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xk1iY2bBM7eTYTHjZp4v3o+Bd1wxhA31no2CStIrSJY=;
+        b=xNw/u2+5qnPRz2CnKEFMWOJARBOyAh49Fa9SI6cU9MPIgZxBcrMI1wV5dIPLDX8MKh
+         viBzma+NVdlsUGWkALZv5iFURHfsKE/m0TZ0N/qBlED3IvlcEmccCwRoOXBkKwpIFDu7
+         MMNWb6r22Zck6Nz8Wp/l2iPHedJiHKoePeDZ04RC1wN8NFEOVUdCRS0VIXtWoOV5zwfv
+         2Po2i1q/ZJz7yLsmOePVuMglgxhq+gsUTmBY2sWUazYnDxwm61EdaR8LpC/uXdbBzkCv
+         RxDcggsReppxy1fCO2Ihm4XBgp2kjxFPN3QFlktUnHjyc5LQ4ItA1zh6PslxGGagtdMD
+         PyIQ==
+X-Forwarded-Encrypted: i=1; AL+hErFYf1qXl2UCpMTueWz9Q9QQMZVSvnithODTn0eG7o4rQO4Ab6L0u6ANj0kr5+IezL27iz1L79VJ13c+rp+2@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4riHn5BxUX7TTBi0K9rXqIOv91c2qlcaagLdFDad9cSpBhK1/
+	lbs0bX8YinxSLaJC4RICVuunU+ehdMPczrj5eNaUT4Coe7OBpLnWYBCM
+X-Gm-Gg: AZFdTZd9ReQ2BoMjegozwD0qKYjO5j7n3mm50orNA683Ro8nyTtuwr65QNG5dTjycEF
+	oS7F4Cx1/Hummtry3kk4GZC2GngZqqgN+RFpFCaLPH/6D2Ee2CMpPcp7rPEbulmxkLcDj7hB4QK
+	nBNnVLenWGj+OZ9THFex1KfPRKiGL6ieObxlGNODr+dzetRGauDJkYFhhdBQzA/LvkPONC48nOp
+	eJoS/LzCr0g3F5YTiYaWRdvsQlIZfDRU0CskhsWk7PyBGmLG47oQUhafFmBEN9Eskp1+UQWPABS
+	yvLtTII1MQbA1PMzx6Q7GaQERPFt823VlPNWT0jRKCqjXL7pbI5+oMOmPEd2NQ9vKGVxCE0qH35
+	vZZMHeVLqHNxvynUuxHveO/y0bxF500U6p6NCZ6IX2JxkZw+Q1W3OYqzrfA7W+mX9hbkadoBnPg
+	nCPtRcpaeztTTQkHvC9D86DHvm0yBjFDPTMsUeDUEFaUTzLygDgiv2KaFGJTjDUxcdIWKaw/ppn
+	dhTk4Q379+bV3BG0FkSX2urM1ptX/CLA3HR2wdLwPSz5QHKkfXzz4j5NXHacztq4wrZHVTVTmXx
+	u7FOXzdQQuPLubD1CXfRSxfhRGRvUPniKWGXp0LW0zPFTx6WmC1bLfc/D8YtKLLxqD6dmtJ3TM6
+	fV9Sz
+X-Received: by 2002:a05:6512:1086:b0:5c3:a4f1:2528 with SMTP id 2adb3069b0e04-5c55ac86a7cmr242442e87.10.1797494083453;
+        Wed, 16 Dec 2026 23:54:43 -0800 (PST)
+Received: from xen ([2a03:ec00:b989:e414:8e0:afff:fea1:4b57])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54043ea42sm1608664e87.78.2026.12.16.23.54.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 23:54:42 -0800 (PST)
+From: Mark Shishlov <marks.sislovs@gmail.com>
+To: Dave Kleikamp <shaggy@kernel.org>
+Cc: jfs-discussion@lists.sourceforge.net,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mark Shishlov <marks.sislovs@gmail.com>
+Subject: [PATCH RESEND 0/2] jfs: fix two crashes around read-write remount
+Date: Thu, 17 Dec 2026 09:54:39 +0200
+Message-ID: <20261217075441.3360398-1-marks.sislovs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -51,204 +97,99 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 09/28] mm/ksm: don't merge a migrated KSM folio into
- another KSM folio
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Alistair Popple <apopple@nvidia.com>,
- Andrew Morton <akpm@linux-foundation.org>, Balbir Singh
- <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>,
- Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>,
- Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
- Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
- Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>,
- Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Naman Jain <namjain@linux.microsoft.com>,
- Michael Kelley <mhklinux@outlook.com>,
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
- Gerd Hoffmann <kraxel@redhat.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Anshuman Khandual <anshuman.khandual@arm.com>,
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
- Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org,
- linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-9-294d43c772ab@kernel.org>
- <179748524767.2329398.3161392343075495502.b4-reply@b4>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <179748524767.2329398.3161392343075495502.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/17/26 06:27, Gregory Price (Meta) wrote:
-> On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
->> With merge_across_nodes disabled, stable_tree_search() inserts the stable
->> node of a KSM folio that was migrated to another NUMA node into the
->> stable tree of the new node.
->>
->> If it finds an identical KSM folio and the migrated folio is mapped at
->> most once, it returns that KSM folio, so the caller will try merging
->> the migrated folio into it.
->>
->> However, that never worked as intended: try_to_merge_one_page() always
->> fails for a KSM folio, because it has no anon_vma. While that wouldn't
->> be the end of the world, cmp_and_merge_page() already removed the rmap_item
->> from our stable node.
->>
->> Consequently, the folio stays mapped without the stable node tracking
->> it, so rmap walks no longer find the mapping; it can no longer get
->> reclaimed, migrated, ... Further, the KSM statistics will be imprecise.
->>
->> Reproduce in a VM with two NUMA nodes: merge two identical folios on node
->> 0 and two on node 1, zap one of the mappings on node 1 and migrate the
->> remaining folio (mapcount == 1) from node 1 to node 0. After ksmd scanned
->> it, pages_shared drops from 2 to 1 and migrating the folio back to node 1
->> fails.
->>
->> Let's fix it by always adding the stable node of a migrated KSM folio to
->> the chain, like we already do if it is mapped more than once.
->>
->> This has low urgency, but let's CC stable.
->>
->> Fixes: 4146d2d673e8 ("ksm: make !merge_across_nodes migration safe")
->> Reported-by: Sashiko <sashiko-bot@kernel.org>
->> Cc: stable@vger.kernel.org
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> 
-> 
-> bit of cleanup below, but 
-> 
-> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-> 
->>  		else {
->>  			if (page_node) {
-> ... snip ...
->> -				if (folio_mapcount(folio) > 1)
->> -					goto chain_append;
->> +				goto chain_append;
->>  			}
-> 
-> since `goto chain_append` is unconditional now, this kills two
-> checks in the later `replace:` label.
-> 
-> basically if you make it to replace: now, page_node is always
-> NULL.  It's a bit non-obviously because of the out: guarding the exit
-> 
-> tl;dr: i think you can delete more code here
-> 
-> diff --git a/mm/ksm.c b/mm/ksm.c
-> index d24b129932bf..3b211e58bba5 100644
-> --- a/mm/ksm.c
-> +++ b/mm/ksm.c
-> @@ -2004,36 +2004,12 @@ static struct folio *stable_tree_search(struct page *page)
->                 VM_BUG_ON(is_stable_node_chain(stable_node_dup));
->                 VM_BUG_ON(is_stable_node_dup(stable_node_dup));
->                 /* there is no chain */
-> -               if (page_node) {
-> -                       VM_BUG_ON(page_node->head != &migrate_nodes);
-> -                       list_del(&page_node->list);
-> -                       DO_NUMA(page_node->nid = nid);
-> -                       rb_replace_node(&stable_node_dup->node,
-> -                                       &page_node->node,
-> -                                       root);
-> -                       if (is_page_sharing_candidate(page_node))
-> -                               folio_get(folio);
-> -                       else
-> -                               folio = NULL;
-> -               } else {
-> -                       rb_erase(&stable_node_dup->node, root);
-> -                       folio = NULL;
-> -               }
-> +               rb_erase(&stable_node_dup->node, root);
-> +               folio = NULL;
->         } else {
->                 VM_BUG_ON(!is_stable_node_chain(stable_node));
->                 __stable_node_dup_del(stable_node_dup);
-> -               if (page_node) {
-> -                       VM_BUG_ON(page_node->head != &migrate_nodes);
-> -                       list_del(&page_node->list);
-> -                       DO_NUMA(page_node->nid = nid);
-> -                       stable_node_chain_add_dup(page_node, stable_node);
-> -                       if (is_page_sharing_candidate(page_node))
-> -                               folio_get(folio);
-> -                       else
-> -                               folio = NULL;
-> -               } else {
-> -                       folio = NULL;
-> -               }
-> +               folio = NULL;
->         }
->         stable_node_dup->head = &migrate_nodes;
->         list_add(&stable_node_dup->list, stable_node_dup->head);
-> 
+Hi Dave,
+
+This is a resend of the series I posted on 2 December.  The first
+posting went only to you and jfs-discussion, which lore does not
+archive, so I have added linux-kernel and linux-fsdevel this time.
+The code is unchanged and still applies cleanly to current master;
+the only change is the spelling of my name in the author and
+Signed-off-by lines, which I had misspelled as "Shislov" before.
+
+This series fixes two syzbot crashes that both come from remounting a
+read-only JFS volume read-write.
+
+Patch 1 fixes "general protection fault in diRead (2)".  jfs_mount_rw()
+frees and re-reads the block map without holding any lock, and since
+commit f73f969b2eb3 diRead() uses the block map via BLKTOAG(), so a
+concurrent lookup can dereference a NULL sbi->bmap.  The new maps are
+now read before the old ones are dropped and swapped under the imap
+write lock, the same approach a60dca73a1a8 took for the inode map.
+
+Patch 2 fixes "general protection fault in txEnd".  jfs_reconfigure()
+clears SB_RDONLY even when jfs_mount_rw() fails, which leaves a
+writable filesystem with no log; the next create crashes in txEnd().
+A failed remount now leaves the filesystem read-only.
+
+The two patches are independent and can be applied separately.
+
+Testing
+-------
+Both bugs were reproduced on this base with syzbot's C reproducers, in
+QEMU on a KASAN + PROVE_LOCKING + PREEMPT_RT kernel with
+CONFIG_JFS_DEBUG=y:
+
+- diRead: the crash only shows up when a lookup races with the
+  remount, so I widened the window with a temporary msleep() between
+  dbUnmount() and dbMount() (not part of the patch).  Without the fix
+  it crashes at jfs_imap.c:342 as in the syzbot report.  With the fix,
+  and the same msleep() moved inside the locked section, 76
+  iterations pass with no KASAN or lockdep reports.  A single-threaded
+  version of the reproducer does not crash, which matches a race.
+- txEnd: without patch 2 it crashes in txEnd() from jfs_create() on
+  the first iteration; with it, 28 iterations pass.
+- Both patches build cleanly with W=1.
+
+Not tested: the path in patch 1 where dbMount() fails during remount
+and the old maps are restored; the reproducer never makes dbMount()
+fail there.
+
+Not addressed: the "nointegrity" option change in jfs_reconfigure()
+also closes and reopens the log on a read-write filesystem and can
+leave it without a log if jfs_mount_rw() fails.  I kept that out of
+this series.  That branch was also unreachable since the mount API
+conversion; I sent a separate patch for that, "jfs: make remounting
+with a changed nointegrity option work again".
+
+Related patches
+---------------
+- syzbot has an AI-generated patch for the diRead bug that has not
+  been sent upstream:
+  https://syzkaller.appspot.com/ai_job?id=4a947787-2a28-4919-858f-c3b11d2d0dbc
+  Patch 1 takes the same overall approach but does not change locking
+  in jfs_statfs().
+- An earlier patch for the txEnd bug made jfs_create() return -EROFS
+  when txBegin() fails:
+  https://lore.kernel.org/all/acsvgUNIqZiVb1R-@tradnomic.core/
+  Patch 2 instead fixes the remount path, so no write path can run on
+  a filesystem without a log.
+
+Tool use
+--------
+I used Claude Code (claude-opus-5-5) as a coding assistant, as noted
+by the Assisted-by tags.  I asked it to pick a syzbot JFS bug with a
+reproducer, find the root cause, reproduce it in QEMU, and write and
+test a fix; the second patch came from a problem it noticed while
+testing the first.  It wrote the code and the changelogs and ran the
+tests above.  I have reviewed both patches and the test results and
+can answer questions about them.
+
+Thanks,
+Mark
+
+Mark Shishlov (2):
+  jfs: fix NULL bmap dereference in diRead() during remount
+  jfs: don't mark the fs read-write when a rw remount fails
+
+ fs/jfs/jfs_imap.c  | 10 ++++++++--
+ fs/jfs/jfs_mount.c | 29 ++++++++++++++++++++++++-----
+ fs/jfs/super.c     |  4 +++-
+ 3 files changed, 35 insertions(+), 8 deletions(-)
 
 
-Oh nice, thanks!
-
+base-commit: 0df89587a56e0f0392a9d5380334fb87ec4f2690
 -- 
-Cheers,
+2.56.1
 
-David
