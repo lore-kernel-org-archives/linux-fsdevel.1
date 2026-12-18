@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614427;
-	b=SGtujbmylHoVU82AIBS0KLitm9fPAJqnz9XetGrQVb7GIy9uihW8zvm1DLSZM2Yf5AVn
-	 42T5+6zIECeJCCbWD99YnnD5brZlpWxk87rD4Zjn207tC3n6e+2FuQ3q90Czh7cbmIcyE
-	 oEN8qNWd97jh9KHWakxluId1c56fgYDV53UhwSMiSRZe/sM1DLIvxo/VfhR+l0QyBjZPo
-	 432ZGMKHSEBmbcFJb4BLElFmdFzMonHfHkWBVuJNKA18wWB+zYNJogpE2NdE2oht+I4K7
-	 +ZlkKg3fEXddnPd0/iEBhmPennua/O6PV2cYCE+/TIaKusJU2z9UQdhJPBLm7AwYTiQ==
+	t=1797614424;
+	b=uAoju2KxVLwgEZfXQ45QdG17PFr2KpExOqoLRCWwR6PeBQOAgIvCX44KOcU+8LitKLbN
+	 GqNd6qHYy1GxAPdKTTPgixwOl2+S8oNku05ye/8KTuSXGsXWFdCR/XUzUhu+Mv8Fh9QXI
+	 zcwjWtJ7/hdN7GTNUJXiOXvyDfLxMGFtHjOShQu+X2kkP9IJU934WE3he71VEOq/o1Zds
+	 0QmxVz4VqNe9ft5TM4UJhr4nYoqtAs+YCnyyQyM3gL95TSUV2J6cyg7O2kjxZYVaen1nX
+	 s1WiqDV/YScCfW9qTc9AUuOTochctPGxmz2hDxpcRL+fkMaA/wHIb6oJwMNSKcus/HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614424;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=9RPaYrWI4VnHyfYNgFIsb8yVHizOXk9TRkO8fZls1RU=;
-	b=f2syAB7hzzJ8u8DWBz39q5S5QdqXyOG5z1GZevJ6WqdJUdL5u2cDo9i0M1RLT6m8PCMV
-	 +XDU6sVNAjbmEkAp/fPxuPuFGADQzwUnfb1+uB9i/tMdeBO3cSnB0S6Pz6mekKj+LdFp4
-	 YP1Qnm1sPH4ZinTudbCSoIxi8JI0Xq/0Fp1V2M8zVlOMoOsxWYBQ1CrP64mSfNfAJNGOO
-	 QTBUo5/OsAHCKHKn+7D5vGEPY2+GCdpdoZb4IF2WwVTmHk4oPArRKpVCUlwWvlpBgu5a9
-	 +0dx/YGNDL1nxLmkIW02JFw9P+fmGDVM/M05aKTuRPeZRG6iN3whj6DMuTNxf0XwjoQ==
+	 MIME-Version:X-Developer-Signature:X-Developer-Key:
+	 Content-Transfer-Encoding;
+	bh=6MiICVoOjXbBMUIMxlzvLq2B2XfwCf70B2sh8E9d26o=;
+	b=SD/dnuf688IC0xvwyDU4bdYY7XonmXgCgxXKMtTrK+iO5SXF9BFYO0R6FjC7U0j+5Ls2
+	 ce9s0SuQVNf9hqVwb8ofS7gb5xaX8gJ3GG3zOxpeOe+jwcjkkP+TsvGHZlvHGpyPJAv8J
+	 ISLQbCN2ATj09PHzaZ7eo/sFsyF+lKbGctM3BU0Oe/1jXJs3PxtmYkm1igfGlNnhRW3Ee
+	 2chO+jUPQP9QmLSZykPeR6SrwL852M7/OrlIeIFBNAMZbQN3wudKzvavwRXAxlQqzuz16
+	 rOH9/VZSzUdxF0wWUs65zC7eHvkp94es8NFiaJWxTQlUSV+Btf78RbTNUze2ER4KsGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKzIdfvO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DshQykBU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D95B606A691;
-	Fri, 18 Dec 2026 17:20:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19294606A32D;
+	Fri, 18 Dec 2026 17:20:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKzIdfvO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C46BD1F000DE;
-	Fri, 18 Dec 2026 17:20:25 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DshQykBU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 999AC1F000DB;
+	Fri, 18 Dec 2026 17:20:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797614426;
-	bh=9RPaYrWI4VnHyfYNgFIsb8yVHizOXk9TRkO8fZls1RU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BKzIdfvOujtW9e1Nx9/fTz/dUdkczuUfTZ8a2BHyjadCcwOgjbvPBoLfXhGYluJkK
-	 PRHlTRsDz9e7eovzWXGXLtrJNsNBkJ3zGR2/Ogqoicw70frHM9Vy8AIabuyW8NDUGo
-	 9h7XuNhOfL8PJT5e5x3Z02MgQoOebw2eGYl/yvD52QC7d0OAOf5K+53QBN6tGJbQkU
-	 ZNDrw0WZ+BE8yL0XnX+36UFgyp3QFBWw/WJ9cwELPsTLpHlHTQzSl6PVQb4ZWtydc3
-	 DVqrZzMzjzchlBbduHPlvar5nHYzZMlc7jkUnxI6C2lYP92evaeMwoOBX0LI6DOyJA
-	 6VUaZDmnvm4qA==
+	s=k20260515; t=1797614423;
+	bh=6MiICVoOjXbBMUIMxlzvLq2B2XfwCf70B2sh8E9d26o=;
+	h=From:To:Cc:Subject:Date;
+	b=DshQykBUF4vL45TxS5NotHW/0rQfLIJWYKZ9tSI+B6Ak+6T+joXpGTXCMsc48e0ii
+	 D6/ThBi0WahexwjnbeKlvfNPdE3ZupXqabMLw608tJkEicEDMYWomXI2jTyaia/qJ0
+	 nmtBzfinR1hc6FpkuX5dlQKSzQ92DzJdfywolEhocYZyt13Oum09jeztRG9c+18EEm
+	 D4H7BLkxYvUFsfytrc7P9rC05fqfK54HwFtuZv9FQrXeOlbQAjgaHAeGIZkCEOHjCC
+	 fSkNnrDVbltDsztsLJQYc6HK64i6yI5rfFYrWbuHO7fAwwf6sCD9Dj2e/V4OY9hdlk
+	 +TQaBf2mVBSag==
 From: Christian Brauner <brauner@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: Christian Brauner <brauner@kernel.org>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [GIT PULL 02/21 for v7.5] kernel signal
-Date: Fri, 18 Dec 2026 18:18:46 +0100
-Message-ID: <20261218-kernel-7.5-rc1.signal-14f1ba743464@brauner>
+Subject: [GIT PULL 00/21 for v7.5] v7.5
+Date: Fri, 18 Dec 2026 18:18:44 +0100
+Message-ID: <20261218-vfs-v75-0b0253d279f9@brauner>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218-vfs-v75-0b0253d279f9@brauner>
-References: <20261218-vfs-v75-0b0253d279f9@brauner>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -60,78 +58,94 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2389; i=brauner@kernel.org; h=from:subject:message-id; bh=32dG63trqvNrCYexfrNahG5D3JxJdkaSmR6t7xY6doI=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJWsMCKYI8L/YPnQ22khkExhNSXdZoLOpxSmyO E0ZT7IKzCKJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayVrDAAKCRCOsFbVPuyx LdciEAC0O3alTVxKQevSpF3Rfbqphz/xHRcaT7fYKmc1Vau4pVhmmEpTUAZrPl8xoS43uw2xj37 4UkajgrsySqEsolCEHAaTbuBpv/5vMSedq0CFxsX/BSWBqP1ZYk3d8g281YbtzIVij06ClyxuUt ASS69uj5MFAc/uSivXaWYK1/RZ8+Cf0Hx9Lay6pb1noRCcp3FLLiUydUmfnqYFJL5AeEwgYKi4q KWv2hKv8+heujBiG25iniRRijW31UThFLmAOnMzcBOR0xHKKdlzYZhHl73aDj+9WV1nJ0HVawHa HhLnHvSbKx3Ba4xHUXg05zRsN758f7x20bOBZRrrRrlfbWbTvaXZTLrrCbfqeC46+zlve2nSd5a bYo9uSSLjZzsej5uI62Pd0HVA5Vnh3vnb2NI6nj//1lN3IMmPv1upY77d5TmxisOIWAhbKU/DqO +hK8exYql+ULU8ZLCwtVvJZXiRVScb92vgOJN6xvMlfUzrlvc+RGt02zf4zU+RpJDRWUmNUw+RX m/s7zY++nst3gGOwoTMkyQGZjNs0rWpFrmtf9Mb5nBaRVLNG2KwoUjwnJoUQ4/pBI1sbi5VWOn/ sG0NrZBde3w0CcT4Ig7f08QyAjY+GIQvrsurAleUK16UCihLtz+DnhVdB4QOlHBmD1MxK/aly+a SNqM8i+e3P
- l3m7Q==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4210; i=brauner@kernel.org; h=from:subject:message-id; bh=6MiICVoOjXbBMUIMxlzvLq2B2XfwCf70B2sh8E9d26o=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJWsI8C9mS5TbiTpHaChJWj88IbglKte9oyiT8 HtuaWiRoPWJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayVrCAAKCRCOsFbVPuyx LfuEEACxGpen+ZtjL4zg7trbLbqeB5N4fBWPmC/MLTdB2xRvarFqLXHa0Z7OGvMWf6Lp+R6JRGb L1D0Om1C6CV05XU6n7s5wUBqqqEo2ZnlTX7URFo2Xab7Ly0KSGwsFw/px9rVAqtu1SI3NnGmURh hdeuyz+0gNt5zOzaONCRS1xx020cTHwFzkrn1Qh0hGf/+3XF5rsDcVLxlDrJVg7nNAtrDJq5X2a qRqZECDIOnUPzPV22SSgsdC48QFffBt5rXwfd2okJrHe7E5Tpnjm4YnylOBKMv3BeikZQXvb4WQ Sqb41vdw1YS7r8qz1X3ELTVSqV1KeIEzbCzWgUlXX+gVjdb2u6TSPP/lIpZnmbPOA5dVij0rKN6 Cg1jteVmS1lpj7gomH8Sub+5k9tYxQNFwim822j5gLtzk8yZBoGUGGvavT2G8ZuOfeW4MronST0 5Z9C+WyuFkk3wRSzsrhEkI+EWaP6ER1yytuXYXiTLXRzci2uBCu+mrlG2saAFaFBO4BWVRfEE5I Q2yNRdLZwL31TGLIm/6ibMcVETUMVBFasw7GtCRdbqoQjoTcGyZmaJk9IR8MYUG9GLoRzleQHgI 391TwLx8pQaTJdBbbNMNUnj28tuOWHydBF9GRMEZq+oEM+4LB3V+epzRYTt3Eiqs0euEk/Owb3n ZIpMIxs12C
+ F58UQ==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
 Hey Linus,
 
-/* Summary */
+This is the batch of pull requests for the v7.5 merge window!
 
-This contains a few changes from Oleg to make next_thread() safe
-during a multi-threaded exec.
+There are no dependencies on other trees this time. But a few of the
+pull requests conflict with each other in trivial ways. I've put them in
+the order I'd merge them in and the conflict section of each one says
+which earlier pull request it conflicts with. The vfs directory and the
+kernfs pull requests also share two kernfs commits.
 
-next_thread() assumes that the thread-group leader is always the first
-entry on signal->thread_head. During a multi-threaded exec that isn't
-necessarily true and so while_each_thread() and for_other_threads() can
-loop forever even with sighand->siglock held. Make next_thread() use the
-new list_next_entry_circular_rcu() helper instead. The cgroup code is
-switched to for_each_thread() as ->thread_head can be empty there if the
-leader has already been reaped.
+This cycle was quite busy.
 
-With this the workaround in complete_signal() from commit bcf94025ade6
-("signal: fix lockup in complete_signal() racing with mt exec") isn't
-needed anymore and is reverted. That workaround only went in with
-v7.4-rc6 which is why this is based on it.
+The biggest chunk is procfs. Removing a /proc entry waits until every
+call into the entry has returned and that includes the copy to and from
+userspace. So readers and writers could hold up remove_proc_entry() for
+as long as they wanted by faulting on their buffer, often while the
+caller held RTNL or some other lock.
 
-/* Testing */
+procfs now owns the data path the same way kernfs does and the code of
+an entry never accesses userspace memory while the entry is pinned. That
+meant converting nearly every procfs entry in the tree and on the way we
+found a lot of old bugs in /proc handlers. The procfs fixes from the
+-rc4 pull request that you wanted to leave for the merge window are in
+there as well.
 
-No build failures or warnings were observed.
+The lookup pull request contains the work to refuse files on pseudo
+filesystems as backing files. loop took any regular file that
+implements ->read_iter() as a backing file, including files in procfs
+and sysfs. And since the loop worker runs with kernel credentials
+anyone with access to a loop device could get around the capable()
+checks in a lot of sysfs ->store() methods.
 
-/* Conflicts */
+All pseudo filesystems now raise SB_I_PSEUDO and loop, zloop, the nvme
+and scsi targets, fuse passthrough, the usb mass storage gadget, erofs
+and acct(2) refuse files on them. overlayfs doesn't accept pseudo
+filesystems as upper layers anymore either.
 
-Merge conflicts with mainline
-=============================
+Filesystems don't set SB_RDONLY after errors anymore. Doing that from
+whatever context ran into the error and without holding s_umount broke
+freezing. Instead, there's a generic emergency read-only state that the
+VFS enforces. On top of that there's work from Josef so a single stuck
+mount or unmount can't take sync(2), drop_caches and friends down with
+it anymore, and we take freeze protection in a bunch of places that
+didn't.
 
-No known conflicts.
+Your readdir series to copy directory entries out after the directory
+lock has been dropped is in here together with the follow-up work we
+discussed. Listing big directories is 8-21% faster now.
 
-Merge conflicts with other trees
-================================
+There's a new simple api that allows to create a directory and opens it
+in one go so userspace doesn't have to race between mkdir() and open()
+anymore.
 
-No known conflicts.
+Unmounting doesn't wait for an expedited RCU grace period anymore when
+nothing else holds the mounts. On a 64 CPU VM that grace period was half
+of the time a mount and umount pair takes. And a lookup can't get to
+what a mount covered anymore when the name it was mounted on is removed
+in another mount namespace.
 
-The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
+pidfds gain PIDFD_GET_EXE, PIDFD_GET_CWD and PIDFD_GET_ROOT ioctls, and
+pidfd_getfd(), process_madvise() and process_mrelease() now require the
+target to be visible in the caller's pid namespace. A task that dropped
+CAP_SETFCAP can't get around the CAP_SETFCAP rule for mapping uid 0 in a
+user namespace through setns() or ptrace anymore.
 
-  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
+netfs replaces folio_queue with bvecq, a chain of bio_vec arrays that
+network filesystems can use to assemble whole messages. It also
+contains a set of cifs fixes for cache=strict which lost data since the
+switch to netfslib.
 
-are available in the Git repository at:
+kernfs gets rid of the stalls that cgroup mkdir and rmdir ran into
+under load. And in the cred pull request Josef moved all the "same
+user" checks between two tasks into one place.
 
-  git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/kernel-7.5-rc1.signal
+The oom killer doesn't kill a process through its vfork() child anymore
+and Landlock's TSYNC doesn't take exec_update_lock anymore either.
 
-for you to fetch changes up to 7dfd6579f17ff0cc37abc0b773bd85835c6116a8:
-
-  Merge patch series "signal: fix next_thread() during mt-exec" (2026-12-16 00:12:33 +0100)
-
-----------------------------------------------------------------
-kernel-7.5-rc1.signal
-
-Please consider pulling these changes from the signed kernel-7.5-rc1.signal tag.
+Smaller items include the removal of omfs, O_TMPFILE for FAT, direct
+I/O reads in iomap that are up to 12% faster, a fix for stalls in
+writeback of dying cgroups, a fix so kdump doesn't panic on a machine
+check while copying the memory of the crashed kernel, a memory ordering
+fix for the lockless file lookup, and the usual pile of misc changes and
+fixes.
 
 Thanks!
 Christian
-
-----------------------------------------------------------------
-Christian Brauner (1):
-      Merge patch series "signal: fix next_thread() during mt-exec"
-
-Oleg Nesterov (3):
-      rculist: introduce list_next_entry_circular_rcu()
-      change next_thread() to use list_next_entry_circular_rcu()
-      Revert "signal: fix lockup in complete_signal() racing with mt exec"
-
- include/linux/rculist.h      | 22 ++++++++++++++++++++++
- include/linux/sched/signal.h | 10 +++++-----
- kernel/cgroup/cgroup.c       | 24 ++++++++++++------------
- kernel/signal.c              |  3 +--
- 4 files changed, 40 insertions(+), 19 deletions(-)
