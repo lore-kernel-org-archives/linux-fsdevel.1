@@ -1,72 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588901;
-	b=wHjbGRbMo6GolfHUPe3sS1QlLiri044S7cVKOziok/xZ9R4IMRiHQV+guxzzOC1exMbq
-	 W0wPLEM/9DZ6/3bA1qSRO/yyu2iVtJnZm1i0O+hld+8z8l9Sn1j5yduagSxU/sIjB9CE6
-	 M/1ssGtNJ9z+4W51PwjAbBUgie9wR24N4rxpq3KJwcb4jH729GIDgZJVZ+007iNc0Oepb
-	 W681jeyVv4v3sRzokzax0MDqJVp2H/jsKuEyjJcC7DnmS3QGYHoDWHVMY+nYolLydbxXD
-	 Z7p9yweEJvGvcc+ysE2kliss++AK2P9E1E9LTwgzDvqWnfxWBPxkzaqFZiJdkq78peQ==
+	t=1797588958;
+	b=1qUoO5wlSU5Mv1PitNuFgOYFZzbOAKkgXbQhImqolonzl5NbHOLZ3M54os5V2uqG4ury
+	 skKwGMPwVMcn6RlsQfdv1ldZ+ydEX5N/RywuCURayr3NNY8e2aeb97EyLrOcBGtSNBDM1
+	 AcGwlvUbGrnOcB/32nbm65LcmhlPGWZAyAFu0IebiKi3czRuhn/biT5eGh40d3L/tclOm
+	 P/8oYnOPcmVrYVgEylIhNPJ7S6QOFv8NtlHDT9o0ulHrdlpO4tvwkl7EXn30MHpg/HWbY
+	 cbVE9DvDH2otc4xd1zdmh/JoAG0XDE28SF7WYu29PcJ9jmRi8Z/PAzdSce7rKdcfqAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588901;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=VnGMWLS56UyVv4i5v8Trl3Oj8uga5fK6jN4j4EM9S6s=;
-	b=0zPM8G3/KatnFjC9YHpM4z4kyoBfsABe68mI8q6ca0+29e42v73xva+ko8vnaYciCSzy
-	 ggdQ7kl7yui+lXHojqMpoVwD0kP5VNNlzYbPeMB62XTu/GBWp3wy3oUngHD59/g+qOWUZ
-	 MlXTHZ//qC92T5BjJNaKaTGlajjlh7iGN2wqYJGfIdnbQtwM+PoHR/+K2Olx6FZVg/vks
-	 K/nk+SEAKdjcAbBJOD4O/OKfuDrBAMWLDM53Ho3vFMCUOyCIAs8wHiHYoEnv4aBWszQte
-	 J8ewqHjPGH/sdfgaVwtxog/nGbXWD/4/EQrlZtye6SLzsSIysM1Xf/VfCRoihB4DVRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588958;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=En3bqZd3NFo3cl5k+TuAZvOFg3Yu2lSmK+U0fIbK3A4=;
+	b=gsgDGOXXCRTvGeNYEdrmw9z7ZP85oV7jlKjln3eQhWHrY21dVPUzCi1MxgiSnF1EB/80
+	 GUrK/4qur9+EjACNXR8YPW0XmAANJMhp9XAGH0HLYER2xyCLPeawnvscQrwpd+CXCn4P0
+	 m4jCAycBSWzjIEU0f8EpfUDSaHNaOHs+ASdrRvwLQsCzogJ/RKKU+XAVlzJXI6gN/YeBi
+	 mZV5W35j9OphBXGHPEpM7L+WBcA7ZTSr8TW08GkK11t0PhHbfrZNarbDho7vHSQzgVewo
+	 1t9/0efmUpyCFqDvDVAsbnKAYZrUi6Hlrq4gNFdsVvwWRyFkGPMbV7qKCQpJKWxtyxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m771z/Tc";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lS337mQt;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 136C2606A32D;
-	Fri, 18 Dec 2026 10:15:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B16E606A332
+	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 10:15:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B16E606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m771z/Tc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C47B1F000D9;
-	Fri, 18 Dec 2026 10:14:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797588900;
-	bh=VnGMWLS56UyVv4i5v8Trl3Oj8uga5fK6jN4j4EM9S6s=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=m771z/Tc1ZHguCHwXCpkw4BiSbTZkQIvDWgK09lQku9JFYcfwJ+rO6IkREIMh7Hct
-	 wNnBtttIFqAfDSn+o18Rflb3BwY3dhbybiEShnB8aWfkes8UbD08skE4LW6N50tbQp
-	 p4cx5ENoiMoi40pVcmsI7jx31x3XZs3IbeuUVmiqNOHdwyzQu9qU98XMyEbAU6Ujz3
-	 C8UahMHbFfqm/6BwFqf6Bi8WGwks8g7QoAtzC1qMtEOcFto8En5vAfR1bEw3xQcGZG
-	 L3l6FrKOA+SFqNbGX+TNy203xmUoLe+nWAa/IIjwM9zn7TgbkCX+T+kYWGbqHYRdQo
-	 CDhz2y1dPsaMg==
-From: Christian Brauner <brauner@kernel.org>
-To: Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
- Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
- Aaron Tomlin <atomlin@atomlin.com>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- Samuel Wu <wusamuel@google.com>
-Cc: kernel-team@android.com, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org, 
- bpf@vger.kernel.org, linux-modules@vger.kernel.org, 
- linux-kselftest@vger.kernel.org
-In-Reply-To: <20261211013215.2443888-10-wusamuel@google.com>
-References: <20261211013215.2443888-10-wusamuel@google.com>
-Subject: Re: [PATCH v5 0/8] kallsyms: Add KALLSYMS_QUERY_BY_NAME and
- KALLSYMS_QUERY_BY_ADDR ioctls
-Message-Id: <20261218-imstande-beiwohnen-entnimmt-732463346627@brauner>
-Date: Fri, 18 Dec 2026 11:14:52 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lS337mQt
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b48847e58bso116814a91.1
+        for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 02:15:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797588958; x=1798193758; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=En3bqZd3NFo3cl5k+TuAZvOFg3Yu2lSmK+U0fIbK3A4=;
+        b=lS337mQtk76UHrHe5k0dqDABlJrv1ljLXKKH5RDV2H8Gh0B5z68RkmkH+RvFuBlHMa
+         j3lljFT+Jr0mGdWfhn4grkLOvDwmpF7E9YG+5Gk3QTfe9++88/eyvDEai3V6ZP1gU/3t
+         VXFmVhnRhpFUjK3hLBwD6tJjyOwW7vBUjyi+vkaPxFFFsnITp4EunodOPJnVPCpBZ34g
+         v19A9omBeGctxN3Yxpl4JCyUjryF1kUNeirOy+wNp4tGDRnNQg7CmP4EwBU9Z0Z0cNQ9
+         qHPWCfneS0hJJbWTGvw+dUkuCEvamGMleCOFdG6IZZiRddaF0t9FfKuX7OUtkiYg+L8I
+         M5Lw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797588958; x=1798193758;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=En3bqZd3NFo3cl5k+TuAZvOFg3Yu2lSmK+U0fIbK3A4=;
+        b=uSBVYGOxwCZdhvC7EeCtuW3gG1ZFdjuQRkNRmftL97qBPjJQOZFR78ooJ7PpWC3r5E
+         ZMNmqMnja8vbiWfTKtUUxVr86fJY057vyHTpYFJ26ND3IgEyR8Thb/AgEU+WQVtNd7Mc
+         72Cr7Q+6uXStXd7iXRSZ9BoW5F1UHiw+f++dIVW9obX4RZ9BOoQ5Mvn70rHl4p73+vkr
+         /ed72o+xQq1IkBHyaRkvuQ3gBByAAOZDjAltsgCaZuvjSERnzISSbNuUu/mY/8SZjus4
+         5Le0ootPsN4SQe/U7n0At5FxcCje7KS43VK+jndbzaZdh8WxlBSZDl8qbih4ld+GPjW/
+         dcPA==
+X-Forwarded-Encrypted: i=1; AL+hErFm6KokB2AzKRMn3PHGpuENZ0agZb/FCA/d/GnzYHeXB1K7ghTRvDQNK/TtA0cfmexLOSBvYNgvSiAgU/m0@vger.kernel.org
+X-Gm-Message-State: AB4q+uGe/8kTEegwOy0PFjWOYe3qoAu0aX5bca07iMTIJOI2jj+GDL3A
+	RdYg0SUZNDxGqzPU5ZjXEAIYerw8V6/D3TcuvD6l92Pz268npsQfmoZn
+X-Gm-Gg: AZFdTZfVsx8cdokxCdxeBZe/9BOP3MPSsuO3UlH5ByqtFzhY/8F7qIOx4Rh0n7Im/hr
+	OFI93PFF97MDqXYu8/pa582ej1MWiDkV9NEw+y/Udv1rin7lugcEYG0kPIXC/5pwleycASmG65o
+	QEo9aXqPEJ5+Gtku4N0rLCQvRVVAfpFvodP/ka3oLCA/N1qyNqe8v0r5rNLfuXvUpOV+6xSnxDI
+	weQWh+LidVs30xo5agfqblm7tqd0X4AQnk2EO0EOgBvf4PrL19nYOc5m92PYXJs68izFxDnwQ9W
+	yNz2AZ8Gmk//3ckktjms99qxy60Tc5+E7X4701RDPdNGJUFcuqSQ7Kn/JwvPxIo/MVdwtzq17xR
+	H8TRR0Ws03IYttStGLDe2m4eaUNfX9JOOGsYmcIIQ9jrL26pXuwDYsEentyEp4FM5L1uN+HuzDl
+	QJdgYqlXmTN2KLagG5Hs2Nb9L1myYsz+xCw3DfQjegyJy8EsjX0iuL8+3z7eRZypxNCgmNm6plg
+	nI8/yarsMTqAMkBjrvYy/pTLkxqBamiF3gpbRp4gm0pgwn0glkYfYR5WoFQWxqqagupKpcRmlzu
+	WwjUDtdxeg6q17I0oSsyzuJuoPM7H/zlISXgD5vpx7WRnugCdSZgXa1D5qBPSb4gj05Tg78EDFz
+	XhRcFfErQxczD7EzfyYXpeIwTCAt6ZMQasNOj
+X-Received: by 2002:a17:90b:52cf:b0:3b8:adae:e1d2 with SMTP id 98e67ed59e1d1-3b970165039mr6161006a91.4.1797588957662;
+        Fri, 18 Dec 2026 02:15:57 -0800 (PST)
+Received: from lima-ssd (60-198-96-189.dynamic.tfn.net.tw. [60.198.96.189])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b96e788d9asm8247342a91.16.2026.12.18.02.15.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 02:15:57 -0800 (PST)
+From: Chung-Wei Lan <zwwe1f@gmail.com>
+To: Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>
+Cc: Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
+	David Sterba <dsterba@suse.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Sungjong Seo <sj1557.seo@samsung.com>,
+	Yuezhang Mo <yuezhang.mo@sony.com>,
+	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>,
+	Dave Kleikamp <shaggy@kernel.org>,
+	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	linux-fsdevel@vger.kernel.org,
+	exfat@lists.linux.dev,
+	linux-ext4@vger.kernel.org,
+	jfs-discussion@lists.sourceforge.net,
+	linux-nilfs@vger.kernel.org,
+	ntfs3@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 02/11] affs: report the direct I/O alignment
+Date: Fri, 18 Dec 2026 18:11:53 +0800
+Message-ID: <20261218101202.241119-3-zwwe1f@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261218101202.241119-1-zwwe1f@gmail.com>
+References: <20261218101202.241119-1-zwwe1f@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -76,59 +118,44 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-61706
+Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026 17:32:12 -0800, Samuel Wu wrote:
-> /proc/kallsyms is the primary interface for userspace to query the kernel
-> symbol table. However, resolving even a handful of symbols or addresses
-> requires reading and parsing the entire text file, which is often several
-> megabytes and takes thousands of read() syscalls.
-> 
-> This series (rebased onto vfs-7.5.procfs) adds two ioctl() commands to
-> /proc/kallsyms:
-> 1. KALLSYMS_QUERY_BY_NAME: Finds a symbol by name, or by prefix with the
->    KALLSYMS_QUERY_NAME_PREFIX flag. The default is to search vmlinux
->    followed by modules, but userspace can specify a specific section with
->    the optional query_module. Each call returns one match along with the
->    match position, such that subsequent ioctl() calls can continue with a
->    (position + 1) call.
-> 2. KALLSYMS_QUERY_BY_ADDR: Finds the symbol that covers query_addr. A
->    caller that needs an exact match can compare input, query_addr, with
->    the output, sym_addr.
-> 
-> [...]
+Files on FFS do direct I/O with __blockdev_direct_IO() to the block
+device the file system is mounted on.  Files on OFS have no ->direct_IO
+and can't do direct I/O.  Add a ->getattr for regular files that reports
+the alignment for FFS with generic_fill_statx_dioalign(): the logical
+block size of the device, for memory and for file offsets.
 
-Applied to the vfs-7.5.procfs branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.procfs branch should appear in linux-next soon.
+Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
+---
+ fs/affs/file.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
-
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.procfs
-
-[1/8] Documentation: ioctl-number: Add PROCFS_IOCTL_MAGIC range 0x10-0x11
-      https://git.kernel.org/vfs/vfs/c/de999f04c527
-[2/8] module: Add module_kallsyms_query_name()
-      https://git.kernel.org/vfs/vfs/c/3ed2ff2f526f
-[3/8] bpf: Add bpf_kallsyms_query_name()
-      https://git.kernel.org/vfs/vfs/c/be3b1d4466a6
-[4/8] kallsyms: Add KALLSYMS_QUERY_BY_NAME ioctl to /proc/kallsyms
-      https://git.kernel.org/vfs/vfs/c/0b2ba454ba35
-[5/8] kallsyms: Add KALLSYMS_QUERY_BY_ADDR ioctl to /proc/kallsyms
-      https://git.kernel.org/vfs/vfs/c/39cfbe8428b6
-[6/8] docs/procfs: Document KALLSYMS_QUERY_* ioctls on /proc/kallsyms
-      https://git.kernel.org/vfs/vfs/c/0bcfc8c90387
-[7/8] tools: Copy KALLSYMS_QUERY_* definitions to linux/fs.h
-      https://git.kernel.org/vfs/vfs/c/3c543b996c1b
-[8/8] selftests/proc: Add KALLSYMS_QUERY_* ioctl tests
-      https://git.kernel.org/vfs/vfs/c/0c6702d397e8
+diff --git a/fs/affs/file.c b/fs/affs/file.c
+index 23e088a7ed4f..0774cf7401f9 100644
+--- a/fs/affs/file.c
++++ b/fs/affs/file.c
+@@ -1012,6 +1012,20 @@ const struct file_operations affs_file_operations = {
+ 	.setlease	= generic_setlease,
+ };
+ 
++static int affs_getattr(const struct mnt_idmap *idmap, const struct path *path,
++			struct kstat *stat, u32 request_mask,
++			unsigned int query_flags)
++{
++	struct inode *inode = d_inode(path->dentry);
++
++	generic_fillattr(idmap, request_mask, inode, stat);
++	/* OFS has no ->direct_IO, only FFS can do direct I/O */
++	if (!affs_test_opt(AFFS_SB(inode->i_sb)->s_flags, SF_OFS))
++		generic_fill_statx_dioalign(inode, stat, request_mask);
++	return 0;
++}
++
+ const struct inode_operations affs_file_inode_operations = {
+ 	.setattr	= affs_setattr,
++	.getattr	= affs_getattr,
+ };
+-- 
+2.53.0
 
