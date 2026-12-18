@@ -1,89 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576343;
-	b=IxSFDcjXBw5NwXwkbHnL0Bt+SntTfzmwscyj9jIRuHmVgLMC94WQCdB+52J083H2nnYh
-	 n7FRO2cO5fy1w6+spguhlWIK58/27KojEFrhBo2MSbYTEm2AJXNNMc0xkLuevRQQz8sWr
-	 UyBcYrkQm6TYeFZc9i5HPx7H+Llf5bu/9uBzpltGRxMIPVZ1O0z5ioMpSK6BdCHgrtzag
-	 BEmaIBkYdQ1jU9W+O6EvaBJFN1edQsOOY0OQlPL6Ladn1D5+nEFL+ocB4aBd5AXJTfiYH
-	 CFdRdp29ZCRU1YaxUHFvoCO8qDCQEQZTht0cG2KKIw1BrrUrLVMbCXF/WjAWAWb+1UA==
+	t=1797577034;
+	b=rE+NoAiup0bbOVQ4lH6B+x+k4OijFo4+ekqFAdYghhLCCNHcFTIkFcDcwI24tRIKvExB
+	 ULtJw5vtr4HIc3YNVIedPusLB3f4OkZapqJV99ZqtmY3AU3rK1IQOveFZlwYaav8wwHWD
+	 DgLmKZSoAJR6yZg8DK0c1TD8/fpAQlMb84cNrsOL9rl4wzwVjbpz+iptDeCgkkqjqtzaY
+	 /7sSWAk2EiIXyqcJriJ8B6U9LQGHCXyLA6SOPWB3V2ITXjlA11LULpEFoTdhC5rXnlQ7Z
+	 nO1R4y8PHf1m1dQz3nXkLnLjs4zMtayrtxv1PqgErnQ1ifN4iEei4qL3HVPl58j9tpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576343;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:In-Reply-To:References:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=VW5Rs5f5tLaph0Jfprf+ZBrMGB3fProWpHxONAm553k=;
-	b=qwrtao+o1OYWu1gE6K65dUP9DEQhgMNVwfpEysvooycqGCIc//65rE/aGa2WtYMDKLmD
-	 3LDsjLl1nXv4C44hDzbSreAdRc0l30Ugc1qVIfG2AcA7MZQInfjd1tFZDuXhEtm8XIsfQ
-	 XoKVP/3Zemp+9HGnqGFyBiQDFriThDuk1iEhnqFB8HJqzrYLXG9DcuoGGE1kFTnh5FkBH
-	 bu8z7+gIeFlcLeDWtK/B5IBI2t1wZsDKJdpz0fVAwSqZwrf3p+FHurQuuyvZ+rL5n/sjN
-	 bQYQPydytYZq6KNHeXaiYqegO99AAylLNo2DLPYhr28XXSdfZiLDuOBP3O+cKK7csyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797577034;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/wOQXU4hjvtJ0DRDFyvZvOzIpSQBV/twALOdjLGalBo=;
+	b=e6vJ0gq/TyMczxW0BjVwgahVyrHyJK53EvVC631JXCdywWZxxqkeJ8MpfaOYvvyQHxPa
+	 TI+6t8Cv5vwHNUOJVDbexExOfossveZDfId9YwtaggoYpI2kVtpsfmoLVS8LWzN8m3sUW
+	 rQ4ytoptIQeTJet6i6WxWUUTTC2wGyO+uCv84eFMgbgKtc5esYm1pFkPPb/DRRQDAeUHq
+	 IXWSeEq/pBfiQLMAGVh+CJlfzjneQ+x2lqDtbEeSOCV4ZUwQKgKIGrWOqTk16TZ59Tksg
+	 JUZ/jErZp5XoM+gp+RyiHEoLWf4v3oCOMkXnFXsQYGIQo7JTSfZVmDrbWP2rch7a1IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=WgXibGTL;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=MMQ7usDP;
-	arc=none smtp.remote-ip=125.209.209.21
-Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.21])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF55606A32E
-	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 06:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEF55606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=WgXibGTL;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=MMQ7usDP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1797576333;
-	bh=HowdHInhF84MGeEvIB9cyvawOlIBC9Y5R2hRo6k9IbQ=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=WgXibGTLmkzFGmRGQl9BNFfmMecQiwMVBYXrA9GgeMoAI9oJnje9xRVy1IrLDvpaz
-	 YJYWkhHII+V+3Va5dSgsqSfiey1z0+zXyr2HyBDitcjI7KiSd3D5AEDRKMZGzpV2El
-	 5g00SAAAjLbzc4xHapWyI/4yIEK1SPW1eEscv+T30KwXKcQxMUWvi7H0KWBZ3rAkGz
-	 gKB5CvabSFycbBRZ4SRFyMTP/X1KjBDRe/cXs9EHwJ031gXt/tMXpaQ8VvF+w7ao9T
-	 4mZf169/0ZsHZP4FM3xkHpwAe42Nio+ZwaauI5OknZtd+n6GQQ6qFVOAeeoj5OhDhD
-	 hRdhtsTZ6nvZg==
-Received: from kr1-hmac-real-4 ([10.174.201.129])
-  by cvsmtppost103.wmail.worksmobile.com with ESMTP id TDLE1tjERfy3g+cDPcx1ZQ
-  for <linux-fsdevel@vger.kernel.org>;
-  Fri, 18 Dec 2026 06:45:33 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1797576333; bh=HowdHInhF84MGeEvIB9cyvawOlIBC9Y5R2hRo6k9IbQ=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=MMQ7usDPhLamOXwYfs3ZTtMrT5XWXJkw4vHkgvISE6VYqvFcBpbQuuaOtACybbptB
-	 ot0Pz4Wrovgo08m4nQAqWe/e55180i3ep7fAU4hRKOB5A0xBDTcFWjhU7v7kPR+9Wy
-	 oB8rmq1bo+cRWc1iZpHQFeSBms1M6dLR0zOwbSxBs6UrPmXpQjuwO3rJqITC93edbB
-	 UWuVrgb8bo+5FYINtfnx52ALPzC6VsiP23X/Iv+ZvDSd09r48aEcYHAPdbTYPrKbLn
-	 +QJSRLmXIQohwUGZfciJFcQW1eeBU7joFMueJjgcvsjdtHsiPsTPUZIznfDg+5VVoz
-	 UKD5USxvOdkHw==
-X-Session-ID: eCMpSDH0TQO9nN6pkELNog
-X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: IqndFxblFqJZ+HmqKqvq+6E=
-Received: from [172.21.0.2] ([115.145.173.180])
-  by cvnsmtp103.wmail.worksmobile.com with ESMTP id eCMpSDH0TQO9nN6pkELNog
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Fri, 18 Dec 2026 06:45:33 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- Yangtao Li <frank.li@vivo.com>, Sergei Antonov <saproj@gmail.com>,
- Hin-Tak Leung <htl10@users.sourceforge.net>, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] hfs/hfsplus: update the index key after inserting the
- smallest key
-Date: Thu, 17 Dec 2026 09:24:57 +0900
-In-Reply-To: <c031d8db2888a85b08e6f386c4d2f86aa63d882f.camel@dubeyko.com>
-References: <cover.1797302738.git.kyuwon.cho@skku.edu>
- <c031d8db2888a85b08e6f386c4d2f86aa63d882f.camel@dubeyko.com>
-Message-ID: <179746709772.4070357.12365738004690428673@skku.edu>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF95606A32F
+	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 06:57:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DF95606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 3c23357cfab011f19a56ed5b684f684d-20261218
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:2a17486c-ce45-489b-9bce-a0803fb0589c,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:75f275dd9b50c2c91989d634b5ea3e31,BulkI
+	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:-3,I
+	P:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0
+	,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 3c23357cfab011f19a56ed5b684f684d-20261218
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1375500640; Fri, 18 Dec 2026 14:57:05 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	liubaolin@kylinos.cn,
+	zhongling0719@126.com,
+	Hongling Zeng <zenghongling@kylinos.cn>
+Subject: [PATCH v9 0/6] ntfs: synchronize the in-memory size handling
+Date: Fri, 18 Dec 2026 14:56:49 +0800
+Message-Id: <20261218065655.2253323-1-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -93,132 +71,97 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Slava,
+The in-memory size fields of an ntfs inode - data_size,
+initialized_size, allocated_size and the compressed size - are meant to
+be protected by size_lock, but the iomap readers and the runtime
+writers reach them without the lock in several paths, and the mmap
+write fault path extends initialized_size without the MFT record lock
+every other caller of ntfs_attr_set_initialized_size() holds.
 
-On Wed, 2026-12-16 at 15:48 -0800, Viacheslav Dubeyko wrote:
-> Could you please explain for every patch the simple use-case
-> (reproduction path) that can show what is going wrong? I am trying to
-> follow to the long explanation but I still don't see the issue. If you
-> can simply explain how the issue can be reproduced by a simple command
-> sequence, then it will be much more clear.
+The first patch fixes a bug found while auditing those paths: a failed
+write leaves the attribute extended. The next four close the races: the
+iomap paths take a coherent snapshot of initialized_size, the writers
+publish the sizes under size_lock, the fault path is serialized with the
+MFT record lock, and the mmap prepare path reads initialized_size under
+the size lock. The last patch extracts the size trim that the two
+write-path rollbacks share, without changing behaviour.
 
-The sequences below need only coreutils, hfsprogs (mkfs.hfsplus,
-fsck.hfsplus) and, for the xattr case, attr. Run them as root in an
-empty directory. The volumes come from mkfs and see only ordinary
-writes; nothing is crafted.
+This series is based on ntfs-next.
 
-Patch 1 (hfsplus)
+Tested on UML with PROVE_LOCKING and DEBUG_ATOMIC_SLEEP on 2 CPUs: no
+lockdep or BUG reports, and no data lost on re-read after dropping the
+page cache, with and without fault injection. The rollback also gives up
+safely when the drain fails, reproduced by running the device on a
+size-limited tmpfs. Compile-tested on x86_64 with W=1.
 
-Files B and C get 600 extents each, so the extents overflow tree has an
-index node above several leaves. After a remount, file A, created first
-and so with the smallest CNID, gets its first overflow extent record.
-That key sorts before every key in the tree, so it goes to the start of
-the first leaf, but the index key above that leaf is not updated, and
-later lookups of the record fail. The remount matters: the driver knows
-the parent of a leaf only after a lookup has gone through that leaf,
-and right after mount none has.
+Changes in v9:
 
-  ap() { dd if=/dev/zero of=/mnt/hfs/$1 bs=64k count=1 oflag=append conv=notrunc status=none; }
-  truncate -s 256M hfsplus.img
-  mkfs.hfsplus hfsplus.img    # its data clump size is 64k
-  mkdir -p /mnt/hfs
-  mount -t hfsplus -o loop hfsplus.img /mnt/hfs
-  touch /mnt/hfs/A
-  for i in $(seq 600); do ap B; ap C; done
-  umount /mnt/hfs
-  fsck.hfsplus -n -f hfsplus.img
-  mount -t hfsplus -o loop hfsplus.img /mnt/hfs
-  for i in $(seq 10); do ap A || echo "append $i to A failed"; ap C; done
-  umount /mnt/hfs
-  fsck.hfsplus -n -f hfsplus.img
-  mount -t hfsplus -o loop hfsplus.img /mnt/hfs
-  cat /mnt/hfs/A > /dev/null
-  umount /mnt/hfs
+- 1/6: the page cache drain added in v8 was a no-op: passing -1 as the end
+  makes filemap_write_and_wait_range() return at its lend < lstart test, so
+  the clusters were still freed with folios active past them.  Pass
+  LLONG_MAX, and give up on the rollback when the drain fails, as the
+  folios are then still active.  Treat a concurrent write that advanced the
+  initialized size as a takeover as well, which keeps its data and avoids
+  the -EINVAL that ntfs_attr_set_data_size() returns for a size below the
+  initialized one.  And move the i_size updates inside the record lock, as
+  i_size_write() needs its caller serialized.
 
-The first fsck reports "The volume untitled appears to be OK". Appends
-1-8 to A fit in its catalog record, append 9 adds the first overflow
-record, and append 10 has to find it. Without the patch:
+- 6/6: spell out what ntfs_attr_trim_size() expects of its caller, which
+  mft record lock it wants held, and that the caller owns the folios
+  beyond the new data size.  Make ntfs_attr_set_data_size() static, as
+  the helper is its only user now.
 
-  dd: error writing '/mnt/hfs/A': No such file or directory
-  append 10 to A failed
-  ...
-  ** Checking extents overflow file.
-     Invalid index key
-  (3, 1)
-  ** The volume untitled was found corrupt and needs to be repaired.
-  cat: /mnt/hfs/A: Input/output error
+Changes in v8:
 
-With the patch, all ten appends succeed, the second fsck reports the
-volume OK, and cat reads A.
+- Drop the patch that marked the base record dirty on a resident write:
+  ntfs_map_resident_data_for_write() already marks the record the data is
+  copied into, and ntfs_write_inode() marks the record whose standard
+  information it syncs itself.
 
-The attributes tree has the same problem. Here B gets 1000 xattrs, and
-after a remount A gets its first ones:
+- 1/6: drain the page cache past the size to keep before freeing the
+  clusters, since an internal attribute can hold a dirty or
+  under-writeback folio there and __ntfs_attr_truncate_vfs() does not
+  touch the page cache.
 
-  truncate -s 256M xattr.img
-  mkfs.hfsplus xattr.img
-  mkdir -p /mnt/hfs
-  mount -t hfsplus -o loop xattr.img /mnt/hfs
-  touch /mnt/hfs/A /mnt/hfs/B
-  for i in $(seq 1000); do setfattr -n user.b$i -v $i /mnt/hfs/B; done
-  umount /mnt/hfs
-  mount -t hfsplus -o loop xattr.img /mnt/hfs
-  for i in 1 2 3 4; do setfattr -n user.a$i -v $i /mnt/hfs/A; done
-  getfattr -d /mnt/hfs/A
-  umount /mnt/hfs
-  fsck.hfsplus -n -f xattr.img
+- 2/6: retake the snapshot of initialized_size for the tail-cluster
+  decision, which follows a blocking zeroing; read the field once per bio
+  rather than once per folio in the completion; and cite the commit that
+  added ntfs_iomap_read_end_io().
 
-Without the patch, every setfattr returns 0 but getfattr prints
-nothing, and fsck reports:
+- 3/6: move the size update in ntfs_non_resident_attr_shrink() into the
+  lock where it now runs before the clusters are freed, retarget the
+  insert-range window to ntfs_rl_insert_hole(), and update the allocated
+  and compressed sizes in one critical section.
 
-  ** Checking extended attributes file.
-     Keys out of order
-  (8, 1)
+- 4/6: check the snapshot before taking mrec_lock, so that a fault
+  already covered by the initialized size takes no record lock; the
+  decision to update is still made under it.
 
-With the patch, getfattr lists user.a1 to user.a4 and fsck reports the
-volume OK.
+- Rebase onto ntfs-next, which rewrote the resident write path, the
+  insert-range path and the size update in
+  ntfs_non_resident_attr_shrink().
+Hongling Zeng (6):
+  ntfs: roll back the size update when the attribute lookup fails
+  ntfs: read initialized_size under size_lock in the iomap paths
+  ntfs: update the in-memory sizes under the size lock
+  ntfs: serialize the mmap write fault initialized size update
+  ntfs: read initialized_size under size_lock in the mmap prepare path
+  ntfs: share the size trim between the write path rollbacks
 
-Patch 2 (hfs)
+ fs/ntfs/aops.c   |  13 +++-
+ fs/ntfs/attrib.c | 108 +++++++++++++++++++++++++++------
+ fs/ntfs/attrib.h |   3 +-
+ fs/ntfs/ea.c     |   3 +
+ fs/ntfs/file.c   |  32 +++++-----
+ fs/ntfs/index.c  |   5 ++
+ fs/ntfs/inode.c  | 154 +++++++++++++++++++++++++++++++++++++++++++----
+ fs/ntfs/iomap.c  | 106 ++++++++++++++++++++++++--------
+ 8 files changed, 345 insertions(+), 79 deletions(-)
 
-The same extents case on HFS. mkfs.hfsplus -h makes an HFS volume; on
-64M its data clump size is 6k. An HFS catalog record holds 3 extents,
-so append 4 adds A's first overflow record and appends 5 and 6 fail.
 
-  ap() { dd if=/dev/zero of=/mnt/hfs/$1 bs=6k count=1 oflag=append conv=notrunc status=none; }
-  truncate -s 64M hfs.img
-  mkfs.hfsplus -h hfs.img
-  mkdir -p /mnt/hfs
-  mount -t hfs -o loop hfs.img /mnt/hfs
-  touch /mnt/hfs/A
-  for i in $(seq 200); do ap B; ap C; done
-  umount /mnt/hfs
-  fsck.hfsplus -n -f hfs.img
-  mount -t hfs -o loop hfs.img /mnt/hfs
-  for i in $(seq 6); do ap A || echo "append $i to A failed"; ap C; done
-  umount /mnt/hfs
-  fsck.hfsplus -n -f hfs.img
-  mount -t hfs -o loop hfs.img /mnt/hfs
-  cat /mnt/hfs/A > /dev/null
-  umount /mnt/hfs
+base-commit: 5d353714fb45847a841faf7b95bc21eec347249f
+-- 
+2.25.1
 
-The first fsck reports the volume OK. Without the patch:
-
-  dd: error writing '/mnt/hfs/A': No such file or directory
-  append 5 to A failed
-  dd: error writing '/mnt/hfs/A': No such file or directory
-  append 6 to A failed
-  ...
-  ** Checking extents overflow file.
-     Invalid index key
-  (3, 1)
-  ** The volume untitled was found corrupt and needs to be repaired.
-  cat: /mnt/hfs/A: Input/output error
-
-With the patch, all six appends succeed, fsck reports the volume OK,
-and cat reads A.
-
-I ran these on the hfs for-next base of the series (6ff40fdfc7e4) and on
-mainline (741be8d29b7e) with the outputs above, and on for-next with
-the series applied, where all three are clean.
-
-Kyuwon
