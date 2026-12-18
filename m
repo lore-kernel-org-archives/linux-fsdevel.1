@@ -1,101 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.32
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797596149;
-	b=WsVTuAr6fnLmriZ1W+sR37ikKzK0qPJGgU99RrYZMiceHG1vO1MijjcjxKXoE2McmJpR
-	 G84jhQWvRs7HfWeEmpbYu8r896GBn315tnemgTufUAPCePy52jRvo4aFS9I8kXhAYai9x
-	 a/yDK3yoAtPcnWSk6CMTHK8V653oMcW05w9Ne+lFOCetSPlDKE6ls7GLrW4rQWgtDkqZV
-	 A5W5k/EfQXG37pKwMHGrr+nYamVMZCpT1iLWihi2RTe6IXXRjEEoNHWeKLbg2ZwwwzXGm
-	 cRtk3c6q20J1OF8gS8HBjhVR+piNfarNvJ4MuYdp0nq3KUAIzu0dnsGs1TJPy1EUMKA==
+	t=1797596265;
+	b=O+k4qRQejEu9UyZihTiKIcqG7eJUOJ6ZCGxMyrUQ9CT/0K9mZvV2YVVE/yEAm62zVHK4
+	 Ul/XB1P8flMOXwFNZWUIgesL7FeiG83iiRM9LC0ZUoM3ohEM4mRIFfR9Gec+GfcYcZcFo
+	 FLE0LSpr20upR/CbGlfpryje2mwZHhOaA3OZpKM4YcIi0Cl8YQvZSaJd8MmNGzzo5r33P
+	 4k2BFWqb7/09lmnxFfYYLzR2++fUTezuCU5pfv9mHzPdotshRGt3A8WCMRmhMHjSVHOid
+	 cPgQGMK/pXf2noFwq4kDQ47CoH/bVuTdT3BIrxvpnT9KO4lnIj6IL7NdlealBfcsZPw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596149;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uRBU+l7VCKeukn4DdmscZNJ5e3NSAjpwlJ2ROitt54Q=;
-	b=FlUDPulD17euhjdreqq2+wCcdZ8iM8ApFqcy2h6WoaZbUsLgxnY1Ru88ppqXP0TDj1zl
-	 xWQZP53ukjysqvWtLxcfX/x28NqJI8Jv3fn+uKgOC6eqqagwXkt8r5gs+o6+A915WqAg2
-	 DL1XzMjgMmE8g6Ry+eUC6tj08eiyuVvpGCuljuQI9QhGEYhkYhz5ARodGLuIvZ8C1dxZ1
-	 kUZotSZoAgnnwEKaw3zHdEyM8BNYLsAHHUS1XEfCfxGBIRuoVIGIZGQCkNXwaCSL00KlV
-	 v01PVsuE8h45mA0MOgYgzQAff+H4zrvVvE9Mm7g1NK428j7LJRakegXclPeda41CYtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596265;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=nfTyyyQZC0KDaSA6jQ63uRCHkLcMP8twOAtsQN9Pv3s=;
+	b=0NqqbZxYxPFskJ9imzf1ZOPb0RTNvcPTRSzmKUaWTpdXVBozVxZ4LiGmmiGcz7uykTvM
+	 mxBu/R7TKdHzFpBos4zXvDST9mUHS1eUUYmr6KCZVr6oSNJRHIjjzh82uBiaoC8NlVW/H
+	 39PEA2lA3sn2Wb7GtX2491xyfVSSHkNgZ4Hc4vkGfl+RTEwuXjx69pX8F1lbfwYtFcRrm
+	 0eZVArPNn+EU8b0GXF3xs+kYwHkpvGVClyGoGpSz5iyUSrho00hfOQYGzdzIJqdvUwlep
+	 SRwnatxzoNcy/wQfVzrbX98Y44jny+Ua1d0MntAGNFfU+MugVL6tcexZ8NNGxBpzJ/g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pddO9SgK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.47
-Received: from mail-ua1-f47.google.com (mail-ua1-f47.google.com [209.85.222.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=D5BzzcKX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.32
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013032.outbound.protection.outlook.com [40.93.196.32])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F078606A32E
-	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 12:15:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F078606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97286606A32D;
+	Fri, 18 Dec 2026 12:17:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97286606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pddO9SgK
-Received: by mail-ua1-f47.google.com with SMTP id a1e0cc1a2514c-97ca72f2cd9so976729241.2
-        for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 04:15:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797596147; cv=none;
-        d=google.com; s=arc-20260327;
-        b=f/Mcg/4T1pOBJmG57djDImZ1RSLOZqjCHHabjVelRKcS1nhb4B7ojyLP7YmvY2E4L+
-         nwKnHHOX8KEXhX+7O7S3xphq6o5p+2ijJlEBPeCtE1tlkSUpWZ6+wCYN9QLEV59AX5h2
-         9Pvqnjuu2katiuCMkJaRBWlKdWkblOD8iHpXKexSryNJ0sQQ7/xTJiVX1/R7d7Lqek9L
-         fZ+Ocw8yiL8j3+uSTSMQux5ilwcEZW+40WOWntsAHxT9779IJPzHHxgQqXu5ZREZPcGS
-         xdfnHLC+edqT/AogE20Qyl2PUf9NfWWJv/Mn77ZLL9H41c4d7lepxeIkbf3vlNPsLUgY
-         Osng==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=uRBU+l7VCKeukn4DdmscZNJ5e3NSAjpwlJ2ROitt54Q=;
-        fh=UzD4jyN0a7vgLLF+8yU/FmnQWWNLLjOMfoLlfTiuHNg=;
-        b=DFF9liU3HZ9qkbrh5oWFnailhtcMv9AWHRUyGoiZd0apNgFtZpHpDomQ1bMzUY1voU
-         JsDe9zbVu9GfpwaleS3ADYBT5Iwkr4fzNx/YjHmntiwJxEtThOdtvoUGc0J1Gqz16em7
-         7h04Ke/FPv/v6Np6j8J3QTwYJmeN7PLWEbMX0+bPK67IX2FGthD1/7KW5u5xGNpCoDEz
-         wFT4Z1KdbWgvR885nnrbt+4j1CjLEyHna01asR7kx2TVoyb1nIKP228WmpGhCY9xzYSe
-         xU73iLrVnYr8+1Ex8cF6fyMh1HQHpu8RU0Rv0mLEtX5UDJwkzidhAMcCh/JIdUXBqZxt
-         jPKA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797596147; x=1798200947; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uRBU+l7VCKeukn4DdmscZNJ5e3NSAjpwlJ2ROitt54Q=;
-        b=pddO9SgKSErX12NDoMtopGQAPLLY3NOCYaDzLtd4kz0OI2CbGwjWIYoFgKOFZBAYJB
-         xlvk241CmNfDPBZKwd52ns+uZEDTcuoLyvNR7FCihT25L7K4fO7qBXsp06j+eSFtVilC
-         vWY72M+1T7Urb5DGioNSlSFmnW8OT+kn62xXMRV+WbxGXkaMQApuebOUba4lmL7m7+Jv
-         gfIsj035ejoDD1AAeb+uJ951pVcnPNqPMvAH3UCfVfjg8W1Hxw09hEaODFzyIYZl3k7Y
-         uUM5KubFwCYhJ1GEMk8+I+oLd9M5Z/RzKTuB5nZCS1ejAyG61yEErzWCpDKTwkNVeuer
-         K1hA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797596147; x=1798200947;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uRBU+l7VCKeukn4DdmscZNJ5e3NSAjpwlJ2ROitt54Q=;
-        b=lLq7iF0mIuL3+pB4TEg3RqxjTjIAlJ8+RQetCyHuaWg62r4MqQSY75/QSUiTqyS0qv
-         T9bEvgIKVibfuDJUIZPCK5533ssOp4+0qpTVFyzx0+9WrZuG3p/nEKHPzavjBanu2CW1
-         jODe5QJQpy7yHrCH8SL3LJwkPoIw8oATQfWzLuuYlE2U6amAqR97PeCSIGee2YjbMFwH
-         WP/E/FI5lnjmN4N1adC2NqMwbQjCuwjY2AxM4fVDF9r8N09Q4eE+7hwa7wtJhH2rMC88
-         xyjB/6CPYHmzoeH4U0RsVEVaT7XLJPdOeH48kCjebXswWL1Be4ShHecGr3YTld5S1flR
-         ocSQ==
-X-Forwarded-Encrypted: i=1; AL+hErG63Z2QoxmJFT0x7DOBDxcNrugXhkfSLQsGqoF9zH1+tyZzAyVMnM3UuyatSxz4+InizceRD6OvMOCO9wlq@vger.kernel.org
-X-Gm-Message-State: AB4q+uFzkd2AYhriTCH0djt4Ke8sq6+h+TK+hvZcbqtNTFXmOxDnZwND
-	Tqu5j4p+cOSwrG8osrAkaCVDh+FUqeeS2yhmWv89W8JgnhfTJR89lyefNujd1+IUomRWCUwBThE
-	AzAwosJWPCyQe3JUONbB3YHtLkvOJqbM9mWS8IrVVrw==
-X-Gm-Gg: AZFdTZeBlWvPxhErp/Qevyt8j7NweXrnQ5gnXctVbvd2xTAbq0+Jccp7QfuKrH9V3MN
-	CXJRIC8HNTixNu9i4mGFcfQr1v868DxLmeVxzWX+h3fygeJMTTB52PUvPt5L3yWwGQB2e7+7a65
-	8smCg890IgZ51DM1Vof04QISahhwbNQ4GJ76kuXJM7OU0Y8jdW8TUdWh+vEHeBmrlRyMi58pA3L
-	teCD3/Xk4Rgo7EDrparFxkdfoLQ0umRRjEfaTbHORdyTb3uYil+s/oRu6EF8IFpyXIJrlkP5gLD
-	JN4ck2VwDTqUBQifG4i65mwDCsMyM/TZmoFKdGoLVYFTuL3wEThCPYsCzx8aEwcWXowACPLgpCv
-	7XZv6LYbDF4+XLkjMYk0UE47vgdOFGqn4MwO7ZFbdJB4bCW82iZNeDXqdtxGrSim+hdtj9qJanf
-	ZJXbVSILUYyl3Bi1M=
-X-Received: by 2002:a05:6102:2d09:b0:7dd:7bb0:7e01 with SMTP id
- ada2fe7eead31-7dd7d0fb7b4mr646457137.23.1797596146923; Fri, 18 Dec 2026
- 04:15:46 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=D5BzzcKX
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=E5SVN0VA/CzEH/hDKH0ilwuztLGF8RbMrcSuEnCQUq3mTqX2reHYqg3w524k5dsHIWHxxEplY5T+Z7IpKHtIyijRvSJpglyp4KdM+MNlydC0OFxfG8jhfLP6fdP+E9WmKvohH/iIke4gh/IP8WXfMj+0as5zb0Jh2AbNQpEXeGRLtQ/RXEONv6HsMpXN7gMgg/uWlhpEslDbFzSY/hCyNoxAW2w4FafyUvrSuSLmGNmanS0ercU5NnEbMfz76ViEwltt8vdYxzb5UjD9yFiOx+NXJj7msKgPM5grmOOajtIjwUvXUZQcN9iiWzo2Spv+lvAzehnKC//LO/+QFLzO9g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nfTyyyQZC0KDaSA6jQ63uRCHkLcMP8twOAtsQN9Pv3s=;
+ b=NRxDmsfNJN7BCRH/m/JgYqyHrd25TauGy7ijmvb/oPcXaP1pjEaAljOR+ZLzPRjd+u2ZUIbudR7ri2l3elwdPOfJtVS4u97CBywkX8I4llgeiO9qcRiyrmMEx8gBUnnzztbfEKdgjqX4D23j66wmnBTwHd+tsRBN3SbC+Ep8S6JBcl7kXREA5QxX5jGq2szUdvr4sgAuqVECoq6i6ZM4zECohaC3U6xSlC+uwdsflc9xUMM9r/VvQhHYkhQMk8Az55SkBKsUVQ3abbSRGiGBslpwBvkNzFR07krVwtMtZxb2Ov8to/ky3vlEibtJdKyekerDCi+xqSMGgC6uQRXL6Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=nfTyyyQZC0KDaSA6jQ63uRCHkLcMP8twOAtsQN9Pv3s=;
+ b=D5BzzcKXOu5HxdEVoDasRarXRbFI1vaon9cBHFkGcEb2uryPlIKRqLAIpxdkc90uSNhODoRYJJE0WAl5Tq+zhQIHpN3YayJFi1dakTCMMplXWaDXJ1rTpBZp3Jl1V3EuP8qolY7XJfvD+LNN4eLG0sW/iGH9x4Rhef8gLyeyf7s=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from LV2PR12MB023797.namprd12.prod.outlook.com
+ (2603:10b6:404:301::9) by PH7PR12MB8826.namprd12.prod.outlook.com
+ (2603:10b6:510:26a::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 12:17:29 +0000
+Received: from LV2PR12MB023797.namprd12.prod.outlook.com
+ ([fe80::5b55:a3c7:9785:2479]) by LV2PR12MB023797.namprd12.prod.outlook.com
+ ([fe80::5b55:a3c7:9785:2479%2]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 12:17:29 +0000
+Message-ID: <1dff3c8b-b8f1-4340-a898-397ef0dc200b@amd.com>
+Date: Fri, 18 Dec 2026 13:17:17 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 11/28] mm/gup: don't treat truncated folios as
+ non-secretmem in GUP-fast
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Balbir Singh
+ <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>,
+ Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>,
+ Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
+ Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
+ Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>,
+ Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Naman Jain <namjain@linux.microsoft.com>,
+ Michael Kelley <mhklinux@outlook.com>,
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Anshuman Khandual <anshuman.khandual@arm.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
+ Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
+ <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-11-294d43c772ab@kernel.org>
+Content-Language: en-US
+From: "Gupta, Pankaj" <pankaj.gupta@amd.com>
+In-Reply-To: <20261216-fixes_core_4-v1-11-294d43c772ab@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR2P281CA0173.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:9f::8) To LV2PR12MB023797.namprd12.prod.outlook.com
+ (2603:10b6:404:301::9)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -105,91 +132,126 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAO=70tRTYb+MT-0Z_67isNB_pcH4kxuFTanaytiAKO=mnej9Zg@mail.gmail.com>
-In-Reply-To: <CAO=70tRTYb+MT-0Z_67isNB_pcH4kxuFTanaytiAKO=mnej9Zg@mail.gmail.com>
-From: Daniel <florindanielflorin2020@gmail.com>
-Date: Fri, 18 Dec 2026 14:15:34 +0200
-X-Gm-Features: Aa3M54oJg4DqyIoNqRvQ7lSm1sDh1gSw-VumPfkemdByKIYQXqKPufON1S1V-_8
-Message-ID: <CAO=70tTbK2ygoshBUHwyKgTWosdvgdmw4jPsNuzO5Nh+wuosnA@mail.gmail.com>
-Subject: Re: [PATCH] docs: proc: Explain how overcommit_kbytes affects CommitLimit
-To: "corbet@lwn.net" <corbet@lwn.net>
-Cc: skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV2PR12MB023797:EE_|PH7PR12MB8826:EE_
+X-MS-Office365-Filtering-Correlation-Id: 06730f72-3804-45f0-b368-08df5d00e26a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|56012099006|11063799006|4143699003|6133799003|921020|18002099003|22082099003|261022075727099003|261022105027099003|261026121527099003|261028144727099003|261026140227099003|261021121427099003|261021123027099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	IxuXvKq8KQFMq3yFh1+T66X6VhpHDJtOypPcV4sudVFfJ+OexAWHKwK1nAiqhobeUir4n2TsbJ8pjDAH9NI1yYVA2CCX2rULmZs23XzYGDD/At0gcmmp0/DKGrZA/eKYouU21sOeZ/BiL9J5VGeqDiYpjjJKIEyqRGNItxDld51ZiTIIkip2s+QftEnc8IBleQMLf2BU06xJTP1rdwjdZ25uOvzjQrZxebtqU9k+4JWrEkEQrcCF10rTyrwrvj4PbqW1cVuuSKm0DpLzVptlZn6d8oMcRJND9kvACbbmfhVSc0hNJCcUWQh1IBfUmtBpPGoigMZtxnvdZJWSYfAB7mskhk+Otog7zqdQc0gOnawURFWi4bWq5A42+x3zcak3/EEkG2yjtIBSBCL7I0IPQEbQ1eKAMO0wQvzvXYdVKb/PoJzEjhmfwuBxvY7uhb9eBvbuYRT1any2VvpteupWL4bOzrvZnIZChGC6w4RaHmRYfsfa8+eQqQPhLCtIXymeMYtEbYWLqUGJk76L2+5/ww7inoHOqdx7JIfi/71mXUKnoaa/O1LRbIAsQZh05zc1NBkPktj0waLbd/k+kv5Nq9EXBuYgYZkIl3hFEvG9ix1jU9OivB0Nx4c0tunV3ZE50RrfmvVu3X/aau2VJ4DxgQSLABLO38opc2Fekh5bZ5ym/HvWA4mb+Tk2rbj5JUmir8r0jZf8DbzEmtKGmuaNNw==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR12MB023797.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(56012099006)(11063799006)(4143699003)(6133799003)(921020)(18002099003)(22082099003)(261022075727099003)(261022105027099003)(261026121527099003)(261028144727099003)(261026140227099003)(261021121427099003)(261021123027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MEt4STZEdjlWdEtZZGVmMXp0VWZ2K25FSjY1Y05YS0NLV25yTEJYMFRERk1u?=
+ =?utf-8?B?KzJ2c29IQ3VESVVSMDhSWC9WTmxZc1ZiYi9oVUFKMFFmWFB3TDRIbEp2TklD?=
+ =?utf-8?B?ZTRrb0N2aUgzTk9OTjk5ZXNYbGVIaUlNMmgwTHduWW5lL1NONytFeFFJdmVY?=
+ =?utf-8?B?NEdkdmlCM3Z2L2hTcEw2Nzh6UWxwT3dUc0piRDF0SmdjWmVNclNRU2NMU09S?=
+ =?utf-8?B?dGEvaDVnc3ArUm90NTZtMTN6ajN6M1FiczVVa0JnakFlTmFIOTBYRnM0S0Fy?=
+ =?utf-8?B?c1UwdHBWTHUzZmFrSno0cDBJaUNLUTF1blVuUTVhYUpxMkgrZ3A2NGFReTJ4?=
+ =?utf-8?B?TEptNlkvU3hZNmZMR3pldENKOXd1NE9COFJmYVNINjJ6cnVXMHp2dDk2bS9h?=
+ =?utf-8?B?NEd2Q2lMdHhkMjR0Vnp0NzRNelB2MzkzakRnYkxSUC9Pb25JQkVKRFBIVFAv?=
+ =?utf-8?B?UEU5RGxsRU8wK1V1KzdCMXZQMTM5VExhbjlXVVhBNU5XVnZWRURaejBWTWpJ?=
+ =?utf-8?B?ZFJZUk1wTGJyK2pvVk9ObUdxQUpSTERWck40a1RBSjd6SEl6WUJFa0o5SG5B?=
+ =?utf-8?B?SmVRSE5zS0gwZ1MzSFk5N0kxUzNReFAyVFZSVDRBM1dOckhoMjU4TjJPWFM0?=
+ =?utf-8?B?S0pmdkF1aFg4NXlSVDFXNVU5eVZuYjRkb1JWV3hRd2dubkdRZ3lCc3o0WU5E?=
+ =?utf-8?B?ZGlnMUJhQ0dhUkJKc1pkeVM3dnFSWjN4QzcvdEw3RjMwc21lLzJmUEJYQ2Nm?=
+ =?utf-8?B?RmZRM2NVY052MEhQejVpU2RjN3RmRDlyVWpxY29Fb1Z2dkV3TUlTak1tWENM?=
+ =?utf-8?B?NXpkVUNCUDIyNTBUNmlIQ0Zqb1p3bHRqNW96QUpUVDVqTU1NV2QzK1ZuK3d0?=
+ =?utf-8?B?Vlh4OWg5ZkZsL1RheGZsSVFnaG1vSHZwWkhjbFpQaS83ZU5lTnF5ZlJ1RWxF?=
+ =?utf-8?B?VExZb2xoY3RYVm1Yc1BRa3hXV0RWYnVFVG9KTWcxMW9Bb21WaEJiOGw0Q3Jl?=
+ =?utf-8?B?UVRNM2M3REw5RDdQdmNzbW82TXEyOU1vbjZrWjROTjdSdmdoa0ROKzBMdEZK?=
+ =?utf-8?B?SU5iUVdZQ1dSbXU0WFFzTGtGS0lXWnJKVkZjUi9tQVRBbXJ2eHpPVm4zcHJq?=
+ =?utf-8?B?TTg3YTJ6c1c5aGhhclk5Y2ViN2M4L3E4SUUyQzZoOG5RdkZIa1Z3dldmZkdh?=
+ =?utf-8?B?VTFBOHBROVN4YTR0MlBLRXE5T2pIVk9vMUh2cjVZc2NneGpFWFJzQTk0dk1i?=
+ =?utf-8?B?VUF5N092VGMraW4zaDVHOVBwbThiNzUxQjlOSjJaRTZrbGJjdkllUk5CTmN0?=
+ =?utf-8?B?anpvU1BvUG11Smd4QjFYQ3Q3T3pMK3BCbXpJQzRPTTI5MnIwR0QwVGszNThU?=
+ =?utf-8?B?RlIvZi9ZTXpLYWMzQUdlS2RwaFFQNTVSWnN3SCt6R2l1OGtNVW9ucGh0QVlX?=
+ =?utf-8?B?aDRpUU8wTHpRVjFiMFBhYS9rN3lzNHhnL1h3R0JYSkZ3dllmQjkvZE1sQlE3?=
+ =?utf-8?B?cGNUdVpDalpleGRNd2RUbE8wQ0dXemJCMXhtMS9lWVNIekV2ekxaelh6NTZU?=
+ =?utf-8?B?UEEwNUhheVBLUHpoNUJCcnFjRlBQSkVuNnBpWDROVlM0T0VwY1YzK3lrK0tz?=
+ =?utf-8?B?L1RKZ0R6N01jNlVhdUNsN0JoeGhiaTRKakxnU01jUXBueTljVlRpKzJjdUF6?=
+ =?utf-8?B?Qlg3MGFWNzV5U3NpN3hIOHJIcDNRZXdvbXNpWGVqWENDeWFrNTQ2TUNQS0tn?=
+ =?utf-8?B?S3d6RHBjZEFvMG1ZWUFXdDMzZ3dWRGtCSWJHVi9LOVJ4VFpUTG94YkVCdkpE?=
+ =?utf-8?B?TW9WRUx1aE9YdFFUZCtiZnRQYyswQjl6aDdNbmJtTHFKUHBIcmlmZ0JuZVUy?=
+ =?utf-8?B?OG5FcitYVVoyMEhTS21rcVo5eU5ES2RxVjBsTkpvN0VKcnA0Vm9GdENybHFr?=
+ =?utf-8?B?Vld3VEk5NkdzaFFRNGppS243eFZZTGtRMEpjYzRwb2d4dzNnVjBvOWZHaGZM?=
+ =?utf-8?B?RW00VnZCbHB4Z25xWm9EM2w5Wi9BdEpSUElFaE80aFpNSlZGMVpVQ0treFFS?=
+ =?utf-8?B?WmJJVVhTamlqRU8rVVBOeEs4RWlnR1ZEWVhLaXpLYTZoQ3FYSkZzWXZzQkNF?=
+ =?utf-8?B?WEpya2hGTUdXeTArZlIrNWJYSWRlS3gwZlBVVUdEcW5hRHN5NEthYnc2WXY5?=
+ =?utf-8?B?ZkRTcUNVMngxRFVkT0k4ZGRXdnBZaHJwbE10Y01Gcnk3L28vUDcvdTJvWmZ2?=
+ =?utf-8?B?U3pSY3dNM3dLWXhKbkZyY1cwZzBSdXZsRXg2OUJJclQzb1ZUZjJMcFBHRUhn?=
+ =?utf-8?Q?rriGxy/GR1RPOsa+fQ?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 06730f72-3804-45f0-b368-08df5d00e26a
+X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB023797.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 12:17:29.0884
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: a65Su/HsPAqyhvaMNQ4z3ZZVV8Zn0j09wgIgXs4xqP+5V0pCmJB6lrJ8uTMheUcIxkv2vsH6oagBtrtJ6I38LA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB8826
 
-From: virtualtable email: whatmanhere@gmail.com (main for github)
-https://github.com/virtualtable
+> GUP-fast must not grab secretmem folios, as they do not have a direct map.
+> Since commit c494788faffe ("mm/gup: fix GUP-fast fallback for
+> NULL-mapping order-0 folios"), gup_fast_folio_allowed() treats a small
+> folio without a mapping as not being secretmem, assuming that secretmem
+> folios always have a mapping.
+>
+> However, truncation clears folio->mapping while GUP-fast might already
+> hold a folio reference, and secretmem only restores the direct map
+> afterwards, in ->free_folio(). Consequently, GUP-fast can return a
+> secretmem page that is not in the direct map, and the kernel can oops
+> when accessing it. This only triggers if IPIs during TLB flush do not sync
+> with GUP-fast.
+>
+> Let's fix it by detecting concurrent unmapping+truncation by looking at
+> the folio mapcount: if the folio is now unmapped, we must reject GUP-fast
+> and fall back to the slow path.
+>
+> This has low urgency, as the race window is tiny. Still CC stable, as
+> unprivileged users can trigger it and it is easy to backport.
+>
+> Fixes: c494788faffe ("mm/gup: fix GUP-fast fallback for NULL-mapping order-0 folios")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-=C3=8En vin., 18 dec. 2026 la 14:09, Daniel
-<florindanielflorin2020@gmail.com> a scris:
->
-> The /proc/meminfo guide gives administrators only the ratio formula
-> for CommitLimit. Setting vm.overcommit_kbytes clears vm.overcommit_ratio,
-> so that formula yields just the size of swap.
->
-> Document how vm_commit_limit() adds the fixed allowance to total swap
-> and compare both settings on the same system.
->
-> I reviewed this change. I found the issue, drafted the
-> patch and commit message, and checked the example.
-> Fixes: 49f0ce5f9232 ("mm: add overcommit_kbytes sysctl variable")
+Reviewed-by: Pankaj Gupta <pankaj.gupta@amd.com>
+
 > ---
-> The arithmetic was checked against mm/util.c and fs/proc/meminfo.c
-> for 4, 16 and 64 KiB pages. No documentation build, runtime test or
-> checkpatch.pl run was performed.
+>   mm/gup.c | 15 +++++++++------
+>   1 file changed, 9 insertions(+), 6 deletions(-)
 >
->  Documentation/filesystems/proc.rst | 26 +++++++++++++++-----------
->  1 file changed, 15 insertions(+), 11 deletions(-)
+> diff --git a/mm/gup.c b/mm/gup.c
+> index 86a9447d3ca91..b3a914ff041f0 100644
+> --- a/mm/gup.c
+> +++ b/mm/gup.c
+> @@ -2922,13 +2922,16 @@ static bool gup_fast_folio_allowed(struct folio *folio, unsigned int flags)
+>   	 * determine whether the folio is file-backed, so a long-term writable
+>   	 * pin must fall back to the slow path.
+>   	 *
+> -	 * Otherwise, a NULL mapping proves this is not a secretmem folio
+> -	 * (secretmem folios always have a valid mapping to the secretmem
+> -	 * inode's address_space), so in that case, we can continue with the
+> -	 * fast path.
+> +	 * Otherwise, a folio that is still mapped cannot be a secretmem folio,
+> +	 * as truncation unmaps folios before clearing their mapping.
+>   	 */
+> -	if (!mapping)
+> -		return !reject_file_backed;
+> +	if (!mapping) {
+> +		if (reject_file_backed)
+> +			return false;
+> +		/* Pairs with the fully-ordered atomic in __folio_remove_rmap(). */
+> +		smp_rmb();
+> +		return folio_mapped(folio);
+> +	}
+>   
+>   	/* Anonymous folios pose no problem. */
+>   	mapping_flags = (unsigned long)mapping & FOLIO_MAPPING_FLAGS;
 >
-> --- a/Documentation/filesystems/proc.rst
-> +++ b/Documentation/filesystems/proc.rst
-> @@ -1219,23 +1219,27 @@ WritebackTmp
->                Always zero. Previously memory used by FUSE for temporary
->                writeback buffers.
->  CommitLimit
-> -              Based on the overcommit ratio ('vm.overcommit_ratio'),
-> -              this is the total amount of  memory currently available to
-> -              be allocated on the system. This limit is only adhered to
-> -              if strict overcommit accounting is enabled (mode 2 in
-> -              'vm.overcommit_memory').
-> +              The system-wide limit on committed address space. The kern=
-el
-> +              enforces this limit only in strict overcommit mode
-> +              (``vm.overcommit_memory`` set to 2).
->
-> -              The CommitLimit is calculated with the following formula::
-> +              When ``vm.overcommit_kbytes`` is zero, the kernel uses
-> +              ``vm.overcommit_ratio`` to calculate the limit in pages::
->
->                  CommitLimit =3D ([total RAM pages] - [total huge TLB pag=
-es]) *
->                                 overcommit_ratio / 100 + [total swap page=
-s]
->
-> -              For example, on a system with 1G of physical RAM and 7G
-> -              of swap with a `vm.overcommit_ratio` of 30 it would
-> -              yield a CommitLimit of 7.3G.
-> +              A nonzero ``vm.overcommit_kbytes`` replaces the percentage=
- of
-> +              RAM with a fixed amount in KiB. The kernel rounds this amo=
-unt
-> +              down to whole pages before adding the total swap space.
-> +
-> +              For example, take a system with 8 GiB of RAM (including 2 =
-GiB
-> +              allocated to HugeTLB) and 1 GiB of swap. With
-> +              ``vm.overcommit_ratio`` set to 50, the limit is 4 GiB.
-> +              Setting ``vm.overcommit_kbytes`` to 2097152 (2 GiB) change=
-s
-> +              the limit to 3 GiB.
->
-> -              For more details, see the memory overcommit documentation
-> -              in mm/overcommit-accounting.
-> +              See Documentation/mm/overcommit-accounting.rst.
->  Committed_AS
->                The amount of memory presently allocated on the system.
->                The committed memory is a sum of all of the memory which
->
-> base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
