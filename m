@@ -1,97 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797555592;
-	b=TQh9WL/zOvjYInyTUeMwxh0nccff7yx8tvcDeLgGfVCM4GfyBVZFjFZuA9aBMVUZaypd
-	 jh6ELn8/n+ot1uzQPAb/bByEp4MrKOnH6cv25Hvp66WYqiiHaRg+ospTOmtbMjqLN8tJ1
-	 N8NAjiOw6vzjDACKtNHMiqICxQl+bTeF7ofHKHbiikmCtIDjbeNlGuwoxaD5HBJcOaL6C
-	 3cHAGNtduJiSwHXXNtz4CefeRVQc4t1kuZaF0z7z07U3t6abY5/LFFeLBlescNib8U7f+
-	 62BDXfiOv9WYQ8JiZ+B4AIT2a3HBbzY4vEzdYEqWL5xwS6czMyJiIHDxiWCp4PVJSag==
+	t=1797555949;
+	b=XvlmdQspZYtNfHlDUoMQ58G1lzt4R1xrij8lxMQikkaSwYau++XvqWFyvDbfwqvwLH+b
+	 dvy+hEisGWF+zg9UOxQS0J2zYhlzzpAR8KyFXXJS6+EDj1nLkb8IwaKSKEtgfM6xoX6d9
+	 RAM/jBcHdrQSdTxh1uXqqwDbdLGyPPwsBXd2j9VV7NCvkkwKqgGx8eOuRs2cJ/Ghsu6VX
+	 LXxm3F4pn3OOvj2vjvGd6vWYx1g2cXnCDLfj5HkSeqQhpSEdJsJwvNlc+2upN2wEedNo/
+	 0kdX0OAX62Z4SsqJWj3+t0f0Or4/Ro3GCqQmH5+4zZNAvooSMFh+YX1r5XKdOzaMLyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797555592;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=WmDy2TAmaUUTM+kWh/oCCG1tBuWGWOiwCSnsqWK15u4=;
-	b=Fv6rqsP5Oddr7mZIfonuUEEchZdOQdgZNhPPMY8PgqhywURHHRB6J2uUQvILPC0BNavZ
-	 cA9/BK83DBbmhXxeaf/mQZjDj2AF2KioIqiozmQJXVJI3T8mjVHq/pB3RvpVuD+Z8hm+t
-	 IF1Y1eM5KrIPj8BfLnVMKupOtimW6gV+IqJg8oxl9RSZe0SurHVK4pgTQ6D2ZlWxX89Jf
-	 UUWUJL5LW/p6RdomLXCXndeWGccW23hxetHWQt/IuPzZVRXQ8ZlIOMzrVmu47oKnxlFwk
-	 TLkOCeAQRdjbs6XbjXeugkAXYF6aOBG4hzXiw++0134KJNxRF6dwQhg8NwdlRzfXK5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797555949;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=eG6Ffb9U+cEVB1Zp1VfBQu8OfKM3xXYA/S4yK+iRIyw=;
+	b=lz55KsY5u0cVSNtWXtq9KlbHQ2sNHULA64HylXuWPoMP+yc4EwnrVJ88GO93ak6Z+Re8
+	 copOlOfnHe+GHV6vcQTlM72wnpHox8AOw3tM7fDFPmpQzJXsiOcU5dHeg33YzOGHuYT7k
+	 M07MoocryqT8xobdE6aXTn5SK4wpXRudS+qI1mFA8av+ociz12+CQ7F6L4UFc8/Li6NOH
+	 dj16xEV2YyAdgVcoag9iJnyemXvit7gfHbhfQHIZJmcXhrwpttQ+eBh5inlf4cLFYcMhR
+	 X1/MW8Zra6WEnYpuitf3rgYhf+dnz/0X21RSW6s1YxmrQlO74o6FnjJzyk/WBDu/ZSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D5Kh43zy;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b="hAGsB8/8";
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89074606A329
-	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 00:59:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89074606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD9B0606A31D;
+	Fri, 18 Dec 2026 01:05:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD9B0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D5Kh43zy
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5ffcf1681so1847364c88.1
-        for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 16:59:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797555591; x=1798160391; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WmDy2TAmaUUTM+kWh/oCCG1tBuWGWOiwCSnsqWK15u4=;
-        b=D5Kh43zyRleIPTEvL8nEAJ7EevjhvENj3AZaZ7zbcKiQPyfmQ9qlv2yM2aMVPjimIN
-         pF9w+TwrD/e6tgWPq5TveNxr2iRISXxnLhFwB+4c3VOCWS+tJxIPqb28AmVMYI8GcXUv
-         olJ09aeAw3CFKezdrBuLJESt6J61E6wY+dTo+6/OT9np9YnZt+792pY/JWZ1WPrjNl/E
-         kzork5mdd4mSljh/+ynd8S0HA7wVqhWZ8P1IFDt/cNaepl2iIC7/PBUf8Sk751vLfvC6
-         sXsZ7FqwtrAWj2Fd7YMkVwfg4EmFIAytLCDNDJL+24POzVzeZ9zNIL7/PT0J4pY5jpFa
-         dKiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797555591; x=1798160391;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WmDy2TAmaUUTM+kWh/oCCG1tBuWGWOiwCSnsqWK15u4=;
-        b=yqg37yVlOG6l/XqWhuplICb5dxlKFGnn+9PI4hCX1D1DWbl3NTYKswRwteJr75A/Bu
-         xf8UNwSSAGKJPJ18SiB2O6xXgr7K8pCJ772r3bcx4Q5AGMldRXdAWk0QXIS/UL0NvbyM
-         IybtpN2vqFfNPu023OJjePg2NSLFSS/dcZ9L6NbJBV7/ZWvXIZ69omblYBZWOo9sYRL7
-         RSmndV5mMR0DGzORLmM0nm2CTPkjootaOWqm9/rL/HZB2ANY1T660Wp3ksUvcxt7lt1P
-         DOSGFv0viONBLb3X/a+RR2sHI2UAcmtJgJb0FjpOoUHfpLC8lrHI6BuuraP8EVj6Nl23
-         qBeA==
-X-Forwarded-Encrypted: i=1; AL+hErGcwoKen2RlvRlRbnE89M1WMR7/apy9XmFr8AlW1UgLdF1BajQrEBKSFmoGUJ5CnQKMtWPvNjauFiZ99+yq@vger.kernel.org
-X-Gm-Message-State: AB4q+uGI5fGJmaxl9b7r99lwJyKcwA7IpGCGdObGYGjBj/tnZgmwycp8
-	m8Oo6+Ob5BdQmE8pls7o2JJAe00ogaXbO6ov3tTCQGCfqagJgMfM82yI3C54p3aR
-X-Gm-Gg: AZFdTZfo+VJiaGlJ2X8iXNtBqI4G7QoS/MbsCHjM5OpMMLZlpdTQS1R2ppxKVHSHBqq
-	en9kB4cw/kJhNluzAbeldJd+CJklteGlc3zFBEj13k2FxovaOydzI9J9BT8BxOP/hB1znlC1ing
-	WdooBjaxlgkz4X49iK+qniiM+qQy3qWHr+NmIao1IzXQKGn40j7oFT2BuuKgaMDpOcX17mCNeNx
-	y3wZ3W+tGm6ZQzmlYNIUt752SuCEck1OE8zpuGDVaTvL2jHxwhW6JCcg2SZAiyJ97yRCfZgHkTG
-	f+2VLZSv7/kMPpyosfef/Ip/M5aQnt4ffTtKXrPQAgIHdWA0a8EunnDQ5m4DtmIVpHA70L1lqmA
-	nDpc+tC5Kh2JSlnc5ShytMyIVSg07lrX0L7r1dRDJ68izED1ytpaYU7PSDM2blhMKCGAI0V0geu
-	XK7FWca3FgpFJqTA2IMEwrozdEe9BjM+koeCjku4QyqE4lKOpEq53vDxxtK1WMbKgBDMTHE6+aA
-	RqCMIPXBiqdy6PoVJgPRmwbGK1fd226pRJRwDEliPGcQzBLTmddrUksGhKjWlxWmzYDRpGK/eYT
-	lP8LjbTr8FcN2gJ+cFA001zhBjTZ9SuydjFMK45eBmsWF98hIZDjh8go6Na6oUirEB31BU5bRYK
-	D8Jv7uZVTJgloF4jD6XYX/kM73rdANEpJ
-X-Received: by 2002:a05:7022:ead3:b0:1bc:def4:fde0 with SMTP id a92af1059eb24-1be98e6665cmr447392c88.24.1797555591396;
-        Thu, 17 Dec 2026 16:59:51 -0800 (PST)
-Received: from dev-oss-0.tail8d7c7c.ts.net (c-73-70-201-200.hsd1.ca.comcast.net. [73.70.201.200])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1be1836f8a2sm2382396c88.2.2026.12.17.16.59.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 16:59:50 -0800 (PST)
-From: Qian Xiao <heyheyco@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Matthew Wilcox <willy@infradead.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Krystian Kaniewski <krystianmkaniewski@gmail.com>
-Subject: Re: [PATCH v3] xarray: fix index jumping backwards in xas_find_marked()
-Date: Thu, 17 Dec 2026 16:59:49 -0800
-Message-ID: <20261218005949.2553917-1-heyheyco@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217164936.674822be2fc3d63fff4d1979@linux-foundation.org>
-References: <20261124213424.2224554-1-heyheyco@gmail.com> <20261126190847.3064508-1-heyheyco@gmail.com> <20261127222110.3755894-1-heyheyco@gmail.com> <20261128191203.6d8a42b8a55809048367f903@linux-foundation.org> <20261129235255.848478-1-heyheyco@gmail.com> <20261202170644.8b79f3de9e4e9c1df1b85e0f@linux-foundation.org> <20261217181132.2249852-1-heyheyco@gmail.com> <20261217112009.145e83b7afae607c5fd862e7@linux-foundation.org> <20261218002134.2529324-1-heyheyco@gmail.com> <20261217164936.674822be2fc3d63fff4d1979@linux-foundation.org>
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=hAGsB8/8
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jr8bV45jzz1XMG49;
+	Fri, 18 Dec 2026 01:05:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797555937; x=1800147938; bh=eG6Ffb9U+cEVB1Zp1VfBQu8O
+	fKM3xXYA/S4yK+iRIyw=; b=hAGsB8/8ktC8PWSV8nVYqEbgj/YVlzbJFERC/sT6
+	yEI49I8Lw+BVidrv9ghlha24HcdK8Rmt/WmETuFhdC7O7MmGWldBNakp2c/163Pb
+	QefrxxnvOSihd253R6phaKrlGBRMpwz69T18/LT8jaiM7Q0xMhIywWZCm/mC9v4r
+	iaMGle2jQwr6Sxcu9Gr3EefVgAkSE2fAZERQxo6hzLKRac2/0u+yMeBW5hoyBiBo
+	f+3IZTzdxeysvMIkN1yUHiF3mL2YqhTMB97epYWP2vzFoM9tktGtUxH4s4FVGJCM
+	OK5ttSe+BbqyZYgyuHG7PLg8bc97pN6c/5nEGjl3+l2+mQ==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id MFp5jAaUiBdl; Fri, 18 Dec 2026 01:05:37 +0000 (UTC)
+Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jr8bN6ly8z1XLwXT;
+	Fri, 18 Dec 2026 01:05:36 +0000 (UTC)
+Message-ID: <fac7abf2-9509-4138-b934-1ab7af4cea5b@acm.org>
+Date: Thu, 17 Dec 2026 17:05:34 -0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -101,13 +70,56 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/4] block: move block IO controls from fs.h to blkpg.h
+To: Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org
+Cc: Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org,
+ Doug Gilbert <dgilbert@interlog.com>, linux-scsi@vger.kernel.org,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>, David Howells <dhowells@redhat.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-trace-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
+References: <20261217235100.1583480-1-rdunlap@infradead.org>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261217235100.1583480-1-rdunlap@infradead.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, 17 Dec 2026 16:49:36 -0800 Andrew Morton wrote:
-> Sounds great, thanks!  Please prepare that as a 2-patch series - I like
-> to see the selftest separated out.
->
-> There's no hurry on this - mm development has fallen asleep so any time
-> in January would suit :)
+On 12/17/26 3:50 PM, Randy Dunlap wrote:
+ > David Howells write in 2012 in fs.h:
+ >   probably all these _IO(0x12,*) ioctls should be moved to blkpg.h.
+ >
+ > Do that and add the blkpg.h header to the (3) files that need it.
+ > Update ioctl-number.rst to match the new location.
 
-Sounds good, I'll send the 2-patch v4 in January. Happy holidays!
+Hi Randy,
+
+I don't think blkpg.h is the right header file for these ioctls.
+
+That comment actually predates git history (it was already in
+include/linux/fs.h in 2002; commit 607ca46e97a1 only moved the existing
+lines during the scripted UAPI split), back when blkpg.h was the only
+block UAPI header. Today blkpg.h is specifically for BLKPG partition
+table manipulation, while newer 0x12 ioctls live in dedicated headers
+(blkzoned.h, blk-crypto.h, blkdev.h) and blktrace structs live in
+blktrace_api.h. Moving generic block ioctls (BLKFLSBUF, BLKGETSIZE64,
+BLKDISCARD, BLKGETDISKSEQ, etc.) and blktrace ioctls (BLKTRACESETUP*)
+into blkpg.h means non-partition code like mtip32xx.c, blktrace.c, and
+sg.c has to include <linux/blkpg.h>, and userspace <linux/fs.h> still
+has to include the new location anyway.
+
+If these are moved out of uapi/linux/fs.h at all, moving them into a
+dedicated header (as was done for fscrypt.h and mount.h) avoids pulling
+unrelated BLKPG definitions into <linux/fs.h> and avoids adding new
+<sys/mount.h> macro collisions to <linux/blkpg.h>.
+
+Also, please Cc linux-api@vger.kernel.org on changes to
+include/uapi/linux/fs.h as requested at the top of that file.
+
+Thanks,
+
+Bart.
