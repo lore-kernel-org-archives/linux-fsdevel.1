@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797595788;
-	b=kY23E8BA1fVGdXOg4h5w9NnGtykNB71PgLQpWGHicuPulaK+OvcbNxvWOul3GYqkDF6r
-	 LlstRWf96c81t3sobGPgtK0CBnR+PVsIPtRCjunjV560D2MOf3VwJDcsA+GOnC+U9oDST
-	 78OyS4/xvQ9ZWq9IAk8Zy+vy48LhozVJf0hbWaoi23DBO8F+jz6Ck8NS25WNX+RBo0BZi
-	 vVzAutzW/kiFQ27WB7PmpWuNFst6IZQhMfxIDy91X9GV/SdQmDUnThjD6SBNuaOUR9L6H
-	 u895cukpfcsvWP9i5jyUg84vRP3WPCZd88vpO78lFCItKcOPFtfFxvpINARFSmXKqNA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595788;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=TRg0P0VIKkU16q73snmO6CIdLhG2sbE21+hTA5NfIjc=;
-	b=ZlExPxhHgV2f1OrIcJuObN1jDIc7qWSyNHw/ufhvjYOthftJYJdQz4ICsGWkPF7BXNqa
-	 BZzb19LK2uPoATyeHZtzSGBI7r6QqpJcFtt36hSpAqp6EJHWzYdLRmfhTE4RgSGVjLKbk
-	 cJeffxFMneyfe5UIw3o/bTpIhWi2LyUKMi3PwTuOfEwXJTRpuNUo/Ka1sc/njtH0Y3d48
-	 I1DtS9RAkEFwQK7SHv2GFWjqOvVlLXVw+PrrL0GhIz0NSBtuHn7O2U+CLM4FxeOR6/sN0
-	 h7q9QWTBhNyBPFQYMxYxK6bCVr3ZwY2bk0LyF7pMcpxKKurJyLcYIWBtR6/16WMlt2g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QrAP16T8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.46
-Received: from mail-ua1-f46.google.com (mail-ua1-f46.google.com [209.85.222.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797595821;
+	b=W0bX4cI/NGx6aL9gR8MP1AC/blzMRfWkMY/yrF1Yjj8lpFu3aRFNk+BGUi1qpTC66qpt
+	 W6fqCzcmqe66V25FApUwAGf2vo2En2Uppf25hiaLGPSXMkmzTCKMcADH9A2oT4wcosT67
+	 PumSTDGzUo+NI9KXfvqXLVlF8EdCh30yjwT+nd6KMlwNThuvio4zCbOOgLNnS7MYxBRN5
+	 HaMqDtQeetTN5U5txcfcnhIa8KHzfjxWr43EyY0BZzwG7kQYszjx08T3j+FFO5RlJ11hi
+	 tBEf9aGiJDXyaxO9UP8vOf5ZALQX641roOypPI7akDJrDQEvIQ6N7mi+4FINhItDEKA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595821;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=arktn8jpL65H57e2+RIiFcEEA36dHvdquqyWReFx32U=;
+	b=mgFN9SijdohJ83xQa9XdT6aiLWCL5bXXYaR3e3+SW/DXX6o9Pykt/1nOc3tURwr+Slfk
+	 KLEfIXraKiQqF+14N0PuP2RfqRAet4Et+dsEdG83Zg3qP+fJRbaDI9VZIw7N1qHxa24nW
+	 ovLoGQ2XRsyjkoFSJVe/JPu/KXrthIsIlbSk6DxWEwEcs20FQxe7VYqFKnj+BYbyEihXL
+	 AoTBH5rEUspLf3RzzoBiMWX/7NOUpzIl/qJzfSGYRGj/lkoVYqjj1hmt+VrUIV+WJAN0H
+	 RyrvcTCxmdDbEQHavnL+0nw9wIDqFdr2JhpzPSg+dROY/2LIizYnNobjUBsiU2I/WGg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2Z5066C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6428606A331
-	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 12:09:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6428606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 678A7606A32D;
+	Fri, 18 Dec 2026 12:10:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QrAP16T8
-Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-97ca72f2cd9so974316241.2
-        for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 04:09:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797595787; cv=none;
-        d=google.com; s=arc-20260327;
-        b=alctaghTO7Y/OaoGm+RoV8YcVIMOUeJncVk89MI1SjyL/suMPG27ak51mnS/vQjq9L
-         eKr2mRrDkKw/WsfzxYzhUIxkc0dtcLKYV9Rf4m8kehkn7B/dlUMFZHsrfKhsb/GquPID
-         tBxgeQJjoE1VxZQA1NRTxqXWJPDhe3L0uxL0GEvSfHl8Wg73n0Yg0ZErXkEHP7vbkPrs
-         RxVx+3Go3/kBD057q4jyt+xM1MxFx9wGAi1B1UnKlXP6iBZyWfCYFq5pWh1qtPqKpX39
-         gxQOC77OhGlcLp9eVLDQ2ZmAorNyklOBtIq7UcpixwVB75LYo66E0EhjufPK5wjtLfgd
-         KDFw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=TRg0P0VIKkU16q73snmO6CIdLhG2sbE21+hTA5NfIjc=;
-        fh=Z89gteTBnlu7dbBI/ZUhgehfDUORDoIgzsi6mcZdg8s=;
-        b=NFMFl3G4y2Fl4+WygGrdA7tksHQfQPnADV7VHWhMrvL8HrbhA7DtJkVlaptw+1IKIp
-         FDd4kT494HS9yASUCEn3Di1JV/tDxpbxcP61LlLWMp0Inz6ta42+UeAjjpv6KX+zsi1U
-         lv3yZI1LAajLVGehUkSIP+t6L+AsNYQD2yoTsEYDcwoVND4FuHW7CphH54NZPUPBMQX8
-         upGVxyAFgdhvjfXEuxjBAAaAC+ErdvX+mt9LNpC54E4oAKCsA95FLBhNXDrDao8lWBDZ
-         7C7OGDBLJPwmZB8d8vKdp9lDeDBH4hR02/zlAU69NanVsL81HgF5lAYd5LchycqaVb35
-         7zyA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797595787; x=1798200587; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TRg0P0VIKkU16q73snmO6CIdLhG2sbE21+hTA5NfIjc=;
-        b=QrAP16T8E1gohzfuZI2u570CK59FyTqbQdHpgyF4HO5LteSmtuM3MkiGXBcj5Nyemx
-         UaQ/YUsJ8i3XWDDVFK+4Ri3afdXF/TX6ZmcUveobylcZz87AAMIK5th6ScwYkORZ+XKf
-         Cd77FeHZPIzXo0HaIhP8A/0Klk1X9ouOhSiN17JjRslVPggXNyIKFfXme4/lHXpZSo4H
-         3Sb/Gywi+BOd9bFaqvX8Je7b5vUz6lgvDn/QxLlLxS5b7FzOqC2hQhLejZQIevEobQA+
-         DdbBNRQmBavw44bWtAVzXHPdu1v1o10lL9m6pdIIAAZHNpIduEcqqy8M7rkwYutz/lyf
-         8Dfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797595787; x=1798200587;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=TRg0P0VIKkU16q73snmO6CIdLhG2sbE21+hTA5NfIjc=;
-        b=TIvp0zUWzYhiBVx4vfjxetNynmfdHpXImi7qvoWiukjBoxV9be3IhZEnQOfmfnoS34
-         06JKo/lZgyV5RrSPCUKTpqu105cVxRKku7aaF73f99hLyBH/TK57+vrl/dnjLHa27yx2
-         TitwIuOiiGacvl7HowcSHNOdg1BUWTg5YsFd0ga7m1cwNWr1Kh1mdAFsW+Jk1SWXd+p4
-         79n0zY7Pn3V5Ll18YqbNo6b2ZeWSAZJBh5nyVCVFHN68neA3iMyCQ//h4O5TXsn5KBMI
-         lwSu1K0aqSYVgtFeiKWxAUQfMh3y7f5rY1uhWc/zNl2Sw11CCbQEf6Q64r405deTALEO
-         idVA==
-X-Forwarded-Encrypted: i=1; AL+hErHQsW2q7KEp9QNHySIoE19BrI/UP7skeADlksmkkX0SB2ooRVmZv3oQwUi80713+QSCyZZxD6vlTsLUslM4@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNsJSorj+iBE8C65mC+ly3C9WjwERhN9dc3xvG9KhniAOemhCW
-	/2+58qPHosFKvgruCEJbcirtflUKGXoL33bxSCFLsJcRDyPka7e5ImB0yMEPxI/jUbDlvZGqygy
-	O8hvDTerBVGLo56oX8V+rHTNmOrivUzc=
-X-Gm-Gg: AZFdTZfIQzo4vljlJj80E+5Iks58fOuT44PWEr5IN1A9yGiqn9h3tELmI2Y8mRmq4TD
-	yNuxi4Nhic5iV/OOJnJpyO2oTE0v5g6KeBKq/BBd+m+L5WwG4bnvrP10VPAhb4WUZVMxGMabvBY
-	z/wnCMnwa0ZmJkUCJPQ24va6LniBCU5w2y4Ilj05UNA9bjs/OztmKAUg5C8mcqbaVQZmK6gA+ru
-	T5nar5zOSH9d7P80LG+m9zbph397dGwdeYhITU8OH8YsZDoUnXD1Cv+negS9/GH5XlqF9yyZL7f
-	GJVHclQrQSZeRY+Tjm+IEGW5WDAt0zNTF7mGOVqSSsCO5wtX6L2hHSSFTPPyFNOBYAwdfOIjEww
-	A3yWcDF3OAP2D5FfmDZKvLAsNpp5rKtdq+iw7zpJfxZgZQ1AAZNIu7ojUm7LcYSbiovSVrk0/3B
-	/VxwmGZhTa2Us0pt5fwBLJ6LD38gsBGeLeK1Dm
-X-Received: by 2002:a05:6102:5813:b0:7cc:1b19:9258 with SMTP id
- ada2fe7eead31-7dd7ce520e0mr729477137.3.1797595786579; Fri, 18 Dec 2026
- 04:09:46 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2Z5066C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5D0F1F000D9;
+	Fri, 18 Dec 2026 12:10:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797595821;
+	bh=arktn8jpL65H57e2+RIiFcEEA36dHvdquqyWReFx32U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=D2Z5066Ciyfgo0m+aEKNhzI1ChkbOf3f8ql79vFP6nutSm53yPw+exSJcglVKlZ+l
+	 gifYxATk25mbdw5MeEZdpTO/SRWibKxorgdELlwQQ3vhB8+TtnxroIogoF1fgdYWCT
+	 YEv+Vd9tCZe2c+KqsmxdIbpMcp30xFf7NwggkuPWkVr9snl29nYBIlQPtwGV2x9nm7
+	 bZEvjuddUQ2BM4YZvBCNqXStTq+qAgpz8gAIJ+WntA4f6lmGGVvwW7GDi/B2l7xrq4
+	 qQJyx/N/71EvjXHKqZS+q6jizymdWSuOtLu/cJqnPfjRBvfRSJtBJKbwsX3DZMVoKu
+	 KZhMI7nn5f7AA==
+Date: Fri, 18 Dec 2026 12:10:04 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>, 
+	Xiaokai Ran <ran.xiaokai@zte.com.cn>, Oscar Salvador <osalvador@suse.de>, 
+	Dan Williams <djbw@kernel.org>, Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
+	Suren Baghdasaryan <surenb@google.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	John Hubbard <jhubbard@nvidia.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
+	Wei Liu <wei.liu@kernel.org>, Naman Jain <namjain@linux.microsoft.com>, 
+	Michael Kelley <mhklinux@outlook.com>, Roman Kisel <romank@linux.microsoft.com>, 
+	Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+	Anshuman Khandual <anshuman.khandual@arm.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Jens Axboe <axboe@kernel.dk>, 
+	David Howells <dhowells@redhat.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
+	Jan Kara <jack@suse.cz>, Muchun Song <muchun.song@linux.dev>, 
+	Dave Jiang <dave.jiang@intel.com>, Steven Price <steven.price@arm.com>, 
+	Rakie Kim <rakie.kim@sk.com>, Mel Gorman <mgorman@suse.de>, 
+	David Rientjes <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
+	Vivek Kasireddy <vivek.kasireddy@intel.com>, Wei Yang <richard.weiyang@gmail.com>, 
+	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH 06/28] mm/zone_device: clear stale page flags on reuse
+Message-ID: <ayUidccXbUxWFLHs@gremlin>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-6-294d43c772ab@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -102,75 +83,89 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Daniel <florindanielflorin2020@gmail.com>
-Date: Fri, 18 Dec 2026 14:09:35 +0200
-X-Gm-Features: Aa3M54rB9-aQxHDPEZL7bMdJLOx7VW5KCRdst1x3omEmnBj5aSFt_e0_h8YGJWc
-Message-ID: <CAO=70tRTYb+MT-0Z_67isNB_pcH4kxuFTanaytiAKO=mnej9Zg@mail.gmail.com>
-Subject: [PATCH] docs: proc: Explain how overcommit_kbytes affects CommitLimit
-To: "corbet@lwn.net" <corbet@lwn.net>
-Cc: skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-fixes_core_4-v1-6-294d43c772ab@kernel.org>
 
-The /proc/meminfo guide gives administrators only the ratio formula
-for CommitLimit. Setting vm.overcommit_kbytes clears vm.overcommit_ratio,
-so that formula yields just the size of swap.
+On Wed, Dec 16, 2026 at 09:03:06PM +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+>
+> The page allocator clears the page flags when freeing a page.
+> For ZONE_DEVICE folios, however, zone_device_page_init() only clears the
+> lowest flag bits when a driver reuses a page.
+>
+> Consequently, some flags can survive. Even though ZONE_DEVICE folios
+> don't participate in LRU, we can still inherit some flags, for example,
+> during migration.
+>
+> For example, migration only ever sets PG_swapbacked on the destination
+> folio. So if a device folio that was previously an ordinary anonymous folio
+> (PG_swapbacked) is reused for a MAP_DROPPABLE folio, the folio becomes
+> swapbacked when migrating it back, and reclaim swaps it out instead
+> of dropping it.
+>
+> While setting some of these flags on ZONE_DEVICE folios is nonsensical
+> and should be cleaned up, let's fix it by just clearing the same flags as
+> the page allocator when reusing a page. Note that we have to keep
+> PG_reserved set.
+>
+> Reproduced with test_hmm by migrating an anonymous page to device
+> memory and unmapping it, followed by migrating a MAP_DROPPABLE page to
+> device memory and back: according to /proc/kpageflags, the MAP_DROPPABLE
+> page is swapbacked afterwards.
+>
+> This has low urgency, as it only affects device memory. No need to CC
+> stable.
+>
+> Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: simplify description ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Document how vm_commit_limit() adds the fixed allowance to total swap
-and compare both settings on the same system.
+LGTM so:
 
-I reviewed this change. I found the issue, drafted the
-patch and commit message, and checked the example.
-Fixes: 49f0ce5f9232 ("mm: add overcommit_kbytes sysctl variable")
----
-The arithmetic was checked against mm/util.c and fs/proc/meminfo.c
-for 4, 16 and 64 KiB pages. No documentation build, runtime test or
-checkpatch.pl run was performed.
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
- Documentation/filesystems/proc.rst | 26 +++++++++++++++-----------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+> ---
+>  mm/memremap.c | 13 ++++++++-----
+>  1 file changed, 8 insertions(+), 5 deletions(-)
+>
+> diff --git a/mm/memremap.c b/mm/memremap.c
+> index a1e99a4c55c56..96e61b93469fb 100644
+> --- a/mm/memremap.c
+> +++ b/mm/memremap.c
+> @@ -491,6 +491,9 @@ void free_zone_device_folio(struct folio *folio)
+>  	}
+>  }
+>
+> +#define ZONE_DEVICE_FLAGS_CLEAR_AT_INIT \
+> +	(PAGE_FLAGS_CHECK_AT_PREP & ~BIT(PG_reserved))
+> +
+>  void zone_device_page_init(struct page *page, struct dev_pagemap *pgmap,
+>  			   unsigned int order)
+>  {
+> @@ -503,12 +506,12 @@ void zone_device_page_init(struct page *page, struct dev_pagemap *pgmap,
+>  		struct folio *new_folio = (struct folio *)new_page;
+>
+>  		/*
+> -		 * new_page could have been part of previous higher order folio
+> -		 * which encodes the order, in page + 1, in the flags bits. We
+> -		 * blindly clear bits which could have set my order field here,
+> -		 * including page head.
+> +		 * free_zone_device_folio() leaves most flags of the last use
+> +		 * set, so clear what the page allocator clears. new_page could
+> +		 * also have been part of previous higher order folio which
+> +		 * encodes the order, in page + 1, in the flags bits.
+>  		 */
+> -		new_page->flags.f &= ~0xffUL;	/* Clear possible order, page head */
+> +		new_page->flags.f &= ~ZONE_DEVICE_FLAGS_CLEAR_AT_INIT;
+>
+>  #ifdef NR_PAGES_IN_LARGE_FOLIO
+>  		/*
+>
+> --
+> 2.56.1
+>
 
---- a/Documentation/filesystems/proc.rst
-+++ b/Documentation/filesystems/proc.rst
-@@ -1219,23 +1219,27 @@ WritebackTmp
-               Always zero. Previously memory used by FUSE for temporary
-               writeback buffers.
- CommitLimit
--              Based on the overcommit ratio ('vm.overcommit_ratio'),
--              this is the total amount of  memory currently available to
--              be allocated on the system. This limit is only adhered to
--              if strict overcommit accounting is enabled (mode 2 in
--              'vm.overcommit_memory').
-+              The system-wide limit on committed address space. The kernel
-+              enforces this limit only in strict overcommit mode
-+              (``vm.overcommit_memory`` set to 2).
-
--              The CommitLimit is calculated with the following formula::
-+              When ``vm.overcommit_kbytes`` is zero, the kernel uses
-+              ``vm.overcommit_ratio`` to calculate the limit in pages::
-
-                 CommitLimit = ([total RAM pages] - [total huge TLB pages]) *
-                                overcommit_ratio / 100 + [total swap pages]
-
--              For example, on a system with 1G of physical RAM and 7G
--              of swap with a `vm.overcommit_ratio` of 30 it would
--              yield a CommitLimit of 7.3G.
-+              A nonzero ``vm.overcommit_kbytes`` replaces the percentage of
-+              RAM with a fixed amount in KiB. The kernel rounds this amount
-+              down to whole pages before adding the total swap space.
-+
-+              For example, take a system with 8 GiB of RAM (including 2 GiB
-+              allocated to HugeTLB) and 1 GiB of swap. With
-+              ``vm.overcommit_ratio`` set to 50, the limit is 4 GiB.
-+              Setting ``vm.overcommit_kbytes`` to 2097152 (2 GiB) changes
-+              the limit to 3 GiB.
-
--              For more details, see the memory overcommit documentation
--              in mm/overcommit-accounting.
-+              See Documentation/mm/overcommit-accounting.rst.
- Committed_AS
-               The amount of memory presently allocated on the system.
-               The committed memory is a sum of all of the memory which
-
-base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
+--
+Cheers, Lorenzo
