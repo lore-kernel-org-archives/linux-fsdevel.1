@@ -1,70 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797577034;
-	b=PXMCXWwikeB+Ms2Go4HUQ9yQ8ibWs0/gpMw0Urc0svK/zDB6U+P1M+vORKIJPnNCnVnP
-	 1AhVmAraDBUCy4myJEkXF1Z0gHoKQte79yHspyIWRMugG5091CpL2d7l/wMoKUguAPqDt
-	 5Q2uNGQ+0/rCuNaDsPLNji/TJAip9gUy/Gf7WBCadmAKCNTcnpcoy076a/frfBnYYW2cp
-	 FAU551lC5oJbec9dydXCMAlG1LZd9WTLJfs+OijGUDdYfPxRJHkUC5aHIpgDGNxte/nLH
-	 6iGSI0R5wzON4bGmaTmkWjFRj6/HzDRbFPmH4xNCqviAn39f+5zubBb+XJbZNwGP07g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797577034;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0AUp4/jWRlCw7wJAOPzGDPgq2jDwBdyxLI5kEgZvSAg=;
-	b=MlBokoaHmYY/Yx9/rVJYb7KiOegYTzCHgIr9PM/UHbjm29E/MZbMpRWt8OiFRfmsXaXh
-	 bPDJYJiVKwWL1ApCKPhHoYtW0ku7ESITh9mA0AOt1TamsuM8ZWw4RjgG1v27xUATOXj+p
-	 23WmSNoXe49nHgP8hXviWuj/GO4obUMormuSgFg2mFq1kQZJdzCiO5sLHH9H3B2rgS1P0
-	 HwAQoKaEdDKV/ebgXSorrXkHgicHZYmlvV/+sDZzAFYwUMprG7FbzWf20EMCH5G9Kyh2i
-	 8V/UtZhkwy1Lk6FYVgQSTtOzViVVRIm4HIr+w7dGV8I0FW0wf4qBIcDyc3qmY7+9QKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797579387;
+	b=P6366ynELLfuWMbx5llLXPzesVjfny85nA1k0a7A7Q43zKl/AbI8At+unU9Ee3Ya+bNe
+	 628Ce2OmsoDWzlagXXTJd+3hRTeR+aDyS7bPlgvrWVGNUqCrGPwzIXEsiAFdrNgQscm4q
+	 jIL881r5XQeZFKT24HQpCGL6KRhd8zN4l3asEKDVI75XOIWACXyzxSMd4D2q3TuaSdaCd
+	 mdzfGfA7tHTN5+aow831RfIq+POFeJXNyivhHntVTXnwGE7CZlGbjUjm5FBjNacgV1e3e
+	 5vpoF77oMATQmmXcL691QBCizj75x2ivhzIpR1ZDxMqTxFAYZ9jZ3/ueYoGdEh7cvqw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579387;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=t3kC6xPSHInAKQPiOA2JDFNUeLFyNO0W8vQSPsL3XF8=;
+	b=cManLTA4ZbJghWbzrGFN+OnTIaM2ZSqfymrLN0L4g3yPncolIZscmGfbOT3uQ+0PaWT4
+	 psuz8jXGPzBt+RMPuXWTMCQ+82HvKMl87XxNZWrQuulRs4aJnRVMgtgn50KLZN0MqZD2r
+	 RusvVD4u4x3xYBNxv/nxRDYQHJlaOYbM6xlOAVtEInrmIfqfdR2Ne9oVa2ZibxjRYLwh3
+	 H612yae8dclMHzjlOEaJSbVjfeRR7WNxPlGq/bzlT05dpDPO5YnZLSkWJtj7ozY/w/En6
+	 /bg0SYxug+mBf8RL+KtQ+lXr032wH3T0/cXwHEQulK97H3u1Fw3G1IcAJ5n1Ho6Dvaw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bGhXv0/9";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98586606A32D;
+	Fri, 18 Dec 2026 07:36:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGhXv0/9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797579387;
+	b=t6wLAc/BPW/JFTM/DDNxwK79o1+yziId1FoOJVZQWpKBsqTfPt8POHuUCe/btJif9dVf
+	 SgRHKHvk+5hX5u6ucQ78xBqUHpjx873a6HNuWSswUVFNT6bzpBxgXNJq/ZJMLB/c2pX8u
+	 7ti8Pl7NZdcR2iaNSES8T8SruRMTIrNRB4MSC8b8aNs+TPLnZheItkbbnom0MVLptSJlZ
+	 VH6L8oGCxgIMbIhIpmq33cwtJse50KthtmJAlkwO7+jIMaKn5ZjQ6nh8NXhz4PP8opTn8
+	 WXMAS+Q6YosPweNyrLu+1EC2nP7vmibmi41msTTk3xUozBt4Pyww0wwzMGMKqltESWw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797579387;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=t3kC6xPSHInAKQPiOA2JDFNUeLFyNO0W8vQSPsL3XF8=;
+	b=ECIxDY2lTirOWhcl8N983G1mO/JDsiMy5sniRBDDi70fxsg/ow5MZXSn0Qozj0yWm/Gp
+	 FJrCR63A1qeOS3i2AocTeI44EMqT1RchfLKKqfmhJDsvOlAhVjbwckXsLuLlv2VikwSVC
+	 uUn72r6YZpUextCG8Vj3ipDg1LwmrsRD/iwPHME+Hx/MqtlGjP4DVlc3ZEn+dqDG2cGU7
+	 3bGg2mRLkZVZPJ5xliLcCS+vuhEH9f+HzHOwekgthWvXn1kryqX5vXaZ9myj4ZPBXXdVI
+	 4Veq80EryufI8PR75Ms2wxxyW7+DPh/4tvadmayvjVurxKGvzXwJQoBVg9mSCnSSiBg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FC3F606A334;
-	Fri, 18 Dec 2026 06:57:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FC3F606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 3c8ac944fab011f19a56ed5b684f684d-20261218
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:46bc40fa-5be6-4839-976a-5f5bdaef7f40,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:4a9f341662d8ae600d16cfee8448ea87,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|136|850|865|898,TC:nil,Content:0|15|50|9
-	9,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,O
-	SI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 3c8ac944fab011f19a56ed5b684f684d-20261218
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1508315998; Fri, 18 Dec 2026 14:57:06 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	liubaolin@kylinos.cn,
-	zhongling0719@126.com,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v9 1/6] ntfs: roll back the size update when the attribute lookup fails
-Date: Fri, 18 Dec 2026 14:56:50 +0800
-Message-Id: <20261218065655.2253323-2-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261218065655.2253323-1-zenghongling@kylinos.cn>
-References: <20261218065655.2253323-1-zenghongling@kylinos.cn>
+	by smtp.kernel.org (Postfix) with ESMTPS id 9E21E1F000DA;
+	Fri, 18 Dec 2026 07:36:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797579387;
+	bh=t3kC6xPSHInAKQPiOA2JDFNUeLFyNO0W8vQSPsL3XF8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=bGhXv0/9aoD8WDO6XqDpro60Qg5u+63ehy/FvU1kEuu/1gTVOiophbIGqnNMaUwYX
+	 edb7rM5CR/5bVESLh4Bh4r4sPu9TwSoelBwUYIQD/V+d8hsgjdsdILql6wq8j7JnjR
+	 UXHvTF8R4P5RV7P2Lm8Fn0ewrbdmlGMCqaJrEocTDV1g83Zl/VAMkOZOxVvwX8O6IS
+	 f4GVFMkljf3X0cpwd+oArarCD+aOOzLGxCFHM+l4+I4bdo0cRwDFqMSI8RcLbWyUHz
+	 hebxdmL0PYUMLu5HA2rnvVcK1qnO9zX41r0Z/RlywjI7kUqA6aLc8OEeCL4bvkK6tq
+	 B/tdJwhLHXw1Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 20FFF49666;
+	Fri, 18 Dec 2026 07:36:26 +0000 (UTC)
+From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
+Date: Fri, 18 Dec 2026 14:36:26 +0700
+Subject: [PATCH] fuse: propagate SB_RDONLY and SB_SYNCHRONOUS to submounts
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -74,260 +82,119 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-kbug-l1979-v1-1-71a7b25d0499@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAHniJGsC/yXMTQ5AMBBA4avIrDXRkZS6ilj4mTII0iIS6d0Vy
+ 2/x3g2OLJODIrrB0smO1yVAxhG0Q730JLgLBkxQSZS5mJqjF7PUmRYGEU2WKt2ZGkKwWTJ8fbO
+ y+u2OZqR2fw/g/QN6fG3xbgAAAA==
+X-Change-ID: 20261218-kbug-l1979-f222f7369dfa
+To: Miklos Szeredi <miklos@szeredi.hu>
+Cc: Max Reitz <mreitz@redhat.com>, fuse-devel@lists.linux.dev, 
+ German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>, 
+ Stefan Hajnoczi <stefanha@redhat.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+ virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+ Anh Nguyen Hoang <anhnh.4work@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797579385; l=3374;
+ i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
+ bh=2jNIELDuVxf9j7sPr+TuthU2LC4yKfkEmyBjGLvZViA=;
+ b=8qJmag7fqY7PWNmxiJ7wJZjk3fA/sY0s97y69EUeT37WkOHVpZAHM1YPXkcb1qmszxgwuQtwo
+ x8M8uNxrI/tDCPzecUJ4RCDDzxPOOzEtn5od0qaNHYwNOGoKp/wpqxq
+X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
+ pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
+X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
+ auth_id=1820
+X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Reply-To: anhnh.4work@gmail.com
+Content-Transfer-Encoding: 7bit
 
-ntfs_enlarge_attribute() truncates the attribute to the end of the
-write before looking it up again, because the truncation can move the
-attribute to a different mft record. If the lookup fails, the write
-fails but the attribute stays extended.
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-Undo the truncation before returning the error. A resident resize
-shrinks the value in place without sleeping on a folio, so it is
-safe under mrec_lock. A non-resident shrink has to drop the folios
-beyond the old EOF, which cannot happen under mrec_lock: writeback
-locks a folio and waits for mrec_lock in
-ntfs_write_iomap_begin_non_resident(). Defer it to
-ntfs_inode_attr_pwrite(), which releases mrec_lock and follows
-ntfs_setattr_size(): truncate_setsize() outside the lock, then the
-size update under it, after re-checking that no concurrent write
-took over the extension. Roll the sizes back with
-__ntfs_attr_truncate_vfs() and ntfs_attr_set_data_size(): only the
-clusters the write allocated are freed, and the allocation that
-predates the write is preserved. The old allocation is
-snapshotted only for a non-resident attribute, since a resident
-allocated_size counts bytes, not clusters. If the rollback fails, mark the
-volume and sync i_size with data_size.
+Submount superblocks are created from an fs_context with no sb_flags,
+and fuse_fill_super_submount() copies only SB_POSIXACL from the parent
+superblock. So the "ro" and "sync" options of a virtiofs mount are lost
+on the superblock of an automounted FUSE_ATTR_SUBMOUNT directory
+(e.g. a virtiofs export containing another host mount):
 
-Only the named streams can drop the folios in the deferred rollback:
-the stream ioctl holds the mapping invalidate lock across the write.
-The internal attributes reach it under the base mrec_lock their
-callers hold, and the folio locks would invert against it, since the
-writeback and the resident readers take mrec_lock with the folio
-locked. Their readers and writers serialize on the base mrec_lock and
-their mappings stay kernel only, so the folios beyond the old EOF are
-left in place and i_size is synced by hand.
+ - with -o sync, writes below the submount are not followed by
+   FUSE_FSYNC as they are on the root mount;
+ - a submount of a read-only superblock is writable unless the parent
+   mount is read-only as well: automounts inherit the mount flags of
+   the parent mount, but not the flags of its superblock.
 
-The deferred shrink has to be ordered against writeback.  An internal
-attribute can hold a dirty or under-writeback folio at or past the size to
-keep, from an earlier write that took the asynchronous path or from the
-resident conversion in ntfs_attr_truncate(), and __ntfs_attr_truncate_vfs()
-frees the clusters without touching the page cache, so an in-flight bio
-could overwrite blocks that a later allocation has handed to someone else.
-Drain that range with filemap_write_and_wait_range() before taking
-mrec_lock, and give up on the rollback if the drain fails, since the
-folios are then still active.  A folio dirtied afterwards cannot be mapped
-before the runlist is truncated, as writeback takes the same record lock
-to map.
+Copy SB_RDONLY and SB_SYNCHRONOUS from the parent superblock too. NFS
+does the same for its automounts since commit 8675c69816e4 ("NFS:
+Automounted filesystems should inherit ro,noexec,nodev,sync flags").
 
-Two more things are settled here.  The rollback is skipped when a
-concurrent write has advanced the initialized size as well as the data
-size, so that its data is neither truncated away nor met with the -EINVAL
-that ntfs_attr_set_data_size() returns for a size below the initialized
-one.  And i_size is kept in step under the record lock, which is what
-serializes it against the other writers of it, as i_size_write() needs its
-caller serialized.
+Reproducer, with virtiofsd 1.10.0 started with --announce-submounts and
+an export containing a nested mount:
 
-Recompute the modified flag after the deferred rollback, so a failed
-write the rollback restored completely does not update the base file
-times of a named stream.
+  host# mount -t tmpfs none /export
+  host# mkdir /export/child
+  host# mount -t tmpfs none /export/child
+  guest# mount -t virtiofs -o sync <tag> /mnt
+  guest# ls /mnt/child
+  guest# grep virtiofs /proc/mounts
+  <tag> /mnt virtiofs rw,sync,relatime 0 0
+  none /mnt/child virtiofs rw,relatime 0 0
 
-Fixes: af0db57d4293 ("ntfs: update inode operations")
-Suggested-by: Hyunchul Lee <hyc.lee@gmail.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
+  guest# mount -t virtiofs -o ro <tag> /mnt
+  guest# mount -o remount,bind,rw /mnt
+  guest# touch /mnt/file
+  touch: /mnt/file: Read-only file system
+  guest# touch /mnt/child/file		# succeeds
+
+With the fix, the submount is mounted sync, and 20 4k writes to a file
+below it are followed by 20 fsyncs on the host instead of none, as on
+the root mount. The second touch fails with EROFS. Tested on v7.4-rc7
+in a QEMU guest.
+
+Found by a static analysis tool.
+
+Fixes: bf109c64040f ("fuse: implement crossmounts")
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 ---
- fs/ntfs/inode.c | 125 ++++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 120 insertions(+), 5 deletions(-)
+A submount created under a read-only superblock now needs a superblock
+remount ("mount -o remount,rw") to become writable. A per-mount
+"remount,bind,rw" was enough before. I can drop SB_RDONLY and keep
+SB_SYNCHRONOUS if that is not wanted.
+Existing submounts still do not follow a later remount of the parent,
+as with NFS.
+The fsync counts are from strace of virtiofsd. With --cache=never there
+are no fsyncs even on the root mount, with or without the patch.
 
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index 9ce6d028ebe0..06c1c702b54c 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -3862,12 +3862,20 @@ s64 ntfs_inode_attr_pread(struct inode *vi, s64 pos, s64 count, u8 *buf)
- }
- 
- static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
--					 struct ntfs_attr_search_ctx *ctx)
-+					 struct ntfs_attr_search_ctx *ctx,
-+					 bool *deferred_rollback)
- {
- 	struct ntfs_inode *ni = NTFS_I(vi);
- 	struct super_block *sb = vi->i_sb;
-+	unsigned long flags;
-+	s64 old_data_size;
- 	int ret;
- 
-+	/* Snapshot the rollback target under size_lock. */
-+	read_lock_irqsave(&ni->size_lock, flags);
-+	old_data_size = ni->data_size;
-+	read_unlock_irqrestore(&ni->size_lock, flags);
-+
- 	if (pos + count <= ni->initialized_size)
- 		return 0;
- 
-@@ -3877,7 +3885,7 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
- 	if (NInoCompressed(ni))
- 		return -EOPNOTSUPP;
- 
--	if (pos + count > ni->data_size) {
-+	if (pos + count > old_data_size) {
- 		ret = ntfs_attr_truncate(ni, pos + count);
- 		if (ret) {
- 			ntfs_debug("Failed to truncate attribute");
-@@ -3889,7 +3897,37 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
- 				       CASE_SENSITIVE,
- 				       0, NULL, 0, ctx);
- 		if (ret) {
--			ntfs_error(sb, "Failed to look up attr %#x", ni->type);
-+			int rollback_err;
-+
-+			/* A resident resize never sleeps on a folio under mrec_lock. */
-+			if (NInoNonResident(ni)) {
-+				/*
-+				 * The shrink would drop folios under mrec_lock:
-+				 * let the caller roll back once the lock is out.
-+				 */
-+				*deferred_rollback = true;
-+				ntfs_error(sb, "Failed to look up attr %#x",
-+					 ni->type);
-+				return ret;
-+			}
-+			rollback_err = ntfs_attr_truncate(ni, old_data_size);
-+			if (rollback_err) {
-+				s64 current_data_size;
-+
-+				/* The sizes may be inconsistent now. */
-+				read_lock_irqsave(&ni->size_lock, flags);
-+				current_data_size = ni->data_size;
-+				read_unlock_irqrestore(&ni->size_lock, flags);
-+
-+				i_size_write(vi, current_data_size);
-+				NVolSetErrors(ni->vol);
-+				ntfs_error(sb,
-+					"Failed to look up attr %#x and roll back: %d",
-+					ni->type, rollback_err);
-+			} else {
-+				ntfs_error(sb, "Failed to look up attr %#x",
-+					ni->type);
-+			}
- 			return ret;
- 		}
- 	}
-@@ -4109,6 +4147,69 @@ static s64 __ntfs_inode_non_resident_attr_pwrite(struct inode *vi,
- 	return ret ? ret : written;
- }
- 
-+/* Undo the deferred size update like ntfs_write_rollback() does. */
-+static void ntfs_inode_rollback_enlarge(struct inode *vi,
-+		struct ntfs_inode *mrec_ni, s64 new_data_size,
-+		s64 old_data_size, s64 old_init_size, s64 old_alloc_size)
-+{
-+	struct ntfs_inode *ni = NTFS_I(vi);
-+	bool stream = ntfs_inode_is_named_stream(ni);
-+	s64 keep = max(old_data_size, old_alloc_size);
-+	unsigned long flags;
-+	s64 current_data_size, current_init_size;
-+	int rollback_err = 0;
-+
-+	if (stream) {
-+		truncate_setsize(vi, old_data_size);
-+	} else if (NInoNonResident(ni)) {
-+		/*
-+		 * Writeback and the resident readers lock a folio before
-+		 * mrec_lock, so the folios cannot be dropped here.  Wait for
-+		 * the writeback past keep instead, and leave the attribute
-+		 * extended if that fails.
-+		 */
-+		if (filemap_write_and_wait_range(vi->i_mapping, keep, LLONG_MAX))
-+			return;
-+	}
-+
-+	mutex_lock(&mrec_ni->mrec_lock);
-+	read_lock_irqsave(&ni->size_lock, flags);
-+	current_data_size = ni->data_size;
-+	current_init_size = ni->initialized_size;
-+	read_unlock_irqrestore(&ni->size_lock, flags);
-+	if (current_data_size == new_data_size &&
-+	    current_init_size == old_init_size) {
-+		/* Free only what the write allocated. */
-+		if (ni->allocated_size > keep)
-+			rollback_err = __ntfs_attr_truncate_vfs(ni, keep,
-+					keep);
-+		if (!rollback_err && ni->data_size != old_data_size)
-+			rollback_err = ntfs_attr_set_data_size(ni,
-+					old_data_size);
-+	}
-+	if (rollback_err) {
-+		/* The sizes may be inconsistent now. */
-+		read_lock_irqsave(&ni->size_lock, flags);
-+		current_data_size = ni->data_size;
-+		read_unlock_irqrestore(&ni->size_lock, flags);
-+		i_size_write(vi, current_data_size);
-+	} else if (current_data_size != new_data_size ||
-+		   current_init_size != old_init_size) {
-+		/* A concurrent write took over the extension. */
-+		i_size_write(vi, current_data_size);
-+	} else if (!stream) {
-+		/* No folio was dropped. */
-+		i_size_write(vi, old_data_size);
-+	}
-+	/* The i_size updates above need mrec_lock held. */
-+	mutex_unlock(&mrec_ni->mrec_lock);
-+	if (rollback_err) {
-+		NVolSetErrors(ni->vol);
-+		ntfs_error(vi->i_sb, "Failed to roll back the size update: %d",
-+				rollback_err);
-+	}
-+}
-+
- s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool sync)
- {
- 	struct ntfs_inode *ni = NTFS_I(vi);
-@@ -4116,9 +4217,11 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
- 	struct ntfs_inode *mrec_ni = ntfs_inode_is_named_stream(ni) ?
- 			base_ni : ni;
- 	struct ntfs_attr_search_ctx *ctx;
--	loff_t old_data_size, old_init_size;
-+	loff_t old_data_size, old_init_size, old_alloc_size;
-+	unsigned long flags;
- 	s64 ret;
- 	bool modified = false;
-+	bool deferred_rollback = false;
- 
- 	WARN_ON(!NInoAttr(ni));
- 
-@@ -4165,7 +4268,9 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
- 
- 	old_data_size = ni->data_size;
- 	old_init_size = ni->initialized_size;
--	ret = ntfs_enlarge_attribute(vi, pos, count, ctx);
-+	old_alloc_size = NInoNonResident(ni) ? ni->allocated_size : 0;
-+	ret = ntfs_enlarge_attribute(vi, pos, count, ctx,
-+				      &deferred_rollback);
- 	modified = ni->data_size != old_data_size ||
- 		   ni->initialized_size != old_init_size;
- 	if (ret)
-@@ -4208,6 +4313,16 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
- 	ntfs_attr_put_search_ctx(ctx);
- out_unlock:
- 	mutex_unlock(&mrec_ni->mrec_lock);
-+	if (deferred_rollback) {
-+		ntfs_inode_rollback_enlarge(vi, mrec_ni, pos + count,
-+					    old_data_size, old_init_size,
-+					    old_alloc_size);
-+		/* The rollback may have restored the sizes. */
-+		read_lock_irqsave(&ni->size_lock, flags);
-+		modified = ni->data_size != old_data_size ||
-+			   ni->initialized_size != old_init_size;
-+		read_unlock_irqrestore(&ni->size_lock, flags);
-+	}
- 	if (modified && ntfs_inode_is_named_stream(ni))
- 		ntfs_stream_update_base_time(base_ni);
- 	return ret;
+This patch was drafted with AI assistance (Claude, claude-fable-5-2).
 
-base-commit: 5d353714fb45847a841faf7b95bc21eec347249f
--- 
-2.25.1
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1): fs/fuse/inode.o
+  fs/fuse/virtio_fs.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ fs/fuse/inode.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
+index b93a43a09636..350f0af313cc 100644
+--- a/fs/fuse/inode.c
++++ b/fs/fuse/inode.c
+@@ -1760,7 +1760,8 @@ static int fuse_fill_super_submount(struct super_block *sb,
+ 	WARN_ON(sb->s_bdi != &noop_backing_dev_info);
+ 	sb->s_bdi = bdi_get(parent_sb->s_bdi);
+ 
+-	sb->s_flags |= parent_sb->s_flags & SB_POSIXACL;
++	sb->s_flags |= parent_sb->s_flags &
++		       (SB_RDONLY | SB_SYNCHRONOUS | SB_POSIXACL);
+ 
+ 	sb->s_xattr = parent_sb->s_xattr;
+ 	sb->s_export_op = parent_sb->s_export_op;
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261218-kbug-l1979-f222f7369dfa
+
+Best regards,
+--  
+Anh Nguyen Hoang <anhnh.4work@gmail.com>
+
 
