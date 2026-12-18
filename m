@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797635157;
-	b=SVDU/5/WkzUVVRH53qZW+TuVR+fc4O2hoynIHttwcSkf0SJ0KszOAZPwLAfGeEco7EkW
-	 VaFlVsiGuSvsftkfXDWRqADraNinKPaw5Lz36lwUsYlDKJaHbIRqZd3ig1BY4YoPug69q
-	 r+Gjl3dg98GKGiiwBW2g0NZFeDchBS4jYPybYnIR+UW62B9MThXQw9OHamTxxhVejA2s3
-	 px4Tb2Iw4vWTafdASRdALSuGtuBKSGhJTaN+JjPyaNPRwkfP8I2o+AB8golCvXS8oJHty
-	 fI4n68at6XZZUdkLwe3NJPkN1ZxWp5EjpNfNCHVT5KYrXVuYQsO6BxIopIMlf5c2JkA==
+	t=1797635795;
+	b=INmzlsSQEQk0uBcKdlgRdnSbTlLs/3VmvSQV9e0CipibX6uVWyM52lQzwSW4xqkFPIPi
+	 ducYITrUCdgvXIZU7HHYRB00cA1Uuzm955w/5vpIZ0rAgwhSBQrNxIUpdmhPAFBfUuigp
+	 dV9H01UE6KcpafzA0jICIyX2pQaSncX0cOoggf3M1fwBdUh6cpTEzS2lZDaVom+unDtuM
+	 1e0fBFXumC0vLUeJbFu6CJ+v2px3Ijb6i8tqyV1VLSM5DgLditIKovRk1004hyl9+VXXG
+	 OYlgsBWzBTS5Ljjv8PBVOETqReD6zzmJVCMkSE3Qz/HpB5aN4gvqAf/8Fw7JAge+hiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635795;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
 	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=VAWYkFcsREjBwxDNETHJ4EPqJIufPX3I3xIxwdeXhaA=;
-	b=5AA5Upluq/X0wFIrA5jJbA1BJbeEeFt0qAhXtXJPmn+RlcMp+upMtlNR+xB9WtDpU+uc
-	 kBEmHc8yblaYxZpWp4QPTEDSBKOOzmktjJWaS/pVURB8k3++L9bVAGI1VsGHxgDakzvg5
-	 y1LhHBRDwEpTA+cuSxGKmdXsnf77HLfMIfW6F/hkn+UGvt4+k2xXF1T0hLIPC4FTaN5JE
-	 9K7sbwidpSTtDo6hfbJCV1ygDQxDzkkIbmgBybwqLkuQqkjNyqWYMPor+psTElPJbfYAz
-	 5Dwe0R2U7pjQfpQOXr8s3Or2aSPy9vc7G7RfHXggxKx6I1mW1p0kCRzHP1U0jwc2DWQ==
+	bh=3fN2SgIOTmps0XALup0fCuQUmu4mtf14TfBKSljkgQg=;
+	b=YACNbwMRMMXJcoopT5YTjt3MhQJdGxkZD67Rny2FpARYOChy6s0IpRg1IzSGISPYuGrv
+	 E+65LctnANZXZofvte4tJ2v5AZTMh92Jl2BKvNeZolFDfGEYTJiauzGzs+GQr2tshsdDv
+	 l//uCsYod+E/LDWO74+Lg4cvie3xHAztB9uJ72gatwj5aPvLL9Qb/eOGW1BTfc1SDrs6g
+	 o8TQk/hEMofzARhNu8W90pG0R7umL+7d2Qqp41lne2AuABDh/qlBQoIACQ5u6kaWlz1Vl
+	 SQ4HvzpMynJYhdtmxs/cVpkN40hMkyfSvU/JQMwegUxlLSU6olY7x0B3NaWvXJvhOSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dubeyko.com;
 	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="Pn/KvAsU";
-	arc=none smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=k8LpwnW8;
+	arc=none smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 535A8606A331
-	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 23:05:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 535A8606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC7E606A69F
+	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 23:16:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAC7E606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Pn/KvAsU
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67db23d8892so2135077d50.2
-        for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 15:05:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=k8LpwnW8
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b51389f58cso24264627b3.3
+        for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 15:16:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797635156; x=1798239956; darn=vger.kernel.org;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797635793; x=1798240593; darn=vger.kernel.org;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VAWYkFcsREjBwxDNETHJ4EPqJIufPX3I3xIxwdeXhaA=;
-        b=Pn/KvAsUy6zFHVZhVHUatpFJ9GUgYAdsE4haYyM+scCZyx2isWuAYDfDpQCy/VeVwv
-         R8TMqwRj/fEZBOBxHywKyStBofMBBhJ4vU78mWt/dxLa5ZxcQWVw7ygmJaQaslYL9kWW
-         sR6yCMcLxgksXpzUQU+rdr88CrhTXVUOuo8dET8B0gUPauvQUctnUDVe0dlP7bvJJ0iN
-         +fzIvoqETgYK9CTqmS5HiUPIx13tjzIrw2LI1gxldKLgeC6s2Om7DOg6KOgkqk45GNir
-         cvbYAFQ9goTic4JolRa2w2qov2VA7lnN6/eMpKYw1RrVzGqizRwU1gjLD+6tZtbX78TR
-         7K2Q==
+        bh=3fN2SgIOTmps0XALup0fCuQUmu4mtf14TfBKSljkgQg=;
+        b=k8LpwnW85tE4CilwC3ETdsiowDR67OlulbBnsL6431SfgJQ2lr044kYAT2A4euuy8s
+         U0RClqmK/2e6gZh5WXwxUcLgwca4CoiW55zJAhVm8YBiJgvlcsMIdQRhNvgmqVthjxts
+         z0fNVBTj5ytnCxdVLyCCfgF3poWPO3Ai3nWfWSZdBgTwkxEE2NAjmaZhwOsIg1ycbvIX
+         Fdj/9W9900cWjXlnerYNsIV1QuRPw/x96sIoZhvFgc2xpylQf14KBx/UnISOvptUfNiC
+         4s1Mq+6pHr52R21ToWL1xe1T9qATfX9PcoJIkH71H9/hPMChrNpT18xo2nKSL1/8YYAh
+         zhtg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797635156; x=1798239956;
+        d=1e100.net; s=20260707; t=1797635793; x=1798240593;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=VAWYkFcsREjBwxDNETHJ4EPqJIufPX3I3xIxwdeXhaA=;
-        b=joHcF5ThXsNrMMWjDXlJXXM2jL8s0WWCZPNkeNmKPrdHQMi1cOQjWPe8JgBp7YnB/c
-         QbYNg9227DiJ7f1oH97q+hEYyReNIdIsKk/1z1jQASKlnNJoHKhKuadhPAt/NxjUuhre
-         XaEqqcZgkMdn46tASHNMFrAWrMKisNkEo/JeA5npLlUEA7hkRAp0ZjgEHQZvknjfvLXO
-         kW94rVdTNDn5ZETyADfgMAmVVy4UphJWWTzxlG1FfGDq1ip+zf0Pdg++E6iRtQCrT4OV
-         GfSBs52Kr4DOkNms+LMbRhaw6zQeOcCPOsp4e7Jdo4SV6jMOM1evfRQ12GhXZ6Eg8R9s
-         22ZQ==
-X-Forwarded-Encrypted: i=1; AL+hErFxumgZ621dmoruRFZLdu1xScpRrAodpOba9Yi3euJySirYSkjFcx11TCULq2kmX8GGEEW3Q32/dbUoA6BU@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlA2Omrt8wRNEYqIMt+h55CG016TLh90o1jGmDAOhV+7qSjOHs
-	d7LgoDym1MK6VGlOkQQs7wKslS5tYmZBYJXr/YZx5D7vh0uVWxAVs2Pl3fwirF1V6kY=
-X-Gm-Gg: AZFdTZdMR1hISNH3rC8zhff7dmO3pwprRA6YvVktVK3CDwrwRgW5CDzP9YE2CYb8wTQ
-	yKMq+rfE6xYeWOyZp6mG25RyUqDk95LxTCCGF+vXQc6gAMKP5DQWJRSuvkksqVH4HGb5dIfcZXf
-	esTzMHjP7pPF3Gv8v2dq+Tr2FA9TCGcG6EOHhkW3eqSYERmjM+K5w9b8oS/3BJ/MFtIekNJs9Yw
-	CEvl4vLaMNRBEkWwe0eA5u/E+PoL7AtgbbdqmAy952FOGa8eAYJ8gguU23tIqFWHb0dS+GDsNLt
-	+WUwtPQxo6E3pZrJZzc76/jqzbfe7urSIGyjoJQigV+9SZtziaE8q+3JgIlmCJ4ogWyogSw5OWx
-	BafxDXvTI68auwz3lKMtBkSXr48l7MjRF0TvmcuM0NfQCXbu9U9J3sKs4hLQrtIWB2HVCxdAQcZ
-	mIPlW+gDgImo2KhSkoocy0d1+zI5RIYoyZsWXDQhI9FX03BaYRi9vvcUfyJKHKYJ8h2tWKWkMbD
-	cfvT9RoLGKxSJGQmYm1P9Qi4FeYE6PGXOl6/OhRq3X2maYhhC8OU7kbIoKClH9eVULGp9ykBnop
-	3UpwXGlvHThT3tNvLJ5rbksPWp7iGMJdKL6d9ltsIvOxbK5TV8feLWJ5PC6nur1KbSwBJ6aQB/y
-	yT6HUwDcOKCBnp44AZt9WbKJxiYVabdDTCttAMBJoJr6Aje8o7kUF8kT13cHUP3d+x5aKlaJFAa
-	JGiycCx8Wz0+A6NzPk06ChLweB5bK2M49K6JA=
-X-Received: by 2002:a05:690e:b8c:b0:67d:beb0:e478 with SMTP id 956f58d0204a3-680cf54c861mr1966596d50.13.1797635156394;
-        Fri, 18 Dec 2026 15:05:56 -0800 (PST)
+        bh=3fN2SgIOTmps0XALup0fCuQUmu4mtf14TfBKSljkgQg=;
+        b=D4ozQBP/x+VbrTJguQpsG3Ol7ZPw/eo6HqHaxlNa3KfoM3JTcltbZ6fZ8MGlRK9NXI
+         xYmuJDDCGgLD6AdopW4my8FglXkXA/RotgUVsl3oadVVorNH5zBXIsf0FaY4mM4DA0qu
+         uA5RDEQ17dWSw1V6bpsgeV5yPuLaPoM7xLBTwknhFCa5zQWCp/41vdRedyLxxg1pl7bN
+         2WYUlSLAZA6hD8fXfUh2PuA7GxnT6M+IwHmbfBQzUE9EZSI/mlEHjtecDPYcam2hzfpW
+         NBuyifiH3qeAl3Q8sKIG3pmseV6jnp75Ct9+XcR1sshZuZ1fRiVdlxiv/yaBg3+hk8fA
+         Rs5w==
+X-Forwarded-Encrypted: i=1; AL+hErEOGw4EZf0/2fWiz5i/ybP9IuSYiH6k6BpWbcJ1D6mAAw2ak03zcy+eLG2WJa03mzD6chYMdi/BAUPHGzBp@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZKmm5KFmz/OZuH5A7hRV1zdSs72Ly27czfTsFRpMc5sh+ya1V
+	es9Nrcz5lC3C8zEP2TUQl8X4iuAdDA39HkiesAo7hPOEcNOl8Lj5yaVdShXPn2Rf4QI=
+X-Gm-Gg: AZFdTZfUsOID/GDwEhzsbPEy6zsUMuAuZxmxt/6XYwJj2AEl8h8JlP50aiZGMfgTjbu
+	qCb6EjxAPtM/+x18nhbHu0vanV830tS+oKEtJpuig2pnjmLl8dOD8WZwAl3c+FJqQ91bZ7BQKrA
+	b70qoFtgRvDHJ/coWyieSAD1jJgQiTCFiu7yOg59IviBSAdiqmPn51K0MEH816MFstCWBIaIuwI
+	ymtCcsWfHa1rBBpYh8c17Y3BCdoqSus7ck8+L9zP7oW31zqXwHKvXvZJF4eV/NPWdy24W69yzU7
+	0SAjme9bo8DhK1qhV2R4sQJEQbhhpfwQupPzl00bQ539c4Y/es8VUA55OsAECAjKyYdBtwxCMcG
+	pdjlyNhpaSqYYR/aGvX6l1Frg74qBHBSVZO8KmLJdlWegNTS2ZJic+GBOFad5BgdXBzMQ7Kfvqj
+	tdvr1upzyHmC04ryWeEc/wY6yo8NvYzRX0gpIujautwClCCMEBASdgscfx4uqILpVaVzUx6T9q/
+	7fH5R5dnFG/XWnFzUC8PvBSwLCzLBajhHZW2srgx5iM35y8bsBPau3YyJD+cwxS7aUAtev5PT0o
+	LwRAbTAyl+YzPLTpctR675I2N7M2XMF0wLhds4ImWnt6eFRZFRTWeI7EKYsTKTuiqNa8bmAkDmT
+	VWtSPKZYKxN4j7Xu/f/+8oh+iSCYem3FosbaNvqqBje0p5AjUHgQxB8PJtmFdec46iv4xZ6fCwC
+	YMnDfvbZA1nmh7ddf4It7Ic0cL7t95aERJDsikanKJLuLjzZXOZ544HFSU
+X-Received: by 2002:a05:690c:6991:b0:8b5:ef4e:98b0 with SMTP id 00721157ae682-8b8e3440991mr687257b3.84.1797635792844;
+        Fri, 18 Dec 2026 15:16:32 -0800 (PST)
 Received: from ?IPv6:2600:1700:6476:1430:4b80:f3c:6853:59f? ([2600:1700:6476:1430:4b80:f3c:6853:59f])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68095382a78sm4878594d50.11.2026.12.18.15.05.54
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2d3fd34sm1391847b3.2.2026.12.18.15.16.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 15:05:55 -0800 (PST)
-Message-ID: <d5ffbf7eb080aa8d023a5988951754455ff65b21.camel@dubeyko.com>
-Subject: Re: [PATCH 06/11] hfs: report the direct I/O alignment
+        Fri, 18 Dec 2026 15:16:32 -0800 (PST)
+Message-ID: <2105b88987149626bb652e371e2ad4159ded562c.camel@dubeyko.com>
+Subject: Re: [PATCH 07/11] hfsplus: report the direct I/O alignment
 From: Viacheslav Dubeyko <slava@dubeyko.com>
 To: Chung-Wei Lan <zwwe1f@gmail.com>, Christian Brauner
  <brauner@kernel.org>,  Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara
@@ -98,10 +98,10 @@ Cc: Christoph Hellwig <hch@lst.de>, Keith Busch <kbusch@kernel.org>, David
  linux-ext4@vger.kernel.org, 	jfs-discussion@lists.sourceforge.net,
  linux-nilfs@vger.kernel.org, 	ntfs3@lists.linux.dev,
  linux-kernel@vger.kernel.org
-Date: Fri, 18 Dec 2026 15:05:53 -0800
-In-Reply-To: <20261218101202.241119-7-zwwe1f@gmail.com>
+Date: Fri, 18 Dec 2026 15:16:29 -0800
+In-Reply-To: <20261218101202.241119-8-zwwe1f@gmail.com>
 References: <20261218101202.241119-1-zwwe1f@gmail.com>
-	 <20261218101202.241119-7-zwwe1f@gmail.com>
+	 <20261218101202.241119-8-zwwe1f@gmail.com>
 Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
  keydata=mQINBGgaTLYBEADaJc/WqWTeunGetXyyGJ5Za7b23M/ozuDCWCp+yWUa2GqQKH40dxRIR
  zshgOmAue7t9RQJU9lxZ4ZHWbi1Hzz85+0omefEdAKFmxTO6+CYV0g/sapU0wPJws3sC2Pbda9/eJ
@@ -149,64 +149,42 @@ Precedence: list
 MIME-Version: 1.0
 
 On Fri, 2026-12-18 at 18:11 +0800, Chung-Wei Lan wrote:
-> hfs does direct I/O with __blockdev_direct_IO() to the block device
-> it
-> is mounted on.=C2=A0 Add a ->getattr for regular files that reports the
-> alignment that needs with generic_fill_statx_dioalign(): the logical
-> block size of the device, for memory and for file offsets.
-
-The values are right. hfs_direct_IO() calls blockdev_direct_IO(), which
-needs file offsets and memory aligned to the logical block size of the
-device. The helper sees ->direct_IO and reports this size for both.
-
-I have a series that converts HFS file I/O to iomap. It removes
-->direct_IO from hfs_aops and does direct reads and writes with
-iomap_dio_rw(). The helper then reports the DMA alignment of the device
-for memory, which is what iomap checks, so this patch keeps working
-without any change. A misaligned direct write fails with -EINVAL in
-iomap before HFS can fall back to a buffered write, so the alignment
-reported for writes is a real requirement there too. The series moves
-hfs_file_operations to fs/hfs/file.c. Sop, I will need to align this if
-your series goes first upstream.
-
-Have you tested your patch? Have you run the xfstests?
-
+> hfsplus does direct I/O with __blockdev_direct_IO() to the block
+> device it
+> is mounted on.=C2=A0 Report the alignment that needs with
+> generic_fill_statx_dioalign(): the logical block size of the device,
+> for
+> memory and for file offsets.
 >=20
+
+The values are right. hfsplus_direct_IO() calls blockdev_direct_IO(),
+which needs file offsets and memory aligned to the logical block size
+of the device.
+
+The same applies as for HFS: my iomap series converts HFS+ file I/O to
+iomap_dio_rw() and removes ->direct_IO from hfsplus_aops. The helper
+then reports the DMA alignment of the device for memory, which is what
+iomap checks, so this patch keeps working without any change. It also
+applies cleanly on top of the series.
+
 > Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
 > ---
-> =C2=A0fs/hfs/inode.c | 12 ++++++++++++
-> =C2=A01 file changed, 12 insertions(+)
+> =C2=A0fs/hfsplus/inode.c | 1 +
+> =C2=A01 file changed, 1 insertion(+)
 >=20
-> diff --git a/fs/hfs/inode.c b/fs/hfs/inode.c
-> index 40c169d67664..8e3ad35cafe7 100644
-> --- a/fs/hfs/inode.c
-> +++ b/fs/hfs/inode.c
-> @@ -744,9 +744,21 @@ static const struct file_operations
-> hfs_file_operations =3D {
-> =C2=A0	.release	=3D hfs_file_release,
-> =C2=A0};
+> diff --git a/fs/hfsplus/inode.c b/fs/hfsplus/inode.c
+> index aed0866499b2..13837b4cb7ef 100644
+> --- a/fs/hfsplus/inode.c
+> +++ b/fs/hfsplus/inode.c
+> @@ -358,6 +358,7 @@ int hfsplus_getattr(const struct mnt_idmap
+> *idmap, const struct path *path,
+> =C2=A0				 STATX_ATTR_NODUMP;
 > =C2=A0
-> +static int hfs_getattr(const struct mnt_idmap *idmap, const struct
-> path *path,
-> +		=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct kstat *stat, u32 request_m=
-ask,
-> +		=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 unsigned int query_flags)
-> +{
-> +	struct inode *inode =3D d_inode(path->dentry);
-> +
-> +	generic_fillattr(idmap, request_mask, inode, stat);
+> =C2=A0	generic_fillattr(&nop_mnt_idmap, request_mask, inode, stat);
 > +	generic_fill_statx_dioalign(inode, stat, request_mask);
-> +	return 0;
-> +}
-> +
-> =C2=A0static const struct inode_operations hfs_file_inode_operations =3D =
-{
-> =C2=A0	.lookup		=3D hfs_file_lookup,
-> =C2=A0	.setattr	=3D hfs_inode_setattr,
-> +	.getattr	=3D hfs_getattr,
-> =C2=A0	.listxattr	=3D generic_listxattr,
-> =C2=A0	.fileattr_get	=3D hfs_fileattr_get,
-> =C2=A0};
+> =C2=A0	return 0;
+> =C2=A0}
+> =C2=A0
 
 Looks good.
 
