@@ -1,133 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797552519;
-	b=UAHxkGg9ILln+GMq2ZbscZNFIZS/m05Eq9GQtSJnFyCDOBUXW77klKlJki+cpwnpZt0p
-	 /xC3WDRQdnuenR9/8Urp2ggpFF2crYLC2TkGeVMaC9SAtCoNwVrOMPq1un273KGG17wL5
-	 qq51esveZ2UIBMx/cUgSUT3dkg0IjMsT2GVpa3tIoo1ID+Xj/coOyKUFuGLzQ0DakeyTP
-	 D+ykN68yO7Al8t5FQGazfXgeyiz0vvQFHC4KhQv0kbzLqlKMzpfh8dyY0n5kd3QQ765k8
-	 2MI3s1WpUs8hdYHUY7bQwTIF1RCfOAhcrToaPUS+jm4Al/C9plouEE0snFCXDAg1+qQ==
+	t=1797553297;
+	b=IsnGY7BggE65dMvczMR49MKElnQ2Z4LYdQJSfH7cjpsv2h3/OAiV/VKiNA3k7Cxb0FGS
+	 rmxfYB+G+vFxQJgnIPpTJYi1lLLm1anXw7it59D/5HpPf6QvAxJHQDUEJSIMoKNxgKIl7
+	 nuCuKzBQqmnYon27SlasBRHJDjGH5GIB/sM8A+8KJntzsZpFxFL7K6PdjGlLV922VhsZE
+	 XLi8RHujlq5xflEn2DPnvTNOuRIYcfK/KaYdwkHApgqQxhLmpuKxT2z5GwGaAm8YFYv/B
+	 FMs4LJMKxmAt5t4EUCEqxOJivVpHfqU3cUWr2lxQFgX4P1eZAvaWA6RfUu74EYJ0cvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797552519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797553297;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=wLqMPup3gPjY2F+fzBHdlyQ9K+bUUMZrEAK2Rctkwa8=;
-	b=PIXte6KG06dL2n1mH2RarCf1kgt4FguYQ2SvVcNStex5olt5ii2q6p/szLm96SEL8VT9
-	 TzS2oll5jSttQQYOttZp1e6u6FUG8dwURFvkPW+5QVLZ87BqsctVH35213fNDAcehrT3Y
-	 hRszW+NQ+rdbYHcjD0l1r7MXUUVC7Z9nSrZlXsX8hO7HKwRXLm/ju74uMxImdpSURgmDv
-	 rmLYyVoL5Xn83kplQwVPuam4npOtZgOe+S8UDwHgXO6ApjKciIhvpBfZQ2mvtgbJ5jYrU
-	 uUVtY8Zfb2AlcjpMFU5TmNNr0zcKlIo1G6fiqoEvFw7+y9Kyt65cybbd5y035eKRVmw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hG405kEFHpKQ1zniXMHXpXozJ3OZINCMfV492kxOgLE=;
+	b=LMhAWM3K69GWniHOPbsBVcows9oWi9XhlQlwLp/SDwf+DihlM9xHS4Mps8lWHQygayN/
+	 PqMDj1H7nZQmLIV0MJjLKZGjfFrE3QySTyQ2LDIwjt8B1ekP7gz7PtCmmcbzeds/jBMa9
+	 XkSF7zOha2TBPaQaxWUPr5cJ6nmTHHSnCcGr2TMQCRBm8v7prgJPDuZHheykwWLXKezLC
+	 8kXP2YvjNH6DhWc6/PQeaGlVHxHu4yane8Od0QH1Az6GXqFd7PEi2ULhMIRkZpq5s+qk/
+	 DW3EkR6uRETQJmHjx+40/GGfolBoNdgp0x2F3Y5vjIHHGEzEBIoc7LjrbX/vtwYBlwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="X79a/k+T";
-	arc=none smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ObPMXp48;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A7C606A31D
-	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 00:08:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01A7C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D76606A323
+	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 00:21:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40D76606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=X79a/k+T
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b7f42a6c29so896767b3.0
-        for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 16:08:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ObPMXp48
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-387486ad5abso2342338eec.0
+        for <linux-fsdevel@vger.kernel.org>; Thu, 17 Dec 2026 16:21:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797552518; x=1798157318; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wLqMPup3gPjY2F+fzBHdlyQ9K+bUUMZrEAK2Rctkwa8=;
-        b=X79a/k+TxTwa49jc/tkPNuo1ya4/4c5GLy7WLhBkpuz7OKzjvCUfC5ms7egrEILBp8
-         PMBsr8emi7l8IqbRsnC5tKTAM5wkF9RqIePYVr9yKvE/EPCdBGmnvvGJNTEAaRe7ZKu/
-         x1Fsj8NPLyI78JYt9rpF2cPsMmNvfP0rFlWSPbgOloTNitBAP2yB3k3u03D0YTxOI8q8
-         9qUsjoFsKY4B7+eVFh6r7s+neSMdQzOYDIZEzszafURnYT+UQ+OuWupdzqlxWky1lkuy
-         KTIWMtIV55qD9eWc7ay9Obdh8v63GAqSMTtne6LrJOiMZUrVZLL7+WROIOfJHwueQMNT
-         LsIg==
+        d=gmail.com; s=20260707; t=1797553296; x=1798158096; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hG405kEFHpKQ1zniXMHXpXozJ3OZINCMfV492kxOgLE=;
+        b=ObPMXp48SlC0Sz7gw/srtHGcXcph2Md46rmP0zmO2/3EFv6nCq/Z5ZQTrzJ/dVTjHq
+         kTj2+Ai6QVbAcg9/R1P6MdZES9uxGLb0ipqLlAEfoLd3q8f0YVBezRVJ9F2m5nyhToKf
+         lfUVXUa/Qk97B8oG1MNQRt2bn0Wb7BgPE8Mgm9x9h8DLrgHIoUquXRDRnM0PQ6tVHZbL
+         dbKyxhiSSDnbMPiLNEKKi6JQTdp3RCckC+PHl1ATw5YzXmbGSqiKsOv4S66iKsWkSbv6
+         YRlb5tiv41fIwr3yqkqvNvbbm/W7P5WxsEHgQO2oeeMbYaVTeJnnQLiFKhukcY2obclm
+         syXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797552518; x=1798157318;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=wLqMPup3gPjY2F+fzBHdlyQ9K+bUUMZrEAK2Rctkwa8=;
-        b=R+0Q0kj49mH/6k9iqBP6EEdQY8w7FMuNOAn5gc6qojRDc/IVOjbY/VSRxP7jU3bUDW
-         R/0/CcByAHj4rq2/aRWHszF59HSgLt9QjSCsFoZWalclDAtcNYnElZBU76R6szXofpGT
-         IAwbpVn1ns+rYiyoSU6Qny7xCaJm28tZaYLTyCy2E/fqeUWt87/TLLB1uNANv+TRzMFj
-         iuv9E7c9HRCPf+JPqFKjJflmZOtvnHyxFXl7H9Nz4wZAXdZytPMcYYyXVRSI1K4xm7eR
-         Wz+dt4Oo/ezGuYTE0ce4DEUtkljl5EonADnq6HHhWfuwCwLcWLP/B0v7gja0ulbGEVIi
-         BLpQ==
-X-Gm-Message-State: AB4q+uF+F9AVNk+R/larv3OvX0H4NYaLV1qY25VwZkBUwo2nluPrB4yA
-	u2lOF75R4O3G5IHUd6mzvW1AKXBp5yANYgLVo2SyqBucDoq6vSmV4Y7BzzwTmqc5rT2XrG3Ui1t
-	JqzymrpY=
-X-Gm-Gg: AZFdTZfmGVTWgGeGi/oetGm1bg2I1yQHkx/KGkGlc5ZazEpHrjrcBajZJ51LQwTBtT0
-	C4g1il4doZ5zK9gZMd6yeVqodWJN3i9L6u1Zxno8HqphPOBXoum+ijm9vR8LCQEiTCLFE1nP+na
-	VIx2Or199mjX9yDj9qy8FX0JU+OE4MqDDCEjlxnwOptgbTpqkTNZD+bf0loUJ4DDd1HyOeS/qBF
-	pKWPgRDNOgieBy77DWDinWDntAx8FKCvA+hzOXQ6se3mkbbI0We7YoevmpOlmdZ/+chLHq9z2Pu
-	6o5VeGlLW97UiO8UCASa6tu9KJL+CEKZJ2oiQpu9qyy7+Fulx6kIpe/8u7YfHciYZuTu/IlLuUo
-	npzAZ3Ct8POeNznOoaytz1Nhct6GuD83ncA4vQZF6MGb98ahkRQCn9ZNt+nqYacK14IZJywEGWt
-	jgJI0AmmzkP41jc9sO3xLyDfeeYRhiY8ZZ8/EcUT0zOnCRZvjrzsFOs8ckDe2ak0Stdkh51vZT5
-	F1kCkIgM9U9sSUMB797horVJswPPjlch3pN94+E5dbcbc0MVURKvqhGzevKuVaXn1hxmow5uyEn
-	A6HnST5d/c8Q1DFUMB3QFMavKaujBYU8pYM3GbK4sA7+xh9aIjiueWPXNKzGb13n8BtaEQYzvVE
-	SYVpS5EiGqidDOvEVwH4dZRslbPp0MCevQLYM2HiWpxVnxiP1yHpQzhubUswh+28Gm+Z1cEZi0T
-	IkKEbks5JTJSsV4dCTQaN9VMt7d9R+KxdCF82mrEOLjs4ztdTwD6gVbbqFEr19/Q==
-X-Received: by 2002:a05:690c:c14f:b0:8b5:6583:a09f with SMTP id 00721157ae682-8b7d8a51585mr10703257b3.100.1797552517817;
-        Thu, 17 Dec 2026 16:08:37 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:e7ed:18df:9fd8:6fd8? ([2600:1700:6476:1430:e7ed:18df:9fd8:6fd8])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a846316esm47008347b3.30.2026.12.17.16.08.36
+        d=1e100.net; s=20260707; t=1797553296; x=1798158096;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hG405kEFHpKQ1zniXMHXpXozJ3OZINCMfV492kxOgLE=;
+        b=2cgyPt3Lurv728ZPMyqXOUZqw8ThfxvCoUeZri6fIWw/pU6v0fSpC98LlNMzep/6Mo
+         grSdk/rBSOqBAntxSWj/FyQTn1aX4P1XTj+33AZL+IpWnPDwM0abF4vv7Ylc0hwi/kbU
+         6mcw9mH/k+btMMMKaGubn9wYS1VI26kkZfa3czNYJZG3iKELWObUVik3HGNpLAqHWM7c
+         B2qe+nLldDmmFTZVn1IQBbea55Kw2JCCu5CpGig6XHxER48PXU33JtgNggrM5VOyGQ6O
+         sINd3pOpHYlsZuslegenBUS6mywAm8q12qGrhcl0/0h9Z4TpGc6OejW5v00qDEMhcwx3
+         1SjA==
+X-Forwarded-Encrypted: i=1; AL+hErHBWUE/lv2YlPPGf/AFyWV4y8bv+2ZSvVi5ong2cA8SBX0nehjgB00G70PCTU9B7CqCE7DtSR0dqdxL4Uks@vger.kernel.org
+X-Gm-Message-State: AB4q+uF383UNUD0vAorBtrfPtG3Vw/G0Wa3l9vDsKZPy+GVNrzBF6aXe
+	yjX8IgsTAFR63XQ01knmLF3m+FoCSpRlhPQNidB6t/mxEWzlZcov9/lo
+X-Gm-Gg: AZFdTZeNm3TS4D0xGCc3kFnjE3xkKFsSts05Q1uyHkQO+Khch/LEAzqZ0YDjU47+KVD
+	LclgD5Nu+vuuIfYn9ivbeoBcl66SdqjdhWts9+45UfTqpIBPpoWnFgUfYynhX0jN0nJFgzfk791
+	VObn95e2ncbAXfo4CQRKe6AYDXFn2HW/Ps6HTNE5QT1Znq8wFY+irnBg07zdkxhvtwCPN/swZYA
+	4OfiKogr4y7S2nYzhGCXg+mrvS8MBklZBPZNKUo5x/I3hxNSkQfCxDYyWmAQ+Nf1PzAE5LMh+Wp
+	TBVY2ogef3fLsm8bPet413pPsIr+rYykfZp3q2OUOSTmGMszL7iBdDPZ2GRp/pKvbJJa/7MMBRS
+	BRMcU/fcHiNvVdESpyCFiN4zENx+gBqUYFNRmV3uhUJR0JchpSTr0PUm0rq39i6s+CiY25bWFt/
+	LfVatYBdigbHpq+oWqp5QeQKH5BeEVmZ6pT8dRMRWAy3sq1f0OezNcU8f5jyJR3O0ZKpnWTtvyG
+	XKncwEiokw4Rfl/dmfOU6yCFV0ftjtJj7gNSws4k6MzZALBOB/lSRcrIQERLTW0+zsUM7Pn5S1o
+	wKUeF6xAfsdodiFTVtgFBIYScB68acyLT0KIK+rJ9OFlmjOLvCgUxKx0uvZ1ln8msTF+bhZ1hKE
+	uRBfLg+3M/7417vd+WtHfukQQCVd2wVlN
+X-Received: by 2002:a05:7300:2d06:b0:38a:7bcb:a89f with SMTP id 5a478bee46e88-38a84d62936mr360283eec.16.1797553296159;
+        Thu, 17 Dec 2026 16:21:36 -0800 (PST)
+Received: from dev-oss-0.tail8d7c7c.ts.net (c-73-70-201-200.hsd1.ca.comcast.net. [73.70.201.200])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a5a05ec8dsm15563256eec.21.2026.12.17.16.21.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 16:08:37 -0800 (PST)
-Message-ID: <d8150dd8e786160b56d947de18b66a90cb3a2413.camel@dubeyko.com>
-Subject: Re: [PATCH 1/2] hfsplus: check hfs_bnode_find() return value in
- brec.c
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: David Maximiliano Hermitte <davemadmaxxx@gmail.com>, John Paul Adrian
- Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>
-Cc: linux-fsdevel@vger.kernel.org
-Date: Thu, 17 Dec 2026 16:08:35 -0800
-In-Reply-To: <20261216230916.100451-2-davemadmaxxx@gmail.com>
-References: <20261216230916.100451-1-davemadmaxxx@gmail.com>
-	 <20261216230916.100451-2-davemadmaxxx@gmail.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+        Thu, 17 Dec 2026 16:21:35 -0800 (PST)
+From: Qian Xiao <heyheyco@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Matthew Wilcox <willy@infradead.org>,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Krystian Kaniewski <krystianmkaniewski@gmail.com>
+Subject: Re: [PATCH v3] xarray: fix index jumping backwards in xas_find_marked()
+Date: Thu, 17 Dec 2026 16:21:34 -0800
+Message-ID: <20261218002134.2529324-1-heyheyco@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217112009.145e83b7afae607c5fd862e7@linux-foundation.org>
+References: <20261124213424.2224554-1-heyheyco@gmail.com> <20261126190847.3064508-1-heyheyco@gmail.com> <20261127222110.3755894-1-heyheyco@gmail.com> <20261128191203.6d8a42b8a55809048367f903@linux-foundation.org> <20261129235255.848478-1-heyheyco@gmail.com> <20261202170644.8b79f3de9e4e9c1df1b85e0f@linux-foundation.org> <20261217181132.2249852-1-heyheyco@gmail.com> <20261217112009.145e83b7afae607c5fd862e7@linux-foundation.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -137,80 +101,23 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2026-12-16 at 23:09 +0000, David Maximiliano Hermitte wrote:
-> hfs_bnode_find() returns ERR_PTR(-ENOMEM) or ERR_PTR(-EIO) on
-> failure,
-> never NULL. Both hfs_brec_insert() and hfs_brec_update_parent()
-> assign
-> its return value directly to fd->bnode after a B-tree node split and
-> pass it to __hfs_brec_find() and hfs_bnode_put() without checking
-> IS_ERR().
->=20
-> On allocation failure, I/O error, or a corrupted volume with an
-> invalid
-> parent node number, this causes an ERR_PTR dereference in kernel
-> space.
->=20
-> Check IS_ERR(fd->bnode) in both paths, release new_node, avoid
-> leaving
-> an ERR_PTR in fd->bnode (which callers pass to hfs_find_exit()), and
-> propagate the error code.
+On Thu, 17 Dec 2026 11:20:09 -0800 Andrew Morton wrote:
+> The xarray.c change is very large for something which nobody presently
+> cares about!  So top priority should be getting this change down to a
+> more appropriate size.
 
-Thanks for the patch. The HFS+ part of this issue is already fixed in
-the hfs tree by Kyuwon Cho's patch "hfsplus: check the parent lookup
-after a node split":
+Most of the size in lib/xarray.c (+35/-1 out of +57/-7) is
+xas_was_split() and smp_rmb(). As noted in the changelog, no in-tree
+caller is affected and xas_descend() (xas_load() / xas_find()) has the
+same RCU behavior, leaving verification to callers (xas_reload() or
+xa_lock, per Documentation/core-api/xarray.rst).
 
-https://patch.msgid.link/fccb39064dfb6cd0d364e18f88116d0e51d79841.179729702=
-3.git.kyuwon.cho@skku.edu
+If we drop xas_was_split() and check the canonical slot directly in the
+!advance sibling path instead of rewinding xa_offset before
+xas_find_chunk(), lib/xarray.c comes down to +22/-7 while keeping the
+xas_pause(), xas_next_marked(), advance = true, and xa_find_after()
+fixes.
 
-It adds the same IS_ERR() checks, and it also checks the result of
-__hfs_brec_find() in both places. Your patch doesn't apply on top of
-it, and there is nothing left for it to fix, so I will not take this
-one.
-
->=20
-> Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-> ---
-> =C2=A0fs/hfsplus/brec.c | 14 ++++++++++++++
-> =C2=A01 file changed, 14 insertions(+)
->=20
-> diff --git a/fs/hfsplus/brec.c b/fs/hfsplus/brec.c
-> index f416e562d..8a4575b98 100644
-> --- a/fs/hfsplus/brec.c
-> +++ b/fs/hfsplus/brec.c
-> @@ -159,6 +159,13 @@ int hfs_brec_insert(struct hfs_find_data *fd,
-> void *entry, u32 entry_len)
-> =C2=A0			new_node->parent =3D tree->root;
-> =C2=A0		}
-> =C2=A0		fd->bnode =3D hfs_bnode_find(tree, new_node->parent);
-> +		if (IS_ERR(fd->bnode)) {
-> +			int err =3D PTR_ERR(fd->bnode);
-> +
-> +			fd->bnode =3D NULL;
-> +			hfs_bnode_put(new_node);
-> +			return err;
-> +		}
-> =C2=A0
-> =C2=A0		/* create index data entry */
-> =C2=A0		cnid =3D cpu_to_be32(new_node->this);
-> @@ -463,6 +470,13 @@ static int hfs_brec_update_parent(struct
-> hfs_find_data *fd)
-> =C2=A0			new_node->parent =3D tree->root;
-> =C2=A0		}
-> =C2=A0		fd->bnode =3D hfs_bnode_find(tree, new_node->parent);
-> +		if (IS_ERR(fd->bnode)) {
-> +			int err =3D PTR_ERR(fd->bnode);
-> +
-> +			fd->bnode =3D node;
-> +			hfs_bnode_put(new_node);
-> +			return err;
-> +		}
-> =C2=A0		/* create index key and entry */
-> =C2=A0		hfs_bnode_read_key(new_node, fd->search_key, 14);
-> =C2=A0		cnid =3D cpu_to_be32(new_node->this);
-
-The HFS patch is still needed. I replied to it separately.
-
-Thanks,
-Slava.
+Does that scope sound reasonable for a v4?
