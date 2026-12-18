@@ -1,133 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797629841;
-	b=CKqBK8p0ZCQKX2FPlGHUdTMu6+7EmepcsDh5YZNAVpABthMSLSi3Ee1LguNN+xeWG4yn
-	 dzhOeOSwJUNyJa/dFQhiZNVA36qM+i6I4zYf5MqDA3/ppgUiVGL2ELDAR4GEofAMRuYYg
-	 gYTMdVs2wt3v0CF9HlYV8KfKy6rEqDoO4Tx1+TDm5460gUXblSmFCmgveg+O3WT1B0Rx+
-	 7HvhoRh2opitwIJqFkYmJndeyNAfVXx0vdQvl07Dr/SUhW+hm5MyXJbMITbzEqII//PwR
-	 UCPmVxszaEUoqZsbnMu6quP8dnxFp7RJmzK3JOq5SVjryhxWzJf0WFdNzED68oJYJiA==
+	t=1797631177;
+	b=mA6CFvf71FB+g2LqTCjjJ0Zjw8bwi3Uakno8Gfe8qzSwkOkksk14VLilWB79xSuGxrMh
+	 wuqkIzeSTBPHJN2dRZS69FDIsl2hjfF7ib836NyJToviDG/93ERl6wXoNwAmp9v7pBCHm
+	 HkfrjshgjUZ39A5D+Cr9xFefdVgQ/iVHTcXwtw+DqyLNRvvceIr7X64rS2fC2h4UP6Ggo
+	 z7Ni66DgcfOvGPkZ36n84EhS5wzoodq+2sDlmOvhWW6F5Gvpr5MCRZQmDeuwvrzskr0FP
+	 WoKaRFOW8yB7FlnbUaJVgPA5BIIiPOmSHD+JGFEgXw2WQkZBxRBcze1vBFAIZh0Zejw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797629841;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=h2rfpdmQZLL07Pp6a2zE5yT63U6Np5RI6PMwQRK6ILg=;
-	b=mDqj6YxyVwsbnpo98u+xwDEL6tIIF+XT21X2jeSnaYsSKrd4AG8OfOGz3BF9rtxi6VKj
-	 ZJRFP/kVg3GmCpoIfwg8gJfS8o1Co+YLHjhIEwnL5ieKUIaVo5tXpxurif9YwpcmRZVtc
-	 hxO7cNVfQqlHcMlKgvzOYN/wkA06zm+7Ezicl6z1+vw3fzk8JnbmBd1mbzYp5RxMIHPpB
-	 CqtTko298YkLz/QyEOMThqcuMsmuxF6iXZltX7JyoYnfwhCk0vbqFQOfk4lkf8y1BEcVp
-	 PbUHuH3nUQJuyDkGuY8nkPgTKQAsoGixDth9lje9/ZbJgWtouLLAQ2yrLaAqmh+YAoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797631177;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hQG9jNRUIApSPpRtQVMW2CZb7MYvE/4tCpntvWVZB1E=;
+	b=RvH0IjaLpGS3jFj1JWagDQ4JgGe74W8100oSOkUeO81Sew+gHJCCv2UVuLLBFggCYv7h
+	 CEomET+AwDOoTcu45BRYmuDGgvPXIdONzQ0ZfgzVNV2JidtHXJJZv7BvViJFkYyMcZI7S
+	 xAYjw71W5YXr/jc7NXoVgNl489VcWKAXEMYSwXy4RZlshHbyJyy6Gky/jwHoHVrY4rLEQ
+	 TTqmVGmQng13KGVVir146WcMk3aJHZ5P8ix5E5eCD1jU6xYf5YRru1Emh1nu7tbpI6fCA
+	 WbsRWrcJvT33lVvI6NCWavmnMmmr3j2OOAKPK9+0S5pkmSiRYKZjSJC4qrMRFafX3qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Btb7bYEB;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SzX8p4gv;
-	arc=none smtp.remote-ip=103.168.172.141
-Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vY7zznn8;
+	arc=none smtp.remote-ip=95.215.58.96
+Received: from mta1.migadu.com (out-96.mta1.migadu.com [95.215.58.96])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673D7606A332
-	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 21:37:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 673D7606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC99A606A32F
+	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 21:59:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC99A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Btb7bYEB;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SzX8p4gv
-Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
-	by mailflow.phl.internal (Postfix) with ESMTP id 4C60613806F9
-	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 16:37:20 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-07.internal (MEProxy); Fri, 18 Dec 2026 16:37:20 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797629839; x=1797633439; bh=h2rfpdmQZL
-	L07Pp6a2zE5yT63U6Np5RI6PMwQRK6ILg=; b=Btb7bYEBbrjV5i3BhtcQLm4Abe
-	lZVWU2q0by1qC9Vx/Q9UERrePoaZ8/qERg+noe1+O74BsOzx/HNX5q/mCxAcYgqU
-	+GOqd+hCslNawyRBo+wbJYITRpdM76A3sZRo4BjT6xvZWhbdw3JAwKpIN98PEhbq
-	SLoAZrfN7AvmTm6+njYs8l2+c6L8VUhFKvvACb89WDm2z2qHQmZ2eCvqUNquaF+X
-	qx8TdOpZ3LtpKBfGPZC5e5ET8yFc609vHk3B/zgF2+Iu/ClQ6CjYRtvvBm4CEkFo
-	e/SU2eXi0LSTHgMeUsx41aWQxW/CF15R7IYBjv84duVQGcKc+Tf3eN5rcz9A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797629839; x=1797633439; bh=h2rfpdmQZLL07Pp6a2zE5yT63U6Np5RI6PM
-	wQRK6ILg=; b=SzX8p4gv+OH1Y92+as5ArcT5eCytU3GCpRRj4ACjErdcOkIkO6B
-	EYDJYvJT2U6dbI7gztp/Wwm7abe0ZPrkFKWaW1n1qwUY71dJbIf5ps6g46YLI5YF
-	px0hxVQsv2Pr/6owj8H6img0m8GbKEl2Xi+JhppVHZs5B+v9aKCfbEsUjOEMHxh5
-	wR6c/E/4h0rxNM2RLO6367sifpPfqtNaAfHAC09j9ANQXvHG+4ZO0rZ9PokXTlbq
-	Cz+q1SdpbUlExj17f96FB6CItaeJyqRi6f2r+nhANAzW6RVMUQ+QRuzjC6rNGuT5
-	HSszY9AVMo3Goo1zDkL/4YhLFGkeqUahIfQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797629839; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:Kkgw3TiJCvnEHau1qAfsI6hgnpPJ7xPLhey+BGXLeRBnUGm
-	Jx3viMgEhz04UXhFkjkjqpDUlDo7rk/gZJFffYB42aG7fMKgpaOID5rYIQFqQBEu
-	6xAgNoXN6NuUrh8T31Dm9eW8qUSIYxMcvBXLkjl9jFemswv1ePCpJQRZX57HMzFx
-	nIopsrQLvCZWaNHMsAFxh/hjb3oUFNNTeSlNGgEt4mpXSqLe6bCvK5xvgMwMBDaP
-	63FUDxmdvtQUEEb5+pei6bk8mKKEG3wilbRlxpRy/RdT2JKTKNYnc0csGfWNKoCi
-	mzg25h3wsKkSkAzM6EshvM2KCEGxMnSPe6BCmFw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:xXPcRKiLUfVQwY4pHWwSQJsF3LwUr9SMAZjSIvZ4K/Q=:8szDlNBQ9UpfwBF2Nbqpx6NkmmJ41a4KUh1gEzcIQpo=;
-X-ME-Sender: <xms:jacla4oGNvtF7r8pk4S6IaP0i34EAgRqZljNr3mfl1-cY4ysW64XrQ>
-    <xme:jaclawgtB5b8QVKZmhqsyYBLvL5N1rIrHccT_PBuzzHkRNBCFskWWAjbqnGeYPnH8
-    _aK_snQ5GTDF8NQRh-RHShKKMcTMEIIxRHupXI__M1sYMWJVxgRUwv7>
-X-ME-Received: <xmr:jaclax2Zo9FtI8FNeMMBt5Ty8EyF2VbGrSsTHApmvr19mh93llrw0JQCHYvG5rlX6PXodRuU>
-X-ME-Proxy-Cause: dmFkZTEcJ8y9bOm1Vw5dz5wpuABwgKUcP2EV0T6jB204bOXzZDR+yiKrJfLLz7Ug/TsIW9
-    lnyvCUOEEusWBqFGShvsG42EN1m5UIRMtoXQTVBBHG4hefoP3tdawgeladGue/PHfqVR2m
-    0nN64x1Z1W1KSH9X0902kKFpS4ldYMlKdNCi+uPRloKloeRWgXzzs5tHYAocaD7Ch3BQYs
-    UX8gIniJZ0kxXH/Qtqde9bc462Im7XElU5ZYIelEVnK/20sYi8OIllU/Qj8RKKRNUvZuDN
-    pa+trPYWn/KYG6HWKaYQ31gpW3LpQ4po6a5MRgG26IZRgzZOgyOGbIKDGwYiGVKyeqPPSH
-    PoFtVTErr1M0VWhZUwEm0MVaS8MAOKgvYueCrOOaVPLZUzxGakZOzaMJHqsOpz+duNfGLh
-    3VnF1464fgJ4StVoKbTLP0mfFwCU+UlnyUOX60avEBUY0CN8HLpAtDeKx/0iNSxKe0PqfV
-    oDhx9NTT3vAScfoGxYeBcLnyYNC4i/i6lz2YL0CDYVIUQguAgeB43YSSSQIB2dLJWGZZHL
-    xgcRNrxK9B5oSVUXYTqhIUX3+XjitqCvgUHLrlT1VV38PbtDxtrSYB49KLFS8iSBqjK0w3
-    9Wg8UUbtbxE7+rt1JpHLZEqJKDQQS/JhXd90gVJNU5qPipPZD7Ae/qZop4Cg
-X-ME-Proxy: <xmx:jacla-aHXR7q_XlfFF4PJztSANlJyPVgPGKpnvUytm6P3QCB5PbQqg>
-    <xmx:jqcla372f6O7INI23S9ni5cO97v9X28QW1HKSF97FqGF_hGKv2MtFQ>
-    <xmx:jqcla8LIFXQavLUnPztYuLwl8BSeiIa42zrAotRtwkfGDXb_olWE1A>
-    <xmx:jqcla6pb3YwHNlWZFNyoLKKGWGv0XM3Pf20pOrx4bQUNStUxAXZVCA>
-    <xmx:j6cla-zcbC5OMMQ6I2hpeZTLpDH5t2xzReOgLR6J7_ONrdqFNxXYuQp1>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 18 Dec 2026 16:37:16 -0500 (EST)
-Date: Fri, 18 Dec 2026 16:37:15 -0500
-From: Josef Bacik <josef@bacik.io>
-To: Andy Lutomirski <luto@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>, 
-	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
-	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
-	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, 
-	Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Simon Horman <horms@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, linux-security-module@vger.kernel.org, 
-	keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC v3 02/15] fs: add F_OFD_ADD_SEALS and F_OFD_GET_SEALS
-Message-ID: <1797610187.fa46ae7cf9fdc326@bacik.io>
-References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
- <20261218-b4-ofd-seals-v3-2-93593b025d9b@bacik.io>
- <CALCETrWv6Pt4EODJnO8PRSwidDxEMKshE03svYTd0J-_CftRrA@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vY7zznn8
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=SSdQyDIWeMwSCLNsPPH5nATMpMb96qx8PZjq14QWgQY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797631174; v=1; x=1798235974;
+ b=vY7zznn8Qs+aMM8OBAkZrqND/eRIcjwjwhraGugVxWRm2k/I216iU+s9VUr6ShdrgoHlX4Xt
+ DAi3vFnY8UVLqIhNTCLKkBeFrUeqfoaMor3zG6o3Oii3/lmb4VakLjp9MjM8/5gIM0/haMxvn/y
+ IxFZpO7TclYu0b0npNqIZ7eQ=
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 086525977665678f;
+	Fri, 18 Dec 2026 21:59:33 +0000
+X-Mizu-Trace-ID: 086525977665678f
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 18 Dec 2026 13:59:31 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, 
+	Zhan Xusheng <zhanxusheng1024@gmail.com>, Michal Hocko <mhocko@suse.com>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>
+Subject: Re: [PATCH 11/13] mm/memcontrol: Walk processes with css_proc_iter
+ in OOM scans
+Message-ID: <ayWr04dDn-If5FWL@linux.dev>
+References: <20261215205342.1042564-1-tj@kernel.org>
+ <20261215205342.1042564-12-tj@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -139,24 +72,119 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CALCETrWv6Pt4EODJnO8PRSwidDxEMKshE03svYTd0J-_CftRrA@mail.gmail.com>
+In-Reply-To: <20261215205342.1042564-12-tj@kernel.org>
 
-On Fri, Dec 18, 2026 at 08:02:31AM -0800, Andy Lutomirski wrote:
-> > So fcntl() is only for those: sockets, character devices, and anonymous
-> > files like an eventfd, which you can't open at all.  For all others it
-> > fails with EOPNOTSUPP.
->
-> Why are chardevs on this list?
+On Tue, Dec 15, 2026 at 10:53:40AM -1000, Tejun Heo wrote:
+> mem_cgroup_scan_tasks() walks the leaders in a memcg. A process whose leader
+> was left behind exiting by a migration is found in the memcg it left and not
+> in the one its threads are in. An OOM in the new memcg doesn't see it, and
+> one in the old memcg can pick it.
+> 
+> Walk the processes that belong to the memcg with css_proc_iter, and hand
+> each one's leader to the callback as before. The memcg an OOM victim's
+> process belongs to can differ from the victim's own if the victim is an
+> exited leader, so look up memory.oom.group and report task_memcg through the
+> process's css.
+> 
+> On cgroup1, the threads of a process can be moved to different memcgs one by
+> one. The scans found such a process in its leader's memcg and now find it in
+> the memcg of the thread which was moved last. Neither is right for a process
+> which is spread over memcgs, and the memory is charged to the memcg of
+> mm->owner either way.
+> 
+> Signed-off-by: Tejun Heo <tj@kernel.org>
+> Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> Cc: Oleg Nesterov <oleg@redhat.com>
+> Cc: Michal Hocko <mhocko@suse.com>
+> Cc: Johannes Weiner <hannes@cmpxchg.org>
+> Cc: Roman Gushchin <roman.gushchin@linux.dev>
+> Cc: Shakeel Butt <shakeel.butt@linux.dev>
+> Cc: Muchun Song <muchun.song@linux.dev>
+> Cc: Andrew Morton <akpm@linux-foundation.org>
 
-Because of /dev/net/tun.  You have to do TUNSETIFF before you can seal
-it, and if you open it again you get a different device.
+One question below otherwise:
 
-> 1. Instead of the capability / cred check, require that there be only
-> one reference to the file.
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
 
-I didn't want that because it fails randomly, if somebody looks at
-/proc/<pid>/fd or another thread forks.  However my bots told me that
-memfd has the same issue and has this janky 150ms retry loop, so fuck
-it, I'll do that too. Thanks,
+> ---
+>  mm/memcontrol.c | 32 ++++++++++++++++++++------------
+>  1 file changed, 20 insertions(+), 12 deletions(-)
+> 
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index a05d9a8baa1b..f510c8b0b97a 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -1429,13 +1429,13 @@ static void invalidate_reclaim_iterators(struct mem_cgroup *dead_memcg)
+>  /**
+>   * mem_cgroup_scan_tasks - iterate over tasks of a memory cgroup hierarchy
+>   * @memcg: hierarchy root
+> - * @fn: function to call for each task
+> + * @fn: function to call for the leader of each process
+>   * @arg: argument passed to @fn
+>   *
+> - * This function iterates over tasks attached to @memcg or to any of its
+> - * descendants and calls @fn for each task. If @fn returns a non-zero
+> - * value, the function breaks the iteration loop. Otherwise, it will iterate
+> - * over all tasks and return 0.
+> + * This function iterates over the processes which belong to @memcg or to any of
+> + * its descendants and calls @fn for the leader of each. If @fn returns a
+> + * non-zero value, the function breaks the iteration loop. Otherwise, it will
+> + * iterate over all processes and return 0.
+>   *
+>   * This function must not be called for the root memory cgroup.
+>   */
+> @@ -1448,16 +1448,21 @@ void mem_cgroup_scan_tasks(struct mem_cgroup *memcg,
+>  	BUG_ON(mem_cgroup_is_root(memcg));
+>  
+>  	for_each_mem_cgroup_tree(iter, memcg) {
+> -		struct css_task_iter it;
+> +		struct css_proc_iter it;
+> +		struct signal_struct *sig;
+>  		struct task_struct *task;
+>  
+> -		css_task_iter_start(&iter->css, CSS_TASK_ITER_PROCS, &it);
+> -		while (!ret && (task = css_task_iter_next(&it))) {
+> -			ret = fn(task, arg);
+> +		css_proc_iter_start(&iter->css, 0, &it);
+> +		while (!ret && (sig = css_proc_iter_next(&it))) {
+> +			task = signal_get_leader(sig);
+> +			if (task) {
+> +				ret = fn(task, arg);
+> +				put_task_struct(task);
+> +			}
+>  			/* Avoid potential softlockup warning */
+>  			cond_resched();
+>  		}
+> -		css_task_iter_end(&it);
+> +		css_proc_iter_end(&it);
+>  		if (ret) {
+>  			mem_cgroup_iter_break(memcg, iter);
+>  			break;
+> @@ -1842,8 +1847,10 @@ void mem_cgroup_print_oom_context(const struct mem_cgroup *memcg,
+>  	} else
+>  		pr_cont(",global_oom");
+>  	if (p) {
+> +		struct css_set *cset = signal_css_set(p->signal);
+> +
+>  		pr_cont(",task_memcg=");
+> -		pr_cont_cgroup_path(task_cgroup(p, memory_cgrp_id));
+> +		pr_cont_cgroup_path(cset->subsys[memory_cgrp_id]->cgroup);
+>  	}
+>  	rcu_read_unlock();
+>  }
+> @@ -2023,7 +2030,8 @@ struct mem_cgroup *mem_cgroup_get_oom_group(struct task_struct *victim,
+>  
+>  	rcu_read_lock();
+>  
+> -	memcg = mem_cgroup_from_task(victim);
+> +	/* @victim's own cgroup is not its process's if it's an exited leader */
+> +	memcg = mem_cgroup_from_css(signal_css_set(victim->signal)->subsys[memory_cgrp_id]);
 
-Josef
+Any reason we are not changing mem_cgroup_from_task() to do this?
+
+>  	if (mem_cgroup_is_root(memcg))
+>  		goto out;
+>  
+> -- 
+> 2.56.1
+> 
