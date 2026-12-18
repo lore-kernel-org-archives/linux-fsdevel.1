@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619781;
-	b=djM3giBHsIpP/+H1yxXjgZ3J7lGBEL56cZiHiAiD31PvrCwwuNfdaXjKLMo9zdjmiW14
-	 KWCLbKC/S9R6PCFTeafvCjaWrroEEszRFzSuUbAr4Gq3FuKuRg/IhbF1oYygXKh3d66Kt
-	 CSOpdwc+PptnjfCyucV8VdiNZEFkHyNssSXlDF7M4yiNN0FvakAA6auFu8H2sS3hZbfbV
-	 40IhjXyLZzmIRW78To4YyZLP8Asl1zuRUUyeyRf63MVZXopjgtg3T4rgEVLAQLUEhsp5Z
-	 aOM6OfvaNwd+z/3RYfxUhybnPuAnf8OVz1NYe1ZEMZGiFRIl58VAnIuD1IonQAsbTAw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619781;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
-	b=Cf6JajeqrAUmyxXN9MRFYvM8qeCFn5kVsw3dmf455MqDJdyRpVRJglT9OK/LrCa4D6xZ
-	 P+iazO1MQNVEZvNOYkGj+f3B2s9m755h8on5PXlsJpHgVyfy7SM9HSagoY7nKLUaATmyy
-	 KKI9PPOoycEcLQw8nOC8Jw05a0uBLUGIovtTqiHk/RvSQN0NU9F9e41sW7XoRuob+h8Ym
-	 Q4g6ea+zB/WY+PZvCbXnq6gULReR6dQ2qHRjOkOYdLgm3LyCLOrwsO6dDGXQRfHz3GFwG
-	 mDVUL+y2gb+ZO3QUlIlklloZ4iqBUusY79d09qfTxQ43vy0yP0kXgyn8GBg8LkFBZ/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vMrTfVnw;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1UFNrFgN;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vMrTfVnw;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1UFNrFgN;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797620055;
+	b=nfIuweVu7WPdsFboiU0+CcRK7k/9ane13RNWpuH1TC/gUHSBy0E0bkooJyHW0dRFI8Ph
+	 m7Nkb7SNgmsqHipvocrIRlZH9MCfojsvaRZ0tOsJG9OsEuqgEScP+40pPbU/ALv8yMuJP
+	 Lq2IbH1h9xkfOpOo3kBsyIFPstaB8cHcr4dIHpkai7iaXfk75ijgPDbQkgsyfINJWHjpE
+	 ZPvGWwxyCS5SKZBGPD2CsUWKSDQU3cD+du+W1XxgUaYlqXZi+AjQO132ijPC91CyVXDoB
+	 IbEq2nsxAB6HFEulgH8G7ljYct7TJjdBhIkIijP8ErOCCdvrkGX7EZvXKYQRv8LiqAw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620055;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=WRIb5R2Un9cjn565wsMcc2Hq0EQL5kK9JpZMlfuLv8A=;
+	b=gW+cS+EBnSRcHSIfghjTCkHk+Nhk6j1Yauoc8ta33TKue17WQDnc4jt2mUg23jRGWcWo
+	 zafxS0h4U8TNntvm+gcI6MuM4rXrlJfjeF5p5G3BbXpYz3+6Bi0CxFEWphKllwPBaIhz7
+	 GY6TXzN8ZOb1/r/lpd2CW1S8U/1bTmEF0k5y9C4gsBlsmRGTWpnM7BNUL1/GUm05Pb9dS
+	 fMddZJah98qndlgowoIItG3+zg2/vvry4dXmQG9ALMQgSgj51ACm2pc9IP5x27dqJWBM2
+	 3kVjJcrg/Ua0kDk9qRKzq1S+oqdN5ECRvkFfCB5omjezLTJIDVZGwNDUaCmrhBByWTQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PrJKRSZn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.172
+Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com [209.85.221.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A20EE606A337;
-	Fri, 18 Dec 2026 18:49:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A20EE606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1A89606A32E
+	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 18:54:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1A89606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vMrTfVnw;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1UFNrFgN;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vMrTfVnw;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1UFNrFgN
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 56C9E1F7CA;
-	Fri, 18 Dec 2026 18:49:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797619778; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
-	b=vMrTfVnwXMBz68ON+dsYKjAstUrWMaUSMkEAJhniCeTsw7Ck2PPZC87uannVTToaPkGri5
-	J7xsONdNcd3wwzJ1lRWLlunu9oRekpR8gSYL2HCNy4WQ6rLEQlbrWWKb+ln67SGEXn3hqK
-	CqC1caaNgAqyvXW17yV9Cgjd998pHwA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797619778;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
-	b=1UFNrFgNc1arP3kXPv7M0S27xWJskr1dTAUUIkj9v+353smO2GetWcKMI8CuG8kqIdzRJI
-	Pdjj+7R+e/rrexCw==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=vMrTfVnw;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=1UFNrFgN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797619778; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
-	b=vMrTfVnwXMBz68ON+dsYKjAstUrWMaUSMkEAJhniCeTsw7Ck2PPZC87uannVTToaPkGri5
-	J7xsONdNcd3wwzJ1lRWLlunu9oRekpR8gSYL2HCNy4WQ6rLEQlbrWWKb+ln67SGEXn3hqK
-	CqC1caaNgAqyvXW17yV9Cgjd998pHwA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797619778;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
-	b=1UFNrFgNc1arP3kXPv7M0S27xWJskr1dTAUUIkj9v+353smO2GetWcKMI8CuG8kqIdzRJI
-	Pdjj+7R+e/rrexCw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 42EF6134F4;
-	Fri, 18 Dec 2026 18:49:38 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id qt7lDUKAJWsLewAAD6G6ig
-	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 18:49:38 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id CE9B3192470; Fri, 18 Dec 2026 19:49:37 +0100 (CET)
-Date: Fri, 18 Dec 2026 19:49:37 +0100
-From: Jan Kara <jack@suse.cz>
-To: Nikolai Dokutovich <ndokutovich@gmail.com>
-Cc: Jan Kara <jack@suse.cz>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
-	Christian Brauner <brauner@kernel.org>, Al Viro <viro@zeniv.linux.org.uk>, 
-	Matthew Wilcox <willy@infradead.org>, linux-nilfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH 6/6] fs: fix 32-bit truncation of directory page count
-Message-ID: <epdb3vfjp2tuxvyjcu75fwkomf67lkmpex2fi4mw6qgpkkplv4@af4qhwvwa5ar>
-References: <20261218180946.77-1-ndokutovich@gmail.com>
- <20261218180946.77-7-ndokutovich@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PrJKRSZn
+Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5f19b562441so1289172e0c.2
+        for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 10:54:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797620054; cv=none;
+        d=google.com; s=arc-20260327;
+        b=A5ZshS/6tAaQft+182ENRcf+lQyE4bmlFWARoYIXroObt6oyrmsJcpfJmRIa6Bpdov
+         edyaI01H2nSlCePznP3lrgipKZR+T+xEEjX1zISAEwi16xmKh55rmfTgnSBd3JkuJJK8
+         ufg+4cWeRb7MKsanUVGq90nUAk0mB/47xPobyfqFwnv5mMhLNY4jkExSYISWBw9BrJ8e
+         Nkz7CaIWjHL/z5f/WYqALT/ic1/WOfS7i55fnwGePOw4Inuuudrje55Q1W86XvBG3Qrd
+         QEzIzeXfY+Wndla8bxhiThf19VNWGItbO29Ou1WTM8pGhnRJ+FzUmi46HjSXP+GYg1oz
+         cmxQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=WRIb5R2Un9cjn565wsMcc2Hq0EQL5kK9JpZMlfuLv8A=;
+        fh=C9ygSEanGnHmRdNhBb1fAVqULd1T5N3yYVLjaNpFoOo=;
+        b=F/n+b4Bph6evmcli80GYS8qnDofUVB1IiyCiihTVJXXSk4aUlehsE33L5MCYojlmbo
+         8KBa+3Df+IPfX6EipFhovBNDl4ZR5K2i2SsmIusI1L39E957D/FDn5Fnff5orWDkYd/b
+         hWOgaM0tGTUogusjV1bdzuCEDDd2H1nT7vsRpbKjfc48fdXJRfqH0XzXF+mR1hdBr0kR
+         Bl1D6KaYjDofu+b0jHjwEyTMN/RCKDxG7p7Ru/mNkVZ+f5k7d3kJ7giTSpYiz9BW3mAw
+         1RKyFp+quAtOCWNyXsFjZaducirjy4/cnZWNbgNvhDsEIK7CWaXV0yGFaWho/GvH2Nef
+         z8Bg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797620054; x=1798224854; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WRIb5R2Un9cjn565wsMcc2Hq0EQL5kK9JpZMlfuLv8A=;
+        b=PrJKRSZnj8FzQAsdImfk/NNyI1vDgryofJ9FHHo/8rtBZue1vTW+H7tEn7LDaPn2mT
+         3p6rHc3SCVt0Jpr0v/EBLEPZMAjBCndDSh2/dY5kQWE8NYbhL7Ylsd7VMaRjkUrhTMnq
+         hjlx6tUGlHY/J5rBwbu72pYXWXISzRkpQHW/R+gpfdJAzdQ9NCSKg5wlTEgCQaIXo5Gd
+         4ElkVHWud0mdIa6wo1l6EmJF/fVD4TZS89/sle0DxqB5IKIFkcTQCsyMbDcimh0loJc1
+         e3jtG8tG/ycsy1bD0Jdz5WVIAnEWORLMFzFCKmP3Syv3WerR9hwy4PXAohQLs4jnQ5dB
+         e++w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797620054; x=1798224854;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WRIb5R2Un9cjn565wsMcc2Hq0EQL5kK9JpZMlfuLv8A=;
+        b=Dja5ixS0dOUQFArAal9hIOrKLFERbadoHSeUS4Byw2hqCbbfwYlAX5ZTavt743azZM
+         GMZ85vGlBNsggvjWAtowl2SuouIICB5Yi6qrqg0sSh9qyEcdFyjbp44APX7WlPf1XfFi
+         lxMVjInLBQXNYUPswDOPKeYCWqSx9gD3KxpeS5SntP73vnkQld9MbbiFH1N3RCMoiAzn
+         tRWrtVSSd9so7kPoAF+/NRV9MF4qIq2hHaZuKbZPgNonGghi+o5PH6YUxMyRiLUT+54H
+         PiWyGr8TVJe67SjeNtqJUYBUGZQBjc3xzmsVBqxMAyIvJQtRZJIt0lf+1XE+RT1g3fKo
+         IZ+A==
+X-Forwarded-Encrypted: i=1; AL+hErG+flojZkwiLkxsggesJxVO0l21EHIHRDGPoxzQM6fMbiH9cfoa3aj4hTplWs4tf57wBj0F9bm6YrzMxpIr@vger.kernel.org
+X-Gm-Message-State: AB4q+uEzaGnkq5HdvaQjXqgBWjVx+608aKekiZOE0mb1WqjYbDMVkJu9
+	t/cqND+EQxII3LTclM+75u9+vjTryhoVUogqIAzCi9B+qFAHKFurs7QRGgPJWNJTg8RjP9Qr7Rd
+	rX5ov3d05t1fjV2kVh+xqpHSnLH7QY0Y=
+X-Gm-Gg: AZFdTZdn8dQq9rxL3S/PmV8CYDqXSbKauurYNR3Bl3Nw6qYin8q8Uwt8+JXRITcm53S
+	S0OQCoxdvRv9x9P0vnxFhLg6uH38y3/U1+x+1NNexHOvqoX0kfgxciQs4nse3jH84XlXMN9tHhq
+	Sssn9FQgEJMPVAjmDIAj786rfHyQpG9IW2dNEzkeNWxzgg26ss4cMVxJYB17k5bs1T4GQ7LwEl/
+	fAAEYwaaICkTyDkakS25K99Kb8iAz4+K2RGy/rKmkDBxrfcg3T1QK9hswj4ZIvgAItwOFS4+pPw
+	J8TidH2SAW78lXkNmxrXCkbH8Arf+ERik4ccwoeKb6PJq/DCoKeY1CMuZiHhytMcVIjArcQprEL
+	yRXDBQpSGYtpmW6fPzD9scYZUN7EH9DyOZ/zvEXdwoxzv1ydemFUVdXlC25NzWIXuNxS9gyMOKa
+	WaopeqWxbrQEu4sigCJv9QPKdvJep5Ny+eTNGsNQ==
+X-Received: by 2002:a05:6122:894:b0:5f0:4b06:4c5e with SMTP id
+ 71dfb90a1353d-5f1bf8fd13cmr3530991e0c.0.1797620053689; Fri, 18 Dec 2026
+ 10:54:13 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -115,95 +105,40 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218180946.77-7-ndokutovich@gmail.com>
-X-Spamd-Result: default: False [-11.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_COUNT_THREE(0.00)[3];
-	FREEMAIL_TO(0.00)[gmail.com];
-	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWELVE(0.00)[12];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_TLS_LAST(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_CC(0.00)[suse.cz,gmail.com,kernel.org,zeniv.linux.org.uk,infradead.org,vger.kernel.org,kvack.org];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -11.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 56C9E1F7CA
-X-Spam-Flag: NO
+References: <CAO=70tRTYb+MT-0Z_67isNB_pcH4kxuFTanaytiAKO=mnej9Zg@mail.gmail.com>
+ <87y09mmz0r.fsf@trenco.lwn.net>
+In-Reply-To: <87y09mmz0r.fsf@trenco.lwn.net>
+From: Daniel <florindanielflorin2020@gmail.com>
+Date: Fri, 18 Dec 2026 20:54:01 +0200
+X-Gm-Features: Aa3M54pLp_Vx9GYrBg486JTMEIWCU_0diHrQ8DDsEPyK6hWsF-2QOFJq-v_TjTc
+Message-ID: <CAO=70tRTmTPBH7sfQVswsSZfePypZj=4Mq1jKcm5HwP3fOR2yg@mail.gmail.com>
+Subject: Re: [PATCH] docs: proc: Explain how overcommit_kbytes affects CommitLimit
+To: Jonathan Corbet <corbet@lwn.net>
+Cc: skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri 18-12-26 21:09:46, Nikolai Dokutovich wrote:
-> dir_pages() computes the number of pages in a directory as:
-> 
->     return (unsigned long)(inode->i_size + PAGE_SIZE - 1) >>
->                            PAGE_SHIFT;
-> 
-> The cast to unsigned long is applied before the shift.  On 32-bit
-> kernels this truncates inode->i_size + PAGE_SIZE - 1 to 32 bits, so a
-> directory whose size exceeds 4 GiB - PAGE_SIZE reports a small wrong page
-> count.  On filesystems supporting large directories this can cause readdir
-> and lookup loops to terminate prematurely (UFS2 and nilfs2 support 64-bit
-> directory sizes and s_maxbytes above 4 GiB).  The preceding patches fix
-> the 32-bit page-index-to-byte arithmetic in ufs_last_byte(),
-> ufs_readdir(), nilfs_last_byte(), ext2_last_byte(), ext2_readdir() and
-> qnx6 last_entry()/qnx6_readdir(), and prevent ext2 directory growth past
-> its 32-bit on-disk size, so that those paths are correct end to end when
-> dir_pages() starts returning the real page count.  Keep the patches
-> together for stable backports so that this patch never exposes those
-> shifts.
-> 
-> At the 32-bit MAX_LFS_FILESIZE limit, the rounded page count still fits
-> in unsigned long.
-> 
-> Perform the arithmetic and shift in 64 bits before converting the result
-> to unsigned long.
-> 
-> Fixes: b57c2cb9ea1a ("pagemap.h: move dir_pages() over there")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
-> ---
->  include/linux/pagemap.h | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
-> index 73af18a37367..76e826cfcbe4 100644
-> --- a/include/linux/pagemap.h
-> +++ b/include/linux/pagemap.h
-> @@ -1632,8 +1632,8 @@ static inline size_t readahead_batch_length(const struct readahead_control *rac)
->  
->  static inline unsigned long dir_pages(const struct inode *inode)
->  {
-> -	return (unsigned long)(inode->i_size + PAGE_SIZE - 1) >>
-> -			       PAGE_SHIFT;
-> +	return (unsigned long)(((u64)inode->i_size + PAGE_SIZE - 1) >>
-> +			       PAGE_SHIFT);
+Thanks, Jon. I missed the sign-off. I'll resend the patch as v2.
 
-Let's use DIV_ROUND_UP_POW2 here and that fixes the overflow as well.
-
-								Honza
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+=C3=8En vin., 18 dec. 2026 la 16:41, Jonathan Corbet <corbet@lwn.net> a scr=
+is:
+>
+> Daniel <florindanielflorin2020@gmail.com> writes:
+>
+> > The /proc/meminfo guide gives administrators only the ratio formula
+> > for CommitLimit. Setting vm.overcommit_kbytes clears vm.overcommit_rati=
+o,
+> > so that formula yields just the size of swap.
+> >
+> > Document how vm_commit_limit() adds the fixed allowance to total swap
+> > and compare both settings on the same system.
+> >
+> > I reviewed this change. I found the issue, drafted the
+> > patch and commit message, and checked the example.
+> > Fixes: 49f0ce5f9232 ("mm: add overcommit_kbytes sysctl variable")
+>
+> You did not provide a Signed-off-by line, though.
+>
+> jon
