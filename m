@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614435;
-	b=nDP0Z+2gbu63spCQqE4USF7ham2mz2LhJ89QB00S7sTq8sdmGuWfh3c+qrplPNtQhqF1
-	 GUe1lEGLDHzteluZJuKrSrADCgTcqLGiNbHYW5XHc4/8hVhbm5BhrIy1JC08Pvf4YXke2
-	 JekWfAwaBY7ykr6QFzxCUTXWJ+2/OngRmHTK609XZTo7GSqnVRXXV970bYmowL5rSFftd
-	 +6yOMtT7h3zyn8GwXwEhVZD5vIilo044qhpx478e0ZkhKEpI9WiyvZgJSkgXfCc6hxtG6
-	 i9vRNapeoQ40dtuCzGdTowwPomPWabFHEjnNstoVcsY32axQayNDF1l4C2Qy3ktP2GA==
+	t=1797614436;
+	b=Nqzzzd1FidfcOXWrQpuZt6eLbGdk85OjFuT0DuRvrBc6o5iSDbNg/PedmoyvQUBbD6Qj
+	 fotoQVtKRSq2YhXL3bbY5JCNAmg7w3JjKvWkf9U1NDYWsNPj+4dYM7mrwvaBsvj2F2Cwu
+	 Y+nTzxIJzrJKaEgoYGxT+ByvC8tYlZnRmGIaTrL4V7kVtDDIVY0lduv9JTF6MKFc8DI04
+	 I/spOsvnheB5TCFuO868x+O0N8wrVJnt2JHrjVI+c4C5Pslv5HlpA7hVQVTbAkA1cYbyb
+	 vebZ67isrOm2VuxCGEGLl45zwqBzOUQSBSOQ7BZL1lPRdy8d1TbFwBrztiMauzx3mcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614436;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
 	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=rTDs8OQ9eZ+wo8AoyO7e7JItUA0Z2Psiu7CQUdPLz6g=;
-	b=EpAztP6OoAXx0qSYnphPdcJAPfWUhuITFQ9pzAmNEPTx0wWuB8TBhOdMefpNoFi36Ym6
-	 LNqkqTI4B9GPzdu9sNR42Rk8pqCvBl9bhsSDMF73HAP3uZc1Zv2I+ZBt265bI6LGxGBUY
-	 qq1e/9k8x713aQ7uHNsZ3m1mYcfFNr9oeO+U2viru/5Hrny9+KQuiJkx9hErUjNVfpOe1
-	 YjL7/vshURkg/ddR1nhOyKAn3KXr5u2Pbj3Th6baWQPZC7oZ0deaJ+p98i727fkKOASd+
-	 8p8fR2Vnz3ljvyoQNT2kM96FX8U6QSVEFetQiyYMD3nLo2PNWdBhqiboGzhOXwdN9kg==
+	bh=c0ub1Q/bikW2QgVmLrcUBswQ/uVg4Il5ca5MEDginbk=;
+	b=5W/aNZZoQsSfboeso+Z5eWky/KxTiZDs2l213/xZ8M/REYhpHl0I9hPJccf+5EWUt5RE
+	 jDClXU8dd+XaYQZUaxDj9nH5XQJEMXLo0CgQjO592TdKvK+9QO8+7c/6LvL6A5KdfgvBQ
+	 kwZSZz6g9xcW8StqOMwkWIF43JmVLezBo/mvk3XqPqJoFIPCTpbTTzqsrbJqopIKCzE8h
+	 h58G7fdMEUS0BA4DM/1xjx/2Wz7TS2ydnwOomSIwjjc3rNFhgcwDFPrwhmKzR+JkyqAzo
+	 nLYuzxVkU2JmB1KgyzRdqihc6LOqSJtzTEPQ47CbClS1D7Wc3dsVSwJ57YgcFH32XTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BdKhC3mI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKCW0VGS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C81606A69A;
-	Fri, 18 Dec 2026 17:20:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54B960A2634;
+	Fri, 18 Dec 2026 17:20:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BdKhC3mI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9D0D1F008B0;
-	Fri, 18 Dec 2026 17:20:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKCW0VGS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58F571F000E4;
+	Fri, 18 Dec 2026 17:20:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797614434;
-	bh=rTDs8OQ9eZ+wo8AoyO7e7JItUA0Z2Psiu7CQUdPLz6g=;
+	s=k20260515; t=1797614436;
+	bh=c0ub1Q/bikW2QgVmLrcUBswQ/uVg4Il5ca5MEDginbk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BdKhC3mIxEWfCDZP4mMWq6YAOQse5xtEC440KZXzEHX7bw5bNaiIvmQ1gR3QEBJdj
-	 xZduSJggNO3teLwUQ/cbsrR2fBipY7WIbDsl/MaJLGzGx0fc48oCLQPyiIXKjxh/vt
-	 O9MhPnUwE80dSspWADVALej6+VIcT1tmDjLsuJ5HmttJIQA/ZWJp3bxbvNoqxRz6V0
-	 WV6QXmjTEhcUF/GwrSw/c7J7cBUN5u3OGyG32OE68Si3GqKdMQIGfbZqEkhYdpKe7O
-	 9JwMC6iBITt0p1/He0pTiTHuhfroLW/j2KsOKbRcTPSsf2ZjdzoZpT5A0vuWUWgsw3
-	 Kmoh0ElmCacvg==
+	b=PKCW0VGStB4bf/6cC+lJS0PVKvhqhLH4seBeVLAsKyhN1hAXUBNnHr8d9/5L/3vuh
+	 pRN6HiskeHmymqFSox2tk0G1vrj7GWUyzXY+2yUjqv+0J27qy3vWGjVxDKKiGLkEkx
+	 PTTqlqOjxoKjS/2nsCZlTZpq7Uzm/o2HDstqTIKm9DaiM3ZBoI0SYDgNcxX7fWOXze
+	 7BTNLA/KGynaY+2FeNBr7jBeyktHtBBoz4mNOFAkhG5JWEh2Yc/UdOidgJwiwSOJIT
+	 nC4D//HkLJbNVD4P0aY+YhA4N7VLyDk+vLZ7UPBNybb1S5897yMozLI5MmUOndoTh4
+	 4wyOe27uaZ4ag==
 From: Christian Brauner <brauner@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: Christian Brauner <brauner@kernel.org>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [GIT PULL 07/21 for v7.5] vfs fat
-Date: Fri, 18 Dec 2026 18:18:51 +0100
-Message-ID: <20261218-vfs-7.5-rc1.fat-47e42ec67013@brauner>
+Subject: [GIT PULL 08/21 for v7.5] vfs file
+Date: Fri, 18 Dec 2026 18:18:52 +0100
+Message-ID: <20261218-vfs-7.5-rc1.file-72db3c9042e4@brauner>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218-vfs-v75-0b0253d279f9@brauner>
 References: <20261218-vfs-v75-0b0253d279f9@brauner>
@@ -60,8 +60,8 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3785; i=brauner@kernel.org; h=from:subject:message-id; bh=SVI0Lptq8LKDA3WGiuvxui0y1He9n2xn+NFsPE8f1Ho=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJWsV2Y1kmva4o1DFOc6OTodEPzRtJKB51vn46 Ov0h76F+a6JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayVrFQAKCRCOsFbVPuyx LX81EADk4WYK8stpz3OXyeY2V0iXgzzhNYzlEVAa8FGNtl4h/d2cgKSQ5/dDFIVwButYeylIzsl n+9fT0xNQfSoibuT7aahWCZtFoWh8/CGol89CsA5O265UzxK167F/IwodoEiVm5F+zISXSsMfdB LtKTiDsvEWfknBGcrdYnRbqmf9Vkzd4wMYSHvq7rX+CXg3DYLS6SMear4q2O15Io08la5kX/1Ct 29/2hJJqlnW5WLwAkksHSQGXQDWAPrkTQjvRy/KM+Z/9x0ujGKG1GHFODdjXWyWQjdBaPctMOaI c6TTsmeyDjoRLgkvXfLHZQeMKW7/7CpwEUeoPyP4ptLz+tL8L2vKGpjUSSKi+FeMW6ttuhg1O/6 NcgP8NGjBjzIEzb2nwOY3diThu58RVkn8iFiNUnnzPD7O9ef9P6NlsD7zx7QtvGbdKkd/pftu7b i8bF4ks9MKjp6/PoeOTbBbY+VzZZCdt1LDXxIOMkGC9poJKJcgB+0c2CFX6Bp+bMrJCQ/LIlf06 AUh/jh8SNpXyUqGhyKJ/n84KbV+Br0Qr+6WMqv8MAKMGof3vpN3V9z2gvDTc6vQIseAMIiI9bRI 83fBlbAk4qUFkHqPv2A7UQwGFWVk4z1zHWJgIJNOOkTdjtvg8FwYBZFJ1yCtTDuZe/tJgbOt2Oh D1ySKkG3on
- 51cag==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4632; i=brauner@kernel.org; h=from:subject:message-id; bh=k8wZQGl0T6Ieh7FsLSH/n53giriO8kxyxkuTosPKMuo=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJWsWThpoppbt/iOm+TOfeOACH4tTBJd5NK/oq /FT10Dyr+GJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayVrFgAKCRCOsFbVPuyx LRMREADGm7zucl0tQgyNprn4PzW5nKf+yFC6A5GkooM25m8vVjlRX6RosXt45b6/pDINNJjEbYj KBwNjYPCWBREdeJsIX/iVjlTQMpzVWvB6oaFZLEotDKjPXb8i/QXApFEiGoVFqfXsdIsq8ekZ6d Nytt2puaExGwzqormtBS7cgEak8TdWHkYVIlwUC+SGEf22oizfiwMbkjzAVc/OB1jOXhv49KrwA ydlyuH15gHHbyTWw1Q/E7wlLfiDNAbMZB+sgwwav7TmV+mpsRNyTSXpn0cOZ7RIQRca9l68LjYE JrE1ZqiXYJezoGTcDrcRDc/tOMMcBfmscVF34xBGtWCVhyWHCqdPUWm1f/vG4RGJAENloN8Zz6J IRx4u5c3YJfDINdc2lJyVfvIkln0hUAWrOb2/u8zVuCiedNVn8FGRrphzjEH75WjckmktFrpfZY xPhSHahIxDq4P8upOiBloVmxbphCJAvbrgJfdO0WcuZcGtmMaZBjkPzViNIQyZefCqwiolJBgII fPJJCu67t8IBzmK6h/E2zAmgkYYZ4NJWaLcCEQpSSYXJOSvfnW33FaoO9xwqlJr1zTi92iPDSZJ Lob+eTZCPBnzafkN9U4nsVaFF7Ik6jie2NlITU0NAVK1mCCMHWaLoex8I711YiCLgcJMI/QDT6Y e6zMVujVFq
+ tWJjg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
@@ -69,37 +69,41 @@ Hey Linus,
 
 /* Summary */
 
-This adds support for O_TMPFILE to vfat and msdos.
+This contains a fix and some documentation for the ordering of the
+lockless file lookup against struct file's reference count. I went
+through file_ref and its lockless users with a TLA+ model and LKMM
+litmus tests. The protocol itself is fine but there are a few minor
+things:
 
-Currently, an O_TMPFILE open on FAT fails with EOPNOTSUPP and userspace
-falls back to creating a named temporary file and renaming it into
-place. For example, systemd's bootctl does that when it writes
-loader.conf, entries.srel and the boot loader binaries to the ESP.
+- Currently, __fget_files_rcu() loads the file pointer, takes a
+  reference with file_ref_get(), reloads the pointer and compares the
+  two. If they match it returns the pointer of the first load. Because
+  of SLAB_TYPESAFE_BY_RCU the file can be closed, freed and reallocated
+  in between and if another thread of the same process reopens the same
+  descriptor the reload sees the same pointer again. But nothing makes
+  the later loads depend on the reload and on arm64 and power the caller
+  can read f_mode and f_op of the previous lifetime of the file.
 
-FAT can already deal with a file that is open but has no directory
-entry. When an open file is unlinked i_pos is reset to 0. Writing the
-inode then does nothing, the data still goes to the file's cluster chain
-and the clusters are freed when the inode is evicted. An O_TMPFILE is
-simply a file that is in that state right from the start.
+  So we need to compare against a copy the compiler can't see through
+  and use the pointer from the reload afterwards just like we already do
+  in __get_file_rcu(). The dependency got lost in an earlier commit.
 
-The tricky part is linkat(). FAT has no hard links so vfat and msdos
-don't implement ->link() and link(2) fails with EPERM. But we can't just
-add ->tmpfile() as that would be a regression. systemd only falls back
-to a named temporary file if the O_TMPFILE open fails. If the open
-succeeds it calls linkat() and doesn't fall back if that fails. So vfat
-and msdos gain a ->link() method that only gives an O_TMPFILE its first
-name and fails with EPERM for everything else.
+- Use acquire ordering in file_ref_get(). It was fully ordered but the
+  lookup only needs the reload of the pointer to be ordered after the
+  increment. That's a nop change for x86 and an improvement for arm64
+  and power.
 
-If the system crashes while an O_TMPFILE is open its clusters stay
-allocated but no directory entry refers to them. That's the same as for
-an open file that was unlinked and fsck.fat finds them as lost clusters.
-ext2, minix and udf implement O_TMPFILE without orphan handling as well.
+- Document why file_ref_put() needs to stay fully ordered. In
+  __fput_sync() and fput_close_sync() the file is freed right after the
+  decrement and another CPU can get it from the slab right away. A
+  release would only order the stores the closer made before its put
+  before the decrement, not before the file is handed out again.
 
-There are selftests for vfat and for msdos with the dots mount option.
+- Add LKMM litmus tests for all of this under
+  Documentation/litmus-tests/fs/ and update the section on the lockless
+  file lookup in Documentation/filesystems/files.rst.
 
-This also contains a fix from OGAWA Hirofumi to set ATTR_HIDDEN before
-attaching the inode when msdos links or renames a file. Otherwise an
-inode that is already dirty could be written without it.
+Performance-wise this doesn't matter.
 
 /* Testing */
 
@@ -117,47 +121,49 @@ Merge conflicts with other trees
 
 No known conflicts.
 
-The following changes since commit aebb7274476403040d582c61478df8f4a7bf9cd3:
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-  Linux 7.4-rc3 (2026-11-15 14:30:11 -0800)
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
 are available in the Git repository at:
 
-  git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.fat
+  git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.file
 
-for you to fetch changes up to 1a7432002c2c1cc5bcc1e03af1b2f3d28c5992de:
+for you to fetch changes up to a40de5f736eedf335823468b66a9ea1ffdbac164:
 
-  fat: Fix write the inode without applying ATTR_HIDDEN (2026-12-11 14:48:18 +0100)
+  Merge patch series "file: fix and document ordering for lockless fd lookup wrt to file_ref" (2026-11-06 10:43:02 +0100)
 
 ----------------------------------------------------------------
-vfs-7.5-rc1.fat
+vfs-7.5-rc1.file
 
-Please consider pulling these changes from the signed vfs-7.5-rc1.fat tag.
+Please consider pulling these changes from the signed vfs-7.5-rc1.file tag.
 
 Thanks!
 Christian
 
 ----------------------------------------------------------------
-Christian Brauner (7):
-      fat: add fat_new_inode()
-      fat: add msdos_format_new_name()
-      fat: add fat_tmpfile()
-      fat: support O_TMPFILE on vfat
-      fat: support O_TMPFILE on msdos
-      selftests/filesystems: add FAT O_TMPFILE tests
-      Merge patch series "fat: support O_TMPFILE"
+Christian Brauner (6):
+      file: depend on the reloaded pointer in __fget_files_rcu()
+      file_ref: use acquire ordering in file_ref_get()
+      file_ref: document why file_ref_put() stays fully ordered
+      Documentation/litmus-tests: add the file reference count tests
+      Documentation: update the lock-free file lookup in files.rst
+      Merge patch series "file: fix and document ordering for lockless fd lookup wrt to file_ref"
 
-OGAWA Hirofumi (1):
-      fat: Fix write the inode without applying ATTR_HIDDEN
-
- fs/fat/fat.h                                       |   2 +
- fs/fat/inode.c                                     |  58 +++-
- fs/fat/namei_msdos.c                               | 105 +++++--
- fs/fat/namei_vfat.c                                |  47 +++
- tools/testing/selftests/filesystems/fat/.gitignore |   1 +
- tools/testing/selftests/filesystems/fat/Makefile   |   2 +-
- tools/testing/selftests/filesystems/fat/config     |   1 +
- .../selftests/filesystems/fat/run_fat_tests.sh     |  41 +++
- tools/testing/selftests/filesystems/fat/tmpfile.c  | 324 +++++++++++++++++++++
- 9 files changed, 548 insertions(+), 33 deletions(-)
- create mode 100644 tools/testing/selftests/filesystems/fat/tmpfile.c
+ Documentation/filesystems/files.rst                | 48 +++++++++-----
+ Documentation/litmus-tests/README                  | 57 ++++++++++++++++
+ .../fs/file-ref-get-acquire-recheck.litmus         | 66 +++++++++++++++++++
+ .../fs/file-ref-get-relaxed-recheck.litmus         | 50 ++++++++++++++
+ .../fs/file-ref-put-full-handoff.litmus            | 76 ++++++++++++++++++++++
+ .../fs/file-ref-put-release-handoff.litmus         | 66 +++++++++++++++++++
+ .../fs/file-ref-reload-dep-field.litmus            | 74 +++++++++++++++++++++
+ .../fs/file-ref-reload-nodep-field.litmus          | 59 +++++++++++++++++
+ fs/file.c                                          | 42 +++++++++---
+ include/linux/file_ref.h                           | 21 +++++-
+ 10 files changed, 528 insertions(+), 31 deletions(-)
+ create mode 100644 Documentation/litmus-tests/fs/file-ref-get-acquire-recheck.litmus
+ create mode 100644 Documentation/litmus-tests/fs/file-ref-get-relaxed-recheck.litmus
+ create mode 100644 Documentation/litmus-tests/fs/file-ref-put-full-handoff.litmus
+ create mode 100644 Documentation/litmus-tests/fs/file-ref-put-release-handoff.litmus
+ create mode 100644 Documentation/litmus-tests/fs/file-ref-reload-dep-field.litmus
+ create mode 100644 Documentation/litmus-tests/fs/file-ref-reload-nodep-field.litmus
