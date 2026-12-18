@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590813;
-	b=2maWmrCJ1iqZRxka7xl8pooi2UCYoLoSh5jVRzsDfiM2SDPv7j49QxjIsZ9TyF5OzMpf
-	 8iNvYJ9KcKau+whPaAQQFvnf9eLkN1Q2Bz38sAxFgxw+xCC96lnyL3C6cp3GvBKZLD2EJ
-	 HQe1TzLRjvwvQmUpnzNzIfhqeeT+jXLH12iGG2Fz7TOVCOXqFR4za0cC4mCEPEg1Tk28l
-	 7bspJKw13XSvx/1qmxt6iuqXAucT8u9kNjwBfzIRFsFRNxudWhLLQHQnmLScK4ZczKwcw
-	 FyblxUgAMdbxRB1IN963YHsz1Bp5tn9dd8JQvL53IF+GVwVP4/UuyPWME1mTiMHBxJA==
+	t=1797591295;
+	b=Z15VH+MNCRH1/zsQ53WdAVSbjcpQso/m2t4PwLQOnCeUvw3ISkLAgpMdvo+ly0zJPDad
+	 OquOPERYL0ppSyaQzBSQOCFSxD9Trej/9+UNseM7Jn54b5QLgD7YTyHBIFSjVdnxJnRnR
+	 6drvCRv3NqvNr/93mL4ioiHrPHxGy5LQh/l47bcg0R72Xzg1qTpCRTGADyttxut+xdeQA
+	 RAzeFkJ43Ji3yuVm35rTpeCDNe5A9KUEjJIXvotc/U9ZPkDdwb/JWFWff5bkwkEyOWLtP
+	 FwmYI9ujOI50G0elIsJV+odyHlxd05IEtChSYoSl4j6XBeDAJQWvnkCewEMIFfqsySQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590813;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=MBd+az+H8HRQy5LvcoGHuWDbBWsHM7c0SK7hFFYI+Bw=;
-	b=eYgm2//eXdXZvYgay04ciE4CvhEK1UJ54GK6Y1ClhRey0/o/4HVhivDKpT2lnsxLdoOM
-	 idE428zbFcHBp4ndq+4aWvAi19bfhOY5RFsD7D1VzjRlAHStA64PJ49rM4eyGWtxt+Q3L
-	 PFMRjgA+B1RphtR0KwQQCG+y8qWIWPIVw+CMENrUWKqQEwfGeCigZbjoqocr861rnEuZx
-	 tDouv1KwUEmyEqjZrLFVA/yMR/IzPMJlF4HzB3IsCNpUZ7JBIhJpOUMc5r3MFXCLHPAa0
-	 1e46BHpIZBtz83y2DdSKUoxUz9Peik+o9Sv1Of0mAexFNW+QXWAFy8tYP5aVW+ajdmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591295;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=C7i8FZRVvsmkqQAIN7GkFb2/QrQO9P4kVz+70QnyafM=;
+	b=VcZVYHzHFkW/zkVhA9cByB/WJDgRaySPJG/FSwMvXALqaiY1UT4jCpp6QcojxnpiIrmm
+	 N3n+hVibK4pwSvXDpo1fv54/Glh8dY0qI9czLueZslim4fmqRsydu28ZpV4cV/dLTomLb
+	 w/WQ6RFa96kAZkg9qm8ktM754fvmrmSSLvefrMKgw7affSNgKYKOmnEU7rV/GjJdyXTXq
+	 a5LQsnDZ9tyieE05OFK2OIA/8PMYiG6IOIP1to/FPzIkHuT6+fp+vYBQXvHFGiBF96bxO
+	 Y1pYuNLOCOqRKh3HyBlB9LJ0uD2w/lqwEaiRX3t17+LYAhGtey32XKQ33FzRqqI2yAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVG8HVST;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53218606A331;
-	Fri, 18 Dec 2026 10:46:52 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FtCATwT+;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE521606A32D;
+	Fri, 18 Dec 2026 10:54:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE521606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVG8HVST
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54DB71F000D9;
-	Fri, 18 Dec 2026 10:46:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797590812;
-	bh=MBd+az+H8HRQy5LvcoGHuWDbBWsHM7c0SK7hFFYI+Bw=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=UVG8HVST354E23xaLBptgQIYBUWjZ/Hg5fUWO7weUzEg2o+l/fWfp4HbL52kqrPq5
-	 MB4M2NTqKEtuEjwv2cFaAAgBH2zJOQvDA36IQwDYW247adl+/KMMHy9IC8r97Gv6Ep
-	 ytXHXUzptfTu4N5w+oz1nQF7hC5mUozQcqjqw9Jm21/rhnNntOr8Opfk8TCrUH8v+V
-	 FFbubvRrO086tqVOMNZXVbXczMGq5ZbYO22vmZnhLBZ8Ucd1y3yXE/VPxUeffGvLxF
-	 UH1kGdjO8m3Jgr/7FOx2Me+fyeEPw6+nfPIAfQ6N7ByX3pHBoAVIUug7Kf7aQmAd0I
-	 K3DaEjxsVNYXw==
-From: Christian Brauner <brauner@kernel.org>
-To: Alexander Viro <viro@zeniv.linux.org.uk>, Josef Bacik <josef@bacik.io>
-Cc: Jan Kara <jack@suse.cz>, Seth Forshee <sforshee@kernel.org>, 
- Alexander Mikhalitsyn <alex@amutable.com>, linux-fsdevel@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261215-b4-rename-whiteout-v1-1-5e646a093c03@bacik.io>
-References: <20261215-b4-rename-whiteout-v1-1-5e646a093c03@bacik.io>
-Subject: Re: [PATCH] fs: refuse RENAME_WHITEOUT if the caller isn't mapped
-Message-Id: <20261218-fernreise-seitdem-musizieren-3f140e53809d@brauner>
-Date: Fri, 18 Dec 2026 11:46:49 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FtCATwT+
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6258A1476;
+	Fri, 18 Dec 2026 02:54:51 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A9EA93F86F;
+	Fri, 18 Dec 2026 02:54:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797591294; bh=ZummpuNMj/fi0euRP9+JTfu6udDD0DIE4VZPGq0XZV0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=FtCATwT+6/a9oKaEYyrOG/9BIbcgz1NNc8VNVA8ZORM/k/dBLXGwHS3c69YALKwGB
+	 2+JykTL/cyllkGeDgOgCA9gYg9vgimu3zjR6kDdUe17ETJAmZ4vvWAV4dSSQk580fc
+	 KiPXj38AcOBRestfUxUYppHgRn183SWQV9hhSRM4=
+Date: Fri, 18 Dec 2026 10:54:44 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Gregory Price <gourry@gourry.net>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Balbir Singh <balbirs@nvidia.com>,
+	Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>,
+	Xiaokai Ran <ran.xiaokai@zte.com.cn>,
+	Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
+	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Hugh Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	John Hubbard <jhubbard@nvidia.com>,
+	Saurabh Sengar <ssengar@linux.microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Naman Jain <namjain@linux.microsoft.com>,
+	Michael Kelley <mhklinux@outlook.com>,
+	Roman Kisel <romank@linux.microsoft.com>,
+	Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Nico Pache <nico.pache@linux.dev>,
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>, Muchun Song <muchun.song@linux.dev>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
+	Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org,
+	linux-cxl@vger.kernel.org,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Wei Yang <richard.weiyang@gmail.com>, linux-fsdevel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH 13/28] mm/gup: stop populating on a fatal signal
+Message-ID: <ayUQ9DOvNVAOdTAc@e129823.arm.com>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-13-294d43c772ab@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -59,35 +102,47 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-61706
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-fixes_core_4-v1-13-294d43c772ab@kernel.org>
 
-On Wed, 16 Dec 2026 15:17:34 -0500, Josef Bacik wrote:
-> may_create_dentry() makes sure that the caller's fsuid and fsgid are
-> mapped in the filesystem, but vfs_rename() only calls it if there's no
-> target.  RENAME_WHITEOUT always creates an inode though.  For example, on
-> an idmapped mount, a user who isn't mapped can rename a file over another
-> one and leave a whiteout without a valid owner.  Then nobody can unlink it
-> until root changes the owner, they just get -EOVERFLOW.
+Reviewed-by: Yeoreum Yun <yeoreum.yun@arm.com>
+
+On Wed, Dec 16, 2026 at 09:03:13PM +0100, David Hildenbrand (Arm) wrote:
+> __mm_populate() ignores errors when populating if ignore_errors is set, and
+> simply continues processing the next VMA.
 > 
-> [...]
+> That includes -EINTR, which is returned on fatal signals. Consequently, a
+> killed task continues with all remaining VMAs, getting -EINTR for each of
+> them.
+> 
+> Let's just stop on -EINTR even when ignoring errors.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+>  mm/gup.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/mm/gup.c b/mm/gup.c
+> index c7fa85a4e71df..39eb0eb01b67e 100644
+> --- a/mm/gup.c
+> +++ b/mm/gup.c
+> @@ -2069,7 +2069,7 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
+>  		 */
+>  		ret = populate_vma_page_range(vma, nstart, nend, &locked);
+>  		if (ret < 0) {
+> -			if (ignore_errors) {
+> +			if (ignore_errors && ret != -EINTR) {
+>  				ret = 0;
+>  				continue;	/* continue at next VMA */
+>  			}
+> 
+> -- 
+> 2.56.1
+> 
+> 
 
-Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.misc branch should appear in linux-next soon.
-
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
-
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.misc
-
-[1/1] fs: refuse RENAME_WHITEOUT if the caller isn't mapped
-      https://git.kernel.org/vfs/vfs/c/d3552fed23cb
-
+-- 
+Sincerely,
+Yeoreum Yun
