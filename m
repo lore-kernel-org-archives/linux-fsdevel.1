@@ -1,111 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.68
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590095;
-	b=eDvSmr/yxcGFW8rfEETZ56/EyPlDSTEDjWtIXJ0Q3SwEQbiPrnFz+g4uVD9D1BblpuGF
-	 xymC+xXv/oGlsqga9ba4lzDAMygPNpngshRFp1SHl5+BiYckWsngWuPbnHMF2OUaxylTC
-	 yl1EX3AiV4vUG8qkAe7GBPUBPVmtiJBITEXlVQxlpQpuN/6L003PFM8HqhN4JqmoVFHLx
-	 5VvTudacUrzJwAM1C/GIDx+lYTM6AhZaZZO04yoh0gvvwFuuEqAFpKMDdtk74rZwqFeXg
-	 Cv7HGnmfjTuYe8I8tR9kCHRP1WtQvbQy/PHkcQYzVs0Egp3ELJPkoPBhkVYnTxAX+FA==
+	t=1797590110;
+	b=hYC2B/H6/5ZsWu+GZkqg+SkCw9RKpWgglm1HtuYT1tHIrUyMVQt5R7dMe+4WxdyG//cw
+	 ud5MRWHOovL5U46mSCyn71yEt7b0/PxhPbLK+EqGYVzBO7gEDUI1DhBqaxEgYhvsbfkxJ
+	 LuFjdHpgfiXTnEH45+s1hOPHID7OEuDcIVuMjfZXy60MxTKV6NOMZoVupRf0VRQ5TrQ5i
+	 1jm95HIEVA6ljmW0A3SIM+xgfLfimITrxe6JES/W6FuPVUJV9MFd6dVfpQWKplDLdYJUI
+	 dS0FxoSCiVuwDlYlnEwOhy8l8k81EN1DgoHSlsNyKyh0D6Vg1+6Bb8MK+NOJcEVxg9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590095;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=n80gvYjTwELrFD9KTglMXYUjSfb4gFt70C6HD5OWvMo=;
-	b=X3pNJuCG7QX2ubD7Eq1nlv016yPHAJ/2aggG+CkzHSaHQjravkP7yfDyfxXXjvaHSK6d
-	 sJR6kYeuzAru7p0LWE1tau+iNBPEbNAHdlXW6dhOw4OM/wuYov8jTKpHs+xHzEXyxpSEf
-	 EitmiDJ7Zxms1wD29es8zYth9SxuyOrPbJ0rQT51zXMvDHSL9RCJ5cv+JHLYKl972qUNf
-	 76w5uIjagYDbt7bD4vbAb3KJGmF9kJzE33h778n4d7DOyRcdpvSmETMje0bnPC4ZtKIXE
-	 pBJwEV3IfNvUT0hSyhZGKdcG1huS7w66tnwldAucCq7h6++u3yFAemuja+hC8NRCuDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590110;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=6zqGbSFMcbT8G3027igLMowxGuqZmSbrzoJmgbVJQOM=;
+	b=FEzYWOUOz3e9FhGDgPMP1nu9H67a4TJ9SmbdOskX1CCTEtk1065d3mo6JmwSngmrH7AK
+	 3g9XBNQlIvJGpXvLGp4WMgd+YSZlYy/lWjSTUhXXzxn+QPEY4Z6yETJ4z3zC9Rm00VxlZ
+	 OUv6By1Sq4Krb1bJmbcC1d5EvLI0cCix9NYT1/s0AQD+y4QfSsrS1l6L3etcpG760KTNx
+	 TyOUhx0VINubjD7PItrRLTcBRX8LBBnpLjWEEPqsEw5vqYgygykoEHTk32f+s4w0flYkB
+	 DbExvFFpDMfT5hj3WOb7e7lHR62Aa4/g+KNxzTM8DICvVBdoD7OUVauvKY0TGIIsDKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uKUkSYEz;
-	arc=none smtp.remote-ip=74.125.82.68
-Received: from mail-dl1-f68.google.com (mail-dl1-f68.google.com [74.125.82.68])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=bzTMyMQc;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="iMkaZ/6I";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yBz8ZweF;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="z9f6MGm/";
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F9E5606A6A2
-	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 10:34:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F9E5606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4DDE606A32E;
+	Fri, 18 Dec 2026 10:35:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4DDE606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uKUkSYEz
-Received: by mail-dl1-f68.google.com with SMTP id a92af1059eb24-1b5cd9b3131so165289c88.1
-        for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 02:34:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797590094; x=1798194894; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n80gvYjTwELrFD9KTglMXYUjSfb4gFt70C6HD5OWvMo=;
-        b=uKUkSYEzNkJWkohgSmSXssBuK9aOHVTtmXLbF8Zl3YJ9luU13JIHRbMGQbDydwZop+
-         BU3Yc3vwZeW5ymMVe57q5ewii3WS8iCRhjgbw4bm+EpyS22KOnp463J8h9366IYEmM1O
-         bRVn4cH9FBtnoQdqxs7h5Jcv5E9gxW9BRZSuEBAZf0dhpgIYiJcWp6A5k2/bC7FFwKAV
-         sHtjaQwRyGNXhjW0IlPC6PBUlXk6lp9tNbMzTDmjoS2yjYZmBhVuwVWr3xwYPwZClnTH
-         Z7CXGpfdBAkwKmvFuoFljSaoj7L/Sn1ocVMPMlLZv2as08rJBfBiKI6L4a+qZzAke5c3
-         1FDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797590094; x=1798194894;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=n80gvYjTwELrFD9KTglMXYUjSfb4gFt70C6HD5OWvMo=;
-        b=kwZAWMq7vX96IdxKF7VnEjY2CpKChcWeRiMW8k+MriT2Ka76LpYLCx7eo0QRIF9i5/
-         uwOUCMQoZIW2OXoOCwbFDKtmYxJhb+Yq2yOlkQPYIrf14qnpYoe7Ka05KbVWg4z+d69h
-         hLcyC2iEifQscc79wC1kWk+MC/wJ8yMCJL0/Tht82WU82E3B7OdNSy3IcGRwrfVqcbpP
-         17OxdN2YqQ9hhFx82lqntIO/cKoNjNYyCw19I0cHPcrNPcnDVVND3HYe4rHmk1speqrE
-         59x6iGoknhPTFKFjV4JA7rhBCr4/CxOqupskLX3udi4/0mmbfSgAFENDTzUtCvVmBaHJ
-         VfpA==
-X-Forwarded-Encrypted: i=1; AL+hErERW9tk2lReth1OMnU6KUthWbnUOz140TfoIoDoqE2VWUvDxgOeqpn6kboHZToiECJC4rzVJ5Sj3XOp3c5c@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcpI3z5Cl1j6N6XtggZsmKziE2wQRpwwwHl3iApbhAi7eW9i87
-	TavDyvU1VKPNGmOmfeB1iW9ZqKIQWIJTRwanaN0hOObvTUdD18h0hDqY
-X-Gm-Gg: AZFdTZdSjO1EEoajbtyXWdf4oLxJs2h5U9gIkFrBttGY5p5hbo3amz07PwN9Uw8Fnew
-	DPeyl+pzQ3XBkeC3PeENc62gOtffw97PpmS8G8kuhw2ytkbeB8C/FtnK2SogB6s3l2ni7Tp3TX2
-	qSJZobO40Y/xNt0R+RZaI5AYtr19NiVxrG7Q9n6HxLZhwqnkv8Yi8Qp1zriAdQsFYIw2/wmxu7N
-	5ksX1kRqUw3Q0Rpv0tG5VzUnxdTrKPf3MLUyl/3A6BEYpb1tTqoMALsfKWHlIHRFyL916fYuLHa
-	hzUPiWz2vhBJ1VeKtt074AwdjUdG1omNPr0ptIS8+E5cs3+xJlJV0YcG5drmmE10TexhGMkW2Vt
-	itq6eDtUpdIvbT9qoogdiah4RUUOxwMewisvmU2YVjpfBWeZFMZbJ5CfTCH8HryFlAquASdOHYn
-	kUM3DNr0JCCZvTaB3SciMwP4h+iGa10sOis8xwI5gA3fJrsPp0azO1OIP8c+g7IvmFYzWBWVO8F
-	pOg4TUDWx4yEH6QFZRbmlwtcJ1jOsqC4MfQRHKYpeMMvrJdohF0u2sHuUouj4CtB7UGmYx6ln7b
-	/05t4rQGcDt5JBhMKoHVPqzO3F4GKH7GtqYd5Ok4VZqzOxncpT+iKiGgUeYCFRoQV1xYB1ejBmH
-	ObIllP+L0kcYqlky6MG9oL8Nif7aOzXSedb8bKZg5E1G8rwTMl1Ij7dX40HI=
-X-Received: by 2002:a05:7022:b18d:20b0:1b6:161f:b010 with SMTP id a92af1059eb24-1bad169a10emr6212307c88.12.1797590094209;
-        Fri, 18 Dec 2026 02:34:54 -0800 (PST)
-Received: from localhost.localdomain ([76.91.113.9])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841c23f6sm25928830c88.11.2026.12.18.02.34.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:34:53 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <cel@kernel.org>
-Cc: Alexander Mikhalitsyn <alex@amutable.com>,
-	Jan Kara <jack@suse.cz>,
-	Alexander Aring <alex.aring@gmail.com>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	linux-fsdevel@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hungyu Lin <dennylin0707@gmail.com>
-Subject: [PATCH v2] fcntl: store the thread group's pid as the file owner
-Date: Fri, 18 Dec 2026 10:33:44 +0000
-Message-ID: <20261218103344.46366-1-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=bzTMyMQc;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iMkaZ/6I;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yBz8ZweF;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=z9f6MGm/
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id C718721DAD;
+	Fri, 18 Dec 2026 10:35:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797590108; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6zqGbSFMcbT8G3027igLMowxGuqZmSbrzoJmgbVJQOM=;
+	b=bzTMyMQcXZ66J8bfN217cJa078oGDhSMZHeYEoaRKE87hDB13BqZP2dRxtas8M2HH4nwUL
+	nY/BdAkdPDLFVZgmAF9eNfOJgyVe95necyu+0OS72tRvAGNCaoOyl2z2VVsZDEdSdW+t7w
+	yUDP5mGo0DcW7UWUsQ4LeLYmj0GDxSQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797590108;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6zqGbSFMcbT8G3027igLMowxGuqZmSbrzoJmgbVJQOM=;
+	b=iMkaZ/6IuRvVU5ryPNY62PdhpiyFKsZJ2sJsDOBy0w5H6DRkfP9oko2LD+0Yv/GFV/LXUT
+	YcGIEdTRr9W+e9CQ==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=yBz8ZweF;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b="z9f6MGm/"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797590107; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6zqGbSFMcbT8G3027igLMowxGuqZmSbrzoJmgbVJQOM=;
+	b=yBz8ZweF0bIv75t87/6xh+ui8AC0oCQBt8Z+QQhFkcoIuQt25UscGoFB5UqjusrCLFXp6J
+	Xkm8kE8rF7sgR1WzWQXB8yOiOqruvBd2Vfu+95644xprzFs0Q7l1gTRfHMorizo02rumFH
+	vUCmP6ewkrGMzkngzxcMDb6D6wRmEIc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797590107;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6zqGbSFMcbT8G3027igLMowxGuqZmSbrzoJmgbVJQOM=;
+	b=z9f6MGm/08e2Fr8ghiDTIi+mMKy0ItwuGXwpvSHXI9BdLRz/ra3msluKxxk915jabaRvSe
+	b584Qr/8hb/VeKBg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 75C22134F4;
+	Fri, 18 Dec 2026 10:35:07 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id ZLygGFsMJWu7EwAAD6G6ig
+	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 10:35:07 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 29774192220; Fri, 18 Dec 2026 11:35:03 +0100 (CET)
+Date: Fri, 18 Dec 2026 11:35:03 +0100
+From: Jan Kara <jack@suse.cz>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, 
+	linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, 
+	Josef Bacik <josef@toxicpanda.com>, linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, gfs2@lists.linux.dev, ocfs2-devel@lists.linux.dev
+Subject: Re: [PATCH v2 09/12] fs: let ->fiemap() keep state across calls
+Message-ID: <k7q5m3dkoul7f6bnj3vx5d3v7bcjbxhwdn64u54swpqesv3euo@jci7gyhqsuw6>
+References: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
+ <20261217-work-fiemap-kbuf-v2-9-2ee947d01c84@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -115,160 +114,163 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217-work-fiemap-kbuf-v2-9-2ee947d01c84@kernel.org>
+X-Spamd-Result: default: False [-13.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	MISSING_XM_UA(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
+	RCVD_COUNT_THREE(0.00)[3];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[11];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_TLS_LAST(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -13.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: C718721DAD
+X-Spam-Flag: NO
 
-F_SETOWN accepts the ID of any thread and stores it as PIDTYPE_TGID,
-and F_NOTIFY and F_SETLEASE store task_pid(current) as PIDTYPE_TGID.
-Signals then go to the whole process, but the owner is still that
-thread:
+On Thu 17-12-26 11:12:43, Christian Brauner wrote:
+> A request with a large extent array now calls ->fiemap() once for
+> every 73 extents. So whatever a filesystem sets up in ->fiemap() is set
+> up again for each call. For btrfs that's the cache it uses to figure out
+> whether an extent is shared and that's expensive for a file that shares
+> its extents with a snapshot.
+> 
+> Add fi_private and fi_release to struct fiemap_extent_info. A filesystem
+> can stash state for all calls of a request in fi_private and set
+> fi_release to free it. fiemap_ioctl() calls fi_release after the last
+> call. The filesystem's locks are dropped between two calls so the state
+> must not rely on them.
+> 
+> overlayfs calls into ->fiemap() of the underlying inode and after a copy
+> up that can be a different inode in the next call. So release the state
+> after each call there.
+> 
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
-  thread 2 (not the leader)          thread 1 (the leader)
-  fcntl(fd, F_SETLEASE, F_RDLCK)
-                                     fcntl(fd, F_GETOWN)
-                                       returns 0
-  pthread_exit()
-                                     another process opens the file
-                                     for writing: the lease is broken,
-                                     no SIGIO
+Makes sense. Feel free to add:
 
-Since commit cc4a3f885e8f ("fcntl: make F_GETOWN(EX) return 0 on dead
-owner task"), f_getown() and f_getown_ex() report the owner only if
-pid_task(pid, pid_type) finds a task. For PIDTYPE_TGID this finds a
-task only when the pid is a thread group ID. So F_GETOWN, F_GETOWN_EX
-and SIOCGPGRP return 0 for such an owner, which says that no signal
-will be sent. But send_sigio() and send_sigurg() look a PIDTYPE_TGID
-owner up with PIDTYPE_PID and keep sending signals to the process.
-Once that thread exits, send_sigio() finds no task, and the process
-gets no more signals from the file although the lease or the dnotify
-watch is still in place.
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-Store the thread group's pid instead. f_setown() replaces the pid of a
-thread with the pid of its thread group, and F_NOTIFY, F_SETLEASE, tty
-and tun use task_tgid(current). F_SETOWN_EX has F_OWNER_TID for a
-thread, so it refuses F_OWNER_PID with the ID of a thread that is not a
-thread group leader. Commit 019191342fec ("signal: Use PIDTYPE_TGID to
-clearly store where file signals will be sent") already noted that
-task_tgid would be appropriate here.
+								Honza
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Fixes: cc4a3f885e8f ("fcntl: make F_GETOWN(EX) return 0 on dead owner task")
-Cc: stable@vger.kernel.org
-Suggested-by: Alexander Mikhalitsyn <alex@amutable.com>
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
----
-Changes in v2:
-- Store the thread group's pid when the owner is set, instead of changing
-  the lookup in F_GETOWN(EX) (Alexander)
-- F_SETOWN_EX(F_OWNER_PID) with the ID of a thread that is not a thread
-  group leader now fails with -EINVAL
-- Link to v1: https://lore.kernel.org/r/20261209112917.29044-1-dennylin0707@gmail.com
-
- drivers/net/tun.c           |  2 +-
- drivers/tty/tty_io.c        |  2 +-
- fs/fcntl.c                  | 22 ++++++++++++++++++++++
- fs/locks.c                  |  2 +-
- fs/notify/dnotify/dnotify.c |  2 +-
- 5 files changed, 26 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index b381e5c194f9..94709e42b400 100644
---- a/drivers/net/tun.c
-+++ b/drivers/net/tun.c
-@@ -3625,7 +3625,7 @@ static int tun_chr_fasync(int fd, struct file *file, int on)
- 		goto out;
- 
- 	if (on) {
--		__f_setown(file, task_pid(current), PIDTYPE_TGID, 0);
-+		__f_setown(file, task_tgid(current), PIDTYPE_TGID, 0);
- 		tfile->flags |= TUN_FASYNC;
- 	} else
- 		tfile->flags &= ~TUN_FASYNC;
-diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index 71db0a15b298..3db4f5d8b19e 100644
---- a/drivers/tty/tty_io.c
-+++ b/drivers/tty/tty_io.c
-@@ -2224,7 +2224,7 @@ static int __tty_fasync(int fd, struct file *filp, int on)
- 			pid = tty->ctrl.pgrp;
- 			type = PIDTYPE_PGID;
- 		} else {
--			pid = task_pid(current);
-+			pid = task_tgid(current);
- 			type = PIDTYPE_TGID;
- 		}
- 		get_pid(pid);
-diff --git a/fs/fcntl.c b/fs/fcntl.c
-index d83c3f929bc6..a8be0cae9cd0 100644
---- a/fs/fcntl.c
-+++ b/fs/fcntl.c
-@@ -150,6 +150,21 @@ void __f_setown(struct file *filp, struct pid *pid, enum pid_type type,
- }
- EXPORT_SYMBOL(__f_setown);
- 
-+/*
-+ * F_SETOWN and SIOCSPGRP name a process, but have always accepted the ID of
-+ * any of its threads. Use the thread group's pid instead, so that the owner
-+ * stays valid for as long as the process lives, and F_GETOWN reports the
-+ * process ID.
-+ *
-+ * Must be called under rcu_read_lock().
-+ */
-+static struct pid *f_owner_tgid(struct pid *pid)
-+{
-+	struct task_struct *task = pid_task(pid, PIDTYPE_PID);
-+
-+	return task ? task_tgid(task) : pid;
-+}
-+
- int f_setown(struct file *filp, int who, int force)
- {
- 	enum pid_type type;
-@@ -177,6 +192,8 @@ int f_setown(struct file *filp, int who, int force)
- 		pid = find_vpid(who);
- 		if (!pid)
- 			ret = -ESRCH;
-+		else if (type == PIDTYPE_TGID)
-+			pid = f_owner_tgid(pid);
- 	}
- 
- 	if (!ret)
-@@ -250,6 +267,11 @@ static int f_setown_ex(struct file *filp, unsigned long arg)
- 	pid = find_vpid(owner.pid);
- 	if (owner.pid && !pid)
- 		ret = -ESRCH;
-+	else if (pid && type == PIDTYPE_TGID &&
-+		 pid_has_task(pid, PIDTYPE_PID) &&
-+		 !pid_has_task(pid, PIDTYPE_TGID))
-+		/* F_OWNER_PID takes a process ID, F_OWNER_TID is for threads */
-+		ret = -EINVAL;
- 	else
- 		 __f_setown(filp, pid, type, 1);
- 	rcu_read_unlock();
-diff --git a/fs/locks.c b/fs/locks.c
-index 9968ad600756..b00e4d81a5b6 100644
---- a/fs/locks.c
-+++ b/fs/locks.c
-@@ -592,7 +592,7 @@ lease_setup(struct file_lease *fl, void **priv)
- 	if (!fasync_insert_entry(fa->fa_fd, filp, &fl->fl_fasync, fa))
- 		*priv = NULL;
- 
--	__f_setown(filp, task_pid(current), PIDTYPE_TGID, 0);
-+	__f_setown(filp, task_tgid(current), PIDTYPE_TGID, 0);
- }
- 
- /**
-diff --git a/fs/notify/dnotify/dnotify.c b/fs/notify/dnotify/dnotify.c
-index 9fb73bafd41d..862960cd0cec 100644
---- a/fs/notify/dnotify/dnotify.c
-+++ b/fs/notify/dnotify/dnotify.c
-@@ -366,7 +366,7 @@ int fcntl_dirnotify(int fd, struct file *filp, unsigned int arg)
- 		goto out;
- 	}
- 
--	__f_setown(filp, task_pid(current), PIDTYPE_TGID, 0);
-+	__f_setown(filp, task_tgid(current), PIDTYPE_TGID, 0);
- 
- 	error = attach_dn(dn, dn_mark, id, fd, filp, mask);
- 	/* !error means that we attached the dn to the dn_mark, so don't free it */
+> ---
+>  Documentation/filesystems/fiemap.rst |  6 ++++++
+>  fs/ioctl.c                           |  2 ++
+>  fs/overlayfs/inode.c                 |  7 ++++++-
+>  include/linux/fiemap.h               | 15 +++++++++++++++
+>  4 files changed, 29 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/filesystems/fiemap.rst b/Documentation/filesystems/fiemap.rst
+> index 77ee03ca5693..f06c9804e42d 100644
+> --- a/Documentation/filesystems/fiemap.rst
+> +++ b/Documentation/filesystems/fiemap.rst
+> @@ -228,3 +228,9 @@ error or reported an extent with FIEMAP_EXTENT_LAST, or the end of the
+>  last extent is outside of the requested range or at or past the maximum
+>  file size. FIEMAP_FLAG_SYNC and FIEMAP_FLAG_CACHE are only passed to
+>  the first call.
+> +
+> +A file system that wants to keep state across all calls of a request can
+> +store it in fieinfo->fi_private and set fieinfo->fi_release.
+> +fiemap_ioctl() calls fi_release with fi_private after the last call. The
+> +file system's locks are dropped between two calls so the state must not
+> +rely on them.
+> diff --git a/fs/ioctl.c b/fs/ioctl.c
+> index a374fd54326b..b4c3abd31d3f 100644
+> --- a/fs/ioctl.c
+> +++ b/fs/ioctl.c
+> @@ -314,6 +314,8 @@ int fiemap_ioctl(struct inode *inode, struct fiemap __user *ufiemap,
+>  		flags &= ~(FIEMAP_FLAG_SYNC | FIEMAP_FLAG_CACHE);
+>  	}
+>  
+> +	fiemap_release(&fieinfo);
+> +
+>  	if (copy_to_user(ufiemap, &fiemap, sizeof(fiemap)))
+>  		error = -EFAULT;
+>  
+> diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
+> index f1c6df39d0ae..bd7ba0e25ff7 100644
+> --- a/fs/overlayfs/inode.c
+> +++ b/fs/overlayfs/inode.c
+> @@ -596,6 +596,7 @@ static int ovl_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
+>  		      u64 start, u64 len)
+>  {
+>  	struct inode *realinode = ovl_inode_realdata(inode);
+> +	int ret;
+>  
+>  	if (!realinode)
+>  		return -EIO;
+> @@ -604,7 +605,11 @@ static int ovl_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
+>  		return -EOPNOTSUPP;
+>  
+>  	with_ovl_creds(inode->i_sb)
+> -		return realinode->i_op->fiemap(realinode, fieinfo, start, len);
+> +		ret = realinode->i_op->fiemap(realinode, fieinfo, start, len);
+> +
+> +	/* A copy up can change the real inode before the next call. */
+> +	fiemap_release(fieinfo);
+> +	return ret;
+>  }
+>  
+>  /*
+> diff --git a/include/linux/fiemap.h b/include/linux/fiemap.h
+> index b9044bd47a39..6f0004a7325c 100644
+> --- a/include/linux/fiemap.h
+> +++ b/include/linux/fiemap.h
+> @@ -11,14 +11,29 @@
+>   * @fi_extents_mapped:	Number of mapped extents
+>   * @fi_extents_max:	Size of fiemap_extent array
+>   * @fi_extents_start:	Start of fiemap_extent array, a kernel buffer
+> + * @fi_private:		Filesystem state for all ->fiemap calls of one request,
+> + *			NULL in the first call
+> + * @fi_release:		Releases @fi_private after the last ->fiemap call of
+> + *			the request
+>   */
+>  struct fiemap_extent_info {
+>  	unsigned int fi_flags;
+>  	unsigned int fi_extents_mapped;
+>  	unsigned int fi_extents_max;
+>  	struct fiemap_extent *fi_extents_start;
+> +	void *fi_private;
+> +	void (*fi_release)(void *private);
+>  };
+>  
+> +/* Release the state the filesystem stashed in @fi_private. */
+> +static inline void fiemap_release(struct fiemap_extent_info *fieinfo)
+> +{
+> +	if (fieinfo->fi_release)
+> +		fieinfo->fi_release(fieinfo->fi_private);
+> +	fieinfo->fi_private = NULL;
+> +	fieinfo->fi_release = NULL;
+> +}
+> +
+>  int fiemap_prep(struct inode *inode, struct fiemap_extent_info *fieinfo,
+>  		u64 start, u64 *len, u32 supported_flags);
+>  int fiemap_fill_next_extent(struct fiemap_extent_info *info, u64 logical,
+> 
+> -- 
+> 2.53.0
+> 
 -- 
-2.43.0
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
