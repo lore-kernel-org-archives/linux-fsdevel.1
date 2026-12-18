@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621601;
-	b=3/f+6HbtC0I2FwBQdUjmbJ8gMQOAtAVAMI4ZMJBeKEJSypzDXkI+8iW9w9FdafAnZ6UJ
-	 ohnaEJK8ZtLAP1m7uPGrx/PF1+gkJlpyCg43Ta6WFwBQh4km7Lgj03xs/fC6jgJlQE/P4
-	 hcifYAirUv3EbZfEx2ZTTLW47WKUkM0/Tow6DCaM//wNSfYobez3y0+VnBxYFlIJyxUz/
-	 1v4DMGKsS98bZh/umgcn/LIiH+/sKHBtdTsEQHQ3LesnfNX094URAqEQe+sN3Kx9uR/wy
-	 kq7tnzb1lU7VQ7AsKwZFYVI28WRp8NMwqY+i93KWEdwaBPuD3CEbFcUyexXJyG8phug==
+	t=1797621624;
+	b=nwBBcwoee6dC46F+bZmqZkD05GD0jCdXTJ7GJmRtxqV+828yOKbcWZkIEOE6v+VexoPs
+	 bGjQDguPbVD8drbM8AKk83sDyB9OWdc8puhk38aAYS7ORRr4NW7MBZ7uH5iCg1B4uRxT/
+	 KMzanS4Txnbya+RcOvzP4px7PEN6htNTXitTip1cKM5caN0jfrOsjBUoBlS3reWdtL6Qv
+	 n+imNSdkUapXvsLPszARHJX10Jqm/0A3mW8XcDNI7rRYSx9wifgECdK8LW5oxv2B5kTh2
+	 hIdu0OhjUIWC1HGLlf5/dJC6WKiU+wk6EEdH+oIzGeZChavFXhopdI78cmSNFDfXvBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621624;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=4/SDqICA4+TNeVxbHHTm0J7OtbdvyM+ub2ei5zYYNr4=;
-	b=SVDwxuI2J1mGnGYiXuDhWoKfey37Ue3ePuh94D8qQ/aG0ECJ26j/tfs19CtlrBU4CvaF
-	 gcPEfYZHdL3E63TGpfZGs3GbRbnSyA1PjtdNFC5NzEKNyQN+Jwk7jtoChkrnmxjZ6wIMK
-	 g+/zvwCxUcJuKdPSgPojC54d5q5tScgvkXQ/89qoZsHXUGGKZqK4jzhfhZwc6BZ2ZhLdB
-	 yRZKY7al4T7yrH61n0LLreUmPcxSRlyg7DKQWzNyBhKLA2+PFUozIWMbC/SWP8bNwo9DH
-	 zo2G1gm4lYlWfJeXla3WO90O+MhZ5mKL5t98PUnl7P874/C8N49VMNoElCjhr7ePcbA==
+	bh=CfWyknUkhXpiiP+ghQ/LYEulZwYI75st95NsWok44uc=;
+	b=vXrxvGHOwnPpdI5fboAlO+valsP/dilw7baYDsetj5XVhIJ10RoZnlKs+gQs4LYfX8Di
+	 8T8D6M0X6nKeMbEk7QFwXgl2xDBMTay4/GzrfQsciF+2l7Fna4BMzXanlrQZ4TXq2wxDB
+	 jTPsk/9/g+iSpEHrlfT34zg3dX3uIe/DsbNdAEY3XRxlCOlijdJZRMrFEWQG9oUfBjn7a
+	 xHgqHDPYkZ3H9Q4PU1o9+rIOGCp2fnYxHjRoXPcpmjoro1zpmrK5eB3rD9+0VJnQojoJj
+	 C1HoL3s+j8qBPUKGoX6HxWiOlG4zPOlwxjq3j02TBMn+Kkcp+EQ4so7JnKLBDod+wGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvfZDm0C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdQlnXQk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24DCA606A32E;
-	Fri, 18 Dec 2026 19:20:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D370C60A2615;
+	Fri, 18 Dec 2026 19:20:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvfZDm0C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AAAC1F00AF0;
-	Fri, 18 Dec 2026 19:19:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdQlnXQk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DCE51F000D9;
+	Fri, 18 Dec 2026 19:20:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621601;
-	bh=4/SDqICA4+TNeVxbHHTm0J7OtbdvyM+ub2ei5zYYNr4=;
+	s=k20260515; t=1797621624;
+	bh=CfWyknUkhXpiiP+ghQ/LYEulZwYI75st95NsWok44uc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=gvfZDm0CReMrcLWoLbhBrlFqIR8rewc4hI/S1krWsi0x8jo4OdDlAS8k7kb/DqwD2
-	 JMTx6JnDDHOLjhiNZ8oSjFmu3tCAGYB0CiM9dlZbJUN1m+DAA+7n71OqvL04ea7Juo
-	 vjZZJEI5hzXm3dJMPxFJjF3jn3ZVA6Xh08LBkerr4w2l5JaC7d3Pc/YE54Dldi/Hxd
-	 gHYZVjsim8AglW6GMr12o08xB7oi3fVZFZQ0wYRjkhCaTdXn8dDDk0vTaZ1EcesGTC
-	 BrBNhiGQ5a6z6FrhJ7jOZbeQzr4wZhm6i+E/ZR1fYTdIm+QtVtWQS6+h6Gu4vH0A8n
-	 3KS3wXVF8yl7Q==
+	b=UdQlnXQkGQzDQkbGciiyQFmA5mB2V+3NZS4X7kiHHQo3Cwt7FJC08gtUr3ZQRIEgx
+	 zIuVsszXFr2nt9julTv2XlBJBrapbyOqMwZl3r3R5SOxBDXAFrgYRNnLe1/fMPs6Fm
+	 FOK6XcQ2BPwZljIzLpkaHvJoWJ8NFxTbD1ujsfGR3ClPB0hEhcfxbueNNnFP1bAdfx
+	 PlDJsF+lILrsIC3d3+VG51CnXKwkONzkaSKxSvFrvYonDUTy/77CWepNIwVPykg2jb
+	 7dqbm+gsi1sfUDZaZHYnziM2Hcx4M760Ba/bYgSIMIeXxWVk5QZR6gA46PW6TrfClG
+	 qZBcRV0oZKhqg==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:08 +0100
-Subject: [PATCH RFC 10/83] net/smc: don't take the socket lock when a pipe
- buffer is released
+Date: Fri, 18 Dec 2026 20:16:13 +0100
+Subject: [PATCH RFC 15/83] pipe: add fs/pipe.h header
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-10-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-15-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -69,219 +68,90 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  linux-unionfs@vger.kernel.org, linux-doc@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, linux-mm@kvack.org, 
  Jens Axboe <axboe@kernel.dk>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7395; i=brauner@kernel.org;
- h=from:subject:message-id; bh=D3/GvQ1tdbkzzgKbh8cThj7TeRU/gtyzIV3WDJlA350=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYatTct5oBR2qeOnwwyYpqxBe3vFoEriXk44s
- 2kxQnLGHZuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGrQAKCRCOsFbVPuyx
- Lcd6D/9hXy/MNwguExpoWC71ym+VOUcabiCDrc0xkF742B6sZ8rOtD8hRue+zcm2lPEBaLBzIw7
- 8UPQ1jaVALkLfjGJSfDZ2RfpoS+s/mJmwUrg51EbVTimChdjQu8bq5eKMB3O9dSfPDRL7tbMsFe
- 378cuy9+DJEjlAswsVURVgcBwHi9lErMGp4xPcQc3zR5iNrov68lyOH1xaUnd5YPthegjJsmhvf
- LaTlLYku/LMRxGX438KYyXwjxEY/XeVDuDd/eMzQ8UCTUqZMU3TsyTbLpfEfsqOgG2bVWy0cQYl
- mg9y2EARiRd1b5nPbbMD79a4Glsh3S0fzwXs51rXEu9QjsiS7I/0gbPPQPoCYRJ4QBRhunDt8Gb
- AggwGV4QaFZZaaAzpvX02KNaMZ57FF67ENLoRRAJqCu76X70fqJTU/Aap3KeUbDVDQUYuN6Dn0i
- 56w/gtgOpuBgKRJIfKzpG8z69g0Nag728gOPYa8fT0o128fs/nQLwcc2FdnxE6iRAJG7KPuujyI
- 9dRloxN41ufuS5oQuqa1iAjhYy6rWnaf2dxvi/nPco+rjEas4s6Y4hoBkHEBpKbE/JgFk8lmAop
- wuOpE1FTa7j4P4Jww3jjgJl8m8iB+WGgfDU9r8xsJW08CGuiVbs5CSVZyDC8I67oueyYEZ9Eo+Z
- OGUftnLnzMP0tAg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2032; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=p/C30fOuiT/yLzt2Dkj26yvhNtoMyY6NdxniK4wamb4=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYa2CO6Wr3v+bf1XlxqDcDvXedQ425UEZlE5o
+ EvtL2m+hQqJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGtgAKCRCOsFbVPuyx
+ LefTD/oCAs4dhLTs7c8B2VdsiXYxbWo4GUhnM93Xt2b7nIpsk2k3yJF8sBaeLGHYCEnFl4hGcA1
+ l6FCCJGrlHGWF9cPqSRb7/AGH3W5zvCOpgJM2ptctUW6MUFXFYQAnKwq5etpKLytn13RndJTgrR
+ UQmxTl/26LICUePLQGiLhWd6j/lxztEkqdF3Hyy/iCfmlCesxp6uh54qpoUCH3EgYvhULMbxx1Q
+ 4QJNZOpwKZYHVW8CuM/Rik1lvf+GZVYdD4zbzf9XWcszMcUGzUcVbHMZ2uffFJnTK0dxCBBNDFl
+ hBBfvj8571qUS7wHQT60wR70cDslQdWVjLTwZrBbTJfUf/xDf5dABtWSA3yxZVfjXQuM5vMMHXI
+ k9GCs8HeR3w8t5csrfN9/5/jvESGZTb0hJ36PRctqZrIbVIH4FuEW2EFqnDbgwgyKd2e6kvwem1
+ 32E8wnIG6kkLeS6HvMQ3AQWWHKdBVTzgyiQFtRmHqy1vaMJtDr0p4loP0hgKsM4uG4c8ksxqG8w
+ 7B7eUtiOAjTBZVO26C8Iu5fQTC+WVqZ7cEH8G7u3FZUWbTSYc2jBrNBv82LEsZuee/pEwkhOaXs
+ gSVEbXDvOOers/yCfLJj2f7LV9DD0qY98f28Di4lbJcBkDjkLeXX7MVUAQ3mQQ4P/HMuiJXLE9f
+ +sxsXEoe/2TEX1Q==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-splice() from an SMC socket into a pipe doesn't copy. smc_rx_splice()
-puts the pages of the receive buffer into the pipe and the consumer
-cursor is only updated once the pipe is done with them. This happens in
-smc_rx_pipe_buf_release() and we take the socket lock for it.
+Add a private header for the things that only fs/pipe.c and fs/splice.c
+share and move pipe_double_lock() there. It has no callers outside of
+fs/splice.c.
 
-A reader of the pipe calls ->release() with the pipe locked so it sleeps
-with the pipe locked for as long as someone else holds the socket lock
-(e.g., a send() that faults on its buffer). All other tasks that want
-the pipe have to wait as well:
+No functional changes.
 
-  __lock_sock+0x11a/0x240
-  lock_sock_nested+0xc1/0xf0
-  smc_rx_pipe_buf_release+0xb8/0x3e0
-  anon_pipe_read+0xa92/0x1040
-  vfs_read+0x7e5/0xb20
-  ksys_read+0x1b0/0x250
-
-No other ->release() of a pipe buffer sleeps. I noticed this one while
-making sure that nothing sleeps with the pipe locked because a later
-patch turns the pipe lock into a spinlock.
-
-So only drop the reference to the page in ->release() and defer the rest
-to a work item. smc_rx_pipe_buf_release() adds the buffer to a list in
-the connection and queues the work on smc_close_wq. The work takes the
-socket lock once and does for each buffer on the list what ->release()
-did before. If the connection is still there it marks them as released
-and moves the consumer cursor and conn->splice_pending over what was
-released in the order in which it was spliced. Otherwise it frees them.
-Then it wakes up a recv() that waits for the pipe.
-
-Each buffer in a pipe pins the socket as before and the work drops those
-references when it is done with the buffers. A queued work holds its own
-reference like close_work and abort_work do. So we keep the socket alive
-for as long as the work needs it. smc_exit() destroys smc_close_wq which
-waits for the work.
-
-Note that this changes when the peer is notified about the space. We
-update the cursor from the workqueue after the pipe was read and for all
-buffers that were released until then at once. A recv() that doesn't
-block returns -EAGAIN until then as it did while the data was still in
-the pipe.
-
-The selftests for splice() from a socket that are added in a later patch
-have a case for this. A send() on the socket waits for a page fault
-while another task reads the pipe. Without this patch the read() sleeps
-with the trace above until the page fault is resolved. With this patch
-it returns immediately. This was tested over the SMC loopback device
-with KASAN, lockdep and CONFIG_DEBUG_ATOMIC_SLEEP.
-
-Fixes: 9014db202cb7 ("smc: add support for splice()")
-Cc: stable@vger.kernel.org
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- net/smc/smc.h    |  5 ++++
- net/smc/smc_rx.c | 73 +++++++++++++++++++++++++++++++++++++++++++-------------
- 2 files changed, 61 insertions(+), 17 deletions(-)
+ fs/pipe.c                 | 1 +
+ fs/pipe.h                 | 9 +++++++++
+ fs/splice.c               | 1 +
+ include/linux/pipe_fs_i.h | 1 -
+ 4 files changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/net/smc/smc.h b/net/smc/smc.h
-index 53cc6f3ef389..c0f830fb510b 100644
---- a/net/smc/smc.h
-+++ b/net/smc/smc.h
-@@ -11,6 +11,7 @@
- #ifndef __SMC_H
- #define __SMC_H
+diff --git a/fs/pipe.c b/fs/pipe.c
+index ab00d4d822c7..87eb1bc4dd19 100644
+--- a/fs/pipe.c
++++ b/fs/pipe.c
+@@ -32,6 +32,7 @@
+ #include <asm/ioctls.h>
  
-+#include <linux/llist.h>
- #include <linux/socket.h>
- #include <linux/types.h>
- #include <linux/compiler.h> /* __aligned */
-@@ -271,6 +272,10 @@ struct smc_connection {
- 	struct list_head	splice_list;	/* the spliced bytes pending
- 						 * processing, oldest first
- 						 */
-+	struct llist_head	splice_bufs;	/* spliced bytes that the pipe
-+						 * is done with
-+						 */
-+	struct work_struct	splice_work;	/* process splice_bufs */
- #ifndef KERNEL_HAS_ATOMIC64
- 	spinlock_t		acurs_lock;	/* protect cursors */
- #endif
-diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
-index 788535872fb2..113240df96dc 100644
---- a/net/smc/smc_rx.c
-+++ b/net/smc/smc_rx.c
-@@ -110,6 +110,7 @@ struct smc_spd_priv {
- 	struct smc_sock *smc;
- 	size_t		 len;
- 	struct list_head list;		/* on conn->splice_list */
-+	struct llist_node node;		/* on conn->splice_bufs */
- 	bool		 released;	/* the pipe is done with it */
- };
+ #include "internal.h"
++#include "pipe.h"
  
-@@ -143,8 +144,9 @@ static bool smc_rx_consume_spliced(struct smc_sock *smc)
- }
- 
- /* The connection is freed and nothing is given back to the peer anymore. What
-- * the pipes have released is freed here, the rest when they release it. A
-- * connection that has spliced anything is freed with the socket lock held.
-+ * smc_rx_splice_work() has seen released is freed here, the rest when it gets
-+ * to it. A connection that has spliced anything is freed with the socket lock
-+ * held.
-  */
- void smc_rx_forget_spliced(struct smc_connection *conn)
- {
-@@ -162,31 +164,66 @@ void smc_rx_forget_spliced(struct smc_connection *conn)
- 	}
- }
- 
--static void smc_rx_pipe_buf_release(struct pipe_inode_info *pipe,
--				    struct pipe_buffer *buf)
-+/*
-+ * The pipe is done with the spliced data on conn->splice_bufs. Update the
-+ * consumer cursor so that the peer can reuse the space. That needs the socket
-+ * lock which smc_rx_pipe_buf_release() can't take.
-+ */
-+static void smc_rx_splice_work(struct work_struct *work)
- {
--	struct smc_spd_priv *priv = (struct smc_spd_priv *)buf->private;
--	struct smc_connection *conn = &priv->smc->conn;
--	struct smc_sock *smc = priv->smc;
-+	struct smc_connection *conn = container_of(work, struct smc_connection,
-+						   splice_work);
-+	struct smc_sock *smc = container_of(conn, struct smc_sock, conn);
-+	struct smc_spd_priv *priv, *next;
- 	struct sock *sk = &smc->sk;
--	bool wake;
-+	struct llist_node *bufs;
-+	unsigned int nr = 0;
-+	bool wake = false;
- 
--	lock_sock(sk);
--	if (conn->freed) {
--		/* Nothing goes back to the peer anymore so drop the entry. */
--		list_del_init(&priv->list);
--		release_sock(sk);
--		kfree(priv);
-+	bufs = llist_del_all(&conn->splice_bufs);
-+	if (!bufs)
- 		goto out;
+ /*
+  * New pipe buffers will be restricted to this size while the user is exceeding
+diff --git a/fs/pipe.h b/fs/pipe.h
+new file mode 100644
+index 000000000000..3035206c703f
+--- /dev/null
++++ b/fs/pipe.h
+@@ -0,0 +1,9 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _FS_PIPE_H
++#define _FS_PIPE_H
 +
-+	lock_sock(sk);
-+	llist_for_each_entry_safe(priv, next, bufs, node) {
-+		nr++;
-+		if (conn->freed) {
-+			/* Nothing goes back anymore so drop the entry. */
-+			list_del_init(&priv->list);
-+			kfree(priv);
-+		} else {
-+			priv->released = true;
-+		}
- 	}
--	priv->released = true;
--	wake = smc_rx_consume_spliced(smc);
-+	if (!conn->freed)
-+		wake = smc_rx_consume_spliced(smc);
- 	release_sock(sk);
- 	if (wake)
- 		smc_rx_wake_up(sk);
++#include <linux/pipe_fs_i.h>
 +
-+	while (nr--)
-+		sock_put(sk); /* sock_hold in smc_rx_splice() */
- out:
-+	sock_put(sk); /* sock_hold done by the task that queued splice_work */
-+}
++void pipe_double_lock(struct pipe_inode_info *, struct pipe_inode_info *);
 +
-+/*
-+ * A reader of the pipe calls this with the pipe locked. Taking the socket lock
-+ * here would keep all other tasks from the pipe for as long as the socket lock
-+ * is held so leave what needs it to smc_rx_splice_work().
-+ */
-+static void smc_rx_pipe_buf_release(struct pipe_inode_info *pipe,
-+				    struct pipe_buffer *buf)
-+{
-+	struct smc_spd_priv *priv = (struct smc_spd_priv *)buf->private;
-+	struct smc_connection *conn = &priv->smc->conn;
-+	struct sock *sk = &priv->smc->sk;
-+
- 	put_page(buf->page);
--	sock_put(sk);
-+	sock_hold(sk); /* sock_put in splice_work */
-+	llist_add(&priv->node, &conn->splice_bufs);
-+	if (!queue_work(smc_close_wq, &conn->splice_work))
-+		sock_put(sk);
- }
++#endif /* _FS_PIPE_H */
+diff --git a/fs/splice.c b/fs/splice.c
+index fd21231193f1..455c4e33ae82 100644
+--- a/fs/splice.c
++++ b/fs/splice.c
+@@ -38,6 +38,7 @@
+ #include <linux/sched/signal.h>
  
- static bool smc_rx_pipe_buf_get(struct pipe_inode_info *pipe,
-@@ -626,5 +663,7 @@ void smc_rx_init(struct smc_sock *smc)
- {
- 	smc->sk.sk_data_ready = smc_rx_wake_up;
- 	atomic_set(&smc->conn.splice_pending, 0);
-+	init_llist_head(&smc->conn.splice_bufs);
-+	INIT_WORK(&smc->conn.splice_work, smc_rx_splice_work);
- 	smc->conn.urg_state = SMC_URG_READ;
- }
+ #include "internal.h"
++#include "pipe.h"
+ 
+ /*
+  * Splice doesn't support FMODE_NOWAIT. Since pipes may set this flag to
+diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
+index e56d8f264c15..3619f650d1b9 100644
+--- a/include/linux/pipe_fs_i.h
++++ b/include/linux/pipe_fs_i.h
+@@ -315,7 +315,6 @@ static inline int pipe_buf_confirm(struct pipe_inode_info *pipe,
+ /* Pipe lock and unlock operations */
+ void pipe_lock(struct pipe_inode_info *);
+ void pipe_unlock(struct pipe_inode_info *);
+-void pipe_double_lock(struct pipe_inode_info *, struct pipe_inode_info *);
+ 
+ /* Wait for a pipe to be readable/writable while dropping the pipe lock */
+ void pipe_wait_readable(struct pipe_inode_info *);
 
 -- 
 2.53.0
