@@ -1,98 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604354;
-	b=iR5jDqIdbkaaFO6OCDeaiXA1CbR83kiX+LdEamfxzaJnHOpSCI194JvAIHYin/a8SCBS
-	 jqVV6ovFM5FYuxCBOjyi09R6zm0dQJHSlFvZXRm6dkRZYLWqMVtfdes61pjD9P6mo7pL0
-	 n338Buzrt/q5yFapb0n67OFfRQ2rZGRqXYUnPiEubHxtIFSVZ/IeFOvVF1H7pVjCEgCya
-	 n04+FDQ/q9qKmn5jxFIi1L8t20Ly0bxv1x5e1BwqcEdXHoECElhbJiaCfGezjQwYW29cW
-	 IMdCda/ClvbMnSe9Tt54iJB5aa8DP3vprEJMUT6k9406tWNiG00hUnJUY21eeib27oQ==
+	t=1797604469;
+	b=ROSjQ/yzQ+PbC870Vixh7k73khLBhEwQc7TshvVCich0hdPqNJQRrk4C9YpIRygfiaST
+	 wsrygKjrob+/PY+8teEv1OQXNCOUBLHjblfykgYD1e6d4Yz3GorCMqjQk+/dyxTd4NwLc
+	 /kYSC62tdqTAKYKXXWBMG1VpX9dz5lzqMN3P4xw/ZJgUV493mJhJgPqXQwXyqR747GaNw
+	 2BilgOOeSBquSRIMgRWhBTlDzp6LX71so/I8hqbqA6FOWNVDognLdbzIhNz44STIE8L1m
+	 ipG+UC3vuutBMlxfRhy7oxjwOG9cnh1VFh7bAUDZ7i2KsT/vEb9kc4E1MmEgAqQ/f0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604354;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=sfOcZFVLZ3St8NHty6+rPmsrmrRWzV96qru7GmVf6XQ=;
-	b=SERtyR2fV/j5ADPqpG0WxYNBb81o+V2SkNMBMG5Jq1CtP4I6An1fsSV9wmD0kOI1FNnE
-	 /eio/53X10NNiYvgwxv8P/Zw0mMvpNgRy2c6++RX30xPhi1g38z9aWv6dRpgX57M8nAea
-	 hy17PddoA6OqIuLAfa6l8UI/FQHoSnKUsKCgnVdA6JhG8j9E4vSaOXbJlIVRUWBfnaHr1
-	 LAr7+y+ffnh0lIszWZ1NawDyHrDyU8s9mbLhU8PFNbxDuJGjoEpClot0byEUrH42okjR6
-	 qciWg1AjHI5eApd0EGE0+drkWZwnqtjUDGTfuefmF5CNVoelSnxaMfRGJrags2HD3QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797604469;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=eS3uadrCRfSSg8mD2OA6p7lMrcHQvf5ERPmgWXaKr3U=;
+	b=GbLhx9ALYSzmNuKIp0ZbobjkMMnKn3xlKl0D93y1rRPw0IKBtAtPXahbRjBLSKWekk76
+	 xelOOQZljyE8zg9htBhBTQ1T1snKi2vmES0k82B81tISfNNuo22/70A4WzTeS9CSnHrFJ
+	 +NIj8++e2veLjU91wGz9IdmHOz4AH20Epaxi1mx3Vr5t0nJH8wWZlZmmmTg5mL6ZoZhFe
+	 KpxBhBrMCc3QrT9cAS4QMxtPAqzQrO0HEgFtelUlVO/ZjqCZA/ZeY3tQZsYsZjXtHs+b2
+	 1jrEs/psPyfdVWkdR04OH8Xjw8CL3JD9INEaHZ5+BztcWp5EAvd0zld0uDZI0RMOBOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HXRBEyP3;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFKEtmII;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60835606A331
-	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 14:32:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60835606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6909D606A33A;
+	Fri, 18 Dec 2026 14:34:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HXRBEyP3
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ec69f21c42so1288042f8f.2
-        for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 06:32:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797604352; x=1798209152; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=sfOcZFVLZ3St8NHty6+rPmsrmrRWzV96qru7GmVf6XQ=;
-        b=HXRBEyP3oShO+i0HIcmV9C8Tt4U2Wp4BjOYLWBrgK5+mvZCN4gMjRL8hgNrSR137WL
-         t6lkmxkwfLxX182BqFgAYFdJ4+OFtn4aUCHqNHaDOy3fKW0QCyX+zK2R0J4FH+XuM/FP
-         P0P9ueHjwnnjvPVVtXy+dYomqJvCW1LYoB4imvaa0lmvZu+4N53vMaL3m1+2AcN5aOCw
-         Ecd+NzE+AYdvzU4eLJqKaRkdL4w+HLi6ahvKMsUTETqYYTumP1aZa8MpCOxz6jYErm7l
-         CFT+XBbonMd+OgBtDZFzQjotw9JQ15vUTDe/wPEL34V3k7h3L2AepeEc6JI737X3BycF
-         h9OA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797604352; x=1798209152;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sfOcZFVLZ3St8NHty6+rPmsrmrRWzV96qru7GmVf6XQ=;
-        b=k5mZ8Y//bgQp5UYiQShyVI8Afd9sNZQUFpyswEEv/G94ANnJtKR9v8ULWlUK4CEQrz
-         THsja3CMB3ORroOPsohG/sLuKvoxOW4ha+EQbMrm86ZDdmV8tJ8I/CVA0PbuMkvnoK7v
-         lpylvs9kWYz9oaOnAm7MpCQRfR10FGtdEAfBYOgLzv+GSFURp6d/fpKzeTVefUneRR2P
-         MZEyaI2gUpEmUTAFQNUvLhThxIdTqA1xKrpiTg1PuBsf3Yo6jm9zYTJLAtseSwh1Jq5J
-         aNtV8VWzWoKLKO11cDEmRz8OOme+72uLDDJgNroZ/9zvWXozhqgJTBRKuypO8oBerqbE
-         T2yQ==
-X-Forwarded-Encrypted: i=1; AL+hErE/1QfT8QJCJH1t0qdOA24kMzdZmBy2qTCxBkyZbyP1paXlDxNfgHyrvqFqyFwDj0jWAgp4Tes816LX7kjY@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZRt3Pm+7yWMvNELAOYFbCktNJR6UIl2/TV7kAN72zqybZbcgU
-	Nzxuc9Ru0k+IscNtVxAmok23D6KZ4kwhrtMxG418JZoVMctg9FgqVpVzMt93xrKUVkrW
-X-Gm-Gg: AZFdTZfiah+J9g77YfBnDI08PQ/lZQbO6tKNBiGnC2MK2Raka1m6nbj0W5O680/o99V
-	vyAcWnQj2g1d11LMxncjzRTU+ktXMQTxFxMazxPCyinKIs/2QZ2Gz2JdNY5rq39O0kNSJ3IldkX
-	3b8GwszrRc0OwoAKHtM87C3tadDx2YrDXQFFi8ZZYnXNUgEhoX5/AtIMuG0x7D7TBxh1u9qAGAG
-	DX4SFTJFb98AtsebALYfKMi2KmGaqHaJPmvKcy2USwF9OXT1VVUpr170cvupeMyFZ6/jtP9iFbx
-	cV9NNKW+Us213WbSS1XuhDV58mX0CqZD0mY631u2XqBOWKjqZ+PaMxEajy67NCb5+2YLT43jw7/
-	hF060/L+qazHqJcfQnWjwqkqxogSdpYNdybUIaO6NhaCP4s4poHM4IbTZM/8PzX159cQJtnhGLU
-	7870RALDiSgHu/ZwDL0ZHBbkVOlAEkYjJyxK6m0ngslFA5gE92BCkj/QtV3WmFkaDm19xucy1Ar
-	6uvcB4DScvVPhKfi3AEbrcWdz4bw1zqIdyxvJZ2UbwxX6649FOzvXGRDrv+3qzaz1qvZGlThH7U
-	fzObUwjbGcTTXVfDH0PHZk91/EXKUG9ChGA2IELlRusDhRS5A9aT8KEWNmMdlgJEz58wglQYboY
-	iK4TxDoWydZs7PzlmFx4a/YAFmmyfKQ==
-X-Received: by 2002:a5d:5c81:0:b0:4ec:e142:bbb3 with SMTP id ffacd0b85a97d-4ece142bc5emr5990100f8f.4.1797604350573;
-        Fri, 18 Dec 2026 06:32:30 -0800 (PST)
-Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com. [80.187.74.49])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e616sm21465285f8f.14.2026.12.18.06.32.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:32:30 -0800 (PST)
-Message-ID: <94d1fa3b92a60cdb317efd610935d81845ff3bd4.camel@amutable.com>
-Subject: Re: [PATCH] ovl: check ownership before changing system.* xattrs
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>
-Cc: Christian Brauner <brauner@kernel.org>, linux-unionfs@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, 
-	stable@vger.kernel.org
-Date: Fri, 18 Dec 2026 15:32:28 +0100
-In-Reply-To: <20261218112032.4010454-1-amir73il@gmail.com>
-References: <20261218112032.4010454-1-amir73il@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFKEtmII
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E11D01F000DB;
+	Fri, 18 Dec 2026 14:34:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797604469;
+	bh=eS3uadrCRfSSg8mD2OA6p7lMrcHQvf5ERPmgWXaKr3U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JFKEtmIIutCZvl9wbiHQLhRt6IkPuvyCwl0gq8Tgth8INWF0dLBHthNcmwsVOpTlr
+	 vPLXCV386qQb73R0hsiycz16cWhJeezcm0zaTdTY1nML2cekpUD6wrgxhWVpTgh3ZF
+	 SXlJlI8IgU7vcN4ydwOrqUfMQ7pwpHI/6wzeJioSmHF4N+5XbPtUI/ZOWnMqP2Cw7C
+	 KWQLMfEumqs5ZCGHP/12jXVogUCFcPi7ascvO6qke7DpM7Msj68yHOHAmJ06qPlrgk
+	 3CH7RVcxjk9dNaCnAyK1fzX9TGloWMPSe9DZDz76AlFpHLo+Brg0qZo8sAHJRzVcxp
+	 tk9W2bZZsErQQ==
+Date: Fri, 18 Dec 2026 14:34:18 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org, 
+	vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
+	rppt@kernel.org, mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
+	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
+	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
+	memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev, 
+	emil@etsalapatis.com, brauner@kernel.org, jack@suse.cz, adobriyan@gmail.com, 
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org
+Subject: Re: [PATCH v2 2/5] mm/vma: return distinct error codes from
+ vma_start_read()
+Message-ID: <ayVAhBV89BlkkKf1@gremlin>
+References: <20261217155756.3506853-1-surenb@google.com>
+ <20261217155756.3506853-3-surenb@google.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -102,101 +66,302 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217155756.3506853-3-surenb@google.com>
 
-On Fri, 2026-12-18 at 12:20 +0100, Amir Goldstein wrote:
-> From: Chris Mason <mason@kernel.org>
->=20
-> A missing permission check for system.* xattrs can let a task copy up
-> files that it doesn't own, and change xattrs that the upper fs
-> reserves
-> for the owner.
->=20
-> overlayfs works on the layers with the mounter's creds, so it has to
-> check the caller on the overlay inode first. But xattr_permission()
-> leaves system.* names to the filesystem, and only the POSIX ACLs get
-> a
-> check, in ovl_set_acl(). ovl_other_xattr_set() passes the rest on:
->=20
+On Thu, Dec 17, 2026 at 07:57:53AM -0800, Suren Baghdasaryan wrote:
+> vma_start_read() takes a VMA pointer and returns that same pointer on
+> success, while reporting failure in two ways: ERR_PTR(-EAGAIN) if the VMA
+> got detached, in which case the lookup should be repeated, and NULL for
+> everything else. The latter lumps together a write-locked VMA, which is
+> worth waiting for by taking the mmap lock, and a vm_refcnt overflow,
+> which is not going to go away by retrying.
+>
+> Change vma_start_read() to return an int instead of a VMA pointer: 0 on
+> success and a distinct negative error code for each failure:
+>
+>   -EAGAIN     the VMA got detached, repeat the lookup;
+>   -EBUSY      the VMA is, or appears to be, write-locked;
+>   -EOVERFLOW  the VMA has too many readers.
+>
+> Use -EOVERFLOW for the vm_refcnt overflow reported by lock_next_vma() too
+> and update its users in fs/proc/task_mmu.c accordingly.
+>
+> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
 
-Hi Amir,
+Very nice and LGTM so:
 
-> =C2=A0=C2=A0=C2=A0 vfs_setxattr()
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 xattr_permission()=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0 0 for system.*
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ovl_other_xattr_set()
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ovl_xattr_set()
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ovl_copy_up()=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 as the mounter
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ovl_do_setxattr()=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0 as the mounter
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 f2fs_x=
-attr_advise_set()
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 inode_owner_or_capable()=C2=A0=C2=A0=C2=A0 tests the mounter
->=20
-> The copy up stays even if the upper fs doesn't support the name.
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-nit: Isn't this something we want to fix too? For example, by doing
-probing via vfs_getxattr() before going with ovl_copy_up().
-
-We already have "if (!value && !upperdentry) {" case in ovl_xattr_set()
-to fail early with ENODATA (I guess for this :-)), right? We can catch
-EOPNOTSUPP the same way to avoid useless copy up, no?
-
->=20
-> The fix used here is to require the owner or CAP_FOWNER on the
-> overlay
-> inode first, as ovl_set_acl() does.
->=20
-> Other tasks can no longer set or remove these xattrs on a fuse or
-> NTFS
-> upper fs. Where their calls failed with EOPNOTSUPP, ENODATA or
-> EOVERFLOW, they now fail with EPERM.
->=20
-> Fixes: 1175b6b8d963 ("ovl: do operations on underlying file system in
-> mounter's context")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: Amir Goldstein <amir73il@gmail.com>
 > ---
-> =C2=A0fs/overlayfs/xattrs.c | 8 ++++++++
-> =C2=A01 file changed, 8 insertions(+)
->=20
-> diff --git a/fs/overlayfs/xattrs.c b/fs/overlayfs/xattrs.c
-> index acc54f6138ef5..8f3d3f51fbeeb 100644
-> --- a/fs/overlayfs/xattrs.c
-> +++ b/fs/overlayfs/xattrs.c
-> @@ -222,6 +222,14 @@ static int ovl_other_xattr_set(const struct
-> xattr_handler *handler,
-> =C2=A0			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 const char *name, const voi=
-d *value,
-> =C2=A0			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 size_t size, int flags)
-> =C2=A0{
-> +	/*
-> +	 * The VFS leaves system.* to the filesystem, and the real
-> filesystem
-> +	 * only gets to check the mounter's creds.
-> +	 */
-> +	if (strncmp(name, XATTR_SYSTEM_PREFIX,
-> XATTR_SYSTEM_PREFIX_LEN) =3D=3D 0 &&
-> +	=C2=A0=C2=A0=C2=A0 !inode_owner_or_capable(idmap, inode))
-> +		return -EPERM;
+>  Documentation/mm/process_addrs.rst |  8 +++--
+>  fs/proc/task_mmu.c                 |  4 +--
+>  include/linux/mmap_lock.h          | 19 ++++------
+>  mm/mmap_lock.c                     | 56 ++++++++++++++++++++----------
+>  4 files changed, 50 insertions(+), 37 deletions(-)
+>
+> diff --git a/Documentation/mm/process_addrs.rst b/Documentation/mm/process_addrs.rst
+> index 04b649818cc1..e62924d0d437 100644
+> --- a/Documentation/mm/process_addrs.rst
+> +++ b/Documentation/mm/process_addrs.rst
+> @@ -801,9 +801,11 @@ reference counter and sequence numbers belonging to the containing
+>  :c:struct:`!struct mm_struct` and the VMA.
+>
+>  Read locks are acquired via :c:func:`!vma_start_read`, which is an optimistic
+> -operation, i.e. it tries to acquire a read lock but returns false if it is
+> -unable to do so. At the end of the read operation, :c:func:`!vma_end_read` is
+> -called to release the VMA read lock.
+> +operation, i.e. it tries to acquire a read lock, returning 0 on success or a
+> +negative error code if it is unable to do so: ``-EAGAIN`` if the VMA got
+> +detached and the lookup should be repeated, ``-EBUSY`` if the VMA is
+> +write-locked, or ``-EOVERFLOW`` if there are too many readers. At the end of the
+> +read operation, :c:func:`!vma_end_read` is called to release the VMA read lock.
+>
+>  Invoking :c:func:`!vma_start_read` requires that :c:func:`!rcu_read_lock` has
+>  been called first, establishing that we are in an RCU critical section upon VMA
+> diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
+> index 1a3e04c4fd78..c7394f80157e 100644
+> --- a/fs/proc/task_mmu.c
+> +++ b/fs/proc/task_mmu.c
+> @@ -219,7 +219,7 @@ static struct vm_area_struct *proc_get_vma(struct seq_file *m, loff_t *ppos)
+>  	/* Store previous position to be able to restart if needed */
+>  	priv->last_pos = *ppos;
+>  	if (IS_ERR(vma)) {
+> -		if (PTR_ERR(vma) == -EAGAIN && fallback_to_mmap_lock(priv, *ppos))
+> +		if (PTR_ERR(vma) == -EOVERFLOW && fallback_to_mmap_lock(priv, *ppos))
+>  			goto retry;
+>
+>  		/* Advance to avoid spurious buggy seq warning in dmesg */
+> @@ -541,7 +541,7 @@ static struct vm_area_struct *query_vma_find_by_addr(struct proc_maps_locking_ct
+>  		return vma;
+>  	}
+>
+> -	if (PTR_ERR(vma) == -EAGAIN) {
+> +	if (PTR_ERR(vma) == -EOVERFLOW) {
+>  		/* Fallback to mmap_lock on vma->vm_refcnt overflow */
+>  		mmap_read_lock(mm);
+>  		vma = find_vma(mm, addr);
+> diff --git a/include/linux/mmap_lock.h b/include/linux/mmap_lock.h
+> index bada7a03ddf4..e42f391a8ab7 100644
+> --- a/include/linux/mmap_lock.h
+> +++ b/include/linux/mmap_lock.h
+> @@ -246,6 +246,8 @@ static inline void vma_refcount_put(struct vm_area_struct *vma)
+>   * VMA can't be detached while we are holding mmap lock, therefore in practice this
+>   * function can fail only when there are so many readers that vm_refcnt overflows.
+>   * The failure case is very unlikely and is already annotated as such internally.
+> + *
+> + * Returns true if the vma is now read-locked, false on vm_refcnt overflow.
+>   */
+>  static inline bool vma_start_read_locked_nested(struct vm_area_struct *vma, int subclass)
+>  {
+> @@ -260,17 +262,7 @@ static inline bool vma_start_read_locked_nested(struct vm_area_struct *vma, int
+>  	return true;
+>  }
+>
+> -/*
+> - * Use only while holding mmap read lock which guarantees that vma lock is not
+> - * contended (nobody can concurrently write-lock the vma). vma_start_read() need
+> - * not be used in such cases, as the mmap lock already excludes VMA writers so
+> - * its sequence number checks are redundant.
+> - * This functionality is used to obtain vma read lock and drop the mmap read lock.
+> - *
+> - * VMA can't be detached while we are holding mmap lock, therefore in practice this
+> - * function can fail only when there are so many readers that vm_refcnt overflows.
+> - * The failure case is very unlikely and is already annotated as such internally.
+> - */
+> +/* See vma_start_read_locked_nested(). */
+>  static inline bool vma_start_read_locked(struct vm_area_struct *vma)
+>  {
+>  	return vma_start_read_locked_nested(vma, 0);
+> @@ -551,8 +543,9 @@ static inline void vma_rcu_iter_init(struct vma_rcu_iter *rvmi,
+>   * Locks next vma pointed by the iterator. Confirms the locked vma has not
+>   * been modified and will retry under mmap_lock protection if modification
+>   * was detected. Should be called from read RCU section.
+> - * Returns either a valid locked VMA, NULL if no more VMAs or -EINTR if the
+> - * process was interrupted.
+> + * Returns either a valid locked VMA, NULL if no more VMAs, -EINTR if the
+> + * process was interrupted or -EOVERFLOW if the VMA has too many readers, in
+> + * which case the caller may fall back to using the mmap lock.
+>   */
+>  struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+>  				     unsigned long from_addr);
+> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+> index e2651ebfd689..785ebd909c18 100644
+> --- a/mm/mmap_lock.c
+> +++ b/mm/mmap_lock.c
+> @@ -217,13 +217,19 @@ static bool vma_seqcount_is_write_locked(unsigned int vma_seq, unsigned int mm_s
+>   * using mmap_lock. The function should never yield false unlocked result.
+>   * False locked result is possible if vma gets reused and attached to a
+>   * different mm before we lock it.
+> - * Returns the vma on success, NULL on failure to lock and EAGAIN if vma got
+> - * detached.
+> + *
+> + * Returns 0 on success (the vma is now read-locked), otherwise one of:
+> + *
+> + * -EAGAIN    - The vma got detached from under us. The caller should repeat
+> + *              the lookup, it will find a different vma or none at all.
+> + * -EBUSY     - The vma is write-locked. The caller may wait for the writer
+> + *              by taking the mmap lock.
+> + * -EOVERFLOW - There are too many readers. The caller may use the mmap lock
+> + *              instead.
+>   *
+>   * The RCU read lock must be held by the caller.
+>   */
+> -static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+> -					     struct vm_area_struct *vma)
+> +static int vma_start_read(struct mm_struct *mm, struct vm_area_struct *vma)
 
-just in case: For XATTR_SECURITY_PREFIX we just want to rely on
-security_inode_setxattr(), right?
+Nice :)
 
-Despite these 2 questions this LGTM. Please feel free to add:
-
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
-
-Kind regards,
-Alex
-
+>  {
+>  	unsigned int vma_seq;
+>  	unsigned int mm_seq;
+> @@ -241,7 +247,7 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  	vma_seq = READ_ONCE(vma->vm_lock_seq);
+>  	mm_seq = READ_ONCE(mm->mm_lock_seq.sequence);
+>  	if (vma_seqcount_is_write_locked(vma_seq, mm_seq))
+> -		return NULL;
+> +		return -EBUSY;
+>
+>  	/*
+>  	 * If VM_REFCNT_EXCLUDE_READERS_FLAG is set,
+> @@ -253,8 +259,14 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  	 */
+>  	if (unlikely(!__refcount_inc_not_zero_limited_acquire(&vma->vm_refcnt, &oldcnt,
+>  							      VM_REFCNT_LIMIT))) {
+> -		/* return EAGAIN if vma got detached from under us */
+> -		return oldcnt ? NULL : ERR_PTR(-EAGAIN);
+> +		/* The vma got detached from under us. */
+> +		if (!oldcnt)
+> +			return -EAGAIN;
+> +		/* A writer is excluding readers. */
+> +		if (oldcnt & VM_REFCNT_EXCLUDE_READERS_FLAG)
+> +			return -EBUSY;
+> +		/* Too many readers. */
+> +		return -EOVERFLOW;
+>  	}
+>
+>  	__vma_lockdep_acquire_read(vma);
+> @@ -284,10 +296,10 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  	mm_seq = raw_read_seqcount(&mm->mm_lock_seq);
+>  	if (unlikely(vma_seqcount_is_write_locked(vma_seq, mm_seq))) {
+>  		vma_refcount_put(vma);
+> -		return NULL;
+> +		return -EBUSY;
+>  	}
+>
+> -	return vma;
+> +	return 0;
+>  err_unstable:
+>  	/*
+>  	 * If vma got attached to another mm from under us, that mm is not
+> @@ -301,7 +313,7 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  	vma_refcount_put(vma);
+>  	mmdrop_async(other_mm);
+>
+> -	return NULL;
+> +	return -EBUSY;
+>  }
+>
+>  /*
+> @@ -314,6 +326,7 @@ struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
+>  {
+>  	MA_STATE(mas, &mm->mm_mt, address, address);
+>  	struct vm_area_struct *vma;
+> +	int err;
+>
+>  	if (!IS_ENABLED(CONFIG_MMU))
+>  		return NULL;
+> @@ -322,19 +335,22 @@ struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
+>  	rcu_read_lock();
+>  	vma = mas_walk(&mas);
+>  	if (vma)
+> -		vma = vma_start_read(mm, vma);
+> +		err = vma_start_read(mm, vma);
+>  	rcu_read_unlock();
+>
+> -	if (IS_ERR_OR_NULL(vma)) {
+> +	if (!vma)
+> +		goto inval;
 > +
-> =C2=A0	return ovl_xattr_set(dentry, inode, name, value, size,
-> flags);
-> =C2=A0}
-> =C2=A0
+> +	if (err) {
+>  		/* Check if the VMA got isolated after we found it */
+> -		if (PTR_ERR(vma) == -EAGAIN) {
+> +		if (err == -EAGAIN) {
+
+So much nicer :)
+
+>  			count_vm_vma_lock_event(VMA_LOCK_MISS);
+>  			/* The area was replaced with another one */
+>  			mas_set(&mas, address);
+>  			goto retry;
+>  		}
+>
+> -		/* No VMA at this address, or we failed to lock it */
+> +		/* Failed to lock the VMA */
+>  		goto inval;
+>  	}
+>
+> @@ -410,7 +426,7 @@ static struct vm_area_struct *lock_next_vma_under_mmap_lock(struct mm_struct *mm
+>  	if (vma) {
+>  		/* Very unlikely vma->vm_refcnt overflow case */
+>  		if (unlikely(!vma_start_read_locked(vma)))
+> -			vma = ERR_PTR(-EAGAIN);
+> +			vma = ERR_PTR(-EOVERFLOW);
+
+It's be nice to fix up this function too but maybe can be a follow-up.
+
+>  	}
+>
+>  	mmap_read_unlock(mm);
+> @@ -448,6 +464,7 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+>  	struct mm_struct *mm = rvmi->mm;
+>  	struct vma_iterator *vmi = rvmi->vmi;
+>  	struct vm_area_struct *vma;
+> +	int err;
+>
+>  	RCU_LOCKDEP_WARN(!rcu_read_lock_held(), "no rcu read lock held");
+>  retry:
+> @@ -465,19 +482,20 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+>  		goto fallback;
+>  	}
+>
+> -	vma = vma_start_read(mm, vma);
+> -	if (IS_ERR_OR_NULL(vma)) {
+> +	err = vma_start_read(mm, vma);
+> +	if (err) {
+>  		/*
+>  		 * Retry immediately if the vma gets detached from under us.
+>  		 * Infinite loop should not happen because the vma we find will
+>  		 * have to be constantly knocked out from under us.
+>  		 */
+> -		if (PTR_ERR(vma) == -EAGAIN) {
+> +		if (err == -EAGAIN) {
+>  			/* reset to search from the last address */
+>  			vma_iter_set(vmi, from_addr);
+>  			goto retry;
+>  		}
+>
+> +		vma = NULL;
+>  		goto fallback;
+>  	}
+>
+> @@ -499,7 +517,7 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+>
+>  fallback:
+>  	rcu_read_unlock();
+> -	if (!IS_ERR_OR_NULL(vma))
+> +	if (vma)
+>  		vma_end_read(vma);
+
+All very nice :)
+
+>  	vma = lock_next_vma_under_mmap_lock(mm, vmi, from_addr);
+>  	rcu_read_lock();
+> --
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+>
+
+--
+Cheers, Lorenzo
