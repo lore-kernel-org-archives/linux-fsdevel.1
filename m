@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598227;
-	b=DH1bDZWus7J2e4AIOuEumHyCnvGhCyWMlP4m0IpFFrRI0bWvNlCfB3CYGpvQPS8Jckh6
-	 2A+3rPVf0EhYGDReAURzK6B5Ko0WnO9utCz3p8Kgld2M1BmJFTRnVr1ky4BkmtZJpjM2l
-	 kKkOC0s3IROLZOAM/qkm4h65BENaOrZTarghT/cLtBftF3mI7QoXi3AJxD97Qf0ZVjeIR
-	 r5sayFnQv61SJPAxDrpowkHZeFAUbH4d6ngUhZhHVjN3pU7EN1Q+myQ5ccuDOx3Hq0Drw
-	 9MC7IrDE59QIG5KwjlOA/Ls40j8TMoU/liTP0BbBDHKyrEW5lmurAs5RQe8SdDcTQoA==
+	t=1797598418;
+	b=oPKaW++Y/gTrnALF166W9VYJixUBnJ4Wqa150PyLzWaZk6KTBBjYbhZX/iE661QEqiVM
+	 vBn79eDDx0J/CmRNoT80C8f9G8ZBCBFsHg0NwLa2f0RlU/nCe4ccuyiVdqroi8IUZwYtH
+	 NNzxpdtmQBYcMnU3q/wO3c3lTGDjJTV0XjyaOOHkPfo/WaqwJxGYhwPuXM3CRqj7Ao6VV
+	 n47ptJefUbaH0wIJREl63YmfL7GJOK179C0ID434kcDOUIkEJx09sKZaXY5qne6BqOo4O
+	 omz+MLMcYzheFRzOCkJi4J+mMDau9cNPfWqNrTLgnwYE85Pz19v0w1y3aJTBJNCbB4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598227;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=A+s7+q8DqlemqrSdpt34yBxGQQuHdqsqe8rLf7HZiLo=;
-	b=wH1UpErM7QRpDO0FtFk1r/LtItPQLl5mVHe8xoQmQ5RGSpXR7YGHFoU8IfVr1BNlseoh
-	 AnIWqUajwXj1OcYwhS8CZ3G7fLpgvoKz77zEOhLgGgS4XPoD+NzQpI8SGh3v2nwLCSRx0
-	 eo9bQAdwFGFog9HRy8DJfuXU1SsL9Ox9xtbqzK/q7yPTrYjpgWntmMGiUpSPnRk768jcW
-	 6Wt50n/iOiOFzXyCPtyAC8j9QG/jywMWzUH4GxqSSJOIq0wNg3Nv7/nNWlvPFamMDLimf
-	 9eJjpp7xcGqtEJyFViahkjkCoCXmwKkjE50iDeSvLtBeyUOyc8S+q/q5JTFphO5JztQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598418;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=FnyBgL22vJMt1yEnKxwOcuXitFKl3mTECzrIbN9LY8I=;
+	b=XofExBpykw91lnRVnU5TnYL31qoFENLJOUq+DnhEiJqb2yM8vOzZTZJUWrAeOs2gvr1m
+	 +D2+b52EhYnu6T6o2yj12ew0fVC0xrJ/KUcxede9KjP35U1ZPq9t0GqqW+ZmSqmY8hJUQ
+	 GzSMIzzeQLvMiP3a3gMbLt3yc+HLZMHnPZb688PmqhtdTIJ4UEjmj8q/rT1FnWgqjl5Jn
+	 srkQc+W38+BOMVzzNLBkqeQSZp9jInSwtFtuY2WOFUSkI6TMZCEEhU9U3aKJ+0Alb5q9d
+	 fxCKYrRkpC0rAJTDHUXFMZWi2ILj+N/jZD8wSTAFajfwCWIo0ftgcJrA/0K5Uu5acVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIVlsbKR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouPH2f00;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F9A606A6B2;
-	Fri, 18 Dec 2026 12:50:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B95860A2614;
+	Fri, 18 Dec 2026 12:53:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIVlsbKR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 411ED1F000D9;
-	Fri, 18 Dec 2026 12:50:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouPH2f00
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 705111F000DA;
+	Fri, 18 Dec 2026 12:53:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598226;
-	bh=A+s7+q8DqlemqrSdpt34yBxGQQuHdqsqe8rLf7HZiLo=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=BIVlsbKRK654dpW7aTCoO1OvMjUa3Wr1W8a/FSs7W0hTVABLNi8/1KLWMeGd0CHIX
-	 16WrVAYJm5A7UDjq90sU817XNr7MQ1+G7nchKuz7WuxSwvMhmPl/GnVBnM3P1Np5mA
-	 1Haa6lG4AVfnsN/b3beriyk0irTtnCRqhqgRNhSS/AnP3D9YhxiQaPyVsDrAvUFslA
-	 8qqMlTBmmRD5gdK2dC99qYjyo12AbuAinN2za+wauVD8S+Wv4gsVMchKdVt6oRBBCl
-	 FFdoYhU05PUMqODk4Jc8fB/UpYlAY3TR4bQQ9aQZx7sXKHeFb/rUpOaATxcW+SXHk4
-	 r1k+9SXyNm1Lw==
-From: Christian Brauner <brauner@kernel.org>
-To: Al Viro <viro@zeniv.linux.org.uk>, linux-fsdevel@vger.kernel.org, 
- Usama Arif <usama.arif@linux.dev>
-Cc: jack@suse.cz, linux-kernel@vger.kernel.org, avagin@google.com, 
- adobriyan@gmail.com, riel@surriel.com, shakeel.butt@linux.dev, 
- kernel-team@meta.com, rkeilty@meta.com, atish.patra@linux.dev, 
- dgreid@meta.com
-In-Reply-To: <20261218000658.573422-1-usama.arif@linux.dev>
-References: <20261218000658.573422-1-usama.arif@linux.dev>
-Subject: Re: [PATCH] seq_file: hoist the buffer pointer out of the
- seq_put_hex_ll() loop
-Message-Id: <20261218-bewohnbar-anmeldung-fachwelt-5379fa20695f@brauner>
-Date: Fri, 18 Dec 2026 13:50:22 +0100
+	s=k20260515; t=1797598417;
+	bh=FnyBgL22vJMt1yEnKxwOcuXitFKl3mTECzrIbN9LY8I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ouPH2f00le2KfbM/tCz+WPBI9k26A1raQ8Vyb5nOg0dD7z6A1CkfWOKiWZObPxZjs
+	 vsl4/dWDA1n4p7dxlhRuXQDB9kovNR1FSuq3dilYoUV/LegmDYdp+P0cSRKi8EYLO1
+	 VV7rj/yRN9jWk7BvrTBoZgomKDtZUZMBrI27htmb50JY/YclIYZNBlPH0a02u7cTW1
+	 ya18DyFmlRLDcphdRKDSjIcGpUCShrlNjhU2hBEgBTemMrn7traBBXnAGnrSP7uFGK
+	 HfAFnGrtcbE5FLpbaxtELC8ALp3UV1R35f7kbJzgSHYW0Hxde6fqj+LrcaFyfm1+3H
+	 2lTZ/c+9GMW+A==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	majortomtosourcecontrol@gmail.com,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	linux-fsdevel@vger.kernel.org,
+	Josef Bacik <jbacik@fb.com>,
+	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>,
+	Julian Sun <sunjunchao@bytedance.com>,
+	John Day <jday@21sw.us>
+Subject: Re: [PATCH 6.12.y v2 0/2] fs: avoid repeated scans in evict_inodes()
+Date: Fri, 18 Dec 2026 07:52:51 -0500
+Message-ID: <2026-12-17-1-daily-reply-0033@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261215185050.4064372-1-jday@21sw.us>
+References: <20261215185050.4064372-1-jday@21sw.us>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -62,36 +66,12 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-61706
+Content-Transfer-Encoding: 8bit
 
-On Thu, 17 Dec 2026 16:06:58 -0800, Usama Arif wrote:
-> seq_put_hex_ll() stores each digit through m->buf[m->count + i]. The
-> store may alias m->buf and m->count, so the compiler reloads both for
-> every digit. That is cheap on its own, but arm64 CPUs affected by
-> Spectre-v4 run the kernel with speculative store bypass disabled, so a
-> load cannot pass an older store whose address is still unknown. Each
-> store address comes from the reloads, so every digit has to wait for
-> the previous one and the loop runs serially.
-> 
-> [...]
+> [PATCH 6.12.y v2 0/2] fs: avoid repeated scans in evict_inodes()
 
-Applied to the vfs-7.6.seqfile branch of the vfs/vfs.git tree.
-Patches in the vfs-7.6.seqfile branch should appear in linux-next soon.
+Queued the series for 6.12, thanks.
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
-
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.6.seqfile
-
-[1/1] seq_file: hoist the buffer pointer out of the seq_put_hex_ll() loop
-      https://git.kernel.org/vfs/vfs/c/1bb8c00e2e9f
-
+-- 
+Thanks,
+Sasha
