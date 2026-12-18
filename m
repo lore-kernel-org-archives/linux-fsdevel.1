@@ -1,98 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589456;
-	b=yGS+p2vmyEyaUFAtZQGu9I64CGoHPw6JcebqjIzD4ZDI8T4YZDv4+6LHZPUIGxVKAh5H
-	 5LsfwXLNTRD9As3cn3hB2dtEzZeRmbZYmEbXWgoyRPnNqKwcWloTKzhnaN3lvpespNkUi
-	 9278CZwWxtxScHItMUe+i2kaimHjCpLam3BZ50l4FFg3QacasaB7hIe85kL9uf/qAtKcK
-	 Uq1LBLEMvM5v+he/JM0Lv6rBcd+R+++pzYSJarEcwV0W8Q0SBfIZSNgXWIdaJ5hyvW7fJ
-	 ILKgfJ6eWuj11b+OawRsJoUcaZRdFHFpFcgzOnOzuM5Lf7I/qkVhhgRkqT8BLdp1xDQ==
+	t=1797589595;
+	b=uMhUHuy00LW4tEdjbhOvmPGPMbtBrmN9R2F+la4VudUOlD0ftd2zGsFUwVSBnO0/6iCq
+	 JNd24ghNRiSxLNYE3xDSEVo0xzG7V7EpOvOgWMIFYxY/HWKGzGBMwLEPKU7p95DxHIUrq
+	 Xc4jnMbEZHsqcsUb7yktEHQaDgkn7uB+JujgyXSe2XLsH9Qw4QkFLdZvguLqAaEaFJzK4
+	 +EMvTLjhAsowOHbWGvfQsIPgO5lj0BBjJJonpJ2doTqjR/EQAjAtQaBJh4SMwgPo1RNSd
+	 Q1EqWLwSfX9WrpbPFhcAguwHkcY8vZK+tK/jbFDAI6j5FJuPJx4urI2TB17aOX+itaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589456;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ar1KBIT1pjsIyGaL3NOr2lbhPIsGiKDyiCcQ3w/hlQs=;
-	b=zT8BMsbop1/y7wXv9SChkZ+RsCZG8dTN5raFe5XWykzoB4eO0GqE1M3s+g/s3vPBPFVN
-	 SxCg2tm+QAJ8D3QI/+j9pJFfMbV6admzLRdlq+QJwVhrO4KgLlDMWSCylIDW83L5sQjQu
-	 pA04naMniqIT8Kq4YDt59Ly2BMy4v5QeXvD3zexYu7XF4lqupSiByI3EXsjfNB0DxKeBk
-	 InYDyAEy2e3Dg0XHwNC5CkcdbxEd2pF14fgawZowOnHzTiT6JeYxvOwWHmdP9QekkXstJ
-	 mR2Xc2ON9pr0RDG20yuD3Y83FvzNeJ7ujAGOlhfoaQCv1jPpA36MA+qUeO7DGW7TOSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589595;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Z2MB5v+6lx1DFqP9lz0Tq9hwcOdi9MoXYRJPNRRQOgE=;
+	b=VINOjhFO0Wohtph8jBGABu7wB4RSXGws6sycKZO3J/rDhesIiFF/de1MeVUCdKATxbu8
+	 vnDjE7KKpveq+pTQ4RucUUpCVhyX3W9rBloixDFlNhdsPvxHQ3vxM7NqdNR0Ii6gqZLPY
+	 CeRaFJc04XfyKYJ7jxizM6VYv8uE0I6So6OeH6PmdmqG6L7haKctOTbUeJ19fjZxzibI4
+	 zPXilIt+0TOPefGzfOhdx53Ty92niWlrp/1N4swGbYOs1wW8TZ82mBgimWoO9wTfqvEHo
+	 EgbUzVrC93CeClegREBcGH3OHTIeNzepb78hiUGcJzSj930+347pwIFsY8JFYBmwy4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Edso3SOG;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZkQ20G0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9EA7606A332
-	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 10:24:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9EA7606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE79606A32D;
+	Fri, 18 Dec 2026 10:26:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Edso3SOG
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso264879a91.1
-        for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 02:24:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797589455; x=1798194255; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ar1KBIT1pjsIyGaL3NOr2lbhPIsGiKDyiCcQ3w/hlQs=;
-        b=Edso3SOGbOhVBubsVnyDT7UG7jd7gi0dE8YPlWOT2Wmd3hIMsKx0TGS1Mt4ZX77VTk
-         3Vd7d6Ivsqp1+6Z1UUrkaibVTQZRTzx0N7lsbQYB6hsELmpg7NjXuFj8wJ60tsqPiRPw
-         s5AOZ9KsU4Cpe/PdN4vLv6J0kXsnxi/AmZZKefZw9q4xgqDo2z7LXC2iYVPn8iMR9OaQ
-         DdPXljR1+BuUTZ4OrFAsWPsO0RoXpnfPO0r2KnYd4r5oK8VRbFdfN647JHn3AflfHt//
-         P0qqQa2fvVGAosn2mE4SXIL1GBXtD5FubRjBDXVu0iavyS0L/ij2eL/80FiXiOtjzr7f
-         cI4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797589455; x=1798194255;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ar1KBIT1pjsIyGaL3NOr2lbhPIsGiKDyiCcQ3w/hlQs=;
-        b=XKiJ8tuzI+rFzX5Cc9k+9d1PKCYI9vhb4H9xXuF2FK5rLh4ZkWdgrpR1HsL5A6sgyy
-         gvmU3DyDIV7YQAaFJ/fwHS0i1F2+5iq2sN/Izch4jE7eL/QjeNGt2a0Y0kD5zxhmVMyl
-         2I4e5Fbtsrp2uvNbgRn0sSpBByopsV2rGGbtGF4KyDILHu/p16NzwVyYBaamx5I4iWkM
-         3UpzbYzW4vipz8Lgixz+pMcuv0UjQ2UCQrocmqUcZVNNWfuTLnAq1RwCO8PMuPA/khYB
-         Ig36kPF8+ymiNj0yaYP+Fbo/NY5P9g5OW8CIVUtFwXmvG73opA1CJkel1kkR0QZnaAfV
-         bUlw==
-X-Forwarded-Encrypted: i=1; AL+hErEjucbfOlVommKrtsxfjmjpuMpaOSx1uJHU63LCbJvzdNAmPQ3fUKitVv/ZcIyT9UqZK0u0yB5McylCez8/@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvkujW1RoHzREdUbKsmR5c9goZQv8UBO57dEcKLFFayFrBk34A
-	G1m5TvA4MnR4Mu/5+G2H4vsy2DHtq6PRpHP3OVidi2YCwO9iUlTL42sNfUQJBnLPInQ=
-X-Gm-Gg: AZFdTZceiIxWnaDv2YDSpYYnLy4F+dRMn1lOK01Acv0U0h2pxaVVfq0bkxjiW72KTMi
-	qdIjqDi5OPI4JB5bcFup8KgOBjWHIQhBm0HVbZUu8B73zwO9wGGjsFPnZqOplyY2RH/FZTo7IQ6
-	rJyCvybFPkVOLWhfrKLfFEoOr4yMLpKwug/eyr2LGZbOZyQRmsguhnLB+zRdEUzu0uE4JqFf8ag
-	oj2NcKG2SRy05Sb12eMW985nuOtOYjsqEdvFnzfSwjG/qHvqWkYVfymtkP+QZzRupL8e02yS4zo
-	kURkgP+KHb0TPJFAbpPSpxz1wYT0QrFOMIJkPd0kz/qiGq95Clsx6jgWsyRKxF57p8E1rKzobOx
-	+2qwMFfK3IRtAsIpAzhdiEd92iOEMHGNBQLxDueK4fa3FzXgM1hLBAqcnS4mzInYEqe/vKSv8lQ
-	GiL3sQEHKO0LvzLz4z3oAHdxdbioC512XIdJqNzmLtBDw3EMCE9M40fvsqlf2rhDJvOoG8BI8nw
-	8u00IdH9wI+SQV1RGUSwq4ZGKCMZrzTB1dgZCEBAw260Kv493vyMmg6z5KCsssQLiXnlqTFaQmR
-	pmzIcwFxU4wcRS7B6x0o0LlFy6m6oJtjvWj5ICn+EnRxDiTWAlGO0OY=
-X-Received: by 2002:a17:90b:3ec6:b0:3a0:d7f2:5a58 with SMTP id 98e67ed59e1d1-3b96fac3cb8mr2720229a91.3.1797589454977;
-        Fri, 18 Dec 2026 02:24:14 -0800 (PST)
-Received: from localhost ([116.132.239.31])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5339e13e1sm56502305ad.25.2026.12.18.02.24.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:24:14 -0800 (PST)
-From: Julian Sun <sunjunchao@bytedance.com>
-To: linux-ext4@vger.kernel.org
-Cc: tytso@mit.edu,
-	adilger.kernel@dilger.ca,
-	jack@suse.cz,
-	yi.zhang@huawei.com,
-	brauner@kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-xfs@vger.kernel.org
-Subject: [PATCH 3/3] ext4: clear dirty folios in ext4_iomap_writepages() on shutdown
-Date: Fri, 18 Dec 2026 18:23:53 +0800
-Message-Id: <20261218102353.2641547-4-sunjunchao@bytedance.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261218102353.2641547-1-sunjunchao@bytedance.com>
-References: <20261218102353.2641547-1-sunjunchao@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZkQ20G0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0405F1F000D9;
+	Fri, 18 Dec 2026 10:26:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797589594;
+	bh=Z2MB5v+6lx1DFqP9lz0Tq9hwcOdi9MoXYRJPNRRQOgE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WZkQ20G01KkKQZxaImPVFI2FHShInQMJQ2QWK+WbBQgvSWXMK2x4EcCwaGLr0cwZH
+	 pFsQwsTMT9haPX+g3vrjeIMJZiUNHMb4ZqTsPInVlgLybvq/Dwky0noeIUJ1O0q3f3
+	 iLK+LBUOOgk9TP2Wee+8aPLdW8J+ql84uBv4q/VPBjbaAWgbPWXe902PDPzjaZAl7e
+	 kNvUqwowGJTN10KvwNTkdDAJSoFFt7T8is4CuuvsXs8vikRoRs8x9syPBQpTd+7kmw
+	 ovzLS8hS1DiiV0yIocraNAmRkWwdLlNDGXrETU5Vxm0VA0QQ+v5gSfBQ4zEGLCzRIw
+	 YHQ6OoXQjQ+wA==
+Date: Fri, 18 Dec 2026 11:26:30 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Boris Burkov <boris@bur.io>
+Cc: David Sterba <dsterba@suse.com>, Qu Wenruo <wqu@suse.com>, 
+	Filipe Manana <fdmanana@suse.com>, Josef Bacik <josef@toxicpanda.com>, 
+	Chris Mason <mason@kernel.org>, linux-btrfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Subject: Re: btrfs: random 4k overwrites stall on tickets with order-0 folios
+Message-ID: <20261218-flechten-teekanne-dreitausend-1f0155bb51af@brauner>
+References: <20261208-busspur-umzog-exhumieren-44e90db1101f@brauner>
+ <20261208170915.GA4119804@zen.localdomain>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -102,63 +58,138 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261208170915.GA4119804@zen.localdomain>
 
-Like ext4_writepages(), ext4_iomap_writepages() currently returns -EIO
-immediately on EXT4_FLAGS_SHUTDOWN without clearing pre-existing dirty
-folios, bypassing iomap's standard writeback-failure cleanup.
+On Tue, Dec 08, 2026 at 09:09:15AM -0800, Boris Burkov wrote:
+> On Tue, Dec 08, 2026 at 11:11:24AM +0100, Christian Brauner wrote:
+> > Hey everyone,
+> > 
+> > I've been chasing a slowdown I encountered while getting libuapi16 ready
+> > for 0.2.0 release. Essentially, it is a tool to generate uapi16
+> > filesystem or image manifests:
+> > 
+> > https://uapi-group.org/specifications/specs/file_manifest/
+> > 
+> > It's a Rust library with a C shared library and a tool called fsmanifest
+> > that can be used to write, sign, and verify uapi16 manifests. See
+> > 
+> > https://asciinema.org/a/1275864
+> > 
+> > which illustrates how I'm currently integrating this into mkfs.erofs so
+> > that mkfs.erofs can generate erofs images from uapi16 manifests.
+> > 
+> > Or a quick demo using the command line tool appended below.
+> > 
+> > Basically the library was written so these manifests can be as large as
+> > they want and perform linearly. So I have a external merge sort
+> > algorithm, a hardlink table, all in an O_TMPFILE scratchfile.
+> > 
+> > /* End of Preface */
+> > 
+> > Part of that pattern is random 4k buffered overwrites of a large NOCOW
+> > file that has been written back once. This is v7.4-rc6 with HZ=100 on a
+> > fresh 16G btrfs.
+> > 
+> > What makes the difference is the folio size in the page cache. Same
+> > file, same extents, same writes: if the overwrites land in the 256k
+> > folios left behind by the 1M writes that wrote the file, a million of
+> > them take 7.6s. If the page cache is dropped first, so that the
+> > overwrites create order-0 folios, they take 51s to 78s. Nearly all of
+> > that is spent waiting on reservations (77.8s of 81s in a traced run).
+> > Reproducer below.
+> > 
+> > As far as I can tell every overwrite becomes a delalloc range of its
+> 
+> nit for the sake of thoroughness: every disjoint overwrite
+> 
+> > own and holds btrfs_calc_insert_metadata_size(fs_info, 1) (so 256k with
+> > 16k nodes) until its ordered extent completes. On a 16G filesystem a
+> > couple thousand of those use up what we may overcommit and the writer
+> > starts waiting on reservations. That's the same for both folio sizes.
+> > What differs is how much the ticket reclaim writes back per round.
+> > 
+> > shrink_delalloc() asks btrfs_start_delalloc_roots() for
+> > (delalloc_bytes >> 3) >> PAGE_SHIFT pages per loop. extent_writepage()
+> > charges nr_to_write one per folio:
+> > 
+> > 	bio_ctrl->wbc->nr_to_write--;
+> > 
+> > whereas writeback_iter() charges folio_nr_pages(). And
+> > writepage_delalloc() raises nr_to_write to the number of pages from the
+> > start of the folio to the end of the last delalloc range in it:
+> > 
+> > 	delalloc_to_write +=
+> > 		DIV_ROUND_UP(delalloc_end + 1 - page_start, PAGE_SIZE);
+> > 	[...]
+> > 	if (wbc->nr_to_write < delalloc_to_write) {
+> > 		[...]
+> > 		wbc->nr_to_write = min_t(u64, delalloc_to_write, thresh);
+> > 	}
+> > 
+> > So with 256k folios a single dirty block near the end of a folio lifts
+> > nr_to_write back up to almost 64 and the flush keeps going: about 8200
+> > ordered extents per flush round in my traces. With order-0 folios the
+> > flush writes back what it asked for, an eighth of the outstanding
+> > ranges, and sleeps a jiffy before the next loop: about 740 ordered
+> > extents per round.
+> > 
+> > IOW, the large folio case only does better because the accounting
+> > overshoots. And the order-0 case is slow because the budget is computed
+> > from data bytes while each of those 4k ranges holds 256k of metadata.
+> > 
+> > On a fresh 1T btrfs both take about 3s (2.6s vs 3.0s) because the
+> > writer practically never waits on a ticket there.
+> 
+> This is unfortunately the big pain, at least in my opinion, with our
+> existing reservation logic. The performance characteristics are very
+> unstable: it's free until suddenly it stalls the system.
+> 
+> > 
+> > I'm not sure what the right fix is. Boris reworked the pacing of
+> > shrink_delalloc() in [2] and reverted it again after generic/027 and
+> > generic/224 broke, so I'm hesitant to suggest anything there.
+> 
+> Interestingly enough, the failure mode of that patch set was that it was
+> making the reservation numbers more faithful to fix the problem I cared
+> about, but resulted in more small fs workloads hitting the ultimate perf
+> wall of going into space reservation tickets, and that was how it broke
+> those tests. You have found a different way without my help to make
+> small filesystems hit the ticket wall :)
+> 
+> This is something I would love to work on more and get to the bottom of,
+> so I am very grateful for another motivating workload to think about and
+> test on. My colleague Leo Martins is investing a lot of effort into
+> flushing in general, so hopefully we can get this figured out sooner
+> rather than later!
+> 
+> My hunch is that if we can make the ticket wall smoother and less painful
+> for writeback workloads, then we can fix your situation and resurrect my
+> old patchset.
+> 
+> > 
+> > For now I can work around this in userspace by writing zeroes over a
+> > block in one go before the random overwrites start, so btrfs keeps it
+> > in 256k folios. But that relies on two implementation details I'd
+> > rather not depend on.
+> > 
+> > Is this known? Am I misreading something?
+> 
+> Your observation on the folio accounting discrepancy (haven't studied
+> it closely enough yet to be sure which behavior is buggy or not) feels
+> very par for the course in this area of btrfs. We have a mix of
+> approximations (metadata rsv ratio, delalloc flush size, overcommit
+> allowed, etc etc) that all interact and can interfere with or amplify
+> each other quite unpredictably. It gives me a headache I haven't had
+> since differential equations problem sets in college..
+> 
+> It seems to me, on the surface, that the obvious "next step" here is to
+> correct the nr_to_write, which will actually further regress your large
+> folio case to the same baseline as the order 0, and then we want to fix
+> the performance overall by attacking the delalloc stalling dynamics. But
+> of course we don't want to do that and actually regress your workload..
+> 
+> Anyway, thanks a lot for the report and I will keep thinking about it!
 
-On forced shutdown, only return early when the mapping has no dirty
-folios, letting iomap_writepages() run its standard error path to
-discard dirty state and delayed allocations (matching XFS).
-EXT4_FLAGS_EMERGENCY_RO continues to return early without discarding
-dirty folios.
-
-Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
----
- fs/ext4/inode.c | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
-
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index c1928102a492..0aa78edb3e37 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -4648,9 +4648,18 @@ static int ext4_iomap_writepages(struct address_space *mapping,
- 		.ops = &ext4_writeback_ops,
- 	};
- 
-+	/*
-+	 * On forced shutdown, reads already return -EIO so dirty folios cannot
-+	 * be read out for backup; let iomap_writepages() discard them so they
-+	 * can be reclaimed. Under EMERGENCY_RO, keep them pinned for recovery.
-+	 */
- 	ret = ext4_emergency_state(sb);
--	if (unlikely(ret))
--		return ret;
-+	if (unlikely(ret)) {
-+		if (!ext4_forced_shutdown(sb) ||
-+		    !mapping->nrpages ||
-+		    !mapping_tagged(mapping, PAGECACHE_TAG_DIRTY))
-+			return ret;
-+	}
- 
- 	/*
- 	 * Submit the pending zeroed EOF block range if the entire
-@@ -4665,11 +4674,13 @@ static int ext4_iomap_writepages(struct address_space *mapping,
- 	 */
- 	if (!ext4_inode_buffered_iomap(inode)) {
- 		ext4_writepages_up_read(sb, alloc_ctx);
--		return 0;
-+		return ret;
- 	}
- 
- 	trace_ext4_writepages(inode, wbc);
- 	ret = iomap_writepages(&wpc);
-+	if (!ret)
-+		ret = ext4_emergency_state(sb);
- 	trace_ext4_writepages_result(inode, wbc, ret, nr - wbc->nr_to_write);
- 	ext4_writepages_up_read(sb, alloc_ctx);
- 
--- 
-2.39.5
-
+Great, looking forward to patches at some point! :)
