@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614430;
-	b=hN/PxGIR87Sgwmim9VogDkCnk5EhsAHcyUaanKgbF5jRFaWYrLf7lAg3Pn+3qgOuaIcI
-	 3OBLx1mCsvoBD21ABLeqBReonpuV0gR+LsGKaD39qzFZHSR22EGnGdrp2w5++Fn0Fgg2d
-	 NjE/8N23TEKX4AallvtmyeAM3k7SYW9rnEfhrKsoywW73EgThCK/3iJWsuCqLD7aElrGh
-	 Y844nMyIdkmvj/LsMIDAujG5Bsrk0VgWPpdmayXUnErKwuQSswuibAOahCMMV/ISCQfFY
-	 bHyB4GZu9WlvEpJnCn9sEcCtOoemk51M5uTOJsVucJB1tKsS9O2aQE8CWo9pBhbRpnQ==
+	t=1797614432;
+	b=egQfCvfMtd96HBn38MPImXB0FDN/YuRVyuwUGVosulTyGiRDOSoeA+JAK1JsfjiYAbDc
+	 tO7pmTQ3Dd4axjbcqVsT14zUEvKeeapaow5g791M3m+lvGf6Z9/qplhFOvuP0X+YreXKE
+	 30v/2lYC3RjEqYmtfKuiy75woMOtY6kgvcFDyKUykRZf8c2ekmqoe0v3L45DWEPCF9JNA
+	 S1kj2YehDl2fHioADMrP4V8tjKvBHBaVKx+nRo9EDElq+b34yJgG8B0p+PEo0KqrjQkB9
+	 Q5wqb44TvN76xGbXE0FTan5zD/66HSx33KU2DfssaccsYm/HILhNvoUW//GAY3Qoq8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614432;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
 	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=7XhDb7erUK9Uq4SNvCWrQwGiPJS77EdcrLZ7GxYdECU=;
-	b=yA1Xyzda+E8jmkjCaJ5VeXK13s163wllw9bhCulsLsHIvgjYmhgTb+2qHc3ne0PzDaWL
-	 Dz49JdrYKyfcTzvOjO/OOo7chZkJHkMkzGBB7SZzzXfqddi+kRHFIQ4NnDPGFKIypGVR6
-	 GSI32GEop/Rxc2kO36N6uOCtqTKZJ+YjjXGJ02x7GfjLSQvoGc80UivC5RrWqEjknQ31v
-	 LAloelg8i+P9fWNbjiT3OIqAxyn0c23CSl7KOapYbbi/9SICnSU5aZt0VMLWKYCOGMFWL
-	 qiVazN+ulB6TRYyfpWlOIyyaIcG8lKFPoZA4P3sJdcvT1KOy13OkPKugJ9rl0EfzqCw==
+	bh=LnYJEA4xyiJhdKHpxa1VFb1sK08OtQZfCmaIc/5QxIg=;
+	b=ZxCHpQ3++CDLziVzY5oskiHkoNR11xHdcB7AfPxWhcxheRoJx8vcorh34/K7QlaHluGk
+	 DzM8ux4/1xAmABK4H44TyEQQR3Mia05KJUOrapM1OMFkG1Bd2NtmG9jnNwrgnNxE2B4Jz
+	 P0bCI+ggT+lMWU+zC5pfJRJxXtrg+irPRkOF045AiJyI6vgkwj5cOydtFe4mJXi8iHkqm
+	 6eOKBWOhbJxDyoOjUYMwesBHhABH+YY8EtVs6hjZ8ib04LNzB8TZBIEI0BANR35EXcJ3U
+	 KUMWGP9xzhKonHq5HSSiPzfnrctjudnByXrS6i5NOiN7xEknx18bvwjJcTl76wvx/Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqYRs5lN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kcHDYFmj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E1C606A686;
-	Fri, 18 Dec 2026 17:20:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12A9C606A684;
+	Fri, 18 Dec 2026 17:20:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqYRs5lN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF6C91F000DE;
-	Fri, 18 Dec 2026 17:20:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kcHDYFmj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CA081F00AEE;
+	Fri, 18 Dec 2026 17:20:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797614430;
-	bh=7XhDb7erUK9Uq4SNvCWrQwGiPJS77EdcrLZ7GxYdECU=;
+	s=k20260515; t=1797614431;
+	bh=LnYJEA4xyiJhdKHpxa1VFb1sK08OtQZfCmaIc/5QxIg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lqYRs5lN4jPLiByJujLY1kJ1B/R0y3sG3UeLnWEkS0JUr8bhb0Mu1N+ueTcA2FSex
-	 /I1YluRzZgl32oXr74sQyMuOxfPQr2vL7p9t50I8OkX/yfIvEfZwKHjv26l90LHI9s
-	 jsW6pbaQJbkVCHTsBjTHdgWk/Nzk78SQnvSxW66vcUNSk5s49tzNP0kzb5HGbDsZuM
-	 uatcNx4ol9TDcDKZqgMV53bUI+f0AKvZT5yfZl5I0Yek4sfe7XBgdAugIMcNFSDeJL
-	 KVxEiV3tLEqWeC3awXJdDdgL7zdGrdeYvPmJ82vfU4xH94hu9AydijFVLSnGz/eyjH
-	 mWq7CUxp1yTAA==
+	b=kcHDYFmjdV5Be/OW/UgvDlTTKilh693/oO6KK+hR2VHr+bz0gXwDat3anLwDAcRcG
+	 EgJS8BO62BUmJqYoIA1uBYn2JWNrtFcwRF3flLJnw8c4ZAsQmVt3F6q/g+IWvputS5
+	 +//mLkeCaXJLvhm136OgzGpUVJ65gpRP9g4uMcpAQw+IBtNeTcd1/4Ng1b/aPnn25M
+	 lchr2kA447uC+/rcXvMqYi+LNKv48TupAUimSJqu4rsId+FJB4toN31B1j0Zv4n7ne
+	 IAnzq1OSQ1p1Ean/lXCubZ+LuVJ1e1s8mS8W8pMZ62elY24o1x3JDjW3/M1GVAw8UX
+	 5jtnL1FaxX2Hg==
 From: Christian Brauner <brauner@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: Christian Brauner <brauner@kernel.org>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [GIT PULL 04/21 for v7.5] vfs cred
-Date: Fri, 18 Dec 2026 18:18:48 +0100
-Message-ID: <20261218-vfs-7.5-rc1.cred-0a0918b6f164@brauner>
+Subject: [GIT PULL 05/21 for v7.5] vfs directory
+Date: Fri, 18 Dec 2026 18:18:49 +0100
+Message-ID: <20261218-vfs-7.5-rc1.directory-61b716f14e19@brauner>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218-vfs-v75-0b0253d279f9@brauner>
 References: <20261218-vfs-v75-0b0253d279f9@brauner>
@@ -60,8 +60,8 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5735; i=brauner@kernel.org; h=from:subject:message-id; bh=woggfjOZ1f2kRgPKkENfyF5DQ+KxXC6niLtK7EduQt0=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJWsQnvVj34PUfb6Vt3OtsHR6+UwBE04oLt461 GGvbHN+vQ+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayVrEAAKCRCOsFbVPuyx LSuMD/9Z5PLBsh34z4tY1tCExm4o5S3GmOpUiVlxOLKchQ0pJh8A9ThbpcKAMZFjzfdJMlZ9eJK 3dhrjJmcSED/shizl6S7J8jWkcrtBPbtG563DywhI3haCE6kUYvM30D2LWNf2FDuIumCJTkUZFy ta0ndSJhoXOdUVLGVW5ePKPccuZ1VB37+yDZ4WdWAqAP7HAnKvi6kjXQ9G2jA6k/VdParZaPGNb ii9Qwaa5fLKXxNMM7YIOe1ESvgCM0m0UBdxkSG/itiYagOhn4+viMYJr5PBW996ztphiEGA3I76 qJTqzBpY6eVfjhqlXGfvBzF9dpelI0E1PbSkaWlLlsIhibfS0838qezJ17py287xtnrI7PVDB+U T0G3nsd0mL+XjKVGcFUmymFpBrtjtnjkDOBs4TXI3cLD4CHz5L/2wuUtsMHaC9j5Ulu6tcJvAxD E1cr88zp7GakDW23KiyKIiYpY68TtH2SCiUqKpbJCnGSzOwyIV5Q/8cxAFZPdHlyy3Jb+ZHtBZ2 97+wKzNS5U282AnmVvEmHgeOHrIO/shNHJ+YyBLwUhkUygAjwnd1aAX6ssReFBoH9JE1hpTUTta dL2zzlOMhTNWLQYQ18yQBCLzWmgJN9p1FqOHiqiyu2+cnkHHbI8VTY2pH+XemafX9mTfSorbQcy i2aAO4XxBm
- 7Y/VQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6203; i=brauner@kernel.org; h=from:subject:message-id; bh=1pz36txvvieIWXN/d/i7rgXGgbl6vNWWziOajBmh0Ic=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJWsRM3z+mxvS5xu5svzjTnLn/w8JARguRnDXk 7WQ1JYGp0yJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayVrEQAKCRCOsFbVPuyx LUmSEACjqP14v4sqHaphR7UO6ppqaQoQWEKKAVRj0d2YgWcOc5V/pELEHzF+FTe0RIsVeKdSZlH LsldpZj/MqSfG0KLWYDRq4lsMR0cn+2hzZqNQeqQEea2MM2coNL6bHNOr9tljpSYA0li9rjrVXV tx5RLJJGNicvphrWgDK3k9B3SBLuHPS3v6cOqzhSAk8VKsqgYzOx+7uB0UqLTjcTlieMgptOLYz rkHelpQTIxAwbPIOL8Y8unsLJS1jtOOCxDLejqltIYvya9iE04bOjJVULUqR09BVDL6nEiEOmQ7 h8+NtDXRsJJ1YqhTdS61NMBXzBqMEkkExAtlCyJt9NagZ5eaQ2IZ+EmWp/MLrJUg5ooKlJ7t/87 594s3ZsMtizo5dN3DYWpQFuNJ1KzBpbFsi2IMEeDsg1YRwqoJ6Z3goCstE9wc2DXFd5EqbfqYsb Mq0a3K2YryZ4Ac4lVP46/xhYzHBI2OJRe/uJlL85oZnmPfJX+4VAc6KL2MN2TruSmoRDRv8w3L7 sXQaaCHTy7ZPRzqtYYPiF6ntTrTXbk1eOFR75jqoWk1vD6VrQvRhJ0MkDmwwUu1+Pn0aGvipOGt dwZhwgT+WEhzAy6B1wut6y7/n+RUFBEI8hWz3YxJfcqpufaAW28i7J7vdu/kM8lfQQjqV1PIITt Z3qMrGIUtl
+ ruyww==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
@@ -69,57 +69,37 @@ Hey Linus,
 
 /* Summary */
 
-This contains work from Josef to move all the "same user" checks between
-two tasks into one place.
+This adds suppor for creating a directory and opening it in one go.
 
-There's a bunch of places where a task doesn't need a capability to
-operate on another task because both belong to the same user: kill(),
-SIGIO, the scheduler system calls, setpriority(), ioprio_set(),
-prlimit(), ptrace, moving a task around in cgroup v1 and resctrl, and
-KEYCTL_SESSION_TO_PARENT. All of them open-code a few uid_eq() calls on
-the credentials of the two tasks.
+Currently, there's no way to create and open a directory without
+racing. For regular files we have O_CREAT which creates the file and
+returns a file descriptor for it. But a directory has to be created
+with mkdir() first and then opened to adjust its permissions,
+ownership, timestamps, extended attributes and so on. In between it
+might be replaced by something else and we have seen such attacks.
 
-They come in six variants that differ in which of the real, effective
-and saved ids they look at and in whether euid 0 may operate on anyone.
-There's nothing that says whether two of them differ on purpose or by
-accident. And changing one of them means finding all of them first.
+The caller can fstat() what it opened to verify that it has the
+expected type, owner and mode. But that's easy to get wrong and it
+can't tell who created the directory. A directory that another process
+with the same credentials created looks exactly like one the caller
+created itself.
 
-This moves the rules into kernel/cred.c as cred_ids_allow_<rule>()
-helpers and converts all callers:
+O_CREAT | O_DIRECTORY must be combined with O_EXCL, otherwise open*(2)
+fails with EINVAL. Just like with O_CREAT | O_EXCL a trailing symlink
+isn't followed and any existing entry results in EEXIST.
 
-  rule     subject           object       euid 0  used for
-  signal   euid or uid       suid or uid  no      kill()
-  sigio    euid or uid       suid or uid  yes     SIGIO, SIGURG
-  sched    euid              euid or uid  no      scheduler, nice
-  ioprio   euid or uid       uid          no      ioprio_set()
-  move     euid              uid or suid  yes     cgroup v1, resctrl
-  control  one uid, one gid  all six ids  no      ptrace, prlimit, keys
+Filesystems that can't support it raise SB_I_NO_ATOMIC_MKDIR and the
+open fails with EOPNOTSUPP before doing any lookup. These are the
+->atomic_open() filesystems as they can't create directories without
+protocol extensions and tracefs whose ->mkdir() drops the parent's
+i_rwsem. ecryptfs and apparmorfs are blocked for now as well. All other
+filesystems must now return from ->mkdir() with a positive dentry as
+documented in porting.rst.
 
-None of the rules change as what each of these means by "the same user"
-is ABI at this point. The capability checks and the LSM hooks stay with
-the callers. There's a KUnit test that compares each helper with the
-code it replaces for every combination of a few ids.
-
-The only conversion that isn't a straight replacement is fcntl.
-F_SETOWN used to copy the uid and euid of the caller into struct
-fown_struct. Now it takes a reference to the credentials of the caller
-instead, the same way struct file does for the opener. So the
-credentials stay around until the owner is set again or the file is
-released.
-
-On top of this are two fixes for signals that are sent to the owner of
-a file:
-
-- If the signal requested with F_SETSIG can't be queued we fall back to
-  SIGIO without checking whether the owner may receive SIGIO. An LSM may
-  allow one of the two signals but not the other. Check the permission
-  for SIGIO as well before we fall back to it.
-
-- SIGIO and SIGURG for the owner of a file go through the
-  file_send_sigiotask hook and not through task_kill. AppArmor never
-  implemented that hook and so its signal rules weren't enforced for
-  them. Implement it using the credentials of the task that set the
-  owner which struct fown_struct now holds.
+Note that this is based on two commits that are in the kernfs pull
+request as well: the kernfs_iop_mkdir() change and a fix for kernfs
+losing IN_DELETE_SELF for the files of a cgroup that was removed while
+someone looked up its files.
 
 /* Testing */
 
@@ -130,7 +110,24 @@ No build failures or warnings were observed.
 Merge conflicts with mainline
 =============================
 
-No known conflicts.
+[1]: https://lore.kernel.org/linux-next/awBbd8nN6VxxArGV@sirena.org.uk
+     https://lore.kernel.org/linux-next/aw2P55vpAJtWiLEB@sirena.org.uk
+
+This conflicts with mainline. Both take the same s_iflags bit. SB_I_MULTIROOT
+keeps 0x00010000 and SB_I_NO_ATOMIC_MKDIR moves to 0x00020000:
+
+diff --cc include/linux/fs/super_types.h
+--- a/include/linux/fs/super_types.h
++++ b/include/linux/fs/super_types.h
+@@@ -359,6 -359,6 +359,7 @@@ struct super_block
+  #define SB_I_NOIDMAP	0x00002000	/* No idmapped mounts on this superblock */
+  #define SB_I_ALLOW_HSM	0x00004000	/* Allow HSM events on this superblock */
+  #define SB_I_NO_DATA_INTEGRITY	0x00008000 /* fs cannot guarantee data persistence on sync */
+ -#define SB_I_NO_ATOMIC_MKDIR	0x00010000 /* no O_CREAT|O_DIRECTORY on this fs */
+ +#define SB_I_MULTIROOT	0x00010000	/* Multiple roots to the dentry tree */
+++#define SB_I_NO_ATOMIC_MKDIR	0x00020000 /* no O_CREAT|O_DIRECTORY on this fs */
+
+  #endif /* _LINUX_FS_SUPER_TYPES_H */
 
 Merge conflicts with other trees
 ================================
@@ -143,63 +140,64 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-  git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.cred
+  git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.directory
 
-for you to fetch changes up to 89231bc14ee8bb07c3ee38e3267ee46183868654:
+for you to fetch changes up to 25a9936f719a3f46ed4de9fce26446c77402958a:
 
-  Merge patch series "fcntl: recheck signal permissions before falling back to SIGIO" (2026-12-10 15:00:19 +0100)
+  selftests/filesystems: test O_DIRECTORY opens with write access (2026-12-11 19:20:07 +0100)
 
 ----------------------------------------------------------------
-vfs-7.5-rc1.cred
+vfs-7.5-rc1.directory
 
-Please consider pulling these changes from the signed vfs-7.5-rc1.cred tag.
+Please consider pulling these changes from the signed vfs-7.5-rc1.directory tag.
 
 Thanks!
 Christian
 
 ----------------------------------------------------------------
-Christian Brauner (2):
-      Merge patch series "cred: gather the "same uid" checks between tasks in one place"
-      Merge patch series "fcntl: recheck signal permissions before falling back to SIGIO"
+Christian Brauner (4):
+      kernfs: clear i_nlink before deactivating removed nodes
+      Merge patch series "vfs: add O_CREAT|O_DIRECTORY to open*(2)"
+      vfs: return EINVAL for O_DIRECTORY opens with write access
+      selftests/filesystems: test O_DIRECTORY opens with write access
 
-Josef Bacik (13):
-      cred: gather the rules for acting on a task by uid
-      cred: add KUnit tests for the id rules
-      signal: use cred_ids_allow_signal()
-      fcntl: use cred_ids_allow_sigio()
-      sched: use cred_ids_allow_sched()
-      MIPS: use cred_ids_allow_sched()
-      sys: use cred_ids_allow_sched() for setpriority()
-      sys: use cred_ids_allow_control() for prlimit()
-      block: use cred_ids_allow_ioprio()
-      cgroup/v1: use cred_ids_allow_move()
-      fs/resctrl: use cred_ids_allow_move()
-      ptrace: use cred_ids_allow_control()
-      keys: use cred_ids_allow_control()
+Jori Koolstra (11):
+      kernfs: instantiate the dentry in kernfs_iop_mkdir()
+      fs/namei.c: use trailing_slashes()
+      vfs: prepare vfs_creat|mkdir_no_perm for reuse in lookup_open()
+      vfs: lookup_open(): move setting FMODE_CREATED down
+      vfs: lookup_open(): use vfs_create_no_perm()
+      vfs: lookup_open(): lock the parent as I_MUTEX_PARENT
+      vfs: short-circuit MAY_WRITE access for O_DIRECTORY opens
+      vfs: add O_CREAT|O_DIRECTORY to open*(2)
+      vfs: use finish_lookup() helper in __lookup_slow() and lookup_open()
+      vfs: change ->create/->mkdir operations unavailable errno
+      selftest: add tests for open*(O_CREAT|O_DIRECTORY)
 
-Shi Lecun (2):
-      fcntl: recheck signal permissions before falling back to SIGIO
-      apparmor: mediate file-generated signals
+Sasha Levin (1):
+      selftests/filesystems: include <fcntl.h> in wrappers.h
 
- Documentation/security/credentials.rst |  19 +++
- MAINTAINERS                            |   1 +
- arch/mips/kernel/mips-mt-fpaff.c       |   3 +-
- block/blk-ioc.c                        |   3 +-
- fs/fcntl.c                             |  22 ++--
- fs/resctrl/rdtgroup.c                  |   4 +-
- include/linux/cred.h                   |  20 +++
- include/linux/fs.h                     |   4 +-
- kernel/Makefile                        |   1 +
- kernel/cgroup/cgroup-v1.c              |   4 +-
- kernel/cred.c                          | 162 ++++++++++++++++++++++++
- kernel/cred_kunit.c                    | 218 +++++++++++++++++++++++++++++++++
- kernel/ptrace.c                        |  16 +--
- kernel/sched/syscalls.c                |   3 +-
- kernel/signal.c                        |  10 +-
- kernel/sys.c                           |  10 +-
- lib/Kconfig.debug                      |  13 ++
- security/apparmor/lsm.c                |  11 +-
- security/keys/keyctl.c                 |   7 +-
- security/landlock/fs.h                 |   3 +-
- 20 files changed, 472 insertions(+), 62 deletions(-)
- create mode 100644 kernel/cred_kunit.c
+ Documentation/filesystems/porting.rst              |  13 +
+ fs/9p/vfs_super.c                                  |   1 +
+ fs/ceph/super.c                                    |   1 +
+ fs/ecryptfs/main.c                                 |   1 +
+ fs/fuse/inode.c                                    |   1 +
+ fs/gfs2/ops_fstype.c                               |   1 +
+ fs/kernfs/dir.c                                    |  63 +++-
+ fs/kernfs/inode.c                                  |  41 +++
+ fs/kernfs/kernfs-internal.h                        |   3 +
+ fs/namei.c                                         | 260 +++++++++-----
+ fs/nfs/super.c                                     |   1 +
+ fs/open.c                                          |  42 ++-
+ fs/smb/client/cifsfs.c                             |   1 +
+ fs/tracefs/inode.c                                 |   1 +
+ fs/vboxsf/super.c                                  |   1 +
+ include/linux/fcntl.h                              |   6 +
+ include/linux/fs/super_types.h                     |   1 +
+ security/apparmor/apparmorfs.c                     |   1 +
+ tools/testing/selftests/filesystems/.gitignore     |   1 +
+ tools/testing/selftests/filesystems/Makefile       |   2 +-
+ .../selftests/filesystems/open_o_creat_o_dir.c     | 399 +++++++++++++++++++++
+ tools/testing/selftests/filesystems/wrappers.h     |  12 +
+ 22 files changed, 736 insertions(+), 117 deletions(-)
+ create mode 100644 tools/testing/selftests/filesystems/open_o_creat_o_dir.c
