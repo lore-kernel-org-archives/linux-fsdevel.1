@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621801;
-	b=mFP47wudq10tqUA2ZtkvYy0TqwmdzEEsZh8JXPtktht7zBnNVq89n1uX9ssXpZfvK4zo
-	 8xl6yMOZEny08RlBZN1eO4KPu4fHN2Un9s8cK6H+liLTJrSlDwrJaMM6Ii60sHdVs/yht
-	 GsR9M5+s+1hmskCYifYvYBtenIXC2w5CLJr+AqLS3jOX+tATwWIg972YHWk3hmQ2sgsDb
-	 hW9h7Y0ezMIJA2G5wm3ew6fi2H5/DkBM5bukyi9AyLpRuJ6q78g9bmijPpmrU1nY/VW05
-	 RIs5RVpYiS/Own3Edru7LXET+RmFL/D+Lu/MjrzKE+wNb/qvLfmC0EANiOXWZzDX8lg==
+	t=1797621825;
+	b=oxTlAXiJ2gzGkrgbYRkvrA3DTDV6mtgVAv6PA4hka/XVpkA4Q+7Jrk8vSJvGM6j3Nhw4
+	 TbXnjINPI2TvnMtVoi2GhV0HU6enxdYGuyxlSVkl4YLaZnHMf3X9bQ2DGh3qrVFoxeWXc
+	 O5jWbkFacZniMpumF3I/slw51BwimPzg3mD+DsvoZEzr4zov1LFfxZ4RWgXikoJav6Fr/
+	 kwfHqXCgl+DtSihAAXUdwWGDjEuhhuvpsLboouW2Qb+vM/q5D17X3F3/IbjJjV8Y5U1sC
+	 fAjajWQaUVgC042h8pgm/9m+wzANT34LqgsLvU9FgVAEtAz+oSlfJ8eh9V3Ldns7FGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621825;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=L++mPzAKvuIaDqsAwwHVc78Sk0IpBQfK6n8B8gzf3k0=;
-	b=pdL6ienYqoykv0o/x1XjEeyiVr3NhL1uwxF1d2uJEKScKKWuzZ+73Ix7TSV3LWeacrqo
-	 mVvXwPq8bvmLewFtAcUaaJ60uvPPZwq/HTh5Gcka2Zmy7SNgnZ/X5UsrU1Ln208jf7IMe
-	 0LAz/HYEYOgbKRA4UxxX8PMbIRzXRHNDka1Tdwv6WlgRZR/IHNcT2aEVxkXnVGfb8znns
-	 vMxqkb12jqauYRdu7qCmrG2Ny3iS4ezz13HEsJ7jGs6v0MMkuGjdsqDxEScGN1HIqu0z5
-	 dgjhayMGwtM6ffnhVh+jZ4iDQRw8f0OuXarCazjIbooB+Iryr48XnG5YlxTH+bNz1cg==
+	bh=pZjUKDwMdgsqrUvNeBWf4yuv5fKOu/3ZDfvHQU366z8=;
+	b=xfLYS88y54/ZUfX7tX6LMvrPlAX6pxNKOJZG1Bu1O3JIeP7bZwTw1HU22Q62A6oJHaLd
+	 4OX7x+D/kSc/V+AVLaETPVUmpxnG3w3RmJAdO9xKN1/Qg7j+PZ8S/QLor8P6u8VZSy9l/
+	 vlPE69oEvDHhjSxIM825SYzKNZd2jQLNhjJjhPmLKW/Jyc8X5k98CJZVyw4GpYe7OxnAG
+	 EP7/zscTF7Z00dEgVHOczzwun3dlOWsMULsDmy0Cdwyc9Wrsw5ySfEl5l8/BvzZ/uyEl5
+	 QQ2q6LmOr2n64aWc6qXA51Wotahshv539afJwXh1W9Ph2CLQlgBp3oO02aafAjAx70Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MheLLSoJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=babdZWOd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 585DC606A6B2;
-	Fri, 18 Dec 2026 19:23:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3233E606B9C2;
+	Fri, 18 Dec 2026 19:23:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MheLLSoJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056FA1F000DA;
-	Fri, 18 Dec 2026 19:23:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=babdZWOd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D39E51F000D9;
+	Fri, 18 Dec 2026 19:23:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621801;
-	bh=L++mPzAKvuIaDqsAwwHVc78Sk0IpBQfK6n8B8gzf3k0=;
+	s=k20260515; t=1797621825;
+	bh=pZjUKDwMdgsqrUvNeBWf4yuv5fKOu/3ZDfvHQU366z8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=MheLLSoJx4LGBdzT+Frn1yDYHQm7d9egdhVrjmribbBEexmkztDhjVzz0k15CRIw7
-	 GTjbfs0jGeBPy31bY5lupnBRx6m4ESLK4AdJunbVyPYqrQAtj7uQRX0smYUkgt5BtG
-	 V9JFqnNZcrxor3qtwmULWV6MYzcNAMMUKLGrg7e1VtJ2+9LbDekG553eDmLYEkkgaG
-	 K1nFL/AKz0irgdM+8sNMQ62icf3ps2IpVHJlctxT3w4oI307YhoP8nzUwni+8kO6Lt
-	 +ZdJSo/lZ6Mw/zzYSjxb7n7Vur9QWkPhdOUwPxwkLABpKEMwhIZi0wSMddVq1/oquF
-	 YbmCWmoQzRUew==
+	b=babdZWOdWOyQ+4uKKwueX1zKaeIcp2kfIe2eDecwN4Wiy7DzelbczIADOBBK+GMZf
+	 874djJghVxVFeYwrYRGqRNActn+fpk8UZJuWf0vyxm9HBIJhvAUONam4hsBDJNXLpL
+	 9gAvowtlJr+1LZDv+gx+hmxedE4nBaAATVoXGiw52g4v5SX1AaHpzzTHMz3wO0MWGh
+	 ojP90Ue2rYGmFLqK3IoqmMkXcJKr3ta4+ylEhgavqcBhAyqGX6v8ya30GPs8ewDWZ7
+	 i88hLXNvgA1ugL4J2zrzmpeI+MiRBA9gObNCSX9aEXPLXlmkiBldl9fjj4l++8NDRh
+	 0pVPnmJZOCB0Q==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:50 +0100
-Subject: [PATCH RFC 52/83] pipe: don't sleep for pages with the pipe locked
- when writing
+Date: Fri, 18 Dec 2026 20:16:55 +0100
+Subject: [PATCH RFC 57/83] pipe: allocate the ring of F_SETPIPE_SZ without
+ the pipe lock
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-52-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-57-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,151 +71,262 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5719; i=brauner@kernel.org;
- h=from:subject:message-id; bh=PzRor3DeetR7NY7fqUHz7gn1pHsHWFbNFh0N6wJttvg=;
- b=kA0DAAoBjrBW1T7ssS0ByyZiAGslhvKhLcQQGJ0xrd9W4pIqnym96KVteyFaD7pctz5n0RiLm
- okCMwQAAQoAHRYhBO27a3LjkS29V1IRMI6wVtU+7LEtBQJrJYbyAAoJEI6wVtU+7LEtm+oP/3F5
- U3+cxhYkOD1VoiIzHyLjCQMwWkvd6SmHRLw1sMbOdyEuqB4dCKxHJSlG7CzdyeDGmN2Vx3fLBs8
- oVIu9mPe3FxJLm5MqyAgVA14aiuj1aXHISkLdMkaqsyAxu3NNNBCECul8hBvlZ220HmeLthHCBH
- EQrIeMOzue1quOyYo3ZWTfWSgY8uPA1P6HZZ/44TgtG3u+Cdh9F787xmXeYG12cuwS9YZq+Ag/i
- bwb9w8fScCcA7HXS89zXfR71zsRk1qNtbLdWNYTg3kG6SUBu1u2UexeEBLuh0iF8MZeOv0gGFxp
- 5leGCRF3ihG8ZG/leOGrB0NiO1lP2M3far9n4HN/tQP22xYSUA9zvcUWQr9s3GIyJrBasUaUgAi
- tg9n260qjX4W4PHQgSuZE5dmowhGVUdBsg2r/QrvJyRQUt+y7YnTPmmD4mj+txlteyzlulDYyFy
- 0uTlpq+VLbN8a3jL76jB1BAWuJB33NgZtcXIcGC2hQ57l6k/D0A+TfztrFPoAP3apC/ykLMmWmq
- IcF1QGS/CSQBD13mvV7WgrRqjxd1hH7EJGBxsP1N/G1KDE037HULyKo/hCmSi1a8bV0xxLS15+F
- 1tVqZZbsSbtA0PsLwfug3v1HpbxpmsL3G3RXaumwCwMaCgFmGQHTW6YAYXdo1CMeter889Zk+zK
- PNwup
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8844; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=mBu84YUVp6UbMniG+DYFLEaSjBexXmdkpqaVOaV1KoE=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYb6CsEjiKCW9QLQolfTItQ2I/4zjuNjvTUAx
+ Ho4UvSqnA2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG+gAKCRCOsFbVPuyx
+ LVRAEADKoLr0cXcPGu4R//0/0awEYg3ezYQM0pAfH8SinNDtiTEppnV1johxwfH/T3TNBBOdN1K
+ o23mnQrh4FqHWYwpckwvDqKIHvYCC1zYtHUuEFSBPdcXOQQ+eGdbzeH4cLnSqc5JGFX7J0AR10W
+ IGs7RClq9qMa9Ee5v3lwtgDSax0Ze7jbHY+4NSGbgJn9Wv8AhtKgFKhcYJHMiaNyLs554Br1ENC
+ sadvZJMQ7R5SHNbaZtjro5JlxdrqFF/U5Dogd+ozoA6OyjZH8Qx6736EAtHw3+GD0ZVbxedp1At
+ OHQctL2/3d1aBpXl3s5tPSRCcWp7PQpBoYS3WsgMRQcd3QZkF/tZcV0zoxNMowuuN17sl6ZRi5c
+ MMBYTOq2l0bFP0HflxN55dphM+gZFrYLCTREVMe6JT2cZ/bVDo27T/TKqDnx42H19obZjxZepME
+ w9NZK6Mf0t3g589ZRG+dbNWr8JuAiHKpFQc4dX7qPK/UtmAyYqj4QqpRDYMVod4IVTc0Pu2msbr
+ RUGnx/granG4vkKjk5zzG2YGqpfUu7HfW/61Pvl2bzz4yvsfJGrAVyQCJR3ve4Mzq3JSymfttoU
+ ki0m+RAs6/QBAZizCjF/jD55ALbOgCyEIGGEgqStj4hSHBP6KwlA7UFiPUDj2RnGtI3klm1GWt/
+ MzDtawYMMyPdACQ==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-A write() fills the pool of the pipe before it takes the pipe lock but
-the pool only holds eight pages. Every page after them is allocated with
-the pipe locked and that allocation can enter reclaim or be throttled
-for seconds in a memory cgroup that is over memory.high. All other tasks
-that want the pipe wait for that too. A FIONREAD waits behind such a
-write():
+F_SETPIPE_SZ allocates the new ring with the pipe locked. A big one is
+charged to the memory cgroup in one go and a cgroup that is over its
+memory.high throttles the task right there for seconds while all other
+tasks that want the pipe wait behind it:
 
   __mem_cgroup_handle_over_high+0x57a/0x7c0
   try_charge_memcg+0xb87/0x1100
   __memcg_kmem_charge_page+0x1dd/0x610
-  __alloc_frozen_pages_noprof+0x6af/0x30b0
-  alloc_pages_noprof+0x12/0x90
-  anon_pipe_write+0xb1d/0x1f50
-  vfs_write+0xa68/0xf90
+  __kmalloc_noprof+0x592/0x7c0
+  pipe_resize_ring+0x31/0x550
+  pipe_fcntl+0x742/0xc00
+  do_fcntl+0xd69/0x1640
 
-So don't let these allocations sleep. With the pipe locked we still take
-the pages of the pool first but allocate the rest without direct
-reclaim. A memory cgroup that is over memory.high then throttles the
-task when it returns to userspace. If such an allocation fails the write
-goes on as if its memory needed a page fault. It can sleep for the pages
-there. This is what xas_alloc() does with the xa_lock held and
-xas_nomem() once it is dropped. As long as memory isn't tight nothing
-changes for a write.
+So we look at the request with the pipe locked as before. If it may go
+ahead but there's no ring for it yet then we give the user back what it
+was charged, drop the pipe lock, allocate the ring and look again. The
+pipe may look different at that point. We remember what capable()
+returned the first time so it's called when and as often as before.
+pipe_resize_ring() takes the ring from its caller for that and hands
+back the old one which is freed once the pipe lock is dropped.
+
+Note that capable() is still called with the pipe locked. That's fine
+when the pipe lock becomes a spinlock later on. ipcperms() calls
+ns_capable() under rcu_read_lock() as well.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c | 51 +++++++++++++++++++++++++--------------------------
- 1 file changed, 25 insertions(+), 26 deletions(-)
+ fs/pipe.c                 | 82 +++++++++++++++++++++++++++++++++++------------
+ include/linux/pipe_fs_i.h |  4 ++-
+ kernel/watch_queue.c      |  7 +++-
+ 3 files changed, 71 insertions(+), 22 deletions(-)
 
 diff --git a/fs/pipe.c b/fs/pipe.c
-index ced7239ca1bc..4c3da5eb2416 100644
+index 347524ae012a..b0dc3e2360e6 100644
 --- a/fs/pipe.c
 +++ b/fs/pipe.c
-@@ -50,8 +50,10 @@
-  */
- #define PIPE_MIN_DEF_BUFFERS 2
- 
--/* The pages of a write(). */
-+/* The pages of a write(). With the pipe locked we don't do direct reclaim. */
- #define PIPE_PAGE_GFP		(GFP_HIGHUSER | __GFP_ACCOUNT)
-+#define PIPE_PAGE_GFP_NOWAIT	((PIPE_PAGE_GFP & ~__GFP_DIRECT_RECLAIM) | \
-+				 __GFP_NOWARN)
- 
- /*
-  * The max size that a non-root user is allowed to grow the pipe. Can
-@@ -215,10 +217,9 @@ static bool anon_pipe_prealloc_push(struct anon_pipe_prealloc *prealloc,
- 
- /*
-  * Top up the pipe's own pool, then take pipe->mutex and return with it held.
-- * The shortfall is allocated outside the lock; the push and the caller's write
-- * then run under a single lock acquisition, avoiding a separate prefill
-- * lock/unlock cycle. anon_pipe_get_page() drains the pool instead of allocating
-- * under the lock.
-+ * With the pipe locked a write takes its pages from the pool first so this is
-+ * where we allocate them, before the lock is taken. What the pool is missing
-+ * then is allocated with the pipe locked, without sleeping.
-  */
- static void anon_pipe_prefill_and_lock(struct pipe_inode_info *pipe, size_t len)
- {
-@@ -279,19 +280,6 @@ static void anon_pipe_trim_and_unlock(struct pipe_inode_info *pipe)
- 		put_page(excess[--nexcess]);
+@@ -2363,25 +2363,33 @@ unsigned int round_pipe_size(unsigned int size)
+ 	return roundup_pow_of_two(size);
  }
  
--static struct page *anon_pipe_get_page(struct pipe_inode_info *pipe)
--{
--	struct page *page;
--
--	/* Drain the prealloc pool before allocating. Called with mutex held. */
--	page = anon_pipe_prealloc_pop(&pipe->prealloc);
--	if (page)
--		return page;
--
--	/* FWIW: This is called with pipe->mutex held */
--	return alloc_page(PIPE_PAGE_GFP);
--}
--
- static void anon_pipe_put_page(struct pipe_inode_info *pipe,
- 			       struct page *page)
- {
-@@ -1242,10 +1230,10 @@ static bool anon_pipe_add_merge(struct pipe_inode_info *pipe, struct file *filp,
++struct pipe_buffer *pipe_alloc_ring(unsigned int nr_slots)
++{
++	return kzalloc_objs(struct pipe_buffer, nr_slots,
++			    GFP_KERNEL_ACCOUNT | __GFP_NOWARN);
++}
++
  /*
-  * Add what @pipe has space for under this lock hold. The first @merge bytes go
-  * to @mbuf, the last buffer, and the rest into pages of the pool. If the pool
-- * runs out we allocate the pages here. We copy with page faults disabled and no
-- * one sees the new buffers before the head is stored at the end. Returns false
-- * if the memory needs a page fault or a page can't be had. Nothing went in
-- * then.
-+ * runs out we allocate the pages here, without sleeping. We copy with page
-+ * faults disabled and no one sees the new buffers before the head is stored at
-+ * the end. Returns false if the memory needs a page fault or a page can't be
-+ * had without sleeping. Nothing went in then.
+- * Resize the pipe ring to a number of slots.
++ * Resize the pipe ring to a number of slots, with a ring of that many from
++ * pipe_alloc_ring() in *@ring. On success *@ring is the old ring, which the
++ * caller frees once the pipe is unlocked. Without a ring it returns 0 if the
++ * size is possible and the caller allocates it without the pipe lock.
+  *
+  * Note the pipe can be reduced in capacity, but only if the current
+  * occupancy and what is reserved don't exceed nr_slots; if they do, EBUSY
+  * will be returned instead.
   */
- static __always_inline bool anon_pipe_write_locked(struct pipe_write_state *wr,
- 						   struct pipe_buffer *mbuf,
-@@ -1265,10 +1253,20 @@ static __always_inline bool anon_pipe_write_locked(struct pipe_write_state *wr,
- 	}
- 	while (iov_iter_count(from) &&
- 	       !pipe_full(head, pipe->tail, pipe->max_usage)) {
--		struct page *page = anon_pipe_get_page(pipe);
-+		struct page *page = anon_pipe_prealloc_pop(&pipe->prealloc);
+-int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
++int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots,
++		     struct pipe_buffer **ring)
+ {
+-	struct pipe_buffer *bufs;
++	struct pipe_buffer *bufs = *ring;
+ 	unsigned int head, tail, mask, n;
  
--		if (unlikely(!page))
--			goto undo;
-+		if (unlikely(!page)) {
-+			/*
-+			 * The pool is empty. Allocate with the pipe lock held
-+			 * but don't sleep for it, like xas_alloc() does with
-+			 * the xa_lock held. If that fails the write goes on
-+			 * by reservation where it may sleep for the memory,
-+			 * like xas_nomem() does once the lock is dropped.
-+			 */
-+			page = alloc_page(PIPE_PAGE_GFP_NOWAIT);
-+			if (unlikely(!page))
-+				goto undo;
-+		}
- 		len = min_t(size_t, PAGE_SIZE, iov_iter_count(from));
- 		copied = copy_folio_from_iter_atomic(page_folio(page), 0,
- 						     len, from);
-@@ -1427,7 +1425,8 @@ static bool anon_pipe_write_commit(struct pipe_write_state *wr,
-  * The write goes on without the pipe lock. We reserve the slots that the rest
-  * needs, copy into our own pages and add them in one go, the first @merge bytes
-  * to the last buffer if it still takes them. We do that for memory that needs a
-- * page fault, after anon_pipe_write_locked() put nothing in.
-+ * page fault and for pages that can't be had without sleeping, after
-+ * anon_pipe_write_locked() put nothing in.
+ 	/* nr_slots larger than limits of pipe->{head,tail} */
+ 	if (unlikely(nr_slots > (pipe_index_t)-1u))
+ 		return -EINVAL;
+-
+-	bufs = kzalloc_objs(*bufs, nr_slots, GFP_KERNEL_ACCOUNT | __GFP_NOWARN);
+-	if (unlikely(!bufs))
+-		return -ENOMEM;
++	if (!bufs)
++		return 0;
+ 
+ 	spin_lock_irq(&pipe->rd_wait.lock);
+ 	mask = pipe->ring_size - 1;
+@@ -2391,7 +2399,6 @@ int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
+ 	n = pipe_occupancy(head, tail);
+ 	if (nr_slots < n + pipe->reserved) {
+ 		spin_unlock_irq(&pipe->rd_wait.lock);
+-		kfree(bufs);
+ 		return -EBUSY;
+ 	}
+ 
+@@ -2399,7 +2406,7 @@ int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
+ 	for (; n; n--, tail++)
+ 		bufs[tail & (nr_slots - 1)] = pipe->bufs[tail & mask];
+ 
+-	kfree(pipe->bufs);
++	*ring = pipe->bufs;
+ 	pipe->bufs = bufs;
+ 	pipe->ring_size = nr_slots;
+ 	if (pipe->max_usage > nr_slots)
+@@ -2417,11 +2424,31 @@ int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
+ 	return 0;
+ }
+ 
++/* F_SETPIPE_SZ allocates the ring without the pipe lock and then looks again. */
++struct pipe_resize {
++	struct pipe_buffer *bufs;	/* the new ring, then the old one */
++	int sys_resource, sys_admin;	/* what capable() said, -1 if not asked */
++};
++
++/*
++ * What capable() said before the ring was allocated holds after it. This way we
++ * call it just when and as often as if we had looked at the pipe once.
++ */
++static bool pipe_resize_capable(struct pipe_resize *rs, int cap)
++{
++	int *granted = cap == CAP_SYS_ADMIN ? &rs->sys_admin : &rs->sys_resource;
++
++	if (*granted < 0)
++		*granted = capable(cap);
++	return *granted;
++}
++
+ /*
+- * Allocate a new array of pipe buffers and copy the info over. Returns the
+- * pipe size if successful, or return -ERROR on error.
++ * Move the buffers to a ring of @arg bytes. Returns the pipe size if
++ * successful, 0 if it may but @rs has no ring yet, or -ERROR on error.
   */
- static noinline int anon_pipe_write_unlocked(struct pipe_write_state *wr,
- 					     size_t merge)
+-static long pipe_set_size(struct pipe_inode_info *pipe, unsigned int arg)
++static long pipe_set_size(struct pipe_inode_info *pipe, unsigned int arg,
++			  struct pipe_resize *rs)
+ {
+ 	unsigned long user_bufs;
+ 	unsigned int nr_slots, size;
+@@ -2444,7 +2471,8 @@ static long pipe_set_size(struct pipe_inode_info *pipe, unsigned int arg)
+ 	 * if the user is currently over a limit.
+ 	 */
+ 	if (nr_slots > pipe_slots(pipe) &&
+-			size > pipe_max_size && !capable(CAP_SYS_RESOURCE))
++			size > pipe_max_size &&
++			!pipe_resize_capable(rs, CAP_SYS_RESOURCE))
+ 		return -EPERM;
+ 
+ 	user_bufs = account_pipe_buffers(pipe->user, pipe->nr_accounted, nr_slots);
+@@ -2452,13 +2480,14 @@ static long pipe_set_size(struct pipe_inode_info *pipe, unsigned int arg)
+ 	if (nr_slots > pipe_slots(pipe) &&
+ 			(too_many_pipe_buffers_hard(user_bufs) ||
+ 			 too_many_pipe_buffers_soft(user_bufs)) &&
+-			pipe_is_unprivileged_user()) {
++			!pipe_resize_capable(rs, CAP_SYS_RESOURCE) &&
++			!pipe_resize_capable(rs, CAP_SYS_ADMIN)) {
+ 		ret = -EPERM;
+ 		goto out_revert_acct;
+ 	}
+ 
+-	ret = pipe_resize_ring(pipe, nr_slots);
+-	if (ret < 0)
++	ret = pipe_resize_ring(pipe, nr_slots, &rs->bufs);
++	if (ret < 0 || !rs->bufs)
+ 		goto out_revert_acct;
+ 
+ 	return pipe_slots(pipe) * PAGE_SIZE;
+@@ -2530,6 +2559,7 @@ static int pipe_shrink_wait(struct pipe_inode_info *pipe, unsigned int arg,
+ 
+ long pipe_fcntl(struct file *file, unsigned int cmd, unsigned int arg)
+ {
++	struct pipe_resize rs = { .sys_resource = -1, .sys_admin = -1 };
+ 	struct pipe_inode_info *pipe;
+ 	long ret;
+ 
+@@ -2541,10 +2571,19 @@ long pipe_fcntl(struct file *file, unsigned int cmd, unsigned int arg)
+ 
+ 	switch (cmd) {
+ 	case F_SETPIPE_SZ:
+-		ret = pipe_shrink_wait(pipe, arg, file->f_flags & O_NONBLOCK);
+-		if (ret)
+-			return ret;
+-		ret = pipe_set_size(pipe, arg);
++		for (;;) {
++			ret = pipe_shrink_wait(pipe, arg, file->f_flags & O_NONBLOCK);
++			if (ret)
++				goto out;
++			ret = pipe_set_size(pipe, arg, &rs);
++			if (ret || rs.bufs)
++				break;
++			__pipe_unlock(pipe);
++			rs.bufs = pipe_alloc_ring(round_pipe_size(arg) >> PAGE_SHIFT);
++			if (!rs.bufs)
++				return -ENOMEM;
++			__pipe_lock(pipe);
++		}
+ 		break;
+ 	case F_GETPIPE_SZ:
+ 		ret = pipe_slots(pipe) * PAGE_SIZE;
+@@ -2555,6 +2594,9 @@ long pipe_fcntl(struct file *file, unsigned int cmd, unsigned int arg)
+ 	}
+ 
+ 	__pipe_unlock(pipe);
++out:
++	/* The old ring, or one that wasn't needed after all. */
++	kfree(rs.bufs);
+ 	return ret;
+ }
+ 
+diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
+index 269efb73a831..556c8b3a88f8 100644
+--- a/include/linux/pipe_fs_i.h
++++ b/include/linux/pipe_fs_i.h
+@@ -388,7 +388,9 @@ bool too_many_pipe_buffers_hard(unsigned long user_bufs);
+ bool pipe_is_unprivileged_user(void);
+ 
+ /* for F_SETPIPE_SZ and F_GETPIPE_SZ */
+-int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots);
++struct pipe_buffer *pipe_alloc_ring(unsigned int nr_slots);
++int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots,
++		     struct pipe_buffer **ring);
+ long pipe_fcntl(struct file *, unsigned int, unsigned int arg);
+ struct pipe_inode_info *get_pipe_info(struct file *file, bool for_splice);
+ 
+diff --git a/kernel/watch_queue.c b/kernel/watch_queue.c
+index e2bdd5fb0db1..ffb28b9ba69b 100644
+--- a/kernel/watch_queue.c
++++ b/kernel/watch_queue.c
+@@ -237,6 +237,7 @@ long watch_queue_set_size(struct pipe_inode_info *pipe, unsigned int nr_notes)
+ 	struct watch_queue *wqueue = pipe->watch_queue;
+ 	struct page **pages;
+ 	unsigned long *bitmap;
++	struct pipe_buffer *bufs;
+ 	unsigned long user_bufs;
+ 	int ret, i, nr_pages;
+ 
+@@ -262,7 +263,11 @@ long watch_queue_set_size(struct pipe_inode_info *pipe, unsigned int nr_notes)
+ 	}
+ 
+ 	nr_notes = nr_pages * WATCH_QUEUE_NOTES_PER_PAGE;
+-	ret = pipe_resize_ring(pipe, roundup_pow_of_two(nr_notes));
++	ret = -ENOMEM;
++	bufs = pipe_alloc_ring(roundup_pow_of_two(nr_notes));
++	if (bufs)
++		ret = pipe_resize_ring(pipe, roundup_pow_of_two(nr_notes), &bufs);
++	kfree(bufs);
+ 	if (ret < 0)
+ 		goto error;
+ 
 
 -- 
 2.53.0
