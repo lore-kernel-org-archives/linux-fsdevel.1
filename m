@@ -1,57 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593240;
-	b=0c4nk6NVf7mEuaDce67r70BfUWtHVXkZftvSou0tFDejCKQQeVrX1uEm6WfepjvcP8tg
-	 RzzCwMUnuc1sv2WB/gOs79WtMzHQ0ezUJYr8s6JopCjR8K1wv48bxJ9jN+1vCIVt7A+bT
-	 QUp+7FJb4OA7uS2KoPprK9uBkhbc6VHFOkESkW51t6I9vAGgA5s64YRPxlum2Aw5+poF5
-	 3I+Wjv28PfZj+sb1gOGlPNqGUVgeW79TjsAWlDJi8tZ20h7xOuDMkCJWQJN43GLMJM4S9
-	 B3zAQQhJJMg+Kme27zbGbXAA6oH/0GgZbFdgO7FQvMuDoE5ak34b1tReNH70yXEXM2g==
+	t=1797595078;
+	b=dK0vS+Yl1t6OdFo0rlebr9jcqMDHs0OWe/s1ShpWS9KVZNLFBwtVfHQnohcium115gpL
+	 ZpvtAWLIvQ6s426SImZzSJnHJuIEVMQOQX95qadzaJzDBV2ZCAxy6bmRrfrzFC8UnzT6u
+	 X2aDDImxQrQa85t/TatWCZv8Bi09XwxYqV21tRYYRFGyiU7m0pqIyRBj7hWgc6qwHOXPE
+	 6+bmmZ570aZlWcMOt6Vdo46ogjfqongp5EZgZC6quZAmZnCwHqFik03JmelVwaUvKdZbb
+	 tKdKj+km12Y5rVBTBi8VJN6+O6RS/Hw5GDATBuNq0Tzkq99ywyYNY8mzskR9pDSEKSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593240;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=SQRiOIczJVbc5vEe/we6S/89U8WC0o/kE18B6deaVzc=;
-	b=KB8wOaNv1gwRMVdaWdgc6acjUtLwSZlxCFYYaNtcB/YWaHbFXHvhztrsQ3m+Rom9U+vH
-	 TGKf5GXy3e1dvUe4FWcMzMVFFaGpmrnoBQISBsIsuDfcyFbEq6lEvJ90TVNs35Y7+gUce
-	 rCtzg9O6QKXqJYX5zPRp/dc/Lku3pjYeQ+clHAlRA3jCvYOmxOBZhMtwkQt2tEU44rwIH
-	 cMe2w9tokScSNAzwpjRkaDj2Uwta7FE5iCWgSzBcX7ftisEQyNyzcO2JNgdlGOVi2LiLn
-	 dLFg4tcyy3eOYWeuouGgX617ALydhkTWbZoah583HjKDeLdY2Fw9kBascwj4vbqhexA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595078;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=NOl3RZ++aXAMBwU8zIoD5HRmkU9Ew1CjQ9AEbjSEWZY=;
+	b=UE/SmxevM01pvVZom1wXvollE7T2Cefr1jSSvLaet3yXiSJkXOiKMKPYIRmAxPvGQGMk
+	 iU8+azn/vkzGZHi9vaH6e7IFTAcOCVrxIISsRBZtZ5+icN0/vUf1AENxIcBbL6Wyip6pJ
+	 NWNHsb1RC1GOsHhtSZ+bV3Ass96M5SWNxDWpNzr+WJl32gADIYPVspGH2b1hs5lU5cHUB
+	 58BnAAFZqlPQ/Dzd9oGgTyqVfjSjpx6SlROlZRPB9aasqII6DPYVqOSRtKiLj3GDsOXvD
+	 APFZRuT4orG9zGiTd9JKFCKIUDe/ny00rNF+ke3DgOx+PscEJlHuYW5sU90vLm8Jeww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EO0u6Fi4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8vUHX9b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1297606A6BC;
-	Fri, 18 Dec 2026 11:27:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE69606A32D;
+	Fri, 18 Dec 2026 11:57:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EO0u6Fi4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A7981F000E4;
-	Fri, 18 Dec 2026 11:27:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8vUHX9b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433D11F000D9;
+	Fri, 18 Dec 2026 11:57:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797593240;
-	bh=SQRiOIczJVbc5vEe/we6S/89U8WC0o/kE18B6deaVzc=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=EO0u6Fi4/hUzrz7ErgvviAEXIgHIxQQRfilsDzCghSMekvYW/1Kbbk2fVP3X9uhlO
-	 cJvwpixNVSlmpBQhnldS/B1tzTG0EzhY9UW3BSIZ8H9kfK/9Dq4B0f1WPrSy/kFV7i
-	 FJao5SCmqujp7vo1Fd8eXCHc4P/JhTaj1j9Z2ErawyGnMTTLxG9waEGt+d2D5pcI3L
-	 nYIYCMLgZipngGAdj1nbzeQlfVzrRNU6Ub5oc3tyZoYJF4/aP1S8y1LMu4koBoUef3
-	 dCZJXkdZ/rMKrqnCusiOXN9QREbBWUDqrG3B8uf1F+cQ4qTYwBJv1DcK+TUA4Uph1O
-	 8i4KMpQOyHOzg==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Jarkko Sakkinen <jarkko@kernel.org>, Andy Lutomirski <luto@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Jarkko
- Sakkinen <jarkko@kernel.org>, Andrei Vagin <avagin@gmail.com>, Anna-Maria
- Behnsen <anna-maria@linutronix.de>, Dmitry Safonov <0x7f454c46@gmail.com>,
- Frederic Weisbecker <frederic@kernel.org>, Vincenzo Frascino
- <vincenzo.frascino@arm.com>, stable@vger.kernel.org
-Subject: Re: [PATCH RESEND] vdso/timens: Publish frozen offsets after vvar
- initialization
-In-Reply-To: <20261209221145.1259129-1-jarkko@kernel.org>
-References: <20261209221145.1259129-1-jarkko@kernel.org>
-Date: Fri, 18 Dec 2026 12:27:17 +0100
-Message-ID: <87a4m2esmi.ffs@fw13>
+	s=k20260515; t=1797595077;
+	bh=NOl3RZ++aXAMBwU8zIoD5HRmkU9Ew1CjQ9AEbjSEWZY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=A8vUHX9bcW48ugES+v5hJq8p4865iwgpTKX120aFcr/JvAXcUSN06FO3jLDJilMSY
+	 p+5KOkcgfDL4M9WC/mHdXN894Nlc7pY4ZBv8zz6HD+CL1IqbgrjVU5s4db2fa2eD77
+	 wnhYEjrXmI+ByI54fq7MUzj1SE2Az9xZWkf9+1VHw72zenmbwN+6Ar/Ymi4rROG28Q
+	 vr+CnGz6dIziyHQFkOXk3Mn8goZ+1PfiuGsPsNWwPNyiIVOMEajL2VE4cs6BFXNRrU
+	 A8kiUNlhckzURw8QCkutUEtGgqF81OUjZX6C8K3UYh1fcr7IY84D8wf/xt1oyLpZzH
+	 xgGiprOTwmX5g==
+Date: Fri, 18 Dec 2026 11:57:44 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>, 
+	Xiaokai Ran <ran.xiaokai@zte.com.cn>, Oscar Salvador <osalvador@suse.de>, 
+	Dan Williams <djbw@kernel.org>, Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
+	Suren Baghdasaryan <surenb@google.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	John Hubbard <jhubbard@nvidia.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
+	Wei Liu <wei.liu@kernel.org>, Naman Jain <namjain@linux.microsoft.com>, 
+	Michael Kelley <mhklinux@outlook.com>, Roman Kisel <romank@linux.microsoft.com>, 
+	Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+	Anshuman Khandual <anshuman.khandual@arm.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Jens Axboe <axboe@kernel.dk>, 
+	David Howells <dhowells@redhat.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
+	Jan Kara <jack@suse.cz>, Muchun Song <muchun.song@linux.dev>, 
+	Dave Jiang <dave.jiang@intel.com>, Steven Price <steven.price@arm.com>, 
+	Rakie Kim <rakie.kim@sk.com>, Mel Gorman <mgorman@suse.de>, 
+	David Rientjes <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
+	Vivek Kasireddy <vivek.kasireddy@intel.com>, Wei Yang <richard.weiyang@gmail.com>, 
+	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Sashiko <sashiko-bot@kernel.org>, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH 02/28] mm/migrate_device: split PMD migration entries of
+ all processes
+Message-ID: <ayUfqsAP2ATaX9ur@gremlin>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-2-294d43c772ab@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -61,40 +85,124 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-fixes_core_4-v1-2-294d43c772ab@kernel.org>
 
-On Thu, Dec 10 2026 at 00:11, Jarkko Sakkinen wrote:
+On Wed, Dec 16, 2026 at 09:03:02PM +0100, David Hildenbrand (Arm) wrote:
+> Ordinary folio migration allocates the destination before unmapping
+> the folio, which installs migration entries. If it fails allocating a THP,
+> it splits the source folio while it is still mapped, and only afterwards
+> unmaps the source folio.
+>
+> Device migration, however, installs the migration entries first, and
+> the driver allocates the destination pages afterwards. If the driver
+> falls back to small folios, migrate_vma_split_unmapped_folio() splits the
+> folio and the single PMD, but leaves PMD migration entries in other
+> mappings in place.
+>
+> If the THP is shared with other processes, for example, after fork(),
+> remove_migration_ptes() then finds PMD migration entries with a folio
+> that is not pmd-mappable, triggering the VM_BUG_ON_FOLIO() in
+> remove_migration_pte(), and installing a PMD that maps a small folio.
+>
+> Let's fix it by splitting the PMD migration entries of all processes
+> through an rmap walk.
+>
+> Reproduced with test_hmm by migrating a THP shared with a child process to
+> device memory with HMM_DMIRROR_FLAG_FAIL_ALLOC set:
+>
+>   kernel BUG at mm/migrate.c:377!
+>
+> This has medium urgency, as it requires migrating a THP shared with a
+> child to device memory and failing to allocate a destination THP.
+>
+> Fixes: 4265d67e405a ("mm/migrate_device: add THP splitting during migration")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-> Concurrent time threads can see frozen_offsets before vvar_page is
-> published. Synchronize the froze_offset update with smp_load_acquire()
-> and smp_store_release().
+Looks sensible, so:
 
-timens_set_vvar_page() is only invoked by timens_commit().
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-timens_commit() is invoked from three places:
+> ---
+>  mm/migrate_device.c | 30 ++++++++++++++++++++++--------
+>  1 file changed, 22 insertions(+), 8 deletions(-)
+>
+> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+> index d59413d92b089..c7c7752657298 100644
+> --- a/mm/migrate_device.c
+> +++ b/mm/migrate_device.c
+> @@ -964,16 +964,33 @@ static int migrate_vma_insert_huge_pmd_page(struct migrate_vma *migrate,
+>  	return 0;
+>  }
+>
+> +static bool migrate_vma_split_pmd_one(struct folio *folio,
+> +		struct vm_area_struct *vma, unsigned long addr, void *arg)
+> +{
+> +	DEFINE_FOLIO_VMA_WALK(pvmw, folio, vma, addr,
+> +			      PVMW_SYNC | PVMW_MIGRATION);
+> +
+> +	if (page_vma_mapped_walk(&pvmw)) {
+> +		if (!pvmw.pte)
+> +			split_huge_pmd_locked(vma, pvmw.address, pvmw.pmd, false);
+> +		page_vma_mapped_walk_done(&pvmw);
+> +	}
+> +	return true;
+> +}
+> +
+>  static int migrate_vma_split_unmapped_folio(struct migrate_vma *migrate,
+> -					    unsigned long idx, unsigned long addr,
+> -					    struct folio *folio)
+> +		unsigned long idx, struct folio *folio)
+>  {
+> +	struct rmap_walk_control rwc = {
+> +		.rmap_one = migrate_vma_split_pmd_one,
+> +	};
+>  	unsigned long i;
+>  	unsigned long pfn;
+>  	unsigned long flags;
+>  	int ret = 0;
+>
+> -	split_huge_pmd_address(migrate->vma, addr, false);
+> +	/* Process all PMD migration entries installed by try_to_migrate(). */
+> +	rmap_walk(folio, &rwc);
+>  	ret = folio_split_unmapped(folio, 0);
+>  	if (ret)
+>  		return ret;
+> @@ -995,8 +1012,7 @@ static int migrate_vma_insert_huge_pmd_page(struct migrate_vma *migrate,
+>  }
+>
+>  static int migrate_vma_split_unmapped_folio(struct migrate_vma *migrate,
+> -					    unsigned long idx, unsigned long addr,
+> -					    struct folio *folio)
+> +		unsigned long idx, struct folio *folio)
+>  {
+>  	return 0;
+>  }
+> @@ -1166,7 +1182,6 @@ static void __migrate_device_pages(unsigned long *src_pfns,
+>  	struct mmu_notifier_range range;
+>  	unsigned long i, j;
+>  	bool notified = false;
+> -	unsigned long addr;
+>
+>  	for (i = 0; i < npages; ) {
+>  		struct page *newpage = migrate_pfn_to_page(dst_pfns[i]);
+> @@ -1240,8 +1255,7 @@ static void __migrate_device_pages(unsigned long *src_pfns,
+>  					goto next;
+>  				}
+>  				nr = 1 << folio_order(folio);
+> -				addr = migrate->start + i * PAGE_SIZE;
+> -				if (migrate_vma_split_unmapped_folio(migrate, i, addr, folio)) {
+> +				if (migrate_vma_split_unmapped_folio(migrate, i, folio)) {
+>  					src_pfns[i] &= ~(MIGRATE_PFN_MIGRATE |
+>  							 MIGRATE_PFN_COMPOUND);
+>  					goto next;
+>
+> --
+> 2.56.1
+>
 
-   1) clone() -> copy_namespaces() -> timens_on_fork()
-
-      If and only if the new task is not sharing the VM of the process
-      which creates it. The new task is not live yet.
-
-   2) exec() -> exec_task_namespaces() -> timens_on_fork()
-
-      If the exec()'ing task gets a new name space. That task is single
-      threaded.
-
-   3) sys_setns() -> commit_nsset()
-
-      If and only if the validity check in sys_setns() succeeded.
-
-         sys_setns() -> validate_ns() -> ns->install()
-
-      timens_install()
-         if (!current_is_single_threaded())
-         	return -EUSERS;
-
-So where exactly is the concurrency to protect against?
-
-Thanks,
-
-        tglx
+--
+Cheers, Lorenzo
