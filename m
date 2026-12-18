@@ -1,138 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597278;
-	b=JmK9MfBEndVlcxkNBRmGl7nO+5o48FnSbqqpgahOga6cxDkpwSCrWWAJ89x2O4N7gkFP
-	 c0qWeYjRJapMgXtouoLDjAbkdUwFBhopd2Txo3eqZqKww5OPmM2faGrK/b9gUpOqYuPIo
-	 gHl70YiikYRKH28yZ/qDgLIi11pNpVGHjBb/0BzZkN59s1uYVa/iZcGBelsz6HE7Fah4q
-	 RMOyml4WopMMeogjUGFJHOT5//xIe4eQ2ignboZY2dWZoyVSz2EeUfT6JGsy80Go2Qi9U
-	 MuWsAsylldjFG9X3dT/OqXEU8VuaSLH0dg5iXJ+aY3IjbY3yj4QDabHq5tydsGxLtSg==
+	t=1797598198;
+	b=1wPbuqoL8bsYlaxIgC40uzLMizfZGjZjUnefGF1vLeH98Y/JUYQXW4LbTSi3UPgEcj6I
+	 //H+xThxD0mXM4+wPK/ZEQ6zVHTy0fsWsbTSxH8VRjRpHvnUuadEe6wz3inRzv3gmESaw
+	 28FzsV5QWemz5qrdu9sQrz1G263RiN246qlkk1K04mJJPnDmRocylp4p5cKYOvkhxE4h+
+	 OCpnRkrOREvDoL1qNR2g3Kxzg7bET4TDg4S7Ng+eHEwOyiqPjhMcGIgl0ixftZZqifQWe
+	 4Riw2yqvJPt0RkEQCXhIevsyg2hYRzEQtWhZtvr1evfvi7Q03jDF+Q5Yr8s3FM9AZ6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597278;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=JS2nEfCUTs5nmITcuhpxpo4kYrNodvfOTF73/jbhJJM=;
-	b=Ku340mJfvj77vuIkBziF+C1ez9rsy9qo5IIjBZ4CCdbeUleiPDUsqTEifh8hQ4Sq3HqG
-	 xlR0+8bS4kG2v9WiGHWG750SjMx+ajYeGI1zI7rDnBJhgmajwqoh0rmn0znr4rvVRpOj5
-	 ev45RdP0QVjUiFU38NkN+QdexBfCKegotkHnvdgfbXV2D0eUmQX2l9WtaCaZvLAh/yPgB
-	 tbVL2UMrzA1oIV5gowRIXCJ896DUc+PsEljiSzC/vIDlOFe63dfoEghG7RnN4Zwc9klgj
-	 9isZeBWdqEjDTbUuuyclv2jv531yRObDq60cn50HFoIVMt+LndOwnD3GPyNfPmkFJsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598198;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=6LdgvhQyA8Jk1qZcff2nMujXKDfgLkB8St/u96mOHpw=;
+	b=d2ShK+rfjID5Ata8W1nF+L5/G44sAgAbXIvcObDM78e7DdqsgQq8vKNxlBUGENmO/DrR
+	 ZddTpXquoQ1bXCrCe4YT9ViCKvOp/lCHhE2v5QA10+jyvvHvZ3FPq2TqfxRP36FLNBvV+
+	 w0VnGBkhnVVtwk+4KJxHWO6zVWnUn/DAUB8Y0xMMTo18xHchovL4S7JhJt03bN/sPIlm6
+	 cSu9p1pN5mxScq/wdqjx6TJHHsGyG8R4eUh9Eoebz30dDdE3AL56iQQN8oxSqPdQfZ6k/
+	 MgueBf80pjKvJv+okYOLYUCZYiDqYZdxQEtGEd6z0M0L2wTi/zOois32V0CgA2kPENQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLn4Yt03;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SVqC0XXo;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13518606A339;
-	Fri, 18 Dec 2026 12:34:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58051606A6B1
+	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 12:49:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58051606A6B1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLn4Yt03
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCC771F000D9;
-	Fri, 18 Dec 2026 12:34:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797597277;
-	bh=JS2nEfCUTs5nmITcuhpxpo4kYrNodvfOTF73/jbhJJM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VLn4Yt03pBOYpo/eYKNU9PUspp1SKc4X6DRpee7ejVpNFnhYZKJa6HleK7O/ZgC2Y
-	 Q4FbON15CFZwIUUX8r9qPOS88lwVB8CIUVrXSgs/ECJ34BrF22e9lFGRy6jxJU25UM
-	 p9U+upgzoW/FvRNBpD6Pr7c4QDOnj0DeKjq76/4ASM8OueOVEK2kqqZoAqNWvqb4hf
-	 O6qoyEbKHYr1cfYWyxIKB1OOm6X/BB2qxCv/6YRZKEB6oZRXLaTHRJu28hopTqt0EF
-	 9nz3gZBF2eiir1F7QqPWsiisXuyZUJI1grR/jKPJz2y4FQ+7ZmGN3FGvEYXCpxLS6b
-	 w+jBn3RzUkJPQ==
-Message-ID: <93c39216ce16e2a12b5f1931aec4320fc7d81b2e.camel@kernel.org>
-Subject: Re: [PATCH v7 00/10] filelock: share nfsd's delegation recall filter
-From: Jeff Layton <jlayton@kernel.org>
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: cel@kernel.org, alex.aring@gmail.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org, jack@suse.cz, tytso@mit.edu, adilger.kernel@dilger.ca, 
-	libaokun@linux.alibaba.com, ojaswin@linux.ibm.com, ritesh.list@gmail.com, 
-	yi.zhang@huawei.com, neil@brown.name, okorniev@redhat.com,
- dai.ngo@oracle.com, 	tom@talpey.com, rostedt@goodmis.org,
- mhiramat@kernel.org, 	mathieu.desnoyers@efficios.com, mjguzik@gmail.com,
- zhaogongyi@bytedance.com, 	hi@tychen.cc, linux-fsdevel@vger.kernel.org,
- linux-nfs@vger.kernel.org, 	linux-ext4@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Fri, 18 Dec 2026 07:34:34 -0500
-In-Reply-To: <20261218104355.47010-1-dennylin0707@gmail.com>
-References: <20261218104355.47010-1-dennylin0707@gmail.com>
-Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
- keydata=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
- QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SVqC0XXo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=6LdgvhQyA8Jk1qZcff2nMujXKDfgLkB8St/u96mOHpw=;
+	b=SVqC0XXoJ3KbyiIFxw2EwdSR4/m3eNsWf4crgC44PW/2FYH6UZF4zJJ7jAvZzS
+	f6GZ8Is4sY8Q1xXL8SRmaSdfZlv4u0myS8hCQDvppjhwjztCnf+pH5MO2v9RnpOx
+	T3I867omlR9wuqlSDdoQHDdQd9l/hfazCbyWc9i9il+Bc=
+Received: from [IPV6:2409:8951:5e1a:701:3fcf:3aae:9640:4cbe] (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3P_rRKyVr6e6bQg--.14121S2;
+	Fri, 18 Dec 2026 20:49:23 +0800 (CST)
+Message-ID: <1373125d-0080-471b-985a-d9399f3baba7@163.com>
+Date: Fri, 18 Dec 2026 20:49:21 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -142,188 +54,511 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 3/6] ntfs: update the in-memory sizes under the size
+ lock
+To: Hongling Zeng <zenghongling@kylinos.cn>, linkinjeon@kernel.org,
+ hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+ liubaolin@kylinos.cn, zhongling0719@126.com
+References: <20261218080422.2282795-1-zenghongling@kylinos.cn>
+ <20261218080422.2282795-4-zenghongling@kylinos.cn>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261218080422.2282795-4-zenghongling@kylinos.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3P_rRKyVr6e6bQg--.14121S2
+X-Coremail-Antispam: 1Uf129KBjvAXoW3KrWDGrW7uF1UWFy5Ww1Utrb_yoW8ZrWDGo
+	WfAFW3uw4kuFyYy3y0kw1DXryDu3yDG3y5JrZ8ZrsrCFnYgw4Uu347Ww1rWr4fC34rKr1j
+	gFn7tFWkCFy7tFyxn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUeUUUDUUUU
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hMj7WslK9Oh-QAA3d
 
-On Fri, 2026-12-18 at 10:43 +0000, Hungyu Lin wrote:
-> With F_SETDELEG the owner of a file can make unlink(), rename(),
-> chmod() and chown() of it hang: remove the delegation when it is
-> recalled and set it again right away. The new delegation was never
-> broken, so __break_lease() keeps waiting for it. nfsd already keeps
-> recently recalled delegations in a bloom filter, but that filter is
-> private to nfsd.
->=20
-> Move nfsd's filter to fs/locks.c and use it for both nfsd and
-> F_SETDELEG, with one pair of filters per superblock. When a delegation
-> being broken is removed, record its key; refuse a new delegation while
-> its key is in the filter. Refuse changes to an existing delegation once
-> an unlock is pending. The record and lookup for the local lease path
-> are serialized by the inode's flc_lock.
->=20
-> Changes in v7:
-> - nfsd computes its key and takes its reference to the filters the
->   first time it tries to grant a delegation on a file, instead of in
->   nfsd4_file_hash_insert() for every OPEN (Jeff)
-> - zero the buffer that the filehandle is encoded into (Jeff)
-> - describe in this letter how FS_IOC_SETVERSION can fill the filters
->   (Jeff)
-> - Link to v6: https://lore.kernel.org/r/20261216150730.96063-1-dennylin07=
-07@gmail.com
->=20
-> Changes in v6:
-> - key the filters on a hash of the filehandle that exportfs_encode_fid()
->   returns, and of the inode number and i_generation only if it returns
->   none, so files in btrfs snapshots no longer share a key (Tianyi, Jeff)
-> - compute the key only where sleeping is allowed and keep the hash in
->   nfs4_file and in a new file_lease field, fl_deleg_hash (Jeff)
-> - FILE_LOCKING selects EXPORTFS
-> - keep the filters per superblock, so that filling them on one
->   filesystem no longer refuses delegations on the others (Jeff)
-> - inode_set_generation() also gives the delegations on the inode the new
->   key, and carries a blocked key over when the inode has no lock context
-> - check the filter after leases_enable, so F_SETDELEG still fails with
->   -EINVAL when leases are disabled
-> - say in patch 3 that F_SETDELEG now fails with -EAGAIN for 30 to 60
->   seconds after a recall
-> - delegation_blocked() takes the key along with the inode
-> - Link to v5: https://lore.kernel.org/r/20261215081231.96219-1-dennylin07=
-07@gmail.com
->=20
-> Changes in v5:
-> - move nfsd's bloom filter into fs/locks.c and share it with
->   F_SETDELEG (Jeff)
-> - drop the lease manager of its own for F_SETDELEG and check the
->   filter in generic_add_lease() for every delegation (Jeff)
-> - use an inode-based key for both callers and carry a blocked key across
->   ext2/ext4 SETVERSION changes
-> - age the filters by elapsed time
-> - refuse changes to a delegation pending unlock
-> - move the refusal trace into the shared lookup so nfsd refusals are
->   counted too
-> - make the shared filters 1024 bits; nfsd's were 256
-> - no Cc: stable any more, see below
-> - new subject, was "filelock: don't hand out a delegation that was just
->   recalled"
-> - Link to v4: https://lore.kernel.org/r/20261210234108.29596-1-dennylin07=
-07@gmail.com
->=20
-> Changes in v4:
-> - note the inode again when a recalled delegation is given up or times
->   out, and block for two to four lease break times, as the breaker can
->   still be waiting after one to two
-> - keep the time the filters were last swapped, like nfsd, instead of
->   dividing the time by lease-break-time, so that a change of
->   lease-break-time only changes how long they are kept
-> - don't take the lock when the filters are empty, like nfsd
-> - hash s_dev instead of the super_block pointer
-> - Link to v3: https://lore.kernel.org/r/20261209122806.87651-1-dennylin07=
-07@gmail.com
->=20
-> Changes in v3:
-> - block new delegations after a recall in a lease manager of their own
->   for F_SETDELEG, like nfsd, instead of in __break_lease() and
->   generic_add_lease() (Jeff)
-> - block for one to two lease break times (Jeff)
-> - add a tracepoint for refused delegations (Jeff)
-> - __break_lease(), try_break_deleg(), struct delegated_inode,
->   struct file_lock_context and the trace flags are not changed any more
-> - new subject, was "filelock: don't hand out a delegation that is being
->   recalled"
-> - Link to v2: https://lore.kernel.org/r/20261204024948.26010-1-dennylin07=
-07@gmail.com
->=20
-> Changes in v2:
-> - don't lift the block early, set it only once a breaker waits again
-> - break the leases that are set while __break_lease() is waiting
-> - Link to v1: https://lore.kernel.org/r/20261116061502.44674-1-dennylin07=
-07@gmail.com
->=20
-> nfsd's key changes from a hash of its knfsd_fh to a hash of the
-> filehandle that exportfs_encode_fid() returns for the inode. That one
-> depends neither on the export nor on the parent directory, so nfsd and
-> F_SETDELEG get the same key for an inode, and the knfsd filehandles of
-> one inode share it. Like the knfsd_fh, it tells files in btrfs snapshots
-> apart. Encoding may sleep, so nfsd computes the key the first time it
-> tries to grant a delegation on a file, and generic_add_lease() before
-> taking flc_lock.
->=20
-> The key is only as precise as the filesystem's filehandle. Filesystems
-> without export operations, such as cifs and exfat, and handles larger
-> than MAX_HANDLE_SZ get the inode number and i_generation, as in v5. A
-> filesystem that fails to encode a handle only some of the time, as
-> overlayfs can when an allocation fails, gives that inode two keys, and
-> a request under the other key is not refused, as before this series.
->=20
-> The owner can change i_generation with FS_IOC_SETVERSION on ext2, or
-> on ext4 without metadata_csum, and the filehandle contains it. The
-> SETVERSION paths go through inode_set_generation(), which gives the
-> delegations on the inode the new key and records the new key if the old
-> one is blocked. A real generation change starts the 30 to 60 seconds
-> again; setting the same value does not. Each change to a new value while
-> the key is blocked adds one more entry, so the owner of a file can also
-> fill the filters of its filesystem with repeated FS_IOC_SETVERSION calls
-> on that one file, more cheaply than with recalls. As with recalls, this
-> stays within the filters of that filesystem. A limit on how often the
-> key is carried over would let the owner get past the filter again by
-> changing the generation once more than the limit allows, so the series
-> does not add one.
->=20
-> A recall that nfsd starts on its own, without a VFS break, records the
-> key kept in nfs4_file, which is still the one from before a generation
-> change, so a request under the new generation can miss it. The previous
-> knfsd_fh key contained i_generation as well and had the same boundary.
-> When a delegation is removed after a VFS break, lease_modify() records
-> the key kept in its file_lease, which follows the generation.
->=20
-> Patch 9 enlarges each filter from 256 to 1024 bits to reduce false
-> positives with both callers adding entries. Patch 10 gives each
-> superblock its own filters; they are allocated the first time a
-> delegation is requested on the superblock or nfsd first tries to grant
-> one on a file there, and nfsd holds a reference to them for its recall
-> callback. The filters remain approximate, and the users of one
-> filesystem can still fill its filters with repeated recalls.
->=20
-> Nothing is marked for stable: the fix needs patch 1, which is larger
-> than the stable rules allow. A backport would need patches 1 to 4 and
-> 6 to 8.
->=20
-> The delegation tests in xfstests (src/locktest.c, generic/786 and
-> generic/787) set a delegation again on the same inode right after a
-> recall and fail with this. I will send a change for locktest that gives
-> each of those tests a new file and retries F_SETDELEG for a while when
-> it gets EAGAIN, since an unrelated inode can now hit the filter too.
->=20
-> The series is based on nfsd-testing, because "NFSD: Report
-> WND4_CONTENTION for a recently recalled file" changes the line that
-> patches 1 and 5 touch in __alloc_init_deleg(). On mainline, only that
-> line of context differs.
->=20
-> Hungyu Lin (10):
->   filelock: move nfsd's delegation bloom filters into file locking
->   filelock: age delegation bloom filters by elapsed time
->   filelock: block new delegations after a recalled one is removed
->   filelock: reject changes to delegations pending unlock
->   filelock: trace delegation grants blocked by the bloom filter
->   filelock: add inode_set_generation() helper
->   ext2: use inode_set_generation() for EXT2_IOC_SETVERSION
->   ext4: use inode_set_generation() for EXT4_IOC_SETVERSION
->   filelock: enlarge the shared delegation bloom filters
->   filelock: keep the delegation bloom filters per superblock
->=20
->  fs/Kconfig                      |   1 +
->  fs/ext2/ioctl.c                 |   3 +-
->  fs/ext4/ioctl.c                 |   3 +-
->  fs/locks.c                      | 267 ++++++++++++++++++++++++++++++++
->  fs/nfsd/nfs4state.c             | 100 ++++--------
->  fs/nfsd/state.h                 |   3 +
->  fs/super.c                      |   2 +
->  include/linux/filelock.h        |  41 +++++
->  include/linux/fs/super_types.h  |   4 +
->  include/trace/events/filelock.h |  20 +++
->  10 files changed, 370 insertions(+), 74 deletions(-)
->=20
->=20
-> base-commit: b333863075709f5f14764c4cbd580a6873f74619
 
-This all looks good to me. Probably, this needs to go in via
-Christian's tree.
 
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
+在 2026/12/18 16:04, Hongling Zeng 写道:
+> The runtime mutation paths update data_size, initialized_size and
+> allocated_size without size_lock, racing with the readers that use the
+> lock to obtain a coherent snapshot.
+> 
+> Protect the shrink and expand tails, make-resident and resident-resize
+> paths, insert/collapse range, KEEP_SIZE rollback, internal initialized
+> size updates, preallocation trimming, the index root reparent, the
+> compressed size recalculation, and the writers in
+> ntfs_attr_set_data_size() and ntfs_new_attr_flags().  Group assignments
+> that form one logical size-state update into the same critical section
+> where possible.
+> 
+> The attribute record updates and the record dirtying stay outside the
+> lock; they are serialized by the mft record lock.  The checks that gate a
+> few of the stores, such as the bounds of ntfs_attr_set_data_size(), also
+> read the fields without the lock: they run under the same record lock,
+> which already serializes them against the other writers, so size_lock is
+> still only needed to publish the new value to readers.  The inode load,
+> creation and eviction paths are unchanged, because the inode is not
+> concurrently visible there.  All the paths here are already serialized
+> against one another by the inode lock or the relevant MFT record lock;
+> size_lock only publishes the result to readers.
+> 
+> LOCKING PROTOCOL:
+> - size_lock protects: data_size, initialized_size, allocated_size,
+>    itype.compressed.size (allocated size for compressed files)
+> - itype.compressed.block_size, block_size_bits, block_clusters are NOT
+>    protected by size_lock (reader and writer access patterns confirmed)
+> 
+> Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+> Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+> Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
+> ---
+>   fs/ntfs/attrib.c | 79 +++++++++++++++++++++++++++++++++++++-----------
+>   fs/ntfs/ea.c     |  3 ++
+>   fs/ntfs/file.c   |  3 ++
+>   fs/ntfs/index.c  |  5 +++
+>   fs/ntfs/inode.c  | 38 +++++++++++++++++------
+>   5 files changed, 101 insertions(+), 27 deletions(-)
+> 
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index ced5665ccc0f..5d161f48c686 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -2436,6 +2436,7 @@ int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size)
+>   	struct ntfs_attr_search_ctx *ctx;
+>   	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
+>   	int err = 0;
+> +	unsigned long flags;
+>   
+>   	if (!NInoNonResident(ni))
+>   		return -EINVAL;
+> @@ -2450,7 +2451,9 @@ int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size)
+>   		goto out_ctx;
+>   
+>   	ctx->attr->data.non_resident.initialized_size = cpu_to_le64(new_size);
+> +	write_lock_irqsave(&ni->size_lock, flags);
+>   	ni->initialized_size = new_size;
+> +	write_unlock_irqrestore(&ni->size_lock, flags);
+>   	mark_mft_record_dirty(ctx->ntfs_ino);
+>   out_ctx:
+>   	ntfs_attr_put_search_ctx(ctx);
+> @@ -2468,6 +2471,7 @@ int ntfs_attr_set_data_size(struct ntfs_inode *ni, loff_t new_size)
+>   {
+>   	struct ntfs_attr_search_ctx *ctx;
+>   	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
+> +	unsigned long flags;
+>   	int err = 0;
+>   
+>   	if (!NInoNonResident(ni) || new_size < ni->initialized_size ||
+> @@ -2484,7 +2488,9 @@ int ntfs_attr_set_data_size(struct ntfs_inode *ni, loff_t new_size)
+>   		goto out_ctx;
+>   
+>   	ctx->attr->data.non_resident.data_size = cpu_to_le64(new_size);
+> +	write_lock_irqsave(&ni->size_lock, flags);
+>   	ni->data_size = new_size;
+> +	write_unlock_irqrestore(&ni->size_lock, flags);
+>   	/* Update data size in the index. */
+>   	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
+>   		NInoSetFileNameDirty(ni);
+> @@ -3776,6 +3782,7 @@ static int ntfs_attr_update_meta(struct attr_record *a, struct ntfs_inode *ni,
+>   		struct ntfs_inode *locked_ni, bool defer_attrlist)
+>   {
+>   	int sparse, err = 0;
+> +	unsigned long flags;
+>   	struct ntfs_inode *base_ni;
+>   	struct super_block *sb = ni->vol->sb;
+>   
+> @@ -3881,7 +3888,9 @@ static int ntfs_attr_update_meta(struct attr_record *a, struct ntfs_inode *ni,
+>   			goto out;
+>   		}
+>   
+> +		write_lock_irqsave(&ni->size_lock, flags);
+>   		ni->itype.compressed.size = new_compr_size;
+> +		write_unlock_irqrestore(&ni->size_lock, flags);
+>   		a->data.non_resident.compressed_size = cpu_to_le64(new_compr_size);
+>   	}
+>   
+> @@ -4341,6 +4350,7 @@ static int ntfs_attr_make_resident(struct ntfs_inode *ni, struct ntfs_attr_searc
+>   	struct attr_record *a = ctx->attr;
+>   	int name_ofs, val_ofs, err;
+>   	s64 arec_size, freed;
+> +	unsigned long flags;
+>   
+>   	ntfs_debug("Entering for inode 0x%llx, attr 0x%x.\n",
+>   			(unsigned long long)ni->mft_no, ni->type);
+> @@ -4446,8 +4456,10 @@ static int ntfs_attr_make_resident(struct ntfs_inode *ni, struct ntfs_attr_searc
+>   	ni->flags &= ~FILE_ATTR_SPARSE_FILE;
+>   	NInoClearEncrypted(ni);
+>   	ni->flags &= ~FILE_ATTR_ENCRYPTED;
+> +	write_lock_irqsave(&ni->size_lock, flags);
+>   	ni->initialized_size = ni->data_size;
+>   	ni->allocated_size = ni->itype.compressed.size = (ni->data_size + 7) & ~7;
+> +	write_unlock_irqrestore(&ni->size_lock, flags);
+>   	ni->itype.compressed.block_size = 0;
+>   	ni->itype.compressed.block_size_bits = ni->itype.compressed.block_clusters = 0;
+>   	return 0;
+> @@ -4471,6 +4483,10 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
+>   	s64 first_free_vcn;
+>   	s64 nr_freed_clusters;
+>   	int err;
+> +	unsigned long flags;
+> +	s64 allocated_size, blocks;
+> +	bool update_data, update_initialized;
+> +	bool compressed, set_blocks;
+>   	struct ntfs_inode *base_ni;
+>   	bool runlist_locked = locked_ni == ni;
+>   
+> @@ -4541,14 +4557,18 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
+>   	 * above the data size to keep preallocated clusters, so never raise
+>   	 * them.
+>   	 */
+> -	if (newsize < ni->data_size) {
+> +	write_lock_irqsave(&ni->size_lock, flags);
+> +	update_data = newsize < ni->data_size;
+> +	update_initialized = newsize < ni->initialized_size;
+> +	if (update_data)
+>   		ni->data_size = newsize;
+> -		ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
+> -	}
+> -	if (newsize < ni->initialized_size) {
+> +	if (update_initialized)
+>   		ni->initialized_size = newsize;
+> +	write_unlock_irqrestore(&ni->size_lock, flags);
+> +	if (update_data)
+> +		ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
+> +	if (update_initialized)
+>   		ctx->attr->data.non_resident.initialized_size = cpu_to_le64(newsize);
+> -	}
+>   	mark_mft_record_dirty(ctx->ntfs_ino);
+>   	ntfs_attr_put_search_ctx(ctx);
+>   
+> @@ -4616,16 +4636,21 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
+>   		}
+>   
+>   		/* Prepare to mapping pairs update. */
+> -		ni->allocated_size = ntfs_cluster_to_bytes(vol, first_free_vcn);
+> -
+> -		if (NInoSparse(ni) || NInoCompressed(ni)) {
+> -			if (nr_freed_clusters) {
+> -				ni->itype.compressed.size -=
+> -					ntfs_cluster_to_bytes(vol, nr_freed_clusters);
+> -				VFS_I(base_ni)->i_blocks = ni->itype.compressed.size >> 9;
+> -			}
+> -		} else
+> -			VFS_I(base_ni)->i_blocks = ni->allocated_size >> 9;
+> +		allocated_size = ntfs_cluster_to_bytes(vol, first_free_vcn);
+> +		compressed = NInoSparse(ni) || NInoCompressed(ni);
+> +		set_blocks = !compressed || nr_freed_clusters;
+> +		write_lock_irqsave(&ni->size_lock, flags);
+> +		ni->allocated_size = allocated_size;
+> +		if (compressed && nr_freed_clusters) {
+> +			ni->itype.compressed.size -=
+> +				ntfs_cluster_to_bytes(vol, nr_freed_clusters);
+> +			blocks = ni->itype.compressed.size;
+> +		} else {
+> +			blocks = allocated_size;
+> +		}
+> +		write_unlock_irqrestore(&ni->size_lock, flags);
+> +		if (set_blocks)
+> +			VFS_I(base_ni)->i_blocks = blocks >> 9;
+>   
+>   		/* Write mapping pairs for new runlist. */
+>   		err = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
+> @@ -4904,7 +4929,9 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
+>   		}
+>   
+>   		/* Prepare to mapping pairs update. */
+> +		write_lock_irqsave(&ni->size_lock, flags);
+>   		ni->allocated_size = ntfs_cluster_to_bytes(vol, first_free_vcn);
+> +		write_unlock_irqrestore(&ni->size_lock, flags);
+>   		if (ni->type == AT_ATTRIBUTE_LIST && !runlist_locked) {
+>   			/*
+>   			 * Making room for the list's mapping pairs can resize
+> @@ -4950,7 +4977,9 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
+>   	}
+>   
+>   	/* Update data size. */
+> +	write_lock_irqsave(&ni->size_lock, flags);
+>   	ni->data_size = newsize;
+> +	write_unlock_irqrestore(&ni->size_lock, flags);
+>   	ctx->attr->data.non_resident.data_size = cpu_to_le64(newsize);
+>   	/* Update data size in the index. */
+>   	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
+> @@ -4996,7 +5025,9 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
+>   			ntfs_error(sb, "Failed to restore old mapping pairs");
+>   
+>   		if (NInoSparse(ni) || NInoCompressed(ni)) {
+> -			ni->itype.compressed.size =  org_compressed_size;
+> +			write_lock_irqsave(&ni->size_lock, flags);
+> +			ni->itype.compressed.size = org_compressed_size;
+> +			write_unlock_irqrestore(&ni->size_lock, flags);
+>   			VFS_I(base_ni)->i_blocks = ni->itype.compressed.size >> 9;
+>   		} else
+>   			VFS_I(base_ni)->i_blocks = ni->allocated_size >> 9;
+> @@ -5032,6 +5063,7 @@ static int ntfs_resident_attr_resize(struct ntfs_inode *attr_ni, const s64 newsi
+>   	struct ntfs_volume *vol = attr_ni->vol;
+>   	struct super_block *sb = vol->sb;
+>   	int err = -EIO;
+> +	unsigned long flags;
+>   	struct ntfs_inode *base_ni, *ext_ni = NULL;
+>   
+>   attr_resize_again:
+> @@ -5080,10 +5112,12 @@ static int ntfs_resident_attr_resize(struct ntfs_inode *attr_ni, const s64 newsi
+>   					newsize);
+>   		if (!err) {
+>   			/* Update attribute size everywhere. */
+> +			write_lock_irqsave(&attr_ni->size_lock, flags);
+>   			attr_ni->data_size = attr_ni->initialized_size = newsize;
+>   			attr_ni->allocated_size = (newsize + 7) & ~7;
+>   			if (NInoCompressed(attr_ni) || NInoSparse(attr_ni))
+>   				attr_ni->itype.compressed.size = attr_ni->allocated_size;
+> +			write_unlock_irqrestore(&attr_ni->size_lock, flags);
+>   			if (attr_ni->type == AT_DATA && attr_ni->name == AT_UNNAMED)
+>   				NInoSetFileNameDirty(attr_ni);
+>   			goto resize_done;
+> @@ -5886,6 +5920,7 @@ int ntfs_non_resident_attr_insert_range(struct ntfs_inode *ni, s64 start_vcn, s6
+>   	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
+>   	struct ntfs_volume *vol = ni->vol;
+>   	struct ntfs_attr_search_ctx *ctx;
+> +	unsigned long flags;
+>   	int ret;
+>   
+>   	if (ni->type != AT_DATA)
+> @@ -5902,10 +5937,12 @@ int ntfs_non_resident_attr_insert_range(struct ntfs_inode *ni, s64 start_vcn, s6
+>   		return ret;
+>   	}
+>   
+> +	write_lock_irqsave(&ni->size_lock, flags);
+>   	ni->allocated_size += ntfs_cluster_to_bytes(vol, len);
+>   	ni->data_size += ntfs_cluster_to_bytes(vol, len);
+>   	if (ntfs_cluster_to_bytes(vol, start_vcn) < ni->initialized_size)
+>   		ni->initialized_size += ntfs_cluster_to_bytes(vol, len);
+> +	write_unlock_irqrestore(&ni->size_lock, flags);
+>   	ret = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
+>   	up_write(&ni->runlist.lock);
+>   	if (ret)
+> @@ -5943,6 +5980,8 @@ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn,
+>   	int dst_cnt;
+>   	int ret;
+>   	size_t new_rl_cnt;
+> +	unsigned long flags;
+> +	s64 allocated_size;
+>   
+>   	if (ni->type != AT_DATA)
+>   		return -EOPNOTSUPP;
+> @@ -5976,6 +6015,7 @@ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn,
+>   	ni->runlist.rl = rl;
+>   	ni->runlist.count = new_rl_cnt;
+>   
+> +	write_lock_irqsave(&ni->size_lock, flags);
+>   	ni->allocated_size -= ntfs_cluster_to_bytes(vol, len);
+>   	if (ni->data_size > ntfs_cluster_to_bytes(vol, start_vcn)) {
+>   		if (ni->data_size > ntfs_cluster_to_bytes(vol, (start_vcn + len)))
+> @@ -5990,8 +6030,10 @@ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn,
+>   		else
+>   			ni->initialized_size = ntfs_cluster_to_bytes(vol, start_vcn);
+>   	}
+> +	allocated_size = ni->allocated_size;
+> +	write_unlock_irqrestore(&ni->size_lock, flags);
+>   
+> -	if (ni->allocated_size > 0) {
+> +	if (allocated_size > 0) {
+>   		ret = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
+>   		if (ret) {
+>   			up_write(&ni->runlist.lock);
+> @@ -6101,6 +6143,7 @@ int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bo
+>   	int err = 0;
+>   	struct runlist_element *rl;
+>   	bool balloc;
+> +	unsigned long flags;
+>   
+>   	if (ni->type != AT_DATA)
+>   		return -EINVAL;
+> @@ -6148,7 +6191,9 @@ int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bo
+>   				err = -EIO;
+>   				goto out_unmap;
+>   			}
+> +			write_lock_irqsave(&ni->size_lock, flags);
+>   			ni->data_size = old_data_size;
+> +			write_unlock_irqrestore(&ni->size_lock, flags);
+>   			i_size_write(VFS_I(ni), old_data_size);
+>   			if (NInoNonResident(ni))
+>   				ctx->attr->data.non_resident.data_size =
+> diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
+> index 63c705a01df9..121eedc6a8c3 100644
+> --- a/fs/ntfs/ea.c
+> +++ b/fs/ntfs/ea.c
+> @@ -679,6 +679,7 @@ static int ntfs_new_attr_flags(struct ntfs_inode *ni, __le32 fattr)
+>   	__le16 new_aflags;
+>   	u16 old_name_ofs, old_mp_ofs;
+>   	int mp_size, mp_ofs, name_ofs, old_arec_size, arec_size, err;
+> +	unsigned long flags;
+>   
+>   	m = map_mft_record(ni);
+>   	if (IS_ERR(m))
+> @@ -838,7 +839,9 @@ static int ntfs_new_attr_flags(struct ntfs_inode *ni, __le32 fattr)
+>   		if (new_aflags & ATTR_IS_COMPRESSED || ni->vol->major_ver < 3)
+>   			a->data.non_resident.compression_unit = 4;
+>   		a->data.non_resident.compressed_size = 0;
+> +		write_lock_irqsave(&ni->size_lock, flags);
+>   		ni->itype.compressed.size = 0;
+> +		write_unlock_irqrestore(&ni->size_lock, flags);
+>   		if (a->data.non_resident.compression_unit) {
+>   			ni->itype.compressed.block_size = 1U <<
+>   				(a->data.non_resident.compression_unit +
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 5a041108cecf..8b948b946f61 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -95,6 +95,7 @@ static int ntfs_trim_prealloc(struct inode *vi)
+>   	s64 vcn_ds, vcn_tr;
+>   	ssize_t rc;
+>   	int err = 0;
+> +	unsigned long flags;
+>   
+>   	inode_lock(vi);
+>   	mutex_lock(&mrec_ni->mrec_lock);
+> @@ -121,7 +122,9 @@ static int ntfs_trim_prealloc(struct inode *vi)
+>   			ni->runlist.rl = NULL;
+>   			ntfs_error(vol->sb, "Preallocated block rollback failed");
+>   		} else {
+> +			write_lock_irqsave(&ni->size_lock, flags);
+>   			ni->allocated_size = ntfs_cluster_to_bytes(vol, vcn_tr);
+> +			write_unlock_irqrestore(&ni->size_lock, flags);
+>   			err = ntfs_attr_update_mapping_pairs_locked(
+>   					ni, 0, ni);
+>   			if (err)
+> diff --git a/fs/ntfs/index.c b/fs/ntfs/index.c
+> index f80cd42ed0d1..39e669b390e9 100644
+> --- a/fs/ntfs/index.c
+> +++ b/fs/ntfs/index.c
+> @@ -1376,6 +1376,7 @@ static int ntfs_ir_reparent(struct ntfs_index_context *icx)
+>   	u32 old_value_length;
+>   	int ix_root_size;
+>   	int ret = 0;
+> +	unsigned long flags;
+>   
+>   	ntfs_debug("Entering\n");
+>   
+> @@ -1431,9 +1432,11 @@ static int ntfs_ir_reparent(struct ntfs_index_context *icx)
+>   		if (ret)
+>   			goto resize_failed;
+>   
+> +		write_lock_irqsave(&icx->idx_ni->size_lock, flags);
+>   		icx->idx_ni->data_size = ix_root_size;
+>   		icx->idx_ni->initialized_size = ix_root_size;
+>   		icx->idx_ni->allocated_size = (ix_root_size + 7) & ~7;
+> +		write_unlock_irqrestore(&icx->idx_ni->size_lock, flags);
+>   		i_size_write(VFS_I(icx->idx_ni), ix_root_size);
+>   	}
+>   
+> @@ -1453,9 +1456,11 @@ static int ntfs_ir_reparent(struct ntfs_index_context *icx)
+>   		if (ret)
+>   			goto resize_failed;
+>   
+> +		write_lock_irqsave(&icx->idx_ni->size_lock, flags);
+>   		icx->idx_ni->data_size = ix_root_size;
+>   		icx->idx_ni->initialized_size = ix_root_size;
+>   		icx->idx_ni->allocated_size = (ix_root_size + 7) & ~7;
+> +		write_unlock_irqrestore(&icx->idx_ni->size_lock, flags);
+>   		i_size_write(VFS_I(icx->idx_ni), ix_root_size);
+>   	}
+>   	ntfs_ie_set_vcn(ie, new_ib_vcn);
+> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+> index 3a8f94c3b880..f422c91e1685 100644
+> --- a/fs/ntfs/inode.c
+> +++ b/fs/ntfs/inode.c
+> @@ -3869,14 +3869,18 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
+>   	struct super_block *sb = vi->i_sb;
+>   	unsigned long flags;
+>   	s64 old_data_size;
+> +	s64 new_initialized_size = pos + count;
+> +	s64 initialized_size;
+> +	s64 data_size;
+>   	int ret;
+>   
+> -	/* Snapshot the rollback target under size_lock. */
+> +	/* Snapshot the rollback target and the bound below under size_lock. */
+>   	read_lock_irqsave(&ni->size_lock, flags);
+>   	old_data_size = ni->data_size;
+> +	initialized_size = ni->initialized_size;
+>   	read_unlock_irqrestore(&ni->size_lock, flags);
+>   
+> -	if (pos + count <= ni->initialized_size)
+> +	if (new_initialized_size <= initialized_size)
+>   		return 0;
+>   
+>   	if (NInoEncrypted(ni) && NInoNonResident(ni))
+> @@ -3885,7 +3889,7 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
+>   	if (NInoCompressed(ni))
+>   		return -EOPNOTSUPP;
+>   
+> -	if (pos + count > old_data_size) {
+> +	if (new_initialized_size > old_data_size) {
+>   		ret = ntfs_attr_truncate(ni, pos + count);
+>   		if (ret) {
+>   			ntfs_debug("Failed to truncate attribute");
+> @@ -3932,25 +3936,39 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
+>   		}
+>   	}
+>   
+> +	/* ntfs_attr_truncate() may have updated data_size, re-read it */
+> +	read_lock_irqsave(&ni->size_lock, flags);
+> +	data_size = ni->data_size;
+> +	read_unlock_irqrestore(&ni->size_lock, flags);
+> +
+>   	if (!NInoNonResident(ni)) {
+> -		if (likely(i_size_read(vi) < ni->data_size))
+> -			i_size_write(vi, ni->data_size);
+> +		if (likely(i_size_read(vi) < data_size))
+> +			i_size_write(vi, data_size);
+>   		return 0;
+>   	}
+>   
+>   	/* Named streams initialize gaps after dropping the MFT record lock. */
+>   	if (ntfs_inode_is_named_stream(ni)) {
+> -		if (i_size_read(vi) < ni->data_size)
+> -			i_size_write(vi, ni->data_size);
+> +		if (i_size_read(vi) < data_size)
+> +			i_size_write(vi, data_size);
+>   		return 0;
+>   	}
+>   
+> -	if (pos + count > ni->initialized_size) {
+> +	/* Re-read to avoid race after possible truncate */
+> +	read_lock_irqsave(&ni->size_lock, flags);
+> +	initialized_size = ni->initialized_size;
+> +	read_unlock_irqrestore(&ni->size_lock, flags);
+> +
+> +	if (new_initialized_size > initialized_size) {
+
+Hi Hongling,
+    Thanks for the patch.
+    There is one point I would like to discuss.
+    As far as I can tell, this re-read gives the same value as the
+  snapshot at the top of the function, and the test below it is therefore
+  always true.  The ntfs_attr_truncate() above is a grow, which changes
+  allocated_size and data_size but not initialized_size, and nothing else
+  can change initialized_size in between, since the callers hold the base
+  inode'smrec_lock.  The function also returns early when pos + count is
+not above the first snapshot.
+    Could you check whether I have this right?
+    If so, I think the re-read and the test could be removed.
+    What do you think? Looking forward to your opinion.
+
+Thanks,
+Baolin.
+
+>   		ctx->attr->data.non_resident.initialized_size = cpu_to_le64(pos + count);
+>   		mark_mft_record_dirty(ctx->ntfs_ino);
+> +
+> +		write_lock_irqsave(&ni->size_lock, flags);
+>   		ni->initialized_size = pos + count;
+> -		if (i_size_read(vi) < ni->initialized_size)
+> -			i_size_write(vi, ni->initialized_size);
+> +		write_unlock_irqrestore(&ni->size_lock, flags);
+> +
+> +		if (i_size_read(vi) < new_initialized_size)
+> +			i_size_write(vi, new_initialized_size);
+>   	}
+>   	return 0;
+>   }
+
