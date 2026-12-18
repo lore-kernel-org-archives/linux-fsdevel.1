@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589450;
-	b=ZwCMjbYWBaoKk3XP/1a3dzYkvpnfWEZiHZjhz44FsZTz7x+271ph/KR1KxsDDJV6m2bG
-	 68UESKvHJFeKM+/+8xqTvazZAcfLRlJ5PGjmrWUirEgKVkHd6Pm3UWr5dpelfgjL/2H7R
-	 mGsDaKtvVebRgIJu4rijRGm1RVG4JuxPfciZT2GIymiloR3CmvRpjp4N0chY4GvKfIa69
-	 x5VBiabwCE1KOLzBcme79vvSxIkDKLie7SBbe5FmPyt6xU09aoFIYhFd8qXWUBLuMNF7A
-	 VV46OxSkikoTPH8mF5eB6GRBck+/Q6uJoyp6DTSMPG7ALzp4lahUjXNw82yFeWyhLAA==
+	t=1797589456;
+	b=yGS+p2vmyEyaUFAtZQGu9I64CGoHPw6JcebqjIzD4ZDI8T4YZDv4+6LHZPUIGxVKAh5H
+	 5LsfwXLNTRD9As3cn3hB2dtEzZeRmbZYmEbXWgoyRPnNqKwcWloTKzhnaN3lvpespNkUi
+	 9278CZwWxtxScHItMUe+i2kaimHjCpLam3BZ50l4FFg3QacasaB7hIe85kL9uf/qAtKcK
+	 Uq1LBLEMvM5v+he/JM0Lv6rBcd+R+++pzYSJarEcwV0W8Q0SBfIZSNgXWIdaJ5hyvW7fJ
+	 ILKgfJ6eWuj11b+OawRsJoUcaZRdFHFpFcgzOnOzuM5Lf7I/qkVhhgRkqT8BLdp1xDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589456;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+AvpYpmz3uec5qLxhYGvTF7NVMWERytWBR08tPwqVqI=;
-	b=0N7Al4U8zBI/vJDjSL+n35SUcu5kZstR2gK+D1lcmX8SgyyEpt0OE52ePZ0JNkc/C4oN
-	 HVPlNDXWm9lnyfkOAe/LLz9D+aQRb0+67MZ/Pwhqn89RfSTyQLesCb0RZbb4dd/xKGdrL
-	 2+AcjGij9VBbH5oB/1mVLGhb1qOgW7HvIlWfZZYSOY2+7mcdDIxzUBBfJHXVX5SV9avRH
-	 ud2Tf8qEUe+FbPJx4RHqGtUAw+MHcLbWpCs0qdY4EHVI56dxVEMtP1pta6XXtZP8a0emM
-	 3U9iHbvDzQKARYOzKCA+ZnEaP3XvbxQ9BPFOpjI50VcOAv2RdkY548YD8hW12ad5feg==
+	bh=ar1KBIT1pjsIyGaL3NOr2lbhPIsGiKDyiCcQ3w/hlQs=;
+	b=zT8BMsbop1/y7wXv9SChkZ+RsCZG8dTN5raFe5XWykzoB4eO0GqE1M3s+g/s3vPBPFVN
+	 SxCg2tm+QAJ8D3QI/+j9pJFfMbV6admzLRdlq+QJwVhrO4KgLlDMWSCylIDW83L5sQjQu
+	 pA04naMniqIT8Kq4YDt59Ly2BMy4v5QeXvD3zexYu7XF4lqupSiByI3EXsjfNB0DxKeBk
+	 InYDyAEy2e3Dg0XHwNC5CkcdbxEd2pF14fgawZowOnHzTiT6JeYxvOwWHmdP9QekkXstJ
+	 mR2Xc2ON9pr0RDG20yuD3Y83FvzNeJ7ujAGOlhfoaQCv1jPpA36MA+qUeO7DGW7TOSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=XNfQM6PB;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Edso3SOG;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A67606A339
-	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 10:24:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92A67606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9EA7606A332
+	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 10:24:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9EA7606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=XNfQM6PB
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8eeedbd7ae3so770967b3a.2
-        for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 02:24:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Edso3SOG
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso264879a91.1
+        for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 02:24:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797589450; x=1798194250; darn=vger.kernel.org;
+        d=bytedance.com; s=google; t=1797589455; x=1798194255; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+AvpYpmz3uec5qLxhYGvTF7NVMWERytWBR08tPwqVqI=;
-        b=XNfQM6PBa7I8xkvwcumf8CvOT5I55QsMgvmI+xwYcw5fAs94G76sxozQrssTQuVy/z
-         yqMQmYKZG+hXeRFTSu+BCtt3bMHlHJdS/z0R9+0iSFtyfU4xoHrl2oSFN5dCsgQI5+/H
-         p3E/EaOB3ZY4qit0RHVMnirAx9eMO4QW+9D6evcCPn9ez4RN1jnD41nq5Z9KePKxTAh2
-         Pm/IzqJBXDvw5q37JTpo/yLKgtwCMrUTk5/YemYosB/1WmvLiHUE1rp1QjZDvlPNussM
-         QzmWfbI5hJ5OQLICp2xRvfoytcquK2j/9ULHV2rEWb8CxnJFAdShLX9Fn5IrA5dpQ/Wb
-         j2MQ==
+        bh=ar1KBIT1pjsIyGaL3NOr2lbhPIsGiKDyiCcQ3w/hlQs=;
+        b=Edso3SOGbOhVBubsVnyDT7UG7jd7gi0dE8YPlWOT2Wmd3hIMsKx0TGS1Mt4ZX77VTk
+         3Vd7d6Ivsqp1+6Z1UUrkaibVTQZRTzx0N7lsbQYB6hsELmpg7NjXuFj8wJ60tsqPiRPw
+         s5AOZ9KsU4Cpe/PdN4vLv6J0kXsnxi/AmZZKefZw9q4xgqDo2z7LXC2iYVPn8iMR9OaQ
+         DdPXljR1+BuUTZ4OrFAsWPsO0RoXpnfPO0r2KnYd4r5oK8VRbFdfN647JHn3AflfHt//
+         P0qqQa2fvVGAosn2mE4SXIL1GBXtD5FubRjBDXVu0iavyS0L/ij2eL/80FiXiOtjzr7f
+         cI4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797589450; x=1798194250;
+        d=1e100.net; s=20260707; t=1797589455; x=1798194255;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+AvpYpmz3uec5qLxhYGvTF7NVMWERytWBR08tPwqVqI=;
-        b=1+JqbCrHBE7PMNxVgqc86doIZYt+XxwLjcrHV1FvpU/81s4ANBZrNNDN/z6REpZlb5
-         C2HthVRT5qLgI89AMyotqvtyxHq6dVe2ZWFaiVzuKafCIBWPEC02lwHTRBpWws2MpnGS
-         a2SFzvrphfTtSX3nTtlL/V/1HWqKrdEfLB6WLFSlDYzmqqBYIfso4jkSZ3yiPjzOb7bq
-         jrNOXaW0pfKlc9Bth1uPQUFRZ0u0Sg3DCGd3kn5NUUbRuCHeVSazbKedl/npeAzNqB8q
-         EWXaCnDgZVKYS8YcRME5jEyQ3N0hrBvM+1h3pPSbWwaq/JoQjepYCjL1s462H4Qx0RXR
-         qZ4Q==
-X-Forwarded-Encrypted: i=1; AL+hErEYQcLiIWQ0bjK5FoLujU0C8YEp/31hYgm42caz+KijvdGWPZ/auC5RrDfDhXgQe/EtrPx1LZqeFKivrxal@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJ8Jc2rL1SyvACTVaFDh6P7MYQiu0SduJDDSpZ/YvTBOHUJ0nm
-	Qj/0EmM5mYpW/1Goez3TmJwf8f6otQVVB8kcuwrXymZurrcglalDFK+oRuH/0UR1R8Y=
-X-Gm-Gg: AZFdTZfYYJ62aZmjWbkguVDsmOw4zTqsbEOB8ny+lTUMo1wmNw0TL71qB2M+3mVs+1G
-	xev+D4o6sxk6hL2CwqbkQUQ3fLcJ7p5/qUKrs6zbIlsQP5b2uX4CxOYHk09pgEZ5OVafqNIlQIi
-	31FbmT4XkfD+cLvAqOsHY+Qr0uu0nkbmZ/3aV+3dMgd9XwH2N5JYQQBZUpPnJB9iYr6qqGQTloH
-	P1BUXu2mF1X7GUuu2OjbkOEJ64rJwL8p5Z0owWALThg05/soVbi+XjDlskmcML9TCtOjbiwg+wZ
-	fQYCHo4G1zK+rr9ezinwZfv1Fk/OHJmysc49EB0PRJ9KZMvFunZGHa2CfQVSRfYrs3xUVMDwPQN
-	iGK6tdzUjPW1AVTPZhZUW0qNdQHJZq4E87wu2DZ5hs5BEw1e+CQ5EVNz+/MFZmHEZSmVREnS0yy
-	dYagFUaVd5fOgKpQ3PatfVs2yvsd349bZIBA5gn9UDiRx2Nb7Xsv3JbQsjZXRyhmaWOCY+xa0Z2
-	grgnnzfcTXh3plg9auVXVrmFbCuXSJqgh3rI2sT1hqFkjeZuA678X0cS0ImNZAGSLYesjcfy1n/
-	1RJtQWMC/GChnLwT922gSaCjshUuFaQfVInv7D4pY7WsvYY+EI1uRA==
-X-Received: by 2002:a05:6a00:1490:b0:8e0:b503:ad9b with SMTP id d2e1a72fcca58-8f22c0398c6mr1402377b3a.3.1797589449916;
-        Fri, 18 Dec 2026 02:24:09 -0800 (PST)
-Received: from localhost ([116.132.239.0])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a2b180dsm10565727b3a.43.2026.12.18.02.24.08
+        bh=ar1KBIT1pjsIyGaL3NOr2lbhPIsGiKDyiCcQ3w/hlQs=;
+        b=XKiJ8tuzI+rFzX5Cc9k+9d1PKCYI9vhb4H9xXuF2FK5rLh4ZkWdgrpR1HsL5A6sgyy
+         gvmU3DyDIV7YQAaFJ/fwHS0i1F2+5iq2sN/Izch4jE7eL/QjeNGt2a0Y0kD5zxhmVMyl
+         2I4e5Fbtsrp2uvNbgRn0sSpBByopsV2rGGbtGF4KyDILHu/p16NzwVyYBaamx5I4iWkM
+         3UpzbYzW4vipz8Lgixz+pMcuv0UjQ2UCQrocmqUcZVNNWfuTLnAq1RwCO8PMuPA/khYB
+         Ig36kPF8+ymiNj0yaYP+Fbo/NY5P9g5OW8CIVUtFwXmvG73opA1CJkel1kkR0QZnaAfV
+         bUlw==
+X-Forwarded-Encrypted: i=1; AL+hErEjucbfOlVommKrtsxfjmjpuMpaOSx1uJHU63LCbJvzdNAmPQ3fUKitVv/ZcIyT9UqZK0u0yB5McylCez8/@vger.kernel.org
+X-Gm-Message-State: AB4q+uFvkujW1RoHzREdUbKsmR5c9goZQv8UBO57dEcKLFFayFrBk34A
+	G1m5TvA4MnR4Mu/5+G2H4vsy2DHtq6PRpHP3OVidi2YCwO9iUlTL42sNfUQJBnLPInQ=
+X-Gm-Gg: AZFdTZceiIxWnaDv2YDSpYYnLy4F+dRMn1lOK01Acv0U0h2pxaVVfq0bkxjiW72KTMi
+	qdIjqDi5OPI4JB5bcFup8KgOBjWHIQhBm0HVbZUu8B73zwO9wGGjsFPnZqOplyY2RH/FZTo7IQ6
+	rJyCvybFPkVOLWhfrKLfFEoOr4yMLpKwug/eyr2LGZbOZyQRmsguhnLB+zRdEUzu0uE4JqFf8ag
+	oj2NcKG2SRy05Sb12eMW985nuOtOYjsqEdvFnzfSwjG/qHvqWkYVfymtkP+QZzRupL8e02yS4zo
+	kURkgP+KHb0TPJFAbpPSpxz1wYT0QrFOMIJkPd0kz/qiGq95Clsx6jgWsyRKxF57p8E1rKzobOx
+	+2qwMFfK3IRtAsIpAzhdiEd92iOEMHGNBQLxDueK4fa3FzXgM1hLBAqcnS4mzInYEqe/vKSv8lQ
+	GiL3sQEHKO0LvzLz4z3oAHdxdbioC512XIdJqNzmLtBDw3EMCE9M40fvsqlf2rhDJvOoG8BI8nw
+	8u00IdH9wI+SQV1RGUSwq4ZGKCMZrzTB1dgZCEBAw260Kv493vyMmg6z5KCsssQLiXnlqTFaQmR
+	pmzIcwFxU4wcRS7B6x0o0LlFy6m6oJtjvWj5ICn+EnRxDiTWAlGO0OY=
+X-Received: by 2002:a17:90b:3ec6:b0:3a0:d7f2:5a58 with SMTP id 98e67ed59e1d1-3b96fac3cb8mr2720229a91.3.1797589454977;
+        Fri, 18 Dec 2026 02:24:14 -0800 (PST)
+Received: from localhost ([116.132.239.31])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5339e13e1sm56502305ad.25.2026.12.18.02.24.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:24:09 -0800 (PST)
+        Fri, 18 Dec 2026 02:24:14 -0800 (PST)
 From: Julian Sun <sunjunchao@bytedance.com>
 To: linux-ext4@vger.kernel.org
 Cc: tytso@mit.edu,
@@ -87,9 +87,9 @@ Cc: tytso@mit.edu,
 	brauner@kernel.org,
 	linux-fsdevel@vger.kernel.org,
 	linux-xfs@vger.kernel.org
-Subject: [PATCH 2/3] ext4: clear dirty folios in ext4_writepages() on shutdown
-Date: Fri, 18 Dec 2026 18:23:52 +0800
-Message-Id: <20261218102353.2641547-3-sunjunchao@bytedance.com>
+Subject: [PATCH 3/3] ext4: clear dirty folios in ext4_iomap_writepages() on shutdown
+Date: Fri, 18 Dec 2026 18:23:53 +0800
+Message-Id: <20261218102353.2641547-4-sunjunchao@bytedance.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261218102353.2641547-1-sunjunchao@bytedance.com>
 References: <20261218102353.2641547-1-sunjunchao@bytedance.com>
@@ -104,106 +104,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When an ext4 filesystem is shut down (EXT4_FLAGS_SHUTDOWN), read entry
-points already return -EIO, so pre-existing dirty folios can neither be
-written back nor read out for backup. Currently ext4_writepages()
-returns -EIO immediately without clearing dirty state, leaving those
-folios pinned and unreclaimable until all open file descriptors are
-closed and the inodes are evicted, which can trigger memory pressure or
-OOM for other workloads.
+Like ext4_writepages(), ext4_iomap_writepages() currently returns -EIO
+immediately on EXT4_FLAGS_SHUTDOWN without clearing pre-existing dirty
+folios, bypassing iomap's standard writeback-failure cleanup.
 
-On forced shutdown, discard dirty folios in ext4_writepages() under
-s_writepages_rwsem before returning -EIO, clearing folio/buffer dirty
-state and delayed allocation reservations so the folios can be
-reclaimed cleanly. Handling this in ext4_writepages() rather than
-ext4_do_writepages() keeps the normal writeback path and the jbd2
-commit path (ext4_normal_submit_inode_data_buffers()) untouched.
-
-EXT4_FLAGS_EMERGENCY_RO is intentionally left unchanged so users can
-still read and back up dirty pagecache without kswapd reclaiming it.
+On forced shutdown, only return early when the mapping has no dirty
+folios, letting iomap_writepages() run its standard error path to
+discard dirty state and delayed allocations (matching XFS).
+EXT4_FLAGS_EMERGENCY_RO continues to return early without discarding
+dirty folios.
 
 Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
 ---
- fs/ext4/inode.c | 77 +++++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 75 insertions(+), 2 deletions(-)
+ fs/ext4/inode.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 0069592f75c4..c1928102a492 100644
+index c1928102a492..0aa78edb3e37 100644
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -3227,6 +3227,64 @@ static int ext4_do_writepages(struct mpage_da_data *mpd)
- 	return ret;
- }
- 
-+/*
-+ * Discard dirty folios on forced shutdown so they become reclaimable.
-+ * Called from ext4_writepages() with s_writepages_rwsem held.
-+ */
-+static void ext4_shutdown_writepages(struct address_space *mapping,
-+				     struct writeback_control *wbc)
-+{
-+	struct inode *inode = mapping->host;
-+	struct folio *folio = NULL;
-+	int iter_err = 0;
-+
-+	while ((folio = writeback_iter(mapping, wbc, folio, &iter_err))) {
-+		struct buffer_head *head = folio_buffers(folio);
-+		bool has_delalloc = false;
-+
-+		/* Clear data=journal flag so ext4_release_folio() can free it. */
-+		if (folio_test_checked(folio))
-+			folio_clear_checked(folio);
-+
-+		if (head) {
-+			struct buffer_head *bh = head;
-+
-+			do {
-+				clear_buffer_dirty(bh);
-+				if (buffer_delay(bh)) {
-+					clear_buffer_delay(bh);
-+					clear_buffer_mapped(bh);
-+					has_delalloc = true;
-+				}
-+				bh = bh->b_this_page;
-+			} while (bh != head);
-+		}
-+
-+		if (has_delalloc) {
-+			ext4_lblk_t lblk = folio_pos(folio) >> inode->i_blkbits;
-+			ext4_lblk_t len = folio_size(folio) >> inode->i_blkbits;
-+
-+			/*
-+			 * Drop non-shrinkable EXT4_ES_DELAYED extents and
-+			 * release delayed space reservations while the fd
-+			 * remains open.
-+			 */
-+			down_write(&EXT4_I(inode)->i_data_sem);
-+			ext4_es_remove_extent(inode, lblk, len);
-+			up_write(&EXT4_I(inode)->i_data_sem);
-+		}
-+
-+		/*
-+		 * Record -EIO before ending writeback so concurrent waiters
-+		 * see the error; cycle writeback state to clear xarray tags.
-+		 */
-+		mapping_set_error(mapping, -EIO);
-+		__folio_start_writeback(folio, false);
-+		folio_end_writeback(folio);
-+		folio_unlock(folio);
-+	}
-+}
-+
- static int ext4_writepages(struct address_space *mapping,
- 			   struct writeback_control *wbc)
- {
-@@ -3239,9 +3297,24 @@ static int ext4_writepages(struct address_space *mapping,
- 	int ret;
- 	int alloc_ctx;
+@@ -4648,9 +4648,18 @@ static int ext4_iomap_writepages(struct address_space *mapping,
+ 		.ops = &ext4_writeback_ops,
+ 	};
  
 +	/*
 +	 * On forced shutdown, reads already return -EIO so dirty folios cannot
-+	 * be read out for backup; proceed to discard them so they can be
-+	 * reclaimed. Under EMERGENCY_RO, keep them pinned for user recovery.
++	 * be read out for backup; let iomap_writepages() discard them so they
++	 * can be reclaimed. Under EMERGENCY_RO, keep them pinned for recovery.
 +	 */
  	ret = ext4_emergency_state(sb);
 -	if (unlikely(ret))
@@ -213,16 +140,25 @@ index 0069592f75c4..c1928102a492 100644
 +		    !mapping->nrpages ||
 +		    !mapping_tagged(mapping, PAGECACHE_TAG_DIRTY))
 +			return ret;
-+
-+		alloc_ctx = ext4_writepages_down_read(sb);
-+		if (!ext4_inode_buffered_iomap(mapping->host))
-+			ext4_shutdown_writepages(mapping, wbc);
-+		ext4_writepages_up_read(sb, alloc_ctx);
-+		return -EIO;
 +	}
  
- 	alloc_ctx = ext4_writepages_down_read(sb);
- 	ret = ext4_do_writepages(&mpd);
+ 	/*
+ 	 * Submit the pending zeroed EOF block range if the entire
+@@ -4665,11 +4674,13 @@ static int ext4_iomap_writepages(struct address_space *mapping,
+ 	 */
+ 	if (!ext4_inode_buffered_iomap(inode)) {
+ 		ext4_writepages_up_read(sb, alloc_ctx);
+-		return 0;
++		return ret;
+ 	}
+ 
+ 	trace_ext4_writepages(inode, wbc);
+ 	ret = iomap_writepages(&wpc);
++	if (!ret)
++		ret = ext4_emergency_state(sb);
+ 	trace_ext4_writepages_result(inode, wbc, ret, nr - wbc->nr_to_write);
+ 	ext4_writepages_up_read(sb, alloc_ctx);
+ 
 -- 
 2.39.5
 
