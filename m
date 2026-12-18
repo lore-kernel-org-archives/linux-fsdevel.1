@@ -1,80 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620333;
-	b=zGPndJgiU1gIpgPpRTHOWVH6XLie+oa0iojFPcb2t5b2GoXkWKM/iSeI48z25Ai+PM5f
-	 YW/RvnmqVHVq6Nag0H5IRJvTxVovrEXGW4rTEpy3wZpLJK0WiVgWKu+GkDef/C7mc7BG+
-	 GB+CDVD1UQ4uDnM1mMZPKNOpdUKK1xFCrWyFz72pOMpFSC94t5VNzKPJ1PAIyTRPBzIuT
-	 OIXwo3aapcYJtEGcRQ4vg6uQgPEZug8sWIsdU/mBwVVD4rdEBpaMpTpBm4+5wsl8hOKyy
-	 AvRX8oreh8fI1E+sJC3bARCBz++pzKiQZ8TZ3xzyViFP1ZGgrEwwQ1Xi1j5q0FJ0VMw==
+	t=1797620555;
+	b=TetTZHT7ggl223YyTrCWRZNMK+NdBYp2buAfjVlppDJm7Y0cjPvWsyITMIsHlx6+8qZQ
+	 5YDNptNTA2KPSqzDSNpV9admfa1J46Cp1Rck7FnCJ16N68BgJmbkgpvZNkVkAsWhWc1Mz
+	 PFfffUxKEhw/t8a4R0sJWnHV9NrGcyXaxGfC4tPV8+Z8i4U3CawimIsDJDj8l8x3GTzuA
+	 0jVSplWItkeJtXE2fMCyMWrgMYnUcmVw4S1ykFtApqeCyq5DkkriRKHfLqcYwVWhdPoj2
+	 M7PEFl2vtbKd2QVShaRUxMD8OBEyIu9RPKYMTVsmQpoP0z0iGSMiao30nXTjx9sD7OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620333;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Al7jsef2XL+qCyd6ojpj9mBPOijHG5S80InYOQCoap0=;
-	b=AFuY5Qhz44JW0tbugxPYzNlBbExcrJHWCZ5t6ystbhSpfQzZv0PU0IFiODno3aLfP5Ej
-	 Puz6gQh6Yh8WjruzdjA2d743GStyJwvBYgkI00dfEr/YGi/CmwxDxSosOq0F92bb2hyg1
-	 wb+WHcYis1qlpNt4bFqc/71YNu7bd8xox1O7PpoanZW+JsIqylTPlqjT4rQ33rinKu0x+
-	 /GahbSa8LE2YFBB1vCjJaf2Uiw3KG9Ur3nlYXy1YTeYSSMyf2d4ccFnBmR7Nm6bTEf9BD
-	 0/vqWLnMLhgNXdU7NrZG74yGeqPQ1SclXoHIP2A3EQ62VAgHU+j3qkTPN8HIT2v1sJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620555;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=wLNK/RYAvirAcqczGJOgy/4ya1siCYpdwjSVFQZuSo0=;
+	b=ywAWgv0aL9acVIbO+Uyp+08jAsLO8LG+8ln+4+B+XIKW3X/YbfmVtLOnqsPaT7WIh+Dd
+	 mE10K1KgFsnPhB51PQaZ6qJHzQMiGAXUING7vVbpf5QuKfeNP1IYOY9/VqbliRXTMy2gt
+	 2JiAxggnqftHRa2bUpEZGD9l1yjuibiVfn+2swg1yfRjuPH3kOS2L1VBXGY/HCobTqYQf
+	 wu19jv+ubLnrUaH0l6sZnXlKq+Cms3Q/VwE29xNdpVDE5pjK0iErVhbHQjZNNbRcdI3+8
+	 qSU2yUHJRaouG5vUmsqlFRzfFY5nSsCnAN2iWL+Z9weHvZzRsOdXGy3D+g4dCNq6VyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+ZzazD2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.201
+Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 831F2606A32D;
-	Fri, 18 Dec 2026 18:58:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+ZzazD2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AE901F000D9;
-	Fri, 18 Dec 2026 18:58:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797620333;
-	bh=Al7jsef2XL+qCyd6ojpj9mBPOijHG5S80InYOQCoap0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Z+ZzazD2IkK0b5cinmoQXN9rjAwyuGdxaBVMB09fNpcA3w5k8LBH8uFUq9XiF3sxr
-	 Tuz+nlmMuMZjB0jmWSWSAgJTq4jD9LQ/VoinDgCoJbgVo5GCuuec+JOIjU8kPDzqsK
-	 wLtLzHGdeDJWHlsm3TonQOHAwpVKdbFXjvLIX1bGPlJyryMfi4PGF9aeHB2Z5cTAzd
-	 P60No5CIogs3o63DwTcdIzYhvTsKuLu9eD8yQ1dgri3TUXq+xykrnOU65AcCzHL7bw
-	 gMeIMyQfMBQbxTz954TALtm0lAKmg7Iv7pwaWkGqMOhb8n0R3DAv+aTPJEEXxy+282
-	 eszfECYvRG0ag==
-Date: Fri, 18 Dec 2026 10:58:52 -0800
-From: Kees Cook <kees@kernel.org>
-To: Andy Lutomirski <luto@amacapital.net>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
-	apparmor@lists.ubuntu.com,
-	"Hallgrimur H. Gunnarsson" <halg@google.com>,
-	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Singh KP <kpsingh@kernel.org>,
-	Casey Schaufler <casey@schaufler-ca.com>,
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
-	LSM List <linux-security-module@vger.kernel.org>,
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
-	keyrings@vger.kernel.org,
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	LKML <linux-kernel@vger.kernel.org>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-Message-ID: <1797617882.e1a12170592c97ac@kernel.org>
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
- <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
- <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
- <1797613639.94342a57146408d7@kernel.org>
- <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E05F606A32E
+	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 19:02:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E05F606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-574d803e863so979915b6e.0
+        for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 11:02:34 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797620554; x=1798225354;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wLNK/RYAvirAcqczGJOgy/4ya1siCYpdwjSVFQZuSo0=;
+        b=KhqpX74xBUIdNQdqs9yR6KoIfds18276dvY1tlIigc+m9pBS7Cii09fs4OhLqovYKD
+         maD1riSv5weCyzmGTEkhG9braMgmDOcdc7zbfqxUk32tpdrJ7rv2Oc5rkhbh99hoA/bn
+         8HaBICLi0bohm67jkRNdK6QiDjHRa56VfsiSBNFgGbzSoqSYxPw2m4EWPgP3VEz1gOuV
+         TAgwYrmoddUdrhWuQORN/Uo4Ya6gsOIXusz2ZpigDIOGLgzBWhdlR6wRPqy+q0pFCRbc
+         QpoiIlGrZQRl88jrZ3vB5b2LTg/QG51tk0Wf0nTM6zm/lrS6MiUw0Iv6aAl72Y7F79d7
+         +XVA==
+X-Forwarded-Encrypted: i=1; AL+hErEQdzsGDXpAcp/hqVWTmibpE2PzrZG5LtNKu84XDIQPn36vY+16IKke5iU4BPhE+2YBHZriaPGtqr200MCm@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBHus4QH7LEAKBlVAfBg8nKyy/7BIRlWN/D1B9h3MPTlIF0vcZ
+	b8ZSLjDf8I07XC+7mH8Cu7v+TPKF3IkgTHJc/YOA2iVtmjsH2zbIJmcs+ixUeIuwNQxypJAfHCw
+	q7fEoOQ3xqF0YOWwi/SeJibBBgocgAEefdLq6vqbsnaCVQN97mfoepKfrGvA=
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -84,58 +58,113 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
+X-Received: by 2002:a05:6808:50a1:b0:55c:888:30ff with SMTP id
+ 5614622812f47-583c02cc820mr2521197b6e.45.1797620554150; Fri, 18 Dec 2026
+ 11:02:34 -0800 (PST)
+Date: Fri, 18 Dec 2026 11:02:34 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b25834a.af7fe4bc.22b2d3.0002.GAE@google.com>
+Subject: [syzbot] [fs?] KCSAN: data-race in link_path_walk / posix_acl_update_mode
+From: syzbot <syzbot+84895c968917cfd252e0@syzkaller.appspotmail.com>
+To: brauner@kernel.org, jack@suse.cz, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com, 
+	viro@zeniv.linux.org.uk
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 18, 2026 at 10:10:51AM -0800, Andy Lutomirski wrote:
-> But giving Docker and Kubernetes an escape hatch where the whole host
-> *except the container manager* has NNP set seems even worse than my
-> patches...
+Hello,
 
-They run as root with all capabilities on the host, though. NNP wouldn't
-take anything away from them, so I don't think we lose anything by
-leaving them out.
+syzbot found the following issue on:
 
-> Would it really kill Docker and Kubernetes to get with the program and
-> start using userns?
+HEAD commit:    d74658b96e25 Merge tag 'drm-fixes-2026-12-16' of https://g..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=149317d9580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=56904b035e217f5a
+dashboard link: https://syzkaller.appspot.com/bug?extid=84895c968917cfd252e0
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-Indeed. :) Do they have any roadmap for that?
+Unfortunately, I don't have any reproducer for this issue yet.
 
-> I think it's entirely reasonable for a container
-> manager to delegate the uid mapping to a service.  I think it's not
-> especially reasonable to delegate the actual creation of the container
-> to a service.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/997031f67b02/disk-d74658b9.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/c62156605e32/vmlinux-d74658b9.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/69e3e5b1280f/bzImage-d74658b9.xz
 
-Okay, fair. Rootless Docker starts its containers from a service already,
-but for Podman, that'd be a big change.
+AI-generated root cause summary:
+`posix_acl_update_mode()` writes to `inode->i_mode` (via `mode_p` passed by
+`simple_set_acl()`) using an unmarked 2-byte store under `inode_lock()`, while
+`link_path_walk()` -> `may_lookup()` -> `lookup_inode_permission_may_exec()`
+concurrently reads `inode->i_mode` locklessly (without holding `inode->i_rwsem`
+during RCU-walk or ref-walk) using an unmarked load. Because neither the writer
+(`fs/posix_acl.c:727`) nor the lockless reader (`fs/namei.c:701`) uses
+`WRITE_ONCE()` / `READ_ONCE()`, KCSAN reports a data race on the 2-byte
+`umode_t` field.
 
-> 1. Have nnp-light, which is like nnp except with an escape hatch like
-> in my patches.  (And maybe this doesn't even need LSM hooks.)
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=84895c968917cfd252e0
 
-This seems better to me, yeah. NNP stays what it is for everybody who
-relies on it, and whoever wants to cover an entire host can ask for the
-light one.
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+84895c968917cfd252e0@syzkaller.appspotmail.com
 
-It also works in a quick PoC, on v7.4-rc7: a second flag that exec
-treats just like NNP, and that CLONE_NEWUSER clears in clone(),
-unshare(), and setns(). That's about 15 lines, without any LSM hook.
+==================================================================
+BUG: KCSAN: data-race in link_path_walk / posix_acl_update_mode
 
-I think you're right about the hooks. NNP needs them because an LSM policy
-may rely on it, but nobody can rely on a new flag that's documented to
-go away with the next user namespace.
+write to 0xffff888125baf6e0 of 2 bytes by task 9461 on cpu 0:
+ posix_acl_update_mode+0x23d/0x2b0 fs/posix_acl.c:727
+ simple_set_acl+0x65/0x120 fs/posix_acl.c:1029
+ set_posix_acl fs/posix_acl.c:961 [inline]
+ vfs_set_acl+0x68a/0x880 fs/posix_acl.c:1140
+ do_set_acl+0xa9/0x140 fs/posix_acl.c:1285
+ do_setxattr fs/xattr.c:659 [inline]
+ file_setxattr+0x171/0x1b0 fs/xattr.c:672
+ path_setxattrat+0x286/0x320 fs/xattr.c:732
+ __do_sys_fsetxattr fs/xattr.c:782 [inline]
+ __se_sys_fsetxattr fs/xattr.c:779 [inline]
+ __x64_sys_fsetxattr+0x6b/0x80 fs/xattr.c:779
+ x64_sys_call+0x1a88/0x2550 arch/x86/include/generated/asm/syscalls_64.h:191
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-I'd want two things from it:
+read to 0xffff888125baf6e0 of 2 bytes by task 9500 on cpu 1:
+ lookup_inode_permission_may_exec fs/namei.c:701 [inline]
+ may_lookup fs/namei.c:1967 [inline]
+ link_path_walk+0x1ab/0xde0 fs/namei.c:2610
+ path_lookupat+0x53/0x4c0 fs/namei.c:2818
+ filename_lookup+0x18f/0x390 fs/namei.c:2848
+ do_fchownat+0xa0/0x210 fs/open.c:849
+ __do_sys_fchownat fs/open.c:868 [inline]
+ __se_sys_fchownat fs/open.c:865 [inline]
+ __x64_sys_fchownat+0x64/0x80 fs/open.c:865
+ x64_sys_call+0x192d/0x2550 arch/x86/include/generated/asm/syscalls_64.h:261
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-- A name and a prctl() of its own, so that nobody takes it for NNP by
-  mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
-  would keep reporting only NNP.
-- It doesn't count where we ask for NNP today, as in seccomp, Landlock,
-  and io_uring.
+value changed: 0x41c0 -> 0x41a7
 
-With that, I don't think we'd need 2 or 3?
+Reported by Kernel Concurrency Sanitizer on:
+CPU: 1 UID: 0 PID: 9500 Comm: syz.0.1104 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+==================================================================
 
--Kees
 
--- 
-Kees Cook
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
