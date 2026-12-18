@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614452;
-	b=nenFHKPhIk7Es1GW4citbKuRlsmCuw5KNOPkr2X1YyTfh6lIc0SMVe2hMweXV+Gr+ztA
-	 B5nnKz63ZhX6gbbad5q5lKKHb//qL/7EsRFsi1Gt+S3+cCoqlxkfHuz7oVbYAGNuOZv7o
-	 8SV51UcnbnbT7VPl6oQSv5mve3KN8XKcLH+eaI3gAVTRi7ecBYB9K1V8lB3yG06CkqVuH
-	 I+UB6ep1++4+6Vk0/9EcGAMEEbSVfff6ZRBrctrbCgeXfjGhVRi+YkjFmjanx2LAIVQcm
-	 l47YVSWNlQElHuxNXJvYAgYr1g51UQGde1bb9o1zNp7yC2yZCRnb3qC9mzCrmvCGwPA==
+	t=1797614454;
+	b=06RIUobm1zSbHaYcMMeVOrzqP5jB3J4aXsxm7tn9bkJk6n0Ks+k/AID1OzlHFrQAowil
+	 7M4JuzPu0ycDVvzZpI4KKpqeBxDJLMgUWxYCKPeQgCVsyEfmBoLvdnSIVkI84VxbWWP4L
+	 y1iJEzuSVamUhNPeza4xCl5DwFSGrJs6qTpa0GSst97Lw+d5Adj0x7VD3H9ZLEneEbGhy
+	 Glj9SqQDSLF8ORi5TpABpyozyzWgUdLGWeB51Tb8siwEVdXk5tAygbVYZmBX+PhmDIdmZ
+	 Vf8EwrgAwXw40wFB033quJmTRuLyUmTiTckbOgQM/iwQZmOdTrnJWmrqH1aL6KS8wjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614452;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614454;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
 	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=P+A4WWpfsNOaWV9Fefort9pIq9JMwi3k9LrwIHqof44=;
-	b=CfB2IdTztyrS0nZ7s/YctKdlHB6+aGqLd9xk/SLiisCvlPxEbkm6nZX2seuDALjiGRFj
-	 jXArXUbuMhviCTQmwqt8HSmSZykFmXJALeW60QJbWaLqZ2N96X47QlmwlOPcTtpcMqXj6
-	 x6GnKBWnmGVYlZAcNOvDwuyR+HBzr9/l+tJ1Co4ULOtY6WCT++gUKojnlsZ3QuQgtg3KG
-	 q3NzVl5dnpYokArAEHL0af7Xzq7C/S+I0BLN2zRK+6EJ9wnYGP7rcPov0ZQE5RpFH5HLs
-	 2JlAvmQJlf6oNKb7644JEPn0l+ErlIOM2BZpST5rw3h5sRK4kC6I8laZiXxZo7tuZzg==
+	bh=Pj5jnpvq5C5poUvjiisL5jDWWIroEW8n9+HSGu6sPMQ=;
+	b=mKZjb+ze2lmmLoPbLhhlRC2wb9Fn+IOnwToVCb384Y/WjvGA5bW+XhWZ0LUgIEtCBYBf
+	 rOj4nz5zAMac1TqrJHzTCOTOqtvqN+UogNKGwsDFtNzE95ywClk+xJhVyShDvbGQhRQuz
+	 mrIXiOPEo25JrfLD8AGB1yl89MRjPv8NYP+w8GdGz9Oh/gCfA0uoSS0p+MjM7iS5iwH8N
+	 tlHrX8u4dbvjfcEndPsLjGUWQ0s5QFTUKeAIkOncPOtEIbs7yvqgSfnqn29QtOMfLz/Vh
+	 Uwdrk+3eAjaTXSHr7P4USeOdLkWdxmSJZQnDg2ZTGqITtUzaeU+dGYh3RpULg7B5Vmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdiugIrl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DQNnttx/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9EDD60A6F79;
-	Fri, 18 Dec 2026 17:20:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78736606A69C;
+	Fri, 18 Dec 2026 17:20:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdiugIrl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CDA11F000E4;
-	Fri, 18 Dec 2026 17:20:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQNnttx/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 085511F000DB;
+	Fri, 18 Dec 2026 17:20:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797614452;
-	bh=P+A4WWpfsNOaWV9Fefort9pIq9JMwi3k9LrwIHqof44=;
+	s=k20260515; t=1797614454;
+	bh=Pj5jnpvq5C5poUvjiisL5jDWWIroEW8n9+HSGu6sPMQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AdiugIrlAarzz0YhVJ55Jk0rv11/i/+nrPyTfFQPL9GhIpjFNoqPbXUc3uQnTlrij
-	 V+cEQ3Dne3+J7M409U+oUM1KOumK1ons4DIk/Uz/b5j94exFYHslnQAJaDPaFBlgML
-	 eL80FgahiXCJ2M+x/r9QEKnfOu4uKSs//2kQyUqz1l9AMHMvFNnuUYdVDCk7ff4gb9
-	 b4VIcBaa7QquYfk/MRA9evTWNHAUie0QaW6/OlaiuPtX7o7dq7odFjM8GN62Rb4a4q
-	 HL2dmJ5f3jZf102uuX3/8hYG6Wna6jIwj3v8PCwZWQdc/KJFvgt51dipkiixenPqV5
-	 AKmYSPv4daMyg==
+	b=DQNnttx/qLsukeqbGQhqPfVXJp7wpBOv/N0YCVQIW5/UO/J+BfPLZNFlXbPHx+5hx
+	 L7sYZD9/RYIJwuB5ZkYnrYRBj4u5rTtRlYOgrBkF1h4F3KbVzVXtI5Ofy71LjmUYor
+	 c4vfclbMAkzJrkPKFabfuYCbSQR4aVybp7Gge4oG1sF/1xor0aEFDrsHEKtxYDnPx7
+	 /U9OdEAIxxHouWPzxYO/Vhkrmvi5qMfMuovIuNrbnYotCr+x9pep39RsVYq2kcy3jg
+	 8L72TYxbR4sIBx4/CE+RySTcjQiJEz7JYIIErwLv/alY2A3/5j1MMunZnj55ud8E7P
+	 8R0HNggh+5Wyw==
 From: Christian Brauner <brauner@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: Christian Brauner <brauner@kernel.org>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [GIT PULL 18/21 for v7.5] vfs readdir
-Date: Fri, 18 Dec 2026 18:19:02 +0100
-Message-ID: <20261218-vfs-7.5-rc1.readdir-7bc87ad4375b@brauner>
+Subject: [GIT PULL 19/21 for v7.5] vfs super
+Date: Fri, 18 Dec 2026 18:19:03 +0100
+Message-ID: <20261218-vfs-7.5-rc1.super-95ca5e649b2a@brauner>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218-vfs-v75-0b0253d279f9@brauner>
 References: <20261218-vfs-v75-0b0253d279f9@brauner>
@@ -60,8 +60,8 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=18377; i=brauner@kernel.org; h=from:subject:message-id; bh=sz+2eUesvXpCId2Jg0wDuHa6Tm469jHExQWcFXJGcnI=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJWso8UOMYAz0hYbBGqZFEsNl15nWjCbCacT1o Rk6X7EKkleJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayVrKAAKCRCOsFbVPuyx LWc3D/9GoCeueCECoyRfvdtrnpB/s5tOwX4n3w2FLZeLTnIURj9BgMo8eRCQiP46N5FAZq0QD1f I8Qyo57iWxpdO4KSIpGITbmo4bg+jfBUg3SdUEksLVZaniDsbrWCthUapXOKW3WyjfAu7z2oLFT qtDahpPN52gsF4N6u72/nKkdT2B+gs0jrqwopqleI+wEK+M4U+Qyff8pJHM0lmyPNAXamWvmZlP bYzLtz7CSB7alQ7mDHi7xmAqkT7EiRZW52Gt3GtVugLJzObc4PYsA0NUdDUvNfEN0hTX7mdFcIS yl7jF9mfHz5g9axl/8FOizlPxsLu4Kh6Y6mt+GVmifFnk5iDCXQMirZ7vuW84Fj1QVlAsq2M8w5 vu+e9TlRePXmavhWnSmhL8oCNR/zzDQLf3dP4fT7w0EdlfgqLBf+OQ6qzcG0W0NcgeCiTl9wFrg NaHWf/37CSxZDZCv4CyuStUzSOZRqbsut845VhEBimqsC4INo8oIJGJYdkdxsXuR/fphMFRk4sa TIrNtT0+Mi8KZzvzmQ9iUsncoefL13EgkOtSASVY66Y0xo4nikUquKnsTQKOzdkVbTNetyaKiPI 7WfgY4uInGe1kKqlbY+RaiObw+kQjdkVLl8U/sBaiwFp6wgiA0fCTUMfsreO2Z5bG4MqvjfssEd WBEYHgnZ/
- gW1Ppg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=37263; i=brauner@kernel.org; h=from:subject:message-id; bh=88y2M/HZb4m4sRccPeEwc9jX2zDE4dPFRy6DQCMUHVs=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJWsqDdvWa/UX9+MpCmiC6UFUsxWOdfF/qcdlP FOCGNAGh+mJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayVrKgAKCRCOsFbVPuyx LaTUD/0eQeOpsaawIwyYuFfaK/PUdcqBxQNZmK+OzmNRf7JY4BLQZxujjGgGgpaPwEyECU5my/8 eX7eR1hcgof2HIp8MPGjnXFAGem33gqyK4wkVaQa8kZMtWWgRiulIYqmYntimLJpIOVl3QJ9CKN egiGrz9vWkz5GwYb5B2xea8jxuAtTxrPZJxCvV0mHimSoSWttUBjoSlf+8lnXAnF6pjsBBznksq V61QZh6Ql5DCAEzvAPv5za0FmQgKWDAbPF1HaWLoKqNNBhNAgDghmg1JNYnaGLk/xNIYn0bGrRG G7fO2uAtb89T6+BjoUymkJmnZwFcb8WM29f9w69NzmLKvmlVTBtSlOc7ybIiuv5w/lJWlHxbFlH zd7WiwXX9btOzGXRqbUpvz2AeZ5PVYAVqiYWS49nLRHuepzc+1pcmXyjbZCIZLDIA/o35FNwb+C 9dV1EuDmX7izTGmDD+LJ09oPfkMCjPpQd1JAqRSYiCFGG4ZhHU9kLo+tHCeHFQGYwxCvpygLTsd iVWrbFhoVAeHjwyegp4vqYdUogbOVYpQY5sIeuQ1bf/k2Zz5sPSJXamprui20LUqHCyoTCbg7H0 EVMwcI5Hh/nL01GynNqsB7B1mmhRh9g/OPbm1X7XcL7XiNptPOXBpFKM75/RCGnzfBUMMOdDiCh fUwwyMR4y
+ aK3OFg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
@@ -69,90 +69,175 @@ Hey Linus,
 
 /* Summary */
 
-This contains Linus' series to copy directory entries from a kernel
-buffer (cf. [1]) with the changes we discussed on top.
+This contains the super work for this cycle:
 
-getdents() and friends now write the directory entries into a kernel
-buffer with the directory locked and only copy them out to userspace
-once the lock has been dropped. So a fault in the caller's buffer
-doesn't hold up everyone else on that directory anymore (cf. [2]). This
-is done for getdents64(), getdents(), old readdir() and their compat
-variants as well as for alpha's osf_getdirentries() and the VFAT
-readdir ioctls.
+- Stop filesystems from setting SB_RDONLY after errors
 
-On top of that:
+  A lot of filesystems handle errors by setting SB_RDONLY from whatever
+  context ran into the error and without holding s_umount. But SB_RDONLY
+  is only supposed to change under s_umount through a proper remount.
+  This races with everyone else changing sb->s_flags and it breaks
+  freezing. freeze_super() and thaw_super() use sb_rdonly() to decide
+  whether they need to take or release the s_writers rwsems. If an error
+  happens while the filesystem is frozen thaw_super() leaves them locked
+  and all writers hang in sb_start_write() after that. jfs even crashes
+  on umount.
 
-- Don't truncate getdents to a page
+  ext4 and f2fs already stopped doing this and refuse modifications
+  themselves. Doing the same in all other filesystems would mean adding
+  the same checks to ->open, ->setattr, ->fsync and friends everywhere.
+  So instead we add a generic emergency read-only state as Jan
+  suggested. A filesystem now calls sb_set_emergency_ro() where it used
+  to set SB_RDONLY. That sets SB_STATE_EMERGENCY_RO in the new
+  sb->s_state field. The bit is never cleared and SB_RDONLY stays
+  untouched so freezing keeps working.
 
-  With Linus' patches the kernel buffer is a page and a getdents call
-  returned up to a page of entries no matter how large the caller's
-  buffer was. glibc reads with 32k so listing a directory took eight
-  times as many calls and FUSE sent 1564 READDIR requests for 200000
-  entries where it used to send 197.
+  The VFS refuses modifications with EROFS in all the places where it
+  does so for sb_rdonly(), also for files that were opened before the
+  error. It also refuses to remount such a superblock read-write or to
+  freeze it and doesn't sync it anymore. /proc/mounts, statmount() and
+  statfs() report it as read-only.
 
-  Instead, getdents now loops. The first pass uses 4k and only a larger
-  directory gets 8k from the second pass on. FUSE is told how much the
-  whole call wants, keeps what didn't fit for the next pass and sends as
-  many READDIR requests as before.
+  ext2, ext4, jfs, nilfs2, fat, exfat, hfs, affs, ufs, hpfs, ntfs,
+  ocfs2, zonefs, btrfs and ubifs use the new state. gfs2 doesn't set
+  SB_RDONLY on withdraw anymore and efivarfs tracks read-only efivar ops
+  itself. With this no filesystem changes SB_RDONLY outside of mount and
+  remount.
 
-- Look for a '/' in a name while copying it instead of walking every
-  name twice. Listing 200000 entries takes 6-14% less time depending on
-  the filesystem.
+  Emergency remount (sysrq-u) has to be able to remount such a
+  filesystem read-only now. ext4 in its emergency state and xfs after a
+  shutdown refused that and exfat and ocfs2 refused any remount that
+  didn't repeat all of their mount options. So emergency remount WARNed
+  for all of them. gfs2 hit a BUG_ON() when it was remounted read-only
+  while a withdraw was pending. All of that is fixed.
 
-- Don't check for signals in the actors. They don't block anymore and
-  getdents ends the call once a signal is pending and it has something
-  to return. This removes FILLDIR_FLAG_NOINTR and dt_flags_mask again.
-  They were only needed so FUSE could opt out of the signal check and
-  had already caused regressions for overlayfs and afs.
+  ecryptfs now falls back to a read-only lower file as otherwise every
+  lookup of a regular file on top of such a filesystem fails with EROFS.
+  This also fixes a BUG() in jfs on umount after an error.
 
-- Let filesystems know when the actor doesn't sleep
+  There are user-visible changes but I think they're all fine. After an
+  error "mount -o remount,rw" doesn't make the filesystem writable
+  again. That's what ext4 has been doing since v6.12. Writes through
+  file descriptors opened before the error, fsync(), syncfs() and Q_SYNC
+  fail with EROFS. And FIFREEZE and device-mapper suspend with lockfs
+  fail with EROFS like they already did for ext4.
 
-  The actors of getdents64(), getdents(), old readdir() and
-  osf_getdirentries() write into the kernel buffer now. They don't
-  fault, don't sleep and don't allocate. A new flag in struct
-  dir_context says so and btrfs, kernfs and procfs now emit the entries
-  with their locks held for such actors instead of working around a
-  possible fault.
+- Don't let a stuck mount or unmount take everyone else with it
 
-  Listing a btrfs directory with 200000 entries takes 33% less time
-  with a 32k buffer, /sys/module 45% less, a cgroup directory with 600
-  children 50% less and /proc/net 22% less.
+  In container workloads a single stuck mount can take out all other
+  containers on the host. An unmount holds s_umount while it writes the
+  filesystem out and on a dead device that takes forever. sync(2),
+  drop_caches, quotactl(), ustat() and BLKFLSBUF all walk the
+  superblocks and wait for s_umount until the unmount is done. They
+  can't be killed while they wait and in the end they only find out that
+  the superblock is going away.
 
-- Move a directory that was read to its end to a fixed position
+  The same happens at the other end of a superblock's life. A superblock
+  is put on the lists in sget_fc() but only becomes usable once
+  vfs_get_tree() sets SB_BORN and super_lock() waits for that without
+  being killable. A mount that is stuck on a dead device or on a server
+  that went away blocks everyone behind it as well.
 
-  A filesystem now sets ctx->eof when there's nothing left and the VFS
-  moves the position to INT_MAX or, for a filesystem with 63-bit
-  positions and a caller that can take them, to LLONG_MAX. getdents
-  returns 0 from there without allocating, locking or calling into the
-  filesystem. libfs, ext2, ext4, xfs, btrfs, kernfs, procfs and
-  overlayfs opt in.
+  Josef's three series address this:
 
-  Every listing ends with a getdents call that returns 0. Until now that
-  call allocated the buffer, took i_rwsem and called into the
-  filesystem which had nothing left to give. ext4 and btrfs already
-  move a directory that was read to its end to a fixed position
-  privately and Linus suggested to move that into the VFS (cf. [3]).
+  * super_lock() fails right away for a superblock that is being shut
+    down instead of waiting for s_umount. Callers that actually need the
+    unmount to be over such as sync(2), freezing for suspend and the
+    block device callbacks now wait for that explicitly. sync(2),
+    BLKFLSBUF and a new mount waiting for the old superblock to go away
+    can be killed while they wait.
 
-- Add dir_pos_is_32bit() for the 32-bit position rule and use it in
-  ext4 and nfs instead of their own copies.
+  * sync(2), drop_caches and Q_SYNC skip superblocks that aren't born
+    yet. Nobody can have written to a filesystem that isn't mounted yet.
+    A second mount of the same device, ustat(), quotactl() and BLKFLSBUF
+    still wait for it but can be killed now.
 
-Listing big directories is 8-21% faster with this series and a
-directory with 100 entries 15%. An empty directory is about as fast as
-before.
+  * syncfs(2), quotactl_fd(2), umount(2) of the root and remounts
+    through mount(2) and fsconfig(2) can be killed while they wait for
+    s_umount. Otherwise a remount that queued up behind a syncfs(2) on a
+    dead device blocks every later reader of s_umount and none of them
+    can be killed.
 
-The series starts with a fix for an old procfs bug. Reading /proc from
-a position between its entries and the pids never got to the pids.
-That happens after an lseek() or when an entry goes away and has been
-broken since v3.11.
+  On top of this I folded the four ways to lock a superblock and the two
+  ways to wait for one that is being shut down into a single
+  super_lock() that takes SUPER_LOCK_EXCL, SUPER_LOCK_KILLABLE and
+  SUPER_LOCK_WAIT_SHUTDOWN. sync(2) can now also be killed while it
+  waits for s_umount of a live superblock.
 
-And I've folded two fixes into Linus' patches. A failed copy returned
-4294967282 instead of -EFAULT on 64-bit and old readdir() could copy
-out an uninitialized buffer if ->iterate_shared() returned a positive
-value without an entry. eventfs does that at the end of a directory.
+  This is only a first step. For example, syncfs(2) still can't be
+  killed while it waits for writeback.
 
-[1]: https://lore.kernel.org/gmail-patch-mxfisp81.sq98fpoypdr7@linux-foundation.org
-[2]: https://lore.kernel.org/axmImqkuJWawV-K1@linux.dev
-[3]: https://lore.kernel.org/CAHk-=wi3eCbtj=PxL2TMLxVunhx-XiRbd2i3ZLyZ5DPCwWev4w@mail.gmail.com
+- Take freeze protection where it was missing
+
+  zloop, the nvme target's file backend and the scsi target's fileio
+  backend with fd_async_io=1 call ->write_iter() of their backing files
+  without taking freeze protection. Their writes go straight through to
+  a frozen filesystem and ext4 triggers a warning. loop does the same
+  for discard and write zeroes, the fileio backend for UNMAP and zloop
+  when it records its write pointers. The same goes for the truncate of
+  the core file in coredump, storing the uuid xattr when mounting
+  overlayfs, the truncate on OPEN in nfsd and the BPF xattr kfuncs.
+
+  Add kiocb_write_iter() and kiocb_end_write_iter() so drivers that
+  call ->write_iter() with their own kiocb don't have to open-code
+  taking and dropping freeze protection anymore. Christoph pointed out
+  that open-coding this everywhere is fragile. loop and
+  vfs_iocb_iter_write() use them now as well.
+
+  The fileio backend also freed its aio command in the completion
+  callback while the filesystem could still use the kiocb. KASAN caught
+  ext4 doing that for direct reads. fileio now keeps the command alive
+  until ->read_iter() or ->write_iter() return just like loop, zloop and
+  fs/backing-file.c do.
+
+- Fix a bunch of bugs in freezing, reconfiguration and error reporting.
+  Most of them are old. All fixes are tagged for stable and most come
+  with a selftest:
+
+  * Fix a deadlock in emergency remount (sysrq-u) when it races with an
+    umount.
+
+  * Don't WARN on resume for a filesystem that was frozen through
+    FIFREEZE or through its block device. With panic_on_warn the resume
+    panicked.
+
+  * Make quotactl() properly wait for the thaw of a frozen read-only
+    superblock. It used to spin on a cpu and couldn't be killed.
+
+  * Fix two bugs in the fserror code. A missing barrier could make
+    umount hang forever and a failed xfs or f2fs mount could free the
+    superblock while an error report was still pending.
+
+  * Don't leave superblocks frozen when fs_bdev_freeze() fails to sync
+    the device after it had already frozen them.
+
+  * Don't keep a device frozen for good when FITHAW dropped the freeze
+    behind device-mapper's back. qemu-guest-agent does exactly that on
+    every guest-fsfreeze-thaw.
+
+  * Don't make a read-only superblock read-write when it is reconfigured
+    through fspick() without "rw" or through a context that was used for
+    a reconfiguration before.
+
+- Account the block device page cache of mounted filesystems to the
+  root memcg
+
+  Filesystems such as ext4 cache shared metadata in the page cache of
+  the block device through buffer heads. Accounting these pages to
+  individual memcgs can trigger foreign writeback of the whole wb that
+  owns the block device inode including unrelated file data. Instead,
+  set AS_KERNEL_FILE on the block device mapping while a filesystem
+  uses it so new pages are accounted to the root memcg.
+
+  Julian tested this with ext4 on a device limited to 200 MiB/s and four
+  memcgs doing buffered writes next to direct writes. Background write
+  I/O went down from 6.178 GiB to 1.652 GiB and foreground bandwidth
+  went up by 23%.
+
+- Return -EALREADY instead of -EINVAL from thaw_super() for a thaw that
+  finds nothing to drop. The block device thaw doesn't have to guess
+  anymore whether the freeze is already gone. FITHAW still reports
+  -EINVAL to userspace.
 
 /* Testing */
 
@@ -163,260 +248,314 @@ No build failures or warnings were observed.
 Merge conflicts with mainline
 =============================
 
-[1]: https://lore.kernel.org/linux-next/ax_yH8eMRBMvdweB@sirena.org.uk
+[1]: https://lore.kernel.org/linux-next/av28A8BdSAcVJWk0@sirena.org.uk
 
-This conflicts with mainline in fs/fuse/readdir.c between commit
-3c8dc614fb628 ("fuse: make readdir requests big enough for the largest
-dirent") in mainline and commit 8bc8fdf3bb1f1 ("readdir: don't truncate
-getdents to a page") from this tree. Mainline makes the request at least
-as big as the largest dirent and passes that minimum to
-fuse_readdir_alloc_buf(). This tree sizes the request by everything the
-caller reads in this call and only does that after it handled the
-entries left over from an earlier pass. So the minimum has to go into
-the clamp() and the fuse_readdir_alloc_buf() call further down. Git
-doesn't see those two lines as part of the conflict:
+This conflicts with mainline in drivers/nvme/target/io-cmd-file.c
+between commit bcd5316e708d4 ("nvmet: use overflow-safe range checks in
+the file backend") in mainline and commit 054280c7786b6 ("nvmet: take
+freeze protection for writes to files") from this tree. Both add a new
+helper right after nvmet_file_io_done(). Keep both:
 
-diff --cc fs/fuse/readdir.c
---- a/fs/fuse/readdir.c
-+++ b/fs/fuse/readdir.c
-@@@ -334,19 -331,24 +340,26 @@@ static ssize_t parse_dirplusfile(char *
-  		buf += reclen;
-  		nbytes -= reclen;
-
-- 		ret = fuse_direntplus_link(file, direntplus, attr_version, evict_ctr);
-- 		if (ret)
-- 			fuse_force_forget(file, direntplus->entry_out.nodeid);
-+ 		if (link) {
-+ 			ret = fuse_direntplus_link(file, direntplus,
-+ 						   attr_version, evict_ctr);
-+ 			if (ret)
-+ 				fuse_force_forget(file,
-+ 						  direntplus->entry_out.nodeid);
-+ 		} else if (over) {
-+ 			/* Kept from an earlier pass, linked back then. */
-+ 			break;
-+ 		}
-  	}
-
-- 	return 0;
-+ 	return emitted;
+diff --cc drivers/nvme/target/io-cmd-file.c
+--- a/drivers/nvme/target/io-cmd-file.c
++++ b/drivers/nvme/target/io-cmd-file.c
+@@@ -121,19 -117,12 +121,25 @@@ static void nvmet_file_io_done(struct k
+  	nvmet_req_complete(req, status);
   }
 
- -static struct page **fuse_readdir_alloc_buf(struct fuse_args_pages *ap, size_t *bufsize)
- +static struct page **fuse_readdir_alloc_buf(struct fuse_args_pages *ap, size_t *bufsize,
- +					    size_t minsize)
-  {
-  	unsigned int i, nr_alloc, nr_pages = DIV_ROUND_UP(*bufsize, PAGE_SIZE);
- +	unsigned int nr_min = DIV_ROUND_UP(minsize, PAGE_SIZE);
-  	struct page **pages = kzalloc_objs(*pages, nr_pages);
-
-  	if (!pages)
-@@@ -394,14 -468,23 +482,26 @@@ static int fuse_readdir_uncached(struc
-  	struct fuse_io_args ia = {};
-  	struct fuse_args_pages *ap = &ia.ap;
-  	void *buf;
- +	/* Room for the largest entry the server may send, a direntplus. */
- +	size_t minsize = max(PAGE_SIZE,
- +			     FUSE_DIRENT_ALIGN(FUSE_NAME_OFFSET_DIRENTPLUS + fc->name_max));
-- 	size_t bufsize = clamp((unsigned int) ctx->count, minsize, fc->max_pages << PAGE_SHIFT);
-+ 	size_t bufsize;
-  	u64 attr_version = 0, evict_ctr = 0;
-  	bool locked;
-- 	struct page **pages = fuse_readdir_alloc_buf(ap, &bufsize, minsize);
-+ 	struct page **pages;
-+
-+ 	if (ctx->done == fuse_readdir_done) {
-+ 		struct fuse_readdir_rest *rest = ctx->private;
-
-+ 		if (rest->pos == ctx->pos)
-+ 			return fuse_emit_rest(file, ctx);
-+ 		fuse_readdir_done(ctx);
-+ 	}
-+
-+ 	/* Ask for all the caller reads in this call, not just this pass. */
- -	bufsize = clamp((unsigned int) max(ctx->count, ctx->total), PAGE_SIZE,
-++	bufsize = clamp((unsigned int) max(ctx->count, ctx->total), minsize,
-+ 			fc->max_pages << PAGE_SHIFT);
- -	pages = fuse_readdir_alloc_buf(ap, &bufsize);
-++	pages = fuse_readdir_alloc_buf(ap, &bufsize, minsize);
-  	if (!pages)
-  		return -ENOMEM;
-
-It also conflicts with four of the earlier tags in this pull request
-series, so please merge it after them:
-
-- with vfs-7.5-rc1.procfs in fs/proc/generic.c and fs/proc/proc_net.c.
-  Commit 3bd62ee5e9c0e ("proc: resume readdir after the last name it
-  returned") from that tag resumes a listing after the last name it
-  returned, using a cursor in the open file. Commits ad94ed39d111e
-  ("proc: don't drop proc_subdir_lock for actors that don't sleep") and
-  25c6130915bea ("proc: mark a directory when it has ended") from this
-  tag emit all entries under proc_subdir_lock for actors that don't
-  sleep and report the end of the directory in ctx->eof. The loop for
-  those actors has to record the last name in the cursor as well.
-  Otherwise the next getdents() is back to counting entries from the
-  start. Neither tag has that part, see the first hunk of
-  fs/proc/generic.c below. In fs/proc/proc_net.c take the version from
-  this tag.
-- with vfs-7.5-rc1.directory and vfs-7.5-rc1.lookup in
-  tools/testing/selftests/filesystems/.gitignore and
-  tools/testing/selftests/filesystems/Makefile. Keep all the tests.
-- with vfs-7.5-rc1.misc in include/linux/fs.h. Commit 3d038ffac80d7
-  ("block: move FMODE_HAS_METADATA to fop_flags") from that tag adds
-  FOP_HAS_METADATA as bit 11 and commit c83e43c2e7e28 ("readdir: move
-  a directory that was read to its end to a fixed position") from
-  this tag adds FOP_DIR_EOF and FOP_DIR_EOF64 as bits 9 and 10. Both
-  add their flags after FOP_IMMUTABLE and the bits don't overlap.
-  Keep all three.
-
-diff --cc fs/proc/generic.c
---- a/fs/proc/generic.c
-+++ b/fs/proc/generic.c
-@@@ -350,22 -295,31 +350,44 @@@ int proc_readdir_de(struct file *file,
-  	if (!dir_emit_dots(file, ctx))
-  		return 0;
-
- -	i = ctx->pos - 2;
-  	read_lock(&proc_subdir_lock);
- -	de = pde_subdir_first(de);
- -	for (;;) {
- -		if (!de) {
- -			read_unlock(&proc_subdir_lock);
- -			return 1;
- -		}
- -		if (!i)
- -			break;
- -		de = pde_subdir_next(de);
- -		i--;
- +	cursor = proc_dir_cursor_at(file, ctx->pos);
- +	if (cursor) {
- +		/* Resume after the last entry emitted, wherever it is now. */
- +		de = pde_subdir_after(dir, cursor->name, cursor->len);
- +	} else {
- +		/* Moved by a seek, count from the start like always. */
- +		de = pde_subdir_first(dir);
- +		for (i = ctx->pos - 2; de && i; i--)
- +			de = pde_subdir_next(de);
- +	}
- +	if (!de) {
- +		read_unlock(&proc_subdir_lock);
- +		return 1;
-  	}
-
-+ 	/* An actor that doesn't sleep is fine under proc_subdir_lock. */
-+ 	if (ctx->atomic) {
-++		struct proc_dir_entry *last = NULL;
-++
-+ 		while (de && dir_emit(ctx, de->name, de->namelen,
-+ 				      de->low_ino, de->mode >> 12)) {
-+ 			ctx->pos++;
-++			last = de;
-+ 			de = pde_subdir_next(de);
-+ 		}
-++		/* proc_dir_cursor_set() can allocate, keep @last until then. */
-++		if (last)
-++			pde_get(last);
-+ 		read_unlock(&proc_subdir_lock);
-++		if (last) {
-++			proc_dir_cursor_set(file, last->name, last->namelen,
-++					    ctx->pos);
-++			pde_put(last);
-++		}
-+ 		return !de;
-+ 	}
-+
-  	do {
-  		struct proc_dir_entry *next;
-  		pde_get(de);
-@@@ -392,33 -341,20 +414,29 @@@
-
-  int proc_readdir(struct file *file, struct dir_context *ctx)
-  {
-- 	struct inode *inode = file_inode(file);
-- 	struct proc_fs_info *fs_info = proc_sb_info(inode->i_sb);
--
-- 	if (fs_info->pidonly == PROC_PIDONLY_ON)
-- 		return 1;
--
-- 	return proc_readdir_de(file, ctx, PDE(inode));
-+ 	ctx->eof = proc_readdir_de(file, ctx, PDE(file_inode(file)));
-+ 	return 0;
-  }
-
- +/* the ->iterate_shared() of every /proc directory but the root */
- +static int proc_dir_readdir(struct file *file, struct dir_context *ctx)
+ +static bool nvmet_file_check_lba_range(struct nvmet_req *req, u64 slba,
+ +				       u64 len, loff_t *pos)
  +{
- +	int ret = proc_readdir(file, ctx);
+ +	u64 pos64;
  +
- +	return ret > 0 ? 0 : ret;
+ +	if (check_shl_overflow(slba, req->ns->blksize_shift, &pos64) ||
+ +	    pos64 > req->ns->size || len > req->ns->size - pos64)
+ +		return false;
+ +
+ +	*pos = pos64;
+ +	return true;
  +}
  +
-  /*
-   * These are the generic /proc directory operations. They
-   * use the in-memory "struct proc_dir_entry" tree to parse
-   * the /proc directory.
-   */
-  static const struct file_operations proc_dir_operations = {
-+ 	.fop_flags		= FOP_DIR_EOF,
-  	.llseek			= generic_file_llseek,
-  	.read			= generic_read_dir,
- -	.iterate_shared		= proc_readdir,
- +	.iterate_shared		= proc_dir_readdir,
- +	.release		= proc_dir_release,
-  };
++ static void nvmet_file_io_complete(struct kiocb *iocb, long ret)
++ {
++ 	kiocb_end_write_iter(iocb);
++ 	nvmet_file_io_done(iocb, ret);
++ }
++
+  static bool nvmet_file_execute_io(struct nvmet_req *req, int ki_flags)
+  {
+  	ssize_t nr_bvec = req->sg_cnt;
 
-  static int proc_net_d_revalidate(struct inode *dir, const struct qstr *name,
+It also conflicts with five of the earlier tags in this pull request
+series, so please merge it after them:
+
+- with vfs-7.5-rc1.misc in fs/ufs/super.c between commit 0f97da93e6172
+  ("ufs: free cylinder group structures on late mount failure") from
+  that tag and commit 06ba19d831bd5 ("ufs: don't set SB_RDONLY after
+  filesystem errors") from this tag. The misc tag moves the freeing of
+  the cylinder group structures into ufs_free_cylinder_structures() and
+  this tag skips writing the summary back after an error and jumps
+  straight to the freeing. Keep the release label from this tag in front
+  of the version from the misc tag.
+- with vfs-7.5-rc1.directory, vfs-7.5-rc1.lookup and vfs-7.5-rc1.procfs
+  in Documentation/filesystems/porting.rst. Add the entry from this tag
+  after theirs.
+- with vfs-7.5-rc1.directory, vfs-7.5-rc1.lookup and vfs-7.5-rc1.readdir
+  in tools/testing/selftests/filesystems/.gitignore and
+  tools/testing/selftests/filesystems/Makefile. Keep all the tests.
+
+diff --cc fs/ufs/super.c
+--- a/fs/ufs/super.c
++++ b/fs/ufs/super.c
+@@@ -614,6 -595,11 +616,10 @@@ static void ufs_put_super_internal(stru
+
+  	UFSD("ENTER\n");
+
+ -	base = space = (char*) sbi->s_csp;
++ 	/* Don't write anything back after an error, see ufs_error(). */
++ 	if (sb_emergency_ro(sb))
++ 		goto release;
++
+  	ufs_put_cstotal(sb);
+  	size = uspi->s_cssize;
+  	blks = (size + uspi->s_fsize - 1) >> uspi->s_fshift;
+@@@ -630,9 -615,19 +636,10 @@@
+  		mark_buffer_dirty(bh);
+  		brelse(bh);
+  	}
++ release:
+ -	for (i = 0; i < sbi->s_cg_loaded; i++) {
+ -		ufs_put_cylinder (sb, i);
+ -		kfree (sbi->s_ucpi[i]);
+ -	}
+ -	for (; i < UFS_MAX_GROUP_LOADED; i++)
+ -		kfree (sbi->s_ucpi[i]);
+ -	for (i = 0; i < uspi->s_ncg; i++)
+ -		brelse (sbi->s_ucg[i]);
+ -	kfree (sbi->s_ucg);
+ -	sbi->s_ucg = NULL;
+ -	kfree (base);
+ -	sbi->s_csp = NULL;
+ +	for (i = 0; i < sbi->s_cg_loaded; i++)
+ +		ufs_put_cylinder(sb, i);
+ +	ufs_free_cylinder_structures(sb);
+
+  	UFSD("EXIT\n");
+  }
 diff --cc tools/testing/selftests/filesystems/.gitignore
 --- a/tools/testing/selftests/filesystems/.gitignore
 +++ b/tools/testing/selftests/filesystems/.gitignore
-@@@ -9,4 -7,5 +9,6 @@@ mgtime_tes
+@@@ -9,6 -7,4 +9,7 @@@ mgtime_tes
   idmapped_tmpfile
   ustat_test
   rw_hint_test
  +pseudo_backing_test
-+ readdir_fault_test
-+ readdir_eof_test
+ +readdir_fault_test
+ +readdir_eof_test
++ fspick_reconfigure_test
 diff --cc tools/testing/selftests/filesystems/Makefile
 --- a/tools/testing/selftests/filesystems/Makefile
 +++ b/tools/testing/selftests/filesystems/Makefile
-@@@ -1,11 -1,12 +1,13 @@@
+@@@ -1,13 -1,12 +1,15 @@@
   # SPDX-License-Identifier: GPL-2.0
 
   CFLAGS += $(KHDR_INCLUDES)
  -TEST_GEN_PROGS := devpts_pts anon_inode_test kernfs_test fclog ustat_test rw_hint_test
- -TEST_GEN_PROGS += idmapped_tmpfile readdir_fault_test readdir_eof_test
+ -TEST_GEN_PROGS += idmapped_tmpfile fspick_reconfigure_test
  +TEST_GEN_PROGS := devpts_pts anon_inode_test kernfs_test fclog ustat_test rw_hint_test open_o_creat_o_dir
-- TEST_GEN_PROGS += idmapped_tmpfile pseudo_backing_test
-++TEST_GEN_PROGS += idmapped_tmpfile pseudo_backing_test readdir_fault_test readdir_eof_test
+- TEST_GEN_PROGS += idmapped_tmpfile pseudo_backing_test readdir_fault_test readdir_eof_test
+++TEST_GEN_PROGS += idmapped_tmpfile pseudo_backing_test readdir_fault_test readdir_eof_test fspick_reconfigure_test
   TEST_GEN_PROGS_EXTENDED := dnotify_test
  +TEST_GEN_PROGS += mgtime_test
+ +
+ +LOCAL_HDRS += readdir_hold.h
 
-+ LOCAL_HDRS += readdir_hold.h
++ LOCAL_HDRS += wrappers.h freeze/loop_util.h
 +
   include ../lib.mk
 
   $(OUTPUT)/idmapped_tmpfile: LDLIBS += -lcap
-diff --cc include/linux/fs.h
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@@ -1987,8 -1991,10 +1994,12 @@@ struct file_operations
-  #define FOP_DONTCACHE		((__force fop_flags_t)(1 << 7))
-  /* Never changes and is never removed, readdir of a directory takes no lock */
-  #define FOP_IMMUTABLE		((__force fop_flags_t)(1 << 8))
-+ /* Directory: parked at INT_MAX once read to its end, see dir_eof_pos() */
-+ #define FOP_DIR_EOF		((__force fop_flags_t)(1 << 9))
-+ /* Directory: parked at LLONG_MAX for callers that take 63-bit positions */
-+ #define FOP_DIR_EOF64		((__force fop_flags_t)(1 << 10))
- +/* Supports IOCB_HAS_METADATA, ->read_iter/->write_iter validate it */
- +#define FOP_HAS_METADATA	((__force fop_flags_t)(1 << 11))
-
-  /* Wrap a directory iterator that needs exclusive inode access */
-  int wrap_directory_iterator(struct file *, struct dir_context *,
 
 Merge conflicts with other trees
 ================================
 
-No known conflicts.
+[1]: https://lore.kernel.org/linux-next/avxQNpa-V0yefH6d@sirena.org.uk
+     https://lore.kernel.org/linux-next/av2mOPyANz3H59F5@sirena.org.uk
+     https://lore.kernel.org/linux-next/axa46pHWfKaP6KcP@sirena.org.uk
+     https://lore.kernel.org/linux-next/20261124174726.2223430-1-sashal@kernel.org
+
+This conflicts with the exfat tree in fs/exfat/file.c and
+fs/exfat/inode.c between commits b900c61a3f21b ("exfat: drain dirty
+pages after forced shutdown"), cfdee4e5f5764 ("exfat: coordinate direct
+writes with mmap faults"), e70ec3eaac957 ("exfat: increase VDL before
+unlocking initialized folios") and b043a23f33aba ("exfat: do not change
+the volume label of a read-only mount") from the exfat tree and commit
+788f21d1f1923 ("exfat: don't set SB_RDONLY after filesystem errors")
+from this tree. This tree turns the write side shutdown checks into
+exfat_emergency_state() checks which also fail after a filesystem
+error. Keep those in the conflicting hunks in fs/exfat/file.c (cf. the
+resolution in [1]).
+
+Note that the textual conflicts aren't the whole story. b900c61a3f21b
+moves the shutdown check from exfat_writepages() into
+exfat_writeback_range(). That merges cleanly but keeps
+exfat_forced_shutdown() and so writeback keeps writing dirty data after
+an error with errors=remount-ro. It needs to be exfat_emergency_state()
+as well. exfat_writepages() takes the exfat side and loses the ret
+variable this tree added:
+
+diff --cc fs/exfat/iomap.c
+--- a/fs/exfat/iomap.c
++++ b/fs/exfat/iomap.c
+@@@ -261,11 -261,16 +261,16 @@@ const struct iomap_ops exfat_write_ioma
+  static ssize_t exfat_writeback_range(struct iomap_writepage_ctx *wpc,
+  		struct folio *folio, u64 offset, unsigned int len, u64 end_pos)
+  {
++ 	struct inode *inode = wpc->inode;
+++	int error;
++
+ -	if (exfat_forced_shutdown(inode->i_sb))
+ -		return -EIO;
+++	error = exfat_emergency_state(inode->i_sb);
+++	if (error)
+++		return error;
++
+  	if (offset < wpc->iomap.offset ||
+  	    offset >= wpc->iomap.offset + wpc->iomap.length) {
+--		int error;
+--
+- 		error = __exfat_iomap_begin(wpc->inode, offset, len,
++ 		error = __exfat_iomap_begin(inode, offset, len,
+  				0, &wpc->iomap, false);
+  		if (error)
+  			return error;
+
+b900c61a3f21b also adds an exfat_forced_shutdown() check to
+exfat_page_mkwrite() right after the exfat_emergency_state() check from
+this tree. exfat_emergency_state() already covers it, so it can go.
+
+[2]: https://lore.kernel.org/linux-next/aw7AHRp8MVmtotK2@sirena.org.uk
+
+This conflicts with the gfs2 tree in fs/gfs2/util.c between commit
+2e177e272b59c ("gfs2: fix withdraw after SDF_JOURNAL_LIVE clearing")
+from the gfs2 tree and commit cb9a7305d280c ("gfs2: wait for a pending
+withdraw before remounting read-only") from this tree. The gfs2 tree
+removes the early return from do_withdraw() for a journal that isn't
+live anymore and this tree wakes up the waiters when it clears
+SDF_JOURNAL_LIVE:
+
+diff --cc fs/gfs2/util.c
+--- a/fs/gfs2/util.c
++++ b/fs/gfs2/util.c
+@@@ -117,7 -117,11 +117,7 @@@ void gfs2_freeze_unlock(struct gfs2_sb
+  static void do_withdraw(struct gfs2_sbd *sdp)
+  {
+  	down_write(&sdp->sd_log_flush_lock);
+- 	clear_bit(SDF_JOURNAL_LIVE, &sdp->sd_flags);
+ -	if (!test_bit(SDF_JOURNAL_LIVE, &sdp->sd_flags)) {
+ -		up_write(&sdp->sd_log_flush_lock);
+ -		return;
+ -	}
++ 	clear_and_wake_up_bit(SDF_JOURNAL_LIVE, &sdp->sd_flags);
+  	gfs2_ail_drain(sdp); /* frees all transactions */
+  	up_write(&sdp->sd_log_flush_lock);
+
+[3]: https://lore.kernel.org/linux-next/axgEbddbe6gUOU7X@sirena.org.uk
+     https://lore.kernel.org/linux-next/20261210-weiht-extern-kinoleinwand-b5ad179537bd@brauner
+
+This conflicts with the btrfs tree in fs/btrfs/fs.h between commit
+a1629a5ca594c ("btrfs: zoned: don't wait for a zone finish after a
+filesystem error") from the btrfs tree and commit 268b7090038e8 ("btrfs:
+don't set SB_RDONLY after filesystem errors") from this tree. Both add
+a line to btrfs_force_shutdown() and this tree rewrites the comment
+above it. Keep both lines:
+
+diff --cc fs/btrfs/fs.h
+--- a/fs/btrfs/fs.h
++++ b/fs/btrfs/fs.h
+@@@ -1212,16 -1232,12 +1221,13 @@@ static inline bool btrfs_is_shutdown(co
+  static inline void btrfs_force_shutdown(struct btrfs_fs_info *fs_info)
+  {
+  	/*
+- 	 * Here we do not want to use handle_fs_error(), which will mark the fs
+- 	 * read-only.
+- 	 * Some call sites like shutdown ioctl will mark the fs shutdown when
+- 	 * the fs is frozen. But thaw path will handle RO and RW fs
+- 	 * differently.
+- 	 *
+- 	 * So here we only mark the fs error without flipping it RO.
++ 	 * A shutdown isn't an error, so don't use btrfs_handle_fs_error().
++ 	 * BTRFS_FS_STATE_RO doesn't touch SB_RDONLY, so it's fine while the
++ 	 * filesystem is frozen, e.g. for the shutdown ioctl.
+  	 */
+  	WRITE_ONCE(fs_info->fs_error, -EIO);
+ +	clear_and_wake_up_bit(BTRFS_FS_NEED_ZONE_FINISH, &fs_info->flags);
++ 	set_bit(BTRFS_FS_STATE_RO, &fs_info->fs_state);
+  	if (!test_and_set_bit(BTRFS_FS_STATE_EMERGENCY_SHUTDOWN, &fs_info->fs_state)) {
+  		btrfs_crit(fs_info, "emergency shutdown");
+  		fserror_report_shutdown(fs_info->sb, GFP_KERNEL);
+
+[4]: https://lore.kernel.org/linux-next/axwKYH6Muw-TrUXC@sirena.org.uk
+
+This conflicts with the ntfs tree in fs/ntfs/iomap.c between commit
+4c99144c5e44e ("ntfs: fix mrec_lock recursion in resident buffered
+writes") from the ntfs tree and commit 063b7ac0edf80 ("ntfs: don't set
+SB_RDONLY after filesystem errors") from this tree. The ntfs tree
+restructures __ntfs_write_iomap_begin() and this tree replaces the
+NVolShutdown() check at its start with ntfs_emergency_state():
+
+diff --cc fs/ntfs/iomap.c
+--- a/fs/ntfs/iomap.c
++++ b/fs/ntfs/iomap.c
+@@@ -777,24 -726,21 +777,26 @@@ static int __ntfs_write_iomap_begin(str
+  				    struct iomap *iomap, int ntfs_iomap_flags)
+  {
+  	struct ntfs_inode *ni = NTFS_I(inode);
+ -	struct ntfs_inode *mrec_ni;
++ 	int err;
+
+- 	if (NVolShutdown(ni->vol))
+- 		return -EIO;
++ 	err = ntfs_emergency_state(ni->vol);
++ 	if (err)
++ 		return err;
+
+ -	if (!NInoNonResident(ni)) {
+ -		mrec_ni = ntfs_inode_is_named_stream(ni) ?
+ -				ntfs_base_inode(ni) : ni;
+ -		mutex_lock(&mrec_ni->mrec_lock);
+ -		return ntfs_write_iomap_begin_resident(inode, offset, iomap);
+ +	if (NInoNonResident(ni))
+ +		return ntfs_write_iomap_begin_non_resident(inode, offset, length,
+ +				flags, iomap, ntfs_iomap_flags);
+ +
+ +	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_BEGIN) {
+ +		/* Map the resident data later, in ->get_folio(). */
+ +		if (offset >= ni->data_size)
+ +			return -EIO;
+ +		iomap->type = IOMAP_INLINE;
+ +		iomap->offset = 0;
+ +		iomap->length = ni->data_size;
+ +		return 0;
+  	}
+ -	return  ntfs_write_iomap_begin_non_resident(inode, offset, length, flags,
+ -						    iomap, ntfs_iomap_flags);
+ +	return ntfs_map_resident_data_for_write(inode, iomap);
+  }
+
+  static int ntfs_write_iomap_begin(struct inode *inode, loff_t offset,
+
+[5]: https://lore.kernel.org/linux-next/axAWVwYB_NkDYXFa@sirena.org.uk
+     https://lore.kernel.org/linux-next/20261202092425.af283511f3c3734c1acd218d@linux-foundation.org
+
+This conflicts with the mm tree in fs/super.c between commit
+7dae269d04637 ("mm/vmscan: fix legacy memcg reclaim deadlock against
+filesystem freeze") from the mm tree and commit e4344c5966aec ("quota:
+really wait for the thaw in quotactl_block()") from this tree. The mm
+tree decrements sb_nr_freezing in the three places in freeze_super()
+where this tree replaced wake_up_var() with sb_freeze_wake(). Keep both.
+Andrew holds his change back for his second batch so this might already
+be resolved in the mm tree by the time you get to it.
 
 The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
@@ -424,83 +563,272 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-  git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.readdir
+  git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.super
 
-for you to fetch changes up to 8f2877c176c820eaba81f693dec6a3f82281b735:
+for you to fetch changes up to 5c8e69ad504dde7286aae0ec24179fc42b646a2d:
 
-  Merge patch series "readdir: copy directory entries from a kernel buffer" (2026-12-11 15:44:22 +0100)
+  Merge patch series "fs: take freeze protection for writes to backing files" (2026-11-17 12:38:33 +0100)
 
 ----------------------------------------------------------------
-vfs-7.5-rc1.readdir
+vfs-7.5-rc1.super
 
-Please consider pulling these changes from the signed vfs-7.5-rc1.readdir tag.
+Please consider pulling these changes from the signed vfs-7.5-rc1.super tag.
 
 Thanks!
 Christian
 
 ----------------------------------------------------------------
-Christian Brauner (26):
-      proc: don't end /proc before the pids
-      selftests/filesystems: check that a faulting readdir stalls nobody
-      readdir: add do_getdents()
-      readdir: don't truncate getdents to a page
-      readdir: look for '/' while copying the name
-      readdir: don't check for signals in the actors
-      readdir: tell filesystems when the actor doesn't sleep
-      btrfs: don't buffer directory entries for actors that don't sleep
-      kernfs: add kernfs_dir_next()
-      kernfs: don't drop kernfs_rwsem for actors that don't sleep
-      proc: don't drop proc_subdir_lock for actors that don't sleep
-      fs: add dir_pos_is_32bit()
-      ext4: use dir_pos_is_32bit()
-      nfs: use dir_pos_is_32bit()
-      readdir: move a directory that was read to its end to a fixed position
-      libfs: mark a directory when it has ended
-      ext4: mark a directory when it has ended
-      xfs: mark a directory when it has ended
-      btrfs: mark a directory when it has ended
-      kernfs: mark a directory when it has ended
-      proc: mark a directory when it has ended
-      ovl: mark a directory when it has ended
-      ext2: mark a directory when it has ended
-      selftests/filesystems: check that a rewind brings a listing back
-      selftests/filesystems: check where a directory read to its end is parked
-      Merge patch series "readdir: copy directory entries from a kernel buffer"
+Christian Brauner (78):
+      super: don't put the remount context under s_umount
+      super: don't warn when resume thaws a userspace freeze
+      quota: really wait for the thaw in quotactl_block()
+      selftests/filesystems: add quotactl() tests for frozen superblocks
+      fserror: fully order the last pending error decrement
+      fserror: don't accept error reports before the superblock is born
+      fs: don't fail fs_bdev_freeze() once a superblock is frozen
+      selftests/filesystems: add a test for failed block device freezes
+      fs: don't keep a device frozen when its freeze is already gone
+      selftests/filesystems: add a test for thawing behind a device freeze
+      super: keep the read-only state if a reconfiguration doesn't change it
+      selftests/filesystems: add tests for reconfiguring through fspick()
+      super: remove SUPER_ITER_EXCL
+      fs: reset the flag mask in vfs_clean_context()
+      selftests/filesystems: add tests for reconfiguring a reused fs_context
+      Merge patch series "super: fixes for freezing, reconfiguration and error reporting"
+      Merge patch series "fs: don't let a stuck unmount take everybody else with it"
+      Merge patch series "fs: don't let a stuck mount take everybody else with it"
+      super: add super_wait()
+      super: let super_lock() take flags
+      super: let super_lock() wait for a superblock being shut down
+      super: make sync(2)'s wait for s_umount killable
+      super: add a guard for super_lock()
+      Merge patch series "super: rework super_lock()"
+      Merge patch series "fs: make the system calls waiting for s_umount killable"
+      super: return -EALREADY for a thaw that finds nothing to drop
+      jfs: free uncommitted anonymous tlocks when evicting an inode
+      jfs: use jfs_symlink_inode_operations in jfs_iget()
+      ecryptfs: don't leak the inode when a lookup can't open the lower file
+      ecryptfs: fall back to a read-only lower file
+      fs: add a generic emergency read-only state
+      ext2: don't set SB_RDONLY after filesystem errors
+      jfs: don't set SB_RDONLY after filesystem errors
+      nilfs2: don't set SB_RDONLY after filesystem errors
+      fat: don't set SB_RDONLY after filesystem errors
+      exfat: keep the current mount options on remount
+      exfat: don't set SB_RDONLY after filesystem errors
+      exfat: use the generic emergency read-only state
+      hfs: don't set SB_RDONLY after MDB write errors
+      hfs: use the generic emergency read-only state
+      hfsplus: don't set SB_RDONLY when creating the attributes tree
+      affs: don't set SB_RDONLY after filesystem errors
+      ufs: don't set SB_RDONLY after filesystem errors
+      hpfs: don't set SB_RDONLY after filesystem errors
+      ntfs: don't set SB_RDONLY after filesystem errors
+      ntfs: use the generic emergency read-only state
+      ocfs2: keep the current mount options on remount
+      ocfs2: don't set SB_RDONLY after filesystem errors
+      zonefs: don't set SB_RDONLY after I/O errors
+      zonefs: use the generic emergency read-only state
+      btrfs: check BTRFS_FS_STATE_RO instead of SB_RDONLY at runtime
+      btrfs: don't set SB_RDONLY after filesystem errors
+      gfs2: wait for a pending withdraw before remounting read-only
+      gfs2: don't set SB_RDONLY on withdraw
+      efivarfs: stop using SB_RDONLY for read-only efivar ops
+      ubifs: don't set SB_RDONLY after errors
+      ext4: allow remounting read-only in the emergency state
+      ext4: use the generic emergency read-only state
+      xfs: allow remounting read-only after a shutdown
+      Merge patch series "fs: don't set SB_RDONLY after filesystem errors"
+      fs: add kiocb_start_write_trylock()
+      fs: add kiocb_write_iter() and kiocb_end_write_iter()
+      fs: add file_write guard
+      zloop: take freeze protection for writes
+      nvmet: take freeze protection for writes to files
+      target: fileio: don't free the aio command under the filesystem
+      target: fileio: take freeze protection for aio writes
+      loop: take freeze protection for discard and write zeroes
+      zloop: take freeze protection when recording write pointers
+      target: fileio: take freeze protection for unmap
+      coredump: take freeze protection for the truncate
+      ovl: take freeze protection when storing the uuid
+      bpf: fs/xattr: take freeze protection in the xattr kfuncs
+      nfsd: take freeze protection for the truncate on open
+      loop: use kiocb_write_iter()
+      fs: use kiocb_write_iter() in vfs_iocb_iter_write()
+      backing-file: use kiocb_end_write_iter()
+      Merge patch series "fs: take freeze protection for writes to backing files"
 
-Linus Torvalds (7):
-      readdir: use a kernel buffer for getdents64 callbacks
-      readdir: fill a kernel buffer in getdents and copy it out afterwards
-      readdir: fill a kernel buffer in compat getdents and copy it out afterwards
-      readdir: fill a kernel buffer in old_readdir and copy it out afterwards
-      readdir: fill a kernel buffer in compat old_readdir and copy it out afterwards
-      alpha: fill a kernel buffer in osf_getdirentries and copy it out afterwards
-      fat: fill a kernel buffer in the VFAT readdir ioctls and copy it out afterwards
+Josef Bacik (15):
+      fs: make sync(2) wait for superblocks being shut down explicitly
+      fs: make freezing for suspend wait for superblocks being shut down
+      fs: make the block device callbacks wait for superblocks being shut down
+      fs: don't sleep on s_umount of a superblock being shut down
+      fs: let a mount waiting for the old superblock to die be killed
+      fs: make a mount waiting on another mount killable
+      fs: make ustat() and quotactl() killable in lookup
+      fs: make BLKFLSBUF's wait for a superblock killable
+      fs: don't make sync(2) wait for unborn superblocks
+      fs: skip unborn superblocks in drop_caches and Q_SYNC
+      fs: make syncfs(2) killable on s_umount
+      quota: make quotactl_fd(2) killable on s_umount
+      fs: make mount(2) remounts killable on s_umount
+      fs: make FSCONFIG_CMD_RECONFIGURE killable on s_umount
+      fs: make umount(2) of the root killable on s_umount
 
- arch/alpha/kernel/osf_sys.c                        |  69 ++-
- fs/afs/dir.c                                       |   1 -
- fs/btrfs/inode.c                                   |  24 +-
- fs/ext2/dir.c                                      |   6 +-
- fs/ext4/dir.c                                      |  23 +-
- fs/fat/dir.c                                       |  54 +-
- fs/fuse/readdir.c                                  | 157 +++++-
- fs/kernfs/dir.c                                    |  67 ++-
- fs/libfs.c                                         |   4 +
- fs/nfs/dir.c                                       |  15 +-
- fs/overlayfs/readdir.c                             |  62 ++
- fs/proc/base.c                                     |   5 +-
- fs/proc/generic.c                                  |  23 +-
- fs/proc/proc_net.c                                 |   4 +-
- fs/proc/root.c                                     |   9 +-
- fs/readdir.c                                       | 627 +++++++++++++--------
- fs/xfs/xfs_dir2_readdir.c                          |  17 +-
- fs/xfs/xfs_file.c                                  |   1 +
- include/linux/compat.h                             |  14 +
- include/linux/fs.h                                 |  26 +-
- tools/testing/selftests/filesystems/.gitignore     |   2 +
- tools/testing/selftests/filesystems/Makefile       |   5 +-
- .../selftests/filesystems/readdir_eof_test.c       | 378 +++++++++++++
- .../selftests/filesystems/readdir_fault_test.c     |  80 +++
- tools/testing/selftests/filesystems/readdir_hold.h |   8 +-
- 25 files changed, 1284 insertions(+), 397 deletions(-)
- create mode 100644 tools/testing/selftests/filesystems/readdir_eof_test.c
- create mode 100644 tools/testing/selftests/filesystems/readdir_fault_test.c
+Julian Sun (1):
+      fs: account filesystem bdev caches as kernel files
+
+ Documentation/filesystems/porting.rst              |  20 +
+ Documentation/filesystems/vfs.rst                  |   4 +-
+ Documentation/filesystems/zonefs.rst               |   4 +-
+ block/bdev.c                                       |   2 +-
+ drivers/block/loop.c                               |  13 +-
+ drivers/block/zloop.c                              |  12 +-
+ drivers/nvme/target/io-cmd-file.c                  |  20 +-
+ drivers/target/target_core_file.c                  |  31 +-
+ fs/affs/amigaffs.c                                 |   4 +-
+ fs/affs/super.c                                    |  14 +-
+ fs/attr.c                                          |   4 +
+ fs/backing-file.c                                  |   8 +-
+ fs/bpf_fs_kfuncs.c                                 |   8 +
+ fs/btrfs/acl.c                                     |   3 +-
+ fs/btrfs/bio.c                                     |   2 +-
+ fs/btrfs/block-group.c                             |   2 +-
+ fs/btrfs/dev-replace.c                             |   2 +-
+ fs/btrfs/discard.c                                 |   2 +-
+ fs/btrfs/disk-io.c                                 |   4 +-
+ fs/btrfs/fs.h                                      |  20 +-
+ fs/btrfs/inode.c                                   |   8 +-
+ fs/btrfs/ioctl.c                                   |  13 +-
+ fs/btrfs/messages.c                                |  16 +-
+ fs/btrfs/qgroup.c                                  |   4 +-
+ fs/btrfs/reflink.c                                 |   3 +-
+ fs/btrfs/super.c                                   |  21 +-
+ fs/btrfs/sysfs.c                                   |   4 +-
+ fs/btrfs/tree-checker.c                            |   2 +-
+ fs/btrfs/volumes.c                                 |   4 +-
+ fs/btrfs/xattr.c                                   |   8 +-
+ fs/coredump.c                                      |   6 +-
+ fs/drop_caches.c                                   |   2 +-
+ fs/ecryptfs/file.c                                 |   4 +-
+ fs/ecryptfs/inode.c                                |  13 +-
+ fs/ecryptfs/kthread.c                              |  15 +-
+ fs/ecryptfs/read_write.c                           |   3 +
+ fs/efivarfs/file.c                                 |   6 +
+ fs/efivarfs/inode.c                                |  15 +
+ fs/efivarfs/internal.h                             |  14 +-
+ fs/efivarfs/super.c                                |  26 +-
+ fs/exfat/exfat_fs.h                                |  10 +
+ fs/exfat/file.c                                    |  63 ++-
+ fs/exfat/inode.c                                   |  11 +-
+ fs/exfat/misc.c                                    |  16 +-
+ fs/exfat/namei.c                                   |  27 +-
+ fs/exfat/super.c                                   |  41 +-
+ fs/ext2/balloc.c                                   |   5 +
+ fs/ext2/ialloc.c                                   |   2 +
+ fs/ext2/inode.c                                    |   4 +-
+ fs/ext2/super.c                                    |  13 +-
+ fs/ext2/xattr.c                                    |   2 +
+ fs/ext4/ioctl.c                                    |   4 +
+ fs/ext4/super.c                                    |  19 +-
+ fs/fat/dir.c                                       |   3 +
+ fs/fat/fatent.c                                    |  11 +-
+ fs/fat/file.c                                      |   8 +
+ fs/fat/inode.c                                     |  13 +-
+ fs/fat/misc.c                                      |  19 +-
+ fs/fs_context.c                                    |   1 +
+ fs/fserror.c                                       |  16 +-
+ fs/fsopen.c                                        |   8 +-
+ fs/gfs2/quota.c                                    |   2 +-
+ fs/gfs2/super.c                                    |  42 +-
+ fs/gfs2/util.c                                     |   7 +-
+ fs/hfs/attr.c                                      |   3 +
+ fs/hfs/extent.c                                    |   6 +
+ fs/hfs/inode.c                                     |   7 +
+ fs/hfs/mdb.c                                       |  16 +-
+ fs/hfs/super.c                                     |   2 +-
+ fs/hfsplus/btree.c                                 |  42 +-
+ fs/hfsplus/hfsplus_fs.h                            |   1 +
+ fs/hfsplus/super.c                                 |   5 +
+ fs/hpfs/alloc.c                                    |   4 +-
+ fs/hpfs/dir.c                                      |   2 +-
+ fs/hpfs/map.c                                      |   3 +-
+ fs/hpfs/super.c                                    |  11 +-
+ fs/internal.h                                      |   2 +
+ fs/ioctl.c                                         |  10 +-
+ fs/jfs/acl.c                                       |   3 +
+ fs/jfs/inode.c                                     |  15 +-
+ fs/jfs/ioctl.c                                     |   4 +
+ fs/jfs/jfs_dtree.c                                 |   3 +-
+ fs/jfs/jfs_extent.c                                |  10 +
+ fs/jfs/jfs_incore.h                                |   6 +
+ fs/jfs/jfs_inode.c                                 |   3 +
+ fs/jfs/jfs_txnmgr.c                                |  68 +++
+ fs/jfs/jfs_txnmgr.h                                |   1 +
+ fs/jfs/super.c                                     |  36 +-
+ fs/jfs/xattr.c                                     |   3 +
+ fs/namei.c                                         |   3 +-
+ fs/namespace.c                                     |  26 +-
+ fs/nfsd/nfs4state.c                                |  10 +-
+ fs/nilfs2/inode.c                                  |   4 +-
+ fs/nilfs2/ioctl.c                                  |   4 +
+ fs/nilfs2/mdt.c                                    |   2 +-
+ fs/nilfs2/page.c                                   |   2 +-
+ fs/nilfs2/segment.c                                |  13 +-
+ fs/nilfs2/sufile.h                                 |   2 +-
+ fs/nilfs2/super.c                                  |  25 +-
+ fs/ntfs/aops.c                                     |   5 +-
+ fs/ntfs/dir.c                                      |   5 +-
+ fs/ntfs/ea.c                                       |  10 +-
+ fs/ntfs/file.c                                     |  63 ++-
+ fs/ntfs/inode.c                                    |  18 +-
+ fs/ntfs/iomap.c                                    |   6 +-
+ fs/ntfs/mft.c                                      |  10 +-
+ fs/ntfs/named_stream.c                             |  43 +-
+ fs/ntfs/namei.c                                    |  40 +-
+ fs/ntfs/super.c                                    |  56 ++-
+ fs/ntfs/volume.h                                   |  13 +
+ fs/ocfs2/acl.c                                     |   3 +
+ fs/ocfs2/super.c                                   |  27 +-
+ fs/ocfs2/xattr.c                                   |   8 +
+ fs/open.c                                          |   4 +
+ fs/overlayfs/util.c                                |   8 +-
+ fs/proc_namespace.c                                |   2 +-
+ fs/quota/dquot.c                                   |  27 +-
+ fs/quota/quota.c                                   |  72 +--
+ fs/read_write.c                                    |  12 +-
+ fs/remap_range.c                                   |   4 +
+ fs/statfs.c                                        |   9 +-
+ fs/super.c                                         | 529 ++++++++++++++++-----
+ fs/sync.c                                          |  33 +-
+ fs/ubifs/file.c                                    |  12 +
+ fs/ubifs/io.c                                      |   6 +-
+ fs/ubifs/super.c                                   |  29 +-
+ fs/ubifs/xattr.c                                   |   6 +
+ fs/ufs/cylinder.c                                  |  12 +-
+ fs/ufs/super.c                                     |  56 ++-
+ fs/xfs/xfs_super.c                                 |  13 +-
+ fs/zonefs/file.c                                   |  13 +-
+ fs/zonefs/super.c                                  |  25 +-
+ fs/zonefs/zonefs.h                                 |   1 +
+ include/linux/blk_types.h                          |   1 +
+ include/linux/blkdev.h                             |   1 +
+ include/linux/fs.h                                 |  75 +++
+ include/linux/fs/super.h                           |  23 +
+ include/linux/fs/super_types.h                     |  19 +
+ io_uring/rw.c                                      |   9 +-
+ mm/memory.c                                        |   6 +
+ tools/testing/selftests/filesystems/.gitignore     |   1 +
+ tools/testing/selftests/filesystems/Makefile       |   4 +-
+ .../selftests/filesystems/freeze/.gitignore        |   3 +
+ .../testing/selftests/filesystems/freeze/Makefile  |   3 +-
+ .../filesystems/freeze/bdev_freeze_test.c          | 234 +++++++++
+ .../selftests/filesystems/freeze/bdev_thaw_test.c  | 251 ++++++++++
+ tools/testing/selftests/filesystems/freeze/config  |   6 +
+ .../selftests/filesystems/freeze/quotactl_test.c   | 256 ++++++++++
+ .../filesystems/fspick_reconfigure_test.c          | 231 +++++++++
+ 149 files changed, 2827 insertions(+), 546 deletions(-)
+ create mode 100644 tools/testing/selftests/filesystems/freeze/bdev_freeze_test.c
+ create mode 100644 tools/testing/selftests/filesystems/freeze/bdev_thaw_test.c
+ create mode 100644 tools/testing/selftests/filesystems/freeze/quotactl_test.c
+ create mode 100644 tools/testing/selftests/filesystems/fspick_reconfigure_test.c
