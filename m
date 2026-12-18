@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614424;
-	b=uAoju2KxVLwgEZfXQ45QdG17PFr2KpExOqoLRCWwR6PeBQOAgIvCX44KOcU+8LitKLbN
-	 GqNd6qHYy1GxAPdKTTPgixwOl2+S8oNku05ye/8KTuSXGsXWFdCR/XUzUhu+Mv8Fh9QXI
-	 zcwjWtJ7/hdN7GTNUJXiOXvyDfLxMGFtHjOShQu+X2kkP9IJU934WE3he71VEOq/o1Zds
-	 0QmxVz4VqNe9ft5TM4UJhr4nYoqtAs+YCnyyQyM3gL95TSUV2J6cyg7O2kjxZYVaen1nX
-	 s1WiqDV/YScCfW9qTc9AUuOTochctPGxmz2hDxpcRL+fkMaA/wHIb6oJwMNSKcus/HA==
+	t=1797614430;
+	b=hN/PxGIR87Sgwmim9VogDkCnk5EhsAHcyUaanKgbF5jRFaWYrLf7lAg3Pn+3qgOuaIcI
+	 3OBLx1mCsvoBD21ABLeqBReonpuV0gR+LsGKaD39qzFZHSR22EGnGdrp2w5++Fn0Fgg2d
+	 NjE/8N23TEKX4AallvtmyeAM3k7SYW9rnEfhrKsoywW73EgThCK/3iJWsuCqLD7aElrGh
+	 Y844nMyIdkmvj/LsMIDAujG5Bsrk0VgWPpdmayXUnErKwuQSswuibAOahCMMV/ISCQfFY
+	 bHyB4GZu9WlvEpJnCn9sEcCtOoemk51M5uTOJsVucJB1tKsS9O2aQE8CWo9pBhbRpnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614430;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:X-Developer-Signature:X-Developer-Key:
-	 Content-Transfer-Encoding;
-	bh=6MiICVoOjXbBMUIMxlzvLq2B2XfwCf70B2sh8E9d26o=;
-	b=SD/dnuf688IC0xvwyDU4bdYY7XonmXgCgxXKMtTrK+iO5SXF9BFYO0R6FjC7U0j+5Ls2
-	 ce9s0SuQVNf9hqVwb8ofS7gb5xaX8gJ3GG3zOxpeOe+jwcjkkP+TsvGHZlvHGpyPJAv8J
-	 ISLQbCN2ATj09PHzaZ7eo/sFsyF+lKbGctM3BU0Oe/1jXJs3PxtmYkm1igfGlNnhRW3Ee
-	 2chO+jUPQP9QmLSZykPeR6SrwL852M7/OrlIeIFBNAMZbQN3wudKzvavwRXAxlQqzuz16
-	 rOH9/VZSzUdxF0wWUs65zC7eHvkp94es8NFiaJWxTQlUSV+Btf78RbTNUze2ER4KsGw==
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=7XhDb7erUK9Uq4SNvCWrQwGiPJS77EdcrLZ7GxYdECU=;
+	b=yA1Xyzda+E8jmkjCaJ5VeXK13s163wllw9bhCulsLsHIvgjYmhgTb+2qHc3ne0PzDaWL
+	 Dz49JdrYKyfcTzvOjO/OOo7chZkJHkMkzGBB7SZzzXfqddi+kRHFIQ4NnDPGFKIypGVR6
+	 GSI32GEop/Rxc2kO36N6uOCtqTKZJ+YjjXGJ02x7GfjLSQvoGc80UivC5RrWqEjknQ31v
+	 LAloelg8i+P9fWNbjiT3OIqAxyn0c23CSl7KOapYbbi/9SICnSU5aZt0VMLWKYCOGMFWL
+	 qiVazN+ulB6TRYyfpWlOIyyaIcG8lKFPoZA4P3sJdcvT1KOy13OkPKugJ9rl0EfzqCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DshQykBU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqYRs5lN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19294606A32D;
-	Fri, 18 Dec 2026 17:20:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E1C606A686;
+	Fri, 18 Dec 2026 17:20:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DshQykBU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 999AC1F000DB;
-	Fri, 18 Dec 2026 17:20:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqYRs5lN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF6C91F000DE;
+	Fri, 18 Dec 2026 17:20:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797614423;
-	bh=6MiICVoOjXbBMUIMxlzvLq2B2XfwCf70B2sh8E9d26o=;
-	h=From:To:Cc:Subject:Date;
-	b=DshQykBUF4vL45TxS5NotHW/0rQfLIJWYKZ9tSI+B6Ak+6T+joXpGTXCMsc48e0ii
-	 D6/ThBi0WahexwjnbeKlvfNPdE3ZupXqabMLw608tJkEicEDMYWomXI2jTyaia/qJ0
-	 nmtBzfinR1hc6FpkuX5dlQKSzQ92DzJdfywolEhocYZyt13Oum09jeztRG9c+18EEm
-	 D4H7BLkxYvUFsfytrc7P9rC05fqfK54HwFtuZv9FQrXeOlbQAjgaHAeGIZkCEOHjCC
-	 fSkNnrDVbltDsztsLJQYc6HK64i6yI5rfFYrWbuHO7fAwwf6sCD9Dj2e/V4OY9hdlk
-	 +TQaBf2mVBSag==
+	s=k20260515; t=1797614430;
+	bh=7XhDb7erUK9Uq4SNvCWrQwGiPJS77EdcrLZ7GxYdECU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lqYRs5lN4jPLiByJujLY1kJ1B/R0y3sG3UeLnWEkS0JUr8bhb0Mu1N+ueTcA2FSex
+	 /I1YluRzZgl32oXr74sQyMuOxfPQr2vL7p9t50I8OkX/yfIvEfZwKHjv26l90LHI9s
+	 jsW6pbaQJbkVCHTsBjTHdgWk/Nzk78SQnvSxW66vcUNSk5s49tzNP0kzb5HGbDsZuM
+	 uatcNx4ol9TDcDKZqgMV53bUI+f0AKvZT5yfZl5I0Yek4sfe7XBgdAugIMcNFSDeJL
+	 KVxEiV3tLEqWeC3awXJdDdgL7zdGrdeYvPmJ82vfU4xH94hu9AydijFVLSnGz/eyjH
+	 mWq7CUxp1yTAA==
 From: Christian Brauner <brauner@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: Christian Brauner <brauner@kernel.org>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [GIT PULL 00/21 for v7.5] v7.5
-Date: Fri, 18 Dec 2026 18:18:44 +0100
-Message-ID: <20261218-vfs-v75-0b0253d279f9@brauner>
+Subject: [GIT PULL 04/21 for v7.5] vfs cred
+Date: Fri, 18 Dec 2026 18:18:48 +0100
+Message-ID: <20261218-vfs-7.5-rc1.cred-0a0918b6f164@brauner>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261218-vfs-v75-0b0253d279f9@brauner>
+References: <20261218-vfs-v75-0b0253d279f9@brauner>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -58,94 +60,146 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4210; i=brauner@kernel.org; h=from:subject:message-id; bh=6MiICVoOjXbBMUIMxlzvLq2B2XfwCf70B2sh8E9d26o=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJWsI8C9mS5TbiTpHaChJWj88IbglKte9oyiT8 HtuaWiRoPWJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayVrCAAKCRCOsFbVPuyx LfuEEACxGpen+ZtjL4zg7trbLbqeB5N4fBWPmC/MLTdB2xRvarFqLXHa0Z7OGvMWf6Lp+R6JRGb L1D0Om1C6CV05XU6n7s5wUBqqqEo2ZnlTX7URFo2Xab7Ly0KSGwsFw/px9rVAqtu1SI3NnGmURh hdeuyz+0gNt5zOzaONCRS1xx020cTHwFzkrn1Qh0hGf/+3XF5rsDcVLxlDrJVg7nNAtrDJq5X2a qRqZECDIOnUPzPV22SSgsdC48QFffBt5rXwfd2okJrHe7E5Tpnjm4YnylOBKMv3BeikZQXvb4WQ Sqb41vdw1YS7r8qz1X3ELTVSqV1KeIEzbCzWgUlXX+gVjdb2u6TSPP/lIpZnmbPOA5dVij0rKN6 Cg1jteVmS1lpj7gomH8Sub+5k9tYxQNFwim822j5gLtzk8yZBoGUGGvavT2G8ZuOfeW4MronST0 5Z9C+WyuFkk3wRSzsrhEkI+EWaP6ER1yytuXYXiTLXRzci2uBCu+mrlG2saAFaFBO4BWVRfEE5I Q2yNRdLZwL31TGLIm/6ibMcVETUMVBFasw7GtCRdbqoQjoTcGyZmaJk9IR8MYUG9GLoRzleQHgI 391TwLx8pQaTJdBbbNMNUnj28tuOWHydBF9GRMEZq+oEM+4LB3V+epzRYTt3Eiqs0euEk/Owb3n ZIpMIxs12C
- F58UQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5735; i=brauner@kernel.org; h=from:subject:message-id; bh=woggfjOZ1f2kRgPKkENfyF5DQ+KxXC6niLtK7EduQt0=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJWsQnvVj34PUfb6Vt3OtsHR6+UwBE04oLt461 GGvbHN+vQ+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayVrEAAKCRCOsFbVPuyx LSuMD/9Z5PLBsh34z4tY1tCExm4o5S3GmOpUiVlxOLKchQ0pJh8A9ThbpcKAMZFjzfdJMlZ9eJK 3dhrjJmcSED/shizl6S7J8jWkcrtBPbtG563DywhI3haCE6kUYvM30D2LWNf2FDuIumCJTkUZFy ta0ndSJhoXOdUVLGVW5ePKPccuZ1VB37+yDZ4WdWAqAP7HAnKvi6kjXQ9G2jA6k/VdParZaPGNb ii9Qwaa5fLKXxNMM7YIOe1ESvgCM0m0UBdxkSG/itiYagOhn4+viMYJr5PBW996ztphiEGA3I76 qJTqzBpY6eVfjhqlXGfvBzF9dpelI0E1PbSkaWlLlsIhibfS0838qezJ17py287xtnrI7PVDB+U T0G3nsd0mL+XjKVGcFUmymFpBrtjtnjkDOBs4TXI3cLD4CHz5L/2wuUtsMHaC9j5Ulu6tcJvAxD E1cr88zp7GakDW23KiyKIiYpY68TtH2SCiUqKpbJCnGSzOwyIV5Q/8cxAFZPdHlyy3Jb+ZHtBZ2 97+wKzNS5U282AnmVvEmHgeOHrIO/shNHJ+YyBLwUhkUygAjwnd1aAX6ssReFBoH9JE1hpTUTta dL2zzlOMhTNWLQYQ18yQBCLzWmgJN9p1FqOHiqiyu2+cnkHHbI8VTY2pH+XemafX9mTfSorbQcy i2aAO4XxBm
+ 7Y/VQ==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
 Hey Linus,
 
-This is the batch of pull requests for the v7.5 merge window!
+/* Summary */
 
-There are no dependencies on other trees this time. But a few of the
-pull requests conflict with each other in trivial ways. I've put them in
-the order I'd merge them in and the conflict section of each one says
-which earlier pull request it conflicts with. The vfs directory and the
-kernfs pull requests also share two kernfs commits.
+This contains work from Josef to move all the "same user" checks between
+two tasks into one place.
 
-This cycle was quite busy.
+There's a bunch of places where a task doesn't need a capability to
+operate on another task because both belong to the same user: kill(),
+SIGIO, the scheduler system calls, setpriority(), ioprio_set(),
+prlimit(), ptrace, moving a task around in cgroup v1 and resctrl, and
+KEYCTL_SESSION_TO_PARENT. All of them open-code a few uid_eq() calls on
+the credentials of the two tasks.
 
-The biggest chunk is procfs. Removing a /proc entry waits until every
-call into the entry has returned and that includes the copy to and from
-userspace. So readers and writers could hold up remove_proc_entry() for
-as long as they wanted by faulting on their buffer, often while the
-caller held RTNL or some other lock.
+They come in six variants that differ in which of the real, effective
+and saved ids they look at and in whether euid 0 may operate on anyone.
+There's nothing that says whether two of them differ on purpose or by
+accident. And changing one of them means finding all of them first.
 
-procfs now owns the data path the same way kernfs does and the code of
-an entry never accesses userspace memory while the entry is pinned. That
-meant converting nearly every procfs entry in the tree and on the way we
-found a lot of old bugs in /proc handlers. The procfs fixes from the
--rc4 pull request that you wanted to leave for the merge window are in
-there as well.
+This moves the rules into kernel/cred.c as cred_ids_allow_<rule>()
+helpers and converts all callers:
 
-The lookup pull request contains the work to refuse files on pseudo
-filesystems as backing files. loop took any regular file that
-implements ->read_iter() as a backing file, including files in procfs
-and sysfs. And since the loop worker runs with kernel credentials
-anyone with access to a loop device could get around the capable()
-checks in a lot of sysfs ->store() methods.
+  rule     subject           object       euid 0  used for
+  signal   euid or uid       suid or uid  no      kill()
+  sigio    euid or uid       suid or uid  yes     SIGIO, SIGURG
+  sched    euid              euid or uid  no      scheduler, nice
+  ioprio   euid or uid       uid          no      ioprio_set()
+  move     euid              uid or suid  yes     cgroup v1, resctrl
+  control  one uid, one gid  all six ids  no      ptrace, prlimit, keys
 
-All pseudo filesystems now raise SB_I_PSEUDO and loop, zloop, the nvme
-and scsi targets, fuse passthrough, the usb mass storage gadget, erofs
-and acct(2) refuse files on them. overlayfs doesn't accept pseudo
-filesystems as upper layers anymore either.
+None of the rules change as what each of these means by "the same user"
+is ABI at this point. The capability checks and the LSM hooks stay with
+the callers. There's a KUnit test that compares each helper with the
+code it replaces for every combination of a few ids.
 
-Filesystems don't set SB_RDONLY after errors anymore. Doing that from
-whatever context ran into the error and without holding s_umount broke
-freezing. Instead, there's a generic emergency read-only state that the
-VFS enforces. On top of that there's work from Josef so a single stuck
-mount or unmount can't take sync(2), drop_caches and friends down with
-it anymore, and we take freeze protection in a bunch of places that
-didn't.
+The only conversion that isn't a straight replacement is fcntl.
+F_SETOWN used to copy the uid and euid of the caller into struct
+fown_struct. Now it takes a reference to the credentials of the caller
+instead, the same way struct file does for the opener. So the
+credentials stay around until the owner is set again or the file is
+released.
 
-Your readdir series to copy directory entries out after the directory
-lock has been dropped is in here together with the follow-up work we
-discussed. Listing big directories is 8-21% faster now.
+On top of this are two fixes for signals that are sent to the owner of
+a file:
 
-There's a new simple api that allows to create a directory and opens it
-in one go so userspace doesn't have to race between mkdir() and open()
-anymore.
+- If the signal requested with F_SETSIG can't be queued we fall back to
+  SIGIO without checking whether the owner may receive SIGIO. An LSM may
+  allow one of the two signals but not the other. Check the permission
+  for SIGIO as well before we fall back to it.
 
-Unmounting doesn't wait for an expedited RCU grace period anymore when
-nothing else holds the mounts. On a 64 CPU VM that grace period was half
-of the time a mount and umount pair takes. And a lookup can't get to
-what a mount covered anymore when the name it was mounted on is removed
-in another mount namespace.
+- SIGIO and SIGURG for the owner of a file go through the
+  file_send_sigiotask hook and not through task_kill. AppArmor never
+  implemented that hook and so its signal rules weren't enforced for
+  them. Implement it using the credentials of the task that set the
+  owner which struct fown_struct now holds.
 
-pidfds gain PIDFD_GET_EXE, PIDFD_GET_CWD and PIDFD_GET_ROOT ioctls, and
-pidfd_getfd(), process_madvise() and process_mrelease() now require the
-target to be visible in the caller's pid namespace. A task that dropped
-CAP_SETFCAP can't get around the CAP_SETFCAP rule for mapping uid 0 in a
-user namespace through setns() or ptrace anymore.
+/* Testing */
 
-netfs replaces folio_queue with bvecq, a chain of bio_vec arrays that
-network filesystems can use to assemble whole messages. It also
-contains a set of cifs fixes for cache=strict which lost data since the
-switch to netfslib.
+No build failures or warnings were observed.
 
-kernfs gets rid of the stalls that cgroup mkdir and rmdir ran into
-under load. And in the cred pull request Josef moved all the "same
-user" checks between two tasks into one place.
+/* Conflicts */
 
-The oom killer doesn't kill a process through its vfork() child anymore
-and Landlock's TSYNC doesn't take exec_update_lock anymore either.
+Merge conflicts with mainline
+=============================
 
-Smaller items include the removal of omfs, O_TMPFILE for FAT, direct
-I/O reads in iomap that are up to 12% faster, a fix for stalls in
-writeback of dying cgroups, a fix so kdump doesn't panic on a machine
-check while copying the memory of the crashed kernel, a memory ordering
-fix for the lockless file lookup, and the usual pile of misc changes and
-fixes.
+No known conflicts.
+
+Merge conflicts with other trees
+================================
+
+No known conflicts.
+
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.cred
+
+for you to fetch changes up to 89231bc14ee8bb07c3ee38e3267ee46183868654:
+
+  Merge patch series "fcntl: recheck signal permissions before falling back to SIGIO" (2026-12-10 15:00:19 +0100)
+
+----------------------------------------------------------------
+vfs-7.5-rc1.cred
+
+Please consider pulling these changes from the signed vfs-7.5-rc1.cred tag.
 
 Thanks!
 Christian
+
+----------------------------------------------------------------
+Christian Brauner (2):
+      Merge patch series "cred: gather the "same uid" checks between tasks in one place"
+      Merge patch series "fcntl: recheck signal permissions before falling back to SIGIO"
+
+Josef Bacik (13):
+      cred: gather the rules for acting on a task by uid
+      cred: add KUnit tests for the id rules
+      signal: use cred_ids_allow_signal()
+      fcntl: use cred_ids_allow_sigio()
+      sched: use cred_ids_allow_sched()
+      MIPS: use cred_ids_allow_sched()
+      sys: use cred_ids_allow_sched() for setpriority()
+      sys: use cred_ids_allow_control() for prlimit()
+      block: use cred_ids_allow_ioprio()
+      cgroup/v1: use cred_ids_allow_move()
+      fs/resctrl: use cred_ids_allow_move()
+      ptrace: use cred_ids_allow_control()
+      keys: use cred_ids_allow_control()
+
+Shi Lecun (2):
+      fcntl: recheck signal permissions before falling back to SIGIO
+      apparmor: mediate file-generated signals
+
+ Documentation/security/credentials.rst |  19 +++
+ MAINTAINERS                            |   1 +
+ arch/mips/kernel/mips-mt-fpaff.c       |   3 +-
+ block/blk-ioc.c                        |   3 +-
+ fs/fcntl.c                             |  22 ++--
+ fs/resctrl/rdtgroup.c                  |   4 +-
+ include/linux/cred.h                   |  20 +++
+ include/linux/fs.h                     |   4 +-
+ kernel/Makefile                        |   1 +
+ kernel/cgroup/cgroup-v1.c              |   4 +-
+ kernel/cred.c                          | 162 ++++++++++++++++++++++++
+ kernel/cred_kunit.c                    | 218 +++++++++++++++++++++++++++++++++
+ kernel/ptrace.c                        |  16 +--
+ kernel/sched/syscalls.c                |   3 +-
+ kernel/signal.c                        |  10 +-
+ kernel/sys.c                           |  10 +-
+ lib/Kconfig.debug                      |  13 ++
+ security/apparmor/lsm.c                |  11 +-
+ security/keys/keyctl.c                 |   7 +-
+ security/landlock/fs.h                 |   3 +-
+ 20 files changed, 472 insertions(+), 62 deletions(-)
+ create mode 100644 kernel/cred_kunit.c
