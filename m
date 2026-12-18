@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797595078;
-	b=dK0vS+Yl1t6OdFo0rlebr9jcqMDHs0OWe/s1ShpWS9KVZNLFBwtVfHQnohcium115gpL
-	 ZpvtAWLIvQ6s426SImZzSJnHJuIEVMQOQX95qadzaJzDBV2ZCAxy6bmRrfrzFC8UnzT6u
-	 X2aDDImxQrQa85t/TatWCZv8Bi09XwxYqV21tRYYRFGyiU7m0pqIyRBj7hWgc6qwHOXPE
-	 6+bmmZ570aZlWcMOt6Vdo46ogjfqongp5EZgZC6quZAmZnCwHqFik03JmelVwaUvKdZbb
-	 tKdKj+km12Y5rVBTBi8VJN6+O6RS/Hw5GDATBuNq0Tzkq99ywyYNY8mzskR9pDSEKSA==
+	t=1797595216;
+	b=M4qq/aVwIcqToEcIjYH9S67FngFqoG1SczWM8z02vXiAHq7FoZ7eMBEf9Il1O/+6ZCf9
+	 uTkkL0ekNgakLRRIwrwjivgJCVm2hzLVzEelrzmJcpQ+cX846x0jDforRKSkJwZ3nwoNR
+	 rqYqXJDkD8XU/ysIUUo8GjnBSSt/UjbXcL3Ka3GVFwJ1z5xWcQgNkfZX01gfkG29AnMcn
+	 MVPUQcmjs1c3BKC2GEXrB9GBVKc5EB422gjT1Mq7NX0B0GNQNnAgyWY+fCuPIjm7tgKCa
+	 KxXXG+0KBOElP1Vom1LwfZF2YckzevoAEN/N12Zy47OSnLxtxYrnf91ZBmNEPsmJxPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595078;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595216;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NOl3RZ++aXAMBwU8zIoD5HRmkU9Ew1CjQ9AEbjSEWZY=;
-	b=UE/SmxevM01pvVZom1wXvollE7T2Cefr1jSSvLaet3yXiSJkXOiKMKPYIRmAxPvGQGMk
-	 iU8+azn/vkzGZHi9vaH6e7IFTAcOCVrxIISsRBZtZ5+icN0/vUf1AENxIcBbL6Wyip6pJ
-	 NWNHsb1RC1GOsHhtSZ+bV3Ass96M5SWNxDWpNzr+WJl32gADIYPVspGH2b1hs5lU5cHUB
-	 58BnAAFZqlPQ/Dzd9oGgTyqVfjSjpx6SlROlZRPB9aasqII6DPYVqOSRtKiLj3GDsOXvD
-	 APFZRuT4orG9zGiTd9JKFCKIUDe/ny00rNF+ke3DgOx+PscEJlHuYW5sU90vLm8Jeww==
+	bh=ie5UaAzh5kh5l8trgqr514PWojHAIc6Zj/6/d0Tfwbc=;
+	b=HWfxVA9hjj5mffbF00hiJakcU1e/toHTBMSQqoF5lONsoXOmp61CX+VQ5jA+rLFTyFuL
+	 pwlZAhgEJRcXCFFRUeUq0YpWf26UfKzG4CzPrhVGGsO6q5KwLTbcQsL3fXzrQv4GQgB/s
+	 m8gpqJS4RK9LfX+2uye5BrrrmzgwWR+LPcsZyLojtlWX1unygiIJqtPBeEpOts/IGhS6k
+	 gs2Si1vz/RiWtDRhT1sFyxCABeh/xIf6sQ8qVtJOIIyXjtRQ4bX1PqkBSjsTBnDcpmyQv
+	 E4psX5tV5a46W4IRofJkUzsEhXHS2zJYybQOlmnQX/+1td+SkCyE6S3buTrexTA0lQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8vUHX9b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VdSa0Prl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE69606A32D;
-	Fri, 18 Dec 2026 11:57:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E8C2606A32F;
+	Fri, 18 Dec 2026 12:00:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8vUHX9b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433D11F000D9;
-	Fri, 18 Dec 2026 11:57:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VdSa0Prl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A77D01F000DC;
+	Fri, 18 Dec 2026 12:00:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797595077;
-	bh=NOl3RZ++aXAMBwU8zIoD5HRmkU9Ew1CjQ9AEbjSEWZY=;
+	s=k20260515; t=1797595215;
+	bh=ie5UaAzh5kh5l8trgqr514PWojHAIc6Zj/6/d0Tfwbc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=A8vUHX9bcW48ugES+v5hJq8p4865iwgpTKX120aFcr/JvAXcUSN06FO3jLDJilMSY
-	 p+5KOkcgfDL4M9WC/mHdXN894Nlc7pY4ZBv8zz6HD+CL1IqbgrjVU5s4db2fa2eD77
-	 wnhYEjrXmI+ByI54fq7MUzj1SE2Az9xZWkf9+1VHw72zenmbwN+6Ar/Ymi4rROG28Q
-	 vr+CnGz6dIziyHQFkOXk3Mn8goZ+1PfiuGsPsNWwPNyiIVOMEajL2VE4cs6BFXNRrU
-	 A8kiUNlhckzURw8QCkutUEtGgqF81OUjZX6C8K3UYh1fcr7IY84D8wf/xt1oyLpZzH
-	 xgGiprOTwmX5g==
-Date: Fri, 18 Dec 2026 11:57:44 +0000
+	b=VdSa0PrlkBYvikChHkB4AfGENudW6toRkVD10jgvoUeKnKv3aFcbIVrQF1WIKhbYS
+	 R//3b9B3FaSBDe9BZJItrhoRZTdiZFTAgCzdkM8Asu/oPuwEwFpk++Q5JOobQtUWPl
+	 XwZgME6Eutkcsn1H7M9EXb6Nm45WH47TFpZTMZRti/1kgCXW+Dsu/UY1AoRheKQAj8
+	 /o/18zvO+t1qNFhfydGdEjebbkOzwBqcV0Clo2mB8t30nLG47imayArvF4wtyk2eVn
+	 EwRIuZ7D9s/6WRBizYkdWGKpixUIMDlolf03Nux6yYxRs4VO6zvKdHDS730tbb5lVL
+	 9B+EExTC2r3Kw==
+Date: Fri, 18 Dec 2026 12:00:03 +0000
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -69,13 +69,11 @@ Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
 	David Rientjes <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
 	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
 	Vivek Kasireddy <vivek.kasireddy@intel.com>, Wei Yang <richard.weiyang@gmail.com>, 
-	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Sashiko <sashiko-bot@kernel.org>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH 02/28] mm/migrate_device: split PMD migration entries of
- all processes
-Message-ID: <ayUfqsAP2ATaX9ur@gremlin>
+	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH 03/28] mm/migrate_device: fix splitting the fault folio
+Message-ID: <ayUgEAK62VUFj7gg@gremlin>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-2-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-3-294d43c772ab@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -87,118 +85,156 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216-fixes_core_4-v1-2-294d43c772ab@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-3-294d43c772ab@kernel.org>
 
-On Wed, Dec 16, 2026 at 09:03:02PM +0100, David Hildenbrand (Arm) wrote:
-> Ordinary folio migration allocates the destination before unmapping
-> the folio, which installs migration entries. If it fails allocating a THP,
-> it splits the source folio while it is still mapped, and only afterwards
-> unmaps the source folio.
+On Wed, Dec 16, 2026 at 09:03:03PM +0100, David Hildenbrand (Arm) wrote:
+> When migrate_vma_collect_huge_pmd() cannot migrate a PMD-mapped
+> device-private folio as a whole, it tries splitting it.
 >
-> Device migration, however, installs the migration entries first, and
-> the driver allocates the destination pages afterwards. If the driver
-> falls back to small folios, migrate_vma_split_unmapped_folio() splits the
-> folio and the single PMD, but leaves PMD migration entries in other
-> mappings in place.
+> However, the fault handler already holds a reference on the fault folio,
+> so if we take another one, split_folio() will just fail. And even if it
+> succeeded, the lock and the reference of the fault handler would not move
+> along with the fault page. We really must use split_huge_page() on the
+> fault page instead of split_folio(), like migrate_vma_split_folio()
+> already does.
 >
-> If the THP is shared with other processes, for example, after fork(),
-> remove_migration_ptes() then finds PMD migration entries with a folio
-> that is not pmd-mappable, triggering the VM_BUG_ON_FOLIO() in
-> remove_migration_pte(), and installing a PMD that maps a small folio.
+> Let's fix it by splitting through migrate_vma_split_folio(). Then retry,
+> so migrate_vma_collect_pmd() looks up the fault folio again. Retrying after
+> splitting makes the check for pmd_none() unnecessary.
 >
-> Let's fix it by splitting the PMD migration entries of all processes
-> through an rmap walk.
+> In migrate_vma_split_unmapped_folio(), drop our reference temporarily
+> around the split; the lock and the reference of the fault handler stay
+> with the head page, which is the fault page for a PMD fault.
 >
-> Reproduced with test_hmm by migrating a THP shared with a child process to
-> device memory with HMM_DMIRROR_FLAG_FAIL_ALLOC set:
+> Factor out lookup of the fault folio from the fault page in
+> fault_page_folio(), so we can reuse that.
 >
->   kernel BUG at mm/migrate.c:377!
+> Reproduced with test_hmm by faulting in a device-private THP with
+> HMM_DMIRROR_FLAG_FAIL_ALLOC set: folio_split_unmapped() fails with
+> -EAGAIN.
 >
-> This has medium urgency, as it requires migrating a THP shared with a
-> child to device memory and failing to allocate a destination THP.
+> This has low urgency, as no in-tree driver migrates only part of a
+> PMD-mapped device-private folio on a fault, and only test_hmm falls back
+> to order-0 destination pages. No need to CC stable.
 >
+> Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zone device pages")
 > Fixes: 4265d67e405a ("mm/migrate_device: add THP splitting during migration")
 > Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Looks sensible, so:
+Looks sensible so:
 
 Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
 > ---
->  mm/migrate_device.c | 30 ++++++++++++++++++++++--------
->  1 file changed, 22 insertions(+), 8 deletions(-)
+>  mm/migrate_device.c | 41 ++++++++++++++++++++++++++++-------------
+>  1 file changed, 28 insertions(+), 13 deletions(-)
 >
 > diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-> index d59413d92b089..c7c7752657298 100644
+> index c7c7752657298..4f2f9f5576005 100644
 > --- a/mm/migrate_device.c
 > +++ b/mm/migrate_device.c
-> @@ -964,16 +964,33 @@ static int migrate_vma_insert_huge_pmd_page(struct migrate_vma *migrate,
+> @@ -73,6 +73,11 @@ static int migrate_vma_collect_hole(unsigned long start,
 >  	return 0;
 >  }
 >
-> +static bool migrate_vma_split_pmd_one(struct folio *folio,
-> +		struct vm_area_struct *vma, unsigned long addr, void *arg)
+> +static struct folio *fault_page_folio(struct page *fault_page)
 > +{
-> +	DEFINE_FOLIO_VMA_WALK(pvmw, folio, vma, addr,
-> +			      PVMW_SYNC | PVMW_MIGRATION);
-> +
-> +	if (page_vma_mapped_walk(&pvmw)) {
-> +		if (!pvmw.pte)
-> +			split_huge_pmd_locked(vma, pvmw.address, pvmw.pmd, false);
-> +		page_vma_mapped_walk_done(&pvmw);
-> +	}
-> +	return true;
+> +	return fault_page ? page_folio(fault_page) : NULL;
 > +}
 > +
->  static int migrate_vma_split_unmapped_folio(struct migrate_vma *migrate,
-> -					    unsigned long idx, unsigned long addr,
-> -					    struct folio *folio)
-> +		unsigned long idx, struct folio *folio)
+>  /**
+>   * migrate_vma_split_folio() - Helper function to split a THP folio
+>   * @folio: the folio to split
+> @@ -86,8 +91,8 @@ static int migrate_vma_collect_hole(unsigned long start,
+>  static int migrate_vma_split_folio(struct folio *folio,
+>  				   struct page *fault_page)
 >  {
-> +	struct rmap_walk_control rwc = {
-> +		.rmap_one = migrate_vma_split_pmd_one,
-> +	};
->  	unsigned long i;
->  	unsigned long pfn;
->  	unsigned long flags;
->  	int ret = 0;
+> +	struct folio *fault_folio = fault_page_folio(fault_page);
+>  	int ret;
+> -	struct folio *fault_folio = fault_page ? page_folio(fault_page) : NULL;
 >
-> -	split_huge_pmd_address(migrate->vma, addr, false);
-> +	/* Process all PMD migration entries installed by try_to_migrate(). */
-> +	rmap_walk(folio, &rwc);
+>  	/*
+>  	 * The lock and the reference of the fault handler stay with the
+> @@ -222,14 +227,17 @@ static int migrate_vma_collect_huge_pmd(pmd_t *pmdp, unsigned long start,
+>  	spin_unlock(ptl);
+>  	if (!folio_test_large(folio))
+>  		goto done;
+> -	ret = split_folio(folio);
+> -	if (fault_folio != folio)
+> +	/*
+> +	 * migrate_vma_split_folio() expects folios other than the fault folio
+> +	 * to be referenced and unlocked.
+> +	 */
+> +	if (folio == fault_folio)
+> +		folio_put(folio);
+> +	else
+>  		folio_unlock(folio);
+> -	folio_put(folio);
+> -	if (ret)
+> +	if (migrate_vma_split_folio(folio, migrate->fault_page))
+>  		return migrate_vma_collect_skip(start, end, walk);
+> -	if (pmd_none(pmdp_get_lockless(pmdp)))
+> -		return migrate_vma_collect_hole(start, end, -1, walk);
+> +	return -EAGAIN;
+>
+>  done:
+>  	return -ENOENT;
+> @@ -250,8 +258,7 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
+>
+>  again:
+>  	/* The fault page is in another folio once its folio has been split */
+> -	fault_folio = migrate->fault_page ?
+> -		page_folio(migrate->fault_page) : NULL;
+> +	fault_folio = fault_page_folio(migrate->fault_page);
+>
+>  	/* [start, addr) is collected if we get here after splitting a folio */
+>  	if (pmd_trans_huge(*pmdp) || !pmd_present(*pmdp)) {
+> @@ -608,8 +615,7 @@ static unsigned long migrate_device_unmap(unsigned long *src_pfns,
+>  					  unsigned long npages,
+>  					  struct page *fault_page)
+>  {
+> -	struct folio *fault_folio = fault_page ?
+> -		page_folio(fault_page) : NULL;
+> +	struct folio *fault_folio = fault_page_folio(fault_page);
+>  	unsigned long i, restore = 0;
+>  	bool allow_drain = true;
+>  	unsigned long unmapped = 0;
+> @@ -981,6 +987,7 @@ static bool migrate_vma_split_pmd_one(struct folio *folio,
+>  static int migrate_vma_split_unmapped_folio(struct migrate_vma *migrate,
+>  		unsigned long idx, struct folio *folio)
+>  {
+> +	struct folio *fault_folio = fault_page_folio(migrate->fault_page);
+>  	struct rmap_walk_control rwc = {
+>  		.rmap_one = migrate_vma_split_pmd_one,
+>  	};
+> @@ -991,7 +998,16 @@ static int migrate_vma_split_unmapped_folio(struct migrate_vma *migrate,
+>
+>  	/* Process all PMD migration entries installed by try_to_migrate(). */
+>  	rmap_walk(folio, &rwc);
+> +
+> +	/*
+> +	 * The fault handler holds a reference on the fault folio. Drop our
+> +	 * reference for splitting.
+> +	 */
+> +	if (folio == fault_folio)
+> +		folio_put(folio);
 >  	ret = folio_split_unmapped(folio, 0);
+> +	if (folio == fault_folio)
+> +		folio_get(folio);
 >  	if (ret)
 >  		return ret;
-> @@ -995,8 +1012,7 @@ static int migrate_vma_insert_huge_pmd_page(struct migrate_vma *migrate,
->  }
->
->  static int migrate_vma_split_unmapped_folio(struct migrate_vma *migrate,
-> -					    unsigned long idx, unsigned long addr,
-> -					    struct folio *folio)
-> +		unsigned long idx, struct folio *folio)
+>  	migrate->src[idx] &= ~MIGRATE_PFN_COMPOUND;
+> @@ -1374,8 +1390,7 @@ static void __migrate_device_finalize(unsigned long *src_pfns,
+>  				      unsigned long npages,
+>  				      struct page *fault_page)
 >  {
->  	return 0;
->  }
-> @@ -1166,7 +1182,6 @@ static void __migrate_device_pages(unsigned long *src_pfns,
->  	struct mmu_notifier_range range;
->  	unsigned long i, j;
->  	bool notified = false;
-> -	unsigned long addr;
+> -	struct folio *fault_folio = fault_page ?
+> -		page_folio(fault_page) : NULL;
+> +	struct folio *fault_folio = fault_page_folio(fault_page);
+>  	unsigned long i;
 >
->  	for (i = 0; i < npages; ) {
->  		struct page *newpage = migrate_pfn_to_page(dst_pfns[i]);
-> @@ -1240,8 +1255,7 @@ static void __migrate_device_pages(unsigned long *src_pfns,
->  					goto next;
->  				}
->  				nr = 1 << folio_order(folio);
-> -				addr = migrate->start + i * PAGE_SIZE;
-> -				if (migrate_vma_split_unmapped_folio(migrate, i, addr, folio)) {
-> +				if (migrate_vma_split_unmapped_folio(migrate, i, folio)) {
->  					src_pfns[i] &= ~(MIGRATE_PFN_MIGRATE |
->  							 MIGRATE_PFN_COMPOUND);
->  					goto next;
+>  	for (i = 0; i < npages; i++) {
 >
 > --
 > 2.56.1
