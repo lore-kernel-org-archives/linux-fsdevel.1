@@ -1,111 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590007;
-	b=3C6YkU+S35bNGhChXFFBsP5QSEUWzzJdZmvoJs5OpXEHOQgt88N3vpukcwcalNiWN1ye
-	 OncFRVuCHHN2Gi31wWF10Q3Hra6BKiv5fKgRYnsHYQznXrIbqg7oxQw8gHrVFZGcXREO7
-	 bMqbe76zRXHqNCglL3gchMwd6Ky2IQiKpZlNolCHSYIF8KlohLRyRuAybDZm5wPoPCTRP
-	 fTBnPKmMnmwGuFlANE66Rt5cRPDmgVtaHNWqHvo7e330T+NVgk9xxUe8qaGYqos5cLJK+
-	 qqZN5dPNA87ZJFK7VxsjhC2rA164gGS/tyIJSutnb1Q7SbgPbXzELcZfyU27BV8MICQ==
+	t=1797590095;
+	b=eDvSmr/yxcGFW8rfEETZ56/EyPlDSTEDjWtIXJ0Q3SwEQbiPrnFz+g4uVD9D1BblpuGF
+	 xymC+xXv/oGlsqga9ba4lzDAMygPNpngshRFp1SHl5+BiYckWsngWuPbnHMF2OUaxylTC
+	 yl1EX3AiV4vUG8qkAe7GBPUBPVmtiJBITEXlVQxlpQpuN/6L003PFM8HqhN4JqmoVFHLx
+	 5VvTudacUrzJwAM1C/GIDx+lYTM6AhZaZZO04yoh0gvvwFuuEqAFpKMDdtk74rZwqFeXg
+	 Cv7HGnmfjTuYe8I8tR9kCHRP1WtQvbQy/PHkcQYzVs0Egp3ELJPkoPBhkVYnTxAX+FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590007;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
-	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=qda6i1OjzZ/Daa8PlaUq29vOGdsGilP9FQ7idRPDB7M=;
-	b=B2eq6gPDzxZReLTvEdzHkApGETixVO21qkEJfo7xFrqAkiOHySzWuCJn5FJRP2R+VZn+
-	 X6jaVGNnPhYPTRgrBszvwZuP7pg9QOHecnFQ9CkH589OqBl3HQHdZLbO0OmxM4jxYRJky
-	 9HJQdC1Ws5JTX7zsCDI2nAJJb229OuIbAPYPw9/iK9QBCl3q+sZN4dfnZ0UPhFpUQizQ1
-	 oJ29T225h/vy1BpTekt6gPoURILZjRmGl8HpnNxOfXy+QL5RLQ5GA+S1XTojnBRTSJbX8
-	 yuGAZ/Uxe9WbXMSnnHGEkOwvwqJ0TyveU3zLRKHHU1iKbHe6DHyJcHLEOZAbuDSCYUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590095;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=n80gvYjTwELrFD9KTglMXYUjSfb4gFt70C6HD5OWvMo=;
+	b=X3pNJuCG7QX2ubD7Eq1nlv016yPHAJ/2aggG+CkzHSaHQjravkP7yfDyfxXXjvaHSK6d
+	 sJR6kYeuzAru7p0LWE1tau+iNBPEbNAHdlXW6dhOw4OM/wuYov8jTKpHs+xHzEXyxpSEf
+	 EitmiDJ7Zxms1wD29es8zYth9SxuyOrPbJ0rQT51zXMvDHSL9RCJ5cv+JHLYKl972qUNf
+	 76w5uIjagYDbt7bD4vbAb3KJGmF9kJzE33h778n4d7DOyRcdpvSmETMje0bnPC4ZtKIXE
+	 pBJwEV3IfNvUT0hSyhZGKdcG1huS7w66tnwldAucCq7h6++u3yFAemuja+hC8NRCuDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=V2Cj4Ohx;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IfPiEB19;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=V2Cj4Ohx;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IfPiEB19;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uKUkSYEz;
+	arc=none smtp.remote-ip=74.125.82.68
+Received: from mail-dl1-f68.google.com (mail-dl1-f68.google.com [74.125.82.68])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8623F606A32E;
-	Fri, 18 Dec 2026 10:33:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8623F606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F9E5606A6A2
+	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 10:34:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F9E5606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=V2Cj4Ohx;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IfPiEB19;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=V2Cj4Ohx;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IfPiEB19
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 77DD21F8C5;
-	Fri, 18 Dec 2026 10:33:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797590004; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qda6i1OjzZ/Daa8PlaUq29vOGdsGilP9FQ7idRPDB7M=;
-	b=V2Cj4OhxD0RaPLYZill8xpTqHRSg4sNiJHrSJDcxQP4ynPRV5dq/ZRYi1n+gJqBqoWoQQk
-	BKx8FMuIMd0UVxBB285xwOb7QGpOFX702I9VIJ4G9DnTiQVzQ07pREJ1AFOKhYHxC2j3J/
-	jZKq3nC10kIW9v+DmYBMetvKZKPJlzg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797590004;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qda6i1OjzZ/Daa8PlaUq29vOGdsGilP9FQ7idRPDB7M=;
-	b=IfPiEB19c498X+MPuT1sOUg2eATHmv0bs2XcJwGCwRFuA5Nt5TQCTl90asjNK7I7SRSe8q
-	sIOY3/VbEF8ipdAA==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=V2Cj4Ohx;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=IfPiEB19
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797590004; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qda6i1OjzZ/Daa8PlaUq29vOGdsGilP9FQ7idRPDB7M=;
-	b=V2Cj4OhxD0RaPLYZill8xpTqHRSg4sNiJHrSJDcxQP4ynPRV5dq/ZRYi1n+gJqBqoWoQQk
-	BKx8FMuIMd0UVxBB285xwOb7QGpOFX702I9VIJ4G9DnTiQVzQ07pREJ1AFOKhYHxC2j3J/
-	jZKq3nC10kIW9v+DmYBMetvKZKPJlzg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797590004;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qda6i1OjzZ/Daa8PlaUq29vOGdsGilP9FQ7idRPDB7M=;
-	b=IfPiEB19c498X+MPuT1sOUg2eATHmv0bs2XcJwGCwRFuA5Nt5TQCTl90asjNK7I7SRSe8q
-	sIOY3/VbEF8ipdAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 630BC134F4;
-	Fri, 18 Dec 2026 10:33:24 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 6/pxFvQLJWu7EQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 10:33:24 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id F368F19221E; Fri, 18 Dec 2026 11:33:15 +0100 (CET)
-Date: Fri, 18 Dec 2026 11:33:15 +0100
-From: Jan Kara <jack@suse.cz>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, 
-	linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, 
-	Josef Bacik <josef@toxicpanda.com>, linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, gfs2@lists.linux.dev, ocfs2-devel@lists.linux.dev
-Subject: Re: [PATCH v2 08/12] fs: copy fiemap extents to userspace after
- ->fiemap() returned
-Message-ID: <dwylul64gsdu55mpweaolkidldbqfcg5un5gaptjgzcs2yyujx@i4smzw44taqr>
-References: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
- <20261217-work-fiemap-kbuf-v2-8-2ee947d01c84@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uKUkSYEz
+Received: by mail-dl1-f68.google.com with SMTP id a92af1059eb24-1b5cd9b3131so165289c88.1
+        for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 02:34:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797590094; x=1798194894; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=n80gvYjTwELrFD9KTglMXYUjSfb4gFt70C6HD5OWvMo=;
+        b=uKUkSYEzNkJWkohgSmSXssBuK9aOHVTtmXLbF8Zl3YJ9luU13JIHRbMGQbDydwZop+
+         BU3Yc3vwZeW5ymMVe57q5ewii3WS8iCRhjgbw4bm+EpyS22KOnp463J8h9366IYEmM1O
+         bRVn4cH9FBtnoQdqxs7h5Jcv5E9gxW9BRZSuEBAZf0dhpgIYiJcWp6A5k2/bC7FFwKAV
+         sHtjaQwRyGNXhjW0IlPC6PBUlXk6lp9tNbMzTDmjoS2yjYZmBhVuwVWr3xwYPwZClnTH
+         Z7CXGpfdBAkwKmvFuoFljSaoj7L/Sn1ocVMPMlLZv2as08rJBfBiKI6L4a+qZzAke5c3
+         1FDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797590094; x=1798194894;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=n80gvYjTwELrFD9KTglMXYUjSfb4gFt70C6HD5OWvMo=;
+        b=kwZAWMq7vX96IdxKF7VnEjY2CpKChcWeRiMW8k+MriT2Ka76LpYLCx7eo0QRIF9i5/
+         uwOUCMQoZIW2OXoOCwbFDKtmYxJhb+Yq2yOlkQPYIrf14qnpYoe7Ka05KbVWg4z+d69h
+         hLcyC2iEifQscc79wC1kWk+MC/wJ8yMCJL0/Tht82WU82E3B7OdNSy3IcGRwrfVqcbpP
+         17OxdN2YqQ9hhFx82lqntIO/cKoNjNYyCw19I0cHPcrNPcnDVVND3HYe4rHmk1speqrE
+         59x6iGoknhPTFKFjV4JA7rhBCr4/CxOqupskLX3udi4/0mmbfSgAFENDTzUtCvVmBaHJ
+         VfpA==
+X-Forwarded-Encrypted: i=1; AL+hErERW9tk2lReth1OMnU6KUthWbnUOz140TfoIoDoqE2VWUvDxgOeqpn6kboHZToiECJC4rzVJ5Sj3XOp3c5c@vger.kernel.org
+X-Gm-Message-State: AB4q+uFcpI3z5Cl1j6N6XtggZsmKziE2wQRpwwwHl3iApbhAi7eW9i87
+	TavDyvU1VKPNGmOmfeB1iW9ZqKIQWIJTRwanaN0hOObvTUdD18h0hDqY
+X-Gm-Gg: AZFdTZdSjO1EEoajbtyXWdf4oLxJs2h5U9gIkFrBttGY5p5hbo3amz07PwN9Uw8Fnew
+	DPeyl+pzQ3XBkeC3PeENc62gOtffw97PpmS8G8kuhw2ytkbeB8C/FtnK2SogB6s3l2ni7Tp3TX2
+	qSJZobO40Y/xNt0R+RZaI5AYtr19NiVxrG7Q9n6HxLZhwqnkv8Yi8Qp1zriAdQsFYIw2/wmxu7N
+	5ksX1kRqUw3Q0Rpv0tG5VzUnxdTrKPf3MLUyl/3A6BEYpb1tTqoMALsfKWHlIHRFyL916fYuLHa
+	hzUPiWz2vhBJ1VeKtt074AwdjUdG1omNPr0ptIS8+E5cs3+xJlJV0YcG5drmmE10TexhGMkW2Vt
+	itq6eDtUpdIvbT9qoogdiah4RUUOxwMewisvmU2YVjpfBWeZFMZbJ5CfTCH8HryFlAquASdOHYn
+	kUM3DNr0JCCZvTaB3SciMwP4h+iGa10sOis8xwI5gA3fJrsPp0azO1OIP8c+g7IvmFYzWBWVO8F
+	pOg4TUDWx4yEH6QFZRbmlwtcJ1jOsqC4MfQRHKYpeMMvrJdohF0u2sHuUouj4CtB7UGmYx6ln7b
+	/05t4rQGcDt5JBhMKoHVPqzO3F4GKH7GtqYd5Ok4VZqzOxncpT+iKiGgUeYCFRoQV1xYB1ejBmH
+	ObIllP+L0kcYqlky6MG9oL8Nif7aOzXSedb8bKZg5E1G8rwTMl1Ij7dX40HI=
+X-Received: by 2002:a05:7022:b18d:20b0:1b6:161f:b010 with SMTP id a92af1059eb24-1bad169a10emr6212307c88.12.1797590094209;
+        Fri, 18 Dec 2026 02:34:54 -0800 (PST)
+Received: from localhost.localdomain ([76.91.113.9])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841c23f6sm25928830c88.11.2026.12.18.02.34.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 02:34:53 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <cel@kernel.org>
+Cc: Alexander Mikhalitsyn <alex@amutable.com>,
+	Jan Kara <jack@suse.cz>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hungyu Lin <dennylin0707@gmail.com>
+Subject: [PATCH v2] fcntl: store the thread group's pid as the file owner
+Date: Fri, 18 Dec 2026 10:33:44 +0000
+Message-ID: <20261218103344.46366-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -115,379 +115,160 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-work-fiemap-kbuf-v2-8-2ee947d01c84@kernel.org>
-X-Rspamd-Queue-Id: 77DD21F8C5
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_SEVEN(0.00)[11];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_TLS_LAST(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+]
-X-Spam-Level: 
-X-Spam-Score: -13.01
+Content-Transfer-Encoding: 8bit
 
-On Thu 17-12-26 11:12:42, Christian Brauner wrote:
-> FS_IOC_FIEMAP passes the caller's extent array down to the filesystem
-> and fiemap_fill_next_extent() copies each extent to userspace from
-> within ->fiemap(). So the copy happens with whatever locks the
-> filesystem holds at that point. ext4 holds inode_lock_shared(), xfs
-> holds the iolock and nilfs2 holds inode_lock(). And ext4, f2fs, nilfs2
-> and gfs2 take i_rwsem for fiemap on directories as well.
-> 
-> A page fault on the extent array holds that lock for as long as the
-> fault takes. With userfaultfd a fiemap on an ext4 directory blocks every
-> create in that directory until the fault is resolved. And once a create
-> is waiting every lookup of an uncached name blocks as well:
-> 
->   handle_userfault
->   __handle_mm_fault
->   handle_mm_fault
->   do_user_addr_fault
->   exc_page_fault
->   asm_exc_page_fault
->   _copy_to_user
->   fiemap_fill_next_extent
->   iomap_fiemap
->   ext4_fiemap
->   do_vfs_ioctl
->   __x64_sys_ioctl
-> 
-> The extent array can also be a mapping of the file that is being
-> mapped. btrfs, ocfs2 and gfs2 all ran into deadlocks that way and each
-> of them has its own workaround. btrfs collects the extents in a buffer
-> first, ocfs2 drops ip_alloc_sem around the copy and gfs2 disables page
-> faults and retries.
-> 
-> Fix this in the VFS for all filesystems. Let fiemap_fill_next_extent()
-> store the extents in a kernel buffer and copy them to userspace after
-> ->fiemap() returned and the filesystem dropped its locks. xfs has done
-> the same thing for GETFSMAP since commit 8ffa90e1145c ("xfs: fix
-> deadlock and streamline xfs_getfsmap performance"). The buffer is 4k
-> which is 73 extents. We don't use a page as that would mean a 64k
-> allocation for each call with 64k pages.
-> 
-> If the caller's array has room for more extents than fit into the buffer
-> and the filesystem stopped because the buffer was full we call
-> ->fiemap() again for the range after the last extent. Userspace has to
-> do the same when its array is too small and btrfs and cifs already do it
-> internally. So filesystems have to deal with that anyway.
-> FIEMAP_FLAG_SYNC and FIEMAP_FLAG_CACHE are only passed to the first
-> call. A request that only counts extents doesn't need a buffer and
-> nothing changes for it.
-> 
-> Note that so far a caller with a large array could rely on most
-> filesystems mapping all extents without dropping i_rwsem. Now it is
-> dropped after every 73 extents so the file can change in between. But
-> that's no different from two calls from userspace.
-> 
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+F_SETOWN accepts the ID of any thread and stores it as PIDTYPE_TGID,
+and F_NOTIFY and F_SETLEASE store task_pid(current) as PIDTYPE_TGID.
+Signals then go to the whole process, but the owner is still that
+thread:
 
-Looks ok. Feel free to add:
+  thread 2 (not the leader)          thread 1 (the leader)
+  fcntl(fd, F_SETLEASE, F_RDLCK)
+                                     fcntl(fd, F_GETOWN)
+                                       returns 0
+  pthread_exit()
+                                     another process opens the file
+                                     for writing: the lease is broken,
+                                     no SIGIO
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+Since commit cc4a3f885e8f ("fcntl: make F_GETOWN(EX) return 0 on dead
+owner task"), f_getown() and f_getown_ex() report the owner only if
+pid_task(pid, pid_type) finds a task. For PIDTYPE_TGID this finds a
+task only when the pid is a thread group ID. So F_GETOWN, F_GETOWN_EX
+and SIOCGPGRP return 0 for such an owner, which says that no signal
+will be sent. But send_sigio() and send_sigurg() look a PIDTYPE_TGID
+owner up with PIDTYPE_PID and keep sending signals to the process.
+Once that thread exits, send_sigio() finds no task, and the process
+gets no more signals from the file although the lease or the dnotify
+watch is still in place.
 
-								Honza
+Store the thread group's pid instead. f_setown() replaces the pid of a
+thread with the pid of its thread group, and F_NOTIFY, F_SETLEASE, tty
+and tun use task_tgid(current). F_SETOWN_EX has F_OWNER_TID for a
+thread, so it refuses F_OWNER_PID with the ID of a thread that is not a
+thread group leader. Commit 019191342fec ("signal: Use PIDTYPE_TGID to
+clearly store where file signals will be sent") already noted that
+task_tgid would be appropriate here.
 
-> ---
->  Documentation/filesystems/fiemap.rst |  23 +++++--
->  fs/ioctl.c                           | 129 ++++++++++++++++++++++++++++-------
->  include/linux/fiemap.h               |   4 +-
->  3 files changed, 126 insertions(+), 30 deletions(-)
-> 
-> diff --git a/Documentation/filesystems/fiemap.rst b/Documentation/filesystems/fiemap.rst
-> index 23b3ed229e49..77ee03ca5693 100644
-> --- a/Documentation/filesystems/fiemap.rst
-> +++ b/Documentation/filesystems/fiemap.rst
-> @@ -192,12 +192,12 @@ fiemap_prep() helper::
->    int fiemap_prep(struct inode *inode, struct fiemap_extent_info *fieinfo,
->  		  u64 start, u64 *len, u32 supported_flags);
->  
-> -The struct fieinfo should be passed in as received from ioctl_fiemap(). The
-> +The struct fieinfo should be passed in as received from fiemap_ioctl(). The
->  set of fiemap flags which the fs understands should be passed via fs_flags. If
->  fiemap_prep finds invalid user flags, it will place the bad values in
->  fieinfo->fi_flags and return -EBADR. If the file system gets -EBADR, from
->  fiemap_prep(), it should immediately exit, returning that error back to
-> -ioctl_fiemap().  Additionally the range is validate against the supported
-> +fiemap_ioctl().  Additionally the range is validate against the supported
->  maximum file size.
->  
->  
-> @@ -205,7 +205,7 @@ For each extent in the request range, the file system should call
->  the helper function, fiemap_fill_next_extent()::
->  
->    int fiemap_fill_next_extent(struct fiemap_extent_info *info, u64 logical,
-> -			      u64 phys, u64 len, u32 flags, u32 dev);
-> +			      u64 phys, u64 len, u32 flags);
->  
->  fiemap_fill_next_extent() will use the passed values to populate the
->  next free extent in the fm_extents array. 'General' extent flags will
-> @@ -213,5 +213,18 @@ automatically be set from specific flags on behalf of the calling file
->  system so that the userspace API is not broken.
->  
->  fiemap_fill_next_extent() returns 0 on success, and 1 when the
-> -user-supplied fm_extents array is full. If an error is encountered
-> -while copying the extent to user memory, -EFAULT will be returned.
-> +extent array is full or the extent was marked with FIEMAP_EXTENT_LAST.
-> +An extent can't be changed anymore once it was passed to
-> +fiemap_fill_next_extent().
-> +
-> +The extents aren't written to user memory while ->fiemap runs. They are
-> +collected in a 4k kernel buffer and copied to the user-supplied
-> +fm_extents array after ->fiemap returned so a page fault in that array
-> +never happens with the file system's locks held. If the user-supplied
-> +array is larger than the kernel buffer and ->fiemap filled the kernel
-> +buffer ->fiemap is called again for the range after the last extent it
-> +reported. This continues until the array is full, ->fiemap returned an
-> +error or reported an extent with FIEMAP_EXTENT_LAST, or the end of the
-> +last extent is outside of the requested range or at or past the maximum
-> +file size. FIEMAP_FLAG_SYNC and FIEMAP_FLAG_CACHE are only passed to
-> +the first call.
-> diff --git a/fs/ioctl.c b/fs/ioctl.c
-> index 036801b57e49..a374fd54326b 100644
-> --- a/fs/ioctl.c
-> +++ b/fs/ioctl.c
-> @@ -23,6 +23,7 @@
->  #include <linux/mount.h>
->  #include <linux/fscrypt.h>
->  #include <linux/fileattr.h>
-> +#include <linux/sizes.h>
->  
->  #include "internal.h"
->  
-> @@ -31,6 +32,9 @@
->  /* So that the fiemap access checks can't overflow on 32 bit machines. */
->  #define FIEMAP_MAX_EXTENTS	(UINT_MAX / sizeof(struct fiemap_extent))
->  
-> +/* We collect extents in a 4k buffer and then copy them to userspace. */
-> +#define FIEMAP_BATCH_EXTENTS	(SZ_4K / sizeof(struct fiemap_extent))
-> +
->  /**
->   * vfs_ioctl - call filesystem specific ioctl methods
->   * @filp:	open file to invoke ioctl method on
-> @@ -103,17 +107,18 @@ static int ioctl_fibmap(struct file *filp, int __user *p)
->   * @flags:	FIEMAP_EXTENT flags that describe this extent
->   *
->   * Called from file system ->fiemap callback. Will populate extent
-> - * info as passed in via arguments and copy to user memory. On
-> - * success, extent count on fieinfo is incremented.
-> + * info as passed in via arguments and store it in the extent array of
-> + * @fieinfo. The extent count on fieinfo is incremented. The extent can't
-> + * be changed anymore once it has been passed in. It is copied to user
-> + * memory after ->fiemap returned.
->   *
-> - * Returns 0 on success, -errno on error, 1 if this was the last
-> - * extent that will fit in user array.
-> + * Returns 0 on success, 1 if the extent array is full or the extent was
-> + * marked with FIEMAP_EXTENT_LAST.
->   */
->  int fiemap_fill_next_extent(struct fiemap_extent_info *fieinfo, u64 logical,
->  			    u64 phys, u64 len, u32 flags)
->  {
-> -	struct fiemap_extent extent;
-> -	struct fiemap_extent __user *dest = fieinfo->fi_extents_start;
-> +	struct fiemap_extent *extent;
->  
->  	/* only count the extents */
->  	if (fieinfo->fi_extents_max == 0) {
-> @@ -135,17 +140,13 @@ int fiemap_fill_next_extent(struct fiemap_extent_info *fieinfo, u64 logical,
->  	if (flags & SET_NOT_ALIGNED_FLAGS)
->  		flags |= FIEMAP_EXTENT_NOT_ALIGNED;
->  
-> -	memset(&extent, 0, sizeof(extent));
-> -	extent.fe_logical = logical;
-> -	extent.fe_physical = phys;
-> -	extent.fe_length = len;
-> -	extent.fe_flags = flags;
-> -
-> -	dest += fieinfo->fi_extents_mapped;
-> -	if (copy_to_user(dest, &extent, sizeof(extent)))
-> -		return -EFAULT;
-> +	extent = &fieinfo->fi_extents_start[fieinfo->fi_extents_mapped++];
-> +	memset(extent, 0, sizeof(*extent));
-> +	extent->fe_logical = logical;
-> +	extent->fe_physical = phys;
-> +	extent->fe_length = len;
-> +	extent->fe_flags = flags;
->  
-> -	fieinfo->fi_extents_mapped++;
->  	if (fieinfo->fi_extents_mapped == fieinfo->fi_extents_max)
->  		return 1;
->  	return (flags & FIEMAP_EXTENT_LAST) ? 1 : 0;
-> @@ -197,6 +198,36 @@ int fiemap_prep(struct inode *inode, struct fiemap_extent_info *fieinfo,
->  }
->  EXPORT_SYMBOL(fiemap_prep);
->  
-> +/* Check whether ->fiemap() filled the buffer and where to continue. */
-> +static bool fiemap_next_range(const struct inode *inode,
-> +			      const struct fiemap_extent_info *fieinfo,
-> +			      u64 *start, u64 *len)
-> +{
-> +	const struct fiemap_extent *last;
-> +	u64 next;
-> +
-> +	if (fieinfo->fi_extents_mapped < fieinfo->fi_extents_max)
-> +		return false;
-> +
-> +	last = &fieinfo->fi_extents_start[fieinfo->fi_extents_mapped - 1];
-> +	if (last->fe_flags & FIEMAP_EXTENT_LAST)
-> +		return false;
-> +
-> +	if (check_add_overflow(last->fe_logical, last->fe_length, &next))
-> +		return false;
-> +
-> +	if (next <= *start || next - *start >= *len)
-> +		return false;
-> +
-> +	/* fiemap_prep() would fail a request that starts here. */
-> +	if (next >= inode->i_sb->s_maxbytes)
-> +		return false;
-> +
-> +	*len -= next - *start;
-> +	*start = next;
-> +	return true;
-> +}
-> +
->  /**
->   * fiemap_ioctl - handle a fiemap request from userspace
->   * @inode:	Inode to operate on
-> @@ -206,6 +237,12 @@ EXPORT_SYMBOL(fiemap_prep);
->   * Read the request from @ufiemap, have @fiemap_fn map the extents and
->   * write the result back to @ufiemap. @fiemap_fn is called like ->fiemap().
->   *
-> + * The extents are collected in a kernel buffer and copied to userspace
-> + * after @fiemap_fn returned so a page fault in the caller's extent array
-> + * can't happen with the filesystem's locks held. If the caller's extent
-> + * array is larger than the kernel buffer @fiemap_fn is called again for
-> + * the range after the last extent it mapped.
-> + *
->   * Return: 0 on success, or a negative error on failure.
->   */
->  int fiemap_ioctl(struct inode *inode, struct fiemap __user *ufiemap,
-> @@ -213,8 +250,11 @@ int fiemap_ioctl(struct inode *inode, struct fiemap __user *ufiemap,
->  				  struct fiemap_extent_info *fieinfo,
->  				  u64 start, u64 len))
->  {
-> -	struct fiemap fiemap;
-> +	struct fiemap_extent *extents __free(kfree) = NULL;
->  	struct fiemap_extent_info fieinfo = { 0, };
-> +	struct fiemap fiemap;
-> +	unsigned int flags, left;
-> +	u64 start, len;
->  	int error;
->  
->  	if (copy_from_user(&fiemap, ufiemap, sizeof(fiemap)))
-> @@ -223,14 +263,57 @@ int fiemap_ioctl(struct inode *inode, struct fiemap __user *ufiemap,
->  	if (fiemap.fm_extent_count > FIEMAP_MAX_EXTENTS)
->  		return -EINVAL;
->  
-> -	fieinfo.fi_flags = fiemap.fm_flags;
-> -	fieinfo.fi_extents_max = fiemap.fm_extent_count;
-> -	fieinfo.fi_extents_start = ufiemap->fm_extents;
-> +	if (fiemap.fm_extent_count) {
-> +		extents = kmalloc_objs(struct fiemap_extent,
-> +				       FIEMAP_BATCH_EXTENTS);
-> +		if (!extents)
-> +			return -ENOMEM;
-> +	}
->  
-> -	error = fiemap_fn(inode, &fieinfo, fiemap.fm_start, fiemap.fm_length);
-> +	start = fiemap.fm_start;
-> +	len = fiemap.fm_length;
-> +	flags = fiemap.fm_flags;
-> +	left = fiemap.fm_extent_count;
-> +	fiemap.fm_mapped_extents = 0;
-> +	fieinfo.fi_extents_start = extents;
-> +
-> +	for (;;) {
-> +		fieinfo.fi_flags = flags;
-> +		fieinfo.fi_extents_mapped = 0;
-> +		fieinfo.fi_extents_max = min_t(unsigned int, left,
-> +					       FIEMAP_BATCH_EXTENTS);
-> +
-> +		error = fiemap_fn(inode, &fieinfo, start, len);
-> +
-> +		/* Only report the flags of the first call. */
-> +		if (!fiemap.fm_mapped_extents)
-> +			fiemap.fm_flags = fieinfo.fi_flags;
-> +
-> +		/* Only count the extents. */
-> +		if (!extents) {
-> +			fiemap.fm_mapped_extents = fieinfo.fi_extents_mapped;
-> +			break;
-> +		}
-> +
-> +		if (copy_to_user(&ufiemap->fm_extents[fiemap.fm_mapped_extents],
-> +				 extents, array_size(fieinfo.fi_extents_mapped,
-> +						     sizeof(*extents)))) {
-> +			error = -EFAULT;
-> +			break;
-> +		}
-> +		fiemap.fm_mapped_extents += fieinfo.fi_extents_mapped;
-> +		left -= fieinfo.fi_extents_mapped;
-> +
-> +		if (error || !left)
-> +			break;
-> +
-> +		if (!fiemap_next_range(inode, &fieinfo, &start, &len))
-> +			break;
-> +
-> +		/* Don't sync or cache the extents again. */
-> +		flags &= ~(FIEMAP_FLAG_SYNC | FIEMAP_FLAG_CACHE);
-> +	}
->  
-> -	fiemap.fm_flags = fieinfo.fi_flags;
-> -	fiemap.fm_mapped_extents = fieinfo.fi_extents_mapped;
->  	if (copy_to_user(ufiemap, &fiemap, sizeof(fiemap)))
->  		error = -EFAULT;
->  
-> diff --git a/include/linux/fiemap.h b/include/linux/fiemap.h
-> index 7c19d09e953b..b9044bd47a39 100644
-> --- a/include/linux/fiemap.h
-> +++ b/include/linux/fiemap.h
-> @@ -10,13 +10,13 @@
->   * @fi_flags:		Flags as passed from user
->   * @fi_extents_mapped:	Number of mapped extents
->   * @fi_extents_max:	Size of fiemap_extent array
-> - * @fi_extents_start:	Start of fiemap_extent array
-> + * @fi_extents_start:	Start of fiemap_extent array, a kernel buffer
->   */
->  struct fiemap_extent_info {
->  	unsigned int fi_flags;
->  	unsigned int fi_extents_mapped;
->  	unsigned int fi_extents_max;
-> -	struct fiemap_extent __user *fi_extents_start;
-> +	struct fiemap_extent *fi_extents_start;
->  };
->  
->  int fiemap_prep(struct inode *inode, struct fiemap_extent_info *fieinfo,
-> 
-> -- 
-> 2.53.0
-> 
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: cc4a3f885e8f ("fcntl: make F_GETOWN(EX) return 0 on dead owner task")
+Cc: stable@vger.kernel.org
+Suggested-by: Alexander Mikhalitsyn <alex@amutable.com>
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+---
+Changes in v2:
+- Store the thread group's pid when the owner is set, instead of changing
+  the lookup in F_GETOWN(EX) (Alexander)
+- F_SETOWN_EX(F_OWNER_PID) with the ID of a thread that is not a thread
+  group leader now fails with -EINVAL
+- Link to v1: https://lore.kernel.org/r/20261209112917.29044-1-dennylin0707@gmail.com
+
+ drivers/net/tun.c           |  2 +-
+ drivers/tty/tty_io.c        |  2 +-
+ fs/fcntl.c                  | 22 ++++++++++++++++++++++
+ fs/locks.c                  |  2 +-
+ fs/notify/dnotify/dnotify.c |  2 +-
+ 5 files changed, 26 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index b381e5c194f9..94709e42b400 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -3625,7 +3625,7 @@ static int tun_chr_fasync(int fd, struct file *file, int on)
+ 		goto out;
+ 
+ 	if (on) {
+-		__f_setown(file, task_pid(current), PIDTYPE_TGID, 0);
++		__f_setown(file, task_tgid(current), PIDTYPE_TGID, 0);
+ 		tfile->flags |= TUN_FASYNC;
+ 	} else
+ 		tfile->flags &= ~TUN_FASYNC;
+diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
+index 71db0a15b298..3db4f5d8b19e 100644
+--- a/drivers/tty/tty_io.c
++++ b/drivers/tty/tty_io.c
+@@ -2224,7 +2224,7 @@ static int __tty_fasync(int fd, struct file *filp, int on)
+ 			pid = tty->ctrl.pgrp;
+ 			type = PIDTYPE_PGID;
+ 		} else {
+-			pid = task_pid(current);
++			pid = task_tgid(current);
+ 			type = PIDTYPE_TGID;
+ 		}
+ 		get_pid(pid);
+diff --git a/fs/fcntl.c b/fs/fcntl.c
+index d83c3f929bc6..a8be0cae9cd0 100644
+--- a/fs/fcntl.c
++++ b/fs/fcntl.c
+@@ -150,6 +150,21 @@ void __f_setown(struct file *filp, struct pid *pid, enum pid_type type,
+ }
+ EXPORT_SYMBOL(__f_setown);
+ 
++/*
++ * F_SETOWN and SIOCSPGRP name a process, but have always accepted the ID of
++ * any of its threads. Use the thread group's pid instead, so that the owner
++ * stays valid for as long as the process lives, and F_GETOWN reports the
++ * process ID.
++ *
++ * Must be called under rcu_read_lock().
++ */
++static struct pid *f_owner_tgid(struct pid *pid)
++{
++	struct task_struct *task = pid_task(pid, PIDTYPE_PID);
++
++	return task ? task_tgid(task) : pid;
++}
++
+ int f_setown(struct file *filp, int who, int force)
+ {
+ 	enum pid_type type;
+@@ -177,6 +192,8 @@ int f_setown(struct file *filp, int who, int force)
+ 		pid = find_vpid(who);
+ 		if (!pid)
+ 			ret = -ESRCH;
++		else if (type == PIDTYPE_TGID)
++			pid = f_owner_tgid(pid);
+ 	}
+ 
+ 	if (!ret)
+@@ -250,6 +267,11 @@ static int f_setown_ex(struct file *filp, unsigned long arg)
+ 	pid = find_vpid(owner.pid);
+ 	if (owner.pid && !pid)
+ 		ret = -ESRCH;
++	else if (pid && type == PIDTYPE_TGID &&
++		 pid_has_task(pid, PIDTYPE_PID) &&
++		 !pid_has_task(pid, PIDTYPE_TGID))
++		/* F_OWNER_PID takes a process ID, F_OWNER_TID is for threads */
++		ret = -EINVAL;
+ 	else
+ 		 __f_setown(filp, pid, type, 1);
+ 	rcu_read_unlock();
+diff --git a/fs/locks.c b/fs/locks.c
+index 9968ad600756..b00e4d81a5b6 100644
+--- a/fs/locks.c
++++ b/fs/locks.c
+@@ -592,7 +592,7 @@ lease_setup(struct file_lease *fl, void **priv)
+ 	if (!fasync_insert_entry(fa->fa_fd, filp, &fl->fl_fasync, fa))
+ 		*priv = NULL;
+ 
+-	__f_setown(filp, task_pid(current), PIDTYPE_TGID, 0);
++	__f_setown(filp, task_tgid(current), PIDTYPE_TGID, 0);
+ }
+ 
+ /**
+diff --git a/fs/notify/dnotify/dnotify.c b/fs/notify/dnotify/dnotify.c
+index 9fb73bafd41d..862960cd0cec 100644
+--- a/fs/notify/dnotify/dnotify.c
++++ b/fs/notify/dnotify/dnotify.c
+@@ -366,7 +366,7 @@ int fcntl_dirnotify(int fd, struct file *filp, unsigned int arg)
+ 		goto out;
+ 	}
+ 
+-	__f_setown(filp, task_pid(current), PIDTYPE_TGID, 0);
++	__f_setown(filp, task_tgid(current), PIDTYPE_TGID, 0);
+ 
+ 	error = attach_dn(dn, dn_mark, id, fd, filp, mask);
+ 	/* !error means that we attached the dn to the dn_mark, so don't free it */
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+2.43.0
+
