@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797553607;
-	b=Laqgr3lVhvOi3zdaydnyAHsVw56ahH84RyxZc7q7GfGxtGH2OFsrTcX8rS3Vk4DH7gnx
-	 UdL4psP3FiURybyjp62b+oN09nCc7vCewRBciEA519GFk/V0GKk19FsotX7EAsqrJdjSa
-	 TuNbca3bhNL0EMehlKjnzEuKZOeMsw56V2U09Gtz7zRvF2bSaYRLZ52POvakEvoTAisw6
-	 IHHptFaOsTQbixGOcWzxoF2KPqMzEeSkjpIetvcq3pgax9ukpHiY9uCH1rrQErJ5iSpEE
-	 IyXbjPM/b86xGvHJnsHP/PpUW7DwzIWMv4GZRJc8w+rtumoVGdhNqXs702XMgWrYdvQ==
+	t=1797554977;
+	b=VheUAZ6QfcHWfmOrk5Kq+Nys9+3qyovcR5E4GpixTRgxvL37nh/0ocIJpJPJO8Ahr6jN
+	 hknea3uqF4nvDDRiCMgLD8R1nrklNGr6/P/5KHTPptH5rWdOeU4jin950g0y/nrerZ6kW
+	 Kw6J22ALpfUMkOn1R8VUa0tzAgXTGEV5FctoHGO74hyBZkYJB84ikWumAlQTdtZLUEHY/
+	 IlwyfrzEPRUi8qL1hpPp47UvaLPQD9JoetdMophP4ic785Rx6ngfXIduHtUHxjM9hPHX6
+	 TgSSd5BDjxgu3YmXGHazwmdQAPtPRO8G4NmynVKtt7iP/z2EmnsCpkoMuq7cxAyo6eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797553607;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=ZBqpANK00TjvJu9VGQSK9rxj9d3LWIyubGyUVO0ajyU=;
-	b=EFRKW/qkUcHGVmdlQDTHH+Lt2IhnPkEDC8umDA5z0LsInAuXvteMKJLCK39p3C94zgMo
-	 9snKQxPIFFogj+9BglnA0hsBRKH7OUR4qFqQlXrGMXlZWXxOEydVLjMMeGGs6XiPETLfY
-	 NzRo7b0QfN09x2x2mR0mQYAR3H4uEIMx9V/6IoslArB2T4Xf5Je+h7/UGZoZ8aYkFqHaz
-	 PPDM74SjX1L24N4pQK7MkdSB0vcz6IdrHFEJf+S8TKH/zf3cW+qRj+aDOO5vN4j1d2OBB
-	 yL8/tTu62BO1dLDlbvBuiipepOj5yYRgzFDhpxH4IOsIHDUcylGZ/0jT5O8rwBdTYww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797554977;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YAb1fy7l5J7YY+7jOnB6azrfnqbNsm5Fuak305VlSuk=;
+	b=gOGLBHg9dMGm2ZVnv1CvVKe+p6sdlNlRU5r7d56faS5WeyskQxxCKeRRujjG/Ax8xUsV
+	 9cw4EVjwrs/zZUfTnKWHES7z0V8o7bQSlhueM4TtUCq4RMQPmCHu8BGTwBfkz9aGOgjhb
+	 oERiz9o+v5oI1JYlvvfo7Y4NPKVvOd84mavg1eviIZ6fNTMPu0RRfvwUjknKKknC+0RVs
+	 8mEby/N+cRjLl960hGIuEN6ReoMNax2/mCJww4FFvQ6s4JCfN2DSyAupOmRO2TZHctBSH
+	 ScsFQuDMlzry9ht2QpxRhCP4TgTRP5Foase7wmvidUntVwVw3Fy1zqCT6B9arwZznYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aWaIF/gm";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cmtWl3t5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9280606A31D;
-	Fri, 18 Dec 2026 00:26:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65365606A331;
+	Fri, 18 Dec 2026 00:49:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWaIF/gm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B61B71F000D9;
-	Fri, 18 Dec 2026 00:26:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797553607;
-	bh=ZBqpANK00TjvJu9VGQSK9rxj9d3LWIyubGyUVO0ajyU=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=aWaIF/gmw2zso+AOolr477ufzNHTRANMHeZ4Zr/WcIzZlRwlUO4VW7jgdVQBfZmlb
-	 EEWDcNlt177cX0ZDvNZnYv5Ys9DQSh0aoYYTuDgNigSb5qvSj2BmoFSLnTz7BKNTlF
-	 QxG8QQzswWEC0W/46vpTlyJJ56fY4Q8Ks0LH/2XRPBS04EnwDtkEo32NOoZmUaCWE1
-	 QZ/lUbVXjtYGLdyXTGOuZcQf8YzkvMJJgUF2CfiuXZfomBIGkQf4Pw5WLXOzg665J1
-	 ZUtXiBZ+IJEdAa3Z5/qkIQ3ektU3vphaej8bVMWF+viZf2+ry4iPemX+JNlCZ9fXMx
-	 Eei8wRxY3jhcw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACE2A380823D;
-	Fri, 18 Dec 2026 00:26:47 +0000 (UTC)
-Subject: Re: [GIT PULL for v7.4] vfs fixes
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261217-vfs-7.4-rc8.fixes-759602a3272b@brauner>
-References: <20261217-vfs-7.4-rc8.fixes-759602a3272b@brauner>
-X-PR-Tracked-List-Id: <linux-fsdevel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261217-vfs-7.4-rc8.fixes-759602a3272b@brauner>
-X-PR-Tracked-Remote: git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.4-rc8.fixes
-X-PR-Tracked-Commit-Id: 24f91aae050e10d3744a75bb3c93d357dd54f44e
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: d0d767939b4e8d581e6f4947b8b223282b99b8b1
-Message-Id: <179755360620.804637.18217204425574077333.pr-tracker-bot@kernel.org>
-Date: Fri, 18 Dec 2026 00:26:46 +0000
-To: Christian Brauner <brauner@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cmtWl3t5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B977F1F000E7;
+	Fri, 18 Dec 2026 00:49:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797554976;
+	bh=YAb1fy7l5J7YY+7jOnB6azrfnqbNsm5Fuak305VlSuk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=cmtWl3t5mUFn4TX7CEug1uK3PEtOfP69Jxb6uVT+zJvIoTjL3WhDBLkpDnxW0FEGP
+	 266sD3kQP/ND4tsVZ0X15Oi8x73C6Nhb0fia1EjpgdUkSS00l6GpP6OkA6kby7Os32
+	 9xXAHYNKHVsL29ex7Yvhk9OSuuSKDHQn2CEXxfI8=
+Date: Thu, 17 Dec 2026 16:49:36 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Qian Xiao <heyheyco@gmail.com>
+Cc: Matthew Wilcox <willy@infradead.org>, linux-fsdevel@vger.kernel.org,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, Krystian Kaniewski
+ <krystianmkaniewski@gmail.com>
+Subject: Re: [PATCH v3] xarray: fix index jumping backwards in
+ xas_find_marked()
+Message-Id: <20261217164936.674822be2fc3d63fff4d1979@linux-foundation.org>
+In-Reply-To: <20261218002134.2529324-1-heyheyco@gmail.com>
+References: <20261124213424.2224554-1-heyheyco@gmail.com>
+	<20261126190847.3064508-1-heyheyco@gmail.com>
+	<20261127222110.3755894-1-heyheyco@gmail.com>
+	<20261128191203.6d8a42b8a55809048367f903@linux-foundation.org>
+	<20261129235255.848478-1-heyheyco@gmail.com>
+	<20261202170644.8b79f3de9e4e9c1df1b85e0f@linux-foundation.org>
+	<20261217181132.2249852-1-heyheyco@gmail.com>
+	<20261217112009.145e83b7afae607c5fd862e7@linux-foundation.org>
+	<20261218002134.2529324-1-heyheyco@gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -67,16 +65,33 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-The pull request you sent on Thu, 17 Dec 2026 23:06:40 +0100:
+On Thu, 17 Dec 2026 16:21:34 -0800 Qian Xiao <heyheyco@gmail.com> wrote:
 
-> git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.4-rc8.fixes
+> On Thu, 17 Dec 2026 11:20:09 -0800 Andrew Morton wrote:
+> > The xarray.c change is very large for something which nobody presently
+> > cares about!  So top priority should be getting this change down to a
+> > more appropriate size.
+> 
+> Most of the size in lib/xarray.c (+35/-1 out of +57/-7) is
+> xas_was_split() and smp_rmb(). As noted in the changelog, no in-tree
+> caller is affected and xas_descend() (xas_load() / xas_find()) has the
+> same RCU behavior, leaving verification to callers (xas_reload() or
+> xa_lock, per Documentation/core-api/xarray.rst).
+> 
+> If we drop xas_was_split() and check the canonical slot directly in the
+> !advance sibling path instead of rewinding xa_offset before
+> xas_find_chunk(), lib/xarray.c comes down to +22/-7 while keeping the
+> xas_pause(), xas_next_marked(), advance = true, and xa_find_after()
+> fixes.
+> 
+> Does that scope sound reasonable for a v4?
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/d0d767939b4e8d581e6f4947b8b223282b99b8b1
+Sounds great, thanks!  Please prepare that as a 2-patch series - I like
+to see the selftest separated out.
 
-Thank you!
-
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+There's no hurry on this - mm development has fallen asleep so any time
+in January would suit :)
