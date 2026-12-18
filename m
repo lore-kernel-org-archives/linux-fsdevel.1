@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621917;
-	b=JUwZ/RBmAquNIH4z6pLhWPZAhCU9OBH5ERryWSFnoExADJBNb135MHxU98HN0xy/MULY
-	 i/wVfIU55+y50tgdd/LCUgBdbFX35wiwPkmxp9PBZGVZKVl9+34yMoWjyqjFwhoPgH00/
-	 xLEhjEyJbRbC2A/pxS0H2tHxyrKqv7no5JJX1GLHJ7VBYYUYcbLMql5b20TyBduqrg/aU
-	 E1rLtAjTwkbVtPcz18qKADaSvHtXY/0Oe84PmyZLbzRRx8ypnJ5+GgQj3hEkbkhRjyDwl
-	 N13JAJ3qjS0Njgz7BMBYdBIvh2GNEhcWeG6thYJ6AEAMJ7qqetmWD9KMmHzJDh+3lxQ==
+	t=1797621931;
+	b=OSQ7K9uT7Mh9Z6FWaby3NQfn93icE/ASaQVa5vKHO3cntrv3V0s0ZrFangUZA8k9djSO
+	 G5EyC3rs6f5aWBJBz1ZjQy69GRuyXgep5XfX+wx/WkUIBxlz8f72t3XrWgEreivR9VrZ5
+	 rn5wQwPnWlxh+4+8oVm5KJx9rEliDU9+UD28N49oI45zyp2q5IL5VEQ3AWvPcmNnxbFee
+	 lPNMParr2fQuHMK9NdbP+E7KdlLOsx5Co2gX8mOblM+8zlLIO0g9TnpOwXoL5jTnpoedW
+	 Nf6TYc6bYqakgzAnI1PDBV2A/YXmrlh6+q/ZPQ0tKzuLDk6mDbTX4IL/bUQ+88FV/vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621931;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=12M3EotSBze11nZkskeFbUZ4gfvHEMXuO36bupBk+PY=;
-	b=n/yb0Lw+q/trBp0/1e2YIV7+HchHT1WtvYPHDR+m5ynXKG25E0/m/AMTCDsl0ki9i/9X
-	 JSJakP4QJg14wLXwZgp++IC3xFCmflz2CrYRt3VISZ+q57F57pOSsCW8/M43Z7eg0QIFH
-	 kGQdCI4nBjoF8r5GQO2xA7Ga3NXtSRPpcwGla7K/vEZn+GSCMyh9/ZW40wNf2S9+1eOOl
-	 jsH8oEZ597d8mqOYceTtmIu++5VVaesMu+Dbvt/eWKzUUvHRKYMYGe2+BKSPFQ2KN9TjI
-	 w8Cv+/z/uxTEuniJcrIC70/E1aorcM7BLsU7UmPFzM1sxlcDOVbFy1A38TZCWXUnUkQ==
+	bh=igAdMOadFw7Q9IpHPnczQpRSGHlyBBTi9AjU9W7o/JY=;
+	b=W9wWbPKaJAXqSoO7o9Ln0n6vjbRxOzfmZyjZFFBNc/7gYRFvjsfKdK/+U0SttNNPCkAf
+	 wQNROKEqqV1AS7m0xaCRLSK3ifEU5zrlwj05kVVSULOGMoRfAU+xgIogGWaFs896irR56
+	 cp2Rpa/bqCYWuBVN7IBV0Tja5QC1vNryTE9py1SL5kw+TW9FTYL0EL1jSrrjDczC1gwXS
+	 IEntiw/KJFqxZlMjt6AvchyX9WV47Ld6kik/CH7HnHmLYvJQ8Re5DTI6EIrW9Tj+abNzE
+	 Xwi33j+73Y6vlwsJbxj0Gonp8hxxwyHSE08uOfnk5g1I+qZAasrnV8JmTC6SRfQPqBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBzqF1Ph;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9+8JXhn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E24A606C688;
-	Fri, 18 Dec 2026 19:25:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A89D6606C688;
+	Fri, 18 Dec 2026 19:25:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBzqF1Ph
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01DF61F000D9;
-	Fri, 18 Dec 2026 19:25:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9+8JXhn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF3BD1F000DA;
+	Fri, 18 Dec 2026 19:25:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621916;
-	bh=12M3EotSBze11nZkskeFbUZ4gfvHEMXuO36bupBk+PY=;
+	s=k20260515; t=1797621931;
+	bh=igAdMOadFw7Q9IpHPnczQpRSGHlyBBTi9AjU9W7o/JY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=VBzqF1PhdASHMyjd4jgMssulUk6d/VDPWX05jPpqwsKxahCYHuST1Zai9OIjAuDuu
-	 vRGG06IAOUcjvA9rWrh/6saXpOF6HNGk+7RMQSD9Kp08yt3Ged05tjDerNREaSdiaP
-	 CO2KeUnLkbPA6mhBnmnpCnSkHAT8S/vT7VO/lR8+1Uv/pFb7XDb433At4TfnO+0TZ6
-	 fIopC9mNXV/ldUse56o/9S1bzOMY/7w9ucQvIgTaz4qRlDl8h9rQ328197wScVJEZ5
-	 cyaV9T+K56LM3lcFBPIX+AKeFUGwNcReGYIwz8+OBgTKgj/ePArFTgJPvAAckhUi3I
-	 tw+V8yjDDkm9Q==
+	b=G9+8JXhn3mqcjzdeF3HMS1pwT6K2W3JxhiI92jXZxBLa7LrX1T6zeX6kMKz38bNIP
+	 vhmzneI9RKl3EHerDu0ZojbVZ1FUSuX61kzmAy1yBCg3j4/G35ZvykYHJvU0QamOyD
+	 u6Hmy1wZvg8A+0JoY2A0Z2xIdG0cK8x8Vor9xn395sbPgOl15p2vOs1tpF1v308mvs
+	 PYRY3VSjGG0HVE5uLdOlV6KJr+JrAMY+e2T7iaE8RjMUa+Q6079bTQUql4KbXaghVr
+	 li1qVehoNoG9sBmI0RFqq0spgaSDetbgcXF8fqpjQ7sAyvmBISMUpt0zjXClN9kSTw
+	 +BUCMmkTCQW5A==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:17:14 +0100
-Subject: [PATCH RFC 76/83] selftests/pipe: test using a pipe while a
- splice() waits
+Date: Fri, 18 Dec 2026 20:17:17 +0100
+Subject: [PATCH RFC 79/83] selftests/pipe: test with a FUSE server that
+ doesn't answer
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-76-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-79-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,354 +71,669 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=68851; i=brauner@kernel.org;
- h=from:subject:message-id; bh=YhmtSEtC8iRKeMEM3RbkFRmfTwEyGz5ldgvi4UfQnSk=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcZvOAz4KkqNvKFCJ8wCXaJJECU83Zaogskw
- 2N1D9uXlCKJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHGQAKCRCOsFbVPuyx
- LcWzD/0Qx/x/ioJNQrE/GB3nGTwOH8ubYei0h1sfDQ7Z73CaVyaiVhN/N5RsVzQUbtHRBq7/zUV
- HcLncLxklsBFIO2MKmfHyojzcmx7MovHKBbuDUFgQeJAwBzsoXmJSVc3/ffqaGUsfEbwtq7Tuf4
- U9bgZVcWiHbs0+Mo/jX49wv2cVV+whE7/f54LPsNlFIm/9qmTLI3AJ24GV9NljIWzmaiewkrhpu
- vp4//hlL14PjdeiwwD7YljnrvSG8X4qENT1CzgWSO2YkLaOhwJ1XyWTjgNM3SXAUmwV5EvREWP/
- VbMBpMY4mJ96Y0yLSkmM7czVK2Ea9z6S2q2mK5vKREG2dgVSOrYfmbk4t3Y6iZFrPsqOxlPLePR
- 6oDVdXMQRpZVjePeuBY0qXGhnDZO0qVNTBowF/PStau1Zval095rGloHT0NRZBvU9lkE0n3AySD
- mJ52yrJDx7t29kS8JnRXdZ1t7+JkzXBDDXnR4QoBQWvzUFoa4OeLnBstMOTXcYaR3/Blhe4WKoR
- xjZOuhr2J/ipcitYbbxXV/89yQtSbRaMBb+RNO2m0dD31jypcS/2sSRFBqJhNgJkf/zJ4wsrLD3
- jDVfuNRTGsM5BoO9yugmvOTCArgSKbnzJDZAQ43oYjkPJd0AHlEM2W+qrG0864kOiXGa3xVc4YU
- EVlo0y1GKlYwFiw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=68183; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=hBi1UzU9+eKSBIcBec62NAfEa0GFEfqNJQBSWtVNYAQ=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYceiOscdZZZPbe0ZiH3x1ikpmdlMuE4ipaX/
+ Vl+u8oxteyJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHHgAKCRCOsFbVPuyx
+ LfVFD/9CqAe1BgwOFr4N8wYYLCTq/e8Fz9JTY075yIovcIoHpvVkTxlHnl4GK4fkh5RwVBuMggI
+ BiGKCbLtAKZdLMXjSZSNEZyDj7xfGQ9nKwFLYqvVdio0tyfK2SiHKKIaxi8YEGmVlE/3Nk2D9Z1
+ 2ITTGc+ZJoLRsjvsYBcqQRk4ruZrbOjfbHDNOe+p2FBQ8ejrD5i4OpD5QGop5bjbP3cWk2bnQM6
+ j1FlW+74+eNWoRiPP/kZdFlzEREohj43E1czZKjoZLgxF7LoVtRnplI66BffhY8HckUZ/1DwwbJ
+ f3fRz7b8AmjOVtsLK2s8GFIlHSnH5cSmeFgiGwJS3A+LKGL9HAPjOUU5X0Rd+W9sV9fgp43gxOL
+ gkTiMjrBJ2i6uY2HDooMLfJ6nTlXemw8rsPyxET4Eg3C8HYXowxHCcjx4tQzFB1gOGLPSTqFrQ2
+ dci7Jbb2zgOIrDpe34rleKwG3pbE/rw5fg+WXfS8BDJr3WHRzTiwZ7CeOTjLErl0aHuutOqKQEu
+ MuaKiO6ID8ck/KtVIjA9bZtA4WqNR6fuWsKe7D1y+/f85+kd3YInIdAAzx3kn2S4jVS06Vl5mS3
+ 4nt/DfATjF7/CF/0jv0OIB1L2WOKbzqRvnXa+f5QAbkeCm+ZvD0yVzkWfnG3rh+4rjbkD2ZlcUV
+ DITmjX2WcWkoz/Q==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-A splice() that waits for its source or for its sink used to keep all
-other tasks out of the pipe. Let a task wait in a splice() or a
-sendfile() from an idle stream socket, in a splice() from an idle
-datagram socket or terminal and in a splice() into a full socket or
-terminal and check that:
+Add a minimal FUSE server that doesn't answer reads or writes until it
+is told to and use it to keep a task waiting in:
 
-- the pipe can be closed, opened and polled, and written to as far as
-  the splice has left space
-- reads with O_NONBLOCK or RWF_NOWAIT and writes with RWF_NOWAIT return
-  immediately
-- what others write can be read
-- the splice goes on when its source or its sink does
-- nothing is lost if others fill the pipe while the splice waits for its
-  source, also when the last reader goes away then
-- the last reader can go away, the splice goes on, puts what it reads
-  from its source into the pipe and the next one fails with EPIPE
-- the space that a splice sets aside in the pipe is taken for other
-  writers and for poll() and nothing else is, and for a stream socket
-  that is all the space there is
-- such a splice leaves for SPLICE_F_NONBLOCK and for a signal where it
-  sleeps and gives its space back, also when it is killed
-- two such splices into one pipe, the second one waiting behind a stream
-  socket
-- F_SETPIPE_SZ while space is reserved
-- a task that sleeps because of a splice can be frozen
-- a pipe that is being written out can be made bigger immediately and
-  smaller when the write is done
-- F_SETPIPE_SZ waiting for either of the two takes signals and waits on,
-  can be stopped, continued and killed and doesn't wait at all with
-  O_NONBLOCK
-- a reader that gets SIGIO and looks with poll() while the pipe is being
-  written out is told about what is left
-- SIGIO, poll() and epoll for the tasks that were told that there is no
-  space when a splice() that had it is done or a reader makes space, and
-  nothing for the others
-- no SIGIO when only a task that sleeps for space is woken
-- a resize that doesn't block and is told when the space that was in its
-  way is given back
-- a splice that leaves space for a write() and a tee() that wait for it,
-  and that doesn't get the space of a vmsplice() that takes a page fault
-  on the way, and neither does a writer that doesn't block
-- all of the space for a task that is alone with its pipe, whatever it
-  was told before
-- a short count next to a reservation and the edge when the space comes
-  back
+- a splice() from a FUSE file into a pipe
+- a splice() from a pipe into a FUSE file
+- a read() from a pipe into a mapping of a FUSE file
+- a write() to a pipe from a mapping of a FUSE file
 
-None of it works without the changes to pipes and splice().
+Check that others can close, read, write and poll the pipe in the
+meantime and that the data is right once the server answers. Also check
+that:
 
-The helpers that the FUSE tests need as well go into pipe_util.h.
+- a write() and a vmsplice() that wait for the server in the middle
+  still go into the pipe in one piece and aren't seen before that
+- bytes that such a write() adds to the last buffer end up in the right
+  place
+- such a write() isn't cut short when the last reader goes away
+- such a write() keeps the space that it needs, whether it blocks or
+  not, and others only get the rest
+- a reader that has emptied the pipe in the meantime and sleeps, in
+  read() or in poll(), is woken for what such a write() puts in
+- a second writer gets the space that such a write() was woken for and
+  doesn't need
+- a writer that sleeps for space, in write() or in poll(), is woken when
+  a read() or a vmsplice() has made space and then waits for the server
+- a read() and a vmsplice() that wait for the server in the middle of
+  several buffers keep all of them in the pipe and to themselves until
+  they are done, and the tasks that were turned away are told then
+- what a writer adds behind the data in the last of those buffers in
+  the meantime stays in the pipe
+- the pipe can be made bigger in the meantime, and smaller once they
+  are done or not at all for a caller that doesn't block
+- a read() of more than one batch of buffers lets a writer that waits
+  for space have the space of the first batch before it copies the
+  second one
+- a vmsplice() doesn't use space that was made after it started
+- a splice() into a FUSE device waits for what is being written out of
+  the pipe, takes signals and waits on and can be stopped, frozen and
+  killed while it does
+- io_uring can cancel such a splice() and a task can exit with one
+  pending
+- such a splice() fails with -EAGAIN if it doesn't block and its caller
+  is told when the write is done
+- nothing is lost in a splice() from a file that returns other data when
+  it is read again if someone else writes to the pipe or the last reader
+  goes away
+
+The test mounts in its own user namespace if it isn't root.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- tools/testing/selftests/pipe/.gitignore          |    1 +
- tools/testing/selftests/pipe/Makefile            |    7 +-
- tools/testing/selftests/pipe/config              |    4 +
- tools/testing/selftests/pipe/pipe_splice_users.c | 2039 ++++++++++++++++++++++
- tools/testing/selftests/pipe/pipe_util.h         |  210 +++
- 5 files changed, 2259 insertions(+), 2 deletions(-)
+ tools/testing/selftests/pipe/.gitignore   |    1 +
+ tools/testing/selftests/pipe/Makefile     |    3 +-
+ tools/testing/selftests/pipe/config       |    3 +
+ tools/testing/selftests/pipe/fuse_stall.h |  345 ++++++
+ tools/testing/selftests/pipe/pipe_fuse.c  | 1835 +++++++++++++++++++++++++++++
+ 5 files changed, 2186 insertions(+), 1 deletion(-)
 
 diff --git a/tools/testing/selftests/pipe/.gitignore b/tools/testing/selftests/pipe/.gitignore
-index 20b549361a15..7b29baeeb492 100644
+index 19adb1bfe4e9..0e76a99b7c23 100644
 --- a/tools/testing/selftests/pipe/.gitignore
 +++ b/tools/testing/selftests/pipe/.gitignore
-@@ -1 +1,2 @@
+@@ -1,4 +1,5 @@
  pipe_bench
-+pipe_splice_users
+ pipe_fault
++pipe_fuse
+ pipe_integrity
+ pipe_splice_users
 diff --git a/tools/testing/selftests/pipe/Makefile b/tools/testing/selftests/pipe/Makefile
-index 1810c680117b..31bd6572dfe4 100644
+index 8271b404cee0..9a73116d8107 100644
 --- a/tools/testing/selftests/pipe/Makefile
 +++ b/tools/testing/selftests/pipe/Makefile
-@@ -2,8 +2,11 @@
- # Copyright (c) 2026 Meta Platforms, Inc. and affiliates
- # Copyright (c) 2026 Breno Leitao <leitao@debian.org>
+@@ -4,8 +4,9 @@
  
--CFLAGS += -O2 -Wall -Wextra -pthread
-+CFLAGS += -O2 -Wall -pthread $(KHDR_INCLUDES)
+ CFLAGS += -O2 -Wall -pthread $(KHDR_INCLUDES)
  
--TEST_GEN_PROGS := pipe_bench
-+TEST_GEN_PROGS := pipe_bench pipe_splice_users
-+LOCAL_HDRS += pipe_util.h
+-TEST_GEN_PROGS := pipe_bench pipe_fault pipe_integrity pipe_splice_users
++TEST_GEN_PROGS := pipe_bench pipe_fault pipe_fuse pipe_integrity pipe_splice_users
+ LOCAL_HDRS += pipe_util.h
++LOCAL_HDRS += fuse_stall.h
  
  include ../lib.mk
-+
-+$(OUTPUT)/pipe_bench: CFLAGS += -Wextra
+ 
 diff --git a/tools/testing/selftests/pipe/config b/tools/testing/selftests/pipe/config
-new file mode 100644
-index 000000000000..7a055eca30b3
---- /dev/null
+index 4d5ba6455737..bdd8066422d1 100644
+--- a/tools/testing/selftests/pipe/config
 +++ b/tools/testing/selftests/pipe/config
-@@ -0,0 +1,4 @@
-+CONFIG_CGROUPS=y
-+CONFIG_PROC_FS=y
-+CONFIG_UNIX=y
-+CONFIG_UNIX98_PTYS=y
-diff --git a/tools/testing/selftests/pipe/pipe_splice_users.c b/tools/testing/selftests/pipe/pipe_splice_users.c
+@@ -1,4 +1,6 @@
+ CONFIG_CGROUPS=y
++CONFIG_FUSE_FS=y
++CONFIG_IO_URING=y
+ CONFIG_KEYS=y
+ CONFIG_KEY_NOTIFICATIONS=y
+ CONFIG_PROC_FS=y
+@@ -6,4 +8,5 @@ CONFIG_TMPFS=y
+ CONFIG_UNIX=y
+ CONFIG_UNIX98_PTYS=y
+ CONFIG_USERFAULTFD=y
++CONFIG_USER_NS=y
+ CONFIG_WATCH_QUEUE=y
+diff --git a/tools/testing/selftests/pipe/fuse_stall.h b/tools/testing/selftests/pipe/fuse_stall.h
 new file mode 100644
-index 000000000000..0912040b31e4
+index 000000000000..b3223446c720
 --- /dev/null
-+++ b/tools/testing/selftests/pipe/pipe_splice_users.c
-@@ -0,0 +1,2039 @@
-+// SPDX-License-Identifier: GPL-2.0
++++ b/tools/testing/selftests/pipe/fuse_stall.h
+@@ -0,0 +1,345 @@
++/* SPDX-License-Identifier: GPL-2.0 */
 +/*
-+ * A splice() that waits for its source or its sink must not keep other tasks
-+ * from using the pipe. Closing, reading, writing and opening it all work
-+ * while the splice waits.
++ * A minimal FUSE filesystem with one file whose reads or writes the server
++ * can stall. It doesn't need libfuse.
 + *
-+ * A splice() into a pipe reads into a pipe that only its task sees. It sets
-+ * space in the real pipe aside before that so that what it reads fits
-+ * afterwards. Writers see that space as taken and nothing else. How much that
-+ * is follows what the splice requests. A socket whose protocol splices by
-+ * itself hands out pieces of packets and not pages so it gets all the space
-+ * that there is.
++ * The mount has a regular file "f" of FUSE_STALL_SIZE bytes. Byte n of it is
++ * fuse_stall_byte(n). And it has a file "s" that is opened with direct I/O
++ * and is really a stream. Each read gets the bytes that follow those of the
++ * read before it independent of its offset so nothing can be read twice.
++ * Byte n of the stream is fuse_stall_byte(n). The server runs in a child
++ * process.
 + */
++#ifndef FUSE_STALL_H
++#define FUSE_STALL_H
++
 +#define _GNU_SOURCE
 +#include <errno.h>
 +#include <fcntl.h>
 +#include <poll.h>
-+#include <pthread.h>
-+#include <pty.h>
++#include <sched.h>
 +#include <signal.h>
-+#include <stdbool.h>
++#include <stdint.h>
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
-+#include <time.h>
 +#include <unistd.h>
-+#include <linux/userfaultfd.h>
-+#include <sys/epoll.h>
-+#include <sys/ioctl.h>
-+#include <sys/mman.h>
++#include <linux/fuse.h>
 +#include <sys/mount.h>
-+#include <sys/sendfile.h>
-+#include <sys/socket.h>
 +#include <sys/stat.h>
-+#include <sys/syscall.h>
 +#include <sys/types.h>
 +#include <sys/uio.h>
 +#include <sys/wait.h>
 +
++#define FUSE_STALL_SIZE		(1UL << 20)
++#define FUSE_STALL_FILE_INO	2
++#define FUSE_STALL_STREAM_INO	3
++
++/* What the server stalls until fuse_stall_release(). */
++#define FUSE_STALL_READ		(1U << 0)
++#define FUSE_STALL_WRITE	(1U << 1)
++
++struct fuse_stall {
++	char mnt[64];
++	char file[80];
++	char stream[80];
++	pid_t server;
++	int ctl;	/* write end: one byte releases what is stalled */
++};
++
++static inline unsigned char fuse_stall_byte(uint64_t off)
++{
++	return off % 251;
++}
++
++static void fuse_stall_reply(int fd, uint64_t unique, int error,
++			     const void *arg, size_t len)
++{
++	struct fuse_out_header oh = {
++		.len = sizeof(oh) + len,
++		.error = error,
++		.unique = unique,
++	};
++	struct iovec iov[2] = {
++		{ .iov_base = &oh, .iov_len = sizeof(oh) },
++		{ .iov_base = (void *)arg, .iov_len = len },
++	};
++
++	if (writev(fd, iov, len ? 2 : 1) < 0 && errno != ENOENT)
++		perror("fuse reply");
++}
++
++static void fuse_stall_attr(struct fuse_attr *attr, uint64_t ino)
++{
++	memset(attr, 0, sizeof(*attr));
++	attr->ino = ino;
++	attr->nlink = 1;
++	attr->blksize = 4096;
++	if (ino == FUSE_ROOT_ID) {
++		attr->mode = S_IFDIR | 0755;
++	} else {
++		attr->mode = S_IFREG | 0666;
++		attr->size = FUSE_STALL_SIZE;
++		attr->blocks = FUSE_STALL_SIZE / 512;
++	}
++}
++
++static void fuse_stall_read(int fd, uint64_t unique, uint64_t ino,
++			    const struct fuse_read_in *in)
++{
++	static char data[1 << 17];
++	static uint64_t stream_pos;
++	uint64_t off = in->offset;
++	size_t i, len = in->size;
++
++	if (ino == FUSE_STALL_STREAM_INO)
++		off = stream_pos;
++	else if (off >= FUSE_STALL_SIZE)
++		len = 0;
++	else if (len > FUSE_STALL_SIZE - off)
++		len = FUSE_STALL_SIZE - off;
++	if (len > sizeof(data))
++		len = sizeof(data);
++	for (i = 0; i < len; i++)
++		data[i] = fuse_stall_byte(off + i);
++	if (ino == FUSE_STALL_STREAM_INO)
++		stream_pos += len;
++	fuse_stall_reply(fd, unique, 0, data, len);
++}
++
++/* The server. It reads one byte from @ctl per fuse_stall_release(). */
++static void fuse_stall_serve(int fd, int ctl, unsigned int stall)
++{
++	static char buf[FUSE_MIN_READ_BUFFER + (1 << 20)];
++	struct {
++		uint64_t unique;
++		uint64_t ino;
++		uint32_t opcode;
++		struct fuse_read_in read;
++		uint32_t size;
++	} parked[64];
++	int nparked = 0, i;
++
++	for (;;) {
++		struct pollfd pfd[2] = {
++			{ .fd = fd, .events = POLLIN },
++			{ .fd = ctl, .events = POLLIN },
++		};
++		struct fuse_in_header *ih = (void *)buf;
++		void *in = buf + sizeof(*ih);
++		ssize_t n;
++
++		if (poll(pfd, 2, -1) < 0) {
++			if (errno == EINTR)
++				continue;
++			_exit(1);
++		}
++
++		if (pfd[1].revents & POLLIN) {
++			char c;
++
++			if (read(ctl, &c, 1) != 1)
++				_exit(0);
++			/* 'r' releases what's stalled, 'R' stops stalling for good. */
++			if (c == 'R')
++				stall = 0;
++			for (i = 0; i < nparked; i++) {
++				if (parked[i].opcode == FUSE_READ) {
++					fuse_stall_read(fd, parked[i].unique, parked[i].ino,
++							&parked[i].read);
++				} else {
++					struct fuse_write_out wo = { .size = parked[i].size };
++
++					fuse_stall_reply(fd, parked[i].unique, 0, &wo, sizeof(wo));
++				}
++			}
++			nparked = 0;
++		}
++		if (pfd[1].revents & (POLLHUP | POLLERR))
++			_exit(0);
++		if (!(pfd[0].revents & POLLIN)) {
++			if (pfd[0].revents & (POLLHUP | POLLERR))
++				_exit(0);
++			continue;
++		}
++
++		n = read(fd, buf, sizeof(buf));
++		if (n < 0) {
++			if (errno == EINTR || errno == ENOENT || errno == EAGAIN)
++				continue;
++			_exit(0);	/* ENODEV: unmounted */
++		}
++
++		switch (ih->opcode) {
++		case FUSE_INIT: {
++			struct fuse_init_in *ii = in;
++			struct fuse_init_out io = {
++				.major = FUSE_KERNEL_VERSION,
++				.minor = ii->minor < FUSE_KERNEL_MINOR_VERSION ?
++					 ii->minor : FUSE_KERNEL_MINOR_VERSION,
++				.max_readahead = 0,
++				.max_write = 1 << 16,
++				.max_background = 16,
++				.congestion_threshold = 12,
++			};
++
++			fuse_stall_reply(fd, ih->unique, 0, &io, sizeof(io));
++			break;
++		}
++		case FUSE_LOOKUP: {
++			struct fuse_entry_out eo = {
++				.attr_valid = 3600,
++				.entry_valid = 3600,
++			};
++
++			if (ih->nodeid == FUSE_ROOT_ID && !strcmp(in, "f"))
++				eo.nodeid = FUSE_STALL_FILE_INO;
++			else if (ih->nodeid == FUSE_ROOT_ID && !strcmp(in, "s"))
++				eo.nodeid = FUSE_STALL_STREAM_INO;
++			if (!eo.nodeid) {
++				fuse_stall_reply(fd, ih->unique, -ENOENT, NULL, 0);
++				break;
++			}
++			fuse_stall_attr(&eo.attr, eo.nodeid);
++			fuse_stall_reply(fd, ih->unique, 0, &eo, sizeof(eo));
++			break;
++		}
++		case FUSE_GETATTR: {
++			struct fuse_attr_out ao = { .attr_valid = 3600 };
++
++			fuse_stall_attr(&ao.attr, ih->nodeid);
++			fuse_stall_reply(fd, ih->unique, 0, &ao, sizeof(ao));
++			break;
++		}
++		case FUSE_SETATTR: {
++			struct fuse_attr_out ao = { .attr_valid = 3600 };
++
++			fuse_stall_attr(&ao.attr, ih->nodeid);
++			fuse_stall_reply(fd, ih->unique, 0, &ao, sizeof(ao));
++			break;
++		}
++		case FUSE_OPEN:
++		case FUSE_OPENDIR: {
++			struct fuse_open_out oo = {};
++
++			if (ih->nodeid == FUSE_STALL_STREAM_INO)
++				oo.open_flags = FOPEN_DIRECT_IO;
++			fuse_stall_reply(fd, ih->unique, 0, &oo, sizeof(oo));
++			break;
++		}
++		case FUSE_READ:
++			if ((stall & FUSE_STALL_READ) && nparked < 64) {
++				parked[nparked].unique = ih->unique;
++				parked[nparked].ino = ih->nodeid;
++				parked[nparked].opcode = FUSE_READ;
++				parked[nparked].read = *(struct fuse_read_in *)in;
++				nparked++;
++				break;
++			}
++			fuse_stall_read(fd, ih->unique, ih->nodeid, in);
++			break;
++		case FUSE_WRITE: {
++			struct fuse_write_in *wi = in;
++			struct fuse_write_out wo = { .size = wi->size };
++
++			if ((stall & FUSE_STALL_WRITE) && nparked < 64) {
++				parked[nparked].unique = ih->unique;
++				parked[nparked].opcode = FUSE_WRITE;
++				parked[nparked].size = wi->size;
++				nparked++;
++				break;
++			}
++			fuse_stall_reply(fd, ih->unique, 0, &wo, sizeof(wo));
++			break;
++		}
++		case FUSE_STATFS: {
++			struct fuse_statfs_out so = { .st.namelen = 255, .st.bsize = 4096 };
++
++			fuse_stall_reply(fd, ih->unique, 0, &so, sizeof(so));
++			break;
++		}
++		case FUSE_FORGET:
++		case FUSE_BATCH_FORGET:
++		case FUSE_INTERRUPT:
++			break;
++		case FUSE_FLUSH:
++		case FUSE_RELEASE:
++		case FUSE_RELEASEDIR:
++		case FUSE_FSYNC:
++		case FUSE_ACCESS:
++			fuse_stall_reply(fd, ih->unique, 0, NULL, 0);
++			break;
++		default:
++			fuse_stall_reply(fd, ih->unique, -ENOSYS, NULL, 0);
++			break;
++		}
++	}
++}
++
++/* Mount it. Needs CAP_SYS_ADMIN over the mount namespace. Returns 0 or -errno. */
++static int fuse_stall_mount(struct fuse_stall *fs, unsigned int stall)
++{
++	char opts[128];
++	int fd, ctl[2];
++
++	snprintf(fs->mnt, sizeof(fs->mnt), "/tmp/fuse-stall-%d-XXXXXX", getpid());
++	if (!mkdtemp(fs->mnt))
++		return -errno;
++	snprintf(fs->file, sizeof(fs->file), "%s/f", fs->mnt);
++	snprintf(fs->stream, sizeof(fs->stream), "%s/s", fs->mnt);
++
++	fd = open("/dev/fuse", O_RDWR | O_CLOEXEC);
++	if (fd < 0)
++		return -errno;
++	if (pipe2(ctl, O_CLOEXEC)) {
++		close(fd);
++		return -errno;
++	}
++
++	snprintf(opts, sizeof(opts), "fd=%d,rootmode=40000,user_id=%d,group_id=%d,allow_other",
++		 fd, getuid(), getgid());
++	if (mount("fuse_stall", fs->mnt, "fuse.fuse_stall", MS_NOSUID | MS_NODEV, opts)) {
++		int err = -errno;
++
++		close(fd);
++		close(ctl[0]);
++		close(ctl[1]);
++		rmdir(fs->mnt);
++		return err;
++	}
++
++	/* The device can only be polled once it belongs to a mount. */
++	fs->server = fork();
++	if (fs->server < 0)
++		return -errno;
++	if (!fs->server) {
++		close(ctl[1]);
++		fuse_stall_serve(fd, ctl[0], stall);
++		_exit(0);
++	}
++	close(ctl[0]);
++	fs->ctl = ctl[1];
++	close(fd);
++	return 0;
++}
++
++/* Answer everything that is stalled. With @for_good nothing stalls anymore. */
++static inline void fuse_stall_release(struct fuse_stall *fs, int for_good)
++{
++	char c = for_good ? 'R' : 'r';
++
++	if (write(fs->ctl, &c, 1) != 1)
++		perror("fuse_stall_release");
++}
++
++static void fuse_stall_umount(struct fuse_stall *fs)
++{
++	fuse_stall_release(fs, 1);
++	umount2(fs->mnt, MNT_DETACH);
++	close(fs->ctl);
++	kill(fs->server, SIGKILL);
++	waitpid(fs->server, NULL, 0);
++	rmdir(fs->mnt);
++}
++
++#endif /* FUSE_STALL_H */
+diff --git a/tools/testing/selftests/pipe/pipe_fuse.c b/tools/testing/selftests/pipe/pipe_fuse.c
+new file mode 100644
+index 000000000000..ce460c40c049
+--- /dev/null
++++ b/tools/testing/selftests/pipe/pipe_fuse.c
+@@ -0,0 +1,1835 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Test that a FUSE server that doesn't answer can't keep a pipe to itself
++ * as the source or the sink of a splice() or as what backs the memory that
++ * a read() or a write() uses.
++ */
++#include "fuse_stall.h"
++
++#include <dirent.h>
++#include <stdbool.h>
++#include <time.h>
++#include <linux/io_uring.h>
++#include <sys/ioctl.h>
++#include <sys/mman.h>
++#include <sys/syscall.h>
++
 +#include "../kselftest_harness.h"
 +#include "pipe_util.h"
 +
-+#ifndef RWF_NOWAIT
-+#define RWF_NOWAIT 0x00000008
-+#endif
-+
 +#define OP_TIMEOUT_MS	3000
++/* What the tests put into a buffer of a pipe */
++#define CHUNK		page_size
 +
 +enum holder_kind {
-+	/* The pipe is being filled, by a socket that splices by itself */
-+	HOLDER_SPLICE_FROM_SOCKET,
-+	HOLDER_SENDFILE_FROM_SOCKET,
-+	/* and by what is read like any other file */
-+	HOLDER_SPLICE_FROM_DGRAM,
-+	HOLDER_SPLICE_FROM_TTY,
-+	/* The pipe is being drained */
-+	HOLDER_SPLICE_TO_SOCKET,
-+	HOLDER_SPLICE_TO_TTY,
++	HOLDER_SPLICE_FROM_FILE,
++	HOLDER_SPLICE_TO_FILE,
++	HOLDER_READ_INTO_MAPPING,
++	HOLDER_WRITE_FROM_MAPPING,
 +};
 +
-+/* Wait until poll() reports none of @events for @fd. */
-+static int wait_no_event(int fd, short events)
++/* Become able to mount. Without privileges that takes a user namespace. */
++static int become_mounter(void)
 +{
-+	long long end = now_ms() + OP_TIMEOUT_MS;
-+	struct pollfd pfd = { .fd = fd, .events = events };
++	uid_t uid = getuid();
++	gid_t gid = getgid();
++	char map[64];
 +
-+	while (now_ms() < end) {
-+		if (!poll(&pfd, 1, 0))
-+			return 0;
-+		usleep(1000);
-+	}
-+	return -1;
++	if (!geteuid())
++		return unshare(CLONE_NEWNS);
++
++	if (unshare(CLONE_NEWUSER | CLONE_NEWNS))
++		return -1;
++	snprintf(map, sizeof(map), "0 %d 1", uid);
++	if (write_file("/proc/self/uid_map", map))
++		return -1;
++	write_file("/proc/self/setgroups", "deny");
++	snprintf(map, sizeof(map), "0 %d 1", gid);
++	return write_file("/proc/self/gid_map", map);
 +}
 +
-+FIXTURE(users)
++FIXTURE(fuse)
 +{
-+	/* The pipe by name so we can get our own files for it */
++	struct fuse_stall fs;
++	bool mounted;
 +	char rd_path[64], wr_path[64];
 +	int rd, wr;
-+	/* The holder's source or sink and the far end of it */
-+	int src, peer;
++	/* Opened before anything stalls as open() waits for reads to finish. */
++	int file;
 +	pid_t holder;
 +};
 +
-+FIXTURE_VARIANT(users)
++FIXTURE_VARIANT(fuse)
 +{
 +	enum holder_kind kind;
++	unsigned int stall;
++	/* The holder takes data out of the pipe. */
 +	bool drains;
-+	/*
-+	 * The holder has all the space in the pipe reserved whatever it
-+	 * requests. The others request a page which leaves most of the pipe to
-+	 * the other tasks.
-+	 */
-+	bool whole_pipe;
 +};
 +
-+FIXTURE_VARIANT_ADD(users, splice_from_socket)
++FIXTURE_VARIANT_ADD(fuse, splice_from_file)
 +{
-+	.kind = HOLDER_SPLICE_FROM_SOCKET,
-+	.whole_pipe = true,
++	.kind = HOLDER_SPLICE_FROM_FILE,
++	.stall = FUSE_STALL_READ,
 +};
 +
-+FIXTURE_VARIANT_ADD(users, sendfile_from_socket)
++FIXTURE_VARIANT_ADD(fuse, splice_to_file)
 +{
-+	.kind = HOLDER_SENDFILE_FROM_SOCKET,
-+	.whole_pipe = true,
-+};
-+
-+FIXTURE_VARIANT_ADD(users, splice_from_dgram)
-+{
-+	.kind = HOLDER_SPLICE_FROM_DGRAM,
-+};
-+
-+FIXTURE_VARIANT_ADD(users, splice_from_tty)
-+{
-+	.kind = HOLDER_SPLICE_FROM_TTY,
-+};
-+
-+FIXTURE_VARIANT_ADD(users, splice_to_socket)
-+{
-+	.kind = HOLDER_SPLICE_TO_SOCKET,
++	.kind = HOLDER_SPLICE_TO_FILE,
++	.stall = FUSE_STALL_WRITE,
 +	.drains = true,
 +};
 +
-+FIXTURE_VARIANT_ADD(users, splice_to_tty)
++FIXTURE_VARIANT_ADD(fuse, read_into_mapping)
 +{
-+	.kind = HOLDER_SPLICE_TO_TTY,
++	.kind = HOLDER_READ_INTO_MAPPING,
++	.stall = FUSE_STALL_READ,
 +	.drains = true,
 +};
 +
-+FIXTURE_SETUP(users)
++FIXTURE_VARIANT_ADD(fuse, write_from_mapping)
 +{
-+	int sv[2], ready[2], master, slave, pfd[2];
-+	char page[page_size];
++	.kind = HOLDER_WRITE_FROM_MAPPING,
++	.stall = FUSE_STALL_READ,
++};
++
++FIXTURE_SETUP(fuse)
++{
++	int ready[2], pfd[2];
++	char page[CHUNK];
 +
 +	signal(SIGPIPE, SIG_IGN);
-+	/* Use an anonymous pipe as its files can do RWF_NOWAIT. */
++	if (become_mounter())
++		SKIP(return, "can't get a mount namespace");
++	/* Keep the mount to ourselves. */
++	mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL);
++	if (fuse_stall_mount(&self->fs, variant->stall))
++		SKIP(return, "can't mount a FUSE filesystem");
++	self->mounted = true;
++	self->file = open(self->fs.file, O_RDONLY);
++	ASSERT_GE(self->file, 0);
++
 +	ASSERT_EQ(pipe2(pfd, O_NONBLOCK), 0);
 +	self->rd = pfd[0];
 +	self->wr = pfd[1];
 +	snprintf(self->rd_path, sizeof(self->rd_path), "/proc/self/fd/%d", self->rd);
 +	snprintf(self->wr_path, sizeof(self->wr_path), "/proc/self/fd/%d", self->wr);
-+	if (access(self->rd_path, F_OK))
-+		SKIP(return, "no /proc");
 +	ASSERT_EQ(pipe(ready), 0);
 +
-+	switch (variant->kind) {
-+	case HOLDER_SPLICE_FROM_SOCKET:
-+	case HOLDER_SENDFILE_FROM_SOCKET:
-+	case HOLDER_SPLICE_TO_SOCKET:
-+		ASSERT_EQ(socketpair(AF_UNIX, SOCK_STREAM, 0, sv), 0);
-+		break;
-+	case HOLDER_SPLICE_FROM_DGRAM:
-+		ASSERT_EQ(socketpair(AF_UNIX, SOCK_DGRAM, 0, sv), 0);
-+		break;
-+	case HOLDER_SPLICE_FROM_TTY:
-+	case HOLDER_SPLICE_TO_TTY:
-+		ASSERT_EQ(openpty(&master, &slave, NULL, NULL, NULL), 0);
-+		sv[0] = slave;
-+		sv[1] = master;
-+		break;
-+	}
-+	self->peer = sv[1];
-+
 +	if (variant->drains) {
-+		/* Something to drain and a sink that doesn't take it. */
 +		memset(page, 'd', sizeof(page));
 +		ASSERT_EQ(write(self->wr, page, sizeof(page)), sizeof(page));
-+		fill_fd(sv[0]);
 +	}
 +
 +	self->holder = fork();
 +	ASSERT_GE(self->holder, 0);
 +	if (!self->holder) {
-+		size_t len = variant->drains ? 16 * page_size : page_size;
++		int in, out, file;
 +		ssize_t n = -1;
-+		int in, out;
++		char *map;
 +
-+		/* We open our own files so the test's flags don't apply. */
++		/* Open our own blocking files for the pipe. */
 +		in = open(self->rd_path, O_RDONLY);
 +		out = open(self->wr_path, O_WRONLY);
-+		if (in < 0 || out < 0)
++		file = open(self->fs.file, O_RDWR);
++		if (in < 0 || out < 0 || file < 0)
 +			_exit(1);
 +		close(self->rd);
 +		close(self->wr);
-+		close(sv[1]);
 +		close(ready[0]);
++		map = mmap(NULL, CHUNK, PROT_READ | PROT_WRITE, MAP_SHARED, file, 0);
++		if (map == MAP_FAILED)
++			_exit(1);
 +		if (write(ready[1], "r", 1) != 1)
 +			_exit(1);
++
 +		switch (variant->kind) {
-+		case HOLDER_SPLICE_FROM_SOCKET:
-+		case HOLDER_SPLICE_FROM_DGRAM:
-+		case HOLDER_SPLICE_FROM_TTY:
++		case HOLDER_SPLICE_FROM_FILE:
 +			close(in);
-+			n = splice(sv[0], NULL, out, NULL, len, 0);
++			n = splice(file, NULL, out, NULL, CHUNK, 0);
 +			break;
-+		case HOLDER_SENDFILE_FROM_SOCKET:
-+			close(in);
-+			n = sendfile(out, sv[0], NULL, len);
-+			break;
-+		case HOLDER_SPLICE_TO_SOCKET:
-+		case HOLDER_SPLICE_TO_TTY:
++		case HOLDER_SPLICE_TO_FILE:
 +			close(out);
-+			n = splice(in, NULL, sv[0], NULL, len, 0);
++			n = splice(in, NULL, file, NULL, CHUNK, 0);
++			break;
++		case HOLDER_READ_INTO_MAPPING:
++			close(out);
++			n = read(in, map, CHUNK);
++			break;
++		case HOLDER_WRITE_FROM_MAPPING:
++			close(in);
++			n = write(out, map, CHUNK);
 +			break;
 +		}
-+		if (n < 0)
-+			_exit(errno == EPIPE ? 3 : 4);
-+		_exit(0);
++		_exit(n == CHUNK ? 0 : 2);
 +	}
 +	close(ready[1]);
-+	self->src = sv[0];
 +	ASSERT_EQ(wait_parked(self->holder, ready[0]), 0);
 +	close(ready[0]);
 +}
 +
-+FIXTURE_TEARDOWN(users)
++FIXTURE_TEARDOWN(fuse)
 +{
++	if (!self->mounted)
++		return;
++	/* The holder can't be killed before the server has answered. */
++	fuse_stall_release(&self->fs, 1);
 +	kill(self->holder, SIGKILL);
 +	waitpid(self->holder, NULL, 0);
++	close(self->file);
++	fuse_stall_umount(&self->fs);
 +	close(self->rd);
 +	close(self->wr);
-+	close(self->src);
-+	close(self->peer);
 +}
 +
 +/*
 + * Run @op in a child. Returns its exit status, or -1 if it didn't come back
-+ * in time. Then the holder is killed first so the child isn't stuck anymore.
++ * in time.
 + */
-+static int run_op(pid_t holder, int (*op)(void *), void *arg)
++static int run_op(int (*op)(void *), void *arg)
 +{
 +	long long end = now_ms() + OP_TIMEOUT_MS;
 +	int status;
@@ -435,17 +750,14 @@ index 000000000000..0912040b31e4
 +			return WIFEXITED(status) ? WEXITSTATUS(status) : -3;
 +		usleep(1000);
 +	}
-+	kill(holder, SIGKILL);
++	/* It is stuck behind the holder and goes away with it. */
 +	kill(pid, SIGKILL);
-+	waitpid(pid, NULL, 0);
 +	return -1;
 +}
 +
 +struct op_arg {
 +	const char *rd_path, *wr_path;
 +	int rd, wr;
-+	/* The holder has all the space so a writer is told to retry. */
-+	bool no_room;
 +};
 +
 +static int op_close(void *p)
@@ -453,27 +765,10 @@ index 000000000000..0912040b31e4
 +	struct op_arg *arg = p;
 +	int fd;
 +
-+	/* Open our own file so the close runs ->release(). */
 +	fd = open(arg->rd_path, O_RDWR | O_NONBLOCK);
 +	if (fd < 0)
 +		return 1;
 +	return close(fd) ? 2 : 0;
-+}
-+
-+static int op_open(void *p)
-+{
-+	struct op_arg *arg = p;
-+	int fd;
-+
-+	fd = open(arg->rd_path, O_RDONLY | O_NONBLOCK);
-+	if (fd < 0)
-+		return 1;
-+	close(fd);
-+	fd = open(arg->wr_path, O_WRONLY | O_NONBLOCK);
-+	if (fd < 0)
-+		return 2;
-+	close(fd);
-+	return 0;
 +}
 +
 +static int op_read_nonblock(void *p)
@@ -481,24 +776,8 @@ index 000000000000..0912040b31e4
 +	struct op_arg *arg = p;
 +	char c;
 +
-+	/*
-+	 * There is nothing to read as the pipe is empty or what is in it is
-+	 * being spliced.
-+	 */
++	/* The pipe is empty or the holder is working on what is in it. */
 +	if (read(arg->rd, &c, 1) != -1 || errno != EAGAIN)
-+		return 1;
-+	return 0;
-+}
-+
-+static int op_read_nowait(void *p)
-+{
-+	struct op_arg *arg = p;
-+	struct iovec iov;
-+	char c;
-+
-+	iov.iov_base = &c;
-+	iov.iov_len = 1;
-+	if (preadv2(arg->rd, &iov, 1, -1, RWF_NOWAIT) != -1 || errno != EAGAIN)
 +		return 1;
 +	return 0;
 +}
@@ -506,1953 +785,1601 @@ index 000000000000..0912040b31e4
 +static int op_write(void *p)
 +{
 +	struct op_arg *arg = p;
-+	ssize_t n = write(arg->wr, "w", 1);
 +
-+	if (arg->no_room)
-+		return n == -1 && errno == EAGAIN ? 0 : 1;
-+	return n == 1 ? 0 : 1;
-+}
-+
-+static int op_write_nowait(void *p)
-+{
-+	struct op_arg *arg = p;
-+	struct iovec iov;
-+	ssize_t n;
-+
-+	iov.iov_base = "w";
-+	iov.iov_len = 1;
-+	n = pwritev2(arg->wr, &iov, 1, -1, RWF_NOWAIT);
-+	if (arg->no_room)
-+		return n == -1 && errno == EAGAIN ? 0 : 1;
-+	return n == 1 ? 0 : 1;
++	return write(arg->wr, "w", 1) == 1 ? 0 : 1;
 +}
 +
 +static int op_poll(void *p)
 +{
 +	struct op_arg *arg = p;
-+	struct pollfd pfd = { .fd = arg->rd, .events = POLLIN };
++	struct pollfd pfd = { .fd = arg->wr, .events = POLLOUT };
 +
-+	/* The pipe isn't readable and the writers are still there. */
-+	if (poll(&pfd, 1, 0) != 0)
-+		return 1;
-+	pfd.fd = arg->wr;
-+	pfd.events = POLLOUT;
-+	if (arg->no_room)
-+		return poll(&pfd, 1, 0) ? 2 : 0;
 +	if (poll(&pfd, 1, 0) != 1 || !(pfd.revents & POLLOUT))
-+		return 2;
++		return 1;
 +	return 0;
 +}
 +
-+#define USERS_TEST(name)						\
-+TEST_F(users, name)							\
++#define FUSE_TEST(name)							\
++TEST_F(fuse, name)							\
 +{									\
 +	struct op_arg arg = {						\
 +		.rd_path = self->rd_path, .wr_path = self->wr_path,	\
 +		.rd = self->rd, .wr = self->wr,				\
-+		.no_room = variant->whole_pipe,				\
 +	};								\
 +									\
-+	ASSERT_EQ(run_op(self->holder, op_##name, &arg), 0);		\
++	if (!self->mounted)						\
++		SKIP(return, "no FUSE mount");				\
++	ASSERT_EQ(run_op(op_##name, &arg), 0);				\
 +}
 +
-+USERS_TEST(close)
-+USERS_TEST(open)
-+USERS_TEST(read_nonblock)
-+USERS_TEST(read_nowait)
-+USERS_TEST(write)
-+USERS_TEST(write_nowait)
-+USERS_TEST(poll)
++FUSE_TEST(close)
++FUSE_TEST(read_nonblock)
++FUSE_TEST(write)
++FUSE_TEST(poll)
 +
-+static int op_read_block(void *p)
++/* Once the server answers the holder finishes and the data is right. */
++TEST_F(fuse, completes)
 +{
-+	struct op_arg *arg = p;
-+	char c;
++	struct pollfd pfd = { .fd = self->rd, .events = POLLIN };
++	unsigned char in[CHUNK];
++	int status, avail, i;
 +
-+	fcntl(arg->rd, F_SETFL, fcntl(arg->rd, F_GETFL) & ~O_NONBLOCK);
-+	return read(arg->rd, &c, 1) == 1 && c == 'w' ? 0 : 1;
-+}
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
 +
-+/* What others write while a splice waits for its source can be read. */
-+TEST_F(users, data_passes)
-+{
-+	struct op_arg arg = {
-+		.rd_path = self->rd_path, .wr_path = self->wr_path,
-+		.rd = self->rd, .wr = self->wr,
-+	};
++	fuse_stall_release(&self->fs, 1);
++	ASSERT_EQ(waitpid(self->holder, &status, 0), self->holder);
++	ASSERT_TRUE(WIFEXITED(status));
++	ASSERT_EQ(WEXITSTATUS(status), 0);
 +
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+	if (variant->whole_pipe)
-+		SKIP(return, "the splice has all the room");
-+
-+	ASSERT_EQ(run_op(self->holder, op_write, &arg), 0);
-+	ASSERT_EQ(run_op(self->holder, op_read_block, &arg), 0);
-+}
-+
-+/* The splice goes on once its source or sink does and nothing is lost. */
-+TEST_F(users, resumes)
-+{
-+	char buf[8192];
-+	size_t got = 0;
-+	ssize_t n;
-+	int status;
-+
-+	if (!variant->drains) {
-+		ASSERT_EQ(write(self->peer, "resume\n", 7), 7);
-+		ASSERT_EQ(waitpid(self->holder, &status, 0), self->holder);
-+		fcntl(self->rd, F_SETFL, fcntl(self->rd, F_GETFL) & ~O_NONBLOCK);
-+		ASSERT_EQ(read(self->rd, buf, sizeof(buf)), 7);
-+		ASSERT_EQ(memcmp(buf, "resume\n", 7), 0);
++	ASSERT_EQ(ioctl(self->rd, FIONREAD, &avail), 0);
++	if (variant->drains) {
++		ASSERT_EQ(avail, 0);
 +		return;
 +	}
 +
-+	/* Drain the sink until the page that was in the pipe came through. */
-+	fcntl(self->peer, F_SETFL, fcntl(self->peer, F_GETFL) & ~O_NONBLOCK);
-+	while (got < page_size) {
-+		size_t i;
-+
-+		n = read(self->peer, buf, sizeof(buf));
-+		ASSERT_GT(n, 0);
-+		for (i = 0; i < (size_t)n; i++)
-+			got += buf[i] == 'd';
++	/* The start of the file went into the pipe. */
++	ASSERT_EQ(avail, CHUNK);
++	ASSERT_EQ(poll(&pfd, 1, OP_TIMEOUT_MS), 1);
++	ASSERT_EQ(read(self->rd, in, sizeof(in)), sizeof(in));
++	for (i = 0; i < CHUNK; i++) {
++		if (in[i] != fuse_stall_byte(i))
++			break;
 +	}
-+	ASSERT_EQ(got, page_size);
-+	ASSERT_EQ(waitpid(self->holder, &status, 0), self->holder);
++	ASSERT_EQ(i, CHUNK);
 +}
 +
-+static int op_fill(void *p)
-+{
-+	struct op_arg *arg = p;
-+	char buf[page_size];
-+
-+	memset(buf, 'x', sizeof(buf));
-+	while (write(arg->wr, buf, sizeof(buf)) > 0)
-+		;
-+	return errno == EAGAIN ? 0 : 1;
-+}
++enum fault_op {
++	FAULT_WRITEV,
++	FAULT_VMSPLICE,
++};
 +
 +/*
-+ * Another task fills the pipe while the splice waits for its source. What the
-+ * source returns then goes in behind the rest and nothing of it is lost because
-+ * the space for it was reserved.
++ * Start a task that puts a page of 'a' and then the second page of the file
++ * into the pipe @wr with one call. The server stalls the read of that page.
++ * With @head it writes that many 'h' first. Returns once the task sleeps.
 + */
-+TEST_F(users, room_made_later)
++static pid_t start_fault_writer(struct __test_metadata *_metadata, int file,
++				int rd, int wr, enum fault_op op, size_t head)
 +{
-+	struct op_arg arg = {
-+		.rd_path = self->rd_path, .wr_path = self->wr_path,
-+		.rd = self->rd, .wr = self->wr,
-+	};
-+	struct pollfd pfd = { .fd = self->rd, .events = POLLIN };
-+	size_t total, got = 0, i, nx = 0;
-+	int filled, status;
-+	char *data;
-+	ssize_t n;
++	pid_t pid;
 +
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+	if (variant->whole_pipe)
-+		SKIP(return, "the splice has all the room");
-+
-+	ASSERT_EQ(run_op(self->holder, op_fill, &arg), 0);
-+	ASSERT_EQ(ioctl(self->rd, FIONREAD, &filled), 0);
-+	ASSERT_GT(filled, 0);
-+	ASSERT_LT(filled, fcntl(self->wr, F_GETPIPE_SZ));
-+	ASSERT_EQ(write(self->peer, "resume\n", 7), 7);
-+	/*
-+	 * This isn't needed. It only makes it likely that the splice finds
-+	 * no space.
-+	 */
-+	usleep(100 * 1000);
-+
-+	total = filled + 7;
-+	data = malloc(total);
-+	ASSERT_NE(data, NULL);
-+	while (got < total) {
-+		ASSERT_EQ(poll(&pfd, 1, OP_TIMEOUT_MS), 1);
-+		n = read(self->rd, data + got, total - got);
-+		ASSERT_GT(n, 0);
-+		got += n;
-+	}
-+	for (i = 0; i < (size_t)filled; i++)
-+		nx += data[i] == 'x';
-+	ASSERT_EQ(nx, filled);
-+	ASSERT_EQ(memcmp(data + filled, "resume\n", 7), 0);
-+	free(data);
-+
-+	ASSERT_EQ(waitpid(self->holder, &status, 0), self->holder);
-+	ASSERT_TRUE(WIFEXITED(status));
-+	ASSERT_EQ(WEXITSTATUS(status), 0);
-+}
-+
-+/*
-+ * The same but the last reader goes away instead. The splice has its space.
-+ * What it reads is in the pipe for a reader that comes later.
-+ */
-+TEST_F(users, room_never_made)
-+{
-+	struct op_arg arg = {
-+		.rd_path = self->rd_path, .wr_path = self->wr_path,
-+		.rd = self->rd, .wr = self->wr,
-+	};
-+	int filled, status, fd, i;
-+	char buf[page_size];
-+
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+
-+	ASSERT_EQ(run_op(self->holder, op_fill, &arg), 0);
-+	ASSERT_EQ(ioctl(self->rd, FIONREAD, &filled), 0);
-+	ASSERT_EQ(write(self->peer, "resume\n", 7), 7);
-+	usleep(100 * 1000);
-+
-+	close(self->rd);
-+	self->rd = -1;
-+	status = wait_exit(self->holder);
-+	ASSERT_EQ(status, 0);
-+	fd = open(self->wr_path, O_RDONLY | O_NONBLOCK);
-+	ASSERT_GE(fd, 0);
-+	for (i = 0; i < filled; i += sizeof(buf)) {
-+		ASSERT_EQ(read(fd, buf, sizeof(buf)), sizeof(buf));
-+		ASSERT_EQ(buf[0], 'x');
-+	}
-+	ASSERT_EQ(read(fd, buf, sizeof(buf)), 7);
-+	ASSERT_EQ(memcmp(buf, "resume\n", 7), 0);
-+	close(fd);
-+}
-+
-+/*
-+ * The last reader of the pipe goes away while a splice waits for its source.
-+ * Nothing waits for the splice. The close returns and the splice goes on
-+ * waiting, like a read() of the source would. What it reads then can't be put
-+ * back so it goes into the space that was reserved for it and a reader that
-+ * comes later finds it. The next splice is told that the pipe has no readers.
-+ */
-+TEST_F(users, reader_gone)
-+{
-+	char buf[16];
-+	int status, fd;
-+
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+
-+	close(self->rd);
-+	self->rd = -1;
-+	usleep(100 * 1000);
-+	ASSERT_EQ(waitpid(self->holder, &status, WNOHANG), 0);
-+	ASSERT_EQ(task_state(self->holder), 'S');
-+
-+	ASSERT_EQ(write(self->peer, "resume\n", 7), 7);
-+	ASSERT_EQ(waitpid(self->holder, &status, 0), self->holder);
-+	ASSERT_TRUE(WIFEXITED(status));
-+
-+	ASSERT_EQ(WEXITSTATUS(status), 0);
-+
-+	ASSERT_EQ(splice(self->src, NULL, self->wr, NULL, page_size, SPLICE_F_NONBLOCK), -1);
-+	ASSERT_EQ(errno, EPIPE);
-+
-+	fd = open(self->wr_path, O_RDONLY | O_NONBLOCK);
-+	ASSERT_GE(fd, 0);
-+	ASSERT_EQ(read(fd, buf, sizeof(buf)), 7);
-+	ASSERT_EQ(memcmp(buf, "resume\n", 7), 0);
-+	close(fd);
-+}
-+
-+/* Make the pipe at @p a page big through our own file that blocks. */
-+static int op_shrink(void *p)
-+{
-+	const char *path = p;
-+	int fd = open(path, O_WRONLY);
-+
-+	if (fd < 0)
-+		return 2;
-+	return fcntl(fd, F_SETPIPE_SZ, page_size) == page_size ? 0 : 1;
-+}
-+
-+/* The same through a file that doesn't block so it must not wait. */
-+static int op_shrink_nonblock(void *p)
-+{
-+	int *fd = p;
-+
-+	if (fcntl(*fd, F_SETPIPE_SZ, page_size) != -1 || errno != EBUSY)
-+		return 1;
-+	return 0;
-+}
-+
-+/* Map memory that a task and its children share for those counts. */
-+static int *shared_counts(void)
-+{
-+	int *counts = mmap(NULL, page_size, PROT_READ | PROT_WRITE,
-+			   MAP_SHARED | MAP_ANONYMOUS, -1, 0);
-+
-+	return counts == MAP_FAILED ? NULL : counts;
-+}
-+
-+/*
-+ * Make the pipe at @path a page big in a child that has a handler for SIGUSR1
-+ * which counts in @count. It exits with 0 if the pipe ends up a page big.
-+ */
-+static pid_t start_shrinker(const char *path, int sa_flags, int *count)
-+{
-+	struct sigaction sa = { .sa_handler = count_signal, .sa_flags = sa_flags };
-+	pid_t pid = fork();
-+
-+	if (pid)
-+		return pid;
-+	nr_signals = count;
-+	if (sigaction(SIGUSR1, &sa, NULL))
-+		_exit(3);
-+	_exit(op_shrink((void *)path));
-+}
-+
-+/*
-+ * The buffers that a splice is writing out are still in the pipe. Making the
-+ * pipe smaller than what is in it waits for them if they are all that is in
-+ * the way, the way it used to wait for the pipe lock but signals are taken
-+ * in the meantime. A task that doesn't block is told that the pipe is busy
-+ * instead. Making it bigger doesn't wait for anything.
-+ */
-+TEST_F(users, resize)
-+{
-+	char page[page_size], buf[2 * page_size];
-+	int size, i, *counts;
-+	pid_t pid, pids[2];
-+	size_t got = 0;
-+	ssize_t n;
-+
-+	if (!variant->drains)
-+		SKIP(return, "only for a splice that writes the pipe out");
-+
-+	size = fcntl(self->wr, F_GETPIPE_SZ);
-+	ASSERT_GT(size, 0);
-+	ASSERT_EQ(fcntl(self->wr, F_SETPIPE_SZ, 2 * size), 2 * size);
-+
-+	/* We add a second buffer behind the one that is on its way out. */
-+	memset(page, 'd', sizeof(page));
-+	ASSERT_EQ(write(self->wr, page, sizeof(page)), sizeof(page));
-+
-+	ASSERT_EQ(run_op(self->holder, op_shrink_nonblock, &self->wr), 0);
-+
++	/* Nothing of the file may be in memory so the server gets a request. */
++	posix_fadvise(file, 0, 0, POSIX_FADV_DONTNEED);
 +	pid = fork();
 +	ASSERT_GE(pid, 0);
-+	if (!pid)
-+		_exit(op_shrink(self->wr_path));
-+	ASSERT_EQ(wait_asleep(pid), 0);
-+	ASSERT_EQ(kill(pid, SIGKILL), 0);
-+	ASSERT_EQ(wait_exit(pid), -2);
-+
-+	/* Two that wait, a handler without SA_RESTART and one with it. */
-+	counts = shared_counts();
-+	ASSERT_NE(counts, NULL);
-+	for (i = 0; i < 2; i++) {
-+		pids[i] = start_shrinker(self->wr_path, i ? SA_RESTART : 0,
-+					 &counts[i]);
-+		ASSERT_GT(pids[i], 0);
-+		ASSERT_EQ(signal_waiter(pids[i], &counts[i]), 0);
-+	}
-+
-+	/*
-+	 * The sink takes the page that was in the pipe when the splice
-+	 * started, the splice returns and the pipe can shrink to the
-+	 * other one.
-+	 */
-+	fcntl(self->peer, F_SETFL, fcntl(self->peer, F_GETFL) & ~O_NONBLOCK);
-+	while (got < sizeof(page)) {
-+		size_t j;
-+
-+		n = read(self->peer, buf, sizeof(buf));
-+		ASSERT_GT(n, 0);
-+		for (j = 0; j < (size_t)n; j++)
-+			got += buf[j] == 'd';
-+	}
-+	for (i = 0; i < 2; i++) {
-+		ASSERT_EQ(wait_exit(pids[i]), 0);
-+		ASSERT_EQ(counts[i], 1);
-+	}
-+	ASSERT_EQ(fcntl(self->wr, F_GETPIPE_SZ), page_size);
-+}
-+
-+static void on_signal(int sig)
-+{
-+}
-+
-+/* Have SIGUSR1 interrupt system calls instead of killing or restarting. */
-+static void catch_sigusr1(void)
-+{
-+	struct sigaction sa = { .sa_handler = on_signal };
-+
-+	sigaction(SIGUSR1, &sa, NULL);
-+}
-+
-+/* How a splicer or a writer that we started ended */
-+enum {
-+	EXIT_OK,
-+	EXIT_FAIL = 2,
-+	EXIT_EPIPE,
-+	EXIT_OTHER,
-+	EXIT_EINTR,
-+	EXIT_EAGAIN,
-+};
-+
-+static int exit_code(ssize_t n)
-+{
-+	if (n > 0)
-+		return EXIT_OK;
-+	if (n == 0)
-+		return EXIT_FAIL;
-+	switch (errno) {
-+	case EPIPE:
-+		return EXIT_EPIPE;
-+	case EINTR:
-+		return EXIT_EINTR;
-+	case EAGAIN:
-+		return EXIT_EAGAIN;
-+	}
-+	return EXIT_OTHER;
-+}
-+
-+/* Our own splice into our own pipe */
-+struct splicer {
-+	int rd, wr;		/* the pipe, O_NONBLOCK */
-+	char wr_path[64];
-+	int src, peer;		/* what it reads from and the far end of that */
-+	pid_t pid;
-+};
-+
-+static int splicer_pipe(struct splicer *sp)
-+{
-+	int p[2];
-+
-+	if (pipe2(p, O_NONBLOCK))
-+		return -1;
-+	sp->rd = p[0];
-+	sp->wr = p[1];
-+	snprintf(sp->wr_path, sizeof(sp->wr_path), "/proc/self/fd/%d", sp->wr);
-+	return 0;
-+}
-+
-+/*
-+ * Start a task that splices up to @len bytes from a new source of @kind into
-+ * the pipe of @sp, through its own file. With @parks wait until it sleeps.
-+ * sendfile() has no flags so it doesn't block if its file doesn't.
-+ */
-+static int start_splicer(enum holder_kind kind, struct splicer *sp, size_t len,
-+			 unsigned int flags, bool parks)
-+{
-+	bool is_sendfile = kind == HOLDER_SENDFILE_FROM_SOCKET;
-+	int type = kind == HOLDER_SPLICE_FROM_DGRAM ? SOCK_DGRAM : SOCK_STREAM;
-+	int sv[2], master, slave;
-+
-+	if (kind == HOLDER_SPLICE_FROM_TTY) {
-+		if (openpty(&master, &slave, NULL, NULL, NULL))
-+			return -1;
-+		sv[0] = slave;
-+		sv[1] = master;
-+	} else if (socketpair(AF_UNIX, type, 0, sv)) {
-+		return -1;
-+	}
-+	sp->src = sv[0];
-+	sp->peer = sv[1];
-+
-+	sp->pid = fork();
-+	if (sp->pid < 0)
-+		return -1;
-+	if (!sp->pid) {
-+		int out = open(sp->wr_path, O_WRONLY);
-+
-+		if (out < 0)
-+			_exit(EXIT_OTHER);
-+		catch_sigusr1();
-+		close(sp->rd);
-+		close(sp->wr);
-+		close(sp->peer);
-+		if (!is_sendfile)
-+			_exit(exit_code(splice(sp->src, NULL, out, NULL, len, flags)));
-+		if (flags & SPLICE_F_NONBLOCK)
-+			fcntl(out, F_SETFL, O_NONBLOCK);
-+		_exit(exit_code(sendfile(out, sp->src, NULL, len)));
-+	}
-+	return parks ? wait_asleep(sp->pid) : 0;
-+}
-+
-+/* Start a task that writes a byte to the pipe at @path and waits for space. */
-+static pid_t start_writer(const char *path)
-+{
-+	pid_t pid = fork();
-+
 +	if (!pid) {
-+		int fd = open(path, O_WRONLY);
++		struct iovec iov[2];
++		char *map, *first;
++		ssize_t n = -1;
 +
-+		if (fd < 0)
-+			_exit(EXIT_OTHER);
-+		catch_sigusr1();
-+		_exit(exit_code(write(fd, "w", 1)));
++		/* SIGPIPE kills us so the parent sees it. */
++		signal(SIGPIPE, SIG_DFL);
++		close(rd);
++		map = mmap(NULL, 2 * CHUNK, PROT_READ, MAP_SHARED, file, 0);
++		first = mmap(NULL, 2 * CHUNK, PROT_READ | PROT_WRITE,
++			     MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++		if (map == MAP_FAILED || first == MAP_FAILED)
++			_exit(1);
++		memset(first, 'h', head);
++		memset(first + head, 'a', CHUNK);
++		iov[0].iov_base = first;
++		iov[0].iov_len = head + CHUNK;
++		iov[1].iov_base = map + CHUNK;
++		iov[1].iov_len = CHUNK;
++		switch (op) {
++		case FAULT_WRITEV:
++			n = writev(wr, iov, 2);
++			break;
++		case FAULT_VMSPLICE:
++			iov[0].iov_base = first + head;
++			iov[0].iov_len = CHUNK;
++			n = vmsplice(wr, iov, 2, 0);
++			break;
++		}
++		if (n < 0 && errno == EAGAIN)
++			_exit(3);
++		_exit(n == (ssize_t)(iov[0].iov_len + CHUNK) ? 0 : 2);
 +	}
++	ASSERT_EQ(wait_asleep(pid), 0);
 +	return pid;
 +}
 +
-+/* Write pages to the non-blocking @fd until it is full. Returns how many. */
-+static int fill_pages(int fd)
++/* Is what follows @skip bytes in @in the page of 'a' and the file's page? */
++static bool fault_data_ok(const unsigned char *in, size_t skip)
 +{
-+	char page[page_size];
-+	int nr = 0;
++	size_t i;
 +
-+	memset(page, 'x', sizeof(page));
-+	while (write(fd, page, sizeof(page)) == sizeof(page))
-+		nr++;
-+	return errno == EAGAIN ? nr : -1;
-+}
-+
-+/* Take what is queued at the source of @sp. Returns how much it was. */
-+static ssize_t source_data(struct splicer *sp, char *buf, size_t len)
-+{
-+	fcntl(sp->src, F_SETFL, fcntl(sp->src, F_GETFL) | O_NONBLOCK);
-+	return read(sp->src, buf, len);
-+}
-+
-+static void stop_splicer(struct splicer *sp)
-+{
-+	if (sp->pid > 0) {
-+		kill(sp->pid, SIGKILL);
-+		waitpid(sp->pid, NULL, 0);
++	for (i = 0; i < CHUNK; i++) {
++		if (in[skip + i] != 'a')
++			return false;
++		if (in[skip + CHUNK + i] != fuse_stall_byte(CHUNK + i))
++			return false;
 +	}
-+	close(sp->src);
-+	close(sp->peer);
++	return true;
 +}
 +
 +/*
-+ * The space that a splice has reserved for what it reads is taken as far as
-+ * writers are concerned. Here it requests as much as the pipe holds. A writer
-+ * that doesn't block is told to retry, poll() doesn't call the pipe writable,
-+ * and a writer that blocks sleeps like for any full pipe until the splice is
-+ * done. Its data comes first then.
++ * Test that a write() that there is space for goes into the pipe in one piece
++ * even if its memory needs a page fault in the middle. Until all of it is
++ * there we don't see any of it and what we write in the meantime comes first.
 + */
-+TEST_F(users, reserved_room)
++TEST_F(fuse, write_fault_one_piece)
 +{
-+	struct iovec iov = { .iov_base = "w", .iov_len = 1 };
-+	struct pollfd pfd = { .events = POLLOUT | POLLIN };
-+	struct splicer sp = {};
-+	int size, avail = -1;
-+	char buf[16];
-+	pid_t pid;
-+
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+
-+	ASSERT_EQ(splicer_pipe(&sp), 0);
-+	size = fcntl(sp.wr, F_GETPIPE_SZ);
-+	ASSERT_GT(size, 0);
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, 0, true), 0);
-+
-+	ASSERT_EQ(write(sp.wr, "w", 1), -1);
-+	ASSERT_EQ(errno, EAGAIN);
-+	ASSERT_EQ(pwritev2(sp.wr, &iov, 1, -1, RWF_NOWAIT), -1);
-+	ASSERT_EQ(errno, EAGAIN);
-+	pfd.fd = sp.wr;
-+	ASSERT_EQ(poll(&pfd, 1, 0), 0);
-+	pfd.fd = sp.rd;
-+	ASSERT_EQ(poll(&pfd, 1, 0), 0);
-+	ASSERT_EQ(ioctl(sp.rd, FIONREAD, &avail), 0);
-+	ASSERT_EQ(avail, 0);
-+	ASSERT_EQ(fcntl(sp.wr, F_GETPIPE_SZ), size);
-+
-+	/* A signal gets a writer that blocks out of there. */
-+	pid = start_writer(sp.wr_path);
-+	ASSERT_GT(pid, 0);
-+	ASSERT_EQ(wait_asleep(pid), 0);
-+	ASSERT_EQ(task_state(pid), 'S');
-+	ASSERT_EQ(kill(pid, SIGUSR1), 0);
-+	ASSERT_EQ(wait_exit(pid), EXIT_EINTR);
-+
-+	pid = start_writer(sp.wr_path);
-+	ASSERT_GT(pid, 0);
-+	ASSERT_EQ(wait_asleep(pid), 0);
-+	ASSERT_EQ(write(sp.peer, "resume\n", 7), 7);
-+	ASSERT_EQ(wait_exit(sp.pid), EXIT_OK);
-+	sp.pid = 0;
-+	ASSERT_EQ(wait_exit(pid), EXIT_OK);
-+	ASSERT_EQ(read(sp.rd, buf, sizeof(buf)), 8);
-+	ASSERT_EQ(memcmp(buf, "resume\nw", 8), 0);
-+
-+	stop_splicer(&sp);
-+	close(sp.rd);
-+	close(sp.wr);
-+}
-+
-+/*
-+ * SPLICE_F_NONBLOCK and signals get the splice out everywhere it sleeps. It
-+ * sleeps when it waits for space, where it has read nothing yet, and in its
-+ * read. There is nothing else. The space it had reserved is free again
-+ * afterwards.
-+ */
-+TEST_F(users, reserved_splicer_leaves)
-+{
-+	struct splicer sp = {};
-+	int size, nr;
-+	char buf[16];
-+
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+
-+	ASSERT_EQ(splicer_pipe(&sp), 0);
-+	size = fcntl(sp.wr, F_GETPIPE_SZ);
-+	ASSERT_GT(size, 0);
-+	nr = size / page_size;
-+
-+	/* In its read */
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, 0, true), 0);
-+	ASSERT_EQ(kill(sp.pid, SIGUSR1), 0);
-+	ASSERT_EQ(wait_exit(sp.pid), EXIT_EINTR);
-+	sp.pid = 0;
-+	stop_splicer(&sp);
-+	ASSERT_EQ(fill_pages(sp.wr), nr);
-+
-+	/* The pipe is full so nothing is taken from the source */
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, SPLICE_F_NONBLOCK, false), 0);
-+	ASSERT_EQ(write(sp.peer, "resume\n", 7), 7);
-+	ASSERT_EQ(wait_exit(sp.pid), EXIT_EAGAIN);
-+	sp.pid = 0;
-+	ASSERT_EQ(source_data(&sp, buf, sizeof(buf)), 7);
-+	stop_splicer(&sp);
-+
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, 0, true), 0);
-+	ASSERT_EQ(write(sp.peer, "resume\n", 7), 7);
-+	usleep(100 * 1000);
-+	ASSERT_EQ(task_state(sp.pid), 'S');
-+	ASSERT_EQ(kill(sp.pid, SIGUSR1), 0);
-+	ASSERT_EQ(wait_exit(sp.pid), EXIT_EINTR);
-+	sp.pid = 0;
-+	ASSERT_EQ(source_data(&sp, buf, sizeof(buf)), 7);
-+	stop_splicer(&sp);
-+
-+	close(sp.rd);
-+	close(sp.wr);
-+}
-+
-+/*
-+ * The splice gets killed in its read. The space that it had reserved is given
-+ * back. A writer that waited for it goes on and the pipe can be filled to the
-+ * last slot.
-+ */
-+TEST_F(users, reserved_splicer_killed)
-+{
-+	struct splicer sp = {};
-+	int size, status;
-+	pid_t pid;
-+
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+
-+	ASSERT_EQ(splicer_pipe(&sp), 0);
-+	size = fcntl(sp.wr, F_GETPIPE_SZ);
-+	ASSERT_GT(size, 0);
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, 0, true), 0);
-+	pid = start_writer(sp.wr_path);
-+	ASSERT_GT(pid, 0);
-+	ASSERT_EQ(wait_asleep(pid), 0);
-+
-+	ASSERT_EQ(kill(sp.pid, SIGKILL), 0);
-+	ASSERT_EQ(waitpid(sp.pid, &status, 0), sp.pid);
-+	sp.pid = 0;
-+	ASSERT_TRUE(WIFSIGNALED(status));
-+	ASSERT_EQ(wait_exit(pid), EXIT_OK);
-+	ASSERT_EQ(fill_pages(sp.wr), size / page_size - 1);
-+
-+	stop_splicer(&sp);
-+	close(sp.rd);
-+	close(sp.wr);
-+}
-+
-+/*
-+ * Test two splices into one pipe. Each has its own space and what they read
-+ * goes in as it comes. If the first one has all the space the second one waits
-+ * for space like for any full pipe. That is always so behind a socket that
-+ * splices by itself.
-+ */
-+TEST_F(users, reserved_two_splicers)
-+{
-+	struct splicer a = {}, b = {};
-+	char buf[32];
-+	int size;
-+
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+
-+	ASSERT_EQ(splicer_pipe(&a), 0);
-+	b = a;
-+	size = fcntl(a.wr, F_GETPIPE_SZ);
-+	ASSERT_GT(size, 0);
-+
-+	if (!variant->whole_pipe) {
-+		ASSERT_EQ(start_splicer(variant->kind, &a, page_size, 0, true), 0);
-+		ASSERT_EQ(start_splicer(variant->kind, &b, page_size, 0, true), 0);
-+		ASSERT_EQ(write(b.peer, "second\n", 7), 7);
-+		ASSERT_EQ(wait_exit(b.pid), EXIT_OK);
-+		b.pid = 0;
-+		ASSERT_EQ(write(a.peer, "first\n", 6), 6);
-+		ASSERT_EQ(wait_exit(a.pid), EXIT_OK);
-+		a.pid = 0;
-+		ASSERT_EQ(read(a.rd, buf, sizeof(buf)), 13);
-+		ASSERT_EQ(memcmp(buf, "second\nfirst\n", 13), 0);
-+		stop_splicer(&a);
-+		stop_splicer(&b);
-+	}
-+
-+	/* The first one takes the whole pipe. */
-+	ASSERT_EQ(start_splicer(variant->kind, &a, size, 0, true), 0);
-+	ASSERT_EQ(start_splicer(variant->kind, &b, size, SPLICE_F_NONBLOCK, false), 0);
-+	ASSERT_EQ(wait_exit(b.pid), EXIT_EAGAIN);
-+	b.pid = 0;
-+	stop_splicer(&b);
-+	ASSERT_EQ(start_splicer(variant->kind, &b, size, 0, true), 0);
-+	ASSERT_EQ(write(b.peer, "second\n", 7), 7);
-+	usleep(100 * 1000);
-+	ASSERT_EQ(task_state(b.pid), 'S');
-+	ASSERT_EQ(write(a.peer, "first\n", 6), 6);
-+	ASSERT_EQ(wait_exit(a.pid), EXIT_OK);
-+	a.pid = 0;
-+	ASSERT_EQ(wait_exit(b.pid), EXIT_OK);
-+	b.pid = 0;
-+	ASSERT_EQ(read(a.rd, buf, sizeof(buf)), 13);
-+	ASSERT_EQ(memcmp(buf, "first\nsecond\n", 13), 0);
-+	stop_splicer(&a);
-+	stop_splicer(&b);
-+
-+	close(a.rd);
-+	close(a.wr);
-+}
-+
-+/*
-+ * A reservation doesn't take all the space while a task sleeps for it. A splice
-+ * that calls again immediately has reserved by the time the others look, and if
-+ * it took everything every time they would never get in.
-+ *
-+ * A task that sleeps for space counts for as long as it sleeps. A writer and
-+ * a splice sleep on a full pipe and two pages are read. The writer gets in
-+ * whether it or the splice is first.
-+ */
-+TEST_F(users, reserved_leaves_room_sleeper)
-+{
-+	struct splicer sp = {};
-+	char buf[2 * page_size];
-+	int size, nr;
-+	pid_t pid;
-+
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+
-+	ASSERT_EQ(splicer_pipe(&sp), 0);
-+	size = fcntl(sp.wr, F_GETPIPE_SZ);
-+	ASSERT_GT(size, 0);
-+	nr = fill_pages(sp.wr);
-+	ASSERT_GT(nr, 2);
-+
-+	pid = start_writer(sp.wr_path);
-+	ASSERT_GT(pid, 0);
-+	ASSERT_EQ(wait_asleep(pid), 0);
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, 0, true), 0);
-+
-+	ASSERT_EQ(read(sp.rd, buf, sizeof(buf)), sizeof(buf));
-+	ASSERT_EQ(wait_exit(pid), EXIT_OK);
-+	ASSERT_EQ(wait_asleep(sp.pid), 0);
-+
-+	stop_splicer(&sp);
-+	close(sp.rd);
-+	close(sp.wr);
-+}
-+
-+struct vmsplice_call {
-+	int fd;
-+	struct iovec iov;
-+	pid_t tid;
-+	ssize_t ret;
-+};
-+
-+static void *vmsplice_thread(void *arg)
-+{
-+	struct vmsplice_call *call = arg;
-+
-+	__atomic_store_n(&call->tid, syscall(SYS_gettid), __ATOMIC_RELEASE);
-+	call->ret = vmsplice(call->fd, &call->iov, 1, 0);
-+	return NULL;
-+}
-+
-+/*
-+ * A vmsplice() sets its space aside before it goes for its pages. It sleeps
-+ * on a full pipe, two pages are read and it goes for its page which takes a
-+ * page fault. A splice that comes at that moment and a writer that doesn't
-+ * block only get the rest of the space. The vmsplice() gets in when the page
-+ * is there.
-+ */
-+TEST_F(users, reserved_leaves_room_vmsplice)
-+{
-+	struct uffdio_register reg = { .mode = UFFDIO_REGISTER_MODE_MISSING };
-+	struct uffdio_api api = { .api = UFFD_API };
 +	struct pollfd pfd = { .events = POLLIN };
-+	struct vmsplice_call call = {};
-+	struct uffdio_copy copy = {};
-+	struct splicer sp = {};
-+	struct timespec until;
-+	struct uffd_msg msg;
-+	char buf[2 * page_size];
-+	char page[page_size];
-+	pthread_t thread;
-+	int size, uffd, other;
-+	char *from;
++	unsigned char in[4 * CHUNK];
++	int p[2], avail = -1, status;
 +	pid_t pid;
 +
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+	uffd = syscall(SYS_userfaultfd, O_CLOEXEC);
-+	if (uffd < 0 || ioctl(uffd, UFFDIO_API, &api))
-+		SKIP(return, "no userfaultfd");
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_WRITE_FROM_MAPPING)
++		SKIP(return, "only with a server that sits on reads");
 +
-+	from = mmap(NULL, page_size, PROT_READ | PROT_WRITE,
-+		    MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(from, MAP_FAILED);
-+	reg.range.start = (unsigned long)from;
-+	reg.range.len = page_size;
-+	ASSERT_EQ(ioctl(uffd, UFFDIO_REGISTER, &reg), 0);
-+
-+	ASSERT_EQ(splicer_pipe(&sp), 0);
-+	size = fcntl(sp.wr, F_GETPIPE_SZ);
-+	ASSERT_GT(size, 0);
-+	ASSERT_GT(fill_pages(sp.wr), 2);
-+
-+	call.fd = open(sp.wr_path, O_WRONLY);
-+	ASSERT_GE(call.fd, 0);
-+	call.iov.iov_base = from;
-+	call.iov.iov_len = page_size;
-+	ASSERT_EQ(pthread_create(&thread, NULL, vmsplice_thread, &call), 0);
-+	while (!__atomic_load_n(&call.tid, __ATOMIC_ACQUIRE))
-+		usleep(1000);
-+	ASSERT_EQ(wait_asleep(call.tid), 0);
-+
-+	/* It is woken for the space and stalls at its page. */
-+	ASSERT_EQ(read(sp.rd, buf, sizeof(buf)), sizeof(buf));
-+	pfd.fd = uffd;
-+	ASSERT_EQ(poll(&pfd, 1, OP_TIMEOUT_MS), 1);
-+	ASSERT_EQ(read(uffd, &msg, sizeof(msg)), sizeof(msg));
-+	ASSERT_EQ(msg.event, UFFD_EVENT_PAGEFAULT);
-+
-+	/* The splice sets the rest aside and sleeps on its source. */
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, 0, true), 0);
-+
-+	/* Nothing is left for a writer that doesn't block. */
-+	memset(page, 'v', sizeof(page));
-+	pid = fork();
-+	ASSERT_GE(pid, 0);
-+	if (!pid)
-+		_exit(exit_code(write(sp.wr, page, sizeof(page))));
-+	other = wait_exit(pid);
-+
-+	copy.dst = (unsigned long)from;
-+	copy.src = (unsigned long)page;
-+	copy.len = page_size;
-+	ASSERT_EQ(ioctl(uffd, UFFDIO_COPY, &copy), 0);
-+	ASSERT_EQ(clock_gettime(CLOCK_REALTIME, &until), 0);
-+	until.tv_sec += OP_TIMEOUT_MS / 1000;
-+	ASSERT_EQ(pthread_timedjoin_np(thread, NULL, &until), 0);
-+	ASSERT_EQ(call.ret, page_size);
-+	if (other == -1)
-+		other = wait_exit(pid);
-+	ASSERT_EQ(other, EXIT_EAGAIN);
-+
-+	stop_splicer(&sp);
-+	close(call.fd);
-+	close(uffd);
-+	close(sp.rd);
-+	close(sp.wr);
-+	munmap(from, page_size);
-+}
-+
-+/*
-+ * The same for a tee(). It sleeps for space next to a splice that does, two
-+ * pages are read and the tee() gets in whether it or the splice is first.
-+ */
-+TEST_F(users, reserved_leaves_room_tee)
-+{
-+	struct splicer sp = {};
-+	char buf[2 * page_size];
-+	char page[page_size];
-+	int size, src[2];
-+	pid_t pid;
-+
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+
-+	memset(page, 't', sizeof(page));
-+	ASSERT_EQ(pipe(src), 0);
-+	ASSERT_EQ(write(src[1], page, sizeof(page)), sizeof(page));
-+	ASSERT_EQ(splicer_pipe(&sp), 0);
-+	size = fcntl(sp.wr, F_GETPIPE_SZ);
-+	ASSERT_GT(size, 0);
-+	ASSERT_GT(fill_pages(sp.wr), 2);
-+
-+	pid = fork();
-+	ASSERT_GE(pid, 0);
-+	if (!pid) {
-+		int out = open(sp.wr_path, O_WRONLY);
-+
-+		if (out < 0)
-+			_exit(EXIT_OTHER);
-+		_exit(exit_code(tee(src[0], out, sizeof(page), 0)));
-+	}
-+	ASSERT_EQ(wait_asleep(pid), 0);
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, 0, true), 0);
-+
-+	ASSERT_EQ(read(sp.rd, buf, sizeof(buf)), sizeof(buf));
-+	ASSERT_EQ(wait_exit(pid), EXIT_OK);
-+	ASSERT_EQ(wait_asleep(sp.pid), 0);
-+
-+	stop_splicer(&sp);
-+	close(src[0]);
-+	close(src[1]);
-+	close(sp.rd);
-+	close(sp.wr);
-+}
-+
-+/*
-+ * Test F_SETPIPE_SZ while a splice has space reserved. The pipe can grow, and
-+ * what is added is there for all tasks. It doesn't shrink below what is in it
-+ * and what is reserved. If that space is all that is in the way the resize
-+ * waits for the splice as it used to wait for the pipe lock but signals are
-+ * taken in the meantime. A task that doesn't block is told that the pipe is
-+ * busy instead.
-+ */
-+TEST_F(users, reserved_resize)
-+{
-+	struct splicer sp = {};
-+	char page[page_size], buf[16];
-+	int size, nr, i, *counts;
-+	pid_t pid, pids[2];
-+
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+
-+	ASSERT_EQ(splicer_pipe(&sp), 0);
-+	size = fcntl(sp.wr, F_GETPIPE_SZ);
-+	ASSERT_GT(size, 0);
-+	nr = size / page_size;
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, 0, true), 0);
-+
-+	ASSERT_EQ(fcntl(sp.wr, F_SETPIPE_SZ, 2 * size), 2 * size);
-+	ASSERT_EQ(fcntl(sp.wr, F_GETPIPE_SZ), 2 * size);
-+	ASSERT_EQ(fill_pages(sp.wr), nr);
-+
-+	/* More is in the pipe than a page so waiting doesn't help. */
-+	ASSERT_EQ(fcntl(sp.wr, F_SETPIPE_SZ, page_size), -1);
-+	ASSERT_EQ(errno, EBUSY);
-+	for (i = 0; i < nr; i++)
-+		ASSERT_EQ(read(sp.rd, page, sizeof(page)), sizeof(page));
-+
-+	ASSERT_EQ(run_op(sp.pid, op_shrink_nonblock, &sp.wr), 0);
-+
-+	pid = fork();
-+	ASSERT_GE(pid, 0);
-+	if (!pid)
-+		_exit(op_shrink(sp.wr_path));
-+	ASSERT_EQ(wait_asleep(pid), 0);
-+	ASSERT_EQ(kill(pid, SIGKILL), 0);
-+	ASSERT_EQ(wait_exit(pid), -2);
-+
-+	/* Two that wait, a handler without SA_RESTART and one with it. */
-+	counts = shared_counts();
-+	ASSERT_NE(counts, NULL);
-+	for (i = 0; i < 2; i++) {
-+		pids[i] = start_shrinker(sp.wr_path, i ? SA_RESTART : 0,
-+					 &counts[i]);
-+		ASSERT_GT(pids[i], 0);
-+		ASSERT_EQ(signal_waiter(pids[i], &counts[i]), 0);
-+	}
-+	ASSERT_EQ(write(sp.peer, "resume\n", 7), 7);
-+	ASSERT_EQ(wait_exit(sp.pid), EXIT_OK);
-+	sp.pid = 0;
-+	for (i = 0; i < 2; i++) {
-+		ASSERT_EQ(wait_exit(pids[i]), 0);
-+		ASSERT_EQ(counts[i], 1);
-+	}
-+	ASSERT_EQ(fcntl(sp.wr, F_GETPIPE_SZ), page_size);
-+	ASSERT_EQ(read(sp.rd, buf, sizeof(buf)), 7);
-+	ASSERT_EQ(memcmp(buf, "resume\n", 7), 0);
-+
-+	stop_splicer(&sp);
-+	close(sp.rd);
-+	close(sp.wr);
-+}
-+
-+static int op_read_byte_block(void *p)
-+{
-+	const char *path = p;
-+	int fd = open(path, O_RDONLY);
-+	char c;
-+
-+	if (fd < 0)
-+		return 1;
-+	return read(fd, &c, 1) == 1 ? 0 : 1;
-+}
-+
-+/*
-+ * Every task that sleeps because of a splice can be frozen. This includes the
-+ * splice itself, a writer or another splice that waits for the space it has
-+ * reserved, a resize that waits for that space or for the buffers that are
-+ * being written out, and a reader that waits for those.
-+ */
-+TEST_F(users, freezable)
-+{
-+	struct splicer sp = {}, other = {};
-+	char page[page_size];
-+	pid_t pid;
-+	int size, ret;
-+
-+	if (variant->drains) {
-+		/* A reader behind what is being written out */
-+		pid = fork();
-+		ASSERT_GE(pid, 0);
-+		if (!pid)
-+			_exit(op_read_byte_block(self->rd_path));
-+		ASSERT_EQ(wait_asleep(pid), 0);
-+		ret = freeze_task(pid);
-+		kill(pid, SIGKILL);
-+		waitpid(pid, NULL, 0);
-+		if (ret < 0)
-+			SKIP(return, "no cgroup to freeze with");
-+		ASSERT_EQ(ret, 0);
-+
-+		/* A resize that waits for it, see the resize case */
-+		size = fcntl(self->wr, F_GETPIPE_SZ);
-+		ASSERT_EQ(fcntl(self->wr, F_SETPIPE_SZ, 2 * size), 2 * size);
-+		memset(page, 'd', sizeof(page));
-+		ASSERT_EQ(write(self->wr, page, sizeof(page)), sizeof(page));
-+		pid = fork();
-+		ASSERT_GE(pid, 0);
-+		if (!pid)
-+			_exit(op_shrink(self->wr_path));
-+		ASSERT_EQ(wait_asleep(pid), 0);
-+		ASSERT_EQ(freeze_task(pid), 0);
-+		kill(pid, SIGKILL);
-+		waitpid(pid, NULL, 0);
-+
-+		/*
-+		 * The splice itself comes last. The freezer gets it out of its
-+		 * sink, and if that has taken a part of the data at that point
-+		 * the splice returns that and doesn't go back in.
-+		 */
-+		ASSERT_EQ(freeze_task(self->holder), 0);
-+		return;
-+	}
-+
-+	ret = freeze_task(self->holder);
-+	if (ret < 0)
-+		SKIP(return, "no cgroup to freeze with");
-+	ASSERT_EQ(ret, 0);
-+
-+	ASSERT_EQ(splicer_pipe(&sp), 0);
-+	other = sp;
-+	size = fcntl(sp.wr, F_GETPIPE_SZ);
-+	ASSERT_GT(size, 0);
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, 0, true), 0);
-+	ASSERT_EQ(freeze_task(sp.pid), 0);
-+	/* It gave its space back to be frozen. Wait until it has it again. */
-+	ASSERT_EQ(wait_no_event(sp.wr, POLLOUT), 0);
-+
-+	/* A writer and a splice that wait for the space */
-+	pid = start_writer(sp.wr_path);
-+	ASSERT_GT(pid, 0);
-+	ASSERT_EQ(wait_asleep(pid), 0);
-+	ASSERT_EQ(freeze_task(pid), 0);
-+	kill(pid, SIGKILL);
-+	waitpid(pid, NULL, 0);
-+	ASSERT_EQ(start_splicer(variant->kind, &other, size, 0, true), 0);
-+	ASSERT_EQ(freeze_task(other.pid), 0);
-+	stop_splicer(&other);
-+
-+	/* A resize that waits for it */
-+	pid = fork();
-+	ASSERT_GE(pid, 0);
-+	if (!pid)
-+		_exit(op_shrink(sp.wr_path));
-+	ASSERT_EQ(wait_asleep(pid), 0);
-+	ASSERT_EQ(freeze_task(pid), 0);
-+	kill(pid, SIGKILL);
-+	waitpid(pid, NULL, 0);
-+
-+	stop_splicer(&sp);
-+	close(sp.rd);
-+	close(sp.wr);
-+}
-+
-+/*
-+ * A reader that gets SIGIO for the pipe looks with poll() and is told that
-+ * there is nothing, because a splice is writing out what is in the pipe. It
-+ * has to be told again when the splice is done with it and data is left.
-+ */
-+TEST_F(users, claim_sigio_poll)
-+{
-+	struct pollfd pfd = { .fd = self->rd, .events = POLLIN };
-+	char page[page_size], buf[2 * page_size];
-+	int status;
-+
-+	if (!variant->drains)
-+		SKIP(return, "only for a splice that writes the pipe out");
-+
-+	ASSERT_EQ(own_sigio(self->rd), 0);
-+	memset(page, 'd', sizeof(page));
-+	ASSERT_EQ(write(self->wr, page, sizeof(page)), sizeof(page));
-+	ASSERT_EQ(wait_sigio(OP_TIMEOUT_MS), 0);
-+	ASSERT_EQ(poll(&pfd, 1, 0), 0);
-+	ASSERT_EQ(wait_sigio(100), -1);
-+
-+	/* The splice is killed. Both pages are still there. */
-+	ASSERT_EQ(kill(self->holder, SIGKILL), 0);
-+	ASSERT_EQ(waitpid(self->holder, &status, 0), self->holder);
-+	ASSERT_EQ(wait_sigio(OP_TIMEOUT_MS), 0);
-+	ASSERT_EQ(poll(&pfd, 1, 0), 1);
-+	ASSERT_EQ(read(self->rd, buf, sizeof(buf)), sizeof(buf));
-+}
-+
-+/* No one looked while the splice was at it so no one is told when it's done. */
-+TEST_F(users, claim_sigio_unseen)
-+{
-+	char page[page_size];
-+	int status;
-+
-+	if (!variant->drains)
-+		SKIP(return, "only for a splice that writes the pipe out");
-+
-+	ASSERT_EQ(own_sigio(self->rd), 0);
-+	memset(page, 'd', sizeof(page));
-+	ASSERT_EQ(write(self->wr, page, sizeof(page)), sizeof(page));
-+	ASSERT_EQ(wait_sigio(OP_TIMEOUT_MS), 0);
-+
-+	ASSERT_EQ(kill(self->holder, SIGKILL), 0);
-+	ASSERT_EQ(waitpid(self->holder, &status, 0), self->holder);
-+	ASSERT_EQ(wait_sigio(200), -1);
-+}
-+
-+/* Forget the SIGIOs that are pending. */
-+static void flush_sigio(void)
-+{
-+	while (!wait_sigio(0))
-+		;
-+}
-+
-+/*
-+ * A task that was told that the pipe has no space is told when the splice
-+ * that had the space is done. This means SIGIO for a task that got -EAGAIN,
-+ * and poll() and epoll for the tasks that used them.
-+ */
-+TEST_F(users, reserved_end_tells_refused)
-+{
-+	struct epoll_event ev = { .events = EPOLLOUT | EPOLLET };
-+	struct pollfd pfd = { .events = POLLOUT };
-+	struct splicer sp = {};
-+	char buf[64];
-+	int size, ep;
-+	pid_t pid;
-+
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+
-+	ASSERT_EQ(splicer_pipe(&sp), 0);
-+	size = fcntl(sp.wr, F_GETPIPE_SZ);
-+	ASSERT_GT(size, 0);
-+	pfd.fd = sp.wr;
-+	ASSERT_EQ(own_sigio(sp.wr), 0);
-+
-+	/* We get -EAGAIN, and SIGIO when there is space */
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, 0, true), 0);
-+	ASSERT_EQ(write(sp.wr, "w", 1), -1);
-+	ASSERT_EQ(errno, EAGAIN);
-+	ASSERT_EQ(wait_sigio(100), -1);
-+	ASSERT_EQ(write(sp.peer, "resume\n", 7), 7);
-+	ASSERT_EQ(wait_exit(sp.pid), EXIT_OK);
-+	sp.pid = 0;
-+	ASSERT_EQ(wait_sigio(OP_TIMEOUT_MS), 0);
-+	stop_splicer(&sp);
-+	ASSERT_EQ(read(sp.rd, buf, sizeof(buf)), 7);
-+	flush_sigio();
-+
-+	/* poll() sleeps and is woken. We use a new pipe for each way. */
-+	close(sp.rd);
-+	close(sp.wr);
-+	ASSERT_EQ(splicer_pipe(&sp), 0);
-+	pfd.fd = sp.wr;
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, 0, true), 0);
-+	pid = fork();
-+	ASSERT_GE(pid, 0);
-+	if (!pid)
-+		_exit(poll(&pfd, 1, OP_TIMEOUT_MS) == 1 && (pfd.revents & POLLOUT) ?
-+		      EXIT_OK : EXIT_FAIL);
-+	ASSERT_EQ(wait_asleep(pid), 0);
-+	ASSERT_EQ(write(sp.peer, "resume\n", 7), 7);
-+	ASSERT_EQ(wait_exit(sp.pid), EXIT_OK);
-+	sp.pid = 0;
-+	ASSERT_EQ(wait_exit(pid), EXIT_OK);
-+	stop_splicer(&sp);
-+
-+	/* epoll, edge triggered, added while there was no space */
-+	close(sp.rd);
-+	close(sp.wr);
-+	ASSERT_EQ(splicer_pipe(&sp), 0);
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, 0, true), 0);
-+	ep = epoll_create1(0);
-+	ASSERT_GE(ep, 0);
-+	ASSERT_EQ(epoll_ctl(ep, EPOLL_CTL_ADD, sp.wr, &ev), 0);
-+	ASSERT_EQ(epoll_wait(ep, &ev, 1, 0), 0);
-+	ASSERT_EQ(write(sp.peer, "resume\n", 7), 7);
-+	ASSERT_EQ(wait_exit(sp.pid), EXIT_OK);
-+	sp.pid = 0;
-+	ASSERT_EQ(epoll_wait(ep, &ev, 1, OP_TIMEOUT_MS), 1);
-+	ASSERT_TRUE(ev.events & EPOLLOUT);
-+
-+	stop_splicer(&sp);
-+	close(ep);
-+	close(sp.rd);
-+	close(sp.wr);
-+}
-+
-+/*
-+ * A writer that sleeps for space is woken when the splice that had the space
-+ * is done. No task was told that there is no space so no task gets SIGIO.
-+ * Waking up the tasks that sleep doesn't send a signal.
-+ */
-+TEST_F(users, reserved_end_wakes_sleeper)
-+{
-+	struct splicer sp = {};
-+	int size;
-+	pid_t pid;
-+
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+
-+	ASSERT_EQ(splicer_pipe(&sp), 0);
-+	size = fcntl(sp.wr, F_GETPIPE_SZ);
-+	ASSERT_GT(size, 0);
-+	ASSERT_EQ(own_sigio(sp.wr), 0);
-+
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, 0, true), 0);
-+	pid = start_writer(sp.wr_path);
-+	ASSERT_GT(pid, 0);
-+	ASSERT_EQ(wait_asleep(pid), 0);
-+	flush_sigio();
-+
-+	ASSERT_EQ(write(sp.peer, "resume\n", 7), 7);
-+	ASSERT_EQ(wait_exit(sp.pid), EXIT_OK);
-+	sp.pid = 0;
-+	ASSERT_EQ(wait_exit(pid), EXIT_OK);
-+	ASSERT_EQ(wait_sigio(200), -1);
-+
-+	stop_splicer(&sp);
-+	close(sp.rd);
-+	close(sp.wr);
-+}
-+
-+/*
-+ * No task was told that the pipe has no space while the splice had it so no
-+ * task is told when the splice is done. Filling a pipe doesn't wake up its
-+ * writers.
-+ */
-+TEST_F(users, reserved_end_unseen)
-+{
-+	struct epoll_event ev = { .events = EPOLLOUT | EPOLLET };
-+	struct splicer sp = {};
-+	int size, ep;
-+
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+
-+	ASSERT_EQ(splicer_pipe(&sp), 0);
-+	size = fcntl(sp.wr, F_GETPIPE_SZ);
-+	ASSERT_GT(size, 0);
-+	ASSERT_EQ(own_sigio(sp.wr), 0);
-+	ep = epoll_create1(0);
-+	ASSERT_GE(ep, 0);
-+	ASSERT_EQ(epoll_ctl(ep, EPOLL_CTL_ADD, sp.wr, &ev), 0);
-+	/* The pipe has space. That is reported once. */
-+	ASSERT_EQ(epoll_wait(ep, &ev, 1, 0), 1);
-+	ASSERT_EQ(epoll_wait(ep, &ev, 1, 0), 0);
-+
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, 0, true), 0);
-+	ASSERT_EQ(write(sp.peer, "resume\n", 7), 7);
-+	ASSERT_EQ(wait_exit(sp.pid), EXIT_OK);
-+	sp.pid = 0;
-+	ASSERT_EQ(epoll_wait(ep, &ev, 1, 0), 0);
-+	ASSERT_EQ(wait_sigio(200), -1);
-+
-+	stop_splicer(&sp);
-+	close(ep);
-+	close(sp.rd);
-+	close(sp.wr);
-+}
-+
-+/*
-+ * The same for a file which is read immediately. Neither splice() nor
-+ * sendfile() into a pipe that has space tells its writers anything.
-+ */
-+TEST(fill_tells_nobody)
-+{
-+	struct epoll_event ev = { .events = EPOLLOUT | EPOLLET };
-+	char page[page_size];
-+	int p[2], file, ep, i;
-+	loff_t off;
-+	off_t pos;
-+
-+	file = memfd_create("pipe_splice_users", 0);
-+	ASSERT_GE(file, 0);
-+	memset(page, 'f', sizeof(page));
-+	for (i = 0; i < 8; i++)
-+		ASSERT_EQ(write(file, page, sizeof(page)), sizeof(page));
 +	ASSERT_EQ(pipe2(p, O_NONBLOCK), 0);
-+	ASSERT_GE(fcntl(p[1], F_GETPIPE_SZ), 16 * page_size);
-+	ASSERT_EQ(own_sigio(p[1]), 0);
-+	ep = epoll_create1(0);
-+	ASSERT_GE(ep, 0);
-+	ASSERT_EQ(epoll_ctl(ep, EPOLL_CTL_ADD, p[1], &ev), 0);
-+	ASSERT_EQ(epoll_wait(ep, &ev, 1, 0), 1);
-+	ASSERT_EQ(epoll_wait(ep, &ev, 1, 0), 0);
++	pid = start_fault_writer(_metadata, self->file, p[0], p[1], FAULT_WRITEV, 0);
 +
-+	for (i = 0; i < 4; i++) {
-+		off = i * page_size;
-+		ASSERT_EQ(splice(file, &off, p[1], NULL, page_size, 0), page_size);
-+	}
-+	for (; i < 8; i++) {
-+		pos = i * page_size;
-+		ASSERT_EQ(sendfile(p[1], file, &pos, page_size), page_size);
-+	}
-+	ASSERT_EQ(epoll_wait(ep, &ev, 1, 0), 0);
-+	ASSERT_EQ(wait_sigio(100), -1);
++	ASSERT_EQ(ioctl(p[0], FIONREAD, &avail), 0);
++	ASSERT_EQ(avail, 0);
++	pfd.fd = p[0];
++	ASSERT_EQ(poll(&pfd, 1, 0), 0);
++	ASSERT_EQ(read(p[0], in, sizeof(in)), -1);
++	ASSERT_EQ(errno, EAGAIN);
++	ASSERT_EQ(write(p[1], "w", 1), 1);
 +
-+	close(ep);
-+	close(file);
++	fuse_stall_release(&self->fs, 0);
++	ASSERT_EQ(waitpid(pid, &status, 0), pid);
++	ASSERT_TRUE(WIFEXITED(status));
++	ASSERT_EQ(WEXITSTATUS(status), 0);
++
++	ASSERT_EQ(read(p[0], in, sizeof(in)), 1 + 2 * CHUNK);
++	ASSERT_EQ(in[0], 'w');
++	ASSERT_TRUE(fault_data_ok(in, 1));
 +	close(p[0]);
 +	close(p[1]);
 +}
 +
 +/*
-+ * A reader takes a page out of a pipe that is only full because a splice has
-+ * the rest of the space reserved. That is space for the tasks that were told
-+ * that there is none and they are told about it. Here that is an EPOLLET
-+ * registration that was made in the meantime and a writer that sleeps.
++ * Test the same for a write() whose first bytes go behind what is in the
++ * last buffer of the pipe. They aren't seen early either. They still go
++ * behind what we have added there in the meantime if they fit and into
++ * their own buffer if they don't.
 + */
-+TEST_F(users, reserved_read_tells_refused)
++TEST_F(fuse, write_fault_merge)
 +{
-+	struct epoll_event ev = { .events = EPOLLOUT | EPOLLET };
-+	struct splicer sp = {};
-+	char page[page_size];
-+	int size, ep;
++	unsigned char in[4 * CHUNK], other[CHUNK];
++	size_t head = 100, others[2] = { 50, CHUNK - 100 }, len;
++	int p[2], avail = -1, status, i;
 +	pid_t pid;
 +
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_WRITE_FROM_MAPPING)
++		SKIP(return, "only with a server that sits on reads");
 +
-+	memset(page, 'w', sizeof(page));
-+	ASSERT_EQ(splicer_pipe(&sp), 0);
-+	size = fcntl(sp.wr, F_GETPIPE_SZ);
-+	ASSERT_GT(size, 0);
++	memset(other, 'w', sizeof(other));
++	for (i = 0; i < 2; i++) {
++		ASSERT_EQ(pipe2(p, O_NONBLOCK), 0);
++		memset(in, 'm', 100);
++		ASSERT_EQ(write(p[1], in, 100), 100);
++		pid = start_fault_writer(_metadata, self->file, p[0], p[1],
++					 FAULT_WRITEV, head);
 +
-+	ASSERT_EQ(write(sp.wr, page, sizeof(page)), sizeof(page));
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, 0, true), 0);
-+	ep = epoll_create1(0);
-+	ASSERT_GE(ep, 0);
-+	ASSERT_EQ(epoll_ctl(ep, EPOLL_CTL_ADD, sp.wr, &ev), 0);
-+	ASSERT_EQ(epoll_wait(ep, &ev, 1, 0), 0);
-+	ASSERT_EQ(read(sp.rd, page, sizeof(page)), sizeof(page));
-+	ASSERT_EQ(epoll_wait(ep, &ev, 1, OP_TIMEOUT_MS), 1);
-+	ASSERT_TRUE(ev.events & EPOLLOUT);
-+	stop_splicer(&sp);
-+	close(ep);
-+	close(sp.rd);
-+	close(sp.wr);
++		ASSERT_EQ(ioctl(p[0], FIONREAD, &avail), 0);
++		ASSERT_EQ(avail, 100);
++		ASSERT_EQ(write(p[1], other, others[i]), others[i]);
 +
-+	ASSERT_EQ(splicer_pipe(&sp), 0);
-+	ASSERT_EQ(write(sp.wr, page, sizeof(page)), sizeof(page));
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, 0, true), 0);
-+	pid = start_writer(sp.wr_path);
-+	ASSERT_GT(pid, 0);
-+	ASSERT_EQ(wait_asleep(pid), 0);
-+	ASSERT_EQ(read(sp.rd, page, sizeof(page)), sizeof(page));
-+	ASSERT_EQ(wait_exit(pid), EXIT_OK);
-+	stop_splicer(&sp);
-+	close(sp.rd);
-+	close(sp.wr);
-+}
++		fuse_stall_release(&self->fs, 0);
++		ASSERT_EQ(waitpid(pid, &status, 0), pid);
++		ASSERT_TRUE(WIFEXITED(status));
++		ASSERT_EQ(WEXITSTATUS(status), 0);
 +
-+/*
-+ * The same read when no task was told. An EPOLLET registration from before
-+ * the splice gets no event. On a pipe without a reservation a reader only
-+ * wakes up the writers when it takes something out of a full pipe.
-+ */
-+TEST_F(users, reserved_read_unseen)
-+{
-+	struct epoll_event ev = { .events = EPOLLOUT | EPOLLET };
-+	struct splicer sp = {};
-+	char page[page_size];
-+	int size, ep;
-+
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+
-+	memset(page, 'w', sizeof(page));
-+	ASSERT_EQ(splicer_pipe(&sp), 0);
-+	size = fcntl(sp.wr, F_GETPIPE_SZ);
-+	ASSERT_GT(size, 0);
-+	ep = epoll_create1(0);
-+	ASSERT_GE(ep, 0);
-+	ASSERT_EQ(epoll_ctl(ep, EPOLL_CTL_ADD, sp.wr, &ev), 0);
-+	ASSERT_EQ(epoll_wait(ep, &ev, 1, 0), 1);
-+	ASSERT_EQ(epoll_wait(ep, &ev, 1, 0), 0);
-+
-+	ASSERT_EQ(write(sp.wr, page, sizeof(page)), sizeof(page));
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, 0, true), 0);
-+	ASSERT_EQ(read(sp.rd, page, sizeof(page)), sizeof(page));
-+	ASSERT_EQ(epoll_wait(ep, &ev, 1, 0), 0);
-+
-+	stop_splicer(&sp);
-+	close(ep);
-+	close(sp.rd);
-+	close(sp.wr);
-+}
-+
-+/*
-+ * F_SETPIPE_SZ that doesn't block is turned away with -EBUSY while the space
-+ * that a splice has reserved is in the way. Like every task that was told to
-+ * retry it is told when that is over even if the splice ends without having put
-+ * anything in. Here that happens through an EPOLLET registration from before.
-+ */
-+TEST_F(users, reserved_end_tells_resizer)
-+{
-+	struct epoll_event ev = { .events = EPOLLOUT | EPOLLET };
-+	struct splicer sp = {};
-+	int size, ep, status;
-+
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+
-+	ASSERT_EQ(splicer_pipe(&sp), 0);
-+	size = fcntl(sp.wr, F_GETPIPE_SZ);
-+	ASSERT_GT(size, page_size);
-+	ep = epoll_create1(0);
-+	ASSERT_GE(ep, 0);
-+	ASSERT_EQ(epoll_ctl(ep, EPOLL_CTL_ADD, sp.wr, &ev), 0);
-+	ASSERT_EQ(epoll_wait(ep, &ev, 1, 0), 1);
-+	ASSERT_EQ(epoll_wait(ep, &ev, 1, 0), 0);
-+
-+	ASSERT_EQ(start_splicer(variant->kind, &sp, size, 0, true), 0);
-+	ASSERT_EQ(fcntl(sp.wr, F_SETPIPE_SZ, page_size), -1);
-+	ASSERT_EQ(errno, EBUSY);
-+	ASSERT_EQ(epoll_wait(ep, &ev, 1, 0), 0);
-+
-+	ASSERT_EQ(kill(sp.pid, SIGKILL), 0);
-+	ASSERT_EQ(waitpid(sp.pid, &status, 0), sp.pid);
-+	sp.pid = 0;
-+	ASSERT_EQ(epoll_wait(ep, &ev, 1, OP_TIMEOUT_MS), 1);
-+	ASSERT_EQ(fcntl(sp.wr, F_SETPIPE_SZ, page_size), page_size);
-+
-+	stop_splicer(&sp);
-+	close(ep);
-+	close(sp.rd);
-+	close(sp.wr);
-+}
-+
-+/* Ways to put pages into a pipe that can come up short */
-+enum {
-+	SHORT_SPLICE,		/* splice() from a file, SPLICE_F_NONBLOCK */
-+	SHORT_SPLICE_BLOCK,	/* the same through a file that blocks */
-+	SHORT_VMSPLICE,
-+	SHORT_TEE,
-+	SHORT_PIPE,		/* splice() from another pipe */
-+	SHORT_NR,
-+};
-+
-+/* Try to put five pages into the pipe of @sp which has space for less. */
-+static ssize_t short_fill(int how, struct splicer *sp)
-+{
-+	const size_t len = 5 * page_size;
-+	struct iovec iov = { .iov_len = len };
-+	int file = -1, p[2] = { -1, -1 }, wr = -1;
-+	ssize_t n = -1;
-+	loff_t off = 0;
-+	char *pages;
-+
-+	/* Use whole pages. vmsplice() needs a slot for each one it touches. */
-+	pages = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	if (pages == MAP_FAILED)
-+		return -1;
-+	iov.iov_base = pages;
-+	memset(pages, 's', len);
-+	switch (how) {
-+	case SHORT_SPLICE:
-+	case SHORT_SPLICE_BLOCK:
-+		file = memfd_create("pipe_splice_users", 0);
-+		if (file < 0 || write(file, pages, len) != len)
-+			break;
-+		if (how == SHORT_SPLICE) {
-+			n = splice(file, &off, sp->wr, NULL, len, SPLICE_F_NONBLOCK);
-+			break;
-+		}
-+		wr = open(sp->wr_path, O_WRONLY);
-+		if (wr >= 0)
-+			n = splice(file, &off, wr, NULL, len, 0);
-+		break;
-+	case SHORT_VMSPLICE:
-+		n = vmsplice(sp->wr, &iov, 1, SPLICE_F_NONBLOCK);
-+		break;
-+	case SHORT_TEE:
-+	case SHORT_PIPE:
-+		if (pipe(p) || write(p[1], pages, len) != len)
-+			break;
-+		if (how == SHORT_TEE)
-+			n = tee(p[0], sp->wr, len, SPLICE_F_NONBLOCK);
-+		else
-+			n = splice(p[0], NULL, sp->wr, NULL, len, SPLICE_F_NONBLOCK);
-+		break;
-+	}
-+	if (file >= 0)
-+		close(file);
-+	if (wr >= 0)
-+		close(wr);
-+	if (p[0] >= 0) {
++		len = 100 + others[i] + head + 2 * CHUNK;
++		ASSERT_EQ(read(p[0], in, sizeof(in)), len);
++		ASSERT_EQ(in[99], 'm');
++		ASSERT_EQ(in[100], 'w');
++		ASSERT_EQ(in[100 + others[i] - 1], 'w');
++		ASSERT_EQ(in[100 + others[i]], 'h');
++		ASSERT_EQ(in[100 + others[i] + head - 1], 'h');
++		ASSERT_TRUE(fault_data_ok(in, 100 + others[i] + head));
 +		close(p[0]);
 +		close(p[1]);
 +	}
-+	return n;
 +}
 +
 +/*
-+ * Create its own pipe for @sp that has five slots left and a splice of a page
-+ * from an idle source that has three of them reserved. The pipe has an EPOLLET
-+ * registration from before whose first event is taken.
++ * Test that a write() keeps the space that it needs while it waits for a page
++ * fault. Other writers only get the rest of the pipe so a writer that doesn't
++ * block is told to retry. Once the page is there the write goes in whole behind
++ * what the others wrote whether it blocks or not.
 + */
-+static int short_setup(enum holder_kind kind, struct splicer *sp)
++TEST_F(fuse, write_fault_room_kept)
 +{
-+	struct epoll_event ev = { .events = EPOLLOUT | EPOLLET };
-+	char page[page_size];
-+	int size, ep, i;
-+
-+	if (splicer_pipe(sp))
-+		return -1;
-+	size = fcntl(sp->wr, F_GETPIPE_SZ);
-+	if (size < 8 * page_size)
-+		return -1;
-+	ep = epoll_create1(0);
-+	if (ep < 0 || epoll_ctl(ep, EPOLL_CTL_ADD, sp->wr, &ev))
-+		return -1;
-+	if (epoll_wait(ep, &ev, 1, 0) != 1 || epoll_wait(ep, &ev, 1, 0) != 0)
-+		return -1;
-+	memset(page, 'x', sizeof(page));
-+	for (i = 0; i < size / page_size - 5; i++)
-+		if (write(sp->wr, page, sizeof(page)) != sizeof(page))
-+			return -1;
-+	if (start_splicer(kind, sp, page_size, 0, true))
-+		return -1;
-+	return ep;
-+}
-+
-+/*
-+ * A short count is news like -EAGAIN. A task doesn't get all of its pages into
-+ * the pipe because a splice has the rest of the space reserved. It may take
-+ * that for a full pipe and wait for space, here with an EPOLLET registration
-+ * from before. It is told when the splice is done.
-+ */
-+TEST_F(users, reserved_end_tells_short)
-+{
-+	struct epoll_event ev;
-+	struct splicer sp;
-+	int how, ep;
-+
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+	if (variant->whole_pipe)
-+		SKIP(return, "the splice has all the room: nobody gets a short count");
-+
-+	for (how = 0; how < SHORT_NR; how++) {
-+		memset(&sp, 0, sizeof(sp));
-+		ep = short_setup(variant->kind, &sp);
-+		ASSERT_GE(ep, 0);
-+
-+		ASSERT_EQ(short_fill(how, &sp), 2 * page_size) {
-+			TH_LOG("way %d", how);
-+		}
-+		ASSERT_EQ(epoll_wait(ep, &ev, 1, 0), 0);
-+
-+		ASSERT_EQ(write(sp.peer, "resume\n", 7), 7);
-+		ASSERT_EQ(wait_exit(sp.pid), EXIT_OK);
-+		sp.pid = 0;
-+		ASSERT_EQ(epoll_wait(ep, &ev, 1, OP_TIMEOUT_MS), 1) {
-+			TH_LOG("way %d", how);
-+		}
-+		ASSERT_TRUE(ev.events & EPOLLOUT);
-+
-+		stop_splicer(&sp);
-+		close(ep);
-+		close(sp.rd);
-+		close(sp.wr);
-+	}
-+}
-+
-+/* The same when a reader makes space while the splice still has its own. */
-+TEST_F(users, reserved_read_tells_short)
-+{
-+	struct epoll_event ev;
-+	struct splicer sp;
-+	char buf[3 * page_size];
-+	int how, ep;
-+
-+	if (variant->drains)
-+		SKIP(return, "the splice is the reader");
-+	if (variant->whole_pipe)
-+		SKIP(return, "the splice has all the room: nobody gets a short count");
-+
-+	for (how = 0; how < SHORT_NR; how++) {
-+		memset(&sp, 0, sizeof(sp));
-+		ep = short_setup(variant->kind, &sp);
-+		ASSERT_GE(ep, 0);
-+
-+		ASSERT_EQ(short_fill(how, &sp), 2 * page_size) {
-+			TH_LOG("way %d", how);
-+		}
-+		ASSERT_EQ(epoll_wait(ep, &ev, 1, 0), 0);
-+
-+		ASSERT_EQ(read(sp.rd, buf, sizeof(buf)), sizeof(buf));
-+		ASSERT_EQ(epoll_wait(ep, &ev, 1, OP_TIMEOUT_MS), 1) {
-+			TH_LOG("way %d", how);
-+		}
-+		ASSERT_TRUE(ev.events & EPOLLOUT);
-+
-+		stop_splicer(&sp);
-+		close(ep);
-+		close(sp.rd);
-+		close(sp.wr);
-+	}
-+}
-+
-+/* Create a file of eight pages and a full pipe of sixteen */
-+static int own_setup(int *file, int p[2])
-+{
-+	char page[page_size];
-+	int i;
-+
-+	*file = memfd_create("pipe_splice_users", 0);
-+	if (*file < 0)
-+		return -1;
-+	memset(page, 'f', sizeof(page));
-+	for (i = 0; i < 8; i++)
-+		if (write(*file, page, sizeof(page)) != sizeof(page))
-+			return -1;
-+	if (pipe2(p, O_NONBLOCK))
-+		return -1;
-+	if (fcntl(p[1], F_SETPIPE_SZ, 16 * page_size) != 16 * page_size)
-+		return -1;
-+	for (i = 0; i < 16; i++)
-+		if (write(p[1], page, sizeof(page)) != sizeof(page))
-+			return -1;
-+	return 0;
-+}
-+
-+/* Read four pages and try a splice() of eight. Returns how much goes in. */
-+static ssize_t own_splice(int file, int p[2])
-+{
-+	char buf[4 * page_size];
-+	loff_t off = 0;
-+
-+	if (read(p[0], buf, sizeof(buf)) != sizeof(buf))
-+		return -1;
-+	return splice(file, &off, p[1], NULL, 8 * page_size, SPLICE_F_NONBLOCK);
-+}
-+
-+/*
-+ * One task finds the pipe full, four pages are read and its next splice()
-+ * puts four pages in like it always did. A slot is only left for a task that
-+ * sleeps for space and what a task was told before doesn't matter. There are
-+ * four ways of having found the pipe full: a splice(), ...
-+ */
-+TEST(own_refusal_splice)
-+{
-+	int p[2], file;
-+	loff_t off = 0;
-+
-+	ASSERT_EQ(own_setup(&file, p), 0);
-+	ASSERT_EQ(splice(file, &off, p[1], NULL, page_size, SPLICE_F_NONBLOCK), -1);
-+	ASSERT_EQ(errno, EAGAIN);
-+	ASSERT_EQ(own_splice(file, p), 4 * page_size);
-+}
-+
-+/* ... a write(), ... */
-+TEST(own_refusal_write)
-+{
-+	int p[2], file;
-+
-+	ASSERT_EQ(own_setup(&file, p), 0);
-+	ASSERT_EQ(write(p[1], "w", 1), -1);
-+	ASSERT_EQ(errno, EAGAIN);
-+	ASSERT_EQ(own_splice(file, p), 4 * page_size);
-+}
-+
-+/* ... a poll() that doesn't wait, ... */
-+TEST(own_refusal_poll_once)
-+{
-+	struct pollfd pfd = { .events = POLLOUT };
-+	int p[2], file;
-+
-+	ASSERT_EQ(own_setup(&file, p), 0);
-+	pfd.fd = p[1];
-+	ASSERT_EQ(poll(&pfd, 1, 0), 0);
-+	ASSERT_EQ(own_splice(file, p), 4 * page_size);
-+}
-+
-+/* ... and a poll() that waits until another task has read a page. */
-+TEST(own_refusal_poll_wait)
-+{
-+	struct pollfd pfd = { .events = POLLOUT };
-+	int p[2], file;
-+	char page[page_size];
-+	loff_t off = 0;
++	unsigned char in[CHUNK], data[CHUNK];
++	int p[2], fill, size, status, i, j, nr;
++	char path[64];
 +	pid_t pid;
 +
-+	ASSERT_EQ(own_setup(&file, p), 0);
-+	pfd.fd = p[1];
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_WRITE_FROM_MAPPING)
++		SKIP(return, "only with a server that sits on reads");
++
++	ASSERT_EQ(pipe(p), 0);
++	size = fcntl(p[1], F_GETPIPE_SZ);
++	ASSERT_GT(size, 2 * CHUNK);
++	nr = size / CHUNK;
++	snprintf(path, sizeof(path), "/proc/self/fd/%d", p[1]);
++	fill = open(path, O_WRONLY | O_NONBLOCK);
++	ASSERT_GE(fill, 0);
++	memset(data, 'x', sizeof(data));
++
++	for (j = 0; j < 2; j++) {
++		/* The second time the writer doesn't block either. */
++		if (j)
++			ASSERT_EQ(fcntl(p[1], F_SETFL, O_NONBLOCK), 0);
++		pid = start_fault_writer(_metadata, self->file, p[0], p[1],
++					 FAULT_WRITEV, 0);
++		for (i = 0; i < nr - 2; i++)
++			ASSERT_EQ(write(fill, data, sizeof(data)), sizeof(data));
++		ASSERT_EQ(write(fill, data, sizeof(data)), -1);
++		ASSERT_EQ(errno, EAGAIN);
++
++		fuse_stall_release(&self->fs, 0);
++		ASSERT_EQ(waitpid(pid, &status, 0), pid);
++		ASSERT_TRUE(WIFEXITED(status));
++		ASSERT_EQ(WEXITSTATUS(status), 0);
++
++		for (i = 0; i < nr - 2; i++) {
++			ASSERT_EQ(read(p[0], in, sizeof(in)), sizeof(in));
++			ASSERT_EQ(in[0], 'x');
++			ASSERT_EQ(in[CHUNK - 1], 'x');
++		}
++		ASSERT_EQ(read(p[0], in, sizeof(in)), sizeof(in));
++		ASSERT_EQ(in[0], 'a');
++		ASSERT_EQ(read(p[0], in, sizeof(in)), sizeof(in));
++		ASSERT_EQ(in[0], fuse_stall_byte(CHUNK));
++	}
++	ASSERT_EQ(fcntl(p[0], F_SETFL, O_NONBLOCK), 0);
++	ASSERT_EQ(read(p[0], in, sizeof(in)), -1);
++	ASSERT_EQ(errno, EAGAIN);
++
++	close(fill);
++	close(p[0]);
++	close(p[1]);
++}
++
++/*
++ * Test that a write() that there is space for isn't cut short because the
++ * last reader goes away while it takes a page fault. It doesn't get SIGPIPE
++ * either. Like for a write() without a page fault the data is in the pipe
++ * afterwards.
++ */
++TEST_F(fuse, write_fault_reader_gone)
++{
++	unsigned char in[2 * CHUNK];
++	char wr_path[64];
++	int p[2], status, fd;
++	pid_t pid;
++
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_WRITE_FROM_MAPPING)
++		SKIP(return, "only with a server that sits on reads");
++
++	ASSERT_EQ(pipe(p), 0);
++	snprintf(wr_path, sizeof(wr_path), "/proc/self/fd/%d", p[1]);
++	pid = start_fault_writer(_metadata, self->file, p[0], p[1], FAULT_WRITEV, 0);
++
++	close(p[0]);
++	fuse_stall_release(&self->fs, 0);
++	ASSERT_EQ(waitpid(pid, &status, 0), pid);
++	ASSERT_TRUE(WIFEXITED(status));
++	ASSERT_EQ(WEXITSTATUS(status), 0);
++
++	fd = open(wr_path, O_RDONLY | O_NONBLOCK);
++	ASSERT_GE(fd, 0);
++	ASSERT_EQ(read(fd, in, sizeof(in)), sizeof(in));
++	ASSERT_TRUE(fault_data_ok(in, 0));
++	close(fd);
++	close(p[1]);
++}
++
++/*
++ * Start a task that writes @pages pages into @wr with one call. The first
++ * one is the second page of the file which the server stalls. The others
++ * are 'b' and they are there. Returns once the task sleeps.
++ */
++static pid_t start_stalled_writer(struct __test_metadata *_metadata, int file,
++				  int rd, int wr, unsigned int pages)
++{
++	pid_t pid;
++
++	posix_fadvise(file, 0, 0, POSIX_FADV_DONTNEED);
 +	pid = fork();
 +	ASSERT_GE(pid, 0);
 +	if (!pid) {
-+		usleep(100 * 1000);
-+		_exit(read(p[0], page, sizeof(page)) == sizeof(page) ? 0 : 1);
++		struct iovec iov[2];
++		char *map, *rest;
++		ssize_t n;
++
++		close(rd);
++		map = mmap(NULL, 2 * CHUNK, PROT_READ, MAP_SHARED, file, 0);
++		rest = mmap(NULL, pages * CHUNK, PROT_READ | PROT_WRITE,
++			    MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++		if (map == MAP_FAILED || rest == MAP_FAILED)
++			_exit(1);
++		memset(rest, 'b', pages * CHUNK);
++		iov[0].iov_base = map + CHUNK;
++		iov[0].iov_len = CHUNK;
++		iov[1].iov_base = rest;
++		iov[1].iov_len = (pages - 1) * CHUNK;
++		n = writev(wr, iov, 2);
++		_exit(n == (ssize_t)(pages * CHUNK) ? 0 : 2);
 +	}
-+	ASSERT_EQ(poll(&pfd, 1, OP_TIMEOUT_MS), 1);
-+	ASSERT_EQ(wait_exit(pid), 0);
-+	ASSERT_EQ(read(p[0], page, sizeof(page)), sizeof(page));
-+	ASSERT_EQ(read(p[0], page, sizeof(page)), sizeof(page));
-+	ASSERT_EQ(read(p[0], page, sizeof(page)), sizeof(page));
-+	ASSERT_EQ(splice(file, &off, p[1], NULL, 8 * page_size, SPLICE_F_NONBLOCK), 4 * page_size);
-+}
-+
-+TEST_HARNESS_MAIN
-diff --git a/tools/testing/selftests/pipe/pipe_util.h b/tools/testing/selftests/pipe/pipe_util.h
-index 99f55274c425..f64caf05de95 100644
---- a/tools/testing/selftests/pipe/pipe_util.h
-+++ b/tools/testing/selftests/pipe/pipe_util.h
-@@ -25,6 +25,14 @@
- /* How long to wait for another task to get somewhere. */
- #define TASK_WAIT_MS	3000
- 
-+/* The size of a page. That is what fits into one buffer of a pipe. */
-+static size_t page_size;
-+
-+static void __attribute__((constructor)) init_page_size(void)
-+{
-+	page_size = sysconf(_SC_PAGESIZE);
-+}
-+
- static inline long long now_ms(void)
- {
- 	struct timespec ts;
-@@ -106,4 +114,206 @@ static inline void fill_fd(int fd)
- 	fcntl(fd, F_SETFL, fl);
- }
- 
-+/* Wait until @pid sleeps. It signals over @ready right before it sleeps. */
-+static inline int wait_parked(pid_t pid, int ready)
-+{
-+	long long end = now_ms() + TASK_WAIT_MS;
-+	char c;
-+
-+	if (read(ready, &c, 1) != 1)
-+		return -1;
-+	while (now_ms() < end) {
-+		char st = task_state(pid);
-+
-+		if (st == 'S' || st == 'D') {
-+			usleep(20000);
-+			st = task_state(pid);
-+			if (st == 'S' || st == 'D')
-+				return 0;
-+		}
-+		if (st == 'Z' || st == '?')
-+			return -1;
-+		usleep(1000);
-+	}
-+	return -1;
-+}
-+
-+/* Wait for @pid to exit. Returns its exit status or -1 if it takes too long. */
-+static inline int wait_exit(pid_t pid)
-+{
-+	long long end = now_ms() + TASK_WAIT_MS;
-+	int status;
-+
-+	while (now_ms() < end) {
-+		if (waitpid(pid, &status, WNOHANG) == pid)
-+			return WIFEXITED(status) ? WEXITSTATUS(status) : -2;
-+		usleep(1000);
-+	}
-+	return -1;
-+}
-+
-+static inline int write_file(const char *path, const char *what)
-+{
-+	int fd = open(path, O_WRONLY);
-+	ssize_t n;
-+
-+	if (fd < 0)
-+		return -1;
-+	n = write(fd, what, strlen(what));
-+	close(fd);
-+	return n == (ssize_t)strlen(what) ? 0 : -1;
-+}
-+
-+/* Wait for a SIGIO that is blocked. Returns 0 if it came in time. */
-+static inline int wait_sigio(int timeout_ms)
-+{
-+	struct timespec ts = {
-+		.tv_sec = timeout_ms / 1000,
-+		.tv_nsec = (timeout_ms % 1000) * 1000000L,
-+	};
-+	sigset_t set;
-+
-+	sigemptyset(&set);
-+	sigaddset(&set, SIGIO);
-+	return sigtimedwait(&set, NULL, &ts) == SIGIO ? 0 : -1;
-+}
-+
-+/* Have SIGIO sent for @fd and keep it blocked. */
-+static inline int own_sigio(int fd)
-+{
-+	sigset_t set;
-+
-+	sigemptyset(&set);
-+	sigaddset(&set, SIGIO);
-+	if (sigprocmask(SIG_BLOCK, &set, NULL))
-+		return -1;
-+	if (fcntl(fd, F_SETOWN, getpid()))
-+		return -1;
-+	return fcntl(fd, F_SETFL, fcntl(fd, F_GETFL) | O_ASYNC);
++	ASSERT_EQ(wait_asleep(pid), 0);
++	return pid;
 +}
 +
 +/*
-+ * Put @pid into its own cgroup and freeze it. Returns 0 if the task
-+ * got frozen, 1 if it didn't and -1 if that can't be tried here. The task is
-+ * thawed and moved out again afterwards.
++ * Start a task that reads @total bytes from @rd with a poll() before each
++ * read() if @use_poll. It reports in @got how far it is and exits with 0
++ * once it has everything and what follows the first @skip bytes is what
++ * start_stalled_writer() wrote.
 + */
-+static inline int freeze_task(pid_t pid)
++static pid_t start_consumer(int rd, int wr, size_t total, size_t skip,
++			    bool use_poll, size_t *got)
 +{
-+	char root[] = "/tmp/pipe-cgroup-XXXXXX";
-+	char dir[64], path[96], buf[256];
-+	long long end;
-+	int ret = -1, fd;
++	struct pollfd pfd = { .fd = rd, .events = POLLIN };
++	unsigned char *buf;
++	size_t done = 0, i;
 +	ssize_t n;
++	pid_t pid;
 +
-+	if (!mkdtemp(root))
-+		return -1;
-+	if (mount("none", root, "cgroup2", 0, NULL))
-+		goto out_rmdir;
-+	snprintf(dir, sizeof(dir), "%s/pipe-%d", root, getpid());
-+	if (mkdir(dir, 0755))
-+		goto out_umount;
-+	snprintf(buf, sizeof(buf), "%d", pid);
-+	snprintf(path, sizeof(path), "%s/cgroup.procs", dir);
-+	if (write_file(path, buf))
-+		goto out_rmcg;
-+	snprintf(path, sizeof(path), "%s/cgroup.freeze", dir);
-+	if (write_file(path, "1"))
-+		goto out_move;
++	pid = fork();
++	if (pid)
++		return pid;
 +
-+	ret = 1;
-+	end = now_ms() + TASK_WAIT_MS;
-+	snprintf(path, sizeof(path), "%s/cgroup.events", dir);
-+	while (ret && now_ms() < end) {
-+		fd = open(path, O_RDONLY);
-+		if (fd < 0)
++	close(wr);
++	buf = malloc(total);
++	if (!buf)
++		_exit(1);
++	if (use_poll)
++		fcntl(rd, F_SETFL, fcntl(rd, F_GETFL) | O_NONBLOCK);
++	while (done < total) {
++		if (use_poll && poll(&pfd, 1, -1) != 1)
++			_exit(3);
++		n = read(rd, buf + done, total - done);
++		if (n < 0 && errno == EAGAIN && use_poll)
++			continue;
++		if (n <= 0)
++			_exit(4);
++		done += n;
++		*got = done;
++	}
++	for (i = 0; i < CHUNK; i++) {
++		if (buf[skip + i] != fuse_stall_byte(CHUNK + i))
++			_exit(5);
++	}
++	for (i = skip + CHUNK; i < total; i++) {
++		if (buf[i] != 'b')
++			_exit(6);
++	}
++	_exit(0);
++}
++
++/*
++ * Fill a pipe nearly full and start a write() of @pages pages whose first
++ * page needs a page fault that takes its time. A reader takes what is in the
++ * pipe in the meantime and goes to sleep for more. The write only had space
++ * for one page when it started. No matter what it does with the rest the
++ * reader needs to be woken for what it puts into the pipe.
++ */
++static void stalled_write_wakes(struct __test_metadata *_metadata,
++				struct fuse_stall *fs, int file,
++				unsigned int pages, bool use_poll)
++{
++	long long end = now_ms() + OP_TIMEOUT_MS;
++	int p[2], size, filled, i, w, c;
++	pid_t writer, consumer;
++	char page[CHUNK];
++	size_t *got;
++
++	got = mmap(NULL, CHUNK, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
++	ASSERT_NE(got, MAP_FAILED);
++	ASSERT_EQ(pipe(p), 0);
++	size = fcntl(p[1], F_GETPIPE_SZ);
++	ASSERT_GT(size, 2 * CHUNK);
++	filled = size / CHUNK - 1;
++	memset(page, 'd', sizeof(page));
++	for (i = 0; i < filled; i++)
++		ASSERT_EQ(write(p[1], page, sizeof(page)), sizeof(page));
++
++	writer = start_stalled_writer(_metadata, file, p[0], p[1], pages);
++	consumer = start_consumer(p[0], p[1], (size_t)(filled + pages) * CHUNK,
++				  (size_t)filled * CHUNK, use_poll, got);
++	ASSERT_GT(consumer, 0);
++	while (*got < (size_t)filled * CHUNK && now_ms() < end)
++		usleep(1000);
++	ASSERT_EQ(*got, (size_t)filled * CHUNK);
++	ASSERT_EQ(wait_asleep(consumer), 0);
++
++	fuse_stall_release(fs, 0);
++	w = wait_exit(writer);
++	c = wait_exit(consumer);
++	if (w == -1)
++		kill(writer, SIGKILL);
++	if (c == -1)
++		kill(consumer, SIGKILL);
++	ASSERT_EQ(w, 0);
++	ASSERT_EQ(c, 0);
++	close(p[0]);
++	close(p[1]);
++	munmap(got, CHUNK);
++}
++
++/* The write fits into the pipe that the reader has emptied in the meantime. */
++TEST_F(fuse, write_fault_wakes_reader)
++{
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_WRITE_FROM_MAPPING)
++		SKIP(return, "only with a server that sits on reads");
++
++	stalled_write_wakes(_metadata, &self->fs, self->file, 3, false);
++}
++
++/* The write is bigger than the pipe so both would sleep for good. */
++TEST_F(fuse, write_fault_wakes_reader_full)
++{
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_WRITE_FROM_MAPPING)
++		SKIP(return, "only with a server that sits on reads");
++
++	stalled_write_wakes(_metadata, &self->fs, self->file, 20, false);
++}
++
++/* The reader sleeps in poll(). */
++TEST_F(fuse, write_fault_wakes_poll)
++{
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_WRITE_FROM_MAPPING)
++		SKIP(return, "only with a server that sits on reads");
++
++	stalled_write_wakes(_metadata, &self->fs, self->file, 3, true);
++}
++
++/*
++ * Two writers wait for space. The one that gets it first needs a page fault
++ * that takes its time. It sets aside the space that it needs and nothing
++ * more so the rest is there for the second one. Make sure that the second
++ * one is woken for it now and not when the first one is done.
++ */
++TEST_F(fuse, write_fault_wakes_next_writer)
++{
++	unsigned char in[3 * CHUNK];
++	int p[2], size, nr, i, a, b, still, status;
++	pid_t first, second;
++	char page[CHUNK];
++
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_WRITE_FROM_MAPPING)
++		SKIP(return, "only with a server that sits on reads");
++
++	ASSERT_EQ(pipe(p), 0);
++	size = fcntl(p[1], F_GETPIPE_SZ);
++	ASSERT_GT(size, 4 * CHUNK);
++	nr = size / CHUNK;
++	memset(page, 'd', sizeof(page));
++	for (i = 0; i < nr; i++)
++		ASSERT_EQ(write(p[1], page, sizeof(page)), sizeof(page));
++
++	first = start_stalled_writer(_metadata, self->file, p[0], p[1], 2);
++	second = fork();
++	ASSERT_GE(second, 0);
++	if (!second) {
++		close(p[0]);
++		memset(page, 'w', sizeof(page));
++		_exit(write(p[1], page, sizeof(page)) == sizeof(page) ? 0 : 2);
++	}
++	ASSERT_EQ(wait_asleep(second), 0);
++
++	/* Space for both of them and one wakeup which the first one gets. */
++	ASSERT_EQ(read(p[0], in, sizeof(in)), sizeof(in));
++
++	b = wait_exit(second);
++	still = waitpid(first, &status, WNOHANG);
++	fuse_stall_release(&self->fs, 0);
++	a = wait_exit(first);
++	if (b == -1)
++		kill(second, SIGKILL);
++	if (a == -1)
++		kill(first, SIGKILL);
++	ASSERT_EQ(b, 0);
++	ASSERT_EQ(still, 0);
++	ASSERT_EQ(a, 0);
++
++	/* What the second one wrote in the meantime comes first. */
++	for (i = 0; i < nr - 3; i++) {
++		ASSERT_EQ(read(p[0], in, CHUNK), CHUNK);
++		ASSERT_EQ(in[0], 'd');
++	}
++	ASSERT_EQ(read(p[0], in, CHUNK), CHUNK);
++	ASSERT_EQ(in[0], 'w');
++	ASSERT_EQ(in[CHUNK - 1], 'w');
++	ASSERT_EQ(read(p[0], in, 2 * CHUNK), 2 * CHUNK);
++	ASSERT_EQ(in[0], fuse_stall_byte(CHUNK));
++	ASSERT_EQ(in[CHUNK], 'b');
++	close(p[0]);
++	close(p[1]);
++}
++
++enum drain_op {
++	DRAIN_READV,
++	DRAIN_VMSPLICE,
++};
++
++/*
++ * Start a task that takes two pages out of the pipe @rd with one call. The
++ * first one goes into memory that is there and the second one into the second
++ * page of the file which the server stalls. Returns once the task sleeps.
++ */
++static pid_t start_fault_reader(struct __test_metadata *_metadata, int file,
++				int rd, int wr, enum drain_op op)
++{
++	pid_t pid;
++
++	posix_fadvise(file, 0, 0, POSIX_FADV_DONTNEED);
++	pid = fork();
++	ASSERT_GE(pid, 0);
++	if (!pid) {
++		struct iovec iov[2];
++		char *map, *first;
++		ssize_t n = -1;
++
++		close(wr);
++		/* The file isn't open for writing so use a private mapping. */
++		map = mmap(NULL, 2 * CHUNK, PROT_READ | PROT_WRITE, MAP_PRIVATE,
++			   file, 0);
++		first = mmap(NULL, CHUNK, PROT_READ | PROT_WRITE,
++			     MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++		if (map == MAP_FAILED || first == MAP_FAILED)
++			_exit(1);
++		memset(first, 0, CHUNK);
++		iov[0].iov_base = first;
++		iov[0].iov_len = CHUNK;
++		iov[1].iov_base = map + CHUNK;
++		iov[1].iov_len = CHUNK;
++		switch (op) {
++		case DRAIN_READV:
++			n = readv(rd, iov, 2);
 +			break;
-+		n = read(fd, buf, sizeof(buf) - 1);
-+		close(fd);
-+		if (n > 0) {
-+			buf[n] = 0;
-+			if (strstr(buf, "frozen 1"))
-+				ret = 0;
++		case DRAIN_VMSPLICE:
++			n = vmsplice(rd, iov, 2, 0);
++			break;
 +		}
-+		if (ret)
-+			usleep(10 * 1000);
++		_exit(n == 2 * CHUNK ? 0 : 2);
 +	}
-+	snprintf(path, sizeof(path), "%s/cgroup.freeze", dir);
-+	write_file(path, "0");
-+out_move:
-+	snprintf(buf, sizeof(buf), "%d", pid);
-+	snprintf(path, sizeof(path), "%s/cgroup.procs", root);
-+	write_file(path, buf);
-+out_rmcg:
-+	rmdir(dir);
-+out_umount:
-+	umount2(root, MNT_DETACH);
-+out_rmdir:
-+	rmdir(root);
-+	return ret;
-+}
-+
-+/* Where a task that waits counts the signals that it takes in the meantime. */
-+static int *nr_signals __attribute__((unused));
-+
-+static inline void count_signal(int sig)
-+{
-+	__sync_fetch_and_add(nr_signals, 1);
-+}
-+
-+static inline int wait_count(int *count, int want)
-+{
-+	long long end = now_ms() + TASK_WAIT_MS;
-+
-+	while (now_ms() < end) {
-+		if (__sync_fetch_and_add(count, 0) == want)
-+			return 0;
-+		usleep(1000);
-+	}
-+	return -1;
-+}
-+
-+static inline int wait_state(pid_t pid, char want)
-+{
-+	long long end = now_ms() + TASK_WAIT_MS;
-+
-+	while (now_ms() < end) {
-+		if (task_state(pid) == want)
-+			return 0;
-+		usleep(1000);
-+	}
-+	return -1;
-+}
-+
-+/* @pid sleeps, and not in a way that only a fatal signal would end. */
-+static inline int wait_interruptible(pid_t pid)
-+{
-+	if (wait_asleep(pid))
-+		return -1;
-+	return task_state(pid) == 'S' ? 0 : -1;
++	ASSERT_EQ(wait_asleep(pid), 0);
++	return pid;
 +}
 +
 +/*
-+ * @pid waits for another task to be done with a pipe before it has done
-+ * anything itself. A handler runs while it waits and it can be stopped and
-+ * continued and it goes on waiting every time. The system call is restarted and
-+ * never fails with EINTR independent of whether SA_RESTART is set. Returns 0 if
-+ * all of that held or the number of the step that didn't.
++ * Fill a pipe and let a task wait for space in it with a write() or in
++ * poll(). A consumer takes a page out and then needs a page fault for the
++ * next one that takes its time. The space is there. Make sure that the task
++ * that waits for it is woken now and not when the consumer is done.
 + */
-+static inline int signal_waiter(pid_t pid, int *count)
++static void stalled_drain_wakes(struct __test_metadata *_metadata,
++				struct fuse_stall *fs, int file,
++				enum drain_op op, bool use_poll)
 +{
-+	if (wait_interruptible(pid))
-+		return 1;
-+	if (kill(pid, SIGUSR1) || wait_count(count, 1))
-+		return 2;
-+	if (wait_interruptible(pid) || waitpid(pid, NULL, WNOHANG))
-+		return 3;
-+	if (kill(pid, SIGSTOP) || wait_state(pid, 'T'))
-+		return 4;
-+	if (kill(pid, SIGCONT) || wait_interruptible(pid))
-+		return 5;
-+	if (waitpid(pid, NULL, WNOHANG))
-+		return 6;
++	int p[2], size, i, w, r, still, status;
++	pid_t waiter, reader;
++	char page[CHUNK];
++
++	ASSERT_EQ(pipe(p), 0);
++	size = fcntl(p[1], F_GETPIPE_SZ);
++	ASSERT_GT(size, 2 * CHUNK);
++	memset(page, 'd', sizeof(page));
++	for (i = 0; i < size / CHUNK; i++)
++		ASSERT_EQ(write(p[1], page, sizeof(page)), sizeof(page));
++
++	waiter = fork();
++	ASSERT_GE(waiter, 0);
++	if (!waiter) {
++		struct pollfd pfd = { .fd = p[1], .events = POLLOUT };
++
++		close(p[0]);
++		if (use_poll)
++			_exit(poll(&pfd, 1, -1) == 1 && (pfd.revents & POLLOUT) ? 0 : 2);
++		_exit(write(p[1], page, sizeof(page)) == sizeof(page) ? 0 : 2);
++	}
++	ASSERT_EQ(wait_asleep(waiter), 0);
++
++	reader = start_fault_reader(_metadata, file, p[0], p[1], op);
++	w = wait_exit(waiter);
++	still = waitpid(reader, &status, WNOHANG);
++	fuse_stall_release(fs, 0);
++	r = wait_exit(reader);
++	if (w == -1)
++		kill(waiter, SIGKILL);
++	if (r == -1)
++		kill(reader, SIGKILL);
++	ASSERT_EQ(w, 0);
++	ASSERT_EQ(still, 0);
++	ASSERT_EQ(r, 0);
++	close(p[0]);
++	close(p[1]);
++}
++
++/* Open our own file for the pipe behind @fd. */
++static int reopen(int fd, int flags)
++{
++	char path[64];
++
++	snprintf(path, sizeof(path), "/proc/self/fd/%d", fd);
++	return open(path, flags);
++}
++
++/* Put @pages pages into the pipe, page n full of 'a' + n, and @tail bytes 't'. */
++static int fill_pattern(int wr, unsigned int pages, size_t tail)
++{
++	char page[CHUNK];
++	unsigned int n;
++
++	for (n = 0; n < pages; n++) {
++		memset(page, 'a' + n, sizeof(page));
++		if (write(wr, page, sizeof(page)) != sizeof(page))
++			return -1;
++	}
++	memset(page, 't', sizeof(page));
++	if (tail && write(wr, page, tail) != (ssize_t)tail)
++		return -1;
 +	return 0;
 +}
 +
- #endif /* PIPE_UTIL_H */
++static bool pattern_ok(const unsigned char *mem, unsigned int first,
++		       unsigned int pages)
++{
++	unsigned int n;
++	size_t i;
++
++	for (n = 0; n < pages; n++) {
++		for (i = 0; i < CHUNK; i++) {
++			if (mem[n * CHUNK + i] != (unsigned char)('a' + first + n))
++				return false;
++		}
++	}
++	return true;
++}
++
++/* What a consumer takes out of a pipe with one call and where it puts it */
++struct batch_read {
++	enum drain_op op;
++	/* Pages before and after the one that the server stalls */
++	unsigned int before, after;
++	/* and bytes behind those. */
++	size_t tail;
++};
++
++/*
++ * Start a task that takes what fill_pattern() wrote out of the pipe with one
++ * call. All of it goes into memory that needs a page fault for each page.
++ * This is new anonymous memory apart from one page in the middle which is
++ * the second page of the file that the server stalls. The task exits with 0
++ * if it got it all and it is what was written. Returns once the task sleeps.
++ */
++static pid_t start_batch_reader(struct __test_metadata *_metadata, int file,
++				int rd, int wr, const struct batch_read *br)
++{
++	size_t after_len = br->after * CHUNK + br->tail;
++	size_t len = (br->before + 1) * CHUNK + after_len;
++	pid_t pid;
++
++	posix_fadvise(file, 0, 0, POSIX_FADV_DONTNEED);
++	pid = fork();
++	ASSERT_GE(pid, 0);
++	if (!pid) {
++		unsigned char *before, *after, *map;
++		struct iovec iov[3];
++		ssize_t n = -1;
++		size_t i;
++
++		close(wr);
++		/* The file isn't open for writing so use a private mapping. */
++		map = mmap(NULL, 2 * CHUNK, PROT_READ | PROT_WRITE, MAP_PRIVATE,
++			   file, 0);
++		before = mmap(NULL, (br->before + 1) * CHUNK, PROT_READ | PROT_WRITE,
++			      MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++		after = mmap(NULL, after_len + CHUNK, PROT_READ | PROT_WRITE,
++			     MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++		if (map == MAP_FAILED || before == MAP_FAILED || after == MAP_FAILED)
++			_exit(1);
++		iov[0].iov_base = before;
++		iov[0].iov_len = br->before * CHUNK;
++		iov[1].iov_base = map + CHUNK;
++		iov[1].iov_len = CHUNK;
++		iov[2].iov_base = after;
++		iov[2].iov_len = after_len;
++		switch (br->op) {
++		case DRAIN_READV:
++			n = readv(rd, iov, 3);
++			break;
++		case DRAIN_VMSPLICE:
++			n = vmsplice(rd, iov, 3, 0);
++			break;
++		}
++		if (n != (ssize_t)len)
++			_exit(2);
++		if (!pattern_ok(before, 0, br->before) ||
++		    !pattern_ok(map + CHUNK, br->before, 1) ||
++		    !pattern_ok(after, br->before + 1, br->after))
++			_exit(5);
++		for (i = 0; i < br->tail; i++) {
++			if (after[br->after * CHUNK + i] != 't')
++				_exit(6);
++		}
++		_exit(0);
++	}
++	ASSERT_EQ(wait_asleep(pid), 0);
++	return pid;
++}
++
++/*
++ * A consumer whose memory needs page faults copies a batch of buffers without
++ * the pipe lock and takes them out of the pipe when it is done with them. It
++ * waits for the server in the middle of four buffers here. Until it is done
++ * they are all still in the pipe and no one else gets at them. A task that
++ * doesn't block is told to retry and a task that blocks sleeps. A writer can
++ * add to the pipe even behind the data in the last of the four buffers but that
++ * isn't for the consumer anymore. When it is done the tasks that were turned
++ * away are notified and find what is left.
++ */
++static void stalled_batch_claims(struct __test_metadata *_metadata,
++				 struct fuse_stall *fs, int file,
++				 enum drain_op op)
++{
++	struct batch_read br = { .op = op, .before = 1, .after = 1, .tail = 100 };
++	size_t len = 3 * CHUNK + 100;
++	struct pollfd pfd = { .events = POLLIN };
++	int p[2], other[2], nb, null, avail = -1, status;
++	pid_t reader, sleeper;
++	char buf[CHUNK];
++
++	ASSERT_EQ(pipe(p), 0);
++	ASSERT_EQ(pipe(other), 0);
++	nb = reopen(p[0], O_RDONLY | O_NONBLOCK);
++	ASSERT_GE(nb, 0);
++	null = open("/dev/null", O_WRONLY);
++	ASSERT_GE(null, 0);
++	ASSERT_EQ(fill_pattern(p[1], 3, 100), 0);
++
++	reader = start_batch_reader(_metadata, file, p[0], p[1], &br);
++
++	/* Nothing is taken out before the batch is done. */
++	ASSERT_EQ(ioctl(p[0], FIONREAD, &avail), 0);
++	ASSERT_EQ(avail, len);
++	ASSERT_EQ(read(nb, buf, sizeof(buf)), -1);
++	ASSERT_EQ(errno, EAGAIN);
++	ASSERT_EQ(tee(nb, other[1], CHUNK, SPLICE_F_NONBLOCK), -1);
++	ASSERT_EQ(errno, EAGAIN);
++	ASSERT_EQ(splice(nb, NULL, null, NULL, CHUNK, SPLICE_F_NONBLOCK), -1);
++	ASSERT_EQ(errno, EAGAIN);
++	ASSERT_EQ(own_sigio(p[0]), 0);
++	pfd.fd = p[0];
++	ASSERT_EQ(poll(&pfd, 1, 0), 0);
++
++	/* It goes behind the tail bytes, into the last buffer of the batch. */
++	memset(buf, 'm', sizeof(buf));
++	ASSERT_EQ(write(p[1], buf, 50), 50);
++	ASSERT_EQ(wait_sigio(OP_TIMEOUT_MS), 0);
++	ASSERT_EQ(poll(&pfd, 1, 0), 0);
++	ASSERT_EQ(ioctl(p[0], FIONREAD, &avail), 0);
++	ASSERT_EQ(avail, len + 50);
++
++	sleeper = fork();
++	ASSERT_GE(sleeper, 0);
++	if (!sleeper) {
++		ssize_t n = read(p[0], buf, sizeof(buf));
++		int i;
++
++		for (i = 0; i < n; i++) {
++			if (buf[i] != 'm')
++				_exit(5);
++		}
++		_exit(n == 50 ? 0 : 2);
++	}
++	ASSERT_EQ(wait_asleep(sleeper), 0);
++	ASSERT_EQ(waitpid(reader, &status, WNOHANG), 0);
++
++	fuse_stall_release(fs, 0);
++	ASSERT_EQ(wait_exit(reader), 0);
++	/* The tasks that were turned away are notified about what is left. */
++	ASSERT_EQ(wait_sigio(OP_TIMEOUT_MS), 0);
++	ASSERT_EQ(wait_exit(sleeper), 0);
++	ASSERT_EQ(ioctl(p[0], FIONREAD, &avail), 0);
++	ASSERT_EQ(avail, 0);
++
++	close(nb);
++	close(null);
++	close(other[0]);
++	close(other[1]);
++	close(p[0]);
++	close(p[1]);
++}
++
++TEST_F(fuse, read_fault_claims_batch)
++{
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_READ_INTO_MAPPING)
++		SKIP(return, "only with a server that sits on reads");
++
++	stalled_batch_claims(_metadata, &self->fs, self->file, DRAIN_READV);
++}
++
++TEST_F(fuse, vmsplice_fault_claims_batch)
++{
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_READ_INTO_MAPPING)
++		SKIP(return, "only with a server that sits on reads");
++
++	stalled_batch_claims(_metadata, &self->fs, self->file, DRAIN_VMSPLICE);
++}
++
++static int op_setsz(void *p)
++{
++	int *fd = p;
++
++	return fcntl(*fd, F_SETPIPE_SZ, CHUNK) == CHUNK ? 0 : 1;
++}
++
++/*
++ * The pipe is resized while a read() copies a batch of buffers without the
++ * pipe lock. Making it bigger replaces the ring that the buffers are in and
++ * the read() still takes out what it has copied and nothing else. Making it
++ * smaller than what is in it waits for the read() if the buffers that it is
++ * about to take out are all that is in the way. With O_NONBLOCK it fails
++ * instead.
++ */
++TEST_F(fuse, read_fault_batch_resize)
++{
++	struct batch_read br = { .op = DRAIN_READV, .before = 1, .after = 1, .tail = 100 };
++	int p[2], nb, size, avail = -1;
++	pid_t reader, shrinker;
++
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_READ_INTO_MAPPING)
++		SKIP(return, "only with a server that sits on reads");
++
++	ASSERT_EQ(pipe(p), 0);
++	nb = reopen(p[1], O_WRONLY | O_NONBLOCK);
++	ASSERT_GE(nb, 0);
++	size = fcntl(p[1], F_GETPIPE_SZ);
++	ASSERT_GT(size, 4 * CHUNK);
++	ASSERT_EQ(fill_pattern(p[1], 3, 100), 0);
++
++	reader = start_batch_reader(_metadata, self->file, p[0], p[1], &br);
++
++	ASSERT_EQ(fcntl(p[1], F_SETPIPE_SZ, 2 * size), 2 * size);
++	ASSERT_EQ(fcntl(p[1], F_SETPIPE_SZ, size), size);
++	ASSERT_EQ(fcntl(nb, F_SETPIPE_SZ, CHUNK), -1);
++	ASSERT_EQ(errno, EBUSY);
++	shrinker = fork();
++	ASSERT_GE(shrinker, 0);
++	if (!shrinker)
++		_exit(op_setsz(&p[1]));
++	ASSERT_EQ(wait_asleep(shrinker), 0);
++	ASSERT_EQ(ioctl(p[0], FIONREAD, &avail), 0);
++	ASSERT_EQ(avail, 3 * CHUNK + 100);
++
++	fuse_stall_release(&self->fs, 0);
++	ASSERT_EQ(wait_exit(reader), 0);
++	ASSERT_EQ(wait_exit(shrinker), 0);
++	ASSERT_EQ(fcntl(p[1], F_GETPIPE_SZ), CHUNK);
++	ASSERT_EQ(ioctl(p[0], FIONREAD, &avail), 0);
++	ASSERT_EQ(avail, 0);
++
++	close(nb);
++	close(p[0]);
++	close(p[1]);
++}
++
++/*
++ * Test a read() of more than one batch from a full pipe. When it drops the
++ * pipe lock for the second batch the first one is out of the pipe and a
++ * writer that waits for space gets it then and not when the read() is done.
++ */
++TEST_F(fuse, read_fault_batch_wakes_writer)
++{
++	struct batch_read br = { .op = DRAIN_READV, .before = 16, .after = 3 };
++	int p[2], status, w, still;
++	pid_t reader, waiter;
++	char page[CHUNK];
++
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_READ_INTO_MAPPING)
++		SKIP(return, "only with a server that sits on reads");
++
++	ASSERT_EQ(pipe(p), 0);
++	ASSERT_EQ(fcntl(p[1], F_SETPIPE_SZ, 32 * CHUNK), 32 * CHUNK);
++	ASSERT_EQ(fill_pattern(p[1], 32, 0), 0);
++
++	waiter = fork();
++	ASSERT_GE(waiter, 0);
++	if (!waiter) {
++		close(p[0]);
++		memset(page, 'w', sizeof(page));
++		_exit(write(p[1], page, sizeof(page)) == sizeof(page) ? 0 : 2);
++	}
++	ASSERT_EQ(wait_asleep(waiter), 0);
++
++	reader = start_batch_reader(_metadata, self->file, p[0], p[1], &br);
++	w = wait_exit(waiter);
++	still = waitpid(reader, &status, WNOHANG);
++	fuse_stall_release(&self->fs, 0);
++	if (w == -1)
++		kill(waiter, SIGKILL);
++	ASSERT_EQ(w, 0);
++	ASSERT_EQ(still, 0);
++	ASSERT_EQ(wait_exit(reader), 0);
++
++	close(p[0]);
++	close(p[1]);
++}
++
++/* A read() makes the space and a write() waits for it. */
++TEST_F(fuse, read_fault_wakes_writer)
++{
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_READ_INTO_MAPPING)
++		SKIP(return, "only with a server that sits on reads");
++
++	stalled_drain_wakes(_metadata, &self->fs, self->file, DRAIN_READV, false);
++}
++
++/* A task waits for the space in poll(). */
++TEST_F(fuse, read_fault_wakes_poll)
++{
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_READ_INTO_MAPPING)
++		SKIP(return, "only with a server that sits on reads");
++
++	stalled_drain_wakes(_metadata, &self->fs, self->file, DRAIN_READV, true);
++}
++
++/* A vmsplice() into memory makes the space. */
++TEST_F(fuse, vmsplice_fault_wakes_writer)
++{
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_READ_INTO_MAPPING)
++		SKIP(return, "only with a server that sits on reads");
++
++	stalled_drain_wakes(_metadata, &self->fs, self->file, DRAIN_VMSPLICE, false);
++}
++
++/*
++ * Test that one vmsplice() is one piece in the pipe as well no matter what
++ * it takes to get at the pages of its segments.
++ */
++TEST_F(fuse, vmsplice_fault_one_piece)
++{
++	struct pollfd pfd = { .events = POLLIN };
++	unsigned char in[4 * CHUNK];
++	int p[2], avail = -1, status;
++	pid_t pid;
++
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_WRITE_FROM_MAPPING)
++		SKIP(return, "only with a server that sits on reads");
++
++	ASSERT_EQ(pipe2(p, O_NONBLOCK), 0);
++	pid = start_fault_writer(_metadata, self->file, p[0], p[1], FAULT_VMSPLICE, 0);
++
++	ASSERT_EQ(ioctl(p[0], FIONREAD, &avail), 0);
++	ASSERT_EQ(avail, 0);
++	pfd.fd = p[0];
++	ASSERT_EQ(poll(&pfd, 1, 0), 0);
++	ASSERT_EQ(write(p[1], "w", 1), 1);
++
++	fuse_stall_release(&self->fs, 0);
++	ASSERT_EQ(waitpid(pid, &status, 0), pid);
++	ASSERT_TRUE(WIFEXITED(status));
++	ASSERT_EQ(WEXITSTATUS(status), 0);
++
++	ASSERT_EQ(read(p[0], in, sizeof(in)), 1 + 2 * CHUNK);
++	ASSERT_EQ(in[0], 'w');
++	ASSERT_TRUE(fault_data_ok(in, 1));
++	close(p[0]);
++	close(p[1]);
++}
++
++/*
++ * Test that a vmsplice() doesn't put more into the pipe than there was space
++ * for when it started even if a reader makes more space while it gets at its
++ * pages.
++ */
++TEST_F(fuse, vmsplice_room)
++{
++	const size_t len = 32 * CHUNK;
++	unsigned char in[CHUNK];
++	int p[2], size, status, slots, i;
++	struct iovec iov[3];
++	char *map, *data;
++	pid_t pid;
++
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_WRITE_FROM_MAPPING)
++		SKIP(return, "only with a server that sits on reads");
++
++	ASSERT_EQ(pipe2(p, O_NONBLOCK), 0);
++	size = fcntl(p[1], F_GETPIPE_SZ);
++	ASSERT_GT(size, 4 * CHUNK);
++	slots = size / CHUNK;
++	ASSERT_LT(slots, 30);
++
++	/* Two buffers are taken so there is space for @slots - 2. */
++	data = mmap(NULL, len, PROT_READ | PROT_WRITE,
++		    MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	ASSERT_NE(data, MAP_FAILED);
++	memset(data, 'x', len);
++	ASSERT_EQ(write(p[1], data, 2 * CHUNK), 2 * CHUNK);
++
++	pid = fork();
++	ASSERT_GE(pid, 0);
++	if (!pid) {
++		ssize_t n;
++
++		map = mmap(NULL, 2 * CHUNK, PROT_READ, MAP_SHARED, self->file, 0);
++		if (map == MAP_FAILED)
++			_exit(1);
++		/* More than fits and the server stalls the second page. */
++		iov[0].iov_base = data;
++		iov[0].iov_len = CHUNK;
++		iov[1].iov_base = map + CHUNK;
++		iov[1].iov_len = CHUNK;
++		iov[2].iov_base = data + CHUNK;
++		iov[2].iov_len = 30 * CHUNK;
++		n = vmsplice(p[1], iov, 3, 0);
++		_exit(n == (ssize_t)(slots - 2) * CHUNK ? 0 : 2);
++	}
++	ASSERT_EQ(wait_asleep(pid), 0);
++
++	/* More space now. It isn't for the vmsplice() that is under way. */
++	for (i = 0; i < 2; i++)
++		ASSERT_EQ(read(p[0], in, sizeof(in)), sizeof(in));
++
++	fuse_stall_release(&self->fs, 0);
++	ASSERT_EQ(waitpid(pid, &status, 0), pid);
++	ASSERT_TRUE(WIFEXITED(status));
++	ASSERT_EQ(WEXITSTATUS(status), 0);
++	close(p[0]);
++	close(p[1]);
++}
++
++/* Start a task that splices a page from the stream into @wr. Returns once it sleeps. */
++static pid_t start_stream_splicer(struct __test_metadata *_metadata,
++				  const char *stream, int rd, int wr)
++{
++	pid_t pid;
++
++	pid = fork();
++	ASSERT_GE(pid, 0);
++	if (!pid) {
++		int s = open(stream, O_RDONLY);
++		ssize_t n;
++
++		if (s < 0)
++			_exit(1);
++		if (rd >= 0)
++			close(rd);
++		n = splice(s, NULL, wr, NULL, CHUNK, 0);
++		if (n < 0 && errno == EPIPE)
++			_exit(3);
++		_exit(n == CHUNK ? 0 : 2);
++	}
++	ASSERT_EQ(wait_asleep(pid), 0);
++	return pid;
++}
++
++/* Are the @len bytes in @in those of the stream from @pos on? */
++static bool stream_data_ok(const unsigned char *in, size_t pos, size_t len)
++{
++	size_t i;
++
++	for (i = 0; i < len; i++) {
++		if (in[i] != fuse_stall_byte(pos + i))
++			return false;
++	}
++	return true;
++}
++
++/*
++ * Test a splice() from a file whose reads can't be repeated while we write to
++ * the pipe. The space for what the splice reads is reserved before it reads. So
++ * we only get the rest of the pipe, what was read goes in and the next read
++ * gets what follows it in the stream.
++ */
++TEST_F(fuse, stream_competing_writer)
++{
++	unsigned char in[CHUNK], data[CHUNK];
++	int p[2], size, nr, count = 0, i, s;
++	pid_t pid;
++
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_SPLICE_FROM_FILE)
++		SKIP(return, "once is enough");
++
++	ASSERT_EQ(pipe2(p, O_NONBLOCK), 0);
++	size = fcntl(p[1], F_GETPIPE_SZ);
++	ASSERT_GT(size, 4 * CHUNK);
++	nr = size / CHUNK;
++	pid = start_stream_splicer(_metadata, self->fs.stream, p[0], p[1]);
++
++	memset(data, 'x', sizeof(data));
++	while (write(p[1], data, sizeof(data)) == sizeof(data))
++		count++;
++	ASSERT_EQ(errno, EAGAIN);
++	ASSERT_GT(count, 0);
++	ASSERT_LT(count, nr);
++
++	fuse_stall_release(&self->fs, 1);
++	ASSERT_EQ(wait_exit(pid), 0);
++	for (i = 0; i < count; i++) {
++		ASSERT_EQ(read(p[0], in, sizeof(in)), sizeof(in));
++		ASSERT_EQ(in[0], 'x');
++		ASSERT_EQ(in[CHUNK - 1], 'x');
++	}
++	ASSERT_EQ(read(p[0], in, sizeof(in)), sizeof(in));
++	ASSERT_TRUE(stream_data_ok(in, 0, CHUNK));
++
++	/* Nothing was read from the stream but that one page. */
++	s = open(self->fs.stream, O_RDONLY);
++	ASSERT_GE(s, 0);
++	ASSERT_EQ(splice(s, NULL, p[1], NULL, CHUNK, 0), CHUNK);
++	ASSERT_EQ(read(p[0], in, sizeof(in)), sizeof(in));
++	ASSERT_TRUE(stream_data_ok(in, CHUNK, CHUNK));
++	close(s);
++	close(p[0]);
++	close(p[1]);
++}
++
++/*
++ * The last reader goes away while the splice() reads from the stream. What it
++ * reads goes into the pipe anyway and a reader that comes later finds it.
++ */
++TEST_F(fuse, stream_reader_gone)
++{
++	unsigned char in[CHUNK];
++	char wr_path[64];
++	int p[2], fd;
++	pid_t pid;
++
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_SPLICE_FROM_FILE)
++		SKIP(return, "once is enough");
++
++	ASSERT_EQ(pipe(p), 0);
++	snprintf(wr_path, sizeof(wr_path), "/proc/self/fd/%d", p[1]);
++	pid = start_stream_splicer(_metadata, self->fs.stream, p[0], p[1]);
++
++	close(p[0]);
++	fuse_stall_release(&self->fs, 1);
++	ASSERT_EQ(wait_exit(pid), 0);
++
++	fd = open(wr_path, O_RDONLY | O_NONBLOCK);
++	ASSERT_GE(fd, 0);
++	ASSERT_EQ(read(fd, in, sizeof(in)), sizeof(in));
++	ASSERT_TRUE(stream_data_ok(in, 0, CHUNK));
++	close(fd);
++	close(p[1]);
++}
++
++/* A FUSE device that belongs to a mount at @dir. No one has to serve it. */
++static int mount_fuse_dev(char *dir)
++{
++	char opts[128];
++	int dev;
++
++	if (!mkdtemp(dir))
++		return -1;
++	dev = open("/dev/fuse", O_RDWR | O_CLOEXEC);
++	if (dev < 0)
++		return -1;
++	snprintf(opts, sizeof(opts), "fd=%d,rootmode=40000,user_id=%d,group_id=%d",
++		 dev, getuid(), getgid());
++	if (mount("pipe_fuse", dir, "fuse.pipe_fuse", MS_NOSUID | MS_NODEV, opts)) {
++		close(dev);
++		return -1;
++	}
++	return dev;
++}
++
++/*
++ * Splice a page of the pipe at @path into the FUSE device @dev in a child
++ * that has a handler for SIGUSR1 which counts in @count. The pipe has
++ * nothing that the device takes so the child exits with 0 if the splice
++ * failed with EINVAL which is what it does when nothing is in the way.
++ */
++static pid_t start_dev_splicer(const char *path, int dev, int sa_flags, int *count)
++{
++	struct sigaction sa = { .sa_handler = count_signal, .sa_flags = sa_flags };
++	pid_t pid = fork();
++	int in;
++
++	if (pid)
++		return pid;
++	nr_signals = count;
++	in = open(path, O_RDONLY);
++	if (in < 0 || sigaction(SIGUSR1, &sa, NULL))
++		_exit(3);
++	if (splice(in, NULL, dev, NULL, CHUNK, 0) != -1)
++		_exit(1);
++	_exit(errno == EINVAL ? 0 : 2);
++}
++
++/*
++ * A splice() into the device of a FUSE filesystem takes buffers out of the pipe
++ * and doesn't wait for data. It needs to leave the ones alone that another task
++ * is writing out and waits for them. This used to be a wait for the pipe lock.
++ * It hasn't taken anything when it waits so it takes signals in the meantime
++ * and keeps waiting, it can be stopped, frozen and killed and ultimately it
++ * does what it does when nothing is in the way.
++ */
++TEST_F(fuse, dev_splice_waits)
++{
++	char dir[] = "/tmp/pipe-fuse-dev-XXXXXX", page[CHUNK];
++	int dev, i, ret, status, avail = -1, *counts;
++	pid_t pid, pids[2];
++
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_SPLICE_TO_FILE)
++		SKIP(return, "only for a splice() that writes the pipe out");
++
++	dev = mount_fuse_dev(dir);
++	ASSERT_GE(dev, 0);
++	counts = mmap(NULL, 4096, PROT_READ | PROT_WRITE,
++		      MAP_SHARED | MAP_ANONYMOUS, -1, 0);
++	ASSERT_NE(counts, MAP_FAILED);
++
++	/* A page that is left when the holder is done with its own. */
++	memset(page, 'x', sizeof(page));
++	ASSERT_EQ(write(self->wr, page, sizeof(page)), sizeof(page));
++
++	pid = start_dev_splicer(self->rd_path, dev, 0, &counts[2]);
++	ASSERT_GT(pid, 0);
++	ASSERT_EQ(wait_interruptible(pid), 0);
++	ret = freeze_task(pid);
++	if (ret >= 0)
++		ASSERT_EQ(ret, 0);
++	ASSERT_EQ(kill(pid, SIGKILL), 0);
++	ASSERT_EQ(wait_exit(pid), -2);
++
++	/* Two that wait, a handler without SA_RESTART and one with it. */
++	for (i = 0; i < 2; i++) {
++		pids[i] = start_dev_splicer(self->rd_path, dev,
++					    i ? SA_RESTART : 0, &counts[i]);
++		ASSERT_GT(pids[i], 0);
++		ASSERT_EQ(signal_waiter(pids[i], &counts[i]), 0);
++	}
++	/* Nothing has been taken out of the pipe. */
++	ASSERT_EQ(ioctl(self->rd, FIONREAD, &avail), 0);
++	ASSERT_EQ(avail, 2 * CHUNK);
++
++	fuse_stall_release(&self->fs, 1);
++	ASSERT_EQ(waitpid(self->holder, &status, 0), self->holder);
++	for (i = 0; i < 2; i++) {
++		ASSERT_EQ(wait_exit(pids[i]), 0);
++		ASSERT_EQ(counts[i], 1);
++	}
++
++	umount2(dir, MNT_DETACH);
++	close(dev);
++	rmdir(dir);
++}
++
++struct dev_arg {
++	const char *rd_path;
++	int rd, dev;
++};
++
++static int op_dev_splice_nonblock(void *p)
++{
++	struct dev_arg *arg = p;
++	int in;
++
++	/* Either the file of the pipe is non-blocking ... */
++	if (splice(arg->rd, NULL, arg->dev, NULL, CHUNK, 0) != -1 || errno != EAGAIN)
++		return 1;
++	/* ... or the call is. */
++	in = open(arg->rd_path, O_RDONLY);
++	if (in < 0)
++		return 2;
++	if (splice(in, NULL, arg->dev, NULL, CHUNK, SPLICE_F_NONBLOCK) != -1 ||
++	    errno != EAGAIN)
++		return 3;
++	return 0;
++}
++
++/*
++ * A task that may not block isn't made to wait for them. It is told to retry
++ * and is notified when the other task is done with them. The read side gets its
++ * SIGIO then although nothing has been written.
++ */
++TEST_F(fuse, dev_splice_nonblock)
++{
++	char dir[] = "/tmp/pipe-fuse-dev-XXXXXX", page[CHUNK];
++	struct dev_arg arg = { .rd_path = self->rd_path, .rd = self->rd };
++	int status;
++
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_SPLICE_TO_FILE)
++		SKIP(return, "only for a splice() that writes the pipe out");
++
++	arg.dev = mount_fuse_dev(dir);
++	ASSERT_GE(arg.dev, 0);
++
++	/* A page that is left when the holder is done with its own. */
++	memset(page, 'x', sizeof(page));
++	ASSERT_EQ(write(self->wr, page, sizeof(page)), sizeof(page));
++	ASSERT_EQ(own_sigio(self->rd), 0);
++
++	ASSERT_EQ(run_op(op_dev_splice_nonblock, &arg), 0);
++	ASSERT_EQ(wait_sigio(100), -1);
++
++	fuse_stall_release(&self->fs, 1);
++	ASSERT_EQ(waitpid(self->holder, &status, 0), self->holder);
++	ASSERT_EQ(wait_sigio(OP_TIMEOUT_MS), 0);
++
++	/* Nothing is in the way now. The page isn't what the device takes. */
++	ASSERT_EQ(splice(self->rd, NULL, arg.dev, NULL, CHUNK, 0), -1);
++	ASSERT_EQ(errno, EINVAL);
++
++	umount2(dir, MNT_DETACH);
++	close(arg.dev);
++	rmdir(dir);
++}
++
++/* As much of io_uring as it takes to submit a request and to see it complete. */
++struct ring {
++	int fd;
++	unsigned int *sq_tail, *sq_mask, *sq_array;
++	unsigned int *cq_head, *cq_tail, *cq_mask;
++	struct io_uring_sqe *sqes;
++	struct io_uring_cqe *cqes;
++};
++
++static int ring_setup(struct ring *r)
++{
++	struct io_uring_params p = {};
++	char *sq, *cq;
++
++	r->fd = syscall(__NR_io_uring_setup, 4, &p);
++	if (r->fd < 0)
++		return -1;
++	sq = mmap(NULL, p.sq_off.array + p.sq_entries * sizeof(__u32),
++		  PROT_READ | PROT_WRITE, MAP_SHARED, r->fd, IORING_OFF_SQ_RING);
++	cq = mmap(NULL, p.cq_off.cqes + p.cq_entries * sizeof(struct io_uring_cqe),
++		  PROT_READ | PROT_WRITE, MAP_SHARED, r->fd, IORING_OFF_CQ_RING);
++	r->sqes = mmap(NULL, p.sq_entries * sizeof(struct io_uring_sqe),
++		       PROT_READ | PROT_WRITE, MAP_SHARED, r->fd, IORING_OFF_SQES);
++	if (sq == MAP_FAILED || cq == MAP_FAILED || r->sqes == MAP_FAILED)
++		return -1;
++	r->sq_tail = (unsigned int *)(sq + p.sq_off.tail);
++	r->sq_mask = (unsigned int *)(sq + p.sq_off.ring_mask);
++	r->sq_array = (unsigned int *)(sq + p.sq_off.array);
++	r->cq_head = (unsigned int *)(cq + p.cq_off.head);
++	r->cq_tail = (unsigned int *)(cq + p.cq_off.tail);
++	r->cq_mask = (unsigned int *)(cq + p.cq_off.ring_mask);
++	r->cqes = (struct io_uring_cqe *)(cq + p.cq_off.cqes);
++	return 0;
++}
++
++static int ring_submit(struct ring *r, const struct io_uring_sqe *sqe)
++{
++	unsigned int tail = *r->sq_tail, idx = tail & *r->sq_mask;
++
++	r->sqes[idx] = *sqe;
++	r->sq_array[idx] = idx;
++	__atomic_store_n(r->sq_tail, tail + 1, __ATOMIC_RELEASE);
++	return syscall(__NR_io_uring_enter, r->fd, 1, 0, 0, NULL, 0) == 1 ? 0 : -1;
++}
++
++/* Wait for the request @user_data to complete. Returns 0 with its result. */
++static int ring_reap(struct ring *r, __u64 user_data, int *res, int timeout_ms)
++{
++	long long end = now_ms() + timeout_ms;
++
++	for (;;) {
++		unsigned int head = *r->cq_head;
++
++		if (head != __atomic_load_n(r->cq_tail, __ATOMIC_ACQUIRE)) {
++			struct io_uring_cqe *cqe = &r->cqes[head & *r->cq_mask];
++			bool ours = cqe->user_data == user_data;
++
++			*res = cqe->res;
++			__atomic_store_n(r->cq_head, head + 1, __ATOMIC_RELEASE);
++			if (ours)
++				return 0;
++			continue;
++		}
++		if (now_ms() >= end)
++			return -1;
++		usleep(1000);
++	}
++}
++
++/* Wait until an io_uring worker of this task sleeps and stays asleep. */
++static int wait_worker_asleep(void)
++{
++	long long end = now_ms() + OP_TIMEOUT_MS;
++	char path[320], comm[32];
++
++	while (now_ms() < end) {
++		DIR *dir = opendir("/proc/self/task");
++		struct dirent *e;
++		pid_t tid = 0;
++
++		if (!dir)
++			return -1;
++		while (!tid && (e = readdir(dir))) {
++			ssize_t n;
++			int fd;
++
++			snprintf(path, sizeof(path), "/proc/self/task/%s/comm", e->d_name);
++			fd = open(path, O_RDONLY);
++			if (fd < 0)
++				continue;
++			n = read(fd, comm, sizeof(comm) - 1);
++			close(fd);
++			if (n > 8 && !strncmp(comm, "iou-wrk-", 8))
++				tid = atoi(e->d_name);
++		}
++		closedir(dir);
++		if (tid && task_state(tid) == 'S') {
++			usleep(50000);
++			if (task_state(tid) == 'S')
++				return 0;
++		}
++		usleep(1000);
++	}
++	return -1;
++}
++
++struct uring_arg {
++	const char *rd_path;
++	int dev;
++	bool cancel;
++};
++
++#define RING_UNAVAILABLE	77
++
++/*
++ * Have io_uring splice a page of the pipe into the FUSE device. Its worker
++ * waits behind the holder. Cancel the request then, or leave with it.
++ */
++static int op_dev_splice_uring(void *p)
++{
++	struct uring_arg *arg = p;
++	struct io_uring_sqe sqe = {};
++	struct ring r;
++	int in, res;
++
++	in = open(arg->rd_path, O_RDONLY);
++	if (in < 0)
++		return 1;
++	if (ring_setup(&r))
++		return RING_UNAVAILABLE;
++
++	sqe.opcode = IORING_OP_SPLICE;
++	sqe.fd = arg->dev;
++	sqe.splice_fd_in = in;
++	sqe.len = CHUNK;
++	sqe.off = -1;
++	sqe.splice_off_in = -1;
++	sqe.user_data = 1;
++	if (ring_submit(&r, &sqe))
++		return 2;
++	if (wait_worker_asleep())
++		return 3;
++	if (!ring_reap(&r, 1, &res, 0))
++		return 4;
++	if (!arg->cancel)
++		return 0;
++
++	memset(&sqe, 0, sizeof(sqe));
++	sqe.opcode = IORING_OP_ASYNC_CANCEL;
++	sqe.addr = 1;
++	sqe.user_data = 2;
++	if (ring_submit(&r, &sqe))
++		return 5;
++	if (ring_reap(&r, 1, &res, OP_TIMEOUT_MS))
++		return 6;
++	/* There is no system call to restart for io_uring. */
++	return res == -EINTR ? 0 : 7;
++}
++
++/*
++ * Test the same wait when io_uring does the splice. The request can be
++ * cancelled while its worker waits and a task can exit with such a request
++ * pending. When this was a wait that only a fatal signal ends neither
++ * worked. The request stayed and a task that exited hung until the holder
++ * was done.
++ */
++TEST_F(fuse, dev_splice_uring)
++{
++	char dir[] = "/tmp/pipe-fuse-dev-XXXXXX", page[CHUNK];
++	struct uring_arg arg = { .rd_path = self->rd_path, .cancel = true };
++	int ret, status, avail = -1;
++
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_SPLICE_TO_FILE)
++		SKIP(return, "only for a splice() that writes the pipe out");
++
++	arg.dev = mount_fuse_dev(dir);
++	ASSERT_GE(arg.dev, 0);
++	memset(page, 'x', sizeof(page));
++	ASSERT_EQ(write(self->wr, page, sizeof(page)), sizeof(page));
++
++	ret = run_op(op_dev_splice_uring, &arg);
++	if (ret != RING_UNAVAILABLE) {
++		ASSERT_EQ(ret, 0);
++		arg.cancel = false;
++		ASSERT_EQ(run_op(op_dev_splice_uring, &arg), 0);
++
++		/* Nothing has been taken out of the pipe. */
++		ASSERT_EQ(ioctl(self->rd, FIONREAD, &avail), 0);
++		ASSERT_EQ(avail, 2 * CHUNK);
++
++		fuse_stall_release(&self->fs, 1);
++		ASSERT_EQ(waitpid(self->holder, &status, 0), self->holder);
++	}
++
++	umount2(dir, MNT_DETACH);
++	close(arg.dev);
++	rmdir(dir);
++	if (ret == RING_UNAVAILABLE)
++		SKIP(return, "no io_uring");
++}
++
++TEST_HARNESS_MAIN
 
 -- 
 2.53.0
