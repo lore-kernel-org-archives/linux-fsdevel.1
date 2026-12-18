@@ -1,66 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585644;
-	b=XZc6NW3deb8hWB0ISyh7cLw0QoF4N49vrbKfSSzKm3HEMKV+0FooOnHJI6BsEt7GOPqX
-	 bWRGcZkpLA5HBmMX2kae74wKQcLRclg1+zE+yFWeJBs1Pw/QH5hJ12wh8XQZIiuEWBZEk
-	 pgyQHy2U6H37VBAEWRUJR/a25wSWwUFslFpsU0hcA+yZpAetZCy083L2se5/EKTW2B8og
-	 LmFilThvdiDvHK5U+JmnJ4G7WNVgUQNOP2bDDUqSqmvLjuBTAxqBs0D2TlvAlHjSGKMN2
-	 89Hf0r4CkbyBHkX79UKY6n4v4mMI7jzn8ex1WzfCyUtch1RVam7q6tAC03Kc44eHxYg==
+	t=1797586984;
+	b=b7kQB+7dIktdERK6H0ZWDyk0eOvQc/KKs/4tOcI26cGtUluCD5NLHFDIJB1qojo2cvqv
+	 iQo6OCt4NvU3wFG1kS7VcGCpHaLTPQPaLJU0oAE/mzmpOLFLHEEiIJ4f8qtY7R1XaD/iH
+	 UiTgfWF0K2d69LhWsScXakaMFa0qvA+xbOm5mxA5hC/StCpenpXTpMDNQFZvJJ8emteCf
+	 7hsl67Jsez6sVM+IgwiWoPa6V4LH3SSZqRpwXMk2XuF/t48rIBhYHTEPIgfGkuHhqfTX4
+	 6X12ZGzw+EEJPJqi2oQF/ccq578VKH6jqYXGQWxMFxq69v821j5W/xRoJj2/PvpsqPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586984;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=gc06dDAp28k5p8ZYIYquRzeMqXIH9w9oiuzVgpCF6OM=;
-	b=JBSjmESLEiAKDZ/BnJNHWC+awp2kFXQvq2csbH6zSX/bbtGwc15XgAkQtbaCKoPJ7C+R
-	 uraiwTDJOhcKH6on0PC/tIpNY1RucV6weaYgQooPFxGl4cMURZCfjbGF4HGA1KZrN5Ss5
-	 pQ9NeVOFx9QeuxWQFKUodNmnBGnAgbvWTY6vuiqAtjSJihz/9AWrxtrrLCVMmOnUHdlK5
-	 1EsRBz6gsBPbQqMDONToBmVrVOqJcPvVwCglMDbITdweNYIIXX5JeSWzYUnoYh9Aopjxl
-	 CD6eOe26gYfQH8sGjKgVCYH+UYX3VZSz5QSFX7i5CK5SqNgX4RZN5IdzYkURvc/j0dw==
+	bh=W39tJvhBCzl1RQcCFewnSP7xC9YxPcVVPK/ftkDdRoQ=;
+	b=hFQSjGQFxagfjh4e1uh+tgMQja9Hm4Fv6wRbi/fvLBobUBxxWesoEkDMQKEY9ysCiKta
+	 IanVeGjM/3bPc5ihCfSlZygPPsQm1qYDOWuI7YBJinMjhtdk4IrX7FcwykvzunvkGbpN1
+	 jCWF3TaSr60Xj4aWnQ4kT2KxZJ9M1KHn6riA2QCl0HPSHjNpX9y1rcXZsrlvt6Kq0/u0I
+	 mOowkRNf7wpPwA69eCfnMN+/jFC/NNVeusC7iGPRgOiOJn9NS7MhyvpC+cNavf+rQNr/z
+	 st3uQb6rI8rDuxhJHelG6LmkqXXL9CFV0Axmn9mmW52aGPNbgfvDlkYWgAYVWMdkKcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNovOyOR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ec1qNYpa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5E5606A32D;
-	Fri, 18 Dec 2026 09:20:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8957F606A32D
+	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 09:43:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNovOyOR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C29A1F000DC;
-	Fri, 18 Dec 2026 09:20:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ec1qNYpa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E55A21F000D9;
+	Fri, 18 Dec 2026 09:43:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797585644;
-	bh=gc06dDAp28k5p8ZYIYquRzeMqXIH9w9oiuzVgpCF6OM=;
+	s=k20260515; t=1797586984;
+	bh=W39tJvhBCzl1RQcCFewnSP7xC9YxPcVVPK/ftkDdRoQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oNovOyORmlFEsZXMzZU0FsLMv6Flss4a0vSbJO01fMmVyhTyIwExqXZf85Fgq+3PO
-	 azcSmD8JUtsNloQ2s2zupZNLwzhQeF2PC20Im1x7fUBS6GpDfEG87rpODQaIB+Rjgs
-	 vFXclmklfe+20A7HzEWk/ZBpjqPL/sc5pvQKTbKK1LytfpGci1rdEYgWDDOaisk6NC
-	 hoikpYRhl0aUBTfNebT5EN3znT4FTgK4munAOovv69lQzKkJxihRt/RF15dafeqKpa
-	 gf3jmztpQQOSByRdHVJwcZL9UKjSramB8mFE7M24wk+Nza6GzG06GN+U9MdmQ20Lh3
-	 mZyfJxXOjGXkw==
-Date: Fri, 18 Dec 2026 10:20:35 +0100
+	b=Ec1qNYpaHKVblDTMdnxpw9VYAqT+FefiujiEREdAhNk5YJ5iXopvPPk/vPYLsiqjC
+	 OD9UDpgVzIK5s5SDGfm6+1T7mO0gFGMEfdIupd3Ea2IprsmkTHDgdpETYun0/8uXk+
+	 K2qx5O+9Y2ea1j7FUCZXgtTcI4tsGtbtpqqkDvpxPJ2B3aRORMaFPvXMcgPCXauVQS
+	 DTHH5oIvwB+GnWfnT7TQDP+u9cA8DSq1Sq/yTy5XuoMOzbn+KvHMZPQWHy3ZBJ3Uzq
+	 gVRJjVq1Gya3zVtftWDJHFRH5lSdqty9sxL5bXoqsjOlleFaIe1pR8UINKZVP74+kk
+	 U/uPBsYIFazWA==
+Date: Fri, 18 Dec 2026 10:43:00 +0100
 From: Christian Brauner <brauner@kernel.org>
-To: Andy Lutomirski <luto@amacapital.net>
-Cc: Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, 
-	apparmor@lists.ubuntu.com, "Hallgrimur H. Gunnarsson" <halg@google.com>, 
-	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, Jonathan Calmels <jcalmels@3xx0.net>, 
-	Jann Horn <jannh@google.com>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-Message-ID: <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
+To: Erin =?utf-8?Q?Kalouskov=C3=A1?= <erin.kalouskova@nic.cz>
+Cc: viro@zeniv.linux.org.uk, jack@suse.cz, linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH] fs: introduce explicit STATMOUNT_BY_NS_FD flag
+Message-ID: <20261218-militant-kaufpreis-eisbein-89f6c45b1251@brauner>
+References: <20261210-behandelbar-skifahren-gesegelt-b6f675f6e8c9@brauner>
+ <20261211202902.344975-1-erin.kalouskova@nic.cz>
+ <20261211202902.344975-2-erin.kalouskova@nic.cz>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -73,30 +61,24 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
+In-Reply-To: <20261211202902.344975-2-erin.kalouskova@nic.cz>
 
-On Thu, Dec 10, 2026 at 07:14:46AM -0800, Andy Lutomirski wrote:
+On Fri, Dec 11, 2026 at 09:29:00PM +0100, Erin Kalousková wrote:
+> When mnt_ns_fd is set to zero, listmount / statmount treat this as if
+> mnt_ns_fd was unsed and proceeded to use current context's mount
+> namespace.
 > 
+> Flag LISTMOUNT_BY_NS_FD introduced in this patch (and
+> STATMOUNT_BY_NS_FD, which are the same) explicitly requests use of the
+> mnt_ns_fd.
 > 
-> > On Dec 10, 2026, at 6:27 AM, Christian Brauner <brauner@kernel.org> wrote:
-> > 
-> > ﻿On Tue, Dec 01, 2026 at 02:38:33PM -0800, Andy Lutomirski wrote:
-> >> I'm thinking that this isn't a problem (except with LSMs, and I have
-> >> that covered).  So I actually suggest relaxing the rule so that
-> >> CLONE_PIDFD_AUTOKILL | CLONE_NEWUSER | CLONE_CLEAR_NNP is also
-> >> allowed, mostly for consistency.  (I'm less comfortable with it
-> >> without the CLONE_CLEAR_NNP part because that would bypass LSMs, at
-> >> least the way I've structured it.)
-> >> 
-> >> What do you think?
-> > 
-> > Yeah, that sounds totally fine. The caller owns the new user namespace.
-> > Which means they have CAP_KILL over everything. So they can already
-> > kill(2) whatever autokill would kill.
+> If this flag is set, mnt_ns_id has to be non-zero.
 > 
-> I feel silly :)  I came up with a far more elaborate argument that the
-> caller could still kill the target, but yours is much more
-> straightforward.  I’ll update the comments and such and send it out.
+> This flag is for statmount in conflict with STATMOUNT_BY_FD, as they
+> both share the same field.
+> 
+> Signed-off-by: Erin Kalousková <erin.kalouskova@nic.cz>
+> Suggested-by: Christian Brauner <brauner@kernel.org>
+> ---
 
-An LLM might be the only thing left able to understand all the reasons
-for why X holds privilege over Y. ;)
+Please split into semantic changes and test changes. Thanks!
