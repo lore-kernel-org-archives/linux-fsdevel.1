@@ -1,79 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797595821;
-	b=W0bX4cI/NGx6aL9gR8MP1AC/blzMRfWkMY/yrF1Yjj8lpFu3aRFNk+BGUi1qpTC66qpt
-	 W6fqCzcmqe66V25FApUwAGf2vo2En2Uppf25hiaLGPSXMkmzTCKMcADH9A2oT4wcosT67
-	 PumSTDGzUo+NI9KXfvqXLVlF8EdCh30yjwT+nd6KMlwNThuvio4zCbOOgLNnS7MYxBRN5
-	 HaMqDtQeetTN5U5txcfcnhIa8KHzfjxWr43EyY0BZzwG7kQYszjx08T3j+FFO5RlJ11hi
-	 tBEf9aGiJDXyaxO9UP8vOf5ZALQX641roOypPI7akDJrDQEvIQ6N7mi+4FINhItDEKA==
+	t=1797595938;
+	b=AH9Y4sAAsKrr/g/QaoyD6faum2iBAp/DTDtzgazGnVHOygZ+b5Q79DpjvwiDQWSeH5ZH
+	 59uxlmpXLWQnSfm3FgpoP22TyZeiMxIW3rYmVVFqP9b9/3qZpsRWJanV5WIxbGyOcqHmP
+	 yKVO7V5Idz9WuDuqdBIePPLJ3gQBkSHDzpQErhsT3QqAcpgxxJLCnpRs/avyNlzmB8qvw
+	 ZH5BmebMlxwfylbJ3PoXD/N+3CH78E7J15J9RAFacnzAYvn9oBGaTMCL2da+gUC8eAetI
+	 XbkUMb/3c+NUUd9NqAw25AQl7JkaqiwoONwl74xjd5Ve8ppDBpRrpg7tsWDUf2eXNYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595938;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=arktn8jpL65H57e2+RIiFcEEA36dHvdquqyWReFx32U=;
-	b=mgFN9SijdohJ83xQa9XdT6aiLWCL5bXXYaR3e3+SW/DXX6o9Pykt/1nOc3tURwr+Slfk
-	 KLEfIXraKiQqF+14N0PuP2RfqRAet4Et+dsEdG83Zg3qP+fJRbaDI9VZIw7N1qHxa24nW
-	 ovLoGQ2XRsyjkoFSJVe/JPu/KXrthIsIlbSk6DxWEwEcs20FQxe7VYqFKnj+BYbyEihXL
-	 AoTBH5rEUspLf3RzzoBiMWX/7NOUpzIl/qJzfSGYRGj/lkoVYqjj1hmt+VrUIV+WJAN0H
-	 RyrvcTCxmdDbEQHavnL+0nw9wIDqFdr2JhpzPSg+dROY/2LIizYnNobjUBsiU2I/WGg==
+	bh=9NudIEZL8p60/oyduAgJ4bzMJBzySK89WReXrK+9iwc=;
+	b=0I0QpXeKzMYNYvsWPegUSlu2oVBcjRVNT7fNQF2GVC0LH8Ag4RU7JQg9dGbksUaVkfHi
+	 45jpRfDvFXmtNqYlcB2wThO3eGyaT5Xi4OjtXCfFlnwmJHsPIUNzsXpVRPj/Fa/C4+hgP
+	 LiJCxSIle9DA3C+QUHADmuQuAcfNsLC+76h3PetsJ7aJIjjpYiMCNiyy7B0Qsc+sqx3Hs
+	 u4Xil/JjrXQ4iZ03H3yHTGThmlnqAH6ZDkf2papTgWY1WvbhVMtDV9YQ1w1mYVFDkUfS5
+	 /686vn5l0mWdSKJV5LTIh9gQm+5gGd2awJzHL/QenYwVzD5VyRb3BMKWLy2srkAPi1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2Z5066C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I1pacDiV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 678A7606A32D;
-	Fri, 18 Dec 2026 12:10:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id F3561606A32D;
+	Fri, 18 Dec 2026 12:12:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2Z5066C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5D0F1F000D9;
-	Fri, 18 Dec 2026 12:10:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I1pacDiV
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 505A31F000DA;
+	Fri, 18 Dec 2026 12:12:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797595821;
-	bh=arktn8jpL65H57e2+RIiFcEEA36dHvdquqyWReFx32U=;
+	s=k20260515; t=1797595937;
+	bh=9NudIEZL8p60/oyduAgJ4bzMJBzySK89WReXrK+9iwc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=D2Z5066Ciyfgo0m+aEKNhzI1ChkbOf3f8ql79vFP6nutSm53yPw+exSJcglVKlZ+l
-	 gifYxATk25mbdw5MeEZdpTO/SRWibKxorgdELlwQQ3vhB8+TtnxroIogoF1fgdYWCT
-	 YEv+Vd9tCZe2c+KqsmxdIbpMcp30xFf7NwggkuPWkVr9snl29nYBIlQPtwGV2x9nm7
-	 bZEvjuddUQ2BM4YZvBCNqXStTq+qAgpz8gAIJ+WntA4f6lmGGVvwW7GDi/B2l7xrq4
-	 qQJyx/N/71EvjXHKqZS+q6jizymdWSuOtLu/cJqnPfjRBvfRSJtBJKbwsX3DZMVoKu
-	 KZhMI7nn5f7AA==
-Date: Fri, 18 Dec 2026 12:10:04 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>, 
-	Xiaokai Ran <ran.xiaokai@zte.com.cn>, Oscar Salvador <osalvador@suse.de>, 
-	Dan Williams <djbw@kernel.org>, Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
-	Suren Baghdasaryan <surenb@google.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	John Hubbard <jhubbard@nvidia.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
-	Wei Liu <wei.liu@kernel.org>, Naman Jain <namjain@linux.microsoft.com>, 
-	Michael Kelley <mhklinux@outlook.com>, Roman Kisel <romank@linux.microsoft.com>, 
-	Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, Jens Axboe <axboe@kernel.dk>, 
-	David Howells <dhowells@redhat.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
-	Jan Kara <jack@suse.cz>, Muchun Song <muchun.song@linux.dev>, 
-	Dave Jiang <dave.jiang@intel.com>, Steven Price <steven.price@arm.com>, 
-	Rakie Kim <rakie.kim@sk.com>, Mel Gorman <mgorman@suse.de>, 
-	David Rientjes <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
-	Vivek Kasireddy <vivek.kasireddy@intel.com>, Wei Yang <richard.weiyang@gmail.com>, 
-	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 06/28] mm/zone_device: clear stale page flags on reuse
-Message-ID: <ayUidccXbUxWFLHs@gremlin>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-6-294d43c772ab@kernel.org>
+	b=I1pacDiVHqy9N68vo4lXUSlgmnBnx8H2JcWlaa4NMwmcr1DeyS1jZVCO4twvLXMwP
+	 XOFktJwE8HIAIqsGeKXqAR/W9nscVHOIvWYLqmbRTy0y207BmV3Uiqk84AiQzhN/cg
+	 6shhtmgAIceB8mhRrp/OTA1aOCcuSgfl/iwbY/FRqALZWyJ1WO/gpRQ1wgyXbcm0kF
+	 yL6mfUVcqzVMOwPh47MkEaJLP/ChIuzW+aBK8UxAvsdBG1RDZWExfjq6ckf9LzNtVj
+	 zajpNbn2funMj4EE1CveW6ZQpC3epG6jJXmR6e6coY4STnzWd2JD30TiV6Fkqunj7H
+	 dRg/8fQhaQzlg==
+Date: Fri, 18 Dec 2026 14:12:13 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: Andy Lutomirski <luto@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, Andrei Vagin <avagin@gmail.com>,
+	Anna-Maria Behnsen <anna-maria@linutronix.de>,
+	Dmitry Safonov <0x7f454c46@gmail.com>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH RESEND] vdso/timens: Publish frozen offsets after vvar
+ initialization
+Message-ID: <ayUjHS8ujCkTj1tO@kernel.org>
+References: <20261209221145.1259129-1-jarkko@kernel.org>
+ <87a4m2esmi.ffs@fw13>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -85,87 +65,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216-fixes_core_4-v1-6-294d43c772ab@kernel.org>
+In-Reply-To: <87a4m2esmi.ffs@fw13>
 
-On Wed, Dec 16, 2026 at 09:03:06PM +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
->
-> The page allocator clears the page flags when freeing a page.
-> For ZONE_DEVICE folios, however, zone_device_page_init() only clears the
-> lowest flag bits when a driver reuses a page.
->
-> Consequently, some flags can survive. Even though ZONE_DEVICE folios
-> don't participate in LRU, we can still inherit some flags, for example,
-> during migration.
->
-> For example, migration only ever sets PG_swapbacked on the destination
-> folio. So if a device folio that was previously an ordinary anonymous folio
-> (PG_swapbacked) is reused for a MAP_DROPPABLE folio, the folio becomes
-> swapbacked when migrating it back, and reclaim swaps it out instead
-> of dropping it.
->
-> While setting some of these flags on ZONE_DEVICE folios is nonsensical
-> and should be cleaned up, let's fix it by just clearing the same flags as
-> the page allocator when reusing a page. Note that we have to keep
-> PG_reserved set.
->
-> Reproduced with test_hmm by migrating an anonymous page to device
-> memory and unmapping it, followed by migrating a MAP_DROPPABLE page to
-> device memory and back: according to /proc/kpageflags, the MAP_DROPPABLE
-> page is swapbacked afterwards.
->
-> This has low urgency, as it only affects device memory. No need to CC
-> stable.
->
-> Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: simplify description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+On Fri, Dec 18, 2026 at 12:27:17PM +0100, Thomas Gleixner wrote:
+> On Thu, Dec 10 2026 at 00:11, Jarkko Sakkinen wrote:
+> 
+> > Concurrent time threads can see frozen_offsets before vvar_page is
+> > published. Synchronize the froze_offset update with smp_load_acquire()
+> > and smp_store_release().
+> 
+> timens_set_vvar_page() is only invoked by timens_commit().
+> 
+> timens_commit() is invoked from three places:
+> 
+>    1) clone() -> copy_namespaces() -> timens_on_fork()
+> 
+>       If and only if the new task is not sharing the VM of the process
+>       which creates it. The new task is not live yet.
+> 
+>    2) exec() -> exec_task_namespaces() -> timens_on_fork()
+> 
+>       If the exec()'ing task gets a new name space. That task is single
+>       threaded.
+> 
+>    3) sys_setns() -> commit_nsset()
+> 
+>       If and only if the validity check in sys_setns() succeeded.
+> 
+>          sys_setns() -> validate_ns() -> ns->install()
+> 
+>       timens_install()
+>          if (!current_is_single_threaded())
+>          	return -EUSERS;
+> 
+> So where exactly is the concurrency to protect against?
 
-LGTM so:
+I'll try to explain this better, while not claiming it is correct
+conclusion.
 
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+I.e., two threads calling setns() on the same timens via
+/proc/<pid>/ns/time_for_children. Both pass current_is_single_threaded(),
+and one sees frozen_offsets before the other has finished initializing
+the vvar_page.
 
-> ---
->  mm/memremap.c | 13 ++++++++-----
->  1 file changed, 8 insertions(+), 5 deletions(-)
->
-> diff --git a/mm/memremap.c b/mm/memremap.c
-> index a1e99a4c55c56..96e61b93469fb 100644
-> --- a/mm/memremap.c
-> +++ b/mm/memremap.c
-> @@ -491,6 +491,9 @@ void free_zone_device_folio(struct folio *folio)
->  	}
->  }
->
-> +#define ZONE_DEVICE_FLAGS_CLEAR_AT_INIT \
-> +	(PAGE_FLAGS_CHECK_AT_PREP & ~BIT(PG_reserved))
-> +
->  void zone_device_page_init(struct page *page, struct dev_pagemap *pgmap,
->  			   unsigned int order)
->  {
-> @@ -503,12 +506,12 @@ void zone_device_page_init(struct page *page, struct dev_pagemap *pgmap,
->  		struct folio *new_folio = (struct folio *)new_page;
->
->  		/*
-> -		 * new_page could have been part of previous higher order folio
-> -		 * which encodes the order, in page + 1, in the flags bits. We
-> -		 * blindly clear bits which could have set my order field here,
-> -		 * including page head.
-> +		 * free_zone_device_folio() leaves most flags of the last use
-> +		 * set, so clear what the page allocator clears. new_page could
-> +		 * also have been part of previous higher order folio which
-> +		 * encodes the order, in page + 1, in the flags bits.
->  		 */
-> -		new_page->flags.f &= ~0xffUL;	/* Clear possible order, page head */
-> +		new_page->flags.f &= ~ZONE_DEVICE_FLAGS_CLEAR_AT_INIT;
->
->  #ifdef NR_PAGES_IN_LARGE_FOLIO
->  		/*
->
-> --
-> 2.56.1
->
+> 
+> Thanks,
+> 
+>         tglx
 
---
-Cheers, Lorenzo
+Br, Jarkko
