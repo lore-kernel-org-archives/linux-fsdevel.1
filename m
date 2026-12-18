@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617407;
-	b=oMHRUe7aV88K0ZKHuWm5IYyrjl7kHp5d+4u3BLQq5jTVd1RmHndsjzrxMaTcX+HvIGM+
-	 JMYZsqfVFMh5hUXmS2QKPtGUiTN5k+3rJ0Slb2M1uOQKmvV7ISPn8rRC3cjxtsBwHO9K5
-	 8brbKqo1XtUdNc5CP0byrndn0kg8sau9Y8gQTY44dp9hzAiGsXAjZSRZJVF5EaXLpaoQO
-	 sSdQlSCa4gXNkYnLqUcO715ssALdcqo57CAolRZ1QdkIO1JDivAUv60U4zarZWsYiCyRV
-	 UCV8RoUAw5m1xoTz49sMjN4f4BobmJGveDxReI6ndeq44rhy4m9ofu5PsyGTrmhEuGg==
+	t=1797617410;
+	b=GfMQjN5NQ5+cCnQ6Xy5c4E2WWCzecTN4FhbmlxjSIru5PcPYtc1RGn7ZTX7lkwRBn40q
+	 /ciuTlMT+W+Z2uG7gGdbXi/9WYW2yOZjFpv8XmfebNIBdY2JsJD4FnKmCS/IfpD5VOD9e
+	 op6vRqmaN37pO34QixMrvAqxV/trT5PtMy4ltSgUQUPsVGJYFzLN/PfYLGpjOD49JK4In
+	 gdgmIdUwgTjyd+gf0vXUXfFMnJJIlhzjWtRoQh1agmj8joPdkl9EdLwUba8ELA/zEZbTt
+	 NhmXUuJzwjPvd5rqPKeI65FoBTFl0KCFmR0exMC+QYdM3k6X+pLuyXXaPs2yxYvun+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617410;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GnnnRg0kD6zxIphxiKX6eHx0VIKNKe9mHQt4afZZcj8=;
-	b=j3K20xgnyUilvQDE7ZRyHfwpypNoRZCslPOU1nihCR/4zCMWJ2p2ZDEkn0srptsCCJXx
-	 b3gBYzjjVdmWV0zW4LrMZr3XCxKvT2Hrmj35u3nyLzK459gziLcNShCtKCrIjI5rZT/76
-	 W+kHjbVAR3d/wJ1SkcmXKJELxA4hXdkKfysFMNKEKl89pBYcNS2s25ofvo+WcmNP/NjMA
-	 o3q33FiQlF39BfauiViOrFbrlhLmpwg7O6YWyWTCXUGJtgbreBONJvcZhtjQ1hzP/GKLa
-	 Bt6gF/QNgr01ciUykfVN/jglhk+M+sPkM7FpZYTgght8w17pmht2/PiMuyx+eLwh4IQ==
+	bh=gjHliXluKHeu9/fKtjTJ3j6ywKneC0gjfYjkDPIfCxE=;
+	b=Fd8dj9ls0kxm6ZgCTRIjIZHK/lB333YSPzLy5KXlinbAecxqsAJkY797JLL2DjV8SItG
+	 ubkNU3JiT8mYVf++xN5EA7FN0tXzpztkydWPygY+sP6nLkPjs48TEDy2MUX85GxXRO5sO
+	 w6Ny24PCpd2b78OQQJtTj5ntxG3GOvQMrVi7Jd1LzCCLwAIbPOJJHfVfV62if186YOxBf
+	 W9Zgn7insoxW4w5Bh2fjJ2WhlcwUua9zyS3YQhau2lnmOr0X7rviWhIBj/OEdQdiSqDx8
+	 ku9WhLwb2zLCL6KyycCZn7MjWyKnBWyoBvNgpTQUgwKISeihQx2R5/EvBjlSqlr4Gkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FaXzgQ2C;
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H1y3LrQn;
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C34A2606A33D
-	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 18:10:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C34A2606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C412B606A333
+	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 18:10:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C412B606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FaXzgQ2C
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5604f82e240so22801631cf.0
-        for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 10:10:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H1y3LrQn
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94b0361b7cfso215290685a.3
+        for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 10:10:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797617406; x=1798222206; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797617409; x=1798222209; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GnnnRg0kD6zxIphxiKX6eHx0VIKNKe9mHQt4afZZcj8=;
-        b=FaXzgQ2CL7Sahd9neDUMgMZW8QDGcLdpKwYM/OnAJtQOdvsLSl4X70nusT2vyG4edW
-         urkgvEqB4lS8EzFvqnWMl8jTxwYb4zkZrhc3nJpLeWjVUowY3sFWO7ULNxS19yo5gZUF
-         3yOe4EWbABo2Dx5NBQmEWXqEKw1VTIoQNYqkSugGeqVlr2qXwBOO/G3nsDibZmS4Fwa7
-         Ml78JP1FQYri4HPUem7UKHfeysai40VMxGYRv/UToOJEixjAfqxpLj0tooi+mTNEL97C
-         MrU4xfADJuOYcQtglSSYm8IaiEK4Ct+hnFcMdNgeOWG9czmGZEi5QXXQSGfRf6lXOz48
-         4enw==
+        bh=gjHliXluKHeu9/fKtjTJ3j6ywKneC0gjfYjkDPIfCxE=;
+        b=H1y3LrQnB1CAFATIkiqhohgSRFH7aQTx0W9AO78uRZVQ3NUNRmPd0rYAX+aG3hVe7R
+         Ke+9CHiqtT0CF2sq8wrSWWO3MyVokr9w43KQ5ukjWn1BkRBQ+d58/g2pFqzKLppjQV11
+         i0G8EVsZ3asyyc35vvVbubHWnaTmOnh9JM0d0DkDf2Hq7xpkZ7WfJgfgFYpmEzc1LEnP
+         CThNyczhbey839xS6070YiTGD1oB/gleo4rctI/wzuM8Z77bdmay/w3ARov9GEDq65+7
+         ADyCVw7Zklxo1mu5kGibD/sqBqqDV6rSUNU0Y+DqVUo6VFZZ/U/7GoAmIA3Zq8NSMoTq
+         eDrw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797617406; x=1798222206;
+        d=1e100.net; s=20260707; t=1797617409; x=1798222209;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GnnnRg0kD6zxIphxiKX6eHx0VIKNKe9mHQt4afZZcj8=;
-        b=eFXhJU8FynvEptiflyQLZefwnDfND832Rg0uaqsRkqwLl4eq/AoF4d/hIpL7AeT9fg
-         LP+IVaiEjsmMW+o7l6xu2+A/G0k3y+4XnSLPx060pEI2LckilpVtBV2aUZtl0diaAIjM
-         PebbDoNB7X4BCAngL0fWkdCGn3/N/odHGZL0gbWLnx5j1iMnXvjNQx/XSQvhR+173RjT
-         lO/keZ7TX5CZ4ATZX/eQryPEu3KvbVQuvx9u+IkA5OBHNsEhIdgXeoUeks1qG3zDue8x
-         lxMluDgdqZ/xbL+t5glZi/4rMcNfMUOXRC2YDod4xX/+d3D9t175fSRofhxzdq1Yhi91
-         HB3g==
-X-Forwarded-Encrypted: i=1; AL+hErHfcwKKKfjNlQ9WDBjxepYtpMg66lj7IadSzMXMflzRhJ/MmwI1sEuRb7s3v9uy73CNM4QEOPNpt0Pniqi5@vger.kernel.org
-X-Gm-Message-State: AB4q+uHbmkBCSzgY6Q6iNcHcYVvO1spGAZHi4a+UBqxQs49pshqS6EBu
-	L9VE/ftHKHWwf9ODG9j517zKyuCIko0wJz7L1psM6bWxZB7Eu1hpQJxQ
-X-Gm-Gg: AZFdTZfd+DChcte+/jG4LxehUDps5Lj4fGPqHzHo3qLShCAM3YGKozIOFv14CQsvPiS
-	9RMLZaqw9K25MGWkuXorWoq7r0T3X0MqKcZT8+bHQLx/F41dtVtzSmEsU0NpDcM/2pHCAqxV2P1
-	QzAubthsruy2G2Nbyrl7yETev6pai2yxc9pI13wIKNO+QcMajERN5EsKexQf+iZDoRKakwDJ1hY
-	5S1Twa6x88mcXhSsU9ZXDRfC0/7CgZPz1Tsp6Vr6cCaLAdwQkzm+ZA4KAZ6lHPfqX4ez9b4ScEw
-	IWNlsme7RRGfM7rtqnLMt16/1aXfl7fx6KA9r3TK2Msf5MWg7hSzGz7TlD0VJFJ7Mt1UcvREqvX
-	TTqPq8vCDGiJllvE13/QtO4cdHPOboRK7UQDlMO5Le60ityJQgg1xjS/uCdz+W5i8+QL2kv58V0
-	B0Aym9H0Keqxh3WNOgYCCm/ObFfwR3w7Q2g8WvB/NdjzSavWuNP4S37Rd8Xx8Sku44j4h0Vpa+F
-	Hki61xBJ7lml5SpzYSvkkw7fkUHGk648X7Sue2qgyPfuyqE9WP8/su622x1aSqKvGP7rduVccEi
-	CCZb52z79mD5VJfUiZCnwVCdITa4g+ELIkgShRRExjllmdM1LeLDdm+kItYD3RynzOhmkS2sSlO
-	ZVSX27iOnfRZchbhh3m6eTF9rqw==
-X-Received: by 2002:a05:620a:3186:b0:94c:6567:1f8f with SMTP id af79cd13be357-9504b60b435mr624713285a.4.1797617405659;
-        Fri, 18 Dec 2026 10:10:05 -0800 (PST)
+        bh=gjHliXluKHeu9/fKtjTJ3j6ywKneC0gjfYjkDPIfCxE=;
+        b=VIHWyXuJte4oArDZf8bh/s02d8k2k8jkEE9+yXOkzoFBRKxYhqO1KAlHfUw/3PEooJ
+         YMfYG0EId7aEW9r4r7gKqM/v2sjFNcK90/eq/x3OmIkNp5IpBPi85wM+LzBW1HXnlslR
+         cG2YA92x/Z3AF7DYNs/QX4zpsIy7RHufKJ/bxUOXrFUsYGvSZZzzW23iLvgOn4Ow421k
+         7i5DOUeFKovQvuiCw6sc0lP9hfVLtGs3inN4jD9nrLTwjWFMLIyQwhXPsBqNwfMg6MkK
+         iRySohvMbr2qOH5agZifXoehsAzUVUpAUsEkH6v98nssSZHdOmdajtc4v8bWy8/aan+l
+         6xRw==
+X-Forwarded-Encrypted: i=1; AL+hErGG3QoXuOwJsMLk+1BtE6uT37WozZM4a4x6E0InN5G+nRQyZJfBTDpOWYGld90CuQ61lX62p/RwSOz9LSoW@vger.kernel.org
+X-Gm-Message-State: AB4q+uHgbpRp1M3dwj9m5oYxPqkaCUjFbz4uL0E30oxIXRcyjdcculyZ
+	kev5mpq4qgpj4EHg2kV4JN2ds5RUzDMoFtBQNVRknau+CTwKy8NG1qv+
+X-Gm-Gg: AZFdTZe6NRVVnTSp+puUm5d+OMtGXFavvdKC4BmPv76J5TZuk4EbxtJDX2iNnhJ+sds
+	GMfTlvb17Qrp7gaPNSBzR3/sVGe0oAGfRwboRQ3/n7DokRNeobFbgKU0aYMDDDdm6+RD6M0N2/t
+	ZJExK8ulKE/8/xMzE+MJtcRZGybLqrxvdlgfuDAU9l6aord50fE7FgyTeblJH0RR3Gvsb84yc6t
+	/qnBjFHDiUed2dTTgAZPzMTp5B9trytLxLNpOKz4fSOx+bbX1l/aDoyJIJwMrEEqCYUDQkPQMnd
+	Sko6fF8oTQucNyn9kVoNsgLC04UNt0XfrBf5XzIuJQPm08+wHZRcpADRtU0mrl7V1gXkN70jw4Y
+	ROdXvhnR19wSfbG0Psvo2HTpcHyKPqNXBB2LioIsW5T5a9GQaIt0saK/UMmzSNadE6uwXzRBNf3
+	U1FLf8dRuLw8E+DpGLj+qdT7ZuN8xDfPCALz7S7NFIPxWKWUmctQw3JlvNo1G5gWAN1XtVqAigb
+	z6aNZ97AMFtxMo0X1n7wjSXX0YQ4rwusElHkWqMVZFB/5hksKD5LI9KXuYWb+nuk0oo5YdOFVY9
+	1LO+S3BNBf9q5zXuEN+12UMNEtuqr1YYNVGJM5X359ZiWZjn5jSwFp4ekVoXLIl4xGkT4tMH+m7
+	vxOEWuWQxK8Hl01LfKcNR1d2KJg==
+X-Received: by 2002:a05:620a:a90c:b0:94a:8f4c:7d97 with SMTP id af79cd13be357-94f12e8bb3emr847511785a.51.1797617408730;
+        Fri, 18 Dec 2026 10:10:08 -0800 (PST)
 Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f174353sm709182285a.41.2026.12.18.10.10.04
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357fa986sm76541246d6.18.2026.12.18.10.10.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 10:10:05 -0800 (PST)
+        Fri, 18 Dec 2026 10:10:08 -0800 (PST)
 From: Nikolai Dokutovich <ndokutovich@gmail.com>
 To: Jan Kara <jack@suse.cz>,
 	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
@@ -91,9 +91,9 @@ Cc: linux-nilfs@vger.kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 5/6] qnx6: fix 32-bit directory page offset arithmetic
-Date: Fri, 18 Dec 2026 21:09:45 +0300
-Message-ID: <20261218180946.77-6-ndokutovich@gmail.com>
+Subject: [PATCH 6/6] fs: fix 32-bit truncation of directory page count
+Date: Fri, 18 Dec 2026 21:09:46 +0300
+Message-ID: <20261218180946.77-7-ndokutovich@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218180946.77-1-ndokutovich@gmail.com>
 References: <20261218180946.77-1-ndokutovich@gmail.com>
@@ -108,48 +108,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-last_entry() stores inode->i_size in unsigned long and computes the
-page offset with a 32-bit shift, so the last valid byte count truncates
-once a directory reaches 4 GiB on 32-bit kernels.  qnx6_readdir() also
-computes ctx->pos = (n + 1) << PAGE_SHIFT in 32-bit arithmetic.
+dir_pages() computes the number of pages in a directory as:
 
-Use loff_t for the last-entry calculation with a 64-bit page offset and
-cast n before shifting the readdir position.
+    return (unsigned long)(inode->i_size + PAGE_SIZE - 1) >>
+                           PAGE_SHIFT;
 
-Fixes: 5d026c724220 ("fs: initial qnx6fs addition")
+The cast to unsigned long is applied before the shift.  On 32-bit
+kernels this truncates inode->i_size + PAGE_SIZE - 1 to 32 bits, so a
+directory whose size exceeds 4 GiB - PAGE_SIZE reports a small wrong page
+count.  On filesystems supporting large directories this can cause readdir
+and lookup loops to terminate prematurely (UFS2 and nilfs2 support 64-bit
+directory sizes and s_maxbytes above 4 GiB).  The preceding patches fix
+the 32-bit page-index-to-byte arithmetic in ufs_last_byte(),
+ufs_readdir(), nilfs_last_byte(), ext2_last_byte(), ext2_readdir() and
+qnx6 last_entry()/qnx6_readdir(), and prevent ext2 directory growth past
+its 32-bit on-disk size, so that those paths are correct end to end when
+dir_pages() starts returning the real page count.  Keep the patches
+together for stable backports so that this patch never exposes those
+shifts.
+
+At the 32-bit MAX_LFS_FILESIZE limit, the rounded page count still fits
+in unsigned long.
+
+Perform the arithmetic and shift in 64 bits before converting the result
+to unsigned long.
+
+Fixes: b57c2cb9ea1a ("pagemap.h: move dir_pages() over there")
 Cc: stable@vger.kernel.org
 Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 ---
- fs/qnx6/dir.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ include/linux/pagemap.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/fs/qnx6/dir.c b/fs/qnx6/dir.c
-index 56bbaffe4b44..165a41351d55 100644
---- a/fs/qnx6/dir.c
-+++ b/fs/qnx6/dir.c
-@@ -38,8 +38,11 @@ static void *qnx6_get_folio(struct inode *dir, unsigned long n,
+diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
+index 73af18a37367..76e826cfcbe4 100644
+--- a/include/linux/pagemap.h
++++ b/include/linux/pagemap.h
+@@ -1632,8 +1632,8 @@ static inline size_t readahead_batch_length(const struct readahead_control *rac)
  
- static unsigned last_entry(struct inode *inode, unsigned long page_nr)
+ static inline unsigned long dir_pages(const struct inode *inode)
  {
--	unsigned long last_byte = inode->i_size;
--	last_byte -= page_nr << PAGE_SHIFT;
-+	loff_t last_byte = inode->i_size;
-+
-+	last_byte -= (loff_t)page_nr << PAGE_SHIFT;
-+	if (last_byte <= 0)
-+		return 0;
- 	if (last_byte > PAGE_SIZE)
- 		last_byte = PAGE_SIZE;
- 	return last_byte / QNX6_DIR_ENTRY_SIZE;
-@@ -136,7 +139,7 @@ static int qnx6_readdir(struct file *file, struct dir_context *ctx)
+-	return (unsigned long)(inode->i_size + PAGE_SIZE - 1) >>
+-			       PAGE_SHIFT;
++	return (unsigned long)(((u64)inode->i_size + PAGE_SIZE - 1) >>
++			       PAGE_SHIFT);
+ }
  
- 		if (IS_ERR(kaddr)) {
- 			pr_err("%s(): read failed\n", __func__);
--			ctx->pos = (n + 1) << PAGE_SHIFT;
-+			ctx->pos = ((loff_t)n + 1) << PAGE_SHIFT;
- 			return PTR_ERR(kaddr);
- 		}
- 		de = (struct qnx6_dir_entry *)kaddr + offset;
+ /**
 -- 
 2.43.0
 
