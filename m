@@ -1,66 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797556046;
-	b=QygFDwjZIxStEbqSCy2SXY7FUrWMPu608XhNbj/gibmt10IxaLWSrQN2xEJrHvvHTgQj
-	 /EB1zO+k51I/baxMryARv5Ir/EFwC5H+9Bi8lHzzST2/ripeNqHmo8l3sj6Rwe4h53KMv
-	 +cuhYcKWXEbyu2YNIxxQbdI/wq5IaGCUwBKlHRb3WKExfZYdxK7xD1j5qTYdcqgL506aI
-	 kHjVN2R7xenkeg8Wgm18T51hSeI6RLvlwElF2uPLKyLFnB8SPgLyPAYfxdgOyXHqj0e7J
-	 ebm1tKlNKgItycsRH9wESy0uoYgbuwbjzbH9Hs0miL/bctfuNmdvR/dZa/QY7jhskJg==
+	t=1797556208;
+	b=5Wd5UJUcfsL98ryNnaCdkINAcvcqt1EDpQQ6372FMfA5rW9KtZcSuQ5yFYqyudaABtSZ
+	 Lu7SwtY9AnpYSl0tsyuuWsA17fda5GfzF4u3cf3CQ0M8YNqpFrCCurAqLhk7MDelhwUoD
+	 dEXF3DF2gwM5GHCvLgTiptW9MNybvFLItvgQO/fuUJditO9+QUO13w47mBKKjijZLEuLK
+	 O9J94GFAxHq7nC7UaWliScWP7GUc1joAFLBAkVEzSYsYkM3DhdV/RJolcZSH64DAiWkf0
+	 yd4zLLNzx+2PfgJEbROkHw/i2+RegQHFG2kCe+sbCrFPXPq+m49srUsDq87X2H1pPjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797556046;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2CYzC8apzqheEL7EABtbExzmbh6OUnJob3DylnRjV8c=;
-	b=rLVjTCsgY7+1KIWRIW5pQ5G8PVhLDYZJa14OBsqaLeoV0N46KmXbsytkE9DdEIo24trC
-	 9eM0Enp63PPiB7vDgoeH3EpA91Vz2bI6CHGmnJBUmrlNxqlds/enOaBFb7qCUK0244ppV
-	 ZIyW/ra4/56axjJcyuI0/i3U+12dOvQWR3jLxAUJitvLs+N3Nh6WbRV7jGDlxS7C4tB19
-	 DLeV6JWMf1rv2dOanOKdTEWmic1Nt4GoEMWxgnRqh6Eo6M3qvMYtpB5bN5rOxLhocvViG
-	 u9IGpqLzTTo01lqk84Sbepuktcc/4OK6LM3qXGCQDq4reRY6+fH0zRC7fMCpmO+kJBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797556208;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=x9w9PVCD2AXveRntoPrOuMuHsja1PHnHjc78GWenisI=;
+	b=s5AI8c7urQaXDjs8qnmcQ48yELxZXf9+uJJaOSkBsKGJR77Lj/KVfPMPMioC+pc2lA18
+	 nKVeVFwv9xIcQwwua6cQxb4iLCvp81C33+V5csopx11Z6F1cYgXsQQGrMOwQx/0BZMWnE
+	 XAnSj7X16cvRP//e2mfke2nLPrJKpBGd2R7b17FfzCMgx5tbyLBMzozWqff8P7sfCFSG8
+	 hLOW+5keoQypgctlasA6wNSr+icLRJup/iZYatCqjfdGHwbzxFglu4vrB+FP5i+b+NPt7
+	 h1PxUmKGvF6cnYhJUlplLtHkrb2XkcNPSh2Tt5pg9F5kaXXvmn4fEL9LFnJxlcKUpHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=vUYasId3;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9bRtZlG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95202606A31D;
-	Fri, 18 Dec 2026 01:07:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95202606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7954606A689;
+	Fri, 18 Dec 2026 01:10:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=vUYasId3
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jr8dM2DCpzlfpMf;
-	Fri, 18 Dec 2026 01:07:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797556032; x=1800148033; bh=2CYzC8apzqheEL7EABtbExzm
-	bh6OUnJob3DylnRjV8c=; b=vUYasId3j80xboeWkxSZ2zF29N8/iKZ67aL50UTg
-	XEEY1Not232o6itUg+JM+OSytD0uVqpnYAkYK5oEoaeer/afbqTWG8kaODQClQNQ
-	TnhyAk3sGRkodYG/UCqMhifqN+UUcmz5+Zg6XMYhR/NMKe7Z5DEj45qpLMX0CPM/
-	TIS5RtE5kxWqbFxgezeosDHgUjc4ZNpUoy3JDFLl5nO7HN5sW378EC7kPtq7YEfK
-	1e1fqoMWknC9PPcXI+JVAsH4f+NaRDjs66hIbSL7m2IPjLTRDODxsboITJbajX2i
-	lOQR+v+16giVo+I8oO3kcqbL8fsQNdxxN8odnCg2TiB2ow==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id d4AAEfOZSFX5; Fri, 18 Dec 2026 01:07:12 +0000 (UTC)
-Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jr8dC3s72zlfvpw;
-	Fri, 18 Dec 2026 01:07:11 +0000 (UTC)
-Message-ID: <74c9669f-9bb7-46ab-a5af-ff8d8c2aaf4c@acm.org>
-Date: Thu, 17 Dec 2026 17:07:09 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9bRtZlG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E69431F000D9;
+	Fri, 18 Dec 2026 01:10:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797556208;
+	bh=x9w9PVCD2AXveRntoPrOuMuHsja1PHnHjc78GWenisI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Y9bRtZlGNmg1VAJqgETaTQnMsrRBz3lVoFvv3bc9/jXKMbdtdEOUM8kXcT5xLGHSe
+	 8SLjTK5XhWOFPFTccqFGVIWPIDMaoUbORJftXJd1E4y5tpaFwjLgqWp6K/rm4QP/WO
+	 m34iz6fKFDDwh7do5Q8wxw7VXNNhHb7KViUNTpJp4Hk9m0cFzkQXle3NIV17lePrCX
+	 z5yBtjpK37CImJTaQv1f99V8LLQknJI94X7RXyLpjeh0RY8zTTbp8qKs5ZQ01CAksX
+	 W3fyuyLIBNHY3//SrKfOFixzLU4Fyzt0YPPE6mYIbksF6JgOREKrFPoVN7E+8KGKgh
+	 yj2z1Mz6An1og==
+Date: Fri, 18 Dec 2026 01:10:06 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Shawn Shao <shawnq1@163.com>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Theodore Ts'o <tytso@mit.edu>, Jan Kara <jack@suse.cz>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>, linux-fsdevel@vger.kernel.org,
+	linux-ext4@vger.kernel.org, fsverity@lists.linux.dev
+Subject: Re: [PATCH] fs: verify holes in block-backed fs-verity reads
+Message-ID: <20261218011006.GE1493153@google.com>
+References: <20261217145619.3923467-1-shawnq1@163.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -70,105 +63,142 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/4] block: move block IO controls from fs.h to blkpg.h
-To: Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org
-Cc: Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org,
- Doug Gilbert <dgilbert@interlog.com>, linux-scsi@vger.kernel.org,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>, David Howells <dhowells@redhat.com>,
- Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-trace-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
-References: <20261217235100.1583480-1-rdunlap@infradead.org>
- <20261217235100.1583480-5-rdunlap@infradead.org>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261217235100.1583480-5-rdunlap@infradead.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217145619.3923467-1-shawnq1@163.com>
 
-On 12/17/26 3:51 PM, Randy Dunlap wrote:
- > David wrote in 2012 in fs.h
- > (607ca46e97a1 ("UAPI: (Scripted) Disintegrate include/linux")):
- >   probably all these _IO(0x12,*) ioctls should be moved to blkpg.h.
+[+Cc fsverity@lists.linux.dev]
 
-That comment wasn't written by David in 2012 -- 607ca46e97a1 was a
-scripted UAPI split that moved pre-existing code from include/linux/fs.h.
-The comment was already present in 7a2deb329241 ("Import changeset",
-2002).
+Hi Shawn,
 
- > --- linux-next-20261209.orig/include/uapi/linux/blkpg.h
- > +++ linux-next-20261209/include/uapi/linux/blkpg.h
- > @@ -4,9 +4,52 @@
- >
- >  #include <linux/compiler.h>
- >  #include <linux/ioctl.h>
- > +#include <linux/types.h>
- >
- > +#define BLKROSET   _IO(0x12,93)	/* set device read-only (0 = 
-read-write) */
- > +#define BLKROGET   _IO(0x12,94)	/* get read-only status (0 = 
-read_write) */
- > +#define BLKRRPART  _IO(0x12,95)	/* re-read partition table */
- > +#define BLKGETSIZE _IO(0x12,96)	/* return device size /512 (long 
-*arg) */
- > +#define BLKFLSBUF  _IO(0x12,97)	/* flush buffer cache */
- > +#define BLKRASET   _IO(0x12,98)	/* set read ahead for block device */
- > +#define BLKRAGET   _IO(0x12,99)	/* get current read ahead setting */
+Please Cc the fsverity mailing list on any fsverity related changes.
 
-Moving these into blkpg.h introduces new macro redefinition warnings for
-userspace code that includes <sys/mount.h> before <linux/blkpg.h> with
--I or -Wsystem-headers. Previously <linux/blkpg.h> had no overlap with
-glibc's <sys/mount.h>, whereas glibc defines BLKROSET..BLKRAGET with a
-space after the comma (_IO(0x12, 93)), causing GCC and Clang to warn on
-all 7 macros. (Note that glibc has no space after the comma for
-BLKFRASET..BLKGETSIZE64, so adding spaces uniformly would shift the
-mismatch to those macros instead.)
+Comments below.
 
- > +#define BLKBSZGET  _IOR(0x12,112,size_t)
- > +#define BLKBSZSET  _IOW(0x12,113,size_t)
- > +#define BLKGETSIZE64 _IOR(0x12,114,size_t)	/* return device size in 
-bytes (u64 *arg) */
- > +#define BLKTRACESETUP _IOWR(0x12,115,struct blk_user_trace_setup)
+On Thu, Dec 17, 2026 at 02:56:19PM +0000, Shawn Shao wrote:
+> When a hole follows mapped data in an ext4 folio, ext4_mpage_readpages()
+> zero-fills the hole but verifies only the mapped prefix submitted in the
+> bio. When an interior hole is followed by mapped data, ext4 falls back to
+> block_read_full_folio(), which marks synchronous hole buffers uptodate
+> without verifying the zero-filled data.
+> 
+> A read can therefore return zeroes that do not match the fs-verity digest
+> instead of failing with EIO. This violates the fs-verity read contract:
+> filesystems must verify hole blocks against the Merkle tree.
+> 
+> Verify the zero-filled range in ext4's mpage path and verify synchronous
+> hole buffers in block_read_full_folio() before marking them uptodate.
+> 
+> Fixes: 22cfe4b48ccb ("ext4: add fs-verity read support")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
 
-Also note that while adding <linux/types.h> covers __u64 for
-BLKGETDISKSEQ, <linux/blkpg.h> still isn't self-contained in userspace
-for BLKBSZGET/BLKBSZSET/BLKGETSIZE64 (which expand to size_t) or
-BLKTRACESETUP/BLKTRACESETUP2 (which reference structs from
-<linux/blktrace_api.h>). That was already true in fs.h, of course, but
-is worth keeping in mind if userspace is encouraged to include blkpg.h
-directly.
+Thanks for finding this and sending a fix!
 
- > --- linux-next-20261209.orig/include/uapi/linux/fs.h
- > +++ linux-next-20261209/include/uapi/linux/fs.h
- > @@ -14,6 +14,7 @@
- >  #include <linux/ioctl.h>
- >  #include <linux/types.h>
- >  #ifndef __KERNEL__
- > +#include <linux/blkpg.h>
- >  #include <linux/fscrypt.h>
- >  #endif
+This should be split into two patches: one for fs/buffer.c and one for
+fs/ext4/readpage.c.
 
-Unlike the earlier fscrypt.h and mount.h splits -- which moved symbols
-into brand-new headers so <linux/fs.h> exposed the exact same set of
-definitions to userspace -- including <linux/blkpg.h> here exposes
-BLKPG, BLKPG_*, struct blkpg_ioctl_arg, and struct blkpg_partition to
-every userspace consumer of <linux/fs.h> (and transitively io_uring.h,
-aio_abi.h, btrfs.h, ext4.h, etc.).
+The Fixes tag is incorrect.  The fixed commit is actually 4fa512ce7051
+("fs/buffer.c: support fsverity in block_read_full_folio()") for
+fs/buffer.c, and db85d14dc5c5 ("ext4: allow verity with fs block size <
+PAGE_SIZE") for fs/ext4/readpage.c.
 
-In particular, struct blkpg_partition uses raw `long long` rather than
-__s64, which introduces new -Wlong-long warnings for userspace builds
-compiling <linux/fs.h> with -std=c90 -Wpedantic or -std=c++98 -Wpedantic.
+The commit message needs: 'Cc: stable@vger.kernel.org'.
 
-Finally, if the block ioctls do move out of fs.h, please also update the
-comment in include/uapi/linux/blk-crypto.h:
+The commit message should mention the situations in which a folio of a
+verity file can contain multiple filesystem blocks on ext4: either
+fs_blocksize < PAGE_SIZE (since v6.3), or (new in v6.19) when large
+folios are enabled.
 
-   /*
-    * These ioctls share the block device ioctl space; see uapi/linux/fs.h.
+> diff --git a/fs/buffer.c b/fs/buffer.c
+> index f951559e7d32c..b89e99c4034ea 100644
+> --- a/fs/buffer.c
+> +++ b/fs/buffer.c
+> @@ -2295,8 +2295,12 @@ int block_read_full_folio(struct folio *folio, get_block_t *get_block)
+>  	size_t blocksize;
+>  	int fully_mapped = 1;
+>  	bool page_error = false;
+> +	struct fsverity_info *vi = NULL;
+>  	loff_t limit = i_size_read(inode);
+>  
+> +	if (folio->index < DIV_ROUND_UP(inode->i_size, PAGE_SIZE))
+> +		vi = fsverity_get_info(inode);
+> +
+
+This reads raw inode->i_size unconditionally on all non-verity files,
+even though i_size_read(inode) was just called on the previous line.  On
+non-verity files, i_size can change concurrently.
+
+It also does an unnecessary 64-bit calculation on every non-verity call
+to block_read_full_folio().
+
+How about:
+
+	/* This is needed for ext4. */
+	if (IS_ENABLED(CONFIG_FS_VERITY) && IS_VERITY(inode)) {
+		if (folio_pos(folio) < limit)
+			vi = fsverity_get_info(inode);
+		limit = inode->i_sb->s_maxbytes;
+	}
+
+> +				if (!err) {
+> +					/* Hole buffers skip bh_end_async_read(). */
+> +					if (vi &&
+> +					    !fsverity_verify_blocks(vi, folio, blocksize,
+> +								    bh_offset(bh)))
+> +						page_error = true;
+> +					else
+> +						set_buffer_uptodate(bh);
+> +				}
+>  				continue;
+
+Also, further down in block_read_full_folio(), the comment above "if (prev)"
+still says "All buffers are uptodate or get_block() returned an error when
+trying to map them".  This change makes that comment outdated.  Please update it
+to mention verification errors too.
+
+> diff --git a/fs/ext4/readpage.c b/fs/ext4/readpage.c
+> index c7b6cdb2e1243..139c4d9c14233 100644
+> --- a/fs/ext4/readpage.c
+> +++ b/fs/ext4/readpage.c
+> @@ -252,11 +252,16 @@ static int ext4_mpage_readpages(struct inode *inode, struct fsverity_info *vi,
+>  			}
+>  		}
+>  		if (first_hole != blocks_per_folio) {
+> -			folio_zero_segment(folio, first_hole << blkbits,
+> -					  folio_size(folio));
+> +			size_t hole_offset = first_hole << blkbits;
+> +			size_t hole_len = folio_size(folio) - hole_offset;
+> +
+> +			folio_zero_segment(folio, hole_offset, folio_size(folio));
+> +			/* Verify holes too; the bio below only covers mapped blocks. */
+> +			if (vi &&
+> +			    !fsverity_verify_blocks(vi, folio, hole_len,
+> +						   hole_offset))
+> +				goto set_error_page;
+
+A few minor nits here:
+
+- Use (size_t)first_hole << blkbits rather than shifting as unsigned int.
+- Use folio_zero_range(folio, hole_offset, hole_len) since hole_len is
+  already computed.
+- When first_hole == 0 there is no bio below.  So tweak the comment to say
+  "any bio below only covers mapped blocks".
+- hole_offset)) is off by one space and aligns under '(' instead of 'vi'.
+
+Finally, we'll need a regression test in xfstests for this.  Are you interested
+in contributing that?
+
+Note that xfstest generic/574 already tests that fsverity verification
+works on a sparse file.  The problem is that it tests a fully sparse
+file, rather than mixed cases where only part of a folio contain holes:
+
+        # Sparse file.  Corrupting the Merkle tree should still cause reads to
+        # fail, i.e. the filesystem must verify holes.
+        corruption_test $block_size 200000 100 10 true true
+
+We might not need a brand new test script in xfstests; just extending
+generic/574 to test more hole/data layouts might work well.
 
 Thanks,
 
-Bart.
+- Eric
