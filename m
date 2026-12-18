@@ -1,106 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.133
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797595631;
-	b=mTNUYTH7h0PNMCURRwf/NFa3ECmVojly2gyTySPvKZxVaxOCk6pP9p2S5fKJEjHyXfDF
-	 0SQbxK57U2HjYecp1zAxtX2BhHNTnQmA+QHuUwysGKHonKbUJZD442FwlkS75328W0vOz
-	 0gplV+ybckG/tHfSpuh4e2yMIWSXVnFvN8Fl7PVqDa/hFlvSoOp+r8a8sorOMkIsuUz9P
-	 Srt9lICAsdbJ7z9iH2fS6B6JJWgPoiQb7g46NSqd46Ll+r6jbB13D+r3R+2mtgCkQAu2M
-	 gQfCH3f4/v16VwNUIxrn7Js01jRRa1DIFHF+U1/7vX97JEKtm0KUxwSi/IHUOLDH5sw==
+	t=1797595788;
+	b=kY23E8BA1fVGdXOg4h5w9NnGtykNB71PgLQpWGHicuPulaK+OvcbNxvWOul3GYqkDF6r
+	 LlstRWf96c81t3sobGPgtK0CBnR+PVsIPtRCjunjV560D2MOf3VwJDcsA+GOnC+U9oDST
+	 78OyS4/xvQ9ZWq9IAk8Zy+vy48LhozVJf0hbWaoi23DBO8F+jz6Ck8NS25WNX+RBo0BZi
+	 vVzAutzW/kiFQ27WB7PmpWuNFst6IZQhMfxIDy91X9GV/SdQmDUnThjD6SBNuaOUR9L6H
+	 u895cukpfcsvWP9i5jyUg84vRP3WPCZd88vpO78lFCItKcOPFtfFxvpINARFSmXKqNA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595631;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xoLxTWRhw4PogPrrQL6CkM3HxnQIOtUSjR+cyLRsccI=;
-	b=Wd+l4UO/U8toZ7NJR+zrdZWWDKC/9NCFzECgV6hiWkI09FaPRIcW5w+8BaInqDRmCDVN
-	 1Ne1ElOJJrtPgLpxCLtvvNXqCwWZUh2blQ2A1dSTo8//3Mf8ux98TDFTmOslFYXfCLvF1
-	 zdyhU1pWfOcyUbDL9q9Iu6xePhWYtCvIesdjAEJSEwPYDhFkn0fN/vhioGDwxR0ZWRRVN
-	 eVw1YqQRsaCBUhRxzToMa1SVMqsWCEAI+1KB0kuL9fh93gO3Iu5bTWEPs6+nzA5vZGFSm
-	 +AY7ev+OkkSDl7zB6vvykfN6poiL7PACrXSW+PPbb1g62ita9cPCAvvieSSkizejaMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595788;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=TRg0P0VIKkU16q73snmO6CIdLhG2sbE21+hTA5NfIjc=;
+	b=ZlExPxhHgV2f1OrIcJuObN1jDIc7qWSyNHw/ufhvjYOthftJYJdQz4ICsGWkPF7BXNqa
+	 BZzb19LK2uPoATyeHZtzSGBI7r6QqpJcFtt36hSpAqp6EJHWzYdLRmfhTE4RgSGVjLKbk
+	 cJeffxFMneyfe5UIw3o/bTpIhWi2LyUKMi3PwTuOfEwXJTRpuNUo/Ka1sc/njtH0Y3d48
+	 I1DtS9RAkEFwQK7SHv2GFWjqOvVlLXVw+PrrL0GhIz0NSBtuHn7O2U+CLM4FxeOR6/sN0
+	 h7q9QWTBhNyBPFQYMxYxK6bCVr3ZwY2bk0LyF7pMcpxKKurJyLcYIWBtR6/16WMlt2g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=selector2 header.b=CoHWQrLd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.133
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11020133.outbound.protection.outlook.com [52.101.84.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QrAP16T8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.46
+Received: from mail-ua1-f46.google.com (mail-ua1-f46.google.com [209.85.222.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E19A4606A32D;
-	Fri, 18 Dec 2026 12:07:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E19A4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6428606A331
+	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 12:09:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6428606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=selector2 header.b=CoHWQrLd
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wqTiwPbNvXbNQGHm+VoX9I3SBL2H4WToLXxS/8K9OUpj0+D1PRGYUAmCB+ndKbcxeX51b6wQLcApMEBykLLXP04c0wDhsWuIAyYMlVRBpQhFpSe+LF/R4myefwzLiVueti7qhefua2j09+k/dMFUB4VlDyl5pP6xQIGstL0TyWMEWX7MGzS+z2nbI+KgteJSu/i6nIiYqt6toY5flxsg9kp9GTzPc4/VIrqcttjFQ37VKBdHnbdsl77H2/6ccZ/fTlbhZ0ppCXr+OX2SaMup/IMigm8vpTfXOtw4qaQPHwGT6mEDQIYDLwfRakVeqkSMh7CQ8rSKCYQpv2uZLNpCNA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xoLxTWRhw4PogPrrQL6CkM3HxnQIOtUSjR+cyLRsccI=;
- b=XKK7cqrjybN6Ptgki4XrvWwSp0q0taSrltOBoK2IPgiA+4T8sOHv97bex8eCo223AARqUX1vLDNxJNXIVegrTJ5Zp/8gKCmFd9ezhMOj4Eb+smrDzYtDk5ZbUpHMgv17vli4tBvX34L858wQs5Vb3HfBv5B+/JOfRoKNPYnED/2cJ4DqXqgxOkEzzWaMqObWcE8nptYkShaM5A/6tpxLT+GWAtLrY547n2PxPCtHJBt7gVy2m5H5geJAvVB4ntCynTfVtfzWLvpr+iec0YhNGTlph/oTBnsmHgtakjrvjDS57F2RbQ+l6PYEJ2rL+D+ZQNVY6bmFPKRu+wHmdERENw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=virtuozzo.com; dmarc=pass action=none
- header.from=virtuozzo.com; dkim=pass header.d=virtuozzo.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=virtuozzo.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xoLxTWRhw4PogPrrQL6CkM3HxnQIOtUSjR+cyLRsccI=;
- b=CoHWQrLdzdOMWy8TDqER85tnejqAcUj3Sbo5MHcerGGiTng/PXdSKZnKpY0zt0Ikh1I22YtEAFpmN8WRkvDh/8T8UVo5O2KfJJeZTtxHFcPGtUuuRlI/PWTnoLdb0Il8+Th+SMGmzNrOp4XQImuRfnMDrvUiV7+zZSjp8y/eP9nsJ6p6fygD6/GOhSQARHek7joEwTX4MyH5kKemT6l/GZS6bJsjang8iHuaKjvv5uwuf02/86h/mEyEQEGtgfDYMx6vvDqRCM4G0N0Oqsxn4uSQTFz7hm5EAUlby8e+hAalHPZA45k0/XFcjsVeNXSqjAHHvn1kCyudw8ykNDbizA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=virtuozzo.com;
-Received: from AM0PR08MB11804.eurprd08.prod.outlook.com
- (2603:10a6:20b:747::14) by DU0PR08MB8905.eurprd08.prod.outlook.com with HTTP
- via P2P; Fri, 18 Dec 2026 12:07:02 +0000
-Received: from AM0PR08MB11804.eurprd08.prod.outlook.com
- ([fe80::bf46:f137:f6d2:5b3a]) by AM0PR08MB11804.eurprd08.prod.outlook.com
- ([fe80::bf46:f137:f6d2:5b3a%4]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
- 12:07:02 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2] fcntl: store the thread group's pid as the file
- owner
-From: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, Jeff Layton <jlayton@kernel.org>, 
- Chuck Lever <cel@kernel.org>, Alexander Mikhalitsyn <alex@amutable.com>, 
- Jan Kara <jack@suse.cz>, Alexander Aring <alex.aring@gmail.com>, 
- Amir Goldstein <amir73il@gmail.com>, 
- Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, 
- Willem de Bruijn <willemdebruijn.kernel@gmail.com>, 
- Jason Wang <jasowangio@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S . Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, linux-fsdevel@vger.kernel.org, 
- linux-serial@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261218103344.46366-1-dennylin0707@gmail.com>
-References: <20261218103344.46366-1-dennylin0707@gmail.com>
-Date: Fri, 18 Dec 2026 13:06:51 +0100
-Message-Id: <179759561187.979496.369644725618673963.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: BE1P281CA0204.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:b10:89::13) To AM0PR08MB11804.eurprd08.prod.outlook.com
- (2603:10a6:20b:747::14)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QrAP16T8
+Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-97ca72f2cd9so974316241.2
+        for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 04:09:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797595787; cv=none;
+        d=google.com; s=arc-20260327;
+        b=alctaghTO7Y/OaoGm+RoV8YcVIMOUeJncVk89MI1SjyL/suMPG27ak51mnS/vQjq9L
+         eKr2mRrDkKw/WsfzxYzhUIxkc0dtcLKYV9Rf4m8kehkn7B/dlUMFZHsrfKhsb/GquPID
+         tBxgeQJjoE1VxZQA1NRTxqXWJPDhe3L0uxL0GEvSfHl8Wg73n0Yg0ZErXkEHP7vbkPrs
+         RxVx+3Go3/kBD057q4jyt+xM1MxFx9wGAi1B1UnKlXP6iBZyWfCYFq5pWh1qtPqKpX39
+         gxQOC77OhGlcLp9eVLDQ2ZmAorNyklOBtIq7UcpixwVB75LYo66E0EhjufPK5wjtLfgd
+         KDFw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=TRg0P0VIKkU16q73snmO6CIdLhG2sbE21+hTA5NfIjc=;
+        fh=Z89gteTBnlu7dbBI/ZUhgehfDUORDoIgzsi6mcZdg8s=;
+        b=NFMFl3G4y2Fl4+WygGrdA7tksHQfQPnADV7VHWhMrvL8HrbhA7DtJkVlaptw+1IKIp
+         FDd4kT494HS9yASUCEn3Di1JV/tDxpbxcP61LlLWMp0Inz6ta42+UeAjjpv6KX+zsi1U
+         lv3yZI1LAajLVGehUkSIP+t6L+AsNYQD2yoTsEYDcwoVND4FuHW7CphH54NZPUPBMQX8
+         upGVxyAFgdhvjfXEuxjBAAaAC+ErdvX+mt9LNpC54E4oAKCsA95FLBhNXDrDao8lWBDZ
+         7C7OGDBLJPwmZB8d8vKdp9lDeDBH4hR02/zlAU69NanVsL81HgF5lAYd5LchycqaVb35
+         7zyA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797595787; x=1798200587; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TRg0P0VIKkU16q73snmO6CIdLhG2sbE21+hTA5NfIjc=;
+        b=QrAP16T8E1gohzfuZI2u570CK59FyTqbQdHpgyF4HO5LteSmtuM3MkiGXBcj5Nyemx
+         UaQ/YUsJ8i3XWDDVFK+4Ri3afdXF/TX6ZmcUveobylcZz87AAMIK5th6ScwYkORZ+XKf
+         Cd77FeHZPIzXo0HaIhP8A/0Klk1X9ouOhSiN17JjRslVPggXNyIKFfXme4/lHXpZSo4H
+         3Sb/Gywi+BOd9bFaqvX8Je7b5vUz6lgvDn/QxLlLxS5b7FzOqC2hQhLejZQIevEobQA+
+         DdbBNRQmBavw44bWtAVzXHPdu1v1o10lL9m6pdIIAAZHNpIduEcqqy8M7rkwYutz/lyf
+         8Dfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797595787; x=1798200587;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=TRg0P0VIKkU16q73snmO6CIdLhG2sbE21+hTA5NfIjc=;
+        b=TIvp0zUWzYhiBVx4vfjxetNynmfdHpXImi7qvoWiukjBoxV9be3IhZEnQOfmfnoS34
+         06JKo/lZgyV5RrSPCUKTpqu105cVxRKku7aaF73f99hLyBH/TK57+vrl/dnjLHa27yx2
+         TitwIuOiiGacvl7HowcSHNOdg1BUWTg5YsFd0ga7m1cwNWr1Kh1mdAFsW+Jk1SWXd+p4
+         79n0zY7Pn3V5Ll18YqbNo6b2ZeWSAZJBh5nyVCVFHN68neA3iMyCQ//h4O5TXsn5KBMI
+         lwSu1K0aqSYVgtFeiKWxAUQfMh3y7f5rY1uhWc/zNl2Sw11CCbQEf6Q64r405deTALEO
+         idVA==
+X-Forwarded-Encrypted: i=1; AL+hErHQsW2q7KEp9QNHySIoE19BrI/UP7skeADlksmkkX0SB2ooRVmZv3oQwUi80713+QSCyZZxD6vlTsLUslM4@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNsJSorj+iBE8C65mC+ly3C9WjwERhN9dc3xvG9KhniAOemhCW
+	/2+58qPHosFKvgruCEJbcirtflUKGXoL33bxSCFLsJcRDyPka7e5ImB0yMEPxI/jUbDlvZGqygy
+	O8hvDTerBVGLo56oX8V+rHTNmOrivUzc=
+X-Gm-Gg: AZFdTZfIQzo4vljlJj80E+5Iks58fOuT44PWEr5IN1A9yGiqn9h3tELmI2Y8mRmq4TD
+	yNuxi4Nhic5iV/OOJnJpyO2oTE0v5g6KeBKq/BBd+m+L5WwG4bnvrP10VPAhb4WUZVMxGMabvBY
+	z/wnCMnwa0ZmJkUCJPQ24va6LniBCU5w2y4Ilj05UNA9bjs/OztmKAUg5C8mcqbaVQZmK6gA+ru
+	T5nar5zOSH9d7P80LG+m9zbph397dGwdeYhITU8OH8YsZDoUnXD1Cv+negS9/GH5XlqF9yyZL7f
+	GJVHclQrQSZeRY+Tjm+IEGW5WDAt0zNTF7mGOVqSSsCO5wtX6L2hHSSFTPPyFNOBYAwdfOIjEww
+	A3yWcDF3OAP2D5FfmDZKvLAsNpp5rKtdq+iw7zpJfxZgZQ1AAZNIu7ojUm7LcYSbiovSVrk0/3B
+	/VxwmGZhTa2Us0pt5fwBLJ6LD38gsBGeLeK1Dm
+X-Received: by 2002:a05:6102:5813:b0:7cc:1b19:9258 with SMTP id
+ ada2fe7eead31-7dd7ce520e0mr729477137.3.1797595786579; Fri, 18 Dec 2026
+ 04:09:46 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -110,224 +102,75 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM0PR08MB11804:EE_|DU0PR08MB8905:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 4bbc5fb7-0649-422c-a135-865147caa575
-request-id: b642630f-4ac9-4fdb-752a-08df5cff6ca1
-X-MS-Office365-Filtering-Correlation-Id: b642630f-4ac9-4fdb-752a-08df5cff6ca1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|23010399003|376014|7416014|52116014|1800799024|366016|261102123227099003|261102130727099003|261009223027099003|10067099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003|261028144727099003|56012099006|18002099003|22082099003;
-X-Microsoft-Antispam-Message-Info:
-	D2lPBJdcuVavY1txVDfbd0Mt0FTKYkLNX9e0NXrjeyQtvbVbxc8Hbp3ApvK9cauQqzAbopphr4xr9dfp+MaHrrwpdEU/NSRxxE1csx3HsOe2a18BRsqcDCC0gc28f1OK4ImN3cPut5bLNjt09wFIBWPrhKHPzfISwbRQ2ayEWiyaKaeh32LoPS0D/icM0FDf30bsbIDSxF0hsLD1Ci4pxV+n3Ylace7rHgm1nOIcby5MuAuFxsCNTqL6ra4t7cc2q4drf8fp2l8O7RPDOQixWmJmKHbTPNHZaKggSMySFiD58/h+HJV79WDdDS2ZqP2/Cm6Cex6do0lwmAHF3lqmar2g/pTeeDGjaWi/Tf7IhmtsjpwliSMh3TIg31q5UUenkgNArJq4gT6ojR19+LeF0LKICZdsdZnNkpvn68ZWBO5G6H87YVK5uSO/tG4qnuIkhGIjq6aezV8icphd9/fSVZ7VWMveO2U4m+Vy3Dn7VALnItCY98QInHI5IjTuN1M7RMiMQcuajFwqy9tEKSdFxVJ9II8CZqj+z672kGyik55epcgooUhSo7cde2y3eAFJ14Qy3MfUj/bGkMQcjS3FrqVMnG0mPhue/SupO6WZL/0dKf6eb3pmi3MBeHKznofvmNkwZEjdp/wnT6d5/zPCIYwoU2YSgnUQA1vg82jER98=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(376014)(7416014)(52116014)(1800799024)(366016)(261102123227099003)(261102130727099003)(261009223027099003)(10067099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003)(261028144727099003)(56012099006)(18002099003)(22082099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MndIVlJ2R3pLQzVKRUkweU5obnRQaGlnQVArOU1TaCtFbnNuNlRoOFhncVho?=
- =?utf-8?B?SmVjYWVxMldnTTQ1M1JzMmo2djQwQytvMmhCSkZpT0ZTVSt4UUdlanR0djYr?=
- =?utf-8?B?QWd3U0VIVXU4ZHk4bkFrRk1OVGlnaTdsYXdEWmp1WHN1ODJnN0RIbnJHVGcz?=
- =?utf-8?B?VkljRTVwMnRnYUtUQmc4Nk9ML2tVdE93YWpJZ0NkUkJDN0ZvSFFJZys3Sit3?=
- =?utf-8?B?QzljbHZaNmpLUExTWktHY0VzNVBkQWg5TTNrNW1uenJaNGN0bVFwVUhXTTF3?=
- =?utf-8?B?OFJhSW1VTk91THVkUVI1T05OZW90VkhVZS9sTW1hUWVCKzVvcWdlYVlnKzJP?=
- =?utf-8?B?RGZLVWw5R0NuT0ZmUEFrMzdudE5hazQwVm1NVEw3eHYreFllQTVlQTdJQmll?=
- =?utf-8?B?SFB3aFNXRmZjRUVGYlJBd2ZsVzM5QmRSNXVESmZCQzRndGNtN05sNnJ3aU5F?=
- =?utf-8?B?aUd3eVFwM2QvSU5iMXVsU0toQ3JjWEdqQUZzdFUxenB2MVlkU2RJN2N3akxp?=
- =?utf-8?B?ZWxXMjQ3czQ3UzJWYk9aNnA0U1ZqYlMxSTlRcFRwZnJCQVFEbHdvMG9pQUs2?=
- =?utf-8?B?L1RoTEJYTmRERWd3dHVYL0p0OXhWTnRhU1VOWmdVTFBhaS9EN1N5UjBIQXNv?=
- =?utf-8?B?MjM0RXBodHVGTm5WQkVuK25CQ2ZYY0NjaWhsbEJDdGNjT2Rmcm1QdHpsaVNU?=
- =?utf-8?B?L0lOV2lxT3JxY2VpeUY0a0tEekJqWUZWODRBY3B6L3RtV2xOd3lQZkNOYzZH?=
- =?utf-8?B?R3c2OW1Sd0NRWXFUOEd5cHE5bFpuVkZBRHBtVEJkRmhNeUczU3RsbWhhRjlU?=
- =?utf-8?B?cllIeVNPOFExdUNPSDVNT0J2aWlzM0hCMjlucnBxRXg4UFloMGJQUTRpSjU5?=
- =?utf-8?B?eUxsNGd6VEVCWDlDMEFMUzRBQjByWnI2L2dEVU9rQkZvbUNPaWE2WDB1VVZD?=
- =?utf-8?B?cFhicDVueXhyT3VnZWpRb2xYU2dDT092MUNXamF3MEZNY2RQOTVlVE5ZM1B2?=
- =?utf-8?B?UWwxZm1GSyt5bnlKOFRxSG5VQkVvdVl6YXVVRHN5anpYSWJyUXdOemNWZXNt?=
- =?utf-8?B?SzVQTk5aN0FTUGZQd3F4bSt4VHA1L3hNMmdtd1dCYSs2V3ovK1A3d05CZ29u?=
- =?utf-8?B?TmVIL3FJelRZTHV5Z2tGdGV2bzh1VXVXcjV5UEY5T3YvdW5vbHI2M1dQT1Fs?=
- =?utf-8?B?eWZRYnBsY20yWi9JUWMvYXpPRUtsSGhFK21GWDJMdW1LS2MyYS9HS3ZxVnFo?=
- =?utf-8?B?RWdWYjFvZjl4VCtyR1JEZWdOMWd3N0NidFFtTVgxckZDTm8rbGN3aW50eHdr?=
- =?utf-8?B?U01Td2hQUW9acGhsTStXZHgzeU9Kdy9vT1JPbmlhWHNUVTE3T2R3aGRubndY?=
- =?utf-8?B?aElVV2xiSy94OEpXai9rSTZncXpxTThKc2puUVNsdmlhMWpFbmh1dmY0MHdQ?=
- =?utf-8?B?eUJLa3UyaU1IUndGOW5pVUN1bEgvcDNLRDBEcC85MUVuVGM5aW1NOGt6K2NF?=
- =?utf-8?B?NDNnOEY4eFdCbURmdnRndVgzL0x3NUlKanVKcVBFZzNjdUNHckVRR1B5ZmRi?=
- =?utf-8?B?Mjgyd2ZMM3RuaWRWN2NtcUZQTVUxU1YzRy9mMEZ1YVVtYTlqNytHd0NZWG52?=
- =?utf-8?B?OUN6REFoRzlNWmd0eWNoWGg5ZkwzdS9DTURDQWVkbGFTRHRmN1NkdTgzU2xM?=
- =?utf-8?B?dGFDcENWRWNvU0hMS3BpMDU4bldsdFU1ZklxcUZVWEYxUEdMTG9INVk1MDQr?=
- =?utf-8?B?a0ZXRDU2NTZDR2ttMFlGVEU3aEJRcHdxMVQ0SmMxOEtxUkh5K0FJSWd3Qi8z?=
- =?utf-8?B?cHJxaVk3b2Z4dm0vMnd6Zy94aWRONHAvR1NvbWVtUHZvRVhyU2NvVE8rN29N?=
- =?utf-8?B?cFArQUw4NU9lbTkrWE5Pc2cwNG9uMU4yWTNoMC83ZmdUdHUzQ3dja01oVXhU?=
- =?utf-8?B?R2o4Rm9uaHlTU2wvY29QODBMbEtGVUpPQkF5R251aGltYUMxTjFJUk9VcXFa?=
- =?utf-8?B?TC9VZWpiMVF5a3kzc2NHdERocFF4KzBQOEN5cDdiSldpTXZoMlhDcFF2ajJk?=
- =?utf-8?B?V3dJdHZlb05hYWY0SHFyeHVvM3pEaEd3cWxXMzEvSE5qSnhoZklkNlFnUlpI?=
- =?utf-8?B?SEwrYmFXcDBFSDlhaHpOendlcytHZlNRanZpK0kyN0MzRDQ3dUVXdWw5Qnk5?=
- =?utf-8?B?dzl4MnR3VXBEMjdza3FvVG1EeERsU1ZnN0tGd0N5d01aMVY1UzJpSjZRZm8z?=
- =?utf-8?B?dWh6MzNLV2ltSHhsMEZkTHRxS2RrUHhmdXVPWUdrUDlLRWtHemZMeW12S2Q3?=
- =?utf-8?B?akFHbm9tK2xudWpIOWF4OHVnZkRKYndET3RNL3RBZ3RYQ2x1K3BjUUNUK1NT?=
- =?utf-8?Q?s0kNpwhSMRr4263R58PpVSU8t2Kao72x1nETRnJ1K+nN9?=
-X-MS-Exchange-AntiSpam-MessageData-1: TgJQVYISKcEC0Q==
-X-OriginatorOrg: virtuozzo.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b642630f-4ac9-4fdb-752a-08df5cff6ca1
-X-MS-Exchange-CrossTenant-AuthSource: AM0PR08MB11804.eurprd08.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 12:07:02.0225
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0bc7f26d-0264-416e-a6fc-8352af79c58f
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: YKVrEVf+HxHCISG4SB6m/lIxMjkgi+n/rjhBJqN4JC8Xv6oCJCsYxHl8YLNVMTJEZkSv4B9ZWYAdhUHIWRqSVHJd0SXIMcVvQsNc8zxTXQY=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR08MB8905
+From: Daniel <florindanielflorin2020@gmail.com>
+Date: Fri, 18 Dec 2026 14:09:35 +0200
+X-Gm-Features: Aa3M54rB9-aQxHDPEZL7bMdJLOx7VW5KCRdst1x3omEmnBj5aSFt_e0_h8YGJWc
+Message-ID: <CAO=70tRTYb+MT-0Z_67isNB_pcH4kxuFTanaytiAKO=mnej9Zg@mail.gmail.com>
+Subject: [PATCH] docs: proc: Explain how overcommit_kbytes affects CommitLimit
+To: "corbet@lwn.net" <corbet@lwn.net>
+Cc: skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-> F_SETOWN accepts the ID of any thread and stores it as PIDTYPE_TGID,
-> and F_NOTIFY and F_SETLEASE store task_pid(current) as PIDTYPE_TGID.
-> Signals then go to the whole process, but the owner is still that
-> thread:
-> 
->   thread 2 (not the leader)          thread 1 (the leader)
->   fcntl(fd, F_SETLEASE, F_RDLCK)
->                                      fcntl(fd, F_GETOWN)
->                                        returns 0
->   pthread_exit()
->                                      another process opens the file
->                                      for writing: the lease is broken,
->                                      no SIGIO
+The /proc/meminfo guide gives administrators only the ratio formula
+for CommitLimit. Setting vm.overcommit_kbytes clears vm.overcommit_ratio,
+so that formula yields just the size of swap.
 
-Should we have a selftest for it?
+Document how vm_commit_limit() adds the fixed allowance to total swap
+and compare both settings on the same system.
 
-> 
-> Since commit cc4a3f885e8f ("fcntl: make F_GETOWN(EX) return 0 on dead
-> owner task"), f_getown() and f_getown_ex() report the owner only if
-> pid_task(pid, pid_type) finds a task. For PIDTYPE_TGID this finds a
-> task only when the pid is a thread group ID. So F_GETOWN, F_GETOWN_EX
-> and SIOCGPGRP return 0 for such an owner, which says that no signal
-> will be sent. But send_sigio() and send_sigurg() look a PIDTYPE_TGID
-> owner up with PIDTYPE_PID and keep sending signals to the process.
-> Once that thread exits, send_sigio() finds no task, and the process
-> gets no more signals from the file although the lease or the dnotify
-> watch is still in place.
-> 
-> Store the thread group's pid instead. f_setown() replaces the pid of a
-> thread with the pid of its thread group, and F_NOTIFY, F_SETLEASE, tty
-> and tun use task_tgid(current). F_SETOWN_EX has F_OWNER_TID for a
-> thread, so it refuses F_OWNER_PID with the ID of a thread that is not a
-> thread group leader. Commit 019191342fec ("signal: Use PIDTYPE_TGID to
-> clearly store where file signals will be sent") already noted that
-> task_tgid would be appropriate here.
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Fixes: cc4a3f885e8f ("fcntl: make F_GETOWN(EX) return 0 on dead owner task")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Alexander Mikhalitsyn <alex@amutable.com>
-> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
->
-> diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-> index b381e5c194f9f..94709e42b4005 100644
-> --- a/drivers/net/tun.c
-> +++ b/drivers/net/tun.c
-> @@ -3625,7 +3625,7 @@ static int tun_chr_fasync(int fd, struct file *file, int on)
->  		goto out;
->  
->  	if (on) {
-> -		__f_setown(file, task_pid(current), PIDTYPE_TGID, 0);
-> +		__f_setown(file, task_tgid(current), PIDTYPE_TGID, 0);
->  		tfile->flags |= TUN_FASYNC;
->  	} else
->  		tfile->flags &= ~TUN_FASYNC;
-> diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-> index 150052f6d9dbf..7d8da18fe0fbe 100644
-> --- a/drivers/tty/tty_io.c
-> +++ b/drivers/tty/tty_io.c
-> @@ -2204,7 +2204,7 @@ static int __tty_fasync(int fd, struct file *filp, int on)
->  			pid = tty->ctrl.pgrp;
->  			type = PIDTYPE_PGID;
->  		} else {
-> -			pid = task_pid(current);
-> +			pid = task_tgid(current);
->  			type = PIDTYPE_TGID;
->  		}
->  		get_pid(pid);
-> diff --git a/fs/fcntl.c b/fs/fcntl.c
-> index 9b71bc9d71d15..53c114a2b4ce9 100644
-> --- a/fs/fcntl.c
-> +++ b/fs/fcntl.c
-> @@ -150,6 +150,21 @@ void __f_setown(struct file *filp, struct pid *pid, enum pid_type type,
->  }
->  EXPORT_SYMBOL(__f_setown);
->  
-> +/*
-> + * F_SETOWN and SIOCSPGRP name a process, but have always accepted the ID of
-> + * any of its threads. Use the thread group's pid instead, so that the owner
-> + * stays valid for as long as the process lives, and F_GETOWN reports the
-> + * process ID.
-> + *
-> + * Must be called under rcu_read_lock().
-> + */
-> +static struct pid *f_owner_tgid(struct pid *pid)
-> +{
-> +	struct task_struct *task = pid_task(pid, PIDTYPE_PID);
-> +
-> +	return task ? task_tgid(task) : pid;
-> +}
-> +
->  int f_setown(struct file *filp, int who, int force)
->  {
->  	enum pid_type type;
-> @@ -177,6 +192,8 @@ int f_setown(struct file *filp, int who, int force)
->  		pid = find_vpid(who);
->  		if (!pid)
->  			ret = -ESRCH;
-> +		else if (type == PIDTYPE_TGID)
-> +			pid = f_owner_tgid(pid);
->  	}
->  
->  	if (!ret)
-> @@ -250,6 +267,11 @@ static int f_setown_ex(struct file *filp, unsigned long arg)
->  	pid = find_vpid(owner.pid);
->  	if (owner.pid && !pid)
->  		ret = -ESRCH;
-> +	else if (pid && type == PIDTYPE_TGID &&
-> +		 pid_has_task(pid, PIDTYPE_PID) &&
-> +		 !pid_has_task(pid, PIDTYPE_TGID))
-> +		/* F_OWNER_PID takes a process ID, F_OWNER_TID is for threads */
-> +		ret = -EINVAL;
+I reviewed this change. I found the issue, drafted the
+patch and commit message, and checked the example.
+Fixes: 49f0ce5f9232 ("mm: add overcommit_kbytes sysctl variable")
+---
+The arithmetic was checked against mm/util.c and fs/proc/meminfo.c
+for 4, 16 and 64 KiB pages. No documentation build, runtime test or
+checkpatch.pl run was performed.
 
-This has worked since F_SETOWN_EX was added, so failing now can break
-existing users, and the patch is marked for stable. Can we also accept
-thread id here and look up its thread group through f_owner_tgid(), the
-same as in F_SETOWN?
+ Documentation/filesystems/proc.rst | 26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
->  	else
->  		 __f_setown(filp, pid, type, 1);
->  	rcu_read_unlock();
-> diff --git a/fs/locks.c b/fs/locks.c
-> index 6e4ff7fcec053..7816c68dc3b40 100644
-> --- a/fs/locks.c
-> +++ b/fs/locks.c
-> @@ -592,7 +592,7 @@ lease_setup(struct file_lease *fl, void **priv)
->  	if (!fasync_insert_entry(fa->fa_fd, filp, &fl->fl_fasync, fa))
->  		*priv = NULL;
->  
-> -	__f_setown(filp, task_pid(current), PIDTYPE_TGID, 0);
-> +	__f_setown(filp, task_tgid(current), PIDTYPE_TGID, 0);
->  }
->  
->  /**
-> diff --git a/fs/notify/dnotify/dnotify.c b/fs/notify/dnotify/dnotify.c
-> index 9fb73bafd41d2..862960cd0cec9 100644
-> --- a/fs/notify/dnotify/dnotify.c
-> +++ b/fs/notify/dnotify/dnotify.c
-> @@ -366,7 +366,7 @@ int fcntl_dirnotify(int fd, struct file *filp, unsigned int arg)
->  		goto out;
->  	}
->  
-> -	__f_setown(filp, task_pid(current), PIDTYPE_TGID, 0);
-> +	__f_setown(filp, task_tgid(current), PIDTYPE_TGID, 0);
->  
->  	error = attach_dn(dn, dn_mark, id, fd, filp, mask);
->  	/* !error means that we attached the dn to the dn_mark, so don't free it */
+--- a/Documentation/filesystems/proc.rst
++++ b/Documentation/filesystems/proc.rst
+@@ -1219,23 +1219,27 @@ WritebackTmp
+               Always zero. Previously memory used by FUSE for temporary
+               writeback buffers.
+ CommitLimit
+-              Based on the overcommit ratio ('vm.overcommit_ratio'),
+-              this is the total amount of  memory currently available to
+-              be allocated on the system. This limit is only adhered to
+-              if strict overcommit accounting is enabled (mode 2 in
+-              'vm.overcommit_memory').
++              The system-wide limit on committed address space. The kernel
++              enforces this limit only in strict overcommit mode
++              (``vm.overcommit_memory`` set to 2).
 
-With that changed:
-Reviewed-by: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+-              The CommitLimit is calculated with the following formula::
++              When ``vm.overcommit_kbytes`` is zero, the kernel uses
++              ``vm.overcommit_ratio`` to calculate the limit in pages::
 
--- 
-Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+                 CommitLimit = ([total RAM pages] - [total huge TLB pages]) *
+                                overcommit_ratio / 100 + [total swap pages]
+
+-              For example, on a system with 1G of physical RAM and 7G
+-              of swap with a `vm.overcommit_ratio` of 30 it would
+-              yield a CommitLimit of 7.3G.
++              A nonzero ``vm.overcommit_kbytes`` replaces the percentage of
++              RAM with a fixed amount in KiB. The kernel rounds this amount
++              down to whole pages before adding the total swap space.
++
++              For example, take a system with 8 GiB of RAM (including 2 GiB
++              allocated to HugeTLB) and 1 GiB of swap. With
++              ``vm.overcommit_ratio`` set to 50, the limit is 4 GiB.
++              Setting ``vm.overcommit_kbytes`` to 2097152 (2 GiB) changes
++              the limit to 3 GiB.
+
+-              For more details, see the memory overcommit documentation
+-              in mm/overcommit-accounting.
++              See Documentation/mm/overcommit-accounting.rst.
+ Committed_AS
+               The amount of memory presently allocated on the system.
+               The committed memory is a sum of all of the memory which
+
+base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
