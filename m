@@ -1,115 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797592531;
-	b=ykenLrJxiGYai3bFMZ3PPVjI9mw1ploBDEl16suBjeKEXqyY0Vv8FozkH9twQdi5keeu
-	 3Lt5BFKTbIJ/6emCsq1Xpi3deUH/Vf09wGXT9MSx5BcNvl5i+xlesIBsnFIQfUgF+12mF
-	 sLJq8lv5XVMyN8pO5NJyx5NeEEoaOXO+90iMCS/kKuFUgOuNBsWJYkE+k7h96EtsVsQQD
-	 dcoTE4d/zMtynjK1iTQ+vXfRiDX3ljfHm+sqH5dX5Hv1zJsnt5S/lFMruHcxjN/gCKa7m
-	 +WO3tWvmutj4wNP5zMZbUh5qIyr0w8p4dXXPju5wRdN83NqAF5J6C2FSkoMQmwFvAzQ==
+	t=1797592836;
+	b=XggmD/K0kxibBvKxFGjBzWFO8bB3jjcsGNLv45ABLa1XqMMNbFqNOvpOcV5fHXei4D6h
+	 G/rpST6KWZU8IKIpwac+RXGEUW4yecP6Yma8Py6BnEujr3xZ96GggpBqjLoWjNKE/ZRW/
+	 Km5LKI0OL9h8lISXophWlRJzjVu1thyUul0LnBnc2LHvQniJrvOgxvJiQPgUg+CHUyPBb
+	 +JI1ibKSBZ6oEWDsvSAEUrcPzjY+zzO0u74Ij+sFiEpGiBdal/Rf+QDI49A80MeYZ3UWV
+	 Sg5DSDQm7s/1qt9biHMwDr2A3wwVSHxC3TmyCJ/HtuVKGh4Dsdo8ILdsD1GUGxzNCGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797592531;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=5x54VxQSxVbGA+xiQ+YostQ0zanTQI1sF2GFEGWPTWI=;
-	b=hZU4CfF4XucX2+b0+qBjMDdezAJx3U6s4IiwdRZw34bFdTakQzbcInQjYgLIQr91vPsF
-	 Kf1gYBlFaeP7+p65j8ACsiy0ZvAGeRPbB1/v5DFLFSR24yenxmoZbhjrESwVl8Q9SzWUg
-	 CByEtShzDf8u7JQGlIZ5K0rYLGn6A9V2vgaN6bnFWagx0ljMtOZic8rJUZkAtqQka2I7Z
-	 tN/QF83ySJGcrklA/4lTyO1TPKI+TkYHOtI8rRNAJAwEllkvvDr9RpUJebzrRIAoC4wzV
-	 hv5rwheZkQ3CqV8ux1PwrwG26tQYVPnvzGec3FvQOM8UXLPB9lZiV36gMbhILudaMXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592836;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2tD91WQkginQhAUte1Anf3Q6Yh9UHxur7uIOtMnDANM=;
+	b=HIMVaQ5qKJAY+EqKYz0AsoYNifKmiUNXwE67m/M45WoRD+9M8VTCwjunDGU2xuHj0A2N
+	 g9m/73JDZNy7bzBhAvR+L7lg/eBMmlAEPcrosUmFqJ5xo+dOIBXXvcN4ip5nP/rwNHd5K
+	 qTtExbmgiFN6b4lKMpVBWPKAeKs3PeuEPQqJ94INp+8JPZKn1zkSew7GzVAqur9ZQa2sc
+	 oCUxqOaSptb0ejQ8eA7C6Fgr3rh605ny8JOYXSEHVpGYLU99spKPY4m4eCrJgLLuUcvpW
+	 FABdZc9/PBgqjmGiD55x8sDqP9TZgy9XG+8U39LqpoySMJbP1kDh5idGwn49R5tbdNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=C8XS4JmQ;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=waKo0B4a;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=C8XS4JmQ;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=waKo0B4a;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WDL/3A/b";
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCDC3606A32F;
-	Fri, 18 Dec 2026 11:15:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCDC3606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7066606A331
+	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 11:20:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7066606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=C8XS4JmQ;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=waKo0B4a;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=C8XS4JmQ;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=waKo0B4a
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id BB22E2245F;
-	Fri, 18 Dec 2026 11:15:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797592528; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5x54VxQSxVbGA+xiQ+YostQ0zanTQI1sF2GFEGWPTWI=;
-	b=C8XS4JmQYvdtbQ0qAQ//AwFBPO7P1m9BJXUrxDQnMGDVAeXsI9r44GUNN6DSoCRGtIM1lT
-	01dXBqF0KPvqI4OtQwBVn5XsoW4BP2R306ywmn2qKlumPt5/s1m3/UYk0N++JATc62siQz
-	lgBMnCEICQxjBsXZebWXu9QddK9FQfg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797592528;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5x54VxQSxVbGA+xiQ+YostQ0zanTQI1sF2GFEGWPTWI=;
-	b=waKo0B4ahIspKBpS75MPMBBYeIyj7AS9DaIPhGRXq6jJ/5Xs7V+XgSrE0B08na/zEROdQN
-	P+nCUf3eVLaWoXCw==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=C8XS4JmQ;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=waKo0B4a
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797592528; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5x54VxQSxVbGA+xiQ+YostQ0zanTQI1sF2GFEGWPTWI=;
-	b=C8XS4JmQYvdtbQ0qAQ//AwFBPO7P1m9BJXUrxDQnMGDVAeXsI9r44GUNN6DSoCRGtIM1lT
-	01dXBqF0KPvqI4OtQwBVn5XsoW4BP2R306ywmn2qKlumPt5/s1m3/UYk0N++JATc62siQz
-	lgBMnCEICQxjBsXZebWXu9QddK9FQfg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797592528;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5x54VxQSxVbGA+xiQ+YostQ0zanTQI1sF2GFEGWPTWI=;
-	b=waKo0B4ahIspKBpS75MPMBBYeIyj7AS9DaIPhGRXq6jJ/5Xs7V+XgSrE0B08na/zEROdQN
-	P+nCUf3eVLaWoXCw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B91DB134F4;
-	Fri, 18 Dec 2026 11:15:21 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id wY/UKMkVJWutOgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 11:15:21 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 4B41219223A; Fri, 18 Dec 2026 12:15:21 +0100 (CET)
-Date: Fri, 18 Dec 2026 12:15:21 +0100
-From: Jan Kara <jack@suse.cz>
-To: Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: Jan Kara <jack@suse.cz>, "Paul E. McKenney" <paulmck@kernel.org>, 
-	Frederic Weisbecker <frederic@kernel.org>, Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, 
-	Joel Fernandes <joelagnelf@nvidia.com>, Josh Triplett <josh@joshtriplett.org>, 
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	Lai Jiangshan <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, rcu@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH 0/2] Run the freeze_super() grace periods concurrently
-Message-ID: <mvvgym557dieppoctjlmxrh2du352tqog7no6cez6x3k6k27w7@75vusskzzl6e>
-References: <20261214-feat-freeze-gp-v1-0-8d918c36ad7f@linux.dev>
- <vrvwakcmvvxy5imxiwqirpziaqni73r4qvuyhlns4z3hhl3rle@sszu6txywvcq>
- <20261218013046.3141417-1-qiliang.yuan@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WDL/3A/b
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ecce8cff9aso858967f8f.1
+        for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 03:20:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797592834; x=1798197634; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2tD91WQkginQhAUte1Anf3Q6Yh9UHxur7uIOtMnDANM=;
+        b=WDL/3A/bU5CcHDvygLSW7J3nSxs38QCcR++ylz9sI2F8XLk49PBn3JGAosw27bywgu
+         dx+qVdf++eY0Rzbg8SmMNiO7lpPpijIUGuw8AD6k1gTnnGSvitclzm6KTZ+JrSSZGtcz
+         6B6Tej0kp0HQxsszpQG35xNXmQeli8QZ9uj94fR5ItsD2uJ9yZ6VyIOJ80085+Fg4TaM
+         7GLTbgI0vH/BFB+kKW/XuJJYt9eJCnFlNjwqtTL5CqpPwNtXaD3sbUhhYBMYm+uLz77t
+         up4N3rU/CKg24CEyTnwmoMIY2acVDXdBPlR2udo1bKrBbCv99Qib7g5C8xdtyA4P1MRe
+         wfLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797592834; x=1798197634;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2tD91WQkginQhAUte1Anf3Q6Yh9UHxur7uIOtMnDANM=;
+        b=rArjdQTgZRPFxW0vFUmHtGLO+vTjE1fNVGyxZ65sxBUIk3zcVC4ENSylTa8MXKug9d
+         J9xb8cDHMCEqAJVJM4WuJHQ+b7Hdgt6jsMIch6yPL/is5+X6jxlQKXGShRSb5krXP1gT
+         EgkzmZwjQY0BAGPGc8NHmboRW9SHRShF97J/ETAlJ8sNHEDYDctZIaJdkDj5Daq/pC0l
+         82grX3h05EzUqQ1Qv9HQi6IYFed2cqgEWAi+cwaPknrxOsiWk6c1Imgs51D7ekyV9Rwt
+         CICjuKJmRg0pCNVH5EMo77OKVxXiGce6GHZUagZ22OmrTWSzuHy6yQR0C/0kEJFyHifP
+         VJ4A==
+X-Forwarded-Encrypted: i=1; AL+hErE8ENKge3d2EzwBgKVANUsWoL85Z5iJ0qYL6KaDzmsU6qTgKj6/Ihy45Tx33qig5dUd8LI1so8MrKk3GNlh@vger.kernel.org
+X-Gm-Message-State: AB4q+uHw4ANjMEEI3Meb7qpNDNFYsUREztmvT1gMHfKfzMQjfRX/DdrQ
+	5FrxHEQZVuW0bdGEOBk09kEnRfnfHuy/YFfriWAtszTNsRut5apAZH5/Fa+dpKI3Pj0=
+X-Gm-Gg: AZFdTZfOlNLqmcqbgvV67wNnMpZuV14ncHsaEUYt3jTm7aGSffvw5M7GL5F58jLKVHR
+	c6eguYx8zWLp8tWr2g5ZcrwtD3g+SR2NPGt3pGqrVj46AU5GNhlDvF/cW/mdJVVBXdoxohNvk9l
+	B/IjWrv5Z02ugRX+YYFWi4/iBZpS8Tr12QaWMH7b1pkaAdNVLEDli0Ledxuf+ki1sLOYt0CUl6x
+	oVktoLXymvUYuNjxVI6BRmyFvkh5A1qeXV2n4P/hRIZqULxiDgQL8Fm3PA1QIasAcJNLcPc8wdL
+	VhNjGlf3+Lsgkl0iXDIF9eke31CYugAkyDoq5F99N0598izijrX14Kcv2lkdaQAXyQIinPgE8Tl
+	ZHietRlxTbtBhoCXH5xqOPPVnambL2wCb1xRWjB8h75ckBlEyzwnAEeeW9F2Jfw7u+H801a1aJO
+	2eqmm+N4ZKjZZfavHq4+ICIDbbd2+6nRAXUwfOuOLJ9UKxFK/89W8Qnz7Czc5YT1akScz1GvNXn
+	ePCSlZnaaW7rD0l4Qdwm2kFqmGitDugb4C6p7OukBhQB5KeEsAVNJJtMW830KJj6iMFcbr/0tYP
+	7J0aavsmG+G/zP7ZdBuQpHDVLxZzBSMfxhv7PZsnE/h6iU9G/BlHBLhi5pCWXOssxqae85nYDjH
+	XQcxBigsRdirQqGfSDw==
+X-Received: by 2002:a05:600c:3510:b0:4bc:d9d:530b with SMTP id 5b1f17b1804b1-4bd9e0ced10mr92754775e9.23.1797592834036;
+        Fri, 18 Dec 2026 03:20:34 -0800 (PST)
+Received: from localhost (178-84-201-199.dynamic.upc.nl. [178.84.201.199])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8c775a68sm288433705e9.9.2026.12.18.03.20.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 03:20:33 -0800 (PST)
+From: Amir Goldstein <amir73il@gmail.com>
+To: Miklos Szeredi <miklos@szeredi.hu>
+Cc: Christian Brauner <brauner@kernel.org>,
+	linux-unionfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Chris Mason <mason@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] ovl: check ownership before changing system.* xattrs
+Date: Fri, 18 Dec 2026 12:20:32 +0100
+Message-ID: <20261218112032.4010454-1-amir73il@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -119,78 +98,64 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218013046.3141417-1-qiliang.yuan@linux.dev>
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[17];
-	RCVD_TLS_LAST(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	MISSING_XM_UA(0.00)[];
-	FREEMAIL_CC(0.00)[suse.cz,kernel.org,nvidia.com,joshtriplett.org,gmail.com,goodmis.org,efficios.com,linux.dev,zeniv.linux.org.uk,vger.kernel.org];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -13.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: BB22E2245F
-X-Spam-Flag: NO
+Content-Transfer-Encoding: 8bit
 
-On Thu 17-12-26 20:30:46, Qiliang Yuan wrote:
-> On Thu 17-12-26 16:16:04, Jan Kara wrote:
-> > On Mon 14-12-26 07:40:42, Qiliang Yuan wrote:
-> > > freeze_super() waits for three RCU grace periods back to back, one for
-> > > each sb_writers level, and they make up most of the time it takes to
-> > > freeze an idle filesystem.
-> >
-> > True, but why does it matter? You don't freeze filesystem that often...
-> 
-> Not by hand, but device mapper freezes the filesystem on every suspend
-> with lockfs, which LVM does for each snapshot, resize and pvmove step,
-> and qemu-guest-agent freezes every mounted filesystem in turn to
-> quiesce a VM before a backup or a disk snapshot.  Writers block from
-> the moment the first level is held until the freeze completes, so the
-> second and third grace periods add to that stall.
+From: Chris Mason <mason@kernel.org>
 
-I understand but neither of these seem like operations you do every second
-or even every minute...
+A missing permission check for system.* xattrs can let a task copy up
+files that it doesn't own, and change xattrs that the upper fs reserves
+for the owner.
 
-> Measured on the same 32 vCPU VM, booting each kernel three times
-> alternately, median of the per-boot medians of 15 runs, range of the
-> per-boot medians in parentheses:
-> 
->   operation                  before (ms)          after (ms)          change
->   dmsetup suspend, ext4 LV   32.3 (32.3-32.5)     19.6 (18.5-19.7)    -39.3%
->   lvcreate -s, ext4 origin   193.2 (192.3-197.0)  178.7 (174.7-184.6)  -7.5%
->   freeze 4 ext4 in turn      105.5 (99.4-106.9)   53.0 (51.9-54.8)    -49.8%
+overlayfs works on the layers with the mounter's creds, so it has to
+check the caller on the overlay inode first. But xattr_permission()
+leaves system.* names to the filesystem, and only the POSIX ACLs get a
+check, in ovl_set_acl(). ovl_other_xattr_set() passes the rest on:
 
-OK, the numbers are nice but that assumes quiescent filesystem (once you
-have to do writeback and transaction commits, I presume that's going to
-dominate overall latency). But what I'm really after is: What is the real
-world motivation of this? Do you have some production workload where these
-gains would make a difference to you?
+    vfs_setxattr()
+      xattr_permission()                  0 for system.*
+      ovl_other_xattr_set()
+        ovl_xattr_set()
+          ovl_copy_up()                   as the mounter
+          ovl_do_setxattr()               as the mounter
+            f2fs_xattr_advise_set()
+              inode_owner_or_capable()    tests the mounter
 
-								Honza
+The copy up stays even if the upper fs doesn't support the name.
+
+The fix used here is to require the owner or CAP_FOWNER on the overlay
+inode first, as ovl_set_acl() does.
+
+Other tasks can no longer set or remove these xattrs on a fuse or NTFS
+upper fs. Where their calls failed with EOPNOTSUPP, ENODATA or
+EOVERFLOW, they now fail with EPERM.
+
+Fixes: 1175b6b8d963 ("ovl: do operations on underlying file system in mounter's context")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+---
+ fs/overlayfs/xattrs.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/fs/overlayfs/xattrs.c b/fs/overlayfs/xattrs.c
+index acc54f6138ef5..8f3d3f51fbeeb 100644
+--- a/fs/overlayfs/xattrs.c
++++ b/fs/overlayfs/xattrs.c
+@@ -222,6 +222,14 @@ static int ovl_other_xattr_set(const struct xattr_handler *handler,
+ 			       const char *name, const void *value,
+ 			       size_t size, int flags)
+ {
++	/*
++	 * The VFS leaves system.* to the filesystem, and the real filesystem
++	 * only gets to check the mounter's creds.
++	 */
++	if (strncmp(name, XATTR_SYSTEM_PREFIX, XATTR_SYSTEM_PREFIX_LEN) == 0 &&
++	    !inode_owner_or_capable(idmap, inode))
++		return -EPERM;
++
+ 	return ovl_xattr_set(dentry, inode, name, value, size, flags);
+ }
+ 
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+2.56.1
+
