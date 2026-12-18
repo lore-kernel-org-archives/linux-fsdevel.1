@@ -1,51 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583237;
-	b=MOk29TvpNnztuvl8RC4fUwgD6WddDhyHbktfxLJKImrGFuIY2mJ+XqMLQKrJGkjmcey1
-	 MNfSEmxFQLfV11TuXF522KVmTNJER6Cq6nVwT2HilAkNFXf0KFjc4ZZWxwUG/+TKpsM0M
-	 8O1lr/mNQfK+JALTkagjbORM2e4KqeUmfLmeWJBhHTP7mzMW+TN7bTK2//o2CrqbV6Hfv
-	 n08s9eudCNlrvaOxovFUr0z0xsnMxDOdFXZRELh4vqY1TcBzjtn1ZG1LqVsAELD75LIZq
-	 y54qdIkveH3wPdchYmw5sMC9cWnzZ0bn/rSkAQShUSj+2+N6R8x6XgGElpcDiSHUpUg==
+	t=1797585644;
+	b=XZc6NW3deb8hWB0ISyh7cLw0QoF4N49vrbKfSSzKm3HEMKV+0FooOnHJI6BsEt7GOPqX
+	 bWRGcZkpLA5HBmMX2kae74wKQcLRclg1+zE+yFWeJBs1Pw/QH5hJ12wh8XQZIiuEWBZEk
+	 pgyQHy2U6H37VBAEWRUJR/a25wSWwUFslFpsU0hcA+yZpAetZCy083L2se5/EKTW2B8og
+	 LmFilThvdiDvHK5U+JmnJ4G7WNVgUQNOP2bDDUqSqmvLjuBTAxqBs0D2TlvAlHjSGKMN2
+	 89Hf0r4CkbyBHkX79UKY6n4v4mMI7jzn8ex1WzfCyUtch1RVam7q6tAC03Kc44eHxYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583237;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=EXRq9Nig6UlOFTUTloWCyanzGaJX0tmJZv6mnVXX4mY=;
-	b=HBcgAdbPqFU1tVI5neBB+f5qfA7rWJ1hhFriEPOk6OLJiP/mQDCdjIBInpckERtu7Bn9
-	 IKfT53qMtUiMcsFN2F5CAc8QhQ1k6INOgWnuPwtU6VWr39EhXXqcFLW9hs+J2BXr60Osh
-	 gceLxpOlvcBQ2rVfDkuD/6JWN29YDh4yA8VK5QbQdvyOLMd3HyLxwENc05F51e/8ZYHmF
-	 BkJXsRhu3ZDdcpuxBpAxz7Zs5auGY3PhrJRuAw05rNTJQ5/8k152HXBopbkW7OaPXbery
-	 PLjufOpkHR8R9qsb54FeTPtgk21jx2WzBjaRiK7IjlQmu8ZGLHcmzuWzfHIpe8AqKig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585644;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=gc06dDAp28k5p8ZYIYquRzeMqXIH9w9oiuzVgpCF6OM=;
+	b=JBSjmESLEiAKDZ/BnJNHWC+awp2kFXQvq2csbH6zSX/bbtGwc15XgAkQtbaCKoPJ7C+R
+	 uraiwTDJOhcKH6on0PC/tIpNY1RucV6weaYgQooPFxGl4cMURZCfjbGF4HGA1KZrN5Ss5
+	 pQ9NeVOFx9QeuxWQFKUodNmnBGnAgbvWTY6vuiqAtjSJihz/9AWrxtrrLCVMmOnUHdlK5
+	 1EsRBz6gsBPbQqMDONToBmVrVOqJcPvVwCglMDbITdweNYIIXX5JeSWzYUnoYh9Aopjxl
+	 CD6eOe26gYfQH8sGjKgVCYH+UYX3VZSz5QSFX7i5CK5SqNgX4RZN5IdzYkURvc/j0dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNovOyOR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EADFE606A684;
-	Fri, 18 Dec 2026 08:40:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EADFE606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id A99DF68D1C; Fri, 18 Dec 2026 09:40:30 +0100 (CET)
-Date: Fri, 18 Dec 2026 09:40:30 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Chris Mason <mason@kernel.org>
-Cc: Carlos Maiolino <cem@kernel.org>, Christoph Hellwig <hch@lst.de>,
-	linux-xfs@vger.kernel.org, Christian Brauner <brauner@kernel.org>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	Dave Chinner <david@fromorbit.com>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Sungjong Seo <sj1557.seo@samsung.com>,
-	Yuezhang Mo <yuezhang.mo@sony.com>, exfat@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] iomap, xfs: don't retry unaligned direct writes
- on -EAGAIN
-Message-ID: <20261218084030.GC12640@lst.de>
-References: <20261216185153.1450-1-mason@kernel.org> <20261216185153.1450-3-mason@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5E5606A32D;
+	Fri, 18 Dec 2026 09:20:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNovOyOR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C29A1F000DC;
+	Fri, 18 Dec 2026 09:20:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797585644;
+	bh=gc06dDAp28k5p8ZYIYquRzeMqXIH9w9oiuzVgpCF6OM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oNovOyORmlFEsZXMzZU0FsLMv6Flss4a0vSbJO01fMmVyhTyIwExqXZf85Fgq+3PO
+	 azcSmD8JUtsNloQ2s2zupZNLwzhQeF2PC20Im1x7fUBS6GpDfEG87rpODQaIB+Rjgs
+	 vFXclmklfe+20A7HzEWk/ZBpjqPL/sc5pvQKTbKK1LytfpGci1rdEYgWDDOaisk6NC
+	 hoikpYRhl0aUBTfNebT5EN3znT4FTgK4munAOovv69lQzKkJxihRt/RF15dafeqKpa
+	 gf3jmztpQQOSByRdHVJwcZL9UKjSramB8mFE7M24wk+Nza6GzG06GN+U9MdmQ20Lh3
+	 mZyfJxXOjGXkw==
+Date: Fri, 18 Dec 2026 10:20:35 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Andy Lutomirski <luto@amacapital.net>
+Cc: Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, 
+	apparmor@lists.ubuntu.com, "Hallgrimur H. Gunnarsson" <halg@google.com>, 
+	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
+	Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, Jonathan Calmels <jcalmels@3xx0.net>, 
+	Jann Horn <jannh@google.com>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
+	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>, LSM List <linux-security-module@vger.kernel.org>, 
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, keyrings@vger.kernel.org, 
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+Message-ID: <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
+References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
+ <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,87 +70,33 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261216185153.1450-3-mason@kernel.org>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
 
-On Wed, Dec 16, 2026 at 03:49:54PM -0500, Chris Mason wrote:
-> XFS also overloads -EAGAIN for unaligned direct writes. If a lower layer
-> fails a blocking one with that errno, XFS corrupts file data, livelocks
-> or loses the error.
-
-Starting a sentence with "X also" reads really weird.  And the rest
-of the paragraph doesn't read any better.  Having a human try to describe
-what they try to make their tools do is usually very benefical, and this
-is no exeption.
-
-> The fix used here is to ask for this retry by returning 0 bytes written
-> as well, so that -EAGAIN goes back to the caller like any other error.
+On Thu, Dec 10, 2026 at 07:14:46AM -0800, Andy Lutomirski wrote:
 > 
-> xfs_direct_write_iomap_begin() can't return a byte count, so it asks
-> with -ENOTBLK. iomap already turns that into a byte count, so XFS
-> doesn't fall back to buffered I/O. IOCB_NOWAIT writes still get -EAGAIN.
 > 
-> iomap also returns 0 now for a blocking IOMAP_DIO_OVERWRITE_ONLY write
-> past EOF. Only XFS sets that flag in mainline so far.
+> > On Dec 10, 2026, at 6:27 AM, Christian Brauner <brauner@kernel.org> wrote:
+> > 
+> > ﻿On Tue, Dec 01, 2026 at 02:38:33PM -0800, Andy Lutomirski wrote:
+> >> I'm thinking that this isn't a problem (except with LSMs, and I have
+> >> that covered).  So I actually suggest relaxing the rule so that
+> >> CLONE_PIDFD_AUTOKILL | CLONE_NEWUSER | CLONE_CLEAR_NNP is also
+> >> allowed, mostly for consistency.  (I'm less comfortable with it
+> >> without the CLONE_CLEAR_NNP part because that would bypass LSMs, at
+> >> least the way I've structured it.)
+> >> 
+> >> What do you think?
+> > 
+> > Yeah, that sounds totally fine. The caller owns the new user namespace.
+> > Which means they have CAP_KILL over everything. So they can already
+> > kill(2) whatever autokill would kill.
+> 
+> I feel silly :)  I came up with a far more elaborate argument that the
+> caller could still kill the target, but yours is much more
+> straightforward.  I’ll update the comments and such and send it out.
 
-This is a lot of describing the mechanics in rather weird way.  Stating
-what is fixed and the rational for the way how would be a lot more
-useful.
-
-> index 1326cb0af0d32..f12b07e003e8e 100644
-> --- a/fs/iomap/direct-io.c
-> +++ b/fs/iomap/direct-io.c
-> @@ -754,7 +754,7 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
->  		dio->flags |= IOMAP_DIO_WRITE;
->  
->  		if (dio_flags & IOMAP_DIO_OVERWRITE_ONLY) {
-> -			ret = -EAGAIN;
-> +			ret = (iocb->ki_flags & IOCB_NOWAIT) ? -EAGAIN : 0;
-
-Again I don't really see a downside and a lot of upside for removing
-the IOCB_NOWAIT special casing here.
-
->  	/*
->  	 * Retry unaligned I/O with exclusive blocking semantics if the DIO
-> -	 * layer rejected it for mapping or locking reasons. If we are doing
-> -	 * nonblocking user I/O, propagate the error.
-> +	 * layer rejected it without writing anything.  Nonblocking user I/O
-> +	 * fails with -EAGAIN instead.
->  	 */
-> -	if (ret == -EAGAIN && !(iocb->ki_flags & IOCB_NOWAIT)) {
-> -		ASSERT(flags & IOMAP_DIO_OVERWRITE_ONLY);
-> +	if (!ret && (flags & IOMAP_DIO_OVERWRITE_ONLY)) {
-
-Because we could still retry this non-blocking easily.
-
->  	 * when it is subsequently mapped and aborting the I/O.
->  	 */
->  	if (flags & (IOMAP_NOWAIT | IOMAP_OVERWRITE_ONLY)) {
-> -		error = -EAGAIN;
->  		if (!imap_spans_range(&imap, offset_fsb, end_fsb))
-> -			goto out_unlock;
-> +			goto out_reject;
->  	}
->  
->  	/*
->  	 * For overwrite only I/O, we cannot convert unwritten extents without
->  	 * requiring sub-block zeroing.  This can only be done under an
-> -	 * exclusive IOLOCK, hence return -EAGAIN if this is not a written
-> +	 * exclusive IOLOCK, hence reject the I/O if this is not a written
->  	 * extent to tell the caller to try again.
->  	 */
->  	if (flags & IOMAP_OVERWRITE_ONLY) {
-> -		error = -EAGAIN;
->  		if (imap.br_state != XFS_EXT_NORM &&
->  	            ((offset | length) & mp->m_blockmask))
-> -			goto out_unlock;
-> +			goto out_reject;
->  	}
-
-Similarly here, although the fix is a bit more complex and would
-either need duplicate imap_spans_range or a local variable as the
-!span needs to be a -EAGAIN one IOMAP_NOWAIT is specificed to avoid
-superflous work that would fail the NOWAIT write later anyway.
-
+An LLM might be the only thing left able to understand all the reasons
+for why X holds privilege over Y. ;)
