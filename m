@@ -1,47 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582030;
-	b=nXjrcWlATfo4yE2iAk18wgVX924PlFwwg3J1aUsFFZY0Dw3WOvmTfn7OP6jFe1bMlYcK
-	 xCPQSu5qMgT1Qsz6pBbRkZkjQfk5ZsZr+5dMIe7rDGg9bA7wohppSeV0SArnaC4MUcEIA
-	 iqy/m7kK7pV2+tpp3HoB3k214Qn2QrLAREbtZBeyP+oEpzYnHudYezmTsZ0ErN9wSHmrt
-	 RyDKiL8WqU3EgEhhZMSSDfeXhmxFQBk751jYh5MJiVv2xv78X5I7LDPsx2LiIx1wLrVpO
-	 NBxMXM6qZUWBN2Hal6wFhkSjCBLU70vD09UxRFG+b2Dl/4F/cTAI+QDY0YJU0ejuINg==
+	t=1797582837;
+	b=PN4+kSXUHOWu97hDHIDjKYwWDGdhWax7uJ5IRM1IoDqr8d2qTHIuVI+F7lt8B8JB8o34
+	 TWatMuOnPLM0bgb54d2zn1tYyLsRyz/2eXYYj6EYNovrLuqOrntvTXUzizsTGU0n4Rrtc
+	 QBzbk+gMwRqZDv86kDPVFNRs9+z1HSY7Hn9I1M/RBT7YKIFIqv9ed7njdMECKjMuuAT+U
+	 F6Cswk9SliNLXw35ooZWym5VySxLAgT8UJdN095VNVVRvpYvbqJTRVQ4zyIPI3QL92ZMr
+	 /kQUtX41JUsVhNX4w3VIIPLprC1KGo9DVPjvffMNGpFyGku9uO+hQ5uVK27mm8rOIaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582030;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=rWvwE3kioIiNUdMBx1J7FI6A2elHdjvaTVd/NF6A0t0=;
-	b=kzI7EQRqHitgPknvD7o3m43aUih24PmN5eBY3pNAJHG0dNfWMUZJMtM/4YNqkyAw6E5h
-	 RrtDPqtTUMVKFbVtbT6KeU0/OHdIOTu8nqYcZouGLYyZSwBcXMlxcxzJUi6B4n8usTeBS
-	 wDLFNXaD7mqZw2/DR4DEMjB5gkJGHcYf4KbHaWKrXNAIV/4YNe2IwQmnsk9ed0pTVGP6R
-	 ArDAQxz7SQEnuMexI3EFJi2dh6+VB680L36MyFlYdT8PHugjFlCRrtDxITq2H/EmjLjZu
-	 cQbk1BCvCgJgHVPS4KUEWZDidBMPOyR+A1MgUeyKTueimDoDOur6I0w1L/sVcr4HKQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582837;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mzByG5F1nAAsUmsxOcNyRBYkJpZQPUIOKU6iszL+lvg=;
+	b=tFpxFpvnHPhfRoCx1RAvvDYu/yRjCsh5kFVpS0UxHNVPPxrfe5fAUOhhW2CLO6RvXBsK
+	 5wnqWKyHna5uGA18H9ecZhyxts3QqdA/mvFkMC18RXm85TH8aKTrGeouEbVQHDiwBgroU
+	 t70aiBPnbKP9jf98/dbXjG7y1xsHMiDOXAQZOBr058dmpQDsTJUHG2SuGn13D2byJXvmA
+	 L/HRbth/0/yXdJvmkEc10QA2OIflSVhe83kh3ukGlYEQkflTHTo4HHEliyK2/MuoOfQ3j
+	 l0yBWuPYp54bW0MX5x5T5l6t5/2AMaS1DncrlSaLBzvlAikpZxQw9RIsvqgpL7WjoUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.99
-Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=N6QHkDNR;
+	arc=none smtp.remote-ip=95.215.58.69
+Received: from mta1.migadu.com (out-69.mta1.migadu.com [95.215.58.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC84A606A683;
-	Fri, 18 Dec 2026 08:20:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC84A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.177])
-	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jrLD40TBTz1c0lJ;
-	Fri, 18 Dec 2026 16:19:32 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 58F76405C4;
-	Fri, 18 Dec 2026 16:20:18 +0800 (CST)
-Received: from [10.174.179.19] (unknown [10.174.179.19])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgCXgZjA7CRrweonBg--.44174S3;
-	Fri, 18 Dec 2026 16:20:18 +0800 (CST)
-Message-ID: <d05d60be-81a2-4a0b-8597-59ed04ef12bf@huaweicloud.com>
-Date: Fri, 18 Dec 2026 16:20:15 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13518606A33A
+	for <linux-fsdevel@vger.kernel.org>; Fri, 18 Dec 2026 08:33:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13518606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=N6QHkDNR
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=NhUfVbR51swnttzmq4uBEeOfpuo1jyUihia98FmWzIo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797582833; v=1; x=1798187633;
+ b=N6QHkDNRDIUDvcJkoBNlr9dylTVo/3T8eAndIL/3D81zvBlqRRb8djsp79Ga9LrG3tj1OxfU
+ jPx+tSjs3IJd7jJ9zT9fHyltc+nDzMk2mbtrSUBTNMGmauREZ6ivkf18YKj7TuQEOfya6022+Du
+ 30dcRac54RxbvxTFWsp2LJPQ=
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a76f3d825728ad3d;
+	Fri, 18 Dec 2026 08:33:53 +0000
+X-Mizu-Trace-ID: a76f3d825728ad3d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <33b0492b-e53e-4ed5-a586-dc3ec525b1de@linux.dev>
+Date: Fri, 18 Dec 2026 16:33:47 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -52,119 +59,458 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] iomap: materialize ifs when partially invalidating a
- dirty folio
-To: Brian Foster <bfoster@redhat.com>
-Cc: linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
- agruenba@redhat.com, tytso@mit.edu, adilger.kernel@dilger.ca,
- libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com,
- ritesh.list@gmail.com, hch@infradead.org, brauner@kernel.org,
- yi.zhang@huawei.com, yizhang089@gmail.com, chengzhihao1@huawei.com,
- yangerkun@huawei.com, yukuai@fnnas.com
-References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
- <20261216103911.3301249-2-yi.zhang@huaweicloud.com>
- <ayKwfpyMcsDNTVHx@bfoster>
-Content-Language: en-US
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-In-Reply-To: <ayKwfpyMcsDNTVHx@bfoster>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH 08/13] cgroup: Add css_proc_iter and list cgroup.procs
+ through it
+To: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>,
+ Zhan Xusheng <zhanxusheng1024@gmail.com>, Michal Hocko <mhocko@suse.com>
+References: <20261215205342.1042564-1-tj@kernel.org>
+ <20261215205342.1042564-9-tj@kernel.org>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <20261215205342.1042564-9-tj@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:cCh0CgCXgZjA7CRrweonBg--.44174S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxArW5Xw1ruF4xCw1xXFWfAFb_yoW5WrWxpF
-	WDKr4DCF4DXrnrur12qFy8XF10g3y3XFWUWFW3G3W3XFs0yrn2gF1DKa1j9FW7Awn5Cr1I
-	vF4YvaySgFyYyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26ryj6rWUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2z280aVCY1x
-	0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
-	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
-	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
-	14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
-	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVW8ZVWr
-	XwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
-	0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
-	Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0
-	s2-5UUUUU==
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-On 12/16/2026 11:38 PM, Brian Foster wrote:
-> On Wed, Dec 16, 2026 at 06:39:09PM +0800, Zhang Yi wrote:
->> From: Zhang Yi <yi.zhang@huawei.com>
->>
->> A folio dirtied by a buffered write that covered the whole folio may
->> have no iomap_folio_state (ifs) attached. Partially invalidating such a
->> folio, for example when punching a hole, cannot clear the dirty bits of
->> the invalidated blocks because iomap_clear_range_dirty() has no
->> per-block state to update.
->>
->> When the folio is written back afterwards, iomap_writeback_folio()
->> allocates an ifs and marks the whole folio dirty, so it submits
->> writeback for the blocks that the punch hole is about to free. If the
->> I/O completes after those blocks have been freed and reallocated, it
->> silently corrupts the data of another file. Most filesystems drain
->> writeback before punching a hole to avoid this race. ext4 originally
->> did not do so, but adopted the same approach as a temporary measure in
->> commit 3c612a5720942 ("ext4: drain writeback before removing extents on
->> the iomap path") when converting its I/O path to iomap.
->>
->> Materialize the ifs in iomap_invalidate_folio() before clearing the
->> range, preparing for ext4 to drop the writeback drain in
->> ext4_punch_hole().
->>
->> Co-developed-by: Andreas Gruenbacher <agruenba@redhat.com>
->> Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
->> Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
->> ---
-> 
-> Personally I'm not sure we should try as hard as Sashiko suggests to
-> avoid the ifs alloc, so FWIW:
-> 
-> Reviewed-by: Brian Foster <bfoster@redhat.com>
 
-Hi Brian,
 
-Thanks for the review. My personal understanding is that we probably
-don't need to be this precise.
+On 12/16/2026 4:53 AM, Tejun Heo wrote:
+> cgroup.procs is produced by walking tasks and picking the leaders, so it
+> lists a process where its leader is. When a process is migrated while its
+> leader is exiting, the leader stays in the old cgroup, and cgroup.procs
+> lists the process there and not where its threads are.
+> 
+> Add css_proc_iter, which walks the processes that belong to a css, and
+> switch cgroup.procs to it. The iterator yields the signal_struct of each
+> process, pinned until the next step. A process is now listed in the cgroup
+> its css_set is in, which is where its threads were migrated to.
+> 
+> A walk shows live processes by default, as before. CSS_PROC_ITER_WITH_DEAD
+> also shows a process all of whose tasks are exiting, for as long as any of
+> them is on a css_set task list.
+> 
+> css_proc_iter is built on css_set_iter like css_task_iter is. A process's
+> entry can move or go away between two steps of a walk, and
+> css_set_skip_iters() moves the iterators which are about to visit it to the
+> next entry first. It is called from cgroup_signal_free(), which is inline in
+> cgroup.h, so make it available there. A process which stays in the css
+> throughout a walk is visited at least once.
+> 
+> There is one exception, which walks of tasks already have. A walk of a
+> thread root can miss a process if one of its tasks is moved on a cgroup1
+> hierarchy meanwhile, as the process can then move to a css_set which the
+> walk has passed. See find_existing_css_set().
+> 
+> cgroup_file_ctx gets ->procs.proc_iter for cgroup.procs. The task iterator
+> next to it is only used by cgroup.threads now and becomes ->procs.task_iter.
+> cgroup_threads_start() is the only caller of __cgroup_threads_start() left
+> and absorbs it.
+> 
+> Signed-off-by: Tejun Heo <tj@kernel.org>
+> Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> Cc: Oleg Nesterov <oleg@redhat.com>
+> Cc: Michal Hocko <mhocko@suse.com>
 
-Thanks,
-Yi.
+Walking the processes directly makes the logic much clearer than
+picking the leaders out of a task walk. I don't see any functional
+issue in this patch.
 
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Thanks.
+
+> ---
+>   include/linux/cgroup.h          |  19 +++
+>   kernel/cgroup/cgroup-internal.h |   3 +-
+>   kernel/cgroup/cgroup.c          | 223 +++++++++++++++++++++++++++-----
+>   3 files changed, 213 insertions(+), 32 deletions(-)
 > 
->>  fs/iomap/buffered-io.c | 7 +++++--
->>  1 file changed, 5 insertions(+), 2 deletions(-)
->>
->> diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
->> index 5d789655b8600..883b2afda1247 100644
->> --- a/fs/iomap/buffered-io.c
->> +++ b/fs/iomap/buffered-io.c
->> @@ -830,8 +830,9 @@ EXPORT_SYMBOL_GPL(iomap_release_folio);
->>  
->>  void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
->>  {
->> -	trace_iomap_invalidate_folio(folio->mapping->host,
->> -					folio_pos(folio) + offset, len);
->> +	struct inode *inode = folio->mapping->host;
->> +
->> +	trace_iomap_invalidate_folio(inode, folio_pos(folio) + offset, len);
->>  
->>  	/*
->>  	 * If we're invalidating the entire folio, clear the dirty state
->> @@ -842,6 +843,8 @@ void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
->>  		folio_cancel_dirty(folio);
->>  		ifs_free(folio);
->>  	} else {
->> +		if (folio_test_dirty(folio))
->> +			ifs_alloc(inode, folio, 0);
->>  		iomap_clear_range_dirty(folio, offset, len);
->>  	}
->>  }
->> -- 
->> 2.52.0
->>
->>
-> 
-> 
-> 
+> diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+> index 098f63ebe547..4592d78c21de 100644
+> --- a/include/linux/cgroup.h
+> +++ b/include/linux/cgroup.h
+> @@ -95,6 +95,18 @@ struct css_task_iter {
+>   	struct task_struct		*cur_task;
+>   };
+>   
+> +enum css_proc_iter_flags {
+> +	CSS_PROC_ITER_WITH_DEAD = (1U << 0), /* include processes with no live task */
+> +};
+> +
+> +/* a css_proc_iter should be treated as an opaque object */
+> +struct css_proc_iter {
+> +	struct css_set_iter		csi;
+> +	unsigned int			flags;
+> +
+> +	struct signal_struct		*cur_sig;
+> +};
+> +
+>   enum cgroup_lifetime_events {
+>   	CGROUP_LIFETIME_ONLINE,
+>   	CGROUP_LIFETIME_OFFLINE,
+> @@ -202,6 +214,7 @@ void cgroup_task_release(struct task_struct *p);
+>   void cgroup_task_free(struct task_struct *p);
+>   
+>   void put_css_set_locked(struct css_set *cset);
+> +void css_set_skip_iters(struct css_set *cset, struct list_head *node);
+>   
+>   int cgroup_init_early(void);
+>   int cgroup_init(void);
+> @@ -230,6 +243,11 @@ void css_task_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
+>   struct task_struct *css_task_iter_next(struct css_task_iter *it);
+>   void css_task_iter_end(struct css_task_iter *it);
+>   
+> +void css_proc_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
+> +			 struct css_proc_iter *it);
+> +struct signal_struct *css_proc_iter_next(struct css_proc_iter *it);
+> +void css_proc_iter_end(struct css_proc_iter *it);
+> +
+>   /**
+>    * css_for_each_child - iterate through children of a css
+>    * @pos: the css * to use as the loop cursor
+> @@ -677,6 +695,7 @@ static inline void cgroup_signal_free(struct signal_struct *sig)
+>   	WARN_ON_ONCE(sig->cset_nr_tasks);
+>   
+>   	guard(spinlock_irqsave)(&css_set_lock);
+> +	css_set_skip_iters(signal_css_set(sig), &sig->cset_node);
+>   	list_del(&sig->cset_node);
+>   	put_css_set_locked(signal_css_set(sig));
+>   }
+
+cgroup_signal_free() being inline makes put_css_set_locked() and
+css_set_skip_iters() part of include/linux/cgroup.h. Its only caller is
+free_signal_struct(), which is not a hot path. Would it be better to
+move it to cgroup.c, so that both can stay internal to cgroup?
+
+> diff --git a/kernel/cgroup/cgroup-internal.h b/kernel/cgroup/cgroup-internal.h
+> index 1b86bba4e18a..c4d230482d84 100644
+> --- a/kernel/cgroup/cgroup-internal.h
+> +++ b/kernel/cgroup/cgroup-internal.h
+> @@ -75,7 +75,8 @@ struct cgroup_file_ctx {
+>   
+>   	struct {
+>   		bool			started;
+> -		struct css_task_iter	iter;
+> +		struct css_task_iter	task_iter;	/* cgroup.threads */
+> +		struct css_proc_iter	proc_iter;	/* cgroup.procs */
+>   	} procs;
+>   
+
+cgroup.procs only uses proc_iter and cgroup.threads only uses
+task_iter, and each open file has its own cgroup_file_ctx. Can they
+be put in a union?
+
+struct {
+	bool                    started;
+	union {
+		struct css_task_iter    task_iter;      /* cgroup.threads */
+		struct css_proc_iter    proc_iter;      /* cgroup.procs */
+		};
+	} procs;
+
+>   	struct {
+> diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+> index a6816c01550c..5e9bbde6c093 100644
+> --- a/kernel/cgroup/cgroup.c
+> +++ b/kernel/cgroup/cgroup.c
+> @@ -864,7 +864,7 @@ static void css_set_update_populated(struct css_set *cset, bool populated)
+>    * The entry at @node is leaving a list of @cset. Advance the iterators which
+>    * are pointing to it so that they can resume at the next position.
+>    */
+> -static void css_set_skip_iters(struct css_set *cset, struct list_head *node)
+> +void css_set_skip_iters(struct css_set *cset, struct list_head *node)
+>   {
+>   	struct css_set_iter *csi;
+>   
+> @@ -979,6 +979,7 @@ static void css_set_move_proc(struct signal_struct *sig, struct css_set *to_cset
+>   	if (from_cset == to_cset)
+>   		return;
+>   
+> +	css_set_skip_iters(from_cset, &sig->cset_node);
+>   	get_css_set(to_cset);
+>   	rcu_assign_pointer(sig->css_set, to_cset);
+>   	list_move_tail(&sig->cset_node, &to_cset->procs);
+> @@ -5635,15 +5636,132 @@ void css_task_iter_end(struct css_task_iter *it)
+>   		put_task_struct(it->cur_task);
+>   }
+>   
+> -static void cgroup_threads_release(struct kernfs_open_file *of)
+> +/**
+> + * css_proc_iter_advance - Advance a process iterator by one process
+> + * @it: the iterator to advance
+> + *
+> + * Return the next process which @it should visit and move @it past it, or %NULL
+> + * if the walk is over. See css_task_iter_advance() for how ->csi.pos is used.
+> + */
+> +static struct signal_struct *css_proc_iter_advance(struct css_proc_iter *it)
+> +{
+> +	struct signal_struct *sig;
+> +
+> +	lockdep_assert_held(&css_set_lock);
+> +repeat:
+> +	if (!it->csi.pos)
+> +		return NULL;
+> +
+> +	/* walk ->procs of the css_set, then move on to the next css_set */
+> +	if (it->csi.pos == &it->csi.cur_cset->procs) {
+> +		css_set_iter_next(&it->csi);
+> +		goto repeat;
+> +	}
+> +
+> +	sig = list_entry(it->csi.pos, struct signal_struct, cset_node);
+> +	it->csi.pos = it->csi.pos->next;
+> +
+> +	/*
+> +	 * Hide processes with no live task by default. CSS_PROC_ITER_WITH_DEAD
+> +	 * shows them for as long as any of their tasks is on a css_set task
+> +	 * list.
+> +	 */
+> +	if (it->flags & CSS_PROC_ITER_WITH_DEAD) {
+> +		if (!sig->cset_nr_tasks)
+> +			goto repeat;
+> +	} else if (!atomic_read(&sig->live)) {
+> +		goto repeat;
+> +	}
+> +
+> +	return sig;
+> +}
+> +
+> +/**
+> + * css_proc_iter_start - Initiate process iteration
+> + * @css: the css to walk processes of
+> + * @flags: CSS_PROC_ITER_* flags
+> + * @it: the process iterator to use
+> + *
+> + * Initiate iteration through the processes which belong to @css, see
+> + * signal_css_set(). A process which stays in @css throughout the iteration is
+> + * visited at least once. One which is migrated may be visited more than once or
+> + * not at all.
+> + *
+> + * As with tasks, a process in a thread root can be missed if one of its tasks
+> + * is moved on a cgroup1 hierarchy during the iteration. See
+> + * find_existing_css_set().
+> + *
+> + * The caller can call css_proc_iter_next() to walk through the processes until
+> + * the function returns NULL. On completion of iteration, css_proc_iter_end()
+> + * must be called.
+> + */
+> +void css_proc_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
+> +			 struct css_proc_iter *it)
+> +{
+> +	memset(it, 0, sizeof(*it));
+> +
+> +	guard(spinlock_irqsave)(&css_set_lock);
+> +
+> +	it->flags = flags;
+> +	/* processes are on domain css_sets, there's nothing on threaded ones */
+> +	css_set_iter_start(&it->csi, css, false, offsetof(struct css_set, procs));
+> +	css_set_iter_next(&it->csi);
+> +}
+> +
+> +/**
+> + * css_proc_iter_next - Return the next process for the iterator
+> + * @it: the process iterator being iterated
+> + *
+> + * Return the signal_struct of the next process, or %NULL when the iteration
+> + * reaches the end. The signal_struct stays pinned until the next call or
+> + * css_proc_iter_end().
+> + */
+> +struct signal_struct *css_proc_iter_next(struct css_proc_iter *it)
+> +{
+> +	struct signal_struct *sig;
+> +
+> +	if (it->cur_sig) {
+> +		put_signal_struct(it->cur_sig);
+> +		it->cur_sig = NULL;
+> +	}
+> +
+> +	guard(spinlock_irqsave)(&css_set_lock);
+> +
+> +	/*
+> +	 * @sig passed the filters, so one of its tasks is on a css_set task
+> +	 * list and can't be freed while css_set_lock is held. The task holds a
+> +	 * reference on @sig.
+> +	 */
+> +	sig = css_proc_iter_advance(it);
+> +	if (sig)
+> +		it->cur_sig = get_signal_struct(sig);
+> +
+> +	return it->cur_sig;
+> +}
+> +
+> +/**
+> + * css_proc_iter_end - Finish process iteration
+> + * @it: the process iterator to finish
+> + *
+> + * Finish process iteration started by css_proc_iter_start().
+> + */
+> +void css_proc_iter_end(struct css_proc_iter *it)
+> +{
+> +	css_set_iter_end(&it->csi);
+> +
+> +	if (it->cur_sig)
+> +		put_signal_struct(it->cur_sig);
+> +}
+> +
+> +static void cgroup_procs_release(struct kernfs_open_file *of)
+>   {
+>   	struct cgroup_file_ctx *ctx = of->priv;
+>   
+>   	if (ctx->procs.started)
+> -		css_task_iter_end(&ctx->procs.iter);
+> +		css_proc_iter_end(&ctx->procs.proc_iter);
+>   }
+>   
+> -static void *cgroup_threads_next(struct seq_file *s, void *v, loff_t *pos)
+> +static void *cgroup_procs_next(struct seq_file *s, void *v, loff_t *pos)
+>   {
+>   	struct kernfs_open_file *of = s->private;
+>   	struct cgroup_file_ctx *ctx = of->priv;
+> @@ -5651,48 +5769,96 @@ static void *cgroup_threads_next(struct seq_file *s, void *v, loff_t *pos)
+>   	if (pos)
+>   		(*pos)++;
+>   
+> -	return css_task_iter_next(&ctx->procs.iter);
+> +	return css_proc_iter_next(&ctx->procs.proc_iter);
+>   }
+>   
+> -static void *__cgroup_threads_start(struct seq_file *s, loff_t *pos, unsigned int iter_flags)
+> +static void *cgroup_procs_start(struct seq_file *s, loff_t *pos)
+>   {
+>   	struct kernfs_open_file *of = s->private;
+>   	struct cgroup *cgrp = seq_css(s)->cgroup;
+>   	struct cgroup_file_ctx *ctx = of->priv;
+> -	struct css_task_iter *it = &ctx->procs.iter;
+> +	struct css_proc_iter *it = &ctx->procs.proc_iter;
+>   
+>   	/*
+> -	 * When a seq_file is seeked, it's always traversed sequentially
+> -	 * from position 0, so we can simply keep iterating on !0 *pos.
+> +	 * All processes of a threaded subtree belong to the domain cgroup of
+> +	 * the subtree. Only threads can be distributed across the subtree.
+> +	 * Reject reads on cgroup.procs in the subtree proper. They're always
+> +	 * empty anyway.
+>   	 */
+> +	if (cgroup_is_threaded(cgrp))
+> +		return ERR_PTR(-EOPNOTSUPP);
+> +
+> +	/* see cgroup_threads_start() for the handling of *pos */
+>   	if (!ctx->procs.started) {
+>   		if (WARN_ON_ONCE((*pos)))
+>   			return ERR_PTR(-EINVAL);
+> -		css_task_iter_start(&cgrp->self, iter_flags, it);
+> +		css_proc_iter_start(&cgrp->self, 0, it);
+>   		ctx->procs.started = true;
+>   	} else if (!(*pos)) {
+> -		css_task_iter_end(it);
+> -		css_task_iter_start(&cgrp->self, iter_flags, it);
+> -	} else
+> -		return it->cur_task;
+> +		css_proc_iter_end(it);
+> +		css_proc_iter_start(&cgrp->self, 0, it);
+> +	} else {
+> +		return it->cur_sig;
+> +	}
+>   
+> -	return cgroup_threads_next(s, NULL, NULL);
+> +	return cgroup_procs_next(s, NULL, NULL);
+>   }
+>   
+> -static void *cgroup_procs_start(struct seq_file *s, loff_t *pos)
+> +static int cgroup_procs_show(struct seq_file *s, void *v)
+> +{
+> +	struct signal_struct *sig = v;
+> +	struct pid *tgid;
+> +
+> +	/* the tgid is detached when the process is reaped, skip it then */
+> +	guard(rcu)();
+> +	tgid = sig->pids[PIDTYPE_TGID];
+> +	if (tgid)
+> +		seq_printf(s, "%d\n", pid_vnr(tgid));
+> +	return 0;
+> +}
+> +
+> +static void cgroup_threads_release(struct kernfs_open_file *of)
+> +{
+> +	struct cgroup_file_ctx *ctx = of->priv;
+> +
+> +	if (ctx->procs.started)
+> +		css_task_iter_end(&ctx->procs.task_iter);
+> +}
+> +
+> +static void *cgroup_threads_next(struct seq_file *s, void *v, loff_t *pos)
+>   {
+> +	struct kernfs_open_file *of = s->private;
+> +	struct cgroup_file_ctx *ctx = of->priv;
+> +
+> +	if (pos)
+> +		(*pos)++;
+> +
+> +	return css_task_iter_next(&ctx->procs.task_iter);
+> +}
+> +
+> +static void *cgroup_threads_start(struct seq_file *s, loff_t *pos)
+> +{
+> +	struct kernfs_open_file *of = s->private;
+>   	struct cgroup *cgrp = seq_css(s)->cgroup;
+> +	struct cgroup_file_ctx *ctx = of->priv;
+> +	struct css_task_iter *it = &ctx->procs.task_iter;
+>   
+>   	/*
+> -	 * All processes of a threaded subtree belong to the domain cgroup
+> -	 * of the subtree.  Only threads can be distributed across the
+> -	 * subtree.  Reject reads on cgroup.procs in the subtree proper.
+> -	 * They're always empty anyway.
+> +	 * When a seq_file is seeked, it's always traversed sequentially from
+> +	 * position 0, so we can simply keep iterating on !0 *pos.
+>   	 */
+> -	if (cgroup_is_threaded(cgrp))
+> -		return ERR_PTR(-EOPNOTSUPP);
+> +	if (!ctx->procs.started) {
+> +		if (WARN_ON_ONCE((*pos)))
+> +			return ERR_PTR(-EINVAL);
+> +		css_task_iter_start(&cgrp->self, 0, it);
+> +		ctx->procs.started = true;
+> +	} else if (!(*pos)) {
+> +		css_task_iter_end(it);
+> +		css_task_iter_start(&cgrp->self, 0, it);
+> +	} else
+> +		return it->cur_task;
+>   
+> -	return __cgroup_threads_start(s, pos, CSS_TASK_ITER_PROCS | CSS_TASK_ITER_THREADED);
+> +	return cgroup_threads_next(s, NULL, NULL);
+>   }
+>   
+>   static int cgroup_threads_show(struct seq_file *s, void *v)
+> @@ -5820,11 +5986,6 @@ static ssize_t cgroup_procs_write(struct kernfs_open_file *of,
+>   	return __cgroup_procs_write(of, buf, true) ?: nbytes;
+>   }
+>   
+> -static void *cgroup_threads_start(struct seq_file *s, loff_t *pos)
+> -{
+> -	return __cgroup_threads_start(s, pos, 0);
+> -}
+> -
+>   static ssize_t cgroup_threads_write(struct kernfs_open_file *of,
+>   				    char *buf, size_t nbytes, loff_t off)
+>   {
+> @@ -5843,10 +6004,10 @@ static struct cftype cgroup_base_files[] = {
+>   		.name = "cgroup.procs",
+>   		.flags = CFTYPE_NS_DELEGATABLE,
+>   		.file_offset = offsetof(struct cgroup, procs_file),
+> -		.release = cgroup_threads_release,
+> +		.release = cgroup_procs_release,
+>   		.seq_start = cgroup_procs_start,
+> -		.seq_next = cgroup_threads_next,
+> -		.seq_show = cgroup_threads_show,
+> +		.seq_next = cgroup_procs_next,
+> +		.seq_show = cgroup_procs_show,
+>   		.write = cgroup_procs_write,
+>   	},
+>   	{
+
+-- 
+Best regards
+Ridong
 
