@@ -1,64 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797615383;
-	b=xNTWLqFPkA/NJoYyLxMJsLJCgB/pbwW7uuNhYFnbIdijje/eZdNMOnJadw69saywpjER
-	 ze+QI/TWBy4mEdhbjgtXi2qnMyyS0eodTAruyl0AK5HqnR5NnGCdnDpbBxKe2Uic1zyN6
-	 2SIV7lsrmhMuphy/E3qhIpLHhMNPps9TV1XeiLTu1Du8WkN5jo/t4bJpOi42cWMw7ULnh
-	 7/mvcfscH+i+R1iOTUDMKpkHVAyHaiXvSDZ+K854zimQ9+/z2NlqZ6UAh75wXMHfjLFIY
-	 5UyaIgXYt3n9PHI8mian95CC7YLPAq3noG3zdixDxm504Yn/F1MHYbEo8enFUiKgJoA==
+	t=1797616639;
+	b=Hc8wk85zNC8RpL+jrBnPiGfHKD+JYDjVmYcXydoI+CFlhMk0kMp42W6BG4GbRMrnF9sn
+	 fU2wSy1JZnxCLFW7Ql4XX2mP8l1bI/GTm5++Os6jaMwMspvvZC0pAoE03xbllpdZVMbUC
+	 gGREsNhS1GgpT3AFeHlzC38HH5PHJiohcvybMLdlfyNXsiHRWu4PjBmIg6HBGbhUs9vRQ
+	 FU0PIXzf3FJ2v+HdwAtBZTV/UeXpSNEoMybCMgCDFi0CBUl2i+76mJGmJqnN9SNlokxuZ
+	 ieo6EQPUwKZU5uDOmTeWYHEg//9OCMmZE0xE1LlKDnyb8POOZOasNzwynl+Lp5iFZYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615383;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616639;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IB7gV1gG5YfkXgwMSgT9tvz6uVjZDaZNCw29XiwvIgY=;
-	b=FhIAOmx8U5hYCCgD+k8hVhv1rBCTWSfHAAZnoAO24HO0+IgF21fnKVXt/7edb6nloomP
-	 iEejXPQl/kFSojKen1ViSOC4cqz38U18PtDj2jiidstJhb4t8FelHEURc0+EXyvdNNEdz
-	 62qL0A/3+B9UMeCIciLhsQsRRJhBNt+LdhzXcbNvmiehvdRgCPXqFVX+HEFAIj46OcgE2
-	 lPYFrGqcxWM58hKDKfbM/Ua29trd3KJbZk4HtUP/twTgwpgxQDZK+gmnf63NzM5ZulZPC
-	 vSg927vfPFDKSXknw9JB2OQlbI2TR5TIBSXE735TjiXRob9fCnArM5xCzgMVXzClz6w==
+	bh=mBExYq8nTPl3Sw6sO5BERrsxBTxJj1dP2LlXRt8uezo=;
+	b=lp82UFzKg78pVWcoaiU2Wxp2hijD9BEfFKtkFEXOIs9ah17oPkIsCjRp6DrLsScNXah4
+	 /1IzSyj8yYnOyWM22ugSeEpLf7aQeLn+NBRziVDgtnL/E9QoMuMiiFXYMLPRPaG6HT3cC
+	 2gsd23khUCEDaPijcQ5kusvKr3Wn5GDCBrCbixd5NyAKkY55qpAIlKYt61hZfx9b/xc9k
+	 vJSeXam8/NXWCdp1C1+JwT/EmJPPLhhg+sVJvWbG8EvY62VDk48ze6+5QmgdrySQPyT6u
+	 nQo2MWTSazOIK3OlHPgU4NGunx1TOvn2NP1P3yf3JVhEzOvsdJpn06SJzyU4sfQxARQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgC4YbXt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUSdZ4H7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E931D606A32D;
-	Fri, 18 Dec 2026 17:36:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 232ED606A32D;
+	Fri, 18 Dec 2026 17:57:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgC4YbXt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B57721F000DA;
-	Fri, 18 Dec 2026 17:36:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUSdZ4H7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A97FF1F000D9;
+	Fri, 18 Dec 2026 17:57:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797615382;
-	bh=IB7gV1gG5YfkXgwMSgT9tvz6uVjZDaZNCw29XiwvIgY=;
+	s=k20260515; t=1797616638;
+	bh=mBExYq8nTPl3Sw6sO5BERrsxBTxJj1dP2LlXRt8uezo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YgC4YbXtUKmfmORiD9X8LMiwQ20nQZ3RvoxVicOsevOiqJYxZwXQ3SflePzhBvKL9
-	 b8bJ53PNnAkhrgVM6OyuLefDVJy+27ifLzNsfojq5cmBjsdr7gYLP46G5H4T5WerxB
-	 Cu9v5ebZ8vvpU1RJSG1HjoK+Lgj5natwBwPGPE8ZMiNFpcBZjyB4X0l07lVnI193BD
-	 bJPGV/kRmNiz/Q+rGfVTOnhiNN6//nd8vI5u41KhP+1+gaUd1q74Gl3rMJy6C5X63a
-	 BpdbL/56UKERQpPwWJM0wCDei+e9T37124tdO9X8YegZdWmxT+JpomCDlrwQ3Ioz2y
-	 +QaaePEPW9Zww==
-Date: Fri, 18 Dec 2026 17:36:09 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org, 
-	vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
-	rppt@kernel.org, mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
-	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
-	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
-	memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev, 
-	emil@etsalapatis.com, brauner@kernel.org, jack@suse.cz, adobriyan@gmail.com, 
-	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org
-Subject: Re: [PATCH v2 3/5] mm/vma: handle !CONFIG_MMU consistently in VMA
- locking APIs
-Message-ID: <ayVu9RAJBr1pJBN5@gremlin>
-References: <20261217155756.3506853-1-surenb@google.com>
- <20261217155756.3506853-4-surenb@google.com>
- <ayVHNPdWoUnB2ebI@gremlin>
- <CAJuCfpGdHkiNt3upOcmverxfAx6-W3sjk3NbgqUEjfg1Obw_gg@mail.gmail.com>
+	b=eUSdZ4H7R4V0GxsGbLxdgocmnQC5rEuR0nepP/SXSsIhyvIqpWcrzARPPN7Dzdpxt
+	 1Fk2qJvm5OWWJiFDxvx5N065n6iVzTT4gZrPGMi25SIvPYQv7tETCa8rbZzpkECxfp
+	 SvzhFX/lN7VXbMU4CvOEcdNg46oNcyPe7pHcidwvaOifx0byJnH0F0HwoUamwuZ1Fk
+	 1CIA5vmGv+ojEIpKx9J99KtCSFy0o/b80U1ta9ZCfsQpt1OmKsa6M3fLOcaGT5wN0G
+	 iqR0EGBBd7X4ITd0eUvc/2n7Kh8RrINQOAQ98Q35ooXeF6WhcJ8p1Zym9WpfpIovC9
+	 VW2i92EcGaFOg==
+Date: Fri, 18 Dec 2026 09:57:18 -0800
+From: Kees Cook <kees@kernel.org>
+To: Kyle Zeng <kylebot@openai.com>
+Cc: linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, outbounddisclosures@openai.com
+Subject: Re: [PATCH] exec: serialize argument stack bounds checks with
+ relocation
+Message-ID: <1797489672.f4a2a7ab5e466e2a@kernel.org>
+References: <20261006221444.35641-1-kylebot@openai.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -70,14 +59,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAJuCfpGdHkiNt3upOcmverxfAx6-W3sjk3NbgqUEjfg1Obw_gg@mail.gmail.com>
+In-Reply-To: <20261006221444.35641-1-kylebot@openai.com>
 
-On Fri, Dec 18, 2026 at 08:34:13AM -0800, Suren Baghdasaryan wrote:
-> If what you mean is eliminatig ERR_PTR return then it's done later in
-> the series for this function.
+On Tue, Oct 06, 2026 at 03:14:44PM -0700, Kyle Zeng wrote:
+> Acquire the mmap write lock before inspecting the VMA bounds in either
+> stack-growth direction.
 
-Yeah, that's what I meant, and I saw that obviously only after having said
-this :P Thanks!
+Sorry for the slow reply! This is a good find, and the fix looks right to
+me. I'm going to take it, with these added:
 
---
-Cheers, Lorenzo
+Fixes: 9f834ec18def ("binfmt_elf: switch to new creds when switching to new mm")
+Cc: stable@vger.kernel.org
+
+-Kees
+
+-- 
+Kees Cook
