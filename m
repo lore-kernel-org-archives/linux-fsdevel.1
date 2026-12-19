@@ -1,47 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797700877;
-	b=WOm5Uieegiho4hT6suh97FyLFxu2sW7rjG9WNkPJkb3QBKRLEOnRAms++JYbI94/umPp
-	 XZSWfdwbGFH7jSmtve+SlIEMs51EkIbsTF2eVqCzR0AjFRXQe5dVqS51JFQTAtXibZhym
-	 wk+TpC8wolOcnljdq5xYBdsnukFCwgw1wk04FWN91yJNMqZVB4+wtOsM4cBGtkK+FFYzh
-	 S28sMx05eEQkU4pal1AXnwt9tRwLFcst3ErHGL8vF6GAMUk/wxUrCRFA3p3bCcY7ieSJW
-	 qGQd/KTJ+mtuaD+y1Yz5x1FB9fQQ3yr91NhQXyE2OG3wWQGFZwXrW6D74phc6ZVABxg==
+	t=1797702389;
+	b=Rk55C13IPkBPNTPVnpMKMBcx6YJiPnwcZVX5/X21gIyhytBvxHQRkIKvzBd4ZHHYz4S1
+	 ZmXi/REg1oGOuY0WdKY04HwIEq7w2K6rN6Hta2upjyRMw4z7QbHXhl4dB5QCqA+LxI4gZ
+	 bKz+gd/RfV7VXTK/1VKI73hwB9772Vs8WhcsahIYUzQHqzZDE1J0SfHHeMaWHrDWZQZLT
+	 K3MDX9M99QwIBg/cXTHt+fB1KOOAfKP3T+sDwDKFRdU8U9qNdDOllmc1U495xjXnOkFKk
+	 0BTYT5jCWrZbV6Ac8KigbNeaN+ZXfbbJhQMtclwAdSODz6HoOH/dOYGIXP5u+l/u3kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797700877;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=Eari/qR2xLPFO9jMuWPOKBTkrE3ef0F7RQhphj7aDZ0=;
-	b=L97Ssi1mqNmDw5BghFVSziIW93Zem+AXgk+DEs8gWZ3sIm1ZiEk/okayEUtXHN9RIv1f
-	 oeTIlktZBCL5eBVBvptFrsxRWNfgEM1DbdJ3LYSrWHxllhaONjlAXDuzihE7UdbexT90/
-	 B1KNVf628ArhYoVjJ0JPgzucdHZMOcSqfJ1u23v2B0tKvflhUy3rRYYuLoXyCiAfa6p62
-	 xN05qGS66ua5W1oKyf+YMwojus+FpRJ18s0tfTtrXl6W5xM2QUIv5j6SLVY7N6Knvfu0r
-	 9YiNdt6NjfCQ3o+hz+OkqeLQU96BCbr/dnmrGIk+Kyf3jEZNbuGAZBd1y2HMimMranA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797702389;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=/07JfgN/ZKfz2BwVP72JO8Uk0nBCCc+BmN0GYzLX2z8=;
+	b=hat+JUCSgfI4gJCSn2Rrjh7Nt1XPE3Ngv5zfJCashCSi4wKgTkZ4Stnoi8CCTcz/O6HQ
+	 PprJWzuJPFBa0jyIiqYAe/zeLp1hgEUY+XBeDSSGmEr6llMZMUVvXyo6PRSAK1UbvEoBX
+	 6bTznvfxHYQI5c9DLL9iZK3e2O5H9clS+6ukg0YaazUpPfJpkmqg2SafnB5yb8430/FYT
+	 qnOCkokU0Qp61P+abg73TIAVGPot8VyJYp5DBWJmpU8D2QSFRthBSyhDAx0jGWT8lUnzx
+	 gD/yRF5M8SC0+tXT680S+a8lYbstQXGMwGxgmumK4vGkJ/zdzPx0v6iVGnvU4LZCiVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ny7650AF;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRwA6XwR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DD3E606A336;
-	Sat, 19 Dec 2026 17:21:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DD3E606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DE5606A334;
+	Sat, 19 Dec 2026 17:46:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ny7650AF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:From:To:
-	Content-Type; bh=Eari/qR2xLPFO9jMuWPOKBTkrE3ef0F7RQhphj7aDZ0=;
-	b=ny7650AFTieChUUiMqKdWOizNcN1WlZ6PlfmF4ikgmnWAqhrZ5B5Q3VDAuNKtY
-	D2+Jx13xuJ6Qr8/iNArSVGEf16lP5+juwbGrg5Q5iSxs6dol1lczSoaY9psCQiRV
-	FrMmG9zF+Cc0kxzJsbjkMQveRz64zUUgGCs2+YyX8hqx0=
-Message-ID: <bc9ad44b-d1bb-4665-b3d3-990690c3b726@163.com>
-Date: Sun, 20 Dec 2026 01:19:58 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRwA6XwR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D56D1F000DA;
+	Sat, 19 Dec 2026 17:46:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797702389;
+	bh=/07JfgN/ZKfz2BwVP72JO8Uk0nBCCc+BmN0GYzLX2z8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lRwA6XwRskON3JH7D7IGr/xveFQ5g04Uh+9sZ6XBZO75ZXHVHUJmdLTJnlRKhHeY1
+	 xq/a9a4nIHRfajX9C4OORq28/jTXssb7dPq4N59+g//ZS8xU2mL5nC0mY1tPCPwYw6
+	 Hh+9G4WBRDfv8wzTzGpqoPcCr9+YXSISHjMVFzA3/uIcJ/Cm0B9BIlekTivYJJ8QLe
+	 hetw0kNgl7lLFYsPC6VsHPfo/NDycFQlI6TaADSqypY86PdgfzBWlY47g1PcIsqL8s
+	 xmloBwo7xQgN9b+dVsKe8J0BsezwEWAiUAOAb4fbSrgOF0y+ti6FPuDWMCplc5S5aK
+	 sVtpne7rIILPA==
+From: Christian Brauner <brauner@kernel.org>
+To: Kees Cook <kees@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Andy Lutomirski <luto@kernel.org>,
+	selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	"Hallgrimur H. Gunnarsson" <halg@google.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Jonathan Calmels <jcalmels@3xx0.net>,
+	Jann Horn <jannh@google.com>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Singh KP <kpsingh@kernel.org>,
+	Casey Schaufler <casey@schaufler-ca.com>,
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
+	LSM List <linux-security-module@vger.kernel.org>,
+	Linux API <linux-api@vger.kernel.org>,
+	containers@lists.linux.dev,
+	keyrings@vger.kernel.org,
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability bounding set for user namespaces)
+Date: Sat, 19 Dec 2026 18:46:16 +0100
+Message-ID: <20261219-eindimensional-ergoss-ruppig-027f4f06050e@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <1797613639.94342a57146408d7@kernel.org>
+References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner> <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner> <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org> <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com> <1797613639.94342a57146408d7@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -51,84 +85,97 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v14] exfat: add EXFAT_IOC_COMBINE to append a file's
- clusters to another
-From: Shaopei Zhu <shaopei_1012@163.com>
-To: Namjae Jeon <linkinjeon@kernel.org>, Sungjong Seo <sj1557.seo@samsung.com>
-Cc: Yuezhang Mo <yuezhang.mo@sony.com>, exfat@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- Matthew Wilcox <willy@infradead.org>, Andy Lutomirski <luto@amacapital.net>,
- David Timber <dxdt@dev.snart.me>
-References: <20261201203802.1008792-1-shaopei_1012@163.com>
-In-Reply-To: <20261201203802.1008792-1-shaopei_1012@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:PSgvCgDnQhq+vCZrQM0dMA--.15103S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KrW8Xw4fZFyUCF4DXryrWFg_yoW5JrWDpF
-	WFgw1rKrykJr17Crn2van7GrWFvrs3Ga43Jrn0q34rZ3WYgr1Iv348Kw4jga9rCw4xZr1j
-	vr4Fqa4UW3sIgFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UY0PhUUUUU=
-X-CM-SenderInfo: pvkd01phlbiiirs6il2tof0z/xtbC6R-CUWsmvL-9qgAA38
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4224; i=brauner@kernel.org; h=from:subject:message-id; bh=sqNZLdtsfj7wNhYyuIws423ruQA2SLkStYyVnEVh2K8=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJsLpmt3oeealRkxOwaG1As01icaWc7xBrn4dv oQOjWWVJnGJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaybC6QAKCRCOsFbVPuyx LYBpD/9RwG0M0Nf47nmiaoKQZa24UXgwKWDla6rNXX0IR7/6KIkqseL54TzKGAaSa2CN4N7HCke g6pDWGjh4KMCx0Y4J46IE8iEZ+HTAwgiLxrm/2/dGX6sJmj+6/5rqGMRGSusQVhlkF5IxdK8AIH XdBxRQ0/b+vSlPTbFobwURUI6XF6euljj9Vo7yKfYq0WGzyYWIVKOuXEem0wAaVEm4XTNlI6Gkt pVYwMm2GYsk+eY6bJFLzLtBrABi/vr502BxQhTVBpmyrEUVjlGPRCDH3kNUVX8Jsd4xa146J9I6 t2O7rrPg7E6C5y81wzoTbwsnWjZooor8czxuVb+/MAPJwVXZYtP+FYqfX9QtLmfiu3eT5wTCKVe Grjovxzm96CuSoeNewuYLVpE9BUDvcn2uUCddJ+uIgf1q2flgV8d0H/TfUiFnlLNNZKXnhDdXjy hJXAWlR/6tD6eHGCNJDZGjQQ7HVjA88a/JaJ+YpEZeEnJh5B8XKGJwkJer1Sv6IIZiF+B8tC/rs w48GdINA6sIyd1f8NW1cQAgDG/BBkhwQ70F+pIv2uZm4Hk/PnBYohjLzO9fvDkUfMxDKUKm8zbQ 7rEEzv63D8dMuKsylKZaBC/Ofvl0PCqC9De1iWaGjcvjsfGOLp9tO4moDiPei/VineN3CsTOMLi a4kugIU5/B
+ amWmQ==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
 
-Hi Namjae, David and all,
+On Fri, Dec 18, 2026 at 09:26:24AM -0800, Kees Cook wrote:
+> I'd really like to do this without an escape hatch.
+>
+> I think we can avoid it because NNP doesn't have to be set on the entire
+> host. PID 1 and the container manager are root with all capabilities
+> anyway, so there's nothing they could gain by exec. It's enough if
+> everything else gets it when it's started, which is what CLONE_NNP does:
 
-Following up on the exfatprogs discussion [1], here's why we have
-two files to begin with and what we save by combining them.
+Opting out PID 1 from NNP makes no sense whatsoever. NNP on PID 1 isn't
+about what PID 1 could gain by exec. The whole point is that everything
+PID 1 starts inherits it. So nothing it starts can ever gain privileges
+by exec in the initial user namespace. And that doesn't depend on every
+unit and every drop-in getting it right.
 
-Our mobile app uses timestamps to match gyro and accelerometer samples
-to video frames for stabilization after capture. It also needs exposure
-timing and rolling shutter readout timing. We want users to be able to
-copy just the video and still adjust stabilization and horizon leveling.
+I went into this at length in the other thread. openSUSE is working on
+making _everything_ NNP by setting NoNewPrivileges= for PID 1, including
+MicroOS as a container host. I gave Andy a summary of where that effort
+is at in [1] and [2].
 
-Our MP4 muxer writes video independently of the sensor recorder. The
-app expects a trailer after the MP4 boxes. We don't know where that
-trailer starts until the muxer finishes, so we stream the sensor data
-to a temporary file on the same exFAT volume.
+[1]: https://lore.kernel.org/r/20261118-stapeln-eckpunkte-lesbar-ee73537f474d@brauner
+[2]: https://lore.kernel.org/r/20261118-zufahrt-baubeginn-gutsbetrieb-c09004227e8f@brauner
 
-   Recording:  video.mp4   [MP4 boxes ...]
-               motion.tmp  [timestamped sensor and exposure data]
+> systemd can do that today. The problem is only that NoNewPrivileges= in
+> system.conf sets NNP on PID 1 itself, so "Individual units cannot disable
+> this option".
 
-   Final:      video.mp4   [MP4 boxes][padding][sensor trailer]
+That's not a problem. That's exactly what we want.
 
-The application handles the format and alignment. Once the destination
-is fully written up to a cluster boundary, EXFAT_IOC_COMBINE transfers
-the source clusters without rewriting the payload. The application
-then unlinks the empty source.
+> As a default for all services, it can be turned off for the
+> one that needs it:
+>
+>   /etc/systemd/system/containerd.service.d/50-nnp.conf:
+>     [Service]
+>     NoNewPrivileges=no
 
-I tested v14 in an arm64 Linux VM with 128 KiB clusters and I/O limits
-of 90 MiB/s read and 30 MiB/s write. For 128 MiB of simulated video and
-a 16 MiB trailer, the medians of three runs were:
+That's an escape hatch as well. And it's a lot wider than
+CLONE_CLEAR_NNP. Every container that containerd starts without a user
+namespace can then exec setuid binaries. And a setuid-root binary in
+there runs as root on the host. Andy said that this is worse than his
+patches and I agree.
 
-                                     copy_file_range    COMBINE
-   Append and cleanup                     553.05 ms    19.25 ms
-   Device writes during that phase          ~16 MiB       2 KiB
-   Extra space before unlink                 16 MiB           0
-   Total stop time including writeback      5.256 s     4.720 s
+>                                 NNP on PID 1,      NNP on each service
+>                                 CLONE_CLEAR_NNP    but the manager
+>   container without a userns    no                 yes
+>   joining one, by setns()       no                 yes
+>
+> So CLONE_CLEAR_NNP isn't even enough here. Docker and Kubernetes don't
+> use user namespaces unless they're asked to, and "docker exec" would need
+> a way to clear NNP in setns(), too.
 
-Most of the stop time went to writeback in both cases. With a smaller
-trailer (about 152 KiB), copying won: 5.05 ms vs 14.27 ms for append
-and cleanup.
+That's intended. The goal is to never honor setuid bits apart from user
+namespaces. So with NNP on PID 1 Docker and Kubernetes have to use user
+namespaces. And user namespace support after my idmapped mount work is
+now part of k8s by default. in For "docker exec" into such a container
+setns() could clear NNP as well. It already needs CAP_SYS_ADMIN in the
+target user namespace (see userns_install()).
 
-A muxer that accepts asynchronous metadata can avoid a merge entirely.
-At 60 fps with delayed sensor batches, median frame submission latency
-was 25.18 ms when waiting for each frame's metadata, 2.63 ms when
-batching it in one file and 2.70 ms with separate files. The ioctl
-helps when the two files already exist on disk.
+> If it turns out that we must have the flag, then Smack is
+> still missing.
 
-These tests used synthetic data and real filesystem operations, without
-a physical SD card or production muxer. All 33 runs passed byte-for-byte
-verification after remount.
+Yes, Smack needs the hook as well.
 
-David, the multipart download case could also fit if the parts meet
-the alignment requirements. I haven't tested that workload.
+> Is there a case that I've missed, and that only works with the flag? I
+> really really do not want to break the "never gets unset" contract.
 
-[1] 
-https://github.com/exfatprogs/exfatprogs/pull/412#issuecomment-7870916582
-[2] Diagram: 
-https://github.com/exfatprogs/exfatprogs/pull/412#issuecomment-7870921673
+Yes, any container that needs setuid binaries on a system where PID 1
+has NNP. That's what's still missing on openSUSE (see [3]). E.g., sudo
+in toolbox and distrobox containers.
 
-Thanks,
-Shaopei
+I had the same worry when Andy suggested this (see [4]). But whoever
+creates a user namespace already has all capabilities in it. So a
+setuid binary in there can't grant anything new. bprm_fill_uid()
+ignores the s*id bits if the owner isn't mapped and an unprivileged
+caller can't map host root. And fscaps only grant capabilities in the
+caller's user namespace.
 
+Note that seccomp, Landlock and io_uring already accept CAP_SYS_ADMIN in
+the caller's user namespace instead of NNP. And LSMs can refuse to clear
+NNP through the new hook.
+
+[3]: https://www.thkukuk.de/blog/no_new_privs/
+[4]: https://lore.kernel.org/r/20261118-professionell-kondition-kerzen-5dd23c1ee490@brauner
+
+Any variant we come to agree must fundamentally honor the goal:
+NNP for _everything_ and non-NNP in user namespaces off.
+
+Oh, and I also want user mode helpers to honor global NNP. Right now they don't
+and I have reworked them just recently. Next is to make them honor NNP so they
+can't be used in attacks to circumvent it.
