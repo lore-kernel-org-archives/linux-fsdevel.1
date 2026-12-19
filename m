@@ -1,56 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797686443;
-	b=J5jgWRFAr62IHU8TMFcOq78LAtS89P1T7c10fgfxZINvq87B3cNwje1c6hOYepat4cze
-	 /wY+AGJSQEuilzj4MaiUFxg+VCvtbbD4lbqEqFCJogo4eWGOy3itkGHdzvUbjMrgjRqZX
-	 eTi9Aj5Yk5SuJfqzmUNnO65rbx6l54xypD++86jdcQ+/7a3LDfygkVjttM3UdqGWSI57h
-	 4k0erRKSMInxS9EVS+15yDj6Oxt1bWuPt5LSs1Ifo6yEfPkHt36Wa4w1Tx/Ky4KLU6XQ0
-	 TVkSZq+DNmLG6rellscfrIz/c1FTWLrF6nMg6ZkTDpTvNe2KBz96mms33OZOb4bQmZg==
+	t=1797687656;
+	b=bmYsDdIrDmycYbOn/f2f7kOV4FHErEpjlxif76hX0S+l5kded3FGV7zyYAGAIVmcuw3d
+	 GcpujU6cYAyzqwNXkVl+fZU/Sf5rqWjGSFiJ9yORyQbqTH6R8IM1qdaENyRTneL3LUWKu
+	 4HTDepRDdAYkM9E5hlxRwZwQqn8ygYPhjSKVTipyttff4Nq6Tl8q1lzlE6UeibV/wX7Xi
+	 dI1om46rz4iU3u4lcfjkvZIAHUURLO/6AOSAcfGZIi9pFl2UD4yJxCKtuoabq9qdjk2g+
+	 fRTZwePe22Jt3BJgi3AOUBF3VJDavfiODUhiSmocnm6sKZokWvYSKaByykOX/tnve5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797686443;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dQrnScLkdaGUAQN7HcIiiJdf2OmTaoRLmKVWQCrNmzg=;
-	b=Su1XQSh9Izpdzpvvq7+cjeDXrz6YiVqWL/P7Wj+Vz0Vke0k3Q3dXBu060cYWShZVVvZr
-	 RvOoRVquyLw2m7FwDIxgSJYs7DZTgCfKM0nvmXoLaZJtg/1qCdIAyXTuDm9PrzYy0Qezx
-	 HpG4JW5xS4SFxwT0zyfWskWBA93bDFoo7ZkArBWlxijUBbJYpovpFhWiSN6HJFRy3hUE/
-	 O+MYnx0Vwv562Cp2eH/2RBTHSGspRlJCepgbORyVf8fxIeZf/jYLXSug6uphVG1QjEtSx
-	 9/GZ+YiguUQ9tyAkga8fOzOauDn+qZxPucL8utEOsDmuBiU+lVdfF4JBBY/DCBNgUBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687656;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tsVntS1TahzxMvWkv1P8xyb0vNiN43kPlRS1n6SJj7o=;
+	b=IJgfki6fABsepfualltgOWz2aEj339RZLKCPbZuyl7IZXCs9XffdqtwzsJ1kndg4zSUB
+	 yKFgNkPDR/32zKFW9y0QHkfgkXLn28EnWM59BqmSXKH15Tc/JRS4uD+tFsUmy1wf0J6XA
+	 PGz6zAyompEBHbvY+sm/hKVl6zGJPZL/ew6TIi5GvylxOSAmOyaostnG+ai4X4j4JGi1O
+	 RXropwv6kFMveJ4GhKvlQWEL5mQcWBoeOmlGY4E5DGA4l8oi60ASkyCKhEddQTCDFoe7C
+	 fUw0FMaIh7dT5VYi7eN+EqXtONH2B7B1xKan8G6altgKwsVoEbiIcxFqOizeF44MQoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPIscRVv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="mNxDa1/c";
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CCF8606A332;
-	Sat, 19 Dec 2026 13:20:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27FB1606A332
+	for <linux-fsdevel@vger.kernel.org>; Sat, 19 Dec 2026 13:40:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27FB1606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPIscRVv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A85601F000D9;
-	Sat, 19 Dec 2026 13:20:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797686443;
-	bh=dQrnScLkdaGUAQN7HcIiiJdf2OmTaoRLmKVWQCrNmzg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DPIscRVvNWHkTjaSB0oux0Rh3Jtjdr6LqJHzPFYU2N0/iafhfCl/TgtXszYNDDbt5
-	 fRD5Nn0BvEYfZpUfLOztDl3+8gES2SdSodyzvV7eLEwFE1iOovzcNGhyCre0dCb/D0
-	 YxZLeIBx/2T3NbuNy0/bsjUYG1AX3nqXFYnvMDHu64hSBakd9q1cXNqSpYlKtTmaYl
-	 Zw1QEW1JXB+wukAe1GiIRP2qQoAUrlCtJFvOMOCGFFaGdzUZ8XHG3+zGmok1CTC2NU
-	 +hL10+1yd5IXVULJpMnfIsi9ttLxG4nwHJrcGRRVAmt1m8wMTz+eD8is2nWC1SGaUI
-	 VlUOxGRzteS5w==
-Date: Sat, 19 Dec 2026 13:20:41 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Muchun Song <muchun.song@linux.dev>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, Chris Down <chris@chrisdown.name>
-Subject: Re: memcg: kmem pages freed with put_page() don't use the per-cpu
- stock?
-Message-ID: <ayaC06NldhdRF9uh@kernel.org>
-References: <20261219-unstimmigkeiten-kuhhandel-revitalisieren-9c98f7e12a92@brauner>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mNxDa1/c
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f59f770a06so976075ad.1
+        for <linux-fsdevel@vger.kernel.org>; Sat, 19 Dec 2026 05:40:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797687655; x=1798292455; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tsVntS1TahzxMvWkv1P8xyb0vNiN43kPlRS1n6SJj7o=;
+        b=mNxDa1/c7Cur7jSL/GCyJjpO+xhJY6U+zOfzU8/daF24bjZ7FvYug8rTcg0Ws3MYpM
+         jZ81l6fQc1V2Rq3NahVZcaKJXhc9VIRNuyQaaBHmZMSeFd4I9Hz514dzF8NZfbM3Vbc3
+         I39Zk/mULInUusQp8AUB4YFaGwDeeB+3aeEd0DPFcLjVTkzvxmvWVO8M/MyNflT8ugkm
+         6j7U2h9GBS7WTDEBzXq3gnsakP5bQ4fjymX7KAM/qwROEN6WQ/VleeWEzHFQw2LJmOaA
+         xjyfqQaufmADUO12Hc820tiXany4au8kmiYANVFOwWp4SwayQmG2fE168MItdQFfQzRb
+         0a2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797687655; x=1798292455;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tsVntS1TahzxMvWkv1P8xyb0vNiN43kPlRS1n6SJj7o=;
+        b=GS4NsqCPloyHYu99T7/V36cOTg4M5DCwbIQloTGRu7fDq1GMjY4bS2K6L52wdaIrBQ
+         jFClwliFektoBPoVF39yQy1tzmyJYk40jy4XPdRe6mzX6SH5J0RlmD6ISExzY/WFrtXc
+         yMeTPfUIlYXXK6N7ymwmq+Fvew3CqhC4kudZQpooqWjsulq6dYZLZoHDyKyDBwkkgRO+
+         ek4PcwOLBW0y3rdGSOSUJ+VFqTRvCkeRGIZioIzwl2aBLyM022IKw062UUsEOTy9I025
+         sTTw4IR2r62grbtbBziiydnzWwYhDV7mPzMBtxx6fiRrR2ORuoeq0x1obEFuGB78D0OT
+         0crA==
+X-Forwarded-Encrypted: i=1; AL+hErFlHkMfz/vNLKRwON3ecIwKWBQMAgYNAX6b6IQEPa0Wj+VNvT32s2eCZ9fCucq0tUh38JH+B+Zpv/QCHBng@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXqfCN0ihOvsTsXH5zJQwk3O2csANMqbfH1ftVnXMoR+C6wd1e
+	yBQUzDyUp0bBQRoUo9yiG6wHP3YQhnag3djTwkBtK5OcfEV6qYW+QJzvMqhHG+wE
+X-Gm-Gg: AZFdTZfeadE6uOTDDSnkIaQ6CRGeBRlsG2pQc8VZ/8d/gbNzr+QVOiosWmhZsXY2fDu
+	V15Ns77OHF7iKSMSagC4dP6R5dBNEKhxKF3MlkqzrqwFzZ1sH2XKhHJORgpTgRJHPpuKakSIKSM
+	nyNpfI0uJH18z/glp8XPKhB/eYUE4sEfUbvCZbUSpp2GD9jdYA6gZ6H+rMh7aC7vD3m1OGs7XWA
+	155EMwj6jXnC5XXEx2hN1yBNu2+OxRSCrw+DVv6w71/HHN/gQhSdTnF34fNug6SL6EimjBScNAr
+	83ZH4rae6f2sQ37sdY9nfQEhLh7Pyo41irPsPC+o2pJ9jf6s60WdHvleA9yqc/1/sfxvOtfkDKE
+	6Vc9kPpIjuzP77w/Ifmbj17D5oJF04Ywul3hE+XCDJ/3JD/BZm02xmZVXxhE+Bm+uNAB5AK3YNL
+	2FOggVXU61H872j25dn1D3PjlXKat6qRVMuLivVzVzsoSahNgmuBB6tpYItuZoGInoycjC8/9iz
+	61KJFFaww4MBUXh6jPmhA2daq6GW6wq4AP4C8ubpe57rsjU4sSAkrNESOLACYoOLB9DKV+Ek/Uz
+	hUcIwn40oA0mWc8Bo/7FgEXsh6mzBaxUGTbknrn9JxLEumcPzUy8N3qEgeimluohSu3pwbyrdMQ
+	=
+X-Received: by 2002:a17:902:f64f:b0:2ef:fb1d:f6ba with SMTP id d9443c01a7336-2f58ccb5370mr14886735ad.14.1797687655347;
+        Sat, 19 Dec 2026 05:40:55 -0800 (PST)
+Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a19de81sm11969845ad.5.2026.12.19.05.40.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 05:40:55 -0800 (PST)
+From: Zong Cao <zong.carry@gmail.com>
+To: Mike Marshall <hubcap@omnibond.com>
+Cc: Martin Brandenburg <martin@omnibond.com>,
+	devel@lists.orangefs.org,
+	linux-fsdevel@vger.kernel.org,
+	Christian Brauner <brauner@kernel.org>,
+	Zong Cao <zong.carry@gmail.com>
+Subject: [PATCH 0/5] orangefs: fix I/O validation, writeback, and inode lifetime bugs
+Date: Sat, 19 Dec 2026 21:40:46 +0800
+Message-ID: <20261219134051.3863686-1-zong.carry@gmail.com>
+X-Mailer: git-send-email 2.49.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -60,250 +98,60 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219-unstimmigkeiten-kuhhandel-revitalisieren-9c98f7e12a92@brauner>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 01:59:53PM +0000, Christian Brauner wrote:
-> I've been testing pipes on a big machine and ended up looking at memcg.
-> This is mainline without any patches and I have a question about what
-> I'm seeing.
-> 
-> A pipe allocates its pages with GFP_HIGHUSER | __GFP_ACCOUNT so they're
-> charged as kmem. Once a buffer has been read its page is released with
-> put_page(). The pipe keeps a few pages around for the next write. The
-> rest is freed: A __single page at a time__. For a page that is charged
-> that means:
-> 
-> put_page()
-> -> __folio_put()
->    -> mem_cgroup_uncharge()
->       -> __mem_cgroup_uncharge()
->          -> uncharge_folio()
->          -> uncharge_batch()
->             -> memcg_uncharge()
->                -> page_counter_uncharge()
-> 
-> and page_counter_uncharge() does an atomic on the usage of the memcg
-> and of every ancestor up to the root. __For every single page__. The
-> per-cpu stock isn't used at all afaict.
+This series fixes five bugs in the OrangeFS kernel client covering
+direct I/O validation, buffered writeback folio handling, and inode
+lifetime, based on hubcapsc/linux github-for-next (6d9352b59154):
 
-[+Cc Chris]
+  1. Validate downcall.resp.io.amt_complete to be non-negative and
+     within total_size in wait_for_direct_io() so an out-of-range or
+     negative 64-bit byte count cannot underflow iov_iter_revert(),
+     narrow to a positive int in orangefs_writepage_locked(), or copy
+     past the read request.
+  2. Unlock and put the folio on all three error paths in
+     orangefs_write_begin() so a failed launder or -ENOMEM does not
+     leave the folio locked, which hangs later accesses in
+     folio_wait_bit_common().  This relies on patch 1 guaranteeing that
+     orangefs_launder_folio() cannot return a positive value.
+  3. Handle dirty folios without folio->private in
+     orangefs_writepages_callback() by falling back to
+     orangefs_writepage_locked() instead of hitting BUG(), and remove
+     the reachable WARN_ON(1) on !folio->private.
+  4. Initialize orangefs_inode->xattr_cache in orangefs_alloc_inode()
+     rather than orangefs_set_inode() so an early posix_acl_create()
+     failure in orangefs_new_inode() does not crash in
+     orangefs_free_inode() during RCU teardown.
+  5. Only call make_bad_inode() on I_NEW inodes in
+     orangefs_make_bad_inode(), unhashing live inodes instead so a
+     failed SETATTR on a watched directory does not change i_mode to
+     S_IFREG and trigger BUG_ON(dn_mark->dn) in dnotify_free_mark().
 
-I believe Chris Down is working on to improve this :-)
+Patches 1, 4, and 5 also apply unchanged to torvalds/linux master;
+patches 2 and 3 are rebased onto the page-cache rework in
+github-for-next.
 
-https://lore.kernel.org/linux-mm/cover.1796765403.git.chris@chrisdown.name
+Each patch was assisted by an AI coding assistant in root-cause
+analysis and patch drafting, and has been reviewed and verified by the
+submitter.  Each fix was reproduced and tested on v7.4-rc5+
+(d14d00a5fea1, KASAN) and compile-tested on github-for-next
+(6d9352b59154) with KASAN and -Werror.
 
-> The charge side does go through the stock. try_charge_memcg() only goes
-> to the page counters once every MEMCG_CHARGE_BATCH pages. And the kmem
-> uncharge in the page allocator goes through the stock as well. If the
-> same page was freed with __free_page() it would be:
-> 
-> __free_page()
-> -> __free_frozen_pages()
->    -> __free_pages_prepare()
->       -> __memcg_kmem_uncharge_page()
->          -> obj_cgroup_uncharge_pages()
->             -> refill_stock()
-> 
-> So with put_page() the CPUs that free pipe pages never give anything
-> back to their stock and walk the page counters for every page. And the
-> CPUs that allocate them run out of stock every 64 pages and walk the
-> page counters as well.
-> 
-> On a machine with a lot of CPUs this gets __really expensive__. I'm
-> testing on a machine with two EPYC 9965: so 768 CPUs. The kernel is
-> mainline at 55b53566aca7 with Ubuntu 26.04's config and
-> CONFIG_PREEMPT_LAZY. This is an ssh session so everything runs in:
-> 
-> /user.slice/user-1000.slice/session-8.scope
-> 
-> That's 3 memcgs below the root and no limit is set on any of them.
-> 
-> The test is N pipes with one writer and one reader process each. Every
-> write() and read() is a 4k packet and the tasks aren't pinned. I let
-> that run for 10 seconds and calculated the time per write() over all
-> pairs:
-> 
->                                 as is      root cgroup   nokmem
->   384 pairs (1 task per CPU)    17.31 ns   1.27 ns       1.19 ns
->   768 pairs (2 tasks per CPU)   7.14 ns    1.66 ns       1.62 ns
-> 
-> "nokmem" is the same session after booting with cgroup.memory=nokmem.
-> IOW, the machine does 58 million write()s per second as is and 787
-> million when the pages aren't charged.
-> 
-> stress-ng --pipe 768 --verify shows the same thing. It reports 656 MB/s
-> per stressor as is and 2924 MB/s with cgroup.memory=nokmem.
-> 
-> In the profile for the 384 pairs 55% of all cycles are spent freeing
-> pipe pages and page_counter_uncharge() alone is 14.6%.
-> 
-> Shakeel's f2d21fb73df6 ("memcg: trim the per-cpu charge stock instead of
-> draining it") is similar. That was a socket workload where write()
-> charged 1 page and read() uncharged 2 pages on the same CPU and that
-> kept draining the stock. Running from the root memcg recovered the
-> performance there as well. But the socket uncharge does go through
-> refill_stock(). The put_page() of a pipe page never gets there.
-> 
-> So I have 2 questions:
-> 
-> - Any reason why uncharging a single kmem page in
->   __mem_cgroup_uncharge() goes directly to the page counters and not
->   through the stock like obj_cgroup_uncharge_pages() does?
-> 
-> - If that should change is that something for memcg or should callers
->   that free a single accounted page at a time stop using put_page() for
->   it?
-> 
-> I haven't changed anything yet. I wanted to ask first.
-> 
-> To reproduce this you need a machine with a lot of CPUs. I only have
-> numbers from this one. Either use stress-ng:
-> 
-> stress-ng --pipe $(nproc) --verify --metrics --timeout 60
-> 
-> or the small program below:
-> 
-> gcc -O2 -o pipe-pairs pipe-pairs.c
-> ./pipe-pairs
-> 
-> Then compare 3 runs:
-> 
-> (1) as is, in whatever cgroup your shell is in
-> (2) from the root cgroup, as root:
-> 
->     echo $$ > /sys/fs/cgroup/cgroup.procs
->     ./pipe-pairs
-> 
-> (3) after booting with cgroup.memory=nokmem
-> 
-> // SPDX-License-Identifier: GPL-2.0
-> /*
->  * pipe-pairs [PAIRS [SECONDS]]
->  *
->  * PAIRS pipes with one writer and one reader process each. Every
->  * write() and read() is one 4k packet. Prints how many write()s all
->  * pairs got done per second. PAIRS defaults to half the number of CPUs.
->  *
->  * gcc -O2 -o pipe-pairs pipe-pairs.c
->  */
-> #define _GNU_SOURCE
-> #include <fcntl.h>
-> #include <signal.h>
-> #include <stdio.h>
-> #include <stdlib.h>
-> #include <sys/mman.h>
-> #include <sys/wait.h>
-> #include <time.h>
-> #include <unistd.h>
-> 
-> struct count {
-> 	unsigned long writes;
-> } __attribute__((aligned(64)));
-> 
-> static struct count *counts;
-> static char buf[4096];
-> 
-> static void writer(int fd, struct count *count)
-> {
-> 	while (write(fd, buf, sizeof(buf)) > 0)
-> 		__atomic_store_n(&count->writes, count->writes + 1,
-> 				 __ATOMIC_RELAXED);
-> }
-> 
-> static void reader(int fd)
-> {
-> 	while (read(fd, buf, sizeof(buf)) > 0)
-> 		;
-> }
-> 
-> static unsigned long total(int pairs)
-> {
-> 	unsigned long sum = 0;
-> 
-> 	for (int i = 0; i < pairs; i++)
-> 		sum += __atomic_load_n(&counts[i].writes,
-> 				       __ATOMIC_RELAXED);
-> 	return sum;
-> }
-> 
-> static double now(void)
-> {
-> 	struct timespec ts;
-> 
-> 	clock_gettime(CLOCK_MONOTONIC, &ts);
-> 	return ts.tv_sec + ts.tv_nsec / 1e9;
-> }
-> 
-> int main(int argc, char *argv[])
-> {
-> 	int pairs = sysconf(_SC_NPROCESSORS_ONLN) / 2;
-> 	int secs = 10;
-> 	unsigned long before, after;
-> 	double start, end;
-> 
-> 	if (argc > 1)
-> 		pairs = atoi(argv[1]);
-> 	if (argc > 2)
-> 		secs = atoi(argv[2]);
-> 	if (pairs < 1 || secs < 1)
-> 		return 1;
-> 
-> 	counts = mmap(NULL, pairs * sizeof(*counts),
-> 		      PROT_READ | PROT_WRITE,
-> 		      MAP_SHARED | MAP_ANONYMOUS, -1, 0);
-> 	if (counts == MAP_FAILED)
-> 		return 1;
-> 
-> 	/* The children are in our process group. */
-> 	setpgid(0, 0);
-> 	signal(SIGTERM, SIG_IGN);
-> 
-> 	for (int i = 0; i < pairs; i++) {
-> 		int fds[2];
-> 
-> 		if (pipe2(fds, O_DIRECT))
-> 			return 1;
-> 
-> 		for (int w = 0; w < 2; w++) {
-> 			pid_t pid = fork();
-> 
-> 			if (pid < 0)
-> 				return 1;
-> 			if (pid)
-> 				continue;
-> 
-> 			signal(SIGTERM, SIG_DFL);
-> 			close(fds[!w]);
-> 			if (w)
-> 				writer(fds[1], &counts[i]);
-> 			else
-> 				reader(fds[0]);
-> 			_exit(0);
-> 		}
-> 		close(fds[0]);
-> 		close(fds[1]);
-> 	}
-> 
-> 	/* Let them all get going. */
-> 	sleep(1);
-> 	before = total(pairs);
-> 	start = now();
-> 	sleep(secs);
-> 	after = total(pairs);
-> 	end = now();
-> 
-> 	kill(0, SIGTERM);
-> 	while (wait(NULL) > 0)
-> 		;
-> 
-> 	printf("%d pairs: %.1f million write()s/s, %.2f ns each\n",
-> 	       pairs, (after - before) / (end - start) / 1e6,
-> 	       (end - start) * 1e9 / (after - before));
-> 	return 0;
-> }
+Zong Cao (5):
+  orangefs: validate downcall amt_complete in wait_for_direct_io()
+  orangefs: unlock and put folio on orangefs_write_begin() errors
+  orangefs: handle dirty folios without private data in writeback
+  orangefs: initialize xattr_cache in orangefs_alloc_inode()
+  orangefs: do not call make_bad_inode() on live inodes
 
+ fs/orangefs/file.c           | 10 ++++++++
+ fs/orangefs/inode.c          | 48 +++++++++++++++++++-----------------
+ fs/orangefs/orangefs-utils.c |  7 +++++-
+ fs/orangefs/super.c          |  1 +
+ 4 files changed, 43 insertions(+), 23 deletions(-)
+
+
+base-commit: 6d9352b5915438da4e9405c4c29fd570250e03e7
 -- 
-Cheers,
-Harry / Hyeonggon
+2.49.0
+
