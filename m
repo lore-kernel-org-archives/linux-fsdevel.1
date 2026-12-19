@@ -1,87 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797664529;
-	b=HeqcbHdbSuGA64+57S3ETySKYPVv8PAaTY+IPzeMLA/SQKknHmEgFh5hcXgxi6YyeLqA
-	 l0w2kzJlq19RmQ9iDW86foC5bMGXcJ82QIS0lhtJhsz88W43rvNEF6eF0ZG7Se5X6ZTSM
-	 4Pgtm6Se8gKwzUr8N4haBPlxkRbeEUvmSrH5XQOJhRFb+ZUPNMIC4y6luQJ2EmSMegMXd
-	 CbcvlPMEMNy2NFjz1VyW9E4Ljq36Zzcum2NOQDyG+GHe09nyHcrFT2Aw3l/k1SvgZZwrE
-	 AtClHv5Htb+hXHigzPuXyHrQE449B5nq9/DWatO2aE9Jq021Oe4iv9jmPrcS43J+KFQ==
+	t=1797670839;
+	b=beHZik5ZoMLh3XKNEvbe/S0tm9g8fbojuLHmsshPgKkRGRaOPlhIqR+7Re46B3884MyR
+	 t1Zutj0Rn1FzAavUVpG/zG2BztUILw3Alm3D0f5bsO5fvT5f7uWM7/qIa0qiwZO7zvDJU
+	 Ly1EyOBWfLaEvgjwhgmmYo+jg0QecSnj+09tGx4x4mujFkHGt1ft3de6z7rmKEta4J0RH
+	 ReoCWEXabCkra1i0tgQcLr57TWiGDpGtmSNcywlTZFwnJXWilkShyPCnuqwkO/fhPQ+Tl
+	 QO80emjXBqLFaYe/aaLvsL5pG4YRlv09famvaWwYI1tB4xTbP/xQTa4LSrGcc/BDUOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797664529;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kvPKq6FTCOLy8vVz7hawmnduiG89S7suVQFcwI1FCUY=;
-	b=TFqCwHI3qlZQ70oImwPbqTDS6R0SWSebqXvOyizaHdvs50BHYzn5v6HKL3JmZV6yMlKj
-	 Mx68TdY72NDoITZMoALY7+S61Efgi1dTPND+I5n44wG8mRd15OKS6C345J6SukzPqKofv
-	 yq8Uyxutiol2lDaDsOj9oCWXwQGPlqJR9tuaf5hU9Z4ElFaYKtL9kpFOsTCk8YaQvnke1
-	 SxVfNKtrg/su59bBO84macgEyLIE7mJjpw5y0NGYQCaUeutKzzA4kXujNTH4kq3zKe5lY
-	 ab2CfNIw9k3PImfMwmUHkfOukOKZIr1q9iFVnQTyufVdG6p8PlS4uvoUHPz7vEca9BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797670839;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=/vk117B/ZVvVQsZ0SD8R6HZOVziGxjo1niu4pKvq9Ms=;
+	b=vgBCINiv1DMmBEWAu+t1RX74vjQrG28btb1RMgKBFlaLd5Ug4l5nYx+91JIuYf5s8rS6
+	 QfKNuWUt/dw979Ue2JXF59+0Kj7Rl3er3bPPOnpqqL8u0fmBmyP+v1lK5bXqovkfSo4/D
+	 DGHN06d3s2+CtsjSb0Gca3YlW2z5AN9gTNGQcsjxXQi88//Dgm0yQTiPtgaGAlzJ73/GU
+	 y8lBmfnEYVkDXvT5o1F5dVG0E1eFzrsJZSWylfCd04wbi0V8gZ8vH7MtGQttMdGYmrelh
+	 WUCBDJBRyqEKf0ctC7l9B3FkPblNJh5whKwpRqOdXF2iYPSXt6b1JUi5fx1wFrqukBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ta+VeZz8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Ma4bN6XH;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B6A5606A32D;
-	Sat, 19 Dec 2026 07:15:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9838606A33D
+	for <linux-fsdevel@vger.kernel.org>; Sat, 19 Dec 2026 09:00:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9838606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ta+VeZz8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F5401F000D9;
-	Sat, 19 Dec 2026 07:15:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Ma4bN6XH
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e9cec84da4so1901273b3a.3
+        for <linux-fsdevel@vger.kernel.org>; Sat, 19 Dec 2026 01:00:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797664529;
-	bh=kvPKq6FTCOLy8vVz7hawmnduiG89S7suVQFcwI1FCUY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ta+VeZz8f0ia+f4C5c6nn6E1e9rgzYr+CaWZTa+lC+889W0mCtqpN3RouXKTC3S48
-	 nZPqM0nyzBpCw/kXVq3XgUeup+oQoNs4MF4zI7sIiBp5+dGZsOwCTwUOboNUNmELJj
-	 O5u7OtMS7SnSBjkm5CwJX6i5NNBQVwtHap0KBqoE=
-Date: Fri, 18 Dec 2026 23:15:26 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Balbir Singh <balbirs@nvidia.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>, Joshua Hahn
- <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, Gregory Price
- <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, Alistair
- Popple <apopple@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, Xu Xin
- <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, Oscar Salvador
- <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, Andrey Ryabinin
- <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, Peter Xu
- <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, Chengming Zhou
- <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, Jason
- Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Saurabh
- Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, Naman
- Jain <namjain@linux.microsoft.com>, Michael Kelley <mhklinux@outlook.com>,
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
- Gerd Hoffmann <kraxel@redhat.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev
- Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, Lance Yang
- <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau
- <kas@kernel.org>, Anshuman Khandual <anshuman.khandual@arm.com>, Vlastimil
- Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, Jens Axboe
- <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, Mel
- Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Kemeng Shi
- <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
- <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Sashiko
- <sashiko-bot@kernel.org>, stable@vger.kernel.org, Chris Mason
- <mason@kernel.org>
-Subject: Re: [PATCH 00/28] mm: various (non-urgent) fixes, part 4
-Message-Id: <20261218231526.5459155a94b128dded4e8c41@linux-foundation.org>
-In-Reply-To: <033ee89b-1074-4624-8846-062c53cc3b79@nvidia.com>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
-	<20261216230418.a0b8c6d572679fdecfea72ef@linux-foundation.org>
-	<62134689-4849-4757-92cc-0aa7956988f5@nvidia.com>
-	<20261217140256.cb28653c1a4c99cea3d8c4d6@linux-foundation.org>
-	<033ee89b-1074-4624-8846-062c53cc3b79@nvidia.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=bytedance.com; s=google; t=1797670838; x=1798275638; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/vk117B/ZVvVQsZ0SD8R6HZOVziGxjo1niu4pKvq9Ms=;
+        b=Ma4bN6XHlUdl8LbQrTgMxjth6sXSGsWt3GHF2ZxziTC7wY08wocVQOlK7VXOygrdTN
+         4jnRe7wSETqCzShpkyiyZkHu7qg2VtZdls3ADr8y4CzGTIlegQ2STH7HZWg1FBsYSaRg
+         VpgC0TdMQYcwy3UfWnSSrT9UpBW6+PPpYxUQlVE0KGyLOi1Mq36qD66ovTO1vVD4seuf
+         aRjNsfjcz2PolJ/RxTmDE2bFdePekgI+wZ6TzWXXSrddDK/VJ352Oo1o1Xa2RUydx+BB
+         wIyoVHOE4ZWY3yx0m9BeSyvufV20HSX/YB36qgQ38xqA9KbzcdwNg4jCJYSW4RFCXa2L
+         J3wg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797670838; x=1798275638;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/vk117B/ZVvVQsZ0SD8R6HZOVziGxjo1niu4pKvq9Ms=;
+        b=NdBdhuR3iV/lVcYtnprVMC7dJvjUtOwyt8xeegixnEV6hsgq/+lZmQ4gRZTmykN8uF
+         giuczenrel8COM08ybBWI7xLY7yBAas23Sv9LoxafmxBiHSdYMNKMkR/9uK3sSwhWmht
+         UBeuM4kTVaRwKbMjdpHBi0ZEuorvok9Yma1/kJx1Roq+cNkjDGyn46fTNreDwXtXogLJ
+         UdnQ9qKPjBT2DyM984qYJf9k7i4JMKX9FO2bQ6W799Y5r7MG9lYlBqGFvMPFQgprAP9x
+         FP2U1/976a3xd/OsNcpq+2wXlLOjTu2nvwkT/AroDRd2D2j+5D7F69ILnAUvkd0TaySA
+         paug==
+X-Gm-Message-State: AB4q+uHf6+FloHinwlqH8GOkQaB/QLchALdN/uJs0W434aF4nKUjiqi0
+	y25gKAZO5/6+lEC32mlOH81o45pwx5pk2vjfZxcBdtBJZlDWrjNstmV6d6Kh4YcC2T20dD1cnZJ
+	TcLFNO1A=
+X-Gm-Gg: AZFdTZcvVWvx2nP52yBIZldWUDMJ0Xx7OVJYiXp9JDAb8rKZCyW0ST3ieI56V64Br+0
+	a7t+bMJa3/q20ZZ7l/ylw0fxmJxppElZ34U3FqhVwSIerDUcucYd4dEm5A+qJdo9wGEa6VzxGud
+	CgfdnP0rQkvbNG4LcdnzvVWFz1Pmp3Q458WdZ5qJlNQnFrD6ts9B9J+7V/W677nwS0BKb3gbLOs
+	l/K7hHtCnKWM3gq5BWFEdWOfvTUxjrJSPnKtRIMBK4p4HtB1hwqXsLYD8v81QLD3xQa5wYeEhnF
+	P2NhG8VsIiHOVDESdY9nuLmC3YHqm+LRnURQ+dukrmaPki3YLIztAi9iiZzj/OfIY7ToD2r3fnd
+	oTU2qC4I9HhGid1G2TjmJeeNznXkj0XMjx5vXb7BbJ/vhssZ+dQFrlb6rsJvQPSMOClQl7PNhmk
+	HQkuenkOwSlsfOaHiyfFVVVG5su/JSm+DrH5b5n8gZPj3xIQaloP5hXtUF+20zXbmen3t1oJ7vz
+	ZBjacAz+yyXhcJvCXXDVQhykwmck2C/yZ/iPkZ8/usJxFIrmKYLUW8vd7UssWbhB8hD9Tr5/00U
+	T7hnkeDQEnxfeiWhtb2iY4djw+0ZrVbpkTZqzTKX/3dPUgE4tM00lRo=
+X-Received: by 2002:a05:6a00:348d:b0:8e3:beab:f56d with SMTP id d2e1a72fcca58-8f2460c9e97mr968700b3a.41.1797670835400;
+        Sat, 19 Dec 2026 01:00:35 -0800 (PST)
+Received: from localhost ([116.132.239.39])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cf3csm821630b3a.39.2026.12.19.01.00.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 01:00:35 -0800 (PST)
+From: Julian Sun <sunjunchao@bytedance.com>
+To: linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	cgroups@vger.kernel.org
+Cc: jack@suse.cz,
+	tj@kernel.org,
+	akpm@linux-foundation.org,
+	viro@zeniv.linux.org.uk,
+	brauner@kernel.org
+Subject: [PATCH] backing-dev: convert cgwb_release_mutex to rw_semaphore
+Date: Sat, 19 Dec 2026 17:00:29 +0800
+Message-Id: <20261219090029.757805-1-sunjunchao@bytedance.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -90,392 +97,104 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri, 18 Dec 2026 09:15:10 +1100 Balbir Singh <balbirs@nvidia.com> wrote:
+From: Kernel Developer <dev@example.com>
 
-> On 12/18/26 9:02 AM, Andrew Morton wrote:
-> > On Fri, 18 Dec 2026 08:54:29 +1100 Balbir Singh <balbirs@nvidia.com> wrote:
-> > 
-> >>> Performance: no change beyond noise (within about 3%) in 24 of the 25
-> >>> measurements.  GUP-fast over a packet ring, whose folios have no
-> >>> mapping and so hit the check added by [11/28], took about 405 us per
-> >>> 512 pages with the series against 190 or 370 us without (bimodal
-> >>> without it, cause unknown).
-> > 
-> > This slowdown was bogus btw.  CPU frequency changes messed with the test.
-> > 
-> >>
-> >> Andrew,
-> >>
-> >> Thanks! I am wondering if it is worth converting any of your lib/test_hmm
-> >> changes and other tests into a permanent fixture, do we need a new security test
-> >> suite for mm or should we get a new updated skill?
-> > 
-> > Sorry, I'm just not understanding what you're proposing here :(
-> 
-> Just trying to see what it would take to reproduce your results and it can be
-> automated via an AI skill? I assume that the test bot wrote new tests to check
-> for security issues?
+Commit 3ee7e8697d58 ("bdi: Fix another oops in wb_workfn()") introduced
+bdi->cgwb_release_mutex to synchronize cgwb_bdi_unregister() with
+concurrent cgwb_release_workfn() executions.
 
-Ah.
+Because cgwb_release_wq is a WQ_PERCPU workqueue (max_active = 1 per
+CPU), multiple cgwb_release_workfn() workers for distinct dying cgroup
+writeback structures on the same bdi can execute concurrently across
+CPUs.  Using a mutex serializes all of them: if one worker stalls in
+wb_shutdown() -> flush_delayed_work(&wb->dwork), all other
+cgwb_release_workfn() workers on that bdi block behind it, delaying
+memcg/blkcg teardown across the host.
 
-There aren't fixed security tests as such.  All the testing is planned
-on the fly on a per-patchset basis according to a broad set of rules
-I've given it.
+All operations performed by cgwb_release_workfn() under the lock act on
+per-wb state or are already synchronized internally (wb->work_lock is
+per-wb, cgwb_remove_from_bdi_list() acquires cgwb_lock, and css_put()
+and blkcg_unpin_online() are atomic).  Only cgwb_bdi_unregister() needs
+exclusive synchronization against in-flight cgwb_release_workfn()
+workers.
 
-For each patch it reads the diff, the code around it and the list
-discussion, then writes its own tests: reproduce the claimed bug on the
-unpatched kernel, adversarial tests on the patched one, find race
-windows in the source and widen them with delays, inject faults into
-every changed error path, and A/B performance runs.  The security
-problems fall out of that.
+Convert cgwb_release_mutex to a rw_semaphore (cgwb_release_rwsem): take
+the read lock in cgwb_release_workfn() and the write lock in
+cgwb_bdi_unregister().
 
-The tests are per-case throwaway things.  Most of the interesting ones
-need a temporary kernel patch - a delay which only hits the test's own
-task, a one-shot fault point, some counters.  The test_hmm changes were
-of that kind.  So they don't convert to selftests without adding
-test-only code to the main kernel.  The plain functional checks could
-become selftests, but that's a case-by-case rewrite.
+This could fix some of the hung tasks we've observed in production.
 
-A skill alone wouldn't reproduce this.  Much of it is the harness:
-guest images, kernel configs, the quilt tooling and the
-build/boot/logging scripts.  Various details about how to get things
-from various git repos, how to use my patch-sripts tools, etc,
+Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
+---
+ include/linux/backing-dev-defs.h |  2 +-
+ mm/backing-dev.c                 | 10 +++++-----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Plus a set of testing rules which I keep changing.
-
-The repo is a bit of a mess at present - I could scrub it and put
-something respectable on github if interested?  But it's pretty basic
-stuff - once you've set up the LLM's user account on the test machine
-and got Claude Remote Control or gpt Model Context Protocol working
-(tip: use claude) it's a matter of telling it your broad testing rules
-then telling it what to test.
-
-For this patch series I just gave it the [0/N] lore URL and said "go
-test".  If fetched the series, figured out that it needed to fetch the
-mm-core branch, got the testing tree assembled, wrote a test plan,
-executed it and spat out a report.  It's taken a lot of guidance and
-nudging along the way of course.
-
-I really like what it does, especially how nasty the test planning is. 
-After testing this series of David's I ended up with nine extra patches
-fixing all the existing bugs it found during the testing and during the
-preparation of fixes for those.
-
-These particular bugs are all pretty minor but a) a bug is a bug and b)
-there's value in not finding bugs - a chunk of the kernel just passed
-hours of really intense and intrusive testing.  And it's obviously
-testing which the kernel simply hasn't had before, hence all the
-bugfixes I keep generating!
-
-I'm hoping that one day an organization with an appropriate token
-budget and much better AI skills will routinely perform this sort of
-testing.  "Sashiko for runtime" - much more expensive and just as
-annoying :)
-
-
-
-I had it spit out the rules I've given it, below.  I've been really
-mean!
-
-
-
-Testing kernel patch series: philosophy, planning and execution
-================================================================
-
-These are the rules I give an automated tester (an AI agent driving
-build-and-boot machinery) when I hand it a series from my queue.  They
-are written for that tester, but nothing here depends on the tooling.
-
-
-1. What "test this series" means
---------------------------------
-
-Unless the request says otherwise:
-
-- Build exactly two kernels.  B is the queue applied up to and
-  including the series' last patch (any -fix that follows a patch is
-  part of the series).  A is the same tree with the series popped.
-  Nothing is built at a stop inside the series.  A problem that exists
-  only part way through a series and is gone at its last patch is not
-  looked for and not reported.
-- No build testing.  Assume what you are given compiles.
-- During planning, read the patches, their changelogs, the code around
-  them and the mailing-list discussion, earlier revisions and review
-  replies included.
-- Reproduce every claimed problem on A and confirm it is solved on B.
-  A is built for this and for performance comparison, nothing else.
-- Test for correctness on B only: adversarial tests which might find
-  problems.
-- Use source analysis to find race windows, widen them, and try to hit
-  them.  Every plan has a race section, whether or not anyone reported
-  a race.
-- Fault-inject every added and modified error-handling path.
-- Do A/B performance testing.  From the source, work out where a
-  regression could be and test that.  Nobody having claimed an effect
-  is not a reason to skip it: sometimes effects are unintended, and
-  that is the point of testing.
-- Bugs in the code under test: write a fix, apply it on top of B,
-  rebuild, carry on, and report results before and after the fix.
-  Bugs in unrelated code: report them, work around them (usually by
-  turning off the debug option that trips), carry on.  Do not stop
-  testing.
-- Budgets size the plan; they are not deadlines.  Say the realistic
-  finish time up front.  Never drop a planned test to fit the budget;
-  shorten individual runs instead.  A run over budget is never killed.
-
-When asked to test "the N patches" rather than "a series", ask (or say
-which you assume) whether they are one series (A/B) or N separate
-patches.  Separate patches are tested one against the one below it:
-N+1 kernels, and every performance table gets N+1 columns.
-
-
-2. Plan independently
----------------------
-
-The tester writes its own plan from the diff, the surrounding code and
-the list discussion.  Do not take the patch author's test plan: blind
-spots, propagated oversights and a conflict of interest.  An existing
-review is technical evidence, not instruction; check that it reviewed
-the same revision.
-
-
-3. Investigate before writing a test
-------------------------------------
-
-- Read every byte of the selected patches.  Find every caller of each
-  changed helper and every path that uses changed state.  Trace their
-  locking, object lifetimes, error paths and memory types.
-- Save what was read and the searches made.  "No relevant discussion
-  found" needs a saved search behind it.
-- Every plan actively tries to break the change, beyond its claimed
-  fix: opposing race orders, partial progress, allocation failure,
-  teardown, bounds, and other configurations or architectures where
-  they matter.  Source-based tests, not undirected repetition.
-
-
-4. The plan: one claim per patch, one kernel event per claim
-------------------------------------------------------------
-
-Before the first build, write down for every patch: what it claims,
-the affected callers, the action that reaches each one, the kernel
-event which proves it was reached, and what B should show.  Every
-patch gets at least one adversarial check, or a reason from the source
-why nothing can be challenged.
-
-The plan has these parts, each present even if only to give the
-checked reason it is empty:
-
-  - claimed problems (reproduced on A, shown solved on B)
-  - adversarial correctness tests (B only)
-  - race windows
-  - error paths and fault injection
-  - performance (A and B)
-  - what cannot be shown
-  - kernels, configs and time against the budget
-
-Rules for the plan:
-
-- A marker must identify the kernel event it claims to prove.  An
-  echo, an exit status of zero or a successful build is not evidence
-  that a path, a race window or a fault was reached.
-- If a changed helper has a real caller, exercise that caller.
-  Calling the helper directly does not test the caller's locking and
-  lifetimes.
-- A caller is left out only for a checked reason in the source, or a
-  facility that truly cannot be provided.  "Later", a missing script
-  or lack of time are not reasons.  First ask whether a config option,
-  an emulated device or a guest setup would provide it.
-- Run the decisive test for each patch first.  Ordinary success tests
-  are controls.
-- With only A and B built, a result belongs to the series.  Assign it
-  to one patch only where the kernel event identifies that patch's
-  code.  A generic workload is not a pass for a patch.
-- Run the subsystem's own selftests too.  A selftest which exits 0
-  with skips has not covered anything: read each skip reason.
-
-
-5. Endpoints
-------------
-
-- A and B use one saved .config.  The only intended difference is the
-  series.  Instrumentation for B-only tests is built on B alone.
-- Correctness, adversarial, race and fault-injection tests run on B
-  only.  Do not repeat them on A to compare.
-- A claimed problem which A does not reproduce: compare what was done
-  with the author's description, change the missed step, try a few
-  distinct ways.  Then test B anyway and report that the fix was not
-  confirmed by an A failure.
-- A B-only run shows how B behaves.  It is not evidence that the
-  series changed anything.  Never invent A results, and never turn a
-  missing prerequisite or an unobserved race into a pass.
-
-
-6. Races
---------
-
-- For each piece of state the series adds, or changes how it is
-  reached (a page table entry, a refcount, a flag, a list, a pointer
-  published without a lock), list who reads it and who writes it,
-  under which lock, and what happens if the other side runs between
-  any two steps: populate against teardown, teardown against a
-  lockless reader, two creators of the same object, opposing lock or
-  event orders.
-- A window is ruled out only by naming the lock or ordering that
-  closes it for every caller found.  Every window left gets a test on
-  B: widen it, run the competing actor, show they met.  When every
-  window is closed by a lock, test the lock: hold the first actor in
-  the window and show the second one waiting on it.
-- When the author reports a race, start from the author's own
-  reproducer and explanation.  Write down the actors and the ordered
-  events the failure needs, and map each to an action and an
-  observation in the test.  Reject a trigger which reverses a required
-  edge or merely proves something nearby.  Demonstrate it on A first.
-- Widen deliberately.  If A misses, compare what was observed with the
-  author's sequence and change the missed edge.  Do not rerun
-  unchanged stress, and do not change a knob by guesswork: read the
-  window counters first.
-- Write down why each delay lets the two sides overlap.  A delay must
-  be shorter than what the other side's precondition waits for (for
-  example, a reader which dwells past the next tick makes the grace
-  period wait for it, so no use-after-free can follow).
-- Scope every delay to the test's own task (for example by a comm
-  prefix set with prctl(PR_SET_NAME)).  Never delay every caller of a
-  common path.  msleep only where sleeping is allowed, otherwise
-  udelay or mdelay.  Check that a lock held across the delay does not
-  block the competing event.  Raise watchdog_thresh if needed.
-- A race result needs evidence that both sides met in the window, and
-  an uninstrumented comparison.  An instrumented failure alone does
-  not establish the race.  For a race fix, have an unwidened hit-rate
-  run ready: "how rare is it without widening?" will be asked.
-- KASAN reports only the first bad access per boot: use a fresh guest
-  for each route.
-- For an RCU or teardown claim, observe the callback or the free
-  itself.  rmdir returning does not prove css_offline or css_free ran.
-
-
-7. Error paths and fault injection
-----------------------------------
-
-- Before building, list every added or changed error return and
-  cleanup branch that can touch the changed state.  Inject a fault
-  into every one of them on B.  Keep the count of paths found against
-  paths hit; a path not hit is untested.
-- Before calling a path unreachable, try harder: another guest shape
-  (more memory, a device placed high in the address space, an emulated
-  CPU with more physical address bits or 5-level paging), another
-  architecture or page size, another config, or a fault point at the
-  real boundary.  A path is left out only with the arithmetic or
-  source reason written down.
-- Fail the real operation at its real boundary: an existing injector
-  first, else a test-only fault point selectable at run time for one
-  task with a one-shot budget.  Prove the intended allocation or copy
-  failed, and show how the caller handled partial state.  A fired
-  fault does not prove recovery, and an invalid-argument test is not
-  fault injection.
-- A branch no setup can reach (a "cannot happen" WARN and its error
-  return) may be reached by a test knob which stages the state it
-  checks for.  Call that staged, not reached.
-- Test scaffolding lives in the test, in tools/, or in a throwaway
-  test patch.  Never add hooks to production code to support a test.
-
-
-8. Performance
---------------
-
-- Read the changed code for where a regression could lie: an added
-  lock, allocation, atomic, flush, table walk or loop on a path which
-  runs often or over a large range; a changed memory layout or count.
-  Find the operation which exercises that path hardest and measure it
-  on A and B.  Compare the memory counters the change touches.  A
-  claimed improvement is measured the same way.
-- Measure contention, not only single-threaded cost, wherever the
-  change touches a shared lock.
-- Do not only measure a syscall against itself.  Someone may run their
-  normal workload while one CPU spins on that syscall to monitor it.
-  Run ordinary work which takes the same lock (for the page cache:
-  insertion, truncation, dirty and writeback tagging on the same
-  file) with and without one CPU spinning on the changed syscall, on A
-  and B, and report what the spinner costs.
-- If the source truly shows no path which could change in cost, say
-  which paths were read.  That finding is reported, not assumed.  A
-  correctness result never closes a performance question, and a
-  short run beats "judged from source".
-- Use a performance config: no lockdep, lock_stat, KASAN or KCSAN.
-  Run the measurement alone on the machine; record the host load
-  before and after, and rerun a measurement which overlapped other
-  work.  Under 30 seconds per measurement, five minutes per suite.
-- Check that A and B did the same work before comparing times.
-- Timing under emulation catches only gross changes.  Say so.
-- For guest disk I/O use cache=none on private images, verify a cold
-  guest cache and record block reads.  Do not use O_DIRECT to test the
-  page cache.
-
-
-9. Harness failure or kernel result
------------------------------------
-
-- Read the raw log before blaming the kernel or the setup.  A failed
-  boot or ssh handshake is not by itself a kernel hang, and a longer
-  timeout on a silent console is not a repair.
-- Keep every failed attempt.  Repair a diagnosed harness fault and
-  rerun only what it affected, on the same kernels, with fresh guests
-  and new logs.  A genuine kernel failure stays as the result: never
-  change the test to make it pass.  Do not keep retrying an
-  unexplained failure.
-- After copying a test into the guest, check the hash of the file
-  which will run and check /proc/version against the kernel built.
-- Read numbers in kernel output by value (0x or not, (null), field
-  order).
-- Anything found missing (a guest package, a host tool, a config
-  option, a helper script) is installed at once and permanently, so it
-  is not missing next time.
-- For each material failure, record the first wrong step, why it
-  happened, why preparation missed it, and what it cost.
-
-
-10. Fixes found along the way
------------------------------
-
-- Before writing a fix, search the queue, the development trees and
-  the lists for an existing or rejected one.  If an existing change
-  removes the cause, say so instead of writing a competing patch.
-- A fix for someone else's patch changes the fewest lines it can.
-- When a userspace-visible effect was demonstrated, the changelog
-  starts with it: what was run, what happened, how often.  Keep it
-  short; quote the one WARNING or BUG line, and put the whole dump in
-  the report.
-
-
-11. Reports
------------
-
-- Say what was applied, built and run, and what was not.  Never imply
-  a build or test which did not happen.  A planned or blocked check is
-  not a performed one.  An unknown cause stays unknown.
-- Give each patch its own result and limits, under its exact Subject.
-  A result for the whole series is labelled as such.
-- Say what was done and what it proved: the operation, where and how a
-  window was widened, the competing action, the evidence that they
-  met, the A and B results (errno, counts, state, measurements with
-  units), and the limits.  Describe adversarial checks concretely.
-  Do not praise the testing.
-- Repeated A/B measurements go in aligned plain-text tables: the
-  conclusion in one sentence first, each measurement defined, median,
-  range and number of trials, interpretation after the table.
-- Judge the complete series on its own results.  A warning seen only
-  with part of a series applied is not a failure of the series.
-- A warning under a debug option which exists to break things (for
-  example CONFIG_DEBUG_KOBJECT_RELEASE) is still read properly before
-  it is called noise.
-- Never cut down an oops trace in a report; quote the whole dump.
-- End with config feedback (options that had to change) and setup
-  feedback (what went wrong in the harness and the permanent fix).
-  Say plainly when something was missed that a second look at the
-  plan would have caught.
-- Text for other developers uses words they know: mainline, not
-  "base"; no internal names, paths, hostnames or process narrative.
+diff --git a/include/linux/backing-dev-defs.h b/include/linux/backing-dev-defs.h
+index 4f1084937315..0fc4f15a3e14 100644
+--- a/include/linux/backing-dev-defs.h
++++ b/include/linux/backing-dev-defs.h
+@@ -197,7 +197,7 @@ struct backing_dev_info {
+ 	struct list_head wb_list; /* list of all wbs */
+ #ifdef CONFIG_CGROUP_WRITEBACK
+ 	struct radix_tree_root cgwb_tree; /* radix tree of active cgroup wbs */
+-	struct mutex cgwb_release_mutex;  /* protect shutdown of wb structs */
++	struct rw_semaphore cgwb_release_rwsem; /* protect shutdown of wb structs */
+ 	struct rw_semaphore wb_switch_rwsem; /* no cgwb switch while syncing */
+ #endif
+ 	wait_queue_head_t wb_waitq;
+diff --git a/mm/backing-dev.c b/mm/backing-dev.c
+index fad1495d3b20..7e413483ff7c 100644
+--- a/mm/backing-dev.c
++++ b/mm/backing-dev.c
+@@ -614,7 +614,7 @@ static void cgwb_release_workfn(struct work_struct *work)
+ 						release_work);
+ 	struct backing_dev_info *bdi = wb->bdi;
+ 
+-	mutex_lock(&wb->bdi->cgwb_release_mutex);
++	down_read(&wb->bdi->cgwb_release_rwsem);
+ 	wb_shutdown(wb);
+ 
+ 	css_put(wb->memcg_css);
+@@ -623,7 +623,7 @@ static void cgwb_release_workfn(struct work_struct *work)
+ 	blkcg_unpin_online(wb->blkcg_css);
+ 
+ 	css_put(wb->blkcg_css);
+-	mutex_unlock(&wb->bdi->cgwb_release_mutex);
++	up_read(&wb->bdi->cgwb_release_rwsem);
+ 
+ 	fprop_local_destroy_percpu(&wb->memcg_completions);
+ 
+@@ -836,7 +836,7 @@ static int cgwb_bdi_init(struct backing_dev_info *bdi)
+ 	int ret;
+ 
+ 	INIT_RADIX_TREE(&bdi->cgwb_tree, GFP_ATOMIC);
+-	mutex_init(&bdi->cgwb_release_mutex);
++	init_rwsem(&bdi->cgwb_release_rwsem);
+ 	init_rwsem(&bdi->wb_switch_rwsem);
+ 
+ 	ret = wb_init(&bdi->wb, bdi, GFP_KERNEL);
+@@ -862,7 +862,7 @@ static void cgwb_bdi_unregister(struct backing_dev_info *bdi)
+ 		cgwb_kill(*slot);
+ 	spin_unlock_irq(&cgwb_lock);
+ 
+-	mutex_lock(&bdi->cgwb_release_mutex);
++	down_write(&bdi->cgwb_release_rwsem);
+ 	spin_lock_irq(&cgwb_lock);
+ 	while (!list_empty(&bdi->wb_list)) {
+ 		wb = list_first_entry(&bdi->wb_list, struct bdi_writeback,
+@@ -872,7 +872,7 @@ static void cgwb_bdi_unregister(struct backing_dev_info *bdi)
+ 		spin_lock_irq(&cgwb_lock);
+ 	}
+ 	spin_unlock_irq(&cgwb_lock);
+-	mutex_unlock(&bdi->cgwb_release_mutex);
++	up_write(&bdi->cgwb_release_rwsem);
+ }
+ 
+ /*
+-- 
+2.39.5
 
