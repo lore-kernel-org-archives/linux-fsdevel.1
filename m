@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797687662;
-	b=KtsFH267PFGM0fKgs4UR+Tk5zECVG5YvkV9ygDiUTDX7ppeysXRyfm2oeMfY2niSEv8n
-	 JzN4NEAaZMU1rqCvf+lA0j6b1B1Xe+msg9mbXTSfTFw4oxgrgIgyXEUUf12RQa9iLtRsZ
-	 1Xc3UzR2GuMvgpeFoVPY7uhaluIJBNUHPry8ttgslMEIkulSkndGoYf0JhwMzNiGDpYxZ
-	 vss+NsQGP0uW9gvjLzI3DtBhtUqdZI72KRNo21O6yFuTCzDvg2gSm1LbYlZjbDGVWACud
-	 CTuCANBv4AQ3FoJRj6g5yJOyMzZAmZ5g34B1vyJlB5zfb8rHKDK7Ta4ZOOCnD5CN7rQ==
+	t=1797687665;
+	b=DkNvCMUPXziDHPq1g+3FR0Xi+rxfHEEesDaEExKkL/1QXWSI2a//l5n2GkcDABraIYWo
+	 VDOnON38HDxCIQHL6I+16qv0CTjHenS+/5psKi4T0KYUHscTXdi7G48ujIdXryRf+HGxA
+	 LCHGCICHdyfF0IWp2BRt6CY+KVQmr8WO2r9Df/1/+/3oHyqvfqj1t68CsJlDKhCloRcgE
+	 ICUqF/mVS99Eda7muqE6RUPp4Bp6+KyLm01b2uaLXT6EF9efbxrmH3UsxTjBoiKRW/dbG
+	 fQXhSEOUVhJAcx5YPlnuhfFtLHZP0/Tt314M1pn53oaUIXYqiqYlcSBKMpsUaciY44A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687665;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vuHLFmmu1SBX5yUh0UniN5mv4wNZlQGyiQ/zyjxqg3M=;
-	b=fxlyxpWCdmDqoz9Pk3dubp/gc8oGm7nKiMGN6wMLDxheYRWfrbEWox6ECQBGT15vdRDw
-	 8i/c5JwQtHEovIm2vAmXTAdWwYOlmHkK7qSz2J4TT3u+ta3s2fqx3MBw7yXLBE3kvTrZI
-	 oA5ysNsuA3sqiVG7p4Jti7wvvt55YtRu634NTbkc5mM43c5VnDSr6AD0fBDxk8PZBXuRt
-	 e0kb//NiZS6ye+qc0tZP4g9tzgeXbX8eUtXr68kXSOf5bv1UZ6Hiq+I/TLHCM8VTg4c2M
-	 YyKMsYIBQw+RK7t9k4Czxd78l013R5pF6/mPM8oxecnbK5RnR7+DMJ9CXWrzNTnI0WA==
+	bh=oNtuHbf7jEASI7PX+s+VA/eMXEwQjTmFJ0hlWDI0l/I=;
+	b=gomG9ddVNUeqvFORBSlzUbc4lmYbrJs4ngwFsRAqvd87ckwZSEPIFMSmyNIbG2+ZPwBN
+	 E+XelTPCAqj/njVG+vQQjGkq4+Et1yw6j8Rhn11Kd1+LEzyMsNAG6tmogkjZDW8gtouqa
+	 neqQ0Oe4hf5fsRzY09LRFQNGSUFrF9NhVXXmRVlHa9EqncRMRiv5gsMldabfXgNfU0aPW
+	 WFMeZV9R0CIx0o4zjwE9pt1ioUUgYYyzMBgX0LGXe7CgYblhPOcMcYeCnIXD71Bsai8dj
+	 b7e14yQ78rb37PTNYzXyP1kKL4O8xiVsoopu+noildG3GOEWWa49fEwDK/gc+dPc3HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X83fFy1q;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xjdKo7ll;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC60606A32F
-	for <linux-fsdevel@vger.kernel.org>; Sat, 19 Dec 2026 13:41:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FC60606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E7A5606A334
+	for <linux-fsdevel@vger.kernel.org>; Sat, 19 Dec 2026 13:41:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E7A5606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X83fFy1q
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f47a86637fso15806735ad.1
-        for <linux-fsdevel@vger.kernel.org>; Sat, 19 Dec 2026 05:41:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xjdKo7ll
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f5a104417eso661865ad.0
+        for <linux-fsdevel@vger.kernel.org>; Sat, 19 Dec 2026 05:41:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797687662; x=1798292462; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797687664; x=1798292464; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vuHLFmmu1SBX5yUh0UniN5mv4wNZlQGyiQ/zyjxqg3M=;
-        b=X83fFy1qzKyUQVtzbVKV2dRyjL4MWRIgc4+8sLYzPMGX3igdlrVQXzSnMVyvPvZBJB
-         MadksBxfK69efpY2U/DA/i3ZaauGL03nUGcQgrFRTdctSsg6DO9otuPzFQs9nfbQ9zdg
-         p4t460TyJeFfWqPjuWMaN7xA13akXMFN3Br69RiMN0Y8QIGzHb0ClMSFwkajh2R2jdeY
-         1bn8nkydRWFoWRNYMDpaAhUgekpyzs2zgrPaRhi+QPogZgHaVOShN1fI3WSw8UsEOI9h
-         qczGA85lxCsF7uMd7+3Vil14C7RF7XZDXokzTg0XXMOgvOCAZahTdU0ZZYH+stk93ccx
-         2TLA==
+        bh=oNtuHbf7jEASI7PX+s+VA/eMXEwQjTmFJ0hlWDI0l/I=;
+        b=xjdKo7ll6DJVpijm+b91icRvVQoxNUhhB7qcwKpN7Yx/DhgxD8eY1ZmL27nc9MrrSh
+         kKErIL1NqXk+VkR9va50b5b4lGjaQWM177ToB2x9UGNrvmajJuRxIx10IzMwchpZwg80
+         K7/sV7z7Dw7/bCJ5SMbF+toyG+9IVKWfA933S5Urirrc9bhj0FDvi0sfL6BEdrrxIW/j
+         s7ShvzB1G/mNXwjPfQbciIPURgvnnYpdEjsyPHe+Jaq9e5sKD18APslAu2rIt4mTY7rg
+         zuMbmBwnJ1ar8LvRg0OjdtHO5hJplzQzWiDDCAXJE6y8wa7wUS9JYvmhfXuUuabfD+Ko
+         Yi0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797687662; x=1798292462;
+        d=1e100.net; s=20260707; t=1797687664; x=1798292464;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vuHLFmmu1SBX5yUh0UniN5mv4wNZlQGyiQ/zyjxqg3M=;
-        b=toZ+y2JN+yRN3LnpMpvhZNxLyJuy/Neqxrtn/Ou1kCeJofqIF6ueknb4PYfBbOgx06
-         QLhGfUW93vY7bvh46uU11R4OxBaIxP9pnYB7VLeCObx46jckSuRBoidsrpdNcG8fo1hi
-         +6vG+S5Kzkbcr4NA2M3CAAPCDCywzZt3rLgatmM7eN26RLtQBdXFuaO+OgzAld3akv24
-         pEyA4jTqUMKJzEC6YyD1h6PD4+7dMAWpKeEpu/Ou0MJMIvcWwgO1OR+xrbtidkHFe5WQ
-         7cAzDRiIE1mxMzo07vOpx56MytwdM4SxeK9629kVToWIpzd4r4R/pndJzZ3tuf8+LDrm
-         Yhww==
-X-Forwarded-Encrypted: i=1; AL+hErHX3F7iOSE9/xgndZs5R1THhF2roh5kSM26rTJfB8bJ4st9Kqno46J8g2D5jKR/fIPBzhMMgEooXb11gqDy@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0q4UEVArvOYtLZ494kIrq4eM30z8ghHPnf9KqINvH7hmkoC50
-	1jf6IHso506r/xv5ccq/3n3NDOU/iPCeXfK3/QaWnEd1vvyK1zpRpybG
-X-Gm-Gg: AZFdTZdICem2Go4cuoXzjleK3t721+gTUFh1DxBpVb33/Js9xZNBg5Xw0r1HBuIB4Ng
-	vVx2Ii1Hh/TzHHXecbY6iahRJXwssuULXQnGiBGAFTKTBteVF98rF6tj7AMKWqn2PWNTfnj99ZX
-	btovZtF6/FN0uECOBd34rEvcopJrpqowFAGvbfFbfmuTgZf/B79Tr06x1SrMs0lL1rhUdKDa2X3
-	AdaTQsR1yHePxRzXlxgiIgBaaj8sqz0pc0DcButwjfUHz1AxseR4ds3DdYMLV9TJt+U2roMq5Sh
-	3pLMHi4eiu5Te66FS1aG88A6ddJsNtQajQSosOkGRuwIdsi98RXl1UqCqSwQQGV4KM++LOzPcfO
-	lFDBwItq1BShXr0nQwP5MoR32QjmZmN2qyBYNRMX9CHIx5SEZfRYseUIJic88ZfncQ6Cskic/5K
-	TSQStp3BCbLLYYsa9qQ/EF6wXbkfFqFHFKUop9BSqEEDSB1Xjw0b2W07XlSw2ejd7Ck09EdkMz8
-	DBUf5JnjLfEHDYSXaedUYk0NNJVtJIUTiQwezFf38SUdaVUTtv80oCZgqjADQC7kjtoWF/AuB25
-	olYK4+HEGKLQ26Pi0isrkEDCRrjfSGT1Rfj+wNBHJi/Pi/NDXGekmSxVywzCpflubSqVYenqhix
-	N
-X-Received: by 2002:a17:902:dacf:b0:2ed:107a:4f5d with SMTP id d9443c01a7336-2f58f94698emr13449535ad.1.1797687661654;
-        Sat, 19 Dec 2026 05:41:01 -0800 (PST)
+        bh=oNtuHbf7jEASI7PX+s+VA/eMXEwQjTmFJ0hlWDI0l/I=;
+        b=1eAYEj3+F7iHR5RRJnZN/B10f6JaVsgxzfzMV5bojAgAB5oGF2A7k05akbjeJZoIxb
+         oREKxSIEaX+h1LNijiyB6k71B7fXjrZNzHRyflSQyywCfSMZqJYweZVva4ogQAinug7L
+         ztdC/Bps5dhZZ15MsHPSjgMhAPOjB4xR+5xWHTL86ztyuZx5bQlbj9VjXIlEESyvy68k
+         gOXWihOwJYFElCyFTMnKnlCbabq4cwHl6mZVkbhqLu/cL2iZtePYmk3ZBvq6m46Ywn9G
+         tsIhDyf0HLvy2CCDsFoDfoJkGB++T98Mrq1zDOt3qD6eymtp2IXWwVaPQgb7JENkjfmv
+         3epA==
+X-Forwarded-Encrypted: i=1; AL+hErEc54vjUceWrrlKCIpppegsNS2Ug1VqDxvHHVWoXSuY68lT8YN9JRT+gqDsK0/EyJxjyZG/KCYqMVgCnNSb@vger.kernel.org
+X-Gm-Message-State: AB4q+uHC3uoYFP4A9JAnOChMjlntryv6V8dRukBTzirSKrEPe6SnrYfk
+	7fYh3tyhA6QU+siSg+qtMUITTvyziF887egyGsc2Xk1tjFaW5Gw461Ge
+X-Gm-Gg: AZFdTZeuCPVjrO08ap/CVQ9s2cK20HeQpu70r2E7GpqH9b37OG40izzmX4QaJTGrp3K
+	YPC6Ick3J9pN2CT7f45anfIodMxteFuqykHMpBe/SgSqo0E7qrDj39hcdFmq0XdPXGm6ppRIrpt
+	Vosnk9htxpey5L9f5vHZvsjd87es9E/252aT7OrtORcoPCq0f2LNgX/+PdpLK1tUnBbJKYNr+tV
+	9O3530lJsvIL1/wvmtoGiCUIVFCDpzSW715DjjfFmoewo3PZcninU7dAOxOqbbR3tENMRGziXov
+	TY4fcFlQfnGwnpS3a3pu31zljfCa4/ogDjR7/Z/NFQ58pianHpoZttQP5pGO7hN8705MsOz2Eo1
+	Ng0SIKko1nECScFfsSFjR76tcs99Qsru+WbZ7x4PRxuhltrzRP2PLTuXFHt0qT4WXfzY5+vvO9I
+	EQTwsqmxz8/rPObOE4jp8RtbyDQ9V9Po5oPydfwYzlNFSnTpvU+K8i0UleH1amgfKR2oDEBH24r
+	unb2zP7uLHjv/XQFs/WzmDnpwE5ZFYOK/MzrFtLDcZ40gg5kTjGi1VO9r+EyZPYJOsbKRmM69rI
+	KMHFiVJvfOL9HSPv9UpXy47I32/83hX5isLL+BZzxvu3hf4ODXoaz/OeHgAI4Wd0ujZjcOjN/xE
+	=
+X-Received: by 2002:a17:903:32c2:b0:2f0:7e65:befa with SMTP id d9443c01a7336-2f58cb3d0a5mr10261495ad.1.1797687663852;
+        Sat, 19 Dec 2026 05:41:03 -0800 (PST)
 Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a19de81sm11969845ad.5.2026.12.19.05.40.59
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a19de81sm11969845ad.5.2026.12.19.05.41.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 05:41:01 -0800 (PST)
+        Sat, 19 Dec 2026 05:41:03 -0800 (PST)
 From: Zong Cao <zong.carry@gmail.com>
 To: Mike Marshall <hubcap@omnibond.com>
 Cc: Martin Brandenburg <martin@omnibond.com>,
@@ -86,9 +86,9 @@ Cc: Martin Brandenburg <martin@omnibond.com>,
 	linux-fsdevel@vger.kernel.org,
 	Christian Brauner <brauner@kernel.org>,
 	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH 3/5] orangefs: handle dirty folios without private data in writeback
-Date: Sat, 19 Dec 2026 21:40:49 +0800
-Message-ID: <20261219134051.3863686-4-zong.carry@gmail.com>
+Subject: [PATCH 4/5] orangefs: initialize xattr_cache in orangefs_alloc_inode()
+Date: Sat, 19 Dec 2026 21:40:50 +0800
+Message-ID: <20261219134051.3863686-5-zong.carry@gmail.com>
 X-Mailer: git-send-email 2.49.0
 In-Reply-To: <20261219134051.3863686-1-zong.carry@gmail.com>
 References: <20261219134051.3863686-1-zong.carry@gmail.com>
@@ -103,123 +103,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-orangefs_address_operations uses .dirty_folio = filemap_dirty_folio,
-which marks folios dirty without attaching a struct
-orangefs_write_range to folio->private.  If a MAP_SHARED mapping of an
-OrangeFS file is used as the target buffer of a GUP write (such as an
-O_DIRECT read from another file or process_vm_writev()) concurrently
-with fsync():
+Because orangefs_inode_cache is created with a constructor
+(orangefs_inode_cache_ctor()), freshly allocated slab objects are not
+zeroed.  Since commit fc2e2e9c43e3 ("orangefs: implement xattr cache"),
+orangefs_inode->xattr_cache has only been initialized in
+orangefs_set_inode(), not in orangefs_inode_cache_ctor() or
+orangefs_alloc_inode().
 
-1. pin_user_pages_fast(..., FOLL_WRITE) faults in the folio through
-   orangefs_page_mkwrite() (attaching folio->private) and pins it.
-2. Concurrent fsync() runs orangefs_writepages_work(), which writes out
-   the folio and detaches and frees folio->private while the folio is
-   still pinned.
-3. When the GUP write finishes, unpin_user_pages_dirty_lock() calls
-   folio_mark_dirty() -> filemap_dirty_folio(), re-dirtying the folio
-   with folio->private == NULL.
-4. Subsequent orangefs_page_mkwrite() -> orangefs_launder_folio() hits
-   WARN_ON(1) in orangefs_writepage_locked(), and subsequent fsync() or
-   background writeback enters orangefs_writepages_callback() where !wr
-   crashes the kernel with BUG().
+In orangefs_new_inode(), commit 4053d2500beb ("orangefs: rework posix
+acl handling when creating new filesystem objects") placed
+posix_acl_create() between new_inode(sb) and orangefs_set_inode().  If
+posix_acl_create() fails (for example on an "-o acl" mount when
+retrieving the directory's default ACL xattr returns an error),
+orangefs_new_inode() jumps to out_iput and drops the inode via iput().
+When RCU later invokes orangefs_free_inode(), hash_for_each_safe()
+walks uninitialized slab memory in orangefs_inode->xattr_cache and
+crashes in softirq context.
 
-Reproduced against an unpatched v7.4-rc5+ (d14d00a5fea1, KASAN) with
-normal server responses by running O_DIRECT pread() into an OrangeFS
-MAP_SHARED buffer concurrently with fsync():
+Reproduced against an unpatched v7.4-rc5+ (d14d00a5fea1, KASAN,
+slub_debug=P,orangefs_inode_cache) with an "-o acl" mount whose
+GETXATTR returns -EINVAL during create(2):
 
-  writepages_callback not private!
-  kernel BUG at fs/orangefs/inode.c:134!
-  Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:orangefs_writepages+0xb1f/0xd80
+  Oops: general protection fault, probably for non-canonical address 0xeb4b474b4b4b4b4b: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:orangefs_free_inode+0x9c/0x1c0
   Call Trace:
-   do_writepages+0x26a/0x5c0
-   filemap_writeback+0x1fc/0x290
-   filemap_write_and_wait_range+0xa6/0x130
-   orangefs_fsync+0x6d/0x300
-   do_fsync+0xbf/0x220
+   i_callback+0x46/0x70
+   rcu_core+0x6b9/0x1e80
+   handle_softirqs+0x22d/0x980
+  ...
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-Instead of calling BUG() in orangefs_writepages_callback() when !wr,
-fall back to orangefs_writepage_locked() via the existing ret = -1
-single-folio path so the whole dirty folio (clamped to i_size) is
-written out.  Remove the reachable WARN_ON(1) on !folio->private in
-orangefs_writepage_locked() and update the stale comments in
-orangefs_write_begin() and orangefs_page_mkwrite().
+Initialize orangefs_inode->xattr_cache in orangefs_alloc_inode() when
+clearing the per-allocation fields, and remove the redundant
+hash_init() from orangefs_set_inode().
 
-Tested against the reproducer on v7.4-rc5+ (d14d00a5fea1): 400 runs
-without a warning or BUG, and the filesystem unmounts normally.
+Tested against the reproducer on v7.4-rc5+ (d14d00a5fea1).
 
 An AI assistant was used to help draft this patch and changelog.
 
-Fixes: 8f04e1be7848 ("orangefs: add orangefs_revalidate_mapping")
-Fixes: 52e2d0a3804c ("orangefs: write range tracking")
+Fixes: 4053d2500beb ("orangefs: rework posix acl handling when creating new filesystem objects")
+Cc: Christian Brauner <brauner@kernel.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: Zong Cao <zong.carry@gmail.com>
 ---
- fs/orangefs/inode.c | 29 ++++++++++++++---------------
- 1 file changed, 14 insertions(+), 15 deletions(-)
+ fs/orangefs/inode.c | 1 -
+ fs/orangefs/super.c | 1 +
+ 2 files changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/fs/orangefs/inode.c b/fs/orangefs/inode.c
-index d5776c1d4964..33a68354dd97 100644
+index 33a68354dd97..9733829b6bb2 100644
 --- a/fs/orangefs/inode.c
 +++ b/fs/orangefs/inode.c
-@@ -45,7 +45,11 @@ static int orangefs_writepage_locked(struct folio *folio,
- 		else
- 			wlen = wr->len;
- 	} else {
--		WARN_ON(1);
-+		/*
-+		 * A folio can be dirtied without a write range, e.g. when
-+		 * unpin_user_pages_dirty_lock() re-dirties a pinned folio
-+		 * after writeback.  Write the whole folio up to i_size.
-+		 */
- 		off = folio_pos(folio);
- 		wlen = folio_size(folio);
- 		if (off >= len)
-@@ -159,15 +163,10 @@ static int orangefs_writepages_callback(struct folio *folio,
- 	struct orangefs_write_range *wr = folio->private;
- 	int ret;
+@@ -1179,7 +1179,6 @@ static int orangefs_set_inode(struct inode *inode, void *data)
+ 	ORANGEFS_I(inode)->refn.fs_id = ref->fs_id;
+ 	ORANGEFS_I(inode)->refn.khandle = ref->khandle;
+ 	ORANGEFS_I(inode)->attr_valid = 0;
+-	hash_init(ORANGEFS_I(inode)->xattr_cache);
+ 	ORANGEFS_I(inode)->mapping_time = jiffies - 1;
+ 	ORANGEFS_I(inode)->bitlock = 0;
+ 	return 0;
+diff --git a/fs/orangefs/super.c b/fs/orangefs/super.c
+index e6eedb2faef7..b28766c26512 100644
+--- a/fs/orangefs/super.c
++++ b/fs/orangefs/super.c
+@@ -98,6 +98,7 @@ static struct inode *orangefs_alloc_inode(struct super_block *sb)
+ 	orangefs_inode->refn.fs_id = ORANGEFS_FS_ID_NULL;
+ 	orangefs_inode->last_failed_block_index_read = 0;
+ 	memset(orangefs_inode->link_target, 0, sizeof(orangefs_inode->link_target));
++	hash_init(orangefs_inode->xattr_cache);
  
--	if (!wr) {
--		folio_unlock(folio);
--		/* It's not private so there's nothing to write, right? */
--		printk("writepages_callback not private!\n");
--		BUG();
--		return 0;
--	}
--
- 	ret = -1;
-+	/* No write range: write the whole folio by itself. */
-+	if (!wr)
-+		goto done;
- 	if (ow->nfolios == 0) {
- 		/*
- 		 * One folio may already be larger than a slot. Let
-@@ -418,9 +417,9 @@ static int orangefs_write_begin(const struct kiocb *iocb,
- 
- 	if (folio_test_dirty(folio) && !folio_test_private(folio)) {
- 		/*
--		 * Should be impossible.  If it happens, launder the page
--		 * since we don't know what's dirty.  This will WARN in
--		 * orangefs_writepage_locked.
-+		 * A folio can be dirtied without a write range (for example
-+		 * via GUP unpin after writeback).  Launder the whole folio
-+		 * since we do not know which bytes are dirty.
- 		 */
- 		ret = orangefs_launder_folio(folio);
- 		if (ret)
-@@ -773,9 +772,9 @@ vm_fault_t orangefs_page_mkwrite(struct vm_fault *vmf)
- 	folio_lock(folio);
- 	if (folio_test_dirty(folio) && !folio_test_private(folio)) {
- 		/*
--		 * Should be impossible.  If it happens, launder the folio
--		 * since we don't know what's dirty.  This will WARN in
--		 * orangefs_writepage_locked.
-+		 * A folio can be dirtied without a write range (for example
-+		 * via GUP unpin after writeback).  Launder the whole folio
-+		 * since we do not know which bytes are dirty.
- 		 */
- 		if (orangefs_launder_folio(folio)) {
- 			ret = VM_FAULT_LOCKED|VM_FAULT_RETRY;
+ 	gossip_debug(GOSSIP_SUPER_DEBUG,
+ 		     "orangefs_alloc_inode: allocated %p\n",
 -- 
 2.49.0
 
