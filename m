@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797688282;
-	b=TpEzRsvvW969f1s1aDWrFcIe12QPWoXPRIZnDOcW+aImTF3FXtERfIoEjnfASlg9Cay6
-	 fdbxAxPigiZiLLv9waD5FBE3UUi0JjWqhnuPVR6iSdkPTIa8vRXZ2m0aZowuORHf5HCLT
-	 gjc3AMLR/NPD4figx9LErUcTzsEP3Xo9/L6JlQWPL+THDjFZ7+FyhRblzfmoSObgR80AA
-	 iLyDKh+Flbw1JiQ24Fv28eaZTI6o4STiRCzYj/vz3LEoZehhCxF14ecXaBbgKEVXNnR9w
-	 jdeFKNE9rDztrRmQVpoOZMe78rng6I4+Gz8EtCQhkbqF0lyIatFoqAMAjNVaZdWq/pg==
+	t=1797689392;
+	b=z4GOeLc77u9EDs9BzrWHYuek2LpkH/Ih0H1EQqJsYSSyKZMshbMYCpMshtE70qOR3cdr
+	 kjSwxF2XIrAmCS6YRsoEBChXKB78GETdvZD3ThOmlORBBZZKohLA1VwY5lq6dJFouNwHl
+	 EVxQ/5W9sOFp0evw9tiAmG7GtMnkn+sAIVoUHPgNt9GVGJJUD9Lemvh4IWzchNlyXjLov
+	 spDOFmHhNIEq0EqfidvbIHAYb9szVblwfXrurGZyb08cY5nC3g7YnufEwKNcOxWy2AVPZ
+	 OON8DdaL5sp8zqEPL9u3njInwnfilrBaOpY52AwR6NzR+C0O1pmSXjc2tfLlweA0L3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797688282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797689392;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Iop2Vzp1s4YWDXxF7+kzSwNxpBnItjS+MvQ59tGMm5I=;
-	b=f8a3XciI41BJ1Xs50h7N3+ue3qSIUAnGjICc3kaG3Vtd+3MpjzgJolA4wbuYGrulBV1g
-	 6Y5dt2O7zQpY3wHmaC17DTp4iFSUsKyzGM6zGLBl5HY1/HFXWMGc9oKd0M0TnHricUWSE
-	 1NfapLOYb8h8+GXeaHgbMSgkrQPb68+4TyVLE5ryOZXBrv8aHspavDx+mc9oHTZqzzvZn
-	 oXC9wlJFN0/HcDJ0O+6XmfEQov9Lyymix2aG8EI3qJNYiFdMzoBLWvcXU0oTbDYis7oX6
-	 ahIgduw/psrgoYyEx/+R40k1A1d3KOuqJUNMG03i3aShcaHghuc41ArHmTkc4IONwOA==
+	bh=2SvrHwJz63h9CoPFnDy3jBuewA9Rc1hHWb/Xjy113bY=;
+	b=TkAGmwbXo6sZ2P1cMSkkoIuKQypsnw5dUDR/s1PosEiFaSV+WmhX/uwkne3o0bjR983E
+	 BEQk6B5kNzcI1zBUcPDZk9Ng0l+858QhrAHqnuoufVsCGiomAa0Xon3S7N2HgA61H+2Ex
+	 fKGzVNuYbf6f1//IS1MSqEn+V78AzuSV3KyyPZTI33260dYdO2RNJpKBHw6CtbLLNKMuY
+	 7/wCY9H8z9d3yhJXy8Q211KcpO+9Xwrnc7dhP3gpdPKvVfN3GrMh+cwf7nB2jq9KkrW9k
+	 5ZDpCfdA/g6eky56QB0BxBkrdEJdxWC6+N+KJVFUV76vX90IIGVs+4TUxzYq0fPptGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TtSYeVUZ;
-	arc=none smtp.remote-ip=91.218.175.58
-Received: from mta0.migadu.com (out-58.mta0.migadu.com [91.218.175.58])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Kj5wF/ho";
+	arc=none smtp.remote-ip=95.215.58.61
+Received: from mta1.migadu.com (out-61.mta1.migadu.com [95.215.58.61])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7678E606A32F
-	for <linux-fsdevel@vger.kernel.org>; Sat, 19 Dec 2026 13:51:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7678E606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2001D606A33B
+	for <linux-fsdevel@vger.kernel.org>; Sat, 19 Dec 2026 14:09:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2001D606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TtSYeVUZ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Kj5wF/ho
 X-Envelope-To: linux-fsdevel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=W56Csj8xLG5X32CCpba5O/5cDk4uDOm93dC6CtBVqmo=;
+DKIM-Signature: a=rsa-sha256; bh=2SvrHwJz63h9CoPFnDy3jBuewA9Rc1hHWb/Xjy113bY=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797688279; v=1; x=1798293079;
- b=TtSYeVUZEJ/j87YZjEif1j3+O+cnhurbgzCL6N+tB1pQob/2UWsdgvDIybMjR2C+dzT5W2eh
- 7z5Sfm4FaoxdQx4sCJcDAT5MBPdirRbcDVP8lo1UE8lf44Q5ZxKTu/V+eMmK0WTA9dvb2S0BQLZ
- OoIqPKhKbV8NYwblbzzTnfx0=
+ t=1797689389; v=1; x=1798294189;
+ b=Kj5wF/ho5NoQHApBVCxhEQjNqHCiiBzLTiSKaKBoarpIjSwsdlvkgyvrP4ZukIIYcdYaTssO
+ uQzEFwpoRDWP+1rcJD7qhSmvzTsjK4pxHdZKPEBIpLNxENpA53uNQKNi+ZmFzCGca4CgIXhYQJp
+ 6qQ/Uyp9JFJr1s2HWFSBsxY8=
 X-Envelope-To: linux-fsdevel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 358cd04b818577d7;
-	Sat, 19 Dec 2026 13:51:18 +0000
-X-Mizu-Trace-ID: 358cd04b818577d7
+Received: by smtp.migadu.com with ESMTPS id 34682c003040b4c2;
+	Sat, 19 Dec 2026 14:09:49 +0000
+X-Mizu-Trace-ID: 34682c003040b4c2
 X-Migadu-Flow: FLOW_OUT
 From: Lance Yang <lance.yang@linux.dev>
 To: david@kernel.org
@@ -108,13 +108,14 @@ Cc: ziy@nvidia.com,
 	ljs@kernel.org,
 	richard.weiyang@gmail.com,
 	linux-fsdevel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org
-Subject: Re: [PATCH 04/28] mm/migrate_device: reject unaligned ranges in migrate_vma_setup()
-Date: Sat, 19 Dec 2026 21:51:07 +0800
-Message-ID: <20261219135107.41868-1-lance.yang@linux.dev>
+	linuxppc-dev@lists.ozlabs.org,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH 05/28] mm/migrate_device: account KSM zero pages that get replaced
+Date: Sat, 19 Dec 2026 22:09:43 +0800
+Message-ID: <20261219140943.44402-1-lance.yang@linux.dev>
 X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261216-fixes_core_4-v1-4-294d43c772ab@kernel.org>
-References: <20261216-fixes_core_4-v1-4-294d43c772ab@kernel.org>
+In-Reply-To: <20261216-fixes_core_4-v1-5-294d43c772ab@kernel.org>
+References: <20261216-fixes_core_4-v1-5-294d43c772ab@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -128,45 +129,26 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, Dec 16, 2026 at 09:03:04PM +0100, David Hildenbrand (Arm) wrote:
->migrate_vma_setup() computes nr_pages from the unaligned start and end,
->but then rounds both down to page boundaries.
+On Wed, Dec 16, 2026 at 09:03:05PM +0100, David Hildenbrand (Arm) wrote:
+>migrate_vma_insert_page() can replace a PTE that maps the shared
+>zeropage. If KSM placed that zeropage, we don't decrement the KSM zero
+>page counters.
 >
->If "start" is not page aligned, the rounded range can cover one page more
->than "nr_pages", and things will start to go south when filling in the
->array, as we would write past the end of the caller's src and dst arrays.
+>Let's fix it by calling ksm_might_unmap_zero_page(), like other code
+>unmapping / replacing such PTEs does.
 >
->All in-tree callers pass page-aligned ranges. Let's make sure nobody in
->the future stumbles into that by just rejecting unaligned ranges.
+>It's a shame that migrate_device code duplicates core-mm code in broken
+>ways ...
 >
+>This has very low urgency, as only statistics are affected. No need to
+>CC stable.
+>
+>Fixes: e2942062e01d ("ksm: count all zero pages placed by KSM")
+>Reported-by: Sashiko <sashiko-bot@kernel.org>
 >Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 >---
-> mm/migrate_device.c | 7 +++++--
-> 1 file changed, 5 insertions(+), 2 deletions(-)
->
->diff --git a/mm/migrate_device.c b/mm/migrate_device.c
->index 4f2f9f5576005..07bf84f6a8f38 100644
->--- a/mm/migrate_device.c
->+++ b/mm/migrate_device.c
->@@ -723,6 +723,8 @@ static void migrate_vma_unmap(struct migrate_vma *migrate)
->  * Returns: negative errno on failures, 0 when 0 or more pages were migrated
->  * without an error.
->  *
->+ * The start and end of the range in @args must be page aligned.
->+ *
->  * Prepare to migrate a range of memory virtual address range by collecting all
->  * the pages backing each virtual address in the range, saving them inside the
->  * src array.  Then lock those pages and unmap them. Once the pages are locked
->@@ -785,8 +787,9 @@ int migrate_vma_setup(struct migrate_vma *args)
-> 	const struct vm_area_struct *vma = args->vma;
-> 	long nr_pages = (args->end - args->start) >> PAGE_SHIFT;
-> 
->-	args->start &= PAGE_MASK;
->-	args->end &= PAGE_MASK;
->+	if (WARN_ON_ONCE(!PAGE_ALIGNED(args->start) ||
->+			 !PAGE_ALIGNED(args->end)))
->+		return -EINVAL;
 
-Makes sense to enforce page alignment :D
+KSM only maps zeropages at PTE level, so we don't need anything similar
+in migrate_vma_insert_huge_pmd_page() ;)
 
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
