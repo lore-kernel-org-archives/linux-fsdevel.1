@@ -1,55 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797707260;
-	b=PEcotUCeBtYTCIc+w/dsgyvH3zb4QzvY2KoX+H2yp1/yxjOGWc+G8pp9hXAphM1klxy+
-	 cocKAlp7X2qxSa6FHHq6ulHdSaO9XFOdJBemO9AUkype3GMYPpkKizDDrruzYUq4XraCX
-	 Y3GBwRKUyb8jT3kD+Ua3r4OgwllZYpHe5jO4gjMqpJw/Ufkiohm2cUfo/UchRa7JH+Up0
-	 Z6q0gEhKNlMN1v2+8B48JPSR/ONak+O9OdxVFpTvfYKVap3qbX8cdzyDST25aACBUIYvW
-	 jJBO/XjvMRRDGt/DEMPIe+qsfQ8CHx/4erKmiMLaDF9EPdxBUP9ZE7ddjCatJCOZ6Nw==
+	t=1797709081;
+	b=0TH8edrZFam0/TMYCbTISWySwbLpZf2h3vCmN0VGrnWcrRfaNKCexYa6vb8Z3WuMlBnr
+	 xXPDiiBSkr24I8Slrd/v6eMCtf+a6ABG6kvTfUlauVqQClYiqJZz5ho72U5hYFZKGMjlT
+	 SUr0slYjre7BN5oCpn1i+75wPCOps1iTmbl17b/nrDefYV8LIr6Ufh/lCW45ANfeqUJPB
+	 wTxXUlbo15yuZKpEl0sfff3mocDxgXGyuAqwV6V9WjzWz5O4Dc9onKtJELkM/unHNASCY
+	 TRVfrYFjIcMpXHqqvLaiDX4wBaN1jMNKZkICK3Ykhm67RXoBUY4tWhG6JJqJF/sx3tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797707260;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ou+l687lIYgE0s6BJpWIO3HMZCbcbmeujMYdSJ5UwI4=;
-	b=mjHclFdP+ah6LYj5s0QygtBx5+YeBzOnnJcWgLi9L2g6P4vZdimLE6Z3dZSJLhNJpoyp
-	 qR4+xhWAw2yUYXpXh4PBT36+ZE+9iCoIdCV5fom90vMf1tO+g80b0JyteJKkOFvoCyYvu
-	 HvAvg2QOmNVwc9/c7cLm/W42p359/1koHl9iUry18rFkbbP1H0qH6xLZX9GCJITP8mrOc
-	 sg2I09Fbk6aoxozjuT0mJ73SmsujlgZRUX3dXPNMr6WhmZLtsbep1hhejpl/ZtRcwND1t
-	 GqmhZPOw6MGO8p3Awv3zHK+JnGluGwBUvPePpAOnj0+6DQn3zi2pJrKZg5I1vEcqK2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797709081;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Yx3j7cL1qgndruJxaCRcVX2k9SX6rS9keiRW0QmNqJI=;
+	b=odLdQ1ZEhE0VM8sqJnXFNH6Kk1wtOV80jg6lU7UTeVNNYWDZw8Q7B0oBR6UhLovQWZMj
+	 ABvpdOTM9AaHlBagwEaHxA21oAYGdnNzPE95ABp5koOJ/e72L5cq5RcM9kaosB91GmXSH
+	 tyPGZ14IRlzDN+GnAm7FdgC0ak/UcdwJRex1KNU3ZQh2TI3m/qrgHie1Ie7uZFtM6qJJf
+	 43zpo+KvIXUYBmApBYktizGZwMpUsoCBiNnalbXx0TiOkDnl3cKDbgc3HVVVUfG3xfmUD
+	 eAKR7UtQiMOpTpUnwJjMfRktOK/Yfl9PKZgyV9MTb/+vBPbBs4XzuhOY/Nchhi5oioA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WK+XOWu3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GyQu/lqP";
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B14C606A32F;
-	Sat, 19 Dec 2026 19:07:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F41C606A32F
+	for <linux-fsdevel@vger.kernel.org>; Sat, 19 Dec 2026 19:38:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F41C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WK+XOWu3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2696D1F000D9;
-	Sat, 19 Dec 2026 19:07:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797707259;
-	bh=Ou+l687lIYgE0s6BJpWIO3HMZCbcbmeujMYdSJ5UwI4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WK+XOWu3FU/N7dV+57AlJSBlh2bY9NtvMR4s8MXoKvXN72364PFiJR5RHhYg2RR99
-	 OzTiRHioKsz+OTrWrqEeUPGFVyA4JKs6wQTZ88qUhO/iZdrUn7XzqRsLY2o3Y73LiX
-	 Gol2zucDrkvSvOC7EgA5mRMWE/AZo9LB1pJ57tbefTt+F8iU+UxYov58UFik5l2/yf
-	 /SWkLxIgFqzO9CnAYATRZz00EziBoxg5vzE8YWWldHi1U/ZXIjDKYWfCwlZJ88vl47
-	 Bgz+W5JqwUSjocLOnGK3Qqe8Jwk81zdP77E25XymltRuJjA9a4yZ6Kb3U7+gqijWHN
-	 hnJd4mSkrGdRQ==
-Date: Sat, 19 Dec 2026 14:07:37 -0500
-From: Mike Snitzer <snitzer@kernel.org>
-To: Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>,
-	linux-mm@kvack.org, Christian Brauner <brauner@kernel.org>,
-	linux-fsdevel@vger.kernel.org
-Cc: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>,
-	Christoph Hellwig <hch@lst.de>, linux-nfs@vger.kernel.org
-Subject: Re: [PATCH 0/5] mm, NFSD: fix WB_DONTCACHE_DIRTY drift, skip
- redundant DONTCACHE kicks
-Message-ID: <aybV-VcjXdxKfNNf@kernel.org>
-References: <20261208040551.94273-1-snitzer@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GyQu/lqP
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f45de3b78eso6638395ad.2
+        for <linux-fsdevel@vger.kernel.org>; Sat, 19 Dec 2026 11:38:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797709081; x=1798313881; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Yx3j7cL1qgndruJxaCRcVX2k9SX6rS9keiRW0QmNqJI=;
+        b=GyQu/lqPIkzdoFXtMdvIEPVzYV7iemY2H3Vf0S3vZQBmtV4c7vWGcgPm3x4gDOo5dD
+         cUO7o72s63ZW6vbkaF7i2YTcmTxMl7i+CLyrPeqQGlJEWUZhIk3ba0LstLZ9cSLDzAiU
+         n7OTY9w1MnkIIpBM0CHhNbyIiMHMYyD0W5VPTHdJJo50NyNqm1pS7zl+z2Qav1/NO/YU
+         pYCrKqzjGf0vydfeBxt1zl7e2fGn7zOzxAi4VSXHa2V58GpCAXTbhhMI4X4XrSAoAwuz
+         m/DLtBy9ORuagd37IpkCHman90Ga1na/7yOq8cWlWp7C3YpPD5lEzwlJr8Mah+W+rnKs
+         CosQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797709081; x=1798313881;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Yx3j7cL1qgndruJxaCRcVX2k9SX6rS9keiRW0QmNqJI=;
+        b=zB/FZLIWB9umVU103E4pYhmulsRZcrVL4vwu/99q8ZBxQRVk0v7zII4f+XmeuvwudO
+         KZ8GBZ6eCIXjz97Hs6C35VcFp2L90OUdIVg5p6tLmp4skg/BkQQ2kgANpjVAJOuWXQ5V
+         xuk70EMv7cTZ1I1R2ER6tHMilXbketm9w/0S8Szu14KegCuOIxR1VbivgyE/PJQ0RICD
+         P1v+V43wUHvGS1UJXDAOyXHggleHkRKCc7v7hxJm5ApZW/AOUxh1qowSqZ7CLPL1nVoK
+         hx8LIp3Il2QWFtcW9680N5wF66eoAA7e+XxZ7h6bhhSKG55Ph+MdI5ntWTJCdNF4oJnN
+         kKBA==
+X-Forwarded-Encrypted: i=1; AL+hErGO3fsqib3OnRU66U8iT92eLNkBQbMf04lRg7P8QVSZFWsajKLgPCXjHhsR+l/SUn1njUXwL5g/jTfLMXM8@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYJqMA6dpx+XMov40uSdlAR8fW/0zzD6J0qd1Lob4JaDbHlDOk
+	upDVglT4lUbPxck0FeybdYrZ4MJiydN8aCeRmU2bADD1PAtyXZ5gjz8c1IOohRc87bed8A==
+X-Gm-Gg: AZFdTZe3Bvs4gDB+cIGKmhCfmNeFGZJ2k/GBmdVV0INBkhh28Pr2D+AO/t6Zwom6dTL
+	jrqwrGOO44IDpYflM1pPQuIVPuqmfsbxl5tPZ7oWHaecWOTFKrAF1BRFASbdSDTyxlcEr1nt7Bb
+	AD90RAa8FrjYriUIAyDRuf6yH2kS8X+5wV80L54ynKke0pQx6fXF/Lc1MANT2a3jBnlloG4oFF8
+	qYO7f6ehNSoVvLkrmTbafVsF3V3pioNnWpgo6swQczuxvcjcQALKaKVueZ3sTIutZCxKJxIDu3k
+	0fDjlWRfzKSekrMeXzXCqxSz43VTD6YMgL9bVfSeqBgI0FkoK2kwEw7Juj33iokJPpespTLYfUr
+	Oi1JCEEBYQdNNpdhUjQ3vLL3sQY6m/+J1n9d9rQ15MxZ+SEmvL1fHeaq09FFqAgoegcT0uI/1bb
+	USRbW7R4kK2japJ0J3kiPq2wo9WHqvLGDmjrlfTGU1XL4DndQgTQZaycIezsLl7/OAx2lMs4i9N
+	qiOZoyR8z2Ba8nJ9KOL8VGkZdos0+/phxx88NFutW09UqtXh89aInj0p6lZXUABbjmxgRqMj0zJ
+	qExpABMGqm7ws0QLwJtC3kLD8PNa+shKw0vdCTO0nocDN5A/SA==
+X-Received: by 2002:a17:903:3503:b0:2e9:6468:2005 with SMTP id d9443c01a7336-2f58ccdc8d5mr34183955ad.2.1797709080474;
+        Sat, 19 Dec 2026 11:38:00 -0800 (PST)
+Received: from pohao-GE62-6QD ([211.76.56.141])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a19dc6bsm15136645ad.10.2026.12.19.11.37.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 11:38:00 -0800 (PST)
+From: Phineas Su <pohaotw@gmail.com>
+To: Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>
+Cc: Jan Kara <jack@suse.cz>,
+	linux-fsdevel@vger.kernel.org,
+	Phineas Su <pohaotw@gmail.com>
+Subject: [PATCH] fs: queue delayed_fput_work on system_dfl_wq
+Date: Sun, 20 Dec 2026 03:37:54 +0800
+Message-ID: <20261219193754.16095-1-pohaotw@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -59,90 +96,59 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208040551.94273-1-snitzer@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-Can a maintainer please pick these fixes up for the 7.5 merge?
+__fput_deferred() queues delayed_fput_work with schedule_delayed_work(),
+i.e. on the per-CPU system_percpu_wq. delayed_fput() then runs __fput()
+for every file on the global delayed_fput_list in one go, which can take
+long enough for the workqueue CPU hog detection
+(CONFIG_WQ_CPU_INTENSIVE_REPORT=y) to complain repeatedly:
 
-Thanks,
-Mike
+  workqueue: delayed_fput hogged CPU for >10000us 4 times, consider
+  switching to WQ_UNBOUND
 
-On Mon, Dec 07, 2026 at 11:05:41PM -0500, Mike Snitzer wrote:
-> Hi,
-> 
-> These five patches are the fixes from the DONTCACHE series: v13 1/7,
-> 2/7, 3/7, 6/7 and 7/7.  They stand alone.  The rest of the series, which
-> keeps partially written folios for subsequent writes, is held back for
-> more work.
-> 
-> - 1/5 moves code into a helper, with no functional change.
-> - 2/5 fixes 88d6f128d06d ("mm: track DONTCACHE dirty pages per
->   bdi_writeback"), in v7.3.  A cached lookup could subtract a folio
->   that WB_DONTCACHE_DIRTY never counted, or subtract it twice.  Once
->   the counter is negative, the DONTCACHE writeback kick writes nothing.
-> - 3/5 reports WB_DONTCACHE_DIRTY in the bdi debugfs stats.
-> - 4/5 adds IOCB_DONTCACHE_NOKICK: a writer that syncs the range itself
->   does not kick DONTCACHE writeback.
-> - 5/5 makes NFSD set it for a split FILE_SYNC or DATA_SYNC WRITE.  NFSD
->   takes IOCB_DSYNC off each segment and syncs the whole WRITE once.  So
->   each buffered segment kicked writeback for folios that NFSD's own sync
->   was about to write.
-> 
-> Merging: 1/5 to 4/5 apply cleanly to each of these mm branches:
-> 
->   mm-unstable  22fab53b81ff ("percpu: skip sidelined slot in pcpu_balance_populated()")
->   mm-new       6855c02e7d65 ("mm/memory-failure: don't leave a filtered HugeTLB page poisoned")
->   mm-stable    6cce17ffe54a ("Merge tag 'staging-7.4-rc5' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging")
-> 
-> 5/5 needs the NFSD direct-mode changes that are in cel/nfsd-testing.
-> The five patches apply to cel/nfsd-testing at 02b8b9287718 ("NFSD:
-> Raise the DRC's maximum cached reply size to 512 bytes").  Each patch
-> builds there with W=1 with no warnings.
-> 
-> Changes since v13:
-> - Only the fixes; v13 4/7 and 5/7 are held back.
-> - The NOKICK pair, v13 6/7 and 7/7, is now 4/5 and 5/5.
-> - 3/5 drops its Fixes: tag: it adds observability, it fixes nothing
->   (sashiko, https://lore.kernel.org/r/sashiko-outbox-251237@kernel.org).
-> - 5/5 sets IOCB_DONTCACHE_NOKICK only with IOCB_DONTCACHE (sashiko,
->   https://lore.kernel.org/r/sashiko-outbox-251241@kernel.org).
-> - The messages of 4/5 and 5/5 are shorter.
-> 
-> A narrow window remains in 2/5 (sashiko,
-> https://lore.kernel.org/r/sashiko-outbox-251236@kernel.org).  Some
-> dirtiers do not take the folio lock: mark_buffer_dirty(), or the zap of
-> a page table entry.  Such a dirtier sets PG_dirty before it counts the
-> folio.  If writeback cleans the folio in that window, it keeps the dirty
-> tag.  A cached lookup then finds PG_dirty and the tag, and subtracts a
-> folio that is not counted.  v7.3 subtracts on PG_dirty alone, without
-> the folio lock, so 2/5 still removes most of the drift.  Closing the
-> window needs a different rule, such as clearing dropbehind only on a
-> clean folio.  That changes what a cached lookup does to a dirty
-> DONTCACHE folio, so it can follow separately.
-> 
-> v13: https://lore.kernel.org/linux-nfs/cover.1796367526.git.snitzer@kernel.org/
-> 
-> Thanks,
-> Mike
-> 
-> Mike Snitzer (5):
->   mm: move clearing the dropbehind flag of a found folio into a helper
->   mm: take a folio off WB_DONTCACHE_DIRTY only if it was counted there
->   mm: expose WB_DONTCACHE_DIRTY in bdi debugfs stats
->   fs: let a DONTCACHE writer that syncs the range itself skip the kick
->   NFSD: do not kick DONTCACHE writeback for a WRITE that NFSD syncs
-> 
->  .../filesystems/nfs/nfsd-io-modes.rst         |  3 ++
->  fs/nfsd/vfs.c                                 |  5 +-
->  include/linux/fs.h                            |  8 +++-
->  mm/backing-dev.c                              |  6 +++
->  mm/filemap.c                                  | 47 ++++++++++++++-----
->  5 files changed, 53 insertions(+), 16 deletions(-)
-> 
-> 
-> base-commit: 02b8b9287718caa4586b0919d8b95ad86e17fb21
-> -- 
-> 2.52.0
-> 
-> 
+Per-CPU workqueues are concurrency managed: a work item that keeps the
+CPU busy delays the other work items of that CPU's pool until it is
+flagged as CPU intensive (after wq_cpu_intensive_thresh_us, 10ms by
+default). delayed_fput_list is a global llist and delayed_fput() has no
+need to run on a particular CPU, so queue the work on the unbound
+system_dfl_wq instead, as the warning suggests.
+
+flush_delayed_fput() uses flush_delayed_work(), which does not depend on
+the workqueue the work was queued on.
+
+This problem was found, and the change drafted, with the help of an AI
+coding assistant (Google Antigravity) while auditing the boot log of the
+affected machine.
+
+Signed-off-by: Phineas Su <pohaotw@gmail.com>
+---
+
+Notes:
+    Testing: Built and boot-tested on MSI GE62 6QD (v7.4-rc5 d14d00a5fea1,
+    7.4.0-rc5-test-vfs+). Verified via the workqueue:workqueue_queue_work
+    tracepoint that delayed_fput switched from "workqueue=events"
+    (system_percpu_wq) to "workqueue=events_unbound req_cpu=8192 cpu=-1"
+    (system_dfl_wq), with zero "delayed_fput hogged CPU" warnings in dmesg.
+
+ fs/file_table.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/file_table.c b/fs/file_table.c
+index 666104f6e..1125a23b2 100644
+--- a/fs/file_table.c
++++ b/fs/file_table.c
+@@ -581,7 +581,7 @@ static void __fput_deferred(struct file *file)
+ 	}
+ 
+ 	if (llist_add(&file->f_llist, &delayed_fput_list))
+-		schedule_delayed_work(&delayed_fput_work, 1);
++		queue_delayed_work(system_dfl_wq, &delayed_fput_work, 1);
+ }
+ 
+ void fput(struct file *file)
+
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+-- 
+2.53.0
+
