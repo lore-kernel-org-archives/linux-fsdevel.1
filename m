@@ -1,99 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797719291;
-	b=KbEHW9BLB5MtQruv7i8nDJi2C0ivTWfDh9nUOhn0JkBXB5Sa52eIglPEb0pDfx7jP69e
-	 gTPOsuOhWzstf/l8ZesH9EeLFkRNwRjDn7XvBtLwP9zi4ky4saVHBpQEmDjK8D1kq55Bj
-	 fhmp7uAkghrzsmVI03GgcN0IbXpKEear0LZrZ4zijr5TaAMT/eHmVAikKi7Vg03pmbDNx
-	 VcIb/nvupykRO5w+YJng9PFJ4zj0Z4eqOLpa9PCUAq0jvqP0zC0m58NMACSn7WsjWOgGp
-	 pSWi8a5f3DMWLhmebMXfOHzRqObDp96AX/IRvpCOOiu09ngcrduOPtYf86FBC0bZT0Q==
+	t=1797719859;
+	b=vNsghwl/VCozV6zkpak4svn89EJvyoXgUGjgbGY+YSUwuynt6lmlYehbpYskmwg9nQj6
+	 4AWSHtwhI3fg6kZKYh+MuRAMd7ODjy9gDXKR6pppNgWqtlB7AIfQGCgkvE2roeKzTfg2L
+	 pktRmXhGOGtZpWrnqyEroOepgspX2R5sCATkDnHOk1R8qo0MgKMD7lG1dPfh575ZBHBMG
+	 tfhzhtFQTHCg65x3jRw6kpZpOgLbuLdSSHxuQwpSWbe/fH+6ngTG0Ad3A6njBmkxyJd8b
+	 qkRYJfKlxYTU1Nfny1ZHrEvDjHHLYPmPBhWgYo2WVzbKM/WsAAX6IgGaUFzKSW9Sdxg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797719291;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797719859;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
-	b=aUIo8DgWTD7qnvyW2MWYCVm03omJ5Cl7rwcCzwP6v+KzAB6qRKHennphHRGrPAp1amgR
-	 BLv/hqbOWGWU/ynvgsW99ed4rq9VAR35cyz5YFgBBxZdrQ8CuD4rWHG//tEBaAVH6uYAC
-	 N30DZwaVN2Saa+FT6EBQ7yjkU8jzUxkdYSL45+FWW800kO2dOTwKiNaJQioH3JXPr5gHZ
-	 MHOAIVFaMdbKj4yv6F41QMkxRNQ3LSWJuUY59K5NumljYwchdmy/fE7ESLfdha+MJkQOQ
-	 ffVjth4Vc6tcB4HEURH3wSI3auvi0DTLPZQNJpnnjPUfsoyPUljEoqxVSles8sZ3K9w==
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=/Om/07QjeHFU8pg1A+3ErxVo6eJQ6zXRAPgCs821OyQ=;
+	b=IWaSismmFh8azddo1KH9jM1qKKYlz71FCj5ZS9sxdXjNlSMyzcINiJ85w+Hf9TcVH8ws
+	 LTHl8s2ZPZQ4KFwAD9cfIo8RxkQkkerTSOOTMhZ2+k9GqjoXBDddH4kq/ao1i7wo9nysf
+	 JLk9qtHl1T5pLKNKbZNQarm0XTQRIWgXBqlepSNvbl5++1dUdLOLRMRMl+F0EPJit9GE7
+	 4uZ035z3y2fg0enz4llESTn8V4dc3x0Hxoz2ieo3Uts9C3G5q8G5wot3egZ17kM++UmFV
+	 aZqlq8Z2pwdauabZ938zonsOaW2jNAyAFoJ3yKb1CFJa1xkoLeueypuFTECyGP28B0g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gxkt6qM5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k9W0U+lm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82989606A336
-	for <linux-fsdevel@vger.kernel.org>; Sat, 19 Dec 2026 22:28:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82989606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08A83606A333
+	for <linux-fsdevel@vger.kernel.org>; Sat, 19 Dec 2026 22:37:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08A83606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gxkt6qM5
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4d5e645d1so20714037b3.1
-        for <linux-fsdevel@vger.kernel.org>; Sat, 19 Dec 2026 14:28:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797719290; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k9W0U+lm
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso2726909a12.0
+        for <linux-fsdevel@vger.kernel.org>; Sat, 19 Dec 2026 14:37:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797719857; cv=none;
         d=google.com; s=arc-20260327;
-        b=icmoDNx811hvHa0iF1aTmat2CQ7TZfS0vQeaWhxatBh+FG/DVENqZJKeS5Ak5YVMVU
-         228G9J9aLY9sIg/C9ThJCV2yeiIrB/dd0XGSeUya8f4YR3gu9kuo0Ww3nr0dC2pqCpkM
-         P61qeErrFTEXEYOy+2XH6R4dvMEmhiWrzqbILBHKUs0N3U45hhkHs3NYO8AXeR2hbY85
-         dCEWiqYb7OKEyXl4rwiGAHk46sJ5dm4HVgifLHQSDEu30D5bLAzVsyhTdA2RMWVKk8Y+
-         KXjqDa5LSqOqZ7CBzyD+aJCytziujsz8p31xc7dVmYw4hySjlCzUVKduCoMuF6kajO0R
-         YGAg==
+        b=ZgppATwNwJHthnmYTj3xaz9cKD2vfXuthy21MUMy8/5ToLIofVG0ZG3cDaboy725Xa
+         OXMZ0ldhGRQd45aVfbxU7zjaSWWc198nHbmrEXYHLffFQXy0mVdQ4odLwDRKKn3QVHIg
+         vyCeW753Ri+bEk1lGKHbaPxwb3qRkV1Tm1vZBOVFedUQjOix0vdeRAi07lyyRx5yCs/O
+         bmM+3ZdZYGPiYRTE/dby3Oc9fjk1IxzxAl5rSsmPs9eNnOUBQ3plOi4GjC13VM70Jm0K
+         aAO3LUaj4RjbK1P25Q7LKzlb1UMFAiiDaFm+42ELSKXEc8EFG0gqkg1fnBy8SLOEgu1f
+         Q5UQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
-        fh=dqKzqjAQkSAG8QKAURRgBR97fnZdqMU8A3gpoIfDSUc=;
-        b=kfFz1DF58lr+wSlyuM4YPyVh+RT5pF/tE2tpMrDCOTFaFL2L8wNplHG/TZDGL5LpLa
-         9Ur09EpNWVhcEc/4ejTFMhsi6BnBELSPhqpN3E1R063x8jJDOE7E0iHp7NI2m245IXHr
-         7brZMM4mHaUYuYJb0YLvkLUyatHST2m0cA1czXGXs572YyG8KCysm9VTmYNZeL6aZgTV
-         uVJo25fDU6WGrsZ/vw44y+JWR1A1805WL93eHJqUgExp079obF6uDhehkyuN1UWz+s8F
-         VOMzUWzhWb16QDmSDHDfrOwubqhSx3EdPmFRI/ri9Bzyn/iA3uejOaX12JU6uJbHMuHP
-         nftw==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=/Om/07QjeHFU8pg1A+3ErxVo6eJQ6zXRAPgCs821OyQ=;
+        fh=ZeUqiuV1HKeVZ2MDYw4ip3deLtRuxxTPgQ5ktAyzLiU=;
+        b=kwwJo7KzFlLHhYndFO2GD67dSFHz0pNjkvdBJUgIbT3S1CovuI6uHbTxRxo8RWjGPw
+         /zgW4JdIbyUTM+U7aui9LzVJ4lm3pNfeIghJFu8sTYzs2YqMUeTZjtncMc560gz4gc8X
+         61eYum1MJFquqs3LUbUHFU/zNZRT7HjIPoCNInXyIQ4kWe30nFs4MYFXx8rNTzyGvL4y
+         yPTyUc3nTVSIjluJ1JbBBTy+mIry+RFkcKcq+HWjG6Ml9EWJcROhuJ2Oy3RspgzeD69y
+         DN9/ILAhHEnK8UD03wVlO0IXfZdoL2GN6H6OPoCqQB/xU8PhGPh2Es2PxzvtxdQ2qpBi
+         oViw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797719290; x=1798324090; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
-        b=Gxkt6qM5ZkEDC4zT0NPNbVsL7W41+yzzf9WTAPYEd8QpMFhNH1Njh933+zp8oh2Hbz
-         3wRBPO6oD+vBOxsNplVtM9YU0FYE758bsut44uHFz5xa72mOjLoaxSUVpbM+Qw+/QHcR
-         IXwxx652nEyjedM2Cs/B41VYMat8VVkHyiX0dE+I4Rw3TEfC15MNoWDxjlXgOkI0E2TN
-         Hzb2xI2R0qMSJ6kmzZhMLhxoKjCeKBHc15c85dwj18Rhxpgy67akNUy0L1KGMXcf7/Kc
-         i8FYnCXLP6hkIO1MNfDmZtINIoQQx4ZnPzeCSxOuexEtPoC0xgc+4XDXWv6it031vPCC
-         ixPw==
+        d=gmail.com; s=20260707; t=1797719857; x=1798324657; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/Om/07QjeHFU8pg1A+3ErxVo6eJQ6zXRAPgCs821OyQ=;
+        b=k9W0U+lmKPi1OEKQsiYs5CmvAU22swCCghWXCvuVkhIHXnrocBG08xcjHBkOeGsPCW
+         rJhmhaxm+O5brfFrPv+qUVrjqHmn/YOxj0EKZDz2U4jCV1y3tHrvIBB6JYsD4bvY8y7P
+         9Ua0gpGVxEJWJ45pB8Bb3WTje89qJIfYMvNQzmS9OAvykI1EVWgw+MDlBbS+5TZ8Es40
+         Rp6jmCSmmfu3tjbRSpa3SnacDHK+nik247GyNEzmvRcUexNXY1nx3eFo/cQMkoKg5+cC
+         782ZhAZS9zm8PzPDhIjPx9ckOMdMIZhLiUk4nnPCPaK9C4x1bkz8DF8oQkeJVviPojah
+         KbpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797719290; x=1798324090;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
-        b=adxqR7SPLvVShpNOY+u2AFlxYRuurNvDjxxoCKs0BguK7vRXKnM9LN8Nh1IxX3Ve66
-         PLZKfvhUmrsuEVhYebb4m4QVP/oPBBLyHCDxgwGsGP71mD/FyXjDu7VJjx0FA0rnP2bH
-         Zm5J86zMtug/FSmJoUVuBiIBeEGq0oLkIGPHRdE7/0zkUCsxeoYkD5aAn57xQhLvQgYd
-         INFFX9QUTVp7xdCp2CD9TV9wlITGFWev5IX7sCqHFKE62SkH5UKQf2SYWJ/hYDlppoQK
-         us+dRhZnXALoQ/SpF5HoyQHmotUrgHo7PdPII+teoZmxHAnxNVkz5F4Od3v0EIkUnyX4
-         EPJA==
-X-Forwarded-Encrypted: i=1; AL+hErEX6sXFaYcVkR+JNvdk5+o2+RTCPXCLSrdTOnjgTiD3FvOBSysqkTjaGOD/oKSNwNJ60SBhEDC9LbRCEN26@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4KDnQuRHC4dfPmntxlSCArluo6mXzqjN5kst+Ve6iUmAXDdcx
-	KDooBqJfksPcqlZXmmJE0r2T1UvzklHWRU/9Esyt9rPLdn2x9UYz3fh8wuPbEqdXunm1qiBu9Jm
-	VwHqGCoPfq1S+dsFam8yj9gWZmN4OYiY=
-X-Gm-Gg: AZFdTZexYl8302KgKMfpCrcl4gQaZM8ukPbUK52YaAVPuS1yTJZa+pCGPxOaz+8g5OP
-	+OkraMdeoVrZtexuLAzDNnQbyPTVEDUw+nL6N+xdDAngpdqAiVeN16Brnl663y0+UuyOVj5uNqX
-	4hv/L6W2Pedw2iHCQOE8knthRg7pwCmOw6j6L0d5C73+kgJk4PZMV0nSlueLeQMe/tQdjI8Y9kw
-	30N1X1TgnEec+fk2s2yBN0l87Ekor/oDP2JwuUT8IPX3hOS7K0Nb8Ub34ck2gfD7pucl4bPcHb8
-	cNKIhvbHqn/zA0pReL19B2vA/1UGB7x+D3iVIn6TCj2DY3SAwr1zXqbWYwaGViG06LIIHBlN2FR
-	RLMvJ6G8SEbfbvOI9bcKiORgjKNAsTe4sEPsVz+CgGCW3BtYuzoARt8rq
-X-Received: by 2002:a05:690e:1385:b0:67d:a511:5e71 with SMTP id
- 956f58d0204a3-681d9f7e39dmr701031d50.150.1797719290336; Sat, 19 Dec 2026
- 14:28:10 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797719857; x=1798324657;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/Om/07QjeHFU8pg1A+3ErxVo6eJQ6zXRAPgCs821OyQ=;
+        b=t0vF5MCGCu7+WTQjZWGQ6nbQQ+Eaj5bHZwE6u/cw5O6GfedrQo09KYvvOpOoPSLx/7
+         s/o8sqUZQRG8qeQp+s2ek61jhLtA6GnXg2bmLwY7vYsI3fvEsSaG8ZWBjmGgC4yh6H2Q
+         pyJuytWL95lQIx2AGBkvsuuqfDaFIuk0rVGa8Cdux/fkT73HxnwN8zOIOqhoGqG1mI14
+         CibwV93/wBoRfamFBAq+tsHlAOL7M3bDPxG1LOvODeXLTat9rOqYPdtODu0u0MjiPC32
+         7wiCBw0h7nkNnm8AI1PM5dsxgnb/qg3U/+zXFxaFNyaUZhyurVuC9EZ+B3FHmk97yaQY
+         uW+Q==
+X-Forwarded-Encrypted: i=1; AL+hErEYmuvz+StO2l5xC2Blm147qX2R5+9WahrHawM8z3KcUHolIdvZmSmKGBuujOGkYpB8W5fNZUj3TXi1177/@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpvbkeRUDORl+MSUVR0DlquX0tjLLaDooC49rwFFpY3ChSo5sh
+	lM0m0t2SaPzljFxCSdbd5ivKzy6uUINmhfRZ0KosgBIKWWS/loBKr2U5VhyDgBRCJPxltnA8/UX
+	51o/QeCbqaFvTUZ7d1jOBf0+AyCXQp5QwxUSZjtFmRg==
+X-Gm-Gg: AZFdTZdLkAzXRptRF6PcwNzvip+mSeumc4CJ6r29T8bQL3QFqUKNmRfnN+jY8afQTdw
+	terEd8nghjeSPQHh7tpxWJ6jp3e0eQ2gDwtuX6yqD0jhX4zgmz7FARqRoItu7VIgMRX4lZG7z+1
+	dSEUDGVGVyoYCKnkL1hR1czLknQy6gD/tBMgHMdx8L9OhyVPCNKGvM46H4Ph7kYKYz1LnYUYbNt
+	Raf7ElF1S4XN1yBqSGmLB0EstXbiE4Y/Peaqm6vn7TWHdvQ12/7vBdBB6aCC4/+RYF+VmU8nanx
+	pU+dON+4xvbkqFwog4Sjpx0Ojpt+lsaLFkSPpTvu9KPhFrtOmWLkbCIoWhoRijpxSRF2v/jNYbz
+	OBWkJx6R0jsuXY+UKd3MsSKn2ytp3zWfT6fQnldRjJfpHjFloQ4aDaDWmFX4ClCeFy8LAStJZkR
+	DFBLnVmKwZLJ6xyqc=
+X-Received: by 2002:a05:6402:c544:b0:6bd:37e2:d068 with SMTP id
+ 4fb4d7f45d1cf-6ce63ac3f46mr763145a12.8.1797719856796; Sat, 19 Dec 2026
+ 14:37:36 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -103,162 +105,182 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219023133.45-1-ndokutovich@gmail.com> <CABJonzb9P2sQ9gOPLV-A=bonpd2D+d1kRqNyh_9uR1J647DH1Q@mail.gmail.com>
-In-Reply-To: <CABJonzb9P2sQ9gOPLV-A=bonpd2D+d1kRqNyh_9uR1J647DH1Q@mail.gmail.com>
-From: Roman Rus <rus.roman@gmail.com>
-Date: Sat, 19 Dec 2026 17:27:59 -0500
-X-Gm-Features: Aa3M54qhptAZ5WZlCgkLfcOPSfobMYso63eDaVSPfdtEcikc7BjHO7p0ad8Oa0M
-Message-ID: <CABJonzaHQSWPR1fs6Hqi=UgLunxuSds8iJ+LWsmUC3wxMDZTEw@mail.gmail.com>
-Subject: Re: [PATCH] netfs: Retry atomic copy after source pages are reclaimed
-To: Nikolai Dokutovich <ndokutovich@gmail.com>
-Cc: David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>, netfs@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-cifs@vger.kernel.org, 
-	regressions@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
+References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
+In-Reply-To: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sat, 19 Dec 2026 23:37:25 +0100
+X-Gm-Features: Aa3M54qmFolti9wSyzb6B1dCw2WjzRoMkM00AQ-3oBx1OAt6qB7hA9kIK6C612s
+Message-ID: <CAOQ4uxj_G=nzpoU24AE7K+5Aw49N7DmdBW3S4mHvb=c-FOLitw@mail.gmail.com>
+Subject: Re: [PATCH v8 0/9] ovl: only sync what was written through the overlay
+To: Josef Bacik <josef@bacik.io>
+Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	Christoph Hellwig <hch@infradead.org>, Chris Mason <mason@kernel.org>, 
+	Chengguang Xu <cgxu519@mykernel.net>, OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, 
+	linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Nikolai,
-
-I tested your patch against my isolated two-VM CIFS reproducer using
-identical v7.4-rc5 builds (kernel 7.4.0-rc5-cifslab, same .config,
-taint=0, separate fixed-kernel Samba 4.17.12 server VM on 6.1.0-54)
-swapping only the signed netfs.ko module (pre-patch blob 42ca521fcad3,
-patched blob cab03444b9d5).
-
-1. With controlled memcg reclaim pressure and default dirty ratios
-   (MemoryHigh=2500M, MemoryMax=4G, MemorySwapMax=4G,
-    vm.dirty_ratio=20, vm.dirty_background_ratio=10):
-   - Unpatched: FAIL, write() returned -EFAULT at 2,782,920,704 bytes
-     (netfs_perform_write returned -14; source buffer readable and
-     matched; ~4.6 MiB swap; high 166, max 0, oom 0).
-   - Patched: PASS, full 10 GiB (10,737,418,240 bytes) copied, fsync
-     and SHA-256 verified in 292.3s (~4.6 MiB swap; high 31009, max 0,
-     oom 0). A kprobe on the new copy_failed branch recorded 2,432
-     retries (2,445 in kprobe_profile) with zero negative returns from
-     netfs_perform_write across 24,883 calls.
-
-2. With my original lab settings (MemoryMax=4G, MemorySwapMax=4G,
-   vm.dirty_ratio=80, vm.dirty_background_ratio=10):
-   - Unpatched: FAIL with -EFAULT at 4,598,005,760 bytes (no OOM).
-   - Patched (2/2 runs): hit copy_failed 36 and 13 times with zero
-     negative returns from netfs_perform_write across 4,403 calls, but
-     then hit a memcg OOM kill at 4,616,880,128 bytes with
-     file_dirty=4,261,412,864 and file_writeback=12,582,912.
-   - Note: this same memcg OOM also occurred earlier on unpatched 6.10
-     when avoiding -EFAULT via mlock (file_dirty=4,276,813,824), so it
-     appears unrelated to your retry patch (just dirty cache exhausting
-     the 4 GiB cgroup once -EFAULT no longer aborts the write early).
-
-With the caveat about the separate dirty_ratio=80 + MemoryMax=4G OOM
-above, your patch fixes the CIFS -EFAULT regression in my tests.
-
-Tested-by: Roman Rus <rus.roman@gmail.com>
-
-On Sat, 19 Dec 2026 at 01:29, Roman Rus <rus.roman@gmail.com> wrote:
+On Thu, Dec 17, 2026 at 6:31=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
 >
-> Hi Nikolai,
+> v1: https://lore.kernel.org/all/20261027-b4-ovl-containerized-sync-v1-0-8=
+02e512379a6@toxicpanda.com/
+> v2: https://lore.kernel.org/all/20261029-b4-ovl-containerized-sync-v2-0-4=
+e9f08e4a052@toxicpanda.com/
+> v3: https://lore.kernel.org/all/20261104-b4-ovl-containerized-sync-v3-0-8=
+daa20144f53@toxicpanda.com/
+> v4: https://lore.kernel.org/all/20261106-b4-ovl-containerized-sync-v4-0-6=
+ddde0b7dd8a@toxicpanda.com/
+> v5: https://lore.kernel.org/all/20261107-b4-ovl-containerized-sync-v5-0-d=
+34b4ae57fdf@toxicpanda.com/
+> v6: https://lore.kernel.org/all/20261110-b4-ovl-containerized-sync-v6-0-4=
+3d1be16a4d6@toxicpanda.com/
+> v7: https://lore.kernel.org/all/20261118-b4-ovl-containerized-sync-v7-0-5=
+4f45743fe55@toxicpanda.com/
 >
-> Sorry, not a kernel dev here :)
-> Tried to run some repeat tests on my proxmox using the same
-> `7.4.0-rc5-cifslab` kernel, with and without your patch:
+> This is the design that Amir picked, a single list of the inodes that
+> were modified and one sync of an overlay at a time. It's on top of
+> vfs.all, and patch 1 fixes something in there and doesn't need the rest.
 >
-> | Result | Unpatched | Patched |
-> | --- | --- | --- |
-> | Data written | 4.28 GiB | 4.30 GiB |
-> | `EFAULT` | Yes | **No** |
-> | Retry branch triggered | N/A | **36 times** |
-> | OOM killed | No | Yes |
-> | Full 10 GiB copy | Failed | Incomplete |
+> v7->v8:
+> - The xarray is a list now, and an inode is either on it or it isn't.
+>   The list still holds a reference, and the shrinker hooks and the work
+>   item still drop the clean inodes. (Amir)
+> - Syncs of an overlay take turns on s_sync_lock. A fatal signal ends the
+>   wait for that in syncfs(). Unmount and a read-only remount hold
+>   s_umount exclusively, so they never wait, and a signal doesn't make
+>   them skip the sync. (Amir)
+> - A sync holds s_umount of the upper file system, and does nothing if
+>   that's read-only or frozen. That replaces the trylock for every inode
+>   and the fallback to sync_filesystem(). Only SB_FREEZE_COMPLETE counts
+>   as frozen. In SB_FREEZE_WRITE freeze_super() has dropped s_umount, but
+>   it hasn't written anything yet. (Amir)
+> - A sync checks the link count again before it puts an inode back on the
+>   list. (Amir)
+> - ovl_drop_write() and ovl_rename_end() track the inode, which replaces
+>   some of the calls. (Amir)
+> - New patch 9: warn if an inode is evicted that isn't on the list while
+>   its upper inode is dirty, so that we find missing calls. I'm sending a
+>   patch for fstests that catches the warning. (Amir)
+> - New patch 1: in vfs.all, syncfs() on an overlay returns 0 after an
+>   error has made the upper file system read-only. It used to return
+>   EROFS.
+> - What counts is the link count of the upper inode. The one of the
+>   overlay inode can get to 0 too early, and v7 didn't sync the file
+>   then. New patch 6 keeps that one above 0 as well, because an inode on
+>   the list that has no links makes a read-only remount fail.
+> - A sync writes all of its inodes before it waits for any of them. With
+>   a task that keeps rewriting 1000 small files in the overlay, syncfs()
+>   on ext4 took 4.1s with v7. Now it's 0.1s, like without the series.
+> - The walk plugs like the flusher does, so a lot of small files don't
+>   make a sync slower any more on ext4 and xfs. On btrfs 4000 of them take
+>   153ms, and 112ms without the series.
+> - If the upper file system is frozen, the work item still drops the
+>   clean inodes that have a link. In v7 it didn't drop any, and a task in
+>   a small memcg could get OOM killed.
+> - All of the sync code is in sync.c, ovl_sync_fs() too. (Amir)
+> - Dropped the patch that adds write_inode_for_sync(). vfs.all now has
+>   writeback_inode(), which does the same. Its comment warns about file
+>   systems that rely on a later ->sync_fs(), and a sync does call that.
 >
-> Will try to get more details, but Codex is refusing to do anything,
-> considers it cyberthreat
+...
+
 >
-> On Fri, 18 Dec 2026 at 21:31, Nikolai Dokutovich <ndokutovich@gmail.com> wrote:
-> >
-> > netfs_perform_write() faults in the source iov before grabbing the
-> > destination folio, then copies with copy_folio_from_iter_atomic().  The
-> > faulted-in pages are not pinned and can be reclaimed again between the
-> > fault-in and the atomic copy, for example while waiting for the folio or
-> > under memory pressure.  If that happens, the atomic copy can return zero
-> > and netfs_perform_write() returns -EFAULT when no bytes were written in
-> > the syscall, even though the source buffer is valid; retrying the write
-> > with the same buffer succeeds.
-> >
-> > This was reported for CIFS buffered writes under memory-cgroup pressure,
-> > where the write fails with -EFAULT after several GiB while the mapped
-> > source buffer remains readable afterwards.  The bug was introduced when
-> > netfs_perform_write() was added in v6.8 (c38f4e96e605); 9p has used this
-> > path since then, while CIFS only began routing buffered writes through it
-> > in v6.10 (3ee1a1fc3981, "cifs: Cut over to using netfslib"), which is when
-> > the regression appeared.  On the unpatched kernel the same race can also
-> > end the syscall as a short write.  The failure is reproducible on 9p with
-> > concurrent reclaim of the source pages: write() returns -EFAULT and a
-> > retry of the same buffer succeeds, so the same mechanism can explain the
-> > reported CIFS regression.
-> >
-> > Mirror generic_perform_write(): on a zero-byte atomic copy, unlock and
-> > drop the folio, reduce the chunk size if allowed, fault the source pages
-> > back in on the next iteration and retry the loop.  Only return -EFAULT
-> > if the source pages cannot be faulted in.
-> >
-> > At the minimum chunk size, retries continue until the source pages stay
-> > resident or the task is interrupted.  Each retry passes through
-> > balance_dirty_pages_ratelimited_flags(); when that does not return an
-> > error, cond_resched() allows the task to reschedule.  Signals are checked
-> > after acquiring the folio.  A genuinely unreadable source still returns
-> > -EFAULT at the loop-top prefault when no bytes were written, and partial
-> > progress is returned as a short write.  On the same base kernel with this
-> > patch applied, the 9p reproducer completes 2048 MiB without -EFAULT, with
-> > the invalid-buffer, resident-buffer, fsync and readback controls passing.
-> >
-> > Reported-by: Roman Rus <rus.roman@gmail.com>
-> > Closes: https://lore.kernel.org/regressions/CABJonzZYerAPD02qvdDUh+RJBYeL7ps9M6p+cBRcC_F671auYw@mail.gmail.com/
-> > Fixes: c38f4e96e605 ("netfs: Provide func to copy data to pagecache for buffered write")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
-> > ---
-> >
-> > Roman, could you please test this patch against your original CIFS
-> > reproducer? I reproduced the same failure mode on 9p, but have not yet
-> > confirmed the fix with your CIFS workload.
-> >
-> >  fs/netfs/buffered_write.c | 16 ++++++++++++++--
-> >  1 file changed, 14 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/fs/netfs/buffered_write.c b/fs/netfs/buffered_write.c
-> > index 42ca521fcad3..cab03444b9d5 100644
-> > --- a/fs/netfs/buffered_write.c
-> > +++ b/fs/netfs/buffered_write.c
-> > @@ -368,6 +368,20 @@ ssize_t netfs_perform_write(struct kiocb *iocb, struct iov_iter *iter,
-> >                         break;
-> >
-> >                 cond_resched();
-> > +               continue;
-> > +
-> > +copy_failed:
-> > +               /*
-> > +                * The source pages can be reclaimed after the fault-in above,
-> > +                * e.g. under memory pressure, in which case the atomic copy
-> > +                * above can return zero.  Drop the folio, fault the source back
-> > +                * in on the next iteration and retry instead of returning
-> > +                * -EFAULT.
-> > +                */
-> > +               folio_unlock(folio);
-> > +               if (max_chunk > PAGE_SIZE)
-> > +                       max_chunk /= 2;
-> > +               goto retry;
-> >         } while (iov_iter_count(iter));
-> >
-> >  out:
-> > @@ -384,8 +398,6 @@ ssize_t netfs_perform_write(struct kiocb *iocb, struct iov_iter *iter,
-> >         _leave(" = %zd [%zd]", written, ret);
-> >         return written ? written : ret;
-> >
-> > -copy_failed:
-> > -       ret = -EFAULT;
-> >  error_folio_unlock:
-> >         folio_unlock(folio);
-> >         folio_put(folio);
-> > --
-> > 2.43.0
-> >
+> What it does now:
+>
+> sync_filesystem() writes every inode on a dirty list, calls ->sync_fs()
+> and writes the block device. Only the first step is expensive, because
+> of other people's data. With fsync=3Drelaxed overlayfs does that step onl=
+y
+> for the upper inodes of the overlay inodes on its list, and does the
+> other two steps as they are.
+>
+> Whiteouts and the work directories have no overlay inode, so nobody
+> writes those inodes. That's fine if ->sync_fs() or the block device gets
+> all metadata to disk, which is what relaxed asks of the upper file
+> system.
+
+A behavior that we want to mark as SB_I_SYNCFS_METADATA
+
+>
+> Things I know about:
+>
+>  - ext4 without a journal supports RENAME_WHITEOUT, so it gets relaxed.
+>    It's fine there, its metadata is in the buffers of the block device,
+>    which we write. I tested it like the others.
+
+ext4 is always SB_I_SYNCFS_METADATA
+
+>  - f2fs and ubifs get relaxed as well and I didn't test them. f2fs
+>    writes its dirty inodes in the checkpoint.
+
+so it gets SB_I_SYNCFS_METADATA unless checkpoint=3Ddisabled
+
+> ubifs_sync_fs() doesn't,
+
+so it doesn't get it, and won't be auto relaxed
+
+>    but the only thing overlayfs leaves dirty there on an inode it
+>    doesn't track is the chmod of the work directory to 0 at mount time,
+>    right after creating it with mode 0. fsync=3Don is there for anybody
+>    who needs more.
+>  - A default mount that gets relaxed shows that in /proc/mounts.
+
+I was wondering whether this is going to alarm people.
+Maybe sysadmins don't like to see the word "relaxed" near fsync
+or to learn that the fsync is not "on". If we are going for the official
+sb flag to select what fsync=3Dauto means rather than heuristics,
+then probably /proc/mounts doesn't need to show an option
+that the user did not opt-in for.
+If the user opted-in for relaxed on ubifs or ext2, then yes, it's not
+the default and /proc/mounts will show it.
+...
+or we can call it "fsync=3Dultra" :-D
+
+>  - A tracked overlay inode, its upper inode and the dentry of that can't
+>    be reclaimed while the upper inode is dirty, like a dirty inode of
+>    any file system. After that they stay until a sync or the shrinker
+>    looks. The shrinker only queues a work item that does the looking.
+>    The reference it drops can be the last one to an unlinked upper
+>    inode, and file systems allocate memory under locks that deleting a
+>    file needs.
+
+I think that is already the case with overlayfs and Jan was cracking
+his head over this?
+
+>    Deferred timestamps count as dirty, the work item hands
+>    them to the upper file system.
+>  - When a sync reports an error it marks it as seen in wb_err of the
+>    upper mapping, like an fsync() does. A file that is opened on the
+>    upper inode after that doesn't get it any more.
+>  - syncfs() looks at every inode on the list, also at those that the
+>    upper file system has written by now.
+>  - A file that is open for writing stays on the list, it may be mapped.
+>    That doesn't cover pages pinned through a mapping. A direct read into
+>    one that completes after the last munmap() and close() dirties them
+>    when the inode may have left the list.
+>  - An atime update puts the inode on the list as well.
+>  - A read-only remount of the overlay syncs it, so it now fails once
+>    with the error of writeback that has failed earlier.
+>  - The error reporting has gaps, in all of them syncfs() returns 0 like
+>    it does today. With the upper file system frozen or read-only we
+>    don't look at the inodes, so an error is reported by the next
+>    syncfs() that can. btrfs records an error after it has ended
+>    writeback, which can be after we looked.
+>  - Data that an earlier mount of the same upper directory left behind,
+>    with fsync=3Doff for example, is only written by a syncfs() of a later
+>    mount if that has looked up the file while it was still dirty. Today
+>    it's always written, along with everything else.
+>  - If the origin of a copied up file can't be decoded, like in a user
+>    namespace, a later lookup makes a second overlay inode for the same
+>    upper inode. If the first one is tracked it pins the upper inode
+>    after that was unlinked, until a sync or the shrinker looks.
+>
+
+That's a bug. A fix is in the works.
+https://lore.kernel.org/linux-unionfs/20261214121529.1640-1-rinkairinne2.28=
+@gmail.com/
+
+Thanks,
+Amir.
