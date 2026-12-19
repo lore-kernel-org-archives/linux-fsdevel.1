@@ -1,62 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.89.141.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.59
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797654466;
-	b=kbDzKVnov4SlzM7cgZ8LHx5hOjZ+4DBzbycM0/o/N243f9COgscOq0AcdDFTbULp0qhq
-	 1GWjLWepAjAZaqulPv8ebnkL2WzoORVZbTnVEKgUKNT/VPyrmdajTBF4mRmP3FfdMZHbA
-	 sBxsIqRa0W/eDBJCiCO7D0QkRDhfPYUIyyy+2YgfpOQ7P8p1J+hIQ3NzpclikRBsqvuhl
-	 UYaiUETD+p+Y3IDO4pKPhxfze7E7yyYSPasJXVeFIdqRls63l4IpzD3m/jqJjCaP33xja
-	 YCSsFRqCEijHLjokvXMjlWMxUQud5yuYwgms/CVWRG3+sP1FKbCt1bmyPLfIK8B28rw==
+	t=1797654970;
+	b=RVe01tlB/9OlUGBfcrY59B282xIKrB15U96ls00tp1u9mkxqXlU/Dql5SjL8+KIsqsBZ
+	 7okd86TXOcoIxMnHvjTIp9klYaG7rubdsHCulQ7A1FFqAwTDzP/wRiCVzgY1kRVn8Uc10
+	 4FzFzrQ4qw4U8P6qako7sQ0a9qkOQlUqA1nFnBeJTNdMdXy+cOh6utbsSYbkNEKjFudjh
+	 wTe/bu897X9LXQuV9XWW/jrg7nlPXjwmbQ3tX3cuo2T4q5Vq3ZTJk5ge0JBZbDr7bdKjb
+	 qJsmOpy5WFB0MPMmSnQV3haWYPU2jfxPofJ/gqXClsdObKFJQ793U+9ub99CPvMSihg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797654466;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:Sender;
-	bh=NdCvUV9ct1thT6sVJ+NOGNPgqyR5Gpm3KTP1P7Ny6ic=;
-	b=TTcfzsyPj9klYxZzKCyWy0A68AYTiIbI2PQe3yueBnI8IhPqhm66yOXLfmENVQjrd+PG
-	 pJh9j8SSidLZsWM6lnPJf79KPe7wV1nrPmQAIJ6OeoLRyRE8d4fyCDUYr39sfLccg29k0
-	 xiloqJO7X7lzW9s286g7ejaY/d2G1qeV6TPymqv9Dpw2HoL4Dw9fsayZZ00Sa4LdJBFOb
-	 ieSjMoJbAERkpdPUl73FWqJouco6eojYjIiTsVSL3SkxewBvLVI/Al4qnEl6Ryq+83fXK
-	 kC3JRN/8D1CAH1G0XI2nmW7XW4skxUMk/MT3jxZDd2nDrHu7xLZ5Goa5grblny4QgEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797654970;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YauMlUTfbQIJJEP5ADCjpYMuf70AAogtatsa+VBo56g=;
+	b=w2HIZMWlyihKfQ7y4s1UZDK0dvoA0jDZw5LBLANSZZ7J2ZO16j/A5J4cP6LjZn1bp7gM
+	 VXtCM5FW9h+jpH++QZOkBZwUBVe3SJq8J+zaRndnecBcIhEtJtwNX3R+XLvVpqXAOsrPX
+	 oY7k7memTMcBbVD6+liHBRg8hFcoPjESCwYoBvjS3osw+HyX7dOUegCRMSkz6jSfpXBky
+	 dtp9zVl8STIUklM7iX+um8EuwdraeywfxiuQZ7WY/Xm8SZ+KOoxoev8X+N8Cpm3b5KwBL
+	 plnmc1cow6J6N9GviJBncq8LDO05irfpsJh2NJLf3Mc55aB2tgnv1bPyLld+1HwKQeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zeniv.linux.org.uk;
-	spf=none smtp.mailfrom=ftp.linux.org.uk;
-	dkim=pass header.d=linux.org.uk header.i=@linux.org.uk header.a=rsa-sha256 header.s=zeniv-20220401 header.b=sNYCGsyq;
-	arc=none smtp.remote-ip=62.89.141.173
-Received: from zeniv.linux.org.uk (zeniv.linux.org.uk [62.89.141.173])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rEf3RSlA;
+	arc=none smtp.remote-ip=95.215.58.59
+Received: from mta1.migadu.com (out-59.mta1.migadu.com [95.215.58.59])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A3F606A32D;
-	Sat, 19 Dec 2026 04:27:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34A3F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zeniv.linux.org.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=ftp.linux.org.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33784606A333
+	for <linux-fsdevel@vger.kernel.org>; Sat, 19 Dec 2026 04:36:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33784606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linux.org.uk header.i=@linux.org.uk header.a=rsa-sha256 header.s=zeniv-20220401 header.b=sNYCGsyq
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=linux.org.uk; s=zeniv-20220401; h=Sender:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=NdCvUV9ct1thT6sVJ+NOGNPgqyR5Gpm3KTP1P7Ny6ic=; b=sNYCGsyqHr5TgYVCqfswsEvjxT
-	dZSbpXu9rGxgk3LJy/+za4FTouJqx4omLRDB7xcT7OPbtbvLqSnKzoFRudgoI0uecVeeORKuKNw8W
-	d/LYHBnp90o/Hr89iPLtqHQSVKCZcoOJgbxbWsfgwDUGMfcSkbW+RnIPUkTn1/Y/8p/KxvhsA+cEm
-	D0lrSpUTckLa3azB2TuI+4prBxIt4D7rR84CuSQgTFD4EQm6YD8B4jNLViBJpdUWhPTWa/GdELDIb
-	uJ6qMuU7/3G11I87Jt0uhxwC1nRIJPW3rqXV7VyUIgICy1d4NYbhrYCrIyAdZofFpI+IKsQyr4zsE
-	w8EERNkg==;
-Received: from viro by zeniv.linux.org.uk with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xem2o-00000000Zmb-0VvT;
-	Sat, 19 Dec 2026 04:27:42 +0000
-Date: Sat, 19 Dec 2026 04:27:42 +0000
-From: Al Viro <viro@zeniv.linux.org.uk>
-To: Amir Goldstein <amir73il@gmail.com>
-Cc: imeoer@gmail.com, Miklos Szeredi <miklos@szeredi.hu>,
-	linux-unionfs@vger.kernel.org, fuse-devel@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rEf3RSlA
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=8hWznOgI86bun+2l8heSiplnhw2/5eZmgm5p8IJttME=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797654965; v=1; x=1798259765;
+ b=rEf3RSlAQXg1C+E0XUjKXqYiGpwS61ntNvfrhS1/x3jOp1yfx79qA6+L3f7h+ucN0A2LCh0p
+ bKIyOX+2ADvZ85g9No88ULLHU8bxg3o8esVvFR7sHXOahvP3LpHTxdZxsrdyBAWPnP+Bb/9u3hn
+ H1yWn3o/GCEJ5NnOn4Dun3DI=
+X-Envelope-To: linux-fsdevel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e1de1ef9ee30833b;
+	Sat, 19 Dec 2026 04:36:04 +0000
+X-Mizu-Trace-ID: e1de1ef9ee30833b
+X-Migadu-Flow: FLOW_OUT
+From: Lance Yang <lance.yang@linux.dev>
+To: david@kernel.org
+Cc: ziy@nvidia.com,
+	matthew.brost@intel.com,
+	joshua.hahnjy@gmail.com,
+	byungchul@sk.com,
+	gourry@gourry.net,
+	ying.huang@linux.alibaba.com,
+	apopple@nvidia.com,
+	akpm@linux-foundation.org,
+	balbirs@nvidia.com,
+	yang.yang29@zte.com.cn,
+	xu.xin@linux.dev,
+	ran.xiaokai@zte.com.cn,
+	osalvador@suse.de,
+	djbw@kernel.org,
+	ryabinin.a.a@gmail.com,
+	rppt@kernel.org,
+	peterx@redhat.com,
+	surenb@google.com,
+	chengming.zhou@linux.dev,
+	hughd@google.com,
+	jgg@ziepe.ca,
+	jhubbard@nvidia.com,
+	ssengar@linux.microsoft.com,
+	wei.liu@kernel.org,
+	namjain@linux.microsoft.com,
+	mhklinux@outlook.com,
+	romank@linux.microsoft.com,
+	airlied@redhat.com,
+	kraxel@redhat.com,
+	baolin.wang@linux.alibaba.com,
+	liam@infradead.org,
+	nico.pache@linux.dev,
+	ryan.roberts@arm.com,
+	dev.jain@arm.com,
+	baohua@kernel.org,
+	lance.yang@linux.dev,
+	usama.arif@linux.dev,
+	kas@kernel.org,
+	anshuman.khandual@arm.com,
+	vbabka@kernel.org,
+	mhocko@suse.com,
+	axboe@kernel.dk,
+	dhowells@redhat.com,
+	willy@infradead.org,
+	jack@suse.cz,
+	muchun.song@linux.dev,
+	dave.jiang@intel.com,
+	steven.price@arm.com,
+	rakie.kim@sk.com,
+	mgorman@suse.de,
+	rientjes@google.com,
+	aneesh.kumar@kernel.org,
+	shikemeng@huaweicloud.com,
+	linux-mm@kvack.org,
+	linux-cxl@vger.kernel.org,
+	vivek.kasireddy@intel.com,
+	ljs@kernel.org,
+	richard.weiyang@gmail.com,
+	linux-fsdevel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	sashiko-bot@kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] ovl: do not revalidate disconnected real dentries
-Message-ID: <20261219042742.GB989762@ZenIV>
-References: <20261204-b4-ovl-disconnected-revalidate-v1-1-f9bf277d1a43@gmail.com>
- <CAOQ4uxj=9YRXBSHnRMre8F-RE7y4DzZBRHCNGtwwwo9JwN8Vjg@mail.gmail.com>
+Subject: Re: [PATCH 02/28] mm/migrate_device: split PMD migration entries of all processes
+Date: Sat, 19 Dec 2026 12:35:58 +0800
+Message-ID: <20261219043558.18010-1-lance.yang@linux.dev>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <20261216-fixes_core_4-v1-2-294d43c772ab@kernel.org>
+References: <20261216-fixes_core_4-v1-2-294d43c772ab@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -66,39 +126,63 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAOQ4uxj=9YRXBSHnRMre8F-RE7y4DzZBRHCNGtwwwo9JwN8Vjg@mail.gmail.com>
-Sender: Al Viro <viro@ftp.linux.org.uk>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 12:53:14PM +0100, Amir Goldstein wrote:
-> > +               if (parent == d) {
-> > +                       if (!(flags & LOOKUP_RCU))
-> > +                               dput(parent);
-> > +                       return 1;
-> > +               }
+
+On Wed, Dec 16, 2026 at 09:03:02PM +0100, David Hildenbrand (Arm) wrote:
+[...]
+>+static bool migrate_vma_split_pmd_one(struct folio *folio,
+>+		struct vm_area_struct *vma, unsigned long addr, void *arg)
+>+{
+>+	DEFINE_FOLIO_VMA_WALK(pvmw, folio, vma, addr,
+>+			      PVMW_SYNC | PVMW_MIGRATION);
+>+
+>+	if (page_vma_mapped_walk(&pvmw)) {
+>+		if (!pvmw.pte)
+>+			split_huge_pmd_locked(vma, pvmw.address, pvmw.pmd, false);
+
+Hmm ... I was wondering whether we'd need freeze=true :)
+
+But no, we're already dealing with a PMD migration entry, so we'll get PTE
+migration entries regardless (and we'd end up with an extra put_page()
+otherwise).
+
+Also, aren't we missing MMU notifier invalidations now that we bypass
+__split_huge_pmd()? But I guess we already took care of that when unmapping
+the folio.
+
+Same for TLB flushes. For present PMDs we already flush via
+pmdp_invalidate().
+
+>+		page_vma_mapped_walk_done(&pvmw);
+>+	}
+>+	return true;
+>+}
+>+
+> static int migrate_vma_split_unmapped_folio(struct migrate_vma *migrate,
+>-					    unsigned long idx, unsigned long addr,
+>-					    struct folio *folio)
+>+		unsigned long idx, struct folio *folio)
+> {
+>+	struct rmap_walk_control rwc = {
+>+		.rmap_one = migrate_vma_split_pmd_one,
+>+	};
+> 	unsigned long i;
+> 	unsigned long pfn;
+> 	unsigned long flags;
+> 	int ret = 0;
 > 
-> simpler, before dget_parent()
-> 
->         /* Like the VFS, do not revalidate a root or disconnected dentry */
->         if (IS_ROOT(d))
->             return 1;
+>-	split_huge_pmd_address(migrate->vma, addr, false);
+>+	/* Process all PMD migration entries installed by try_to_migrate(). */
+>+	rmap_walk(folio, &rwc);
 
-Careful - the use of IS_ROOT() is safe here, but it's not immediately obvious.
-It *can* go from true to false right under you; what it can't do is the
-opposite (i.e. if it had been false, it's bloody well going to remain false
-ever after).
+For a moment I thought we'd have to undo the PMD splits on failure. But
+then, remove_migration_ptes() will simply remap the THP using PTEs (which
+is perfectly fine).
 
-I'd suggest adding a comment re apparent racy use, to avoid getting readers
-confused and KCSAN folks overexcited...
+Nothing else jumped out at me,
 
-PS: proof is based upon the following -
-	* all stores to ->d_parent are done either in __d_move() or to a freshly
-allocated dentry with no pointers to it existing outside of our stack frame.
-	* all callers of __d_move() are under rename_lock (exclusive); ancestry
-of all dentries involved is stabilized by that.
-	* stores in __d_move() are downstream of the checks that would flat-out
-oops if they _ever_ ran a risk of setting ->d_parent to dentry itself.  The
-proof that these oopsen really can't occur involves quite a bit more than that -
-call graph of d_move() is not small; said that, for "if IS_ROOT(dentry) is false,
-it will never become true" that's not needed - these BUG_ON() are enough.
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
+
+Cheers, Lance
