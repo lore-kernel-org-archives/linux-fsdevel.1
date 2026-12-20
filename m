@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797761095;
-	b=3NZTjCeDk4ik7uxpQyK1zNMOTVd2FwHuhrPyXUme5VqPA8Q7N/G46C3w/4IKvl3UK5IT
-	 10y4PpBvAIekGbzFoHQEAxI+15I9IUosjEiAUKuOdfvQXtp745UyLPF0ANe6X7ajmnKqT
-	 8vNYOthwWPuv5iuhIaqCLBz6/aIQXeUDTSjQf4/oaP8PacYw7Vh6v4p29mv84pglCDQDl
-	 XhkuFE6uy+PTHf2vlMltMtZFFz20v6qFtsgLIO5G0PwIAYFxO08LEfbmJ12Pu5R7VHBs5
-	 n2Q1CJWWMP5hwexG1jNtzKAgjwnVAspVsHSkCVLPlWKvuSrMPFEIU0aFrQx71PvIYkA==
+	t=1797761102;
+	b=hI9A70eyZpl7/2p5MzPbrWa1NqeMwZc2KTn8nri9qrncfowtCeWjls0SHzyr1d/75k08
+	 2eAXuBLyPziZRBPMXDSt3/lgYCQbI/O73Rb7x3fadj3MI3RAgX6tiwIA+Eb5ed2dSKw5N
+	 ++W12sf67Uc7MJJlWZYNBURzcZLtdcfQaJ4ssZsrJRh/mczwsEHxLCjw3YSE7UQhLdgv0
+	 UokXL+dbU9QhVTY7S5lzchUGJTXjPOTrEzUyU2u4bs6O+AwC4oFh8WnzthOZKVCKzCWXH
+	 k6wGL+Al2Bm2+rR9lrOhPWoCiXi4o4pd9Jd6midn/Hti3CgPBV7ilrZFDxVxI2LFZlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797761095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797761102;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ja4VmhpR1HLn1/Gsk7iN1Rapk1oFfpHhKe02m94Kgi8=;
-	b=U8khbfM8yf5nUITVjq695JDHZSEXhYHxP2TckGNdZTyAHEbOgRvXE1JO4WZRPqg48UMJ
-	 Sbrfg3bvUQQsNrIv2t9d1fa7rOCVKwmLRW1v6u8TIbJRZVHLhwQIaMCYNMIj5CK/sj6+o
-	 a7ci32hbJyVDdN5uF+sF0dctNuds96NaspgxCreHlcgYOTYRmb/sN3H+w0AfTIRYKCDg2
-	 h66xGWAhhhjhfZHABuER9hyp7J8PqSIyetYmapTLQPZvEmyBmrxiw4xv/WzZyTceo6+Kd
-	 +/KSekxfYNssaaqg9+PfZbbZczU9N0NWp+gCRFbjkob66yP4BiEB6phqSK0Iyffedew==
+	bh=+Cr54zP8WkyIRIUd0Z7w4xr9A04mZtdC9bYnE3LkGzY=;
+	b=hLu2RTjy1DZjPOsiCdk49UtdZ71jnkpQT+cuZUfslsI7I4nQj2NERUuCvBCeamwAwkUc
+	 0eZ/ZnL8EweMUX/3nWz7rPclI+/EDDJTzM13QrnIAwkbiEeOEPtn6IygPuwOm9+t/GVpk
+	 OLvu2AyCLaw5vdnr8UCgKfLN9Ghjhu9GPDUDe0wN8aZU2MMCIbY21cfSN4aglz7IUCCro
+	 bfTav5MpH1Yq163L30fTLy57PfcDEvSxX+u1uyDYL36xad/UNy9KkCZ1JWgx8FSz4mHmA
+	 cRuoqOzUfaxlI31h1jHH2L9MepNG5AbSnr8l22Dpq8csuF6YY3wrR+xDCt+0xbsxzAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeMuw0zn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+hWAbFX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25EBA606A334;
-	Sun, 20 Dec 2026 10:04:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C7B6606A337;
+	Sun, 20 Dec 2026 10:05:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeMuw0zn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 642701F000DC;
-	Sun, 20 Dec 2026 10:04:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+hWAbFX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E2E01F000DE;
+	Sun, 20 Dec 2026 10:04:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797761094;
-	bh=ja4VmhpR1HLn1/Gsk7iN1Rapk1oFfpHhKe02m94Kgi8=;
+	s=k20260515; t=1797761102;
+	bh=+Cr54zP8WkyIRIUd0Z7w4xr9A04mZtdC9bYnE3LkGzY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=QeMuw0znVpyRs54xVfof2K6xMZq6F1Z+DUsK18MlFM8hltiwoKaf3VWlQY46NfCdY
-	 wkNDRNHXC8uJ2657jxnKshUqZ7l45vOafQ4el5IHSSwy3MV4bq2fJjUxGBDpR9CnnZ
-	 7k1W13SytfNXmvSrEiyCxrJjWHl+jBNT3cr2C3KwKnm0PYoReplMBIsqUnXjW9SAom
-	 WZhzK2Qs8DaLiQU7DMMKBMD2Wu5q5c+Y0HvwOvY7JQHBc1LRQj85mH4I36zWmU+11w
-	 m4fgCYYsQVEgF+1JDeVQGmYTxqIyGO1NtvunCBbhdB8Jbs4mtUkG7ZGBrerLjdiuDO
-	 4/ghSCZHxCO8g==
+	b=H+hWAbFXT3yQbjGKW1WUoRjAZvEd12YHgfcuDHDxo9aUw8/Es46R4a6US3QaQQjFg
+	 6K518kEaCJ6HZ4tYQZyop6XorYdfJkFVs6CK7FrcmbA3HiAsXtXWocG9G5sgX7um9W
+	 k59Iesy53bXxAwhRZAuhtChQig428IW0vfNnm+/egvow3SW1O/T0UvGqWMkouMHNAd
+	 wph/CYOo/i3J7TTKMXAgFwzBBX0HmI8yIigprZntIGbBsW8+HTs7lfqsoSKM2B/TM8
+	 HA08Opx+vaKetlaChpal6uasQd8djytE4vK7GzEy5zAqwSkXvKTfV3VcgcnNSXGhbd
+	 0T1RlkOQ4C/Gg==
 From: Andreas Hindborg <a.hindborg@kernel.org>
-Date: Sun, 20 Dec 2026 11:04:02 +0100
-Subject: [PATCH v8 1/9] xarray: move xa_zero_to_null() to the header
+Date: Sun, 20 Dec 2026 11:04:03 +0100
+Subject: [PATCH v8 2/9] rust: xarray: add `XArrayState`
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-xarray-entry-send-v8-1-c04255faf9f8@kernel.org>
+Message-Id: <20261220-xarray-entry-send-v8-2-c04255faf9f8@kernel.org>
 References: <20261220-xarray-entry-send-v8-0-c04255faf9f8@kernel.org>
 In-Reply-To: <20261220-xarray-entry-send-v8-0-c04255faf9f8@kernel.org>
 To: Tamir Duberstein <tamird@kernel.org>, 
@@ -81,77 +81,185 @@ Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
  Philipp Stanner <phasta@kernel.org>, 
  Mukesh Kumar Chaurasiya <mkchauras@gmail.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1779; i=a.hindborg@kernel.org;
- h=from:subject:message-id; bh=QDTPspp3KeFkvvX4O7Ngr1/XlQktOarzcQoKp3BmRgw=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrJ6gbcsorn9/ToVnY0i1Z0kQP9jaJiGkWyZ41F
- 3s1RmuTk7aJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayeoGwAKCRD6UCkIqsW9
- 0BdgD/sHT6EwJHc7UBagacK6FobvMv3JS08RO8JFDSD1dAuTnwZKE2QmP4gapt3jp22QbffCIXP
- EqQE0b+36JYVFzIoLMYFqsrqzAue5ezcgdBfCA9Q8s75gj2y3iPFDrJPXRlMuQoJMJzejLzpLpD
- AzEc5lTjLla3/aLR8n50mUggYzVNFomYINWRQwXTlUBCyLHGYQlTqZg0NOfBGMb52Y7zEXh3gDn
- +7qMqzG9a/vM5f4tK5AiNP0jFixjnlgwAd+xgtujVVQ6vuSFK3LA39R28qffo0zVheB9ZaOGzQr
- JQ6OLsQGHWMaFRN5M9zbQcdEkVLevYk6EAy0J4ATfk5IszSV6ys7Onm1dhwk3oJRiO2YVekPXNd
- 7tXjrOn0MKBjb5KKFhzUBd8yArXVtC7tpRWK3PfnWwW2cxAR9DKgEtReGOMBysvUyLfkxdvObTQ
- e8guJPXDpW0vfnxa3ODvPE20K99LT8FF3c05KAF1ltPHaYJJ896buUvAfgF3hp17FE5+aCFGyBx
- LaUttgurOHbg7JsZueSBin06Ihw4LTbAlXyjza+jy/q7SOxT3Uo2wHv5qes7Lqbd3pNZgkXaixb
- +IqjQ3rvMi1hW0B6sRq5JdVQRz9xYyUYPuwucy7usZDQigtKdpGLVkcwRjL7EMpXOHX0IamgWtc
- BsBLKvxS6EdMQsg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6414; i=a.hindborg@kernel.org;
+ h=from:subject:message-id; bh=xyyHjYwcfcA8LpvwLgb4IJxckHD0YxlRzdRLrScrrwY=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrJ6gcAntO+nV3vCDlGYV7RsdjAoqC90DA98hOV
+ NOlLy2e11qJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayeoHAAKCRD6UCkIqsW9
+ 0BHqD/4mLmANUsuVSb419I73iadoI6WGBPTCDR1gMvY+4ei/Iv/ip4BV7Pkm4A9thFq8+0kZ+l7
+ vM6XkviulHN/QUZEk2bqi3XWcRKr47rTu0uyqZlrMZrzrjiX9C6UpbMGvS8UkXHCk5Ml0YUrpPu
+ MDyysPDuw9MmAjEhPX3UlbThpVsPZP6GsR+mgGC3MzMtyog7J1rM3tyYMN4O3MzSkZJ4GCypkd0
+ 9K/sxvOv2qwVgQu47LzUq9XLeQ1WuidoF7np7bLT6FDdBGRX3ynC1YaoinNGmhhW13gWjf7Ji8u
+ ltq1i6/jM6jqKJAo491a7gI/o54jDMPTFKKqTtNXRiCRaWs+gwtfBK0Drzu8FOV9KPrgzFqK0W3
+ urhqFzWMf9Wc1nEuZK4RLqBkEDTBWVP/S0gar3esuxcqUONW/aGn/m5gY0uyUUGHzXV7YcSZodq
+ /3R2E20v3Kriq4+fYGYYrPfFx9+nfkGgFT8Y5PBsreER2nCACvbd41BN8EqvfFNRcoEzWExbyhp
+ 2aVJJSJI4asFZv/1hWoc5+Kztmgukp/p8ihpljbsWWOXaDwfJevFmnFeuCR6eNZ10ASxKcsCGHm
+ L3NmTJcpEAjf3Dcrhg3PMdDC/xNYAOaXyVpf1i70TkOg8rMc9qIEMLlnmpLuuuv63RNu6I5YlYw
+ clv9KfsH0L8kdwA==
 X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
  fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-The function xa_zero_to_null() is a static inline function in
-lib/xarray.c, where commit 74e2712b14e3 ("xarray: extract
-xa_zero_to_null") added it. Upcoming Rust XArray changes need to call it
-from a Rust helper function. Move it to include/linux/xarray.h and add a
-kernel-doc comment.
+Add `XArrayState` as internal state for XArray iteration and entry
+operations. This struct wraps the C `xa_state` structure and holds a
+reference to a `Guard` to ensure exclusive access to the XArray for the
+lifetime of the state object. `XArrayState` is generic over the guard
+borrow through a `Deref` bound, so it can hold either a shared or a
+mutable reference to the guard.
 
-No functional change.
+Use the new state in `Guard::load` by replacing the call to `xa_load`
+with `xas_load`. The `xa_load` function takes the RCU lock internally,
+which we do not need, since the `Guard` already holds an exclusive lock
+on the `XArray`. The `xas_load` function operates on `xa_state` and
+assumes the required locks are already held.
 
-Suggested-by: Tamir Duberstein <tamird@kernel.org>
-Reviewed-by: Philipp Stanner <phasta@kernel.org>
+Unlike `xa_load`, `xas_load` does not filter out internal entries.
+Arrays created with `AllocKind::Alloc1` store `XA_ZERO_ENTRY` at index
+0 when they are expanded from empty, so convert zero entries to `NULL`
+like the C normal API does, exposing the `xa_zero_to_null` helper for
+this purpose.
+
+The `XAS_RESTART` constant is also exposed through the bindings helper
+to properly initialize the `xa_node` field.
+
+The `guard` field of `XArrayState` is not read until a later patch
+adds `into_guard`, so it is annotated with `#[expect(dead_code)]`
+until then.
+
 Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 ---
- include/linux/xarray.h | 11 +++++++++++
- lib/xarray.c           |  5 -----
- 2 files changed, 11 insertions(+), 5 deletions(-)
+ rust/bindings/bindings_helper.h |  7 ++++
+ rust/helpers/xarray.c           |  5 +++
+ rust/kernel/xarray.rs           | 73 ++++++++++++++++++++++++++++++++++++++---
+ 3 files changed, 80 insertions(+), 5 deletions(-)
 
-diff --git a/include/linux/xarray.h b/include/linux/xarray.h
-index be850174e802..a4b53bd4fc13 100644
---- a/include/linux/xarray.h
-+++ b/include/linux/xarray.h
-@@ -191,6 +191,17 @@ static inline bool xa_is_zero(const void *entry)
- 	return unlikely(entry == XA_ZERO_ENTRY);
+diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
+index 3791af0aadc7..517c5872ad25 100644
+--- a/rust/bindings/bindings_helper.h
++++ b/rust/bindings/bindings_helper.h
+@@ -130,6 +130,13 @@ const xa_mark_t RUST_CONST_HELPER_XA_PRESENT = XA_PRESENT;
+ 
+ const gfp_t RUST_CONST_HELPER_XA_FLAGS_ALLOC = XA_FLAGS_ALLOC;
+ const gfp_t RUST_CONST_HELPER_XA_FLAGS_ALLOC1 = XA_FLAGS_ALLOC1;
++/*
++ * `XAS_RESTART` is `((struct xa_node *)3UL)` -- a sentinel pointer value, not
++ * an address. Cast to `size_t` so bindgen emits a plain `usize` constant; for
++ * pointer-typed macro values bindgen otherwise generates a `pub static mut`,
++ * see https://github.com/rust-lang/rust-bindgen/issues/3347.
++ */
++const size_t RUST_CONST_HELPER_XAS_RESTART = (size_t)XAS_RESTART;
+ 
+ const vm_flags_t RUST_CONST_HELPER_VM_MERGEABLE = VM_MERGEABLE;
+ const vm_flags_t RUST_CONST_HELPER_VM_READ = VM_READ;
+diff --git a/rust/helpers/xarray.c b/rust/helpers/xarray.c
+index f6cc05b26cc0..473d7bd47a74 100644
+--- a/rust/helpers/xarray.c
++++ b/rust/helpers/xarray.c
+@@ -39,3 +39,8 @@ __rust_helper void rust_helper_xa_unlock(struct xarray *xa)
+ {
+ 	return xa_unlock(xa);
+ }
++
++__rust_helper void *rust_helper_xa_zero_to_null(void *entry)
++{
++	return xa_zero_to_null(entry);
++}
+diff --git a/rust/kernel/xarray.rs b/rust/kernel/xarray.rs
+index 473aa28ff167..1db3ed3d2fc3 100644
+--- a/rust/kernel/xarray.rs
++++ b/rust/kernel/xarray.rs
+@@ -8,7 +8,10 @@
+     iter,
+     marker::PhantomData,
+     pin::Pin,
+-    ptr::NonNull, //
++    ptr::{
++        null_mut,
++        NonNull, //
++    },
+ };
+ use kernel::{
+     alloc,
+@@ -237,10 +240,8 @@ fn load<F, U>(&self, index: usize, f: F) -> Option<U>
+     where
+         F: FnOnce(NonNull<c_void>) -> U,
+     {
+-        // SAFETY: `self.xa.xa` is always valid by the type invariant.
+-        let ptr = unsafe { bindings::xa_load(self.xa.xa.get(), index) };
+-        let ptr = NonNull::new(ptr.cast())?;
+-        Some(f(ptr))
++        let mut state = XArrayState::new(self, index);
++        Some(f(state.load()?))
+     }
+ 
+     /// Provides a reference to the element at the given index.
+@@ -323,6 +324,68 @@ pub fn store(
+     }
  }
  
-+/**
-+ * xa_zero_to_null() - Convert an internal zero entry into a NULL pointer.
-+ * @entry: XArray entry.
-+ *
-+ * Return: %NULL if @entry is a zero entry, @entry otherwise.
-+ */
-+static inline void *xa_zero_to_null(void *entry)
-+{
-+	return xa_is_zero(entry) ? NULL : entry;
++/// Internal state for XArray iteration and entry operations.
++///
++/// `R` is the borrow held on the guard: either `&Guard` for read-only callers
++/// or `&mut Guard` for callers that modify the array.
++///
++/// # Invariants
++///
++/// - `state` is always a valid `bindings::xa_state`.
++/// - `state.xa` aliases the xarray reachable through `guard`.
++pub(crate) struct XArrayState<R> {
++    // The borrow is held to guarantee exclusive access to the array. Nothing
++    // reads it yet, so silence the dead code warning.
++    #[expect(dead_code)]
++    guard: R,
++    state: bindings::xa_state,
 +}
 +
- /**
-  * xa_is_err() - Report whether an XArray operation returned an error
-  * @entry: Result from calling an XArray function
-diff --git a/lib/xarray.c b/lib/xarray.c
-index bfe7bef80f34..cb6e961b4e99 100644
---- a/lib/xarray.c
-+++ b/lib/xarray.c
-@@ -437,11 +437,6 @@ static unsigned long max_index(void *entry)
- 	return (XA_CHUNK_SIZE << xa_to_node(entry)->shift) - 1;
- }
++impl<'a, R, T> XArrayState<R>
++where
++    T: ForeignOwnable + 'a,
++    R: core::ops::Deref<Target = Guard<'a, T>>,
++{
++    #[inline]
++    fn new(guard: R, index: usize) -> Self {
++        let xa_ptr = guard.xa.xa.get();
++        // INVARIANT: `state` is initialized to a valid `xa_state` whose `xa` field aliases the
++        // xarray reachable through `guard`.
++        Self {
++            guard,
++            state: bindings::xa_state {
++                xa: xa_ptr,
++                xa_index: index,
++                xa_shift: 0,
++                xa_sibs: 0,
++                xa_offset: 0,
++                xa_pad: 0,
++                xa_node: bindings::XAS_RESTART as *mut bindings::xa_node,
++                xa_alloc: null_mut(),
++                xa_update: None,
++                xa_lru: null_mut(),
++            },
++        }
++    }
++
++    #[inline]
++    fn load(&mut self) -> Option<NonNull<c_void>> {
++        // SAFETY: `self.state` is a valid `xa_state` by the type invariant. By the same
++        // invariant, `self.state.xa` aliases the xarray reachable through `self.guard`, whose
++        // lock we hold.
++        let ptr = unsafe { bindings::xas_load(&raw mut self.state) };
++
++        // Unlike the normal API, `xas_load` does not filter out internal entries. Arrays
++        // created with [`AllocKind::Alloc1`] store `XA_ZERO_ENTRY` at index 0 when they are
++        // expanded from empty, so convert zero entries to `NULL` like `xa_load` does. Retry
++        // entries cannot be observed here because they require concurrent modification of the
++        // array, and we hold the lock.
++        //
++        // SAFETY: `xa_zero_to_null` only inspects the value of `ptr`.
++        NonNull::new(unsafe { bindings::xa_zero_to_null(ptr) }.cast())
++    }
++}
++
+ // SAFETY: `XArray<T>` has no shared mutable state so it is `Send` iff `T` is `Send`.
+ unsafe impl<T: ForeignOwnable + Send> Send for XArray<T> {}
  
--static inline void *xa_zero_to_null(void *entry)
--{
--	return xa_is_zero(entry) ? NULL : entry;
--}
--
- static void xas_shrink(struct xa_state *xas)
- {
- 	struct xarray *xa = xas->xa;
 
 -- 
 2.54.0
