@@ -1,93 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797792865;
-	b=PNaL8SCtVXjQCLPkE/jo8QQsIF9LaxbJdnTIuJyx3Nr6Y0JuHglS3VFLgkDoZye1zmQn
-	 DMRL04HfHo0YmK1+pCriV4qtHbU2xoJbhgWtPvbkiQylke8wiQscO1pm5tEPm40+dVAze
-	 btQRLyNXKutKLTo6LxJkoeJkwA5j9L9rEJEvM07MHQyAhXZTZY9d1idJxoLvAp3kFdeBc
-	 7g8ZUwdnJBeV6pchRGktbCy/FvWrRyoqASKKyuy1Pc/yjvncc4kAw8nXLsQz3vpBXzMUL
-	 KdpEk3SZG47mmT1fWkeKyuJmsccsEA9Rg4Xurf75RzJCndWA6ArZtUxgieziIJzB9zA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797792865;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797795987;
+	b=gRrGr/99YFfphMPoDvx8k/HaEUGnIM32ivib1yEnqpv2VYI78B2hyDZTyV99F2303spG
+	 MB7z9BNZaco5qUTJ5VpqkoLW/CwJKaUSzD4udOeK6vZmxy2faS+no51Eofl6FtWLTkAzp
+	 vR8Txf3VcQwZkKFm8x84u03Nkfxr6SHyrFfSVeMHrsc/RTVOmEG2JqhiovXTPpXBggeEi
+	 r6Md4HNVEs0l1/dyvBvWaJIflzi7twiv9+nHN0SgNWTtyFiiMdZYQvtk86JLEJsdp0AXc
+	 yHV42iVeFaO8qCdcwf3FtsrSpZ8kRoXFoc5EjmgDfNeVaGGvUyiWdQS2lw/zJOQei6g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797795987;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=1SBQgqVjDgc3JF1VfsIGsBsM37/AvV3VKls60n+M38E=;
-	b=uLxAy6MjA24MobXlqNv9O1Ur4g4IfPPQJDKimFtjPsukOq7lFJs3KQNJO0uXLpdpdzHp
-	 i1HnCJI6j2gsHd3RYe/OzeC297GHnCKwX+HXE8ksz/HW+UYh7LemyRR3Zn3U/BMwe6GdN
-	 6n48wzTLQfw0R/UY25EQbNTZO/l0J/xXErpWPAQ4yyjPgU78Xb5MDICuLSmFLRh8TlIUj
-	 iKkvmcLMTsnXHaiQ/u5BZbqQx6zs+5xG4fe4J6/06vSOVMo3YAID53ALeIclz8DkxGP6M
-	 P5XfKz2g+KvQ/P+ghj3ZnFHnndIvxzaugZwu4GQgksvKb+5PYzrqhDkGcFelhAEx6uw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=8gT+j4yifVCBF0JbwyhNCyOZOsKxpZ0mR98g9uYZ43M=;
+	b=5r5Vu4aKIxOwGol6yGVXZeS3u3gyC4G+2bvv8B5gzVd7sQs87RGycNtmFCDG4nnTwE1M
+	 1wIXXkL0HvwS8k9HNY5tA0v/yjfSoYgKOcri0u+tUS17UtoLDH6dwCes0++LqHFWXaYje
+	 15xbpWtS8MF7QOEzhok2aPuU9bzU95/lxlMapMT95SjmOXt6khTnToOauV9M3EnaHJF1w
+	 WczsjJPG+JZ7a/QCsSlgqBXFNr8lCal3C5QA38hRwAzcqmS3B9O7zjfsl7SeqPI/yNsYr
+	 XVIvc9QXDDqXpzHcpA/WqMPIifSbotjwiPD6gNnPc0KzjbbwaMV6TEYUMAMwy1Lna+A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hL6/OxeA";
-	arc=none smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="LcNn7D/K";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3694E606A31A
-	for <linux-fsdevel@vger.kernel.org>; Sun, 20 Dec 2026 18:54:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3694E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A014F606A31A
+	for <linux-fsdevel@vger.kernel.org>; Sun, 20 Dec 2026 19:46:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A014F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hL6/OxeA
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-86473d9d91eso1600480a34.3
-        for <linux-fsdevel@vger.kernel.org>; Sun, 20 Dec 2026 10:54:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LcNn7D/K
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386bd881d39so7615382eec.1
+        for <linux-fsdevel@vger.kernel.org>; Sun, 20 Dec 2026 11:46:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797795986; cv=none;
+        d=google.com; s=arc-20260327;
+        b=c5Cpdjb9sYBXQUGgNa3wafjgG5kE8CKnFaEHyWVd4fREt9jpSXwf4Kk3K0ZBUh495g
+         N8DnKzRIFstK8RkhnNRQtjjTeoiv6Idy4/miGGTn7sWrohRHjzMaL8pAD9mKaV87zONQ
+         PVrJgdxvk48Lv6tCgJFgKUrS1MGn5FtosuoPY2G8pmov2AR/ZSkZQLe/IPDtLOuzWQ9o
+         ZkEsFUgHvHS9FNeXl5eBZdb9GjVRTX4N7wzdALOoNbAeJAYBB3yUKi5pMiqvDVzfA5/4
+         V3o8yF5FcLOyhry7J9/mpSCoLQSDlAbRiRS9LBbwGWRSn+mD1hBSyDQEphUbI+vwfVCO
+         jK0A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=8gT+j4yifVCBF0JbwyhNCyOZOsKxpZ0mR98g9uYZ43M=;
+        fh=PB/Cqfd7rEHjS8PKwY8H201+W6h7CwWuELHDErE1bVA=;
+        b=mAzVoEL4Nu2Bl7SYuuTCba4zvqGM3hiM0lX9LIpF4XJMn8akLfd0cZJ/0ZrH1/Q3nO
+         ejIYKjSxQEUVvs7dWAcQSW7jHGXRtWbvhbXg1HswTq9ETfztOlDkY9vBW7pqeqSJ4are
+         3JyYTxjK80/4ilTQAXQ7Gv93/3gi3oj8JwrZzPat0oVN4vvodTN/W941RCugMiMKxK/i
+         dt7KeXQyQBZMNW08t6HOQwShVM2TepWa8i0dAvojJRqHhKbN93/CqbnXPmu0qJFA4WOv
+         ICmDIKihaAJCbt0YtKG7Vixy78OOoGK/P0IVTww7dBLW6+LRqsU5ii4hecpwAq+h3Ttk
+         +4QQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797792863; x=1798397663; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1SBQgqVjDgc3JF1VfsIGsBsM37/AvV3VKls60n+M38E=;
-        b=hL6/OxeAUUWUeNAz7HwmuosSZOJPhwGc5TFscTCH8RbUURkBVGZS1z2wH5VP6Pzxni
-         A02C7+u3FZqeDbV6UsTjcFk2dIj1nfvHI1qj6B8CafNX/CZ+Pj9jk7ZOzd7496B82Am2
-         N/D3lqJKTOryL2fdoXubJML8gtLBUEn9spNhV3Tmf7WIe7AQ8gHbw2pmxPU7uXBFMpqs
-         GbXBDptWEJfuDeyftfBgupAe6dS7PRWXToYhOdS6PJhKCkrYz5XtbvXUw6iSZkmAWVwC
-         EvSKQ2Tb3BeGeB9m7S5mV1JAvO01iQnN2vIO75bI1qKs3Q2WtehFFm1MahfWl7Zs7UxT
-         K/+g==
+        d=gmail.com; s=20260707; t=1797795986; x=1798400786; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8gT+j4yifVCBF0JbwyhNCyOZOsKxpZ0mR98g9uYZ43M=;
+        b=LcNn7D/KlnQhfZfH1hvP3aOzkdPpF6+67k6ybDX9Y8rF4xGMZpWeb5RzW1FsibV7Pc
+         xA6YsKApjBplB2WIQ/a3VYjdxV2wSkJvIwQW0gjPp1tJvyNL73q0mBAUYLnRLf4RGBdw
+         gwazGXiT5Wav/arbokmdnkAD2G5dB/g8czQSmkL4DhyOTZ5u6gGYmfogvCK6nY+eXJx+
+         TyhDQ3rBK7c5T/XJu9yn3Vg4AGRCg4YMnRQnejokF+p9Hyu4Cwi9BVz6Z9IzCUuzSyTp
+         jNUYBrzW6eeYEd3Ll8uYr4l0UkD+2KZ+mEiPk0JPKbuo8ASDbw/ajqDKBsO07SLzp1ZT
+         pKnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797792863; x=1798397663;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1SBQgqVjDgc3JF1VfsIGsBsM37/AvV3VKls60n+M38E=;
-        b=ltWtJCvRKZzrMvEizxtNbMqkbIVUV0lICX6uTuI1tglIthxHfvc0YMtXs3gBwV3WVW
-         /jvDQmgIJIdWmpvkKcD7o3+MLoWwqQyA65JP5pF4m0yiYH0SEwOJ4aHFEBnRY46BTOtc
-         g+r77ObAygxkShxAlpHrQrbqmqwN6fBybl2/0WhzDoZxkuBb16VwiWwQHQLqDeO/IYMe
-         7g2LeFuYt9nuofErx0mub53SYime3deTcEShy44NP+NETxnAKr8SD9e9F60r7zKnE9uL
-         N2e9jP0gvunZQLySrIIz6NcpPFVjFFHPwmtqJnakH90sYcsBr08PkLhP6vdnfhZ2dj+T
-         usDA==
-X-Gm-Message-State: AB4q+uHDULT78LWHlJk6t7VDESAnLe7kpouuxoo+Kgtp+uJRdt0t0/CC
-	+Cd7g4lKAn0GGM9G4vxkTN7ykswxAWzHmUO3CV2qFxOeCX5C87rusf2n
-X-Gm-Gg: AZFdTZcqR6mplXOV/cGwSCXx7YSxgZV6cVubAHCZrAEGtLyCfw03LjBbMNCbr9EZefA
-	688c8UfLJtg1eAnAdkM1EQfUK9bzN9kXzJTENMr4YI0ATf8iZCY8i5b6OHmkI5yUHyoRmC6VVQz
-	/G+WwwpyVnELZfGeKC/hkCUCc1XnDUpWsdCKwhZZAtcbfECMMNwHtkAzMMeKYWgDS5c9j4/ix0u
-	cjasUOs6M0l5A5Dz2gBzLWxF7754T7nG4TRU8cVPgI2bVSKr4OY1MXVvC90qM+V/xAG+CaN5JFS
-	K3g++p9dyGjIlCVUP3cnKCj2NGQeTo+gFIV/iLMYmn7uNXsBi9LmZmNpp3CqxyonHriIg4HrWF/
-	Cxir9yqTf56BWcEL7/nA8ISHTu3pwdIkfdiRjBumlsrWDG7C+cNKeT/gm1Inc4wS/Xn9D4W+O60
-	iLJQOGnfwwX1nMBT3pwRdOXm/rUMWXjEZ3AP9fMicgyW+cG9N2frx7PBYmz7a+bP1yk+5ujT/q+
-	NZiB2TKwJFRxyY2RDJE58MDoX2HkD061Ok72nUGbwQLrwgIGLfquziULyu+ATzxklBCrDlsCI2X
-	3YA3f9DdIFyw0bG4Yn8bKQvMwpQ5E0RxoPXf+FqMuBGVhdeie7XI5EhVYQ/YMah4+JHz9qt/Ox/
-	4AQCbgZyTYiGnv0daOmJEDsgmQzrEKXg3fOz3WS8=
-X-Received: by 2002:a05:6830:82ee:b0:7fa:ab72:9e04 with SMTP id 46e09a7af769-8664e8cc05fmr3271897a34.28.1797792863118;
-        Sun, 20 Dec 2026 10:54:23 -0800 (PST)
-Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86659ba63fbsm3165158a34.15.2026.12.20.10.54.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 10:54:22 -0800 (PST)
-From: Luyao Bai <bailuyao1997@gmail.com>
-To: David Sterba <dsterba@suse.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Marco Crivellari <marco.crivellari@suse.com>,
-	Eric Sandeen <sandeen@sandeen.net>
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] affs: reject a reserved block count above INT_MAX
-Date: Sun, 20 Dec 2026 18:54:19 +0000
-Message-ID: <20261220185419.3912574-1-bailuyao1997@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1797795986; x=1798400786;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=8gT+j4yifVCBF0JbwyhNCyOZOsKxpZ0mR98g9uYZ43M=;
+        b=JvF+7dVb2k8/e6Qq2l9vb5uhh1/iJcrHVTmOkp2/D/OzCOaKJEwlwT3A4KaMdWqqQs
+         YjaQEGephDwlnjuspYlVHeKclOppIlgflMjLAV3wQxOhhezSh3d5sOPOL26LYtP6nYcX
+         bvXE1orev6rUvSfOTD9Y3q/9025sGzdzOATPAR2pr59p9OSaNFtNwVT7Bf7kqCTG0PTi
+         ZNDW6FXiXrWiACJa/jqJapmldowSpqw31JCYw+3DbHNTSzNBcMLGEeCjhwkc8BPKCrUl
+         ACh5txoMCnwJvPRrXlgrxvNY2PU6PF0IDsQ+T1V/1JZd6pA35oCRm971paIm77WXB02B
+         JT7w==
+X-Gm-Message-State: AB4q+uH2mTkqTLjzcXHVimSueZX1G1Hvmhn5B68EUFgPM0aFQFoTMWQu
+	9NJxmqwk05J0m0lXjS153s0mVvKffijJZMDf/LWOr8m4lAOa6heJBObc3EteI5I/wuio/UDYoXn
+	vq4V1p4zXR3fCqiSi4GHHW+KPcdGg+gwczjC/
+X-Gm-Gg: AZFdTZdJxyTAsQRyGcBiLvaN5uwzdOFJ6MRF4S6e+EsJglUx5noq/dDqVAunrXjsZ2I
+	lxlQOFjeDPu4DLfptN9foIvUs3NTaTszezb8mCE/8/fMXqPq7XeuiBBFJTF3vb57D3gmIwz+KZV
+	SCgtVVaxXalXBe8xli9PD+naIr4Uypvls6BzDKogoS/uBpBCJb9fp5BzeCHX6vjXMCbb+Z6eqq3
+	b50mMwsdNlW5n7dcMCLu1Qyj7OV75VhyiPq6MLcgQifHae/EdTDrRzMVGJVLB7VcWnaXlt1hz3Z
+	gtQ3TxN0w1e0UZwNkdmWlfxO21ngoOkac/leKFDhDkX1a4El0Do/AFjMVJwc+05psL80AJc+dYu
+	/RhZWudYSpL4KTzb8Ah9k53UfEJaATjeeHL4XMDOEfpNBHS12+G7bWK0DzqlQMBee+yfkhH1xcg
+	crcAx+ye6lVurDWewP3bbJF2VCF0Kje2dE82SEN2erSGq5MvdODUcReukrfMhwwsVYwN6+H6cYg
+	ddWZwxOLaJnJQBtXiexkxRUt374k59rQoWEFmHMzftZdCJTM8QnyFkiC56tz4Q5mOaJwF+0
+X-Received: by 2002:a05:7300:220b:b0:386:bb1a:bd09 with SMTP id
+ 5a478bee46e88-38a9cf769fcmr7411386eec.12.1797795985604; Sun, 20 Dec 2026
+ 11:46:25 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -97,86 +101,146 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Victor Probio Lopes <victor.probio@gmail.com>
+Date: Sun, 20 Dec 2026 16:45:48 -0300
+X-Gm-Features: Aa3M54q3-wir4rsqh3ZVuXn0wdoeJ-cC20eehgSUGv6nKMIIJIWymAciFai6aRA
+Message-ID: <CAJMVJtSLXcMaejzfGxAgm3FftJxwMXi7sN1-QY3mm-ux9RJ5EQ@mail.gmail.com>
+Subject: [BUG] ntfs: RW mount stalls for minutes in ntfs_empty_logfile() after
+ Windows use (7.3.x)
+To: linux-fsdevel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The "reserved" mount option is parsed as a u32 but stored in the signed
-int sbi->s_reserved. A value of 2^31 or more becomes negative there.
+Hello,
 
-affs_validblock() then accepts every block below the partition size,
-so a root block given with root= is still accepted, and in
-affs_init_bitmap() the subtraction s_partition_size - s_reserved wraps.
-On a device of close to 2^31 blocks, s_bmap_count comes out as 0.
-kzalloc(0) returns ZERO_SIZE_PTR, the bitmap loop is skipped, bh stays
-NULL, and the code after the loop reads and writes through bh->b_data:
-a NULL pointer dereference on a read-write mount or a remount to
-read-write.
+I have a dual-boot set-up, with one NVMe drive with CachyOS (btrfs)
+and another with two NTFS partitions, one for Windows and another
+meant for shared data between both OSes.
 
-With 0 <= reserved < partition size, which a valid root block
-guarantees, s_bmap_count is at least 1. Reject reserved values that do
-not fit in an int when the option is parsed, the same way an invalid
-"bs" value is rejected.
+I've been using the new in-kernel ntfs driver (the 7.1 rewrite, fs
+type "ntfs", NOT ntfs3), but right now I'm having a problem where it
+stalls for minutes on a read-write mount of an NTFS data volume that
+Windows has just used. The mount task sits in D state in
+ntfs_empty_logfile() -> ntfs_bdev_write() ->
+ntfs_read_metadata_folio() -> folio_wait_bit_common(), while the
+device is mostly idle. A clean Linux->Linux reboot is instant (it only
+happens after Windows touches the volume). I found a weird workaround
+to make it disappear by pre-filling $LogFile with 0xFF from userspace,
+which drops the mount from ~11 minutes (this was after shrinking it to
+8 MB in Windows, it used to be 64 MB but I didn't measure the time it
+took to mount that) to 34 ms.
 
-This was found with an experimental script that looks for a pointer that
-is only set inside a loop and is used after the loop without a check. We
-wrote it for a research project that turns review feedback on earlier
-kernel patches into search rules. The hit was then checked by an AI code
-review agent, and I confirmed it by reading the code.
+Apparently ntfs_empty_logfile() seems to fill the whole journal
+cluster-by-cluster via ntfs_bdev_write(), which does read-modify-write
+through the bdev page cache (ntfs_read_metadata_folio()), with
+page_cache_sync_readahead() per run and only a single
+filemap_write_and_wait_range() for the first cluster. The rest is left
+to background writeback. The task blocks in folio_wait_bit_common() on
+folio state while the device is idle, hence high iowait with no
+dispatched I/O. After the driver's own clean unmount the journal is
+left 0xFF so the next mount skips this path. Windows repopulates it so
+the path runs again. A hard reset mid-empty invalidates the restart
+pages, which is why the next mount skips the path or falls back to
+read-only.
 
-Reproduced in a QEMU guest on v7.4-rc7-58-gdb76e4b3b62c, on a virtio
-disk of 2^31 - 1 sectors (a sparse file) with a hand-written boot block
-and a root block at block 880:
+Could the journal-emptying path use direct/large I/O (as
+ntfs_bdev_read() does with bios) instead of dirtying the whole journal
+through the bdev page cache, or could the folio wait be fixed? I would
+be willing to provide full logs, the runlist decoder I used, or to
+test patches on this hardware.
 
-  mount -t affs -o reserved=2147483648,root=880 /dev/vda /mnt
+Below I have some other details.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000028
-  RIP: 0010:affs_init_bitmap+0x28a/0x370 [affs]
-  Call Trace:
-   affs_fill_super+0x45f/0x6c0 [affs]
+Environment:
 
-With this patch the same mount fails with -EINVAL and "affs: Invalid
-number of reserved blocks". A read-only mount without the option and a
-mount with reserved=2147483647 behave the same with and without the
-patch: the first one mounts, the second one finds no valid root block.
-The remount case was not tested.
+- OS: CachyOS x86_64 (Arch-based);
+- Kernel: Linux 7.3.9-1-cachyos;
+- CPU: Intel(R) Core(TM) i7-14700HX (16+12) @ 5.50 GHz
+- Lenovo LOQ 15IRX9 laptop, two NVMe SSDs (both DRAM-less, 64 MiB HMB;
+"platform quirk: setting simple suspend"):
+  - nvme0n1: Windows + shared NTFS data (p1..p6)
+  - nvme1n1: CachyOS (btrfs)
+- Affected volume: nvme0n1p6, NTFS 3.1, cluster size 4096, UUID
+D634751B34750033.
+  - Windows C: is nvme0n1p4 (mounted ro, unaffected).
+- $LogFile (MFT inode 2): 67108864 bytes (64 MB), single extent, LCN 767190,
+  - 16384 clusters, initialized_size 67108864.
+- Windows 11, hibernation disabled (powercfg /h off), Fast Startup
+off, full shutdowns confirmed (powercfg /a: hibernate unavailable).
+- Mount command:  mount -i -t ntfs -o
+rw,uid=1000,gid=1000,windows_names,nocase,noatime,umask=000
+UUID=D634751B34750033 /mnt/data
 
-Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
-warnings.
+Reproduction steps:
 
-Fixes: de25e36d83fc ("affs: convert affs to use the new mount api")
-Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
----
- fs/affs/super.c | 4 ++++
- 1 file changed, 4 insertions(+)
+1. Boot Windows, write to the NTFS data volume, full shutdown.
+2. Boot Linux, mount the volume read-write with -t ntfs.
+3. The mount stalls for minutes and the whole session becomes
+I/O-starved (both NTFS volumes are on nvme0n1). Ctrl+C has no effect
+(D state).
+4. It eventually completes, or after a hard reset mounts (often
+read-only, inconsistent).
+5. After getting the drive to mount at least once, Linux->Linux
+reboots are instant until Windows is used again.
 
-The fix and this changelog were drafted with an AI coding assistant and
-checked by a separate AI review pass; I reviewed the analysis and the
-change before sending.
+Evidence and investigation:
 
-The test program used for the reproduction above is not part of this
-patch; I can send it if that is useful.
+/proc/<mount-pid>/stack (identical via SysRq-w):
+> [<0>] folio_wait_bit_common+0x1a6/0x320
+> [<0>] ntfs_read_metadata_folio+0xf2/0x150 [ntfs]
+> [<0>] ntfs_bdev_write+0x61/0x1e0 [ntfs]
+> [<0>] ntfs_empty_logfile+0x2d0/0x420 [ntfs]
+> [<0>] ntfs_fill_super+0x1d59/0x2200 [ntfs]
+> [<0>] get_tree_bdev_flags+0x132/0x1b0
+> [<0>] vfs_get_tree+0x28/0xd0
+> [<0>] __se_sys_fsconfig+0x4da/0x5b0
+> [<0>] do_syscall_64+0x93/0x390
+> [<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
 
-The Fixes tag names the mount API conversion because the u32 parsing
-comes from there. Before it, the option went through match_int(), which
-accepts negative numbers, so a negative reserved= value gave the same
-negative s_reserved; this patch does not apply to those kernels.
+ps: mount in D+, wchan 0; syscall 431 (fsconfig).
 
-diff --git a/fs/affs/super.c b/fs/affs/super.c
-index ed8225b3c93d..7bde1809731a 100644
---- a/fs/affs/super.c
-+++ b/fs/affs/super.c
-@@ -237,6 +237,10 @@ static int affs_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 		affs_set_opt(ctx->mount_flags, SF_IMMUTABLE);
- 		break;
- 	case Opt_reserved:
-+		if (result.uint_32 > INT_MAX) {
-+			pr_warn("Invalid number of reserved blocks\n");
-+			return -EINVAL;
-+		}
- 		ctx->reserved = result.uint_32;
- 		break;
- 	case Opt_root:
+iostat -xz 1 (two captures):
 
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
--- 
-2.43.0
+During the stall nvme0n1 shows ~100% util, aqu-sz ~31, r_await rising
+from ~180 ms to >2 s, rareq-sz ~0.8 KB / wareq-sz ~4.6 KB, heavy
+merging:
+Device   r/s   rkB/s  rrqm/s  r_await rareq-sz  w/s  wkB/s  wrqm/s
+w_await wareq-sz  aqu-sz  %util
+nvme0n1 170.00 132.00  94.00   181.52     0.78 65.00 300.00  535.00
+ 2.18     4.62   31.00  99.90
+nvme0n1  19.00  40.00  61.00  1617.42     2.11 25.00 128.00  231.00
+ 4.24     5.12   30.84 100.00
+In other samples nvme0n1 is completely idle while the task stays
+blocked and %iowait sits at ~25-30%. So this is a folio-state wait
+(io_schedule), not dispatched device I/O.
 
+dmesg (relevant lines only, no nvme timeouts/errors at any point):
+> [    1.081613] nvme 0000:06:00.0: platform quirk: setting simple suspend
+> [    1.109636] nvme nvme1: allocated 64 MiB host memory buffer (16 segments).
+> [    1.153696] nvme nvme0: allocated 64 MiB host memory buffer (16 segments).
+> [  119.573102] ntfs: volume version 3.1, dev nvme0n1p6, cluster size 4096
+
+I was able to rule these out as possible issues:
+
+Hibernation / Fast Startup: disabled and verified.
+chkdsk D: /f: no change.
+ntfsfix -d: completes instantly and successfully, but the kernel mount
+still stalls afterwards (ntfsfix does not 0xFF-fill the journal on a
+clean volume).
+Shrinking $LogFile (chkdsk /L): no change. Reverted to the 64 MB default.
+
+And this is my "hacky" workaround - filling the entire $LogFile extent
+with 0xFF from userspace before mounting:
+> tr '\000' '\377' < /dev/zero | dd of=/dev/nvme0n1p6 bs=4096 seek=767190 count=16384 conv=notrunc
+
+
+This makes the next RW mount complete in 34 ms:
+> Executed in 34.29 millis  ...  mount -i -t ntfs -o rw,...
+
+Which matches ntfs_check_logfile() setting NVolLogFileEmpty() and
+ntfs_empty_logfile() returning early. The stall is specifically in the
+journal-emptying I/O path, not device hardware or filesystem
+corruption.
+
+Kind regards,
+Victor
