@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797761143;
-	b=a9ukWMbsxJy5XejkAp/rxIhBLe0tH1QfXIkzeu/uOPQdb6GENvpyTLtsFMIedJ/P3um/
-	 T1Qjdwc+8BhfGa8YfgmffO7Ri+i2x4OrcHhATJBLgH+rZqrJMnK7ByLiSrm+i9uey1tNm
-	 YF5LgD3B/ngbE+Mosqn0d2NTFIF3b/O25488orTCVu+WyI5BfWb4Kx3X8L82q+DjG8yPp
-	 Xdw0d2z+vPqoh/kY02aUPYTjxTFr0Mdfp6nwlnKih3uPql96xvFcXK35MWD7gNNvVrNiz
-	 XbamkXe8puUpDQjbwR1QIGNWKW17mjkGrGo0LdT4P2SnNdRaaZIm/e+Gm0jBm069nNw==
+	t=1797761150;
+	b=P35q2TZTgqNoAXAZkvbDbyZHBBbXUednzw1h+dTORkaLvFRlz2oQpKMKRrB9sasJwI9W
+	 4WeoEYAj7HM6k+vJvV804p8G08VlTBeFiIOBvU/ufBg9fQMA/nHV4JCpoUos/Y/297qgL
+	 8P5CFQK9j5bNsl8AUv4moSCR4QxAii13FCWRZ5wd6ub6nLVLmewGbjCLXF0OQvV5/7X/W
+	 hYlFkhDx3mFCqcmz3dK2v/kC3jBaTvYHrJb5crluqqjWuMmk0XswtTwc/VOEv4OLMXHMV
+	 i0QheUnubDnJiO83+/1pvKx8oIO28zcW92ggBgOVuj6278Z8uIX/GcALReakZO5kR1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797761143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797761150;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=nkIbEGCUOyCVvo9dUayDqCSTB5pEqReldTU69X6fy5w=;
-	b=BHNtzN7iVR6kVvcnBnrvz2s+7GbYn3x9U0UZ17zyKo79ITGm6Liw2Vw/QyGgmXMS+lGh
-	 GvAjC8fsIzZ8U3AiJZ9hK2qphu6k4xYVw8gB2NvJMxfraOS/tF/ixmNhzHsAJvMy3ftCJ
-	 wYHVZaiAiNGHc7yoqwKwAN1vTHDwpsn+hWhbcl2rMNLs1BbFXfw8YoJeWZXCdojKUwO5Y
-	 3ryfTpzmNck0EvMxDjGNDXk3OKGZ0qtuL+8QBUkcJHJg/JI1V8KxkjHbXgEeLbDuKk7S2
-	 g5wdrisr82I4MtGaqhR/u4w9AipJfOAY4jvt0d9afl1KyaZNKR9UsAE4fsgTzFYkBTQ==
+	bh=BdE5h+kVFtW65wJiCno7JcsauZXpzVE38nZiR4NDj9g=;
+	b=sGKzpTxUcwnWQuGCVjslklxWmg4ie0cnJqy05eC41DHEJg4drfI5xnmoGG4ATExGXE+2
+	 hWPx+7O4dL43Y5qYCbCcIcgWxT///etITiH4KmtwkQ7Ew8uieC3cMxue5z6pLLEfngEd9
+	 A3fi5z3OAU85uufI+YPUBZlvn2OFJ2r7a/oDkYSdzVHXJoqnc9sz1dAO5bdXcH85osOTv
+	 Ur5DZkTU9+iWlVFoIg4Lqlra/l9AwEQNMtQpS7FQoKKWsGXH2WgiiClhhzE2BkR+1BgNn
+	 kJ+E6giR099pFS8+k06LOREbkUZduF+omofd88OM7CY43zChil4MATvsmfVEMVQybQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X55j9p+v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GjTqL1ip;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66BFA606A337;
-	Sun, 20 Dec 2026 10:05:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E490606A338;
+	Sun, 20 Dec 2026 10:05:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X55j9p+v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5EF01F000DC;
-	Sun, 20 Dec 2026 10:05:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GjTqL1ip
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD9AD1F000E7;
+	Sun, 20 Dec 2026 10:05:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797761143;
-	bh=nkIbEGCUOyCVvo9dUayDqCSTB5pEqReldTU69X6fy5w=;
+	s=k20260515; t=1797761150;
+	bh=BdE5h+kVFtW65wJiCno7JcsauZXpzVE38nZiR4NDj9g=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=X55j9p+vAwmCVOpJl1/y+dEggs/RDF1OB5nVJa9sopThH/LAv3SY78G+W0bYmcXAc
-	 62IdtFac5tqrFKADQsSW4pUW6cXNR3nRGKlHirGlV0bJQ8KIXGjQ8yYjzcd8ktYar4
-	 WYQPXBtu1uWfEiQ9+353E1HN0kbjYu/L//Epp96spfEdJl7xmILjEaxKOusBgrXhUz
-	 olriUuxrL6cmmBhSgb9lmh1jYoA1ttL7AuTYjKddXQNXk+FUiX8sum0IrgxDmlEYY9
-	 JAiC//tk3klwzLzZC9iHo4kadB8tXYcFtM0zvrNoV4pNFUdVqDcGSNBAkF8UW8I1rO
-	 AyQhdkqEUi8Dg==
+	b=GjTqL1ipvEXUfxcpIMf9alKbydffV3OZOEC2joDpvS40yUkfiMyrC/MOGONOX1fnI
+	 WdqVevg41qCJwzVYyr+SWbUIv1K0XIs2I3M0asLN7RyVZ/Vn/HU2YnJQ+abQdEaUFn
+	 SbK79Q1wa82PaHgCezp8ffkzzm5BV9xTy+IMq0NKWlRF84OO3oOzZKB1ZmTyZe16qD
+	 /ZTUsKK3x5tVOfcSzjaDSIa+ps203QzwRVRBYQsmkDpetmRAQnytNW/j1GOiNEKIQV
+	 DKWjNYz7Q9gNbi4fW8gt6fDy8o/gwwBJ9kelBh0d/3V/leqt0FJ3VF5pPCEIjuMOjb
+	 D6yrt2vE8Fvtg==
 From: Andreas Hindborg <a.hindborg@kernel.org>
-Date: Sun, 20 Dec 2026 11:04:09 +0100
-Subject: [PATCH v8 8/9] rust: xarray: add preload API
+Date: Sun, 20 Dec 2026 11:04:10 +0100
+Subject: [PATCH v8 9/9] rust: xarray: document `Guard` lock drop semantics
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-xarray-entry-send-v8-8-c04255faf9f8@kernel.org>
+Message-Id: <20261220-xarray-entry-send-v8-9-c04255faf9f8@kernel.org>
 References: <20261220-xarray-entry-send-v8-0-c04255faf9f8@kernel.org>
 In-Reply-To: <20261220-xarray-entry-send-v8-0-c04255faf9f8@kernel.org>
 To: Tamir Duberstein <tamird@kernel.org>, 
@@ -79,593 +79,88 @@ Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
  linux-rt-devel@lists.linux.dev, Daniel Gomez <da.gomez@kernel.org>, 
  Philipp Stanner <phasta@kernel.org>, 
- Mukesh Kumar Chaurasiya <mkchauras@gmail.com>
+ Mukesh Kumar Chaurasiya <mkchauras@gmail.com>, 
+ Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=24680;
- i=a.hindborg@kernel.org; h=from:subject:message-id;
- bh=FIXVcpib2tYphHAniC+O4zU2pvylaVrq1LlWOeWu6k8=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrJ6giXCn5vZUeF8xO2CL92adsum0Nxklk+plWu
- eaJh+ykDPeJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayeoIgAKCRD6UCkIqsW9
- 0IIjD/4qABpx/enmtPBn/YSR8qCP4hw4eX27U20CqGTqoB7OH4ge2+07MILvdtPDseqExIXq8+2
- 9AzoVMl+f4rLxE2SEPBoPK89FFf20OXSq5cUIJxZhO8m3cNfCuumYILNNJhPNK6EUDG9IYNXhSQ
- o6pKAysz5XW0sEbb2N6vAj3VxuQvM3WI7wFDz65AOI8t75bhGLB1h0HYqc1Z18yIr/Or1v5U1B0
- oZzl9K8eqAMgg7JOBOg7i801YKmRvlNwaBuHvDoTCvk+uXkaRyYPqHd+AsnR7i0dkLFZNaMuoAY
- Rr8eP1RuMjQwUnsXhVBE7qU1LaIjCOWMgauLCJxgE7wGXC2Rhw3TGnQBRyK4g+yLZPq8uZ900/u
- +AW8+kN6zHUJNQEQ0WQOwCbpUrrTrKuYxvD/yr+epEakUMeS6LACkTjAQ6QPq6mHd2UV6UOjlWb
- BgGsLarG9nZlf7/4gkvzgfZ92+fJWBkA1G2nnEbcpJyzOgutfUQmZh4x3ZaU902uEH/0cIWNs9E
- +4ZPFVudd7JVazM3xPOPN7eemiP2czMdFil0VpB8eOHfI4RIkcuImt2YSDZF9LpwBd4BwnzVqZk
- FFk7aTiuNUGP6gLy59tfGs5bT1tT9JxfXfSMKJ5tbZvh+3Yg57PgXMeBxQVqhclKHRtZDZZiRKz
- Vj/w+ML5hcXhGpw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2940; i=a.hindborg@kernel.org;
+ h=from:subject:message-id; bh=cRDq0MkB0mc3RXSGm1OkaIQwg0n6lVqRJaWZQ95RGyo=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrJ6gjLq7Ge4MW71qbYWtqCqM9YHI5Egk27e5kW
+ VDv/5N8RwqJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayeoIwAKCRD6UCkIqsW9
+ 0LHSD/4kpEzrKoSHUVguol5O6zfjUxzbYi/R9T1jhGtxg7iGzH2xweHeheO2sZ0nCNR+VPO9O/H
+ d2MFaEms2bSpZ0eV1u2Now8U1qgBNO4A47PnvIVEXG8BsJ6YvItM2PC2O0TY7VnSnCRwPhujeZO
+ kZZMBjCYhPOAEOdbabWO/JUfglUhGhBF13wINQwv6KvuIHIUeyaqyegx+xkBRJKKDwXyxOkTT7+
+ euLj/XYoRO7vBEDc5Y2XHPVazzUZJv0EYc582KVtj/2CFVw1KVZJdtiGzJpVpznDs9aPz/+DeJK
+ X0B1Gn0y5CWMRqiai/bATsjJGI9lx3zC46F4dQX3PikeRDubZs7T0m5Yh4mmAKTmGBVaKoeTeV7
+ ngyW7hLHG3RXmb+5N3cthqrBYkEzMcrGx+X3KNcf8sZA49XB7d6jLJoK9/3fdezNmbEKIwKWDV0
+ oSL7C06LFcy83BBQmTaOPF6wGfnKSDAyjMk4U/+mn8flF/iMO0HIQTTE4RxtqgFN3QKYHbPCJiq
+ 8h5tD1oxt/aRM0ILks2HzYNK72IFGMvE8GN/c588UGeR/i36DgW+tnT1xT0c6Kwp8LyC1rCaP3Z
+ mXRUcWHsXElLjG5U6J+/UL7hBledj8+M91IT9wCO+2LUWsFPuYSaGdLhIGrKVSvZunVNgKhck/C
+ rCEM+h+opSaRhNw==
 X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
  fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-Add a preload API that allows preallocating memory for XArray
-insertions. This enables insertions to proceed without allocation
-failures in contexts where memory allocation is not desirable, such as
-in atomic contexts.
+`Guard::store` calls `__xa_store`, which drops the xarray lock to
+allocate memory when called with blocking allocation flags and
+reacquires it afterwards. A Rust lock guard is normally expected to
+provide continuous mutual exclusion for its entire lifetime, so this
+behavior can surprise users: a check-then-act sequence spanning a
+blocking `store` call is not atomic.
 
-The implementation introduces `XArrayNode` representing a single XArray
-node and `XArraySheaf` as a type alias for a sheaf of preallocated
-nodes.
+Document the behavior on `Guard` and expand the `store` docs,
+pointing to the entry API with preallocated memory as the way to
+modify the array without dropping the lock.
 
-Add the function `xarray_kmem_cache` to provide access to the global XArray
-node cache for creating sheaves. Add the constant `MAX_NODES_PER_INSERT`,
-the number of nodes that the insertion of one entry allocates in the worst
-case, so that users can size a sheaf.
-
-Update `VacantEntry::insert` and `VacantEntry::insert_entry` to accept
-an optional sheaf argument for preloaded memory. Add a new
-`Guard::insert_entry` method for inserting with preload support. When a
-store fails with ENOMEM, the insertion takes a node from the sheaf, if
-one is available, hands it to the XArray state API through `xa_alloc`
-and retries the store, as `xas_nomem()` does.
-
-Export `radix_tree_node_cachep` from C to enable Rust code to work with
-the radix tree node cache, and move its declaration from the private
-header `lib/radix-tree.h` to `include/linux/xarray.h`. The nodes in this
-cache are initialized by the constructor of the cache, so `XArrayNode` has
-the `Constructed` lifecycle and a node is not initialized again when it is
-allocated from a sheaf.
-
-Cc: "Liam R. Howlett" <liam@infradead.org>
-Cc: "Matthew Wilcox (Oracle)" <willy@infradead.org>
+Suggested-by: Sashiko <sashiko-bot@kernel.org>
 Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 ---
- include/linux/xarray.h          |   8 ++
- lib/radix-tree.c                |   1 +
- lib/radix-tree.h                |   2 -
- rust/bindings/bindings_helper.h |   1 +
- rust/kernel/xarray.rs           | 304 +++++++++++++++++++++++++++++++++++++---
- rust/kernel/xarray/entry.rs     |  29 ++--
- 6 files changed, 312 insertions(+), 33 deletions(-)
+ rust/kernel/xarray.rs | 27 ++++++++++++++++++++++++++-
+ 1 file changed, 26 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/xarray.h b/include/linux/xarray.h
-index a4b53bd4fc13..e35248190f1e 100644
---- a/include/linux/xarray.h
-+++ b/include/linux/xarray.h
-@@ -22,6 +22,7 @@
- #include <linux/spinlock.h>
- #include <linux/types.h>
- 
-+struct kmem_cache;
- struct list_lru;
- 
- /*
-@@ -1194,6 +1195,13 @@ struct xa_node {
- 	};
- };
- 
-+/*
-+ * The slab cache that the nodes of an XArray are allocated from and freed to.
-+ * It is shared with the radix tree. The Rust XArray abstraction preallocates
-+ * nodes from it.
-+ */
-+extern struct kmem_cache *radix_tree_node_cachep;
-+
- void xa_dump(const struct xarray *);
- void xa_dump_node(const struct xa_node *);
- 
-diff --git a/lib/radix-tree.c b/lib/radix-tree.c
-index 976b9bd02a1b..be27f4b2ed3c 100644
---- a/lib/radix-tree.c
-+++ b/lib/radix-tree.c
-@@ -33,6 +33,7 @@
-  * Radix tree node cache.
-  */
- struct kmem_cache *radix_tree_node_cachep;
-+EXPORT_SYMBOL(radix_tree_node_cachep);
- 
- /*
-  * The radix tree is variable-height, so an insert operation not only has
-diff --git a/lib/radix-tree.h b/lib/radix-tree.h
-index 40d5c03e2b09..19976ea11c13 100644
---- a/lib/radix-tree.h
-+++ b/lib/radix-tree.h
-@@ -1,8 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0+
- /* radix-tree helpers that are only shared with xarray */
- 
--struct kmem_cache;
- struct rcu_head;
- 
--extern struct kmem_cache *radix_tree_node_cachep;
- extern void radix_tree_node_rcu_free(struct rcu_head *head);
-diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
-index dd7c84b1a564..92b46a5eaabb 100644
---- a/rust/bindings/bindings_helper.h
-+++ b/rust/bindings/bindings_helper.h
-@@ -138,6 +138,7 @@ const gfp_t RUST_CONST_HELPER_XA_FLAGS_ALLOC1 = XA_FLAGS_ALLOC1;
-  * see https://github.com/rust-lang/rust-bindgen/issues/3347.
-  */
- const size_t RUST_CONST_HELPER_XAS_RESTART = (size_t)XAS_RESTART;
-+const size_t RUST_CONST_HELPER_XA_CHUNK_SHIFT = XA_CHUNK_SHIFT;
- 
- const vm_flags_t RUST_CONST_HELPER_VM_MERGEABLE = VM_MERGEABLE;
- const vm_flags_t RUST_CONST_HELPER_VM_READ = VM_READ;
 diff --git a/rust/kernel/xarray.rs b/rust/kernel/xarray.rs
-index bfa717ac89e7..88953b92ccf2 100644
+index 88953b92ccf2..1a22e62c1ff1 100644
 --- a/rust/kernel/xarray.rs
 +++ b/rust/kernel/xarray.rs
-@@ -5,6 +5,7 @@
- //! C header: [`include/linux/xarray.h`](srctree/include/linux/xarray.h)
- 
- use core::{
-+    convert::Infallible,
-     iter,
-     marker::PhantomData,
-     pin::Pin,
-@@ -19,10 +20,22 @@
-     VacantEntry, //
- };
- use kernel::{
--    alloc,
-+    alloc::{
-+        self,
-+        sheaf::{
-+            Constructed,
-+            ConstructedObject,
-+            KMemCache,
-+            KMemCacheInit,
-+            SBox,
-+            Static,
-+            StaticSheaf, //
-+        }, //
-+    },
-     bindings,
-     build_assert::build_assert,
-     error::{
-+        code::*,
-         to_result,
-         Error,
-         Result, //
-@@ -60,6 +73,147 @@ macro_rules! new_xarray {
- }
- pub use new_xarray;
- 
-+/// Sheaf of preallocated [`XArray`] nodes.
-+///
-+/// A sheaf is created from [`xarray_kmem_cache`]. See [`MAX_NODES_PER_INSERT`] for the number
-+/// of nodes that an insertion needs.
-+pub type XArraySheaf = StaticSheaf<XArrayNode>;
-+
-+/// The maximum height of the tree of an [`XArray`].
-+///
-+/// A node of the tree resolves `XA_CHUNK_SHIFT` bits of an index.
-+const MAX_HEIGHT: usize = (usize::BITS as usize).div_ceil(bindings::XA_CHUNK_SHIFT);
-+
-+/// The maximum number of nodes that the insertion of one entry into an [`XArray`] allocates.
-+///
-+/// An insertion that finds this number of nodes in its [`XArraySheaf`] does not fail with
-+/// [`ENOMEM`]. Nodes that the insertion does not use stay in the sheaf.
-+///
-+/// The worst case is an insertion at index [`usize::MAX`] into an array whose only entry is at
-+/// index 0. The tree first grows to the maximum height, which takes one node for each level.
-+/// Then the path to the new index is built, which takes one node for each level below the
-+/// root.
-+///
-+/// # Examples
-+///
-+/// ```
-+/// use kernel::xarray::{
-+///     new_xarray,
-+///     xarray_kmem_cache,
-+///     AllocKind,
-+///     MAX_NODES_PER_INSERT, //
-+/// };
-+///
-+/// let xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
-+/// let value = KBox::new(0x1337u32, GFP_KERNEL)?;
-+///
-+/// // Allocate the nodes before taking the lock.
-+/// let mut sheaf = xarray_kmem_cache().sheaf(MAX_NODES_PER_INSERT, GFP_KERNEL)?;
-+///
-+/// let mut guard = xa.lock();
-+/// guard.insert_entry(usize::MAX, value, Some(&mut sheaf))?;
-+/// assert_eq!(guard.get(usize::MAX).copied(), Some(0x1337));
-+/// drop(guard);
-+///
-+/// // Return the nodes that were not used.
-+/// sheaf.return_refill(GFP_KERNEL);
-+/// # Ok::<(), kernel::error::Error>(())
-+/// ```
-+pub const MAX_NODES_PER_INSERT: usize = 2 * MAX_HEIGHT - 1;
-+
-+/// Returns a reference to the global XArray node cache.
-+///
-+/// This provides access to the kernel's `radix_tree_node_cachep`, which is the
-+/// slab cache used for allocating internal XArray nodes. This cache can be used
-+/// to create sheaves for preallocating XArray nodes.
-+#[inline]
-+pub fn xarray_kmem_cache() -> &'static KMemCache<XArrayNode> {
-+    // SAFETY:
-+    // - `radix_tree_init` sets `radix_tree_node_cachep` early during boot,
-+    //   before any code that can call this function runs, and nothing writes
-+    //   to it afterwards. It points to a valid `kmem_cache` that is never
-+    //   destroyed.
-+    // - The cache is configured for `xa_node` objects which match our
-+    //   `XArrayNode` type.
-+    // - The cache is not created with `SLAB_TYPESAFE_BY_RCU`.
-+    // - The constructor of the cache is `radix_tree_node_ctor`. A node is in
-+    //   the constructed state when it is allocated, and it still is when it
-+    //   is freed: `XArrayNode::init` does not write to a node, safe code can
-+    //   neither modify nor move a node, and the C code either consumes a
-+    //   node that it gets through `xa_alloc` or leaves it unchanged.
-+    //   `XArrayState::insert` clears `parent`, which is not part of the
-+    //   constructed state, as the C code frees a node without clearing it.
-+    // - The lifecycle of `XArrayNode` is `Constructed`. The constructor
-+    //   initializes a node, and the C code frees a node in the constructed
-+    //   state. `XArrayNode` wraps an `Opaque<xa_node>`, so a node that is
-+    //   allocated from the cache is a valid `XArrayNode`.
-+    unsafe { KMemCache::from_raw(bindings::radix_tree_node_cachep) }
-+}
-+
-+/// A preallocated XArray node.
-+///
-+/// This represents a single preallocated internal node for an XArray.
-+///
-+/// This type is `#[repr(transparent)]` as it is cast to and from pointers to
-+/// the inner [`bindings::xa_node`].
-+///
-+/// A node is pinned. An initialized node is self-referential, because
-+/// `radix_tree_node_ctor` leaves `private_list` as an empty list that points to
-+/// itself, and the C code expects to find every node it gets from
-+/// `radix_tree_node_cachep` in this state.
-+///
-+/// The nodes in `radix_tree_node_cachep` are initialized by the constructor of
-+/// the cache, so the lifecycle of a node is [`Constructed`]. A node is not
-+/// initialized again when it is allocated from an [`XArraySheaf`].
-+///
-+/// An [`XArray`] frees its nodes to `radix_tree_node_cachep`, so every node
-+/// that it takes from an [`XArraySheaf`] has to come from that cache.
-+/// `radix_tree_node_cachep` is thus the only cache that may be passed to
-+/// [`KMemCache::from_raw`] to get a `KMemCache<XArrayNode>`. Use
-+/// [`xarray_kmem_cache`] to get a reference to it.
-+#[pin_data]
-+#[repr(transparent)]
-+pub struct XArrayNode {
-+    #[pin]
-+    node: Opaque<bindings::xa_node>,
-+}
-+
-+// SAFETY: A preallocated `xa_node` is opaque storage for the C XArray
-+// implementation, which moves nodes between CPUs freely. It is not tied to
-+// the thread that allocated it.
-+unsafe impl Send for XArrayNode {}
-+
-+// SAFETY:
-+// - An `XArrayNode` has no destructor and owns no resources, and nothing
-+//   refers to a node that is free. A node can thus be freed without being
-+//   dropped.
-+// - `XArrayNode::init` does not do anything, so it does not sleep.
-+unsafe impl ConstructedObject for XArrayNode {}
-+
-+impl KMemCacheInit for XArrayNode {
-+    type Lifecycle = Constructed;
-+
-+    /// Returns an initializer that does not write to the node.
-+    ///
-+    /// The constructor of `radix_tree_node_cachep` initializes a node, not this initializer.
-+    /// The initializer runs when a node is about to be freed, after the `XArrayNode` is
-+    /// dropped. The node is in the constructed state then, see [`xarray_kmem_cache`], so there
-+    /// is nothing to do.
-+    ///
-+    /// A node is thus only initialized if it comes from [`xarray_kmem_cache`]. The nodes of a
-+    /// cache that is created with `KMemCacheHandle::new` are left uninitialized. An
-+    /// `XArrayNode` wraps an [`Opaque`], so this is valid, and such a node cannot be used for
-+    /// anything, as the [`XArray`] API only takes nodes from an [`XArraySheaf`].
-+    #[inline]
-+    fn init() -> impl PinInit<Self, Infallible> {
-+        pin_init!(Self {
-+            // The closure must not write to the node. Do not use `Opaque::uninit` here, which
-+            // would mark the memory of the node as uninitialized.
-+            node <- Opaque::ffi_init(|_node: *mut bindings::xa_node| {}),
-+        })
-+    }
-+}
-+
- /// An array which efficiently maps sparse integer indices to owned objects.
+@@ -354,6 +354,21 @@ pub fn lock(&self) -> Guard<'_, T> {
+ /// A lock guard.
  ///
- /// This is similar to a [`crate::alloc::kvec::Vec<Option<T>>`], but more efficient when there are
-@@ -292,7 +446,7 @@ pub fn get_mut(&mut self, index: usize) -> Option<T::BorrowedMut<'_>> {
+ /// The lock is unlocked when the guard goes out of scope.
++///
++/// # Temporary lock drops
++///
++/// Unlike a typical Rust lock guard, holding a `Guard` does not guarantee
++/// continuous mutual exclusion for its entire lifetime: [`store`] may drop and
++/// reacquire the lock to allocate memory when called with blocking allocation
++/// flags. Other threads may lock and modify the array in that window, so a
++/// sequence of operations on the guard that spans such a call is not atomic.
++///
++/// To modify the array without dropping the lock, use the entry API with
++/// preallocated memory, see [`entry`] and [`insert_entry`].
++///
++/// [`store`]: Guard::store
++/// [`entry`]: Guard::entry
++/// [`insert_entry`]: Guard::insert_entry
+ #[must_use = "the lock unlocks immediately when the guard is unused"]
+ pub struct Guard<'a, T: ForeignOwnable> {
+     xa: &'a XArray<T>,
+@@ -625,7 +640,17 @@ pub fn remove(&mut self, index: usize) -> Option<T> {
+ 
+     /// Stores an element at the given index.
      ///
-     /// match guard.entry(42) {
-     ///     Entry::Vacant(entry) => {
--    ///         entry.insert(KBox::new(0x1337u32, GFP_ATOMIC)?)?;
-+    ///         entry.insert(KBox::new(0x1337u32, GFP_ATOMIC)?, None)?;
-     ///     }
-     ///     Entry::Occupied(_) => unreachable!("We did not insert an entry yet"),
-     /// }
-@@ -518,6 +672,47 @@ pub fn store(
-             Ok(unsafe { T::try_from_foreign(old) })
-         }
-     }
-+
-+    /// Inserts a value and returns an occupied entry for further operations.
+-    /// May drop the lock if needed to allocate memory, and then reacquire it afterwards.
++    /// If `gfp` contains blocking allocation flags, this method may drop the
++    /// lock to allocate memory and reacquire it afterwards. Other threads may
++    /// lock and modify the array in that window, so callers must not rely on
++    /// this method being atomic with respect to other operations on the
++    /// guard.
 +    ///
-+    /// - This method will fail with [`EBUSY`] if a value is already present
-+    ///   at `index`.
-+    /// - This method will fail with [`ENOMEM`] if nodes on the path to `index`
-+    ///   have to be allocated, the `GFP_NOWAIT` allocation of a node fails,
-+    ///   and no node is available via the `preload` argument.
-+    /// - This method will not drop the XArray lock.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind}};
-+    /// let xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
-+    /// let mut guard = xa.lock();
-+    ///
-+    /// assert_eq!(guard.get(42), None);
-+    ///
-+    /// let value = KBox::new(0x1337u32, GFP_ATOMIC)?;
-+    /// let entry = guard.insert_entry(42, value, None)?;
-+    /// let borrowed = entry.into_mut();
-+    /// assert_eq!(borrowed, &0x1337);
-+    ///
-+    /// # Ok::<(), kernel::error::Error>(())
-+    /// ```
-+    #[inline]
-+    pub fn insert_entry<'b>(
-+        &'b mut self,
-+        index: usize,
-+        value: T,
-+        preload: Option<&mut XArraySheaf>,
-+    ) -> Result<OccupiedEntry<'a, 'b, T>, StoreError<T>> {
-+        match self.entry(index) {
-+            Entry::Vacant(entry) => entry.insert_entry(value, preload),
-+            Entry::Occupied(_) => Err(StoreError {
-+                error: EBUSY,
-+                value,
-+            }),
-+        }
-+    }
- }
- 
- /// Internal state for XArray iteration and entry operations.
-@@ -530,11 +725,33 @@ pub fn store(
- ///
- /// - `state` is always a valid `bindings::xa_state`.
- /// - `state.xa` aliases the xarray reachable through `guard`.
-+/// - `state.xa_alloc` is null, except while `XArrayState::insert` runs. The state thus owns no
-+///   memory, and it has no destructor.
- pub(crate) struct XArrayState<R> {
-     guard: R,
-     state: bindings::xa_state,
- }
- 
-+/// Frees the preallocated node in `xa_alloc`, if there is one.
-+#[inline]
-+fn free_xa_alloc(state: &mut bindings::xa_state) {
-+    if !state.xa_alloc.is_null() {
-+        // SAFETY:
-+        // - `xa_alloc` is only set via `SBox::into_raw()` in `insert()` where
-+        //   the node comes from an `XArraySheaf`. An `XArraySheaf` is a sheaf
-+        //   of `radix_tree_node_cachep`, see the documentation of
-+        //   `XArrayNode`.
-+        // - `xa_alloc` points to a valid, initialized `XArrayNode`, which
-+        //   was not moved since it was allocated.
-+        // - The caller has exclusive ownership of `xa_alloc`, and no other
-+        //   `SBox` or reference exists for this value.
-+        drop(unsafe {
-+            SBox::<XArrayNode, Static>::from_raw(xarray_kmem_cache(), state.xa_alloc.cast())
-+        });
-+        state.xa_alloc = null_mut();
-+    }
-+}
-+
- impl<'a, R, T> XArrayState<R>
- where
-     T: ForeignOwnable + 'a,
-@@ -544,7 +761,7 @@ impl<'a, R, T> XArrayState<R>
-     fn new(guard: R, index: usize) -> Self {
-         let xa_ptr = guard.xa.xa.get();
-         // INVARIANT: `state` is initialized to a valid `xa_state` whose `xa` field aliases the
--        // xarray reachable through `guard`.
-+        // xarray reachable through `guard`, and whose `xa_alloc` field is null.
-         Self {
-             guard,
-             state: bindings::xa_state {
-@@ -645,34 +862,79 @@ fn replace(&mut self, new: *mut c_void) -> *mut c_void {
-         old
-     }
- 
--    fn insert(&mut self, value: T) -> Result<*mut c_void, StoreError<T>> {
-+    fn insert(
-+        &mut self,
-+        value: T,
-+        mut preload: Option<&mut XArraySheaf>,
-+    ) -> Result<*mut c_void, StoreError<T>> {
-         build_assert!(
-             T::FOREIGN_ALIGN >= 4,
-             "pointers stored in XArray must be 4-byte aligned"
-         );
-         let new = T::into_foreign(value).cast();
- 
--        // SAFETY: `self.state` is a valid `xa_state` by the type invariant. By the same
--        // invariant, `self.state.xa` aliases the xarray reachable through `self.guard`,
--        // whose lock we hold. `new` came from `T::into_foreign`.
--        let old = unsafe { bindings::xas_store(&mut self.state, new) };
-+        let result = loop {
-+            // SAFETY: `self.state` is a valid `xa_state` by the type invariant. By the same
-+            // invariant, `self.state.xa` aliases the xarray reachable through `self.guard`,
-+            // whose lock we hold. `new` came from `T::into_foreign`.
-+            let old = unsafe { bindings::xas_store(&mut self.state, new) };
- 
--        // NOTE: An insertion is only valid for a vacant slot, which holds `NULL` or a
--        // zero entry. A store to an occupied slot would overwrite the value in the slot
--        // without dropping it. A store that fails returns `NULL`.
--        //
--        // SAFETY: `xa_zero_to_null` only inspects the value of `old`.
--        debug_assert!(unsafe { bindings::xa_zero_to_null(old) }.is_null());
-+            // NOTE: An insertion is only valid for a vacant slot, which holds `NULL` or a
-+            // zero entry. A store to an occupied slot would overwrite the value in the slot
-+            // without dropping it. A store that fails returns `NULL`.
-+            //
-+            // SAFETY: `xa_zero_to_null` only inspects the value of `old`.
-+            debug_assert!(unsafe { bindings::xa_zero_to_null(old) }.is_null());
-+
-+            // All arrays created by this abstraction have `XA_FLAGS_TRACK_FREE` set, so the
-+            // free mark must be cleared for a newly occupied index, as `__xa_store` does.
-+            // This is a no-op if the store above failed.
-+            //
-+            // SAFETY: `self.state` is a valid `xa_state` by the type invariant, and we hold
-+            // the lock on the xarray it refers to.
-+            unsafe { bindings::xas_clear_mark(&self.state, bindings::XA_FREE_MARK) };
-+
-+            match self.status() {
-+                Ok(()) => break Ok(new),
-+                Err(ENOMEM) => {
-+                    debug_assert!(self.state.xa_alloc.is_null());
-+                    let node = match preload.as_mut().map(|sheaf| sheaf.alloc().ok_or(ENOMEM)) {
-+                        None => break Err(ENOMEM),
-+                        Some(Err(e)) => break Err(e),
-+                        Some(Ok(node)) => node,
-+                    };
-+
-+                    let node = SBox::into_raw(node).cast::<bindings::xa_node>();
-+
-+                    // The node is in the constructed state, as the lifecycle of `XArrayNode` is
-+                    // `Constructed`. This does not cover `parent`: the C code frees a node
-+                    // without clearing it, and it links the nodes in `xa_alloc` through it.
-+                    // Clear it, as `xas_nomem` does.
-+                    //
-+                    // SAFETY: `node` points to a valid `xa_node` that we have exclusive access
-+                    // to.
-+                    unsafe { (*node).parent = null_mut() };
-+
-+                    self.state.xa_alloc = node;
-+
-+                    // On allocation failure, `xas_store` leaves `XA_ERROR(-ENOMEM)` in
-+                    // `self.state.xa_node`, which makes further operations on the state fail
-+                    // immediately without consuming `xa_alloc`. Reset the state so the retry
-+                    // walks the tree again, as `xas_nomem` does.
-+                    self.restart_at(self.state.xa_index);
-+                    continue;
-+                }
-+                Err(e) => break Err(e),
-+            }
-+        };
- 
--        // All arrays created by this abstraction have `XA_FLAGS_TRACK_FREE` set, so the
--        // free mark must be cleared for a newly occupied index, as `__xa_store` does.
--        // This is a no-op if the store above failed.
-+        // A store takes the node out of `xa_alloc` when it uses it. Free a node that was not
-+        // used, so that the state does not own a node when this function returns.
-         //
--        // SAFETY: `self.state` is a valid `xa_state` by the type invariant, and we hold
--        // the lock on the xarray it refers to.
--        unsafe { bindings::xas_clear_mark(&self.state, bindings::XA_FREE_MARK) };
-+        // INVARIANT: `xa_alloc` is null after this call.
-+        free_xa_alloc(&mut self.state);
- 
--        self.status().map(|()| new).map_err(|error| {
-+        result.map_err(|error| {
-             // SAFETY: `new` came from `T::into_foreign` and `xas_store` does not take
-             // ownership of the value on error.
-             let value = unsafe { T::from_foreign(new) };
-diff --git a/rust/kernel/xarray/entry.rs b/rust/kernel/xarray/entry.rs
-index 7e4568760dfc..a6bb619d03d1 100644
---- a/rust/kernel/xarray/entry.rs
-+++ b/rust/kernel/xarray/entry.rs
-@@ -3,6 +3,7 @@
- use super::{
-     Guard,
-     StoreError,
-+    XArraySheaf,
-     XArrayState, //
- };
- use core::ptr::NonNull;
-@@ -80,8 +81,8 @@ pub fn into_guard(self) -> &'b mut Guard<'a, T> {
-     /// Returns a reference to the newly inserted value.
++    /// To store without dropping the lock, use the entry API with
++    /// preallocated memory. [`Guard::entry`] returns an [`Entry`] that can
++    /// store to a vacant index as well as to an occupied one.
++    /// [`Guard::insert_entry`] only stores to a vacant index, and fails with
++    /// [`EBUSY`] if the index is occupied.
      ///
-     /// - This method will fail if nodes on the path to the index represented
--    ///   by this entry have to be allocated and the `GFP_NOWAIT` allocation
--    ///   of a node fails.
-+    ///   by this entry have to be allocated, the `GFP_NOWAIT` allocation of a
-+    ///   node fails, and no node is available via the `preload` argument.
-     /// - This method will not drop the XArray lock.
+     /// On success, returns the element which was previously at the given index.
      ///
-     /// # Examples
-@@ -95,7 +96,7 @@ pub fn into_guard(self) -> &'b mut Guard<'a, T> {
-     ///
-     /// if let Entry::Vacant(entry) = guard.entry(42) {
-     ///     let value = KBox::new(0x1337u32, GFP_ATOMIC)?;
--    ///     let borrowed = entry.insert(value)?;
-+    ///     let borrowed = entry.insert(value, None)?;
-     ///     assert_eq!(*borrowed, 0x1337);
-     /// }
-     ///
-@@ -104,8 +105,12 @@ pub fn into_guard(self) -> &'b mut Guard<'a, T> {
-     /// # Ok::<(), kernel::error::Error>(())
-     /// ```
-     #[inline]
--    pub fn insert(mut self, value: T) -> Result<T::BorrowedMut<'b>, StoreError<T>> {
--        let new = self.state.insert(value)?;
-+    pub fn insert(
-+        mut self,
-+        value: T,
-+        preload: Option<&mut XArraySheaf>,
-+    ) -> Result<T::BorrowedMut<'b>, StoreError<T>> {
-+        let new = self.state.insert(value, preload)?;
- 
-         // SAFETY: `new` came from `T::into_foreign`. The entry has exclusive
-         // ownership of `new` as it holds a mutable reference to `Guard`.
-@@ -115,8 +120,8 @@ pub fn insert(mut self, value: T) -> Result<T::BorrowedMut<'b>, StoreError<T>> {
-     /// Inserts a value and returns an occupied entry representing the newly inserted value.
-     ///
-     /// - This method will fail if nodes on the path to the index represented
--    ///   by this entry have to be allocated and the `GFP_NOWAIT` allocation
--    ///   of a node fails.
-+    ///   by this entry have to be allocated, the `GFP_NOWAIT` allocation of a
-+    ///   node fails, and no node is available via the `preload` argument.
-     /// - This method will not drop the XArray lock.
-     ///
-     /// # Examples
-@@ -130,7 +135,7 @@ pub fn insert(mut self, value: T) -> Result<T::BorrowedMut<'b>, StoreError<T>> {
-     ///
-     /// if let Entry::Vacant(entry) = guard.entry(42) {
-     ///     let value = KBox::new(0x1337u32, GFP_ATOMIC)?;
--    ///     let occupied = entry.insert_entry(value)?;
-+    ///     let occupied = entry.insert_entry(value, None)?;
-     ///     assert_eq!(occupied.index(), 42);
-     /// }
-     ///
-@@ -139,8 +144,12 @@ pub fn insert(mut self, value: T) -> Result<T::BorrowedMut<'b>, StoreError<T>> {
-     /// # Ok::<(), kernel::error::Error>(())
-     /// ```
-     #[inline]
--    pub fn insert_entry(mut self, value: T) -> Result<OccupiedEntry<'a, 'b, T>, StoreError<T>> {
--        let new = self.state.insert(value)?;
-+    pub fn insert_entry(
-+        mut self,
-+        value: T,
-+        preload: Option<&mut XArraySheaf>,
-+    ) -> Result<OccupiedEntry<'a, 'b, T>, StoreError<T>> {
-+        let new = self.state.insert(value, preload)?;
- 
-         // SAFETY: `new` came from `T::into_foreign` and is guaranteed non-null.
-         let ptr = unsafe { NonNull::new_unchecked(new) };
 
 -- 
 2.54.0
