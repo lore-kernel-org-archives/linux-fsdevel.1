@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797761109;
-	b=uZAKI6Adnj9F3/+zq2l9XL49Cy0AXtp6ShSeAMsnCxBfcbPGCYMLv4nWJYIktmMsZ/ZP
-	 YdgerUVb4ONFMouTvzx2jfrHXbCUypNSC0Vfh2D6biYVPUrdNxpUK5cFNQf+N8wX2HOSr
-	 brAX7u07HrO3F6c8YA7FzvQl9uVXmfWhyB+ykSMERGfTtDF+nbcXPWSMEaE7KGSEZARN0
-	 ThIzvDqVoLqSL2HkEcVwZ4pW7+zaLJwxSXhSkh3j7KdXPOvEZhrpVDcpDJl73gHVCYP8N
-	 rLm/LF4cLH4xxIE5DyZLjW4tvhyE6qSBsm6hcBANr9xQ5v/HfZd7RDE0xrYbbRXyGeA==
+	t=1797761116;
+	b=kgHrLcAeXcmTOfPf6QUtnXFFMwB7Mqis3byNuRQMrMJRAl0dNYsiUCNuJbtvVWJ6C+tK
+	 M9y+KCkFAopg6zFGbF1kyr/tnO2RBDpd0shvcLUkROJNiEspBsozbhkTjmPVU/7/ZWCwc
+	 vQku00pKDSzZ7LltMF5gGsKZyHA06KI03d/Z3Ugkb3TkrIyEcDJ6kvN34XRbg0MJqcjW/
+	 GgeYVvOZUXgMrmv/jVGC6Qvmv0Snspm/OctkjTZagqOhV+DFjoybfKXMJtv5NirBu1WdP
+	 qNp/Y2ojCkXaatQrUN5ggs9gY8jDHzsD8jIVn3sa2itOU/80ZtRAEwhymqi3lJpk9wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797761109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797761116;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ljlJzMdKe1RBPu8LmBQpUQY6u5VYMUjoZZoR7poDpdE=;
-	b=BWiBne+f6rrbdHSUebr2jby8tB0DJHdq2QeVwGykJ6GtY2J0VJ8hOIgkE8y/L9+2LXDF
-	 p1byWFs8sOVph/tbCC/sTr/c0CJI4/T5DfZM/JdJJWSH2XoMXxhj159OXFmKz7AatRpoC
-	 T/qAo0ckmjc1lRgkWdql+RwyAT+pQWMzQW2nq0fXtCUIdLq7in3SSdusTbRZerd0sgA93
-	 oER9ZVZnKHbkL/s5i8RzFvMx7euToPgKMQFOd3KgXTVv63Jfzjvd29yPidFPPJE5SjnWn
-	 XHZllkQzJZV4scDKMrVk1sCCFHzlUxx7TM7AqVQ9crZcu67PS68FipFqJ82U9BhqwWA==
+	bh=7VOnVaU+BViw+MqHdGEmCXdLL2qlcZQgRjR4cZsT+IY=;
+	b=iO+cRYVMKS9bgbgI1YS73qpgqjslc3BibItrEVg6OrK7tYPDbFXA4P+FzF5aRCknuqft
+	 xfn57dECmziK1AnPx7eZqUdwfgVfv3fB0Fd/ZPmQtX/C79GP+uuGrRDbiKJesIe6dY1Ru
+	 FpJH9Im4HlGurpKHycLbtcqnI8QzBzD1MLtu3LnHk1/SWCBtkukAzQNn9r7AAP/iu19g9
+	 9Jj9rs5h55+3VqYI3KvTmZuGHvyoOatksSr9p2xLIJrYeJiYHiIHQWnpXC6uqotYHQ5o9
+	 4Yp3y+4avfssE2lApu/HoZ0RfnHXh7vFrRXffsZO5VEaMChvDGj24buSE1hBlzAEqDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JfrDUt/v";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RF5K6s07;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 964DF606A31A;
-	Sun, 20 Dec 2026 10:05:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FD43606A333;
+	Sun, 20 Dec 2026 10:05:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JfrDUt/v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1FF01F000D9;
-	Sun, 20 Dec 2026 10:05:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RF5K6s07
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9E971F000D9;
+	Sun, 20 Dec 2026 10:05:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797761109;
-	bh=ljlJzMdKe1RBPu8LmBQpUQY6u5VYMUjoZZoR7poDpdE=;
+	s=k20260515; t=1797761116;
+	bh=7VOnVaU+BViw+MqHdGEmCXdLL2qlcZQgRjR4cZsT+IY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=JfrDUt/vz7t+Cxn+N71hW/i2NwydbkajeMUWxh+9N8Crk5RQNWjxrIWs8cE1JYE00
-	 fDlhlauBSuUoKfv2J0jnavkoN+StCKRHQQU679Sbx26PUtZlTKjlNafFSNmNK72gmP
-	 p5vhLtcZWW2660NV9++zLfNWTUZJkBc+u2egOAG/jSaWkedqhezgf6MRTNDM7R4ev/
-	 kR/GSYEAtcBK8u1uR4GocgbT8fCd1apg73zE7ztG4RWr/VV/SKPM6SWHRNZVWKhq2I
-	 BCeaRjGWZs00B7/Zsnv7OWWKJnoXpm0gYKCcMEzeUBaFN7fSiRY0kyMg4Fq4KAf9Yi
-	 pminonlYoB8rA==
+	b=RF5K6s07GFUf5Ti0DXNZZpQFn0hf9UgXK8oThNO4yuJ/03Qw8YGgSA0iO8Uq5WqDj
+	 YTUFsi48SeYW4QSE6jYb+IF7JUThT/OfJCEP4arIyHRE6Rc3q6dcy/8ZdX8msyE1ku
+	 HTfVqMy5KhJZ7nbkF2074p3J/EquPsjJoPsrfMgTVagI2XqQc3Ir/6hWEGhuUOhN3s
+	 8R7GUagMp/UhecAEb1bSAWOsop8f53LMCOu2xs/QVUZGVuVPDsAprM/hkc2EP1CQYd
+	 RVyCM1vx15fCrGACok3MvElRNs8WUgO2ypXr7ZaDxXM4hjnvXwC46fooEcJj8cN+sV
+	 hT77a7MwlCkNg==
 From: Andreas Hindborg <a.hindborg@kernel.org>
-Date: Sun, 20 Dec 2026 11:04:04 +0100
-Subject: [PATCH v8 3/9] rust: xarray: simplify `Guard::load`
+Date: Sun, 20 Dec 2026 11:04:05 +0100
+Subject: [PATCH v8 4/9] rust: xarray: add `find_next` and `find_next_mut`
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-xarray-entry-send-v8-3-c04255faf9f8@kernel.org>
+Message-Id: <20261220-xarray-entry-send-v8-4-c04255faf9f8@kernel.org>
 References: <20261220-xarray-entry-send-v8-0-c04255faf9f8@kernel.org>
 In-Reply-To: <20261220-xarray-entry-send-v8-0-c04255faf9f8@kernel.org>
 To: Tamir Duberstein <tamird@kernel.org>, 
@@ -81,84 +81,169 @@ Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
  Philipp Stanner <phasta@kernel.org>, 
  Mukesh Kumar Chaurasiya <mkchauras@gmail.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2477; i=a.hindborg@kernel.org;
- h=from:subject:message-id; bh=61oB4NH+s/wMAhuRTAJJERGSJDapqpCP2A3chxzS7ac=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrJ6gdh2LpOSk3LBoM9YrtqWgKL0b1XcugV83US
- E2BeaWHhVCJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayeoHQAKCRD6UCkIqsW9
- 0NQWD/0Rlg8CWTGRwVlcx78xztvWXAgT/Mdbs3/lLPP7UFgm9e8BaxliCI3kViOiY5NVKROmpDv
- JxnKYBIMsbpm4QiGwxBDAjLg6HltQCFYiSeRP7RzmsNYh0IOogbTnmGLKqaWrl2s2Tfn7ePQ4BU
- nRFGv1zLk1Dwh105yeWjuGD1qocouJ8JycAj2qjmcrNOQ+ey0y0g+xaqt9UiMUl1tLpx1rOco2B
- yhVDOTM8+e/Zs+CKk+QtO68+NpQKur+gJiQa8zfwBSXMfClh3K8n7jfl3wK0EVNFv5jbSj8/f/H
- wyXgXeV5MvQmIC+HG/ipekBndr0wWgVEQ8GzMgq/Lm4XbTCG7QcT31xXdbkY0hgd7Vw4bNTq+SU
- 3oUlX7TDmBWrQ19Tz42cqH3NAPxSB3iyp3e8u/5NM9Cb/Y23S0ztG6sOTs4qpbg6SEFC0oCzX6L
- c5HRST5N5F0zn39AYqsi7xUE11z33S4Sd49vtsJbCqDWN8+aCYM+qzLVpaaUOWNRyltdtRQcwfB
- MbdYRv7lVCHM9dtoCBWF0NwJ/FLW9rskqRwo5bkn69ulBBxI+JRGU2wRXOMGUaC8/LJhW8uWCgs
- eoafTH//P6ur8bJIkqIr+hZC0Ucn737pj4Cl6yiGYoAbzrRCDR4z+gkhI8Dg/P9vLUUOS9VzRiz
- lPb/mVJRaZEdS/w==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6216; i=a.hindborg@kernel.org;
+ h=from:subject:message-id; bh=guQ3Xee5MeRxDu9ViPdrJsqquI8Qrj7vf2OdIxcm1HI=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrJ6gerMpPkRxjLOd3enl1Ct8vXztNVA7IA5uka
+ tDZ4JDHdGWJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayeoHgAKCRD6UCkIqsW9
+ 0KMbD/0YqkrWvyhEKKynWEtkD7nUtq1XcliTLYP9hYib10XBntxX6mtl3Thh0doOr4c6vmOnw9A
+ H0VuzJJQHq1Y6ZV2wjz5DUD87CaREYy65xjC5nzBrZZ/6zZ/XKSyxrzLEDsztPrF1cwBMjYsnvm
+ yMc+aJbm7WpPuJerBVMqY4oM0L8Go0GqzBfcq6yObDbO7hH8Dfj8akTgyuu73h+uwtt1f2f3lkw
+ eCcjsUhbeiJqn1resSC6M/TGvJ5bPXGdYLoNmP05nlJFDQlk9JrW1P/7HLRyBDoHI+9WYDoV80w
+ LCj6PZ3bi1jkxcDP3/FjYkJuVgHuxyrzI0ezDj8HF0j7Uqd6lFPb4TXvAoJwarWqvkPINdHrRRw
+ 7WQ/rcXKv77WWWQaztXDSu31CMfOXWw3IQTykGhIktRhd1h5M4dT+WcVy57rHRZ5+v2q/HuZAv1
+ 2sd2qowWhUZeki9sCkmDz1TiWST1d9yvaPgSoNCqg1Zy6VP6yHUJGBo5bD0+wkhot9XQcE5mu8W
+ pDliNF4+O7AdtZf4+fexc6LGDFWo8slvsr3BooJWUirqSv8TxgKi5grWbYLsDdMuFpJRws0DS9g
+ A99zkpg/6Xdjs77zIC7ptyexIAZwSe3bFcRR0pWnvkS+GU6YfK0s8y1X5KQQzaKbwa7/C9gDOeE
+ qttRwlTPCLxIBsw==
 X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
  fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-Simplify the implementation by removing the closure-based API from
-`Guard::load` in favor of returning `Option<NonNull<c_void>>` directly.
+Add methods to find the next element in an XArray starting from a
+given index. The methods return a tuple containing the index where the
+element was found and a reference to the element.
 
-The closure-based API existed to avoid passing around untyped
-pointers. The following patches add find and entry operations that
-need to store the returned pointer in entry objects and pass it
-between internal functions, where the closure style does not scale.
-Change `load` to return the pointer directly, establishing the style
-used for the rest of the series. Pointers are still only converted to
-references at the public API boundary.
+The implementation uses the XArray state API via `xas_find` to avoid taking
+the RCU lock, as an exclusive lock is already held by `Guard`.
 
-Reviewed-by: Daniel Almeida <daniel.almeida@collabora.com>
 Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 ---
- rust/kernel/xarray.rs | 25 +++++++++++--------------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ rust/kernel/xarray.rs | 109 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 109 insertions(+)
 
 diff --git a/rust/kernel/xarray.rs b/rust/kernel/xarray.rs
-index 1db3ed3d2fc3..92483c4469e9 100644
+index 92483c4469e9..189ff34047f5 100644
 --- a/rust/kernel/xarray.rs
 +++ b/rust/kernel/xarray.rs
-@@ -236,28 +236,25 @@ fn from(value: StoreError<T>) -> Self {
- }
- 
- impl<'a, T: ForeignOwnable> Guard<'a, T> {
--    fn load<F, U>(&self, index: usize, f: F) -> Option<U>
--    where
--        F: FnOnce(NonNull<c_void>) -> U,
--    {
--        let mut state = XArrayState::new(self, index);
--        Some(f(state.load()?))
-+    #[inline]
-+    fn load(&self, index: usize) -> Option<NonNull<c_void>> {
-+        XArrayState::new(self, index).load()
+@@ -242,6 +242,22 @@ fn load(&self, index: usize) -> Option<NonNull<c_void>> {
      }
  
      /// Provides a reference to the element at the given index.
-+    #[inline]
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind}};
++    /// let xa = KBox::pin_init(new_xarray!(AllocKind::Alloc1), GFP_KERNEL)?;
++    /// let mut guard = xa.lock();
++    ///
++    /// // Expanding an empty `Alloc1` array stores an internal zero entry at
++    /// // index 0. It must not be visible through the API.
++    /// guard.store(5, KBox::new(0xcafeu32, GFP_ATOMIC)?, GFP_ATOMIC)?;
++    /// assert_eq!(guard.get(0), None);
++    /// assert_eq!(guard.find_next(0).map(|(i, v)| (i, *v)), Some((5, 0xcafe)));
++    ///
++    /// # Ok::<(), kernel::error::Error>(())
++    /// ```
+     #[inline]
      pub fn get(&self, index: usize) -> Option<T::Borrowed<'_>> {
--        self.load(index, |ptr| {
--            // SAFETY: `ptr` came from `T::into_foreign`.
--            unsafe { T::borrow(ptr.as_ptr()) }
--        })
-+        let ptr = self.load(index)?;
-+        // SAFETY: `ptr` came from `T::into_foreign`.
-+        Some(unsafe { T::borrow(ptr.as_ptr()) })
+         let ptr = self.load(index)?;
+@@ -257,6 +273,75 @@ pub fn get_mut(&mut self, index: usize) -> Option<T::BorrowedMut<'_>> {
+         Some(unsafe { T::borrow_mut(ptr.as_ptr()) })
      }
  
-     /// Provides a mutable reference to the element at the given index.
 +    #[inline]
-     pub fn get_mut(&mut self, index: usize) -> Option<T::BorrowedMut<'_>> {
--        self.load(index, |ptr| {
--            // SAFETY: `ptr` came from `T::into_foreign`.
--            unsafe { T::borrow_mut(ptr.as_ptr()) }
--        })
-+        let ptr = self.load(index)?;
-+        // SAFETY: `ptr` came from `T::into_foreign`.
-+        Some(unsafe { T::borrow_mut(ptr.as_ptr()) })
-     }
- 
++    fn load_next(&self, index: usize) -> Option<(usize, NonNull<c_void>)> {
++        XArrayState::new(self, index).load_next(usize::MAX)
++    }
++
++    /// Finds the next element starting from the given index.
++    ///
++    /// The search includes `index`. If there is an element at `index`, it is
++    /// the element that is returned.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind}};
++    /// let xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
++    /// let mut guard = xa.lock();
++    ///
++    /// guard.store(10, KBox::new(10u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
++    /// guard.store(20, KBox::new(20u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
++    ///
++    /// assert_eq!(guard.find_next(5), Some((10, &10)));
++    /// assert_eq!(guard.find_next(11), Some((20, &20)));
++    ///
++    /// // The search includes the given index.
++    /// assert_eq!(guard.find_next(10), Some((10, &10)));
++    ///
++    /// // There is no element at or after index 21.
++    /// assert_eq!(guard.find_next(21), None);
++    ///
++    /// # Ok::<(), kernel::error::Error>(())
++    /// ```
++    #[inline]
++    pub fn find_next(&self, index: usize) -> Option<(usize, T::Borrowed<'_>)> {
++        self.load_next(index)
++            // SAFETY: `ptr` came from `T::into_foreign`.
++            .map(|(index, ptr)| (index, unsafe { T::borrow(ptr.as_ptr()) }))
++    }
++
++    /// Finds the next element starting from the given index, returning a mutable reference.
++    ///
++    /// The search includes `index`. If there is an element at `index`, it is
++    /// the element that is returned.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::{prelude::*, xarray::{new_xarray, AllocKind}};
++    /// let xa = KBox::pin_init(new_xarray!(AllocKind::Alloc), GFP_KERNEL)?;
++    /// let mut guard = xa.lock();
++    ///
++    /// guard.store(10, KBox::new(10u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
++    /// guard.store(20, KBox::new(20u32, GFP_ATOMIC)?, GFP_ATOMIC)?;
++    ///
++    /// if let Some((found_index, mut_value)) = guard.find_next_mut(5) {
++    ///     assert_eq!(found_index, 10);
++    ///     *mut_value = 0x99;
++    /// }
++    ///
++    /// assert_eq!(guard.get(10).copied(), Some(0x99));
++    ///
++    /// # Ok::<(), kernel::error::Error>(())
++    /// ```
++    #[inline]
++    pub fn find_next_mut(&mut self, index: usize) -> Option<(usize, T::BorrowedMut<'_>)> {
++        self.load_next(index)
++            // SAFETY: `ptr` came from `T::into_foreign`.
++            .map(move |(index, ptr)| (index, unsafe { T::borrow_mut(ptr.as_ptr()) }))
++    }
++
      /// Removes and returns the element at the given index.
+     pub fn remove(&mut self, index: usize) -> Option<T> {
+         // SAFETY:
+@@ -381,6 +466,30 @@ fn load(&mut self) -> Option<NonNull<c_void>> {
+         // SAFETY: `xa_zero_to_null` only inspects the value of `ptr`.
+         NonNull::new(unsafe { bindings::xa_zero_to_null(ptr) }.cast())
+     }
++
++    fn load_next(&mut self, max: usize) -> Option<(usize, NonNull<c_void>)> {
++        loop {
++            // SAFETY: `self.state` is a valid `xa_state` by the type invariant. By the same
++            // invariant, `self.state.xa` aliases the xarray reachable through `self.guard`,
++            // whose lock we hold.
++            let ptr = unsafe { bindings::xas_find(&raw mut self.state, max) };
++            if ptr.is_null() {
++                break None;
++            }
++
++            // Unlike the normal API, `xas_find` does not filter out internal entries. Arrays
++            // created with [`AllocKind::Alloc1`] store `XA_ZERO_ENTRY` at index 0 when they
++            // are expanded from empty. Skip zero entries and continue the search, like the
++            // `xas_retry` loop in `xa_find` does. Retry entries cannot be observed here
++            // because they require concurrent modification of the array, and we hold the
++            // lock.
++            //
++            // SAFETY: `xa_zero_to_null` only inspects the value of `ptr`.
++            if let Some(ptr) = NonNull::new(unsafe { bindings::xa_zero_to_null(ptr) }) {
++                break Some((self.state.xa_index, ptr));
++            }
++        }
++    }
+ }
+ 
+ // SAFETY: `XArray<T>` has no shared mutable state so it is `Send` iff `T` is `Send`.
 
 -- 
 2.54.0
