@@ -1,97 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797795987;
-	b=gRrGr/99YFfphMPoDvx8k/HaEUGnIM32ivib1yEnqpv2VYI78B2hyDZTyV99F2303spG
-	 MB7z9BNZaco5qUTJ5VpqkoLW/CwJKaUSzD4udOeK6vZmxy2faS+no51Eofl6FtWLTkAzp
-	 vR8Txf3VcQwZkKFm8x84u03Nkfxr6SHyrFfSVeMHrsc/RTVOmEG2JqhiovXTPpXBggeEi
-	 r6Md4HNVEs0l1/dyvBvWaJIflzi7twiv9+nHN0SgNWTtyFiiMdZYQvtk86JLEJsdp0AXc
-	 yHV42iVeFaO8qCdcwf3FtsrSpZ8kRoXFoc5EjmgDfNeVaGGvUyiWdQS2lw/zJOQei6g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797795987;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797798072;
+	b=pfAm0405bXKllLz+oIY8zbO/YODr7SDicQdKAWsJ3zW6BeN9NTEIfxtwW+SeJ6NBQu9p
+	 Y2daWqDeVDsVBkAe1wqMui0GVZkN127BVzH21U+Y9dvXu5LQiL8Uy2LNlxfQLAUackr4F
+	 KQfAttVOHs0/SGV5uGKoULJ3fq7kdB086aTh0yf/ErYSR9vBB2NASLsU7lCcfsbMOxyR7
+	 YJDTFlH3TWEQJXONbBjRCG+Yvm0FjylRwr13wxksf/2XGm5xm6D4rPtApeQlIiO8EVyct
+	 wTvog4xuYzdAg2MJ1M1raMAGOhV4s6X/Mb1CmYMwW+WfiIZaehMV6razZ3z6Vq/RonA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797798072;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=8gT+j4yifVCBF0JbwyhNCyOZOsKxpZ0mR98g9uYZ43M=;
-	b=5r5Vu4aKIxOwGol6yGVXZeS3u3gyC4G+2bvv8B5gzVd7sQs87RGycNtmFCDG4nnTwE1M
-	 1wIXXkL0HvwS8k9HNY5tA0v/yjfSoYgKOcri0u+tUS17UtoLDH6dwCes0++LqHFWXaYje
-	 15xbpWtS8MF7QOEzhok2aPuU9bzU95/lxlMapMT95SjmOXt6khTnToOauV9M3EnaHJF1w
-	 WczsjJPG+JZ7a/QCsSlgqBXFNr8lCal3C5QA38hRwAzcqmS3B9O7zjfsl7SeqPI/yNsYr
-	 XVIvc9QXDDqXpzHcpA/WqMPIifSbotjwiPD6gNnPc0KzjbbwaMV6TEYUMAMwy1Lna+A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="LcNn7D/K";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=YNAbfPyJVPqYBz1h/39ZSqnG7XS7qqEoJdSyfIGJGrc=;
+	b=TYdPIHRUxoWfrD/M8LkqjoUXwD7yPj4SoFsJ+U2Q4Q1B5JAD7c1aHiliwZmis6Pg8hHB
+	 Rdx3oMUcGXyzCOsYQLiaYR7h52qRIxFT3EZTYovpXOJuCyFgaW/8tmkxp2bfOT8z9HFlI
+	 5YxV0c1nCS6CZP6x5feeVSM9wnQzz62cVg50LsFHOd0vZgZ6Rw6X+VzqhJk+IMVn92Man
+	 VZTN1XHhZg4oqqufqVIZ1Q3+BKpcPYiL9FmQMdSKRV1QVKGgpzftgUf7CahwAwse7Gp3+
+	 K4jvvdWwYaM1bt5TRZAgurtzuReis1nCCfxO34FIlpc4OCZJ58gGNVPwz8zBegSeYhQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=sF3IPvHI;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A014F606A31A
-	for <linux-fsdevel@vger.kernel.org>; Sun, 20 Dec 2026 19:46:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A014F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C40F7606A32F
+	for <linux-fsdevel@vger.kernel.org>; Sun, 20 Dec 2026 20:21:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C40F7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LcNn7D/K
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386bd881d39so7615382eec.1
-        for <linux-fsdevel@vger.kernel.org>; Sun, 20 Dec 2026 11:46:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797795986; cv=none;
-        d=google.com; s=arc-20260327;
-        b=c5Cpdjb9sYBXQUGgNa3wafjgG5kE8CKnFaEHyWVd4fREt9jpSXwf4Kk3K0ZBUh495g
-         N8DnKzRIFstK8RkhnNRQtjjTeoiv6Idy4/miGGTn7sWrohRHjzMaL8pAD9mKaV87zONQ
-         PVrJgdxvk48Lv6tCgJFgKUrS1MGn5FtosuoPY2G8pmov2AR/ZSkZQLe/IPDtLOuzWQ9o
-         ZkEsFUgHvHS9FNeXl5eBZdb9GjVRTX4N7wzdALOoNbAeJAYBB3yUKi5pMiqvDVzfA5/4
-         V3o8yF5FcLOyhry7J9/mpSCoLQSDlAbRiRS9LBbwGWRSn+mD1hBSyDQEphUbI+vwfVCO
-         jK0A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=8gT+j4yifVCBF0JbwyhNCyOZOsKxpZ0mR98g9uYZ43M=;
-        fh=PB/Cqfd7rEHjS8PKwY8H201+W6h7CwWuELHDErE1bVA=;
-        b=mAzVoEL4Nu2Bl7SYuuTCba4zvqGM3hiM0lX9LIpF4XJMn8akLfd0cZJ/0ZrH1/Q3nO
-         ejIYKjSxQEUVvs7dWAcQSW7jHGXRtWbvhbXg1HswTq9ETfztOlDkY9vBW7pqeqSJ4are
-         3JyYTxjK80/4ilTQAXQ7Gv93/3gi3oj8JwrZzPat0oVN4vvodTN/W941RCugMiMKxK/i
-         dt7KeXQyQBZMNW08t6HOQwShVM2TepWa8i0dAvojJRqHhKbN93/CqbnXPmu0qJFA4WOv
-         ICmDIKihaAJCbt0YtKG7Vixy78OOoGK/P0IVTww7dBLW6+LRqsU5ii4hecpwAq+h3Ttk
-         +4QQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=sF3IPvHI
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so20580335e9.1
+        for <linux-fsdevel@vger.kernel.org>; Sun, 20 Dec 2026 12:21:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797795986; x=1798400786; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8gT+j4yifVCBF0JbwyhNCyOZOsKxpZ0mR98g9uYZ43M=;
-        b=LcNn7D/KlnQhfZfH1hvP3aOzkdPpF6+67k6ybDX9Y8rF4xGMZpWeb5RzW1FsibV7Pc
-         xA6YsKApjBplB2WIQ/a3VYjdxV2wSkJvIwQW0gjPp1tJvyNL73q0mBAUYLnRLf4RGBdw
-         gwazGXiT5Wav/arbokmdnkAD2G5dB/g8czQSmkL4DhyOTZ5u6gGYmfogvCK6nY+eXJx+
-         TyhDQ3rBK7c5T/XJu9yn3Vg4AGRCg4YMnRQnejokF+p9Hyu4Cwi9BVz6Z9IzCUuzSyTp
-         jNUYBrzW6eeYEd3Ll8uYr4l0UkD+2KZ+mEiPk0JPKbuo8ASDbw/ajqDKBsO07SLzp1ZT
-         pKnQ==
+        d=chrisdown.name; s=google; t=1797798070; x=1798402870; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YNAbfPyJVPqYBz1h/39ZSqnG7XS7qqEoJdSyfIGJGrc=;
+        b=sF3IPvHIyA+uHzTsiiZc0dvYvZ7fmR954eMIhzodIoiNFvjDwzbM0YXuESvbPnHlUc
+         kuhQuxdC0Na7x5SfZS1XoPlFE/VAc2XE7Q+x3WmbeO63uBybW2cnn7qV5EThte9rnY49
+         CXi63a0MNFHRy8yGJptKknWuHdGjp7yA2Z5eI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797795986; x=1798400786;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=8gT+j4yifVCBF0JbwyhNCyOZOsKxpZ0mR98g9uYZ43M=;
-        b=JvF+7dVb2k8/e6Qq2l9vb5uhh1/iJcrHVTmOkp2/D/OzCOaKJEwlwT3A4KaMdWqqQs
-         YjaQEGephDwlnjuspYlVHeKclOppIlgflMjLAV3wQxOhhezSh3d5sOPOL26LYtP6nYcX
-         bvXE1orev6rUvSfOTD9Y3q/9025sGzdzOATPAR2pr59p9OSaNFtNwVT7Bf7kqCTG0PTi
-         ZNDW6FXiXrWiACJa/jqJapmldowSpqw31JCYw+3DbHNTSzNBcMLGEeCjhwkc8BPKCrUl
-         ACh5txoMCnwJvPRrXlgrxvNY2PU6PF0IDsQ+T1V/1JZd6pA35oCRm971paIm77WXB02B
-         JT7w==
-X-Gm-Message-State: AB4q+uH2mTkqTLjzcXHVimSueZX1G1Hvmhn5B68EUFgPM0aFQFoTMWQu
-	9NJxmqwk05J0m0lXjS153s0mVvKffijJZMDf/LWOr8m4lAOa6heJBObc3EteI5I/wuio/UDYoXn
-	vq4V1p4zXR3fCqiSi4GHHW+KPcdGg+gwczjC/
-X-Gm-Gg: AZFdTZdJxyTAsQRyGcBiLvaN5uwzdOFJ6MRF4S6e+EsJglUx5noq/dDqVAunrXjsZ2I
-	lxlQOFjeDPu4DLfptN9foIvUs3NTaTszezb8mCE/8/fMXqPq7XeuiBBFJTF3vb57D3gmIwz+KZV
-	SCgtVVaxXalXBe8xli9PD+naIr4Uypvls6BzDKogoS/uBpBCJb9fp5BzeCHX6vjXMCbb+Z6eqq3
-	b50mMwsdNlW5n7dcMCLu1Qyj7OV75VhyiPq6MLcgQifHae/EdTDrRzMVGJVLB7VcWnaXlt1hz3Z
-	gtQ3TxN0w1e0UZwNkdmWlfxO21ngoOkac/leKFDhDkX1a4El0Do/AFjMVJwc+05psL80AJc+dYu
-	/RhZWudYSpL4KTzb8Ah9k53UfEJaATjeeHL4XMDOEfpNBHS12+G7bWK0DzqlQMBee+yfkhH1xcg
-	crcAx+ye6lVurDWewP3bbJF2VCF0Kje2dE82SEN2erSGq5MvdODUcReukrfMhwwsVYwN6+H6cYg
-	ddWZwxOLaJnJQBtXiexkxRUt374k59rQoWEFmHMzftZdCJTM8QnyFkiC56tz4Q5mOaJwF+0
-X-Received: by 2002:a05:7300:220b:b0:386:bb1a:bd09 with SMTP id
- 5a478bee46e88-38a9cf769fcmr7411386eec.12.1797795985604; Sun, 20 Dec 2026
- 11:46:25 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797798070; x=1798402870;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=YNAbfPyJVPqYBz1h/39ZSqnG7XS7qqEoJdSyfIGJGrc=;
+        b=yEw8c3eETjvizskwCPvhv5Eebds+NFZZ6kBfQObtiPM5ZtUTSduKkV267TAa8XKYMY
+         K+Pm6pimvxgIm2ahNw+zHY0yBIgw28STUU3zFdLlqBMb+jhyASYw8IiIgvJAT+bPew9C
+         szmqVnDk+NePea8r6DyG3MH43q452dHEr8j1VOPu++2LlzG2qj4+k63gNit2tDT3CFSX
+         kvsYdFvXXILyphp4ZxJO/zsTXjUaLzekPLjwYsq6RHYGIn9OZpwH44Cv7ipH8O9UNl/P
+         JUX+jVdhP7Hb1vWuUuJ9idE4hZXPvsG5oKquIvg/mUrzDwRkzVLM++ryvkPeZtiDy1rB
+         CK7Q==
+X-Forwarded-Encrypted: i=1; AL+hErHrPyqx3bwsiYfMolb9FhQEACnsGegQqjwkZoUj42AkRSPbN5GVRCVPRoB5rX9LROpkKqRmLzVjZw1NB0tW@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKy+xLZdcN1TXAj2XdTdoG5bDG3M0SfynTShqVizyJ7GBKrem8
+	ISuc+8iTVQiAZBytlBbWRh9feA2rmDC9DiE3ejPcpWL5DUOk2suG004j9t/1vnJPwkw=
+X-Gm-Gg: AZFdTZeCqc4enTHW7ccg1DIHamK56HGcFVumKgx79ENEmrYmZLQT+M7bEZ4osw1Gz4x
+	wajRVj76ZoJd6VfdKN/Wh29n+cJrcg1Oku9gyz58LaVsgeJ+U6ui7t+mJAJetBOwetekGozNr7U
+	vLUNRA1ZFUKPNNd+recN6mVOnt5mbilw9wf2kHslByJd4YKSniDIb10C7bkLe0no4MWnEgsJoB/
+	J3tofrRNdNh4HN1SNbTOZ9lhblu0acymONKP9JVB7qF5xy71doY+XP9LntSCfbGK7HNAAvnBJ4C
+	/xMpKI2BEeIixk0amYqipHxWIAY52lqanz40nRT1yeifmlmu5EIYGtA4VuVv22fOpnTQelnBDUU
+	HjNf78nGlpS/OfGfFurwzjPkkr/qIu9CPARlJqgAGAk9C0ebE7TyAiZNF4qCuSZR1lA7eFrkXzC
+	qIsIkpWguWABHbk5FZtIvLewCQ6iKyKMlov/R/SKIi8X2QxZG6jJj3UNJJJtL8+44vQYzzVUAls
+	Wgo9RykG/rfups5OBvjezvffWiu0lKiL8WcXVJlLYXpSeeLEs1o/Wj93+zD0dlTjnXRe9ywKM73
+	caQOhOnw8OUHpJbJm8dVlOvsH/vPypwxqGMBpZKhc7ZT2I7+lSFLK+8T8OLBBGGnXOojqg34nYU
+	BYRSvEhWcvkumQXHRjhqoSXeurGJRdU/DlTRhkG4zA+gFqJNRWx5Mg/odja+dYN9ZU5Gl6vKBQR
+	BVhIlno+7+GoK5kq3UqH3eL+auhyST+pXYqFb+poJtaYIMACI+4WY9qbWXxNfNxjA9FcSJE2Cwk
+	OKDmvfVxwDcl/NMCKIPmKMfBTs76j/EzzOGMczLsOTDlXXMBnPVlW12YBFeLKef
+X-Received: by 2002:a05:600c:348e:b0:4bd:b783:56d8 with SMTP id 5b1f17b1804b1-4bdb7835866mr50071415e9.26.1797798069725;
+        Sun, 20 Dec 2026 12:21:09 -0800 (PST)
+Received: from chrisdown.name (82-69-42-66.dsl.in-addr.zen.co.uk. [82.69.42.66])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm150590595e9.15.2026.12.20.12.21.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 12:21:07 -0800 (PST)
+Date: Sun, 20 Dec 2026 12:21:05 -0800
+From: Chris Down <chris@chrisdown.name>
+To: pmladek@suse.com, john.ogness@linutronix.de
+Cc: rostedt@goodmis.org, senozhatsky@chromium.org, printk@lists.linux.dev,
+	leitao@debian.org, andriy.shevchenko@intel.com,
+	gregkh@linuxfoundation.org, linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org
+Subject: [PATCH v3] proc: consoles: Stop repeating the last console when the
+ list changes between reads
+Message-ID: <d4e2883c66228a2b4e0320d4b9c82501a4b730af.1797798034.git.chris@chrisdown.name>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -101,146 +98,251 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Victor Probio Lopes <victor.probio@gmail.com>
-Date: Sun, 20 Dec 2026 16:45:48 -0300
-X-Gm-Features: Aa3M54q3-wir4rsqh3ZVuXn0wdoeJ-cC20eehgSUGv6nKMIIJIWymAciFai6aRA
-Message-ID: <CAJMVJtSLXcMaejzfGxAgm3FftJxwMXi7sN1-QY3mm-ux9RJ5EQ@mail.gmail.com>
-Subject: [BUG] ntfs: RW mount stalls for minutes in ntfs_empty_logfile() after
- Windows use (7.3.x)
-To: linux-fsdevel@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-Hello,
+Since commit 0d97bae9abbe ("netconsole: register one console per
+target") in net-next, a console is registered or unregistered every time
+a netconsole target is enabled or disabled through configfs. But this
+can cause inconsistent behaviour like this;
 
-I have a dual-boot set-up, with one NVMe drive with CachyOS (btrfs)
-and another with two NTFS partitions, one for Windows and another
-meant for shared data between both OSes.
+    ttyS0                -W- (EC N  a)    4:64
+    netcons_1churn10     -W- (E  N   )
+    netcons_base0        -W- (E  N   )
+    netcons_base0        -W- (E  N   )
 
-I've been using the new in-kernel ntfs driver (the 7.1 rewrite, fs
-type "ntfs", NOT ntfs3), but right now I'm having a problem where it
-stalls for minutes on a read-write mount of an NTFS data volume that
-Windows has just used. The mount task sits in D state in
-ntfs_empty_logfile() -> ntfs_bdev_write() ->
-ntfs_read_metadata_folio() -> folio_wait_bit_common(), while the
-device is mostly idle. A clean Linux->Linux reboot is instant (it only
-happens after Windows touches the volume). I found a weird workaround
-to make it disappear by pre-filling $LogFile with 0xFF from userspace,
-which drops the mount from ~11 minutes (this was after shrinking it to
-8 MB in Windows, it used to be 64 MB but I didn't measure the time it
-took to mount that) to 34 ms.
+The reason is that when a read() needs more of the list, seq_read_iter()
+calls c_start() with the number of consoles it has shown so far.
+c_start() then counts that many entries from the head of console_list to
+find the next one. However, this only finds the right console if the
+list hasn't changed.
 
-Apparently ntfs_empty_logfile() seems to fill the whole journal
-cluster-by-cluster via ntfs_bdev_write(), which does read-modify-write
-through the bdev page cache (ntfs_read_metadata_folio()), with
-page_cache_sync_readahead() per run and only a single
-filemap_write_and_wait_range() for the first cluster. The rest is left
-to background writeback. The task blocks in folio_wait_bit_common() on
-folio state while the device is idle, hence high iowait with no
-dispatched I/O. After the driver's own clean unmount the journal is
-left 0xFF so the next mount skips this path. Windows repopulates it so
-the path runs again. A hard reset mid-empty invalidates the restart
-pages, which is why the next mount skips the path or falls back to
-read-only.
+In mainline with one netconsole target enabled this doesn't actually
+even really need a race:
 
-Could the journal-emptying path use direct/large I/O (as
-ntfs_bdev_read() does with bios) instead of dirtying the whole journal
-through the bdev page cache, or could the folio wait be fixed? I would
-be willing to provide full logs, the runlist decoder I used, or to
-test patches on this hardware.
+    # cd /sys/kernel/config/netconsole
+    # { cat; echo 1 > t1/enabled; cat; } < /proc/consoles
+    ttyS0                -W- (EC N  a)    4:64
+    netcon0              -W- (E  N   )
+    netcon0              -W- (E  N   )
 
-Below I have some other details.
+So instead, let's find the place again by a key rather than by counting.
 
-Environment:
+register_console() puts a new console either at the head of the list or
+right behind it. So let's give each console a new, higher list_id the
+first time it goes behind the head, and have a reader show the head and
+then the rest from the highest list_id down. A reader then only has to
+remember the list_id below which consoles are still to be shown, and
+which console it showed as the head.
 
-- OS: CachyOS x86_64 (Arch-based);
-- Kernel: Linux 7.3.9-1-cachyos;
-- CPU: Intel(R) Core(TM) i7-14700HX (16+12) @ 5.50 GHz
-- Lenovo LOQ 15IRX9 laptop, two NVMe SSDs (both DRAM-less, 64 MiB HMB;
-"platform quirk: setting simple suspend"):
-  - nvme0n1: Windows + shared NTFS data (p1..p6)
-  - nvme1n1: CachyOS (btrfs)
-- Affected volume: nvme0n1p6, NTFS 3.1, cluster size 4096, UUID
-D634751B34750033.
-  - Windows C: is nvme0n1p4 (mounted ro, unaffected).
-- $LogFile (MFT inode 2): 67108864 bytes (64 MB), single extent, LCN 767190,
-  - 16384 clusters, initialized_size 67108864.
-- Windows 11, hibernation disabled (powercfg /h off), Fast Startup
-off, full shutdowns confirmed (powercfg /a: hibernate unavailable).
-- Mount command:  mount -i -t ntfs -o
-rw,uid=1000,gid=1000,windows_names,nocase,noatime,umask=000
-UUID=D634751B34750033 /mnt/data
+Consoles registered while a reader is partway through the list are
+completely ignored. Once it has reached the end, further reads return
+nothing until it reads from the start again.
 
-Reproduction steps:
+Fixes: 23308ba54dcd ("console: add /proc/consoles")
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+v3:
 
-1. Boot Windows, write to the NTFS data volume, full shutdown.
-2. Boot Linux, mount the volume read-write with -t ntfs.
-3. The mount stalls for minutes and the whole session becomes
-I/O-starved (both NTFS volumes are on nvme0n1). Ctrl+C has no effect
-(D state).
-4. It eventually completes, or after a hard reset mounts (often
-read-only, inconsistent).
-5. After getting the drive to mount at least once, Linux->Linux
-reboots are instant until Windows is used again.
+- Keep a console's list_id when it is moved behind the head again, as a
+  reader which hadn't shown it yet would skip it (Sashiko)
+- Show the consoles by list_id instead of in list order, since the two
+  can now differ
 
-Evidence and investigation:
+v2: Don't use show() only (Andy)
 
-/proc/<mount-pid>/stack (identical via SysRq-w):
-> [<0>] folio_wait_bit_common+0x1a6/0x320
-> [<0>] ntfs_read_metadata_folio+0xf2/0x150 [ntfs]
-> [<0>] ntfs_bdev_write+0x61/0x1e0 [ntfs]
-> [<0>] ntfs_empty_logfile+0x2d0/0x420 [ntfs]
-> [<0>] ntfs_fill_super+0x1d59/0x2200 [ntfs]
-> [<0>] get_tree_bdev_flags+0x132/0x1b0
-> [<0>] vfs_get_tree+0x28/0xd0
-> [<0>] __se_sys_fsconfig+0x4da/0x5b0
-> [<0>] do_syscall_64+0x93/0x390
-> [<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+v2 at https://lore.kernel.org/r/16413db87c8b5e5a8b0f8e1002bb34c4287b7646.1796763728.git.chris@chrisdown.name
 
-ps: mount in D+, wchan 0; syscall 431 (fsconfig).
+ fs/proc/consoles.c      | 70 ++++++++++++++++++++++++++++++++++++-----
+ include/linux/console.h |  3 ++
+ kernel/printk/printk.c  | 13 ++++++++
+ 3 files changed, 78 insertions(+), 8 deletions(-)
 
-iostat -xz 1 (two captures):
+diff --git a/fs/proc/consoles.c b/fs/proc/consoles.c
+index b7cab1ad990d..ca36b1372020 100644
+--- a/fs/proc/consoles.c
++++ b/fs/proc/consoles.c
+@@ -68,11 +68,46 @@ static int show_console_dev(struct seq_file *m, void *v)
+ 	return 0;
+ }
+ 
++/*
++ * The console shown as the head may be behind another head by now, hence
++ * @head_id. @in_order only holds until the lock is dropped.
++ */
++struct consoles_iter {
++	u64 bound;
++	u64 head_id;
++	bool in_order;
++};
++
++static bool c_pending(const struct consoles_iter *iter,
++		      const struct console *con)
++{
++	return con->list_id && con->list_id != iter->head_id &&
++	       con->list_id < iter->bound;
++}
++
++static struct console *c_find(struct consoles_iter *iter)
++{
++	struct console *con, *next = NULL;
++	u64 last = U64_MAX;
++
++	iter->in_order = true;
++	for_each_console(con) {
++		if (!c_pending(iter, con))
++			continue;
++		if (con->list_id > last)
++			iter->in_order = false;
++		last = con->list_id;
++		if (!next || con->list_id > next->list_id)
++			next = con;
++	}
++
++	return next;
++}
++
+ static void *c_start(struct seq_file *m, loff_t *pos)
+ 	__acquires(&console_mutex)
+ {
+-	struct console *con;
+-	loff_t off = 0;
++	struct consoles_iter *iter = m->private;
+ 
+ 	/*
+ 	 * Hold the console_list_lock to guarantee safe traversal of the
+@@ -80,19 +115,37 @@ static void *c_start(struct seq_file *m, loff_t *pos)
+ 	 * place to store the SRCU cookie.
+ 	 */
+ 	console_list_lock();
+-	for_each_console(con)
+-		if (off++ == *pos)
+-			break;
+ 
+-	return con;
++	if (*pos)
++		return c_find(iter);
++
++	iter->bound = U64_MAX;
++	iter->head_id = 0;
++	return hlist_entry_safe(console_list.first, struct console, node);
+ }
+ 
+ static void *c_next(struct seq_file *m, void *v, loff_t *pos)
+ {
++	struct consoles_iter *iter = m->private;
+ 	struct console *con = v;
++	struct console *next = con;
++
++	if (*pos)
++		iter->bound = con->list_id;
++	else
++		iter->head_id = con->list_id;
++
++	if (*pos && iter->in_order) {
++		hlist_for_each_entry_continue(next, node)
++			if (c_pending(iter, next))
++				break;
++	} else {
++		next = c_find(iter);
++	}
+ 
+ 	++*pos;
+-	return hlist_entry_safe(con->node.next, struct console, node);
++	iter->bound = next ? next->list_id + 1 : 0;
++	return next;
+ }
+ 
+ static void c_stop(struct seq_file *m, void *v)
+@@ -110,7 +163,8 @@ static const struct seq_operations consoles_op = {
+ 
+ static int __init proc_consoles_init(void)
+ {
+-	proc_create_seq("consoles", 0, NULL, &consoles_op);
++	proc_create_seq_private("consoles", 0, NULL, &consoles_op,
++				sizeof(struct consoles_iter), NULL);
+ 	return 0;
+ }
+ fs_initcall(proc_consoles_init);
+diff --git a/include/linux/console.h b/include/linux/console.h
+index df23148987ee..3829c4a4ef60 100644
+--- a/include/linux/console.h
++++ b/include/linux/console.h
+@@ -325,6 +325,8 @@ struct nbcon_write_context {
+  * @dropped:		Number of unreported dropped ringbuffer records
+  * @data:		Driver private data
+  * @node:		hlist node for the console list
++ * @list_id:		Set when the console first goes behind the head of the
++ *			console list, and 0 until then
+  *
+  * @nbcon_state:	State for nbcon consoles
+  * @nbcon_seq:		Sequence number of the next record for nbcon to print
+@@ -353,6 +355,7 @@ struct console {
+ 	unsigned long		dropped;
+ 	void			*data;
+ 	struct hlist_node	node;
++	u64			list_id;
+ 
+ 	/* nbcon console specific members */
+ 
+diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+index 5dbcf8a9909b..892db158f6e0 100644
+--- a/kernel/printk/printk.c
++++ b/kernel/printk/printk.c
+@@ -98,6 +98,8 @@ HLIST_HEAD(console_list);
+ EXPORT_SYMBOL_GPL(console_list);
+ DEFINE_STATIC_SRCU(console_srcu);
+ 
++static u64 console_list_id;
++
+ /*
+  * System may need to suppress printk message under certain
+  * circumstances, like after kernel panic happens.
+@@ -4041,6 +4043,13 @@ static u64 get_init_console_seq(struct console *newcon, bool bootcon_registered)
+ #define console_first()				\
+ 	hlist_entry(console_list.first, struct console, node)
+ 
++static void console_set_list_id(struct console *con)
++{
++	lockdep_assert_console_list_lock_held();
++	if (!con->list_id)
++		con->list_id = ++console_list_id;
++}
++
+ static int unregister_console_locked(struct console *console);
+ 
+ /*
+@@ -4185,6 +4194,7 @@ void register_console(struct console *newcon)
+ 	 * Put this console in the list - keep the
+ 	 * preferred driver at the head of the list.
+ 	 */
++	newcon->list_id = 0;
+ 	if (hlist_empty(&console_list)) {
+ 		/* Ensure CON_CONSDEV is always set for the head. */
+ 		newcon->flags |= CON_CONSDEV;
+@@ -4193,9 +4203,11 @@ void register_console(struct console *newcon)
+ 	} else if (newcon->flags & CON_CONSDEV) {
+ 		/* Only the new head can have CON_CONSDEV set. */
+ 		console_srcu_write_flags(console_first(), console_first()->flags & ~CON_CONSDEV);
++		console_set_list_id(console_first());
+ 		hlist_add_head_rcu(&newcon->node, &console_list);
+ 
+ 	} else {
++		console_set_list_id(newcon);
+ 		hlist_add_behind_rcu(&newcon->node, console_list.first);
+ 	}
+ 
+@@ -4399,6 +4411,7 @@ void console_force_preferred_locked(struct console *con)
+ 
+ 	/* Only the new head can have CON_CONSDEV set. */
+ 	console_srcu_write_flags(cur_pref_con, cur_pref_con->flags & ~CON_CONSDEV);
++	console_set_list_id(cur_pref_con);
+ 	hlist_add_head_rcu(&con->node, &console_list);
+ }
+ EXPORT_SYMBOL(console_force_preferred_locked);
 
-During the stall nvme0n1 shows ~100% util, aqu-sz ~31, r_await rising
-from ~180 ms to >2 s, rareq-sz ~0.8 KB / wareq-sz ~4.6 KB, heavy
-merging:
-Device   r/s   rkB/s  rrqm/s  r_await rareq-sz  w/s  wkB/s  wrqm/s
-w_await wareq-sz  aqu-sz  %util
-nvme0n1 170.00 132.00  94.00   181.52     0.78 65.00 300.00  535.00
- 2.18     4.62   31.00  99.90
-nvme0n1  19.00  40.00  61.00  1617.42     2.11 25.00 128.00  231.00
- 4.24     5.12   30.84 100.00
-In other samples nvme0n1 is completely idle while the task stays
-blocked and %iowait sits at ~25-30%. So this is a folio-state wait
-(io_schedule), not dispatched device I/O.
+base-commit: 855c33cbf9070ef363e8a9769167e332d41c84f5
+-- 
+2.56.1
 
-dmesg (relevant lines only, no nvme timeouts/errors at any point):
-> [    1.081613] nvme 0000:06:00.0: platform quirk: setting simple suspend
-> [    1.109636] nvme nvme1: allocated 64 MiB host memory buffer (16 segments).
-> [    1.153696] nvme nvme0: allocated 64 MiB host memory buffer (16 segments).
-> [  119.573102] ntfs: volume version 3.1, dev nvme0n1p6, cluster size 4096
-
-I was able to rule these out as possible issues:
-
-Hibernation / Fast Startup: disabled and verified.
-chkdsk D: /f: no change.
-ntfsfix -d: completes instantly and successfully, but the kernel mount
-still stalls afterwards (ntfsfix does not 0xFF-fill the journal on a
-clean volume).
-Shrinking $LogFile (chkdsk /L): no change. Reverted to the 64 MB default.
-
-And this is my "hacky" workaround - filling the entire $LogFile extent
-with 0xFF from userspace before mounting:
-> tr '\000' '\377' < /dev/zero | dd of=/dev/nvme0n1p6 bs=4096 seek=767190 count=16384 conv=notrunc
-
-
-This makes the next RW mount complete in 34 ms:
-> Executed in 34.29 millis  ...  mount -i -t ntfs -o rw,...
-
-Which matches ntfs_check_logfile() setting NVolLogFileEmpty() and
-ntfs_empty_logfile() returning early. The stall is specifically in the
-journal-emptying I/O path, not device hardware or filesystem
-corruption.
-
-Kind regards,
-Victor
