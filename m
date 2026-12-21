@@ -1,72 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847619;
-	b=CYtBso3bpB6/5rM/4N2rbadwFC9W9LK0OO+s/wsaGoEZFuNrikW2dxdWCIj5ABAeJdHC
-	 6FyCgvxWIwiku7Ez57PKr8+tSzovn4a/1zLJuV4a77vNj9Ti/iWeR+Tl2+i/q7YEQJfQt
-	 ufgl9ob9mUM9iIb69KVS/k31gENdS+aJ0TVjSjpzEpi6hdlGBcC0PXv3at1GByGjUMoEE
-	 kmrO21qIib8jU0xgAMLCRA7fea3FLA58aK+XtZtBimTEWtTYujBP9PMRagd181yGwg7JA
-	 URncC3VKZjswdU3IetatPXndeKPJTkM6Ke6wS8Jf54lkYn+bJQ6TNYLqwyZs7EX5HOg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847619;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=cGLxHYFrzHhbY15c01da7G7FElrt67gEOpvOoADLsAM=;
-	b=wqOCLS5y1IxNZJISWTRy1oeF0Df8msTe8M949SB+OEaeMprlQ6fFn9dsHYRJQYs4rMxG
-	 Lno8XPi/Qdx64AguFPjsg3TmJpP3RXzk1+Njb1MFL3I73yqqbw0VJo+39F2ScdC7rxGzD
-	 sSbDOWQnpUvDcRkQROUNDJPKSpxw/8/+hAbI8Dj1oFajBUszzcDvkwg0OjeQ3cr3GMz8P
-	 vEDDwon0Bp9ySAG9DVY9r0N6eGQZierwlTFVTFM2yo1R0HezbKMYPwuJdE8joRfBI7mdp
-	 PA92vwiScU0UQRJRiqCC9xakeWwex8u2DDqAuBJzpoax1xjKP/ZKU/KQCmMlsiwdwoQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mUStBlIF;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797848544;
+	b=LtZcV6ET0UzprHH+By/6qdb1J/qqm26xd159svPhG+Hl7YqxdZ1MiN3FwP3ou0ns2r+u
+	 /+tNCSMyvlLCYMhyZDjpRB45AicTz6EX72o9jLSAOpYOom941DwbD3BMfRspFBLNoXR4q
+	 jf+7wBEocfUmOVkNlLzU2Wi9x8OignwqBBRLVmZ1r/KCh0h3Uqo3DNax4lm31VVK/SuRM
+	 gTKlwHu3rTNI1p6Vn9WfCMGkOoMHCupn6Ma0e+L+Zmo+IWH6NvoG0YCLTdaaRzgCL9pgr
+	 bwnDVsB9FSSU3YI/EwHG6TNVdQgbjMVMEy8ikoOaYShdIjAdWrcHf9f3BAiNKnLhN4g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848544;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fUwuXIHJLj/vlMkPQq4a8Nv2awA4yt4SiDl1eZCooRg=;
+	b=Z442n+bd7kWRfbXJJCbCj9BZ2O9dBOhVfHxQHI5bjUNeLGHe41rgXGVF844m21dIJmjO
+	 rdSu/6Ej/8+F0bTRFkYnVsn07CjfEbJ0geUm1JWs6tdrRQPj6B/8vom9/kNDCft4PonCk
+	 EqUIWXHjfF6/rP+9zm7TNyszFcqzBHgHhimLpUZyQrqUXLc9aSNUvvny2Sy1bPbpqJJ39
+	 YBFV9xn/rZeTgoiaz8rGPUdchLTHX7g1mD1hPNP0T8QqYS2/zLYmwufEgPJCS6ec8UIqH
+	 1AgS9uncRHQo2dWc74LjklP3zkG5Lpn8Zse/ePRXz/MQ1jqfnQTUUuWiVbaZHTnL/xg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PVaqV7Qn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14C8A606A31A
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 10:22:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PVaqV7Qn
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797848543;
+	b=IPxeEkQIwQHAMBgMMuheXEmYa8XbAcbKnQcOLaXnfiMaHgoiuqS7rUHhwOsV9TMOy9w6
+	 OYBLXwRyvi9FHmD9+5hLbcmWQUG7fUdZWGb/cEZ90QsZMB8XLeXR0u2Aovtz024ff23cU
+	 Df9w1lBqiU4ykOwma3SIaOc3Bep0Nj7/OV8yxYuht0O7FfUX/CA4W5/a0SsSSsUFgnvxg
+	 0h+p5YGw4PEfwFp7B5rNtAZqhMdJJmzYkKI5egOAVnbV7KZP3KG9amZToU7JfCTyEt/PD
+	 ErqBHmPyDNEJDM5dlvx9aCo3XAPUNtXjJ66XRTDh+nkdAQbxZScEaymVD/t6l7FY45g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797848543;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fUwuXIHJLj/vlMkPQq4a8Nv2awA4yt4SiDl1eZCooRg=;
+	b=oLDEv/ezt8/iHrVajy0kMo1VEeN9mv3Mtlg5+5OM9ezgd05zFtZyedfQEbXKx+WixwZl
+	 bp/79jmbkWSUTDjZsfTqhSC4A3AILcDZRePHdKjzcG/o8qi0PpN1xa8mW5NepGJnwAsoC
+	 oxlwuLB6ViWWFs+PJo7v1hlfm2t7VXmrzHimw4vokgDOWuPVcBj2qobY6kLLWUnmZ8Zo3
+	 re4ZNh/zLSGzZNw2/HK/hWbNFd1JRZvNkEwJDH4/hRwlaHsV9wpiGRZrExXk+xv6P/Z9w
+	 7zT0Ap1HlDOfDFeoBjCiSoNzMdgqyKpGxzINWQTH/HD4e8AThDlLux0RKJArya3IsMQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2770606A31A
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 10:06:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2770606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mUStBlIF
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-5804343488cso4021902b6e.1
-        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 02:06:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797847618; x=1798452418; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cGLxHYFrzHhbY15c01da7G7FElrt67gEOpvOoADLsAM=;
-        b=mUStBlIFFzJUrw5ixs9EKw7EeA6+0y97nT+aakGIFo0fwTDSLAkglSuzymiK4edbpg
-         n/ApHCrXjdt0eBB2uh7AZ8vmfd77PSzl6eD0QZlHhaiQKHsRg+QpWwwDVdChYvw2D8CU
-         E0oKpxeip8pVWxdiuOmpvO521kXm70w1oX8hS7niqonVz9twAMV3Br1mhkcTXj6QXxdr
-         4mp04EEuVP2Jfv+S4KQOYfU6im6RZPlcrhH40Et/esfwWJ2nahONR+oMhWPHzYD4VS8w
-         vZmDIiXCbYcx7lcvfn9c/2wYpLLLZxUrlrolJYOYtYvq03dzdldMZYjA9srQlhmKMV74
-         9gVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797847618; x=1798452418;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cGLxHYFrzHhbY15c01da7G7FElrt67gEOpvOoADLsAM=;
-        b=Wjxw60kbbUQsJnJvPvlDcVEK/wJ7PN76gBbgGlBtt44/wwoTpsP7ysnLsK6m3bniyS
-         szUxRHBo3QiuhZ0V5AWE3mrCw6N0XVUjj0uLDADihXWOA18KMLbE9aSrz391SvBQjeG6
-         0lLbNN1XU9TKQkZRic5p5dFmAaD6yenotKRBTUZMSepNpLSlOrLw5zB5lKnSYfIV2Fy6
-         RuKgfsNq10p5VPvq1YoUbdtG776rFjMoHvqYepMyp0X1zcaXF7YuQwd0fDCqyMF6mQJs
-         JmyqQu1xvOGG58L9TITl4ncE4p10O7ejzRfJtpOE7i7WsfSVnXeronsMyuHiWkYtrDV9
-         +X1w==
-X-Forwarded-Encrypted: i=1; AL+hErGmum20/kySbxCdVJ1XVpgmaoFMggGi54eRjgDr1vr/smbnbhafaw0w65JVgybpmm2h52pzvOnkO/gRhyEt@vger.kernel.org
-X-Gm-Message-State: AB4q+uFawiThfv9IhnQmECsDzue+XHRyhiUHya+NiRJd4Av8RzIBMghs
-	WklAtxYCoYIyDFp4eyPZ1QdjVHZ23G4as0y60ER7gJHMXRUmKzfUiM+cH4z+3dyGkucpkF9fgVO
-	escEzR4BhV6tX1XN4fIQF+8xGlDtFAw==
-X-Received: from iosd19.prod.google.com ([2002:a5d:9653:0:b0:9eb:3fa6:6257])
- (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:1904:b0:4fb:b543:dc3c with SMTP id 5614622812f47-584ca097ec9mr4853131b6e.5.1797847617457;
- Mon, 21 Dec 2026 02:06:57 -0800 (PST)
-Date: Mon, 21 Dec 2026 10:06:56 +0000
+	by smtp.kernel.org (Postfix) with ESMTPS id 530F11F000DA;
+	Mon, 21 Dec 2026 10:22:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797848543;
+	bh=fUwuXIHJLj/vlMkPQq4a8Nv2awA4yt4SiDl1eZCooRg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=PVaqV7QnUveucu5ISUQVDGZs2h2G56ikvetZQosOGgB8WFBkJCmzYM9dTSJqvTEQM
+	 9oOH+wFU8OpVJCWydSZB0KZd2q2LBWYZoXQlUjfw+ztD4F92K1h1HRqi1SRlm2W58W
+	 4dZgnCBuj/e6h3gqp6cEkYKqCLb5olRwa9szYUExfuytryQkpihoIbYOhcqfcVDuj/
+	 kHLMBz1C1pGgr0VxRgI0WG0+VkuthEe6s4z52wqfjqj2tQuDgFCsdPMl7UyLJVOKJp
+	 eTUf0HT/ZHidHqHeuqZlgVroiziGgHRfl6X6o9sZQlrEZ2tLpCOlwN4wK9mpaSn8wt
+	 KxGTGo8A6tbsA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D834056165;
+	Mon, 21 Dec 2026 10:22:22 +0000 (UTC)
+From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
+Date: Mon, 21 Dec 2026 11:22:18 +0100
+Subject: [PATCH] fs/file: skip trailing empty slots in dup_fd()
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -75,60 +81,117 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261221100656.2133307-1-zhenwenliang@google.com>
-Subject: [PATCH] netfs: initialise cookie list heads before the allocation
- error path
-From: Zhenwen Liang <zhenwenliang@google.com>
-To: netfs@lists.linux.dev, linux-fsdevel@vger.kernel.org
-Cc: David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-submit-dup-fd-tail-v1-1-b58867e95c96@gmail.com>
+X-B4-Tracking: v=1; b=H4sIANn9KGsC/yWMywrCMBBFf6XM2sEmQkr9FXGRx8SOmBiStAil/
+ 26iy3O55+xQKDMVuA47ZNq48Ds2EKcB7KLjg5BdY5CjVEJKgWU1gSu6NaF3WDW/kLScx0lNFzU
+ LaGLK5Pnzi97uf27Wk2ztpf4wuhCarKNd+tTxvPmCIWCi7OE4vgZXzDOZAAAA
+X-Change-ID: 20261221-submit-dup-fd-tail-ea2907673691
+To: Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797848542; l=3424;
+ i=peder.bergan@gmail.com; s=kernel-contributions;
+ h=from:subject:message-id;
+ bh=0mW5VYpTalMYUj6oFr/c3mK72fSrBQH9tfY7RLNp6/E=;
+ b=xnYGy3CreS9i4oyrvlJ4PdBFeUoEQiBBPbArZp/+nVvHkvSv5UQ9Hf4t7nR3f5Adc+fzFFuEO
+ scL3ujn4tzfAyhnpPo+luUFa2mY35q91ey5h6WJAz29ipwBU0kH1pN2
+X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
+ pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
+X-Endpoint-Received: by B4 Relay for
+ peder.bergan@gmail.com/kernel-contributions with auth_id=1395
+X-Original-From: Peder Bergan <peder.bergan@gmail.com>
+Reply-To: peder.bergan@gmail.com
+Content-Transfer-Encoding: 7bit
 
-fscache_alloc_cookie() jumps to nomem if the key or aux allocation fails,
-and fscache_free_cookie() then runs list_empty()/list_del_init() on
-commit_link and list_del() on proc_link. Both are still zeroed at that
-point, so freeing warns and then dereferences NULL in list_del().
-Initialise both heads right after the cookie is allocated.
+From: Peder Bergan <peder.bergan@gmail.com>
 
-Reproduced on next-20261218 in an x86_64 VM: an NFSv3 mount with -o fsc,
-failslab set to fail the aux kmemdup() once during a lookup; stat() of a
-new file gave the WARNING at fscache_cookie.c:58, then "list_del
-corruption, ->next is NULL" and an oops. With this patch the lookup fails
-cleanly. The failure needs the small key/aux allocation to fail.
+With only descriptors 0 through 2 open, dup_fd() visits 64 slots on
+a 64-bit machine. It holds file_lock while clearing 61 bits that are
+already clear and storing NULL in the corresponding slots.
 
-The problem was found, and this patch prepared, with the help of a
-formal analysis tool we are developing that uses AI assistance; I have
-reviewed the analysis and the patch.
+For an unfiltered copy, stop the pointer loop after the last set bit
+in open_fds. This still includes reserved slots where fd_install()
+has yet to publish the file. Round up only for the bitmap copy and
+let the existing memset after unlocking clear the remaining pointers.
 
-Fixes: 7f3283aba39a ("fscache: Implement cookie registration")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+Keep the word-aligned limit when close_range() drops descriptors
+so the loop clears their bits in the last copied word.
+
+I timed unshare(CLONE_FILES) in children sharing the parent's file
+table, with descriptors 0 through N-1 open. The table shows median
+ns per call over 24 pairs of boots on a Ryzen 7 9800X3D with one
+pinned KVM vCPU. I alternated the boot order between pairs.
+
+     N     before     after
+     3        241       131
+    32        300       247
+    64        380       373
+    65        554       434
+
+The saving disappears within the noise at a full word and returns
+when the next word has just one bit set.
+
+Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
 ---
- fs/netfs/fscache_cookie.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+The parent had previously opened and closed fd 1024. I timed only
+the unshare syscall in each child and took the median of five batches
+of 800 calls per boot. A Bash pipeline showed no clear gain. Neither
+did fork/exec when I toggled the change at boot in the same image.
 
-diff --git a/fs/netfs/fscache_cookie.c b/fs/netfs/fscache_cookie.c
-index 5a226f9cbdea..4e82d6cbde26 100644
---- a/fs/netfs/fscache_cookie.c
-+++ b/fs/netfs/fscache_cookie.c
-@@ -336,6 +336,8 @@ static struct fscache_cookie *fscache_alloc_cookie(
- 	if (!cookie)
- 		return NULL;
- 	fscache_stat(&fscache_n_cookies);
-+	INIT_LIST_HEAD(&cookie->commit_link);
-+	INIT_LIST_HEAD(&cookie->proc_link);
+The close_range and unshare selftests passed. I also checked a fork
+while a blocked FIFO open held the last slot of a bitmap word.
+---
+ fs/file.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/fs/file.c b/fs/file.c
+index fd08d34874ac68..ebdd0e89c58459 100644
+--- a/fs/file.c
++++ b/fs/file.c
+@@ -381,8 +381,9 @@ static unsigned long dup_fd_dropped_word(struct fdtable *fdt, unsigned int i,
+ }
  
- 	cookie->volume		= volume;
- 	cookie->advice		= advice;
-@@ -359,7 +361,6 @@ static struct fscache_cookie *fscache_alloc_cookie(
- 	refcount_set(&cookie->ref, 1);
- 	cookie->debug_id = atomic_inc_return(&fscache_cookie_debug_id);
- 	spin_lock_init(&cookie->lock);
--	INIT_LIST_HEAD(&cookie->commit_link);
- 	INIT_WORK(&cookie->work, fscache_cookie_worker);
- 	__fscache_set_cookie_state(cookie, FSCACHE_COOKIE_STATE_QUIESCENT);
+ /*
+- * Note that a sane fdtable size always has to be a multiple of
+- * BITS_PER_LONG, since we have bitmaps that are sized by this.
++ * Only the bitmap copy needs a whole number of words. For an ordinary
++ * fork, stop copying pointers immediately after the last open bit.
++ * With a range, process the entire last word to clear dropped bits.
+  *
+  * range is optional. When close_range() is asked to unshare dup_fd()
+  * will leave any files behind according to the range and its flags. The
+@@ -394,10 +395,10 @@ static unsigned int sane_fdtable_size(struct fdtable *fdt, struct fd_range *rang
+ 	unsigned int last = find_last_bit(fdt->open_fds, fdt->max_fds);
+ 	unsigned int i;
  
--- 
-2.98.0.rc2.307.g244b56dba8-goog
++	if (!range)
++		return last == fdt->max_fds ? 0 : last + 1;
+ 	if (last == fdt->max_fds)
+ 		return NR_OPEN_DEFAULT;
+-	if (!range)
+-		return ALIGN(last + 1, BITS_PER_LONG);
+ 
+ 	if (range->flags & FD_RANGE_CLOEXEC_ONLY) {
+ 		/* The close-on-exec bits decide what is dropped, walk the words. */
+@@ -488,7 +489,7 @@ struct files_struct *dup_fd(struct files_struct *oldf, struct fd_range *range)
+ 		open_files = sane_fdtable_size(old_fdt, range);
+ 	}
+ 
+-	copy_fd_bitmaps(new_fdt, old_fdt, open_files / BITS_PER_LONG);
++	copy_fd_bitmaps(new_fdt, old_fdt, BITS_TO_LONGS(open_files));
+ 
+ 	old_fds = old_fdt->fd;
+ 	new_fds = new_fdt->fd;
+
+---
+base-commit: a7074f67f842e58e67310f62c9c6cf7f575798ec
+change-id: 20261221-submit-dup-fd-tail-ea2907673691
+
+Best regards,
+--  
+Peder Bergan <peder.bergan@gmail.com>
+
 
