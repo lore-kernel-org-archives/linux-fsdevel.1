@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874192;
-	b=Pe7xtJRAjl0RoL1dq9aVGt1iM7I7WES12PK2gaceJWF1/AnwviLVV8bKlefOSLoW2JU+
-	 A9EwoOu+xcNjyH3JWi9EaO/xrP5uafnydPzboaQYUmhtqJ1YeTclE0dm8WIX8XnCsGlJr
-	 8wf+EswSy02HyBJzq7wv6+cOO1mOGzIFYV1K4M/ck7k0x883UDPwhwzyx2chmydG5O2OD
-	 QK6GJEcLlEiO1rc9HQ9KneJbIqyqH7JK9A9JBYc++mmeNEsjHnkaAS4rrbzDzdUkzwnJn
-	 Wg4msmQu5xtcbGJK3t8W0lH5zk+G1fFdD/lc/BHb7Xkrgrb3uZmvy5HzB03+x1m/sdg==
+	t=1797874246;
+	b=krZaG8wkvr4eVELZaWtrMTWPSfkdvWSa4a3uCwkl++Njj9obO1Er4OgiChx2bvt3Qjns
+	 SywC7tqQxRVAijoNHctzH8tY2x+BHWJhf3Vbfd6spzIrQam7yAzAxMWF5PSTAYgPbRfZd
+	 3Q8RSQM4hH4lp/ucsHWMTp0THwdeIl5iLQTNTFlymMlnx8kRNGfIp2UdE+evZlXjiaK9v
+	 c9KmYBjCxRSzA7u9GL9FYHylMNmwry2n002GjExXEerheMn6Vn0B3kaQ2VFVjefv0DFEM
+	 SOff5jfh58/Oz3GINoS+RusleKfAOUsi6Thb7i9ZujuQySj3Nzg+Ju/fGWSyqxdnFcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874246;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ONBC5+ZcvOqKnCLbIpEeHwz5aVNRcvCbTuv48u6G8IQ=;
-	b=NbQbjfw4Kc8uh/aH3NRfFiOEHQfBWbcCmeUcOjvCdfhmZi4mDhreiPlEu7nh/y9fboUg
-	 Zy6HgRLqkXM47BlaE8t12XnGCy2djGYqqib5aQndnhk+GkAfIKfAsUhb80WcLS9RzJ7Nl
-	 lDchpa21+R9pGTNxECqhuORp2JWS1pBGq8ceQWS0q8Qz31piGiIcfot9HE/Pvt3qibtUi
-	 TOOhZxSHsad3y0cpg24vksuMnC/vbD13qo5sfoLMcdEwT8LPkAyfIZWHj1yWfSYBXAQ4f
-	 6etbkfrWbYTx71/dSAQlzAZUoGEbdkPXisb2+QVtmaUqgpmeRttFkLtYNIXYonrEeHQ==
+	bh=ct2X93/6yh0vRd9czMHutxMi12kv4sOUHYFhONF3uyE=;
+	b=uHRE/sJlP+LUWfJTWSFeAbkp497WLzUT3MdyQdBhZ94PPDQkh6GZT3XwK+7qHQ5hADi9
+	 A4n1tgtlZ4qid5mk9OVB0+caJvQWrYykCeX+GHoV8+tRHlQhakFk7LxW115rwDU3U2Ksn
+	 d8XhnNd5XDG4wRiyMWaR/pW6WDR1u/3KDqiMCItYrCKUoF8cklub04Oay7LDcYqX5Lt3l
+	 Q5rhtvuihBkr/D9Atas9GGjeUgGzz+ph798yq+eRmR/g72bZYQaSM59hxIM7VM9eNL1H7
+	 kxqHPEVTmA8jKWmmMh6MbMWg7u/nlv4wQ7MVNhVRGtCkv21nLxpYWQV9xT0wR9+scBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huZ0Ft5A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEV2syMu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81C34607919D;
-	Mon, 21 Dec 2026 17:29:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C71DF60A5BC0;
+	Mon, 21 Dec 2026 17:30:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huZ0Ft5A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BD611F000DC;
-	Mon, 21 Dec 2026 17:29:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEV2syMu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A507F1F000DA;
+	Mon, 21 Dec 2026 17:30:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874192;
-	bh=ONBC5+ZcvOqKnCLbIpEeHwz5aVNRcvCbTuv48u6G8IQ=;
+	s=k20260515; t=1797874246;
+	bh=ct2X93/6yh0vRd9czMHutxMi12kv4sOUHYFhONF3uyE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=huZ0Ft5ALREjttIYT4atTqCQXEztfkdjGGqLm/90XrzdMTmDhN9Cubk8IfhlHJaL+
-	 ELozuvvTVSLVnPuoAkdi9F34yUa6xFi+IFcPBlv8Vsfs/w571VE08X72uSRP3pn3Kc
-	 7DTLPOp1r3eo9Rm5WnAtrnHNbNEV03hBCnbBy/MGt4V2Akj7Trsin22r1kHKV6JRdw
-	 abTc/M4ZXdNUb3uIvc+8QJCFtTx42CPF75lxV+osi0G7Gjznky73dEj/WunVNKsZQe
-	 VUKJnXNRBuoU3vpb2cUHG+L/LRGckaCQfzFp7K2xNluYWNPT1vWQtWaVLGt9xI3IQB
-	 Mu7UcbhXmehwg==
+	b=CEV2syMuGPtmdbbNb5CpTn6WsgMvz7hDa+qFGth25+O5iuhjCvIFPC1DbzIueU54O
+	 frHxgCquTCgIV4l72yi6WcwodhvP6dyYUuZ1ihp3S3GphP907LFu+IncO1r52bhFAs
+	 Xy2rSUGQJhYp6NdponRh8foqsEQ8ECBhQsIXYdD/HGYEY5UcYgW5IQSANL8nJl+OzZ
+	 LgKlBLyHI9/M7lX/Z6HwWgCOVpNiCQ1uinpqOVL08c5wFxPQRHRNrhm+vvnKTKB98m
+	 +QQ81X8OBarhqhWDTXE3oDUjLfmwp1/FprbacRAx1fTgfVYshkJn14LgzE5NsQRyCi
+	 DFMc5QA43oBJQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Christian Brauner <brauner@kernel.org>,
-	kernel test robot <yi1.lai@intel.com>,
-	Sasha Levin <sashal@kernel.org>,
-	viro@zeniv.linux.org.uk,
+Cc: Sasha Levin <sashal@kernel.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	sforshee@kernel.org,
+	shuah@kernel.org,
 	linux-fsdevel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] libfs: hold one mount reference for all pins
-Date: Mon, 21 Dec 2026 11:57:24 -0500
-Message-ID: <20261221171316.1184659-529-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests/mount_setattr: build with a 64-bit off_t
+Date: Mon, 21 Dec 2026 11:57:55 -0500
+Message-ID: <20261221171316.1184659-560-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,385 +71,292 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Christian Brauner <brauner@kernel.org>
+[ Upstream commit 8fa19db00bf36d334ef67b4a2157ecf3f28456cc ]
 
-[ Upstream commit 02a336a831f02a18047bacbd49018a237af8a172 ]
+With glibc on 32-bit architectures, off_t is 32 bits unless
+_FILE_OFFSET_BITS=64 is defined, so the 2 GB ftruncate() of the ext4
+image gets a negative length and the test fails:
 
-simple_pin_fs() takes a reference on the internal mount for every pin
-and simple_release_fs() drops it again. So every debugfs, tracefs,
-securityfs, configfs, apparmorfs, drm and vfio file that is created and
-removed costs a mntget() and a mntput() on that mount.
+  mount_setattr_test.c:1048:30: warning: implicit conversion from 'long long' to '__off_t' (aka 'long') changes value from 2147483648 to -2147483648 [-Wconstant-conversion]
 
-The mount comes from vfs_kern_mount() and not from kern_mount(), so it
-never gets MNT_NS_INTERNAL and mntput_no_expire() can't take the fast
-path for it. Each of those mntput()s ends up in
-mntput_no_expire_slowpath(), takes mount_lock and sums the per-cpu
-counters in mnt_get_count() to find out whether it dropped the last
-reference. It never did for anything but the last pin, that's what the
-pin count is for.
+Build the test with -D_FILE_OFFSET_BITS=64.
 
-The reference per pin never bought anything. The pin count under
-pin_fs_lock is what keeps the mount alive, nothing looks at the mount's
-refcount to find out how many pins there are and the mount is only torn
-down once the last pin is gone.
-
-Keep the reference vfs_kern_mount() returned as the one reference the
-pins hold. Further pins only bump the count and the last
-simple_release_fs() drops the reference. The refcount of a pinned mount
-now changes when it is first pinned and when the last pin goes away.
-Everything in between is a spinlock and a counter.
-
-Reported-by: kernel test robot <yi1.lai@intel.com>
-Closes: https://lore.kernel.org/oe-lkp/202610130959.d3ca4cfa-lkp@intel.com
-Link: https://patch.msgid.link/20261026-work-libfs-pin_fs-v1-1-99ef52ee10a3@kernel.org
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+Link: https://patch.msgid.link/20261103163924.641377-1-sashal@kernel.org
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `02a336a831f0` to the checked-out Linux v7.3.6 tree.** This
-tree contains the change against which Intel’s kernel test robot
-measured a **28.2% drop in `stress-ng` KVM throughput**, from 2,245 to
-1,612 operations per second. The benchmark repeatedly creates and
-destroys VMs. I traced that workload to the per-file debugfs mount
-releases that this patch eliminates. The patch applies cleanly, builds,
-and passed focused reference-lifetime tests. **The percentage of
-throughput recovered by the patch remains unverified.** [Intel
-regression report](https://lore.kernel.org/oe-lkp/202610130959.d3ca4cfa-
-lkp@intel.com) · [Upstream
-patch](https://patch.msgid.link/20261026-work-libfs-
-pin_fs-v1-1-99ef52ee10a3@kernel.org)
+Backport `8fa19db00bf36` to the **Linux 7.3.6** tree checked out at the
+start of this review. I built its `mount_setattr_test` as a 32-bit glibc
+executable and ran all ten idmapped-mount tests. **Before the patch, all
+ten failed at the same `ftruncate()` assertion. With the one-line
+Makefile change, all ten passed.** [Test results](/tmp/mount-setattr-
+review.EkpVThBY/fixture.log)
 
-## Phase 1 — Commit message
+The shared checkout moved during verification. I pinned the assessment
+to its original `HEAD`, `1a0388846138e` (`v7.3.6`), and verified that
+the test source, Makefile, and harness used for the builds matched that
+snapshot. The runtime tests used a disposable VM with a Debian
+`7.3.4+deb14-amd64` guest kernel.
 
-| Step | Record: |
+### Phase 1 — Commit message
+
+- **1.1 Record:** Subsystem `selftests/mount_setattr`. Action `build`.
+  The intent is to compile the mount selftest with a file-offset type
+  wide enough for its ext4 image.
+- **1.2 Record:** The trailers are `Signed-off-by: Sasha Levin
+  <sashal@kernel.org>`, `Link:
+  https://patch.msgid.link/20261103163924.641377-1-sashal@kernel.org`,
+  and `Signed-off-by: Christian Brauner (Amutable)
+  <brauner@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-
+  by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. The verdict
+  rests on the code and test results.
+- **1.3 Record:** The message gives the compiler diagnostic and the
+  failure mechanism. On a glibc ABI with signed 32-bit `off_t`, the
+  requested 2,147,483,648 bytes converts to −2,147,483,648. The test
+  expects `ftruncate()` to return zero. The message names no affected
+  kernel release.
+- **1.4 Record:** The build-oriented subject describes a functional fix.
+  The narrowing makes fixture setup fail before the idmapped-mount test
+  body runs. [Original submission](https://patch.msgid.link/202611031639
+  24.641377-1-sashal@kernel.org)
+
+### Phase 2 — Diff
+
+- **2.1 Record:** One file, one hunk, `+1/−1` in
+  `tools/testing/selftests/mount_setattr/Makefile`. No C function
+  changes.
+- **2.2 Record:** The hunk appends `-D_FILE_OFFSET_BITS=64` to the
+  existing `CFLAGS` for `mount_setattr_test`. Its effect is visible
+  during normal fixture setup, when the test opens the image and sets
+  its size before invoking `mkfs.ext4`. [Makefile](/home/sasha/linux-
+  cve/tools/testing/selftests/mount_setattr/Makefile:3) ·
+  [Fixture](/home/sasha/linux-
+  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:1046)
+- **2.3 Record:** This is a userspace type-width bug. On i386, the
+  original executable imports `ftruncate`; the patched executable
+  imports `ftruncate64`. A focused runtime check measured `off_t`
+  growing from four bytes to eight and the resulting file size growing
+  from zero to exactly 2 GiB.
+- **2.4 Record:** The fix preserves the intended image size and corrects
+  the interface used to request it. The flag applies to the whole test
+  executable, so it can also select large-file variants for other libc
+  calls there. Both x86-64 builds succeeded, and the file-size check
+  succeeded before and after on x86-64.
+
+### Phase 3 — Git history
+
+- **3.1 Record:** `git blame` traced the 2 GiB argument to
+  `d37d4720c3e79`, which increased the image from 2 MiB because the
+  smaller image could fail ext4 setup. The old size is present in
+  `v6.15` and the new size in `v6.16-rc1`. The introducing commit is an
+  ancestor of the local `v7.3.6` snapshot. The Makefile flags line was
+  last edited by `5d11f2d0eb39d` for a kernel-header search-path fix.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I verified the
+  introduction independently from the blamed commit’s diff and release
+  ancestry.
+- **3.3 Record:** Recent history includes `c465f5591aa84`, which raised
+  the fixture’s tmpfs capacity, and `0bd92b9fe538b`, which moved a
+  wrapper header. Neither changes the width of the `ftruncate()`
+  argument.
+- **3.4 Record:** Sasha Levin’s path-limited history shows other
+  selftest work, including the same-day 32-bit `statmount` warning fix
+  `de48f2a93e4f2`. `MAINTAINERS` lists Christian Brauner and Seth
+  Forshee for the idmapped-mount tests. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:10093)
+- **3.5 Record:** The candidate references no prerequisite commit or new
+  helper. The exact patch applies and the patched test builds against
+  the local source.
+
+### Phase 4 — Mailing list
+
+- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
+  Its revision search found one v1. The two-message thread contains the
+  submission and Brauner’s reply confirming application to `vfs.fixes`.
+  Neither message raises an objection or requests a stable backport. [Su
+  bmission](https://patch.msgid.link/20261103163924.641377-1-
+  sashal@kernel.org) · [Maintainer
+  reply](https://lore.kernel.org/all/20261105-beurteilen-derzeit-
+  auszog-9c0e0ea59233@brauner/)
+- **4.2 Record:** `b4 dig -w` and the message headers confirm that
+  Brauner and Forshee were addressed, with Shuah Khan, `linux-fsdevel`,
+  `linux-kselftest`, and `linux-kernel` copied. Brauner replied. The
+  thread has no individual review or testing trailers.
+- **4.3 Record:** The author reported testing with GCC 16 and Clang 21
+  using `-m32`, and reported the same warnings in KernelCI’s 32-bit ARM
+  builds. The linked message is the patch submission. I found no
+  separate bug report or affected-user count. I independently reproduced
+  the x86 failure.
+- **4.4 Record:** The maintainer’s reply identifies this as patch `1/1`.
+  The revision and author searches found no companion patch required for
+  this fix.
+- **4.5 Record:** The exact-subject stable-list search returned no
+  match. A broader search found older fixture-size and page-size
+  patches. I found no stable-specific nomination or objection for this
+  change in those results.
+
+### Phase 5 — Code semantics
+
+- **5.1 Record:** No function is edited. The affected code is
+  `FIXTURE_SETUP(mount_setattr_idmapped)`. [Setup
+  definition](/home/sasha/linux-
+  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:994)
+- **5.2 Record:** Ten `TEST_F(mount_setattr_idmapped, …)` cases share
+  this setup. The kselftest harness calls the fixture setup in the test
+  child and stops before the individual test body on setup failure.
+  [Harness call site](/home/sasha/linux-
+  cve/tools/testing/selftests/kselftest_harness.h:437)
+- **5.3 Record:** The relevant setup sequence is `openat()` →
+  `ftruncate()` → `mkfs.ext4` → loop mount. The assertion checks the
+  return from `ftruncate()` immediately. The local kernel’s
+  `ksys_ftruncate()` returns `-EINVAL` for a negative length. [Fixture
+  sequence](/home/sasha/linux-
+  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:1046) ·
+  [Kernel length check](/home/sasha/linux-cve/fs/open.c:198)
+- **5.4 Record:** Running the userspace selftest reaches this path
+  through the harness. The full fixture first creates a mount namespace
+  and performs mounts. The file-size failure itself was reproducible
+  with an unprivileged process and an ordinary temporary file.
+- **5.5 Record:** The local `memfd` and futex selftests also use
+  `-D_FILE_OFFSET_BITS=64`. There is one `ftruncate()` call in the
+  `mount_setattr` test directory. [memfd Makefile](/home/sasha/linux-
+  cve/tools/testing/selftests/memfd/Makefile:2) · [futex
+  Makefile](/home/sasha/linux-
+  cve/tools/testing/selftests/futex/functional/Makefile:6)
+
+### Phase 6 — Applicability to the local tree
+
+- **6.1 Record:** At `1a0388846138e`, Makefile line 3 lacks the flag and
+  test line 1048 passes `2147483648` to `ftruncate()`. The checked-out
+  stable source contains both conditions needed for the bug.
+- **6.2 Record:** `git apply --check --verbose` passed. The target
+  Makefile and test source are each byte-for-byte identical to their
+  counterparts in the candidate’s parent. No adjustment is needed.
+- **6.3 Record:** The scoped history and source checks found no
+  equivalent local fix. Building and running the unpatched snapshot
+  confirmed the bug remains observable.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **IMPORTANT**, with impact confined to filesystem
+  selftest coverage. The affected executable tests VFS idmapped mounts.
+  The patch changes only its build flags. [Selftest
+  target](/home/sasha/linux-cve/tools/testing/selftests/Makefile:81)
+- **7.2 Record:** The directory’s recent history shows ongoing
+  maintenance, including fixture sizing, new mount test cases, and
+  harness integration. The history identifies the 2 GiB size change
+  specifically as the origin of this failure.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** Affected users are developers and CI systems building
+  this selftest for a glibc ABI whose default `off_t` is 32 bits. The
+  failure removes coverage of all ten tests sharing the fixture.
+- **8.2 Record:** The trigger is deterministic whenever such a build
+  reaches image creation. It requires neither memory pressure nor a
+  race. Building the test also fails if the conversion diagnostic is
+  promoted to an error.
+- **8.3 Record:** **MEDIUM** severity for kernel validation. The
+  original executable failed all ten tests at line 1048, obscuring
+  whether the kernel’s idmapped-mount operations worked. The observed
+  failure was in the test process.
+- **8.4 Record:** **High benefit for affected test runs, low regression
+  risk.** The same guest ran both binaries: `0/10` passed before and
+  `10/10` after, with zero skips. The patch changes one compiler flag
+  for one executable. [Before-and-after test log](/tmp/mount-setattr-
+  review.EkpVThBY/fixture.log:56)
+
+### Phase 9 — Synthesis
+
+- **9.1 Record:** Evidence for backporting includes a reproduced runtime
+  failure, successful before-and-after testing, a maintainer-confirmed
+  standalone patch, and clean applicability. The limiting factor is the
+  narrow population affected. ARM execution and the total number of
+  affected users remain unverified.
+- **9.2 Record:** Applying the requested criteria to the local tree
+  gives the following results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Correct 2 GiB file size and
+  ten passing fixture tests |
+  | Fixes a real user-visible bug | PASS | Ten reproducible false
+  failures in the 32-bit selftest |
+  | Important issue | PASS | An entire fixture loses coverage; strict
+  builds also fail |
+  | Small and contained | PASS | One Makefile line replaced, `+1/−1` |
+  | No new feature or API | PASS | Uses an existing libc build flag |
+  | Applies to the local tree | PASS | Matching source blobs, clean
+  apply check, successful build |
+
+- **9.3 Record:** The **build-fix** exception applies. Correcting the
+  build also restores runtime test coverage.
+- **9.4 Record:** The direct backport is warranted for the starting
+  `v7.3.6` snapshot.
+
+### Verification
+
+| Phase | Actions and results |
 |---|---|
-| 1.1 | **Subsystem:** `libfs`. **Verb:** “hold.” The intent is to let
-all outstanding pins on one internal mount share a single mount
-reference. |
-| 1.2 | All four trailers are `Reported-by: kernel test robot
-<yi1.lai@intel.com>`, `Closes:` the Intel report, `Link:` the original
-submission, and `Signed-off-by: Christian Brauner (Amutable)
-<brauner@kernel.org>`. There is one reporter. The commit carries no
-`Fixes`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable Cc trailer.
-[Closes target](https://lore.kernel.org/oe-lkp/202610130959.d3ca4cfa-
-lkp@intel.com) · [Link target](https://patch.msgid.link/20261026-work-
-libfs-pin_fs-v1-1-99ef52ee10a3@kernel.org) |
-| 1.3 | The author identifies a redundant last-reference check on every
-pin release. These mounts have a null `mnt_ns`, so each non-null
-`mntput()` takes the mount write lock and counts references. The commit
-body gives no affected version, crash trace, or timing. The linked
-report supplies the workload, regression commit, and measurement. |
-| 1.4 | The subject understates the stable relevance. The code change is
-an optimization, but the linked report documents a substantial
-regression on a userspace workload. The evidence supports a performance
-fix. It does not establish a reference leak, premature unmount, or
-lockup. |
-
-## Phase 2 — Diff and ownership
-
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `fs/libfs.c`, with **7 additions and 5 deletions**
-across `simple_pin_fs()` and `simple_release_fs()`. |
-| 2.2 | **Pin hunk.** Previously every successful pin took
-`mntget(*mount)`, and the first creator dropped its temporary mount
-reference. With the patch, the winning creator publishes the mount and
-transfers its initial reference by clearing the local `mnt`. Later pins
-increment `*count`. A competing creator that finds a published mount
-still drops its own unused mount. **Release hunk.** Previously every
-release dropped a mount reference. Now only the decrement to zero saves
-the mount, clears the shared pointer under `pin_fs_lock`, and drops the
-reference after unlocking. |
-| 2.3 | **Performance regression in reference accounting.** On this tree
-`mnt_get_count()` makes two passes over all possible CPUs under
-`CONFIG_SMP`, separated by `smp_mb()`. An intermediate pin release
-previously paid that cost even though another pin held the mount alive.
-The patched intermediate release passes `NULL` to `mntput()`, which
-returns immediately. [Local count implementation](/home/sasha/linux-
-cve/fs/namespace.c:291) · [Local release slow path](/home/sasha/linux-
-cve/fs/namespace.c:1417) |
-| 2.4 | The ownership argument holds across allocation failure,
-competing first pins, independent mount references, and a new pin
-arriving while the previous mount’s final put is in progress. I
-exercised those cases with the extracted helper bodies. The patch adds
-no lock, changes no signature, and keeps the final `mntput()` outside
-the spinlock. The residual risk is the shared use of these helpers
-across several subsystems. |
-
-## Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 | Blame traces the per-pin `mntget()` and per-release `mntput()`
-to `1da177e4c3f41`, the Linux 2.6.12-rc2 Git import. Their earlier
-origin is unverified. The **measured regression** has a more recent
-boundary. Commit `7eb84d54fac5` introduced the two-pass count, first
-appearing in a release candidate at v7.3-rc7. It is an ancestor of local
-`HEAD`. |
-| 3.2 | There is no `Fixes:` target. I followed `7eb84d54fac5` from the
-report and verified that its parent is `bba9960c073d`, Intel’s
-comparison baseline. The change fixed an undercount during synchronous
-unmount. The candidate preserves that correctness fix and reduces how
-often pin releases need the count. |
-| 3.3 | The recent local `fs/libfs.c` history covers writeback, lookup,
-and other helpers. Upstream changes between the local file and the
-candidate’s parent affect other lines. The submitted patch stands alone.
-|
-| 3.4 | `MAINTAINERS` lists Christian Brauner as a VFS maintainer. He
-authored both the two-pass counting change and this candidate. His local
-filesystem history also includes `statmount` and `listmount` fixes. [VFS
-maintainer entry](/home/sasha/linux-cve/MAINTAINERS:10061) |
-| 3.5 | No prerequisite backport is needed. The candidate uses existing
-helpers and locking. Local commit `a291a5cf0023e` removed redundant
-barriers around the count, but the local slow path still takes the lock
-and sums the counters on every non-null release of this mount. |
-
-## Phase 4 — Mailing lists and benchmark
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by exact patch ID. Its revision
-search returned one v1 dated October 26, 2026. The retrieved thread
-contained the submission alone. I found no reviewer objection, requested
-revision, stable nomination, or independent test result in it.
-[Submission](https://patch.msgid.link/20261026-work-libfs-
-pin_fs-v1-1-99ef52ee10a3@kernel.org) |
-| 4.2 | The patch went to `linux-fsdevel`, with Alexander Viro, Jan
-Kara, the robot, and Christian Brauner copied. Viro is listed as a VFS
-maintainer and Kara as a reviewer. Neither supplied a review trailer or
-a reply in the retrieved thread. |
-| 4.3 | Intel reported **2,245 → 1,612 operations/s** in a 60-second
-`stress-ng` KVM test at 100% threads on a two-socket, 192-thread Xeon
-system. Its published config enables SMP and debugfs and builds KVM as a
-module. The report compares the regression commit with its parent. It
-contains no run with this candidate applied. One automated reporter and
-one hardware configuration are documented. [Robot
-report](https://lore.kernel.org/oe-lkp/202610130959.d3ca4cfa-
-lkp@intel.com) · [Intel test materials](https://download.01.org/0day-
-ci/archive/20261013/202610130959.d3ca4cfa-lkp@intel.com/) |
-| 4.4 | The submission is a single patch. Searches by subject and report
-identifier located the patch and the original report. The VFS
-maintainer’s merge summary in `0c8bf38058e5a` confirms the per-file
-slow-path explanation. I found no companion patch or published recovery
-measurement. |
-| 4.5 | Stable-list searches by candidate hash, regression hash, report
-identifier, and subject terms returned no matching discussion. This
-search result carries no weight in the technical verdict. |
-
-## Phase 5 — Callers and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 | The only modified functions are the exported `simple_pin_fs()`
-and `simple_release_fs()`. [Local implementations](/home/sasha/linux-
-cve/fs/libfs.c:1096) |
-| 5.2 | Direct callers include debugfs and tracefs creation, failure
-cleanup, and recursive removal helpers, securityfs and AppArmor entry
-creation/removal, configfs pin/release wrappers, DRM and AMD KFD inode
-allocation/free, VFIO device and inode lifetime paths, and
-`iomem_init_inode()`. These include normal object creation and
-destruction as well as initialization and failure cleanup. |
-| 5.3 | The relevant callees are `vfs_kern_mount()`, the `pin_fs_lock`
-operations, and `mntget()`/`mntput()`. `vfs_kern_mount()` uses
-`fc_mount()` without setting `MNT_NS_INTERNAL`. For these mounts the
-release proceeds through `mntput_no_expire_slowpath()`,
-`lock_mount_hash()`, and `mnt_get_count()`. [Mount
-creation](/home/sasha/linux-cve/fs/namespace.c:1300) · [Release
-routing](/home/sasha/linux-cve/fs/namespace.c:1467) |
-| 5.4 | The reported stressor repeatedly issues `KVM_CREATE_VM` and
-closes the VM fd. With debugfs initialized, `kvm_create_vm_debugfs()`
-creates entries for VM and vCPU statistics. Final VM teardown calls
-`kvm_destroy_vm_debugfs()`, then `debugfs_remove()`. Its `remove_one()`
-callback releases a pin **for each removed entry**. This connects the
-measured workload to the exact hunk. [Benchmark source at the tested
-revision](https://github.com/ColinIanKing/stress-
-ng/blob/f179fd9c6/stress-kvm.c) · [KVM statistics
-creation](/home/sasha/linux-cve/virt/kvm/kvm_main.c:1008) · [debugfs
-removal](/home/sasha/linux-cve/fs/debugfs/inode.c:758) |
-| 5.5 | Tracefs uses the same temporary pin around recursive removal.
-AppArmor also illustrates why independent references remain valid.
-`aa_mk_null_file()` takes its own `mntget(mount)` for `aa_null.mnt`
-before releasing its pin. The candidate preserves that reference.
-[Tracefs removal](/home/sasha/linux-cve/fs/tracefs/inode.c:758) ·
-[AppArmor caller](/home/sasha/linux-
-cve/security/apparmor/apparmorfs.c:2826) |
-
-## Phase 6 — Applicability to this checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`**, commit
-`1a0388846138`. Both the per-pin ownership code and the two-pass SMP
-counter are present. |
-| 6.2 | `git apply --check --verbose` succeeded without offsets or
-conflicts. I applied the patch to a temporary copy of the local file and
-built `libfs.o` against this checkout. Both helper symbols were present
-in the resulting x86-64 object. No backport adjustment was required. |
-| 6.3 | Inspection of the local helper bodies, scoped history searches,
-and the namespace barrier follow-up found no equivalent fix. Local
-`simple_release_fs()` still calls `mntput()` on the mount for every
-release. [Local release helper](/home/sasha/linux-cve/fs/libfs.c:1117) |
-
-## Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **CORE — VFS infrastructure.** The helper is shared, while the
-demonstrated impact is confined to workloads that exercise its callers.
-|
-| 7.2 | The last 20 local `fs/` changes show active maintenance,
-including `namei`, splice, writeback, and filesystem fixes. Blame
-establishes that the pin ownership pattern itself is long-standing. The
-recent change relevant to this decision is the higher cost of counting
-mount references. |
-
-## Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | The measured population is KVM users repeatedly creating and
-destroying VMs on an SMP system with debugfs active. Other pin-helper
-users execute the same accounting, but their performance impact was not
-measured. |
-| 8.2 | Ordinary VM creation and final release reach the path. No
-unusual error or race is needed. A process permitted to open `/dev/kvm`
-and create a VM can exercise it. Access depends on device permissions.
-The report provides no estimate of how often production workloads create
-VMs at the tested rate. |
-| 8.3 | **MEDIUM severity — substantial throughput regression.** Intel
-measured 28.2% less throughput under the stated conditions. The
-retrieved evidence documents no crash, hang, corruption, or security
-impact. |
-| 8.4 | **High benefit for the demonstrated workload, low implementation
-risk.** In a focused test with 128 overlapping pins, the original
-helpers made 128 explicit `mntget()` calls and 129 non-null `mntput()`
-calls, including the creator’s temporary put. The patched helpers made
-zero explicit gets and one non-null put. Both implementations released
-the mount at the correct time. This verifies the work eliminated without
-assigning a throughput gain to the patch. |
-
-## Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** A substantial measured regression, its introducing
-commit in local history, a verified workload-to-helper path, a self-
-contained upstream patch, a clean build, and passing ownership tests.
-**Against:** The change affects shared VFS lifetime code, and the
-performance evidence comes from one synthetic workload. **Unresolved:**
-Throughput on patched v7.3.6, production impact, and independent in-
-kernel runtime validation. |
-| 9.2 | The six requested criteria are assessed below. The local rules
-specifically recognize notable performance regressions and call for
-distribution-user impact evidence for that submission route. Intel used
-an `x86_64-rhel-9.4` configuration. I found no separate distribution-
-user report. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:16) |
-| 9.3 | No device-ID, quirk, device-tree, build, or documentation
-exception applies. |
-| 9.4 | The measured regression exists in this tree’s history, and the
-candidate demonstrably eliminates a repeated global-lock and CPU-scan
-operation on the measured path. That is sufficient technical benefit for
-this small backport. |
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **PASS** | Ownership checks,
-isolated build, and focused execution tests passed. End-to-end KVM
-recovery remains unmeasured. |
-| 2. Real bug affecting users | **PASS** | A userspace KVM workload lost
-measurable throughput after a commit present in this checkout. |
-| 3. Important issue | **PASS** | A 28.2% throughput regression on the
-documented workload is material. |
-| 4. Small and contained | **PASS** | Two adjacent helpers in one file,
-+7/−5. |
-| 5. No new feature or API | **PASS** | Both signatures and exports are
-preserved. |
-| 6. Applies to this tree | **PASS** | The exact diff applied and the
-patched translation unit compiled. |
-
-## Verification
-
-- **Phase 1.** Read the upstream Git object and compared its subject,
-  body, and four trailers with the submitted message and archived patch.
-- **Phase 2.** Inspected both diff hunks, allocation and publication,
-  the null guard in `mntput()`, `mount_lock`, and both SMP counter
-  passes. `checkpatch.pl` reported zero errors and warnings.
-- **Phase 3.** Ran bounded blame on both helpers and the release slow
-  path. Inspected the initial import, regression commit, its parent, and
-  the later barrier change. Used path-limited file and author histories,
-  checked `MAINTAINERS`, and verified ancestry with `git merge-base
-  --is-ancestor`.
-- **Phase 4.** Ran `b4 dig` by commit, revision, recipients, and thread.
-  Read the patch and robot mboxes, Intel’s config and job metadata, and
-  the VFS merge summary. Direct web fetches and some archive queries
-  failed or timed out. Direct mbox downloads and narrower `lei` searches
-  succeeded. The retrieved threads contained no follow-up test.
-- **Phase 5.** Semcode was unavailable. Used `git grep` with function
-  context, inspected the callers’ pin counters, and traced the tested
-  stress-ng revision through KVM creation, final release, and recursive
-  debugfs removal. Checked tracefs and AppArmor as independent caller
-  patterns.
-- **Phase 6.** Verified the tag, commit, and Makefile version. Compared
-  the upstream parent with local code, searched local history for
-  equivalent fixes, checked application, built the patched object in a
-  temporary directory, and inspected its symbols. The reviewed source
-  files showed no working-tree changes.
-- **Phase 7.** Checked the VFS ownership entry and the last 20 local
-  `fs/` commits against the helper-specific blame.
-- **Phase 8.** Compiled and ran the original and patched helper bodies
-  with test doubles for mount and lock operations. Checked allocation
-  failure, overlapping pins, two competing first creators, a separately
-  held mount reference, and a new pin during the previous mount’s final
-  put. All checks passed.
-- **Phase 9.** Compared the findings with the checked-out stable rules.
-  **Unverified:** No patched KVM benchmark or distribution-user impact
-  report was found. This environment has no `/dev/kvm`, and its build
-  config disables KVM. The recommendation relies on the reported
-  regression and the verified removal of slow-path calls, with no
-  assumed recovery percentage.
+| 1 | Checked the repository root, `HEAD`, version Makefile, and `make
+kernelversion`. Found the exact candidate by path-limited subject search
+on `origin/master`; the local `master` search returned no match. Read
+its full message and trailers. |
+| 2 | Inspected the patch, line counts, local Makefile, fixture, and
+glibc declarations. Built the actual target before and after with Clang
+21.1.8. Both x86-64 builds passed. The initial i386 builds lacked
+development headers; after extracting matching glibc development files
+under `/tmp`, both built and only the original emitted the narrowing
+warning. `nm` confirmed the i386 symbol change. |
+| 3 | Blamed the flag and size lines, inspected the introducing diff,
+checked release-tag contents and ancestry, and searched file, subsystem,
+and author history with path limits. These checks distinguished the
+image-size regression from nearby fixture fixes. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both archived
+messages. Direct web requests failed, including HTTP 403 from the HTML
+endpoint. Public-inbox mailbox queries succeeded for the bug
+description, author, and stable-list searches. |
+| 5 | Semcode was unavailable. Inspected the harness macros, ten fixture
+registrations, libc prototypes, syscall length check, and analogous
+selftest Makefiles. The built executable’s test listing confirmed the
+ten cases. |
+| 6 | Compared Git blob IDs and ran the exact diff through `git apply
+--check`. After detecting the concurrent checkout change in the reflog,
+rechecked the source and harness against the original commit. |
+| 7 | Read the idmapped-mount and kselftest `MAINTAINERS` entries, top-
+level selftest target list, and the latest 20 path-limited subsystem
+commits. |
+| 8 | Verified that `-Werror=constant-conversion` fails before and
+passes after. The sandbox blocked native i386 execution and mount
+namespace creation. A separate unprivileged i386 run returned `EINVAL`
+before and produced a 2 GiB file after. Both x86-64 probes produced 2
+GiB. The disposable VM then ran all ten actual i386 fixture cases with
+each binary and shut down successfully. |
+| 9 | Checked the local stable rules against the verified diff, build,
+and runtime results. The ARM observation is attributed to the submitter;
+the independent runtime evidence is from x86. |
 
 **YES**
 
- fs/libfs.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ tools/testing/selftests/mount_setattr/Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/libfs.c b/fs/libfs.c
-index 53b3d12566406..a84c46ffe0755 100644
---- a/fs/libfs.c
-+++ b/fs/libfs.c
-@@ -1074,10 +1074,11 @@ int simple_pin_fs(struct file_system_type *type, struct vfsmount **mount, int *c
- 		if (IS_ERR(mnt))
- 			return PTR_ERR(mnt);
- 		spin_lock(&pin_fs_lock);
--		if (!*mount)
-+		if (!*mount) {
- 			*mount = mnt;
-+			mnt = NULL;
-+		}
- 	}
--	mntget(*mount);
- 	++*count;
- 	spin_unlock(&pin_fs_lock);
- 	mntput(mnt);
-@@ -1087,11 +1088,12 @@ EXPORT_SYMBOL(simple_pin_fs);
+diff --git a/tools/testing/selftests/mount_setattr/Makefile b/tools/testing/selftests/mount_setattr/Makefile
+index 4d4f810cdf2c1..2e5b16fcdf10c 100644
+--- a/tools/testing/selftests/mount_setattr/Makefile
++++ b/tools/testing/selftests/mount_setattr/Makefile
+@@ -1,6 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0
+ # Makefile for mount selftests.
+-CFLAGS = -g $(KHDR_INCLUDES) -Wall -O2 -pthread
++CFLAGS = -g $(KHDR_INCLUDES) -Wall -O2 -pthread -D_FILE_OFFSET_BITS=64
  
- void simple_release_fs(struct vfsmount **mount, int *count)
- {
--	struct vfsmount *mnt;
-+	struct vfsmount *mnt = NULL;
- 	spin_lock(&pin_fs_lock);
--	mnt = *mount;
--	if (!--*count)
-+	if (!--*count) {
-+		mnt = *mount;
- 		*mount = NULL;
-+	}
- 	spin_unlock(&pin_fs_lock);
- 	mntput(mnt);
- }
+ LOCAL_HDRS += ../filesystems/wrappers.h
+ 
 -- 
 2.53.0
 
