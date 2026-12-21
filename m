@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873895;
-	b=P1jUJBwj2JN/gkHv1paPOF47r2K2gzZKF0YESdJu0PJ0nAla0ryf4FEnupsP+y7vmlOU
-	 mUMdkB3B8N/jajlPD8AA5QvzYqs7JRtRcmU4c8lVeD6ad0pvAI3UO+tjNc51Hd6vQqDWn
-	 7xTlUgsHkd+pDRcrJfbcZlfCEVPz+fNEZLlZ0/Xzoq+ly4/pFk8MZ+CidkJCnpscrX5Ee
-	 Dm+ozedsVr6G05Srh4WoBsgltBNwCqjfIRL8s1icoTu7VsZp7j/L4R8TtXE/i2v2BV6We
-	 WyjCfJd7JD7XrIFXIFWKfR7xHFCiWZl+4PN65QBPrZ5qp7t/aY2C9kgAEBs72aJYX9w==
+	t=1797874192;
+	b=Pe7xtJRAjl0RoL1dq9aVGt1iM7I7WES12PK2gaceJWF1/AnwviLVV8bKlefOSLoW2JU+
+	 A9EwoOu+xcNjyH3JWi9EaO/xrP5uafnydPzboaQYUmhtqJ1YeTclE0dm8WIX8XnCsGlJr
+	 8wf+EswSy02HyBJzq7wv6+cOO1mOGzIFYV1K4M/ck7k0x883UDPwhwzyx2chmydG5O2OD
+	 QK6GJEcLlEiO1rc9HQ9KneJbIqyqH7JK9A9JBYc++mmeNEsjHnkaAS4rrbzDzdUkzwnJn
+	 Wg4msmQu5xtcbGJK3t8W0lH5zk+G1fFdD/lc/BHb7Xkrgrb3uZmvy5HzB03+x1m/sdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873895;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874192;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=dzCpqcClL+1Id3de5oijkXxLd8L77uPDwlxt2Xj5W9Y=;
-	b=jHrJkrNavh53SSpjm20h1D8ZX0exy6WZyCU6eoPpyzbha1FS1nTDgBevRbAn1Qbj8sK0
-	 mPUW6r54p7Pl/LyYto6NJkMwbIW/HYyxBv8dw4bFeH/FaRtkspOEieg4Od4ljhvkrJsEU
-	 k2j4FCpHNo6DtBDEXSj6hxPFHgub7zXOMU8okco82njTQIJYHGQ/idW11E09D4tT7+zI3
-	 O2al++wUQ95BpBB4JAq29VxeK4xlHFhJeAR1+eL9Cbt+dpa1OwsVyvHljFh1naNzhBwzQ
-	 uiaVRO188l9WD1/+E2C6RYOe5E8i1e0ZtcsSE55a/pDeTKU5un8Mp40prI3CSxA09aQ==
+	bh=ONBC5+ZcvOqKnCLbIpEeHwz5aVNRcvCbTuv48u6G8IQ=;
+	b=NbQbjfw4Kc8uh/aH3NRfFiOEHQfBWbcCmeUcOjvCdfhmZi4mDhreiPlEu7nh/y9fboUg
+	 Zy6HgRLqkXM47BlaE8t12XnGCy2djGYqqib5aQndnhk+GkAfIKfAsUhb80WcLS9RzJ7Nl
+	 lDchpa21+R9pGTNxECqhuORp2JWS1pBGq8ceQWS0q8Qz31piGiIcfot9HE/Pvt3qibtUi
+	 TOOhZxSHsad3y0cpg24vksuMnC/vbD13qo5sfoLMcdEwT8LPkAyfIZWHj1yWfSYBXAQ4f
+	 6etbkfrWbYTx71/dSAQlzAZUoGEbdkPXisb2+QVtmaUqgpmeRttFkLtYNIXYonrEeHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B75+ZdD0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huZ0Ft5A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B9D60C9817;
-	Mon, 21 Dec 2026 17:24:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81C34607919D;
+	Mon, 21 Dec 2026 17:29:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B75+ZdD0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F611F000DA;
-	Mon, 21 Dec 2026 17:24:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huZ0Ft5A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BD611F000DC;
+	Mon, 21 Dec 2026 17:29:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873895;
-	bh=dzCpqcClL+1Id3de5oijkXxLd8L77uPDwlxt2Xj5W9Y=;
+	s=k20260515; t=1797874192;
+	bh=ONBC5+ZcvOqKnCLbIpEeHwz5aVNRcvCbTuv48u6G8IQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B75+ZdD0V5tfEeogoXiKTOTFMGpdWCY7tgmybusElsIUvKVaOhlHqvN+lBao/FWar
-	 JlImciOGom3Zo31EwP2qIkjnlyGny93ps5BY7w6FhrR4wNpMRuHdFafYIzwLeYTQdP
-	 ksqj77xopHrQ0VoyQ4RZjNN3LIoSvekZtPDjCUQhPd+cFGY1fPd3oZyLNrMNxpOAVD
-	 NazNWDh0ZQrUR0YHWZ5iMwW9Se6q9rJiKAZePMdcbXali5ukJa7fJZbj8ofXhp8ADU
-	 36sop5aTgoy39ze0jvQuEG7S6mb+78Yos1Oa16xn68WzkO1s/F+cFksy2xUvnuOg4c
-	 cBkn6guAT1MwQ==
+	b=huZ0Ft5ALREjttIYT4atTqCQXEztfkdjGGqLm/90XrzdMTmDhN9Cubk8IfhlHJaL+
+	 ELozuvvTVSLVnPuoAkdi9F34yUa6xFi+IFcPBlv8Vsfs/w571VE08X72uSRP3pn3Kc
+	 7DTLPOp1r3eo9Rm5WnAtrnHNbNEV03hBCnbBy/MGt4V2Akj7Trsin22r1kHKV6JRdw
+	 abTc/M4ZXdNUb3uIvc+8QJCFtTx42CPF75lxV+osi0G7Gjznky73dEj/WunVNKsZQe
+	 VUKJnXNRBuoU3vpb2cUHG+L/LRGckaCQfzFp7K2xNluYWNPT1vWQtWaVLGt9xI3IQB
+	 Mu7UcbhXmehwg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xiang Mei <xmei5@asu.edu>,
-	Joanne Koong <joannelkoong@gmail.com>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+Cc: Christian Brauner <brauner@kernel.org>,
+	kernel test robot <yi1.lai@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	miklos@szeredi.hu,
+	viro@zeniv.linux.org.uk,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] fuse: return -E2BIG for an oversized SETXATTR over io-uring
-Date: Mon, 21 Dec 2026 11:54:53 -0500
-Message-ID: <20261221171316.1184659-378-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] libfs: hold one mount reference for all pins
+Date: Mon, 21 Dec 2026 11:57:24 -0500
+Message-ID: <20261221171316.1184659-529-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,293 +70,385 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xiang Mei <xmei5@asu.edu>
+From: Christian Brauner <brauner@kernel.org>
 
-[ Upstream commit ab38882862f7ca0fec35b1c85a48fb51b0ae9c65 ]
+[ Upstream commit 02a336a831f02a18047bacbd49018a237af8a172 ]
 
-fuse_dev_do_read() returns -E2BIG when a SETXATTR does not fit the
-server's buffer, since the value may legitimately be that large.  The
-io-uring transport fails the copy with -EIO instead.  Map it so both
-transports agree.
+simple_pin_fs() takes a reference on the internal mount for every pin
+and simple_release_fs() drops it again. So every debugfs, tracefs,
+securityfs, configfs, apparmorfs, drm and vfio file that is created and
+removed costs a mntget() and a mntput() on that mount.
 
-Assisted-by: Claude:claude-opus-4-8
-Reviewed-by: Joanne Koong <joannelkoong@gmail.com>
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+The mount comes from vfs_kern_mount() and not from kern_mount(), so it
+never gets MNT_NS_INTERNAL and mntput_no_expire() can't take the fast
+path for it. Each of those mntput()s ends up in
+mntput_no_expire_slowpath(), takes mount_lock and sums the per-cpu
+counters in mnt_get_count() to find out whether it dropped the last
+reference. It never did for anything but the last pin, that's what the
+pin count is for.
+
+The reference per pin never bought anything. The pin count under
+pin_fs_lock is what keeps the mount alive, nothing looks at the mount's
+refcount to find out how many pins there are and the mount is only torn
+down once the last pin is gone.
+
+Keep the reference vfs_kern_mount() returned as the one reference the
+pins hold. Further pins only bump the count and the last
+simple_release_fs() drops the reference. The refcount of a pinned mount
+now changes when it is first pinned and when the last pin goes away.
+Everything in between is a spinlock and a counter.
+
+Reported-by: kernel test robot <yi1.lai@intel.com>
+Closes: https://lore.kernel.org/oe-lkp/202610130959.d3ca4cfa-lkp@intel.com
+Link: https://patch.msgid.link/20261026-work-libfs-pin_fs-v1-1-99ef52ee10a3@kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `ab38882862f7` to the checked-out **Linux
-v7.3.6** tree. A caller setting an extended attribute can receive `EIO`
-solely because the FUSE io-uring payload buffer is too small. The
-conventional FUSE transport reports `E2BIG` for that condition. The
-patch corrects the caller-visible error, its prerequisite is present,
-and it applies without adjustment. The companion fix already handles the
-panic.
+**Backport `02a336a831f0` to the checked-out Linux v7.3.6 tree.** This
+tree contains the change against which Intel’s kernel test robot
+measured a **28.2% drop in `stress-ng` KVM throughput**, from 2,245 to
+1,612 operations per second. The benchmark repeatedly creates and
+destroys VMs. I traced that workload to the per-file debugfs mount
+releases that this patch eliminates. The patch applies cleanly, builds,
+and passed focused reference-lifetime tests. **The percentage of
+throughput recovered by the patch remains unverified.** [Intel
+regression report](https://lore.kernel.org/oe-lkp/202610130959.d3ca4cfa-
+lkp@intel.com) · [Upstream
+patch](https://patch.msgid.link/20261026-work-libfs-
+pin_fs-v1-1-99ef52ee10a3@kernel.org)
 
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `fuse`, action `return`. The stated intent is to
-return `-E2BIG` for an oversized SETXATTR sent over io-uring. |
-| 1.2 | `Assisted-by: Claude:claude-opus-4-8` · `Reviewed-by: Joanne
-Koong <joannelkoong@gmail.com>` · `Signed-off-by: Xiang Mei
-<xmei5@asu.edu>` · `Signed-off-by: Miklos Szeredi
-<mszeredi@redhat.com>`. These are all the candidate’s trailers. |
-| 1.3 | The body identifies two transports reporting different errors
-when the server buffer cannot hold a SETXATTR request. It gives no
-affected version, crash trace, or separate bug report. |
-| 1.4 | This is an explicit correctness fix. The error travels back to
-the application that called `setxattr()`. |
-
-### Phase 2 — Diff
+## Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 | One hunk in `fs/fuse/dev_uring.c`, inside
-`fuse_uring_args_to_ring()`. Six insertions, zero deletions. Four lines
-explain the change and two implement it. |
-| 2.2 | Previously the function returned the payload-copy error directly
-after `fuse_copy_finish()`. The patch translates `-EIO` to `-E2BIG` when
-the opcode is `FUSE_SETXATTR`. The check runs only after a payload-copy
-failure. |
-| 2.3 | The bug is incorrect error propagation. SETXATTR supplies the
-attribute name and value as ordinary input arguments. When they exhaust
-the destination iterator, `fuse_copy_fill()` receives zero bytes and
-returns `-EIO`. The ring uses an iterator here and does not configure
-pipe buffers. [SETXATTR arguments](/home/sasha/linux-
-cve/fs/fuse/xattr.c:28) · [Copy error](/home/sasha/linux-
-cve/fs/fuse/dev.c:1064) |
-| 2.4 | The opcode, error value, and location of the check bound the
-regression risk. Header-copy and setup errors return at their own sites.
-The change adds no allocation, locking, or buffer arithmetic. [Target
-function](/home/sasha/linux-cve/fs/fuse/dev_uring.c:847) |
+| 1.1 | **Subsystem:** `libfs`. **Verb:** “hold.” The intent is to let
+all outstanding pins on one internal mount share a single mount
+reference. |
+| 1.2 | All four trailers are `Reported-by: kernel test robot
+<yi1.lai@intel.com>`, `Closes:` the Intel report, `Link:` the original
+submission, and `Signed-off-by: Christian Brauner (Amutable)
+<brauner@kernel.org>`. There is one reporter. The commit carries no
+`Fixes`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable Cc trailer.
+[Closes target](https://lore.kernel.org/oe-lkp/202610130959.d3ca4cfa-
+lkp@intel.com) · [Link target](https://patch.msgid.link/20261026-work-
+libfs-pin_fs-v1-1-99ef52ee10a3@kernel.org) |
+| 1.3 | The author identifies a redundant last-reference check on every
+pin release. These mounts have a null `mnt_ns`, so each non-null
+`mntput()` takes the mount write lock and counts references. The commit
+body gives no affected version, crash trace, or timing. The linked
+report supplies the workload, regression commit, and measurement. |
+| 1.4 | The subject understates the stable relevance. The code change is
+an optimization, but the linked report documents a substantial
+regression on a userspace workload. The evidence supports a performance
+fix. It does not establish a reference leak, premature unmount, or
+lockup. |
 
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 | Blame traces the ring’s direct `return err` to `c090c8abae4b`,
-present by v6.14-rc1. The **specific `-EIO` on exhaustion** came from
-`10a58bf0107a`, first present in this stable series at v7.3.2. The
-conventional transport’s `-E2BIG` handling traces to `1d3d752b471d` in
-2006. |
-| 3.2 | The candidate has no `Fixes:` trailer. Blame and the parent diff
-independently identify the relevant changes. |
-| 3.3 | The upstream parent, `c1338aae7b40`, changed the empty-iterator
-`BUG_ON` into a return of `-EIO`. Other file history includes copy
-cleanup, buffer pools, and zero-copy support. The candidate is patch 2
-of a two-patch series. |
-| 3.4 | Xiang Mei also authored the companion fix and `fd10f40af314`, a
-FUSE io-uring header-copy change. `MAINTAINERS` lists reviewer Joanne
-Koong and Bernd Schubert for FUSE io-uring, and Miklos Szeredi for FUSE
-core. [Maintainer entries](/home/sasha/linux-cve/MAINTAINERS:10758) |
-| 3.5 | The functional prerequisite is an exhaustion error that the
-candidate can translate. Local commit `10a58bf0107a` supplies it and is
-an ancestor of HEAD. This tree can take the candidate on its own. |
-
-### Phase 4 — Mailing-list evidence
+## Phase 2 — Diff and ownership
 
 | Step | Record: |
 |---|---|
-| 4.1 | `b4 dig` matched the upstream patch ID to v8 2/2. The separate
-errno patch first appeared in v7. Koong reviewed it and suggested
-explaining why `-EIO` identifies a short payload here. V8 added that
-comment and retained the same two executable lines. Mei reported testing
-v7. Miklos Szeredi confirmed application of the v8 series upstream. [V7
-review](https://lore.kernel.org/fuse-devel/CAJnrk1b=WoRPqKLEex-
-WuTVxjjw95Aj77Azwzv=BeR9VTu4PSA@mail.gmail.com/) · [Author’s test
-report](https://lore.kernel.org/fuse-devel/CAPpSM+TySLViMxRPcN2zjXhcdTou
-wuYYYiQzqqLQEC-W4YZnjw@mail.gmail.com/) · [V8
-thread](https://lore.kernel.org/fuse-
-devel/20260910235110.3922068-2-xmei5@asu.edu/T/) |
-| 4.2 | `b4 dig -w` confirmed that both FUSE io-uring maintainers, the
-FUSE core maintainer, `fuse-devel`, and the stable list received the
-submission. Koong supplied the recorded review. |
-| 4.3 | The candidate has no `Reported-by:` or `Link:` trailer. The
-companion patch credits Weiming Shi and records a crash on the earlier
-exhaustion path. That report establishes that the path was reached. I
-found no separate field report or affected-user count for the errno
-mismatch. [Companion submission](https://lore.kernel.org/fuse-
-devel/20260910235110.3922068-1-xmei5@asu.edu/) |
-| 4.4 | In v6 review, Koong identified a zero-copy read regression in
-the proposed bounds check and recommended separating the panic fix from
-the SETXATTR errno correction. The final series follows that advice. The
-candidate contains no bounds check on reads. [V6
-review](https://lore.kernel.org/fuse-devel/CAJnrk1aXL9QuW+USSbx2La9qgNYU
-8jybqqpoSSRo6wEAAZqxAw@mail.gmail.com/) |
-| 4.5 | The stable-archive subject search returned the v7 submission,
-Koong’s review, and v8. I found no explicit stable nomination or
-objection specific to patch 2 in those messages. The explicit stable
-trailer belongs to patch 1. |
+| 2.1 | One file, `fs/libfs.c`, with **7 additions and 5 deletions**
+across `simple_pin_fs()` and `simple_release_fs()`. |
+| 2.2 | **Pin hunk.** Previously every successful pin took
+`mntget(*mount)`, and the first creator dropped its temporary mount
+reference. With the patch, the winning creator publishes the mount and
+transfers its initial reference by clearing the local `mnt`. Later pins
+increment `*count`. A competing creator that finds a published mount
+still drops its own unused mount. **Release hunk.** Previously every
+release dropped a mount reference. Now only the decrement to zero saves
+the mount, clears the shared pointer under `pin_fs_lock`, and drops the
+reference after unlocking. |
+| 2.3 | **Performance regression in reference accounting.** On this tree
+`mnt_get_count()` makes two passes over all possible CPUs under
+`CONFIG_SMP`, separated by `smp_mb()`. An intermediate pin release
+previously paid that cost even though another pin held the mount alive.
+The patched intermediate release passes `NULL` to `mntput()`, which
+returns immediately. [Local count implementation](/home/sasha/linux-
+cve/fs/namespace.c:291) · [Local release slow path](/home/sasha/linux-
+cve/fs/namespace.c:1417) |
+| 2.4 | The ownership argument holds across allocation failure,
+competing first pins, independent mount references, and a new pin
+arriving while the previous mount’s final put is in progress. I
+exercised those cases with the extracted helper bodies. The patch adds
+no lock, changes no signature, and keeps the final `mntput()` outside
+the spinlock. The residual risk is the shared use of these helpers
+across several subsystems. |
 
-### Phase 5 — Code semantics
+## Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 5.1 | `fuse_uring_args_to_ring()` is the sole modified function. |
-| 5.2 | Its sole direct caller is `fuse_uring_copy_to_ring()`, called by
-`fuse_uring_prepare_send()`. Both ring task work and the next-request
-fetch path call `fuse_uring_prepare_send()`. [Send
-preparation](/home/sasha/linux-cve/fs/fuse/dev_uring.c:1051) |
-| 5.3 | The relevant callees are `setup_fuse_copy_state()`,
-`copy_header_to_ring()`, `fuse_copy_args()`, and `fuse_copy_finish()`.
-SETXATTR’s ordinary arguments take the `fuse_copy_one()` path. [Argument
-copy](/home/sasha/linux-cve/fs/fuse/dev.c:1348) |
-| 5.4 | `setxattr()` goes through the VFS xattr handler to
-`fuse_xattr_set()`, `fuse_setxattr()`, and `fuse_simple_request()`. On a
-ring-copy failure, `fuse_uring_req_end()` stores the error in
-`req->out.h.error`. The waiting `fuse_simple_request()` returns that
-field, and `fuse_setxattr()` propagates it. [Request
-completion](/home/sasha/linux-cve/fs/fuse/dev_uring.c:175) · [Return to
-caller](/home/sasha/linux-cve/fs/fuse/dev.c:848) |
-| 5.5 | `fuse_dev_do_read()` is the direct precedent. It completes an
-oversized SETXATTR request with `-E2BIG` and restarts the daemon read.
-The errno belongs to the filesystem operation. [Conventional
-transport](/home/sasha/linux-cve/fs/fuse/dev.c:1612) |
+| 3.1 | Blame traces the per-pin `mntget()` and per-release `mntput()`
+to `1da177e4c3f41`, the Linux 2.6.12-rc2 Git import. Their earlier
+origin is unverified. The **measured regression** has a more recent
+boundary. Commit `7eb84d54fac5` introduced the two-pass count, first
+appearing in a release candidate at v7.3-rc7. It is an ancestor of local
+`HEAD`. |
+| 3.2 | There is no `Fixes:` target. I followed `7eb84d54fac5` from the
+report and verified that its parent is `bba9960c073d`, Intel’s
+comparison baseline. The change fixed an undercount during synchronous
+unmount. The candidate preserves that correctness fix and reduces how
+often pin releases need the count. |
+| 3.3 | The recent local `fs/libfs.c` history covers writeback, lookup,
+and other helpers. Upstream changes between the local file and the
+candidate’s parent affect other lines. The submitted patch stands alone.
+|
+| 3.4 | `MAINTAINERS` lists Christian Brauner as a VFS maintainer. He
+authored both the two-pass counting change and this candidate. His local
+filesystem history also includes `statmount` and `listmount` fixes. [VFS
+maintainer entry](/home/sasha/linux-cve/MAINTAINERS:10061) |
+| 3.5 | No prerequisite backport is needed. The candidate uses existing
+helpers and locking. Local commit `a291a5cf0023e` removed redundant
+barriers around the count, but the local slow path still takes the lock
+and sums the counters on every non-null release of this mount. |
 
-### Phase 6 — Applicability to the checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. Both
-the exhausted-iterator `-EIO` and the unqualified ring error return are
-present. |
-| 6.2 | Clean apply. The local `dev_uring.c` blob is `c6dd420c4034a`,
-exactly the candidate’s preimage. `git apply --check --index` passed.
-The patched translation unit also compiled against this checkout’s
-headers with FUSE io-uring enabled for the object build. |
-| 6.3 | The local companion fix handles iterator exhaustion. Inspection
-of the ring path and a path-limited history search found no equivalent
-SETXATTR errno translation. |
-
-### Phase 7 — Subsystem context
+## Phase 4 — Mailing lists and benchmark
 
 | Step | Record: |
 |---|---|
-| 7.1 | **IMPORTANT**, with impact confined to the FUSE io-uring
-transport. `CONFIG_FUSE_IO_URING` depends on both `FUSE_FS` and
-`IO_URING`, and the connection negotiates use of the transport.
-[Kconfig](/home/sasha/linux-cve/fs/fuse/Kconfig:68) ·
-[Negotiation](/home/sasha/linux-cve/fs/fuse/inode.c:1408) |
-| 7.2 | The subsystem is active. The last 20 local `fs/fuse/` commits
-include November fixes for request handling, folio state, direct reads,
-and copy replies. |
+| 4.1 | `b4 dig` matched the submission by exact patch ID. Its revision
+search returned one v1 dated October 26, 2026. The retrieved thread
+contained the submission alone. I found no reviewer objection, requested
+revision, stable nomination, or independent test result in it.
+[Submission](https://patch.msgid.link/20261026-work-libfs-
+pin_fs-v1-1-99ef52ee10a3@kernel.org) |
+| 4.2 | The patch went to `linux-fsdevel`, with Alexander Viro, Jan
+Kara, the robot, and Christian Brauner copied. Viro is listed as a VFS
+maintainer and Kara as a reviewer. Neither supplied a review trailer or
+a reply in the retrieved thread. |
+| 4.3 | Intel reported **2,245 → 1,612 operations/s** in a 60-second
+`stress-ng` KVM test at 100% threads on a two-socket, 192-thread Xeon
+system. Its published config enables SMP and debugfs and builds KVM as a
+module. The report compares the regression commit with its parent. It
+contains no run with this candidate applied. One automated reporter and
+one hardware configuration are documented. [Robot
+report](https://lore.kernel.org/oe-lkp/202610130959.d3ca4cfa-
+lkp@intel.com) · [Intel test materials](https://download.01.org/0day-
+ci/archive/20261013/202610130959.d3ca4cfa-lkp@intel.com/) |
+| 4.4 | The submission is a single patch. Searches by subject and report
+identifier located the patch and the original report. The VFS
+maintainer’s merge summary in `0c8bf38058e5a` confirms the per-file
+slow-path explanation. I found no companion patch or published recovery
+measurement. |
+| 4.5 | Stable-list searches by candidate hash, regression hash, report
+identifier, and subject terms returned no matching discussion. This
+search result carries no weight in the technical verdict. |
 
-### Phase 8 — Impact and risk
+## Phase 5 — Callers and reachability
 
 | Step | Record: |
 |---|---|
-| 8.1 | Affected users are applications setting extended attributes on a
-FUSE filesystem using io-uring. |
-| 8.2 | The request must pass VFS size and permission checks, and its
-name plus value must exceed the ring payload capacity. A caller with
-ordinary write permission can reach this path for a `user.*` attribute.
-The condition depends on sizes, with no timing race. Field frequency is
-unverified. [Permission check](/home/sasha/linux-cve/fs/xattr.c:159) ·
-[VFS size check](/home/sasha/linux-cve/fs/xattr.c:642) |
-| 8.3 | **LOW severity on v7.3.6.** The operation fails in either case.
-The defect is that applications receive a generic I/O error for a size
-limitation. The verified local failure mode is an incorrect errno. |
-| 8.4 | **Modest benefit, very low risk.** Applications gain the same
-actionable size error under either transport. Two executable lines
-implement that correction on an existing failure path. An isolated test
-of the actual function passed eight cases before and after the change. |
+| 5.1 | The only modified functions are the exported `simple_pin_fs()`
+and `simple_release_fs()`. [Local implementations](/home/sasha/linux-
+cve/fs/libfs.c:1096) |
+| 5.2 | Direct callers include debugfs and tracefs creation, failure
+cleanup, and recursive removal helpers, securityfs and AppArmor entry
+creation/removal, configfs pin/release wrappers, DRM and AMD KFD inode
+allocation/free, VFIO device and inode lifetime paths, and
+`iomem_init_inode()`. These include normal object creation and
+destruction as well as initialization and failure cleanup. |
+| 5.3 | The relevant callees are `vfs_kern_mount()`, the `pin_fs_lock`
+operations, and `mntget()`/`mntput()`. `vfs_kern_mount()` uses
+`fc_mount()` without setting `MNT_NS_INTERNAL`. For these mounts the
+release proceeds through `mntput_no_expire_slowpath()`,
+`lock_mount_hash()`, and `mnt_get_count()`. [Mount
+creation](/home/sasha/linux-cve/fs/namespace.c:1300) · [Release
+routing](/home/sasha/linux-cve/fs/namespace.c:1467) |
+| 5.4 | The reported stressor repeatedly issues `KVM_CREATE_VM` and
+closes the VM fd. With debugfs initialized, `kvm_create_vm_debugfs()`
+creates entries for VM and vCPU statistics. Final VM teardown calls
+`kvm_destroy_vm_debugfs()`, then `debugfs_remove()`. Its `remove_one()`
+callback releases a pin **for each removed entry**. This connects the
+measured workload to the exact hunk. [Benchmark source at the tested
+revision](https://github.com/ColinIanKing/stress-
+ng/blob/f179fd9c6/stress-kvm.c) · [KVM statistics
+creation](/home/sasha/linux-cve/virt/kvm/kvm_main.c:1008) · [debugfs
+removal](/home/sasha/linux-cve/fs/debugfs/inode.c:758) |
+| 5.5 | Tracefs uses the same temporary pin around recursive removal.
+AppArmor also illustrates why independent references remain valid.
+`aa_mk_null_file()` takes its own `mntget(mount)` for `aa_null.mnt`
+before releasing its pin. The candidate preserves that reference.
+[Tracefs removal](/home/sasha/linux-cve/fs/tracefs/inode.c:758) ·
+[AppArmor caller](/home/sasha/linux-
+cve/security/apparmor/apparmorfs.c:2826) |
 
-### Phase 9 — Stable rules and decision
+## Phase 6 — Applicability to this checkout
 
 | Step | Record: |
 |---|---|
-| 9.1 | **For:** the wrong errno reaches userspace, the conventional
-transport establishes the intended behavior, the prerequisite is
-present, the exact hunk applies, and the code was reviewed and tested.
-**Against:** the affected configuration and failure condition are
-narrow, and the operation already fails safely. **Unresolved:** field
-frequency and an end-to-end run on a patched v7.3.6 mount. |
-| 9.2.1 — Correct and tested | **PASS.** The author reported testing v7.
-V8 has identical executable changes. The patched object compiled
-locally, and the isolated before-and-after test passed. |
-| 9.2.2 — Real user-visible bug | **PASS.** The request completion and
-syscall return paths preserve the incorrect `EIO`. |
-| 9.2.3 — Important issue | **FAIL** under the severe-impact criterion.
-The verified impact is an errno mismatch. The checked-out stable rules
-also admit concrete user-visible bugs below crash severity. [Stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10) |
-| 9.2.4 — Small and contained | **PASS.** Six added lines in one
-function, including the four-line comment. |
-| 9.2.5 — No new feature or API | **PASS.** The change restores
-established FUSE error behavior. |
-| 9.2.6 — Applies to this tree | **PASS.** Exact preimage, successful
-apply check, and prerequisite verified in HEAD. |
-| 9.3 | No device-ID, hardware-quirk, device-tree, build, or
-documentation exception applies. |
-| 9.4 | Backport to v7.3.6. The established error contract and the
-tightly bounded change justify taking this correction despite its low
-severity. |
+| 6.1 | `git describe HEAD` returned **`v7.3.6`**, commit
+`1a0388846138`. Both the per-pin ownership code and the two-pass SMP
+counter are present. |
+| 6.2 | `git apply --check --verbose` succeeded without offsets or
+conflicts. I applied the patch to a temporary copy of the local file and
+built `libfs.o` against this checkout. Both helper symbols were present
+in the resulting x86-64 object. No backport adjustment was required. |
+| 6.3 | Inspection of the local helper bodies, scoped history searches,
+and the namespace barrier follow-up found no equivalent fix. Local
+`simple_release_fs()` still calls `mntput()` on the mount for every
+release. [Local release helper](/home/sasha/linux-cve/fs/libfs.c:1117) |
 
-### Verification
+## Phase 7 — Subsystem context
 
-- **Phase 1.** Matched the subject in path-limited history and read the
-  full upstream commit with `git show`. Its message and trailers match
-  the supplied candidate.
-- **Phase 2.** Inspected the patch, numstat, surrounding function,
-  iterator handling, and conventional FUSE read path. Confirmed one
-  hunk, six insertions, and the two distinct errno paths.
-- **Phase 3.** Ran targeted blame, inspected the introducing and
-  companion commits, checked ancestry against HEAD and release tags, and
-  searched file and author history with path limits. Confirmed the ring
-  code’s origin, the local prerequisite, and the maintainer roles.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
-  the v6, v7, and v8 mailboxes and compared the executable additions in
-  v7 and v8. Direct web archive views failed, but lore’s mailbox
-  endpoint returned the submissions, review, and stable-list search
-  results. The reporter search yielded no separate errno report.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and source
-  inspection to trace the VFS handler, request queue, both ring-send
-  contexts, copy helpers, completion, and return to the caller.
-- **Phase 6.** Checked `git describe HEAD`, Makefile version fields,
-  file blob identity, ancestry, related-fix history, and `git apply
-  --check --index`. Compiled the patched `dev_uring.o` in a temporary
-  directory with this checkout’s headers. The tracked FUSE sources were
-  clean afterward.
-- **Phase 7.** Read `MAINTAINERS`, Kconfig, the FUSE Makefile, transport
-  negotiation, and the latest 20 path-limited subsystem commits.
-- **Phase 8.** Checked VFS permissions, VFS size validation, ring
-  sizing, and error propagation. Compiled and ran the actual before-and-
-  after `fuse_uring_args_to_ring()` with mocked helpers. All eight cases
-  passed in each version, covering the intended translation, other
-  opcodes, other errors, success, and cleanup.
+| Step | Record: |
+|---|---|
+| 7.1 | **CORE — VFS infrastructure.** The helper is shared, while the
+demonstrated impact is confined to workloads that exercise its callers.
+|
+| 7.2 | The last 20 local `fs/` changes show active maintenance,
+including `namei`, splice, writeback, and filesystem fixes. Blame
+establishes that the pin ownership pattern itself is long-standing. The
+recent change relevant to this decision is the higher cost of counting
+mount references. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | The measured population is KVM users repeatedly creating and
+destroying VMs on an SMP system with debugfs active. Other pin-helper
+users execute the same accounting, but their performance impact was not
+measured. |
+| 8.2 | Ordinary VM creation and final release reach the path. No
+unusual error or race is needed. A process permitted to open `/dev/kvm`
+and create a VM can exercise it. Access depends on device permissions.
+The report provides no estimate of how often production workloads create
+VMs at the tested rate. |
+| 8.3 | **MEDIUM severity — substantial throughput regression.** Intel
+measured 28.2% less throughput under the stated conditions. The
+retrieved evidence documents no crash, hang, corruption, or security
+impact. |
+| 8.4 | **High benefit for the demonstrated workload, low implementation
+risk.** In a focused test with 128 overlapping pins, the original
+helpers made 128 explicit `mntget()` calls and 129 non-null `mntput()`
+calls, including the creator’s temporary put. The patched helpers made
+zero explicit gets and one non-null put. Both implementations released
+the mount at the correct time. This verifies the work eliminated without
+assigning a throughput gain to the patch. |
+
+## Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** A substantial measured regression, its introducing
+commit in local history, a verified workload-to-helper path, a self-
+contained upstream patch, a clean build, and passing ownership tests.
+**Against:** The change affects shared VFS lifetime code, and the
+performance evidence comes from one synthetic workload. **Unresolved:**
+Throughput on patched v7.3.6, production impact, and independent in-
+kernel runtime validation. |
+| 9.2 | The six requested criteria are assessed below. The local rules
+specifically recognize notable performance regressions and call for
+distribution-user impact evidence for that submission route. Intel used
+an `x86_64-rhel-9.4` configuration. I found no separate distribution-
+user report. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:16) |
+| 9.3 | No device-ID, quirk, device-tree, build, or documentation
+exception applies. |
+| 9.4 | The measured regression exists in this tree’s history, and the
+candidate demonstrably eliminates a repeated global-lock and CPU-scan
+operation on the measured path. That is sufficient technical benefit for
+this small backport. |
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | **PASS** | Ownership checks,
+isolated build, and focused execution tests passed. End-to-end KVM
+recovery remains unmeasured. |
+| 2. Real bug affecting users | **PASS** | A userspace KVM workload lost
+measurable throughput after a commit present in this checkout. |
+| 3. Important issue | **PASS** | A 28.2% throughput regression on the
+documented workload is material. |
+| 4. Small and contained | **PASS** | Two adjacent helpers in one file,
++7/−5. |
+| 5. No new feature or API | **PASS** | Both signatures and exports are
+preserved. |
+| 6. Applies to this tree | **PASS** | The exact diff applied and the
+patched translation unit compiled. |
+
+## Verification
+
+- **Phase 1.** Read the upstream Git object and compared its subject,
+  body, and four trailers with the submitted message and archived patch.
+- **Phase 2.** Inspected both diff hunks, allocation and publication,
+  the null guard in `mntput()`, `mount_lock`, and both SMP counter
+  passes. `checkpatch.pl` reported zero errors and warnings.
+- **Phase 3.** Ran bounded blame on both helpers and the release slow
+  path. Inspected the initial import, regression commit, its parent, and
+  the later barrier change. Used path-limited file and author histories,
+  checked `MAINTAINERS`, and verified ancestry with `git merge-base
+  --is-ancestor`.
+- **Phase 4.** Ran `b4 dig` by commit, revision, recipients, and thread.
+  Read the patch and robot mboxes, Intel’s config and job metadata, and
+  the VFS merge summary. Direct web fetches and some archive queries
+  failed or timed out. Direct mbox downloads and narrower `lei` searches
+  succeeded. The retrieved threads contained no follow-up test.
+- **Phase 5.** Semcode was unavailable. Used `git grep` with function
+  context, inspected the callers’ pin counters, and traced the tested
+  stress-ng revision through KVM creation, final release, and recursive
+  debugfs removal. Checked tracefs and AppArmor as independent caller
+  patterns.
+- **Phase 6.** Verified the tag, commit, and Makefile version. Compared
+  the upstream parent with local code, searched local history for
+  equivalent fixes, checked application, built the patched object in a
+  temporary directory, and inspected its symbols. The reviewed source
+  files showed no working-tree changes.
+- **Phase 7.** Checked the VFS ownership entry and the last 20 local
+  `fs/` commits against the helper-specific blame.
+- **Phase 8.** Compiled and ran the original and patched helper bodies
+  with test doubles for mount and lock operations. Checked allocation
+  failure, overlapping pins, two competing first creators, a separately
+  held mount reference, and a new pin during the previous mount’s final
+  put. All checks passed.
 - **Phase 9.** Compared the findings with the checked-out stable rules.
-  **Unverified:** a mounted-filesystem run on patched v7.3.6 and
-  production incidence. This environment has no `/dev/fuse`, and its
-  existing build configuration disables FUSE.
+  **Unverified:** No patched KVM benchmark or distribution-user impact
+  report was found. This environment has no `/dev/kvm`, and its build
+  config disables KVM. The recommendation relies on the reported
+  regression and the verified removal of slow-path calls, with no
+  assumed recovery percentage.
 
 **YES**
 
- fs/fuse/dev_uring.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ fs/libfs.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
-index c6dd420c4034a..460776cd69cdc 100644
---- a/fs/fuse/dev_uring.c
-+++ b/fs/fuse/dev_uring.c
-@@ -893,6 +893,12 @@ static int fuse_uring_args_to_ring(struct fuse_req *req,
- 	fuse_copy_finish(&cs);
- 	if (err) {
- 		pr_info_ratelimited("%s fuse_copy_args failed\n", __func__);
-+		/*
-+		 * fuse-uring does not use pipe buffers, so -EIO here can only
-+		 * mean the in-args did not fit ent->payload
-+		 */
-+		if (err == -EIO && args->opcode == FUSE_SETXATTR)
-+			err = -E2BIG;
- 		return err;
+diff --git a/fs/libfs.c b/fs/libfs.c
+index 53b3d12566406..a84c46ffe0755 100644
+--- a/fs/libfs.c
++++ b/fs/libfs.c
+@@ -1074,10 +1074,11 @@ int simple_pin_fs(struct file_system_type *type, struct vfsmount **mount, int *c
+ 		if (IS_ERR(mnt))
+ 			return PTR_ERR(mnt);
+ 		spin_lock(&pin_fs_lock);
+-		if (!*mount)
++		if (!*mount) {
+ 			*mount = mnt;
++			mnt = NULL;
++		}
  	}
+-	mntget(*mount);
+ 	++*count;
+ 	spin_unlock(&pin_fs_lock);
+ 	mntput(mnt);
+@@ -1087,11 +1088,12 @@ EXPORT_SYMBOL(simple_pin_fs);
  
+ void simple_release_fs(struct vfsmount **mount, int *count)
+ {
+-	struct vfsmount *mnt;
++	struct vfsmount *mnt = NULL;
+ 	spin_lock(&pin_fs_lock);
+-	mnt = *mount;
+-	if (!--*count)
++	if (!--*count) {
++		mnt = *mount;
+ 		*mount = NULL;
++	}
+ 	spin_unlock(&pin_fs_lock);
+ 	mntput(mnt);
+ }
 -- 
 2.53.0
 
