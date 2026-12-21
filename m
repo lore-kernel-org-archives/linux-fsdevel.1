@@ -1,58 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864056;
-	b=aM0shJmyEsC+NZx5RdXdAdjtacazeM0IvPZOoCpJsnqjoELeHZv5b2PW3AmagZRoGvu/
-	 qeH/Wfxvc76q2elExN3SWJXjPZTDSXHcoP2TzdgdkBZrBU8ken0zdM3KsDViFXcIYPJd8
-	 pU8yINL0yjWOUTOZxo1qlcyPy9tqfvjs6+BDaTcCiwtUUayVtwD2+fHm8lkTk1dFfR04J
-	 g55lQhAwkQiFcYWAXo2MkJuuNyGUPKgoqOCzrin9QsRQjWM+85YWDwN3gFpiEbo56L4Ao
-	 NAskMfY23hBfMvC8KyZjMW0SibgT5acK2Ij5lNfgLucfanZXQ4YcrR8a1qzL0VGTMcQ==
+	t=1797864158;
+	b=LG7jm8NVc2I5FnAEpjlqrjYp5laO0O51zuqDjLIiGXAkVhaw7nwVDemCTXzMdu7nQxlU
+	 43ZirUZnr00AcCQ2qPjkyEaAABs+famuu9KByMbFKBMoDRj2tD2/1lnYdxAIxS7xgLU4+
+	 Cot4Ev05rSLtd77HAkDzoTundjlqN5mMITsY1JfC+A5tQxMonvWVKaPICoTrAnGf1G4qW
+	 hR98VuThlPd4Nl+GjJuGPydSoSWcdNkuknHjVxtqsUiQHmqpf4e89UbyUFayNg3eXHSqJ
+	 4updYPYa0fX2HqQgKXgaaW/tAPiR3lmtyTXg9JX5hFXaPtFGOFzyBVERwUB0bplyNOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864056;
-	h=DMARC-Filter:DKIM-Signature:Subject:Content-Transfer-Encoding:
-	 Content-Type:X-Original-From:Cc:Date:Mime-Version:X-Mailer:To:From:
-	 Message-Id:X-Lms-Return-Path;
-	bh=X+H6e/DV3uLug5wx/yhstLtFBo05M5S4wzdhwrbR76k=;
-	b=qn5XwIQDH2cruC5ZIcKN6q1bFMlGmm+tEr8A4IlJMQ+3OJBvmHeQHNoqsDuNtpBK124S
-	 fzuOAj6U0KtlIVdZpSjZ9YvxrjpvLwtJ4Z1zLGbpizbMhrp42/6sKKf7TIXm7EKaJuvRM
-	 +PwS5Zecgz3x7KWault5gSCOv6CDmN0mQZ0bF4FKAFBK6tlEh1AE65228EJzcDgin0wv6
-	 9Ko4nWkAYYsBvm0skKmMvVLDf1n+/LIh5IYMKo+OsFoPvfNH4mP++NP8+/Dq957tIXQsf
-	 746+8NI8UAdYfsE2FJiNkCMZYVVskB0mur+yihJQ1FWHY1cLFRDBo5oaCS2+U2VKztg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864158;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
+	bh=7bs8AhLtzNEzLd+WsnSeijDAZ7QsepPGA66oreV//Og=;
+	b=NrWJ+/8l6yriwttgcWYUUgD5mq7K6jkom52Ik2oAoa9tdKXJZLEHek6C0FCyxlTPqg+z
+	 NttZK5RstAmyr8ShVytbH8BjpdxsAEWkdSCHFdC+1j4jW344paAtftJyflY597jVwKNYA
+	 TPkw7d0Sbk/zWRVYOEKSFCbgav6wLonq549tZAPMGOso7tjr3ujV2Yu9za4djMRGhloYq
+	 v5l0FX7gzh9E2E283ZG/+0tlmg8z5r9gL3GNvaWD8Qr4LKwt1IBJfiYKycroXz4IE0zoE
+	 l32Z1FKCa8VGYqBriELgc10Z4xROAWpHU9ulyeed/1tAkU5TabvT2F2MD6TtCEEIukw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=keG5qwur;
-	arc=none smtp.remote-ip=209.127.230.114
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Ri4nu+1o;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MbuXKazc;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Ri4nu+1o;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MbuXKazc;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7226E606A333
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 14:40:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7226E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4400606A31A
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 14:42:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4400606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=keG5qwur
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797864050; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=X+H6e/DV3uLug5wx/yhstLtFBo05M5S4wzdhwrbR76k=;
- b=keG5qwurVOUth/aWHwhTRYCBcruwFJEV0VPto7Mz1HZMJWgSyAvKPWX0wdo1WbrHgfMacI
- 6YAGF1tbrW85HawxFz3pSJayUHeEdkivx7yjFwcA1pePQbK7SxIGwOig7SC4QH3oFTFIdo
- aQ16fBhQd9ojDICvPZsX23FPel5TGiIXZBidZsuN+ex2mHJUAayzg5vDQddD9FqS7zlZ3v
- yZ4NqAceV6fKpqpqTP6fDKG56AAE6g9k0AKqW7epbRKgGo1l3Ph2r1OOLBtEzUnAHWSMx+
- aBGeAYYcXNGqpQfNUtZlOyXJ153B9x7bnIK6Jof2QNQSEZEkloHTgHSWt1NuTQ==
-Subject: [PATCH] writeback: wake queued completion waiters on writeback progress
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset=UTF-8
-X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
-Cc: "Tejun Heo" <tj@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, 
-	"Julian Sun" <sunjunchao@bytedance.com>, 
-	"Andrew Morton" <akpm@linux-foundation.org>, 
-	<linux-fsdevel@vger.kernel.org>, <linux-mm@kvack.org>, 
-	<linux-kernel@vger.kernel.org>, "Jia Zhu" <zhujia.zj@bytedance.com>
-Date: Mon, 21 Dec 2026 22:40:45 +0800
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Ri4nu+1o;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MbuXKazc;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Ri4nu+1o;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MbuXKazc
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 33EA921CA1;
+	Mon, 21 Dec 2026 14:42:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797864155; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7bs8AhLtzNEzLd+WsnSeijDAZ7QsepPGA66oreV//Og=;
+	b=Ri4nu+1oTDVgSDHT+WR08BsO59qXqzajscRHdujRZvOvBNbfzbveqgaWGPxvvmPB7WWSfz
+	aKl+t08++UIMn5vIsn1GQGD/JyOoJswltEckELo9p8hGYYJRpcmdPfNHOQlm5PBlgKJh6k
+	7xRFhxpgVZO2wxu8eUgdji8DnS1qhTg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797864155;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7bs8AhLtzNEzLd+WsnSeijDAZ7QsepPGA66oreV//Og=;
+	b=MbuXKazcdeKP0kVkN7HAC/7DO7DD7LNe+ne80rSKICiBmq1/iD7YlOW/r2MP2z/i7cZyC/
+	3a1X70dywBIH3sCQ==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797864155; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7bs8AhLtzNEzLd+WsnSeijDAZ7QsepPGA66oreV//Og=;
+	b=Ri4nu+1oTDVgSDHT+WR08BsO59qXqzajscRHdujRZvOvBNbfzbveqgaWGPxvvmPB7WWSfz
+	aKl+t08++UIMn5vIsn1GQGD/JyOoJswltEckELo9p8hGYYJRpcmdPfNHOQlm5PBlgKJh6k
+	7xRFhxpgVZO2wxu8eUgdji8DnS1qhTg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797864155;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7bs8AhLtzNEzLd+WsnSeijDAZ7QsepPGA66oreV//Og=;
+	b=MbuXKazcdeKP0kVkN7HAC/7DO7DD7LNe+ne80rSKICiBmq1/iD7YlOW/r2MP2z/i7cZyC/
+	3a1X70dywBIH3sCQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E2B0A1339F;
+	Mon, 21 Dec 2026 14:42:34 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id qvrLNNo6KWtkIAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 21 Dec 2026 14:42:34 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 7F3EB19262D; Mon, 21 Dec 2026 15:42:34 +0100 (CET)
+Date: Mon, 21 Dec 2026 15:42:34 +0100
+From: Jan Kara <jack@suse.cz>
+To: Phineas Su <pohaotw@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH] fs: queue delayed_fput_work on system_dfl_wq
+Message-ID: <nk3xpntfxuiwihzpcegyc63bpbcsq4occzpbtwop2wa6dlevmw@lpbc4w7erpgr>
+References: <20261219193754.16095-1-pohaotw@gmail.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -61,152 +108,98 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-To: "Jan Kara" <jack@suse.cz>, "Christian Brauner" <brauner@kernel.org>, 
-	"Alexander Viro" <viro@zeniv.linux.org.uk>
-From: "Jia Zhu" <zhujia.zj@bytedance.com>
-Message-Id: <20261221144045.20429-1-zhujia.zj@bytedance.com>
-X-Lms-Return-Path: <lba+26b293a70+c994c1+vger.kernel.org+zhujia.zj@bytedance.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219193754.16095-1-pohaotw@gmail.com>
+X-Spam-Flag: NO
+X-Spam-Score: -12.80
+X-Spamd-Result: default: False [-12.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCVD_COUNT_THREE(0.00)[3];
+	RCPT_COUNT_FIVE(0.00)[5];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_TLS_LAST(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Level: 
 
-Commit 1888635532fb ("writeback: Wake up waiting tasks when finishing
-the writeback of a chunk.") prevented false hung task warnings during
-slow writeback by waking waiters on the active work item's ->done.
-However, it missed waiters on work items still queued on wb->work_list:
-when the active work has no waiter (e.g. an online memcg's
-WB_REASON_FOREIGN_FLUSH or done == NULL) or uses a different waitqueue,
-queued waiters such as mem_cgroup_css_free() still receive no progress
-wakeups while waiting in FIFO order and trigger false hung task warnings
-or panics.
+On Sun 20-12-26 03:37:54, Phineas Su wrote:
+> __fput_deferred() queues delayed_fput_work with schedule_delayed_work(),
+> i.e. on the per-CPU system_percpu_wq. delayed_fput() then runs __fput()
+> for every file on the global delayed_fput_list in one go, which can take
+> long enough for the workqueue CPU hog detection
+> (CONFIG_WQ_CPU_INTENSIVE_REPORT=y) to complain repeatedly:
+> 
+>   workqueue: delayed_fput hogged CPU for >10000us 4 times, consider
+>   switching to WQ_UNBOUND
 
-Track the earliest enqueue time in wb->work_list_stamp and scan
-wb->work_list in writeback_sb_inodes() only once it ages past half of
-sysctl_hung_task_timeout_secs, coalescing wakeups past a quarter-timeout
-to keep wb->work_lock off the normal writeback path.
+Hum, I'm somewhat surprised. How did so many files accumulate in
+delayed_fput_list? The list + work item is mostly a fallback for kthreads
+so I'm surprised it gets used so heavily. Do you have any explanation?
 
-Fixes: 1888635532fb ("writeback: Wake up waiting tasks when finishing the writeback of a chunk.")
-Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
----
-Tested in QEMU (CONFIG_PROVE_LOCKING=y, hung_task_timeout_secs=10,
-hung_task_check_interval_secs=2, 2 MiB/s throttled virtio-blk), queuing
-waiters behind an online memcg's ~49s WB_REASON_FOREIGN_FLUSH:
+								Honza
 
-Waiter                   | Wait | Hung warns (before/after)
--------------------------+------+--------------------------
-mem_cgroup_css_free()    | ~45s | 17 / 0
-syncfs() (bdi->wb_waitq) | ~47s | 17 / 0
-
-With the dm device suspended (dmsetup suspend --nolockfs, 0 writeback
-progress for ~26s), syncfs() still triggers hung task warnings after 10s
-on the patched kernel. No lockdep warnings observed.
-
- fs/fs-writeback.c                | 47 +++++++++++++++++++++++++++++---
- include/linux/backing-dev-defs.h |  1 +
- mm/backing-dev.c                 |  1 +
- 3 files changed, 45 insertions(+), 4 deletions(-)
-
-diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-index 15260cf2a29b0..d610989cfb44d 100644
---- a/fs/fs-writeback.c
-+++ b/fs/fs-writeback.c
-@@ -188,6 +188,8 @@ static void wb_queue_work(struct bdi_writeback *wb,
- 	spin_lock_irq(&wb->work_lock);
- 
- 	if (test_bit(WB_registered, &wb->state)) {
-+		if (list_empty(&wb->work_list))
-+			WRITE_ONCE(wb->work_list_stamp, jiffies);
- 		list_add_tail(&work->list, &wb->work_list);
- 		mod_delayed_work(bdi_wq, &wb->dwork, 0);
- 	} else
-@@ -201,7 +203,7 @@ static bool wb_wait_for_completion_cb(struct wb_completion *done)
- 	unsigned long timeout = sysctl_hung_task_timeout_secs;
- 	unsigned long waited_secs = (jiffies - done->wait_start) / HZ;
- 
--	done->progress_stamp = jiffies;
-+	WRITE_ONCE(done->progress_stamp, jiffies ?: 1);
- 	if (timeout && (waited_secs > timeout))
- 		pr_info("INFO: The task %s:%d has been waiting for writeback "
- 			"completion for more than %lu seconds.",
-@@ -227,6 +229,37 @@ void wb_wait_for_completion(struct wb_completion *done)
- 	wait_event(*done->waitq, wb_wait_for_completion_cb(done));
- }
- 
-+static void wb_wakeup_progress(struct wb_completion *done, unsigned long thresh)
-+{
-+	unsigned long stamp = done ? READ_ONCE(done->progress_stamp) : 0;
-+
-+	if (stamp && time_before(stamp, thresh))
-+		wake_up_all(done->waitq);
-+}
-+
-+static void wb_wakeup_queued_progress(struct bdi_writeback *wb,
-+				      unsigned long now, unsigned long timeout)
-+{
-+	unsigned long wake_thresh = now - HZ * timeout / 4;
-+	unsigned long next_stamp = now;
-+	struct wb_writeback_work *qwork;
-+
-+	spin_lock_irq(&wb->work_lock);
-+	list_for_each_entry(qwork, &wb->work_list, list) {
-+		unsigned long stamp = qwork->done ?
-+			READ_ONCE(qwork->done->progress_stamp) : 0;
-+
-+		if (!stamp)
-+			continue;
-+		if (time_before(stamp, wake_thresh))
-+			wake_up_all(qwork->done->waitq);
-+		else if (time_before(stamp, next_stamp))
-+			next_stamp = stamp;
-+	}
-+	WRITE_ONCE(wb->work_list_stamp, next_stamp);
-+	spin_unlock_irq(&wb->work_lock);
-+}
-+
- #ifdef CONFIG_CGROUP_WRITEBACK
- 
- /*
-@@ -2120,9 +2153,15 @@ static long writeback_sb_inodes(struct super_block *sb,
- 		__writeback_single_inode(inode, &wbc);
- 
- 		/* Report progress to inform the hung task detector of the progress. */
--		if (work->done && work->done->progress_stamp && timeout &&
--		   (jiffies - work->done->progress_stamp) > HZ * timeout / 2)
--			wake_up_all(work->done->waitq);
-+		if (timeout) {
-+			unsigned long now = jiffies;
-+			unsigned long thresh = now - HZ * timeout / 2;
-+
-+			wb_wakeup_progress(work->done, thresh);
-+			if (!list_empty(&wb->work_list) &&
-+			    time_before(READ_ONCE(wb->work_list_stamp), thresh))
-+				wb_wakeup_queued_progress(wb, now, timeout);
-+		}
- 
- 		wbc_detach_inode(&wbc);
- 		work->nr_pages -= write_chunk - wbc.nr_to_write;
-diff --git a/include/linux/backing-dev-defs.h b/include/linux/backing-dev-defs.h
-index 4f10849373150..67ca66af17ed1 100644
---- a/include/linux/backing-dev-defs.h
-+++ b/include/linux/backing-dev-defs.h
-@@ -142,6 +142,7 @@ struct bdi_writeback {
- 
- 	spinlock_t work_lock;		/* protects work_list & dwork scheduling */
- 	struct list_head work_list;
-+	unsigned long work_list_stamp;	/* earliest possible waiter stamp on work_list */
- 	struct delayed_work dwork;	/* work item used for writeback */
- 	struct delayed_work bw_dwork;	/* work item used for bandwidth estimate */
- 
-diff --git a/mm/backing-dev.c b/mm/backing-dev.c
-index fad1495d3b200..1601e0f1b3992 100644
---- a/mm/backing-dev.c
-+++ b/mm/backing-dev.c
-@@ -536,6 +536,7 @@ static int wb_init(struct bdi_writeback *wb, struct backing_dev_info *bdi,
- 
- 	spin_lock_init(&wb->work_lock);
- 	INIT_LIST_HEAD(&wb->work_list);
-+	wb->work_list_stamp = jiffies;
- 	INIT_DELAYED_WORK(&wb->dwork, wb_workfn);
- 	INIT_DELAYED_WORK(&wb->bw_dwork, wb_update_bandwidth_workfn);
- 
+> 
+> Per-CPU workqueues are concurrency managed: a work item that keeps the
+> CPU busy delays the other work items of that CPU's pool until it is
+> flagged as CPU intensive (after wq_cpu_intensive_thresh_us, 10ms by
+> default). delayed_fput_list is a global llist and delayed_fput() has no
+> need to run on a particular CPU, so queue the work on the unbound
+> system_dfl_wq instead, as the warning suggests.
+> 
+> flush_delayed_fput() uses flush_delayed_work(), which does not depend on
+> the workqueue the work was queued on.
+> 
+> This problem was found, and the change drafted, with the help of an AI
+> coding assistant (Google Antigravity) while auditing the boot log of the
+> affected machine.
+> 
+> Signed-off-by: Phineas Su <pohaotw@gmail.com>
+> ---
+> 
+> Notes:
+>     Testing: Built and boot-tested on MSI GE62 6QD (v7.4-rc5 d14d00a5fea1,
+>     7.4.0-rc5-test-vfs+). Verified via the workqueue:workqueue_queue_work
+>     tracepoint that delayed_fput switched from "workqueue=events"
+>     (system_percpu_wq) to "workqueue=events_unbound req_cpu=8192 cpu=-1"
+>     (system_dfl_wq), with zero "delayed_fput hogged CPU" warnings in dmesg.
+> 
+>  fs/file_table.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/fs/file_table.c b/fs/file_table.c
+> index 666104f6e..1125a23b2 100644
+> --- a/fs/file_table.c
+> +++ b/fs/file_table.c
+> @@ -581,7 +581,7 @@ static void __fput_deferred(struct file *file)
+>  	}
+>  
+>  	if (llist_add(&file->f_llist, &delayed_fput_list))
+> -		schedule_delayed_work(&delayed_fput_work, 1);
+> +		queue_delayed_work(system_dfl_wq, &delayed_fput_work, 1);
+>  }
+>  
+>  void fput(struct file *file)
+> 
+> base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+> -- 
+> 2.53.0
+> 
 -- 
-2.39.5 (Apple Git-154)
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
