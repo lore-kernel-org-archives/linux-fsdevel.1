@@ -1,73 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797852455;
-	b=1lmj9vUuzEw6soAThe2mSpqt9cpuFdQU4PaIWoyBlo49hHXC9GuehRmM7HWBe63cXcvp
-	 JOUMIs/hW+CUHTsIZkNSMvyuYpDh5JQX3AnVlTgX75eOrABJ6RioVS86ZzWuF3mjqTfG1
-	 OVEQfFuXQEH+e/oBQUHGCx+aKUdYVwsAhMJGLkGlr6XqhQACDOsmo6R3rqR5EJHZKgkZw
-	 6uQgeSqVTy3WxIA4Cx/Q7p4ugl7Z+C0trgLXc4BfrVE0kTDH9bZWSpw+z/8VbOjKzml9y
-	 JAG3vlILO/SQhVHlOGovD9vjEPLYlMSgjzwnyd8a3XeoaBZMh33n3sgDfyszgOoX3yw==
+	t=1797854316;
+	b=YtqPu0UWBaz194QyxpdG5iXSHHbJgHzCYDwQztQ8tnbsLNiSCrqSLA/VgE0o/wUxDmof
+	 Ut9aiZ7QQnSol4VBzs3mdI4IF9CanaAbaITsHzPAYGE5e9g1yX2Zt5wSybScqMLg/JFiR
+	 T5bRSwRZ1qsJqcUw1dMQoG8SENLmNTPn9wnWRR7eqvhvm/KNJG9J3tNffFC6f9lV2uhKO
+	 uGNH/CMw1RY9EqF/HuOS/jstA42qp67m9VX0cpjP7bgsHHyjnTC/3jtsEeGDdhS0jwUAZ
+	 LUjQuoyDVPTZhaOY7FGZhxSfRYNUX5up5Or5tE8D4olxip26RpW9M4RC3Y/QF04JGVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797852455;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=35GjkfZBUe3YfzqtyS9ul0/7z+1dz19WpOUTZxN7z2w=;
-	b=L9GFBchp2ZHsWU55fYoU/rcVsRYrcL+b4jSR1oXSNp+y3FMbeVXBAtXgHcl9GhmtMRUa
-	 YCcaz64vI/kq+CD4fBMX97YZe1Lm+9ObXM/R6B7jB79c2D9PQURRpCpiALWSo87idvxoT
-	 9fDAuQawnACCUa+Ep93XdN67cOXTxUqrB9T6Ni9GdTZPDBCq3ZZVBkbtb7jClbiw8G4kb
-	 OBbavCKOek/mgLmo7UE97oWOIjtciW0cdTUNfZwbKtpmZJz4KI3Ja8pYYSC7v1sNV37wV
-	 6WTdEchK1GEtZ1cc4639g34+RvyKmVHIRBEtZf4cAI4x6fdhxWEju8rzzlw3YuMJRyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854316;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=fW9aOK0sKrWIFLPY/+NtA69JmT/9oBQ1/wBWxRWKUJo=;
+	b=tlxh+3MLTCuTWD/nkiNQXB2rAVax27P1mVawtbT3VGNJ7D7F7rkel/v8ipJUq83gNTrn
+	 aEN6z2KKjEPXiSt6sy1PsAk6agzGelJCv5fcEIsU+aJcXP9ZjNlEreMGBwD1GY9SFryB9
+	 sCSuiUzWtagh31j64uewJ8oXPFX3HwySOYMZ8iSBupdKwP36/rbWFzGwWqC9dmRD2N9qR
+	 V3hXYczWO5imEqJr7JeoGfhbju/xuo3nArpaaxoV47GQ4RPdLDcT+Fvgx0Ee1ie6ReYpi
+	 CF3+dnenrWUK4Z4xU8ei7QpinxiMmRdbCUww1ab4DYSAkiBep7suZKG5GptE/XJm3gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=fyAfg2Ro;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 25978606A334;
-	Mon, 21 Dec 2026 11:27:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25978606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=aFLmFrWl;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E827606A31A
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 11:58:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E827606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=fyAfg2Ro
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 38953C9357; Mon, 21 Dec 2026 20:27:32 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1797852453;
-	bh=CtnZbOhi2FZJ+4AdrVFSCjHdisLVxFolQy0Tiouc8rY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=fyAfg2RobTqRanXdUBVn3+wG4iJQokHtTCReyw7jhUPqbZyMpIfoOgbYAc1YrClOX
-	 aDSOaWug8cB+Sef8O2mDnTltukRm0oBD3htfWVnGraIgn1JufrS7rtnpnGA5MqBR9b
-	 fX+43T+OeknunzsyXcJlhSGeqImdH/NFZU+wTUPVOqjIX7DG05MKgqPbgQJbxh8xC4
-	 KVGDaC/52y2r4DiVkD9RkiwMtbOQuxzLAYxkWsBbmEoN2vNDGYsVrPjZ9JLQdVA72n
-	 uKwGYIIzqEcUd/1wRgPsFpHkQVfR4waLt1nlOBZOe/spWgl0JD17Ie/HmOZqXSFI8O
-	 n3IyK364/dYhA==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: linux-nfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	zakinko@snowrabbit.org,
-	cel@kernel.org,
-	jlayton@kernel.org,
-	neil@brown.name,
-	okorniev@redhat.com,
-	Dai.Ngo@oracle.com,
-	tom@talpey.com,
-	brauner@kernel.org,
-	viro@zeniv.linux.org.uk,
-	jack@suse.cz,
-	trondmy@kernel.org,
-	anna@kernel.org,
-	agruenba@redhat.com,
-	bfields@fieldses.org,
-	hch@lst.de,
-	snitzer@kernel.org
-Subject: [RFC PATCH v2 2/3] NFSv4: implement the NFSv4 ACL inode operations
-Date: Mon, 21 Dec 2026 20:27:31 +0900
-Message-ID: <20261221112732.23296-3-zakinko@snowrabbit.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221112732.23296-1-zakinko@snowrabbit.org>
-References: <20261221112732.23296-1-zakinko@snowrabbit.org>
+	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=aFLmFrWl
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so40907045e9.1
+        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 03:58:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797854314; x=1798459114; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=fW9aOK0sKrWIFLPY/+NtA69JmT/9oBQ1/wBWxRWKUJo=;
+        b=aFLmFrWlUZSfQ9KnikONiR5p+A/byGQu2vE+yiDHLoHQu1yRB/LgKUZ0XyqbJjuNBp
+         OqZMDSNMWgMyy2Q6ba0mUfRITpx++jHajDgVtsJzunrkwN10iHImZ8qWffyKERGpln/J
+         kLRQ4MHNVgEa00MkV2zu6Od/uGIqTj2fyipIzsVWc3kcXWwc52Fn07pAlV4xB9+qUpU5
+         EmGRvoOFhHqRwwv9N8bkoYSHJpaMsUEV71GD1twTanQXmjLZKjtdquLgjgfL6v0dEXvf
+         Gl1FA9G2EwxCO/t6B0+QiM7ab4Jynu9wXndcyn4eBvurpsXi1WfmXM0hps7Hs1fpCkA3
+         I6DQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797854314; x=1798459114;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fW9aOK0sKrWIFLPY/+NtA69JmT/9oBQ1/wBWxRWKUJo=;
+        b=qjfxfbFp2Hxz6WssQu7nTmBMyGDPwwduQXoaV4BQqVjB0CbPaW9/zdmHrMy0du+nYC
+         TLUErTPJNvu4Ht444isS655aYE2Hz9SLDZVTTD0fcefya1CzEKWC2Hvs2wHHkwgm9bKb
+         7HAhoXIeK0EMwJDStTEQp7kVeQR/+3kkSXN/Vdr3x1+nFJB6ZzeOJccEJSDOnerAfNQk
+         4qlQhzDECApWJtbsPj/sz/3gbFbftOKu5iUtU/jpgAkF1CqIHVJAiPNhqp+LUjrkSLs6
+         cAcm6/7e3rb81Md+IR5ZndrG4ikODLxNw0Lwm2zU3Gd2HbYjO0oUyCajd+P+6lt/5XCZ
+         bNBQ==
+X-Forwarded-Encrypted: i=1; AL+hErH+3+gOJCmrk3OImuCUwwKmH9wwPokdymU4Lpg+V+NxwQJW4x23OutLVkvsRTks5VtQ+ew/gzWb7OziKZ2f@vger.kernel.org
+X-Gm-Message-State: AB4q+uHO9ruKOGp1PSaUW9/MRA7OrmzpZjAPQp04yJ6pVGKOFsdW+MQy
+	OxMBVshage6m27R4DdIXprba2OT7yLr2FNBs+3jGpuuSfDXes6HC8xKpuwePQUPqxn3U
+X-Gm-Gg: AZFdTZdpkSQkzRCmlwhCiOX33SeQBnmzp/6aYsZACxXJAT44YfTNj17kiig/rUh48qn
+	QQektY5viNRSILk8JkMWq6+19+nBIQGSBMCoLXh855mb4Hd/ZwGMJhFUUlDMMGqSGqO0OKJAM2v
+	lMQDwSOv5fYYkD0B+ufFP2oEumD4oAG/LvZRQFCw/2feQbyFP1WiglA7cNxUjusZG2SB072iXe8
+	zndv18UH41CwT7SDxrIutofdCLy+Mic/WxYhF3A67k1CI/SO4rkPsG4stRh5nRZtcwK6T4fS629
+	P9mL8AUoRwqqDqh3wcvouk1GrPsE6UAHRD3D2yJqukaD2J/clKZq2r5wFOIxrAFeoqLmeZ7CVJF
+	YOB6SK5UyqimkXH49Tn1CbtxMvmsOrn6vWz4Z9zVo+uEdR9h/ZTdvGceA+9xcqm9zKmvZgwb67J
+	UHGOJn1Vs+ZVv7RC7y553Xj0pDbcabS2Y3ROefJrSS8YXpri67rE4jz/+6Dlta7oSwKtxtxVuMN
+	EmDRtI5G35GX1F8fSn/Xsf7x5F61vGEYVVndF2HQo4zxrRuuXxADJnMuPoEUwE7HLJ0CAhJc3Zl
+	34cbRYgKQN5gg15wjoYVHNYolCP5hSSdThgsaElxRdkv+kjOqPQfxUiOutfWrMBvU2H7afR9/BE
+	tGOizTynC
+X-Received: by 2002:a05:600c:621b:b0:4bd:ca5b:aa59 with SMTP id 5b1f17b1804b1-4bdca5baae2mr17052365e9.32.1797854313752;
+        Mon, 21 Dec 2026 03:58:33 -0800 (PST)
+Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com. [80.187.74.49])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm210049315e9.3.2026.12.21.03.58.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 03:58:33 -0800 (PST)
+Message-ID: <514aeae1f2ffe189fde2ec485d4e2d6c0678b7dd.camel@amutable.com>
+Subject: Re: [PATCH] ovl: check ownership before changing system.* xattrs
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: Amir Goldstein <amir73il@gmail.com>
+Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner
+ <brauner@kernel.org>, 	linux-unionfs@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Chris Mason	 <mason@kernel.org>,
+ stable@vger.kernel.org
+Date: Mon, 21 Dec 2026 12:58:31 +0100
+In-Reply-To: <CAOQ4uxgvR8BFUC26pJrRoH2YV6PmYfzZZ4CkCFCx=+QrJABEEQ@mail.gmail.com>
+References: <20261218112032.4010454-1-amir73il@gmail.com>
+	 <94d1fa3b92a60cdb317efd610935d81845ff3bd4.camel@amutable.com>
+	 <CAOQ4uxgvR8BFUC26pJrRoH2YV6PmYfzZZ4CkCFCx=+QrJABEEQ@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -77,394 +105,140 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Translate between the ACL attributes and struct nfs4_acl, and set
-SB_I_NFS4ACL and SB_I_NFS41ACL from what the server supports.  The xattr
-handlers stay: they pass the server's XDR through unparsed.
+On Fri, 2026-12-18 at 19:57 +0100, Amir Goldstein wrote:
+> On Fri, Dec 18, 2026 at 3:32=E2=80=AFPM Alexander Mikhalitsyn
+> <alex@amutable.com> wrote:
+> >=20
+> > On Fri, 2026-12-18 at 12:20 +0100, Amir Goldstein wrote:
+> > > From: Chris Mason <mason@kernel.org>
+> > >=20
+> > > A missing permission check for system.* xattrs can let a task
+> > > copy up
+> > > files that it doesn't own, and change xattrs that the upper fs
+> > > reserves
+> > > for the owner.
+> > >=20
+> > > overlayfs works on the layers with the mounter's creds, so it has
+> > > to
+> > > check the caller on the overlay inode first. But
+> > > xattr_permission()
+> > > leaves system.* names to the filesystem, and only the POSIX ACLs
+> > > get
+> > > a
+> > > check, in ovl_set_acl(). ovl_other_xattr_set() passes the rest
+> > > on:
+> > >=20
+> >=20
+> > Hi Amir,
+> >=20
+> > > =C2=A0=C2=A0=C2=A0 vfs_setxattr()
+> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 xattr_permission()=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 0 for system.*
+> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ovl_other_xattr_set()
+> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ovl_xattr_set()
+> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ovl_copy_up()=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 as the mounter
+> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ovl_do_setxatt=
+r()=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 as the mounter
+> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 f2=
+fs_xattr_advise_set()
+> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 inode_owner_or_capable()=C2=A0=C2=A0=C2=A0 tests the mounter
+> > >=20
+> > > The copy up stays even if the upper fs doesn't support the name.
+> >=20
+> > nit: Isn't this something we want to fix too? For example, by doing
+> > probing via vfs_getxattr() before going with ovl_copy_up().
+> >=20
+> > We already have "if (!value && !upperdentry) {" case in
+> > ovl_xattr_set()
+> > to fail early with ENODATA (I guess for this :-)), right? We can
+> > catch
+> > EOPNOTSUPP the same way to avoid useless copy up, no?
+> >=20
+>=20
+> The ENODATA check is for removexattr of an xattr that does not exist
+> in lower, so there is nothing to remove. Whether the upper fs
+> supports
+> a name cannot be answered by lower and there is no upper inode to ask
+> before copy up. This is also not specific to system.* - setting
+> user.*
+> on an upper fs that does not support it also copies up first.
+> After this fix only the owner can get to this copy up and the owner
+> can
+> copy up the file anyway, so it is not a concern IMO. Not stable
+> material
+> in any case.
+>=20
 
-A principal the client cannot map is kept as the string it arrived as.
-nfsidmap answers an unknown name with nobody, so that counts as no mapping.
+Right, my bad. Thanks for clarifications, Amir! ;-)
 
-The cached ACL is one per inode, whoever read it, and nfsd reads on
-behalf of many users, so ->get_nfs4_acl always asks the server and does
-not fill the cache, from which getxattr(2) would hand the ACL to anyone.
+> > >=20
+> > > The fix used here is to require the owner or CAP_FOWNER on the
+> > > overlay
+> > > inode first, as ovl_set_acl() does.
+> > >=20
+> > > Other tasks can no longer set or remove these xattrs on a fuse or
+> > > NTFS
+> > > upper fs. Where their calls failed with EOPNOTSUPP, ENODATA or
+> > > EOVERFLOW, they now fail with EPERM.
+> > >=20
+> > > Fixes: 1175b6b8d963 ("ovl: do operations on underlying file
+> > > system in
+> > > mounter's context")
+> > > Cc: stable@vger.kernel.org
+> > > Signed-off-by: Chris Mason <mason@kernel.org>
+> > > Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+> > > ---
+> > > =C2=A0fs/overlayfs/xattrs.c | 8 ++++++++
+> > > =C2=A01 file changed, 8 insertions(+)
+> > >=20
+> > > diff --git a/fs/overlayfs/xattrs.c b/fs/overlayfs/xattrs.c
+> > > index acc54f6138ef5..8f3d3f51fbeeb 100644
+> > > --- a/fs/overlayfs/xattrs.c
+> > > +++ b/fs/overlayfs/xattrs.c
+> > > @@ -222,6 +222,14 @@ static int ovl_other_xattr_set(const struct
+> > > xattr_handler *handler,
+> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 const char *name, const void *value,
+> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 size_t size, int flags)
+> > > =C2=A0{
+> > > +=C2=A0=C2=A0=C2=A0=C2=A0 /*
+> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * The VFS leaves system.* to the file=
+system, and the real
+> > > filesystem
+> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * only gets to check the mounter's cr=
+eds.
+> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 */
+> > > +=C2=A0=C2=A0=C2=A0=C2=A0 if (strncmp(name, XATTR_SYSTEM_PREFIX,
+> > > XATTR_SYSTEM_PREFIX_LEN) =3D=3D 0 &&
+> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 !inode_owner_or_cap=
+able(idmap, inode))
+> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0 return -EPERM;
+> >=20
+> > just in case: For XATTR_SECURITY_PREFIX we just want to rely on
+> > security_inode_setxattr(), right?
+> >=20
+>=20
+> Right. It's just system.* that is not checked by vfs.
+>=20
+> > Despite these 2 questions this LGTM. Please feel free to add:
+> >=20
+> > Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+>=20
+> Thanks for the review!
 
-->set_nfs4_acl encodes the names itself, so unlike system.nfs4_acl it
-takes the NFS4ERR_BADOWNER retry that turns the idmapper back on, unless
-the ACL carries a name kept as a string.  An ACL over XATTR_SIZE_MAX
-gets -E2BIG, as getxattr(2) and setxattr(2) give.
+Happy to!
 
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- fs/nfs/nfs4proc.c | 273 ++++++++++++++++++++++++++++++++++++++++++++--
- fs/nfs/super.c    |   7 ++
- 2 files changed, 271 insertions(+), 9 deletions(-)
+> Amir.
 
-diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index 6759fa61b9..bdf64e2fef 100644
---- a/fs/nfs/nfs4proc.c
-+++ b/fs/nfs/nfs4proc.c
-@@ -6120,7 +6120,8 @@ static void nfs4_write_cached_acl(struct inode *inode, struct page **pages,
-  * the server, this time with the input buf of the required size.
-  */
- static ssize_t __nfs4_get_acl_uncached(struct inode *inode, void *buf,
--				       size_t buflen, enum nfs4_acl_type type)
-+				       size_t buflen, enum nfs4_acl_type type,
-+				       bool cache)
- {
- 	struct page **pages;
- 	struct nfs_getaclargs args = {
-@@ -6179,8 +6180,9 @@ static ssize_t __nfs4_get_acl_uncached(struct inode *inode, void *buf,
- 		ret = -ERANGE;
- 		goto out_free;
- 	}
--	nfs4_write_cached_acl(inode, pages, res.acl_data_offset, res.acl_len,
--			      type);
-+	if (cache)
-+		nfs4_write_cached_acl(inode, pages, res.acl_data_offset,
-+				      res.acl_len, type);
- 	if (buf) {
- 		if (res.acl_len > buflen) {
- 			ret = -ERANGE;
-@@ -6200,14 +6202,15 @@ static ssize_t __nfs4_get_acl_uncached(struct inode *inode, void *buf,
- }
- 
- static ssize_t nfs4_get_acl_uncached(struct inode *inode, void *buf,
--				     size_t buflen, enum nfs4_acl_type type)
-+				     size_t buflen, enum nfs4_acl_type type,
-+				     bool cache)
- {
- 	struct nfs4_exception exception = {
- 		.interruptible = true,
- 	};
- 	ssize_t ret;
- 	do {
--		ret = __nfs4_get_acl_uncached(inode, buf, buflen, type);
-+		ret = __nfs4_get_acl_uncached(inode, buf, buflen, type, cache);
- 		trace_nfs4_get_acl(inode, ret);
- 		if (ret >= 0)
- 			break;
-@@ -6236,7 +6239,7 @@ static ssize_t nfs4_proc_get_acl(struct inode *inode, void *buf, size_t buflen,
- 		/* -ENOENT is returned if there is no ACL or if there is an ACL
- 		 * but no cached acl data, just the acl length */
- 		return ret;
--	return nfs4_get_acl_uncached(inode, buf, buflen, type);
-+	return nfs4_get_acl_uncached(inode, buf, buflen, type, true);
- }
- 
- static int __nfs4_proc_set_acl(struct inode *inode, const void *buf,
-@@ -7886,7 +7889,257 @@ int nfs4_lock_delegation_recall(struct file_lock *fl, struct nfs4_state *state,
- 	return nfs4_handle_delegation_recall_error(server, state, stateid, fl, err);
- }
- 
--#define XATTR_NAME_NFSV4_ACL "system.nfs4_acl"
-+static int nfs4_acl_decode_ace(const struct nfs_server *server,
-+			       const __be32 **pp, const __be32 *end,
-+			       struct nfs4_ace *ace, char **strs)
-+{
-+	/* nfs_map_name_to_uid() makes ids in the idmapper's namespace. */
-+	struct user_namespace *ns =
-+		server->nfs_client->cl_rpcclient->cl_cred->user_ns;
-+	const __be32 *p = *pp;
-+	const char *who;
-+	u32 len;
-+	int ret;
-+
-+	if (end - p < 4)
-+		return -EIO;
-+	ace->type = be32_to_cpup(p++);
-+	ace->flag = be32_to_cpup(p++);
-+	ace->access_mask = be32_to_cpup(p++);
-+	len = be32_to_cpup(p++);
-+	if (len > (end - p) * XDR_UNIT || len == 0)
-+		return -EIO;
-+	who = (const char *)p;
-+	*pp = p + XDR_QUADLEN(len);
-+
-+	ace->who_uid = INVALID_UID;
-+	if (len == 6 && !memcmp(who, "OWNER@", 6)) {
-+		ace->whotype = NFS4_ACL_WHO_OWNER;
-+	} else if (len == 6 && !memcmp(who, "GROUP@", 6)) {
-+		ace->whotype = NFS4_ACL_WHO_GROUP;
-+	} else if (len == 9 && !memcmp(who, "EVERYONE@", 9)) {
-+		ace->whotype = NFS4_ACL_WHO_EVERYONE;
-+	} else {
-+		ace->whotype = NFS4_ACL_WHO_NAMED;
-+		if (ace->flag & NFS4_ACE_IDENTIFIER_GROUP)
-+			ret = nfs_map_group_to_gid(server, who, len,
-+						   &ace->who_gid);
-+		else
-+			ret = nfs_map_name_to_uid(server, who, len,
-+						  &ace->who_uid);
-+		/*
-+		 * nfsidmap answers an unknown name with nobody, which is not
-+		 * who the ACL names.  The id of nobody and any failure are
-+		 * the same here: the name itself is all that is known.
-+		 */
-+		if (ret || (ace->flag & NFS4_ACE_IDENTIFIER_GROUP ?
-+			    from_kgid(ns, ace->who_gid) == overflowgid :
-+			    from_kuid(ns, ace->who_uid) == overflowuid)) {
-+			/* Keep the name: nobody would be a different ACL. */
-+			ace->whotype = NFS4_ACL_WHO_STRING;
-+			ace->who_str = memcpy(*strs, who, len);
-+			ace->who_strlen = len;
-+			*strs += len;
-+		}
-+		return 0;
-+	}
-+	/* RFC 8881 6.2.1.5 */
-+	ace->flag &= ~NFS4_ACE_IDENTIFIER_GROUP;
-+	return 0;
-+}
-+
-+static struct nfs4_acl *nfs4_acl_decode(const struct nfs_server *server,
-+					const void *buf, size_t buflen,
-+					enum nfs4_acl_type type)
-+{
-+	const __be32 *p = buf, *end = p + buflen / XDR_UNIT;
-+	struct nfs4_acl *acl;
-+	char *strs;
-+	u32 i, naces, flag = 0;
-+	int ret;
-+
-+	if (buflen % XDR_UNIT)
-+		return ERR_PTR(-EIO);
-+	if (type != NFS4ACL_ACL) {
-+		if (end == p)
-+			return ERR_PTR(-EIO);
-+		flag = be32_to_cpup(p++);
-+	}
-+	if (end == p)
-+		return ERR_PTR(-EIO);
-+	naces = be32_to_cpup(p++);
-+	/* An ACE is at least five words. */
-+	if (naces > (end - p) / 5)
-+		return ERR_PTR(-EIO);
-+	/* Any names kept follow the array; they cannot outgrow @buf. */
-+	acl = kvmalloc(struct_size(acl, aces, naces) + buflen, GFP_KERNEL);
-+	if (!acl)
-+		return ERR_PTR(-ENOMEM);
-+	acl->flag = flag;
-+	acl->naces = naces;
-+	strs = (char *)&acl->aces[naces];
-+	for (i = 0; i < naces; i++) {
-+		ret = nfs4_acl_decode_ace(server, &p, end, &acl->aces[i],
-+					  &strs);
-+		if (ret)
-+			goto out_free;
-+	}
-+	if (p == end)
-+		return acl;
-+	ret = -EIO;
-+out_free:
-+	kvfree(acl);
-+	return ERR_PTR(ret);
-+}
-+
-+static struct nfs4_acl *nfs4_get_nfs4_acl(const struct mnt_idmap *idmap,
-+					  struct dentry *dentry,
-+					  enum nfs4_acl_type type)
-+{
-+	struct inode *inode = d_inode(dentry);
-+	struct nfs4_acl *acl;
-+	size_t size = NFS4ACL_MAXPAGES * PAGE_SIZE;
-+	ssize_t len;
-+	void *buf;
-+
-+	if (unlikely(NFS_FH(inode)->size == 0))
-+		return ERR_PTR(-EOPNOTSUPP);
-+	if (!nfs4_server_supports_acls(NFS_SERVER(inode), type))
-+		return ERR_PTR(-EOPNOTSUPP);
-+	/*
-+	 * The cached ACL is one per inode, whoever read it.  nfsd asks
-+	 * on behalf of each of its clients, so let the server decide
-+	 * each time, and leave the cache alone: what one of them may
-+	 * read is not for getxattr(2) to hand to another.  This also
-+	 * keeps a length the server reports from sizing an allocation:
-+	 * the bound is that of getxattr(2).
-+	 */
-+	buf = kvmalloc(size, GFP_KERNEL);
-+	if (!buf)
-+		return ERR_PTR(-ENOMEM);
-+	len = nfs4_get_acl_uncached(inode, buf, size, type, false);
-+	if (len == -ERANGE)
-+		len = -E2BIG;
-+	acl = len < 0 ? ERR_PTR(len) :
-+		nfs4_acl_decode(NFS_SERVER(inode), buf, len, type);
-+	kvfree(buf);
-+	return acl;
-+}
-+
-+static ssize_t nfs4_acl_encode(const struct nfs_server *server,
-+			       const struct nfs4_acl *acl,
-+			       enum nfs4_acl_type type, __be32 *buf,
-+			       size_t size)
-+{
-+	__be32 *p = buf, *end = buf + size / XDR_UNIT;
-+	char name[IDMAP_NAMESZ];
-+	const char *who;
-+	u32 i, len;
-+	int ret;
-+
-+	if (type != NFS4ACL_ACL)
-+		*p++ = cpu_to_be32(acl->flag);
-+	*p++ = cpu_to_be32(acl->naces);
-+	for (i = 0; i < acl->naces; i++) {
-+		const struct nfs4_ace *ace = &acl->aces[i];
-+
-+		switch (ace->whotype) {
-+		case NFS4_ACL_WHO_OWNER:
-+			who = "OWNER@";
-+			len = 6;
-+			break;
-+		case NFS4_ACL_WHO_GROUP:
-+			who = "GROUP@";
-+			len = 6;
-+			break;
-+		case NFS4_ACL_WHO_EVERYONE:
-+			who = "EVERYONE@";
-+			len = 9;
-+			break;
-+		case NFS4_ACL_WHO_STRING:
-+			who = ace->who_str;
-+			len = ace->who_strlen;
-+			break;
-+		default:
-+			if (ace->flag & NFS4_ACE_IDENTIFIER_GROUP)
-+				ret = nfs_map_gid_to_group(server, ace->who_gid,
-+							   name, sizeof(name));
-+			else
-+				ret = nfs_map_uid_to_name(server, ace->who_uid,
-+							  name, sizeof(name));
-+			if (ret < 0)
-+				return ret;
-+			who = name;
-+			len = ret;
-+		}
-+		/* As setxattr(2) answers a value over XATTR_SIZE_MAX. */
-+		if (end - p < 4 + XDR_QUADLEN(len))
-+			return -E2BIG;
-+		*p++ = cpu_to_be32(ace->type);
-+		*p++ = cpu_to_be32(ace->flag);
-+		*p++ = cpu_to_be32(ace->access_mask);
-+		p = xdr_encode_opaque(p, who, len);
-+	}
-+	return (char *)p - (char *)buf;
-+}
-+
-+static int nfs4_set_nfs4_acl(const struct mnt_idmap *idmap,
-+			     struct dentry *dentry, enum nfs4_acl_type type,
-+			     const struct nfs4_acl *acl)
-+{
-+	struct inode *inode = d_inode(dentry);
-+	struct nfs_server *server = NFS_SERVER(inode);
-+	struct nfs4_exception exception = { };
-+	bool strings = false;
-+	ssize_t len;
-+	__be32 *buf;
-+	size_t size;
-+	int ret;
-+	u32 i;
-+
-+	if (unlikely(NFS_FH(inode)->size == 0))
-+		return -EOPNOTSUPP;
-+	/*
-+	 * Names looked up through idmap are only known one at a time, so
-+	 * allocate for the worst case but refuse only what does not fit.
-+	 */
-+	size = 2 * XDR_UNIT + acl->naces * (4 * XDR_UNIT +
-+					    XDR_QUADLEN(IDMAP_NAMESZ) * XDR_UNIT);
-+	for (i = 0; i < acl->naces; i++) {
-+		if (acl->aces[i].whotype != NFS4_ACL_WHO_STRING)
-+			continue;
-+		size += XDR_QUADLEN(acl->aces[i].who_strlen) * XDR_UNIT;
-+		strings = true;
-+	}
-+	size = min_t(size_t, size, NFS4ACL_MAXPAGES * PAGE_SIZE);
-+	buf = kvmalloc(size, GFP_KERNEL);
-+	if (!buf)
-+		return -ENOMEM;
-+	/*
-+	 * Where the kernel encodes every name, a server that refuses a
-+	 * numeric one clears NFS_CAP_UIDGID_NOMAP, so encode them again
-+	 * and try once more.  A name kept as a string is the caller's, as
-+	 * in nfs4_proc_set_acl(), and its refusal must not change how the
-+	 * mount sends ids.
-+	 */
-+	do {
-+		len = nfs4_acl_encode(server, acl, type, buf, size);
-+		if (len < 0) {
-+			ret = len;
-+			break;
-+		}
-+		ret = __nfs4_proc_set_acl(inode, buf, len, type);
-+		trace_nfs4_set_acl(inode, ret);
-+		if (strings && (ret == -NFS4ERR_BADOWNER ||
-+				ret == -NFS4ERR_BADNAME)) {
-+			ret = -EINVAL;
-+			break;
-+		}
-+		ret = nfs4_handle_exception(server, ret, &exception);
-+	} while (exception.retry);
-+	kvfree(buf);
-+	return ret;
-+}
- 
- static int nfs4_xattr_set_nfs4_acl(const struct xattr_handler *handler,
- 				   const struct mnt_idmap *idmap,
-@@ -7909,7 +8162,6 @@ static bool nfs4_xattr_list_nfs4_acl(struct dentry *dentry)
- 	return nfs4_server_supports_acls(NFS_SB(dentry->d_sb), NFS4ACL_ACL);
- }
- 
--#define XATTR_NAME_NFSV4_DACL "system.nfs4_dacl"
- 
- static int nfs4_xattr_set_nfs4_dacl(const struct xattr_handler *handler,
- 				    const struct mnt_idmap *idmap,
-@@ -7932,7 +8184,6 @@ static bool nfs4_xattr_list_nfs4_dacl(struct dentry *dentry)
- 	return nfs4_server_supports_acls(NFS_SB(dentry->d_sb), NFS4ACL_DACL);
- }
- 
--#define XATTR_NAME_NFSV4_SACL "system.nfs4_sacl"
- 
- static int nfs4_xattr_set_nfs4_sacl(const struct xattr_handler *handler,
- 				    const struct mnt_idmap *idmap,
-@@ -10879,6 +11130,8 @@ static const struct inode_operations nfs4_dir_inode_operations = {
- 	.setattr	= nfs_setattr,
- 	.listxattr	= nfs4_listxattr,
- 	.fileattr_get	= nfs_fileattr_get,
-+	.get_nfs4_acl	= nfs4_get_nfs4_acl,
-+	.set_nfs4_acl	= nfs4_set_nfs4_acl,
- };
- 
- static const struct inode_operations nfs4_file_inode_operations = {
-@@ -10887,6 +11140,8 @@ static const struct inode_operations nfs4_file_inode_operations = {
- 	.setattr	= nfs_setattr,
- 	.listxattr	= nfs4_listxattr,
- 	.fileattr_get	= nfs_fileattr_get,
-+	.get_nfs4_acl	= nfs4_get_nfs4_acl,
-+	.set_nfs4_acl	= nfs4_set_nfs4_acl,
- };
- 
- static struct nfs_server *nfs4_clone_server(struct nfs_server *source,
-diff --git a/fs/nfs/super.c b/fs/nfs/super.c
-index 99e883e7a4..99d9030db3 100644
---- a/fs/nfs/super.c
-+++ b/fs/nfs/super.c
-@@ -1075,6 +1075,13 @@ static void nfs_fill_super(struct super_block *sb, struct nfs_fs_context *ctx)
- 		break;
- 	case 4:
- 		sb->s_iflags |= SB_I_NOUMASK;
-+#if IS_ENABLED(CONFIG_NFS_V4)
-+		if (server->attr_bitmask[0] & FATTR4_WORD0_ACL)
-+			sb->s_iflags |= SB_I_NFS4ACL;
-+		if ((server->attr_bitmask[1] & FATTR4_WORD1_DACL) &&
-+		    (server->attr_bitmask[1] & FATTR4_WORD1_SACL))
-+			sb->s_iflags |= SB_I_NFS41ACL;
-+#endif
- 		sb->s_time_gran = 1;
- 		sb->s_time_min = S64_MIN;
- 		sb->s_time_max = S64_MAX;
--- 
-2.54.0 (Apple Git-157)
-
+Kind regards,
+Alex
