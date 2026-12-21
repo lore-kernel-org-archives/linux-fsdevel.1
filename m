@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797892166;
-	b=NrzqDdJLcw7ZshQam7owGUOIl+T8Rj4wwhlaZ9dir6mfOJImU9kxGX/2Zw6eYG06FqBt
-	 wwAusLs/qfrezS+S4puYoqTgk9ykeeZ66Aij/lTDsMS7QyPGVsRG1dQZJhw+CnVQ6swuz
-	 5lNjitNJXHPjQ/U0H5i5e7dnMRXKNXUGy40sJ7RpBrt0YyoAO3Uj409IvHOIMF2MvBVs3
-	 pYT90H76mEZd3upz5EbyC2bVdXaea4afA2+MFdU/kLxBWnrp9o6FcvuMSepaDUF9mtdBY
-	 sdJJCjl79bvrNBIsmyVMPxfTm2FLQXGKKMxHtKyqp6Cqgdq/3vnQ5cyUlVbexWips1Q==
+	t=1797892170;
+	b=TWtbnxZCMeIhVBecBc1Tkw0uCmRIbdUnAk1cO57MyUBoJag9fAynUt+Xjr9VHVOFKyRj
+	 IUcTyGRfQVQxWJAFf3kiS1j3kjLHcqiS+tktCrDbWccYKyUK000lePOJUV+DQKqoNjnFl
+	 PN2UKocYy+2km1wN4TTIB8Udy6FzJRf5pfefPpvNI28vfrAyaxt6/dOn13zOVg7sTXnTG
+	 h19eucPUINsVjVFGCPrgXgP8yVlPEMpk67DqLsxXq6KnOpGCqCRsH/Oksu2J9mTlELiDm
+	 7KL6gzZthn5VII1XXbQhpc469srHmhDQiH6eKtxxxmkiCgkZLKOI5mFPO5GN/HkusQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797892166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797892170;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=hdhU+3VFHH6UXBRhPasSGArdwPQwKVX8tpy1jyERDSQ=;
-	b=bQ3shxEWJgz8ubqHq9M5ZIhZBYpyYL98Wc4XfWh3ED8CpqlI2WeMCrHnBnNfMDucig5w
-	 YrW1aqGA9ZIXiU3JfFsCD5X4IEDJb5U74TRTMazUUeTnbW+KYSg5iSyqV0n4sYAbAl0k6
-	 mRyHOU/I5HwSnFAK+3naOi2VUp46f4OtJM5LK0H0j/0q78/FAUUVZ7AxR43WiM1zRfApJ
-	 FaqalFK92PHzrQwneVg8vuFubA+iyD3/TGGizRHpA/BJb3DswitUuk3a+oCT+8iWQP+A8
-	 sTzGkDDs7yAZjE6if5J5E8OuuQUG0Fnv5mQh/LJdI6yyqmopVPnb/zM0fc9Ib2ELfwg==
+	bh=NJALGiL2LKtYW4lBqp0BKLlEwMzGLyOfPd7xoZYJxp0=;
+	b=OfYkIFtYXof8Z52GpvoWARduzMO60YcdBjgyp95Wbk+UQq36fwWP1+dRWc3Niyi2rRGN
+	 zxmjvLCHfn4G/SCW/AzEKVuIVTW3MXn8PRbtIKPcawUeEQys5JrWC2zbfN5/D/5x1fUCq
+	 arurSDRfPoaUwqFaynqwWvEt/fmGVKBZgMLIj8Knud4/wwYlmgnFZZ04dljUTYcJpJWG8
+	 eed8DZXeI+T99dmvExe6Z8euK1tPhB7sqAiFK0BWt3GpLvhi2XwxXdIQagwz7x/E4zWaZ
+	 x4nNvUIMfxeUSTGCGCwoZKrxtPZyAEkuo/juCMbM4yHYSYv0DACGbKNA7vcDipckKgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ru3zzyIx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqiGuAfv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3781606A31A
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 22:29:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0227D606A31A
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 22:29:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ru3zzyIx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D6901F000DE;
-	Mon, 21 Dec 2026 22:29:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqiGuAfv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F15031F000DA;
+	Mon, 21 Dec 2026 22:29:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797892166;
-	bh=hdhU+3VFHH6UXBRhPasSGArdwPQwKVX8tpy1jyERDSQ=;
+	s=k20260515; t=1797892169;
+	bh=NJALGiL2LKtYW4lBqp0BKLlEwMzGLyOfPd7xoZYJxp0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Ru3zzyIxN3YlmMJb9QcLn5rHrGXBRFzuF9qZhU2Dtryjhk/pX19EKvrH7MMNrQ707
-	 gAuYl9CdlvVVba31TxLlwmG07D8C2bsSL/1t0khdFjDYfMO1dOcgrTnfbwVFOqKfh9
-	 ZXUwezKkQFhsq1hzafuhSiPHnePiNddfe2RYQV03adxwaLukHwyQIJAy5LiFEtYMHH
-	 AXG4e2NdlF4KLPaLCsUFn9Lcyc25e/oevbke5PmiaceT5h8v18z2INp9IBrcu2yjN8
-	 nCrbezw4hnykAo2hyD02QpE18vzbYRXca+zI1J8vEB/oLpHVmX61iHHniiXbuM4GAr
-	 eQOBnMaoD1ovw==
+	b=AqiGuAfvXolw2YlSgm5f0hDwpXUwat92RAPXFhXsorqshffb823WowiXZ9xYX+VfA
+	 9xtPTsbWHTjOcyCpI1bIiKsW7CqjR2PDjGc7Z31+0FOKhL746lWqLp9bSBGpeAux1s
+	 sdZNYiRpyGieVkyuP2B7jg4GNLdYW+y/eL/NNQmpTKuzuSQbaBvgMUKMSPgnZA1Fe5
+	 UER2ftX/JwNRF7CfLpvBQy43N83YK4y8ld3kcU6GH8YZxZG9zYJB2jf8BQGzpdqVu2
+	 irMGJMhByo6oT4h0n1eX245Uk+BqaulpYxHpZjenlCgQeYLLFikkfzHyxpJ23DKDcO
+	 a0c72kOYFzYLQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 21 Dec 2026 23:26:30 +0100
-Subject: [PATCH RFC 11/30] dcache: remove d_time
+Date: Mon, 21 Dec 2026 23:26:31 +0100
+Subject: [PATCH RFC 12/30] dcache: move the locked part of fast_dput() out
+ of line
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-work-dentry-atomic-v1-11-77c8f9faa3e1@kernel.org>
+Message-Id: <20261221-work-dentry-atomic-v1-12-77c8f9faa3e1@kernel.org>
 References: <20261221-work-dentry-atomic-v1-0-77c8f9faa3e1@kernel.org>
 In-Reply-To: <20261221-work-dentry-atomic-v1-0-77c8f9faa3e1@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -64,86 +65,149 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Neil Brown <neil@brown.name>, Jeff Layton <jlayton@kernel.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2614; i=brauner@kernel.org;
- h=from:subject:message-id; bh=D80Z/oXjOVO1xzGiKvNpy21Vjt+uhq/zYMUKxKFxF0E=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrKaf7rJwTW8MYXJiPduIfceC2IcasTU7WR5J9P
- YwxO5yGSD6JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaymn+wAKCRCOsFbVPuyx
- LWQDD/9cMOOpqJ3BdOys+7CJeIv3IaHt3sUPO+rx4rj/wgGlIXsyDO+hmUBbe79ubqNwpW0DIUT
- kgOIjAzC+yWue/odtzopE+Z5jvTMQfoDEEKI72ca8JpoBO2vW/Gy3/lpbW6CPJASNtduq7AA987
- vsdv6/0d0hfq4t8HyDel1w1idqQJayjFRpZqJ4xegWOc91itqTg7pU7sXsRtKv67gt3jyz3vMSx
- AhuQthQI0QJNlwvX3x2QNpyKidBsk/+N1aFnciUwQMH5tobfwGLPRb+d+fFOrdJEE96RJAiDDhu
- DzBJX9TQzU3Bj3n4YwZgQjeSwqqDJjstbSPMWAUcKe+CKSWGFa5QdmFrrHJqkAtf55Ge+CK2SB6
- FH7pi65TSW92Gb+V8vdO7daYTmvIDLMp4p3+fzUbsU1MFEisp1cWmxLNPTNyRS7drSJ70RDpoUJ
- gmdQJSqvfWZMpz/HAp+fpOTxoVRAchScRhR2MOZv4sgc6J8klmg60u4T634pYaiw5yhRi9se1rN
- 90N7XFd0JICUWs6HqI/+HQyNhOoPR4K98ZE/A/b8s4/L8J6dGgsfljVPtwOC9pAPtUzpAt7vGIK
- cgnL+YFINSLbEH37xG+uiPt+YKt5Gl0GgL6q/8s3Nmm3wGe1r39wUty03TZmrfyXw+fTDYNnc1E
- hFgbeZkkT6gCVfg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4290; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=YhH8gJeueAgGKaXdAHQVNTlHTCleUWW9e0xYN/b43hA=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrKaf9kMy2lYdYmzo6rh/GQqE4mTte0YTIdSLTR
+ bnsjPe8g+WJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaymn/QAKCRCOsFbVPuyx
+ LUNYD/wOgl6Oq04ceMXGTmb2W9y+7CltG5FkFgfGzNa1StIZpH1bwc3KRapYvqtbZjnA4W51Mkm
+ B+ogVPRkT1DT/sitfnGJ/werd0vaPFpMpYi5SEx9xJRLINT2BCUF3Dfr4cMuGO7l0n2LQ1XuZj9
+ n/SLfTfWxpNPskV6+ockqv7Gq24jqgch0VeJBt38VsomU3h+KrSoIQEKH9pZnUfUdrjF0sxKKFv
+ n+S0Jl+CWLbxdUQpgZczSqrIaxDaUu/XxgiN0Ao4HXP71bNJ6GJYgaDwGXv1tubtmF9Yn/Txs6D
+ 87QTKwpR8zNrQr4Hp1rSEaiZoWO51/lRv3Lhq3bYhb0Nive2ABr3cpwjIgZYfJzfa81Qo4ulehb
+ s32HaqmuN7nqXxuSli3KyMjvryEdL4qcp9F3aFND4OfbJI2ZwrDDoapHmYWzZayNZXIZdaWrOl3
+ u86vVOQs38ezNffcJilCK0lxm91ZEDpCYfOHbq/sx+tjPkXfYnAwMSUmeH6sQWFVXE0GhQAVj/+
+ 5gj8hV9gILI0w5+DAVNw3RT9SDDlHWijrWQlVoeWZARPXz4lveWLar7wKQqWPSDn7R4yhDjBrnU
+ eJy1k8nSbMZ11IFcyLiF5ktVANZ2iiOQS9waRiTiYriCrwaFInSjt4bhlsdudRVHFfPbdwD/AnG
+ Wlblt1HOGj22qCA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-The VFS doesn't look at d_time. It is a second private field for
-filesystems next to d_fsdata. Now that kernfs, vboxsf, and nfs keep what
-they had in there in d_fsdata nobody uses it anymore. Remove it.
+fast_dput() is the lockless part of dput(). When the reference that is
+dropped isn't the last one it is a few instructions long. The rest of
+the function takes ->d_lock. It is rare that we need it but it decides
+whether the compiler is going to inline fast_dput() into dput(). gcc
+does that today and won't anymore when the locked part gets a little
+longer. clang doesn't, neither on x86-64 nor on arm64. So every dput()
+calls a function there for what should be a few instructions.
 
-We try to keep struct dentry aligned on 64 byte cachelines so the inline
-name gets the 8 bytes for now. On 64 bit it goes from 40 to 48 bytes.
+Let's move the locked part into a function of its own that isn't
+inlined.
+
+With fast_dput() that small gcc inlines it early and then splits dput()
+into the NULL check and the rest. That's a jump more on x86-64 and a
+call more on arm64. So tell it that dput(NULL) is the unlikely case and
+it leaves dput() in one piece.
+
+The instructions of dput() itself before and after this, for a
+reference that isn't the last one:
+
+    x86-64 gcc    17 -> 14
+    x86-64 clang  26 -> 12
+    arm64 gcc     16 -> 16
+    arm64 clang   28 -> 17
+
+No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- Documentation/filesystems/porting.rst | 8 ++++++++
- include/linux/dcache.h                | 9 ++++-----
- 2 files changed, 12 insertions(+), 5 deletions(-)
+ fs/dcache.c | 63 ++++++++++++++++++++++++++++++++++++-------------------------
+ 1 file changed, 37 insertions(+), 26 deletions(-)
 
-diff --git a/Documentation/filesystems/porting.rst b/Documentation/filesystems/porting.rst
-index e50cd974be68..634ca9fdaaa5 100644
---- a/Documentation/filesystems/porting.rst
-+++ b/Documentation/filesystems/porting.rst
-@@ -1556,3 +1556,11 @@ the block device is still flushed, so the filesystem decides what its
- writeback still writes. Without a journal refusing only the inodes while
- the data and the bitmaps go out loses data. A remount to read-only must not
- mark the filesystem clean in that state.
+diff --git a/fs/dcache.c b/fs/dcache.c
+index c427f6ed4e66..240ccbcb9bdc 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
+@@ -993,6 +993,39 @@ void d_mark_dontcache(struct inode *inode)
+ }
+ EXPORT_SYMBOL(d_mark_dontcache);
+ 
++/*
++ * The part of fast_dput() that needs ->d_lock. The caller holds
++ * rcu_read_lock() and we drop it. @ret is what lockref_put_return()
++ * returned. If it is negative the lockless decrement failed and the
++ * reference is dropped here. If it is zero the reference was the last one
++ * and we couldn't tell without the lock whether the dentry is worth
++ * keeping.
++ */
++static noinline bool fast_dput_slowpath(struct dentry *dentry, int ret)
++{
++	spin_lock(&dentry->d_lock);
++	rcu_read_unlock();
++	if (ret < 0) {
++		if (WARN_ON_ONCE(lockref_is_dead_or_zero(&dentry->d_lockref))) {
++			spin_unlock(&dentry->d_lock);
++			return true;
++		}
++		dentry->d_lockref.count--;
++	}
 +
-+---
++	/*
++	 * Did somebody else grab a reference to it in the meantime, and
++	 * we're no longer the last user after all? Alternatively, somebody
++	 * else could have killed it and marked it dead. Either way, we
++	 * don't need to do anything else.
++	 */
++	if (dentry->d_lockref.count || retain_dentry(dentry, true)) {
++		spin_unlock(&dentry->d_lock);
++		return true;
++	}
++	return false;
++}
 +
-+**mandatory**
-+
-+->d_time is gone.  A filesystem that kept something for ->d_revalidate() in
-+it, a timestamp or a verifier, keeps it in ->d_fsdata or in what ->d_fsdata
-+points to.
-diff --git a/include/linux/dcache.h b/include/linux/dcache.h
-index bcd46719c73e..8e132a1383c7 100644
---- a/include/linux/dcache.h
-+++ b/include/linux/dcache.h
-@@ -71,12 +71,12 @@ extern const struct qstr dotdot_name;
-  * large memory footprint increase).
+ /*
+  * Try to do a lockless dput(), and return whether that was successful.
+  *
+@@ -1017,16 +1050,8 @@ static inline bool fast_dput(struct dentry *dentry)
+ 	 * by somebody else, the fast path has failed. We will need to
+ 	 * get the lock, and then check the count again.
+ 	 */
+-	if (unlikely(ret < 0)) {
+-		spin_lock(&dentry->d_lock);
+-		rcu_read_unlock();
+-		if (WARN_ON_ONCE(lockref_is_dead_or_zero(&dentry->d_lockref))) {
+-			spin_unlock(&dentry->d_lock);
+-			return true;
+-		}
+-		dentry->d_lockref.count--;
+-		goto locked;
+-	}
++	if (unlikely(ret < 0))
++		return fast_dput_slowpath(dentry, ret);
+ 
+ 	/*
+ 	 * If we weren't the last ref, we're done.
+@@ -1052,21 +1077,7 @@ static inline bool fast_dput(struct dentry *dentry)
+ 	 * Get the lock, then.  We've already decremented the refcount to 0,
+ 	 * but we'll need to re-check the situation after getting the lock.
+ 	 */
+-	spin_lock(&dentry->d_lock);
+-	rcu_read_unlock();
+-
+-	/*
+-	 * Did somebody else grab a reference to it in the meantime, and
+-	 * we're no longer the last user after all? Alternatively, somebody
+-	 * else could have killed it and marked it dead. Either way, we
+-	 * don't need to do anything else.
+-	 */
+-locked:
+-	if (dentry->d_lockref.count || retain_dentry(dentry, true)) {
+-		spin_unlock(&dentry->d_lock);
+-		return true;
+-	}
+-	return false;
++	return fast_dput_slowpath(dentry, ret);
+ }
+ 
+ static void finish_dput(struct dentry *dentry)
+@@ -1108,7 +1119,7 @@ static void finish_dput(struct dentry *dentry)
   */
- #ifdef CONFIG_64BIT
--# define DNAME_INLINE_WORDS 5 /* 192 bytes */
-+# define DNAME_INLINE_WORDS 6 /* 192 bytes */
- #else
- # ifdef CONFIG_SMP
--#  define DNAME_INLINE_WORDS 9 /* 128 bytes */
-+#  define DNAME_INLINE_WORDS 10 /* 128 bytes */
- # else
--#  define DNAME_INLINE_WORDS 11 /* 128 bytes */
-+#  define DNAME_INLINE_WORDS 12 /* 128 bytes */
- # endif
- #endif
- 
-@@ -104,12 +104,11 @@ struct dentry {
- 	struct inode *d_inode;		/* Where the name belongs to - NULL is
- 					 * negative */
- 	union shortname_store d_shortname;
--	/* --- cacheline 1 boundary (64 bytes) was 32 bytes ago --- */
-+	/* --- cacheline 1 boundary (64 bytes) was 40 bytes ago --- */
- 
- 	/* Ref lookup also touches following */
- 	const struct dentry_operations *d_op;
- 	struct super_block *d_sb;	/* The root of the dentry tree */
--	unsigned long d_time;		/* used by d_revalidate */
- 	void *d_fsdata;			/* fs-specific data */
- 	/* --- cacheline 2 boundary (128 bytes) --- */
- 	struct lockref d_lockref;	/* per-dentry lock and refcount
+ void dput(struct dentry *dentry)
+ {
+-	if (!dentry)
++	if (unlikely(!dentry))
+ 		return;
+ 	might_sleep();
+ 	if (likely(fast_dput(dentry)))
 
 -- 
 2.53.0
