@@ -1,113 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797866011;
-	b=V1Gfqnwa9FJfrNzynYbs7xipoaH2zpF4mkpDWUAwYveukzkt6dnIPFDrYbr6MjiLWGSy
-	 BeIEwRqqSmlVSUmL7hRl/73wSuUL3N0bCFpHih+PmtV8iTWJD16C+pKiuqvhDjvNj8BOt
-	 4lhUdTVz3i2e8wAXFMnYubZJ3c41M07GBTaZNKUqV6QQ0m8mNMtfihU68VBhjKwL9+urN
-	 7S3IHY+Nq02f7zW4Kf/5WLYJlgx3WA900vGa+ECNnOyKk1Qo6UfMcJzyEbM1xM0fBVDVJ
-	 di3NSI6GdkcNAASp3YqZlWd1kjoaGvxh/IsQCu8EvwZSXTtcQFYyBEB9V4CYfugueBg==
+	t=1797867641;
+	b=O5gDhR5LK78+n1YuOfU5WQVLsAV5elORhtMlS9ofOO2w+E9bOfU+kq+84tDk6tmZsZB3
+	 M050UrwpwAJ6O3eKQJvk+B24mSdZm0FSkAngOWh+JKvXsG1KRcCNa6pen0WKn7TYp8u4R
+	 nJZGfqmXDlzcHCJ/spwd+SJjvWrxT2PyaKmnv1qhc7UdjNpPwZ2y9UpbbPxPokxKbnTW1
+	 Rp323dng4ZflivRH1yRdsQOn0EqENOsc8ErSTuHymICVHiNXrjlB9EMyXXezsfVIAH5O7
+	 M1ZsY1emDulbOYhXo6n9wKXL2y080ytboKxt88kJjPl3IVbCNL1WQO6c+MeVerVKuNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797866011;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=PJG/NN8SliwCjP6+JL2TtCZqPZdaycyhAbyVB/0EJtE=;
-	b=4UGmLBmeU/s8OrzDP6ER+IRLeRLRvhZg6mT6FZfjoJKWYUZ3YZTNidWYzG88zko/odIp
-	 3aWRb1SNfbIhe3I//HhATwUZZX69ad0czfXhsRPc8TeRjpKqF9MEN4Twlb3jsaypxicH3
-	 UJ64s1O64pR7LKE0QjYPIe1adtSbp2guYgdBszkpS/NHKsC8qRJtw3ogdcrOFjVA9fxHm
-	 c9h6MxBpB0Jq+NVk4guxFdDFFVaGMd1HeuhAkRg6/3Nmfn8BZiYMoUrOQCXGOtcugvG+U
-	 v2NDS4pvJAj7kwTkhSl1e9dmwXmFkiE8cmTmo1b01DA9ExaakUBXP5z8KsXiPbICLig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797867641;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vsO6+q87nYVtrFkH//+3PC7WGATFPdxtuLnug+SeQZs=;
+	b=3On5BNlqZW2erA9Srw3pfpof5Pq52OrBJwI8WRqjaNoHhwmc361mTsO3d/LNUI2Vj9GH
+	 dzJyBTNgCqFix+dL5TEi/t9y+dVSKj0GFJtE7fKli0Kc6VCMO+2F5xm40hFAujeudFoH4
+	 UjGoAmkWPetE/9rLSuHRG9hcQwV3zldShGzs6FD3ETTrrY8622S05KgjooM9bQcs5OeJw
+	 /SpjH/uxgwx1HmEUvYC3taAAt5nkhTVPUTLpI6Gevm/2/xBVLkdQB7JCQ7nZAVs8y48BL
+	 7lt4oemN3iPX/qQYbErdC0GMoUnE0nyhYcmfhAHgbElNjE3BHJetpHmrzF2jCd0sW8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=uWJcMNAb;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=p5oXClhl;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rn9AT66l;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=EUnO6HQM;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IWCr44vd;
+	arc=none smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57E26606A31A;
-	Mon, 21 Dec 2026 15:13:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57E26606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2CF4606A689
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 15:40:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2CF4606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=uWJcMNAb;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=p5oXClhl;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rn9AT66l;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=EUnO6HQM
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 4852A226C9;
-	Mon, 21 Dec 2026 15:13:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797866007; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PJG/NN8SliwCjP6+JL2TtCZqPZdaycyhAbyVB/0EJtE=;
-	b=uWJcMNAbZJKiMmSSBlrh2ursHTWyROGZ9JFmSkNKM7Jxz0/lafDgci2IwCLpwo3zENWvoh
-	Ok8/Kd9w2PwS2NSPEbbh8WReR68nwwYxin5j4LcTqlUsqdhCFdhIjlqEj0cyngvoC4KcSP
-	4FEkaqPZqJLOPdo8iAboUGAPb/7kVPI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797866007;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PJG/NN8SliwCjP6+JL2TtCZqPZdaycyhAbyVB/0EJtE=;
-	b=p5oXClhluiu+8TEYoiNEMtDSMiJa8RZUBi5v8o32wyFn+eFAHM3pnibCdhs3JE2UEHDhN7
-	NVGuO+ildX4fh2Dg==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=rn9AT66l;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=EUnO6HQM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797866006; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PJG/NN8SliwCjP6+JL2TtCZqPZdaycyhAbyVB/0EJtE=;
-	b=rn9AT66lmQNGg3z52N9AgZ7XSuaq5d3wbywJcaHEzFgqerLn6JDboAeTUKmfGqqvjjTSzE
-	/yYd9vTrY1S5aL6RnAzV7HbkNz1dFi5e/GeEZuaYdNjru0kAEGyd309l6KiOTbURu9fyCT
-	daf/m+l+i1O0jyrKJA3+wN+0oUnY0hw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797866006;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PJG/NN8SliwCjP6+JL2TtCZqPZdaycyhAbyVB/0EJtE=;
-	b=EUnO6HQMFGhLBnHcsF0DvgztNuzyyTcZcTOzvu0qI4SGTkgVtBH7HSsfwanYbJVZDHlEdc
-	nDGRLWwUDL4PrzBg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E9242134B1;
-	Mon, 21 Dec 2026 15:13:25 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id lW2INxVCKWuIPAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 21 Dec 2026 15:13:25 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 839D3192644; Mon, 21 Dec 2026 16:13:25 +0100 (CET)
-Date: Mon, 21 Dec 2026 16:13:25 +0100
-From: Jan Kara <jack@suse.cz>
-To: Julian Sun <sunjunchao@bytedance.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Tejun Heo <tj@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Jens Axboe <axboe@kernel.dk>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, "Liam R . Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] backing-dev: convert cgwb_release_mutex to
- rw_semaphore
-Message-ID: <crn57th4wt47bfd6njnehjcbbbdgrfywor3vthjsxlaek37juf@lubmu4v7gaoe>
-References: <20261220114842.3175722-1-sunjunchao@bytedance.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IWCr44vd
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3be89e2dd94so15493711fa.0
+        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 07:40:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797867636; x=1798472436; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vsO6+q87nYVtrFkH//+3PC7WGATFPdxtuLnug+SeQZs=;
+        b=IWCr44vdqcJRF0c/CI+EKvvqlXNkLp11PX356BNMiFomTivWVKDxZ7cjGFL/1B4DYq
+         zjH9A7PXaNeP+3ZHcPGxYCOKt5A7kHBgPEjcur0Jw1xVYMAQVSK3spvOGq8aHv+TkaCr
+         DAsQZgZnWNB2skrQQQgEP5BXSHcizQf8apAiUjm98J3zRjSR9f1NREees97IlM6izAuH
+         0CkyyRdLy99XpWmn9i5xI0XbpqpXvFcGT2KmM39DmqaJqRzA3kaC+d35OUq6PF9r0ooI
+         rwg91MPdTue1k41XTbfMBUNttyPUNcxZa+OSvc/H4vcu/UslWpx0Wf5F9HHlVznS3qMN
+         PhAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797867636; x=1798472436;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vsO6+q87nYVtrFkH//+3PC7WGATFPdxtuLnug+SeQZs=;
+        b=SkG1bjuB5MqEnBfnDqQV6cAdSDJBDPCP1xWrGfEpkQpa+Ic23dZLJxh00aZeKrk19r
+         3TkI6IMoaS96UuhM8i2xiQtEhdfKQhFONUVZuXgwLjlpnoTVvErmjLZpdtR2rNKPFtr4
+         qY95zWFTyFJq00ue7zBg8/fSZgleulbVwcdGwgwLVk3frXdJtZfq2XMiKZjyBZg1ejH+
+         +29qM49301gdEhg2nL2cHJKkg9vmK9CZn5muqb3L+27jfslGxSXUA9gIxPR6Y9Rvcdmy
+         xNPJM6E/8Nk89iAYVmPS4wbo0btElcPjYuyfwkMS96iOH6+w75guZIkUgnDyy/kt9xcE
+         4Ymg==
+X-Forwarded-Encrypted: i=1; AL+hErGlAnni4VxJVrNQgGCRQDKIrxblks29YbBz4qwjza4uSGGzg4mkBqgUqWLFKDnLKEMNZIIqSUUKq1c3N0y8@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDRWt9MXL38+2/IezxySPMb5ZIzeDSPMwnKeMV/8/ZMJoazmp/
+	ThJwCILv7GsU1cyRR6DCddJJNB+7jAL4bebvLiLlUMhHTN6MZWuwhx1/LyLq8s+b
+X-Gm-Gg: AZFdTZeEfclauF1hcLjNoZLP88T1wq1niKX3ua+WAgnjOZV5okNsck+Z9Or5WPXbU5B
+	/fgXVW5jEU6jwX9Ktz4Awf0ecXebjUcVgBTvSqH3UtNG+fXAVbHmVcfMjql057QeSYFN2qSaAKq
+	ZGcgz883EKellMV95pwA/rmZ/Xr2zrSj6+O/qEO30zthlg3b2dUF7nORI61QHFdEyk7+dnkBkG6
+	G84FehThI8JIYFa7tpGGKU/GDILvMqMW0wekMll863afy1lidP12gbaRrevJ5D2ZSqHmiO+w94g
+	kxzzfGK2jPjjvgDV1PVMICXBUx+P6+9lKmwlcUFuhteiAQ6o4pvmBw0M0KhammKFsC/tw0Pyx9L
+	tqbBOaXj/CyuotsLgWUkJ/ANuZYsU7lCVqRL7Ka6M/DPu/ufeXoeDEPtIjriXQodOn/ns4UWmBo
+	PlYaSCfY8a4ePlGdaU46EzS/l/kduwLFZJs7gvhNdlJDdSeuXfnv081TDEIr/1+KXg9sMxFTfqb
+	NFHrEFsCqcdB56ZwMPRXxaLerJ184aFFNztkzBnAX9k7HCw01TjxH2ChzACFeo76vW8m4qSgexc
+	M7WSgcYYxJ8qq1I+xDEHhscRctocAZbbwz4LQsbQJafPZPXMZw/nNnFAeODIMER/A5Lx5qZ6FfS
+	NI31LAfJnPLHLF325GNZy0iipInACklO/TnPHXhLUuJFn3jZ1PsCV4U+HsB7vZW+xuEiqaJWfMb
+	eQkJsAEl38+gu0o+WS8YgF5LVlQY76QMaUpgpGeIMI9wEnTLUIs7N5Gz6W4BIKAfLLjECL8/s=
+X-Received: by 2002:ac2:4e05:0:b0:5c3:a802:4056 with SMTP id 2adb3069b0e04-5c580a38a0cmr1569419e87.35.1797867635339;
+        Mon, 21 Dec 2026 07:40:35 -0800 (PST)
+Received: from localhost.localdomain ([181.116.91.254])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea1a85bsm1489110e87.72.2026.12.21.07.40.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 07:40:34 -0800 (PST)
+From: Taras Yanchuk <fotofiles@gmail.com>
+To: dhowells@redhat.com,
+	pc@manguebit.org
+Cc: netfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-cifs@vger.kernel.org
+Subject: [PATCH] netfs: Retry a buffered write if the source page was unmapped
+Date: Mon, 21 Dec 2026 12:39:47 -0300
+Message-ID: <20261221153947.57381-1-fotofiles@gmail.com>
+X-Mailer: git-send-email 2.45.2.windows.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -117,150 +98,85 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220114842.3175722-1-sunjunchao@bytedance.com>
-X-Spamd-Result: default: False [-9.21 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	SEM_URIBL(3.50)[bytedance.com:email];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	BAD_REP_POLICIES(0.10)[];
-	MX_GOOD(-0.01)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	R_DKIM_ALLOW(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_TWELVE(0.00)[16];
-	ARC_NA(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	MISSING_XM_UA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.cz:dkim,suse.cz:email,bytedance.com:email,suse.com:email]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -9.21
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 4852A226C9
-X-Spam-Flag: NO
+Content-Transfer-Encoding: 8bit
 
-On Sun 20-12-26 19:48:42, Julian Sun wrote:
-> Commit 3ee7e8697d58 ("bdi: Fix another oops in wb_workfn()") introduced
-> bdi->cgwb_release_mutex to synchronize cgwb_bdi_unregister() with
-> concurrent cgwb_release_workfn() executions.
-> 
-> Because cgwb_release_wq is a WQ_PERCPU workqueue (max_active = 1 per
-> CPU), multiple cgwb_release_workfn() workers for distinct dying cgroup
-> writeback structures on the same bdi can execute concurrently across
-> CPUs.  Using a mutex serializes all of them: if one worker stalls in
-> wb_shutdown() -> flush_delayed_work(&wb->dwork), all other
-> cgwb_release_workfn() workers on that bdi block behind it, delaying
-> memcg/blkcg teardown across the host.  We have observed this in
-> production, with multiple cgwb_release_workfn() workers blocked in
-> D state waiting on cgwb_release_mutex behind a stalled wb_shutdown().
-> 
-> All operations performed by cgwb_release_workfn() under the lock act on
-> per-wb state or are already synchronized internally (wb->work_lock is
-> per-wb, cgwb_remove_from_bdi_list() acquires cgwb_lock, and css_put()
-> and blkcg_unpin_online() are atomic).  Only cgwb_bdi_unregister() needs
-> exclusive synchronization against in-flight cgwb_release_workfn()
-> workers.
-> 
-> Convert cgwb_release_mutex to a rw_semaphore (cgwb_release_rwsem): take
-> the read lock in cgwb_release_workfn() and the write lock in
-> cgwb_bdi_unregister().
-> 
-> Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
+netfs_perform_write() faults in the source buffer, then gets and locks the
+target folio, possibly waiting for writeback, and only then copies the data
+with copy_folio_from_iter_atomic().  Page faults are disabled during the
+copy, so if the source page was unmapped in the meantime (by reclaim, page
+migration or automatic NUMA balancing), nothing is copied and the write
+fails with -EFAULT although the user address is valid.
 
-Looks like a nice improvement. Feel free to add:
+generic_perform_write() handles the same case by faulting the page in again
+and retrying.
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+This was hit by QEMU using disk images on a CIFS mount with cache=writeback
+on a 7.0.14 based distribution kernel.  Under heavy page cache load, a
+pwritev() from guest memory returned -EFAULT out of netfs_perform_write(),
+with no SMB error, and the guest was paused with an I/O error.
 
-								Honza
+Unlock the folio and go round the loop again instead.  The fault-in at the
+top of the loop still returns -EFAULT if the address is really bad, and the
+signal check in the loop keeps the write interruptible.
 
-> ---
-> Changes in v2:
-> - Fix bogus From: header left over from a temporary git repo.
-> 
->  include/linux/backing-dev-defs.h |  2 +-
->  mm/backing-dev.c                 | 10 +++++-----
->  2 files changed, 6 insertions(+), 6 deletions(-)
-> 
-> diff --git a/include/linux/backing-dev-defs.h b/include/linux/backing-dev-defs.h
-> index 4f1084937315..0fc4f15a3e14 100644
-> --- a/include/linux/backing-dev-defs.h
-> +++ b/include/linux/backing-dev-defs.h
-> @@ -197,7 +197,7 @@ struct backing_dev_info {
->  	struct list_head wb_list; /* list of all wbs */
->  #ifdef CONFIG_CGROUP_WRITEBACK
->  	struct radix_tree_root cgwb_tree; /* radix tree of active cgroup wbs */
-> -	struct mutex cgwb_release_mutex;  /* protect shutdown of wb structs */
-> +	struct rw_semaphore cgwb_release_rwsem; /* protect shutdown of wb structs */
->  	struct rw_semaphore wb_switch_rwsem; /* no cgwb switch while syncing */
->  #endif
->  	wait_queue_head_t wb_waitq;
-> diff --git a/mm/backing-dev.c b/mm/backing-dev.c
-> index fad1495d3b20..7e413483ff7c 100644
-> --- a/mm/backing-dev.c
-> +++ b/mm/backing-dev.c
-> @@ -614,7 +614,7 @@ static void cgwb_release_workfn(struct work_struct *work)
->  						release_work);
->  	struct backing_dev_info *bdi = wb->bdi;
->  
-> -	mutex_lock(&wb->bdi->cgwb_release_mutex);
-> +	down_read(&wb->bdi->cgwb_release_rwsem);
->  	wb_shutdown(wb);
->  
->  	css_put(wb->memcg_css);
-> @@ -623,7 +623,7 @@ static void cgwb_release_workfn(struct work_struct *work)
->  	blkcg_unpin_online(wb->blkcg_css);
->  
->  	css_put(wb->blkcg_css);
-> -	mutex_unlock(&wb->bdi->cgwb_release_mutex);
-> +	up_read(&wb->bdi->cgwb_release_rwsem);
->  
->  	fprop_local_destroy_percpu(&wb->memcg_completions);
->  
-> @@ -836,7 +836,7 @@ static int cgwb_bdi_init(struct backing_dev_info *bdi)
->  	int ret;
->  
->  	INIT_RADIX_TREE(&bdi->cgwb_tree, GFP_ATOMIC);
-> -	mutex_init(&bdi->cgwb_release_mutex);
-> +	init_rwsem(&bdi->cgwb_release_rwsem);
->  	init_rwsem(&bdi->wb_switch_rwsem);
->  
->  	ret = wb_init(&bdi->wb, bdi, GFP_KERNEL);
-> @@ -862,7 +862,7 @@ static void cgwb_bdi_unregister(struct backing_dev_info *bdi)
->  		cgwb_kill(*slot);
->  	spin_unlock_irq(&cgwb_lock);
->  
-> -	mutex_lock(&bdi->cgwb_release_mutex);
-> +	down_write(&bdi->cgwb_release_rwsem);
->  	spin_lock_irq(&cgwb_lock);
->  	while (!list_empty(&bdi->wb_list)) {
->  		wb = list_first_entry(&bdi->wb_list, struct bdi_writeback,
-> @@ -872,7 +872,7 @@ static void cgwb_bdi_unregister(struct backing_dev_info *bdi)
->  		spin_lock_irq(&cgwb_lock);
->  	}
->  	spin_unlock_irq(&cgwb_lock);
-> -	mutex_unlock(&bdi->cgwb_release_mutex);
-> +	up_write(&bdi->cgwb_release_rwsem);
->  }
->  
->  /*
-> -- 
-> 2.39.5
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Automatic NUMA balancing alone is enough to trigger this on mainline with
+plain anonymous memory.  With the patch the error is gone, file contents
+are correct, a write from an unmapped address still fails with -EFAULT, and
+one from a half valid buffer is still a short write.
+
+The cause was found, and the patch, its description and the tests were
+written and run, with an AI coding assistant (Claude Opus 5.5), starting
+from the QEMU failures above.
+
+Fixes: c38f4e96e605 ("netfs: Provide func to copy data to pagecache for buffered write")
+Cc: stable@vger.kernel.org
+Signed-off-by: Taras Yanchuk <fotofiles@gmail.com>
+---
+Test programs: repro.c drops the page table entries of a valid MAP_SHARED
+buffer with MADV_DONTNEED while writing from it; numa.c uses plain anonymous
+memory and threads that hop between CPUs; verify.c compares the file with a
+model in memory and checks bad addresses. I can post them on request.
+
+Mainline 64d0b2eb8742 with PROVE_LOCKING, CIFS mount of a local Samba share,
+VM with 8 CPUs and 2 NUMA nodes:
+
+                                          writes    EFAULT
+ repro.c, 10 s, unpatched                 646692     52711
+ repro.c, 30 s, patched                  2088491         0
+ numa.c, 60 s, unpatched, balancing on   8903460         6
+ numa.c, 60 s, unpatched, balancing off  9978744         0
+ numa.c, 60 s, patched, balancing on     8650522         0
+
+The NUMA scan period was shortened to 100-200 ms through debugfs.
+
+ fs/netfs/buffered_write.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/fs/netfs/buffered_write.c b/fs/netfs/buffered_write.c
+index 42ca521..f3a6bab 100644
+--- a/fs/netfs/buffered_write.c
++++ b/fs/netfs/buffered_write.c
+@@ -358,6 +358,14 @@ ssize_t netfs_perform_write(struct kiocb *iocb, struct iov_iter *iter,
+ 		written += copied;
+ 
+ 		folio_mark_dirty(folio);
++
++		/* If nothing could be copied, the source page got unmapped
++		 * after we faulted it in (e.g. by reclaim, migration or NUMA
++		 * balancing).  Drop the folio and go round again: the fault-in
++		 * at the top of the loop returns -EFAULT if the address is
++		 * really bad.
++		 */
++	copy_failed:
+ 		folio_unlock(folio);
+ 	retry:
+ 		folio_put(folio);
+@@ -384,8 +392,6 @@ out:
+ 	_leave(" = %zd [%zd]", written, ret);
+ 	return written ? written : ret;
+ 
+-copy_failed:
+-	ret = -EFAULT;
+ error_folio_unlock:
+ 	folio_unlock(folio);
+ 	folio_put(folio);
