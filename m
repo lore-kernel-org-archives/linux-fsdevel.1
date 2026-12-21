@@ -1,54 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797799358;
-	b=FBp3bcQxzrKptFTIGptX4xPbdUJC5t/PWXJgPeZeje5rP4PC8DV9xqHLrY40Ox75OsU8
-	 DxBS5A48gabHO5hBR5gQTyzKO4f/hRFRh6SXfOR1BNVXXBUTGYMfSbOO+2lPSaCEcTnIi
-	 mvvfZcfNU9l/seN3DjEXgNrOOz4oI64b91eKNmTjZ5TmsWK8ZklyLlS1uMPcVanqXILo/
-	 rCMHvF2vF55L0wIhs93U277CocN/EhenhWA0z6m1IWQioudsVU2F1niNdw0YSvIrpeHJt
-	 l2ONMoWfJxJyO+1l31dfwIWwvv7dBj/mnLNwoOvnbhZi5/BVmdIx0wORqAa07DP2VfQ==
+	t=1797816507;
+	b=CkwElHW0S9YYBVYdCWvxDN4oq0XYR+92LC623gsOrq7hEMSSq3NGEIGoABA8yf8xfn6v
+	 UkNtEF8zDKWAG/0pmkKWBRJlo74A3DfjT01u5AyiNYbHUlWYFed7M7urs3k8DVX9cZxsD
+	 GGVyD4YOyTug0PUrNJhE5fyCzqi7J3P3jh/xQjdxNy3ohgb2IKzzJ26G2MvfmrSc/OEW1
+	 REUPTSY8Wq2jTlks+tQAjb3CFf0mLIflGPa0yXuPZbJ9kSxgnf3jHXK7XSvU/7g8bUCY4
+	 lNQyOCeWSeN2p73IloUOih/9AaAtwBhct8/VsxsR2eEEnp21OGR3ZRp6HqJMAd9suDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797799358;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=KjuZZ0mqvUD/TzjDa5Z6AyeN+5enIa5Mh4cA+Jaw+Lg=;
-	b=10+/O5jML9pJSTp/3yf+T0zCpRf/yrCXXm1aiW7UihRX1iLhTtbGqnytpRzXUxZSh0pC
-	 FtI9dNOUGM96fYxYDP3HJLw8aHAxAZKj5l9tXPo8QVzSUSFzob7j0gTGFot0PG5imb5nI
-	 8Cf2Ow/8t76OKsUHowmpuyk+524P6Bc6IWfwBnPaZcQnUDhFU4jMSQip9b2O3DDFmo8nb
-	 j2TatHRgEAShZ2I1+Jn4v8ch2OprzbRQEazUIrTNiSuiq5mWvb8AFLQR3S4XWwGLUKElH
-	 ZV4MG2iqrNcIrotHpbQu/WelZMH0g/MN/gnD06/xP7TpV0kyG3yKQnE8g7InzDhjllQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797816507;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=76DQArhU2cnpCo7WlP8GGcl9aKn/3aVRR4g+qzzmPsc=;
+	b=B4FLr3vSvpm9DMQmPak7OnyEmOwMlwuxoYlFxAQSDQgah2JfIA6jJm1Pz4jXqvIGQ5H1
+	 kwc8pAVEwWSqMPN3zlX7XIHzYVXJ1vCfD7iBJQH/Nz5xFzljdccBOY7zQDav2O4skSiwA
+	 NjnD5TlDJ8GpCJUdKZt/RgC9hGmenQZCJ3QkXD+41/CGDLYlkBAbGO7EhlX60BRmS2fNm
+	 ltk9JFJ+FYEGlaWLGnerEXUit/LDahn6uJxhiDuhSp73St7vukXN30EgeIS4xszgSeFK/
+	 mPhmsgkNIFcB0l77ofwVDsP/hbtAtODEjx9/ZN52Ywt2ER3a+33uZMGHkqmmpOC6NiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZkkSre3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tNCLCewJ;
+	arc=none smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE4D606A31A;
-	Sun, 20 Dec 2026 20:42:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF4F606A31A
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 01:28:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FF4F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZkkSre3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9BC31F000D9;
-	Sun, 20 Dec 2026 20:42:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797799358;
-	bh=KjuZZ0mqvUD/TzjDa5Z6AyeN+5enIa5Mh4cA+Jaw+Lg=;
-	h=Date:From:To:Cc:Subject;
-	b=dZkkSre3yBJ1Vv9Z/jezhi+hdPqwb57Zr/zWQJI8LyQPWJg2uGU6VC3JHaDx4vN8R
-	 V4QOdbHbHl4eq/WH55N5o4C+z4rV0S2CxwyQWF+7x7OmwSh0kkCkVKUJDDmbPY8ri6
-	 OEwYzbw970e8y1hrBoOEce0aFnjAy+2zB+DvJoX3rvpXDTztYndEzmku5rAj92ZUsf
-	 fRZCh4BT7QWXPo03lOXQ2dH+Za6E2lc+t7l+nEXUPmK4E1MmRzXl5OyaWiPnY3K7NA
-	 8SBoDHAaRzrv/q37zoPCCEaREsedx9FLGE1/dZdnm6e0kR4VuPl3vZqe73Uc60GibL
-	 9lmNrUj9uzWOg==
-Date: Sun, 20 Dec 2026 12:42:32 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-fscrypt@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>,
-	Jaegeuk Kim <jaegeuk@kernel.org>, David Sterba <dsterba@suse.com>,
-	Suyuan Wang <stevewong@hust.edu.cn>,
-	Tal Zussman <tz2294@columbia.edu>, Thorsten Blum <blum@kernel.org>
-Subject: [GIT PULL] fscrypt updates for 7.5
-Message-ID: <20261220204232.GD9722@quark>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tNCLCewJ
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-9528b562a48so126394885a.1
+        for <linux-fsdevel@vger.kernel.org>; Sun, 20 Dec 2026 17:28:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797816506; x=1798421306; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=76DQArhU2cnpCo7WlP8GGcl9aKn/3aVRR4g+qzzmPsc=;
+        b=tNCLCewJpeuNEdmGNoCXwRKa9Bx4KdF1SkAe39Hug7iU4gpCcRqG9b7T337V3njJKV
+         igSsKvscu0TwK5YnRtEon+N7tVBjtdvnB8XRKxdg0yJe3m3s4hxX5y4XGQ6DWfbOtj+8
+         Ac8FB/N2yTA9BsUz3GCKId22fP7AFQ3mrSjPgAg7vvKx3mwmml+jwaBGwlmLgy89PVcx
+         etafaxOB+gWHG7sOdCYf69qxyqbErPqo/w7DOlU1JmCXN9qQYMA3t9kqMUrX46BsbdoG
+         EqIadvDKtTqbj6POBva7bon8b82FkVSLE4d0aWtzpANgYa4fXQbdNh9c5j/5/XD9A+xq
+         CGbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797816506; x=1798421306;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=76DQArhU2cnpCo7WlP8GGcl9aKn/3aVRR4g+qzzmPsc=;
+        b=UO9OTfPmU9ORqxFeOCY15BYNOsMiWx7p0DjOStnhtmKnXNSdwpF5jyoXYN4yXdaLaE
+         XxOqJAjd4BsMh+4ZbWCyWo3T/vrTIt4AozUU9DjNzNlXcvkNLqVLaGyoZvBHF34R2VsC
+         oxvo2gG/rmUT1gvs7C7eFVomLsPUoOI2Y7HridaGHD5d4ltVyiDnykU7+/dAiVHbnryt
+         HMsHEWIwrUa028JyyD9o4YaL/xKmBKeEyeQ2P74NnM3PY0Wv294q8RRiolrbBgPXi21I
+         0+mFhtvkwsUB09XQTWL1+3s4bOacKLU9Y+Z37a1QuUHCk2/9RJmrTAYElhrrF/ddEIeQ
+         xBpQ==
+X-Forwarded-Encrypted: i=1; AL+hErGFNekBbEUclRe0tOAWswS91kh2bHPs+NfvoiiBAyWl9kEMOMBAb/SuS7KdE3QUSjBXIdxcVjvuIhdldP5j@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnKzIByRezrM/9oMnSbtlKCd/Y8ULRyDMH+aWA/u2THftq2yUf
+	SHMsfXHiHuc+iMGLaQwz/DvciGvvA0kl5W5k7rQKQSaI68wvRiC7dyMm6fcfCl/T
+X-Gm-Gg: AZFdTZePqMf6T1tc5b6bLXwKahxwnNrA9nCzhEn/a+n2PPqTLDrDTBkEWNnC5YLwpJE
+	tYHqsJl9oHia5faLyXm1YhbsFQLRnmUv31egzUWWE+cXQnBEA2xhyuQCFSYTOk7QK/AA2h5bPNl
+	ZjRyh//q3xKl8Rn1iHNU1UvEioNLRGIN2a6ApHdMHmaU6zNXXXkUy2CWoQ5wpLsBC1FsHnNlr7H
+	o/Nab/uvXMsewO4h5nkWcFZcMn2QNqAuz/H/RWfAvCUKaifYkGdWM9rh+4jQyoPRFH7bTB9S4St
+	EzAI5tFfj0Wqfl3Cop8Q7FUy3aHsDYGpaw9vJrXMn9YTXcFqGDnVQCAveH/DI9ErS1cTdyOsPMd
+	8bBVtJSQelDc2qkDRiU+JPwrOsXpqv2Y1jY8vjMOR158LyklclxBlOpEB9GK/Cln0GEzlcd8GxI
+	hA+z6AZqH4rjam9pVh2rQ9lwL5oo9rGhLQK/sUmCvlMbevTZzb22YXEOkHUaELSlLXnksBs1f+w
+	aqoundswje/DOrnXabfUQQFWQ0n4uIhNlP++gAA4sN2RXPeWz1jozJ7iqRhCtdHnZTSJxdrPL28
+	nVxCR2+kNUCxPrWIklDYZJEaq4aJb01LBM7UEwtA2/3y148Uew0F+7A+yFYo2XgYIVFFXaZ5ZzL
+	+2JOtRgf5Qnlsu+rxbHh8uPJPTt1IeGDqJVJ3mzOCmByWGZXxcxeV/JUiIyE4WsoZ6vg8iS0fkh
+	2AVSZltY608yF/Evruow==
+X-Received: by 2002:a05:620a:1310:b0:94c:9738:ee21 with SMTP id af79cd13be357-951ded560a0mr987901285a.72.1797816506257;
+        Sun, 20 Dec 2026 17:28:26 -0800 (PST)
+Received: from localhost.localdomain (c-107-3-155-154.hsd1.ca.comcast.net. [107.3.155.154])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9529c19192dsm335390485a.33.2026.12.20.17.28.24
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 20 Dec 2026 17:28:25 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>
+Cc: Baolin Liu <liubaolin12138@163.com>,
+	ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH] ntfs: check the new name of a hard link against windows_names
+Date: Sun, 20 Dec 2026 17:28:20 -0800
+Message-Id: <20261221012820.74133-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -58,71 +100,65 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
+With the mount option windows_names, creating or renaming a file with a
+name that Windows cannot use fails with -EINVAL.  ntfs_link() does not
+call ntfs_check_bad_windows_name(), so a hard link can still get such a
+name.  ntfs_unlink() does call it, so the name cannot be removed again
+on that mount:
 
-  Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
+  # mount -t ntfs -o windows_names /dev/vda /mnt
+  # touch /mnt/PRN
+  touch: cannot touch '/mnt/PRN': Invalid argument
+  # touch /mnt/good
+  # ln /mnt/good /mnt/PRN
+  # ls /mnt
+  PRN
+  good
+  # rm /mnt/PRN
+  rm: cannot remove '/mnt/PRN': Invalid argument
 
-are available in the Git repository at:
+Check the new name in ntfs_link() as well.
 
-  https://git.kernel.org/pub/scm/fs/fscrypt/linux.git tags/fscrypt-for-linus
+Fixes: af0db57d4293 ("ntfs: update inode operations")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+---
+On ntfs-next (edf49e2d1190). Tested in QEMU (arm64) on a volume made by
+mkntfs, mounted with windows_names: ln (link(2)) of a file, and
+linkat(2) of an O_TMPFILE file through /proc/self/fd, to eight names
+that the option refuses (PRN, con.txt, COM1, a:b, x|y, q?, "end." and a
+name with a trailing space), in the root directory and in a
+subdirectory, and to six names it allows.
+Without the option the same links work as before. Also on a kernel
+with KASAN and lockdep: no report.
+Not changed here: with windows_names, ntfs_unlink() and ntfs_rmdir()
+refuse to remove an existing file or directory that has such a name
+(made on a mount without the option, or by another driver).
+Found and written with the help of an AI coding assistant.
 
-for you to fetch changes up to 48dea64bd9503746bf030628c4720b777d9abf14:
+ fs/ntfs/namei.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-  fscrypt: Defensively check oname->len in fscrypt_fname_disk_to_usr() (2026-12-06 19:15:55 -0800)
+diff --git a/fs/ntfs/namei.c b/fs/ntfs/namei.c
+index ca2d3baefcfd..db283f6917cf 100644
+--- a/fs/ntfs/namei.c
++++ b/fs/ntfs/namei.c
+@@ -1797,6 +1797,12 @@ static int ntfs_link(struct dentry *old_dentry, struct inode *dir,
+ 		return -ENOMEM;
+ 	}
+ 
++	err = ntfs_check_bad_windows_name(vol, uname, uname_len);
++	if (err) {
++		kmem_cache_free(ntfs_name_cache, uname);
++		return err;
++	}
++
+ 	ntfs_set_volume_flags(vol, VOLUME_IS_DIRTY);
+ 
+ 	ihold(vi);
 
-----------------------------------------------------------------
+base-commit: edf49e2d1190c50c0a1315cc1fc8171fee415648
+-- 
+2.39.3 (Apple Git-146)
 
-- Forbid setting an encryption policy on immutable or append-only
-  directories
-
-- Fix a bug where the key quota could be temporarily double-charged
-
-- Fix a bug where the "test_dummy_encryption=v1" mount option could
-  cause a casefolded directory to inherit a v1 encryption policy
-
-- Many cleanups including adding defensive checks, removing unused
-  code, adding a helper macro, and updating outdated comments
-
-----------------------------------------------------------------
-Eric Biggers (7):
-      fscrypt: Remove extra newlines from log messages
-      fscrypt: Clean up outdated and incorrect comments
-      fscrypt: Defensively clear dangling crypto_buf pointer
-      fscrypt: Defensively check max_len in fscrypt_prepare_symlink()
-      fscrypt: Don't allow test_dummy_encryption to create v1 casefolded dirs
-      fscrypt: Avoid temporarily double-charging the key quota
-      fscrypt: Defensively check oname->len in fscrypt_fname_disk_to_usr()
-
-Suyuan Wang (1):
-      fscrypt: Don't set a policy on immutable or append-only directories
-
-Tal Zussman (2):
-      fscrypt: remove fscrypt_pagecache_page()
-      fscrypt: remove fscrypt_is_bounce_page()
-
-Thorsten Blum (4):
-      fscrypt: Add FSTR() helper macro
-      btrfs: Use FSTR() for the "default" name
-      f2fs: Use FSTR() in f2fs_do_make_empty_dir()
-      ubifs: Use FSTR() in ubifs_xattr_{set,get,remove}()
-
- Documentation/filesystems/fscrypt.rst |  2 +-
- fs/btrfs/inode.c                      |  3 +-
- fs/btrfs/ioctl.c                      |  3 +-
- fs/btrfs/super.c                      |  3 +-
- fs/crypto/block.c                     | 12 +++---
- fs/crypto/crypto.c                    | 34 ++++++----------
- fs/crypto/fname.c                     | 33 +++++++++-------
- fs/crypto/fscrypt_private.h           | 26 ++++++-------
- fs/crypto/hooks.c                     |  4 +-
- fs/crypto/keyring.c                   | 30 ++++++++------
- fs/crypto/keysetup.c                  | 30 ++++++++++----
- fs/crypto/keysetup_v1.c               |  4 +-
- fs/crypto/policy.c                    | 32 +++++++--------
- fs/f2fs/dir.c                         |  7 +---
- fs/ubifs/xattr.c                      |  6 +--
- include/linux/fscrypt.h               | 73 ++++++++++++-----------------------
- 16 files changed, 140 insertions(+), 162 deletions(-)
