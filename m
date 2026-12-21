@@ -1,94 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.227.201
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797883989;
-	b=QVR7IzQsQjRYZYCRxtM5RTSRq6XOOI8wFoeEnOF4lRntx0d5INYg+plmvbR+HbIzfHZr
-	 DLFdRF9z+MEE2h4MMvXDFRTljFGdc3jJpyPj05mZF4Oj4gMvK2k5wF+tsYLTAff+WdbAe
-	 /mo/rIqLjSf0dsLuuhwetslAQ+/dxhydaPfAFbmXytt3xSNgGZbCp/douKxckd489uJya
-	 4YoeO6H8o9gIWBlQIAf1FuGsCvENBNOiGQ209AFQr9VTGyJ93JDaSbojjypv5O5gej054
-	 9SlO9lRHiIc6V8xAuVyBTeH+4qyn50CgtqUxEJWjXTIvekGqH7LjRTn0TuWxLf/duzw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883989;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797886320;
+	b=00cXVZg8dW+1w3YQK+HyytpLJIxz3QsjTf5vi8lNhdRJBvPQkcXsfqexk1Bs3Un0G7FN
+	 9O/73C4z+jav/gJ7IAaDttwVuUDT06u/X9fIChQMF4FzYu2CrjRocjWSAgnH2JKef29ss
+	 g2m8ynrNJZJp9ker0yMYzBLT7IkJKMXDpGUIFXoos3q3ViJCX32S5Ve/KhB7Q1qBYyYl9
+	 HVvxiCCbZLkqoCkfu8yWsfjBcPF+NgOqxPdLJHPYFo+S2YueHWhfLP2h48eTR1GXOcxL9
+	 dvgc293vzUU39an6oiuviDZ+v8ra1T4z6xDEQjcPFyjFkmsnw9RdueLRMySAMUxNBNg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797886320;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Content-Type;
-	bh=q/8R9k5SS0zg4GnLQRvfd4X3LZCWlZa0P8CAISMUkZA=;
-	b=xdxtK1VyUYK28xTEwC4q23jOXkrHdFpgMHZ0ocV3kdBhw034E5PCoryvIrvaQllSMUeg
-	 yTDpe6qtmWyP2zRrUMIPde6eDXBoip8YBm08GDxUf46cMUABS8Mfh3nnRw6p1fqnuRt19
-	 Leit8Vqzccw5DFNKpKXd0Eeq/eieTrt0g9XfAVwzm9Un4YRRfzMpnGIrrahTwu8kGfsU1
-	 xH7acsLefWSTyAs983l2AFvkWAmCsKMMo6m0ziUCsanDp56RTNCdN+HBcW008HFTxY7Xf
-	 kyRTAJYg1zDvTNzWCwQT9GUMIyHbqnQ5P+tTn5DPCc6iT815BfkNixa9JoDFYatX71A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=omnibond.com;
-	spf=pass smtp.mailfrom=omnibond.com;
-	dkim=pass header.d=omnibond.com header.i=@omnibond.com header.a=rsa-sha256 header.s=google header.b=hlloAoov;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.227.201
-Received: from mail-pi2-f9.google.com (mail-pi2-f9.google.com [74.125.227.201])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TwQRhh8B6nfYrOfIrOWFWgJ8CC3+2ylmU1OOP8oJb2k=;
+	b=0WVWiDWByHw6buurJJ4quETa1TbfEYJrNepZpTxsycH92SllaYJYQB1g8SOE2RFa8paw
+	 m5eBATkhIVz78RrsWtXTgFznqBDp2l4PWw1ozjlQ670zZ7WQRFk2lAcM+vmT4VGe+3acz
+	 El6gJpzC3UZaXZLC9ILg1GIk61FxX90dZVhy7NHUUliLZ3lKDXBPhiM4Tjv/7ugD6AOhR
+	 kcGztDePvg5TMvGyX+mqTFZvyEQIVGM3cVweZxNIXfA/YkVkS/Vsi986TgFDlnqiVO3Aa
+	 TeQm2FIxUa1nyXG+Du+ssUcksTsJ5du7aoDsh8Y8GUxivZRI5o9OZx2N8H9qIQikjlA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ionos.com;
+	spf=pass smtp.mailfrom=ionos.com;
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=GyHzMZKC;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23850606A31A
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 20:13:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23850606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=omnibond.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=omnibond.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F0E0606A333
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 20:51:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F0E0606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=omnibond.com header.i=@omnibond.com header.a=rsa-sha256 header.s=google header.b=hlloAoov
-Received: by mail-pi2-f9.google.com with SMTP id 41be03b00d2f7-ce18ca183daso38063a12.0
-        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 12:13:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797883988; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VfZj7X7SAsb8bx7gOTSrkgwkTCO2znG85/tyv+4y3G/WOb/mvi4rWfUssZdZ7Z9ATh
-         qmKj51rXBf2PneHEZhOwc8yms3BkSdKCJDGH+bVoAxEyZJJNYuqUv831ZOt9vQHy+5U/
-         ccKlsux4alPhUr21eH+DyUzf/9FpbhcBr6vYaycTiXMCJps5n5vZaBb5k8Nv2XoNFr1k
-         ptSLDfx3GxUOi/1229NnOB14uXwRghOvkMBhQoN3gqTg8K6zUWWoGWKzcTlNQ5xlXgnj
-         f2AG0WMv224hIZRU5wPvkSx+KfuqLdiT4q7UbUXD4p4OwEJJhKbKx+cmHkjJMO39dGnZ
-         yLHQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=q/8R9k5SS0zg4GnLQRvfd4X3LZCWlZa0P8CAISMUkZA=;
-        fh=sNenEmo7g1BtwKLC7/CNTpl0ADlyYu6P+8C12k0RSlU=;
-        b=iHTqBn1l1fiCFJLvYJ5a+JB3K/SjGkVzxICaWsvvgLgnh6VXVNvN3S8tNaB2p9aIZ4
-         2s4kVFufHIsvrqnQ6qzzllMYlulcnegsOmj8L+P3H2edyoaDohQ68snTcSM3Mve3XeJQ
-         ZDdBLmlP5nn6cXPTGQlQ4IIzzFOahX0m9l/Kn3NepsHEHYC6WPnWK162ly/eJTzM72Tq
-         ZB0gNxwDGuWSteXMxRjja4t1FOq+qEGXddvU+X3dBAx4USHmXNsrXBby+nxp7EPkpp7E
-         i29GSBr4zo8MeWBpKbd7n4IT7JJOm7fdJyj0SaU5zzb8BdtQZjv1yAFQKe8oXzMCEP0q
-         wYrw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=GyHzMZKC
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so1028125e9.3
+        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 12:51:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=omnibond.com; s=google; t=1797883988; x=1798488788; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=q/8R9k5SS0zg4GnLQRvfd4X3LZCWlZa0P8CAISMUkZA=;
-        b=hlloAoov/6CfDHy4uQndPgbxXgYVxgYzj6Yud2srpGi4kBwHC9iHHCqKx6ergI7uzn
-         iyPBQNWirbzLxSd2MENQX73/hyjsw6mwEDJO1mXaocfALmvh5g2vPG9cm/znWIdEH/qF
-         xFEhlg7h7c8pM6X/8LG39BVcJe6AegSnlCvYg=
+        d=ionos.com; s=google; t=1797886318; x=1798491118; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TwQRhh8B6nfYrOfIrOWFWgJ8CC3+2ylmU1OOP8oJb2k=;
+        b=GyHzMZKCZEBD3jDlHs9om19F/qEtgk9jJystp6ZsUhRUk23ytXDQ/w1YNEHwj5XoUU
+         7eZIDTdzkiCKqerYP0ywxVhSZuHA4FtjbYLF/rXIjrW9VXaH2g469u3rwmzql7N/FSmw
+         LZ01YJRZC8A6/HHVUfQd44KRj5dox1IbAIN1pZ3j2Q1N1jRfDsL6SysnRx6+6ayBnvx/
+         lV7D95NgJ6peHY7j7Nc3jon8sQUaPHuRcg2CNqbWc4mScbOMXuYg1Vw43UhziWL3j2Mv
+         w8vDggBryPYmFeTSmXKx6PNmHmOCaBFJ0MDySJK/b6VxDQY9dG9ZVKEI+RnLqEEwpmLs
+         QvLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797883988; x=1798488788;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=q/8R9k5SS0zg4GnLQRvfd4X3LZCWlZa0P8CAISMUkZA=;
-        b=t/OQrKCr0P5uqH/IG9GIljM8VAry02drFkcJABUZCvVOZ7DQHuiAuZv/Vs8vzo3nbr
-         yMMCoIJz0HIU2QW5BhBlZ/NaODhg3UvXb1O8utsz2x4pKpD/OoNVZCNQ1prx2JAKu3ZH
-         xvIqlGdOHQ/hNVwIVs6B3UjTpz9nI/BlcvJq/EGctDteS25DWtjF4lMqdujZNbOjrVLR
-         QMNBICVlcXuDCUmwYpy7lr5Lix7olamcPNO0VmpECRlBYxxv2GmQHd2yU9Y77la/kVW9
-         r6TzkMZpHMddzcjuCw2zAsLy/3dP6eVC/l2CYo+xe0tBO8B7rirw5Z7+bK3TSEcbG9fd
-         7RYw==
-X-Forwarded-Encrypted: i=1; AL+hErH3EX8YwM0YPxEhRIVmnGJfbCegS4QhEHoQaKqPANTFj6yqJAq2ysSChGtBJGlMofRDNPrDJE/DmTHAo4SI@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUhSMtKnxYoINW2ANh4qywmrV5PiIog4tyMomzG7xn++HGkHYX
-	vA/YwJKRhMrVzOHkipFiaO+Odrnxwc1bpZ2TK34o4WHvS0spzS7W6PO/z6kjtos0n9dWnTc6PWq
-	edgYL8Xd846lyYXcoTvdxv0dYUfX+xOjjhGFmyfP8Fkge6QesyfMJQ2FgVxA=
-X-Gm-Gg: AZFdTZeyVylRVDs+HMUB+2ERXI0g2UYfz34wodGkVvKyZtlynPFhK+Bn7A4k8h0It2p
-	SftRhOSDsXf7mrroKqfo9n4buSxkgS55/oZ+bmfPy1fwU5SRy7A+YNpDbfzcFfYXqExbu03tNdA
-	OWuBs0xkV/egrssAZeQnQ8Uv7eq1r8mlmXox/2axlV8kft9aZNLy4RDbxnb7g1S3Ztn/uIyYhp+
-	+zxwbbZNko1J21Qet4cHtckrQptxxcsvZAqUCtyAlSj73Pfz+MO3XaoM88ntdhYNkGjEE0UZec0
-	DMKUTWTSLKRTdwPVZqCCDP9yeubL/HYOAIYqUf5bX51TX3ahF2eNczu9AOvwZUUmM2djlB/botY
-	FXo0lkJ/8LX6/yDy1uJegh47Qe8bHRdU6FY2w3XxVg1qnw8dQN7Rt+esZ808y9aw5yecYew==
-X-Received: by 2002:a05:6a00:2e95:b0:882:e3a6:27c9 with SMTP id
- d2e1a72fcca58-8f2460fc4d4mr5670694b3a.30.1797883988275; Mon, 21 Dec 2026
- 12:13:08 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797886318; x=1798491118;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TwQRhh8B6nfYrOfIrOWFWgJ8CC3+2ylmU1OOP8oJb2k=;
+        b=M37ikNUAYX4lLwgWDmDKbrZt9AMO0bTJMOJDENePcjxS5+DyXtpvSwQRw6F6emIQsa
+         6F+9O7M8M2tFUwnqK65uX8budgyMxJ4riqhKS4QzWn2676cPGe5aNT7nTH0EgD5gsjbv
+         TpSPSDmofVh24XN3XWLwoMwcgP6ouYlo9ed5/LobZkNarjUf1kP4iSJrE0+LU9trkJVD
+         U5l4qBfVKjsAHIO6u6H8fzjfXkUEp8almqrf8q2Uk39GLagC3V0kmuySbtNqy9P3kkDR
+         qoXDi8fHffevx5b2w+x5d8pA3JNq4bNgLKCX13NDqJGNCxSHbTj3r2Fk9WwNOiZiDn1G
+         3VTA==
+X-Forwarded-Encrypted: i=1; AL+hErENOAgzJwodMEk7tjYuEWwLTKKWLceaR+vRRAX9wVQAm0kejVdvT7MSz/J6dBNNNgqGARWp4YiE/FPAnzUZ@vger.kernel.org
+X-Gm-Message-State: AB4q+uHE3/gb1mQ4ImMfbBoKNI+mFRofh4weQWLiSgx8461+w12LQxXM
+	SxzKMle4XOEjnH+wEo1TT8U3OERi5/2wm3/OHCTjsu84QrifJQ26eU5cV8EetV55Ock=
+X-Gm-Gg: AZFdTZdXB6IiYyUBwOeshoyXQCQMy8NIu9CqD+ryydfREAYXinO74bbHolNfaflGsYW
+	YZUx5Cc3z2AwS81xVyQEWzbCecoh2f8tkt587o47CdCWrPW/qnNw16Ba9Noz0z6MR/st8Gt4u48
+	BkCFVIzvI+TyzUDLaKeGfZ+jOJqtfglltVzKp4lm+LOowFuumDnVAWHbEdCJHWUL1N56z3nz/gJ
+	PF+CYcJ7aHUstiRdVuhaie9MbCIPDWzIJVyYj+KuSOxenSZLZd2CkmOdim4QS82NCVBtYqrqgeF
+	/0IRBsD+FzJSk/QUFg9b9znB6Y96+AS2jj4awS6hnzS0hlRULh4IlsEkwwaW01nqCPIBTa4gJJE
+	23+9YVSJIZXfI5PqjePbQuC5Yi9MgRP9M8qbM4w2R8e/TXwavRUW5kPbNwxUcDy/xply7CzHFK7
+	N0V03o6fKsrKTLdyT+y+JJINGjE3bmm3n7xgydMKzoCk7DO/H9QYBFJR6IKCfZ6604vj75MzH/F
+	xsmPvX9BVRSrIsmXf0BWiphpGYiA6jS+hzM793RxGltdq5/9sM8v5vBx181OVO6a3ZWdte+4ish
+	IgU3MFMINJMWZrwwROuiHPOG9bOmhGIZkS3RiwvqeCv8cET1Te4DreTyF9204942XfG3CSDzPWP
+	rnIPt5p/m1tAtwJd6JDm+qlCPblyxM5NJCTl7ynA4xt7SCnTuHw8XJA8HOegQe9xzj/gnF17Mbw
+	==
+X-Received: by 2002:a05:600c:c107:b0:4bd:c114:f278 with SMTP id 5b1f17b1804b1-4bdcf8a16f6mr226515e9.17.1797886317730;
+        Mon, 21 Dec 2026 12:51:57 -0800 (PST)
+Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad3e6esm206733445e9.2.2026.12.21.12.51.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 12:51:57 -0800 (PST)
+From: Max Kellermann <max.kellermann@ionos.com>
+To: David Howells <dhowells@redhat.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Christian Brauner <brauner@kernel.org>
+Cc: Max Kellermann <max.kellermann@ionos.com>,
+	stable@vger.kernel.org,
+	netfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH] netfs: don't enter FS reclaim from the collectors
+Date: Mon, 21 Dec 2026 21:51:48 +0100
+Message-ID: <20261221205151.915740-1-max.kellermann@ionos.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -98,136 +100,134 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Mike Marshall <hubcap@omnibond.com>
-Date: Mon, 21 Dec 2026 15:12:46 -0500
-X-Gm-Features: Aa3M54ontScO6QcIon67aM5XKIX2r_THvnKx00Mu_KpZxZsi12iVkiGzfbK9eEw
-Message-ID: <CAOg9mSQdtYX_CLsFysnDGY=bjVx813bR_Ks_oLwV2t-uKDgyug@mail.gmail.com>
-Subject: [GIT PULL] orangefs changes for 7.5
-To: Linus Torvalds <torvalds@linux-foundation.org>, 
-	linux-fsdevel <linux-fsdevel@vger.kernel.org>, Mike Marshall <hubcap@omnibond.com>, 
-	devel@lists.orangefs.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
+With PG_private_2 copy-to-cache, the read collector unlocks the folios
+to be copied and appends them to the copy request, but their cache
+writes are only issued later (when a subrequest is full, or at the end
+of the read), and PG_private_2 stays set until they complete.  The copy
+request's write collector ends PG_private_2 and may reissue short cache
+writes.  Both make GFP_KERNEL allocations (subrequests, the rolling
+buffer, the cachefiles kiocb, read retries) while such folios are
+pending.  Direct reclaim can then reach netfs_release_folio(), which
+waits for PG_private_2 on a folio that only this thread would ever
+finish.  The thread deadlocks in an uninterruptible wait.
 
-  Linux 7.4-rc7 (2026-12-13 14:02:06 -0800)
+This happens easily when collecting inline in the app thread of a
+memcg near its limit, as memcg reclaim scans the very folios that
+thread has just read.
 
-are available in the Git repository at:
+Run the collectors in a memalloc_nofs scope, both in the workers and
+when collecting inline in the app thread.  netfs_release_folio()
+does not wait without __GFP_FS.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/hubcap/linux.git
-tags/for-linus-7.5-ofs1
+Fixes: ee4cdf7ba857 ("netfs: Speed up buffered reading")
+Cc: stable@vger.kernel.org
+Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
+---
+ fs/netfs/misc.c          | 9 ++++++++-
+ fs/netfs/read_collect.c  | 7 +++++++
+ fs/netfs/write_collect.c | 5 +++++
+ 3 files changed, 20 insertions(+), 1 deletion(-)
 
-for you to fetch changes up to 6d9352b5915438da4e9405c4c29fd570250e03e7:
+diff --git a/fs/netfs/misc.c b/fs/netfs/misc.c
+index a0cc248a284d..b99257e86162 100644
+--- a/fs/netfs/misc.c
++++ b/fs/netfs/misc.c
+@@ -7,6 +7,7 @@
+ 
+ #include <linux/swap.h>
+ #include <linux/rmap.h>
++#include <linux/sched/mm.h>
+ #include "internal.h"
+ 
+ /*
+@@ -306,6 +307,8 @@ static int netfs_collect_in_app(struct netfs_io_request *rreq,
+ 				bool (*collector)(struct netfs_io_request *rreq))
+ {
+ 	bool need_collect = false, inactive = true, done = true;
++	unsigned int nofs;
++	bool collected;
+ 
+ 	if (!netfs_check_rreq_in_progress(rreq)) {
+ 		trace_netfs_rreq(rreq, netfs_rreq_trace_recollect);
+@@ -337,7 +340,11 @@ static int netfs_collect_in_app(struct netfs_io_request *rreq,
+ 		return 0; /* Sleep */
+ 
+ 	__set_current_state(TASK_RUNNING);
+-	if (collector(rreq)) {
++	/* See netfs_read_collection_worker(). */
++	nofs = memalloc_nofs_save();
++	collected = collector(rreq);
++	memalloc_nofs_restore(nofs);
++	if (collected) {
+ 		/* Drop the ref from the NETFS_RREQ_IN_PROGRESS flag. */
+ 		netfs_put_request(rreq, netfs_rreq_trace_put_work_ip);
+ 		return 1; /* Done */
+diff --git a/fs/netfs/read_collect.c b/fs/netfs/read_collect.c
+index 75c8874ec459..77daf3722d5a 100644
+--- a/fs/netfs/read_collect.c
++++ b/fs/netfs/read_collect.c
+@@ -10,6 +10,7 @@
+ #include <linux/fs.h>
+ #include <linux/mm.h>
+ #include <linux/pagemap.h>
++#include <linux/sched/mm.h>
+ #include <linux/slab.h>
+ #include <linux/task_io_accounting_ops.h>
+ #include "internal.h"
+@@ -530,14 +531,20 @@ bool netfs_read_collection(struct netfs_io_request *rreq)
+ void netfs_read_collection_worker(struct work_struct *work)
+ {
+ 	struct netfs_io_request *rreq = container_of(work, struct netfs_io_request, work);
++	unsigned int nofs;
+ 
+ 	netfs_see_request(rreq, netfs_rreq_trace_see_work);
+ 	if (netfs_check_rreq_in_progress(rreq)) {
++		/* The collectors issue and complete PG_private_2 cache writes;
++		 * FS reclaim could wait on those folios.
++		 */
++		nofs = memalloc_nofs_save();
+ 		if (netfs_read_collection(rreq))
+ 			/* Drop the ref from the IN_PROGRESS flag. */
+ 			netfs_put_request(rreq, netfs_rreq_trace_put_work_ip);
+ 		else
+ 			netfs_see_request(rreq, netfs_rreq_trace_see_work_complete);
++		memalloc_nofs_restore(nofs);
+ 	}
+ }
+ 
+diff --git a/fs/netfs/write_collect.c b/fs/netfs/write_collect.c
+index 532f44af83be..270fa619ea75 100644
+--- a/fs/netfs/write_collect.c
++++ b/fs/netfs/write_collect.c
+@@ -10,6 +10,7 @@
+ #include <linux/fs.h>
+ #include <linux/mm.h>
+ #include <linux/pagemap.h>
++#include <linux/sched/mm.h>
+ #include <linux/slab.h>
+ #include "internal.h"
+ 
+@@ -512,14 +513,18 @@ bool netfs_write_collection(struct netfs_io_request *wreq)
+ void netfs_write_collection_worker(struct work_struct *work)
+ {
+ 	struct netfs_io_request *rreq = container_of(work, struct netfs_io_request, work);
++	unsigned int nofs;
+ 
+ 	netfs_see_request(rreq, netfs_rreq_trace_see_work);
+ 	if (netfs_check_rreq_in_progress(rreq)) {
++		/* See netfs_read_collection_worker(). */
++		nofs = memalloc_nofs_save();
+ 		if (netfs_write_collection(rreq))
+ 			/* Drop the ref from the IN_PROGRESS flag. */
+ 			netfs_put_request(rreq, netfs_rreq_trace_put_work_ip);
+ 		else
+ 			netfs_see_request(rreq, netfs_rreq_trace_see_work_complete);
++		memalloc_nofs_restore(nofs);
+ 	}
+ }
+ 
+-- 
+2.53.0
 
-  orangefs: serialize client debug keyword table updates (2026-12-19
-06:57:59 -0500)
-
-----------------------------------------------------------------
-Linus... The patches (from me and from others) in this submission include
-a lot of code produced with the help of various AI. I have reviewed
-all of it and tested all of it, there's nothing in here just
-cut-and-pasted from some chatbot. Some of the submissions from others
-seem to be AI detected theoretical problems, but seem valid anyway
-in the context of "don't blindly trust input from userspace"...
-
-changed:
-
-move up to 2 MiB through the page cache: This is the second
-half of my attempt to move folios, instead of pages, between
-the userspace buffer and the page cache.
-
-fixes:
-
-bound op_timeout_secs and slot_timeout_secs: keep timeouts within the
-allowable range.
-
-do not keep a write range for bytes that were not copied: don't
-change i_size in write_end if no data was moved.
-
-do not post writeback that starts at or past i_size: skips 0 byte
-writes and attempts to write past EOF.
-
-drop the write range when page_mkwrite loses the folio: don't forget
-to clear folio private data.
-
-orangefs userspace wants mode 0777 for synmlinks: kernel module
-was initializing symlink mode as 0755, userspace requires 0777.
-
-serialize client debug keyword table updates: use a mutex to keep
-reads and writes to the client debug list coherent.
-
-skip client debug keyword lookup when cdm_array is NULL: don't follow
-a null pointer to a fault. The shipped userspace client always sends
-a string, but a rogue client could do anything.
-
-Free client debug mask array on errors and exit: fix memory leak.
-
-free bufmap->folio_array in orangefs_bufmap_free(): fix memory leak.
-
-clear downcall trailer_buf on copy-in: set pointer to null on error
-path to prevent freeing arbitrary userspace supplied pointer.
-
-avoid recursive i_lock deadlock in orangefs_inode_getattr(): refactor
-logic around i_lock spin_lock to avoid potential deadlock.
-
-cleanups:
-
-validate returned_count before size == 0 probe in orangefs_listxattr():
-check for overflow in xattr count obtained from userspace client.
-
-prevent zero or overflowing sizes in orangefs_bufmap_initialize():
-sanity check computed number of pages used in pin_user_pages_fast.
-
-reject undersized readdir downcall trailers: sanity check buffer
-from userspace.
-
-reject downcalls whose type does not match the upcall: sanity check
-response from userspace.
-
-Preserve client debug request errors: exit properly after logging a
-failed service_operation (interaction with userspace client).
-
-----------------------------------------------------------------
-Mike Marshall (7):
-      orangefs: do not keep a write range for bytes that were not copied
-      orangefs: do not post writeback that starts at or past i_size
-      orangefs: drop the write range when page_mkwrite loses the folio
-      orangefs: move up to 2 MiB through the page cache
-      orangefs: orangefs userspace wants mode 0777 for synmlinks.
-      orangefs: skip client debug keyword lookup when cdm_array is NULL
-      orangefs: serialize client debug keyword table updates
-
-Minwoo Choi (1):
-      orangefs: Free client debug mask array on errors and exit
-
-Yingjie Wang (1):
-      orangefs: bound op_timeout_secs and slot_timeout_secs
-
-Zhu Jun (1):
-      orangefs: Preserve client debug request errors
-
-Ziheng Wei (1):
-      orangefs: free bufmap->folio_array in orangefs_bufmap_free()
-
-Zong Cao (6):
-      orangefs: avoid recursive i_lock deadlock in orangefs_inode_getattr()
-      orangefs: clear downcall trailer_buf on copy-in
-      orangefs: reject downcalls whose type does not match the upcall
-      orangefs: reject undersized readdir downcall trailers
-      orangefs: prevent zero or overflowing sizes in
-orangefs_bufmap_initialize()
-      orangefs: validate returned_count before size == 0 probe in
-orangefs_listxattr()
-
- fs/orangefs/devorangefs-req.c  |   9 ++
- fs/orangefs/dir.c              |   5 +-
- fs/orangefs/inode.c            | 200 ++++++++++++++++++++++++++++++++++-------
- fs/orangefs/namei.c            |   8 +-
- fs/orangefs/orangefs-bufmap.c  | 127 +++++++++++++++++++++++---
- fs/orangefs/orangefs-debugfs.c |  70 +++++++++++++--
- fs/orangefs/orangefs-kernel.h  |   5 ++
- fs/orangefs/orangefs-mod.c     |   8 +-
- fs/orangefs/orangefs-sysfs.c   |  19 +++-
- fs/orangefs/orangefs-utils.c   |  58 ++++++------
- fs/orangefs/xattr.c            |  17 +++-
- 11 files changed, 437 insertions(+), 89 deletions(-)
