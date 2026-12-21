@@ -1,131 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883214;
-	b=r0q83grLTaaZy4vr7UWJ/0NuPaJy+9YFBrTKoRWbisB5/DkGxUhNztuZjk25Ni9uX1n8
-	 begXXcinhtaYqYaJYUrGhOCHLD8ODpnH9Dpg+m+PYpXY2yNZbFjXmd2RPeNPxtn1AClSr
-	 Z0t3IW5mC8x92AVRsHsrnOzON686ZiomtoSJcqhFL1RRKuhcaWChAXOzzq7rGbAn4FwHw
-	 Ro493N7Llz9m1xVkNQzIJBkHwJuIwZJM26jRAoeKRd4vMY0vZp7+qbzUllpJ5SDJ+grbG
-	 xBPx5rdOfyhJJjRc07gtaJy8TXXfVbbpsYYvyBwwlxDELaX213iTiXenlJ+WQ28bqew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883214;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.227.201
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797883989;
+	b=QVR7IzQsQjRYZYCRxtM5RTSRq6XOOI8wFoeEnOF4lRntx0d5INYg+plmvbR+HbIzfHZr
+	 DLFdRF9z+MEE2h4MMvXDFRTljFGdc3jJpyPj05mZF4Oj4gMvK2k5wF+tsYLTAff+WdbAe
+	 /mo/rIqLjSf0dsLuuhwetslAQ+/dxhydaPfAFbmXytt3xSNgGZbCp/douKxckd489uJya
+	 4YoeO6H8o9gIWBlQIAf1FuGsCvENBNOiGQ209AFQr9VTGyJ93JDaSbojjypv5O5gej054
+	 9SlO9lRHiIc6V8xAuVyBTeH+4qyn50CgtqUxEJWjXTIvekGqH7LjRTn0TuWxLf/duzw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883989;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=PtuyMwuCOr9CtiTHrh62s0gLp3VG3pl5GPwNdTBj3RM=;
-	b=aGhNEJJm0jPhqRYme2hxv7zQ8QUMepmAZmDOhfxVctBQWR3widTo8P2gmgVJvHI4hNHa
-	 RLvAXbzmqzbX+QAjqc+qOZrYSCxucoMJuipv8CnndFkln3HYHac+KtVxAzzluMiDpZ4Xy
-	 tX/6l0RqeOOQQPIybAIkBqyvqXcOYHEKVczPLFlM7Yg9BKD58NrO4aILgCw21W20z1RZH
-	 rpJ2GV/ifhgY2EDgMbkcrpJpJGmO2gFu62iZmVTrtkXB4XpqgAlcJuFXiUVB6NvYHjWDP
-	 cR1UFcDaZUI9h8Gdt1Y1ajSqolp27XMacbwEkGAhAinh3oeweyXvFr3pGTjNEv1HHwg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=i366mNdo;
-	arc=none smtp.remote-ip=209.85.128.174
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Content-Type;
+	bh=q/8R9k5SS0zg4GnLQRvfd4X3LZCWlZa0P8CAISMUkZA=;
+	b=xdxtK1VyUYK28xTEwC4q23jOXkrHdFpgMHZ0ocV3kdBhw034E5PCoryvIrvaQllSMUeg
+	 yTDpe6qtmWyP2zRrUMIPde6eDXBoip8YBm08GDxUf46cMUABS8Mfh3nnRw6p1fqnuRt19
+	 Leit8Vqzccw5DFNKpKXd0Eeq/eieTrt0g9XfAVwzm9Un4YRRfzMpnGIrrahTwu8kGfsU1
+	 xH7acsLefWSTyAs983l2AFvkWAmCsKMMo6m0ziUCsanDp56RTNCdN+HBcW008HFTxY7Xf
+	 kyRTAJYg1zDvTNzWCwQT9GUMIyHbqnQ5P+tTn5DPCc6iT815BfkNixa9JoDFYatX71A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=omnibond.com;
+	spf=pass smtp.mailfrom=omnibond.com;
+	dkim=pass header.d=omnibond.com header.i=@omnibond.com header.a=rsa-sha256 header.s=google header.b=hlloAoov;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.227.201
+Received: from mail-pi2-f9.google.com (mail-pi2-f9.google.com [74.125.227.201])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40EF8606A333
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 20:00:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40EF8606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23850606A31A
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 20:13:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23850606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=omnibond.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=omnibond.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=i366mNdo
-Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b5f67966adso728767b3.3
-        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 12:00:13 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=omnibond.com header.i=@omnibond.com header.a=rsa-sha256 header.s=google header.b=hlloAoov
+Received: by mail-pi2-f9.google.com with SMTP id 41be03b00d2f7-ce18ca183daso38063a12.0
+        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 12:13:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797883988; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VfZj7X7SAsb8bx7gOTSrkgwkTCO2znG85/tyv+4y3G/WOb/mvi4rWfUssZdZ7Z9ATh
+         qmKj51rXBf2PneHEZhOwc8yms3BkSdKCJDGH+bVoAxEyZJJNYuqUv831ZOt9vQHy+5U/
+         ccKlsux4alPhUr21eH+DyUzf/9FpbhcBr6vYaycTiXMCJps5n5vZaBb5k8Nv2XoNFr1k
+         ptSLDfx3GxUOi/1229NnOB14uXwRghOvkMBhQoN3gqTg8K6zUWWoGWKzcTlNQ5xlXgnj
+         f2AG0WMv224hIZRU5wPvkSx+KfuqLdiT4q7UbUXD4p4OwEJJhKbKx+cmHkjJMO39dGnZ
+         yLHQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=q/8R9k5SS0zg4GnLQRvfd4X3LZCWlZa0P8CAISMUkZA=;
+        fh=sNenEmo7g1BtwKLC7/CNTpl0ADlyYu6P+8C12k0RSlU=;
+        b=iHTqBn1l1fiCFJLvYJ5a+JB3K/SjGkVzxICaWsvvgLgnh6VXVNvN3S8tNaB2p9aIZ4
+         2s4kVFufHIsvrqnQ6qzzllMYlulcnegsOmj8L+P3H2edyoaDohQ68snTcSM3Mve3XeJQ
+         ZDdBLmlP5nn6cXPTGQlQ4IIzzFOahX0m9l/Kn3NepsHEHYC6WPnWK162ly/eJTzM72Tq
+         ZB0gNxwDGuWSteXMxRjja4t1FOq+qEGXddvU+X3dBAx4USHmXNsrXBby+nxp7EPkpp7E
+         i29GSBr4zo8MeWBpKbd7n4IT7JJOm7fdJyj0SaU5zzb8BdtQZjv1yAFQKe8oXzMCEP0q
+         wYrw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797883212; x=1798488012; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PtuyMwuCOr9CtiTHrh62s0gLp3VG3pl5GPwNdTBj3RM=;
-        b=i366mNdoyjCH2ldGctkQIjLYeHx4EGBpZRNY8cVJvBDbC3kIvA9O8hqzAuWGryYtUF
-         Tpd0rmr06VPctn4xN88Xd569TMYtwEuaAvz8GV68jvrxFYfH4UDrRcZhpOtnUK5AXD3q
-         QR9yYCHDgP2OAfXatxyumAO6itvRLlFMIRVFttkhSLDU54p9bq/64PSICXfOGAcoHCzv
-         TAmJgxBZHXo7O/CIKnCn60TwkFErmmHXO17uipz8Gv+247nY63o0I8uDZsVJYGL3Vk6e
-         1VhT25OI1LvGFHTM5Kxrb18C8X/DhXzyPK3Tt8o5lrvWj0+8OwWhr+8Jj/DpnrKTGTpf
-         H9AA==
+        d=omnibond.com; s=google; t=1797883988; x=1798488788; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=q/8R9k5SS0zg4GnLQRvfd4X3LZCWlZa0P8CAISMUkZA=;
+        b=hlloAoov/6CfDHy4uQndPgbxXgYVxgYzj6Yud2srpGi4kBwHC9iHHCqKx6ergI7uzn
+         iyPBQNWirbzLxSd2MENQX73/hyjsw6mwEDJO1mXaocfALmvh5g2vPG9cm/znWIdEH/qF
+         xFEhlg7h7c8pM6X/8LG39BVcJe6AegSnlCvYg=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797883212; x=1798488012;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PtuyMwuCOr9CtiTHrh62s0gLp3VG3pl5GPwNdTBj3RM=;
-        b=taDoEunjoTQTj9JfHFA9V1PFvG9+TS0I7gq2DOnxScago4LCMvGBu/lHePPwFK6SsD
-         xOWl8jmOcX7uG6tng2ZvhcgTPZQ5ju8fNd6bilaJbKn0IDD1mJoY+i14Cr5DvaM2D5zN
-         K+dnNPdF7ROU2k/RNbtLgaOPO+QImWCZ74xbl1O0wuVwsi9bVMv/km68QsPnwUM/riDC
-         og+mrjRP7WBkgn7tSeZNUA4v4EjoK1ZpVDVJSaB7VrLuohxaV4OGC/KWVztxxOITvvAE
-         5LRpAQ8zyxDn4Dd/RXu3HMOTM2JJSweVWmRElj0owEHELAfGjHj5MZ+xyJ/tKeIh3S2J
-         7pqA==
-X-Gm-Message-State: AB4q+uGTIs1FC6dmQbtLlQy5rQr+j/5ge0yo4JjNEdxWjYeOsmRLSMD9
-	7uOO01EgDvIOnR6RfEbxMwd2/p9YC7aD5StKxLn7DN+KhIQ8KQYjVpn/JMjhOPBlMhU=
-X-Gm-Gg: AZFdTZdUlu5sNV7IVI6XDsaweMYzcyUuAGiTYANs94SEmhntwjmwp2iT61ijXu22aqT
-	lf1akk0mXqszAcNPbaJZzUgo77SiNyvVTgFaSe2S+JuyZ9TIirV/+eTETBZYNjmIC0G1F7hdh71
-	po3kCbsdu1IJnqpnxH+YZnrGVn0TFuEIxXLk1XyX+J1CM6VDeS/6ZSoGTpZgL11fXMICfgVovKL
-	WwrhkHVx7A00kY+n1iYAsj6vofHElUzTD9iq0ql4qSs5CFsigOMkl9q+37MDZix1FI3qK70cV3t
-	XhTOvEa/ZXJ0lTSfGFgFCaeNdsigQ4gvKQYb+ylT3/CaE00fnN8JnVlY1y9SLyjJfAp3ICd8pV6
-	JKhG1Zxbvm3W+HrtYq++wZz7by1lmcbZSglhPqZroVwtCMdM1wQhTmNhh2bV4ZZam0y0307cuGC
-	vJA9NKtGGHZ40hP6Du9CKwPCR0cLCtROgEfKkaJZGh576U/2ZoXNMXDweTvqXjmDu+FQSE/dVr+
-	J3yWhyqkO6iNepD2Um314o49MYMTo9oImC9qhLZKDOm8ipInYZzmVYUH62uw6K6Nqddi5iLhtd2
-	zns0rX7mH/ZNrjznIclPIJ1DXVMbmrHw74YJSBLAwewa5bXk+flOWznlUXwWB4RpZy++E6iEgff
-	2DU7aF3dbTt5ZlzhRk77Rcg2S8ewTyS9Rb9PXMn3RT2ZTn0x+uZ4qGjScXFd6MZg9UIr9UfjcSp
-	ww8xSxXim2M5Z7eFMEa5E3aa1TjWbUylQbjaOsRAyU
-X-Received: by 2002:a05:690c:d8f:b0:8b4:dfc2:bea3 with SMTP id 00721157ae682-8b8e33d7865mr34488377b3.50.1797883211831;
-        Mon, 21 Dec 2026 12:00:11 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:e99b:805b:5723:19ae? ([2600:1700:6476:1430:e99b:805b:5723:19ae])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ed63b0sm37894757b3.31.2026.12.21.12.00.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 12:00:11 -0800 (PST)
-Message-ID: <40076d0f148af560676e6b76399de787ad9bb34b.camel@dubeyko.com>
-Subject: Re: [PATCH v2] hfs: check parent lookup and __hfs_brec_find() after
- split
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: David Maximiliano Hermitte <davemadmaxxx@gmail.com>, 
-	glaubitz@physik.fu-berlin.de, frank.li@vivo.com
-Cc: linux-fsdevel@vger.kernel.org
-Date: Mon, 21 Dec 2026 12:00:10 -0800
-In-Reply-To: <20261220184803.41099-1-davemadmaxxx@gmail.com>
-References: <20261220184803.41099-1-davemadmaxxx@gmail.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+        d=1e100.net; s=20260707; t=1797883988; x=1798488788;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=q/8R9k5SS0zg4GnLQRvfd4X3LZCWlZa0P8CAISMUkZA=;
+        b=t/OQrKCr0P5uqH/IG9GIljM8VAry02drFkcJABUZCvVOZ7DQHuiAuZv/Vs8vzo3nbr
+         yMMCoIJz0HIU2QW5BhBlZ/NaODhg3UvXb1O8utsz2x4pKpD/OoNVZCNQ1prx2JAKu3ZH
+         xvIqlGdOHQ/hNVwIVs6B3UjTpz9nI/BlcvJq/EGctDteS25DWtjF4lMqdujZNbOjrVLR
+         QMNBICVlcXuDCUmwYpy7lr5Lix7olamcPNO0VmpECRlBYxxv2GmQHd2yU9Y77la/kVW9
+         r6TzkMZpHMddzcjuCw2zAsLy/3dP6eVC/l2CYo+xe0tBO8B7rirw5Z7+bK3TSEcbG9fd
+         7RYw==
+X-Forwarded-Encrypted: i=1; AL+hErH3EX8YwM0YPxEhRIVmnGJfbCegS4QhEHoQaKqPANTFj6yqJAq2ysSChGtBJGlMofRDNPrDJE/DmTHAo4SI@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUhSMtKnxYoINW2ANh4qywmrV5PiIog4tyMomzG7xn++HGkHYX
+	vA/YwJKRhMrVzOHkipFiaO+Odrnxwc1bpZ2TK34o4WHvS0spzS7W6PO/z6kjtos0n9dWnTc6PWq
+	edgYL8Xd846lyYXcoTvdxv0dYUfX+xOjjhGFmyfP8Fkge6QesyfMJQ2FgVxA=
+X-Gm-Gg: AZFdTZeyVylRVDs+HMUB+2ERXI0g2UYfz34wodGkVvKyZtlynPFhK+Bn7A4k8h0It2p
+	SftRhOSDsXf7mrroKqfo9n4buSxkgS55/oZ+bmfPy1fwU5SRy7A+YNpDbfzcFfYXqExbu03tNdA
+	OWuBs0xkV/egrssAZeQnQ8Uv7eq1r8mlmXox/2axlV8kft9aZNLy4RDbxnb7g1S3Ztn/uIyYhp+
+	+zxwbbZNko1J21Qet4cHtckrQptxxcsvZAqUCtyAlSj73Pfz+MO3XaoM88ntdhYNkGjEE0UZec0
+	DMKUTWTSLKRTdwPVZqCCDP9yeubL/HYOAIYqUf5bX51TX3ahF2eNczu9AOvwZUUmM2djlB/botY
+	FXo0lkJ/8LX6/yDy1uJegh47Qe8bHRdU6FY2w3XxVg1qnw8dQN7Rt+esZ808y9aw5yecYew==
+X-Received: by 2002:a05:6a00:2e95:b0:882:e3a6:27c9 with SMTP id
+ d2e1a72fcca58-8f2460fc4d4mr5670694b3a.30.1797883988275; Mon, 21 Dec 2026
+ 12:13:08 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -135,150 +98,136 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+From: Mike Marshall <hubcap@omnibond.com>
+Date: Mon, 21 Dec 2026 15:12:46 -0500
+X-Gm-Features: Aa3M54ontScO6QcIon67aM5XKIX2r_THvnKx00Mu_KpZxZsi12iVkiGzfbK9eEw
+Message-ID: <CAOg9mSQdtYX_CLsFysnDGY=bjVx813bR_Ks_oLwV2t-uKDgyug@mail.gmail.com>
+Subject: [GIT PULL] orangefs changes for 7.5
+To: Linus Torvalds <torvalds@linux-foundation.org>, 
+	linux-fsdevel <linux-fsdevel@vger.kernel.org>, Mike Marshall <hubcap@omnibond.com>, 
+	devel@lists.orangefs.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, 2026-12-20 at 18:48 +0000, David Maximiliano Hermitte wrote:
-> After a B-tree node split, both hfs_brec_insert() and
-> hfs_brec_update_parent() look up the parent node with
-> hfs_bnode_find(tree, new_node->parent) without checking IS_ERR(), and
-> then ignore the return value of __hfs_brec_find().
->=20
-> new_node->parent was recorded when hfs_brec_find() descended through
-> the parent node, or is the new root created by
-> hfs_btree_inc_height().
-> Because hfs_release_folio() frees unreferenced B-tree nodes, reading
-> the parent node again can fail with -ENOMEM, or with -EIO on an I/O
-> error or a node that fails validation in hfs_bnode_find(). Without an
-> IS_ERR() check, the error pointer is dereferenced in
-> __hfs_brec_find()
-> and hfs_bnode_put().
->=20
-> In addition, if the parent node contains a record with an invalid
-> key,
-> __hfs_brec_find() returns -EINVAL before updating fd->record, leaving
-> fd->record at the previous child search position and inserting the
-> new
-> index record at the wrong position in the parent.
->=20
-> Check IS_ERR() on the parent lookup and check __hfs_brec_find() for
-> errors other than -ENOENT (the normal case when there is no exact
-> match) in both hfs_brec_insert() and hfs_brec_update_parent(),
-> releasing new_node (and the parent bnode in
-> hfs_brec_update_parent()),
-> keeping fd->bnode valid for callers passing it to hfs_find_exit(),
-> and
-> propagating the error code.
->=20
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-> ---
-> Changes in v2:
-> - Rebased onto the current hfs tree (vdubeyko/hfs for-next,
-> 2c73838e66db).
-> - Dropped the hfsplus patch (already fixed by Kyuwon Cho's commit
-> =C2=A0 9e654f83bfa3).
-> - Checked __hfs_brec_find() return value (res && res !=3D -ENOENT) in
-> both
-> =C2=A0 hfs_brec_insert() and hfs_brec_update_parent().
-> - Updated the commit message to accurately describe new_node->parent
-> =C2=A0 origin and node eviction via hfs_release_folio().
-> - Added Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2") tag.
-> - Kept fd->bnode valid on parent lookup failure in hfs_brec_insert()
-> by
-> =C2=A0 storing the lookup result in a local parent pointer before
-> releasing
-> =C2=A0 fd->bnode.
->=20
-> =C2=A0fs/hfs/brec.c | 31 +++++++++++++++++++++++++++----
-> =C2=A01 file changed, 27 insertions(+), 4 deletions(-)
->=20
-> diff --git a/fs/hfs/brec.c b/fs/hfs/brec.c
-> index b8d6820..8ef270f 100644
-> --- a/fs/hfs/brec.c
-> +++ b/fs/hfs/brec.c
-> @@ -150,6 +150,8 @@ skip:
-> =C2=A0	}
-> =C2=A0
-> =C2=A0	if (new_node) {
-> +		struct hfs_bnode *parent;
-> +
-> =C2=A0		/* get index key */
-> =C2=A0		res =3D hfs_bnode_read_key(new_node, fd->search_key,
-> =C2=A0					 HFS_BNODE_FIRST_REC_OFF,
-> @@ -159,19 +161,28 @@ skip:
-> =C2=A0			return res;
-> =C2=A0		}
-> =C2=A0
-> -		hfs_bnode_put(fd->bnode);
-> =C2=A0		if (!new_node->parent) {
-> =C2=A0			hfs_btree_inc_height(tree);
-> =C2=A0			new_node->parent =3D tree->root;
-> =C2=A0		}
-> -		fd->bnode =3D hfs_bnode_find(tree, new_node->parent);
-> +		parent =3D hfs_bnode_find(tree, new_node->parent);
-> +		if (IS_ERR(parent)) {
-> +			hfs_bnode_put(new_node);
-> +			return PTR_ERR(parent);
-> +		}
-> +		hfs_bnode_put(fd->bnode);
-> +		fd->bnode =3D parent;
-> =C2=A0
-> =C2=A0		/* create index data entry */
-> =C2=A0		cnid =3D cpu_to_be32(new_node->this);
-> =C2=A0		entry =3D &cnid;
-> =C2=A0		entry_len =3D sizeof(cnid);
-> =C2=A0
-> -		__hfs_brec_find(fd->bnode, fd);
-> +		res =3D __hfs_brec_find(fd->bnode, fd);
-> +		if (res && res !=3D -ENOENT) {
-> +			hfs_bnode_put(new_node);
-> +			return res;
-> +		}
-> =C2=A0
-> =C2=A0		hfs_bnode_put(new_node);
-> =C2=A0		new_node =3D NULL;
-> @@ -482,9 +493,21 @@ skip:
-> =C2=A0			new_node->parent =3D tree->root;
-> =C2=A0		}
-> =C2=A0		fd->bnode =3D hfs_bnode_find(tree, new_node->parent);
-> +		if (IS_ERR(fd->bnode)) {
-> +			res =3D PTR_ERR(fd->bnode);
-> +			hfs_bnode_put(new_node);
-> +			fd->bnode =3D node;
-> +			return res;
-> +		}
-> =C2=A0		cnid =3D cpu_to_be32(new_node->this);
-> =C2=A0
-> -		__hfs_brec_find(fd->bnode, fd);
-> +		res =3D __hfs_brec_find(fd->bnode, fd);
-> +		if (res && res !=3D -ENOENT) {
-> +			hfs_bnode_put(fd->bnode);
-> +			hfs_bnode_put(new_node);
-> +			fd->bnode =3D node;
-> +			return res;
-> +		}
-> =C2=A0		hfs_brec_insert(fd, &cnid, sizeof(cnid));
-> =C2=A0		hfs_bnode_put(fd->bnode);
-> =C2=A0		hfs_bnode_put(new_node);
+The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
 
-Looks good.
+  Linux 7.4-rc7 (2026-12-13 14:02:06 -0800)
 
-Two things remain that this patch doesn't cover, and that could go into
-a follow-up patch:
+are available in the Git repository at:
 
-- hfs_brec_insert() still ignores the result of
-  hfs_brec_update_parent() in both places where it calls it,
-  so the errors returned there don't reach the caller yet.
-  HFS+ checks it.
-- At the start of hfs_brec_update_parent(), the result of
-  __hfs_brec_find() is still ignored, and the parent node isn't
-  put when fd->record < 0.
+  git://git.kernel.org/pub/scm/linux/kernel/git/hubcap/linux.git
+tags/for-linus-7.5-ofs1
 
-xfstests -g quick on HFS shows no new failures: the same 11 tests
-failed as in the baseline, and there are no new KASAN or lockdep
-reports.
+for you to fetch changes up to 6d9352b5915438da4e9405c4c29fd570250e03e7:
 
-Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Tested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+  orangefs: serialize client debug keyword table updates (2026-12-19
+06:57:59 -0500)
 
-Thanks,
-Slava.
+----------------------------------------------------------------
+Linus... The patches (from me and from others) in this submission include
+a lot of code produced with the help of various AI. I have reviewed
+all of it and tested all of it, there's nothing in here just
+cut-and-pasted from some chatbot. Some of the submissions from others
+seem to be AI detected theoretical problems, but seem valid anyway
+in the context of "don't blindly trust input from userspace"...
+
+changed:
+
+move up to 2 MiB through the page cache: This is the second
+half of my attempt to move folios, instead of pages, between
+the userspace buffer and the page cache.
+
+fixes:
+
+bound op_timeout_secs and slot_timeout_secs: keep timeouts within the
+allowable range.
+
+do not keep a write range for bytes that were not copied: don't
+change i_size in write_end if no data was moved.
+
+do not post writeback that starts at or past i_size: skips 0 byte
+writes and attempts to write past EOF.
+
+drop the write range when page_mkwrite loses the folio: don't forget
+to clear folio private data.
+
+orangefs userspace wants mode 0777 for synmlinks: kernel module
+was initializing symlink mode as 0755, userspace requires 0777.
+
+serialize client debug keyword table updates: use a mutex to keep
+reads and writes to the client debug list coherent.
+
+skip client debug keyword lookup when cdm_array is NULL: don't follow
+a null pointer to a fault. The shipped userspace client always sends
+a string, but a rogue client could do anything.
+
+Free client debug mask array on errors and exit: fix memory leak.
+
+free bufmap->folio_array in orangefs_bufmap_free(): fix memory leak.
+
+clear downcall trailer_buf on copy-in: set pointer to null on error
+path to prevent freeing arbitrary userspace supplied pointer.
+
+avoid recursive i_lock deadlock in orangefs_inode_getattr(): refactor
+logic around i_lock spin_lock to avoid potential deadlock.
+
+cleanups:
+
+validate returned_count before size == 0 probe in orangefs_listxattr():
+check for overflow in xattr count obtained from userspace client.
+
+prevent zero or overflowing sizes in orangefs_bufmap_initialize():
+sanity check computed number of pages used in pin_user_pages_fast.
+
+reject undersized readdir downcall trailers: sanity check buffer
+from userspace.
+
+reject downcalls whose type does not match the upcall: sanity check
+response from userspace.
+
+Preserve client debug request errors: exit properly after logging a
+failed service_operation (interaction with userspace client).
+
+----------------------------------------------------------------
+Mike Marshall (7):
+      orangefs: do not keep a write range for bytes that were not copied
+      orangefs: do not post writeback that starts at or past i_size
+      orangefs: drop the write range when page_mkwrite loses the folio
+      orangefs: move up to 2 MiB through the page cache
+      orangefs: orangefs userspace wants mode 0777 for synmlinks.
+      orangefs: skip client debug keyword lookup when cdm_array is NULL
+      orangefs: serialize client debug keyword table updates
+
+Minwoo Choi (1):
+      orangefs: Free client debug mask array on errors and exit
+
+Yingjie Wang (1):
+      orangefs: bound op_timeout_secs and slot_timeout_secs
+
+Zhu Jun (1):
+      orangefs: Preserve client debug request errors
+
+Ziheng Wei (1):
+      orangefs: free bufmap->folio_array in orangefs_bufmap_free()
+
+Zong Cao (6):
+      orangefs: avoid recursive i_lock deadlock in orangefs_inode_getattr()
+      orangefs: clear downcall trailer_buf on copy-in
+      orangefs: reject downcalls whose type does not match the upcall
+      orangefs: reject undersized readdir downcall trailers
+      orangefs: prevent zero or overflowing sizes in
+orangefs_bufmap_initialize()
+      orangefs: validate returned_count before size == 0 probe in
+orangefs_listxattr()
+
+ fs/orangefs/devorangefs-req.c  |   9 ++
+ fs/orangefs/dir.c              |   5 +-
+ fs/orangefs/inode.c            | 200 ++++++++++++++++++++++++++++++++++-------
+ fs/orangefs/namei.c            |   8 +-
+ fs/orangefs/orangefs-bufmap.c  | 127 +++++++++++++++++++++++---
+ fs/orangefs/orangefs-debugfs.c |  70 +++++++++++++--
+ fs/orangefs/orangefs-kernel.h  |   5 ++
+ fs/orangefs/orangefs-mod.c     |   8 +-
+ fs/orangefs/orangefs-sysfs.c   |  19 +++-
+ fs/orangefs/orangefs-utils.c   |  58 ++++++------
+ fs/orangefs/xattr.c            |  17 +++-
+ 11 files changed, 437 insertions(+), 89 deletions(-)
