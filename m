@@ -1,66 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797831721;
-	b=qh3ztKts64nmz3mNGSna+xh5WBXz8jrFfCvrGOLui+amALIrsZQKMxjOaU7VWCofTDXT
-	 /rV+iYRy0+t3nBPZ4C9DA397K8D7EzfBFlOdzX6MumV2Dp8ehCk4GGLJgokW0JGmIQHQE
-	 fToMO3yBuR2Q4i8qxAYvXIqNnmqmcvG5AhrsitP0C+1IgOaU0Z1yvm4Y3g+PQXFg32EkH
-	 5ENHQ6Ch77c+rFZJOogqWJ51aWwCq05PKHclEGCj9u7jjEii9ZSRHe5bhQymKA7lRexa/
-	 ImPKAuwaPkFgznsqzD/IE4Iww/DnZZsAF7jTrrPjIj3zaTCLJ6e6RCC9Ix0CcBwc6MQ==
+	t=1797831877;
+	b=fyZRMJqs8bYfN1EmuhKcRCtwTgIH9xmnxVfA0t2r5DGpmMWuBssQgoXNfuVmOlgQ8UuM
+	 Ux0pEvfwTeOdi2XZQvmOhQ6Q2+4XAOVG/wPix0WGgtjCcA7DfmI/Qew8tAqVuNjoZHko7
+	 iFjApyX7iVWt/7ni9SNZ4TI3/ww+Hm1a02DD11d0lYHdljjDwwz0TYYwd+NKozi0zzo+S
+	 cTTmzzIel6+LBj+9GwCsAY7QbfIaiQ6VAZTVs90G0An3lQ40bwoJPJR0wSrHlwolsTkxk
+	 zQrJLBLaNomoX85PkbhN/I/aA1P3FW3D1Qm5iQ+J+gQVTLBsF5GWTx8NvFyoZQM1xmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797831721;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
-	b=LRhqUFbMvgTit+sJJ3ecli7ga0c5m2VCeaZ2ewLqpMBXJbTyZekxcqge2TipJub6tjPa
-	 sy5ZX6YW+iD4n+M9Loo4AwuS/i/ndHjlOm4NEpqUyyn4Pc8UXb+Fr/3xIXcqASt0ugMi0
-	 iM1GEtlSKaDThNEpEw/dR577AtRkqpOCa87V5N/oE7RMNCk1F84q266mCIIXlkaxdm4lu
-	 3e5g2UrlEkqRKs9fYWpO/YEt0LiPgqDTuWTaEsl+pDzJozPm/RL6Z1fQcWslIflsGn4tt
-	 8+P4Ztuk2/bT64iIDBS/sfp3C1FymN+GNK+bmbhw5twfJPnNfR+NNo9VSYvl6MLj9Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797831877;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=m3gglHjXbUyvajRLY3EOlVWA6nEAtAjNXfb6bTZPCiQ=;
+	b=txQq7afrf5OjkTG2DOYlcgQ7ivIPr/WjRbOlyJ+2lMWp2fbq4qozlL3pM6NNmpWNasUz
+	 4yRGDeJrixtEVHbTzhGlwtWe3Xjne9FUa/GYZmApVrWGU+cQXEbWz3aAb/gUHO/xoGi4g
+	 opKXNNn+COsB8RDgXelethgiO4SS3K6pZ7owVR0Y31wfCrEI32vMjcYy4AZ/FyTnKmzcj
+	 gz3yaoxKJcLLicH0r1aat00F0HmR3Kx269LEs2cN5KCjo0StYTLJezyOJiAYHaiVFpSOh
+	 D+9ZeIAcgUtBRy9SXgi759Mag5lbmtv2k2XLb/oLYcJhseEa4zj0/e9CKpGHNzwCnKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u9EcBk4i;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gY0aukrZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E99606A31A;
-	Mon, 21 Dec 2026 05:42:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E99606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 512C1606A333;
+	Mon, 21 Dec 2026 05:44:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u9EcBk4i
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=u9EcBk4i4/eaVHkgp6g9gcN2Wd
-	kxupUi2VTO5SA4IN/1ZHaRZk3PmEeb7hfC0OkvJNpKeofwIlFXjySe+zqpbFEOOcV5v/mBReeadUG
-	pxepjAUjH84fqr6EJBhNgZkEOoQ4mH2JJdEswGLVyoOWEF4qyxhJ7aMa7k9ByX0fh9nVFTp/yV+9i
-	ciMYgTrtXd00/g6+GBZN71snJQ7DmUkSRQk9KVqG8ueO6itLDCs8jmT2ztfOJV6AjHNVE2wO5pzkL
-	RmZX0e4IUWv0/35qxlT0ElpJWsJZNGZ97fvAcPDQ7hAqOm7jVz9jjO2R5jMGazzDDcc6SmOHnxwci
-	KrKkTEpw==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfW9l-00000007Dm8-0BkC;
-	Mon, 21 Dec 2026 05:41:57 +0000
-Date: Sun, 20 Dec 2026 21:41:57 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Zhang Yi <yi.zhang@huaweicloud.com>
-Cc: linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
-	agruenba@redhat.com, tytso@mit.edu, adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com, hch@infradead.org, brauner@kernel.org,
-	yi.zhang@huawei.com, yizhang089@gmail.com, chengzhihao1@huawei.com,
-	yangerkun@huawei.com, yukuai@fnnas.com
-Subject: Re: [PATCH 1/3] iomap: materialize ifs when partially invalidating a
- dirty folio
-Message-ID: <ayi8JVfDPWUxU1oE@infradead.org>
-References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
- <20261216103911.3301249-2-yi.zhang@huaweicloud.com>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gY0aukrZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66ABF1F000D9;
+	Mon, 21 Dec 2026 05:44:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797831876;
+	bh=m3gglHjXbUyvajRLY3EOlVWA6nEAtAjNXfb6bTZPCiQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=gY0aukrZhkMGJzzQnJY5Z5ijindjY+BcWHaZpjYYPqa/4SZlTXwZhQxRrnyqtLeMy
+	 QlHo12KSOvQ8g8Qg2D6sYAfvaUlFXa5ZbqC6kVm9J8XGyr3w8G8fE3+h68xpULVQje
+	 5IidBeK6RQbraXu/cGR7Iq732Ete3VG4F5G3HvCo=
+Date: Sun, 20 Dec 2026 21:44:35 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Julian Sun <sunjunchao@bytedance.com>
+Cc: David Hildenbrand <david@kernel.org>, Tejun Heo <tj@kernel.org>, Jan
+ Kara <jack@suse.cz>, Jens Axboe <axboe@kernel.dk>, Johannes Weiner
+ <hannes@cmpxchg.org>, Shakeel Butt <shakeel.butt@linux.dev>,
+ "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
+ <mhocko@suse.com>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] backing-dev: convert cgwb_release_mutex to
+ rw_semaphore
+Message-Id: <20261220214435.0564bd1652dcc1aeb64eb2c8@linux-foundation.org>
+In-Reply-To: <20261220114842.3175722-1-sunjunchao@bytedance.com>
+References: <20261220114842.3175722-1-sunjunchao@bytedance.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -69,13 +61,40 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216103911.3301249-2-yi.zhang@huaweicloud.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Looks good:
+On Sun, 20 Dec 2026 19:48:42 +0800 Julian Sun <sunjunchao@bytedance.com> wrote:
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+> Commit 3ee7e8697d58 ("bdi: Fix another oops in wb_workfn()") introduced
+> bdi->cgwb_release_mutex to synchronize cgwb_bdi_unregister() with
+> concurrent cgwb_release_workfn() executions.
+> 
+> Because cgwb_release_wq is a WQ_PERCPU workqueue (max_active = 1 per
+> CPU), multiple cgwb_release_workfn() workers for distinct dying cgroup
+> writeback structures on the same bdi can execute concurrently across
+> CPUs.  Using a mutex serializes all of them: if one worker stalls in
+> wb_shutdown() -> flush_delayed_work(&wb->dwork), all other
+> cgwb_release_workfn() workers on that bdi block behind it, delaying
+> memcg/blkcg teardown across the host.  We have observed this in
+> production, with multiple cgwb_release_workfn() workers blocked in
+> D state waiting on cgwb_release_mutex behind a stalled wb_shutdown().
+> 
+> All operations performed by cgwb_release_workfn() under the lock act on
+> per-wb state or are already synchronized internally (wb->work_lock is
+> per-wb, cgwb_remove_from_bdi_list() acquires cgwb_lock, and css_put()
+> and blkcg_unpin_online() are atomic).  Only cgwb_bdi_unregister() needs
+> exclusive synchronization against in-flight cgwb_release_workfn()
+> workers.
+
+Looks like a decent change just for more-concurrency reasons, but what
+is causing workers to get stuck like this?
+
+> Convert cgwb_release_mutex to a rw_semaphore (cgwb_release_rwsem): take
+> the read lock in cgwb_release_workfn() and the write lock in
+> cgwb_bdi_unregister().
+
+Oh.  If a worker is stuck while holding the read_lock, doesn't everyone else
+continue to get stuck in cgwb_bdi_unregister()'s write_lock?
 
