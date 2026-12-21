@@ -1,70 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797841980;
-	b=g8V9c6rQ0MdainExxNka2qYBcXRjn5PhrMAZtaJgVxx2kIhHkwzNFXWTwTTcOnCrhUW7
-	 k4TmHA4yPL6QEcxBqbBOprfiFOMwu3VKFD8Je+qLkC4viARBVmcrZafubPY6xNO57XgcB
-	 YRPWVezHos3+BtIpiopFQAaqaHPxLXmdM1sLSpl26aJ+rNTv4ejVVTfOIKdkvg1+JyYC+
-	 dvWJhDIdfbGEs8LLya3fU5ww9JgOS82W+5zNQMEpoVkofRcMvwyLWnCso7use2OlyCgiN
-	 SrgplI4KyHMu2hr6RMiNTtqmndO0lsTzCeRaMvVnwkOclzgoX3Csky3ph9eCrtsS5ug==
+	t=1797842524;
+	b=lqeKatEU93GcWuIYWkVFgSq0UYBzpbrynVSw1MuXjtHgBI9guED+wlmBpapWKJDJg9+i
+	 mVVis7F65pWj7usQ8utq1ZMerO+9HgIznXE5C5BmgSbY7cmzZdUo42XUw3GnmtRk+KpVH
+	 YDuXhEOzBUdL7syyynuFPHN9D2h/GOImyZX1dt8VFbGx0EYQs0/5JHtMszL9AgR8VIVzN
+	 yoH8mk94RjVGhhoI/bnK011iSA1d4rWdZvB4IKVxTeLOaNzyKfxXZduK1gn5mIXrAFLA6
+	 WIs+CDLkKhhh8ZfawW+gSOnvZFfNggOQyiO5VMGeS2iNIcRuKB4zPl/PGVWlKi0TzDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841980;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Lq5v/FO0SOhw1vJGGO/4l9s8OGRWVwApMcWi+0dvec8=;
-	b=2HcLWy4epApmHktywMGIZjUpbQl1ZgjvZT45rgFAtoH+oGZRSotq7T0TSOqb5NiTtfpR
-	 zt6auep8NYcgGAPNEnTn8QzrAnrXHoq032jqR2ZYr18ZINf2ELOzlPnRfBVfmluwtnKPX
-	 JB+FOJzt2vt1lsrd9JjhieWH37kvtFcR8ALw6SLbvalEYMyeT+pLj5UaH0QyMVEJtCyqj
-	 apjwtU8hSLIX7yjpSWTrMfenk1hKwdRUxJiuIkHtVhNU5qsLJXH77mO7l1hAeFmJ3+hbl
-	 rNOx4ELVMOgLLFR8FhhgmAnF8I80A2pT68ifEzRowYS5SmhNExdY+EJv2a57VDng2LA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797842524;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ysndHfbWuxQzM+5ayVIzItTMgzRzaJGlbR4eDhki6Ik=;
+	b=FIlmPJfky97p38rYOv3LoKzY0VzfuVZnPIYu6xWzpycJLJHdug44TXkSg9l7AIZ0G228
+	 xEXkbUbDyz9w5VhW1Nb3vOXPSBW7IS0QPqPU3eWmSBU3BSg6GBDfVnzcYBAfEesxhcO01
+	 YSuCVcylqpDeCEcX2uMDXpdoYaSkOSwDCxFaJnXCrId/PbT8B/O2D1O6AYsXR/ql04qWR
+	 YF5WqINPMJDvsXmh1cyssQ2gYRWVVVU7bHk5JnxwqXWnx8AjroKB4lrDC5isBhCjsjleU
+	 KtyKHof+u4WdJ5wOEpCCsFgDosvE0Aotnmo4oNrIkAkpkDdo2BUhMO/hSZ/pEhzeFWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cryftREH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A52F606A689;
-	Mon, 21 Dec 2026 08:32:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A52F606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 19f7cd80fd1911f19a56ed5b684f684d-20261221
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:de67321b-84dd-4c7a-8871-88ac573e0cea,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:554938bcdec9207a2d2e6abf28450437,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|136|850|865|898,TC:nil,Content:0|15|50|9
-	9,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,O
-	SI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 19f7cd80fd1911f19a56ed5b684f684d-20261221
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 942796858; Mon, 21 Dec 2026 16:32:47 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	liubaolin@kylinos.cn,
-	zhongling0719@126.com,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v12 1/6] ntfs: roll back the size update when the attribute lookup fails
-Date: Mon, 21 Dec 2026 16:32:38 +0800
-Message-Id: <20261221083243.603671-2-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261221083243.603671-1-zenghongling@kylinos.cn>
-References: <20261221083243.603671-1-zenghongling@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DEF4606A31A;
+	Mon, 21 Dec 2026 08:42:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cryftREH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13BD11F000DA;
+	Mon, 21 Dec 2026 08:42:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797842524;
+	bh=ysndHfbWuxQzM+5ayVIzItTMgzRzaJGlbR4eDhki6Ik=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cryftREHX0FX1HPdqR54GH+/uAq3yL35c/8U42TTl7k453NNFQzp0kRfLR7ifjG+d
+	 gurNpfUwznTVxf3445bcLF/A5gBjhQgc91jyPT2KWhc2gFaTpViN2mn8syyK5b3ZhB
+	 kWNHk7o6yF4qzTcaXqo2d6PRle8OwYZAb+zeSVXMy6gdVQyiiVDL03PEQHfzxSyz1r
+	 7pPqh8uycpsNE8M/ESp8JZE7P7yqZP0wvNEk+qAlESeomYhpemS/5tPOHCfa93xILo
+	 8J4gd1h1+B80hcg75+Y6XVhoWgDIaWJiHTmTdipjMZsUlQmVP1i5LBY6NbpSEk5Xlb
+	 tevV45CcwbnSA==
+Date: Mon, 21 Dec 2026 09:41:59 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Eric Chanudet <echanude@redhat.com>
+Cc: linux-fsdevel@vger.kernel.org, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, "Paul E. McKenney" <paulmck@kernel.org>, 
+	NeilBrown <neil@brown.name>, Alexander Larsson <alexl@redhat.com>, Jan Kara <jack@suse.cz>, 
+	Jeff Layton <jlayton@kernel.org>, lkmm@lists.linux.dev
+Subject: Re: [PATCH 4/9] fs: unmount without a grace period when nothing else
+ holds the mounts
+Message-ID: <20261221-gesorgt-autoverkehr-parkdeck-8914dbff3030@brauner>
+References: <20261012-work-mount-gp_on_demand-proposal-v1-0-43f60221a7d0@kernel.org>
+ <20261012-work-mount-gp_on_demand-proposal-v1-4-43f60221a7d0@kernel.org>
+ <aup-0JQkE0sYoCpd@echanude.csb>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -74,248 +61,366 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <aup-0JQkE0sYoCpd@echanude.csb>
 
-ntfs_enlarge_attribute() truncates the attribute to the end of the
-write before looking it up again, because the truncation can move the
-attribute to a different mft record. If the lookup fails, the write
-fails but the attribute stays extended.
+On Tue, Nov 03, 2026 at 07:51:04PM -0500, Eric Chanudet wrote:
+> On Mon, Oct 12, 2026 at 05:39:17PM +0200, Christian Brauner wrote:
+> > Currently namespace_unlock() always waits for an RCU grace period
+> > before it drops the references of the mounts that umount_tree()
+> > unmounted. The grace period is needed for two reasons:
+> > 
+> > (1) mntput_no_expire() decrements the count without mount_lock as long
+> >     as it sees a non-NULL ->mnt_ns under rcu_read_lock(). That only
+> >     works because the mount's own reference isn't dropped until an RCU
+> >     delay after ->mnt_ns has been cleared.
+> > 
+> > (2) __legitimize_mnt() speculatively bumps the count of a mount during
+> >     rcu lookup and drops it again under mount_lock when it realizes the
+> >     seqcount has changed or the mount is doomed.
+> > 
+> > Without the grace period a decrement or an increment of an rcu lookup
+> > could land after the final mount put has summed up the counters and end
+> > up leaking the mount. Or the task in rcu lookup would end up shutting
+> > the filesystem down instead of task which called umount(2) causing
+> > spurious EBUSY errors.
+> > 
+> > The grace period is rather expensive though. Neil switched it to
+> > synchronize_rcu_expedited() in commit 22cb7405fada ("VFS: use
+> > synchronize_rcu_expedited() in namespace_unlock()") because 5000
+> > unmounts took 100 seconds with normal grace periods. But an expedited
+> > grace period still IPIs every CPU. On a reasonably beefy 64 vcpu VM
+> > that's 20 to 31 microseconds for every namespace_unlock(). That's two
+> > thirds of the teardown of a detached single mount and half of a mount
+> > and unmount pair.
+> > 
+> > We've tried a few things to get rid of it. For example, handing a lazy
+> > unmount to a workqueue after the grace period (cf. [1]). But that
+> > changes uapi. Today every mount that nobody else references is torn
+> > down before umount(2) returns, lazy or not, because the puts are done
+> > from the calling task. The deferred variant broke LTP which reuses its
+> > loop devices right after a lazy unmount, and mkfs corrupted an ext4
+> > image while the filesystem was still being torn down from the
+> > workqueue. I also tried sampling the grace period state in
+> > umount_tree() and polling it in namespace_unlock() but that didn't help
+> > as the two are only microseconds apart.
+> > 
+> > But we can elide the grace period in a lot of cases. In commit
+> > 7eb84d54fac5 ("fs: don't let a migrating task hide its reference from
+> > do_umount()") I split the per-cpu reference count into gets and puts
+> > and the puts are summed before the gets. So the increment from rcu
+> > lookup in __legitimize_mnt() is either visible to the sum or rcu lookup
+> > sees the seqcount bump of the unmount and drops its reference under
+> > mount_lock.
+> > 
+> > IOW, if the sum under mount_lock comes out as one after the mount has
+> > left its namespace then it's the mount's own reference. No holder can
+> > be on the fast path of mntput_no_expire() with a reference to it, no
+> > rcu lookup holds a reference to it, and nobody can find it anymore. So
+> > it is safe to drop that reference and put the mount without waiting for
+> > a grace period. Mounts that are still held wait for the grace period as
+> > before.
+> > 
+> > The fast paths of mntput_no_expire() and __legitimize_mnt() don't need
+> > to be changed and nothing changes for path lookup. Nothing changes for
+> > userspace either.
+> > 
+> > The unheld mounts of a batch are finished under mount_lock and the held
+> > ones share a single grace period. Finishing all of them under one
+> > mount_lock hold took a namespace death from 62.9 to 49.9 us in
+> > namespace_unlock() and gave the 8 worker variants of the dissolve modes
+> > another 4 to 7%. But every peek sums up the counters of all possible
+> > cpus and path walks spin on mount_lock while it's held. So we finish at
+> > most 16 mounts per hold.
+> > 
+> > umount-bench, kops/s, median of 15 runs on a 64 vcpu VM, base against
+> > the full series, 1 and 8 workers:
+> > 
+> >     mode                  base            full            delta
+> >     mountumount 1w / 8w   26.1 / 75.4     57.1 / 125.5    +118% / +66%
+> >     dissolveone 1w / 8w   38.2 / 108.5    170.6 / 173.4   +347% / +60%
+> >     dissolveflat 1w       15.5            22.4            +45%
+> >     dissolvechain 1w      15.7            22.4            +43%
+> >     nsdeath 1w            6.15            7.10            +15%
+> >     detachlocked 1w       2.72            3.22            +18%
+> >     lazytree 1w           2.93            3.11            +6%
+> >     held modes            14.8-17.4       +1 to +4%       level
+> > 
+> > For a namespace death the synchronize_rcu_expedited() (30.9 us) is gone:
+> > 
+> > - namespace_unlock() goes from 93 to 61 us
+> > - the slow path's 54 us are replaced by mntput_final_locked() at 5.8 us
+> > 
+> > Propagating a tree of 128 mounts into 1000 mount namespaces, median of
+> > 14 runs:
+> > 
+> > - mount and umount propagation stay level within 1%
+> > - releasing the namespaces is 5-10% faster
+> > 
+> > Mounting, statting and unmounting in a loop with 8 threads for 20s:
+> > 
+> > - overlay is 82-87% faster (292k -> 528-544k ops)
+> > - casefolded tmpfs is 24-26% faster (433k -> 539-545k ops)
+> > 
+> > The gain grows with the number of cpus the expedited grace period has to
+> > IPI. Single worker, base against this series, median of 9:
+> > 
+> >   vcpus            1     8    16    32    64   128   256   512
+> >   mountumount    +30%  +44%  +63%  +92%  +83%  +93%  +71%  +75%
+> >   dissolveone    +86% +130% +183% +293% +224% +242% +155% +149%
+> > 
+> > Above 64 vcpus the per-cpu sums start to dominate a namespace death. At
+> > 512 vcpus 521 of the 676 us it spends in namespace_unlock() are the
+> > sixty mnt_get_count() sums and 118 us are the grace period. So the
+> > multi-mount modes only gain 10 to 27% there. Held mounts stay within a
+> > few percent everywhere because they still wait for their grace period.
+> 
+> I tried this series in the crun case used with the first attempt[2] and
+> was surprised it still hit the slow path early on. The container runtime
+> (crun) does a double clone to set up the container. A transient process
+> makes a detached mount namespace clone and passes it to the second clone
+> (the container init). In traces it looks like:
+> 1. open_tree(dirfd, OPEN_TREE_CLONE | OPEN_TREE_CLOEXEC)
+> 2. execveat(clone_fd, "<init>", ...)
+> 
+> The exec path opens the init binary via do_open_execat() which traverses
+> the clone vfsmount and takes a ref in do_dentry_open() with bprm->file.
+> It then ends up in begin_new_exec()->do_close_on_exec() and closes
+> O_CLOEXEC clone fds, which triggers dissolve_on_fput(). At that point
+> though, bprm->file's ref is still held, so mntput_unmounted() sees
+> count=2 and falls back to the slow-path with
+> synchronize_rcu_expedited().
+> 
+> I think the RCU grace period can be skipped here?
 
-Undo the truncation before returning the error. A resident resize
-shrinks the value in place without sleeping on a folio, so it is
-safe under mrec_lock. A non-resident shrink has to drop the folios
-beyond the old EOF, which cannot happen under mrec_lock: writeback
-locks a folio and waits for mrec_lock in
-ntfs_write_iomap_begin_non_resident(). Defer it to
-ntfs_inode_attr_pwrite(), which releases mrec_lock and follows
-ntfs_setattr_size(): truncate_setsize() outside the lock, then the
-size update under it, after re-checking that no concurrent write
-took over the extension. Roll the sizes back with
-__ntfs_attr_truncate_vfs() and ntfs_attr_set_data_size(): only the
-clusters the write allocated are freed, and the allocation that
-predates the write is preserved. The old allocation is
-snapshotted only for a non-resident attribute, since a resident
-allocated_size counts bytes, not clusters. If the rollback fails, mark the
-volume and sync i_size with data_size.
+So this whole umount codepath now has a formal model attached to it.
+So I need to extend the model to include this and then prove it.
+I see whether this holds up. Thanks!
 
-Only the named streams can drop the folios in the deferred rollback:
-the stream ioctl holds the mapping invalidate lock across the write, so
-truncate_setsize() can do the job.  An internal attribute keeps its
-folios, so the trim is gated on the state of the page cache instead.
-The folios at or past the size to keep are first written out, and the
-trim then runs only if filemap_range_has_writeback() finds no folio in
-that range that is dirty, locked or being written back.  Writeback maps
-a range under the record lock the trim takes, so a folio in none of
-those states cannot hold a bio in flight for a cluster the trim frees,
-and one that turns dirty later is mapped against the truncated runlist.
-Giving up leaves the attribute extended, the state from before this
-patch, rather than freeing a cluster under I/O.
+> Path walkers will reach mounts using the mount hashtable under RCU. A
+> clone that hasn't been move_mount into a real namespace has not been
+> through make_visible(), so it wasn't added to the hashtable. There is no
+> path walker that can hold a ref to it. All refs beyond the alloc ref are
+> from holders like bprm->file, which will release via normal ref
+> counting.
+> 
+> I tried adding a mount-flag and to skip that last
+> synchronize_rcu_expedited() with crun:
+> 
+> Without the patch:
+> # perf stat -r 50 --null -- crun run test
+>  Performance counter stats for 'crun run test' (50 runs):
+>        0.032681821 +- 0.000928967 seconds time elapsed  ( +-  2.84% )
+> With the patch:
+> # perf stat -r 50 --null -- crun run test
+>  Performance counter stats for 'crun run test' (50 runs):
+>        0.025248765 +- 0.000809740 seconds time elapsed  ( +-  3.21% )
+> 
+> [2] https://lore.kernel.org/all/20230119205521.497401-1-echanude@redhat.com/
+> 
+> --- a/fs/namespace.c
+> +++ b/fs/namespace.c
+> @@ -1104,6 +1104,7 @@ static void make_visible(struct mount *mnt)
+>  	struct mount *parent = mnt->mnt_parent;
+>  	if (unlikely(mnt->mnt_mountpoint == parent->mnt.mnt_root))
+>  		parent->overmount = mnt;
+> +	mnt->mnt.mnt_flags |= MNT_WAS_HASHED;
+>  	hlist_add_head_rcu(&mnt->mnt_hash,
+>  			   m_hash(&parent->mnt, mnt->mnt_mountpoint));
+>  	list_add_tail(&mnt->mnt_child, &parent->mnt_mounts);
+> @@ -1550,8 +1551,19 @@ static void mntput_unmounted(struct hlist_head *head)
+>  		if (!synced) {
+>  			if (mntput_unheld(m))
+>  				continue;
+> -			synchronize_rcu_expedited();
+> -			synced = true;
+> +			/*
+> +			 * Path walkers reach mounts through the mount hashtable under RCU.
+> +			 * If a mount is never hashed (e.g. an anon-ns never
+> +			 * move_mount into a namespace) it cannot be seen by
+> +			 * any RCU path walker.
+> +			 * So we can skip the grace period before dropping the ref.
+> +			 * Remaining refs are from explicit holders (e.g.
+> +			 * exec bprm->file) and will release their ref directly.
+> +			 */
+> +			if (m->mnt.mnt_flags & MNT_WAS_HASHED) {
+> +				synchronize_rcu_expedited();
+> +				synced = true;
+> +			}
+>  		}
+>  		mntput(&m->mnt);
+>  	}
+> --- a/include/linux/mount.h
+> +++ b/include/linux/mount.h
+> @@ -44,6 +44,7 @@ enum mount_flags {
+>  	MNT_LOCKED		= 0x800000,
+>  	MNT_DOOMED		= 0x1000000,
+>  	MNT_SYNC_UMOUNT		= 0x2000000,
+> +	MNT_WAS_HASHED		= 0x4000000, /* was ever in mount hashtable */
+>  	MNT_UMOUNT		= 0x8000000,
+>  
+>  	MNT_USER_SETTABLE_MASK  = MNT_NOSUID | MNT_NODEV | MNT_NOEXEC
+> @@ -52,7 +53,8 @@ enum mount_flags {
+>  	MNT_ATIME_MASK = MNT_NOATIME | MNT_NODIRATIME | MNT_RELATIME,
+>  
+>  	MNT_INTERNAL_FLAGS = MNT_INTERNAL | MNT_DOOMED |
+> -			     MNT_SYNC_UMOUNT | MNT_LOCKED | MNT_UMOUNT
+> +			     MNT_SYNC_UMOUNT | MNT_LOCKED | MNT_UMOUNT |
+> +			     MNT_WAS_HASHED
+>  };
+>  
+>  struct vfsmount {
+> 
+> 
+> Best,
+> 
+> > 
+> > [1]: https://lore.kernel.org/all/20250408210350.749901-12-echanude@redhat.com
+> > 
+> > Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> > Link: https://lore.kernel.org/r/20261012-work-mount-gp_on_demand-proposal-v1-4-43f60221a7d0@kernel.org
+> > ---
+> >  fs/namespace.c | 92 +++++++++++++++++++++++++++++++++++++++++++++++++---------
+> >  1 file changed, 79 insertions(+), 13 deletions(-)
+> > 
+> > diff --git a/fs/namespace.c b/fs/namespace.c
+> > index 8c6673bd8c03..435e5f6db880 100644
+> > --- a/fs/namespace.c
+> > +++ b/fs/namespace.c
+> > @@ -1489,10 +1489,12 @@ static void mntput_no_expire(struct mount *mnt)
+> >  		 * Since we don't do lock_mount_hash() here,
+> >  		 * ->mnt_ns can change under us.  However, if it's
+> >  		 * non-NULL, then there's a reference that won't
+> > -		 * be dropped until after an RCU delay done after
+> > -		 * turning ->mnt_ns NULL.  So if we observe it
+> > -		 * non-NULL under rcu_read_lock(), the reference
+> > -		 * we are dropping is not the final one.
+> > +		 * be dropped until after turning ->mnt_ns NULL and
+> > +		 * either an RCU delay or a look under mount_lock
+> > +		 * that found it to be the only one left, which it
+> > +		 * isn't while ours is counted (mntput_unheld()).
+> > +		 * So if we observe it non-NULL under rcu_read_lock(),
+> > +		 * the reference we are dropping is not the final one.
+> >  		 */
+> >  		smp_wmb();	/* pairs with the smp_mb() in mnt_get_count() */
+> >  		mnt_dec_count(mnt);
+> > @@ -1504,6 +1506,75 @@ static void mntput_no_expire(struct mount *mnt)
+> >  
+> >  DEFINE_FREE(mntput_no_expire, struct mount *, if (_T) mntput_no_expire(_T))
+> >  
+> > +/*
+> > + * Drop the own reference of a mount that has left its namespace without
+> > + * waiting for a grace period. mnt_get_count() is biased towards gets,
+> > + * i.e., it overcounts rather than undercounts. So if the count under
+> > + * mount_lock is one we know its ours and we're going to drop it.
+> > + *
+> > + * Called under mount_lock, the cleanup of the mount is left to the caller.
+> > + * Returns false if somebody else still references the mount.
+> > + */
+> > +static bool mntput_unheld(struct mount *mnt, struct list_head *shrink)
+> > +{
+> > +	VFS_BUG_ON(mnt->mnt_ns);
+> > +	if (mnt_get_count(mnt) != 1)
+> > +		return false;
+> > +	mnt_dec_count(mnt);
+> > +	mntput_final_locked(mnt, shrink);
+> > +	return true;
+> > +}
+> > +
+> > +/* peeks per mount_lock hold, pathwalks spin while it is held */
+> > +#define MNTPUT_UNMOUNTED_BATCH 16
+> > +
+> > +/*
+> > + * Put the mounts umount_tree() collected. Ideally, every mount just has a
+> > + * single reference count which means that we can elide the grace period.
+> > + * We batch mntput_unheld() as mnt_get_count() needs to sum over every cpu.
+> > + * On big machines it's not that fast. If there are mounts with held references
+> > + * we need the grace period.
+> > + */
+> > +static void mntput_unmounted(struct hlist_head *head)
+> > +{
+> > +	struct hlist_node *p;
+> > +	struct mount *m;
+> > +	HLIST_HEAD(held);
+> > +
+> > +	while (!hlist_empty(head)) {
+> > +		unsigned int n = 0;
+> > +		HLIST_HEAD(unheld);
+> > +		LIST_HEAD(shrink);
+> > +
+> > +		lock_mount_hash();
+> > +		hlist_for_each_entry_safe(m, p, head, mnt_umount) {
+> > +			hlist_del(&m->mnt_umount);
+> > +			if (mntput_unheld(m, &shrink))
+> > +				hlist_add_head(&m->mnt_umount, &unheld);
+> > +			else
+> > +				hlist_add_head(&m->mnt_umount, &held);
+> > +			if (++n == MNTPUT_UNMOUNTED_BATCH)
+> > +				break;
+> > +		}
+> > +		unlock_mount_hash();
+> > +		shrink_dentry_list(&shrink);
+> > +
+> > +		hlist_for_each_entry_safe(m, p, &unheld, mnt_umount) {
+> > +			hlist_del(&m->mnt_umount);
+> > +			mntput_queue_cleanup(m);
+> > +		}
+> > +	}
+> > +
+> > +	if (hlist_empty(&held))
+> > +		return;
+> > +
+> > +	synchronize_rcu_expedited();
+> > +	hlist_for_each_entry_safe(m, p, &held, mnt_umount) {
+> > +		hlist_del(&m->mnt_umount);
+> > +		mntput(&m->mnt);
+> > +	}
+> > +}
+> > +
+> >  void mntput(struct vfsmount *mnt)
+> >  {
+> >  	if (mnt) {
+> > @@ -1527,7 +1598,9 @@ EXPORT_SYMBOL(mntget);
+> >  /*
+> >   * Make a mount point inaccessible to new lookups.
+> >   * Because there may still be current users, the caller MUST WAIT
+> > - * for an RCU grace period before destroying the mount point.
+> > + * for an RCU grace period before destroying the mount point, unless
+> > + * it finds under mount_lock that it holds the only reference left,
+> > + * see mntput_unheld().
+> >   */
+> >  void mnt_make_shortterm(struct vfsmount *mnt)
+> >  {
+> > @@ -1782,8 +1855,6 @@ static void free_mnt_ns(struct mnt_namespace *);
+> >  static void namespace_unlock(void)
+> >  {
+> >  	struct hlist_head head;
+> > -	struct hlist_node *p;
+> > -	struct mount *m;
+> >  	struct mnt_namespace *ns = emptied_ns;
+> >  	LIST_HEAD(list);
+> >  
+> > @@ -1814,12 +1885,7 @@ static void namespace_unlock(void)
+> >  	if (likely(hlist_empty(&head)))
+> >  		return;
+> >  
+> > -	synchronize_rcu_expedited();
+> > -
+> > -	hlist_for_each_entry_safe(m, p, &head, mnt_umount) {
+> > -		hlist_del(&m->mnt_umount);
+> > -		mntput(&m->mnt);
+> > -	}
+> > +	mntput_unmounted(&head);
+> >  }
+> >  
+> >  static inline void namespace_lock(void)
+> > 
+> > -- 
+> > 2.53.0
+> 
+> -- 
+> Eric Chanudet
+> 
 
-Two more things are settled here.  The rollback is skipped when a
-concurrent write has advanced the initialized size as well as the data
-size, so that its data is neither truncated away nor met with the -EINVAL
-that ntfs_attr_set_data_size() returns for a size below the initialized
-one.  And i_size is kept in step under the record lock, which is what
-serializes it against the other writers of it, as i_size_write() needs its
-caller serialized.
-
-Recompute the modified flag after the deferred rollback, so a failed
-write the rollback restored completely does not update the base file
-times of a named stream.
-
-Fixes: af0db57d4293 ("ntfs: update inode operations")
-Suggested-by: Hyunchul Lee <hyc.lee@gmail.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
----
- fs/ntfs/inode.c | 123 ++++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 118 insertions(+), 5 deletions(-)
-
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index e2618ef8426a..da812dd0c88a 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -3862,12 +3862,20 @@ s64 ntfs_inode_attr_pread(struct inode *vi, s64 pos, s64 count, u8 *buf)
- }
- 
- static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
--					 struct ntfs_attr_search_ctx *ctx)
-+					 struct ntfs_attr_search_ctx *ctx,
-+					 bool *deferred_rollback)
- {
- 	struct ntfs_inode *ni = NTFS_I(vi);
- 	struct super_block *sb = vi->i_sb;
-+	unsigned long flags;
-+	s64 old_data_size;
- 	int ret;
- 
-+	/* Snapshot the rollback target under size_lock. */
-+	read_lock_irqsave(&ni->size_lock, flags);
-+	old_data_size = ni->data_size;
-+	read_unlock_irqrestore(&ni->size_lock, flags);
-+
- 	if (pos + count <= ni->initialized_size)
- 		return 0;
- 
-@@ -3877,7 +3885,7 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
- 	if (NInoCompressed(ni))
- 		return -EOPNOTSUPP;
- 
--	if (pos + count > ni->data_size) {
-+	if (pos + count > old_data_size) {
- 		ret = ntfs_attr_truncate(ni, pos + count);
- 		if (ret) {
- 			ntfs_debug("Failed to truncate attribute");
-@@ -3889,7 +3897,37 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
- 				       CASE_SENSITIVE,
- 				       0, NULL, 0, ctx);
- 		if (ret) {
--			ntfs_error(sb, "Failed to look up attr %#x", ni->type);
-+			int rollback_err;
-+
-+			/* A resident resize never sleeps on a folio under mrec_lock. */
-+			if (NInoNonResident(ni)) {
-+				/*
-+				 * The shrink would drop folios under mrec_lock:
-+				 * let the caller roll back once the lock is out.
-+				 */
-+				*deferred_rollback = true;
-+				ntfs_error(sb, "Failed to look up attr %#x",
-+					 ni->type);
-+				return ret;
-+			}
-+			rollback_err = ntfs_attr_truncate(ni, old_data_size);
-+			if (rollback_err) {
-+				s64 current_data_size;
-+
-+				/* The sizes may be inconsistent now. */
-+				read_lock_irqsave(&ni->size_lock, flags);
-+				current_data_size = ni->data_size;
-+				read_unlock_irqrestore(&ni->size_lock, flags);
-+
-+				i_size_write(vi, current_data_size);
-+				NVolSetErrors(ni->vol);
-+				ntfs_error(sb,
-+					"Failed to look up attr %#x and roll back: %d",
-+					ni->type, rollback_err);
-+			} else {
-+				ntfs_error(sb, "Failed to look up attr %#x",
-+					ni->type);
-+			}
- 			return ret;
- 		}
- 	}
-@@ -4117,6 +4155,67 @@ static s64 __ntfs_inode_non_resident_attr_pwrite(struct inode *vi,
- 	return ret ? ret : written;
- }
- 
-+/* Undo the deferred size update like ntfs_write_rollback() does. */
-+static void ntfs_inode_rollback_enlarge(struct inode *vi,
-+		struct ntfs_inode *mrec_ni, s64 new_data_size,
-+		s64 old_data_size, s64 old_init_size, s64 old_alloc_size)
-+{
-+	struct ntfs_inode *ni = NTFS_I(vi);
-+	bool stream = ntfs_inode_is_named_stream(ni);
-+	s64 keep = max(old_data_size, old_alloc_size);
-+	unsigned long flags;
-+	s64 current_data_size, current_init_size;
-+	int rollback_err = 0;
-+
-+	if (stream) {
-+		truncate_setsize(vi, old_data_size);
-+	} else if (NInoNonResident(ni)) {
-+		if (filemap_write_and_wait_range(vi->i_mapping, keep, LLONG_MAX))
-+			return;
-+	}
-+
-+	mutex_lock(&mrec_ni->mrec_lock);
-+	if (filemap_range_has_writeback(vi->i_mapping, keep, LLONG_MAX)) {
-+		mutex_unlock(&mrec_ni->mrec_lock);
-+		return;
-+	}
-+	read_lock_irqsave(&ni->size_lock, flags);
-+	current_data_size = ni->data_size;
-+	current_init_size = ni->initialized_size;
-+	read_unlock_irqrestore(&ni->size_lock, flags);
-+	if (current_data_size == new_data_size &&
-+	    current_init_size == old_init_size) {
-+		/* Free only what the write allocated. */
-+		if (ni->allocated_size > keep)
-+			rollback_err = __ntfs_attr_truncate_vfs(ni, keep,
-+					keep);
-+		if (!rollback_err && ni->data_size != old_data_size)
-+			rollback_err = ntfs_attr_set_data_size(ni,
-+					old_data_size);
-+	}
-+	if (rollback_err) {
-+		/* The sizes may be inconsistent now. */
-+		read_lock_irqsave(&ni->size_lock, flags);
-+		current_data_size = ni->data_size;
-+		read_unlock_irqrestore(&ni->size_lock, flags);
-+		i_size_write(vi, current_data_size);
-+	} else if (current_data_size != new_data_size ||
-+		   current_init_size != old_init_size) {
-+		/* A concurrent write took over the extension. */
-+		i_size_write(vi, current_data_size);
-+	} else if (!stream) {
-+		/* No folio was dropped. */
-+		i_size_write(vi, old_data_size);
-+	}
-+	/* The i_size updates above need mrec_lock held. */
-+	mutex_unlock(&mrec_ni->mrec_lock);
-+	if (rollback_err) {
-+		NVolSetErrors(ni->vol);
-+		ntfs_error(vi->i_sb, "Failed to roll back the size update: %d",
-+				rollback_err);
-+	}
-+}
-+
- s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool sync)
- {
- 	struct ntfs_inode *ni = NTFS_I(vi);
-@@ -4124,9 +4223,11 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
- 	struct ntfs_inode *mrec_ni = ntfs_inode_is_named_stream(ni) ?
- 			base_ni : ni;
- 	struct ntfs_attr_search_ctx *ctx;
--	loff_t old_data_size, old_init_size;
-+	loff_t old_data_size, old_init_size, old_alloc_size;
-+	unsigned long flags;
- 	s64 ret;
- 	bool modified = false;
-+	bool deferred_rollback = false;
- 
- 	WARN_ON(!NInoAttr(ni));
- 
-@@ -4173,7 +4274,9 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
- 
- 	old_data_size = ni->data_size;
- 	old_init_size = ni->initialized_size;
--	ret = ntfs_enlarge_attribute(vi, pos, count, ctx);
-+	old_alloc_size = NInoNonResident(ni) ? ni->allocated_size : 0;
-+	ret = ntfs_enlarge_attribute(vi, pos, count, ctx,
-+				      &deferred_rollback);
- 	modified = ni->data_size != old_data_size ||
- 		   ni->initialized_size != old_init_size;
- 	if (ret)
-@@ -4216,6 +4319,16 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
- 	ntfs_attr_put_search_ctx(ctx);
- out_unlock:
- 	mutex_unlock(&mrec_ni->mrec_lock);
-+	if (deferred_rollback) {
-+		ntfs_inode_rollback_enlarge(vi, mrec_ni, pos + count,
-+					    old_data_size, old_init_size,
-+					    old_alloc_size);
-+		/* The rollback may have restored the sizes. */
-+		read_lock_irqsave(&ni->size_lock, flags);
-+		modified = ni->data_size != old_data_size ||
-+			   ni->initialized_size != old_init_size;
-+		read_unlock_irqrestore(&ni->size_lock, flags);
-+	}
- 	if (modified && ntfs_inode_is_named_stream(ni))
- 		ntfs_stream_update_base_time(base_ni);
- 	return ret;
 -- 
-2.25.1
-
