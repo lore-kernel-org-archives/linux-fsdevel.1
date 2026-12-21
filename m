@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875087;
-	b=U1ePl7y0ylN9SnXUGX5UmJSsEDl8QMSxjxbPV5EdB4YYdOt+dPR1dU6a41n04U6izozk
-	 5104sIZX2epU2/bVhi4OdCoLF9xAU4TRoWo/Zm3ghPKjEXGboHSFeSpk8UNenDETsdIGW
-	 Rifh2pQObiO7TscUIYf1HbGg0/HBkEy6ZtJIJUVG8pMg0vhsp8Di6iD5k+LQLVYpAIb4u
-	 oU2fHYEq6vBEBn6LYWU7ucFHwGDOV3LU0hJD6nBL0lV3KbHnu+W3lM+y6i+LvidEHyX7v
-	 RSyX5CqIzIiHLsE7kA8H2KY4N0sBRvmNSacNqpIKdHtZqyi5tHh6h2qqgj7+5By/UbA==
+	t=1797875111;
+	b=tmLVcYoD9MJ2zZ0PoklE90BM8CihgUilAUz69GZpVnYtXkjDDz3E4TRnpMqkr65JbFaN
+	 zVfiidrccYkEW1tCX43T1e8yVsc4PIz4+xpJtU2g7jPky3qQzbCtIdWPHQ3bguLcWX9bu
+	 KYaUDyhHCwV5R210WVwiHLQyOXkilSfJooaHUYRuJJoBQaitWQ54XgKXwTy8JcGOdGZke
+	 0/ruwFTxeRnaF7Qf3l4A6bU4IUcYp30bR4aSaBGsdzy5QXlAJy4III/mJz3frJbvCro9V
+	 biETyKsUr1ln16LUiO2a35LzHQ+eojsUTKb+9mWtO+opRSrMKSizXa3sPCBoCOVxmhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875087;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875111;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=0aAoxknRdKt9aawIYTLlTMdhIq6a8AXG8bWitC3aig4=;
-	b=eYo0MMt7hqZpuxA08RTmutSvBM7mVEO1+goGvODW0TKf8bpoXNURRIl9x7mFsVD37jyF
-	 K1YNNMhiu/20Vw7cwC56PzCuzIGv/8UCRrFAZIBy47eGUc8pQVOd6xDPuKjKUdRWhe7o+
-	 r3Y8ATxygOUN6i72X3Z7ZnRYwPITj8FgpIpbSqqpLO8x89GXPUCqc/uX1W6XY2I4i72zV
-	 XWyPjOm4BjzIKFeFqR1/QyhKhgTAEBiL9qq3zZDEZX4/5P6YMs7Yve2U7Vc0EJVsY8N3Z
-	 HGitVr01fsXjPeXBcsAkl0C68JqH4LdoiI3bOiJdKyHZtf/TwsLoragQdfXuUP5Vo+g==
+	bh=0GMm3n36U/Dfc+XK7KOTjVE5WEVwx0+cdKQa0M4nvmE=;
+	b=WT69Fo213iLoLaZdaklvmldCw9PgHoM66/BGqY270ox5NNKZC8PVFM8ZacYeu99mwk/F
+	 BftiKFWun0C5w20eiiNIxTeJFVBcJbuaSJ0dVXWWnZ+UjZtACbstnPf8y6XuYjPH4BIw8
+	 gqXEuYxbo7gJyQOc4iTENgJX5b4X0vEQKveN7oVTFjepdHbUNfLjtRSZpCA/SHo44ES+4
+	 1ctQzKLtAW0IjH0515KoFODwE/JcGkKQLbHkptax9/l3dTzNstuADB18s9SCLzmgy77lN
+	 Q/y5b1o1vfU/kE2Ir9Wm8e1tKF2BqmK+LJLTZfd0ETZsQRCYQQMC6DatLSMD4pbITBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUvTxFe4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iV2Hzq/t";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B030E6089000;
-	Mon, 21 Dec 2026 17:44:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66CBC617E564;
+	Mon, 21 Dec 2026 17:45:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUvTxFe4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566351F000D9;
-	Mon, 21 Dec 2026 17:44:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iV2Hzq/t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C8F61F000D9;
+	Mon, 21 Dec 2026 17:45:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875087;
-	bh=0aAoxknRdKt9aawIYTLlTMdhIq6a8AXG8bWitC3aig4=;
+	s=k20260515; t=1797875111;
+	bh=0GMm3n36U/Dfc+XK7KOTjVE5WEVwx0+cdKQa0M4nvmE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FUvTxFe4zJimh7qm6Bq38IMDhNvhHL5YiK8NHhE5O2Wxex8d+EtzLw51iJKHM4rP6
-	 T+aoB+oWi0LuQirBPyY+9hayDp1v/yfZcJQZvnxGDq1ZDWjmtDsjVKohJoohqnMJkp
-	 9OLymv+0C1/5y9DeqTy1b0i2MjggUlNY9GDld4sop/Q7WwJ/2K30p4Q8ouOOWGzfpv
-	 uR02MPZRj6QLGcOLG2rM0Cwj2iqOLEKSXvzCK6anCeNmKfsL93pNCw4ihen3uvbyD3
-	 Tu4PbZMfz4IbbiFSD5KY+X7UMPRv1pXF0MXlmoAnlD6MBahAsXYYRMlCDgooB/c82R
-	 l3xtEoiDiJj+A==
+	b=iV2Hzq/tNawJn1ZiG7oNupc1LGnZt/Ct68J2exledeeKClZCW97ztIbYQa0MyxYIO
+	 yiLD4G+GtEM3u30gxh8PEqjn5bEeUnGIZFKiIofCu7JLaOCYvoi4fBYZYiVsSwZshA
+	 /Iic5buwVAmxBt4qAo7HH/NKHceQM+cVj5qGdxS3d5NtHM5pXSL4hzLMPC1uYPZcEU
+	 shh2EJSfRB1GOL361UW69t3I7KGb+/1ulKA0BaHPzdbrq0Kv4LIwSZt88PWaMdfuMl
+	 E0zt3Rzi5SHeZSXHUT44G3w7evp8QmcLO65VFbc+Dx5xtVRdGLX9Xp8zIVIwW7wvgf
+	 l+XjVSzGHyJxg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jan Kara <jack@suse.cz>,
-	Cheng Yongkang <teel4res@gmail.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+	Petr Vorel <pvorel@suse.cz>,
 	Sasha Levin <sashal@kernel.org>,
-	viro@zeniv.linux.org.uk,
-	bcrl@kvack.org,
+	sj1557.seo@samsung.com,
 	linux-fsdevel@vger.kernel.org,
-	linux-aio@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] aio: avoid request count overflow in ioctx_alloc()
-Date: Mon, 21 Dec 2026 12:05:49 -0500
-Message-ID: <20261221171316.1184659-1034-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] exfat: map allocated extents for swap activation
+Date: Mon, 21 Dec 2026 12:06:02 -0500
+Message-ID: <20261221171316.1184659-1047-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,306 +70,285 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jan Kara <jack@suse.cz>
+From: Namjae Jeon <linkinjeon@kernel.org>
 
-[ Upstream commit b44341e39d856e4cc6ad8ed94ebffd440f39846c ]
+[ Upstream commit 4483ab85d1e0d934dfc827a828c8b265e82cdb4f ]
 
-ioctx_alloc() saves the 32-bit nr_events in max_reqs, then doubles
-nr_events before checking the ring-size bound.  For
-nr_events=0x80000001, the doubled value wraps to 2, so the ring check
-passes and aio_setup_ring() builds a one-page/127-slot ring.  The
-original 0x80000001 is still stored in ctx->max_reqs and charged to the
-global aio_nr quota.
+exFAT reports allocated ranges beyond valid_size as IOMAP_HOLE when
+IOMAP_REPORT is set. iomap_swapfile_activate() also uses IOMAP_REPORT
+while collecting physical extents for a swap file, so it treats the
+preallocated tail as unallocated and rejects the file with -EINVAL.
 
-If an administrator has raised fs.aio-max-nr to at least 0x80000001,
-an unprivileged process can create that context and make later normal
-io_setup() calls fail with -EAGAIN until the wrapped context is
-destroyed.
+Use swap-specific iomap operations that suppress IOMAP_REPORT before
+mapping the file. This reports physically allocated ranges as
+IOMAP_UNWRITTEN during swap activation without changing the
+byte-accurate SEEK_HOLE and SEEK_DATA behavior of the regular iomap
+operations.
 
-Check for too large number of requests before multiplying.
-
-Link: https://lore.kernel.org/all/20261022091748.3653127-1-teel4res@gmail.com
-Reported-by: Cheng Yongkang <teel4res@gmail.com>
-Signed-off-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20261022112534.3513745-2-jack@suse.cz
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Tested-by: Petr Vorel <pvorel@suse.cz>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `b44341e39d856` to the checked-out **v7.3.6** tree. Its native
-AIO allocator can charge a small ring as an enormous reservation against
-the system-wide quota. On a system with an unusually high `fs.aio-max-
-nr`, that can make ordinary `io_setup()` calls fail with `EAGAIN` until
-the context is destroyed. The patch applies cleanly, preserves the
-existing limit for valid requests, and passed a targeted arithmetic
-test.
+## Analysis: exfat: map allocated extents for swap activation (upstream
+4483ab85d1e0d)
 
-### Phase 1 — Commit message
+### Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `aio`, action `avoid`. The stated intent is to
-prevent request-count overflow in `ioctx_alloc()`. |
-| 1.2 Tags | `Reported-by: Cheng Yongkang <teel4res@gmail.com>`.
-`Signed-off-by: Jan Kara <jack@suse.cz>`. `Signed-off-by: Christian
-Brauner (Amutable) <brauner@kernel.org>`. Two `Link:` trailers point to
-the [original report](https://lore.kernel.org/all/20261022091748.3653127
--1-teel4res@gmail.com) and the [patch submission](https://patch.msgid.li
-nk/20261022112534.3513745-2-jack@suse.cz). No `Fixes:`, `Tested-by:`,
-`Reviewed-by:`, `Acked-by:`, or stable `Cc:` trailer appears. |
-| 1.3 Body | The allocator saves the original request count for quota
-accounting, then doubles a 32-bit copy for ring sizing. The
-multiplication can wrap before validation. The body describes a
-successful small allocation followed by quota exhaustion. It gives no
-affected release or crash trace. |
-| 1.4 Hidden fix | The subject and body explicitly describe an
-arithmetic correctness fix and its user-visible consequence. |
+- **1.1 Subject.** Subsystem `exfat:`. The verb is "map", which
+  describes a fix. The commit makes swap activation see the physically
+  allocated extents.
+  Record: [exfat] [map] Stop rejecting preallocated swapfiles in
+  `swapon`.
+- **1.2 Tags.**
+  - `Tested-by: Petr Vorel <pvorel@suse.cz>`, an LTP maintainer.
+  - `Signed-off-by: Namjae Jeon`, the exFAT maintainer (confirmed in
+    MAINTAINERS).
+  - The committed version has no Fixes:, Reported-by:, Link: or Cc:
+    stable. The version posted on the LTP list did carry `Fixes:
+    03a43677ca91 ("exfat: add swap_activate support")`; it was dropped
+    when the patch was applied.
+- **1.3 Body.** On exFAT, allocated space beyond valid_size (VDL) is
+  reported as `IOMAP_HOLE` when `IOMAP_REPORT` is set.
+  `iomap_swapfile_activate()` iterates with `IOMAP_REPORT`, so it sees
+  the preallocated tail as a hole and fails with -EINVAL ("has
+  unallocated extents"). The visible symptom is that `swapon` fails on
+  any exFAT swapfile created with `fallocate`.
+- **1.4 Hidden fix?** No. This is a plain functional bug fix, and the
+  LTP thread shows it is a regression.
 
-### Phase 2 — Diff analysis
+### Phase 2: Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `fs/aio.c`, two insertions and three
-deletions, all in `ioctx_alloc()`. |
-| 2.2 Before and after | Previously the allocator applied the CPU-
-dependent minimum, doubled the count, and checked the result. The patch
-applies the minimum, checks against half the old bound, and only then
-doubles the count. Oversized inputs return `-EINVAL` before allocation.
-|
-| 2.3 Mechanism | Unsigned integer wrap lets ring sizing and quota
-accounting disagree. The later overflow check on `aio_nr +
-ctx->max_reqs` protects the addition. It still permits a numerically
-valid charge that fits the configured quota. [Local allocator and quota
-check](/home/sasha/linux-cve/fs/aio.c:818) |
-| 2.4 Quality and risk | A local `struct io_event` is 32 bytes. The
-patched guard accepts an adjusted count of 4,194,304 and doubles it to
-8,388,608, exactly the old ring-size ceiling. It rejects the next count.
-The observable compatibility change is confined to oversized requests,
-some of which previously reached a later `-EAGAIN` check. [Event
-layout](/home/sasha/linux-cve/include/uapi/linux/aio_abi.h:60) |
+- **2.1 Scope.** One file, `fs/exfat/iomap.c`, +27/−1. It adds
+  `exfat_swap_iomap_begin()`, `exfat_swap_iomap_next` and
+  `exfat_swap_iomap_ops`, all under `CONFIG_SWAP`, and changes
+  `exfat_iomap_swap_activate()` to use them. This is a surgical change.
+- **2.2 Behaviour.**
+  - Before: swap activation went through `exfat_iomap_ops` with
+    `IOMAP_REPORT`. Ranges at or beyond valid_size came back as
+    `IOMAP_HOLE`, so activation was rejected.
+  - After: swap activation clears `IOMAP_REPORT`.
+    `__exfat_iomap_begin()` then returns `IOMAP_UNWRITTEN` for those
+    ranges, and the straddling extent is rounded up to the block
+    boundary. `iomap_swapfile_iter()` accepts both `IOMAP_MAPPED` and
+    `IOMAP_UNWRITTEN` (verified at `fs/iomap/swapfile.c:97-106`).
+  - Regular `exfat_iomap_ops`, used by SEEK_HOLE/SEEK_DATA and reads, is
+    unchanged.
+- **2.3 Category.** Logic/correctness. The iomap mapping type was wrong
+  for the swap consumer.
+- **2.4 Quality.** The change is obviously correct. It reuses the
+  existing non-REPORT branch of `__exfat_iomap_begin()`, the same path
+  the normal read code already takes. Leaving the swap tail unwritten
+  matches what ext4 and XFS do: swap only reads pages it has written
+  itself. The `#ifdef CONFIG_SWAP` exists because 0-day reported an
+  unused-variable warning; `iomap_swapfile_activate` is a macro that
+  returns -EIO when !SWAP (`include/linux/iomap.h:767`). Regression risk
+  is very low because only `swapon` on exFAT is affected.
 
-### Phase 3 — Git history
+### Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `e1bdd5f27a5b` introduced doubling before validation,
-first present in v3.12. `2a8a98673c13` introduced charging the original
-count, first present in v4.14. The reported quota mismatch requires both
-changes. Both are ancestors of local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` target. Inspection of
-`2a8a98673c13` confirms it deliberately separated the count used for
-ring allocation from the count charged to `aio_nr`. |
-| 3.3 File history | Recent local AIO fixes cover ring truncation, poll
-recursion, and mapping behavior. The candidate is a standalone patch. |
-| 3.4 Author | Jan Kara is a listed VFS reviewer and a recurring AIO
-contributor. His earlier AIO commits include `70fe2f48152e` on freeze
-protection and `7137c6bd4552` on the `io_destroy()`/`io_submit()` race.
-[VFS maintainer entry](/home/sasha/linux-cve/MAINTAINERS:10061) |
-| 3.5 Prerequisites | The candidate uses existing variables, types, and
-error handling. Comparing the upstream parent with local `HEAD` found
-differences elsewhere in `fs/aio.c`, outside `ioctx_alloc()`. |
+- **3.1 Blame.** The line `iomap_swapfile_activate(...,
+  &exfat_iomap_ops)` comes from 03a43677ca91e, "exfat: add swap_activate
+  support", which landed in v7.2-rc1. The IOMAP_REPORT→HOLE logic comes
+  from b4b7fe2c7cbf5 (SEEK_HOLE/SEEK_DATA, v7.2-rc1). The iomap
+  conversion itself is 82a81a7352bcf (v7.2-rc1). All three are in this
+  tree.
+- **3.2 Fixes: target.** The posted Fixes: target, 03a43677ca91e, is in
+  this tree.
+- **3.3 Related history.** exFAT got many valid_size-related fixes in
+  7.4-rc1, several of which are already backported here (v7.3..HEAD).
+  The candidate is standalone and has no prerequisites.
+- **3.4 Author.** Namjae Jeon is the exFAT maintainer.
+- **3.5 Dependencies.** It needs `DEFINE_IOMAP_ITER_NEXT` and
+  `.iomap_next` in `struct iomap_ops`. Both exist in this tree;
+  `exfat_iomap_ops` already uses them. The later mainline API change
+  9e8fc16dc6b47 ("pass iomap_iter_next_fn directly") comes after the
+  candidate, so it is not needed.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the patch by patch ID.
-`-a` found one posted revision, v1. Christian Brauner confirmed applying
-it to `vfs.fixes`. The patch thread contains no change request or stable
-nomination. [Maintainer
-reply](https://lore.kernel.org/all/20261030-zuhauf-anmut-
-halme-8b5e37b28c93@brauner/) |
-| 4.2 Review audience | `b4 dig -w` identified Christian Brauner,
-`linux-fsdevel`, `linux-aio`, Jan Kara, and Cheng Yongkang. Benjamin
-LaHaise, the listed AIO maintainer, responded separately to the bug
-report. [AIO maintainer entry](/home/sasha/linux-cve/MAINTAINERS:746) |
-| 4.3 Bug report and objection | One reporter described a QEMU run with
-a 4 KiB ring, a header count of 127, a failed subsequent setup, and
-quota returning to zero after destruction. LaHaise disputed both the
-significance of the configuration and whether `aio_nr` was updated. The
-reporter agreed the impact was configuration-dependent. On local v7.3.6,
-the successful path explicitly increments `aio_nr` and then installs the
-context, supporting the reporter on the disputed code path. [Report and
-replies](https://lore.kernel.org/all/20261022091748.3653127-1-
-teel4res@gmail.com/) · [Local charge and
-installation](/home/sasha/linux-cve/fs/aio.c:865) |
-| 4.4 Series | The maintainer identified the patch as `1/1`. Revision
-and subject searches found no companion patch. [Maintainer
-reply](https://lore.kernel.org/all/20261030-zuhauf-anmut-
-halme-8b5e37b28c93@brauner/) |
-| 4.5 Stable discussion | Stable-list searches by patch subject and bug
-terms found no matching discussion. The maintainer’s objection above was
-on the original report thread. |
+- b4 dig could not match anything because lore returned errors. A lei
+  search on the body found the thread.
+- **LTP thread, "[LTP] [PATCH v1 1/1] swap: Add exfat to filesystems
+  requiring tst_fill_file" (2026-08-25/26):**
+  - Petr Vorel: "before v7.2 swap worked on exfat, now even with
+    82a81a7352bc ... and your fix 03a43677ca91 ... is not working."
+  - Cyril Hrubis: pre-filling the fallocated file shouldn't be needed
+    now that swap_activate was added.
+  - Namjae posted the fix inline with the Fixes: tag. Petr replied
+    "LGTM. Tested-by".
+- **0-day (2026-08-28).** The first version warned "exfat_swap_iomap_ops
+  defined but not used" when !SWAP. Namjae said he would fix it, and the
+  committed version has the `#ifdef`. This is the final version.
+- No NAKs or objections. No explicit stable request was found.
 
-### Phase 5 — Code semantics
+### Phase 5: Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `ioctx_alloc(unsigned nr_events)` is the sole
-modified function. |
-| 5.2 Callers | Native and compat `io_setup()` both call it directly, in
-process context during context creation. [Native
-caller](/home/sasha/linux-cve/fs/aio.c:1463) · [Compat
-caller](/home/sasha/linux-cve/fs/aio.c:1494) |
-| 5.3 Callees and effects | After validation, the allocator allocates
-the context and per-CPU state, calls `aio_setup_ring()`, charges the
-original count under `aio_nr_lock`, and calls `ioctx_add_table()`.
-Failed installation rolls back the charge. `kill_ioctx()` releases the
-charge on destruction. [Allocation and rollback](/home/sasha/linux-
-cve/fs/aio.c:830) · [Destruction](/home/sasha/linux-cve/fs/aio.c:938) |
-| 5.4 Reachability | Both syscall entry points accept an unsigned count
-and reach the allocator without a capability check. An administrator
-must first raise the system quota for the reported availability failure.
-[Syscall entry](/home/sasha/linux-cve/fs/aio.c:1446) · [Sysctl
-definition](/home/sasha/linux-cve/fs/aio.c:235) |
-| 5.5 Similar patterns | A search of `fs/aio.c` found one request-count
-doubling and one corresponding ring-size guard. Both syscall paths share
-the fix. |
+- **Function involved.** `exfat_iomap_swap_activate()`, the
+  `.swap_activate` hook in `exfat_aops` (`fs/exfat/inode.c:313`).
+- **Call path.** `swapon(2)` → `setup_swap_extents` →
+  `a_ops->swap_activate`. Only privileged users (CAP_SYS_ADMIN) can call
+  `swapon`.
+- **How the bad state arises.** `exfat_fallocate()` calls
+  `exfat_cont_expand()`, which allocates clusters but never advances
+  valid_size (verified). `mkswap` then writes only the header. As a
+  result, almost the whole swapfile sits beyond VDL.
+- I found no other iomap_swapfile users with this pattern; this is
+  specific to exFAT's VDL design.
 
-### Phase 6 — Local applicability
+### Phase 6: This tree
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile agrees. The checkout contains the original
-multiply-before-check implementation and the original-count quota
-charge. [Local version](/home/sasha/linux-cve/Makefile:2) · [Affected
-code](/home/sasha/linux-cve/fs/aio.c:807) |
-| 6.2 Application | The upstream diff passed `git apply --check
---index`. I applied it to a temporary copy of local `fs/aio.c` and
-compiled the patched translation unit with the checkout’s x86-64 headers
-and configuration. No backport adjustment was required. |
-| 6.3 Equivalent fixes | Path-limited history searches and direct
-inspection found no equivalent guard in local `HEAD`. The earlier quota-
-accounting fix is present and leaves the multiplication exposed. |
+- **6.1** The tree is v7.3.6. The buggy code is present, and the
+  regression dates from v7.2.
+- **6.2** `git apply --check` applies cleanly, with offsets of 32 and 29
+  lines. I applied it in a scratch worktree and built `fs/exfat/iomap.o`
+  with W=1:
+  - CONFIG_SWAP=y: clean.
+  - CONFIG_SWAP=n: clean, no warnings, and `inode.o` also built.
+- **6.3** No equivalent fix is in this tree, and there are no follow-up
+  fixes for 4483ab85d1e0d upstream.
 
-### Phase 7 — Subsystem context
+### Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** Native AIO provides a userspace I/O
-interface. Its setup quota is shared system-wide across users of that
-interface. [AIO quota documentation](/home/sasha/linux-
-cve/Documentation/admin-guide/sysctl/fs.rst:31) |
-| 7.2 Activity | The last 20 commits affecting `fs/` and `fs/aio.c` show
-continuing maintenance. Blame dates the relevant arithmetic and
-accounting to 2013 and 2017 respectively. |
+The change is in fs/exfat, an IMPORTANT filesystem used on removable
+media, SD cards and Android/embedded systems. The subsystem is very
+active, with the iomap rewrite in 7.2 and many follow-up fixes.
 
-### Phase 8 — Impact and risk
+### Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users creating native AIO contexts on `CONFIG_AIO`
-systems with an unusually high administrator-set quota. The checkout’s
-build configuration enables AIO, compat, and sysctl support. |
-| 8.2 Conditions | The default quota of 65,536 blocks the reported
-charge. With sufficient configured headroom, an unprivileged caller can
-obtain a context whose charge leaves too little quota for another setup.
-The failure follows from the arithmetic and available quota, without a
-timing race. |
-| 8.3 Severity | **MEDIUM overall.** New AIO contexts can be refused
-system-wide while the quota is consumed. The reporter observed recovery
-after destruction. The evidence establishes an availability and
-accounting defect under a nondefault configuration. |
-| 8.4 Trade-off | The benefit is concrete on affected hosts. Regression
-risk is low because the change preserves the valid size boundary and
-runs before allocation, locking, or quota updates. |
+- **Who is affected:** exFAT users who put a swapfile on exFAT.
+- **Trigger:** the standard swapfile recipe (`fallocate` + `mkswap` +
+  `swapon`) always fails. Files created with dd still work. LTP swap
+  tests fail on exFAT.
+- **Severity:** MEDIUM. This is a userspace-visible functional
+  regression (swapon -EINVAL) relative to v7.1. It does not crash
+  anything or corrupt data.
+- **Benefit vs. risk:** the benefit is restoring v7.1 behaviour. The
+  risk is very low: about 27 lines, limited to the swap-activation path,
+  maintainer-authored, tested in LTP, and compile-tested here. The
+  trade-off is favourable.
 
-### Phase 9 — Stable decision
+### Phase 9: Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Balance | **For:** a locally verified accounting defect, a
-reported user-visible failure, clean application, and successful compile
-and arithmetic checks. **Against:** the unusually high quota required
-and the AIO maintainer’s objection about its practical importance.
-**Unresolved:** deployment prevalence, the reporter’s exact kernel
-object, and end-to-end behavior on a booted patched v7.3.6 kernel. |
-| 9.2 Stable criteria | **1 PASS** — the patched arithmetic compiled and
-matched a widened reference in targeted tests. **2 PASS** — the source
-and report establish a real accounting failure. **3 PASS** — exhaustion
-can deny new AIO contexts across the system. **4 PASS** — one function,
-`+2/−3`. **5 PASS** — no new feature or API. **6 PASS** — the exact
-patch applies cleanly. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:6) |
-| 9.3 Exception | No exception is needed. This is a runtime correctness
-fix. |
-| 9.4 Decision basis | The configuration limits how often users
-encounter the defect. Once that configuration is in use, the failure
-follows directly from this tree’s code, and the fix restores the size
-limit the allocator already intends to enforce. |
+**For backporting:**
+- It is a real regression introduced in v7.2, which this tree has.
+- The fix is small and self-contained, from the maintainer, and tested
+  by an LTP maintainer.
+- It applies cleanly and builds in both SWAP configurations.
+- The posted version had a Fixes: tag pointing at a commit in this tree.
+
+**Against:** this is a functional failure, not a crash, and swap on
+exFAT is a niche setup.
+
+**Unresolved:** I did not run swapon on exFAT myself; I am relying on
+Petr Vorel's Tested-by.
+
+**Stable rules:**
+
+| # | Criterion | Result |
+|---|-----------|--------|
+| 1 | Obviously correct and tested | PASS (Tested-by; compile-tested
+here) |
+| 2 | Fixes a real bug | PASS (LTP failure, swapon EINVAL) |
+| 3 | Important issue | PASS, borderline. It is a regression of basic
+functionality, though not a crash. |
+| 4 | Small and contained | PASS (+27/−1, one file) |
+| 5 | No new features or APIs | PASS (internal ops only) |
+| 6 | Applies to this tree | PASS (clean apply with offsets) |
+
+No exception category applies. It is a regression fix restoring pre-v7.2
+behaviour.
 
 ### Verification
 
-- **Phase 1.** Located the candidate using a subject-and-path-limited
-  history search. `git show --format=fuller` verified the author,
-  committer, body, links, and trailers.
-- **Phase 2.** `git show --patch --stat`, `--numstat`, and inspection of
-  `struct io_event` verified the hunk, line counts, and size
-  calculation.
-- **Phase 3.** Line-limited `git blame`, `git show` on the introducing
-  changes, and `git merge-base --is-ancestor` against adjacent release
-  tags and `HEAD` verified the history. Path-limited file, function, and
-  author logs and `MAINTAINERS` verified the contributor and
-  prerequisite findings.
-- **Phase 4.** Used `b4 dig -c`, `-a`, `-w`, `-m`, and `b4 mbox`. Read
-  the two-message patch thread and five-message report thread. Direct
-  web fetches failed, but `b4` retrieved both threads. After
-  initializing the archive client, the stable queries returned its no-
-  match response and a control query returned stable-list messages. The
-  report’s exact kernel SHA was unavailable locally, so its runtime
-  observations are attributed to the reporter.
-- **Phase 5.** Semcode was unavailable. Scoped `git grep`, `rg`, and
-  source reads verified both syscall callers, ring sizing, quota
-  charging, table installation, rollback, destruction, and the single
-  doubling site.
-- **Phase 6.** Checked `git describe`, `HEAD`, the Makefile, index and
-  worktree state, candidate ancestry, parent-to-local diff, path
-  history, and clean patch application. Compiled the patched `fs/aio.c`
-  after correcting the compile flags to use the checkout’s configured
-  `-fms-extensions`.
-- **Phase 7.** Checked AIO build selection, maintainer entries, quota
-  documentation, and the last 20 path-limited filesystem and AIO
-  commits.
-- **Phase 8.** Checked the default quota, sysctl mode, admission
-  condition, and release path against the report. A compiled test of the
-  actual patched guard matched a 64-bit reference for counts zero
-  through 4,194,305, 65,536 additional inputs, and unsigned extremes.
-  The initial harness build used unexported supporting headers; it
-  passed after using exported supporting headers with the checkout’s AIO
-  ABI definition.
-- **Phase 9.** Compared those results with the local stable rules and
-  verified the candidate is in the inspected mainline history. Testing
-  covered the patched translation unit and guard. A booted patched-
-  kernel test and production prevalence remain unverified.
+- [Phase 1] `git show 4483ab85d1e0d`: tags are Tested-by Petr Vorel and
+  SoB Namjae Jeon. No Fixes: in the committed version.
+- [Phase 2] Read `__exfat_iomap_begin()` in this tree. Without
+  `IOMAP_REPORT`, ranges at or beyond valid_size become
+  `IOMAP_UNWRITTEN`. With it, they become `IOMAP_HOLE`.
+- [Phase 2] `fs/iomap/swapfile.c:149` sets `.flags = IOMAP_REPORT`.
+  Lines 97-106 accept only MAPPED/UNWRITTEN and fail other types with
+  "has unallocated extents".
+- [Phase 3] `git describe --contains` puts 03a43677ca91e and
+  b4b7fe2c7cbf5 in the 7.2-rc1 window. `git blame` shows line 307 comes
+  from 03a43677ca91e.
+- [Phase 3] `git merge-base --is-ancestor 4483ab85d1e0d HEAD`: the
+  candidate is not in the tree. Upstream it is part of the exfat-
+  for-7.4-rc1 merge, whose message describes it.
+- [Phase 3] MAINTAINERS: Namjae Jeon is the exFAT maintainer.
+- [Phase 4] lei on lore: found the LTP thread containing Petr's "before
+  v7.2 swap worked on exfat" statement, the posted patch with its Fixes:
+  tag, and the Tested-by. Also found the 0-day unused-variable warnings
+  and Namjae's "I will fix it".
+- [Phase 4] b4 dig: failed because lore returned server errors.
+- [Phase 5] `exfat_fallocate()` → `exfat_cont_expand()` never touches
+  valid_size, verified with grep and awk.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` is clean
+  (offsets 32/29).
+- [Phase 6] Scratch worktree build of `fs/exfat/iomap.o`, W=1: clean
+  with CONFIG_SWAP=y and with CONFIG_SWAP=n. The scratch worktree and
+  build directories have been removed.
+- [Phase 6] `git log 4483ab85d1e0d..linus-next -- fs/exfat fs/iomap`: no
+  follow-up fixes found.
+- UNVERIFIED: I did not run swapon at runtime on this tree; I rely on
+  Petr Vorel's test.
+
+Conclusion: the patch fixes a v7.2 regression in which `swapon` fails
+with EINVAL on fallocate-created swapfiles on exFAT, and this 7.3.y tree
+has that regression. It is a small, maintainer-authored, tested change
+limited to swap activation that applies and builds cleanly here.
 
 **YES**
 
- fs/aio.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ fs/exfat/iomap.c | 28 +++++++++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
 
-diff --git a/fs/aio.c b/fs/aio.c
-index f15cfa7d8af08..85ad95ab3b812 100644
---- a/fs/aio.c
-+++ b/fs/aio.c
-@@ -816,13 +816,12 @@ static struct kioctx *ioctx_alloc(unsigned nr_events)
- 	 * counters at a time, so make sure that isn't 0:
- 	 */
- 	nr_events = max(nr_events, num_possible_cpus() * 4);
--	nr_events *= 2;
--
- 	/* Prevent overflows */
--	if (nr_events > (0x10000000U / sizeof(struct io_event))) {
-+	if (nr_events > (0x8000000U / sizeof(struct io_event))) {
- 		pr_debug("ENOMEM: nr_events too high\n");
- 		return ERR_PTR(-EINVAL);
- 	}
-+	nr_events *= 2;
+diff --git a/fs/exfat/iomap.c b/fs/exfat/iomap.c
+index f734d13d3fce5..e50ecbfbfbe0f 100644
+--- a/fs/exfat/iomap.c
++++ b/fs/exfat/iomap.c
+@@ -189,6 +189,27 @@ const struct iomap_ops exfat_iomap_ops = {
+ 	.iomap_next = exfat_iomap_next,
+ };
  
- 	if (!nr_events || (unsigned long)max_reqs > aio_max_nr)
- 		return ERR_PTR(-EAGAIN);
++#ifdef CONFIG_SWAP
++static int exfat_swap_iomap_begin(struct inode *inode, loff_t offset,
++		loff_t length, unsigned int flags, struct iomap *iomap,
++		struct iomap *srcmap)
++{
++	/*
++	 * Swap activation needs the physical mappings of preallocated
++	 * ranges. Do not report the VDL tail as a hole.
++	 */
++	return __exfat_iomap_begin(inode, offset, length,
++			flags & ~IOMAP_REPORT, iomap, false);
++}
++
++static DEFINE_IOMAP_ITER_NEXT(exfat_swap_iomap_next,
++		exfat_swap_iomap_begin);
++
++static const struct iomap_ops exfat_swap_iomap_ops = {
++	.iomap_next = exfat_swap_iomap_next,
++};
++#endif
++
+ /*
+  * exfat_write_iomap_end - Update the state after write
+  *
+@@ -304,5 +325,10 @@ const struct iomap_read_ops exfat_iomap_bio_read_ops = {
+ int exfat_iomap_swap_activate(struct swap_info_struct *sis,
+ 			       struct file *file, sector_t *span)
+ {
+-	return iomap_swapfile_activate(sis, file, span, &exfat_iomap_ops);
++#ifdef CONFIG_SWAP
++	return iomap_swapfile_activate(sis, file, span,
++				       &exfat_swap_iomap_ops);
++#else
++	return -EIO;
++#endif
+ }
 -- 
 2.53.0
 
