@@ -1,95 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863392;
-	b=ba7b7/hhZkJ0jUvGvQuyCmGSHejFgX2BG9KT/tBXjdi1YvS8vDFB99KSpR9jFDgA0fGM
-	 C7za9CzaChBVMN6RAWYA02VMVKsjUeyy3Tyd3wEHaqEySczskJRRvn1JtB1dhaWj4NjxO
-	 W3d0FnC/3N6HwE4/X0F2RVMN3lDf/4RKczbMWmvMnqAQ4JQGSWnczXaWC3E7yV99CWgcT
-	 wb7oB5og8F0z8B332E1vsUVKEYARGKXVYdg/wKaTpzVA4Qe9hy2BhlIE+U12QM0gJZBSk
-	 yYnob1kh3eH5KgHy+qMbMQ0FxS9SQoNm2hHTpI/C99BfbgRhUGRfQ2MnSSYh6YNRhIQ==
+	t=1797864056;
+	b=aM0shJmyEsC+NZx5RdXdAdjtacazeM0IvPZOoCpJsnqjoELeHZv5b2PW3AmagZRoGvu/
+	 qeH/Wfxvc76q2elExN3SWJXjPZTDSXHcoP2TzdgdkBZrBU8ken0zdM3KsDViFXcIYPJd8
+	 pU8yINL0yjWOUTOZxo1qlcyPy9tqfvjs6+BDaTcCiwtUUayVtwD2+fHm8lkTk1dFfR04J
+	 g55lQhAwkQiFcYWAXo2MkJuuNyGUPKgoqOCzrin9QsRQjWM+85YWDwN3gFpiEbo56L4Ao
+	 NAskMfY23hBfMvC8KyZjMW0SibgT5acK2Ij5lNfgLucfanZXQ4YcrR8a1qzL0VGTMcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863392;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9Q/5LXRoyklDYipJGD24a9WlT7SpFljuRTwaKZfTCrg=;
-	b=DtwO0A8z5E8rt4LM19mQdwgmmoynsq+RkF5Hu/56XysKDfKfYuJORk9wK3LoJqllPlRs
-	 S9VaDvleSfmn8rhh+qauPeS/iT4k0zURjHJ8/I9Ql/4MLXy4MtqFe3piwmV+3UPcrABBz
-	 uRcK5kYHfFgdduyPIYIUMG8hoj/ioV3bwD6TvGmmm90fWXJ5HGtDiXTaZqNvgU/1gueQQ
-	 ub94oP8eMiF8gKDL4X0uSK8ryGanc1lJ+9A/D+JotbfzqqDSYR+8VGwVGslvx7AE2Op+B
-	 inSVxDfrh0luFJrUCT7VAIvrXdX0VS/5ia4O5i24k+S/MbR4FqrnHgBal/76Uzb4F/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864056;
+	h=DMARC-Filter:DKIM-Signature:Subject:Content-Transfer-Encoding:
+	 Content-Type:X-Original-From:Cc:Date:Mime-Version:X-Mailer:To:From:
+	 Message-Id:X-Lms-Return-Path;
+	bh=X+H6e/DV3uLug5wx/yhstLtFBo05M5S4wzdhwrbR76k=;
+	b=qn5XwIQDH2cruC5ZIcKN6q1bFMlGmm+tEr8A4IlJMQ+3OJBvmHeQHNoqsDuNtpBK124S
+	 fzuOAj6U0KtlIVdZpSjZ9YvxrjpvLwtJ4Z1zLGbpizbMhrp42/6sKKf7TIXm7EKaJuvRM
+	 +PwS5Zecgz3x7KWault5gSCOv6CDmN0mQZ0bF4FKAFBK6tlEh1AE65228EJzcDgin0wv6
+	 9Ko4nWkAYYsBvm0skKmMvVLDf1n+/LIh5IYMKo+OsFoPvfNH4mP++NP8+/Dq957tIXQsf
+	 746+8NI8UAdYfsE2FJiNkCMZYVVskB0mur+yihJQ1FWHY1cLFRDBo5oaCS2+U2VKztg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tmGKaPkE;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=keG5qwur;
+	arc=none smtp.remote-ip=209.127.230.114
+Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 443B3606A31A
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 14:29:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 443B3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7226E606A333
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 14:40:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7226E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tmGKaPkE
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3bba839b6caso56717a91.0
-        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 06:29:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797863391; x=1798468191; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9Q/5LXRoyklDYipJGD24a9WlT7SpFljuRTwaKZfTCrg=;
-        b=tmGKaPkEPBjSmlzR1C4dvc3/h9GFbC7UQyF+Me9okxZ+6L9lRQLXI4mxHuk1m+TrF9
-         1pTu05GS0WNrFuq5GGZSRH57dQFz22bnNarfYBiyDzjLHY2r7DvWyiMdOiOrhAUS7qoe
-         1OxP3EUap5yUyj58bIFygP+KR4y7kmtG8TkG4IzYk+cB2OwyXOMHHV8/OStohpzpEf6E
-         ke/Z1IPrCn14GOsoWPrZmeneqGWJHMAeQ5C8OmAkozYTO8Sw7cW/b8cKJgI6leQ5H9B7
-         gkFj1OFEYtkXLVimtGD1qhfQtCCCr0u+QN9tR9SVcJI1OnOzxWiJsYKIiGLsqgnxLcIL
-         zp4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797863391; x=1798468191;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9Q/5LXRoyklDYipJGD24a9WlT7SpFljuRTwaKZfTCrg=;
-        b=bS3JouY95Vto4dhZhVHS4PLi+HyzaD1VVZT4qozi8OQpiQhvMxNGlFAvpxOrMVbBWE
-         3qiQcHNLDFuZwC5PDWkREUDTOgXm/sdz+DBqQbj5wl4lEpH2XV0uAyAuyMfxCDQnLOCw
-         gfWRzxEWbIJpqhFW2NauZVrHZFbHAif9EowT2DuhIcGBKMYwCVb9sPZYj+6QAapWuQhv
-         X2+LZVpv2sysxAme/xveeFiY6hWTYSHFTVZr5PWwqIOO4tf+qg4PvQkfQjpCCxRVU1Lp
-         GEItwGFAE0CDbVwKJzG9rJ2iXuWk/usc26Yp+JV9r8W84YaKF+GG53PLagOcFxIUSEb6
-         Gl9A==
-X-Forwarded-Encrypted: i=1; AL+hErEwgps8kB5sIGmzmkgk2HbfBElgWM9360ZIFfqSSUnOYgtgqw9S6/ZmMbzkRh7KCwwkkbnYwIF5C4UQ7pVX@vger.kernel.org
-X-Gm-Message-State: AB4q+uH93q4Ammrn4M80dRpeQPhOE12vnQqrY/CExlG0kJ7HHDOuVtmy
-	adANKZOFWKsfVDE8/JoQygQCLUFPdZ5AM8DTrXSZJHhRnKPPU5h4BtYG
-X-Gm-Gg: AZFdTZdXIgcaepce04UVXesJkg0vlv7DKSlh001+kmYfXGa3xCKaW0YlF/spgzYSLyj
-	JcvSSXKQefGS+6tRySTipX2L54IrVh5XhFnF06lOpX+ATnIeNshMFsUc05xlM4R7GazZIvUDWDB
-	9HwhHV0CSGyFXEvvcnBFXWcrRCbSe1XB0BQFy7GjclJU5FfPumX5rz2D23Ee1WXqN2/+NYaoiJb
-	wO+95q4Ha7cKhXZ+L2m2cXlpXm7HqnN1Po/ySqx1+FIUFiuYyEVQNZa8EIwpmQylXnG0hnE0p1a
-	m3g8/gbg6fZNa2p32ZuQEbaNKmkaqU/VRUBmrXGMdUwAF2vcV5PPOtYze8JAkoHaDyn46RaYIEv
-	oAoAoM+D7weLQgi1BO2cAaCNoLV+IKleURqjliF5d4Pq9L7hb+/e706v46jLODd4JEVP1MgBj1v
-	Xypz7KLOsGPSun9oDvVm7y7k3N71VTg9nKnY5397ah9PAJh0pP28OPJcm/d23C/MscnZFxwsuep
-	M8KaYXfen4SkhCakj1ogzhH7DYeDkdpS2JldIC9YC43OzT3m4iufn3ukjKXjA2ELU3ibFxFuBCJ
-	mP0srRAoFhslRaw54CAPbJ2Ay1iPK06PHVoOGa4L/KDBREcFfn/tNX7Pk3USD5ZvYo5nZaC6BaV
-	Tl6xC8UZhSJDHcsitXgBwTUM6ZUi6c0VvYNX4
-X-Received: by 2002:a17:90b:4c11:b0:3b9:7f98:ba06 with SMTP id 98e67ed59e1d1-3b9b3e8ac33mr10030270a91.3.1797863391434;
-        Mon, 21 Dec 2026 06:29:51 -0800 (PST)
-Received: from lima-ssd (60-198-96-189.dynamic.tfn.net.tw. [60.198.96.189])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b0932a87sm11945034a91.16.2026.12.21.06.29.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 06:29:51 -0800 (PST)
-From: Chung-Wei Lan <zwwe1f@gmail.com>
-To: David Sterba <dsterba@suse.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH 2/2] affs: keep directory cache file systems read-only on remount
-Date: Mon, 21 Dec 2026 22:29:16 +0800
-Message-ID: <20261221142916.6723-3-zwwe1f@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221142916.6723-1-zwwe1f@gmail.com>
-References: <20261221142916.6723-1-zwwe1f@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=keG5qwur
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797864050; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=X+H6e/DV3uLug5wx/yhstLtFBo05M5S4wzdhwrbR76k=;
+ b=keG5qwurVOUth/aWHwhTRYCBcruwFJEV0VPto7Mz1HZMJWgSyAvKPWX0wdo1WbrHgfMacI
+ 6YAGF1tbrW85HawxFz3pSJayUHeEdkivx7yjFwcA1pePQbK7SxIGwOig7SC4QH3oFTFIdo
+ aQ16fBhQd9ojDICvPZsX23FPel5TGiIXZBidZsuN+ex2mHJUAayzg5vDQddD9FqS7zlZ3v
+ yZ4NqAceV6fKpqpqTP6fDKG56AAE6g9k0AKqW7epbRKgGo1l3Ph2r1OOLBtEzUnAHWSMx+
+ aBGeAYYcXNGqpQfNUtZlOyXJ153B9x7bnIK6Jof2QNQSEZEkloHTgHSWt1NuTQ==
+Subject: [PATCH] writeback: wake queued completion waiters on writeback progress
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
+Cc: "Tejun Heo" <tj@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, 
+	"Julian Sun" <sunjunchao@bytedance.com>, 
+	"Andrew Morton" <akpm@linux-foundation.org>, 
+	<linux-fsdevel@vger.kernel.org>, <linux-mm@kvack.org>, 
+	<linux-kernel@vger.kernel.org>, "Jia Zhu" <zhujia.zj@bytedance.com>
+Date: Mon, 21 Dec 2026 22:40:45 +0800
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -98,74 +61,152 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+To: "Jan Kara" <jack@suse.cz>, "Christian Brauner" <brauner@kernel.org>, 
+	"Alexander Viro" <viro@zeniv.linux.org.uk>
+From: "Jia Zhu" <zhujia.zj@bytedance.com>
+Message-Id: <20261221144045.20429-1-zhujia.zj@bytedance.com>
+X-Lms-Return-Path: <lba+26b293a70+c994c1+vger.kernel.org+zhujia.zj@bytedance.com>
 
-affs_fill_super() mounts the directory cache types (DOS\4, DOS\5 and
-their MultiUser variants) read-only: affs does not update the directory
-cache, and Documentation/filesystems/affs.rst lists them as supported
-read only.  But affs_reconfigure() does not look at the type, so
-mount -o remount,rw makes them writable.
+Commit 1888635532fb ("writeback: Wake up waiting tasks when finishing
+the writeback of a chunk.") prevented false hung task warnings during
+slow writeback by waking waiters on the active work item's ->done.
+However, it missed waiters on work items still queued on wb->work_list:
+when the active work has no waiter (e.g. an online memcg's
+WB_REASON_FOREIGN_FLUSH or done == NULL) or uses a different waitqueue,
+queued waiters such as mem_cgroup_css_free() still receive no progress
+wakeups while waiting in FIFO order and trigger false hung task warnings
+or panics.
 
-Set a flag for the directory cache types with the other type flags, and
-leave the file system read-only on remount, with a notice, as
-affs_init_bitmap() does when the bitmap is invalid.
+Track the earliest enqueue time in wb->work_list_stamp and scan
+wb->work_list in writeback_sb_inodes() only once it ages past half of
+sysctl_hung_task_timeout_secs, coalescing wakeups past a quarter-timeout
+to keep wb->work_lock off the normal writeback path.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
+Fixes: 1888635532fb ("writeback: Wake up waiting tasks when finishing the writeback of a chunk.")
+Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
 ---
- fs/affs/affs.h  |  1 +
- fs/affs/super.c | 18 ++++++++++++++----
- 2 files changed, 15 insertions(+), 4 deletions(-)
+Tested in QEMU (CONFIG_PROVE_LOCKING=y, hung_task_timeout_secs=10,
+hung_task_check_interval_secs=2, 2 MiB/s throttled virtio-blk), queuing
+waiters behind an online memcg's ~49s WB_REASON_FOREIGN_FLUSH:
 
-diff --git a/fs/affs/affs.h b/fs/affs/affs.h
-index d65f9dee9137..145ff4e5580d 100644
---- a/fs/affs/affs.h
-+++ b/fs/affs/affs.h
-@@ -119,6 +119,7 @@ struct affs_sb_info {
- #define AFFS_MOUNT_SF_PREFIX		0x0400 /* Buffer for prefix is allocated */
- #define AFFS_MOUNT_SF_VERBOSE		0x0800 /* Talk about fs when mounting */
- #define AFFS_MOUNT_SF_NO_TRUNCATE	0x1000 /* Don't truncate filenames */
-+#define AFFS_MOUNT_SF_DIRCACHE		0x2000 /* Directory cache filesystem */
+Waiter                   | Wait | Hung warns (before/after)
+-------------------------+------+--------------------------
+mem_cgroup_css_free()    | ~45s | 17 / 0
+syncfs() (bdi->wb_waitq) | ~47s | 17 / 0
+
+With the dm device suspended (dmsetup suspend --nolockfs, 0 writeback
+progress for ~26s), syncfs() still triggers hung task warnings after 10s
+on the patched kernel. No lockdep warnings observed.
+
+ fs/fs-writeback.c                | 47 +++++++++++++++++++++++++++++---
+ include/linux/backing-dev-defs.h |  1 +
+ mm/backing-dev.c                 |  1 +
+ 3 files changed, 45 insertions(+), 4 deletions(-)
+
+diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
+index 15260cf2a29b0..d610989cfb44d 100644
+--- a/fs/fs-writeback.c
++++ b/fs/fs-writeback.c
+@@ -188,6 +188,8 @@ static void wb_queue_work(struct bdi_writeback *wb,
+ 	spin_lock_irq(&wb->work_lock);
  
- #define affs_clear_opt(o, opt)    (o &= ~AFFS_MOUNT_##opt)
- #define affs_set_opt(o, opt)      (o |= AFFS_MOUNT_##opt)
-diff --git a/fs/affs/super.c b/fs/affs/super.c
-index 4cdd0e850c63..396d807e9e01 100644
---- a/fs/affs/super.c
-+++ b/fs/affs/super.c
-@@ -435,10 +435,14 @@ static int affs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	 * when reading. As long as they aren't supported, writing is
- 	 * not recommended.
- 	 */
--	if ((chksum == FS_DCFFS || chksum == MUFS_DCFFS || chksum == FS_DCOFS
--	     || chksum == MUFS_DCOFS) && !sb_rdonly(sb)) {
--		pr_notice("Dircache FS - mounting %s read only\n", sb->s_id);
--		sb->s_flags |= SB_RDONLY;
-+	if (chksum == FS_DCFFS || chksum == MUFS_DCFFS || chksum == FS_DCOFS ||
-+	    chksum == MUFS_DCOFS) {
-+		affs_set_opt(sbi->s_type_flags, SF_DIRCACHE);
-+		if (!sb_rdonly(sb)) {
-+			pr_notice("Dircache FS - mounting %s read only\n",
-+				  sb->s_id);
-+			sb->s_flags |= SB_RDONLY;
-+		}
- 	}
- 	switch (chksum) {
- 	case MUFS_FS:
-@@ -552,6 +556,12 @@ static int affs_reconfigure(struct fs_context *fc)
- 	memcpy(sbi->s_volume, ctx->volume, 32);
- 	spin_unlock(&sbi->symlink_lock);
+ 	if (test_bit(WB_registered, &wb->state)) {
++		if (list_empty(&wb->work_list))
++			WRITE_ONCE(wb->work_list_stamp, jiffies);
+ 		list_add_tail(&work->list, &wb->work_list);
+ 		mod_delayed_work(bdi_wq, &wb->dwork, 0);
+ 	} else
+@@ -201,7 +203,7 @@ static bool wb_wait_for_completion_cb(struct wb_completion *done)
+ 	unsigned long timeout = sysctl_hung_task_timeout_secs;
+ 	unsigned long waited_secs = (jiffies - done->wait_start) / HZ;
  
-+	if (affs_test_opt(sbi->s_type_flags, SF_DIRCACHE) &&
-+	    !(fc->sb_flags & SB_RDONLY)) {
-+		pr_notice("Dircache FS - leaving %s read only\n", sb->s_id);
-+		fc->sb_flags |= SB_RDONLY;
-+	}
+-	done->progress_stamp = jiffies;
++	WRITE_ONCE(done->progress_stamp, jiffies ?: 1);
+ 	if (timeout && (waited_secs > timeout))
+ 		pr_info("INFO: The task %s:%d has been waiting for writeback "
+ 			"completion for more than %lu seconds.",
+@@ -227,6 +229,37 @@ void wb_wait_for_completion(struct wb_completion *done)
+ 	wait_event(*done->waitq, wb_wait_for_completion_cb(done));
+ }
+ 
++static void wb_wakeup_progress(struct wb_completion *done, unsigned long thresh)
++{
++	unsigned long stamp = done ? READ_ONCE(done->progress_stamp) : 0;
 +
- 	if ((bool)(fc->sb_flags & SB_RDONLY) == sb_rdonly(sb))
- 		return 0;
++	if (stamp && time_before(stamp, thresh))
++		wake_up_all(done->waitq);
++}
++
++static void wb_wakeup_queued_progress(struct bdi_writeback *wb,
++				      unsigned long now, unsigned long timeout)
++{
++	unsigned long wake_thresh = now - HZ * timeout / 4;
++	unsigned long next_stamp = now;
++	struct wb_writeback_work *qwork;
++
++	spin_lock_irq(&wb->work_lock);
++	list_for_each_entry(qwork, &wb->work_list, list) {
++		unsigned long stamp = qwork->done ?
++			READ_ONCE(qwork->done->progress_stamp) : 0;
++
++		if (!stamp)
++			continue;
++		if (time_before(stamp, wake_thresh))
++			wake_up_all(qwork->done->waitq);
++		else if (time_before(stamp, next_stamp))
++			next_stamp = stamp;
++	}
++	WRITE_ONCE(wb->work_list_stamp, next_stamp);
++	spin_unlock_irq(&wb->work_lock);
++}
++
+ #ifdef CONFIG_CGROUP_WRITEBACK
+ 
+ /*
+@@ -2120,9 +2153,15 @@ static long writeback_sb_inodes(struct super_block *sb,
+ 		__writeback_single_inode(inode, &wbc);
+ 
+ 		/* Report progress to inform the hung task detector of the progress. */
+-		if (work->done && work->done->progress_stamp && timeout &&
+-		   (jiffies - work->done->progress_stamp) > HZ * timeout / 2)
+-			wake_up_all(work->done->waitq);
++		if (timeout) {
++			unsigned long now = jiffies;
++			unsigned long thresh = now - HZ * timeout / 2;
++
++			wb_wakeup_progress(work->done, thresh);
++			if (!list_empty(&wb->work_list) &&
++			    time_before(READ_ONCE(wb->work_list_stamp), thresh))
++				wb_wakeup_queued_progress(wb, now, timeout);
++		}
+ 
+ 		wbc_detach_inode(&wbc);
+ 		work->nr_pages -= write_chunk - wbc.nr_to_write;
+diff --git a/include/linux/backing-dev-defs.h b/include/linux/backing-dev-defs.h
+index 4f10849373150..67ca66af17ed1 100644
+--- a/include/linux/backing-dev-defs.h
++++ b/include/linux/backing-dev-defs.h
+@@ -142,6 +142,7 @@ struct bdi_writeback {
+ 
+ 	spinlock_t work_lock;		/* protects work_list & dwork scheduling */
+ 	struct list_head work_list;
++	unsigned long work_list_stamp;	/* earliest possible waiter stamp on work_list */
+ 	struct delayed_work dwork;	/* work item used for writeback */
+ 	struct delayed_work bw_dwork;	/* work item used for bandwidth estimate */
+ 
+diff --git a/mm/backing-dev.c b/mm/backing-dev.c
+index fad1495d3b200..1601e0f1b3992 100644
+--- a/mm/backing-dev.c
++++ b/mm/backing-dev.c
+@@ -536,6 +536,7 @@ static int wb_init(struct bdi_writeback *wb, struct backing_dev_info *bdi,
+ 
+ 	spin_lock_init(&wb->work_lock);
+ 	INIT_LIST_HEAD(&wb->work_list);
++	wb->work_list_stamp = jiffies;
+ 	INIT_DELAYED_WORK(&wb->dwork, wb_workfn);
+ 	INIT_DELAYED_WORK(&wb->bw_dwork, wb_update_bandwidth_workfn);
  
 -- 
-2.53.0
-
+2.39.5 (Apple Git-154)
