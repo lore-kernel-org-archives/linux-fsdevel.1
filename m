@@ -1,79 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797828309;
-	b=fMMJrWVQpYuyMCUTX3yJjFuJpVNtzyxrUrixtglW+p6UMYrVMOenUdaza7V2WZN57yKE
-	 wFpKh1p2qeXnH+GkO+3f0ffX3+CQWaCeiMnHM73FKxzrnQzIwYAR6/sOk/1qW/ZLOX21O
-	 9vock0P8QCYnzH9Ka9XphUqTmUAfat2cjSDiZ21qsOFcLhyVMpT/rA3qG+O5elbv7eOrb
-	 k9iWvgm+GlVtsJHJqHrc6yBVoFkn5cJz9uT2zm6Ew0ZACDJ0Y+G0rLrTfOKLSCFcbbC+o
-	 32bVkxBJzT2wwpkn58SU1djCm2XY0K86Mj2nusnbbGTAqeN2AMUGAjq2MLERxbvKtjg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797828309;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NfFAyQ8NwJieKQKt2Rp8KASFpe+Bhqxxq/JLNLKTALk=;
-	b=XY2p+AR2bCyg2W0iXDRgcAYSdNO/y9h25Mb7R+0/1aOKw9JD0Y4fUUPuokrsUNhEYz1B
-	 6dK6xfnTPfiISu3ikvKY4MmpOKefc/aIOsJrveHiZRaXxvzoWr29BRJaeGioCw48lMYqI
-	 6fc8nFmRdV1CsV5Yu8dE+qRRQBp+Qmiv2Jr1DRZ6zc7FsivKj0SYYk8Q4QxtQFyIauXYF
-	 2UMVjv7gdfyXzEGtQ9n/GuAAQ71djSXxqmf0AHatojBI6nD8JNrkgBWDR2XTW+Pxolw7C
-	 g1gcsS3jQLeH8nkYo5PaWqVHjdmC8RtBAICnHKQLg6/SERY4Q3pn3NuwE1trdDkSFfQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvJknLbp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E6A606A31A;
-	Mon, 21 Dec 2026 04:45:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvJknLbp
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797828309;
-	b=w1OG56NHzbrfyPuqgoNJXl5BKwzPa0cESSvSFWYs0VfoLBYSSLGeXbF5BqSWv5ZWTMeJ
-	 zH8qR1dVuqwjX34nx4Yj2ppHZwq1eqFH7J0oBkYIDEdnFFohT8Td4aSC1j79InJWGgkkU
-	 IohhKBclWpYmZpyT7YwxKc82P5Bf6V2qJu5MObCxIi7a6sj7PZ6A7IIXMLVEwW6HP2yuq
-	 v4GJeFq8SHHtSozBaSJeeXErY2udPO8Q/YPe3RQ9SqrBEMfnYwafxhlWAVHUZOQpc2BhW
-	 I8F5IdIoq5r/KUW+VecgDmNGVaFfaY74yiIy48mxeTnJQXwpZXcn05hxyeUkwVO0oGQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797828309;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NfFAyQ8NwJieKQKt2Rp8KASFpe+Bhqxxq/JLNLKTALk=;
-	b=YvNblSKIqHoTseXq+ZfofGBmWRZrmf16hsze3gurGz6SsumBOGZI5vZVt7FTXdy9f0z7
-	 67Qv9y/biK7XpkR0MuMXEiKCzku7XaCD4SoaZJ7jvbde3SCEwLPXNL7dMX7gbiioI95OI
-	 MFWR+0B4DUHNZu9w+bQqb+2LpgkjYsQ9ninJIn/gbc4EF+mAZLtul2oglMm9SaFaDcW7d
-	 e56W2DmI3cUIdEmpHXWKJ7nUXjA+B/H10+PEcLkROKz/00KqZ9/4vMl0cgRFIB/dcOkxw
-	 SXr0+5ph4gfrJQqMRpvdLOHI3YVoBb1Ugiis/7NZU6FbcMAIx4DTBpb3+OuH2HPRaSA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797829495;
+	b=I59rxqA8Q+w7Bl8cLuuW/nfG6Z569TLeK7Lqz8Eg7qDBWtqudG7THeUv33f+OF3+OdEt
+	 AorvHAedn4UlR8yMVtfDPNXSS3XMtrnN9nV0yyVTxPTe+MXzWJ91xmE/YWStBnFSa2Ak6
+	 BZajEBLm/F02rPhZyvxKWNJSG7v8Pvuh8fLhMww+untBaCmugfEBO0vDJ8hnN4Z4yHi+s
+	 g43aRLVAFKXp/Tye5XNCPOl+cRzGFy+RZQKbVRj0gKx0Lmrto8EAe4Kh6cUcZ/OSa+gyM
+	 +2ZS7G9AaIlBDTDBeWuYzuWYo3HTZvDttPA9vTRZhKyRqqvBX0jgxqkJHv7T2GFKg9w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829495;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=dd60t7oYPNMZbDfvErKE7VyKqa7lRHxEjMd9ygyrQck=;
+	b=Tg1kyx3wmxZDZkrMcbhI59PKZFKnP9yLGL7lJlNMMq96QE5TZubtHE8nz1cH7ulhOS+S
+	 dMwxOOqafIb0QAvRw6tUaKPNHUflcOa6xTMmsCOe88Ft4+/CYPVI8AJdwbmFqjp27HBpt
+	 5l60p+4xH1hO6UVIHmxGm/ztV6BD97mZKmJTi51+9LeBWfoFPDSdSs77zJiaND+cpllNC
+	 fyTN4uC3IlxOCV/vHukd/T62qAs3v+U0YbbiMq/YYeWgWSyPhr45KLHgpNiFSbplAiSYD
+	 4CkH2B8sMhY0rdQEODtg3KfZSOncHDzj9JKt6bmb6vhOwk5UatQnkrxzEyxd7KVtPLA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.25
+Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 912E41F000D9;
-	Mon, 21 Dec 2026 04:45:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797828309;
-	bh=NfFAyQ8NwJieKQKt2Rp8KASFpe+Bhqxxq/JLNLKTALk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=CvJknLbpa/a/K8Ym9ddwi1ZEZ9VUwCh8ExHtxFfhPJd6xCobHO89mrpAvm5Ys+QE7
-	 NJ61biccjWmVSpRwlWdrJdeRy6LCOZGVUnkiLOAssUwcIRKGWrpVfE795133gutowN
-	 dP9S5E90kFe56zmaxMhPQWnuEnR0XQiRIURkSq9qX+bzI+5Y6NSgcUhgnUORbLFfKC
-	 /YwGi4W2oE5mol2pGNJTdn17ABnJJ2ORhrTcnYzeqRMFYADQc5BJ88q8lu8mDzQwS1
-	 WM8j6xHaqZcVLiZv5glNta/cjc8p2Eol9Ku5Dx6pQADYjDVAk6rw65hdiflNFGMtXe
-	 dkaeosYWbg6Jg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E19D555F1B;
-	Mon, 21 Dec 2026 04:45:07 +0000 (UTC)
-From: Zhuangzhuang Wang via B4 Relay <devnull+2509741240.qq.com@kernel.org>
-Date: Mon, 21 Dec 2026 04:45:07 +0000
-Subject: [PATCH] locks: skip the blocked list walk when no conflict is
- possible
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA5C2606A337
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 05:04:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA5C2606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-05 (Coremail) with SMTP id zQCowACnCkRdsyhrn4eBAA--.2269S11;
+	Mon, 21 Dec 2026 13:04:52 +0800 (CST)
+From: wangyang <wangyang25@otcaix.iscas.ac.cn>
+To: Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
+Cc: linux-fsdevel@vger.kernel.org
+Subject:
+ [PATCH] fserror: add smp_mb() before wake_up_var(&sb->s_pending_errors)
+Date: Mon, 21 Dec 2026 05:04:29 -0000
+Message-ID: <179782946959.3834726.14156964067791906311@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -83,266 +52,69 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-lockq-v1-1-71cb19b31e84@qq.com>
-X-B4-Tracking: v=1; b=H4sIANKuKGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyMD3Zz85OxCXQvDJENjs7TUtMTUZCWg2oKi1LTMCrA50bEQfnFpUlZ
- qcglIs1JtLQBW0uE+aQAAAA==
-X-Change-ID: 20261220-lockq-81b136fefaec
-To: viro@zeniv.linux.org.uk, cel@kernel.org, jlayton@kernel.org, 
- alex.aring@gmail.com, brauner@kernel.org, jack@suse.cz
-Cc: linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- NeilBrown <neil@brown.name>, Zhuangzhuang Wang <2509741240@qq.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797828307; l=8996;
- i=2509741240@qq.com; s=20261220; h=from:subject:message-id;
- bh=G7l/MTpMsFHqR6k9Xm1dTUAvhd7Q0+s7BQeQ7UDcmjY=;
- b=yCgI/SMz7bMiQyuMSCgqPNGoBlNXv4T7x2wZod90vlqe0Y7QUlaR/bAO2/ScuJ3ImIRcHc1ap
- xOx6FrtEr5SD4c2k9r+vZ4/T39I/2nzCDIEgAmUes3vzocRBiLvV9Ls
-X-Developer-Key: i=2509741240@qq.com; a=ed25519;
- pk=TOp+GjtaDk2Y9UhlGweNV+/YgF4nwjd0NJyI74uYls0=
-X-Endpoint-Received: by B4 Relay for 2509741240@qq.com/20261220 with
- auth_id=1940
-X-Original-From: Zhuangzhuang Wang <2509741240@qq.com>
-Reply-To: 2509741240@qq.com
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:zQCowACnCkRdsyhrn4eBAA--.2269S11
+X-Coremail-Antispam: 1UD129KBjvJXoWxJryfAF1UGF17uw1xGr4rZrb_yoW8WF4xpF
+	WUA3ZxKr1rtryxXrZ5Ja40qw1FvF95GFZYk398Z343GF17Xa47tFykKr4Y9r18urn3J39a
+	qw1UWa4UA398AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPvb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
+	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI
+	8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2
+	z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07
+	x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15
+	McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2
+	xSY4AK67AK6r4rMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E
+	5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAV
+	WUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26ryj6F1UMIIF0xvE2Ix0cI8IcVCY
+	1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14
+	v26F4j6r4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuY
+	vjxUgvJmDUUUU
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-From: Zhuangzhuang Wang <2509741240@qq.com>
+Insert `smp_mb()` after `refcount_dec_and_test(&sb->s_pending_errors)` and before `wake_up_var(&sb->s_pending_errors)` in `fserror_pending_dec()` (`fs/fserror.c`).
 
-__locks_insert_block() walks the blocked list of a lock to find the first
-request on it that conflicts with the new waiter, and queues the new
-waiter behind that request. Requests that do not conflict with each
-other all end up on the same list, so the walk gets longer with every
-one of them: when N such requests wait for the same lock, the i-th of
-them walks i-1 entries, N^2/2 conflict checks in total, all under the
-global blocked_lock_lock.
+Affected Location:
+- Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
+- File: `fs/fserror.c:39`
 
-This is what happens when the threads of one process wait for a POSIX
-lock held by another process, since locks of the same owner do not
-conflict, and when readers wait for a writer to give up its lock, no
-matter who owns the read requests.
+```c
+			       refcount_read(&sb->s_pending_errors) < 1);
+}
 
-Keep a summary of each blocked list in the lock that owns it, in two
-bits of a new ->flc_blocked_flags field: whether a write lock was
-requested and whether requests of different owners were queued. Both
-are only ever set and are cleared when the list becomes empty, so they
-are cheap to maintain and can only be stale in a way that causes a walk
-that was not needed. A new waiter that asks for a read lock while no
-write lock was requested, or that owns every request on the list,
-cannot conflict with anything on it and is appended without a walk.
+static inline void fserror_pending_dec(struct super_block *sb)
+{
+	if (refcount_dec_and_test(&sb->s_pending_errors))
+		wake_up_var(&sb->s_pending_errors);
+}
 
-A waiter that may conflict is queued exactly as before, so the
-resulting queue is the same in every case. Chains of conflicting
-requests, where each list holds a single entry, gain nothing from this.
+static inline void fserror_free_event(struct fserror_event *event)
+{
+	fserror_pending_dec(event->sb);
+	mempool_free(event, &fserror_events_pool);
+```
 
-Measured in a QEMU TCG guest, so only the comparison within a column
-is meaningful. N threads of one process block in F_SETLKW on a range
-locked by another process; the table gives the time from the first
-pthread_create() until all of them sleep on the lock (two runs, median
-of 3 repetitions each, averaged):
+Analysis:
+Store-Load missed-wakeup defect in `fs/fserror.c:39` (`refcount_dec_and_test()` directly before `wake_up_var()`).
 
-			before		after		pipe instead of the lock
-	N =  6400		 1.44 s		 1.27 s		 1.22 s
-	N = 12800		 4.41 s		 2.65 s		 2.74 s
-	N = 25600		15.7 s		 5.18 s		 4.79 s
+Verification:
+`herd7 7.58` litmus verification: AArch64 release-only clear before `waitqueue_active()` load yields `Sometimes 1 3` (`0:X2=0 /\ 1:X2=0`, missed wakeup), fixed to `Never 0 3` with `DMB ISH`; RISC-V yields `Sometimes 1 3` without `fence rw,rw` and `Never 0 3` with `fence rw,rw`.
 
-system time:
-
-	N =  6400		 3.17 s		 2.23 s		 2.18 s
-	N = 12800		 9.04 s		 4.92 s		 4.77 s
-	N = 25600		30.5 s		 9.72 s		 8.44 s
-
-The last column is the same program with the threads blocking in
-read() on a pipe instead of on the lock: with the patch, queueing on
-the lock costs about as much as blocking on a pipe.
-
-Tested with a program that queues POSIX, OFD and flock requests from
-threads and processes behind a held lock, checking the order of the
-grants, that no two conflicting locks are ever held, and that nothing
-is left waiting. The queue built for a fixed insertion order is
-identical before and after the patch.
-
-Signed-off-by: Zhuangzhuang Wang <2509741240@qq.com>
+Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
 ---
- fs/locks.c               | 99 ++++++++++++++++++++++++++++++++++++++++++++++++
- include/linux/filelock.h |  9 +++++
- 2 files changed, 108 insertions(+)
-
-diff --git a/fs/locks.c b/fs/locks.c
-index 6e4ff7fce..f5b634c6d 100644
---- a/fs/locks.c
-+++ b/fs/locks.c
-@@ -465,6 +465,9 @@ static void locks_move_blocks(struct file_lock *new, struct file_lock *fl)
- 	list_for_each_entry(f, &new->c.flc_blocked_requests,
- 			    c.flc_blocked_member)
- 		f->c.flc_blocker = &new->c;
-+	/* The summary of the list moves along with it. */
-+	new->c.flc_blocked_flags = fl->c.flc_blocked_flags;
-+	fl->c.flc_blocked_flags = 0;
- 	spin_unlock(&blocked_lock_lock);
- }
+diff --git a/fs/fserror.c b/fs/fserror.c
+--- a/fs/fserror.c
++++ b/fs/fserror.c
+@@ -35,8 +35,10 @@
  
-@@ -752,8 +755,12 @@ static void locks_delete_global_blocked(struct file_lock_core *waiter)
-  */
- static void __locks_unlink_block(struct file_lock_core *waiter)
+ static inline void fserror_pending_dec(struct super_block *sb)
  {
-+	struct file_lock_core *blocker = waiter->flc_blocker;
-+
- 	locks_delete_global_blocked(waiter);
- 	list_del_init(&waiter->flc_blocked_member);
-+	if (blocker && list_empty(&blocker->flc_blocked_requests))
-+		blocker->flc_blocked_flags = 0;
+-	if (refcount_dec_and_test(&sb->s_pending_errors))
++	if (refcount_dec_and_test(&sb->s_pending_errors)) {
++		smp_mb();
+ 		wake_up_var(&sb->s_pending_errors);
++	}
  }
  
- static void __locks_wake_up_blocks(struct file_lock_core *blocker)
-@@ -838,6 +845,87 @@ int locks_delete_block(struct file_lock *waiter)
- }
- EXPORT_SYMBOL(locks_delete_block);
- 
-+/*
-+ * ->flc_blocked_flags summarises the requests on ->flc_blocked_requests while
-+ * that list is not empty:
-+ *
-+ *   FLC_BLOCKED_WRITER  a request for a write lock was queued
-+ *   FLC_BLOCKED_MIXED   requests with more than one owner were queued
-+ *
-+ * The flags are only ever set, and are cleared when the list becomes empty, so
-+ * they may describe requests that are gone again. They are protected by
-+ * blocked_lock_lock.
-+ */
-+
-+/*
-+ * Whether a conflict between @flc1 and @flc2 is ruled out because they have the
-+ * same owner: POSIX and OFD locks with the same ->flc_owner never conflict,
-+ * and so flock locks on the same file. This does not apply to leases.
-+ */
-+static bool locks_same_owner(struct file_lock_core *flc1,
-+			     struct file_lock_core *flc2)
-+{
-+	if (flc1->flc_flags & FL_FLOCK)
-+		return flc1->flc_file == flc2->flc_file;
-+	if (flc1->flc_flags & (FL_POSIX | FL_OFDLCK))
-+		return flc1->flc_owner == flc2->flc_owner;
-+	return false;
-+}
-+
-+/*
-+ * Whether @waiter may conflict with a request on the non-empty
-+ * ->flc_blocked_requests list of @blocker. False is exact, true only means
-+ * that the list has to be walked.
-+ *
-+ * Must be called with blocked_lock_lock held.
-+ */
-+static bool locks_may_be_blocked(struct file_lock_core *blocker,
-+				 struct file_lock_core *waiter)
-+{
-+	struct file_lock_core *flc;
-+	unsigned char flags = blocker->flc_blocked_flags;
-+
-+	lockdep_assert_held(&blocked_lock_lock);
-+
-+	/* Two read locks never conflict. */
-+	if (waiter->flc_type != F_WRLCK && !(flags & FLC_BLOCKED_WRITER))
-+		return false;
-+
-+	if (flags & FLC_BLOCKED_MIXED)
-+		return true;
-+
-+	/* Every request on the list has the owner of the first one. */
-+	flc = list_first_entry(&blocker->flc_blocked_requests,
-+			       struct file_lock_core, flc_blocked_member);
-+	return !locks_same_owner(flc, waiter);
-+}
-+
-+/*
-+ * Record @waiter, which was just added to the ->flc_blocked_requests list of
-+ * @blocker, in the summary of that list.
-+ *
-+ * Must be called with blocked_lock_lock held.
-+ */
-+static void locks_note_blocked(struct file_lock_core *blocker,
-+			       struct file_lock_core *waiter)
-+{
-+	struct file_lock_core *flc;
-+
-+	lockdep_assert_held(&blocked_lock_lock);
-+
-+	if (waiter->flc_type == F_WRLCK)
-+		blocker->flc_blocked_flags |= FLC_BLOCKED_WRITER;
-+
-+	if (blocker->flc_blocked_flags & FLC_BLOCKED_MIXED)
-+		return;
-+
-+	/* @waiter is the only request on the list: start the summary anew. */
-+	flc = list_first_entry(&blocker->flc_blocked_requests,
-+			       struct file_lock_core, flc_blocked_member);
-+	if (flc != waiter && !locks_same_owner(flc, waiter))
-+		blocker->flc_blocked_flags |= FLC_BLOCKED_MIXED;
-+}
-+
- /* Insert waiter into blocker's block list.
-  * We use a circular list so that processes can be easily woken up in
-  * the order they blocked. The documentation doesn't require this but
-@@ -862,14 +950,25 @@ static void __locks_insert_block(struct file_lock_core *blocker,
- 
- 	BUG_ON(!list_empty(&waiter->flc_blocked_member));
- new_blocker:
-+	/*
-+	 * Requests that don't conflict with each other all end up on the same
-+	 * list, so walking it for each of them is quadratic once many of them
-+	 * queue up behind the same lock. Walk it only when the new waiter may
-+	 * conflict with something on it.
-+	 */
-+	if (list_empty(&blocker->flc_blocked_requests) ||
-+	    !locks_may_be_blocked(blocker, waiter))
-+		goto add;
- 	list_for_each_entry(flc, &blocker->flc_blocked_requests, flc_blocked_member)
- 		if (conflict(flc, waiter)) {
- 			blocker =  flc;
- 			goto new_blocker;
- 		}
-+add:
- 	waiter->flc_blocker = blocker;
- 	list_add_tail(&waiter->flc_blocked_member,
- 		      &blocker->flc_blocked_requests);
-+	locks_note_blocked(blocker, waiter);
- 
- 	if ((blocker->flc_flags & (FL_POSIX|FL_OFDLCK)) == FL_POSIX)
- 		locks_insert_global_blocked(waiter);
-diff --git a/include/linux/filelock.h b/include/linux/filelock.h
-index e909db319..ffac9846d 100644
---- a/include/linux/filelock.h
-+++ b/include/linux/filelock.h
-@@ -23,6 +23,14 @@
- 
- #define FL_CLOSE_POSIX (FL_POSIX | FL_CLOSE)
- 
-+/*
-+ * Flags for file_lock_core::flc_blocked_flags, a summary of the requests on
-+ * ->flc_blocked_requests that lets locks.c skip walking that list when a new
-+ * waiter cannot conflict with any of them.
-+ */
-+#define FLC_BLOCKED_WRITER	BIT(0)	/* a write lock was requested */
-+#define FLC_BLOCKED_MIXED	BIT(1)	/* requests of several owners */
-+
- /*
-  * Special return value from posix_lock_file() and vfs_lock_file() for
-  * asynchronous locking.
-@@ -117,6 +125,7 @@ struct file_lock_core {
- 	fl_owner_t flc_owner;
- 	unsigned int flc_flags;
- 	unsigned char flc_type;
-+	unsigned char flc_blocked_flags;	/* FLC_BLOCKED_* */
- 	pid_t flc_pid;
- 	int flc_link_cpu;		/* what cpu's list is this on? */
- 	wait_queue_head_t flc_wait;
-
----
-base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
-change-id: 20261220-lockq-81b136fefaec
-
-Best regards,
---  
-Zhuangzhuang Wang <2509741240@qq.com>
-
+ static inline void fserror_free_event(struct fserror_event *event)
 
