@@ -1,47 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857515;
-	b=i6yuOeBHvglVAH0FFUPXEDWY3v8tNtVPNPttAaltUBaFbrPlIEjM0ONjqYEl1vMbN7Tg
-	 sRWn+z9YyWjBnoTo0rl5CWJlo7o0KTZUHjtHGH9uWIXoXVrvjOE5SO3JJGj01s4XkaN8H
-	 CfXx8OOeXgmwDR7/dr+wzk78p4/Pq15xkV1RRwZSR8y3Vxa827Nv3Sh2ltGVmkJWIRbRl
-	 CDZwDFRU16lJzqvQLcZGhBTBS4OhT5mnTSAl+64yI75IVPT/X4HpDyTL8OeqxOZemqSqv
-	 UUCMHiN3BYnD4Q+0PRoUJkCZ7W1cL2PAQp6l9LZNEIXyw6SSjcjMI0wjF/XZ9t893OA==
+	t=1797861353;
+	b=IYba4hc1RunFy/RoVosbWUMCM5NQDVAtJvBqDqlOmLgxSrZjeF1lwG/BVh2jggprEzwE
+	 7QtZKRIrXfA9/pTozEeKyxRY0EkjjueP0ioIhTnG0e/Xz7ZQ/F1iC8szP24whbVQG1LYI
+	 OJOgiBiBOwJKOq45HCnPbI1w6Pm2Wn+W5+ZPsabgy12X1GjdUWP1slk6V2/2KzX+C3mMg
+	 hJvcmpsbE3xeLVTEL3lPcYWHE5uOdcU9miTjaC+CleBJqj2otVzIRCA//+mn38jkI+QL4
+	 aku1rC/I7A+zUhepT1pKYvfVsJs8Nd5pcgC6T7xqeUaDsbAJ5ea1nGEH4crEik9i48w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857515;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=EGGU3tKCR+qiKVcnzfXtDmrnUf0JWkhjBisrvFnDeO8=;
-	b=MStM70LIfTiY6QhofX96FeWvPTkLNYd9KgTn5cm8PFEUdIc+x5Hlg3ORzJ7rPgkL/B1v
-	 BYlGlBcLJsGEY+nPD5CkqIgHROYQcR3cgr1ybJjsbrzPxsFtkP3g9/j9d3MGy04mXGO49
-	 PKmEbO6vHWnS3QRAUpl2MQmI4ug+IdhNoNiWUmD8Wqi2/nwe54Bw7SiJqvTRsc6TfApho
-	 rIZIFVhZCLRh2BHeIwBELyTkW38NDxiasJoyESjjGkP/Y4yqRzjxzuiR/y0hJEP6hSTOT
-	 p59HvzoV6D1N5UTqfIlxMh7a8l5w4vRexyQ+ODKkcYvr++B2hafaXCbnXx2RrE7b6UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861353;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=EVeFnqWv6IDq9wcTuNjAJbFVmQOOc22yfCRcHr6P25U=;
+	b=tINqlaYuQxYlSY4J70oFTzVzx1rUMBzjvsR1RkxZGWkD3yZIE8YND2IX46+CGcMJeBYT
+	 uBMceiP9s1y/5vNNNuy6hsIopiIzU0DggRckQB0kZdtYh2ns2953sZjKuYgrGFbDU3I+y
+	 zJmJfNYG/7akNIsXzLwOh0h6YwQIn4gEZ3wkqbuXTjy95pUXTXo5MqTmDPp3r3BJFZTSV
+	 OtWvnN5V2qZ0XSuyvLExLgihJQi3upvaLItCA7fGg8t0/CCIUb9ZV6jugn/xPC3hL1k4F
+	 wYAA/Tai0og44w6PdpAp09Q5we8BObDbqtBsXGQ/FPKDEYJhel9E0JRpQHEVzJFWwRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.94.104
-Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ad0ftGN2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A290606A31A;
-	Mon, 21 Dec 2026 12:51:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A290606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jtJ5n0S2mz1rqc1;
-	Mon, 21 Dec 2026 20:50:53 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 4CA5C4056B;
-	Mon, 21 Dec 2026 20:51:43 +0800 (CST)
-Received: from [10.174.179.19] (unknown [10.174.179.19])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgC3npXdIClrTDPPBw--.35109S3;
-	Mon, 21 Dec 2026 20:51:43 +0800 (CST)
-Message-ID: <f1dc9688-c01a-415f-99c1-60b2c2429d44@huaweicloud.com>
-Date: Mon, 21 Dec 2026 20:51:41 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49909606A333
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 13:55:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ad0ftGN2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 661301F000DB;
+	Mon, 21 Dec 2026 13:55:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797861352;
+	bh=EVeFnqWv6IDq9wcTuNjAJbFVmQOOc22yfCRcHr6P25U=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=Ad0ftGN2S/0eygwBkzKkBJWXiX0bEyaYGa3y6iLn0y7daFCfpZ/MLLzY/C0uxQuJG
+	 d0NqjgjWGLE0E3Ufi/hJk8Hn0x1zwUMBcHFo227EBMU22Uw40J5D16KllpXpxCrE0v
+	 DQ+Rg8HTSf7t3Rutv6uq35+WwxtZlIlwiHNKX6rr0l8FnEOrlDWR/+WFBri81HaL6W
+	 lr8uj7Vcw8I/uvTPSEDUpkx+YvEusrXzQlEcX4H/Zekzd2tlXucTXMnru2gMboJSrQ
+	 jCp8Gl5jQSy7fhrP6FQFwsbeDnHf2gZnfSRCvkqrttAQFfEmIl234Lu8UpvWO/P1NM
+	 c67iFIkhgLuLg==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id AF3FFF40066;
+	Mon, 21 Dec 2026 08:55:51 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Mon, 21 Dec 2026 08:55:51 -0500
+X-ME-Sender: <xms:5y8pa22WLI8geIDfG1OCbLI3GxWBXM53mG0DkZxSqAbTPmXJcyG_rA>
+    <xme:5y8paz7OLBNxJeNFZz3gYQssC8v7X9fDkWNR0qMKrbluXh3bwmz4STLk9ZykwxIuW
+    nBFip-VfklzidXr3N9Bv_nljchrl-4Dge8AOy3fIHNDpcMwMg5We8-w>
+X-ME-Proxy-Cause: dmFkZTGgCcT3xxL+UFTMgSUJiZ+fKAxbiWi5jYbmsO74LUOTn5Pno4ZYFCg7SXyFO92dXN
+    HGOg8vdqUa0lKrfnxB0V6RjiGql4Rl489eRAyAOQvqIjSL065xOTDeNqb6QrYBayTMs90a
+    iSO8aDudtNd3Zc3iKeux4Zo94un/ScGIzPHHP25G67XvAPPiGOjI5aYp52TCsGWS/fCIs2
+    6IK8X/blF8O5oW+KFMv7XVhL58qKT8APx+lG1p+rscmwIpqtv3lxg/NQehVR9r0LqIb+VN
+    L6l/4cJXP4uQeY8wS5yZNxiPJkhNarYBKBkcchO2udOKRaHXrkKeZxLVxPNdrbG3HKwYNN
+    dEZbWDZtMMzwGV2ZhHqTdWXiIhhGqyJ9ibIcJJqxNccRdtMOIcp82u1Muex/n77uhK+OQV
+    mz2ThXjEsW2p/hoU5DOIQMSZAMzaWoWP5Hy04mWXQIfYcJ25LIgnohpfcavtVFUOgpja1y
+    GKNZbHRFy2J6eYNAnRrRXaJzZ2u1u9L8DYlePhT0uKELq1FiEfcZQH4EZWf6QDcJS0qK30
+    Hnc4gf0yb8BpsduWW6wuLMWbJnfzu7FpovX1V8sl46SrDnECN8TkuxkmyXOsOQv9IkA3BF
+    u1SkGpicku5mb16tyygFiL8ZB3sYEOxdzxNM/3bQEaoRG3v5v2bmSIIpGkFw
+X-ME-Proxy: <xmx:5y8pa5dwpf-Lf8_jeEDXnx4czKYSwUYwRL78QPdv5gZ-GSP0h-_pqQ>
+    <xmx:5y8pa_JQwz29wdmPyAtBQrmG1JlrQyvZoP6EZM0Nyr6-7q7d_xEAyQ>
+    <xmx:5y8pa5vsoFebajo367qh--55AxpEDN3FfU9uaRD9AfC9RkMdupjHBw>
+    <xmx:5y8pa5Zd34Gql1adCoCafRU2TirFcexBuFBK2Q3OVVk56vFFR2LWvA>
+    <xmx:5y8pax3vZgZT_2X2cb-gp7bzWA9sj_cBQdIZtkL8KogqcBpDRGuevM3G>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 797B6780075; Mon, 21 Dec 2026 08:55:51 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -51,117 +77,43 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] ext4: use AS_RELEASE_ALWAYS for the iomap buffered
- path
-To: Andreas Gruenbacher <agruenba@redhat.com>,
- Christoph Hellwig <hch@infradead.org>
-Cc: linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, tytso@mit.edu,
- adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, jack@suse.cz,
- ojaswin@linux.ibm.com, ritesh.list@gmail.com, brauner@kernel.org,
- yi.zhang@huawei.com, yizhang089@gmail.com, chengzhihao1@huawei.com,
- yangerkun@huawei.com, yukuai@fnnas.com
-References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
- <20261216103911.3301249-3-yi.zhang@huaweicloud.com>
- <ayjMBh8kQxruweoW@infradead.org>
- <CAHc6FU5tRze4srinrTqqqQM1426ae7Dk5n91g7G6LB-mdt=5UA@mail.gmail.com>
-Content-Language: en-US
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-In-Reply-To: <CAHc6FU5tRze4srinrTqqqQM1426ae7Dk5n91g7G6LB-mdt=5UA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
+X-ThreadId: AtPiKpnLDvzk
+Date: Mon, 21 Dec 2026 08:55:31 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Showta Ishizaki" <zakinko@snowrabbit.org>, linux-nfs@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, "Jeff Layton" <jlayton@kernel.org>,
+ NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
+ "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
+ "Christian Brauner" <brauner@kernel.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
+ "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>,
+ "Andreas Gruenbacher" <agruenba@redhat.com>,
+ "J. Bruce Fields" <bfields@fieldses.org>, "Christoph Hellwig" <hch@lst.de>,
+ "Mike Snitzer" <snitzer@kernel.org>
+Message-Id: <d3ad0ac5-5666-4475-9a4c-c5a04ef0e6f9@app.fastmail.com>
+In-Reply-To: <20261221112732.23296-1-zakinko@snowrabbit.org>
+References: <20261221112732.23296-1-zakinko@snowrabbit.org>
+Subject: Re: [RFC PATCH v2 0/3] NFSv4 ACLs between filesystems and nfsd
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:cCh0CgC3npXdIClrTDPPBw--.35109S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxCF4kJrykArykWw1UJw4Utwb_yoW5AF47pF
-	WUK3yYgrWkJa1a9rn7Aw4xX3WFkr1jqF45Aasag3yfAFn8Gry2gF18K3ZIkFZxJr1kJw40
-	va10gFy3Wa4YvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvjb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I
-	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
-	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
-	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AF
-	wI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
-	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5
-	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I
-	0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWU
-	JVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUIa
-	0PDUUUU
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
-
-On 12/21/2026 4:00 PM, Andreas Gruenbacher wrote:
-> On Mon, 21 Dec 2026 at 07:49, Christoph Hellwig <hch@infradead.org> wrote:
->> On Wed, Dec 16, 2026 at 06:39:10PM +0800, Zhang Yi wrote:
->>> From: Zhang Yi <yi.zhang@huawei.com>
->>>
->>> iomap can now materialize the ifs when partially invalidating a dirty
->>> folio, but a folio without private data is skipped by
->>> truncate_inode_partial_folio() before ->invalidate_folio() is called.
->>>
->>> Set AS_RELEASE_ALWAYS on mappings that use the iomap buffered I/O path
->>> so that iomap_invalidate_folio() is invoked and can clear the invalidated
->>> range. Clear the flag in ext4_disable_buffered_iomap() when the inode
->>> leaves the iomap path.
-> 
-> gfs2 will need pretty much the same change.
-> 
->> Should we do this for all iomap users and have a clearly documented
->> helper for that?
-> 
-> I guess xfs doesn't really need this, so it may not want to pay the
-> extra overhead.
-> 
-> A helper would be nice; it would allow us to document this corner case
-> in one place.
-
-Yeah, providing a helper from iomap to set and clear AS_RELEASE_ALWAYS
-would be more appropriate. But I'm just having a bit of trouble naming
-the helper. What about just adding an interface like the following?
-
-/*
- * Filesystems using the iomap buffered I/O path with multi-block
- * folios and that should support partial folio invalidates should
- * call this, so that a dirty folio without an attached
- * iomap_folio_state (folio->private) still gets
- * iomap_invalidate_folio() called during partial invalidation.
- * It will allocate iomap_folio_state and clear the dirty bits in
- * the invalidating range.
- */
-void iomap_mapping_set_release_always(struct inode *inode)
-{
-	mapping_set_release_always(inode->i_mapping);
-}
-EXPORT_SYMBOL_GPL(iomap_mapping_set_release_always);
-
-void iomap_mapping_clear_release_always(struct inode *inode)
-{
-	mapping_clear_release_always(inode->i_mapping);
-}
-EXPORT_SYMBOL_GPL(iomap_mapping_clear_release_always);
-
-> 
->> (or even better do it implicitly, but I can't think of a good place for that)
-> 
-> I don't see how, and without implicit clearing, we would be left with
-> some awkward code.
-> 
->>> dirty and calls ifs_free() otherwise. One side effect is that a dirty
->>> folio without an ifs can therefore no longer be split, though this is
->>> also consistent with the traditional buffer_head path, so it should not
->>> be much of a problem.
->>
->> This is a bit annoying.  Where in the MM is this encoded?  Can we come
->> up with a way to not prevent this?
-> 
-The main reason is that MM does not know how to split a folio with
-private data, so it can only call a_ops->release_folio() before
-splitting to release the private data. But for a dirty folio, ifs cannot
-be released directly, so it can only give up splitting with EBUSY.
-AFAIU, supporting splitting may require iomap and mm to work together to
-add some interfaces that support splitting folio->private (ifs).
-
-Thanks,
-Yi.
 
 
+
+On Mon, Dec 21, 2026, at 6:27 AM, Showta Ishizaki wrote:
+> This version fixes what sashiko found in v1. The question Chuck raised
+> is still open: Mike Snitzer's series did something similar in February,
+> and Christoph NAK'd it. I replied on the v1 thread with how this series
+> differs, and I would still be glad to hear whether it is the wrong
+> direction.
+
+IIUC Christoph's objection was not about the code. It was that the
+kernel shouldn't be in the business of handling NFSv4 ACLs at all.
+
+So that needs to be resolved before we can consider any kind of
+NFSv4 ACL support outside of the in-kernel NFS client and server.
+Nothing in this series addresses that issue, AFAICT.
+
+
+-- 
+Chuck Lever
