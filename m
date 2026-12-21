@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874636;
-	b=rRs5wr6f9BF5d9XinLwDv+6OOPmhju9Duwg2HvyU0oaZONwmWibzSk/683d/Y6CiWxu5
-	 cZKF7HdWe8itWyh+EcNmzWIF/j5Stx7yDQXfkLVpgxVyO4GkKejeYWprSFJYxSv4vYgO5
-	 mET8KBodKUUuHpmQ03zHD/ay33kGLRGlvXa4q32nnaw+dizEN+BfVXpMJhMxaRz96PquA
-	 CPe/dYdSP+dLAwcDlDe8LmZ7GG/JskcYNm7rF45h4OtRggrEotj26BLNbJLyX5reQrAjv
-	 PBn780i/4sChG+kh87C8b0UarWYMUKSuyG4bYRfOT/U0rydIH/wHZvCpBHFAChct50A==
+	t=1797874698;
+	b=xuWguB1wkMND6ewhePNyVaaeB0S5gOcY1vRfacBDuwZBp9Mv661Z0onEtsYDkPXIhZVp
+	 fh0Alh2QkCaxHjgFky/4XHeSc7boFPGcLolHrf2QWCSu9DPXKCQa3tCLay+gb+hNW5LRi
+	 1hzxOLDD1I918STfG2UZnBIJx+yog7ovWaJpEG+PmhGym2f/3n6NZNp9eBLTgHp4ygit8
+	 26oPMs3CO2/KhMSHGfM9X22QaCUe6fW59CdUzaS+zrzmJymQKpgxO7kW4gtLvg87/jYg6
+	 f0nNaY0CiOw8QXLRMACQI/ByVSF2/j0/ii01UiYD7geBUtSdwvj1hwMsy5+94BBXlzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874698;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ek7AlKpUroxzfsYdSx6ep4h7yAB+DebYjYU7lGn9mHo=;
-	b=vU0N3pQMiBsu/Pm0uUtKzxIiOLN5/ZP+/y/Q2Hlluf4exu5Qzx9dd8PVShwnhaJoAsl6
-	 Pvrp0Kq1iAOMdLytETPon4WdEjgzpaz8OZS+/11KgYoHTG/s23G81DjYQu0NNHx5UZcVr
-	 go0FhOAX9KbzF8DVNOM9zLZv8SnBDIDrp7OdaiGS42JKkc9UP1MRbLmA/n/TFY/LAlj54
-	 urzEEHu+hMpVvhZJW5y8G657FJnTiG1r6s1gNMbYrnZNB0SxuzIkOCCphHqUPR5K7cpqD
-	 eJHR4hTrOJYHqKaZ8XS5XngrTYQA59oDtvFDZ4sdw9TBATIjYnsgfhz55JrfoApmxaw==
+	bh=BYr2foK4KchlEDXA/fb2f+ahhayzDZe3gD944HFCh/k=;
+	b=2G9EIk55tBRvA+v+tNVHZej6oE4z2v4MavAB2WrvyaJXAZtjjwMR92geOP9r0rv6Frt4
+	 t7oWHQ8IhbT6zXYkJ8BFX7Kagpx51V4s8KDqn1trUEjfZT65oJf9Bb9Bkf/R4vVqie6vG
+	 LT+kNxVwfUoJ3JGR6at4t6fa+kZt6B4XzgGGLA7bM0+fz1Bdw+fONG9KMfNla3MKzONIT
+	 33yuosz1E/hiVod5oy6aYsASgCvg340cglblImrjqdEF12yJHPyppxS3oc+5flVTWwPh4
+	 ziK3ZlHgI2o7QIagpgECisbqD7EYaJllMnJ+hGNQ30cW0x1kgIlkgR5eC5j/zsluYtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AB5TeVpp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nU9XaitD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31F060B13B7;
-	Mon, 21 Dec 2026 17:37:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD9BF613D2EA;
+	Mon, 21 Dec 2026 17:38:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AB5TeVpp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937FD1F000D9;
-	Mon, 21 Dec 2026 17:37:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nU9XaitD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E020F1F000DA;
+	Mon, 21 Dec 2026 17:38:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874636;
-	bh=ek7AlKpUroxzfsYdSx6ep4h7yAB+DebYjYU7lGn9mHo=;
+	s=k20260515; t=1797874698;
+	bh=BYr2foK4KchlEDXA/fb2f+ahhayzDZe3gD944HFCh/k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AB5TeVppmeDOVf3VsAzJnnMUzYtVs0P6XF9Q6q618Xia7QaC+oHWJ3bMR0O33tyNi
-	 gje+4yOG6C9E6HEkUhfsN+kScFMePhJN3k9w0TU6NwML8UynAQFwDiKImOZFh3BGva
-	 hkxcWqASXnJpnb0mnX+nZsTWjUqRVx5I8VYvvyZbbznZOv7xkV4qU7JeMj52Eukf3w
-	 +gM5lx5jO8eVLO4KSpSZEm55cD4w2DwkFu3ycXDxnEqd8zkVjM2UOaTnP6fY/rCj0y
-	 4jBrWt7jRDbzMyvUUWTJPuFBzYv+PE6ISIV7zeM0CVCx/9pnc53B6CrkKRE1UrSTiZ
-	 eubNls3sJcmaA==
+	b=nU9XaitD1dV18EjEIF1lGm9UKWB7scOXYLneYjo4vXkYSPG+r534E3NJ+JLeLKRdw
+	 2twJRGbXQAFZ3Poi0aWIbhehNnZWeQa1jOPlFeLBiOuPQz3vzXBnTS2pOdviuSxGlb
+	 siFNOVg6bmnM+2be54eCUuY33GIX4moiALDIJDFnvsulCd+6iPQSIZQTd1jwr4CpJe
+	 XgBmx6ySePnePn0EYxpzrpDTnG9w7dZi3FLsRUnY9ahsVog53GYkO4s8paA1v4c7dN
+	 Eqo10P4kDONROH+uZ0dA1tqdLyoM8wKJyBLInqdsR8ZEoMfzivqdnwNa+KDNXnG9m8
+	 AaYTsUhy89WNQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Farhad Alemi <farhad.alemi@berkeley.edu>,
-	David Sterba <dsterba@suse.com>,
+Cc: Tarun Khandelwal <tarun@supabase.io>,
+	Miklos Szeredi <mszeredi@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
+	miklos@szeredi.hu,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] affs: split hash-lock subclass and reject self-referencing dir entry
-Date: Mon, 21 Dec 2026 12:01:32 -0500
-Message-ID: <20261221171316.1184659-777-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] fuse: propagate SB_POSIXACL to submounts
+Date: Mon, 21 Dec 2026 12:02:07 -0500
+Message-ID: <20261221171316.1184659-812-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,390 +70,236 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Farhad Alemi <farhad.alemi@berkeley.edu>
+From: Tarun Khandelwal <tarun@supabase.io>
 
-[ Upstream commit 194164a843397a4584c5fa682f9f3e5b2740132c ]
+[ Upstream commit ee8f6dfccba121900a00122e7c314352db4bcbb3 ]
 
-affs_remove_header() acquires i_hash_lock on the parent directory at the
-top of the function and again on the child inode inside the ST_USERDIR
-arm, both via affs_lock_dir() which uses SINGLE_DEPTH_NESTING. Lockdep
-sees two acquisitions of the same lock class in the same task at the
-same subclass and warns:
+fuse_fill_super_common() always sets SB_POSIXACL on the superblock, but
+fuse_fill_super_submount() never does. Submount superblocks are created
+from an fs_context with no sb_flags, so the superblock of an automounted
+FUSE_ATTR_SUBMOUNT directory (e.g. a virtiofs export containing another
+host mount) lacks SB_POSIXACL, even though it shares the fuse_conn, and
+thus fc->posix_acl, with its parent.
 
-  WARNING: possible recursive locking detected
-  syz.2.17/3573 is trying to acquire lock:
-  ffff888123db0778 (&ei->i_ext_lock/1){+.+.}-{4:4}, at: affs_lock_dir
+Since IS_POSIXACL() is false on such a submount, the VFS:
 
-affs_remove_header+0x72f fs/affs/amigaffs.c:296
-  but task is already holding lock:
-  ffff888123db0100 (&ei->i_ext_lock/1){+.+.}-{4:4}, at: affs_lock_dir
+ - fails setting POSIX ACLs with -EOPNOTSUPP and hides existing ACLs,
+   without sending any request to the server;
+ - applies the umask itself on create, so default ACLs on the server are
+   not honoured for new files;
+ - skips ACL checks in acl_permission_check(), so with
+   default_permissions (implied by FUSE_POSIX_ACL) access is decided by
+   the mode bits alone and restrictive ACL entries are not enforced.
 
-affs_remove_header+0x261 fs/affs/amigaffs.c:289
-  Call Trace:
-   affs_lock_dir fs/affs/affs.h:311 [inline]
-   affs_remove_header+0x72f/0x1ab0 fs/affs/amigaffs.c:296
-   vfs_rmdir+0x20b/0x6a0 fs/namei.c:4446
-   do_rmdir+0x2ed/0x3c0 fs/namei.c:4524
-   __x64_sys_unlinkat+0xf4/0x140 fs/namei.c:4692
+Copy SB_POSIXACL from the parent superblock, as is already done for the
+other superblock fields inherited from it. It cannot be set in
+fuse_sb_defaults(), because fuse_fill_super_common() checks whether the
+flag was passed at mount time to decide fc->dont_mask before setting it.
 
-With panic_on_warn this terminates the kernel. The two lock instances in
-the report are distinct inodes (db0778 vs db0100), so what lockdep is
-reporting is two acquisitions of the same lock class at the same
-subclass -- a missing subclass distinction in the annotation. Trigger
-requires the ability to mount a crafted image (CAP_SYS_ADMIN or
-equivalent) and is reproduced by rmdir() of a subdirectory under a
-crafted AFFS image.
+Reproducer, with virtiofsd 1.10.0 started with --posix-acl and an export
+containing a nested mount:
 
-The same locking pattern is also vulnerable to a strict self-deadlock
-on a crafted image whose on-disk hash table contains an entry with i_ino
-equal to its containing directory's own block number: affs_iget() would
-return the same in-memory inode for both d_inode(dentry) and
-d_inode(dentry->d_parent), and the two affs_lock_dir() calls would take
-the same mutex twice. No lockdep distinction would prevent this since
-the same lock instance is acquired twice.
+  host# mount -t tmpfs none /srv/share
+  host# mkdir /srv/share/child
+  host# mount -t tmpfs none /srv/share/child
+  host# touch /srv/share/rootfile /srv/share/child/childfile
+  guest# mount -t virtiofs <tag> /mnt
+  guest# setfacl -m u:12345:rw /mnt/rootfile           # works
+  guest# setfacl -m u:12345:rw /mnt/child/childfile
+  setfacl: /mnt/child/childfile: Operation not supported
 
-Address both by:
+With this patch the second setfacl succeeds, ACLs set on the host are
+reported by getfacl on the submount, and default ACLs and ACL-based
+access checks behave the same as on the root mount. Tested on v7.3-rc5
+in a QEMU guest.
 
-  1. Adding affs_lock_subdir() that uses SINGLE_DEPTH_NESTING + 1, so
-     lockdep can prove the nested parent->child acquisition is safe.
-
-  2. Rejecting the case where the parsed child inode coincides with the
-     parent before taking the second lock, returning -EIO under the
-     existing done_unlock path so all previously-acquired locks are
-     released cleanly.
-
-Reported-by: Farhad Alemi <farhad.alemi@berkeley.edu>
-Closes: https://lore.kernel.org/lkml/CA+0ovCiA7huMwMxvWgC8km2P+gJwd-jax+ACo=EbGrJ6FVp55A@mail.gmail.com/
-Signed-off-by: Farhad Alemi <farhad.alemi@berkeley.edu>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Tarun Khandelwal <tarun@supabase.io>
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `194164a843397` to the checked-out **Linux v7.3.6** tree.
-Ordinary AFFS directory removal can produce a false recursive-locking
-report that **disables further lockdep checking system-wide**. The patch
-corrects the annotation at the affected call site, applies without
-adjustment, and passed focused build and behavior checks. The reported
-panic and proposed self-deadlock are unnecessary to justify the
-backport. [AFFS removal path](/home/sasha/linux-
-cve/fs/affs/amigaffs.c:288) · [Lockdep reporting
-path](/home/sasha/linux-cve/kernel/locking/lockdep.c:3054)
+I'd backport this to 7.3.y. It's a 1-line fix for a bug that has existed
+since v5.10, and it applies cleanly to this tree.
 
-### Phase 1 — Commit message
+**Tree:** v7.3.6 (`git describe HEAD`, Makefile 7.3.6). The upstream
+commit is `ee8f6dfccba12`, first in v7.4-rc1. `stable/linux-7.3.y` does
+not have it.
 
-- **1.1 Record:** `affs` is the subsystem. The verbs are “split” and
-  “reject.” The patch distinguishes parent and child hash-lock
-  acquisitions and rejects an identical parent and child inode before
-  the second acquisition.
-- **1.2 Record:** The complete trailers are `Reported-by: Farhad Alemi
-  <farhad.alemi@berkeley.edu>`, `Closes:` pointing to the linked report,
-  `Signed-off-by: Farhad Alemi <farhad.alemi@berkeley.edu>`, and
-  `Signed-off-by: David Sterba <dsterba@suse.com>`. Alemi is both
-  reporter and author. There are no `Fixes`, `Tested-by`, `Reviewed-by`,
-  `Acked-by`, `Link`, or stable `Cc` trailers. [Closes
-  report](https://lore.kernel.org/lkml/CA+0ovCiA7huMwMxvWgC8km2P+gJwd-
-  jax+ACo=EbGrJ6FVp55A@mail.gmail.com/)
-- **1.3 Record:** The trace shows two **different** mutex addresses
-  labeled `i_ext_lock/1` during directory removal. The author attributes
-  the warning to both acquisitions using the same subclass and
-  separately proposes a same-inode deadlock. The commit gives no
-  affected release range. The original report identifies `6.17.8-dirty`
-  as the observed kernel and explicitly says the same-inode case was not
-  separately reproduced. [Original bug
-  report](https://lists.openwall.net/linux-kernel/2026/05/26/1989)
-- **1.4 Record:** This is an explicit bug fix. Its important consequence
-  is easy to miss from the subject alone. Once lockdep prints this
-  diagnostic, it turns off lock debugging, so subsequent acquisitions
-  lose coverage. [Lockdep report](/home/sasha/linux-
-  cve/kernel/locking/lockdep.c:3054) · [Global debug
-  switch](/home/sasha/linux-cve/lib/debug_locks.c:39)
+## Phase 1: Commit message
+- **1.1 Record:** subsystem `fuse:`, verb "propagate". The intent is to
+  set SB_POSIXACL on FUSE submount superblocks the same way it is set on
+  the root superblock.
+- **1.2 Record:** the only tags are the author's SoB and Miklos
+  Szeredi's SoB (the fuse maintainer). There is no Fixes:, Reported-by:,
+  Tested-by:, Link: or Cc: stable tag.
+- **1.3 Record:** the bug is that automounted FUSE_ATTR_SUBMOUNT
+  superblocks (for example, virtiofs exporting a nested host mount)
+  never get SB_POSIXACL. As a result:
+  - setting POSIX ACLs fails with -EOPNOTSUPP, and existing ACLs are
+    hidden;
+  - the VFS applies the umask itself, so default ACLs on the server are
+    ignored;
+  - `acl_permission_check()` skips ACLs, so under `default_permissions`
+    restrictive ACL entries are not enforced.
 
-### Phase 2 — Diff
+  The message includes a reproducer with virtiofsd `--posix-acl`, tested
+on v7.3-rc5.
+- **1.4 Record:** this is an explicit bug fix with both a functional and
+  an access-control effect.
 
-- **2.1 Record:** `fs/affs/affs.h` adds 5 lines for
-  `affs_lock_subdir()`. `fs/affs/amigaffs.c` adds 5 and removes 1 in
-  `affs_remove_header()`. Total **+10/−1**, confined to AFFS.
-- **2.2 Record:** The header hunk adds a helper that takes the existing
-  hash mutex with subclass 2. The removal hunk uses it only for a
-  distinct `ST_USERDIR` child, with the parent already held at subclass
-  1. An identical inode takes the existing `done_unlock` path with
-  `-EIO` before the child lock or hash removal. That path releases the
-  parent hash lock, the inode link lock, and the buffer reference.
-  [Original function and cleanup](/home/sasha/linux-
-  cve/fs/affs/amigaffs.c:267) · [Submitted
-  patch](https://lkml.iu.edu/hypermail/linux/kernel/2605.3/04180.html)
-- **2.3 Record:** The verified bug is a lockdep annotation error.
-  `i_hash_lock` aliases `i_ext_lock`, which explains the name in the
-  trace. AFFS initializes that mutex at one common site for its inodes.
-  Taking two instances at subclass 1 therefore looks recursive to
-  lockdep. The equality check separately prevents an actual second
-  acquisition if the function receives the same inode twice. [Lock
-  alias](/home/sasha/linux-cve/fs/affs/affs.h:45) · [Mutex
-  initialization](/home/sasha/linux-cve/fs/affs/super.c:124)
-- **2.4 Record:** Regression risk is low. The distinct-inode path keeps
-  the same mutex, acquisition order, emptiness check, and unlock.
-  Without lock allocation debugging, `mutex_lock_nested()` maps to
-  `mutex_lock()`. The only new error return is confined to the
-  identical-inode case. [Mutex definitions](/home/sasha/linux-
-  cve/include/linux/mutex.h:183)
+## Phase 2: Diff
+- **2.1 Record:** `fs/fuse/inode.c`, +2 lines, in
+  `fuse_fill_super_submount()` only. Single-file surgical fix.
+- **2.2 Record:** before the patch, the submount sb_flags came from an
+  fs_context with `sb_flags=0`, so SB_POSIXACL was missing. After it,
+  `sb->s_flags |= parent_sb->s_flags & SB_POSIXACL`. This sits next to
+  the existing copies of `s_xattr`, `s_export_op`, `s_time_gran` and the
+  other fields taken from the parent.
+- **2.3 Record:** logic/correctness bug: a missing superblock flag. It
+  breaks the ACL API and bypasses ACL enforcement.
+- **2.4 Record:** the fix is obviously correct. The submount shares the
+  same `fuse_conn`, so `fc->posix_acl` and `fc->dont_mask` are identical
+  to the parent's. The submount simply ends up behaving like the root
+  mount. The commit message explains why the flag can't be set in
+  `fuse_sb_defaults()` instead (the `dont_mask` check in
+  `fuse_fill_super_common()`). Regression risk is minimal.
 
-### Phase 3 — Git history
+## Phase 3: Git history
+- **3.1 Record:** `git blame` shows the submount code comes from
+  `1866d779d5d2a` ("fuse: Allow fuse_fill_super_common() for submounts",
+  fuse-update-5.10). The root's SB_POSIXACL handling dates from 2009 and
+  2017.
+- **3.2 Record:** there is no Fixes: tag. `git log -S SB_POSIXACL
+  v5.9..HEAD -- fs/fuse/inode.c` finds nothing, so submounts never had
+  the flag. The bug has been present since v5.10 and exists in this
+  tree.
+- **3.3 Record:** standalone patch, not part of a series, no
+  prerequisites.
+- **3.4 Record:** this is the author's only fs/ commit. The fuse
+  maintainer applied it.
+- **3.5 Record:** no dependencies. `git apply --check` succeeds on
+  v7.3.6 at a -27 line offset.
 
-- **3.1 Record:** Blame traces both acquisition sites to
-  `1da177e4c3f41`, the initial Linux 2.6.12-rc2 Git import. Their
-  earlier origin is unknown. `6060c07d476e` converted the semaphores to
-  mutexes and introduced `SINGLE_DEPTH_NESTING` here. Ancestry checks
-  place that annotation in the v5.5 merge window and in local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target. Inspection of the blame-
-  identified conversion independently established the origin of the
-  annotation.
-- **3.3 Record:** The recent two-file history includes metadata-buffer
-  changes and VFS operation-signature changes. The candidate parent and
-  local `HEAD` have byte-identical versions of both affected files. No
-  intervening change needs to be carried over.
-- **3.4 Record:** Alemi also authored `168eb0ff8d8de`, which handles
-  hash-insertion failure in `fs/affs/inode.c`. That is a separate
-  change. The listed AFFS maintainer is David Sterba, who signed off
-  this patch. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:699)
-- **3.5 Record:** The patch references no prerequisite commit. The mutex
-  API, subclass constant, cleanup label, and buffer release already
-  exist locally. The other Alemi commit is outside local `HEAD`, and the
-  candidate applies and builds independently.
+## Phase 4: Mailing list
+- **4.1 Record:** `b4 dig` found a single v1 at
+  20260929094812.93374-1-tkhandelwal32@gmail.com. The sashiko review bot
+  found no issues. The author pinged on Oct 14 and called it "a
+  candidate for fixes". Miklos replied "Applied, thanks." There were no
+  objections or NAKs.
+- **4.2 Record:** sent to fuse-devel, linux-fsdevel and virtualization;
+  the maintainer applied it.
+- **4.3 Record:** there is no external bug report; the reproducer is in
+  the commit message.
+- **4.4 Record:** not part of a series.
+- **4.5 Record:** a lore search returned only a false positive (the
+  6.6.160 release diff, f2fs/shmem SB_POSIXACL lines). There has been no
+  stable discussion.
 
-### Phase 4 — Mailing-list evidence
+## Phase 5: Code semantics
+- **5.1 Record:** modified function: `fuse_fill_super_submount()`.
+- **5.2 Record:** its only caller is `fuse_get_tree_submount()`.
+- **5.3 Record:** relevant callees are `fuse_sb_defaults`, `bdi_get` and
+  `fuse_iget`. It does no locking.
+- **5.4 Record:** the call chain is `fuse_dentry_automount()` →
+  `fs_context_for_submount()` (`alloc_fs_context(..., 0, 0, ...)`, so
+  sb_flags is 0) → `fuse_get_tree_submount()` →
+  `fuse_fill_super_submount()`. Any path walk into a submount directory
+  triggers it. I confirmed the VFS effects in this tree:
+  - `set_posix_acl()` and `vfs_get_acl()` return -EOPNOTSUPP when
+    `!IS_POSIXACL` (`fs/posix_acl.c:945`, `:1190`);
+  - `acl_permission_check()` only calls `check_acl` when `IS_POSIXACL`
+    (`fs/namei.c:475`);
+  - fuse's own umask handling depends on `dont_mask`
+    (`fs/fuse/dir.c:852`).
+- **5.5 Record:** when the server did not negotiate FUSE_POSIX_ACL, fuse
+  ACL ops are already gated on `fc->posix_acl` (`fs/fuse/acl.c:88`), and
+  the root superblock already has SB_POSIXACL in that case. The submount
+  therefore gets exactly the root's behaviour.
 
-- **4.1 Record:** `b4 dig` matched the submission by author and subject
-  after the patch-ID lookup returned a server error. `b4 dig -a` found
-  one v1 dated May 26, 2026. Comparison with the archived diff showed
-  the same logic, with the submitted mutex call wrapped over two lines.
-  The retrieved thread contained the report and patch. It contained no
-  reviewer objection, change request, or stable nomination. [Patch submi
-  ssion](https://lkml.iu.edu/hypermail/linux/kernel/2605.3/04180.html)
-- **4.2 Record:** `b4 dig -w` listed Alemi, Sterba, Christian Brauner,
-  Jan Kara, `linux-fsdevel`, and `linux-kernel`. Sterba’s sign-off is
-  recorded in the commit. Recipient status alone establishes no further
-  review.
-- **4.3 Record:** One named reporter described a syzkaller finding on
-  x86-64 QEMU. The attached console report confirms the warning,
-  distinct mutexes, and removal call chain. It ends after the stack
-  trace without a panic record. The reporter’s claim about
-  `panic_on_warn` is therefore unconfirmed for this checkout.
-  [Reporter’s account](https://lists.openwall.net/linux-
-  kernel/2026/05/26/1989)
-- **4.4 Record:** The submission was a standalone `[PATCH]`. Sterba
-  later grouped it with two other AFFS fixes and characterized the group
-  as low priority with limited expected real-world impact. That
-  assessment weighs against urgency. Neither neighboring fix is a
-  technical prerequisite. [Maintainer’s pull
-  request](https://lists.openwall.net/linux-kernel/2026/10/15/2590)
-- **4.5 Record:** Direct stable-list searches returned HTTP 403,
-  including on retry. An indexed search surfaced no stable-specific
-  technical discussion. The available evidence cannot establish whether
-  a separate nomination or objection exists.
+## Phase 6: Local tree
+- **6.1 Record:** the buggy code is present and identical at
+  `fs/fuse/inode.c:1616-1639`.
+- **6.2 Record:** clean apply, offset only.
+- **6.3 Record:** this tree has no other fix for this bug;
+  v7.3..`stable/linux-7.3.y` fuse commits don't include it.
 
-### Phase 5 — Code semantics
+## Phase 7: Subsystem
+- **7.1 Record:** fs/fuse, IMPORTANT tier (virtiofs is widely used for
+  VM/container shared filesystems).
+- **7.2 Record:** fs/fuse is under active development; this code is
+  mature (unchanged since v5.10).
 
-- **5.1 Record:** The changed functions are `affs_remove_header()` and
-  the new inline `affs_lock_subdir()`.
-- **5.2 Record:** `affs_rmdir()`, `affs_unlink()`, and overwrite
-  handling in `affs_rename()` call `affs_remove_header()`. Only its
-  `ST_USERDIR` arm calls the new helper. These are filesystem operations
-  in task context. [Unlink](/home/sasha/linux-cve/fs/affs/namei.c:236) ·
-  [Directory removal](/home/sasha/linux-cve/fs/affs/namei.c:307) ·
-  [Rename overwrite](/home/sasha/linux-cve/fs/affs/namei.c:421)
-- **5.3 Record:** The removal function reads the entry header, locks the
-  inode link mutex and parent hash mutex, and calls `affs_empty_dir()`
-  under the child hash mutex. `affs_empty_dir()` reads the directory
-  block and returns `-ENOTEMPTY` for a populated hash table. Hash
-  removal follows a successful check. [Emptiness
-  check](/home/sasha/linux-cve/fs/affs/amigaffs.c:234)
-- **5.4 Record:** Both `rmdir()` and `unlinkat(..., AT_REMOVEDIR)` reach
-  `filename_rmdir()`, `vfs_rmdir()`, the AFFS `.rmdir` operation, and
-  `affs_remove_header()`. AFFS itself creates ordinary subdirectories as
-  `ST_USERDIR`, so the annotation defect requires no malformed metadata.
-  For the separate self-reference claim, `affs_lookup()` passes the
-  inode to `d_splice_alias()`, whose ancestor check returns `-ELOOP` for
-  the described parent alias. I could not establish a userspace path
-  that delivers that alias to the new guard. [VFS
-  removal](/home/sasha/linux-cve/fs/namei.c:5493) · [AFFS directory
-  creation](/home/sasha/linux-cve/fs/affs/namei.c:296) · [AFFS
-  lookup](/home/sasha/linux-cve/fs/affs/namei.c:226) · [VFS loop
-  check](/home/sasha/linux-cve/fs/dcache.c:3271)
-- **5.5 Record:** I checked the other AFFS directory-lock sites. Rename
-  and exchange release one directory hash lock before acquiring the
-  next. I found no sibling parent–child acquisition requiring the new
-  helper. [Rename locking](/home/sasha/linux-cve/fs/affs/namei.c:430)
+## Phase 8: Impact and risk
+- **8.1 Record:** affects users of virtiofs or FUSE submounts with POSIX
+  ACLs enabled.
+- **8.2 Record:** any access through a submount triggers it,
+  deterministically. Unprivileged users in the guest can hit it, and it
+  also skips ACL deny entries.
+- **8.3 Record:** POSIX ACLs are unusable on submounts and restrictive
+  ACL entries are not enforced under `default_permissions`. That is an
+  access-control flaw: MEDIUM-HIGH.
+- **8.4 Record:** the benefit is moderate to high (a correctness and
+  security-relevant permission bug). The risk is very low: 1 line that
+  mirrors the root superblock's existing configuration.
 
-### Phase 6 — Local applicability
+## Phase 9: Synthesis
+- **For:** it's a real, reproducible bug present in this tree since
+  v5.10, with access-control impact (ACL deny entries ignored). The fix
+  is 1 line, applied by the maintainer, tested by the author with a
+  reproducer, applies cleanly, and has no dependencies.
+- **Against:** no Cc: stable tag and no external bug report.
+- **Unresolved:** nothing material.
+- **Stable rules:**
+  1. Obviously correct and tested: PASS
+  2. Real bug: PASS
+  3. Important issue: PASS (permission enforcement and broken ACL
+     functionality)
+  4. Small and contained: PASS (+2 lines)
+  5. No new features or APIs: PASS (it restores behaviour that matches
+     the root mount)
+  6. Applies to this tree: PASS
+- **Exception category:** none applies; it qualifies on its own as a bug
+  fix.
 
-- **6.1 Record:** `git describe HEAD` reports **v7.3.6**, at
-  `1a0388846138`. The affected acquisitions are at lines 289 and 296,
-  both using the subclass-1 helper. [Local removal
-  code](/home/sasha/linux-cve/fs/affs/amigaffs.c:289) · [Local
-  helper](/home/sasha/linux-cve/fs/affs/affs.h:304)
-- **6.2 Record:** `git apply --check --index` passed. Applying the patch
-  to an isolated copy of the local files produced both candidate blobs
-  byte for byte. **Clean application, no adjustments.**
-- **6.3 Record:** Path-limited history and direct source inspection
-  found no equivalent annotation or same-inode guard in the checkout.
-  The VFS alias check addresses lookup loops and leaves the distinct-
-  inode lockdep warning exposed.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **IMPORTANT within AFFS.** The operation is ordinary
-  directory removal for users of the Amiga Fast File System. Exposure is
-  specific to that filesystem. AFFS is optional and depends on block-
-  device support. [AFFS configuration](/home/sasha/linux-
-  cve/fs/affs/Kconfig:2)
-- **7.2 Record:** The maintainer entry says “Odd Fixes.” The last 20
-  local AFFS history entries show ongoing maintenance, including block
-  validation, readdir bounds checking, and VFS updates. Blame
-  independently establishes the age of this locking code. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:699)
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The direct diagnostic affects systems using AFFS with
-  lock proving enabled. Once emitted, its effect on lock debugging
-  extends beyond AFFS. The checkout’s existing `.config` disables AFFS
-  and lock proving. I enabled both in an isolated build to verify the
-  affected configuration.
-- **8.2 Record:** On a writable AFFS mount, an ordinary permitted
-  subdirectory removal can reach the nested locks. No timing race is
-  required. Mounting AFFS requires `CAP_SYS_ADMIN` in the initial user
-  namespace. A user who already has the necessary directory permissions
-  can reach removal on an existing mount. [Mount capability
-  check](/home/sasha/linux-cve/fs/super.c:771) · [AFFS mount
-  flags](/home/sasha/linux-cve/fs/affs/super.c:649) · [Deletion
-  permissions](/home/sasha/linux-cve/fs/namei.c:3684)
-- **8.3 Record:** **MEDIUM verified severity.** The false report
-  disables further lockdep checking. This report path uses `pr_warn()`
-  and `dump_stack()`. The local `panic_on_warn` check is in the kernel
-  warning-handler path, and the attached trace shows no panic. A system
-  crash and a userspace-reachable same-inode deadlock remain unverified.
-  [Lockdep diagnostic](/home/sasha/linux-
-  cve/kernel/locking/lockdep.c:3054) · [Warning
-  handler](/home/sasha/linux-cve/kernel/panic.c:1082)
-- **8.4 Record:** **Moderate benefit, low risk.** The fix preserves
-  system-wide diagnostic coverage on affected systems. Its narrow scope,
-  exact preimage match, and successful checks favor backporting even
-  with limited AFFS exposure.
-
-### Phase 9 — Decision
-
-- **9.1 Record:** Evidence for backporting includes the recorded
-  warning, reachable local path, loss of lockdep coverage, maintainer
-  sign-off, exact application, and successful tests. Factors limiting
-  urgency are the optional filesystem and configuration, the
-  maintainer’s priority assessment, and the lack of a demonstrated crash
-  or reachable self-deadlock. A full patched-kernel boot test and
-  exhaustive stable-list history remain unverified.
-- **9.2 Record:** The six requested criteria are assessed below against
-  the local stable rules. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Two build configurations and
-four isolated behavior checks passed. The debug object passes subclasses
-1 and 2 at the intended sites. |
-| Fixes a real bug affecting users | PASS | The console trace records
-the false recursive-lock report during directory removal. |
-| Important issue | PASS | The false report turns off system-wide lock
-debugging. |
-| Small and contained | PASS | +10/−1 across two AFFS files and one
-changed acquisition site. |
-| No new feature or public API | PASS | One private inline helper and
-one error branch. |
-| Applies to this tree | PASS | Exact source preimages and successful
-indexed apply check. |
-
-- **9.3 Record:** No exception category applies. This qualifies as a
-  correctness fix.
-- **9.4 Record:** The verified loss of lockdep coverage and low
-  regression risk justify backporting to v7.3.6.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject to upstream `194164a843397`. Read the
-commit and parsed its four trailers with `git interpret-trailers`. |
-| 2 | Checked both blob diffs, `--numstat`, `--check`, mutex
-definitions, lock initialization, and cleanup labels. Confirmed the line
-counts, subclass values, and balanced error path. |
-| 3 | Ran line-limited blame, inspected the initial import and mutex
-conversion, checked ancestry against v5.4, v5.5-rc1, v5.5, and `HEAD`,
-and searched file and author history by path. Confirmed the historical
-boundary and standalone applicability. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. The `-m` lookup failed with an
-archive error. Direct thread-mbox downloads succeeded. Compared the
-posted and committed hunks, inspected the console attachment, read the
-maintainer’s pull request, and checked indexed results after direct
-stable-list searches were denied. |
-| 5 | Semcode was unavailable. Used `git grep` and source reads to trace
-all AFFS callers, relevant callees, VFS operations, alias handling, and
-neighboring lock sites. |
-| 6 | Checked the release tag, Makefile, commit ancestry, both preimage
-blobs, file history, and indexed application. Compared the isolated
-patched files with the candidate and verified the checkout’s AFFS files
-remained clean. |
-| 7 | Read `MAINTAINERS`, AFFS Kconfig, and the latest 20 path-limited
-subsystem history entries. |
-| 8 | Inspected mount capabilities, deletion permissions, lockdep
-shutdown, and panic handling. Built the patched AFFS object with lock
-debugging off and the AFFS directory with `CONFIG_PROVE_LOCKING=y`.
-Disassembly confirmed the equality branch precedes the subclass-2
-acquisition. |
-| 9 | Ran the actual patched removal and locking functions in an
-isolated harness with mocked mutex and block-I/O operations. Empty-
-directory success, nonempty-directory rejection, identical-inode `-EIO`,
-and regular-file removal all passed, including lock balance, buffer
-references, and metadata-mutation checks. These were function-level
-tests. No patched kernel was booted. |
+## Verification
+- [Phase 1] `git show ee8f6dfccba12`: tags are only two SoBs; it
+  includes the reproducer and the v7.3-rc5 test note.
+- [Phase 2] Diff: one added line in `fuse_fill_super_submount()`.
+- [Phase 3] `git blame`: submount code from `1866d779d5d2a` (5.10
+  cycle); `git log -S SB_POSIXACL v5.9..HEAD` is empty for fuse/inode.c.
+- [Phase 3] `git merge-base --is-ancestor`: the commit is first in
+  v7.4-rc1 and absent from v7.3.6 and `stable/linux-7.3.y`.
+- [Phase 4] `b4 dig -a`: only v1 exists. Thread mbox: sashiko-bot "no
+  issues", maintainer "Applied, thanks.", no NAKs.
+- [Phase 4] `lei q` for the subject: one false-positive hit in a stable
+  release mail and no stable discussion.
+- [Phase 5] Read `fs/fs_context.c:340` (submount sb_flags=0),
+  `fs/posix_acl.c:945/1190`, `fs/namei.c:475`,
+  `fs/fuse/inode.c:1767-1769`, `fs/fuse/acl.c:88`, `fs/fuse/dir.c:852`.
+- [Phase 6] `git apply --check` on v7.3.6 succeeds (hunk offset -27).
+- UNVERIFIED: I did not run the reproducer; I relied on the author's
+  test report and on code reading.
 
 **YES**
 
- fs/affs/affs.h     | 5 +++++
- fs/affs/amigaffs.c | 6 +++++-
- 2 files changed, 10 insertions(+), 1 deletion(-)
+ fs/fuse/inode.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/fs/affs/affs.h b/fs/affs/affs.h
-index d1c506c1f3105..952c5b2059b14 100644
---- a/fs/affs/affs.h
-+++ b/fs/affs/affs.h
-@@ -306,6 +306,11 @@ affs_lock_dir(struct inode *inode)
- 	mutex_lock_nested(&AFFS_I(inode)->i_hash_lock, SINGLE_DEPTH_NESTING);
- }
- static inline void
-+affs_lock_subdir(struct inode *inode)
-+{
-+	mutex_lock_nested(&AFFS_I(inode)->i_hash_lock, SINGLE_DEPTH_NESTING + 1);
-+}
-+static inline void
- affs_unlock_dir(struct inode *inode)
- {
- 	mutex_unlock(&AFFS_I(inode)->i_hash_lock);
-diff --git a/fs/affs/amigaffs.c b/fs/affs/amigaffs.c
-index 6cc0fc9a4cbf9..affa20d2b73d0 100644
---- a/fs/affs/amigaffs.c
-+++ b/fs/affs/amigaffs.c
-@@ -293,7 +293,11 @@ affs_remove_header(struct dentry *dentry)
- 		 * i_hash_lock of the inode must only be
- 		 * taken after some checks
- 		 */
--		affs_lock_dir(inode);
-+		if (inode == dir) {
-+			retval = -EIO;
-+			goto done_unlock;
-+		}
-+		affs_lock_subdir(inode);
- 		retval = affs_empty_dir(inode);
- 		affs_unlock_dir(inode);
- 		if (retval)
+diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
+index e9552be3637bc..ef3c7fac4e83c 100644
+--- a/fs/fuse/inode.c
++++ b/fs/fuse/inode.c
+@@ -1629,6 +1629,8 @@ static int fuse_fill_super_submount(struct super_block *sb,
+ 	WARN_ON(sb->s_bdi != &noop_backing_dev_info);
+ 	sb->s_bdi = bdi_get(parent_sb->s_bdi);
+ 
++	sb->s_flags |= parent_sb->s_flags & SB_POSIXACL;
++
+ 	sb->s_xattr = parent_sb->s_xattr;
+ 	sb->s_export_op = parent_sb->s_export_op;
+ 	sb->s_time_gran = parent_sb->s_time_gran;
 -- 
 2.53.0
 
