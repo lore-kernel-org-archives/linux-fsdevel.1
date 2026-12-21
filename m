@@ -1,70 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797824538;
-	b=P6uzDcRxbrFGysF2KeyAZ6LjHlk7jLr9/N9cN6QDOF7Q0vtpliq4+7pD0BQX25iXwxx3
-	 a2FSZND3bzV1AI2NaX+2KSIl4getkVZHDDk+qaVbjEQkxEqzuowevsTpLw4Mjdug8oFnl
-	 qIV2P9hX+ytevbAc+VExagZfVrIaQckXwNJhsO88z7dW4Rl9aTpWzd396DcEyDdz+Rsxs
-	 A0fYdgeB1JSnrVZZrFJ4bAmGvd6+5H8naFu14fVONTYRUMWkQeFrabz6BqW3n6YRhv6E0
-	 G2094mH98Fm3NzOefFTN3ygaYdcZifNIiu+Kq0e1W66qvhY4ITMqe04lQrZHWkT0k2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797824538;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KDKk8jgfDfrbFcImPm5R9cIamWL7wCAcYzGEwq8Ii7g=;
-	b=uEvP8+Q1fkgjd2MZNRpnRmHz3sW/Z76KveOCa7eTznplHyE7gjg6trlxq0is0V2zqx+/
-	 ZJB/uNDA87GbUFCltnWAZZVHZBDXnl7zpoLSWiKdbM+6exiKesJQSnghYghJQKWHYw4LR
-	 rWWHsji7bbV9VHoH/8d1eHcHz/5LPSOpgCN1vgmDKLZjm9PlczoYi8yJHHrY45EpgyCVv
-	 JW7aWbqZIxLokqlZyHlNRtYl152KpuljIpGF8ub47k15rapXAhvEHPazHfYmSU/5h9YBL
-	 lcQ0S6F/UGMtvaKGo3UId8pkKijdpfOZUovPILul7G31SMD4+ST8uCA0s7DRmnqzNxQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797828309;
+	b=fMMJrWVQpYuyMCUTX3yJjFuJpVNtzyxrUrixtglW+p6UMYrVMOenUdaza7V2WZN57yKE
+	 wFpKh1p2qeXnH+GkO+3f0ffX3+CQWaCeiMnHM73FKxzrnQzIwYAR6/sOk/1qW/ZLOX21O
+	 9vock0P8QCYnzH9Ka9XphUqTmUAfat2cjSDiZ21qsOFcLhyVMpT/rA3qG+O5elbv7eOrb
+	 k9iWvgm+GlVtsJHJqHrc6yBVoFkn5cJz9uT2zm6Ew0ZACDJ0Y+G0rLrTfOKLSCFcbbC+o
+	 32bVkxBJzT2wwpkn58SU1djCm2XY0K86Mj2nusnbbGTAqeN2AMUGAjq2MLERxbvKtjg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797828309;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NfFAyQ8NwJieKQKt2Rp8KASFpe+Bhqxxq/JLNLKTALk=;
+	b=XY2p+AR2bCyg2W0iXDRgcAYSdNO/y9h25Mb7R+0/1aOKw9JD0Y4fUUPuokrsUNhEYz1B
+	 6dK6xfnTPfiISu3ikvKY4MmpOKefc/aIOsJrveHiZRaXxvzoWr29BRJaeGioCw48lMYqI
+	 6fc8nFmRdV1CsV5Yu8dE+qRRQBp+Qmiv2Jr1DRZ6zc7FsivKj0SYYk8Q4QxtQFyIauXYF
+	 2UMVjv7gdfyXzEGtQ9n/GuAAQ71djSXxqmf0AHatojBI6nD8JNrkgBWDR2XTW+Pxolw7C
+	 g1gcsS3jQLeH8nkYo5PaWqVHjdmC8RtBAICnHKQLg6/SERY4Q3pn3NuwE1trdDkSFfQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvJknLbp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E6A606A31A;
+	Mon, 21 Dec 2026 04:45:09 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvJknLbp
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797828309;
+	b=w1OG56NHzbrfyPuqgoNJXl5BKwzPa0cESSvSFWYs0VfoLBYSSLGeXbF5BqSWv5ZWTMeJ
+	 zH8qR1dVuqwjX34nx4Yj2ppHZwq1eqFH7J0oBkYIDEdnFFohT8Td4aSC1j79InJWGgkkU
+	 IohhKBclWpYmZpyT7YwxKc82P5Bf6V2qJu5MObCxIi7a6sj7PZ6A7IIXMLVEwW6HP2yuq
+	 v4GJeFq8SHHtSozBaSJeeXErY2udPO8Q/YPe3RQ9SqrBEMfnYwafxhlWAVHUZOQpc2BhW
+	 I8F5IdIoq5r/KUW+VecgDmNGVaFfaY74yiIy48mxeTnJQXwpZXcn05hxyeUkwVO0oGQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797828309;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NfFAyQ8NwJieKQKt2Rp8KASFpe+Bhqxxq/JLNLKTALk=;
+	b=YvNblSKIqHoTseXq+ZfofGBmWRZrmf16hsze3gurGz6SsumBOGZI5vZVt7FTXdy9f0z7
+	 67Qv9y/biK7XpkR0MuMXEiKCzku7XaCD4SoaZJ7jvbde3SCEwLPXNL7dMX7gbiioI95OI
+	 MFWR+0B4DUHNZu9w+bQqb+2LpgkjYsQ9ninJIn/gbc4EF+mAZLtul2oglMm9SaFaDcW7d
+	 e56W2DmI3cUIdEmpHXWKJ7nUXjA+B/H10+PEcLkROKz/00KqZ9/4vMl0cgRFIB/dcOkxw
+	 SXr0+5ph4gfrJQqMRpvdLOHI3YVoBb1Ugiis/7NZU6FbcMAIx4DTBpb3+OuH2HPRaSA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 347D5606A688;
-	Mon, 21 Dec 2026 03:42:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 347D5606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 7f41ee74fcf011f19a56ed5b684f684d-20261221
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:8aba526b-09dc-4795-9474-9fd036e81498,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:0721c45002f790bb1c40cb0be7240c8c,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|136|850|865|898,TC:nil,Content:0|15|50|9
-	9,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,O
-	SI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 7f41ee74fcf011f19a56ed5b684f684d-20261221
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1522354511; Mon, 21 Dec 2026 11:42:08 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	liubaolin@kylinos.cn,
-	zhongling0719@126.com,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v11 4/6] ntfs: serialize the mmap write fault initialized size update
-Date: Mon, 21 Dec 2026 11:41:56 +0800
-Message-Id: <20261221034158.102557-5-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261221034158.102557-1-zenghongling@kylinos.cn>
-References: <20261221034158.102557-1-zenghongling@kylinos.cn>
+	by smtp.kernel.org (Postfix) with ESMTPS id 912E41F000D9;
+	Mon, 21 Dec 2026 04:45:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797828309;
+	bh=NfFAyQ8NwJieKQKt2Rp8KASFpe+Bhqxxq/JLNLKTALk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=CvJknLbpa/a/K8Ym9ddwi1ZEZ9VUwCh8ExHtxFfhPJd6xCobHO89mrpAvm5Ys+QE7
+	 NJ61biccjWmVSpRwlWdrJdeRy6LCOZGVUnkiLOAssUwcIRKGWrpVfE795133gutowN
+	 dP9S5E90kFe56zmaxMhPQWnuEnR0XQiRIURkSq9qX+bzI+5Y6NSgcUhgnUORbLFfKC
+	 /YwGi4W2oE5mol2pGNJTdn17ABnJJ2ORhrTcnYzeqRMFYADQc5BJ88q8lu8mDzQwS1
+	 WM8j6xHaqZcVLiZv5glNta/cjc8p2Eol9Ku5Dx6pQADYjDVAk6rw65hdiflNFGMtXe
+	 dkaeosYWbg6Jg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E19D555F1B;
+	Mon, 21 Dec 2026 04:45:07 +0000 (UTC)
+From: Zhuangzhuang Wang via B4 Relay <devnull+2509741240.qq.com@kernel.org>
+Date: Mon, 21 Dec 2026 04:45:07 +0000
+Subject: [PATCH] locks: skip the blocked list walk when no conflict is
+ possible
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -74,88 +83,266 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-lockq-v1-1-71cb19b31e84@qq.com>
+X-B4-Tracking: v=1; b=H4sIANKuKGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyMD3Zz85OxCXQvDJENjs7TUtMTUZCWg2oKi1LTMCrA50bEQfnFpUlZ
+ qcglIs1JtLQBW0uE+aQAAAA==
+X-Change-ID: 20261220-lockq-81b136fefaec
+To: viro@zeniv.linux.org.uk, cel@kernel.org, jlayton@kernel.org, 
+ alex.aring@gmail.com, brauner@kernel.org, jack@suse.cz
+Cc: linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ NeilBrown <neil@brown.name>, Zhuangzhuang Wang <2509741240@qq.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797828307; l=8996;
+ i=2509741240@qq.com; s=20261220; h=from:subject:message-id;
+ bh=G7l/MTpMsFHqR6k9Xm1dTUAvhd7Q0+s7BQeQ7UDcmjY=;
+ b=yCgI/SMz7bMiQyuMSCgqPNGoBlNXv4T7x2wZod90vlqe0Y7QUlaR/bAO2/ScuJ3ImIRcHc1ap
+ xOx6FrtEr5SD4c2k9r+vZ4/T39I/2nzCDIEgAmUes3vzocRBiLvV9Ls
+X-Developer-Key: i=2509741240@qq.com; a=ed25519;
+ pk=TOp+GjtaDk2Y9UhlGweNV+/YgF4nwjd0NJyI74uYls0=
+X-Endpoint-Received: by B4 Relay for 2509741240@qq.com/20261220 with
+ auth_id=1940
+X-Original-From: Zhuangzhuang Wang <2509741240@qq.com>
+Reply-To: 2509741240@qq.com
+Content-Transfer-Encoding: 7bit
 
-The mmap write fault path checks whether the faulting range extends
-past ni->initialized_size with an unlocked read and then calls
-ntfs_attr_set_initialized_size(), which rewrites the field and the
-MFT record with its argument unconditionally. The call is made
-without the MFT record lock that every other caller of the function
-holds, and a buffered write or a second fault extending the
-initialized size between the read and the rewrite can make the
-rewrite shrink the field again, which exposes initialized data as
-uninitialized.
+From: Zhuangzhuang Wang <2509741240@qq.com>
 
-Take the snapshot under size_lock, and hold the MFT record lock across
-the check and the update, so the decision is made on the value that is
-current for the record and the field can no longer regress through the
-fault path.  A fault holds the mapping invalidate lock shared, which
-shrinking takes exclusively, so the field can only move forward here: a
-snapshot that already covers the fault can skip the record lock, which is
-the steady state once ntfs_file_mmap_prepare() has extended the
-initialized size.  Skipping is the only use of that outer snapshot, since
-the update itself is decided again under the record lock.
+__locks_insert_block() walks the blocked list of a lock to find the first
+request on it that conflicts with the new waiter, and queues the new
+waiter behind that request. Requests that do not conflict with each
+other all end up on the same list, so the walk gets longer with every
+one of them: when N such requests wait for the same lock, the i-th of
+them walks i-1 entries, N^2/2 conflict checks in total, all under the
+global blocked_lock_lock.
 
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
+This is what happens when the threads of one process wait for a POSIX
+lock held by another process, since locks of the same owner do not
+conflict, and when readers wait for a writer to give up its lock, no
+matter who owns the read requests.
+
+Keep a summary of each blocked list in the lock that owns it, in two
+bits of a new ->flc_blocked_flags field: whether a write lock was
+requested and whether requests of different owners were queued. Both
+are only ever set and are cleared when the list becomes empty, so they
+are cheap to maintain and can only be stale in a way that causes a walk
+that was not needed. A new waiter that asks for a read lock while no
+write lock was requested, or that owns every request on the list,
+cannot conflict with anything on it and is appended without a walk.
+
+A waiter that may conflict is queued exactly as before, so the
+resulting queue is the same in every case. Chains of conflicting
+requests, where each list holds a single entry, gain nothing from this.
+
+Measured in a QEMU TCG guest, so only the comparison within a column
+is meaningful. N threads of one process block in F_SETLKW on a range
+locked by another process; the table gives the time from the first
+pthread_create() until all of them sleep on the lock (two runs, median
+of 3 repetitions each, averaged):
+
+			before		after		pipe instead of the lock
+	N =  6400		 1.44 s		 1.27 s		 1.22 s
+	N = 12800		 4.41 s		 2.65 s		 2.74 s
+	N = 25600		15.7 s		 5.18 s		 4.79 s
+
+system time:
+
+	N =  6400		 3.17 s		 2.23 s		 2.18 s
+	N = 12800		 9.04 s		 4.92 s		 4.77 s
+	N = 25600		30.5 s		 9.72 s		 8.44 s
+
+The last column is the same program with the threads blocking in
+read() on a pipe instead of on the lock: with the patch, queueing on
+the lock costs about as much as blocking on a pipe.
+
+Tested with a program that queues POSIX, OFD and flock requests from
+threads and processes behind a held lock, checking the order of the
+grants, that no two conflicting locks are ever held, and that nothing
+is left waiting. The queue built for a fixed insertion order is
+identical before and after the patch.
+
+Signed-off-by: Zhuangzhuang Wang <2509741240@qq.com>
 ---
- fs/ntfs/attrib.c |  1 +
- fs/ntfs/iomap.c  | 27 +++++++++++++++++++++++----
- 2 files changed, 24 insertions(+), 4 deletions(-)
+ fs/locks.c               | 99 ++++++++++++++++++++++++++++++++++++++++++++++++
+ include/linux/filelock.h |  9 +++++
+ 2 files changed, 108 insertions(+)
 
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index d0318d67b2a0..b5a0f4114ab7 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -2431,6 +2431,7 @@ int ntfs_attr_set(struct ntfs_inode *ni, s64 ofs, s64 cnt, const u8 val)
- 	return ret;
+diff --git a/fs/locks.c b/fs/locks.c
+index 6e4ff7fce..f5b634c6d 100644
+--- a/fs/locks.c
++++ b/fs/locks.c
+@@ -465,6 +465,9 @@ static void locks_move_blocks(struct file_lock *new, struct file_lock *fl)
+ 	list_for_each_entry(f, &new->c.flc_blocked_requests,
+ 			    c.flc_blocked_member)
+ 		f->c.flc_blocker = &new->c;
++	/* The summary of the list moves along with it. */
++	new->c.flc_blocked_flags = fl->c.flc_blocked_flags;
++	fl->c.flc_blocked_flags = 0;
+ 	spin_unlock(&blocked_lock_lock);
  }
  
-+/* The caller must hold the base inode's mft record lock. */
- int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size)
+@@ -752,8 +755,12 @@ static void locks_delete_global_blocked(struct file_lock_core *waiter)
+  */
+ static void __locks_unlink_block(struct file_lock_core *waiter)
  {
- 	struct ntfs_attr_search_ctx *ctx;
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index 9f3643b97cce..cd36f6ac90c5 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -694,10 +694,29 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 			return err;
- 	}
- 
--	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
--	    iomap->offset + iomap->length > ni->initialized_size) {
--		err = ntfs_attr_set_initialized_size(ni,
--				iomap->offset + iomap->length);
-+	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE) {
-+		loff_t end = iomap->offset + iomap->length;
-+		loff_t initialized_size;
++	struct file_lock_core *blocker = waiter->flc_blocker;
 +
-+		/*
-+		 * A fault holds the invalidate lock shared, which shrinking
-+		 * takes exclusively, so the field can only move forward: a
-+		 * snapshot covering the fault needs no update.  Decide under
-+		 * mrec_lock, as the store is unconditional.
-+		 */
-+		read_lock_irqsave(&ni->size_lock, irqflags);
-+		initialized_size = ni->initialized_size;
-+		read_unlock_irqrestore(&ni->size_lock, irqflags);
-+
-+		if (end > initialized_size) {
-+			mutex_lock(&mrec_ni->mrec_lock);
-+			read_lock_irqsave(&ni->size_lock, irqflags);
-+			initialized_size = ni->initialized_size;
-+			read_unlock_irqrestore(&ni->size_lock, irqflags);
-+			if (end > initialized_size)
-+				err = ntfs_attr_set_initialized_size(ni, end);
-+			mutex_unlock(&mrec_ni->mrec_lock);
-+		}
- 	}
+ 	locks_delete_global_blocked(waiter);
+ 	list_del_init(&waiter->flc_blocked_member);
++	if (blocker && list_empty(&blocker->flc_blocked_requests))
++		blocker->flc_blocked_flags = 0;
+ }
  
- 	return err;
--- 
-2.25.1
+ static void __locks_wake_up_blocks(struct file_lock_core *blocker)
+@@ -838,6 +845,87 @@ int locks_delete_block(struct file_lock *waiter)
+ }
+ EXPORT_SYMBOL(locks_delete_block);
+ 
++/*
++ * ->flc_blocked_flags summarises the requests on ->flc_blocked_requests while
++ * that list is not empty:
++ *
++ *   FLC_BLOCKED_WRITER  a request for a write lock was queued
++ *   FLC_BLOCKED_MIXED   requests with more than one owner were queued
++ *
++ * The flags are only ever set, and are cleared when the list becomes empty, so
++ * they may describe requests that are gone again. They are protected by
++ * blocked_lock_lock.
++ */
++
++/*
++ * Whether a conflict between @flc1 and @flc2 is ruled out because they have the
++ * same owner: POSIX and OFD locks with the same ->flc_owner never conflict,
++ * and so flock locks on the same file. This does not apply to leases.
++ */
++static bool locks_same_owner(struct file_lock_core *flc1,
++			     struct file_lock_core *flc2)
++{
++	if (flc1->flc_flags & FL_FLOCK)
++		return flc1->flc_file == flc2->flc_file;
++	if (flc1->flc_flags & (FL_POSIX | FL_OFDLCK))
++		return flc1->flc_owner == flc2->flc_owner;
++	return false;
++}
++
++/*
++ * Whether @waiter may conflict with a request on the non-empty
++ * ->flc_blocked_requests list of @blocker. False is exact, true only means
++ * that the list has to be walked.
++ *
++ * Must be called with blocked_lock_lock held.
++ */
++static bool locks_may_be_blocked(struct file_lock_core *blocker,
++				 struct file_lock_core *waiter)
++{
++	struct file_lock_core *flc;
++	unsigned char flags = blocker->flc_blocked_flags;
++
++	lockdep_assert_held(&blocked_lock_lock);
++
++	/* Two read locks never conflict. */
++	if (waiter->flc_type != F_WRLCK && !(flags & FLC_BLOCKED_WRITER))
++		return false;
++
++	if (flags & FLC_BLOCKED_MIXED)
++		return true;
++
++	/* Every request on the list has the owner of the first one. */
++	flc = list_first_entry(&blocker->flc_blocked_requests,
++			       struct file_lock_core, flc_blocked_member);
++	return !locks_same_owner(flc, waiter);
++}
++
++/*
++ * Record @waiter, which was just added to the ->flc_blocked_requests list of
++ * @blocker, in the summary of that list.
++ *
++ * Must be called with blocked_lock_lock held.
++ */
++static void locks_note_blocked(struct file_lock_core *blocker,
++			       struct file_lock_core *waiter)
++{
++	struct file_lock_core *flc;
++
++	lockdep_assert_held(&blocked_lock_lock);
++
++	if (waiter->flc_type == F_WRLCK)
++		blocker->flc_blocked_flags |= FLC_BLOCKED_WRITER;
++
++	if (blocker->flc_blocked_flags & FLC_BLOCKED_MIXED)
++		return;
++
++	/* @waiter is the only request on the list: start the summary anew. */
++	flc = list_first_entry(&blocker->flc_blocked_requests,
++			       struct file_lock_core, flc_blocked_member);
++	if (flc != waiter && !locks_same_owner(flc, waiter))
++		blocker->flc_blocked_flags |= FLC_BLOCKED_MIXED;
++}
++
+ /* Insert waiter into blocker's block list.
+  * We use a circular list so that processes can be easily woken up in
+  * the order they blocked. The documentation doesn't require this but
+@@ -862,14 +950,25 @@ static void __locks_insert_block(struct file_lock_core *blocker,
+ 
+ 	BUG_ON(!list_empty(&waiter->flc_blocked_member));
+ new_blocker:
++	/*
++	 * Requests that don't conflict with each other all end up on the same
++	 * list, so walking it for each of them is quadratic once many of them
++	 * queue up behind the same lock. Walk it only when the new waiter may
++	 * conflict with something on it.
++	 */
++	if (list_empty(&blocker->flc_blocked_requests) ||
++	    !locks_may_be_blocked(blocker, waiter))
++		goto add;
+ 	list_for_each_entry(flc, &blocker->flc_blocked_requests, flc_blocked_member)
+ 		if (conflict(flc, waiter)) {
+ 			blocker =  flc;
+ 			goto new_blocker;
+ 		}
++add:
+ 	waiter->flc_blocker = blocker;
+ 	list_add_tail(&waiter->flc_blocked_member,
+ 		      &blocker->flc_blocked_requests);
++	locks_note_blocked(blocker, waiter);
+ 
+ 	if ((blocker->flc_flags & (FL_POSIX|FL_OFDLCK)) == FL_POSIX)
+ 		locks_insert_global_blocked(waiter);
+diff --git a/include/linux/filelock.h b/include/linux/filelock.h
+index e909db319..ffac9846d 100644
+--- a/include/linux/filelock.h
++++ b/include/linux/filelock.h
+@@ -23,6 +23,14 @@
+ 
+ #define FL_CLOSE_POSIX (FL_POSIX | FL_CLOSE)
+ 
++/*
++ * Flags for file_lock_core::flc_blocked_flags, a summary of the requests on
++ * ->flc_blocked_requests that lets locks.c skip walking that list when a new
++ * waiter cannot conflict with any of them.
++ */
++#define FLC_BLOCKED_WRITER	BIT(0)	/* a write lock was requested */
++#define FLC_BLOCKED_MIXED	BIT(1)	/* requests of several owners */
++
+ /*
+  * Special return value from posix_lock_file() and vfs_lock_file() for
+  * asynchronous locking.
+@@ -117,6 +125,7 @@ struct file_lock_core {
+ 	fl_owner_t flc_owner;
+ 	unsigned int flc_flags;
+ 	unsigned char flc_type;
++	unsigned char flc_blocked_flags;	/* FLC_BLOCKED_* */
+ 	pid_t flc_pid;
+ 	int flc_link_cpu;		/* what cpu's list is this on? */
+ 	wait_queue_head_t flc_wait;
+
+---
+base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+change-id: 20261220-lockq-81b136fefaec
+
+Best regards,
+--  
+Zhuangzhuang Wang <2509741240@qq.com>
+
 
