@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874246;
-	b=krZaG8wkvr4eVELZaWtrMTWPSfkdvWSa4a3uCwkl++Njj9obO1Er4OgiChx2bvt3Qjns
-	 SywC7tqQxRVAijoNHctzH8tY2x+BHWJhf3Vbfd6spzIrQam7yAzAxMWF5PSTAYgPbRfZd
-	 3Q8RSQM4hH4lp/ucsHWMTp0THwdeIl5iLQTNTFlymMlnx8kRNGfIp2UdE+evZlXjiaK9v
-	 c9KmYBjCxRSzA7u9GL9FYHylMNmwry2n002GjExXEerheMn6Vn0B3kaQ2VFVjefv0DFEM
-	 SOff5jfh58/Oz3GINoS+RusleKfAOUsi6Thb7i9ZujuQySj3Nzg+Ju/fGWSyqxdnFcg==
+	t=1797874255;
+	b=B6eC66VttLNFIk931JhdZVZEttQ5OzIyRYUbFNu+DSWsbVw9ftOmnaX0hpP5+bCi3rIv
+	 VC7+97HOnL925CbV76Unz+pjDAdjQfykx9jKligiWpX7LGEpp/Kd8j1soeaAsRFROLH9s
+	 ibf8YdFCs1Dj8YabYHRpGI7C+Bibtk71V3CrBQ5BDVmB7OIqMFyDEWxEnCo+zm+9bYTF7
+	 6MuTDN6rVxuiYxB2i9+3foHoD+Dz02aThL3Mm5geE86fIeHV9FmSbc4uEJnoU+m9P4a9s
+	 XpZSXEaRuoEW4zzasTrMWLevONWSOEz8ZFWAqUWsl5zOQlERxLYDBIWlejIkA/NwzbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874255;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ct2X93/6yh0vRd9czMHutxMi12kv4sOUHYFhONF3uyE=;
-	b=uHRE/sJlP+LUWfJTWSFeAbkp497WLzUT3MdyQdBhZ94PPDQkh6GZT3XwK+7qHQ5hADi9
-	 A4n1tgtlZ4qid5mk9OVB0+caJvQWrYykCeX+GHoV8+tRHlQhakFk7LxW115rwDU3U2Ksn
-	 d8XhnNd5XDG4wRiyMWaR/pW6WDR1u/3KDqiMCItYrCKUoF8cklub04Oay7LDcYqX5Lt3l
-	 Q5rhtvuihBkr/D9Atas9GGjeUgGzz+ph798yq+eRmR/g72bZYQaSM59hxIM7VM9eNL1H7
-	 kxqHPEVTmA8jKWmmMh6MbMWg7u/nlv4wQ7MVNhVRGtCkv21nLxpYWQV9xT0wR9+scBw==
+	bh=GLtc0eEE2Y0SdIv8/4Xf7A3LqkQfjd2KQBKJh6QEZkw=;
+	b=E+qZmvyoacivoZPOIkpyOnJSwQqELhAgi64tGyLZ6PMGzjDFK0KUUXGfB26DgMvr9wZO
+	 K0sFHLVcnjteM68VxJ0v/cWQ84d3FssyAaRslfw8SOsk+PL+9cV6kez7kvsCI5OQ8CoRi
+	 gUPidQrYfwE2oI2sDkkEbF29PyxPiAbbVQdnOzSBk/PYtGXS2MmtM/+Oh5r+q3T6b5Qve
+	 urZEjCaps6jpYKoSVevCF74pLHchQE0GWvf1cjw56durNF89/cBlHtH5LnPL8aPRSqJgF
+	 uQeb0JdwTPXE9rHvPU7li6m4CwQBHI4Q3CDuFaCWhEg/aGuRVO4S4kDQnP2dlHmRYaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEV2syMu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOy92k7E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C71DF60A5BC0;
-	Mon, 21 Dec 2026 17:30:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53BCF6097328;
+	Mon, 21 Dec 2026 17:30:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEV2syMu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A507F1F000DA;
-	Mon, 21 Dec 2026 17:30:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOy92k7E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64EE51F000E7;
+	Mon, 21 Dec 2026 17:30:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874246;
-	bh=ct2X93/6yh0vRd9czMHutxMi12kv4sOUHYFhONF3uyE=;
+	s=k20260515; t=1797874255;
+	bh=GLtc0eEE2Y0SdIv8/4Xf7A3LqkQfjd2KQBKJh6QEZkw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CEV2syMuGPtmdbbNb5CpTn6WsgMvz7hDa+qFGth25+O5iuhjCvIFPC1DbzIueU54O
-	 frHxgCquTCgIV4l72yi6WcwodhvP6dyYUuZ1ihp3S3GphP907LFu+IncO1r52bhFAs
-	 Xy2rSUGQJhYp6NdponRh8foqsEQ8ECBhQsIXYdD/HGYEY5UcYgW5IQSANL8nJl+OzZ
-	 LgKlBLyHI9/M7lX/Z6HwWgCOVpNiCQ1uinpqOVL08c5wFxPQRHRNrhm+vvnKTKB98m
-	 +QQ81X8OBarhqhWDTXE3oDUjLfmwp1/FprbacRAx1fTgfVYshkJn14LgzE5NsQRyCi
-	 DFMc5QA43oBJQ==
+	b=mOy92k7EmsLVMDhcHlBhAjj20B91srZlUIho2pgkcYd6Y4MwrH5zLo2VFkHwntgtW
+	 5altnFOqBBnfgPr6suavOyuwOLUsWYtO/GeqLgsZa2RyOcx+k1dwsQJOnEsOcAA0qK
+	 CB80TU3x7UOzaalXilltCAHeEtYx8cLNx2zDjzWpkthuUaKAY5jIrKGWCB0bumOTab
+	 HRqT90cWh7SCtexmCsTYjWmobo+HFcxwsRh+3zfy+bKFsPehQnuW7J1cXGnReOanXR
+	 JgjfENmzCqLPtOS9Lj3KiDf1xtYcGRNJYl6eN6yaYj5O+LRLk0ZJRuqWoFFvYOE40A
+	 kddFEsJrMrbew==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	sforshee@kernel.org,
-	shuah@kernel.org,
+Cc: Davy Felipe <davyfelipe34@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	Sasha Levin <sashal@kernel.org>,
 	linux-fsdevel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/mount_setattr: build with a 64-bit off_t
-Date: Mon, 21 Dec 2026 11:57:55 -0500
-Message-ID: <20261221171316.1184659-560-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] hfs: handle extent B-tree write errors
+Date: Mon, 21 Dec 2026 11:58:00 -0500
+Message-ID: <20261221171316.1184659-565-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,292 +69,320 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[ Upstream commit 8fa19db00bf36d334ef67b4a2157ecf3f28456cc ]
+From: Davy Felipe <davyfelipe34@gmail.com>
 
-With glibc on 32-bit architectures, off_t is 32 bits unless
-_FILE_OFFSET_BITS=64 is defined, so the 2 GB ftruncate() of the ext4
-image gets a negative length and the test fails:
+[ Upstream commit f278d04be3acfd3a9eccf045b9eb180007cceccc ]
 
-  mount_setattr_test.c:1048:30: warning: implicit conversion from 'long long' to '__off_t' (aka 'long') changes value from 2147483648 to -2147483648 [-Wconstant-conversion]
+hfs_brec_insert() may fail while inserting a new extent record, but
+__hfs_ext_write_extent() currently ignores its return value and clears
+HFS_FLG_EXT_DIRTY and HFS_FLG_EXT_NEW as if the insertion had
+succeeded.
 
-Build the test with -D_FILE_OFFSET_BITS=64.
+Propagate errors returned by hfs_brec_insert() and only clear the
+extent flags after a successful insertion.
 
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-Link: https://patch.msgid.link/20261103163924.641377-1-sashal@kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+When updating an existing extent record, hfs_bnode_write() returns
+void. Validate the extent write parameters before calling it so an
+invalid update is reported as -ERANGE instead of being treated as
+successful.
+
+Use a reusable B-tree node range helper that takes the find data and
+the expected record size. The helper validates the bnode and tree
+pointers, entry offset and entry length, and ensures that the write
+range fits within the node.
+
+Negative-path testing in QEMU confirmed that an insertion error is
+propagated to the caller. Testing the existing-record path also
+confirmed that invalid write parameters are rejected before
+HFS_FLG_EXT_DIRTY is cleared.
+
+Changes in v6:
+- Rename hfs_bnode_is_valid_range() to is_hfs_bnode_range_valid().
+- Use size_t for the expected record size.
+- Drop the redundant expected_len validity check.
+- Return -ERANGE for invalid find-data/range parameters.
+- Incorporate the final review feedback from Viacheslav Dubeyko.
+
+Signed-off-by: Davy Felipe <davyfelipe34@gmail.com>
+Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Link: https://lore.kernel.org/r/20260929020329.32911-1-davyfelipe34@gmail.com
+Signed-off-by: Viacheslav Dubeyko <slava@dubeyko.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `8fa19db00bf36` to the **Linux 7.3.6** tree checked out at the
-start of this review. I built its `mount_setattr_test` as a 32-bit glibc
-executable and ran all ten idmapped-mount tests. **Before the patch, all
-ten failed at the same `ftruncate()` assertion. With the one-line
-Makefile change, all ten passed.** [Test results](/tmp/mount-setattr-
-review.EkpVThBY/fixture.log)
+# hfs: handle extent B-tree write errors (upstream f278d04be3acf) on
+v7.3.6: backport
 
-The shared checkout moved during verification. I pinned the assessment
-to its original `HEAD`, `1a0388846138e` (`v7.3.6`), and verified that
-the test source, Makefile, and harness used for the builds matched that
-snapshot. The runtime tests used a disposable VM with a Debian
-`7.3.4+deb14-amd64` guest kernel.
+## Phase 1: Commit message forensics
+- **1.1 Subject.** Subsystem `hfs:` (the classic HFS filesystem). The
+  verb is "handle", which signals a fix: errors from the extent B-tree
+  write are being ignored.
+- **1.2 Tags.**
+  - Signed-off-by: Davy Felipe (author).
+  - Reviewed-by and Signed-off-by: Viacheslav Dubeyko, the HFS/HFS+
+    maintainer, who applied it.
+  - Link: points to the v6 posting on lore.
+  - No Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3 Body.** Two problems are described:
+  - `hfs_brec_insert()` can fail, but `__hfs_ext_write_extent()` ignores
+    the error and clears `HFS_FLG_EXT_DIRTY|HFS_FLG_EXT_NEW`. The kernel
+    then believes the new extent record is on disk when it is not.
+  - The existing-record update path calls the void `hfs_bnode_write()`
+    with unchecked `fd->entryoffset`/`fd->entrylength`.
+  - The author reports QEMU negative-path testing of both paths.
+- **1.4 Hidden fix?** Yes. The second hunk is a length check that blocks
+  an out-of-bounds read, as explained in 2.3.
 
-### Phase 1 — Commit message
+## Phase 2: Diff analysis
+- **2.1 Scope.** 2 files, +27/-2, one function:
+  `__hfs_ext_write_extent()`. It adds one static inline helper,
+  `is_hfs_bnode_range_valid()`, in `fs/hfs/btree.h`. This is a surgical
+  change.
+- **2.2 Hunks.**
+  - **NEW path.** Before: the result of `hfs_brec_insert()` was dropped
+    and the flags were cleared unconditionally. After: on error it
+    returns early and the flags stay set.
+  - **Existing path.** Before: `hfs_bnode_write(..., fd->entryoffset,
+    fd->entrylength)` ran with no check. After: it returns `-ERANGE`
+    unless `entrylength == sizeof(hfs_extent_rec)` (12 bytes),
+    `entryoffset >= 0` and offset + length fits within `node_size`.
+- **2.3 Mechanism.**
+  1. **Ignored error, lost metadata.** On a failed insert the extent
+     descriptor of allocated blocks never reaches the extents tree, but
+     it is marked clean. `hfs_extend_file()` then overwrites
+     `cached_extents` with the next extent. The file's blocks become
+     unreachable on disk and the error is never reported.
+  2. **Memory safety on crafted images.** `__hfs_brec_find()` sets
+     `fd->entrylength = len - keylen` from on-disk values. A negative or
+     oversized value becomes a huge u32 length.
+     `check_and_correct_requested_length()` only clamps that to
+     `node_size - off`. `memcpy_to_page()` then reads past the 12-byte
+     `HFS_I(inode)->cached_extents` and writes kernel memory into the
+     on-disk B-tree node: an OOB read plus an info leak.
 
-- **1.1 Record:** Subsystem `selftests/mount_setattr`. Action `build`.
-  The intent is to compile the mount selftest with a file-offset type
-  wide enough for its ext4 image.
-- **1.2 Record:** The trailers are `Signed-off-by: Sasha Levin
-  <sashal@kernel.org>`, `Link:
-  https://patch.msgid.link/20261103163924.641377-1-sashal@kernel.org`,
-  and `Signed-off-by: Christian Brauner (Amutable)
-  <brauner@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-
-  by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. The verdict
-  rests on the code and test results.
-- **1.3 Record:** The message gives the compiler diagnostic and the
-  failure mechanism. On a glibc ABI with signed 32-bit `off_t`, the
-  requested 2,147,483,648 bytes converts to −2,147,483,648. The test
-  expects `ftruncate()` to return zero. The message names no affected
-  kernel release.
-- **1.4 Record:** The build-oriented subject describes a functional fix.
-  The narrowing makes fixture setup fail before the idmapped-mount test
-  body runs. [Original submission](https://patch.msgid.link/202611031639
-  24.641377-1-sashal@kernel.org)
+  The read side, `__hfs_ext_read_extent()`, already has exactly this
+`entrylength != sizeof(hfs_extent_rec)` check. The write side lacked it.
+- **2.4 Quality.** Obviously correct. It only adds early error returns
+  in paths that previously continued blindly. On error the flags stay
+  dirty, which is the correct state.
+  - The only new behaviour is that callers now see errors.
+    `hfs_write_inode()`, `hfs_extend_file()` and
+    `__hfs_ext_cache_extent()` already propagate `res`.
+  - Regression risk is low.
 
-### Phase 2 — Diff
+## Phase 3: Git history
+- **3.1 Blame.** The insert call and the `hfs_bnode_write()` call date
+  to `^1da177e4c3f41` (2.6.12, 2005). The `hfs_bmap_reserve()` hunk is
+  from 2018. The bug has been there since the start of git history.
+- **3.2 Fixes: target.** None; not applicable.
+- **3.3 File history.** Recent HFS work is mostly hardening (CNID
+  validation, bitmap corruption check, offset/length signedness). A
+  close sibling exists: 627b7865c062f "hfsplus: validate extent record
+  length before writing it back" (v7.3-rc1). It is the same entrylength
+  bug on the HFS+ side, and is already in this tree.
+- **3.4 Author.** Occasional contributor; the only other commit is
+  21668258995bd (hfs setattr). It went through the subsystem maintainer.
+- **3.5 Dependencies.** None. The helper uses only existing struct
+  fields and types. It is standalone, not part of a series.
 
-- **2.1 Record:** One file, one hunk, `+1/−1` in
-  `tools/testing/selftests/mount_setattr/Makefile`. No C function
-  changes.
-- **2.2 Record:** The hunk appends `-D_FILE_OFFSET_BITS=64` to the
-  existing `CFLAGS` for `mount_setattr_test`. Its effect is visible
-  during normal fixture setup, when the test opens the image and sets
-  its size before invoking `mkfs.ext4`. [Makefile](/home/sasha/linux-
-  cve/tools/testing/selftests/mount_setattr/Makefile:3) ·
-  [Fixture](/home/sasha/linux-
-  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:1046)
-- **2.3 Record:** This is a userspace type-width bug. On i386, the
-  original executable imports `ftruncate`; the patched executable
-  imports `ftruncate64`. A focused runtime check measured `off_t`
-  growing from four bytes to eight and the resulting file size growing
-  from zero to exactly 2 GiB.
-- **2.4 Record:** The fix preserves the intended image size and corrects
-  the interface used to request it. The flag applies to the whole test
-  executable, so it can also select large-file variants for other libc
-  calls there. Both x86-64 builds succeeded, and the file-size check
-  succeeded before and after on x86-64.
+## Phase 4: Mailing list
+- **4.1** `b4 dig -a` found v1 through v6 (2026-09-20 to 09-28), and the
+  committed version is v6.
+  - Slava's v1 review asked about the ignored `hfs_bnode_write()`
+    result, which led to the second hunk.
+  - Later rounds produced the reusable helper, `size_t` for the expected
+    length, and `-ERANGE`.
+  - Slava gave his Reviewed-by on v6. There were no NAKs.
+- **4.2 Reviewers.** The HFS maintainer reviewed every revision.
+- **4.3 Bug report.** None; found by code inspection.
+- **4.4 Related.** Slava proposed refactoring `hfs_bnode_write()` to
+  return errors as future work. That is not a prerequisite.
+- **4.5 Stable discussion.** A lei search of lore found no stable
+  discussion of this patch.
 
-### Phase 3 — Git history
+## Phase 5: Semantic analysis
+- **5.1 Function.** `__hfs_ext_write_extent()`.
+- **5.2 Callers.**
+  - `hfs_ext_write_extent()`, called from `hfs_write_inode()` (inode
+    writeback) and from `hfs_extend_file()` at `insert_extent:` (every
+    file growth that needs a new extent record).
+  - `__hfs_ext_cache_extent()`, used by block mapping and truncate.
+- **5.3 Callees.** `hfs_brec_find()`, `hfs_bmap_reserve()`,
+  `hfs_brec_insert()` and `hfs_bnode_write()`. `hfs_brec_insert()`
+  returns errors from `hfs_bnode_find()` (I/O error or corrupt node) and
+  from `hfs_bnode_split()`.
+- **5.4 Reachability.** Plain `write()` or `truncate()` on a mounted HFS
+  volume reaches it. Mounting needs privilege or an automounter, but
+  desktop automount of removable HFS media makes a crafted image a
+  realistic attack vector.
+- **5.5 Similar patterns.** The HFS+ twin was fixed by 627b7865c062f.
+  HFS's own read path already has the length check.
 
-- **3.1 Record:** `git blame` traced the 2 GiB argument to
-  `d37d4720c3e79`, which increased the image from 2 MiB because the
-  smaller image could fail ext4 setup. The old size is present in
-  `v6.15` and the new size in `v6.16-rc1`. The introducing commit is an
-  ancestor of the local `v7.3.6` snapshot. The Makefile flags line was
-  last edited by `5d11f2d0eb39d` for a kernel-header search-path fix.
-- **3.2 Record:** There is no `Fixes` trailer to follow. I verified the
-  introduction independently from the blamed commit’s diff and release
-  ancestry.
-- **3.3 Record:** Recent history includes `c465f5591aa84`, which raised
-  the fixture’s tmpfs capacity, and `0bd92b9fe538b`, which moved a
-  wrapper header. Neither changes the width of the `ftruncate()`
-  argument.
-- **3.4 Record:** Sasha Levin’s path-limited history shows other
-  selftest work, including the same-day 32-bit `statmount` warning fix
-  `de48f2a93e4f2`. `MAINTAINERS` lists Christian Brauner and Seth
-  Forshee for the idmapped-mount tests. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:10093)
-- **3.5 Record:** The candidate references no prerequisite commit or new
-  helper. The exact patch applies and the patched test builds against
-  the local source.
+## Phase 6: Local tree (v7.3.6)
+- **6.1 Buggy code present?** Yes. `fs/hfs/extent.c:124` drops the
+  insert result, and `fs/hfs/extent.c:129` does the unchecked
+  `hfs_bnode_write()`.
+- **6.2 Applies?** `git apply --check` of the upstream patch on v7.3.6
+  succeeds cleanly.
+- **6.3 Already fixed here?** No HFS equivalent is present. The HFS+
+  sibling is in this tree, and stable also took it for 6.12.y
+  (af09bbb010f0d) and 6.18.y (fe976b0e3c8a4).
 
-### Phase 4 — Mailing list
+## Phase 7: Subsystem
+- **7.1** `fs/hfs`, a legacy filesystem: **important** for its users
+  (removable/legacy Mac media), **peripheral** overall.
+- **7.2** Actively maintained, with a steady flow of hardening fixes
+  that stable trees take routinely, such as 00c14a09a70e and
+  966cb76fb285.
 
-- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
-  Its revision search found one v1. The two-message thread contains the
-  submission and Brauner’s reply confirming application to `vfs.fixes`.
-  Neither message raises an objection or requests a stable backport. [Su
-  bmission](https://patch.msgid.link/20261103163924.641377-1-
-  sashal@kernel.org) · [Maintainer
-  reply](https://lore.kernel.org/all/20261105-beurteilen-derzeit-
-  auszog-9c0e0ea59233@brauner/)
-- **4.2 Record:** `b4 dig -w` and the message headers confirm that
-  Brauner and Forshee were addressed, with Shuah Khan, `linux-fsdevel`,
-  `linux-kselftest`, and `linux-kernel` copied. Brauner replied. The
-  thread has no individual review or testing trailers.
-- **4.3 Record:** The author reported testing with GCC 16 and Clang 21
-  using `-m32`, and reported the same warnings in KernelCI’s 32-bit ARM
-  builds. The linked message is the patch submission. I found no
-  separate bug report or affected-user count. I independently reproduced
-  the x86 failure.
-- **4.4 Record:** The maintainer’s reply identifies this as patch `1/1`.
-  The revision and author searches found no companion patch required for
-  this fix.
-- **4.5 Record:** The exact-subject stable-list search returned no
-  match. A broader search found older fixture-size and page-size
-  patches. I found no stable-specific nomination or objection for this
-  change in those results.
+## Phase 8: Impact and risk
+- **8.1 Who is affected.** Users of HFS volumes.
+- **8.2 Trigger.**
+  - Insert failure: I/O error or corrupt node during extent insert or
+    split.
+  - Length check: a crafted or corrupted image that is then written to.
+- **8.3 Severity.**
+  - Silent loss of extent metadata, with no error returned: **medium-
+    high** (data loss).
+  - OOB read of kernel memory written to disk: **high** on crafted
+    images (info leak).
+- **8.4 Risk vs benefit.** About 25 lines, error paths only, maintainer
+  reviewed, no follow-up fixes upstream. Low risk, moderate benefit.
 
-### Phase 5 — Code semantics
+## Phase 9: Synthesis
+- **For:**
+  - A real error-handling bug causing silent metadata or data loss.
+  - Closes an OOB read and info leak on crafted images that stable
+    already accepted fixing for HFS+.
+  - Small and maintainer reviewed.
+  - Applies cleanly.
+  - The bug dates back to 2.6.12.
+- **Against:** No reporter, and the trigger needs I/O errors or a
+  corrupted or crafted image. The existing-record OOB is probably hard
+  to reach, since the read path validated the same record earlier; it
+  needs a corrupt tree where the write-path lookup lands on a different
+  record.
+- **Stable rules:**
+  1. Obviously correct and tested: PASS (author's QEMU negative testing,
+     maintainer review).
+  2. Real bug: PASS.
+  3. Important: PASS (metadata loss, OOB read / info leak).
+  4. Small: PASS (+27/-2).
+  5. No new features or APIs: PASS (internal static inline helper only).
+  6. Applies to this tree: PASS.
+- **Exception category:** none applies.
 
-- **5.1 Record:** No function is edited. The affected code is
-  `FIXTURE_SETUP(mount_setattr_idmapped)`. [Setup
-  definition](/home/sasha/linux-
-  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:994)
-- **5.2 Record:** Ten `TEST_F(mount_setattr_idmapped, …)` cases share
-  this setup. The kselftest harness calls the fixture setup in the test
-  child and stops before the individual test body on setup failure.
-  [Harness call site](/home/sasha/linux-
-  cve/tools/testing/selftests/kselftest_harness.h:437)
-- **5.3 Record:** The relevant setup sequence is `openat()` →
-  `ftruncate()` → `mkfs.ext4` → loop mount. The assertion checks the
-  return from `ftruncate()` immediately. The local kernel’s
-  `ksys_ftruncate()` returns `-EINVAL` for a negative length. [Fixture
-  sequence](/home/sasha/linux-
-  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:1046) ·
-  [Kernel length check](/home/sasha/linux-cve/fs/open.c:198)
-- **5.4 Record:** Running the userspace selftest reaches this path
-  through the harness. The full fixture first creates a mount namespace
-  and performs mounts. The file-size failure itself was reproducible
-  with an unprivileged process and an ordinary temporary file.
-- **5.5 Record:** The local `memfd` and futex selftests also use
-  `-D_FILE_OFFSET_BITS=64`. There is one `ftruncate()` call in the
-  `mount_setattr` test directory. [memfd Makefile](/home/sasha/linux-
-  cve/tools/testing/selftests/memfd/Makefile:2) · [futex
-  Makefile](/home/sasha/linux-
-  cve/tools/testing/selftests/futex/functional/Makefile:6)
+## Verification
+- [Phase 1] Read the upstream commit f278d04be3acf in `origin/master`
+  (`git describe --contains` reports `pm-7.4-rc1-2~30^2`). Tags are as
+  listed, with no Fixes:, Cc: stable or Reported-by.
+- [Phase 2] Read `fs/hfs/extent.c:110-133`: insert result dropped,
+  unchecked `hfs_bnode_write()`.
+- [Phase 2] Read `fs/hfs/bfind.c`: `entrylength = len - keylen` comes
+  from disk values.
+- [Phase 2] Read `fs/hfs/bnode.c:95-118` and `btree.h:151-171`: the
+  length is only clamped to `node_size - off`, then `memcpy_to_page()`
+  copies from `buf`.
+- [Phase 2] `fs/hfs/hfs_fs.h:48`: `cached_extents` is a 12-byte
+  `hfs_extent_rec`.
+- [Phase 2] `__hfs_ext_read_extent()` already checks `entrylength !=
+  sizeof(hfs_extent_rec)`.
+- [Phase 2] `fs/hfs/brec.c:65-175`: `hfs_brec_insert()` returns errors
+  from `hfs_bnode_find()` and `hfs_bnode_split()`.
+- [Phase 3] `git blame`: lines from `^1da177e4c3f41` (2005),
+  `9509f17851da29` (2013) and `54640c7502e5ed` (2018).
+- [Phase 3] `git log f278d04be3acf..origin/master -- fs/hfs/extent.c
+  fs/hfs/btree.h` and a `--grep` for the SHA: no follow-ups or fixes-of-
+  fix.
+- [Phase 3] 627b7865c062f (HFS+ sibling) is in v7.3 and in
+  stable/linux-6.12.y and linux-6.18.y.
+- [Phase 4] `b4 dig -a`: v1–v6 found.
+- [Phase 4] `b4 dig -m`: read the maintainer's reviews of v1, v2, v4 and
+  v5, then Reviewed-by on v6. No NAKs and no stable nomination.
+- [Phase 4] `lei q` (f:davyfelipe34, s:hfs): 10 messages, none on
+  stable.
+- [Phase 5] grep for callers: `hfs_write_inode()` (`inode.c:475`),
+  `hfs_extend_file()` (`extent.c:461`), `__hfs_ext_cache_extent()`
+  (`extent.c:174`). All propagate errors.
+- [Phase 6] `git describe HEAD` = v7.3.6; the buggy code is present.
+- [Phase 6] `git apply --check` of the upstream patch: clean.
+- [Phase 7] Memory records show earlier HFS/HFS+ hardening fixes
+  (00c14a09a70e, 966cb76fb285) backported across stable.
+- UNVERIFIED: I did not compile the patch on this tree. It uses only
+  existing types and struct fields and applies cleanly.
+- UNVERIFIED: I did not reproduce a concrete trigger for the existing-
+  record OOB on HFS. It is inferred by analogy with the HFS+ sibling and
+  from the code paths.
 
-### Phase 6 — Applicability to the local tree
-
-- **6.1 Record:** At `1a0388846138e`, Makefile line 3 lacks the flag and
-  test line 1048 passes `2147483648` to `ftruncate()`. The checked-out
-  stable source contains both conditions needed for the bug.
-- **6.2 Record:** `git apply --check --verbose` passed. The target
-  Makefile and test source are each byte-for-byte identical to their
-  counterparts in the candidate’s parent. No adjustment is needed.
-- **6.3 Record:** The scoped history and source checks found no
-  equivalent local fix. Building and running the unpatched snapshot
-  confirmed the bug remains observable.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **IMPORTANT**, with impact confined to filesystem
-  selftest coverage. The affected executable tests VFS idmapped mounts.
-  The patch changes only its build flags. [Selftest
-  target](/home/sasha/linux-cve/tools/testing/selftests/Makefile:81)
-- **7.2 Record:** The directory’s recent history shows ongoing
-  maintenance, including fixture sizing, new mount test cases, and
-  harness integration. The history identifies the 2 GiB size change
-  specifically as the origin of this failure.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** Affected users are developers and CI systems building
-  this selftest for a glibc ABI whose default `off_t` is 32 bits. The
-  failure removes coverage of all ten tests sharing the fixture.
-- **8.2 Record:** The trigger is deterministic whenever such a build
-  reaches image creation. It requires neither memory pressure nor a
-  race. Building the test also fails if the conversion diagnostic is
-  promoted to an error.
-- **8.3 Record:** **MEDIUM** severity for kernel validation. The
-  original executable failed all ten tests at line 1048, obscuring
-  whether the kernel’s idmapped-mount operations worked. The observed
-  failure was in the test process.
-- **8.4 Record:** **High benefit for affected test runs, low regression
-  risk.** The same guest ran both binaries: `0/10` passed before and
-  `10/10` after, with zero skips. The patch changes one compiler flag
-  for one executable. [Before-and-after test log](/tmp/mount-setattr-
-  review.EkpVThBY/fixture.log:56)
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** Evidence for backporting includes a reproduced runtime
-  failure, successful before-and-after testing, a maintainer-confirmed
-  standalone patch, and clean applicability. The limiting factor is the
-  narrow population affected. ARM execution and the total number of
-  affected users remain unverified.
-- **9.2 Record:** Applying the requested criteria to the local tree
-  gives the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Correct 2 GiB file size and
-  ten passing fixture tests |
-  | Fixes a real user-visible bug | PASS | Ten reproducible false
-  failures in the 32-bit selftest |
-  | Important issue | PASS | An entire fixture loses coverage; strict
-  builds also fail |
-  | Small and contained | PASS | One Makefile line replaced, `+1/−1` |
-  | No new feature or API | PASS | Uses an existing libc build flag |
-  | Applies to the local tree | PASS | Matching source blobs, clean
-  apply check, successful build |
-
-- **9.3 Record:** The **build-fix** exception applies. Correcting the
-  build also restores runtime test coverage.
-- **9.4 Record:** The direct backport is warranted for the starting
-  `v7.3.6` snapshot.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, `HEAD`, version Makefile, and `make
-kernelversion`. Found the exact candidate by path-limited subject search
-on `origin/master`; the local `master` search returned no match. Read
-its full message and trailers. |
-| 2 | Inspected the patch, line counts, local Makefile, fixture, and
-glibc declarations. Built the actual target before and after with Clang
-21.1.8. Both x86-64 builds passed. The initial i386 builds lacked
-development headers; after extracting matching glibc development files
-under `/tmp`, both built and only the original emitted the narrowing
-warning. `nm` confirmed the i386 symbol change. |
-| 3 | Blamed the flag and size lines, inspected the introducing diff,
-checked release-tag contents and ancestry, and searched file, subsystem,
-and author history with path limits. These checks distinguished the
-image-size regression from nearby fixture fixes. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both archived
-messages. Direct web requests failed, including HTTP 403 from the HTML
-endpoint. Public-inbox mailbox queries succeeded for the bug
-description, author, and stable-list searches. |
-| 5 | Semcode was unavailable. Inspected the harness macros, ten fixture
-registrations, libc prototypes, syscall length check, and analogous
-selftest Makefiles. The built executable’s test listing confirmed the
-ten cases. |
-| 6 | Compared Git blob IDs and ran the exact diff through `git apply
---check`. After detecting the concurrent checkout change in the reflog,
-rechecked the source and harness against the original commit. |
-| 7 | Read the idmapped-mount and kselftest `MAINTAINERS` entries, top-
-level selftest target list, and the latest 20 path-limited subsystem
-commits. |
-| 8 | Verified that `-Werror=constant-conversion` fails before and
-passes after. The sandbox blocked native i386 execution and mount
-namespace creation. A separate unprivileged i386 run returned `EINVAL`
-before and produced a 2 GiB file after. Both x86-64 probes produced 2
-GiB. The disposable VM then ran all ten actual i386 fixture cases with
-each binary and shut down successfully. |
-| 9 | Checked the local stable rules against the verified diff, build,
-and runtime results. The ARM observation is attributed to the submitter;
-the independent runtime evidence is from x86. |
+The fix stops silent loss of extent metadata when `hfs_brec_insert()`
+fails, and adds the same 12-byte length check that stable already took
+for HFS+, which blocks an OOB read and kernel memory leak into the image
+on crafted volumes. It is small, reviewed by the maintainer, has no
+dependencies and applies cleanly to 7.3.6.
 
 **YES**
 
- tools/testing/selftests/mount_setattr/Makefile | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/hfs/btree.h  | 19 +++++++++++++++++++
+ fs/hfs/extent.c | 10 ++++++++--
+ 2 files changed, 27 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/mount_setattr/Makefile b/tools/testing/selftests/mount_setattr/Makefile
-index 4d4f810cdf2c1..2e5b16fcdf10c 100644
---- a/tools/testing/selftests/mount_setattr/Makefile
-+++ b/tools/testing/selftests/mount_setattr/Makefile
-@@ -1,6 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
- # Makefile for mount selftests.
--CFLAGS = -g $(KHDR_INCLUDES) -Wall -O2 -pthread
-+CFLAGS = -g $(KHDR_INCLUDES) -Wall -O2 -pthread -D_FILE_OFFSET_BITS=64
+diff --git a/fs/hfs/btree.h b/fs/hfs/btree.h
+index b4c3f2a314710..1f703f2c53d8c 100644
+--- a/fs/hfs/btree.h
++++ b/fs/hfs/btree.h
+@@ -84,6 +84,25 @@ struct hfs_find_data {
+ 	int entryoffset, entrylength;
+ };
  
- LOCAL_HDRS += ../filesystems/wrappers.h
++static inline bool is_hfs_bnode_range_valid(struct hfs_find_data *fd,
++					    size_t expected_len)
++{
++	struct hfs_bnode *node;
++
++	if (!fd)
++		return false;
++
++	node = fd->bnode;
++	if (!node || !node->tree)
++		return false;
++
++	if (fd->entryoffset < 0 || fd->entrylength != expected_len)
++		return false;
++
++	return (u64)fd->entryoffset + fd->entrylength <=
++	       node->tree->node_size;
++}
++
  
+ /* btree.c */
+ extern struct hfs_btree *hfs_btree_open(struct super_block *sb, u32 id,
+diff --git a/fs/hfs/extent.c b/fs/hfs/extent.c
+index f066a99a863bc..26357086517fc 100644
+--- a/fs/hfs/extent.c
++++ b/fs/hfs/extent.c
+@@ -121,12 +121,18 @@ static int __hfs_ext_write_extent(struct inode *inode, struct hfs_find_data *fd)
+ 		res = hfs_bmap_reserve(fd->tree, fd->tree->depth + 1);
+ 		if (res)
+ 			return res;
+-		hfs_brec_insert(fd, HFS_I(inode)->cached_extents, sizeof(hfs_extent_rec));
++		res = hfs_brec_insert(fd, HFS_I(inode)->cached_extents,
++				      sizeof(hfs_extent_rec));
++		if (res)
++			return res;
+ 		HFS_I(inode)->flags &= ~(HFS_FLG_EXT_DIRTY|HFS_FLG_EXT_NEW);
+ 	} else {
+ 		if (res)
+ 			return res;
+-		hfs_bnode_write(fd->bnode, HFS_I(inode)->cached_extents, fd->entryoffset, fd->entrylength);
++		if (!is_hfs_bnode_range_valid(fd, sizeof(hfs_extent_rec)))
++			return -ERANGE;
++		hfs_bnode_write(fd->bnode, HFS_I(inode)->cached_extents,
++				fd->entryoffset, fd->entrylength);
+ 		HFS_I(inode)->flags &= ~HFS_FLG_EXT_DIRTY;
+ 	}
+ 	return 0;
 -- 
 2.53.0
 
