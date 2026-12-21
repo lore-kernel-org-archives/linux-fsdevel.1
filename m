@@ -1,96 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797843159;
-	b=4/RbBKXJGgmj3sphTy/NlXusLNLWs7hljyW9V/6x/Nrcv0Tg19fU0HEDqHQdZLp+H4Wb
-	 MP0SEs/rRqvdIQTI9JTT7dh7UCtfEAzxCxlCvQcuEtzDsA3wD6tkBSceDe4ceWt88Gvz/
-	 hd/hu2p5+h4UYAGw6O2FujQZ0nQ4XB/x/jFKajCEYFFTIf4cTQ3pn5ByvxK1wPFIurA7t
-	 pNyxPjMdaTLTqYAQwz8AFwsFK0UIsqwztCRZk/NeFt2BVNbwzosWVbIX7vXPgJXJpQDL4
-	 s1emGuEwmch4jQ2E2SWdtEd542cCrNY9H/Cuh6bsOKtQvK4HLRiT1ZA9b+V3sVpDLzQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797843159;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797845281;
+	b=nN9GqfBS5riBGSfjhvmNEui29Nb36IkQBuXnZGTlo+scR02e4DiZHuwl8wYmMM0B4M8Y
+	 Uve9vgg3if7o4hqk+1Kus/1Dc3rMsAmLQro9ZJo5wzLt9mYCRKNj9fBeDx3WunwLep1ua
+	 2KtMkaZygC3gfMXdGovVNSIPFfz+gbez88W+JFq7vJ6BZ0AZjyOsro0fikED89Zn3J6iT
+	 NAD6sykXw+/wHuEOrIsOyg+CfJKdNW7FtooGvXt/g6Sa6rsx7B846BdGt9QKi+HMAfF5G
+	 yi80IJnyZKkihdEPYjgpsIeLAfGerD4tEzy+d7PQ4ehogXC2R3bgMbHGuCb5gqllqBw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845281;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=b5mhx+eNSDmypXkwy7koYv74wcQvLQWs6iwdJAyeBV0=;
-	b=ftb6AuMClbesk5aqU8BNBn6bo+YNlPS8UVVH72OeWyBPBNU4onpgNh6mUagCa30zvsgW
-	 N1DHdymIbAjW+bpZ/petl2OwCs8MB4zEmAWi/zrjrXkSzY0Tn3Co9TEBvEnNXfGuO/c+r
-	 vMtt5kpujrUNlZKagfcLJ6EccEAklSS6KAyL9k+9d2GgFMcty8LZXKzxSaLGtmXG4zlZh
-	 3JV/VF8AbvL5/MP0Qvn7Q8VMdqzHiY4YQ8SJo3HtcP4W3MJC2J9Fd44WiFKshRFAOlmUm
-	 6Gk/ZgmCp7I73lmIrjOoWyrpHKDEyJI2Q+Fadtq1lzkwhqLJVBbB5Tg42USjNYri1qw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Zaq+pstR;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=xIpI7JouhhGzHb4tfg7aUnwkP9AGPeS6hqndAaS3ODQ=;
+	b=Kr7Y0jkuKqAKxxHxpomY5swNpSyriq01S1FedYHq2y+SK16e2wuddEjW0P6SyZFyVZDT
+	 H3oz89gr9yfSRXo0iNI0t+hCvJr9CcdodAhkLJgDV8Z5sU5I7V33wHJfDJ2Z4V1h4Ml1c
+	 xlbAO71h43vX+ZCgLaBCmFfj1XVGkB6+KGCoeiQ8xC/bIlBE00dRQovpqWgPfAFPx3EZ7
+	 91bpznd/11gMd9jTKUEUf4zrsKc7QV5zMDygckuvwWcWQX5J1zc6r5eFsRDQw/Almn7lx
+	 PFgV59hTXnB1jFijH1O41AlSAfGU1NbO5du5Ywkzrriy6L9NOH0EzU17oy+sDVfovOQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hxheChDN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11402606A334
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 08:52:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11402606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61ADB606A31A
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 09:28:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61ADB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Zaq+pstR
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f52b18e6d0so18847705ad.0
-        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 00:52:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hxheChDN
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6d1cbe8fcc8so290316a12.2
+        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 01:28:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797845280; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YgG7wu7iqNu0W4kNB/VgP6MmCb7KzbZdw79IQBHXtpgU2wjooNhNOqm2gYGd+gT53F
+         6ynUAIl6ns0GEMrkpfZfWVXQNM5WAPsVk/Qz58AOD6NrvK48rhDHgpew5utETUDYpSq2
+         yMYSZi6HqAEvLTa6IH7s+z9qweWGWZDOquDLbIs53MeqXLETGo3olRniN1y+RkxQRCr0
+         PhnewAqtllwM0sWlij4xjm65HiPs/siw+aJ6rFE5Hh0Ui2jqXehPCZM0VeMQlf51oBxQ
+         KmMvKxVoGbOdIwwBoA9pjNvfdqaKF8HRs7othlRUQ4u89Db22+B8LxdNJ1X09e6jxVQi
+         rx1w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=xIpI7JouhhGzHb4tfg7aUnwkP9AGPeS6hqndAaS3ODQ=;
+        fh=VR/BNXXd6KxAFUoET7GDWhXFPYon3XA1+ED5icXM4J4=;
+        b=HfIYt9+5a800X5pTawcuLz/ag/qC0uf7J2Cx4Daj6LMKVZifpBQJyNUwE58v8W37NU
+         X6wcYh2/J8QdS0AxO14MTaFuTK0UadSsHRM0ddIyrRsQmSq6GJCyKMPaOJabGfbbmM2e
+         kiRyzzuiSW4xFkhHZWtngc/kPhc/cVpuZ1UvxmhyDgHyU0MsSfxwdhEwj3cqnBVFvUJs
+         J7uqll2088s6PwbawxS4BD3mcfny56mfu/hjz/RtiDU8gqa1qwqvhefmMsJZ042O1CQV
+         cx5ynhlmn0zrw960QCQmrsKwPC8DAshKaM+WgH8anuJsENe+mKTdqIKheWbfNCIKfCTp
+         mBDw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797843157; x=1798447957; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b5mhx+eNSDmypXkwy7koYv74wcQvLQWs6iwdJAyeBV0=;
-        b=Zaq+pstRA3zJEzXVeGzOJny/p14pDzpfYz0XwFne0qN07q8Q2ajxaKCox/ptYf1Xye
-         Zk1FogueEu5EHGqZpelLgosI5s/nqWqvj7UXzrUWIM+rQ0JRA7ZsUZEZDMPNhDP3Kn0T
-         PI1z5vTrmGLHY3sX2+5oKt/hkayBNfYMu27BWhQrYV0nxLW6VqoajCclzpKU/23iZEsA
-         VKI6i6FAYJAls0qIcgeun8VaYWTWWyIqjtpUNZTYLwZuGu5eLKKj0Dg3ZhTqSEwfy8nB
-         j+9GeNZngszuCqnCzScsVF5hFkIeTQRMD+7E19yPbPowJLHaAk8hI7OYX3+emQW6a0AE
-         y1vw==
+        d=gmail.com; s=20260707; t=1797845280; x=1798450080; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xIpI7JouhhGzHb4tfg7aUnwkP9AGPeS6hqndAaS3ODQ=;
+        b=hxheChDNdzZsu9m1DiCRZCXnjrhQVg8vgKq5f5HBvX8Rdy3luA7ehDROs6z5zkDrz9
+         BXVjJWUebw0epkeRHSP3a48HtxZb10pMLxArD7zkpk9BnYZ/G2msWVW8VtI09Hh7jocv
+         TOoAI0mJdCZpLCisYu72t7g45wZs1Q3eCTCZw6q4Z66CLIvOnv81HixkHR12KNz8PTFH
+         VC4kfMRbP8Q4BdOmfZ64QYwkTGf+PnuPuOeheJoXmcPBh/TsqPLEbQAxWQ8+OQNqkHHc
+         g3k5hY/n9KTPtkKPsZXC6d7qsEGJHWoAovl2kD7Vb7NMKIznTaPmTAU3WVbqy+bfr/Cp
+         zknw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797843157; x=1798447957;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b5mhx+eNSDmypXkwy7koYv74wcQvLQWs6iwdJAyeBV0=;
-        b=igNfenkOhN05TwAk9GZPeiJmr6uvHZjuXmMfxMDwZ11JBxGAKf3lTjelxs4o8lN8dk
-         XbvTwOPfQA0LiXjMZjeVPL0S8Dl9LFkUhV2n927fMx3OaXHj8i9QAK7zGrZEH0pHdUtD
-         81jOchKVcokF3MINT6TVA6iMRgMtJmLXnLCfSWNFfZa2SvnJqjdoCcHpV3RNEIsC8sTS
-         QMkNfcSVj+L+LzEYbFbFzxhC79zAd/P8kxy/vwWK1liS8B6QXO0/zTebPMAS3Zqe8M5K
-         WKsVfs/wHAKg5nFBmrSFMzXiNmW+vcAVPH4P3pnWIIv23saDLdV7bNoKP5GFkf0TfbFq
-         Qkww==
-X-Forwarded-Encrypted: i=1; AL+hErH5zNpgWmddM1UoUpnLpAyUCz56JRPYUUGzOWKLoxU38qKYjQYybVhVpPniz8QrTwdGXbx+qeiTE8IX7kEu@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYoLY3fXBLo8pdgooGdbjbhxtLM6uvkyJeASj8nH7SNXF09er4
-	f1Fw0Y7eeD1ktAUQTuOoNrlMX7SeAx/1TaQ22gzx180XQZEBb2CTTb0ceZ+AQoPCmfw=
-X-Gm-Gg: AZFdTZfku3vhx+PxWdHRbRcUJKCBX/aT4I7kqZt3Vpo0gWxIbP8qf//NETc9B8mfOiN
-	pZbaDkmoMwlyZjhfJXdffZ7vqDR0GimGOHk2T0WT4AxBA/offZCfTWKhnQBaXI1g9gRwU2jnzph
-	bC7lvoiJX02CvR+0WjnMifmXrzfSjphrbHrhTPtTnb+7+i5ApK9gGUsnWBBVNvC0479BjB8ehix
-	MJiIwtMNcDJTAeWoFWdlsoTKE/VLlNXXrIcibpnTZwfnktw1KmONF7anwpPF3XcD9wrS7pJIyFs
-	4QD3nsW7DC/AzHWG4oQJupjw/z0T48y2FjmukXxWaDXYNRdhBvpE/zDi0iuhk7+hPYfF39F9aXf
-	8w9TVhoykz8twpH2k49vylR1jNuY5M0H4dk7UWCfkweXrUzJohtraV/+EE0sXld4uFbNF/9EIIq
-	e3bK931OnqNhobQWBv0pvfOePisgr7Y2RQL+5c6LEZioLOOBrxTBCVtkKpcfi+Nf3H1Bv4jmqWg
-	7w6T58YkDYcN5uA69v4ijUYoRHP3fOBK30+5wYpgj3qjlBnbBCjiaAJ/GuQmcS5HMb2JmC1+BsI
-	ON/a1rMg3vpDhLokiLL4aPGmkPMvLJ7p//OuRTEh9McA9b0jrLCoaol9s2JaHhnjyQ7ngR6a4LF
-	Y
-X-Received: by 2002:a17:903:37cd:b0:2f7:12e6:2dd5 with SMTP id d9443c01a7336-2f712e63074mr35379805ad.44.1797843157297;
-        Mon, 21 Dec 2026 00:52:37 -0800 (PST)
-Received: from localhost ([116.132.239.52])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59abee659sm36930865ad.46.2026.12.21.00.52.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 00:52:36 -0800 (PST)
-From: Julian Sun <sunjunchao@bytedance.com>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>
-Cc: Miklos Szeredi <miklos@szeredi.hu>,
-	Amir Goldstein <amir73il@gmail.com>,
-	linux-fsdevel@vger.kernel.org,
-	linux-unionfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] fs/namespace: call clone_mnt() outside namespace_sem in clone_private_mount()
-Date: Mon, 21 Dec 2026 16:52:31 +0800
-Message-Id: <20261221085231.1234482-1-sunjunchao@bytedance.com>
-X-Mailer: git-send-email 2.39.5
+        d=1e100.net; s=20260707; t=1797845280; x=1798450080;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xIpI7JouhhGzHb4tfg7aUnwkP9AGPeS6hqndAaS3ODQ=;
+        b=ZBll3Fcj3GCxuf6Bi/0uEourvT6TOg97BxfFj8t57P0Ba6s7Nnbu62VM4XflZg0BhE
+         OYumgC51K+qzORVNFJGox7cCSD/z9I2AIFFGKHwNo+WyAgqoAOQeM5z7j0dhAkpj/w3r
+         opYW//z6Ux3kaN2P3nVX3ifDPNx2z78HIJqKDMakZS8+Ew1ZIzXXlmddpo4txHDthX5e
+         DoKh0OyKhokxPBcgii2zhq8aDwRcdcmmQDYwGQFWTgtxYqZeEsnn/AeXDwZX6gIOKrxK
+         TNJun+TUD42Pn5odqKns4ZTdGi2E2PnlhTtY7W6NVN4LYO3HG7WGRCyk0oy7+OKQ9HNc
+         F6OA==
+X-Forwarded-Encrypted: i=1; AL+hErEiN5sYasq3dM/FXvx1tVGlGyYujWy9E4Dbyo2APW9Wvj3mNJTfGewsRBbrT0XaniZb1gZEd5OSD4P7bH9T@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjJideMBxl16ThDMuUUYY8AKTzWiXXzyri2kW0xcmoWLFnXOZX
+	Z8mJaziY0IB/A/pl4eWhBXw7DGNTTMz42aYaCrsQF1ROzTPVfzysBFByxjffTum9REEIsyO457C
+	WKwQ1K3yGwmzysUUv0otUCKj6415oZf4=
+X-Gm-Gg: AZFdTZf+Mooz+q9St9ZxGsQDZ5spArfu7ItyO0cDNzHNRHPASpHotB6s4T+gT17iCO8
+	dw3BJV/t4chOLdHvFUh5AIKhA0filrYoYpmRdP5+ZS5F3EBtitpydmYr9kAam6zPdNXlmiIV6Cl
+	OfEnOp8kPdUQr2LOTrqmXrlSxoEDcoJSZFS5/LtoFm1UlMwMtBGW4CK8+E829JOlK5CyTaL8lJ3
+	H3tUPCILV10ABZ7AgKnNnS27PI2aLLxVy7P1aLHWzPRV77fLAvoplnar4HaF3882j53RpG5TFmU
+	0TUUdZEF9p0eA2xeclCjeTbT7xIerQ1xeMYNOMFMss4uy5ssGS+d6gWW+v/jA4unfH77C4WwqDG
+	7Mv0tqakNhtohOyXYUT5QGPYqcOfnAWW2Mmtg55Nd9v/GQTE9j5UBSuWpaKGduuOYh2M7+IfX/b
+	p7yGy0Fk955Ah6dfI=
+X-Received: by 2002:a05:6402:c4c3:10b0:6c8:7f3a:5a09 with SMTP id
+ 4fb4d7f45d1cf-6ce613e50e2mr2195013a12.1.1797845279499; Mon, 21 Dec 2026
+ 01:27:59 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -100,106 +105,47 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
+ <20261211-b4-ovl-containerized-sync-v8-2-38df60ef4bec@bacik.io>
+ <ayTp19lVds3Ih1lF@infradead.org> <1797586802.7e8df8ff7dcb51c0@bacik.io>
+ <CAOQ4uxizP9yS=yitNphPYmWLO4VveRMO6rL3FcvQC5JMyk40Aw@mail.gmail.com>
+ <20261219-zeltlager-distanz-aussicht-d0de8d1354ae@brauner>
+ <CAOQ4uxg4_b8kNMacEsm4d=KOvViXbw=9JXraOCoQDYtA_psZRw@mail.gmail.com> <ayi7OFqQVuUh2qcb@infradead.org>
+In-Reply-To: <ayi7OFqQVuUh2qcb@infradead.org>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Mon, 21 Dec 2026 10:27:47 +0100
+X-Gm-Features: Aa3M54piFoxEWV-PR9mQSzvo4KmsBlaLvCXEA8g75-x8THJFdEfZ_4Q1B-52ZXQ
+Message-ID: <CAOQ4uxiJ98PWWdYXZCfXE-iPuCQ1x9h3RbE-ZN3Lksj-WP6vdA@mail.gmail.com>
+Subject: Re: [PATCH v8 2/9] ovl: expand fsync mount options
+To: Christoph Hellwig <hch@infradead.org>
+Cc: Christian Brauner <brauner@kernel.org>, Josef Bacik <josef@bacik.io>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	Chris Mason <mason@kernel.org>, Chengguang Xu <cgxu519@mykernel.net>, 
+	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, linux-unionfs@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-clone_private_mount() currently holds the global namespace_sem shared
-across clone_mnt(old_mnt, path->dentry, CL_PRIVATE), which calls
-alloc_vfsmnt() and performs sleepable memcg-accounted and percpu
-allocations.  Under memory pressure or memcg reclaim/OOM (e.g. during
-overlayfs mounts, the sole in-tree caller), blocking in alloc_vfsmnt()
-while holding namespace_sem stalls mount/umount writers and cascades
-to subsequent namespace_sem readers across the host.
+On Mon, Dec 21, 2026 at 6:38=E2=80=AFAM Christoph Hellwig <hch@infradead.or=
+g> wrote:
+>
+> On Sun, Dec 20, 2026 at 12:36:58AM +0100, Amir Goldstein wrote:
+> > Unless I am missing something, if fs declares
+> > SB_I_SYNCFS[_WRITES_ALL]_METADATA, then not only can fsync=3Dauto
+> > safely select relaxed vs. on, but also for those fs, we do not need to =
+track
+> > inodes for metadata updates at all. right?
+>
+> Not sure for what level of "all metadata" you're aiming, but at least
+> for xfs, the VFS inode dirty tracking is used for relatime (and nothing
+> else).
+>
 
-clone_mnt(..., CL_PRIVATE) does not need namespace_sem once copying
-old->mnt_t_flags is skipped for CL_PRIVATE (mnt_clone_internal()
-already calls it locklessly, and skipping mnt_t_flags also fixes a
-data race there): old_mnt is pinned by the caller's struct path,
-mnt_devname is immutable until free_vfsmnt(), mnt_flags and mnt_idmap
-are read safely via READ_ONCE(), and setup_mnt() synchronizes via
-mount_lock.  Because the resulting CL_PRIVATE mount is detached with no
-children or propagation links, releasing namespace_sem right after the
-validation checks is safe.
+Yeh, the naming of the flag is a bit of a challenge, but Josef's descriptio=
+n
+in the cover letter and in several patches explain that it is about all met=
+adata
+except for atime, which is why touch_atime() is always tracked.
 
-Scope namespace_shared to the validation checks only, call clone_mnt()
-outside the lock, and return ERR_CAST(new_mnt) so -ENOMEM is not masked
-as -EINVAL.
-
-Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
----
- fs/namespace.c | 45 +++++++++++++++++++++++----------------------
- 1 file changed, 23 insertions(+), 22 deletions(-)
-
-diff --git a/fs/namespace.c b/fs/namespace.c
-index e9e8887bf320..564230ab7a21 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -1338,7 +1338,8 @@ static struct mount *clone_mnt(struct mount *old, struct dentry *root,
- 
- 	mnt->mnt.mnt_flags = READ_ONCE(old->mnt.mnt_flags) &
- 			     ~MNT_INTERNAL_FLAGS;
--	mnt->mnt_t_flags = old->mnt_t_flags & T_UNBINDABLE;
-+	if (!(flag & CL_PRIVATE))
-+		mnt->mnt_t_flags = old->mnt_t_flags & T_UNBINDABLE;
- 
- 	if (flag & (CL_SLAVE | CL_PRIVATE))
- 		mnt->mnt_group_id = 0; /* not a peer of original */
-@@ -2462,35 +2463,35 @@ struct vfsmount *clone_private_mount(const struct path *path)
- 	struct mount *old_mnt = real_mount(path->mnt);
- 	struct mount *new_mnt;
- 
--	guard(namespace_shared)();
-+	scoped_guard(namespace_shared) {
-+		if (IS_MNT_UNBINDABLE(old_mnt))
-+			return ERR_PTR(-EINVAL);
- 
--	if (IS_MNT_UNBINDABLE(old_mnt))
--		return ERR_PTR(-EINVAL);
-+		/*
-+		 * Make sure the source mount is acceptable.
-+		 * Anything mounted in our mount namespace is allowed.
-+		 * Otherwise, it must be the root of an anonymous mount
-+		 * namespace, and we need to make sure no namespace
-+		 * loops get created.
-+		 */
-+		if (!check_mnt(old_mnt)) {
-+			if (!anon_ns_root(old_mnt))
-+				return ERR_PTR(-EINVAL);
- 
--	/*
--	 * Make sure the source mount is acceptable.
--	 * Anything mounted in our mount namespace is allowed.
--	 * Otherwise, it must be the root of an anonymous mount
--	 * namespace, and we need to make sure no namespace
--	 * loops get created.
--	 */
--	if (!check_mnt(old_mnt)) {
--		if (!anon_ns_root(old_mnt))
--			return ERR_PTR(-EINVAL);
-+			if (!check_for_nsfs_mounts(old_mnt))
-+				return ERR_PTR(-EINVAL);
-+		}
-+
-+		if (!ns_capable(old_mnt->mnt_ns->user_ns, CAP_SYS_ADMIN))
-+			return ERR_PTR(-EPERM);
- 
--		if (!check_for_nsfs_mounts(old_mnt))
-+		if (has_locked_children(old_mnt, path->dentry))
- 			return ERR_PTR(-EINVAL);
- 	}
- 
--	if (!ns_capable(old_mnt->mnt_ns->user_ns, CAP_SYS_ADMIN))
--		return ERR_PTR(-EPERM);
--
--	if (has_locked_children(old_mnt, path->dentry))
--		return ERR_PTR(-EINVAL);
--
- 	new_mnt = clone_mnt(old_mnt, path->dentry, CL_PRIVATE);
- 	if (IS_ERR(new_mnt))
--		return ERR_PTR(-EINVAL);
-+		return ERR_CAST(new_mnt);
- 
- 	/* Longterm mount to be removed by kern_unmount*() */
- 	new_mnt->mnt_ns = MNT_NS_INTERNAL;
--- 
-2.39.5
-
+Thanks,
+Amir.
