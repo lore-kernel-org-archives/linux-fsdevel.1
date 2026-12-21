@@ -1,48 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797829495;
-	b=I59rxqA8Q+w7Bl8cLuuW/nfG6Z569TLeK7Lqz8Eg7qDBWtqudG7THeUv33f+OF3+OdEt
-	 AorvHAedn4UlR8yMVtfDPNXSS3XMtrnN9nV0yyVTxPTe+MXzWJ91xmE/YWStBnFSa2Ak6
-	 BZajEBLm/F02rPhZyvxKWNJSG7v8Pvuh8fLhMww+untBaCmugfEBO0vDJ8hnN4Z4yHi+s
-	 g43aRLVAFKXp/Tye5XNCPOl+cRzGFy+RZQKbVRj0gKx0Lmrto8EAe4Kh6cUcZ/OSa+gyM
-	 +2ZS7G9AaIlBDTDBeWuYzuWYo3HTZvDttPA9vTRZhKyRqqvBX0jgxqkJHv7T2GFKg9w==
+	t=1797831194;
+	b=3cSTtlKZSVcP7omCZVgYnjNf8kOBO5tNkOt3iEVfaW1rRWbE0f1P3Qrjjj3r/RV0J3wR
+	 3Pmi7KSoqO3UPFjQQZJOlaWbZU36yXWp2Das+UB8h9Txpf/STk0ZiT8VPO4iUjPh7Wkkv
+	 WC6F21FTzBlmwd/YYmbfN6HV7U35M7mC9lN64qRaC0B8LK+TT5aPSKRp1ahDkxz/eHtds
+	 V3fXU0IhpoJ5SmvqvbNx3OjTEvnkLGtXwtJTnplwa71Ea0jU6n7J3hgBX2+rdPQ0bGt1n
+	 BlPPlBtwHE/YT+AngWVEo2HFd16w1ppXpIyERsGjLfVAPHP+EaSZn7j3FXPhWsyqQFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829495;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=dd60t7oYPNMZbDfvErKE7VyKqa7lRHxEjMd9ygyrQck=;
-	b=Tg1kyx3wmxZDZkrMcbhI59PKZFKnP9yLGL7lJlNMMq96QE5TZubtHE8nz1cH7ulhOS+S
-	 dMwxOOqafIb0QAvRw6tUaKPNHUflcOa6xTMmsCOe88Ft4+/CYPVI8AJdwbmFqjp27HBpt
-	 5l60p+4xH1hO6UVIHmxGm/ztV6BD97mZKmJTi51+9LeBWfoFPDSdSs77zJiaND+cpllNC
-	 fyTN4uC3IlxOCV/vHukd/T62qAs3v+U0YbbiMq/YYeWgWSyPhr45KLHgpNiFSbplAiSYD
-	 4CkH2B8sMhY0rdQEODtg3KfZSOncHDzj9JKt6bmb6vhOwk5UatQnkrxzEyxd7KVtPLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797831194;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=Tyn/Zqz+ebzgpdChPgNyaa+Qt9bntgse9Ka4k42/aa0=;
+	b=xtSGitilYXZw+mJdJAWAoBRx7L9GR0og2pvn7IIVWeryS9QcozqKZGJ4LEpZKf8uCw1W
+	 6t1/84x+gzIDgDgNyXBKNGG1deqED0kDr4zR+nnKUF3GYZNAGwUMd6fX9ltwlSsBlllH9
+	 sx6p8kaCBstfMlcezELjOKacnmchxjbZw+jYndsCNSQ8Nbrd628zVQGvg7vNhOezoFms+
+	 yDJEi6VKVhB6tp4+loyBt8AjYQKCz2wm1gs0vkiSwhLIV0nm1v1EnvhVfVLyC7hIIyPMu
+	 BrgEf7yGMHvBB+ha0J4izC2cpOUvpnwI7OrJrBq/fTkuQ/CMdnu7pfIo1VDyxLutzUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=otcaix.iscas.ac.cn;
-	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.25
-Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwdEAK4e;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA5C2606A337
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 05:04:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA5C2606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
-Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowACnCkRdsyhrn4eBAA--.2269S11;
-	Mon, 21 Dec 2026 13:04:52 +0800 (CST)
-From: wangyang <wangyang25@otcaix.iscas.ac.cn>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
-Cc: linux-fsdevel@vger.kernel.org
-Subject:
- [PATCH] fserror: add smp_mb() before wake_up_var(&sb->s_pending_errors)
-Date: Mon, 21 Dec 2026 05:04:29 -0000
-Message-ID: <179782946959.3834726.14156964067791906311@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01845606A31A;
+	Mon, 21 Dec 2026 05:33:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwdEAK4e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1A001F000D9;
+	Mon, 21 Dec 2026 05:33:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797831193;
+	bh=Tyn/Zqz+ebzgpdChPgNyaa+Qt9bntgse9Ka4k42/aa0=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=HwdEAK4eYq+WqF1PiS3YwYMISA2//6S/UlrK+/ls8GDWL3T/Ov0FOIwXBJwzMCs21
+	 5CH7lxcVy0gFMr8Y94oguUcvlU2deoY2KDc6xDMUB0kbqYJIXq31o4Q86A26tuJA+2
+	 kX+98Ek/WL/PRR8EvrhwmLFRss7PoGDuy/511pWmg4ygTWq9qUHsW70v36Mqoa/BXC
+	 ag8dFgdHMWe/SElgjDM5ZvlkVs+HyUqCLgjmrVfELDeVgwnzIt025/3deXDmUshrDO
+	 fAWMIVWt90vJ2cupw+Z9dPYaMnoOxygnl4+P9l2dk1Tnpj8GUaKISxOnztuC3d6LGv
+	 db9ot/vMPUKwQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id C6BC43AAA0CC;
+	Mon, 21 Dec 2026 05:33:13 +0000 (UTC)
+Subject: Re: [GIT PULL 01/21 for v7.5] kernel misc
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261218-kernel-7.5-rc1.misc-a0f830e44b66@brauner>
+References: <20261218-vfs-v75-0b0253d279f9@brauner> <20261218-kernel-7.5-rc1.misc-a0f830e44b66@brauner>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <20261218-kernel-7.5-rc1.misc-a0f830e44b66@brauner>
+X-PR-Tracked-Remote: git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/kernel-7.5-rc1.misc
+X-PR-Tracked-Commit-Id: 945c7f1a1a090885804a6b06d71f938daed7f488
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: cbed4cce516cc0acda29c55c89e172097f51ce98
+Message-Id: <179783119261.3581709.8670712695412372276.pr-tracker-bot@kernel.org>
+Date: Mon, 21 Dec 2026 05:33:12 +0000
+To: Christian Brauner <brauner@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -51,70 +67,16 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-CM-TRANSID:zQCowACnCkRdsyhrn4eBAA--.2269S11
-X-Coremail-Antispam: 1UD129KBjvJXoWxJryfAF1UGF17uw1xGr4rZrb_yoW8WF4xpF
-	WUA3ZxKr1rtryxXrZ5Ja40qw1FvF95GFZYk398Z343GF17Xa47tFykKr4Y9r18urn3J39a
-	qw1UWa4UA398AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPvb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2
-	z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07
-	x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15
-	McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2
-	xSY4AK67AK6r4rMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E
-	5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAV
-	WUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26ryj6F1UMIIF0xvE2Ix0cI8IcVCY
-	1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14
-	v26F4j6r4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuY
-	vjxUgvJmDUUUU
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-Insert `smp_mb()` after `refcount_dec_and_test(&sb->s_pending_errors)` and before `wake_up_var(&sb->s_pending_errors)` in `fserror_pending_dec()` (`fs/fserror.c`).
+The pull request you sent on Fri, 18 Dec 2026 18:18:45 +0100:
 
-Affected Location:
-- Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
-- File: `fs/fserror.c:39`
+> git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/kernel-7.5-rc1.misc
 
-```c
-			       refcount_read(&sb->s_pending_errors) < 1);
-}
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/cbed4cce516cc0acda29c55c89e172097f51ce98
 
-static inline void fserror_pending_dec(struct super_block *sb)
-{
-	if (refcount_dec_and_test(&sb->s_pending_errors))
-		wake_up_var(&sb->s_pending_errors);
-}
+Thank you!
 
-static inline void fserror_free_event(struct fserror_event *event)
-{
-	fserror_pending_dec(event->sb);
-	mempool_free(event, &fserror_events_pool);
-```
-
-Analysis:
-Store-Load missed-wakeup defect in `fs/fserror.c:39` (`refcount_dec_and_test()` directly before `wake_up_var()`).
-
-Verification:
-`herd7 7.58` litmus verification: AArch64 release-only clear before `waitqueue_active()` load yields `Sometimes 1 3` (`0:X2=0 /\ 1:X2=0`, missed wakeup), fixed to `Never 0 3` with `DMB ISH`; RISC-V yields `Sometimes 1 3` without `fence rw,rw` and `Never 0 3` with `fence rw,rw`.
-
-Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
----
-diff --git a/fs/fserror.c b/fs/fserror.c
---- a/fs/fserror.c
-+++ b/fs/fserror.c
-@@ -35,8 +35,10 @@
- 
- static inline void fserror_pending_dec(struct super_block *sb)
- {
--	if (refcount_dec_and_test(&sb->s_pending_errors))
-+	if (refcount_dec_and_test(&sb->s_pending_errors)) {
-+		smp_mb();
- 		wake_up_var(&sb->s_pending_errors);
-+	}
- }
- 
- static inline void fserror_free_event(struct fserror_event *event)
-
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
