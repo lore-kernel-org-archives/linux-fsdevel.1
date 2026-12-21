@@ -1,105 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864158;
-	b=LG7jm8NVc2I5FnAEpjlqrjYp5laO0O51zuqDjLIiGXAkVhaw7nwVDemCTXzMdu7nQxlU
-	 43ZirUZnr00AcCQ2qPjkyEaAABs+famuu9KByMbFKBMoDRj2tD2/1lnYdxAIxS7xgLU4+
-	 Cot4Ev05rSLtd77HAkDzoTundjlqN5mMITsY1JfC+A5tQxMonvWVKaPICoTrAnGf1G4qW
-	 hR98VuThlPd4Nl+GjJuGPydSoSWcdNkuknHjVxtqsUiQHmqpf4e89UbyUFayNg3eXHSqJ
-	 4updYPYa0fX2HqQgKXgaaW/tAPiR3lmtyTXg9JX5hFXaPtFGOFzyBVERwUB0bplyNOg==
+	t=1797864519;
+	b=aGozV4h7crjFnQABzEdXK+99rU/S3HJNp+P+Lf3Wm3fRocU925MsGKuw0fTDYWp5zeZ6
+	 dB58++RW6rV3HbQ1nLau1sA5Y+lLzMoVhzwulOBYI7D83SrPjUrBZgXJCd+tqT6i0Oxf6
+	 kb+dpoY3EIjPv0eEPFVEmroATDdSUHuef/Gcp1R0P1R/11pfadiaKFGV6dHLMMrClKp5o
+	 DXX2t21nA8ZJeUqDMYyyDC8hf4M4qPfHDMdPgLVJDfLYKvJJOquzqMP/wOUVJvv/Y62cY
+	 7WMnENar5LkGyvLbb3X0SCIN9MG0NTIzHNbPrHavDXnaT46lb0NnWiVjmaj2L1upyKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864158;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=7bs8AhLtzNEzLd+WsnSeijDAZ7QsepPGA66oreV//Og=;
-	b=NrWJ+/8l6yriwttgcWYUUgD5mq7K6jkom52Ik2oAoa9tdKXJZLEHek6C0FCyxlTPqg+z
-	 NttZK5RstAmyr8ShVytbH8BjpdxsAEWkdSCHFdC+1j4jW344paAtftJyflY597jVwKNYA
-	 TPkw7d0Sbk/zWRVYOEKSFCbgav6wLonq549tZAPMGOso7tjr3ujV2Yu9za4djMRGhloYq
-	 v5l0FX7gzh9E2E283ZG/+0tlmg8z5r9gL3GNvaWD8Qr4LKwt1IBJfiYKycroXz4IE0zoE
-	 l32Z1FKCa8VGYqBriELgc10Z4xROAWpHU9ulyeed/1tAkU5TabvT2F2MD6TtCEEIukw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864519;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=/6BiWaNrevRMrYGJFtyiQK+U5gmvWkDt4NEJqmtZ9cs=;
+	b=IstXzRWXy/Md00XOZXCW6Ap+EKiKfpileFBxUVTecDYn3j9+nFTgqlToBlFMRtbZ/Oho
+	 cG02+Vs2FDRYSkrrWvsDGM4BsFfjIeBkMM/nsqnljiuulX7NSk8SBlLBIoQcp/p7cu4pH
+	 83DGTqFHeLSdqA2qYWVCc17x7syMtUBjYVovlN++T4ZkbTKUZWDEHXzEteIHP6zPWAL4E
+	 O1DaZeBY74jfd8kzD/didPLWoW88cOz/JBZZhOztTVO118tXo6Oy8yG/Hz1I0RfOtzlOj
+	 P70NDE6cq2Y51MxzEsPCIqPAchuc/+sH72nSFsZDKm1yuEuSzOqlVYS6qTH2YWnyrtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Ri4nu+1o;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MbuXKazc;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Ri4nu+1o;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MbuXKazc;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="MRK/1aSI";
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4400606A31A
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 14:42:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4400606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83D0C606A337
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 14:48:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83D0C606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Ri4nu+1o;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MbuXKazc;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Ri4nu+1o;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MbuXKazc
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 33EA921CA1;
-	Mon, 21 Dec 2026 14:42:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797864155; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7bs8AhLtzNEzLd+WsnSeijDAZ7QsepPGA66oreV//Og=;
-	b=Ri4nu+1oTDVgSDHT+WR08BsO59qXqzajscRHdujRZvOvBNbfzbveqgaWGPxvvmPB7WWSfz
-	aKl+t08++UIMn5vIsn1GQGD/JyOoJswltEckELo9p8hGYYJRpcmdPfNHOQlm5PBlgKJh6k
-	7xRFhxpgVZO2wxu8eUgdji8DnS1qhTg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797864155;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7bs8AhLtzNEzLd+WsnSeijDAZ7QsepPGA66oreV//Og=;
-	b=MbuXKazcdeKP0kVkN7HAC/7DO7DD7LNe+ne80rSKICiBmq1/iD7YlOW/r2MP2z/i7cZyC/
-	3a1X70dywBIH3sCQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797864155; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7bs8AhLtzNEzLd+WsnSeijDAZ7QsepPGA66oreV//Og=;
-	b=Ri4nu+1oTDVgSDHT+WR08BsO59qXqzajscRHdujRZvOvBNbfzbveqgaWGPxvvmPB7WWSfz
-	aKl+t08++UIMn5vIsn1GQGD/JyOoJswltEckELo9p8hGYYJRpcmdPfNHOQlm5PBlgKJh6k
-	7xRFhxpgVZO2wxu8eUgdji8DnS1qhTg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797864155;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7bs8AhLtzNEzLd+WsnSeijDAZ7QsepPGA66oreV//Og=;
-	b=MbuXKazcdeKP0kVkN7HAC/7DO7DD7LNe+ne80rSKICiBmq1/iD7YlOW/r2MP2z/i7cZyC/
-	3a1X70dywBIH3sCQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E2B0A1339F;
-	Mon, 21 Dec 2026 14:42:34 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id qvrLNNo6KWtkIAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 21 Dec 2026 14:42:34 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 7F3EB19262D; Mon, 21 Dec 2026 15:42:34 +0100 (CET)
-Date: Mon, 21 Dec 2026 15:42:34 +0100
-From: Jan Kara <jack@suse.cz>
-To: Phineas Su <pohaotw@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH] fs: queue delayed_fput_work on system_dfl_wq
-Message-ID: <nk3xpntfxuiwihzpcegyc63bpbcsq4occzpbtwop2wa6dlevmw@lpbc4w7erpgr>
-References: <20261219193754.16095-1-pohaotw@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=MRK/1aSI
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so10447265e9.1
+        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 06:48:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1797864518; x=1798469318; darn=vger.kernel.org;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=/6BiWaNrevRMrYGJFtyiQK+U5gmvWkDt4NEJqmtZ9cs=;
+        b=MRK/1aSIHAOLT+3hvFwIqdG1L0EHMNrhb8UpHg6R7qP0+utP3KBKlDkau58NfukvcF
+         wYYtdigZxX04r418JCorkWe/ggzKucAMYT738H9J8kBEvIWcovEwsaLiAfzwisY6Jqt8
+         z/2m/0psWm7p+LucLcvKByW5MGUP/FgbLomdU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797864518; x=1798469318;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/6BiWaNrevRMrYGJFtyiQK+U5gmvWkDt4NEJqmtZ9cs=;
+        b=YhZXm0FSeKhyFCkPc1EM/5olttgGboZzElmuaw2xA+hyyjZ4gXIozyXTfLR82+5/DB
+         xlhruLWLdBWrBCvi8k15ITiJyuYgxHm1yQ3iWP3MTSt/g0OJ8EpilL5Qvosk+aOjeiuz
+         SfmPc3qdS84dll30pNbAw31fZ8gpW+Y+HWp4BshvWMt6mzEO3TYv1i3U70pJIwmaUtYO
+         bewChZeEmq12uvfkUUAzeUyHXbbSwNHrg62Z2a8I4+BZUU4vT6KgazSp1D/4AM3yPsMQ
+         rm3u1FSVHTpa7PxtJwVeZVgHp3/M0TR5DKxiN19JFFKmKBC0rna8aF8uCGdHxAT605R6
+         lZ/A==
+X-Forwarded-Encrypted: i=1; AL+hErGuWuZOb1w/XRiFMkbC41rcFYHZwyK0hOPp6ZBwOtQWvJdx9D4GGymyWHnYHh3ip22yQ1AskUA/oydG3E0i@vger.kernel.org
+X-Gm-Message-State: AB4q+uFss1t12GDK9cEaFIYlXO8blM+kd+qR4sFOEPb1vlQqKX0qbBJe
+	pOqgE/FHQXB+uKHNhlO/TumS8wmEtPQLcVOA3E9/1GfgaB2ax+EwpoB59i9/ir2k2k4=
+X-Gm-Gg: AZFdTZcPcB41wi0rTyhw2yMgislABl7nHrJY/+Sf5cXtafMjBMDMI2SbKEX56tZ3RbT
+	bIaN3vhh7tbLdmfZ+YvShZ6FzHgpF2AiyzPuAdUnjpr/C8kzhnPP5fs4EBhM21JjWJm9c02zgJC
+	OWti0Lm2MC7uery+M6l4JlqVy+qHZyHHAGbEdl/aunfeiqbjcWqClZkbjVjQN5VHr8kjpzkykhJ
+	qoKOVGEHJ9ThNq0hrCz8NQGswsZFC7VXhz9dXEc4+t3vI/gvxhCaGQArBuFuLU5J8O0JvMZP3t9
+	9q499/QwHhBvf2dh/NLGal7taP1StpjwxMYfRpLUCitfT6Eis0CVog1QJpfp+UtEi154aUO+wnn
+	ML3IcPuzqewnCV3Pw+1RjrZHqfPUyAl8XVLIDkxI8fNv7pqN/hLts3CebDXjdkzWUsloyokLm+8
+	5+6Ta8NwLvXAk4xB16taU6Rz7jGQr374zZADkHcpnL9J+oiWb8eguQO/KqwJzONvKx2sCp/QmEe
+	WN3CMaFqDC0phH4wTkZ5wwYK47Ca1GDnnD5FXZssdNXfScs69okCBLVWgYxqGfnMNGQHXfFyr8a
+	Irh626zjCLR6qQb/yPTmlZ4qI/mjEUhEdjEkQQi75MeeIlDiv3LJMhYzEJNJnissNo3SWqroO7p
+	IoXYhDwgx4JTMWrsPsRyzV1C36tPvVKkOZNerWc3PZinrDJVxhjL4dP6Jrjv3KzujGaL8LbOjLu
+	UCI5vuWV0p17kvX7UNQoZyObtQDVAtpdDiEvfCTeH/pMCMQL/8lKaiExwYybtoqC+VGTPWA3s4Z
+	g73CcptMOqYwJhv9IlFjCmq92zoj74=
+X-Received: by 2002:a05:600c:8716:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bdb256b3b7mr115031125e9.28.1797864517875;
+        Mon, 21 Dec 2026 06:48:37 -0800 (PST)
+Received: from chrisdown.name ([2600:1900:0:4a05::1])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda363559csm173220215e9.0.2026.12.21.06.48.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 06:48:35 -0800 (PST)
+Date: Mon, 21 Dec 2026 14:48:32 +0000
+From: Chris Down <chris@chrisdown.name>
+To: Li Wang <liwang@kylinos.cn>
+Cc: Miklos Szeredi <miklos@szeredi.hu>,
+	German Maglione <gmaglione@redhat.com>,
+	Vivek Goyal <vgoyal@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	fuse-devel@lists.linux.dev, virtualization@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	kernel-team@meta.com
+Subject: Re: [PATCH] virtiofs: don't allocate with __GFP_NOFAIL when reclaim
+ sends a FORGET
+Message-ID: <ayk8QPrCeYOV1PZn@chrisdown.name>
+References: <1a943c2043cb8298f7394e2cec553f994bad8d70.1797414657.git.chris@chrisdown.name>
+ <cb126765-2281-4cbe-ae21-9724f9f546d2@kylinos.cn>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -111,95 +106,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261219193754.16095-1-pohaotw@gmail.com>
-X-Spam-Flag: NO
-X-Spam-Score: -12.80
-X-Spamd-Result: default: False [-12.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCVD_COUNT_THREE(0.00)[3];
-	RCPT_COUNT_FIVE(0.00)[5];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Level: 
+In-Reply-To: <cb126765-2281-4cbe-ae21-9724f9f546d2@kylinos.cn>
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-On Sun 20-12-26 03:37:54, Phineas Su wrote:
-> __fput_deferred() queues delayed_fput_work with schedule_delayed_work(),
-> i.e. on the per-CPU system_percpu_wq. delayed_fput() then runs __fput()
-> for every file on the global delayed_fput_list in one go, which can take
-> long enough for the workqueue CPU hog detection
-> (CONFIG_WQ_CPU_INTENSIVE_REPORT=y) to complain repeatedly:
-> 
->   workqueue: delayed_fput hogged CPU for >10000us 4 times, consider
->   switching to WQ_UNBOUND
+Hi Li,
 
-Hum, I'm somewhat surprised. How did so many files accumulate in
-delayed_fput_list? The list + work item is mostly a fallback for kthreads
-so I'm surprised it gets used so heavily. Do you have any explanation?
+Thanks for the review!
 
-								Honza
+Li Wang writes:
+>The worker allocates all virtio_fs_forget structures from deferred_forgets
+>up front before sending them. For the test case mentioned in the patch, that
+>could mean allocating up to 200,000 virtio_fs_forget entries at once.
+>Under memory pressure, the worker could end up waiting for a long time.
+>Instead, we could allocate and submit one at a time, since the existing
+>logic already handles retrying when the vring is full via the completion
+>callback.
 
-> 
-> Per-CPU workqueues are concurrency managed: a work item that keeps the
-> CPU busy delays the other work items of that CPU's pool until it is
-> flagged as CPU intensive (after wq_cpu_intensive_thresh_us, 10ms by
-> default). delayed_fput_list is a global llist and delayed_fput() has no
-> need to run on a particular CPU, so queue the work on the unbound
-> system_dfl_wq instead, as the warning suggests.
-> 
-> flush_delayed_fput() uses flush_delayed_work(), which does not depend on
-> the workqueue the work was queued on.
-> 
-> This problem was found, and the change drafted, with the help of an AI
-> coding assistant (Google Antigravity) while auditing the boot log of the
-> affected machine.
-> 
-> Signed-off-by: Phineas Su <pohaotw@gmail.com>
-> ---
-> 
-> Notes:
->     Testing: Built and boot-tested on MSI GE62 6QD (v7.4-rc5 d14d00a5fea1,
->     7.4.0-rc5-test-vfs+). Verified via the workqueue:workqueue_queue_work
->     tracepoint that delayed_fput switched from "workqueue=events"
->     (system_percpu_wq) to "workqueue=events_unbound req_cpu=8192 cpu=-1"
->     (system_dfl_wq), with zero "delayed_fput hogged CPU" warnings in dmesg.
-> 
->  fs/file_table.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/fs/file_table.c b/fs/file_table.c
-> index 666104f6e..1125a23b2 100644
-> --- a/fs/file_table.c
-> +++ b/fs/file_table.c
-> @@ -581,7 +581,7 @@ static void __fput_deferred(struct file *file)
->  	}
->  
->  	if (llist_add(&file->f_llist, &delayed_fput_list))
-> -		schedule_delayed_work(&delayed_fput_work, 1);
-> +		queue_delayed_work(system_dfl_wq, &delayed_fput_work, 1);
->  }
->  
->  void fput(struct file *file)
-> 
-> base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
-> -- 
-> 2.53.0
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Agreed, that's better. I'll do that in v2.
+
+>During unmount, virtio_fs_conn_destroy() sets connected to false on the
+>hiprio queue before calling virtio_fs_drain_all_queues(). The drain waits
+>on in_flight requests, while the worker would still try to allocate all
+>those FORGETs that are going to be dropped anyway. Under low memory,
+>unmount could end up stalling unnecessarily while waiting for allocations.
+
+Yep, good point. I'll make the worker free the links without allocating
+anything once the queue is disconnected.
+
+>Inserting new forgets at the head of the list reverses the order
+>compared to eviction; preserving the eviction order might be better.
+
+Will do :-)
+
+Thanks!
+
+Chris
