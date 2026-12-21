@@ -1,56 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874255;
-	b=B6eC66VttLNFIk931JhdZVZEttQ5OzIyRYUbFNu+DSWsbVw9ftOmnaX0hpP5+bCi3rIv
-	 VC7+97HOnL925CbV76Unz+pjDAdjQfykx9jKligiWpX7LGEpp/Kd8j1soeaAsRFROLH9s
-	 ibf8YdFCs1Dj8YabYHRpGI7C+Bibtk71V3CrBQ5BDVmB7OIqMFyDEWxEnCo+zm+9bYTF7
-	 6MuTDN6rVxuiYxB2i9+3foHoD+Dz02aThL3Mm5geE86fIeHV9FmSbc4uEJnoU+m9P4a9s
-	 XpZSXEaRuoEW4zzasTrMWLevONWSOEz8ZFWAqUWsl5zOQlERxLYDBIWlejIkA/NwzbQ==
+	t=1797874389;
+	b=1T9YLEHARpT0I9jE9XyinNJ6OQnhkR5Y8qxmYR1/GLdCyNXXldjJpIqwi36XAblkG+gs
+	 Si2Lzwfd60pI+/UfvKWryN2isA/mviaTvg9FnRERL7BliKJ4r4zhpIJ23eaEpf6ovetvg
+	 RGk2PIvCKEvRgvvO+dxi7POavuWHJp2wGuY3HyNv8tmvmlLbeO7LX+TocTiBtEBibQ/S0
+	 lnnmEaTaIv8KAiEVD0EAcA+a8ZeBuUxQJYjv/K1wqMsP8BMH8O9roYNRKWvxhhSANAFBc
+	 zFfUr6RZjSfZHN8kybZV1CgEY6J8lTgB3UKl90KESHYn/nr6tRz/AFErb9puXaPQnXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874255;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874389;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GLtc0eEE2Y0SdIv8/4Xf7A3LqkQfjd2KQBKJh6QEZkw=;
-	b=E+qZmvyoacivoZPOIkpyOnJSwQqELhAgi64tGyLZ6PMGzjDFK0KUUXGfB26DgMvr9wZO
-	 K0sFHLVcnjteM68VxJ0v/cWQ84d3FssyAaRslfw8SOsk+PL+9cV6kez7kvsCI5OQ8CoRi
-	 gUPidQrYfwE2oI2sDkkEbF29PyxPiAbbVQdnOzSBk/PYtGXS2MmtM/+Oh5r+q3T6b5Qve
-	 urZEjCaps6jpYKoSVevCF74pLHchQE0GWvf1cjw56durNF89/cBlHtH5LnPL8aPRSqJgF
-	 uQeb0JdwTPXE9rHvPU7li6m4CwQBHI4Q3CDuFaCWhEg/aGuRVO4S4kDQnP2dlHmRYaw==
+	bh=LOVB75rM+SI2EYCUW/Vt/5sQfTFYY+lHj6gg7+Vqfcw=;
+	b=VDPsSQBjI/bL06ezxRA939k/hJivcwSo9JnXg/pQkcoDOXTJu39Epe0dWRBZAVEwS9kk
+	 gyBWFyOncQx071L+u2Tb7viYpcwPMvRM4fa6Akxtq7VcRUBUK9kiCrCWnYInKFkinvSMK
+	 bcWKTF2J0dOKqUU2z+9kPsLJ+uAOQqYL4xQNl9N3I4I8ucgv0k5oUhH8Cf6dv+89/8w41
+	 db+4QC6TpIRO3m/MQtsjv0/Tfk7j7/becJqRYrNmkKYJeeqR1ElaLMbulo2rEPWOb1rTW
+	 SZVVIQodBmpZbO8rghMn2HJij2q6CER/bBksGW/wnAnHq+ZfqvSoo8hGUUZfPss9Zpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOy92k7E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUPTSrWi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53BCF6097328;
-	Mon, 21 Dec 2026 17:30:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4DA1607B8F7;
+	Mon, 21 Dec 2026 17:33:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOy92k7E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64EE51F000E7;
-	Mon, 21 Dec 2026 17:30:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUPTSrWi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C43F1F000DB;
+	Mon, 21 Dec 2026 17:33:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874255;
-	bh=GLtc0eEE2Y0SdIv8/4Xf7A3LqkQfjd2KQBKJh6QEZkw=;
+	s=k20260515; t=1797874388;
+	bh=LOVB75rM+SI2EYCUW/Vt/5sQfTFYY+lHj6gg7+Vqfcw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mOy92k7EmsLVMDhcHlBhAjj20B91srZlUIho2pgkcYd6Y4MwrH5zLo2VFkHwntgtW
-	 5altnFOqBBnfgPr6suavOyuwOLUsWYtO/GeqLgsZa2RyOcx+k1dwsQJOnEsOcAA0qK
-	 CB80TU3x7UOzaalXilltCAHeEtYx8cLNx2zDjzWpkthuUaKAY5jIrKGWCB0bumOTab
-	 HRqT90cWh7SCtexmCsTYjWmobo+HFcxwsRh+3zfy+bKFsPehQnuW7J1cXGnReOanXR
-	 JgjfENmzCqLPtOS9Lj3KiDf1xtYcGRNJYl6eN6yaYj5O+LRLk0ZJRuqWoFFvYOE40A
-	 kddFEsJrMrbew==
+	b=oUPTSrWinxpyp6SpPmpw20E8alsUgy/2OHkLzKQ1xkQaU1P7dCP9ws47hxI0RhCZZ
+	 I5k91vZN0NpJqkvzOueUx1V6FjqdaxrPE4W6fu2HdXfhJfiElFb5M05WandlQqyhHN
+	 U6tWtEQNDpR8pl184Ag6pfY5n105jTtocroLDxHkM4JND6Pu3tMSmv/HHiCx5S4TZ8
+	 3zfHW/yIRq6NLLXZPXfQaFaklWIy+6trUyNk5Do7sai6NxTwKd67wpcGiWRjOj66Qc
+	 PYXrOmTgxXP1P7WF72DQkrNvnPHUSawQRVS4CDvqXhcWFHOED1kB5Ebt1ANHuOi+OC
+	 Xm8Txw0G/j7hg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Davy Felipe <davyfelipe34@gmail.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+	Mani Tofigh <mt4022@columbia.edu>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
 	Sasha Levin <sashal@kernel.org>,
+	viro@zeniv.linux.org.uk,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] hfs: handle extent B-tree write errors
-Date: Mon, 21 Dec 2026 11:58:00 -0500
-Message-ID: <20261221171316.1184659-565-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] eventpoll: don't claim real exclusivity for EPOLLEXCLUSIVE
+Date: Mon, 21 Dec 2026 11:59:10 -0500
+Message-ID: <20261221171316.1184659-635-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,320 +76,320 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Davy Felipe <davyfelipe34@gmail.com>
+From: Linus Torvalds <torvalds@linux-foundation.org>
 
-[ Upstream commit f278d04be3acfd3a9eccf045b9eb180007cceccc ]
+[ Upstream commit ad692c9e3ea3a72659ae8e695bfb52cc104c5631 ]
 
-hfs_brec_insert() may fail while inserting a new extent record, but
-__hfs_ext_write_extent() currently ignores its return value and clears
-HFS_FLG_EXT_DIRTY and HFS_FLG_EXT_NEW as if the insertion had
-succeeded.
+An EPOLLEXCLUSIVE entry that wakes an epoll_wait()er returns 1, and
+because it was queued as an exclusive waiter that stops the wakeup walk.
 
-Propagate errors returned by hfs_brec_insert() and only clear the
-extent flags after a successful insertion.
+But nothing makes the epoll user consume the event: it may be killed,
+time out, pick another ready fd, or just not read.  Anything queued
+behind the entry - a blocked pipe reader, an accept()er, a recv()er -
+then sleeps with the event pending.
 
-When updating an existing extent record, hfs_bnode_write() returns
-void. Validate the extent write parameters before calling it so an
-invalid update is reported as -ERANGE instead of being treated as
-successful.
+Queue it with WQ_FLAG_POLL_EXCLUSIVE instead: still only one epoll
+instance is woken per wakeup, but real waiters are not skipped.
 
-Use a reusable B-tree node range helper that takes the find data and
-the expected record size. The helper validates the bnode and tree
-pointers, entry offset and entry length, and ensures that the write
-range fits within the node.
-
-Negative-path testing in QEMU confirmed that an insertion error is
-propagated to the caller. Testing the existing-record path also
-confirmed that invalid write parameters are rejected before
-HFS_FLG_EXT_DIRTY is cleared.
-
-Changes in v6:
-- Rename hfs_bnode_is_valid_range() to is_hfs_bnode_range_valid().
-- Use size_t for the expected record size.
-- Drop the redundant expected_len validity check.
-- Return -ERANGE for invalid find-data/range parameters.
-- Incorporate the final review feedback from Viacheslav Dubeyko.
-
-Signed-off-by: Davy Felipe <davyfelipe34@gmail.com>
-Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Link: https://lore.kernel.org/r/20260929020329.32911-1-davyfelipe34@gmail.com
-Signed-off-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Reported-by: Mani Tofigh <mt4022@columbia.edu>
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Juri Lelli <juri.lelli@redhat.com>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# hfs: handle extent B-tree write errors (upstream f278d04be3acf) on
-v7.3.6: backport
+This is a lost-wakeup fix for `EPOLLEXCLUSIVE` on the 7.3.6 tree. It
+belongs in this tree: the bug is present in v7.3.6, and the wait-queue
+flag it uses is already in this checkout.
 
 ## Phase 1: Commit message forensics
-- **1.1 Subject.** Subsystem `hfs:` (the classic HFS filesystem). The
-  verb is "handle", which signals a fix: errors from the extent B-tree
-  write are being ignored.
-- **1.2 Tags.**
-  - Signed-off-by: Davy Felipe (author).
-  - Reviewed-by and Signed-off-by: Viacheslav Dubeyko, the HFS/HFS+
-    maintainer, who applied it.
-  - Link: points to the v6 posting on lore.
-  - No Reported-by, Tested-by, Fixes: or Cc: stable.
-- **1.3 Body.** Two problems are described:
-  - `hfs_brec_insert()` can fail, but `__hfs_ext_write_extent()` ignores
-    the error and clears `HFS_FLG_EXT_DIRTY|HFS_FLG_EXT_NEW`. The kernel
-    then believes the new extent record is on disk when it is not.
-  - The existing-record update path calls the void `hfs_bnode_write()`
-    with unchecked `fd->entryoffset`/`fd->entrylength`.
-  - The author reports QEMU negative-path testing of both paths.
-- **1.4 Hidden fix?** Yes. The second hunk is a length check that blocks
-  an out-of-bounds read, as explained in 2.3.
+
+**Step 1.1:** Record: [fs/eventpoll] [don't claim] EPOLLEXCLUSIVE must
+not take a real exclusive wakeup slot.
+
+**Step 1.2:** Record: Reported-by: Mani Tofigh <mt4022@columbia.edu>.
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>. Cc: Christian Brauner,
+Ingo Molnar, Peter Zijlstra, Juri Lelli, Vincent Guittot. Signed-off-by:
+Linus Torvalds. No Fixes: tag (expected for this review). The original
+posting also Cc'd stable@vger.kernel.org and was sent as patch 3/7.
+
+**Step 1.3:** Record: An `EPOLLEXCLUSIVE` wait entry returns 1 from its
+wake function and, queued with `WQ_FLAG_EXCLUSIVE`, stops the exclusive
+wakeup walk. Userspace is not required to consume the event (kill,
+timeout, another ready fd, or no read). A later exclusive waiter — pipe
+reader, `accept()`, `recv()` — then sleeps with the event still pending.
+The fix queues the epoll entry with `WQ_FLAG_POLL_EXCLUSIVE` so only one
+epoll instance is woken, without skipping real waiters. No kernel
+version range is stated.
+
+**Step 1.4:** Record: Not a disguised cleanup. The subject and body
+describe a lost wakeup.
 
 ## Phase 2: Diff analysis
-- **2.1 Scope.** 2 files, +27/-2, one function:
-  `__hfs_ext_write_extent()`. It adds one static inline helper,
-  `is_hfs_bnode_range_valid()`, in `fs/hfs/btree.h`. This is a surgical
-  change.
-- **2.2 Hunks.**
-  - **NEW path.** Before: the result of `hfs_brec_insert()` was dropped
-    and the flags were cleared unconditionally. After: on error it
-    returns early and the flags stay set.
-  - **Existing path.** Before: `hfs_bnode_write(..., fd->entryoffset,
-    fd->entrylength)` ran with no check. After: it returns `-ERANGE`
-    unless `entrylength == sizeof(hfs_extent_rec)` (12 bytes),
-    `entryoffset >= 0` and offset + length fits within `node_size`.
-- **2.3 Mechanism.**
-  1. **Ignored error, lost metadata.** On a failed insert the extent
-     descriptor of allocated blocks never reaches the extents tree, but
-     it is marked clean. `hfs_extend_file()` then overwrites
-     `cached_extents` with the next extent. The file's blocks become
-     unreachable on disk and the error is never reported.
-  2. **Memory safety on crafted images.** `__hfs_brec_find()` sets
-     `fd->entrylength = len - keylen` from on-disk values. A negative or
-     oversized value becomes a huge u32 length.
-     `check_and_correct_requested_length()` only clamps that to
-     `node_size - off`. `memcpy_to_page()` then reads past the 12-byte
-     `HFS_I(inode)->cached_extents` and writes kernel memory into the
-     on-disk B-tree node: an OOB read plus an info leak.
 
-  The read side, `__hfs_ext_read_extent()`, already has exactly this
-`entrylength != sizeof(hfs_extent_rec)` check. The write side lacked it.
-- **2.4 Quality.** Obviously correct. It only adds early error returns
-  in paths that previously continued blindly. On error the flags stay
-  dirty, which is the correct state.
-  - The only new behaviour is that callers now see errors.
-    `hfs_write_inode()`, `hfs_extend_file()` and
-    `__hfs_ext_cache_extent()` already propagate `res`.
-  - Regression risk is low.
+**Step 2.1:** Record: `fs/eventpoll.c`, +2/−3, function
+`ep_ptable_queue_proc` only. Single-file surgical change.
+
+**Step 2.2:** Record: Before, `EPOLLEXCLUSIVE` called
+`add_wait_queue_exclusive()` (sets `WQ_FLAG_EXCLUSIVE`, tail insert);
+otherwise `add_wait_queue()`. After, the exclusive case only sets
+`WQ_FLAG_POLL_EXCLUSIVE`, and both cases call `add_wait_queue()`.
+`add_wait_queue()` clears `WQ_FLAG_EXCLUSIVE` and does not clear
+`WQ_FLAG_POLL_EXCLUSIVE`. This is the `EPOLL_CTL_ADD` registration path,
+not an error path.
+
+**Step 2.3:** Record: Logic / lost-wakeup fix. `ep_poll_callback()`
+returns 1 for a matching `EPOLLEXCLUSIVE` event while `ep->wq` is
+active. `__wake_up_common()` treats a positive return from a
+`WQ_FLAG_EXCLUSIVE` entry as “this waiter consumed the event” and stops
+after `nr_exclusive` such successes. Normal `wake_up()` /
+`__wake_up_sync_key()` use `nr_exclusive == 1`. The epoll entry was
+consuming that slot without consuming the data. `WQ_FLAG_POLL_EXCLUSIVE`
+still wakes only the first accepting poll waiter (`poll_woken`) but does
+not decrement `nr_exclusive` and does not stop the walk, so one real
+exclusive waiter still runs. `nr_exclusive == 0` (wake-all, including
+`POLLFREE`) still calls every entry.
+
+**Step 2.4:** Record: The change matches the wake-walk added for this
+flag. It keeps one-epoll wakeup and stops epoll from eating the real
+slot. Regression risk is low: extra wakeups are the blocked consumer
+that was previously skipped. No API, lock, or data-structure change.
+Author said he did not runtime-test the epoll path; Oleg reviewed this
+exact diff.
 
 ## Phase 3: Git history
-- **3.1 Blame.** The insert call and the `hfs_bnode_write()` call date
-  to `^1da177e4c3f41` (2.6.12, 2005). The `hfs_bmap_reserve()` hunk is
-  from 2018. The bug has been there since the start of git history.
-- **3.2 Fixes: target.** None; not applicable.
-- **3.3 File history.** Recent HFS work is mostly hardening (CNID
-  validation, bitmap corruption check, offset/length signedness). A
-  close sibling exists: 627b7865c062f "hfsplus: validate extent record
-  length before writing it back" (v7.3-rc1). It is the same entrylength
-  bug on the HFS+ side, and is already in this tree.
-- **3.4 Author.** Occasional contributor; the only other commit is
-  21668258995bd (hfs setattr). It went through the subsystem maintainer.
-- **3.5 Dependencies.** None. The helper uses only existing struct
-  fields and types. It is standalone, not part of a series.
+
+**Step 3.1:** Record: Buggy `add_wait_queue_exclusive()` path is in
+v7.3.6 at `fs/eventpoll.c`. `EPOLLEXCLUSIVE` was added by
+`df0108c5da561` (2016-01-20), which is an ancestor of v7.3.6.
+`ep_poll_callback()` in v7.3.6 already returns `ewake = 1` for a
+matching exclusive event.
+
+**Step 3.2:** Record: No Fixes: tag. Not applicable.
+
+**Step 3.3:** Record: This is patch 3/7. The required predecessor is
+`367ca6b6606c5` (“sched/wait: add WQ_FLAG_POLL_EXCLUSIVE for user space
+waiters”, upstream `0694c8f58a54`), which is the parent of this change
+in this checkout. It defines `WQ_FLAG_POLL_EXCLUSIVE` (0x20) and teaches
+`__wake_up_common()`. Later series patches (io_uring conversion, always-
+queue-at-tail, helper removal) are not in this checkout and are not
+required for this hunk. No follow-up commit after this one touches
+`fs/eventpoll.c` or `kernel/sched/wait.c` on this branch.
+
+**Step 3.4:** Record: Author is Linus Torvalds. Reviewer Oleg Nesterov
+is the wait-queue reviewer on the thread. Same reporter and reviewer on
+the flag commit.
+
+**Step 3.5:** Record: Standalone against vanilla v7.3.6 it does not
+build: v7.3.6 `include/linux/wait.h` has no `WQ_FLAG_POLL_EXCLUSIVE`. In
+this checkout the flag and the wake-walk are present via the parent
+commit, and `add_wait_queue()` preserves that flag. The eventpoll
+context in v7.3.6 matches the diff, so the hunk itself applies once the
+flag exists.
 
 ## Phase 4: Mailing list
-- **4.1** `b4 dig -a` found v1 through v6 (2026-09-20 to 09-28), and the
-  committed version is v6.
-  - Slava's v1 review asked about the ignored `hfs_bnode_write()`
-    result, which led to the second hunk.
-  - Later rounds produced the reusable helper, `size_t` for the expected
-    length, and `-ERANGE`.
-  - Slava gave his Reviewed-by on v6. There were no NAKs.
-- **4.2 Reviewers.** The HFS maintainer reviewed every revision.
-- **4.3 Bug report.** None; found by code inspection.
-- **4.4 Related.** Slava proposed refactoring `hfs_bnode_write()` to
-  return errors as future work. That is not a prerequisite.
-- **4.5 Stable discussion.** A lei search of lore found no stable
-  discussion of this patch.
 
-## Phase 5: Semantic analysis
-- **5.1 Function.** `__hfs_ext_write_extent()`.
-- **5.2 Callers.**
-  - `hfs_ext_write_extent()`, called from `hfs_write_inode()` (inode
-    writeback) and from `hfs_extend_file()` at `insert_extent:` (every
-    file growth that needs a new extent record).
-  - `__hfs_ext_cache_extent()`, used by block mapping and truncate.
-- **5.3 Callees.** `hfs_brec_find()`, `hfs_bmap_reserve()`,
-  `hfs_brec_insert()` and `hfs_bnode_write()`. `hfs_brec_insert()`
-  returns errors from `hfs_bnode_find()` (I/O error or corrupt node) and
-  from `hfs_bnode_split()`.
-- **5.4 Reachability.** Plain `write()` or `truncate()` on a mounted HFS
-  volume reaches it. Mounting needs privilege or an automounter, but
-  desktop automount of removable HFS media makes a crafted image a
-  realistic attack vector.
-- **5.5 Similar patterns.** The HFS+ twin was fixed by 627b7865c062f.
-  HFS's own read path already has the length check.
+**Step 4.1:** Record: https://lore.kernel.org/all/CAHk-=wgFnKO_O0fR_-
+O+i5yUGaDcz8_HwpM5QiLM4jPFYZb41Q@mail.gmail.com/ — `[PATCH 3/7]`,
+2026-11-24, in Linus’s wait-queue series. Cover note: https://lore.kerne
+l.org/all/CAHk-
+=wgYc9vFEmyV0Ch_e49j6GOhUCMQMnMV4f1FLLvumZOmRw@mail.gmail.com/. Linus
+called the epoll and io_uring changes real bugfixes and said he would
+rather backport the series than leave the lost wakeups. He wrote that he
+had not tested the epoll or io_uring sides. Oleg’s reply
+(https://lore.kernel.org/all/awbMwBDP9TsJBmzV@redhat.com/) noted gmail
+line-wrap made `git am` fail, and gave `Reviewed-by:` on this diff. No
+NAK. The committed diff matches the reviewed one. stable@vger.kernel.org
+was on the Cc list.
 
-## Phase 6: Local tree (v7.3.6)
-- **6.1 Buggy code present?** Yes. `fs/hfs/extent.c:124` drops the
-  insert result, and `fs/hfs/extent.c:129` does the unchecked
-  `hfs_bnode_write()`.
-- **6.2 Applies?** `git apply --check` of the upstream patch on v7.3.6
-  succeeds cleanly.
-- **6.3 Already fixed here?** No HFS equivalent is present. The HFS+
-  sibling is in this tree, and stable also took it for 6.12.y
-  (af09bbb010f0d) and 6.18.y (fe976b0e3c8a4).
+**Step 4.2:** Record: To Oleg Nesterov. Cc included Jens Axboe, Peter
+Zijlstra, Ingo Molnar, Christian Brauner, linux-fsdevel, linux-kernel,
+and stable@vger.kernel.org.
+
+**Step 4.3:** Record: Reported by Mani Tofigh. The failure mode in the
+message is a blocked pipe reader, `accept()`, or `recv()` left asleep.
+Those are exclusive waiters in this tree:
+`wait_event_interruptible_exclusive()` in `fs/pipe.c`,
+`prepare_to_wait_exclusive()` in `inet_csk_wait_for_connect()`, and
+`prepare_to_wait_exclusive()` in `__skb_wait_for_more_packets()`.
+
+**Step 4.4:** Record: Series order is sctp write-space wakeup, add
+`WQ_FLAG_POLL_EXCLUSIVE`, this eventpoll patch, the same change for
+io_uring, then tail-queue cleanups. Only the flag commit is a
+prerequisite. io_uring in this tree still calls
+`add_wait_queue_exclusive()`; that sibling bug is unchanged by this
+patch.
+
+**Step 4.5:** Record: Linus’s cover letter argues for backporting the
+series. No later stable rejection was found.
+
+## Phase 5: Code paths
+
+**Step 5.1:** Record: `ep_ptable_queue_proc` modified. Behavior depends
+on `ep_poll_callback` and `__wake_up_common`.
+
+**Step 5.2:** Record: `ep_ptable_queue_proc` is installed from
+`ep_insert()` via `init_poll_funcptr()` and reached from
+`epoll_ctl(EPOLL_CTL_ADD)` when `EPOLLEXCLUSIVE` is set. `EPOLL_CTL_MOD`
+of that flag is rejected. Wakeups come from the target file (`wake_up` /
+`wake_up_interruptible_sync_poll`, both `nr_exclusive == 1`).
+
+**Step 5.3:** Record: Allocates a poll-wait entry, sets
+`ep_poll_callback`, and queues it. The callback returns 1 only when the
+epoll wait queue is active and the event matches, which is what used to
+stop the exclusive walk.
+
+**Step 5.4:** Record: Reachable from userspace `epoll_ctl` plus any
+exclusive blocking reader on the same file (pipes, accept, datagram
+recv). Not a theoretical helper.
+
+**Step 5.5:** Record: `io_uring/poll.c` still uses
+`add_wait_queue_exclusive()` for `EPOLLEXCLUSIVE`. Same class of bug,
+separate patch, not introduced or fixed here.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: Tree is v7.3.6 (`Makefile` 7.3.6; `git describe`
+is `v7.3.6-9106-gd1461b6bd0c5b`). v7.3.6 still has
+`add_wait_queue_exclusive()` for `EPOLLEXCLUSIVE` and the `ewake = 1`
+return. The bug dates from the 2016 `EPOLLEXCLUSIVE` addition and is in
+this series.
+
+**Step 6.2:** Record: Eventpoll hunk matches v7.3.6. It builds in this
+checkout because `367ca6b6606c5` is the parent and adds the flag and the
+wake-walk. It does not build on v7.3.6 alone.
+
+**Step 6.3:** Record: No other fix for this epoll lost wakeup is in the
+v7.3.6 history. Nothing after this commit on this branch reverts or
+replaces it.
 
 ## Phase 7: Subsystem
-- **7.1** `fs/hfs`, a legacy filesystem: **important** for its users
-  (removable/legacy Mac media), **peripheral** overall.
-- **7.2** Actively maintained, with a steady flow of hardening fixes
-  that stable trees take routinely, such as 00c14a09a70e and
-  966cb76fb285.
+
+**Step 7.1:** Record: `fs/eventpoll.c`, epoll. Important: widely used
+userspace API, not core mm/scheduler, not peripheral.
+
+**Step 7.2:** Record: The file is long-lived. The exclusive-queue
+behavior has been stable since 2016; this is not a fix for code that
+appeared after 7.3 branched.
 
 ## Phase 8: Impact and risk
-- **8.1 Who is affected.** Users of HFS volumes.
-- **8.2 Trigger.**
-  - Insert failure: I/O error or corrupt node during extent insert or
-    split.
-  - Length check: a crafted or corrupted image that is then written to.
-- **8.3 Severity.**
-  - Silent loss of extent metadata, with no error returned: **medium-
-    high** (data loss).
-  - OOB read of kernel memory written to disk: **high** on crafted
-    images (info leak).
-- **8.4 Risk vs benefit.** About 25 lines, error paths only, maintainer
-  reviewed, no follow-up fixes upstream. Low risk, moderate benefit.
+
+**Step 8.1:** Record: Users of `EPOLLEXCLUSIVE` who also have an
+exclusive blocker on the same file (pipe read, `accept`, `recv`).
+Config-independent.
+
+**Step 8.2:** Record: Trigger is a normal exclusive wakeup
+(`nr_exclusive == 1`) while an `EPOLLEXCLUSIVE` epoll waiter is queued
+ahead of the real consumer and `ep_poll_callback()` returns 1. An
+unprivileged process can arrange that on its own pipes or sockets. Not
+every epoll user hits it; the hang is permanent until another wakeup if
+the event is not consumed.
+
+**Step 8.3:** Record: Lost wakeup. The reader/accept/recv sleeps with
+data or a connection pending. Severity HIGH (indefinite sleep of the
+consumer). Not a memory-safety bug.
+
+**Step 8.4:** Record: Benefit is high for that hang. Risk is low: five
+lines, reviewed, flag semantics already implemented in this tree.
+Benefit outweighs risk.
 
 ## Phase 9: Synthesis
-- **For:**
-  - A real error-handling bug causing silent metadata or data loss.
-  - Closes an OOB read and info leak on crafted images that stable
-    already accepted fixing for HFS+.
-  - Small and maintainer reviewed.
-  - Applies cleanly.
-  - The bug dates back to 2.6.12.
-- **Against:** No reporter, and the trigger needs I/O errors or a
-  corrupted or crafted image. The existing-record OOB is probably hard
-  to reach, since the read path validated the same record earlier; it
-  needs a corrupt tree where the write-path lookup lands on a different
-  record.
-- **Stable rules:**
-  1. Obviously correct and tested: PASS (author's QEMU negative testing,
-     maintainer review).
-  2. Real bug: PASS.
-  3. Important: PASS (metadata loss, OOB read / info leak).
-  4. Small: PASS (+27/-2).
-  5. No new features or APIs: PASS (internal static inline helper only).
-  6. Applies to this tree: PASS.
-- **Exception category:** none applies.
 
-## Verification
-- [Phase 1] Read the upstream commit f278d04be3acf in `origin/master`
-  (`git describe --contains` reports `pm-7.4-rc1-2~30^2`). Tags are as
-  listed, with no Fixes:, Cc: stable or Reported-by.
-- [Phase 2] Read `fs/hfs/extent.c:110-133`: insert result dropped,
-  unchecked `hfs_bnode_write()`.
-- [Phase 2] Read `fs/hfs/bfind.c`: `entrylength = len - keylen` comes
-  from disk values.
-- [Phase 2] Read `fs/hfs/bnode.c:95-118` and `btree.h:151-171`: the
-  length is only clamped to `node_size - off`, then `memcpy_to_page()`
-  copies from `buf`.
-- [Phase 2] `fs/hfs/hfs_fs.h:48`: `cached_extents` is a 12-byte
-  `hfs_extent_rec`.
-- [Phase 2] `__hfs_ext_read_extent()` already checks `entrylength !=
-  sizeof(hfs_extent_rec)`.
-- [Phase 2] `fs/hfs/brec.c:65-175`: `hfs_brec_insert()` returns errors
-  from `hfs_bnode_find()` and `hfs_bnode_split()`.
-- [Phase 3] `git blame`: lines from `^1da177e4c3f41` (2005),
-  `9509f17851da29` (2013) and `54640c7502e5ed` (2018).
-- [Phase 3] `git log f278d04be3acf..origin/master -- fs/hfs/extent.c
-  fs/hfs/btree.h` and a `--grep` for the SHA: no follow-ups or fixes-of-
-  fix.
-- [Phase 3] 627b7865c062f (HFS+ sibling) is in v7.3 and in
-  stable/linux-6.12.y and linux-6.18.y.
-- [Phase 4] `b4 dig -a`: v1–v6 found.
-- [Phase 4] `b4 dig -m`: read the maintainer's reviews of v1, v2, v4 and
-  v5, then Reviewed-by on v6. No NAKs and no stable nomination.
-- [Phase 4] `lei q` (f:davyfelipe34, s:hfs): 10 messages, none on
-  stable.
-- [Phase 5] grep for callers: `hfs_write_inode()` (`inode.c:475`),
-  `hfs_extend_file()` (`extent.c:461`), `__hfs_ext_cache_extent()`
-  (`extent.c:174`). All propagate errors.
-- [Phase 6] `git describe HEAD` = v7.3.6; the buggy code is present.
-- [Phase 6] `git apply --check` of the upstream patch: clean.
-- [Phase 7] Memory records show earlier HFS/HFS+ hardening fixes
-  (00c14a09a70e, 966cb76fb285) backported across stable.
-- UNVERIFIED: I did not compile the patch on this tree. It uses only
-  existing types and struct fields and applies cleanly.
-- UNVERIFIED: I did not reproduce a concrete trigger for the existing-
-  record OOB on HFS. It is inferred by analogy with the HFS+ sibling and
-  from the code paths.
+**Step 9.1:** For: real lost wakeup of pipe readers, `accept()`, and
+`recv()`; bug present since 2016 and in v7.3.6; fix is five lines; Oleg
+reviewed it; Linus asked for the series to be backported; stable was
+Cc’d; prerequisite flag support is in this checkout; one-epoll behavior
+is preserved. Against: author did not runtime-test epoll; patch 3/7 does
+not compile without the flag commit; io_uring still has the old pattern.
+The missing io_uring patch does not make this hunk wrong. Unresolved: no
+public runtime reproducer beyond the reported mechanism and the code
+path traced above.
 
-The fix stops silent loss of extent metadata when `hfs_brec_insert()`
-fails, and adds the same 12-byte length check that stable already took
-for HFS+, which blocks an OOB read and kernel memory leak into the image
-on crafted volumes. It is small, reviewed by the maintainer, has no
-dependencies and applies cleanly to 7.3.6.
+**Step 9.2:**
+1. Obviously correct and tested? PASS — wake-walk and callback return
+   match the commit; Oleg reviewed the diff. Epoll-specific runtime
+   testing was not claimed.
+2. Fixes a real bug that affects users? PASS — exclusive consumers sleep
+   with the event pending.
+3. Important issue? PASS — lost wakeup / hung reader, accept, or recv.
+   Severity HIGH.
+4. Small and contained? PASS — one function, net −1 line.
+5. No new features or APIs? PASS — no new syscall or userspace flag.
+6. Can apply to the local tree? PASS — with `367ca6b6606c5`, which is
+   already in this checkout. FAIL if applied to v7.3.6 with that commit
+   absent.
+
+**Step 9.3:** Record: No device-id, quirk, DT, build, or documentation
+exception. It is a straight bugfix.
+
+**Step 9.4:** The hang is user-visible, the patch is small, and this
+tree already has the flag it depends on. It should be backported here.
+
+Verification:
+- [Phase 1] Commit message tags recorded from the supplied message and
+  from `git log -1` of `4de5e460889931` / upstream `ad692c9e3ea3`.
+- [Phase 2] Diff is the five-line `ep_ptable_queue_proc` change.
+  `add_wait_queue()` only clears `WQ_FLAG_EXCLUSIVE`.
+  `__wake_up_common()` skips further `WQ_FLAG_POLL_EXCLUSIVE` entries
+  after one accepts, and does not stop the walk for that flag.
+- [Phase 2] v7.3.6 and current `ep_poll_callback()` return 1 for a
+  matching exclusive event when `ep->wq` is active.
+- [Phase 3] `git blame` attributes the new lines to `4de5e460889931`.
+  `df0108c5da561` (2016) is an ancestor of v7.3.6. v7.3.6 still calls
+  `add_wait_queue_exclusive()`.
+- [Phase 3] `git merge-base --is-ancestor 367ca6b6606c5 HEAD` succeeds.
+  That commit adds the flag. `git grep WQ_FLAG_POLL_EXCLUSIVE v7.3.6`
+  finds nothing.
+- [Phase 3] `git log 4de5e460889931..HEAD -- fs/eventpoll.c
+  kernel/sched/wait.c` is empty.
+- [Phase 4] `b4 dig -c ad692c9e3ea3 -a` placed the patch in Linus’s
+  7-patch series. Lore: patch 3/7 and Oleg’s Reviewed-by at the URLs
+  above. Oleg’s only objection in that reply was mail line-wrap.
+- [Phase 4] Cover letter: Linus preferred backporting the series and
+  said the epoll path was not separately tested.
+- [Phase 5] `ep_insert()` calls `init_poll_funcptr(...,
+  ep_ptable_queue_proc)` then `ep_item_poll()`. `wake_up()` and
+  `__wake_up_sync_key()` pass `nr_exclusive == 1`.
+- [Phase 5] Pipe readers use `wait_event_interruptible_exclusive()`.
+  `inet_csk_wait_for_connect()` and `__skb_wait_for_more_packets()` use
+  `prepare_to_wait_exclusive()`.
+- [Phase 5] `io_uring/poll.c` still calls `add_wait_queue_exclusive()`
+  for `EPOLLEXCLUSIVE`. No matching io_uring commit on this branch.
+- [Phase 6] `Makefile` is 7.3.6. `git describe HEAD` is
+  `v7.3.6-9106-gd1461b6bd0c5b`. Upstream `ad692c9e3ea3` is not an
+  ancestor of HEAD; the backport commit `4de5e460889931` is.
+- [Phase 8] Failure mode verified as an exclusive walk stop on return
+  value 1, not inferred from the subject line alone.
+- UNVERIFIED: No independent runtime reproducer was executed here. Linus
+  stated the epoll side was not tested by him.
 
 **YES**
 
- fs/hfs/btree.h  | 19 +++++++++++++++++++
- fs/hfs/extent.c | 10 ++++++++--
- 2 files changed, 27 insertions(+), 2 deletions(-)
+ fs/eventpoll.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/fs/hfs/btree.h b/fs/hfs/btree.h
-index b4c3f2a314710..1f703f2c53d8c 100644
---- a/fs/hfs/btree.h
-+++ b/fs/hfs/btree.h
-@@ -84,6 +84,25 @@ struct hfs_find_data {
- 	int entryoffset, entrylength;
- };
- 
-+static inline bool is_hfs_bnode_range_valid(struct hfs_find_data *fd,
-+					    size_t expected_len)
-+{
-+	struct hfs_bnode *node;
-+
-+	if (!fd)
-+		return false;
-+
-+	node = fd->bnode;
-+	if (!node || !node->tree)
-+		return false;
-+
-+	if (fd->entryoffset < 0 || fd->entrylength != expected_len)
-+		return false;
-+
-+	return (u64)fd->entryoffset + fd->entrylength <=
-+	       node->tree->node_size;
-+}
-+
- 
- /* btree.c */
- extern struct hfs_btree *hfs_btree_open(struct super_block *sb, u32 id,
-diff --git a/fs/hfs/extent.c b/fs/hfs/extent.c
-index f066a99a863bc..26357086517fc 100644
---- a/fs/hfs/extent.c
-+++ b/fs/hfs/extent.c
-@@ -121,12 +121,18 @@ static int __hfs_ext_write_extent(struct inode *inode, struct hfs_find_data *fd)
- 		res = hfs_bmap_reserve(fd->tree, fd->tree->depth + 1);
- 		if (res)
- 			return res;
--		hfs_brec_insert(fd, HFS_I(inode)->cached_extents, sizeof(hfs_extent_rec));
-+		res = hfs_brec_insert(fd, HFS_I(inode)->cached_extents,
-+				      sizeof(hfs_extent_rec));
-+		if (res)
-+			return res;
- 		HFS_I(inode)->flags &= ~(HFS_FLG_EXT_DIRTY|HFS_FLG_EXT_NEW);
- 	} else {
- 		if (res)
- 			return res;
--		hfs_bnode_write(fd->bnode, HFS_I(inode)->cached_extents, fd->entryoffset, fd->entrylength);
-+		if (!is_hfs_bnode_range_valid(fd, sizeof(hfs_extent_rec)))
-+			return -ERANGE;
-+		hfs_bnode_write(fd->bnode, HFS_I(inode)->cached_extents,
-+				fd->entryoffset, fd->entrylength);
- 		HFS_I(inode)->flags &= ~HFS_FLG_EXT_DIRTY;
- 	}
- 	return 0;
+diff --git a/fs/eventpoll.c b/fs/eventpoll.c
+index c6e1d683e247f..ac0a280431719 100644
+--- a/fs/eventpoll.c
++++ b/fs/eventpoll.c
+@@ -1626,9 +1626,8 @@ static void ep_ptable_queue_proc(struct file *file, wait_queue_head_t *whead,
+ 	pwq->whead = whead;
+ 	pwq->base = epi;
+ 	if (epi->event.events & EPOLLEXCLUSIVE)
+-		add_wait_queue_exclusive(whead, &pwq->wait);
+-	else
+-		add_wait_queue(whead, &pwq->wait);
++		pwq->wait.flags |= WQ_FLAG_POLL_EXCLUSIVE;
++	add_wait_queue(whead, &pwq->wait);
+ 	pwq->next = epi->pwqlist;
+ 	epi->pwqlist = pwq;
+ }
 -- 
 2.53.0
 
