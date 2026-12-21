@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797852440;
-	b=XLyBlTwI9EGP9QWZoBsj9CI4lmJzjscW4RESBl9jsfL77eoU4lVD2FDJWAVzsx/JQV9t
-	 8FZfNLVAPgcFA3wh+54J0p4Quk8/WiKdlQqSlMK4lFxj99wvT6opdSAzvo1axphji8+2/
-	 fCT2wfAxK1Te7hBz8Q8pSOlFIZIxLlviFEynY5Cwe2k9daujDozpJhHbK/ZB/4nLzxV19
-	 Xuv6MjuNun4CUGO72zapxjS5x8ogn+0jRPYaW6RACd8s8HB6eoe5wqL25IryF6nHvmQnX
-	 TAddLcwv1WGPwhUVbLr/GmuEIVmOKZb+c3kFUjOjyS/hy4CyVRsfveprwhnwd5FDEFA==
+	t=1797852454;
+	b=lEFivQM0JTwRC+ZFjvlIDxVeHsA4oYx/BSNQ8THQt/gPiGDEvw57PHnYBr2J9fJ5peda
+	 WWj/IGO+ltiqUz5MSPxn5czZEW/2vDFq33a45G8mR/cp768OIKso1BAcP61vuiGdcQoN2
+	 pE51SUv+Gdos3BQchYaSS6uzGu5kqcJervRz8RvkHFAiTsAoEV8X47QmVqfeofxVSQdjw
+	 j/o/F0ilA9hB+Z59+/bfT1ztVzbAbp1NXDqn3Mlk3dIL8fQx2OC2//yDTIBXSao8klkSm
+	 UFCpDxJzIibNMFDlBur1V/1rMiNpQW8s+6YkYLUzW4Bi2ZcH9I31nSGVMa86iVFupWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797852440;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xHUCOp4s87QwQB2aHqEIXGqiMwHpcZaqqHI/eiYOcqQ=;
-	b=iZRDuvKtfxDKi60ynOcbp0PjRQJMJu/Dxq6PCPISevf8nXTET/5myzZooyJUBxMBCWqq
-	 98nhC6mzz1XywtoLtohQaP0xXlHlP610K1o86v9hfYEkDqz/FFYXfzrvPrUQBTw9SekjF
-	 QkqXmk/cdvScNOz4+Nb1FzC8JjixxKivxM/pjoQFi6tcQCk31nTMv1mfDbYouLDx6Kycm
-	 I3Zmo6PoraZkztQgNNEzGV1cqepEbsFrptmkt9H67ydW2qUzH11I2Lh47N77aFDt0+8DH
-	 O0ynzdyMkwZwR3pTwzC9b5NetuBbwKrXkQFX700HRYy3bbyglNQDDvMyWmDV+fJ4sZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797852454;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=AZP55OhlcrMgN/OJH8IznlADS/exUzgxUqXW8Arq/TI=;
+	b=CY/cj9EiM5fUV9yERzNrwL5b2ot2LiInvd2kib76rMJljj5y3IPXE2tCmcLP8FgODiuS
+	 ZQDrPYQdO5rg+0xKz36NXUT6ZisCFoLvE71wNUShSp87B9SHu+sf0AzuBjIg22qNAx6ao
+	 V4cgj960Dcs7BCRpo9AUdBE1XIEAGtgyG8HRxhyxE+6wcXykzeKpjypQG9V3Ccgb5L0+a
+	 Vom8v1bsRmVRZhL5JVpU9121rYpEPbavNvswbx2/ZN3V8rD9ZsvJomWTELoNozAlXYFMA
+	 iRwPN42bFtlZeyeUnaYCAvBaSjhFO258dRl45mRtnjkv6OWqqkY0t+ZD7BnjE/p/LmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wo6OnHPt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 137A0606A31A;
-	Mon, 21 Dec 2026 11:27:20 +0000 (UTC)
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b="FrIh/FMr";
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7096F606A31A;
+	Mon, 21 Dec 2026 11:27:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7096F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wo6OnHPt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C67FC1F000D9;
-	Mon, 21 Dec 2026 11:27:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797852439;
-	bh=xHUCOp4s87QwQB2aHqEIXGqiMwHpcZaqqHI/eiYOcqQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Wo6OnHPti/fp0iTvLEfWPvln2ruLmkO+XQFaaPjYjHuArUDsdT4gGTX6p35GVF5H4
-	 PrE8DU6wKga+WAjVU7b492OYZ8QIL2Um8ezrE7UvmQtb32Rr3PGGiyPAk2y31SC6zM
-	 c2XMJfzIPj+AQoemIiXin3+Fr5+/hO5aNPuRE3kCUxOc3A4dXPkVyuznfpo0sep4Ni
-	 7slJCWLJWz1DE3I+0DB6sYX7q3MEiAws/z05omW0AxT2W87yN37q6H5Ys9ngJmVumD
-	 5LMYvPE0u2xbJUlnadGZpZCnKtHmnQAgSPTWeHsGjdlHzlFr9i56XyvqDZjlrZC35Q
-	 PkUYMtaHPT7ag==
-Date: Mon, 21 Dec 2026 12:27:15 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Eric Chanudet <echanude@redhat.com>
-Cc: linux-fsdevel@vger.kernel.org, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, "Paul E. McKenney" <paulmck@kernel.org>, 
-	NeilBrown <neil@brown.name>, Alexander Larsson <alexl@redhat.com>, Jan Kara <jack@suse.cz>, 
-	Jeff Layton <jlayton@kernel.org>, lkmm@lists.linux.dev
-Subject: Re: [PATCH 4/9] fs: unmount without a grace period when nothing else
- holds the mounts
-Message-ID: <20261221-keller-zulauf-ausbaden-3969c31b3e86@brauner>
-References: <20261012-work-mount-gp_on_demand-proposal-v1-0-43f60221a7d0@kernel.org>
- <20261012-work-mount-gp_on_demand-proposal-v1-4-43f60221a7d0@kernel.org>
- <aup-0JQkE0sYoCpd@echanude.csb>
- <20261221-gesorgt-autoverkehr-parkdeck-8914dbff3030@brauner>
- <20261221-bestseller-zinspolitik-dankbar-370bf245343f@brauner>
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=FrIh/FMr
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 6AE3CC9341; Mon, 21 Dec 2026 20:27:32 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1797852452;
+	bh=LpMtzmYX/wALRAsXhvtvRbhz71dZNkxlxo5LaFT+Oh0=;
+	h=From:To:Cc:Subject:Date:From;
+	b=FrIh/FMrdDrP1117wTUx372Ya7kVjDqNZWBF0IEF770oOa0hh0NYNE+zuZ9ZCc58J
+	 MxRWO54haxd2IbKAVQSEDAnvCYUoKOAfc8GslCuHGZluPMW/ZUTT5Y8JsyUZe/P/O0
+	 uQczOz/1jacwqAus88cV0kIqsdKdbMRV6MvpHKGNN0NGKpiqc0qop1dQJTZNpV0KPn
+	 f+UOlLBkETsF59g2rGUFdBAZlmpyLmbfSbBavOFmDLuSshxa55W1psgyJemhtaq9H7
+	 bSoa0Mpur+kHWFjoDDdhrSD9s9xbtYJ7xd9+b+jgvjvdqsAYnzkdaIWE53GxXD66ZA
+	 PZL8cOVDMer1w==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: brauner@kernel.org,
+	viro@zeniv.linux.org.uk,
+	jack@suse.cz
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	agruenba@redhat.com,
+	cel@kernel.org,
+	zakinko@snowrabbit.org
+Subject: [PATCH] fs: make mode_strip_umask() static to fs/namei.c again
+Date: Mon, 21 Dec 2026 20:27:32 +0900
+Message-ID: <20261221112732.21637-1-zakinko@snowrabbit.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -63,37 +63,97 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261221-bestseller-zinspolitik-dankbar-370bf245343f@brauner>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 10:35:56AM +0100, Christian Brauner wrote:
-> On Mon, Dec 21, 2026 at 09:41:59AM +0100, Christian Brauner wrote:
-> > On Tue, Nov 03, 2026 at 07:51:04PM -0500, Eric Chanudet wrote:
-> > > I think the RCU grace period can be skipped here?
-> >
-> > So this whole umount codepath now has a formal model attached to it.
-> > So I need to extend the model to include this and then prove it.
-> > I see whether this holds up. Thanks!
-> 
-> Ok, it doesn't. The model already proves that.
-> 
-> > > Path walkers will reach mounts using the mount hashtable under RCU. A
-> > > clone that hasn't been move_mount into a real namespace has not been
-> > > through make_visible(), so it wasn't added to the hashtable. There is no
-> > > path walker that can hold a ref to it. All refs beyond the alloc ref are
-> > > from holders like bprm->file, which will release via normal ref
-> > > counting.
-> 
-> But in general: The grace period isn't just for rcu lookup. That's (1)
-> in the commit message: mntput_no_expire() decrements the count without
-> mount_lock as long as it sees a non-NULL ->mnt_ns under rcu_read_lock().
-> 
-> The mounts of a detached mount tree have their anonymous mount namespace
-> in ->mnt_ns until umount_tree() sets it to NULL. So the "normal ref
-> counting" of those holders is exactly the lockless fastpath that needs
-> the grace period.
+Commit 5aa8fd9cea2e ("fs: add a new SB_I_NOUMASK flag") moved
+mode_strip_umask() into <linux/namei.h> so that init_mknod() and
+init_mkdir() could use it.  Since commit 4bfe0692d698 ("init_mknod():
+turn into a trivial wrapper for do_mknodat()") and commit b0f27ace0812
+("init_mkdir(): turn into a trivial wrapper for do_mkdirat()"),
+fs/namei.c has been the only user.  Move it back there.
 
-I think the model allows for a nice optimization for _synchronous_
-unmounts too though. I need to run some experiments first though. Could
-take a bit.
+Suggested-by: Andreas Gruenbacher <agruenba@redhat.com>
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+Andreas asked for this on the nfsd umask series, which Chuck has since
+taken into nfsd-testing; Chuck preferred to keep it out of that series
+so that it would not have to go through the VFS tree. It does not
+depend on those patches.
+
+ fs/namei.c            | 24 ++++++++++++++++++++++++
+ include/linux/namei.h | 24 ------------------------
+ 2 files changed, 24 insertions(+), 24 deletions(-)
+
+diff --git a/fs/namei.c b/fs/namei.c
+index 6ad8f23f27ec7..66946b7f6ad90 100644
+--- a/fs/namei.c
++++ b/fs/namei.c
+@@ -4130,6 +4130,30 @@ void end_renaming(struct renamedata *rd)
+ }
+ EXPORT_SYMBOL(end_renaming);
+ 
++/**
++ * mode_strip_umask - handle vfs umask stripping
++ * @dir:	parent directory of the new inode
++ * @mode:	mode of the new inode to be created in @dir
++ *
++ * In most filesystems, umask stripping depends on whether or not the
++ * filesystem supports POSIX ACLs. If the filesystem doesn't support it umask
++ * stripping is done directly in here. If the filesystem does support POSIX
++ * ACLs umask stripping is deferred until the filesystem calls
++ * posix_acl_create().
++ *
++ * Some filesystems (like NFSv4) also want to avoid umask stripping by the
++ * VFS, but don't support POSIX ACLs. Those filesystems can set SB_I_NOUMASK
++ * to get this effect without declaring that they support POSIX ACLs.
++ *
++ * Returns: mode
++ */
++static inline umode_t __must_check mode_strip_umask(const struct inode *dir, umode_t mode)
++{
++	if (!IS_POSIXACL(dir) && !(dir->i_sb->s_iflags & SB_I_NOUMASK))
++		mode &= ~current_umask();
++	return mode;
++}
++
+ /**
+  * vfs_prepare_mode - prepare the mode to be used for a new inode
+  * @idmap:	idmap of the mount the inode was found from
+diff --git a/include/linux/namei.h b/include/linux/namei.h
+index 09868fda71ab6..2c3b410b8a3b8 100644
+--- a/include/linux/namei.h
++++ b/include/linux/namei.h
+@@ -170,30 +170,6 @@ int start_renaming_two_dentries(struct renamedata *rd,
+ 				struct dentry *old_dentry, struct dentry *new_dentry);
+ void end_renaming(struct renamedata *rd);
+ 
+-/**
+- * mode_strip_umask - handle vfs umask stripping
+- * @dir:	parent directory of the new inode
+- * @mode:	mode of the new inode to be created in @dir
+- *
+- * In most filesystems, umask stripping depends on whether or not the
+- * filesystem supports POSIX ACLs. If the filesystem doesn't support it umask
+- * stripping is done directly in here. If the filesystem does support POSIX
+- * ACLs umask stripping is deferred until the filesystem calls
+- * posix_acl_create().
+- *
+- * Some filesystems (like NFSv4) also want to avoid umask stripping by the
+- * VFS, but don't support POSIX ACLs. Those filesystems can set SB_I_NOUMASK
+- * to get this effect without declaring that they support POSIX ACLs.
+- *
+- * Returns: mode
+- */
+-static inline umode_t __must_check mode_strip_umask(const struct inode *dir, umode_t mode)
+-{
+-	if (!IS_POSIXACL(dir) && !(dir->i_sb->s_iflags & SB_I_NOUMASK))
+-		mode &= ~current_umask();
+-	return mode;
+-}
+-
+ extern int __must_check nd_jump_link(const struct path *path);
+ 
+ static inline void nd_terminate_link(void *name, size_t len, size_t maxlen)
+-- 
+2.54.0 (Apple Git-157)
+
