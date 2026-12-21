@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874552;
-	b=ReyJp8y14UazAVtn6g+4jkLveub468WNJMYOETPyLRbpqvnXXKHafzR8ZN+U4ypnI2Od
-	 Lp2AI7BbCjrInRztIKaarzbNv/8iyUcWMgpHA2Gh8A3rjp8FdIC8J1qdzQ7s57GOxNCST
-	 G3bZsMosgms9ZdSB/Q99n33tE1pylYqfzu399LqcyosA/148Jn72SkIEuN1vT1A5ZNo7s
-	 cuFI6PGPhegDIU5AbByomyTubCJIPIfNgaDvQASEfyzft5sN4a7kymy1TpqXgoFDU/VKG
-	 IA7YpIZVCmGQMFI+pC45J2r674WPrHVB6knT7M0kavNYTxnuDvArfAcQZdrhegWd4sw==
+	t=1797874636;
+	b=rRs5wr6f9BF5d9XinLwDv+6OOPmhju9Duwg2HvyU0oaZONwmWibzSk/683d/Y6CiWxu5
+	 cZKF7HdWe8itWyh+EcNmzWIF/j5Stx7yDQXfkLVpgxVyO4GkKejeYWprSFJYxSv4vYgO5
+	 mET8KBodKUUuHpmQ03zHD/ay33kGLRGlvXa4q32nnaw+dizEN+BfVXpMJhMxaRz96PquA
+	 CPe/dYdSP+dLAwcDlDe8LmZ7GG/JskcYNm7rF45h4OtRggrEotj26BLNbJLyX5reQrAjv
+	 PBn780i/4sChG+kh87C8b0UarWYMUKSuyG4bYRfOT/U0rydIH/wHZvCpBHFAChct50A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874636;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=EigHRZp1g7OKnSsPrx+i99k67Gm+iKXiNahjB55njgM=;
-	b=LMzSsE7aoOfN7zV6OzS8I5DMNEfS9xc2ueUYPtKryahwqE6evDdM1GrREWBiM1hCnZsY
-	 MwzX5vxzcLjelsba4d5atiKp66orACwAeakeb+7wfPBRNLJbfef6EpMNS6TViG/1WTD1d
-	 zj7R00nX6dxnmxplkVgFg7DgP5YKtHjZz22uTnM6ADnUnQel8wUJeu2RYXtUOZ0m7cyoP
-	 +v3J40pI52nWhtE9lkNZu72B3MBgYfB717dd1erQqlYFmCRF3fjk7y2UvIBTKO+K5tlIy
-	 CXQ4SAPnNZ8Rcbtd1dy589RXFl/B1q/bobxh0UjnMpFKikd7B1WYLbOq/A1jTn8hszA==
+	bh=ek7AlKpUroxzfsYdSx6ep4h7yAB+DebYjYU7lGn9mHo=;
+	b=vU0N3pQMiBsu/Pm0uUtKzxIiOLN5/ZP+/y/Q2Hlluf4exu5Qzx9dd8PVShwnhaJoAsl6
+	 Pvrp0Kq1iAOMdLytETPon4WdEjgzpaz8OZS+/11KgYoHTG/s23G81DjYQu0NNHx5UZcVr
+	 go0FhOAX9KbzF8DVNOM9zLZv8SnBDIDrp7OdaiGS42JKkc9UP1MRbLmA/n/TFY/LAlj54
+	 urzEEHu+hMpVvhZJW5y8G657FJnTiG1r6s1gNMbYrnZNB0SxuzIkOCCphHqUPR5K7cpqD
+	 eJHR4hTrOJYHqKaZ8XS5XngrTYQA59oDtvFDZ4sdw9TBATIjYnsgfhz55JrfoApmxaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F9SWJr1C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AB5TeVpp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E5660AD6F2;
-	Mon, 21 Dec 2026 17:35:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31F060B13B7;
+	Mon, 21 Dec 2026 17:37:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F9SWJr1C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EC0E1F000DD;
-	Mon, 21 Dec 2026 17:35:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AB5TeVpp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937FD1F000D9;
+	Mon, 21 Dec 2026 17:37:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874551;
-	bh=EigHRZp1g7OKnSsPrx+i99k67Gm+iKXiNahjB55njgM=;
+	s=k20260515; t=1797874636;
+	bh=ek7AlKpUroxzfsYdSx6ep4h7yAB+DebYjYU7lGn9mHo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F9SWJr1CfxvTr29aioNayGBRfwHpga9XUc7vx2TCSC45fJZIZvALm7DuJNMYFZGqB
-	 ZYvGaZ6tYe/RlRz8KGVyylSMqZdCEMrNybZ/UQEdJ2+mtYE5dw8nGtHeRJT4t95LLr
-	 SAaMevyuehbRg5WtMQrb8UlMMpwoXmsh8CsNLW25IkopBsDRnZjcvfUR3X44iM/9Lz
-	 YpQioTd3ANpE1CY6eMXNmYSEWm8De9nq7MvN+Nyj+rLfB0NfEyqm61vct0ERDRMhfH
-	 4ZmRrWhdAoaV8OMMtH5YDbwAHLlISaBa/v1XWya54pU2a81bB/bXY2xXzYlhw/1o/b
-	 C9lrg6fDP43bQ==
+	b=AB5TeVppmeDOVf3VsAzJnnMUzYtVs0P6XF9Q6q618Xia7QaC+oHWJ3bMR0O33tyNi
+	 gje+4yOG6C9E6HEkUhfsN+kScFMePhJN3k9w0TU6NwML8UynAQFwDiKImOZFh3BGva
+	 hkxcWqASXnJpnb0mnX+nZsTWjUqRVx5I8VYvvyZbbznZOv7xkV4qU7JeMj52Eukf3w
+	 +gM5lx5jO8eVLO4KSpSZEm55cD4w2DwkFu3ycXDxnEqd8zkVjM2UOaTnP6fY/rCj0y
+	 4jBrWt7jRDbzMyvUUWTJPuFBzYv+PE6ISIV7zeM0CVCx/9pnc53B6CrkKRE1UrSTiZ
+	 eubNls3sJcmaA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Stian Halseth <stian@itx.no>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: Farhad Alemi <farhad.alemi@berkeley.edu>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	viro@zeniv.linux.org.uk,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] fs: allow positional I/O on files with unsigned offsets
-Date: Mon, 21 Dec 2026 12:00:46 -0500
-Message-ID: <20261221171316.1184659-731-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] affs: split hash-lock subclass and reject self-referencing dir entry
+Date: Mon, 21 Dec 2026 12:01:32 -0500
+Message-ID: <20261221171316.1184659-777-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,356 +69,390 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Stian Halseth <stian@itx.no>
+From: Farhad Alemi <farhad.alemi@berkeley.edu>
 
-[ Upstream commit 697f252a941cf1514325c24f418c418a59928b03 ]
+[ Upstream commit 194164a843397a4584c5fa682f9f3e5b2740132c ]
 
-pread64(), pwrite64(), preadv() and pwritev() reject a negative position
-with -EINVAL before looking up the file, so FOP_UNSIGNED_OFFSET is never
-consulted.  lseek() followed by read() on the same descriptor accepts
-the position, and rw_verify_area() already handles it, overflow check
-included.  Only the positional syscall wrappers reject it up front.
+affs_remove_header() acquires i_hash_lock on the parent directory at the
+top of the function and again on the child inode inside the ST_USERDIR
+arm, both via affs_lock_dir() which uses SINGLE_DEPTH_NESTING. Lockdep
+sees two acquisitions of the same lock class in the same task at the
+same subclass and warns:
 
-Check the position after the file lookup and let a negative value
-through for files with unsigned offsets, as vfs_setpos_cookie() and
-rw_verify_area() do.  Behavior for every other file is unchanged.
+  WARNING: possible recursive locking detected
+  syz.2.17/3573 is trying to acquire lock:
+  ffff888123db0778 (&ei->i_ext_lock/1){+.+.}-{4:4}, at: affs_lock_dir
 
-On sparc64 userspace is mapped above 2^63, so pread() on /proc/PID/mem
-always failed with EINVAL.  pldd(1) could not read a target's memory
-because of this, and gdb carries a userspace workaround for the same
-thing (PR gdb/30525).
+affs_remove_header+0x72f fs/affs/amigaffs.c:296
+  but task is already holding lock:
+  ffff888123db0100 (&ei->i_ext_lock/1){+.+.}-{4:4}, at: affs_lock_dir
 
-Signed-off-by: Stian Halseth <stian@itx.no>
-Link: https://patch.msgid.link/20260917151614.376867-3-stian@itx.no
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+affs_remove_header+0x261 fs/affs/amigaffs.c:289
+  Call Trace:
+   affs_lock_dir fs/affs/affs.h:311 [inline]
+   affs_remove_header+0x72f/0x1ab0 fs/affs/amigaffs.c:296
+   vfs_rmdir+0x20b/0x6a0 fs/namei.c:4446
+   do_rmdir+0x2ed/0x3c0 fs/namei.c:4524
+   __x64_sys_unlinkat+0xf4/0x140 fs/namei.c:4692
+
+With panic_on_warn this terminates the kernel. The two lock instances in
+the report are distinct inodes (db0778 vs db0100), so what lockdep is
+reporting is two acquisitions of the same lock class at the same
+subclass -- a missing subclass distinction in the annotation. Trigger
+requires the ability to mount a crafted image (CAP_SYS_ADMIN or
+equivalent) and is reproduced by rmdir() of a subdirectory under a
+crafted AFFS image.
+
+The same locking pattern is also vulnerable to a strict self-deadlock
+on a crafted image whose on-disk hash table contains an entry with i_ino
+equal to its containing directory's own block number: affs_iget() would
+return the same in-memory inode for both d_inode(dentry) and
+d_inode(dentry->d_parent), and the two affs_lock_dir() calls would take
+the same mutex twice. No lockdep distinction would prevent this since
+the same lock instance is acquired twice.
+
+Address both by:
+
+  1. Adding affs_lock_subdir() that uses SINGLE_DEPTH_NESTING + 1, so
+     lockdep can prove the nested parent->child acquisition is safe.
+
+  2. Rejecting the case where the parsed child inode coincides with the
+     parent before taking the second lock, returning -EIO under the
+     existing done_unlock path so all previously-acquired locks are
+     released cleanly.
+
+Reported-by: Farhad Alemi <farhad.alemi@berkeley.edu>
+Closes: https://lore.kernel.org/lkml/CA+0ovCiA7huMwMxvWgC8km2P+gJwd-jax+ACo=EbGrJ6FVp55A@mail.gmail.com/
+Signed-off-by: Farhad Alemi <farhad.alemi@berkeley.edu>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport analysis: 697f252a941cf "fs: allow positional I/O on files
-with unsigned offsets" (local tree: v7.3.6)
+Backport `194164a843397` to the checked-out **Linux v7.3.6** tree.
+Ordinary AFFS directory removal can produce a false recursive-locking
+report that **disables further lockdep checking system-wide**. The patch
+corrects the annotation at the affected call site, applies without
+adjustment, and passed focused build and behavior checks. The reported
+panic and proposed self-deadlock are unnecessary to justify the
+backport. [AFFS removal path](/home/sasha/linux-
+cve/fs/affs/amigaffs.c:288) · [Lockdep reporting
+path](/home/sasha/linux-cve/kernel/locking/lockdep.c:3054)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-**1.1 Subject.** Subsystem is `fs:` (VFS syscall wrappers in
-`fs/read_write.c`). The verb is "allow". The commit makes
-pread64/pwrite64/preadv/pwritev honor `FOP_UNSIGNED_OFFSET`.
-Record: [fs/VFS] [allow] [stop rejecting negative positions up front for
-files that declare unsigned offsets]
+- **1.1 Record:** `affs` is the subsystem. The verbs are “split” and
+  “reject.” The patch distinguishes parent and child hash-lock
+  acquisitions and rejects an identical parent and child inode before
+  the second acquisition.
+- **1.2 Record:** The complete trailers are `Reported-by: Farhad Alemi
+  <farhad.alemi@berkeley.edu>`, `Closes:` pointing to the linked report,
+  `Signed-off-by: Farhad Alemi <farhad.alemi@berkeley.edu>`, and
+  `Signed-off-by: David Sterba <dsterba@suse.com>`. Alemi is both
+  reporter and author. There are no `Fixes`, `Tested-by`, `Reviewed-by`,
+  `Acked-by`, `Link`, or stable `Cc` trailers. [Closes
+  report](https://lore.kernel.org/lkml/CA+0ovCiA7huMwMxvWgC8km2P+gJwd-
+  jax+ACo=EbGrJ6FVp55A@mail.gmail.com/)
+- **1.3 Record:** The trace shows two **different** mutex addresses
+  labeled `i_ext_lock/1` during directory removal. The author attributes
+  the warning to both acquisitions using the same subclass and
+  separately proposes a same-inode deadlock. The commit gives no
+  affected release range. The original report identifies `6.17.8-dirty`
+  as the observed kernel and explicitly says the same-inode case was not
+  separately reproduced. [Original bug
+  report](https://lists.openwall.net/linux-kernel/2026/05/26/1989)
+- **1.4 Record:** This is an explicit bug fix. Its important consequence
+  is easy to miss from the subject alone. Once lockdep prints this
+  diagnostic, it turns off lock debugging, so subsequent acquisitions
+  lose coverage. [Lockdep report](/home/sasha/linux-
+  cve/kernel/locking/lockdep.c:3054) · [Global debug
+  switch](/home/sasha/linux-cve/lib/debug_locks.c:39)
 
-**1.2 Tags.**
-- Author SoB: Stian Halseth.
-- Link: patch.msgid.link/20260917151614.376867-3-stian@itx.no.
-- SoB from Christian Brauner (VFS maintainer).
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable.
+### Phase 2 — Diff
 
-Record: the commit was applied by the VFS maintainer. There is no
-external reporter, but the cover letter reports testing on real
-hardware.
+- **2.1 Record:** `fs/affs/affs.h` adds 5 lines for
+  `affs_lock_subdir()`. `fs/affs/amigaffs.c` adds 5 and removes 1 in
+  `affs_remove_header()`. Total **+10/−1**, confined to AFFS.
+- **2.2 Record:** The header hunk adds a helper that takes the existing
+  hash mutex with subclass 2. The removal hunk uses it only for a
+  distinct `ST_USERDIR` child, with the parent already held at subclass
+  1. An identical inode takes the existing `done_unlock` path with
+  `-EIO` before the child lock or hash removal. That path releases the
+  parent hash lock, the inode link lock, and the buffer reference.
+  [Original function and cleanup](/home/sasha/linux-
+  cve/fs/affs/amigaffs.c:267) · [Submitted
+  patch](https://lkml.iu.edu/hypermail/linux/kernel/2605.3/04180.html)
+- **2.3 Record:** The verified bug is a lockdep annotation error.
+  `i_hash_lock` aliases `i_ext_lock`, which explains the name in the
+  trace. AFFS initializes that mutex at one common site for its inodes.
+  Taking two instances at subclass 1 therefore looks recursive to
+  lockdep. The equality check separately prevents an actual second
+  acquisition if the function receives the same inode twice. [Lock
+  alias](/home/sasha/linux-cve/fs/affs/affs.h:45) · [Mutex
+  initialization](/home/sasha/linux-cve/fs/affs/super.c:124)
+- **2.4 Record:** Regression risk is low. The distinct-inode path keeps
+  the same mutex, acquisition order, emptiness check, and unlock.
+  Without lock allocation debugging, `mutex_lock_nested()` maps to
+  `mutex_lock()`. The only new error return is confined to the
+  identical-inode case. [Mutex definitions](/home/sasha/linux-
+  cve/include/linux/mutex.h:183)
 
-**1.3 Body.**
-- The bug: pread64/pwrite64/preadv/pwritev return -EINVAL for a negative
-  position before looking up the file, so `FOP_UNSIGNED_OFFSET` is never
-  checked.
-- lseek() followed by read() on the same descriptor already works, and
-  rw_verify_area() already handles the negative case, including its
-  overflow check.
-- The symptom: sparc64 maps userspace above 2^63, so pread() on
-  /proc/PID/mem always fails with EINVAL. This breaks pldd(1), and gdb
-  carries a userspace workaround (PR gdb/30525).
+### Phase 3 — Git history
 
-Record: functional failure of positional I/O on /proc/PID/mem on
-sparc64. The fix aligns the wrappers with the existing lseek and
-rw_verify_area semantics.
+- **3.1 Record:** Blame traces both acquisition sites to
+  `1da177e4c3f41`, the initial Linux 2.6.12-rc2 Git import. Their
+  earlier origin is unknown. `6060c07d476e` converted the semaphores to
+  mutexes and introduced `SINGLE_DEPTH_NESTING` here. Ancestry checks
+  place that annotation in the v5.5 merge window and in local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target. Inspection of the blame-
+  identified conversion independently established the origin of the
+  annotation.
+- **3.3 Record:** The recent two-file history includes metadata-buffer
+  changes and VFS operation-signature changes. The candidate parent and
+  local `HEAD` have byte-identical versions of both affected files. No
+  intervening change needs to be carried over.
+- **3.4 Record:** Alemi also authored `168eb0ff8d8de`, which handles
+  hash-insertion failure in `fs/affs/inode.c`. That is a separate
+  change. The listed AFFS maintainer is David Sterba, who signed off
+  this patch. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:699)
+- **3.5 Record:** The patch references no prerequisite commit. The mutex
+  API, subclass constant, cleanup label, and buffer release already
+  exist locally. The other Alemi commit is outside local `HEAD`, and the
+  candidate applies and builds independently.
 
-**1.4 Hidden fix?** No. It is openly a fix for an inconsistency between
-the positional wrappers and the rest of the VFS's unsigned-offset
-handling.
+### Phase 4 — Mailing-list evidence
 
-## Phase 2: Diff analysis
+- **4.1 Record:** `b4 dig` matched the submission by author and subject
+  after the patch-ID lookup returned a server error. `b4 dig -a` found
+  one v1 dated May 26, 2026. Comparison with the archived diff showed
+  the same logic, with the submitted mutex call wrapped over two lines.
+  The retrieved thread contained the report and patch. It contained no
+  reviewer objection, change request, or stable nomination. [Patch submi
+  ssion](https://lkml.iu.edu/hypermail/linux/kernel/2605.3/04180.html)
+- **4.2 Record:** `b4 dig -w` listed Alemi, Sterba, Christian Brauner,
+  Jan Kara, `linux-fsdevel`, and `linux-kernel`. Sterba’s sign-off is
+  recorded in the commit. Recipient status alone establishes no further
+  review.
+- **4.3 Record:** One named reporter described a syzkaller finding on
+  x86-64 QEMU. The attached console report confirms the warning,
+  distinct mutexes, and removal call chain. It ends after the stack
+  trace without a panic record. The reporter’s claim about
+  `panic_on_warn` is therefore unconfirmed for this checkout.
+  [Reporter’s account](https://lists.openwall.net/linux-
+  kernel/2026/05/26/1989)
+- **4.4 Record:** The submission was a standalone `[PATCH]`. Sterba
+  later grouped it with two other AFFS fixes and characterized the group
+  as low priority with limited expected real-world impact. That
+  assessment weighs against urgency. Neither neighboring fix is a
+  technical prerequisite. [Maintainer’s pull
+  request](https://lists.openwall.net/linux-kernel/2026/10/15/2590)
+- **4.5 Record:** Direct stable-list searches returned HTTP 403,
+  including on retry. An indexed search surfaced no stable-specific
+  technical discussion. The available evidence cannot establish whether
+  a separate nomination or objection exists.
 
-**2.1 Inventory.** One file, `fs/read_write.c`, +18/-18. Functions
-touched: `ksys_pread64`, `ksys_pwrite64`, `do_preadv`, `do_pwritev`.
-This is a surgical single-file change.
+### Phase 5 — Code semantics
 
-**2.2 Code flow, before and after.**
-- **pread64/pwrite64:** the `pos < 0 → -EINVAL` check moves after
-  `CLASS(fd, f)`. It now becomes `pos < 0 && !unsigned_offsets(file) →
-  -EINVAL`.
-- **preadv/pwritev:** the same move, inside the `!fd_empty(f)` block.
-  ESPIPE and the FMODE_PREAD/FMODE_PWRITE logic are unchanged.
-- **Files without `FOP_UNSIGNED_OFFSET`:** same result as before for a
-  valid fd.
-- **Errno order:** for an *invalid* fd combined with a negative
-  position, the result is now EBADF instead of EINVAL. This is a minor,
-  standard-conforming ordering change.
+- **5.1 Record:** The changed functions are `affs_remove_header()` and
+  the new inline `affs_lock_subdir()`.
+- **5.2 Record:** `affs_rmdir()`, `affs_unlink()`, and overwrite
+  handling in `affs_rename()` call `affs_remove_header()`. Only its
+  `ST_USERDIR` arm calls the new helper. These are filesystem operations
+  in task context. [Unlink](/home/sasha/linux-cve/fs/affs/namei.c:236) ·
+  [Directory removal](/home/sasha/linux-cve/fs/affs/namei.c:307) ·
+  [Rename overwrite](/home/sasha/linux-cve/fs/affs/namei.c:421)
+- **5.3 Record:** The removal function reads the entry header, locks the
+  inode link mutex and parent hash mutex, and calls `affs_empty_dir()`
+  under the child hash mutex. `affs_empty_dir()` reads the directory
+  block and returns `-ENOTEMPTY` for a populated hash table. Hash
+  removal follows a successful check. [Emptiness
+  check](/home/sasha/linux-cve/fs/affs/amigaffs.c:234)
+- **5.4 Record:** Both `rmdir()` and `unlinkat(..., AT_REMOVEDIR)` reach
+  `filename_rmdir()`, `vfs_rmdir()`, the AFFS `.rmdir` operation, and
+  `affs_remove_header()`. AFFS itself creates ordinary subdirectories as
+  `ST_USERDIR`, so the annotation defect requires no malformed metadata.
+  For the separate self-reference claim, `affs_lookup()` passes the
+  inode to `d_splice_alias()`, whose ancestor check returns `-ELOOP` for
+  the described parent alias. I could not establish a userspace path
+  that delivers that alias to the new guard. [VFS
+  removal](/home/sasha/linux-cve/fs/namei.c:5493) · [AFFS directory
+  creation](/home/sasha/linux-cve/fs/affs/namei.c:296) · [AFFS
+  lookup](/home/sasha/linux-cve/fs/affs/namei.c:226) · [VFS loop
+  check](/home/sasha/linux-cve/fs/dcache.c:3271)
+- **5.5 Record:** I checked the other AFFS directory-lock sites. Rename
+  and exchange release one directory hash lock before acquiring the
+  next. I found no sibling parent–child acquisition requiring the new
+  helper. [Rename locking](/home/sasha/linux-cve/fs/affs/namei.c:430)
 
-**2.3 Mechanism.** This is a logic/correctness fix (category g). The
-wrappers did not honor a flag that `vfs_setpos_cookie()`,
-`default_llseek()` and `rw_verify_area()` already honor. I verified
-those three in this tree at lines 60, 376 and 465-472.
+### Phase 6 — Local applicability
 
-**2.4 Quality.** The fix is obviously correct, and the overflow
-protection remains in `rw_verify_area()`. Regression risk is limited to
-`FOP_UNSIGNED_OFFSET` files given a position with the top bit set.
+- **6.1 Record:** `git describe HEAD` reports **v7.3.6**, at
+  `1a0388846138`. The affected acquisitions are at lines 289 and 296,
+  both using the subclass-1 helper. [Local removal
+  code](/home/sasha/linux-cve/fs/affs/amigaffs.c:289) · [Local
+  helper](/home/sasha/linux-cve/fs/affs/affs.h:304)
+- **6.2 Record:** `git apply --check --index` passed. Applying the patch
+  to an isolated copy of the local files produced both candidate blobs
+  byte for byte. **Clean application, no adjustments.**
+- **6.3 Record:** Path-limited history and direct source inspection
+  found no equivalent annotation or same-inode guard in the checkout.
+  The VFS alias check addresses lookup loops and leaves the distinct-
+  inode lockdep warning exposed.
 
-## Phase 3: Git history
+### Phase 7 — Subsystem context
 
-- **3.1 Blame.** The `if (pos < 0) return -EINVAL;` in `ksys_pread64`
-  dates from ^1da177e4c3f41 (2.6.12, 2005). Unsigned offsets came later
-  with 4a3956c790290, "vfs: introduce FMODE_UNSIGNED_OFFSET for allowing
-  negative f_pos" (2010). So the bug has existed since about 2.6.36 and
-  is present in this tree.
-- **3.2 Fixes: tag.** None, so there is no tag to follow.
-- **3.3 Related commits.** Patch 1/2 of the same series is
-  829f27a9805bd, "fs: fix llseek() result for files with unsigned
-  offsets". It is a separate one-line change in
-  `SYSCALL_DEFINE5(llseek)` and is not in this tree. It is not a
-  prerequisite: the hunks do not overlap and the logic is independent.
-- **3.4 Author.** Stian Halseth is an occasional contributor. The patch
-  was applied by the VFS maintainer, Christian Brauner.
-- **3.5 Dependencies.** `unsigned_offsets()` and `FOP_UNSIGNED_OFFSET`
-  both exist in 7.3.6, and `git apply --check` passes on this tree.
+- **7.1 Record:** **IMPORTANT within AFFS.** The operation is ordinary
+  directory removal for users of the Amiga Fast File System. Exposure is
+  specific to that filesystem. AFFS is optional and depends on block-
+  device support. [AFFS configuration](/home/sasha/linux-
+  cve/fs/affs/Kconfig:2)
+- **7.2 Record:** The maintainer entry says “Odd Fixes.” The last 20
+  local AFFS history entries show ongoing maintenance, including block
+  validation, readdir bounds checking, and VFS updates. Blame
+  independently establishes the age of this locking code. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:699)
 
-## Phase 4: Mailing list
+### Phase 8 — Impact and risk
 
-- **4.1** `b4 dig` found the thread at lore
-  20260917151614.376867-1-stian@itx.no. It is a v1 2-patch series; the
-  applied version is v1 with no respins.
-  - Florian Weimer (glibc) asked about lseek return values in the top
-    4095 bytes being ambiguous with errors. That concerns patch 1 only;
-    the author agreed it is an inherent lseek limitation.
-  - The author pinged on 2026-10-18, noting the series had run in
-    production for a month on an UltraSPARC T4-1 (7.2.y) and a SPARC
-    T7-1.
-  - Brauner applied it to **vfs.fixes** on 2026-10-21.
-- **4.2 Reviewers.** fsdevel and the VFS maintainer were involved. There
-  is no explicit Reviewed-by.
-- **4.3 Bug report.** The cover letter cites glibc bugzilla 34641 and
-  gdb PR 30525. I did not fetch either.
-- **4.4 Series.** The two patches are independent fixes. The cover
-  letter calls them "two generic VFS bugs".
-- **4.5 Stable discussion.** None found in the thread. There were no
-  NAKs.
+- **8.1 Record:** The direct diagnostic affects systems using AFFS with
+  lock proving enabled. Once emitted, its effect on lock debugging
+  extends beyond AFFS. The checkout’s existing `.config` disables AFFS
+  and lock proving. I enabled both in an isolated build to verify the
+  affected configuration.
+- **8.2 Record:** On a writable AFFS mount, an ordinary permitted
+  subdirectory removal can reach the nested locks. No timing race is
+  required. Mounting AFFS requires `CAP_SYS_ADMIN` in the initial user
+  namespace. A user who already has the necessary directory permissions
+  can reach removal on an existing mount. [Mount capability
+  check](/home/sasha/linux-cve/fs/super.c:771) · [AFFS mount
+  flags](/home/sasha/linux-cve/fs/affs/super.c:649) · [Deletion
+  permissions](/home/sasha/linux-cve/fs/namei.c:3684)
+- **8.3 Record:** **MEDIUM verified severity.** The false report
+  disables further lockdep checking. This report path uses `pr_warn()`
+  and `dump_stack()`. The local `panic_on_warn` check is in the kernel
+  warning-handler path, and the attached trace shows no panic. A system
+  crash and a userspace-reachable same-inode deadlock remain unverified.
+  [Lockdep diagnostic](/home/sasha/linux-
+  cve/kernel/locking/lockdep.c:3054) · [Warning
+  handler](/home/sasha/linux-cve/kernel/panic.c:1082)
+- **8.4 Record:** **Moderate benefit, low risk.** The fix preserves
+  system-wide diagnostic coverage on affected systems. Its narrow scope,
+  exact preimage match, and successful checks favor backporting even
+  with limited AFFS exposure.
 
-## Phase 5: Semantic analysis
+### Phase 9 — Decision
 
-- **5.1 Functions:** the four syscall helpers listed above.
-- **5.2 Callers:** the pread64/pwrite64/preadv/pwritev/preadv2/pwritev2
-  syscalls, plus their compat variants. All are reachable from
-  userspace.
-- **5.3–5.4 Which files are affected.** These fops set
-  `FOP_UNSIGNED_OFFSET`:
-  - proc `mem` (`mem_rw` uses `unsigned long addr = *ppos`);
-  - `/dev/mem` (`read_mem` checks `valid_phys_addr_range`);
-  - sparc ADI (`adi_llseek` already accepts any offset);
-  - the DRM/accel fops.
+- **9.1 Record:** Evidence for backporting includes the recorded
+  warning, reachable local path, loss of lockdep coverage, maintainer
+  sign-off, exact application, and successful tests. Factors limiting
+  urgency are the optional filesystem and configuration, the
+  maintainer’s priority assessment, and the lack of a demonstrated crash
+  or reachable self-deadlock. A full patched-kernel boot test and
+  exhaustive stable-list history remain unverified.
+- **9.2 Record:** The six requested criteria are assessed below against
+  the local stable rules. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
-  For proc, /dev/mem and ADI, a negative f_pos was already reachable
-through lseek()+read(). So the drivers see no new state.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Two build configurations and
+four isolated behavior checks passed. The debug object passes subclasses
+1 and 2 at the intended sites. |
+| Fixes a real bug affecting users | PASS | The console trace records
+the false recursive-lock report during directory removal. |
+| Important issue | PASS | The false report turns off system-wide lock
+debugging. |
+| Small and contained | PASS | +10/−1 across two AFFS files and one
+changed acquisition site. |
+| No new feature or public API | PASS | One private inline helper and
+one error branch. |
+| Applies to this tree | PASS | Exact source preimages and successful
+indexed apply check. |
 
-  The DRM fops use `noop_llseek`, so a negative position was not
-reachable before. However, `drm_read` never reads its `offset` argument
-(I verified this). The only change there is that `pread(drmfd, …, -1)`
-now reads events instead of returning EINVAL, which is harmless.
-- **5.5 Similar patterns.** The sibling 1/2 fix covers `sys_llseek`. No
-  other instances found.
+- **9.3 Record:** No exception category applies. This qualifies as a
+  correctness fix.
+- **9.4 Record:** The verified loss of lockdep coverage and low
+  regression risk justify backporting to v7.3.6.
 
-## Phase 6: Local tree
+### Verification
 
-- **6.1** The tree is v7.3.6. The buggy wrappers are present at
-  `fs/read_write.c:753-790` and `:1121-1160`.
-- **6.2** The patch applies cleanly (`git apply --check` OK). The
-  intervening file history touches nothing in these hunks.
-- **6.3** No earlier fix for this is present.
-
-## Phase 7: Subsystem
-
-- **7.1** VFS core (syscall wrappers), but the behavior only changes for
-  a small set of special files. Practical impact is sparc64-centric.
-- **7.2** The file sees a moderate level of activity in mainline.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected.** sparc64 users of /proc/PID/mem through
-  pread/pwrite (pldd, debuggers, tracing tools). On other architectures,
-  userspace addresses never set the top bit.
-- **8.2 Trigger.** Every pread on /proc/PID/mem on sparc64 fails. It is
-  deterministic and unprivileged (ptrace-access rules still apply).
-- **8.3 Severity.** Functional breakage: a standard interface never
-  works on one architecture. There is no crash, corruption or security
-  impact, so MEDIUM.
-- **8.4 Risk/benefit.**
-  - Benefit: medium for sparc64, none elsewhere.
-  - Risk: very low. The patch is 36 lines and moves a check. No new
-    driver state becomes reachable, because lseek+read already reached
-    it and drm_read ignores the offset. Overflow protection stays in
-    `rw_verify_area()`.
-  - The only change visible on other files is errno precedence (EBADF
-    before EINVAL) for an invalid fd combined with a negative position.
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- It is a real, deterministic breakage of pread/pwrite/preadv/pwritev on
-  /proc/PID/mem on sparc64, and it breaks pldd(1).
-- It is small and contained.
-- The maintainer routed it through vfs.fixes.
-- It was tested on two SPARC systems and ran a month in production.
-- It applies cleanly and has no dependencies.
-- It brings the wrappers in line with semantics the VFS already
-  implements elsewhere.
-
-**Against:**
-- The bug is long-standing, not a regression.
-- The practical impact is limited to one niche architecture.
-- Userspace workarounds exist (gdb).
-- There is no Cc: stable.
-- There is a tiny errno-ordering change.
-
-**Stable rules:**
-1. Obviously correct and tested: PASS (hardware-tested, simple check
-   reordering).
-2. Fixes a real bug: PASS (pldd/pread on sparc64).
-3. Important issue: borderline PASS. It is an "oh, that's not good"
-   functional failure, not a crash.
-4. Small and contained: PASS (+18/-18, one file).
-5. No new features or APIs: PASS. It makes existing semantics
-   consistent.
-6. Applies to the local tree: PASS.
-
-**Exception category:** none.
-
-**Decision:** low risk and a real, deterministic functional fix that
-went through the maintainer's fixes branch. Patch 1/2 (829f27a9805bd) is
-a natural companion but is not required.
-
-## Verification
-
-- [Phase 1] Read the full commit message of 697f252a941cf with `git
-  show`. The only tags are the SoBs and the Link.
-- [Phase 2] Read the diff. Confirmed `unsigned_offsets()` exists at
-  `fs/read_write.c:39`, and that `vfs_setpos_cookie` (:60),
-  `default_llseek` (:376) and `rw_verify_area` (:465-472) already honor
-  it.
-- [Phase 3] git blame: the `pos < 0` check dates from ^1da177e4c3f41.
-  `git log -S` shows FMODE_UNSIGNED_OFFSET introduced by 4a3956c790290
-  (2010).
-- [Phase 3] `git merge-base --is-ancestor 829f27a9805bd HEAD` returned
-  1, so the companion is not in the tree. Its diff touches only
-  `sys_llseek`, so it is not a dependency.
-- [Phase 3] `git describe --contains 697f252a941cf` gives
-  v7.4-rc1~26^2~40^2.
-- [Phase 3] Searched mainline for follow-up fixes referencing
-  697f252a941c: none. 7a5783cfac71b is an unrelated SEEK_DATA/SEEK_HOLE
-  fix.
-- [Phase 4] `b4 dig -a`: v1 only. From the saved mbox: Florian Weimer's
-  question concerned lseek only, the author reported a month of
-  production on a T4-1 and a T7-1, and Brauner applied it to vfs.fixes.
-  No NAKs, no stable discussion.
-- [Phase 5] Grepped `FOP_UNSIGNED_OFFSET` users: proc mem, /dev/mem,
-  adi.c, and the DRM/accel fops.
-- [Phase 5] Read `mem_rw`, `read_mem`, `adi_read` and `adi_llseek`. A
-  negative position is already reachable through lseek in all of them.
-- [Phase 5] Confirmed the DRM fops use `noop_llseek` and that `drm_read`
-  never uses `offset`.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
-  format-patch succeeded.
-- [Phase 6] `git log -- fs/read_write.c` shows no conflicting changes in
-  these functions.
-- [Memory] No prior decisions on this series in the review indexes.
-- UNVERIFIED: the contents of gdb PR 30525 and glibc bugzilla 34641 (not
-  fetched).
-- UNVERIFIED: whether any LTP case tests an invalid fd combined with a
-  negative offset (it would see EBADF instead of EINVAL). The same
-  change is in mainline regardless.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the supplied subject to upstream `194164a843397`. Read the
+commit and parsed its four trailers with `git interpret-trailers`. |
+| 2 | Checked both blob diffs, `--numstat`, `--check`, mutex
+definitions, lock initialization, and cleanup labels. Confirmed the line
+counts, subclass values, and balanced error path. |
+| 3 | Ran line-limited blame, inspected the initial import and mutex
+conversion, checked ancestry against v5.4, v5.5-rc1, v5.5, and `HEAD`,
+and searched file and author history by path. Confirmed the historical
+boundary and standalone applicability. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. The `-m` lookup failed with an
+archive error. Direct thread-mbox downloads succeeded. Compared the
+posted and committed hunks, inspected the console attachment, read the
+maintainer’s pull request, and checked indexed results after direct
+stable-list searches were denied. |
+| 5 | Semcode was unavailable. Used `git grep` and source reads to trace
+all AFFS callers, relevant callees, VFS operations, alias handling, and
+neighboring lock sites. |
+| 6 | Checked the release tag, Makefile, commit ancestry, both preimage
+blobs, file history, and indexed application. Compared the isolated
+patched files with the candidate and verified the checkout’s AFFS files
+remained clean. |
+| 7 | Read `MAINTAINERS`, AFFS Kconfig, and the latest 20 path-limited
+subsystem history entries. |
+| 8 | Inspected mount capabilities, deletion permissions, lockdep
+shutdown, and panic handling. Built the patched AFFS object with lock
+debugging off and the AFFS directory with `CONFIG_PROVE_LOCKING=y`.
+Disassembly confirmed the equality branch precedes the subclass-2
+acquisition. |
+| 9 | Ran the actual patched removal and locking functions in an
+isolated harness with mocked mutex and block-I/O operations. Empty-
+directory success, nonempty-directory rejection, identical-inode `-EIO`,
+and regular-file removal all passed, including lock balance, buffer
+references, and metadata-mutation checks. These were function-level
+tests. No patched kernel was booted. |
 
 **YES**
 
- fs/read_write.c | 36 ++++++++++++++++++------------------
- 1 file changed, 18 insertions(+), 18 deletions(-)
+ fs/affs/affs.h     | 5 +++++
+ fs/affs/amigaffs.c | 6 +++++-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/fs/read_write.c b/fs/read_write.c
-index ce33c59aed0f6..240ba799c86be 100644
---- a/fs/read_write.c
-+++ b/fs/read_write.c
-@@ -755,13 +755,13 @@ SYSCALL_DEFINE3(write, unsigned int, fd, const char __user *, buf,
- ssize_t ksys_pread64(unsigned int fd, char __user *buf, size_t count,
- 		     loff_t pos)
+diff --git a/fs/affs/affs.h b/fs/affs/affs.h
+index d1c506c1f3105..952c5b2059b14 100644
+--- a/fs/affs/affs.h
++++ b/fs/affs/affs.h
+@@ -306,6 +306,11 @@ affs_lock_dir(struct inode *inode)
+ 	mutex_lock_nested(&AFFS_I(inode)->i_hash_lock, SINGLE_DEPTH_NESTING);
+ }
+ static inline void
++affs_lock_subdir(struct inode *inode)
++{
++	mutex_lock_nested(&AFFS_I(inode)->i_hash_lock, SINGLE_DEPTH_NESTING + 1);
++}
++static inline void
+ affs_unlock_dir(struct inode *inode)
  {
--	if (pos < 0)
--		return -EINVAL;
--
- 	CLASS(fd, f)(fd);
- 	if (fd_empty(f))
- 		return -EBADF;
- 
-+	if (pos < 0 && !unsigned_offsets(fd_file(f)))
-+		return -EINVAL;
-+
- 	if (fd_file(f)->f_mode & FMODE_PREAD)
- 		return vfs_read(fd_file(f), buf, count, &pos);
- 
-@@ -785,13 +785,13 @@ COMPAT_SYSCALL_DEFINE5(pread64, unsigned int, fd, char __user *, buf,
- ssize_t ksys_pwrite64(unsigned int fd, const char __user *buf,
- 		      size_t count, loff_t pos)
- {
--	if (pos < 0)
--		return -EINVAL;
--
- 	CLASS(fd, f)(fd);
- 	if (fd_empty(f))
- 		return -EBADF;
- 
-+	if (pos < 0 && !unsigned_offsets(fd_file(f)))
-+		return -EINVAL;
-+
- 	if (fd_file(f)->f_mode & FMODE_PWRITE)
- 		return vfs_write(fd_file(f), buf, count, &pos);
- 
-@@ -1125,14 +1125,14 @@ static ssize_t do_preadv(unsigned long fd, const struct iovec __user *vec,
- {
- 	ssize_t ret = -EBADF;
- 
--	if (pos < 0)
--		return -EINVAL;
--
- 	CLASS(fd, f)(fd);
- 	if (!fd_empty(f)) {
--		ret = -ESPIPE;
--		if (fd_file(f)->f_mode & FMODE_PREAD)
--			ret = vfs_readv(fd_file(f), vec, vlen, &pos, flags);
-+		ret = -EINVAL;
-+		if (pos >= 0 || unsigned_offsets(fd_file(f))) {
-+			ret = -ESPIPE;
-+			if (fd_file(f)->f_mode & FMODE_PREAD)
-+				ret = vfs_readv(fd_file(f), vec, vlen, &pos, flags);
+ 	mutex_unlock(&AFFS_I(inode)->i_hash_lock);
+diff --git a/fs/affs/amigaffs.c b/fs/affs/amigaffs.c
+index 6cc0fc9a4cbf9..affa20d2b73d0 100644
+--- a/fs/affs/amigaffs.c
++++ b/fs/affs/amigaffs.c
+@@ -293,7 +293,11 @@ affs_remove_header(struct dentry *dentry)
+ 		 * i_hash_lock of the inode must only be
+ 		 * taken after some checks
+ 		 */
+-		affs_lock_dir(inode);
++		if (inode == dir) {
++			retval = -EIO;
++			goto done_unlock;
 +		}
- 	}
- 
- 	if (ret > 0)
-@@ -1146,14 +1146,14 @@ static ssize_t do_pwritev(unsigned long fd, const struct iovec __user *vec,
- {
- 	ssize_t ret = -EBADF;
- 
--	if (pos < 0)
--		return -EINVAL;
--
- 	CLASS(fd, f)(fd);
- 	if (!fd_empty(f)) {
--		ret = -ESPIPE;
--		if (fd_file(f)->f_mode & FMODE_PWRITE)
--			ret = vfs_writev(fd_file(f), vec, vlen, &pos, flags);
-+		ret = -EINVAL;
-+		if (pos >= 0 || unsigned_offsets(fd_file(f))) {
-+			ret = -ESPIPE;
-+			if (fd_file(f)->f_mode & FMODE_PWRITE)
-+				ret = vfs_writev(fd_file(f), vec, vlen, &pos, flags);
-+		}
- 	}
- 
- 	if (ret > 0)
++		affs_lock_subdir(inode);
+ 		retval = affs_empty_dir(inode);
+ 		affs_unlock_dir(inode);
+ 		if (retval)
 -- 
 2.53.0
 
