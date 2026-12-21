@@ -1,55 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850702;
-	b=xF3SX/MgE8QNYMSrdYAgAi4ugnFNFx1M8AhrkQG3G1tNEQavMHm2i9HyaIqGhl91jrjx
-	 mRQHT2UZWDnKFi+oXgPyRB1xhUU3TrpJaEMka+VlxvJormql3wYGY/2Wx0nfmsjTxprta
-	 V927SYLI/mwrs3KGGS3JRzBmooFJuFyatHwxpEp9oQ4Gng4yWHhdCFS8T5MRQNBA4YsQa
-	 4O97qIlcoZIoxrn0kZmiL4sjUvVZE19zEDL5fqkuHYd5uYOdpCzGNUMEEiAQN3IOn+0I9
-	 Uf/hiOOavA7HTl0d/Drt1GkIaae0ECksRHT4klcRNkTiOPind0hLx05CxVOzQ9GYKwQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850702;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=mr6dXzbNS/GBV50gtTnbesN6vp8w5nLxiH1sEYqQkL8=;
-	b=2RfLKmziVzM6ZEd4cS1//Oq5IqIl9YwPmhYfwLMJDHImgFYfjdU5djDNNfDj9bn7qydf
-	 +oFgQKJ0t5yBQVDOLjdsuJQm/RpRdcaOPYJPtDivxCXcsVM/rdEB3ZDBUStb1CkPKy/9J
-	 vvPHh4RmDS9d5xG5IK4ysjcTlDQ6rdR7cEqdWD8ds+xyoMRUQYnONAcYBGFH1cerUk3u9
-	 HupafOhCG681NKwKKpcULUDwFe7nju+AWvHVzgssZvPzLzwtNZkGty6KQAVzyiOPv/Yso
-	 5yzQmWKbLH1x6Z6iJPDeLmZDuUMkZMsn5WFBlTfOZtxWjwfu2lHNDRuj6LDq6nXkNfQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFioPO02;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797851083;
+	b=P0DglLxUELvUL1Ds1xOAmoGbfea2DwQvy9TARZSTJv3r+0xSWbgCu491OCg1cCJCpJHF
+	 oWd+HBM46UyMrWcFekH8S/FX3fa1b0e2LEy1lgGGAlsaysiRyuvOMYV0QxGHY5PwgvSIO
+	 an3FLcP2gRXh0sTOSFHffrhkOBIzOrZ2a5F57XFIdiKwtEWuu27o4hj8nrCRs7GoyNA+r
+	 qXA7YPn+L6TsLK7Z6mSb7jlBKwhDFOLzI8V6TTZ7HakAaoSpcjuPHog9TUpsG+IydhPl1
+	 6l7tmaSgCwLwsZlL8au+E1CiukN0uZ0mMYaXxFNAuLYYAJHenXmFXJzRV9aa5G61h/g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797851083;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=83kujKmMLYsNS5q9Vvpy16Xs8k1NjJ6hFdq9ozlDZMY=;
+	b=V/3qaUjfJ71D+Cq4N2lM50FCA4SmoOfXFMfNGCGSjLij7oPnArOQVG0Z5HTiFJcxZxLa
+	 pqQOGbmwf+z6Ql/FRMmGxLGtV3LAa61uRGVN2pDcaM7bmf87JHrqP5yEdlU60byPMfl+N
+	 Di+1sgxllPTHCpTy80DK/OM+ESjKHm3f3d6fNgAMNVvnAK9JP56NHD4NXHGBpryWxMqWL
+	 iMdgIT45Wjq/otjRVA3YkOVTP4lCegzSUebGF14GjkeULPFi363QPbJHSb60doM6RNWWN
+	 h0T5Sruh/Ic5FOIDgk2qUuv47mZHt2tNgahRI8MUiiI5wWZyusgLFnWRol1M8yFpyGQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fv2GzwVO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7F09606A335
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 10:58:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E3B4606A31A
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 11:04:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFioPO02
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 492E81F000DB
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 10:58:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fv2GzwVO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797851083;
+	b=3ms2N8AigO3MKg/ujiVHxllSNjinc/wZIKxHw0KLPXlcwNszM3OBNfWe/fw3KbcsbS2Q
+	 KxP8LO84dW0L7loF2YIN+bsi5VVGqrKIP5IRI8Psc+/AniPIzlUOCgxnTB4GN9RxoxAr/
+	 nRjHTG+thdeuPLnsaG/Z9B2PCAKY9Q2pVzetw/r3S5p4FMIArJbh51L5J7ZywlEwvHDot
+	 OWUSLaMfcoVszNQuQi3Tbb/yAtziljFyi2WU3lPNGkOskCGa1HBhTJnf0ZseN/9k9Shyb
+	 wCicn4r3+Alto4XZXCsVMcnABnr8pBiaoWbGerSjGhWipf3GWy8wKie5XTXMTQSjPbA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797851083;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=83kujKmMLYsNS5q9Vvpy16Xs8k1NjJ6hFdq9ozlDZMY=;
+	b=wrthpVDNHTptz+ghZ0S8tYdREzbEQwRj+LDqzk3tM6vVHPXzgp+1bZyU0ebrs+kzMRTN
+	 kimXGRAX/jZchNv6SM5kuk0L0PfOR+PUbJa67tUyNb5z34m/ZPXjFh5o/piyHZY7ivbof
+	 uAvz0WaF4JbVYvog6DnqNvhiRS6m0dtUEjzP0X3/lY3vg7xAGNGbCDk8/m/1x8047+s9o
+	 U5OHQW+yspC6phr+3yLrJtJReToDugNrVsxA/VI1d19GFHF4I70UcAVGlLXZu/wooC/7n
+	 ZcbabRVt/Dik4DtK+wKdRO6I59tvvNjd0PnNDriWVQ4rRvKC5PAo1JfZCwlJz9fiD+A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id ABBA81F000D9;
+	Mon, 21 Dec 2026 11:04:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797850702;
-	bh=mr6dXzbNS/GBV50gtTnbesN6vp8w5nLxiH1sEYqQkL8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=NFioPO02/lPShfF7EAvhkf/wERdW7m/h1x88He8aRhhgXvO3vsBwHIDjTZ1F7Akjj
-	 qA9rgs1hxChZl0ZQoEALpGX+8LLz6KXwdx7fDvX+R8zQmqaoPenk3As9xYG48HieG6
-	 15vu5kL0ZAe/Z5+2+ra6A7UkcikvbhZ173YSfFApQ4O5Y6kUi3HSkysYJFZbFTBkYy
-	 h/0JPETHnnI3HKS3QpvUgXaUVQGX+ay57CUeumsmg0rExD+fvq70M0TArxLn/U4rNa
-	 +cIe20TcYSX0L2drYcfzdjijBxX/o7tkdCOlAeg60yOV06fKx56o/TVD7xOi6NNvkk
-	 yvr5Uj9wdzNSQ==
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so4922a12.1
-        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 02:58:22 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEOnw3E8cUFeE1CqOAyVuh35o38qo2AqXtrH7NpYVdvsiPEvalREqhMffMp4lRXit77xKXW3FMWb8VwqzqG@vger.kernel.org
-X-Gm-Message-State: AB4q+uH95FtV1bkjszg8aq9vgl3OclB/kgQgoOhZ0R6WbCINZGkMn9pZ
-	IP0D+rw/ACPdGQwyY43SG/EmIJMquP636SLw02BCN4PG5reDbAI+/ByF9QOQtWSQfeb61qqEnv9
-	sXE6fHLMvyVEtpGBPJZn3VG8NBtq1kmM=
-X-Received: by 2002:a05:6402:52d7:b0:6b7:834c:ebaf with SMTP id
- 4fb4d7f45d1cf-6cdb6c374ecmr3228313a12.12.1797850700948; Mon, 21 Dec 2026
- 02:58:20 -0800 (PST)
+	s=k20260515; t=1797851083;
+	bh=83kujKmMLYsNS5q9Vvpy16Xs8k1NjJ6hFdq9ozlDZMY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=fv2GzwVOock5i/DNrPjTEvuvNlri6lMb9Vs6CSNhA3cKQgVHfbmIgRBZERlYUiDn8
+	 KmxanG05j7pHJkqGgcASrpmTzY0OSCW6HwgknhYiDxkLnovf9OAtKbjN6ECLlpL8bT
+	 WPRS+yfvhJV1lphl6lmzqnpSy7osXWfMssi8Mg40RN9ZhkzYcQy5qxSPcF+eZT+nhC
+	 AR6WQ/VkOm875ryzId+HvRhzCy3+oJe0PXTWfkcFxw7fAxNoj/zgH/Qlq6y3Ty5AV+
+	 /Z8AdYu7iMECQTSvRpchcxcKr0c1NNo9LjwxXIJOSxOf+/TJjU00yu6BUQoRlx0vSC
+	 lBpcTzWv5rLtQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3CFAE561CB;
+	Mon, 21 Dec 2026 11:04:42 +0000 (UTC)
+From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
+Date: Mon, 21 Dec 2026 12:04:33 +0100
+Subject: [PATCH] fs/select: iterate over set bits in do_select()
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -59,36 +82,108 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221012820.74133-1-evanfengff@gmail.com>
-In-Reply-To: <20261221012820.74133-1-evanfengff@gmail.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Mon, 21 Dec 2026 19:58:09 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-CkjN0N5mz23d+9jaOuLE6DYcoN29XgCr-H+hoHE9FDg@mail.gmail.com>
-X-Gm-Features: Aa3M54oSCjLOXgmVDr526gUbPvAKshtBlvK0Ni7s2cVwoWXQhKMoMXH6Jm_VZKk
-Message-ID: <CAKYAXd-CkjN0N5mz23d+9jaOuLE6DYcoN29XgCr-H+hoHE9FDg@mail.gmail.com>
-Subject: Re: [PATCH] ntfs: check the new name of a hard link against windows_names
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, ntfs@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-submit-select-set-bits-v1-1-429c69969763@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAMAHKWsC/yWM2wrCMBBEf6Xss4smVC3+ivQhl41dMbFkYxFK/
+ 72JPg1nmDMrCGUmgVu3QqaFhd+pgjp04CaTHoTsK4M+6YvSWqF8bOSCQi9yLQpaLoI+eHMden0
+ eyEOV50yBv7/j+/jnaj6r097awhohtNkkN7Wq4XEJgjHiTDnAtu1puwR3nQAAAA==
+X-Change-ID: 20261221-submit-select-set-bits-dfda784258ed
+To: Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797851081; l=2893;
+ i=peder.bergan@gmail.com; s=kernel-contributions;
+ h=from:subject:message-id;
+ bh=R3+OOcV1Zw7egUMzxYDPZ3JwG+cOgLUHKh9s5abP5AQ=;
+ b=/D5vY2jhZGNy//GJKRL++RM9h0Cm4qQx95xt3wVsmBlH8uAK7BeArNGrrG2j0nLc+HKYn2rVs
+ vgypgkVU9lKCaMe9s4M/3gVkprFHwd3+3Uj0tVCd4Ojqlm0kS+1jBmu
+X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
+ pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
+X-Endpoint-Received: by B4 Relay for
+ peder.bergan@gmail.com/kernel-contributions with auth_id=1395
+X-Original-From: Peder Bergan <peder.bergan@gmail.com>
+Reply-To: peder.bergan@gmail.com
+Content-Transfer-Encoding: 7bit
 
-> @@ -1797,6 +1797,12 @@ static int ntfs_link(struct dentry *old_dentry, struct inode *dir,
->                 return -ENOMEM;
->         }
->
-> +       err = ntfs_check_bad_windows_name(vol, uname, uname_len);
-> +       if (err) {
-> +               kmem_cache_free(ntfs_name_cache, uname);
-> +               return err;
-Please use goto out here to avoid duplicating the cleanup code.
-Thanks for the patch.
-> +       }
-> +
->         ntfs_set_volume_flags(vol, VOLUME_IS_DIRTY);
->
->         ihold(vi);
->
-> base-commit: edf49e2d1190c50c0a1315cc1fc8171fee415648
-> --
-> 2.39.3 (Apple Git-146)
->
+From: Peder Bergan <peder.bergan@gmail.com>
+
+do_select() skips empty words, but scans a nonempty word one bit at
+a time. With only fd 63 set on a 64-bit machine, it tests 63 unused
+bits before polling the file.
+
+Use __ffs() to find the next descriptor in the union of the three
+input masks and clear the lowest set bit on each iteration. This
+keeps the polling order and leaves the individual masks intact for
+counting events. Keep the nfds check since the last word can have
+bits set beyond the requested range.
+
+I measured select() in a single-vCPU x86-64 KVM guest pinned to a
+Ryzen 7 9800X3D, using GCC 16.2.1. These are median times in ns per
+operation across 24 pairs of boots, alternating the boot order.
+
+                                      Before     After
+  16 pipes, one ready                    558       358
+  Pipe round trip                       2971      2789
+  1021 ready descriptors               12735     12610
+
+The pipes use fds 63, 127, ..., 1023, one at the end of each word.
+The first test uses a zero timeout. The round trip includes sending
+a byte to a child, waiting in select() on the same set of pipes and
+reading the reply. The dense test uses a zero timeout and fds 3
+through 1023 duplicated from one readable eventfd.
+
+Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+---
+ fs/select.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/fs/select.c b/fs/select.c
+index 95d76531015aa7..89b80b22289fc6 100644
+--- a/fs/select.c
++++ b/fs/select.c
+@@ -516,24 +516,24 @@ static noinline_for_stack int do_select(int n, fd_set_bits *fds, struct timespec
+ 		inp = fds->in; outp = fds->out; exp = fds->ex;
+ 		rinp = fds->res_in; routp = fds->res_out; rexp = fds->res_ex;
+ 
+-		for (i = 0; i < n; ++rinp, ++routp, ++rexp) {
+-			unsigned long in, out, ex, all_bits, bit = 1, j;
++		for (i = 0; i < n; i += BITS_PER_LONG, ++rinp, ++routp, ++rexp) {
++			unsigned long in, out, ex, all_bits;
+ 			unsigned long res_in = 0, res_out = 0, res_ex = 0;
+ 			__poll_t mask;
+ 
+ 			in = *inp++; out = *outp++; ex = *exp++;
+ 			all_bits = in | out | ex;
+-			if (all_bits == 0) {
+-				i += BITS_PER_LONG;
++			if (!all_bits)
+ 				continue;
+-			}
+ 
+-			for (j = 0; j < BITS_PER_LONG; ++j, ++i, bit <<= 1) {
+-				if (i >= n)
++			while (all_bits) {
++				unsigned int fd = i + __ffs(all_bits);
++				unsigned long bit = all_bits & -all_bits;
++
++				if (fd >= n)
+ 					break;
+-				if (!(bit & all_bits))
+-					continue;
+-				mask = select_poll_one(i, wait, in, out, bit,
++				all_bits &= all_bits - 1;
++				mask = select_poll_one(fd, wait, in, out, bit,
+ 						       busy_flag);
+ 				if ((mask & POLLIN_SET) && (in & bit)) {
+ 					res_in |= bit;
+
+---
+base-commit: a7074f67f842e58e67310f62c9c6cf7f575798ec
+change-id: 20261221-submit-select-set-bits-dfda784258ed
+
+Best regards,
+--  
+Peder Bergan <peder.bergan@gmail.com>
+
+
