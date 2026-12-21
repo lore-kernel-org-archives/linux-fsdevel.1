@@ -1,64 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797831227;
-	b=zk6Sqoo5yFoF8Gd9J0tro3njcohfQtGRe3ZG+UZAg+Vb6kNBgX+jnDVQoZLTtREnqwbM
-	 dqnq4DXG+75Frna2S/VmIMZJgCWNxa6AO/pOHCZhT3rBJnHcHKOvldHJDWawWHznprR2U
-	 XHg7C/Vzjs1eCXwMcuuKU5rp0IXdQjNFMuWelD8SWrxurKU2XueN9KVYMaSOssRjMutG4
-	 3/WJpOBzbbP4sXwuf8cs/BBAHBgC+hQ8GFYk7DRZfgizROyJcQ5TI1mpLzOAmGas0HmFb
-	 K0lBQRRXAv7evTco4Z5JDNHVQDoLbMNcoNW2VfOnmRCWdiWjMRVskwy0rA0XNLAmNhA==
+	b=Hn/N4KkCWPfzdRIb7op1nEcFO+qD9mWrFOix/lPQjbEslU0WmgRedcT+b8ORQpI3S58/
+	 LnlrRLy+N3UUSATyIqlF31FVdseYO18DBViw6QonWGoHGEfb+W739vmjY8ZSwtJ8bW876
+	 tAUG4+gTNUEJzmRTuFeEreAoQuF17QHbldFUJcTr9XDKDAe5LPbovnOl/dNFbmJK7lBah
+	 bU17Hsp1affbOzRAG131xmgyquyd3DU/+WIvsEx1qzIdWW89qtDKpBzvtdJc4Afpb79vX
+	 9xHmtPyCV+aitaLKsGCEa3iUVUti1gRNrxRyVyEDK9jNnNH7VpCR7OKwds4cZXRD/8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797831227;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=4iobPdssFEh1OdQ+IYiw4WW2JxQev8O0hTGXODMrEyQ=;
-	b=TC2nEEqhrYn7q7Lc3pYCQZbdIBbVqoYNlR1QaqpvDtNCMHVFb5rS7PH3MSVbOzzit+aR
-	 +0hLk+Jd2Q2VlXsl4AQNhHJQrr8/xAQftOsMQF0FWIaX/OAlnoaRj/tke2ebT/YzcpZo1
-	 bvpKP9nLejTusml568BTez6Za+ZRLYHUH4JDL+EDsTMESIDZFW40VN5D7IUyzNLr7Hnp8
-	 iFkOzUOCpD1Gh2cOHdZVzyQuiVmkQTob8hNkjhKpm/3na1CjXuTfNu1CuBtrWv51h8Ose
-	 MxGlrSXt56IpqtbPhpWjQOuzj/vFcV+qu41GBTmOl5ph4SLnQJZsOXPYWkHQEhC5odA==
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=Q2G1rlXfVI1qALEh7aMZd4Ml59Ao/GrP0C8Q64CFtQ8=;
+	b=21efGZVDB04st6G+C8HLt5itRp4kN+k0qSk0RssaNGr/K7O3aAapvRCGHRreHK6xlGif
+	 D6mGywQk82h0k6ZEqvNT0mOjvjk9++P1Snvwa5tz1nIc5drSnjlOSsOy58565S2C19HrR
+	 sA3U1mbAqCykRx+eVR3M8XwXJD0fPUNoAWn+6xVAx/QZxWMt+8Bd86hSfQuOn464Fa9hA
+	 JzMcv80iInMgxBSmHi9XzRh92GuOzxGmDbKSyjpZIAUb8Omu7oRwVXK5Kjh7K9l1rejXU
+	 jAQ77CqmZc4r57UAbyWs9+XsnnwTVrS+jrmfjWeFxGVbyxU8NAtURs4hXyQii+JbOzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnOh+23R;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="ofwpnR/X";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE0960A2606;
-	Mon, 21 Dec 2026 05:33:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAAD660A2636;
+	Mon, 21 Dec 2026 05:33:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAAD660A2636
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnOh+23R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7C9D1F00AF8;
-	Mon, 21 Dec 2026 05:33:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797831227;
-	bh=4iobPdssFEh1OdQ+IYiw4WW2JxQev8O0hTGXODMrEyQ=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=MnOh+23RLvveI3L5Kvk2igLnVG7W3smq28MITXTkoln2eTDbctjrC16vKdvk6Q1I9
-	 nYjH7hqEUKNn7Uu7Dgf4GCnVkfC59UlvtMwIglOsU0ZohPpyFgDucOJQ6wWOER6RyK
-	 ijLXvRV+ETK6M+kp29j0uv+CwcmFgMfkmEbWgluq5NkAohOPU/9t4eg7i2zCJngQRT
-	 KbRFWEkjn0wb2/0CBUnLfBQCHiD640/ugo4h5SQYDRiD9pMC7U/0g2RUbtIDgrmCvW
-	 nTe+Dvg3c4s3zJSSmy2SZVBl+nOmhssgDN2MbRgXUOeNRPNdYjeXoM2aTuVVtlXKMA
-	 2x+iNfh6yWwaQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACB4A3AAA0CD;
-	Mon, 21 Dec 2026 05:33:47 +0000 (UTC)
-Subject: Re: [GIT PULL 21/21 for v7.5] vfs writeback
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261218-vfs-7.5-rc1.writeback-0a86aa6cee5a@brauner>
-References: <20261218-vfs-v75-0b0253d279f9@brauner> <20261218-vfs-7.5-rc1.writeback-0a86aa6cee5a@brauner>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261218-vfs-7.5-rc1.writeback-0a86aa6cee5a@brauner>
-X-PR-Tracked-Remote: git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.writeback
-X-PR-Tracked-Commit-Id: 611f5f2bdc22bbf9e47d54fb82824328fd9b26c3
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 867fe7f38a8b726af643a4b48757ac7cf39457a4
-Message-Id: <179783122667.3581709.4847014059159677897.pr-tracker-bot@kernel.org>
-Date: Mon, 21 Dec 2026 05:33:46 +0000
-To: Christian Brauner <brauner@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ofwpnR/X
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=Q2G1rlXfVI1qALEh7aMZd4Ml59Ao/GrP0C8Q64CFtQ8=; b=ofwpnR/XQDI+J6QzA8NL0HFdxE
+	1T5jogepfvFq5Oc2xZYDSSIima3H0Q4GoLa5JXjs8wjKQokbAv67GyOWjxO/Yn9B17UZAq1D2cXBa
+	8IyaSwBTa/bPiRC7O+4u3Ya8S8HLFUKa6vJoDruX28X8EOw1+fDCaSv1ZfQqHyjQwDMvvEcZqDJ/v
+	EdSJ4D5OXDVQ/00p9+ujCTqvbx4VjXzrBy98nRY5c4lacLRDnih80ovD+ZxRnwDAfi/IsZiDGYbb2
+	AEgdjaaX8uzT4gCz4elDlGx20yyiyKMWaCzWMNAbV2ToHmw2pSzqsJy5f46l/LKfChSK79p31tRHa
+	RLjWcUaw==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfW1g-00000007DLT-2E7c;
+	Mon, 21 Dec 2026 05:33:36 +0000
+Date: Sun, 20 Dec 2026 21:33:36 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Josef Bacik <josef@bacik.io>
+Cc: Christoph Hellwig <hch@infradead.org>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+	Chris Mason <mason@kernel.org>,
+	Chengguang Xu <cgxu519@mykernel.net>,
+	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>,
+	linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8 4/9] fs: add sync_fs_and_bdev()
+Message-ID: <ayi6MCDKEdkiFMih@infradead.org>
+References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
+ <20261211-b4-ovl-containerized-sync-v8-4-38df60ef4bec@bacik.io>
+ <ayTpkLeUIG_TBoZb@infradead.org>
+ <1797587813.06cf7a727f504fec@bacik.io>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -67,16 +73,19 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1797587813.06cf7a727f504fec@bacik.io>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-The pull request you sent on Fri, 18 Dec 2026 18:19:05 +0100:
+On Fri, Dec 18, 2026 at 09:29:25AM -0500, Josef Bacik wrote:
+> > While we're at it, shouldn't this also get a write count to the
+> > sb vs just doing the racy readonly check if we'd want to get it
+> > 100% right?
+> 
+> The caller holds s_umount, so this can't race with a remount, only with
+> an error, which seems fine? Or do you mean something else? Thanks,
 
-> git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.writeback
+No, I missed that we must be under s_umount here.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/867fe7f38a8b726af643a4b48757ac7cf39457a4
-
-Thank you!
-
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
