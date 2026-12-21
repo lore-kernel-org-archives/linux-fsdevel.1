@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797892176;
-	b=g4Z+VXp1z+xJFKD2YvTRErK5IW/oWtWxSIJa4AWtspXQE6ENdTv6RxvF+GJeau8NH7G2
-	 WpPFzYWW0TicqiKT6NBIpsVwYJq/rDQ9nGeZKnOa/h6yg6yribUd1UyLBqtBjh3B61Prl
-	 4rfNiklaeg0sUCZ0kcw0QPN2lvHsd1xLSZ0IWcEje9dktIdTzVuhfmfG36L00WVsAphwi
-	 BjI533qd92fGCY/lF6DOCun4pJLrbzm2ASjY0pg+Sp9i9kzrL7OeWzYt8DRuMQETjX/je
-	 /usWGYkNdva6V3X1aXa3WY1oMnkMMSVI+HDJjJlW+N2k4F3dbhaADYlPakGy4RIAVag==
+	t=1797892180;
+	b=aRyubpP6HcDumt+EV5lSL6B8KM5xoB+G2fcR8pBPXfl/1V0goOxFKyIeaqUBKDI93wPb
+	 N7KfBntv89T4SDP4+bW6GG3Bk50LkxtE1AQN5Hx/BxCY/kjmyFddtmUorVC5pZZIiXf2u
+	 Yt6nNwd6Dd5cK0/Hks5VTwbziqlnXDRIPM2X4cZmxR+VfCsUnMJYRuaefPn+8jNcyCwKm
+	 K9IgR5gs1WJcnX0cXmh0xvxABUNETKuzIgb2ch6zoEJ1HpWSbS9NQvdBso9YjvbOoDiAL
+	 +45RfUHdqf2bDUfOpBgGad8q2UHxkotMI6kUabpk63jfhmdHp8buUmLSW/Vm+vTjHkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797892176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797892180;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Nuo5uy/pySyvi33kv7QGMd5EhCmjZsfFYuNjOuKUoTc=;
-	b=4A4vajRylrL6neCnJ2eT2a7G0CQL6vyVMyRIQsAuO/BKSh95Syr4k7CPYV+etK7c+bY8
-	 O3MK3Zbg0swjlbNUaxRpnFhDdXMDp1E8nUHdJ5DKJ4A1AxLXhAcaSb5MqUbbVzN6Yl7al
-	 t+qJ23kApyOzY6OzUk3qWgG5JjH/erszp0ZdUXawCA31eeP61+jOZAToxDRyL0Cg1zWWN
-	 fwbSWMcpbXkAPdYPEoGN9deCoyavee/4I8gcMoyNzx5vcX3plWptZYhP3VZFClUDJiRtx
-	 Abq5TDgMBZfUCMjDsM+ECcMe80mE3+46Son5tKR/ZuiFF4KL8XMGmRl1rSQKMVG5lDg==
+	bh=QDfnUpJnGQsab/7ufbiplETBAr0ELsBw9MiVNVZC9zA=;
+	b=uGEG6l4w7K4xjzlnx/RGWx50XpRjHVfOl3guUTdO1/XSxBMQP0A92CGJ4FkSDy9lO+/7
+	 LwuUfIBKHMahA8k/0zI+mqruKwu5iSImpQY/3RUwuHg65SVrRFzk/eRaNBQIP+cZ9R4fp
+	 A0pE/DXGkVGETCMzTA/qqU6nztPbe36cuUtyV/17FL9c2WLG+PIC1+aNX3PMqthPI+PTd
+	 WYyLrJKuTJrGVdPzxL+qGdfgZR6HQ8euLaTedHWPrDTeOyDa+Jw79XEJifADsp83un14B
+	 wsHwn9FxJhBoHSUg92RZSB5IO+Zhx3ec5kAoQdWP1LncQDXNdxyx9ZnoPbnB0DpQRcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dip7wArC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7+2jpu0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E8D606A31A
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 22:29:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FCBF606A31A
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 22:29:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dip7wArC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C71AC1F000D9;
-	Mon, 21 Dec 2026 22:29:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7+2jpu0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D7861F000E4;
+	Mon, 21 Dec 2026 22:29:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797892176;
-	bh=Nuo5uy/pySyvi33kv7QGMd5EhCmjZsfFYuNjOuKUoTc=;
+	s=k20260515; t=1797892179;
+	bh=QDfnUpJnGQsab/7ufbiplETBAr0ELsBw9MiVNVZC9zA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=dip7wArCkCwbDlX4P+k6bAqMfRdzakospY04LO3HMq7GTOMzLc2rjVGKEvH/C0eIs
-	 ep6/15QAuP8IzajozcFYfYL7MSuUrZIez29rkNoxZyvlsD7r4U0J0zGndqWPoTeYsv
-	 uYVec/tJHC2aMAFtYIQYJPiHPyclNuyGUWq9338X11ZNAtD7UQYRGFgaEqwRg5xv1P
-	 Jbxmmxu/NlAHqB11ZuezyfxjwQVNfG2w5YTAsPGJb+0tq4/25fzlIUrcJ0aRnq/wgI
-	 prcbprm9gPmO0O8/JOR/4laleT9Xvc95+a/2lyDCG61bUWQyYJwX37DzZvsKJxef62
-	 L9DVwf0noPd0Q==
+	b=H7+2jpu0PJU9rRLfIhiIyVAWunSzvWANOiOi1B88Fig/BVx0ROvVHQMvhnz4afiVJ
+	 0fWc/sVYQyKARJMGJb4NAU7S4kPlywSFhMf/2N2XW+7sLj4ZCmGlKtkWQb2/zxggHV
+	 j5pXm47KQ2nIea71CcqY3lKoQqqGEt1W/FVRQgey+/x6pHh75rBJSRHauI1R11VjUQ
+	 N4U+Aacw41cXqk3BNYc9G/8fSxHhcJB3c/xcfC3oVWk2iIoo9EgnixeeFRxenG+7XU
+	 7w2oXN4mt15RWay9WhYF1hVP+fS4gL8a7CrS3eAnNqQzTfkJOdK2YaVWS76jF7+qJE
+	 WqrwwJVXH3/5Q==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 21 Dec 2026 23:26:33 +0100
-Subject: [PATCH RFC 14/30] dcache: use dget_not_dead() in
- dget_alias_ilocked()
+Date: Mon, 21 Dec 2026 23:26:34 +0100
+Subject: [PATCH RFC 15/30] dcache: use dget_dlock() where references are
+ taken by hand
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-work-dentry-atomic-v1-14-77c8f9faa3e1@kernel.org>
+Message-Id: <20261221-work-dentry-atomic-v1-15-77c8f9faa3e1@kernel.org>
 References: <20261221-work-dentry-atomic-v1-0-77c8f9faa3e1@kernel.org>
 In-Reply-To: <20261221-work-dentry-atomic-v1-0-77c8f9faa3e1@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -65,90 +65,66 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Neil Brown <neil@brown.name>, Jeff Layton <jlayton@kernel.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2553; i=brauner@kernel.org;
- h=from:subject:message-id; bh=puu8Z+DhtcNgeIl1dw6nUl1Gj4MJlMWG3IwE4P9T6Rk=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrKagA6/u0p37kzk4Ft8Y/aBt10+LnJ6fFZop4f
- n1672hhJkmJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaymoAAAKCRCOsFbVPuyx
- LQmZD/99aSlVzjLGGMTwwdu1Pvjoyl7U/gVHRERw5lJ8Xgsk9IOWNrdIiPzsr+CocvX/pVZguDJ
- /OP5hIvg2Pbz2nQ2bMdPSWon4Jw0ML5MMzYgn7XXQNmqxMJl7OXOVVK7eF/bJ2q6owa1yauTnKo
- KnJzDGtqrT6ThuGkNpS51y0Av3SvWAwwik3L4oBSJLfBcUm6BixTvNMnMs48t6vYxA4Es++Ox2N
- 5fAjWd+QZH0NiGAdFC/8HkGm1lnqj1tyFk9KEeroretKd+VlMj51hqquWe5dQIiPaNEOJu41dBq
- 2nJJQpUgSn0K8xmC9BLERIp7lwz5oO/el+nyZ88yuRoNH/RGSREEjQmdfiwO9fg9+ExsLkenxKQ
- hT9zHGQtl7OBdSjtWLPRAVlVy4Aoa7hxq//b3Wv8YRaKICVlvGBhuEW16ylx/LeDh5uGd7Vpeh/
- otZLffcKXPyHnZOIN8zpGxwWtSgLWvQaRp+e3/cAWQuO7BPQ1vhQc1lIyo3Ii2r+fCEc0mdhFG1
- ekWosSBH0AIghAc1GTYiL/RVE/W8UtBYvTcl1b/G0CdNAtvmNtQ/ZjprltApi6wUempz1A82WSX
- zd7SAYbAbLVI5BtqVkXABNMOMKHRoXwYos/q3RwPV70lhz1MGT4s/Zs73DnbBHniRW6bU4c+70D
- SZItlWFITjMVUDg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1325; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=Hz26GZUAXlDd2zTUJnpYlUfhcTh+IchL/U0uK6q6kbU=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrKagCERPvTlo2G+cPMVhoeqSbMiRqG/dYtxxPH
+ ti4zu+YNeuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaymoAgAKCRCOsFbVPuyx
+ LUX+D/0fRL4N9BIt0d0/IJn/NisNx0lSWnM2/aZdzYSePboJaUbBE2WsfPKXBbzWjNjCnyVscyP
+ dmt01AZvu13Dvin1FdcXk5i07FxuYUip8R2CyMe1yI4UVUGY9Pv7IlGl1qYVM92H5Nk/4599P5o
+ JxDRRvh5T7mxRvSOxTZYijlfeaNAdSDiprKitGp3LQZVEuQ27fAJbw3xCLA6/g36UVAONAM8Z5J
+ cL/dU7HshRLhBrj4pcxU9Tdx6O08vlj1cYV8kU7D9QLkIZV7wdau2fbLcqtreoo3pV0f+ABZfRC
+ pFffAR2sQZg24BIoTfDsP2K15JXFSmxZdhoni5t0KD5wLWKsl3CRDx/Ap79nZVaCPdmjxcO5Kq/
+ 703nGfGB9FnsGsCd0VUGAkirGPLk1d1fKNak6UCDvAq3eDhPvnjks3+tgm51pmD9DXpULmqQ9sP
+ aFfGyFSGlZ7sWArpd3hz3SUhyCLDbyFV6neNK9o0B3vthlvjMbSmCQTMwtrAVYiYH4B0MREfSsU
+ dHYj+4xPQ+1TW0wEZ7ESRLocV7qlXNbjI90xUqj0jEr1nOd2Z7pyOV6voo26iIP6/WeMFdMEtvd
+ cyKSk/foUjLnScmXQGbfIwn/HvUxyILxZxESL8mbZCKi+ulbgAgfUZVYGccytLIj5838xgQtylf
+ bHG42w0zLYQtAPQ==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-__d_find_dir_alias() and dget_alias_ilocked() call lockref_get() for an
-alias they found on ->i_dentry and d_find_primary() in ceph calls dget()
-for one. The alias may not have any references at that point so this
-isn't dget(). It can't be dead either because we hold ->i_lock.
-
-So use dget_not_dead() in dget_alias_ilocked() and let the other two
-call dget_alias_ilocked(). Note that dget_alias_ilocked() refuses a
-dentry without references that is freed without an RCU delay. No
-directory has such a dentry so nothing changes for them.
+__d_lookup(), dget_parent() and d_add_child() take a reference with
+->d_lock held by incrementing ->d_lockref.count directly. We have a
+helper for that. Use it.
 
 No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/ceph/mds_client.c   | 4 ++--
- fs/dcache.c            | 3 ++-
- include/linux/dcache.h | 8 ++++----
- 3 files changed, 8 insertions(+), 7 deletions(-)
+ fs/dcache.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 3791fc627714..061ada405bba 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -4914,8 +4914,8 @@ static struct dentry* d_find_primary(struct inode *inode)
- 
- 	if (S_ISDIR(inode->i_mode)) {
- 		alias = hlist_entry(inode->i_dentry.first, struct dentry, d_alias);
--		if (!IS_ROOT(alias))
--			dn = dget(alias);
-+		if (!IS_ROOT(alias) && dget_alias_ilocked(alias))
-+			dn = alias;
- 		goto out_unlock;
- 	}
- 
 diff --git a/fs/dcache.c b/fs/dcache.c
-index c9f4e202a076..353313855641 100644
+index 353313855641..f905c9d00a80 100644
 --- a/fs/dcache.c
 +++ b/fs/dcache.c
-@@ -1240,7 +1240,8 @@ static struct dentry * __d_find_dir_alias(struct inode *inode)
- 	if (hlist_empty(&inode->i_dentry))
- 		return NULL;
- 	alias = hlist_entry(inode->i_dentry.first, struct dentry, d_alias);
--	lockref_get(&alias->d_lockref);
-+	if (!dget_alias_ilocked(alias))
-+		return NULL;
- 	return alias;
+@@ -697,7 +697,7 @@ static void unlink_secondary_root(struct dentry *dentry)
+ static inline void d_add_child(struct dentry *parent, struct dentry *child)
+ {
+ 	if (hlist_empty(&parent->d_children))
+-		parent->d_lockref.count++;
++		dget_dlock(parent);
+ 	hlist_add_head(&child->d_sib, &parent->d_children);
  }
  
-diff --git a/include/linux/dcache.h b/include/linux/dcache.h
-index f66e6ffd3d4e..8ceb2b7cc250 100644
---- a/include/linux/dcache.h
-+++ b/include/linux/dcache.h
-@@ -391,10 +391,10 @@ static inline bool dget_not_dead(struct dentry *dentry)
- /* dentry->d_inode->i_lock must be held by caller */
- static inline bool dget_alias_ilocked(struct dentry *dentry)
- {
--	if (likely(!(READ_ONCE(dentry->d_flags) & DCACHE_NORCU))) {
--		lockref_get(&dentry->d_lockref);
--		return true;
--	}
-+	// ->i_lock keeps an alias from being killed but it may not have any
-+	// references.
-+	if (likely(!(READ_ONCE(dentry->d_flags) & DCACHE_NORCU)))
-+		return dget_not_dead(dentry);
- 	// NORCU dentries with zero refcount MUST NOT be grabbed
- 	spin_lock(&dentry->d_lock);
- 	if (dentry->d_lockref.count > 0) {
+@@ -1224,7 +1224,7 @@ struct dentry *dget_parent(struct dentry *dentry)
+ 	}
+ 	rcu_read_unlock();
+ 	BUG_ON(!ret->d_lockref.count);
+-	ret->d_lockref.count++;
++	dget_dlock(ret);
+ 	spin_unlock(&ret->d_lock);
+ 	return ret;
+ }
+@@ -2867,8 +2867,7 @@ struct dentry *__d_lookup(const struct dentry *parent, const struct qstr *name)
+ 		if (!d_same_name(dentry, parent, name))
+ 			goto next;
+ 
+-		dentry->d_lockref.count++;
+-		found = dentry;
++		found = dget_dlock(dentry);
+ 		spin_unlock(&dentry->d_lock);
+ 		break;
+ next:
 
 -- 
 2.53.0
