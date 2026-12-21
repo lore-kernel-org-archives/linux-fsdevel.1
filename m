@@ -1,134 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864826;
-	b=St9sRyxqycibTl1ETslhAO+grfNfGRaeXmVObYDQAwx3U7mMe+z2xJ4sL0I4/3MKaRXR
-	 Yc3EW99ijYzSde+221H8ZUcERUsgHRGRlXt+FyKRX8erulCkT0DK6IhjaG6iCPUTKKtcb
-	 d9dfRwex/SeKC4kyk55OaYm+1KSJaIUCeQAA+J+aG/C/gieQkHL4xIk9Y4r2Vnb9rE5wT
-	 J6kWQAyWmlytL0yj+QodnAe4wtLPyBaALvvpN7MbSvXAUborwl8ini/NQp9+DOeDhJlKs
-	 yG2BaecSI2FVIOqaLnTzePfMNu5XWqy3im5ruvnDI87eDwbXxAZfY+9Uy35kM4HBsgg==
+	t=1797864923;
+	b=2zJJMXSXeFM9DD3Y09mNbg0/8rDyMuFAjOgr3le2HICF3tvpUv7bv3D7glv1YTZlnk64
+	 QYXJBRNf0XaTnck8b7QvMHngmz8Vi/vWWgMZwtAB0k6FXc1XHg1xK3gW62iSMDKJj6Evt
+	 1TXDzC3sNTIJsQw+BgjQzdPDHHc4X4Ew3H+fIKQJqMfJL6r6laIEl2/UCI3GADOqUnFXN
+	 zzwFkmLMa6/xJFUlMjuCuOuXatvRzDPKF7Ja43y9fOgXITyoZrdV02Apx9FgiEdW5qDKW
+	 jQhJcc4C2E56fqNm3UVrif1Jc58XIfjuBxNAS5KU7oWimg8YnHE0ijeM/vWoUp9+LuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864826;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=iBsKd8Z9zq+PgjBQKt48ZCuq7w7liJCly0jQtCdOwN8=;
-	b=Cy5q5UIs9liUUyHGP2ZO+ppUL1O72M0UYjEYu8OQ/bWfVhs2Ac5cbH0345oL3yEMisSm
-	 SMEGUomcImaUxA2V0tJdcIPRlB/Vqg4O2wEon9Jbfv4Z5znaWmU7YT1ZtsikB+cQgV9PL
-	 gf6zFf7LuLs/90N7YShrebKRxxSiiiZ1zSSTthfMGfbVZVyW0wCkKjilU/gNA46cUMOYl
-	 ORpaF1kVoSc56MNQiwqMx+Np5mE8kGyfFD16TcaSnSCUmYaiGdDAY+XH12c1Lr4X7ZC+t
-	 KH9yKM4ydH+GHRzdPuZH8dZ1xcjw0OWmX/v3xaISx1ENlroaCYgJt8goIMpdomUEd8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864923;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=p6gJ9gsa8FHrj1lj/9fS3JKSBxsKfbLNvHvp/8boTzg=;
+	b=GheOfzItjJJMen1DcSR06LEVOCoCbqSBu8J0CkyUfRQMrw+6zbDZ6tV/KGQ/syHlnKQ0
+	 JCOqH/fRZ/AkLFA/HHnGB6qAOYk7oF4Cu0dm9Uq6Mni1G07Sro9uSMyhGqqnQ8Zfeh8/R
+	 Wi94WUBhKEOsJQXJ23UcKuELtrtbGQqAnBZAveOeEFSZhYJqatqtjEDViE3jTvOEacJsU
+	 NncJPwwqm5Yggs50LFGrr3Kn3EKpoJFe9W3IE3jXHfAtY78KF2YoLE2yBv6vr/rNSdm1c
+	 O9T1igANensxE711eev9GO8l/VD45+2yY7I2yGYUvgWycOgklglK0htmCgtDVd2/LkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=maowtm.org;
-	spf=pass smtp.mailfrom=maowtm.org;
-	dkim=pass header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=TlMQp4Pk;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yl5HVCWy;
-	arc=none smtp.remote-ip=103.168.172.154
-Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qtMZzEkD;
+	arc=none smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14564606A336
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 14:53:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14564606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=maowtm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=maowtm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63BE5606A334
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 14:55:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63BE5606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=TlMQp4Pk;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yl5HVCWy
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 50ACA1400215
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 09:53:45 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Mon, 21 Dec 2026 09:53:45 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maowtm.org; h=cc
-	:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1797864825; x=
-	1797951225; bh=iBsKd8Z9zq+PgjBQKt48ZCuq7w7liJCly0jQtCdOwN8=; b=T
-	lMQp4PkwklFWBr/u0fRV5gmU4RdD5UiasBRa64If//OjxmsknIrPgoWAOpk9+RPj
-	/gppItdxYNWrH1clwOV8iWlt5GiUQe5lrq6/ocrQfuKa3o0iLJBOsUoci9tsTHw+
-	xmwClOTWXjzweIZoOD3ilijBhx0mExMXXuXn1cTKvjWpZotORIeAewIvoo4cxvit
-	Gb2g/NEICugbY5OfBOG9/tMAShB7vmOQx/bNcl9fBjSkVPpVtJWqpb4EGB/roxyP
-	Zg9VzXiVMFA3M6keTu0TT//prkmWeWmcUscm411q3lWo6HMcN91kYi7BNJVeIHoy
-	j95Jkp6dwiPmulC2mvFgw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797864825; x=1797951225; bh=i
-	BsKd8Z9zq+PgjBQKt48ZCuq7w7liJCly0jQtCdOwN8=; b=yl5HVCWyIOHEVr5BW
-	0oyJybh9APiAvGj6zgBYOgNi+tTHNHvVq2x0m1ZmZk1wH8wyqb6JZAjLA0IJZN7Y
-	+yiwlZ8wd3nKuEve5ypi2AlLFomKXgpBY9O01ln3taTMWFtKyD6gXj1T9lvSiyFa
-	xsOgTSZsemw2+lU6LRwXzCQfaPVKTSRMu3yhnIOufyz7XTz3tlFaVjrFdE0RAA/6
-	zeQOfGQ1uz0rW4gNVSFPgvUFnEJoHburAf8NuqjXFi4fZStG25ORl0so7pzM36t3
-	qG+eAR6VpJO4lZC3WVaC8BuN4EZbm+x8MEGp4JKkm42gwZ3x3ZZtd5sTCQUnkmCs
-	ca1QA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=maowtm.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797864825; d=maowtm.org;
-	mf=PG1AbWFvd3RtLm9yZz4=;
-	rt=PGxpbnV4LWZzZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:hScWxbvB92U3GB5tit7RZbprUHoM0HNb72ry+KF/7vVrV3G
-	gBpY3KKNt7OQC+A/jEfZO/JmkCfeQfe/yt33rl91zC2yLCg+bANBOpr8fvlWMoRW
-	lwL/mxpxjOlZ56aUo3JzQN7U/6OfIrd7xAvFB9SVBa/dvKg26iYXEYg3Z55DZ0wI
-	worybBXnR/1thAYH+QikPrwrBinF5BPE2TV/oLUGSvchyCZvyUYFlM+ANavtaP7B
-	+msYxbPV5jQhyUkg1mFNSxa647zhP6gQ6nk7pM0q14/NVOBPXiYfmav99AtkG767
-	afC7l4LK5Lltehco8z/96T7U2r2zTEtY/Tx00mA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:7vcfFHJcY+XrzOiSwC8669A0ZiGWnUzz9U+voTQcp6A=:wsR9G388qMIoBiXjPqK7EC+PjARqj22zR+lUxjttA1s=;
-X-ME-Sender: <xms:eT0paxo2oi54gupCO6kdVfdhY_tuvxLJEHGd29shL74nZxEpyZ769w>
-    <xme:eT0pa9CwCtVKbDX4WZuqc7zrh1KKgVzc7fJPsBNu4K-j7jWaBw0SmVJhEF1UHmw2m
-    xeEwwrL_aRLj1-F1dcegLe2Lrlug2hEw7YxEBBMM-4dDPmpRn-bHw>
-X-ME-Received: <xmr:eT0pa2tmJ4CzdDAQKE2WvvuadIXp3cx-IQkh0Me0FCK8Nl5WehzeOnv717hD0Wx7GqoBPGwHEVmeW-ip_HQ9A55g>
-X-ME-Proxy-Cause: dmFkZTFjMfgxwSj0GUpPfwHSdsoNK/h5dP2qFtsx4JjvHT1PMMQwYZgvDUaz2N5T0EMVQ9
-    F3UI37jkaZG/+yBxDoHKF5wnLkX8kFGLPmyQs8255X5BNGbTQQm3afvSXYRloP76gA3Rfw
-    jc0F1N+Qn+MbCRY+F80HWLMHCkPfiUSrSdyNZJbGn8Gv+heVB/fY66GaL+y2oTgmW9321I
-    8kKfJDqFXeYE3Sa9sJmWew8XAEENYLy/m3SAoqDudwZFMPhPOs78IlTJ6DJMeYwvv3a5rz
-    /ZAAud1MsShHFIe60EaF6k0I+/eWdn2LH2i8X992frl0cRozCMM0n18ryhgpvszrpX3mUp
-    RkFjQFgQ60NVrP0byAK799NSPmRy2HRpRhL+jROuDL32GrS94apT8oAO+XIv7ddgzb7mOs
-    V71M+vFZSTcRbY0TBub+89k7QBcRj4nmlrpw2XC+veKlahDD5dIvIthRx2zfcZDTO0lUdb
-    1wGxPT0UX+QTERavVVGwxai63xzuHXS68VsHsDUSVCLL1SdPxlMwOBDmElPFP7dp06r+iN
-    ZCuUJQq3VKAD0myMBfwsRNZ4ICsIWq5vU7VXzXUFcWqjhNyLZaGyEduf9W23KS4I82nCCJ
-    WljddsDdlUZYjQJS92iq09XtXdsMu9ZMVWjSUB4bMo5runoztFQIFb892+Sg
-X-ME-Proxy: <xmx:eT0pa8Y7p2e4sJ6Pnd2sI6zFG7XcvG4xBFu794ACmA090mBrMp18Fw>
-    <xmx:eT0payFdHQ95-3pPBwbB3G8uL5sbeaNH3R8zhmsxsp_ipG0zPNdxAQ>
-    <xmx:eT0pa_oWGvc_3TJ9hDF7x-55teJsa-ArZFuDcukaNf4oQhRWP2uK7Q>
-    <xmx:eT0pa9wGLlsYApBbLEYGMGD6zFVzlxI7F9GbC45Kgad7oHWotB3SHw>
-    <xmx:eT0pa69FvOwEBqJmZ32K4di_uCTLO3Qki5s0xHr9UKWFUep90hsw0JmU>
-Feedback-ID: i580e4893:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 21 Dec 2026 09:53:43 -0500 (EST)
-From: Tingmao Wang <m@maowtm.org>
-To: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>
-Cc: Tingmao Wang <m@maowtm.org>,
-	Justin Suess <utilityemal77@gmail.com>,
-	Jann Horn <jannh@google.com>,
-	Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>,
-	linux-security-module@vger.kernel.org,
-	Amir Goldstein <amir73il@gmail.com>,
-	Jan Kara <jack@suse.cz>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qtMZzEkD
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6cf7fdc7806so1385468a12.1
+        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 06:55:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797864921; x=1798469721; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p6gJ9gsa8FHrj1lj/9fS3JKSBxsKfbLNvHvp/8boTzg=;
+        b=qtMZzEkDarL0aY+oyYoJFQNOX76sm9hAZxSCL0oReqq59ZUZp4wJorVlYgeb6LgBGk
+         ZY0ny5y3n5JteCJcJUihcnbf7S+vuEpBEzgOoSIEdJO3pC3qrtcoOWnygNJUnOHjiDX3
+         D7U8ksAIwGgYUSml6ZNfFw/xncEq25yhbNBCCzfovIQ6hsN3ZfYyB/oEH+LF6tr0ou3z
+         OeBiTpQ3gq14yFtDNVRgroix0qx+LcQS/nGFJVfQMI07qa54ySoUEAy1ahCVteKOj/2N
+         FK8okqi71QgZC5Wr9nj5L0rzAuFbPSzxpdZkwthsW3oM7rOWQzMbhJbR818sJqPfpBpW
+         mGww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797864921; x=1798469721;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p6gJ9gsa8FHrj1lj/9fS3JKSBxsKfbLNvHvp/8boTzg=;
+        b=BXrE9Oj4WZEIlbgr6xzmdeUKCl8FhQy2PduGz9CGDwfwWjcGo5xJ84Hq6c1fnUlegs
+         qawmYLyyZCGkL65dQb8gq1/WnABolLgMaE/fx1p02ap5jPfOHvRrktLjQGfLHclYVbjP
+         lNukBPKdKIb5OJX+Wi8gi1gjvgn7xnoQ/W7oiTnV6+sA2UgJGTQbPW6bpjZFDDAy5xPP
+         3qZXHbgDiRT6GNkUJY+XVmRjFAGc3idTmtbigz5VRAWUukmuOh+RxwukVl5827BFCqhd
+         XJLlzZRQOrGlroQtktZImoJfSKN8BH13dwN90+dZKMPSQtuKZSlcRFfubzsSpyKVGpDF
+         SuOA==
+X-Forwarded-Encrypted: i=1; AL+hErE1rAoKiGWcQ7ASCYyhkzyBW6XaR+SeHQ5I1Zeqi607KmySf5zlrcw4pBIwgIQP9jwhS/JxFkvZ29k6zdIK@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4BKE+rCT/faxDk8QtXOW/DrgZikZqXIU9CWgKp2jtaKJ2RMXz
+	i27E8saKB4BqNYHzTOMe61fz6siTpAyJDDiF72FOuh4UFKeFlZG+sO3S
+X-Gm-Gg: AZFdTZcMPcXik56twKHE9NU2IbK+CEQmrSo1H1AOc0RXFUtFRu6EE8SUcTlp4ISgjAB
+	AjO/fsd1hQ9KT4bhnOh4scJG+qRS0ihA/eMjAvmwV0wQUdD+Hn42c1qT/wrvtGpk5ZZfERUqk+2
+	0sH2I6U2j89+5FTrbdFqudyuJMa/TDW2AWioepS7Ecb/S2NbUFcHXi4z0G+mqpWUrgcg8KFkJno
+	nxVvjhN6KUVcG6eVhkuQri5Oo7DZDUxyEQlihgH9FzG9fL9e0y1soUsLejRgQ7jCHUMfYNFzoOt
+	LhRxfk5SF97Uww6HrgbSPo6sIV6QvwpRdSPiZiA0+BT3RY+7RKpcOJiDt1t9ZJZFT85x+w04XAS
+	vrZyXJ8RX/y/WID0ajEKhcitVYsz/VZkc2Ubpg3JsPkksIas3OrrrWqNTetb2n/Vxd/ETB20rzH
+	dMmQcTDsstq3urL3RaJ5F5biyGFoRwIIaDwDQ/QRhT+grzZZ1JsosmXpCs8XZdi20WBV3UgCEoE
+	0N2FcEKuJ8jeBAzRNUebGT7HywipQ3ck6NIPApUTZqK2z+MlAAT7zZqNPXB/hGl+CDioZIPZvj0
+	o0Ms5picC40PKYUNMGLMjhU+CWAisP+ujzf8STZCfQ01MTDP0KibWSxAj4Y4SjgbcXpy/bTQVfW
+	Y29vO2pv4rbaw0tXaqEZiO1evuqi0+hkUYqtdiq1D0l/K/U6UoLmO5eV/Zuq16q1S31rA1W+8tn
+	p7Hivyz6HSfycFcmY+FNEgdJ/HJc7W5ovMZbUNo2fGAlTXayjL/3+9aSSb+sB+sUW+5FKpTdwsl
+	LnKbN4rj1TW2k4E4Sl5jIIG
+X-Received: by 2002:a05:6402:c710:10b0:6bb:6ef:49e with SMTP id 4fb4d7f45d1cf-6ce6439d2d2mr2513984a12.39.1797864920590;
+        Mon, 21 Dec 2026 06:55:20 -0800 (PST)
+Received: from Ubuntu.lan (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce44827310sm1972654a12.24.2026.12.21.06.55.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 06:55:20 -0800 (PST)
+From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>,
+	linux-usb@vger.kernel.org
+Cc: Alan Stern <stern@rowland.harvard.edu>,
+	Andrzej Pietrasiewicz <andrzej.p@samsung.com>,
 	Christian Brauner <brauner@kernel.org>,
 	linux-fsdevel@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	Song Liu <song@kernel.org>,
-	Stelian Stoian <stoianstelian33@gmail.com>,
-	=?UTF-8?q?Maxime=20B=C3=A9lair?= <maxime.belair@canonical.com>,
-	Juhee Kim <kimjuhi96@gmail.com>
-Subject: [RFC PATCH v1 19/19] selftests/landlock: Add tests for LANDLOCK_ADD_RULE_INTERSECT on non-supervised rulesets
-Date: Mon, 21 Dec 2026 14:51:53 +0000
-Message-ID: <20261221145202.843816-20-m@maowtm.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221145202.843816-1-m@maowtm.org>
-References: <20261221145202.843816-1-m@maowtm.org>
+	linux-kernel@vger.kernel.org,
+	syzkaller-bugs@googlegroups.com,
+	syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com,
+	syzbot@lists.linux.dev
+Subject: [PATCH v2] usb: gadget: f_mass_storage: use kern_path() and file_open_root()
+Date: Mon, 21 Dec 2026 15:55:14 +0100
+Message-ID: <20261221145516.1166281-2-krystianmkaniewski@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -140,282 +107,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Even though this feature is designed for use by supervisors, for
-completeness it should work on "ordinary" rulesets too.
+When a user writes a file path to a configfs attribute (such as the
+lun.0/file attribute of the USB mass storage gadget) and the path resolves
+to the same configfs filesystem, lockdep reports a recursive acquisition of
+the sb_writers lock on the same superblock. Because configfs attributes are
+regular files, vfs_write() acquires sb_writers via file_start_write() for
+the configfs superblock before invoking the store handler. The call chain
+vfs_write() into configfs_write_iter(), fsg_store_file(), fsg_lun_open(),
+filp_open(), and mnt_want_write() then attempts to acquire sb_writers again
+on the same superblock. Because configfs and sysfs cannot be frozen, this
+report is a lockdep violation rather than an actual hang.
 
-Assisted-by: LLM
-Signed-off-by: Tingmao Wang <m@maowtm.org>
+Fix this in fsg_lun_open() by resolving the filename up front with
+kern_path() and validating that the target inode is a regular file or block
+device before opening it. The resolved path is then opened with
+file_open_root() instead of filp_open() and released with path_put(). The
+type check of the opened file is kept as before.
+
+Fixes: ef0aa4b92cf1 ("usb: gadget: f_mass_storage: add configfs support")
+Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=da381387152f0dd8bedf
+Link: https://syzkaller.appspot.com/ai_job?id=51bc4b0c-018c-49b6-ba27-c5a411bdae5b
+Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
 ---
- tools/testing/selftests/landlock/cap_test.c | 57 ++++++++++++++++++
- tools/testing/selftests/landlock/fs_test.c  | 64 +++++++++++++++++++++
- tools/testing/selftests/landlock/net_test.c | 61 ++++++++++++++++++++
- tools/testing/selftests/landlock/ns_test.c  | 38 ++++++++++++
- 4 files changed, 220 insertions(+)
+Changes in v2:
+- Restore the file type check after opening the backing file, as requested
+  by Alan Stern.
+- Keep rc initialized to -EINVAL and use a separate variable for the
+  kern_path() error.
 
-diff --git a/tools/testing/selftests/landlock/cap_test.c b/tools/testing/selftests/landlock/cap_test.c
-index 0c13ebc26233..7bd6d79d84cb 100644
---- a/tools/testing/selftests/landlock/cap_test.c
-+++ b/tools/testing/selftests/landlock/cap_test.c
-@@ -1482,6 +1482,63 @@ static int add_cap_rule_flags(int ruleset_fd, __u64 allowed, __u64 quiet,
- 				 flags);
- }
+v1: https://lore.kernel.org/all/f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org/
+
+ drivers/usb/gadget/function/storage_common.c | 21 ++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/usb/gadget/function/storage_common.c b/drivers/usb/gadget/function/storage_common.c
+index f026cb714ee1..4251108e5109 100644
+--- a/drivers/usb/gadget/function/storage_common.c
++++ b/drivers/usb/gadget/function/storage_common.c
+@@ -24,6 +24,7 @@
+ #include <linux/file.h>
+ #include <linux/fs.h>
+ #include <linux/kstrtox.h>
++#include <linux/namei.h>
+ #include <linux/usb/composite.h>
  
-+TEST(cap_intersect_rules)
-+{
-+	int ruleset_fd;
+ #include "storage_common.h"
+@@ -182,21 +183,37 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
+ 	struct file			*filp = NULL;
+ 	int				rc = -EINVAL;
+ 	struct inode			*inode = NULL;
++	struct path			path;
+ 	loff_t				size;
+ 	loff_t				num_sectors;
+ 	loff_t				min_sectors;
+ 	unsigned int			blkbits;
+ 	unsigned int			blksize;
++	int				err;
 +
-+	disable_caps(_metadata);
++	err = kern_path(filename, LOOKUP_FOLLOW, &path);
++	if (err) {
++		LINFO(curlun, "unable to open backing file: %s\n", filename);
++		return err;
++	}
 +
-+	/* Isolate successful sethostname() calls. */
-+	set_cap(_metadata, CAP_SYS_ADMIN);
-+	ASSERT_EQ(0, unshare(CLONE_NEWUTS));
-+	clear_cap(_metadata, CAP_SYS_ADMIN);
-+
-+	/*
-+	 * Layer 1: grant SYS_CHROOT | SYS_ADMIN, then partially intersect with
-+	 * SYS_CHROOT | SETPCAP.
-+	 */
-+	ruleset_fd = create_cap_ruleset();
-+	ASSERT_LE(0, ruleset_fd);
-+	ASSERT_EQ(0, add_cap_rule_full(ruleset_fd,
-+				       (1ULL << CAP_SYS_CHROOT) |
-+					       (1ULL << CAP_SYS_ADMIN),
-+				       0));
-+	ASSERT_EQ(0, add_cap_rule_flags(ruleset_fd,
-+					(1ULL << CAP_SYS_CHROOT) |
-+						(1ULL << CAP_SETPCAP),
-+					0, LANDLOCK_ADD_RULE_INTERSECT));
-+	enforce_ruleset(_metadata, ruleset_fd);
-+	ASSERT_EQ(0, close(ruleset_fd));
-+
-+	set_cap(_metadata, CAP_SYS_CHROOT);
-+	EXPECT_EQ(0, chroot("/"));
-+	clear_cap(_metadata, CAP_SYS_CHROOT);
-+
-+	set_cap(_metadata, CAP_SYS_ADMIN);
-+	EXPECT_EQ(-1, sethostname("test", 4));
-+	EXPECT_EQ(EPERM, errno);
-+	clear_cap(_metadata, CAP_SYS_ADMIN);
-+
-+	set_cap(_metadata, CAP_SETPCAP);
-+	EXPECT_EQ(-1, add_inheritable_cap(CAP_NET_RAW));
-+	EXPECT_EQ(EPERM, errno);
-+	clear_cap(_metadata, CAP_SETPCAP);
-+
-+	/* Layer 2: grant SYS_CHROOT, then intersect with 0 to clear it. */
-+	ruleset_fd = create_cap_ruleset();
-+	ASSERT_LE(0, ruleset_fd);
-+	ASSERT_EQ(0, add_cap_rule(ruleset_fd, CAP_SYS_CHROOT));
-+	ASSERT_EQ(0, add_cap_rule_flags(ruleset_fd, 0, 0,
-+					LANDLOCK_ADD_RULE_INTERSECT));
-+	enforce_ruleset(_metadata, ruleset_fd);
-+	ASSERT_EQ(0, close(ruleset_fd));
-+
-+	set_cap(_metadata, CAP_SYS_CHROOT);
-+	EXPECT_EQ(-1, chroot("/"));
-+	EXPECT_EQ(EPERM, errno);
-+	clear_cap(_metadata, CAP_SYS_CHROOT);
-+}
-+
- FIXTURE(supervisor_cap)
- {
- 	int sup1_fd;
-diff --git a/tools/testing/selftests/landlock/fs_test.c b/tools/testing/selftests/landlock/fs_test.c
-index 807c31f0f25c..d272a1b80991 100644
---- a/tools/testing/selftests/landlock/fs_test.c
-+++ b/tools/testing/selftests/landlock/fs_test.c
-@@ -2473,6 +2473,70 @@ TEST_F_FORK(layout1, rename_dir)
- 	ASSERT_EQ(0, rmdir(dir_s1d3));
- }
++	inode = d_backing_inode(path.dentry);
++	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode)) {
++		LINFO(curlun, "invalid file type: %s\n", filename);
++		path_put(&path);
++		return -EINVAL;
++	}
  
-+TEST_F(layout1, intersect_rules)
-+{
-+	const struct landlock_ruleset_attr attr = {
-+		.handled_access_fs = LANDLOCK_ACCESS_FS_READ_FILE |
-+				     LANDLOCK_ACCESS_FS_WRITE_FILE |
-+				     LANDLOCK_ACCESS_FS_READ_DIR,
-+	};
-+	struct landlock_path_beneath_attr unhandled = {
-+		.allowed_access = LANDLOCK_ACCESS_FS_EXECUTE,
-+	};
-+	int ruleset_fd;
-+
-+	ruleset_fd = landlock_create_ruleset(&attr, sizeof(attr), 0);
-+	ASSERT_LE(0, ruleset_fd);
-+
-+	/* Grant READ_FILE | WRITE_FILE on both dir_s1d1 and dir_s2d1. */
-+	add_path_beneath(_metadata, ruleset_fd,
-+			 LANDLOCK_ACCESS_FS_READ_FILE |
-+				 LANDLOCK_ACCESS_FS_WRITE_FILE,
-+			 dir_s1d1, 0);
-+	add_path_beneath(_metadata, ruleset_fd,
-+			 LANDLOCK_ACCESS_FS_READ_FILE |
-+				 LANDLOCK_ACCESS_FS_WRITE_FILE,
-+			 dir_s2d1, 0);
-+
-+	/* Intersecting with an unhandled access right must fail with EINVAL. */
-+	unhandled.parent_fd = open(dir_s1d1, O_PATH | O_CLOEXEC);
-+	ASSERT_LE(0, unhandled.parent_fd);
-+	EXPECT_EQ(-1,
-+		  landlock_add_rule(ruleset_fd, LANDLOCK_RULE_PATH_BENEATH,
-+				    &unhandled, LANDLOCK_ADD_RULE_INTERSECT));
-+	EXPECT_EQ(EINVAL, errno);
-+	ASSERT_EQ(0, close(unhandled.parent_fd));
-+
-+	/* Intersecting an absent path must succeed without granting access. */
-+	add_path_beneath(_metadata, ruleset_fd, LANDLOCK_ACCESS_FS_READ_FILE,
-+			 dir_s3d1, LANDLOCK_ADD_RULE_INTERSECT);
-+
-+	/*
-+	 * Partial intersect on dir_s1d1: keeps READ_FILE, drops WRITE_FILE,
-+	 * and must not add previously ungranted READ_DIR.
-+	 */
-+	add_path_beneath(_metadata, ruleset_fd,
-+			 LANDLOCK_ACCESS_FS_READ_FILE |
-+				 LANDLOCK_ACCESS_FS_READ_DIR,
-+			 dir_s1d1, LANDLOCK_ADD_RULE_INTERSECT);
-+
-+	/* Full intersect on dir_s2d1: clears the entire rule. */
-+	add_path_beneath(_metadata, ruleset_fd, 0, dir_s2d1,
-+			 LANDLOCK_ADD_RULE_INTERSECT);
-+
-+	enforce_ruleset(_metadata, ruleset_fd);
-+	ASSERT_EQ(0, close(ruleset_fd));
-+
-+	EXPECT_EQ(0, test_open(file1_s1d1, O_RDONLY));
-+	EXPECT_EQ(EACCES, test_open(file1_s1d1, O_WRONLY));
-+	EXPECT_EQ(EACCES, test_open(dir_s1d1, O_RDONLY | O_DIRECTORY));
-+
-+	EXPECT_EQ(EACCES, test_open(file1_s2d1, O_RDONLY));
-+	EXPECT_EQ(EACCES, test_open(file1_s2d1, O_WRONLY));
-+
-+	EXPECT_EQ(EACCES, test_open(file1_s3d1, O_RDONLY));
-+}
-+
- static void run_dynamic_update_child(struct __test_metadata *const _metadata,
- 				     const int supervisee_fd,
- 				     const int ready_fd, const int go_fd)
-diff --git a/tools/testing/selftests/landlock/net_test.c b/tools/testing/selftests/landlock/net_test.c
-index 523fa378023f..6816d252002e 100644
---- a/tools/testing/selftests/landlock/net_test.c
-+++ b/tools/testing/selftests/landlock/net_test.c
-@@ -2509,6 +2509,67 @@ TEST_F(ipv4_tcp, port_endianness)
- 	test_bind_and_connect(_metadata, &self->srv1, false, false);
- }
- 
-+TEST_F(ipv4_tcp, intersect_rules)
-+{
-+	const struct landlock_ruleset_attr ruleset_attr = {
-+		.handled_access_net = LANDLOCK_ACCESS_NET_BIND_TCP |
-+				      LANDLOCK_ACCESS_NET_CONNECT_TCP,
-+	};
-+	const struct landlock_net_port_attr both_p0 = {
-+		.allowed_access = LANDLOCK_ACCESS_NET_BIND_TCP |
-+				  LANDLOCK_ACCESS_NET_CONNECT_TCP,
-+		.port = self->srv0.port,
-+	};
-+	const struct landlock_net_port_attr both_p1 = {
-+		.allowed_access = LANDLOCK_ACCESS_NET_BIND_TCP |
-+				  LANDLOCK_ACCESS_NET_CONNECT_TCP,
-+		.port = self->srv1.port,
-+	};
-+	const struct landlock_net_port_attr unhandled = {
-+		.allowed_access = LANDLOCK_ACCESS_NET_BIND_UDP,
-+		.port = self->srv0.port,
-+	};
-+	const struct landlock_net_port_attr keep_bind_p0 = {
-+		.allowed_access = LANDLOCK_ACCESS_NET_BIND_TCP,
-+		.port = self->srv0.port,
-+	};
-+	const struct landlock_net_port_attr clear_p1 = {
-+		.allowed_access = 0,
-+		.port = self->srv1.port,
-+	};
-+	int ruleset_fd;
-+
-+	ruleset_fd =
-+		landlock_create_ruleset(&ruleset_attr, sizeof(ruleset_attr), 0);
-+	ASSERT_LE(0, ruleset_fd);
-+
-+	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
-+				       &both_p0, 0));
-+	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
-+				       &both_p1, 0));
-+
-+	/* Intersecting with an unhandled access right must fail with EINVAL. */
-+	EXPECT_EQ(-1,
-+		  landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
-+				    &unhandled, LANDLOCK_ADD_RULE_INTERSECT));
-+	EXPECT_EQ(EINVAL, errno);
-+
-+	/* Partial intersect on srv0: keep BIND_TCP, drop CONNECT_TCP. */
-+	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
-+				       &keep_bind_p0,
-+				       LANDLOCK_ADD_RULE_INTERSECT));
-+
-+	/* Full intersect on srv1: drop both BIND_TCP and CONNECT_TCP. */
-+	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
-+				       &clear_p1, LANDLOCK_ADD_RULE_INTERSECT));
-+
-+	enforce_ruleset(_metadata, ruleset_fd);
-+	ASSERT_EQ(0, close(ruleset_fd));
-+
-+	test_bind_and_connect(_metadata, &self->srv0, false, true);
-+	test_bind_and_connect(_metadata, &self->srv1, true, true);
-+}
-+
- TEST_F(ipv4_tcp, with_fs)
- {
- 	const struct landlock_ruleset_attr ruleset_attr_fs_net = {
-diff --git a/tools/testing/selftests/landlock/ns_test.c b/tools/testing/selftests/landlock/ns_test.c
-index 1a2e3e1458b7..b3090ae24978 100644
---- a/tools/testing/selftests/landlock/ns_test.c
-+++ b/tools/testing/selftests/landlock/ns_test.c
-@@ -2328,6 +2328,44 @@ static int add_ns_rule_flags(int ruleset_fd, __u64 allowed, __u64 quiet,
- 				 flags);
- }
- 
-+TEST(ns_intersect_rules)
-+{
-+	int ruleset_fd;
-+
-+	disable_caps(_metadata);
-+
-+	/* Layer 1: grant UTS | NET, then partially intersect with UTS | IPC. */
-+	ruleset_fd = create_ns_ruleset();
-+	ASSERT_LE(0, ruleset_fd);
-+	ASSERT_EQ(0, add_ns_rule(ruleset_fd, CLONE_NEWUTS | CLONE_NEWNET));
-+	ASSERT_EQ(0, add_ns_rule_flags(ruleset_fd, CLONE_NEWUTS | CLONE_NEWIPC,
-+				       0, LANDLOCK_ADD_RULE_INTERSECT));
-+	enforce_ruleset(_metadata, ruleset_fd);
-+	ASSERT_EQ(0, close(ruleset_fd));
-+
-+	set_cap(_metadata, CAP_SYS_ADMIN);
-+	EXPECT_EQ(0, unshare(CLONE_NEWUTS));
-+	EXPECT_EQ(-1, unshare(CLONE_NEWNET));
-+	EXPECT_EQ(EPERM, errno);
-+	EXPECT_EQ(-1, unshare(CLONE_NEWIPC));
-+	EXPECT_EQ(EPERM, errno);
-+	clear_cap(_metadata, CAP_SYS_ADMIN);
-+
-+	/* Layer 2: grant UTS, then intersect with 0 to clear it completely. */
-+	ruleset_fd = create_ns_ruleset();
-+	ASSERT_LE(0, ruleset_fd);
-+	ASSERT_EQ(0, add_ns_rule(ruleset_fd, CLONE_NEWUTS));
-+	ASSERT_EQ(0, add_ns_rule_flags(ruleset_fd, 0, 0,
-+				       LANDLOCK_ADD_RULE_INTERSECT));
-+	enforce_ruleset(_metadata, ruleset_fd);
-+	ASSERT_EQ(0, close(ruleset_fd));
-+
-+	set_cap(_metadata, CAP_SYS_ADMIN);
-+	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
-+	EXPECT_EQ(EPERM, errno);
-+	clear_cap(_metadata, CAP_SYS_ADMIN);
-+}
-+
- FIXTURE(supervisor_ns)
- {
- 	int sup1_fd;
+ 	/* R/W if we can, R/O if we must */
+ 	ro = curlun->initially_ro;
+ 	if (!ro) {
+-		filp = filp_open(filename, O_RDWR | O_LARGEFILE, 0);
++		filp = file_open_root(&path, "", O_RDWR | O_LARGEFILE, 0);
+ 		if (PTR_ERR(filp) == -EROFS || PTR_ERR(filp) == -EACCES)
+ 			ro = 1;
+ 	}
+ 	if (ro)
+-		filp = filp_open(filename, O_RDONLY | O_LARGEFILE, 0);
++		filp = file_open_root(&path, "", O_RDONLY | O_LARGEFILE, 0);
++	path_put(&path);
+ 	if (IS_ERR(filp)) {
+ 		LINFO(curlun, "unable to open backing file: %s\n", filename);
+ 		return PTR_ERR(filp);
+
+base-commit: 190437dbf86ed6ae20b8d57d45f9c559c49abfe9
 -- 
-2.56.1
+2.53.0
 
