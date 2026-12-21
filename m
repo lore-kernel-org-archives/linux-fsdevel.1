@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797892220;
-	b=C91WOFZ+imRCEEBYHjR7En3mLXLi/9emMGvzzAK68SiHN/wTXj6xSfF68xuQEPDzazbo
-	 KxOH3U5Gw2qMGmtaZZlXq40nBp77yjcuh40MEPWqT3hSJB7Sf+QZi4uIy4egGImso3pnv
-	 XyRRHKshYHrg/QP7K2tyFSZUGpPhwB7IBYVMgyTvQYAf3UY9NLHaDFmuWsuaPu6QZ0M0U
-	 W18vWlmuvvTPlUExscV77NYeKBUGizTCAqMyNI+QAO0+Ugi7hU1rbuSyydrOF377XsMAb
-	 WMd+s+BWFoCNxIH6/wdOUjCbLz+1XVaqJ/ezOrCqJSv8WywZGE/caxQWOKVqTvvPPKQ==
+	t=1797892224;
+	b=LxV2F2teHT7ZW4sP0cMq4bzVVTHFKLzB2l/nbLzmuO08V7zsye2cww6kHXYI59GLBxw8
+	 vx9+SeiCw7sdQRejXnDvwadIQPCTe8sDsBOl3xN4WJD5Eet1dyPQawN3pnykHNC8vX+3F
+	 jYy50ICn+J09r8m3laFnlRZHQuSF1/Je2uWIodLa3xgvo1QU91m7JwsJjn9rtG9jT8Cdb
+	 6CGPME/oSiK1YSZ1W3Av3DsSReb7lckcVk4K+gax+QVSsl16y8JFVWBxKq2quOTID5Qt/
+	 jWp/m5maUZkeyOxl5rz8ofAi3wBe9gTfIlloO1Zavb9Jh+pylOCpk1POA0KTBNQXE2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797892220;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797892224;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=npN8Q4VSWJY3K7833WkfxTRisk5Xr9LZG6VokucwWJI=;
-	b=kkb49B3fu4PNrcS//1xViSQHoSQBEwVohN+wlHEkGqklDU5xNhYSNRONUko6LAvILgPQ
-	 JVWiImDzd7sBsszW7In3KSZRkJSV10MBbqVUUyJaxv0tX9P17d/2yyr0bjA6XdEgsihVS
-	 03KmqC6cZ3mzq2/B4jMdxMRyVHRkiWSw1pzSxt29uJCP7PwoW58r1ZoJ9aN0WSoFlQmvn
-	 QOTfuObcAEbWs33W0UWY192is32BWfEJFzKEOgJ6DosEW7KzpH/8MST6n4NTQNI1Y1wEp
-	 0LTP92kAObmVqgjaqucId5lwJiUQSxE4Va2ME1WjlJbUSKdEwl+Oxe5YCxbNXwk0wlg==
+	bh=Yedh9VFTmlmgMmEy/UE+JWPhU4DuifJHKR3hOwSGZmQ=;
+	b=fIzqNXut177eB7oml04JgUXun5o9MARQk6rY7tfa+6EFXza0H3nWyaUOx4fhaj533eae
+	 CLYuXc1RG0ioAG3pfOpqufiJv0UcxPiNPoklw7bMz9sj8CK7o1y8VaIOQwxIB1KiiSkYp
+	 fFtAHDmKbydEna5pY/gyaC/5zOqhsJtnmp4cZghT/fDrDSesH37jHoRbDdUhWSgvN2alL
+	 tQyziFXvlI6LN1aTp1oHq71iBmyEItZP1LYRvYdsMgOkSNpIB5nvISuCYGtnM6rj9HZ/u
+	 Cp4d0foxCJOLwK/l/9ZiNyQ261a/DEpm1FP0+fldO014UBm0sWHVuXMfJK3rqxhyWoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKcmnPMO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQ7FirEP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF218606A330
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 22:30:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4154606A31A
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 22:30:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKcmnPMO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E878F1F000DB;
-	Mon, 21 Dec 2026 22:30:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQ7FirEP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F2E81F000DB;
+	Mon, 21 Dec 2026 22:30:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797892220;
-	bh=npN8Q4VSWJY3K7833WkfxTRisk5Xr9LZG6VokucwWJI=;
+	s=k20260515; t=1797892224;
+	bh=Yedh9VFTmlmgMmEy/UE+JWPhU4DuifJHKR3hOwSGZmQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=TKcmnPMOMe8jfnMyKbRH0JX/Abo0+oAtFnzsOyhPDMkW4jNJXHXfHQJPfxGlWqQ0E
-	 NM2eVluSC7UMde1JTksj4RJA9DtGthiitItd5RK4jtZ5GUcDPqy6CecEJLRZjmFYpg
-	 FjoVIwQ4kUV0jURRdWh5U8odJlVlzyjnx5qUTDKe51HCq0+L89HvIBkgIjUFeIH0rJ
-	 M5sbI8irGu8a9X3XTme3glFI+8W0pXO+Lakdf8IJ0NTDwSyBebmNwYTTvnG+tXYdOB
-	 /YjKrutTzylA+Bz+n1YafqCEbOY2x0a5vPeXknIPoE7Hhtu0iA0DPMBfr6VRktNjPu
-	 H89cZsW7x9JcQ==
+	b=hQ7FirEPpTIuJ7W1x/bpZOToziArNa9Huy/GEb55ABVUHD70kmlvNeFqjTbyC9UYu
+	 4wMlJ1fn52dg/h/Vp3rjOM6WU7LMeyswJQSXmUhHt1DmuWSe/E1utCOGe5RRCvZVAC
+	 UDfxqg7MgukBGyQ4tdfTo0dJCujGWEZHlMPz7uZYRShgINQc1bnF6ls4HSaC0wvTmX
+	 DLapT2JapBIyhU5H+j+qzv0y6eCLLEnYNzuEe2Y5cKugO5r/wQTKsogbeGpnRAAH35
+	 +JB6ftOg1EVDZ4SJStdOSK6+C8MRontVBaGnXG2ePpGNBeN4c3B4nH2ZcBxhkRt7+I
+	 VDl1GLLi66W7w==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 21 Dec 2026 23:26:47 +0100
-Subject: [PATCH RFC 28/30] dcache: switch to an atomic reference count
+Date: Mon, 21 Dec 2026 23:26:48 +0100
+Subject: [PATCH RFC 29/30] dcache: add KUnit tests for the reference count
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-work-dentry-atomic-v1-28-77c8f9faa3e1@kernel.org>
+Message-Id: <20261221-work-dentry-atomic-v1-29-77c8f9faa3e1@kernel.org>
 References: <20261221-work-dentry-atomic-v1-0-77c8f9faa3e1@kernel.org>
 In-Reply-To: <20261221-work-dentry-atomic-v1-0-77c8f9faa3e1@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -64,913 +64,900 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Neil Brown <neil@brown.name>, Jeff Layton <jlayton@kernel.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=36757; i=brauner@kernel.org;
- h=from:subject:message-id; bh=fBqOK5oUfOlIoSaeApNSkOuTVuS9GC674i6+S8gTlmg=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrKagX15trmN2kFJhZ8bsQK4reM07OXcsVIc8KX
- jsKoJYyh5mJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaymoFwAKCRCOsFbVPuyx
- LQhSD/48Ode/rv/HtTIoyuqeKfxIdefUlll5lDH1TYuipZId40n5RURCgjli0AqjtIg6+wKPEV5
- dGgSafYsKGkZUzGiS/seQyXl4n2BtAwM7dLuTgcpAyzZayQxa+zF55GEmnAJbDLF5rRm0cl92yF
- 3HZ97iVGefq0QdM9QdRS75cY9f5PKY986+Y+Hf2rviz55dsmJiwFKXyhBUVCpYh+9LyN/T2c3sq
- sa6YbQbPvR/J4GeN5gKIO/8L65aQdr2lUd6yb5MrvbpCIogvi8W3a8jAzgiQYL74qQcBhGAFBDu
- XVwmZdyShF7gmqdi1xEn5ItD51T2PhrJFuDGRjaJ7EdsiJN/YoQ+MBZjeWE9tUqp1F3qkt8XyJH
- Csjhy+Oummko5OdtQJeX7WA1Q0WXIzb5qvJ3AUyxQGwyinpUMviO2TWcyKfT8Ls21o0dXHrW+sE
- P4br0kh7gw+2Yn1xgXZNBmWagXe6p3/OOeDEsNc8E3SeGjnJzZaBpuL/GxKDyAUqiaoJr0iiQ8m
- Pwo2tFHAAMUwu+NzXwOoUUmZEgoJPPx4mdUsxlyByc2nrVBbKSvT2rN+hSfSBUk2DBCoT0yRmXm
- 7MietElkGKcvJwcOpgPK2fvmZoyCp2/Og6QLXMJlB+s2XKIvoxB/DyDCgWn2Mj7PaD+sST4cbBN
- UdU7Gcg+PFVduzQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=27171; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=BhtJstapi6M8on2cB9Uhx0id36RpfZ/vvzvqTY/qHmg=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrKagZUEUJV/0PNBbxon0gC8Xg5Cc1khRWpoVgc
+ WSpeGkzN6OJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaymoGQAKCRCOsFbVPuyx
+ LU1cD/9XZdR5eY/o/z91zQ3kF2Qj91QrSwuN0yxX4rpwxzWPqsVZV+DZMoFWXAgSuY4P0j4aVYK
+ D+YYCyvHsu8jLj1N7ILv8nxOF0qT4QPS6UZF6agNfkM1VJBljDbMsJPw4OakJEpHxk54wXSgk+d
+ xH/9qbHCB2Bvu5R088q7uXQzlWgHcQP4L+Ns+JWRlOJCm8lJmeHcx+NpUkNMT2ErBcz+AcDsCgl
+ h9ZQ5looOuE/cdp8mNlCrPMT3cSWl3iyMxzT/xQE7A54NGIwRfFtuuXjp3oS3lcgt1hqYsj84vS
+ 3i4C2FilH5GOjoLsefMTO/F7a2he14f/0uc9v984VYps41K29KOXNfgaff3/68SUdx/sB1HaawL
+ L2MN8xQ97YRy1kMmj5lRwOVClTkaAi4ywKnBsUsF/xpVfNb0UhUAhb7uW021Y1OM0PTBye/6Xll
+ e0GY2X6LYwpvnZu1cn3TgR1mzeODYl5n+gV9Mclo9U5Zxb23erbrqzBjblgU+eaZHYPuq3desdG
+ ULhBo2/leZfWgfe5zhm6zPvy+eRrBOM/cyaO5qPtmU96S84zu5PVknnKQuUFnxfzKY8tbEx6bLt
+ OkEQLKmyg961ZnDxVW8qg1GqIiPVSQ4yTbt2nZ7jcwIuDiVtU/wnvttqDnq87qKSRw/cE84NWeD
+ yyJnY7EJElROytw==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-The reference count of a dentry is an int that shares a 64-bit word with
-->d_lock. That has two problems.
+Add tests for the reference count of a dentry:
 
-The first one is that it overflows. Every open file holds a reference
-to its dentry and so do mounts and a few other things. With 2^32 of
-them the count is back where it started while all of the references are
-still held.
+- every way to take a reference counts one and dput() drops one
+- a directory holds one reference while it has children
+- a dentry without references stays on the LRU and can be taken again
+- the shrinker takes a dentry that is in use off the LRU and the last
+  dput() puts it back
+- a dead dentry doesn't give out references
+- d_delete() only turns a dentry negative that nobody else uses
+- gets and puts wait for ->d_lock while the count is frozen
+- d_make_persistent() and d_make_discardable()
+- threads that look up, create, delete, invalidate and shrink the same
+  names
+- 2^32 references to one dentry
 
-The second one is how references are taken and dropped. Both are a
-cmpxchg loop on the whole word that only works while ->d_lock isn't
-held. As soon as someone takes ->d_lock for whatever reason everyone who
-wants a reference or wants to drop one takes ->d_lock as well, and under
-load they keep doing that.
-
-A dentry now has a spinlock and an atomic_long_t next to it.
-
-- dget() is an atomic increment and so is dget_not_dead(). It adds to
-  the count unconditionally and looks at the result like rcuref and
-  file_ref do.
-- dput() is an atomic decrement. If the count is zero afterwards we do
-  what we did before.
-- A count that isn't a plain number of references is negative so the
-  fastpath only looks at the sign. There are two such states. A dentry
-  that has been killed is dead and a count can be frozen.
-
-What made this hard is that everything in the dcache relied on ->d_lock
-keeping the count still. That isn't true anymore. A reference can be
-taken and dropped while someone else holds ->d_lock. What ->d_lock still
-guarantees is that a dentry doesn't die while it is held. So a caller
-that finds a dentry with ->d_lock held and sees that it isn't dead can
-still take a reference with dget_dlock().
-
-The places that need more than that freeze the count. d_count_freeze()
-sets a bit in the count with ->d_lock held. While it is set nobody gets
-a reference without ->d_lock, and a task that drops one sees the bit in
-what the decrement returns and takes ->d_lock before it looks at the
-dentry again. A task that already holds a reference can still clone it.
-IOW, a task that has frozen the count and sees that it holds the only
-reference knows that it stays that way until it unfreezes the count.
-
-dget_not_dead() adds to the count before it knows whether it may. A
-cmpxchg loop that only adds to a count that is neither dead nor frozen
-fails when many tasks take a reference to the same dentry and they all
-have to retry. The increment is one instruction that can't fail. That
-leaves the two states in which the count has been added to although it
-shouldn't have been:
-
-- The dentry is dead. The increment is ignored. Everything around
-  D_COUNT_DEAD counts as dead and the slowpath puts the count back
-  there. Dentries are freed by RCU so writing to a dead one is safe. No
-  one takes a reference to a dentry that isn't freed by RCU without
-  holding one already, with one exception.
-
-- The count is frozen. The increment stays in the count but it isn't a
-  reference yet. The slowpath takes ->d_lock which makes it wait for the
-  task that has frozen the count. If that task unfreezes the count the
-  increment is a reference from then on. If it marks the dentry dead the
-  increment is gone with everything else. This means a task that has
-  frozen the count and found that it holds the only reference still
-  knows that nobody else gets one before it is done. What it can't rely
-  on is that the count doesn't change while it is frozen.
-
-On 32-bit the count has 32 bits. A reference needs more memory than
-2^30 of them could get there. The lock and the count don't need to be
-aligned to 8 bytes anymore so the inline name gets 4 bytes back with
-CONFIG_SMP.
+Every test ends with the unmount of its filesystem and expects all
+dentries and inodes to be gone.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- Documentation/filesystems/path-lookup.rst |  26 +--
- Documentation/filesystems/porting.rst     |  24 +++
- fs/dcache.c                               | 170 +++++++++++++++-----
- include/linux/dcache.h                    | 254 +++++++++++++++++++++++++-----
- 4 files changed, 382 insertions(+), 92 deletions(-)
+ fs/Kconfig              |   9 +
+ fs/dcache.c             |   4 +
+ fs/tests/.kunitconfig   |   1 +
+ fs/tests/dcache_kunit.c | 807 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 821 insertions(+)
 
-diff --git a/Documentation/filesystems/path-lookup.rst b/Documentation/filesystems/path-lookup.rst
-index 6957c70f18db..1a1ebf4d2d8a 100644
---- a/Documentation/filesystems/path-lookup.rst
-+++ b/Documentation/filesystems/path-lookup.rst
-@@ -161,13 +161,13 @@ as in `Meet the Lockers`_.
+diff --git a/fs/Kconfig b/fs/Kconfig
+index 54cab974f849..0cc749cc29df 100644
+--- a/fs/Kconfig
++++ b/fs/Kconfig
+@@ -427,4 +427,13 @@ config FDTABLE_KUNIT_TEST
+ 	  This builds the fdtable KUnit tests, which tests various aspects
+ 	  of the fdtable structure and allocation.
  
- The locking mechanisms used by REF-walk include:
- 
--dentry->d_lockref
--~~~~~~~~~~~~~~~~~
-+the reference count of a dentry
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 
--This uses the lockref primitive to provide both a spinlock and a
--reference count.  The special-sauce of this primitive is that the
--conceptual sequence "lock; inc_ref; unlock;" can often be performed
--with a single atomic memory operation.
-+A dentry has an atomic reference count next to its spinlock.  Taking and
-+dropping a reference is usually a single atomic memory operation that
-+doesn't involve the spinlock.  ``d_count()`` returns the number of
-+references.
- 
- Holding a reference on a dentry ensures that the dentry won't suddenly
- be freed and used for something else, so the values in various fields
-@@ -186,7 +186,7 @@ setting ``d_inode`` to ``NULL``, or by removing it from the hash table
- If the dentry is still in use the second option is used as it is
- perfectly legal to keep using an open file after it has been deleted
- and having the dentry around helps.  If the dentry is not otherwise in
--use (i.e. if the refcount in ``d_lockref`` is one), only then will
-+use (i.e. if its reference count is one), only then will
- ``d_inode`` be set to ``NULL``.  Doing it this way is more efficient for a
- very common case.
- 
-@@ -196,7 +196,7 @@ value will never be changed.
- dentry->d_lock
- ~~~~~~~~~~~~~~
- 
--``d_lock`` is a synonym for the spinlock that is part of ``d_lockref`` above.
-+``d_lock`` is the spinlock of the dentry.
- For our purposes, holding this lock protects against the dentry being
- renamed or unlinked.  In particular, its parent (``d_parent``), and its
- name (``d_name``) cannot be changed, and it cannot be removed from the
-@@ -392,8 +392,8 @@ embedded in a ``struct mount``) and a ``struct dentry``.  Together these
- record the current status of the walk.  They start out referring to the
- starting point (the current working directory, the root directory, or some other
- directory identified by a file descriptor), and are updated on each
--step.  A reference through ``d_lockref`` and ``mnt_count`` is always
--held.
-+step.  A reference through the reference count of the dentry and
-+``mnt_count`` is always held.
- 
- ``struct qstr last``
- ~~~~~~~~~~~~~~~~~~~~
-@@ -859,10 +859,10 @@ Taking a reference on those pointers is not quite as simple as just
- incrementing a counter.  That works to take a second reference if you
- already have one (often indirectly through another object), but it
- isn't sufficient if you don't actually have a counted reference at
--all.  For ``dentry->d_lockref``, it is safe to increment the reference
-+all.  For a dentry, it is safe to increment the reference
- counter to get a reference unless it has been explicitly marked as
--"dead" which involves setting the counter to ``-128``.
--``lockref_get_not_dead()`` achieves this.
-+"dead" which involves setting the counter to a special value.
-+``dget_not_dead()`` achieves this.
- 
- For ``mnt->mnt_count`` it is safe to take a reference as long as
- ``mount_lock`` is then used to validate the reference.  If that
-diff --git a/Documentation/filesystems/porting.rst b/Documentation/filesystems/porting.rst
-index 634ca9fdaaa5..fe9436209338 100644
---- a/Documentation/filesystems/porting.rst
-+++ b/Documentation/filesystems/porting.rst
-@@ -1564,3 +1564,27 @@ mark the filesystem clean in that state.
- ->d_time is gone.  A filesystem that kept something for ->d_revalidate() in
- it, a timestamp or a verifier, keeps it in ->d_fsdata or in what ->d_fsdata
- points to.
++config DCACHE_KUNIT_TEST
++	bool "KUnit test for the dcache" if !KUNIT_ALL_TESTS
++	depends on KUNIT=y
++	default KUNIT_ALL_TESTS
++	help
++	  This builds the dcache KUnit tests. They test how references to
++	  dentries are taken and dropped, what happens to a dentry without
++	  references and that the reference count can't overflow.
 +
-+---
-+
-+**mandatory**
-+
-+->d_lockref is gone.  A dentry has a spinlock, ->d_lock as before, and an
-+atomic reference count that must not be accessed directly.  Use d_count()
-+to read it, dget_not_dead() where lockref_get_not_dead() was used on
-+->d_lockref and d_dead() where lockref_is_dead() was used.
-+
-+->d_lock doesn't keep the reference count stable anymore.  References are
-+taken and dropped without it even if someone else holds it.  A dentry still
-+can't die while ->d_lock is held, so dget_dlock() is as valid as it was.
-+But a check like "d_count(dentry) == 1" with ->d_lock held only tells you
-+what the count was at that moment.  If you then do something that relies on
-+no one else having gotten a reference in the meantime, such as unhashing
-+the dentry so that a lookup can't find it, take ->d_lock with
-+d_lock_frozen() instead of spin_lock().  It returns the count and no one
-+else gets a reference until you call d_unlock_frozen(), which drops
-+->d_lock as well.  afs_unlink() is an example.  The same goes if you
-+changed something first that everyone who gets a reference afterwards has
-+to see, like __cifs_unlink() does.
-+
-+d_count() returns an unsigned long.
+ endmenu
 diff --git a/fs/dcache.c b/fs/dcache.c
-index 2b8242a3bf65..1a7cfb083781 100644
+index 1a7cfb083781..0a0fb08e0f95 100644
 --- a/fs/dcache.c
 +++ b/fs/dcache.c
-@@ -54,7 +54,6 @@
-  *   - d_flags
-  *   - d_name
-  *   - d_lru
-- *   - d_count
-  *   - d_unhashed()
-  *   - d_parent and d_chilren
-  *   - childrens' d_sib and d_parent
-@@ -446,12 +445,16 @@ static inline void __d_clear_type_and_inode(struct dentry *dentry)
+@@ -4009,3 +4009,7 @@ void __init vfs_caches_init(void)
+ 	bdev_cache_init();
+ 	chrdev_init();
  }
- 
- /*
-- * An idle dentry has no references and isn't dead. It sits on the LRU or is
-- * about to be put there or to be killed.
-+ * An idle dentry has no references and isn't dead. A count that is frozen
-+ * at zero is idle as well.
-+ *
-+ * Note that ->d_lock doesn't keep an idle dentry idle because path lookup
-+ * takes a reference without it. Use d_count_freeze_if_zero() to ensure that
-+ * the dentry stays idle.
-  */
- static inline bool d_idle(const struct dentry *dentry)
- {
--	return !dentry->d_lockref.count;
-+	return !(atomic_long_read(&dentry->__d_count) & ~D_COUNT_FROZEN);
- }
- 
- /*
-@@ -460,12 +463,80 @@ static inline bool d_idle(const struct dentry *dentry)
-  * one can get a reference to the dentry without ->d_lock until
-  * d_count_unfreeze() is called or the dentry is marked dead. If it returns
-  * false the dentry is in use or dead and the count isn't frozen.
-+ *
-+ * We can't use d_count_freeze() because the dentry may already be dead.
-+ * Freezing a dead count doesn't change it and there's nothing to unfreeze.
-  */
- static inline __must_check bool d_count_freeze_if_zero(struct dentry *dentry)
-+{
-+	long count;
 +
-+	lockdep_assert_held(&dentry->d_lock);
-+	count = atomic_long_fetch_or(D_COUNT_FROZEN, &dentry->__d_count);
-+	if (likely(!count))
-+		return true;
-+	if (count > 0)
-+		d_count_unfreeze(dentry);
-+	return false;
++#ifdef CONFIG_DCACHE_KUNIT_TEST
++#include "tests/dcache_kunit.c"
++#endif
+diff --git a/fs/tests/.kunitconfig b/fs/tests/.kunitconfig
+index de67125a9421..57bdeb6a1a16 100644
+--- a/fs/tests/.kunitconfig
++++ b/fs/tests/.kunitconfig
+@@ -1,2 +1,3 @@
+ CONFIG_KUNIT=y
+ CONFIG_FDTABLE_KUNIT_TEST=y
++CONFIG_DCACHE_KUNIT_TEST=y
+diff --git a/fs/tests/dcache_kunit.c b/fs/tests/dcache_kunit.c
+new file mode 100644
+index 000000000000..0e7527d535a8
+--- /dev/null
++++ b/fs/tests/dcache_kunit.c
+@@ -0,0 +1,807 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * KUnit tests for the reference count of a dentry.
++ *
++ * The tests use their own pseudo filesystem. Every test ends with the
++ * unmount and expects all dentries and inodes to be gone afterwards no
++ * matter what the test did to the counts.
++ */
++#include <kunit/test.h>
++#include <linux/completion.h>
++#include <linux/delay.h>
++#include <linux/kthread.h>
++#include <linux/mm.h>
++#include <linux/mount.h>
++#include <linux/pseudo_fs.h>
++#include <linux/prandom.h>
++
++#define DCACHE_TEST_MAGIC	0x64636b75
++
++/* Counts all dentries but the root which is allocated before ->d_op is set. */
++static atomic_t dcache_test_dentries;
++static atomic_t dcache_test_inodes;
++static bool dcache_test_killed;
++
++static int dcache_test_d_init(struct dentry *dentry)
++{
++	atomic_inc(&dcache_test_dentries);
++	return 0;
++}
++
++static void dcache_test_d_release(struct dentry *dentry)
++{
++	atomic_dec(&dcache_test_dentries);
++}
++
++static const struct dentry_operations dcache_test_dops = {
++	.d_init		= dcache_test_d_init,
++	.d_release	= dcache_test_d_release,
++};
++
++static void dcache_test_evict_inode(struct inode *inode)
++{
++	truncate_inode_pages_final(&inode->i_data);
++	clear_inode(inode);
++	atomic_dec(&dcache_test_inodes);
++}
++
++static const struct super_operations dcache_test_sops = {
++	.statfs		= simple_statfs,
++	.evict_inode	= dcache_test_evict_inode,
++};
++
++static int dcache_test_init_fs_context(struct fs_context *fc)
++{
++	struct pseudo_fs_context *ctx;
++
++	ctx = init_pseudo(fc, DCACHE_TEST_MAGIC);
++	if (!ctx)
++		return -ENOMEM;
++	ctx->ops = &dcache_test_sops;
++	ctx->dops = &dcache_test_dops;
++	return 0;
++}
++
++static void dcache_test_kill_sb(struct super_block *sb)
++{
++	kill_anon_super(sb);
++	dcache_test_killed = true;
++}
++
++static struct file_system_type dcache_test_fs_type = {
++	.name			= "dcache_kunit",
++	.init_fs_context	= dcache_test_init_fs_context,
++	.kill_sb		= dcache_test_kill_sb,
++};
++
++/* The stress test calls this from threads that can't fail an assertion. */
++static struct inode *dcache_test_alloc_inode(struct super_block *sb, umode_t mode)
++{
++	struct inode *inode;
++
++	inode = new_inode(sb);
++	if (!inode)
++		return NULL;
++	atomic_inc(&dcache_test_inodes);
++	inode->i_ino = get_next_ino();
++	inode->i_mode = mode;
++	if (S_ISDIR(mode))
++		inode->i_op = &simple_dir_inode_operations;
++	simple_inode_init_ts(inode);
++	return inode;
++}
++
++static struct inode *dcache_test_new_inode(struct kunit *test,
++					   struct super_block *sb, umode_t mode)
++{
++	struct inode *inode;
++
++	inode = dcache_test_alloc_inode(sb, mode);
++	KUNIT_ASSERT_NOT_NULL(test, inode);
++	return inode;
++}
++
++/* Create a hashed positive dentry with one reference. */
++static struct dentry *dcache_test_create(struct kunit *test,
++					 struct dentry *parent,
++					 const char *name, umode_t mode)
++{
++	struct dentry *dentry;
++
++	dentry = d_alloc_name(parent, name);
++	KUNIT_ASSERT_NOT_NULL(test, dentry);
++	d_add(dentry, dcache_test_new_inode(test, parent->d_sb, mode));
++	return dentry;
++}
++
++/* Create a persistent dentry. It has one reference next to its pin. */
++static struct dentry *dcache_test_create_persistent(struct kunit *test,
++						    struct dentry *parent,
++						    const char *name)
++{
++	struct dentry *dentry;
++
++	dentry = d_alloc_name(parent, name);
++	KUNIT_ASSERT_NOT_NULL(test, dentry);
++	d_make_persistent(dentry, dcache_test_new_inode(test, parent->d_sb, S_IFREG | 0600));
++	return dentry;
++}
++
++static struct dentry *dcache_test_lookup(struct dentry *parent, const char *name)
++{
++	struct qstr q = QSTR(name);
++
++	q.hash = full_name_hash(parent, q.name, q.len);
++	return d_lookup(parent, &q);
++}
++
++/* Take a reference like path lookup does when it leaves RCU mode. */
++static bool dcache_test_get_rcu(struct dentry *dentry)
++{
++	guard(rcu)();
++	return dget_not_dead(dentry);
++}
++
++static bool dcache_test_on_lru(struct dentry *dentry)
++{
++	guard(spinlock)(&dentry->d_lock);
++	return (dentry->d_flags & (DCACHE_LRU_LIST | DCACHE_SHRINK_LIST)) ==
++	       DCACHE_LRU_LIST;
 +}
 +
 +/*
-+ * Mark an idle dentry dead. The count must be frozen at zero, see
-+ * d_count_freeze_if_zero(). A concurrent dget_not_dead() that waits for
-+ * ->d_lock will find the dentry dead.
++ * Keep memory reclaim away from the dentries of the filesystem. The
++ * shrinker skips a superblock if it can't get ->s_umount. A test that looks
++ * at a dentry without holding a reference to it needs this so that the
++ * dentry isn't freed under it.
 + */
-+static inline void d_mark_dead(struct dentry *dentry)
- {
- 	lockdep_assert_held(&dentry->d_lock);
--	return d_idle(dentry);
-+	atomic_long_set(&dentry->__d_count, D_COUNT_DEAD);
++static void dcache_test_reclaim_off(struct super_block *sb)
++{
++	down_write(&sb->s_umount);
 +}
 +
-+/**
-+ * dget_not_dead_slowpath - slowpath of dget_not_dead()
-+ * @dentry: dentry whose count was frozen or dead when it was incremented
-+ *
-+ * If the count is frozen the holder of ->d_lock doesn't want new references
-+ * to be taken right now. It may be turning @dentry negative or it may be
-+ * killing it. If it unfreezes the count our increment becomes a reference.
-+ * If it marks @dentry dead our increment is gone. So wait for ->d_lock and
-+ * check which one it is.
-+ *
-+ * If the count is dead someone has killed @dentry. They hold ->d_lock until
-+ * @dentry is unhashed. So wait for ->d_lock in that case as well to ensure
-+ * that a caller that retries the lookup won't find @dentry again.
-+ *
-+ * Return: true if a reference was taken, false if @dentry is dead.
-+ */
-+bool dget_not_dead_slowpath(struct dentry *dentry)
++static void dcache_test_reclaim_on(struct super_block *sb)
 +{
-+	long count;
++	up_write(&sb->s_umount);
++}
 +
-+	/* The count was unfrozen in the meantime so we hold a reference. */
-+	if (atomic_long_read(&dentry->__d_count) >= 0)
-+		return true;
++/* Run the shrinker over the LRU of the filesystem once. */
++static void dcache_test_prune(struct super_block *sb)
++{
++	struct shrink_control sc = {
++		.gfp_mask	= GFP_KERNEL,
++	};
++	int nid;
++
++	for_each_node(nid) {
++		sc.nid = nid;
++		sc.nr_to_scan = 1024;
++		prune_dcache_sb(sb, &sc);
++	}
++}
++
++static int dcache_test_init(struct kunit *test)
++{
++	struct vfsmount *mnt;
++
++	atomic_set(&dcache_test_dentries, 0);
++	/* We don't allocate the root inode but we see its eviction. */
++	atomic_set(&dcache_test_inodes, 1);
++	dcache_test_killed = false;
++	mnt = kern_mount(&dcache_test_fs_type);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, mnt);
++	test->priv = mnt;
++	return 0;
++}
++
++static void dcache_test_exit(struct kunit *test)
++{
++	struct vfsmount *mnt = test->priv;
++
++	if (IS_ERR_OR_NULL(mnt))
++		return;
++	kern_unmount(mnt);
++	KUNIT_EXPECT_TRUE(test, dcache_test_killed);
++	KUNIT_EXPECT_EQ(test, atomic_read(&dcache_test_dentries), 0);
++	KUNIT_EXPECT_EQ(test, atomic_read(&dcache_test_inodes), 0);
++}
++
++/*
++ * Test that every way to take a reference increments the count by one and
++ * that dput() decrements it by one.
++ */
++static void dcache_test_count(struct kunit *test)
++{
++	struct vfsmount *mnt = test->priv;
++	struct dentry *dentry, *found;
++
++	dentry = dcache_test_create(test, mnt->mnt_root, "count", S_IFREG | 0600);
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 1);
++	KUNIT_EXPECT_FALSE(test, d_dead(dentry));
++
++	KUNIT_EXPECT_PTR_EQ(test, dget(dentry), dentry);
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 2);
++
++	KUNIT_EXPECT_TRUE(test, dcache_test_get_rcu(dentry));
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 3);
 +
 +	spin_lock(&dentry->d_lock);
-+	count = atomic_long_read(&dentry->__d_count);
-+	/* The count is never left frozen when ->d_lock is dropped. */
-+	VFS_WARN_ON_ONCE(__d_count_frozen(count));
-+	if (__d_count_dead(count)) {
-+		/*
-+		 * The dentry is dead. Put the count back to D_COUNT_DEAD so
-+		 * that concurrent increments can't move it out of the dead
-+		 * zone.
-+		 */
-+		atomic_long_set(&dentry->__d_count, D_COUNT_DEAD);
-+	} else if (unlikely(count < 0)) {
-+		/*
-+		 * An imbalanced dput() made the count negative. Undo our
-+		 * increment.
-+		 */
-+		atomic_long_dec(&dentry->__d_count);
-+	}
++	dget_dlock(dentry);
 +	spin_unlock(&dentry->d_lock);
-+	return count >= 0;
- }
-+EXPORT_SYMBOL(dget_not_dead_slowpath);
- 
- #define DENTRY_WARN_ONCE(condition, dentry) \
- 	WARN_ONCE((condition), "dentry=%p d_flags=0x%x\n", (dentry), (dentry)->d_flags)
-@@ -749,7 +820,7 @@ static inline void d_del_child(struct dentry *parent, struct dentry *child)
- {
- 	__hlist_del(&child->d_sib);
- 	if (hlist_empty(&parent->d_children))
--		parent->d_lockref.count--;
-+		atomic_long_dec(&parent->__d_count);
- }
- 
- /**
-@@ -902,7 +973,7 @@ static bool lock_for_kill(struct dentry *dentry)
-  *
-  * If @dentry is idle and remains such after we assemble the full
-  * locking environment for eviction (see lock_for_kill() for details)
-- * we mark it doomed (see lockref_mark_dead()) and proceed to detaching
-+ * we mark it doomed (see d_mark_dead()) and proceed to detaching
-  * it from any filesystem objects.  Otherwise we drop ->d_lock and
-  * return %NULL.
-  *
-@@ -928,7 +999,7 @@ static struct dentry *dentry_kill(struct dentry *dentry)
- 	/*
- 	 * The dentry is now unrecoverably dead to the world.
- 	 */
--	lockref_mark_dead(&dentry->d_lockref);
-+	d_mark_dead(dentry);
- 
- 	/*
- 	 * inform the fs via d_prune that this dentry is about to be
-@@ -986,6 +1057,12 @@ static inline bool retain_dentry(struct dentry *dentry, bool locked)
- {
- 	unsigned int d_flags;
- 
-+	/*
-+	 * Make sure that the lockless dput() reads the count before it reads
-+	 * what we look at below. Pairs with d_count_unfreeze() and with the
-+	 * release decrement of another dput(). See the comment for
-+	 * ->__d_count.
-+	 */
- 	smp_rmb();
- 	d_flags = READ_ONCE(dentry->d_flags);
- 
-@@ -1043,23 +1120,26 @@ EXPORT_SYMBOL(d_mark_dontcache);
- 
- /*
-  * The part of fast_dput() that needs ->d_lock. The caller holds
-- * rcu_read_lock() and we drop it. @ret is what lockref_put_return()
-- * returned. If it is negative the lockless decrement failed and the
-- * reference is dropped here. If it is zero the reference was the last one
-- * and we couldn't tell without the lock whether the dentry is worth
-- * keeping.
-+ * rcu_read_lock() and we drop it. @count is what the decrement left. If it
-+ * is zero the reference was the last one and we couldn't tell without the
-+ * lock whether the dentry is worth keeping. If it is negative the holder of
-+ * ->d_lock has frozen the count and we have to wait for it because it may
-+ * be taking the dentry off the LRU right now.
-  */
--static noinline bool fast_dput_slowpath(struct dentry *dentry, int ret)
-+static noinline bool fast_dput_slowpath(struct dentry *dentry, long count)
- {
-+	/*
-+	 * If the count is negative but not frozen this dput() was
-+	 * imbalanced. Warn and undo the decrement.
-+	 */
-+	if (WARN_ON_ONCE(count < 0 && count >= D_COUNT_DEAD_MIN)) {
-+		atomic_long_inc(&dentry->__d_count);
-+		rcu_read_unlock();
-+		return true;
-+	}
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 4);
 +
- 	spin_lock(&dentry->d_lock);
- 	rcu_read_unlock();
--	if (ret < 0) {
--		if (WARN_ON_ONCE(!d_count(dentry))) {
--			spin_unlock(&dentry->d_lock);
--			return true;
--		}
--		dentry->d_lockref.count--;
--	}
- 
- 	/*
- 	 * Did somebody else grab a reference to it in the meantime, and
-@@ -1078,33 +1158,38 @@ static noinline bool fast_dput_slowpath(struct dentry *dentry, int ret)
-  * Try to do a lockless dput(), and return whether that was successful.
-  *
-  * If unsuccessful, we return false, having already taken the dentry lock.
-- * In that case refcount is guaranteed to be zero and we have already
-- * decided that it's not worth keeping around.
-+ * In that case the dentry was idle when we looked with the lock held and
-+ * we have already decided that it's not worth keeping around. Note that
-+ * it can still get a reference until lock_for_kill() has frozen the count.
-  */
- static inline bool fast_dput(struct dentry *dentry)
- {
--	int ret;
-+	long count;
- 
- 	/*
--	 * Try to decrement the lockref optimistically.
-+	 * Drop the reference.
- 	 * RCU read lock held so that dentry is guaranteed to stay around
- 	 * even if the refcount goes down to zero.
- 	 */
- 	rcu_read_lock();
--	ret = lockref_put_return(&dentry->d_lockref);
++	found = dcache_test_lookup(mnt->mnt_root, "count");
++	KUNIT_EXPECT_PTR_EQ(test, found, dentry);
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 5);
++
++	found = dget_parent(dentry);
++	KUNIT_EXPECT_PTR_EQ(test, found, mnt->mnt_root);
++	dput(found);
++
++	found = d_find_any_alias(d_inode(dentry));
++	KUNIT_EXPECT_PTR_EQ(test, found, dentry);
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 6);
++
++	found = d_find_alias(d_inode(dentry));
++	KUNIT_EXPECT_PTR_EQ(test, found, dentry);
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 7);
++
++	for (int i = 6; i >= 0; i--) {
++		dput(dentry);
++		if (i)
++			KUNIT_EXPECT_EQ(test, d_count(dentry), i);
++	}
++}
++
++/* Test that a directory holds one reference as long as it has children. */
++static void dcache_test_children(struct kunit *test)
++{
++	struct vfsmount *mnt = test->priv;
++	struct dentry *dir, *a, *b;
++
++	dir = dcache_test_create(test, mnt->mnt_root, "dir", S_IFDIR | 0700);
++	KUNIT_EXPECT_EQ(test, d_count(dir), 1);
++	a = dcache_test_create(test, dir, "a", S_IFREG | 0600);
++	KUNIT_EXPECT_EQ(test, d_count(dir), 2);
++	b = dcache_test_create(test, dir, "b", S_IFREG | 0600);
++	KUNIT_EXPECT_EQ(test, d_count(dir), 2);
++
++	/* An unhashed dentry isn't retained. */
++	d_drop(a);
++	dput(a);
++	KUNIT_EXPECT_EQ(test, d_count(dir), 2);
++	d_drop(b);
++	dput(b);
++	KUNIT_EXPECT_EQ(test, d_count(dir), 1);
++
++	/* Killing the last child will kill an unused parent as well. */
++	a = dcache_test_create(test, dir, "a", S_IFREG | 0600);
++	d_drop(dir);
++	dput(dir);
++	KUNIT_EXPECT_EQ(test, atomic_read(&dcache_test_dentries), 2);
++	d_drop(a);
++	dput(a);
++	KUNIT_EXPECT_EQ(test, atomic_read(&dcache_test_dentries), 0);
++}
++
++/*
++ * Test that a dentry without references stays on the LRU, that a lookup
++ * takes a reference to it again and that the shrinker only kills unused
++ * dentries.
++ */
++static void dcache_test_lru(struct kunit *test)
++{
++	struct vfsmount *mnt = test->priv;
++	struct super_block *sb = mnt->mnt_sb;
++	struct dentry *dentry, *found;
++
++	dentry = dcache_test_create(test, mnt->mnt_root, "lru", S_IFREG | 0600);
++	KUNIT_EXPECT_FALSE(test, dcache_test_on_lru(dentry));
++	dcache_test_reclaim_off(sb);
++	dput(dentry);
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 0);
++	KUNIT_EXPECT_FALSE(test, d_dead(dentry));
++	KUNIT_EXPECT_TRUE(test, dcache_test_on_lru(dentry));
++
++	/* Go from zero references to one without ->d_lock and with it. */
++	KUNIT_EXPECT_TRUE(test, dcache_test_get_rcu(dentry));
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 1);
++	dput(dentry);
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 0);
++	found = dcache_test_lookup(mnt->mnt_root, "lru");
++	KUNIT_EXPECT_PTR_EQ(test, found, dentry);
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 1);
++
 +	/*
-+	 * Release ordering ensures that the last dput() sees everything we
-+	 * did to the dentry before. See the comment for ->__d_count.
++	 * The shrinker takes a dentry that is in use off the LRU but
++	 * doesn't kill it.
 +	 */
-+	count = atomic_long_dec_return_release(&dentry->__d_count);
- 
- 	/*
--	 * If the lockref_put_return() failed due to the lock being held
--	 * by somebody else, the fast path has failed. We will need to
--	 * get the lock, and then check the count again.
-+	 * If the count is frozen the holder of the lock wants us to wait
-+	 * before we look at the dentry. We will need to get the lock, and
-+	 * then check the count again.
- 	 */
--	if (unlikely(ret < 0))
--		return fast_dput_slowpath(dentry, ret);
-+	if (unlikely(count < 0))
-+		return fast_dput_slowpath(dentry, count);
- 
- 	/*
- 	 * If we weren't the last ref, we're done.
- 	 */
--	if (ret) {
-+	if (count) {
- 		rcu_read_unlock();
- 		return true;
- 	}
-@@ -1125,7 +1210,7 @@ static inline bool fast_dput(struct dentry *dentry)
- 	 * Get the lock, then.  We've already decremented the refcount to 0,
- 	 * but we'll need to re-check the situation after getting the lock.
- 	 */
--	return fast_dput_slowpath(dentry, ret);
-+	return fast_dput_slowpath(dentry, count);
- }
- 
- static void finish_dput(struct dentry *dentry)
-@@ -1181,7 +1266,15 @@ void d_make_discardable(struct dentry *dentry)
- 	spin_lock(&dentry->d_lock);
- 	WARN_ON(!(dentry->d_flags & DCACHE_PERSISTENT));
- 	dentry->d_flags &= ~DCACHE_PERSISTENT;
--	dentry->d_lockref.count--;
++	KUNIT_EXPECT_TRUE(test, dcache_test_on_lru(dentry));
++	dcache_test_prune(sb);
++	KUNIT_EXPECT_FALSE(test, dcache_test_on_lru(dentry));
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 1);
++	KUNIT_EXPECT_FALSE(test, d_dead(dentry));
++
++	/* The last dput() puts it back on the LRU. */
++	dput(dentry);
++	KUNIT_EXPECT_TRUE(test, dcache_test_on_lru(dentry));
++	KUNIT_EXPECT_EQ(test, atomic_read(&dcache_test_dentries), 1);
++
 +	/*
-+	 * If we didn't drop the last reference there's nothing to kill. The
-+	 * last dput() will take care of it. The decrement has release
-+	 * ordering for the same reason as in fast_dput().
++	 * An unused dentry needs two passes because the first pass only
++	 * clears DCACHE_REFERENCED.
 +	 */
-+	if (atomic_long_dec_return_release(&dentry->__d_count)) {
-+		spin_unlock(&dentry->d_lock);
++	dput(dcache_test_lookup(mnt->mnt_root, "lru"));
++	dcache_test_prune(sb);
++	KUNIT_EXPECT_EQ(test, atomic_read(&dcache_test_dentries), 1);
++	dcache_test_prune(sb);
++	KUNIT_EXPECT_EQ(test, atomic_read(&dcache_test_dentries), 0);
++	KUNIT_EXPECT_NULL(test, dcache_test_lookup(mnt->mnt_root, "lru"));
++	dcache_test_reclaim_on(sb);
++}
++
++/* Test that no one can get a reference to a dead dentry. */
++static void dcache_test_dead(struct kunit *test)
++{
++	struct vfsmount *mnt = test->priv;
++	struct dentry *dir, *dentry;
++	bool moved, idle;
++	LIST_HEAD(list);
++
++	dir = dcache_test_create(test, mnt->mnt_root, "dir", S_IFDIR | 0700);
++	dentry = dcache_test_create(test, dir, "dead", S_IFREG | 0600);
++
++	/*
++	 * A dentry that is on a shrink list when it is killed is left for
++	 * the owner of the list to free. So put it on our list and have it
++	 * killed.
++	 */
++	dcache_test_reclaim_off(mnt->mnt_sb);
++	dput(dentry);
++	spin_lock(&dentry->d_lock);
++	moved = __move_to_shrink_list(dentry, &list);
++	spin_unlock(&dentry->d_lock);
++	dcache_test_reclaim_on(mnt->mnt_sb);
++	KUNIT_EXPECT_TRUE(test, moved);
++	shrink_dcache_parent(dir);
++
++	KUNIT_EXPECT_TRUE(test, d_dead(dentry));
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 0);
++	KUNIT_EXPECT_FALSE(test, dcache_test_get_rcu(dentry));
++	KUNIT_EXPECT_FALSE(test, dcache_test_get_rcu(dentry));
++	KUNIT_EXPECT_TRUE(test, d_dead(dentry));
++	spin_lock(&dentry->d_lock);
++	moved = __move_to_shrink_list(dentry, &list);
++	idle = d_idle(dentry);
++	spin_unlock(&dentry->d_lock);
++	KUNIT_EXPECT_FALSE(test, moved);
++	KUNIT_EXPECT_FALSE(test, idle);
++	/* Freezing and unfreezing must not change a dead count. */
++	KUNIT_EXPECT_EQ(test, d_lock_frozen(dentry), 0);
++	d_unlock_frozen(dentry);
++	KUNIT_EXPECT_EQ(test, atomic_long_read(&dentry->__d_count), D_COUNT_DEAD);
++	KUNIT_EXPECT_NULL(test, dcache_test_lookup(dir, "dead"));
++
++	shrink_dentry_list(&list);
++	KUNIT_EXPECT_EQ(test, d_count(dir), 1);
++	dput(dir);
++}
++
++/*
++ * Test that d_delete() only turns a dentry negative if no one else holds a
++ * reference to it.
++ */
++static void dcache_test_delete(struct kunit *test)
++{
++	struct vfsmount *mnt = test->priv;
++	struct dentry *dentry, *other;
++
++	dentry = dcache_test_create(test, mnt->mnt_root, "only", S_IFREG | 0600);
++	d_delete(dentry);
++	KUNIT_EXPECT_TRUE(test, d_really_is_negative(dentry));
++	KUNIT_EXPECT_EQ(test, atomic_read(&dcache_test_inodes), 1);
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 1);
++	/* Make sure that the count isn't left frozen. */
++	KUNIT_EXPECT_TRUE(test, dcache_test_get_rcu(dentry));
++	KUNIT_EXPECT_EQ(test, atomic_long_read(&dentry->__d_count), 2);
++	dput(dentry);
++	d_drop(dentry);
++	dput(dentry);
++
++	dentry = dcache_test_create(test, mnt->mnt_root, "busy", S_IFREG | 0600);
++	other = dget(dentry);
++	d_delete(dentry);
++	KUNIT_EXPECT_TRUE(test, d_really_is_positive(dentry));
++	KUNIT_EXPECT_TRUE(test, d_unhashed(dentry));
++	KUNIT_EXPECT_EQ(test, atomic_read(&dcache_test_inodes), 2);
++	KUNIT_EXPECT_EQ(test, atomic_long_read(&dentry->__d_count), 2);
++	dput(other);
++	dput(dentry);
++	KUNIT_EXPECT_EQ(test, atomic_read(&dcache_test_inodes), 1);
++}
++
++#define DCACHE_TEST_FREEZE_START_MS	200
++#define DCACHE_TEST_FREEZE_HOLD_MS	20
++
++struct dcache_test_thread {
++	struct dentry *dentry;
++	struct completion done;
++	bool running;
++	bool ret;
++};
++
++static int dcache_test_get_fn(void *data)
++{
++	struct dcache_test_thread *t = data;
++
++	WRITE_ONCE(t->running, true);
++	t->ret = dcache_test_get_rcu(t->dentry);
++	complete(&t->done);
++	return 0;
++}
++
++static int dcache_test_put_fn(void *data)
++{
++	struct dcache_test_thread *t = data;
++
++	WRITE_ONCE(t->running, true);
++	dput(t->dentry);
++	complete(&t->done);
++	return 0;
++}
++
++/* The thread doesn't run before it is woken up. */
++static struct task_struct *
++dcache_test_thread_create(struct dcache_test_thread *t, int (*fn)(void *),
++			  struct dentry *dentry)
++{
++	t->dentry = dentry;
++	t->running = false;
++	t->ret = false;
++	init_completion(&t->done);
++	return kthread_create(fn, t, "dcache_kunit");
++}
++
++/*
++ * Test that no one can get a reference without ->d_lock while the count is
++ * frozen and that a thread that drops a reference waits for ->d_lock.
++ */
++static void dcache_test_freeze(struct kunit *test)
++{
++	struct vfsmount *mnt = test->priv;
++	unsigned long frozen, held, cloned, waiting;
++	struct task_struct *get_task, *put_task;
++	bool dead, get_done, put_done, ran = false;
++	struct dcache_test_thread get, put;
++	long raw, raw_waiting, raw_after;
++	struct dentry *dentry;
++
++	/* The two threads have to run while this one holds a spinlock. */
++	if (num_online_cpus() < 2)
++		kunit_skip(test, "needs two CPUs");
++
++	dentry = dcache_test_create(test, mnt->mnt_root, "frozen", S_IFREG | 0600);
++	get_task = dcache_test_thread_create(&get, dcache_test_get_fn, dentry);
++	put_task = dcache_test_thread_create(&put, dcache_test_put_fn, dentry);
++	if (IS_ERR(get_task) || IS_ERR(put_task)) {
++		if (!IS_ERR(get_task))
++			kthread_stop(get_task);
++		if (!IS_ERR(put_task))
++			kthread_stop(put_task);
++		dput(dentry);
++		KUNIT_FAIL(test, "couldn't create the threads");
 +		return;
 +	}
- 	finish_dput(dentry);
- }
- EXPORT_SYMBOL(d_make_discardable);
-@@ -1826,7 +1919,7 @@ static enum d_walk_ret select_collect_umount(void *_data, struct dentry *dentry)
- {
- 	if (dentry->d_flags & DCACHE_PERSISTENT) {
- 		dentry->d_flags &= ~DCACHE_PERSISTENT;
--		dentry->d_lockref.count--;
-+		atomic_long_dec(&dentry->__d_count);
- 	}
- 	return select_collect(_data, dentry);
- }
-@@ -1942,12 +2035,12 @@ static enum d_walk_ret umount_check(void *_data, struct dentry *dentry)
- 		return D_WALK_CONTINUE;
- 
- 	WARN(1, "BUG: Dentry %p{i=%llx,n=%pd} "
--			" still in use (%d) [unmount of %s %s]\n",
-+			" still in use (%ld) [unmount of %s %s]\n",
- 		       dentry,
- 		       dentry->d_inode ?
- 		       dentry->d_inode->i_ino : (u64)0,
- 		       dentry,
--		       dentry->d_lockref.count,
-+		       atomic_long_read(&dentry->__d_count),
- 		       dentry->d_sb->s_type->name,
- 		       dentry->d_sb->s_id);
- 	return D_WALK_CONTINUE;
-@@ -2087,7 +2180,8 @@ static void __d_init(struct dentry *dentry, struct super_block *sb,
- 	smp_store_release(&dentry->__d_name.name, dname); /* ^^^ */
- 
- 	dentry->d_flags = 0;
--	lockref_init(&dentry->d_lockref);
-+	spin_lock_init(&dentry->d_lock);
-+	atomic_long_set(&dentry->__d_count, 1);
- 	seqcount_spinlock_init(&dentry->d_seq, &dentry->d_lock);
- 	dentry->d_inode = NULL;
- 	dentry->d_parent = dentry;
-diff --git a/include/linux/dcache.h b/include/linux/dcache.h
-index a6ba64dbb79a..8c2f2db25659 100644
---- a/include/linux/dcache.h
-+++ b/include/linux/dcache.h
-@@ -12,9 +12,9 @@
- #include <linux/seqlock.h>
- #include <linux/cache.h>
- #include <linux/rcupdate.h>
--#include <linux/lockref.h>
- #include <linux/stringhash.h>
- #include <linux/wait.h>
-+#include <linux/vfsdebug.h>
- 
- struct path;
- struct file;
-@@ -71,10 +71,14 @@ extern const struct qstr dotdot_name;
-  * large memory footprint increase).
-  */
- #ifdef CONFIG_64BIT
--# define DNAME_INLINE_WORDS 6 /* 192 bytes */
-+# ifdef CONFIG_SMP
-+#  define DNAME_INLINE_WORDS 5 /* 192 bytes */
-+# else
-+#  define DNAME_INLINE_WORDS 6 /* 192 bytes */
-+# endif
- #else
- # ifdef CONFIG_SMP
--#  define DNAME_INLINE_WORDS 10 /* 128 bytes */
-+#  define DNAME_INLINE_WORDS 11 /* 128 bytes */
- # else
- #  define DNAME_INLINE_WORDS 12 /* 128 bytes */
- # endif
-@@ -87,7 +91,6 @@ union shortname_store {
- 	unsigned long words[DNAME_INLINE_WORDS];
- };
- 
--#define d_lock	d_lockref.lock
- #define d_iname d_shortname.string
- struct completion_list;
- 
-@@ -104,26 +107,21 @@ struct dentry {
- 	struct inode *d_inode;		/* Where the name belongs to - NULL is
- 					 * negative */
- 	union shortname_store d_shortname;
--	/* --- cacheline 1 boundary (64 bytes) was 40 bytes ago --- */
-+	/* --- cacheline 1 boundary (64 bytes) was 32 bytes ago --- */
- 
- 	/* Ref lookup also touches following */
- 	const struct dentry_operations *d_op;
- 	struct super_block *d_sb;	/* The root of the dentry tree */
- 	void *d_fsdata;			/* fs-specific data */
--	/* --- cacheline 2 boundary (128 bytes) --- */
--	struct lockref d_lockref;	/* per-dentry lock and refcount
--					 * keep separate from RCU lookup area if
--					 * possible!
--					 */
--
--	/* lockdep tracking of DCACHE_PAR_LOOKUP locks */
--	struct lockdep_map		dep_map;
--	struct list_head d_lru;		/* LRU list */
--	struct hlist_node d_sib;	/* child of parent list */
--	struct hlist_head d_children;	/* our children */
- 	/*
- 	 * the following members can share memory - their uses are
- 	 * mutually exclusive.
-+	 *
-+	 * They are written when a dentry is looked up for the first time,
-+	 * when it gets or loses its inode, when another alias of that inode
-+	 * is added or removed, when a shrinker waits for the dentry to be
-+	 * killed and when the dentry is freed. That's rare enough to share
-+	 * a cacheline with fields that lookups read.
- 	 */
- 	union {
- 		/* positives: inode alias list */
-@@ -140,6 +138,19 @@ struct dentry {
- 		 */
- 		struct completion_list *waiters;
- 	};
-+	/* --- cacheline 2 boundary (128 bytes) was 8 bytes ago --- */
-+	atomic_long_t __d_count;	/* reference count, see below
-+					 * keep separate from RCU lookup area!
-+					 */
-+	spinlock_t d_lock;		/* per-dentry lock
-+					 * keep separate from RCU lookup area!
-+					 */
++	dget(dentry);
++	dget(dentry);
 +
-+	/* lockdep tracking of DCACHE_PAR_LOOKUP locks */
-+	struct lockdep_map		dep_map;
-+	struct list_head d_lru;		/* LRU list */
-+	struct hlist_node d_sib;	/* child of parent list */
-+	struct hlist_head d_children;	/* our children */
- };
- 
- /*
-@@ -309,17 +320,129 @@ extern struct dentry *d_ancestor(struct dentry *, struct dentry *);
- 
- extern struct dentry *d_lookup(const struct dentry *, const struct qstr *);
- 
++	spin_lock(&dentry->d_lock);
++	frozen = d_count_freeze(dentry);
++	raw = atomic_long_read(&dentry->__d_count);
++	held = d_count(dentry);
++	dead = d_dead(dentry);
++	/* A holder can still clone its reference. */
++	dget(dentry);
++	cloned = d_count(dentry);
++
++	/* Wake up both threads and give them time to reach ->d_lock. */
++	wake_up_process(get_task);
++	wake_up_process(put_task);
++	for (int i = 0; i < DCACHE_TEST_FREEZE_START_MS && !ran; i++) {
++		mdelay(1);
++		ran = READ_ONCE(get.running) && READ_ONCE(put.running);
++	}
++	mdelay(DCACHE_TEST_FREEZE_HOLD_MS);
++	get_done = completion_done(&get.done);
++	put_done = completion_done(&put.done);
++	waiting = d_count(dentry);
++	raw_waiting = atomic_long_read(&dentry->__d_count);
++	d_count_unfreeze(dentry);
++	spin_unlock(&dentry->d_lock);
++
++	wait_for_completion(&get.done);
++	wait_for_completion(&put.done);
++	raw_after = atomic_long_read(&dentry->__d_count);
++	dput(dentry);
++	dput(dentry);
++	dput(dentry);
++	dput(dentry);
++
++	/* If the threads didn't reach ->d_lock nothing was tested. */
++	if (!ran)
++		kunit_skip(test, "the threads didn't get to run");
++
++	KUNIT_EXPECT_EQ(test, frozen, 3);
++	KUNIT_EXPECT_LT(test, raw, 0);
++	KUNIT_EXPECT_EQ(test, held, 3);
++	KUNIT_EXPECT_FALSE(test, dead);
++	KUNIT_EXPECT_EQ(test, cloned, 4);
++	KUNIT_EXPECT_FALSE(test, get_done);
++	KUNIT_EXPECT_FALSE(test, put_done);
++	/*
++	 * The reference that is dropped may already be gone and the
++	 * reference that is waited for may already be counted.
++	 */
++	KUNIT_EXPECT_TRUE(test, waiting >= 3 && waiting <= 5);
++	KUNIT_EXPECT_LT(test, raw_waiting, 0);
++	KUNIT_EXPECT_TRUE(test, get.ret);
++	KUNIT_EXPECT_EQ(test, raw_after, 4);
++}
++
++/* Test that d_make_discardable() drops the pin of d_make_persistent(). */
++static void dcache_test_persistent(struct kunit *test)
++{
++	struct vfsmount *mnt = test->priv;
++	struct dentry *dentry;
++
++	dentry = dcache_test_create_persistent(test, mnt->mnt_root, "pinned");
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 2);
++	dput(dentry);
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 1);
++	dcache_test_prune(mnt->mnt_sb);
++	dcache_test_prune(mnt->mnt_sb);
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 1);
++	KUNIT_EXPECT_EQ(test, atomic_read(&dcache_test_dentries), 1);
++
++	dget(dentry);
++	d_make_discardable(dentry);
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 1);
++	KUNIT_EXPECT_FALSE(test, d_dead(dentry));
++	d_drop(dentry);
++	dput(dentry);
++	KUNIT_EXPECT_EQ(test, atomic_read(&dcache_test_dentries), 0);
++
++	/* Without another reference the dentry is killed immediately. */
++	dentry = dcache_test_create_persistent(test, mnt->mnt_root, "pinned2");
++	dput(dentry);
++	KUNIT_EXPECT_EQ(test, atomic_read(&dcache_test_dentries), 1);
++	d_make_discardable(dentry);
++	KUNIT_EXPECT_EQ(test, atomic_read(&dcache_test_dentries), 0);
++
++	/* A dentry that is still pinned at unmount is killed by the unmount. */
++	dentry = dcache_test_create_persistent(test, mnt->mnt_root, "pinned3");
++	dput(dentry);
++}
++
 +/*
-+ * The reference count of a dentry is ->__d_count. It must only be accessed
-+ * through the helpers below and by fs/dcache.c.
-+ *
-+ * 0                                              LONG_MAX
-+ * 0x0000000000000000                   0x7FFFFFFFFFFFFFFF
-+ * <-------------------- references --------------------->
-+ *
-+ * D_COUNT_FROZEN                     D_COUNT_DEAD_MIN - 1
-+ * 0x8000000000000000                   0xBFFFFFFFFFFFFFFF
-+ * <-------------------- frozen zone -------------------->
-+ *
-+ * D_COUNT_DEAD_MIN      D_COUNT_DEAD      D_COUNT_DEAD_MAX
-+ * 0xC000000000000000 0xD000000000000000 0xDFFFFFFFFFFFFFFF
-+ * <--------------------- dead zone --------------------->
-+ *
-+ * D_COUNT_DEAD_MAX + 1                                 -1
-+ * 0xE000000000000000                   0xFFFFFFFFFFFFFFFF
-+ * <----------------- imbalanced dput() ----------------->
-+ *
-+ * dget_not_dead() takes a reference with an unconditional increment and
-+ * dput() drops one with an unconditional decrement. Both only look at the
-+ * result afterwards. All values that aren't a plain number of references
-+ * are negative so the fastpaths only need to check the sign.
-+ *
-+ * A count from 0 to LONG_MAX is the number of references. A dentry without
-+ * references is idle. It sits on the LRU or is about to be put there or to
-+ * be killed.
-+ *
-+ * In the frozen zone the count is D_COUNT_FROZEN | n, see d_lock_frozen().
-+ * n is the number of references and of dget_not_dead() calls that wait for
-+ * the count to be unfrozen. A dget_not_dead() that finds the count frozen
-+ * has already incremented it and waits for ->d_lock, see (2) below. If the
-+ * count is unfrozen its increment becomes a reference. If the dentry is
-+ * marked dead its increment is gone. A dput() that finds the count frozen
-+ * takes ->d_lock before it looks at the dentry again. A frozen count would
-+ * reach the dead zone with 2^62 references. There isn't enough memory for
-+ * that many references so the count can't overflow.
-+ *
-+ * In the dead zone the dentry is dead. It is about to be freed and no one
-+ * can get a reference to it anymore. A dentry is marked dead with
-+ * D_COUNT_DEAD. A dget_not_dead() that finds the count dead has already
-+ * incremented it as well. It takes ->d_lock and puts the count back to
-+ * D_COUNT_DEAD. D_COUNT_DEAD is in the middle of the zone so it would need
-+ * 2^60 concurrent dget_not_dead() calls to move the count out of it.
-+ * Freezing a dead count doesn't change it because the sign bit is already
-+ * set.
-+ *
-+ * A count from D_COUNT_DEAD_MAX + 1 to -1 can only be seen after an
-+ * imbalanced dput(). No one holds a reference to a dead dentry so a dput()
-+ * that finds the count dead is imbalanced as well. We warn about such a
-+ * dput() and undo its decrement. A dget_not_dead() that still finds the
-+ * count in this range once it holds ->d_lock fails and we undo its
-+ * increment. These counts aren't part of the dead zone because no one has
-+ * killed the dentry. A dead dentry is unhashed and is going to be freed and
-+ * both a lookup that retries after dget_not_dead() has failed and a
-+ * shrinker that waits for the dentry to be killed rely on that.
-+ *
-+ * On 32-bit the zones are the same with 0x80000000 as LONG_MIN. A frozen
-+ * count has room for 2^30 references and there isn't enough memory for that
-+ * many either. The dead zone has room for 2^28 concurrent dget_not_dead()
-+ * calls.
-+ *
-+ * References are taken and dropped without ->d_lock even if someone else
-+ * holds it. But ->d_lock still protects the count in two ways:
-+ *
-+ * (1) A dentry can only die with ->d_lock held. So if the caller holds
-+ *     ->d_lock and the dentry isn't dead the caller can take a reference
-+ *     with dget_dlock().
-+ * (2) The count is only frozen and unfrozen with ->d_lock held and it is
-+ *     never left frozen when ->d_lock is dropped.
-+ *
-+ * A reference is taken with a relaxed increment and dput() drops it with a
-+ * release decrement. Freezing the count and marking the dentry dead both
-+ * change the count itself. So a get or a put either comes first, or it sees
-+ * the frozen or dead count, or it sees the count after it was unfrozen. In
-+ * the last case it must also see all changes that were made to the dentry
-+ * while the count was frozen. So d_count_unfreeze() is fully ordered and
-+ * the lockless readers have an smp_rmb() between their access to the count
-+ * and what they read next. For a dput() that is the smp_rmb() in
-+ * retain_dentry() and for a get that checks ->d_seq afterwards the one in
-+ * read_seqcount_retry(). The other gets hold ->i_lock, check again under
-+ * ->d_lock or take a dentry whose count is only frozen to kill it.
-+ *
-+ * The decrement of dput() has release ordering because the last dput() must
-+ * also see everything a task did to the dentry before that task dropped its
-+ * own reference, e.g., that it unhashed the dentry.
++ * Test that the count doesn't wrap with more than 2^32 references. Taking
++ * them one by one takes minutes on a debug kernel. So most of them are
++ * added to the count directly and only the last ones are taken with dget().
 + */
-+#define D_COUNT_FROZEN		LONG_MIN
-+#define D_COUNT_DEAD_MIN	(LONG_MIN / 2)
-+#define D_COUNT_DEAD		(LONG_MIN / 2 - LONG_MIN / 8)
-+#define D_COUNT_DEAD_MAX	(LONG_MIN / 4 - 1)
-+
-+static inline bool __d_count_frozen(long count)
++static void dcache_test_wrap(struct kunit *test)
 +{
-+	return count < D_COUNT_DEAD_MIN;
++	struct vfsmount *mnt = test->priv;
++	/* This is zero on 32-bit where the test is skipped. */
++	const unsigned long many = (unsigned long)U32_MAX + 1;
++	const unsigned long added = many - 16;
++	struct dentry *dentry;
++	unsigned long i;
++
++	if (BITS_PER_LONG < 64)
++		kunit_skip(test, "needs a 64-bit count");
++
++	dentry = dcache_test_create(test, mnt->mnt_root, "wrap", S_IFREG | 0600);
++	atomic_long_add(added, &dentry->__d_count);
++	for (i = added; i < many; i++)
++		dget(dentry);
++	KUNIT_EXPECT_EQ(test, d_count(dentry), many + 1);
++	KUNIT_EXPECT_FALSE(test, d_dead(dentry));
++
++	/* Make sure that the dentry is still treated as in use. */
++	d_delete(dentry);
++	KUNIT_EXPECT_TRUE(test, d_really_is_positive(dentry));
++	shrink_dcache_parent(mnt->mnt_root);
++	dcache_test_prune(mnt->mnt_sb);
++	KUNIT_EXPECT_EQ(test, d_count(dentry), many + 1);
++	KUNIT_EXPECT_EQ(test, atomic_read(&dcache_test_dentries), 1);
++
++	for (i = added; i < many; i++)
++		dput(dentry);
++	atomic_long_sub(added, &dentry->__d_count);
++	KUNIT_EXPECT_EQ(test, d_count(dentry), 1);
++	KUNIT_EXPECT_EQ(test, atomic_read(&dcache_test_dentries), 1);
++	dput(dentry);
++	KUNIT_EXPECT_EQ(test, atomic_read(&dcache_test_dentries), 0);
 +}
 +
-+static inline bool __d_count_dead(long count)
++#define DCACHE_TEST_NAMES	4
++#define DCACHE_TEST_THREADS	8
++#define DCACHE_TEST_STRESS_MS	5000
++
++struct dcache_test_stress {
++	struct vfsmount *mnt;
++	struct dentry *dir;
++	atomic_t stop;
++	atomic_t started;
++	unsigned long ops[DCACHE_TEST_THREADS];
++	struct completion done[DCACHE_TEST_THREADS];
++	int nr;
++};
++
++static const char * const dcache_test_names[DCACHE_TEST_NAMES] = {
++	"a", "b", "c", "a-name-that-does-not-fit-into-the-dentry-itself",
++};
++
++/*
++ * Create or delete a name. Take the inode lock of the directory like the
++ * vfs does for a create or an unlink.
++ */
++static void dcache_test_stress_toggle(struct dcache_test_stress *s, const char *name)
 +{
-+	return count >= D_COUNT_DEAD_MIN && count <= D_COUNT_DEAD_MAX;
++	struct inode *dir = d_inode(s->dir);
++	struct dentry *dentry;
++	struct inode *inode;
++
++	inode_lock(dir);
++	dentry = dcache_test_lookup(s->dir, name);
++	if (dentry && d_really_is_positive(dentry)) {
++		d_delete(dentry);
++	} else {
++		if (!dentry)
++			dentry = d_alloc_name(s->dir, name);
++		inode = dentry ? dcache_test_alloc_inode(s->dir->d_sb, S_IFREG | 0600) : NULL;
++		if (inode) {
++			if (d_unhashed(dentry))
++				d_add(dentry, inode);
++			else
++				d_instantiate(dentry, inode);
++		}
++	}
++	inode_unlock(dir);
++	dput(dentry);
 +}
 +
- /**
-  * d_count - number of references to a dentry
-  * @dentry: dentry to look at
-  *
-+ * Note that the count changes without ->d_lock. The caller can only rely on
-+ * the count not dropping below the number of references the caller holds.
-+ * Use d_lock_frozen() to make sure that no one gets a new reference
-+ * without ->d_lock.
-+ *
-  * Return: the number of references to @dentry, zero if it is dead.
-  */
- static inline unsigned long d_count(const struct dentry *dentry)
- {
--	int count = dentry->d_lockref.count;
-+	long count = atomic_long_read(&dentry->__d_count);
- 
--	return count > 0 ? count : 0;
-+	if (likely(count >= 0))
-+		return count;
-+	if (__d_count_frozen(count))
-+		return count & ~D_COUNT_FROZEN;
++static int dcache_test_stress_fn(void *data)
++{
++	struct dcache_test_stress *s = data;
++	int me = atomic_inc_return(&s->started) - 1;
++	struct rnd_state rnd;
++	unsigned long ops = 0;
++
++	prandom_seed_state(&rnd, 0x9e3779b97f4a7c15ULL * (me + 1));
++	while (!atomic_read(&s->stop)) {
++		const char *name = dcache_test_names[prandom_u32_state(&rnd) % DCACHE_TEST_NAMES];
++		struct dentry *dentry, *parent;
++		struct inode *inode;
++
++		switch (prandom_u32_state(&rnd) % 12) {
++		case 0 ... 3:
++			/* Ref walk. */
++			dentry = dcache_test_lookup(s->dir, name);
++			dput(dentry);
++			break;
++		case 4 ... 6:
++			/* Do what RCU walk does without the ->d_seq check. */
++			dentry = NULL;
++			scoped_guard(rcu) {
++				struct qstr q = QSTR(name);
++				unsigned int seq;
++
++				q.hash = full_name_hash(s->dir, q.name, q.len);
++				dentry = __d_lookup_rcu(s->dir, &q, &seq);
++				if (dentry && !dget_not_dead(dentry))
++					dentry = NULL;
++			}
++			if (dentry) {
++				parent = dget_parent(dentry);
++				dput(parent);
++			}
++			dput(dentry);
++			break;
++		case 7:
++			dcache_test_stress_toggle(s, name);
++			break;
++		case 8:
++			/* Find the dentry through its inode. */
++			dentry = dcache_test_lookup(s->dir, name);
++			inode = dentry ? d_inode_rcu(dentry) : NULL;
++			if (inode && igrab(inode)) {
++				dput(d_find_any_alias(inode));
++				d_prune_aliases(inode);
++				iput(inode);
++			}
++			dput(dentry);
++			break;
++		case 9:
++			dcache_test_prune(s->mnt->mnt_sb);
++			break;
++		case 10:
++			shrink_dcache_parent(s->dir);
++			break;
++		case 11:
++			dentry = dcache_test_lookup(s->dir, name);
++			if (dentry) {
++				d_invalidate(dentry);
++				dput(dentry);
++			}
++			break;
++		}
++		if (!(++ops & 0x3ff))
++			cond_resched();
++	}
++	s->ops[me] = ops;
++	complete(&s->done[me]);
 +	return 0;
- }
- 
- /**
-@@ -334,7 +457,7 @@ static inline unsigned long d_count(const struct dentry *dentry)
-  */
- static inline bool d_dead(const struct dentry *dentry)
- {
--	return lockref_is_dead(&dentry->d_lockref);
-+	return __d_count_dead(atomic_long_read(&dentry->__d_count));
- }
- 
- /*
-@@ -345,14 +468,29 @@ static inline bool d_dead(const struct dentry *dentry)
-  */
- static inline unsigned long d_count_freeze(struct dentry *dentry)
- {
--	/* ->d_lock is all we need with a lockref. */
- 	lockdep_assert_held(&dentry->d_lock);
--	return d_count(dentry);
-+	/*
-+	 * This has to read and change the count in one atomic operation so
-+	 * that a get or a put either comes first and we see it or it sees
-+	 * the frozen count.
-+	 */
-+	return atomic_long_fetch_or(D_COUNT_FROZEN, &dentry->__d_count);
- }
- 
- static inline void d_count_unfreeze(struct dentry *dentry)
- {
-+	long count;
++}
 +
- 	lockdep_assert_held(&dentry->d_lock);
-+	/*
-+	 * This has to be ordered like an unlock. A get or a put that sees
-+	 * the unfrozen count must also see all changes that were made to
-+	 * the dentry while the count was frozen. Pairs with the smp_rmb()
-+	 * in retain_dentry() and in read_seqcount_retry().
-+	 */
-+	count = atomic_long_fetch_andnot(D_COUNT_FROZEN, &dentry->__d_count);
-+	/* An imbalanced dput() unfreezes a count that is frozen at zero. */
-+	VFS_WARN_ON_ONCE(!__d_count_frozen(count));
- }
- 
- /**
-@@ -365,11 +503,18 @@ static inline void d_count_unfreeze(struct dentry *dentry)
-  * holds the only reference to it. Others change the dentry first and then
-  * need everyone who isn't counted to see the change.
-  *
-+ * Holding ->d_lock isn't enough for that because references are taken and
-+ * dropped without it.
-+ *
-  * Until d_unlock_frozen() is called no one can get a new reference to
-  * @dentry without ->d_lock and a task that drops a reference has to take
-  * ->d_lock before it looks at @dentry again. A task that already holds a
-  * reference can still clone it with dget().
-  *
-+ * Note that dget_not_dead() still increments a frozen count before it waits
-+ * for ->d_lock. So d_count() may be higher than what this function
-+ * returned. Such an increment isn't a reference yet.
-+ *
-  * Don't call this for a dentry that is freed without an RCU delay.
-  *
-  * Return: the number of references to @dentry, zero if it is dead.
-@@ -377,8 +522,15 @@ static inline void d_count_unfreeze(struct dentry *dentry)
- static inline unsigned long d_lock_frozen(struct dentry *dentry)
- 	__acquires(&dentry->d_lock)
- {
-+	long count;
++/*
++ * Let a few threads look up, create, delete, invalidate and shrink the same
++ * names for a while. The test relies on KASAN and on the checks at unmount
++ * to catch bugs.
++ */
++static void dcache_test_stress(struct kunit *test)
++{
++	struct vfsmount *mnt = test->priv;
++	struct dcache_test_stress *s;
++	unsigned long total = 0;
++	int i;
 +
- 	spin_lock(&dentry->d_lock);
--	return d_count_freeze(dentry);
-+	VFS_WARN_ON_ONCE(dentry->d_flags & DCACHE_NORCU);
-+	count = d_count_freeze(dentry);
-+	/* Nobody may have left the count frozen. */
-+	VFS_WARN_ON_ONCE(__d_count_frozen(count));
-+	/* Freezing a dead count doesn't change it. */
-+	return count > 0 ? count : 0;
- }
- 
- /**
-@@ -388,7 +540,9 @@ static inline unsigned long d_lock_frozen(struct dentry *dentry)
- static inline void d_unlock_frozen(struct dentry *dentry)
- 	__releases(&dentry->d_lock)
- {
--	d_count_unfreeze(dentry);
-+	/* A dead count has the sign bit set as well and has to keep it. */
-+	if (likely(!d_dead(dentry)))
-+		d_count_unfreeze(dentry);
- 	spin_unlock(&dentry->d_lock);
- }
- 
-@@ -417,10 +571,13 @@ extern char *dentry_path(const struct dentry *, char *, int);
-  * caller's resonsibility.  There are many conditions sufficient to guarantee
-  * that; e.g. anything with non-negative refcount is alive, so's anything
-  * hashed, anything positive, anyone's parent, etc.
-+ *
-+ * Note that the dentry may not have any references.  ->d_lock is needed
-+ * because without it such a dentry could die under the caller.
-  */
- static inline struct dentry *dget_dlock(struct dentry *dentry)
- {
--	dentry->d_lockref.count++;
-+	atomic_long_inc(&dentry->__d_count);
- 	return dentry;
- }
- 
-@@ -436,20 +593,16 @@ static inline struct dentry *dget_dlock(struct dentry *dentry)
-  * with memory pressure.  In other words, that primitive is
-  * used to clone an existing reference; using it on something with
-  * zero refcount is a bug.
-- *
-- * NOTE: it will spin if @dentry->d_lock is held.  From the deadlock
-- * avoidance point of view it is equivalent to spin_lock()/increment
-- * refcount/spin_unlock(), so calling it under @dentry->d_lock is
-- * always a bug; so's calling it under ->d_lock on any of its descendents.
-- *
-  */
- static inline struct dentry *dget(struct dentry *dentry)
- {
- 	if (dentry)
--		lockref_get(&dentry->d_lockref);
-+		atomic_long_inc(&dentry->__d_count);
- 	return dentry;
- }
- 
-+bool dget_not_dead_slowpath(struct dentry *dentry);
++	s = kunit_kzalloc(test, sizeof(*s), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, s);
++	s->mnt = mnt;
++	s->dir = dcache_test_create(test, mnt->mnt_root, "stress", S_IFDIR | 0700);
++	for (i = 0; i < DCACHE_TEST_THREADS; i++) {
++		struct task_struct *task;
 +
- /**
-  * dget_not_dead - get a reference to a dentry unless it is dead
-  * @dentry: dentry to get a reference to
-@@ -459,29 +612,48 @@ static inline struct dentry *dget(struct dentry *dentry)
-  * under rcu_read_lock(). Such a dentry may not have any references and it
-  * may be killed concurrently.
-  *
-+ * This takes ->d_lock if the count of @dentry is frozen or dead so it must
-+ * not be called with ->d_lock of @dentry held. Use dget_dlock() in that
-+ * case. A dentry is unhashed under the same ->d_lock under which it is
-+ * marked dead. So if this fails @dentry has already been unhashed and a
-+ * caller that retries the lookup won't find it again.
-+ *
-  * Return: true if a reference was taken, false if @dentry is dead.
-  */
- static inline bool dget_not_dead(struct dentry *dentry)
- {
--	return lockref_get_not_dead(&dentry->d_lockref);
-+	/*
-+	 * Unconditionally increment the count. A frozen or dead count stays
-+	 * frozen or dead when it is incremented and the slowpath checks
-+	 * whether the increment is a reference.
-+	 *
-+	 * The increment is relaxed. A caller that checks ->d_seq afterwards
-+	 * has the smp_rmb() in read_seqcount_retry() in between, see the
-+	 * comment for ->__d_count.
-+	 */
-+	if (likely(!atomic_long_add_negative_relaxed(1, &dentry->__d_count)))
-+		return true;
-+	return dget_not_dead_slowpath(dentry);
- }
- 
- /* dentry->d_inode->i_lock must be held by caller */
- static inline bool dget_alias_ilocked(struct dentry *dentry)
- {
-+	long count;
++		init_completion(&s->done[i]);
++		task = kthread_run(dcache_test_stress_fn, s, "dcache_kunit/%d", i);
++		if (IS_ERR(task))
++			break;
++		s->nr++;
++	}
++	/* Stop all threads that were started before the test may fail. */
++	if (s->nr == DCACHE_TEST_THREADS)
++		msleep(DCACHE_TEST_STRESS_MS);
++	atomic_set(&s->stop, 1);
++	for (i = 0; i < s->nr; i++) {
++		wait_for_completion(&s->done[i]);
++		total += s->ops[i];
++	}
++	kunit_info(test, "%lu operations\n", total);
++	KUNIT_EXPECT_EQ(test, s->nr, DCACHE_TEST_THREADS);
++	KUNIT_EXPECT_GT(test, total, 0);
++	KUNIT_EXPECT_GT(test, d_count(s->dir), 0);
++	dput(s->dir);
++}
 +
- 	// ->i_lock keeps an alias from being killed but it may not have any
- 	// references.
- 	if (likely(!(READ_ONCE(dentry->d_flags) & DCACHE_NORCU)))
- 		return dget_not_dead(dentry);
--	// NORCU dentries with zero refcount MUST NOT be grabbed
--	spin_lock(&dentry->d_lock);
--	if (d_count(dentry)) {
--		dget_dlock(dentry);
--		spin_unlock(&dentry->d_lock);
--		return true;
--	}
--	spin_unlock(&dentry->d_lock);
--	return false;
-+	// NORCU dentries with zero refcount MUST NOT be grabbed, not even
-+	// with ->d_lock held.  The task that dropped the last reference is
-+	// about to take ->d_lock and the dentry mustn't be freed under it.
-+	count = atomic_long_read(&dentry->__d_count);
-+	do {
-+		if (count <= 0)
-+			return false;
-+	} while (!atomic_long_try_cmpxchg(&dentry->__d_count, &count, count + 1));
-+	return true;
- }
- 
- extern struct dentry *dget_parent(struct dentry *dentry);
++static struct kunit_case dcache_test_cases[] = {
++	KUNIT_CASE(dcache_test_count),
++	KUNIT_CASE(dcache_test_children),
++	KUNIT_CASE(dcache_test_lru),
++	KUNIT_CASE(dcache_test_dead),
++	KUNIT_CASE(dcache_test_delete),
++	KUNIT_CASE(dcache_test_freeze),
++	KUNIT_CASE(dcache_test_persistent),
++	KUNIT_CASE_SLOW(dcache_test_stress),
++	KUNIT_CASE(dcache_test_wrap),
++	{}
++};
++
++static struct kunit_suite dcache_test_suite = {
++	.name		= "dcache",
++	.init		= dcache_test_init,
++	.exit		= dcache_test_exit,
++	.test_cases	= dcache_test_cases,
++};
++
++kunit_test_suite(dcache_test_suite);
 
 -- 
 2.53.0
