@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875280;
-	b=OScrVUm7ngANg1pmAK/bdS//ud2hrpZaAqbFjU48ZA9Al79FXQfLD3f+QMKWJxbmsNAj
-	 EGi+xeCJX5g9toEhxQKPnffjLIyVvmUpAuOG8RX5Rgn9hZQeuwUOYD1pwghn/V+L11/Xz
-	 mvBEW30d6iJJpBgiBmIUq65NcCS+WAfb7dcZAxHZU7BKY4tuwfCKMJyLAX//TffaAfL3n
-	 KBwSSkdAxM2cSrde68b6r94CTdVaDW7ySIqLzRiYWBScwMCfB2T88A0LIyShHbBU4irsA
-	 2270oKh9li3K2fg00r7CAlev878oGeOPlQTN/aw9zAsiOMGdK6vu9qygjnzsacq/afQ==
+	t=1797875287;
+	b=2nhvWi/Y0vOIVClyfVKza7Ics7vtsyZKDHWPjRsoGxyuEcNFlyThreYgLI4OmLHZM91m
+	 igoORQE6e7KEQQruavBNkrG+wvpPjRGKO+vhOi95WFD5Kp+K3HhgWNRQIPttHGs25xgnN
+	 QePyscyqNqCB7V3XDC00Uo5wFuzEiEss3f3r5ywBm7EgFte8h6jdPYB6C2qR7A/3sOY3O
+	 KsAGzzg9RJ36Qmi3EYNmT1Gqwv3SAkDhmIo6aLl/i7gWflGgYCKweyujk92p+2qo8Ns1P
+	 6fsfpt6HAl7EnxV3254VrxIZiLOKFc/cL3aiOSU7XwMLWpAgBQlGjldnz0CILhVP/gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875287;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=5m7thevAesOpNB+x0gDlbXUjEN1X9+/oBIBsHUkHCeE=;
-	b=HFPcnV0S/zqvLf7gcopl8V4HNyHbg/6FtBT8k23P2Yz46XuTuriT9z6nDLBaeRqAmNVx
-	 0pVt+loVeWNnM+zn3olUJUkw5EbNsr1Zi61yXYoBXmHlo42P/rR/UvPrg4DEafw49WTUX
-	 mt8XgVxI+Dc7ptQxrfAehATSGUc7mhPXqaGqoqToAHi1IssOirg3ukBENZLwA64ohZSaC
-	 A8yPQoI3c6JH5WC46NbhdLHGgF6lieg2YwOnKBLVCsaZzapX4ru6jElEY5NBWN63jv4kQ
-	 8bk7K03iKFUCiYY4jPjD9eGsId3APTTSW7qO67cPpiHjWA+Yp5sUefgAmu0/JGST5wA==
+	bh=2WPQVUYZvUdIxaKgiNTH7bti6DRxAsvvFMcWeztADhI=;
+	b=GGoZNW1Qp8jJx7XIIrdiUMLHlCmJrEJtdbl1QkGKYXqhX+c4rKnKdKqJoSnrgElKO6XW
+	 ohgIpIykAlYmRfMCVT6EYcRYKa2aB4ZhTta617IrornyLmHB0x6LRBol8txkznTFUftO8
+	 iPCltaB8vc8Ix6ybnnDJWtiu3mvViQYI7AyVPUE3ldllS91oTP56gWYW0i4TWjgd1FD4f
+	 bIX4yQYaOvRW5NE99TjbsKNhLC2BacDZvO+lGKYIG7v1A2q20HnKNBVrq3Th68HgG3+Gf
+	 cFEdqxJEK7f0cA1X/jZRe7Z0aA9IjxdPEnR3fwdzlN7tgDXgXLZPrF0OPi4yxQMveTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjAzkp8C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVIRzPlZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84DB1606AF2B;
-	Mon, 21 Dec 2026 17:48:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A9756073535;
+	Mon, 21 Dec 2026 17:48:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjAzkp8C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56F031F000DC;
-	Mon, 21 Dec 2026 17:47:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVIRzPlZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E82C71F000D9;
+	Mon, 21 Dec 2026 17:48:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875280;
-	bh=5m7thevAesOpNB+x0gDlbXUjEN1X9+/oBIBsHUkHCeE=;
+	s=k20260515; t=1797875287;
+	bh=2WPQVUYZvUdIxaKgiNTH7bti6DRxAsvvFMcWeztADhI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gjAzkp8CN3SHIhu8OReWPiwiK1v6UOGm2k++GElttncucA6GfIks23oIhbFwrMTTu
-	 GpBl48bKe29iubrDH9nfz6akT9feyNncrsdFXo1mmbtAnd8s0R3K1YnbhA2Hsz3fLu
-	 SO2LAHoQSNJzL0sMWLdxKexjTGhS1uKJFPy8S70A2FrovNPUzj1Arb0l2QDcii9Scm
-	 XFPeEyGKu5ahW2uMTaa428DUCq40MYHIx67EQv7Cm5Kr4on0wjC+s7O0p7mh81t4no
-	 SbdYEX0RIoIyliuhrHEAD9OwkCIimydrwrbM/XMUL0sQoCw0tkppqtXlUTuRGkW+WS
-	 mx55WazUs6/Lg==
+	b=GVIRzPlZqImHNJXfkIYI593+dfUExFqlqdB41mn+2CjzoeFOfhFRTLfztuaGiA7cJ
+	 F2SIJdYbEMG1EvEm0EDzp5gT54wjlfiNSrTPT8/GGjBpvJ6k+ML+gff16I9fUzY1RU
+	 x6zPQrd3b3TLlLsQVE0njQlNlqjDD/eWCb20eT149pCSBqmdMwgWmotFGO1ODa/Db0
+	 hVkqjEJD8gVmQFYbHTso9At3nE1C4m+PdQx4LjxlcrUcAkn16tXPsW19vgGe0S45PQ
+	 9lUF3No65OFn4q8GX1GVwSigIwJrl86xqaYHL7JbcZvAelKcd1GXjX6N6GYs1g2ZtS
+	 TZc4JV6BF8zVA==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -52,10 +52,11 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
 	david@fromorbit.com,
-	"Darrick J. Wong" <djwong@kernel.org>
-Subject: [PATCH v23 21/27] xfs: initialize fs-verity on file open
-Date: Mon, 21 Dec 2026 18:46:39 +0100
-Message-ID: <20261221174645.47242-22-aalbersh@kernel.org>
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Andrey Albershteyn <aalbersh@redhat.com>
+Subject: [PATCH v23 23/27] xfs: advertise fs-verity being available on filesystem
+Date: Mon, 21 Dec 2026 18:46:41 +0100
+Message-ID: <20261221174645.47242-24-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261221174645.47242-1-aalbersh@kernel.org>
 References: <20261221174645.47242-1-aalbersh@kernel.org>
@@ -70,38 +71,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fs-verity will read and attach metadata (not the tree itself) from
-a disk for those inodes which already have fs-verity enabled.
+From: "Darrick J. Wong" <djwong@kernel.org>
+
+Advertise that this filesystem supports fsverity.
 
 Signed-off-by: Darrick J. Wong <djwong@kernel.org>
+Reviewed-by: Andrey Albershteyn <aalbersh@redhat.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
 ---
- fs/xfs/xfs_file.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ fs/xfs/libxfs/xfs_fs.h | 1 +
+ fs/xfs/libxfs/xfs_sb.c | 2 ++
+ 2 files changed, 3 insertions(+)
 
-diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-index fe2ac58b6f54..f5869b719736 100644
---- a/fs/xfs/xfs_file.c
-+++ b/fs/xfs/xfs_file.c
-@@ -1849,11 +1849,18 @@ xfs_file_open(
- 	struct inode	*inode,
- 	struct file	*file)
- {
-+	int		error;
-+
- 	if (xfs_is_shutdown(XFS_M(inode->i_sb)))
- 		return -EIO;
- 	file->f_mode |= FMODE_NOWAIT | FMODE_CAN_ODIRECT;
- 	if (xfs_get_atomic_write_min(XFS_I(inode)) > 0)
- 		file->f_mode |= FMODE_CAN_ATOMIC_WRITE;
-+
-+	error = fsverity_file_open(inode, file);
-+	if (error)
-+		return error;
-+
- 	return generic_file_open(inode, file);
- }
+diff --git a/fs/xfs/libxfs/xfs_fs.h b/fs/xfs/libxfs/xfs_fs.h
+index 185f09f327c0..c80133784419 100644
+--- a/fs/xfs/libxfs/xfs_fs.h
++++ b/fs/xfs/libxfs/xfs_fs.h
+@@ -250,6 +250,7 @@ typedef struct xfs_fsop_resblks {
+ #define XFS_FSOP_GEOM_FLAGS_PARENT	(1 << 25) /* linux parent pointers */
+ #define XFS_FSOP_GEOM_FLAGS_METADIR	(1 << 26) /* metadata directories */
+ #define XFS_FSOP_GEOM_FLAGS_ZONED	(1 << 27) /* zoned rt device */
++#define XFS_FSOP_GEOM_FLAGS_VERITY	(1 << 28) /* fs-verity */
+ 
+ /*
+  * Minimum and maximum sizes need for growth checks.
+diff --git a/fs/xfs/libxfs/xfs_sb.c b/fs/xfs/libxfs/xfs_sb.c
+index 7629fc3f499f..3323b8dcc793 100644
+--- a/fs/xfs/libxfs/xfs_sb.c
++++ b/fs/xfs/libxfs/xfs_sb.c
+@@ -1546,6 +1546,8 @@ xfs_fs_geometry(
+ 		geo->flags |= XFS_FSOP_GEOM_FLAGS_METADIR;
+ 	if (xfs_has_zoned(mp))
+ 		geo->flags |= XFS_FSOP_GEOM_FLAGS_ZONED;
++	if (xfs_has_verity(mp))
++		geo->flags |= XFS_FSOP_GEOM_FLAGS_VERITY;
+ 	geo->rtsectsize = sbp->sb_blocksize;
+ 	geo->dirblocksize = xfs_dir2_dirblock_bytes(sbp);
  
 -- 
 2.54.0
