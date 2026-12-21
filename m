@@ -1,79 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797876462;
-	b=MU06TDTExHkDSrRQWBeoKpfMDiYIxcJ29WenImBHPDy1YitmIWuX8xowdeNDnD+IZjVK
-	 RCX3UHPfRZDBMB5gnKDVr9pk9LqivMcPqghyEMxjLz8uEd7pIDFDl056F29Ejg9bRFam8
-	 5tzNUCytmPLFQHfNG5pF8+k3Z1sYtVyAJ5zBHvJctYSxBSpN5PuZv2X4naNWEcK6IVZVH
-	 uPJiKUk5qXpALwRYmO8u3Cqf1sGDaH5mbPmKxk75qJKauzzenLWU04viKAffBbsbLWHmT
-	 f6+LmeLaDNcfyEHTiUigOwW8R1bZQed8IbIHRYpLUJauduxvfTpF4U8ka8EdTcebWcQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797876462;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=x7sBYaZvv8qFh9Uiph9mILM/Nwrv7dJvER85x06FHks=;
-	b=WO2sLY8IRi7Kq/0mmTXMt/BcTm6r+IBr82z33k56vyGiVN5eqkvF1n+mA6OErRJHg3ER
-	 UWFlpkO4U01kHaH+udeCHhdIcsZbC2u3P9rjC8vHjGf2R6j0QwJ0Skwj7QbpQdMnfdbby
-	 QBOGesqMZ9VyxgegkEEZTvdtXMeGbNTMctwGVcLat5s/1GQHcir2FLzy4HWqFf9oa+uvU
-	 61BV2CdEQ/FZxi1c2/7sO7qtGJezzBimlY/d7mAeVmNaikCRMircMYTx7uLUGRTW4xYea
-	 /xfV1XErK4zG/cr/q0offYUKa1oPar7Igf611kAdgnWcm2H7W2aiTAWljZ5ywevedtQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgtP10fV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8565606A64E
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 18:07:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgtP10fV
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797876462;
-	b=E1r4oeaye4iwi2CVCTSGoHBTvvRtIzA6IT4E5O0XH4TYw0dJW71rpG+bHa1YrTaGvwg9
-	 d9eNQm/6reE09iwW7SVm+66VL8MgUQYgaWmBuHR0NYl3U7WzeEg9ZfHxMZrsHR8wBqInc
-	 mmw1cpmzhlxZfEy5Z3K/56zxrqK0jqxQh7sZpJQL/YmbM/NB1xsT1U0Pfo4QZgGCvQ8OS
-	 ui2UrsEz6qVQVdQE4FL5h/EEyQkw04t8dIYgEGu0Gjd8WbeIpfR3O0yHB0SVVF6E7pgSL
-	 LvQu1rP2bGGQrXP0HobahX+vHuHF7/iEEBpfAbHRWGLWQgMShJSetRydgs/JBMqB9Ww==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797876462;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=x7sBYaZvv8qFh9Uiph9mILM/Nwrv7dJvER85x06FHks=;
-	b=26566Hp+toH5PciJUMlferE5nF4lKnIxkgtTWoaCDz3B7OLD061QfKF60i1ji8qDvJPa
-	 AkyE+AwyVR6vvEaR/pFGme5530ZrfvE0qDwQusEbhLvlCHSYsdkppPqdKnAoc5q6ngbCe
-	 iGqV/eG6/X9qg51ZHr63jCBpJzsXhZAnA8C6790qzVg5sD9CWedGoPdjdeM9PGNFPYxgN
-	 H1EU9LQEkvYSr79l0N9gAHbIkoxFmLlylEnLWB+lGLkMqpo1t/clAgauiy1I6uyJFb0Ue
-	 Fb/8rZvnuBFkYCY+T6mBLZ0VsU5KHNXBvWxC8tywpuAf11bhA3WAdEQZL4VlS1h6OOw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797880771;
+	b=UZADk8S2rhwIs+J3LKnox5893ZNyAYit9oCiCfrblijJzjgSV6x33hlRnwvVT1QEg0Yb
+	 ITHAshjWMdlnxLsZchjDCovjPvrEOjz5glkTFlyhN//yLK/Y0nQjkp10k5Nqjte4F2qwS
+	 JV2pQMQPHfXPIq6c0MbtlSa5UiexQb7oRTWKfI5v/e1LUKWlTcR7kx4bNTx0CMFDpks4k
+	 YaXk4D32Q1Zum/T5D/Pl+e9OnaXr7FJ6z9DIb5ItTZObF//vyzhoVRxG4fd6xLc1wKCr2
+	 fSsXP0pRfAub5T9vPzXLJgJMEb5gkFjqaAZXCX2m5s0WTPILZvbPgc9q+ueTKWPwySg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797880771;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=t9kcnjTN2P82/9LffSnHO+YySouivuJnZjAKDyGwOqo=;
+	b=BmjHxE0w3cbUM0uN5szuAYud+3/5wtTymkrTL48ffBCKgE5b2dPylYmluIdQF397BLoT
+	 sE8byAOaLmYv80qomiR7a9ART9GXEafU5/jxztBHTv/9qv/QgcXsGZ6lPrA404A7ql7yp
+	 a9PB81i/iGpZdnQy7F6DtXavpAO5yCH28DUcdSlT+4k7VHHIq7bfSHP9meeL1m8hUwojq
+	 CWZ1reKyvjo0BU0N09Quu+1tRGgX9jwA0NRPP5CcYSsDP531UppAjeNyBF1wmpy2GLjNI
+	 1PoM2kbBUO7yxcSBvHc6cLfxo5o5DZxsO/aQbatJHAehfbeZz7v9wHzW8PeKIQa4PTA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f333r1jT;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=WL5zOKUV;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CBE141F000D9;
-	Mon, 21 Dec 2026 18:07:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797876462;
-	bh=x7sBYaZvv8qFh9Uiph9mILM/Nwrv7dJvER85x06FHks=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=mgtP10fVAF+CD4EOCGugPQJGtD9XhNG+XVgbQXJsIY9demr6yD4rF9WAZSxSkvEv9
-	 x/zXlneYMpW8hhiT31fH0OTOc5mvNStG5jX4mtUtkRRXcvLa8+02tupHVQHUt5h2H+
-	 r1bxsTlDj6fk1/h+DElApKUVnMDMHC01Jqer99qTfO4ONan0t7o+0yzIdj9O2JzGWO
-	 gaNAArbUy6a1QauD57aZ3lBGB+3QVpQbgS/JRRXBReY4RgwQWAKAyKT/8eySJpQ3qc
-	 KQVOkfdEITjaDF7xISgiR9cZQcsF8MsQVithZQOMRHtEQMMbcXJG9OU6Yd5iYtR3DS
-	 U8ET50V5lVFrw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5EC68563E5;
-	Mon, 21 Dec 2026 18:07:41 +0000 (UTC)
-From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 19:07:33 +0100
-Subject: [PATCH] mm/readahead: skip read_pages() on cache hits with no
- pending I/O
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C51606A31A
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 19:19:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48C51606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f333r1jT;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=WL5zOKUV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797880770;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=t9kcnjTN2P82/9LffSnHO+YySouivuJnZjAKDyGwOqo=;
+	b=f333r1jTLaZR3nspHrEI91mbB3RRljg2/UlTaPUVAU0doGUPT9mfxRk2vJIm8C6NKcdMfU
+	y1nUoivwJ+W2lIL+NIijVo7hhoJR0TvUTTLxeB2kTXSKfPJEN3fweAWDiP6QDAkzmeoANv
+	K08HT/SzlF3t6axlhVIR5AiKQOAa+tk=
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-647-kfXNbOHtP0SW3R1J0vAfpg-1; Mon, 21 Dec 2026 19:19:28 +0000
+X-MC-Unique: kfXNbOHtP0SW3R1J0vAfpg-1
+X-Mimecast-MFC-AGG-ID: kfXNbOHtP0SW3R1J0vAfpg_1797880768
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-95370f75f10so287663485a.3
+        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 11:19:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797880768; x=1798485568; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=t9kcnjTN2P82/9LffSnHO+YySouivuJnZjAKDyGwOqo=;
+        b=WL5zOKUVNEM/V3IsyqXR9YBlvm32oXrzICFe1YJxmCK091PTdUL0fnYTnEF+HJ/HCZ
+         cTwatlZOHV4x3dPadpvDFJQ1+qQ9jmyIWvlQvMAzG+rSLAVdsUOsIuGCDqO09ANXXaQi
+         vnPX/FKEk9DNlvedWY7UB9ODuHNEsbjoZdAYPgBiWLpAjbIvahh1z2Lqjrm08JREMPXF
+         LvZG6lQe6Fv/6DkCXjCm3lKsHPvFxyBibvcIkT5kwzHe1eXK1QdKJanjz3MOuJjjUda0
+         s8eFyY6BmoETCFcodF99sA2jqwuMaYflo6T/nm68ozB9tnYjodmUYoW6YKYVqOgKKVG2
+         Ldlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797880768; x=1798485568;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=t9kcnjTN2P82/9LffSnHO+YySouivuJnZjAKDyGwOqo=;
+        b=CZm54gGUTixwTmOlvQn9+dWsyXKM8o8B6WFAd4drDzEPyg1hdeKgdcR0nnnMByzAVO
+         VGZzx9yDV0MfaVgOq8M4Kzj8AECU4YJq/+B4BChGRKN068xZeSXhwkRghL6QkJnsKsGs
+         8IOpTio5YYLetmydL7F+D7sz6Sf54Iw6PzmbCu/83GlBlkeCTrF9+1ZBkssabpzjv3Kx
+         MDqHORrm2o5bdtE21sd457egUcsUjlHBjCdvWvKZIusMChMBi2W6HuInyEZRC0oMFcis
+         0rlwB9LKK1y8UZzo9vBtzk2vB9lRK/zTUeI7sIVbmB5e/AUoa7rTiJgIAR71cH5fu2Kp
+         5WPw==
+X-Forwarded-Encrypted: i=1; AL+hErH8xuea2405GQKtgOY/f1MnPF5M8xZk6b+juJVMZFiL7jCI3N7mbIZedWc4BS952EVdggBblfOj4VV5OGrQ@vger.kernel.org
+X-Gm-Message-State: AB4q+uFq5ottGdu8/68I3eAhWLkWTlTteSuVOkHMoN87dRP5dW+Cz5AT
+	Tk4h6g+zpzXFUvdlNs2fr7U4GpmJU+vI81mu+x2Qs+8TNeM0sRsDmlka+zrpBRzHnjmRckU6iln
+	9LCRTKkkXOrQECkMzAn9yY57rOGuoYze9rV0P36Ygsk66jpu6aUkznWpkPr6aJhpWOUM=
+X-Gm-Gg: AZFdTZcga+XsR6NYbZI4pl3c36dznCNQIQLNWU9yQU6L9sEna9BlM3IM7LMAOasAnXr
+	zfPO/btd+lO7WrOyxl3YPgYdsSp0RLNaiGiSG9xNlthaZGSiad6G4tX4lhSAl3Q5RFCAVbz1CY+
+	KODRgHawjBgGtn0aPLYd3RkHSmWfRKrumLDni/ltRisFfAcNDS9tcASz2kheGmDKBr51VHj1aHt
+	M3hVZBmFPnYhjowstGhBJqhI+JUAB8O3z5Fs5aqitSuqjKho9gMXPXBXWHAYZcfowbgHqpHo1Lb
+	5rQCdqkDbAPbTgQeXhHHdkgz6voMJ0yf5hGiu70hcMOWW3gAjhjHQ9uxU9zEKhBtTpNU1oWhdg8
+	v5Pdqq+Rb4YOHmdf2pbd7i8csgpPpPOML8lusvm8jwoPyw3va5CEFrzTxqQmPr3BZlWKeVentTd
+	M8lQniheGXIGq6
+X-Received: by 2002:a05:620a:440c:b0:94c:b08a:29ec with SMTP id af79cd13be357-951d99afd7emr1490566085a.11.1797880767726;
+        Mon, 21 Dec 2026 11:19:27 -0800 (PST)
+X-Received: by 2002:a05:620a:440c:b0:94c:b08a:29ec with SMTP id af79cd13be357-951d99afd7emr1490559485a.11.1797880767084;
+        Mon, 21 Dec 2026 11:19:27 -0800 (PST)
+Received: from luyang-thinkpadp1gen7.redhat.corp ([2607:fea8:9625:7700:a169:39fb:dc89:866])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dfbf101csm631090785a.32.2026.12.21.11.19.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 11:19:26 -0800 (PST)
+From: Luke Yang <luyang@redhat.com>
+To: Ryan Roberts <ryan.roberts@arm.com>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	David Hildenbrand <david@redhat.com>,
+	Dave Chinner <david@fromorbit.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Kalesh Singh <kaleshsingh@google.com>,
+	Zi Yan <ziy@nvidia.com>,
+	Jirka Hladky <jhladky@redhat.com>,
+	Nico Pache <npache@redhat.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: Re: [RFC PATCH v4 1/5] mm/readahead: Honour new_order in page_cache_ra_order()
+Date: Mon, 21 Dec 2026 14:19:24 -0500
+Message-ID: <20261221191924.2189682-1-luyang@redhat.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <fab67b6d-59b5-496b-a25a-5da62f2f41dd@arm.com>
+References: <fab67b6d-59b5-496b-a25a-5da62f2f41dd@arm.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -83,96 +133,39 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-perf-readahead-empty-batch-v1-1-70940599ad55@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAORqKWsC/yWNwQrDIBBEfyXsuUvV0BT6K6UHNWu1oJXVhJaQf
- 6+ml4E3DG82KMSBCtyGDZjWUMI7NZCnAazX6UkY5saghJqkUhIzsUMmPWvfAinm+kWjq/U4KjJ
- iupjraAU0QWZy4XPI748/l8W8yNZu7AujC6FhnazvVcfz6grGePzAvv8A6FtJnqEAAAA=
-X-Change-ID: 20261221-perf-readahead-empty-batch-32eb065b73c0
-To: "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
- Jan Kara <jack@suse.cz>, Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797876461; l=2655;
- i=peder.bergan@gmail.com; s=kernel-contributions;
- h=from:subject:message-id;
- bh=2C20SLVKKqpTXsA/1TJoEfQF1GIOuV4NtUIP8VsEnS8=;
- b=VQJBAT21Wj5mqQlvu32vOkBj9JFOf9Di4Y629qwM36Ye9FwoFnMjEh1Qm1957lvnLATSmkQ7N
- H45km5lDN5mCHU5eqW9+hMDyKIHMNagiK6AoCgNQ5pm+EnROlxdUjYR
-X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
- pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
-X-Endpoint-Received: by B4 Relay for
- peder.bergan@gmail.com/kernel-contributions with auth_id=1395
-X-Original-From: Peder Bergan <peder.bergan@gmail.com>
-Reply-To: peder.bergan@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Peder Bergan <peder.bergan@gmail.com>
+On 05/05/2025 14:00, Ryan Roberts wrote:
+> On 05/05/2025 11:09, Anshuman Khandual wrote:
+>> I guess performance wise this will be worse than earlier ?
+>
+> Maybe, maybe not. If higer order always gave better performance then we
+> would always surely use the highest order? Order-0 is a bit easier to
+> allocate than order-2. So if the file actually isn't being accessed
+> sequentially, allocating order-0 for the cold cache case might actually
+> be better over all?
 
-On a cache hit, page_cache_ra_unbounded() calls read_pages() to
-submit any folios accumulated before the hit. For a run of cached
-pages, only the first hit can have anything to submit.
+Testing the pread_t100k and unmap_rt128k libmicro benchmarks reveals a
+regression of 10-37% on x86_64, across five host types. Both tests
+re-access the same region (under 128KB) and never reach a readahead
+marker, so the page cache stays in order-0 folios.
 
-read_pages() already returns early for an empty batch, but both GCC
-and Clang kept it out of line and set up its stack frame before
-checking the count. Check readahead_count() at the cache hit too.
-This avoids 32 empty calls in the loop for a fully cached 128 KiB
-request with 4 KiB folios.
+pread_t100k, 1 thread, usecs/op (lower is better)
+unmap_rt128k, 1 thread, usecs/op (lower is better)
+good is the parent commit, bad is this commit
 
-I timed repeated POSIX_FADV_WILLNEED calls on a fully cached ext4
-file in x86-64 KVM guests on a Ryzen 7 9800X3D. Median reductions in
-elapsed time per call across paired boots were
+Host                    Subtest       good    bad     delta
+----------------------  ------------  ------  ------  ------
+AMD EPYC3 Milan-X       pread_t100k   1338    1840    +37.5%
+AMD EPYC5 Turin         pread_t100k   1338    1840    +37.5%
+Intel Xeon 8351N        pread_t100k   4025    4765    +18.4%
+Intel Sapphire Rapids   pread_t100k   3587    4206    +17.3%
+AMD EPYC3 Milan-X       unmap_rt128k  5411    6618    +22.3%
+Intel 2S Xeon           unmap_rt128k  9632    10622   +10.3%
 
-                         128 KiB     2 MiB
-  GCC 16.2                 16.6%     18.0%
-  Clang 23.1               11.2%     16.8%
-  Clang 23.1 ThinLTO        4.7%     11.5%
+Note that these are microbenchmarks of a very specific situation, so
+they amplify per-op overhead and likely overstate the impact on real
+workloads.
 
-With GCC the median time per 128 KiB call fell from 203 to 170 ns.
-A hit that does flush a batch now tests the count twice. In a
-follow-up test with 64-page requests, alternating cached and missing
-pages took 0.4% longer on ext4 with Clang. A cached second half took
-0.7% longer on ext2 with Clang ThinLTO.
-
-Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
----
-I used a single vCPU and 4 KiB pages on a7074f67f842. I set
-read_ahead_kb to 2048 on the RAM disk backing ext4, read an 8 MiB
-file into cache and timed advice starting at offset zero. I took
-the median of seven batches per boot after one warmup batch, with
-8000 calls per batch at 128 KiB and 727 at 2 MiB. I balanced boot
-order on each host CPU across 20 pairs per compiler and 12 for ThinLTO.
-The first two builds used frame pointers. The ThinLTO build also
-changed other settings, including ORC unwinding and preemption.
-
-Replaying MADV_WILLNEED over 47 cached LibreOffice files on an
-NVMe-backed ext4 guest disk took 67 us before and 51 us after with
-GCC.
----
- mm/readahead.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/mm/readahead.c b/mm/readahead.c
-index 6e5563290287ed..a0cf0dada3d039 100644
---- a/mm/readahead.c
-+++ b/mm/readahead.c
-@@ -279,7 +279,8 @@ void page_cache_ra_unbounded(struct readahead_control *ractl,
- 			 * have a stable reference to this page, and it's
- 			 * not worth getting one just for that.
- 			 */
--			read_pages(ractl);
-+			if (readahead_count(ractl))
-+				read_pages(ractl);
- 			ractl->_index += min_nrpages;
- 			i = ractl->_index - index;
- 			continue;
-
----
-base-commit: a7074f67f842e58e67310f62c9c6cf7f575798ec
-change-id: 20261221-perf-readahead-empty-batch-32eb065b73c0
-
-Best regards,
---  
-Peder Bergan <peder.bergan@gmail.com>
-
-
+Luke Yang
+Red Hat
