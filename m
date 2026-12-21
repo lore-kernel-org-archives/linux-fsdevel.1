@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874399;
-	b=UK9rP66viZGqHUAQ0CZ0XH7JxxFN3k+17GflCgcE7LmD880pQXxI0Qg126uEb4+x2i/W
-	 odEY8vD2w53nVKr/PGg2+IP64PJASWBvwkVueOy2Efe4axRobl2Ev4JxbtyeVUh+r+NcC
-	 t0vo4gLo+KkMXj75oYO64smXf48sXZfEFINYXkhEHV+zdAFo8u3CstD3oUTljQCbCTx/S
-	 Kx9SoXvkiCX7YALa8QEgUfdCGTBIkHEBGlGxGRVOeKKIJCHId/BwE6H6B4oMRw9+QU5fN
-	 V1ouMdqooW7Vb2lo/QylLN/ZTZF1OfoSV0cRdRi0HcF3bnid0aT/7WeznzBjvFEjQ5w==
+	t=1797874435;
+	b=T5qToiDShOifmShbxhOt66eUUY0pnDzfOHKKUSQQ4qtS1OFZpt5O4stynZ7AEWg1W5SB
+	 bqCiSr/P4Y+ufFn9m4+pF/XZ1rth981dngOmnRwzASIHCqg41fD2wkZkQjAw6/nC0ic92
+	 DjgegRFpBJh2jbb012qvwdYdFtOL97PdjxDeW9yedli9AfZ6rXIEOjanrjMXfWB6rrIcX
+	 RT9PRSsmH76NysMrdzcqZxg5JsSN13pe2EJAl/bsWI/9gEYELH+IXU5uWZ8r+cHH5kSmv
+	 4e/I8lm0zdn3bV5V3iIIVzcPq5f+/wnwkf83sKiINVV9Q3cAx1ovNP/nRQSUlfiNizw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874435;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7I7SM3wKohZ0mMuSLDZcpBs3vTy7EZ0ptxpwvPZQDV4=;
-	b=0P9bpcPxSOOHKY0H5zaLhCUrRH0fcH//PcJtaGTc3eNXDWiRiHmskB8M98bLAqPH/+uw
-	 KBblc79ln/+wpp+OObnLUnAt+6QzfZjLkfiBZYd49kHWijvLa9BSLOsg7Vlivjr8zWDex
-	 a/rl09VR+O76uNiZc9WIJBYfteM83OTeYCAovlbRkAsJfD9w5bnc9M9Eb5DgYxEpA5PBg
-	 HPGZJ3NS4Ut9Z12glJj95HantI3LnDyQ27X9fUYeWHdEGi9dE6eIjlDko8kKSfZ7An+sC
-	 0CNv5o58Lp+gGujZk0wAyHBj1yzw5yi/RessYo7g7CeAthcmZJ+GfD1akx2xpRMKSTQ==
+	bh=XJZtzJc3t9E4nf3opBGBSvxrcvFc6JMZQZxBk0xRHZU=;
+	b=tVNG2VYxl6s2Frq2Y1vNdCqVlZ1doe67VV1J7fPvzx/dsNJrD3a+tdpw18IEIDfRsugh
+	 eOTIYs2kWvEghkmUEJVD2vfRJpfEEgGTt46tIDRM0xCu7hX+X9h95wSEpZBFHunhdFlBP
+	 WNOfPUhtwFF7hLPixMa1xxxmSC8X/NwuOwaCdL4BYDIiJlobx7cf/3/qX2ZE6QOVCvUry
+	 Y6wKA/w5whAYfLN3pqdCfXKPcrSlxvpdP+TtqsmG1BB7YvtYDeknxrlxVxkxqCDn5lOug
+	 M0OgGz9lX55sqOTIq6/x5a8ADMzEnkL2MjVc19pLZKtHVQlskleeRZatT+ELM3UuQjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RExawEbL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdYxCcEn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25F9607B8FE;
-	Mon, 21 Dec 2026 17:33:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD4C606EB11;
+	Mon, 21 Dec 2026 17:33:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RExawEbL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDA291F000DD;
-	Mon, 21 Dec 2026 17:33:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdYxCcEn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CC8B1F000DC;
+	Mon, 21 Dec 2026 17:33:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874399;
-	bh=7I7SM3wKohZ0mMuSLDZcpBs3vTy7EZ0ptxpwvPZQDV4=;
+	s=k20260515; t=1797874435;
+	bh=XJZtzJc3t9E4nf3opBGBSvxrcvFc6JMZQZxBk0xRHZU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RExawEbLA+xm7ui7eHHkGzHSp1jxUzuxP85LlR4qBt/L6vADg1Ucg7yVNMRr4Dv2C
-	 fC9/nc+SMITXjZ38U18MpYh2Z/ckOZLnjDxN+mJnbsIuXxpya2UIZU/l2WnRHvoGoE
-	 e082u3gNeTefSBDckLP+W6Flo2GF6l/4hhSvmgVLUojoKa6/WgSf7B+881fYwUkzoT
-	 AKUsGdJsii+cY0pdmt86zusAw7KiDhrI/0ZpRipavdLVx5ZhPtIcm6+6xVW870/U2G
-	 2jxz79OFsib3JxlISf7Da7EuD+ljGPpR573QpZTDm8pbZh+yBhYmZq3+xyihYDrsqm
-	 gha4Pf7EJvTpQ==
+	b=hdYxCcEnSAEiG1dpB6ZUrCFY4G5NAbM4MO50TyiaVckmT0zWiatwyjqFyXbsgHlZP
+	 1Eh5pP2TPtK2oyVsZElBruuYalSW8sDgA4z0PbUttXA2b3Pk3+q2nOuVSITfJhhVVS
+	 +Vn3EuOWdLRB9r4ukS12wgRPh1RPh3L/ROOTZwRzHiYTPPsh4MfPe/ak/ctmcqPD2u
+	 5ZnceqhdO/8tyNjaceBP/rf7e5+2GXPqQqiK8XyQG3i5IrbAgafQhw/RzJOyPBZJgp
+	 frShatokLf5ervtUSwQXfyf7Vh7WjwBbzKbZomEJvZA1p9bcav9+ElkxBQlz7fa4aN
+	 /fUNnhUePrkPw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: NeilBrown <neil@brown.name>,
+Cc: Stian Halseth <stian@itx.no>,
 	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
 	viro@zeniv.linux.org.uk,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] VFS: fix various typos in documentation for start_creating start_removing etc
-Date: Mon, 21 Dec 2026 11:59:15 -0500
-Message-ID: <20261221171316.1184659-640-sashal@kernel.org>
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.12] fs: fix llseek() result for files with unsigned offsets
+Date: Mon, 21 Dec 2026 11:59:35 -0500
+Message-ID: <20261221171316.1184659-660-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,484 +70,297 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: NeilBrown <neil@brown.name>
+From: Stian Halseth <stian@itx.no>
 
-[ Upstream commit f8550827bf3df4c74040d5245d019908eceba4f7 ]
+[ Upstream commit 829f27a9805bd28028dc73df836e966629700adc ]
 
-Various typos fixes.
-start_creating_dentry() now documented as *creating*, not *removing* the
-entry.
-Unwanted spaces in Documentation/filesystems/porting.rst removed.
+sys_llseek() treats a negative result from vfs_llseek() as an error and
+returns it truncated to int instead of storing it in *result.  For a
+file with FOP_UNSIGNED_OFFSET a valid offset can have the top bit set,
+so the seek succeeds but userspace gets a bogus return value and an
+untouched result buffer.  ksys_lseek() has no such check and returns
+the offset as is.
 
-Signed-off-by: NeilBrown <neil@brown.name>
-Link: https://patch.msgid.link/20260904215142.1060510-2-neilb@ownmail.net
+Store the offset when the file has unsigned offsets too, still treating
+a value in the errno range as an error so a real failure from
+->llseek() is reported.
+
+On sparc64, where userspace is mapped above 2^63 and glibc's lseek()
+uses _llseek, this makes lseek() on /proc/PID/mem return the offset it
+seeked to instead of its low 32 bits.
+
+Signed-off-by: Stian Halseth <stian@itx.no>
+Link: https://patch.msgid.link/20260917151614.376867-2-stian@itx.no
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `f8550827bf3d` to the checked-out **v7.3.6** tree. Its
-filesystem API documentation says `lookup_one_positive_killable()` can
-return a negative dentry, but the implementation drops that dentry and
-returns `ERR_PTR(-ENOENT)`. It also describes the arguments to
-`start_creating_dentry()` as removal targets. Both errors appear in the
-documentation generated from this checkout. The patch applies cleanly,
-and I verified that the C source is identical after stripping comments.
-[Lookup implementation](/home/sasha/linux-cve/fs/namei.c:3272) ·
-[Creation helper](/home/sasha/linux-cve/fs/namei.c:3552) · [Filesystem
-API documentation](/home/sasha/linux-cve/Documentation/filesystems/api-
-summary.rst:56)
+# 829f27a9805bd "fs: fix llseek() result for files with unsigned
+offsets": backport review for v7.3.6
 
-### Phase 1 — Commit message
+The tree checked out here is **v7.3.6** (Makefile 7.3.6). Upstream this
+is commit 829f27a9805bd, which went into v7.4-rc1
+(`v7.4-rc1~26^2~40^2~1`).
 
-| Step | Record |
-|---|---|
-| 1.1 | **Record:** Subsystem `VFS`. Action `fix`. The subject claims
-corrections to documentation for directory creation and removal helpers.
-|
-| 1.2 | **Record:** The complete trailers are `Signed-off-by: NeilBrown
-<neil@brown.name>`, the `Link:` to the original submission, and `Signed-
-off-by: Christian Brauner (Amutable) <brauner@kernel.org>`. There are no
-reporter, tester, formal reviewer, acknowledgment, `Fixes:`, or stable
-trailers. [Original submission](https://patch.msgid.link/20260904215142.
-1060510-2-neilb@ownmail.net) |
-| 1.3 | **Record:** The body identifies the incorrect removal wording
-and unwanted spaces in the porting guide. It gives no affected version,
-runtime symptom, reproducer, or crash trace. |
-| 1.4 | **Record:** The subject understates one correction. The diff
-also fixes the documented success result of
-`lookup_one_positive_killable()`. This is an API documentation defect
-that can be verified directly against the return path. |
+## Phase 1: Commit message
 
-### Phase 2 — Diff analysis
+**1.1 Subject.** The subsystem is `fs:` (the VFS syscall layer). The
+verb is "fix". The commit claims to make `_llseek()` give the right
+result for files whose offsets are unsigned.
 
-| Step | Record |
-|---|---|
-| 2.1 | **Record:** `Documentation/filesystems/porting.rst` changes by
-+5/−5 and `fs/namei.c` by +17/−17. All 22 replacements are in prose.
-Eleven functions have edited kernel-doc comments. |
-| 2.2 | **Record:** The porting guide repairs four `mandatory` labels
-and one spelling error. `end_dirop()` gains proper parameter markup and
-corrected grammar. `lookup_one_unlocked()` and
-`lookup_one_positive_killable()` gain a spelling correction, and the
-latter’s return description changes to a positive dentry on success.
-`start_creating()` gains an access-or-create summary. `start_removing()`
-and the four `_killable` and `_noperm` variants fix “lookup in
-performed.” `start_creating_dentry()` corrects its summary, both
-parameters and locking prose. `start_removing_dentry()` corrects its
-locking prose. |
-| 2.3 | **Record:** The substantive defects concern return values and
-operation direction. The positive lookup converts a negative result to
-`-ENOENT`. The dentry-based creation helper validates the child, rejects
-a positive child with `-EEXIST`, and returns a reference to a valid
-negative child. |
-| 2.4 | **Record:** Runtime regression risk is negligible. One wording
-limitation remains. The new “access or create” summary is accurate for
-`start_creating()`, which accepts an existing name. For
-`start_creating_dentry()`, the detailed negative-child requirement is
-more precise than the new summary. |
+**1.2 Tags.**
+- Signed-off-by: Stian Halseth (the author).
+- Link: patch.msgid.link/20260917151614.376867-2-stian@itx.no.
+- Signed-off-by: Christian Brauner, the VFS maintainer.
+- There is no Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable
+  tag. The missing Fixes: and Cc: stable tags are expected for a commit
+  in this review.
 
-### Phase 3 — Git history
+**1.3 Body.**
+- `sys_llseek()` treats any negative `vfs_llseek()` result as an error.
+  It returns `(int)offset` and never writes `*result`.
+- For a file with FOP_UNSIGNED_OFFSET, a valid offset can have the top
+  bit set. The seek then succeeds, but userspace gets a bogus return
+  value and an untouched result buffer.
+- The user-visible symptom is on sparc64. User memory there is mapped
+  above 2^63, and glibc's `lseek()` is built on `_llseek`. As a result,
+  `lseek()` on `/proc/PID/mem` returns only the low 32 bits of the
+  offset.
 
-| Step | Record |
-|---|---|
-| 3.1 | **Record:** Line blame and release-tag ancestry date the lookup-
-interface and porting-guide typos to v6.16 (`5741909697a3`,
-`fa6fe07d1536`, `06c567403ae5`). The killable lookup’s parameter typo
-arrived with the helper in v6.18 (`17eb98d6b517`). The directory-
-operation comments arrived in v6.19 (`4037d966f034`, `7ab96df840e6`,
-`bd6ede8a06e8`, `ff7c4ea11a05`, `c9ba789dad15`, `f046fbb4d81d`,
-`7bb1eb45e43c`). The incorrect lookup return sentence and final
-malformed porting label arrived in v7.1 (`c025a5331412`,
-`4d94ce88c77e`). All are ancestors of this checkout. |
-| 3.2 | **Record:** There is no `Fixes:` target. Inspecting the
-originating diffs independently confirmed that `17eb98d6b517` introduced
-the negative-to-`-ENOENT` behavior and `c025a5331412` later introduced
-the contradictory return sentence. |
-| 3.3 | **Record:** Recent local history includes other namei kernel-doc
-edits and porting-guide spelling fixes. They address different passages.
-The candidate was the first patch in a larger upstream series. |
-| 3.4 | **Record:** NeilBrown is a regular contributor to this code. The
-scoped author history includes `536227b814bd`, adding
-`vfs_lookup_open()` for NFSD, as well as the original positive-lookup
-helper. The local VFS maintainer entry lists Alexander Viro and
-Christian Brauner. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:10061) |
-| 3.5 | **Record:** The candidate references no prerequisite commit and
-introduces no symbol. All documented helpers exist locally. Applying the
-patch alone confirmed its independence from the rest of the series. |
+**1.4 Hidden fix?** No. This is an explicit fix for a wrong return value
+from a syscall.
 
-### Phase 4 — Mailing-list investigation
+## Phase 2: Diff
 
-| Step | Record |
-|---|---|
-| 4.1 | **Record:** `b4 dig` matched v4 patch 1/7 by patch ID. The
-archive contains v1 through v4. On v1, Christian Brauner pointed out
-`filesysmtem` and a missed `qstr olding` typo. V2 incorporated both. V2,
-v3 and v4 have identical patch IDs. V4 was the latest matching
-submission found. [Brauner’s
-review](https://lore.kernel.org/all/20260722-bonzen-wohlmeinend-
-mitinhaber-dd3fc5948605@brauner/) · [V4 submission](https://patch.msgid.
-link/20260904215142.1060510-2-neilb@ownmail.net) |
-| 4.2 | **Record:** `b4 dig -w` identified Viro, Brauner, Jan Kara, Jeff
-Layton, Amir Goldstein, Miklos Szeredi, NeilBrown, `linux-fsdevel`, and
-`linux-kernel`. Brauner’s reply establishes actual review of this patch.
-The recipient list alone establishes who received it. |
-| 4.3 | **Record:** The commit’s link leads to the patch submission. The
-retrieved discussion documents the wording defects. It supplies no
-separate bug report, affected-user count, or runtime incident. |
-| 4.4 | **Record:** The other six v4 patches concern dcache and
-directory-locking work, including `d_splice_alias()`,
-`d_alloc_trylock()`, `d_duplicate()`, `LOOKUP_SHARED`, and lock
-tracking. None is needed to correct the existing text. [Series cover
-letter](https://lore.kernel.org/linux-
-fsdevel/20260904215142.1060510-1-neilb@ownmail.net/) |
-| 4.5 | **Record:** The targeted stable-list searches returned no
-matching discussion. I found no stable nomination or objection specific
-to this patch in the retrieved mail. Archive-wide absence remains
-unverified. |
+**2.1 Size.** One line changes in `fs/read_write.c`, inside
+`SYSCALL_DEFINE5(llseek)`. It is a single-file, surgical change.
 
-### Phase 5 — Code semantics
+**2.2 Behaviour.**
+- **Before:** the result was copied out only when `offset >= 0`.
+- **After:** it is also copied out when the file has unsigned offsets
+  and `offset < -MAX_ERRNO`.
+- Values in [-4095, -1] are still returned as errors. Behaviour for
+  files without FOP_UNSIGNED_OFFSET does not change.
 
-| Step | Record |
-|---|---|
-| 5.1 | **Record:** The eleven documented functions are `end_dirop()`,
-`lookup_one_unlocked()`, `lookup_one_positive_killable()`, and the
-`start_creating` / `start_removing` pairs in their base, `_killable`,
-`_noperm`, and `_dentry` forms. |
-| 5.2 | **Record:** Direct caller tracing found `end_dirop()` in VFS
-cleanup paths and the inline end helpers. `lookup_one_unlocked()` has
-callers in exportfs, NFSD, overlayfs, ksmbd, and the VFS positive-lookup
-wrapper. `ovl_check_whiteouts()` calls `lookup_one_positive_killable()`.
-The base create/remove helpers serve cachefiles, NFSD, and overlayfs.
-Btrfs subvolume operations call the killable pair. The noperm pair
-serves POSIX message queues and ksmbd, with XFS calling the creation
-form and NFSD the removal form. eCryptfs calls both dentry forms.
-AppArmor, cachefiles, overlayfs, and ksmbd also call the removal form. |
-| 5.3 | **Record:** The lookup helpers validate the name and consult the
-dcache before a slow lookup. The positive-only helper adds a negative-
-dentry check and `dput()`. The named directory-operation helpers use
-`start_dirop()` or `__start_dirop()` for parent locking and lookup. The
-dentry variants lock and validate the supplied child. `end_dirop()`
-unlocks and drops the reference on success. |
-| 5.4 | **Record:** A verified userspace path is `mkdirat()` →
-`filename_mkdirat()` → `vfs_mkdir()` → eCryptfs `->mkdir` →
-`ecryptfs_start_creating_dentry()` → `start_creating_dentry()`. The
-eCryptfs caller then uses the returned child for a lower-filesystem
-`vfs_mkdir()`. This confirms the creation contract. The documentation
-defect itself has no syscall trigger. [VFS dispatch](/home/sasha/linux-
-cve/fs/namei.c:5415) · [eCryptfs caller](/home/sasha/linux-
-cve/fs/ecryptfs/inode.c:506) |
-| 5.5 | **Record:** The sibling `lookup_one_positive_unlocked()` also
-drops a negative dentry, returns `-ENOENT`, and already documents a
-positive success result. The ordinary `lookup_one_unlocked()`
-legitimately documents a possible negative result. [Sibling
-implementations](/home/sasha/linux-cve/fs/namei.c:3311) |
+**2.3 Bug class.** A logic error. The syscall return path ignores the
+FOP_UNSIGNED_OFFSET contract that `vfs_setpos_cookie()`,
+`default_llseek()` and `rw_verify_area()` in this tree already honour
+(`fs/read_write.c:60`, `:376`).
 
-### Phase 6 — Applicability to this checkout
+**2.4 Quality.** The fix is obviously correct.
+- A real `->llseek()` error is always in [-MAX_ERRNO, -1], so error
+  reporting is preserved.
+- The only behaviour that changes is the case that used to return
+  garbage: either a truncated int, or 0 with `*result` never written.
+- Regression risk is essentially nil.
 
-| Step | Record |
-|---|---|
-| 6.1 | **Record:** `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Every changed passage is present with its old wording,
-including both substantive errors. |
-| 6.2 | **Record:** `git apply --check --verbose` passed. The porting-
-guide hunks matched directly. Every `fs/namei.c` hunk matched with a
-six-line offset. I also applied the upstream diff to temporary copies of
-both files from `HEAD`. No adjustment was necessary. |
-| 6.3 | **Record:** The local history contains earlier documentation
-work, notably `c025a5331412` and `38b4ee06d15a`. Inspection of the
-current text confirms that neither supplied an equivalent correction. |
+## Phase 3: Git history
 
-### Phase 7 — Subsystem and maintainers
+**3.1 Blame.** The `if (offset >= 0)` check dates from the initial git
+import (`^1da177e4c3f41`, 2005). Unsigned-offset files arrived with
+4a3956c790290 ("vfs: introduce FMODE_UNSIGNED_OFFSET…", v2.6.37-rc1).
+The bug has therefore existed since v2.6.37 and is present in this tree.
 
-| Step | Record |
-|---|---|
-| 7.1 | **Record:** **CORE** subsystem, VFS pathname lookup and
-directory operations. The affected audience is narrower: readers of the
-exported filesystem API documentation and porting guide. |
-| 7.2 | **Record:** The local `fs/` and `fs/namei.c` histories show
-active maintenance. Recent namei work includes `49b4791b48c1` on stale
-RCU-walk inodes and `e02bbfd940f5` on `atomic_open()` documentation.
-Neither intersects the corrected contracts. |
+**3.2 Fixes: tag.** There is none to follow. The functional origin is
+4a3956c790290, which is in this tree.
 
-### Phase 8 — Impact and risk
+**3.3 File history.** The commit is patch 1/2 of a series. Patch 2/2 is
+697f252a941cf ("fs: allow positional I/O on files with unsigned
+offsets") and touches different functions. Patch 1 stands alone. The
+later upstream changes 7a5783cfac71b and 1284ecd57375f are unrelated
+`default_llseek()` changes, and nothing upstream fixes this commit.
 
-| Step | Record |
-|---|---|
-| 8.1 | **Record:** Filesystem developers and maintainers who consult
-this tree’s API reference or porting guide receive the benefit. The
-filesystem API summary explicitly imports exported kernel-doc from
-`fs/namei.c`. |
-| 8.2 | **Record:** Reading or generating the documentation exposes the
-contradictions. No special configuration, privilege, timing condition,
-or filesystem operation is required to encounter the text. Reader
-frequency is unverified. |
-| 8.3 | **Record:** **LOW** severity. The demonstrated failure is
-incorrect API guidance. I found no evidence of a crash, security issue,
-data loss, or caller malfunction caused by it. |
-| 8.4 | **Record:** The benefit is modest and concrete: the published
-return and parameter descriptions agree with the implementation. Runtime
-risk is negligible. Focused rendering tests passed, and comment-stripped
-C compared byte-for-byte identical. |
+**3.4 Author.** An outside contributor who found the bug while fixing
+pldd(1) on sparc64. The patch was applied by the VFS maintainer.
 
-### Phase 9 — Stable-rule assessment
+**3.5 Dependencies.** `unsigned_offsets()` (`fs/read_write.c:39`) and
+`MAX_ERRNO` both exist in this tree. There are no prerequisites.
 
-**9.1 Record:** Evidence for backporting includes two verifiable API
-documentation errors, an affected local tree, maintainer feedback
-incorporated into the patch, successful rendering checks, and a clean
-standalone application. The limiting factors are low severity, the broad
-`_dentry` summary, and the size of the diff when printed with standard
-context. Independent runtime testing and downstream incidents remain
-unverified.
+## Phase 4: Mailing list
 
-**9.2 Record:**
+**4.1 Thread.** `b4 dig` matched v1 [PATCH 1/2], and it is the only
+revision.
+- The cover letter says the series was tested on an UltraSPARC T4:
+  `lseek()` and `pread()` on `/proc/PID/mem` above 2^63 returned the
+  correct offset and data, and the error cases on regular files and
+  pipes behaved as before.
+- A later ping says the series had run for a month as the production
+  kernel on a T4-1 (7.2.y) and a T7-1 (7.3-rc5).
+- Florian Weimer (glibc) asked whether the top 4095 offsets are
+  ambiguous with error codes. The author explained that this window
+  stays unchanged and is unreachable in practice. There was no NAK.
+- Brauner applied the series to **vfs.fixes**, the fixes branch rather
+  than the feature branch.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The substantive corrections
-match the helper bodies. Kernel-doc extraction passed with warnings
-treated as errors, and Docutils verified the four repaired labels. |
-| Fixes a real defect affecting users | PASS | The filesystem API
-reference generated from v7.3.6 advertises a return value the
-implementation rejects. The creation helper documents the opposite
-operation for its arguments. |
-| Fixes a serious operational issue | FAIL | The verified impact is
-documentation accuracy, with low severity. |
-| Small and contained | PASS | Twenty-two text lines replaced across two
-files. The local rules specify 100 lines including context. The default
-three-line-context diff has 142 hunk lines. The identical edit with one
-line of context has 79 and also passes `git apply --check`. |
-| No new feature or API | PASS | Function declarations, implementations,
-and exported interfaces are unchanged. |
-| Applies to the local tree | PASS | Both the dry run and application to
-temporary copies of the v7.3.6 files succeeded. |
+**4.2 Recipients.** The patch went to linux-fsdevel and sparclinux, and
+the VFS maintainer applied it.
 
-**9.3 Record:** The requested **documentation-fix exception** applies.
-The local stable rules exclude trivial spelling or whitespace changes
-*without user benefit*. Correcting the published success result of an
-exported helper gives this patch a benefit independent of its spelling
-fixes. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:30)
+**4.3 Bug report.** The cover letter refers to glibc BZ 34641 and gdb PR
+30525. I could not fetch the gdb PR because of bot protection.
 
-**9.4 Record:** Backport this standalone documentation correction to
-v7.3.6. Its technical justification is the accuracy of the API reference
-shipped for this tree.
+**4.4 Series.** Patch 2/2 changes the pread64/pwrite64/preadv/pwritev
+wrappers. It is independent of this patch and is not needed for this fix
+to work.
 
-### Verification
+**4.5 Stable list.** A lore search turned up no stable-list discussion.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact non-merge commit by a path-limited subject
-search on `origin/master`. Read the full message, author, and trailers
-with `git show` and `git log`. |
-| 2 | Inspected every hunk and the per-file `--numstat`. Read the local
-lookup, creation, removal, and cleanup bodies. `git diff --check`
-passed. |
-| 3 | Ran line-limited `git blame` on both files, inspected the
-originating commits, and checked ancestry against `HEAD` and the release
-boundaries. Ran path-limited recent-history, author, and helper-name
-searches. Matched the maintainer roles against local `MAINTAINERS`. |
-| 4 | Ran `b4 dig` by commit, then `-a`, `-w`, and `-m`. Read the
-13-message v4 thread and Brauner’s v1 reply. Retrieved all four
-submissions with `lei` and compared patch IDs. The direct web fetch
-failed, raw HTTP returned 403, and some `b4` requests returned 503. The
-retrieved mail establishes the review findings above. Targeted stable-
-list queries returned no hits. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-inspection to map callers and callees, trace the eCryptfs `mkdirat()`
-path, inspect overlayfs’s positive-lookup caller, and compare sibling
-helpers. |
-| 6 | Checked `git describe HEAD`, the Makefile version, the affected
-passages, and recent history for both files. Ran a verbose apply check
-and applied the diff in a temporary directory. A final diff check
-confirmed the two checkout files remained untouched. |
-| 7 | Read the VFS maintainer entry and filesystem API-summary
-directive. Examined the latest 20 `fs/` commits and recent `fs/namei.c`
-history. |
-| 8 | Generated kernel-doc for all eleven helpers before and after with
-`-Werror`. Both runs passed, and the corrected contract appeared in the
-output. Docutils recognized zero of the four old labels as bold
-`mandatory` and all four after patching. GCC’s comment-stripped C output
-was identical, 114,123 bytes on each side. |
-| 9 | Read the checkout’s stable rules, counted diff hunk lines with
-context, and checked applicability at each context width. A full kernel
-build and full Sphinx build were not run. The decision rests on the
-verified contracts, targeted documentation tests, and local
-applicability. |
+## Phase 5: Code semantics
+
+**5.1 Function.** Only `sys_llseek` (`_llseek`) changes.
+
+**5.2 Callers.** It is reached directly from syscalls:
+- 32-bit userspace, including compat on 64-bit kernels.
+- Native sparc64 (syscall 236) and ppc64 (syscall 140), where glibc uses
+  `_llseek` for `lseek`.
+
+**5.3 Callees.** `vfs_llseek()` → `->llseek()`.
+- `mem_lseek()` (`fs/proc/base.c:949`) sets `f_pos` to any value and
+  returns it.
+- `memory_lseek()` (`drivers/char/mem.c:577`) does the same but rejects
+  values in the errno range.
+
+Both return negative values on success for top-bit offsets, which is
+exactly the case the old check misread.
+
+**5.4 Reachability.** Unprivileged users can reach it. For example, gdb
+or pldd seeking in `/proc/PID/mem` on sparc64 hits it whenever the
+target address has the top bit set.
+
+**5.5 Similar patterns.** `ksys_lseek()` already returns the offset
+unchanged, so after this fix `_llseek` behaves the same way.
+
+## Phase 6: This tree
+
+**6.1** The buggy code is present, matching upstream exactly
+(`fs/read_write.c:443-447`).
+
+**6.2** `git apply --check` of the upstream patch succeeds: it applies
+cleanly.
+
+**6.3** No other fix for this bug is in this tree.
+
+## Phase 7: Subsystem
+
+The change is in the core VFS syscall path, but it only has an effect
+for FOP_UNSIGNED_OFFSET files: `/proc/PID/mem`, `/dev/mem`, sparc ADI,
+and the DRM/accel device files. The code is mature, and the bug has
+existed since 2010.
+
+## Phase 8: Impact and risk
+
+**8.1 Who is affected.** In practice, users on sparc64 (debuggers, pldd
+and other tools reading `/proc/PID/mem`). 32-bit or compat programs
+seeking to top-bit offsets in these files are affected in principle as
+well.
+
+**8.2 Trigger.** Any `_llseek` to an offset ≥ 2^63 on such a file. On
+sparc64 this is the normal case for memory mapped above the VA hole.
+
+**8.3 Severity.** LOW to MEDIUM.
+- The syscall returns the wrong value and leaves the result buffer
+  unwritten. A program that checks `lseek() == addr` fails.
+- If the low 32 bits happen to fall in the errno range, the seek is
+  reported as an error.
+- There is no crash or memory corruption.
+
+**8.4 Risk versus benefit.** The benefit is a real, user-visible syscall
+fix that was tested on hardware. The risk is very low: one line, and
+only the previously broken case changes. The ratio is favourable.
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- A real bug that has been in the tree since v2.6.37.
+- The fix is one line, obviously correct and tested on real SPARC
+  hardware.
+- It went upstream through the VFS fixes branch.
+- No dependencies, and it applies cleanly here.
+- Files without FOP_UNSIGNED_OFFSET are unaffected.
+
+**Against backporting:**
+- The practical impact is mostly on sparc64, which is a niche platform.
+- The failure is a wrong return value, not a crash or corruption.
+- Nobody nominated it for stable.
+
+**Unresolved:** I could not see what the gdb PR 30525 workaround does.
+
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS (tested on a T4 and a T7, ran in
+   production).
+2. Fixes a real bug: PASS (`lseek` on `/proc/PID/mem` returns a
+   truncated value).
+3. Important issue: borderline PASS. It is functional breakage of a
+   syscall for debuggers on sparc64, not a crash.
+4. Small and contained: PASS (one line).
+5. No new features or APIs: PASS. It makes `_llseek` agree with `lseek`
+   and the existing FOP_UNSIGNED_OFFSET contract.
+6. Applies to this tree: PASS (clean).
+
+**Exception category:** none applies.
+
+**Decision.** The fix is a minimal, essentially risk-free correction to
+a syscall that returns wrong results for a documented class of files. It
+is tested on the affected hardware and applies cleanly to 7.3.y. The
+severity is modest, but the risk is close to zero, so including it is
+reasonable.
+
+## Verification
+- [Phase 1] Read the upstream commit 829f27a9805bd: the tags are author
+  SoB, Link and Brauner SoB only. `git describe --contains` gives
+  v7.4-rc1~26^2~40^2~1.
+- [Phase 2] Read the diff: one condition changes in
+  `SYSCALL_DEFINE5(llseek)`.
+- [Phase 2] Checked `MAX_ERRNO` = 4095 in `include/linux/err.h`.
+- [Phase 3] `git blame` on lines 443-447: the check comes from
+  `^1da177e4c3f41` (2005).
+- [Phase 3] Read 4a3956c790290: it introduced unsigned offsets in
+  v2.6.37-rc1.
+- [Phase 3] Read 697f252a941cf (patch 2/2): it touches other functions,
+  so this patch is standalone.
+- [Phase 3] Searched origin/master for commits referencing 829f27a9805b
+  or 34e5caa86b12: none.
+- [Phase 3] Read 7a5783cfac71b and 1284ecd57375f: both are unrelated
+  `default_llseek()` changes.
+- [Phase 4] Ran `b4 dig -a`: v1 is the only revision.
+- [Phase 4] Read the thread mbox:
+  - The cover letter gives the T4 test results.
+  - Florian Weimer's question was answered, and there was no NAK.
+  - The ping mentions production use on a T4-1 and a T7-1.
+  - Brauner applied the series to vfs.fixes.
+- [Phase 4] lei search on lore: only the patch postings; no stable
+  discussion.
+- [Phase 5] syscall.tbl: sparc 236 and powerpc 140 map `_llseek` to
+  `sys_llseek`. Read `mem_lseek` (`fs/proc/base.c:949`) and
+  `memory_lseek` (`drivers/char/mem.c:577`).
+- [Phase 5] `git grep FOP_UNSIGNED_OFFSET`: used by `/proc/PID/mem`,
+  `/dev/mem`, adi and DRM/accel.
+- [Phase 6] `git describe HEAD` gives v7.3.6.
+- [Phase 6] The code in `fs/read_write.c` matches the pre-image, and
+  `git apply --check` succeeds.
+- [Phase 6] `unsigned_offsets()` is present at `fs/read_write.c:39`.
+- UNVERIFIED: the content of gdb PR 30525 (sourceware bot wall) and how
+  many sparc64 users hit this in practice.
 
 **YES**
 
- Documentation/filesystems/porting.rst | 10 ++++----
- fs/namei.c                            | 34 +++++++++++++--------------
- 2 files changed, 22 insertions(+), 22 deletions(-)
+ fs/read_write.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/filesystems/porting.rst b/Documentation/filesystems/porting.rst
-index de96b6745600b..cdb9a437cab23 100644
---- a/Documentation/filesystems/porting.rst
-+++ b/Documentation/filesystems/porting.rst
-@@ -1203,16 +1203,16 @@ will fail-safe.
+diff --git a/fs/read_write.c b/fs/read_write.c
+index de8b8fafd61a5..ce33c59aed0f6 100644
+--- a/fs/read_write.c
++++ b/fs/read_write.c
+@@ -443,7 +443,7 @@ SYSCALL_DEFINE5(llseek, unsigned int, fd, unsigned long, offset_high,
+ 			whence);
  
- ---
- 
--** mandatory**
-+**mandatory**
- 
- lookup_one(), lookup_one_unlocked(), lookup_one_positive_unlocked() now
- take a qstr instead of a name and len.  These, not the "one_len"
- versions, should be used whenever accessing a filesystem from outside
--that filesysmtem, through a mount point - which will have a mnt_idmap.
-+that filesystem, through a mount point - which will have a mnt_idmap.
- 
- ---
- 
--** mandatory**
-+**mandatory**
- 
- Functions try_lookup_one_len(), lookup_one_len(),
- lookup_one_len_unlocked() and lookup_positive_unlocked() have been
-@@ -1229,7 +1229,7 @@ already been performed such as after vfs_path_parent_lookup()
- 
- ---
- 
--** mandatory**
-+**mandatory**
- 
- d_hash_and_lookup() is no longer exported or available outside the VFS.
- Use try_lookup_noperm() instead.  This adds name validation and takes
-@@ -1370,7 +1370,7 @@ similar.
- 
- ---
- 
--** mandatory**
-+**mandatory**
- 
- lock_rename(), lock_rename_child(), unlock_rename() are no
- longer available.  Use start_renaming() or similar.
-diff --git a/fs/namei.c b/fs/namei.c
-index 2f877ed843dbd..9a0cb8775448f 100644
---- a/fs/namei.c
-+++ b/fs/namei.c
-@@ -2952,8 +2952,8 @@ struct dentry *start_dirop(struct dentry *parent, struct qstr *name,
-  * end_dirop - signal completion of a dirop
-  * @de: the dentry which was returned by start_dirop or similar.
-  *
-- * If the de is an error, nothing happens. Otherwise any lock taken to
-- * protect the dentry is dropped and the dentry itself is release (dput()).
-+ * If the @de is an error, nothing happens. Otherwise any lock taken to
-+ * protect the dentry is dropped and the dentry itself is released (dput()).
-  */
- void end_dirop(struct dentry *de)
- {
-@@ -3216,7 +3216,7 @@ EXPORT_SYMBOL(lookup_one);
- /**
-  * lookup_one_unlocked - lookup single pathname component
-  * @idmap:	idmap of the mount the lookup is performed from
-- * @name:	qstr olding pathname component to lookup
-+ * @name:	qstr holding pathname component to lookup
-  * @base:	base directory to lookup from
-  *
-  * This can be used for in-kernel filesystem clients such as file servers.
-@@ -3249,7 +3249,7 @@ EXPORT_SYMBOL(lookup_one_unlocked);
- /**
-  * lookup_one_positive_killable - lookup single pathname component
-  * @idmap:	idmap of the mount the lookup is performed from
-- * @name:	qstr olding pathname component to lookup
-+ * @name:	qstr holding pathname component to lookup
-  * @base:	base directory to lookup from
-  *
-  * This helper will yield ERR_PTR(-ENOENT) on negatives. The helper returns
-@@ -3265,7 +3265,7 @@ EXPORT_SYMBOL(lookup_one_unlocked);
-  * the i_rwsem itself if necessary.  If a fatal signal is pending or
-  * delivered, it will return %-EINTR if the lock is needed.
-  *
-- * Returns: A dentry, possibly negative, or
-+ * Returns: A positive dentry, or
-  *	   - same errors as lookup_one_unlocked() or
-  *	   - ERR_PTR(-EINTR) if a fatal signal is pending.
-  */
-@@ -3387,7 +3387,7 @@ struct dentry *lookup_noperm_positive_unlocked(struct qstr *name,
- EXPORT_SYMBOL(lookup_noperm_positive_unlocked);
- 
- /**
-- * start_creating - prepare to create a given name with permission checking
-+ * start_creating - prepare to access or create a given name with permission checking
-  * @idmap:  idmap of the mount
-  * @parent: directory in which to prepare to create the name
-  * @name:   the name to be created
-@@ -3419,8 +3419,8 @@ EXPORT_SYMBOL(start_creating);
-  * @parent: directory in which to find the name
-  * @name:   the name to be removed
-  *
-- * Locks are taken and a lookup in performed prior to removing
-- * an object from a directory.  Permission checking (MAY_EXEC) is performed
-+ * Locks are taken and a lookup is performed prior to removing an object
-+ * from a directory.  Permission checking (MAY_EXEC) is performed
-  * against @idmap.
-  *
-  * If the name doesn't exist, an error is returned.
-@@ -3446,7 +3446,7 @@ EXPORT_SYMBOL(start_removing);
-  * @parent: directory in which to prepare to create the name
-  * @name:   the name to be created
-  *
-- * Locks are taken and a lookup in performed prior to creating
-+ * Locks are taken and a lookup is performed prior to creating
-  * an object in a directory.  Permission checking (MAY_EXEC) is performed
-  * against @idmap.
-  *
-@@ -3475,7 +3475,7 @@ EXPORT_SYMBOL(start_creating_killable);
-  * @parent: directory in which to find the name
-  * @name:   the name to be removed
-  *
-- * Locks are taken and a lookup in performed prior to removing
-+ * Locks are taken and a lookup is performed prior to removing
-  * an object from a directory.  Permission checking (MAY_EXEC) is performed
-  * against @idmap.
-  *
-@@ -3505,7 +3505,7 @@ EXPORT_SYMBOL(start_removing_killable);
-  * @parent: directory in which to prepare to create the name
-  * @name:   the name to be created
-  *
-- * Locks are taken and a lookup in performed prior to creating
-+ * Locks are taken and a lookup is performed prior to creating
-  * an object in a directory.
-  *
-  * If the name already exists, a positive dentry is returned.
-@@ -3528,7 +3528,7 @@ EXPORT_SYMBOL(start_creating_noperm);
-  * @parent: directory in which to find the name
-  * @name:   the name to be removed
-  *
-- * Locks are taken and a lookup in performed prior to removing
-+ * Locks are taken and a lookup is performed prior to removing
-  * an object from a directory.
-  *
-  * If the name doesn't exist, an error is returned.
-@@ -3549,11 +3549,11 @@ struct dentry *start_removing_noperm(struct dentry *parent,
- EXPORT_SYMBOL(start_removing_noperm);
- 
- /**
-- * start_creating_dentry - prepare to create a given dentry
-- * @parent: directory from which dentry should be removed
-- * @child:  the dentry to be removed
-+ * start_creating_dentry - prepare to access or create a given dentry
-+ * @parent: directory of dentry
-+ * @child:  the dentry to be prepared
-  *
-- * A lock is taken to protect the dentry again other dirops and
-+ * A lock is taken to protect the dentry against other dirops and
-  * the validity of the dentry is checked: correct parent and still hashed.
-  *
-  * If the dentry is valid and negative a reference is taken and
-@@ -3586,7 +3586,7 @@ EXPORT_SYMBOL(start_creating_dentry);
-  * @parent: directory from which dentry should be removed
-  * @child:  the dentry to be removed
-  *
-- * A lock is taken to protect the dentry again other dirops and
-+ * A lock is taken to protect the dentry against other dirops and
-  * the validity of the dentry is checked: correct parent and still hashed.
-  *
-  * If the dentry is valid and positive, a reference is taken and
+ 	retval = (int)offset;
+-	if (offset >= 0) {
++	if (offset >= 0 || (unsigned_offsets(fd_file(f)) && offset < -MAX_ERRNO)) {
+ 		retval = -EFAULT;
+ 		if (!copy_to_user(result, &offset, sizeof(offset)))
+ 			retval = 0;
 -- 
 2.53.0
 
