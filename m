@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797841238;
-	b=4yYELGnGxl/dlD9X+U6sNeFq2ePYN7aSL+jXIiJX11GHLDTMCm+UVYEvg4hYUwkIzBUL
-	 K//ClVZOjdCl1PM7XrLlDGax0t6qDpcBstkdjNjraZG+JRbkYuWNjUn8K035u9L7GqwPD
-	 c5wpiudiE5cCFfuAfj+Vs98AqNw9The9tI8dDZlrcE0n3T7O0Y9GHLdxestZEu5X5UDFQ
-	 iNbnPWnuQB8V5puDjGHjYvmbzB9m6Qhu1rnScncooCrdHgqe/eViSMcNxO6Oidgvi0txP
-	 YQ6uPXfvFn96twSREfzoe3yTaQtRBtizwxKU4y9UZlS9uVNx5yjT4Yan1nqejFdRRyA==
+	t=1797841247;
+	b=JhG3qSeC1B1yrvsH9b+pMRdR6a8fd+VgUEgnItZnthBQ/9dAwjruyQJfDvbo3yidf3tE
+	 hpcMQKkx/gprLN08N02XQWI4ijHTRDM1JWcpHhPEsFHqk0l9FIgqAMSLCxJkJePJ1lLIJ
+	 KJxvW577M2CM/w8VeJ8dixgZBpej4/tIJ9CofenMGcc8N7ZmBEPrM1esVr4lZKannBdaR
+	 hZ38ssF9fm9zjO8jUb3POFtHj+DH9g2Pf/Iupi5ZR1wCVwh5US6mkAxoKZ1kQa4cm0isd
+	 Kh0tSQNxx3H7Y3lG+pv3W8/YP2DrbD3sV3AZnTUKigLHY+k6tKnN09vHuQbYgGvHPTQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841247;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+uXQCQpt4qxQrji3xIK8GhrNCssz8lYBC8hl3vu4owc=;
-	b=J3NRQDHJEgkkA2rqNSPOZ84Inq2Gx1v+up7349/Ut4d0GIHvrNnQBtTiqqSy4BmH39tQ
-	 4jLuTtCIXaBHPeSq51ATmp2NEZ6mPmX8YtKoUn0ayMY/a+mxWRZbWS/xTq84dXFa5lhha
-	 fn4SCauXrDOeM4RJIgpEDTye7Vm4oJeTV2Dw9smNKKqJqdMsuzw3/xv9JBgmMJ0JThykB
-	 Zq2XhGl4bOFD8MHt43QcbJcEHDHQA85xFNoNiXDs4YXPbEA4waaCm0nEe3P9UK6gr4JL6
-	 OiN0VhQy2VY3pkvjVo5SnZSpQxlmANa101Ik/PO28ECNrSqT0oicnCeWMAPFfuGUMlg==
+	bh=RNIa03QPoWwfP4y09hhpEJri9gANiDenYW1NhXdPk2Q=;
+	b=fd0gHGMwgzB7/pgu6AX6fBAPxVSXJpXV8NLlWAIcUIK5fdHKlEArxnlaUIteHPNXy16p
+	 Rp5H1ykOXHcCgHnXK+WIuSnRVsPQTjJcqmlHxnx9/69ikQy0GjBf4aBbEX+7LkAZHGHoF
+	 JdnzBgC81nPwM2fEu7vYEvsj0TOeftaXZnKB1Nxp+XkUIzgytUvVMmCyAUDFyXRN9c52F
+	 C9/LditM9uCwOc++hqHn8+EZP3bwc/mUYo0hwj/jcKCh79SPw7DBT9TkOO40Mhw7DnLjE
+	 Qe2F2IgT8KqHZYxoxeDBQuFbrE/KIBXeo9MuBWgYIL3FhxnvAc0kfPoyL1t4ui7ZzpA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kl0wx+gV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLUm7RoH;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91BD160A381E;
-	Mon, 21 Dec 2026 08:20:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3769760A5BC5;
+	Mon, 21 Dec 2026 08:20:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kl0wx+gV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLUm7RoH
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797841238;
-	b=ISJcOX/BzR9U/sbMhStvHyUq9h/GzAMMPR2sEIfxgNxJ8s/BK71xDdHoHoeeKTkiBCnv
-	 8QYShG9Ah3jsgFrU/jw5dvv9LokN45hTzmMaxQpkbIkOuwM+NKZg58HAleLgO3p83qkc1
-	 nE/3cOGjB3cj9SA9dxg7Qcwbp3TpNfSMX3Qz0AbkZF2GilGg+2HG2+IfwXV+XH2j09K0J
-	 lOv2rdCASggxpbxEXe/uXrurVo2v1oe3VkTue9J6erS7WLA1A47cqLUBGMVSt1/jVKxCC
-	 6opAyZWW3x5OlGGpLmRPmcUvO/xAKXgf4oDs9RvLObBPGGWwr9H7Vzs7mgDoS1zVoAA==
+	t=1797841247;
+	b=M0AEao8Rh4YFQwGKmUc9jFo3eaHq7wuoPmP5XRRS9y/Pr8eoZvkN+C6BUMSNy58owVRW
+	 spwhZGU02ZYyqK1a/UCrzQduLLyNj1zKefgYa/s/XiAam2iuES2Tl72pZBFvW76m6AW0K
+	 fIzWCC+3YaILmL9ZpvHkw9EIFu3gNtTlJHJ2xrrPRn3OB9FxOD3Jx8u1yN8/s005OMUve
+	 Soa1cVVwy9lNKBrE+gBK7JDLRV0KvVViSsLUVvtjiw3VVZfiR6gtbdYdbDBkUXPbpy+bB
+	 sfrOggXWNNFhlIJi89m9/ahtCEMEUJXzLA0AvRjjN8IuqurHFTU60hOyG5Qx1shixpw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797841238;
+	c=relaxed/relaxed; t=1797841247;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+uXQCQpt4qxQrji3xIK8GhrNCssz8lYBC8hl3vu4owc=;
-	b=SHzvl9gnhWF/ZOBY6ILZDe47mehRhtf35gK7S8UC+rTzsD/69t+JkGfGqcK2Lkf07QFK
-	 SiBt/ao7oFVoFd4q9V8IES60nkgRFVtK4Me3rcRVIuLDsOq8yeI33BJJuVw21w8WLSFNj
-	 LfgsfEKha55JS7l1KO8SWndxUxHaSFv2e60QspCIY8r9Z+STuwKe0mWZ3XLtFJQhUIAnI
-	 /zv4oqhBiP2Of2XQVk7CrlpeEpY+n2nLmshwWWkaw5n0+UBFVzPrAHJtgEiqg4nlquhac
-	 7gTYTIWJSOEsCG/uIq6GV4b3tMIuCmC7wnsgpTUcxSzvM0bKxpY1A2vKLkzD2ra8MZQ==
+	bh=RNIa03QPoWwfP4y09hhpEJri9gANiDenYW1NhXdPk2Q=;
+	b=2LzNb99a7cNz6+3DAUYp681pnHealCKMNiCkIVbVjQaoIm7AepUKZ7nLus9TzwEcY11a
+	 ewdejazgjN2KxWxy/7n+niwQSj21BWYFxY+wH44sKugyQ1wCEAqcJH0sjV3FzGCb+A1+6
+	 6qTFTbIWY16HcxqQicLxqzmBI7Loi+uT6dyr0QsyZxqBbJLE9g8Y0YZpi88CrnqBRXPz0
+	 DpjcUMhsknfUJ++LDuR7nfVHDBRWFS7XexifyRnkHQq/K/25ZbsRQnwXrmiOP6+MctBoQ
+	 zUY7Wbgwt8jWgdII08K+B5ctYEDJva0gC5xnT5WJ6hl3bbvh6nFaiP1tZ8bXDPCyn2g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CBE401F00AC4;
-	Mon, 21 Dec 2026 08:20:34 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8C1861F01543;
+	Mon, 21 Dec 2026 08:20:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797841238;
-	bh=+uXQCQpt4qxQrji3xIK8GhrNCssz8lYBC8hl3vu4owc=;
+	s=k20260515; t=1797841247;
+	bh=RNIa03QPoWwfP4y09hhpEJri9gANiDenYW1NhXdPk2Q=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kl0wx+gVepfbNKi99HC92YaOss1FInd/LhSOW6L+qSNnFd/mpBLcYZzhsBayPrY2K
-	 n4vK48smq+3KrLnROQXvonFJTgxVYtCA4DsS/ZEktq5ra0eCe6acJdjhq/mV9mpS6h
-	 Ui05kMRTH5fNpTM2g2pszkWm8vks5al1JlguldK4wBlHPEtWkm6XU7N8jbU5w/OXpz
-	 GA4u9zNTcr6HvNMwY3x1lO5R8GDVQEQN4Hw6NRLj/Jy2nN7i/uAjR6NtOPTlHalK+I
-	 1IXeUdxZYSrDm9E3uU6fIJdwsc4Kl4RKvM3uCmFH8azc3vn4UlqmZYrX/cJo5gDJTE
-	 ZsJKtn+2V2uuw==
+	b=gLUm7RoHxlx+W9b/BGQSPwr9C0SWRhanvXVjaTSG9jt82RmVg8r4dzSzi4a3/5/p4
+	 VWzqp7zWdaOnjr9HbX8Z4ZGqALlXrAx2dWxoqPlp4pF8LEzFXfz3jeMhSqt7vE0Hil
+	 mpVivWyPKP7UM/4uIc8oO5OuK/zgmruE/i8dXiHnaCxHvhD51O1KmYlv7pNE9+gsd9
+	 LWz7xq74HQ4qm0X1CS37Fdu5g6Bt2UIEW6g2mFj+0uASkdur65rXreLtGV7BbSY9/s
+	 aa0IQI5nbIs69YeWKCTRPQzAZL6mUWh9/rF6LCGp5i/umGnMmNxQPBYSI/MELoB9AD
+	 oHGOaNr1CnXig==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 55367560D8;
-	Mon, 21 Dec 2026 08:20:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 28850560F7;
+	Mon, 21 Dec 2026 08:20:36 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Mon, 21 Dec 2026 09:20:38 +0100
-Subject: [PATCH v12 12/21] ntfs: do not subtract allocated delalloc
- clusters twice
+Date: Mon, 21 Dec 2026 09:20:46 +0100
+Subject: [PATCH v12 20/21] ntfs: zero delalloc clusters that a failure left
+ partly filled
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-b4-ntfs-delalloc-fixes-v12-12-a08e6c1855ee@proton.me>
+Message-Id: <20261221-b4-ntfs-delalloc-fixes-v12-20-a08e6c1855ee@proton.me>
 References: <20261221-b4-ntfs-delalloc-fixes-v12-0-a08e6c1855ee@proton.me>
 In-Reply-To: <20261221-b4-ntfs-delalloc-fixes-v12-0-a08e6c1855ee@proton.me>
 To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
@@ -95,13 +95,13 @@ Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>,
  linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
  stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3800;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12821;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=gGt2R+0uI9o/oc+X5nQs4lewmL6eVs0NUdik1Qx7LaQ=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyNhz6xu3VP/pB3XHpNLy9LefG60yV1k07dPDs/WlA2f
- WXKtvPFHaUsDGJcDLJiiiwd/2+E+IR8+7QsTqsPZg4rE8gQBi5OAZiI3T6Gf2osDUxb3FX4PzUI
- H/0ya9NBVZFNN6W9PD8wHl51f218ShYjQ8uh1ddy9t07cfH2i6pt9SZ3T1kHM7Naa2yZM0H5eF+
- 7LQMA
+ bh=W6uHPVHBllUBu+fl7wfJNO6LDMJanfA5WR/U9LpMz80=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyNh74fXW1q80vfTD3gYazoyL0sIoRZNZO/ZVdL8UJdr
+ WDzasuOUhYGMS4GWTFFlo7/N0J8Qr59Whan1Qczh5UJZAgDF6cATCTchOF/ltbKBstF5ZGLQ1fw
+ z25fecXi1uUldeb7C536D5/WjFvVw/A/5FfJY2Pbu3M4Uo8sfewjmfxsf7zqnfUn3J6+6tBTkf3
+ JDgA=
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
@@ -112,102 +112,304 @@ Content-Transfer-Encoding: 7bit
 
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-i_dealloc_clusters counts the delalloc clusters of an inode, and getattr
-adds it to st_blocks. When writeback allocates a delalloc run,
-ntfs_write_da_iomap_begin_non_resident() calls ntfs_attr_map_cluster()
-and then subtracts the allocated clusters from i_dealloc_clusters. But
-when ntfs_attr_map_cluster() rewrites the mapping pairs right away,
-__ntfs_attr_update_mapping_pairs() has already recounted
-i_dealloc_clusters from the runlist. That happens for named streams,
-system files, and any file once the volume has 5% or less free space
-(update_mp). The run is then subtracted a second time, and st_blocks
-drops by the size of the run while the rest of the delayed data is still
-not allocated. Also, when the allocation fails,
-ntfs_write_da_iomap_begin_non_resident() sets i_dealloc_clusters to 0,
-although every delalloc run of the inode is still there.
+Writeback zeroes a new cluster on disk before it maps it when some folio
+of the cluster is not dirty. It looks at the dirty tag of the folios
+only, because every other delalloc cluster is dirty as a whole: a write
+into a hole zeroes the parts of the cluster that it does not cover.
 
-Reproducer: on a volume with 3% free space, write 1 MiB at offset 0 and
-1 MiB at offset 2 MiB of a new file, then call sync_file_range()
-on the first MiB. st_blocks drops from 4096 to 2048. It is 4096 again
-once the second run is written, and stays 4096 after a remount.
+Three failures leave a delalloc cluster that is not:
 
-Move the subtraction into ntfs_attr_map_cluster(), on the path that does
-not recount, and leave i_dealloc_clusters unchanged when the allocation
-fails.
+When writeback cannot allocate the cluster, for example with -ENOMEM,
+iomap leaves the folio clean.
+
+When a short write cannot zero the rest of the cluster its copy stopped
+in, only the first blocks of the cluster are dirty.
+
+When the source page of a copy goes away after it was faulted in,
+__iomap_write_end() sets the dirty tag of an uptodate folio although
+nothing was copied into it. At the start of a cluster larger than
+a page, that dirty folio can keep the cluster delalloc while its other
+folios are clean.
+
+Later writes find a delalloc run there, not a hole, so they do not zero
+around the bytes they write. Once they have dirtied one block of each
+folio of the cluster, writeback allocates the cluster without zeroing
+it and writes the dirty blocks only. The other blocks show what
+the cluster held before, such as data of deleted files. After a failed
+writeback, one 512-byte write is enough on a volume with 512-byte
+sectors and 4 KiB clusters.
+
+A new cluster is also incomplete while ->iomap_begin() zeroes it.
+Writeback remembers up to where it found dirty folios. If those folios
+are then punched out and written again, it can allocate the new cluster
+while its zeroing still runs, without checking its folios. When
+the zeroing then fails, the folios are dropped, and the old contents
+of the cluster stay.
+
+Keep two flags in the inode, one for a failure and one that is set only
+while ->iomap_begin() zeroes a cluster larger than a page, and let
+writeback zero every cluster it allocates while either is set.
+The failure flag is cleared when a write adds a delalloc cluster and
+no other one is left, because then none can be incomplete.
+
+Also let ntfs_uncopied_limit() zero the cluster when the copy has
+not got past its first byte. iomap can have dirtied a folio there
+already.
 
 Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- fs/ntfs/attrib.c | 18 ++++++++++++++++--
- fs/ntfs/iomap.c  |  9 +--------
- 2 files changed, 17 insertions(+), 10 deletions(-)
+ fs/ntfs/attrib.c |  5 +++-
+ fs/ntfs/inode.h  |  9 +++++++
+ fs/ntfs/iomap.c  | 78 +++++++++++++++++++++++++++++++++++++++++++++-----------
+ 3 files changed, 76 insertions(+), 16 deletions(-)
 
 diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 539f9ead1b4..06e5c79de57 100644
+index b8be89c43c8..6dd61a70eaf 100644
 --- a/fs/ntfs/attrib.c
 +++ b/fs/ntfs/attrib.c
-@@ -5788,9 +5788,16 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s64 vcn_start, s64 *lcn_start,
- 				ntfs_error(vol->sb,
- 					   "Failed to free cluster allocation. Leaving inconsistent metadata.\n");
- 				NVolSetErrors(vol);
--				/* The run keeps its clusters: drop the hold again. */
--				if (was_delalloc)
-+				/*
-+				 * The run keeps its clusters: drop the hold again,
-+				 * and they are no longer delalloc.
-+				 */
-+				if (was_delalloc) {
- 					ntfs_release_dirty_clusters(vol, clu_count);
-+					ni->i_dealloc_clusters -=
-+						min_t(s64, clu_count,
-+						      ni->i_dealloc_clusters);
-+				}
- 				goto out;
- 			}
- 
-@@ -5812,6 +5819,13 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s64 vcn_start, s64 *lcn_start,
- 		}
- 	} else {
- 		VFS_I(ni)->i_blocks += clu_count << (vol->cluster_size_bits - 9);
-+		/*
-+		 * Rewriting the mapping pairs above recounts
-+		 * i_dealloc_clusters, so only this path takes the run out.
-+		 */
-+		if (was_delalloc)
-+			ni->i_dealloc_clusters -= min_t(s64, clu_count,
-+							ni->i_dealloc_clusters);
- 		NInoSetRunlistDirty(ni);
- 		mark_mft_record_dirty(base_ni);
+@@ -4535,7 +4535,8 @@ void ntfs_release_delalloc_evicted(struct ntfs_inode *ni)
+  * them failed before it dirtied any folio over them, so that writeback will
+  * never allocate them.  Runs that are not delalloc (anymore) are left alone.
+  * Delalloc runs are stored as holes on disk, so the mapping pairs need no
+- * update.
++ * update.  A run that cannot be dropped stays delalloc over clean folios, so
++ * set NInoDelallocPartial() to have writeback zero its clusters.
+  *
+  * The caller holds the mrec_lock of the base inode and the runlist lock for
+  * writing.
+@@ -4553,6 +4554,7 @@ void ntfs_attr_punch_delalloc(struct ntfs_inode *ni, s64 start_vcn, s64 len)
+ 	if (err) {
+ 		ntfs_error(ni->vol->sb,
+ 			   "Failed to map the runlist to drop delalloc runs: %d", err);
++		NInoSetDelallocPartial(ni);
+ 		return;
  	}
+ 
+@@ -4574,6 +4576,7 @@ void ntfs_attr_punch_delalloc(struct ntfs_inode *ni, s64 start_vcn, s64 len)
+ 			ntfs_error(ni->vol->sb,
+ 				   "Failed to drop delalloc run at vcn 0x%llx: %ld",
+ 				   vcn, PTR_ERR(new_rl));
++			NInoSetDelallocPartial(ni);
+ 			break;
+ 		}
+ 		kvfree(punch_rl);
+diff --git a/fs/ntfs/inode.h b/fs/ntfs/inode.h
+index d4cc3066ab4..3853612cac9 100644
+--- a/fs/ntfs/inode.h
++++ b/fs/ntfs/inode.h
+@@ -192,6 +192,11 @@ struct ntfs_inode {
+  * NI_RunlistDirty		runlist need to be updated.
+  * NI_StreamUnlinked		Named stream is unlinked but still open.
+  * NI_ExtendSys			Inode is a system file in $Extend.
++ * NI_DelallocPartial		A delalloc cluster may be neither written nor
++ *				zeroed in part, so writeback has to zero the
++ *				delalloc clusters it allocates on disk.
++ * NI_DelallocZeroing		The same, only while a buffered write zeroes
++ *				the edges of its new delalloc clusters.
+  */
+ enum {
+ 	NI_Dirty,
+@@ -215,6 +220,8 @@ enum {
+ 	NI_RunlistDirty,
+ 	NI_StreamUnlinked,
+ 	NI_ExtendSys,
++	NI_DelallocPartial,
++	NI_DelallocZeroing,
+ };
+ 
+ /*
+@@ -277,6 +284,8 @@ NINO_FNS(HasEA)
+ NINO_FNS(RunlistDirty)
+ NINO_FNS(StreamUnlinked)
+ NINO_FNS(ExtendSys)
++NINO_FNS(DelallocPartial)
++NINO_FNS(DelallocZeroing)
+ 
+ /*
+  * The full structure containing a ntfs_inode and a vfs struct inode. Used for
 diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index f376af343f7..693c275f6d3 100644
+index c15ebf1f1ef..2379041e30c 100644
 --- a/fs/ntfs/iomap.c
 +++ b/fs/ntfs/iomap.c
-@@ -655,10 +655,8 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 			ntfs_iomap_flags & NTFS_IOMAP_FLAGS_WRITEBACK);
+@@ -38,8 +38,8 @@ static void ntfs_set_uncopied(struct ntfs_inode *ni, loff_t start, loff_t end)
+  * into yet.  iomap dirties a folio before ->put_folio() moves uncopied_start
+  * past it, so dirty folios can reach into such clusters: stop before the
+  * cluster holding uncopied_start.  When the copy stopped, or is still going
+- * on, inside that cluster, its blocks after the copy are clean but the
+- * cluster is allocated whole: map it on its own, and set @zero when it is
++ * on, in that cluster, its blocks after the copy are clean but the cluster
++ * is allocated whole: map it on its own, and set @zero when it is
+  * larger than a block and starts below initialized_size, so that it is zeroed
+  * on disk before the runlist shows it.  With @dirty_end, a mapping from that
+  * cluster on also stops after the dirty blocks iomap passed in (clusters
+@@ -65,7 +65,7 @@ static loff_t ntfs_uncopied_limit(struct ntfs_inode *ni, loff_t offset,
+ 	}
+ 	if (dirty_end)
+ 		end = min(end, dirty_end);
+-	if (ni->uncopied_start != cstart && offset < cstart + cs) {
++	if (offset < cstart + cs) {
+ 		end = min(end, cstart + cs);
+ 		if (cs > i_blocksize(VFS_I(ni)) &&
+ 		    cstart < ni->initialized_size)
+@@ -511,8 +511,8 @@ static int ntfs_zero_range(struct inode *inode, loff_t offset, loff_t length)
+  * That can still fail part way (ENOMEM).  When it fails below
+  * initialized_size, drop the folios it zeroed, so that the cluster is not
+  * left zeroed in part.  They hold nothing but zeroes of the former hole.
+- * If writeback has allocated the cluster since, it found a folio there that
+- * was not dirty and zeroed the cluster on disk, so nothing is lost either.
++ * If writeback has allocated the cluster since, it zeroed the cluster on disk
++ * (NInoDelallocZeroing()), so nothing is lost either.
+  * Past initialized_size nothing has to be dropped: whoever raises that size
+  * zeroes up to it.
+  */
+@@ -558,7 +558,8 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 	struct ntfs_volume *vol = ni->vol;
+ 	loff_t vcn_ofs, rl_length;
+ 	struct runlist_element *rl, *rlc;
+-	bool is_retry = false;
++	bool is_retry = false, zero_first = false, zero_last = false;
++	bool zeroing = false;
+ 	int err = 0, map_err = 0;
+ 	s64 vcn, lcn;
+ 	s64 max_clu_count =
+@@ -673,6 +674,9 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 
+ 			ni->runlist.rl = rl;
+ 			ni->runlist.count = new_rl_count;
++			/* No delalloc cluster is left that could be partial. */
++			if (!ni->i_dealloc_clusters)
++				NInoClearDelallocPartial(ni);
+ 			ni->i_dealloc_clusters += max_clu_count;
+ 		}
+ 		iomap->validity_cookie = ntfs_alloc_cookie(ni);
+@@ -682,6 +686,24 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 			iomap->length = rl_length - vcn_ofs;
+ 		else
+ 			iomap->length = length;
++		if (lcn <= LCN_HOLE) {
++			loff_t end = offset + length;
++
++			zero_first = vcn_ofs ||
++				(vol->cluster_size > iomap->length &&
++				 end < ni->initialized_size);
++			zero_last = max_clu_count > 1 &&
++				(iomap->length & vol->cluster_size_mask) &&
++				end < ni->initialized_size;
++			/*
++			 * Zeroing dirties a cluster larger than a page folio
++			 * by folio, and can fail in between.
++			 */
++			zeroing = (zero_first || zero_last) &&
++				vol->cluster_size > PAGE_SIZE;
++			if (zeroing)
++				NInoSetDelallocZeroing(ni);
++		}
+ 		/* before writeback can see the new delalloc clusters */
+ 		ntfs_set_uncopied(ni, offset, offset + iomap->length);
+ 		up_write(&ni->runlist.lock);
+@@ -689,8 +711,6 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 
+ 		iomap->flags = 0;
+ 		if (lcn <= LCN_HOLE) {
+-			loff_t end = offset + length;
+-
+ 			/*
+ 			 * The whole mapping was a hole before this write.  Only
+ 			 * then are its delalloc clusters new: ->iomap_end()
+@@ -698,15 +718,17 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 			 */
+ 			iomap->flags |= IOMAP_F_NEW | NTFS_IOMAP_F_WAS_HOLE;
+ 
+-			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
+-					end < ni->initialized_size))
++			if (zero_first)
+ 				err = ntfs_zero_new_cluster(inode, vcn);
+-			if (!err && max_clu_count > 1 &&
+-			    (iomap->length & vol->cluster_size_mask &&
+-			     end < ni->initialized_size))
++			if (!err && zero_last)
+ 				err = ntfs_zero_new_cluster(inode, vcn +
+ 							    max_clu_count - 1);
+ 
++			if (zeroing) {
++				if (err)
++					NInoSetDelallocPartial(ni);
++				NInoClearDelallocZeroing(ni);
++			}
+ 			if (err) {
+ 				/* Nothing will be copied. */
+ 				__ntfs_write_delalloc_release(inode, offset,
+@@ -826,11 +848,23 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
+ 					     &zero_new) - offset;
+ 		max_clu_count = ntfs_bytes_to_cluster(vol, length +
+ 						      vol->cluster_size - 1);
++		/*
++		 * After ntfs_uncopied_limit(): a write that leaves a cluster
++		 * partial sets this before it clears the uncopied range.
++		 */
++		if (NInoDelallocZeroing(ni) || NInoDelallocPartial(ni))
++			zero_new = true;
+ 	}
+ 	err = ntfs_attr_map_cluster(ni, vcn, &start_lcn, &lcn_count,
+ 			max_clu_count, &balloc, update_mp,
+ 			ntfs_iomap_flags & (NTFS_IOMAP_FLAGS_WRITEBACK |
+ 					    NTFS_IOMAP_FLAGS_DIO), zero_new);
++	/*
++	 * iomap leaves the folio clean, while the cluster stays delalloc: a
++	 * later write to one block of it does not bring the others back.
++	 */
++	if (err && ntfs_iomap_flags & NTFS_IOMAP_FLAGS_WRITEBACK)
++		NInoSetDelallocPartial(ni);
  	up_write(&ni->runlist.lock);
  	mutex_unlock(&mrec_ni->mrec_lock);
--	if (err) {
--		ni->i_dealloc_clusters = 0;
-+	if (err)
- 		return err;
--	}
+ 	if (err)
+@@ -1142,6 +1176,7 @@ static void ntfs_write_delalloc_release(struct inode *inode, loff_t pos,
+ 					unsigned int flags, struct iomap *iomap)
+ {
+ 	struct ntfs_volume *vol = NTFS_I(inode)->vol;
++	loff_t stop = pos + written;
  
- 	iomap->bdev = inode->i_sb->s_bdev;
- 	iomap->offset = offset;
-@@ -696,11 +694,6 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 							  (start_lcn + lcn_count - 1) <<
- 							  vol->cluster_size_bits,
- 							  vol->cluster_size);
--		} else {
--			if (lcn_count > ni->i_dealloc_clusters)
--				ni->i_dealloc_clusters = 0;
--			else
--				ni->i_dealloc_clusters -= lcn_count;
+ 	filemap_invalidate_lock(inode->i_mapping);
+ 	/*
+@@ -1163,12 +1198,23 @@ static void ntfs_write_delalloc_release(struct inode *inode, loff_t pos,
+ 				   "Failed to zero [%lld, %lld) of inode 0x%llx after a short write: %d",
+ 				   start, end, NTFS_I(inode)->mft_no, err);
+ 			NVolSetErrors(vol);
++			NInoSetDelallocPartial(NTFS_I(inode));
+ 			/* the write returns the bytes copied; let fsync() see it */
+ 			mapping_set_error(inode->i_mapping, err);
  		}
- 		if (err < 0)
- 			return err;
+ 	}
+ 	__ntfs_write_delalloc_release(inode, pos, length, written, flags,
+ 				      iomap);
++	/*
++	 * A copy that stopped before the first byte of a cluster can still
++	 * have dirtied the folio there: iomap does so when the source page
++	 * went away after it was faulted in.  The cluster then stays delalloc
++	 * with only that folio dirty.
++	 */
++	if (vol->cluster_size > PAGE_SIZE &&
++	    !(stop & vol->cluster_size_mask) &&
++	    ntfs_pos_is_delalloc(inode, stop))
++		NInoSetDelallocPartial(NTFS_I(inode));
+ 	filemap_invalidate_unlock(inode->i_mapping);
+ }
+ 
+@@ -1310,8 +1356,10 @@ static loff_t ntfs_dirty_range_end(struct ntfs_writeback_ctx *ctx,
+ 	 * comes back here for a folio inside the range that was found dirty
+ 	 * then.  Look only past that range, or a file written into fragmented
+ 	 * free space is scanned once per extent.  A folio of the range that
+-	 * is clean by now was written back or truncated, and a buffered write
+-	 * that dirties it again is held off by ntfs_uncopied_limit().
++	 * is clean by now was written back or truncated.  A buffered write
++	 * that dirties it again is held off by ntfs_uncopied_limit(), and a
++	 * cluster it has not filled is zeroed (NInoDelallocPartial() and
++	 * NInoDelallocZeroing()).
+ 	 */
+ 	if (folio->index >= ctx->dirty_index && index < ctx->dirty_end)
+ 		index = ctx->dirty_end;
 
 -- 
 2.56.1
