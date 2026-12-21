@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797892210;
-	b=sLhfvYGO98SSwljtufBKqvy/GKfaX67NNmWqwgM5/rwMRNGvftCFtnHS3reoT3+GrXHT
-	 YIMFlr2HQV90+F6jw5GXAHeaOHNTvg/eYaPzfvUrUn4tCwI+K1JPLA/I8TUOaSfQZR7NW
-	 qofceBrUDgCDoTffK5KBB1YtBCDKe0ZXR4CkxxXWcUUJLkg+uDEWkEhS6khwujFOM3eY/
-	 5vkGZ20jrLAVa1SOSdn6pnxf3KZfC8fa0bFPtz55zDiZDUuMemvO/7ojwzUL/wGDpv5Tm
-	 ET/ef6ehPOJtBQakp3Z3mmkceBk7eHV3o0RHqRtajFTyv4VaL3nWbBh+lpKLegFuPOA==
+	t=1797892213;
+	b=TseMqagkUPq+loZGB/b38PMW+J4vl+1oOhqVTBCaC5rcMseMmHRT4mDU9rYz+Fi1+g3b
+	 coYxTWOAM1gV7KZh88jAczxXo2Ajxxz5zZaSfv27RFILkJf3K+/9EAaE8hLPf3UXRplam
+	 P0HDt2Cnxsi4PnvlDuwIWocXPWT6en8Re4aj/cOE94Tbq3AZ0P1gg+/O/cIedGDM+DliK
+	 bXuE/MpCIhA8woblMI/2j9oFDyB84kZccAvbC2jeCSL8Ppa2uu9wnKhHbsRCWMfoLVonO
+	 /2aaoBUcR0+t0+oVddVpwvsfOPvSYp0EHsW+TyZUu55007zT+lv+wpTRuf7IeelOxrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797892210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797892213;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=kS/bwgDStmDXUSKVNakJtaRRTS4fsJuh1W5OCZNg+Hk=;
-	b=ukhrcRtM9++nIeW2YsPwl23L1eFig2HL0wijbkRWhtUv9bo200yL90ceYPiHFw+YElzI
-	 FD8Oa2dQsmvsix9I7aXB+cavA0gjAX6zIe3/s5byi/1GuOt4EXvVS1Tp7TKj9dVGvnCYp
-	 rm3l6UvC46hccJT4oqo/WOhlheRAv6oOTGlrvZWXH784v+SfBWL4orHRwYA63OkLzHbwc
-	 i75d9T/VX/Cb6l8dQcHOHlZzkpqyioBMZmfxU5C/+wlvt5YiAvcYZcW6VyOdENUyu+iFU
-	 y48K09cSL3fuzKR7X2amiyuLqaAQcglkA0hrp3m/QV0z2EjFMWY5ckanV/ERZc2Yfdw==
+	bh=U5bFAVGFylUFWk95xoLcZw7iiEY8CLCy1Z6X2kF/FWw=;
+	b=x3q/NI/oKI1dvk7mg2FvuMmK8gsUw49pG2RSiZlPC+7UrK2kk2+VDVPJn3HMSxbrWPOC
+	 1gDfWPY5UrEYa0yzM/rcSgb0f+CQszZuwORmwGw3kasTlOC3XZHOfZ1BMq3ifpQOgPSB/
+	 oAYkmtZssYnS5qYqz9tcuLlGqOiOCsVoLLj3HrxMwS4JxXnc8tA10NW38MrDrGLn9iUx1
+	 n5OOQqnQQtlrcDuhNBVYia+S/TYP0tPOYrHAfidHeZyaP1AKIi/16XosyJeWwPfoLOcHW
+	 zfZdIvsM4KCYgZROfOf14OQDKbKbe+97hSXVIoZ3b6e33fcjmWtsiP15q/CrvJ84Plg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Le2FSE8E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Os1k6xLz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7070D606A330
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 22:30:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF916606A338
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 22:30:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Le2FSE8E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 908D01F000DE;
-	Mon, 21 Dec 2026 22:30:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Os1k6xLz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8387D1F000DB;
+	Mon, 21 Dec 2026 22:30:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797892210;
-	bh=kS/bwgDStmDXUSKVNakJtaRRTS4fsJuh1W5OCZNg+Hk=;
+	s=k20260515; t=1797892212;
+	bh=U5bFAVGFylUFWk95xoLcZw7iiEY8CLCy1Z6X2kF/FWw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Le2FSE8E5wQRLiUmZMFc9+/eb5bnyVd65m4A7fbGHd0zinHnW6rQ3ChHQvMP7Ytii
-	 zrnU97hYG7wx69Zm6tBziPX4cAdVXMh9B8J5pnKUWaEuYKJp17xr6nySdCNpbhyo2B
-	 HGqHdKyMAHT785EkYFMEZ2b3+pf5V0vRzRN3cwz7f9RwmT8qgAqOZSGCNVO8Vzqy+B
-	 4ZAeLousKhYOEzXjZf4XNgbQ7ojTRGwc0RWHjhpokZD2r2RUk694Pg4nyQCCykHD0c
-	 oe5yRyUXYDEgTGS6PP2k3Fux8tE/miVV8jVl4NP+3/GV5yyCdLwNchoNcGCfyMeQzU
-	 4nMzDcKVvKmkQ==
+	b=Os1k6xLz4ZvOCELZy32GZYx6FXomjNBk2Vwx9j5sSXHI61sITagbgFPGkjVQitb8M
+	 wekh+mbUOzXCObMT3QuGZPVeOYZJ0z6PdW0PeBTpMqCLvvRAwXNIwEKgxycpGGQjpo
+	 4rWwtBAyfHXssyoYC+S8sCHzcfQcw2GmqzP2x5wXU3Bv3rEwtXQXz+CHfNU25HGuh9
+	 Sb4Yt8g/39C7I1Kp2XNfJ/pv3TwZUiXPJcJa9zAONR/0Z3Q6mLhCnPOh/7HqSy9soO
+	 54PSJ/cnPYNHaP34ILiyXCPKMlvI4LevNaW9ar+GzDIq8AjqEcIN+KlDkYNE81JFiw
+	 /C06fJRbcGukA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 21 Dec 2026 23:26:43 +0100
-Subject: [PATCH RFC 24/30] fuse: freeze the reference count in
- fuse_dentry_tree_work()
+Date: Mon, 21 Dec 2026 23:26:44 +0100
+Subject: [PATCH RFC 25/30] smb: freeze the reference count in
+ __cifs_unlink()
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-work-dentry-atomic-v1-24-77c8f9faa3e1@kernel.org>
+Message-Id: <20261221-work-dentry-atomic-v1-25-77c8f9faa3e1@kernel.org>
 References: <20261221-work-dentry-atomic-v1-0-77c8f9faa3e1@kernel.org>
 In-Reply-To: <20261221-work-dentry-atomic-v1-0-77c8f9faa3e1@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -65,63 +65,58 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Neil Brown <neil@brown.name>, Jeff Layton <jlayton@kernel.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1641; i=brauner@kernel.org;
- h=from:subject:message-id; bh=Y7oOlKfMUE8QK/erhktGEq/2KmVy/VBH5qnFLjNCPH8=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrKagRD962FUeBxl+7c1cEtHK0ObpFWS6xV4322
- ZrsZDuAMJeJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaymoEQAKCRCOsFbVPuyx
- LakzD/0baYweFyE5OjQWnSWh3K6KxS3wNUkRvrTiQLz2jpQD2M2t3XG7aq1bKj9JM+ix3BpZWDJ
- qt7G2ZDd0XkgVKr8KDvaCjZQJyAeLue/mKZw8niJWIWfhmi8Yr4kGLsBXBEwByS7lVmsFhdhqmy
- 69fkN3jGo/QRFpWn3xQNRoa/IWxQIkLs27oag8110KAh5ibqePLHzcfQiHjWAp7XNdE0iynT0g1
- S9oMAM5NJNk3nVns4KUJy1dCu1FnUHQwcHKdfxH58nOrwT+Nut3LXjZUpakY+MuDVu0NuanbbMt
- XQrEHmkEENw1DtdFeuuJHZ9SgdDyPxjKKENeaDXoHSELnB5yp55x/TvCCWdJ6DVGEgS6zlRkCHL
- hQdawujfJ+X9amC7IDUQC1nNSeRJOpY7UVlz6zNeSWu61EjRrfyg8mqiu8usEnoEX9FkRkoHk7N
- PVJBkcQ9D7f/eSRDGQ+VJfZ6mDPcBM44dKNU+bS3AyOTq3KpWUAcceRQebXm+ON++uLPPyXeRGV
- WNcFXq9kE6C80EnYrVbrFifZxQCyvLQ5eK9DJS2KsA2wWudXpZvxRjJrG7LDQvA7yfVmRT4dvod
- BJMs5wB//PEi8k9RSGwHInhddAWG623jMC2IvnZ3R8lpaO0xyNyOjWBN+L1OUhBbomQLAtXR5ka
- nWODg/y14qNInAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1323; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=qb4F+FwYhzqMabpf5FGXwqFjbfIDIOWpXSeYBcpPRx8=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrKagS2c+Gb3joNYEaZKeewf9a/n7W3VYwSRGM+
+ 0+HA+DcqlOJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaymoEgAKCRCOsFbVPuyx
+ LZAaEADHU/bWkNQ693yOg4XM3HleJdnYhK4DswFc4PLmqfFJ1MnqTQtYefyxedut38RJYVum/j9
+ gBGMJrKlADdhH8cVUSh4Rc1rIe7mG/qz4HfE7jriUNj0QM+IWV8/kZtaLHT6iQM2XwP83PG9nvP
+ QHz4G5x2nA5F9CCAMOXXbndVm5tCxt8fFyq8J9W+NzscrMrf1JIjHk1fMLNL5ji9rvWqoYuEqWw
+ e8Ir6/RvsujCR0SmmY/hfPTOu6YgdUYEu3ghVbw9u7XACoK4RnGYhKMj5y4B7o5/l0Xg1olwGoL
+ 5cTjDrH2EUSnbsyRHahBRkO18A7f31zQYSLVCvPz+AOvxQDaTKnVvd3/Np676AsAbwSvnhHcx68
+ 6xOIIMzOvs5FLD3iMTaprwAdSfiyGJ5C0fpdlQCz5xoVFz2l+nklKNF6ScuCosTLJglBYk4Izwn
+ bw0ZtImltXBtlgYPSRYBe0+k+XPJFfzRtAYQVQQAMyi6Ipa2mr0UWh8hsGTJdOIdGs0ekN8+wPE
+ lq4NOrzvLM4K7gsz5hYDt/oFp50Ey1kD+5axnQ1aonwQ0EpY135V+ljufoWm6WDPBCMhdwTB1Q7
+ ++51r+jQLnluRnT34Ki8WHL9Dd9QFEa6+oKISoPvAiyjvMx5oL5hwRFanoiOjBd6TZUOj0IF6mT
+ P9pfwhSM6FgKZdA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-fuse_dentry_tree_work() sets DCACHE_OP_DELETE on a stale dentry and
-moves it to a shrink list if nobody holds a reference to it. If the
-dentry is still in use the dput() that drops the last reference is
-supposed to see the flag and get rid of the dentry. That only works
-because the last reference can't be dropped while ->d_lock is held. So
-the dput() either happens before and the dentry is moved or it happens
-later and sees the flag.
+__cifs_unlink() blocks opens of the dentry with DCACHE_PRIVATE and then
+checks whether someone else holds a reference to it. If so it does a
+silly rename. An open takes its reference before it checks the flag. So
+it either sees the flag and waits or it took its reference before the
+flag was set and is counted. That only works because a reference can't
+be taken while ->d_lock is held.
 
 Use d_lock_frozen() and d_unlock_frozen() to say so. Freezing the count
 doesn't do anything yet.
-
-A dentry stays in the tree until ->d_release() is called so the work can
-find one that is already dead. That's fine. d_lock_frozen() returns zero
-for a dead dentry and d_unlock_frozen() doesn't change its count.
 
 No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/fuse/dir.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ fs/smb/client/inode.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
-index 9d043d6086c4..c055fa102025 100644
---- a/fs/fuse/dir.c
-+++ b/fs/fuse/dir.c
-@@ -174,11 +174,11 @@ static void fuse_dentry_tree_work(struct work_struct *work)
+diff --git a/fs/smb/client/inode.c b/fs/smb/client/inode.c
+index 2027f951d025..e41b1b12f63c 100644
+--- a/fs/smb/client/inode.c
++++ b/fs/smb/client/inode.c
+@@ -2048,10 +2048,10 @@ static int __cifs_unlink(struct inode *dir, struct dentry *dentry, bool sillyren
+ 	 * close.
+ 	 */
+ 	if (!sillyrename && server->vals->protocol_id > SMB10_PROT_ID) {
+-		spin_lock(&dentry->d_lock);
+-		if (d_count(dentry) > 1)
++		/* An open that isn't counted here sees DCACHE_PRIVATE. */
++		if (d_lock_frozen(dentry) > 1)
+ 			sillyrename = true;
+-		spin_unlock(&dentry->d_lock);
++		d_unlock_frozen(dentry);
+ 	}
  
- 			rb_erase(&fd->node, &dentry_hash[i].tree);
- 			RB_CLEAR_NODE(&fd->node);
--			spin_lock(&fd->dentry->d_lock);
-+			d_lock_frozen(fd->dentry);
- 			/* If dentry is still referenced, let next dput release it */
- 			fd->dentry->d_flags |= DCACHE_OP_DELETE;
- 			__move_to_shrink_list(fd->dentry, &dispose);
--			spin_unlock(&fd->dentry->d_lock);
-+			d_unlock_frozen(fd->dentry);
- 			if (need_resched()) {
- 				spin_unlock(&dentry_hash[i].lock);
- 				cond_resched();
+ 	if (sillyrename)
 
 -- 
 2.53.0
