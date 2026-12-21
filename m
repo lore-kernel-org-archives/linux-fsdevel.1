@@ -1,60 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797887136;
-	b=ti5JMeHdODaGcYAO+QNdJExSwfK1Zd5KCjezg4ycRgJaNq4c0UsfFTl8lVtwaSu30vLQ
-	 1J4GqGrdvL0FwYDpQN3th4S8Dcl2ryqzQPTxGwJN04Ic8TWNgc5ObA0fwRlRzkpsZu/Yu
-	 Acx9x3yCzjAnJy5HgBbpiyfNZgNtucRuF+SBkSlSWmdhvB9ORYC1JnQE8XY8Uw2k98LSv
-	 Px4GjBekxEt0VRMRo7Z7Yg4npG88Dwt8H9sK2NTGz3kM816YAEaZAOVnh8z5/QM2W99he
-	 zwa3w4O/EIdNc9CDVJtQOUdG2G+JgeVnPAaYgnHmHBAWcIXYeCGiR/IdE9FA4JGLSUg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797887136;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=WAFCV7ow6siyNDlSlg4y+g1sHCPCM8NIoD6pGCw6kH8=;
-	b=ksJ6SOWr4dFsWo+QIAGXo8QYGbgHGHY42Ox4fmL0+1VscRGskCqmgHRHYjLIg1Czm+YT
-	 GXNuztad8UpBcbM5zCEcZtlRKJ4zmr3P9k6dJWfYgejLu7WPbhoUh/6VXu8nFEEpNwqzZ
-	 Q1EPY+rPEN+fTdfR+fvKBa+4kJaHJVJLKeGaC28gOuvkNMMlfOXVqDDW+NJv68RiolFsp
-	 f37I5CJLUE2YIDOZfq/BFhIcsPnzXo5wujr+ZT1wioHNXnLzsPBFjX4OqMBxy+bCy+UZe
-	 6H1z6LzJ71pBcKJzIAURE/k+iS6UJVhUHzwScCKMVT3Q+NOHqIRIgKctRn1mzBlxeyA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vl4MH+pl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797888262;
+	b=WM6OMLg2II5L8ynxRINJY58VRFloGr4H6t8ZH3yX4ATLpFqQNNQ1cMk3TOVPBmI5ILRG
+	 MVIfaCgfp3YiIaf2nHb3rGorQOXn7dAPWZ1sB+VxlkFRlZnnXEv3sGqFfoFQgoiUDRHsW
+	 ms4+A3csrpd//IE8OsZU9VxnqY6ZDpB5VRZUFyCQQ4jMDWDtbPeuzT4rgTMRaSYpA5O7d
+	 JmT/Huq0/PEYSo8YF2ocOxgp7OLusSayZn66xCBXjqs1X+OQbVztxNTPjGyTivkWoj4NQ
+	 tlNFeQmGKeA8nzfLqnVqJGQv2JAx7UWOB4EnNVThiDkHOSm5ZkW0Tbz+3B69s6oTVLQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797888262;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=AYb2JOYgLqhBJf/jScfrcBDP92wKk4wCErTKx+8ElZ0=;
+	b=zrUkgFkcP6YPQDRhb6x1k7PCdAHt28aHRCFnI9cTFyhsMVJwTr0ykg1GfNZ5ESUMahHk
+	 3Pg8hCWh3NlALUJl4n39qbc+C4FDux0l1wEGxSgvsg1mJtlUpWM8JubltMvj8y3wCk/qI
+	 SAp9mGmUeMPWXGEvPsrgtwn7qYkDduqLqA4seAC0xjQ88afgyOLPrnRwm07kf5n43jajE
+	 6l1i3hGIBEs2zXh+xjNEmj+8IhGJgmJdL7A3a3bu6xWROtZZNbwZRM2AthRMRjJM2J8vX
+	 8jU9/ADjJbm9hkEP7Ld02k6krYXJFtvom0wwTC1YKV9y8d/ckn9r+H37kcCrLCrvUsg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sBg+9E80;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
+Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C39F606A31A;
-	Mon, 21 Dec 2026 21:05:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92E2E606A31A
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 21:24:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92E2E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vl4MH+pl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EB741F000D9;
-	Mon, 21 Dec 2026 21:05:35 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sBg+9E80
+Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-680956596cbso218984d50.0
+        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 13:24:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797888260; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ci6VSV3fatoMu941nsM6OULIXwZiufS0KaRTeO0H2BzjAdRAd8p4Z8i8n/F9dS8McR
+         eWqV8psO8qeLs+kf/7KhZpYn2q64jqp+188iM/LgGurMfdEnvRiUP5h9q9L6+/beJenI
+         9RB3j6Usll+SK3M93vPBpYiWNcXYDqkzJqNr+V4e9ux3Kig9ISIjppWHva9pEg/L7sNs
+         vb01lIVIBCLqrV31CVCVW5wB+0BMUB0UV5eILTIa/k2co/M9c/kWeqhDOyhyg5CLRaNz
+         FW0LMzrNleqtDe3GwA/iS7N6i2rX4o8/G+axkYCnKHHL7s93uK1Lu1pZeZCQV/bDhCqw
+         OnHA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=AYb2JOYgLqhBJf/jScfrcBDP92wKk4wCErTKx+8ElZ0=;
+        fh=B2tNkZXbHwnHF1bq5uU2BWOvpxlyQWc5ypUgcV0xM+Q=;
+        b=rLmtVgLn+IEfo7DuycH8BAt4M5DR26fMenI93pjKvsDypLX7xDOj51Rn7qC2BvbYLj
+         hDIlRdwgzmHDLXNWP3C4dSBdKqRiDZYWbqa9bBVhL2adR9586NxKKDwprZwwA/Sbpf4A
+         JdV4rdPUQ3kSI4r2sZ36tvRLWMre/4hMDP2dbwWAmmXiBVJHRtt5M4rSwmNBCKQYCN7H
+         23DgkVdIDXtYRQdOblUCXmY6fcBJmmcgWORFskC4iHo+BvraoWndk55woPPa6mBHrrlG
+         Z49Tg7T3kPuNNak7H1XM8hGxf7KofEkBat/Bjo7Almg/4dJPFKbf8qgCKxlbQztknCSj
+         GD5g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797887135;
-	bh=WAFCV7ow6siyNDlSlg4y+g1sHCPCM8NIoD6pGCw6kH8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=vl4MH+plqYUeCxbMsOdCKAFwfOrc/olzi1IwEoYp2sMfEuQltei/ci4APBYVJCLKj
-	 AN6Ov5nCE0/Gzy/j+o0NlBZcZ1CegeN6yj9wfArSvcWue5Z6z9NQb8omrFbyygEDZP
-	 RDVace5KaF2k4Jy8YwAZWf3YzoRAsq1vbnQwnuoY=
-Date: Mon, 21 Dec 2026 13:05:34 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Julian Sun <sunjunchao@bytedance.com>
-Cc: David Hildenbrand <david@kernel.org>, Tejun Heo <tj@kernel.org>, Jan
- Kara <jack@suse.cz>, Jens Axboe <axboe@kernel.dk>, Johannes Weiner
- <hannes@cmpxchg.org>, Shakeel Butt <shakeel.butt@linux.dev>,
- "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
- <mhocko@suse.com>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
- cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] backing-dev: convert cgwb_release_mutex to
- rw_semaphore
-Message-Id: <20261221130534.5d259c40dee0122287bbc72f@linux-foundation.org>
-In-Reply-To: <e413d2fe-61e9-4a97-a215-03104b05f3c9@bytedance.com>
-References: <20261220114842.3175722-1-sunjunchao@bytedance.com>
-	<20261220214435.0564bd1652dcc1aeb64eb2c8@linux-foundation.org>
-	<e413d2fe-61e9-4a97-a215-03104b05f3c9@bytedance.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=gmail.com; s=20260707; t=1797888260; x=1798493060; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AYb2JOYgLqhBJf/jScfrcBDP92wKk4wCErTKx+8ElZ0=;
+        b=sBg+9E80Rn9AdFjVt3nMEO5UffaOqHOPY40uJWDYBUDFjQ48VjFgF1J0veC5j2vLqw
+         afzDSoOuiP6nTF+YEfCAj48R3FSjWC86rB+XY50u8Fp4rkipx2fwM7jr5NAWVocU87jT
+         yBF2b4EP55uujxHnAhw53wAoVXsalceq3Pp2lvNt3eWwKFugDA7dZIzDi3xNAYFmeLTt
+         RtY1epOGEjMy38lXnmyRq41Di5TrtcOmC+HtAHvO3NW7aL8rJwt625XfvqttIV9FIgT9
+         9MIbkH11C9J5JjZHPA+JTT3+FCpDRfyWgqwdsm2RUt0vi4lB0PKcKujLf/9nImNKnLmu
+         I2Fg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797888260; x=1798493060;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=AYb2JOYgLqhBJf/jScfrcBDP92wKk4wCErTKx+8ElZ0=;
+        b=tNf29V4rKLBjQhwNBU3lMOSCRdAn4HIfAiygulc/i7M+1QM+/9DV8ppvN627nv40TP
+         EmnyA5VH1Evm/ON8P2+fQb+jo1yl+AlmdPxGvsrUYki6Y+LTrs4B0KgT91to6i4fTodH
+         9xcJ1Fl2iLxe746zrGvC/O/ICegkeRO8I26fik4yRFOmH1C9wEJrKG9NCsJya5fL+De/
+         0f+RruQbwPdOtfQ2J4ATVokbu1L7phBNlIBabRlZpLvnNLkSazh9DlzwPyTpMNNenwew
+         vJSDif8aUuZUL5ueHsDeqrVjUps5G+8CWZAfC3mibJG9yQAPMQycJ2k5ijsiuspdKWAW
+         ZWvA==
+X-Forwarded-Encrypted: i=1; AL+hErFXYw/RbtPQY3pvc3U5W7X/ZkOvAxWSnorx5jaqeR6uFnXRN5RPdwwXtjev79kYDVY+6u7bGRW91yQYjhDg@vger.kernel.org
+X-Gm-Message-State: AB4q+uHPeq/seupjSgLenbA2fRmLAx5ogBj5bsH6/gs4O8I60Scsvy01
+	HeM9W9qvDaQuhI3L4uxMZVqJc5AbExFkhrk6j4f/bpS5srSESD8Cwak5/wb3675ZPtxThVVSznd
+	95KWw4fV++nfUJHC2foc/lKminp0UPqgyCgZf5kg=
+X-Gm-Gg: AZFdTZdXM7utt7gOkiasfRAfGQBRe/NFOabACT11yKZRg6FpxBfbvwY5vqO1nUZfnMQ
+	rfV7ejz0sD7EkbHObyfUXVDcK+Mungj4zwAtAPlfSQ/5hZMnuQEYgy9HcvxesKMmt8LiUS1LmsE
+	RJNETHNzR5eQS3exXdaJRNIKsJ7eTWVwgNojBGmHDGG1mgy/GQtfAMzqKas6C3SfsK+0Kmsh5jf
+	neRQ7WqvYh+ugXTOQITGLqwacB1ypln5Qy+ucbFt7RX8LPJmuADszg2OKa/Y7WQNknxaO49fSAg
+	mlAFFFstPvmisdAUfzBShhr1PZBaSjE9jCls/HX/PJ2iGwvKNJoRXOOtegnMkps5awqU/E3MYk7
+	TSX5W8LMofL7+q+2vdEBryoAirtCblcNFg46h1XpJJLdbs/vc2UPQru/1
+X-Received: by 2002:a05:690e:11ca:b0:67d:b54b:3cb8 with SMTP id
+ 956f58d0204a3-6820eb20eedmr4397d50.34.1797888260604; Mon, 21 Dec 2026
+ 13:24:20 -0800 (PST)
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -63,383 +100,123 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+From: dave mad maxXx <davemadmaxxx@gmail.com>
+Date: Mon, 21 Dec 2026 18:25:29 -0300
+X-Gm-Features: Aa3M54pbdc_kuLJ2ZxW-ZEFSDUr1k94i4jcaKB1U3OTS3cxDWF1k1_do4JLS7Gc
+Message-ID: <CADy8qZg=2XHb9=wU2gG7e7hjUpP62uROJmy_8R58tMqZkdh9Yw@mail.gmail.com>
+Subject: [PATCH] hfs: propagate errors from B-tree parent updates
+To: Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, 
+	linux-fsdevel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 21 Dec 2026 14:12:27 +0800 Julian Sun <sunjunchao@bytedance.com> wrote:
+hfs_brec_insert() and hfs_brec_remove() ignore the return value of
+hfs_brec_update_parent(), reporting success even if updating an index
+key fails. hfs_brec_update_parent() also ignores failures from
+__hfs_brec_find() and leaks the parent reference when no predecessor
+record is found.
 
-> On 12/21/26 1:44 PM, Andrew Morton wrote:
-> > On Sun, 20 Dec 2026 19:48:42 +0800 Julian Sun <sunjunchao@bytedance.com> wrote:
-> > 
-> >> Commit 3ee7e8697d58 ("bdi: Fix another oops in wb_workfn()") introduced
-> >> bdi->cgwb_release_mutex to synchronize cgwb_bdi_unregister() with
-> >> concurrent cgwb_release_workfn() executions.
-> >>
-> >> Because cgwb_release_wq is a WQ_PERCPU workqueue (max_active = 1 per
-> >> CPU), multiple cgwb_release_workfn() workers for distinct dying cgroup
-> >> writeback structures on the same bdi can execute concurrently across
-> >> CPUs.  Using a mutex serializes all of them: if one worker stalls in
-> >> wb_shutdown() -> flush_delayed_work(&wb->dwork), all other
-> >> cgwb_release_workfn() workers on that bdi block behind it, delaying
-> >> memcg/blkcg teardown across the host.  We have observed this in
-> >> production, with multiple cgwb_release_workfn() workers blocked in
-> >> D state waiting on cgwb_release_mutex behind a stalled wb_shutdown().
-> >>
-> >> All operations performed by cgwb_release_workfn() under the lock act on
-> >> per-wb state or are already synchronized internally (wb->work_lock is
-> >> per-wb, cgwb_remove_from_bdi_list() acquires cgwb_lock, and css_put()
-> >> and blkcg_unpin_online() are atomic).  Only cgwb_bdi_unregister() needs
-> >> exclusive synchronization against in-flight cgwb_release_workfn()
-> >> workers.
-> > 
-> > Looks like a decent change just for more-concurrency reasons, but what
-> > is causing workers to get stuck like this?
-> 
-> Inside cgwb_release_workfn(), wb_shutdown(wb) calls 
-> flush_delayed_work(&wb->dwork), waiting for any in-flight wb_workfn()
-> on that dying cgroup to finish.  On multi-tenant hosts, a single dying
-> cgroup can stall in wb_workfn() for minutes (e.g. draining a large dirty
-> backlog under tight blk-throttle/iocost limits or slow/degraded storage).
-> 
+Propagate the update errors and drop the pending split node reference
+on insertion failure. When searching the parent, accept -ENOENT only
+if a valid predecessor record exists, and release the acquired parent
+on either error path.
 
-I have a reliable repro for this stall.
+Keep fd->bnode on the node whose reference is held when ascending the
+tree or returning from a failed split. Also propagate a failure from
+the recursive index insertion after dropping its temporary references.
 
-tl;dr: your diagnosis is close but not fully accurate.  This patch
-doesn't help.  This problem and your colleague Jia's
-(https://lore.kernel.org/20261221144045.20429-1-zhujia.zj@bytedance.com)
-have almost the same root cause.  A workaround is to increase
-/sys/devices/virtual/workqueue/writeback/max_active.
+Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+---
+This follow-up applies on top of the reviewed HFS v2.
 
-- The stall is not a cgroup draining a large dirty backlog:
-  cgwb_release_workfn() runs only after the last reference to the
-  struct bdi_writeback is dropped, every attached inode holds one, so
-  there is nothing left to write.  The release waits because its final
-  wb_workfn() run, requested by wb_shutdown(), cannot start: all
-  max_active work items of the workqueue bdi_wq are other cgroups'
-  wb_workfn() instances asleep in blk_mq_get_tag().
+Validation: checkpatch reported 0 errors and 0 warnings. All HFS
+objects compiled and linked into hfs.o using a prepared 7.4-rc4
+build tree and the matching HFS header. Full module validation was
+blocked by the missing Module.symvers. Runtime xfstests, KASAN and
+lockdep were not run for this follow-up.
 
-- The stall lasts until IO completion lets one of the sleeping
-  wb_workfn() callers free up a bdi_wq slot.
+ fs/hfs/brec.c | 30 +++++++++++++++++++++++-------
+ 1 file changed, 23 insertions(+), 7 deletions(-)
 
-- This rw_semaphore patch does not shorten the stall.  It moves the
-  wait from bdi->cgwb_release_mutex into wb_shutdown().
+diff --git a/fs/hfs/brec.c b/fs/hfs/brec.c
+index 8ef270f..95e4108 100644
+--- a/fs/hfs/brec.c
++++ b/fs/hfs/brec.c
+@@ -146,7 +146,11 @@ skip:
+                        hfs_bnode_put(new_node);
+                        return res;
+                }
+-               hfs_brec_update_parent(fd);
++               res = hfs_brec_update_parent(fd);
++               if (res) {
++                       hfs_bnode_put(new_node);
++                       return res;
++               }
+        }
 
-- Your stall and Jia's have the same root cause: code waits for a
-  wb_workfn() run and the device makes it slow.  They differ in where
-  the waiter is queued.
+        if (new_node) {
+@@ -268,7 +272,7 @@ skip:
 
+        hfs_bnode_dump(node);
+        if (!fd->record)
+-               hfs_brec_update_parent(fd);
++               return hfs_brec_update_parent(fd);
+        return 0;
+ }
 
-A way to attack this might be to prevent exiting cgroups from getting
-stuck waiting for a bdi_wq slot when possible.  The common case is for
-this path to finally obtain that slot then to do nothing useful with it
-- there's no dirty memory, no writeback is in flight, wb->work_list is
-empty.
+@@ -419,9 +423,15 @@ again:
+        parent = hfs_bnode_find(tree, node->parent);
+        if (IS_ERR(parent))
+                return PTR_ERR(parent);
+-       __hfs_brec_find(parent, fd);
+-       if (fd->record < 0)
++       res = __hfs_brec_find(parent, fd);
++       if (res && res != -ENOENT) {
++               hfs_bnode_put(parent);
++               return res;
++       }
++       if (fd->record < 0) {
++               hfs_bnode_put(parent);
+                return -ENOENT;
++       }
+        hfs_bnode_dump(parent);
+        rec = fd->record;
 
-This won't help Jia's stall - there a waiter sits on one wb's
-work_list, not on a bdi_wq slot.  Fixing this looks...  more involved.
+@@ -446,8 +456,11 @@ again:
+                        printk(KERN_DEBUG "splitting index node...\n");
+                        fd->bnode = parent;
+                        new_node = hfs_bnode_split(fd);
+-                       if (IS_ERR(new_node))
++                       if (IS_ERR(new_node)) {
++                               hfs_bnode_put(parent);
++                               fd->bnode = node;
+                                return PTR_ERR(new_node);
++                       }
+                        parent = fd->bnode;
+                        rec = fd->record;
+                        rec_off = tree->node_size - (rec + 2) * 2;
+@@ -474,7 +487,7 @@ skip:
+        hfs_bnode_dump(parent);
 
+        hfs_bnode_put(node);
+-       node = parent;
++       node = fd->bnode = parent;
 
+        if (new_node) {
+                __be32 cnid;
+@@ -508,9 +521,12 @@ skip:
+                        fd->bnode = node;
+                        return res;
+                }
+-               hfs_brec_insert(fd, &cnid, sizeof(cnid));
++               res = hfs_brec_insert(fd, &cnid, sizeof(cnid));
+                hfs_bnode_put(fd->bnode);
+                hfs_bnode_put(new_node);
++               fd->bnode = node;
++               if (res)
++                       return res;
 
-So I dunno.  Maintainers call, but my vote is "do nothing".  I don't
-many people are hitting this and you can work around it by increasing
-max_active.  Mainline defaults max_active to 1024 and your 5.15 kernel
-defaults to 256 so maybe the mainline default is enough.
-
-
-How to reproduce the cgwb_release_workfn() stall:
-
-- Kernel with CONFIG_CGROUP_WRITEBACK and CONFIG_BLK_CGROUP.  ext4 on
-  a device-mapper device whose I/O can be stopped with "dmsetup
-  suspend" and restarted with "dmsetup resume".
-
-- Lower /sys/devices/virtual/workqueue/writeback/max_active to 16, so
-  that few cgroups are needed.
-
-- Create max_active + 8 cgroups, with one dirty writer in each, then
-  run "dmsetup suspend".  The writers' wb_workfn() instances now sleep
-  in blk_mq_get_tag() and fill every slot of bdi_wq.
-
-- rmdir more cgroups that have an inode attached, so that each has a
-  struct bdi_writeback to release.  Time their cgwb_release_workfn()
-  calls.
-
-- The releases stall until "dmsetup resume", then all finish within
-  4 to 8 milliseconds.  With two fewer sleeping writers than
-  max_active, they finish at once.
-
-- /proc/PID/stack of the release workers: the first is in
-  __flush_work() called from wb_shutdown(), the others are in
-  __mutex_lock().  show_all_workqueues() shows the "writeback"
-  workqueue with "inactive: wb_workfn".
-
-
-A script which does this:
-
-#!/bin/bash
-# cgwb-release-stall-repro.sh - cgroup writeback release stall
-#
-# Removing a cgroup that wrote to a block device makes the kernel run
-# cgwb_release_workfn(), which calls wb_shutdown() and waits for one last
-# wb_workfn() run on the "writeback" workqueue (bdi_wq).  If all max_active
-# slots of that workqueue hold wb_workfn() instances asleep in
-# blk_mq_get_tag() (the device does not complete I/O), the release waits
-# until the device moves; later releases of the bdi wait on
-# bdi->cgwb_release_mutex.  The script stops a dm-delay device, fills the
-# workqueue, removes cgroups and times the releases; a control pass keeps
-# two slots free.  Needs root, cgroup v2 (io, memory), tracefs,
-# CONFIG_CGROUP_WRITEBACK, dm-delay, loop, mkfs.ext4.  Use a throwaway VM.
-# Usage: cgwb-release-stall-repro.sh [-m SLOTS] [-k EXTRA] [-t SECONDS]
-#   [-r RELEASES] [-n]  defaults 16, 8, 20, 8; -n never stops the device
-# Runtime about two minutes.  max_active is restored on exit.
-
-M=16 K=8 T=20 R=8 NOSTOP=0
-while getopts "m:k:t:r:nh" o; do
-	case $o in
-	m) M=$OPTARG ;; k) K=$OPTARG ;; t) T=$OPTARG ;; r) R=$OPTARG ;;
-	n) NOSTOP=1 ;; *) sed -n '2,16p' "$0"; exit 2 ;;
-	esac
-done
-D=4	# requests the stopped device holds; those writers return at once
-WQ=/sys/devices/virtual/workqueue/writeback
-CG=/sys/fs/cgroup/repro
-MNT=/mnt/repro
-say() { echo "[$(date +%T)] $*"; }
-die() { echo "ERROR: $*" >&2; exit 1; }
-now() { date +%s.%N; }
-sec() { awk -v a="$1" -v b="$2" 'BEGIN{printf "%.3f", b-a}'; }
-
-# ---- 1. checks
-say "1. checking requirements"
-[ "$(id -u)" = 0 ] || die "run as root"
-[ "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs ] || die "cgroup v2 is not mounted on /sys/fs/cgroup"
-for c in memory io; do
-	grep -qw $c /sys/fs/cgroup/cgroup.controllers || die "cgroup controller $c missing"
-done
-for c in dmsetup mkfs.ext4 losetup taskset; do
-	command -v $c >/dev/null || die "$c not found"
-done
-[ -d $WQ ] || die "$WQ missing: kernel too old for the writeback workqueue sysfs"
-modprobe loop 2>/dev/null; modprobe dm-delay 2>/dev/null
-dmsetup targets | grep -qw delay || die "dm-delay target not available"
-[ -d /sys/kernel/tracing/events ] ||
-	mount -t tracefs none /sys/kernel/tracing 2>/dev/null
-TR=/sys/kernel/tracing
-[ -w $TR/trace_marker ] || die "tracefs not available"
-cfg=unknown
-if [ -r /proc/config.gz ]; then
-	cfg=$(zcat /proc/config.gz | grep '^CONFIG_CGROUP_WRITEBACK=' || echo "not set")
-fi
-say "   CONFIG_CGROUP_WRITEBACK: $cfg"
-case "$cfg" in "not set") die "CONFIG_CGROUP_WRITEBACK is not enabled" ;; esac
-nodes=$(ls -d /sys/devices/system/node/node[0-9]* 2>/dev/null | wc -l)
-[ "$nodes" -le 1 ] || say "   note: $nodes NUMA nodes; max_active may be split per node"
-BACK=/var/tmp
-[ "$(stat -fc %T /dev/shm 2>/dev/null)" = tmpfs ] && BACK=/dev/shm
-say "   backing file directory: $BACK"
-say "   kernel: $(uname -r)"
-
-# ---- saved state, restored by cleanup
-old_max=$(cat $WQ/max_active)
-old_scope=$(cat $WQ/affinity_scope 2>/dev/null)
-old_wb=$(cat /proc/sys/vm/dirty_writeback_centisecs)
-old_db=$(cat /proc/sys/vm/dirty_bytes)
-old_bb=$(cat /proc/sys/vm/dirty_background_bytes)
-old_dr=$(cat /proc/sys/vm/dirty_ratio)
-old_br=$(cat /proc/sys/vm/dirty_background_ratio)
-GATE=0 LOOP1= LOOP0= SYNCPID= MADE_FS=0 NF=0
-cleanup() {
-	trap - EXIT INT TERM
-	say "8. cleanup"
-	[ $GATE = 1 ] && dmsetup resume repro_gate 2>/dev/null
-	[ -n "$SYNCPID" ] && kill $SYNCPID 2>/dev/null
-	for i in $(seq 1 20); do
-		[ -z "$(grep -ls blk_mq_get_tag /proc/[0-9]*/stack 2>/dev/null)" ] && break
-		sleep 1
-	done
-	for d in $CG/*/; do rmdir "$d" 2>/dev/null; done
-	[ $MADE_FS = 1 ] && umount $MNT 2>/dev/null
-	rmdir $MNT 2>/dev/null
-	[ -n "$LOOP0" ] && losetup -d $LOOP0 2>/dev/null
-	dmsetup remove --retry repro_gate 2>/dev/null
-	[ -n "$LOOP1" ] && losetup -d $LOOP1 2>/dev/null
-	rm -f $BACK/repro-gate.img
-	rmdir $CG 2>/dev/null
-	echo $old_wb > /proc/sys/vm/dirty_writeback_centisecs
-	if [ "$old_db" != 0 ]; then echo $old_db > /proc/sys/vm/dirty_bytes
-	else echo $old_dr > /proc/sys/vm/dirty_ratio; fi
-	if [ "$old_bb" != 0 ]; then
-		echo $old_bb > /proc/sys/vm/dirty_background_bytes
-	else echo $old_br > /proc/sys/vm/dirty_background_ratio; fi
-	[ -n "$TR" ] && echo 0 > $TR/events/workqueue/workqueue_execute_end/enable
-	[ -n "$old_scope" ] && echo "$old_scope" | sed 's/ .*//' > $WQ/affinity_scope 2>/dev/null
-	echo $old_max > $WQ/max_active
-	say "   restored max_active=$old_max"
-}
-trap cleanup EXIT INT TERM
-
-# ---- 2. workqueue
-say "2. writeback workqueue max_active $old_max -> $M, affinity_scope -> system"
-[ -w $WQ/affinity_scope ] && echo system > $WQ/affinity_scope
-echo $M > $WQ/max_active || die "cannot set max_active"
-echo 1073741824 > /proc/sys/vm/dirty_background_bytes
-echo 2147483648 > /proc/sys/vm/dirty_bytes
-
-# ---- 3. device, filesystem, cgroups
-say "3. building the stoppable device: file in $BACK -> loop -> dm-delay -> loop (direct I/O) -> ext4"
-truncate -s 512M $BACK/repro-gate.img
-LOOP1=$(losetup -f --show $BACK/repro-gate.img) || die "losetup"
-echo "0 1048576 delay $LOOP1 0 0" | dmsetup create repro_gate || die "dmsetup create"
-LOOP0=$(losetup -f --show --direct-io=on /dev/mapper/repro_gate) || die "losetup direct-io"
-b=${LOOP0#/dev/}
-echo none > /sys/block/$b/queue/scheduler 2>/dev/null
-echo $D > /sys/block/$b/queue/nr_requests
-echo 0 > /sys/block/$b/queue/wbt_lat_usec 2>/dev/null
-echo 4 > /sys/block/$b/queue/max_sectors_kb
-mkfs.ext4 -q -F -O ^has_journal -E lazy_itable_init=0,lazy_journal_init=0,nodiscard $LOOP0 || die mkfs
-mkdir -p $MNT; mount -o lazytime,noatime $LOOP0 $MNT || die mount; MADE_FS=1
-say "   $LOOP0 nr_requests=$(cat /sys/block/$b/queue/nr_requests) scheduler=$(cat /sys/block/$b/queue/scheduler)"
-echo "+io +memory" > /sys/fs/cgroup/cgroup.subtree_control 2>/dev/null
-mkdir -p $CG; echo "+io +memory" > $CG/cgroup.subtree_control || die "cgroup controllers"
-NF=$((M + D + K))
-say "   creating $NF writer cgroups, one preallocated 4 KiB file each"
-for i in $(seq 1 $NF); do
-	mkdir $CG/w$i
-	( echo $BASHPID > $CG/w$i/cgroup.procs
-	  dd if=/dev/zero of=$MNT/w$i bs=4k count=1 conv=fsync status=none ) &
-	[ $((i % 32)) = 0 ] && wait
-done; wait; sync
-
-# Finished releases are counted from the workqueue_execute_end trace event
-# of cgwb_release_workfn; markers share its monotonic clock.
-mark() { echo "$1" > $TR/trace_marker; }
-blocked() { grep -ls blk_mq_get_tag /proc/[0-9]*/stack 2>/dev/null | wc -l; }
-relstacks() { grep -ls cgwb_release_workfn /proc/[0-9]*/stack 2>/dev/null; }
-# prints: releases done since "rmdir", of those done before "resume",
-# seconds rmdir -> last release, seconds resume -> last release
-relinfo() {
-	awk '$5=="tracing_mark_write:" {m[$6]=$4+0}
-	$5=="workqueue_execute_end:" && $NF=="cgwb_release_workfn" {e[++n]=$4+0}
-	END {r=m["rmdir"]; s=m["resume"]; c=0; b=0; l=0
-	for (i=1; i<=n; i++) if (e[i]>=r) {c++; l=e[i]; if (s && e[i]<s) b++}
-	printf "%d %d %.3f %.3f\n", c, b, (c ? l-r : 0), (s && l ? l-s : 0)}' \
-	$TR/trace
-}
-
-# pass NAME NWRITERS STOP(1|0) HOLD_SECONDS EXPECT_ASLEEP
-# sets P_BLOCKED P_DURING (releases done while stopped) P_TOTAL P_AFTER
-pass() {
-	local name=$1 nw=$2 stop=$3 hold=$4 expect=$5 i p t0 info tick
-	say "   [$name] staging $R release cgroups (write 4 KiB, fsync, unlink, sync)"
-	for i in $(seq 1 $R); do
-		mkdir $CG/$name-r$i
-		( echo $BASHPID > $CG/$name-r$i/cgroup.procs
-		  dd if=/dev/zero of=$MNT/$name-r$i bs=4k count=1 conv=fsync status=none
-		  rm -f $MNT/$name-r$i ) &
-	done; wait; sync
-	say "   [$name] dirtying one page in each of $nw writer cgroups"
-	for i in $(seq 1 $nw); do
-		( echo $BASHPID > $CG/w$i/cgroup.procs
-		  dd if=/dev/zero of=$MNT/w$i bs=4k count=1 conv=notrunc status=none ) &
-		[ $((i % 32)) = 0 ] && wait
-	done; wait
-	echo mono > $TR/trace_clock; echo 16384 > $TR/buffer_size_kb
-	echo 1 > $TR/events/workqueue/workqueue_execute_end/enable
-	echo 1 > $TR/tracing_on; echo > $TR/trace
-	if [ $stop = 1 ]; then
-		say "   [$name] stopping the device (dmsetup suspend --noflush)"
-		dmsetup suspend --noflush repro_gate; GATE=1
-	fi
-	say "   [$name] starting writeback in all writer cgroups"
-	taskset -c 0 sh -c 'echo 360001 > /proc/sys/vm/dirty_writeback_centisecs; echo 360000 > /proc/sys/vm/dirty_writeback_centisecs'
-	if [ $stop = 1 ]; then
-		for tick in $(seq 1 120); do
-			[ "$(blocked)" -ge "$expect" ] && break
-			sleep 0.5
-		done
-		sleep 1
-		P_BLOCKED=$(blocked)
-		say "   [$name] $P_BLOCKED flush workers asleep in blk_mq_get_tag() (wanted $expect; max_active $M)"
-		[ "$P_BLOCKED" -ge "$expect" ] || return 1
-	else
-		sleep 3; P_BLOCKED=$(blocked)
-	fi
-	say "   [$name] removing $R cgroups that each own a struct bdi_writeback"
-	mark rmdir; t0=$(now)
-	for i in $(seq 1 $R); do rmdir $CG/$name-r$i || return 1; done
-	while :; do
-		set -- $(relinfo); info=$1
-		[ "$info" -ge $R ] && break
-		[ $(awk -v a=$t0 -v b=$(now) -v h=$hold 'BEGIN{print (b-a>=h)}') = 1 ] && break
-		sleep 0.05
-	done
-	if [ "$info" -lt $R ]; then
-		say "   [$name] after $(sec $t0 $(now)) s: $info of $R releases finished"
-		for p in $(relstacks | head -12); do
-			p=${p#/proc/}; p=${p%/stack}
-			if grep -q __flush_work /proc/$p/stack; then
-				say "   [$name] release worker $p ($(cat /proc/$p/comm)), holds the mutex, waits for wb_workfn:"
-				sed 's/^/        /' /proc/$p/stack | head -8
-				break
-			fi
-		done
-		for p in $(relstacks | head -12); do
-			p=${p#/proc/}; p=${p%/stack}
-			grep -q __flush_work /proc/$p/stack && continue
-			say "   [$name] release worker $p ($(cat /proc/$p/comm)), waiting for the mutex (the mutex_lock call, offset 0x51):"
-			sed 's/^/        /' /proc/$p/stack | head -3
-			break
-		done
-		say "   [$name] tasks inside cgwb_release_workfn(): $(relstacks | wc -l), of which in __flush_work(): $(grep -ls __flush_work $(relstacks) 2>/dev/null | wc -l)"
-	fi
-	if [ $stop = 1 ]; then
-		say "   [$name] resuming the device"
-		mark resume; dmsetup resume repro_gate; GATE=0
-	else
-		mark resume
-	fi
-	for tick in $(seq 1 2400); do
-		set -- $(relinfo); [ "$1" -ge $R ] && break
-		sleep 0.01
-	done
-	set -- $(relinfo)
-	P_DURING=$2; P_TOTAL=$3; P_AFTER=$4
-	[ "$1" -ge $R ] || { P_TOTAL=never; P_AFTER=never; }
-	for tick in $(seq 1 120); do
-		[ "$(blocked)" = 0 ] && [ "$(awk '{print $1+$2}' /sys/block/$b/inflight)" = 0 ] && break
-		sleep 1
-	done
-	sleep 1
-	return 0
-}
-
-REPRO=0
-if [ $NOSTOP = 1 ]; then
-	say "4-6. never-stopped run (option -n)"
-	pass nostop $NF 0 $T 0
-	say "RESULT never-stopped: release took $P_TOTAL s (no stall expected)"
-	exit 0
-fi
-
-say "4-6. stalled run: $((NF)) writers, device stopped for $T s"
-pass stall $NF 1 $T $M || { say "   the writeback workqueue did not fill"; echo "NOT REPRODUCED: workqueue never filled ($P_BLOCKED asleep, wanted $M)"; exit 1; }
-S_BLOCKED=$P_BLOCKED S_DURING=$P_DURING S_TOTAL=$P_TOTAL S_AFTER=$P_AFTER
-say "7. control run: only $((M - 2)) slots held, two stay free"
-pass ctrl $((M + D - 2)) 1 $T $((M - 2)) || { echo "NOT REPRODUCED: control did not set up"; exit 1; }
-C_BLOCKED=$P_BLOCKED C_DURING=$P_DURING C_TOTAL=$P_TOTAL C_AFTER=$P_AFTER
-
-echo
-printf '%-9s %-8s %-18s %-22s %s\n' run "asleep" "done-while-stopped" "rmdir-to-all-done(s)" "after-resume(s)"
-[ "$S_DURING" -ge $R ] && S_AFTER=n/a
-printf '%-9s %-8s %-18s %-22s %s\n' stalled $S_BLOCKED $S_DURING $S_TOTAL $S_AFTER
-[ "$C_DURING" -ge $R ] && C_AFTER=n/a
-printf '%-9s %-8s %-18s %-22s %s\n' control $C_BLOCKED $C_DURING $C_TOTAL $C_AFTER
-echo "(done-while-stopped: releases finished before the device was resumed, of $R)"
-if [ "$S_DURING" = 0 ] && [ "$C_DURING" -ge $R ] &&
-   [ $(awk -v s=$S_TOTAL -v t=$T 'BEGIN{print (s>=t)}') = 1 ] &&
-   [ $(awk -v c=$C_TOTAL 'BEGIN{print (c<2)}') = 1 ]; then
-	echo "REPRODUCED: release stalled $S_TOTAL s while the device was stopped $T s; control released in $C_TOTAL s"
-else
-	echo "NOT REPRODUCED: stalled run $S_TOTAL s (released while stopped: $S_DURING of $R), control $C_DURING of $R while stopped, $C_TOTAL s"
-fi
-
+                if (!rec) {
+                        if (new_node == node)
