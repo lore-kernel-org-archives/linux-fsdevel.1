@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797845762;
-	b=k4jwp5+0NYk7VsF/WVCs05CjBsQSRLHv5iNcgox1EAceBg3EfdAYYg+TQLL1uz6n2T+f
-	 rxYQQKEspTT0Q7gsaJ2hCwGcz+2VmyzV9U1uFcosc8eE9R36eWb4m6anQgUHc+wFiqkxG
-	 jjO9ZnnG0jcoSy4Efo1rBX0lAjcI38i9PqYL84AEm5XmiFfVpJ6LfYULztx5J900maINf
-	 4OsX+DxaY4WRPSdaURObZtyXFmsumWsPJhpl7a5tCdEa2vTHZQBnj6Ectb3b5izLQU7j2
-	 a5kzjnscdf00ALx9UQiBD4wQBLqxWBJH4G0Age+6ALf/ayOoKA1x9d29jnX4W2mm8tQ==
+	t=1797847619;
+	b=CYtBso3bpB6/5rM/4N2rbadwFC9W9LK0OO+s/wsaGoEZFuNrikW2dxdWCIj5ABAeJdHC
+	 6FyCgvxWIwiku7Ez57PKr8+tSzovn4a/1zLJuV4a77vNj9Ti/iWeR+Tl2+i/q7YEQJfQt
+	 ufgl9ob9mUM9iIb69KVS/k31gENdS+aJ0TVjSjpzEpi6hdlGBcC0PXv3at1GByGjUMoEE
+	 kmrO21qIib8jU0xgAMLCRA7fea3FLA58aK+XtZtBimTEWtTYujBP9PMRagd181yGwg7JA
+	 URncC3VKZjswdU3IetatPXndeKPJTkM6Ke6wS8Jf54lkYn+bJQ6TNYLqwyZs7EX5HOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845762;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Hxz/pXYf68ao1nl+ZYzyyr1rnhqSBCZz1m6p0ox1kxM=;
-	b=WvdHW1Y6KeDlE8qUFD2udW966UqzFOwF4uRkC7h8LyHfac+PcdIU3coz9JhhVMJeV7yz
-	 4/BmvmxxKEYV3fvUh24RdxO+4/sIrrJFI05atMcJ2xcelZ7GZyCjfr5DoBNREW6AG5CLw
-	 Z9NC7Or/NiKAmWJNgSH8eO1F2RGlIQqPqor6Oe8A7YotVxXA1aMKATe64TsBBSbY4EukJ
-	 vH1AGuuWl6CaTj/Y7jBzGBKZrh08iK+xPbZUcnw6ns4FMqvW3lvCj6alAurjQPq/081oo
-	 130zHaJyXHkn7oQQY8K/e7R5qmwxo/SIDg7m3/wgMvrxonjdSHDq0+vwjPQl02ddjMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847619;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=cGLxHYFrzHhbY15c01da7G7FElrt67gEOpvOoADLsAM=;
+	b=wqOCLS5y1IxNZJISWTRy1oeF0Df8msTe8M949SB+OEaeMprlQ6fFn9dsHYRJQYs4rMxG
+	 Lno8XPi/Qdx64AguFPjsg3TmJpP3RXzk1+Njb1MFL3I73yqqbw0VJo+39F2ScdC7rxGzD
+	 sSbDOWQnpUvDcRkQROUNDJPKSpxw/8/+hAbI8Dj1oFajBUszzcDvkwg0OjeQ3cr3GMz8P
+	 vEDDwon0Bp9ySAG9DVY9r0N6eGQZierwlTFVTFM2yo1R0HezbKMYPwuJdE8joRfBI7mdp
+	 PA92vwiScU0UQRJRiqCC9xakeWwex8u2DDqAuBJzpoax1xjKP/ZKU/KQCmMlsiwdwoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=We8iqSX6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mUStBlIF;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D17606A33B;
-	Mon, 21 Dec 2026 09:36:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2770606A31A
+	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 10:06:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2770606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=We8iqSX6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDC961F000D9;
-	Mon, 21 Dec 2026 09:35:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797845762;
-	bh=Hxz/pXYf68ao1nl+ZYzyyr1rnhqSBCZz1m6p0ox1kxM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=We8iqSX6l3CH4UMHZ+WPLvsflRMrU/ukRDqkxIrrAJscxf29QvxVx5U3Fm9gfi53S
-	 Vben2cQ6SnIha1oWAUFGlDJO7ljR3fts7jroh9o3vSSXOJ5bU52FueJFuXp3PjrUMg
-	 GO+Q2MG7lB9ehyqZdSRmCledSo5tXreKX7hbWhYNbxJCKpIoGhmART+nBox79jm68S
-	 +Fs+B5+paoGCl56xKvMObPS/DFzR2lAGTG/FnC5S1UzdSUYmKQ8lYie2YrtKT/TI0Y
-	 oSSHE58JqTNTDcMeKz8+slkg7BXiCRtNP+Re+nLoEUeCNOVkYmfS5cQJU5hJMcEH/k
-	 3PNetg6w3fc/w==
-Date: Mon, 21 Dec 2026 10:35:56 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Eric Chanudet <echanude@redhat.com>
-Cc: linux-fsdevel@vger.kernel.org, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, "Paul E. McKenney" <paulmck@kernel.org>, 
-	NeilBrown <neil@brown.name>, Alexander Larsson <alexl@redhat.com>, Jan Kara <jack@suse.cz>, 
-	Jeff Layton <jlayton@kernel.org>, lkmm@lists.linux.dev
-Subject: Re: [PATCH 4/9] fs: unmount without a grace period when nothing else
- holds the mounts
-Message-ID: <20261221-bestseller-zinspolitik-dankbar-370bf245343f@brauner>
-References: <20261012-work-mount-gp_on_demand-proposal-v1-0-43f60221a7d0@kernel.org>
- <20261012-work-mount-gp_on_demand-proposal-v1-4-43f60221a7d0@kernel.org>
- <aup-0JQkE0sYoCpd@echanude.csb>
- <20261221-gesorgt-autoverkehr-parkdeck-8914dbff3030@brauner>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mUStBlIF
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-5804343488cso4021902b6e.1
+        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 02:06:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797847618; x=1798452418; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cGLxHYFrzHhbY15c01da7G7FElrt67gEOpvOoADLsAM=;
+        b=mUStBlIFFzJUrw5ixs9EKw7EeA6+0y97nT+aakGIFo0fwTDSLAkglSuzymiK4edbpg
+         n/ApHCrXjdt0eBB2uh7AZ8vmfd77PSzl6eD0QZlHhaiQKHsRg+QpWwwDVdChYvw2D8CU
+         E0oKpxeip8pVWxdiuOmpvO521kXm70w1oX8hS7niqonVz9twAMV3Br1mhkcTXj6QXxdr
+         4mp04EEuVP2Jfv+S4KQOYfU6im6RZPlcrhH40Et/esfwWJ2nahONR+oMhWPHzYD4VS8w
+         vZmDIiXCbYcx7lcvfn9c/2wYpLLLZxUrlrolJYOYtYvq03dzdldMZYjA9srQlhmKMV74
+         9gVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797847618; x=1798452418;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cGLxHYFrzHhbY15c01da7G7FElrt67gEOpvOoADLsAM=;
+        b=Wjxw60kbbUQsJnJvPvlDcVEK/wJ7PN76gBbgGlBtt44/wwoTpsP7ysnLsK6m3bniyS
+         szUxRHBo3QiuhZ0V5AWE3mrCw6N0XVUjj0uLDADihXWOA18KMLbE9aSrz391SvBQjeG6
+         0lLbNN1XU9TKQkZRic5p5dFmAaD6yenotKRBTUZMSepNpLSlOrLw5zB5lKnSYfIV2Fy6
+         RuKgfsNq10p5VPvq1YoUbdtG776rFjMoHvqYepMyp0X1zcaXF7YuQwd0fDCqyMF6mQJs
+         JmyqQu1xvOGG58L9TITl4ncE4p10O7ejzRfJtpOE7i7WsfSVnXeronsMyuHiWkYtrDV9
+         +X1w==
+X-Forwarded-Encrypted: i=1; AL+hErGmum20/kySbxCdVJ1XVpgmaoFMggGi54eRjgDr1vr/smbnbhafaw0w65JVgybpmm2h52pzvOnkO/gRhyEt@vger.kernel.org
+X-Gm-Message-State: AB4q+uFawiThfv9IhnQmECsDzue+XHRyhiUHya+NiRJd4Av8RzIBMghs
+	WklAtxYCoYIyDFp4eyPZ1QdjVHZ23G4as0y60ER7gJHMXRUmKzfUiM+cH4z+3dyGkucpkF9fgVO
+	escEzR4BhV6tX1XN4fIQF+8xGlDtFAw==
+X-Received: from iosd19.prod.google.com ([2002:a5d:9653:0:b0:9eb:3fa6:6257])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:1904:b0:4fb:b543:dc3c with SMTP id 5614622812f47-584ca097ec9mr4853131b6e.5.1797847617457;
+ Mon, 21 Dec 2026 02:06:57 -0800 (PST)
+Date: Mon, 21 Dec 2026 10:06:56 +0000
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -61,83 +75,60 @@ List-Subscribe: <mailto:linux-fsdevel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261221-gesorgt-autoverkehr-parkdeck-8914dbff3030@brauner>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261221100656.2133307-1-zhenwenliang@google.com>
+Subject: [PATCH] netfs: initialise cookie list heads before the allocation
+ error path
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: netfs@lists.linux.dev, linux-fsdevel@vger.kernel.org
+Cc: David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 21, 2026 at 09:41:59AM +0100, Christian Brauner wrote:
-> On Tue, Nov 03, 2026 at 07:51:04PM -0500, Eric Chanudet wrote:
-> > I think the RCU grace period can be skipped here?
->
-> So this whole umount codepath now has a formal model attached to it.
-> So I need to extend the model to include this and then prove it.
-> I see whether this holds up. Thanks!
+fscache_alloc_cookie() jumps to nomem if the key or aux allocation fails,
+and fscache_free_cookie() then runs list_empty()/list_del_init() on
+commit_link and list_del() on proc_link. Both are still zeroed at that
+point, so freeing warns and then dereferences NULL in list_del().
+Initialise both heads right after the cookie is allocated.
 
-Ok, it doesn't. The model already proves that.
+Reproduced on next-20261218 in an x86_64 VM: an NFSv3 mount with -o fsc,
+failslab set to fail the aux kmemdup() once during a lookup; stat() of a
+new file gave the WARNING at fscache_cookie.c:58, then "list_del
+corruption, ->next is NULL" and an oops. With this patch the lookup fails
+cleanly. The failure needs the small key/aux allocation to fail.
 
-> > Path walkers will reach mounts using the mount hashtable under RCU. A
-> > clone that hasn't been move_mount into a real namespace has not been
-> > through make_visible(), so it wasn't added to the hashtable. There is no
-> > path walker that can hold a ref to it. All refs beyond the alloc ref are
-> > from holders like bprm->file, which will release via normal ref
-> > counting.
+The problem was found, and this patch prepared, with the help of a
+formal analysis tool we are developing that uses AI assistance; I have
+reviewed the analysis and the patch.
 
-But in general: The grace period isn't just for rcu lookup. That's (1)
-in the commit message: mntput_no_expire() decrements the count without
-mount_lock as long as it sees a non-NULL ->mnt_ns under rcu_read_lock().
+Fixes: 7f3283aba39a ("fscache: Implement cookie registration")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+---
+ fs/netfs/fscache_cookie.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-The mounts of a detached mount tree have their anonymous mount namespace
-in ->mnt_ns until umount_tree() sets it to NULL. So the "normal ref
-counting" of those holders is exactly the lockless fastpath that needs
-the grace period.
-
-IOW:
-
-fd_tree = open_tree(AT_FDCWD, "/mnt", OPEN_TREE_CLONE);
-fd_file = openat(fd_tree, "file", O_RDONLY);
-
-P1                              P2
-close(fd_file)                  close(fd_tree)
--> mntput()
-   -> mntput_no_expire()
-      rcu_read_lock()
-      READ_ONCE(mnt->mnt_ns)
-      // still the anonymous mount namespace
-      --> preemption
-                                -> dissolve_on_fput()
-                                   -> umount_tree()
-                                      WRITE_ONCE(p->mnt_ns, NULL)
-                                   // fd_tree's reference
-                                   -> mntput()
-                                -> namespace_unlock()
-                                   -> mntput_unmounted()
-                                      // count == 2: own + P1
-                                      // never hashed: no grace period
-                                      -> mntput()
-                                         // slowpath: count == 1
-      mnt_dec_count(mnt)
-      // count == 0 and nobody frees the mount
-      rcu_read_unlock()
-
-And we leak the mount and the superblock with it. With the grace period
-P2 waits until P1 is done and P2's mntput() is the final one.
-
-That's hh_no_rcu_delay in the model. It has no rcu lookup at all and we
-still leak the mount:
-
-https://github.com/brauner/linux-formal/blob/main/kernel/mount/gp-on-demand-proposal/tla/traces/hh_no_rcu_delay.txt
-
-In your crun case the exec'd binary keeps holding the mount so nothing
-goes wrong. But mntput_unmounted() doesn't know whether a holder is in
-the middle of dropping its last reference.
-
-Note that the root of a mount namespace and every kern_mount() are never
-hashed either. So this would also skip the grace period for held mounts
-in put_mnt_ns() and kern_unmount() which would be another bug...
-
-And rcu lookup doesn't only find mounts through the hashtable. It starts
-at fs->pwd, fs->root or a dirfd and it gets from a child mount to its
-parent via "..". None of that needs the mount to be hashed.
-
+diff --git a/fs/netfs/fscache_cookie.c b/fs/netfs/fscache_cookie.c
+index 5a226f9cbdea..4e82d6cbde26 100644
+--- a/fs/netfs/fscache_cookie.c
++++ b/fs/netfs/fscache_cookie.c
+@@ -336,6 +336,8 @@ static struct fscache_cookie *fscache_alloc_cookie(
+ 	if (!cookie)
+ 		return NULL;
+ 	fscache_stat(&fscache_n_cookies);
++	INIT_LIST_HEAD(&cookie->commit_link);
++	INIT_LIST_HEAD(&cookie->proc_link);
+ 
+ 	cookie->volume		= volume;
+ 	cookie->advice		= advice;
+@@ -359,7 +361,6 @@ static struct fscache_cookie *fscache_alloc_cookie(
+ 	refcount_set(&cookie->ref, 1);
+ 	cookie->debug_id = atomic_inc_return(&fscache_cookie_debug_id);
+ 	spin_lock_init(&cookie->lock);
+-	INIT_LIST_HEAD(&cookie->commit_link);
+ 	INIT_WORK(&cookie->work, fscache_cookie_worker);
+ 	__fscache_set_cookie_state(cookie, FSCACHE_COOKIE_STATE_QUIESCENT);
+ 
 -- 
+2.98.0.rc2.307.g244b56dba8-goog
+
