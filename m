@@ -1,100 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797873817;
-	b=spMOhbsL2EZVXCwe275I0Z/TLmD9ENzv3yWlp9fy86YFDDTehHxpRrAg4Y5DyhU+qWat
-	 nlyyvYt1h+ZRYiNbPiiyfRfMafsMveKrSy2RznLsy0Jq3ZvM9dG0uvEXRT5tLNAC8m3Sa
-	 zal7WV2/77o9uCrwVqObEQHBysm9r654mIW5q4XAPcI35C9NYEgvhtpwlkmFJlMqpfjJz
-	 T3JPHVABEoLa23qfDCpI24F1wkn5RY6SQsIsjMzXoCY5+hNsLtXoxGE59K9t+dOzqH5/I
-	 EAOcvCT7hZmOxYfzrjtvZGXImLHamURaar8ta7B6fokF0DpdlfeDqHXC0Zf+QfJ3XCQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873817;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
-	b=GwOAtfh1RTGMZW17QK/D+YI8imxXb6UNnurGFevkj5ZjYaC8rC5UBaUhg/lWsLtMUMcG
-	 PMvB5bDzzydm2t6xmex1gKEd3BLgIn0ixvRGWqIgSs9tFgn81n7vJecZSY+M6qvxoujXu
-	 A/l0GAxVVYxeHmucWlSwdEgqhoL/Bz8pco+XBvHofYuZRClkhyt2HMuSLxozpXJfDhnsA
-	 TfXzR/+nwfhFdl8nIH/DAfDlTDUDYNWks1Itn9OnjlbUhYmGAsNwqn62HgRYgzPwNYEkL
-	 /OLsGOcGEGJkpfOBSqJyBKyqfUXTZdMRAKmT6QMuf3SF5xwr9wclCHN5nEAoJNSau0g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amacapital.net;
-	spf=pass smtp.mailfrom=amacapital.net;
-	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="SE/XU+FL";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797873895;
+	b=P1jUJBwj2JN/gkHv1paPOF47r2K2gzZKF0YESdJu0PJ0nAla0ryf4FEnupsP+y7vmlOU
+	 mUMdkB3B8N/jajlPD8AA5QvzYqs7JRtRcmU4c8lVeD6ad0pvAI3UO+tjNc51Hd6vQqDWn
+	 7xTlUgsHkd+pDRcrJfbcZlfCEVPz+fNEZLlZ0/Xzoq+ly4/pFk8MZ+CidkJCnpscrX5Ee
+	 Dm+ozedsVr6G05Srh4WoBsgltBNwCqjfIRL8s1icoTu7VsZp7j/L4R8TtXE/i2v2BV6We
+	 WyjCfJd7JD7XrIFXIFWKfR7xHFCiWZl+4PN65QBPrZ5qp7t/aY2C9kgAEBs72aJYX9w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873895;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=dzCpqcClL+1Id3de5oijkXxLd8L77uPDwlxt2Xj5W9Y=;
+	b=jHrJkrNavh53SSpjm20h1D8ZX0exy6WZyCU6eoPpyzbha1FS1nTDgBevRbAn1Qbj8sK0
+	 mPUW6r54p7Pl/LyYto6NJkMwbIW/HYyxBv8dw4bFeH/FaRtkspOEieg4Od4ljhvkrJsEU
+	 k2j4FCpHNo6DtBDEXSj6hxPFHgub7zXOMU8okco82njTQIJYHGQ/idW11E09D4tT7+zI3
+	 O2al++wUQ95BpBB4JAq29VxeK4xlHFhJeAR1+eL9Cbt+dpa1OwsVyvHljFh1naNzhBwzQ
+	 uiaVRO188l9WD1/+E2C6RYOe5E8i1e0ZtcsSE55a/pDeTKU5un8Mp40prI3CSxA09aQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B75+ZdD0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C17F60BBC1D
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 17:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C17F60BBC1D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B9D60C9817;
+	Mon, 21 Dec 2026 17:24:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=SE/XU+FL
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so12831fa.2
-        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 09:23:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797873815; cv=none;
-        d=google.com; s=arc-20260327;
-        b=b8ryQGlfGBOinLu3bm0C6zdbrQlf6NwW2NrpyzZIAS8SzDXENG0FmnHJCyq3XbT2kk
-         4GpywziNoB4vqdNLELkfh9ywBUXtQzQn6LQ+y1p3zvmpw3bbu/K2X6Gcmc069Gnld7Vw
-         F+IX+DmjamFAp8+GHdk1qmablaivXwOq32D/IbW6R2DinnGzwomNeGLzG8F/ksW1xvtY
-         WagOpz8LJlslK8Mfi+5c8b8cNoIdp9MoA9m4TfmgeWl2AtzeD4dlTYAL7ps7PhQgOeOu
-         bjFm12C+xca5MN18MGR3jm6A92EJNCnUsFVQpq7rPtxke3/gIu4Vf9m2Pp2EJR7x9XhE
-         VqyQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
-        fh=Zy3hc7cgQM9LkwlkTvkgQ5mSa2gooHMAKzb7luORUDc=;
-        b=YmYO6a6nN/24c2QT7ag4gh1/nGdjLq3dzagsmXriq/mjaIAq9vjNuDhybhz8vDZGbh
-         QOFNKEAJ2E031h4MIsSIDysxj3Xytuk+kAe62TSts+9axE7ueIq1OD60Wa+dMr59iu6l
-         kBiIDv6HyhajvTaFRMJfOpd/GVFnu13O303jtHI2vQi5ecLjG4l0IbJ9Cn3f/TCA6tQF
-         0nYupvSSH/iZRqsfU95l7tJqPz+3+vBjpQ7MNG13AxCdJzLTvcyf4lBDQ1f9lSfEsjNi
-         miMN3t29QyOiPp5e0ICH7V5Zk6rTj11o5kQKTL8GjvDPm5ZHr+oiBpTsGVM3sijDFynr
-         HXlQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1797873815; x=1798478615; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
-        b=SE/XU+FL3qLhSzomfCfJ6oyUsYCGDWfvEe2aMKX6xcF/ydkXih0RvP8V5bDEdnWCj0
-         xjJDItfvQhUIV7acvt37vyzZNKhJhnrj22PSfEgaVUl0HgwEXT9u3WKsXEVwawVoc3J+
-         vwp1zmCu/TiAr8T3i4rwSVYvNyKIjDa16SwPCHeYHzb29iIfRZHCycET7qnhaLKVJdmY
-         HjcMHFxiZ6XPjkaG1Y0/R5JUNgmeZuMkrJ0l35dCwQWasDAiW7Hbo3bT3naY4GEsFuL6
-         2yx1payrGSQmw2WwLSIggyStAKyoKf5QBdl9iEB4ukY1eAsAa2ed+l5dri2wtwtBv3Uw
-         EBEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797873815; x=1798478615;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
-        b=xaO24sB+zR7/ZjWnn9nMfZUfT6xP+NUn8RoXmPhdJSAqsJ6bYiufE9P+yCCqh0P6f/
-         onHQHvvmld6ttMmCDZEksZzuyY6BC1NZpKQZjdYKSObTdBln2d+V/iA3E0fmFvVAXivN
-         hhAQsoRw3BAk9NaGJmhmnDfKF5n/dCDHGVRtwZy87u2v3AzGxpu+CgcsBghwK9BUru+e
-         g/ojjuWE1tKrJtqmIcNZ+nAXr4YJtaBld8DB+HKFmnSIdXIvON2o+pJIEMQc4dmY/jza
-         ZEkRF/IbaiF5tXGORY/btVdWLEiJmAhD5WXYjpjpW+Doc4pUndbZ+JzMRgtV+ECYbcix
-         cyGw==
-X-Forwarded-Encrypted: i=1; AL+hErEpMfjWgJ7ygVFk6xELP9DOI5kPKQgq/37uySbSKggnwmTc75f14yOVSmdgRMUN++uPUHoh4afYIRTadSE2@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1Y00kfq1WOXvxKuNDQ94pVJ1h+2TnSQJJy70ZyKGlp8dp98dv
-	+18QQbgt7FPeDRBvxKLrnnPnRlm6xqQsesgKPVEiK3461R6kDurVE1052+YlI8XK4PH5/4aDzp4
-	v4Isuv6PHL54CYJ44dnd8LAUrTsQZ/8yfRm5qLMt5
-X-Gm-Gg: AZFdTZex4oK4gGc3MtoryuNEG//tQe05G17U1VXflJt5DvRX1Tm3iy1z+K1GHXzOoN7
-	sM9UWqrysIMeSu1xJZxj0cbnPrmpQxymNgJ3ff4P5sFHraB7tQjoiK0iDQFtCMF6dEZVX8tvv2c
-	Ty7XcdLpI+vCPiE61kpGobN5E6nG9QO733bJivF1s2D7xfzizNs18oYcsy76Hyb2VEtAvIg8ewY
-	EV0p8TerzwkcpViymKsZ4ND/dIs1+QlVIBEzKoGi0o6KkEIxtuMeBpoUmlz+372rAQ2Wb8t7nwi
-	fam4jSuCDMIfmSTQBAc//JSRjimi7K+ITWd4AVjiYmKmx1gX94uozf6nfcrp42OI2Ri5O63jo6/
-	ubuC0dv8J/o/YZAYzWRL6CZX637lJYQJoifUjVu/bQKgP5MC7Dy3PtFM=
-X-Received: by 2002:a05:651c:1511:b0:3b3:aac0:3d0f with SMTP id
- 38308e7fff4ca-3be72227d44mr20585691fa.14.1797873814813; Mon, 21 Dec 2026
- 09:23:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B75+ZdD0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F611F000DA;
+	Mon, 21 Dec 2026 17:24:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873895;
+	bh=dzCpqcClL+1Id3de5oijkXxLd8L77uPDwlxt2Xj5W9Y=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=B75+ZdD0V5tfEeogoXiKTOTFMGpdWCY7tgmybusElsIUvKVaOhlHqvN+lBao/FWar
+	 JlImciOGom3Zo31EwP2qIkjnlyGny93ps5BY7w6FhrR4wNpMRuHdFafYIzwLeYTQdP
+	 ksqj77xopHrQ0VoyQ4RZjNN3LIoSvekZtPDjCUQhPd+cFGY1fPd3oZyLNrMNxpOAVD
+	 NazNWDh0ZQrUR0YHWZ5iMwW9Se6q9rJiKAZePMdcbXali5ukJa7fJZbj8ofXhp8ADU
+	 36sop5aTgoy39ze0jvQuEG7S6mb+78Yos1Oa16xn68WzkO1s/F+cFksy2xUvnuOg4c
+	 cBkn6guAT1MwQ==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Xiang Mei <xmei5@asu.edu>,
+	Joanne Koong <joannelkoong@gmail.com>,
+	Miklos Szeredi <mszeredi@redhat.com>,
+	Sasha Levin <sashal@kernel.org>,
+	miklos@szeredi.hu,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] fuse: return -E2BIG for an oversized SETXATTR over io-uring
+Date: Mon, 21 Dec 2026 11:54:53 -0500
+Message-ID: <20261221171316.1184659-378-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -104,185 +65,299 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org> <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
- <1797613639.94342a57146408d7@kernel.org> <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
- <1797617882.e1a12170592c97ac@kernel.org> <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
- <ayiJ2TSMqSwcV6EK@hallyn.com>
-In-Reply-To: <ayiJ2TSMqSwcV6EK@hallyn.com>
-From: Andy Lutomirski <luto@amacapital.net>
-Date: Mon, 21 Dec 2026 09:23:22 -0800
-X-Gm-Features: Aa3M54omU60SIZljCKzSr9-XO1s6r0ZfXrJZnDju2ENU-4xCY4q4ieRzXWSJW5Y
-Message-ID: <CALCETrVQo=kNk20-RHST3hfOpvk89=hfEh8G8EfbS17PX-VnPA@mail.gmail.com>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-To: "Serge E. Hallyn" <serge@hallyn.com>
-Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>, 
-	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, apparmor@lists.ubuntu.com, 
-	"Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
-	keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 6:07=E2=80=AFPM Serge E. Hallyn <serge@hallyn.com> =
-wrote:
->
-> On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
-> > On Fri, Dec 18, 2026 at 10:58=E2=80=AFAM Kees Cook <kees@kernel.org> wr=
-ote:
-> > >
-> > > I think you're right about the hooks. NNP needs them because an LSM p=
-olicy
-> > > may rely on it, but nobody can rely on a new flag that's documented t=
-o
-> > > go away with the next user namespace.
-> > >
-> > > I'd want two things from it:
-> > >
-> > > - A name and a prctl() of its own, so that nobody takes it for NNP by
-> > >   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
-> > >   would keep reporting only NNP.
-> > > - It doesn't count where we ask for NNP today, as in seccomp, Landloc=
-k,
-> > >   and io_uring.
-> >
-> > I think this latter one may almost completely defeat the purpose.
-> >
-> > I thought about all this yesterday and overnight, and here's a sort of
-> > philosophical answer in the form of a counterfactual scenario:
-> >
-> > Suppose we we back in time (or had enormous staffing or, um, enormous
-> > LLM resources) and we designed a spiritually Linux-like system from
-> > scratch.  And we wanted to get the security model right, remembering
-> > all the lessons from the last few decades.  I bet we would settle on
-> > something where exec (or spawn) just starts a process and does nothing
-> > that that a process couldn't do itself.  The evolution of a task's
->
-> I haven't read this thread in enough detail, but felt I should point out
-> that this idea flies in the face of "type enforcement" in systems like
-> selinux, a well thought out and studied system where the new execution
-> domain very much is dependant on what is being executed.  Exec is in
-> fact the main place where auto transitions happen.
->
-> Can you be a bit more precise about what you do propose as the
-> credential or privilege switching mechanism?  It sounds like you are
-> suggesting that new privilege only comes in a VM or a container?  So
-> once init launches something, it can never change privilege again?
+From: Xiang Mei <xmei5@asu.edu>
 
-No, that's not what I'm trying to say.
+[ Upstream commit ab38882862f7ca0fec35b1c85a48fb51b0ae9c65 ]
 
-In my idealized model, processes/tasks would have a tree (just like in
-most OSes including Linux).  But there would be two rules that Linux
-does not have:
+fuse_dev_do_read() returns -E2BIG when a SETXATTR does not fit the
+server's buffer, since the value may legitimately be that large.  The
+io-uring transport fails the copy with -EIO instead.  Map it so both
+transports agree.
 
-1. The ordinary spawn API never grants privilege: if task A directly
-spawns task B, then task B cannot do anything that task A could not
-have done.
+Assisted-by: Claude:claude-opus-4-8
+Reviewed-by: Joanne Koong <joannelkoong@gmail.com>
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
-2. The ordinary spawn API grants complete control over the child: if
-task A directly spawns task B, then task A may fully control task B.
+LLM Generated explanations, may be completely bogus:
 
-and there would be a couple features that Linux makes somewhat
-awkward.  First, there would be real capability passing.  Second, the
-process tree would be less entangled with terminals and such -- it
-should be completely non-awkward for task C to ask task I to spawn D
-where D lives in C's terminal.  And third, I'm fine with having tasks
-have types, labels, etc, and even a way to attest to their labels (but
-labels need to have an appropriately transitive definition here: a
-task should not be able to arbitrarily label its children).
+I recommend backporting `ab38882862f7` to the checked-out **Linux
+v7.3.6** tree. A caller setting an extended attribute can receive `EIO`
+solely because the FUSE io-uring payload buffer is too small. The
+conventional FUSE transport reports `E2BIG` for that condition. The
+patch corrects the caller-visible error, its prerequisite is present,
+and it applies without adjustment. The companion fix already handles the
+panic.
 
-In this model, no_new_privs is basically implicit.
+### Phase 1 — Commit message
 
-But I think that TE works even better than it does in Linux.  It just
-feels a little different.  Let's suppose that we want to use TE to
-make some rules: let's make it so that /home/user/.ssh can only be
-accessed by ssh, sshd and ssh-agent.  We can make up labels for sshd,
-ssh and ssh-agent.  sshd gets its label from systemd.  But ssh is
-tricky.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `fuse`, action `return`. The stated intent is to
+return `-E2BIG` for an oversized SETXATTR sent over io-uring. |
+| 1.2 | `Assisted-by: Claude:claude-opus-4-8` · `Reviewed-by: Joanne
+Koong <joannelkoong@gmail.com>` · `Signed-off-by: Xiang Mei
+<xmei5@asu.edu>` · `Signed-off-by: Miklos Szeredi
+<mszeredi@redhat.com>`. These are all the candidate’s trailers. |
+| 1.3 | The body identifies two transports reporting different errors
+when the server buffer cannot hold a SETXATTR request. It gives no
+affected version, crash trace, or separate bug report. |
+| 1.4 | This is an explicit correctness fix. The error travels back to
+the application that called `setxattr()`. |
 
-In Linux, if I'm in bash and I do:
+### Phase 2 — Diff
 
-$ ssh host
+| Step | Record: |
+|---|---|
+| 2.1 | One hunk in `fs/fuse/dev_uring.c`, inside
+`fuse_uring_args_to_ring()`. Six insertions, zero deletions. Four lines
+explain the change and two implement it. |
+| 2.2 | Previously the function returned the payload-copy error directly
+after `fuse_copy_finish()`. The patch translates `-EIO` to `-E2BIG` when
+the opcode is `FUSE_SETXATTR`. The check runs only after a payload-copy
+failure. |
+| 2.3 | The bug is incorrect error propagation. SETXATTR supplies the
+attribute name and value as ordinary input arguments. When they exhaust
+the destination iterator, `fuse_copy_fill()` receives zero bytes and
+returns `-EIO`. The ring uses an iterator here and does not configure
+pipe buffers. [SETXATTR arguments](/home/sasha/linux-
+cve/fs/fuse/xattr.c:28) · [Copy error](/home/sasha/linux-
+cve/fs/fuse/dev.c:1064) |
+| 2.4 | The opcode, error value, and location of the check bound the
+regression risk. Header-copy and setup errors return at their own sites.
+The change adds no allocation, locking, or buffer arithmetic. [Target
+function](/home/sasha/linux-cve/fs/fuse/dev_uring.c:847) |
 
-then, with SELinux running, a transition rule gets evaluated
-implicitly as part of the execve() call and, if no_new_privs is not
-set, then ssh gets labeled ssh_t:user. [0]
+### Phase 3 — Git history
 
-In my hypothetical system, that doesn't work at all.  If bash is
-labeled user:user/bash, then at best ssh can get labeled
-user:user/bash/ssh, and user:user/bash/ssh can only do things that
-user:user/bash can do, which had better not include accessing
-/home/user/.ssh.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame traces the ring’s direct `return err` to `c090c8abae4b`,
+present by v6.14-rc1. The **specific `-EIO` on exhaustion** came from
+`10a58bf0107a`, first present in this stable series at v7.3.2. The
+conventional transport’s `-E2BIG` handling traces to `1d3d752b471d` in
+2006. |
+| 3.2 | The candidate has no `Fixes:` trailer. Blame and the parent diff
+independently identify the relevant changes. |
+| 3.3 | The upstream parent, `c1338aae7b40`, changed the empty-iterator
+`BUG_ON` into a return of `-EIO`. Other file history includes copy
+cleanup, buffer pools, and zero-copy support. The candidate is patch 2
+of a two-patch series. |
+| 3.4 | Xiang Mei also authored the companion fix and `fd10f40af314`, a
+FUSE io-uring header-copy change. `MAINTAINERS` lists reviewer Joanne
+Koong and Bernd Schubert for FUSE io-uring, and Miklos Szeredi for FUSE
+core. [Maintainer entries](/home/sasha/linux-cve/MAINTAINERS:10758) |
+| 3.5 | The functional prerequisite is an exhaustion error that the
+candidate can translate. Local commit `10a58bf0107a` supplies it and is
+an ancestor of HEAD. This tree can take the candidate on its own. |
 
-So instead bash doesn't directly spawn ssh.  Bash observes that the
-user wants to run ssh and calls out to the user's service manager,
-which is part of the user's TCB.  So bash says:
+### Phase 4 — Mailing-list evidence
 
-"Hey user:user/tcb, I'm user:user/bash.  Please run ssh host in my
-terminal.  Here's the capability to launch into my terminal."
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the upstream patch ID to v8 2/2. The separate
+errno patch first appeared in v7. Koong reviewed it and suggested
+explaining why `-EIO` identifies a short payload here. V8 added that
+comment and retained the same two executable lines. Mei reported testing
+v7. Miklos Szeredi confirmed application of the v8 series upstream. [V7
+review](https://lore.kernel.org/fuse-devel/CAJnrk1b=WoRPqKLEex-
+WuTVxjjw95Aj77Azwzv=BeR9VTu4PSA@mail.gmail.com/) · [Author’s test
+report](https://lore.kernel.org/fuse-devel/CAPpSM+TySLViMxRPcN2zjXhcdTou
+wuYYYiQzqqLQEC-W4YZnjw@mail.gmail.com/) · [V8
+thread](https://lore.kernel.org/fuse-
+devel/20260910235110.3922068-2-xmei5@asu.edu/T/) |
+| 4.2 | `b4 dig -w` confirmed that both FUSE io-uring maintainers, the
+FUSE core maintainer, `fuse-devel`, and the stable list received the
+submission. Koong supplied the recorded review. |
+| 4.3 | The candidate has no `Reported-by:` or `Link:` trailer. The
+companion patch credits Weiming Shi and records a crash on the earlier
+exhaustion path. That report establishes that the path was reached. I
+found no separate field report or affected-user count for the errno
+mismatch. [Companion submission](https://lore.kernel.org/fuse-
+devel/20260910235110.3922068-1-xmei5@asu.edu/) |
+| 4.4 | In v6 review, Koong identified a zero-copy read regression in
+the proposed bounds check and recommended separating the panic fix from
+the SETXATTR errno correction. The final series follows that advice. The
+candidate contains no bounds check on reads. [V6
+review](https://lore.kernel.org/fuse-devel/CAJnrk1aXL9QuW+USSbx2La9qgNYU
+8jybqqpoSSRo6wEAAZqxAw@mail.gmail.com/) |
+| 4.5 | The stable-archive subject search returned the v7 submission,
+Koong’s review, and v8. I found no explicit stable nomination or
+objection specific to patch 2 in those messages. The explicit stable
+trailer belongs to patch 1. |
 
-the service manager runs its AAA code and decides that this is okay.
-It spawns ssh into the terminal with label user:user/tcb/ssh.  And the
-MAC policy grants the appopriate access.
+### Phase 5 — Code semantics
 
-sshd, in contrast, can probably get its label directly as
-systemd/service:sshd or something.
+| Step | Record: |
+|---|---|
+| 5.1 | `fuse_uring_args_to_ring()` is the sole modified function. |
+| 5.2 | Its sole direct caller is `fuse_uring_copy_to_ring()`, called by
+`fuse_uring_prepare_send()`. Both ring task work and the next-request
+fetch path call `fuse_uring_prepare_send()`. [Send
+preparation](/home/sasha/linux-cve/fs/fuse/dev_uring.c:1051) |
+| 5.3 | The relevant callees are `setup_fuse_copy_state()`,
+`copy_header_to_ring()`, `fuse_copy_args()`, and `fuse_copy_finish()`.
+SETXATTR’s ordinary arguments take the `fuse_copy_one()` path. [Argument
+copy](/home/sasha/linux-cve/fs/fuse/dev.c:1348) |
+| 5.4 | `setxattr()` goes through the VFS xattr handler to
+`fuse_xattr_set()`, `fuse_setxattr()`, and `fuse_simple_request()`. On a
+ring-copy failure, `fuse_uring_req_end()` stores the error in
+`req->out.h.error`. The waiting `fuse_simple_request()` returns that
+field, and `fuse_setxattr()` propagates it. [Request
+completion](/home/sasha/linux-cve/fs/fuse/dev_uring.c:175) · [Return to
+caller](/home/sasha/linux-cve/fs/fuse/dev.c:848) |
+| 5.5 | `fuse_dev_do_read()` is the direct precedent. It completes an
+oversized SETXATTR request with `-E2BIG` and restarts the daemon read.
+The errno belongs to the filesystem operation. [Conventional
+transport](/home/sasha/linux-cve/fs/fuse/dev.c:1612) |
 
-Notably, bash is free to set seccomp and io_uring task restrictions,
-but those restrictions are not inherited by ssh, because ssh is not
-actually bash's direct child.
+### Phase 6 — Applicability to the checkout
 
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. Both
+the exhausted-iterator `-EIO` and the unqualified ring error return are
+present. |
+| 6.2 | Clean apply. The local `dev_uring.c` blob is `c6dd420c4034a`,
+exactly the candidate’s preimage. `git apply --check --index` passed.
+The patched translation unit also compiled against this checkout’s
+headers with FUSE io-uring enabled for the object build. |
+| 6.3 | The local companion fix handles iterator exhaustion. Inspection
+of the ring path and a path-limited history search found no equivalent
+SETXATTR errno translation. |
 
-Now we run a Linux container.  Per #2 above, it's completely fine for
-a task (whatever unprivileged program decided to run the container) to
-start the container tasks under completely different rules, so long as
-the container itself can't do anything that the parent can't do.  If
-that means that no_new_privs=3D0 inside the container, that's fine --
-nothing in the container will ever gain a privilege that the parent
-didn't have unless the container convinces an outside service to grant
-a privilege.  (And the container can't even *talk to* outside services
-without permission from the manager.)
+### Phase 7 — Subsystem context
 
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT**, with impact confined to the FUSE io-uring
+transport. `CONFIG_FUSE_IO_URING` depends on both `FUSE_FS` and
+`IO_URING`, and the connection negotiates use of the transport.
+[Kconfig](/home/sasha/linux-cve/fs/fuse/Kconfig:68) ·
+[Negotiation](/home/sasha/linux-cve/fs/fuse/inode.c:1408) |
+| 7.2 | The subsystem is active. The last 20 local `fs/fuse/` commits
+include November fixes for request handling, folio state, direct reads,
+and copy replies. |
 
+### Phase 8 — Impact and risk
 
-[0] I'm pretending that ssh_t:user is the label for this particular
-user's ssh client.  I imagine that selinux can do this, possibly with
-extreme awkwardness.  I try to never write selinux policies.
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users are applications setting extended attributes on a
+FUSE filesystem using io-uring. |
+| 8.2 | The request must pass VFS size and permission checks, and its
+name plus value must exceed the ring payload capacity. A caller with
+ordinary write permission can reach this path for a `user.*` attribute.
+The condition depends on sizes, with no timing race. Field frequency is
+unverified. [Permission check](/home/sasha/linux-cve/fs/xattr.c:159) ·
+[VFS size check](/home/sasha/linux-cve/fs/xattr.c:642) |
+| 8.3 | **LOW severity on v7.3.6.** The operation fails in either case.
+The defect is that applications receive a generic I/O error for a size
+limitation. The verified local failure mode is an incorrect errno. |
+| 8.4 | **Modest benefit, very low risk.** Applications gain the same
+actionable size error under either transport. Two executable lines
+implement that correction on an existing failure path. An isolated test
+of the actual function passed eight cases before and after the change. |
 
->
-> There's a strong push right now to use large centralized network
-> services to hand out credentials and resources (like user namespace
-> ranges) and ban setuid (or filecap) executables entirely.  I've also
-> previously submitted p9auth patches, but centralized services have
-> their downsides (for instance challenge in providing separation that
-> TE provides) and completely lose their advantage when they become
-> large, complicated, consolidated, and frequently updated.  So I'm
-> curious what you're envisioning.
+### Phase 9 — Stable rules and decision
 
-Did the above answer the question?
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** the wrong errno reaches userspace, the conventional
+transport establishes the intended behavior, the prerequisite is
+present, the exact hunk applies, and the code was reviewed and tested.
+**Against:** the affected configuration and failure condition are
+narrow, and the operation already fails safely. **Unresolved:** field
+frequency and an end-to-end run on a patched v7.3.6 mount. |
+| 9.2.1 — Correct and tested | **PASS.** The author reported testing v7.
+V8 has identical executable changes. The patched object compiled
+locally, and the isolated before-and-after test passed. |
+| 9.2.2 — Real user-visible bug | **PASS.** The request completion and
+syscall return paths preserve the incorrect `EIO`. |
+| 9.2.3 — Important issue | **FAIL** under the severe-impact criterion.
+The verified impact is an errno mismatch. The checked-out stable rules
+also admit concrete user-visible bugs below crash severity. [Stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10) |
+| 9.2.4 — Small and contained | **PASS.** Six added lines in one
+function, including the four-line comment. |
+| 9.2.5 — No new feature or API | **PASS.** The change restores
+established FUSE error behavior. |
+| 9.2.6 — Applies to this tree | **PASS.** Exact preimage, successful
+apply check, and prerequisite verified in HEAD. |
+| 9.3 | No device-ID, hardware-quirk, device-tree, build, or
+documentation exception applies. |
+| 9.4 | Backport to v7.3.6. The established error contract and the
+tightly bounded change justify taking this correction despite its low
+severity. |
 
-(FWIW, I really really dislike selinux, primarily because it does not
-work the way
+### Verification
 
+- **Phase 1.** Matched the subject in path-limited history and read the
+  full upstream commit with `git show`. Its message and trailers match
+  the supplied candidate.
+- **Phase 2.** Inspected the patch, numstat, surrounding function,
+  iterator handling, and conventional FUSE read path. Confirmed one
+  hunk, six insertions, and the two distinct errno paths.
+- **Phase 3.** Ran targeted blame, inspected the introducing and
+  companion commits, checked ancestry against HEAD and release tags, and
+  searched file and author history with path limits. Confirmed the ring
+  code’s origin, the local prerequisite, and the maintainer roles.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
+  the v6, v7, and v8 mailboxes and compared the executable additions in
+  v7 and v8. Direct web archive views failed, but lore’s mailbox
+  endpoint returned the submissions, review, and stable-list search
+  results. The reporter search yielded no separate errno report.
+- **Phase 5.** Semcode was unavailable. Used `git grep` and source
+  inspection to trace the VFS handler, request queue, both ring-send
+  contexts, copy helpers, completion, and return to the caller.
+- **Phase 6.** Checked `git describe HEAD`, Makefile version fields,
+  file blob identity, ancestry, related-fix history, and `git apply
+  --check --index`. Compiled the patched `dev_uring.o` in a temporary
+  directory with this checkout’s headers. The tracked FUSE sources were
+  clean afterward.
+- **Phase 7.** Read `MAINTAINERS`, Kconfig, the FUSE Makefile, transport
+  negotiation, and the latest 20 path-limited subsystem commits.
+- **Phase 8.** Checked VFS permissions, VFS size validation, ring
+  sizing, and error propagation. Compiled and ran the actual before-and-
+  after `fuse_uring_args_to_ring()` with mocked helpers. All eight cases
+  passed in each version, covering the intended translation, other
+  opcodes, other errors, success, and cleanup.
+- **Phase 9.** Compared the findings with the checked-out stable rules.
+  **Unverified:** a mounted-filesystem run on patched v7.3.6 and
+  production incidence. This environment has no `/dev/fuse`, and its
+  existing build configuration disables FUSE.
 
-In any case, I'm not actually advocating that Linux fully implement my
-dream, although I think it would be nice.  But I am trying to argue
-that no_new_privs=3D1 is a bit like my dream, and this sort of
-interpretation of no_new_privs=3D1 is fully compatible with running a
-container that has no_new_privs=3D0 inside.  And Linux could spell that
-CLONE_CLEAR_NNP | CLONE_NEWUSER.
+**YES**
 
---Andy
+ fs/fuse/dev_uring.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
+index c6dd420c4034a..460776cd69cdc 100644
+--- a/fs/fuse/dev_uring.c
++++ b/fs/fuse/dev_uring.c
+@@ -893,6 +893,12 @@ static int fuse_uring_args_to_ring(struct fuse_req *req,
+ 	fuse_copy_finish(&cs);
+ 	if (err) {
+ 		pr_info_ratelimited("%s fuse_copy_args failed\n", __func__);
++		/*
++		 * fuse-uring does not use pipe buffers, so -EIO here can only
++		 * mean the in-args did not fit ent->payload
++		 */
++		if (err == -EIO && args->opcode == FUSE_SETXATTR)
++			err = -E2BIG;
+ 		return err;
+ 	}
+ 
+-- 
+2.53.0
+
