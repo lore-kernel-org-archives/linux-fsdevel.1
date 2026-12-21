@@ -1,74 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797819443;
-	b=IvwTnxe61YftPDDqF+xkzxIuqIJPC4zQ5PdgCp907AY4TOEa9zdw5tw8tdZRTVD1zpgs
-	 5L6TXFXFmcOnW3pTW+VLQ7g+vXEqRGBW0ZQmMC+flnJSPRHgI7vyBxpKFuPIpnKXRVO6M
-	 tjP39bEvE7LkDIhbQmUMGB0CHLka/AAevJHzheBjeIQlmCnLog9aVe6ZL+LBr0WgwFiUg
-	 pnPJd8l8LwlTmOjSpxt5Fv/MnaUjVR0cPcXe2ksupKZqv9Amasvbor0WepGUw4XdJsJhZ
-	 Tqd3vlMt2aJv5MYDT1D3leu3u0fIlTBtpsft70fKagOyqfR+CoQDgOPmvLQxKkeNQQg==
+	t=1797824535;
+	b=E9Ilkqt+fsu4uimD3Iv+7fjKYjQPjDYSNb5hkfLMdPgGv4C0RmEsj+4+PQIPp7RXcASe
+	 PKUQ9U4G//qALfI+wiR6tAtGddBdr+pZP2VqTJq3m9ucYWdMPSSeOgp4pB5/JUnqVNobn
+	 aslAsQ6zlxZZ71dmHEXfwIMkV8dWt6iKUbgX5jdV+x9+z97xaw/DO/a7SwZEcdvlxGsSl
+	 9lkIBm6O8ct8Z/0stXVvNaaaOldyzvhSo1vqj3H/uNLXuzQTQFCD5y9wU2IiOoyR+WdQP
+	 iQWWe6sPdHEoGFW9MLU8vvoSlxeLlPMZCp2uTe7G5HVFE0GUsT4yJD8jNxbpM20AoIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797819443;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=feVEmQRo/wVt0ODdg4lZOZc0bUXsJnMmiJOqiIoecug=;
-	b=ZUVEeha5G6tAmjMhO25+kpBQMtUKysJ3oEflqwdlMEhC4RMab1WfKX8KqD+y2XKrFjYW
-	 TuVj3rfAkQbYA7dcykQynDCla7z4cuiwUSwdrG8x7GX8+9NSybkmmAoYzoWrhzYAq9VbB
-	 ZkTHB50JhExL6gaNOKB5i+cpebbNtXQOET+/TwTPN+hEcCXNLMiFCppdx24e5LXjwQghc
-	 dS83vIl9cu3UYH0kmmMGwoSyJ6rmWBl8NbTRajKxiwO6a32AAW3Cur6Ep7EcKz83pMpiX
-	 ZHGyyySObf+uDVGsyAHPksJOQ2T8ZU3GrgF4L6VBgoT6eX6TelncVJJzL4o5m0U5a5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797824535;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HeggGSE6Qm8xzjNy7CYGCFcNvouzNYWcXfX6sSnKnDc=;
+	b=no7ifXo2WfVElmvp8U+ZVotMvFP8aZnu5IwmJdZhO4LO2SVdP003reKBbkaQZXktL/m5
+	 poVITwNMzbWakdXRtGxAf+81qkDeImUi5E+OcxdFoBvpe24NlmwAP0CoGWiUAXnQ0DzQd
+	 ENoe88io051tcDN8dih7pyYGvdpKhdGCIaJa5ymaPTjlzgD3QAK/PZGbpmZOrMahmID6G
+	 r3aq7M1Iqs7mXU2nnHgf23Kae8vzqzo5QaEoq9bY86dusDIT0+0l/3Wr6CeDnU+AwpGrD
+	 FWu9+obDeGcx6y7aXE47IaFL0LU7Jwrs994QLpWG0vsOdOl9WYfHm04o4MhjwWUIgQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CGlJpU9A;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1A7D606A332
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 02:17:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1A7D606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CGlJpU9A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797819442; x=1829355442;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=feVEmQRo/wVt0ODdg4lZOZc0bUXsJnMmiJOqiIoecug=;
-  b=CGlJpU9AI5uCbG+7dkzqRPSliZbZLrPEh99bJ54jovlKbg+pIwdDsJJT
-   f/HE1jQ35KBnJhmbcWKCes7niwkh/LpnplGwNjn69BQW87djGDHWV+f6r
-   2nY2zSC8UO0VrkycLxm2ZbzDuRZsevsrH2k/lTy9k3NJJed2hH1W21srA
-   ur0T5gQbFYZur4dwy8Jz2jAhh2zZeOC4vUiwIVkQYtK2fNjwPjeJag6dh
-   rY/YSYmVtid8j2Tp2H+3xjOCqKYHWf18nPZYh2IXlq3koPrI2mCJCmws/
-   FlzJQU6FpVSXdA3l+Qe9YAx4Lber9JMXqiMZFwd4s7q149FdaMocr+tyG
-   A==;
-X-CSE-ConnectionGUID: +IVadD0/QJydGDoZCCBkTQ==
-X-CSE-MsgGUID: geDfbR9aTCuRvj0i9cDDLg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6942565"
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6942565"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 18:17:22 -0800
-X-CSE-ConnectionGUID: xyRdHZBnTyCh4m4awk9D4w==
-X-CSE-MsgGUID: Lsy7naTGSGSlLiNlYxW/Dg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="10133861"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 18:17:21 -0800
-Date: Mon, 21 Dec 2026 10:17:17 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org, yi1.lai@intel.com
-Subject: [axboe:nowait/eventfd] [eventfd]  15c6488186:
- will-it-scale.per_thread_ops 3.7% regression
-Message-ID: <20261221092735.6f951e75-lkp@intel.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67572606A336;
+	Mon, 21 Dec 2026 03:42:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67572606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 7e88bc88fcf011f19a56ed5b684f684d-20261221
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:9c8340ab-9ca5-455e-a2a3-0872b422b0c5,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:f7cf4290202e1bd8a56f97d09fc2565a,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
+	M:-3,IP:nil,URL:1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
+	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 7e88bc88fcf011f19a56ed5b684f684d-20261221
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1274368744; Mon, 21 Dec 2026 11:42:07 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	liubaolin@kylinos.cn,
+	zhongling0719@126.com,
+	Hongling Zeng <zenghongling@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v11 2/6] ntfs: read initialized_size under size_lock in the iomap paths
+Date: Mon, 21 Dec 2026 11:41:54 +0800
+Message-Id: <20261221034158.102557-3-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261221034158.102557-1-zenghongling@kylinos.cn>
+References: <20261221034158.102557-1-zenghongling@kylinos.cn>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -78,66 +74,267 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
+The iomap read paths read ni->initialized_size without size_lock.
+ntfs_read_iomap_begin_non_resident() reads it twice in the length
+adjustment condition and once more in round_up(), so a concurrent
+update in between lets the condition pass with one value while the
+length is computed from another, which can yield a length matching
+neither boundary.
 
-Hello,
+Read initialized_size once under size_lock in the resident clamp,
+the non-resident unwritten mapping, the length adjustment,
+ntfs_iomap_put_folio_non_resident() and the bio completion path
+ntfs_iomap_read_end_io(), so each decision is made on one value.
+In ntfs_read_iomap_begin_non_resident() the unwritten mapping
+decision and the length adjustment share that snapshot, so the type
+and the length of a mapped extent cannot be decided against different
+initialized_size boundaries.
 
-kernel test robot noticed a 3.7% regression of will-it-scale.per_thread_ops on:
+The buffered write and direct I/O paths read initialized_size
+unlocked too, when deciding whether the head or the tail of a newly
+allocated cluster has to be zeroed first. The mmap write fault path
+can extend initialized_size while holding neither the inode lock nor
+the MFT record lock, so snapshot the field under size_lock there as
+well.
 
+The bio completion reads the field once per bio rather than once per
+folio, and the direct I/O and simple write paths take a fresh snapshot for
+the tail-cluster decision, which follows a blocking zeroing: a write fault
+can initialize further while that I/O is in flight, and reusing the earlier
+snapshot would then skip the zeroing of newly initialized data.
 
-commit: 15c6488186524d84295043ef969354daf65c9cd0 ("eventfd: convert write to write_iter") https://git.kernel.org/cgit/linux/kernel/git/axboe/linux.git nowait/eventfd
+Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+Fixes: 8b4064e6146e ("ntfs: zero out stale data in straddle block beyond initialized_size")
+Reported-by: Hyunchul Lee <hyc.lee@gmail.com>
+Link: https://lore.kernel.org/r/awfxvg7w_i49JxBv@hyunchul-PC02
+Cc: stable@vger.kernel.org
+Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
+---
+ fs/ntfs/aops.c  | 13 +++++--
+ fs/ntfs/iomap.c | 91 ++++++++++++++++++++++++++++++++++++-------------
+ 2 files changed, 77 insertions(+), 27 deletions(-)
 
-testcase: will-it-scale
-config: x86_64-rhel-9.4
-compiler: gcc-14
-test machine: 224 threads 2 sockets Intel(R) Xeon(R) Platinum 8480CTDX (Sapphire Rapids) with 512G memory
-parameters:
-
-	nr_task: 100%
-	mode: thread
-	test: eventfd1
-	cpufreq_governor: performance
-
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261221092735.6f951e75-lkp@intel.com
-
-
-Details are as below:
--------------------------------------------------------------------------------------------------->
-
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261221/20261221092735.6f951e75-lkp@intel.com
-
-=========================================================================================
-compiler/cpufreq_governor/kconfig/mode/nr_task/rootfs/tbox_group/test/testcase:
-  gcc-14/performance/x86_64-rhel-9.4/thread/100%/debian-13-x86_64-20250902.cgz/lkp-spr-2sp5/eventfd1/will-it-scale
-
-commit: 
-  a9ef294643 ("eventfd: convert write to write_iter")
-  15c6488186 ("eventfd: convert write to write_iter")
-
-a9ef294643b352fb 15c6488186524d84295043ef969
----------------- --------------------------- 
-         %stddev     %change         %stddev
-             \          |                \  
- 5.412e+08            -3.7%   5.21e+08        will-it-scale.224.threads
-   2416134            -3.7%    2325682        will-it-scale.per_thread_ops
- 5.412e+08            -3.7%   5.21e+08        will-it-scale.workload
-
-
-Disclaimer:
-Results have been estimated based on internal Intel analysis and are provided
-for informational purposes only. Any difference in system hardware or software
-design or configuration may affect actual performance.
-
-
+diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
+index d0d1a8402bc4..44a7e9e57021 100644
+--- a/fs/ntfs/aops.c
++++ b/fs/ntfs/aops.c
+@@ -20,14 +20,21 @@ static void ntfs_iomap_read_end_io(struct bio *bio)
+ {
+ 	int error = blk_status_to_errno(bio->bi_status);
+ 	struct folio_iter iter;
++	struct ntfs_inode *ni = NULL;
++	unsigned long flags;
++	s64 init_size;
+ 
+ 	bio_for_each_folio_all(iter, bio) {
+ 		struct folio *folio = iter.folio;
+-		struct ntfs_inode *ni = NTFS_I(folio->mapping->host);
+-		s64 init_size;
+ 		loff_t pos = folio_pos(folio);
+ 
+-		init_size = ni->initialized_size;
++		/* One bio carries one inode's folios, and they stay locked. */
++		if (ni != NTFS_I(folio->mapping->host)) {
++			ni = NTFS_I(folio->mapping->host);
++			read_lock_irqsave(&ni->size_lock, flags);
++			init_size = ni->initialized_size;
++			read_unlock_irqrestore(&ni->size_lock, flags);
++		}
+ 		if (pos + iter.offset < init_size &&
+ 		    pos + iter.offset + iter.length > init_size)
+ 			folio_zero_segment(folio, offset_in_folio(folio, init_size),
+diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+index 616a40a7925a..9f3643b97cce 100644
+--- a/fs/ntfs/iomap.c
++++ b/fs/ntfs/iomap.c
+@@ -17,11 +17,14 @@ static void ntfs_iomap_put_folio_non_resident(struct inode *inode, loff_t pos,
+ {
+ 	struct ntfs_inode *ni = NTFS_I(inode);
+ 	unsigned long sector_size = 1UL << inode->i_blkbits;
++	unsigned long flags;
+ 	loff_t start_down, end_up, init;
+ 
+ 	start_down = round_down(pos, sector_size);
+ 	end_up = (pos + len - 1) | (sector_size - 1);
++	read_lock_irqsave(&ni->size_lock, flags);
+ 	init = ni->initialized_size;
++	read_unlock_irqrestore(&ni->size_lock, flags);
+ 
+ 	if (init >= start_down && init <= end_up) {
+ 		if (init < pos) {
+@@ -88,6 +91,7 @@ static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, lo
+ 	loff_t i_size;
+ 	u32 attr_len;
+ 	int err = 0;
++	unsigned long irqflags;
+ 	char *kattr;
+ 
+ 	base_ni = ntfs_base_inode(ni);
+@@ -106,8 +110,10 @@ static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, lo
+ 		goto out;
+ 
+ 	attr_len = le32_to_cpu(ctx->attr->data.resident.value_length);
++	read_lock_irqsave(&ni->size_lock, irqflags);
+ 	if (unlikely(attr_len > ni->initialized_size))
+ 		attr_len = ni->initialized_size;
++	read_unlock_irqrestore(&ni->size_lock, irqflags);
+ 	i_size = i_size_read(inode);
+ 
+ 	if (unlikely(attr_len > i_size)) {
+@@ -200,6 +206,8 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
+ 	struct ntfs_volume *vol = ni->vol;
+ 	loff_t vcn_ofs;
+ 	loff_t rl_length;
++	loff_t initialized_size;
++	unsigned long irqflags;
+ 
+ 	vcn = ntfs_bytes_to_cluster(vol, offset);
+ 	vcn_ofs = ntfs_bytes_to_cluster_off(vol, offset);
+@@ -231,7 +239,10 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
+ 			iomap->type = IOMAP_HOLE;
+ 		iomap->addr = IOMAP_NULL_ADDR;
+ 	} else {
+-		if (need_unwritten && offset >= ni->initialized_size)
++		read_lock_irqsave(&ni->size_lock, irqflags);
++		initialized_size = ni->initialized_size;
++		read_unlock_irqrestore(&ni->size_lock, irqflags);
++		if (need_unwritten && offset >= initialized_size)
+ 			iomap->type = IOMAP_UNWRITTEN;
+ 		else
+ 			iomap->type = IOMAP_MAPPED;
+@@ -261,9 +272,9 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
+ 
+ 	if (!(flags & IOMAP_ZERO) &&
+ 			iomap->type == IOMAP_MAPPED &&
+-			iomap->offset < ni->initialized_size &&
+-			iomap->offset + iomap->length > ni->initialized_size) {
+-		iomap->length = round_up(ni->initialized_size, 1 << inode->i_blkbits) -
++			iomap->offset < initialized_size &&
++			iomap->offset + iomap->length > initialized_size) {
++		iomap->length = round_up(initialized_size, 1 << inode->i_blkbits) -
+ 			iomap->offset;
+ 	}
+ 	iomap->flags |= IOMAP_F_MERGED;
+@@ -388,6 +399,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 	struct runlist_element *rl, *rlc;
+ 	bool is_retry = false;
+ 	int err = 0, map_err = 0;
++	unsigned long flags;
+ 	s64 vcn, lcn;
+ 	s64 max_clu_count =
+ 		ntfs_bytes_to_cluster(vol, round_up(length, vol->cluster_size));
+@@ -516,9 +528,18 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 		iomap->flags = IOMAP_F_NEW;
+ 		if (lcn <= LCN_HOLE) {
+ 			loff_t end = offset + length;
++			loff_t initialized_size;
++			bool zero_head = vcn_ofs != 0;
++
++			if (!zero_head && vol->cluster_size > iomap->length) {
++				read_lock_irqsave(&ni->size_lock, flags);
++				initialized_size = ni->initialized_size;
++				read_unlock_irqrestore(&ni->size_lock,
++						       flags);
++				zero_head = end < initialized_size;
++			}
+ 
+-			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
+-					end < ni->initialized_size)) {
++			if (zero_head) {
+ 				loff_t z_start, z_end;
+ 
+ 				z_start = vcn << vol->cluster_size_bits;
+@@ -531,18 +552,24 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 			}
+ 			if ((!err || err == -EPERM) &&
+ 			    max_clu_count > 1 &&
+-			    (iomap->length & vol->cluster_size_mask &&
+-			     end < ni->initialized_size)) {
++			    (iomap->length & vol->cluster_size_mask)) {
+ 				loff_t z_start, z_end;
+ 
+-				z_start = (vcn + max_clu_count - 1) <<
+-					vol->cluster_size_bits;
+-				z_end = min_t(loff_t, z_start + vol->cluster_size,
+-					      i_size_read(inode));
+-				if (z_end > z_start)
+-					err = ntfs_zero_range(inode,
+-							      z_start,
+-							      z_end - z_start);
++				/* Re-read: the zeroing above blocks on I/O. */
++				read_lock_irqsave(&ni->size_lock, flags);
++				initialized_size = ni->initialized_size;
++				read_unlock_irqrestore(&ni->size_lock, flags);
++				if (end < initialized_size) {
++					z_start = (vcn + max_clu_count - 1) <<
++						vol->cluster_size_bits;
++					z_end = min_t(loff_t,
++						      z_start + vol->cluster_size,
++						      i_size_read(inode));
++					if (z_end > z_start)
++						err = ntfs_zero_range(inode,
++								      z_start,
++								      z_end - z_start);
++				}
+ 			}
+ 
+ 			if (err == -EPERM)
+@@ -586,6 +613,7 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
+ 	s64 vcn, start_lcn, lcn_count;
+ 	bool balloc = false, update_mp;
+ 	int err;
++	unsigned long irqflags;
+ 	s64 max_clu_count =
+ 		ntfs_bytes_to_cluster(vol, round_up(length, vol->cluster_size));
+ 
+@@ -627,20 +655,35 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
+ 		if (flags & IOMAP_DIRECT ||
+ 		    ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE) {
+ 			loff_t end = offset + length;
++			loff_t initialized_size;
++			bool zero_head = vcn_ofs != 0;
++
++			if (!zero_head && vol->cluster_size > iomap->length) {
++				read_lock_irqsave(&ni->size_lock, irqflags);
++				initialized_size = ni->initialized_size;
++				read_unlock_irqrestore(&ni->size_lock,
++						       irqflags);
++				zero_head = end < initialized_size;
++			}
+ 
+-			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
+-					end < ni->initialized_size))
++			if (zero_head)
+ 				err = ntfs_dio_zero_range(inode,
+ 							  start_lcn <<
+ 							  vol->cluster_size_bits,
+ 							  vol->cluster_size);
+ 			if (!err && lcn_count > 1 &&
+-			    (iomap->length & vol->cluster_size_mask &&
+-			     end < ni->initialized_size))
+-				err = ntfs_dio_zero_range(inode,
+-							  (start_lcn + lcn_count - 1) <<
+-							  vol->cluster_size_bits,
+-							  vol->cluster_size);
++			    (iomap->length & vol->cluster_size_mask)) {
++				/* Re-read: the zeroing above blocks on I/O. */
++				read_lock_irqsave(&ni->size_lock, irqflags);
++				initialized_size = ni->initialized_size;
++				read_unlock_irqrestore(&ni->size_lock,
++						       irqflags);
++				if (end < initialized_size)
++					err = ntfs_dio_zero_range(inode,
++								  (start_lcn + lcn_count - 1) <<
++								  vol->cluster_size_bits,
++								  vol->cluster_size);
++			}
+ 		} else {
+ 			if (lcn_count > ni->i_dealloc_clusters)
+ 				ni->i_dealloc_clusters = 0;
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
-
+2.25.1
 
