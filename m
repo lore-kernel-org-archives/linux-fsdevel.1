@@ -1,101 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797845281;
-	b=nN9GqfBS5riBGSfjhvmNEui29Nb36IkQBuXnZGTlo+scR02e4DiZHuwl8wYmMM0B4M8Y
-	 Uve9vgg3if7o4hqk+1Kus/1Dc3rMsAmLQro9ZJo5wzLt9mYCRKNj9fBeDx3WunwLep1ua
-	 2KtMkaZygC3gfMXdGovVNSIPFfz+gbez88W+JFq7vJ6BZ0AZjyOsro0fikED89Zn3J6iT
-	 NAD6sykXw+/wHuEOrIsOyg+CfJKdNW7FtooGvXt/g6Sa6rsx7B846BdGt9QKi+HMAfF5G
-	 yi80IJnyZKkihdEPYjgpsIeLAfGerD4tEzy+d7PQ4ehogXC2R3bgMbHGuCb5gqllqBw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845281;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xIpI7JouhhGzHb4tfg7aUnwkP9AGPeS6hqndAaS3ODQ=;
-	b=Kr7Y0jkuKqAKxxHxpomY5swNpSyriq01S1FedYHq2y+SK16e2wuddEjW0P6SyZFyVZDT
-	 H3oz89gr9yfSRXo0iNI0t+hCvJr9CcdodAhkLJgDV8Z5sU5I7V33wHJfDJ2Z4V1h4Ml1c
-	 xlbAO71h43vX+ZCgLaBCmFfj1XVGkB6+KGCoeiQ8xC/bIlBE00dRQovpqWgPfAFPx3EZ7
-	 91bpznd/11gMd9jTKUEUf4zrsKc7QV5zMDygckuvwWcWQX5J1zc6r5eFsRDQw/Almn7lx
-	 PFgV59hTXnB1jFijH1O41AlSAfGU1NbO5du5Ywkzrriy6L9NOH0EzU17oy+sDVfovOQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hxheChDN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797845762;
+	b=k4jwp5+0NYk7VsF/WVCs05CjBsQSRLHv5iNcgox1EAceBg3EfdAYYg+TQLL1uz6n2T+f
+	 rxYQQKEspTT0Q7gsaJ2hCwGcz+2VmyzV9U1uFcosc8eE9R36eWb4m6anQgUHc+wFiqkxG
+	 jjO9ZnnG0jcoSy4Efo1rBX0lAjcI38i9PqYL84AEm5XmiFfVpJ6LfYULztx5J900maINf
+	 4OsX+DxaY4WRPSdaURObZtyXFmsumWsPJhpl7a5tCdEa2vTHZQBnj6Ectb3b5izLQU7j2
+	 a5kzjnscdf00ALx9UQiBD4wQBLqxWBJH4G0Age+6ALf/ayOoKA1x9d29jnX4W2mm8tQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845762;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Hxz/pXYf68ao1nl+ZYzyyr1rnhqSBCZz1m6p0ox1kxM=;
+	b=WvdHW1Y6KeDlE8qUFD2udW966UqzFOwF4uRkC7h8LyHfac+PcdIU3coz9JhhVMJeV7yz
+	 4/BmvmxxKEYV3fvUh24RdxO+4/sIrrJFI05atMcJ2xcelZ7GZyCjfr5DoBNREW6AG5CLw
+	 Z9NC7Or/NiKAmWJNgSH8eO1F2RGlIQqPqor6Oe8A7YotVxXA1aMKATe64TsBBSbY4EukJ
+	 vH1AGuuWl6CaTj/Y7jBzGBKZrh08iK+xPbZUcnw6ns4FMqvW3lvCj6alAurjQPq/081oo
+	 130zHaJyXHkn7oQQY8K/e7R5qmwxo/SIDg7m3/wgMvrxonjdSHDq0+vwjPQl02ddjMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=We8iqSX6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61ADB606A31A
-	for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 09:28:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61ADB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D17606A33B;
+	Mon, 21 Dec 2026 09:36:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hxheChDN
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6d1cbe8fcc8so290316a12.2
-        for <linux-fsdevel@vger.kernel.org>; Mon, 21 Dec 2026 01:28:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797845280; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YgG7wu7iqNu0W4kNB/VgP6MmCb7KzbZdw79IQBHXtpgU2wjooNhNOqm2gYGd+gT53F
-         6ynUAIl6ns0GEMrkpfZfWVXQNM5WAPsVk/Qz58AOD6NrvK48rhDHgpew5utETUDYpSq2
-         yMYSZi6HqAEvLTa6IH7s+z9qweWGWZDOquDLbIs53MeqXLETGo3olRniN1y+RkxQRCr0
-         PhnewAqtllwM0sWlij4xjm65HiPs/siw+aJ6rFE5Hh0Ui2jqXehPCZM0VeMQlf51oBxQ
-         KmMvKxVoGbOdIwwBoA9pjNvfdqaKF8HRs7othlRUQ4u89Db22+B8LxdNJ1X09e6jxVQi
-         rx1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=xIpI7JouhhGzHb4tfg7aUnwkP9AGPeS6hqndAaS3ODQ=;
-        fh=VR/BNXXd6KxAFUoET7GDWhXFPYon3XA1+ED5icXM4J4=;
-        b=HfIYt9+5a800X5pTawcuLz/ag/qC0uf7J2Cx4Daj6LMKVZifpBQJyNUwE58v8W37NU
-         X6wcYh2/J8QdS0AxO14MTaFuTK0UadSsHRM0ddIyrRsQmSq6GJCyKMPaOJabGfbbmM2e
-         kiRyzzuiSW4xFkhHZWtngc/kPhc/cVpuZ1UvxmhyDgHyU0MsSfxwdhEwj3cqnBVFvUJs
-         J7uqll2088s6PwbawxS4BD3mcfny56mfu/hjz/RtiDU8gqa1qwqvhefmMsJZ042O1CQV
-         cx5ynhlmn0zrw960QCQmrsKwPC8DAshKaM+WgH8anuJsENe+mKTdqIKheWbfNCIKfCTp
-         mBDw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797845280; x=1798450080; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xIpI7JouhhGzHb4tfg7aUnwkP9AGPeS6hqndAaS3ODQ=;
-        b=hxheChDNdzZsu9m1DiCRZCXnjrhQVg8vgKq5f5HBvX8Rdy3luA7ehDROs6z5zkDrz9
-         BXVjJWUebw0epkeRHSP3a48HtxZb10pMLxArD7zkpk9BnYZ/G2msWVW8VtI09Hh7jocv
-         TOoAI0mJdCZpLCisYu72t7g45wZs1Q3eCTCZw6q4Z66CLIvOnv81HixkHR12KNz8PTFH
-         VC4kfMRbP8Q4BdOmfZ64QYwkTGf+PnuPuOeheJoXmcPBh/TsqPLEbQAxWQ8+OQNqkHHc
-         g3k5hY/n9KTPtkKPsZXC6d7qsEGJHWoAovl2kD7Vb7NMKIznTaPmTAU3WVbqy+bfr/Cp
-         zknw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797845280; x=1798450080;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xIpI7JouhhGzHb4tfg7aUnwkP9AGPeS6hqndAaS3ODQ=;
-        b=ZBll3Fcj3GCxuf6Bi/0uEourvT6TOg97BxfFj8t57P0Ba6s7Nnbu62VM4XflZg0BhE
-         OYumgC51K+qzORVNFJGox7cCSD/z9I2AIFFGKHwNo+WyAgqoAOQeM5z7j0dhAkpj/w3r
-         opYW//z6Ux3kaN2P3nVX3ifDPNx2z78HIJqKDMakZS8+Ew1ZIzXXlmddpo4txHDthX5e
-         DoKh0OyKhokxPBcgii2zhq8aDwRcdcmmQDYwGQFWTgtxYqZeEsnn/AeXDwZX6gIOKrxK
-         TNJun+TUD42Pn5odqKns4ZTdGi2E2PnlhTtY7W6NVN4LYO3HG7WGRCyk0oy7+OKQ9HNc
-         F6OA==
-X-Forwarded-Encrypted: i=1; AL+hErEiN5sYasq3dM/FXvx1tVGlGyYujWy9E4Dbyo2APW9Wvj3mNJTfGewsRBbrT0XaniZb1gZEd5OSD4P7bH9T@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjJideMBxl16ThDMuUUYY8AKTzWiXXzyri2kW0xcmoWLFnXOZX
-	Z8mJaziY0IB/A/pl4eWhBXw7DGNTTMz42aYaCrsQF1ROzTPVfzysBFByxjffTum9REEIsyO457C
-	WKwQ1K3yGwmzysUUv0otUCKj6415oZf4=
-X-Gm-Gg: AZFdTZf+Mooz+q9St9ZxGsQDZ5spArfu7ItyO0cDNzHNRHPASpHotB6s4T+gT17iCO8
-	dw3BJV/t4chOLdHvFUh5AIKhA0filrYoYpmRdP5+ZS5F3EBtitpydmYr9kAam6zPdNXlmiIV6Cl
-	OfEnOp8kPdUQr2LOTrqmXrlSxoEDcoJSZFS5/LtoFm1UlMwMtBGW4CK8+E829JOlK5CyTaL8lJ3
-	H3tUPCILV10ABZ7AgKnNnS27PI2aLLxVy7P1aLHWzPRV77fLAvoplnar4HaF3882j53RpG5TFmU
-	0TUUdZEF9p0eA2xeclCjeTbT7xIerQ1xeMYNOMFMss4uy5ssGS+d6gWW+v/jA4unfH77C4WwqDG
-	7Mv0tqakNhtohOyXYUT5QGPYqcOfnAWW2Mmtg55Nd9v/GQTE9j5UBSuWpaKGduuOYh2M7+IfX/b
-	p7yGy0Fk955Ah6dfI=
-X-Received: by 2002:a05:6402:c4c3:10b0:6c8:7f3a:5a09 with SMTP id
- 4fb4d7f45d1cf-6ce613e50e2mr2195013a12.1.1797845279499; Mon, 21 Dec 2026
- 01:27:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=We8iqSX6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDC961F000D9;
+	Mon, 21 Dec 2026 09:35:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797845762;
+	bh=Hxz/pXYf68ao1nl+ZYzyyr1rnhqSBCZz1m6p0ox1kxM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=We8iqSX6l3CH4UMHZ+WPLvsflRMrU/ukRDqkxIrrAJscxf29QvxVx5U3Fm9gfi53S
+	 Vben2cQ6SnIha1oWAUFGlDJO7ljR3fts7jroh9o3vSSXOJ5bU52FueJFuXp3PjrUMg
+	 GO+Q2MG7lB9ehyqZdSRmCledSo5tXreKX7hbWhYNbxJCKpIoGhmART+nBox79jm68S
+	 +Fs+B5+paoGCl56xKvMObPS/DFzR2lAGTG/FnC5S1UzdSUYmKQ8lYie2YrtKT/TI0Y
+	 oSSHE58JqTNTDcMeKz8+slkg7BXiCRtNP+Re+nLoEUeCNOVkYmfS5cQJU5hJMcEH/k
+	 3PNetg6w3fc/w==
+Date: Mon, 21 Dec 2026 10:35:56 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Eric Chanudet <echanude@redhat.com>
+Cc: linux-fsdevel@vger.kernel.org, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, "Paul E. McKenney" <paulmck@kernel.org>, 
+	NeilBrown <neil@brown.name>, Alexander Larsson <alexl@redhat.com>, Jan Kara <jack@suse.cz>, 
+	Jeff Layton <jlayton@kernel.org>, lkmm@lists.linux.dev
+Subject: Re: [PATCH 4/9] fs: unmount without a grace period when nothing else
+ holds the mounts
+Message-ID: <20261221-bestseller-zinspolitik-dankbar-370bf245343f@brauner>
+References: <20261012-work-mount-gp_on_demand-proposal-v1-0-43f60221a7d0@kernel.org>
+ <20261012-work-mount-gp_on_demand-proposal-v1-4-43f60221a7d0@kernel.org>
+ <aup-0JQkE0sYoCpd@echanude.csb>
+ <20261221-gesorgt-autoverkehr-parkdeck-8914dbff3030@brauner>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -105,47 +62,82 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
- <20261211-b4-ovl-containerized-sync-v8-2-38df60ef4bec@bacik.io>
- <ayTp19lVds3Ih1lF@infradead.org> <1797586802.7e8df8ff7dcb51c0@bacik.io>
- <CAOQ4uxizP9yS=yitNphPYmWLO4VveRMO6rL3FcvQC5JMyk40Aw@mail.gmail.com>
- <20261219-zeltlager-distanz-aussicht-d0de8d1354ae@brauner>
- <CAOQ4uxg4_b8kNMacEsm4d=KOvViXbw=9JXraOCoQDYtA_psZRw@mail.gmail.com> <ayi7OFqQVuUh2qcb@infradead.org>
-In-Reply-To: <ayi7OFqQVuUh2qcb@infradead.org>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Mon, 21 Dec 2026 10:27:47 +0100
-X-Gm-Features: Aa3M54piFoxEWV-PR9mQSzvo4KmsBlaLvCXEA8g75-x8THJFdEfZ_4Q1B-52ZXQ
-Message-ID: <CAOQ4uxiJ98PWWdYXZCfXE-iPuCQ1x9h3RbE-ZN3Lksj-WP6vdA@mail.gmail.com>
-Subject: Re: [PATCH v8 2/9] ovl: expand fsync mount options
-To: Christoph Hellwig <hch@infradead.org>
-Cc: Christian Brauner <brauner@kernel.org>, Josef Bacik <josef@bacik.io>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Chris Mason <mason@kernel.org>, Chengguang Xu <cgxu519@mykernel.net>, 
-	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, linux-unionfs@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261221-gesorgt-autoverkehr-parkdeck-8914dbff3030@brauner>
 
-On Mon, Dec 21, 2026 at 6:38=E2=80=AFAM Christoph Hellwig <hch@infradead.or=
-g> wrote:
+On Mon, Dec 21, 2026 at 09:41:59AM +0100, Christian Brauner wrote:
+> On Tue, Nov 03, 2026 at 07:51:04PM -0500, Eric Chanudet wrote:
+> > I think the RCU grace period can be skipped here?
 >
-> On Sun, Dec 20, 2026 at 12:36:58AM +0100, Amir Goldstein wrote:
-> > Unless I am missing something, if fs declares
-> > SB_I_SYNCFS[_WRITES_ALL]_METADATA, then not only can fsync=3Dauto
-> > safely select relaxed vs. on, but also for those fs, we do not need to =
-track
-> > inodes for metadata updates at all. right?
->
-> Not sure for what level of "all metadata" you're aiming, but at least
-> for xfs, the VFS inode dirty tracking is used for relatime (and nothing
-> else).
->
+> So this whole umount codepath now has a formal model attached to it.
+> So I need to extend the model to include this and then prove it.
+> I see whether this holds up. Thanks!
 
-Yeh, the naming of the flag is a bit of a challenge, but Josef's descriptio=
-n
-in the cover letter and in several patches explain that it is about all met=
-adata
-except for atime, which is why touch_atime() is always tracked.
+Ok, it doesn't. The model already proves that.
 
-Thanks,
-Amir.
+> > Path walkers will reach mounts using the mount hashtable under RCU. A
+> > clone that hasn't been move_mount into a real namespace has not been
+> > through make_visible(), so it wasn't added to the hashtable. There is no
+> > path walker that can hold a ref to it. All refs beyond the alloc ref are
+> > from holders like bprm->file, which will release via normal ref
+> > counting.
+
+But in general: The grace period isn't just for rcu lookup. That's (1)
+in the commit message: mntput_no_expire() decrements the count without
+mount_lock as long as it sees a non-NULL ->mnt_ns under rcu_read_lock().
+
+The mounts of a detached mount tree have their anonymous mount namespace
+in ->mnt_ns until umount_tree() sets it to NULL. So the "normal ref
+counting" of those holders is exactly the lockless fastpath that needs
+the grace period.
+
+IOW:
+
+fd_tree = open_tree(AT_FDCWD, "/mnt", OPEN_TREE_CLONE);
+fd_file = openat(fd_tree, "file", O_RDONLY);
+
+P1                              P2
+close(fd_file)                  close(fd_tree)
+-> mntput()
+   -> mntput_no_expire()
+      rcu_read_lock()
+      READ_ONCE(mnt->mnt_ns)
+      // still the anonymous mount namespace
+      --> preemption
+                                -> dissolve_on_fput()
+                                   -> umount_tree()
+                                      WRITE_ONCE(p->mnt_ns, NULL)
+                                   // fd_tree's reference
+                                   -> mntput()
+                                -> namespace_unlock()
+                                   -> mntput_unmounted()
+                                      // count == 2: own + P1
+                                      // never hashed: no grace period
+                                      -> mntput()
+                                         // slowpath: count == 1
+      mnt_dec_count(mnt)
+      // count == 0 and nobody frees the mount
+      rcu_read_unlock()
+
+And we leak the mount and the superblock with it. With the grace period
+P2 waits until P1 is done and P2's mntput() is the final one.
+
+That's hh_no_rcu_delay in the model. It has no rcu lookup at all and we
+still leak the mount:
+
+https://github.com/brauner/linux-formal/blob/main/kernel/mount/gp-on-demand-proposal/tla/traces/hh_no_rcu_delay.txt
+
+In your crun case the exec'd binary keeps holding the mount so nothing
+goes wrong. But mntput_unmounted() doesn't know whether a holder is in
+the middle of dropping its last reference.
+
+Note that the root of a mount namespace and every kern_mount() are never
+hashed either. So this would also skip the grace period for held mounts
+in put_mnt_ns() and kern_unmount() which would be another bug...
+
+And rcu lookup doesn't only find mounts through the hashtable. It starts
+at fs->pwd, fs->root or a dirfd and it gets from a child mount to its
+parent via "..". None of that needs the mount to be hashed.
+
+-- 
