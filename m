@@ -1,133 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972289;
-	b=FMALHZTvW7ncg7qdF9z6FcjSLZaPaYUu5d0fDaZNxKL28xrQVlzPwq2Ru/Jr6NT2VcSp
-	 rDGJ0GKE8wUwjGhJ+eNRT+Qlc2D9SC9bgfmTprkv1FBz6S077zV7rK9rMs1+SzT4AKx7l
-	 vwNCBiiCxWHxqlPKFwG4K4rL3ZD5yL0GKw8uuY3yiQJUwXrpx5Rtz9TW+c8R0uy814u0S
-	 4Z1+06Wn3bgyBqhAYjIwKaFqR65bbNNqoNHSGprIVBJvb6E6wnlkS9MZTc9fjadc2+m4T
-	 5elirajOrOM6FsRK2e5ULbrv0WoOo26sKcIcE/uw5ieK/upwiPk4ezCnJ2bGZ4g7lyA==
+	t=1797972355;
+	b=kw3ozcbvi9qX0jnYACkzADHgG6NVzs9NWVRy/3AAKUGpevaUIo3yrL3cdagYoW4fhpOd
+	 laphc7a4jo71ENYmxsNrOyCkqjFQsVA6AvBcBEr2lXOh61UB3H4HPbZJ6vl74V1mH6/3F
+	 GguDF6CdN76S4Hs7EodKeCr0JzITxDOB8PeCbfeIGxNb1qAdzD10uvR0ftUNyTrR4rreI
+	 hBeQIuh6sbTSc4phBGD7+P7T1jGHqGXKygoeRo3yZoNhQGJzFsZrwoHisLPsd/mb6nbKo
+	 VC7SFylH6dlqqTYJd7jQhbH1ZrIHFxzbVic0T9/hZ9fgU5YnTvLUnZHBUJ5vflqFk9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972289;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=vWH2E/4YjBKs2IFzXc0yRs1zPAzjmSsL5kxiykWbjDM=;
-	b=kKc6GDc1qZkA5ABER/9ESthKf4KI5su3pCX7sQV2baS3ds4pVch47cuUWBR8sF+owbtV
-	 URQToEkFo7Ky9vuw/4pgCfWdn/dITdV9B7EA3+x5ltif62VpB7DMlp0SGaktNGBTib+AW
-	 SG4QmkmRa7yQS2crHSmaC4Mpli/gBG3XVCzCTEnSxkwknDIr4ro/aS8YA8rJW7vfNNIdT
-	 XCtDLWR1svkpWsvQZkiAGH0fuTNveCOacJQ67xSWSGWwkH7LdXOI1DrCf5ec+PBuo3SXg
-	 J/l2k19VjZbwNJEx62e99+DVVqAsRxTW6cYl1jZ5zU2uPBk7HzOzt8VjnDbUuWRVPzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972355;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZMTJSyb9vz16+5kTFkmCkme58vMd7dU4Hv8jjux3N6k=;
+	b=SwjDC5WUTRYCFgo6vR8MgFbMUxjAO60mxKuBrgFlYPjpZ8zumAgQWmMyzhxUYUgXQDaG
+	 yq6zyqVVRDkWHyLFQpVsVRlrzHV5ECCgptDX0BTyyzJOC2pCAe+50EZF2id8CC707j/q/
+	 AdAyA/oH6yVR5HURgt+5C5CsT4g+1txu6vcHBob0yGPix0fDeUZS6czYKE0GASJyGudBK
+	 Zx5/eCYDMq/g1VenjLt/wAasq88VFI1IU3w3ULrC8tQWTqJDGCfObyNnuijUXIWVzqxAl
+	 XfSxz3ilUJ2pMjjYfYvd5RtRTGuHwaNomwTxiZ7MiPERzNO9Ugk0R0lZ9J6bRSj20og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YnZSNala;
-	arc=none smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eaIBQoMK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50500606A31A
-	for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 20:44:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50500606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46572606A31A;
+	Tue, 22 Dec 2026 20:45:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YnZSNala
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b922b10020so5519617b3.1
-        for <linux-fsdevel@vger.kernel.org>; Tue, 22 Dec 2026 12:44:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797972288; x=1798577088; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vWH2E/4YjBKs2IFzXc0yRs1zPAzjmSsL5kxiykWbjDM=;
-        b=YnZSNalauF7tdCPMXMSqlI3bdy4KS2mCkI9+dS3A7yIr3poSfL/9UxQ5rq6lJJjiIu
-         7L+qC2tmR0XkyDEkFiio+cCNFg1AygYQmjCJsqMzr0RrP/SCzUvUqRM3GDkAgfqNxPhn
-         KRlPnn0BMr+KV4wTvqNBp1Ef6H8tDwgZJjjzj3ddjh4EfdEbCSyeUmvsQingVgdJmnZM
-         4r7Ktw1n4K79bQyXLX0im9WJYP2PcsdZVYzCLrij7dySSubRb+DpdGZRfy6nsBDnwPld
-         1KXsy7ztcNslhNtQ37bBuJG5EealaSvz+Nytoa1qo3HwBu69bKRf5bw+YVLzQjdV9UeH
-         0z2g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797972288; x=1798577088;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=vWH2E/4YjBKs2IFzXc0yRs1zPAzjmSsL5kxiykWbjDM=;
-        b=VVuYoKSXfVanSvPcrpx8nY4JVjDeSbP7B8QjkryPbMal1PC+dzHkTLaXaMXUNAcSTS
-         HIkPAvA7zP8DeAGOlUgqBbkyBP/mm8YjKLw5pworMYihVYlwHOH0yzY2vmrdQOrZWE9s
-         SxzUMW7PlWZl+CZmpm1THlibW8blrXqF3bxaHRDjG4YlfTh78cnsc/Kcbp3szEKewLt9
-         qxxLcE13oDfDAGVcCh6Z7l1sVxi8y9aYvJEEXCMWLiBb6IXgfRm8nFdBU2515ImD7yc1
-         lVVupdXKvFi3eEWlfj+xPhKohE8Ep7kL+4ApngvW1+LvhRja77GUzI1AxvvcOJhi8Zbe
-         Oyag==
-X-Forwarded-Encrypted: i=1; AL+hErH5NAgSIp3yWfFehTOB0OadS/68xgQgCPkLG7rconi6k6pNaWzaXw0ZH3RVARgBLEeYSy+IUVe+8EnoM72w@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHU47rNc2yJQsnhm+l4H09YYcTCRkHh0ZdTRCkc6nat8D4m4+/
-	DIpC5AzAHATmw0DZOMW9TwZSG+jLmN+AdrWafnDQKFGKotYCzpAE69bT0b4CGSrjfnbHZvqDOAr
-	dAWXf
-X-Gm-Gg: AZFdTZe3A448hxvAwDi2j8VqY5rCmKBA3S41wNxc2HbmhKDgoMUSxL7l63yjiea2YML
-	Ep+r98XXO8klQj3h9+py5e7gEy1INLAImvwGSN6F+HHryrk6ou1Z7QhmjuZqTdC13OyXvuL+uDl
-	zxJaVNT6TDSsSrvcRmlZr2y5kxEwxh2SycZXeP2mn77bhnbTFIF5kGQgfy2Rb18cft/uhI8BDQh
-	Yx8S+ehL+d5zMakEabKnkVa6uS8nwv7FkcHXtMCEnNFbb5Aia6Q1h6mSj7EA2F0IVDZ7qJY0zTl
-	rXHcW2fxF99D/F1fLJtxr1JedzBKM482PhuuLelPtMMCjimWzXNrQQUtHGUrLyGHebfC+ibRA4G
-	jJvoG8Mu0gOBY72sAOKtpjhYU7qXnzbBxDzdm1795e4dnvwJzR4S4lQSKt/bn5SEh8XDXEOZ1vY
-	jdd8J1J1Z4Z17rZ/jN8MoqFQHsVuYKDROte463KzEYf2T5pM7JrYRyTGGkVozPLdnSFRxL9Xv6z
-	sGKJxvRwO7cqxM3a2dEuPbaRvre+Z93324BtqsRDE3TUd+nRIEmahJS1gt3Hh/PgVGI6TQzVYZs
-	rm2F5DI0FxK3gyn3JnjsyzRKWgtvRxomp2uk1GXHULMEJ6bioMgktAq2Tdn/4lTkg490JJmxHTp
-	wSdHFssu/kt3zhWGsqx4ZQsG0BL5GGcQGkzxgF4m+VZ9jm/bqawgJtRCgEn2afg07bPIXl8K9nm
-	4dLs6Q1HkAOIeyTQGHwu49n6ohy1aCTGWkrXaain6c
-X-Received: by 2002:a05:690c:7107:b0:8b8:1305:68 with SMTP id 00721157ae682-8b9192d081fmr13187357b3.58.1797972288041;
-        Tue, 22 Dec 2026 12:44:48 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:1b27:ef8a:e467:b553? ([2600:1700:6476:1430:1b27:ef8a:e467:b553])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2d3fd4asm52093217b3.5.2026.12.22.12.44.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:44:47 -0800 (PST)
-Message-ID: <07171709744d5cfd1bf68cf23815b3bbd73d14d3.camel@dubeyko.com>
-Subject: Re: [PATCH] hfs: propagate errors from B-tree parent updates
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: dave mad maxXx <davemadmaxxx@gmail.com>
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li
-	 <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org
-Date: Tue, 22 Dec 2026 12:44:46 -0800
-In-Reply-To: <CADy8qZg=2XHb9=wU2gG7e7hjUpP62uROJmy_8R58tMqZkdh9Yw@mail.gmail.com>
-References: 
-	<CADy8qZg=2XHb9=wU2gG7e7hjUpP62uROJmy_8R58tMqZkdh9Yw@mail.gmail.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: base64
-User-Agent: Evolution 3.56.2-9 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eaIBQoMK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5D481F000DA;
+	Tue, 22 Dec 2026 20:45:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797972355;
+	bh=ZMTJSyb9vz16+5kTFkmCkme58vMd7dU4Hv8jjux3N6k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eaIBQoMK6ASQv8uGcBCqHsq6VHfU4AKmhqhLBpK8iv3YpphlfoGR7H4q28TjLNE3w
+	 ImWIfA38J/LKmwP9ypaBh33yOfkTzttk3e8G0VSYRY36h2TkAKCzEZceUXOaluip31
+	 mQIayUstDSBAZ935fSJevtGX2x9k9LFbHfTAwhs24ts6YwM/6FcOOQv5EWWaZQXaE6
+	 TrHHrQuomISgTzWJ/YQ3Na1fUbg9Yh4dMq5L6lQXbyycsEgE9wH1THl6fVJRWJV5jx
+	 C7cZf2ngDeXKfpnntvu03WMKS1SuVU8jgI56WnaOoMy098+Q+v67ZLclI1PihJrLbT
+	 wMDjxraQuOSMg==
+Date: Tue, 22 Dec 2026 20:45:53 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: shaos <shawnq1@163.com>
+Cc: linux-ext4@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>, linux-fsdevel@vger.kernel.org,
+	fsverity@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] ext4: verify hole ranges in mpage reads
+Message-ID: <20261222204553.GB1103432@google.com>
+References: <20261222111501.216609-1-shawnq1@163.com>
+ <20261222111517.216640-1-shawnq1@163.com>
 X-Mailing-List: linux-fsdevel@vger.kernel.org
 List-Id: <linux-fsdevel.vger.kernel.org>
 List-Post: <mailto:linux-fsdevel@vger.kernel.org>
@@ -137,143 +62,88 @@ List-Unsubscribe: <mailto:linux-fsdevel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fsdevel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222111517.216640-1-shawnq1@163.com>
 
-T24gTW9uLCAyMDI2LTEyLTIxIGF0IDE4OjI1IC0wMzAwLCBkYXZlIG1hZCBtYXhYeCB3cm90ZToK
-PiBoZnNfYnJlY19pbnNlcnQoKSBhbmQgaGZzX2JyZWNfcmVtb3ZlKCkgaWdub3JlIHRoZSByZXR1
-cm4gdmFsdWUgb2YKPiBoZnNfYnJlY191cGRhdGVfcGFyZW50KCksIHJlcG9ydGluZyBzdWNjZXNz
-IGV2ZW4gaWYgdXBkYXRpbmcgYW4gaW5kZXgKPiBrZXkgZmFpbHMuIGhmc19icmVjX3VwZGF0ZV9w
-YXJlbnQoKSBhbHNvIGlnbm9yZXMgZmFpbHVyZXMgZnJvbQo+IF9faGZzX2JyZWNfZmluZCgpIGFu
-ZCBsZWFrcyB0aGUgcGFyZW50IHJlZmVyZW5jZSB3aGVuIG5vIHByZWRlY2Vzc29yCj4gcmVjb3Jk
-IGlzIGZvdW5kLgo+IAo+IFByb3BhZ2F0ZSB0aGUgdXBkYXRlIGVycm9ycyBhbmQgZHJvcCB0aGUg
-cGVuZGluZyBzcGxpdCBub2RlIHJlZmVyZW5jZQo+IG9uIGluc2VydGlvbiBmYWlsdXJlLiBXaGVu
-IHNlYXJjaGluZyB0aGUgcGFyZW50LCBhY2NlcHQgLUVOT0VOVCBvbmx5Cj4gaWYgYSB2YWxpZCBw
-cmVkZWNlc3NvciByZWNvcmQgZXhpc3RzLCBhbmQgcmVsZWFzZSB0aGUgYWNxdWlyZWQgcGFyZW50
-Cj4gb24gZWl0aGVyIGVycm9yIHBhdGguCj4gCj4gS2VlcCBmZC0+Ym5vZGUgb24gdGhlIG5vZGUg
-d2hvc2UgcmVmZXJlbmNlIGlzIGhlbGQgd2hlbiBhc2NlbmRpbmcgdGhlCj4gdHJlZSBvciByZXR1
-cm5pbmcgZnJvbSBhIGZhaWxlZCBzcGxpdC4gQWxzbyBwcm9wYWdhdGUgYSBmYWlsdXJlIGZyb20K
-PiB0aGUgcmVjdXJzaXZlIGluZGV4IGluc2VydGlvbiBhZnRlciBkcm9wcGluZyBpdHMgdGVtcG9y
-YXJ5Cj4gcmVmZXJlbmNlcy4KPiAKPiBTdWdnZXN0ZWQtYnk6IFZpYWNoZXNsYXYgRHViZXlrbyA8
-c2xhdmFAZHViZXlrby5jb20+Cj4gU2lnbmVkLW9mZi1ieTogRGF2aWQgTWF4aW1pbGlhbm8gSGVy
-bWl0dGUgPGRhdmVtYWRtYXh4eEBnbWFpbC5jb20+Cj4gLS0tCj4gVGhpcyBmb2xsb3ctdXAgYXBw
-bGllcyBvbiB0b3Agb2YgdGhlIHJldmlld2VkIEhGUyB2Mi4KPiAKPiBWYWxpZGF0aW9uOiBjaGVj
-a3BhdGNoIHJlcG9ydGVkIDAgZXJyb3JzIGFuZCAwIHdhcm5pbmdzLiBBbGwgSEZTCj4gb2JqZWN0
-cyBjb21waWxlZCBhbmQgbGlua2VkIGludG8gaGZzLm8gdXNpbmcgYSBwcmVwYXJlZCA3LjQtcmM0
-Cj4gYnVpbGQgdHJlZSBhbmQgdGhlIG1hdGNoaW5nIEhGUyBoZWFkZXIuIEZ1bGwgbW9kdWxlIHZh
-bGlkYXRpb24gd2FzCj4gYmxvY2tlZCBieSB0aGUgbWlzc2luZyBNb2R1bGUuc3ltdmVycy4gUnVu
-dGltZSB4ZnN0ZXN0cywgS0FTQU4gYW5kCj4gbG9ja2RlcCB3ZXJlIG5vdCBydW4gZm9yIHRoaXMg
-Zm9sbG93LXVwLgoKVGhhbmtzIGZvciB0aGUgZm9sbG93LXVwLiBJIHJhbiBpdCwgc2VlIHRoZSBy
-ZXN1bHRzIGJlbG93LgoKPiAKPiDCoGZzL2hmcy9icmVjLmMgfCAzMCArKysrKysrKysrKysrKysr
-KysrKysrKy0tLS0tLS0KPiDCoDEgZmlsZSBjaGFuZ2VkLCAyMyBpbnNlcnRpb25zKCspLCA3IGRl
-bGV0aW9ucygtKQo+IAo+IGRpZmYgLS1naXQgYS9mcy9oZnMvYnJlYy5jIGIvZnMvaGZzL2JyZWMu
-Ywo+IGluZGV4IDhlZjI3MGYuLjk1ZTQxMDggMTAwNjQ0Cj4gLS0tIGEvZnMvaGZzL2JyZWMuYwo+
-ICsrKyBiL2ZzL2hmcy9icmVjLmMKPiBAQCAtMTQ2LDcgKzE0NiwxMSBAQCBza2lwOgo+IMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgaGZzX2Jub2RlX3B1dChu
-ZXdfbm9kZSk7Cj4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oCByZXR1cm4gcmVzOwo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCB9Cj4gLcKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgaGZzX2JyZWNfdXBkYXRlX3BhcmVudChmZCk7Cj4gK8Kg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgcmVzID0gaGZzX2JyZWNfdXBkYXRlX3BhcmVudChm
-ZCk7Cj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgaWYgKHJlcykgewo+ICvCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBoZnNfYm5vZGVfcHV0KG5ld19u
-b2RlKTsKPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgcmV0
-dXJuIHJlczsKPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCB9Cj4gwqDCoMKgwqDCoMKg
-wqAgfQo+IAo+IMKgwqDCoMKgwqDCoMKgIGlmIChuZXdfbm9kZSkgewo+IEBAIC0yNjgsNyArMjcy
-LDcgQEAgc2tpcDoKPiAKPiDCoMKgwqDCoMKgwqDCoCBoZnNfYm5vZGVfZHVtcChub2RlKTsKPiDC
-oMKgwqDCoMKgwqDCoCBpZiAoIWZkLT5yZWNvcmQpCj4gLcKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqAgaGZzX2JyZWNfdXBkYXRlX3BhcmVudChmZCk7Cj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqAgcmV0dXJuIGhmc19icmVjX3VwZGF0ZV9wYXJlbnQoZmQpOwo+IMKgwqDCoMKgwqDC
-oMKgIHJldHVybiAwOwo+IMKgfQoKSSB0aGluayB0aGlzIHNob3VsZCBiZSBkcm9wcGVkLiBoZnNf
-YnJlY19yZW1vdmUoKSBoYXMgYWxyZWFkeQpyZW1vdmVkIHRoZSByZWNvcmQgd2hlbiBoZnNfYnJl
-Y191cGRhdGVfcGFyZW50KCkgcnVucy4gSWYgd2UgcmV0dXJuIHRoZQplcnJvciBub3csIHRoZSBj
-YWxsZXJzIHRoaW5rIHRoYXQgdGhlIHJlbW92ZSBmYWlsZWQgYW5kIHNraXAgdGhlIHJlc3QKb2Yg
-dGhlaXIgd29yay4gRm9yIGV4YW1wbGUsIGhmc19jYXRfZGVsZXRlKCkgZG9lc24ndCBkZWNyZW1l
-bnQKZGlyLT5pX3NpemUgYW5kIGRvZXNuJ3QgcmVtb3ZlIHRoZSB0aHJlYWQgcmVjb3JkLgoKVGhl
-IHBhcmVudCBrZXkgdGhhdCB3YXMgbm90IHVwZGF0ZWQgaXMgaGFybWxlc3MgaGVyZS4gSXQgaXMg
-dGhlIGtleSBvZgp0aGUgcmVtb3ZlZCByZWNvcmQsIHNvIGl0IGlzIHN0aWxsIHNtYWxsZXIgdGhh
-biBhbGwgdGhlIGtleXMgbGVmdCBpbgp0aGUgbm9kZSwgYW5kIGxvb2t1cHMgc3RpbGwgZ28gdG8g
-dGhlIHJpZ2h0IG5vZGUuIFNvIGlnbm9yaW5nIHRoZSBlcnJvcgppbiBoZnNfYnJlY19yZW1vdmUo
-KSBpcyBzYWZlLiBIRlMrIGlnbm9yZXMgaXQgdG9vLiBDb3VsZCB5b3UgbGVhdmUgdGhpcwpjYWxs
-IGFzIGl0IGlzLCBtYXliZSB3aXRoIGEgY29tbWVudCB0aGF0IGV4cGxhaW5zIHdoeT8KCj4gCj4g
-QEAgLTQxOSw5ICs0MjMsMTUgQEAgYWdhaW46Cj4gwqDCoMKgwqDCoMKgwqAgcGFyZW50ID0gaGZz
-X2Jub2RlX2ZpbmQodHJlZSwgbm9kZS0+cGFyZW50KTsKPiDCoMKgwqDCoMKgwqDCoCBpZiAoSVNf
-RVJSKHBhcmVudCkpCj4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHJldHVybiBQVFJf
-RVJSKHBhcmVudCk7Cj4gLcKgwqDCoMKgwqDCoCBfX2hmc19icmVjX2ZpbmQocGFyZW50LCBmZCk7
-Cj4gLcKgwqDCoMKgwqDCoCBpZiAoZmQtPnJlY29yZCA8IDApCj4gK8KgwqDCoMKgwqDCoCByZXMg
-PSBfX2hmc19icmVjX2ZpbmQocGFyZW50LCBmZCk7Cj4gK8KgwqDCoMKgwqDCoCBpZiAocmVzICYm
-IHJlcyAhPSAtRU5PRU5UKSB7Cj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgaGZzX2Ju
-b2RlX3B1dChwYXJlbnQpOwo+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHJldHVybiBy
-ZXM7Cj4gK8KgwqDCoMKgwqDCoCB9Cj4gK8KgwqDCoMKgwqDCoCBpZiAoZmQtPnJlY29yZCA8IDAp
-IHsKPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBoZnNfYm5vZGVfcHV0KHBhcmVudCk7
-Cj4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHJldHVybiAtRU5PRU5UOwo+ICvCoMKg
-wqDCoMKgwqAgfQo+IMKgwqDCoMKgwqDCoMKgIGhmc19ibm9kZV9kdW1wKHBhcmVudCk7Cj4gwqDC
-oMKgwqDCoMKgwqAgcmVjID0gZmQtPnJlY29yZDsKPiAKPiBAQCAtNDQ2LDggKzQ1NiwxMSBAQCBh
-Z2FpbjoKPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHBy
-aW50ayhLRVJOX0RFQlVHICJzcGxpdHRpbmcgaW5kZXgKPiBub2RlLi4uXG4iKTsKPiDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIGZkLT5ibm9kZSA9IHBhcmVu
-dDsKPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIG5ld19u
-b2RlID0gaGZzX2Jub2RlX3NwbGl0KGZkKTsKPiAtwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqAgaWYgKElTX0VSUihuZXdfbm9kZSkpCj4gK8KgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIGlmIChJU19FUlIobmV3X25vZGUpKSB7Cj4g
-K8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoCBoZnNfYm5vZGVfcHV0KHBhcmVudCk7Cj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBmZC0+Ym5vZGUgPSBub2RlOwo+IMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgIHJldHVybiBQVFJfRVJSKG5ld19ub2RlKTsKPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqAgfQo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqAgcGFyZW50ID0gZmQtPmJub2RlOwo+IMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgcmVjID0gZmQtPnJlY29yZDsKPiDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHJlY19vZmYgPSB0cmVlLT5ub2Rl
-X3NpemUgLSAocmVjICsgMikgKiAyOwo+IEBAIC00NzQsNyArNDg3LDcgQEAgc2tpcDoKPiDCoMKg
-wqDCoMKgwqDCoCBoZnNfYm5vZGVfZHVtcChwYXJlbnQpOwo+IAo+IMKgwqDCoMKgwqDCoMKgIGhm
-c19ibm9kZV9wdXQobm9kZSk7Cj4gLcKgwqDCoMKgwqDCoCBub2RlID0gcGFyZW50Owo+ICvCoMKg
-wqDCoMKgwqAgbm9kZSA9IGZkLT5ibm9kZSA9IHBhcmVudDsKCkdvb2QgY2F0Y2guIFdpdGhvdXQg
-dGhpcywgYW4gZXJyb3IgaW4gdGhlIG5leHQgaXRlcmF0aW9uIHJldHVybnMgd2l0aApmZC0+Ym5v
-ZGUgcG9pbnRpbmcgdG8gdGhlIG5vZGUgdGhhdCB3YXMgYWxyZWFkeSBwdXQsIGFuZCB0aGUgY2Fs
-bGVyCnB1dHMgaXQgYWdhaW4gaW4gaGZzX2ZpbmRfZXhpdCgpLiBJIHRyaWdnZXJlZCBpdCwgYW5k
-IHRoZSBjdXJyZW50IHRyZWUKY3Jhc2hlczoKCiAga2VybmVsIEJVRyBhdCBmcy9oZnMvYm5vZGUu
-Yzo1NDAhCiAgUklQOiAwMDEwOmhmc19ibm9kZV9wdXQrMHgzNmYvMHg0MjAKICBDYWxsIFRyYWNl
-OgogICBoZnNfZmluZF9leGl0KzB4M2IvMHgyMTAKICAgaGZzX2NhdF9kZWxldGUrMHgyY2UvMHhi
-YjAKICAgaGZzX3JlbW92ZSsweGVmLzB4MTgwCiAgIHZmc191bmxpbmsrMHgyNmQvMHhiOTAKCkl0
-IGlzIHdvcnRoIG1lbnRpb25pbmcgdGhpcyBjcmFzaCBpbiB0aGUgY29tbWl0IG1lc3NhZ2UuCgo+
-IAo+IMKgwqDCoMKgwqDCoMKgIGlmIChuZXdfbm9kZSkgewo+IMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoCBfX2JlMzIgY25pZDsKPiBAQCAtNTA4LDkgKzUyMSwxMiBAQCBza2lwOgo+IMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgZmQtPmJub2RlID0g
-bm9kZTsKPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHJl
-dHVybiByZXM7Cj4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIH0KPiAtwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoCBoZnNfYnJlY19pbnNlcnQoZmQsICZjbmlkLCBzaXplb2YoY25p
-ZCkpOwo+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHJlcyA9IGhmc19icmVjX2luc2Vy
-dChmZCwgJmNuaWQsIHNpemVvZihjbmlkKSk7Cj4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgIGhmc19ibm9kZV9wdXQoZmQtPmJub2RlKTsKPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqAgaGZzX2Jub2RlX3B1dChuZXdfbm9kZSk7Cj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqAgZmQtPmJub2RlID0gbm9kZTsKPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBp
-ZiAocmVzKQo+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBy
-ZXR1cm4gcmVzOwo+IAo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBpZiAoIXJlYykg
-ewo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgaWYgKG5l
-d19ub2RlID09IG5vZGUpCgpPbmUgdGhpbmcgaXMgc3RpbGwgbGVmdCBpbiBoZnNfYnJlY19yZW1v
-dmUoKTogd2hlbiBhIG5vZGUgYmVjb21lcyBlbXB0eQphbmQgdGhlIGNvZGUgZ29lcyB1cCB0byB0
-aGUgcGFyZW50LCB0aGUgcmVzdWx0IG9mIF9faGZzX2JyZWNfZmluZCgpIGlzCnN0aWxsIGlnbm9y
-ZWQuCgpJIHRlc3RlZCB0aGUgcGF0Y2ggb24gdG9wIG9mIHlvdXIgdjIgaW4gYSBLQVNBTi9sb2Nr
-ZGVwIFZNLiBJIHVzZWQgYQp0ZXN0LW9ubHkgbW9kdWxlIHBhcmFtZXRlciB0aGF0IG1ha2VzIGhm
-c19icmVjX3VwZGF0ZV9wYXJlbnQoKSBmYWlsCm9uY2UsIGFuZCB0aGVuIHJlbW92ZWQgMzAwIGZp
-bGVzIG9uIGEgZnJlc2ggSEZTIHZvbHVtZS4gVGhlIG1vZGVzIHdlcmU6CnRoZSBwYXJlbnQgbG9v
-a3VwIGZhaWxzIHdpdGggLUVJTyAoMSksIHRoZSBwYXJlbnQgc2VhcmNoIGZhaWxzIHdpdGgKLUVJ
-TlZBTCAoMiksIHRoZSBwYXJlbnQgc2VhcmNoIGZpbmRzIG5vIHByZWRlY2Vzc29yICgzKSwgYW5k
-IHRoZSBwYXJlbnQKbG9va3VwIGZhaWxzIHdpdGggLUVJTyB3aGVuIGdvaW5nIHVwIGZyb20gYW4g
-aW5kZXggbm9kZSAoNCkuCgotIFdpdGhvdXQgeW91ciBwYXRjaDoKICBtb2RlIDE6IG5vIGVycm9y
-LCBmc2NrIE9LLgogIG1vZGUgMjogdGhlIHBhcmVudCBub2RlIGdldHMgY29ycnVwdGVkLCBmc2Nr
-IHJlcG9ydHMgIktleXMgb3V0IG9mCiAgICAgICAgICBvcmRlciIsIGFuZCB0aGUgdm9sdW1lIGNh
-bm5vdCBiZSBtb3VudGVkIGFueW1vcmUgKCJnZXQgcm9vdAogICAgICAgICAgaW5vZGUgZmFpbGVk
-IikuCiAgbW9kZSAzOiB0aGUgcGFyZW50IG5vZGUgbGVha3MgKCJub2RlIDQ6MyBzdGlsbCBoYXMg
-MSB1c2VyKHMpISIpLgogIG1vZGUgNDoga2VybmVsIEJVRyBpbiBoZnNfYm5vZGVfcHV0KCksIHNl
-ZSBhYm92ZS4KLSBXaXRoIHlvdXIgcGF0Y2g6IG5vIG9vcHMgYW5kIG5vIGxlYWsgaW4gYWxsIGZv
-dXIgbW9kZXMuIEJ1dCBpbiBldmVyeQogIG1vZGUsIG9uZSBybSBmYWlscyB3aXRoIEVJTywgRUlO
-VkFMIG9yIEVOT0VOVCBhbHRob3VnaCB0aGUgcmVjb3JkIGlzCiAgYWxyZWFkeSBnb25lLiBBZnRl
-ciB0aGF0LCBscyBmYWlscyB3aXRoIEVJTyAoIndhbGtlZCBwYXN0IGVuZCBvZgogIGRpciIpLCBh
-bmQgZnNjayByZXBvcnRzICJNYXN0ZXIgRGlyZWN0b3J5IEJsb2NrIG5lZWRzIG1pbm9yIHJlcGFp
-ciIsCiAgYmVjYXVzZSB0aGUgZGlyZWN0b3J5IHZhbGVuY2Ugd2FzIG5vdCBkZWNyZW1lbnRlZC4K
-LSBXaXRoIHlvdXIgcGF0Y2gsIGJ1dCB3aXRoIGhmc19icmVjX3JlbW92ZSgpIHN0aWxsIGlnbm9y
-aW5nIHRoZSBlcnJvcjoKICBhbGwgZm91ciBtb2RlcyBwYXNzOiBubyBmYWlsZWQgcm0sIG5vIG9v
-cHMsIG5vIGxlYWssIGZzY2sgT0ssIGFuZAogIHRoZSB2b2x1bWUgbW91bnRzIGFnYWluLgoKeGZz
-dGVzdHMgLWcgcXVpY2sgb24gSEZTIHdpdGggeW91ciBwYXRjaCBzaG93cyBubyBuZXcgZmFpbHVy
-ZXM6IHRoZQpzYW1lIDExIHRlc3RzIGZhaWxlZCBhcyBpbiB0aGUgYmFzZWxpbmUsIGFuZCB0aGVy
-ZSBhcmUgbm8gbmV3IEtBU0FOIG9yCmxvY2tkZXAgcmVwb3J0cy4KClRoYW5rcywKU2xhdmEuCg==
+On Tue, Dec 22, 2026 at 11:15:17AM +0000, shaos wrote:
+> From: Shawn Shao <shawnq1@163.com>
+> 
+> ext4_mpage_readpages() zero-fills the suffix of a folio after finding a
+> hole. When mapped data precedes the hole, the bio covers only the mapped
+> prefix and the zero-filled suffix is not verified against the fs-verity
+> Merkle tree. This affects ext4 when the filesystem block size is smaller
+> than PAGE_SIZE (supported since v6.3), or when large folios are enabled
+> (new in v6.19).
+> 
+> Submit a pending bio before synchronous verification, then verify the
+> zero-filled suffix before completing the folio. This also keeps the
+> all-hole case covered by the same range check.
+> 
+> Fixes: db85d14dc5c5 ("ext4: allow verity with fs block size < PAGE_SIZE")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+> ---
+> Changes in v2:
+> - Verify the exact hole range and submit the pending bio before the
+>   synchronous verification.
+> 
+> Tested: Five-image x86_64 QEMU run with 1 KiB ext4 blocks. A tampered
+> tail-hole read returned EIO; clean and valid sparse controls succeeded.
+> 
+>  fs/ext4/readpage.c |   16 ++++++++++++----
+>  1 file changed, 12 insertions(+), 4 deletions(-)
+> 
+> diff --git a/fs/ext4/readpage.c b/fs/ext4/readpage.c
+> index c7b6cdb2e1243..06db84ceccd09 100644
+> --- a/fs/ext4/readpage.c
+> +++ b/fs/ext4/readpage.c
+> @@ -252,11 +252,19 @@ static int ext4_mpage_readpages(struct inode *inode, struct fsverity_info *vi,
+>  			}
+>  		}
+>  		if (first_hole != blocks_per_folio) {
+> -			folio_zero_segment(folio, first_hole << blkbits,
+> -					  folio_size(folio));
+> +			size_t hole_offset = (size_t)first_hole << blkbits;
+> +			size_t hole_len = folio_size(folio) - hole_offset;
+> +
+> +			/* Any bio below only covers mapped blocks. */
+> +			if (vi && bio) {
+> +				blk_crypto_submit_bio(bio);
+> +				bio = NULL;
+> +			}
+> +			folio_zero_range(folio, hole_offset, hole_len);
+> +			if (vi && !fsverity_verify_blocks(vi, folio, hole_len,
+> +							  hole_offset))
+> +				goto set_error_page;
+>  			if (first_hole == 0) {
+> -				if (vi && !fsverity_verify_folio(vi, folio))
+> -					goto set_error_page;
+>  				folio_end_read(folio, true);
+>  				continue;
+>  			}
 
+When blocksize < PAGE_SIZE and i_size is not page-aligned, this splits
+the final readahead bio even when the hole is fully past EOF, then calls
+fsverity_verify_blocks() only to scan zeroes we just wrote.
+
+Also, inserting the bio flush moved it under the "Any bio below only
+covers mapped blocks" comment, which is about the verification rather
+than the flush.
+
+How about:
+
+	folio_zero_range(folio, hole_offset, hole_len);
+	/*
+	 * Verify the zeroed suffix here since any bio built below only
+	 * covers mapped blocks. Submit any pending bio first so it is
+	 * not held unsubmitted while blocking on Merkle tree reads.
+	 */
+	if (vi && pos + (loff_t)hole_offset < i_size_read(inode)) {
+		if (bio) {
+			blk_crypto_submit_bio(bio);
+			bio = NULL;
+		}
+		if (!fsverity_verify_blocks(vi, folio, hole_len, hole_offset))
+			goto set_error_page;
+	}
